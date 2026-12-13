@@ -131,6 +131,14 @@ $$
 
 参见 [Kojman–Shelah, *Fallen Cardinals*, Theorem 1.5 和 Lemma 2.11](https://shelah.logic.at/files/181328/720.pdf#page=4) 及 [Abraham–Magidor, *Cardinal Arithmetic*, §2，定理 2.13、2.15 和习题 2.27](https://www.winterschool.eu/files/3-Cardinal_Arithmetic.pdf)。
 
+### 不用幂集间隙的共尾数插值
+
+[LadderProjection](../InfinitaryCombinatorics/PCF/LadderProjection.lean) 使用 [Abraham–Magidor, *Cardinal Arithmetic*, §2](https://www.winterschool.eu/files/3-Cardinal_Arithmetic.pdf) 的阶梯与投影方法，接口仍在 `PCF.OrdinalProduct` 下。
+
+- `projects_of_ladder`：当 |I| ≤ κ、κ 无限且 κ⁺⁺⁺ 严格小于正则列长时，若每个端点模 J 同时支配其 κ⁺⁺⁺ 阶梯上的全部行，则每坐标至多 κ 个值的网格都有有界投影。将低于各行的网格点编码到 I × κ，在外层 J、内层空理想下调用一次 `stabilizes`，无需合并 κ 个例外集。
+- `simultaneous_ladders` 在有向乘积中同时安排所有基数的阶梯。旧 `obedient` 现在用这一通用构造，不改变原签名。`exact_of_ladders` 给同一个精确上界 h，使 cf h(i) 模 J 趋向 μ；`ExactUpper.tcf` 用逐坐标共尾映射在原理想上转回真共尾数。
+- `profile_of_directed`：μ 奇异、|I| < μ、a(i) 为 μ 以下正则基数且模适当理想 J 趋于 μ。若 θ > μ 正则且原积对大小 < θ 的族严格有向，则可取正则 b(i) ≤ a(i)，仍模同一 J 趋于 μ，并且 tcf(∏ b/J) = θ。允许重复坐标，不要求超滤或 2^|I| < θ。
+
 ## 无空隙
 
 [NoHoles](../InfinitaryCombinatorics/PCF/NoHoles.lean) 的 `no_holes_indexed` 要求各坐标正则，|I| < a(i)，且每个满足 2^|I| < ρ ≤ a(i) 的正则 ρ 都在值域里。若 μ 属于谱，θ 正则且 2^|I| < θ ≤ μ，则 θ 也属于谱。

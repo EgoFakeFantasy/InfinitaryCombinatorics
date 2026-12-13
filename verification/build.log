@@ -1,4 +1,4 @@
-ℹ [2887/3002] Replayed Formalizations.A1.Check
+ℹ [2868/2928] Replayed Formalizations.A1.Check
 info: Formalizations/A1/Check.lean:91:0: 'InfinitaryCombinatorics.Formalizations.A1.cantorPair_closedForm' depends on axioms: [propext, Quot.sound]
 info: Formalizations/A1/Check.lean:92:0: 'InfinitaryCombinatorics.Formalizations.A1.countable_convex_partition' depends on axioms: [propext,
  Classical.choice,
@@ -19,7 +19,26 @@ info: Formalizations/A1/Check.lean:97:0: 'InfinitaryCombinatorics.Formalizations
 info: Formalizations/A1/Check.lean:98:0: 'InfinitaryCombinatorics.Formalizations.A1.KA_implies_KAomegaOne' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-✔ [2999/3002] Built InfinitaryCombinatorics.PCF.GammaContinuity (1.2s)
-✔ [3000/3002] Built InfinitaryCombinatorics.PCF (880ms)
-✔ [3001/3002] Built InfinitaryCombinatorics (1.6s)
-Build completed successfully (3002 jobs).
+✔ [2981/3003] Built InfinitaryCombinatorics.PCF.ProgressiveGenerators (1.2s)
+✔ [2982/3003] Built InfinitaryCombinatorics.PCF.GeneratorSystem (1.2s)
+✔ [2983/3003] Built InfinitaryCombinatorics.PCF.SigmaComplete (1.3s)
+✔ [2984/3003] Built InfinitaryCombinatorics.PCF.Characteristic (1.4s)
+✔ [2985/3003] Built InfinitaryCombinatorics.PCF.GammaProduct (1.2s)
+✔ [2986/3003] Built InfinitaryCombinatorics.PCF.TransitiveGenerators (1.2s)
+✔ [2987/3003] Built InfinitaryCombinatorics.PCF.GammaRepresentation (1.3s)
+✔ [2988/3003] Built InfinitaryCombinatorics.PCF.GammaBounds (1.2s)
+✔ [2989/3003] Built InfinitaryCombinatorics.PCF.Covering (1.5s)
+✔ [2990/3003] Built InfinitaryCombinatorics.PCF.GammaStrict (1.6s)
+✔ [2991/3003] Built InfinitaryCombinatorics.PCF.GammaContinuity (1.3s)
+✔ [2992/3003] Built InfinitaryCombinatorics.PCF.Refinement (1.3s)
+✔ [2993/3003] Built InfinitaryCombinatorics.PCF.CovPP (1.1s)
+✔ [2994/3003] Built InfinitaryCombinatorics.PCF.HistoryBound (1.2s)
+✔ [2995/3003] Built InfinitaryCombinatorics.PCF.Diversity (1.1s)
+✔ [2996/3003] Built InfinitaryCombinatorics.PCF.Matching (1.1s)
+✔ [2997/3003] Built InfinitaryCombinatorics.PCF.CoverCodes (997ms)
+✔ [2998/3003] Built InfinitaryCombinatorics.PCF.Boxes (1.3s)
+✔ [2999/3003] Built InfinitaryCombinatorics.PCF.RevisedGCH (1.1s)
+✔ [3000/3003] Built InfinitaryCombinatorics.PCF.RevisedPower (1.2s)
+✔ [3001/3003] Built InfinitaryCombinatorics.PCF (890ms)
+✔ [3002/3003] Built InfinitaryCombinatorics (1.5s)
+Build completed successfully (3003 jobs).

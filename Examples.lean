@@ -282,6 +282,31 @@ example {I : Type w₁} [Infinite I] {J : PcfProject.Ideal I}
 
 end OrdinalTrichotomyConsumers
 
+section LadderConsumers
+open PCF PcfProject
+universe w₄
+
+example {I : Type w₄} {a : I → Cardinal.{w₄}} {J : Ideal I}
+    {μ θ : Cardinal.{w₄}} (hm : μ.IsSingular) (hi : #I < μ)
+    (hr : ∀ i, (a i).IsRegular) (hb : ∀ i, a i < μ)
+    (hj : J.IsProper) (he : ∀ ρ < μ, J.Eventually fun i => ρ < a i)
+    (hθ : θ.IsRegular) (ht : μ < θ)
+    (hd : ∀ X : Type w₄, #X < θ → ∀ g : X → Section a,
+      ∃ b : Section a, ∀ x, J.Eventually fun i => g x i < b i) :
+    ∃ b : I → Cardinal.{w₄}, (∀ i, (b i).IsRegular ∧ b i ≤ a i) ∧
+      (∀ ρ < μ, J.Eventually fun i => ρ < b i) ∧
+      ∃ s : Point θ → Section b,
+        (∀ ⦃x y⦄, x < y → J.Eventually fun i => s x i < s y i) ∧
+        ∀ g : Section b, ∃ x, J.Eventually fun i => g i < s x i := by
+  have hdir : (frame a J).PointwiseStrictDirectedBelow θ := by
+    intro X hx g
+    obtain ⟨b,h⟩ := hd X hx g
+    exact ⟨b,fun x => J.eventually_mono (h x) fun _ h => ⟨h.le,h.not_ge⟩⟩
+  obtain ⟨b,hr',hb',he',hc⟩ :=
+    OrdinalProduct.profile_of_directed hm hi hr hb hj he hθ ht hdir
+  exact ⟨b,fun i => ⟨hr' i,hb' i⟩,he',(tcf_iff_strict_sequence hr' hj hθ).mp hc⟩
+end LadderConsumers
+
 section CoveringConsumers
 open PCF
 universe r
