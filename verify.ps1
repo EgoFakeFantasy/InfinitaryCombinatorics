@@ -3,13 +3,18 @@ $icOriginalLocation = Get-Location
 try {
   Set-Location -LiteralPath $PSScriptRoot
   New-Item -ItemType Directory -Path 'verification' -Force | Out-Null
-  $icPaperRoot = '已经完成形式化的论文/'
+  $icPaperRoot = 'Papers/'
   $icSnapshotRoot = $icPaperRoot + 'Formalizations/R0/Snapshot/'
   $icRoots = @('InfinitaryCombinatorics', 'Formalizations', $icPaperRoot)
+  $icR0Check = $icPaperRoot + 'Formalizations/R0/CheckR0.lean'
+  function Get-IcLibrarySources {
+    Get-ChildItem -LiteralPath $icRoots -Filter '*.lean' -Recurse |
+      ForEach-Object { $_.FullName.Substring($PSScriptRoot.Length + 1).Replace('\','/') } |
+      Where-Object { $_ -ne $icR0Check }
+  }
   $icLibraryFiles = @('InfinitaryCombinatorics.lean', 'Formalizations.lean') +
-    @(Get-ChildItem -LiteralPath $icRoots -Filter '*.lean' -Recurse |
-      ForEach-Object { $_.FullName.Substring($PSScriptRoot.Length + 1).Replace('\','/') })
-  $icFiles = $icLibraryFiles + @('Examples.lean','CheckR0.lean','CheckFormalizations.lean','Audit.lean')
+    @(Get-IcLibrarySources)
+  $icFiles = $icLibraryFiles + @('Examples.lean',$icR0Check,'CheckFormalizations.lean','Audit.lean')
   $icForbidden = '\b(sorry|admit|sorryAx|native_decide|unsafe)\b|(?m)^\s*(axiom|constant)\s'
   foreach ($icFile in $icFiles) {
     $icText = Get-Content -LiteralPath $icFile -Raw -Encoding utf8
@@ -72,7 +77,7 @@ try {
   if (-not (Select-String -LiteralPath 'verification/examples.log' -Pattern 'Base import isolation passed' -Quiet)) {
     throw 'Base import isolation check missing'
   }
-  & lake env lean CheckR0.lean 2>&1 | Tee-Object -FilePath 'verification/r0-statements.log'
+  & lake env lean $icR0Check 2>&1 | Tee-Object -FilePath 'verification/r0-statements.log'
   if ($LASTEXITCODE -ne 0) { throw 'Unfolded R0 statements failed' }
   & lake env lean CheckFormalizations.lean 2>&1 | Tee-Object -FilePath 'verification/formalizations-statements.log'
   if ($LASTEXITCODE -ne 0) { throw 'Formalization statement checks failed' }
@@ -90,7 +95,7 @@ try {
       throw "Source changed during verification; rerun: $icFile"
     }
   }
-  $icFinalLibraryCount = 2 + @(Get-ChildItem -LiteralPath $icRoots -Filter '*.lean' -Recurse).Count
+  $icFinalLibraryCount = 2 + @(Get-IcLibrarySources).Count
   if ($icFinalLibraryCount -ne $icLibraryFiles.Count) { throw 'Module set changed during verification' }
   $icReport = [ordered]@{
     checked_at_utc = [DateTime]::UtcNow.ToString('o')

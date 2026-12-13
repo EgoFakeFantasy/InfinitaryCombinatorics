@@ -1,4 +1,4 @@
-import InfinitaryCombinatorics.Bridges.TopologyByExample.Psi
+import InfinitaryCombinatorics.MAD.Psi
 
 /-! The Isbell–Mrówka space. We use the open-family characterization
 of pseudocompactness: every sequence of nonempty open sets has a point
@@ -84,5 +84,28 @@ theorem mad_iff_pseudocompact (ha : R0.AlmostDisjoint A) :
     rcases hm with he | ⟨m,hma,he⟩
     · cases he
     · exact ⟨(e i).property, (Sum.inl.inj he) ▸ hma⟩
+
+/-- The open-family criterion on the actual topology, including repeated terms. -/
+theorem mad_iff_open_cluster (ha : R0.AlmostDisjoint A) :
+    MAD A ↔ ∀ U : ℕ → Set (TBE.PsiSpace A), (∀ i, IsOpen (U i)) →
+      (∀ i, (U i).Nonempty) → ∃ p, ∀ V, IsOpen V → p ∈ V →
+        {i | (U i ∩ V).Nonempty}.Infinite := by
+  rw [mad_iff_pseudocompact ha]
+  let e := TBE.PsiSpace.sumEquiv A
+  have left (V : Set (TBE.PsiSpace A)) : Open (e.symm ⁻¹' V) ↔ IsOpen V := Iff.rfl
+  have right (V : Set (Space A)) : IsOpen (e ⁻¹' V) ↔ Open V := Iff.rfl
+  constructor
+  · intro h U ho hn
+    obtain ⟨p,hp⟩ := h (fun i => e.symm ⁻¹' U i) (fun i => (left _).2 (ho i))
+      (fun i => e.symm.surjective.nonempty_preimage.2 (hn i))
+    refine ⟨e.symm p,fun V hv hm => ?_⟩
+    simpa only [← preimage_inter, e.symm.surjective.nonempty_preimage] using
+      hp (e.symm ⁻¹' V) ((left _).2 hv) hm
+  · intro h U ho hn
+    obtain ⟨p,hp⟩ := h (fun i => e ⁻¹' U i) (fun i => (right _).2 (ho i))
+      (fun i => e.surjective.nonempty_preimage.2 (hn i))
+    refine ⟨e p,fun V hv hm => ?_⟩
+    simpa only [← preimage_inter, e.surjective.nonempty_preimage] using
+      hp (e ⁻¹' V) ((right _).2 hv) hm
 
 end InfinitaryCombinatorics.Formalizations.Classics.Psi
