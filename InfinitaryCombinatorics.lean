@@ -10,6 +10,8 @@ import InfinitaryCombinatorics.Principles.Sealing
 import InfinitaryCombinatorics.PCF
 import InfinitaryCombinatorics.Principles.Coherence
 import InfinitaryCombinatorics.Filters.Reductions
+import InfinitaryCombinatorics.Filters.Preservation
+import InfinitaryCombinatorics.Filters.UltrafilterNumber
 import InfinitaryCombinatorics.Invariants.PseudoIntersection
 import InfinitaryCombinatorics.Invariants.Groupwise
 import InfinitaryCombinatorics.Invariants.Slaloms
