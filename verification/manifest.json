@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-12-13T23:27:30.8228414Z",
+  "checked_at_utc": "2026-12-13T23:34:59.8024803Z",
   "lean_toolchain": "leanprover/lean4:v4.30.0",
   "mathlib_revision": "c5ea00351c28e24afc9f0f84379aa41082b1188f",
   "build": "passed",
@@ -7,9 +7,9 @@
   "unfolded_R0_statements": "passed",
   "formalization_statements": "passed",
   "axiom_audit": "passed",
-  "declarations": 4529,
-  "theorem_constants": 3245,
-  "library_modules": 294,
+  "declarations": 4551,
+  "theorem_constants": 3260,
+  "library_modules": 297,
   "permitted_axioms": [
     "propext",
     "Classical.choice",
@@ -19,7 +19,7 @@
   "whitespace_scan": "passed",
   "module_coverage": "passed",
   "base_import_isolation": "passed",
-  "base_modules": 217,
+  "base_modules": 220,
   "R0_snapshot_hashes": "unchanged",
   "source_hashes": [
     {
@@ -31,7 +31,7 @@
       "path": "CheckFormalizations.lean"
     },
     {
-      "sha256": "06954ad5dc5c25b55059145de48df0b64eb1f69322ebb8cd6225b8042a152809",
+      "sha256": "d9b24dec7d727ac66063108e639a6a474900bf1ab1b80b97638460f19ecec16a",
       "path": "Examples.lean"
     },
     {
@@ -163,7 +163,7 @@
       "path": "Formalizations/Roitman/NonFI.lean"
     },
     {
-      "sha256": "2106f5fc52dfb356baf4abaf3c9a09ee7338754d1925c28006ae835801412513",
+      "sha256": "c2d509cd5f9d060802abcfb2729e77f77dd9902ad10c110a7a6712148b7ff153",
       "path": "InfinitaryCombinatorics.lean"
     },
     {
@@ -351,6 +351,10 @@
       "path": "InfinitaryCombinatorics/Forcing/CohenGood.lean"
     },
     {
+      "sha256": "0cac892c592b79491e580129a2dce2758ca17efc74c821d9ed1ffc6439cf7c23",
+      "path": "InfinitaryCombinatorics/Forcing/CohenLocalization.lean"
+    },
+    {
       "sha256": "0314f1c133c966f0d9410db297c1712faa58d8d6b6d32ca38c84488d24d7c484",
       "path": "InfinitaryCombinatorics/Forcing/CohenNames.lean"
     },
@@ -365,6 +369,10 @@
     {
       "sha256": "86c9b7c7961abcefd4b4c3330ea88b0378850c4811aef78107adb7e157c9f0dc",
       "path": "InfinitaryCombinatorics/Forcing/CohenSplitting.lean"
+    },
+    {
+      "sha256": "c6cd4bbe5c3a2edf88cfc43ecc8896f199cb3c9afbd799da00957d0bb63837fa",
+      "path": "InfinitaryCombinatorics/Forcing/CohenTail.lean"
     },
     {
       "sha256": "068e0cbd513af47af938b1a6c08b4acb6a141ff87a58d69ef73c02111d278741",
@@ -429,6 +437,10 @@
     {
       "sha256": "49ac7f45811e791f0e63c54838580c5e1777c065b873e55419b382fd565015d3",
       "path": "InfinitaryCombinatorics/Forcing/TailRelations.lean"
+    },
+    {
+      "sha256": "cfe587787e41ffbfb7c61920e32995e013429bf701626f77ebe087fdafe4fae3",
+      "path": "InfinitaryCombinatorics/Forcing/TailValue.lean"
     },
     {
       "sha256": "a70d620e4d29297aed5c7d954ac77c1b4d9dfa46aef18776f11cc6f54c20759a",

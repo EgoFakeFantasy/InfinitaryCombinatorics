@@ -81,6 +81,23 @@ Let κ = |I| ≥ ℵ₁. The forcing consists of finite functions from I × ℕ 
 [`Cohen.separation`](../InfinitaryCombinatorics/Forcing/CohenSeparation.lean) takes I to be the ground power set of ω₁. Cantor's theorem gives ℵ₁ < κ and κ^ℵ₀ = κ follows by cardinal arithmetic. Thus the Boolean calculation gives 𝔟 = 𝔰 < 𝔡 = 𝔯 = 𝔠. The remaining step for relative consistency is a model interpretation.
 具体实例取基模型的 κ = 2^ℵ₁，无须 CH。前两行给出了 𝔟 和 𝔰 的上、下界，后三行的下界使用强制互异或避开小族的可数支撑。该布尔值计算尚需接入模型解释，才能登记为 ZFC 相对一致性结果。
 
+### More Cohen comparisons · Cohen 扩张中的其他关系
+
+[`Tail`](../InfinitaryCombinatorics/Forcing/TailValue.lean) requires the coordinate relation at every sufficiently late point. `Fits.diagonal` takes finite sets of challenges of growing size to a single response name. [Cohen tail bounds](../InfinitaryCombinatorics/Forcing/CohenTail.lean) also require countable response alphabets and a fixed way to code a counterexample to each response by a natural digit. The challenges themselves need no countability assumption.
+这里的坐标关系允许逐坐标改变字母表。下界证明同时决定有限多个挑战，再将所有可行响应的覆盖细分为互斥的布尔值。对偶方向用可数支撑外的编码坐标。
+
+With the same κ ≥ ℵ₁ and κ^ℵ₀ = κ as above, each of the [following systems](../InfinitaryCombinatorics/Forcing/CohenLocalization.lean) has Boolean bounding value ℵ₁ and dominating value κ.
+下列关系的两个值在同一个 Cohen 代数中计算，按上述假设分别为 ℵ₁ 与 κ。
+
+| Relation · 关系 | Ground test · 基模型核对 | Width assumption · 宽度假设 |
+| --- | --- | --- |
+| Eventual difference · 最终不同 | `tail_ed`, `MADTheory.ED` | none · 无 |
+| Localization · 最终捕获 | `tail_loc`, `Localization.Catches` | h(n) → ∞, initial zeros allowed · 允许初始零宽度 |
+| Anti-localization · 最终避开 | `tail_anti`, `Localization.Avoid` | 0 < h(n) for all n · 每个坐标为正 |
+
+These are values of relational systems. The size of a smallest maximal eventually different family is a separate invariant.
+极大最终不同族的极小大小另由 `edNumber` 定义，本表没有计算该值。
+
 ## Iteration and goodness · 迭代与保持
 
 For a test `T` with countably many clauses and coordinates, `RowsGood T θ B` tests **all** partition names for the ground product. The alternatives at each coordinate need not be countable. 每个子句逐坐标检验，允许不可数的候选值。见证集的大小严格小于 θ。
