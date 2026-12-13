@@ -13,7 +13,7 @@
 | Cichoń 图 | [图的统一陈述](InfinitaryCombinatorics/Invariants/Cichon.lean)、[证明导航](docs/SquareCichon.md) | Cantor 空间的零测理想和第一纲理想，15 条生成不等式及 add(ℳ)、cof(ℳ) 两条等式 |
 | 平方、反射与尺度 | [平方](InfinitaryCombinatorics/Principles/Square.lean)、[树](InfinitaryCombinatorics/Principles/SpecialTree.lean)、[好坏点](InfinitaryCombinatorics/PCF/Reflection.lean) | □κ ⇒ □*κ ⇒ 特殊 κ⁺-Aronszajn 树，平方下的梯列与 MAD，AP 与弱平方各自给出尺度的 club 好点，双基数反射给出指定共尾数的驻集坏点，[局部 GCH 下的尺度构造](docs/SquareCichon.md#从因子构造尺度) |
 | 驻集与树 | [可达理想、猜测与树结构](docs/Principles.md) | 正规性、[Shelah 的 club 猜测](InfinitaryCombinatorics/Principles/ClubGuessing.lean)、同时反射、◇⁺ 与 ◇*、特殊化、树积和弱 Kurepa 树 |
-| 滤子与理想 | [归约、运算与超滤子](docs/Filters.md) | Katětov–Blass、Rudin–Blass、Tukey 序、P 点、Q 点、Ramsey 超滤子和 Fubini 积 |
+| 滤子与理想 | [归约、运算与超滤子](docs/Filters.md) | Katětov–Blass、Rudin–Blass、Tukey 序、P 点、Q 点、Ramsey 超滤子、Fubini 积、次测度、可和理想和密度零理想 |
 | 基数不变量 | [关系系统与经典比较](docs/Invariants.md) | Tukey 归约、塔数、分配数、群式稠密数、定位、最终不同族、独立数、置换族与正则基数推广 |
 | 基数划分 | [统一记号与证明导航](docs/Partition.md)、[箭头演算](InfinitaryCombinatorics/Partitions/Calculus.lean) | 有限元 Ramsey 与 Erdős–Rado、Erdős–Dushnik–Miller、Sierpiński、Specker、Shelah 的幂集基数和、Δ 系统、自由集、极化与正规超滤子 |
 | 组合原则 | [驻集](InfinitaryCombinatorics/Principles/Stationary.lean)、[相干性](InfinitaryCombinatorics/Principles/Coherence.lean) | 非驻理想、Fodor、[后继基数驻集分拆](InfinitaryCombinatorics/Principles/Splitting.lean)、[◇⁻ 推出 ◇](InfinitaryCombinatorics/Principles/Diamond.lean)、贯穿唯一性 |

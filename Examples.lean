@@ -446,3 +446,19 @@ example (κ : Cardinal.{uInv}) (hk : κ.IsRegular) :
     splitting_bounds hk⟩
 
 end MoreInvariants
+
+section SubmeasureConsumers
+open SetIdeal MeasureTheory
+open scoped NNReal ENNReal
+
+example : densityZero.IsProper ∧ Tall densityZero ∧ PIdeal densityZero ∧
+    AnalyticSet (codes densityZero) :=
+  ⟨densityZero_proper, densityZero_tall, densityZero_pIdeal,
+    (upperRatio_submeasure.exh_analytic_pIdeal upperRatio_lsc).1⟩
+
+example (w : ℕ → ℝ≥0) (hw : ∑' i, (w i : ℝ≥0∞) = ∞) :
+    (summableIdeal w).IsProper ∧ PIdeal (summableIdeal w) ∧
+      MeasurableSet (codes (summableIdeal w)) :=
+  ⟨(summable_proper w).mpr hw, summable_pIdeal w, (weight_submeasure w).fin_borel (weight_lsc w)⟩
+
+end SubmeasureConsumers
