@@ -603,6 +603,24 @@ example (hm : μ.IsSingular) (hθ : θ < μ) (hs : σ.IsRegular)
       ((hs.aleph0_le.trans h.cof_bounds.1).trans h.cof_bounds.2)) hs hc
 end GammaReduction
 
+section GammaRowsExample
+open PCF PcfProject
+universe w₁₆
+variable {μ θ σ ρ τ : Cardinal.{w₁₆}}
+
+example (h : GammaRepresentable μ θ ρ τ) (hθ : θ < μ)
+    (hrθ : θ.IsRegular) (hs : σ.IsRegular) (hle : σ ≤ μ.ord.cof)
+    (hc : EventuallyGammaClosed μ θ σ) (hsρ : σ ≤ ρ) :
+    ∃ (X : Type w₁₆) (b : X → Cardinal.{w₁₆}) (L : Point μ.ord.cof → Set X),
+      ∀ U, CompleteOn b (rowUnion L U) ρ τ ↔ μ.ord.cof ≤ #U := by
+  obtain ⟨X,b,L,hL⟩ := h.organized hθ hrθ hs hle hc
+  refine ⟨X,b,L,fun U => ⟨?_,hL.full U⟩⟩
+  rintro ⟨ht,J,hj,hJ,he,hc'⟩
+  by_contra! hlt
+  exact h.2.1.not_ge (hL.small h.1 hle U hlt τ
+    ⟨ht,J,hj,fun _ hT => hJ (hT.trans_le hsρ),he,hc'⟩).le
+end GammaRowsExample
+
 section SimultaneousReduction
 open PCF PcfProject
 universe w₁₅

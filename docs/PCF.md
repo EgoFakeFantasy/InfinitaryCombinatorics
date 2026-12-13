@@ -159,6 +159,12 @@ example {I : Type u} [Finite I] (a : I → Cardinal.{u})
 
 每次比较只产生 <σ 个子任务，未解决坐标对应的标签严格下降。对标签做良基归纳，可将每一块所需的所有行限制到 <σ 个；这在 σ = ℵ₀ 时给出的是有限集，而不是可数并界。旧的单次投影和缩域 API 保持原签名。
 
+### 可在任意充分多行上读取的表示
+
+`GammaRows.lean` 给出 Eisworth 引理 3.2.2 的数组接口。原表示的理想完备性记作 ρ，最终闭合的参数记作 σ。先由 `GammaRepresentable.organized` 得到 cf μ 行、互异的正则标签和每行 <σ 的界。任取 cf μ 行，所选标签并集的普通 pcf 最大值不变，且仍由 ρ-完备理想表示它（`GammaRows.full_spec`）；少于 cf μ 行的所有 σ-完备余终数都低于 μ（`GammaRows.small`）。同一标签可以出现在多行；以 cf μ 的初始序数编号时，满基数子集恰为无界子集。
+
+原文陈述写 σ ≤ cf μ，证明中抽取统一宽度时使用 σ < cf μ。`GammaRepresentable.organized_uniform` 在此严格条件下给出共同宽度 w < σ，足以用于随后定理 3.3.1；等号情形只断言逐行 <σ 的版本，不将正则性误用为等号端点的常值抽取。
+
 ## cov–pp 定理
 
 令 λ = |X|。`covSize X κ θ σ` 表示 cov(λ,κ⁺,θ⁺,σ)。覆盖族成员大小至多 κ，每个大小至多 θ 的目标集都包含于少于 σ 个成员的并。对于 ℵ₀ < σ ≤ θ ≤ κ < λ 且 σ 正则，[CovPP](../InfinitaryCombinatorics/PCF/CovPP.lean) 的 `cov_pp` 证明
