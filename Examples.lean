@@ -570,6 +570,25 @@ example (hr : ∀ i, (a i).IsRegular) (ht : CompletePossible a σ τ)
   exact hp
 end CompleteProjection
 
+section SizeReduction
+open PCF PcfProject
+universe w₁₃
+variable {I R : Type w₁₃} {a : I → Cardinal.{w₁₃}} {τ : Cardinal.{w₁₃}}
+
+example (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i)
+    (ht : IsGreatest {ν | Possible a ν} τ)
+    (S : R → Set I) (hc : ∀ i, ∃ r, i ∈ S r) (hex : ∀ r, ¬ OnSupport a (S r) τ) :
+    ∃ (Y : Type w₁₃) (d : Y → Cardinal.{w₁₃}), #Y ≤ #R ∧ Function.Injective d ∧
+      (∀ y, ∃ r, OnSupport a (S r) (d y)) ∧ IsGreatest {ν | Possible d ν} τ := by
+  obtain ⟨Y,d,hy,hd,hrep,_,hmax⟩ := complete_size_reduction hr hp isRegular_aleph0
+    ((completePossible_aleph0_iff hr).mpr ht.1) (fun _ h => ht.2 h) S hc
+    (fun r h => hex r ((completeOn_aleph0_iff hr).mp h))
+  refine ⟨Y,d,hy,hd,?_,hmax⟩
+  intro y
+  obtain ⟨r,h⟩ := hrep y
+  exact ⟨r,(completeOn_aleph0_iff hr).mp h⟩
+end SizeReduction
+
 section MadConstructions
 open MADTheory Invariants
 

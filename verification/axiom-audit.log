@@ -191,6 +191,7 @@ InfinitaryCombinatorics.Formalizations.FIMAD.Internal.Syntax.satisfies_Unordered
  Quot.sound]
 InfinitaryCombinatorics.PaperLib.isIndependentFamily_range_iff_of_injective._simp_1_1: [propext]
 InfinitaryCombinatorics.Formalizations.Roitman.count_mono._simp_1_1: [propext, Quot.sound]
+_private.InfinitaryCombinatorics.PCF.SizeReduction.0.InfinitaryCombinatorics.PCF.residuals.eq_2: []
 InfinitaryCombinatorics.MADTheory.positive_diff: [propext, Classical.choice, Quot.sound]
 InfinitaryCombinatorics.Ladder.increasing: [propext, Classical.choice, Quot.sound]
 _private.InfinitaryCombinatorics.Invariants.PatternPacking.0.InfinitaryCombinatorics.Invariants.Cichon.pack: [propext,
@@ -260,6 +261,7 @@ InfinitaryCombinatorics.Invariants.tukey_iff_cofinal: [propext, Classical.choice
 InfinitaryCombinatorics.Formalizations.FIMAD.Internal.Syntax.RetainedFormula.eq_1: [propext]
 InfinitaryCombinatorics.ultra_finite_color: [propext, Classical.choice, Quot.sound]
 PcfProject.PointwiseStrictDominatingSequence.mk.injEq: [propext]
+_private.InfinitaryCombinatorics.PCF.SizeReduction.0.InfinitaryCombinatorics.PCF.residuals.match_1.eq_2: []
 InfinitaryCombinatorics.SetIdeal.IsSubmeasure.exh_borel: [propext, Classical.choice, Quot.sound]
 InfinitaryCombinatorics.PCF.GammaRepresentable.continuous: [propext, Classical.choice, Quot.sound]
 InfinitaryCombinatorics.SetIdeal.dominates_inclusion: [propext, Quot.sound]
@@ -280,6 +282,7 @@ InfinitaryCombinatorics.Formalizations.A2.extendOmega_omega: [propext, Classical
 InfinitaryCombinatorics.guess_overlap_bounded: [propext, Classical.choice, Quot.sound]
 R0.aleph0_le_splittingNumber: [propext, Classical.choice, Quot.sound]
 InfinitaryCombinatorics.Invariants.infinite_ad_not_mad_of_bounding._proof_1_1: [propext, Quot.sound]
+InfinitaryCombinatorics.PCF.complete_size_reduction_aux: [propext, Classical.choice, Quot.sound]
 InfinitaryCombinatorics.PCF.adaptive_envelope._proof_1_1: [propext, Quot.sound]
 InfinitaryCombinatorics.Formalizations.FIMAD.Internal.Syntax.satisfies_FinSequenceFormula._simp_1_5: [propext,
  Quot.sound]
@@ -332,6 +335,7 @@ InfinitaryCombinatorics.Formalizations.FIMAD.EventuallyEqual.finite_inter_comple
 InfinitaryCombinatorics.Formalizations.R0.predGraph_infinite._proof_1_2: [propext, Quot.sound]
 InfinitaryCombinatorics.Formalizations.A1.typeGuessing_implies_K_thin: [propext, Classical.choice, Quot.sound]
 InfinitaryCombinatorics.Formalizations.A2.observationColor._proof_1: [propext, Classical.choice, Quot.sound]
+_private.InfinitaryCombinatorics.PCF.SizeReduction.0.InfinitaryCombinatorics.PCF.residuals.eq_1: []
 InfinitaryCombinatorics.Formalizations.R0.trace_splitting_replacement: [propext, Classical.choice, Quot.sound]
 InfinitaryCombinatorics.Formalizations.A2.firstDiff_sharpBranch_one._simp_1_4: [propext, Classical.choice, Quot.sound]
 InfinitaryCombinatorics.Formalizations.A2.extendOmega_firstDifference: [propext, Classical.choice, Quot.sound]
@@ -733,6 +737,7 @@ InfinitaryCombinatorics.Formalizations.A1.typeSeq_order._proof_1_4: [propext, Qu
 InfinitaryCombinatorics.PCF.directed_of_tcf: [propext, Classical.choice, Quot.sound]
 InfinitaryCombinatorics.WalkSystem.digit._proof_3: [propext, Classical.choice, Quot.sound]
 InfinitaryCombinatorics.Formalizations.A1.typeGuessing_implies_hits_thin: [propext, Classical.choice, Quot.sound]
+_private.InfinitaryCombinatorics.PCF.SizeReduction.0.InfinitaryCombinatorics.PCF.pastPairs.match_1.eq_2: []
 InfinitaryCombinatorics.SetIdeal.PIdeal.directSum_closed: [propext, Classical.choice, Quot.sound]
 InfinitaryCombinatorics.Forcing.chainCondition_iff_possible: [propext, Classical.choice, Quot.sound]
 InfinitaryCombinatorics.Formalizations.Roitman.exclusions_subset_prefix: [propext, Classical.choice, Quot.sound]
@@ -740,6 +745,9 @@ InfinitaryCombinatorics.MADTheory.vanDouwen_iff_graph_mad: [propext, Classical.c
 InfinitaryCombinatorics.PCF.stabilizes: [propext, Classical.choice, Quot.sound]
 R0.nonFinIntersectingNumber_eq_splittingNumber: [propext, Classical.choice, Quot.sound]
 InfinitaryCombinatorics.Invariants.risingSelector_mem: [propext, Classical.choice, Quot.sound]
+_private.InfinitaryCombinatorics.PCF.SizeReduction.0.InfinitaryCombinatorics.PCF.projection_rows: [propext,
+ Classical.choice,
+ Quot.sound]
 _private.InfinitaryCombinatorics.PCF.GammaProduct.0.InfinitaryCombinatorics.PCF.bounded_universal.match_1_1.eq_2: [propext,
  Classical.choice,
  Quot.sound]
@@ -749,6 +757,9 @@ InfinitaryCombinatorics.PCF.Exact.decomposition: [propext, Classical.choice, Quo
 InfinitaryCombinatorics.Formalizations.Roitman.finiteBlocksStage._proof_1_14: [propext, Classical.choice, Quot.sound]
 InfinitaryCombinatorics.MADTheory.union_bound: [propext, Classical.choice, Quot.sound]
 InfinitaryCombinatorics.SetIdeal.Katetov.refl: []
+_private.InfinitaryCombinatorics.PCF.SizeReduction.0.InfinitaryCombinatorics.PCF.reduction_labels: [propext,
+ Classical.choice,
+ Quot.sound]
 PcfProject.regressiveOn_stationaryFiber_exists_lt: [propext, Quot.sound]
 InfinitaryCombinatorics.Palomar.EndHomogeneous.nodeChosen._unary._proof_5: [propext, Classical.choice, Quot.sound]
 PcfProject.ReducedProductFrame.mk.sizeOf_spec: []
@@ -1205,10 +1216,14 @@ InfinitaryCombinatorics.PCF.no_jump_indexed: [propext, Classical.choice, Quot.so
 InfinitaryCombinatorics.SetIdeal.non_le_cof: [propext, Classical.choice, Quot.sound]
 InfinitaryCombinatorics.TBE.IsMaximalAlmostDisjointFamily.meets_infinite: []
 InfinitaryCombinatorics.Formalizations.A2.rigid_lower_bound._proof_1_4: [propext, Classical.choice, Quot.sound]
+_private.InfinitaryCombinatorics.PCF.SizeReduction.0.InfinitaryCombinatorics.PCF.residuals_spec: [propext,
+ Classical.choice,
+ Quot.sound]
 InfinitaryCombinatorics.LevelTree.prune_cc: [propext, Classical.choice, Quot.sound]
 InfinitaryCombinatorics.PCF.Possible.le_pointwise: [propext, Classical.choice, Quot.sound]
 InfinitaryCombinatorics.Formalizations.FIMAD.finite_branch_intersections_bounded._simp_1_4: [propext, Quot.sound]
 InfinitaryCombinatorics.Formalizations.R0.no_trace_splitting_of_pairwise_finite: [propext, Classical.choice, Quot.sound]
+_private.InfinitaryCombinatorics.PCF.SizeReduction.0.InfinitaryCombinatorics.PCF.residuals.eq_def: []
 InfinitaryCombinatorics.Formalizations.A2.rigid_lower_bound._proof_1_10: [propext, Classical.choice, Quot.sound]
 InfinitaryCombinatorics.MADTheory.mad_iff_infinite_maximalOn: [propext]
 InfinitaryCombinatorics.Formalizations.A1.two_mul_tri: [propext, Quot.sound]
@@ -1358,6 +1373,7 @@ InfinitaryCombinatorics.SetIdeal.product_tukey_upper: [propext, Classical.choice
 InfinitaryCombinatorics.Forcing.DenseBasis.good_avoid: [propext, Classical.choice, Quot.sound]
 InfinitaryCombinatorics.Formalizations.A2.binary_fusion._proof_1_2: [propext, Quot.sound]
 InfinitaryCombinatorics.Formalizations.FIMAD.uniform_trace_coding._proof_1_2: [propext, Classical.choice, Quot.sound]
+InfinitaryCombinatorics.PCF.pastPairs.eq_1: []
 InfinitaryCombinatorics.Formalizations.Roitman.mad_iff: []
 InfinitaryCombinatorics.PCF.stationary_drop_guess: [propext, Classical.choice, Quot.sound]
 PcfProject.ScaleLength.mk.inj: []
@@ -2020,6 +2036,7 @@ InfinitaryCombinatorics.Formalizations.A2.canonicalColoring_on_copy: [propext, C
 InfinitaryCombinatorics.CoherentClubs.ladder_mad: [propext, Classical.choice, Quot.sound]
 InfinitaryCombinatorics.Formalizations.R0.predColumn_infinite: [propext, Classical.choice, Quot.sound]
 InfinitaryCombinatorics.Formalizations.Roitman.countable_AD_has_avoider: [propext, Classical.choice, Quot.sound]
+InfinitaryCombinatorics.PCF.pastPairs.eq_def: []
 InfinitaryCombinatorics.Formalizations.Roitman.hittingSet_finite: [propext, Classical.choice, Quot.sound]
 InfinitaryCombinatorics.PCF.gamma_select: [propext, Classical.choice, Quot.sound]
 InfinitaryCombinatorics.SetIdeal.product_ultra: [propext, Classical.choice, Quot.sound]
@@ -2226,6 +2243,7 @@ InfinitaryCombinatorics.Formalizations.R0.cellFinite_completion_any: [propext, C
 InfinitaryCombinatorics.PairColoring.monochromatic_pullback: []
 InfinitaryCombinatorics.SetIdeal.IsSubmeasure.singleton: [propext, Classical.choice, Quot.sound]
 InfinitaryCombinatorics.PCF.ultra_strict: [propext, Classical.choice, Quot.sound]
+InfinitaryCombinatorics.PCF.pastPairs.eq_2: []
 InfinitaryCombinatorics.Invariants.Generalized.splitting_bounds: [propext, Classical.choice, Quot.sound]
 InfinitaryCombinatorics.LevelTree.restrict_aronszajn: [propext, Classical.choice, Quot.sound]
 InfinitaryCombinatorics.PCF.OrdinalProduct.exact_of_ladders: [propext, Classical.choice, Quot.sound]
@@ -2360,6 +2378,7 @@ InfinitaryCombinatorics.PCF.pointwiseStrictDirectedBelow_succ_or_scale_or_locali
 InfinitaryCombinatorics.PairColoring.mk.injEq: [propext]
 InfinitaryCombinatorics.Formalizations.A1.rightPos_strictMono._proof_1_1: [propext, Quot.sound]
 InfinitaryCombinatorics.Formalizations.Roitman.gaps_finite_union._proof_1_1: [propext, Quot.sound]
+_private.InfinitaryCombinatorics.PCF.SizeReduction.0.InfinitaryCombinatorics.PCF.pastPairs.match_1.eq_1: []
 InfinitaryCombinatorics.LevelTree.extend_branch: [propext, Classical.choice, Quot.sound]
 InfinitaryCombinatorics.Invariants.Cichon.null_localization._proof_1_3: [propext, Quot.sound]
 InfinitaryCombinatorics.TBE.MADSlicing.almostSubset_sUnion_support: [propext, Classical.choice, Quot.sound]
@@ -2384,6 +2403,7 @@ _private.InfinitaryCombinatorics.PCF.OrdinalTrichotomy.0.InfinitaryCombinatorics
 InfinitaryCombinatorics.Formalizations.FIMAD.tracePattern.eq_1: [propext, Classical.choice, Quot.sound]
 InfinitaryCombinatorics.PairColoring.sym2Equiv._proof_5: [Quot.sound]
 PcfProject.Ideal.finiteSet_isProper: [propext, Classical.choice, Quot.sound]
+InfinitaryCombinatorics.PCF.complete_size_reduction: [propext, Classical.choice, Quot.sound]
 _private.InfinitaryCombinatorics.Bridges.Atlas.Shelah.0.InfinitaryCombinatorics.Atlas.BlocksAt.card: [Quot.sound]
 InfinitaryCombinatorics.Formalizations.FIMAD.Internal.Syntax.InductiveFormula.eq_1: [propext]
 InfinitaryCombinatorics.DisjointType.mk.injEq: [propext]
@@ -2801,6 +2821,7 @@ InfinitaryCombinatorics.Formalizations.FIMAD.almostDisjointnessNumber_le_continu
 InfinitaryCombinatorics.PCF.complete_projection: [propext, Classical.choice, Quot.sound]
 InfinitaryCombinatorics.TBE.PsiSpace.point.inj: []
 InfinitaryCombinatorics.Formalizations.FIMAD.FIStage.mk.injEq: [propext]
+_private.InfinitaryCombinatorics.PCF.SizeReduction.0.InfinitaryCombinatorics.PCF.residuals.match_1.eq_1: []
 InfinitaryCombinatorics.Invariants.splitting_distributivity: [propext, Classical.choice, Quot.sound]
 InfinitaryCombinatorics.PCF.below_le_of_directed: [propext, Classical.choice, Quot.sound]
 R0.FinSequence.nonempty: [propext, Classical.choice, Quot.sound]
@@ -3712,4 +3733,4 @@ InfinitaryCombinatorics.Invariants.risingSelector_strictMono: [propext, Classica
 InfinitaryCombinatorics.Forcing.Cohen.partition: [propext, Classical.choice, Quot.sound]
 InfinitaryCombinatorics.Formalizations.A2.delta_maximal._proof_1_3: [propext, Quot.sound]
 InfinitaryCombinatorics.Formalizations.R0.regularCode_injective._proof_1_1: [propext, Quot.sound]
-Kernel audit passed: 4605 declarations, 3310 theorem constants; axioms: [propext, Classical.choice, Quot.sound]
+Kernel audit passed: 4627 declarations, 3325 theorem constants; axioms: [propext, Classical.choice, Quot.sound]

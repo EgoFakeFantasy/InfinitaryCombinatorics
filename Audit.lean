@@ -291,6 +291,8 @@ run_elab do
     `InfinitaryCombinatorics.PCF.cut_obstruction,
     `InfinitaryCombinatorics.PCF.complete_projection,
     `InfinitaryCombinatorics.PCF.complete_projection_max,
+    `InfinitaryCombinatorics.PCF.complete_size_reduction_aux,
+    `InfinitaryCombinatorics.PCF.complete_size_reduction,
     `InfinitaryCombinatorics.PCF.ultra_tcf_indexed,
     `InfinitaryCombinatorics.PCF.directed_indexed,
     `InfinitaryCombinatorics.PCF.generator_indexed,
