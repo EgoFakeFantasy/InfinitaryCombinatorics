@@ -427,3 +427,22 @@ example {τ : Cardinal.{uCG}} (ht : τ.IsRegular) (hlt : Order.succ ℵ₀ < τ)
     (cofinalityPoints_stationary isRegular_aleph0 ht ((Order.lt_succ _).trans hlt)) Subset.rfl
 
 end ClubGuessingConsumers
+
+section MoreInvariants
+open Invariants
+universe uInv
+
+example : towerNumber.IsRegular ∧ distributivityNumber.IsRegular ∧
+    boundingNumber.IsRegular ∧ boundingNumber ≤ dominatingNumber.ord.cof :=
+  ⟨tower_regular,distributivity_regular,boundingNumber_regular,boundingNumber_le_cof_dominatingNumber⟩
+
+example : reapingNumber ≤ independenceNumber ∧ independenceNumber ≤ 𝔠 := independence_bounds
+example : boundingNumber ≤ permutationNumber ∧ permutationNumber ≤ 𝔠 := permutation_bounds
+
+open Invariants.Generalized in
+example (κ : Cardinal.{uInv}) (hk : κ.IsRegular) :
+    κ < b κ ∧ (b κ).IsRegular ∧ b κ ≤ (d κ).ord.cof ∧ b κ ≤ r κ ∧ s κ ≤ d κ :=
+  ⟨(domination_bounds hk).1,(domination_bounds hk).2.1,(domination_bounds hk).2.2.1,
+    splitting_bounds hk⟩
+
+end MoreInvariants

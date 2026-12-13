@@ -1,4 +1,4 @@
-ℹ [2845/2927] Replayed Formalizations.A1.Check
+ℹ [2866/2944] Replayed Formalizations.A1.Check
 info: Formalizations/A1/Check.lean:91:0: 'InfinitaryCombinatorics.Formalizations.A1.cantorPair_closedForm' depends on axioms: [propext, Quot.sound]
 info: Formalizations/A1/Check.lean:92:0: 'InfinitaryCombinatorics.Formalizations.A1.countable_convex_partition' depends on axioms: [propext,
  Classical.choice,
@@ -19,30 +19,9 @@ info: Formalizations/A1/Check.lean:97:0: 'InfinitaryCombinatorics.Formalizations
 info: Formalizations/A1/Check.lean:98:0: 'InfinitaryCombinatorics.Formalizations.A1.KA_implies_KAomegaOne' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-✔ [2943/2969] Built InfinitaryCombinatorics.PCF.Ladder (21s)
-✔ [2944/2969] Built InfinitaryCombinatorics.PCF.Universal (22s)
-✔ [2945/2969] Built InfinitaryCombinatorics.Bridges.PaperLib.FreeSet (24s)
-✔ [2946/2969] Built InfinitaryCombinatorics.PCF.Stabilization (23s)
-✔ [2947/2969] Built InfinitaryCombinatorics.PCF.PointwiseCover (23s)
-✔ [2948/2969] Built InfinitaryCombinatorics.Partitions.Bounds (21s)
-✔ [2949/2969] Built InfinitaryCombinatorics.PCF.ProgressiveGenerators (19s)
-✔ [2950/2969] Built InfinitaryCombinatorics.PCF.GeneratorSystem (20s)
-✔ [2951/2969] Built InfinitaryCombinatorics.PCF.SigmaComplete (21s)
-✔ [2952/2969] Built InfinitaryCombinatorics.PCF.Characteristic (22s)
-✔ [2953/2969] Built InfinitaryCombinatorics.PCF.GammaProduct (21s)
-✔ [2954/2969] Built InfinitaryCombinatorics.PCF.TransitiveGenerators (21s)
-✔ [2955/2969] Built InfinitaryCombinatorics.PCF.GammaBounds (21s)
-✔ [2956/2969] Built InfinitaryCombinatorics.PCF.GammaRepresentation (21s)
-✔ [2957/2969] Built InfinitaryCombinatorics.PCF.Covering (20s)
-✔ [2958/2969] Built InfinitaryCombinatorics.PCF.Refinement (19s)
-✔ [2959/2969] Built InfinitaryCombinatorics.PCF.CovPP (20s)
-✔ [2960/2969] Built InfinitaryCombinatorics.PCF.HistoryBound (20s)
-✔ [2961/2969] Built InfinitaryCombinatorics.PCF.Diversity (19s)
-✔ [2962/2969] Built InfinitaryCombinatorics.PCF.Matching (20s)
-✔ [2963/2969] Built InfinitaryCombinatorics.PCF.CoverCodes (18s)
-✔ [2964/2969] Built InfinitaryCombinatorics.PCF.Boxes (19s)
-✔ [2965/2969] Built InfinitaryCombinatorics.PCF.RevisedGCH (20s)
-✔ [2966/2969] Built InfinitaryCombinatorics.PCF.RevisedPower (20s)
-✔ [2967/2969] Built InfinitaryCombinatorics.PCF (18s)
-✔ [2968/2969] Built InfinitaryCombinatorics (27s)
-Build completed successfully (2969 jobs).
+✔ [2967/2973] Built InfinitaryCombinatorics.Invariants.Cofinality (20s)
+✔ [2968/2973] Built Formalizations.Classics.Cofinality (19s)
+✔ [2969/2973] Built InfinitaryCombinatorics.Invariants.Generalized (20s)
+✔ [2970/2973] Built Formalizations (20s)
+✔ [2972/2973] Built InfinitaryCombinatorics (26s)
+Build completed successfully (2973 jobs).

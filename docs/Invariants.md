@@ -23,3 +23,14 @@ Import `InfinitaryCombinatorics`. Names below are relative to `InfinitaryCombina
 ## Reading · 参考
 
 [Blass, Ultrafilters and Cardinal Characteristics](https://www.math.cmu.edu/~eschimme/Appalachian/BLASS.pdf) · [Cardona & Mejía, Localization and anti-localization cardinals](https://arxiv.org/abs/2305.03248) · [Cichoń diagram / Cichoń 图](SquareCichon.md).
+
+## Cofinalities, independence and permutations · 共尾度、独立族与置换
+
+* [Cofinality](../InfinitaryCombinatorics/Invariants/Cofinality.lean) proves regularity of 𝔟, 𝔱 and 𝔥, and 𝔟 ≤ cf(𝔡). The two results on bounding and dominating numbers use transitivity and witnessed minima for an arbitrary relation on one base.
+* [Generalized](../InfinitaryCombinatorics/Invariants/Generalized.lean) proves κ < 𝔟κ ≤ cf(𝔡κ), regularity of 𝔟κ, 𝔟κ ≤ 𝔯κ and 𝔰κ ≤ 𝔡κ for every infinite regular κ. The proof chooses two disjoint intervals at each stage, starting above all earlier endpoints. It identifies cofinal subsets of the initial ordinal with subsets of size κ.
+* [Independence](../InfinitaryCombinatorics/Invariants/Independence.lean) extends any independent family to a maximal one. Applied to the PaperLib family it gives a maximal independent family of size 2^κ on every infinite κ. On ω the finite Boolean combinations are unreaped, hence 𝔯 ≤ 𝔦 ≤ 𝔠.
+* [Permutations](../InfinitaryCombinatorics/Invariants/Permutations.lean) proves 𝔟 ≤ 𝔞ₚ ≤ 𝔠. Given fewer than 𝔟 permutations, bound their values and those of their inverses. Along each ray of a strictly increasing injection above these bounds, pair off successive points to obtain an involution eventually different from all the permutations.
+
+𝔟、𝔱、𝔥 均为正则基数，并有 𝔟 ≤ cf(𝔡)。对每个无限正则 κ，以初始序数作为底集，证明 κ < 𝔟κ ≤ cf(𝔡κ)、𝔟κ 的正则性、𝔟κ ≤ 𝔯κ 与 𝔰κ ≤ 𝔡κ。每步取两段互不相交的区间，起点严格超过所有旧端点。
+
+任意独立族都有极大扩张。将这一点用于基数划分库中的 PaperLib 构造，得到每个无限 κ 上大小为 2^κ 的极大独立族。在 ω 上考察所有有限布尔组合，得到 𝔯 ≤ 𝔦 ≤ 𝔠。对小于 𝔟 个置换同时控制正向与逆向函数，再把界以上的一条严格递增单射分解为射线，沿射线成对匹配便得到逃逸对合，从而 𝔟 ≤ 𝔞ₚ ≤ 𝔠。

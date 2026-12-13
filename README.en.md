@@ -58,7 +58,7 @@ On Windows, `./verify.ps1` checks the build, examples, main statements, axioms, 
 | StrongColoring | Disjoint blocks of arbitrary order type, separated rectangles, Pr₁ witnesses, surjective recoloring and monotonicity in block bounds |
 | Stationary sets and trees | [Approachability, guessing and tree structure](docs/Principles.md) including [Shelah club guessing](InfinitaryCombinatorics/Principles/ClubGuessing.lean), simultaneous reflection, diamond variants, antichain partitions, products, weak Kurepa trees and the [Suslin tree from diamond](InfinitaryCombinatorics/Principles/DiamondSuslin.lean) |
 | Filters and ideals | [Reductions, operations and ultrafilters](docs/Filters.md) including Katětov–Blass, Rudin–Blass, Tukey order, P-points, Q-points, Ramsey ultrafilters and Fubini products |
-| Cardinal characteristics | [Relational systems and comparisons](docs/Invariants.md) for Tukey reductions, towers, distributivity, groupwise density, localization and eventually different families |
+| Cardinal characteristics | [Relational systems and comparisons](docs/Invariants.md) for Tukey reductions, towers, distributivity, groupwise density, localization, independence, permutations and regular-cardinal extensions |
 | Partition | [Notation and proofs](docs/Partition.md) for finite-arity Ramsey and Erdős–Rado, Erdős–Dushnik–Miller, Sierpiński, Specker, Shelah’s cardinal sum, delta systems, free sets and polarized arrows |
 | Separability | Positive families of finite sets, SS, almost strong separability, elementary implications and preservation of FI failure under MAD extension |
 
