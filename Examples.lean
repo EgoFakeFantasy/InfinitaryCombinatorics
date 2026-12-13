@@ -582,3 +582,17 @@ example {I : Type} (x s : Set ℕ) :
       R0.Splits s x := splits_check x s
 
 end CohenValues
+
+section GoodnessConsumers
+open InfinitaryCombinatorics.Forcing Invariants
+
+example {I : Type} {F : Set (ℕ → ℕ)}
+    (h : Relational.Unbounded EventuallyLE F)
+    {v : ℕ → ℕ → Completion (Cohen.Poset I)} (hv : PartitionName v) :
+    ∃ x ∈ F, leStar (checkName _ x) v = ⊥ := by
+  have g : GoodAt EventuallyLE ℵ₁ (rowsValue eventualTest v) :=
+    Cohen.rows_good I eventualTest v hv
+  obtain ⟨x,hx,miss⟩ := g.unbounded (aleph_one_le_iff.mpr aleph0_lt_boundingNumber) h
+  exact ⟨x,hx,(leStar_ground x hv).trans miss⟩
+
+end GoodnessConsumers
