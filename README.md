@@ -18,7 +18,7 @@
 | 基数划分 | [统一记号与证明导航](docs/Partition.md)、[箭头演算](InfinitaryCombinatorics/Partitions/Calculus.lean) | 有限元 Ramsey 与 Erdős–Rado、Erdős–Dushnik–Miller、Sierpiński、Specker、Shelah 的幂集基数和、Δ 系统、自由集、极化与正规超滤子 |
 | 组合原则 | [驻集](InfinitaryCombinatorics/Principles/Stationary.lean)、[相干性](InfinitaryCombinatorics/Principles/Coherence.lean) | 非驻理想、Fodor、[后继基数驻集分拆](InfinitaryCombinatorics/Principles/Splitting.lean)、[◇⁻ 推出 ◇](InfinitaryCombinatorics/Principles/Diamond.lean)、贯穿唯一性 |
 | 树与 morass | [层树](InfinitaryCombinatorics/Principles/Trees.lean)、[简化 morass](InfinitaryCombinatorics/Principles/SimplifiedMorass.lean)、[反链封闭](InfinitaryCombinatorics/Principles/Sealing.lean)、[Martin 公理](InfinitaryCombinatorics/Principles/Martin.lean) | 特殊树、分裂树、morass 转移映射、有限支撑覆盖与 Kurepa 分支、[◇(S) 推出 Suslin 树](InfinitaryCombinatorics/Principles/DiamondSuslin.lean)、逐层可延伸的树在相应 MA 下有分支 |
-| 外部接口 | [Topology by Example](docs/TopologyByExample.md)、[Jensen](Jensen/README.md) | MAD 分片、驻集系统、补零二叉树，以及独立工具链上的 ZF ⊢ (◇ω₁)ᴸ、ZF+V=L ⊢ ◇ω₁、ZF ⊢ (□κ → □κ*)ᴸ 和 L 中 κ⁺ 以下的 J 层坍塌截点与 club |
+| 外部接口 | [Topology by Example](docs/TopologyByExample.md)、[Jensen](Jensen/README.md)、[Suslin 力迫](Suslin/README.md) | MAD 分片、驻集系统、补零二叉树，以及独立工具链上的 ZF ⊢ (◇ω₁)ᴸ、ZF+V=L ⊢ ◇ω₁、ZF ⊢ (□κ → □κ*)ᴸ 和 L 中 κ⁺ 以下的 J 层坍塌截点与 club |
 | PCF | [同层 PCF 使用说明](docs/PCF.md)、[模块入口](InfinitaryCombinatorics/PCF.lean) | 一般 progressive 乘积的谱最大元与逐点共尾数、闭生成元、传递生成元、有限覆盖、奇异基数与伪幂、幂集界下的谱插值、任意理想上的局部 PCF、cov–pp 定理（不可数正则 σ）与修正 GCH |
 
 ## 问题形式化项目
@@ -81,6 +81,6 @@ Windows 的 `./verify.ps1` 会完成构建、使用示例、主定理陈述检�
 
 ## 统一验收
 
-主库统一验收检查完整构建、公共接口示例、主定理陈述、全声明公理依赖及源码缺口；允许的公理仅为 `propext`、`Classical.choice`、`Quot.sound`。当前覆盖范围、声明数量、精确时间、源哈希和日志见 [验收清单](verification/manifest.json)。Jensen 子项目和外部仓库原生检查各自独立，均不计入主库清单。
+主库统一验收检查完整构建、公共接口示例、主定理陈述、全声明公理依赖及源码缺口；允许的公理仅为 `propext`、`Classical.choice`、`Quot.sound`。当前覆盖范围、声明数量、精确时间、源哈希和日志见 [验收清单](verification/manifest.json)。Jensen、Suslin 子项目和外部仓库原生检查各自独立，均不计入主库清单。
 
 定义和定理的适用条件见 [语义审查](docs/SEMANTIC_REVIEW.md)，模块入口见 [工具导航](docs/ROADMAP.md)。[Examples.lean](Examples.lean) 提供实际编译的使用示例；各问题的成果说明见 [Formalizations/](Formalizations/README.md)。

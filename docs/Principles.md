@@ -32,8 +32,8 @@ The approachability and diagonal coding arguments assume uncountable cofinality,
 
 对任意 S ⊆ ω₁，从 ◇(S) 逐层构造一棵可逐层延长且分裂的 Suslin 树。沿可数枚举延长旧节点，后继层加入两个分支，极限层穿过猜中的预稠密集。解码只读取已经完成的层。最后证明局部封闭条件，应用反链判据得到链条件。
 
-`DiamondOn.not_martin` rules out the corresponding instance of `MartinFor`. The result is a combinatorial implication in Lean. The two relative consistency arguments for the Suslin hypothesis are separate.
-`DiamondOn.not_martin` 排除相应的 `MartinFor` 实例。这是 Lean 中的组合蕴涵。Suslin 假设双向的相对一致性证明仍待完成。
+`DiamondOn.not_martin` rules out the corresponding instance of `MartinFor`. The result is a combinatorial implication in Lean. The [forcing subproject](../Suslin/README.md) proves Con(ZFC + SH) for the tree formulation. The opposite direction needs a model of the negation of that same sentence.
+`DiamondOn.not_martin` 排除相应的 `MartinFor` 实例。这是 Lean 中的组合蕴涵。[力迫子项目](../Suslin/README.md) 已证明树版本的 Con(ZFC + SH)。反向仍需构造同一闭句的反模型。
 
 ## Club guessing · Club 猜测
 
