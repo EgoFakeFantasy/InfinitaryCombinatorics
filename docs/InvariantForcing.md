@@ -56,6 +56,12 @@ Suslin 子项目和主库使用不同工具链。下表按版本区分上游证�
 No exact invariant separation is inferred here from an isolated generic real, the diagram, or a relative consistency implication with an unconstructed model.
 分离模型须在同一扩张中给出所需的基数保持、上下界和连续统计算。上述清单未把条件性接口计为已完成模型。
 
+## From conditions to names · 从条件到名称
+
+* [Chain conditions](../InfinitaryCombinatorics/Forcing/ChainCondition.lean) and [completion](../InfinitaryCombinatorics/Forcing/Completion.lean). Stronger conditions are smaller. σ-centered ⇒ σ-linked ⇒ Knaster ⇒ ccc. Regular lower sets form a complete Boolean algebra in the same universe. The dense cone map reflects compatibility even for a nonseparative preorder. 无须假设条件偏序可分离，布尔完备化可能识别等价条件。
+* [Preservation](../InfinitaryCombinatorics/Forcing/Preservation.lean). At a regular chain threshold κ, `ChainCondition.noCollapse` rules out a surjection name from a smaller ground index onto any ground set of size μ ≥ κ. `notCofinal` excludes shorter cofinal names when the ground cofinality is ≥ κ. 对 μ > κ 使用一致的坐标上界，允许 μ 奇异。共尾性结论以原共尾数为参数。
+* [Reading](../InfinitaryCombinatorics/Forcing/Reading.lean) and [Cohen names](../InfinitaryCombinatorics/Forcing/CohenNames.lean). A maximal antichain below a Boolean value gives countable reading under ccc. For [finite partial functions](../InfinitaryCombinatorics/Forcing/Cohen.lean) into ℕ the Δ-system argument proves Knaster. Every countable list of events has common countable support. `Supported.fresh` refines a compatible condition to force the event and a prescribed digit outside both supports. 可数支撑来自逐项读取的反链。新坐标还必须避开当前条件的有限定义域。
+
 ## Dependencies still needed · 后续依赖
 
 1. Boolean name estimates → a verified interpretation in the chosen extension semantics → value tables with matching lower and upper bounds. 布尔值估计在指定模型接口下需要解释定理。
