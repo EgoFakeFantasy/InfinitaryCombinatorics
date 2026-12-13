@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-12-13T19:40:56.4956058Z",
+  "checked_at_utc": "2026-12-13T19:51:19.9020474Z",
   "lean_toolchain": "leanprover/lean4:v4.30.0",
   "mathlib_revision": "c5ea00351c28e24afc9f0f84379aa41082b1188f",
   "build": "passed",
@@ -7,9 +7,9 @@
   "unfolded_R0_statements": "passed",
   "formalization_statements": "passed",
   "axiom_audit": "passed",
-  "declarations": 4254,
-  "theorem_constants": 3041,
-  "library_modules": 262,
+  "declarations": 4267,
+  "theorem_constants": 3053,
+  "library_modules": 263,
   "permitted_axioms": [
     "propext",
     "Classical.choice",
@@ -19,12 +19,12 @@
   "whitespace_scan": "passed",
   "module_coverage": "passed",
   "base_import_isolation": "passed",
-  "base_modules": 185,
+  "base_modules": 186,
   "R0_snapshot_hashes": "unchanged",
   "source_hashes": [
     {
       "path": "Audit.lean",
-      "sha256": "2b668ee5c1f4ffda8478f40320489860dcac31a2c05c9b9121a295078190f7b0"
+      "sha256": "4b942c008bb0750a8f7c8274ad12d76865f676757b4651060c90e871872d7e70"
     },
     {
       "path": "CheckFormalizations.lean",
@@ -32,7 +32,7 @@
     },
     {
       "path": "Examples.lean",
-      "sha256": "a4d9a52fba41cb83c7e03bcbaab3bba1853deec2c23b838319fba72ec1819227"
+      "sha256": "cc8145e29d2c1fa0947c3b530c02c0e72c6e859469e02f57a88e5d3cc9dc362f"
     },
     {
       "path": "Formalizations.lean",
@@ -164,7 +164,7 @@
     },
     {
       "path": "InfinitaryCombinatorics.lean",
-      "sha256": "d3acec5254050408e56f0ec627f38d8e5cb213a4f255d7600d1071d69dd29f35"
+      "sha256": "04dcae01c29d2823bbd4d0f0ca83ec6a9ac76c5720b2bc74714b5117435c6a6e"
     },
     {
       "path": "InfinitaryCombinatorics/AlmostContainment.lean",
@@ -837,6 +837,10 @@
     {
       "path": "InfinitaryCombinatorics/Principles/Square.lean",
       "sha256": "89e8321e9659901f415eeb8ef74eea68f15b6923363fb3b5a3bad246d8341d58"
+    },
+    {
+      "path": "InfinitaryCombinatorics/Principles/SquareApproachability.lean",
+      "sha256": "0b23db35ee20ba032781f71b6009ba7719a097eb264994c918d9f91f2b551726"
     },
     {
       "path": "InfinitaryCombinatorics/Principles/SquareReflection.lean",

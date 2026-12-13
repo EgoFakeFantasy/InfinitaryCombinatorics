@@ -519,3 +519,16 @@ example [WellFoundedLT X] (hc : Order.cof X ≠ ℵ₀)
   T.suslin_normalization hc hi hr hs
 
 end PruningConsumers
+
+section SquareAP
+open Ordinal
+universe uAP
+
+example {κ : Cardinal.{uAP}} (hk : ℵ₀ ≤ κ) (hw : WeakSquare κ) :
+    PCF.Approachability (Order.succ κ).ord.ToType := hw.approachability hk
+
+example {κ : Cardinal.{uAP}} (hk : ℵ₀ ≤ κ)
+    (h : ¬ PCF.Approachability (Order.succ κ).ord.ToType) : ¬ JensenSquare κ :=
+  fun hs => h (hs.approachability hk)
+
+end SquareAP

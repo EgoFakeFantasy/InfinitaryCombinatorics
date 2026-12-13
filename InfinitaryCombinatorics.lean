@@ -3,6 +3,7 @@ import InfinitaryCombinatorics.Principles.SpecialTree
 import InfinitaryCombinatorics.Principles.TreeStructure
 import InfinitaryCombinatorics.Principles.Normalization
 import InfinitaryCombinatorics.Principles.Approachability
+import InfinitaryCombinatorics.Principles.SquareApproachability
 import InfinitaryCombinatorics.Principles.Guessing
 import InfinitaryCombinatorics.Principles.ClubGuessing
 import InfinitaryCombinatorics.Principles.NSSaturation
