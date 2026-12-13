@@ -32,9 +32,9 @@ The approachability and diagonal coding arguments assume uncountable cofinality,
 
 对任意 S ⊆ ω₁，从 ◇(S) 逐层构造一棵可逐层延长且分裂的 Suslin 树。沿可数枚举延长旧节点，后继层加入两个分支，极限层穿过猜中的预稠密集。解码只读取已经完成的层。最后证明局部封闭条件，应用反链判据得到链条件。
 
-`DiamondOn.not_martin` rules out the corresponding instance of `MartinFor`. The [Suslin subproject](../Principles/Suslin/README.md) proves independence for a single tree sentence in YesMetaZFC. Diamond gives a counterexample in L. The MA extension of L satisfies the sentence. See `sh_consistency` and `sh_independent`.
+`DiamondOn.not_martin` rules out the corresponding instance of `MartinFor`. The [Suslin subproject](../Principles/Suslin/README.md) proves independence for a single tree sentence in YesMetaZFC. Diamond gives a counterexample in L. The MA extension of L satisfies the sentence. [Equivalence](../Principles/Suslin/Equivalence.lean) proves ZFC ⊢ SH(tree) ↔ SH(line) and transfers the models. See `sh_independent` and `line_independent`.
 
-`DiamondOn.not_martin` 排除相应的 `MartinFor` 实例。[Suslin 子项目](../Principles/Suslin/README.md) 在 YesMetaZFC 中证明同一个树版本闭句的独立性。L 中由钻石原理构造反例，L 的 MA 扩张满足该闭句。两侧一致性和不可推导性分别见 `sh_consistency` 和 `sh_independent`。
+`DiamondOn.not_martin` 排除相应的 `MartinFor` 实例。[Suslin 子项目](../Principles/Suslin/README.md) 在 YesMetaZFC 中证明同一个树版本闭句的独立性。L 中由钻石原理构造反例，L 的 MA 扩张满足该闭句。[Equivalence](../Principles/Suslin/Equivalence.lean) 证明 ZFC ⊢ SH(树) ↔ SH(线)，将两个模型转到线版本。两种表述的独立性分别见 `sh_independent` 和 `line_independent`。
 
 ## Club guessing · Club 猜测
 

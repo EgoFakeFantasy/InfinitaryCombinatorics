@@ -15,7 +15,9 @@ fi
 out=$(mktemp -d)
 trap 'rm -f "$out"/*.olean "$out"/*.olean.* "$out"/*.ir; rmdir "$out"' EXIT
 export LEAN_PATH="$lib:$out"
-for module in Tree Cone Branch Extension Martin Diamond Sequences Levels Rows Construction Sealing Countermodel Independence Suslin; do
+for module in Tree Cone Branch Extension Martin Diamond Sequences Levels Rows Construction Sealing Countermodel Independence \
+    Line Intervals Gaps Marks GapTree GapOrder LineToTree MaxChain RegularOpen Cuts \
+    ChainLine LineCCC Nonseparable Decisions TreeToLine Equivalence Suslin; do
   lean -o "$out/$module.olean" "$module.lean"
 done
 lean Audit.lean

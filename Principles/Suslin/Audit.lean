@@ -10,6 +10,13 @@ open InfinitaryCombinatorics.Suslin
 #check opposite_models
 #print axioms sh_consistency
 #print axioms sh_independent
+#check lineToTree
+#check treeToLine
+#check opposite_line_models
+#print axioms interval_equivalence
+#print axioms tree_iff_line
+#print axioms line_consistency
+#print axioms line_independent
 
 set_option maxHeartbeats 0 in
 open Lean Elab Command in
