@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-12-13T19:19:25.3579276Z",
+  "checked_at_utc": "2026-12-13T19:27:19.4968795Z",
   "lean_toolchain": "leanprover/lean4:v4.30.0",
   "mathlib_revision": "c5ea00351c28e24afc9f0f84379aa41082b1188f",
   "build": "passed",
@@ -7,9 +7,9 @@
   "unfolded_R0_statements": "passed",
   "formalization_statements": "passed",
   "axiom_audit": "passed",
-  "declarations": 4159,
-  "theorem_constants": 2961,
-  "library_modules": 255,
+  "declarations": 4177,
+  "theorem_constants": 2976,
+  "library_modules": 257,
   "permitted_axioms": [
     "propext",
     "Classical.choice",
@@ -19,12 +19,12 @@
   "whitespace_scan": "passed",
   "module_coverage": "passed",
   "base_import_isolation": "passed",
-  "base_modules": 178,
+  "base_modules": 180,
   "R0_snapshot_hashes": "unchanged",
   "source_hashes": [
     {
       "path": "Audit.lean",
-      "sha256": "8a8bb17b47fb4c595540e8216f44f1c9b55139181c29eb477df8156b6f51dd0e"
+      "sha256": "838dc9c6543cea43c82f78c24f9c88d4dae0fa47a35acbd85144f4836c8768bb"
     },
     {
       "path": "CheckFormalizations.lean",
@@ -32,7 +32,7 @@
     },
     {
       "path": "Examples.lean",
-      "sha256": "f9082b1cde88c832bc50b73f6b71073264c5945ab3937240a85984b57bd19410"
+      "sha256": "bf19ca9d64682f8046d4d6286a1a363a0b801d0684919c35a0aa008274f6b858"
     },
     {
       "path": "Formalizations.lean",
@@ -164,7 +164,7 @@
     },
     {
       "path": "InfinitaryCombinatorics.lean",
-      "sha256": "ae2267c5b7a5616e673712b7ffef8ffcdbb32d5daa03eac88a7a0f85d0237d2c"
+      "sha256": "df481aab9caf7eedececbedac2a5fe75e619e87e9b634374b2b22b3cc24d71c1"
     },
     {
       "path": "InfinitaryCombinatorics/AlmostContainment.lean",
@@ -297,6 +297,14 @@
     {
       "path": "InfinitaryCombinatorics/Filters/Summable.lean",
       "sha256": "94460adb464ab4d91789d426c414527e280e73c9c2bf2ff6fc69cdc648462550"
+    },
+    {
+      "path": "InfinitaryCombinatorics/Filters/TukeyMaximum.lean",
+      "sha256": "35d279cf6a16828e88d2f8237304aba69dd97e41be5d251543d7247a7b67ad1a"
+    },
+    {
+      "path": "InfinitaryCombinatorics/Filters/TukeyProduct.lean",
+      "sha256": "b40d9fbd1453475fb9dc7d3a82a6a008a7109e75ca5d3d2ee181185252093c01"
     },
     {
       "path": "InfinitaryCombinatorics/Filters/UltrafilterNumber.lean",

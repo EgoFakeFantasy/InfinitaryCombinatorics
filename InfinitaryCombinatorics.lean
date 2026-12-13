@@ -19,6 +19,7 @@ import InfinitaryCombinatorics.Filters.Preservation
 import InfinitaryCombinatorics.Filters.Summable
 import InfinitaryCombinatorics.Filters.Density
 import InfinitaryCombinatorics.Filters.Borel
+import InfinitaryCombinatorics.Filters.TukeyProduct
 import InfinitaryCombinatorics.Filters.UltrafilterNumber
 import InfinitaryCombinatorics.Invariants.PseudoIntersection
 import InfinitaryCombinatorics.Invariants.Groupwise

@@ -14,6 +14,8 @@ The public import is `InfinitaryCombinatorics`. Use `InfinitaryCombinatorics.Set
 | [Summable](../InfinitaryCombinatorics/Filters/Summable.lean) | Nonnegative finite weights give Fin = Exh. Properness requires exactly divergence of the total weight. / 对非负有限权，Fin = Exh，且为真理想当且仅当总权发散。 |
 | [Density](../InfinitaryCombinatorics/Filters/Density.lean) | The supremum of initial segment ratios gives a submeasure. Its Exh consists precisely of the sets of asymptotic density zero and is a proper tall P-ideal. / 初段比例的上确界给出次测度，其 Exh 恰好由自然密度为零的集合组成，是真 tall P 理想。 |
 | [Borel](../InfinitaryCombinatorics/Filters/Borel.lean) | Explicit closed pieces in Cantor space give Fσ for Fin and Fσδ for Exh. Hence Exh is analytic and coanalytic. / 在 Cantor 空间显式给出闭集分解，Fin 属于 Fσ，Exh 属于 Fσδ，因而 Exh 既解析又共解析。 |
+| [TukeyMaximum](../InfinitaryCombinatorics/Filters/TukeyMaximum.lean) | Binary products give joins of nonempty directed types. On every infinite X, an independent family yields a uniform ultrafilter of the type of finite subsets of 𝒫(X), above all filters on X. / 非空有向集的积给出 Tukey 上确界。对任意无限 X，从独立族构造一致超滤子，其型等于 𝒫(X) 上的有限子集序，支配 X 上的一切滤子。 |
+| [TukeyProduct](../InfinitaryCombinatorics/Filters/TukeyProduct.lean) | With a free first filter F on ω and proper second filter G, the Fubini product has type F × G^ω. A Fubini square has type F iff F dominates its countable power. / 首滤子 F 是 ω 上的自由滤子、G 为真滤子时，Fubini 积的型为 F × G^ω。Fubini 平方与 F 同型当且仅当 F 支配自己的可数幂。 |
 
 Properness is a separate predicate. The converse representation of every analytic P-ideal as Exh and the existence of special ultrafilters are separate problems.
 
