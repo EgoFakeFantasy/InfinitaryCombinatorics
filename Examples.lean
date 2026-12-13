@@ -256,6 +256,32 @@ example (hk : κ.IsSingular) (hl : κ.IsStrongLimit) :
   exact ppAt_bounds hk le_rfl
 end ProgressiveConsumers
 
+section OrdinalTrichotomyConsumers
+open PCF
+universe w₁
+
+example {I : Type w₁} [Infinite I] {J : PcfProject.Ideal I}
+    {θ : Cardinal.{w₁}} (hr : θ.IsRegular) (hs : Order.succ #I < θ)
+    {d : Point θ → I → Ordinal.{w₁}}
+    (inc : ∀ ⦃x y⦄, x < y → J.Eventually fun i => d x i < d y i) :
+    (∃ h : I → Ordinal.{w₁},
+      ((∀ x, J.Eventually fun i => d x i < h i) ∧
+        ∀ g : I → Ordinal.{w₁}, (J.Eventually fun i => g i < h i) →
+          ∃ x, J.Eventually fun i => g i < d x i) ∧
+      ∀ i, #I < (h i).cof) ∨
+    (∃ (S : I → Set Ordinal.{w₁}) (U : PcfProject.Ideal I),
+      (∀ i, #(S i) ≤ lift.{w₁+1} #I) ∧ U.IsUltrafilterDual ∧ PcfProject.Ideal.Le J U ∧
+      ∀ x, ∃ (g : I → Ordinal.{w₁}) (y : Point θ), (∀ i, g i ∈ S i) ∧
+        (U.Eventually fun i => d x i < g i) ∧ (U.Eventually fun i => g i < d y i)) ∨
+    (∃ g : I → Ordinal.{w₁}, ∀ x, ∃ y > x,
+      ¬ J.Small (fun i => g i < d y i ∧ ¬ g i < d x i)) := by
+  simpa only [OrdinalProduct.Good, OrdinalProduct.ExactUpper, OrdinalProduct.Upper,
+    OrdinalProduct.Chaotic, OrdinalProduct.LtMod, OrdinalProduct.Ugly, Cardinal.lift_succ,
+    Order.succ_le_iff, Order.lt_succ_iff] using
+      OrdinalProduct.shelah_trichotomy (J := J) (d := d) hr hs inc
+
+end OrdinalTrichotomyConsumers
+
 section CoveringConsumers
 open PCF
 universe r

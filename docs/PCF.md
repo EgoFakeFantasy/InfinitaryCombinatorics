@@ -103,6 +103,18 @@ $$
 
 旧单射版公开定理保留。新代码可优先使用不要求单射的版本。原谓词版 PCF/Internal 文件及其枚举转换已退出主库。旧接口不附带额外的闭性或传递性条件。
 
+## 序数函数的三分定理
+
+[OrdinalTrichotomy](../InfinitaryCombinatorics/PCF/OrdinalTrichotomy.lean) 的接口在 `PCF.OrdinalProduct` 下。与上面的有向性分类不同，`shelah_trichotomy` 处理无限集 I 上的任意理想 J、正则 θ > |I|⁺ 和模 J 严格递增的 θ 长序数函数列 f，不要求 2^|I| < θ。结论是以下三者至少一个成立：
+
+- `Good`：存在精确上界 h，每个坐标均满足 cf(h(i)) > |I|。这里精确是指每个严格低于 h 的函数都严格低于某一项，两个比较都在模 J 意义下。
+- `Chaotic`（Bad）：每个坐标可固定至多 |I| 个序数，同时固定一个延伸 J 的对偶滤子的超滤子。对每一项，都有从这些固定集合取值的函数，在该超滤子下严格介于该项与另一项之间。
+- `Ugly`：存在一个 g，使得比较集 {i | g(i) < f(x,i)} 不模 J 稳定。`not_ugly_iff` 给出逐个 g 最终模 J 相等的表述。
+
+`good_iff_projects` 和 `good_iff_not_chaotic_not_ugly` 允许任意共尾度大于 |I|⁺ 的线序和参数 κ > |I|：好界要求各坐标共尾度至少 κ，混沌见证的坐标集大小严格小于 κ。`cof_eq_succ_of_cut` 在超滤子下证明，若无端点的切割能避开所有上述 |I| 大小的坐标网格，且左共尾度大于 |I|，则左共尾度等于 |I|⁺。切割与避网格条件是该推论的假设，不包含力迫构造。
+
+参见 [Kojman–Shelah, *Fallen Cardinals*, Theorem 1.5 和 Lemma 2.11](https://shelah.logic.at/files/181328/720.pdf#page=4) 及 [Abraham–Magidor, *Cardinal Arithmetic*, §2，定理 2.13、2.15 和习题 2.27](https://www.winterschool.eu/files/3-Cardinal_Arithmetic.pdf)。
+
 ## 无空隙
 
 [NoHoles](../InfinitaryCombinatorics/PCF/NoHoles.lean) 的 `no_holes_indexed` 要求各坐标正则，|I| < a(i)，且每个满足 2^|I| < ρ ≤ a(i) 的正则 ρ 都在值域里。若 μ 属于谱，θ 正则且 2^|I| < θ ≤ μ，则 θ 也属于谱。

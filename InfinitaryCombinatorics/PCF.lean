@@ -8,5 +8,6 @@ import InfinitaryCombinatorics.PCF.Reflection
 import InfinitaryCombinatorics.PCF.DiagonalScale
 import InfinitaryCombinatorics.PCF.PointwiseCover
 import InfinitaryCombinatorics.PCF.TransitiveGenerators
+import InfinitaryCombinatorics.PCF.OrdinalTrichotomy
 import InfinitaryCombinatorics.PCF.Pseudopower
 import InfinitaryCombinatorics.PCF.RevisedPower
