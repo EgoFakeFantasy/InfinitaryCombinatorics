@@ -1,4 +1,4 @@
-import R0.Main
+import R0.SplittingNumber
 import Mathlib.Data.Set.Countable
 
 /-!

@@ -1,3 +1,4 @@
+import InfinitaryCombinatorics
 import Formalizations
 
 /-! Statement checks: restates the main formalization results with their definitions unfolded, so
@@ -275,3 +276,38 @@ example (hs : omegaSplittingNumber = Cardinal.aleph 1)
 #print axioms consequences_of_bmz_configuration
 #print axioms exists_fi_mad_of_a_lt_s
 end FIMADAcceptance
+
+section ClassicalChecks
+open InfinitaryCombinatorics InfinitaryCombinatorics.Invariants
+open InfinitaryCombinatorics.Formalizations.Classics
+example : boundingNumber.IsRegular := bounding_regular
+example : boundingNumber ≤ dominatingNumber.ord.cof := bounding_le_cof_dominating
+example : boundingNumber ≤ reapingNumber := bounding_le_reaping
+example : omegaSplittingNumber ≤ dominatingNumber := omegaSplitting_le_dominating
+example : R0.splittingNumber ≤ dominatingNumber := splitting_le_dominating
+example {A : Set (Set ℕ)} (ha : R0.AlmostDisjoint A) :
+    InfinitaryCombinatorics.MAD A ↔
+      ∀ U : ℕ → Set (ℕ ⊕ A), (∀ i, Psi.Open (U i)) → (∀ i, (U i).Nonempty) →
+        ∃ p, ∀ V, Psi.Open V → p ∈ V → {i | (U i ∩ V).Nonempty}.Infinite :=
+  Psi.mad_iff_pseudocompact ha
+end ClassicalChecks
+
+section RoitmanChecks
+open InfinitaryCombinatorics.Invariants InfinitaryCombinatorics.MADTheory
+open InfinitaryCombinatorics.Formalizations.Roitman
+
+example (D : Set (ℕ → ℕ)) (hd : ∀ f : ℕ → ℕ, ∃ g ∈ D, ∃ N, ∀ n ≥ N, f n ≤ g n) (hs : #D = ℵ₁) :
+    ∃ A : Set (Set ℕ), ((A.Infinite ∧ (∀ a ∈ A, a.Infinite) ∧
+      ∀ a ∈ A, ∀ b ∈ A, a ≠ b → (a ∩ b).Finite) ∧
+      ∀ x : Set ℕ, x.Infinite → ∃ a ∈ A, (x ∩ a).Infinite) ∧ #A = ℵ₁ :=
+  dominating_to_mad hd hs
+
+example (h : dominatingNumber = ℵ₁) : almostDisjointnessNumber = ℵ₁ :=
+  a_eq_aleph_one_of_d_eq_aleph_one h
+
+example (h : dominatingNumber = ℵ₁) :
+    ∃ A : Set (Set ℕ), InfinitaryCombinatorics.MAD A ∧ #A = ℵ₁ ∧ ¬ R0.FinIntersecting A :=
+  exists_nonFI_mad_of_d_eq_aleph_one h
+
+#print axioms exists_nonFI_mad_of_d_eq_aleph_one
+end RoitmanChecks

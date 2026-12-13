@@ -12,7 +12,7 @@
     "sha256": "c4aa12d68ed1787e6cbf2f82ad99937cc8283b80c8ff3d8f7a1e929ba5f7c77e"
   },
   {
-    "path": "R0/Main.lean",
+    "path": "Formalizations/R0/SnapshotMain.lean",
     "sha256": "bbb4f5c85cab201c8c8783483c53a8b9ec505394fe9831be7aeb830928cd8143"
   },
   {
@@ -24,7 +24,7 @@
     "sha256": "5af6cedc2f76253cb9b2de643ddaacf8f4467254f05e5147686695ddcd9b44ee"
   },
   {
-    "path": "R0/TreeConstruction.lean",
+    "path": "Formalizations/R0/SnapshotTreeConstruction.lean",
     "sha256": "0e25aea41dff983ba7fb796f33bc16ac03ca5ee309fd420c44dfaf8401dd1208"
   }
 ]

@@ -27,8 +27,18 @@ try {
   $icQueue = [Collections.Generic.Queue[string]]::new()
   $icSeen = [Collections.Generic.HashSet[string]]::new()
   $icQueue.Enqueue('InfinitaryCombinatorics')
-  $icQueue.Enqueue('Formalizations')
-  while ($icQueue.Count -gt 0) {
+  $icBaseChecked = $false
+  while ($icQueue.Count -gt 0 -or -not $icBaseChecked) {
+    if ($icQueue.Count -eq 0) {
+      foreach ($icName in $icSeen) {
+        if ($icName -match '^(Formalizations(\.|$)|R0$|R0\.(Main|TreeConstruction)$)') {
+          throw "Base module imports paper code: $icName"
+        }
+      }
+      $icBaseCount = $icSeen.Count
+      $icBaseChecked = $true
+      $icQueue.Enqueue('Formalizations')
+    }
     $icModule = $icQueue.Dequeue()
     if (-not $icSeen.Add($icModule)) { continue }
     $icText = Get-Content -LiteralPath $icModules[$icModule] -Raw
@@ -49,6 +59,9 @@ try {
   if ($LASTEXITCODE -ne 0) { throw 'Library build failed' }
   & lake env lean Examples.lean 2>&1 | Tee-Object -FilePath 'verification/examples.log'
   if ($LASTEXITCODE -ne 0) { throw 'Consumer examples failed' }
+  if (-not (Select-String -LiteralPath 'verification/examples.log' -Pattern 'Base import isolation passed' -Quiet)) {
+    throw 'Base import isolation check missing'
+  }
   & lake env lean CheckR0.lean 2>&1 | Tee-Object -FilePath 'verification/r0-statements.log'
   if ($LASTEXITCODE -ne 0) { throw 'Unfolded R0 statements failed' }
   & lake env lean CheckFormalizations.lean 2>&1 | Tee-Object -FilePath 'verification/formalizations-statements.log'
@@ -85,6 +98,8 @@ try {
     forbidden_construct_scan = 'passed'
     whitespace_scan = 'passed'
     module_coverage = 'passed'
+    base_import_isolation = 'passed'
+    base_modules = $icBaseCount
     R0_snapshot_hashes = 'unchanged'
     source_hashes = @($icFiles | Sort-Object | ForEach-Object {
       @{path=$_; sha256=(Get-FileHash -LiteralPath $_ -Algorithm SHA256).Hash.ToLowerInvariant()}
@@ -95,5 +110,3 @@ try {
 } finally {
   Set-Location -LiteralPath $icOriginalLocation
 }
-
-

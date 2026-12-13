@@ -4,6 +4,8 @@
 
 This Lean 4 and mathlib library provides reusable definitions and theorems for almost disjoint families, splitting, colorings, disjoint types and ordinal ladders.
 
+The [square and cardinal characteristics guide](docs/SquareCichon.md) covers the special Aronszajn tree from weak square, the ladder construction for MAD families, scale points on well orders, and the generating inequalities and two equalities of Cichoń’s diagram. The [Jensen subproject](Jensen/README.md) checks object-language proofs separately against YesMetaZFC.
+
 ## Formalizations
 
 [Formalizations/](Formalizations/README.md) lists applications with sources, proofs and verification instructions. `lake build` builds both layers. Library users can import just `InfinitaryCombinatorics`. `CheckFormalizations.lean` checks the expanded application statements, which also enter the common axiom audit.

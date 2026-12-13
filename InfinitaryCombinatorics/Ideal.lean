@@ -1,5 +1,5 @@
 import InfinitaryCombinatorics.AlmostContainment
-import R0.Main
+import R0.SplittingNumber
 
 /-! Almost disjoint (AD) families, the ideal they generate together with the finite sets, MAD and
 nowhere MAD families, and properness of the ideal of an infinite AD family. -/
@@ -122,6 +122,3 @@ theorem nowhereMAD_not_MAD {A : Set (Set X)} (hA : R0.AlmostDisjoint A)
   exact hyaInf (hya a ha)
 
 end InfinitaryCombinatorics
-
-
-

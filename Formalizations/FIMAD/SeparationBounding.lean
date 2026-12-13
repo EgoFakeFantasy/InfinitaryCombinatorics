@@ -9,21 +9,9 @@ open Set Cardinal
 open _root_.R0 (Node node wordPrefix node_injective nodeEquivNat)
 open InfinitaryCombinatorics.Formalizations.R0 (branch branch_infinite branch_inter_finite branch_injective)
 
-lemma countable_functions_bounded {F : Set (ℕ → ℕ)} (hF : F.Countable) :
-    ∃ g, ∀ f ∈ F, EventuallyLE f g := by
-  classical
-  obtain ⟨e, he⟩ := countable_iff_exists_subset_range.mp hF
-  refine ⟨fun n => (Finset.range (n + 1)).sup (fun i => e i n), ?_⟩
-  intro f hf
-  obtain ⟨i, rfl⟩ := he hf
-  exact ⟨i, fun n hn => Finset.le_sup (f := fun j => e j n) (Finset.mem_range.mpr (by omega))⟩
-
-lemma aleph0_lt_boundingNumber : ℵ₀ < boundingNumber := by
-  obtain ⟨F, hF, hc⟩ := csInf_mem unboundedCardinals_nonempty
-  change ℵ₀ < sInf unboundedCardinals
-  rw [← hc]
-  by_contra hn
-  exact hF (countable_functions_bounded (Cardinal.le_aleph0_iff_set_countable.mp (le_of_not_gt hn)))
+export InfinitaryCombinatorics.Invariants (
+  countable_functions_bounded
+  aleph0_lt_boundingNumber)
 
 /-- A monotone envelope whose diagonal iterates absorb every eventually
 bounded recurrence, regardless of its starting point. -/

@@ -1,4 +1,5 @@
 import InfinitaryCombinatorics
+import Lean
 
 /-! Consumer checks: these statements deliberately spell out the intended public semantics. -/
 open Set Cardinal InfinitaryCombinatorics
@@ -58,17 +59,11 @@ example {X : Type*} {A B : Set (Set X)} (hA : ¬ R0.FinIntersecting A)
     (hAB : A ⊆ B) (hB : MAD B) : MAD B ∧ ¬ R0.FinIntersecting B :=
   nonFI_mad_extension hA hAB hB
 
-example : ∃ A : Set (Set ℕ), R0.AlmostDisjoint A ∧
-    ¬ R0.FinIntersecting A ∧ #A = R0.splittingNumber :=
-  R0.exists_non_finIntersecting_ad_of_size_splittingNumber
-
 #check Pr1Witness
 #check TypeGuessing
 #check DeltaRegressive
 #check HasChromaticNumber
 #check Directed.HasDichromaticNumber
-#check R0.nonFinIntersectingNumber_eq_splittingNumber
-
 
 example (S : Set (Set ℕ)) (hS : S.Countable) :
     ∃ i : Set ℕ, i.Infinite ∧ ∀ s ∈ S, ¬ ((i ∩ s).Infinite ∧ (i \ s).Infinite) :=
@@ -79,3 +74,132 @@ example {X : Type*} (A : Set (Set X)) (hA : A.Countable) : R0.FinIntersecting A 
 
 example : ℵ₁ ≤ R0.splittingNumber ∧ R0.splittingNumber ≤ 2 ^ ℵ₀ :=
   ⟨aleph_one_le_splittingNumber, splittingNumber_le_continuum⟩
+
+/- Test the actual transitive imports of a base-only consumer. -/
+open Lean Elab Command in
+run_elab do
+  let env ← getEnv
+  for m in env.header.moduleNames do
+    if (`Formalizations).isPrefixOf m || (`YesMetaZFC).isPrefixOf m ||
+        m == `R0 || m == `R0.Main || m == `R0.TreeConstruction then
+      throwError "Paper import in public library: {m}"
+  logInfo "Base import isolation passed"
+
+section
+universe u
+variable {X : Type u} {J : SetIdeal X}
+
+example (F : Filter X) : SetIdeal.dual (SetIdeal.ofFilter F) = F :=
+  SetIdeal.dual_ofFilter F
+
+example (h : SetIdeal.Admissible J) : SetIdeal.additivity J ≤ SetIdeal.cofinality J :=
+  (SetIdeal.add_le_non h).trans (SetIdeal.non_le_cof h.1)
+
+example (s : Set X) (h : SetIdeal.Positive J s) :
+    ∃ U : SetIdeal X, U.IsUltrafilterDual ∧ PcfProject.Ideal.Le J U ∧ s ∈ SetIdeal.dual U :=
+  (SetIdeal.positive_iff_ultra J s).mp h
+
+example {A : Set (Set X)} (h : R0.AlmostDisjoint A) :
+    MAD A ↔ ∀ s : Set X, s.Infinite → ∃ t ⊆ s, t.Infinite ∧ InIdeal A t :=
+  MADTheory.mad_iff_tall h
+
+example {A : Set (Set X)} (h : MADTheory.Tight A) : MAD A :=
+  h.weaklyTight.mad
+
+example [Infinite X] : PairPartition X Bool ℵ₀ := pairPartition_aleph0 X Bool
+example {s : Set X} [LinearOrder X] [NoMaxOrder X] (h : DiamondOn s) (x : X) :
+    2 ^ #(Iic x) ≤ #X := h.power_bound x
+
+-- These assignments check the universe without raising the index or the values.
+example : Type u := SetIdeal X
+example (a : X → Cardinal.{u}) : Type u := PCF.Section a
+example (a : X → Cardinal.{u}) : Type u := PCF.ClosedSection a
+example (a : X → Cardinal.{u}) (f : PCF.ClosedSection a) (i : X) : Type u := PCF.Cut f i
+example : Type u := PCF.Hull.HullCode X
+example : Type u := X → PCF.Hull.HullCode X
+example (a : X → Cardinal.{u}) (κ : Cardinal.{u}) : Type u :=
+  PCF.LocalizedScaleSupport a (PCF.belowIdeal a κ) κ
+example (κ : Cardinal.{u}) (hκ : κ.IsRegular) (U : SetIdeal X) (hu : U.IsUltrafilterDual) :
+    ∃ θ : Cardinal.{u}, θ.IsRegular ∧
+      PcfProject.HasTrueCofinality (PCF.frame (fun _ : X => κ) U) (PCF.length θ) :=
+  PCF.ultra_tcf_indexed (fun _ => hκ) hu
+example (κ : Cardinal.{u}) : Type u := PCF.Point κ
+example (a : X → Cardinal.{u}) (J : SetIdeal X) : Type u := PcfProject.ProductElement (PCF.frame a J)
+example [Finite X] (a : X → Cardinal.{u}) (h : ∀ x, (a x).IsRegular) (κ : Cardinal.{u}) :
+    PCF.Possible a κ ↔ ∃ x, a x = κ := PCF.finite_possible_iff a h κ
+
+example (κ : Cardinal.{0}) (hk : κ.IsRegular) : ¬ PCF.Possible (fun _ : Empty => κ) κ := by
+  rw [PCF.finite_possible_iff _ (fun _ => hk)]
+  rintro ⟨i,_⟩
+  exact nomatch i
+end
+
+example : ℵ₁ ≤ Invariants.pseudoIntersectionNumber ∧ Invariants.pseudoIntersectionNumber ≤
+    R0.splittingNumber := Invariants.pseudo_bounds
+example : ℵ₁ ≤ Invariants.boundingNumber ∧ Invariants.boundingNumber ≤
+    MADTheory.almostDisjointnessNumber ∧ MADTheory.almostDisjointnessNumber ≤ 𝔠 :=
+  Invariants.almostDisjointness_bounds
+
+-- The repeated-label example cannot use an injective enumeration.
+example (κ : Cardinal.{0}) (hr : κ.IsRegular) (hp : 2 ^ #ℕ < κ) :
+    ∃ S : Set ℕ, PCF.Jump (fun _ : ℕ => κ) S κ :=
+  (PCF.possible_iff_jump (fun _ => hr) (fun _ => hp)).mp
+    (PCF.possible_coordinate _ (fun _ => hr) 0)
+
+section NewConsumers
+universe w
+variable {I : Type w} [Infinite I] {a : I → Cardinal.{w}}
+
+example (ha : Function.Injective a) (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, 2 ^ #I < a i)
+    {θ : Cardinal.{w}} (ht : PCF.Possible a θ) :
+    ∃ b : Set I, PCF.Generates a θ b ∧ ¬ (PCF.belowIdeal a θ).Small b ∧
+      PcfProject.HasTrueCofinality (PCF.frame a ((PCF.belowIdeal a θ).localize b))
+        (PCF.length θ) := PCF.generator_scale ha hr hp ht
+
+example (ha : Function.Injective a) (hr : ∀ i, (a i).IsRegular) (hmin : ∀ i, #I < a i)
+    (hc : ∀ i (ρ : Cardinal.{w}), ρ.IsRegular → 2 ^ #I < ρ → ρ ≤ a i → ρ ∈ range a)
+    {θ μ : Cardinal.{w}} (ht : θ.IsRegular) (hp : 2 ^ #I < θ) (hle : θ ≤ μ)
+    (hm : PCF.Possible a μ) : PCF.Possible a θ :=
+  PCF.no_holes_above_power ha hr hmin hc ht hp hle hm
+
+example {A : Set (Set ℕ)} (ha : MAD A) :
+    ∃ Y, ¬ InIdeal A Y ∧ ∃ L : Set ℕ → ℕ, ∀ n : ℕ, ∀ S ⊆ Y, ¬ InIdeal A S →
+      {a ∈ A | L a = n ∧ (a ∩ S).Infinite}.Infinite := MADTheory.slicing ha
+
+example [LinearOrder I] [WellFoundedLT I] [SuccOrder I] [NoMaxOrder I]
+    (h : #I = ℵ₁) (T : TBE.BinarySouslinTree I) :
+    T.tree.Suslin ∧ ¬ MartinFor I (I × T.nodes) :=
+  ⟨T.suslin h, T.not_martin h⟩
+end NewConsumers
+
+section SquareConsumers
+open Invariants Invariants.Cichon SetIdeal
+universe v
+variable {κ : Cardinal.{v}}
+
+example : WeakSquare (ℵ₀ : Cardinal.{v}) := jensenSquare_aleph0.weak le_rfl
+
+example (hk : ℵ₀ ≤ κ) (h : JensenSquare κ) :
+    ¬ TreeProperty (Order.succ κ).ord.ToType := fun tp => tp.not_weakSquare hk (h.weak hk)
+
+example {J : Type v} [LinearOrder J] {a : J → Cardinal.{v}} (ha : PCF.Factors a κ)
+    (F : PCF.TailScale a (PCF.Point (Order.succ κ))) (hk : ℵ₀ ≤ κ) (hw : WeakSquare κ) :
+    ¬ Stationary {δ | PCF.BadAt F.seq δ} :=
+  fun hs => (PCF.bad_iff_stationary _).mpr hs (F.good_of_weakSquare ha hk hw)
+
+example : additivity category = min boundingNumber (covering category) := add_category_eq
+example : cofinality category = max dominatingNumber (uniformity category) := cof_category_eq
+example : additivity nullIdeal ≤ additivity category ∧ cofinality category ≤ cofinality nullIdeal :=
+  ⟨add_null_le_add_category,cof_category_le_cof_null⟩
+example (s : Set (ℕ → Bool)) : category.Small s ↔ IsMeagre s := Iff.rfl
+example (s : Set (ℕ → Bool)) : nullIdeal.Small s ↔ law s = 0 := Iff.rfl
+example {X I : Type v} [LinearOrder X] [WellFoundedLT X] [Nonempty X] [NoMaxOrder X]
+    [LinearOrder I] {a : I → Cardinal.{v}} {θ : Cardinal.{v}} (F : PCF.TailScale a X)
+    (ha : PCF.Factors a κ) (hx : κ ≤ #X) (hr : θ.IsRegular) (hi : #I < θ)
+    (hcf : θ < Order.cof X) (h : PCF.OrderedTransfer X I κ θ) :
+    Stationary {δ : X | Order.cof (Iio δ) = θ ∧ ¬ PCF.GoodAt F.seq δ} := by
+  intro D hd
+  obtain ⟨δ,⟨hc,_,hn⟩,hm⟩ :=
+    F.stationary_bad_of_transfer (fun i => (ha.below i).le) hx hr hi hcf h D hd
+  exact ⟨δ,⟨hc,hn⟩,hm⟩
+end SquareConsumers

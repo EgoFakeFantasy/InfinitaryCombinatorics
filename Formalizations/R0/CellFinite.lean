@@ -1,3 +1,6 @@
+import Mathlib.Order.Interval.Finset.Nat
+import Mathlib.Order.Interval.Finset.Basic
+import Mathlib.Data.Finset.Max
 import Formalizations.R0.CountableCompletion
 
 /-! `ℵ₀ < a`, and cell-finite relative completion on countably infinite ground sets (paper Lemma

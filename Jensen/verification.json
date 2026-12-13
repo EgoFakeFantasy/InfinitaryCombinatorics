@@ -1,0 +1,53 @@
+{
+  "revision": "269c978a279e123ff328a7a5b0c684a798335567",
+  "checked_at_utc": "2026-12-13T14:20:35.0863016Z",
+  "files": [
+    {
+      "path": "Audit.lean",
+      "sha256": "90A58B2F52816BC4A3389448FA86966BE94CDF8B82DF32BA01EDDC35AF2F147D"
+    },
+    {
+      "path": "Jensen.lean",
+      "sha256": "626C7850559DFACF46922DBB3EB032ACFEC5E789F3311573D40A1301F02E7966"
+    },
+    {
+      "path": "Thinning.lean",
+      "sha256": "4F19F2E472FA809FE37EB2AF78521F5B5552D7A1F445A06BE2D895EA7FD22FBB"
+    },
+    {
+      "path": "Transitions.lean",
+      "sha256": "03D7FEA09A32C3A0C5EA76D138017D96A79E31F63B53FDFBE21B9C8ECECFA355"
+    },
+    {
+      "path": "System.lean",
+      "sha256": "74BE2AC7E4802308F50DB27B2E109A0C0F5D9504438C15F037B33180E6E02A8A"
+    },
+    {
+      "path": "CollapseLevels.lean",
+      "sha256": "7106B2D3784497D778625EEEC07ABA952568C4F3A876973390F97B163F6EB274"
+    },
+    {
+      "path": "lakefile.toml",
+      "sha256": "45D50F4F73DB12997BB99C61F843C4227A641C707E1CBCE1B04F205633494567"
+    },
+    {
+      "path": "lean-toolchain",
+      "sha256": "3AAC669C7A910EC2389F4E4F921B605ADF6EBF2D1E0C9B9CD0BE4D33F3F5DB71"
+    },
+    {
+      "path": "verify.ps1",
+      "sha256": "0C59BABE8A1386142233041CC3109FE6BBFDA537FB4792EBF06B6A51FC0765E1"
+    }
+  ],
+  "report": [
+    "Kernel replayed the closure proposition of YesMetaZFC.SetTheory.Axioms.emptySet._native.native_decide.ax_1",
+    "Kernel replayed the closure proposition of YesMetaZFC.SetTheory.Axioms.extensionality._native.native_decide.ax_1",
+    "Kernel replayed the closure proposition of YesMetaZFC.SetTheory.Axioms.foundation._native.native_decide.ax_1",
+    "Kernel replayed the closure proposition of YesMetaZFC.SetTheory.Axioms.infinity._native.native_decide.ax_1",
+    "Kernel replayed the closure proposition of YesMetaZFC.SetTheory.Axioms.pairing._native.native_decide.ax_1",
+    "Kernel replayed the closure proposition of YesMetaZFC.SetTheory.Axioms.powerSet._native.native_decide.ax_1",
+    "Kernel replayed the closure proposition of YesMetaZFC.SetTheory.Axioms.union._native.native_decide.ax_1",
+    "Kernel replayed the closure proposition of YesMetaZFC.SetTheory.Axioms.choice._native.native_decide.ax_1",
+    "Checked 98 Jensen theorems and 8 external closure propositions"
+  ]
+}

@@ -1,0 +1,23 @@
+name = "icJensen"
+version = "0.3.0"
+defaultTargets = ["Jensen", "Thinning", "Transitions", "System", "CollapseLevels"]
+
+[[lean_lib]]
+name = "Jensen"
+
+[[lean_lib]]
+name = "Thinning"
+
+[[lean_lib]]
+name = "Transitions"
+
+[[lean_lib]]
+name = "System"
+
+[[lean_lib]]
+name = "CollapseLevels"
+
+[[require]]
+name = "YesMetaZFC"
+git = "https://github.com/EgoFakeFantasy/YesMetaZFC.git"
+rev = "269c978a279e123ff328a7a5b0c684a798335567"

@@ -7,42 +7,15 @@ contradiction. -/
 namespace InfinitaryCombinatorics.Formalizations.FIMAD
 open Set Cardinal
 
-/-- Weak separation uses infinite/finite intersection, not almost containment. -/
-def WeaklySeparable (A : Set (Set ℕ)) : Prop :=
-  ∀ B ⊆ A, ∃ X : Set ℕ, ∀ a ∈ A, (a ∩ X).Infinite ↔ a ∈ B
-
-def unboundedCardinals : Set Cardinal :=
-  {κ | ∃ F : Set (ℕ → ℕ), (¬ ∃ g, ∀ f ∈ F, EventuallyLE f g) ∧ #F = κ}
-
-noncomputable def boundingNumber : Cardinal := sInf unboundedCardinals
-
-lemma unboundedCardinals_nonempty : unboundedCardinals.Nonempty := by
-  refine ⟨#(Set.univ : Set (ℕ → ℕ)), Set.univ, ?_, rfl⟩
-  rintro ⟨g,hg⟩
-  obtain ⟨N,hN⟩ := hg (fun n => g n+1) (mem_univ _)
-  have hh : g N+1 ≤ g N := hN N le_rfl
-  omega
-
-lemma bounding_of_card_lt {U : Set (Set ℕ)} (h : #U < boundingNumber) : Bounding U := by
-  intro f
-  have hb : ∃ g, ∀ v ∈ range f, EventuallyLE v g := by
-    by_contra hn
-    have hc : boundingNumber ≤ #(range f) := csInf_le' ⟨range f,hn,rfl⟩
-    exact (not_le_of_gt h) (hc.trans Cardinal.mk_range_le)
-  obtain ⟨g,hg⟩ := hb
-  exact ⟨g,fun a => hg (f a) (mem_range_self a)⟩
-
-/-- The cardinal of the least AD family with a nonseparable cut.
-Existence of such a cut and the comparison with b are separate obligations. -/
-def nonseparableCardinals : Set Cardinal :=
-  {κ | ∃ A : Set (Set ℕ), ADFamily A ∧ ¬ WeaklySeparable A ∧ #A = κ}
-
-noncomputable def almostDisjointSeparationNumber : Cardinal := sInf nonseparableCardinals
-
-lemma weaklySeparable_of_card_lt {A : Set (Set ℕ)} (hA : ADFamily A)
-    (h : #A < almostDisjointSeparationNumber) : WeaklySeparable A := by
-  by_contra hn
-  exact (not_le_of_gt h) (csInf_le' ⟨A,hA,hn,rfl⟩)
+export InfinitaryCombinatorics.Invariants (
+  WeaklySeparable
+  unboundedCardinals
+  boundingNumber
+  unboundedCardinals_nonempty
+  bounding_of_card_lt
+  nonseparableCardinals
+  almostDisjointSeparationNumber
+  weaklySeparable_of_card_lt)
 
 /-- Weak tests with nonempty positive fibers are automatically infinite. -/
 theorem coding_of_nonempty_fibers {U : Set (Set ℕ)} (hb : Bounding U)
@@ -98,7 +71,7 @@ theorem not_finIntersecting_of_large {M : Set (Set ℕ)} (hM : ADFamily M)
     (hbound : R0.splittingNumber < boundingNumber) : ¬ R0.FinIntersecting M := by
   classical
   obtain ⟨S,hS,hSc⟩ := R0.exists_minimal_splitting
-  have hω : ℵ₀ ≤ #S := hSc ▸ R0.aleph0_le_splittingNumber
+  have hω : ℵ₀ ≤ #S := hSc ▸ aleph0_lt_splittingNumber.le
   have htwo : (2 : Cardinal) ≤ #S := (Cardinal.natCast_lt_aleph0 (n := 2)).le.trans hω
   have hprod : #(S × Bool) = R0.splittingNumber := by
     simp only [Cardinal.mk_prod,Cardinal.mk_bool,Cardinal.lift_id]
@@ -132,11 +105,11 @@ theorem not_finIntersecting_of_large {M : Set (Set ℕ)} (hM : ADFamily M)
   let b : U := ⟨f (⟨s,hs⟩,true),mem_range_self _⟩
   have ha : EventuallyEqual (R0.trace C a) s := by simpa [a,hlabels] using hC a
   have hb : EventuallyEqual (R0.trace C b) sᶜ := by simpa [b,hlabels] using hC b
-  have hia := ha.infinite_inter hsplit.1
-  have hib := hb.infinite_inter (show (I ∩ sᶜ).Infinite from hsplit.2)
+  have hia := EventuallyEqual.infinite_inter ha hsplit.1
+  have hib := EventuallyEqual.infinite_inter hb (show (I ∩ sᶜ).Infinite from hsplit.2)
   apply not_centered_of_finite_inter (T := R0.retainedTraces C M I)
     ⟨hia,a,hUM a.property,rfl⟩ ⟨hib,b,hUM b.property,rfl⟩ ?_ hcenter
-  exact (ha.finite_inter_complement hb).subset (fun _ h => ⟨h.1.2,h.2.2⟩)
+  exact (EventuallyEqual.finite_inter_complement ha hb).subset (fun _ h => ⟨h.1.2,h.2.2⟩)
 
 /-- The exact FI cutoff under both small-cardinal hypotheses. -/
 theorem finIntersecting_iff_card_lt {A : Set (Set ℕ)} (hA : ADFamily A)
