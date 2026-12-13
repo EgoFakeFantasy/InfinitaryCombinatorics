@@ -596,3 +596,17 @@ example {I : Type} {F : Set (ℕ → ℕ)}
   exact ⟨x,hx,(leStar_ground x hv).trans miss⟩
 
 end GoodnessConsumers
+
+section BoundingConsumers
+open InfinitaryCombinatorics.Forcing
+
+example {B : Type} [CompleteBooleanAlgebra B] (h : SacksProperty B)
+    (F : Set (ℕ → ℕ)) (hF : Invariants.Relational.Dominates Invariants.EventuallyLE F) :
+    PreservesDom B F :=
+  (sacks_iff.mp h).1.dominating hF
+
+example (F : Set (ℕ → ℕ)) :
+    ¬ PreservesDom (Cohen.Algebra Unit) F ∧ ¬ LaverProperty (Cohen.Algebra Unit) :=
+  ⟨Cohen.no_ground_dom F,Cohen.not_laver Unit⟩
+
+end BoundingConsumers

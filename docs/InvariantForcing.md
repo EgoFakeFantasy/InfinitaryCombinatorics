@@ -91,6 +91,18 @@ For a test `T` with countably many clauses and coordinates, `RowsGood T θ B` te
 * [Iteration](../InfinitaryCombinatorics/Forcing/Iteration.lean) combines the steps for any well-ordered length, regular uncountable θ and nontrivial ccc stages. It uses a small initial basis, small relative successor bases, nested complete embeddings into each stage and dense union at every nonzero limit. 适用于满足上述条件的有限支撑系统。没有假设可数支撑极限具有同样的稠密性。
 * [Cohen products](../InfinitaryCombinatorics/Forcing/CohenGood.lean) satisfy `RowsGood T ℵ₁` for arbitrary index sets by countable support and finite traces. 任意大小的 Cohen 乘积保持基模型的最终支配无界族，见 [Examples](../Examples.lean)。
 
+## Bounding and slaloms · 有界性与窄捕获
+
+[Bounding](../InfinitaryCombinatorics/Forcing/Bounding.lean) uses a local ground bound at all coordinates after strengthening a nonzero condition. `PreservesDom.bounding` recovers this from eventual domination by one ground family, deciding the finite prefix by further refinement. Conversely every ground dominating family remains dominating. `OmegaBounding.unbounded` allows the escaping member to depend on the condition.
+有界性与保持基模型支配族等价。对无界族的保持只要求没有非零条件强制存在共同上界，见证可依条件而变。
+
+[Slalom properties](../InfinitaryCombinatorics/Forcing/SlalomProperties.lean) use the existing ground slaloms. For each width h, `SacksAt B h` is equivalent to bounding plus `LaverAt B h`. The property without a width quantifies over positive widths tending to infinity. Compare [Fischer, Goldstern, Kellner and Shelah, p. 1083](https://link.springer.com/content/pdf/10.1007/s00153-017-0553-8.pdf#page=39).
+逐坐标捕获使用同一个加强条件。Laver 性质只对已有基模型逐点上界的名称提出捕获要求。
+
+[Countably closed presentations](../InfinitaryCombinatorics/Forcing/Closed.lean) admit simultaneous decisions and singleton captures. The lower bound is taken in the original preorder. 可数闭性给出同时决定全名称的加强条件，闭性假设施加在原偏序上。
+
+For a nonempty index set, [Cohen forcing](../InfinitaryCombinatorics/Forcing/CohenBounding.lean) preserves every ground unbounded family, while no ground family dominates a Cohen row. [A bounded name](../InfinitaryCombinatorics/Forcing/CohenSlalom.lean) with h(n)+1 possible digits at each fresh coordinate refutes Laver capture for width h. 非空 Cohen 乘积保持无界族，却不保持支配族，也不满足 Laver 性质。
+
 ## Dependencies still needed · 后续依赖
 
 1. Boolean name estimates → a verified interpretation in the chosen extension semantics → value tables with matching lower and upper bounds. 布尔值估计在指定模型接口下需要解释定理。
