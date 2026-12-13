@@ -1,0 +1,59 @@
+# Infinitary combinatorics in Lean
+
+[中文](README.md) | [English](README.en.md)
+
+This Lean 4 and mathlib library provides reusable definitions and theorems for almost disjoint families, splitting, colorings, disjoint types and ordinal ladders.
+
+## Formalizations
+
+[Formalizations/](Formalizations/README.md) lists applications with sources, proofs and verification instructions. `lake build` builds both layers. Library users can import just `InfinitaryCombinatorics`. `CheckFormalizations.lean` checks the expanded application statements, which also enter the common axiom audit.
+
+## Getting started
+
+Clone [EgoFakeFantasy/InfinitaryCombinatorics](https://github.com/EgoFakeFantasy/InfinitaryCombinatorics). Install Lean 4.30.0 as specified in `lean-toolchain`. The manifest pins mathlib v4.30.0 and its dependencies. Run `lake update` for a fresh setup, then `lake exe cache get` and `lake build`.
+
+```lean
+import InfinitaryCombinatorics
+open InfinitaryCombinatorics
+```
+
+To limit dependencies, import individual modules below. In a neighboring Lake project's `lakefile.toml`, point the path to the directory containing this library's Lake configuration.
+
+```toml
+[[require]]
+name = "infinitaryCombinatorics"
+path = "../infinitary-combinatorics"
+```
+
+Run `lake update` there and use the same import. To check this repository locally run
+
+```text
+lake build
+lake env lean Examples.lean
+lake env lean CheckFormalizations.lean
+lake env lean Audit.lean
+```
+
+On Windows, `./verify.ps1` checks the build, examples, main statements, axioms, proof gaps and module coverage. Reports in `verification/` include source hashes. `./package.ps1` packages verified sources with unchanged hashes, rejects unaudited modules and checks every archive entry.
+
+## Modules under `InfinitaryCombinatorics/`
+
+| Module | Results |
+|---|---|
+| AlmostContainment | Transitivity, intersections, preservation of infinitude and equivalence to eventual containment |
+| Ideal | AD families, generated ideals, MAD and nowhere MAD, ideal closure, equivalent maximality criteria and properness for infinite AD families |
+| FinIntersection | FI under subfamilies, upward persistence of failure and an obstruction by disjoint infinite traces |
+| Transport | Bijection invariance of FI and infinite AD families across base sets |
+| CountableSplitting, Characteristics | Unsplit diagonal sets, ℵ₁ ≤ s ≤ c and FI for countable families |
+| PairColoring | Symmetric pair colorings, monochromatic cliques, color graphs, pullbacks and equivalence of vertex extension and covering |
+| Delta | First differences on well-ordered coordinates, uniqueness, symmetry, triangle inequality and binary branching constraints |
+| DisjointType | Interleaving of equal-length increasing sets, complements, minimum depth and realization by order embeddings |
+| OrdinalFramework | ω-ladders, common tail bounds for finite sets, C-sequences, type guessing, clubs, stationary sets and HM/regressive noncolorability |
+| Directed | Simple directed cycles, short-cycle exclusion, acyclicity, dichromatic colorings, induced restrictions and color fibers |
+| StrongColoring | Disjoint blocks of arbitrary order type, separated rectangles, Pr₁ witnesses, surjective recoloring and monotonicity in block bounds |
+| Partition | Cardinal partition relations for pairs, chromatic numbers, finite cliques from infinite homogeneous sets and cofinality pigeonhole arguments |
+| Separability | Positive families of finite sets, SS, almost strong separability, elementary implications and preservation of FI failure under MAD extension |
+
+## Verification
+
+The audit permits only `propext`, `Classical.choice` and `Quot.sound` across all declarations. The [manifest](verification/manifest.json) gives coverage, counts, timestamps, source hashes and logs. See the [semantic review](docs/SEMANTIC_REVIEW.md) for hypotheses, the [roadmap](docs/ROADMAP.md) for entry points, [Examples.lean](Examples.lean) for compiled examples and [Formalizations/](Formalizations/README.md) for applications.

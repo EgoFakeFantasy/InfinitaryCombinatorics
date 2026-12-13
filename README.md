@@ -1,5 +1,7 @@
 # 无穷组合 Lean 基础库
 
+[中文](README.md) | [English](README.en.md)
+
 这是一个基于 Lean 4 和 mathlib 的无穷组合基础工具库，提供 almost disjoint 族、分裂、染色、交错类型、序数梯列等对象的定义与可复用定理。
 
 ## 问题形式化项目
