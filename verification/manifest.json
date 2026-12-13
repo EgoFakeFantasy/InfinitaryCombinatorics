@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-12-13T23:20:39.8250880Z",
+  "checked_at_utc": "2026-12-13T23:27:09.8934771Z",
   "lean_toolchain": "leanprover/lean4:v4.30.0",
   "mathlib_revision": "c5ea00351c28e24afc9f0f84379aa41082b1188f",
   "build": "passed",
@@ -7,9 +7,9 @@
   "unfolded_R0_statements": "passed",
   "formalization_statements": "passed",
   "axiom_audit": "passed",
-  "declarations": 4542,
-  "theorem_constants": 3264,
-  "library_modules": 283,
+  "declarations": 4553,
+  "theorem_constants": 3274,
+  "library_modules": 284,
   "permitted_axioms": [
     "propext",
     "Classical.choice",
@@ -19,12 +19,12 @@
   "whitespace_scan": "passed",
   "module_coverage": "passed",
   "base_import_isolation": "passed",
-  "base_modules": 206,
+  "base_modules": 207,
   "R0_snapshot_hashes": "unchanged",
   "source_hashes": [
     {
       "path": "Audit.lean",
-      "sha256": "e2c170433e905ab1dfeaf53878b0e0b9e219899d5191e73f171dbc8330a82cfd"
+      "sha256": "d6d7c07b85cc14bc01bd5d5c61987bebf95a622172a58d25e7343290248aa5a0"
     },
     {
       "path": "CheckFormalizations.lean",
@@ -32,7 +32,7 @@
     },
     {
       "path": "Examples.lean",
-      "sha256": "e908c147a0901c7ea7f391dcb522b1bdd35b5737dc3750df72d48a280c13c5d0"
+      "sha256": "f0f9e358ce9024524ff89ceb3e356563e68dc1ea1e35ebc9293eefae85606ce5"
     },
     {
       "path": "Formalizations.lean",
@@ -604,7 +604,7 @@
     },
     {
       "path": "InfinitaryCombinatorics/PCF.lean",
-      "sha256": "7941c3b6604834775b98924132c53dbabb784358baf2625b21e3a41e7bba3945"
+      "sha256": "83cf590c62e175922edd0dd65d0bb4a77ef7a8815d0c1d48917f9d901494d117"
     },
     {
       "path": "InfinitaryCombinatorics/PCF/Bounds.lean",
@@ -665,6 +665,10 @@
     {
       "path": "InfinitaryCombinatorics/PCF/GammaDichotomy.lean",
       "sha256": "7466f1dc7f3da241fd32e6c8c5ee7e93c51e3d73517803de1e6b742f4daf34bd"
+    },
+    {
+      "path": "InfinitaryCombinatorics/PCF/GammaInaccessibility.lean",
+      "sha256": "14731a9f47d7bb1b782bcca67a50e1e807e131adcc635ab99c52cefd3b6f39a2"
     },
     {
       "path": "InfinitaryCombinatorics/PCF/GammaNoHoles.lean",

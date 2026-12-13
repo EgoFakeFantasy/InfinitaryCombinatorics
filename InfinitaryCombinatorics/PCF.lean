@@ -16,4 +16,5 @@ import InfinitaryCombinatorics.PCF.Pseudopower
 import InfinitaryCombinatorics.PCF.GammaStrict
 import InfinitaryCombinatorics.PCF.GammaContinuity
 import InfinitaryCombinatorics.PCF.CompleteSpectrum
+import InfinitaryCombinatorics.PCF.GammaInaccessibility
 import InfinitaryCombinatorics.PCF.RevisedPower

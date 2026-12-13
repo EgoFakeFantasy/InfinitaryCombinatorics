@@ -459,6 +459,24 @@ example (hg : Generates a τ B) (hr : ∀ i, (a i).IsRegular)
   (completePossible_restrict_iff hr S).trans (hg.completeOn_iff hr hp hs)
 end CompleteSpectra
 
+section GammaAccess
+open PCF
+universe w₈
+variable {I : Type w₈} {a : I → Cardinal.{w₈}} {μ θ σ ξ τ : Cardinal.{w₈}}
+
+example (hm : μ.IsSingular) (ht : θ < μ) (hr : θ.IsRegular)
+    (hlo : σ ≤ μ.ord.cof) (hhi : μ.ord.cof < θ) :
+    EventuallyGammaClosed μ θ σ ↔ ∃ ξ, GammaInaccessibleBeyond μ θ σ ξ :=
+  eventuallyGammaClosed_iff_inaccessible hm ht hr hlo hhi
+
+example (h : GammaClosedBeyond μ θ σ ξ) (hm : μ.IsSingular) (ht : θ.IsRegular)
+    (hl : θ ≤ ξ) (hi : #I < θ) (hr : ∀ i, (a i).IsRegular)
+    (hb : ∀ i, a i ∈ Ioo ξ μ) (hu : μ ≤ τ) (hw : CompletePossible a σ τ) :
+    GammaRepresentable μ θ σ τ :=
+  (h.inaccessible ht hl).representable hm hl hi hr (fun i => (hb i).1)
+    (fun i => (hb i).2) hu hw
+end GammaAccess
+
 section MadConstructions
 open MADTheory Invariants
 

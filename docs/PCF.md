@@ -113,6 +113,14 @@ example {I : Type u} [Finite I] (a : I → Cardinal.{u})
 - `pseudopower_dichotomy`：μ 奇异，θ 正则，σ ≤ cf μ < θ < μ。μ 不是最终 Γ 闭的，当且仅当 μ 是 `gammaPoints μ θ σ` 的极限。其中每个 η 都最终 Γ 闭，σ ≤ cf η < θ < η < μ，且 **整个** PPΓ(μ) 恰为 PPΓ(η) 中大于 μ 的部分，不仅是上确界相等。证明不需 σ 正则。
 - `gamma_eventual_descent` 由最小缺失正则目标、无空隙和连续性给出统一的谱下降阈值；`exists_gammaClosedBeyond` 用逆单调性说明每个截点以上最早破坏闭性的基数本身是最终闭的。`ppGammaStrict_eq_of_mem_gammaPoints` 单独输出伪幂相等。
 
+### 最终 Γ 封闭与 PCF 不可达性
+
+[GammaInaccessibility](../InfinitaryCombinatorics/PCF/GammaInaccessibility.lean) 对照 [Eisworth, *The Pseudopower Dichotomy*, Lemma 3.1.3](https://arxiv.org/pdf/2101.12687#page=10)。这里显式写出原证明中用到的大小条件 |A| < θ，不主张可以对任意大 A 删去它。
+
+若 μ 奇异，θ 正则，σ ≤ cf μ < θ < μ，则 `eventuallyGammaClosed_iff_inaccessible` 给出：最终 Γ(θ,σ) 封闭等价于存在界 ξ < μ，使得对 (ξ,μ) 内每个在 μ 下有界的、大小 < θ 的正则基数集 A，pcfσ(A) 中每个值都严格小于 μ。ξ ≥ θ 时，同一 ξ 上还等价于每个 ξ < η < μ 都不能表示 μ⁺（`gammaClosedBeyond_iff_excludes_succ`）；逆单调性处理 ppΓ(η) = μ 的边界，不假定上确界取到。
+
+`GammaInaccessibleBeyond.tails` 允许有重复标签。若 σ 完备见证的真共尾数 ≥ μ，且所有标签都高于界 ξ ≥ θ，则原理想已包含所有标签有界的子集。`GammaInaccessibleBeyond.representable` 在标签全都 < μ 时给出 μ 处的严格表示。
+
 ## cov–pp 定理
 
 令 λ = |X|。`covSize X κ θ σ` 表示 cov(λ,κ⁺,θ⁺,σ)。覆盖族成员大小至多 κ，每个大小至多 θ 的目标集都包含于少于 σ 个成员的并。对于 ℵ₀ < σ ≤ θ ≤ κ < λ 且 σ 正则，[CovPP](../InfinitaryCombinatorics/PCF/CovPP.lean) 的 `cov_pp` 证明
