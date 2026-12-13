@@ -566,3 +566,19 @@ example {I : Type} [Countable I] {S : Set (Set ℕ)} (hs : Invariants.OmegaSplit
   cone_dense.preserves_omegaSplitting Cohen.countable_basis hs v hv
 
 end CohenConsumers
+
+section CohenValues
+open InfinitaryCombinatorics.Forcing
+
+example {I : Type} (big : ℵ₁ ≤ #I) (pow : #I ^ ℵ₀ = #I) :
+    BoundingValue PartitionName PartitionName (leStar (B := Cohen.Algebra I)) ℵ₁ ∧
+    DominatingValue PartitionName PartitionName (leStar (B := Cohen.Algebra I)) #I ∧
+    DominatingValue InfiniteName (fun _ => True) (splits (B := Cohen.Algebra I)) ℵ₁ ∧
+    BoundingValue InfiniteName (fun _ => True) (splits (B := Cohen.Algebra I)) #I :=
+  ⟨Cohen.bounding big,Cohen.dominating big pow,Cohen.splitting big,Cohen.reaping big pow⟩
+
+example {I : Type} (x s : Set ℕ) :
+    splits (checkSubset (Cohen.Algebra I) x) (checkSubset (Cohen.Algebra I) s) = ⊤ ↔
+      R0.Splits s x := splits_check x s
+
+end CohenValues

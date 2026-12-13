@@ -62,6 +62,25 @@ No exact invariant separation is inferred here from an isolated generic real, th
 * [Preservation](../InfinitaryCombinatorics/Forcing/Preservation.lean). At a regular chain threshold κ, `ChainCondition.noCollapse` rules out a surjection name from a smaller ground index onto any ground set of size μ ≥ κ. `notCofinal` excludes shorter cofinal names when the ground cofinality is ≥ κ. 对 μ > κ 使用一致的坐标上界，允许 μ 奇异。共尾性结论以原共尾数为参数。
 * [Reading](../InfinitaryCombinatorics/Forcing/Reading.lean) and [Cohen names](../InfinitaryCombinatorics/Forcing/CohenNames.lean). A maximal antichain below a Boolean value gives countable reading under ccc. For [finite partial functions](../InfinitaryCombinatorics/Forcing/Cohen.lean) into ℕ the Δ-system argument proves Knaster. Every countable list of events has common countable support. `Supported.fresh` refines a compatible condition to force the event and a prescribed digit outside both supports. 可数支撑来自逐项读取的反链。新坐标还必须避开当前条件的有限定义域。
 
+## Cohen values · Cohen 布尔值计算
+
+[Ground checks](../InfinitaryCombinatorics/Forcing/GroundValues.lean) identify the tests on check names with `EventuallyLE` and `R0.Splits`. The Boolean value of a ground challenge against a new bound agrees with `rowsValue eventualTest`. [BoundingValue and DominatingValue](../InfinitaryCombinatorics/Forcing/BaireNames.lean) quantify over arbitrary total names. An upper witness lists at most κ names. For every smaller indexed family the lower bound supplies one counterexample name on the entire algebra.
+基数取值使用任意全名称。上界为至多 κ 个名称组成的见证族，下界对每个较小指标族给出在顶元上生效的反例。分裂关系中挑战是无限集，分裂者为任意子集。
+
+Let κ = |I| ≥ ℵ₁. The forcing consists of finite functions from I × ℕ to ℕ ordered by reverse inclusion. Its completion is ccc. All cardinal arithmetic hypotheses below concern ground cardinals.
+下表使用同一个 Cohen 完备布尔代数。κ 可为奇异基数，幂运算条件在基模型中陈述。
+
+| Value · 取值 | Lower bound · 下界 | Upper bound · 上界 | Additional hypothesis · 额外假设 |
+| --- | --- | --- | --- |
+| [𝔟 = ℵ₁](../InfinitaryCombinatorics/Forcing/CohenBounds.lean) | `small_bounded` diagonalizes countably many names | `few_bounded` on ℵ₁ rows | none · 无 |
+| [𝔰 = ℵ₁](../InfinitaryCombinatorics/Forcing/CohenSplitting.lean) | [`small_unsplit`](../InfinitaryCombinatorics/Forcing/SplitNames.lean) recursively chooses infinite sides | `few_unsplit` on ℵ₁ rows | none · 无 |
+| 𝔡 = κ | `fresh_row` escapes all members | enumerate all Baire names | κ^ℵ₀ = κ for the upper bound |
+| 𝔯 = κ | one fresh row splits every member | enumerate all infinite subset names | κ^ℵ₀ = κ for the upper bound |
+| 𝔠 = κ | `distinct` gives pairwise forced distinct Baire reals | [countable antichain codes](../InfinitaryCombinatorics/Forcing/Counting.lean) | κ^ℵ₀ = κ for the upper bound |
+
+[`Cohen.separation`](../InfinitaryCombinatorics/Forcing/CohenSeparation.lean) takes I to be the ground power set of ω₁. Cantor's theorem gives ℵ₁ < κ and κ^ℵ₀ = κ follows by cardinal arithmetic. Thus the Boolean calculation gives 𝔟 = 𝔰 < 𝔡 = 𝔯 = 𝔠. The remaining step for relative consistency is a model interpretation.
+具体实例取基模型的 κ = 2^ℵ₁，无须 CH。前两行给出了 𝔟 和 𝔰 的上、下界，后三行的下界使用强制互异或避开小族的可数支撑。该布尔值计算尚需接入模型解释，才能登记为 ZFC 相对一致性结果。
+
 ## Dependencies still needed · 后续依赖
 
 1. Boolean name estimates → a verified interpretation in the chosen extension semantics → value tables with matching lower and upper bounds. 布尔值估计在指定模型接口下需要解释定理。
