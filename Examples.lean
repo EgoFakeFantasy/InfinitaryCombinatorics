@@ -522,6 +522,30 @@ example (hr : ∀ i, (a i).IsRegular) (hd : δ.IsRegular)
   exact ⟨r,c,z,hc,fun t i => (le_max_right _ _).trans_lt (hbound t i),hz⟩
 end ContinuousCuts
 
+section AdaptiveLadders
+open PCF PcfProject
+universe w₁₁
+variable {I X : Type w₁₁} {a : I → Cardinal.{w₁₁}} {b : X → Cardinal.{w₁₁}}
+  {δ : Cardinal.{w₁₁}}
+
+example (hr : ∀ i, (a i).IsRegular) (hb : ∀ x, (b x).IsRegular)
+    (hd : δ.IsRegular) (hu : ℵ₁ < δ) (hi : #I < δ)
+    (ha : ∀ i, δ < a i) (hX : ∀ x, δ < b x)
+    (rank : Section a → Section b) (f : ∀ x, Point (b x) → Section a)
+    (pick : List (Section a × Section b) → X) :
+    ∃ e : ∀ x, Point (b x) → Section a,
+      ∀ F : (ℕ → Section a × Section b) → Section a,
+      ∃ (v : ℕ → Section a × Section b) (q : Section b),
+        (∀ n x, rank (v n).1 x < (v n).2 x) ∧
+        ∀ n i, let x := pick (pastPairs v n)
+               (v n).1 i < f x ((v n).2 x) i → F v i < e x (q x) i := by
+  obtain ⟨e,he⟩ := adaptive_envelope hr hb hd hu hi ha hX rank f
+  refine ⟨e,fun F => ?_⟩
+  obtain ⟨v,c,w,q,_,hv,hc,hf,_⟩ := he (fun l => {pick l})
+    (fun _ => by simpa using one_lt_aleph0.trans_le hd.aleph0_le) F (fun _ => id)
+  exact ⟨v,q,hv,fun n i h => (hf i).trans_le (hc n _ (mem_singleton _) i h)⟩
+end AdaptiveLadders
+
 section MadConstructions
 open MADTheory Invariants
 

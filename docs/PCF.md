@@ -129,6 +129,12 @@ example {I : Type u} [Finite I] (a : I → Cardinal.{u})
 - `club_envelope` 先为每个截点选定一个包络，再对任意通往该截点的正规道路在闭无界集上逐点控制。`diagonal_envelope` 在 ℵ₀ < δ 且 |I| < δ 时允许按每批 < δ 个动态指定行，不要求所有行合起来仍少于 δ。
 - `read_continuous_cut` 对原理想上的逐点严格尺度，在 |I| < δ < τ、δ 和尺度长 τ 都正则时给出两个固定映射。只要截面链从某步起对第一个操作的像严格低于极限，第二个映射就在原理想模下从单个尺度位置读出极限。不要求任意截点都有精确上界。
 
+### 由梯子选取自适应比较序列
+
+[AdaptiveLadders](../InfinitaryCombinatorics/PCF/AdaptiveLadders.lean) 的 `adaptive_envelope` 在 δ 正则、ℵ₁ < δ、|I| < δ、两侧坐标正则且严格高于 δ 时适用，另一侧的行空间 X 不受大小限制。这是为 [Eisworth, *The Pseudopower Dichotomy*, §2](https://arxiv.org/pdf/2101.12687#page=8) 的大小约化问题提供的组合工具。
+
+先固定包络，再允许第 n 步从前 n 对截面选择 < δ 个行。每一步都能使第二个截面逐点超过第一个截面的给定秩，且选中行上的成功比较传到最终截点。两个额外的闭包条件可由整条可数序列决定。证明只对有限历史取对角交，再由 `bounded_ladder_guess` 找到落入这个闭无界集的一条梯子。不要求 δ 对可数幂封闭，也没有把一条成功序列上的结论提升到所有序列。
+
 ## cov–pp 定理
 
 令 λ = |X|。`covSize X κ θ σ` 表示 cov(λ,κ⁺,θ⁺,σ)。覆盖族成员大小至多 κ，每个大小至多 θ 的目标集都包含于少于 σ 个成员的并。对于 ℵ₀ < σ ≤ θ ≤ κ < λ 且 σ 正则，[CovPP](../InfinitaryCombinatorics/PCF/CovPP.lean) 的 `cov_pp` 证明
