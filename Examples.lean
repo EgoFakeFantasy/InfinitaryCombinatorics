@@ -477,6 +477,27 @@ example (h : GammaClosedBeyond μ θ σ ξ) (hm : μ.IsSingular) (ht : θ.IsRegu
     (fun i => (hb i).2) hu hw
 end GammaAccess
 
+section StrictCovPP
+open PCF
+universe w₉
+variable {X : Type w₉} {μ θ σ : Cardinal.{w₉}}
+
+example (hX : #X = μ) (ht : θ ≤ μ) :
+    ppGammaStrict μ θ ℵ₀ ≤ strictCov X μ θ ℵ₀ :=
+  pp_le_strictCov hX ht one_lt_aleph0
+
+example (hX : #X = μ) (hm : μ.IsSingular) (ht : θ < μ) (hr : θ.IsRegular)
+    (hs : σ.IsRegular) (hu : ℵ₀ < σ) (hlo : σ ≤ μ.ord.cof) (hhi : μ.ord.cof < θ) :
+    strictCov X μ θ σ = ppGammaStrict μ θ σ :=
+  strictCov_eq_pp hX hm ht hr hs hu hlo hhi
+
+example (hX : #X = μ) (hm : μ.IsSingular) (ht : θ < μ) (hr : θ.IsRegular)
+    (hs : σ.IsRegular) (hu : ℵ₀ < σ) (hlo : σ ≤ μ.ord.cof) (hhi : μ.ord.cof < θ) :
+    ∃ κ < μ, strictCov X (Order.succ κ) θ σ = strictCov X μ θ σ := by
+  obtain ⟨κ,hκ,_,h⟩ := strictCov_stabilizes hX hm ht hr hs hu hlo hhi
+  exact ⟨κ,hκ,(h κ le_rfl hκ).trans (strictCov_eq_pp hX hm ht hr hs hu hlo hhi).symm⟩
+end StrictCovPP
+
 section MadConstructions
 open MADTheory Invariants
 

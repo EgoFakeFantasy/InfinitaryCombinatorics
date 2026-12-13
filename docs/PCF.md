@@ -133,6 +133,15 @@ $$
 
 证明沿用 [Eisworth, Covering numbers and pcf theory, Theorem 1](https://arxiv.org/abs/2611.17157) 的参数范围。下界用尺度避开所有候选覆盖块。[Refinement](../InfinitaryCombinatorics/PCF/Refinement.lean) 按共尾数分组并用小支集上的支配族缩小覆盖块。[Covering](../InfinitaryCombinatorics/PCF/Covering.lean) 在可达覆盖块中对每个点取最小基数，排除仍需缩小的情形。这里用到少于 σ 个选择在可数轮闭包后仍少于 σ，证明不包含 σ = ℵ₀ 的端点。
 
+### 奇异基数处的严格覆盖数
+
+[StrictCovPP](../InfinitaryCombinatorics/PCF/StrictCovPP.lean) 的 `strictCov X κ θ σ` 是 cov(|X|,κ,θ,σ)：块大小 < κ，待覆盖集大小 < θ，子覆盖大小 < σ。`strictCov_succ` 给出和 `covSize` 的换算。取 |X| = μ 时：
+
+- `pp_le_strictCov` 给出 ppΓ(θ,σ)(μ) ≤ cov(μ,μ,θ,σ)，对 θ ≤ μ、σ > 1 成立，包括 σ = ℵ₀。块的大小可以无界于 μ；`GammaRep.escape` 对每个块只用它自己的尾集。
+- 若 μ 奇异，θ、σ 正则，ℵ₀ < σ ≤ cf μ < θ < μ，则 `strictCov_eq_pp` 给出等式，`strictCov_stabilizes` 还证明把第二参数换成任意充分大的 κ⁺ < μ 后值不变。对所有 ρ < θ，取同一界以上各 ν ≤ μ 的 Γ 表示：目标 ≤ μ 的直接估计，更大的由 `gamma_eventual_descent` 统一转回 μ。逐 ρ 用 `cover_of_gamma` 后对覆盖族取并，不需要假设 μ 最终 Γ 封闭。
+
+对应 Shelah, *Cardinal Arithmetic*, II.5.4 及 [Eisworth, *The Pseudopower Dichotomy*, Theorem 1.5.1](https://arxiv.org/pdf/2101.12687#page=5)。不把 σ = ℵ₀ 时的一般上界作为已证结论。
+
 ## 修正 GCH
 
 [RevisedPower](../InfinitaryCombinatorics/PCF/RevisedPower.lean) 的 `revised_gch` 证明，对不可数强极限 μ 和 λ ≥ μ，存在 ℵ₀ < σ < μ，使所有 σ ≤ κ < μ 都满足 $\lambda^{[\kappa]} = \lambda$。这里 $\lambda^{[\kappa]}$ 是 cov(λ,κ⁺,κ⁺,κ)，`cover_iff_exact_size` 给出使用恰好 κ 元子集的等价表述。`revised_gch_exact` 还给出同一个 σ 下的精确并集表示，每个至多 κ 元的目标集都是少于 σ 个至多 κ 元的覆盖块的并。`revised_gch_pp` 给出相应的统一伪幂上界。
