@@ -358,3 +358,23 @@ example (b : ℕ → Type uRel) (s : Localization.Slalom b (fun _ => 0))
 example : boundingNumber ≤ edNumber ∧ edNumber ≤ 𝔠 := ed_bounds
 
 end RelationalConsumers
+
+section FilterConsumers
+open SetIdeal Invariants
+
+example (J : SetIdeal ℕ) (hu : J.IsUltrafilterDual) (ha : Admissible J) :
+    RamseyFilter (dual J) ↔ PPoint J ∧ QPoint J :=
+  (ramsey_iff_selective hu ha).trans (selective_iff_points hu ha)
+
+example {J K : SetIdeal ℕ} (h : RudinBlass J K) :
+    FilterTukey (dual J) (dual K) ∧ (QFilter (dual K) → QFilter (dual J)) :=
+  ⟨h.filterTukey,h.qFilter⟩
+
+open PcfProject.Ideal in
+example : Tall (product (finiteSet ℕ) (finiteSet ℕ)) ∧
+    ¬ PIdeal (product (finiteSet ℕ) (finiteSet ℕ)) :=
+  ⟨finiteSquare_tall,finiteSquare_not_pIdeal⟩
+
+example : reapingNumber ≤ ultrafilterNumber ∧ ultrafilterNumber ≤ 𝔠 := ultrafilter_bounds
+
+end FilterConsumers
