@@ -89,6 +89,14 @@ example {I : Type u} [Finite I] (a : I → Cardinal.{u})
 - `GammaRepresentable.of_product` 先删小坐标再合并重复标签。`GammaRepresentable.compose` 因而允许各个内表示的支集重叠、大小在 θ 以下无预定共同界。θ 正则用于保证不交并仍有大小 < θ。
 - `GammaRepresentable.closed`（式 1.4.10）：同一 μ 处的 Γ(θ,σ) 可表基数集对大小 < θ 的 σ-完备 pcf 运算封闭。`GammaRepresentable.continuous`（命题 1.4.4）：若 σ ≤ cf μ < θ、正则 τ > μ 在无界多个 ν < μ 处可表，则它在 μ 处可表。使用命题正文的共尾数条件，不采用式 (1.4.13) 中自相矛盾的连写。连续性通过取标签有界理想和常值外积得到，不依赖无洞定理。
 
+### Γ 表示的无空隙与逆单调性
+
+[GammaNoHoles](../InfinitaryCombinatorics/PCF/GammaNoHoles.lean) 对应 [Eisworth, *The Pseudopower Dichotomy*, §1.4](https://arxiv.org/abs/2101.12687)，包括 (1.4.9) 和命题 1.4.3。这里使用严格大小界 < θ 和 σ 完备理想。
+
+- `GammaRepresentable.no_holes`：若 τ 可表示，则 (μ, τ] 内每个正则基数都可表示，保留相同的 θ、σ。先从真共尾数得到严格有向性，作阶梯插值，再规整到单射坐标和最大谱。不要求 2^|I| < τ。`GammaRep.no_holes` 与 `Represented.no_holes` 给出原先非严格大小界的版本。
+- `GammaRepresentable.succ`：当 μ 奇异且 σ ≤ cf μ < θ 时，μ⁺ 总可表示。结合 `gammaRepresentable_nonempty_iff` 与 `ppGammaStrict_lower` 得到非空的精确范围和下界。`GammaRepresentable.of_lt_pp` 要求严格小于上确界；对后继目标 ν⁺，`gammaRepresentable_succ_target_iff` 精确刻画能否取到端点。
+- `GammaRepresentable.inverse_mono`、`ppGammaStrict_inverse_mono`：η 奇异，θ 正则且 θ ≤ η < μ ≤ ppΓ(θ,σ)(η) 时，μ 处整个表示谱包含于 η 处的谱，上确界也逆单调。
+
 ## cov–pp 定理
 
 令 λ = |X|。`covSize X κ θ σ` 表示 cov(λ,κ⁺,θ⁺,σ)。覆盖族成员大小至多 κ，每个大小至多 θ 的目标集都包含于少于 σ 个成员的并。对于 ℵ₀ < σ ≤ θ ≤ κ < λ 且 σ 正则，[CovPP](../InfinitaryCombinatorics/PCF/CovPP.lean) 的 `cov_pp` 证明

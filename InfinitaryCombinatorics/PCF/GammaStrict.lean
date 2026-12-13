@@ -112,7 +112,8 @@ def GammaRepresentable (μ θ σ τ : Cardinal.{u}) : Prop :=
 noncomputable def ppGammaStrict (μ θ σ : Cardinal.{u}) : Cardinal.{u} :=
   sSup {τ | GammaRepresentable μ θ σ τ}
 
-private theorem restrict_tcf (hr : ∀ i, (a i).IsRegular) (hj : J.IsProper)
+/-- Restriction to a large set preserves both properness and the same true cofinality. -/
+theorem restrict_tcf (hr : ∀ i, (a i).IsRegular) (hj : J.IsProper)
     (ht : τ.IsRegular) (h : HasTrueCofinality (frame a J) (length τ))
     {S : Set I} (he : J.Eventually S) :
     (J.restrictAlong (Subtype.val : S → I)).IsProper ∧

@@ -80,12 +80,7 @@ theorem GammaRepresentable.of_product (hm : μ.IsSingular) (hθ : θ ≤ μ) (hi
   let S := {i | #I < a i}
   have hs : J.Eventually S := he _ (hi.trans_le hθ)
   let K := J.restrictAlong (Subtype.val : S → I)
-  have hk : K.IsProper := by
-    intro hn
-    exact hj (J.subset_small (J.union_small hn hs) fun i _ =>
-      or_iff_not_imp_right.mpr fun hi => ⟨⟨i,not_not.mp hi⟩,rfl,trivial⟩)
-  obtain ⟨s⟩ := strict_scale_of_tcf hr h ht
-  obtain ⟨t⟩ := strict_restrict hr s S
+  obtain ⟨hk,htcf⟩ := restrict_tcf hr hj ht h hs
   let f (i : S) : Point μ := Ordinal.ToType.mk ⟨(a i.val).ord,ord_lt_ord.mpr (hb _)⟩
   let R := range f
   let p (i : S) : R := ⟨f i,mem_range_self _⟩
@@ -109,7 +104,7 @@ theorem GammaRepresentable.of_product (hm : μ.IsSingular) (hθ : θ ≤ μ) (hi
   apply (gammaRepresentable_iff hm hθ).mpr
   refine ⟨#I,hi,ht,R,b,K.pushforward p,mk_range_le.trans (mk_subtype_le _),hin,hreg,hlt,
     hk.pushforward p,complete_pushforward (complete_restrict hc S) p,?_,
-    tcf_pushforward_of_small_fibres p eq hreg hsmall hk ht (tcf_of_scale _ ht (t.toScale hk))⟩
+    tcf_pushforward_of_small_fibres p eq hreg hsmall hk ht htcf⟩
   intro ρ hρ
   apply J.subset_small (he ρ hρ)
   rintro _ ⟨i,rfl,hi⟩ hlt
@@ -157,6 +152,12 @@ def boundedTags (a : I → Cardinal.{u}) (hμ : 0 < μ) : Ideal I where
     exact hi.elim (fun hi => (h i hi).trans (le_max_left _ _))
       (fun hi => (g i hi).trans (le_max_right _ _))
 
+theorem Factors.boundedTags_proper [LinearOrder I] (ha : Factors a μ) (hμ : 0 < μ) :
+    (boundedTags a hμ).IsProper := by
+  rintro ⟨ρ,hρ,h⟩
+  obtain ⟨i,hi⟩ := ha.tend _ hρ
+  exact (hi i le_rfl).not_ge (h i trivial)
+
 theorem boundedTags_complete (hμ : 0 < μ) (hσ : σ ≤ μ.ord.cof) :
     SetIdeal.CompleteBelow (boundedTags a hμ) σ := by
   intro X hx f hf
@@ -178,10 +179,7 @@ theorem GammaRepresentable.continuous (hm : μ.IsSingular) (hθ : θ ≤ μ)
   obtain ⟨S,c,hS,hf,_⟩ := singular_factors hm
   have h0 := aleph0_pos.trans_le hm.aleph0_le
   let J := boundedTags c h0
-  have hj : J.IsProper := by
-    rintro ⟨ρ,hρ,h⟩
-    obtain ⟨i,hi⟩ := hf.tend _ hρ
-    exact (hi i le_rfl).not_ge (h i trivial)
+  have hj := hf.boundedTags_proper h0
   choose ν hv hl h using fun i => hu _ (hf.below i)
   have hi := hS.trans_lt hhi
   refine GammaRepresentable.compose (ν := ν) (a := fun _ => τ)

@@ -392,6 +392,27 @@ example (hm : μ.IsSingular) (hθ : θ ≤ μ) (hr : θ.IsRegular)
   exact ⟨ν,hν,hρν,h⟩
 end GammaLimits
 
+section GammaIntervals
+open PCF
+universe w₅
+variable {μ η θ σ τ ν : Cardinal.{w₅}}
+
+example (hm : μ.IsSingular) (hlo : σ ≤ μ.ord.cof) (hhi : μ.ord.cof < θ) :
+    GammaRepresentable μ θ σ (Order.succ μ) ∧
+      ∀ τ, GammaRepresentable μ θ σ τ → ∀ ν, ν.IsRegular → μ < ν → ν ≤ τ →
+        GammaRepresentable μ θ σ ν :=
+  ⟨GammaRepresentable.succ hm hlo hhi,fun _ h _ => h.no_holes⟩
+
+example (h : GammaRepresentable μ θ σ τ) (hη : η.IsSingular) (hθ : θ ≤ η)
+    (hr : θ.IsRegular) (hlt : η < μ) (hu : μ ≤ ppGammaStrict η θ σ) :
+    GammaRepresentable η θ σ τ ∧ ppGammaStrict μ θ σ ≤ ppGammaStrict η θ σ :=
+  ⟨h.inverse_mono hη hθ hr hlt hu,ppGammaStrict_inverse_mono hη hθ hr hlt hu⟩
+
+example (hm : μ.IsSingular) (hl : μ ≤ ν) :
+    GammaRepresentable μ θ σ (Order.succ ν) ↔ ν < ppGammaStrict μ θ σ :=
+  gammaRepresentable_succ_target_iff hm hl
+end GammaIntervals
+
 section MadConstructions
 open MADTheory Invariants
 
