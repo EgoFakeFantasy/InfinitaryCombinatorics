@@ -625,3 +625,18 @@ example {I : Type} (big : ℵ₁ ≤ #I) (pow : #I ^ ℵ₀ = #I) :
   (Cohen.anti_localization_values (h := fun _ => 1) (fun _ => Nat.zero_lt_one) big pow).1
 
 end CohenTailConsumers
+
+section FiniteStemConsumers
+open InfinitaryCombinatorics.Forcing Invariants
+
+example {F : Set (ℕ → ℕ)} (hu : Relational.Unbounded EventuallyLE F)
+    {v : ℕ → ℕ → Completion EventuallyDifferent.Poset} (hv : PartitionName v) :
+    ∃ f ∈ F, leStar (checkName _ f) v = ⊥ :=
+  EventuallyDifferent.sigmaFrechet.unbounded hu hv
+
+example (F : Set (ℕ → ℕ)) :
+    ∃ v : ℕ → ℕ → Completion Hechler.Poset, PartitionName v ∧
+      (⨅ f ∈ F, leStar (checkName _ f) v) = ⊤ :=
+  ⟨_,Hechler.large.free.partition,Hechler.bounds_ground F⟩
+
+end FiniteStemConsumers
