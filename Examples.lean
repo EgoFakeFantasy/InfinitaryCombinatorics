@@ -439,6 +439,26 @@ example (hm : μ.IsSingular) (hlo : σ ≤ μ.ord.cof) (hhi : μ.ord.cof < θ)
   ppGammaStrict_eq_of_mem_gammaPoints hm hlo hhi he
 end GammaSpectrum
 
+section CompleteSpectra
+open PCF PcfProject
+universe w₇
+variable {I X : Type w₇} {a : I → Cardinal.{w₇}} {b : X → Cardinal.{w₇}}
+  {S B : Set I} {τ σ : Cardinal.{w₇}}
+
+example (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #X < a i)
+    (hb : ∀ x, CompletePossible (fun i : S => a i.val) σ (b x))
+    (h : CompletePossible b σ τ) :
+    ∃ J : Ideal I, J.IsProper ∧ SetIdeal.CompleteBelow J σ ∧ J.Eventually S ∧
+      HasTrueCofinality (frame a J) (length τ) :=
+  (CompleteOn.compose hr hp (fun x => (completePossible_restrict_iff hr S).mp (hb x)) h).2
+
+example (hg : Generates a τ B) (hr : ∀ i, (a i).IsRegular)
+    (hp : ∀ i, #I < a i) (hs : σ.IsRegular) :
+    CompletePossible (fun i : S => a i.val) σ τ ↔
+      ¬ (completion (belowIdeal a τ) hs).Small (S ∩ B : Set I) :=
+  (completePossible_restrict_iff hr S).trans (hg.completeOn_iff hr hp hs)
+end CompleteSpectra
+
 section MadConstructions
 open MADTheory Invariants
 

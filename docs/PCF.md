@@ -73,6 +73,14 @@ example {I : Type u} [Finite I] (a : I → Cardinal.{u})
 - [GammaBounds](../InfinitaryCombinatorics/PCF/GammaBounds.lean) 的 `gamma_cofinal_iff` 取正则 σ 和无限 M。存在大小至多 M 的截面族，使任意截面在任意大小至多 θ 的支集上能由少于 σ 个成员逐坐标支配，当且仅当所有集中在此类支集上的适当 σ-完备理想所给出的正则真共尾数都至多为 M。所选成员可以随截面和支集变化，各坐标也可以使用不同的成员。
 - [GammaRepresentation](../InfinitaryCombinatorics/PCF/GammaRepresentation.lean) 的 `GammaRep ν θ σ τ` 表示 τ 属于 Γ(θ⁺,σ) 谱。见证使用至多 θ 个彼此不同、严格低于 ν 的正则基数，模适当 σ-完备理想趋向 ν，乘积的真共尾数为 τ。`ppGamma` 取这些 τ 的上确界。`GammaRep.cof_bounds` 从表示本身推出 σ ≤ cf ν ≤ θ。
 
+### σ 完备谱与生成元覆盖
+
+[CompleteSpectrum](../InfinitaryCombinatorics/PCF/CompleteSpectrum.lean) 提供 [Eisworth §1.4、§2.1](https://arxiv.org/abs/2101.12687) 使用的 σ 完备谱，沿用同一 universe 的指标与理想。
+
+- `CompletePossible a σ τ` 用适当的 σ 完备理想见证 τ 是真共尾数。`CompleteOn a S σ τ` 要求理想集中在 S 上，等价于在 S 上计算完备谱。σ = ℵ₀ 时两者分别等价于 `Possible`、`OnSupport`，无需假设任意 σ 完备理想有 σ 完备的超滤延拓。
+- `CompleteOn.compose`、`CompletePossible.compose` 允许把少于每个内层因子的多个完备谱标签合成；先取依赖和理想，再把同指标的坐标并回原积，保持 σ 完备。
+- 对 progressive 族和正则 σ，`Generates.completeOn_iff` 用阈值理想的 σ 完备化检验生成元与 S 的交。`complete_cover` 仅从 S 的 σ 完备谱中选出少于 σ 个生成元覆盖 S。`completeOn_cofinal` 给出少于 σ 个标签组成的共尾族，不声称有最大值；`completeOn_bounded` 在上界的共尾度至少 σ 时将逐个严格界统一为一个更小的界。
+
 ### 严格大小界与最大谱
 
 [GammaStrict](../InfinitaryCombinatorics/PCF/GammaStrict.lean) 对应 [Eisworth, *The Pseudopower Dichotomy*, 定义 1.4.1–1.4.2](https://arxiv.org/abs/2101.12687)。`GammaRepresentable μ θ σ τ` 明确要求 μ 奇异、τ > μ 正则、支集大小严格小于 θ、每个标签均大于支集大小，且 τ 同时是模原理想的真共尾数和整个支集的最大谱值。`tcf_iff_strict_sequence` 逐点展开文献中的两个严格比较。
