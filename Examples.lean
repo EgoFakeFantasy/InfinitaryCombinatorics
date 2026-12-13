@@ -255,3 +255,33 @@ example (hk : κ.IsSingular) (hl : κ.IsStrongLimit) :
   rw [← singular_strong_limit_power hk hl]
   exact ppAt_bounds hk le_rfl
 end ProgressiveConsumers
+
+section CoveringConsumers
+open PCF
+universe r
+variable {I X : Type r} {a : I → Cardinal.{r}} {μ σ θ κ L : Cardinal.{r}}
+
+example (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i)
+    {J : PcfProject.Ideal I} {S : Set I} (hn : ¬ J.Small S) :
+    ∃ T : Set I, T ⊆ S ∧ ¬ J.Small T ∧ ∃ ν : Cardinal.{r}, ν.IsRegular ∧
+      PcfProject.HasTrueCofinality (frame a (J.localize T)) (PCF.length ν) := by
+  obtain ⟨T,ν,ht,hpos,hν,_,⟨s⟩⟩ := local_pcf hr hp hn
+  exact ⟨T,ht,hpos,ν,hν,tcf_of_scale a hν
+    (s.toScale ((J.localize_isProper_iff T).mpr hpos))⟩
+
+example (hs : σ.IsRegular) (hu : ℵ₀ < σ) (hst : σ ≤ θ)
+    (ht : θ ≤ κ) (hl : κ < #X) :
+    covSize X κ θ σ = #X + sSup {r | ∃ ν, κ < ν ∧ ν ≤ #X ∧ ν.IsSingular ∧
+      σ ≤ ν.ord.cof ∧ ν.ord.cof ≤ θ ∧ r = ppGamma ν θ σ} :=
+  cov_pp hs hu hst ht hl
+
+example (hm : μ.IsStrongLimit) (hu : ℵ₀ < μ) (hl : μ ≤ L) :
+    ∃ σ < μ, ℵ₀ < σ ∧ ∀ κ, σ ≤ κ → κ < μ → revisedPower L κ = L :=
+  revised_gch hm hu hl
+
+example (hm : μ.IsStrongLimit) (hu : ℵ₀ < μ) (hl : μ ≤ #X) :
+    ∃ σ < μ, ℵ₀ < σ ∧ ∀ κ, σ ≤ κ → κ < μ →
+      ∃ P : Set (Set X), #P ≤ #X ∧ (∀ C ∈ P, #C ≤ κ) ∧
+        ∀ S : Set X, #S ≤ κ → ∃ F : Set (Set X), F ⊆ P ∧ #F < σ ∧ ⋃₀ F = S :=
+  revised_gch_exact hm hu hl
+end CoveringConsumers

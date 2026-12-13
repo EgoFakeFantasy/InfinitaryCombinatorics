@@ -65,6 +65,32 @@ example {I : Type u} [Finite I] (a : I → Cardinal.{u})
 
 这组结果沿用主库的 Lean/mathlib 浅嵌入。它们不调用 Jensen 子项目或 L 中的平方假设。
 
+## 完备理想与一般 PCF
+
+沿用正则坐标与逐点的 |I| < a(i)。以下结果都允许先固定指标集 I，再改变支集和理想。
+
+- [SigmaComplete](../InfinitaryCombinatorics/PCF/SigmaComplete.lean) 的 `local_pcf` 从任意 J-正集 S 取出 J-正子集 T，在 J 局部化到 T 后得到逐点严格尺度。此时局部理想适当，因而尺度给出真共尾数。对正则 σ，`below_completion_iff` 刻画 S 何时在阈值理想的 σ-完备化中为正。等价条件是存在集中在 S 上的适当 σ-完备理想，其尺度长度达到该阈值。
+- [GammaBounds](../InfinitaryCombinatorics/PCF/GammaBounds.lean) 的 `gamma_cofinal_iff` 取正则 σ 和无限 M。存在大小至多 M 的截面族，使任意截面在任意大小至多 θ 的支集上能由少于 σ 个成员逐坐标支配，当且仅当所有集中在此类支集上的适当 σ-完备理想所给出的正则真共尾数都至多为 M。所选成员可以随截面和支集变化，各坐标也可以使用不同的成员。
+- [GammaRepresentation](../InfinitaryCombinatorics/PCF/GammaRepresentation.lean) 的 `GammaRep ν θ σ τ` 表示 τ 属于 Γ(θ⁺,σ) 谱。见证使用至多 θ 个彼此不同、严格低于 ν 的正则基数，模适当 σ-完备理想趋向 ν，乘积的真共尾数为 τ。`ppGamma` 取这些 τ 的上确界。`GammaRep.cof_bounds` 从表示本身推出 σ ≤ cf ν ≤ θ。
+
+## cov–pp 定理
+
+令 λ = |X|。`covSize X κ θ σ` 表示 cov(λ,κ⁺,θ⁺,σ)。覆盖族成员大小至多 κ，每个大小至多 θ 的目标集都包含于少于 σ 个成员的并。对于 ℵ₀ < σ ≤ θ ≤ κ < λ 且 σ 正则，[CovPP](../InfinitaryCombinatorics/PCF/CovPP.lean) 的 `cov_pp` 证明
+
+$$
+\operatorname{cov}(\lambda,\kappa^+,\theta^+,\sigma)
+= \lambda + \sup\{\operatorname{pp}_{\Gamma(\theta^+,\sigma)}(\nu)
+\mid \kappa < \nu \le \lambda,\ \nu\text{ singular},\ \sigma\le\operatorname{cf}(\nu)\le\theta\}.
+$$
+
+证明沿用 [Eisworth, Covering numbers and pcf theory, Theorem 1](https://arxiv.org/abs/2611.17157) 的参数范围。下界用尺度避开所有候选覆盖块。[Refinement](../InfinitaryCombinatorics/PCF/Refinement.lean) 按共尾数分组并用小支集上的支配族缩小覆盖块。[Covering](../InfinitaryCombinatorics/PCF/Covering.lean) 在可达覆盖块中对每个点取最小基数，排除仍需缩小的情形。这里用到少于 σ 个选择在可数轮闭包后仍少于 σ，证明不包含 σ = ℵ₀ 的端点。
+
+## 修正 GCH
+
+[RevisedPower](../InfinitaryCombinatorics/PCF/RevisedPower.lean) 的 `revised_gch` 证明，对不可数强极限 μ 和 λ ≥ μ，存在 ℵ₀ < σ < μ，使所有 σ ≤ κ < μ 都满足 $\lambda^{[\kappa]} = \lambda$。这里 $\lambda^{[\kappa]}$ 是 cov(λ,κ⁺,κ⁺,κ)，`cover_iff_exact_size` 给出使用恰好 κ 元子集的等价表述。`revised_gch_exact` 还给出同一个 σ 下的精确并集表示，每个至多 κ 元的目标集都是少于 σ 个至多 κ 元的覆盖块的并。`revised_gch_pp` 给出相应的统一伪幂上界。
+
+[RevisedGCH](../InfinitaryCombinatorics/PCF/RevisedGCH.lean) 对 λ 归纳。若相关真共尾数都至多为 λ，直接应用 `cover_of_gamma`。若出现更长的尺度，[Diversity](../InfinitaryCombinatorics/PCF/Diversity.lean) 在模理想严格序中取容纳 λ 个两两模理想不同截面的极小界，通过着色和 [HistoryBound](../InfinitaryCombinatorics/PCF/HistoryBound.lean) 排除 λ⁺ 个这样的截面。[Matching](../InfinitaryCombinatorics/PCF/Matching.lean) 局部化以统一归纳阈值，并选取至多 λ 个代表。[Boxes](../InfinitaryCombinatorics/PCF/Boxes.lean) 在正集上匹配各坐标的覆盖编码，最后由强极限性控制每个覆盖块的幂集大小。参见 [Abraham–Magidor, Cardinal Arithmetic, §8](https://www.winterschool.eu/files/3-Cardinal_Arithmetic.pdf#page=68) 和 [Shelah, Sh:829, §1](https://shelah.logic.at/files/95600/829.pdf)。
+
 ## 兼容接口与幂集界下的精确上界
 
 取无限的 I。除基数和序数参数本身外，以下证明中用来取基数、枚举或递归的指标、坐标、截面、树码与映射支撑都属于 Type u。标签允许重复。

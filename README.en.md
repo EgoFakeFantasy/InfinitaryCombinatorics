@@ -6,7 +6,7 @@ This Lean 4 and mathlib library provides reusable definitions and theorems for a
 
 The [square and cardinal characteristics guide](docs/SquareCichon.md) covers the special Aronszajn tree from weak square, the ladder construction for MAD families, scale points on well orders, very good scales from square and local GCH, and the generating inequalities and two equalities of Cichoń’s diagram. The [Jensen subproject](Jensen/README.md) checks object-language proofs separately against YesMetaZFC.
 
-The [indexed PCF library](docs/PCF.md) proves the maximum and pointwise cofinality theorems for progressive products, provides closed generators for the spectrum and transitive generators on the original coordinates, and develops singular cardinal arithmetic and pseudopowers.
+The [indexed PCF library](docs/PCF.md) proves the maximum and pointwise cofinality theorems for progressive products, provides closed generators for the spectrum and transitive generators on the original coordinates, and develops singular cardinal arithmetic and pseudopowers. It also proves local PCF for arbitrary ideals, the cov–pp theorem for uncountable regular σ, and Shelah’s revised GCH.
 
 ## Formalizations
 
