@@ -165,6 +165,12 @@ example {I : Type u} [Finite I] (a : I → Cardinal.{u})
 
 原文陈述写 σ ≤ cf μ，证明中抽取统一宽度时使用 σ < cf μ。`GammaRepresentable.organized_uniform` 在此严格条件下给出共同宽度 w < σ，足以用于随后定理 3.3.1；等号情形只断言逐行 <σ 的版本，不将正则性误用为等号端点的常值抽取。
 
+### 提高表示理想的完备度
+
+Eisworth《The Pseudopower Dichotomy》定理 3.3.1：`EventuallyGammaClosed.upgrade_iff` 在 μ 最终 Γ(θ, σ)-闭、σ ≤ ρ ≤ υ 及每个 ρ ≤ η < υ 满足 cov(η, η, σ, 2) < cf μ 时，将 Γ(θ, ρ) 表示谱化为 Γ((cf μ)⁺, υ) 表示谱。这里 ρ 是原文的 τ。证明并不要求各行等宽：若 <υ 个小集能覆盖 cf μ 行，`row_completion` 用覆盖数界同时缩减一大批行用到的集合数，直至与原 ρ-完备阈值矛盾。高真余终度由阈值理想的完备化产生，原最大元再把它钉在目标值上。
+
+定理 4.2.3：`spectrum_iff_of_upgrade_points` 和 `pp_eq_of_upgrade_points` 在无界多个局部点 η ∈ XΓ(θ,σ)(μ) 上逐一检查 cf η < χ 及每个 σ ≤ ζ < υ 的 cov(ζ, ζ, σ, 2) < cf η。先提升局部完备度，再用连续性回到 μ。这里比较的是 **cf η**，无需擅加 cov(ζ, ζ, σ, 2) < υ。
+
 ## cov–pp 定理
 
 令 λ = |X|。`covSize X κ θ σ` 表示 cov(λ,κ⁺,θ⁺,σ)。覆盖族成员大小至多 κ，每个大小至多 θ 的目标集都包含于少于 σ 个成员的并。对于 ℵ₀ < σ ≤ θ ≤ κ < λ 且 σ 正则，[CovPP](../InfinitaryCombinatorics/PCF/CovPP.lean) 的 `cov_pp` 证明

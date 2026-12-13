@@ -621,6 +621,20 @@ example (h : GammaRepresentable μ θ ρ τ) (hθ : θ < μ)
     ⟨ht,J,hj,fun _ hT => hJ (hT.trans_le hsρ),he,hc'⟩).le
 end GammaRowsExample
 
+section GammaUpgradeExample
+open PCF PcfProject
+universe w₁₇
+variable {μ θ σ ρ υ τ : Cardinal.{w₁₇}}
+
+example (h : GammaRepresentable μ θ ρ τ) (hθ : θ < μ) (hrθ : θ.IsRegular)
+    (hc : EventuallyGammaClosed μ θ σ) (hs : σ.IsRegular)
+    (hle : σ ≤ ρ) (hr : ρ.IsRegular) (hrυ : ρ ≤ υ) (hu : υ.IsRegular)
+    (hb : ∀ η, ρ ≤ η → η < υ → strictCov (Point η) η σ 2 < μ.ord.cof) :
+    GammaRep μ μ.ord.cof υ τ :=
+  (gammaRepresentable_succ_iff h.1 h.1.cof_ord_lt).mp
+    ((hc.upgrade_iff hθ hrθ h.cof_bounds.2 hs hle hr hrυ hu hb).mp h)
+end GammaUpgradeExample
+
 section SimultaneousReduction
 open PCF PcfProject
 universe w₁₅

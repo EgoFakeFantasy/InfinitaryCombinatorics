@@ -24,4 +24,5 @@ import InfinitaryCombinatorics.PCF.CompleteProjection
 import InfinitaryCombinatorics.PCF.SizeReduction
 import InfinitaryCombinatorics.PCF.GammaReduction
 import InfinitaryCombinatorics.PCF.GammaRows
+import InfinitaryCombinatorics.PCF.GammaUpgrade
 import InfinitaryCombinatorics.PCF.RevisedPower
