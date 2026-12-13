@@ -25,7 +25,7 @@
 | [LocalGlobal](LocalGlobal.lean)、[CountableTransfer](CountableTransfer.lean)、[Placement](Placement.lean) | 费用界、保持原集合的转移、精确放置公式 |
 | [Triangle](Triangle.lean)、[Consequences](Consequences.lean) | 三角形显式构造、首个不同位阈值、单点块障碍 |
 
-`R0.lean` 与 `R0/*.lean` 是原始兼容快照，由 [源哈希清单](../../docs/r0-source-hashes.json) 固定，全部保持原字节不变。扩展全部写入本目录；基础库不反向依赖应用。
+原始快照由[源哈希清单](../../docs/r0-source-hashes.json)固定。主证明与树构造原样移至本目录的 `SnapshotMain.lean` 与 `SnapshotTreeConstruction.lean`。旧模块路径保留转发。公共层只引用 R0 的定义、下界、分裂数和搬运模块。
 
 ## 验证
 

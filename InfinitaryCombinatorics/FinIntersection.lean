@@ -37,8 +37,11 @@ theorem not_finIntersecting_of_split_traces (A : Set (Set X)) (C : FinSequence X
   intro hA
   obtain ⟨i, hi, hcenter⟩ := hA C
   obtain ⟨a, ha, b, hb, hia, hib, hd⟩ := h i hi
-  exact R0.not_centered_of_disjoint (T := R0.retainedTraces C A i)
-    ⟨hia, a, ha, rfl⟩ ⟨hib, b, hb, rfl⟩ hd.eq_bot hcenter
+  have ht : i ∩ R0.trace C a ∈ R0.retainedTraces C A i := ⟨hia, a, ha, rfl⟩
+  have hu : i ∩ R0.trace C b ∈ R0.retainedTraces C A i := ⟨hib, b, hb, rfl⟩
+  have hsub := insert_subset ht (singleton_subset_iff.mpr hu)
+  have hInf := hcenter _ hsub (by simp) (by simp)
+  simp only [biInter_insert, biInter_singleton] at hInf
+  exact hInf (finite_empty.subset (fun _ hx => (Set.disjoint_left.mp hd hx.1 hx.2).elim))
 
 end InfinitaryCombinatorics
-

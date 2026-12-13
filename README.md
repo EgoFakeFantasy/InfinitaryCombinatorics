@@ -2,7 +2,18 @@
 
 [中文](README.md) | [English](README.en.md)
 
-这是一个基于 Lean 4 和 mathlib 的无穷组合基础工具库，提供 almost disjoint 族、分裂、染色、交错类型、序数梯列等对象的定义与可复用定理。
+公共库以 Lean 4 和 mathlib 表述无穷组合。只用基础设施时，运行 `lake build InfinitaryCombinatorics`。公共入口与论文入口分别验证。
+
+| 方向 | 建议从这里读起 | 可以直接使用的结论 |
+|---|---|---|
+| 滤子与理想 | [对偶](InfinitaryCombinatorics/Filters/Duality.lean)、[归约](InfinitaryCombinatorics/Filters/Reductions.lean) | 理想与 mathlib 滤子互逆，正集的超滤子刻画，局部化、Fubini 积、Katětov 和 Rudin–Keisler 归约 |
+| MAD 族 | [扩张](InfinitaryCombinatorics/MAD/Extension.lean)、[可数补全](InfinitaryCombinatorics/MAD/Completion.lean)、[生成理想](InfinitaryCombinatorics/MAD/Ideal.lean)、[模理想](InfinitaryCombinatorics/MAD/Modulo.lean) | 极大扩张、细分、有限修改、正交类、生成理想的 tall 性与 MAD 的等价、弱紧性推出极大性 |
+| 基数不变量 | [经典不变量](InfinitaryCombinatorics/Invariants/Classical.lean)、[伪交](InfinitaryCombinatorics/Invariants/PseudoIntersection.lean)、[理想不变量](InfinitaryCombinatorics/Invariants/Ideal.lean) | ℵ₁ ≤ 𝔭 ≤ 𝔰 ≤ 𝔰ω ≤ 𝔠，𝔟 ≤ 𝔞，𝔟 ≤ 𝔡，ℵ₁ ≤ 𝔯 ≤ 𝔠，add、cov、non、cof 的极小见证和比较 |
+| 基数划分 | [箭头演算](InfinitaryCombinatorics/Partitions/Calculus.lean)、[Ramsey](InfinitaryCombinatorics/Partitions/Ramsey.lean)、[正规超滤子](InfinitaryCombinatorics/Partitions/Normal.lean) | 精确齐次集大小、负方括号关系、非对称与极化划分、无限 Ramsey 对染色、正规超滤子下的满大小齐次集 |
+| 组合原则 | [驻集](InfinitaryCombinatorics/Principles/Stationary.lean)、[相干性](InfinitaryCombinatorics/Principles/Coherence.lean) | 非驻理想、Fodor、[后继基数驻集分拆](InfinitaryCombinatorics/Principles/Splitting.lean)、[◇⁻ 推出 ◇](InfinitaryCombinatorics/Principles/Diamond.lean)、贯穿唯一性 |
+| 树与 morass | [层树](InfinitaryCombinatorics/Principles/Trees.lean)、[简化 morass](InfinitaryCombinatorics/Principles/SimplifiedMorass.lean)、[反链封闭](InfinitaryCombinatorics/Principles/Sealing.lean)、[Martin 公理](InfinitaryCombinatorics/Principles/Martin.lean) | 特殊树、分裂树、morass 转移映射、有限支撑覆盖与 Kurepa 分支、封反链的充分条件、逐层可延伸的树在相应 MA 下有分支 |
+| 外部接口 | [Topology by Example](docs/TopologyByExample.md)、[Jensen](Jensen/README.md) | MAD 分片、驻集系统、补零二叉树，以及独立工具链上的 ZF ⊢ (◇ω₁)ᴸ 和 ZF+V=L ⊢ ◇ω₁ |
+| PCF | [同层 PCF 使用说明](docs/PCF.md)、[模块入口](InfinitaryCombinatorics/PCF.lean) | 约化积、尺度、真共尾度极小性、有限谱、常值积、阈值理想、幂集界下的同时生成元、谱最大元和谱插值 |
 
 ## 问题形式化项目
 
@@ -44,7 +55,7 @@ lake env lean Audit.lean
 
 Windows 的 `./verify.ps1` 会完成构建、使用示例、主定理陈述检查、公理审计、缺口扫描和模块覆盖检查，并在 `verification/` 保存带源文件哈希的报告。新环境先运行 `lake update`、`lake exe cache get`。
 
-## 模块与已证工具
+## 其他基础模块
 
 | 模块（均在 InfinitaryCombinatorics/） | 可复用内容 |
 |---|---|
@@ -62,8 +73,8 @@ Windows 的 `./verify.ps1` 会完成构建、使用示例、主定理陈述检�
 | Partition | 基数版对分割关系、基数色数；无限单色集产生有限团；共尾数鸽巢原理 |
 | Separability | 正有限集族、SS、almost strongly separable；容易方向和非 FI 的 MAD 扩张保持 |
 
-## 本次验收
+## 统一验收
 
-统一验收检查完整构建、公共接口示例、主定理陈述、全声明公理依赖及源码缺口；允许的公理仅为 `propext`、`Classical.choice`、`Quot.sound`。当前覆盖范围、声明数量、精确时间、源哈希和日志见 [验收清单](verification/manifest.json)。
+主库统一验收检查完整构建、公共接口示例、主定理陈述、全声明公理依赖及源码缺口；允许的公理仅为 `propext`、`Classical.choice`、`Quot.sound`。当前覆盖范围、声明数量、精确时间、源哈希和日志见 [验收清单](verification/manifest.json)。Jensen 子项目和外部仓库原生检查各自独立，均不计入主库清单。
 
 定义和定理的适用条件见 [语义审查](docs/SEMANTIC_REVIEW.md)，模块入口见 [工具导航](docs/ROADMAP.md)。[Examples.lean](Examples.lean) 提供实际编译的使用示例；各问题的成果说明见 [Formalizations/](Formalizations/README.md)。

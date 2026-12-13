@@ -2,8 +2,26 @@
 
 - 基础库模块由 Codex 编写与整合；`CountableSplitting.lean` 由 WorkBuddy 协作完成，Codex 复核并纳入统一构建与公理审计。相关可数 FI 与基数界推论位于 `Characteristics.lean`。
 - 各具体形式化项目的数学来源、作者说明、主定理和证明导航保存在对应的 [Formalizations/](../Formalizations/README.md) 子目录。
-- Mathlib 使用 `v4.30.0`，commit `c5ea00351c28e24afc9f0f84379aa41082b1188f`。依赖源码保留其自身的版权与许可证，未纳入本库源码包。
+- Mathlib 使用 `v4.30.0`，commit `c5ea00351c28e24afc9f0f84379aa41082b1188f`。Mathlib 和 YesMetaZFC 由 Lake 管理，源码包不包含它们的工作副本。
 
 按 `lean-toolchain` 和 `lake-manifest.json` 安装锁定依赖，运行 `./verify.ps1` 可复现构建、陈述检查及公理审计。检查时间和源文件哈希保存在 `verification/manifest.json`。
 
 验收记录来自本地 Lean 内核检查，不代表 GitHub Actions 的运行结果。公开文档和源码包只包含基础库及已收录形式化项目的材料。
+
+
+## 0.2 的来源
+
+- 基线为 `0281fcb2ad562376d0752b613ef3dfe075825ed0`。从本库原有的 R0 和 FIMAD 项目提取通用部分，见[工具导航](ROADMAP.md)。旧论文路径通过 Lean 的 `export` 继续提供对应名称，审计按实际声明名称进行。
+- 原始 R0 的主证明和树构造按字节移入论文目录，哈希清单只调整这两项的路径。原模块路径转发至移动后的文件。
+- PCF 的来源、改动和许可见 [PCF 说明](PCF.md)。
+
+## 0.3 的来源
+
+- PCF 内部迁移的原文件和作用见 [PCF](PCF.md)。TBE 的固定源版本、许可、改动和对应声明见 [外部桥接](TopologyByExample.md)。
+- [Jensen](../Jensen/README.md) 依赖用户的 YesMetaZFC 分支，固定 Lean 4.33.1，单独验收。主项目仍用原锁文件。
+
+## 0.4 的来源
+
+- [Roitman 第一种构造](../Formalizations/Roitman/README.md) 从 jjpelay/roitman-lean 的 31512df 迁移，Apache-2.0，保留在应用层。
+- [PCF](PCF.md) 的原生同层证明替代原高层适配。保留上游算法来源，明确列出各大小假设。
+- [Jensen](../Jensen/README.md) 在固定的 YesMetaZFC 层级、凝聚与强完备性接口上构造内部钻石序列和两条推导。Morass 的参考文献与结果对应见[工具导航](ROADMAP.md)。

@@ -6,10 +6,12 @@
 
 | 项目 | 数学内容 | Lean 入口 | 状态 |
 | --- | --- | --- | --- |
-| [R0](R0/README.md) | 最小规模 s、完整规模谱、统一 MAD 构造、迹集实现、替换及条件转移 | [Formalizations.R0.Paper](R0/Paper.lean) | 完整论文数学结果；保留原 R0 快照；Q4.10 仍未解决 |
+| [Roitman](Roitman/README.md) | 𝔡 = ℵ₁ 推出 𝔞 = ℵ₁，及非 FI MAD 见证 | [Bridge](Roitman/Bridge.lean)、[NonFI](Roitman/NonFI.lean) | 第一种构造与本库不变量、R0 对接 |
+| [经典结果](Classics/README.md) | Ψ 空间、区间分裂、𝔟 的正则性与 cf(𝔡) | [Ψ](Classics/Psi.lean)、[区间](Classics/Intervals.lean)、[共尾度](Classics/Cofinality.lean) | 主库验收，含单独陈述检查 |
+| [R0](R0/README.md) | 最小规模 s、完整规模谱、统一 MAD 构造、迹集实现、替换及条件转移 | [Formalizations.R0.Paper](R0/Paper.lean) | 保留原始快照，含大小为 a 的非 FI MAD 族存在当且仅当 s ≤ a |
 | [A1](A1/README.md) | 固定深度一类型猜测推出 KA；显式三倍抽稀及逐梯反染色；两个内部附录引理 | [Formalizations.A1.Main](A1/Main.lean) | 内部组合证明完成；外部相容性结果不在形式化范围内 |
-
 | [A2](A2/README.md) | 任意序数长度的单色四点定理、omega 长度三角形定理、锐性及颜色集边界 | [Formalizations.A2.Paper](A2/Paper.lean) | 论文编号结果、内部引理与显式反例完成；无穷及不可数分支问题不在结论内 |
+| [FIMAD](FIMAD/README.md) | 有限迹编码、弱分离与基数不变量 | [Formalizations.FIMAD.Main](FIMAD/Main.lean) | 已证明 CH 下的构造和 s < ap 下的不存在性，模型假设见项目说明 |
 
 R0 的原始本地证明先于基础库完成，其定义和引理随后纳入本库。本条目是该证明在本库中的应用入口，不表示重新证明了一个新的数学结果。
 

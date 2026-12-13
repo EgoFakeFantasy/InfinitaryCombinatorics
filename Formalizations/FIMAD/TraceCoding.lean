@@ -1,4 +1,4 @@
-import InfinitaryCombinatorics.FinIntersection
+import InfinitaryCombinatorics.Invariants.Bounding
 import Mathlib.Data.Finset.Max
 
 /-! Eventual domination and equality, and the block construction for finite-trace coding. -/
@@ -6,22 +6,11 @@ import Mathlib.Data.Finset.Max
 namespace InfinitaryCombinatorics.Formalizations.FIMAD
 open Set
 
-/-- Eventual domination, with a separate threshold for each function. -/
-def EventuallyLE (f g : ℕ → ℕ) : Prop := ∃ N, ∀ n ≥ N, f n ≤ g n
-
-/-- Every family of functions indexed by U has a common eventual bound. -/
-def Bounding (U : Set (Set ℕ)) : Prop :=
-  ∀ f : U → ℕ → ℕ, ∃ g : ℕ → ℕ, ∀ a, EventuallyLE (f a) g
-
-/-- Equality of sets outside a finite initial interval. -/
-def EventuallyEqual (s t : Set ℕ) : Prop :=
-  ∃ N, ∀ n ≥ N, n ∈ s ↔ n ∈ t
-
-lemma infinite_tail_point {s : Set ℕ} (hs : s.Infinite) (k : ℕ) :
-    ∃ x ∈ s, k ≤ x := by
-  by_contra h
-  push Not at h
-  exact hs ((finite_lt_nat k).subset (fun x hx => h x hx))
+export InfinitaryCombinatorics.Invariants (
+  EventuallyLE
+  Bounding
+  EventuallyEqual
+  infinite_tail_point)
 
 /-- Paper Lemma 3.1. No almost-disjointness hypothesis is needed. -/
 theorem uniform_trace_coding (U : Set (Set ℕ)) (hb : Bounding U)

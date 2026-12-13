@@ -1,4 +1,5 @@
 import InfinitaryCombinatorics.FinIntersection
+import R0.Transport
 
 /-! Bijection invariance; callers need not depend on a particular coding of their base set. -/
 namespace InfinitaryCombinatorics

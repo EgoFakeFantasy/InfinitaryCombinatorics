@@ -1,8 +1,11 @@
-import InfinitaryCombinatorics
+import InfinitaryCombinatorics.Characteristics
+import InfinitaryCombinatorics.Transport
+import InfinitaryCombinatorics.Separability
+import R0
 
 /-!
 R0 as a problem formalization using the repository's shared definitions and proofs.
-The original full proof remains in `R0/`; these public entry points do not change
+The original full proof is available via `import R0`; these public entry points do not change
 its hypotheses, its underlying natural numbers, or its cardinality conclusion.
 -/
 

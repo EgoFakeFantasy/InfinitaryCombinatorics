@@ -23,9 +23,7 @@
 'InfinitaryCombinatorics.Formalizations.R0.uniform_nonFinIntersecting_mad' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-'InfinitaryCombinatorics.Formalizations.R0.countable_completion' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
+'InfinitaryCombinatorics.MADTheory.countable_completion' depends on axioms: [propext, Classical.choice, Quot.sound]
 'InfinitaryCombinatorics.Formalizations.R0.local_to_global_extension_bounds' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
@@ -90,5 +88,8 @@
  Classical.choice,
  Quot.sound]
 'InfinitaryCombinatorics.Formalizations.FIMAD.exists_fi_mad_of_a_lt_s' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InfinitaryCombinatorics.Formalizations.Roitman.exists_nonFI_mad_of_d_eq_aleph_one' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]

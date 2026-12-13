@@ -5,4 +5,4 @@ InfinitaryCombinatorics.TypeGuessing.{u} {κ : Ordinal.{u}} (C : CSequence κ) (
 InfinitaryCombinatorics.DeltaRegressive.{u} (κ : Ordinal.{u}) (c : PairColoring (Branch κ) ↑(Iio κ)) : Prop
 InfinitaryCombinatorics.HasChromaticNumber.{u} {V : Type u} (G : SimpleGraph V) (κ : Cardinal.{u}) : Prop
 InfinitaryCombinatorics.Directed.HasDichromaticNumber.{u} {V : Type u} (D : Digraph V) (κ : Cardinal.{u}) : Prop
-R0.nonFinIntersectingNumber_eq_splittingNumber : R0.nonFinIntersectingNumber = R0.splittingNumber
+Base import isolation passed

@@ -1,3 +1,6 @@
+import Mathlib.Order.Interval.Finset.Nat
+import Mathlib.Order.Interval.Finset.Basic
+import Mathlib.Data.Finset.Max
 import Formalizations.R0.CountableTransfer
 import Formalizations.R0.BinarySplitting
 

@@ -51,35 +51,9 @@ lemma trace_branch (s : Set ℕ) : trace treeBlocks (branch s) = (Set.univ : Set
   intro n
   exact ⟨node s n, ⟨n, rfl⟩, node_mem_level s n⟩
 
-/-- Bijection transport also preserves maximality, including finite local families. -/
-lemma maximalOn_image {X Y : Type} (e : X ≃ Y) {F : Set (Set X)} {U : Set X}
-    (hF : MaximalOn F U) : MaximalOn (Set.image e '' F) (e '' U) := by
-  refine ⟨?_, ?_, ?_⟩
-  · constructor
-    · rintro a ⟨b, hb, rfl⟩
-      exact (hF.1.1 b hb).image e.injective.injOn
-    · rintro a ⟨b, hb, rfl⟩ c ⟨d, hd, rfl⟩ hac
-      rw [← Set.image_inter e.injective]
-      exact (hF.1.2 b hb d hd (fun h => hac (h ▸ rfl))).image e
-  · rintro a ⟨b, hb, rfl⟩
-    exact image_mono (hF.2.1 b hb)
-  · intro Z hZU hZ
-    have hp : (e ⁻¹' Z).Infinite := hZ.preimage (by simp)
-    have hsub : e ⁻¹' Z ⊆ U := by
-      intro x hx
-      obtain ⟨u, hu, hux⟩ := hZU hx
-      exact e.injective hux ▸ hu
-    obtain ⟨a, ha, hia⟩ := hF.2.2 (e ⁻¹' Z) hsub hp
-    refine ⟨e '' a, ⟨a, ha, rfl⟩, ?_⟩
-    apply (hia.image e.injective.injOn).mono
-    rintro _ ⟨x, ⟨hxZ, hxa⟩, rfl⟩
-    exact ⟨hxZ, ⟨x, hxa, rfl⟩⟩
-
-lemma mad_image {X Y : Type} (e : X ≃ Y) {F : Set (Set X)} (hF : MAD F) :
-    MAD (Set.image e '' F) := by
-  apply mad_iff_infinite_maximalOn.mpr
-  refine ⟨hF.1.1.image e.injective.image_injective.injOn, ?_⟩
-  simpa using maximalOn_image e (mad_iff_infinite_maximalOn.mp hF).2
+export InfinitaryCombinatorics.MADTheory (
+  maximalOn_image
+  mad_image)
 
 /-- Paper Theorem 5.1 on the countable tree model. Completion is obtained by
 Zorn, an equivalent classical choice of a maximal extension of all branches. -/
