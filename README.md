@@ -7,6 +7,7 @@
 | 方向 | 建议从这里读起 | 可以直接使用的结论 |
 |---|---|---|
 | 滤子与理想 | [对偶](InfinitaryCombinatorics/Filters/Duality.lean)、[归约](InfinitaryCombinatorics/Filters/Reductions.lean) | 理想与 mathlib 滤子互逆，正集的超滤子刻画，局部化、Fubini 积、Katětov 和 Rudin–Keisler 归约 |
+| MAD 构造 | [定理与证明导航](docs/MAD.md) | 𝔰 ≤ 𝔞 下的完全可分族、𝔟 = 𝔠 下的 tight 族、van Douwen 族、MAD 谱与 Ψ 空间 |
 | MAD 族 | [扩张](InfinitaryCombinatorics/MAD/Extension.lean)、[可数补全](InfinitaryCombinatorics/MAD/Completion.lean)、[生成理想](InfinitaryCombinatorics/MAD/Ideal.lean)、[模理想](InfinitaryCombinatorics/MAD/Modulo.lean) | 极大扩张、细分、有限修改、正交类、生成理想的 tall 性与 MAD 的等价、弱紧性推出极大性 |
 | 基数不变量 | [经典不变量](InfinitaryCombinatorics/Invariants/Classical.lean)、[伪交](InfinitaryCombinatorics/Invariants/PseudoIntersection.lean)、[理想不变量](InfinitaryCombinatorics/Invariants/Ideal.lean) | ℵ₁ ≤ 𝔭 ≤ 𝔰 ≤ 𝔰ω ≤ 𝔠，𝔟 ≤ 𝔞，𝔟 ≤ 𝔡，ℵ₁ ≤ 𝔯 ≤ 𝔠，add、cov、non、cof 的极小见证和比较 |
 | Cichoń 图 | [图的统一陈述](InfinitaryCombinatorics/Invariants/Cichon.lean)、[证明导航](docs/SquareCichon.md) | Cantor 空间的零测理想和第一纲理想，15 条生成不等式及 add(ℳ)、cof(ℳ) 两条等式 |

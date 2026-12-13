@@ -1,4 +1,4 @@
 import InfinitaryCombinatorics.Bridges.TopologyByExample.MAD
-import InfinitaryCombinatorics.Bridges.TopologyByExample.Psi
+import InfinitaryCombinatorics.Bridges.TopologyByExample.PsiTopology
 import InfinitaryCombinatorics.Bridges.TopologyByExample.Guessing
 import InfinitaryCombinatorics.Bridges.TopologyByExample.Souslin

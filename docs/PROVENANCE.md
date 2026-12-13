@@ -1,7 +1,7 @@
 # 来源与可复现性
 
 - 基础库模块由 Codex 编写与整合；`CountableSplitting.lean` 由 WorkBuddy 协作完成，Codex 复核并纳入统一构建与公理审计。相关可数 FI 与基数界推论位于 `Characteristics.lean`。
-- 各具体形式化项目的数学来源、作者说明、主定理和证明导航保存在[应用索引](../Formalizations/README.md)指向的各项目目录。R0 与 FI MAD 的材料归入[同一论文目录](../已经完成形式化的论文/README.md)。
+- 各具体形式化项目的数学来源、作者说明、主定理和证明导航保存在[应用索引](../Formalizations/README.md)指向的各项目目录。R0 与 FI MAD 的材料归入[同一论文目录](../Papers/README.md)。
 - Mathlib 使用 `v4.30.0`，commit `c5ea00351c28e24afc9f0f84379aa41082b1188f`。Mathlib 和 YesMetaZFC 由 Lake 管理，源码包不包含它们的工作副本。
 
 按 `lean-toolchain` 和 `lake-manifest.json` 安装锁定依赖，运行 `./verify.ps1` 可复现构建、陈述检查及公理审计。检查时间和源文件哈希保存在 `verification/manifest.json`。

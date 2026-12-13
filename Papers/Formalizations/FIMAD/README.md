@@ -1,10 +1,14 @@
 # FI MAD: finite-trace coding and the independence argument
 
+[中文](#中文) | [English](#english)
+
+## English
+
 Entry point: `Formalizations.FIMAD.Main`.
 
 This project accompanies Haoxuan Ye, *Weak separation and finite-trace coding: independence of infinite fin-intersecting MAD families* (29 September 2026). The English manuscript is in [Manuscript/main.tex](Manuscript/main.tex) ([PDF](Manuscript/FI_MAD_independence.pdf)).
 
-## Mathematical content
+### Mathematical content
 
 The coding lemma simultaneously realizes prescribed traces modulo finite from countably many weak intersection tests on a family of size less than b. A direct binary-tree proof establishes ap <= b. Consequently the exact cutoff and nonexistence theorem now require **only s < ap**, as in the paper. Neither ap <= b nor s < b is an additional input to these public theorems. The diagonal comparison b <= a is also proved.
 
@@ -12,7 +16,7 @@ The positive direction is now proved as well: **CH implies an infinite FI MAD fa
 
 Here ap and b are actual least cardinals of the respective witness classes, not arbitrary parameters. The nonemptiness of both classes is proved. AD families may be finite; `MAD` requires infinitely many members. Blocks are nonempty and finite with no uniform size bound. All infinite retained traces participate in centeredness.
 
-## Coverage and external inputs
+### Coverage and external inputs
 
 | Paper statement | Checked Lean declaration | Exact boundary |
 | --- | --- | --- |
@@ -47,7 +51,7 @@ Here ap and b are actual least cardinals of the respective witness classes, not 
 
 **The repository does not claim a complete formalization of the ZFC independence theorem.** The object-language encoding is now implemented, together with its semantic interpretation and a concrete ZFC/E model interface. The transfer of the host combinatorial proofs into models and the actual positive and negative model constructions remain open formalization obligations. No placeholders or new logical assumptions are introduced as declarations to bypass these obligations. See [MODEL_INTERFACE.md](MODEL_INTERFACE.md) for the precise model contracts.
 
-## Module guide
+### Module guide
 
 - `TraceCoding.lean`: eventual domination/equality and the block construction.
 - `Obstruction.lean`: cardinal definitions, weak separation, paired splitting labels, finite-error contradiction.
@@ -68,7 +72,7 @@ Here ap and b are actual least cardinals of the respective witness classes, not 
 
 Reused foundations: `InfinitaryCombinatorics.FinIntersection`, `InfinitaryCombinatorics.Characteristics`, and the existing R0 countable-completion and uniform-MAD modules. The [protected R0 snapshot](../R0/Snapshot/) is unchanged.
 
-## Reproduction
+### Reproduction
 
 Install the pinned Lean toolchain using elan, then run from the repository root:
 
@@ -84,10 +88,33 @@ On Windows, `./verify.ps1` runs the complete source scan, umbrella coverage chec
 
 Pinned dependencies: Lean 4.30.0; mathlib `c5ea00351c28e24afc9f0f84379aa41082b1188f`; YesMetaZFC `bae4fcc31b07b505986b11c6c2f13965ae6cd46d`. YesMetaZFC is a Git dependency; uncommitted files in a developer's separate checkout are not used.
 
-## Sources and provenance
+### Sources and provenance
 
 - Corral and Rodrigues, *Fin-intersecting MAD families*, Filomat 38(7), 2024, 2563-2578, DOI: 10.2298/FIL2407563C.
 - Banakh, Machura and Zdomskyy, *On critical cardinalities related to Q-sets*, arXiv:1306.0204v3, Theorem 2 and Theorem 4(3).
 - Corral and Rodrigues, *New examples of MAD families with pseudocompact hyperspaces*, arXiv:2309.03405v2, Theorem 5 and Question 7.
 
 The manuscript and Lean development were prepared with generative AI assistance, including GPT-6 Astra. No independent expert review is claimed. Kernel verification covers only the exact checked statements and their explicit assumptions; it does not certify priority or the external literature.
+
+## 中文
+
+**FI MAD 的有限迹编码与独立性论证**
+
+导入 `Formalizations.FIMAD.Main`。本项目对应 Haoxuan Ye 于 2026 年 9 月 29 日撰写的[英文论文](Manuscript/FI_MAD_independence.pdf)，可查阅 [LaTeX 源码](Manuscript/main.tex)。
+
+### 已验证的组合定理
+
+对大小小于 𝔟 的族，有限迹编码引理用可数多个弱交测试同时实现指定的迹，允许有限误差。二叉树论证得到 ap ≤ 𝔟，对角论证得到 𝔟 ≤ 𝔞。由此，精确截断及不存在性定理只需假设 𝔰 < ap。ap 与 𝔟 都定义为实际可达的最小基数。
+
+在 CH 下，沿第一不可数序数递归得到大小为 ℵ₁ 的无限 FI MAD 族。极大性检验遍历自然数的全部无限子集，FI 检验遍历全部有限块序列。每块有限非空，块的大小没有统一上界。删去有限迹后，每个非空有限子族的交都必须无限。
+
+### 模块和证明边界
+
+- [Obstruction](Obstruction.lean)、[SeparationBounding](SeparationBounding.lean)、[Nonexistence](Nonexistence.lean) 处理弱分离、分裂标签、基数比较和任意候选族的障碍。
+- [PositiveExtension](PositiveExtension.lean)、[IdealCover](IdealCover.lean)、[CHConstruction](CHConstruction.lean) 给出可数正集扩张、理想覆盖及 CH 递归。
+- [InternalSemantics](InternalSemantics.lean)、[SetTheorySentence](SetTheorySentence.lean)、[FirstOrderSemantics](FirstOrderSemantics.lean)、[MemberwiseSemantics](MemberwiseSemantics.lean) 处理内部隶属语义、闭句 E、一阶证明核的语义翻译及两种 FI 表述。[CheckedZFC](CheckedZFC.lean) 检查固定上游公式的闭合性。
+- [DowCardinal](DowCardinal.lean) 和 [OmegaSplitting](OmegaSplitting.lean) 给出 dp、同时分裂数及相关比较。模型论接口见 [MODEL_INTERFACE.md](MODEL_INTERFACE.md)。
+
+完整独立性仍需要相应的模型存在性与语义转移。BMZ/Dow 相对一致性、CH 相对一致性、将宿主层自然数证明转到模型内部、文献中的更强正面结果、拓扑推论和 Cohen 保持性各自的状态见上方逐项覆盖表。通用独立性推导模式依赖其明确列出的输入。
+
+从仓库根目录运行 `./verify.ps1`。固定依赖、来源文献与 AI 参与说明详见英文部分。本项目的内核验收不代表外部审稿。

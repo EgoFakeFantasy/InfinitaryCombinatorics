@@ -1,5 +1,9 @@
 # 已经完成形式化的论文
 
+[中文](#中文) | [English](#english)
+
+## 中文
+
 两篇论文共用根目录的 Lake 项目。在仓库根目录运行 `./verify.ps1`，即可核对陈述、快照和证明依赖。目录按论文归档，每篇的证明范围以对应的覆盖表为准。
 
 | 论文 | Lean 入口 | 证明范围 |
@@ -14,3 +18,14 @@ import R0
 import Formalizations.R0.Paper
 import Formalizations.FIMAD.Main
 ~~~
+
+## English
+
+**Formalized papers**
+
+Both papers use the root Lake project. Run `./verify.ps1` there to check statements, snapshot integrity and proof dependencies. Public Lean imports are unchanged.
+
+| Paper | Entry and scope |
+|---|---|
+| [R0](Formalizations/R0/README.md) | [Paper](Formalizations/R0/Paper.lean) covers the spectrum, replacement, traces and extension. See the [snapshot](Formalizations/R0/Snapshot/) and [expanded R0 checks](Formalizations/R0/CheckR0.lean). |
+| [FI MAD](Formalizations/FIMAD/README.md) | [Main](Formalizations/FIMAD/Main.lean) proves existence under CH and nonexistence under 𝔰 < ap. The [paper](Formalizations/FIMAD/Manuscript/FI_MAD_independence.pdf) uses additional relative consistency results. The coverage table separates these from the Lean proofs. |

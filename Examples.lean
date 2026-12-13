@@ -285,3 +285,29 @@ example (hm : μ.IsStrongLimit) (hu : ℵ₀ < μ) (hl : μ ≤ #X) :
         ∀ S : Set X, #S ≤ κ → ∃ F : Set (Set X), F ⊆ P ∧ #F < σ ∧ ⋃₀ F = S :=
   revised_gch_exact hm hu hl
 end CoveringConsumers
+
+section MadConstructions
+open MADTheory Invariants
+
+example (h : R0.splittingNumber ≤ almostDisjointnessNumber) :
+    ∃ A, CompletelySeparable A ∧ MAD A ∧ #A = 𝔠 := by
+  obtain ⟨A,hs,hm⟩ := completely_separable_of_s_le_a h
+  exact ⟨A,hs,hm,hs.card⟩
+
+example (h : boundingNumber = 𝔠) :
+    ∃ A, Tight A ∧ CompletelySeparable A ∧ MAD A ∧ #A = 𝔠 :=
+  tight_of_b_eq_c h
+
+example : ∃ F : Set (ℕ → ℕ), #F = 𝔠 ∧ F.Pairwise ED ∧
+    ∀ s : Set ℕ, s.Infinite → ∀ f : ℕ → ℕ, ∃ g ∈ F, {n ∈ s | f n = g n}.Infinite := by
+  obtain ⟨F,h,hc⟩ := exists_vanDouwen
+  exact ⟨F,hc,h⟩
+
+example (k : ℕ → Cardinal.{0}) (hk : ∀ n, k n ∈ madCardinals) :
+    (⨆ n, k n) ∈ madCardinals := spectrum_countable_sup k hk
+
+example {A : Set (Set ℕ)} (ha : ADFamily A) (s : Set ℕ) :
+    IsCompact (closure (TBE.PsiSpace.nat '' s : Set (TBE.PsiSpace A))) ↔ InIdeal A s :=
+  TBE.PsiSpace.compact_closure_iff ha
+
+end MadConstructions

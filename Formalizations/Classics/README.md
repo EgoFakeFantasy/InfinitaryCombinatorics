@@ -1,5 +1,9 @@
 # MAD 与实数上的基数不变量
 
+[中文](#中文) | [English](#english)
+
+## 中文
+
 入口为 `import Formalizations`，命名空间为 `InfinitaryCombinatorics.Formalizations.Classics`。各项陈述都在根目录 CheckFormalizations.lean 复核。
 
 | 定理 | 数学内容 | 证明 |
@@ -10,6 +14,18 @@
 | [bounding_regular](Cofinality.lean) | 𝔟 正则 | 按共尾子集覆盖最小无界族，分别取界再统一。 |
 | [bounding_le_cof_dominating](Cofinality.lean) | 𝔟 ≤ cf(𝔡) | 每个小片取不被它支配的见证，共同上界将逃离整个支配族。 |
 
-Ψ 的底集是 ℕ 与 A 的不交和。开集在每个所含附加点处包含相应成员的余有限部分。`Pseudocompact` 采用每列非空开集都有聚点的刻画，聚点的每个开邻域须与无穷多项相交。未在此证明它和连续实函数有界定义的一般等价。`tbe_open_iff` 对照了外部空间的开集。基础库另有 [van Douwen 分片](../../docs/TopologyByExample.md)。
+Ψ 的底集是 ℕ 与 A 的不交和。开集在每个所含附加点处包含相应成员的余有限部分。`Pseudocompact` 采用每列非空开集都有聚点的刻画，聚点的每个开邻域须与无穷多项相交。未在此证明它和连续实函数有界定义的一般等价。`tbe_open_iff` 对照了外部空间的开集。`mad_iff_open_cluster` 将同一判据转移到 Ψ 的拓扑实例。基础库另有 [van Douwen 分片](../../docs/TopologyByExample.md)。
 
 文献背景可查 [Vaughan, Small uncountable cardinals and topology](https://staff.fnwi.uva.nl/j.vanmill/papers/papers1990/opit.pdf#page=196) 和 [Hrušák 等关于 Ψ 空间的回顾](https://www.matmor.unam.mx/~michael/reprints_files/pseudocompactness_of_hyperspaces.pdf#page=2)。这里按结论组织，不为逐条不等式判定最早归属。
+
+## English
+
+**MAD families and cardinal characteristics of the continuum**
+
+Import `Formalizations` and open `InfinitaryCombinatorics.Formalizations.Classics`. [Statement checks](../../CheckFormalizations.lean) run with the main library.
+
+- [Ψ spaces](Psi.lean). For an infinite AD family, maximality is equivalent to pseudocompactness in the open-set sequence formulation. A cluster point has every neighbourhood meeting infinitely many terms. Choose one natural number from each open set and use either repetition or maximality. Conversely, an infinite orthogonal set supplies a sequence of isolated singletons without a cluster point. The proof uses the sum ℕ ⊕ A and compares its open sets with the bridge via `tbe_open_iff`. `mad_iff_open_cluster` transfers the criterion to the topological space instance. The general equivalence with boundedness of real-valued continuous functions is outside this file.
+- [Intervals](Intervals.lean). Alternating intervals of a common eventual bound give 𝔟 ≤ 𝔯. Diagonal bounds for the next-point functions give 𝔰 ≤ 𝔰ω ≤ 𝔡.
+- [Cofinality](Cofinality.lean). Bounding cofinal pieces yields regularity of 𝔟. Choosing one escaping function for each small piece of a dominating family gives 𝔟 ≤ cf(𝔡).
+
+See also [van Douwen slicing](../../docs/TopologyByExample.md) and the references to Vaughan and Hrušák et al. above.

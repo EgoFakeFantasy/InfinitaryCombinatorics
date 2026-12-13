@@ -9,7 +9,7 @@
 | 本地文件 | 上游源 | 迁移和新证明 |
 |---|---|---|
 | [MAD](../InfinitaryCombinatorics/Bridges/TopologyByExample/MAD.lean) | Theorems/AlmostDisjointFamily、MADDiagonal、MADPositive、MADPCollection、MADRestriction、MADSplitting、MADSlicing | 复用本库的有限误差包含，合并计数对角化、正伪交与反复二分。证明 `ad_iff`、`mad_iff`、`MADSlicing.positive_iff`，对外提供 `MADTheory.slicing`。 |
-| [Psi](../InfinitaryCombinatorics/Bridges/TopologyByExample/Psi.lean) | Spaces/PsiSpace、Theorems/SplittingNumber | 只取点、开集判据和分裂数定义。两种点表示互逆，开集翻译见 [tbe_open_iff](../Formalizations/Classics/Psi.lean)。分裂数定义相等。 |
+| [Psi](../InfinitaryCombinatorics/Bridges/TopologyByExample/Psi.lean) | Spaces/PsiSpace、Theorems/SplittingNumber | [PsiTopology](../InfinitaryCombinatorics/Bridges/TopologyByExample/PsiTopology.lean) 在已有的点类型上移植拓扑、分离性、紧开邻域和附加点闭集。两种表示互逆，[mad_iff_open_cluster](../Formalizations/Classics/Psi.lean) 用实际拓扑表述伪紧性。分裂数定义相等。 |
 | [Guessing](../InfinitaryCombinatorics/Bridges/TopologyByExample/Guessing.lean) | Theorems/CompactHausdorffBatch13WatsonFleissner 第一节 | 将驻集系统改写成固定良序上的谓词。以两值编码得到随目标变化的子集猜测，常驻集系统给出 ◇(S)。另证 ◇* 经小列表推出 ◇(S)。 |
 | [Souslin](../InfinitaryCombinatorics/Bridges/TopologyByExample/Souslin.lean) | Axioms/BinarySouslinTree | 去掉环境上的词典序，保留前缀、±1、零填充和逐层延伸。证明同高可比节点相等，从而得到各层可数。把不可比族的可数性转到公共层树上，证明 Suslin 性及与相应 Martin 公理的不相容性。 |
 

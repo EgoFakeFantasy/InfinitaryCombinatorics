@@ -45,6 +45,7 @@ On Windows, `./verify.ps1` checks the build, examples, main statements, axioms, 
 | Module | Results |
 |---|---|
 | AlmostContainment | Transitivity, intersections, preservation of infinitude and equivalence to eventual containment |
+| MAD constructions | [Proof guide](docs/MAD.md) for completely separable families under 𝔰 ≤ 𝔞, tight families under 𝔟 = 𝔠, van Douwen families, the MAD spectrum and Ψ spaces |
 | Ideal | AD families, generated ideals, MAD and nowhere MAD, ideal closure, equivalent maximality criteria and properness for infinite AD families |
 | FinIntersection | FI under subfamilies, upward persistence of failure and an obstruction by disjoint infinite traces |
 | Transport | Bijection invariance of FI and infinite AD families across base sets |

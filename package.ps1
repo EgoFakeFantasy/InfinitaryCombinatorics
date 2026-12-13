@@ -10,7 +10,7 @@ foreach ($icSource in $icReport.source_hashes) {
   $icHash = (Get-FileHash -LiteralPath (Join-Path $PSScriptRoot $icSource.path) -Algorithm SHA256).Hash.ToLowerInvariant()
   if ($icHash -ne $icSource.sha256) { throw "Source changed since verification: $($icSource.path)" }
 }
-foreach ($icSource in (Get-ChildItem -LiteralPath (Join-Path $PSScriptRoot 'InfinitaryCombinatorics'),(Join-Path $PSScriptRoot '已经完成形式化的论文'),(Join-Path $PSScriptRoot 'Formalizations') -Filter '*.lean' -Recurse)) {
+foreach ($icSource in (Get-ChildItem -LiteralPath (Join-Path $PSScriptRoot 'InfinitaryCombinatorics'),(Join-Path $PSScriptRoot 'Papers'),(Join-Path $PSScriptRoot 'Formalizations') -Filter '*.lean' -Recurse)) {
   $icRelative = $icSource.FullName.Substring($PSScriptRoot.Length + 1).Replace('\','/')
   if (-not $icChecked.Contains($icRelative)) { throw "New unaudited module: $icRelative" }
 }
@@ -19,14 +19,14 @@ $icPaths = @($icReport.source_hashes.path) + @(
   'verify.ps1','package.ps1','verification/manifest.json','verification/build.log',
   'verification/examples.log','verification/r0-statements.log','verification/axiom-audit.log',
   'verification/formalizations-statements.log','verification/fimad-release.json',
-  'docs/PCF.md','docs/PCF-LICENSE','docs/PROVENANCE.md','docs/ROADMAP.md','docs/SEMANTIC_REVIEW.md','docs/r0-source-hashes.json')
-$icPaths += @('Formalizations/README.md','已经完成形式化的论文/Formalizations/R0/README.md','Formalizations/A1/README.md',
-  'Formalizations/A2/README.md','已经完成形式化的论文/Formalizations/FIMAD/README.md','已经完成形式化的论文/Formalizations/FIMAD/MODEL_INTERFACE.md',
-  '已经完成形式化的论文/Formalizations/R0/PAPER_COVERAGE.md','Formalizations/A2/PAPER_COVERAGE.md','Formalizations/A2/SOURCE_REVIEW.md','Formalizations/A2/input-source-hashes.json')
-$icPaths += @('已经完成形式化的论文/README.md',
-  '已经完成形式化的论文/Formalizations/FIMAD/Manuscript/README.md',
-  '已经完成形式化的论文/Formalizations/FIMAD/Manuscript/main.tex',
-  '已经完成形式化的论文/Formalizations/FIMAD/Manuscript/FI_MAD_independence.pdf')
+  'docs/MAD.md','docs/PCF.md','docs/PCF-LICENSE','docs/PROVENANCE.md','docs/ROADMAP.md','docs/SEMANTIC_REVIEW.md','docs/r0-source-hashes.json')
+$icPaths += @('Formalizations/README.md','Papers/Formalizations/R0/README.md','Formalizations/A1/README.md',
+  'Formalizations/A2/README.md','Papers/Formalizations/FIMAD/README.md','Papers/Formalizations/FIMAD/MODEL_INTERFACE.md',
+  'Papers/Formalizations/R0/PAPER_COVERAGE.md','Formalizations/A2/PAPER_COVERAGE.md','Formalizations/A2/SOURCE_REVIEW.md','Formalizations/A2/input-source-hashes.json')
+$icPaths += @('Papers/README.md',
+  'Papers/Formalizations/FIMAD/Manuscript/README.md',
+  'Papers/Formalizations/FIMAD/Manuscript/main.tex',
+  'Papers/Formalizations/FIMAD/Manuscript/FI_MAD_independence.pdf')
 $icJensen = Get-Content -LiteralPath (Join-Path $PSScriptRoot 'Jensen/verification.json') -Raw | ConvertFrom-Json
 foreach ($icFile in @('Audit.lean','Jensen.lean','Thinning.lean','Transitions.lean','System.lean','CollapseLevels.lean','Width.lean','lakefile.toml','lean-toolchain','verify.ps1')) {
   $icExpected = @($icJensen.files | Where-Object { $_.path -eq $icFile })
