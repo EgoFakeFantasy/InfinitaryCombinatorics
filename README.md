@@ -10,12 +10,12 @@
 | MAD 族 | [扩张](InfinitaryCombinatorics/MAD/Extension.lean)、[可数补全](InfinitaryCombinatorics/MAD/Completion.lean)、[生成理想](InfinitaryCombinatorics/MAD/Ideal.lean)、[模理想](InfinitaryCombinatorics/MAD/Modulo.lean) | 极大扩张、细分、有限修改、正交类、生成理想的 tall 性与 MAD 的等价、弱紧性推出极大性 |
 | 基数不变量 | [经典不变量](InfinitaryCombinatorics/Invariants/Classical.lean)、[伪交](InfinitaryCombinatorics/Invariants/PseudoIntersection.lean)、[理想不变量](InfinitaryCombinatorics/Invariants/Ideal.lean) | ℵ₁ ≤ 𝔭 ≤ 𝔰 ≤ 𝔰ω ≤ 𝔠，𝔟 ≤ 𝔞，𝔟 ≤ 𝔡，ℵ₁ ≤ 𝔯 ≤ 𝔠，add、cov、non、cof 的极小见证和比较 |
 | Cichoń 图 | [图的统一陈述](InfinitaryCombinatorics/Invariants/Cichon.lean)、[证明导航](docs/SquareCichon.md) | Cantor 空间的零测理想和第一纲理想，15 条生成不等式及 add(ℳ)、cof(ℳ) 两条等式 |
-| 平方、反射与尺度 | [平方](InfinitaryCombinatorics/Principles/Square.lean)、[树](InfinitaryCombinatorics/Principles/SpecialTree.lean)、[好坏点](InfinitaryCombinatorics/PCF/Reflection.lean) | □κ ⇒ □*κ ⇒ 特殊 κ⁺-Aronszajn 树，平方下的梯列与 MAD，AP 与弱平方各自给出尺度的 club 好点，双基数反射给出指定共尾数的驻集坏点 |
+| 平方、反射与尺度 | [平方](InfinitaryCombinatorics/Principles/Square.lean)、[树](InfinitaryCombinatorics/Principles/SpecialTree.lean)、[好坏点](InfinitaryCombinatorics/PCF/Reflection.lean) | □κ ⇒ □*κ ⇒ 特殊 κ⁺-Aronszajn 树，平方下的梯列与 MAD，AP 与弱平方各自给出尺度的 club 好点，双基数反射给出指定共尾数的驻集坏点，[局部 GCH 下的尺度构造](docs/SquareCichon.md#从因子构造尺度) |
 | 基数划分 | [箭头演算](InfinitaryCombinatorics/Partitions/Calculus.lean)、[Ramsey](InfinitaryCombinatorics/Partitions/Ramsey.lean)、[正规超滤子](InfinitaryCombinatorics/Partitions/Normal.lean) | 精确齐次集大小、负方括号关系、非对称与极化划分、无限 Ramsey 对染色、正规超滤子下的满大小齐次集 |
 | 组合原则 | [驻集](InfinitaryCombinatorics/Principles/Stationary.lean)、[相干性](InfinitaryCombinatorics/Principles/Coherence.lean) | 非驻理想、Fodor、[后继基数驻集分拆](InfinitaryCombinatorics/Principles/Splitting.lean)、[◇⁻ 推出 ◇](InfinitaryCombinatorics/Principles/Diamond.lean)、贯穿唯一性 |
 | 树与 morass | [层树](InfinitaryCombinatorics/Principles/Trees.lean)、[简化 morass](InfinitaryCombinatorics/Principles/SimplifiedMorass.lean)、[反链封闭](InfinitaryCombinatorics/Principles/Sealing.lean)、[Martin 公理](InfinitaryCombinatorics/Principles/Martin.lean) | 特殊树、分裂树、morass 转移映射、有限支撑覆盖与 Kurepa 分支、封反链的充分条件、逐层可延伸的树在相应 MA 下有分支 |
-| 外部接口 | [Topology by Example](docs/TopologyByExample.md)、[Jensen](Jensen/README.md) | MAD 分片、驻集系统、补零二叉树，以及独立工具链上的 ZF ⊢ (◇ω₁)ᴸ、ZF+V=L ⊢ ◇ω₁ 以及 L 中 κ⁺ 以下的 J 层坍塌截点与 club |
-| PCF | [同层 PCF 使用说明](docs/PCF.md)、[模块入口](InfinitaryCombinatorics/PCF.lean) | 约化积、尺度、真共尾度极小性、有限谱、常值积、阈值理想、幂集界下的同时生成元、谱最大元和谱插值 |
+| 外部接口 | [Topology by Example](docs/TopologyByExample.md)、[Jensen](Jensen/README.md) | MAD 分片、驻集系统、补零二叉树，以及独立工具链上的 ZF ⊢ (◇ω₁)ᴸ、ZF+V=L ⊢ ◇ω₁、ZF ⊢ (□κ → □κ*)ᴸ 和 L 中 κ⁺ 以下的 J 层坍塌截点与 club |
+| PCF | [同层 PCF 使用说明](docs/PCF.md)、[模块入口](InfinitaryCombinatorics/PCF.lean) | 一般 progressive 乘积的谱最大元与逐点共尾数、闭生成元、传递生成元、有限覆盖、奇异基数与伪幂、幂集界下的谱插值、任意理想上的局部 PCF、cov–pp 定理（不可数正则 σ）与修正 GCH |
 
 ## 问题形式化项目
 

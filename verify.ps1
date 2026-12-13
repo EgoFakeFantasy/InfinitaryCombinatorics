@@ -3,8 +3,11 @@ $icOriginalLocation = Get-Location
 try {
   Set-Location -LiteralPath $PSScriptRoot
   New-Item -ItemType Directory -Path 'verification' -Force | Out-Null
-  $icLibraryFiles = @('InfinitaryCombinatorics.lean', 'R0.lean', 'Formalizations.lean') +
-    @(Get-ChildItem -LiteralPath 'InfinitaryCombinatorics','R0','Formalizations' -Filter '*.lean' -Recurse |
+  $icPaperRoot = '已经完成形式化的论文/'
+  $icSnapshotRoot = $icPaperRoot + 'Formalizations/R0/Snapshot/'
+  $icRoots = @('InfinitaryCombinatorics', 'Formalizations', $icPaperRoot)
+  $icLibraryFiles = @('InfinitaryCombinatorics.lean', 'Formalizations.lean') +
+    @(Get-ChildItem -LiteralPath $icRoots -Filter '*.lean' -Recurse |
       ForEach-Object { $_.FullName.Substring($PSScriptRoot.Length + 1).Replace('\','/') })
   $icFiles = $icLibraryFiles + @('Examples.lean','CheckR0.lean','CheckFormalizations.lean','Audit.lean')
   $icForbidden = '\b(sorry|admit|sorryAx|native_decide|unsafe)\b|(?m)^\s*(axiom|constant)\s'
@@ -22,7 +25,14 @@ try {
   # Fail when a new mathematical module is omitted from the umbrella import and audit.
   $icModules = @{}
   foreach ($icFile in $icLibraryFiles) {
-    $icModules[$icFile.Replace('/','.').Replace('.lean','')] = $icFile
+    # Mirror Lake's two additional source roots without changing public import names.
+    $icName = $icFile
+    foreach ($icRoot in @($icSnapshotRoot, $icPaperRoot)) {
+      if ($icFile.StartsWith($icRoot)) { $icName = $icFile.Substring($icRoot.Length); break }
+    }
+    $icName = $icName.Replace('/','.').Replace('.lean','')
+    if ($icModules.ContainsKey($icName)) { throw "Duplicate Lean module: $icName" }
+    $icModules[$icName] = $icFile
   }
   $icQueue = [Collections.Generic.Queue[string]]::new()
   $icSeen = [Collections.Generic.HashSet[string]]::new()
@@ -80,7 +90,7 @@ try {
       throw "Source changed during verification; rerun: $icFile"
     }
   }
-  $icFinalLibraryCount = 3 + @(Get-ChildItem -LiteralPath 'InfinitaryCombinatorics','R0','Formalizations' -Filter '*.lean' -Recurse).Count
+  $icFinalLibraryCount = 2 + @(Get-ChildItem -LiteralPath $icRoots -Filter '*.lean' -Recurse).Count
   if ($icFinalLibraryCount -ne $icLibraryFiles.Count) { throw 'Module set changed during verification' }
   $icReport = [ordered]@{
     checked_at_utc = [DateTime]::UtcNow.ToString('o')

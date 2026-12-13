@@ -202,4 +202,86 @@ example {X I : Type v} [LinearOrder X] [WellFoundedLT X] [Nonempty X] [NoMaxOrde
   obtain ⟨δ,⟨hc,_,hn⟩,hm⟩ :=
     F.stationary_bad_of_transfer (fun i => (ha.below i).le) hx hr hi hcf h D hd
   exact ⟨δ,⟨hc,hn⟩,hm⟩
+example {I : Type v} [LinearOrder I] {a : I → Cardinal.{v}} (ha : PCF.Factors a κ)
+    (hi : #I < κ) (hk : ℵ₀ ≤ κ) (hg : 2 ^ κ = Order.succ κ) (hs : JensenSquare κ) :
+    ∃ F : PCF.TailScale a (PCF.Point (Order.succ κ)), PCF.VeryGoodScale F.seq ∧
+      ¬ Stationary {δ | PCF.BadAt F.seq δ} := by
+  obtain ⟨F,hF⟩ := ha.veryGood_of_gch_square hi hk hg hs
+  exact ⟨F,hF,fun ht => (PCF.bad_iff_stationary _).mpr ht hF.good⟩
+
+example {I : Type v} [LinearOrder I] {a : I → Cardinal.{v}} {θ : Cardinal.{v}}
+    (ha : PCF.Factors a κ) (hi : #I < κ) (hk : ℵ₀ ≤ κ)
+    (hg : 2 ^ κ = Order.succ κ) (hr : θ.IsRegular) (hI : #I < θ) (ht : θ ≤ κ)
+    (h : PCF.OrderedTransfer (PCF.Point (Order.succ κ)) I κ θ) : ¬ WeakSquare κ := by
+  obtain ⟨F,hf,_⟩ := ha.bad_of_gch_transfer hi hk hg hr hI ht h
+  exact F.bad_not_weakSquare ha hk hf
 end SquareConsumers
+
+section ProgressiveConsumers
+open PCF
+universe p
+variable {I : Type p} {a : I → Cardinal.{p}} {κ θ : Cardinal.{p}}
+
+example (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i) (ht : Possible a θ) :
+    ∃ S : Set I, ∀ T : Set I, (belowIdeal a (Order.succ θ)).Small T ↔
+      (belowIdeal a θ).Small (T \ S : Set I) :=
+  progressive_generator hr hp ht
+
+example (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i) :
+    ∃ B : I → Set I, (∀ j, Generates a (a j) (B j)) ∧
+      ∀ i j, i ∈ B j → B i ⊆ B j :=
+  transitive_generators hr hp
+
+example [Nonempty I] (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i) (S : Set I) :
+    ∃ (k : Set I → Cardinal.{p}) (B : Set I → Set I) (F : Finset (Set I)),
+      (∀ x, Generates a (k x) (B x) ∧ pcfClosure a (B x) = B x) ∧
+      (∀ x ∈ F, OnSupport a S (k x)) ∧ S ⊆ ⋃ x ∈ F, B x := by
+  obtain ⟨k,B,hk,hB⟩ := progressive_enumeration hr hp
+  obtain ⟨F,hF,hc⟩ := finite_cover hr hp (fun μ => (hk μ).mp) (fun x => (hB x).1) S
+  exact ⟨k,B,F,fun x => ⟨(hB x).1,(hB x).2.1⟩,hF,hc⟩
+
+-- The first successor has no strict powerset gap, by Cantor.
+example {κ : Cardinal.{0}} (h : κ = Order.succ #ℕ) :
+    Order.cof (Section (fun _ : ℕ => κ)) = κ := by
+  subst κ
+  have hr := isRegular_succ (aleph0_le_mk ℕ)
+  have hp := Order.lt_succ #ℕ
+  exact pointwise_cof (fun _ => hr) (fun _ => hp)
+    (possible_coordinate _ (fun _ => hr) 0) (fun μ hμ =>
+      ((constant_possible_iff hr hp μ).mp hμ).le)
+
+example (hk : κ.IsSingular) (hl : κ.IsStrongLimit) :
+    Order.succ κ ≤ pseudopower κ ∧ pseudopower κ ≤ 2 ^ κ := by
+  rw [← singular_strong_limit_power hk hl]
+  exact ppAt_bounds hk le_rfl
+end ProgressiveConsumers
+
+section CoveringConsumers
+open PCF
+universe r
+variable {I X : Type r} {a : I → Cardinal.{r}} {μ σ θ κ L : Cardinal.{r}}
+
+example (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i)
+    {J : PcfProject.Ideal I} {S : Set I} (hn : ¬ J.Small S) :
+    ∃ T : Set I, T ⊆ S ∧ ¬ J.Small T ∧ ∃ ν : Cardinal.{r}, ν.IsRegular ∧
+      PcfProject.HasTrueCofinality (frame a (J.localize T)) (PCF.length ν) := by
+  obtain ⟨T,ν,ht,hpos,hν,_,⟨s⟩⟩ := local_pcf hr hp hn
+  exact ⟨T,ht,hpos,ν,hν,tcf_of_scale a hν
+    (s.toScale ((J.localize_isProper_iff T).mpr hpos))⟩
+
+example (hs : σ.IsRegular) (hu : ℵ₀ < σ) (hst : σ ≤ θ)
+    (ht : θ ≤ κ) (hl : κ < #X) :
+    covSize X κ θ σ = #X + sSup {r | ∃ ν, κ < ν ∧ ν ≤ #X ∧ ν.IsSingular ∧
+      σ ≤ ν.ord.cof ∧ ν.ord.cof ≤ θ ∧ r = ppGamma ν θ σ} :=
+  cov_pp hs hu hst ht hl
+
+example (hm : μ.IsStrongLimit) (hu : ℵ₀ < μ) (hl : μ ≤ L) :
+    ∃ σ < μ, ℵ₀ < σ ∧ ∀ κ, σ ≤ κ → κ < μ → revisedPower L κ = L :=
+  revised_gch hm hu hl
+
+example (hm : μ.IsStrongLimit) (hu : ℵ₀ < μ) (hl : μ ≤ #X) :
+    ∃ σ < μ, ℵ₀ < σ ∧ ∀ κ, σ ≤ κ → κ < μ →
+      ∃ P : Set (Set X), #P ≤ #X ∧ (∀ C ∈ P, #C ≤ κ) ∧
+        ∀ S : Set X, #S ≤ κ → ∃ F : Set (Set X), F ⊆ P ∧ #F < σ ∧ ⋃₀ F = S :=
+  revised_gch_exact hm hu hl
+end CoveringConsumers

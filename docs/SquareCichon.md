@@ -29,6 +29,17 @@ OrderedTransfer 是这里使用的 Chang 型反射条件。对任意指定的 κ
 
 普通驻集反射 Reflects 只量化 X 上的驻集。关于它与 AP 相容的模型见 [Lambie-Hanson, Bounded stationary reflection II](https://arxiv.org/pdf/1505.03395#page=2)，关于 AP 与尺度的关系见 [Good and Bad Points in Scales](https://www.math.cmu.edu/~clambieh/scales.pdf)。这里未形式化相关强迫模型。
 
+## 从因子构造尺度
+
+[DiagonalScale](../InfinitaryCombinatorics/PCF/DiagonalScale.lean) 固定线序 I 和正则基数族 aᵢ。每个 aᵢ 严格小于 κ，对每个 μ < κ，所有充分靠后的 aᵢ 都严格大于 μ。假设 |I| < κ。无需指定可数指标或要求因子单调。
+
+1. Factors.directed 把大小至多 κ 的一族截面嵌入由各个 aᵢ 索引的块。坐标 j 上先对所有大小小于 aⱼ 的块分别取严格上界，再对这些上界取严格上界。正则性与最终增长保证每个块最终被覆盖。
+2. Factors.scale_of_small_product 在乘积大小至多 κ⁺ 时沿 κ⁺ 递归，每一步同时严格支配已构造的截面和当前枚举目标。Factors.product_bound 给出乘积大小至多 2^κ，因而局部 GCH 足够。
+3. [VeryGood](../InfinitaryCombinatorics/PCF/VeryGood.lean) 的 TailScale.follow 适用于小初段、无最大元的良序。在同一乘积上构造逐项最终严格支配输入尺度的新尺度。若第 y 行的大小小于 aⱼ，坐标 j 就支配这行上的全部先前值。
+4. Follows.veryGoodAt 取 Cδ 的聚点作为 δ 下的 club。每个真截断都小于 κ，相干性将其识别为较低行。由 cf(δ) > |I|，共尾多截断共用同一尾界，因而整个聚点 club 上严格递增。TailScale.veryGood_of_square 只要求给定尺度和平方。它构造新尺度，不声称输入尺度有同样的 club 见证。
+
+由此，当 2^κ = κ⁺ 时，Factors.veryGood_of_gch_square 从 □κ 构造 very good scale。Factors.bad_of_gch_transfer 从 OrderedTransfer 在指定正则共尾度 |I| < θ ≤ κ 上构造驻集多个坏点和一条坏尺度。两者均显式保留各自的组合假设。后者不适用于仅有普通驻集反射的情形。
+
 ## Cichoń 图
 
 统一入口为 [Invariants.Cichon.diagram](../InfinitaryCombinatorics/Invariants/Cichon.lean)。箭头表示 ≤，每行按传递性读取。

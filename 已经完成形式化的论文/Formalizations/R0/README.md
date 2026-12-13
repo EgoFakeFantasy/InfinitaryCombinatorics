@@ -25,7 +25,7 @@
 | [LocalGlobal](LocalGlobal.lean)、[CountableTransfer](CountableTransfer.lean)、[Placement](Placement.lean) | 费用界、保持原集合的转移、精确放置公式 |
 | [Triangle](Triangle.lean)、[Consequences](Consequences.lean) | 三角形显式构造、首个不同位阈值、单点块障碍 |
 
-原始快照由[源哈希清单](../../docs/r0-source-hashes.json)固定。主证明与树构造原样移至本目录的 `SnapshotMain.lean` 与 `SnapshotTreeConstruction.lean`。旧模块路径保留转发。公共层只引用 R0 的定义、下界、分裂数和搬运模块。
+原始快照由[源哈希清单](../../../docs/r0-source-hashes.json)固定。主证明与树构造原样移至本目录的 `SnapshotMain.lean` 与 `SnapshotTreeConstruction.lean`。旧模块路径保留转发。公共层只引用 R0 的定义、下界、分裂数和搬运模块。
 
 ## 验证
 
@@ -39,9 +39,9 @@ pwsh -File verify.ps1
 `verify.ps1` 执行完整构建、使用示例、展开的主陈述检查、所有模块的入口覆盖、原 R0 快照哈希、禁止构造及空白检查，并审计全部项目声明的传递公理依赖。只允许 `propext`、`Classical.choice`、`Quot.sound`。
 
 - [GitHub 自动验证](https://github.com/EgoFakeFantasy/InfinitaryCombinatorics/actions/workflows/lean.yml)
-- [当前本地验收清单与源哈希](../../verification/manifest.json)
-- [展开陈述检查](../../CheckFormalizations.lean)
-- [全声明公理审计](../../Audit.lean)及[日志](../../verification/axiom-audit.log)
+- [当前本地验收清单与源哈希](../../../verification/manifest.json)
+- [展开陈述检查](../../../CheckFormalizations.lean)
+- [全声明公理审计](../../../Audit.lean)及[日志](../../../verification/axiom-audit.log)
 
 CI 对推送版本重新运行相同验收并保存证据附件。验证链接须与具体提交对应；浮动分支页面本身不是成功验证的证据。
 

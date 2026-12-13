@@ -35,7 +35,63 @@ example {I : Type u} [Finite I] (a : I → Cardinal.{u})
 
 `below_mono` 给出理想随阈值增大而扩大。`threshold_proper` 由一个不小于阈值的谱元素推出适当性。有限正则坐标上的 `finite_threshold` 逐点刻画小集，`finite_generator` 证明标签等于 κ 的纤维在模掉旧理想后生成下一层。
 
-## 同层的精确上界与生成元
+## 一般 progressive 乘积
+
+设每个 a(i) 都正则，且 |I| < a(i)。下表不要求幂集间隙、标签单射或 I 无限。最大谱值的结论要求 I 非空。记 J<θ 为 `belowIdeal a θ`，J≤θ 为 `belowIdeal a (Order.succ θ)`。
+
+| 入口 | 结论 |
+|---|---|
+| [progressive_directed](../InfinitaryCombinatorics/PCF/Progressive.lean) | 对任意阈值 θ，大小小于 θ 的截面族在模 J<θ 的逐点严格序下有上界。 |
+| [progressive_fundamental](../InfinitaryCombinatorics/PCF/LocalScale.lean) | 若 μ 是最大谱值，则模 J<μ 的真共尾数为 μ。定理同时给出 μ 的存在性。 |
+| [pointwise_cof](../InfinitaryCombinatorics/PCF/PointwiseCover.lean) | 全乘积在逐点序下的普通共尾数等于最大谱值。`pointwise_maximum` 把这个共尾数直接代入谱和尺度。 |
+| [progressive_generator](../InfinitaryCombinatorics/PCF/ProgressiveGenerators.lean) | 对 θ ∈ pcf(a)，存在 B，使每个 S 满足 S ∈ J≤θ ↔ S ∖ B ∈ J<θ。 |
+| [progressive_enumeration](../InfinitaryCombinatorics/PCF/GeneratorSystem.lean) | 以 `Set I` 编码全谱，给出闭生成元和局部真共尾数。`closed_generators_for` 也接受任意同层标签族，谱外取空集。 |
+| [transitive_generators](../InfinitaryCombinatorics/PCF/TransitiveGenerators.lean) | 给出原坐标的生成元 B(j)，满足 i ∈ B(j) → B(i) ⊆ B(j)。该定理与全谱闭生成元定理分别选取见证。 |
+
+### 证明路线
+
+1. [Sh:580 第 8 节](https://shelah.logic.at/files/198873/580.pdf#page=20) 的区间论证在 `interval_bound` 中实现。若 θ > |I|⁺ 且论证失败，就能造出 |I|⁺ 组逐坐标互不相交的区间。θ 的正则性给出一行同时击中这些区间，迫使 |I|⁺ 单射到 I。临界值 θ = |I|⁺ 用等值纤维的对角尺度处理。
+2. `scale_supports` 把上界的例外集转成局部尺度。由超滤子紧致性，正则 θ 时 `carries_iff` 将 J≤θ 刻画为可承载局部逐点严格尺度的支集。对 J<θ 小集，局部理想不适当。只有正支集才能据此得到真共尾数。
+3. [Abraham 与 Magidor 的 Cardinal Arithmetic](https://www.winterschool.eu/files/3-Cardinal_Arithmetic.pdf) 第 4.2 定理的矩阵论证给出 [universal_sequence](../InfinitaryCombinatorics/PCF/Universal.lean)。同一序列对每个给出 θ 的超滤子都共尾。再按第 2.19 引理的思路，沿固定小梯列加入逐点控制。`large_club_guess` 通过逐次向下投影得到大子集猜测。`ladder_club` 找到连续截点，`stabilizes` 把模理想递增的支集链化为实际包含的严格链，利用坐标数迫使其稳定。前三个后继标签由 `low_labels` 单独处理。
+4. `OnSupport a S θ` 要求存在集中在 S 的超滤子见证 θ。`support_test` 将它等价为 S 与 θ 生成元的交在 J<θ 下为正。`finite_cover` 用 S 自身谱中的有限多个标签覆盖 S。`support_maximum` 给出每个非空支集的最大谱值及局部真共尾数。
+5. [Closure](../InfinitaryCombinatorics/PCF/Closure.lean) 用 Fubini 和比较两层乘积。`possible_of_possible` 需要外指标数小于每个内因子。`pcfClosure a S` 收集标签属于支集谱的原坐标。`onSupport_closure` 保持整个支集谱，进而得到闭包幂等和生成元闭化。
+6. [Characteristic](../InfinitaryCombinatorics/PCF/Characteristic.lean) 用 |I|⁺ 长的闭包链同时控制各局部尺度与共尾位置。只在链给出的截点使用最小上界的唯一性。传递性证明对所有有限路径的复合先取界，再选取高于这些界的特征截面。路径用 `List I` 编码。把两条路径连接起来就得到实际集合包含。
+
+### 奇异基数与伪幂
+
+[Singular](../InfinitaryCombinatorics/PCF/Singular.lean) 的 `singular_factors` 从 κ 的初始序数中选大小为 cf κ 的共尾子集，以更大的正则后继为标签。对任意奇异 κ，`singular_spectrum` 得到这样的 progressive 乘积，且其最大谱值 μ 满足 κ⁺ ≤ μ ≤ κ^(cf κ)。`Factors.tail_lower` 对每个包含有界集的适当理想给出下界。若 κ 还是强极限，`singular_strong_limit_power` 证明 κ^(cf κ) = 2^κ。
+
+[Pseudopower](../InfinitaryCombinatorics/PCF/Pseudopower.lean) 采用 [Sh:666 定义 1.2](https://shelah.logic.at/files/94979/666.pdf#page=2) 的理想版本。对奇异 κ 和 cf κ ≤ ρ < κ，`Represented κ ρ μ` 用大小至多 ρ 的严格递增正则标签族、包含有界集的适当理想和真共尾数 μ 作见证。标签的定义域是 `Point κ` 的子集。`ppAt κ ρ` 取这些 μ 的上确界，`pseudopower κ` 令 ρ = cf κ。`represented_exists`、`ppAt_bounds` 和 `ppAt_mono` 分别给出见证、κ⁺ 到 κ^ρ 的上下界以及关于 ρ 的单调性。若 κ^(cf κ) = κ⁺，则 `pseudopower_of_sch` 得到 pp(κ) = κ⁺。
+
+这组结果沿用主库的 Lean/mathlib 浅嵌入。它们不调用 Jensen 子项目或 L 中的平方假设。
+
+## 完备理想与一般 PCF
+
+沿用正则坐标与逐点的 |I| < a(i)。以下结果都允许先固定指标集 I，再改变支集和理想。
+
+- [SigmaComplete](../InfinitaryCombinatorics/PCF/SigmaComplete.lean) 的 `local_pcf` 从任意 J-正集 S 取出 J-正子集 T，在 J 局部化到 T 后得到逐点严格尺度。此时局部理想适当，因而尺度给出真共尾数。对正则 σ，`below_completion_iff` 刻画 S 何时在阈值理想的 σ-完备化中为正。等价条件是存在集中在 S 上的适当 σ-完备理想，其尺度长度达到该阈值。
+- [GammaBounds](../InfinitaryCombinatorics/PCF/GammaBounds.lean) 的 `gamma_cofinal_iff` 取正则 σ 和无限 M。存在大小至多 M 的截面族，使任意截面在任意大小至多 θ 的支集上能由少于 σ 个成员逐坐标支配，当且仅当所有集中在此类支集上的适当 σ-完备理想所给出的正则真共尾数都至多为 M。所选成员可以随截面和支集变化，各坐标也可以使用不同的成员。
+- [GammaRepresentation](../InfinitaryCombinatorics/PCF/GammaRepresentation.lean) 的 `GammaRep ν θ σ τ` 表示 τ 属于 Γ(θ⁺,σ) 谱。见证使用至多 θ 个彼此不同、严格低于 ν 的正则基数，模适当 σ-完备理想趋向 ν，乘积的真共尾数为 τ。`ppGamma` 取这些 τ 的上确界。`GammaRep.cof_bounds` 从表示本身推出 σ ≤ cf ν ≤ θ。
+
+## cov–pp 定理
+
+令 λ = |X|。`covSize X κ θ σ` 表示 cov(λ,κ⁺,θ⁺,σ)。覆盖族成员大小至多 κ，每个大小至多 θ 的目标集都包含于少于 σ 个成员的并。对于 ℵ₀ < σ ≤ θ ≤ κ < λ 且 σ 正则，[CovPP](../InfinitaryCombinatorics/PCF/CovPP.lean) 的 `cov_pp` 证明
+
+$$
+\operatorname{cov}(\lambda,\kappa^+,\theta^+,\sigma)
+= \lambda + \sup\{\operatorname{pp}_{\Gamma(\theta^+,\sigma)}(\nu)
+\mid \kappa < \nu \le \lambda,\ \nu\text{ singular},\ \sigma\le\operatorname{cf}(\nu)\le\theta\}.
+$$
+
+证明沿用 [Eisworth, Covering numbers and pcf theory, Theorem 1](https://arxiv.org/abs/2611.17157) 的参数范围。下界用尺度避开所有候选覆盖块。[Refinement](../InfinitaryCombinatorics/PCF/Refinement.lean) 按共尾数分组并用小支集上的支配族缩小覆盖块。[Covering](../InfinitaryCombinatorics/PCF/Covering.lean) 在可达覆盖块中对每个点取最小基数，排除仍需缩小的情形。这里用到少于 σ 个选择在可数轮闭包后仍少于 σ，证明不包含 σ = ℵ₀ 的端点。
+
+## 修正 GCH
+
+[RevisedPower](../InfinitaryCombinatorics/PCF/RevisedPower.lean) 的 `revised_gch` 证明，对不可数强极限 μ 和 λ ≥ μ，存在 ℵ₀ < σ < μ，使所有 σ ≤ κ < μ 都满足 $\lambda^{[\kappa]} = \lambda$。这里 $\lambda^{[\kappa]}$ 是 cov(λ,κ⁺,κ⁺,κ)，`cover_iff_exact_size` 给出使用恰好 κ 元子集的等价表述。`revised_gch_exact` 还给出同一个 σ 下的精确并集表示，每个至多 κ 元的目标集都是少于 σ 个至多 κ 元的覆盖块的并。`revised_gch_pp` 给出相应的统一伪幂上界。
+
+[RevisedGCH](../InfinitaryCombinatorics/PCF/RevisedGCH.lean) 对 λ 归纳。若相关真共尾数都至多为 λ，直接应用 `cover_of_gamma`。若出现更长的尺度，[Diversity](../InfinitaryCombinatorics/PCF/Diversity.lean) 在模理想严格序中取容纳 λ 个两两模理想不同截面的极小界，通过着色和 [HistoryBound](../InfinitaryCombinatorics/PCF/HistoryBound.lean) 排除 λ⁺ 个这样的截面。[Matching](../InfinitaryCombinatorics/PCF/Matching.lean) 局部化以统一归纳阈值，并选取至多 λ 个代表。[Boxes](../InfinitaryCombinatorics/PCF/Boxes.lean) 在正集上匹配各坐标的覆盖编码，最后由强极限性控制每个覆盖块的幂集大小。参见 [Abraham–Magidor, Cardinal Arithmetic, §8](https://www.winterschool.eu/files/3-Cardinal_Arithmetic.pdf#page=68) 和 [Shelah, Sh:829, §1](https://shelah.logic.at/files/95600/829.pdf)。
+
+## 兼容接口与幂集界下的精确上界
 
 取无限的 I。除基数和序数参数本身外，以下证明中用来取基数、枚举或递归的指标、坐标、截面、树码与映射支撑都属于 Type u。标签允许重复。
 
@@ -45,7 +101,7 @@ example {I : Type u} [Finite I] (a : I → Cardinal.{u})
 4. [Generators](../InfinitaryCombinatorics/PCF/Generators.lean) 中 `directed_indexed`、`generator_indexed` 和 `generators_for` 要求各坐标正则且 2^|I| < a(i)。`below_le_of_directed` 由超滤子扩张证明阈值理想在满足相应有向性的理想中最小。`regular_step` 证明局部尺度的支撑 b 满足对所有 s，s ∈ J<θ⁺ 当且仅当 s ∖ b ∈ J<θ。对谱值，b 为正集，局部化后真共尾度为 θ。
 5. [Spectrum](../InfinitaryCombinatorics/PCF/Spectrum.lean) 用理想跳跃而非谱的高层子类型编码谱值。`spectrum_enumeration` 同时给出 k 和 b，两者的定义域都是 Set I，k 的值域恰是谱，b(S) 生成 k(S) 对应的层。`maximum_possible` 扩张所有谱值下方理想的并，所得真共尾度就是谱的最大元。
 
-旧单射版公开定理保留。新代码可优先使用不要求单射的版本。原谓词版 PCF/Internal 文件及其枚举转换已退出主库。没有对生成序列额外要求光滑性、闭性或传递性。
+旧单射版公开定理保留。新代码可优先使用不要求单射的版本。原谓词版 PCF/Internal 文件及其枚举转换已退出主库。旧接口不附带额外的闭性或传递性条件。
 
 ## 无空隙
 
@@ -53,14 +109,16 @@ example {I : Type u} [Finite I] (a : I → Cardinal.{u})
 
 [Profile](../InfinitaryCombinatorics/PCF/Profile.lean) 把闭坐标下方的开初段表示为原坐标的子类型，用该良序的共尾度定义剖面。若在超滤子大集上各初段共尾度至多 λ，可用 λ^|I| 个截面支配，故 λ^|I| < θ 时不可能。[Transfer](../InfinitaryCombinatorics/PCF/Transfer.lean) 把剖面映回原指标，逐点舍入到共尾列后再在同一纤维上统一取界。该证明允许指标映射多对一。
 
-当前幂集间隙仍强于一般 progressive 条件。更弱假设下的生成元和无空隙定理需要不同的数学论证。
+这一插值定理仍使用 2^|I| < θ 和正则标签区间的闭合性。一般 progressive 的生成元定理不需要它们。
 
 ## 尾序尺度
 
 [ScalePoints](../InfinitaryCombinatorics/PCF/ScalePoints.lean) 在同一 universe 内分开尺度长度 X、坐标 I 和正规基数族 a。这里的比较是最终逐点严格小于。尺度要求每个截面都被某项最终严格支配。通常取 I 为奇异基数 κ 的共尾度，X 为 κ⁺。定理逐一列出对这些参数用到的条件。
 
-[好点、反射和弱平方](SquareCichon.md) 说明同一乘积上的尺度比较、club 和驻集两种结论、双基数反射的量词，以及坏点如何阻碍弱平方。这部分不使用生成元定理的幂集间隙。
+[好点、反射和弱平方](SquareCichon.md) 说明同一乘积上的尺度比较、club 和驻集两种结论、双基数反射的量词，以及坏点如何阻碍弱平方。这部分独立于精确上界的幂集间隙。
 
 ## 来源
 
 Exact 的树码大小估计、Trichotomy 的有向性论证和 Transfer 中的共尾序嵌入论证改编自上述固定版本的 CanonicalProduct、PcfGeneratorConstruction 和 PcfNoHoles。此处递归值、闭坐标、剖面、谱表示和理想归纳均使用本库的固定指标接口。
+
+本次沿用同一版本的 `PcfIdempotence` 的 Fubini 比较、`PcfPointwiseCover` 的有限逐点最大值、`Generators` 的理想刻画及 `PcfTransitiveGenerators` 的特征截面与路径方法。逐点覆盖只需每个谱值一条通用序列。传递性证明用同层截点的最小上界取代对所有长初段的预先精确化。

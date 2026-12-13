@@ -29,7 +29,8 @@
 | 实数上的不变量 | Invariants.Classical、Invariants.PseudoIntersection | `pseudo_bounds`、`bounding_le_dominating`、`almostDisjointness_bounds`、`aleph0_lt_reaping` |
 | 划分 | Partitions.Calculus、Partitions.Ramsey、Partitions.Normal | `arrow_iff`、`polarized_of_small_rows`、`pairPartition_aleph0`、`normal_pairPartition` |
 | 驻集与猜测 | Principles.Stationary、Principles.Coherence | `Stationary.ns_normal`、`DiamondOn.power_bound`、`Threads.unique`、`BinaryTree.branch_of_cofinal` |
-| PCF | PCF.Indexed、PCF.Bounds、PCF.Threshold | `finite_possible_iff`、`constant_tcf`、`finite_generator` |
+| PCF | PCF.LocalScale、PCF.PointwiseCover、PCF.GeneratorSystem、PCF.TransitiveGenerators | `progressive_fundamental`、`pointwise_cof`、`progressive_enumeration`、`transitive_generators` |
+| 奇异基数 | PCF.Singular、PCF.Pseudopower | `singular_spectrum`、`ppAt_bounds`、`pseudopower_of_sch` |
 
 导入路径加前缀 `InfinitaryCombinatorics.`。MAD 通用工具使用子命名空间 `MADTheory`，实数上的不变量使用 `Invariants`，理想的工具和不变量使用 `SetIdeal`，PCF 的新接口使用 `PCF`。原论文的通用声明经 `export` 保留在旧名称下。依赖原 R0 论文主定理的脚本需要显式 `import R0`。老的项目入口 `import Formalizations` 继续可用。
 
@@ -70,4 +71,5 @@
 
 - [平方及尺度](SquareCichon.md) 从带序型界的相干系统构造特殊树、驻集梯列族，并比较同一乘积上的好坏尺度。
 - [Cichoń 图](../InfinitaryCombinatorics/Invariants/Cichon.lean) 以 Cantor 空间的两个具体理想给出图中不等式及两条依赖等式。
-- [Jensen 子项目](../Jensen/README.md) 在内部模型中构造 κ⁺ 以下的坍塌截点函数、club、抽稀序列和壳间转移图。初始相干系统和完整简化 morass 的存在性仍待证明。
+- [Jensen 子项目](../Jensen/README.md) 在内部模型中构造 κ⁺ 以下的坍塌截点函数、club、抽稀序列和壳间转移图。[Width](../Jensen/Width.lean) 在 L 内以 □κ 为假设推导弱平方，并从弱平方选取聚点迹有界的单列。完整简化 morass 的存在性仍待证明。
+- [对角控制与尺度构造](SquareCichon.md#从因子构造尺度) 在局部 GCH 下按给定乘积构造尺度，并分别研究平方和双基数反射的后果。

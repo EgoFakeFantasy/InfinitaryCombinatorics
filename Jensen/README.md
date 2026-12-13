@@ -42,6 +42,18 @@
 
 thinning_derives、assembly_derives 给出两条 ZF 闭句推导。thinning_in_L_derives、assembly_in_L_derives 给出相应的 ZF 下 L 相对化推导。后者的结论是 Prepared 蕴含短相干系统。仍缺规范初始行、可数共尾度处的补全及其与所有行的相容性。指定 S 上的条件推导尚不能给出 L 满足 □κ。
 
+## 从内部平方到弱平方与单列选择
+
+[Width](Width.lean) 使用相同的纯隶属语言。对内部无限基数 κ 及其 Hartogs 数 θ，limits_m 要求 S 恰好包含 θ 以下全部非零极限序数。square_m 量化一张以 S 为定义域的相干短 club 序列。weak_m 量化一张同定义域的族序列，各行非空，每行有到 κ 的内部单射。对于每个候选和每个真聚点，初段必须属于聚点处的族。
+
+| 推导 | 内容 |
+| --- | --- |
+| implication_derives | ZF 中逐基数的 □κ → □κ*。singleton_rows 通过集合函数构造把每行送到其单元素族，并用常值图证明宽度界。 |
+| implication_in_L_derives | ZF ⊢ (∀κ 无限基数，□κ → □κ*)ᴸ。内部平方作为前提保留。 |
+| selection_in_L_derives | ZF 中证明 L 内的弱平方可选出一列短 club。每个极限层有大小至多 κ 的集合覆盖上方所有聚点迹。 |
+
+单列选择使用 L 内的选择公理。所选单列只保证聚点迹窄，无须自身相干。任意截断的计数及特殊树构造见[主库](../docs/SquareCichon.md)，当前没有把这些浅嵌入定理转成 ZF 的对象推导。
+
 ## 简化 morass 所用的序数映射
 
 [Transitions](Transitions.lean) 复用上游 jc_bounded_condensation_l。对同一 J 层内嵌套的两个 Σ₁ 壳，取同一序数 α 的两个坍塌值 β、γ。通过共同原像定义内部函数 p 从 β 到 γ，将第一个坍塌值送到第二个坍塌值。ordinal_image 验证两端确为内部序数。nested_hulls 证明保持次序和固定共同包含的传递初段。triangle 对三层图证明双向复合等式。
@@ -52,4 +64,4 @@ transition_derives 与 transition_in_L_derives 在 ZF 中分别证明转移图�
 
 本目录运行 `./verify.ps1`，或使用已构建的固定版本运行 `./verify.ps1 -YesMetaPath <上游目录>`。本次采用第二种方式。[记录](verification.json) 给出实际源码和核验报告。
 
-[Audit.lean](Audit.lean) 检查 98 条定理，其中包括钻石、坍塌层、抽稀、系统组装和转移图的十条闭句推导。上游的八个固定公理闭合性计算在原依赖图中仍有原生计算常量。审计对每个精确命题另用 Eq.refl 构造独立证明并由内核核验，未改写上游证明项。新增未列明的依赖会中断验收。
+[Audit.lean](Audit.lean) 检查 111 条定理，其中包括钻石、坍塌层、抽稀、系统组装、宽度、单列选择和转移图的十三条闭句推导。上游的八个固定公理闭合性计算在原依赖图中仍有原生计算常量。审计对每个精确命题另用 Eq.refl 构造独立证明并由内核核验，未改写上游证明项。新增未列明的依赖会中断验收。

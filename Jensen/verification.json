@@ -1,10 +1,10 @@
 {
   "revision": "269c978a279e123ff328a7a5b0c684a798335567",
-  "checked_at_utc": "2026-12-13T14:20:35.0863016Z",
+  "checked_at_utc": "2026-12-13T14:48:08.5467794Z",
   "files": [
     {
       "path": "Audit.lean",
-      "sha256": "90A58B2F52816BC4A3389448FA86966BE94CDF8B82DF32BA01EDDC35AF2F147D"
+      "sha256": "CBAB1F11FF412A28CEAA45CD0E34B59A814F20FE813092D324C36E958FC14E47"
     },
     {
       "path": "Jensen.lean",
@@ -27,8 +27,12 @@
       "sha256": "7106B2D3784497D778625EEEC07ABA952568C4F3A876973390F97B163F6EB274"
     },
     {
+      "path": "Width.lean",
+      "sha256": "A9E528D0B4D8E0CE45015E65409353EAD1F4FC21BF0707683D90BF799FA01FBB"
+    },
+    {
       "path": "lakefile.toml",
-      "sha256": "45D50F4F73DB12997BB99C61F843C4227A641C707E1CBCE1B04F205633494567"
+      "sha256": "13388E7077C610A4268A1B19A29F119C37EF528CD02F246F74372A7D159005AD"
     },
     {
       "path": "lean-toolchain",
@@ -36,7 +40,7 @@
     },
     {
       "path": "verify.ps1",
-      "sha256": "0C59BABE8A1386142233041CC3109FE6BBFDA537FB4792EBF06B6A51FC0765E1"
+      "sha256": "9325C9ABA9AD8E4B985E3FB6D1DCDCD0ED41D00FFC1990931FA55DE560E59ED9"
     }
   ],
   "report": [
@@ -48,6 +52,6 @@
     "Kernel replayed the closure proposition of YesMetaZFC.SetTheory.Axioms.powerSet._native.native_decide.ax_1",
     "Kernel replayed the closure proposition of YesMetaZFC.SetTheory.Axioms.union._native.native_decide.ax_1",
     "Kernel replayed the closure proposition of YesMetaZFC.SetTheory.Axioms.choice._native.native_decide.ax_1",
-    "Checked 98 Jensen theorems and 8 external closure propositions"
+    "Checked 111 Jensen theorems and 8 external closure propositions"
   ]
 }

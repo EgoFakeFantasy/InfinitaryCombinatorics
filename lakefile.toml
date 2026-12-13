@@ -7,9 +7,17 @@ name = "InfinitaryCombinatorics"
 
 [[lean_lib]]
 name = "R0"
+srcDir = "已经完成形式化的论文/Formalizations/R0/Snapshot"
+
+[[lean_lib]]
+name = "PaperResults"
+srcDir = "已经完成形式化的论文"
+roots = ["Formalizations.R0", "Formalizations.FIMAD"]
 
 [[lean_lib]]
 name = "Formalizations"
+roots = []
+globs = ["Formalizations", "Formalizations.A1.+", "Formalizations.A2.+", "Formalizations.Classics.+", "Formalizations.Roitman.+"]
 
 [[require]]
 name = "mathlib"

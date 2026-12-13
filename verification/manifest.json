@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-12-13T14:01:27.1559162Z",
+  "checked_at_utc": "2026-12-13T16:24:46.2543937Z",
   "lean_toolchain": "leanprover/lean4:v4.30.0",
   "mathlib_revision": "c5ea00351c28e24afc9f0f84379aa41082b1188f",
   "build": "passed",
@@ -7,9 +7,9 @@
   "unfolded_R0_statements": "passed",
   "formalization_statements": "passed",
   "axiom_audit": "passed",
-  "declarations": 3037,
-  "theorem_constants": 2132,
-  "library_modules": 163,
+  "declarations": 3220,
+  "theorem_constants": 2275,
+  "library_modules": 195,
   "permitted_axioms": [
     "propext",
     "Classical.choice",
@@ -19,11 +19,207 @@
   "whitespace_scan": "passed",
   "module_coverage": "passed",
   "base_import_isolation": "passed",
-  "base_modules": 88,
+  "base_modules": 118,
   "R0_snapshot_hashes": "unchanged",
   "source_hashes": [
     {
-      "sha256": "45fbeae67a4f503e9d6afe2948975336fdacf8e7678bf74ba194564f91a25949",
+      "sha256": "468cd1a499ec3a932095458f480f460f31fbc95dd0b4fee4a0a235a4a7069071",
+      "path": "已经完成形式化的论文/Formalizations/FIMAD.lean"
+    },
+    {
+      "sha256": "83a72c961500c1b405c1e5454a0ca893216eb76f45c8d128b453f2dd5ff8ef25",
+      "path": "已经完成形式化的论文/Formalizations/FIMAD/CHConstruction.lean"
+    },
+    {
+      "sha256": "f43823205555d4d6ae1974d5eb56511dbb620ce4a771a7916afe1cda9a9a6e78",
+      "path": "已经完成形式化的论文/Formalizations/FIMAD/CheckedZFC.lean"
+    },
+    {
+      "sha256": "b1661c7155641b75d1189674b747605ff1840b029a872f1841fd9dd0fa738fee",
+      "path": "已经完成形式化的论文/Formalizations/FIMAD/DowCardinal.lean"
+    },
+    {
+      "sha256": "7362e62876404f601e411e2d5ea85ca7a66265b447d001fff1f2c3584cc6c21d",
+      "path": "已经完成形式化的论文/Formalizations/FIMAD/FirstOrderSemantics.lean"
+    },
+    {
+      "sha256": "ef59fe31bb7f5dc819b1810325f0ab8f083fc86ce3e6dd82979df492e80abfdc",
+      "path": "已经完成形式化的论文/Formalizations/FIMAD/IdealCover.lean"
+    },
+    {
+      "sha256": "558fbce60ca0528db0a1644dcd909bb591ff5ee22a23cc07ee6cdbf89ab31e9f",
+      "path": "已经完成形式化的论文/Formalizations/FIMAD/InternalSemantics.lean"
+    },
+    {
+      "sha256": "d9faa7755fc249f93ece204ef5fd99a4562d1f8fe99235b0e4afe95bf73c4eb7",
+      "path": "已经完成形式化的论文/Formalizations/FIMAD/Main.lean"
+    },
+    {
+      "sha256": "b6f686f94c950d29355dae46337f775717312765ef3313ef534ad4261655952c",
+      "path": "已经完成形式化的论文/Formalizations/FIMAD/MemberwiseSemantics.lean"
+    },
+    {
+      "sha256": "654937862765e515f8b9da3f2e852eb9ca12386ce8eea10f4300b9651bc99e62",
+      "path": "已经完成形式化的论文/Formalizations/FIMAD/Metatheory.lean"
+    },
+    {
+      "sha256": "d3deb4e0cf283fd8c534dd95ed8bc2e3967598cc8aa0e67605214b336b95cbe6",
+      "path": "已经完成形式化的论文/Formalizations/FIMAD/ModelInterface.lean"
+    },
+    {
+      "sha256": "812ddcbe49c6b6aacd6d5db64dcc75c876fa5351e206093f5fd8baa26dbbe3d7",
+      "path": "已经完成形式化的论文/Formalizations/FIMAD/Nonexistence.lean"
+    },
+    {
+      "sha256": "345067d5c4b5af33b4c77a44a171552b2633878298f7cde77e895ea79c5190a6",
+      "path": "已经完成形式化的论文/Formalizations/FIMAD/Obstruction.lean"
+    },
+    {
+      "sha256": "311966e55ab1126b89c4aa7e04d797dfb5e6862c9cf1f2dc29cf23241822bbfa",
+      "path": "已经完成形式化的论文/Formalizations/FIMAD/OmegaSplitting.lean"
+    },
+    {
+      "sha256": "a68b087b378c6cea2e4c03ad051a222b0073e6c29ca6f979fb4e9e429f4feb1b",
+      "path": "已经完成形式化的论文/Formalizations/FIMAD/PositiveExtension.lean"
+    },
+    {
+      "sha256": "26bf32e065c77506d7d616617199a2bf58566bd44c7e2fb0b04e9e7520bb1a25",
+      "path": "已经完成形式化的论文/Formalizations/FIMAD/SeparationBounding.lean"
+    },
+    {
+      "sha256": "d40af41c73c46d279463a4dbeb869f6a544364bb55d19aad45893e951298a71e",
+      "path": "已经完成形式化的论文/Formalizations/FIMAD/SeparationCardinal.lean"
+    },
+    {
+      "sha256": "ca0272f07de94f65f7c11555add520adb21ba9540271bf48da01386485b29d7c",
+      "path": "已经完成形式化的论文/Formalizations/FIMAD/SetTheorySentence.lean"
+    },
+    {
+      "sha256": "ad1de13fa80dc3202fee2479f008740491c1b56541c0347340b32f33ad4a9321",
+      "path": "已经完成形式化的论文/Formalizations/FIMAD/TraceCoding.lean"
+    },
+    {
+      "sha256": "db9616fe7246e76f46a1581a0160b8179bd356a9ccbbd833ce6337772002905b",
+      "path": "已经完成形式化的论文/Formalizations/R0.lean"
+    },
+    {
+      "sha256": "ce5e91a524672cf30db33f48fc979d19c2164233bae4b81b428eaf4996a0edb5",
+      "path": "已经完成形式化的论文/Formalizations/R0/BinaryCoding.lean"
+    },
+    {
+      "sha256": "d4a86800d29fd3a973307c5dfba9d7a4651572bc15ff71c5555ceb61e01f2b6b",
+      "path": "已经完成形式化的论文/Formalizations/R0/BinarySplitting.lean"
+    },
+    {
+      "sha256": "dea18fc4fac10bcc39e8614bfde7ee86988a96b16ba6835a37600e415135a201",
+      "path": "已经完成形式化的论文/Formalizations/R0/BranchComparison.lean"
+    },
+    {
+      "sha256": "4ae7b6eb32a944a39544d7d0cf44b1952d58c7c0d1a57ccdb9cad6971d0cdedd",
+      "path": "已经完成形式化的论文/Formalizations/R0/CellFinite.lean"
+    },
+    {
+      "sha256": "651e4ba8f3ff6a473ae7b084616d7f20f52a259ddaadfe49fa2c2b6519c1b1b5",
+      "path": "已经完成形式化的论文/Formalizations/R0/Consequences.lean"
+    },
+    {
+      "sha256": "99a2432aec797a12c4fc8056d0946345d4c188e600f519f897b6c35135bacfe9",
+      "path": "已经完成形式化的论文/Formalizations/R0/CountableCompletion.lean"
+    },
+    {
+      "sha256": "77585e004ae58844c1ea18eda9a33e2ed50477400e037f26db0df96c194094c2",
+      "path": "已经完成形式化的论文/Formalizations/R0/CountableParts.lean"
+    },
+    {
+      "sha256": "3755b5574410402ca79a24fb3aea2dbca801e6b9a63295a3d890f50cffecdee0",
+      "path": "已经完成形式化的论文/Formalizations/R0/CountableTransfer.lean"
+    },
+    {
+      "sha256": "789380730a3bd72aefeeea29354cf264bc322c7e7bc4e459633badf0ecd3852b",
+      "path": "已经完成形式化的论文/Formalizations/R0/Local.lean"
+    },
+    {
+      "sha256": "fe138eb0927cb6155b226d9386d796a7e9aff346fba57797243085081fb3895f",
+      "path": "已经完成形式化的论文/Formalizations/R0/LocalGlobal.lean"
+    },
+    {
+      "sha256": "968e54731158657c703c9bf58e363f86c3e1b59fb9d7809701ace0c812792fe8",
+      "path": "已经完成形式化的论文/Formalizations/R0/Main.lean"
+    },
+    {
+      "sha256": "668618b878564c1d27b37238470cd19cf98103c5750940bc732bcaac4c27e32c",
+      "path": "已经完成形式化的论文/Formalizations/R0/Paper.lean"
+    },
+    {
+      "sha256": "917a383c67c628a4e0f5ad5c0ba12c5937d1275a8b369baf4730c00a0ef6e698",
+      "path": "已经完成形式化的论文/Formalizations/R0/Placement.lean"
+    },
+    {
+      "sha256": "b30c150f4868b63930a643f54fc7385ec3b91cdac19ae546db5b0c3055eeed6e",
+      "path": "已经完成形式化的论文/Formalizations/R0/Predecessor.lean"
+    },
+    {
+      "sha256": "5bf7d801a9ec22fac9a64d295452d35e282427fc1a8076d35af373d289b0f026",
+      "path": "已经完成形式化的论文/Formalizations/R0/Remainder.lean"
+    },
+    {
+      "sha256": "194392b76cbd0a7c0fedff5ee0cb2eee938148232c8ee9c87ab6793192c7d3d3",
+      "path": "已经完成形式化的论文/Formalizations/R0/Selectors.lean"
+    },
+    {
+      "sha256": "33a46c462dc5c4dd2bec47efaf975f0ce8dd387ddc694f9b3f5f960afea31ef5",
+      "path": "已经完成形式化的论文/Formalizations/R0/Snapshot/R0.lean"
+    },
+    {
+      "sha256": "4fcbcdd6d672efaf4886fec72309f2981454d4d7ab10919c6faa08b68a28557c",
+      "path": "已经完成形式化的论文/Formalizations/R0/Snapshot/R0/Basic.lean"
+    },
+    {
+      "sha256": "c4aa12d68ed1787e6cbf2f82ad99937cc8283b80c8ff3d8f7a1e929ba5f7c77e",
+      "path": "已经完成形式化的论文/Formalizations/R0/Snapshot/R0/LowerBound.lean"
+    },
+    {
+      "sha256": "8641df4d65c95a570bbd2e75ff8b000e4dda2449aa1468bd21f62309fdbf8f84",
+      "path": "已经完成形式化的论文/Formalizations/R0/Snapshot/R0/Main.lean"
+    },
+    {
+      "sha256": "32f278d128997fb217a39a2831a8f09c959799216c7488ae2a728147a97ea34f",
+      "path": "已经完成形式化的论文/Formalizations/R0/Snapshot/R0/SplittingNumber.lean"
+    },
+    {
+      "sha256": "5af6cedc2f76253cb9b2de643ddaacf8f4467254f05e5147686695ddcd9b44ee",
+      "path": "已经完成形式化的论文/Formalizations/R0/Snapshot/R0/Transport.lean"
+    },
+    {
+      "sha256": "4af5ecf6321aa1d45245e27826f4732abc39a837175bfb397e07ca35fca47ed7",
+      "path": "已经完成形式化的论文/Formalizations/R0/Snapshot/R0/TreeConstruction.lean"
+    },
+    {
+      "sha256": "bbb4f5c85cab201c8c8783483c53a8b9ec505394fe9831be7aeb830928cd8143",
+      "path": "已经完成形式化的论文/Formalizations/R0/SnapshotMain.lean"
+    },
+    {
+      "sha256": "0e25aea41dff983ba7fb796f33bc16ac03ca5ee309fd420c44dfaf8401dd1208",
+      "path": "已经完成形式化的论文/Formalizations/R0/SnapshotTreeConstruction.lean"
+    },
+    {
+      "sha256": "801ab93eb733167c363bdd99b345fac5e403493ffa7e7166200d962846e7131d",
+      "path": "已经完成形式化的论文/Formalizations/R0/Spectrum.lean"
+    },
+    {
+      "sha256": "663ce6de97eb901cd4cfa34236485d3be31ed3bad8437f7a88255a86c6ed70f6",
+      "path": "已经完成形式化的论文/Formalizations/R0/TraceRealization.lean"
+    },
+    {
+      "sha256": "5374c578a2699fa036c7382d4df0224747419a84cb01ec54998e1453eeab93f7",
+      "path": "已经完成形式化的论文/Formalizations/R0/Triangle.lean"
+    },
+    {
+      "sha256": "bd7f6cbe58d4c1fb134a5597857e3d695bf357c012bbcb15fdd5f1a3c98738ae",
+      "path": "已经完成形式化的论文/Formalizations/R0/UniformMAD.lean"
+    },
+    {
+      "sha256": "95f6b70e50355818407c57927c51f775243220493151250f18e57cef490e0c57",
       "path": "Audit.lean"
     },
     {
@@ -35,11 +231,11 @@
       "path": "CheckR0.lean"
     },
     {
-      "sha256": "fa152703fe93ac8ca4e9a4d5966b0147397c0c93ce8f862e549e1d5239c52772",
+      "sha256": "be8cfdcf1a222290f8ce35d47d6014faefb672a9210ddca43e41cc8c13009d7f",
       "path": "Examples.lean"
     },
     {
-      "sha256": "606c7c41d46045d34835cd0df979a97bb71c7171fb65fb6a85c29c803edafc02",
+      "sha256": "56e2b47d337196222bebe2023563db986fcfa2fc8ac78b54e763c10457045a40",
       "path": "Formalizations.lean"
     },
     {
@@ -153,166 +349,6 @@
     {
       "sha256": "a318ff21dee71ef0da96ef7d0dd8bc05b4f637592cb3dcc815ad9581fbbfa03b",
       "path": "Formalizations/Classics/Psi.lean"
-    },
-    {
-      "sha256": "83a72c961500c1b405c1e5454a0ca893216eb76f45c8d128b453f2dd5ff8ef25",
-      "path": "Formalizations/FIMAD/CHConstruction.lean"
-    },
-    {
-      "sha256": "f43823205555d4d6ae1974d5eb56511dbb620ce4a771a7916afe1cda9a9a6e78",
-      "path": "Formalizations/FIMAD/CheckedZFC.lean"
-    },
-    {
-      "sha256": "b1661c7155641b75d1189674b747605ff1840b029a872f1841fd9dd0fa738fee",
-      "path": "Formalizations/FIMAD/DowCardinal.lean"
-    },
-    {
-      "sha256": "7362e62876404f601e411e2d5ea85ca7a66265b447d001fff1f2c3584cc6c21d",
-      "path": "Formalizations/FIMAD/FirstOrderSemantics.lean"
-    },
-    {
-      "sha256": "ef59fe31bb7f5dc819b1810325f0ab8f083fc86ce3e6dd82979df492e80abfdc",
-      "path": "Formalizations/FIMAD/IdealCover.lean"
-    },
-    {
-      "sha256": "558fbce60ca0528db0a1644dcd909bb591ff5ee22a23cc07ee6cdbf89ab31e9f",
-      "path": "Formalizations/FIMAD/InternalSemantics.lean"
-    },
-    {
-      "sha256": "d9faa7755fc249f93ece204ef5fd99a4562d1f8fe99235b0e4afe95bf73c4eb7",
-      "path": "Formalizations/FIMAD/Main.lean"
-    },
-    {
-      "sha256": "b6f686f94c950d29355dae46337f775717312765ef3313ef534ad4261655952c",
-      "path": "Formalizations/FIMAD/MemberwiseSemantics.lean"
-    },
-    {
-      "sha256": "654937862765e515f8b9da3f2e852eb9ca12386ce8eea10f4300b9651bc99e62",
-      "path": "Formalizations/FIMAD/Metatheory.lean"
-    },
-    {
-      "sha256": "d3deb4e0cf283fd8c534dd95ed8bc2e3967598cc8aa0e67605214b336b95cbe6",
-      "path": "Formalizations/FIMAD/ModelInterface.lean"
-    },
-    {
-      "sha256": "812ddcbe49c6b6aacd6d5db64dcc75c876fa5351e206093f5fd8baa26dbbe3d7",
-      "path": "Formalizations/FIMAD/Nonexistence.lean"
-    },
-    {
-      "sha256": "345067d5c4b5af33b4c77a44a171552b2633878298f7cde77e895ea79c5190a6",
-      "path": "Formalizations/FIMAD/Obstruction.lean"
-    },
-    {
-      "sha256": "311966e55ab1126b89c4aa7e04d797dfb5e6862c9cf1f2dc29cf23241822bbfa",
-      "path": "Formalizations/FIMAD/OmegaSplitting.lean"
-    },
-    {
-      "sha256": "a68b087b378c6cea2e4c03ad051a222b0073e6c29ca6f979fb4e9e429f4feb1b",
-      "path": "Formalizations/FIMAD/PositiveExtension.lean"
-    },
-    {
-      "sha256": "26bf32e065c77506d7d616617199a2bf58566bd44c7e2fb0b04e9e7520bb1a25",
-      "path": "Formalizations/FIMAD/SeparationBounding.lean"
-    },
-    {
-      "sha256": "d40af41c73c46d279463a4dbeb869f6a544364bb55d19aad45893e951298a71e",
-      "path": "Formalizations/FIMAD/SeparationCardinal.lean"
-    },
-    {
-      "sha256": "ca0272f07de94f65f7c11555add520adb21ba9540271bf48da01386485b29d7c",
-      "path": "Formalizations/FIMAD/SetTheorySentence.lean"
-    },
-    {
-      "sha256": "ad1de13fa80dc3202fee2479f008740491c1b56541c0347340b32f33ad4a9321",
-      "path": "Formalizations/FIMAD/TraceCoding.lean"
-    },
-    {
-      "sha256": "ce5e91a524672cf30db33f48fc979d19c2164233bae4b81b428eaf4996a0edb5",
-      "path": "Formalizations/R0/BinaryCoding.lean"
-    },
-    {
-      "sha256": "d4a86800d29fd3a973307c5dfba9d7a4651572bc15ff71c5555ceb61e01f2b6b",
-      "path": "Formalizations/R0/BinarySplitting.lean"
-    },
-    {
-      "sha256": "dea18fc4fac10bcc39e8614bfde7ee86988a96b16ba6835a37600e415135a201",
-      "path": "Formalizations/R0/BranchComparison.lean"
-    },
-    {
-      "sha256": "4ae7b6eb32a944a39544d7d0cf44b1952d58c7c0d1a57ccdb9cad6971d0cdedd",
-      "path": "Formalizations/R0/CellFinite.lean"
-    },
-    {
-      "sha256": "651e4ba8f3ff6a473ae7b084616d7f20f52a259ddaadfe49fa2c2b6519c1b1b5",
-      "path": "Formalizations/R0/Consequences.lean"
-    },
-    {
-      "sha256": "99a2432aec797a12c4fc8056d0946345d4c188e600f519f897b6c35135bacfe9",
-      "path": "Formalizations/R0/CountableCompletion.lean"
-    },
-    {
-      "sha256": "77585e004ae58844c1ea18eda9a33e2ed50477400e037f26db0df96c194094c2",
-      "path": "Formalizations/R0/CountableParts.lean"
-    },
-    {
-      "sha256": "3755b5574410402ca79a24fb3aea2dbca801e6b9a63295a3d890f50cffecdee0",
-      "path": "Formalizations/R0/CountableTransfer.lean"
-    },
-    {
-      "sha256": "789380730a3bd72aefeeea29354cf264bc322c7e7bc4e459633badf0ecd3852b",
-      "path": "Formalizations/R0/Local.lean"
-    },
-    {
-      "sha256": "fe138eb0927cb6155b226d9386d796a7e9aff346fba57797243085081fb3895f",
-      "path": "Formalizations/R0/LocalGlobal.lean"
-    },
-    {
-      "sha256": "968e54731158657c703c9bf58e363f86c3e1b59fb9d7809701ace0c812792fe8",
-      "path": "Formalizations/R0/Main.lean"
-    },
-    {
-      "sha256": "668618b878564c1d27b37238470cd19cf98103c5750940bc732bcaac4c27e32c",
-      "path": "Formalizations/R0/Paper.lean"
-    },
-    {
-      "sha256": "917a383c67c628a4e0f5ad5c0ba12c5937d1275a8b369baf4730c00a0ef6e698",
-      "path": "Formalizations/R0/Placement.lean"
-    },
-    {
-      "sha256": "b30c150f4868b63930a643f54fc7385ec3b91cdac19ae546db5b0c3055eeed6e",
-      "path": "Formalizations/R0/Predecessor.lean"
-    },
-    {
-      "sha256": "5bf7d801a9ec22fac9a64d295452d35e282427fc1a8076d35af373d289b0f026",
-      "path": "Formalizations/R0/Remainder.lean"
-    },
-    {
-      "sha256": "194392b76cbd0a7c0fedff5ee0cb2eee938148232c8ee9c87ab6793192c7d3d3",
-      "path": "Formalizations/R0/Selectors.lean"
-    },
-    {
-      "sha256": "bbb4f5c85cab201c8c8783483c53a8b9ec505394fe9831be7aeb830928cd8143",
-      "path": "Formalizations/R0/SnapshotMain.lean"
-    },
-    {
-      "sha256": "0e25aea41dff983ba7fb796f33bc16ac03ca5ee309fd420c44dfaf8401dd1208",
-      "path": "Formalizations/R0/SnapshotTreeConstruction.lean"
-    },
-    {
-      "sha256": "801ab93eb733167c363bdd99b345fac5e403493ffa7e7166200d962846e7131d",
-      "path": "Formalizations/R0/Spectrum.lean"
-    },
-    {
-      "sha256": "663ce6de97eb901cd4cfa34236485d3be31ed3bad8437f7a88255a86c6ed70f6",
-      "path": "Formalizations/R0/TraceRealization.lean"
-    },
-    {
-      "sha256": "5374c578a2699fa036c7382d4df0224747419a84cb01ec54998e1453eeab93f7",
-      "path": "Formalizations/R0/Triangle.lean"
-    },
-    {
-      "sha256": "bd7f6cbe58d4c1fb134a5597857e3d695bf357c012bbcb15fdd5f1a3c98738ae",
-      "path": "Formalizations/R0/UniformMAD.lean"
     },
     {
       "sha256": "8f990d7c63e5712940c70c96bf3f8b3428d0b0be9c7b67e7813c81a5caa65961",
@@ -499,7 +535,7 @@
       "path": "InfinitaryCombinatorics/Partitions/Ramsey.lean"
     },
     {
-      "sha256": "a2a93e4d8b88718a1ead9c106d26826d719f9ffb52f9cc6acd2b73b5b73feb19",
+      "sha256": "29d0c50445a7134c3823151f02dd22afa42a05514a23525d96b588fe3c00398a",
       "path": "InfinitaryCombinatorics/PCF.lean"
     },
     {
@@ -507,16 +543,72 @@
       "path": "InfinitaryCombinatorics/PCF/Bounds.lean"
     },
     {
+      "sha256": "d0c5ecbb71e9063b193ccafab7adf4ffae4a39a5dfa3a781fa2f680681fe0fab",
+      "path": "InfinitaryCombinatorics/PCF/Boxes.lean"
+    },
+    {
+      "sha256": "b58ded60d875bfbb4ed8f6b3193f1d32e1007e2f012bbb04e1b6a5a424b7c4db",
+      "path": "InfinitaryCombinatorics/PCF/Characteristic.lean"
+    },
+    {
+      "sha256": "0eeb2affd3d2a810fb6c430f0da8c5879e13a5a05e3aa7a241d6825f287f32ae",
+      "path": "InfinitaryCombinatorics/PCF/Closure.lean"
+    },
+    {
+      "sha256": "62960edf38dbc1c1d77f4cf3d95f2c014da7aa51dd873a029ec6b59827576a24",
+      "path": "InfinitaryCombinatorics/PCF/ClubGuess.lean"
+    },
+    {
+      "sha256": "34f6338271af8a07a9ee8955a86aaad1aa534129bbf47bc843c7d3404ea58e0d",
+      "path": "InfinitaryCombinatorics/PCF/CoverCodes.lean"
+    },
+    {
+      "sha256": "19d83fb80cc3a819f28013d97d396443c54f114c0f0a601eba7af20d38d19995",
+      "path": "InfinitaryCombinatorics/PCF/Covering.lean"
+    },
+    {
+      "sha256": "e24c7ac4301406294a7078f5f5bcb9f161e501654ff543a4002f514fc05f4ad3",
+      "path": "InfinitaryCombinatorics/PCF/CovPP.lean"
+    },
+    {
+      "sha256": "387e2efadf628eafc59f6c1d1f9d8b2c856e6ccbb0136f41b4d72e0f3dfa08e5",
+      "path": "InfinitaryCombinatorics/PCF/DiagonalScale.lean"
+    },
+    {
+      "sha256": "32638840ec1d7ccd92f3f135a7515d5bff7cccb293d25056c6bf2483b5d5d525",
+      "path": "InfinitaryCombinatorics/PCF/Diversity.lean"
+    },
+    {
       "sha256": "f1eb057ecdd4f48448e860ecbcf10d94e5e137ac5d5f3af3869c0b436d6fd090",
       "path": "InfinitaryCombinatorics/PCF/Exact.lean"
+    },
+    {
+      "sha256": "8be7265572986dff5033337b9953fb2d0508c08fa2c5335a9f23a4d6b91c858a",
+      "path": "InfinitaryCombinatorics/PCF/GammaBounds.lean"
+    },
+    {
+      "sha256": "3d027fe63984c995d28fcb793556d58c820676a29850067f71e170c4d3a448dd",
+      "path": "InfinitaryCombinatorics/PCF/GammaProduct.lean"
+    },
+    {
+      "sha256": "92943baabef7aae42db4baea481dad12fbc4d2de894a028bbd77cdb352009912",
+      "path": "InfinitaryCombinatorics/PCF/GammaRepresentation.lean"
     },
     {
       "sha256": "e0327e14f1eede1abd1367a027116dab9e351b3c9c7e0748140cb743ea800bc8",
       "path": "InfinitaryCombinatorics/PCF/Generators.lean"
     },
     {
+      "sha256": "7230d05dcb81cccd464a6512a1a75fce15003bc18503e1a558be62656948c6ab",
+      "path": "InfinitaryCombinatorics/PCF/GeneratorSystem.lean"
+    },
+    {
       "sha256": "5f0abbecc510f12479b13f61fc29c48292e3655bc96066b3a6727f41825308b5",
       "path": "InfinitaryCombinatorics/PCF/GoodDensity.lean"
+    },
+    {
+      "sha256": "1af8d676c03856df64c1d0f13ad1bc993bc82484251d7417a6ff422aaed9666f",
+      "path": "InfinitaryCombinatorics/PCF/HistoryBound.lean"
     },
     {
       "sha256": "47f1cacdea8066cb0d04ffc6842c2089566b23e0954ec023fe13905aedc71be5",
@@ -527,16 +619,56 @@
       "path": "InfinitaryCombinatorics/PCF/Indexed.lean"
     },
     {
+      "sha256": "c9e865f2c15c1b3eb1e85fdda4e22772f483f8bb65f6b18ce5e2573da0f4dde6",
+      "path": "InfinitaryCombinatorics/PCF/Ladder.lean"
+    },
+    {
+      "sha256": "d208270aa4bbfca7c1ee943d9fa404f0d37d37b3cc34ba56afba56591406b155",
+      "path": "InfinitaryCombinatorics/PCF/LocalScale.lean"
+    },
+    {
+      "sha256": "64ba2677ac7e06af9a87789708400f8c8e2613373574d754f2567902e50656e7",
+      "path": "InfinitaryCombinatorics/PCF/Matching.lean"
+    },
+    {
       "sha256": "1bd75fe7398794a67a88b671993be529addf36240a598605548fa52c7c65a415",
       "path": "InfinitaryCombinatorics/PCF/NoHoles.lean"
+    },
+    {
+      "sha256": "96f2c1d278c747ff4357f296c6d9082de89d29a32e778241bb493e646f149617",
+      "path": "InfinitaryCombinatorics/PCF/PointwiseCover.lean"
     },
     {
       "sha256": "9dd810575039234152b51c5564efd2e4953c2de317e7c8f3bce7cce4f0086385",
       "path": "InfinitaryCombinatorics/PCF/Profile.lean"
     },
     {
+      "sha256": "a52c389ab8a574484c45b6da4b21fc4942aac856f7894f1a050c67543a520936",
+      "path": "InfinitaryCombinatorics/PCF/Progressive.lean"
+    },
+    {
+      "sha256": "94fec567c891df02d718cc486dc1b3b0db241c2455ec889a3a783fd13150ff67",
+      "path": "InfinitaryCombinatorics/PCF/ProgressiveGenerators.lean"
+    },
+    {
+      "sha256": "a603cef94caf648539b4336f3fe813306c23c70010053bf285cea4e7aacce9fd",
+      "path": "InfinitaryCombinatorics/PCF/Pseudopower.lean"
+    },
+    {
+      "sha256": "a39f2ba62e6f2a8a5ca0eb9871b167717e525b6be576d5847bcedf7c017cdec1",
+      "path": "InfinitaryCombinatorics/PCF/Refinement.lean"
+    },
+    {
       "sha256": "d4902f0cf2221ab11c2a3f3401e24b61b046b25c79d61d3dc904cb3cffe825ec",
       "path": "InfinitaryCombinatorics/PCF/Reflection.lean"
+    },
+    {
+      "sha256": "c2fb0c8bb4b65d5e5c62a1f4a6a845436ab487bf94881cb60dcdbf742e22eb8a",
+      "path": "InfinitaryCombinatorics/PCF/RevisedGCH.lean"
+    },
+    {
+      "sha256": "a62193eb142e4d36eab6b28a189a735a8d533afcb446efb3d44ad490cd5a57b4",
+      "path": "InfinitaryCombinatorics/PCF/RevisedPower.lean"
     },
     {
       "sha256": "512217e06dc3873cb44c18d67a614d898d72649c8a84187c3e70542598f24a96",
@@ -547,12 +679,24 @@
       "path": "InfinitaryCombinatorics/PCF/ScaleTransfer.lean"
     },
     {
-      "sha256": "5d5a62d32ba318a08f31d21eb9235a613794442137e13f155a443b4d266cf698",
+      "sha256": "15b45c6f57a2e769bf6bd207424a3d2bc6686cda8bb476dd3bbd01124b776976",
+      "path": "InfinitaryCombinatorics/PCF/SigmaComplete.lean"
+    },
+    {
+      "sha256": "acfdda18fb150c8ed84ca7afe8bafa8cd66a8939127b7491879ca472cdedb3b7",
+      "path": "InfinitaryCombinatorics/PCF/Singular.lean"
+    },
+    {
+      "sha256": "16e59e6fa394473b7368a96004347ac8d1c60bbc076b054a4ac2b833bb1df463",
       "path": "InfinitaryCombinatorics/PCF/Spectrum.lean"
     },
     {
       "sha256": "3912cbc7e6b43e4d694815646ac50bc1ec2d7de397c5bb1ec68f265c670300a7",
       "path": "InfinitaryCombinatorics/PCF/SquareScale.lean"
+    },
+    {
+      "sha256": "d0b4580ebce1a75b8019e09f2df4ebab0f0203da296ca0be6a1a4b5abdf110f3",
+      "path": "InfinitaryCombinatorics/PCF/Stabilization.lean"
     },
     {
       "sha256": "978fed946c12a3933c137e26dd2a26487235542c84376139107775d078bfde86",
@@ -575,12 +719,24 @@
       "path": "InfinitaryCombinatorics/PCF/Transfer.lean"
     },
     {
+      "sha256": "a1fc476f5a0914d881efabda3ee621907b7ee9e3218a7f64973bac33807e87aa",
+      "path": "InfinitaryCombinatorics/PCF/TransitiveGenerators.lean"
+    },
+    {
       "sha256": "36c7dcbab3204c9d0bf8d33a46efbaf8f21140d58086d24e0d488e45d875d573",
       "path": "InfinitaryCombinatorics/PCF/Trichotomy.lean"
     },
     {
       "sha256": "79842d6e55d9e0a9d2f56d974da64dc0a92b5127eb1f621c4a34e35bf685fbe5",
       "path": "InfinitaryCombinatorics/PCF/Ultra.lean"
+    },
+    {
+      "sha256": "f3a97695e47ce1eaf2b3f8eafcc437ab803bc8e8901e0e56d53fa48966eaeac8",
+      "path": "InfinitaryCombinatorics/PCF/Universal.lean"
+    },
+    {
+      "sha256": "7318603630f3e3b5f57845efe2ad6c1d87969aa8a7276b0ba2fee33684f3349c",
+      "path": "InfinitaryCombinatorics/PCF/VeryGood.lean"
     },
     {
       "sha256": "7d20281fc461c2eeba449bae50261c17b27892c08619e74d30776445fa3e5868",
@@ -661,34 +817,6 @@
     {
       "sha256": "ca7de42cc5063d1b8c867fad32f4a659cd94ab3bd14770634eaa77f390b21a7f",
       "path": "InfinitaryCombinatorics/Transport.lean"
-    },
-    {
-      "sha256": "33a46c462dc5c4dd2bec47efaf975f0ce8dd387ddc694f9b3f5f960afea31ef5",
-      "path": "R0.lean"
-    },
-    {
-      "sha256": "4fcbcdd6d672efaf4886fec72309f2981454d4d7ab10919c6faa08b68a28557c",
-      "path": "R0/Basic.lean"
-    },
-    {
-      "sha256": "c4aa12d68ed1787e6cbf2f82ad99937cc8283b80c8ff3d8f7a1e929ba5f7c77e",
-      "path": "R0/LowerBound.lean"
-    },
-    {
-      "sha256": "8641df4d65c95a570bbd2e75ff8b000e4dda2449aa1468bd21f62309fdbf8f84",
-      "path": "R0/Main.lean"
-    },
-    {
-      "sha256": "32f278d128997fb217a39a2831a8f09c959799216c7488ae2a728147a97ea34f",
-      "path": "R0/SplittingNumber.lean"
-    },
-    {
-      "sha256": "5af6cedc2f76253cb9b2de643ddaacf8f4467254f05e5147686695ddcd9b44ee",
-      "path": "R0/Transport.lean"
-    },
-    {
-      "sha256": "4af5ecf6321aa1d45245e27826f4732abc39a837175bfb397e07ca35fca47ed7",
-      "path": "R0/TreeConstruction.lean"
     }
   ]
 }
