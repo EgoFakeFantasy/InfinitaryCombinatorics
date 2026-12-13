@@ -56,6 +56,7 @@ On Windows, `./verify.ps1` checks the build, examples, main statements, axioms, 
 | OrdinalFramework | ω-ladders, common tail bounds for finite sets, C-sequences, type guessing, clubs, stationary sets and HM/regressive noncolorability |
 | Directed | Simple directed cycles, short-cycle exclusion, acyclicity, dichromatic colorings, induced restrictions and color fibers |
 | StrongColoring | Disjoint blocks of arbitrary order type, separated rectangles, Pr₁ witnesses, surjective recoloring and monotonicity in block bounds |
+| Stationary sets and trees | [Approachability, guessing and tree structure](docs/Principles.md) including simultaneous reflection, diamond variants, antichain partitions, products and weak Kurepa trees |
 | Filters and ideals | [Reductions, operations and ultrafilters](docs/Filters.md) including Katětov–Blass, Rudin–Blass, Tukey order, P-points, Q-points, Ramsey ultrafilters and Fubini products |
 | Cardinal characteristics | [Relational systems and comparisons](docs/Invariants.md) for Tukey reductions, towers, distributivity, groupwise density, localization and eventually different families |
 | Partition | [Notation and proofs](docs/Partition.md) for finite-arity Ramsey and Erdős–Rado, Erdős–Dushnik–Miller, Sierpiński, Specker, Shelah’s cardinal sum, delta systems, free sets and polarized arrows |

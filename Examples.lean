@@ -378,3 +378,26 @@ example : Tall (product (finiteSet ℕ) (finiteSet ℕ)) ∧
 example : reapingNumber ≤ ultrafilterNumber ∧ ultrafilterNumber ≤ 𝔠 := ultrafilter_bounds
 
 end FilterConsumers
+
+section PrincipleConsumers
+universe uPr
+variable {X Y Z : Type uPr} [LinearOrder X]
+
+example (T : LevelTree X Y) (U : LevelTree X Z) :
+    #{b | (T.product U).Branch b} = #{b | T.Branch b} * #{b | U.Branch b} :=
+  T.product_branches U
+
+example [Nonempty X] (T : LevelTree X Y) (ht : T.IsTree) :
+    T.Special ↔ T.AntichainPartition := LevelTree.special_iff_partition ht
+
+variable [Infinite X] [WellFoundedLT X] [NoMaxOrder X]
+
+example (hc : ℵ₀ < Order.cof X) (hi : ∀ x : X, #(Iic x) < Order.cof X) :
+    PCF.Approachability X ↔ ¬ (PCF.approachabilityIdeal hc hi).IsProper :=
+  PCF.approachability_iff_improper hc hi
+
+example (hc : ℵ₀ < Order.cof X) (hi : ∀ x : X, #(Iic x) < Order.cof X)
+    {S T : Set X} (h : DiamondPlusOn S) (ht : Stationary T) (e : T ⊆ S) :
+    DiamondOn T := h.star.diamond hc.ne' hi ht e
+
+end PrincipleConsumers
