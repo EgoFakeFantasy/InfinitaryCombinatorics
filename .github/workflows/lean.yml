@@ -28,3 +28,28 @@ jobs:
         with:
           name: lean-verification
           path: verification/
+  suslin:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      LEAN_NUM_THREADS: 2
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lanxinge/YesMetaZFC
+          ref: 7b7a99ed15fc877936e71d97396066f94c7c4fea
+          path: Suslin/.lake/packages/YesMetaZFC
+          persist-credentials: false
+      - uses: leanprover/lean-action@50fcf42d2e460296f1a34b402e990d1b24f8b596
+        with:
+          lake-package-directory: Suslin
+          auto-config: false
+          build: false
+          use-mathlib-cache: false
+          use-github-cache: false
+      - name: Verify Suslin forcing and audit local declarations
+        working-directory: Suslin
+        run: bash verify.sh
