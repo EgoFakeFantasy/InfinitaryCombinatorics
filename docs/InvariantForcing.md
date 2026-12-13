@@ -81,10 +81,20 @@ Let κ = |I| ≥ ℵ₁. The forcing consists of finite functions from I × ℕ 
 [`Cohen.separation`](../InfinitaryCombinatorics/Forcing/CohenSeparation.lean) takes I to be the ground power set of ω₁. Cantor's theorem gives ℵ₁ < κ and κ^ℵ₀ = κ follows by cardinal arithmetic. Thus the Boolean calculation gives 𝔟 = 𝔰 < 𝔡 = 𝔯 = 𝔠. The remaining step for relative consistency is a model interpretation.
 具体实例取基模型的 κ = 2^ℵ₁，无须 CH。前两行给出了 𝔟 和 𝔰 的上、下界，后三行的下界使用强制互异或避开小族的可数支撑。该布尔值计算尚需接入模型解释，才能登记为 ZFC 相对一致性结果。
 
+## Iteration and goodness · 迭代与保持
+
+For a test `T` with countably many clauses and coordinates, `RowsGood T θ B` tests **all** partition names for the ground product. The alternatives at each coordinate need not be countable. 每个子句逐坐标检验，允许不可数的候选值。见证集的大小严格小于 θ。
+
+* [Projection](../InfinitaryCombinatorics/Forcing/Projection.lean) projects to the least old upper bound, then disjointifies the cover by a well-order. 投影保留可能性，重叠的候选值需重新细分。
+* [Successors](../InfinitaryCombinatorics/Forcing/Successor.lean) need a relative basis P of size below regular θ. Every nonzero element must contain a nonzero meet of an old element and some p ∈ P. 这里只要求相对稠密基小，整个代数可以很大。
+* [Short limits](../InfinitaryCombinatorics/Forcing/GoodLimit.lean) use one approximation per stage of a short cofinal chain. [Long limits](../InfinitaryCombinatorics/Forcing/StageReading.lean) reduce joins using ccc and read each partition name at a single stage under countable directedness. 线序情形下，若可数有向性失败，反例给出可数共尾子链。
+* [Iteration](../InfinitaryCombinatorics/Forcing/Iteration.lean) combines the steps for any well-ordered length, regular uncountable θ and nontrivial ccc stages. It uses a small initial basis, small relative successor bases, nested complete embeddings into each stage and dense union at every nonzero limit. 适用于满足上述条件的有限支撑系统。没有假设可数支撑极限具有同样的稠密性。
+* [Cohen products](../InfinitaryCombinatorics/Forcing/CohenGood.lean) satisfy `RowsGood T ℵ₁` for arbitrary index sets by countable support and finite traces. 任意大小的 Cohen 乘积保持基模型的最终支配无界族，见 [Examples](../Examples.lean)。
+
 ## Dependencies still needed · 后续依赖
 
 1. Boolean name estimates → a verified interpretation in the chosen extension semantics → value tables with matching lower and upper bounds. 布尔值估计在指定模型接口下需要解释定理。
-2. Finite support goodness requires name reduction at successors and limits. Countable support preservation requires separate fusion or properness arguments. 有限支撑和可数支撑需分开处理。
+2. Beyond small relative bases, successors require a quotient goodness theorem. Countable support preservation requires separate fusion or properness arguments. 仍需处理更一般的商力迫及可数支撑保持。
 3. Evasion and prediction need explicit predictor domains and a comparison with the existing systems. Random, Hechler, Sacks, Laver, Miller, Mathias, Silver, ED and localization forcings need constructions and model calculations. 尚不登记这些分离结果。
 4. Multi-dimensional iterations and simultaneous separation require coherent embeddings and support control. Cichoń’s maximum has additional route-specific hypotheses. 多维迭代、同步分离和现代论文的完整压力测试仍待开展。
 5. The reverse tower comparison is reserved for a separate cofinality spectrum development. 𝔭 = 𝔱 的逆向证明与 CSP 留到最后。
