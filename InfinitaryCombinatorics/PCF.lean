@@ -11,6 +11,7 @@ import InfinitaryCombinatorics.PCF.TransitiveGenerators
 import InfinitaryCombinatorics.PCF.OrdinalTrichotomy
 import InfinitaryCombinatorics.PCF.LadderProjection
 import InfinitaryCombinatorics.PCF.GammaNoHoles
+import InfinitaryCombinatorics.PCF.GammaDichotomy
 import InfinitaryCombinatorics.PCF.Pseudopower
 import InfinitaryCombinatorics.PCF.GammaStrict
 import InfinitaryCombinatorics.PCF.GammaContinuity

@@ -413,6 +413,32 @@ example (hm : μ.IsSingular) (hl : μ ≤ ν) :
   gammaRepresentable_succ_target_iff hm hl
 end GammaIntervals
 
+section GammaSpectrum
+open PCF
+universe w₆
+variable {μ θ σ : Cardinal.{w₆}}
+
+example (hm : μ.IsSingular) (hlt : θ < μ) (hr : θ.IsRegular) (hlo : σ ≤ μ.ord.cof)
+    (hhi : μ.ord.cof < θ) :
+    (¬∃ ξ < μ, ∀ η, ξ < η → η < μ → η.IsSingular → σ ≤ η.ord.cof →
+      η.ord.cof < θ → ppGammaStrict η θ σ < μ) ↔
+      ∀ ξ < μ, ∃ η, ξ < η ∧ η.IsSingular ∧ σ ≤ η.ord.cof ∧ η.ord.cof < θ ∧
+        θ < η ∧ η < μ ∧ EventuallyGammaClosed η θ σ ∧
+        {τ | GammaRepresentable μ θ σ τ} =
+          {τ | GammaRepresentable η θ σ τ} \ Set.Iio (Order.succ μ) := by
+  change (¬EventuallyGammaClosed μ θ σ) ↔ _
+  rw [pseudopower_dichotomy hm hlt hr hlo hhi]
+  simp only [gammaPoints,Set.mem_setOf_eq,Set.ext_iff,Set.mem_diff,Set.mem_Iio,
+    not_lt,Order.succ_le_iff]
+  exact forall_congr' fun _ => forall_congr' fun _ => exists_congr fun _ => by
+    simp only [and_comm,and_left_comm]
+
+example (hm : μ.IsSingular) (hlo : σ ≤ μ.ord.cof) (hhi : μ.ord.cof < θ)
+    {η} (he : η ∈ gammaPoints μ θ σ) :
+    ppGammaStrict μ θ σ = ppGammaStrict η θ σ :=
+  ppGammaStrict_eq_of_mem_gammaPoints hm hlo hhi he
+end GammaSpectrum
+
 section MadConstructions
 open MADTheory Invariants
 

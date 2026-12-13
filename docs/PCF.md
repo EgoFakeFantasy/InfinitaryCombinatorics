@@ -97,6 +97,14 @@ example {I : Type u} [Finite I] (a : I → Cardinal.{u})
 - `GammaRepresentable.succ`：当 μ 奇异且 σ ≤ cf μ < θ 时，μ⁺ 总可表示。结合 `gammaRepresentable_nonempty_iff` 与 `ppGammaStrict_lower` 得到非空的精确范围和下界。`GammaRepresentable.of_lt_pp` 要求严格小于上确界；对后继目标 ν⁺，`gammaRepresentable_succ_target_iff` 精确刻画能否取到端点。
 - `GammaRepresentable.inverse_mono`、`ppGammaStrict_inverse_mono`：η 奇异，θ 正则且 θ ≤ η < μ ≤ ppΓ(θ,σ)(η) 时，μ 处整个表示谱包含于 η 处的谱，上确界也逆单调。
 
+### 伪幂二分定理
+
+[GammaDichotomy](../InfinitaryCombinatorics/PCF/GammaDichotomy.lean) 对应 [Eisworth, *The Pseudopower Dichotomy*, 定义 3.1.2、4.2.1 和引理 4.1.1](https://arxiv.org/abs/2101.12687)。
+
+- `GammaClosedBeyond μ θ σ ξ` 要求 ξ < μ，且 (ξ,μ) 内每个满足 σ ≤ cf η < θ 的奇异基数 η 都有 ppΓ(θ,σ)(η) < μ。`EventuallyGammaClosed` 断言存在这样的 ξ。
+- `pseudopower_dichotomy`：μ 奇异，θ 正则，σ ≤ cf μ < θ < μ。μ 不是最终 Γ 闭的，当且仅当 μ 是 `gammaPoints μ θ σ` 的极限。其中每个 η 都最终 Γ 闭，σ ≤ cf η < θ < η < μ，且 **整个** PPΓ(μ) 恰为 PPΓ(η) 中大于 μ 的部分，不仅是上确界相等。证明不需 σ 正则。
+- `gamma_eventual_descent` 由最小缺失正则目标、无空隙和连续性给出统一的谱下降阈值；`exists_gammaClosedBeyond` 用逆单调性说明每个截点以上最早破坏闭性的基数本身是最终闭的。`ppGammaStrict_eq_of_mem_gammaPoints` 单独输出伪幂相等。
+
 ## cov–pp 定理
 
 令 λ = |X|。`covSize X κ θ σ` 表示 cov(λ,κ⁺,θ⁺,σ)。覆盖族成员大小至多 κ，每个大小至多 θ 的目标集都包含于少于 σ 个成员的并。对于 ℵ₀ < σ ≤ θ ≤ κ < λ 且 σ 正则，[CovPP](../InfinitaryCombinatorics/PCF/CovPP.lean) 的 `cov_pp` 证明
