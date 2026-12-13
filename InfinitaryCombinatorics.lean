@@ -19,6 +19,9 @@ import InfinitaryCombinatorics.Filters.Preservation
 import InfinitaryCombinatorics.Filters.UltrafilterNumber
 import InfinitaryCombinatorics.Invariants.PseudoIntersection
 import InfinitaryCombinatorics.Invariants.Groupwise
+import InfinitaryCombinatorics.Invariants.Generalized
+import InfinitaryCombinatorics.Invariants.Independence
+import InfinitaryCombinatorics.Invariants.Permutations
 import InfinitaryCombinatorics.Invariants.Slaloms
 import InfinitaryCombinatorics.MAD.Modulo
 import InfinitaryCombinatorics.Partitions.Ramsey
