@@ -334,3 +334,27 @@ open Ordinal in
 example : MixedArrow (ω ^ 2 : Ordinal.{uPart}) (ω ^ 2) 3 1 := MixedArrow.specker
 
 end PartitionConsumers
+
+section RelationalConsumers
+open Invariants
+universe uRel
+
+example : pseudoIntersectionNumber ≤ towerNumber ∧ towerNumber ≤ distributivityNumber ∧
+    distributivityNumber ≤ groupwiseDensityNumber ∧ groupwiseDensityNumber ≤ dominatingNumber :=
+  ⟨tower_bounds.1,tower_bounds.2,groupwise_bounds⟩
+
+example : DistributesBelow distributivityNumber := (distributes_iff _).mpr le_rfl
+
+example (J : SetIdeal (Set ℕ)) (hj : SetIdeal.Admissible J) :
+    Relational.bounding (SetIdeal.inclusion J) = SetIdeal.additivity J :=
+  SetIdeal.bounding_inclusion J hj
+
+example (b : ℕ → Type uRel) (s : Localization.Slalom b (fun _ => 0))
+    (x : ∀ i, b i) : Localization.Avoid s x := by
+  apply Localization.avoid_iff.mpr
+  refine ⟨0,fun i _ hi => ?_⟩
+  exact (Finset.card_pos.mpr ⟨_,hi⟩).not_ge (s.property i)
+
+example : boundingNumber ≤ edNumber ∧ edNumber ≤ 𝔠 := ed_bounds
+
+end RelationalConsumers
