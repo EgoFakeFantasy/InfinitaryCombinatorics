@@ -605,3 +605,18 @@ example {B : Type} [CompleteBooleanAlgebra B] [Nontrivial B] {P : Set B}
   d.preserves_omegaSplitting h hs v hv
 
 end BooleanPreservation
+
+section CohenConsumers
+open InfinitaryCombinatorics.Forcing
+
+example {I J X : Type} (h : ℵ₁ ≤ #X) (small : #J < #X)
+    {v : J → X → Completion (Cohen.Poset I)} (hv : PartitionName v) :
+    (⨅ x, ⨆ j, v j x) = ⊥ :=
+  (Cohen.ccc I).noCollapse isRegular_aleph_one h small hv
+
+example {I : Type} [Countable I] {S : Set (Set ℕ)} (hs : Invariants.OmegaSplitting S)
+    (v : ℕ → ℕ → Completion (Cohen.Poset I)) (hv : ∀ i, InfiniteName (v i)) :
+    ∃ s ∈ S, ∀ i, unsplitValue (v i) s = ⊥ :=
+  cone_dense.preserves_omegaSplitting Cohen.countable_basis hs v hv
+
+end CohenConsumers
