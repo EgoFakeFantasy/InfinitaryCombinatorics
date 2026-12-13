@@ -10,8 +10,13 @@ The public import is `InfinitaryCombinatorics`. Use `InfinitaryCombinatorics.Set
 | [Operations](../InfinitaryCombinatorics/Filters/Operations.lean) | A Fréchet ideal equals its double orthogonal and is nowhere tall, with both converses. Direct sums preserve P. Fubini sums, projections and product associativity reuse the existing PCF ideal. / Fréchet、等于双正交、处处非高三者等价。直和保持 P 性，Fubini 和、投影与积结合律复用 PCF 理想。 |
 | [Preservation](../InfinitaryCombinatorics/Filters/Preservation.lean) | P and selectivity descend along RK, Q along RB. Products of two admissible ideals on ω fail P. Fin ⊗ Fin is tall. / P 与选择性沿 RK 向下保持，Q 沿 RB 向下保持。ω 上两个含单点的真理想之积不具 P 性。Fin ⊗ Fin 为高理想。 |
 | [UltrafilterNumber](../InfinitaryCombinatorics/Filters/UltrafilterNumber.lean) | Exact-inclusion bases for free ultrafilters give 𝔯 ≤ 𝔲 ≤ 𝔠. / 用实际包含关系定义自由超滤子基，证明 𝔯 ≤ 𝔲 ≤ 𝔠。 |
+| [Submeasure](../InfinitaryCombinatorics/Filters/Submeasure.lean) | Finite approximation, countable subadditivity and Exh ⊆ Fin. For a lower semicontinuous submeasure, Exh is a P-ideal and is tall iff singleton weights tend to zero. / 有限逼近、可数次可加性与 Exh ⊆ Fin。下半连续次测度的 Exh 是 P 理想，且 tall 当且仅当单点权趋于零。 |
+| [Summable](../InfinitaryCombinatorics/Filters/Summable.lean) | Nonnegative finite weights give Fin = Exh. Properness requires exactly divergence of the total weight. / 对非负有限权，Fin = Exh，且为真理想当且仅当总权发散。 |
+| [Density](../InfinitaryCombinatorics/Filters/Density.lean) | The supremum of initial segment ratios gives a submeasure. Its Exh consists precisely of the sets of asymptotic density zero and is a proper tall P-ideal. / 初段比例的上确界给出次测度，其 Exh 恰好由自然密度为零的集合组成，是真 tall P 理想。 |
+| [Borel](../InfinitaryCombinatorics/Filters/Borel.lean) | Explicit closed pieces in Cantor space give Fσ for Fin and Fσδ for Exh. Hence Exh is analytic and coanalytic. / 在 Cantor 空间显式给出闭集分解，Fin 属于 Fσ，Exh 属于 Fσδ，因而 Exh 既解析又共解析。 |
 
-These are characterizations and transfer theorems. Only the unrestricted free ultrafilter base is constructed here. The existence of special ultrafilters and the analytic P-ideal representation theorem are separate questions.
-此处证明刻画与传递定理。存在性构造覆盖普通自由超滤子基。特殊超滤子的存在性与解析 P 理想表示定理不在本批范围内。
+Properness is a separate predicate. The converse representation of every analytic P-ideal as Exh and the existence of special ultrafilters are separate problems.
+
+真性是独立谓词。将任意解析 P 理想表示成 Exh 的逆向定理、特殊超滤子的存在性仍待证明。
 
 [Blass](https://www.math.cmu.edu/~eschimme/Appalachian/BLASS.pdf) · [Ultrafilters and the Katětov order](https://matmor.unam.mx/~oguzman/ultrasurvey.pdf) · [Cardinal characteristics / 基数不变量](Invariants.md).
