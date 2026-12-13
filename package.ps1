@@ -1,4 +1,4 @@
-param([string]$OutputPath = (Join-Path (Split-Path $PSScriptRoot -Parent) 'infinitary-combinatorics-v0.4.0.zip'))
+param([string]$OutputPath = (Join-Path (Split-Path $PSScriptRoot -Parent) 'infinitary-combinatorics-v0.5.0.zip'))
 $ErrorActionPreference = 'Stop'
 $icReport = Get-Content -LiteralPath (Join-Path $PSScriptRoot 'verification/manifest.json') -Raw | ConvertFrom-Json
 foreach ($icGate in @('build','consumer_examples','unfolded_R0_statements','formalization_statements','axiom_audit','module_coverage','base_import_isolation','forbidden_construct_scan')) {
@@ -15,7 +15,7 @@ foreach ($icSource in (Get-ChildItem -LiteralPath (Join-Path $PSScriptRoot 'Infi
   if (-not $icChecked.Contains($icRelative)) { throw "New unaudited module: $icRelative" }
 }
 $icPaths = @($icReport.source_hashes.path) + @(
-  'README.md','AGENTS.md','.gitignore','.gitattributes','lean-toolchain','lakefile.toml','lake-manifest.json',
+  'README.md','README.en.md','docs/SquareCichon.md','AGENTS.md','.gitignore','.gitattributes','lean-toolchain','lakefile.toml','lake-manifest.json',
   'verify.ps1','package.ps1','verification/manifest.json','verification/build.log',
   'verification/examples.log','verification/r0-statements.log','verification/axiom-audit.log',
   'verification/formalizations-statements.log',
@@ -24,7 +24,7 @@ $icPaths += @('Formalizations/README.md','Formalizations/R0/README.md','Formaliz
   'Formalizations/A2/README.md','Formalizations/FIMAD/README.md','Formalizations/FIMAD/MODEL_INTERFACE.md',
   'Formalizations/R0/PAPER_COVERAGE.md','Formalizations/A2/PAPER_COVERAGE.md','Formalizations/A2/SOURCE_REVIEW.md','Formalizations/A2/input-source-hashes.json')
 $icJensen = Get-Content -LiteralPath (Join-Path $PSScriptRoot 'Jensen/verification.json') -Raw | ConvertFrom-Json
-foreach ($icFile in @('Audit.lean','Jensen.lean','lakefile.toml','lean-toolchain','verify.ps1')) {
+foreach ($icFile in @('Audit.lean','Jensen.lean','Thinning.lean','Transitions.lean','System.lean','CollapseLevels.lean','lakefile.toml','lean-toolchain','verify.ps1')) {
   $icExpected = @($icJensen.files | Where-Object { $_.path -eq $icFile })
   if ($icExpected.Count -ne 1 -or (Get-FileHash -LiteralPath (Join-Path $PSScriptRoot "Jensen/$icFile")).Hash -ne $icExpected[0].sha256) {
     throw "Missing or stale Jensen verification for $icFile"

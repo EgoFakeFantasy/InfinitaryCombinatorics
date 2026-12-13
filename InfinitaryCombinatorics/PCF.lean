@@ -2,3 +2,6 @@ import InfinitaryCombinatorics.PCF.Spectrum
 import InfinitaryCombinatorics.PCF.NoHoles
 import InfinitaryCombinatorics.PCF.StationaryIdeal
 import InfinitaryCombinatorics.PCF.Threshold
+import InfinitaryCombinatorics.PCF.GoodDensity
+import InfinitaryCombinatorics.PCF.ScaleTransfer
+import InfinitaryCombinatorics.PCF.Reflection

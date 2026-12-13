@@ -35,6 +35,10 @@
 - **Morass**　`Initial` 要求每一层对较小标签封闭。映射只在源层上计数，顶层大小通过序型固定，分裂点和小映射族条件在 `Simplified` 中明确列出。
 - **Jensen**　`diamondSentence` 要求模型中实际存在 ω、Hartogs 数、幂集及单个函数。它不同于主库的抽象 `DiamondOn`。相对化和对象推导的证明见 [Jensen](../Jensen/README.md)。
 
+- **平方**　带序型上界的 JensenSquare 与原 SquareOn 分开。宽度按每层的 club 集合计数。梯列 MAD 的底集为 κ⁺。弱平方构造的树每层至多 κ 个节点，特殊化与反链条件的否定分别证明。
+- **尺度**　GoodAt 在严格初段取共尾子集，选一个对所有有序对同时生效的尾部。GoodScale 只在 club 上检验共尾度大于坐标集基数的点。OrderedTransfer 量化闭子代数，普通驻集反射另记 Reflects。
+- **Cichoń 图**　两个理想均在 ℕ → Bool 上。第一纲用 IsMeagre，零测用独立但偏置不同的乘积概率。未给出与实直线上 Lebesgue 零测理想之间的同构。
+
 ## 证据边界
 
 上游接口按锁定版本的 mathlib 源码核对。Lean 内核检查证明项是否符合形式化陈述；将接口用于文献定理时，还需核对原文定义、量词和参数。具体问题的来源与成果说明位于各自的 `Formalizations/` 子目录。

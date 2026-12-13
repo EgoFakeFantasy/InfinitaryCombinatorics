@@ -65,3 +65,9 @@
 - [MorassMaps](../InfinitaryCombinatorics/Principles/MorassMaps.lean) 在各层为初段的前提下证明一致性。沿边的 π 在坐标上方延拓为终点，所有映射结论限制在源初段。`Edge.pi_comp`、`Edge.pi_restrict` 和 `pi_cover` 分别对应复合、限制和极限层覆盖。后者可任意提高源层的下界。
 - [SimplifiedMorass](../InfinitaryCombinatorics/Principles/SimplifiedMorass.lean) 的 `Simplified` 在原图上补足高度、首末层、正则不可数、宽度、限制后映射数、恒等映射和分裂点要求。`mixed` 和 `finite_cover` 推出异源有向性和有限支撑的共同覆盖。`Simplified.kurepa` 从简化 (κ,1)-morass 得出 Kurepa 树。定义和结论参照 [Irrgang 第 2 节](https://www.math.uni-bonn.de/ag/logik/members/irrgang/Forcings.pdf#page=4)。尚未构造 L 中的 morass。
 - [Roitman 应用](../Formalizations/Roitman/README.md) 把支配数、几乎不交数与非 FI MAD 见证连起来。
+
+## 0.5 的主要证明链
+
+- [平方及尺度](SquareCichon.md) 从带序型界的相干系统构造特殊树、驻集梯列族，并比较同一乘积上的好坏尺度。
+- [Cichoń 图](../InfinitaryCombinatorics/Invariants/Cichon.lean) 以 Cantor 空间的两个具体理想给出图中不等式及两条依赖等式。
+- [Jensen 子项目](../Jensen/README.md) 在内部模型中构造 κ⁺ 以下的坍塌截点函数、club、抽稀序列和壳间转移图。初始相干系统和完整简化 morass 的存在性仍待证明。

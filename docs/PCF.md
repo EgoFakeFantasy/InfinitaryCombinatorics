@@ -55,6 +55,12 @@ example {I : Type u} [Finite I] (a : I → Cardinal.{u})
 
 当前幂集间隙仍强于一般 progressive 条件。更弱假设下的生成元和无空隙定理需要不同的数学论证。
 
+## 尾序尺度
+
+[ScalePoints](../InfinitaryCombinatorics/PCF/ScalePoints.lean) 在同一 universe 内分开尺度长度 X、坐标 I 和正规基数族 a。这里的比较是最终逐点严格小于。尺度要求每个截面都被某项最终严格支配。通常取 I 为奇异基数 κ 的共尾度，X 为 κ⁺。定理逐一列出对这些参数用到的条件。
+
+[好点、反射和弱平方](SquareCichon.md) 说明同一乘积上的尺度比较、club 和驻集两种结论、双基数反射的量词，以及坏点如何阻碍弱平方。这部分不使用生成元定理的幂集间隙。
+
 ## 来源
 
 Exact 的树码大小估计、Trichotomy 的有向性论证和 Transfer 中的共尾序嵌入论证改编自上述固定版本的 CanonicalProduct、PcfGeneratorConstruction 和 PcfNoHoles。此处递归值、闭坐标、剖面、谱表示和理想归纳均使用本库的固定指标接口。

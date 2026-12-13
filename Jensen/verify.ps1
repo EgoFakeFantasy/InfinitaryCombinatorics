@@ -14,18 +14,26 @@ try {
     $env:LEAN_PATH = $icDependency + [IO.Path]::PathSeparator + $icLocal
     & lean -o .lake/build/lib/lean/Jensen.olean Jensen.lean
     if ($LASTEXITCODE -ne 0) { throw 'Jensen build failed' }
+    & lean -o .lake/build/lib/lean/Thinning.olean Thinning.lean
+    if ($LASTEXITCODE -ne 0) { throw 'Thinning build failed' }
+    & lean -o .lake/build/lib/lean/Transitions.olean Transitions.lean
+    if ($LASTEXITCODE -ne 0) { throw 'Transitions build failed' }
+    & lean -o .lake/build/lib/lean/System.olean System.lean
+    if ($LASTEXITCODE -ne 0) { throw 'System build failed' }
+    & lean -o .lake/build/lib/lean/CollapseLevels.olean CollapseLevels.lean
+    if ($LASTEXITCODE -ne 0) { throw 'CollapseLevels build failed' }
     $icAudit = & lean Audit.lean 2>&1
   } else {
-    & lake build Jensen
+    & lake build Jensen Thinning Transitions System CollapseLevels
     if ($LASTEXITCODE -ne 0) { throw 'Jensen build failed' }
     $icAudit = & lake env lean Audit.lean 2>&1
   }
   $icResult = $LASTEXITCODE
   $icAudit
-  if ($icResult -ne 0 -or -not ($icAudit -match 'Checked 31 Jensen theorems and 8 external closure propositions')) {
+  if ($icResult -ne 0 -or -not ($icAudit -match 'Checked 98 Jensen theorems and 8 external closure propositions')) {
     throw 'Jensen audit failed'
   }
-  $icFiles = @('Jensen.lean','Audit.lean','lakefile.toml','lean-toolchain','verify.ps1')
+  $icFiles = @('Audit.lean','Jensen.lean','Thinning.lean','Transitions.lean','System.lean','CollapseLevels.lean','lakefile.toml','lean-toolchain','verify.ps1')
   [ordered]@{
     revision = $icPin
     checked_at_utc = [DateTime]::UtcNow.ToString('o')

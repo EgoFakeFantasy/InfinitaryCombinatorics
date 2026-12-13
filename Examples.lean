@@ -171,3 +171,35 @@ example [LinearOrder I] [WellFoundedLT I] [SuccOrder I] [NoMaxOrder I]
     T.tree.Suslin ∧ ¬ MartinFor I (I × T.nodes) :=
   ⟨T.suslin h, T.not_martin h⟩
 end NewConsumers
+
+section SquareConsumers
+open Invariants Invariants.Cichon SetIdeal
+universe v
+variable {κ : Cardinal.{v}}
+
+example : WeakSquare (ℵ₀ : Cardinal.{v}) := jensenSquare_aleph0.weak le_rfl
+
+example (hk : ℵ₀ ≤ κ) (h : JensenSquare κ) :
+    ¬ TreeProperty (Order.succ κ).ord.ToType := fun tp => tp.not_weakSquare hk (h.weak hk)
+
+example {J : Type v} [LinearOrder J] {a : J → Cardinal.{v}} (ha : PCF.Factors a κ)
+    (F : PCF.TailScale a (PCF.Point (Order.succ κ))) (hk : ℵ₀ ≤ κ) (hw : WeakSquare κ) :
+    ¬ Stationary {δ | PCF.BadAt F.seq δ} :=
+  fun hs => (PCF.bad_iff_stationary _).mpr hs (F.good_of_weakSquare ha hk hw)
+
+example : additivity category = min boundingNumber (covering category) := add_category_eq
+example : cofinality category = max dominatingNumber (uniformity category) := cof_category_eq
+example : additivity nullIdeal ≤ additivity category ∧ cofinality category ≤ cofinality nullIdeal :=
+  ⟨add_null_le_add_category,cof_category_le_cof_null⟩
+example (s : Set (ℕ → Bool)) : category.Small s ↔ IsMeagre s := Iff.rfl
+example (s : Set (ℕ → Bool)) : nullIdeal.Small s ↔ law s = 0 := Iff.rfl
+example {X I : Type v} [LinearOrder X] [WellFoundedLT X] [Nonempty X] [NoMaxOrder X]
+    [LinearOrder I] {a : I → Cardinal.{v}} {θ : Cardinal.{v}} (F : PCF.TailScale a X)
+    (ha : PCF.Factors a κ) (hx : κ ≤ #X) (hr : θ.IsRegular) (hi : #I < θ)
+    (hcf : θ < Order.cof X) (h : PCF.OrderedTransfer X I κ θ) :
+    Stationary {δ : X | Order.cof (Iio δ) = θ ∧ ¬ PCF.GoodAt F.seq δ} := by
+  intro D hd
+  obtain ⟨δ,⟨hc,_,hn⟩,hm⟩ :=
+    F.stationary_bad_of_transfer (fun i => (ha.below i).le) hx hr hi hcf h D hd
+  exact ⟨δ,⟨hc,hn⟩,hm⟩
+end SquareConsumers
