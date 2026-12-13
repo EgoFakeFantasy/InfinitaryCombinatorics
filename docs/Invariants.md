@@ -1,5 +1,7 @@
 # Cardinal characteristics · 基数不变量
 
+[Proof inventory, forcing and preservation · 证明索引、力迫与保持](InvariantForcing.md)
+
 Import `InfinitaryCombinatorics`. Names below are relative to `InfinitaryCombinatorics.Invariants` unless noted.
 统一入口为 `InfinitaryCombinatorics`。除特别注明外，下表使用 `InfinitaryCombinatorics.Invariants` 下的名称。
 
