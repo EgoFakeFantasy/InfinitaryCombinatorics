@@ -19,7 +19,7 @@ $icPaths = @($icReport.source_hashes.path) + @(
   'verify.ps1','package.ps1','verification/manifest.json','verification/build.log',
   'verification/examples.log','verification/r0-statements.log','verification/axiom-audit.log',
   'verification/formalizations-statements.log','verification/fimad-release.json',
-  'docs/Filters.md','docs/Invariants.md','docs/Partition.md','docs/Atlas-LICENSE','docs/MAD.md','docs/PCF.md','docs/PCF-LICENSE','docs/PROVENANCE.md','docs/ROADMAP.md','docs/SEMANTIC_REVIEW.md','docs/r0-source-hashes.json')
+  'docs/Principles.md','docs/Filters.md','docs/Invariants.md','docs/Partition.md','docs/Atlas-LICENSE','docs/MAD.md','docs/PCF.md','docs/PCF-LICENSE','docs/PROVENANCE.md','docs/ROADMAP.md','docs/SEMANTIC_REVIEW.md','docs/r0-source-hashes.json')
 $icPaths += @('Formalizations/README.md','Papers/Formalizations/R0/README.md','Formalizations/A1/README.md',
   'Formalizations/A2/README.md','Papers/Formalizations/FIMAD/README.md','Papers/Formalizations/FIMAD/MODEL_INTERFACE.md',
   'Papers/Formalizations/R0/PAPER_COVERAGE.md','Formalizations/A2/PAPER_COVERAGE.md','Formalizations/A2/SOURCE_REVIEW.md','Formalizations/A2/input-source-hashes.json')

@@ -1,5 +1,8 @@
 import InfinitaryCombinatorics.Principles.CountableSquare
 import InfinitaryCombinatorics.Principles.SpecialTree
+import InfinitaryCombinatorics.Principles.TreeStructure
+import InfinitaryCombinatorics.Principles.Approachability
+import InfinitaryCombinatorics.Principles.Guessing
 import InfinitaryCombinatorics.MAD.Square
 import InfinitaryCombinatorics.MAD.Abundance
 import InfinitaryCombinatorics.MAD.Psi
