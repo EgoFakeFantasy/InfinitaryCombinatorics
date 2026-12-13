@@ -56,7 +56,7 @@
 - `Stationary.split_successor` 在后继基数初始序的任意驻集上给出全高个两两不交的驻集，且并恰为原集合。`DiamondMinusOn.diamond` 使用对角 club 同时编码所有列的反例。`DiamondOn.stationary_antichain` 给出幂集大小的驻集族，两两交有界。
 - `LevelTree` 的节点是层和标签的有序对。严格祖先关系、每一低层的唯一前驱是结构公理。非空窄层、特殊化、分裂、逐层延伸分别单列。`special_aronszajn`、`special_not_cc` 和 `splitting_suslin` 给出三个常用判据。
 - `MorassDiagram` 使用 gap-one 简化 morass 中的映射条件，保留合成、分解、后继分裂、极限共同分解及覆盖。前驱唯一性由归纳证明，未作为前提。`kurepa` 需要顶层为非零极限层、下面各层窄且顶层标签多于树高。这里不含 morass 在 L 中存在的证明。参照 [Irrgang 的定义与引理 2.1](https://www.math.uni-bonn.de/ag/logik/members/irrgang/Forcings.pdf#page=5)。
-- `cc_of_sealing` 通过延长反链和两个闭包 club 将局部封反链提升为全局链条件。`suslin_of_sealing` 仍需要构造满足局部条件的分裂树。`MartinFor X N` 把条件限制在 N 的非空子集，通过向上有向集与 X 个稠密集相交表述。`not_suslin_of_martin` 只需树逐层可延伸。
+- `cc_of_sealing` 通过延长反链和两个闭包 club 将局部封反链提升为全局链条件。`DiamondOn.suslin` 用 ω₁ 上的 ◇(S) 逐层构造分裂树并证明封闭条件，再调用 `suslin_of_sealing`。`MartinFor X N` 把条件限制在 N 的非空子集，通过向上有向集与 X 个稠密集相交表述。`not_suslin_of_martin` 只需树逐层可延伸。
 - 组合原则到外部模型及 Suslin 假设的对应范围见 [TBE 接口](TopologyByExample.md)。
 
 ## 0.4 的主要证明链

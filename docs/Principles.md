@@ -13,3 +13,12 @@ The approachability and diagonal coding arguments assume uncountable cofinality,
 可达理想和对角编码要求不可数共尾度、无末元和小初段。反射点要求不可数共尾度。理想允许非真。树积的宽度界要求高度无限。
 
 [Existing square and scale results / 既有平方原则与尺度结果](SquareCichon.md) · [Sealing criterion / 封闭反链的判据](../InfinitaryCombinatorics/Principles/Sealing.lean).
+
+## A Suslin tree from diamond · 从钻石原理构造 Suslin 树
+
+[DiamondOn.suslin](../InfinitaryCombinatorics/Principles/DiamondSuslin.lean) takes ◇(S) for any S ⊆ ω₁. It produces a pruned, splitting Suslin tree. [Paths](../InfinitaryCombinatorics/Principles/SuslinPath.lean) extend old nodes along a countable enumeration of earlier levels. [Stages](../InfinitaryCombinatorics/Principles/SuslinStage.lean) split at successors and meet predense guesses at limits. [Recursion](../InfinitaryCombinatorics/Principles/SuslinRecursion.lean) uses only earlier levels to decode nodes. The final construction verifies the local sealing condition and applies the chain condition theorem. Compare [Marks, Set Theory, Theorem 17.9](https://math.berkeley.edu/~marks/notes/set_theory_notes_4.pdf#page=73).
+
+对任意 S ⊆ ω₁，从 ◇(S) 逐层构造一棵可逐层延长且分裂的 Suslin 树。沿可数枚举延长旧节点，后继层加入两个分支，极限层穿过猜中的预稠密集。解码只读取已经完成的层。最后证明局部封闭条件，应用反链判据得到链条件。
+
+`DiamondOn.not_martin` rules out the corresponding instance of `MartinFor`. The result is a combinatorial implication in Lean. The two relative consistency arguments for the Suslin hypothesis are separate.
+`DiamondOn.not_martin` 排除相应的 `MartinFor` 实例。这是 Lean 中的组合蕴涵。Suslin 假设双向的相对一致性证明仍待完成。
