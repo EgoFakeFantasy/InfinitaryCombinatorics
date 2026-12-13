@@ -22,7 +22,7 @@
 1. [Condensation](https://github.com/DRMacIver/topology-by-example/blob/8250ebac0e4db4ca3422f12315ae3654041d5ff5/lean/TopologyByExample/Forcing/Constructible/Condensation.lean#L3372) 给出 `satisfies_axL_constructibleClass`，并有构造类的 TransitiveModel 实例。
 2. [Axioms](https://github.com/DRMacIver/topology-by-example/blob/8250ebac0e4db4ca3422f12315ae3654041d5ff5/lean/TopologyByExample/Forcing/Constructible/Axioms.lean#L3865) 从 axL 推出 DiamondStarIn，再转到 DiamondIn。[DiamondStat](https://github.com/DRMacIver/topology-by-example/blob/8250ebac0e4db4ca3422f12315ae3654041d5ff5/lean/TopologyByExample/Forcing/Constructible/DiamondStat.lean#L2783) 另给出正则不可数基数上的 Fleissner 驻集系统猜测及其闭句。
 3. [SouslinTree](https://github.com/DRMacIver/topology-by-example/blob/8250ebac0e4db4ca3422f12315ae3654041d5ff5/lean/TopologyByExample/Forcing/Internal/SouslinTree.lean) 将模型内部的 DiamondIn 转为二叉树存在性。[BinarySouslinTree](https://github.com/DRMacIver/topology-by-example/blob/8250ebac0e4db4ca3422f12315ae3654041d5ff5/lean/TopologyByExample/Axioms/Independence/BinarySouslinTree.lean) 给出特定一阶句子的正反可数传递模型和它在环境宇宙的对应。该文件作者为 Lucas Wiman。
-4. 本库要完成 Suslin 假设独立性的展示，还需在所选对象语言内连通无 Suslin 线、无 Suslin 树和二叉树版本，并把正反模型接到同一句子。单靠环境 Lean 的蕴涵不能传递独立性。TBE 的 ZFSet 传递模型与 [YesMetaZFC 的任意结构](../Jensen/README.md) 也不能直接认同。
+4. [Suslin 假设独立性](../Principles/Suslin/README.md) 已在 YesMetaZFC 的一般树闭句上构造正反模型。这里的 TBE 二叉树桥接单独使用。TBE 的 ZFSet 传递模型与 [YesMetaZFC 的任意结构](../Jensen/README.md) 不能直接认同。
 
 ## 复核方式
 
