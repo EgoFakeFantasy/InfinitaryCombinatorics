@@ -498,6 +498,30 @@ example (hX : #X = μ) (hm : μ.IsSingular) (ht : θ < μ) (hr : θ.IsRegular)
   exact ⟨κ,hκ,(h κ le_rfl hκ).trans (strictCov_eq_pp hX hm ht hr hs hu hlo hhi).symm⟩
 end StrictCovPP
 
+section ContinuousCuts
+open PCF PcfProject
+universe w₁₀
+variable {I : Type w₁₀} {a : I → Cardinal.{w₁₀}} {δ τ : Cardinal.{w₁₀}} {J : Ideal I}
+
+example (hr : ∀ i, (a i).IsRegular) (hd : δ.IsRegular)
+    (hp : ∀ i, δ < a i) (hi : #I < δ) (ht : τ.IsRegular) (hl : δ < τ)
+    (s : PointwiseStrictScale (frame a J) (length τ)) :
+    ∃ e : Point τ → Section a, ∀ H : Section a → Section a,
+      ∃ (r : Point δ → Section a) (c : Section a) (z : Point τ),
+        (∀ i, ContinuousCut (fun t => r t i) (c i)) ∧
+        (∀ t i, H (r t) i < c i) ∧ J.Eventually (fun i => e z i = c i) := by
+  obtain ⟨e,F,he⟩ := read_continuous_cut hd hi ht hl s
+  refine ⟨e,fun H => ?_⟩
+  letI := Cardinal.noMaxOrder hd.aleph0_le
+  obtain ⟨t₀⟩ := point_nonempty hd
+  obtain ⟨r,c,hc,h⟩ := continuous_history hr hd hp (fun _ _ v i => max (F v i) (H v i))
+  have hbound (t i) : max (F (r t) i) (H (r t) i) < c i := by
+    obtain ⟨u,hu⟩ := exists_gt t
+    exact (h t u hu i).trans ((hc i).lt u)
+  obtain ⟨z,hz⟩ := he r c hc ⟨t₀,fun t _ i => (le_max_left _ _).trans_lt (hbound t i)⟩
+  exact ⟨r,c,z,hc,fun t i => (le_max_right _ _).trans_lt (hbound t i),hz⟩
+end ContinuousCuts
+
 section MadConstructions
 open MADTheory Invariants
 

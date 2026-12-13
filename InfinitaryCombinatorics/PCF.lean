@@ -18,4 +18,5 @@ import InfinitaryCombinatorics.PCF.GammaContinuity
 import InfinitaryCombinatorics.PCF.CompleteSpectrum
 import InfinitaryCombinatorics.PCF.GammaInaccessibility
 import InfinitaryCombinatorics.PCF.StrictCovPP
+import InfinitaryCombinatorics.PCF.ContinuousCuts
 import InfinitaryCombinatorics.PCF.RevisedPower

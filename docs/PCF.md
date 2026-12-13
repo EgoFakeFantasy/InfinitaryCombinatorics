@@ -121,6 +121,14 @@ example {I : Type u} [Finite I] (a : I → Cardinal.{u})
 
 `GammaInaccessibleBeyond.tails` 允许有重复标签。若 σ 完备见证的真共尾数 ≥ μ，且所有标签都高于界 ξ ≥ θ，则原理想已包含所有标签有界的子集。`GammaInaccessibleBeyond.representable` 在标签全都 < μ 时给出 μ 处的严格表示。
 
+### 乘积中的连续截面与尺度读出
+
+[ContinuousCuts](../InfinitaryCombinatorics/PCF/ContinuousCuts.lean) 是处理两层乘积的辅助工具，背景见 [Eisworth, *The Pseudopower Dichotomy*, §2](https://arxiv.org/pdf/2101.12687#page=7)。这里的连续截面构造不是对该文黑箱定理的重新表述。
+
+- `continuous_history` 在各坐标都是 > δ 的正则基数、δ 正则时，对任意依赖全部过去和当前截面的操作给出坐标逐一正规、并在后续步骤逐点超过该操作的 δ 长链。链的每个坐标有共尾数 δ 的严格上确界。
+- `club_envelope` 先为每个截点选定一个包络，再对任意通往该截点的正规道路在闭无界集上逐点控制。`diagonal_envelope` 在 ℵ₀ < δ 且 |I| < δ 时允许按每批 < δ 个动态指定行，不要求所有行合起来仍少于 δ。
+- `read_continuous_cut` 对原理想上的逐点严格尺度，在 |I| < δ < τ、δ 和尺度长 τ 都正则时给出两个固定映射。只要截面链从某步起对第一个操作的像严格低于极限，第二个映射就在原理想模下从单个尺度位置读出极限。不要求任意截点都有精确上界。
+
 ## cov–pp 定理
 
 令 λ = |X|。`covSize X κ θ σ` 表示 cov(λ,κ⁺,θ⁺,σ)。覆盖族成员大小至多 κ，每个大小至多 θ 的目标集都包含于少于 σ 个成员的并。对于 ℵ₀ < σ ≤ θ ≤ κ < λ 且 σ 正则，[CovPP](../InfinitaryCombinatorics/PCF/CovPP.lean) 的 `cov_pp` 证明
