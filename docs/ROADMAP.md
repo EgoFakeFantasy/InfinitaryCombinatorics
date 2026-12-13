@@ -29,7 +29,8 @@
 | 实数上的不变量 | Invariants.Classical、Invariants.PseudoIntersection | `pseudo_bounds`、`bounding_le_dominating`、`almostDisjointness_bounds`、`aleph0_lt_reaping` |
 | 划分 | Partitions.Calculus、Partitions.Ramsey、Partitions.Normal | `arrow_iff`、`polarized_of_small_rows`、`pairPartition_aleph0`、`normal_pairPartition` |
 | 驻集与猜测 | Principles.Stationary、Principles.Coherence | `Stationary.ns_normal`、`DiamondOn.power_bound`、`Threads.unique`、`BinaryTree.branch_of_cofinal` |
-| PCF | PCF.Indexed、PCF.Bounds、PCF.Threshold | `finite_possible_iff`、`constant_tcf`、`finite_generator` |
+| PCF | PCF.LocalScale、PCF.PointwiseCover、PCF.GeneratorSystem、PCF.TransitiveGenerators | `progressive_fundamental`、`pointwise_cof`、`progressive_enumeration`、`transitive_generators` |
+| 奇异基数 | PCF.Singular、PCF.Pseudopower | `singular_spectrum`、`ppAt_bounds`、`pseudopower_of_sch` |
 
 导入路径加前缀 `InfinitaryCombinatorics.`。MAD 通用工具使用子命名空间 `MADTheory`，实数上的不变量使用 `Invariants`，理想的工具和不变量使用 `SetIdeal`，PCF 的新接口使用 `PCF`。原论文的通用声明经 `export` 保留在旧名称下。依赖原 R0 论文主定理的脚本需要显式 `import R0`。老的项目入口 `import Formalizations` 继续可用。
 

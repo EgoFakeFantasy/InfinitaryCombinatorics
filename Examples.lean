@@ -216,3 +216,42 @@ example {I : Type v} [LinearOrder I] {a : I → Cardinal.{v}} {θ : Cardinal.{v}
   obtain ⟨F,hf,_⟩ := ha.bad_of_gch_transfer hi hk hg hr hI ht h
   exact F.bad_not_weakSquare ha hk hf
 end SquareConsumers
+
+section ProgressiveConsumers
+open PCF
+universe p
+variable {I : Type p} {a : I → Cardinal.{p}} {κ θ : Cardinal.{p}}
+
+example (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i) (ht : Possible a θ) :
+    ∃ S : Set I, ∀ T : Set I, (belowIdeal a (Order.succ θ)).Small T ↔
+      (belowIdeal a θ).Small (T \ S : Set I) :=
+  progressive_generator hr hp ht
+
+example (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i) :
+    ∃ B : I → Set I, (∀ j, Generates a (a j) (B j)) ∧
+      ∀ i j, i ∈ B j → B i ⊆ B j :=
+  transitive_generators hr hp
+
+example [Nonempty I] (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i) (S : Set I) :
+    ∃ (k : Set I → Cardinal.{p}) (B : Set I → Set I) (F : Finset (Set I)),
+      (∀ x, Generates a (k x) (B x) ∧ pcfClosure a (B x) = B x) ∧
+      (∀ x ∈ F, OnSupport a S (k x)) ∧ S ⊆ ⋃ x ∈ F, B x := by
+  obtain ⟨k,B,hk,hB⟩ := progressive_enumeration hr hp
+  obtain ⟨F,hF,hc⟩ := finite_cover hr hp (fun μ => (hk μ).mp) (fun x => (hB x).1) S
+  exact ⟨k,B,F,fun x => ⟨(hB x).1,(hB x).2.1⟩,hF,hc⟩
+
+-- The first successor has no strict powerset gap, by Cantor.
+example {κ : Cardinal.{0}} (h : κ = Order.succ #ℕ) :
+    Order.cof (Section (fun _ : ℕ => κ)) = κ := by
+  subst κ
+  have hr := isRegular_succ (aleph0_le_mk ℕ)
+  have hp := Order.lt_succ #ℕ
+  exact pointwise_cof (fun _ => hr) (fun _ => hp)
+    (possible_coordinate _ (fun _ => hr) 0) (fun μ hμ =>
+      ((constant_possible_iff hr hp μ).mp hμ).le)
+
+example (hk : κ.IsSingular) (hl : κ.IsStrongLimit) :
+    Order.succ κ ≤ pseudopower κ ∧ pseudopower κ ≤ 2 ^ κ := by
+  rw [← singular_strong_limit_power hk hl]
+  exact ppAt_bounds hk le_rfl
+end ProgressiveConsumers

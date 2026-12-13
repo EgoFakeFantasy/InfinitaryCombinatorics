@@ -6,3 +6,6 @@ import InfinitaryCombinatorics.PCF.GoodDensity
 import InfinitaryCombinatorics.PCF.ScaleTransfer
 import InfinitaryCombinatorics.PCF.Reflection
 import InfinitaryCombinatorics.PCF.DiagonalScale
+import InfinitaryCombinatorics.PCF.PointwiseCover
+import InfinitaryCombinatorics.PCF.TransitiveGenerators
+import InfinitaryCombinatorics.PCF.Pseudopower

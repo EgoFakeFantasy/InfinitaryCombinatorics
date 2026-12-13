@@ -1,4 +1,4 @@
-ℹ [2771/2836] Replayed Formalizations.A1.Check
+ℹ [2778/2860] Replayed Formalizations.A1.Check
 info: Formalizations/A1/Check.lean:91:0: 'InfinitaryCombinatorics.Formalizations.A1.cantorPair_closedForm' depends on axioms: [propext, Quot.sound]
 info: Formalizations/A1/Check.lean:92:0: 'InfinitaryCombinatorics.Formalizations.A1.countable_convex_partition' depends on axioms: [propext,
  Classical.choice,
@@ -19,7 +19,16 @@ info: Formalizations/A1/Check.lean:97:0: 'InfinitaryCombinatorics.Formalizations
 info: Formalizations/A1/Check.lean:98:0: 'InfinitaryCombinatorics.Formalizations.A1.KA_implies_KAomegaOne' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-✔ [2884/2887] Built InfinitaryCombinatorics.PCF.DiagonalScale (19s)
-✔ [2885/2887] Built InfinitaryCombinatorics.PCF (18s)
-✔ [2886/2887] Built InfinitaryCombinatorics (26s)
-Build completed successfully (2887 jobs).
+✔ [2889/2901] Built InfinitaryCombinatorics.PCF.LocalScale (17s)
+✔ [2890/2901] Built InfinitaryCombinatorics.PCF.Closure (21s)
+✔ [2891/2901] Built InfinitaryCombinatorics.PCF.Universal (21s)
+✔ [2892/2901] Built InfinitaryCombinatorics.PCF.Singular (21s)
+✔ [2893/2901] Built InfinitaryCombinatorics.PCF.PointwiseCover (21s)
+✔ [2894/2901] Built InfinitaryCombinatorics.PCF.ProgressiveGenerators (22s)
+✔ [2895/2901] Built InfinitaryCombinatorics.PCF.Pseudopower (20s)
+✔ [2896/2901] Built InfinitaryCombinatorics.PCF.GeneratorSystem (20s)
+✔ [2897/2901] Built InfinitaryCombinatorics.PCF.Characteristic (17s)
+✔ [2898/2901] Built InfinitaryCombinatorics.PCF.TransitiveGenerators (17s)
+✔ [2899/2901] Built InfinitaryCombinatorics.PCF (17s)
+✔ [2900/2901] Built InfinitaryCombinatorics (23s)
+Build completed successfully (2901 jobs).

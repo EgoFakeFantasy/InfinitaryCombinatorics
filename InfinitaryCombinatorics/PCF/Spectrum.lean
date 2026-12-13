@@ -24,6 +24,7 @@ theorem Jump.possible {S : Set I} (h : Jump a S θ) (hr : ∀ i, (a i).IsRegular
   rw [no_jump_indexed hr hn] at hs
   exact h.1 hs
 
+section
 variable [Infinite I] (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, 2 ^ #I < a i)
 include hr hp
 
@@ -59,10 +60,17 @@ theorem spectrum_enumeration :
   · rintro ⟨S, rfl⟩
     exact hk S
 
+end
+
+section
+variable (hr : ∀ i, (a i).IsRegular)
+include hr
+
 /-- Extend the union of all lower ideals. Its ultrafilter cofinality
 cannot lie strictly below another spectral value, since the scale
 would then have a strict upper bound. -/
-theorem maximum_possible :
+theorem maximum_of_directed [Nonempty I]
+    (hd : ∀ κ, (frame a (belowIdeal a κ)).PointwiseStrictDirectedBelow κ) :
     ∃ μ, Possible a μ ∧ ∀ θ, Possible a θ → θ ≤ μ := by
   let i := Classical.choice (inferInstance : Nonempty I)
   let K : Ideal I := {
@@ -83,7 +91,16 @@ theorem maximum_possible :
   obtain ⟨μ, hm, ht⟩ := ultra_tcf_indexed hr hu
   refine ⟨μ, ⟨hm, U, hu, ht⟩, fun θ hθ => le_of_not_gt fun hlt => ?_⟩
   obtain ⟨s⟩ := ht.hasScaleWitness
-  obtain ⟨g, hg⟩ := directed_indexed hr hp θ _ ((mk_length_level μ).trans_lt hlt) s.seq
+  obtain ⟨g, hg⟩ := hd θ _ ((mk_length_level μ).trans_lt hlt) s.seq
   exact not_cofinal_of_bound hu s.cofinal (g := g) fun α => hle _ ⟨θ, hθ, hg α⟩
+
+end
+
+variable [Infinite I] (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, 2 ^ #I < a i)
+include hr hp
+
+theorem maximum_possible :
+    ∃ μ, Possible a μ ∧ ∀ θ, Possible a θ → θ ≤ μ :=
+  maximum_of_directed hr (directed_indexed hr hp)
 
 end InfinitaryCombinatorics.PCF
