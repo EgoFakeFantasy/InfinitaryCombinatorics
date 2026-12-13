@@ -1,0 +1,65 @@
+# Cardinal invariants and preservation · 基数不变量与保持
+
+[Native theorem guide / 主库导航](Invariants.md) · [Cichoń](SquareCichon.md) · [Filters / 滤子](Filters.md) · [MAD](MAD.md)
+
+## Proof inventory · 证明索引
+
+The base library uses Mathlib cardinals and predicates in one universe. These theorems are Lean mathematics. Object-theory proofs and statements about specific extensions are listed separately below.
+主库在同一层使用 Mathlib 基数与关系谓词。下表是浅嵌入数学结论。对象理论与特定扩张的结论另列。
+
+| Source · 源码 | Checked interface · 定理及范围 |
+| --- | --- |
+| [Classical](../InfinitaryCombinatorics/Invariants/Classical.lean), [MAD](../InfinitaryCombinatorics/Invariants/MAD.lean) | `minimumSize_attained` requires a witness. ℵ₁ ≤ 𝔟 ≤ 𝔡 ≤ 𝔠 and 𝔟 ≤ 𝔞 ≤ 𝔠. 极小值取到需要存在性，𝔞 限无限族。 |
+| [Tower](../InfinitaryCombinatorics/Invariants/Tower.lean), [Groupwise](../InfinitaryCombinatorics/Invariants/Groupwise.lean) | `pseudo_bounds`, `tower_bounds`, `groupwise_bounds`, `distributivity_le_bounding`, `distributivity_le_splitting` give ℵ₁ ≤ 𝔭 ≤ 𝔱 ≤ 𝔥 ≤ min(𝔟,𝔰,𝔤) and 𝔤 ≤ 𝔡. No use of 𝔭 = 𝔱. 仅使用单向比较。 |
+| [Cofinality](../InfinitaryCombinatorics/Invariants/Cofinality.lean), [Generalized](../InfinitaryCombinatorics/Invariants/Generalized.lean) | 𝔟, 𝔱, 𝔥 regular. 𝔟 ≤ cf(𝔡). For infinite regular κ, κ < 𝔟κ ≤ cf(𝔡κ), 𝔟κ regular, 𝔟κ ≤ 𝔯κ and 𝔰κ ≤ 𝔡κ. 广义版本使用初始序数上的共尾子集。 |
+| [Independence](../InfinitaryCombinatorics/Invariants/Independence.lean), [UltrafilterNumber](../InfinitaryCombinatorics/Filters/UltrafilterNumber.lean) | `cells_unreaped`, `UltrafilterBase.unreaped` yield 𝔯 ≤ 𝔦 ≤ 𝔠 and 𝔯 ≤ 𝔲 ≤ 𝔠. 前者取有限布尔组合，后者取自由超滤基。 |
+| [SplitSystem](../InfinitaryCombinatorics/Invariants/SplitSystem.lean), [Splitting](../InfinitaryCombinatorics/Invariants/Splitting.lean) | `bounding_splitReal` = 𝔯, `dominating_splitReal` = 𝔰. Challenges are infinite subsets. 𝔰 ≤ 𝔰ω ≤ 𝔠，同时分裂的挑战是整列无限集。 |
+| [IdealSystems](../InfinitaryCombinatorics/Invariants/IdealSystems.lean), [Ideal](../InfinitaryCombinatorics/Invariants/Ideal.lean) | Membership gives non/cov, inclusion gives add/cof. `completeBelow_iff_add` characterizes completeness. 非平凡性与单点小性见各定理的 `Admissible` 要求。 |
+| [Cichon.diagram](../InfinitaryCombinatorics/Invariants/Cichon.lean) | All generating inequalities and the two category identities, via category patterns, the specified Bernoulli law, localization and packing. 原生二进制空间上已证全部生成边及两条等式。没有将零测理想自动替换为实直线版本。 |
+| [Slaloms](../InfinitaryCombinatorics/Invariants/Slaloms.lean), [Permutations](../InfinitaryCombinatorics/Invariants/Permutations.lean) | `width_le`, `anti_duality`, `ed_equivalence`, `localization_le_null` (some width), `ed_bounds`, `permutation_bounds`. Both ED and permutation minima are in [𝔟,𝔠]. 极大最终不同族的极小大小与 ED 关系的支配数分开。 |
+| [FI MAD](../Papers/Formalizations/FIMAD/DowCardinal.lean), [SeparationBounding](../Papers/Formalizations/FIMAD/SeparationBounding.lean) | 𝔡𝔭 ≤ 𝔞𝔭 ≤ 𝔟. `no_fi_mad_of_s_lt_dp` assumes 𝔰 < 𝔡𝔭. 论文应用层保留假设，主库不反向导入。 |
+
+## Relational and Boolean interfaces · 关系系统与布尔值接口
+
+`GT R S` takes challenges forward and responses backward. Pulling goodness back additionally requires a comparison of the Boolean values of the relevant names. A GT pair on ground objects by itself does not supply that comparison.
+GT 把挑战向前送，应答向后送。沿 GT 拉回 goodness 时还要验证名称的布尔值相容性。
+
+```text
+Relational ── Strong ── SplitSystem ──────────────────────┐
+                │                                        │
+                └── Goodness ── Names ──┬── Splitting ◀──┘
+                                        └── TailRelations ◀── Slaloms, Cofinality
+```
+
+* [Strong](../InfinitaryCombinatorics/Invariants/Strong.lean) counts **indices** captured by one response. `strong_iff_gt` identifies this with the small-set membership test. `Strong.bounds` proves b(R) ≤ θ and |I| ≤ d(R) for regular θ, θ ≤ |I| and a witnessed dominating minimum. 重复值按指标计数，因而 GT 映射无需单射。
+* [Goodness](../InfinitaryCombinatorics/Forcing/Goodness.lean) interprets `v x` as the Boolean value of a ground challenge being answered by a name. `GoodAt.strong` uses θ ≤ cf(κ), even at singular κ. `Good.noCover` rules out every list of fewer than |I| names for regular κ and θ ≤ κ. `Good.compose` combines small witnesses at a two-stage interface. It requires a supplied intermediate witness. 该引理只合成见证，迭代中的名称分解另需证明。
+* [Names](../InfinitaryCombinatorics/Forcing/Names.lean) uses partitions of unity for each coordinate. `DenseBasis.good_rows` applies when the nonzero dense basis has size < θ. Each clause is a conjunction of one-coordinate tests. A single possible value at each coordinate suffices for a ground response. 不要求这些可能值由同一条件同时决定。此处处理逐坐标检验的可数析取。
+* [TailRelations](../InfinitaryCombinatorics/Forcing/TailRelations.lean) specializes to ≤*, ED, localization and eventual avoidance. `preserves_unbounded` requires density < 𝔟. 宽度逐坐标受限，不另假定宽度非零。
+* [Splitting](../InfinitaryCombinatorics/Forcing/Splitting.lean) proves `omegaSplitting_iff_escapes` and `preserves_omegaSplitting`. A countable dense basis suffices. For every countable list of names forced infinite, one ground splitter works for the entire list. 同一个旧集合同时分裂所有名称。不从普通分裂族推出此结论。
+
+[Cardona & Mejía, §4](https://arxiv.org/abs/1703.08634) motivates the indexed family bounds and the nonempty witness convention for goodness. 这里明确区分单个名称的见证与整个名称类的全称结论。
+
+## Extension and consistency index · 扩张与一致性索引
+
+The [Suslin project](../Principles/Suslin/README.md) pins YesMetaZFC 7b7a99e under Lean 4.36. The main Mathlib library and the bundled FI MAD paper use a different pin under Lean 4.30. Links in this table point to the precise implementations. The upstream results are dependencies available at their own pin.
+Suslin 子项目和主库使用不同工具链。下表按版本区分上游证书、已接入的推导和待计算的扩张不变量。
+
+| Result or API · 结果或接口 | Assumptions and conclusion · 前提与结论 |
+| --- | --- |
+| [ZFC preservation](https://github.com/lanxinge/YesMetaZFC/blob/7b7a99ed15fc877936e71d97396066f94c7c4fea/YesMetaZFC/Model/Forcing/Extension/Choice.lean), [ccc](https://github.com/lanxinge/YesMetaZFC/blob/7b7a99ed15fc877936e71d97396066f94c7c4fea/YesMetaZFC/Model/Forcing/CCC/Bounds.lean) | `preserves_zfc_l` for internal generics. `ccc_set_cover_l`, `ccc_injection_bound_l`, `ccc_infinite_cardinal_l` for coverage and preservation. 使用内部名称、check 嵌入与泛型扩张。 |
+| [Finite support](https://github.com/lanxinge/YesMetaZFC/blob/7b7a99ed15fc877936e71d97396066f94c7c4fea/YesMetaZFC/Model/Forcing/Iteration/FiniteSupport/RecursionCCC.lean) | `row_iteration_ccc_l` takes the finite support row rule, the ccc rule and the actual iteration. 推出各阶段 ccc，未据此推断 goodness。 |
+| [Countable support](https://github.com/lanxinge/YesMetaZFC/blob/7b7a99ed15fc877936e71d97396066f94c7c4fea/YesMetaZFC/Model/Forcing/Iteration/Proper/Extension.lean) | `row_iteration_preserves_l` assumes the countable support rule, proper rule and iteration. Preserves ZFC, ω₁, covers new countable subsets of ground sets and reflects cofinality ω. 不由 proper 推出实数有界性。 |
+| [Cohen](https://github.com/lanxinge/YesMetaZFC/blob/7b7a99ed15fc877936e71d97396066f94c7c4fea/YesMetaZFC/Model/Forcing/Applications/Cohen/Add.lean) | `cohen_extension_l` over a countable ZFC model. The extension preserves infinite cardinals and contains an injection from the old index set into new reals. 这里只能读取连续统下界。 |
+| [Martin extension](../Principles/Suslin/Extension.lean), [independence](../Principles/Suslin/Independence.lean) | Countable ZF ground → L with GCH → preparation forcing for MA₁. The two models settle SH. 尚未在此接口计算基数不变量的值。 |
+| [FI MAD](../Papers/Formalizations/FIMAD/ModelInterface.lean) | `positive_consistent_of_model` and `negative_consistent_of_model` consume a model with the relevant internal assertion. 两个条件定理都要求模型见证，不能登记为分离模型。 |
+
+No exact invariant separation is inferred here from an isolated generic real, the diagram, or a relative consistency implication with an unconstructed model.
+分离模型须在同一扩张中给出所需的基数保持、上下界和连续统计算。上述清单未把条件性接口计为已完成模型。
+
+## Dependencies still needed · 后续依赖
+
+1. Boolean name estimates → a verified interpretation in the chosen extension semantics → value tables with matching lower and upper bounds. 布尔值估计在指定模型接口下需要解释定理。
+2. Finite support goodness requires name reduction at successors and limits. Countable support preservation requires separate fusion or properness arguments. 有限支撑和可数支撑需分开处理。
+3. Evasion and prediction need explicit predictor domains and a comparison with the existing systems. Random, Hechler, Sacks, Laver, Miller, Mathias, Silver, ED and localization forcings need constructions and model calculations. 尚不登记这些分离结果。
+4. Multi-dimensional iterations and simultaneous separation require coherent embeddings and support control. Cichoń’s maximum has additional route-specific hypotheses. 多维迭代、同步分离和现代论文的完整压力测试仍待开展。
+5. The reverse tower comparison is reserved for a separate cofinality spectrum development. 𝔭 = 𝔱 的逆向证明与 CSP 留到最后。
