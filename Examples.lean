@@ -401,3 +401,11 @@ example (hc : ℵ₀ < Order.cof X) (hi : ∀ x : X, #(Iic x) < Order.cof X)
     DiamondOn T := h.star.diamond hc.ne' hi ht e
 
 end PrincipleConsumers
+
+section DiamondConsumers
+universe uDS
+example (S : Set (ℵ₁ : Cardinal.{uDS}).ord.ToType) (hd : DiamondOn S) :
+    ∃ T : LevelTree (ℵ₁ : Cardinal.{uDS}).ord.ToType (Set (ℵ₁ : Cardinal.{uDS}).ord.ToType),
+      T.Pruned ∧ T.Splits ∧ T.Aronszajn ∧ T.ChainCondition := hd.suslin
+
+end DiamondConsumers

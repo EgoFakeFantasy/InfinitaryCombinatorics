@@ -10,6 +10,7 @@ import InfinitaryCombinatorics.Invariants.Cichon
 import InfinitaryCombinatorics.Bridges.TopologyByExample
 import InfinitaryCombinatorics.Principles.SimplifiedMorass
 import InfinitaryCombinatorics.Principles.Sealing
+import InfinitaryCombinatorics.Principles.DiamondSuslin
 import InfinitaryCombinatorics.PCF
 import InfinitaryCombinatorics.Principles.Coherence
 import InfinitaryCombinatorics.Filters.Reductions
