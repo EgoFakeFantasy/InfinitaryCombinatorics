@@ -589,6 +589,20 @@ example (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i)
   exact ⟨r,(completeOn_aleph0_iff hr).mp h⟩
 end SizeReduction
 
+section GammaReduction
+open PCF PcfProject
+universe w₁₄
+variable {μ θ σ τ : Cardinal.{w₁₄}}
+
+example (hm : μ.IsSingular) (hθ : θ < μ) (hs : σ.IsRegular)
+    (hc : EventuallyGammaClosed μ (Order.succ θ) σ) (h : GammaRep μ θ σ τ) :
+    GammaRep μ μ.ord.cof σ τ := by
+  apply (gammaRepresentable_succ_iff hm hm.cof_ord_lt).mp
+  exact (h.representable hm (Order.lt_succ θ) hθ).reduce_closed
+    (hm.isSuccLimit.succ_lt hθ) (isRegular_succ
+      ((hs.aleph0_le.trans h.cof_bounds.1).trans h.cof_bounds.2)) hs hc
+end GammaReduction
+
 section MadConstructions
 open MADTheory Invariants
 

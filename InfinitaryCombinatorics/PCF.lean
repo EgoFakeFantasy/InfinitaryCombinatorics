@@ -22,4 +22,5 @@ import InfinitaryCombinatorics.PCF.ContinuousCuts
 import InfinitaryCombinatorics.PCF.AdaptiveLadders
 import InfinitaryCombinatorics.PCF.CompleteProjection
 import InfinitaryCombinatorics.PCF.SizeReduction
+import InfinitaryCombinatorics.PCF.GammaReduction
 import InfinitaryCombinatorics.PCF.RevisedPower
