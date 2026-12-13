@@ -15,6 +15,8 @@ import InfinitaryCombinatorics.Forcing.CohenLocalization
 import InfinitaryCombinatorics.Forcing.CohenSeparation
 import InfinitaryCombinatorics.Forcing.Iteration
 import InfinitaryCombinatorics.Forcing.EDPreservation
+import InfinitaryCombinatorics.Forcing.FrechetCardinals
+import InfinitaryCombinatorics.Forcing.MdPreservation
 import InfinitaryCombinatorics.Forcing.Preservation
 import InfinitaryCombinatorics.Forcing.Splitting
 import InfinitaryCombinatorics.Forcing.TailRelations

@@ -134,6 +134,18 @@ For a nonempty index set, [Cohen forcing](../InfinitaryCombinatorics/Forcing/Coh
 
 [Small ccc forcings](../InfinitaryCombinatorics/Forcing/SmallCCC.lean) of size at most the ground continuum preserve the continuum by antichain counting and ground real distinctness. Under ground CH, `Stem.ch_values` gives 𝔟 = 𝔡 = 𝔠 = ℵ₁ in Boolean semantics for both single steps. The strict diagonal lower bound for 𝔡 needs no CH. 两种单步力迫均保持连续统。𝔟 和 𝔡 的这项精确计算假设基模型满足 CH，不包含长迭代的取值。
 
+## Strong families · 强无界族与强 Md 族
+
+The [Fréchet-Knaster theorem](../InfinitaryCombinatorics/Forcing/FrechetKnaster.lean) uses regular uncountable θ. It also handles indexed lists of conditions with repetitions. A cover by fewer than θ Fréchet-linked sets suffices. Erdős–Dushnik–Miller gives linked subsets, hence [the θ-chain condition on the completion](../InfinitaryCombinatorics/Forcing/FrechetCardinals.lean) and cardinal preservation from θ upwards.
+对正则不可数 θ，按指标取同样大小的子族时允许条件重复。由二元划分定理得到相容子族，再将链条件传到布尔完备化。
+
+* `strong_test` handles relations of the form ∃ k ∈ ℕ, ∀ t, T(k,x,t,g(t)) with T increasing in the last digit. For each partition name g, fewer than θ indices of a strongly unbounded family have even positive Boolean value for the relation. There is no countability restriction on the coordinate set. `strong` specializes this to eventual domination.
+  检验允许不可数多个坐标。对任意响应名称，关系布尔值非零的指标少于 θ。最终支配是特例。
+* [Md](../InfinitaryCombinatorics/Forcing/Md.lean) uses one threshold for all finite subfamilies. Each ideal-positive set supplies a response. A strongly θ-Md-unbounded almost disjoint family is maximal. [Preservation](../InfinitaryCombinatorics/Forcing/MdPreservation.lean) rules out any positive condition forcing an infinite name almost disjoint from all members. It constructs a total response even for such a local condition.
+  强 Md 无界的几乎不交族具有极大性，θ-Fréchet-Knaster 力迫保持这项性质。例子将结论用于最终不同实数力迫。此处要求强 Md 无界性，未声称任意 MAD 族都能保持。
+
+Paper comparison · 文献对应 — [Filter-linkedness and its effect on preservation of cardinal characteristics, §3.2](https://arxiv.org/pdf/1809.05004#page=15), Theorems 3.12 and 3.16 in Boolean semantics, using Definition 3.13 and the positive-set argument of Lemma 3.14. The construction of such families by iterations is a separate obligation. 迭代构造这种族仍待证明。
+
 ## Dependencies still needed · 后续依赖
 
 1. Boolean name estimates → a verified interpretation in the chosen extension semantics → value tables with matching lower and upper bounds. 布尔值估计在指定模型接口下需要解释定理。

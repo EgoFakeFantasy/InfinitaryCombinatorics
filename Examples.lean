@@ -640,3 +640,15 @@ example (F : Set (ℕ → ℕ)) :
   ⟨_,Hechler.large.free.partition,Hechler.bounds_ground F⟩
 
 end FiniteStemConsumers
+
+section FrechetKnasterConsumers
+open InfinitaryCombinatorics.Forcing
+
+example {A : Set (Set ℕ)} (ad : ADFamily A) (s : StrongMd ℵ₁ A)
+    {v : ℕ → Completion EventuallyDifferent.Poset} (hv : InfiniteName v) :
+    MAD A ∧ (⨅ a : A, finiteOn v a.val) = ⊥ :=
+  ⟨s.mad aleph0_lt_aleph_one ad,
+    FrechetKnaster.preserves_md isRegular_aleph_one aleph0_lt_aleph_one
+      (EventuallyDifferent.sigmaFrechet.knaster_at isRegular_aleph_one aleph0_lt_aleph_one) s hv⟩
+
+end FrechetKnasterConsumers
