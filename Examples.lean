@@ -311,3 +311,26 @@ example {A : Set (Set ℕ)} (ha : ADFamily A) (s : Set ℕ) :
   TBE.PsiSpace.compact_closure_iff ha
 
 end MadConstructions
+
+section PartitionConsumers
+universe uPart
+
+example (κ : Cardinal.{uPart}) (hk : ℵ₀ ≤ κ) :
+    Arrow (Order.succ (2 ^ κ)) (Order.succ κ) κ := Arrow.erdosRado hk
+
+example (κ : Cardinal.{uPart}) (hk : ℵ₀ ≤ κ) :
+    ¬ Arrow (2 ^ κ) (Order.succ κ) 2 := Arrow.sierpinski hk
+
+example (V : Type uPart) [Infinite V] (c : PairColoring V Bool) :
+    (∃ s : Set V, #s = #V ∧ c.Monochromatic s false) ∨
+    ∃ s : Set V, #s = ℵ₀ ∧ c.Monochromatic s true :=
+  erdos_dushnik_miller c
+
+example {V K : Type uPart} (κ : Cardinal.{uPart}) (hk : ℵ₀ ≤ κ) (hc : #K ≤ κ)
+    (n : ℕ) (h : Order.succ (bethTower κ n) ≤ #V) :
+    FiniteArrow V K (n+1) (Order.succ κ) := FiniteArrow.erdosRado hk hc n h
+
+open Ordinal in
+example : MixedArrow (ω ^ 2 : Ordinal.{uPart}) (ω ^ 2) 3 1 := MixedArrow.specker
+
+end PartitionConsumers

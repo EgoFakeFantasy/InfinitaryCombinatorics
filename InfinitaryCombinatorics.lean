@@ -14,6 +14,8 @@ import InfinitaryCombinatorics.Invariants.PseudoIntersection
 import InfinitaryCombinatorics.MAD.Modulo
 import InfinitaryCombinatorics.Partitions.Ramsey
 import InfinitaryCombinatorics.Partitions.Normal
+import InfinitaryCombinatorics.Partitions.Bounds
+import InfinitaryCombinatorics.Bridges.PaperLib.Independent
 import InfinitaryCombinatorics.Invariants.MAD
 import InfinitaryCombinatorics.Invariants.Splitting
 import InfinitaryCombinatorics.AlmostContainment

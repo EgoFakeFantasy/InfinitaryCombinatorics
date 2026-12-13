@@ -56,7 +56,7 @@ On Windows, `./verify.ps1` checks the build, examples, main statements, axioms, 
 | OrdinalFramework | ω-ladders, common tail bounds for finite sets, C-sequences, type guessing, clubs, stationary sets and HM/regressive noncolorability |
 | Directed | Simple directed cycles, short-cycle exclusion, acyclicity, dichromatic colorings, induced restrictions and color fibers |
 | StrongColoring | Disjoint blocks of arbitrary order type, separated rectangles, Pr₁ witnesses, surjective recoloring and monotonicity in block bounds |
-| Partition | Cardinal partition relations for pairs, chromatic numbers, finite cliques from infinite homogeneous sets and cofinality pigeonhole arguments |
+| Partition | [Notation and proofs](docs/Partition.md) for finite-arity Ramsey and Erdős–Rado, Erdős–Dushnik–Miller, Sierpiński, Specker, Shelah’s cardinal sum, delta systems, free sets and polarized arrows |
 | Separability | Positive families of finite sets, SS, almost strong separability, elementary implications and preservation of FI failure under MAD extension |
 
 ## Verification
