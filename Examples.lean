@@ -498,3 +498,24 @@ example {X : Type uSat} [LinearOrder X] [WellFoundedLT X] [NoMaxOrder X]
   fun h => (lt_irrefl _) ((hd.saturation_iff hc S Subset.rfl _).mp h)
 
 end SaturationConsumers
+
+section PruningConsumers
+universe uPrune
+variable {X Y : Type uPrune} [LinearOrder X] [NoMaxOrder X] (T : LevelTree X Y)
+
+example (hsize : #X = ℵ₁) (hc : Order.cof X = #X) (h : MartinFor X (X × Y)) :
+    ¬ T.Suslin := T.martin_no_suslin hsize hc h
+
+example [WellFoundedLT X] (hc : Order.cof X ≠ ℵ₀)
+    (hi : ∀ i : X, #(Iic i) < Order.cof X) (hr : Order.cof X = #X) (hs : T.Suslin) :
+    ∃ C : Set X, IsClub C ∧ #C = #X ∧ (T.prune.restrictLevels C).Pruned ∧
+      (T.prune.restrictLevels C).Splits ∧ (T.prune.restrictLevels C).Suslin :=
+  T.suslin_on_club hc hi hr hs
+
+example [WellFoundedLT X] (hc : Order.cof X ≠ ℵ₀)
+    (hi : ∀ i : X, #(Iic i) < Order.cof X) (hr : Order.cof X = #X) (hs : T.Suslin) :
+    ∃ C : Set X, IsClub C ∧ #C = #X ∧
+      ∃ U : LevelTree C (Set (C × Y)), U.Separated ∧ U.Pruned ∧ U.Splits ∧ U.Suslin :=
+  T.suslin_normalization hc hi hr hs
+
+end PruningConsumers

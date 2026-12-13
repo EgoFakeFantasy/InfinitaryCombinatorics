@@ -15,6 +15,16 @@ The approachability and diagonal coding arguments assume uncountable cofinality,
 
 [Existing square and scale results / 既有平方原则与尺度结果](SquareCichon.md) · [Sealing criterion / 封闭反链的判据](../InfinitaryCombinatorics/Principles/Sealing.lean).
 
+## Pruning and club levels · 剪枝与俱乐部层
+
+[Pruning](../InfinitaryCombinatorics/Principles/Pruning.lean) keeps precisely the nodes with extensions at every higher level. If each level has size below cf(X), the surviving tree is pruned. All full branches survive and the chain condition passes to the subtree. For height and cofinality ℵ₁, the corresponding Martin axiom rules out any Suslin tree, including trees with dead ends.
+
+剪枝保留可延长到任意更高层的节点。各层大小低于 cf(X) 时，剪枝后的节点在子树内仍能逐层延长。原来的共尾分支全部保留，链条件传给子树。高度的基数及共尾度均为 ℵ₁ 时，对应的 Martin 公理排除所有 Suslin 树，允许原树含终端节点。
+
+[ClubLevels](../InfinitaryCombinatorics/Principles/ClubLevels.lean) proves unique extension of branches from cofinal levels. At regular uncountable initial ordinal height, every Suslin tree can be pruned and restricted to a club so that each node has two distinct extensions at every higher retained level. [Normalization](../InfinitaryCombinatorics/Principles/Normalization.lean) records the successor-level history of each node. This gives a unique root and separates nodes at limits while preserving splitting, extension and the chain condition.
+
+在共尾层上给出的分支唯一延长到全树。对正则不可数初始序数高度的 Suslin 树，剪枝后可取一个 club，使每个节点在每个保留的更高层都有两个不同延伸。正规化用后继层历史编码节点，得到唯一根和由前驱唯一确定的极限层节点，保留分裂、延长性质与链条件。
+
 ## A Suslin tree from diamond · 从钻石原理构造 Suslin 树
 
 [DiamondOn.suslin](../InfinitaryCombinatorics/Principles/DiamondSuslin.lean) takes ◇(S) for any S ⊆ ω₁. It produces a pruned, splitting Suslin tree. [Paths](../InfinitaryCombinatorics/Principles/SuslinPath.lean) extend old nodes along a countable enumeration of earlier levels. [Stages](../InfinitaryCombinatorics/Principles/SuslinStage.lean) split at successors and meet predense guesses at limits. [Recursion](../InfinitaryCombinatorics/Principles/SuslinRecursion.lean) uses only earlier levels to decode nodes. The final construction verifies the local sealing condition and applies the chain condition theorem. Compare [Marks, Set Theory, Theorem 17.9](https://math.berkeley.edu/~marks/notes/set_theory_notes_4.pdf#page=73).
