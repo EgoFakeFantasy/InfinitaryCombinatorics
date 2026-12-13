@@ -11,6 +11,8 @@ import InfinitaryCombinatorics.PCF
 import InfinitaryCombinatorics.Principles.Coherence
 import InfinitaryCombinatorics.Filters.Reductions
 import InfinitaryCombinatorics.Invariants.PseudoIntersection
+import InfinitaryCombinatorics.Invariants.Groupwise
+import InfinitaryCombinatorics.Invariants.Slaloms
 import InfinitaryCombinatorics.MAD.Modulo
 import InfinitaryCombinatorics.Partitions.Ramsey
 import InfinitaryCombinatorics.Partitions.Normal
