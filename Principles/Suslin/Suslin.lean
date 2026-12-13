@@ -1,1 +1,2 @@
-import Independence
+import Equivalence
+import Intervals

@@ -3,7 +3,9 @@ defaultTargets = ["Suslin"]
 
 [[lean_lib]]
 name = "Suslin"
-roots = ["Tree", "Cone", "Branch", "Extension", "Martin", "Diamond", "Sequences", "Levels", "Rows", "Construction", "Sealing", "Countermodel", "Independence", "Suslin"]
+roots = ["Tree", "Cone", "Branch", "Extension", "Martin", "Diamond", "Sequences", "Levels", "Rows", "Construction", "Sealing", "Countermodel", "Independence",
+  "Line", "Intervals", "Gaps", "Marks", "GapTree", "GapOrder", "LineToTree", "MaxChain", "RegularOpen", "Cuts",
+  "ChainLine", "LineCCC", "Nonseparable", "Decisions", "TreeToLine", "Equivalence", "Suslin"]
 
 [[require]]
 name = "YesMetaZFC"
