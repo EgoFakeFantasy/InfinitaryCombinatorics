@@ -610,3 +610,18 @@ example (F : Set (ℕ → ℕ)) :
   ⟨Cohen.no_ground_dom F,Cohen.not_laver Unit⟩
 
 end BoundingConsumers
+
+section CohenTailConsumers
+open InfinitaryCombinatorics.Forcing
+
+example {I : Type} (big : ℵ₁ ≤ #I) (pow : #I ^ ℵ₀ = #I) :
+    DominatingValue PartitionName PartitionName
+      (tailValue (B := Cohen.Algebra I) (caught id)) #I :=
+  (Cohen.localization_values (h := id) (fun i => ⟨i+1,fun _ hi => hi⟩) big pow).2
+
+example {I : Type} (big : ℵ₁ ≤ #I) (pow : #I ^ ℵ₀ = #I) :
+    BoundingValue PartitionName PartitionName
+      (tailValue (B := Cohen.Algebra I) (avoided (fun _ => 1))) ℵ₁ :=
+  (Cohen.anti_localization_values (h := fun _ => 1) (fun _ => Nat.zero_lt_one) big pow).1
+
+end CohenTailConsumers
