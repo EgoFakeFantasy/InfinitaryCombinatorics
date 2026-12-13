@@ -22,3 +22,11 @@ The approachability and diagonal coding arguments assume uncountable cofinality,
 
 `DiamondOn.not_martin` rules out the corresponding instance of `MartinFor`. The result is a combinatorial implication in Lean. The two relative consistency arguments for the Suslin hypothesis are separate.
 `DiamondOn.not_martin` 排除相应的 `MartinFor` 实例。这是 Lean 中的组合蕴涵。Suslin 假设双向的相对一致性证明仍待完成。
+
+## Club guessing · Club 猜测
+
+For infinite regular κ and λ with κ⁺ < λ, let S be any stationary subset of the points of cofinality κ in λ. [shelah_club_guessing](../InfinitaryCombinatorics/Principles/ClubGuessing.lean) gives a sequence of clubs Cδ in δ of order type κ for δ ∈ S. Every club E in λ contains Cδ for stationarily many δ ∈ S. The proof uses [stationary_drop_guess](../InfinitaryCombinatorics/PCF/ClubGuess.lean), then thins to a cofinal subset of minimum order type and closes it inside δ. The same descent proof still supplies `PCF.large_club_guess` with its original signature.
+
+设 κ、λ 为无限正则基数，κ⁺ < λ，S 为 λ 中共尾度等于 κ 的点组成的任一驻子集。在每个 δ ∈ S 取 δ 内序型为 κ 的 club Cδ。对每个 λ 的 club E，满足 Cδ ⊆ E 的 δ 构成驻集。证明将已有 PCF 下降论证推广到指定驻集，然后取最小序型的共尾子集并在 δ 内闭包。直接后继 λ = κ⁺ 的情形需要另作处理。
+
+[Inamdar & Rinot, A club guessing toolbox I](https://www.cambridge.org/core/journals/bulletin-of-symbolic-logic/article/club-guessing-toolbox-i/CD84F40098D0B3A2BD43560A4067751A).
