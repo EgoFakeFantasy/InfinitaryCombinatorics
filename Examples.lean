@@ -312,6 +312,34 @@ example (hm : μ.IsStrongLimit) (hu : ℵ₀ < μ) (hl : μ ≤ #X) :
   revised_gch_exact hm hu hl
 end CoveringConsumers
 
+section GammaConsumers
+open PCF PcfProject
+universe w₂
+variable {μ θ σ τ ρ : Cardinal.{w₂}}
+
+example (hm : μ.IsSingular) (hr : ρ < μ) (h : GammaRep μ ρ σ τ) :
+    μ < τ ∧ τ.IsRegular ∧ ∃ (I : Type w₂) (a : I → Cardinal.{w₂}) (J : Ideal I),
+      #I < Order.succ ρ ∧ Function.Injective a ∧ (∀ i, (a i).IsRegular) ∧
+      (∀ i, #I < a i) ∧ (∀ i, a i < μ) ∧ J.IsProper ∧ SetIdeal.CompleteBelow J σ ∧
+      (∀ ν < μ, J.Eventually fun i => ν < a i) ∧
+      (∃ d : Point τ → Section a,
+        (∀ ⦃x y⦄, x < y → J.Eventually fun i => d x i < d y i) ∧
+        ∀ g : Section a, ∃ x, J.Eventually fun i => g i < d x i) ∧
+      (Possible a τ ∧ ∀ ν, Possible a ν → ν ≤ τ) := by
+  obtain ⟨_,hlt,ht,I,a,J,hi,hin,ha,hp,hb,hj,hc,he,hq,hmax⟩ :=
+    (gammaRepresentable_succ_iff hm hr).mpr h
+  exact ⟨hlt,ht,I,a,J,hi,hin,ha,hp,hb,hj,hc,he,
+    (tcf_iff_strict_sequence ha hj ht).mp hq,hmax.1,fun _ hv => hmax.2 hv⟩
+
+example (hm : μ.IsSingular) (hθ : θ ≤ μ) :
+    GammaRepresentable μ θ σ τ ↔ ∃ ρ < θ, GammaRep μ ρ σ τ :=
+  gammaRepresentable_iff hm hθ
+
+example (hm : μ.IsSingular) :
+    ppGammaStrict μ (Order.succ μ.ord.cof) ℵ₀ = pseudopower μ :=
+  ppGammaStrict_cof hm
+end GammaConsumers
+
 section MadConstructions
 open MADTheory Invariants
 

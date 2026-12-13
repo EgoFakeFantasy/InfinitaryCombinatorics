@@ -73,6 +73,14 @@ example {I : Type u} [Finite I] (a : I → Cardinal.{u})
 - [GammaBounds](../InfinitaryCombinatorics/PCF/GammaBounds.lean) 的 `gamma_cofinal_iff` 取正则 σ 和无限 M。存在大小至多 M 的截面族，使任意截面在任意大小至多 θ 的支集上能由少于 σ 个成员逐坐标支配，当且仅当所有集中在此类支集上的适当 σ-完备理想所给出的正则真共尾数都至多为 M。所选成员可以随截面和支集变化，各坐标也可以使用不同的成员。
 - [GammaRepresentation](../InfinitaryCombinatorics/PCF/GammaRepresentation.lean) 的 `GammaRep ν θ σ τ` 表示 τ 属于 Γ(θ⁺,σ) 谱。见证使用至多 θ 个彼此不同、严格低于 ν 的正则基数，模适当 σ-完备理想趋向 ν，乘积的真共尾数为 τ。`ppGamma` 取这些 τ 的上确界。`GammaRep.cof_bounds` 从表示本身推出 σ ≤ cf ν ≤ θ。
 
+### 严格大小界与最大谱
+
+[GammaStrict](../InfinitaryCombinatorics/PCF/GammaStrict.lean) 对应 [Eisworth, *The Pseudopower Dichotomy*, 定义 1.4.1–1.4.2](https://arxiv.org/abs/2101.12687)。`GammaRepresentable μ θ σ τ` 明确要求 μ 奇异、τ > μ 正则、支集大小严格小于 θ、每个标签均大于支集大小，且 τ 同时是模原理想的真共尾数和整个支集的最大谱值。`tcf_iff_strict_sequence` 逐点展开文献中的两个严格比较。
+
+- `gammaRepresentable_iff`：μ 奇异且 θ ≤ μ 时，严格表示等价于存在 ρ < θ 满足 `GammaRep μ ρ σ τ`。先删去过小标签，再用 `Generates.eventually_of_tcf` 限制到一个生成元。两次都只去掉原理想中的小集，保留 σ-完备性和同一个 τ。没有推断原支集无需缩小就有 τ 为最大谱值。
+- `GammaRepresentable.mono` 与 `ppGammaStrict_mono` 对应式 (1.4.8)：大小上界放宽、完备度要求降低。极限参数用 `ppGammaStrict_eq_sSup`，后继参数用 `ppGammaStrict_succ` 对接原来的 `ppGamma`。
+- `tcf_pushforward_of_small_fibres` 允许合并重复标签，要求每个纤维的大小小于相应正则基数。用它按初始序数重排可得 `gammaRepresentable_aleph0_iff` 和 `ppGammaStrict_aleph0`；取 ρ = cf μ 时，`ppGammaStrict_cof` 与 `pseudopower μ` 一致。
+
 ## cov–pp 定理
 
 令 λ = |X|。`covSize X κ θ σ` 表示 cov(λ,κ⁺,θ⁺,σ)。覆盖族成员大小至多 κ，每个大小至多 θ 的目标集都包含于少于 σ 个成员的并。对于 ℵ₀ < σ ≤ θ ≤ κ < λ 且 σ 正则，[CovPP](../InfinitaryCombinatorics/PCF/CovPP.lean) 的 `cov_pp` 证明
