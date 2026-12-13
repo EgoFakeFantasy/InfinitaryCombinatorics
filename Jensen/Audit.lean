@@ -1,3 +1,4 @@
+import Width
 import Transitions
 import System
 import CollapseLevels
@@ -9,6 +10,19 @@ silently accept any additional assumption in the dependency graph. -/
 open Lean Elab Command in
 run_elab do
   let roots := #[
+    `InfinitaryCombinatorics.Jensen.Width.wrap_sat,
+    `InfinitaryCombinatorics.Jensen.Width.singleton_rows,
+    `InfinitaryCombinatorics.Jensen.Width.weak_of_square,
+    `InfinitaryCombinatorics.Jensen.Width.limits_sat,
+    `InfinitaryCombinatorics.Jensen.Width.admissible_sat,
+    `InfinitaryCombinatorics.Jensen.Width.families_sat,
+    `InfinitaryCombinatorics.Jensen.Width.implication_models,
+    `InfinitaryCombinatorics.Jensen.Width.implication_derives,
+    `InfinitaryCombinatorics.Jensen.Width.implication_in_L_derives,
+    `InfinitaryCombinatorics.Jensen.Width.select_column,
+    `InfinitaryCombinatorics.Jensen.Width.thin_sat,
+    `InfinitaryCombinatorics.Jensen.Width.selection_models,
+    `InfinitaryCombinatorics.Jensen.Width.selection_in_L_derives,
     `InfinitaryCombinatorics.Jensen.CollapseLevels.fits_sat,
     `InfinitaryCombinatorics.Jensen.CollapseLevels.cut_sat,
     `InfinitaryCombinatorics.Jensen.CollapseLevels.bounded_fit,

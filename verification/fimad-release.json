@@ -1,18 +1,18 @@
 {
   "verification_manifest": "verification/manifest.json",
   "source_dependencies": {
-    "lakefile.toml": "35fb7de275832c92f5783d660691c3089091f0d7c2e2c884ebc51bd9c8089ad7",
+    "lakefile.toml": "e3d0c2bc9588a8ebb6cf0b7aee245f39a748a7e84501f439f857dfbcfe9a3f5a",
     "lake-manifest.json": "dea8a98303b1112007f54a213dcdeddb91ce5fc5b7341d96b9de3f6245da9729",
     "lean-toolchain": "54727eec5cba149c18842e6deb5c41b369d66455c93ce135d7d5347c782b2325"
   },
   "yesmetazfc_revision": "bae4fcc31b07b505986b11c6c2f13965ae6cd46d",
   "existing_dependency_revisions": "unchanged",
   "formal_independence_complete": false,
-  "coverage": "Formalizations/FIMAD/README.md",
+  "coverage": "已经完成形式化的论文/Formalizations/FIMAD/README.md",
   "paper_source_sha256": "f4e9695a64d00c56de72fe969458386a110eb7b4ed78bec35c8fabacca38a9a7",
   "exact_negative_theorem_complete": true,
   "CH_positive_construction_complete": true,
-  "verification_checked_at_utc": "2026-09-29T09:03:08.6945157Z",
+  "verification_checked_at_utc": "2026-12-13T14:55:41.4067162Z",
   "actual_existence_sentence_complete": true,
   "first_order_semantic_translation_complete": true,
   "dp_and_omega_splitting_comparisons_complete": true,

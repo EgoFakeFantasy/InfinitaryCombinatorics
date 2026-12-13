@@ -22,18 +22,20 @@ try {
     if ($LASTEXITCODE -ne 0) { throw 'System build failed' }
     & lean -o .lake/build/lib/lean/CollapseLevels.olean CollapseLevels.lean
     if ($LASTEXITCODE -ne 0) { throw 'CollapseLevels build failed' }
+    & lean -o .lake/build/lib/lean/Width.olean Width.lean
+    if ($LASTEXITCODE -ne 0) { throw 'Width build failed' }
     $icAudit = & lean Audit.lean 2>&1
   } else {
-    & lake build Jensen Thinning Transitions System CollapseLevels
+    & lake build Jensen Thinning Transitions System CollapseLevels Width
     if ($LASTEXITCODE -ne 0) { throw 'Jensen build failed' }
     $icAudit = & lake env lean Audit.lean 2>&1
   }
   $icResult = $LASTEXITCODE
   $icAudit
-  if ($icResult -ne 0 -or -not ($icAudit -match 'Checked 98 Jensen theorems and 8 external closure propositions')) {
+  if ($icResult -ne 0 -or -not ($icAudit -match 'Checked 111 Jensen theorems and 8 external closure propositions')) {
     throw 'Jensen audit failed'
   }
-  $icFiles = @('Audit.lean','Jensen.lean','Thinning.lean','Transitions.lean','System.lean','CollapseLevels.lean','lakefile.toml','lean-toolchain','verify.ps1')
+  $icFiles = @('Audit.lean','Jensen.lean','Thinning.lean','Transitions.lean','System.lean','CollapseLevels.lean','Width.lean','lakefile.toml','lean-toolchain','verify.ps1')
   [ordered]@{
     revision = $icPin
     checked_at_utc = [DateTime]::UtcNow.ToString('o')

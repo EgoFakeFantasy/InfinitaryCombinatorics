@@ -202,4 +202,17 @@ example {X I : Type v} [LinearOrder X] [WellFoundedLT X] [Nonempty X] [NoMaxOrde
   obtain ⟨δ,⟨hc,_,hn⟩,hm⟩ :=
     F.stationary_bad_of_transfer (fun i => (ha.below i).le) hx hr hi hcf h D hd
   exact ⟨δ,⟨hc,hn⟩,hm⟩
+example {I : Type v} [LinearOrder I] {a : I → Cardinal.{v}} (ha : PCF.Factors a κ)
+    (hi : #I < κ) (hk : ℵ₀ ≤ κ) (hg : 2 ^ κ = Order.succ κ) (hs : JensenSquare κ) :
+    ∃ F : PCF.TailScale a (PCF.Point (Order.succ κ)), PCF.VeryGoodScale F.seq ∧
+      ¬ Stationary {δ | PCF.BadAt F.seq δ} := by
+  obtain ⟨F,hF⟩ := ha.veryGood_of_gch_square hi hk hg hs
+  exact ⟨F,hF,fun ht => (PCF.bad_iff_stationary _).mpr ht hF.good⟩
+
+example {I : Type v} [LinearOrder I] {a : I → Cardinal.{v}} {θ : Cardinal.{v}}
+    (ha : PCF.Factors a κ) (hi : #I < κ) (hk : ℵ₀ ≤ κ)
+    (hg : 2 ^ κ = Order.succ κ) (hr : θ.IsRegular) (hI : #I < θ) (ht : θ ≤ κ)
+    (h : PCF.OrderedTransfer (PCF.Point (Order.succ κ)) I κ θ) : ¬ WeakSquare κ := by
+  obtain ⟨F,hf,_⟩ := ha.bad_of_gch_transfer hi hk hg hr hI ht h
+  exact F.bad_not_weakSquare ha hk hf
 end SquareConsumers

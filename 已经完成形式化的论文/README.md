@@ -1,0 +1,16 @@
+# 已经完成形式化的论文
+
+两篇论文共用根目录的 Lake 项目。在仓库根目录运行 `./verify.ps1`，即可核对陈述、快照和证明依赖。目录按论文归档，每篇的证明范围以对应的覆盖表为准。
+
+| 论文 | Lean 入口 | 证明范围 |
+| --- | --- | --- |
+| [R0 · Replacement, traces and extensions](Formalizations/R0/README.md) | [Formalizations.R0](Formalizations/R0.lean) | [论文对应表](Formalizations/R0/PAPER_COVERAGE.md)列出规模谱、替换、迹集和扩张定理。[原始快照](Formalizations/R0/Snapshot/)与论文放在一起。 |
+| [FI MAD 独立性 · Weak separation and finite-trace coding](Formalizations/FIMAD/Manuscript/FI_MAD_independence.pdf) | [Formalizations.FIMAD](Formalizations/FIMAD.lean) | 已证 CH 下的存在性及 s < ap 下的不存在性。完整独立性还需要相对一致性等步骤，详见[覆盖表](Formalizations/FIMAD/README.md)和[论文源码](Formalizations/FIMAD/Manuscript/main.tex)。 |
+
+原有的 Lean 导入名继续可用。
+
+~~~lean
+import R0
+import Formalizations.R0.Paper
+import Formalizations.FIMAD.Main
+~~~

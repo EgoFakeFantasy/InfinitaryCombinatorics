@@ -4,7 +4,7 @@
 
 This Lean 4 and mathlib library provides reusable definitions and theorems for almost disjoint families, splitting, colorings, disjoint types and ordinal ladders.
 
-The [square and cardinal characteristics guide](docs/SquareCichon.md) covers the special Aronszajn tree from weak square, the ladder construction for MAD families, scale points on well orders, and the generating inequalities and two equalities of Cichoń’s diagram. The [Jensen subproject](Jensen/README.md) checks object-language proofs separately against YesMetaZFC.
+The [square and cardinal characteristics guide](docs/SquareCichon.md) covers the special Aronszajn tree from weak square, the ladder construction for MAD families, scale points on well orders, very good scales from square and local GCH, and the generating inequalities and two equalities of Cichoń’s diagram. The [Jensen subproject](Jensen/README.md) checks object-language proofs separately against YesMetaZFC.
 
 ## Formalizations
 

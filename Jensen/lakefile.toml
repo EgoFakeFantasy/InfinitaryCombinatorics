@@ -1,6 +1,6 @@
 name = "icJensen"
 version = "0.3.0"
-defaultTargets = ["Jensen", "Thinning", "Transitions", "System", "CollapseLevels"]
+defaultTargets = ["Jensen", "Thinning", "Transitions", "System", "CollapseLevels", "Width"]
 
 [[lean_lib]]
 name = "Jensen"
@@ -16,6 +16,9 @@ name = "System"
 
 [[lean_lib]]
 name = "CollapseLevels"
+
+[[lean_lib]]
+name = "Width"
 
 [[require]]
 name = "YesMetaZFC"
