@@ -546,6 +546,30 @@ example (hr : ∀ i, (a i).IsRegular) (hb : ∀ x, (b x).IsRegular)
   exact ⟨v,q,hv,fun n i h => (hf i).trans_le (hc n _ (mem_singleton _) i h)⟩
 end AdaptiveLadders
 
+section CompleteProjection
+open PCF PcfProject
+universe w₁₂
+variable {I X : Type w₁₂} {a : I → Cardinal.{w₁₂}} {b : X → Cardinal.{w₁₂}}
+  {δ σ τ : Cardinal.{w₁₂}}
+
+example (hr : ∀ i, (a i).IsRegular) (ht : CompletePossible a σ τ)
+    (hb : ∀ x, (b x).IsRegular) (hd : δ.IsRegular) (hu : ℵ₁ < δ) (hi : #I < δ)
+    (ha : ∀ i, δ < a i) (hX : ∀ x, δ < b x)
+    (rank : Section a → Section b) (f : ∀ x, Point (b x) → Section a)
+    (S : Set X) (hs : #S < δ)
+    (hcov : ∀ v : Section a, ∀ w : Section b, (∀ x, rank v x < w x) →
+      ∀ i, ∃ x ∈ S, v i < f x (w x) i) :
+    ∃ ν ≥ τ, CompletePossible (fun x : S => b x.val) σ ν := by
+  obtain ⟨v,_,hp⟩ := complete_projection hr ht hb hd hu hi ha hX rank f
+    (fun _ => S) (fun _ => hs)
+    (fun v hv i => ⟨0,hcov _ _ (hv 0) i⟩)
+  have h : visited (fun _ => S) v = S := by
+    ext x
+    exact ⟨fun h => (mem_iUnion.mp h).choose_spec,fun h => mem_iUnion.mpr ⟨0,h⟩⟩
+  rw [h] at hp
+  exact hp
+end CompleteProjection
+
 section MadConstructions
 open MADTheory Invariants
 

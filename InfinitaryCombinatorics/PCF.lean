@@ -20,4 +20,5 @@ import InfinitaryCombinatorics.PCF.GammaInaccessibility
 import InfinitaryCombinatorics.PCF.StrictCovPP
 import InfinitaryCombinatorics.PCF.ContinuousCuts
 import InfinitaryCombinatorics.PCF.AdaptiveLadders
+import InfinitaryCombinatorics.PCF.CompleteProjection
 import InfinitaryCombinatorics.PCF.RevisedPower
