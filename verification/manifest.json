@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-12-13T23:45:46.4274374Z",
+  "checked_at_utc": "2026-12-13T23:47:43.6771433Z",
   "lean_toolchain": "leanprover/lean4:v4.30.0",
   "mathlib_revision": "c5ea00351c28e24afc9f0f84379aa41082b1188f",
   "build": "passed",
@@ -7,8 +7,8 @@
   "unfolded_R0_statements": "passed",
   "formalization_statements": "passed",
   "axiom_audit": "passed",
-  "declarations": 4635,
-  "theorem_constants": 3333,
+  "declarations": 4639,
+  "theorem_constants": 3337,
   "library_modules": 290,
   "permitted_axioms": [
     "propext",
@@ -24,7 +24,7 @@
   "source_hashes": [
     {
       "path": "Audit.lean",
-      "sha256": "9932f16abbd0cae5eee00a11cc7ff9361f5832859db4920524625c5cf30cbfc3"
+      "sha256": "ee0b6573600c07bb90585f5565c6253fcfc2f0c5027fef440f07910822043e3e"
     },
     {
       "path": "CheckFormalizations.lean",
@@ -32,7 +32,7 @@
     },
     {
       "path": "Examples.lean",
-      "sha256": "d073ab8cc63d0bb8c25e060cbd488d52250841fee4eafc0796a5692d7aece28c"
+      "sha256": "18067ba38e795cae82b10bef5692e9f5358c2480de1c97a198f21343e4ee652e"
     },
     {
       "path": "Formalizations.lean",
@@ -632,7 +632,7 @@
     },
     {
       "path": "InfinitaryCombinatorics/PCF/CompleteProjection.lean",
-      "sha256": "4aa19e1c6e170236ddbb86d3589450e378cbc4e1930e2a50516242d2693501e3"
+      "sha256": "056fa386e20159a3a1d6de993799d0816eef6deddc2289af9f6eb88ef964c559"
     },
     {
       "path": "InfinitaryCombinatorics/PCF/CompleteSpectrum.lean",
@@ -804,7 +804,7 @@
     },
     {
       "path": "InfinitaryCombinatorics/PCF/SizeReduction.lean",
-      "sha256": "985a5bae5ad551d4d5e1b41d4f62165ea7c167b92b8fff9f36183fd7fece313e"
+      "sha256": "aadff122c31c2f5436dd06ca2539145c9f80640c65ac0699f37a9be424b567fe"
     },
     {
       "path": "InfinitaryCombinatorics/PCF/Spectrum.lean",

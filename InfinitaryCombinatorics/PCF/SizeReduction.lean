@@ -60,15 +60,30 @@ private theorem projection_rows (hr : ∀ i, (a i).IsRegular)
     ((s x).increasing hx)
   exact K.eventually_mono he fun _ hi => lt_of_not_ge hi.2
 
-/-- Reduction in the presence of a spare regular cardinal. No
-distinctness of the labels of the original product is assumed. -/
-theorem complete_size_reduction_aux (hr : ∀ i, (a i).IsRegular) (hs : σ.IsRegular)
-    (ht : CompletePossible a σ τ) (hm : ∀ ν, Possible a ν → ν ≤ τ)
-    (S : R → Set I) (hc : ∀ i, ∃ r, i ∈ S r)
-    (hd : δ.IsRegular) (hu : ℵ₁ < δ) (hi : #I < δ) (ha : ∀ i, δ < a i)
-    (hsr : σ ≤ #R) (hk : #R < δ) :
-    ∃ (Y : Type u) (d : Y → Cardinal.{u}), #Y ≤ #R ∧
-      (∀ y, ∃ r, CompleteOn a (S r) σ (d y)) ∧ CompletePossible d σ τ := by
+/-- A complete cofinality on a threshold-small support lies below that
+threshold; no regularity assumption on the completeness parameter. -/
+theorem CompleteOn.lt_of_small {T : Set I} {ν : Cardinal.{u}}
+    (h : CompleteOn a T σ τ) (hr : ∀ i, (a i).IsRegular)
+    (hs : (belowIdeal a ν).Small T) : τ < ν := by
+  have hv := (completePossible_restrict_iff hr T).mpr h
+  obtain ⟨U,hU,hn,htcf⟩ := (possible_restrict_iff hr T).mp (hv.possible (fun _ => hr _))
+  exact (cofBelow_iff a htcf _).mp (hs U hU hn)
+
+/-- Simultaneous version of size reduction with a spare regular cardinal.
+Choose <σ labels per piece once and for all. **Every** subcover still
+represents the maximum at the original completeness ρ, even for ρ > σ.
+The label sets need not be pairwise disjoint. -/
+theorem simultaneous_size_reduction {ρ : Cardinal.{u}}
+    (hr : ∀ i, (a i).IsRegular) (hs : σ.IsRegular)
+    (ht : CompletePossible a ρ τ) (hm : ∀ ν, Possible a ν → ν ≤ τ)
+    (S : R → Set I) (hd : δ.IsRegular) (hu : ℵ₁ < δ) (hi : #I < δ)
+    (ha : ∀ i, δ < a i) (hsr : σ ≤ #R) (hk : #R < δ) :
+    ∃ (X : Type u) (b : X → Cardinal.{u}) (L : R → Set X),
+      (∀ x, Possible a (b x)) ∧
+      (∀ r, #(L r) < σ ∧ ∀ x ∈ L r, CompleteOn a (S r) σ (b x)) ∧
+      ∀ U : Set R, (∀ i, ∃ r ∈ U, i ∈ S r) →
+        let d := fun x : (⋃ r ∈ U, L r) => b x.val
+        CompletePossible d ρ τ ∧ IsGreatest {ν | Possible d ν} τ := by
   classical
   obtain ⟨i,_⟩ := (ht.possible hr).lower hr
   haveI : Nonempty I := ⟨i⟩
@@ -84,38 +99,92 @@ theorem complete_size_reduction_aux (hr : ∀ i, (a i).IsRegular) (hs : σ.IsReg
   let rem := residuals S D bad
   let C := fun l => ⋃ T : rem l, D T.val
   have hsize (T) := (hD T).le.trans hsr
-  have aux (l) := residuals_spec S D bad hR hsize l
-  have hC (l) : #(C l) ≤ #R := union_size hR (aux l).1 (fun _ => hsize _)
-  have hcov (v : ℕ → Section a × Section b) (hv : ∀ n x, rank (v n).1 x < (v n).2 x)
-      (j : I) : ∃ n, ∃ x ∈ C (pastPairs v n), (v n).1 j < f x ((v n).2 x) j := by
-    let P := {ν : Cardinal.{u} | ∃ n, ∃ T ∈ rem (pastPairs v n), j ∈ T ∧
-      ∃ x ∈ D T, j ∈ B x ∧ b x = ν}
-    have hP : P.Nonempty := by
-      obtain ⟨r,hjr⟩ := hc j
-      obtain ⟨x,hx,hjx⟩ := mem_iUnion₂.mp (hsub _ hjr)
-      exact ⟨_,0,S r,mem_range_self r,hjr,x,hx,hjx,rfl⟩
-    obtain ⟨_,⟨n,T,hT,hj,x,hx,hjx,rfl⟩,hmin⟩ := Cardinal.lt_wf.has_min P hP
-    refine ⟨n,x,mem_iUnion.mpr ⟨⟨T,hT⟩,hx⟩,?_⟩
-    by_contra h
-    let Z := T ∩ bad (v n) x
-    have hZ : Z ∈ rem (pastPairs v (n+1)) := by
-      rw [pastPairs]
-      exact mem_iUnion.mpr ⟨⟨T,hT⟩,x,hx,rfl⟩
-    have hjZ : j ∈ Z := ⟨hj,h,hjx⟩
-    obtain ⟨y,hy,hjy⟩ := mem_iUnion₂.mp (hsub Z hjZ)
-    have hsZ : (belowIdeal a (b x)).Small Z :=
-      (belowIdeal a (b x)).subset_small (hf _ _ (hv n x)) (fun _ h => h.2)
-    have hy' := (completePossible_restrict_iff hr Z).mpr (hd' Z y hy)
-    obtain ⟨U,hU,hn,htcf⟩ := (possible_restrict_iff hr Z).mp (hy'.possible (fun _ => hr _))
-    exact hmin (b y) ⟨n+1,Z,hZ,hjZ,y,hy,hjy,rfl⟩ ((cofBelow_iff a htcf _).mp (hsZ U hU hn))
-  obtain ⟨v,_,hle,hv,_⟩ := complete_projection_max hr ht hm hb hd hu hi ha
-    rank f C hR hk hC hcov
-  refine ⟨_,_,hle,?_,hv⟩
+  have hC (l) : #(C l) ≤ #R :=
+    union_size hR (residuals_spec S D bad hR hsize l).1 (fun _ => hsize _)
+  have hX (x) : δ < b x := by
+    obtain ⟨i,hi⟩ := (hb x).lower hr
+    exact (ha i).trans_le hi
+  obtain ⟨v,hv,hsim⟩ := simultaneous_projection hr ht (fun x => (hb x).1) hd hu hi ha
+    hX rank f C (fun l => (hC l).trans_lt hk)
+  let P (T : Set I) (V : Set (Set I)) := #V < σ ∧ V ⊆ visited C v ∧
+    (∀ x ∈ V, CompleteOn a T σ (b x)) ∧
+    ∀ j ∈ T, ∃ n, ∃ x ∈ C (pastPairs v n), x ∈ V ∧ (v n).1 j < f x ((v n).2 x) j
+  -- The branching is <σ, and the labels strictly decrease down a branch.
+  -- Well-founded induction also gives *finite* rows when σ is countable.
+  have tree (ν : Cardinal.{u}) : ∀ n, ∀ T ∈ rem (pastPairs v n),
+      (belowIdeal a ν).Small T → ∃ V, P T V := by
+    induction ν using Cardinal.lt_wf.induction with
+    | h ν ih =>
+      intro n T hT ht'
+      let Z (x : D T) := T ∩ bad (v n) x.val
+      have next (x : D T) : ∃ V, P (Z x) V := by
+        apply ih (b x.val) ((hd' _ _ x.property).lt_of_small hr ht') (n+1)
+        · rw [pastPairs]
+          exact mem_iUnion.mpr ⟨⟨T,hT⟩,x.val,x.property,rfl⟩
+        exact (belowIdeal a _).subset_small (hf _ _ (hv n x.val)) (fun _ h => h.2)
+      choose V hV using next
+      have hmem (x) (hx : x ∈ D T) : x ∈ C (pastPairs v n) :=
+        mem_iUnion.mpr ⟨⟨T,hT⟩,hx⟩
+      have hcount : #(⋃ x, V x) < σ := mk_iUnion_le_sum_mk.trans_lt
+        (sum_lt_of_isRegular hs (hD T) fun x => (hV x).1)
+      refine ⟨D T ∪ ⋃ x, V x,(mk_union_le _ _).trans_lt
+        (add_lt_of_lt hs.aleph0_le (hD T) hcount),?_,?_,?_⟩
+      · exact union_subset (fun x hx => mem_iUnion.mpr ⟨n,hmem x hx⟩)
+          (iUnion_subset fun x => (hV x).2.1)
+      · intro y hy
+        rcases hy with hy | hy
+        · exact hd' T y hy
+        obtain ⟨x,hx⟩ := mem_iUnion.mp hy
+        exact ((hV x).2.2.1 _ hx).mono inter_subset_left
+      · intro j hj
+        obtain ⟨x,hx,hjx⟩ := mem_iUnion₂.mp (hsub T hj)
+        by_cases h : (v n).1 j < f x ((v n).2 x) j
+        · exact ⟨n,x,hmem x hx,Or.inl hx,h⟩
+        obtain ⟨m,y,hy,hv',hle⟩ := (hV ⟨x,hx⟩).2.2.2 j ⟨hj,h,hjx⟩
+        exact ⟨m,y,hy,Or.inr (mem_iUnion.mpr ⟨⟨x,hx⟩,hv'⟩),hle⟩
+  have init (r) : ∃ V, P (S r) V := by
+    apply tree (Order.succ τ) 0 _ (mem_range_self r)
+    intro U hU _
+    obtain ⟨ν,hν,htcf⟩ := ultra_tcf_indexed hr hU
+    exact (cofBelow_iff a htcf _).mpr (Order.lt_succ_iff.mpr (hm ν ⟨hν,U,hU,htcf⟩))
+  choose L hL using init
+  refine ⟨_,b,L,hb,fun r => ⟨(hL r).1,(hL r).2.2.1⟩,?_⟩
+  intro U hU
+  let A := ⋃ r ∈ U, L r
+  have hA : A ⊆ visited C v := iUnion₂_subset fun r _ => (hL r).2.1
+  have covers (i) : ∃ n, ∃ x ∈ C (pastPairs v n), x ∈ A ∧
+      (v n).1 i < f x ((v n).2 x) i := by
+    obtain ⟨r,hru,hir⟩ := hU i
+    obtain ⟨n,x,hx,hl,hcmp⟩ := (hL r).2.2.2 i hir
+    exact ⟨n,x,hx,mem_iUnion₂.mpr ⟨r,hru,hl⟩,hcmp⟩
+  obtain ⟨ν,hν,hw⟩ := hsim A hA covers
+  have hsize := (mk_le_mk_of_subset hA).trans (visited_size C v hR hC)
+  have hle (ζ) (hz : Possible (fun x : A => b x.val) ζ) : ζ ≤ τ :=
+    hm ζ (possible_of_possible hr (fun j => hsize.trans_lt (hk.trans (ha j)))
+      (fun x => hb x.val) hz)
+  have hv' := hw.possible fun x => (hb x.val).1
+  obtain rfl := le_antisymm hν (hle _ hv')
+  exact ⟨hw,hv',fun _ => hle _⟩
+
+/-- Reduction in the presence of a spare regular cardinal. No
+distinctness of the labels of the original product is assumed. -/
+theorem complete_size_reduction_aux (hr : ∀ i, (a i).IsRegular) (hs : σ.IsRegular)
+    (ht : CompletePossible a σ τ) (hm : ∀ ν, Possible a ν → ν ≤ τ)
+    (S : R → Set I) (hc : ∀ i, ∃ r, i ∈ S r)
+    (hd : δ.IsRegular) (hu : ℵ₁ < δ) (hi : #I < δ) (ha : ∀ i, δ < a i)
+    (hsr : σ ≤ #R) (hk : #R < δ) :
+    ∃ (Y : Type u) (d : Y → Cardinal.{u}), #Y ≤ #R ∧
+      (∀ y, ∃ r, CompleteOn a (S r) σ (d y)) ∧ CompletePossible d σ τ := by
+  obtain ⟨X,b,L,_,hL,h⟩ := simultaneous_size_reduction hr hs ht hm S hd hu hi ha hsr hk
+  have hsize : #(⋃ r ∈ (univ : Set R), L r) ≤ #R := by
+    simp only [mem_univ,iUnion_true]
+    exact union_size (hs.aleph0_le.trans hsr) le_rfl fun r => (hL r).1.le.trans hsr
+  refine ⟨_,_,hsize,?_,(h univ (fun i => by
+    obtain ⟨r,hi⟩ := hc i
+    exact ⟨r,mem_univ _,hi⟩)).1⟩
   intro x
-  obtain ⟨n,hn⟩ := mem_iUnion.mp x.property
-  obtain ⟨T,hx⟩ := mem_iUnion.mp hn
-  obtain ⟨r,hr'⟩ := (aux _).2 T.val T.property
-  exact ⟨r,(hd' _ _ hx).mono hr'⟩
+  obtain ⟨r,_,hx⟩ := mem_iUnion₂.mp x.property
+  exact ⟨r,(hL r).2 _ hx⟩
 
 private theorem reduction_labels (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i)
     (hs : σ.IsRegular) (ht : CompletePossible a σ τ) (hm : ∀ ν, Possible a ν → ν ≤ τ)

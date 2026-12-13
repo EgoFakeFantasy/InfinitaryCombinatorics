@@ -603,6 +603,25 @@ example (hm : μ.IsSingular) (hθ : θ < μ) (hs : σ.IsRegular)
       ((hs.aleph0_le.trans h.cof_bounds.1).trans h.cof_bounds.2)) hs hc
 end GammaReduction
 
+section SimultaneousReduction
+open PCF PcfProject
+universe w₁₅
+variable {I R : Type w₁₅} {a : I → Cardinal.{w₁₅}} {δ ρ τ : Cardinal.{w₁₅}}
+
+example (hr : ∀ i, (a i).IsRegular) (ht : CompletePossible a ρ τ)
+    (hm : ∀ ν, Possible a ν → ν ≤ τ) (S : R → Set I)
+    (hd : δ.IsRegular) (hu : ℵ₁ < δ) (hi : #I < δ)
+    (ha : ∀ i, δ < a i) (hsr : ℵ₀ ≤ #R) (hk : #R < δ) :
+    ∃ (X : Type w₁₅) (b : X → Cardinal.{w₁₅}) (L : R → Set X),
+      (∀ r, (L r).Finite ∧ ∀ x ∈ L r, OnSupport a (S r) (b x)) ∧
+      ∀ U : Set R, (∀ i, ∃ r ∈ U, i ∈ S r) →
+        CompletePossible (fun x : (⋃ r ∈ U, L r) => b x.val) ρ τ := by
+  obtain ⟨X,b,L,_,hL,hsim⟩ := simultaneous_size_reduction hr isRegular_aleph0 ht hm S
+    hd hu hi ha hsr hk
+  exact ⟨X,b,L,fun r => ⟨finite_coe_iff.mp (mk_lt_aleph0_iff.mp (hL r).1),fun x hx =>
+    (completeOn_aleph0_iff hr).mp ((hL r).2 x hx)⟩,fun U h => (hsim U h).1⟩
+end SimultaneousReduction
+
 section MadConstructions
 open MADTheory Invariants
 

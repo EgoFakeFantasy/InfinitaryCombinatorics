@@ -83,19 +83,18 @@ theorem visited_size {Y : Type u} (C : List Y → Set X) (v : ℕ → Y)
   exact union_size hκ
     (by simpa only [mk_uLift,mk_nat,lift_aleph0] using hκ) (fun _ => hc _)
 
-/-- Assume each rank-respecting run eventually covers every coordinate
-by a successful comparison in one of the requested rows. Then some run
-has a σ-complete possible cofinality at least τ on the rows it visits.
-No bound on the full row space X is required. -/
-theorem complete_projection (hr : ∀ i, (a i).IsRegular) (ht : CompletePossible a σ τ)
+/-- A single run works for all subfamilies of the visited rows which
+still achieve a successful comparison at every coordinate. The subfamily
+can be chosen after seeing the run. -/
+theorem simultaneous_projection (hr : ∀ i, (a i).IsRegular) (ht : CompletePossible a σ τ)
     (hb : ∀ x, (b x).IsRegular) (hd : δ.IsRegular) (hu : ℵ₁ < δ) (hi : #I < δ)
     (ha : ∀ i, δ < a i) (hX : ∀ x, δ < b x)
     (rank : Section a → Section b) (f : ∀ x, Point (b x) → Section a)
-    (C : List (Section a × Section b) → Set X) (hc : ∀ l, #(C l) < δ)
-    (hcov : ∀ v : ℕ → Section a × Section b, (∀ n x, rank (v n).1 x < (v n).2 x) →
-      ∀ i, ∃ n, ∃ x ∈ C (pastPairs v n), (v n).1 i < f x ((v n).2 x) i) :
+    (C : List (Section a × Section b) → Set X) (hc : ∀ l, #(C l) < δ) :
     ∃ v : ℕ → Section a × Section b, (∀ n x, rank (v n).1 x < (v n).2 x) ∧
-      ∃ ν ≥ τ, CompletePossible (fun x : visited C v => b x.val) σ ν := by
+      ∀ D ⊆ visited C v, (∀ i, ∃ n, ∃ x ∈ C (pastPairs v n), x ∈ D ∧
+        (v n).1 i < f x ((v n).2 x) i) →
+      ∃ ν ≥ τ, CompletePossible (fun x : D => b x.val) σ ν := by
   classical
   obtain ⟨e,he⟩ := adaptive_envelope hr hb hd hu hi ha hX rank f
   by_contra! hn
@@ -113,16 +112,37 @@ theorem complete_projection (hr : ∀ i, (a i).IsRegular) (ht : CompletePossible
         exact mk_iUnion_le_sum_mk.trans_lt (sum_lt_of_isRegular hd
           (by simpa only [mk_uLift,mk_nat,lift_aleph0] using aleph0_lt_aleph_one.trans hu)
           (fun _ => hc _))
-      choose n x hx hx' using hcov v hv
-      let p (i : I) : visited C v := ⟨x i,mem_iUnion.mpr ⟨n i,hx i⟩⟩
-      obtain ⟨F,G,h⟩ := cut_obstruction hr ht hb hd hX e hsmall
-        (fun ν hh => lt_of_not_ge fun hle => hn v hv ν hle hh) p
+      obtain ⟨D,hD,hcov,hl⟩ := hn v hv
+      choose n x hx hxD hx' using hcov
+      let p (i : I) : D := ⟨x i,hxD i⟩
+      obtain ⟨F,G,h⟩ := cut_obstruction hr ht hb hd hX e
+        ((mk_le_mk_of_subset hD).trans_lt hsmall)
+        (fun ν hh => lt_of_not_ge fun hle => hl ν hle hh) p
       exact ⟨F,G,fun _ c w q hq hF hG hcmp =>
         h c w q hq hF hG (fun i => hcmp _ _ (hx i) i (hx' i))⟩
     exact ⟨(v 0).1,id,fun h => (hv h).elim⟩
   choose F G h using op
   obtain ⟨v,c,w,q,hq,hv,hcmp,hF,hG⟩ := he C hc F G
   exact h v hv c w q hq hF hG hcmp
+
+/-- Assume each rank-respecting run eventually covers every coordinate
+by a successful comparison in one of the requested rows. Then some run
+has a σ-complete possible cofinality at least τ on the rows it visits.
+No bound on the full row space X is required. -/
+theorem complete_projection (hr : ∀ i, (a i).IsRegular) (ht : CompletePossible a σ τ)
+    (hb : ∀ x, (b x).IsRegular) (hd : δ.IsRegular) (hu : ℵ₁ < δ) (hi : #I < δ)
+    (ha : ∀ i, δ < a i) (hX : ∀ x, δ < b x)
+    (rank : Section a → Section b) (f : ∀ x, Point (b x) → Section a)
+    (C : List (Section a × Section b) → Set X) (hc : ∀ l, #(C l) < δ)
+    (hcov : ∀ v : ℕ → Section a × Section b, (∀ n x, rank (v n).1 x < (v n).2 x) →
+      ∀ i, ∃ n, ∃ x ∈ C (pastPairs v n), (v n).1 i < f x ((v n).2 x) i) :
+    ∃ v : ℕ → Section a × Section b, (∀ n x, rank (v n).1 x < (v n).2 x) ∧
+      ∃ ν ≥ τ, CompletePossible (fun x : visited C v => b x.val) σ ν := by
+  obtain ⟨v,hv,h⟩ := simultaneous_projection hr ht hb hd hu hi ha hX rank f C hc
+  refine ⟨v,hv,h _ Subset.rfl ?_⟩
+  intro i
+  obtain ⟨n,x,hx,hle⟩ := hcov v hv i
+  exact ⟨n,x,hx,mem_iUnion.mpr ⟨n,hx⟩,hle⟩
 
 /-- If τ is the maximum of pcf(a) and the rows are themselves drawn from
 pcf(a), the bound is exact. The maximum is retained on the selected rows. -/
