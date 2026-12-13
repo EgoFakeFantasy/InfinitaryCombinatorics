@@ -120,10 +120,24 @@ For a test `T` with countably many clauses and coordinates, `RowsGood T θ B` te
 
 For a nonempty index set, [Cohen forcing](../InfinitaryCombinatorics/Forcing/CohenBounding.lean) preserves every ground unbounded family, while no ground family dominates a Cohen row. [A bounded name](../InfinitaryCombinatorics/Forcing/CohenSlalom.lean) with h(n)+1 possible digits at each fresh coordinate refutes Laver capture for width h. 非空 Cohen 乘积保持无界族，却不保持支配族，也不满足 Laver 性质。
 
+## Finite stems · 有限初段
+
+[Conditions](../InfinitaryCombinatorics/Forcing/Stem.lean) consist of a finite sequence and finitely many ground functions. Extensions keep the stem, include the old requirements, and meet them at all new positions. Equal stems center finite families. [The generic name](../InfinitaryCombinatorics/Forcing/StemNames.lean) satisfies every old requirement eventually. 有限函数族给出逐坐标约束，阈值为加入该要求时的初段长度。两种力迫均为 σ-centered。
+
+| Forcing · 力迫 | New digits · 新位约束 | Effect on ground families · 对基模型族的作用 |
+| --- | --- | --- |
+| [Hechler](../InfinitaryCombinatorics/Forcing/Hechler.lean) | ≥ each promised value · 不低于每个承诺值 | The generic dominates every ground real. 原无界族有了共同上界。 |
+| [Eventually different](../InfinitaryCombinatorics/Forcing/EDPreservation.lean) | ≠ each promised value · 避开每个承诺值 | The generic is unbounded and eventually different from every ground real. Every ground unbounded family stays unbounded. 加入无界实数，保持无界族。 |
+
+[Fréchet-linkedness](../InfinitaryCombinatorics/Forcing/FrechetLinked.lean) is equivalent to the positive Boolean value of infinitely many hits for each sequence. A countable cover by such pieces gives ℵ₁-goodness for eventual domination. Fixed stem and fixed number of requirements suffice for the eventually different case by an ultrafilter argument. Hechler forcing fails this property. Compare [Filter-linkedness and its effect on preservation of cardinal characteristics](https://arxiv.org/abs/1809.05004).
+逐个 Fréchet-linked 块及逐坐标可为名称取统一的可能值上界。最终不同实数力迫可按初段和要求个数分块，Hechler 力迫不能这样分解。
+
+[Small ccc forcings](../InfinitaryCombinatorics/Forcing/SmallCCC.lean) of size at most the ground continuum preserve the continuum by antichain counting and ground real distinctness. Under ground CH, `Stem.ch_values` gives 𝔟 = 𝔡 = 𝔠 = ℵ₁ in Boolean semantics for both single steps. The strict diagonal lower bound for 𝔡 needs no CH. 两种单步力迫均保持连续统。𝔟 和 𝔡 的这项精确计算假设基模型满足 CH，不包含长迭代的取值。
+
 ## Dependencies still needed · 后续依赖
 
 1. Boolean name estimates → a verified interpretation in the chosen extension semantics → value tables with matching lower and upper bounds. 布尔值估计在指定模型接口下需要解释定理。
 2. Beyond small relative bases, successors require a quotient goodness theorem. Countable support preservation requires separate fusion or properness arguments. 仍需处理更一般的商力迫及可数支撑保持。
-3. Evasion and prediction need explicit predictor domains and a comparison with the existing systems. Random, Hechler, Sacks, Laver, Miller, Mathias, Silver, ED and localization forcings need constructions and model calculations. 尚不登记这些分离结果。
+3. Evasion and prediction need explicit predictor domains and a comparison with the existing systems. Random, Sacks, Laver, Miller, Mathias, Silver and localization forcings need constructions and model calculations. Hechler and ED iterations still require value calculations. 尚不登记这些分离结果。
 4. Multi-dimensional iterations and simultaneous separation require coherent embeddings and support control. Cichoń’s maximum has additional route-specific hypotheses. 多维迭代、同步分离和现代论文的完整压力测试仍待开展。
 5. The reverse tower comparison is reserved for a separate cofinality spectrum development. 𝔭 = 𝔱 的逆向证明与 CSP 留到最后。
