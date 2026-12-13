@@ -409,3 +409,21 @@ example (S : Set (ℵ₁ : Cardinal.{uDS}).ord.ToType) (hd : DiamondOn S) :
       T.Pruned ∧ T.Splits ∧ T.Aronszajn ∧ T.ChainCondition := hd.suslin
 
 end DiamondConsumers
+
+section ClubGuessingConsumers
+universe uCG
+open Ordinal
+example {κ τ : Cardinal.{uCG}} (hk : κ.IsRegular) (ht : τ.IsRegular)
+    (hlt : Order.succ κ < τ) {S : Set τ.ord.ToType} (hs : Stationary S)
+    (hm : S ⊆ CofinalityPoints τ.ord.ToType κ) :
+    ∃ C : τ.ord.ToType → Set τ.ord.ToType,
+      (∀ δ ∈ S, ClubBelow (C δ) δ ∧ typeLT (C δ) = κ.ord) ∧
+        ∀ E, IsClub E → Stationary {δ ∈ S | C δ ⊆ E} :=
+  shelah_club_guessing hk ht hlt hs hm
+
+example {τ : Cardinal.{uCG}} (ht : τ.IsRegular) (hlt : Order.succ ℵ₀ < τ) :
+    ClubGuessingOn (CofinalityPoints τ.ord.ToType ℵ₀) ℵ₀ :=
+  shelah_club_guessing isRegular_aleph0 ht hlt
+    (cofinalityPoints_stationary isRegular_aleph0 ht ((Order.lt_succ _).trans hlt)) Subset.rfl
+
+end ClubGuessingConsumers

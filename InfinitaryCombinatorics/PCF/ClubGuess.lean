@@ -1,7 +1,8 @@
 import InfinitaryCombinatorics.PCF.Progressive
 
-/-! Club guessing by successive drops. We only ask that the guessed
-set have size at least χ. Its order type need not be prescribed. -/
+/-! Club guessing by successive drops. The stationary version works over any
+stationary set of the specified cofinality. The original size estimate
+is its projection to unrestricted cofinality points. -/
 namespace InfinitaryCombinatorics.PCF
 open Cardinal Set Ordinal PcfProject
 universe u
@@ -58,10 +59,11 @@ theorem club_cof_point (hχ : χ.IsRegular) (hτ : τ.IsRegular) (hl : χ < τ)
   obtain ⟨_,⟨t,rfl⟩,h⟩ := (lt_csSup_iff hbd (range_nonempty g)).mp hx
   exact ⟨g t,(spec t).1,h,hlt t⟩
 
-theorem large_club_guess (hχ : χ.IsRegular) (hσ : σ.IsRegular) (hτ : τ.IsRegular)
-    (hcs : χ < σ) (hst : σ < τ) :
+theorem stationary_drop_guess (hσ : σ.IsRegular) (hτ : τ.IsRegular)
+    (hcs : χ < σ) (hst : σ < τ) {S : Set (Point τ)} (hs : PcfProject.Stationary S)
+    (hS : ∀ δ ∈ S, Order.cof (Iio δ) = χ) :
     ∃ H : Point τ → Set (Point τ), ∀ C, IsClub C →
-      ∃ δ, χ ≤ #(H δ) ∧ H δ ⊆ C := by
+      ∃ δ ∈ S, H δ ⊆ Iio δ ∧ δ ∈ StrictLimitPoints (H δ) ∧ H δ ⊆ C := by
   classical
   let X := Point τ
   let Y := Point σ
@@ -78,7 +80,7 @@ theorem large_club_guess (hχ : χ.IsRegular) (hσ : σ.IsRegular) (hτ : τ.IsR
     {z | ∃ t : A δ, drop C t.val.val = z ∧ (∃ y ∈ C, y < drop C t.val.val)}
   by_contra! bad
   have avoid (C : Set X) : ∃ E : Set X, IsClub E ∧
-      ∀ δ, χ ≤ #(H C δ) → ¬ H C δ ⊆ E := bad (H C)
+      ∀ δ ∈ S, H C δ ⊆ Iio δ → δ ∈ StrictLimitPoints (H C δ) → ¬ H C δ ⊆ E := bad (H C)
   choose E he fail using avoid
   let prev (i : Y) (v : ∀ j, j < i → Set X) := ⋂ j : Iio i, v j.val j.property
   let D : Y → Set X := wellFounded_lt.fix fun i v => E (prev i v)
@@ -89,7 +91,9 @@ theorem large_club_guess (hχ : χ.IsRegular) (hσ : σ.IsRegular) (hτ : τ.IsR
     (lift_lt.mpr ((initial_small i).trans (hst.trans_eq hcf.symm))) (fun j => hd j.val)
   have hall : IsClub (⋂ i, D i) := IsClub.iInter hn
     (lift_lt.mpr ((mk_ord_toType _).trans_lt (hst.trans_eq hcf.symm))) hd
-  obtain ⟨δ, hδ, hlim⟩ := club_cof_point hχ hτ (hcs.trans hst) hall
+  letI := Cardinal.noMaxOrder hτ.aleph0_le
+  obtain ⟨δ, hmδ, hlim⟩ := hs _ (strictLimitPoints_isClub hn hall.isCofinal)
+  have hδ := hS δ hmδ
   -- Choose a common stage after all drops on this ladder have stabilized.
   have least (t : A δ) : ∃ i : Y, ∀ j, drop (C i) t.val.val ≤ drop (C j) t.val.val := by
     let f (i : Y) := drop (C i) t.val.val
@@ -98,27 +102,21 @@ theorem large_club_guess (hχ : χ.IsRegular) (hσ : σ.IsRegular) (hτ : τ.IsR
   choose p hp using least
   obtain ⟨i, hi⟩ := strict_bound hσ (((ha δ).trans hδ).trans_lt hcs) p
   have hbd (B : Set X) (t : X) : BddAbove (cut B t) := ⟨t, fun _ h => h.2⟩
-  have many : χ ≤ #(H (C i) δ) := by
-    have hsub (z) (hz : z ∈ H (C i) δ) : z < δ := by
-      obtain ⟨t,rfl,y,_,hy⟩ := hz
-      have ht : (cut (C i) t.val.val).Nonempty := by
-        by_contra h
-        simp [drop, not_nonempty_iff_eq_empty.mp h] at hy
-      exact (csSup_le ht (fun _ h => h.2)).trans_lt t.val.property
-    let f : H (C i) δ → Iio δ := fun z => ⟨z.val,hsub z.val z.property⟩
-    have co : IsCofinal (range f) := by
-      intro x
-      obtain ⟨w, hw, hxw, hwδ⟩ := hlim.2 x.val x.property
-      obtain ⟨y, hy, hwy, hyδ⟩ := hlim.2 w hwδ
-      have hxy := hxw.trans hwy
-      obtain ⟨t,ht, hyt⟩ := hA δ ⟨y,hyδ⟩
-      have hm : y ∈ cut (C i) t.val :=
-        ⟨mem_iInter.mpr fun j => mem_iInter.mp hy j.val, hyt⟩
-      let z : H (C i) δ := ⟨_, ⟨⟨t,ht⟩, rfl, w, mem_iInter.mpr fun k => mem_iInter.mp hw k.val,
-        hwy.trans_le (le_csSup (hbd _ _) hm)⟩⟩
-      exact ⟨f z, mem_range_self z, hxy.le.trans (le_csSup (hbd _ _) hm)⟩
-    exact hδ.ge.trans ((Order.cof_le co).trans mk_range_le)
-  apply fail (C i) δ many
+  apply fail (C i) δ hmδ
+  · rintro z ⟨t,rfl,y,_,hy⟩
+    have ht : (cut (C i) t.val.val).Nonempty := by
+      by_contra h
+      simp [drop, not_nonempty_iff_eq_empty.mp h] at hy
+    exact (csSup_le ht (fun _ h => h.2)).trans_lt t.val.property
+  · refine ⟨hlim.1,fun x hx => ?_⟩
+    obtain ⟨w, hw, hxw, hwδ⟩ := hlim.2 x hx
+    obtain ⟨y, hy, hwy, hyδ⟩ := hlim.2 w hwδ
+    obtain ⟨t,ht, hyt⟩ := hA δ ⟨y,hyδ⟩
+    have hm : y ∈ cut (C i) t.val :=
+      ⟨mem_iInter.mpr fun j => mem_iInter.mp hy j.val, hyt⟩
+    have hl := hwy.trans_le (le_csSup (hbd _ _) hm)
+    exact ⟨_,⟨⟨t,ht⟩, rfl, w, mem_iInter.mpr fun k => mem_iInter.mp hw k.val,hl⟩,
+      hxw.trans hl,(csSup_le ⟨_,hm⟩ (fun _ h => h.2)).trans_lt t.property⟩
   rw [← eq i]
   rintro _ ⟨t, rfl, w, _, hw⟩
   have ht : (cut (C i) t.val.val).Nonempty := by
@@ -145,5 +143,25 @@ theorem large_club_guess (hχ : χ.IsRegular) (hσ : σ.IsRegular) (hτ : τ.IsR
     exact mem_iInter.mp hm ⟨i,hij⟩
   · have h := hw.trans_le hle
     simp [drop, not_nonempty_iff_eq_empty.mp hj] at h
+
+theorem large_club_guess (hχ : χ.IsRegular) (hσ : σ.IsRegular) (hτ : τ.IsRegular)
+    (hcs : χ < σ) (hst : σ < τ) :
+    ∃ H : Point τ → Set (Point τ), ∀ C, IsClub C →
+      ∃ δ, χ ≤ #(H δ) ∧ H δ ⊆ C := by
+  let S := {δ : Point τ | Order.cof (Iio δ) = χ}
+  have hs : PcfProject.Stationary S := by
+    intro C hC
+    obtain ⟨δ,hδ,hl⟩ := club_cof_point hχ hτ (hcs.trans hst) hC
+    exact ⟨δ,hδ,strictLimitPoints_subset_of_dirSupClosed hC.dirSupClosed hl⟩
+  obtain ⟨H,hH⟩ := stationary_drop_guess hσ hτ hcs hst hs (fun _ h => h)
+  refine ⟨H,fun C hC => ?_⟩
+  obtain ⟨δ,hδ,hsub,hl,he⟩ := hH C hC
+  let f : H δ → Iio δ := fun z => ⟨z.val,hsub z.property⟩
+  have co : IsCofinal (range f) := by
+    intro x
+    obtain ⟨y,hy,hxy,_⟩ := hl.2 _ x.property
+    exact ⟨f ⟨y,hy⟩,mem_range_self _,hxy.le⟩
+  exact ⟨δ,(show Order.cof (Iio δ) = χ from hδ).ge.trans
+    ((Order.cof_le co).trans mk_range_le),he⟩
 
 end InfinitaryCombinatorics.PCF
