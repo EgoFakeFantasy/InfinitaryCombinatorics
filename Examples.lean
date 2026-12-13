@@ -340,6 +340,33 @@ example (hm : μ.IsSingular) :
   ppGammaStrict_cof hm
 end GammaConsumers
 
+section GammaLimits
+open PCF PcfProject
+universe w₃
+variable {μ θ σ τ : Cardinal.{w₃}}
+
+example {I : Type w₃} {a : I → Cardinal.{w₃}} {J : Ideal I}
+    (hm : μ.IsSingular) (hθ : θ ≤ μ) (hr : θ.IsRegular) (hi : #I < θ)
+    (hj : J.IsProper) (hc : SetIdeal.CompleteBelow J σ)
+    (h : ∀ i, GammaRepresentable μ θ σ (a i)) (ht : τ.IsRegular)
+    (s : Point τ → Section a)
+    (hs : ∀ ⦃x y⦄, x < y → J.Eventually fun i => s x i < s y i)
+    (hco : ∀ g : Section a, ∃ x, J.Eventually fun i => g i < s x i) :
+    GammaRepresentable μ θ σ τ :=
+  GammaRepresentable.closed hm hθ hr hi hj hc h ht
+    ((tcf_iff_strict_sequence (fun i => (h i).2.2.1) hj ht).mpr ⟨s,hs,hco⟩)
+
+example (hm : μ.IsSingular) (hθ : θ ≤ μ) (hr : θ.IsRegular)
+    (hlo : σ ≤ μ.ord.cof) (hhi : μ.ord.cof < θ) (ht : τ.IsRegular) (hlt : μ < τ)
+    (hu : ∀ ρ < μ, ∃ ν < μ, ρ < ν ∧ ν.IsSingular ∧ σ ≤ ν.ord.cof ∧
+      ν.ord.cof < θ ∧ θ < ν ∧ GammaRepresentable ν θ σ τ) :
+    GammaRepresentable μ θ σ τ := by
+  apply GammaRepresentable.continuous hm hθ hr hlo hhi ht hlt
+  intro ρ hρ
+  obtain ⟨ν,hν,hρν,_,_,_,_,h⟩ := hu ρ hρ
+  exact ⟨ν,hν,hρν,h⟩
+end GammaLimits
+
 section MadConstructions
 open MADTheory Invariants
 

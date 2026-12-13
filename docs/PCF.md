@@ -81,6 +81,14 @@ example {I : Type u} [Finite I] (a : I → Cardinal.{u})
 - `GammaRepresentable.mono` 与 `ppGammaStrict_mono` 对应式 (1.4.8)：大小上界放宽、完备度要求降低。极限参数用 `ppGammaStrict_eq_sSup`，后继参数用 `ppGammaStrict_succ` 对接原来的 `ppGamma`。
 - `tcf_pushforward_of_small_fibres` 允许合并重复标签，要求每个纤维的大小小于相应正则基数。用它按初始序数重排可得 `gammaRepresentable_aleph0_iff` 和 `ppGammaStrict_aleph0`；取 ρ = cf μ 时，`ppGammaStrict_cof` 与 `pseudopower μ` 一致。
 
+### Γ 表示的复合与连续性
+
+[GammaContinuity](../InfinitaryCombinatorics/PCF/GammaContinuity.lean) 给出 [Eisworth, *The Pseudopower Dichotomy*](https://arxiv.org/abs/2101.12687) 中两条伪幂运算规则。这里 θ 正则、θ ≤ μ；σ 只需满足相应的完备度条件。
+
+- `sumIdeal_complete`、`tcf_sumIdeal`：外指标 i 上每个内积域 T i 可以不同。对不交并上的理想，外层和各内层的 σ-完备性传到总积；各内积的真共尾数作为外层因子时，外积和总积的真共尾数相同。不要求理想是超滤的对偶。
+- `GammaRepresentable.of_product` 先删小坐标再合并重复标签。`GammaRepresentable.compose` 因而允许各个内表示的支集重叠、大小在 θ 以下无预定共同界。θ 正则用于保证不交并仍有大小 < θ。
+- `GammaRepresentable.closed`（式 1.4.10）：同一 μ 处的 Γ(θ,σ) 可表基数集对大小 < θ 的 σ-完备 pcf 运算封闭。`GammaRepresentable.continuous`（命题 1.4.4）：若 σ ≤ cf μ < θ、正则 τ > μ 在无界多个 ν < μ 处可表，则它在 μ 处可表。使用命题正文的共尾数条件，不采用式 (1.4.13) 中自相矛盾的连写。连续性通过取标签有界理想和常值外积得到，不依赖无洞定理。
+
 ## cov–pp 定理
 
 令 λ = |X|。`covSize X κ θ σ` 表示 cov(λ,κ⁺,θ⁺,σ)。覆盖族成员大小至多 κ，每个大小至多 θ 的目标集都包含于少于 σ 个成员的并。对于 ℵ₀ < σ ≤ θ ≤ κ < λ 且 σ 正则，[CovPP](../InfinitaryCombinatorics/PCF/CovPP.lean) 的 `cov_pp` 证明
