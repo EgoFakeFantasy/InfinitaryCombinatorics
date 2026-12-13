@@ -41,15 +41,15 @@ jobs:
         with:
           repository: lanxinge/YesMetaZFC
           ref: 7b7a99ed15fc877936e71d97396066f94c7c4fea
-          path: Suslin/.lake/packages/YesMetaZFC
+          path: Principles/Suslin/.lake/packages/YesMetaZFC
           persist-credentials: false
       - uses: leanprover/lean-action@50fcf42d2e460296f1a34b402e990d1b24f8b596
         with:
-          lake-package-directory: Suslin
+          lake-package-directory: Principles/Suslin
           auto-config: false
           build: false
           use-mathlib-cache: false
           use-github-cache: false
-      - name: Verify Suslin forcing and audit local declarations
-        working-directory: Suslin
+      - name: Verify Suslin independence and audit local declarations
+        working-directory: Principles/Suslin
         run: bash verify.sh
