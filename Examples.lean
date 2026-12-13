@@ -462,3 +462,18 @@ example (w : ℕ → ℝ≥0) (hw : ∑' i, (w i : ℝ≥0∞) = ∞) :
   ⟨(summable_proper w).mpr hw, summable_pIdeal w, (weight_submeasure w).fin_borel (weight_lsc w)⟩
 
 end SubmeasureConsumers
+
+section FilterTypes
+open SetIdeal Invariants
+
+example (X : Type*) [Infinite X] :
+    ∃ U : Ultrafilter X, (∀ s ∈ U, #s = #X) ∧ ∀ G : Filter X, FilterTukey G (U : Filter X) := by
+  obtain ⟨U,h,_,k⟩ := exists_uniform_tukey_max X
+  exact ⟨U,h,k⟩
+
+example {J K : SetIdeal ℕ} (hj : Admissible J) (hk : K.IsProper) :
+    Tukey (MemberOrder (SetIdeal.product J K)) (MemberOrder J × (ℕ → MemberOrder K)) ∧
+    Tukey (MemberOrder J × (ℕ → MemberOrder K)) (MemberOrder (SetIdeal.product J K)) :=
+  ⟨product_tukey_upper J K, product_tukey_lower hj hk⟩
+
+end FilterTypes
