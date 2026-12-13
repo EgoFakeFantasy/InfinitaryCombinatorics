@@ -477,3 +477,24 @@ example {J K : SetIdeal ℕ} (hj : Admissible J) (hk : K.IsProper) :
   ⟨product_tukey_upper J K, product_tukey_lower hj hk⟩
 
 end FilterTypes
+
+section SaturationConsumers
+open SetIdeal
+universe uSat
+
+example {X : Type uSat} (J : SetIdeal X) (s t : Set X) :
+    classOf J s = classOf J t ↔ J.Small (s \ t : Set X) ∧ J.Small (t \ s : Set X) :=
+  classOf_eq J s t
+
+example {X : Type uSat} (J : SetIdeal X) (s : Set X) :
+    letI := quotientBoolean J
+    classOf J sᶜ = (classOf J s)ᶜ := by
+  letI := quotientBoolean J
+  rfl
+
+example {X : Type uSat} [LinearOrder X] [WellFoundedLT X] [NoMaxOrder X]
+    (hc : Order.cof X ≠ ℵ₀) {S : Set X} (hd : DiamondOn S) :
+    ¬ SetIdeal.Saturated ((PcfProject.nonstationaryIdeal X hc).localize S) (2 ^ #X) :=
+  fun h => (lt_irrefl _) ((hd.saturation_iff hc S Subset.rfl _).mp h)
+
+end SaturationConsumers

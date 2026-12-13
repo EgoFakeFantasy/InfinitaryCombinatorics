@@ -6,6 +6,7 @@ Use the public import `InfinitaryCombinatorics`. The underlying well order is X,
 | Source / 源码 | Results / 结论 |
 | --- | --- |
 | [Approachability](../InfinitaryCombinatorics/Principles/Approachability.lean) | The ideal of sets approachable modulo a club contains NS, is normal and closed under unions of size below cf(X). Its being improper is equivalent to the existing PCF approachability property. / 模 club 可达的集合构成包含非驻理想的正规理想，对小于 cf(X) 项的并封闭。全集属于该理想恰好等价于 PCF 库的 AP。 |
+| [NSSaturation](../InfinitaryCombinatorics/Principles/NSSaturation.lean) | Under ◇(S), NS restricted to any T ⊇ S is κ-saturated iff 2^#X < κ. The same holds for NS itself. Here X is a well order without a maximum and cf(X) ≠ ω. / 在无最大元、共尾度不为 ω 的良序 X 上，◇(S) 推出非驻理想及其对任意 T ⊇ S 的限制为 κ 饱和当且仅当 2^#X < κ。 |
 | [Guessing](../InfinitaryCombinatorics/Principles/Guessing.lean) | ◇⁺ guesses the club as well as the target. ◇* gives simultaneous initial-segment guesses and implies ◇ via ◇⁻ on every stationary subdomain. One-set reflection recovers the PCF definition. Common reflection points are stationary under simultaneous reflection. / ◇⁺ 同时猜测目标和 club，◇* 在对角交上同时猜测初段，并经 ◇⁻ 推出每个驻子域上的 ◇。单集反射与 PCF 版本等价，同时反射给出驻多共同反射点。 |
 | [TreeStructure](../InfinitaryCombinatorics/Principles/TreeStructure.lean) | Level-preserving embeddings, branch cardinalities of products, Aronszajn products, Kurepa to weak Kurepa, and specialization iff partition into fewer than the height cardinal many antichains. / 保层嵌入、树积分支数、Aronszajn 积、Kurepa 推出弱 Kurepa、特殊化与少于高度基数个反链的分解等价。 |
 

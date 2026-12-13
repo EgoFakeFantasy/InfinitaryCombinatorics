@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-12-13T19:27:19.4968795Z",
+  "checked_at_utc": "2026-12-13T19:33:17.6660241Z",
   "lean_toolchain": "leanprover/lean4:v4.30.0",
   "mathlib_revision": "c5ea00351c28e24afc9f0f84379aa41082b1188f",
   "build": "passed",
@@ -7,9 +7,9 @@
   "unfolded_R0_statements": "passed",
   "formalization_statements": "passed",
   "axiom_audit": "passed",
-  "declarations": 4177,
-  "theorem_constants": 2976,
-  "library_modules": 257,
+  "declarations": 4210,
+  "theorem_constants": 3005,
+  "library_modules": 259,
   "permitted_axioms": [
     "propext",
     "Classical.choice",
@@ -19,12 +19,12 @@
   "whitespace_scan": "passed",
   "module_coverage": "passed",
   "base_import_isolation": "passed",
-  "base_modules": 180,
+  "base_modules": 182,
   "R0_snapshot_hashes": "unchanged",
   "source_hashes": [
     {
       "path": "Audit.lean",
-      "sha256": "838dc9c6543cea43c82f78c24f9c88d4dae0fa47a35acbd85144f4836c8768bb"
+      "sha256": "f804561f8a7b5920910cd011453e0e9e443b8bf209980b0ab5ff5bc96ecc8a2b"
     },
     {
       "path": "CheckFormalizations.lean",
@@ -32,7 +32,7 @@
     },
     {
       "path": "Examples.lean",
-      "sha256": "bf19ca9d64682f8046d4d6286a1a363a0b801d0684919c35a0aa008274f6b858"
+      "sha256": "f23de9dfa7dfe01e3e1cafbe0ab6b51797f48fa15ca4220a5a864db0c4475693"
     },
     {
       "path": "Formalizations.lean",
@@ -164,7 +164,7 @@
     },
     {
       "path": "InfinitaryCombinatorics.lean",
-      "sha256": "df481aab9caf7eedececbedac2a5fe75e619e87e9b634374b2b22b3cc24d71c1"
+      "sha256": "d593706f6a20702a617bf478e3e1b151b42827f5563b6fb33255ddd102883208"
     },
     {
       "path": "InfinitaryCombinatorics/AlmostContainment.lean",
@@ -289,6 +289,10 @@
     {
       "path": "InfinitaryCombinatorics/Filters/Reductions.lean",
       "sha256": "3667bb2496919317ea915df1366769ebcf092ffcc08755b59211db5a53b81f1d"
+    },
+    {
+      "path": "InfinitaryCombinatorics/Filters/Saturation.lean",
+      "sha256": "738d5939709749cab6752f903a6f1ebe603bfc4f0c3be9bbfcd570eb4a5c8099"
     },
     {
       "path": "InfinitaryCombinatorics/Filters/Submeasure.lean",
@@ -793,6 +797,10 @@
     {
       "path": "InfinitaryCombinatorics/Principles/MorassMaps.lean",
       "sha256": "7fa553bcc93be4c17eeff6e973e09dbc0e5b59b6d54e596f987968296745a53c"
+    },
+    {
+      "path": "InfinitaryCombinatorics/Principles/NSSaturation.lean",
+      "sha256": "6c56941363d664cf7052c2a62395dee7ae6efb80769c1dfe297a14761e6151b0"
     },
     {
       "path": "InfinitaryCombinatorics/Principles/OmegaLadders.lean",
