@@ -171,6 +171,15 @@ Eisworth《The Pseudopower Dichotomy》定理 3.3.1：`EventuallyGammaClosed.upg
 
 定理 4.2.3：`spectrum_iff_of_upgrade_points` 和 `pp_eq_of_upgrade_points` 在无界多个局部点 η ∈ XΓ(θ,σ)(μ) 上逐一检查 cf η < χ 及每个 σ ≤ ζ < υ 的 cov(ζ, ζ, σ, 2) < cf η。先提升局部完备度，再用连续性回到 μ。这里比较的是 **cf η**，无需擅加 cov(ζ, ζ, σ, 2) < υ。
 
+### 表示谱的并与覆盖数分解
+
+`GammaUnion` 给出 Eisworth《The Pseudopower Dichotomy》§§5.1、5.2、7.1 的主要公式。μ 奇异，σ ≤ υ ≤ cf μ < θ < μ，σ、υ、θ 正则。若每个 σ ≤ η < υ 都有 cov(η, η, σ, 2) < cf μ，则：
+
+- `gamma_spectrum_choice` 在所有目标上统一选一边：要么都能改用 cf μ 个因子，要么都能把理想完备度提升到 υ。`gamma_union_iff` 是 (5.2.1) 的逐点等价；`ppGammaStrict_add` 是对应的基数和公式 (5.2.3)。
+- `gamma_union_finite`、`ppGammaStrict_add_finite` 消去有限次后继区间的覆盖假设。正则 η 用真初段覆盖，σ = ℵ₀ 时即使 η 奇异也可用有限子集覆盖。
+- `represented_union_iff`、`ppAt_add` 使用原来的 **≤θ** 接口，其中 cf μ ≤ θ < μ，θ 不必正则。严格参数是 θ⁺，与原文 (5.1.1)、(5.1.3) 和证明一致。
+- 当 ℵ₀ < σ 时，`strictCov_add` 将相同的分解传给 cov(μ, μ, θ, σ)，`strictCov_add_succ` 给出 (7.1.5)，`strictCov_add_cof` 给出 (7.1.9)。后二者沿用 §7.1 的范围 (7.1.1)，不把公式延伸到 θ ≥ μ。
+
 ## cov–pp 定理
 
 令 λ = |X|。`covSize X κ θ σ` 表示 cov(λ,κ⁺,θ⁺,σ)。覆盖族成员大小至多 κ，每个大小至多 θ 的目标集都包含于少于 σ 个成员的并。对于 ℵ₀ < σ ≤ θ ≤ κ < λ 且 σ 正则，[CovPP](../InfinitaryCombinatorics/PCF/CovPP.lean) 的 `cov_pp` 证明

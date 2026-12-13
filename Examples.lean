@@ -635,6 +635,20 @@ example (h : GammaRepresentable μ θ ρ τ) (hθ : θ < μ) (hrθ : θ.IsRegula
     ((hc.upgrade_iff hθ hrθ h.cof_bounds.2 hs hle hr hrυ hu hb).mp h)
 end GammaUpgradeExample
 
+section GammaUnionExample
+open PCF PcfProject
+universe w₁₈
+variable {μ θ σ τ : Cardinal.{w₁₈}}
+
+example (h : GammaRepresentable μ θ σ τ) (hθ : θ < μ) (hr : θ.IsRegular)
+    (hs : σ.IsRegular) (hlo : σ < μ.ord.cof)
+    (hsmall : ¬GammaRep μ μ.ord.cof σ τ) :
+    GammaRepresentable μ θ (Order.succ σ) τ := by
+  have hg := (gamma_union_finite h.1 hθ hr hs 1 (Order.lt_succ σ).le le_rfl
+    (Order.succ_le_iff.mpr hlo) h.cof_bounds.2).mp h
+  exact hg.resolve_left fun ht => hsmall ((gammaRepresentable_succ_iff h.1 h.1.cof_ord_lt).mp ht)
+end GammaUnionExample
+
 section SimultaneousReduction
 open PCF PcfProject
 universe w₁₅
