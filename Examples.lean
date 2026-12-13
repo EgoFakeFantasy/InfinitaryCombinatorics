@@ -558,3 +558,22 @@ example {κ : Cardinal.{uAP}} (hk : ℵ₀ ≤ κ)
   fun hs => h (hs.approachability hk)
 
 end SquareAP
+
+section BooleanPreservation
+open InfinitaryCombinatorics.Forcing Invariants
+
+example {B : Type} [CompleteBooleanAlgebra B] [Nontrivial B] {P : Set B}
+    (d : DenseBasis P) (h : P.Countable) {F : Set (ℕ → ℕ)}
+    (hu : Relational.Unbounded EventuallyLE F)
+    {v : ℕ → ℕ → B} (hv : PartitionName v) :
+    ∃ x ∈ F, rowsValue eventualTest v x = ⊥ :=
+  d.preserves_unbounded ((le_aleph0_iff_set_countable.mpr h).trans_lt
+    aleph0_lt_boundingNumber) hv hu
+
+example {B : Type} [CompleteBooleanAlgebra B] [Nontrivial B] {P : Set B}
+    (d : DenseBasis P) (h : P.Countable) {S : Set (Set ℕ)} (hs : OmegaSplitting S)
+    (v : ℕ → ℕ → B) (hv : ∀ i, InfiniteName (v i)) :
+    ∃ s ∈ S, ∀ i, unsplitValue (v i) s = ⊥ :=
+  d.preserves_omegaSplitting h hs v hv
+
+end BooleanPreservation

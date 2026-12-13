@@ -1,5 +1,5 @@
 import InfinitaryCombinatorics.Partitions.Calculus
-import Mathlib.SetTheory.Cardinal.Regular
+import InfinitaryCombinatorics.SmallUnions
 
 /-! Erdős–Dushnik–Miller. Work with subsets of one ground set, also
 during the induction at singular cardinals. True is the countable target. -/
@@ -12,13 +12,12 @@ variable {V : Type u} {κ : Cardinal.{u}} {s : Set V}
 
 theorem union_small {I : Type u} (hi : #I < κ.ord.cof) (hk : ℵ₀ ≤ κ)
     (a : I → Set V) (ha : ∀ i, #(a i) < κ) : #(⋃ i, a i) < κ :=
-  (mk_iUnion_le a).trans_lt (mul_lt_of_lt hk (hi.trans_le (Ordinal.cof_ord_le _))
-    (iSup_lt_of_lt_cof_ord hi ha))
+  SmallUnions.belowCofinality hi hk a ha
 
 theorem union_bounded {I : Type u} (hi : #I < κ) (hk : ℵ₀ ≤ κ)
     (a : I → Set V) {μ : Cardinal.{u}} (hm : μ < κ) (ha : ∀ i, #(a i) ≤ μ) :
     #(⋃ i, a i) < κ :=
-  (mk_iUnion_le a).trans_lt (mul_lt_of_lt hk hi ((ciSup_le' ha).trans_lt hm))
+  SmallUnions.uniform hi hk a hm ha
 
 theorem remove_small (hk : ℵ₀ ≤ κ) (hs : #s = κ) {t : Set V} (ht : #t < κ) :
     #(s \ t : Set V) = κ := by

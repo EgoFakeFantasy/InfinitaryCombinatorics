@@ -1,4 +1,4 @@
-ℹ [2871/2986] Replayed Formalizations.A1.Check
+ℹ [2870/2993] Replayed Formalizations.A1.Check
 info: Formalizations/A1/Check.lean:91:0: 'InfinitaryCombinatorics.Formalizations.A1.cantorPair_closedForm' depends on axioms: [propext, Quot.sound]
 info: Formalizations/A1/Check.lean:92:0: 'InfinitaryCombinatorics.Formalizations.A1.countable_convex_partition' depends on axioms: [propext,
  Classical.choice,
@@ -19,7 +19,15 @@ info: Formalizations/A1/Check.lean:97:0: 'InfinitaryCombinatorics.Formalizations
 info: Formalizations/A1/Check.lean:98:0: 'InfinitaryCombinatorics.Formalizations.A1.KA_implies_KAomegaOne' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-✔ [2983/2986] Built InfinitaryCombinatorics.PCF.OrdinalTrichotomy (1.5s)
-✔ [2984/2986] Built InfinitaryCombinatorics.PCF (1.1s)
-✔ [2985/2986] Built InfinitaryCombinatorics (1.7s)
-Build completed successfully (2986 jobs).
+✔ [2982/2993] Built InfinitaryCombinatorics.SmallUnions (1.2s)
+✔ [2983/2993] Built InfinitaryCombinatorics.Invariants.Strong (1.2s)
+✔ [2984/2993] Built InfinitaryCombinatorics.Partitions.Sparse (1.3s)
+✔ [2985/2993] Built InfinitaryCombinatorics.Invariants.SplitSystem (998ms)
+✔ [2986/2993] Built InfinitaryCombinatorics.Forcing.Goodness (1.1s)
+✔ [2987/2993] Built InfinitaryCombinatorics.Partitions.DushnikMiller (1.3s)
+✔ [2988/2993] Built InfinitaryCombinatorics.Forcing.Names (1.2s)
+✔ [2989/2993] Built InfinitaryCombinatorics.Partitions.Bounds (1.1s)
+✔ [2990/2993] Built InfinitaryCombinatorics.Forcing.TailRelations (1.8s)
+✔ [2991/2993] Built InfinitaryCombinatorics.Forcing.Splitting (1.1s)
+✔ [2992/2993] Built InfinitaryCombinatorics (1.5s)
+Build completed successfully (2993 jobs).
