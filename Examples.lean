@@ -3195,6 +3195,22 @@ example {J : SetIdeal ℕ} (hj : Admissible J) (h : FiniteSquareLike J)
   (noPEnvelope_iff_katetovBlass hj).mp h.noPEnvelope I hi a p
 
 end AnalyticPEnvelope
+section SquareRandomSacks
+open SetIdeal MADTheory Forcing
+
+example {A : Set (Set ℕ)} (ha : MAD A) (n : NoPEnvelope (generatedIdeal A))
+    (v : ℕ → Sacks.Algebra) (hv : ⊤ ≤ infiniteValue v) :
+    (⨅ a : A, finiteOn v a.val) = ⊥ :=
+  Sacks.preserves_noP_mad ha.1 n (le_top.trans hv) (fun a m => iInf_le _ (⟨a,m⟩ : A))
+
+example {X : Type} [MeasurableSpace X] (μ : MeasureTheory.Measure X)
+    [MeasureTheory.IsFiniteMeasure μ] {A : Set (Set ℕ)}
+    (h : FiniteSquareLike (generatedIdeal A))
+    (v : ℕ → Completion (Random.Poset μ)) (hv : ⊤ ≤ infiniteValue v) :
+    (⨅ a : A, finiteOn v a.val) = ⊥ :=
+  Random.square_preserves_mad h (le_top.trans hv) (fun a m => iInf_le _ (⟨a,m⟩ : A))
+
+end SquareRandomSacks
 section MadConstructions
 open MADTheory Invariants
 

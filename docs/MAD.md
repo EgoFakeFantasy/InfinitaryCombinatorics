@@ -346,6 +346,10 @@ Boolean 覆盖不必是逐点覆盖；每一层漏掉的点单独证为至多可
 
 [NoPEnvelope](../InfinitaryCombinatorics/MAD/NoPEnvelope.lean) 证明 [BGHR，定义 23、引理 24(2)](https://arxiv.org/pdf/2206.14936#page=10)：不存在真的解析 P-理想扩张等价于不能 Katětov–Blass 约化到任何这种理想，也等价于不能作普通 Katětov 约化。对映射的推前保留整个纤维都落在伪并中的值。解析性由 Cantor 码上的连续原像传递。并给出 fin×fin-like 的扩张判据及其推出 not-P 的证明。这里 not-P 不只是说原理想不是 P-理想。
 
+### 随机力迫、Sacks 力迫与解析 P-理想
+
+[MadExhaustion](../InfinitaryCombinatorics/Forcing/MadExhaustion.lean)、[RandomNoP](../InfinitaryCombinatorics/Forcing/RandomNoP.lean)、[SacksNoP](../InfinitaryCombinatorics/Forcing/SacksNoP.lean) 证明 [BGHR 命题 30(3–4)](https://arxiv.org/pdf/2206.14936#page=11) 的随机与 Sacks 情形。有限测度代数中的破坏名字给出下半连续次测度，并使其耗尽理想成为真的解析 P-理想扩张。Sacks 迹的单射标号把破坏见证送入固定无原子 Cantor 概率代数。证明并不假设可数访问迹理想本身为 Borel，也没有迭代保持结论。
+
 ### 非空闭集的 Vietoris 超空间
 
 - [Vietoris](../InfinitaryCombinatorics/MAD/Vietoris.lean) → [PsiBlocks](../InfinitaryCombinatorics/MAD/PsiBlocks.lean) → [VietorisTrace](../InfinitaryCombinatorics/MAD/VietorisTrace.lean) → [VietorisDiagonal](../InfinitaryCombinatorics/MAD/VietorisDiagonal.lean)。`Exp X` 采用 mathlib 幂集 Vietoris 拓扑诱导的子空间拓扑，对象为全部非空闭集，不限紧集。`Pseudocompact` 要求每个连续实函数有界。
@@ -718,6 +722,10 @@ The proof follows [Schrittesser, §§2–3](https://arxiv.org/pdf/1703.01806#pag
 ### Analytic P-ideal extensions
 
 [Brendle–Guzmán–Hrušák–Raghavan, Definition 23, Lemma 24(2) and the remarks following it](https://arxiv.org/pdf/2206.14936#page=10). For an admissible ideal J, having no proper analytic P-ideal extension is equivalent to having no Katětov–Blass reduction to such an ideal. Also prove the version for arbitrary Katětov maps: in a pushforward retain each value whose *entire* fibre is contained in the pseudo-union. Transport analyticity by a continuous map of the actual codes. The same argument gives the extension criterion for fin×fin-like and proves the implication to not-P without any determinacy or representation assumption.
+
+### Random forcing, Sacks forcing and analytic P-ideals
+
+[Brendle–Guzmán–Hrušák–Raghavan, Proposition 30(3–4), random and Sacks parts](https://arxiv.org/pdf/2206.14936#page=11). A destructive name below p in any finite measure algebra gives a lower semicontinuous submeasure by taking the measure of the union of its events restricted to p. Its exhaustive ideal is proper and contains the ground ideal. This rules out destruction for not-P, even for the Borel-only square obstruction. The existing injective Sacks reduction produces a destructive name for the fixed atomless Cantor probability; infinite visits to each small set occur only on countably many paths. Thus random preservation implies Sacks preservation here, without assuming the Sacks trace ideal Borel. Single-step statements, no proper iteration or determinacy theorem.
 
 ### Vietoris hyperspaces of nonempty closed sets
 
