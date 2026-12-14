@@ -3186,6 +3186,16 @@ example (h : R0.splittingNumber ≤ boundingNumber) :
 
 end NoKatetovTopConsumers
 
+open MADTheory MADTheory.ShelahPlate Invariants in
+example (a : almostDisjointnessNumber < R0.splittingNumber)
+    (p : HasP) : ∃ A, CompletelySeparable A ∧ MAD A ∧ #A = 𝔠 :=
+  shelah_theorem30 a p
+
+open MADTheory MADTheory.ShelahPlate Invariants in
+example (p : almostDisjointnessNumber < R0.splittingNumber → HasP)
+    {B : Set (Set ℕ)} (hb : R0.AlmostDisjoint B) (hc : B.Countable) :
+    ∃ A, B ⊆ A ∧ CompletelySeparable A ∧ MAD A ∧ #A = 𝔠 :=
+  complete_under_P p hb hc
 section MadConstructions
 open MADTheory Invariants
 
