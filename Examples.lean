@@ -2152,6 +2152,20 @@ example {δ μ : Cardinal.{w}} {k : Point δ → Cardinal.{w}}
   exact ⟨j,hj,hi.trans_le (hg.monotone hl),hb _⟩
 end SimultaneousCutsExample
 
+section FiniteTransferExample
+open PCF PcfProject
+universe w
+example {μ : Cardinal.{w}} (hm : μ.IsSingular) (hu : ℵ₀ < μ.ord.cof)
+    {k : Point μ.ord.cof → Cardinal.{w}} (hg : StrictMono k) (hc : ContinuousBelow k)
+    (hb : ∀ i, k i < μ) (ht : ∀ ξ < μ, ∃ i, ξ < k i)
+    (hp : finStep μ 2 ≤ pseudopower μ)
+    (hpp : ∀ i, pseudopower (k i) ≤ finStep (k i) 2) :
+    ∃ C : Set (Point μ.ord.cof), IsClub C ∧
+      {τ | μ ≤ τ ∧ Possible (fun i : C => finStep (k i.val) 2) τ} = {finStep μ 2} := by
+  obtain ⟨C,hC,h⟩ := finite_successor_club hm hu hg hc hb ht hp (fun i _ _ => hpp i)
+  exact ⟨C,hC,(h C (Set.Subset.refl _) hC.isCofinal (1 : Fin 2)).2⟩
+end FiniteTransferExample
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w

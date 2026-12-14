@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-12-14T11:08:31.7618761Z",
+  "checked_at_utc": "2026-12-14T11:15:24.1077744Z",
   "lean_toolchain": "leanprover/lean4:v4.30.0",
   "mathlib_revision": "c5ea00351c28e24afc9f0f84379aa41082b1188f",
   "build": "passed",
@@ -7,9 +7,9 @@
   "unfolded_R0_statements": "passed",
   "formalization_statements": "passed",
   "axiom_audit": "passed",
-  "declarations": 8745,
-  "theorem_constants": 6375,
-  "library_modules": 672,
+  "declarations": 8749,
+  "theorem_constants": 6379,
+  "library_modules": 673,
   "permitted_axioms": [
     "propext",
     "Classical.choice",
@@ -19,11 +19,11 @@
   "whitespace_scan": "passed",
   "module_coverage": "passed",
   "base_import_isolation": "passed",
-  "base_modules": 595,
+  "base_modules": 596,
   "R0_snapshot_hashes": "unchanged",
   "source_hashes": [
     {
-      "sha256": "3fb12ed7090874f03529e4ef4ee90059bbf1d0652636202fdfa630bf4a9d3204",
+      "sha256": "d2bd4716d19690a191c8de9876d70d8a035280a57b4b2db53ddf4380ee347562",
       "path": "Audit.lean"
     },
     {
@@ -31,7 +31,7 @@
       "path": "CheckFormalizations.lean"
     },
     {
-      "sha256": "50994bec6d57167461af2b22b445ad730577bb1cf2c44e78c2c994a474df86e6",
+      "sha256": "96f1abdad968c54653951c24a62caf6be90e9c41a07800f9023f21f4bda89e69",
       "path": "Examples.lean"
     },
     {
@@ -1699,7 +1699,7 @@
       "path": "InfinitaryCombinatorics/Partitions/Sparse.lean"
     },
     {
-      "sha256": "7258d2edd63b1850ce6e02529e1e45ea7e81c38beb55fb70873da4bcc179b3df",
+      "sha256": "6a73d205f4caa11c14bd10c5c6a7282ab2de25307f699573cb89614d898f1878",
       "path": "InfinitaryCombinatorics/PCF.lean"
     },
     {
@@ -1913,6 +1913,10 @@
     {
       "sha256": "1ac9e692ea247e76b0de54dcad0427241191c737bf59f0897ca8709e9d4be973",
       "path": "InfinitaryCombinatorics/PCF/FiniteSuccessorProbes.lean"
+    },
+    {
+      "sha256": "978bf2dd9e4f6da045c768fd96af91d7c9576f629df6b38e99ea78361b4fa98c",
+      "path": "InfinitaryCombinatorics/PCF/FiniteTransfer.lean"
     },
     {
       "sha256": "ffece8933d74be9d455b61db0222ad5e10c89dc7b10139c5e6f1d5902f7770de",

@@ -1226,6 +1226,12 @@ cof([μ]^{≤θ}, ⊆)≤L。这里不将逐个小支撑的谱界误充为全体
 
 `SimultaneousCuts.lean` 把 [Gitik–Schindler–Shelah，定理 2.8](https://shelah.logic.at/files/199386/805.pdf#page=12) 的有限匹配写成三角排列。每个局部后继行在 club 上落入不高于本层的某个全局生成元。同时，每个全局差层在 club 上从下共尾于相应奇异切点，因此由该处 pp 的上界和闭性，捕获至少一个局部后继标签。不交性给单射，三角性迫使有限排列逐点不动。全程只需下方参与切点的 pp **上界**。
 
+### 奇异基数前有限个后继上的精确单点谱
+
+`FiniteTransfer.lean` 的 `gitik_schindler_shelah_2_8` 证明 [Gitik–Schindler–Shelah，定理 2.8](https://shelah.logic.at/files/199386/805.pdf#page=12)：设 μ 奇异、δ=cf μ>ω，kᵢ 严增连续且在 μ 中共尾。若对某个有限 n≥1 有 pp(μ)=μ⁺ⁿ 且每个 i 上 pp(kᵢ)=kᵢ⁺ⁿ，则有**同一条 club C⊆δ**，对所有 1≤j≤n 同时满足 pcf({kᵢ⁺ʲ:i∈C})∖μ={μ⁺ʲ}。
+
+`finite_successor_club` 只需 μ⁺ⁿ≤pp(μ) 和 δ<kᵢ 的奇异点处 pp(kᵢ)≤kᵢ⁺ⁿ。对 C 的任意共尾子集 D，结论照样成立，并且每一行均严格递增，确实枚举无重复值域。判别上界用同一乘积的差层；证明取到则从共尾于 μ 的**实际行**重新抽出见证，不假设原坐标集合已对 PCF 闭。
+
 ## 尾序尺度
 
 [ScalePoints](../InfinitaryCombinatorics/PCF/ScalePoints.lean) 在同一 universe 内分开尺度长度 X、坐标 I 和正规基数族 a。这里的比较是最终逐点严格小于。尺度要求每个截面都被某项最终严格支配。通常取 I 为奇异基数 κ 的共尾度，X 为 κ⁺。定理逐一列出对这些参数用到的条件。
