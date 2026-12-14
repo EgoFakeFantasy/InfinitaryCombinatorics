@@ -13,17 +13,351 @@
 | 𝔟 = 𝔠 | 同样可指定初始族。扩张同时完全可分且 tight。对每列正集可取一个成员，它包含于这些正集的并且与每项有无穷交。 | [tight_separable_extension](../InfinitaryCombinatorics/MAD/Tight.lean) |
 | 完全可分 | 每个正集包含恰好 𝔠 个完整成员，因而全族大小也是 𝔠。 | [CompletelySeparable.many](../InfinitaryCombinatorics/MAD/Abundance.lean) |
 
+### 解析 AD 族
+
+[Analytic](../InfinitaryCombinatorics/MAD/Analytic.lean) 中的 `adCodes` 以 z ∈ 2^ω 编码 {n | z(n) = 1}。`adCodes_analytic_iff_closed_projection` 把 Mathlib 的 `MeasureTheory.AnalyticSet` 与 2^ω × ω^ω 中闭集的投影双向对接，允许空族。对任意解析 AD 族，`analytic_nowhereMAD` 从**每个**正集 s 中取出无限 t ⊆ s，使 t 与族中每个成员只有有限交。因此 I(A) 是 Fréchet（`analytic_frechet`），无限 MAD 不可能是解析集，更不可能是 Borel 集（`not_mad_of_analytic`、`not_mad_of_borel`）。
+
+证明使用选择公理。为给定 s 取包含 s 且与 I(A) 不交的超滤。对连续参数空间删去能由可数个超滤小集逐成员覆盖的开片（`Analytic.closed_core`）。若闭核非空，核上每个非空开片的支撑都属于超滤。在核的平方上，由 Baire 定理，具有无限交的参数对稠密（`Analytic.dense_infinite_inter`）。AD 性与连续性迫使整个核取常值，和支撑属于超滤矛盾。所得可数包络只保证在超滤对偶中小，并非在 I(A) 中小。`Analytic.escape` 对包络的补集与 s 使用可数伪交，再与 s 取交。这不是对无选择公理的树证明的形式化。
+
+### 函数族的迹与局部逃逸
+
+[Raghavan，§§1–2](https://arxiv.org/pdf/0711.4400#page=3) 的约定 3、定义 5–9、引理 5–7、定理 3 及推论 1–3。名称在 `MADTheory` 中。
+
+- `EDTrace` 的 `edTrace` 在每个完整函数图上取无限交切片，以 `MaximalOn` 检验极大性。切片族可有限，不要求通常 MAD 的无限族前提。`mem_edTrace_iff_agreement` 与任意无限限制上的命中等价。`vanDouwen_of_trace_hits` 只要求迹中有命中全部无限部分函数的测试族。`StronglyMADED.partial` 用两个不同的旧函数填满定义域以外的部分，得到所有正部分函数的同一见证。
+- `EDLocal` 的 `trivial_trace_iff_graph_nowhereMAD` 对任意 ED 族给出平凡迹与图族局部逃逸的等价。若活跃图无限，`splice_active_graphs` 在不同输入处拼接可数多张图，每张用无限次；若有限，直接删去它们。这里的理想只由函数图和有限集生成，不加垂直线。
+- `EDAnalytic` 从 Baire 空间连续编码到 Cantor 空间，调用解析 AD 定理。`analytic_graph_escape` 对任意正的点对集合成立，不限于部分函数。解析 ED 族的迹平凡；Van Douwen 和强 MAD 函数族均不解析。普通极大 ED 不在排除范围内，参见 [Horowitz–Shelah](https://arxiv.org/abs/1605.07123)。
+
 ### 可复用步骤
 
 1. [Bookkeeping](../InfinitaryCombinatorics/MAD/Bookkeeping.lean) 在 𝔠 的初始序数上枚举任务，保留两两关系和向上持久的结论。控制每一步的既有族大小无需 𝔠 正则。
 2. [Escape](../InfinitaryCombinatorics/MAD/Escape.lean) 在无穷交迹少于 𝔞 时抽取正交子集。[Tight](../InfinitaryCombinatorics/MAD/Tight.lean) 在 𝔟 以下用一个共同上界同时对角化。
 3. [块分裂](../InfinitaryCombinatorics/MAD/BlockSplitting.lean) 与 [正分裂](../InfinitaryCombinatorics/MAD/PositiveSplitting.lean) 给出长度 𝔰 的统一分裂序列。[新分支](../InfinitaryCombinatorics/MAD/SplitBranch.lean) 使用每个旧成员至多排除一条分支的事实。[正对角集](../InfinitaryCombinatorics/MAD/PositiveDiagonal.lean)、[指标上界](../InfinitaryCombinatorics/MAD/SplitCofinality.lean) 和 [早期迹计数](../InfinitaryCombinatorics/MAD/EarlyTraces.lean) 使 [node_escape](../InfinitaryCombinatorics/MAD/NodeEscape.lean) 得到新的正交成员和未用节点。最后一步用到 𝔰 ≤ 𝔞，未覆盖 𝔞 < 𝔰 < ℵω。
 
+### 部分余有限轨道
+
+[Guzmán §5](https://doi.org/10.1017/jsl.2023.25) 的定义 35、44 采用部分单射。这里以空词表示恒等，负字母只在像上有定义。以下均在 `MADTheory.Orbit` 中：
+
+* `OrbitPoint` 将趋于无穷的序列按最终相等取商。`finite_inter` 把有限交等价为不存在共同的点，`on_image` 在非满射情形也成立。
+* `OrbitWord` 定义约化词、部分图与作用，`path_iff` 和 `agreement_iff` 将点上的计算还原到自然数上的同一个词。
+* `OrbitFamily` 中 `free_iff` 精确刻画任意两个不同约化词的有限重合。`Good` 另要求不同路径不能把种子相连，是比定义 44 更强的充分条件。`Good.family_ad` 给出所有**无限**像组成的几乎不交族；`orbit_orthogonal` 证明引理 45。`Covers.separable` 和 `Covers.maps` 给出引理 54 的完全可分性和作用于生成元的单射，后者可接入 Katětov 齐一性判据。
+
+不假设逆像保持无限；这里尚不构造满足覆盖条件的轨道系统。
+
+### 稀疏延拓
+
+[Guzmán §5，定理 55](https://doi.org/10.1017/jsl.2023.25) 的后继步采用直接的 𝔟 论证。`OrbitScale` 中的 `MADTheory.Orbit.bounded`同时控制旧单射及其逆向，旧路径的两个端点彼此只相差有界次迭代。`thin_rows` 在每个给定无限行里选无穷多点，同时让每个比较等价类至多包含一个像点。新单射严格提升比较类。若新词形成非空约化周期，`Free.insert_fast` 证明两次返回必落在同一个像点，因而可以严格缩短周期，矛盾。
+
+`Good.orthogonal_shift` 仅要求生成元数小于 𝔟；`Good.positive_shift` 与 `Good.positive_seed` 要求种子数也小于 𝔟。后者直接处理任意可数列正集，无需先验不交。`Good.orthogonal_rows` 给出逐行子集的并。这里使用强不变量，未声称一般 non(𝓜) 阈值的命题 46。
+
+### 同一轨道族的连续统递归
+
+`OrbitLimit` 中的 `MADTheory.Orbit.Good.past`把一个词的全部字母和两个种子放在同一阶段复核。由 `Good.advance`，正集里可以加入新单射，之后仍为正的各行再用同一个种子无限命中。已经变小的行在更大理想中依然小。整个递归不需要 𝔠 正则。
+
+[定理 55](https://doi.org/10.1017/jsl.2023.25) 的构造部分：`tight_orbit_extension` 在 𝔟 = 𝔠 下，把任意大小小于 𝔠 的无限 AD 族扩成大小 𝔠 的 tight、完全可分 MAD 族。每个最终正集包含一个单射的像；该单射把每个最终生成元拉回小集，包括后加入的成员。它也给出单成员同时命中以及包含在各行并集内的保证。Katětov 极大性的最后一步要配合齐一性判据。
+
+### Mathias–Příkrý 力迫与旧 MAD
+
+[Chodounský–Guzmán，第 2–3 页及命题 70 前](https://www.matmor.unam.mx/~oguzman/MAD%20survey.pdf#page=3)，[Brendle 等，命题 22 前](https://arxiv.org/pdf/2206.14936#page=9)，[Guzmán–Hrušák–Martínez-Celis，§1](https://www.matmor.unam.mx/~michael/preprints_files/GuzmanHrusakMartinez.pdf#page=1)。使用生成理想 I(B) 的对偶滤子，不是任意正集作储备的版本。命名空间 `Forcing.MadMathias`。
+
+- `MadMathias`：有限茎和其上方的储备，均位于给定的 u 内。储备在 u 中余小；`normalize` 把给定储备收窄到茎上方。相同茎构成中心集，故 σ-中心，布尔完备化满足 ccc。`possible` 精确读出每个条件可能加入的点。
+- `MadMathiasImage`：茎并名字在 u 内，恰在 u 正时无穷。对任意旧集 s，`finite_iff` 与 `meets_iff` 分别判定与 s 有限交、无穷交的真值为顶，判据是 u ∩ s 属于、不属于 I(B)。`destroys` 因而给出破坏旧 MAD 的具体名字。
+- `MadMathiasReduction`：对任意旧函数 f，像与 s 有限交当且仅当去掉 s 的一个有限子集后，逆像在 u 上小。u = ℕ 时，额外要求有限集逆像小（或有限）分别得到 `katetov_iff` 和 `katetovBlass_iff`。无纤维条件且目标 A 是 MAD 时，`image_iff_local_reduction` 恰需在 u 的某个正子集上有约化。这里只刻画地模函数给出的直接像，不涵盖任意名字，也未由 ccc 推出保不支配性。
+
+### Shelah–Steprāns：同时选取与力迫保持
+
+- [Brendle–Guzmán–Hrušák–Raghavan](https://arxiv.org/pdf/2206.14936)，定义 7、命题 12、引理 17、命题 30(3) 的 SS → Random、Cohen 两项。这里不涵盖 Sacks 或 fin×fin-like 假设。
+- `MAD/ShelahSteprans`：`SetIdeal.FinPositive` 要求对每个小集有一整块与之不交。`ShelahSteprans.select_nat` 的有限打包给出 `simultaneous`，即对任意可数多行，**同一**小集逐行包含无穷多块。经单点块与 `ss_iff_generated` 得到 `SS.tight`、`SS.mad`（还需无穷 AD）。
+- `Forcing/RandomMad`：`Random.finite_cut` → `hitTests_positive` → `simultaneous_small`。对任意有限测度、非零布尔条件及可数多正集名字，找同一旧小集，在原条件下与各名字交无穷；不要求独立性。`mad_below_of_ss` 排除任何条件下的新正交无穷集，`ground_mad_of_ss` 同时给出 AD 与极大性。`Cohen.preserves_ss_mad` 复用 tight 保持。均不声明新模型中的最小基数。
+
+### 从指定的 AD 族扩张到 Shelah–Steprāns MAD
+
+`MAD/ShelahStepransExtension.lean`：[Brendle–Guzmán–Hrušák–Raghavan 命题 45](https://arxiv.org/pdf/2206.14936#page=15)。`ss_escape` 把有限集提升的正族无重复枚举；避开每个旧成员的块指标构成中心族，故 < 𝔭 个约束时可选无穷多个不同块，其整并与所有旧成员几乎不交。`ss_extension` 在 𝔭=𝔠 下扩张任意大小 < 𝔠 的无限 AD 族。每个正块族都有一个实际成员包含其中无穷多块且不超出其并，故同一 MAD 完全可分、大小为 𝔠。例子直接接入 Random 保持；不据此声称 raving。
+
+### MAD 理想在 Katětov 序中的位置
+
+- `MAD/FiniteSquare`：[Kwela，命题 2.5(b)、2.6 的 Fin² 项](https://mat.ug.edu.pl/~akwela/papers/Unboring_ideals.pdf#page=5)。Fin² 是只有有限多个无穷截面的集合组成的理想。对可数底集上的真理想 J，Fin² ≤K J、Fin² ≤KB J、Fin² ⊑ J 和 J 不是弱 P 理想等价。`CopyBelow I J` 用双射把 I 的小集拉回为 J 的小集，不要求反方向。[Brendle 等，引理 9、10](https://arxiv.org/pdf/2206.14936#page=4)：Fin² 是 SS，SS 沿 ≤K 向上传递。
+- `MAD/Katetov`：[Guzmán，导言与引理 10、11](https://doi.org/10.1017/jsl.2023.25)，[Chodounský–Guzmán，命题 33 前](https://www.matmor.unam.mx/~oguzman/MAD%20survey.pdf#page=11)。`positive_diagonal` → `generated_weakP_local` 处理所有正集限制；`exists_equiv_almostMatching` 与有限迹给出双射上界。`mad_sandwich`：Fin ⊑ I(A) ⊑ Fin²，两处反向连普通 Katětov 约化都不成立。`small_mad_extension`：每个含有限集的真 tall 理想中，任意由小集组成的 AD 初始族都可扩张为小集组成的 MAD，故这些 MAD 理想在 tall 理想中共初。这里不主张 Katětov 极大性或顶元。
+
+### 强 Katětov 映射与正集限制
+
+- [Guzmán，定义 6、20，引理 10(6)、15、21、22(1–3)、26，定理 25](https://doi.org/10.1017/jsl.2023.25)。`MAD/StrongKatetov`：若 I(A) ≤K I(B)，则 |B| ≤ |A|，紧性和弱紧性从 A 传给 B。若 A 弱紧，`finite_positive_images` → `strong_repair` 只改一个 I(B) 小集就可令小集的正向像也小，无需替换 B。强约化不是全局有限对一。任何 Katětov 顶元的大小都等于 𝔞，不预设顶元存在。
+- `MAD/KatetovRestriction`：`traceFamily_ideal` 把实际子类型上的无限迹生成理想与原理想限制对应起来。对偶滤子中的限制保留双向强约化。正集中至少有 𝔞 个无限迹；丢掉各纤维的可数多例外迹，得到 Mathias 的局部常值或单射定理，以及 `kb_trace`。若 A 弱紧，对任意指定的 I(B) 正集还可将原映射限制成一个正子集上的单射强约化，其与像上的两个限制理想同构（`WeaklyTight.equiv_trace`）。不是说两个族本身同构。
+
+### Katětov 极大性与齐一性
+
+[Guzmán §5，定义 29、命题 30](https://doi.org/10.1017/jsl.2023.25)：顶元在所有对象之上；极大元只要求其上方的对象都与它等价。齐一性指每个正限制与原理想 Katětov 等价，限制的底集是该正集本身。
+
+`KatetovMaximal.uniform` 显式重标记正限制以便应用 ω 上的极大性。反向对弱 tight 族成立：`WeaklyTight.reverse_trace` 从给定约化及任一正集取子集，使原映射的像给出反向约化的正限制。配合齐一性，得到 `WeaklyTight.maximal_iff_uniform`。构造时可用 `uniform_of_generator_maps`，只需检查单射把生成元拉回小集。本模块不证明定理 55 的递归存在性。
+
+### 𝔟 = 𝔠 下的 Katětov 极大扩张
+
+[Guzmán，定理 55](https://doi.org/10.1017/jsl.2023.25)：`tight_katetov_generic` 对每个大小 < 𝔠 的无限 AD 族给出一个 tight 且 Katětov 极大的 MAD 扩张。这里的“泛存在”是任给小种子均可扩张，不指力迫泛性。极大只要求更高的 MAD 理想能反向约化，而不是在所有 MAD 理想之上。
+
+在 `tight_katetov_extension` 中，`Orbit.tight_orbit_extension` 给出同一个族及全部生成元拉回；`uniform_of_generator_maps` 将其升级为每个正限制上的齐一性，再由 `Tight.maximal_iff_uniform` 得极大性。同一族大小 𝔠、完全可分；对可数列正集，可以挑一个成员留在并集内并与每一行无限相交。`Orbit.Covers.uniform` 独立给出引理 54。
+
+### Tight 扩张的精确门槛
+
+[tight 的泛存在，推论 3.4](https://doi.org/10.1017/jsl.2016.54) 与 [tight 且 Katětov 极大的泛存在，推论 58](https://doi.org/10.1017/jsl.2023.25) 分别为 `tight_generic_iff` 和 `tight_katetov_generic_iff`。二者都等价于 𝔟 = 𝔠。不把单个族的存在混同于所有小种子的可扩张性。
+
+`tight_obstruction_rows` 直接给出大小恰为 𝔟 的无限 AD 族及一列行。每一行在任意 AD 扩张中仍为正集，但没有一个生成理想成员能与所有行无限相交。关键是让每个阻断集在当前活动行覆盖到下一活动行的函数上界；删掉有限个例外后，选择子的运行最大值将支配整个无界族。这个必要性证明不依赖 Cohen 保持定理。
+
+### 正交行与 Cohen 不可毁灭性的泛存在
+
+[Guzmán-González、Hrušák、Martínez-Ranero、Ramos-García，命题 3.1、定理 3.2](https://doi.org/10.1017/jsl.2016.54)。`orthogonal_rows_tfae` 对 κ ≤ 𝔠 给出六项等价。规定需命中的行无限；κ > 𝔠 时没有大小为 κ 的 AD 族，不作真空逆推。若 𝔟 ≤ κ ≤ 𝔠，`TightGrid.local_obstruction` 能在给定的可数列两两不交无限行上造出大小 κ 的 AD，每个正交集至少漏掉一整行。
+
+`cohen_indestructible_generic_iff`：每个大小 < 𝔠 的无限 AD 均可扩为 Cohen 不可毁灭的 MAD，当且仅当 𝔟 = 𝔠。这里用一个 Cohen 实数的实际布尔完备化。`cohen_indestructible_iff_local` 核对任意条件和任意名字；`cohen_obstruction` 给出一个大小 𝔟 的种子和同一个无穷名字，强迫它与每个地模 AD 扩张中的每个成员交有限。证明在稠密初段序列的各组后继行上放置局部阻断族，直接读布尔值；不把这里的证明当作原文中关于 ℚ 上无处稠密理想的另一个等式。
+
+### 弱 tight 的 WT 判据
+
+`MAD/WeakTightIdeal`、`WeakTightTest`、`WeakTightBorel` 形式化 [Brendle–Guzmán–Hrušák–Raghavan](https://arxiv.org/pdf/2206.14936#page=10) 定义 23(3)、25，命题 26、引理 27、推论 28。WT 的每列均为 Fin²-小，且只有有限多列无穷。实证其 Borel 编码和弱 P 性，故 WT 严格低于 Fin²。
+
+对无穷 AD 族 𝒜，弱 tight 等价于 I(𝒜) ≰K WT。反向用全体行上的单射选取，允许原测试集相互重叠；有限迹时另取正交尾，故无需先假设极大性。失败时甚至可给出双射单向约化，不是理想同构。仅测试 Borel 理想的 Fin²-like 条件就足以推出 𝒜 弱 tight；并非对任意理想作此断言。
+
+### 强 tight 与 raving
+
+`MAD/StrongTightIdeal` 和 `MAD/Raving` 对照 [Brendle–Guzmán–Hrušák–Raghavan](https://arxiv.org/pdf/2206.14936#page=7) 定义 18、引理 20(1–2) 及 [Chodounský–Guzmán](https://www.matmor.unam.mx/~oguzman/MAD%20survey.pdf#page=18) 定义 53、71 和引理 72。强 tight 的各行可以是小集，但每个旧小集只准模有限包含有限多行；结论是每行命中**一点**。只有普通正集测试才通过遍历所有尾部得到逐行无穷交。raving 的最终命中版本允许有限多空行，在各行非空时等价于逐行包含一个有限块，不能把空行与含空块的行混为一谈。
+
+对含所有有限集的真理想，raving 同时推出 Shelah–Steprāns 和强 tight，两者各推出 tight，进而弱 tight 并排除 WT 约化。raving 和 tight 沿 Katětov 向上传递，强 tight 在这里用 Katětov–Blass；强 tight 不是函数族的 strongly MAD。
+
+### 强 tight 的有限重数刻画与 Katětov 传递
+
+`MAD/StrongTightRows` 证明 [BGHR](https://arxiv.org/pdf/2206.14936#page=8) 引理 19。每行选择一个父 MAD 成员，只要求每个成员被用有限次，不能要求全局单射。证明将每行压成可数样本，再极大化按行号截断的编码；对任意 AD 族还可把未被无限迹覆盖的行单独处理，获得每个小集只有有限多行与之无穷交的细化。
+
+`MAD/StrongTightKatetov` 证明引理 20(3)。任意 Katětov 映射可使某些行变成有限集，但在细化后只有有限多个这种例外：在每个例外行内部取无限纤维，用源理想的 tall 性检测，最后只补有限个点。证明只要求源理想容许且强 tight、目标由 AD 族生成，不把一般 Katětov 映射当成有限对一。
+
+### 强 tight 的基数界与扩张
+
+`MAD/StrongTightBounds` 和 `MAD/StrongTightExtension` 对应 [BGHR](https://arxiv.org/pdf/2206.14936#page=13) 命题 39、引理 46、命题 47。强 tight MAD 的大小至少为 𝔡：按有限多父成员之并定义末迹函数，逐行尾截同时消去有限误差和无穷迹例外。反向扩张先做有限重数的行细化；在 |A| < 𝔟 时，每个旧成员各自只有有限多例外行，其余各行的最后相交点可模有限同时上界化。取超过该界且随行号逃逸的选择，得到无穷正交集。
+
+故 𝔟 = 𝔠 时每个大小 < 𝔠 的无穷 AD 种子均可扩成大小 𝔠 的强 tight、完全可分 MAD，每个强测试都有族中真实成员作见证，且该成员包含于各行之并。原文的 𝔭 上界和 𝔭 = 𝔠 由 𝔭 ≤ 𝔱 ≤ 𝔥 ≤ 𝔟 接入。不是对 raving 的存在性断言。
+
+### 一次扩张同时满足两类测试
+
+`MAD/SimultaneousExtension.lean` 的 `MADTheory.simultaneousSSStrong` 把
+[Brendle–Guzmán–Hrušák–Raghavan 的命题 45 与 47](https://arxiv.org/pdf/2206.14936#page=15)
+所用的两种扩张步骤编入**同一次递归**。假设 𝔭 = 𝔠，给定大小小于 𝔠 的无穷 AD 族，
+得到包含它且大小为 𝔠 的完全可分 MAD 族 D。对最终的 I(D)，每个强紧性测试都由 D 的
+某个成员逐行命中，每个正有限块族都有 D 的某个成员包含其中无穷多个整块；
+两类见证各自包含在相应的并集内。这里的联合结论是对两个构造的应用，不是对原文的逐字引用。
+例子把同一 D 代入 Cohen 和有限测度随机力迫的单次保持结论，不涉及两者的乘积或迭代。
+
+### Shelah–Steprāns 性与理想的开覆盖
+
+`MAD/SSHurewicz` 形式化 [Brendle–Guzmán–Hrušák–Raghavan](https://arxiv.org/pdf/2206.14936#page=9) 定义 21 的两种有限选择与命题 22。由彼此不交的有限子族给出列选择；对每个理想小集，存在固定一列最终避开它。第 n 行只需取前 n+1 列。
+
+`MAD/IdealCovers` 在 Cantor 空间的实际理想编码上处理任意环境开覆盖。`SetIdeal.selectCodes_iff` 把一次有限选择按指定行集的覆盖性质化为有限块选择。对真理想，这分别给出 Menger 与 Hurewicz 的充要条件；后者等价于每一点最终被每行覆盖。`SS.hurewiczCodes` 将结论用于无穷几乎不交族。覆盖论证参考 [Chodounský–Repovš–Zdomskyy](https://arxiv.org/pdf/1401.2283#page=3) 的紧性方法，采用理想而非对偶滤子的记法。此处不以组合定义代替力迫结论。
+
+### Mathias 力迫的保无界性
+
+`Forcing/MadMathiasReading`、`MadMathiasBlocks` 和 `MadMathiasPreservation` 在同一个 Mathias–Prikry 完备布尔代数中证明 [Chodounský–Repovš–Zdomskyy](https://arxiv.org/pdf/1401.2283#page=7) 引理 1.3、定理 1.4 的生成理想版本。对任意真生成理想，理想编码子空间为 Hurewicz，当且仅当此力迫几乎有界，当且仅当它保持每个地模无界族。无限指标集在地模函数之后选取；截断比较在指标集外填零。这里不是 ω^ω-有界性的断言。
+
+正向按每个有限茎统一控制所有余集；反向由任一正块列构造一个布尔分割名字，同时最终支配每个旧小集的首个避让端点函数。`ss_preserves_and_destroys` 表明：无穷 AD 族满足 SS 时，同一 σ-中心力迫保留所有地模无界族，却破坏该 MAD 族的极大性。
+
+### Canjar 判据与对偶滤子
+
+`Forcing/MadMathiasCanjar` 用同一 Mathias 有限茎读取及首端点名字证明：真生成理想的 Menger 性当且仅当其对偶滤子的 Mathias 力迫不加支配实。若有限选择失败，一个名字以布尔值顶支配所有旧函数；若成功，每个名字都被某个固定旧函数以布尔值顶逃开。这比保持所有旧无界族的要求弱，不把 Menger 与 Hurewicz 混同。
+
+`Forcing/MadMathiasFilter` 证明真自由滤子的余集条件与原力迫完全一致；利用逐位取反把环境开覆盖在理想编码与滤子自身编码之间双向搬运。因此 [Chodounský–Repovš–Zdomskyy](https://arxiv.org/pdf/1401.2283) 定理 1.1、1.4 的滤子原述不再要求给定 AD 生成族。
+
+### Mathias 力迫中的旧分裂集
+
+`Forcing/MadMathiasSplit` 在原完备布尔代数中处理任意子集名字，仅读取其无穷部分。对小于 𝔟 个名字有同一列旧区间，使每个名字在其无穷部分都与任意旧无穷子列的区间并无穷相交；取奇偶子列即得同一个旧分裂集。这用的是 Hurewicz 选择，不只是 Menger 选择。`shelah_steprans_mathias` 把 [Chodounský–Guzmán](https://www.matmor.unam.mx/~oguzman/MAD%20survey.pdf#page=18) 命题 70 的各项接在一起：同一 σ-中心力迫满足 ccc，不加未被旧集分裂的无穷集、不加支配实且几乎有界，保持所有旧无界族，但由泛实本身破坏原 MAD 的极大性。没有迭代假设或迭代结论。
+
+### 可数逼近与 raving 扩张
+
+`MAD/RavingPacking.lean` 提取 [Brendle–Guzmán–Hrušák–Raghavan 命题 34](https://arxiv.org/pdf/2206.14936#page=13) 和 [Chodounský–Guzmán 命题 74](https://www.matmor.unam.mx/~oguzman/MAD%20survey.pdf#page=18) 的可数对角步骤。对通用 γ 序列，选出的整块最终避开每个旧成员。整并若有限，则已在理想内，不能当作新的无穷成员。
+
+`MAD/RavingExtension.lean`：CH 下，每个可数无穷 AD 种子都可扩张到同一大小为 𝔠 的 raving、完全可分 MAD。用单点行避开越来越长的初段，排除仅有有限响应的可能。本模块只作地宇宙递归，不把它当成 P-MAD 泛族定理、参数化钻石或 𝔭=𝔠 的结论。
+
+### P-MAD 的泛族
+
+`Forcing/PMad.lean`、`PMadNames.lean`、`PMadRaving.lean`：[Brendle–Guzmán–Hrušák–Raghavan 命题 34](https://arxiv.org/pdf/2206.14936#page=13) 和 [Chodounský–Guzmán 命题 74](https://www.matmor.unam.mx/~oguzman/MAD%20survey.pdf#page=18)。以可数无穷 AD 族按反包含排序，证明其可数闭性，在已有 Boolean 完成中定义泛并的成员真值。`ground_cover`、`small_eq` 分别给出实数名的地面读取与生成理想有限并模有限的公式。对任意子集名证明极大性，对任意有限块行表名证明 `gammaValue X ≤ packedValue X`，不是仅对地面行或顶元强迫有效。此处不用 CH，也没有在地面假定存在泛滤子。
+
+### 基树与全称超空间判据
+
+- [BaseTree](../InfinitaryCombinatorics/MAD/BaseTree.lean) 依赖 `BaseTreeWidth`。`IsBase` 在 ([ω]^ω, ⊆*) 上按 𝔥 的初始序数分层。每层是极大反链，沿树严格模有限递减；`IsBase.ancestor_order` 识别一个节点的**全部**严格前驱，次序型正好是它的层号。每个节点有 𝔠 个直接后继，全树稠密。
+- `routing` → `split_requirement` → `exists_refining`：给定任意 𝔥 列稠密集，第 i 层的每个成员都模有限包含于第 i 个稠密集的某个成员。稠密集不必向下封闭。这里没有假定 𝔥 = 𝔠，得到 [Hrušák 等，定理 4.1](https://www.matmor.unam.mx/~michael/reprints_files/pseudocompactness_of_hyperspaces.pdf#page=5) 的 Balcar–Pelant–Simon 基树定理，参照 [Balcar–Doucha–Hrušák 定理 2.1](https://arxiv.org/pdf/1211.3350#page=4)；不含一般偏序类。
+- `fa_iff_cofinal`、`fa_iff_cardinal`、`all_hyperspaces_iff_cofinal`、`all_hyperspaces_iff_cardinal` 接上 [Guzmán 等，定理 2.4(c)](https://arxiv.org/pdf/2004.08760v1#page=4) 和 [Corral–Rodrigues，推论 16(7)](https://arxiv.org/pdf/2309.03405v2#page=15)。每个 MAD 的 Ψ 超空间伪紧，当且仅当 𝔥 = 𝔠 且**每棵**基树有共尾分支；也当且仅当 𝔥 = 𝔠 且每棵基树有势为 𝔠 的分支。分支定义为包含极大的链，不只是一个有穷相交性质的族。
+
+### 分配数与宽反链
+
+- [BaseTreeWidth](../InfinitaryCombinatorics/MAD/BaseTreeWidth.lean) 复用 `PsiForcingAxiom`、`PositiveDiagonal` 与 `Invariants.Cofinality`。对 ([ω]^ω, ⊆*)，`splitting_rows` → `wide_rows` → `allocation`：𝔥 行极大反链，每个无限集都与同一行内 𝔠 个成员无限交。每个无限集的 𝔠 种颜色在该行各取一个成员，所有配对所取成员两两不同。只用 𝔥 的正则性，不假定 𝔠 正则。参看 [Balcar–Doucha–Hrušák 定理 2.1 的宽度步骤](https://arxiv.org/pdf/1211.3350#page=4)；这里不要求这些行本身构成树。
+- `fa_height`：同时命中 𝔠 个稠密集的力迫公理蕴含 𝔥 = 𝔠。`bad_hyperspace_of_gap`：若 𝔥 < 𝔠，存在势为 𝔠 的 MAD 族，其 Ψ 空间的非空闭集 Vietoris 超空间不伪紧。由稠密集编码得到 [Hrušák 等，定理 4.2](https://www.matmor.unam.mx/~michael/reprints_files/pseudocompactness_of_hyperspaces.pdf#page=5) 的结论，非断言所有 MAD 族都给出反例。
+
+### Mathias 的快乐族
+
+[Happy](../InfinitaryCombinatorics/MAD/Happy.lean) 按 [Mathias 原文](https://people.math.wisc.edu/~awmille1/old/m873-09/bib/mathias-happy.pdf) 的定义 0.0–0.1 实现真自由理想的正集族。有限指标 u 的最大元在对角集 x 中，就要求 x 在该点之后的全部元素属于 V(u)，不要求整个 u 都在 x 中。空指标要求 x ⊆ V(∅)。`positiveBase_iff` 对接包括余有限集的生成滤子；`happy_iff_diagonal` 和 `happy_iff_successor` 给出下降列及命题 0.8 的函数刻画。
+
+对任意无限 AD 族，`generated_happy` 先用 `positive_diagonal` 取正伪交，再用 `positive_gaps` 按给定间距保持正性。MAD 的生成理想还是真、稠密（tall）而非素的（`mathias_mad`，命题 0.7）。`SetIdeal.Happy.ramsey` 在任一正集内对每个有限色的无序对染色给出正的齐性集。这里只在超滤的对偶理想上把快乐性与滤子的选择性等同。
+
+### 正集融合与解析 Ramsey 定理
+
+- [Mathias, *Happy families* (1977)](https://people.math.wisc.edu/~awmille1/old/m873-09/bib/mathias-happy.pdf)，§1 的实世界条件及定理 4.3、4.4、命题 4.6。这里使用 Lean 的选择原理和直接的两次融合，不用布尔值扩张，亦不主张降低公理强度。
+- [Galvin](../InfinitaryCombinatorics/MAD/Galvin.lean)：`SetIdeal.Happy.fusion` 同时处理各有限茎、编号不超过茎最大元的稠密要求；`Happy.galvin` 使给定有限集族在某个正子集上完全消失，或使每个无限子集有一个初段属于该族。
+- [Souslin](../InfinitaryCombinatorics/MAD/Souslin.lean)：`CompletelyRamsey` 固定原茎，仅缩小储备。由 `CompletelyRamsey.compl`、`Happy.ramsey_iUnion` 和 `Happy.ramsey_souslin` 得补、可数并及 Souslin 运算封闭。分支标签包含根且无需下降。第一次融合决定各节点在正储备上能否避开；第二次借 Galvin 把下一个可达节点落实到每个无限延续的有限初段。
+- [Silver](../InfinitaryCombinatorics/MAD/Silver.lean)：`Happy.analytic_ramsey` 对 Cantor 空间的实际解析谓词成立，空族也包括在内；由 Baire 空间连续参数化的有限输入/输出柱集构造 Souslin 表，不要求参数化一致连续。取 Fin 得 `SetIdeal.silver`。由 `frechet_of_ramsey`、`Happy.analytic_frechet`、`Happy.analytic_not_tall` 得 `MADTheory.mad_ideal_nonanalytic`：无限 MAD 族的**生成理想**既非解析也非余解析。此处判定的是理想而不是生成元族。
+- 量词：对每个正集 x 和每个有限茎 s，有正集 y ⊆ x；对 y 的**所有无限子集** z（包括理想中的无限集），s ∪ z 同侧。允许先将 x 中不超过茎的有限初段去掉。
+
+### 形成 MAD 族需要多少个解析块？
+
+[Y. J. Castro 与 O. Guzmán, *How many analytic sets are needed to form a MAD family?*](https://www.matmor.unam.mx/~oguzman/many%20analytic%20MAD.pdf)（2025-04-17），定义 1–2、定理 3。这里块可以相交，只要求总并是本库意义下的无限 MAD 族；解析性按 Cantor 空间中的实际集合判定。
+
+- [Neighbour](../InfinitaryCombinatorics/MAD/Neighbour.lean)（定义 10、引理 14）：`Next`、`hat`、`hat_almost` 编码递增枚举中的相邻对，证明有限改动只造成有限差。开参数域内的无限命中测试 `hit_analytic` 由 Borel 关系投影得到。
+- [HitCore](../InfinitaryCombinatorics/MAD/HitCore.lean)（引理 13、子断言 16–17）：`uniform_thinning` 用 Silver 和 Fin 上的融合同时决定可数基上的全部命中测试；`separated` 用 Baire 定理给两片非空开集间的统一有限交界。取真实命中参数的闭包作核，结合二元 Ramsey 得 `witness_unique`；无需假定无叶树良基。
+- [AnalyticCover](../InfinitaryCombinatorics/MAD/AnalyticCover.lean)（断言 15、定理 3）：`Neighbour.avoid_dense` 对 ⊆* 直接给稠密开集，`Neighbour.hit_null` 保留任意有限茎，`analytic_cover_escape` 在总族的每个正集内给无限正交子集，故 `nowhereMAD_of_analytic_cover`。不需额外引入 Ramsey 零理想的覆盖数定理。
+- `distributivity_le_analytic_index` 是任意编号族的版本；`min_analytic_cover`、`min_borel_cover` 给出可达最小值，`analytic_cover_bounds` 得 ℵ₁ ≤ 𝔥 ≤ 𝔞(Σ¹₁) ≤ 𝔞(Borel) ≤ 𝔞。不可数性由证明推出，并未写入筛选条件。
+- 与原文的归约差别：有限多无限迹时复用 `escape_of_small_traces`；否则选互异迹行 Aᵢ，在给定正集 x 内取 e(i,j) ∈ Aᵢ ∩ x 且 e(i,j) > j。任一目标至多有一个例外行；因此无需将原族正规化成包含某个分割的族，也不必删除解析块。
+
+### 单次 Miller 与 Cohen 不可毁灭性
+
+[Brendle–Yatabe (2005)，定义 2.1.3、引理 2.2.3](https://www.matmor.unam.mx/~michael/preprints_files/brendle_yatabe.pdf#page=6)；
+[Chodounský–Guzmán (2021)，命题 21](https://www.matmor.unam.mx/~oguzman/MAD%20survey.pdf#page=9) 的 Cohen 推论。
+`Forcing.MadMiller` 在非空超完美树的 Boolean 完成中工作。有限串以最新项在左存储，序是子树包含。
+`reading` 从原条件下的无穷名字选出分裂骨架，每个地址附加强条件和不小于深度的命中点。
+`child_dense` 与 `Reading.sparse` 用真子树排除标记子骨架，允许命中早于下次分裂。
+`destruction_transfer` 将非零部分上的 Miller 破坏转成单个 Cohen 实数在顶元的破坏，有限界可依赖成员及条件。
+`of_cohen`、`preserves_tight` 给出 Cohen 不可毁或 tight 的 MAD 经受单次 Miller。
+这里没有断言所有无界实力迫的等价判据、任意迭代保持或完整的单射读名定理。
+
+### Miller 迹理想与 𝔡 界
+
+[Brendle–Yatabe (2005)，定义 2.1.3(2)、引理 3.1.2、推论 3.1.3](https://www.matmor.unam.mx/~michael/preprints_files/brendle_yatabe.pdf#page=17)；
+[Chodounský–Guzmán (2021)，定义 5、命题 21 和 32(2)](https://www.matmor.unam.mx/~oguzman/MAD%20survey.pdf#page=11)。
+`Forcing.MadMiller.trace` 以无穷多个初段落入给定集的分支族为准，证明最终有界等价于可数个逐点有界盒覆盖。
+`marked_of_positive` 一次删除全部有界锥，再从无界锥交替取标记与无穷分裂；结合读名得 Miller 破坏 ⇒ I ≤K tr(Kσ)。
+`dominating_le_of_reduction` 对任意约化证明 MAD 族大小至少 𝔡，单独处理沿枝标签有界的情形。
+因此 `of_lt_d` 在任意 Boolean 部分排除大小小于 𝔡 的 MAD 被单次 Miller 破坏。此界不要求 tight。
+
+### Miller 破坏的三个判据
+
+[Brendle–Yatabe (2005)，定理 2.4.6(i)、(v)、(vi)](https://www.matmor.unam.mx/~michael/preprints_files/brendle_yatabe.pdf#page=15)；
+[Chodounský–Guzmán (2021)，命题 21](https://www.matmor.unam.mx/~oguzman/MAD%20survey.pdf#page=9)。
+对 ℕ 上的可容许理想，`Forcing.MadMiller` 证明以下三者等价：
+单次 Miller 在某个非零部分破坏理想；理想 ≤K tr(Kσ)；每个加入无界实数的非平凡完备 Boolean 代数均在顶元破坏它。
+`digit_unbounded` 证明实际树偏序有这样的无界名。
+反向 `from_unbounded` 还保留同一局部条件，收集该名所有初段的标签。
+`trace_avoidance` 若失败，沿递降非零条件逐次决定一个坐标、一个超过固定界的晚坐标和一个高分初段，
+得到违背地模最终界的地模路径。没有假设递降列有非零下界。
+`mad_iff_trace` 在原生成理想上给出单次 Miller 不可毁的充要条件。范围是本库 `Type` 中的集合大小 Boolean 代数与名字，并非任意类力迫。
+
+### Miller 迹的正子域与单射判据
+
+[Brendle–Yatabe (2005)，定理 2.4.6(ii)–(v)](https://www.matmor.unam.mx/~michael/preprints_files/brendle_yatabe.pdf#page=15)。
+`Forcing.MadMiller` 对任意迹正域 W 和真正以 W 为定义域的函数证明
+`no_trace_iff_positive`、`no_trace_iff_positive_injective`、`no_trace_iff_injective`。
+先沿分裂树构造逐次超过任意给定界的路径，由此证明读出长度递增的标记保持迹小性。
+对 ℕ 上可容许理想的任意约化，`thin_injective` 先处理父地址再处理子地址，令每个新标签大于此前全部标签。
+因此在这个特定目标理想下，≤K、≤KB 与存在单射约化三者等价；这不是任意目标理想的结论。
+这里只证明迹的组合判据，Miller 力迫的反向构造不在本模块。
+
+### 单次 Sacks 力迫与紧 MAD 族
+
+`MAD.SacksCells` 和 `MAD.SacksTight` 复用 `Forcing.SacksFusion` 中的完善集偏序和布尔完备化。下列名称在 `Forcing.Sacks` 中。
+
+- `cell_reading` 从每位有限决定覆盖得到相对基本柱上的读名：若某一位在柱中可能为真，则可缩成使此位为真的非空子柱。并未假设 Sacks 偏序有可数稠密子集。
+- `Cell.realize` 始终在相对基本柱中再次融合。极限闭集含 Cantor 空间的单射像，故含非空完善集。不能仅由相对开稠就断定原条件强迫结论。
+- `hits_below` 对可数列正集名取同一个旧理想成员，使某个非零加强强迫逐行无限相交。`hits_value` 对整个条件成立，但旧见证置于布尔上确界之内。`no_orthogonal` 排除正交破坏。
+- `preserves_tight`、`mad_below`、`preserves_mad` 用生成理想处理有限并与有限误差。`mad_of_tight` 和 `mad` 分别从大小至多 ℵ₁ 的紧 MAD 和 CH 得到 `MADValue Algebra ℵ₁` 的上下界。
+
+文献对应：[Brendle–Guzmán–Hrušák–Raghavan，命题 30(3)](https://arxiv.org/pdf/2206.14936#page=11) 的 Shelah–Steprāns 理想对单次 Sacks 力迫不可毁灭这一支，只需把单点有限集族的可数同时命中结论交给 `no_orthogonal`。本模块直接以理想紧性为前提，不另设 SS 定义，不含一般 fin×fin-like、初等子模型强保持或迭代结论。
+
+### 单次 Sacks 与连续统界
+
+[Brendle–Yatabe (2005)，定理 2.4.5(i)、(v)](https://www.matmor.unam.mx/~michael/preprints_files/brendle_yatabe.pdf#page=14) 的破坏到迹约化方向，
+以及 [Chodounský–Guzmán (2021)，命题 32(1)](https://www.matmor.unam.mx/~oguzman/MAD%20survey.pdf#page=11)。
+`Forcing.Sacks.trace_reduction` 从任意非零 Boolean 部分的破坏名出发，
+目标迹小指无穷次访问的分支至多可数，而非闭包的分支至多可数。
+由相对柱集读出、融合与 Borel 不可数集的完美子集，得到连续标号所需的读出域。
+Boolean 覆盖不必是逐点覆盖；每一层漏掉的点单独证为至多可数。
+`continuum_le_of_reduction` 把全部分支按旧成员用可数集覆盖，另计有界标号的例外。
+`of_lt_continuum` 因此排除在任何非零部分破坏大小小于 𝔠 的 MAD，不假设 𝔠 正则或家族 tight。
+
+### 加入新实数的判据
+
+[Brendle–Yatabe (2005)，定理 2.4.5(i)、(v)、(vi)](https://www.matmor.unam.mx/~michael/preprints_files/brendle_yatabe.pdf#page=14)；
+[Chodounský–Guzmán (2021)，命题 20](https://www.matmor.unam.mx/~oguzman/MAD%20survey.pdf#page=9)。
+`Forcing.Sacks` 对 ℕ 上的可容许理想证明：单次 Sacks 在某个非零部分可毁、可约化到二叉树可数迹、
+以及每个加入新二进实数的非平凡完备 Boolean 代数都在顶元破坏它，三者等价。
+`from_new_real` 保留加入实数的同一局部条件。对例外分支逐条要求不同，
+由有限相容的决定构造一个地模分支，不取可数非零下界。
+`of_cohen` 在单次普通 Cohen 名中读取“该位是否为零”，得到新二进实数。
+由此同一个 Cohen 不可毁 MAD 在单次 Sacks 下也不可毁，无需 tight。
+名字和 Boolean 代数均在本库的 `Type` 内；不声称任意迭代保持。
+
+### Sacks 迹的正子域与单射判据
+
+[Brendle–Yatabe (2005)，定理 2.4.5(ii)–(v)](https://www.matmor.unam.mx/~michael/preprints_files/brendle_yatabe.pdf#page=14)。
+`Forcing.Sacks` 中的 `no_trace_iff_positive`、`no_trace_iff_positive_injective` 和
+`no_trace_iff_injective` 分别保留任意正子域上的任意函数、单射，以及全域单射。
+正子域 W 上的函数以 W 为实际定义域。`visits_perfect` 在无限次访问 W 的分支中取完美集，
+`thin_trace` 在其上递归选择带标记的互不交子片，每次使标签大于所有先前标签。
+这样，原迹小集的逆像仍为迹小集。对 ℕ 上可容许理想到 Sacks 迹的约化，
+≤K、≤KB 与存在单射约化等价；这不是任意目标理想的结论。
+这里只处理迹的组合判据，逆向力迫构造另列。
+
+### 强 MAD 函数族的构造
+
+- [EDStrong](../InfinitaryCombinatorics/MAD/EDStrong.lean) 对应 [Raghavan，定义 1–2、引理 14、定理 15](https://dilip-raghavan.github.io/Papers/svmadfund.pdf#page=9)。`ed_simultaneous_extension`：只要旧 ED 族大小小于 𝔟，对任意可数列避开旧族的函数，存在同一个与旧族最终不同的全函数，与每个测试函数在无穷多处相等。先把图编码为自然数集，以 `simultaneous_escape` 取正交见证，再用 `splice_active_graphs` 和备用图补全为全函数。
+- `stronglyMADED_extension` 和 `stronglyMADED_of_b_eq_c`：𝔟 = 𝔠 时，任一大小小于 𝔠 的 ED 族（包括空族）都可扩成大小 𝔠 的强 MAD 函数族。`ed_schedule` 逐步保持由有限子族检验的条件，不要求 𝔠 正则。示例将**同一族**接到部分函数测试、含垂线的图 MAD 及非解析性。避开条件本身只计有限个旧函数图与有限误差，不加入垂线。不声称此处给出强 MAD 集族、very MAD 函数族或力迫模型。
+
+### 强 MAD 函数族中的解析子族
+
+- [EDPerfect](../InfinitaryCombinatorics/MAD/EDPerfect.lean) 证明 [Raghavan 推论 38](https://dilip-raghavan.github.io/Papers/svmadfund.pdf#page=19) 并给出更强的表述：强 MAD 函数族中的**任意**解析子族都是可数的，因此没有非空完美子集。此前排除的是整个族为解析集，不能直接应用于可能不极大的子族。
+- 这里用任意 Polish 参数化的闭核和 Baire 范畴定理直接证明，不假设参数化单射，不把这个证明当作 Cohen 保持定理。对每个无限子族，`group_hits` 只要求任意晚的坐标上有某个成员与同一旧函数一致；成员可以随坐标变化。
+
+### Borel 极大最终不同函数族
+
+`MADTheory.exists_borel_maximalED` 证明 Baire 空间中存在大小为 𝔠 的 Borel 极大最终不同函数族，对应 [Horowitz–Shelah，定理 1](https://arxiv.org/abs/1605.07123)。这里要求击中每个**全**函数，而不是每个无限部分函数。
+
+证明采用 [Schrittesser，§§2–3](https://arxiv.org/pdf/1703.01806#page=4) 的末端点构造。`EDCoherence` 给每个实数分配几乎不交的奇数地址。若末端点有限，`BorelMED.untangled` 沿递增相容链拼出同一分支；若末端点无限，它们与任何前缀编码至多一致一次。`BorelMED.modify` 只在后一种情形修改末端点。偶数地址仍可读回输入，故可用 Lusin–Souslin 定理证明像集为 Borel 集。不主张有效 Borel 等级或无选择公理的元理论结论。
+
+### 从 Borel 族到同势闭族
+
+`MADTheory.closed_lift_maximalED` 把任意 Borel 极大最终不同函数族提升为同势的闭极大最终不同函数族；`exists_closed_maximalED` 给出大小为 𝔠 的实例。这里的闭性是 Baire 空间的乘积拓扑闭性。
+
+`ClosedWitness.of_borel` 先给 Borel 集建立闭关系，每个非空纤维恰含一个见证。可数并用首次成功的指标保证唯一。随后借用 [Schrittesser §4，Lemma 4.1](https://arxiv.org/pdf/1703.01806#page=6) 的奇偶编码思路：偶数位保留原函数以保证极大性，奇数位编码函数与见证的成对前缀。连续左逆证明编码像闭；不同函数的有限分歧前缀排除后续奇数位相等。此处不主张逐级计算有效 Borel 复杂度。
+
+### 𝔰 ≤ 𝔟 时的完全可分弱紧族
+
+- [Mildenberger–Raghavan–Steprāns，定理 6](https://arxiv.org/pdf/1204.1810#page=3)。`MAD/ColumnSplitting` 的 `ColumnSplitting.bound` 与 `exists_minimum_columnSplitting` 合给 𝔰_{ω,ω} = 𝔰：两侧各无穷命中无穷多行，两批行无需相同。不同于逐行都要分裂的 `OmegaSplitting`。在 𝔰 < 𝔟 时用公共截尾函数；在 𝔟 ≤ 𝔰 时复用已有逐行分裂界。
+- [Raghavan–Steprāns，§2 定理 5](https://arxiv.org/pdf/1010.1226#page=4)，合并表述见 [Guzmán，定理 13](https://doi.org/10.1017/jsl.2023.25)。`MAD/FreshRoute` → `TaggedEscape` → `WeakColumns` → `WeakBookkeeping` → `WeakTight`。在生成理想和行理想上各用一次二叉树。每批有可数多个标签：在单行有无穷交的子集沿行标签，逐行有限交的子集沿总标签。只需显式避开短标签及对角化丢掉的有限覆盖；全程保留任意可数无限 AD 种子，不假设 𝔠 正则。结论 `weakly_tight_separable_extension`：同一个大小 𝔠 的 MAD 族完全可分且弱紧。对每列正集都有一个族员包含在其并中并无穷命中无穷多项；常值序列给出逐点包含而非模有限包含。这不声称紧性或 𝔰 > 𝔟 的存在性。
+
+### Katětov 顶元的排除
+
+[Guzmán，推论 28](https://doi.org/10.1017/jsl.2023.25)：若 𝔰 ≤ 𝔟，MAD 理想没有 Katětov **顶元**。这不排除极大元。约化 I(A) ≤K I(B) 由函数 f 将 A-小集拉回 B-小集。`MADTheory.exists_not_katetov_below` 对每个 B 造出一个完全可分且弱 tight 的 A，所有 f 都失败。
+
+- `KatetovDiagonal` 直接处理全函数。若旧小集尚不能击败 f，删去任意有限多个 B 成员后，余集的像必为旧理想正集。在一个无限正交子集上取截面，以 B 的极大性得到未删成员，其像仍正。因此有无穷多个这样的成员。列构造加进一个新成员，命中其中无穷多行各无穷次；原像有无穷多无穷迹，不能 B-小。
+- `NoKatetovTop` 复用弱 tight 的标记递归。至多 𝔠 个指定目标与所有函数配对后仍可一同安排。这里不假设所有函数单射，也没有形式化定理 27 的一般偏序假设或 𝔟 < 𝔰 的情形。
+
 ### 函数、谱与拓扑
 
 - [van Douwen 族](../InfinitaryCombinatorics/MAD/VanDouwen.lean) 在无额外基数假设下构造大小为 𝔠 的两两最终不同函数族。用未使用的函数作为储备，每步处理一个无穷定义域上的部分函数。[Graphs](../InfinitaryCombinatorics/MAD/Graphs.lean) 给出真正的子类型定义域表述，并证明加入竖列后函数图像构成 MAD 当且仅当原族满足 van Douwen 条件。
 - [谱](../InfinitaryCombinatorics/MAD/Spectrum.lean) 的最小元为 𝔞，最大元为 𝔠。把 MAD 族 A 的各成员细分成谱中大小 κₐ 的 MAD 族，得到大小 max(|A|, supₐ κₐ)。由此谱对可数上确界封闭。
 - [Ψ 空间](../InfinitaryCombinatorics/MAD/Psi.lean) 中自然数子集的闭包紧当且仅当它属于 I(A)。tight 等价于对每列闭包非紧的自然数子集，存在同一个紧集与每项有无穷交。[经典应用](../Formalizations/Classics/Psi.lean) 用非空开集列的聚点判据表述伪紧性。
+
+### ω*、同一超滤与全称伪紧致性
+
+- [UltraPseudo](../InfinitaryCombinatorics/MAD/UltraPseudo.lean) → [OmegaStar](../InfinitaryCombinatorics/MAD/OmegaStar.lean) → [PsiUltra](../InfinitaryCombinatorics/MAD/PsiUltra.lean)（另用 `VietorisTrace`）→ [PsiForcingAxiom](../InfinitaryCombinatorics/MAD/PsiForcingAxiom.lean)（另用 `Extension`）。
+- `Exp.pPseudo_iff`：固定同一自由超滤 p，对任意 T₁ 空间在 X 与 Exp X 之间双向转移开集序列的 p-伪紧致性。并不要求每个点序列都有 p-极限。ω* 用 mathlib 超滤拓扑的子空间，`novakOmegaStar` 以开稠集空交定义并证明最小值达到。`modFinFA_iff_lt_novak` 的稠集不必向下闭，滤子是按模有限包含的原偏序滤子。
+- `simultaneous_of_lt_novak` 对少于 n(ω*) 行的开集序列给出一个共同的 p。`continuum_FA_iff`、`all_simultaneous_iff`、`all_p_psi_iff`、`all_p_exp_iff`、`all_hyperspaces_iff` 分别把 FA𝔠、每个 MAD 的 (𝔠,ω*) 性质、某 p 下的两个版本、每个 MAD 的超空间伪紧致性同 𝔠 < n(ω*) 等价起来。p 可依赖于 MAD；不能把“每个”替换成“存在”。
+- 反向的 `encode_dense` 把任意连续统多条稠密要求编码成一个大小为 𝔠 的 MAD 和一列不交有限块。支撑这列极限的每个 p 本身都满足全部要求，所以只测试大小恰为 𝔠 的 MAD 也足够（`large_hyperspaces_iff`）。这里不建立基树等价项，不推出无条件存在性。
+
+### 非空闭集的 Vietoris 超空间
+
+- [Vietoris](../InfinitaryCombinatorics/MAD/Vietoris.lean) → [PsiBlocks](../InfinitaryCombinatorics/MAD/PsiBlocks.lean) → [VietorisTrace](../InfinitaryCombinatorics/MAD/VietorisTrace.lean) → [VietorisDiagonal](../InfinitaryCombinatorics/MAD/VietorisDiagonal.lean)。`Exp X` 采用 mathlib 幂集 Vietoris 拓扑诱导的子空间拓扑，对象为全部非空闭集，不限紧集。`Pseudocompact` 要求每个连续实函数有界。
+- `TBE.PsiSpace.hyperspace_iff`：若每个成员无限，则超空间伪紧当且仅当每列两两不交的非空有限自然数集有聚点。证明先用超滤取逐点稳定部分，再抽互不交的余块；还原时必须加上稳定部分的闭包。见 [Rodrigues–Tomita 命题 2.1](https://arxiv.org/pdf/1806.01402#page=4)。
+- `cluster_branches`、`cluster_branches_iff` 与 `blocks_tendsto_iff` 给出聚点形状、中心族与固定超滤的精确判据；`tendsto_of_captures` 只需一个自由超滤同时控制所有选择子。见 [Guzmán 等，预印本 v1，引理 2.2–2.3](https://arxiv.org/pdf/2004.08760v1#page=3)。上邻域对每个所选成员都只要求模有限包含。若照第 3 页文字改成真包含，`exact_tests_insufficient` 给出反例：在任意包含所有行的 MAD 扩张中，第 n 块取第 n 列的前 n+1 个点；每行终被击中，但各行各删一个对角点就排除了全部块。这里只排除指定的聚点，不是超空间非伪紧的证明。
+
+### 有限相交型 MAD 与弱分离
+
+- [WeakSeparation](../InfinitaryCombinatorics/MAD/WeakSeparation.lean) → [Simultaneous](../InfinitaryCombinatorics/MAD/Simultaneous.lean)：以有限近似和伪交给出 𝔭 ≤ 𝔞𝔭；用有限支撑分支与无界族给出不可弱分离的 AD 族，证明最小值取到且 𝔞𝔭 ≤ 𝔟。这里的 𝔞𝔭 是 [Brendle, p. 14](https://doi.org/10.4153/CMB-1999-002-2) 的弱分离数，两侧分别要求无限交和有限交，不要求几乎包含。`ad_refine_lt_b` 允许重复输入，给不同指标分配几乎不交的无限子集；`simultaneous_escape_lt_ap` 对两个分别小于 𝔞𝔭 的族，构造与旧 AD 族正交且同时无限命中全部正集的一个集合。
+- [VietorisFI](../InfinitaryCombinatorics/MAD/VietorisFI.lean)：[Corral–Rodrigues, 引理 9、命题 10、推论 12](https://arxiv.org/pdf/2212.01484v2#page=6)。若有一条子列的块并在生成理想内，则可再取一条子列使保留的迹族中心化；若 MAD 有此有限相交性质，则其 Ψ 空间的非空闭集超空间伪紧。复用 R0 对定理 11 的证明，𝔞 < 𝔰 时见证大小为 𝔞。
+- 两路合并至 [BlockExtension](../InfinitaryCombinatorics/MAD/BlockExtension.lean) → [FinIntersectionExtension](../InfinitaryCombinatorics/MAD/FinIntersectionExtension.lean)：[定理 14](https://arxiv.org/pdf/2212.01484v2#page=8) 中，若 𝔞𝔭 = 𝔰 = 𝔠，任意大小小于 𝔠 的无限 AD 种子都可扩张为大小 𝔠 的有限相交型 MAD，同一扩张的超空间伪紧。每个旧请求使用自身的稀疏指标集，未借用当前阶段的指标集；不要求 𝔠 正则。𝔭 = 𝔠 给出同一结论。不主张无条件存在或该性质必要。
+
+### 只假设 𝔞𝔭 = 𝔠 的伪紧致超空间
+
+- [GreedyTrace](../InfinitaryCombinatorics/MAD/GreedyTrace.lean) + [BlockExtension](../InfinitaryCombinatorics/MAD/BlockExtension.lean) → [PseudocompactExtension](../InfinitaryCombinatorics/MAD/PseudocompactExtension.lean)：[Corral–Rodrigues，定理 5](https://arxiv.org/pdf/2309.03405v2#page=4)。`pseudocompact_of_ap_eq_c` 仅由 𝔞𝔭 = 𝔠 得到大小 𝔠 的 MAD，其 Ψ 空间的 Vietoris 超空间伪紧；`pseudocompact_extension_of_ap_eq_c` 还保留预先指定的任意大小小于 𝔠 的无限 AD 种子。
+- 这里不再要求 𝔰 = 𝔠，也不声称得到有限相交性。递归对每个 (块列, 候选上邻域) 和旧有限子族统一处理理想正的余集，所以可在递归后按新成员的加入次序贪心选择迹。每列的超滤可不同。若上邻域失效，每个已接受的有限测试对应的余集均为正；该阶段选出的新成员因此必须被接受，却在上邻域外有无穷多点，矛盾。
 
 ## English
 
@@ -36,11 +370,334 @@ Import `InfinitaryCombinatorics` and open `InfinitaryCombinatorics.MADTheory`. S
 | 𝔟 = 𝔠 | For the same range of seeds the extension is also tight. One member lies inside the union of any sequence of positive sets and meets each term infinitely. | [tight_separable_extension](../InfinitaryCombinatorics/MAD/Tight.lean) |
 | Complete separability | Each positive set contains exactly 𝔠 members. The family has size 𝔠. | [CompletelySeparable.many](../InfinitaryCombinatorics/MAD/Abundance.lean) |
 
+### Analytic AD families
+
+[Analytic](../InfinitaryCombinatorics/MAD/Analytic.lean) uses the Cantor code z ↦ {n | z(n) = 1}. The theorem `adCodes_analytic_iff_closed_projection` identifies Mathlib's `MeasureTheory.AnalyticSet` with projection of a closed subset of 2^ω × ω^ω, including the empty case. For **every** positive s, `analytic_nowhereMAD` gives an infinite t ⊆ s meeting each member of the analytic AD family only finitely. Thus I(A) is Fréchet (`analytic_frechet`); an infinite MAD family cannot be analytic or Borel (`not_mad_of_analytic`, `not_mad_of_borel`).
+
+The proof uses choice. Given s, choose an ultrafilter containing s and disjoint from I(A). On a Polish parameter space remove all open pieces for which a countable list of ultrafilter-small envelopes covers each member by a single envelope (`Analytic.closed_core`). In any remaining closed core the support of every nonempty open piece belongs to the ultrafilter. Baire category on the square makes pairs with infinite overlap dense (`Analytic.dense_infinite_inter`). Almost disjointness and continuity force a constant value, contradicting large support on any nonempty core. The resulting countable envelopes are small in the **ultrafilter dual**, not necessarily in I(A). `Analytic.escape` takes a pseudointersection of their complements together with s and intersects it with s. This does not formalize the choiceless tree proof.
+
+### Traces and local escape for families of functions
+
+[Raghavan, §§1–2](https://arxiv.org/pdf/0711.4400#page=3), Convention 3, Definitions 5–9, Lemmas 5–7, Theorem 3 and Corollaries 1–3. Names below are in `MADTheory`.
+
+- `EDTrace`: `edTrace` tests the infinite graph slices on each total graph via `MaximalOn`. A finite trace family is allowed. `mem_edTrace_iff_agreement` spells out the equivalent test on every infinite restriction. `vanDouwen_of_trace_hits` only needs a test family in the trace meeting all infinite partial functions. Two distinct fillers yield `StronglyMADED.partial`, one witness for every positive partial function in a sequence.
+- `EDLocal`: `trivial_trace_iff_graph_nowhereMAD` gives both directions for every ED family. `splice_active_graphs` allocates distinct inputs to countably many active graphs, infinitely often for each graph. If there are only finitely many active graphs, remove them directly. Here the ideal contains finite sets and is generated by graphs alone, with no vertical lines.
+- `EDAnalytic`: continuous coding from Baire to Cantor space feeds the analytic AD theorem. `analytic_graph_escape` handles arbitrary positive sets of pairs, not only partial functions. An analytic ED family has trivial trace. Van Douwen and strongly MAD families of functions cannot be analytic. Ordinary maximal ED families are **not** ruled out; see [Horowitz–Shelah](https://arxiv.org/abs/1605.07123).
+
 ### Reusable steps
 
 [Bookkeeping](../InfinitaryCombinatorics/MAD/Bookkeeping.lean) schedules persistent requirements on the initial ordinal of 𝔠 and preserves pairwise constraints even for singular 𝔠. [Escape](../InfinitaryCombinatorics/MAD/Escape.lean) extracts an orthogonal subset from a positive set with fewer than 𝔞 infinite traces. Below 𝔟 one common bound supports simultaneous diagonalization.
 
 For 𝔰 ≤ 𝔞, use a sequence of 𝔰 positive splitters. Each old member rules out at most one branch. Along a fresh branch, take a positive diagonal and bound the countably many indices below 𝔰. Counting earlier traces leaves fewer than 𝔰, hence fewer than 𝔞. [NodeEscape](../InfinitaryCombinatorics/MAD/NodeEscape.lean) produces an orthogonal member with a fresh label. The argument leaves 𝔞 < 𝔰 < ℵω untreated.
+
+### Shelah–Steprāns selection and forcing preservation
+
+- [Brendle–Guzmán–Hrušák–Raghavan](https://arxiv.org/pdf/2206.14936), Definition 7, Proposition 12, Lemma 17 and the SS → Random and Cohen cases of Proposition 30(3). Not the Sacks case or the fin×fin-like hypothesis.
+- `MAD/ShelahSteprans`: `SetIdeal.FinPositive` requires one **whole** block disjoint from any given small set. Finite packing in `ShelahSteprans.select_nat` gives `simultaneous`: one small set contains infinitely many blocks from each of countably many rows. Singletons and `ss_iff_generated` give `SS.tight` and `SS.mad` for infinite AD families.
+- `Forcing/RandomMad`: `Random.finite_cut` → `hitTests_positive` → `simultaneous_small`. For any finite measure and countable list of positive names below a nonzero Boolean condition, one ground small set meets every name infinitely often **below that same condition**. No independence needed. `mad_below_of_ss` rules out a new infinite orthogonal set locally and `ground_mad_of_ss` supplies AD and maximality. `Cohen.preserves_ss_mad` uses the existing tight preservation. No minimality in the extension is asserted.
+
+### Position of MAD ideals in the Katětov order
+
+- `MAD/FiniteSquare`: [Kwela, Propositions 2.5(b) and 2.6, Fin² case](https://mat.ug.edu.pl/~akwela/papers/Unboring_ideals.pdf#page=5). Fin² allows finitely many infinite sections. On a countable carrier, for a proper ideal J the statements Fin² ≤K J, Fin² ≤KB J, Fin² ⊑ J and failure of weak P are equivalent. `CopyBelow I J` uses a bijection pulling small sets back, with no converse. [Brendle et al., Lemmas 9–10](https://arxiv.org/pdf/2206.14936#page=4): Fin² is SS and SS transfers upward along ≤K.
+- `MAD/Katetov`: [Guzmán, introduction and Lemmas 10–11](https://doi.org/10.1017/jsl.2023.25), [Chodounský–Guzmán before Proposition 33](https://www.matmor.unam.mx/~oguzman/MAD%20survey.pdf#page=11). `positive_diagonal` → `generated_weakP_local` on every positive restriction; `exists_equiv_almostMatching` and finite traces give the bijective upper bound. For MAD, `mad_sandwich` gives Fin ⊑ I(A) ⊑ Fin² with neither reverse Katětov reduction. `small_mad_extension` extends any small-set AD seed inside any admissible tall ideal, hence coinitiality among tall ideals. No claim about Katětov maximality or a top element.
+
+### Strong Katětov maps and positive restrictions
+
+- [Guzmán, Definitions 6 and 20, Lemmas 10(6), 15, 21, 22(1–3), 26 and Theorem 25](https://doi.org/10.1017/jsl.2023.25). `MAD/StrongKatetov`: on MAD ideals I(A) ≤K I(B) implies |B| ≤ |A| and transfers tightness and weak tightness to B. For A weakly tight, `finite_positive_images` → `strong_repair` changes the map on an I(B)-small set so that direct images of small sets are small, without replacing B. This is not a global finite-to-one condition. Any Katětov top has size 𝔞; no existence is assumed.
+- `MAD/KatetovRestriction`: `traceFamily_ideal` identifies the generated ideal on the actual subtype with the restricted ideal. A dual-large restriction preserves both strong reductions. At least 𝔞 many traces on a positive set are infinite; discarding countably many exceptional traces on individual fibers gives Mathias's local constant-or-injective theorem and `kb_trace`. For weakly tight A, inside **every** positive domain the given map is a strong injection on a further positive subset. It identifies the restricted ideals there and on the image (`WeaklyTight.equiv_trace`), not necessarily the families themselves.
+
+### Katětov maximality and uniformity
+
+[Guzmán §5, Definition 29 and Proposition 30](https://doi.org/10.1017/jsl.2023.25): a top lies above every MAD ideal; a maximal element only requires every MAD ideal above it to reduce back. Uniformity means equivalence to each positive restriction on its actual carrier.
+
+`KatetovMaximal.uniform` explicitly relabels a positive restriction to apply maximality on ω. Conversely, `WeaklyTight.reverse_trace` thins any prescribed positive set so the image under the given map supports a reverse reduction. Uniformity then gives `WeaklyTight.maximal_iff_uniform`. For constructions, `uniform_of_generator_maps` tests the pullbacks of generators under injections. This module does not assert the existence theorem in Theorem 55.
+
+### Partial cofinitary orbits
+
+[Guzmán §5](https://doi.org/10.1017/jsl.2023.25), Definitions 35 and 44: the empty word denotes the identity and a negative letter acts only on the range. In `MADTheory.Orbit`:
+
+* `OrbitPoint` identifies sequences escaping finite sets modulo eventual equality. By `finite_inter`, finite intersection means no common point. The image formula `on_image` needs no surjectivity.
+* `OrbitWord` treats reduced words, concrete partial graphs and their actions. Theorems `path_iff` and `agreement_iff` relate points to the very same words on ℕ.
+* In `OrbitFamily`, `free_iff` characterizes finite agreement of distinct reduced words. The additional seed separation in `Good` is a stronger sufficient invariant than Definition 44. Theorem `Good.family_ad` handles all **infinite** images, and `orbit_orthogonal` gives Lemma 45. Theorems `Covers.separable` and `Covers.maps` supply complete separability and the generator-level injections of Lemma 54 for the Katětov uniformity test.
+
+Preimages need not be infinite. This step does not yet construct a covering orbit system.
+
+### Sparse extensions
+
+For the successor steps of [Guzmán §5, Theorem 55](https://doi.org/10.1017/jsl.2023.25), we use bounding directly. In `OrbitScale`, `bounded` controls old injections and their inverses at once, so endpoints of old paths are comparable in both directions by finite iterates. Theorem `thin_rows` hits each prescribed infinite row infinitely often while separating range points into distinct comparison classes. A fast new injection moves strictly upwards. The proof of `Free.insert_fast` shortens every hypothetical nonempty reduced cycle by identifying two returns to the same range point.
+
+Theorem `Good.orthogonal_shift` requires fewer than 𝔟 generators; `Good.positive_shift` and `Good.positive_seed` also bound the seed size by < 𝔟. The latter handles arbitrary countable lists of positive sets, without disjointness. Theorem `Good.orthogonal_rows` gives the rowwise union formulation. The invariant is stronger than niceness; this is not a claim at the general non(𝓜) threshold of Proposition 46.
+
+### Continuum recursion for a single orbit family
+
+In `OrbitLimit`, `Good.past` captures both seeds and every letter of a finite word at one stage. Theorem `Good.advance` first adds the injection for a positive set, then adds a common seed for the rows if all are still positive. Small sets remain small. No regularity of 𝔠 is needed.
+
+Construction in [Theorem 55](https://doi.org/10.1017/jsl.2023.25): under 𝔟 = 𝔠, `tight_orbit_extension` extends any infinite AD seed of size < 𝔠 to a single tight, completely separable MAD family of size 𝔠. Every final positive set contains the range of an injection pulling **all final generators**, even those added later, back to small sets. One member hits all positive rows infinitely often while staying inside their union. The final Katětov maximality implication uses the uniformity criterion.
+
+### Katětov-maximal extensions under 𝔟 = 𝔠
+
+[Guzmán, Theorem 55](https://doi.org/10.1017/jsl.2023.25): `tight_katetov_generic` extends every infinite AD family of size < 𝔠 to a tight Katětov-maximal MAD family. Generic existence means extension of each small seed, not forcing genericity. Maximality means every MAD ideal above the result reduces back, not that the result lies above all MAD ideals.
+
+In `tight_katetov_extension`, `Orbit.tight_orbit_extension` supplies the family with all generator pullbacks. The criterion `uniform_of_generator_maps` yields uniformity on the actual positive restrictions, then `Tight.maximal_iff_uniform` yields maximality. The same family has size 𝔠, is completely separable and supplies one member inside the union meeting every row of a countable positive list infinitely often. Theorem `Orbit.Covers.uniform` gives the separate orbit criterion of Lemma 54.
+
+### Exact thresholds for generic tight extensions
+
+[`tight_generic_iff`, Corollary 3.4](https://doi.org/10.1017/jsl.2016.54) and [`tight_katetov_generic_iff`, Corollary 58](https://doi.org/10.1017/jsl.2023.25) both characterize 𝔟 = 𝔠. These are statements about extending every small seed, not the existence of one example.
+
+`tight_obstruction_rows` constructs an infinite AD seed of size exactly 𝔟 with fixed rows positive in every AD extension. No member of the resulting ideal can meet all rows infinitely. On each active row a blocker looks ahead to the function envelope on its next active row. After finitely many exceptional blockers have been removed, the running maximum of a selector would bound the original unbounded family. This direct necessity argument is independent of Cohen preservation.
+
+### Orthogonal rows and generic Cohen indestructibility
+
+[Guzmán-González, Hrušák, Martínez-Ranero and Ramos-García, Proposition 3.1 and Theorem 3.2](https://doi.org/10.1017/jsl.2016.54). The six-way equivalence `orthogonal_rows_tfae` assumes κ ≤ 𝔠 and uses infinite rows for hitting tests. For κ > 𝔠 there is no AD family of size κ on ℕ. If 𝔟 ≤ κ ≤ 𝔠, `TightGrid.local_obstruction` places a size-κ AD family on any given disjoint infinite rows so that each orthogonal set misses an entire row.
+
+`cohen_indestructible_generic_iff` characterizes extension of every small infinite AD seed to a Cohen-indestructible MAD by 𝔟 = 𝔠. This is the actual Boolean completion for one Cohen real. `cohen_indestructible_iff_local` checks arbitrary conditions and names. `cohen_obstruction` supplies one size-𝔟 seed and one infinite name forced almost disjoint from every member of every ground-model AD extension. The direct proof puts local blockers on the successor rows of a tail-dense sequence of prefixes. It does not claim the paper’s separate computation for the nowhere dense ideal on ℚ.
+
+### The WT obstruction to weak tightness
+
+`MAD/WeakTightIdeal`, `WeakTightTest` and `WeakTightBorel` cover [Brendle–Guzmán–Hrušák–Raghavan](https://arxiv.org/pdf/2206.14936#page=10), Definitions 23(3), 25, Proposition 26, Lemma 27 and Corollary 28. Every column is Fin²-small and only finitely many are infinite. A direct diagonal proves the weak P property; the Borel coding on ℕ is verified. WT lies strictly below Fin².
+
+For an infinite AD family 𝒜, weak tightness is equivalent to I(𝒜) ≰K WT. A single injective selection over all rows allows overlapping tests. Orthogonal tails handle finite traces, so maximality need not be assumed. Failure even gives a bijective pullback reduction, not an isomorphism. Testing finite-square-likeness only against Borel ideals already suffices for this implication, which is not asserted for arbitrary ideals.
+
+### Strong tightness and raving
+
+`MAD/StrongTightIdeal` and `MAD/Raving` follow [Brendle–Guzmán–Hrušák–Raghavan](https://arxiv.org/pdf/2206.14936#page=7), Definition 18 and Lemma 20(1–2), and [Chodounský–Guzmán](https://www.matmor.unam.mx/~oguzman/MAD%20survey.pdf#page=18), Definitions 53, 71 and Lemma 72. Rows of a strong test may be small, but any old small set almost contains only finitely many rows. Its conclusion is **one point** in each row. Only the ordinary positive test is repeated on all tails to get infinite hits. Raving allows finitely many empty rows in the eventual version and is equivalent to covering a finite block in every row when all rows are nonempty. An empty row is not a row containing the empty block.
+
+For proper ideals containing Fin, raving implies both Shelah–Steprāns and strong tightness, each implies tightness, hence weak tightness and no Katětov reduction to WT. Raving and tightness transfer up Katětov; the strong test here uses Katětov–Blass. This is distinct from strongly MAD families of functions.
+
+### Finite multiplicity and strong tightness under Katětov maps
+
+`MAD/StrongTightRows` proves [BGHR](https://arxiv.org/pdf/2206.14936#page=8), Lemma 19. A parent MAD member may serve finitely many rows; injectivity is not required. Maximize a row-truncated code on a countable sample to obtain this selector. Private tags handle uncovered rows even before maximality, yielding a refinement on which each small set has infinite trace only finitely often.
+
+`MAD/StrongTightKatetov` proves Lemma 20(3). A Katětov map may collapse rows to finite sets. After thinning there are only finitely many collapses: take a fibre infinite within each such row and use tallness of the source ideal. Repair those rows by finitely many points. It suffices for the source ideal to be admissible and strongly tight and for the target ideal to be AD generated; no finite-to-one hypothesis on the reduction.
+
+### Cardinal bounds and extensions for strong tightness
+
+`MAD/StrongTightBounds` and `MAD/StrongTightExtension` treat [BGHR](https://arxiv.org/pdf/2206.14936#page=13), Proposition 39, Lemma 46 and Proposition 47. A strongly tight MAD has size at least 𝔡: use last traces for finite unions of parents and remove both finite errors and infinite-trace exceptions by late tests. For the extension step first thin the rows with finite multiplicity. Below 𝔟 each old member has finitely many exceptional rows and the remaining last intersection points are simultaneously bounded modulo finite. Choosing above that bound and the row index gives an infinite orthogonal selector.
+
+Thus under 𝔟 = 𝔠 every infinite AD seed of size < 𝔠 extends to a continuum-sized strongly tight, completely separable MAD. Each strong test has an actual family member as witness inside the union of the rows. The stated 𝔭 threshold and 𝔭 = 𝔠 application follow via 𝔭 ≤ 𝔱 ≤ 𝔥 ≤ 𝔟. This is not an existence claim for raving families.
+
+### Extending a prescribed family to a Shelah–Steprāns MAD
+
+`MAD/ShelahStepransExtension.lean`: [Brendle–Guzmán–Hrušák–Raghavan, Proposition 45](https://arxiv.org/pdf/2206.14936#page=15). In `ss_escape` enumerate a positive family in the finite-set lift without repetitions. The sets of indices avoiding each old member are centered, so below 𝔭 one can select infinitely many distinct blocks whose entire union is orthogonal to every old member. Under 𝔭=𝔠, `ss_extension` extends any infinite AD family of size < 𝔠. For each positive family an actual member contains infinitely many input blocks and lies in their union, yielding complete separability and size 𝔠 for this same MAD. The examples feed it to Random preservation. No raving conclusion is asserted.
+
+### One extension meeting both tests
+
+`MADTheory.simultaneousSSStrong` in `MAD/SimultaneousExtension.lean` combines the steps for
+[Brendle–Guzmán–Hrušák–Raghavan, Propositions 45 and 47](https://arxiv.org/pdf/2206.14936#page=15).
+Assume 𝔭 = 𝔠. Every infinite AD family of size below 𝔠 extends to **one** completely separable MAD
+family D of size 𝔠. For the final ideal I(D), each strong test has a member of D meeting every
+row and each positive family of finite blocks has a member of D containing infinitely many whole
+blocks. In both cases the witness stays inside the union of that test. This joint form is a
+consequence of combining the constructions, not an attribution of its statement to the paper.
+The consumer uses the same D for Cohen and finite-measure random preservation separately, not
+for a product or an iteration.
+
+### Shelah–Steprāns families and open covers of ideals
+
+`MAD/SSHurewicz` proves Definition 21's selection criteria and Proposition 22 of [Brendle–Guzmán–Hrušák–Raghavan](https://arxiv.org/pdf/2206.14936#page=9). Disjoint finite supports give columns: for each ideal member one fixed column eventually misses it. Only the first n+1 columns are needed in row n.
+
+`MAD/IdealCovers` uses arbitrary ambient open covers of the actual Cantor subspace of ideal codes. `SetIdeal.selectCodes_iff` tests one finite selection along prescribed sets of rows. For proper ideals this gives Menger and Hurewicz equivalences; the latter also has the eventual pointwise formulation. `SS.hurewiczCodes` applies it to infinite AD families. The compactness argument adapts [Chodounský–Repovš–Zdomskyy](https://arxiv.org/pdf/1401.2283#page=3) in the ideal rather than dual filter convention. These statements do not identify a selection predicate with a forcing conclusion by definition.
+
+### Mathias–Příkrý forcing for MAD ideals
+
+[Chodounský–Guzmán, pp. 2–3 and before Proposition 70](https://www.matmor.unam.mx/~oguzman/MAD%20survey.pdf#page=3), [Brendle et al., before Proposition 22](https://arxiv.org/pdf/2206.14936#page=9), [Guzmán–Hrušák–Martínez-Celis, §1](https://www.matmor.unam.mx/~michael/preprints_files/GuzmanHrusakMartinez.pdf#page=1). All declarations below use `Forcing.MadMathias` and the dual filter, not arbitrary positive reservoirs.
+
+- `MadMathias`: the finite stem and reservoir live on u. The reservoir is co-small there. `normalize` places it above the stem. Equal stems are centered, so the poset is σ-centered with ccc completion. `possible` identifies possible points below every cone.
+- `MadMathiasImage`: the union of the stems is supported on u and is infinite exactly for positive u. `finite_iff` and `meets_iff` give the two truth values against each ground set s according as u ∩ s is small or positive. `destroys` supplies a concrete name destroying the given ground MAD family.
+- `MadMathiasReduction`: an image under a ground f has finite intersection with s exactly when the preimage of s minus a finite exception is small on u. On ℕ, requiring preimages of finite sets to be small or finite gives `katetov_iff` or `katetovBlass_iff`. Without a fibre bound, for a MAD target A, `image_iff_local_reduction` uses precisely a reduction on a positive part of u. These last tests concern ground direct images of this name, not all names. No bounding property follows here merely from ccc.
+
+### Preservation of unbounded families by Mathias forcing
+
+`Forcing/MadMathiasReading`, `MadMathiasBlocks` and `MadMathiasPreservation` prove the generated-ideal form of [Chodounský–Repovš–Zdomskyy](https://arxiv.org/pdf/1401.2283#page=7), Lemma 1.3 and Theorem 1.4. For every proper generated ideal, Hurewicz of its Cantor codes is equivalent both to almost bounding of the Mathias–Prikry poset of its dual and to preservation of every ground unbounded family. The infinite index set comes after the ground bound and comparison is by zero extension on its complement. This does not assert ω^ω-bounding.
+
+One implication reads each finite stem uniformly over all reservoirs. Conversely each sequence of positive block families gives one Boolean partition name dominating the first avoidance endpoints for every old small set. `ss_preserves_and_destroys` specializes to infinite SS AD families: the same σ-centered forcing preserves old unbounded families but destroys this MAD family.
+
+### Canjar's criterion and the dual filters
+
+`Forcing/MadMathiasCanjar` uses the same finite-stem reading and first-endpoint names. For any proper generated ideal the Menger property is equivalent to adding no dominating real by the Mathias forcing of its dual. If selection fails, one name dominates every old function at Boolean top. If it holds, for each name some fixed old function escapes at top. This does not equate Menger with preservation of all unbounded families.
+
+`Forcing/MadMathiasFilter` identifies the admissible reservoirs for every proper free filter and transfers ambient open covers in both directions by bitwise complement. The original filter-subspace versions of [Chodounský–Repovš–Zdomskyy](https://arxiv.org/pdf/1401.2283), Theorems 1.1 and 1.4, thus need no AD generating-family hypothesis.
+
+### Ground splitting in Mathias forcing
+
+`Forcing/MadMathiasSplit` reads the infinite part of arbitrary subset names in the same Boolean completion. A single ground interval sequence works for fewer than 𝔟 names: whenever a name is infinite it meets every old infinite subunion infinitely often. Even and odd intervals give one simultaneous ground splitter. The argument uses Hurewicz, not just Menger, selections. `shelah_steprans_mathias` assembles [Chodounský–Guzmán](https://www.matmor.unam.mx/~oguzman/MAD%20survey.pdf#page=18), Proposition 70: the same σ-centered forcing is ccc, adds no unsplit or dominating real, is almost bounding and preserves all old unbounded families, yet its own generic union destroys the old MAD. No iteration claim.
+
+### Countable approximations and raving extensions
+
+`MAD/RavingPacking.lean` extracts the countable diagonal step of [Brendle–Guzmán–Hrušák–Raghavan, Proposition 34](https://arxiv.org/pdf/2206.14936#page=13) and [Chodounský–Guzmán, Proposition 74](https://www.matmor.unam.mx/~oguzman/MAD%20survey.pdf#page=18). The selected blocks of a universal γ-sequence eventually avoid each old member. A finite union of the selected blocks is already small, not a new infinite member.
+
+`MAD/RavingExtension.lean`: under CH every countably infinite AD seed extends to a continuum-sized raving, completely separable MAD. Singleton rows escaping longer and longer initial segments rule out merely finite responses. This is a ground construction, not a proof here about the P-MAD generic family, parametrized diamonds, or 𝔭=𝔠.
+
+### Generic family for P-MAD
+
+`Forcing/PMad.lean`, `PMadNames.lean`, `PMadRaving.lean`: [Brendle–Guzmán–Hrušák–Raghavan, Proposition 34](https://arxiv.org/pdf/2206.14936#page=13) and [Chodounský–Guzmán, Proposition 74](https://www.matmor.unam.mx/~oguzman/MAD%20survey.pdf#page=18). Prove countable closure for countably infinite AD families ordered by reverse inclusion, and use variable membership in their generic union in the existing Boolean completion. `ground_cover` reads subset names locally and `small_eq` identifies the ideal as finite unions modulo finite errors. Maximality uses arbitrary subset names; `gammaValue X ≤ packedValue X` treats arbitrary Boolean tables of finite blocks on the part where the test holds, not just ground rows or tests forced by the top. No CH or generic filter in the ground universe is assumed.
+
+### Base trees and the universal hyperspace criterion
+
+- [BaseTree](../InfinitaryCombinatorics/MAD/BaseTree.lean) builds on `BaseTreeWidth`. `IsBase` is indexed by the initial ordinal of 𝔥. Each level is a maximal antichain, the order is strict reverse mod-finite containment, each node has 𝔠 immediate successors and the union is dense. `IsBase.ancestor_order` identifies **all** strict predecessors with the initial segment below the node's level.
+- `routing` → `split_requirement` → `exists_refining` builds such a tree refining 𝔥 prescribed dense sets: each node at level i refines a condition of the i-th set. These sets need not be downward closed. This is the Balcar–Pelant–Simon theorem for ([ω]^ω, ⊆*), [Hrušák et al., Theorem 4.1](https://www.matmor.unam.mx/~michael/reprints_files/pseudocompactness_of_hyperspaces.pdf#page=5), using the method of [Balcar–Doucha–Hrušák, Theorem 2.1](https://arxiv.org/pdf/1211.3350#page=4). No assumption 𝔥 = 𝔠; no claim about general partial orders.
+- `fa_iff_cofinal`, `fa_iff_cardinal`, `all_hyperspaces_iff_cofinal` and `all_hyperspaces_iff_cardinal` supply [Guzmán et al., Theorem 2.4(c)](https://arxiv.org/pdf/2004.08760v1#page=4) and [Corral–Rodrigues, Corollary 16(7)](https://arxiv.org/pdf/2309.03405v2#page=15). Universal pseudocompactness of the Vietoris hyperspaces is equivalent to 𝔥 = 𝔠 and a cofinal branch in **every** base tree. Equivalently require 𝔥 = 𝔠 and a branch of size 𝔠 in every such tree. Branches are inclusion-maximal chains, not just centered families.
+
+### Distributivity and wide antichains
+
+- [BaseTreeWidth](../InfinitaryCombinatorics/MAD/BaseTreeWidth.lean) uses `PsiForcingAxiom`, `PositiveDiagonal`, and `Invariants.Cofinality`. For ([ω]^ω, ⊆*), `splitting_rows` → `wide_rows` → `allocation` gives 𝔥 maximal antichains. Every infinite set is compatible with 𝔠 members of a single row. All pairs (condition, color) receive distinct compatible representatives, using one row per condition and 𝔠 colors. The proof uses the regularity theorem for 𝔥, not regularity of 𝔠. Compare the width step in [Balcar–Doucha–Hrušák, Theorem 2.1](https://arxiv.org/pdf/1211.3350#page=4). The rows themselves need not form a tree.
+- `fa_height`: the continuum forcing axiom on this order implies 𝔥 = 𝔠. By dense-set coding, `bad_hyperspace_of_gap` yields [Hrušák et al., Theorem 4.2](https://www.matmor.unam.mx/~michael/reprints_files/pseudocompactness_of_hyperspaces.pdf#page=5): if 𝔥 < 𝔠 there is a MAD family of size 𝔠 with nonpseudocompact Vietoris hyperspace of nonempty closed sets of its Ψ space. This does not assert failure for every MAD family.
+
+### Mathias's happy families
+
+[Happy](../InfinitaryCombinatorics/MAD/Happy.lean) implements [Mathias's Definitions 0.0–0.1](https://people.math.wisc.edu/~awmille1/old/m873-09/bib/mathias-happy.pdf) for the positives of a proper free ideal. For every nonempty finite index u, **its maximum** being in x triggers containment of the tail of x in V(u); the entire u need not lie in x. The empty index requires x ⊆ V(∅). See `positiveBase_iff` for the generated filter including the cofinite sets, `happy_iff_diagonal` for decreasing sequences, and `happy_iff_successor` for Proposition 0.8.
+
+For any infinite AD family, `generated_happy` combines `positive_diagonal` with the positive thinning lemma `positive_gaps`. For MAD families the generated ideal is proper, tall and nonprime as well (`mathias_mad`, Proposition 0.7). In any prescribed positive set, `SetIdeal.Happy.ramsey` gives a positive homogeneous subset for each finite coloring of pairs. The identification with filter selectivity is made only for ultrafilter duals.
+
+### Positive fusion and analytic Ramsey theory
+
+- [Mathias, *Happy families* (1977)](https://people.math.wisc.edu/~awmille1/old/m873-09/bib/mathias-happy.pdf), §1 and Theorems 4.3–4.4, Proposition 4.6. This is a direct two-fusion proof with classical choice, not a Boolean-valued extension or a claim about weaker foundations.
+- [Galvin](../InfinitaryCombinatorics/MAD/Galvin.lean): `SetIdeal.Happy.fusion` handles dense thinning requirements indexed by stems and codes bounded by their maxima. `Happy.galvin` gives either total avoidance of a family of finite sets or an initial segment in that family on every infinite branch.
+- [Souslin](../InfinitaryCombinatorics/MAD/Souslin.lean): `CompletelyRamsey` preserves the original stem. `CompletelyRamsey.compl`, `Happy.ramsey_iUnion` and `Happy.ramsey_souslin` close the class under complements, countable unions and the Souslin operation. Scheme labels include the root and need not be nested. The first fusion tests local avoidability of projections and decides the labels; the second uses Galvin's lemma to reach a live child on **each** infinite branch.
+- [Silver](../InfinitaryCombinatorics/MAD/Silver.lean): `Happy.analytic_ramsey` applies to mathlib's analytic predicate on Cantor space, including the empty family. Finite input/output cylinders of a continuous Baire parametrization suffice; the proof uses pointwise, not uniform, continuity. Specializing to Fin gives `SetIdeal.silver`. Via `frechet_of_ramsey`, `Happy.analytic_frechet` and `Happy.analytic_not_tall`, `MADTheory.mad_ideal_nonanalytic` rules out both analytic and coanalytic **generated ideals** of infinite MAD families. This last conclusion concerns the ideal, not its generators.
+- Quantifiers: for every positive x and finite stem s there is a positive y ⊆ x such that s ∪ z stays on the same side for **every infinite subset** z of y, even when z is small for the ideal. One may first discard the finite initial segment through the stem.
+
+### Analytic covers of a MAD family
+
+[Y. J. Castro and O. Guzmán, *How many analytic sets are needed to form a MAD family?*](https://www.matmor.unam.mx/~oguzman/many%20analytic%20MAD.pdf) (17 April 2025), Definitions 1–2 and Theorem 3. Blocks may overlap. Their union must be a MAD family under the library's infinite-family convention. Analyticity refers to the actual subset of Cantor space.
+
+- [Neighbour](../InfinitaryCombinatorics/MAD/Neighbour.lean) (Definition 10, Lemma 14): `Next`, `hat`, and `hat_almost` code adjacent pairs and control finite changes. `hit_analytic` projects a Borel relation restricted to an open parameter domain.
+- [HitCore](../InfinitaryCombinatorics/MAD/HitCore.lean) (Lemma 13, Subclaims 16–17): `uniform_thinning` uses Silver and fusion for Fin on a countable base. Baire category yields `separated`, a uniform finite bound on intersections across two nonempty open sets. Work on the closure of the actual hitting witnesses and use pair Ramsey to obtain `witness_unique`; no well-foundedness of a pruned tree is assumed.
+- [AnalyticCover](../InfinitaryCombinatorics/MAD/AnalyticCover.lean) (Claim 15, Theorem 3): `Neighbour.avoid_dense` gives dense opens for almost inclusion directly; `Neighbour.hit_null` retains any finite stem. `analytic_cover_escape` gives an infinite orthogonal subset of **every** positive set of the union; hence `nowhereMAD_of_analytic_cover`. No additional covering theorem for the Ramsey null ideal is required.
+- `distributivity_le_analytic_index` handles arbitrary indexed covers. `min_analytic_cover` and `min_borel_cover` prove attainment. `analytic_cover_bounds` gives ℵ₁ ≤ 𝔥 ≤ 𝔞(Σ¹₁) ≤ 𝔞(Borel) ≤ 𝔞. Uncountability is a consequence, not a restriction on candidates.
+- Variation on the reduction in the paper: finitely many infinite traces use `escape_of_small_traces`. Otherwise take distinct trace rows Aᵢ, choosing e(i,j) ∈ Aᵢ ∩ x above j in the prescribed reservoir x. Each target has at most one exceptional row. This avoids normalizing the family to include a partition and avoids deleting any analytic blocks.
+
+### One Miller real and Cohen indestructibility
+
+[Brendle–Yatabe (2005), Def. 2.1.3 and Lemma 2.2.3](https://www.matmor.unam.mx/~michael/preprints_files/brendle_yatabe.pdf#page=6);
+the Cohen consequence of [Chodounský–Guzmán (2021), Prop. 21](https://www.matmor.unam.mx/~oguzman/MAD%20survey.pdf#page=9).
+`Forcing.MadMiller` uses the Boolean completion of nonempty rational perfect trees ordered by inclusion.
+Lists store the newest entry first. From a locally infinite name, `reading` extracts a splitting skeleton,
+with stronger conditions deciding points at least as large as their depths.
+`child_dense` and `Reading.sparse` rule out a marked subskeleton by an actual subtree; a hit may precede the next split.
+`destruction_transfer` converts destruction below a nonzero Miller value into destruction at the top for one Cohen real;
+cutoffs need not be uniform in either the member or the condition. Thus `of_cohen` and `preserves_tight` preserve
+Cohen-indestructible and tight MAD families under one Miller forcing.
+This is not an equivalence for arbitrary unbounded-real forcings, an iteration result or full injective name reading.
+
+### Miller trace and the 𝔡 bound
+
+[Brendle–Yatabe (2005), Def. 2.1.3(2), Lemma 3.1.2 and Cor. 3.1.3](https://www.matmor.unam.mx/~michael/preprints_files/brendle_yatabe.pdf#page=17);
+[Chodounský–Guzmán (2021), Def. 5, Props. 21 and 32(2)](https://www.matmor.unam.mx/~oguzman/MAD%20survey.pdf#page=11).
+`Forcing.MadMiller.trace` uses branches hitting infinitely many initial segments. Eventual boundedness is proved
+equivalent to a countable cover by pointwise bounded boxes. `marked_of_positive` discards all bounded cones
+at once, then alternates marks and infinite splitting in the remaining cones. Reading names gives Miller destruction
+⇒ I ≤K tr(Kσ). `dominating_le_of_reduction` works for any reduction, treating bounded ranges of labels separately.
+Consequently `of_lt_d` rules out destruction of MAD families smaller than 𝔡 on any nonzero Boolean part
+of one Miller forcing; no tightness assumption is needed.
+
+### Three tests for Miller destruction
+
+[Brendle–Yatabe (2005), Theorem 2.4.6(i), (v), (vi)](https://www.matmor.unam.mx/~michael/preprints_files/brendle_yatabe.pdf#page=15);
+[Chodounský–Guzmán (2021), Proposition 21](https://www.matmor.unam.mx/~oguzman/MAD%20survey.pdf#page=9).
+For an admissible ideal on ℕ, `Forcing.MadMiller` identifies three conditions: destruction on a nonzero Miller part,
+Katětov reducibility to tr(Kσ), and destruction at the top of every nontrivial complete Boolean algebra adding
+an unbounded real. `digit_unbounded` supplies that name in the actual tree order.
+Conversely `from_unbounded` retains the same local condition, reporting the labels of all prefixes of the name.
+Failure of `trace_avoidance` would decide, along decreasing nonzero conditions, successive digits, late overshoots
+and high-scoring prefixes, producing a ground path violating its ground eventual bound. No nonzero lower bound of
+this chain is assumed. `mad_iff_trace` gives the biconditional for the original generated ideal. The interface uses
+set-sized Boolean algebras and names in the project's `Type`, not class forcing.
+
+### Positive domains and injective tests for the Miller trace
+
+[Brendle–Yatabe (2005), Theorem 2.4.6(ii)–(v)](https://www.matmor.unam.mx/~michael/preprints_files/brendle_yatabe.pdf#page=15).
+`Forcing.MadMiller` states the universal tests as `no_trace_iff_positive`,
+`no_trace_iff_positive_injective` and `no_trace_iff_injective`. The restricted maps really have
+domain W, for every trace-positive W. A path beating any prescribed bound at successive splitting
+levels gives the converse to the marked-tree criterion. Reading marks with a growing length
+lower bound then preserves trace-smallness. For admissible ideals on ℕ, `thin_injective` treats
+each parent before its children and makes each label larger than all preceding ones.
+Thus ≤K, ≤KB and the existence of an injective reduction coincide for this particular target.
+This is a combinatorial trace result; the reverse forcing construction is separate.
+
+### Tight MAD families and a single Sacks algebra
+
+`MAD.SacksCells` and `MAD.SacksTight` use the perfect-set order and Boolean completion in `Forcing.SacksFusion`. API names below are in `Forcing.Sacks`.
+
+- `cell_reading` turns finite deciding covers into relative cylinder reading. A possible digit in a cell is true on a smaller nonempty cell. This is not countable density of the forcing order.
+- `Cell.realize` fuses *inside* the relative cylinders. The closed limit contains an injection of Cantor space, hence contains a nonempty perfect set. Relative comeagerness alone would not force the conclusion.
+- `hits_below` obtains a nonzero refinement and a single old ideal member hitting countably many positive names infinitely. In `hits_value` the whole condition suffices, with the witness under a Boolean join. `no_orthogonal` prevents destruction.
+- `preserves_tight`, `mad_below`, `preserves_mad` use the generated ideal including finite errors. `mad_of_tight` and `mad` give both clauses of `MADValue Algebra ℵ₁` from a tight MAD of size at most ℵ₁ and from CH respectively.
+
+Reference: [Brendle–Guzmán–Hrušák–Raghavan, Proposition 30(3)](https://arxiv.org/pdf/2206.14936#page=11), the Shelah–Steprāns ideal / single Sacks case. Feed simultaneous infinite hitting for singleton tests to `no_orthogonal`. This module takes ideal tightness directly, without a second definition of SS. It does not address general fin×fin-like ideals, strong preservation via elementary submodels, or iterations.
+
+### Single Sacks forcing below the continuum
+
+Destruction to trace reduction in [Brendle–Yatabe (2005), Theorem 2.4.5(i),(v)](https://www.matmor.unam.mx/~michael/preprints_files/brendle_yatabe.pdf#page=14),
+and [Chodounský–Guzmán (2021), Proposition 32(1)](https://www.matmor.unam.mx/~oguzman/MAD%20survey.pdf#page=11).
+`Forcing.Sacks.trace_reduction` starts from a destruction name on any nonzero Boolean part.
+Smallness counts branches with infinitely many visits, not branches in the closure.
+Relative cylinders, fusion and the perfect set property for uncountable Borel sets yield
+the domain for cylinder labeling. A Boolean cover need not be a pointwise cover: for each level
+we prove that its exceptions are countable. `continuum_le_of_reduction` covers all branches
+by countable sets indexed by old members, allowing countably many exceptional bounded labels.
+Thus `of_lt_continuum` rules out destruction of a MAD family of size below 𝔠 even on a
+nonzero part. No regularity of 𝔠 or tightness assumption is used.
+
+### The new-real test
+
+[Brendle–Yatabe (2005), Theorem 2.4.5(i),(v),(vi)](https://www.matmor.unam.mx/~michael/preprints_files/brendle_yatabe.pdf#page=14);
+[Chodounský–Guzmán (2021), Proposition 20](https://www.matmor.unam.mx/~oguzman/MAD%20survey.pdf#page=9).
+For admissible ideals on ℕ, `Forcing.Sacks` identifies destruction on a nonzero Sacks part,
+Katětov reducibility to the countable branch trace, and destruction at the top of every nontrivial
+complete Boolean algebra adding a new binary real. `from_new_real` retains the same local condition.
+Deciding one disagreement per exceptional branch produces a ground path by finite compatibility,
+not by taking a nonzero countable meet. `of_cohen` reads a fresh binary name by testing each digit
+of one Cohen real for zero, so single-Cohen indestructibility gives single-Sacks indestructibility
+of the same MAD family. Tightness is not assumed. The names and algebras live in the project's
+`Type`; there is no iteration claim.
+
+### Positive domains and injective tests for the Sacks trace
+
+[Brendle–Yatabe (2005), Theorem 2.4.5(ii)–(v)](https://www.matmor.unam.mx/~michael/preprints_files/brendle_yatabe.pdf#page=14).
+In `Forcing.Sacks`, `no_trace_iff_positive`, `no_trace_iff_positive_injective` and
+`no_trace_iff_injective` keep the universal tests over arbitrary maps on positive domains,
+injections on positive domains and global injections. A map on W has domain W, not the whole tree.
+`visits_perfect` finds a perfect set in the limsup of the cylinders, not just in their closure.
+`thin_trace` marks a binary scheme of disjoint subcells, with each new label strictly above all
+previous labels. Preimages of trace-small sets remain trace-small. For admissible ideals on ℕ
+reducing to this particular trace, ≤K, ≤KB and the existence of an injective reduction coincide.
+The reverse forcing construction is separate.
+
+### Constructing strongly MAD families of functions
+
+- [EDStrong](../InfinitaryCombinatorics/MAD/EDStrong.lean) covers [Raghavan, Definitions 1–2, Lemma 14 and Theorem 15](https://dilip-raghavan.github.io/Papers/svmadfund.pdf#page=9). For an ED family of size below 𝔟 and a sequence of functions avoiding it, `ed_simultaneous_extension` finds **one total function** eventually different from every old one but agreeing infinitely often with each test. It codes graphs by sets of naturals, uses `simultaneous_escape`, and thins the resulting orthogonal set by `splice_active_graphs` with a safe fallback.
+- `stronglyMADED_extension` and `stronglyMADED_of_b_eq_c`: under 𝔟 = 𝔠 any ED seed smaller than 𝔠, even the empty seed, extends to a strongly MAD family of functions of size 𝔠. `ed_schedule` handles finite-character side conditions without a regularity hypothesis. Examples give partial-function tests, a MAD of graphs with columns, and nonanalyticity for the **same** family. Avoidance itself uses only finite unions of graphs and finite errors, not columns. No claim about strongly MAD sets, very MAD functions or forcing models here.
+
+### Analytic subfamilies of a strongly MAD family of functions
+
+- [EDPerfect](../InfinitaryCombinatorics/MAD/EDPerfect.lean) proves [Raghavan, Corollary 38](https://dilip-raghavan.github.io/Papers/svmadfund.pdf#page=19) in the stronger form that **every analytic subfamily** is countable. In particular there is no nonempty perfect subset. Nonanalyticity of the whole family alone would not settle this for subfamilies that need not be maximal.
+- A direct Baire category proof on the closed core of an arbitrary Polish parametrization needs neither injectivity nor a forcing hypothesis. In `group_hits` the member agreeing with the single old function at an arbitrarily late coordinate can vary with that coordinate. This is not a proof of Cohen indestructibility.
+
+### A Borel maximal eventually different family
+
+`MADTheory.exists_borel_maximalED` gives a Borel maximal eventually different family of size 𝔠 in Baire space, the existence conclusion of [Horowitz–Shelah, Theorem 1](https://arxiv.org/abs/1605.07123). Maximality tests **total** functions, not every infinite partial function.
+
+The proof follows [Schrittesser, §§2–3](https://arxiv.org/pdf/1703.01806#page=4). `EDCoherence` assigns almost disjoint sets of odd addresses. With finitely many terminal addresses, `BorelMED.untangled` assembles one branch along an increasing chain of compatible codes. Infinitely many terminal addresses have at most one agreement with any prefix code. Only in the latter case does `BorelMED.modify` change those addresses. Even coordinates still recover the input; Lusin–Souslin gives Borelness of the actual range. No effective Borel rank or choice-free metatheoretic statement is claimed.
+
+### From a Borel MED family to a closed family of the same size
+
+`MADTheory.closed_lift_maximalED` takes any Borel maximal eventually different family to a closed one of the same cardinality. `exists_closed_maximalED` specializes this to size 𝔠. Closed means closed in Baire space with its product topology.
+
+`ClosedWitness.of_borel` represents a Borel set by a closed relation with exactly one witness in every nonempty fibre. Countable unions use the least successful index. Following the parity coding idea in [Schrittesser §4, Lemma 4.1](https://arxiv.org/pdf/1703.01806#page=6), even coordinates preserve maximality and odd ones encode both prefixes. A continuous left inverse proves closedness of the image; any differing digit rules out all sufficiently late odd agreements. This direct topological proof does not assert the source's effective rank reductions.
+
+### Completely separable weakly tight families when 𝔰 ≤ 𝔟
+
+- [Mildenberger–Raghavan–Steprāns, Theorem 6](https://arxiv.org/pdf/1204.1810#page=3). In `MAD/ColumnSplitting`, `ColumnSplitting.bound` and `exists_minimum_columnSplitting` give 𝔰_{ω,ω} = 𝔰. Each side has infinite intersection with infinitely many rows; the two sets of rows need not coincide. This differs from `OmegaSplitting`, which splits every row. Use a common cutoff if 𝔰 < 𝔟 and the existing simultaneous splitting bound if 𝔟 ≤ 𝔰.
+- [Raghavan–Steprāns, §2, Theorem 5](https://arxiv.org/pdf/1010.1226#page=4); combined statement in [Guzmán, Theorem 13](https://doi.org/10.1017/jsl.2023.25). `MAD/FreshRoute` → `TaggedEscape` → `WeakColumns` → `WeakBookkeeping` → `WeakTight`. Use the binary tree for the generated ideal and again for the row ideal. A batch has countably many labels: infinite traces on individual rows inherit a row label; sets finite on every row follow a master label. Explicitly avoid short labels and finite covers lost on the diagonal. The recursion works at singular continuum as well. `weakly_tight_separable_extension` retains any countably infinite AD seed in one completely separable weakly tight MAD family of size 𝔠. Every positive sequence has one member inside its union meeting infinitely many terms infinitely; constant sequences enforce literal containment. No tightness or existence above 𝔟 is inferred.
+
+### No greatest MAD ideal under 𝔰 ≤ 𝔟
+
+[Guzmán, Corollary 28](https://doi.org/10.1017/jsl.2023.25): if 𝔰 ≤ 𝔟, the Katětov order on MAD ideals has no **top**. This does not rule out maximal elements. A map witnessing I(A) ≤K I(B) pulls A-small sets back to B-small sets. For any given B, `MADTheory.exists_not_katetov_below` constructs a completely separable weakly tight A defeating every such map.
+
+- `KatetovDiagonal` deals directly with total maps. If the old small sets do not yet refute f, the image after deleting any finite union of B-members must be positive. Choose a section over an infinite orthogonal subset of this image and apply maximality of B. This gives an unremoved B-member with positive image, hence infinitely many such rows. The column argument adds one generator hitting infinitely many of those rows infinitely often. Its preimage has infinitely many infinite traces and cannot be B-small.
+- `NoKatetovTop` uses weak tightness bookkeeping: a list of at most 𝔠 target families paired with all maps still fits the schedule. No injectivity restriction on the maps, no general forcing hypothesis of Theorem 27 and no conclusion for 𝔟 < 𝔰.
 
 ### Functions, spectrum and topology
 
@@ -48,8 +705,33 @@ For 𝔰 ≤ 𝔞, use a sequence of 𝔰 positive splitters. Each old member ru
 - [Spectrum](../InfinitaryCombinatorics/MAD/Spectrum.lean) proves minimum 𝔞, maximum 𝔠 and closure under countable suprema. Refining each member a of a MAD family A by a MAD family of size κₐ realizes max(|A|, supₐ κₐ).
 - In [Ψ(A)](../InfinitaryCombinatorics/MAD/Psi.lean), a set of natural numbers has compact closure exactly when it belongs to I(A). Tightness means a single compact set meets every term of any sequence of such sets with noncompact closures infinitely often. The [classical application](../Formalizations/Classics/Psi.lean) uses the open-family criterion for pseudocompactness.
 
+### ω*, simultaneous limits and universal pseudocompactness
+
+- [UltraPseudo](../InfinitaryCombinatorics/MAD/UltraPseudo.lean) → [OmegaStar](../InfinitaryCombinatorics/MAD/OmegaStar.lean) → [PsiUltra](../InfinitaryCombinatorics/MAD/PsiUltra.lean) (+ `VietorisTrace`) → [PsiForcingAxiom](../InfinitaryCombinatorics/MAD/PsiForcingAxiom.lean) (+ `Extension`).
+- [Corral–Rodrigues, arXiv:2309.03405v2, Prop. 13, Cor. 14, Prop. 15, Cor. 16 (1)–(6)](https://arxiv.org/pdf/2309.03405v2#page=13). `Exp.pPseudo_iff` uses the **same fixed** free ultrafilter in both directions for all T₁ spaces, with sequences of nonempty opens, not arbitrary point sequences. `simultaneous_exp_iff` permits an arbitrary pool of ultrafilters. `rowTest_dense` → `rowTest_limit` → `simultaneous_of_lt_novak` handles all arrays with fewer than n(ω*) rows. For continuum many rows see `all_simultaneous_iff`, `all_p_psi_iff`, `all_p_exp_iff`: the witness may depend on the MAD family.
+- [Guzmán–Hrušák–Rodrigues–Todorčević–Tomita, arXiv:2004.08760v1, Thm. 2.4 (a), (b), (d)](https://arxiv.org/pdf/2004.08760v1#page=4). `modFinFA_iff_lt_novak` uses the actual ultrafilter topology, an attained open-dense minimum, and filters on the almost-inclusion preorder meeting arbitrary dense sets. `continuum_FA_iff` and `all_hyperspaces_iff` give the continuum equivalences. For the converse, `binary_selectors` + `ModFinDense.maximal` → `path_readback` → `encode_dense` forces *each* ultrafilter supporting a limit of one block sequence to meet all coded requirements. Testing just MAD families of size continuum suffices (`large_hyperspaces_iff`). This direct route omits the base-tree assertion. These are universal equivalences, not an unconditional existence claim.
+
+### Vietoris hyperspaces of nonempty closed sets
+
+- [Vietoris](../InfinitaryCombinatorics/MAD/Vietoris.lean) → [PsiBlocks](../InfinitaryCombinatorics/MAD/PsiBlocks.lean) → [VietorisTrace](../InfinitaryCombinatorics/MAD/VietorisTrace.lean) → [VietorisDiagonal](../InfinitaryCombinatorics/MAD/VietorisDiagonal.lean). `Exp X` inherits mathlib's Vietoris topology on the powerset and contains **all nonempty closed sets**, not only compact sets. `Pseudocompact` means that every continuous real-valued function is bounded.
+- `TBE.PsiSpace.hyperspace_iff` proves the disjoint finite-block test of [Rodrigues–Tomita, Proposition 2.1](https://arxiv.org/pdf/1806.01402#page=4) for any family of infinite sets. In this proof an ultrafilter first identifies the persistent part. After extracting disjoint remainders we restore the **closure** of the persistent part.
+- `cluster_branches`, `cluster_branches_iff` and `blocks_tendsto_iff` characterize the possible points, the centered tests and convergence along a fixed free ultrafilter. `tendsto_of_captures` uses the **same** free ultrafilter for all selectors. See [Guzmán et al., preprint v1, Lemmas 2.2–2.3](https://arxiv.org/pdf/2004.08760v1#page=3). The proof of 2.2 uses upper tests containing each selected member **modulo finite**. Literal containment, as printed on p. 3, does not suffice: `exact_tests_insufficient` completes the rows of ω × ω to a MAD family and tests column n through row n. Every row is eventually hit, but deleting just its diagonal point from each row excludes every block. This rules out one proposed cluster point, not pseudocompactness.
+
+### Fin-intersecting MAD extensions and weak separation
+
+- [WeakSeparation](../InfinitaryCombinatorics/MAD/WeakSeparation.lean) → [Simultaneous](../InfinitaryCombinatorics/MAD/Simultaneous.lean). The invariant ap has the infinite/finite intersection convention of [Brendle, p. 14 and Lemma 1.1](https://doi.org/10.4153/CMB-1999-002-2), not almost containment. `separation_attained` and `separation_bounds` prove attainment and 𝔭 ≤ ap ≤ 𝔟 directly. A pseudointersection of finite approximations gives the lower bound. For the upper bound a separator meeting all finite-support paths infinitely often is forced by `wide_blocks` to meet one path from an unbounded family infinitely often as well. `ad_refine_lt_b` handles indexed inputs with repeats by common intervals. This is the < 𝔟 refinement needed here, not the general < 𝔠 result quoted as Theorem 13 below. `simultaneous_escape_lt_ap` meets a list of < ap positive sets with one set orthogonal to the given AD family of size < ap.
+- [VietorisFI](../InfinitaryCombinatorics/MAD/VietorisFI.lean): [Corral–Rodrigues, Lemma 9, Proposition 10 and Corollary 12](https://arxiv.org/pdf/2212.01484v2#page=6). `thin_covered_blocks` passes from an ideal-small block union to centered retained traces after thinning. `recurrent_cluster` uses maximality for upper neighborhoods and centeredness for the positive hits. `hyperspace_of_finIntersecting` concerns all nonempty closed sets; `hyperspace_of_a_lt_s` gives a witness of size 𝔞 by reusing R0's proof of Theorem 11.
+- Both chains feed [BlockExtension](../InfinitaryCombinatorics/MAD/BlockExtension.lean) → [FinIntersectionExtension](../InfinitaryCombinatorics/MAD/FinIntersectionExtension.lean). `finIntersecting_extension` proves [Theorem 14](https://arxiv.org/pdf/2212.01484v2#page=8) under ap = 𝔰 = 𝔠 for every prescribed infinite AD seed of size < 𝔠. Recursion pays positive block requests for all earlier tests on **their own** thinnings. We remove the latest new member of each finite family to verify centeredness. The output has size 𝔠, with no regularity assumption. `finIntersecting_hyperspace_extension` proves pseudocompactness for this same extension, and `finIntersecting_extension_of_p_eq_c` specializes to 𝔭 = 𝔠. No unconditional existence or converse is claimed.
+
+### Pseudocompact hyperspaces from ap = 𝔠 alone
+
+- [GreedyTrace](../InfinitaryCombinatorics/MAD/GreedyTrace.lean) + [BlockExtension](../InfinitaryCombinatorics/MAD/BlockExtension.lean) → [PseudocompactExtension](../InfinitaryCombinatorics/MAD/PseudocompactExtension.lean): [Corral–Rodrigues, Theorem 5](https://arxiv.org/pdf/2309.03405v2#page=4). `pseudocompact_of_ap_eq_c` gives a MAD of size 𝔠 with pseudocompact Vietoris hyperspace. The formal proof also preserves a prescribed infinite AD seed of size < 𝔠 (`pseudocompact_extension_of_ap_eq_c`).
+- We do **not** assume 𝔰 = 𝔠 or conclude fin-intersection. We handle every positive finite request for each pair (block sequence, proposed upper test). Thus one occurrence of a pair suffices, and `greedy_ultrafilter` can select traces in order after the recursion. A failed upper test leaves a positive remainder for every finite set of earlier accepted traces. This forces acceptance of the new member, which nevertheless has infinitely many points outside the test. The free ultrafilter can depend on the block sequence. This is not the assertion that a single ultrafilter works for all of them.
+
 ## 参考文献 · References
 
+- [A. R. D. Mathias, *Happy families*](https://doi.org/10.1016/0003-4843(77)90006-7), Annals of Mathematical Logic 12 (1977), 59–111. Definition 0.4 and Corollary 4.7.
+- [A. Törnquist, *Definability and almost disjoint families*](https://arxiv.org/abs/1503.07577v2), §2.1, Theorem 2.1 and Lemma 2.2. The diagonal step is related; the formal proof uses ultrafilters instead of the ZF + DC tree argument.
 - [Mildenberger, Raghavan & Steprāns](https://arxiv.org/abs/1204.1810) · 𝔰 ≤ 𝔞.
 - [Shelah](https://arxiv.org/abs/0904.0816) · The stronger small-splitting-number problem.
 - [Raghavan](https://arxiv.org/abs/0711.4400) · Van Douwen families.
