@@ -772,6 +772,20 @@ example (hk : κ.IsSingular) (ha : Factors a κ) (F : TailScale a (Point (Order.
   F.not_simultaneous hk ha hv.veryGood ht hs
 end ScaleReflectionExample
 
+section NarrowSquareExample
+open PCF
+universe w₂₇
+variable {κ μ : Cardinal.{w₂₇}} {T : Set (Point (Order.succ κ))}
+
+example (hk : κ.IsSingular) (hm : μ < κ) (hs : SquareAtMost κ μ)
+    (ht : Stationary T) :
+    ∃ S : Point κ.ord.cof → Set (Point (Order.succ κ)),
+      (∀ i, S i ⊆ T ∧ Stationary (S i)) ∧
+      ∀ δ, κ.ord.cof < Order.cof (Iio δ) → #{i | ReflectsAt (S i) δ} < κ.ord.cof := by
+  obtain ⟨_,_,ha,F,hv⟩ := singular_everywhereVeryGood_of_square hk hm hs
+  exact F.few_reflections hk ha hv.veryGood ht
+end NarrowSquareExample
+
 section SimultaneousReduction
 open PCF PcfProject
 universe w₁₅

@@ -236,6 +236,19 @@ Eisworth《The Pseudopower Dichotomy》定理 3.3.1：`EventuallyGammaClosed.upg
   共尾度 > cf κ 的点至多有严格少于 cf κ 个指标能反射，故 Refl(cf κ,T,≥(cf κ)⁺) 失败。这并不排除较短组的同时反射。
   `not_simultaneous_of_square` 将此与无 GCH 的 Jensen 方块应用相接。
 
+### 有界宽度的方块与全点很好性
+
+[NarrowSquare](../InfinitaryCombinatorics/PCF/NarrowSquare.lean) 对应
+[Cummings–Foreman–Magidor 定理 4](https://www.math.cmu.edu/users/jcumming/papers/jpaper.pdf#page=13)。
+`TailScale.follow_rows` 允许一行内按坐标选择控制集；
+`TailScale.follow_families` 在每个坐标合并所有装得下的短行。
+`veryGoodAt_of_cuts` 只用指定 club 的真初段，因此容许整个 club 的序型恰为 κ。
+
+`singular_everywhereVeryGood_of_square`：κ 奇异，固定 μ < κ，□(κ,≤μ) 推出存在一条
+在每个共尾度 > cf κ 的点都很好的尺度。不假定 GCH、不要求 μ 小于首项。
+`not_simultaneous_of_squareAtMost` 合并定理 4 和 5 得到同时反射限制。
+这里要求统一的 μ，不能把宽度逐点小于 κ 或弱方块直接代入。
+
 ## cov–pp 定理
 
 令 λ = |X|。`covSize X κ θ σ` 表示 cov(λ,κ⁺,θ⁺,σ)。覆盖族成员大小至多 κ，每个大小至多 θ 的目标集都包含于少于 σ 个成员的并。对于 ℵ₀ < σ ≤ θ ≤ κ < λ 且 σ 正则，[CovPP](../InfinitaryCombinatorics/PCF/CovPP.lean) 的 `cov_pp` 证明
