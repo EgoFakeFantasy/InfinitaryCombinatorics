@@ -63,6 +63,19 @@ Relational ── Strong ── SplitSystem ────────────
 [Random.Product.prediction_separation](../InfinitaryCombinatorics/Forcing/RandomPredictionValues.lean) takes κ = 2 to the power of the ground continuum. It gives 𝔡 < 𝔳 = 𝔠 in Boolean semantics while preserving both ground bounding characteristics. No ground CH is needed.
 取 κ 为 2 的基模型连续统次幂，保留原有的 𝔟、𝔡，同时得到布尔值语义下的 𝔡 < 𝔳 = 𝔠。无须预设 CH。
 
+## Sacks forcing · Sacks 力迫
+
+Conditions are nonempty perfect subsets of Cantor space ordered by inclusion. [Even digits](../InfinitaryCombinatorics/Forcing/SacksAntichain.lean) give an antichain of size 𝔠. [Clopen restriction](../InfinitaryCombinatorics/Forcing/SacksReal.lean) reads a branch distinct from every checked real.
+条件取 Cantor 空间的非空完美子集，按包含排序。固定偶数位得到大小为 𝔠 的反链。通过开闭集限制读取新分支。
+
+[Fusion](../InfinitaryCombinatorics/Forcing/SacksFusion.lean) allows arbitrary strengthening before splitting. Countable closed covers give Boolean joins by Cantor–Bendixson. [Finite reading](../InfinitaryCombinatorics/Forcing/SacksReading.lean) applies to ground alphabets of arbitrary size at each coordinate and all positive widths tending to infinity. It yields the Sacks and Laver properties and ω^ω-bounding.
+融合允许先加强再分裂，利用 Cantor–Bendixson 定理将可数闭覆盖转为布尔上确界。逐坐标有限读取允许任意大小的基模型字母表，宽度处处为正且趋于无穷即可。由此得到 Sacks 性质、Laver 性质和有界性。
+
+* [Countable covers](../InfinitaryCombinatorics/Forcing/SacksCover.lean) exclude new countable enumerations and cofinal sequences for uncountable size and uncountable cofinality respectively, without CH. 局部可数覆盖无须 CH，特别给出 ω₁ 保持。
+* Under ground CH the [chain bound](../InfinitaryCombinatorics/Forcing/SacksPreservation.lean) handles the larger index sets as well. No uncountable cardinal or uncountable cofinality drops. 基模型满足 CH 时，结合链条件可排除所有不可数基数和不可数共尾性的下降。
+* [Local codes](../InfinitaryCombinatorics/Forcing/SacksCodes.lean) use a sequence of finite tables of deciding conditions. A family of at most ground 𝔠 names covers every real with Boolean value one. Equality with the selected representative can depend on the stronger condition. [Under CH](../InfinitaryCombinatorics/Forcing/SacksValues.lean), checked reals and noncollapse supply the lower continuum bound, and bounding plus countable diagonalization give 𝔟 = 𝔡 = 𝔠 = ℵ₁.
+  用逐位有限判定表编码，只需基模型连续统多个名称就能局部覆盖全部实数。所选代表可以依赖加强条件。CH 下由旧实数和不坍缩得到连续统下界，再用有界性和可数对角化计算布尔值语义中的 𝔟、𝔡。
+
 ## Extension and consistency index · 扩张与一致性索引
 
 The [Suslin project](../Principles/Suslin/README.md) pins YesMetaZFC 7b7a99e under Lean 4.36. The main Mathlib library and the bundled FI MAD paper use a different pin under Lean 4.30. Links in this table point to the precise implementations. The upstream results are dependencies available at their own pin.
@@ -316,6 +329,6 @@ For any ground width h tending to infinity, [conditions](../InfinitaryCombinator
 
 1. Boolean name estimates → a verified interpretation in the chosen extension semantics → value tables with matching lower and upper bounds. 布尔值估计在指定模型接口下需要解释定理。
 2. Relate the Boolean comparison to forcing names for general quotient posets. Countable support preservation requires separate fusion or properness arguments. 仍需接通一般商偏序名称的解释，并另证可数支撑保持。
-3. Sacks, Laver, Miller, Mathias, Silver and anti-localization forcings need constructions and model calculations. Hechler, localization and ED iterations still require value calculations. 尚不登记这些分离结果。
+3. Laver, Miller, Mathias, Silver and anti-localization forcings need constructions and model calculations. Sacks, Hechler, localization and ED iterations still require value calculations. 单步 Sacks 力迫的结果不涵盖可数支撑迭代，以上分离模型仍待完成。
 4. Multi-dimensional iterations and simultaneous separation require coherent embeddings and support control. Cichoń’s maximum has additional route-specific hypotheses. 多维迭代、同步分离和现代论文的完整压力测试仍待开展。
 5. The reverse tower comparison is reserved for a separate cofinality spectrum development. 𝔭 = 𝔱 的逆向证明与 CSP 留到最后。
