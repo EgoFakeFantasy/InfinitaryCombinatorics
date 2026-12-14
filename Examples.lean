@@ -1268,6 +1268,20 @@ example {X I : Type w} [Preorder X] [LinearOrder I] [WellFoundedLT I]
 
 end RankedLinksExample
 
+section TraceBasesExample
+open PCF Forcing
+universe w
+
+example {I B : Type w} [LinearOrder I] [CompleteBooleanAlgebra B] {σ : Cardinal.{w}}
+    (hu : ℵ₀ < σ) (hcc : ChainCondition ℵ₁ B) (F : I → Set B)
+    (hm : Monotone F) (h : ∀ i, MeetRich (F i) σ) :
+    TraceBasis (⋃ i, F i) (2 ^ σ) :=
+  trace_of_chain hm h
+    (fun A ha hd => (hcc A ha hd).trans_le (aleph_one_le_iff.mpr hu))
+    hu.le (cantor σ).le (fun _ h => power_le_power_left (by simp) h.le)
+
+end TraceBasesExample
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w

@@ -765,6 +765,10 @@ F : 𝒫(κ) × κ → κ，都有一条 p 满足 F(p ↾ s 的值域, p(s)) < p
 
 `ranked_links`：若秩集良序且大小 ≤ 2^μ、μ^θ = μ、每张表大小 ≤ θ、每一秩可用 μ 色赋色使同色相容（μ、θ 无限），则整个预序也有这样的 μ 色赋色。用 `small_binary_closure` 在每点周围构造小行，记录行内两种比较、局部颜色和共同秩标签。若有最小秩的不相容对应项，两次取表中见证会给出更早的反例。此定理未预设 ccc 自动提供这些小表。
 
+### 主滤子的迹基
+
+`TraceBases` 提取 [Abraham–Magidor, Definition 8.24 与 Lemma 8.28](https://www.winterschool.eu/files/3-Cardinal_Arithmetic.pdf#page=83) 中的布尔代数论证。`MeetRich D σ` 要求 D 的每个 σ 元子集含有 σ 元子集 P，且 P 的所有子集的交都在 D 内。若完备布尔代数不含大小 σ 的正元反链，则每个主滤子在 D 上的迹有大小 ≤ 2^{<σ} 的向下共尾基（`MeetRich.trace`）。否则沿 σ 步递归避开已有项的所有可用小交，抽出 P 后，各步差集构成禁用的反链。`trace_of_chain` 进一步给出任意递增链之并的迹基；共尾度 ≤ σ 时改取一族共尾阶段的基的并，不假定小共尾极限仍满足 `MeetRich`。
+
 ## 尾序尺度
 
 [ScalePoints](../InfinitaryCombinatorics/PCF/ScalePoints.lean) 在同一 universe 内分开尺度长度 X、坐标 I 和正规基数族 a。这里的比较是最终逐点严格小于。尺度要求每个截面都被某项最终严格支配。通常取 I 为奇异基数 κ 的共尾度，X 为 κ⁺。定理逐一列出对这些参数用到的条件。

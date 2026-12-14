@@ -45,6 +45,7 @@ import InfinitaryCombinatorics.PCF.BoundedGuesses
 import InfinitaryCombinatorics.PCF.RevisedDiamond
 import InfinitaryCombinatorics.PCF.ExtensionColours
 import InfinitaryCombinatorics.PCF.RankedLinks
+import InfinitaryCombinatorics.PCF.TraceBases
 import InfinitaryCombinatorics.PCF.GammaInaccessibility
 import InfinitaryCombinatorics.PCF.StrictCovPP
 import InfinitaryCombinatorics.PCF.StrictCoverSpectrum
