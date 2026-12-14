@@ -2628,6 +2628,94 @@ example (X : PMad.Table) (h : gammaValue X = ⊤) :
 
 end PMadConsumers
 
+section OmegaStarConsumers
+open TBE TBE.PsiSpace Topology
+
+example {X : Type*} [TopologicalSpace X] [T1Space X] (p : FreeUltra) :
+    PPseudocompact p (Exp X) ↔ PPseudocompact p X := Exp.pPseudo_iff
+
+example (D : Set ℕ → Set (Set ℕ)) (hD : ∀ i, ModFinDense (D i)) :
+    ∃ (M : Set (Set ℕ)) (C : FinSequence ℕ), MAD M ∧ #M = 𝔠 ∧
+      ∀ (p : FreeUltra) (K : Exp (PsiSpace M)),
+        Filter.Tendsto (blocks M C) (p.val : Filter ℕ) (𝓝 K) →
+          ∀ i, ∃ B ∈ D i, B ∈ p.val :=
+  encode_dense D hD
+
+example :
+    (∀ M : Set (Set ℕ), MAD M → Pseudocompact (Exp (PsiSpace M))) ↔
+      ∀ D : Set ℕ → Set (Set ℕ), (∀ i, ModFinDense (D i)) →
+        ∃ G, ModFinFilter G ∧ ∀ i, ∃ B ∈ D i, B ∈ G :=
+  all_hyperspaces_iff.trans continuum_FA_iff.symm
+
+example (h : novakOmegaStar ≤ 𝔠) :
+    ∃ M : Set (Set ℕ), MAD M ∧ #M = 𝔠 ∧ ¬ Pseudocompact (Exp (PsiSpace M)) := by
+  by_contra! hn
+  exact h.not_gt (large_hyperspaces_iff.mp hn)
+
+end OmegaStarConsumers
+
+section VietorisConsumers
+open TBE TBE.PsiSpace Filter Topology
+
+example {A : Set (Set ℕ)} (hA : ADFamily A) :
+    (∀ f : Exp (PsiSpace A) → ℝ, Continuous f → ∃ b : ℝ, ∀ x, |f x| ≤ b) ↔
+    ∀ C : FinSequence ℕ, ∃ K, MapClusterPt K atTop (blocks A C) := hyperspace_iff hA.1
+
+example {A : Set (Set ℕ)} {C : FinSequence ℕ} {L : Set A} (hL : L.Nonempty) :
+    MapClusterPt (branches L hL) atTop (blocks A C) ↔
+      ∀ P : Set ℕ, (∀ a ∈ L, (a.val \ P).Finite) →
+        R0.Centered (insert {n | C.block n ⊆ P} ((fun a : A => R0.trace C a.val) '' L)) :=
+  cluster_branches_iff hL
+
+example {A : Set (Set ℕ)} {C : FinSequence ℕ} {p : Ultrafilter ℕ}
+    (hp : (p : Filter ℕ) ≤ atTop)
+    (h : ∀ f : ℕ → ℕ, (∀ n, f n ∈ C.block n) → ∃ a ∈ A, {n | f n ∈ a} ∈ p) :
+    ∃ K, Tendsto (blocks A C) (p : Filter ℕ) (𝓝 K) := tendsto_of_captures hp h
+
+end VietorisConsumers
+
+section WideAntichainConsumers
+open BaseTree Invariants TBE TBE.PsiSpace
+
+example (X : Set ℕ) (hx : X.Infinite) :
+    ∃ A, MADTheory.MaximalOn A univ ∧ #{b ∈ A | (X ∩ b).Infinite} = 𝔠 := by
+  obtain ⟨B,hb,h⟩ := wide_rows
+  obtain ⟨j,hj⟩ := h X hx
+  exact ⟨B j,hb j,hj⟩
+
+example (h : 𝔠 < novakOmegaStar) : distributivityNumber = 𝔠 :=
+  fa_height (continuum_FA_iff.mpr h)
+
+example (h : distributivityNumber < 𝔠) :
+    ∃ M : Set (Set ℕ), MAD M ∧ #M = 𝔠 ∧ ¬ Pseudocompact (Exp (PsiSpace M)) :=
+  bad_hyperspace_of_gap h
+
+end WideAntichainConsumers
+
+section BaseTreeConsumers
+open BaseTree Invariants TBE TBE.PsiSpace
+
+example (D : Rows) (hd : ∀ i, ModFinDense (D i)) :
+    ∃ T : Rows, IsBase T ∧ ∀ i, ∀ x ∈ T i, ∃ b ∈ D i, AlmostSubset x b := by
+  obtain ⟨T,ht,h⟩ := exists_refining D hd
+  exact ⟨T,ht,fun i _ hx => (h i hx).2⟩
+
+example {T : Rows} (ht : IsBase T) {i j : Height} {y : Set ℕ} (hij : i < j) (hy : y ∈ T j) :
+    ∃! x, x ∈ T i ∧ AlmostSubset y x :=
+  ht.predecessor hij hy
+
+example :
+    (∀ M : Set (Set ℕ), MAD M → Pseudocompact (Exp (PsiSpace M))) ↔
+    distributivityNumber = 𝔠 ∧ ∀ T : Rows, IsBase T → ∃ C, IsBranch T C ∧ #C = 𝔠 :=
+  all_hyperspaces_iff_cardinal
+
+example {T : Rows} (ht : IsBase T) (h : ¬ ∃ C, IsBranch T C ∧ Cofinal T C) :
+    ∃ M : Set (Set ℕ), MAD M ∧ #M = 𝔠 ∧ ¬ Pseudocompact (Exp (PsiSpace M)) := by
+  by_contra! hn
+  exact h ((fa_iff_cofinal.mp (continuum_FA_iff.mpr (large_hyperspaces_iff.mp hn))).2 T ht)
+
+end BaseTreeConsumers
+
 section MadConstructions
 open MADTheory Invariants
 

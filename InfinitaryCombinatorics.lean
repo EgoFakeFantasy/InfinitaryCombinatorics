@@ -36,6 +36,8 @@ import InfinitaryCombinatorics.Forcing.MadMathiasFilter
 import InfinitaryCombinatorics.Forcing.MadMathiasSplit
 import InfinitaryCombinatorics.MAD.RavingExtension
 import InfinitaryCombinatorics.Forcing.PMadRaving
+import InfinitaryCombinatorics.MAD.BaseTreeWidth
+import InfinitaryCombinatorics.MAD.BaseTree
 import InfinitaryCombinatorics.Forcing.CohenMad
 import InfinitaryCombinatorics.Forcing.CohenPrediction
 import InfinitaryCombinatorics.Forcing.CohenRelative
@@ -96,6 +98,8 @@ import InfinitaryCombinatorics.Invariants.Independence
 import InfinitaryCombinatorics.Invariants.Permutations
 import InfinitaryCombinatorics.Invariants.PredictionBounds
 import InfinitaryCombinatorics.Invariants.Slaloms
+import InfinitaryCombinatorics.MAD.PsiForcingAxiom
+import InfinitaryCombinatorics.MAD.VietorisDiagonal
 import InfinitaryCombinatorics.MAD.Modulo
 import InfinitaryCombinatorics.Partitions.Ramsey
 import InfinitaryCombinatorics.Partitions.Normal
