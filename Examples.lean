@@ -917,3 +917,18 @@ example (s : ℕ → Predictor) : ∃ x, ∀ i, ¬ Predicts x (s i) := by
   exact ⟨x,fun i => h _ (Set.mem_range_self i)⟩
 
 end PredictionConsumers
+
+section PredictionNameConsumers
+open InfinitaryCombinatorics.Invariants InfinitaryCombinatorics.Forcing
+
+example (x : ℕ → ℕ) (p : Predictor) :
+    predictsValue (checkName Prop x) (checkPredictor Prop p) = ⊤ ↔ Predicts x p :=
+  predicts_check x p
+
+example {I : Type} (big : ℵ₁ ≤ #I) (pow : #I ^ ℵ₀ = #I)
+    (J : Type) (small : #J < #I) (p : J → PredictorCode (Cohen.Algebra I))
+    (valid : ∀ j, PredictorName (p j)) :
+    ∃ x, PartitionName x ∧ ∀ j, predictsValue x (p j) = ⊥ :=
+  (Cohen.prediction_values big pow).2.2 J small p valid
+
+end PredictionNameConsumers
