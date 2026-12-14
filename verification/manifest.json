@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-12-14T09:52:08.4431168Z",
+  "checked_at_utc": "2026-12-14T13:03:58.8555733Z",
   "lean_toolchain": "leanprover/lean4:v4.30.0",
   "mathlib_revision": "c5ea00351c28e24afc9f0f84379aa41082b1188f",
   "build": "passed",
@@ -7,9 +7,9 @@
   "unfolded_R0_statements": "passed",
   "formalization_statements": "passed",
   "axiom_audit": "passed",
-  "declarations": 8698,
-  "theorem_constants": 6338,
-  "library_modules": 666,
+  "declarations": 8714,
+  "theorem_constants": 6353,
+  "library_modules": 667,
   "permitted_axioms": [
     "propext",
     "Classical.choice",
@@ -19,11 +19,11 @@
   "whitespace_scan": "passed",
   "module_coverage": "passed",
   "base_import_isolation": "passed",
-  "base_modules": 589,
+  "base_modules": 590,
   "R0_snapshot_hashes": "unchanged",
   "source_hashes": [
     {
-      "sha256": "2db7f7eed4f5445137a2523fa2841070c8bedfa73751909e1964293f4e7b8377",
+      "sha256": "39eb6b1954503f00728b9007c79472333fdf4c53edf48c4c47f5cc91e5ed225a",
       "path": "Audit.lean"
     },
     {
@@ -31,7 +31,7 @@
       "path": "CheckFormalizations.lean"
     },
     {
-      "sha256": "b05302896c84aec590310991ff8d235a31f731e456553951c3e811feb96c1e30",
+      "sha256": "69db844a7ccca29044c05113f56cf2dc3fe410136f595975210ec46a60f86bdc",
       "path": "Examples.lean"
     },
     {
@@ -163,7 +163,7 @@
       "path": "Formalizations/Roitman/NonFI.lean"
     },
     {
-      "sha256": "7be4b93099db31c15c470c77060347771cd8df2910b224d63ea36a714729457b",
+      "sha256": "c2b78454aa5af932fffbce7cdb18859e2706e8b2a191a8eefc19784e958a96c1",
       "path": "InfinitaryCombinatorics.lean"
     },
     {
@@ -653,6 +653,10 @@
     {
       "sha256": "6ce8dbed4c833cefd133be452d1b460cfea88178bc06c1f23f1638d097c2be03",
       "path": "InfinitaryCombinatorics/Forcing/MadNames.lean"
+    },
+    {
+      "sha256": "6268d8a93ca06890ff23e16cd172c4e0235b166e611182e49841087fbb16445a",
+      "path": "InfinitaryCombinatorics/Forcing/MadRefinement.lean"
     },
     {
       "sha256": "ca00174fb3de9b457ab7b08e719f9abdd15640721d90cb9cb9be5865b0fd0d5b",

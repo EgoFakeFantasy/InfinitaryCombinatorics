@@ -3186,6 +3186,23 @@ example (h : R0.splittingNumber ≤ boundingNumber) :
 
 end NoKatetovTopConsumers
 
+
+open Forcing MADTheory in
+example {B : Type} [CompleteBooleanAlgebra B] {A : Set (Set ℕ)}
+    {P : Set ℕ → Set (Set ℕ)} (h : MAD A) (hp : ∀ a ∈ A, MaximalOn (P a) a) :
+    (∀ v : ℕ → B, InfiniteName v →
+      (⨅ a : refinement A P, finiteOn v a.val) = ⊥) ↔
+      (∀ v : ℕ → B, InfiniteName v → (⨅ a : A, finiteOn v a.val) = ⊥) ∧
+        ∀ a ∈ A, PreservesOn (⊤ : B) (P a) a := by
+  rw [← preservesOn_top_iff,preservesOn_refinement_iff h.1.2
+    (fun a ha => (hp a ha).2.1),preservesOn_top_iff]
+
+open Forcing MADTheory in
+example {A : Set (Set ℕ)} {P : Set ℕ → Set (Set ℕ)} (h : MAD A)
+    (hp : ∀ a ∈ A, MaximalOn (P a) a) (hf : ∀ a ∈ A, (P a).Finite) :
+    CohenIndestructible (refinement A P) ↔ CohenIndestructible A := by
+  simp only [CohenIndestructible,refinement_mad h hp,h,true_and,← preservesOn_top_iff]
+  exact preservesOn_finite_refinement h.1.2 hp hf
 section MadConstructions
 open MADTheory Invariants
 
