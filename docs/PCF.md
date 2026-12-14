@@ -440,6 +440,22 @@ cof([X]^κ, ⊆) = 2^μ；进一步在 `small_interval_max` 的区间条件下�
 `small_interval_strong_limit` 给出 2^μ = max pcf(A)，特别地它是正则基数。
 这里没有假设 SCH，也没有由正则性推出 2^μ = μ⁺。
 
+### 单块覆盖的伪幂定位
+
+`SmallIntervalPP` 把 [Abraham–Magidor 定理 5.11](https://www.winterschool.eu/files/3-Cardinal_Arithmetic.pdf)
+与 `CompletePossible.coordinate_or_limit`、[Eisworth 定理 3.2.1](https://arxiv.org/abs/2101.12687)
+结合。μ = |X| 奇异、κ 与正则坐标同 `small_interval_max`。
+`fixedSets_cof_representation`、`fixedSets_cof_pp_max` 给出
+cof([X]^κ, ⊆) = max {pp_κ(ν) | κ < ν ≤ μ，ν 奇异，cf ν ≤ κ}，且该值
+在某个这样的 ν 上真正有表示。不能不加论证把 ν 换成 μ。
+
+若每个严格较小的相关 ν 满足 pp_κ(ν) < μ，`fixedSets_cof_pseudopower`
+将基数定位在 μ，再把坐标数降到 cf μ。强极限时这一前提自动成立，
+`small_interval_pp_strong_limit` 给出 pp(μ) = 2^μ 及取到 2^μ 的表示。
+`ShelahStrong.small_interval` 则在小区间假设下得到
+[Sh:420 定理 6.3(1)](https://shelah.logic.at/files/198290/420.pdf#page=47) 的 μ⁺ 分支，
+不另加幂集假设。上面的单块结果没有用不可数覆盖重数的定理替代重数 2。
+
 ## cov–pp 定理
 
 令 λ = |X|。`covSize X κ θ σ` 表示 cov(λ,κ⁺,θ⁺,σ)。覆盖族成员大小至多 κ，每个大小至多 θ 的目标集都包含于少于 σ 个成员的并。对于 ℵ₀ < σ ≤ θ ≤ κ < λ 且 σ 正则，[CovPP](../InfinitaryCombinatorics/PCF/CovPP.lean) 的 `cov_pp` 证明
