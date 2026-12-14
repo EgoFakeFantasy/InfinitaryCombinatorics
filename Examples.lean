@@ -3268,6 +3268,13 @@ example (h : (𝔠 : Cardinal.{0}) = ℵ₁) :
     ∃ A : Set (Set ℕ), WeaklyTight A ∧ ¬ PlusRamsey A := by
   obtain ⟨A,_,hw,hn⟩ := weakly_tight_not_plus_ramsey_ch h
   exact ⟨A,hw,hn⟩
+
+open MADTheory Forcing in
+example (ch : (𝔠 : Cardinal.{0}) = ℵ₁) :
+    ∃ A, MAD A ∧ ¬ MADTheory.PlusRamsey A ∧
+      Forcing.MadBounding.Survives Forcing.Sacks.Algebra A ∧
+      Forcing.MadBounding.Survives Forcing.Random.Algebra A :=
+  Forcing.MadBounding.sacks_random_ch ch
 section MadConstructions
 open MADTheory Invariants
 
