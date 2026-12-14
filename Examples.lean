@@ -2814,6 +2814,70 @@ example {A : Set (Set ℕ)} (h : almostDisjointSeparationNumber = 𝔠)
 
 end GreedyTraceConsumers
 
+section MillerMadConsumers
+open MADTheory Invariants Forcing
+
+example {A : Set (Set ℕ)} {p : MadMiller.Algebra} {v : ℕ → MadMiller.Algebra}
+    (hp : p ≠ ⊥) (h : p ≤ infiniteValue v) (f : ∀ a ∈ A, p ≤ finiteOn v a) :
+    ∃ w : ℕ → Completion (Cohen.Poset ℕ), InfiniteName w ∧
+      ∀ s, InIdeal A s → finiteOn w s = ⊤ := by
+  obtain ⟨w,hw,hf⟩ := MadMiller.destruction_transfer hp h f
+  exact ⟨w,hw,fun _ hs => top_unique (finiteOn_ideal hs (fun a ha => (hf a ha).ge))⟩
+
+example {A : Set (Set ℕ)}
+    (h : ∀ w : ℕ → Completion (Cohen.Poset ℕ), InfiniteName w →
+      (⨅ a : A, finiteOn w a.val) = ⊥) (v : ℕ → MadMiller.Algebra) :
+    infiniteValue v ⊓ (⨅ a : A, finiteOn v a.val) = ⊥ :=
+  MadMiller.of_cohen h inf_le_left (fun a ha => inf_le_right.trans (iInf_le _ (⟨a,ha⟩ : A)))
+
+example (h : boundingNumber = 𝔠) :
+    ∃ A, Tight A ∧ CompletelySeparable A ∧ MAD A ∧ #A = 𝔠 ∧
+      ∀ v : ℕ → MadMiller.Algebra, InfiniteName v → (⨅ a : A, finiteOn v a.val) = ⊥ := by
+  obtain ⟨A,ht,hs,hm,hc⟩ := tight_of_b_eq_c h
+  exact ⟨A,ht,hs,hm,hc,fun _ hv => MadMiller.preserves_tight ht hv⟩
+end MillerMadConsumers
+
+section MillerTraceConsumers
+open Invariants Forcing SetIdeal
+
+example {A : Set (Set ℕ)} (ha : MAD A) (small : #A < dominatingNumber) :
+    ¬ Katetov (generatedIdeal A) MadMiller.trace :=
+  fun h => small.not_ge (MadMiller.dominating_le_of_reduction ha h)
+
+example {A : Set (Set ℕ)} (ha : MAD A) (small : #A < dominatingNumber)
+    (v : ℕ → MadMiller.Algebra) :
+    infiniteValue v ⊓ (⨅ a : A, finiteOn v a.val) = ⊥ :=
+  MadMiller.of_lt_d ha small inf_le_left (fun a ha => inf_le_right.trans (iInf_le _ (⟨a,ha⟩ : A)))
+
+example (h : MADTheory.almostDisjointnessNumber < dominatingNumber) :
+    ∃ A : Set (Set ℕ), MAD A ∧ #A = MADTheory.almostDisjointnessNumber ∧
+      ∀ v : ℕ → MadMiller.Algebra, InfiniteName v → (⨅ a : A, finiteOn v a.val) = ⊥ := by
+  obtain ⟨A,ha,hc⟩ := MADTheory.spectrum_min.1
+  exact ⟨A,ha,hc,fun _ hv => MadMiller.preserves_small ha (hc.trans_lt h) hv⟩
+end MillerTraceConsumers
+
+section MillerUnboundedConsumers
+open Invariants Forcing SetIdeal
+
+example {J : SetIdeal ℕ} (hj : Admissible J) :
+    MadMiller.Destroys J (⊤ : MadMiller.Algebra) ↔ Katetov J MadMiller.trace :=
+  (MadMiller.miller_local_iff_top hj).symm.trans (MadMiller.miller_iff_trace hj)
+
+example {A : Set (Set ℕ)} (ha : MAD A) (h : MADTheory.Tight A) :
+    ¬ Katetov (generatedIdeal A) MadMiller.trace :=
+  (MadMiller.mad_iff_trace ha).mp fun _ hw => MadMiller.preserves_tight h hw
+
+example {B : Type} [CompleteBooleanAlgebra B] {p : B} {x : ℕ → ℕ → B}
+    {A : Set (Set ℕ)} (ha : R0.AlmostDisjoint A) (hx : PartitionName x)
+    (ub : ∀ g, p ≤ (leStar x (checkName B g))ᶜ)
+    (red : Katetov (generatedIdeal A) MadMiller.trace) :
+    ∃ w : ℕ → B, p ≤ infiniteValue w ∧ p ≤ ⨅ a : A, finiteOn w a.val := by
+  have hj : Admissible (generatedIdeal A) :=
+    ⟨ideal_proper_of_infinite_ad ha,fun _ => inIdeal_of_finite _ (finite_singleton _)⟩
+  obtain ⟨w,inf,small⟩ := MadMiller.from_unbounded hj red hx ub
+  exact ⟨w,inf,le_iInf fun a => small _ (inIdeal_of_mem a.property)⟩
+end MillerUnboundedConsumers
+
 section MadConstructions
 open MADTheory Invariants
 

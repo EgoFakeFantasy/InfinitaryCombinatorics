@@ -194,6 +194,38 @@
 - `distributivity_le_analytic_index` 是任意编号族的版本；`min_analytic_cover`、`min_borel_cover` 给出可达最小值，`analytic_cover_bounds` 得 ℵ₁ ≤ 𝔥 ≤ 𝔞(Σ¹₁) ≤ 𝔞(Borel) ≤ 𝔞。不可数性由证明推出，并未写入筛选条件。
 - 与原文的归约差别：有限多无限迹时复用 `escape_of_small_traces`；否则选互异迹行 Aᵢ，在给定正集 x 内取 e(i,j) ∈ Aᵢ ∩ x 且 e(i,j) > j。任一目标至多有一个例外行；因此无需将原族正规化成包含某个分割的族，也不必删除解析块。
 
+### 单次 Miller 与 Cohen 不可毁灭性
+
+[Brendle–Yatabe (2005)，定义 2.1.3、引理 2.2.3](https://www.matmor.unam.mx/~michael/preprints_files/brendle_yatabe.pdf#page=6)；
+[Chodounský–Guzmán (2021)，命题 21](https://www.matmor.unam.mx/~oguzman/MAD%20survey.pdf#page=9) 的 Cohen 推论。
+`Forcing.MadMiller` 在非空超完美树的 Boolean 完成中工作。有限串以最新项在左存储，序是子树包含。
+`reading` 从原条件下的无穷名字选出分裂骨架，每个地址附加强条件和不小于深度的命中点。
+`child_dense` 与 `Reading.sparse` 用真子树排除标记子骨架，允许命中早于下次分裂。
+`destruction_transfer` 将非零部分上的 Miller 破坏转成单个 Cohen 实数在顶元的破坏，有限界可依赖成员及条件。
+`of_cohen`、`preserves_tight` 给出 Cohen 不可毁或 tight 的 MAD 经受单次 Miller。
+这里没有断言所有无界实力迫的等价判据、任意迭代保持或完整的单射读名定理。
+
+### Miller 迹理想与 𝔡 界
+
+[Brendle–Yatabe (2005)，定义 2.1.3(2)、引理 3.1.2、推论 3.1.3](https://www.matmor.unam.mx/~michael/preprints_files/brendle_yatabe.pdf#page=17)；
+[Chodounský–Guzmán (2021)，定义 5、命题 21 和 32(2)](https://www.matmor.unam.mx/~oguzman/MAD%20survey.pdf#page=11)。
+`Forcing.MadMiller.trace` 以无穷多个初段落入给定集的分支族为准，证明最终有界等价于可数个逐点有界盒覆盖。
+`marked_of_positive` 一次删除全部有界锥，再从无界锥交替取标记与无穷分裂；结合读名得 Miller 破坏 ⇒ I ≤K tr(Kσ)。
+`dominating_le_of_reduction` 对任意约化证明 MAD 族大小至少 𝔡，单独处理沿枝标签有界的情形。
+因此 `of_lt_d` 在任意 Boolean 部分排除大小小于 𝔡 的 MAD 被单次 Miller 破坏。此界不要求 tight。
+
+### Miller 破坏的三个判据
+
+[Brendle–Yatabe (2005)，定理 2.4.6(i)、(v)、(vi)](https://www.matmor.unam.mx/~michael/preprints_files/brendle_yatabe.pdf#page=15)；
+[Chodounský–Guzmán (2021)，命题 21](https://www.matmor.unam.mx/~oguzman/MAD%20survey.pdf#page=9)。
+对 ℕ 上的可容许理想，`Forcing.MadMiller` 证明以下三者等价：
+单次 Miller 在某个非零部分破坏理想；理想 ≤K tr(Kσ)；每个加入无界实数的非平凡完备 Boolean 代数均在顶元破坏它。
+`digit_unbounded` 证明实际树偏序有这样的无界名。
+反向 `from_unbounded` 还保留同一局部条件，收集该名所有初段的标签。
+`trace_avoidance` 若失败，沿递降非零条件逐次决定一个坐标、一个超过固定界的晚坐标和一个高分初段，
+得到违背地模最终界的地模路径。没有假设递降列有非零下界。
+`mad_iff_trace` 在原生成理想上给出单次 Miller 不可毁的充要条件。范围是本库 `Type` 中的集合大小 Boolean 代数与名字，并非任意类力迫。
+
 ### 函数、谱与拓扑
 
 - [van Douwen 族](../InfinitaryCombinatorics/MAD/VanDouwen.lean) 在无额外基数假设下构造大小为 𝔠 的两两最终不同函数族。用未使用的函数作为储备，每步处理一个无穷定义域上的部分函数。[Graphs](../InfinitaryCombinatorics/MAD/Graphs.lean) 给出真正的子类型定义域表述，并证明加入竖列后函数图像构成 MAD 当且仅当原族满足 van Douwen 条件。
@@ -417,6 +449,43 @@ For any infinite AD family, `generated_happy` combines `positive_diagonal` with 
 - [AnalyticCover](../InfinitaryCombinatorics/MAD/AnalyticCover.lean) (Claim 15, Theorem 3): `Neighbour.avoid_dense` gives dense opens for almost inclusion directly; `Neighbour.hit_null` retains any finite stem. `analytic_cover_escape` gives an infinite orthogonal subset of **every** positive set of the union; hence `nowhereMAD_of_analytic_cover`. No additional covering theorem for the Ramsey null ideal is required.
 - `distributivity_le_analytic_index` handles arbitrary indexed covers. `min_analytic_cover` and `min_borel_cover` prove attainment. `analytic_cover_bounds` gives ℵ₁ ≤ 𝔥 ≤ 𝔞(Σ¹₁) ≤ 𝔞(Borel) ≤ 𝔞. Uncountability is a consequence, not a restriction on candidates.
 - Variation on the reduction in the paper: finitely many infinite traces use `escape_of_small_traces`. Otherwise take distinct trace rows Aᵢ, choosing e(i,j) ∈ Aᵢ ∩ x above j in the prescribed reservoir x. Each target has at most one exceptional row. This avoids normalizing the family to include a partition and avoids deleting any analytic blocks.
+
+### One Miller real and Cohen indestructibility
+
+[Brendle–Yatabe (2005), Def. 2.1.3 and Lemma 2.2.3](https://www.matmor.unam.mx/~michael/preprints_files/brendle_yatabe.pdf#page=6);
+the Cohen consequence of [Chodounský–Guzmán (2021), Prop. 21](https://www.matmor.unam.mx/~oguzman/MAD%20survey.pdf#page=9).
+`Forcing.MadMiller` uses the Boolean completion of nonempty rational perfect trees ordered by inclusion.
+Lists store the newest entry first. From a locally infinite name, `reading` extracts a splitting skeleton,
+with stronger conditions deciding points at least as large as their depths.
+`child_dense` and `Reading.sparse` rule out a marked subskeleton by an actual subtree; a hit may precede the next split.
+`destruction_transfer` converts destruction below a nonzero Miller value into destruction at the top for one Cohen real;
+cutoffs need not be uniform in either the member or the condition. Thus `of_cohen` and `preserves_tight` preserve
+Cohen-indestructible and tight MAD families under one Miller forcing.
+This is not an equivalence for arbitrary unbounded-real forcings, an iteration result or full injective name reading.
+
+### Miller trace and the 𝔡 bound
+
+[Brendle–Yatabe (2005), Def. 2.1.3(2), Lemma 3.1.2 and Cor. 3.1.3](https://www.matmor.unam.mx/~michael/preprints_files/brendle_yatabe.pdf#page=17);
+[Chodounský–Guzmán (2021), Def. 5, Props. 21 and 32(2)](https://www.matmor.unam.mx/~oguzman/MAD%20survey.pdf#page=11).
+`Forcing.MadMiller.trace` uses branches hitting infinitely many initial segments. Eventual boundedness is proved
+equivalent to a countable cover by pointwise bounded boxes. `marked_of_positive` discards all bounded cones
+at once, then alternates marks and infinite splitting in the remaining cones. Reading names gives Miller destruction
+⇒ I ≤K tr(Kσ). `dominating_le_of_reduction` works for any reduction, treating bounded ranges of labels separately.
+Consequently `of_lt_d` rules out destruction of MAD families smaller than 𝔡 on any nonzero Boolean part
+of one Miller forcing; no tightness assumption is needed.
+
+### Three tests for Miller destruction
+
+[Brendle–Yatabe (2005), Theorem 2.4.6(i), (v), (vi)](https://www.matmor.unam.mx/~michael/preprints_files/brendle_yatabe.pdf#page=15);
+[Chodounský–Guzmán (2021), Proposition 21](https://www.matmor.unam.mx/~oguzman/MAD%20survey.pdf#page=9).
+For an admissible ideal on ℕ, `Forcing.MadMiller` identifies three conditions: destruction on a nonzero Miller part,
+Katětov reducibility to tr(Kσ), and destruction at the top of every nontrivial complete Boolean algebra adding
+an unbounded real. `digit_unbounded` supplies that name in the actual tree order.
+Conversely `from_unbounded` retains the same local condition, reporting the labels of all prefixes of the name.
+Failure of `trace_avoidance` would decide, along decreasing nonzero conditions, successive digits, late overshoots
+and high-scoring prefixes, producing a ground path violating its ground eventual bound. No nonzero lower bound of
+this chain is assumed. `mad_iff_trace` gives the biconditional for the original generated ideal. The interface uses
+set-sized Boolean algebras and names in the project's `Type`, not class forcing.
 
 ### Functions, spectrum and topology
 
