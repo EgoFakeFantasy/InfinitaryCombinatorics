@@ -48,6 +48,12 @@
 
 `MAD/StrongTightKatetov` 证明引理 20(3)。任意 Katětov 映射可使某些行变成有限集，但在细化后只有有限多个这种例外：在每个例外行内部取无限纤维，用源理想的 tall 性检测，最后只补有限个点。证明只要求源理想容许且强 tight、目标由 AD 族生成，不把一般 Katětov 映射当成有限对一。
 
+### 强 tight 的基数界与扩张
+
+`MAD/StrongTightBounds` 和 `MAD/StrongTightExtension` 对应 [BGHR](https://arxiv.org/pdf/2206.14936#page=13) 命题 39、引理 46、命题 47。强 tight MAD 的大小至少为 𝔡：按有限多父成员之并定义末迹函数，逐行尾截同时消去有限误差和无穷迹例外。反向扩张先做有限重数的行细化；在 |A| < 𝔟 时，每个旧成员各自只有有限多例外行，其余各行的最后相交点可模有限同时上界化。取超过该界且随行号逃逸的选择，得到无穷正交集。
+
+故 𝔟 = 𝔠 时每个大小 < 𝔠 的无穷 AD 种子均可扩成大小 𝔠 的强 tight、完全可分 MAD，每个强测试都有族中真实成员作见证，且该成员包含于各行之并。原文的 𝔭 上界和 𝔭 = 𝔠 由 𝔭 ≤ 𝔱 ≤ 𝔥 ≤ 𝔟 接入。不是对 raving 的存在性断言。
+
 ### 函数、谱与拓扑
 
 - [van Douwen 族](../InfinitaryCombinatorics/MAD/VanDouwen.lean) 在无额外基数假设下构造大小为 𝔠 的两两最终不同函数族。用未使用的函数作为储备，每步处理一个无穷定义域上的部分函数。[Graphs](../InfinitaryCombinatorics/MAD/Graphs.lean) 给出真正的子类型定义域表述，并证明加入竖列后函数图像构成 MAD 当且仅当原族满足 van Douwen 条件。
@@ -99,6 +105,12 @@ For proper ideals containing Fin, raving implies both Shelah–Steprāns and str
 `MAD/StrongTightRows` proves [BGHR](https://arxiv.org/pdf/2206.14936#page=8), Lemma 19. A parent MAD member may serve finitely many rows; injectivity is not required. Maximize a row-truncated code on a countable sample to obtain this selector. Private tags handle uncovered rows even before maximality, yielding a refinement on which each small set has infinite trace only finitely often.
 
 `MAD/StrongTightKatetov` proves Lemma 20(3). A Katětov map may collapse rows to finite sets. After thinning there are only finitely many collapses: take a fibre infinite within each such row and use tallness of the source ideal. Repair those rows by finitely many points. It suffices for the source ideal to be admissible and strongly tight and for the target ideal to be AD generated; no finite-to-one hypothesis on the reduction.
+
+### Cardinal bounds and extensions for strong tightness
+
+`MAD/StrongTightBounds` and `MAD/StrongTightExtension` treat [BGHR](https://arxiv.org/pdf/2206.14936#page=13), Proposition 39, Lemma 46 and Proposition 47. A strongly tight MAD has size at least 𝔡: use last traces for finite unions of parents and remove both finite errors and infinite-trace exceptions by late tests. For the extension step first thin the rows with finite multiplicity. Below 𝔟 each old member has finitely many exceptional rows and the remaining last intersection points are simultaneously bounded modulo finite. Choosing above that bound and the row index gives an infinite orthogonal selector.
+
+Thus under 𝔟 = 𝔠 every infinite AD seed of size < 𝔠 extends to a continuum-sized strongly tight, completely separable MAD. Each strong test has an actual family member as witness inside the union of the rows. The stated 𝔭 threshold and 𝔭 = 𝔠 application follow via 𝔭 ≤ 𝔱 ≤ 𝔥 ≤ 𝔟. This is not an existence claim for raving families.
 
 ### Functions, spectrum and topology
 

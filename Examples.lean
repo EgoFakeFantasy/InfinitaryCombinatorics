@@ -415,6 +415,31 @@ example {A B : Set (Set ℕ)} (ha : MAD A) (hb : MAD B)
 
 end StrongKatetovTests
 
+section StrongBoundTests
+open SetIdeal MADTheory Invariants
+
+example {A : Set (Set ℕ)} (ha : MAD A) (low : #A < dominatingNumber) :
+    ¬ StronglyTight (generatedIdeal A) :=
+  fun h => low.not_ge (dominating_le_strong ha.1 h)
+
+example {A : Set (Set ℕ)} (ha : ADFamily A) (small : #A < pseudoIntersectionNumber)
+    (X : ℕ → Set ℕ) (hx : StrongTest (generatedIdeal A) X) :
+    ∃ b ∈ Orthogonal A, ∀ n, (X n ∩ b).Nonempty :=
+  strong_escape_p ha small hx
+
+example {A : Set (Set ℕ)} (h : boundingNumber = 𝔠) (ha : R0.AlmostDisjoint A)
+    (hc : #A < 𝔠) :
+    ∃ D, A ⊆ D ∧ #D = 𝔠 ∧ CompletelySeparable D ∧ Tight D ∧ StrongMembers D := by
+  obtain ⟨D,sub,mad,card,sep,ht,hs⟩ := strong_extension h ha hc
+  exact ⟨D,sub,card,sep,tight_of_strong mad.1 ht,hs⟩
+
+example {A : Set (Set ℕ)} (h : pseudoIntersectionNumber = 𝔠)
+    (ha : R0.AlmostDisjoint A) (hc : #A < 𝔠) :
+    ∃ D, A ⊆ D ∧ MAD D ∧ StronglyTight (generatedIdeal D) :=
+  strong_extension_p h ha hc
+
+end StrongBoundTests
+
 section MadConstructions
 open MADTheory Invariants
 
