@@ -300,6 +300,11 @@ Boolean 覆盖不必是逐点覆盖；每一层漏掉的点单独证为至多可
 - [EDStrong](../InfinitaryCombinatorics/MAD/EDStrong.lean) 对应 [Raghavan，定义 1–2、引理 14、定理 15](https://dilip-raghavan.github.io/Papers/svmadfund.pdf#page=9)。`ed_simultaneous_extension`：只要旧 ED 族大小小于 𝔟，对任意可数列避开旧族的函数，存在同一个与旧族最终不同的全函数，与每个测试函数在无穷多处相等。先把图编码为自然数集，以 `simultaneous_escape` 取正交见证，再用 `splice_active_graphs` 和备用图补全为全函数。
 - `stronglyMADED_extension` 和 `stronglyMADED_of_b_eq_c`：𝔟 = 𝔠 时，任一大小小于 𝔠 的 ED 族（包括空族）都可扩成大小 𝔠 的强 MAD 函数族。`ed_schedule` 逐步保持由有限子族检验的条件，不要求 𝔠 正则。示例将**同一族**接到部分函数测试、含垂线的图 MAD 及非解析性。避开条件本身只计有限个旧函数图与有限误差，不加入垂线。不声称此处给出强 MAD 集族、very MAD 函数族或力迫模型。
 
+### 强 MAD 函数族中的解析子族
+
+- [EDPerfect](../InfinitaryCombinatorics/MAD/EDPerfect.lean) 证明 [Raghavan 推论 38](https://dilip-raghavan.github.io/Papers/svmadfund.pdf#page=19) 并给出更强的表述：强 MAD 函数族中的**任意**解析子族都是可数的，因此没有非空完美子集。此前排除的是整个族为解析集，不能直接应用于可能不极大的子族。
+- 这里用任意 Polish 参数化的闭核和 Baire 范畴定理直接证明，不假设参数化单射，不把这个证明当作 Cohen 保持定理。对每个无限子族，`group_hits` 只要求任意晚的坐标上有某个成员与同一旧函数一致；成员可以随坐标变化。
+
 ### 函数、谱与拓扑
 
 - [van Douwen 族](../InfinitaryCombinatorics/MAD/VanDouwen.lean) 在无额外基数假设下构造大小为 𝔠 的两两最终不同函数族。用未使用的函数作为储备，每步处理一个无穷定义域上的部分函数。[Graphs](../InfinitaryCombinatorics/MAD/Graphs.lean) 给出真正的子类型定义域表述，并证明加入竖列后函数图像构成 MAD 当且仅当原族满足 van Douwen 条件。
@@ -640,6 +645,11 @@ The reverse forcing construction is separate.
 
 - [EDStrong](../InfinitaryCombinatorics/MAD/EDStrong.lean) covers [Raghavan, Definitions 1–2, Lemma 14 and Theorem 15](https://dilip-raghavan.github.io/Papers/svmadfund.pdf#page=9). For an ED family of size below 𝔟 and a sequence of functions avoiding it, `ed_simultaneous_extension` finds **one total function** eventually different from every old one but agreeing infinitely often with each test. It codes graphs by sets of naturals, uses `simultaneous_escape`, and thins the resulting orthogonal set by `splice_active_graphs` with a safe fallback.
 - `stronglyMADED_extension` and `stronglyMADED_of_b_eq_c`: under 𝔟 = 𝔠 any ED seed smaller than 𝔠, even the empty seed, extends to a strongly MAD family of functions of size 𝔠. `ed_schedule` handles finite-character side conditions without a regularity hypothesis. Examples give partial-function tests, a MAD of graphs with columns, and nonanalyticity for the **same** family. Avoidance itself uses only finite unions of graphs and finite errors, not columns. No claim about strongly MAD sets, very MAD functions or forcing models here.
+
+### Analytic subfamilies of a strongly MAD family of functions
+
+- [EDPerfect](../InfinitaryCombinatorics/MAD/EDPerfect.lean) proves [Raghavan, Corollary 38](https://dilip-raghavan.github.io/Papers/svmadfund.pdf#page=19) in the stronger form that **every analytic subfamily** is countable. In particular there is no nonempty perfect subset. Nonanalyticity of the whole family alone would not settle this for subfamilies that need not be maximal.
+- A direct Baire category proof on the closed core of an arbitrary Polish parametrization needs neither injectivity nor a forcing hypothesis. In `group_hits` the member agreeing with the single old function at an arbitrarily late coordinate can vary with that coordinate. This is not a proof of Cohen indestructibility.
 
 ### Functions, spectrum and topology
 

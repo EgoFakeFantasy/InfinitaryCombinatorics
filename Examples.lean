@@ -3033,6 +3033,23 @@ example (b : boundingNumber = 𝔠) :
   exact ⟨D,size,h.partial⟩
 end StrongED
 
+
+section EDPerfect
+open MADTheory MeasureTheory TopologicalSpace
+
+example {F K : Set (ℕ → ℕ)} (sub : K ⊆ F) (an : AnalyticSet K)
+    (unc : ℵ₀ < #K) : ¬ StronglyMADED F :=
+  fun h => unc.not_ge (le_aleph0_iff_set_countable.mpr (h.analytic_subset_countable sub an))
+
+example {F : Set (ℕ → ℕ)} (h : StronglyMADED F)
+    {X : Type} [TopologicalSpace X] [PolishSpace X] (large : ℵ₀ < #X)
+    (f : X → ℕ → ℕ) (hf : Continuous f) (sub : range f ⊆ F) :
+    ¬ Function.Injective f := by
+  intro inj
+  have small := le_aleph0_iff_set_countable.mpr (h.countable_range f hf sub)
+  rw [mk_range_eq f inj] at small
+  exact large.not_ge small
+end EDPerfect
 section MadConstructions
 open MADTheory Invariants
 
