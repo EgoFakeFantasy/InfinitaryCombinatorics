@@ -55,6 +55,7 @@ import InfinitaryCombinatorics.MAD.ClosedMED
 import InfinitaryCombinatorics.MAD.WeakTight
 import InfinitaryCombinatorics.MAD.NoKatetovTop
 import InfinitaryCombinatorics.Forcing.EDDestruction
+import InfinitaryCombinatorics.Forcing.MadMathiasEDTrees
 import InfinitaryCombinatorics.Forcing.CohenMad
 import InfinitaryCombinatorics.Forcing.CohenPrediction
 import InfinitaryCombinatorics.Forcing.CohenRelative

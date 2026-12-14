@@ -347,6 +347,10 @@ Boolean 覆盖不必是逐点覆盖；每一层漏掉的点单独证为至多可
 - `simultaneous_of_lt_novak` 对少于 n(ω*) 行的开集序列给出一个共同的 p。`continuum_FA_iff`、`all_simultaneous_iff`、`all_p_psi_iff`、`all_p_exp_iff`、`all_hyperspaces_iff` 分别把 FA𝔠、每个 MAD 的 (𝔠,ω*) 性质、某 p 下的两个版本、每个 MAD 的超空间伪紧致性同 𝔠 < n(ω*) 等价起来。p 可依赖于 MAD；不能把“每个”替换成“存在”。
 - 反向的 `encode_dense` 把任意连续统多条稠密要求编码成一个大小为 𝔠 的 MAD 和一列不交有限块。支撑这列极限的每个 p 本身都满足全部要求，所以只测试大小恰为 𝔠 的 MAD 也足够（`large_hyperspaces_iff`）。这里不建立基树等价项，不推出无条件存在性。
 
+### Mathias–Prikry 力迫与最终相异实数
+
+[Chodounský–Guzmán–Hrušák 定理 19–20](https://arxiv.org/pdf/1501.02400#page=8)。对每个恰当自由滤子，不添加最终相异实数等价于有限集提升的 [⁺-选择性](../InfinitaryCombinatorics/MAD/FinSelective.lean)，也等价于提升的 [⁺-Ramsey 性](../InfinitaryCombinatorics/MAD/FinRamsey.lean)。要求所选块构成的族本身为正，并非只要其并为正。每个名字可用[一个地模实数](../InfinitaryCombinatorics/Forcing/MadMathiasGuess.lean) 在顶真值上无限次猜中；[失败时](../InfinitaryCombinatorics/Forcing/MadMathiasED.lean) 得到顶真值破坏名。定理 20 的[布尔名形式](../InfinitaryCombinatorics/Forcing/MadMathiasEDTrees.lean) 也导出原滤子的 ⁺-Ramsey 性，没有假造一对传递模型。
+
 ### 非空闭集的 Vietoris 超空间
 
 - [Vietoris](../InfinitaryCombinatorics/MAD/Vietoris.lean) → [PsiBlocks](../InfinitaryCombinatorics/MAD/PsiBlocks.lean) → [VietorisTrace](../InfinitaryCombinatorics/MAD/VietorisTrace.lean) → [VietorisDiagonal](../InfinitaryCombinatorics/MAD/VietorisDiagonal.lean)。`Exp X` 采用 mathlib 幂集 Vietoris 拓扑诱导的子空间拓扑，对象为全部非空闭集，不限紧集。`Pseudocompact` 要求每个连续实函数有界。
@@ -720,6 +724,10 @@ The proof follows [Schrittesser, §§2–3](https://arxiv.org/pdf/1703.01806#pag
 - [UltraPseudo](../InfinitaryCombinatorics/MAD/UltraPseudo.lean) → [OmegaStar](../InfinitaryCombinatorics/MAD/OmegaStar.lean) → [PsiUltra](../InfinitaryCombinatorics/MAD/PsiUltra.lean) (+ `VietorisTrace`) → [PsiForcingAxiom](../InfinitaryCombinatorics/MAD/PsiForcingAxiom.lean) (+ `Extension`).
 - [Corral–Rodrigues, arXiv:2309.03405v2, Prop. 13, Cor. 14, Prop. 15, Cor. 16 (1)–(6)](https://arxiv.org/pdf/2309.03405v2#page=13). `Exp.pPseudo_iff` uses the **same fixed** free ultrafilter in both directions for all T₁ spaces, with sequences of nonempty opens, not arbitrary point sequences. `simultaneous_exp_iff` permits an arbitrary pool of ultrafilters. `rowTest_dense` → `rowTest_limit` → `simultaneous_of_lt_novak` handles all arrays with fewer than n(ω*) rows. For continuum many rows see `all_simultaneous_iff`, `all_p_psi_iff`, `all_p_exp_iff`: the witness may depend on the MAD family.
 - [Guzmán–Hrušák–Rodrigues–Todorčević–Tomita, arXiv:2004.08760v1, Thm. 2.4 (a), (b), (d)](https://arxiv.org/pdf/2004.08760v1#page=4). `modFinFA_iff_lt_novak` uses the actual ultrafilter topology, an attained open-dense minimum, and filters on the almost-inclusion preorder meeting arbitrary dense sets. `continuum_FA_iff` and `all_hyperspaces_iff` give the continuum equivalences. For the converse, `binary_selectors` + `ModFinDense.maximal` → `path_readback` → `encode_dense` forces *each* ultrafilter supporting a limit of one block sequence to meet all coded requirements. Testing just MAD families of size continuum suffices (`large_hyperspaces_iff`). This direct route omits the base-tree assertion. These are universal equivalences, not an unconditional existence claim.
+
+### Mathias–Prikry forcing and eventually different reals
+
+[Chodounský–Guzmán–Hrušák, Theorems 19–20](https://arxiv.org/pdf/1501.02400#page=8). For every proper free filter, adding no eventually different real is equivalent to [⁺-selectivity](../InfinitaryCombinatorics/MAD/FinSelective.lean) and to the [⁺-Ramsey property](../InfinitaryCombinatorics/MAD/FinRamsey.lean) of the finite-block lift. The family of selected blocks itself must be positive, not merely its union. A [single old real](../InfinitaryCombinatorics/Forcing/MadMathiasGuess.lean) guesses each given name infinitely often at full Boolean value; failure yields a [top-valued destruction name](../InfinitaryCombinatorics/Forcing/MadMathiasED.lean). The [Boolean-name form of Theorem 20](../InfinitaryCombinatorics/Forcing/MadMathiasEDTrees.lean) also recovers the ⁺-Ramsey conclusion for the original filter, without constructing a pair of transitive models.
 
 ### Vietoris hyperspaces of nonempty closed sets
 

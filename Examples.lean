@@ -3200,6 +3200,27 @@ example (v : ℕ → ℕ → Mathias.Algebra)
   rw [allOld_minimum]
   exact top_unique (le_iInf fun F => le_iInf fun hF => le_iInf fun e => (h F hF e).ge)
 end EDDestruction
+namespace CheckMadMathiasEDTrees
+
+section MathiasED
+open Forcing Forcing.MadMathias Forcing.EDDestruction SetIdeal
+
+example {F : Filter ℕ} [F.NeBot] (hf : F ≤ Filter.cofinite)
+    (h : (ofFilter F).FinRamsey) :
+    GroundGuess (generators F) ∧ NoDominating (generators F) := by
+  have tests := filter_ed_tests hf
+  have no := tests.2.1.mpr h
+  exact ⟨tests.2.2.mp no,no.noDominating (proper_filter hf)⟩
+
+example {A : Set (Set ℕ)}
+    (bad : ¬ (generatedIdeal A).FinSelective) :
+    ∃ v : ℕ → ℕ → Completion (Poset A Set.univ), PartitionName v ∧ allOld v = ⊤ :=
+  (value_like A).adds_ed bad
+
+end MathiasED
+
+end CheckMadMathiasEDTrees
+
 section MadConstructions
 open MADTheory Invariants
 
