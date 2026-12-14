@@ -53,6 +53,7 @@ import InfinitaryCombinatorics.PCF.RevisedKnaster
 import InfinitaryCombinatorics.PCF.ChainKnaster
 import InfinitaryCombinatorics.PCF.FreeSpectrum
 import InfinitaryCombinatorics.PCF.Localization
+import InfinitaryCombinatorics.PCF.ClubRepresentation
 import InfinitaryCombinatorics.PCF.GammaInaccessibility
 import InfinitaryCombinatorics.PCF.StrictCovPP
 import InfinitaryCombinatorics.PCF.StrictCoverSpectrum

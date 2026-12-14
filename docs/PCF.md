@@ -811,6 +811,12 @@ F : 𝒫(κ) × κ → κ，都有一条 p 满足 F(p ↾ s 的值域, p(s)) < p
 
 证明让 `SmallOn` 记录在 ≤ κ 个坐标上实现的标签。先证这类标签对 ≤ κ 长的谱复合封闭；否则若无最大元，可逐步越过前段谱的最大值，违反不存在 κ⁺ 长自由序列。`smallOn_maximum` 这一步不要求整个 b 渐进。随后在 b 渐进时，若有更高的标签，从当前支集删掉小谱最大元的生成元，高标签仍在而小谱最大元严格下降，矛盾。最后在目标标签自己的生成元上应用此结论；有限 I 用有限值域单独处理。
 
+### 指定后继因子上的 club 表示
+
+`ClubRepresentation` 给出 [Abraham–Magidor, 定理 2.23 与习题 4.17](https://www.winterschool.eu/files/3-Cardinal_Arithmetic.pdf#page=44) 的指定序列形式。μ 奇异，κ 不可数正则，沿 κ 取 cᵢ ≥ κ，使后继因子 cᵢ⁺ 在 μ 下方且按尾趋于 μ；在极限下标 j 仅要求 cⱼ ≤ supᵢ<ⱼ cᵢ。`club_representation` 给出同一个 club C，使这些原后继因子限制到 C 后，最大可能共尾度恰为 μ⁺，模 J<μ 的真共尾度也是 μ⁺，且有长 μ⁺ 的尾尺度。这里不是把任意非有界子列称为 club。
+
+先在尾理想上取得正则共尾度剖面。对角交和连续性使它在一个 club 上逐项等于原后继因子。将理想局限到该 club 后，`tcf_of_eventual_eq` 移送真共尾度，`club_in_succ_generator` 再把 club 缩到 μ⁺ 的生成元内。只有此时才能控制所有子集的谱上界，最后用 μ 奇异消去 J<μ⁺ 与 J<μ 的差别。
+
 ## 尾序尺度
 
 [ScalePoints](../InfinitaryCombinatorics/PCF/ScalePoints.lean) 在同一 universe 内分开尺度长度 X、坐标 I 和正规基数族 a。这里的比较是最终逐点严格小于。尺度要求每个截面都被某项最终严格支配。通常取 I 为奇异基数 κ 的共尾度，X 为 κ⁺。定理逐一列出对这些参数用到的条件。

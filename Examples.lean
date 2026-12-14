@@ -1385,6 +1385,22 @@ example {I X : Type w} {a : I → Cardinal.{w}} {b : X → Cardinal.{w}}
 
 end LocalizationExample
 
+section ClubRepresentationExample
+open PCF
+universe w
+
+example {μ κ : Cardinal.{w}} (hm : μ.IsSingular) (hk : κ.IsRegular) (hu : ℵ₀ < κ)
+    {c : Point κ → Cardinal.{w}} (hp : ∀ i, κ ≤ c i)
+    (ha : Factors (fun i => Order.succ (c i)) μ)
+    (hc : ∀ j ∈ PcfProject.StrictLimitPoints (univ : Set (Point κ)),
+      c j ≤ ⨆ i : Iio j, c i.val) :
+    ∃ C : Set (Point κ), IsClub C ∧ ∀ S ⊆ C, ∀ ν,
+      OnSupport (fun i => Order.succ (c i)) S ν → ν ≤ Order.succ μ := by
+  obtain ⟨C,hC,hmax,_⟩ := club_representation hm hk hu hp ha hc
+  exact ⟨C,hC,fun _ hS _ h => hmax.2 ((possible_restrict_iff ha.regular C).mpr (h.mono hS))⟩
+
+end ClubRepresentationExample
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w
