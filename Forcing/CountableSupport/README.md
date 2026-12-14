@@ -290,3 +290,13 @@ Under ground CH, `Miller.prefix_values` proves 𝔟 = 𝔰 = 𝔯 = 𝔡 = 𝔠 
 [RowQuotient](RowQuotient.lean) 在前缀扩张中取出限制属于前缀泛型的条件。用 YesMetaZFC 的投影和拼接引理证明每个地模型稠密集在商中仍稠密。[QuotientBits](QuotientBits.lean) 为末端名称构造属于和不属于两张判定表。[QuotientTransfer](QuotientTransfer.lean) 将稠密可判定性传到商中。
 
 [QuotientApproximation](QuotientApproximation.lean) 构造一个实数，使其任意有限初段都可在给定条件下实现。若原 P 点基仍被保持，[QuotientSides](QuotientSides.lean) 给出一个基成员和一种可实现的颜色。若某阶段所有成员都无法取正色，则在保持原基的相容后续阶段，每个更强的商条件下都可取反色。此处基成员可随条件变化，判定条件也可随初段长度变化。仍需通过融合在同一个固定成员上实现同时判定。
+
+## Uniform colour and finite requests / 统一选色与有限要求
+
+[QuotientDenial](QuotientDenial.lean) expresses failure of one colour with a formula using the canonical generic name. [QuotientStability](QuotientStability.lean) uses the truth lemma and splicing to localize failure. The strengthening, initial cut and colour in `stabilize` precede the quantifiers over later cuts, generics preserving the base and stronger active conditions.
+
+[QuotientCandidates](QuotientCandidates.lean) uses YesMetaZFC’s internal finite powerset theorem to refine continuation sets simultaneously for every attainable positive request at each length. [QuotientAdvance](QuotientAdvance.lean) uses a diagonal member to choose a candidate deciding its initial segment past a prescribed index. For any stronger condition the remaining tail request suffices in the next quotient. The application to a master thread still needs a continuation relation from the next row, a suitable sequence in N[G], and fusion.
+
+[QuotientDenial](QuotientDenial.lean) 用典范泛型名称写出一种颜色失败的公式。[QuotientStability](QuotientStability.lean) 用真值引理和拼接将失败固定在某个条件上。`stabilize` 先选定加强条件、起始阶段和颜色，再量化后续阶段、保持原基的泛型以及更强的商条件。
+
+[QuotientCandidates](QuotientCandidates.lean) 复用 YesMetaZFC 的内部有限幂集定理，对每个长度的所有可实现正位要求同时细化延续集合。[QuotientAdvance](QuotientAdvance.lean) 用对角化成员选取一个候选条件，判定该成员超过指定下标的初段。此后对任何加强条件，在下一商中只需满足尾段要求。用于主条件序列时，仍需从下一阶段得到延续关系，在 N[G] 中取得相应序列并完成融合。

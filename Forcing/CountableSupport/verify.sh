@@ -24,6 +24,7 @@ if [[ ! -f "$lib/YesMetaZFC/Model/Forcing/Iteration/Proper/Extension.olean" ||
       ! -f "$lib/YesMetaZFC/Model/Forcing/Applications/Continuum/CH.olean" ||
       ! -f "$lib/YesMetaZFC/Model/SetTheory/ProjectCompleteness.olean" || \
       ! -f "$lib/YesMetaZFC/Model/SetTheory/ProjectSoundness.olean" ||
+      ! -f "$lib/YesMetaZFC/SetTheory/CumulativeOmega.olean" ||
       ! -f "$lib/YesMetaZFC/SetTheory/Continuum.olean" ||
       ! -f "$lib/YesMetaZFC/SetTheory/Card/PowerFunction.olean" ||
       ! -f "$lib/YesMetaZFC/SetTheory/Card/PowerBound.olean" ||
@@ -49,7 +50,8 @@ for module in SupportBound NamedStep RealTrace Reading CountableSupport CohenChe
     MillerBase MillerPPoint CountableTower CHTower CHPPoint PPointSentence \
     CheckedTable CheckedInduction CheckedZero CheckedIteration MillerIterationValues \
     PPointDiagonal PPointLevels PPointReflection PPointLift PPointMaster \
-    RowQuotient QuotientBits QuotientTransfer QuotientApproximation QuotientSides; do
+    RowQuotient QuotientBits QuotientTransfer QuotientApproximation QuotientSides \
+    QuotientDenial QuotientStability QuotientCandidates QuotientAdvance; do
   lean -o "$out/$module.olean" "$module.lean"
 done
 lean Audit.lean
