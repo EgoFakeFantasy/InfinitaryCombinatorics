@@ -40,6 +40,7 @@ import InfinitaryCombinatorics.Forcing.SacksAntichain
 import InfinitaryCombinatorics.Forcing.SacksPreservation
 import InfinitaryCombinatorics.Forcing.SacksValues
 import InfinitaryCombinatorics.Forcing.Splitting
+import InfinitaryCombinatorics.Forcing.StationaryMaster
 import InfinitaryCombinatorics.Forcing.TailRelations
 import InfinitaryCombinatorics.Forcing.UltraValues
 import InfinitaryCombinatorics.Invariants.Cichon
