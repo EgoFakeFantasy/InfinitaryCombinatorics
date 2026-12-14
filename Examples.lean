@@ -3186,6 +3186,19 @@ example (h : R0.splittingNumber ≤ boundingNumber) :
 
 end NoKatetovTopConsumers
 
+section MadSpectrumLimits
+open MADTheory
+
+example {κ : Cardinal.{0}} (h : κ.IsSingular)
+    (hl : sSup (madCardinals ∩ Iio κ) = κ) : κ ∈ madCardinals :=
+  spectrum_singular_limit h hl
+
+example {A : Set (Set ℕ)} (ha : MAD A) (k : A → Cardinal.{0}) (hk : ∀ a, k a ∈ madCardinals) :
+    ∃ M, MAD M ∧ ∀ a : A, ¬ InIdeal M a.val ∧ MAD (traceFamily M a.val) ∧
+      #(traceFamily M a.val) = k a :=
+  spectrum_local ha k hk
+
+end MadSpectrumLimits
 section MadConstructions
 open MADTheory Invariants
 
