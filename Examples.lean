@@ -306,6 +306,29 @@ example {A : Set (Set ℕ)} {C : FinSequence ℕ} {p : Ultrafilter ℕ}
 
 end VietorisConsumers
 
+section FinIntersectionConsumers
+open MADTheory Invariants
+
+example : pseudoIntersectionNumber ≤ almostDisjointSeparationNumber ∧
+    almostDisjointSeparationNumber ≤ boundingNumber := separation_bounds
+
+example {A : Set (Set ℕ)} (hm : MAD A) (h : R0.FinIntersecting A) :
+    ∀ f : Exp (TBE.PsiSpace A) → ℝ, Continuous f → ∃ b : ℝ, ∀ K, |f K| ≤ b :=
+  TBE.PsiSpace.hyperspace_of_finIntersecting hm h
+
+example (h : almostDisjointnessNumber < R0.splittingNumber) :
+    ∃ A : Set (Set ℕ), MAD A ∧ #A = almostDisjointnessNumber ∧
+      R0.FinIntersecting A ∧ Pseudocompact (Exp (TBE.PsiSpace A)) :=
+  TBE.PsiSpace.hyperspace_of_a_lt_s h
+
+example {A : Set (Set ℕ)} (hap : almostDisjointSeparationNumber = 𝔠)
+    (hs : R0.splittingNumber = 𝔠) (ha : R0.AlmostDisjoint A) (hc : #A < 𝔠) :
+    ∃ D, A ⊆ D ∧ MAD D ∧ #D = 𝔠 ∧ R0.FinIntersecting D ∧
+      Pseudocompact (Exp (TBE.PsiSpace D)) :=
+  finIntersecting_hyperspace_extension hap hs ha hc
+
+end FinIntersectionConsumers
+
 section MadConstructions
 open MADTheory Invariants
 

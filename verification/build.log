@@ -1,19 +1,4 @@
-✔ [2804/2850] Built InfinitaryCombinatorics.Forcing.StageReading (1.7s)
-✔ [2810/2850] Built InfinitaryCombinatorics.Forcing.IdealNames (2.7s)
-✔ [2821/2946] Built InfinitaryCombinatorics.Forcing.Iteration (1.4s)
-✔ [2831/2954] Built InfinitaryCombinatorics.Forcing.MadNames (2.2s)
-✔ [2836/2960] Built InfinitaryCombinatorics.Forcing.CohenTight (2.4s)
-✔ [2853/2960] Built InfinitaryCombinatorics.Forcing.RelativeGood (2.4s)
-✔ [2860/2960] Built InfinitaryCombinatorics.Forcing.MadLower (2.8s)
-✔ [2880/2960] Built InfinitaryCombinatorics.Forcing.MadGround (2.1s)
-✔ [2881/2960] Built InfinitaryCombinatorics.Forcing.RelativeBounding (2.5s)
-✔ [2886/2960] Built InfinitaryCombinatorics.Forcing.RelativeBasis (2.5s)
-✔ [2896/2960] Built InfinitaryCombinatorics.Forcing.MadExtension (2.4s)
-✔ [2901/2960] Built InfinitaryCombinatorics.Forcing.RelativeValues (2.4s)
-✔ [2912/2960] Built InfinitaryCombinatorics.Forcing.RelativeLimit (2.4s)
-✔ [2920/2960] Built InfinitaryCombinatorics.Forcing.CohenMad (2.4s)
-✔ [2949/3070] Built InfinitaryCombinatorics.Forcing.RelativeIteration (2.2s)
-ℹ [2986/3070] Replayed Formalizations.A1.Check
+ℹ [2989/3106] Replayed Formalizations.A1.Check
 info: Formalizations/A1/Check.lean:91:0: 'InfinitaryCombinatorics.Formalizations.A1.cantorPair_closedForm' depends on axioms: [propext, Quot.sound]
 info: Formalizations/A1/Check.lean:92:0: 'InfinitaryCombinatorics.Formalizations.A1.countable_convex_partition' depends on axioms: [propext,
  Classical.choice,
@@ -34,6 +19,9 @@ info: Formalizations/A1/Check.lean:97:0: 'InfinitaryCombinatorics.Formalizations
 info: Formalizations/A1/Check.lean:98:0: 'InfinitaryCombinatorics.Formalizations.A1.KA_implies_KAomegaOne' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-✔ [3099/3101] Built InfinitaryCombinatorics.Forcing.MadValues (2.7s)
-✔ [3100/3101] Built InfinitaryCombinatorics (2.1s)
-Build completed successfully (3101 jobs).
+✔ [3101/3106] Built InfinitaryCombinatorics.MAD.WeakSeparation (2.8s)
+✔ [3102/3106] Built InfinitaryCombinatorics.MAD.Simultaneous (1.8s)
+✔ [3103/3106] Built InfinitaryCombinatorics.MAD.BlockExtension (1.9s)
+✔ [3104/3106] Built InfinitaryCombinatorics.MAD.FinIntersectionExtension (2.1s)
+✔ [3105/3106] Built InfinitaryCombinatorics (2.2s)
+Build completed successfully (3106 jobs).

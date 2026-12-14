@@ -55,6 +55,7 @@ import InfinitaryCombinatorics.Invariants.Independence
 import InfinitaryCombinatorics.Invariants.Permutations
 import InfinitaryCombinatorics.Invariants.Slaloms
 import InfinitaryCombinatorics.MAD.VietorisDiagonal
+import InfinitaryCombinatorics.MAD.FinIntersectionExtension
 import InfinitaryCombinatorics.MAD.Modulo
 import InfinitaryCombinatorics.Partitions.Ramsey
 import InfinitaryCombinatorics.Partitions.Normal
