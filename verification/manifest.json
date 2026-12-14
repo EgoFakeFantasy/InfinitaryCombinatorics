@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-12-14T04:15:52.7882174Z",
+  "checked_at_utc": "2026-12-14T04:17:58.4767060Z",
   "lean_toolchain": "leanprover/lean4:v4.30.0",
   "mathlib_revision": "c5ea00351c28e24afc9f0f84379aa41082b1188f",
   "build": "passed",
@@ -7,9 +7,9 @@
   "unfolded_R0_statements": "passed",
   "formalization_statements": "passed",
   "axiom_audit": "passed",
-  "declarations": 5362,
-  "theorem_constants": 3898,
-  "library_modules": 344,
+  "declarations": 5374,
+  "theorem_constants": 3909,
+  "library_modules": 345,
   "permitted_axioms": [
     "propext",
     "Classical.choice",
@@ -19,12 +19,12 @@
   "whitespace_scan": "passed",
   "module_coverage": "passed",
   "base_import_isolation": "passed",
-  "base_modules": 267,
+  "base_modules": 268,
   "R0_snapshot_hashes": "unchanged",
   "source_hashes": [
     {
       "path": "Audit.lean",
-      "sha256": "a39c6000fd12c12245648d66e90df8f6aa3666b507e3412a1c2048cfeacf768b"
+      "sha256": "d692703c889f0e882f97b46472380a323bb4b12f161473c48d00f4fe10c7d359"
     },
     {
       "path": "CheckFormalizations.lean",
@@ -32,7 +32,7 @@
     },
     {
       "path": "Examples.lean",
-      "sha256": "d82cc86a1fbb3e393f3ff81e868a4e2e6d1c2a7f1446ea251db87ecd7a48e809"
+      "sha256": "15722a91f29ed5bf00a4334b9986f64bc71396686f733903f8cf64596dba03b9"
     },
     {
       "path": "Formalizations.lean",
@@ -604,7 +604,7 @@
     },
     {
       "path": "InfinitaryCombinatorics/PCF.lean",
-      "sha256": "02dc97a31ee94cfa5d803a52679aeded67eac11ac76f7d6c3a3d8f8383604f12"
+      "sha256": "eb349da4fdf79613d6eb67e4bc413ba847a0c8da4cd4a51cc8de2b180139a50a"
     },
     {
       "path": "InfinitaryCombinatorics/PCF/AdaptiveHulls.lean",
@@ -668,7 +668,11 @@
     },
     {
       "path": "InfinitaryCombinatorics/PCF/CCCLinked.lean",
-      "sha256": "e2c404ac6a43e6c994ab27b2ca77a5fe2faefadde0621b2c33582abaf69bb3d7"
+      "sha256": "8695cc5297f91f1e53db13cf0db278d47db24b13c0455198e3e66a9630807ab9"
+    },
+    {
+      "path": "InfinitaryCombinatorics/PCF/ChainKnaster.lean",
+      "sha256": "c0f836de9c6f4bb90974f4b3308e117f65d7eaa76bae26e8eaf47d85ea6b51b1"
     },
     {
       "path": "InfinitaryCombinatorics/PCF/Characteristic.lean",

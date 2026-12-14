@@ -793,6 +793,12 @@ F : 𝒫(κ) × κ → κ，都有一条 p 满足 F(p ↾ s 的值域, p(s)) < p
 
 `density_tail` 将 `density_below` 的一个正则指数提升为共用的尾段：设 μ 为不可数强极限，μ < cf L；有同一个 σ ∈ (ω,μ)，使得每个 κ < μ 满足 cf κ ≥ σ 时、对每个大小 < L 的 X，都有大小 < L 的 [X]^κ 向下稠密族。反设每个截点都有某个后续 κ 和 X 失败，将对应空间取不交并后对它应用一次 `revised_density`。`density_above` 和 `rich_stages_above` 允许把所选正则指数推到预先指定的任何 κ < μ 以上，适合 [Sh:575 §8](https://arxiv.org/pdf/math/9508221#page=65) 的较高链条件应用；原单指数接口不变。
 
+### 高阶链条件
+
+`ChainKnaster` 的 `chain_consequences` 对应 [Shelah, Sh:575, Main Conclusion 8.6](https://arxiv.org/pdf/math/9508221#page=65)。令 τ = ℶ_ω(κ) 为从 κ 反复取幂集基数的 ω 步上确界，`bethOmegaAbove` 证明它是严格大于 κ 的最小强极限。设 κ、μ 无限，μ^τ = μ，布尔代数每个互不相交的非零元族都小于 κ。若 |B| ≤ 2^μ 则其非零元可分为 μ 个联结族；无论 B 多大，对 μ < λ ≤ 2^μ 的正则 λ 都有 λ-Knaster 性质。
+
+`linked_with_chain` 把 #131 的归纳推广到 κ < τ：高共尾度时用 `rich_stages_above` 选择 σ > κ。通过 `positive_completion_cc` 转回不要求完备的布尔代数。实际上 `chain_linked`、`chain_knaster` 只需 μ^{<τ} = μ，不用 κ 正则，后者只需 μ < cf λ。这里不把其他链条件逆命题、独立性结论计作已证。
+
 ## 尾序尺度
 
 [ScalePoints](../InfinitaryCombinatorics/PCF/ScalePoints.lean) 在同一 universe 内分开尺度长度 X、坐标 I 和正规基数族 a。这里的比较是最终逐点严格小于。尺度要求每个截面都被某项最终严格支配。通常取 I 为奇异基数 κ 的共尾度，X 为 κ⁺。定理逐一列出对这些参数用到的条件。

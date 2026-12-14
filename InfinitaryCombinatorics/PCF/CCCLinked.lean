@@ -32,7 +32,8 @@ theorem small_cover_cof {S : Set B} (hs : #S = L) (hl : ℵ₀ ≤ L) :
 
 /-- Revised GCH at any uncountable strong limit τ suffices.
 The ambient complete algebra may have size larger than 2^μ. -/
-theorem linked_of_revised [CompleteBooleanAlgebra B] (hcc : ChainCondition ℵ₁ B)
+theorem linked_with_chain [CompleteBooleanAlgebra B] {κ : Cardinal.{u}}
+    (hcc : ChainCondition κ B) (hk : κ < τ)
     (ht : τ.IsStrongLimit) (hu : ℵ₀ < τ) (hm : ℵ₀ ≤ μ) (hp : μ ^< τ = μ)
     {S : Set B} (hs : #S ≤ 2 ^ μ) : LinkedOn S μ := by
   have hτ : τ ≤ μ := by
@@ -54,18 +55,24 @@ theorem linked_of_revised [CompleteBooleanAlgebra B] (hcc : ChainCondition ℵ�
     rcases le_or_gt L.ord.cof μ with hc | hc
     · exact (LinkedOn.iUnion hm ((mk_ord_toType _).trans_le hc)
         (fun i => smaller (F i) (hF i))).mono hcov
-    obtain ⟨σ,hts,hs,_,hd⟩ := rich_stages (B := B) ht hu (hτ.trans_lt hc)
+    obtain ⟨σ,hts,hks,hs,_,hd⟩ := rich_stages_above (B := B) ht hu (hτ.trans_lt hc) hk
     obtain ⟨G,hG,hg,hinc,hprop⟩ := small_stages ha (fun i => initial_small i) F hF
       (fun _ D => BoolStage D ∧ MeetRich D σ) hd
     have hσ : μ ^ ((2 : Cardinal.{u}) ^ σ) = μ := ((le_powerlt μ (ht.isStrongPrelimit hts)).trans_eq hp).antisymm
       (self_le_power _ (Cardinal.one_le_iff_pos.mpr (power_pos _ (by simp))))
     have hcc' : ChainCondition σ B := fun A hx hy =>
-      (hcc A hx hy).trans_le (aleph_one_le_iff.mpr hs)
+      (hcc A hx hy).trans hks
     have hi := (mk_ord_toType _).trans_le ((Ordinal.cof_ord_le L).trans hl)
     apply (linked_rich_layers hs.le hm hσ (cantor σ).le
       (fun _ h => power_le_power_left (by simp) h.le) hi hcc' hG
       (fun i => (hprop i).1) (fun i => smaller _ (hg i)) (fun i => (hprop i).2)).mono
     exact hcov.trans (iUnion_mono hinc)
+
+theorem linked_of_revised [CompleteBooleanAlgebra B] (hcc : ChainCondition ℵ₁ B)
+    (ht : τ.IsStrongLimit) (hu : ℵ₀ < τ) (hm : ℵ₀ ≤ μ) (hp : μ ^< τ = μ)
+    {S : Set B} (hs : #S ≤ 2 ^ μ) : LinkedOn S μ := by
+  apply linked_with_chain hcc _ ht hu hm hp hs
+  exact (aleph_one_le_iff.mpr (cantor ℵ₀)).trans_lt (ht.isStrongPrelimit hu)
 
 /-- Transfer through the completion by colouring the actual cones in X.
 In particular no separativity or cardinal bound on P is needed. -/

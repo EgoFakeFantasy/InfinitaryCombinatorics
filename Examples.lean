@@ -1347,6 +1347,18 @@ example {V I : Type w} {Q : I → Type w} [∀ i, Preorder (Q i)] {μ : Cardinal
 
 end RevisedKnasterExample
 
+section ChainKnasterExample
+open PCF
+universe w
+
+example {B : Type w} [BooleanAlgebra B] {κ μ : Cardinal.{w}}
+    (hcc : ∀ A : Set B, (∀ x ∈ A, x ≠ ⊥) → A.Pairwise (fun x y => x ⊓ y = ⊥) → #A < κ)
+    (hk : ℵ₀ ≤ κ) (hm : ℵ₀ ≤ μ) (hp : μ ^ bethOmegaAbove κ = μ) (hb : #B ≤ 2 ^ μ) :
+    LinkedOn (univ : Set B) μ :=
+  (chain_consequences hcc hk hm hp).1 hb
+
+end ChainKnasterExample
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w
