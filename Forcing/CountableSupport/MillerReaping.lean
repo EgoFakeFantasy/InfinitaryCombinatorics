@@ -24,27 +24,32 @@ set_predicate HasColour_d / hasColour_m (ω A H q) in M :=
   ⟪∃ C X, (Formula.satisfies_extensionalEq_iff_eq(C, ω) ∨ Formula.satisfies_isEmpty_iff(C)) ∧
     homogeneous_sat_l(ω, A, H, C, X, q)⟫
 
+variable (M : Structure.{u}) in
+set_predicate FamilyColour_d / familyColour_m (ω A H D q) in M :=
+  ⟪∃ C X, X ∈ D ∧ (Formula.satisfies_extensionalEq_iff_eq(C, ω) ∨ Formula.satisfies_isEmpty_iff(C)) ∧
+    homogeneous_sat_l(ω, A, H, C, X, q)⟫
+
 /-- Every new real is constant on some old infinite set. The same
 old set works at all coordinates in the quotient. -/
-theorem old_homogeneous (hw : M.IsOmega ω) (pos : Poset_d pairs ω A T S)
+theorem old_homogeneous_in {D} (pool : Reservoir pairs ω D) (hw : M.IsOmega ω) (pos : Poset_d pairs ω A T S)
     (gen : Generic_d M A T A G) (e : M.Domain → (later).Domain)
     (checks : ∀ a s, Check_d M S a s → Qval_d M A T A G s (e a))
     (Y : (later).Domain) :
-    ∃ X, InfiniteReal_d M ω X ∧
+    ∃ X, M.mem X D ∧
       ((∀ i, M.mem i X → e i ∈ Y) ∨ (∀ i, M.mem i X → ¬ e i ∈ Y)) := by
   obtain ⟨pre, top⟩ := order_top Z hw pos
   have O : Cond_order_d M A T A := ⟨pre.1, pre.2, fun p _ pa =>
     (KP.mem_irrefl_d kp A ((pos.2.2.2 p A).mp pa).2.1).elim⟩
   obtain_dep ⟨H, table⟩ := read_table Z O gen top.1 e checks ω Y
-  let η := (((Definable.nilEnv H).push ω).push A).push H
-  let φ : UnarySchema 3 := { code := closedₛ hasColour_m (.bound 3) (.bound 2) (.bound 1) .newest }
-  have read q : φ.denote η q ↔ HasColour_d M ω A H q :=
-    readₛ hasColour_sat_l M Z.1 (η.push q) (.bound 3) (.bound 2) (.bound 1) .newest
+  let η := ((((Definable.nilEnv H).push ω).push A).push H).push D
+  let φ : UnarySchema 4 := { code := closedₛ familyColour_m (.bound 4) (.bound 3) (.bound 2) (.bound 1) .newest }
+  have read q : φ.denote η q ↔ FamilyColour_d M ω A H D q :=
+    readₛ familyColour_sat_l M Z.1 (η.push q) (.bound 4) (.bound 3) (.bound 2) (.bound 1) .newest
   obtain_dep ⟨q, gq, h⟩ := Mathias.meet Z gen φ η (by
     intro p hp
-    obtain_dep ⟨q, hq, qp, colour⟩ := homogeneous Z hw pos hp H
+    obtain_dep ⟨q, hq, qp, colour⟩ := homogeneous_in Z pool hw pos hp H
     exact ⟨q, hq, (pos.2.2.2 q p).mpr ⟨hq, hp, qp⟩, (read q).mpr colour⟩)
-  obtain_dep ⟨C, X, mono, big, dense⟩ := (read q).mp h
+  obtain_dep ⟨C, X, xd, mono, big, dense⟩ := (read q).mp h
   have hit i (hi : M.mem i X) : e i ∈ Y ↔ M.mem i C := by
     let ρ := ((((Definable.nilEnv A).push A).push H).push C).push i
     let ψ : UnarySchema 4 := { code := closedₛ colour_m (.bound 4) (.bound 3) (.bound 2) (.bound 1) .newest }
@@ -68,11 +73,22 @@ theorem old_homogeneous (hw : M.IsOmega ω) (pos : Poset_d pairs ω A T S)
     intro yes
     obtain_dep ⟨P, hp, qp, ip⟩ := col.1 yes
     exact ⟨P, gen.upward Q P gQ hp ((pos.2.2.2 Q P).mpr ⟨(gen.proper Q gQ).1, hp, qp⟩), ip⟩
-  refine ⟨X, big, ?_⟩
+  refine ⟨X, xd, ?_⟩
   rcases mono with eq | empty
   · subst C
     exact Or.inl (fun i hi => (hit i hi).mpr (big.1 i hi))
   exact Or.inr (fun i hi h => empty i ((hit i hi).mp h))
+
+theorem old_homogeneous (hw : M.IsOmega ω) (pos : Poset_d pairs ω A T S)
+    (gen : Generic_d M A T A G) (e : M.Domain → (later).Domain)
+    (checks : ∀ a s, Check_d M S a s → Qval_d M A T A G s (e a))
+    (Y : (later).Domain) :
+    ∃ X, InfiniteReal_d M ω X ∧
+      ((∀ i, M.mem i X → e i ∈ Y) ∨ (∀ i, M.mem i X → ¬ e i ∈ Y)) := by
+  obtain_dep ⟨W, power⟩ := ZF.exists_powerSet zf ω
+  obtain_dep ⟨D, all, _⟩ := full_families Z hw power
+  obtain_dep ⟨X, xd, mono⟩ := old_homogeneous_in Z (all_reservoirs Z hw all) hw pos gen e checks Y
+  exact ⟨X, (all X).mp xd, mono⟩
 
 theorem old_reaping (hw : M.IsOmega ω) (pos : Poset_d pairs ω A T S)
     (gen : Generic_d M A T A G) (e : M.Domain → (later).Domain)

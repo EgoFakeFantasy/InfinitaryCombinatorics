@@ -25,6 +25,7 @@ import MillerSuccessor
 import MillerCuts
 import OmegaSplitLimit
 import MillerReaping
+import MillerPPoint
 import Lean
 
 open InfinitaryCombinatorics.CountableSupport
@@ -170,6 +171,14 @@ open InfinitaryCombinatorics.CountableSupport
 #print axioms Miller.old_homogeneous
 #print axioms Miller.old_reaping
 #print axioms Miller.omega_one_bsr
+#print axioms Miller.homogeneous_in
+#print axioms Miller.old_homogeneous_in
+#print axioms PBase_d.reaping
+#print axioms PBase_d.reservoir
+#print axioms pbase_of_decisions
+#print axioms Miller.preserve_pbase
+#print axioms Miller.pbase_successor
+#print axioms pbase_limit
 #print axioms prefix_model
 #print axioms PrefixMap.factor
 #print axioms Reads.union_of_prefixes
