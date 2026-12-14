@@ -13,19 +13,25 @@ covering theorem requiring uncountable multiplicity.
 namespace InfinitaryCombinatorics.PCF
 open Cardinal Set PcfProject
 universe u
-variable {X I : Type u} {a : I → Cardinal.{u}} {κ μ ν τ : Cardinal.{u}}
+variable {X I : Type u} {a : I → Cardinal.{u}} {κ μ ν τ θ M : Cardinal.{u}}
 
-/-- The entire lower spectrum matters; the base need not be |X|. -/
-theorem ppAt_le_fixedSets_cof (hk : ℵ₀ ≤ κ) (hν : ν.IsSingular)
-    (hl : κ < ν) (hu : ν ≤ #X) : ppAt ν κ ≤ Order.cof (FixedSets X κ) := by
-  rw [fixedSets_cof hk (hl.le.trans hu),← ppGammaStrict_aleph0 hν hl]
-  obtain ⟨P,hP,hb,h⟩ := (show CoverBound X κ κ 2 (covSize X κ κ 2) from
-    (covSize_spec le_rfl one_lt_two).1)
-  have hc : CoverBound X κ κ ℵ₀ (covSize X κ κ 2) := by
+/-- One-block covers work as finite-multiplicity covers. The bound
+on the support is controlled by the target, not the size of a block. -/
+theorem CoverBound.ppAt_le (h : CoverBound X κ θ 2 M) (hν : ν.IsSingular)
+    (hk : θ ≤ κ) (hl : κ < ν) (hu : ν ≤ #X) : ppAt ν θ ≤ M := by
+  rw [← ppGammaStrict_aleph0 hν (hk.trans_lt hl)]
+  obtain ⟨P,hP,hb,h⟩ := h
+  have hc : CoverBound X κ θ ℵ₀ M := by
     refine ⟨P,hP,hb,fun S hs => ?_⟩
     obtain ⟨F,hF,hf,he⟩ := h S hs
     exact ⟨F,hF,hf.trans_le (two_le_iff_one_lt.mpr one_lt_aleph0),he⟩
   exact (strictCoverBound_succ_iff.mpr hc).pp_le (Order.succ_le_iff.mpr hl) hu
+
+/-- The entire lower spectrum matters; the base need not be |X|. -/
+theorem ppAt_le_fixedSets_cof (hk : ℵ₀ ≤ κ) (hν : ν.IsSingular)
+    (hl : κ < ν) (hu : ν ≤ #X) : ppAt ν κ ≤ Order.cof (FixedSets X κ) := by
+  rw [fixedSets_cof hk (hl.le.trans hu)]
+  exact CoverBound.ppAt_le (covSize_spec le_rfl one_lt_two).1 hν le_rfl hl hu
 
 /-- With a small interval the actual cofinality is realized over some
 singular base, by a proper ideal on at most κ many distinct regulars. -/

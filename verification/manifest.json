@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-12-14T02:40:05.0242788Z",
+  "checked_at_utc": "2026-12-14T02:43:32.9784020Z",
   "lean_toolchain": "leanprover/lean4:v4.30.0",
   "mathlib_revision": "c5ea00351c28e24afc9f0f84379aa41082b1188f",
   "build": "passed",
@@ -7,9 +7,9 @@
   "unfolded_R0_statements": "passed",
   "formalization_statements": "passed",
   "axiom_audit": "passed",
-  "declarations": 5141,
-  "theorem_constants": 3735,
-  "library_modules": 323,
+  "declarations": 5149,
+  "theorem_constants": 3743,
+  "library_modules": 324,
   "permitted_axioms": [
     "propext",
     "Classical.choice",
@@ -19,12 +19,12 @@
   "whitespace_scan": "passed",
   "module_coverage": "passed",
   "base_import_isolation": "passed",
-  "base_modules": 246,
+  "base_modules": 247,
   "R0_snapshot_hashes": "unchanged",
   "source_hashes": [
     {
       "path": "Audit.lean",
-      "sha256": "647a8ed2c8d27206e041e38230d9c4ae56b0515482d52c29600a4f201967cc2c"
+      "sha256": "2be9d4801bdf3463e018f9ae89d9ff8c457fdcbed56a7275c6e88719ad69ee98"
     },
     {
       "path": "CheckFormalizations.lean",
@@ -32,7 +32,7 @@
     },
     {
       "path": "Examples.lean",
-      "sha256": "562c147bd78f3d344bd1bfe5ed4c2decc255bd67e798d8da32de5f6b7852f1ce"
+      "sha256": "c6f58f5b92b9f1e7cd2c95730a2f9a255b67fbba1a061d9da347d4cf2ee37123"
     },
     {
       "path": "Formalizations.lean",
@@ -604,7 +604,7 @@
     },
     {
       "path": "InfinitaryCombinatorics/PCF.lean",
-      "sha256": "efb2ed62a5a1782373dff83b0bd827f3fcf5e984e65568bb5811aa473b5fde63"
+      "sha256": "5f2a116f316878a230616f193703924d41a2d2b7977365e6204af85679f13743"
     },
     {
       "path": "InfinitaryCombinatorics/PCF/AdaptiveHulls.lean",
@@ -613,6 +613,10 @@
     {
       "path": "InfinitaryCombinatorics/PCF/AdaptiveLadders.lean",
       "sha256": "a0e33f760cdfa1fc2faefa264e4c5e2bec3e9de2409e81d0bf88a74ff4a6f407"
+    },
+    {
+      "path": "InfinitaryCombinatorics/PCF/AlephCover.lean",
+      "sha256": "7da3cd6fdfa5e0418f673a679464e218f1ea0fc64276da8edb95fe732486e3f2"
     },
     {
       "path": "InfinitaryCombinatorics/PCF/AlephIndex.lean",
@@ -896,7 +900,7 @@
     },
     {
       "path": "InfinitaryCombinatorics/PCF/SmallIntervalPP.lean",
-      "sha256": "f70a6e26047927d39c836ce4076b7203651206bd787daea3ed00ed41262a7cb0"
+      "sha256": "e258f7b136ffad8d8f2475d1addc1ef22c098734966f84402a71a0c3f65b4470"
     },
     {
       "path": "InfinitaryCombinatorics/PCF/SmoothLabels.lean",

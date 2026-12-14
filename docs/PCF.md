@@ -504,6 +504,12 @@ cof([μ]^κ, ⊆) 和 μ^κ 严格小于 ℵ_{(2^κ)⁺}。`aleph_omega_index`
 `covSize X κ θ 2`（每个大小 ≤ θ 的目标包含于单个大小 ≤ κ 的块）恰为大小 ≤ θ 的支撑上所有可能共尾数的上确界。该结论并不要求上确界取得。
 若索引至少有 θ 个，`small_support_cover_exact` 允许只取大小恰为 θ 的支撑；μ 奇异且因子均小于 μ 时，`interval_cof_le_index` 自动提供 cf μ 个索引，得到 `small_support_cover_cof`。
 
+### 非不动点 ℵ 的幂与覆盖的精细指标界
+
+[Abraham–Magidor，《Cardinal Arithmetic》§5，推论 5.15 与习题 5.17(1)](https://www.winterschool.eu/files/3-Cardinal_Arithmetic.pdf#page=57)。
+`small_support_pp_lub` 的数学含义是：在上述小区间条件下，可把大小 ≤ θ 的支撑所给出的上确界改写成 μ 与所有 pp_θ(ν) 的上确界，其中 κ < ν ≤ μ，ν 奇异且 cf ν ≤ θ。每个严格位于 μ 与覆盖数之间的正则基数都有实际表示，基数 ν 可以随它变化。
+`power_eq_cover` 给出 |X|^θ = max(covSize X κ θ 2, κ^θ)，其中 ℵ₀ ≤ θ ≤ κ < |X|。对极限序数 α、|α| < ℵ_α 及任意 ℵ₀ ≤ θ ≤ |α|，`aleph_power_index` 同时给出单块覆盖数与 (ℵ_α)^θ 严格小于 ℵ_{(|α|^θ)⁺}；`aleph_cof_index`、`aleph_countable_index` 分别取 θ = cf α、θ = ℵ₀。无需强极限、SSH 或 GCH。
+
 ## cov–pp 定理
 
 令 λ = |X|。`covSize X κ θ σ` 表示 cov(λ,κ⁺,θ⁺,σ)。覆盖族成员大小至多 κ，每个大小至多 θ 的目标集都包含于少于 σ 个成员的并。对于 ℵ₀ < σ ≤ θ ≤ κ < λ 且 σ 正则，[CovPP](../InfinitaryCombinatorics/PCF/CovPP.lean) 的 `cov_pp` 证明

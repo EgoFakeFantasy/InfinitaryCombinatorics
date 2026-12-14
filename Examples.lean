@@ -1034,6 +1034,19 @@ example (hk : κ.IsRegular) (hm : (#X).IsSingular) (hx : κ < #X)
 
 end AdaptiveHullsExample
 
+section AlephCoverExample
+open PCF
+universe w
+variable {α : Ordinal.{w}}
+
+example (hs : Order.IsSuccLimit α) (hα : α.card < ℵ_ α) :
+    strictCov (Point (ℵ_ α)) (Order.succ α.card) (Order.succ α.cof) 2 <
+      ℵ_ (Order.succ (α.card ^ α.cof)).ord := by
+  rw [strictCov_succ]
+  exact (aleph_cof_index hs hα).1
+
+end AlephCoverExample
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w
