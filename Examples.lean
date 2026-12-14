@@ -1853,6 +1853,15 @@ example {κ : Cardinal.{w}} {X : Type w} (hk : κ.IsRegular) (hu : ℵ₀ < κ)
   exact fun z hz => ⟨trivial,hz⟩
 end NormalCovPPExample
 
+section NormalArithmeticExample
+open PCF PcfProject
+universe w
+example {κ : Cardinal.{w}} {X : Type w} (h : ShelahStrong.{w})
+    (hk : κ.IsRegular) (hu : ℵ₀ < κ) (hx : κ < #X) (hc : (#X).ord.cof ≠ κ) :
+    diagonalCov X κ = #X := by
+  rw [h.diagonal_cov hk hu hx,if_neg hc]
+end NormalArithmeticExample
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w

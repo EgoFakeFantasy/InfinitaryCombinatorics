@@ -1128,6 +1128,10 @@ cof([μ]^{≤θ}, ⊆)≤L。这里不将逐个小支撑的谱界误充为全体
 
 上界由 `IsNormalIdeal.traces` 对任意状态转移系统逐层取对角交，再以可数完备性保留全部有限深度，得到对下标 z 以下全部转移封闭的状态集。`diagonalCover_of_reductions` 选其中含目标点的最小基数单元排除漏盖；`NormalCofinalOn.select` 对部分定义的坐标选择列取严格较早的截面，允许重复标签。整个构造不假定 κ 个 club 的通常交是 club。
 
+### 正规伪幂与 SSH
+
+`NormalArithmetic.lean` 将 [Eisworth 正规表示，定义4.8](https://arxiv.org/pdf/2611.17157#page=14) 接到原库的尾尺度与有界表示定理。这是应用，不是原文归属。奇异 μ、cf μ>ω，`normalPP_bounds` 给 μ⁺ ≤ pp_nor μ ≤ pp μ。在 cf μ ≤ θ < μ 且最终每个低于 μ、共尾度 ≤ θ 的奇异 ν 满足 pp_θ(ν)<μ 时，`normalRep_iff_represented` 给实际谱等价与无洞推论，不声称无条件无洞。对不可数正则 κ<|X|，`ShelahStrong.diagonal_cov` 在 SSH 下按 cf |X| 是否等于 κ 分别得 |X|⁺ 与 |X|，不代替单块覆盖问题。
+
 ## 尾序尺度
 
 [ScalePoints](../InfinitaryCombinatorics/PCF/ScalePoints.lean) 在同一 universe 内分开尺度长度 X、坐标 I 和正规基数族 a。这里的比较是最终逐点严格小于。尺度要求每个截面都被某项最终严格支配。通常取 I 为奇异基数 κ 的共尾度，X 为 κ⁺。定理逐一列出对这些参数用到的条件。
