@@ -19,6 +19,14 @@
 2. [Escape](../InfinitaryCombinatorics/MAD/Escape.lean) 在无穷交迹少于 𝔞 时抽取正交子集。[Tight](../InfinitaryCombinatorics/MAD/Tight.lean) 在 𝔟 以下用一个共同上界同时对角化。
 3. [块分裂](../InfinitaryCombinatorics/MAD/BlockSplitting.lean) 与 [正分裂](../InfinitaryCombinatorics/MAD/PositiveSplitting.lean) 给出长度 𝔰 的统一分裂序列。[新分支](../InfinitaryCombinatorics/MAD/SplitBranch.lean) 使用每个旧成员至多排除一条分支的事实。[正对角集](../InfinitaryCombinatorics/MAD/PositiveDiagonal.lean)、[指标上界](../InfinitaryCombinatorics/MAD/SplitCofinality.lean) 和 [早期迹计数](../InfinitaryCombinatorics/MAD/EarlyTraces.lean) 使 [node_escape](../InfinitaryCombinatorics/MAD/NodeEscape.lean) 得到新的正交成员和未用节点。最后一步用到 𝔰 ≤ 𝔞，未覆盖 𝔞 < 𝔰 < ℵω。
 
+### Mathias–Příkrý 力迫与旧 MAD
+
+[Chodounský–Guzmán，第 2–3 页及命题 70 前](https://www.matmor.unam.mx/~oguzman/MAD%20survey.pdf#page=3)，[Brendle 等，命题 22 前](https://arxiv.org/pdf/2206.14936#page=9)，[Guzmán–Hrušák–Martínez-Celis，§1](https://www.matmor.unam.mx/~michael/preprints_files/GuzmanHrusakMartinez.pdf#page=1)。使用生成理想 I(B) 的对偶滤子，不是任意正集作储备的版本。命名空间 `Forcing.MadMathias`。
+
+- `MadMathias`：有限茎和其上方的储备，均位于给定的 u 内。储备在 u 中余小；`normalize` 把给定储备收窄到茎上方。相同茎构成中心集，故 σ-中心，布尔完备化满足 ccc。`possible` 精确读出每个条件可能加入的点。
+- `MadMathiasImage`：茎并名字在 u 内，恰在 u 正时无穷。对任意旧集 s，`finite_iff` 与 `meets_iff` 分别判定与 s 有限交、无穷交的真值为顶，判据是 u ∩ s 属于、不属于 I(B)。`destroys` 因而给出破坏旧 MAD 的具体名字。
+- `MadMathiasReduction`：对任意旧函数 f，像与 s 有限交当且仅当去掉 s 的一个有限子集后，逆像在 u 上小。u = ℕ 时，额外要求有限集逆像小（或有限）分别得到 `katetov_iff` 和 `katetovBlass_iff`。无纤维条件且目标 A 是 MAD 时，`image_iff_local_reduction` 恰需在 u 的某个正子集上有约化。这里只刻画地模函数给出的直接像，不涵盖任意名字，也未由 ccc 推出保不支配性。
+
 ### Shelah–Steprāns：同时选取与力迫保持
 
 - [Brendle–Guzmán–Hrušák–Raghavan](https://arxiv.org/pdf/2206.14936)，定义 7、命题 12、引理 17、命题 30(3) 的 SS → Random、Cohen 两项。这里不涵盖 Sacks 或 fin×fin-like 假设。
@@ -65,6 +73,14 @@ For 𝔰 ≤ 𝔞, use a sequence of 𝔰 positive splitters. Each old member ru
 `MAD/SSHurewicz` proves Definition 21's selection criteria and Proposition 22 of [Brendle–Guzmán–Hrušák–Raghavan](https://arxiv.org/pdf/2206.14936#page=9). Disjoint finite supports give columns: for each ideal member one fixed column eventually misses it. Only the first n+1 columns are needed in row n.
 
 `MAD/IdealCovers` uses arbitrary ambient open covers of the actual Cantor subspace of ideal codes. `SetIdeal.selectCodes_iff` tests one finite selection along prescribed sets of rows. For proper ideals this gives Menger and Hurewicz equivalences; the latter also has the eventual pointwise formulation. `SS.hurewiczCodes` applies it to infinite AD families. The compactness argument adapts [Chodounský–Repovš–Zdomskyy](https://arxiv.org/pdf/1401.2283#page=3) in the ideal rather than dual filter convention. These statements do not identify a selection predicate with a forcing conclusion by definition.
+
+### Mathias–Příkrý forcing for MAD ideals
+
+[Chodounský–Guzmán, pp. 2–3 and before Proposition 70](https://www.matmor.unam.mx/~oguzman/MAD%20survey.pdf#page=3), [Brendle et al., before Proposition 22](https://arxiv.org/pdf/2206.14936#page=9), [Guzmán–Hrušák–Martínez-Celis, §1](https://www.matmor.unam.mx/~michael/preprints_files/GuzmanHrusakMartinez.pdf#page=1). All declarations below use `Forcing.MadMathias` and the dual filter, not arbitrary positive reservoirs.
+
+- `MadMathias`: the finite stem and reservoir live on u. The reservoir is co-small there. `normalize` places it above the stem. Equal stems are centered, so the poset is σ-centered with ccc completion. `possible` identifies possible points below every cone.
+- `MadMathiasImage`: the union of the stems is supported on u and is infinite exactly for positive u. `finite_iff` and `meets_iff` give the two truth values against each ground set s according as u ∩ s is small or positive. `destroys` supplies a concrete name destroying the given ground MAD family.
+- `MadMathiasReduction`: an image under a ground f has finite intersection with s exactly when the preimage of s minus a finite exception is small on u. On ℕ, requiring preimages of finite sets to be small or finite gives `katetov_iff` or `katetovBlass_iff`. Without a fibre bound, for a MAD target A, `image_iff_local_reduction` uses precisely a reduction on a positive part of u. These last tests concern ground direct images of this name, not all names. No bounding property follows here merely from ccc.
 
 ### Functions, spectrum and topology
 
