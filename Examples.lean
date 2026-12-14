@@ -1948,6 +1948,20 @@ example {δ : Cardinal.{w}} {k : Point δ → Cardinal.{w}} {D : Set (Point δ)}
   exact sparse_double_aleph hd hu hg h hb he (fun i hi => hw i hi.1) hn hs
 end SparseSuccessorCutsExample
 
+section DoubleCutSupportExample
+open PCF PcfProject
+universe w
+example (ssh : ShelahStrong.{w}) :
+    ∃ (κ : Cardinal.{w}) (k : Point ℵ₁ → Cardinal.{w}) (D : Set (Point ℵ₁)),
+      κ.IsSingular ∧ κ.ord.cof = ℵ₁ ∧ PcfProject.Stationary D ∧ UnrestrictedRows k D ∧
+      ∀ i ∈ D ∩ StrictLimitPoints D,
+        IsGreatest {τ | Possible (fun j : ↥(D ∩ Iio i) =>
+          Order.succ (Order.succ (k j.val))) τ} (Order.succ (k i)) := by
+  obtain ⟨κ,k,D,hκ,he,_,_,_,_,_,_,hs,hw,hc,_⟩ :=
+    ssh.unrestricted_vs_supported isRegular_aleph_one aleph0_lt_aleph_one
+  exact ⟨κ,k,D,hκ,he,hs,hw,hc⟩
+end DoubleCutSupportExample
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w

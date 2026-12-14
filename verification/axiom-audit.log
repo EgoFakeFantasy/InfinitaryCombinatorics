@@ -236,6 +236,7 @@ InfinitaryCombinatorics.Formalizations.Roitman.count_mono._simp_1_1: [propext, Q
 _private.InfinitaryCombinatorics.PCF.SizeReduction.0.InfinitaryCombinatorics.PCF.residuals.eq_2: []
 InfinitaryCombinatorics.MADTheory.positive_diff: [propext, Classical.choice, Quot.sound]
 InfinitaryCombinatorics.PCF.NormalCofinalOn.select: [propext, Classical.choice, Quot.sound]
+InfinitaryCombinatorics.PCF.high_continuous_aleph: [propext, Classical.choice, Quot.sound]
 InfinitaryCombinatorics.Ladder.increasing: [propext, Classical.choice, Quot.sound]
 _private.InfinitaryCombinatorics.Invariants.PatternPacking.0.InfinitaryCombinatorics.Invariants.Cichon.pack: [propext,
  Classical.choice,
@@ -1623,6 +1624,7 @@ InfinitaryCombinatorics.Formalizations.A2.extraColoring_regressive: [propext, Cl
 InfinitaryCombinatorics.delta._proof_1: [propext]
 InfinitaryCombinatorics.PCF.OrdinalProduct.strong_iff_exact: [propext, Classical.choice, Quot.sound]
 PcfProject.Ideal.le_localize: []
+InfinitaryCombinatorics.PCF.ShelahStrong.unrestricted_vs_supported: [propext, Classical.choice, Quot.sound]
 R0.Splits.of_subset: [propext, Classical.choice, Quot.sound]
 PcfProject.Ideal.pushforward_id: [propext, Quot.sound]
 InfinitaryCombinatorics.Formalizations.FIMAD.ModelInterface.negative_consistent_of_model: [propext,
@@ -1852,6 +1854,7 @@ InfinitaryCombinatorics.PCF.gammaCofinalityStrict_spec: [propext, Classical.choi
 InfinitaryCombinatorics.Formalizations.A1.antiColoring_on_omegaOne: [propext, Classical.choice, Quot.sound]
 InfinitaryCombinatorics.PairColoring.sym2Equiv._proof_1: [Quot.sound]
 InfinitaryCombinatorics.DisjointType.separated._proof_8: [propext, Quot.sound]
+InfinitaryCombinatorics.PCF.ShelahStrong.unrestricted_club: [propext, Classical.choice, Quot.sound]
 InfinitaryCombinatorics.Palomar.EndHomogeneous.nodeChosen._unary._proof_9: [propext, Classical.choice, Quot.sound]
 InfinitaryCombinatorics.PCF.StrictCoverBound.product_limit: [propext, Classical.choice, Quot.sound]
 InfinitaryCombinatorics.PCF.strong_limit_index: [propext, Classical.choice, Quot.sound]
@@ -2509,6 +2512,7 @@ InfinitaryCombinatorics.Invariants.Cichon.hard_bound._proof_1_2: [propext, Quot.
 InfinitaryCombinatorics.Formalizations.Roitman.finiteBlocksStage._proof_1_5: [propext, Quot.sound]
 PcfProject.stationaryFiber_mapsTo_singleton: []
 InfinitaryCombinatorics.Invariants.exists_minimum_unreaped: [propext, Classical.choice, Quot.sound]
+InfinitaryCombinatorics.PCF.ShelahStrong.double_cut_max: [propext, Classical.choice, Quot.sound]
 PcfProject.ReducedProductFrame.PointwiseStrictDirectedBelow.withLargerIdeal: [propext, Classical.choice, Quot.sound]
 InfinitaryCombinatorics.Formalizations.A2.agree_symm: []
 InfinitaryCombinatorics.Formalizations.R0.predGraph_row_unique._proof_1_2: [propext, Quot.sound]
@@ -2894,6 +2898,7 @@ InfinitaryCombinatorics.Formalizations.A2.natCoord.eq_1: [propext, Classical.cho
 InfinitaryCombinatorics.PCF.OrdinalProduct.column_cof: [propext, Classical.choice, Quot.sound]
 InfinitaryCombinatorics.Formalizations.A1.typeSeq_order._proof_1_3: [propext, Quot.sound]
 InfinitaryCombinatorics.PCF.rowTrace_cofinal: [propext, Classical.choice, Quot.sound]
+InfinitaryCombinatorics.PCF.unrestricted_constant_rows: [propext, Classical.choice, Quot.sound]
 _private.InfinitaryCombinatorics.Bridges.PaperLib.Independent.0.InfinitaryCombinatorics.PaperLib.exists_finset_sep_of_finset_set._simp_1_5: [propext,
  Quot.sound]
 InfinitaryCombinatorics.PCF.chain_knaster: [propext, Classical.choice, Quot.sound]
@@ -4677,4 +4682,4 @@ InfinitaryCombinatorics.Forcing.Cohen.partition: [propext, Classical.choice, Quo
 InfinitaryCombinatorics.PCF.club_in_succ_generator: [propext, Classical.choice, Quot.sound]
 InfinitaryCombinatorics.Formalizations.A2.delta_maximal._proof_1_3: [propext, Quot.sound]
 InfinitaryCombinatorics.Formalizations.R0.regularCode_injective._proof_1_1: [propext, Quot.sound]
-Kernel audit passed: 5796 declarations, 4247 theorem constants; axioms: [propext, Classical.choice, Quot.sound]
+Kernel audit passed: 5802 declarations, 4252 theorem constants; axioms: [propext, Classical.choice, Quot.sound]
