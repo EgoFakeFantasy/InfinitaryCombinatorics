@@ -15,9 +15,6 @@ open YesMetaZFC.SetTheory.Descriptive
 variable {ω A T S : M.Domain}
 
 variable (M : Structure.{u}) in
-set_predicate Beyond_d / beyond_m (k x) in M := ⟪k ∈ x⟫
-
-variable (M : Structure.{u}) in
 set_predicate Settled_d / settled_m (A H C X k P) in M :=
   ⟪∀ x ∈ X, ¬ k ∈ x → colour_sat_l(A, H, C, x, P)⟫
 
@@ -33,40 +30,20 @@ set_predicate Homogeneous_d / homogeneous_m (ω A H C X q) in M :=
 
 variable {N H B C R p : M.Domain}
 
-theorem sparse_tail (hw : M.IsOmega ω) (big : InfiniteReal_d M ω B) {k f} (hk : M.mem k ω)
-    (fn : M.IsSetFunctionFromTo pairs f ω ω) :
-    ∃ X, InfiniteReal_d M ω X ∧ M.MemberSubset X B ∧ (∀ x, M.mem x X → M.mem k x) ∧
-      ∀ x, M.mem x X → ∀ y, M.mem y X → M.mem x y → ∀ a, Entry_d M x a f → M.mem a y := by
-  let η := (Definable.nilEnv k).push k
-  let φ : UnarySchema 1 := { code := closedₛ beyond_m (.bound 1) .newest }
-  obtain_dep ⟨V, spec⟩ := ZF.separation_exists_d zf φ η B
-  have law x : M.mem x V ↔ M.mem x B ∧ M.mem k x :=
-    (spec x).trans (and_congr Iff.rfl (readₛ beyond_sat_l M (η.push x) (.bound 1) .newest))
-  obtain_dep ⟨o, empty, _⟩ := hw.1.1
-  have pool : Mathias.StemPool_d pairs ω o V := by
-    refine ⟨fun x h => (empty x h).elim, fun x hx => big.1 x ((law x).mp hx).1,
-      ZF.finite_empty_l pairs zf hw empty, fun i hi => ?_, fun x h => (empty x h).elim⟩
-    obtain_dep ⟨j, hj, kj, ij⟩ := above_two Z hw hk hi
-    obtain_dep ⟨x, hx, jx⟩ := big.2 j hj
-    have tr := ((hw.isOrdinal kp).mem (big.1 x hx)).transitive j jx
-    exact ⟨x, (law x).mpr ⟨hx, tr k kj⟩, tr i ij⟩
-  obtain_dep ⟨X, hx, sub, gaps⟩ := Mathias.sparse_inclusive Z hw fn pool
-  exact ⟨X, ⟨hx.2.1, hx.2.2.2.1⟩, fun x h => ((law x).mp (sub x h)).1,
-    fun x h => ((law x).mp (sub x h)).2, fun x h y hy xy => (gaps x h y hy xy).2.2⟩
-
 /-- Keep agreement up to the threshold of every new label. If x is
 the last point handled now, the next threshold lies below the next
 point of X, so the unhandled tail contains no gap in the decisions. -/
-theorem homogeneous (hw : M.IsOmega ω) (pos : Poset_d pairs ω A T S)
+theorem homogeneous_in {D} (pool : Reservoir pairs ω D) (hw : M.IsOmega ω) (pos : Poset_d pairs ω A T S)
     (hp : M.mem p A) (H : M.Domain) :
-    ∃ q, M.mem q A ∧ M.MemberSubset q p ∧ ∃ C X, (C = ω ∨ ∀ x, ¬ M.mem x C) ∧
+    ∃ q, M.mem q A ∧ M.MemberSubset q p ∧ ∃ C X, M.mem X D ∧ (C = ω ∨ ∀ x, ¬ M.mem x C) ∧
       Homogeneous_d M ω A H C X q := by
   obtain_dep ⟨N, pn, count, dec⟩ := deciding Z hw pos hp H
-  obtain_dep ⟨B, C, R, big, mono, rn, rp, dense⟩ := preference Z hw pos dec pn count
+  obtain_dep ⟨B, C, R, big, mono, rn, rp, dense⟩ := preference_in Z pool hw pos dec pn count
   obtain_dep ⟨J, code⟩ := tickets Z hw pos count
   obtain_dep ⟨f, fn, law⟩ := deadlines Z hw pos dec.sub code dense
   obtain_dep ⟨P₀, hn, pr, t₀, k₀, hk, pref⟩ := dense R rn (fun _ h => h)
-  obtain_dep ⟨X, inf, xb, start, gap⟩ := sparse_tail Z hw big hk fn
+  obtain_dep ⟨X, xd, xb, start, gaps⟩ := pool.gaps B big k₀ hk f fn
+  have inf := pool.big X xd
   let η := ((((((((Definable.nilEnv J).push ω).push A).push N).push H).push B).push C).push R).push X
   let φ : BinarySchema 8 := {
     code := closedₛ ready_m (.bound 9) (.bound 8) (.bound 7) (.bound 6) (.bound 5)
@@ -97,8 +74,7 @@ theorem homogeneous (hw : M.IsOmega ω) (pos : Poset_d pairs ω A T S)
     obtain_dep ⟨s, hs, ticket⟩ := code.1 P t k hP ht hk
     obtain_dep ⟨a, ha, ia, na⟩ := above_two Z hw hi hn
     obtain_dep ⟨b, hb, ab, sb⟩ := above_two Z hw ha hs
-    obtain_dep ⟨x, hx, bx⟩ := inf.2 b hb
-    have hwx := inf.1 x hx
+    obtain_dep ⟨x, hwx, bx, gap⟩ := gaps b hb
     have tr := (ord.mem hwx).transitive b bx
     have ix := tr i ((ord.mem hb).transitive a ab i ia)
     have nx := tr n ((ord.mem hb).transitive a ab n na)
@@ -112,7 +88,7 @@ theorem homogeneous (hw : M.IsOmega ω) (pos : Poset_d pairs ω A T S)
       exact colour_down qp (old z hz kz)
     have safe : Settled_d M A H C X l Q := by
       intro z hz lz
-      exact done z hz (fun xz => lz ((ord.mem (inf.1 z hz)).transitive y (gap x hx z hz xz y xy) l ly))
+      exact done z hz (fun xz => lz ((ord.mem (inf.1 z hz)).transitive y (gap z hz xz y xy) l ly))
     have now : Settled_d M A H C X i Q := fun z hz iz =>
       done z hz (fun xz => iz ((ord.mem (inf.1 z hz)).transitive x xz i ix))
     have qa := dec.sub Q qn
@@ -121,11 +97,20 @@ theorem homogeneous (hw : M.IsOmega ω) (pos : Poset_d pairs ω A T S)
       (edge v Q).mpr ⟨vs, qn, (label v Q).mpr
         ⟨go qp pr, l, ord.transitive y hy l ly, next, safe⟩⟩, wv, qp,
       (task i Q).mpr ⟨hi, qa, (settled i Q).mpr now⟩⟩)
-  refine ⟨q, hq, go qp (go pr rp), C, X, mono, inf, fun i hi r hr rq => ?_⟩
+  refine ⟨q, hq, go qp (go pr rp), C, X, xd, mono, inf, fun i hi r hr rq => ?_⟩
   obtain_dep ⟨P, _, ip, L, below, lp⟩ := hit i (inf.1 i hi) r hr rq
   have yes := (settled i P).mp ((task i P).mp ip).2.2 i hi (KP.mem_irrefl_d kp i)
   exact ⟨L, below.1, ((pos.2.2.2 L r).mp below.2.2).2.2,
     colour_down ((pos.2.2.2 L P).mp lp).2.2 yes⟩
+
+theorem homogeneous (hw : M.IsOmega ω) (pos : Poset_d pairs ω A T S)
+    (hp : M.mem p A) (H : M.Domain) :
+    ∃ q, M.mem q A ∧ M.MemberSubset q p ∧ ∃ C X, (C = ω ∨ ∀ x, ¬ M.mem x C) ∧
+      Homogeneous_d M ω A H C X q := by
+  obtain_dep ⟨W, power⟩ := ZF.exists_powerSet zf ω
+  obtain_dep ⟨D, all, _⟩ := full_families Z hw power
+  obtain_dep ⟨q, hq, qp, C, X, _, mono, hom⟩ := homogeneous_in Z (all_reservoirs Z hw all) hw pos hp H
+  exact ⟨q, hq, qp, C, X, mono, hom⟩
 
 end Miller
 
