@@ -2065,6 +2065,22 @@ example {X R : Type w} {τ : Cardinal.{w}} {b : X → Cardinal.{w}}
   h.finite_profiles hr f hf hp hw
 end FiniteSelectorsExample
 
+section ExceptionalPseudopowersExample
+open PCF PcfProject
+universe w
+example {κ : Cardinal.{w}} (hκ : κ.IsSingular) (hu : ℵ₀ < κ.ord.cof)
+    {k : Point κ.ord.cof → Cardinal.{w}} {S : Set (Point κ.ord.cof)}
+    (hg : StrictMono k) (h : ContinuousBelow k) (hk : ∀ i, κ.ord.cof < k i)
+    (hb : ∀ i, k i < κ) (ht : ∀ η < κ, ∃ i, η < k i)
+    {ξ : Cardinal.{w}} (hξ : ξ < κ)
+    (hpp : ∀ η, ξ < η → η < κ → η.IsSingular → pseudopower η < κ)
+    (hbig : ∀ i ∈ S, Order.succ (k i) < pseudopower (k i))
+    (hsel : ∀ i ∈ S ∩ StrictLimitPoints S, SelectorPcfBound k S i) :
+    ¬ PcfProject.Stationary S :=
+  exceptional_pp_nonstationary hκ hu hg h hk hb ht hξ (fun η he hm hn _ => hpp η he hm hn)
+    hbig hsel
+end ExceptionalPseudopowersExample
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w
