@@ -692,6 +692,23 @@ example (h : κ < μ) (θ : ℕ → Cardinal.{w₂₁}) (ht : ∀ i, θ i < κ) 
       exact ⟨θ i,ht i,rfl⟩))
 end StrictCoverFiniteExample
 
+section SingularScalesExample
+open PCF
+universe w₂₂
+variable {μ τ : Cardinal.{w₂₂}}
+
+example (hm : μ.IsSingular) (ht : τ.IsRegular) (hl : μ.ord.cof < τ) (hu : τ ≤ μ)
+    (h : OrderedTransfer (Point (Order.succ μ)) (Point μ.ord.cof) μ τ) : ¬ WeakSquare μ := by
+  obtain ⟨_,_,ha,F,hf,_⟩ := singular_bad_of_transfer hm ht hl hu h
+  exact F.bad_not_weakSquare ha hm.aleph0_le hf
+
+example (hm : μ.IsSingular) (hs : JensenSquare μ) :
+    ∃ a : Point μ.ord.cof → Cardinal.{w₂₂}, StrictMono a ∧ Factors a μ ∧
+      ∃ F : TailScale a (Point (Order.succ μ)), ¬Stationary {δ | BadAt F.seq δ} := by
+  obtain ⟨a,h,ha,F,hf⟩ := singular_veryGood_of_square hm hs
+  exact ⟨a,h,ha,F,fun ht => (bad_iff_stationary _).mpr ht hf.good⟩
+end SingularScalesExample
+
 section SimultaneousReduction
 open PCF PcfProject
 universe w₁₅

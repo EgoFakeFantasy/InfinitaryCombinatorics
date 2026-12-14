@@ -186,6 +186,12 @@ Eisworth《The Pseudopower Dichotomy》定理 3.3.1：`EventuallyGammaClosed.upg
 
 对应 [Eisworth 定理 5.3.1](https://arxiv.org/pdf/2101.12687#page=20) 的不可数共尾数情形：`ppGammaStrict_finite` 在 μ 奇异、ℵ₀ < cf μ、σ 正则且 σ ≤ cf μ 时证明正则 θ ∈ (cf μ, μ) 对应的伪幂值域有限。`ppGammaStrict_finite_all` 还允许奇异 θ。这里先对任取的可数多个 θ 及其下降阈值求共同上界，再取同一开区间上的最小元；并未假设各自从不同下界取出的最小元单调。cf μ = ℵ₀ 时没有使用这一步，也不据此断言该端点的有限性。
 
+### 奇异基数上的尺度（无额外基数算术假设）
+
+- `singular_scale` 给每个奇异 μ 选出长度 cf μ 的严格递增正则基数列 a，逐项大于 cf μ，在 μ 中共尾。乘积的逐点共尾度是 μ⁺，且在**有界理想**上有长度 μ⁺ 的尺度。这里断言存在这样的列，不是任意共尾列都可以。参见 Lambie-Hanson, *Good and bad points in scales* §1 和 Eisworth, *The Pseudopower Dichotomy* §1.4。
+- 依赖顺序：`GammaRepresentable.succ` 给谱顶为 μ⁺ 的族 → `singular_sequence` 递归抽稀并用 PCF 复合保留谱上界 → `Factors.scale_of_spectrum` 用对角定向性把阈值理想压进有界理想。`tailScale_iff_threshold` 刻画渐进乘积何时在真尾部实现谱顶；`tailScale_iff_tcf` 对接 tcf 与原 `TailScale`。
+- `singular_veryGood_of_square`、`singular_bad_of_transfer` 分别由全平方或原 `OrderedTransfer` 产生很好尺度或指定共尾度上的驻集坏点，不假设 GCH。若因子预先给定，仍可用原 `Factors.veryGood_of_gch_square` 等。
+
 ## cov–pp 定理
 
 令 λ = |X|。`covSize X κ θ σ` 表示 cov(λ,κ⁺,θ⁺,σ)。覆盖族成员大小至多 κ，每个大小至多 θ 的目标集都包含于少于 σ 个成员的并。对于 ℵ₀ < σ ≤ θ ≤ κ < λ 且 σ 正则，[CovPP](../InfinitaryCombinatorics/PCF/CovPP.lean) 的 `cov_pp` 证明
