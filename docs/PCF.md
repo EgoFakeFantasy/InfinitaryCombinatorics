@@ -741,6 +741,10 @@ F : 𝒫(κ) × κ → κ，都有一条 p 满足 F(p ↾ s 的值域, p(s)) < p
 `NormalApproach` 将 [Sh:420, Claim 1.3(2)](https://shelah.logic.at/files/198290/420.pdf#page=3) 的原定义接入 `SetIdeal`。`shelahIdeal` 在每个不可数正则 κ 上包含非驻理想、对角并封闭且 κ-完备；不预设它是真理想。
 对后继 μ⁺ 上因子为趋于 μ 的正则基数的任意尾尺度，`TailScale.shelahSmall_iff_ns_on_bad` 说明：限制在该尺度的坏点上，I[μ⁺] 与非驻理想相等。`positive_bad_of_transfer` 把代数反射产生的指定共尾度坏点集提升为 I[μ⁺] 正集。`bad_fiber_against_systems` 对给定退缩标记先固定一个纤维，再对任意相干逼近系统和任意 club 给出失败点。
 
+### 修正 GCH 的向下稠密族
+
+`RevisedDensity` 形式化 [Abraham–Magidor, Cardinal Arithmetic, (I.49)](https://www.winterschool.eu/files/3-Cardinal_Arithmetic.pdf#page=79) 的一般强极限形式。若 μ 是不可数强极限且 μ ≤ |X|，`revised_density` 给出同一阈值 σ < μ：每个 κ < μ 且 cf κ ≥ σ 都有大小恰好 |X| 的 P ⊆ [X]^κ，使每个 κ 元子集包含某个 P 成员。这里用的是 **精确并**，而非仅覆盖；不要求 κ 正则。由此可任选一个足够大的不可数正则指数（`regular_density`），沿嵌入下拉见证（`DenseSubsets.transfer`），并对每个相同范围的 κ，界定两两交均小于 κ 的 κ 元集族的大小不超过 |X|（`revised_ad_bound`）。
+
 ## 尾序尺度
 
 [ScalePoints](../InfinitaryCombinatorics/PCF/ScalePoints.lean) 在同一 universe 内分开尺度长度 X、坐标 I 和正规基数族 a。这里的比较是最终逐点严格小于。尺度要求每个截面都被某项最终严格支配。通常取 I 为奇异基数 κ 的共尾度，X 为 κ⁺。定理逐一列出对这些参数用到的条件。

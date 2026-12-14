@@ -1195,6 +1195,18 @@ example (F : TailScale a (Point (Order.succ μ))) (hm : ℵ₀ ≤ μ) (ha : Fac
 
 end NormalApproachExample
 
+section RevisedDensityExample
+open PCF
+universe w
+
+example {X : Type w} {μ : Cardinal.{w}} (hm : μ.IsStrongLimit) (hu : ℵ₀ < μ)
+    (hl : μ ≤ #X) :
+    ∃ σ < μ, ℵ₀ < σ ∧ σ.IsRegular ∧
+      ∃ P : Set (Set X), #P = #X ∧ DenseSubsets P σ :=
+  regular_density hm hu hl
+
+end RevisedDensityExample
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w
