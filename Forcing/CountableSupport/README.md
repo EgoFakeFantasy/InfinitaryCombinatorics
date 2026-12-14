@@ -95,3 +95,9 @@ Run `bash verify.sh` here. Set `YESMETA_ROOT` to an existing checkout at the pin
 [MathiasReal](MathiasReal.lean) forms the union of the generic stems in the final model. It is unbounded in internal ω and almost contained in every generic reservoir. [MathiasSplitting](MathiasSplitting.lean) proves `splitting_lower`. If γ has uncountable ground cofinality, then 𝔰 ≥ cf(γ) in the extension, where the cofinality on the right is computed in the extension.
 
 [MathiasReal](MathiasReal.lean) 在终模型中构造泛型初段之并，证明它在内部 ω 中无界且几乎包含于每个泛型余集。[MathiasSplitting](MathiasSplitting.lean) 的 `splitting_lower` 证明，若 γ 在地模型中的共尾数不可数，则终模型满足 𝔰 ≥ cf(γ)，右侧共尾数在终模型中计算。
+
+## Bounding and domination / 无界数与支配数
+
+[MathiasValues](MathiasValues.lean) proves `Mathias.exact_values` for any internal length γ of uncountable ground cofinality. For ν the cofinality of γ in the extension, 𝔟 = 𝔡 = ν. [MathiasSparse](MathiasSparse.lean) obtains a strict eventual bound on all prefix functions using two points of the generic real. [CofinalBounds](CofinalBounds.lean) uses internal uniformization on a cofinal sequence and proves minimality for the usual non-strict eventual order.
+
+[MathiasValues](MathiasValues.lean) 的 `Mathias.exact_values` 适用于在地模型中共尾数不可数的任意内部长度 γ。设 ν 是 γ 在扩张中的共尾数，则 𝔟 = 𝔡 = ν。[MathiasSparse](MathiasSparse.lean) 用泛型实数中两个点构造前段所有函数的最终严格上界。[CofinalBounds](CofinalBounds.lean) 沿共尾序列在模型内做一致化，证明通常的非严格最终支配关系下的最小性。

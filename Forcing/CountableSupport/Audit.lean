@@ -5,6 +5,7 @@ import MathiasProper
 import FamilyReading
 import FactorAt
 import MathiasSplitting
+import MathiasValues
 import Lean
 
 open InfinitaryCombinatorics.CountableSupport
@@ -33,6 +34,10 @@ open InfinitaryCombinatorics.CountableSupport
 #print axioms factor_at
 #print axioms Mathias.real
 #print axioms Mathias.splitting_lower
+#print axioms Mathias.dominates
+#print axioms cofinal_bounds
+#print axioms exact_bd
+#print axioms Mathias.exact_values
 #print axioms prefix_model
 #print axioms PrefixMap.factor
 #print axioms Reads.union_of_prefixes
