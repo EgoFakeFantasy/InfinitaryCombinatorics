@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-12-14T01:22:34.6186061Z",
+  "checked_at_utc": "2026-12-14T01:32:54.0709973Z",
   "lean_toolchain": "leanprover/lean4:v4.30.0",
   "mathlib_revision": "c5ea00351c28e24afc9f0f84379aa41082b1188f",
   "build": "passed",
@@ -7,9 +7,9 @@
   "unfolded_R0_statements": "passed",
   "formalization_statements": "passed",
   "axiom_audit": "passed",
-  "declarations": 4907,
-  "theorem_constants": 3533,
-  "library_modules": 346,
+  "declarations": 4985,
+  "theorem_constants": 3590,
+  "library_modules": 349,
   "permitted_axioms": [
     "propext",
     "Classical.choice",
@@ -19,11 +19,11 @@
   "whitespace_scan": "passed",
   "module_coverage": "passed",
   "base_import_isolation": "passed",
-  "base_modules": 269,
+  "base_modules": 272,
   "R0_snapshot_hashes": "unchanged",
   "source_hashes": [
     {
-      "sha256": "8822aa03eb5c074872546cd7e5c866b429d783c234b267b31f8afe5ff7086714",
+      "sha256": "5b40415e551e4a84154795e116527007e376a61b643e20f6b118106887143a00",
       "path": "Audit.lean"
     },
     {
@@ -31,7 +31,7 @@
       "path": "CheckFormalizations.lean"
     },
     {
-      "sha256": "0c007c9fb79b4f073a70d36b4302209d25a6eefb74578c5f28ede911c179c850",
+      "sha256": "5edb3a8bfae9f7189e22a324faab8fcab210d354ada999da3a32cec8c9a83764",
       "path": "Examples.lean"
     },
     {
@@ -163,7 +163,7 @@
       "path": "Formalizations/Roitman/NonFI.lean"
     },
     {
-      "sha256": "32b34ba81e26cd24bc3df9413e5358f0be50d1dceb5b1166558daabc54c6ff7c",
+      "sha256": "289bd47cc707a9f349fa03520810e7b86ce07cd674e92e36725ec42d32c1ffaa",
       "path": "InfinitaryCombinatorics.lean"
     },
     {
@@ -771,6 +771,10 @@
       "path": "InfinitaryCombinatorics/MAD/Extension.lean"
     },
     {
+      "sha256": "34e7fa335302078418d68301f14e835f5dc8fb9e4b4831ef1d80482e01b1ee6a",
+      "path": "InfinitaryCombinatorics/MAD/Galvin.lean"
+    },
+    {
       "sha256": "c4fbce5c5565d2cb8b66667c24324ea4f6f0f530ff15c66b680328f5170267d7",
       "path": "InfinitaryCombinatorics/MAD/Graphs.lean"
     },
@@ -805,6 +809,14 @@
     {
       "sha256": "e63decd85fa49e6d5cd645c623df9868b8e6ffca85c307e179aebf0a536a03a5",
       "path": "InfinitaryCombinatorics/MAD/Psi.lean"
+    },
+    {
+      "sha256": "b785c8728aeddeede959bf1ef652ca901dfc433e1466f61cf0b87bc5ce891a8a",
+      "path": "InfinitaryCombinatorics/MAD/Silver.lean"
+    },
+    {
+      "sha256": "7fe06cd176cb88a163ebd743a47241e4d78c3996eb364a25085735cd908c0733",
+      "path": "InfinitaryCombinatorics/MAD/Souslin.lean"
     },
     {
       "sha256": "23b6f043bac80e148d20e76eae6ff5cd5759aa7ad42c6b693f3a7eacd31b9afe",
