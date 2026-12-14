@@ -1148,6 +1148,14 @@ cof([μ]^{≤θ}, ⊆)≤L。这里不将逐个小支撑的谱界误充为全体
 
 `StrictCovWindow.lean` 将 [Eisworth 定理1](https://arxiv.org/pdf/2611.17157#page=10) 应用于一般 ω<σ<θ≤κ⁺，σ 正则且 κ<|X|。对严格 <θ 目标同时比较四项，允许 θ 奇异，允许 θ=κ⁺ 和 |X|=κ⁺。小谱中的子积支撑是 < θ，不是 ≤ θ；全区间使用同一个 `regLabel κ #X`。本模块是引申结论，不把它列作原文的额外定理，也不推出 σ=ω 时的覆盖数等式。
 
+### 奇异截点与后继生成元的尾段判准
+
+`PpGeneratorTails.lean` 提取 [Gitik–Schindler–Shelah，Sh:805 定理 2.1](https://shelah.logic.at/files/199386/805.pdf#page=5) 的乘积论证。给定奇异 μ，任意在 μ 下方共尾的正则因子集都能见到 [μ⁺, pp(μ)] 内的谱标签；`Generates.tail_dichotomy` 只抽取 cf μ 个因子，不把整个有界初段的最大谱误当成受 pp(μ) 控制。若 pp(μ)=μ⁺ 或指定子集的谱不超过 μ⁺，任意 μ⁺ 生成元都覆盖对应尾段。
+
+`pp_probe` 在任意指定下界上方用 ≤ cf μ 个正则标签构造探针：若 pp(μ)>μ⁺，其每个尾段均可见 μ⁺⁺。`PpProbe.transfer` 将其接入更大乘积；`Generates.tail_iff_pp` 由同一乘积上任意 μ⁺ 生成元读出 pp(μ) 是否最小。这里未用全局 SSH，也没有假设 pp 上确界取到。
+
+`simultaneous_pp_probes` 与 `pp_cut_table` 将这些判准同时放进一个渐进乘积：给定无限 δ 和至多 δ 个奇异 μ，若每个都满足 cf μ ≤ δ < μ，则可用同一套光滑生成元读出全部 pp 极小性。对任一初段或子族，若后继坐标上的谱不超过 μ⁺，较低的生成元在接近 μ 时真正包含于 μ⁺ 的生成元，而不只是模理想包含。
+
 ## 尾序尺度
 
 [ScalePoints](../InfinitaryCombinatorics/PCF/ScalePoints.lean) 在同一 universe 内分开尺度长度 X、坐标 I 和正规基数族 a。这里的比较是最终逐点严格小于。尺度要求每个截面都被某项最终严格支配。通常取 I 为奇异基数 κ 的共尾度，X 为 κ⁺。定理逐一列出对这些参数用到的条件。

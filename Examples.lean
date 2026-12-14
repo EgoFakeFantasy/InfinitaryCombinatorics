@@ -1904,6 +1904,21 @@ example {X : Type w} {κ θ σ : Cardinal.{w}}
   c.1.symm.trans c.2.2
 end StrictCovWindowExample
 
+section PpGeneratorTailsExample
+open PCF PcfProject
+universe w
+example {I : Type w} {a : I → Cardinal.{w}} {B : Set I} {μ : Cardinal.{w}}
+    (h : Generates a (Order.succ μ) B) (hm : μ.IsSingular)
+    (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i) (ha : PpProbe a μ)
+    (hb : ∀ ξ < μ, ∃ i, ξ < a i ∧ a i < μ ∧ i ∉ B) :
+    Order.succ μ < pseudopower μ := by
+  refine ((ppAt_bounds hm le_rfl).1).lt_of_ne ?_
+  intro e
+  obtain ⟨ξ,hξ,hξ'⟩ := (h.tail_iff_pp hm hr hp ha).mpr e.symm
+  obtain ⟨i,hi,hj,hn⟩ := hb ξ hξ
+  exact hn (hξ' i hi hj)
+end PpGeneratorTailsExample
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w
