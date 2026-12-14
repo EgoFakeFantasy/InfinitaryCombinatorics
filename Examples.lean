@@ -934,6 +934,19 @@ example {I X Y : Type w} [LinearOrder Y] {a : I → Cardinal.{w}}
 
 end GeneratorCompactnessExample
 
+section SingularArithmeticExample
+open PCF
+universe w
+
+example {X : Type w} (h : ShelahStrong.{w}) {κ σ : Cardinal.{w}}
+    (hu : ℵ₀ < σ) (hs : σ.IsRegular) (hl : σ ≤ κ) (ht : κ < #X)
+    (hlo : σ ≤ (#X).ord.cof) (hhi : (#X).ord.cof ≤ κ) :
+    covSize X κ κ σ = Order.succ #X := by
+  rw [h.cov_size (hu.le.trans hl) le_rfl ((one_lt_aleph0.trans hu).le.trans hl) ht hs hu,
+    if_pos ⟨hlo,hhi⟩]
+
+end SingularArithmeticExample
+
 section SimultaneousReduction
 open PCF PcfProject
 universe w₁₅

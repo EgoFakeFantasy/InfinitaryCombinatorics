@@ -418,6 +418,25 @@ $$
 
 证明中，`strictCov_range_cases` 把正则测试参数的值分为 |X|、κ 处的伪幂值、严格大于 κ 的最小越界基数所给的值。最后一类来自有限多个最小元，第二类仅当 σ ≤ cf κ 时才出现，因此能用不可数共尾数版本的伪幂有限性。不能把下端点 κ 当作在 κ 以上最终闭的普通最小元。最后 `strictCov_attained_cutoff` 用所有较小正则参数的覆盖族取并，证明奇异测试参数不产生新值。有限 κ 和 θ ≤ ℵ₀ 也被单列处理。
 
+## Shelah 强假设
+
+`SingularArithmetic.lean` 把 [Sh:400a §8.1](https://shelah.logic.at/files/198206/400a.pdf#page=10)
+的强假设 SSH 写为命题 `ShelahStrong`：同一 universe 的每个奇异 μ 满足 pp(μ) = μ⁺。
+`GammaRepresentable.reduce_of_smaller` 并不假设 SSH 在 μ 成立；
+只须所有共尾数小于 θ 的更小奇异基数满足它，即可把每一个 Γ(θ,σ)
+表示缩到 cf μ 个坐标、普通理想，适用于 θ ≤ μ、σ ≥ ℵ₀。
+`ppGammaStrict_eq_of_smaller` 给出 Γ(θ,ℵ₀) 伪幂在 cf μ < θ ≤ μ 上等于 pp(μ)。
+此处 θ 可以是奇异基数：对单个见证先取其大小的后继作正则截断。
+
+`shelahStrong_iff_full_spectrum` 把 SSH 等价成全谱计算：θ ≤ μ、σ ≥ ℵ₀ 时，
+Γ(θ,σ) 恰在 σ ≤ cf μ < θ 时非空，唯一目标是 μ⁺。
+`ShelahStrong.pp_at`、`ShelahStrong.pp_gamma` 是对应的数值版。
+对 ℵ₀ ≤ κ < |X|、1 < θ ≤ κ、不可数正则 σ，`ShelahStrong.strict_cov`
+把 cov(|X|,κ,θ,σ) 算为 |X|⁺（σ ≤ cf |X| < θ）或 |X|（其余情形）。
+`ShelahStrong.cov_size` 计算包含端点版，后一处严格不等号改为 ≤。
+这两个覆盖结论使用不可数正则 σ，不是 [Sh:420 6.3(1)](https://shelah.logic.at/files/198290/420.pdf#page=47)
+中只用一个块的结论。
+
 ## 修正 GCH
 
 [RevisedPower](../InfinitaryCombinatorics/PCF/RevisedPower.lean) 的 `revised_gch` 证明，对不可数强极限 μ 和 λ ≥ μ，存在 ℵ₀ < σ < μ，使所有 σ ≤ κ < μ 都满足 $\lambda^{[\kappa]} = \lambda$。这里 $\lambda^{[\kappa]}$ 是 cov(λ,κ⁺,κ⁺,κ)，`cover_iff_exact_size` 给出使用恰好 κ 元子集的等价表述。`revised_gch_exact` 还给出同一个 σ 下的精确并集表示，每个至多 κ 元的目标集都是少于 σ 个至多 κ 元的覆盖块的并。`revised_gch_pp` 给出相应的统一伪幂上界。
