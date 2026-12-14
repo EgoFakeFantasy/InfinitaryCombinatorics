@@ -789,6 +789,8 @@ run_elab do
     `InfinitaryCombinatorics.PCF.continuous_responses,
     `InfinitaryCombinatorics.PCF.cardinal_club_image,
     `InfinitaryCombinatorics.PCF.singular_club_representation,
+    `InfinitaryCombinatorics.PCF.ladder_spectrum_bounds,
+    `InfinitaryCombinatorics.PCF.spectrum_successor_gap,
     `InfinitaryCombinatorics.PCF.subset_pairHull,
     `InfinitaryCombinatorics.PCF.pairHull_closed,
     `InfinitaryCombinatorics.PCF.pairHull_mono,

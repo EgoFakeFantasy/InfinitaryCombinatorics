@@ -1415,6 +1415,26 @@ example {μ : Cardinal.{w}} (hm : μ.IsSingular) (hu : ℵ₀ < μ.ord.cof) :
 
 end ContinuousResponsesExample
 
+section LadderBoundsExample
+open PCF
+universe w
+
+example {I : Type w} {a : I → Cardinal.{w}} {κ L : Cardinal.{w}}
+    (hk : ℵ₀ ≤ κ) (hi : #I ≤ κ) (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, κ < a i)
+    (hL : Order.IsSuccLimit L) (hl : Order.succ (Order.succ (Order.succ κ)) < L.ord.cof)
+    (δ : Cardinal.{w}) (hd : δ < L) :
+    ∃ ν, ν.IsRegular ∧ δ < ν ∧ ν < L ∧ ¬ Possible a ν := by
+  have h := hl.trans_le (Ordinal.cof_le_card L.ord |>.trans_eq (card_ord L))
+  obtain ⟨γ,hg,hg',hnot⟩ := spectrum_successor_gap hk hi hr hp hL hl
+    (le_max_left _ δ) (max_lt h hd)
+  have hl' := (le_max_left _ δ).trans hg
+  have hi' := hk.trans (Order.le_succ _ |>.trans (Order.le_succ _ |>.trans
+    (Order.le_succ _ |>.trans hl')))
+  exact ⟨_,isRegular_succ hi',Order.lt_succ_of_le ((le_max_right _ _).trans hg),
+    hL.succ_lt hg',hnot⟩
+
+end LadderBoundsExample
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w

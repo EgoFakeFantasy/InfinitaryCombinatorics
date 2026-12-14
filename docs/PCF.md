@@ -829,6 +829,20 @@ F : 𝒫(κ) × κ → κ，都有一条 p 满足 F(p ↾ s 的值域, p(s)) < p
 参见 Abraham–Magidor, [Cardinal Arithmetic](https://www.winterschool.eu/files/3-Cardinal_Arithmetic.pdf),
 2.23 与 Exercise 4.17。未将不可数共尾度条件删去。
 
+### 任意渐进谱的后继缺口
+
+`LadderBounds` 分离 Abraham–Magidor, [Cardinal Arithmetic](https://www.winterschool.eu/files/3-Cardinal_Arithmetic.pdf#page=66),
+Theorem 7.1 的递归和反证，不在这一步要求原正则因子构成区间。
+
+* `ladder_spectrum_bounds` 同时预见任意 τ 条梯子。递归时只越过低于 L 的前段乘积共尾度；
+  得到表示 club 以后，落在 club 上的每条梯子、每个闭前段都自动满足该界。
+  通过子乘积的最大可能共尾度控制前段的**所有**可能共尾度，空前段无需假定非空。
+* `spectrum_successor_gap`：设 |I| ≤ κ < min a，κ 无穷，L 为极限基数，
+  cf L > κ⁺³。对每个 κ⁺³ ≤ ρ < L，存在 ρ ≤ γ < L 使 γ⁺ 不在 pcf(a)。
+  用 κ⁺³ 上长度 κ⁺ 的猜测梯子，取其后继指标；
+  任一指标的所有前项都在该指标之前的闭前段内，因而与 `spectrum_no_long_free` 矛盾。
+  这里尚不借用正则区间的无孔性。
+
 ## 尾序尺度
 
 [ScalePoints](../InfinitaryCombinatorics/PCF/ScalePoints.lean) 在同一 universe 内分开尺度长度 X、坐标 I 和正规基数族 a。这里的比较是最终逐点严格小于。尺度要求每个截面都被某项最终严格支配。通常取 I 为奇异基数 κ 的共尾度，X 为 κ⁺。定理逐一列出对这些参数用到的条件。
