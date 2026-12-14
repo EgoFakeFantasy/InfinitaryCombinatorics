@@ -1773,6 +1773,19 @@ example {X Y : Type w} {A : Ideal Y} {κ σ : Cardinal.{w}}
   · exact fun h => hall ρ h.1 h.2.1 (Order.lt_succ_iff.mpr h.2.2)
 end ImageRefinementExample
 
+section DiagonalCoveringExample
+open PCF PcfProject
+universe w
+example {κ : Cardinal.{w}} (hk : κ.IsRegular) (hu : ℵ₀ < κ)
+    (J : Ideal (Point κ)) :
+    (normalHull hk hu J).IsProper ↔
+      ∃ K : Ideal (Point κ), K.IsProper ∧ IsNormalIdeal K ∧ Ideal.Le J K := by
+  constructor
+  · exact fun h => ⟨_,h,normalHull_normal hk hu J,le_normalHull hk hu J⟩
+  · rintro ⟨K,hK,hn,he⟩ h
+    exact hK ((normalHull_le hk hu hn).mpr he _ h)
+end DiagonalCoveringExample
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w

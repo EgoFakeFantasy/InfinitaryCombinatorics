@@ -1102,6 +1102,10 @@ cof([μ]^{≤θ}, ⊆)≤L。这里不将逐个小支撑的谱界误充为全体
 
 `listCover_of_reductions`、`listCover_of_products` 把原精确覆盖和模理想覆盖共用的下降封装为按请求选表的接口。每个结点可有不同例外，只在当前表所选出的 < σ 个结点上取并。`ImageCofinal.select` 先局部化到真正用到大胞腔的位置集，再作推前；小位置集可直接计入误差。原 `cover_of_reductions`、`cover_of_gamma` 的签名保留，无须假设空理想为真理想。
 
+### 对角覆盖与正规闭包
+
+`DiagonalCovering.lean` 对应 [Eisworth, §4，命题 4.2、定义 4.4](https://arxiv.org/pdf/2611.17157#page=12)。在不可数正则 κ 上，`IsNormalIdeal` 要求包含非驻集理想、对角并封闭，真性另列。`diagonalHull` 通过一列原族成员的对角并加非驻集误差，实际构造最小正规闭包；`normalHull` 是输入本身为理想时的特例，可能不真。`diagonalCover_iff_normal` 给任意系统（包括空系统）的全域对角覆盖判据；`diagonalCofinal_iff_normal` 推出被每个正规真理想判为无界等价于对角共尾。本处还未计算其最小势。
+
 ## 尾序尺度
 
 [ScalePoints](../InfinitaryCombinatorics/PCF/ScalePoints.lean) 在同一 universe 内分开尺度长度 X、坐标 I 和正规基数族 a。这里的比较是最终逐点严格小于。尺度要求每个截面都被某项最终严格支配。通常取 I 为奇异基数 κ 的共尾度，X 为 κ⁺。定理逐一列出对这些参数用到的条件。
