@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-12-14T01:11:57.7439738Z",
+  "checked_at_utc": "2026-12-14T01:22:34.6186061Z",
   "lean_toolchain": "leanprover/lean4:v4.30.0",
   "mathlib_revision": "c5ea00351c28e24afc9f0f84379aa41082b1188f",
   "build": "passed",
@@ -7,9 +7,9 @@
   "unfolded_R0_statements": "passed",
   "formalization_statements": "passed",
   "axiom_audit": "passed",
-  "declarations": 4892,
-  "theorem_constants": 3522,
-  "library_modules": 345,
+  "declarations": 4907,
+  "theorem_constants": 3533,
+  "library_modules": 346,
   "permitted_axioms": [
     "propext",
     "Classical.choice",
@@ -19,11 +19,11 @@
   "whitespace_scan": "passed",
   "module_coverage": "passed",
   "base_import_isolation": "passed",
-  "base_modules": 268,
+  "base_modules": 269,
   "R0_snapshot_hashes": "unchanged",
   "source_hashes": [
     {
-      "sha256": "4b942c008bb0750a8f7c8274ad12d76865f676757b4651060c90e871872d7e70",
+      "sha256": "8822aa03eb5c074872546cd7e5c866b429d783c234b267b31f8afe5ff7086714",
       "path": "Audit.lean"
     },
     {
@@ -31,7 +31,7 @@
       "path": "CheckFormalizations.lean"
     },
     {
-      "sha256": "c676e9764e2e73816f5f4e7d11f9e16ea445d770cdca2570a23daf1fb2265e2b",
+      "sha256": "0c007c9fb79b4f073a70d36b4302209d25a6eefb74578c5f28ede911c179c850",
       "path": "Examples.lean"
     },
     {
@@ -163,7 +163,7 @@
       "path": "Formalizations/Roitman/NonFI.lean"
     },
     {
-      "sha256": "c91735f7740f406c2130efc5a4b73d1a6e26880088a7a009b285066b7f5424ef",
+      "sha256": "32b34ba81e26cd24bc3df9413e5358f0be50d1dceb5b1166558daabc54c6ff7c",
       "path": "InfinitaryCombinatorics.lean"
     },
     {
@@ -773,6 +773,10 @@
     {
       "sha256": "c4fbce5c5565d2cb8b66667c24324ea4f6f0f530ff15c66b680328f5170267d7",
       "path": "InfinitaryCombinatorics/MAD/Graphs.lean"
+    },
+    {
+      "sha256": "65d2029a0867a37b0f83f2439b0c28532c3e93ee3dc8f08cfd4e472b988fe154",
+      "path": "InfinitaryCombinatorics/MAD/Happy.lean"
     },
     {
       "sha256": "51da9c9837f90d9419c2ed7ecd2b8e2a167d4230979841b8f875d7c376c9090b",

@@ -150,6 +150,23 @@ section NewConsumers
 universe w
 variable {I : Type w} [Infinite I] {a : I → Cardinal.{w}}
 
+-- The finite stem need not itself be a subset of the chosen diagonal.
+example {A : Set (Set ℕ)} (ha : R0.AlmostDisjoint A) (V : Finset ℕ → Set ℕ)
+    (h : ∀ D : Finset (Finset ℕ), ¬ InIdeal A (⋂ u ∈ D, V u)) :
+    ∃ x, ¬ InIdeal A x ∧ x ⊆ V ∅ ∧ ∀ u : Finset ℕ, ∀ hu : u.Nonempty,
+      u.max' hu ∈ x → ∀ n ∈ x, u.max' hu < n → n ∈ V u :=
+  (MADTheory.generated_happy ha).2 V h
+
+example {A : Set (Set ℕ)} (ha : MAD A) :
+    ¬ InIdeal A univ ∧ (∀ s : Set ℕ, s.Infinite → ∃ t ⊆ s, t.Infinite ∧ InIdeal A t) ∧
+      ¬ (generatedIdeal A).IsUltrafilterDual ∧ SetIdeal.Happy (generatedIdeal A) :=
+  MADTheory.mathias_mad ha
+
+example {A : Set (Set ℕ)} (ha : R0.AlmostDisjoint A) {s : Set ℕ} (hs : ¬ InIdeal A s)
+    {L : Type*} [Finite L] (c : PairColoring ℕ L) :
+    ∃ t ⊆ s, ¬ InIdeal A t ∧ ∃ k, ∀ i ∈ t, ∀ j ∈ t, i ≠ j → c.color i j = k :=
+  (MADTheory.generated_happy ha).ramsey hs c
+
 example (ha : Function.Injective a) (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, 2 ^ #I < a i)
     {θ : Cardinal.{w}} (ht : PCF.Possible a θ) :
     ∃ b : Set I, PCF.Generates a θ b ∧ ¬ (PCF.belowIdeal a θ).Small b ∧
