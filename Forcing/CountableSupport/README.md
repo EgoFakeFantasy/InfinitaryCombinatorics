@@ -216,3 +216,9 @@ Under CH, `Mathias.omega_two_reaping` gives 𝔟 = 𝔰 = 𝔡 = 𝔯 = 𝔠 = �
 [MillerBounds](MillerBounds.lean) chooses one possible value at each input for every label and bounds the resulting countable collection of functions. An old family member escaping that bound gives local decisions arbitrarily late. [MillerUnbounded](MillerUnbounded.lean) interprets these decisions in the quotient. `Miller.preserve_unbounded` preserves every old unbounded family without CH. With CH in the ground, `Miller.omega_one_bs` proves 𝔟 = 𝔰 = ℵ₁ jointly after one step.
 
 [MillerBounds](MillerBounds.lean) 对每个标签在各个输入处选择可行值，再对所得的可数函数族取共同上界。选取旧无界族中逃过该界的成员，可在任意晚的坐标取得所需局部决定。[MillerUnbounded](MillerUnbounded.lean) 在泛型商中解释这些决定。`Miller.preserve_unbounded` 无需 CH，保持任意旧无界族。在地模型满足 CH 时，`Miller.omega_one_bs` 在同一个单步扩张中证明 𝔟 = 𝔰 = ℵ₁。
+
+## Successor rows / 后继阶段
+
+[SuccessorOver](SuccessorOver.lean) identifies the actual successor extension with the extension by the formula-defined factor over the preceding cut. It uses YesMetaZFC’s `two_step_factors_over_l` and `extension_order_congr_l` to fix every checked ground parameter. [MillerSuccessor](MillerSuccessor.lean) applies this to the formula for unboundedness. `Miller.unbounded_successor` carries the same ground family from any internal row to its successor without CH. Countable-cofinality limits still require preservation.
+
+[SuccessorOver](SuccessorOver.lean) 将实际后继扩张与前一截段上由公式定义的因子扩张识别。它复用 YesMetaZFC 的 `two_step_factors_over_l` 和 `extension_order_congr_l`，固定每个地模型检查参数。[MillerSuccessor](MillerSuccessor.lean) 将同构用于无界性公式。`Miller.unbounded_successor` 无需 CH，把同一地模型族的无界性从任意内部阶段传递到后继阶段。可数共尾极限的保持性仍需证明。

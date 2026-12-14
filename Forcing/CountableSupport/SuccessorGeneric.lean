@@ -14,18 +14,13 @@ local_alias "kp" => ZF.modelsKP (ZFC.models_zf_l Z)
 
 variable {α t B R b A T W C S D V F : M.Domain} {U : M.Domain → Prop}
 
-/-- Pull a row generic back to its uncompressed two-step representation. -/
-theorem repr_generic (O : Cond_order_d M C S C) (L : Cond_order_d M D V D)
+theorem repr_reg (L : Cond_order_d M D V D)
     (bij : M.IsSetBijectionFromTo pairs F C D)
     (ord : ∀ c d p q, Entry_d M c p F → Entry_d M d q F →
-      (Entry_d M p q V ↔ Entry_d M c d S)) (gen : Generic_d M D V D U) :
-    Generic_d M C S C (Pull_generic_d M F U) := by
+      (Entry_d M p q V ↔ Entry_d M c d S)) :
+    Reg_map_d M C S C D V D F := by
   have fn := bij.1.1
   have ne {x y} (hx : M.mem x y) : x ≠ y := fun eq => KP.mem_irrefl_d kp y (eq ▸ hx)
-  apply reg_generic_l O L zf _ gen
-  · obtain_dep ⟨x, hx⟩ := gen.inhabited
-    obtain_dep ⟨p, _, hp⟩ := bij.2 x (gen.proper x hx).1
-    exact ⟨p, x, hp, hx⟩
   refine ⟨?_, ?_, fun p q x y px qy => (ord p q x y px qy).mpr, ?_, ?_⟩
   · intro p hp _
     obtain_dep ⟨x, _, px⟩ := fn.2.2 p hp
@@ -42,6 +37,16 @@ theorem repr_generic (O : Cond_order_d M C S C) (L : Cond_order_d M D V D)
     refine ⟨r, hr, ne hr, fun q y qy qr => ?_⟩
     have hy := fn.output_mem_of_pairMember qy
     exact ⟨y, ⟨hy, ne hy, (ord q r y x qy rx).mpr qr⟩, L.refl y hy⟩
+
+/-- Pull a row generic back to its uncompressed two-step representation. -/
+theorem repr_generic (O : Cond_order_d M C S C) (L : Cond_order_d M D V D)
+    (bij : M.IsSetBijectionFromTo pairs F C D)
+    (ord : ∀ c d p q, Entry_d M c p F → Entry_d M d q F →
+      (Entry_d M p q V ↔ Entry_d M c d S)) (gen : Generic_d M D V D U) :
+    Generic_d M C S C (Pull_generic_d M F U) := by
+  obtain_dep ⟨x, hx⟩ := gen.inhabited
+  obtain_dep ⟨p, _, hp⟩ := bij.2 x (gen.proper x hx).1
+  exact reg_generic_l O L zf (repr_reg Z L bij ord) gen ⟨p, x, hp, hx⟩
 
 /-- Omitting top coordinates in the row code has no effect on the first
 generic. Every earlier condition is itself a row of the longer forcing. -/

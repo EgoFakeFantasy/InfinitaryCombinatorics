@@ -13,6 +13,9 @@ if [[ ! -f "$lib/YesMetaZFC/Model/Forcing/Iteration/Proper/Extension.olean" ||
       ! -f "$lib/YesMetaZFC/SetTheory/Card/Cofinality/OmegaAddition.olean" || \
       ! -f "$lib/YesMetaZFC/SetTheory/Ord/FirstCrossing.olean" ||
       ! -f "$lib/YesMetaZFC/Model/Forcing/TwoStep/Generic/Recovery.olean" ||
+      ! -f "$lib/YesMetaZFC/Model/Forcing/TwoStep/FactorExtension.olean" ||
+      ! -f "$lib/YesMetaZFC/Model/Forcing/Ground/OrderCongruence.olean" ||
+      ! -f "$lib/YesMetaZFC/Model/Forcing/Truth/Isomorphism.olean" ||
       ! -f "$lib/YesMetaZFC/SetTheory/Pmax/Prep/LevyChainCond.olean" ||
       ! -f "$lib/YesMetaZFC/Model/Forcing/Applications/Continuum/CH.olean" ||
       ! -f "$lib/YesMetaZFC/Model/SetTheory/ProjectCompleteness.olean" || \
@@ -36,7 +39,7 @@ for module in SupportBound NamedStep RealTrace Reading CountableSupport CohenChe
     SmallBasis BasisUnion TraceMaster LimitBasis TwoBasis SuccessorBasis DensityInduction Density LongIterations \
     LongModels ValueSentences Reaping MathiasReaping ReapingSentence CountableBounds SmallSentences \
     SplitTransport SplitLimit MillerLimits MillerTasks MillerOptions MillerSplit MillerSplitter \
-    MillerBounds MillerUnbounded; do
+    MillerBounds MillerUnbounded SuccessorOver MillerSuccessor; do
   lean -o "$out/$module.olean" "$module.lean"
 done
 lean Audit.lean
