@@ -3186,6 +3186,26 @@ example (h : R0.splittingNumber ≤ boundingNumber) :
 
 end NoKatetovTopConsumers
 
+section MadCommonLower
+open MADTheory SetIdeal
+
+example {ι : Type} {B : ι → Set (Set ℕ)} (ht : #ι ≤ 𝔠) (hb : ∀ i, MAD (B i)) :
+    ∃ U : Set (Set ℕ), MAD U ∧ #U = 𝔠 ∧ ∀ i, Katetov (generatedIdeal U) (generatedIdeal (B i)) := by
+  obtain ⟨U,h,e,p⟩ := mad_common_lower B ht hb
+  exact ⟨U,h,e,fun i => (p i).2.katetov⟩
+
+end MadCommonLower
+
+section MadDescent
+open MADTheory SetIdeal
+
+example {A : Set (Set ℕ)} (ha : MAD A) :
+    ∃ B : Set (Set ℕ), MAD B ∧ Katetov (generatedIdeal B) (generatedIdeal A) ∧
+      ¬ Katetov (generatedIdeal A) (generatedIdeal B) := by
+  obtain ⟨B,h,_,r,g⟩ := mad_strict_refinement ha
+  exact ⟨B,h,⟨id,r.identity ha⟩,g.2⟩
+
+end MadDescent
 section MadConstructions
 open MADTheory Invariants
 

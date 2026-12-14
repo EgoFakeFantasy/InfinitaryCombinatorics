@@ -73,6 +73,11 @@
 
 `MAD/ShelahStepransExtension.lean`：[Brendle–Guzmán–Hrušák–Raghavan 命题 45](https://arxiv.org/pdf/2206.14936#page=15)。`ss_escape` 把有限集提升的正族无重复枚举；避开每个旧成员的块指标构成中心族，故 < 𝔭 个约束时可选无穷多个不同块，其整并与所有旧成员几乎不交。`ss_extension` 在 𝔭=𝔠 下扩张任意大小 < 𝔠 的无限 AD 族。每个正块族都有一个实际成员包含其中无穷多块且不超出其并，故同一 MAD 完全可分、大小为 𝔠。例子直接接入 Random 保持；不据此声称 raving。
 
+### 行精化、共同下界与严格下降
+
+- [KatetovSum](../InfinitaryCombinatorics/MAD/KatetovSum.lean) 实现 [Hrušák–García Ferreira §2，命题 2.2](https://matmor.unam.mx/~michael/reprints_files/ordering_MAD_families.pdf#page=4)。纤维和逐行精化外层 MAD，恒等映射见证向外层的约化。每个指定内层 MAD 则有实际的行单射见证强 Katětov 约化，同时给出 Katětov–Blass 约化。任意至多 𝔠 个 MAD 理想在这两种序下都有同一个大小为 𝔠 的 MAD 所给的共同下界。
+- [KatetovDescent](../InfinitaryCombinatorics/MAD/KatetovDescent.lean) 证明命题 2.3 与推论 2.4。给每个候选映射保留一个不同的行，在该行上精化，使某个小集的原像在任何后续 AD 扩张中都为正。每个 MAD 都有严格更低的精化，且其下有长 𝔠⁺ 的严格下降链。正向可用有限对一映射，反向连一般映射也不行；不假设 CH 或 𝔠 正则。
+
 ### MAD 理想在 Katětov 序中的位置
 
 - `MAD/FiniteSquare`：[Kwela，命题 2.5(b)、2.6 的 Fin² 项](https://mat.ug.edu.pl/~akwela/papers/Unboring_ideals.pdf#page=5)。Fin² 是只有有限多个无穷截面的集合组成的理想。对可数底集上的真理想 J，Fin² ≤K J、Fin² ≤KB J、Fin² ⊑ J 和 J 不是弱 P 理想等价。`CopyBelow I J` 用双射把 I 的小集拉回为 J 的小集，不要求反方向。[Brendle 等，引理 9、10](https://arxiv.org/pdf/2206.14936#page=4)：Fin² 是 SS，SS 沿 ≤K 向上传递。
@@ -395,6 +400,11 @@ For 𝔰 ≤ 𝔞, use a sequence of 𝔰 positive splitters. Each old member ru
 - [Brendle–Guzmán–Hrušák–Raghavan](https://arxiv.org/pdf/2206.14936), Definition 7, Proposition 12, Lemma 17 and the SS → Random and Cohen cases of Proposition 30(3). Not the Sacks case or the fin×fin-like hypothesis.
 - `MAD/ShelahSteprans`: `SetIdeal.FinPositive` requires one **whole** block disjoint from any given small set. Finite packing in `ShelahSteprans.select_nat` gives `simultaneous`: one small set contains infinitely many blocks from each of countably many rows. Singletons and `ss_iff_generated` give `SS.tight` and `SS.mad` for infinite AD families.
 - `Forcing/RandomMad`: `Random.finite_cut` → `hitTests_positive` → `simultaneous_small`. For any finite measure and countable list of positive names below a nonzero Boolean condition, one ground small set meets every name infinitely often **below that same condition**. No independence needed. `mad_below_of_ss` rules out a new infinite orthogonal set locally and `ground_mad_of_ss` supplies AD and maximality. `Cohen.preserves_ss_mad` uses the existing tight preservation. No minimality in the extension is asserted.
+
+### Row refinements, common lower bounds and strict descent
+
+- [KatetovSum](../InfinitaryCombinatorics/MAD/KatetovSum.lean) implements [Hrušák–García Ferreira §2, Proposition 2.2](https://matmor.unam.mx/~michael/reprints_files/ordering_MAD_families.pdf#page=4). A fibre sum refines its outer MAD by literal inclusion, giving an identity reduction. Each specified inner MAD has an actual row injection witnessing both the strong Katětov and the Katětov–Blass reduction. Any list of at most 𝔠 MAD ideals therefore has a common lower bound in both orders, from one MAD of size 𝔠.
+- [KatetovDescent](../InfinitaryCombinatorics/MAD/KatetovDescent.lean) proves Proposition 2.3 and Corollary 2.4. Each candidate map gets a distinct row whose refinement forces the pullback of a small set to remain positive in every further AD extension. Every MAD admits a strictly lower refinement and a strictly decreasing chain of length 𝔠⁺ below it. Forward maps can be finite-to-one; reverse maps fail even without that restriction. No CH or regularity of 𝔠 is needed.
 
 ### Position of MAD ideals in the Katětov order
 
