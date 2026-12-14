@@ -184,6 +184,22 @@ Cohen 乘积与随机乘积共用同一证明。对每个小于 κ 的无限集�
   对每个候选名称，在它能分裂全部旧组合的区域取它自身，其余区域取共同分裂集。超限递归遍历全部名称，极限处只需处理有限组合。下界把小独立族的全部组合同时分裂。
 * Over the two truth values of `Prop`, [the base](../InfinitaryCombinatorics/Forcing/UltraGround.lean) and [maximal independence](../InfinitaryCombinatorics/Forcing/IndependentGround.lean) agree with the native ideal and finite-intersection definitions. 在二值代数上两种定义都能还原为原生定义。
 
+## Tail comparisons · 最终关系的模型取值
+
+For κ ≥ ℵ₁ and κ^ℵ₀ = κ, each entry is the pair **(bounding, dominating)** of the indicated relation on partition names. These are relational characteristics. A separate Boolean comparison is needed to identify an ideal characteristic in an extension.
+以下每格顺序为关系系统的无界数、支配数。假定 κ ≥ ℵ₁ 且 κ^ℵ₀ = κ。在扩张内转为理想不变量还要另证对应关系。
+
+| Relation · 关系 | [Cohen](../InfinitaryCombinatorics/Forcing/CohenLocalization.lean) | [Random](../InfinitaryCombinatorics/Forcing/RandomLocalization.lean) |
+| --- | --- | --- |
+| Eventually different · 最终不同 | (ℵ₁, κ) | (κ, ℵ₁) |
+| Localization, h tending to infinity · 宽度趋于无穷的局部化 | (ℵ₁, κ) | (ℵ₁, κ) |
+| Anti-localization, h positive · 处处正宽度的反局部化 | (ℵ₁, κ) | (κ, ℵ₁) |
+
+[Thin trials](../InfinitaryCombinatorics/Forcing/RandomTrials.lean) choose a response at a successful trial, with digit probabilities small enough for the given ground widths. Off the countable support of the forbidden sets, [the probability of a hit](../InfinitaryCombinatorics/Forcing/RandomCollision.lean) is at most the width times the trial probability. [Borel–Cantelli](../InfinitaryCombinatorics/Forcing/RandomAvoidance.lean) gives eventual avoidance. [Diagonal escape](../InfinitaryCombinatorics/Forcing/TailEscape.lean) defeats each member of a countable list at infinitely many coordinates. [Countable exceptions](../InfinitaryCombinatorics/Forcing/TailFamilies.lean) give the shared cardinal bounds.
+随机试验的成功概率按基模型给定的宽度选取，使碰撞概率之和有限。每个新禁集名称只有可数多个例外坐标。可数族的对角逃逸及反方向的基数估计同时适用于两种力迫。
+
+Even [one random factor](../InfinitaryCombinatorics/Forcing/RandomSlalom.lean) is bounding and fails both Laver and Sacks capture for every width. For each fixed width a single name eventually avoids every ground slalom of that width. 单个随机因子已经给出有界但没有 Laver 性质的例子。每个固定宽度都有一个统一逃逸名称。
+
 ## Dependencies still needed · 后续依赖
 
 1. Boolean name estimates → a verified interpretation in the chosen extension semantics → value tables with matching lower and upper bounds. 布尔值估计在指定模型接口下需要解释定理。
