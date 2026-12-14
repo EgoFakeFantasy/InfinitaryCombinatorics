@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-12-14T00:26:42.8686238Z",
+  "checked_at_utc": "2026-12-14T00:30:25.3241098Z",
   "lean_toolchain": "leanprover/lean4:v4.30.0",
   "mathlib_revision": "c5ea00351c28e24afc9f0f84379aa41082b1188f",
   "build": "passed",
@@ -7,9 +7,9 @@
   "unfolded_R0_statements": "passed",
   "formalization_statements": "passed",
   "axiom_audit": "passed",
-  "declarations": 4793,
-  "theorem_constants": 3463,
-  "library_modules": 300,
+  "declarations": 4805,
+  "theorem_constants": 3472,
+  "library_modules": 301,
   "permitted_axioms": [
     "propext",
     "Classical.choice",
@@ -19,12 +19,12 @@
   "whitespace_scan": "passed",
   "module_coverage": "passed",
   "base_import_isolation": "passed",
-  "base_modules": 223,
+  "base_modules": 224,
   "R0_snapshot_hashes": "unchanged",
   "source_hashes": [
     {
       "path": "Audit.lean",
-      "sha256": "37f702e012c0538e5a4b7b32b4db731e596f55daa688e0f07b6f132066a4f885"
+      "sha256": "d2d1e5360a161e9bbae9ece743d2ac9663e493b33eb4db6649cb4bd2741ba6d4"
     },
     {
       "path": "CheckFormalizations.lean",
@@ -32,7 +32,7 @@
     },
     {
       "path": "Examples.lean",
-      "sha256": "37032d66209e3a8b28730808d2b554ba65fe5b4840d720ed1e5d904cd430ed57"
+      "sha256": "10398b6cc7ddf28163dbcc68430b869b83faa8db9fbde5f1d2f8a5dd31188409"
     },
     {
       "path": "Formalizations.lean",
@@ -604,7 +604,7 @@
     },
     {
       "path": "InfinitaryCombinatorics/PCF.lean",
-      "sha256": "9f713dd22ace3547589f0acec2e07f253f982b5729d51b8526ba8fc11a5451bc"
+      "sha256": "27afdfe42e8cf005561e34a07543a446786a6a93e0284c7da0b20e441c4cf50b"
     },
     {
       "path": "InfinitaryCombinatorics/PCF/AdaptiveLadders.lean",
@@ -817,6 +817,10 @@
     {
       "path": "InfinitaryCombinatorics/PCF/ScalePoints.lean",
       "sha256": "512217e06dc3873cb44c18d67a614d898d72649c8a84187c3e70542598f24a96"
+    },
+    {
+      "path": "InfinitaryCombinatorics/PCF/ScaleReflection.lean",
+      "sha256": "e0ab58c7c5ca02a2ba4ec084ab89a0dc65f4d92293396699b2e91046e05766b5"
     },
     {
       "path": "InfinitaryCombinatorics/PCF/ScaleTransfer.lean",

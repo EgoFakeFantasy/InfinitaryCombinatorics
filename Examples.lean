@@ -760,6 +760,18 @@ example {θ : Cardinal.{0}} (hr : θ.IsRegular) (hω : ℵ₀ < θ)
     exact Or.inl ⟨hi,h⟩
 end ExactGluingExample
 
+section ScaleReflectionExample
+open PCF
+universe w₂₆
+variable {κ : Cardinal.{w₂₆}} {a : Point κ.ord.cof → Cardinal.{w₂₆}}
+  {T : Set (Point (Order.succ κ))}
+
+example (hk : κ.IsSingular) (ha : Factors a κ) (F : TailScale a (Point (Order.succ κ)))
+    (hv : EverywhereVeryGood F.seq) (ht : Stationary T)
+    (hs : Simultaneous (Point κ.ord.cof) T (Order.succ κ.ord.cof)) : False :=
+  F.not_simultaneous hk ha hv.veryGood ht hs
+end ScaleReflectionExample
+
 section SimultaneousReduction
 open PCF PcfProject
 universe w₁₅

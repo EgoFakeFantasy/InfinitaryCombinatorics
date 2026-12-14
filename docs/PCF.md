@@ -223,6 +223,19 @@ Eisworth《The Pseudopower Dichotomy》定理 3.3.1：`EventuallyGammaClosed.upg
 `glue_exact_iff_diagonal`、`diagonal_obstructions` 不预设 θ 与 𝔟、𝔡 的次序。
 固定候选上界若在所有对角集上失效，则有一种障碍在每个对角集上成立，见证行可以随对角集而变。
 
+### 很好尺度与同时反射
+
+[ScaleReflection](../InfinitaryCombinatorics/PCF/ScaleReflection.lean) 对应
+[Cummings–Foreman–Magidor, *Squares, scales and stationary reflection*](https://www.math.cmu.edu/users/jcumming/papers/jpaper.pdf#page=13)
+定义 3.3(4)、3.11、定理 5 及注 3.12。
+
+- `EverywhereVeryGood` 在所有符合共尾度条件的点要求很好性；`VeryGoodScale` 仅在一个 club 上要求。
+  `VeryGoodScale.reflection_obstruction` 使用后一条件：对任意驻集 T，先交该 club，再逐坐标取常值驻集纤维。
+  在每个高共尾度点，能在那里反射的纤维指标都有界。
+- `TailScale.few_reflections`、`TailScale.not_simultaneous`：在奇异 κ 的后继上，同一组 cf κ 个驻集在每个
+  共尾度 > cf κ 的点至多有严格少于 cf κ 个指标能反射，故 Refl(cf κ,T,≥(cf κ)⁺) 失败。这并不排除较短组的同时反射。
+  `not_simultaneous_of_square` 将此与无 GCH 的 Jensen 方块应用相接。
+
 ## cov–pp 定理
 
 令 λ = |X|。`covSize X κ θ σ` 表示 cov(λ,κ⁺,θ⁺,σ)。覆盖族成员大小至多 κ，每个大小至多 θ 的目标集都包含于少于 σ 个成员的并。对于 ℵ₀ < σ ≤ θ ≤ κ < λ 且 σ 正则，[CovPP](../InfinitaryCombinatorics/PCF/CovPP.lean) 的 `cov_pp` 证明
