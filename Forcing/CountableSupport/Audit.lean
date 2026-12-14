@@ -15,6 +15,7 @@ import Separative
 import RowSeparative
 import LimitBasis
 import LongIterations
+import ValueSentences
 import Lean
 
 open InfinitaryCombinatorics.CountableSupport
@@ -92,6 +93,12 @@ open InfinitaryCombinatorics.CountableSupport
 #print axioms prefix_density
 #print axioms Miller.omega_two
 #print axioms Mathias.omega_two
+#print axioms ch_ground
+#print axioms Miller.extension_model
+#print axioms Mathias.extension_model
+#print axioms Values.models
+#print axioms Values.consistency
+#print axioms Values.independence
 #print axioms prefix_model
 #print axioms PrefixMap.factor
 #print axioms Reads.union_of_prefixes
