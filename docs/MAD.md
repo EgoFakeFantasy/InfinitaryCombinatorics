@@ -29,6 +29,12 @@
 
 不假设逆像保持无限；这里尚不构造满足覆盖条件的轨道系统。
 
+### 稀疏延拓
+
+[Guzmán §5，定理 55](https://doi.org/10.1017/jsl.2023.25) 的后继步采用直接的 𝔟 论证。`OrbitScale` 中的 `MADTheory.Orbit.bounded`同时控制旧单射及其逆向，旧路径的两个端点彼此只相差有界次迭代。`thin_rows` 在每个给定无限行里选无穷多点，同时让每个比较等价类至多包含一个像点。新单射严格提升比较类。若新词形成非空约化周期，`Free.insert_fast` 证明两次返回必落在同一个像点，因而可以严格缩短周期，矛盾。
+
+`Good.orthogonal_shift` 仅要求生成元数小于 𝔟；`Good.positive_shift` 与 `Good.positive_seed` 要求种子数也小于 𝔟。后者直接处理任意可数列正集，无需先验不交。`Good.orthogonal_rows` 给出逐行子集的并。这里使用强不变量，未声称一般 non(𝓜) 阈值的命题 46。
+
 ### 函数、谱与拓扑
 
 - [van Douwen 族](../InfinitaryCombinatorics/MAD/VanDouwen.lean) 在无额外基数假设下构造大小为 𝔠 的两两最终不同函数族。用未使用的函数作为储备，每步处理一个无穷定义域上的部分函数。[Graphs](../InfinitaryCombinatorics/MAD/Graphs.lean) 给出真正的子类型定义域表述，并证明加入竖列后函数图像构成 MAD 当且仅当原族满足 van Douwen 条件。
@@ -61,6 +67,12 @@ For 𝔰 ≤ 𝔞, use a sequence of 𝔰 positive splitters. Each old member ru
 * In `OrbitFamily`, `free_iff` characterizes finite agreement of distinct reduced words. The additional seed separation in `Good` is a stronger sufficient invariant than Definition 44. Theorem `Good.family_ad` handles all **infinite** images, and `orbit_orthogonal` gives Lemma 45. Theorems `Covers.separable` and `Covers.maps` supply complete separability and the generator-level injections of Lemma 54 for the Katětov uniformity test.
 
 Preimages need not be infinite. This step does not yet construct a covering orbit system.
+
+### Sparse extensions
+
+For the successor steps of [Guzmán §5, Theorem 55](https://doi.org/10.1017/jsl.2023.25), we use bounding directly. In `OrbitScale`, `bounded` controls old injections and their inverses at once, so endpoints of old paths are comparable in both directions by finite iterates. Theorem `thin_rows` hits each prescribed infinite row infinitely often while separating range points into distinct comparison classes. A fast new injection moves strictly upwards. The proof of `Free.insert_fast` shortens every hypothetical nonempty reduced cycle by identifying two returns to the same range point.
+
+Theorem `Good.orthogonal_shift` requires fewer than 𝔟 generators; `Good.positive_shift` and `Good.positive_seed` also bound the seed size by < 𝔟. The latter handles arbitrary countable lists of positive sets, without disjointness. Theorem `Good.orthogonal_rows` gives the rowwise union formulation. The invariant is stronger than niceness; this is not a claim at the general non(𝓜) threshold of Proposition 46.
 
 ### Functions, spectrum and topology
 

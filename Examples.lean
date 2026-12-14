@@ -308,6 +308,31 @@ example {f : Shift} (hf : f ∈ S) {s : Set ℕ} (ho : s ∈ Orthogonal (family 
   step_orthogonal (l := (f,false)) hf ho
 
 end OrbitConsumers
+section SparseOrbitConsumers
+open MADTheory MADTheory.Orbit Invariants
+variable {S : Set Shift} {A : Set (Set ℕ)}
+
+example (hg : Good S A) (hs : #S < boundingNumber)
+    {s : Set ℕ} (hi : s.Infinite) (ho : s ∈ Orthogonal (family S A)) :
+    ∃ f : Shift, range f ⊆ s ∧ ADFamily (family (insert f S) A) ∧
+      ∀ a ∈ family (insert f S) A, InIdeal (family (insert f S) A) (f ⁻¹' a) := by
+  obtain ⟨f,h,hg'⟩ := hg.orthogonal_shift hs hi ho
+  exact ⟨f,h,hg'.family_ad,fun _ k => generator_pullback (mem_insert _ _) k⟩
+
+example (hg : Good S A) (hs : #S < boundingNumber)
+    (ha : #A < boundingNumber) (X : ℕ → Set ℕ)
+    (hx : ∀ i, ¬ InIdeal (family S A) (X i)) :
+    ∃ b : Set ℕ, b ∈ family S (insert b A) ∧ b ⊆ (⋃ i, X i) ∧ ∀ i, (X i ∩ b).Infinite := by
+  obtain ⟨b,h,hi,hg'⟩ := hg.positive_seed hs ha X hx
+  exact ⟨b,subset_family S hg'.ad (mem_insert _ _),h,hi⟩
+
+example (hg : Good S A) (hs : #S < boundingNumber) (ha : #A < boundingNumber)
+    {s : Set ℕ} (hp : ¬ InIdeal (family S A) s) :
+    ∃ f : Shift, range f ⊆ s ∧ Free (insert f S) := by
+  obtain ⟨f,h,hg'⟩ := hg.positive_shift hs ha hp
+  exact ⟨f,h,hg'.free⟩
+
+end SparseOrbitConsumers
 section MadConstructions
 open MADTheory Invariants
 
