@@ -1056,6 +1056,17 @@ example (hk : ℵ₀ ≤ κ) (hx : (#X).IsSingular) (hl : (#X).IsStrongLimit)
   (small_interval_pp_strong_limit hk hx hl ht hr hi ha hb hall).2.symm.trans h
 end SmallIntervalPPExample
 
+section AlephSpectrumExample
+open PCF
+universe w
+
+example (hl : (ℵ_ Ordinal.omega0.{w}).IsStrongLimit) (τ : Cardinal.{w}) (hr : τ.IsRegular)
+    (h₁ : ℵ_ Ordinal.omega0 < τ) (h₂ : τ ≤ 2 ^ (ℵ_ Ordinal.omega0)) :
+    Represented (ℵ_ Ordinal.omega0) ℵ₀ τ :=
+  (aleph_omega_spectrum hl).mpr ⟨hr,h₁,h₂⟩
+
+end AlephSpectrumExample
+
 section SimultaneousReduction
 open PCF PcfProject
 universe w₁₅

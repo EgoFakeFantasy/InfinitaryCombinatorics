@@ -456,6 +456,19 @@ cof([X]^κ, ⊆) = max {pp_κ(ν) | κ < ν ≤ μ，ν 奇异，cf ν ≤ κ}�
 [Sh:420 定理 6.3(1)](https://shelah.logic.at/files/198290/420.pdf#page=47) 的 μ⁺ 分支，
 不另加幂集假设。上面的单块结果没有用不可数覆盖重数的定理替代重数 2。
 
+### 非不动点强极限上的全表示谱
+
+设 μ 是奇异强极限，μ < ℵ_μ（即 μ 不是 aleph 不动点）。
+`aleph_exponent`、`aleph_interval` 用 μ 的 aleph 指标显式枚举所需的正则区间，
+不另假设存在小枚举。`strong_limit_endpoint` 证明 pp(μ) = 2^μ，且该值在
+cf μ 个坐标上实际达到。因此 `ppAt_strong_limit`、`represented_strong_limit_iff`
+对 cf μ ≤ κ < μ 给出 pp_κ(μ) = 2^μ，表示谱恰是 (μ, 2^μ] 中所有正则基数。
+
+当 cf μ > ℵ₀ 时，`bounded_strong_limit` 还把每个这样的表示移到 cf μ 上的有界理想。
+`aleph_omega_spectrum` 的可数共尾情形仅断言有适当真理想，不断言它是 Fin。
+这是 [Abraham–Magidor, §5, Theorem 5.11](https://www.winterschool.eu/files/3-Cardinal_Arithmetic.pdf)
+与 [Eisworth, §§3–4](https://arxiv.org/abs/2101.12687) 中局部化、无洞和有界理想技术的一个应用。
+
 ## cov–pp 定理
 
 令 λ = |X|。`covSize X κ θ σ` 表示 cov(λ,κ⁺,θ⁺,σ)。覆盖族成员大小至多 κ，每个大小至多 θ 的目标集都包含于少于 σ 个成员的并。对于 ℵ₀ < σ ≤ θ ≤ κ < λ 且 σ 正则，[CovPP](../InfinitaryCombinatorics/PCF/CovPP.lean) 的 `cov_pp` 证明

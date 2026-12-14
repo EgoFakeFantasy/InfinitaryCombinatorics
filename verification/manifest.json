@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-12-14T02:17:54.1068155Z",
+  "checked_at_utc": "2026-12-14T02:23:09.7469621Z",
   "lean_toolchain": "leanprover/lean4:v4.30.0",
   "mathlib_revision": "c5ea00351c28e24afc9f0f84379aa41082b1188f",
   "build": "passed",
@@ -7,9 +7,9 @@
   "unfolded_R0_statements": "passed",
   "formalization_statements": "passed",
   "axiom_audit": "passed",
-  "declarations": 5108,
-  "theorem_constants": 3706,
-  "library_modules": 320,
+  "declarations": 5115,
+  "theorem_constants": 3713,
+  "library_modules": 321,
   "permitted_axioms": [
     "propext",
     "Classical.choice",
@@ -19,12 +19,12 @@
   "whitespace_scan": "passed",
   "module_coverage": "passed",
   "base_import_isolation": "passed",
-  "base_modules": 243,
+  "base_modules": 244,
   "R0_snapshot_hashes": "unchanged",
   "source_hashes": [
     {
       "path": "Audit.lean",
-      "sha256": "8181bf6ec38290eefedeb5ed6b9be6f58922ae9a600a5e82daed34f71381b4eb"
+      "sha256": "d9d88d117fe42b1b88691ee24545a2ab6d465bf8b3915df6b41924eaa25d388b"
     },
     {
       "path": "CheckFormalizations.lean",
@@ -32,7 +32,7 @@
     },
     {
       "path": "Examples.lean",
-      "sha256": "f578a52fa3b1465b20147bfcbc11c7b1467f51d765e5c300baa754ba2b177a7e"
+      "sha256": "866cacaee7959e6b59661b7f23c82626a7c20854566341f42e3c55b56d85dd0d"
     },
     {
       "path": "Formalizations.lean",
@@ -604,11 +604,15 @@
     },
     {
       "path": "InfinitaryCombinatorics/PCF.lean",
-      "sha256": "52c4af0dff7beeeb902f0639b16cb61044cda4b77874c23f481418109c6848dd"
+      "sha256": "b448d9a8021c71cd073bca06c8d25460443afdaaa6bc767265bd68be6f01e871"
     },
     {
       "path": "InfinitaryCombinatorics/PCF/AdaptiveLadders.lean",
       "sha256": "a0e33f760cdfa1fc2faefa264e4c5e2bec3e9de2409e81d0bf88a74ff4a6f407"
+    },
+    {
+      "path": "InfinitaryCombinatorics/PCF/AlephSpectrum.lean",
+      "sha256": "5109c91bcd59ee80eac1dcf0de305f02784ecdb5ead3c54f6d3186be5d21fec4"
     },
     {
       "path": "InfinitaryCombinatorics/PCF/BoundedRepresentation.lean",

@@ -26,6 +26,7 @@ import InfinitaryCombinatorics.PCF.CoveringHulls
 import InfinitaryCombinatorics.PCF.SmallIntervalCover
 import InfinitaryCombinatorics.PCF.SubsetPowers
 import InfinitaryCombinatorics.PCF.SmallIntervalPP
+import InfinitaryCombinatorics.PCF.AlephSpectrum
 import InfinitaryCombinatorics.PCF.GammaInaccessibility
 import InfinitaryCombinatorics.PCF.StrictCovPP
 import InfinitaryCombinatorics.PCF.StrictCoverSpectrum
