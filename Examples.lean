@@ -2986,8 +2986,72 @@ example {A : Set (Set ℕ)} (ha : MAD A) (small : #A < 𝔠)
     (fun h => small.not_ge (Sacks.continuum_le_of_reduction ha h)) W hW f
 end SacksDomainConsumers
 
+section MadEDConsumers
+open MADTheory Invariants MeasureTheory
+
+example {F : Set (ℕ → ℕ)} (h : F.Pairwise ED) {f : ℕ → ℕ} :
+    MaximalOn (graphSlices F f) (graph f) ↔
+      ∀ s : Set ℕ, s.Infinite → ∃ g ∈ F, {n ∈ s | f n = g n}.Infinite :=
+  mem_edTrace_iff_agreement h
+
+example {F : Set (ℕ → ℕ)} (h : StronglyMADED F) (s : ℕ → Set ℕ) (u : ℕ → ℕ → ℕ)
+    (pos : ∀ i, ¬ InIdeal (graph '' F) (partialGraph (s i) (u i))) :
+    ∃ g ∈ F, ∀ i, {n ∈ s i | u i n = g n}.Infinite := h.partial s u pos
+
+example {F : Set (ℕ → ℕ)} (h : MaximalED F) :
+    TrivialEDTrace F ↔ SetIdeal.Frechet (generatedIdeal (graph '' F)) :=
+  (trivial_trace_iff_graph_nowhereMAD h.1).trans (nowhereMAD_iff_frechet (graph_ad h.1))
+
+example {F : Set (ℕ → ℕ)} (h : F.Pairwise ED) (ha : AnalyticSet F)
+    {X : Set (ℕ × ℕ)} (pos : ¬ InIdeal (graph '' F) X) :
+    ∃ Y ⊆ X, Y.Infinite ∧ ∀ g ∈ F, (Y ∩ graph g).Finite :=
+  analytic_graph_escape h ha pos
+
+example {F : Set (ℕ → ℕ)} (h : StronglyMADED F) :
+    MAD (withColumns F) ∧ ¬ AnalyticSet F :=
+  ⟨vanDouwen_iff_graph_mad.mp h.vanDouwen,h.not_analytic⟩
+
+example : ∃ F : Set (ℕ → ℕ), MaximalED F ∧ #F = 𝔠 ∧ ¬ MeasurableSet F := by
+  obtain ⟨F,h,size⟩ := exists_vanDouwen
+  exact ⟨F,maximalED_of_vanDouwen h,size,h.not_borel⟩
+
+end MadEDConsumers
+
+section StrongED
+open MADTheory Invariants MeasureTheory
+
+example (b : boundingNumber = 𝔠) {F : Set (ℕ → ℕ)} (ad : F.Pairwise ED) (lt : #F < 𝔠) :
+    ∃ D, F ⊆ D ∧ #D = 𝔠 ∧ StronglyMADED D ∧ MAD (withColumns D) ∧ ¬ AnalyticSet D := by
+  obtain ⟨D,sub,size,strong⟩ := stronglyMADED_extension b ad lt
+  exact ⟨D,sub,size,strong,vanDouwen_iff_graph_mad.mp strong.vanDouwen,strong.not_analytic⟩
+
+example (b : boundingNumber = 𝔠) :
+    ∃ D : Set (ℕ → ℕ), #D = 𝔠 ∧ ∀ s : ℕ → Set ℕ, ∀ u : ℕ → ℕ → ℕ,
+      (∀ i, AvoidsGraphs D (partialGraph (s i) (u i))) →
+      ∃ g ∈ D, ∀ i, {n ∈ s i | u i n = g n}.Infinite := by
+  obtain ⟨D,h,size⟩ := stronglyMADED_of_b_eq_c b
+  exact ⟨D,size,h.partial⟩
+end StrongED
+
 section MadConstructions
 open MADTheory Invariants
+
+-- Arbitrary analytic family, arbitrary positive set, literal containment.
+example {A : Set (Set ℕ)} (ha : ADFamily A)
+    (han : MeasureTheory.AnalyticSet {z : ℕ → Bool | {n | z n = true} ∈ A})
+    {s : Set ℕ} (hs : ¬ ∃ F : Set (Set ℕ), F.Finite ∧ F ⊆ A ∧
+      (s \ ⋃ a ∈ F, a).Finite) :
+    ∃ t ⊆ s, t.Infinite ∧ (∀ a ∈ A, (t ∩ a).Finite) ∧ t ∉ A ∧ ADFamily (insert t A) := by
+  obtain ⟨t,ht,hi,ho⟩ := (analytic_nowhereMAD ha han).2 s hs
+  exact ⟨t,ht,hi,ho,fun h => hi (by simpa using ho t h),ad_insert_orthogonal ha hi ho⟩
+
+-- Independent closed-projection input and the original maximality predicate.
+example {A : Set (Set ℕ)} (ha : A.Infinite) (had : ADFamily A)
+    (T : Set ((ℕ → Bool) × (ℕ → ℕ))) (ht : IsClosed T)
+    (hp : ∀ z, {n | z n = true} ∈ A ↔ ∃ y, (z,y) ∈ T) :
+    ¬ ∀ t : Set ℕ, t.Infinite → ∃ a ∈ A, (t ∩ a).Infinite := by
+  have han := (adCodes_analytic_iff_closed_projection (A := A)).mpr ⟨T,ht,hp⟩
+  exact fun h => not_mad_of_analytic han ⟨⟨ha,had⟩,h⟩
 
 example (h : R0.splittingNumber ≤ almostDisjointnessNumber) :
     ∃ A, CompletelySeparable A ∧ MAD A ∧ #A = 𝔠 := by
