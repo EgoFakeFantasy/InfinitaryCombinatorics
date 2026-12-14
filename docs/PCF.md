@@ -412,6 +412,20 @@ aᵢ 都是 (δ, μ] 中的正则基数，且 δ ≤ ν < μ 时 ν⁺ 都在值
 使每个大小不超过 δ 的集合**包含于某一个块中**。不要求因子互异；
 不假设 SSH 或初等子模型。这里的 δ 仍须正则，尚不是任意无限 κ 的精确等式。
 
+### 小区间与包含序的共尾性
+
+[Abraham–Magidor, *Cardinal Arithmetic*, 定理 5.11（印刷页 55–56）](https://www.winterschool.eu/files/3-Cardinal_Arithmetic.pdf)：
+若 μ = |X| 奇异，ℵ₀ ≤ κ < μ，区间 (κ, μ) 中的正则基数至多 κ 个，
+则 cof([X]^κ, ⊆) 是该区间的最大可能共尾性。
+`FixedSets X κ` 是势恰为 κ 的子集按包含排序；`fixedSets_cof` 把它的共尾性
+与 `covSize X κ κ 2` 等同。`small_interval_max` 给出实际 `IsGreatest`，
+而不只是上确界；`Examples.lean` 按整个正则区间调用。
+
+`small_interval_cover` 的更一般形式允许重复坐标，且 (κ⁺, μ] 中只需收齐
+每个后继基数。先在 κ⁺ 以上应用 `characteristic_blocks`，再将每个大块细化为
+至多 κ⁺ 个 κ-小块。这样连 κ 奇异、κ = ℵ₀ 和 |I| = κ 的端点也包括在内。
+反向用 `CoverBound.pointwise_le`，将任意截面的各坐标嵌入 X 后一起覆盖。
+
 ## cov–pp 定理
 
 令 λ = |X|。`covSize X κ θ σ` 表示 cov(λ,κ⁺,θ⁺,σ)。覆盖族成员大小至多 κ，每个大小至多 θ 的目标集都包含于少于 σ 个成员的并。对于 ℵ₀ < σ ≤ θ ≤ κ < λ 且 σ 正则，[CovPP](../InfinitaryCombinatorics/PCF/CovPP.lean) 的 `cov_pp` 证明

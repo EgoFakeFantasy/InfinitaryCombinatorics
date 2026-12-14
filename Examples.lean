@@ -1012,6 +1012,23 @@ example (hr : ∀ i, (a i).IsRegular) (hd : δ.IsRegular)
   exact ⟨C,hC,hS,hb' _ hC⟩
 end CoveringHullsExample
 
+section SmallIntervalCoverExample
+open PCF Cardinal Set
+universe w
+variable {I X : Type w} {a : I → Cardinal.{w}} {κ : Cardinal.{w}}
+
+example (hk : ℵ₀ ≤ κ) (hx : (#X).IsSingular) (hl : κ < #X) (hi : #I ≤ κ)
+    (h : ∀ ν, ν ∈ range a ↔ ν.IsRegular ∧ κ < ν ∧ ν < #X) :
+    IsGreatest {τ | Possible a τ} (Order.cof (FixedSets X κ)) := by
+  have he (i) := (h _).mp (mem_range_self i)
+  refine small_interval_max hk hx hl (fun i => (he i).1) hi
+    (fun i => (he i).2.1) (fun i => (he i).2.2) ?_
+  intro ν hν hv
+  have hlt := Order.succ_le_iff.mp hν
+  exact (h _).mpr ⟨isRegular_succ (hk.trans hlt.le),hlt.trans (Order.lt_succ _),
+    hx.isSuccLimit.succ_lt hv⟩
+end SmallIntervalCoverExample
+
 section SimultaneousReduction
 open PCF PcfProject
 universe w₁₅
