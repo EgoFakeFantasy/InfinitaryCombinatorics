@@ -2166,6 +2166,18 @@ example {μ : Cardinal.{w}} (hm : μ.IsSingular) (hu : ℵ₀ < μ.ord.cof)
   exact ⟨C,hC,(h C (Set.Subset.refl _) hC.isCofinal (1 : Fin 2)).2⟩
 end FiniteTransferExample
 
+section GeneratorRequestsExample
+open PCF PcfProject
+universe w
+example {I : Type w} {a : I → Cardinal.{w}} {τ : Cardinal.{w}}
+    {V : Set (Section a)} (h : CutExtension V τ)
+    {i j : I} (hij : i ∈ determined V j) (hj : a j = τ)
+    (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i) :
+    a i ≤ τ := by
+  obtain ⟨T,hT,_,ht⟩ := h
+  exact hT.le hr (ht j (hT.fiber hr hp hj) hij)
+end GeneratorRequestsExample
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w

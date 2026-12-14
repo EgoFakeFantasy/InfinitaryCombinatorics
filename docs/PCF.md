@@ -1232,6 +1232,13 @@ cof([μ]^{≤θ}, ⊆)≤L。这里不将逐个小支撑的谱界误充为全体
 
 `finite_successor_club` 只需 μ⁺ⁿ≤pp(μ) 和 δ<kᵢ 的奇异点处 pp(kᵢ)≤kᵢ⁺ⁿ。对 C 的任意共尾子集 D，结论照样成立，并且每一行均严格递增，确实枚举无重复值域。判别上界用同一乘积的差层；证明取到则从共尾于 μ 的**实际行**重新抽出见证，不假设原坐标集合已对 PCF 闭。
 
+### 两个历史参数选出的附加生成元
+
+`simultaneous_read_with_history` 保持两阶段读出不变，但允许这两点确定一个操作，要求同一连续历史在末端对其封闭。
+旧的 `simultaneous_read` 仍保留原签名。对额外谱标签 τ，`cut_extension_request` 为每个 τ-读数选一个匹配的截口，再对这 τ 个代表模 J<τ⁺ 取界。实际截口与被选代表的一致集是闭生成元，而且包含其中每个原坐标所决定的所有坐标。
+`all_cut_extensions_request` 只选一个假想的失败标签作为请求，不把整个 pcf(a) 当成小指标族。
+参见 [Jech，定理 9.5](https://personal.science.psu.edu/txj1/preprints/singular.pdf#page=17) 的原坐标隶属版本。
+
 ## 尾序尺度
 
 [ScalePoints](../InfinitaryCombinatorics/PCF/ScalePoints.lean) 在同一 universe 内分开尺度长度 X、坐标 I 和正规基数族 a。这里的比较是最终逐点严格小于。尺度要求每个截面都被某项最终严格支配。通常取 I 为奇异基数 κ 的共尾度，X 为 κ⁺。定理逐一列出对这些参数用到的条件。
