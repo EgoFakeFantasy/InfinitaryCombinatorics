@@ -33,6 +33,16 @@
 - [Silver](../InfinitaryCombinatorics/MAD/Silver.lean)：`Happy.analytic_ramsey` 对 Cantor 空间的实际解析谓词成立，空族也包括在内；由 Baire 空间连续参数化的有限输入/输出柱集构造 Souslin 表，不要求参数化一致连续。取 Fin 得 `SetIdeal.silver`。由 `frechet_of_ramsey`、`Happy.analytic_frechet`、`Happy.analytic_not_tall` 得 `MADTheory.mad_ideal_nonanalytic`：无限 MAD 族的**生成理想**既非解析也非余解析。此处判定的是理想而不是生成元族。
 - 量词：对每个正集 x 和每个有限茎 s，有正集 y ⊆ x；对 y 的**所有无限子集** z（包括理想中的无限集），s ∪ z 同侧。允许先将 x 中不超过茎的有限初段去掉。
 
+### 形成 MAD 族需要多少个解析块？
+
+[Y. J. Castro 与 O. Guzmán, *How many analytic sets are needed to form a MAD family?*](https://www.matmor.unam.mx/~oguzman/many%20analytic%20MAD.pdf)（2025-04-17），定义 1–2、定理 3。这里块可以相交，只要求总并是本库意义下的无限 MAD 族；解析性按 Cantor 空间中的实际集合判定。
+
+- [Neighbour](../InfinitaryCombinatorics/MAD/Neighbour.lean)（定义 10、引理 14）：`Next`、`hat`、`hat_almost` 编码递增枚举中的相邻对，证明有限改动只造成有限差。开参数域内的无限命中测试 `hit_analytic` 由 Borel 关系投影得到。
+- [HitCore](../InfinitaryCombinatorics/MAD/HitCore.lean)（引理 13、子断言 16–17）：`uniform_thinning` 用 Silver 和 Fin 上的融合同时决定可数基上的全部命中测试；`separated` 用 Baire 定理给两片非空开集间的统一有限交界。取真实命中参数的闭包作核，结合二元 Ramsey 得 `witness_unique`；无需假定无叶树良基。
+- [AnalyticCover](../InfinitaryCombinatorics/MAD/AnalyticCover.lean)（断言 15、定理 3）：`Neighbour.avoid_dense` 对 ⊆* 直接给稠密开集，`Neighbour.hit_null` 保留任意有限茎，`analytic_cover_escape` 在总族的每个正集内给无限正交子集，故 `nowhereMAD_of_analytic_cover`。不需额外引入 Ramsey 零理想的覆盖数定理。
+- `distributivity_le_analytic_index` 是任意编号族的版本；`min_analytic_cover`、`min_borel_cover` 给出可达最小值，`analytic_cover_bounds` 得 ℵ₁ ≤ 𝔥 ≤ 𝔞(Σ¹₁) ≤ 𝔞(Borel) ≤ 𝔞。不可数性由证明推出，并未写入筛选条件。
+- 与原文的归约差别：有限多无限迹时复用 `escape_of_small_traces`；否则选互异迹行 Aᵢ，在给定正集 x 内取 e(i,j) ∈ Aᵢ ∩ x 且 e(i,j) > j。任一目标至多有一个例外行；因此无需将原族正规化成包含某个分割的族，也不必删除解析块。
+
 ### 函数、谱与拓扑
 
 - [van Douwen 族](../InfinitaryCombinatorics/MAD/VanDouwen.lean) 在无额外基数假设下构造大小为 𝔠 的两两最终不同函数族。用未使用的函数作为储备，每步处理一个无穷定义域上的部分函数。[Graphs](../InfinitaryCombinatorics/MAD/Graphs.lean) 给出真正的子类型定义域表述，并证明加入竖列后函数图像构成 MAD 当且仅当原族满足 van Douwen 条件。
@@ -69,6 +79,16 @@ For any infinite AD family, `generated_happy` combines `positive_diagonal` with 
 - [Souslin](../InfinitaryCombinatorics/MAD/Souslin.lean): `CompletelyRamsey` preserves the original stem. `CompletelyRamsey.compl`, `Happy.ramsey_iUnion` and `Happy.ramsey_souslin` close the class under complements, countable unions and the Souslin operation. Scheme labels include the root and need not be nested. The first fusion tests local avoidability of projections and decides the labels; the second uses Galvin's lemma to reach a live child on **each** infinite branch.
 - [Silver](../InfinitaryCombinatorics/MAD/Silver.lean): `Happy.analytic_ramsey` applies to mathlib's analytic predicate on Cantor space, including the empty family. Finite input/output cylinders of a continuous Baire parametrization suffice; the proof uses pointwise, not uniform, continuity. Specializing to Fin gives `SetIdeal.silver`. Via `frechet_of_ramsey`, `Happy.analytic_frechet` and `Happy.analytic_not_tall`, `MADTheory.mad_ideal_nonanalytic` rules out both analytic and coanalytic **generated ideals** of infinite MAD families. This last conclusion concerns the ideal, not its generators.
 - Quantifiers: for every positive x and finite stem s there is a positive y ⊆ x such that s ∪ z stays on the same side for **every infinite subset** z of y, even when z is small for the ideal. One may first discard the finite initial segment through the stem.
+
+### Analytic covers of a MAD family
+
+[Y. J. Castro and O. Guzmán, *How many analytic sets are needed to form a MAD family?*](https://www.matmor.unam.mx/~oguzman/many%20analytic%20MAD.pdf) (17 April 2025), Definitions 1–2 and Theorem 3. Blocks may overlap. Their union must be a MAD family under the library's infinite-family convention. Analyticity refers to the actual subset of Cantor space.
+
+- [Neighbour](../InfinitaryCombinatorics/MAD/Neighbour.lean) (Definition 10, Lemma 14): `Next`, `hat`, and `hat_almost` code adjacent pairs and control finite changes. `hit_analytic` projects a Borel relation restricted to an open parameter domain.
+- [HitCore](../InfinitaryCombinatorics/MAD/HitCore.lean) (Lemma 13, Subclaims 16–17): `uniform_thinning` uses Silver and fusion for Fin on a countable base. Baire category yields `separated`, a uniform finite bound on intersections across two nonempty open sets. Work on the closure of the actual hitting witnesses and use pair Ramsey to obtain `witness_unique`; no well-foundedness of a pruned tree is assumed.
+- [AnalyticCover](../InfinitaryCombinatorics/MAD/AnalyticCover.lean) (Claim 15, Theorem 3): `Neighbour.avoid_dense` gives dense opens for almost inclusion directly; `Neighbour.hit_null` retains any finite stem. `analytic_cover_escape` gives an infinite orthogonal subset of **every** positive set of the union; hence `nowhereMAD_of_analytic_cover`. No additional covering theorem for the Ramsey null ideal is required.
+- `distributivity_le_analytic_index` handles arbitrary indexed covers. `min_analytic_cover` and `min_borel_cover` prove attainment. `analytic_cover_bounds` gives ℵ₁ ≤ 𝔥 ≤ 𝔞(Σ¹₁) ≤ 𝔞(Borel) ≤ 𝔞. Uncountability is a consequence, not a restriction on candidates.
+- Variation on the reduction in the paper: finitely many infinite traces use `escape_of_small_traces`. Otherwise take distinct trace rows Aᵢ, choosing e(i,j) ∈ Aᵢ ∩ x above j in the prescribed reservoir x. Each target has at most one exceptional row. This avoids normalizing the family to include a partition and avoids deleting any analytic blocks.
 
 ### Functions, spectrum and topology
 

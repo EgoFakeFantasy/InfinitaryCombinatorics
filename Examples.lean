@@ -190,6 +190,26 @@ example {A : Set (Set ℕ)} (ha : MAD A) :
     ¬ MeasureTheory.AnalyticSet {w : ℕ → Bool | ¬ InIdeal A {i | w i = true}} :=
   MADTheory.mad_ideal_nonanalytic ha
 
+-- An arbitrary analytic cover of a single AD family; the blocks may overlap.
+example {ι : Type} (F : ι → Set (Set ℕ)) (h : MAD (⋃ i, F i))
+    (hc : ∀ i, MeasureTheory.AnalyticSet {w : ℕ → Bool | {k | w k = true} ∈ F i}) :
+    Invariants.distributivityNumber ≤ #ι :=
+  MADTheory.distributivity_le_analytic_index h hc
+
+example (B : Set (Set (Set ℕ))) (ha : ADFamily (⋃₀ B))
+    (hc : ∀ D ∈ B, MeasureTheory.AnalyticSet {w : ℕ → Bool | {i | w i = true} ∈ D})
+    (hb : #B < Invariants.distributivityNumber)
+    (x : Set ℕ) (hx : ¬ InIdeal (⋃₀ B) x) :
+    ∃ y ⊆ x, y.Infinite ∧ ∀ a ∈ ⋃₀ B, (y ∩ a).Finite :=
+  MADTheory.analytic_cover_escape ha hc hb hx
+
+example :
+    ℵ₁ ≤ Invariants.distributivityNumber ∧
+    Invariants.distributivityNumber ≤ MADTheory.analyticMADNumber ∧
+    MADTheory.analyticMADNumber ≤ MADTheory.borelMADNumber ∧
+    MADTheory.borelMADNumber ≤ MADTheory.almostDisjointnessNumber :=
+  MADTheory.analytic_cover_bounds
+
 example (ha : Function.Injective a) (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, 2 ^ #I < a i)
     {θ : Cardinal.{w}} (ht : PCF.Possible a θ) :
     ∃ b : Set I, PCF.Generates a θ b ∧ ¬ (PCF.belowIdeal a θ).Small b ∧
