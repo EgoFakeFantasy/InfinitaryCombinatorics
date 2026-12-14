@@ -266,6 +266,10 @@ Under CH, [both Baire and slalom values](../InfinitaryCombinatorics/Forcing/Smal
 [Internal family reading](../Forcing/CountableSupport/FamilyReading.lean) gives a single strict prefix containing each member of an internal family below the final cofinality. This applies also to function graphs and requires uncountable ground cofinality.
 [内部小族读取](../Forcing/CountableSupport/FamilyReading.lean) 在地模型共尾数不可数时，给终扩张中大小小于终模型共尾数的实数族找出包含每个成员的共同严格前段，也适用于函数图。
 
+[Successor factors](../Forcing/CountableSupport/FactorAt.lean) recovers the generic filter at each coordinate as a set in the final model, generic over the actual prefix model.
+
+[后继因子](../Forcing/CountableSupport/FactorAt.lean) 在终模型中恢复每一坐标的泛型滤子集合，泛型性相对于实际前段模型。
+
 [LongReading](../InfinitaryCombinatorics/Forcing/LongReading.lean) treats nested complete embeddings whose ranges have dense union. With uncountable cofinality ν and the ν-chain condition, every list of fewer than ν real names comes from a common stage. [LongValues](../InfinitaryCombinatorics/Forcing/LongValues.lean) computes 𝔡, 𝔟 and 𝔰 separately when ν equals the size of the index order, using the respective earlier upper families and later real hypotheses. [LongContinuum](../InfinitaryCombinatorics/Forcing/LongContinuum.lean) lifts local covers and obtains distinct names from the diagonal lower bound on domination.
 若嵌套的完备嵌入像之并稠密，共尾数 ν 不可数且满足 ν 链条件，则少于 ν 个实数名称能在同一阶段读取。当指标集大小等于 ν 时，分别利用相应的早期上界族与后期新增实数计算 𝔡、𝔟 和 𝔰。局部覆盖给出连续统上界，支配数的对角下界提供互异名称。
 

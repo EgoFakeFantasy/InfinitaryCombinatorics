@@ -3,6 +3,7 @@ import DefinableCohen
 import MillerProper
 import MathiasProper
 import FamilyReading
+import FactorAt
 import Lean
 
 open InfinitaryCombinatorics.CountableSupport
@@ -27,6 +28,8 @@ open InfinitaryCombinatorics.CountableSupport
 #print axioms Mathias.master
 #print axioms Mathias.proper
 #print axioms Mathias.proper_iteration
+#print axioms successor_generic
+#print axioms factor_at
 #print axioms prefix_model
 #print axioms PrefixMap.factor
 #print axioms Reads.union_of_prefixes
