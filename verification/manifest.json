@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-12-14T03:10:49.7305654Z",
+  "checked_at_utc": "2026-12-14T04:17:36.3913447Z",
   "lean_toolchain": "leanprover/lean4:v4.30.0",
   "mathlib_revision": "c5ea00351c28e24afc9f0f84379aa41082b1188f",
   "build": "passed",
@@ -7,9 +7,9 @@
   "unfolded_R0_statements": "passed",
   "formalization_statements": "passed",
   "axiom_audit": "passed",
-  "declarations": 5096,
-  "theorem_constants": 3698,
-  "library_modules": 369,
+  "declarations": 5111,
+  "theorem_constants": 3710,
+  "library_modules": 370,
   "permitted_axioms": [
     "propext",
     "Classical.choice",
@@ -19,11 +19,11 @@
   "whitespace_scan": "passed",
   "module_coverage": "passed",
   "base_import_isolation": "passed",
-  "base_modules": 292,
+  "base_modules": 293,
   "R0_snapshot_hashes": "unchanged",
   "source_hashes": [
     {
-      "sha256": "0954ebbea26f485b1f8911556ea7ec56dc4ceea1fa9f7e66efbedf373d4d2580",
+      "sha256": "030cfd2501985336ab28c9a34e0864c310a2ce8883ef6a98b5823632e5ecbbb7",
       "path": "Audit.lean"
     },
     {
@@ -31,7 +31,7 @@
       "path": "CheckFormalizations.lean"
     },
     {
-      "sha256": "391238a63cb7b5e0c5977024f95b67e5661e9f95e40829c7b409d9c5f771e8b5",
+      "sha256": "a13586a5f23158e601be86121152c75e0324b52e49f45bedbfc9279dc0550f88",
       "path": "Examples.lean"
     },
     {
@@ -163,7 +163,7 @@
       "path": "Formalizations/Roitman/NonFI.lean"
     },
     {
-      "sha256": "0919dcda50a8105e680ea91624e209eea95ca208d39c85256f0f0ce1bfd5841b",
+      "sha256": "207500618e51400a481da51000bc0811125465bea387fb661e86d065399a7630",
       "path": "InfinitaryCombinatorics.lean"
     },
     {
@@ -861,6 +861,10 @@
     {
       "sha256": "bc13b338b2714322bfe07bc2175e5dd9afb8456e73b72047cafc268f55a8eda3",
       "path": "InfinitaryCombinatorics/MAD/Katetov.lean"
+    },
+    {
+      "sha256": "b6cb5769e42b54989511f690a08605305437d6572201e40700ecfde5fcfda52a",
+      "path": "InfinitaryCombinatorics/MAD/KatetovMaximal.lean"
     },
     {
       "sha256": "d25e12e9101dfa682f827b55278c6d5edf0c75fa1419bdc9a45e32552b7c2ebd",

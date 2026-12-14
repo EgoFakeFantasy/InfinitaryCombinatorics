@@ -35,6 +35,12 @@
 - [Guzmán，定义 6、20，引理 10(6)、15、21、22(1–3)、26，定理 25](https://doi.org/10.1017/jsl.2023.25)。`MAD/StrongKatetov`：若 I(A) ≤K I(B)，则 |B| ≤ |A|，紧性和弱紧性从 A 传给 B。若 A 弱紧，`finite_positive_images` → `strong_repair` 只改一个 I(B) 小集就可令小集的正向像也小，无需替换 B。强约化不是全局有限对一。任何 Katětov 顶元的大小都等于 𝔞，不预设顶元存在。
 - `MAD/KatetovRestriction`：`traceFamily_ideal` 把实际子类型上的无限迹生成理想与原理想限制对应起来。对偶滤子中的限制保留双向强约化。正集中至少有 𝔞 个无限迹；丢掉各纤维的可数多例外迹，得到 Mathias 的局部常值或单射定理，以及 `kb_trace`。若 A 弱紧，对任意指定的 I(B) 正集还可将原映射限制成一个正子集上的单射强约化，其与像上的两个限制理想同构（`WeaklyTight.equiv_trace`）。不是说两个族本身同构。
 
+### Katětov 极大性与齐一性
+
+[Guzmán §5，定义 29、命题 30](https://doi.org/10.1017/jsl.2023.25)：顶元在所有对象之上；极大元只要求其上方的对象都与它等价。齐一性指每个正限制与原理想 Katětov 等价，限制的底集是该正集本身。
+
+`KatetovMaximal.uniform` 显式重标记正限制以便应用 ω 上的极大性。反向对弱 tight 族成立：`WeaklyTight.reverse_trace` 从给定约化及任一正集取子集，使原映射的像给出反向约化的正限制。配合齐一性，得到 `WeaklyTight.maximal_iff_uniform`。构造时可用 `uniform_of_generator_maps`，只需检查单射把生成元拉回小集。本模块不证明定理 55 的递归存在性。
+
 ### 函数、谱与拓扑
 
 - [van Douwen 族](../InfinitaryCombinatorics/MAD/VanDouwen.lean) 在无额外基数假设下构造大小为 𝔠 的两两最终不同函数族。用未使用的函数作为储备，每步处理一个无穷定义域上的部分函数。[Graphs](../InfinitaryCombinatorics/MAD/Graphs.lean) 给出真正的子类型定义域表述，并证明加入竖列后函数图像构成 MAD 当且仅当原族满足 van Douwen 条件。
@@ -73,6 +79,12 @@ For 𝔰 ≤ 𝔞, use a sequence of 𝔰 positive splitters. Each old member ru
 
 - [Guzmán, Definitions 6 and 20, Lemmas 10(6), 15, 21, 22(1–3), 26 and Theorem 25](https://doi.org/10.1017/jsl.2023.25). `MAD/StrongKatetov`: on MAD ideals I(A) ≤K I(B) implies |B| ≤ |A| and transfers tightness and weak tightness to B. For A weakly tight, `finite_positive_images` → `strong_repair` changes the map on an I(B)-small set so that direct images of small sets are small, without replacing B. This is not a global finite-to-one condition. Any Katětov top has size 𝔞; no existence is assumed.
 - `MAD/KatetovRestriction`: `traceFamily_ideal` identifies the generated ideal on the actual subtype with the restricted ideal. A dual-large restriction preserves both strong reductions. At least 𝔞 many traces on a positive set are infinite; discarding countably many exceptional traces on individual fibers gives Mathias's local constant-or-injective theorem and `kb_trace`. For weakly tight A, inside **every** positive domain the given map is a strong injection on a further positive subset. It identifies the restricted ideals there and on the image (`WeaklyTight.equiv_trace`), not necessarily the families themselves.
+
+### Katětov maximality and uniformity
+
+[Guzmán §5, Definition 29 and Proposition 30](https://doi.org/10.1017/jsl.2023.25): a top lies above every MAD ideal; a maximal element only requires every MAD ideal above it to reduce back. Uniformity means equivalence to each positive restriction on its actual carrier.
+
+`KatetovMaximal.uniform` explicitly relabels a positive restriction to apply maximality on ω. Conversely, `WeaklyTight.reverse_trace` thins any prescribed positive set so the image under the given map supports a reverse reduction. Uniformity then gives `WeaklyTight.maximal_iff_uniform`. For constructions, `uniform_of_generator_maps` tests the pullbacks of generators under injections. This module does not assert the existence theorem in Theorem 55.
 
 ### Functions, spectrum and topology
 

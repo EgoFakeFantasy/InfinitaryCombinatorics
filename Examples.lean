@@ -379,6 +379,27 @@ example (ha : WeaklyTight A) (hb : MAD B) (hs : ¬ InIdeal B s)
 
 end MadStrongKatetovConsumers
 
+section KatetovMaximalConsumers
+open MADTheory SetIdeal
+
+example {A : Set (Set ℕ)} (h : KatetovMaximal A) {s : Set ℕ} (hs : ¬ InIdeal A s) :
+    Katetov (generatedIdeal A) (generatedIdeal (traceFamily A s)) ∧
+    Katetov (generatedIdeal (traceFamily A s)) (generatedIdeal A) :=
+  h.uniform.equivalent hs
+
+example {A B : Set (Set ℕ)} (ha : WeaklyTight A) (hb : MAD B)
+    (hm : ∀ s, ¬ InIdeal A s → ∃ f : ℕ → ℕ, range f ⊆ s ∧ Function.Injective f ∧
+      ∀ a ∈ A, InIdeal A (f ⁻¹' a)) (hk : Katetov (generatedIdeal A) (generatedIdeal B)) :
+    ∃ g : ℕ → ℕ, ∀ s, InIdeal B s → InIdeal A (g ⁻¹' s) :=
+  (ha.maximal_of_uniform (uniform_of_generator_maps ha.mad hm)).2 _ hb hk
+
+example {A : Set (Set ℕ)} (ha : Tight A) : KatetovMaximal A ↔
+    MAD A ∧ ∀ s, ¬ InIdeal A s → ∃ f : ℕ → ℕ, range f ⊆ s ∧
+      ∀ u, InIdeal A u → InIdeal A (f ⁻¹' u) :=
+  ha.maximal_iff_uniform.trans katetovUniform_iff
+
+end KatetovMaximalConsumers
+
 section MadConstructions
 open MADTheory Invariants
 
