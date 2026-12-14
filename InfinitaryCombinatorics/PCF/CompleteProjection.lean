@@ -83,18 +83,19 @@ theorem visited_size {Y : Type u} (C : List Y → Set X) (v : ℕ → Y)
   exact union_size hκ
     (by simpa only [mk_uLift,mk_nat,lift_aleph0] using hκ) (fun _ => hc _)
 
-/-- A single run works for all subfamilies of the visited rows which
-still achieve a successful comparison at every coordinate. The subfamily
-can be chosen after seeing the run. -/
-theorem simultaneous_projection (hr : ∀ i, (a i).IsRegular) (ht : CompletePossible a σ τ)
+/-- One adaptive run works simultaneously for every original support,
+every completeness and every represented cofinality. The support and
+the comparison rows can be chosen after seeing the entire run. -/
+theorem simultaneous_projection_on (hr : ∀ i, (a i).IsRegular)
     (hb : ∀ x, (b x).IsRegular) (hd : δ.IsRegular) (hu : ℵ₁ < δ) (hi : #I < δ)
     (ha : ∀ i, δ < a i) (hX : ∀ x, δ < b x)
     (rank : Section a → Section b) (f : ∀ x, Point (b x) → Section a)
     (C : List (Section a × Section b) → Set X) (hc : ∀ l, #(C l) < δ) :
     ∃ v : ℕ → Section a × Section b, (∀ n x, rank (v n).1 x < (v n).2 x) ∧
-      ∀ D ⊆ visited C v, (∀ i, ∃ n, ∃ x ∈ C (pastPairs v n), x ∈ D ∧
-        (v n).1 i < f x ((v n).2 x) i) →
-      ∃ ν ≥ τ, CompletePossible (fun x : D => b x.val) σ ν := by
+      ∀ D ⊆ visited C v, ∀ (T : Set I) (ρ θ : Cardinal.{u}), CompleteOn a T ρ θ →
+        (∀ i : T, ∃ n, ∃ x ∈ C (pastPairs v n), x ∈ D ∧
+          (v n).1 i.val < f x ((v n).2 x) i.val) →
+        ∃ ν ≥ θ, CompletePossible (fun x : D => b x.val) ρ ν := by
   classical
   obtain ⟨e,he⟩ := adaptive_envelope hr hb hd hu hi ha hX rank f
   by_contra! hn
@@ -112,18 +113,40 @@ theorem simultaneous_projection (hr : ∀ i, (a i).IsRegular) (ht : CompletePoss
         exact mk_iUnion_le_sum_mk.trans_lt (sum_lt_of_isRegular hd
           (by simpa only [mk_uLift,mk_nat,lift_aleph0] using aleph0_lt_aleph_one.trans hu)
           (fun _ => hc _))
-      obtain ⟨D,hD,hcov,hl⟩ := hn v hv
+      obtain ⟨D,hD,T,ρ,θ,ht,hcov,hl⟩ := hn v hv
       choose n x hx hxD hx' using hcov
-      let p (i : I) : D := ⟨x i,hxD i⟩
-      obtain ⟨F,G,h⟩ := cut_obstruction hr ht hb hd hX e
+      let p (i : T) : D := ⟨x i,hxD i⟩
+      have ht' := (completePossible_restrict_iff hr T).mpr ht
+      obtain ⟨F,G,h⟩ := cut_obstruction (fun i : T => hr i.val) ht' hb hd hX
+        (fun x z i => e x z i.val)
         ((mk_le_mk_of_subset hD).trans_lt hsmall)
         (fun ν hh => lt_of_not_ge fun hle => hl ν hle hh) p
-      exact ⟨F,G,fun _ c w q hq hF hG hcmp =>
-        h c w q hq hF hG (fun i => hcmp _ _ (hx i) i (hx' i))⟩
+      let F' : Section a := fun i => if h : i ∈ T then F ⟨i,h⟩ else (v 0).1 i
+      refine ⟨F',G,fun _ c w q hq hF hG hcmp =>
+        h (fun i => c i.val) w q hq ?_ hG (fun i => hcmp _ _ (hx i) i.val (hx' i))⟩
+      intro i
+      simpa only [F',dif_pos i.property] using hF i.val
     exact ⟨(v 0).1,id,fun h => (hv h).elim⟩
   choose F G h using op
   obtain ⟨v,c,w,q,hq,hv,hcmp,hF,hG⟩ := he C hc F G
   exact h v hv c w q hq hF hG hcmp
+
+/-- A single run works for all subfamilies of the visited rows which
+still achieve a successful comparison at every coordinate. The subfamily
+can be chosen after seeing the run. -/
+theorem simultaneous_projection (hr : ∀ i, (a i).IsRegular) (ht : CompletePossible a σ τ)
+    (hb : ∀ x, (b x).IsRegular) (hd : δ.IsRegular) (hu : ℵ₁ < δ) (hi : #I < δ)
+    (ha : ∀ i, δ < a i) (hX : ∀ x, δ < b x)
+    (rank : Section a → Section b) (f : ∀ x, Point (b x) → Section a)
+    (C : List (Section a × Section b) → Set X) (hc : ∀ l, #(C l) < δ) :
+    ∃ v : ℕ → Section a × Section b, (∀ n x, rank (v n).1 x < (v n).2 x) ∧
+      ∀ D ⊆ visited C v, (∀ i, ∃ n, ∃ x ∈ C (pastPairs v n), x ∈ D ∧
+        (v n).1 i < f x ((v n).2 x) i) →
+      ∃ ν ≥ τ, CompletePossible (fun x : D => b x.val) σ ν := by
+  obtain ⟨v,hv,hh⟩ := simultaneous_projection_on hr hb hd hu hi ha hX rank f C hc
+  refine ⟨v,hv,fun D hD h => hh D hD univ σ τ ?_ (fun i => h i.val)⟩
+  obtain ⟨ht,J,hJ,hc',hc''⟩ := ht
+  exact ⟨ht,J,hJ,hc',J.eventually_of_forall (fun i => mem_univ i),hc''⟩
 
 /-- Assume each rank-respecting run eventually covers every coordinate
 by a successful comparison in one of the requested rows. Then some run

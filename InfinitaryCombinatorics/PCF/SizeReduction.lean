@@ -69,24 +69,24 @@ theorem CompleteOn.lt_of_small {T : Set I} {ν : Cardinal.{u}}
   obtain ⟨U,hU,hn,htcf⟩ := (possible_restrict_iff hr T).mp (hv.possible (fun _ => hr _))
   exact (cofBelow_iff a htcf _).mp (hs U hU hn)
 
-/-- Simultaneous version of size reduction with a spare regular cardinal.
-Choose <σ labels per piece once and for all. **Every** subcover still
-represents the maximum at the original completeness ρ, even for ρ > σ.
-The label sets need not be pairwise disjoint. -/
-theorem simultaneous_size_reduction {ρ : Cardinal.{u}}
+/-- Fix <σ labels on each piece, *before* choosing an original support T,
+a completeness ρ or a cofinality θ represented on T. A retained family D
+still sees at least θ whenever for each i ∈ T it keeps the labels ≥ a(i)
+of some piece covering i. This allows deleting a different low part in
+each row, rather than requiring all the rows of a subcover intact. -/
+theorem simultaneous_size_reduction_on [Nonempty I]
     (hr : ∀ i, (a i).IsRegular) (hs : σ.IsRegular)
-    (ht : CompletePossible a ρ τ) (hm : ∀ ν, Possible a ν → ν ≤ τ)
     (S : R → Set I) (hd : δ.IsRegular) (hu : ℵ₁ < δ) (hi : #I < δ)
     (ha : ∀ i, δ < a i) (hsr : σ ≤ #R) (hk : #R < δ) :
     ∃ (X : Type u) (b : X → Cardinal.{u}) (L : R → Set X),
       (∀ x, Possible a (b x)) ∧
       (∀ r, #(L r) < σ ∧ ∀ x ∈ L r, CompleteOn a (S r) σ (b x)) ∧
-      ∀ U : Set R, (∀ i, ∃ r ∈ U, i ∈ S r) →
-        let d := fun x : (⋃ r ∈ U, L r) => b x.val
-        CompletePossible d ρ τ ∧ IsGreatest {ν | Possible d ν} τ := by
+      ∀ D ⊆ ⋃ r, L r, ∀ (T : Set I) (ρ θ : Cardinal.{u}), CompleteOn a T ρ θ →
+        (∀ i ∈ T, ∃ r, i ∈ S r ∧ ∀ x ∈ L r, a i ≤ b x → x ∈ D) →
+        ∃ ν ≥ θ, CompletePossible (fun x : D => b x.val) ρ ν := by
   classical
-  obtain ⟨i,_⟩ := (ht.possible hr).lower hr
-  haveI : Nonempty I := ⟨i⟩
+  obtain ⟨τ,_,hle,_⟩ := support_maximum hr (fun j => hi.trans (ha j))
+    (univ_nonempty : (univ : Set I).Nonempty)
   have hp (j) := hi.trans (ha j)
   have hR := hs.aleph0_le.trans hsr
   obtain ⟨b,B,he,hB⟩ := progressive_enumeration hr hp
@@ -104,11 +104,12 @@ theorem simultaneous_size_reduction {ρ : Cardinal.{u}}
   have hX (x) : δ < b x := by
     obtain ⟨i,hi⟩ := (hb x).lower hr
     exact (ha i).trans_le hi
-  obtain ⟨v,hv,hsim⟩ := simultaneous_projection hr ht (fun x => (hb x).1) hd hu hi ha
+  obtain ⟨v,hv,hsim⟩ := simultaneous_projection_on hr (fun x => (hb x).1) hd hu hi ha
     hX rank f C (fun l => (hC l).trans_lt hk)
   let P (T : Set I) (V : Set (Set I)) := #V < σ ∧ V ⊆ visited C v ∧
     (∀ x ∈ V, CompleteOn a T σ (b x)) ∧
-    ∀ j ∈ T, ∃ n, ∃ x ∈ C (pastPairs v n), x ∈ V ∧ (v n).1 j < f x ((v n).2 x) j
+    ∀ j ∈ T, ∃ n, ∃ x ∈ C (pastPairs v n), x ∈ V ∧ a j ≤ b x ∧
+      (v n).1 j < f x ((v n).2 x) j
   -- The branching is <σ, and the labels strictly decrease down a branch.
   -- Well-founded induction also gives *finite* rows when σ is countable.
   have tree (ν : Cardinal.{u}) : ∀ n, ∀ T ∈ rem (pastPairs v n),
@@ -139,26 +140,55 @@ theorem simultaneous_size_reduction {ρ : Cardinal.{u}}
       · intro j hj
         obtain ⟨x,hx,hjx⟩ := mem_iUnion₂.mp (hsub T hj)
         by_cases h : (v n).1 j < f x ((v n).2 x) j
-        · exact ⟨n,x,hmem x hx,Or.inl hx,h⟩
+        · exact ⟨n,x,hmem x hx,Or.inl hx,Order.lt_succ_iff.mp
+            ((CompleteOn.coordinate (σ := σ) hr hjx).lt_of_small hr (hB x).1.small),h⟩
         obtain ⟨m,y,hy,hv',hle⟩ := (hV ⟨x,hx⟩).2.2.2 j ⟨hj,h,hjx⟩
         exact ⟨m,y,hy,Or.inr (mem_iUnion.mpr ⟨⟨x,hx⟩,hv'⟩),hle⟩
   have init (r) : ∃ V, P (S r) V := by
     apply tree (Order.succ τ) 0 _ (mem_range_self r)
     intro U hU _
-    obtain ⟨ν,hν,htcf⟩ := ultra_tcf_indexed hr hU
-    exact (cofBelow_iff a htcf _).mpr (Order.lt_succ_iff.mpr (hm ν ⟨hν,U,hU,htcf⟩))
+    obtain ⟨ν,_,htcf⟩ := ultra_tcf_indexed hr hU
+    exact (cofBelow_iff a htcf _).mpr (Order.lt_succ_iff.mpr (hle ν ⟨U,hU,hU.isProper,htcf⟩))
   choose L hL using init
   refine ⟨_,b,L,hb,fun r => ⟨(hL r).1,(hL r).2.2.1⟩,?_⟩
+  intro A hA T ρ θ ht hU
+  apply hsim A (hA.trans (iUnion_subset fun r => (hL r).2.1)) T ρ θ ht
+  intro i
+  obtain ⟨r,hir,hcut⟩ := hU i.val i.property
+  obtain ⟨n,x,hx,hl,hax,hcmp⟩ := (hL r).2.2.2 i.val hir
+  exact ⟨n,x,hx,hcut x hl hax,hcmp⟩
+
+/-- Simultaneous version of size reduction with a spare regular cardinal.
+Choose <σ labels per piece once and for all. **Every** subcover still
+represents the maximum at the original completeness ρ, even for ρ > σ.
+The label sets need not be pairwise disjoint. -/
+theorem simultaneous_size_reduction {ρ : Cardinal.{u}}
+    (hr : ∀ i, (a i).IsRegular) (hs : σ.IsRegular)
+    (ht : CompletePossible a ρ τ) (hm : ∀ ν, Possible a ν → ν ≤ τ)
+    (S : R → Set I) (hd : δ.IsRegular) (hu : ℵ₁ < δ) (hi : #I < δ)
+    (ha : ∀ i, δ < a i) (hsr : σ ≤ #R) (hk : #R < δ) :
+    ∃ (X : Type u) (b : X → Cardinal.{u}) (L : R → Set X),
+      (∀ x, Possible a (b x)) ∧
+      (∀ r, #(L r) < σ ∧ ∀ x ∈ L r, CompleteOn a (S r) σ (b x)) ∧
+      ∀ U : Set R, (∀ i, ∃ r ∈ U, i ∈ S r) →
+        let d := fun x : (⋃ r ∈ U, L r) => b x.val
+        CompletePossible d ρ τ ∧ IsGreatest {ν | Possible d ν} τ := by
+  classical
+  obtain ⟨i,_⟩ := (ht.possible hr).lower hr
+  haveI : Nonempty I := ⟨i⟩
+  obtain ⟨X,b,L,hb,hL,hsim⟩ := simultaneous_size_reduction_on hr hs S hd hu hi ha hsr hk
+  refine ⟨X,b,L,hb,hL,?_⟩
   intro U hU
   let A := ⋃ r ∈ U, L r
-  have hA : A ⊆ visited C v := iUnion₂_subset fun r _ => (hL r).2.1
-  have covers (i) : ∃ n, ∃ x ∈ C (pastPairs v n), x ∈ A ∧
-      (v n).1 i < f x ((v n).2 x) i := by
+  have hA : A ⊆ ⋃ r, L r := iUnion₂_subset fun r _ => subset_iUnion L r
+  have hT : CompleteOn a univ ρ τ := by
+    obtain ⟨ht,J,hJ,hc,hh⟩ := ht
+    exact ⟨ht,J,hJ,hc,J.eventually_of_forall (fun i => mem_univ i),hh⟩
+  obtain ⟨ν,hν,hw⟩ := hsim A hA univ ρ τ hT (fun i _ => by
     obtain ⟨r,hru,hir⟩ := hU i
-    obtain ⟨n,x,hx,hl,hcmp⟩ := (hL r).2.2.2 i hir
-    exact ⟨n,x,hx,mem_iUnion₂.mpr ⟨r,hru,hl⟩,hcmp⟩
-  obtain ⟨ν,hν,hw⟩ := hsim A hA covers
-  have hsize := (mk_le_mk_of_subset hA).trans (visited_size C v hR hC)
+    exact ⟨r,hir,fun _ hx _ => mem_iUnion₂.mpr ⟨r,hru,hx⟩⟩)
+  have hsize := (mk_le_mk_of_subset hA).trans
+    (union_size (hs.aleph0_le.trans hsr) (le_refl #R) fun r => (hL r).1.le.trans hsr)
   have hle (ζ) (hz : Possible (fun x : A => b x.val) ζ) : ζ ≤ τ :=
     hm ζ (possible_of_possible hr (fun j => hsize.trans_lt (hk.trans (ha j)))
       (fun x => hb x.val) hz)

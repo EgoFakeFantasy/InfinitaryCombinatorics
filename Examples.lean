@@ -2022,6 +2022,49 @@ example (ssh : ShelahStrong.{w}) :
   exact ⟨κ,k,D,hκ,he,hs,hw,hc⟩
 end DoubleCutSupportExample
 
+section FinitePcfRowsExample
+open PCF PcfProject
+universe w
+example {I X R : Type w} {a : I → Cardinal.{w}} {S : R → Set I}
+    {b : X → Cardinal.{w}} {L : R → Set X} {τ : Cardinal.{w}}
+    (h : FinitePcfRows a S b L) (hr : ∀ i, (a i).IsRegular)
+    (hR : ℵ₀ ≤ #R) (ha : ∀ i, #R < a i) (U : Set R)
+    (hu : ∀ ν, Possible (fun x : (⋃ r ∈ U, L r) => b x.val) ν → ν ≤ τ) :
+    ∀ θ, OnSupport a (⋃ r ∈ U, S r) θ → θ ≤ τ :=
+  (h.upper_iff hr hR ha U).mpr hu
+end FinitePcfRowsExample
+
+section BoundedPcfCutsExample
+open PCF PcfProject
+universe w
+example {I : Type w} {a : I → Cardinal.{w}} {μ τ : Cardinal.{w}}
+    (h : BoundedPcfCuts a μ) (hm : μ.IsSingular) (hr : ∀ i, (a i).IsRegular)
+    (hp : ∀ i, #I < a i) (hb : ∀ i, a i < μ) (ht : Possible a τ) :
+    τ ≤ pseudopower μ :=
+  h.le_pp hm hr hp hb ht
+end BoundedPcfCutsExample
+
+section PcfCutClubExample
+open PCF PcfProject
+universe w
+example {δ : Cardinal.{w}} {k : Point δ → Cardinal.{w}}
+    (h : ContinuousBelow k) (hg : StrictMono k)
+    {i : Point δ} (hi : Order.IsSuccLimit i) (hu : ℵ₀ < δ) (hb : δ < k i) :
+    (k i).IsSingular :=
+  h.singular hg hi hu hb
+end PcfCutClubExample
+
+section FiniteSelectorsExample
+open PCF PcfProject
+universe w
+example {X R : Type w} {τ : Cardinal.{w}} {b : X → Cardinal.{w}}
+    (h : Possible b τ) (hr : ∀ x, (b x).IsRegular)
+    (f : Fin 2 → R → Cardinal.{w}) (hf : ∀ c r, (f c r).IsRegular)
+    (hp : ∀ c r, #X < f c r) (hw : ∀ x, ∃ c r, b x = f c r) :
+    ∃ c, Possible (f c) τ :=
+  h.finite_profiles hr f hf hp hw
+end FiniteSelectorsExample
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w
