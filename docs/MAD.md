@@ -19,6 +19,28 @@
 2. [Escape](../InfinitaryCombinatorics/MAD/Escape.lean) 在无穷交迹少于 𝔞 时抽取正交子集。[Tight](../InfinitaryCombinatorics/MAD/Tight.lean) 在 𝔟 以下用一个共同上界同时对角化。
 3. [块分裂](../InfinitaryCombinatorics/MAD/BlockSplitting.lean) 与 [正分裂](../InfinitaryCombinatorics/MAD/PositiveSplitting.lean) 给出长度 𝔰 的统一分裂序列。[新分支](../InfinitaryCombinatorics/MAD/SplitBranch.lean) 使用每个旧成员至多排除一条分支的事实。[正对角集](../InfinitaryCombinatorics/MAD/PositiveDiagonal.lean)、[指标上界](../InfinitaryCombinatorics/MAD/SplitCofinality.lean) 和 [早期迹计数](../InfinitaryCombinatorics/MAD/EarlyTraces.lean) 使 [node_escape](../InfinitaryCombinatorics/MAD/NodeEscape.lean) 得到新的正交成员和未用节点。最后一步用到 𝔰 ≤ 𝔞，未覆盖 𝔞 < 𝔰 < ℵω。
 
+### 部分余有限轨道
+
+[Guzmán §5](https://doi.org/10.1017/jsl.2023.25) 的定义 35、44 采用部分单射。这里以空词表示恒等，负字母只在像上有定义。以下均在 `MADTheory.Orbit` 中：
+
+* `OrbitPoint` 将趋于无穷的序列按最终相等取商。`finite_inter` 把有限交等价为不存在共同的点，`on_image` 在非满射情形也成立。
+* `OrbitWord` 定义约化词、部分图与作用，`path_iff` 和 `agreement_iff` 将点上的计算还原到自然数上的同一个词。
+* `OrbitFamily` 中 `free_iff` 精确刻画任意两个不同约化词的有限重合。`Good` 另要求不同路径不能把种子相连，是比定义 44 更强的充分条件。`Good.family_ad` 给出所有**无限**像组成的几乎不交族；`orbit_orthogonal` 证明引理 45。`Covers.separable` 和 `Covers.maps` 给出引理 54 的完全可分性和作用于生成元的单射，后者可接入 Katětov 齐一性判据。
+
+不假设逆像保持无限；这里尚不构造满足覆盖条件的轨道系统。
+
+### 稀疏延拓
+
+[Guzmán §5，定理 55](https://doi.org/10.1017/jsl.2023.25) 的后继步采用直接的 𝔟 论证。`OrbitScale` 中的 `MADTheory.Orbit.bounded`同时控制旧单射及其逆向，旧路径的两个端点彼此只相差有界次迭代。`thin_rows` 在每个给定无限行里选无穷多点，同时让每个比较等价类至多包含一个像点。新单射严格提升比较类。若新词形成非空约化周期，`Free.insert_fast` 证明两次返回必落在同一个像点，因而可以严格缩短周期，矛盾。
+
+`Good.orthogonal_shift` 仅要求生成元数小于 𝔟；`Good.positive_shift` 与 `Good.positive_seed` 要求种子数也小于 𝔟。后者直接处理任意可数列正集，无需先验不交。`Good.orthogonal_rows` 给出逐行子集的并。这里使用强不变量，未声称一般 non(𝓜) 阈值的命题 46。
+
+### 同一轨道族的连续统递归
+
+`OrbitLimit` 中的 `MADTheory.Orbit.Good.past`把一个词的全部字母和两个种子放在同一阶段复核。由 `Good.advance`，正集里可以加入新单射，之后仍为正的各行再用同一个种子无限命中。已经变小的行在更大理想中依然小。整个递归不需要 𝔠 正则。
+
+[定理 55](https://doi.org/10.1017/jsl.2023.25) 的构造部分：`tight_orbit_extension` 在 𝔟 = 𝔠 下，把任意大小小于 𝔠 的无限 AD 族扩成大小 𝔠 的 tight、完全可分 MAD 族。每个最终正集包含一个单射的像；该单射把每个最终生成元拉回小集，包括后加入的成员。它也给出单成员同时命中以及包含在各行并集内的保证。Katětov 极大性的最后一步要配合齐一性判据。
+
 ### Shelah–Steprāns：同时选取与力迫保持
 
 - [Brendle–Guzmán–Hrušák–Raghavan](https://arxiv.org/pdf/2206.14936)，定义 7、命题 12、引理 17、命题 30(3) 的 SS → Random、Cohen 两项。这里不涵盖 Sacks 或 fin×fin-like 假设。
@@ -85,6 +107,28 @@ For 𝔰 ≤ 𝔞, use a sequence of 𝔰 positive splitters. Each old member ru
 [Guzmán §5, Definition 29 and Proposition 30](https://doi.org/10.1017/jsl.2023.25): a top lies above every MAD ideal; a maximal element only requires every MAD ideal above it to reduce back. Uniformity means equivalence to each positive restriction on its actual carrier.
 
 `KatetovMaximal.uniform` explicitly relabels a positive restriction to apply maximality on ω. Conversely, `WeaklyTight.reverse_trace` thins any prescribed positive set so the image under the given map supports a reverse reduction. Uniformity then gives `WeaklyTight.maximal_iff_uniform`. For constructions, `uniform_of_generator_maps` tests the pullbacks of generators under injections. This module does not assert the existence theorem in Theorem 55.
+
+### Partial cofinitary orbits
+
+[Guzmán §5](https://doi.org/10.1017/jsl.2023.25), Definitions 35 and 44: the empty word denotes the identity and a negative letter acts only on the range. In `MADTheory.Orbit`:
+
+* `OrbitPoint` identifies sequences escaping finite sets modulo eventual equality. By `finite_inter`, finite intersection means no common point. The image formula `on_image` needs no surjectivity.
+* `OrbitWord` treats reduced words, concrete partial graphs and their actions. Theorems `path_iff` and `agreement_iff` relate points to the very same words on ℕ.
+* In `OrbitFamily`, `free_iff` characterizes finite agreement of distinct reduced words. The additional seed separation in `Good` is a stronger sufficient invariant than Definition 44. Theorem `Good.family_ad` handles all **infinite** images, and `orbit_orthogonal` gives Lemma 45. Theorems `Covers.separable` and `Covers.maps` supply complete separability and the generator-level injections of Lemma 54 for the Katětov uniformity test.
+
+Preimages need not be infinite. This step does not yet construct a covering orbit system.
+
+### Sparse extensions
+
+For the successor steps of [Guzmán §5, Theorem 55](https://doi.org/10.1017/jsl.2023.25), we use bounding directly. In `OrbitScale`, `bounded` controls old injections and their inverses at once, so endpoints of old paths are comparable in both directions by finite iterates. Theorem `thin_rows` hits each prescribed infinite row infinitely often while separating range points into distinct comparison classes. A fast new injection moves strictly upwards. The proof of `Free.insert_fast` shortens every hypothetical nonempty reduced cycle by identifying two returns to the same range point.
+
+Theorem `Good.orthogonal_shift` requires fewer than 𝔟 generators; `Good.positive_shift` and `Good.positive_seed` also bound the seed size by < 𝔟. The latter handles arbitrary countable lists of positive sets, without disjointness. Theorem `Good.orthogonal_rows` gives the rowwise union formulation. The invariant is stronger than niceness; this is not a claim at the general non(𝓜) threshold of Proposition 46.
+
+### Continuum recursion for a single orbit family
+
+In `OrbitLimit`, `Good.past` captures both seeds and every letter of a finite word at one stage. Theorem `Good.advance` first adds the injection for a positive set, then adds a common seed for the rows if all are still positive. Small sets remain small. No regularity of 𝔠 is needed.
+
+Construction in [Theorem 55](https://doi.org/10.1017/jsl.2023.25): under 𝔟 = 𝔠, `tight_orbit_extension` extends any infinite AD seed of size < 𝔠 to a single tight, completely separable MAD family of size 𝔠. Every final positive set contains the range of an injection pulling **all final generators**, even those added later, back to small sets. One member hits all positive rows infinitely often while staying inside their union. The final Katětov maximality implication uses the uniformity criterion.
 
 ### Functions, spectrum and topology
 

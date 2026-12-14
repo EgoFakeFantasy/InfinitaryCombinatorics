@@ -400,6 +400,74 @@ example {A : Set (Set ℕ)} (ha : Tight A) : KatetovMaximal A ↔
 
 end KatetovMaximalConsumers
 
+section OrbitConsumers
+open MADTheory MADTheory.Orbit
+variable {S : Set Shift} {A : Set (Set ℕ)}
+
+example (hg : Good S A) {u v : Word} (hu : Over S u) (hru : Red u)
+    (hv : Over S v) (hrv : Red v) (hne : u ≠ v) :
+    {i | ∃ j, Walk u i j ∧ Walk v i j}.Finite :=
+  free_iff.mp hg.free u v hu hru hv hrv hne
+
+example (hc : Covers S A) (hg : Good S A) (ha : A.Infinite) : MAD (family S A) :=
+  (hc.separable ⟨ha,hg.ad⟩ hg.family_ad).mad
+
+example (hc : Covers S A) {s : Set ℕ} (hs : ¬ InIdeal (family S A) s) :
+    ∃ f : ℕ → ℕ, range f ⊆ s ∧ Function.Injective f ∧
+      ∀ a ∈ family S A, InIdeal (family S A) (f ⁻¹' a) :=
+  hc.maps hs
+
+example {f : Shift} (hf : f ∈ S) {s : Set ℕ} (ho : s ∈ Orthogonal (family S A)) :
+    f ⁻¹' s ∈ Orthogonal (family S A) :=
+  step_orthogonal (l := (f,false)) hf ho
+
+end OrbitConsumers
+section SparseOrbitConsumers
+open MADTheory MADTheory.Orbit Invariants
+variable {S : Set Shift} {A : Set (Set ℕ)}
+
+example (hg : Good S A) (hs : #S < boundingNumber)
+    {s : Set ℕ} (hi : s.Infinite) (ho : s ∈ Orthogonal (family S A)) :
+    ∃ f : Shift, range f ⊆ s ∧ ADFamily (family (insert f S) A) ∧
+      ∀ a ∈ family (insert f S) A, InIdeal (family (insert f S) A) (f ⁻¹' a) := by
+  obtain ⟨f,h,hg'⟩ := hg.orthogonal_shift hs hi ho
+  exact ⟨f,h,hg'.family_ad,fun _ k => generator_pullback (mem_insert _ _) k⟩
+
+example (hg : Good S A) (hs : #S < boundingNumber)
+    (ha : #A < boundingNumber) (X : ℕ → Set ℕ)
+    (hx : ∀ i, ¬ InIdeal (family S A) (X i)) :
+    ∃ b : Set ℕ, b ∈ family S (insert b A) ∧ b ⊆ (⋃ i, X i) ∧ ∀ i, (X i ∩ b).Infinite := by
+  obtain ⟨b,h,hi,hg'⟩ := hg.positive_seed hs ha X hx
+  exact ⟨b,subset_family S hg'.ad (mem_insert _ _),h,hi⟩
+
+example (hg : Good S A) (hs : #S < boundingNumber) (ha : #A < boundingNumber)
+    {s : Set ℕ} (hp : ¬ InIdeal (family S A) s) :
+    ∃ f : Shift, range f ⊆ s ∧ Free (insert f S) := by
+  obtain ⟨f,h,hg'⟩ := hg.positive_shift hs ha hp
+  exact ⟨f,h,hg'.free⟩
+
+end SparseOrbitConsumers
+section OrbitRecursionConsumers
+open MADTheory MADTheory.Orbit Invariants
+
+example (h : boundingNumber = 𝔠) (A : Set (Set ℕ))
+    (ha : R0.AlmostDisjoint A) (hc : #A < 𝔠) :
+    ∃ D, A ⊆ D ∧ MAD D ∧ #D = 𝔠 ∧ Tight D ∧
+      ∀ s, ¬ InIdeal D s → ∃ f : ℕ → ℕ, range f ⊆ s ∧ Function.Injective f ∧
+        ∀ a ∈ D, InIdeal D (f ⁻¹' a) := by
+  obtain ⟨D,hD,hm,hsize,_,ht,hf,_⟩ := tight_orbit_extension h ha hc
+  exact ⟨D,hD,hm,hsize,ht,hf⟩
+
+example (h : boundingNumber = 𝔠) :
+    ∃ D, CompletelySeparable D ∧
+      ∀ X : ℕ → Set ℕ, (∀ n, ¬ InIdeal D (X n)) →
+        ∃ b ∈ D, b ⊆ (⋃ n, X n) ∧ ∀ n, (X n ∩ b).Infinite := by
+  obtain ⟨A,ha,hc⟩ := countable_seed
+  obtain ⟨D,_,_,_,cs,_,_,hr⟩ := tight_orbit_extension h ha
+    ((le_aleph0_iff_set_countable.mpr hc).trans_lt aleph0_lt_continuum)
+  exact ⟨D,cs,hr⟩
+
+end OrbitRecursionConsumers
 section MadConstructions
 open MADTheory Invariants
 
