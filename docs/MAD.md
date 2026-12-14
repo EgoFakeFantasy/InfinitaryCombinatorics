@@ -42,6 +42,12 @@
 
 对含所有有限集的真理想，raving 同时推出 Shelah–Steprāns 和强 tight，两者各推出 tight，进而弱 tight 并排除 WT 约化。raving 和 tight 沿 Katětov 向上传递，强 tight 在这里用 Katětov–Blass；强 tight 不是函数族的 strongly MAD。
 
+### 强 tight 的有限重数刻画与 Katětov 传递
+
+`MAD/StrongTightRows` 证明 [BGHR](https://arxiv.org/pdf/2206.14936#page=8) 引理 19。每行选择一个父 MAD 成员，只要求每个成员被用有限次，不能要求全局单射。证明将每行压成可数样本，再极大化按行号截断的编码；对任意 AD 族还可把未被无限迹覆盖的行单独处理，获得每个小集只有有限多行与之无穷交的细化。
+
+`MAD/StrongTightKatetov` 证明引理 20(3)。任意 Katětov 映射可使某些行变成有限集，但在细化后只有有限多个这种例外：在每个例外行内部取无限纤维，用源理想的 tall 性检测，最后只补有限个点。证明只要求源理想容许且强 tight、目标由 AD 族生成，不把一般 Katětov 映射当成有限对一。
+
 ### 函数、谱与拓扑
 
 - [van Douwen 族](../InfinitaryCombinatorics/MAD/VanDouwen.lean) 在无额外基数假设下构造大小为 𝔠 的两两最终不同函数族。用未使用的函数作为储备，每步处理一个无穷定义域上的部分函数。[Graphs](../InfinitaryCombinatorics/MAD/Graphs.lean) 给出真正的子类型定义域表述，并证明加入竖列后函数图像构成 MAD 当且仅当原族满足 van Douwen 条件。
@@ -87,6 +93,12 @@ For an infinite AD family 𝒜, weak tightness is equivalent to I(𝒜) ≰K WT.
 `MAD/StrongTightIdeal` and `MAD/Raving` follow [Brendle–Guzmán–Hrušák–Raghavan](https://arxiv.org/pdf/2206.14936#page=7), Definition 18 and Lemma 20(1–2), and [Chodounský–Guzmán](https://www.matmor.unam.mx/~oguzman/MAD%20survey.pdf#page=18), Definitions 53, 71 and Lemma 72. Rows of a strong test may be small, but any old small set almost contains only finitely many rows. Its conclusion is **one point** in each row. Only the ordinary positive test is repeated on all tails to get infinite hits. Raving allows finitely many empty rows in the eventual version and is equivalent to covering a finite block in every row when all rows are nonempty. An empty row is not a row containing the empty block.
 
 For proper ideals containing Fin, raving implies both Shelah–Steprāns and strong tightness, each implies tightness, hence weak tightness and no Katětov reduction to WT. Raving and tightness transfer up Katětov; the strong test here uses Katětov–Blass. This is distinct from strongly MAD families of functions.
+
+### Finite multiplicity and strong tightness under Katětov maps
+
+`MAD/StrongTightRows` proves [BGHR](https://arxiv.org/pdf/2206.14936#page=8), Lemma 19. A parent MAD member may serve finitely many rows; injectivity is not required. Maximize a row-truncated code on a countable sample to obtain this selector. Private tags handle uncovered rows even before maximality, yielding a refinement on which each small set has infinite trace only finitely often.
+
+`MAD/StrongTightKatetov` proves Lemma 20(3). A Katětov map may collapse rows to finite sets. After thinning there are only finitely many collapses: take a fibre infinite within each such row and use tallness of the source ideal. Repair those rows by finitely many points. It suffices for the source ideal to be admissible and strongly tight and for the target ideal to be AD generated; no finite-to-one hypothesis on the reduction.
 
 ### Functions, spectrum and topology
 

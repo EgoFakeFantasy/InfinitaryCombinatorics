@@ -391,6 +391,30 @@ example {I : SetIdeal ℕ} (hi : Admissible I) (h : Raving I)
 
 end StrongTightTests
 
+section StrongKatetovTests
+open SetIdeal MADTheory
+
+example {A : Set (Set ℕ)} (ha : MAD A) (h : StronglyTight (generatedIdeal A))
+    (B : ℕ → Set ℕ) (hi : ∀ n, (B n).Infinite)
+    (f : ℕ → Set ℕ) (hf : ∀ n, f n ∈ A) (sub : ∀ n, B n ⊆ f n)
+    (fin : ∀ a, (f ⁻¹' {a}).Finite) :
+    ∃ b, InIdeal A b ∧ ∀ n, (B n ∩ b).Nonempty :=
+  (strongly_tight_iff ha).mp h B hi f hf sub ((finiteToOne_iff f).mpr fin)
+
+example {A B : Set (Set ℕ)} (ha : MAD A) (hb : R0.AlmostDisjoint B)
+    (h : StronglyTight (generatedIdeal A)) (hk : Katetov (generatedIdeal A) (generatedIdeal B)) :
+    StronglyTight (generatedIdeal B) ∧ MAD B := by
+  have perm := strongly_tight_of_katetov (generated_admissible ha.1) h hb.2 hk
+  exact ⟨perm,(tight_of_strong hb perm).weaklyTight.mad⟩
+
+example {A B : Set (Set ℕ)} (ha : MAD A) (hb : MAD B)
+    (h : StronglyTight (generatedIdeal A)) (hk : Katetov (generatedIdeal A) (generatedIdeal B)) :
+    ¬ Katetov (generatedIdeal B) wtIdeal :=
+  (((strongly_tight_mad_transfer ha hb h hk).tight
+    (generated_admissible hb.1)).weak (generated_admissible hb.1)).not_wt
+
+end StrongKatetovTests
+
 section MadConstructions
 open MADTheory Invariants
 

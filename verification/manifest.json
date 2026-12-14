@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-12-14T05:52:07.2724106Z",
+  "checked_at_utc": "2026-12-14T05:58:41.9120839Z",
   "lean_toolchain": "leanprover/lean4:v4.30.0",
   "mathlib_revision": "c5ea00351c28e24afc9f0f84379aa41082b1188f",
   "build": "passed",
@@ -7,9 +7,9 @@
   "unfolded_R0_statements": "passed",
   "formalization_statements": "passed",
   "axiom_audit": "passed",
-  "declarations": 5117,
-  "theorem_constants": 3710,
-  "library_modules": 372,
+  "declarations": 5133,
+  "theorem_constants": 3724,
+  "library_modules": 374,
   "permitted_axioms": [
     "propext",
     "Classical.choice",
@@ -19,11 +19,11 @@
   "whitespace_scan": "passed",
   "module_coverage": "passed",
   "base_import_isolation": "passed",
-  "base_modules": 295,
+  "base_modules": 297,
   "R0_snapshot_hashes": "unchanged",
   "source_hashes": [
     {
-      "sha256": "429b158e9fa1f3456377600663dcaf934973b481dc595d2ea39bab080817201b",
+      "sha256": "a51f21c6d03051de2514dfc5bb7392295df43ebb21b328775e4200bbff4399a7",
       "path": "Audit.lean"
     },
     {
@@ -31,7 +31,7 @@
       "path": "CheckFormalizations.lean"
     },
     {
-      "sha256": "b3b5537cbee833b9f983552a4f36c1cff94112adec71a69e660d205ef96085db",
+      "sha256": "2cd63f3558438597d7f46b9d465999aa821698ff7408bb05d20bc1db7579e1c9",
       "path": "Examples.lean"
     },
     {
@@ -163,7 +163,7 @@
       "path": "Formalizations/Roitman/NonFI.lean"
     },
     {
-      "sha256": "2328e5e84fb61763fc5733edfb450fc5726cda708e9689115bce83ba699bee46",
+      "sha256": "18710a4415c9f3c07ba963922cee16bdb110c21b95bdd144ca1fefde1eacee9c",
       "path": "InfinitaryCombinatorics.lean"
     },
     {
@@ -913,6 +913,14 @@
     {
       "sha256": "d2368ec88d1fcde80717a2e6a956ab0a1e4e3cdeeabb4746b20f51d1b933e313",
       "path": "InfinitaryCombinatorics/MAD/StrongTightIdeal.lean"
+    },
+    {
+      "sha256": "a82c25129680f900222efd3bc8c25cf93e6125065f0a21fa37594b2f5c8fac4b",
+      "path": "InfinitaryCombinatorics/MAD/StrongTightKatetov.lean"
+    },
+    {
+      "sha256": "1e6476857795f046ea816b5a0c8d5d2280f35f5fac6bca74fabed0cc2d07ea80",
+      "path": "InfinitaryCombinatorics/MAD/StrongTightRows.lean"
     },
     {
       "sha256": "b4bea91b0b1949466816329a7e09f0be18550a3c7c8fd8efbe08a83bb5a861a0",
