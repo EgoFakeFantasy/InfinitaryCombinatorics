@@ -11,6 +11,7 @@ pin=$(awk -F'"' '/^rev = / {print $2}' lakefile.toml)
 lib="$upstream/.lake/build/lib/lean"
 if [[ ! -f "$lib/YesMetaZFC/Model/Forcing/Iteration/Proper/Extension.olean" ||
       ! -f "$lib/YesMetaZFC/SetTheory/Ord/FirstCrossing.olean" ||
+      ! -f "$lib/YesMetaZFC/Model/Forcing/TwoStep/Generic/Recovery.olean" ||
       ! -f "$lib/YesMetaZFC/SetTheory/BinaryWitnessClub.olean" ]]; then
   (cd "$upstream" && python3 scripts/lean_cache.py get --repo lanxinge/YesMetaZFC)
 fi
@@ -19,7 +20,7 @@ trap 'rm -f "$out"/*.olean "$out"/*.olean.* "$out"/*.ir; rmdir "$out"' EXIT
 export LEAN_PATH="$lib:$out"
 for module in SupportBound NamedStep RealTrace Reading CountableSupport CohenCheck \
     CanonicalNames DefinableFactor Presentation DefinableCohen Mathias Miller Intermediate LabelledClub MathiasSteps MathiasProper \
-    MillerCone MillerFront MillerRun MillerFusion MillerProper RealTables FamilyReading; do
+    MillerCone MillerFront MillerRun MillerFusion MillerProper RealTables FamilyReading SuccessorGeneric FactorAt; do
   lean -o "$out/$module.olean" "$module.lean"
 done
 lean Audit.lean

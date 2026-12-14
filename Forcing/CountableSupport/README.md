@@ -79,3 +79,13 @@ With the reading theorem above, `Reads.union_of_prefixes` identifies the final r
 Run `bash verify.sh` here. Set `YESMETA_ROOT` to an existing checkout at the pinned revision to reuse its compiled modules. CI shares the checkout and cache with the Suslin project. [Audit](Audit.lean) checks the transitive axiom dependencies of local declarations.
 
 在本目录执行 `bash verify.sh`。可将 `YESMETA_ROOT` 指向固定版本的已有检出目录，复用编译产物。CI 与 Suslin 子项目共用上游及缓存。[公理审计](Audit.lean) 检查本地声明的传递公理依赖。
+
+## Successor generics / 后继阶段泛型
+
+[SuccessorGeneric](SuccessorGeneric.lean) pulls a row generic back through the two-step coding bijection, identifies its first projection with the prefix filter, and uses YesMetaZFC's `two_step_second_l`. A name for the second coordinates and separation in the successor extension realize the filter as a set.
+
+[FactorAt](FactorAt.lean) proves `factor_at` for any definable ordered factor. Given rows α, α+1 and γ ≥ α+1, the prefix at α evaluates the defining formula, and the final model contains a filter on the image poset generic over that prefix. The dense sets are those of the prefix.
+
+[SuccessorGeneric](SuccessorGeneric.lean) 沿两步编码双射拉回行泛型，将第一投影识别为前段滤子，再调用 YesMetaZFC 的 `two_step_second_l`。通过第二坐标名称和后继扩张中的分离得到实际的滤子集合。
+
+[FactorAt](FactorAt.lean) 的 `factor_at` 适用于任意可定义的有序因子。给定 α、α+1 和 γ ≥ α+1 三行，因子定义在 α 前段模型中解释，终模型中有其像偏序上的滤子，满足相对于该前段的泛型性。稠密集取自前段。
