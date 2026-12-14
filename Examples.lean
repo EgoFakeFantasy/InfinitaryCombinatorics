@@ -974,3 +974,18 @@ example {P X : Type} [Preorder P] (proper : ProperOnClub P) (big : ℵ₀ < #X)
   proper.no_collapse hv big
 
 end MasterConsumers
+
+section StationaryConsumers
+open InfinitaryCombinatorics.Forcing
+
+example {X : Type} {S : Set (Set X)} (hs : CountableStationary S)
+    (v : (Finset X × ℕ) → X → Sacks.Algebra) (hv : PartitionName v) :
+    (⨆ A : S, ⨅ s : Finset X, ⨅ _ : (s : Set X) ⊆ A.val,
+      ⨅ n, event (v (s,n)) (· ∈ A.val)) = ⊤ :=
+  preservesStationary_iff_value.mp Sacks.properOnClub.preserves_stationary S hs v hv
+
+example {P : Type} [Preorder P] (h : PreservesStationary P (P ⊕ Set P)) (X : Type) :
+    PreservesStationary P X :=
+  (properOnClub_of_stationary h).preserves_stationary
+
+end StationaryConsumers

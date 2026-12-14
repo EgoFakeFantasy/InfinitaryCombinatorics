@@ -73,6 +73,21 @@ Relational ── Strong ── SplitSystem ────────────
 * [MasterReading](../InfinitaryCombinatorics/Forcing/MasterReading.lean) puts the deciding dense sets for countably many digits into a common trace. The resulting local countable cover rules out countable collapses and countable cofinal sequences into orders of uncountable cofinality. This applies to any ground alphabet.
   将可数多个坐标的判定稠密集纳入同一对迹，得到局部可数覆盖，从而排除把不可数集合坍缩到可数以及给不可数共尾性的序添加可数共尾列。字母表的大小不限。
 
+## Stationarity and properness · 驻集保持与 proper 性
+
+[properOnClub_iff_stationary](../InfinitaryCombinatorics/Forcing/StationaryMaster.lean) identifies the master-condition formulation with preservation for every ground set X. The reverse direction needs only X = P ⊕ Set P. Compare [Kellner and Shelah, item (6) on PDF page 14](https://dmg.tuwien.ac.at/kellner/publications/MR2155272.pdf#page=14). The native convention uses at most countable subsets, with the empty finite parameter included in closure tests.
+主条件刻画等价于对任意基集 X 保持可数子集上的驻集。反向只需在条件和条件子集的不交并上检验。本库采用至多可数的约定，闭包检验包含空的有限参数。
+
+1. [Countable clubs](../InfinitaryCombinatorics/Forcing/TraceClub.lean) are cofinal under inclusion and closed under increasing countable unions. Meeting all such clubs is equivalent to meeting the closure test for every function from finite subsets to countable sets.
+   首先证明两种驻集定义等价。club 按包含共尾且对递增可数并封闭，另一刻画用有限子集到可数集的函数检验闭包。
+2. [Monotone hulls](../InfinitaryCombinatorics/Forcing/TraceHull.lean) make all decisions on smaller finite inputs available at larger ones. [Forward preservation](../InfinitaryCombinatorics/Forcing/StationaryNames.lean) uses a single ground stationary member A and a single stronger condition, simultaneously for every finite subset of A and every output index. The corresponding Boolean join is top.
+   正向证明按有限参数递归构造单调的迹，选定一个基模型驻集成员 A 后取并。一个主条件同时处理 A 的所有有限子集及全部输出坐标，相应的布尔上确界为顶。
+3. A Boolean name selects conditions from all dense sets. For each p the traces without a master below p form a nonstationary set. A diagonal club combines their closure rules for all p in the trace.
+   逆向证明用一个名称从每个稠密集选择条件。对每个 p，在 p 下找不到主条件的迹构成非驻集。利用对角 club 同时处理迹内全部 p。
+
+These statements concern ground stationary sets and arbitrary partition names for closure functions. No claim that a ground club remains closed under new sequences is needed.
+这里对基模型驻集和任意闭包函数分割名称量化，未假定旧 club 对新序列仍然封闭。
+
 ## Sacks forcing · Sacks 力迫
 
 Conditions are nonempty perfect subsets of Cantor space ordered by inclusion. [Even digits](../InfinitaryCombinatorics/Forcing/SacksAntichain.lean) give an antichain of size 𝔠. [Clopen restriction](../InfinitaryCombinatorics/Forcing/SacksReal.lean) reads a branch distinct from every checked real.
