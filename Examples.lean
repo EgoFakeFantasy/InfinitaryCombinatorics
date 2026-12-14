@@ -3240,6 +3240,10 @@ example {A : Set (Set ℕ)} {T : Set (List ℕ)} (cs : MADTheory.CompletelySepar
     (pr : MADTheory.PlusRamsey A) (h : MADTheory.PositiveBranching A T) :
     ∃ x : ℕ → ℕ, (∀ n, Forcing.MadMiller.path x n ∈ T) ∧ #{a ∈ A | a ⊆ range x} = 𝔠 :=
   MADTheory.PlusRamsey.continuum_branch cs pr h
+example : SetIdeal.Tall SetIdeal.dyadicWidth ∧ SetIdeal.FSigma SetIdeal.dyadicWidth :=
+  ⟨SetIdeal.dyadic_tall, SetIdeal.dyadic_fsigma⟩
+example : SetIdeal.Tall Forcing.Sacks.trace := Forcing.Sacks.tall_trace
+example : SetIdeal.Tall SetIdeal.wtIdeal := SetIdeal.tall_wt
 section MadConstructions
 open MADTheory Invariants
 

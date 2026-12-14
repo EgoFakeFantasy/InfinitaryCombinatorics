@@ -305,6 +305,21 @@ example {D : Set (Set ℕ)}
 
 end GuzmanChecks
 
+section GuzmanSeparationChecks
+open InfinitaryCombinatorics
+
+open Forcing in
+example (sa : _root_.R0.splittingNumber ≤ MADTheory.almostDisjointnessNumber) :
+    ∃ A : Set (Set ℕ), MAD A ∧ MADTheory.PlusRamsey A ∧
+      (∃ w : ℕ → Sacks.Algebra, (⊤ : Sacks.Algebra) ≤ infiniteValue w ∧
+        ∀ a ∈ A, (⊤ : Sacks.Algebra) ≤ finiteOn w a) ∧
+      ¬ MADTheory.Laflamme A ∧ ¬ MADTheory.WeaklyTight A := by
+  obtain ⟨A,ha,_,_,ram,_,⟨w,inf,miss⟩,lf,wt⟩ :=
+    Formalizations.Classics.Guzman.simultaneous_separation sa
+  exact ⟨A,ha,ram,⟨w,inf,fun a h => miss a (inIdeal_of_mem h)⟩,lf,wt⟩
+
+end GuzmanSeparationChecks
+
 section ClassicalChecks
 open InfinitaryCombinatorics InfinitaryCombinatorics.Invariants
 open InfinitaryCombinatorics.Formalizations.Classics

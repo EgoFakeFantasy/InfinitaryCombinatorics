@@ -384,6 +384,20 @@ Boolean 覆盖不必是逐点覆盖；每一层漏掉的点单独证为至多可
   仍以 𝔰 ≤ 𝔞 为前提：对给定的高理想，从其中取可数种子并在添加成员前再细化，
   最终同一个完全可分 ⁺-Ramsey MAD 的每个成员都属于该理想。
 
+#### 同一个 ⁺-Ramsey MAD 的三重分离
+
+- [Laflamme](../InfinitaryCombinatorics/MAD/Laflamme.lean) 按
+  [Guzmán 定义 26](https://arxiv.org/pdf/1810.08763#page=14) 在 Cantor 空间使用
+  可数个闭集的并；每个扩张理想必须包含有限集且保持真性。
+  在每个区间 [n, 2n] 上取点数有统一有限界，得到一个高的 Fσ 理想。
+- [PlusObstruction](../InfinitaryCombinatorics/MAD/PlusObstruction.lean)
+  运用二元 Ramsey 定理从任一无限字集取出至多有一条反复命中分支的无限子集，
+  证明 Sacks 迹理想是高的。把它与 WT 理想搬至相同的 ℕ，再与上述 Fσ 理想交。
+- [推论 27](../Formalizations/Classics/PlusObstruction.lean) 保持假设 𝔰 ≤ 𝔞。
+  同一个完全可分、大小 𝔠 的 ⁺-Ramsey MAD 族不弱紧、不是 Laflamme，
+  而且在 Sacks 中有全布尔值的破坏名字。任何加入新二进制序列的完全布尔代数
+  （按库的全值名字定义）也破坏该族；不是在声称不加实数的强迫也有这种性质。
+
 ### 函数、谱与拓扑
 
 - [van Douwen 族](../InfinitaryCombinatorics/MAD/VanDouwen.lean) 在无额外基数假设下构造大小为 𝔠 的两两最终不同函数族。用未使用的函数作为储备，每步处理一个无穷定义域上的部分函数。[Graphs](../InfinitaryCombinatorics/MAD/Graphs.lean) 给出真正的子类型定义域表述，并证明加入竖列后函数图像构成 MAD 当且仅当原族满足 van Douwen 条件。
@@ -830,6 +844,23 @@ The proof follows [Schrittesser, §§2–3](https://arxiv.org/pdf/1703.01806#pag
   `in_tall_ideal` still assumes 𝔰 ≤ 𝔞. Choose the seed inside the given
   tall ideal and refine before insertion to keep every member of the same
   completely separable ⁺-Ramsey MAD family in the ideal.
+
+#### Three separations witnessed by one ⁺-Ramsey family
+
+- [Laflamme](../InfinitaryCombinatorics/MAD/Laflamme.lean) uses a countable
+  union of actual Cantor closed sets in [Guzmán’s Definition 26](https://arxiv.org/pdf/1810.08763#page=14).
+  An extending ideal must contain Fin and be proper. Uniform finite bounds
+  on occupancy of [n, 2n] give one tall Fσ ideal.
+- [PlusObstruction](../InfinitaryCombinatorics/MAD/PlusObstruction.lean)
+  applies Ramsey for pairs to thin any infinite set of binary words to one
+  with at most one recurrent branch. This proves tallness of the Sacks
+  trace. Transport it and WT onto the same integers and intersect them
+  with the Fσ ideal.
+- [Corollary 27](../Formalizations/Classics/PlusObstruction.lean) assumes 𝔰 ≤ 𝔞.
+  One completely separable ⁺-Ramsey MAD family of size 𝔠 is neither weakly
+  tight nor Laflamme and admits a full Boolean destruction name for Sacks.
+  The same family is destroyed by every complete Boolean algebra carrying
+  a forced-new binary sequence, not by assertion for no-new-reals forcings.
 
 ### Functions, spectrum and topology
 

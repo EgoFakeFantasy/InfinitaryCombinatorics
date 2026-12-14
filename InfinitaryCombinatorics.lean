@@ -57,6 +57,7 @@ import InfinitaryCombinatorics.MAD.NoKatetovTop
 import InfinitaryCombinatorics.MAD.FranklinSquare
 import InfinitaryCombinatorics.MAD.MillerAvoid
 import InfinitaryCombinatorics.MAD.PlusExtension
+import InfinitaryCombinatorics.MAD.PlusObstruction
 import InfinitaryCombinatorics.Forcing.CohenMad
 import InfinitaryCombinatorics.Forcing.CohenPrediction
 import InfinitaryCombinatorics.Forcing.CohenRelative
