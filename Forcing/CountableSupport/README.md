@@ -190,3 +190,13 @@ Under CH, `Mathias.omega_two_reaping` gives 𝔟 = 𝔰 = 𝔡 = 𝔯 = 𝔠 = �
 [SmallSentences](SmallSentences.lean) gives two ZFC derivations in the Project calculus. `Values.derives_reapBound` proves 𝔟 ≤ 𝔯. By `Values.derives_smallValues`, a splitting family and a reaping family each of size at most ℵ₁ suffice for 𝔟 = 𝔰 = 𝔯 = ℵ₁. The two families may be different.
 
 [SmallSentences](SmallSentences.lean) 在 Project 推导核中给出两个 ZFC 推导。`Values.derives_reapBound` 证明 𝔟 ≤ 𝔯。`Values.derives_smallValues` 证明若存在大小均不超过 ℵ₁ 的分裂族与收割族，则 𝔟 = 𝔰 = 𝔯 = ℵ₁。两族可以不同。
+
+## Splitting and reaping at limits / 极限步的分裂与收割
+
+[SplitTransport](SplitTransport.lean) proves absoluteness of splitting for old pairs of reals. [SplitLimit](SplitLimit.lean) shows that failure for either checked family persists up the iteration. Whenever reals are read early, testing cofinally many strict prefixes suffices. The argument uses the actual restrictions of one generic filter.
+
+[SplitTransport](SplitTransport.lean) 证明旧实数对的分裂关系具有绝对性。[SplitLimit](SplitLimit.lean) 证明任一旧族一旦失效，在后续阶段仍然失效。若每个实数都可在严格前段读出，则只需在共尾多个前段检验。各前段使用同一个终阶段泛型滤子的实际限制。
+
+[MillerLimits](MillerLimits.lean) specializes this to countable-support iterations of proper orders at any length of uncountable ground cofinality. By `omega_tests_iff`, preservation is equivalent to preservation at every cut α + ω below the length. Under CH at length ω₂, `Miller.values_of_omega_tests` gives 𝔟 = 𝔰 = 𝔯 = ℵ₁ and 𝔡 = 𝔠 = ℵ₂ **assuming** these tests for the old reals and old infinite subsets of ω. Preservation at the countable-cofinality cuts remains to be proved.
+
+[MillerLimits](MillerLimits.lean) 适用于地模型中长度共尾数不可数的 proper 可数支撑迭代。`omega_tests_iff` 证明保持性等价于每个严格前段 α + ω 上的保持性。CH 地模型上长度 ω₂ 的 `Miller.values_of_omega_tests` **以旧实数和旧无限子集在这些前段通过检验为条件**，给出 𝔟 = 𝔰 = 𝔯 = ℵ₁ 与 𝔡 = 𝔠 = ℵ₂。可数共尾阶段的保持仍需证明。
