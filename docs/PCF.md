@@ -516,6 +516,16 @@ cof([μ]^κ, ⊆) 和 μ^κ 严格小于 ℵ_{(2^κ)⁺}。`aleph_omega_index`
 `CoverBound.shrink` 把大块的单块覆盖与每个块内部的小块覆盖合成；`cover_of_high_cof` 在目标大小低于环境共尾度时只用各有界初段。
 `CoverBound.bundle` 对使用的块索引再作一次覆盖。特别地，若大小 ≤ κ 的块共至多 μ⁺ 个，目标可由可数多块覆盖，而原空间上所有可数集各自包含在 μ⁺ 个可数块之一，则 `CoverBound.bundle_countable` 把每个目标装进**单个**大小 ≤ κ 的块，总预算仍为 μ⁺。
 
+### SSH 与单块覆盖：只剩可数共尾的 ℵ 不动点检验
+
+`FixedReduction` 处理 [Sh:420 §6 定理 6.3(1)](https://shelah.logic.at/files/198290/420.pdf#page=47)。
+在 SSH 下，`ShelahStrong.fixed_reduction` 证明任意上限 M 内两条陈述等价：
+1. 每个不可数 ℵ 不动点 μ ≤ M 若 cf μ = ℵ₀，则有至多 μ⁺ 个可数块把每个可数集包含于单个块中；
+2. 每个 ℵ₀ ≤ κ < μ ≤ M 的 cof([μ]^κ, ⊆) 在 cf μ ≤ κ 时等于 μ⁺，否则等于 μ。
+
+前者只测试可数块，不把它当作 SSH 的定义。证明在非不动点的可数共尾处先对指标大小使用小区间定理，再缩小各块；其余指数用 ℵ₁ 重数上界和索引合并。
+`ShelahStrong.below_first_fixed` 对首个 ℵ 不动点以下的所有 μ 只需 SSH；本模块不宣称已从 SSH 单独得到不动点检验。
+
 ## cov–pp 定理
 
 令 λ = |X|。`covSize X κ θ σ` 表示 cov(λ,κ⁺,θ⁺,σ)。覆盖族成员大小至多 κ，每个大小至多 θ 的目标集都包含于少于 σ 个成员的并。对于 ℵ₀ < σ ≤ θ ≤ κ < λ 且 σ 正则，[CovPP](../InfinitaryCombinatorics/PCF/CovPP.lean) 的 `cov_pp` 证明

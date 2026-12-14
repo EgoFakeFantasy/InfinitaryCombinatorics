@@ -1059,6 +1059,19 @@ example (hk : ℵ₀ ≤ κ) (hs : σ ≤ Order.succ κ)
 
 end BlockCalculusExample
 
+section FixedReductionExample
+open PCF
+universe w
+variable {X : Type w} {κ : Cardinal.{w}}
+
+example (h : ShelahStrong.{w}) (hk : ℵ₀ ≤ κ) (hx : κ < #X)
+    (hb : (#X).ord < Ordinal.nfp (fun α => (ℵ_ α).ord) 0) :
+    covSize X κ κ 2 = if (#X).ord.cof ≤ κ then Order.succ #X else #X := by
+  rw [← fixedSets_cof hk hx.le]
+  exact h.below_first_fixed hk hx hb
+
+end FixedReductionExample
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w
