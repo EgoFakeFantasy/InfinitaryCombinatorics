@@ -274,6 +274,10 @@ Under CH, [both Baire and slalom values](../InfinitaryCombinatorics/Forcing/Smal
 
 [内部 Mathias 迭代](../Forcing/CountableSupport/MathiasValues.lean) 对地模型中共尾数不可数的长度给出扩张中的 𝔟 = 𝔡 = cf(γ)。[同时取值](../Forcing/CountableSupport/MathiasExact.lean) 还给出 𝔰 = cf(γ)。将该共尾数识别为地模型的 ω₂ 仍需要单独的保持性证明。
 
+[Internal Miller iteration](../Forcing/CountableSupport/MillerLower.lean) gives 𝔡 ≥ cf(γ) in the extension when the length has uncountable ground cofinality.
+
+[内部 Miller 迭代](../Forcing/CountableSupport/MillerLower.lean) 在地模型中长度共尾数不可数时，给出扩张中的 𝔡 ≥ cf(γ)。
+
 [LongReading](../InfinitaryCombinatorics/Forcing/LongReading.lean) treats nested complete embeddings whose ranges have dense union. With uncountable cofinality ν and the ν-chain condition, every list of fewer than ν real names comes from a common stage. [LongValues](../InfinitaryCombinatorics/Forcing/LongValues.lean) computes 𝔡, 𝔟 and 𝔰 separately when ν equals the size of the index order, using the respective earlier upper families and later real hypotheses. [LongContinuum](../InfinitaryCombinatorics/Forcing/LongContinuum.lean) lifts local covers and obtains distinct names from the diagonal lower bound on domination.
 若嵌套的完备嵌入像之并稠密，共尾数 ν 不可数且满足 ν 链条件，则少于 ν 个实数名称能在同一阶段读取。当指标集大小等于 ν 时，分别利用相应的早期上界族与后期新增实数计算 𝔡、𝔟 和 𝔰。局部覆盖给出连续统上界，支配数的对角下界提供互异名称。
 
