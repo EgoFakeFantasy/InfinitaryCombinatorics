@@ -25,8 +25,12 @@ The model may have nonstandard natural numbers. The iteration, cofinalities, nam
 
 [MathiasProper](MathiasProper.lean) 证明经典 Mathias 力迫的内部 proper 性。[LabelledClub](LabelledClub.lean) 将上游二元见证闭包推广到内部可数的标签族。[MathiasSteps](MathiasSteps.lean) 将每个有限初段与可数模型中的每个稠密集配对。取对角余集使其几乎包含于每步余集，再配上原初段得到主条件。无需假设选择性超滤子。
 
-`Mathias.proper_iteration` gives properness of every row. Apply `Definable.Presentation.iteration` with `Mathias.presentation` for real reading at uncountable cofinality. Miller still needs its internal one-step proof.
-`Mathias.proper_iteration` 给出各阶段 proper 性。把 `Mathias.presentation` 传给 `Definable.Presentation.iteration` 可在不可数共尾的极限读取实数。Miller 仍需内部单步证明。
+`Mathias.proper_iteration` gives properness of every row. Apply `Definable.Presentation.iteration` with `Mathias.presentation` for real reading at uncountable cofinality.
+`Mathias.proper_iteration` 给出各阶段 proper 性。把 `Mathias.presentation` 传给 `Definable.Presentation.iteration` 可在不可数共尾的极限读取实数。同一接口适用于 `Miller.presentation`。
+
+[MillerProper](MillerProper.lean) proves internal properness for the full Miller order. The [cone](MillerCone.lean) above a node supplies the input for a dense extension in the countable model. The [front construction](MillerFront.lean) chooses a labelled split for every immediate successor. [Indexed choice](MillerRun.lean) builds the sequence of fronts inside the ground. [Fusion](MillerFusion.lean) takes their downward closure and proves that every stronger tree reaches each successive front. Internal induction then proves predensity at all levels. Use `Miller.proper_iteration` at arbitrary lengths or `Miller.presentation` for reading.
+
+[MillerProper](MillerProper.lean) 证明完整 Miller 偏序在内部模型中的 proper 性。先用[锥限制](MillerCone.lean)在可数模型中选出稠密加强，再为每个直接后继选择带有条件标记的[下一层分裂节点](MillerFront.lean)。[内部依赖选择](MillerRun.lean)给出整条序列。[融合](MillerFusion.lean)取各层节点的向下闭包，证明任意加强树都能从一层进入下一层。最后用内部归纳得到每层的预稠密性。`Miller.proper_iteration` 适用于任意内部长度。
 
 ## Definable factors · 可定义因子
 

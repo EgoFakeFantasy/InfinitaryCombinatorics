@@ -1,6 +1,6 @@
 import CohenCheck
 import DefinableCohen
-import Miller
+import MillerProper
 import MathiasProper
 import Intermediate
 import Lean
@@ -16,6 +16,10 @@ open InfinitaryCombinatorics.CountableSupport
 #print axioms Definable.Presentation.iteration
 #print axioms Definable.omegaCohen_model
 #print axioms Miller.iteration
+#print axioms Miller.fuse
+#print axioms Miller.master
+#print axioms Miller.proper
+#print axioms Miller.proper_iteration
 #print axioms Mathias.iteration
 #print axioms Mathias.master
 #print axioms Mathias.proper
