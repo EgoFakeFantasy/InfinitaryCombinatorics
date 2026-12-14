@@ -199,6 +199,19 @@ Eisworth《The Pseudopower Dichotomy》定理 3.3.1：`EventuallyGammaClosed.upg
 - `Represented.by_bounded`：ℵ₀ < cf μ ≤ θ < μ，且对充分大的奇异 ν < μ 有 cf ν ≤ θ ⇒ ppθ(ν) < μ，则每个 τ ∈ PPθ(μ) 均能用次序型 cf μ 的严格递增正则基数列在有界理想上表示。θ 不必正则。`represented_iff_bounded` 给出全谱等价；不将 cf μ = ℵ₀ 纳入此结论。
 - 证明链：`GammaRepresentable.organized_uniform` 的等宽有限行 → `finite_positive_column`、`GammaRows.column` 对一列的每个大子集保留谱顶 → `singular_sequence` 抽稀并用 `onSupport_image_iff` 运输支集谱 → `belowIdeal_eq_tail` 识别整个阈值理想 → `GammaRows.bounded_sequence`。可经 `BoundedRepresentation.gamma` 回到 cf μ 完备谱。
 
+### 好点、统一精确上界与逐点阶梯
+
+[LocalExact](../InfinitaryCombinatorics/PCF/LocalExact.lean) 对应
+[Lambie-Hanson, *Good and bad points in scales*](https://arxiv.org/abs/1311.5522)
+命题 5.1、引理 7.2 与第 7 节的两类障碍。
+
+- `good_iff_interleaved`、`good_iff_uniform_exact`：对原有序尾部递增列，若坐标数严格小于列的共尾度，
+  有好子列、与逐坐标严格递增的阶梯双向交错、存在逐坐标共尾度均为列共尾度的精确上界三者等价。
+  取初段 `Iio β` 即得尺度的好点判据。阶梯的逐点上确界就是所求上界。
+- `OrdinalProduct.uniform_exact_iff_interleaved` 对任意理想有效。上界和比较取模，
+  但阶梯严格增长以及共尾度等式要求每个坐标都满足。`ExactUpper.mono`、
+  `ExactUpper.unique` 处理局部化及唯一性；`UniformLadder.obstructions` 区分上界本身失效和某级阶梯逃逸。
+
 ## cov–pp 定理
 
 令 λ = |X|。`covSize X κ θ σ` 表示 cov(λ,κ⁺,θ⁺,σ)。覆盖族成员大小至多 κ，每个大小至多 θ 的目标集都包含于少于 σ 个成员的并。对于 ℵ₀ < σ ≤ θ ≤ κ < λ 且 σ 正则，[CovPP](../InfinitaryCombinatorics/PCF/CovPP.lean) 的 `cov_pp` 证明

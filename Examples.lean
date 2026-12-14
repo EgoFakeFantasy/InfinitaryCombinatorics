@@ -727,6 +727,20 @@ example (h : Represented μ θ τ) (hm : μ.IsSingular)
   exact (tailScale_iff_tcf H.factors.regular h.1).mp H.scale
 end BoundedRepresentationExample
 
+section LocalExactExample
+open PCF PcfProject
+universe w₂₄
+variable {I X : Type w₂₄} [LinearOrder I] [Nonempty I] [LinearOrder X] [WellFoundedLT X]
+  {a : I → Cardinal.{w₂₄}}
+
+example (F : TailScale a X) (β : X) [Nonempty (Iio β)] [NoMaxOrder (Iio β)]
+    (hi : #I < Order.cof (Iio β)) :
+    GoodAt F.seq β ↔ ∃ g, OrdinalProduct.ExactUpper (SetIdeal.ofFilter Filter.atTop)
+      (ordinalRows (fun x : Iio β => F.seq x.val)) g ∧ ∀ i, (g i).cof = Order.cof (Iio β) :=
+  good_iff_uniform_exact (F := fun x : Iio β => F.seq x.val)
+    (fun {_ _} h => F.increasing h) hi
+end LocalExactExample
+
 section SimultaneousReduction
 open PCF PcfProject
 universe w₁₅
