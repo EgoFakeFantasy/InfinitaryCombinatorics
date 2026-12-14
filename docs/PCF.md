@@ -1222,6 +1222,10 @@ cof([μ]^{≤θ}, ⊆)≤L。这里不将逐个小支撑的谱界误充为全体
 
 `GeneratorBands.lean` 对有限严格递增谱标签，取当前生成元扣去所有更早的生成元。这些差层两两不交，但不要求原生成元互不相交。每个支持当前标签的集合都命中当前差层；由同一组生成元的光滑性与闭性，差层在原坐标内仍闭。标签是 μ 的前 n 个后继时，差层的任意子集在 μ 以上至多有当前标签。参见 [Gitik–Schindler–Shelah，定理 2.8](https://shelah.logic.at/files/199386/805.pdf#page=12)。
 
+### 同一条 club 上对齐全部后继层
+
+`SimultaneousCuts.lean` 把 [Gitik–Schindler–Shelah，定理 2.8](https://shelah.logic.at/files/199386/805.pdf#page=12) 的有限匹配写成三角排列。每个局部后继行在 club 上落入不高于本层的某个全局生成元。同时，每个全局差层在 club 上从下共尾于相应奇异切点，因此由该处 pp 的上界和闭性，捕获至少一个局部后继标签。不交性给单射，三角性迫使有限排列逐点不动。全程只需下方参与切点的 pp **上界**。
+
 ## 尾序尺度
 
 [ScalePoints](../InfinitaryCombinatorics/PCF/ScalePoints.lean) 在同一 universe 内分开尺度长度 X、坐标 I 和正规基数族 a。这里的比较是最终逐点严格小于。尺度要求每个截面都被某项最终严格支配。通常取 I 为奇异基数 κ 的共尾度，X 为 κ⁺。定理逐一列出对这些参数用到的条件。

@@ -2137,6 +2137,21 @@ example {I : Type w} {a : I → Cardinal.{w}} {B : I → Set I} {S : Set I}
   exact ⟨i,hi,hb.2⟩
 end GeneratorBandsExample
 
+section SimultaneousCutsExample
+open PCF PcfProject
+universe w
+example {δ μ : Cardinal.{w}} {k : Point δ → Cardinal.{w}}
+    (hd : δ.IsRegular) (hu : ℵ₀ < δ) (hg : StrictMono k) (hc : ContinuousBelow k)
+    (hb : ∀ i, k i < μ) (ht : ∀ ξ < μ, ∃ i, ξ < k i)
+    {S : Set (Point δ)} (hs : IsCofinal S) :
+    ∃ C : Set (Point δ), IsClub C ∧ ∀ i ∈ C, ∀ ξ < k i, ∃ z ∈ S, ξ < k z ∧ k z < k i := by
+  apply continuous_club_hits hd hu hg hc hb ht
+  intro ξ hξ
+  obtain ⟨i,hi⟩ := ht _ hξ
+  obtain ⟨j,hj,hl⟩ := hs i
+  exact ⟨j,hj,hi.trans_le (hg.monotone hl),hb _⟩
+end SimultaneousCutsExample
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w

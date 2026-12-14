@@ -103,6 +103,7 @@ import InfinitaryCombinatorics.PCF.StationarySuccessorTransfer
 import InfinitaryCombinatorics.PCF.FiniteNormalCover
 import InfinitaryCombinatorics.PCF.FiniteSuccessorProbes
 import InfinitaryCombinatorics.PCF.GeneratorBands
+import InfinitaryCombinatorics.PCF.SimultaneousCuts
 import InfinitaryCombinatorics.PCF.GammaInaccessibility
 import InfinitaryCombinatorics.PCF.StrictCovPP
 import InfinitaryCombinatorics.PCF.StrictCoverSpectrum
