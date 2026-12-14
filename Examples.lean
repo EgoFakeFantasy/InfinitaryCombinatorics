@@ -487,6 +487,24 @@ example (h : boundingNumber = 𝔠) (A : Set (Set ℕ)) (ha : R0.AlmostDisjoint 
   exact ⟨D,had,ht,hd,hcs,hk,hu.2⟩
 
 end GenericKatetovConsumers
+section TightObstructionConsumers
+open MADTheory Invariants
+
+example (h : boundingNumber < 𝔠) :
+    ∃ A : Set (Set ℕ), R0.AlmostDisjoint A ∧ #A < 𝔠 ∧
+      ∀ D, A ⊆ D → ¬ Tight D := by
+  obtain ⟨A,ha,hb,hn⟩ := tight_obstruction
+  exact ⟨A,ha,hb.trans_lt h,hn⟩
+
+example :
+    (∀ A : Set (Set ℕ), R0.AlmostDisjoint A → #A < 𝔠 →
+      ∃ D, A ⊆ D ∧ Tight D ∧ KatetovMaximal D) ↔
+    (∀ A : Set (Set ℕ), R0.AlmostDisjoint A → #A < 𝔠 →
+      ∃ D, A ⊆ D ∧ Tight D) :=
+  tight_katetov_generic_iff.trans tight_generic_iff.symm
+
+end TightObstructionConsumers
+
 section MadConstructions
 open MADTheory Invariants
 

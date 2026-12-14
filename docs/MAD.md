@@ -69,6 +69,12 @@
 
 在 `tight_katetov_extension` 中，`Orbit.tight_orbit_extension` 给出同一个族及全部生成元拉回；`uniform_of_generator_maps` 将其升级为每个正限制上的齐一性，再由 `Tight.maximal_iff_uniform` 得极大性。同一族大小 𝔠、完全可分；对可数列正集，可以挑一个成员留在并集内并与每一行无限相交。`Orbit.Covers.uniform` 独立给出引理 54。
 
+### Tight 扩张的精确门槛
+
+[tight 的泛存在，推论 3.4](https://doi.org/10.1017/jsl.2016.54) 与 [tight 且 Katětov 极大的泛存在，推论 58](https://doi.org/10.1017/jsl.2023.25) 分别为 `tight_generic_iff` 和 `tight_katetov_generic_iff`。二者都等价于 𝔟 = 𝔠。不把单个族的存在混同于所有小种子的可扩张性。
+
+`tight_obstruction_rows` 直接给出大小恰为 𝔟 的无限 AD 族及一列行。每一行在任意 AD 扩张中仍为正集，但没有一个生成理想成员能与所有行无限相交。关键是让每个阻断集在当前活动行覆盖到下一活动行的函数上界；删掉有限个例外后，选择子的运行最大值将支配整个无界族。这个必要性证明不依赖 Cohen 保持定理。
+
 ### 函数、谱与拓扑
 
 - [van Douwen 族](../InfinitaryCombinatorics/MAD/VanDouwen.lean) 在无额外基数假设下构造大小为 𝔠 的两两最终不同函数族。用未使用的函数作为储备，每步处理一个无穷定义域上的部分函数。[Graphs](../InfinitaryCombinatorics/MAD/Graphs.lean) 给出真正的子类型定义域表述，并证明加入竖列后函数图像构成 MAD 当且仅当原族满足 van Douwen 条件。
@@ -141,6 +147,12 @@ Construction in [Theorem 55](https://doi.org/10.1017/jsl.2023.25): under 𝔟 = 
 [Guzmán, Theorem 55](https://doi.org/10.1017/jsl.2023.25): `tight_katetov_generic` extends every infinite AD family of size < 𝔠 to a tight Katětov-maximal MAD family. Generic existence means extension of each small seed, not forcing genericity. Maximality means every MAD ideal above the result reduces back, not that the result lies above all MAD ideals.
 
 In `tight_katetov_extension`, `Orbit.tight_orbit_extension` supplies the family with all generator pullbacks. The criterion `uniform_of_generator_maps` yields uniformity on the actual positive restrictions, then `Tight.maximal_iff_uniform` yields maximality. The same family has size 𝔠, is completely separable and supplies one member inside the union meeting every row of a countable positive list infinitely often. Theorem `Orbit.Covers.uniform` gives the separate orbit criterion of Lemma 54.
+
+### Exact thresholds for generic tight extensions
+
+[`tight_generic_iff`, Corollary 3.4](https://doi.org/10.1017/jsl.2016.54) and [`tight_katetov_generic_iff`, Corollary 58](https://doi.org/10.1017/jsl.2023.25) both characterize 𝔟 = 𝔠. These are statements about extending every small seed, not the existence of one example.
+
+`tight_obstruction_rows` constructs an infinite AD seed of size exactly 𝔟 with fixed rows positive in every AD extension. No member of the resulting ideal can meet all rows infinitely. On each active row a blocker looks ahead to the function envelope on its next active row. After finitely many exceptional blockers have been removed, the running maximum of a selector would bound the original unbounded family. This direct necessity argument is independent of Cohen preservation.
 
 ### Functions, spectrum and topology
 
