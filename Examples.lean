@@ -1321,6 +1321,21 @@ example {B : Type w} [BooleanAlgebra B] {μ : Cardinal.{w}}
 
 end CCCLinkedExample
 
+section RevisedKnasterExample
+open PCF Forcing
+open scoped Ordinal
+universe w
+
+example {V I : Type w} {Q : I → Type w} [∀ i, Preorder (Q i)] {μ : Cardinal.{w}}
+    (hcc : ∀ i, CCC (Q i)) (hm : ℵ₀ ≤ μ) (hp : μ ^< (ℶ_ ω) = μ)
+    (hi : #I < ℶ_ ω) (hv : μ < (#V).ord.cof) (hb : #V ≤ 2 ^ μ) (f : V → ∀ i, Q i) :
+    ∃ T : Set V, #T = #V ∧ ∀ x ∈ T, ∀ y ∈ T, ∀ i, Compatible (f x i) (f y i) :=
+  revised_knaster_family hcc
+    (isStrongLimit_beth.mpr Ordinal.isSuccLimit_omega0.isSuccPrelimit)
+    (beth_zero.symm.trans_lt (beth_strictMono Ordinal.omega0_pos)) hm hp hi hv hb f
+
+end RevisedKnasterExample
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w

@@ -783,6 +783,12 @@ F : 𝒫(κ) × κ → κ，都有一条 p 满足 F(p ↾ s 的值域, p(s)) < p
 
 文件 `CCCLinked` 的 `PCF.ccc_linked`对应 [Shelah, Sh:575, Theorem 8.1(1)](https://arxiv.org/pdf/math/9508221#page=60) 和 [Abraham–Magidor, Thm 8.23](https://www.winterschool.eu/files/3-Cardinal_Arithmetic.pdf#page=80)：μ 无限且 μ^{<ℶ_ω} = μ，任意大小 ≤ 2^μ 的 ccc 布尔代数的非零元可用 μ 色联结。布尔代数本身无需完备。`linked_of_revised` 先在任意完备代数上对给定小子集按大小归纳，余终度 ≤ μ 时分段合并，否则由 `rich_stages` 在统一指数 σ 上生成小阶段，用 θ = 2^σ 应用 `linked_rich_layers`。这里 ℶ_ω 可换成任意不可数强极限 τ，须相应满足 μ^{<τ} = μ。`ccc_colour` 经正则锥映射把结论传给任意 ccc 预序的 ≤ 2^μ 个指定条件，不要求不同条件由不同锥表示或完备化的大小界。
 
+### 无大小限制的 Knaster 推论
+
+`RevisedKnaster` 的 `ccc_knaster` 对应 [Sh:575, Thm 8.1(2)](https://arxiv.org/pdf/math/9508221#page=60)：仍设 μ 无限且 μ^{<ℶ_ω} = μ，若 μ < λ ≤ 2^μ 且 λ 正则，则任意 ccc 布尔代数的每个大小 λ 的非零元集合都包含大小 λ 的联结子集。这里没有对整个代数的大小限制。
+
+`revised_knaster_family` 和 `revised_knaster_product` 允许把 ℶ_ω 换成任意不可数强极限 τ（相应有 μ^{<τ} = μ）、λ 换成满足 μ < cf λ 且 λ ≤ 2^μ 的奇异基数，并允许同时处理少于 τ 个 ccc 预序：将每个投影的颜色合成一个元组，再取有 λ 个指标的同色纤维。允许坐标重复，也不假设整个直积是 ccc。
+
 ## 尾序尺度
 
 [ScalePoints](../InfinitaryCombinatorics/PCF/ScalePoints.lean) 在同一 universe 内分开尺度长度 X、坐标 I 和正规基数族 a。这里的比较是最终逐点严格小于。尺度要求每个截面都被某项最终严格支配。通常取 I 为奇异基数 κ 的共尾度，X 为 κ⁺。定理逐一列出对这些参数用到的条件。
