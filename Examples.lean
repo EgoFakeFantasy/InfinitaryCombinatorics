@@ -820,3 +820,27 @@ example {I : Type} (big : ℵ₁ < #I) (pow : #I ^ ℵ₀ = #I) (ch : (𝔠 : Ca
     Cohen.independence big.le pow⟩
 
 end CohenMADConsumers
+
+section BoundingMadConsumers
+open InfinitaryCombinatorics.Forcing
+
+example (κ : Cardinal) : MADValue Prop κ ↔ κ = MADTheory.almostDisjointnessNumber :=
+  prop_mad
+
+example {B : Type} [CompleteBooleanAlgebra B] [Nontrivial B] {κ μ : Cardinal}
+    (b : BoundingValue PartitionName PartitionName (leStar (B := B)) κ)
+    (a : MADValue B μ) : κ ≤ μ :=
+  bounding_le_madValue b a
+
+example {h : ℕ → ℕ} (grow : Localizer.Grows h) (ch : (𝔠 : Cardinal.{0}) = ℵ₁) :
+    MADValue (Localizer.Algebra h) ℵ₁ :=
+  (Localizer.sigmaLinked grow).knaster.ccc.mad_ch (Localizer.size h) ch
+
+example {I : Type} (size : #I = 𝔠) (bc : Invariants.boundingNumber = 𝔠) :
+    DominatingValue InfiniteName (fun _ => True)
+      (splits (B := Random.Product.Algebra I)) ℵ₁ ∧
+    MADValue (Random.Product.Algebra I) 𝔠 :=
+  ⟨Random.Product.splitting (aleph_one_le_continuum.trans size.ge),
+    Random.Product.mad size bc⟩
+
+end BoundingMadConsumers

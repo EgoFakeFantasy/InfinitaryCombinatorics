@@ -192,6 +192,20 @@ For κ = |I| ≥ ℵ₁ take the measure algebra of the product of I copies of t
 [Distinct coordinates](../InfinitaryCombinatorics/Forcing/RandomDistinct.lean) use the null diagonal. [Counting cylinders](../InfinitaryCombinatorics/Forcing/RandomCounting.lean) bounds all subset names. No regularity of κ is used. [Product.separation](../InfinitaryCombinatorics/Forcing/RandomSeparation.lean) takes κ = 2^𝔠 in the ground universe and proves 𝔡 < 𝔯 in Boolean semantics without CH.
 对角线零测给出连续统下界，柱集生成的 σ 代数给出上界。κ 可为奇异基数。取基模型的 2^𝔠 得到布尔值意义的严格分离，尚需对象理论解释才能得到句法相对一致性。
 
+## Bounding and almost disjointness · 无界数与几乎不交数
+
+[Ground comparison](../InfinitaryCombinatorics/Forcing/MadGround.lean) proves uniqueness over nontrivial algebras and `MADValue Prop κ ↔ κ = almostDisjointnessNumber`. In particular, disjointness of distinct indices forces injectivity of the two-valued enumeration.
+在非平凡布尔代数中取值唯一。在二值代数上恢复原生的几乎不交数，互异指标的几乎不交性排除了重复计数。
+
+[The lower bound](../InfinitaryCombinatorics/Forcing/MadLower.lean) works with arbitrary full names over a complete Boolean algebra. Take a countable subsequence of a small infinite AD family. For each member encode where its intersections with the subsequence end, ignoring its own index. A common eventual bound allows one choice per row beyond these cutoffs. A finite decision takes care of the initial exceptions. Thus `bounding_le_madValue` gives 𝔟 ≤ 𝔞.
+在任意完备布尔代数的名称上，从小的无穷几乎不交族中选可数子列。给每个成员记录它与子列各项的交集截止位置，跳过它自己所在的坐标。取共同最终上界后逐行选点，有限例外由加强条件处理。这给出 𝔟 ≤ 𝔞。
+
+[The extension step](../InfinitaryCombinatorics/Forcing/MadExtension.lean) uses the scheduled subset on the region where it is infinite and orthogonal to the current family. Elsewhere it uses the lower-bound construction. [Transfinite recursion](../InfinitaryCombinatorics/Forcing/MadValues.lean) starts with a countably infinite AD family. If 𝔟 has value κ and there are at most κ subset names, the resulting MAD family witnesses 𝔞 = κ. In particular, ground CH gives 𝔞 = ℵ₁ after any nonempty ccc forcing of size at most the old continuum.
+每个阶段仅在待处理的集合无穷且与此前各成员几乎不交的区域使用它，其他区域用下界证明构造的新成员补足。从可数无穷几乎不交族出发沿初始序数递归。若无界数为 κ 且子集名称总数至多为 κ，就得到 𝔞 = κ。基模型满足 CH 时，对大小不超过原连续统的非空 ccc 力迫可直接应用。
+
+In a random product with as many factors as the old continuum, the ground assumption **ℵ₁ < 𝔟 = 𝔠** gives **𝔰 = ℵ₁ < 𝔞 = 𝔟 = 𝔠**. The proof constructs a new family of names. It requires no indestructibility assumption about a specified ground MAD family.
+对因子数等于原连续统的随机乘积，在基模型满足 ℵ₁ < 𝔟 = 𝔠 时得到上述严格分离。证明在布尔代数内构造名称族，无需假定某个基模型 MAD 族保持极大性。
+
 ## Ultrafilters and independence · 超滤与独立族
 
 The same computation applies to both Cohen and random products for κ ≥ ℵ₁ with κ^ℵ₀ = κ, giving **𝔯 = 𝔲 = 𝔦 = 𝔠 = κ** in Boolean name semantics. The calculation needs a common splitter for every list of fewer than κ infinite names and at most κ subset names. It uses no regularity assumption on κ.
