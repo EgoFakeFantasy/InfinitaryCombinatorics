@@ -1118,6 +1118,10 @@ cof([μ]^{≤θ}, ⊆)≤L。这里不将逐个小支撑的谱界误充为全体
 
 `NormalPseudopowers.lean` 对应 [Eisworth, §4 定义 4.8 及定理 2 的 (2) = (3)](https://arxiv.org/pdf/2611.17157#page=14)。`NormalRep κ ν τ` 允许重复正则标签，给出 κ 上正规理想下趋于 ν 且真共尾度为 τ 的列。`NormalRep.cof_eq` 由表示推出 cf ν = κ。`tcf_thin` 为每个标签留一个坐标并记住推前映射；`NormalPossible.extract` 将正支撑拉回，在 κ 本身上局部化原正规理想，只在支撑外填值，并不要求推前保正规性。对不可数正则 κ < λ，`normalSpectrum_eq` 将大小至多 κ 的非空正则子集上的正规谱上确界算成 λ 加上 κ < ν ≤ λ、cf ν = κ 处的正规伪幂上确界。
 
+### 对角覆盖的乘积下界
+
+`DiagonalSpectrum.lean` 对应 [Eisworth, §4 定义 4.9 与定理 2 的 (2) ≤ (4) ≤ (1)](https://arxiv.org/pdf/2611.17157#page=15)。`DiagonalCoverBound` 使用大小**恰为** κ 的块，对每个 g : κ → X 选择一个 κ 长列，要求除去非驻集后每个位置 z 都由某个严格较早的块覆盖。`diagonalCoverBound_iff` 证明等价的正规理想判据，并以固定 κ 元集补齐所有小块。`DiagonalCoverBound.cofinal` 对每个块只取一个截面，统一服务所有拉回列。`normalSpectrum_product_le` 在整个正则区间的任意枚举上给出另一侧不等式，不假定整个区间渐进。
+
 ## 尾序尺度
 
 [ScalePoints](../InfinitaryCombinatorics/PCF/ScalePoints.lean) 在同一 universe 内分开尺度长度 X、坐标 I 和正规基数族 a。这里的比较是最终逐点严格小于。尺度要求每个截面都被某项最终严格支配。通常取 I 为奇异基数 κ 的共尾度，X 为 κ⁺。定理逐一列出对这些参数用到的条件。

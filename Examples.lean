@@ -1820,6 +1820,19 @@ example {κ L : Cardinal.{w}} (hk : κ.IsRegular) (hu : ℵ₀ < κ) (hL : κ < 
   exact max_eq_left (csSup_le' fun _ ⟨_,hν,hv,hc,he⟩ => he.trans_le (h _ hν hv hc))
 end NormalPseudopowersExample
 
+section DiagonalSpectrumExample
+open PCF PcfProject
+universe w
+example {κ : Cardinal.{w}} {X : Type w}
+    (hk : κ.IsRegular) (hu : ℵ₀ < κ) (hx : κ ≤ #X)
+    {a : Point κ → Cardinal.{w}} {τ : Cardinal.{w}} (ht : NormalPossible a τ)
+    (hr : ∀ i, (a i).IsRegular) (ha : ∀ i, κ < a i) (hb : ∀ i, a i ≤ #X) :
+    τ ≤ diagonalCov X κ := by
+  have hc : DiagonalCoverBound X κ (diagonalCov X κ) := (diagonalCov_spec X hk hu hx).1
+  obtain ⟨D,hD,hd⟩ := hc.cofinal hr ha hb
+  exact ((hd id (Set.mem_univ _)).lower hk hu ht).trans hD
+end DiagonalSpectrumExample
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w
