@@ -1092,6 +1092,10 @@ cof([μ]^{≤θ}, ⊆)≤L。这里不将逐个小支撑的谱界误充为全体
 
 `ExtendsImage.restrict` 对任意正集限制保留“扩张某个像”的性质，像映射落在正集外的点一律送到正集中的同一个固定点；不假设原映射本来落在正集。`ImagePossible.map` 则沿标签保持且纤维小的映射传递同一个真余终数。
 
+### 指定理想的伪幂与小乘积谱
+
+`ImageRepresentations.lean` 对应 [Eisworth, §5](https://arxiv.org/pdf/2611.17157#page=18) 定义 5.5 及定理 3 的 (2)=(3)≤(4)。给定真理想 A（底集 Y），#Y ≤ κ < L，κ 无限，`imageSpectrum_eq` 计算区间 (κ,L] 中大小 ≤ κ 的正则基数集的允许真共尾度总上确界：L 加上所有 κ < ν ≤ L、σ ≤ cf ν ≤ #Y 的奇异 ν 的 `imagePP A ν σ` 的上确界。每次表示保留原 A 的像扩张要求和互异标签。复用 `extract_gamma_support` 抽出实际正支集，旧 `extract_gamma` 合同不变。`imageSpectrum_product_le` 允许全区间乘积本身不渐进。本模块不假定或推出覆盖细化的一般上界。
+
 ## 尾序尺度
 
 [ScalePoints](../InfinitaryCombinatorics/PCF/ScalePoints.lean) 在同一 universe 内分开尺度长度 X、坐标 I 和正规基数族 a。这里的比较是最终逐点严格小于。尺度要求每个截面都被某项最终严格支配。通常取 I 为奇异基数 κ 的共尾度，X 为 κ⁺。定理逐一列出对这些参数用到的条件。

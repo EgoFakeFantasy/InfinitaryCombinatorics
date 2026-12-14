@@ -1724,6 +1724,18 @@ example {I X Y : Type w} {A : Ideal Y} {a : I → Cardinal.{w}} {σ κ τ : Card
     (imageCov_spec A X ht hs).1).product_le hr ha hb hs)
 end ImageCoveringExample
 
+section ImageRepresentationsExample
+open PCF PcfProject
+universe w
+example {B Y : Type w} {A : Ideal Y} {b : B → Cardinal.{w}} {L σ κ : Cardinal.{w}}
+    (hj : A.IsProper) (hk : ℵ₀ ≤ κ) (ht : #Y ≤ κ) (hl : κ < L) (hs : 1 < σ)
+    (hr : ∀ i, (b i).IsRegular) (hb : ∀ i, κ < b i)
+    (hall : ∀ ρ, ρ.IsRegular → κ < ρ → ρ ≤ L → ρ ∈ Set.range b) :
+    L + sSup (ImageValues A L κ σ) ≤ imageCofinality A b σ := by
+  rw [← imageSpectrum_eq hj hk ht hl]
+  exact csSup_le' fun _ h => imageSpectrum_product_le h hr hb hall hs
+end ImageRepresentationsExample
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w

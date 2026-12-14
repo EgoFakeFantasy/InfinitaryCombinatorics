@@ -77,6 +77,7 @@ import InfinitaryCombinatorics.PCF.FixedUniversality
 import InfinitaryCombinatorics.PCF.SparseObstructions
 import InfinitaryCombinatorics.PCF.ImageCofinality
 import InfinitaryCombinatorics.PCF.ImageCovering
+import InfinitaryCombinatorics.PCF.ImageRepresentations
 import InfinitaryCombinatorics.PCF.GammaInaccessibility
 import InfinitaryCombinatorics.PCF.StrictCovPP
 import InfinitaryCombinatorics.PCF.StrictCoverSpectrum
