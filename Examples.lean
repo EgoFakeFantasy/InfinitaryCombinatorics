@@ -289,6 +289,23 @@ end CoveringConsumers
 section MadConstructions
 open MADTheory Invariants
 
+-- Arbitrary analytic family, arbitrary positive set, literal containment.
+example {A : Set (Set ℕ)} (ha : ADFamily A)
+    (han : MeasureTheory.AnalyticSet {z : ℕ → Bool | {n | z n = true} ∈ A})
+    {s : Set ℕ} (hs : ¬ ∃ F : Set (Set ℕ), F.Finite ∧ F ⊆ A ∧
+      (s \ ⋃ a ∈ F, a).Finite) :
+    ∃ t ⊆ s, t.Infinite ∧ (∀ a ∈ A, (t ∩ a).Finite) ∧ t ∉ A ∧ ADFamily (insert t A) := by
+  obtain ⟨t,ht,hi,ho⟩ := (analytic_nowhereMAD ha han).2 s hs
+  exact ⟨t,ht,hi,ho,fun h => hi (by simpa using ho t h),ad_insert_orthogonal ha hi ho⟩
+
+-- Independent closed-projection input and the original maximality predicate.
+example {A : Set (Set ℕ)} (ha : A.Infinite) (had : ADFamily A)
+    (T : Set ((ℕ → Bool) × (ℕ → ℕ))) (ht : IsClosed T)
+    (hp : ∀ z, {n | z n = true} ∈ A ↔ ∃ y, (z,y) ∈ T) :
+    ¬ ∀ t : Set ℕ, t.Infinite → ∃ a ∈ A, (t ∩ a).Infinite := by
+  have han := (adCodes_analytic_iff_closed_projection (A := A)).mpr ⟨T,ht,hp⟩
+  exact fun h => not_mad_of_analytic han ⟨⟨ha,had⟩,h⟩
+
 example (h : R0.splittingNumber ≤ almostDisjointnessNumber) :
     ∃ A, CompletelySeparable A ∧ MAD A ∧ #A = 𝔠 := by
   obtain ⟨A,hs,hm⟩ := completely_separable_of_s_le_a h

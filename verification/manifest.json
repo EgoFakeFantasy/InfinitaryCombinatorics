@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-12-14T01:00:49.2356200Z",
+  "checked_at_utc": "2026-12-14T01:12:07.4465461Z",
   "lean_toolchain": "leanprover/lean4:v4.30.0",
   "mathlib_revision": "c5ea00351c28e24afc9f0f84379aa41082b1188f",
   "build": "passed",
@@ -7,9 +7,9 @@
   "unfolded_R0_statements": "passed",
   "formalization_statements": "passed",
   "axiom_audit": "passed",
-  "declarations": 4855,
-  "theorem_constants": 3490,
-  "library_modules": 341,
+  "declarations": 4871,
+  "theorem_constants": 3502,
+  "library_modules": 342,
   "permitted_axioms": [
     "propext",
     "Classical.choice",
@@ -19,12 +19,12 @@
   "whitespace_scan": "passed",
   "module_coverage": "passed",
   "base_import_isolation": "passed",
-  "base_modules": 264,
+  "base_modules": 265,
   "R0_snapshot_hashes": "unchanged",
   "source_hashes": [
     {
       "path": "Audit.lean",
-      "sha256": "4b942c008bb0750a8f7c8274ad12d76865f676757b4651060c90e871872d7e70"
+      "sha256": "7903c67e911d751d6f4326555a475e5adb39b1aa8221f87e553fbfdf8d94ef2b"
     },
     {
       "path": "CheckFormalizations.lean",
@@ -32,7 +32,7 @@
     },
     {
       "path": "Examples.lean",
-      "sha256": "92283af6870e530e66bcf2dc43b695c9638aedab61553d045f1ba36483b4a2b6"
+      "sha256": "9b67295511e4acb9bc66be19e6a8aabf6166a8f6bb09bff11efadcb470683e52"
     },
     {
       "path": "Formalizations.lean",
@@ -164,7 +164,7 @@
     },
     {
       "path": "InfinitaryCombinatorics.lean",
-      "sha256": "ef7e6adc0809388c56b824135c01525b891df0b13379ca98d097b8c2f71acf72"
+      "sha256": "83a07e180f24bfae6b3073b138e09db5834320bffbd49c88665395f03e04bb69"
     },
     {
       "path": "InfinitaryCombinatorics/AlmostContainment.lean",
@@ -729,6 +729,10 @@
     {
       "path": "InfinitaryCombinatorics/MAD/Abundance.lean",
       "sha256": "cd1c109142ccc5b8ab659806b831b4ffcf722e971dc290af37ec9f1db8b4bee7"
+    },
+    {
+      "path": "InfinitaryCombinatorics/MAD/Analytic.lean",
+      "sha256": "c764427b8d832901d2ac49f7a5471f7410230a682e825364d34bdde61c7d9467"
     },
     {
       "path": "InfinitaryCombinatorics/MAD/BlockSplitting.lean",
