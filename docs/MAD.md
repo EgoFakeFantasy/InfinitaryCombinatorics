@@ -439,6 +439,13 @@ Boolean 覆盖不必是逐点覆盖；每一层漏掉的点单独证为至多可
 - [Simon](../InfinitaryCombinatorics/MAD/Simon.lean) 证明 [Simon 1980，第 751–753 页](https://dml.cz/handle/10338.dmlcz/106040) 的定理与末尾附注（另见 Hrušák 定理 46）。给任一 MAD 与任一理想正集，找到更小的正集，使它上面的无限迹能分成两个 nowhere MAD 族。先在原族用某个坐标染色，取迹后保留该颜色，不要求此坐标仍在限制集内。结论保留真实子类型，再经双射搬回 ω；**不**宣称原 MAD 本身一定可分割。
 - [FranklinSquare](../InfinitaryCombinatorics/MAD/FranklinSquare.lean) 对任意并成 MAD 的两族证明其紧化乘积不满足 Fréchet–Urysohn（Hrušák 命题 15）。对角自然点的闭包包含 (∞,∞)，但没有对角序列收敛到它。将 Simon 反例的两紧化取拓扑和，得到一个紧 Hausdorff Fréchet–Urysohn 空间，其平方不是 Fréchet–Urysohn。无 CH 假设。
 
+### 密度零族对 Fσ 理想的延拓
+
+[Brendle–Guzmán–Hrušák–Raghavan，推论 52](https://arxiv.org/pdf/2206.14936#page=17)。
+`SetIdeal.SparsePackets.zero` 从尾部间距控制前缀比，`diagonal` 允许逐步取任意大有限包。
+`SetIdeal.FSigma.sparse_image` 同时决定全部剩余类的逆像，并模有限避开给定可数族的逆像。
+`not_densityZero` 排除 Katětov 约化；`density_extension` 在密度零理想内对给定映射延拓原有可数 AD 族。若单点纤维为正，则小集见证可以有限。不要求 CH 或单射。
+
 ### 非空闭集的 Vietoris 超空间
 
 - [Vietoris](../InfinitaryCombinatorics/MAD/Vietoris.lean) → [PsiBlocks](../InfinitaryCombinatorics/MAD/PsiBlocks.lean) → [VietorisTrace](../InfinitaryCombinatorics/MAD/VietorisTrace.lean) → [VietorisDiagonal](../InfinitaryCombinatorics/MAD/VietorisDiagonal.lean)。`Exp X` 采用 mathlib 幂集 Vietoris 拓扑诱导的子空间拓扑，对象为全部非空闭集，不限紧集。`Pseudocompact` 要求每个连续实函数有界。
@@ -930,6 +937,13 @@ The proof follows [Schrittesser, §§2–3](https://arxiv.org/pdf/1703.01806#pag
 - The a.d.-space of [Corral–Hrušák §2](https://www.matmor.unam.mx/~michael/preprints_files/FrechetAD.pdf#page=4) is **ω ∪ {∞}**. On this subspace even sequentiality is equivalent to nowhere MAD. Both spaces are Fréchet–Urysohn for AD families covered by fewer than 𝔥 analytic blocks.
 - [Simon](../InfinitaryCombinatorics/MAD/Simon.lean) proves [Simon (1980), pp. 751–753](https://dml.cz/handle/10338.dmlcz/106040), theorem and closing remark (also Hrušák, Theorem 46). Below every positive set of a MAD ideal, some positive restriction can be partitioned into two nowhere MAD families. The bit colors original members; that coordinate need not survive restriction. Prove the result on the true trace carrier before transporting it to ω. Not every whole MAD family is asserted partitionable.
 - [FranklinSquare](../InfinitaryCombinatorics/MAD/FranklinSquare.lean) proves the obstruction for the product whenever the union is MAD (Hrušák, Proposition 15). The closure of the natural diagonal contains (∞,∞) but no sequence from that diagonal converges to it. The topological sum of Simon's two compacta gives a compact Hausdorff Fréchet–Urysohn space whose square is not Fréchet–Urysohn. No CH is used.
+
+### Density-zero extensions against Fσ ideals
+
+[Brendle–Guzmán–Hrušák–Raghavan, Corollary 52](https://arxiv.org/pdf/2206.14936#page=17).
+`SetIdeal.SparsePackets.zero` bounds the prefix ratios by eventual spacings, and `diagonal` allows an arbitrary finite packet at each stage.
+`SetIdeal.FSigma.sparse_image` decides every residue class on inverse images. The same countable diagonal avoids all earlier inverse images.
+`not_densityZero` excludes the Katětov reduction; `density_extension` extends the given countable AD family in the density-zero ideal against the given test. If a fibre is positive, the small-set witness may be finite. No CH or injectivity is assumed.
 
 ### Vietoris hyperspaces of nonempty closed sets
 

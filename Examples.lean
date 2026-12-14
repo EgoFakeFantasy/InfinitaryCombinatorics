@@ -3268,6 +3268,9 @@ example (h : (𝔠 : Cardinal.{0}) = ℵ₁) :
     ∃ A : Set (Set ℕ), WeaklyTight A ∧ ¬ PlusRamsey A := by
   obtain ⟨A,_,hw,hn⟩ := weakly_tight_not_plus_ramsey_ch h
   exact ⟨A,hw,hn⟩
+example {J : SetIdeal ℕ} (h : J.FSigma) (p : J.Admissible) :
+    ¬ SetIdeal.Katetov SetIdeal.densityZero J :=
+  h.not_densityZero p
 section MadConstructions
 open MADTheory Invariants
 

@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-12-14T16:19:48.5995437Z",
+  "checked_at_utc": "2026-12-14T16:47:08.8890084Z",
   "lean_toolchain": "leanprover/lean4:v4.30.0",
   "mathlib_revision": "c5ea00351c28e24afc9f0f84379aa41082b1188f",
   "build": "passed",
@@ -7,9 +7,9 @@
   "unfolded_R0_statements": "passed",
   "formalization_statements": "passed",
   "axiom_audit": "passed",
-  "declarations": 9019,
-  "theorem_constants": 6560,
-  "library_modules": 688,
+  "declarations": 9031,
+  "theorem_constants": 6571,
+  "library_modules": 690,
   "permitted_axioms": [
     "propext",
     "Classical.choice",
@@ -19,11 +19,11 @@
   "whitespace_scan": "passed",
   "module_coverage": "passed",
   "base_import_isolation": "passed",
-  "base_modules": 609,
+  "base_modules": 611,
   "R0_snapshot_hashes": "unchanged",
   "source_hashes": [
     {
-      "sha256": "3179dcbf0ddd2cf38b69d26f4136684eb1a86a5d81e96f770ae762b762ae0ab3",
+      "sha256": "95a9d1cf6d43c2d3315699128be57bb2fc487ed5d4733768ba99b251bfba6ea0",
       "path": "Audit.lean"
     },
     {
@@ -31,7 +31,7 @@
       "path": "CheckFormalizations.lean"
     },
     {
-      "sha256": "e1bc28754d434c37a53ccffc184da744ed1ead4f85c1bfd3b148cb3b519c023f",
+      "sha256": "3ec71b3214b0f8078e3051a84112a1e2269d030ca7b8796c648adef4dbc8c3f5",
       "path": "Examples.lean"
     },
     {
@@ -171,7 +171,7 @@
       "path": "Formalizations/Roitman/NonFI.lean"
     },
     {
-      "sha256": "cc919e009feda4b005e0ad9472c4b1ad53fa38f93912dfba26d2bb9568d7d94d",
+      "sha256": "a36a9eea3234c7539b9fcbe08673f62059b074d3ce61124bf2e75bc13ed69ed7",
       "path": "InfinitaryCombinatorics.lean"
     },
     {
@@ -1305,6 +1305,14 @@
     {
       "sha256": "5c3c278a2c038e68189e1d4eb60f049fa4b2d071c910e787346faf0d654ed47a",
       "path": "InfinitaryCombinatorics/MAD/Completion.lean"
+    },
+    {
+      "sha256": "5ee416b4cbdd32b87e365575468f7cea999306d02c88401222b54cfa4b810aec",
+      "path": "InfinitaryCombinatorics/MAD/DensityLaflamme.lean"
+    },
+    {
+      "sha256": "449c7deb6bd2951a6b8a7855fbf2443f6a60818add136c17982d73a8e7b5c6a1",
+      "path": "InfinitaryCombinatorics/MAD/DensityPackets.lean"
     },
     {
       "sha256": "de4d3cd2787cdc3f44f38ac100d4a1c093d6e37151bda67a027f294430cee3bc",
