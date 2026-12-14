@@ -306,6 +306,26 @@ example : ∃ F : Set (ℕ → ℕ), MeasurableSet F ∧ #F = 𝔠 ∧ F.Pairwis
 
 end BorelMEDConsumers
 
+section ClosedMEDConsumers
+open MADTheory Invariants
+
+example {F : Set (ℕ → ℕ)} (h : MeasurableSet F) :
+    ∃ R : Set ((ℕ → ℕ) × (ℕ → ℕ)), IsClosed R ∧ (∀ x, x ∈ F ↔ ∃ y, (x,y) ∈ R) ∧
+      ∀ x y z, (x,y) ∈ R → (x,z) ∈ R → y = z :=
+  BorelMED.ClosedWitness.of_borel h
+
+example {F : Set (ℕ → ℕ)} (h : MaximalED F) (hb : MeasurableSet F) :
+    ∃ G : Set (ℕ → ℕ), IsClosed G ∧ G.Pairwise ED ∧ #G = #F := by
+  obtain ⟨G,hc,hm,he⟩ := closed_lift_maximalED h hb
+  exact ⟨G,hc,hm.1,he⟩
+
+example : ∃ F : Set (ℕ → ℕ), IsClosed F ∧ #F = 𝔠 ∧ F.Pairwise ED ∧
+    ∀ f : ℕ → ℕ, ∃ g ∈ F, {n | f n = g n}.Infinite := by
+  obtain ⟨F,hc,hm,he⟩ := exists_closed_maximalED
+  exact ⟨F,hc,he,hm.1,hm.2⟩
+
+end ClosedMEDConsumers
+
 section MadConstructions
 open MADTheory Invariants
 

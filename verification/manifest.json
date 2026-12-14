@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-12-14T03:52:00.4299315Z",
+  "checked_at_utc": "2026-12-14T03:57:51.1330998Z",
   "lean_toolchain": "leanprover/lean4:v4.30.0",
   "mathlib_revision": "c5ea00351c28e24afc9f0f84379aa41082b1188f",
   "build": "passed",
@@ -7,9 +7,9 @@
   "unfolded_R0_statements": "passed",
   "formalization_statements": "passed",
   "axiom_audit": "passed",
-  "declarations": 5033,
-  "theorem_constants": 3639,
-  "library_modules": 365,
+  "declarations": 5075,
+  "theorem_constants": 3669,
+  "library_modules": 367,
   "permitted_axioms": [
     "propext",
     "Classical.choice",
@@ -19,11 +19,11 @@
   "whitespace_scan": "passed",
   "module_coverage": "passed",
   "base_import_isolation": "passed",
-  "base_modules": 288,
+  "base_modules": 290,
   "R0_snapshot_hashes": "unchanged",
   "source_hashes": [
     {
-      "sha256": "574b3fe401ec74b08544845c7f9664860bb927767f88b2da300711e9e145f4b2",
+      "sha256": "679328a5af3f22a2029ca8c0acdf2a645583fe9041e85e3594911083f33aacee",
       "path": "Audit.lean"
     },
     {
@@ -31,7 +31,7 @@
       "path": "CheckFormalizations.lean"
     },
     {
-      "sha256": "f0554ec13aa848607469cb074aba6587dbfc3b08783514002427d7f2f73d3fad",
+      "sha256": "5a389bc14b41ebaeafa6ca321ccfd66a2ae802c9b2f01b67b9ea6e1fd5fb1f98",
       "path": "Examples.lean"
     },
     {
@@ -163,7 +163,7 @@
       "path": "Formalizations/Roitman/NonFI.lean"
     },
     {
-      "sha256": "c274800e9b718125af508c88587a3d23ef21043faafce160e911a3ac1d2b41d9",
+      "sha256": "f37edce0098f2402cb920e838720a3053e9ed77ea5af879c8a34080135193da8",
       "path": "InfinitaryCombinatorics.lean"
     },
     {
@@ -825,6 +825,14 @@
     {
       "sha256": "0cf0a7f843cc3bc2909d2967b17826c8f6d4faf4c5faba0d3942742d45d8c6be",
       "path": "InfinitaryCombinatorics/MAD/BorelMED.lean"
+    },
+    {
+      "sha256": "a0f43da9749148575f82ab22449c41e2a746c7cbfc2ec176ad1fcebb34c5fb13",
+      "path": "InfinitaryCombinatorics/MAD/ClosedMED.lean"
+    },
+    {
+      "sha256": "0da467bc8d708cfb4d6b6b702f2a9f1da5d99a65a182d9d10f670b8ae5797ff9",
+      "path": "InfinitaryCombinatorics/MAD/ClosedWitness.lean"
     },
     {
       "sha256": "0690f8f7bd8aca905b0f78640cfa4cb1bfce1b1aebb5477b948e0b4eb233d772",

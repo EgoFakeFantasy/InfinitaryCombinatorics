@@ -25,6 +25,12 @@
 
 证明采用 [Schrittesser，§§2–3](https://arxiv.org/pdf/1703.01806#page=4) 的末端点构造。`EDCoherence` 给每个实数分配几乎不交的奇数地址。若末端点有限，`BorelMED.untangled` 沿递增相容链拼出同一分支；若末端点无限，它们与任何前缀编码至多一致一次。`BorelMED.modify` 只在后一种情形修改末端点。偶数地址仍可读回输入，故可用 Lusin–Souslin 定理证明像集为 Borel 集。不主张有效 Borel 等级或无选择公理的元理论结论。
 
+### 从 Borel 族到同势闭族
+
+`MADTheory.closed_lift_maximalED` 把任意 Borel 极大最终不同函数族提升为同势的闭极大最终不同函数族；`exists_closed_maximalED` 给出大小为 𝔠 的实例。这里的闭性是 Baire 空间的乘积拓扑闭性。
+
+`ClosedWitness.of_borel` 先给 Borel 集建立闭关系，每个非空纤维恰含一个见证。可数并用首次成功的指标保证唯一。随后借用 [Schrittesser §4，Lemma 4.1](https://arxiv.org/pdf/1703.01806#page=6) 的奇偶编码思路：偶数位保留原函数以保证极大性，奇数位编码函数与见证的成对前缀。连续左逆证明编码像闭；不同函数的有限分歧前缀排除后续奇数位相等。此处不主张逐级计算有效 Borel 复杂度。
+
 ### 函数、谱与拓扑
 
 - [van Douwen 族](../InfinitaryCombinatorics/MAD/VanDouwen.lean) 在无额外基数假设下构造大小为 𝔠 的两两最终不同函数族。用未使用的函数作为储备，每步处理一个无穷定义域上的部分函数。[Graphs](../InfinitaryCombinatorics/MAD/Graphs.lean) 给出真正的子类型定义域表述，并证明加入竖列后函数图像构成 MAD 当且仅当原族满足 van Douwen 条件。
@@ -53,6 +59,12 @@ For 𝔰 ≤ 𝔞, use a sequence of 𝔰 positive splitters. Each old member ru
 `MADTheory.exists_borel_maximalED` gives a Borel maximal eventually different family of size 𝔠 in Baire space, the existence conclusion of [Horowitz–Shelah, Theorem 1](https://arxiv.org/abs/1605.07123). Maximality tests **total** functions, not every infinite partial function.
 
 The proof follows [Schrittesser, §§2–3](https://arxiv.org/pdf/1703.01806#page=4). `EDCoherence` assigns almost disjoint sets of odd addresses. With finitely many terminal addresses, `BorelMED.untangled` assembles one branch along an increasing chain of compatible codes. Infinitely many terminal addresses have at most one agreement with any prefix code. Only in the latter case does `BorelMED.modify` change those addresses. Even coordinates still recover the input; Lusin–Souslin gives Borelness of the actual range. No effective Borel rank or choice-free metatheoretic statement is claimed.
+
+### From a Borel MED family to a closed family of the same size
+
+`MADTheory.closed_lift_maximalED` takes any Borel maximal eventually different family to a closed one of the same cardinality. `exists_closed_maximalED` specializes this to size 𝔠. Closed means closed in Baire space with its product topology.
+
+`ClosedWitness.of_borel` represents a Borel set by a closed relation with exactly one witness in every nonempty fibre. Countable unions use the least successful index. Following the parity coding idea in [Schrittesser §4, Lemma 4.1](https://arxiv.org/pdf/1703.01806#page=6), even coordinates preserve maximality and odd ones encode both prefixes. A continuous left inverse proves closedness of the image; any differing digit rules out all sufficiently late odd agreements. This direct topological proof does not assert the source's effective rank reductions.
 
 ### Functions, spectrum and topology
 
