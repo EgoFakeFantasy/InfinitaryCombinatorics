@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-12-14T06:44:31.4643230Z",
+  "checked_at_utc": "2026-12-14T06:50:03.5751207Z",
   "lean_toolchain": "leanprover/lean4:v4.30.0",
   "mathlib_revision": "c5ea00351c28e24afc9f0f84379aa41082b1188f",
   "build": "passed",
@@ -7,9 +7,9 @@
   "unfolded_R0_statements": "passed",
   "formalization_statements": "passed",
   "axiom_audit": "passed",
-  "declarations": 5623,
-  "theorem_constants": 4108,
-  "library_modules": 372,
+  "declarations": 5635,
+  "theorem_constants": 4117,
+  "library_modules": 373,
   "permitted_axioms": [
     "propext",
     "Classical.choice",
@@ -19,12 +19,12 @@
   "whitespace_scan": "passed",
   "module_coverage": "passed",
   "base_import_isolation": "passed",
-  "base_modules": 295,
+  "base_modules": 296,
   "R0_snapshot_hashes": "unchanged",
   "source_hashes": [
     {
       "path": "Audit.lean",
-      "sha256": "d283b10b8079cea58efa136e9c6fad916e365b1d20a6498f3ebb56bf57bd8764"
+      "sha256": "3ec76361b3d35d8de8c8189d10bbb05ca614ccf93bf06e863a33d8fdc3d13b52"
     },
     {
       "path": "CheckFormalizations.lean",
@@ -32,7 +32,7 @@
     },
     {
       "path": "Examples.lean",
-      "sha256": "10754341a4a6b993a86d891a33b10409d8dec2c442c7c0aba27da89e05dfc78c"
+      "sha256": "42e1c25d8a6c2fd0f1dcac6b5fda0ba7ae00521c3c91ec41e5483dbdc8af722e"
     },
     {
       "path": "Formalizations.lean",
@@ -604,7 +604,7 @@
     },
     {
       "path": "InfinitaryCombinatorics/PCF.lean",
-      "sha256": "e0da7249be45fd74dc95c262b982a14636f80622fd1983286b923ce75f0a6319"
+      "sha256": "82bfc631fc2942df0bf0624c7cb2adbe6c3718c0ce7739a17f1fd78edf1d0410"
     },
     {
       "path": "InfinitaryCombinatorics/PCF/AdaptiveHulls.lean",
@@ -736,7 +736,7 @@
     },
     {
       "path": "InfinitaryCombinatorics/PCF/Covering.lean",
-      "sha256": "19d83fb80cc3a819f28013d97d396443c54f114c0f0a601eba7af20d38d19995"
+      "sha256": "7fcbb44afd21553b6b1031d73c9d510db4880522b42808042c5195a9bdbf42d8"
     },
     {
       "path": "InfinitaryCombinatorics/PCF/CoveringHulls.lean",
@@ -883,6 +883,10 @@
       "sha256": "015b1011bec23b3c290cd70fc690b30c258eb51e30e493560cabb66dff662452"
     },
     {
+      "path": "InfinitaryCombinatorics/PCF/ImageRefinement.lean",
+      "sha256": "7c69c79b36fec41a27214e0595eaee29d71d0456e9343c74f720e2af61c6d0db"
+    },
+    {
       "path": "InfinitaryCombinatorics/PCF/ImageRepresentations.lean",
       "sha256": "b8b9453e386d8679fdd46f691791199a5d217905a4d8bcae84e73aa5300aebec"
     },
@@ -980,7 +984,7 @@
     },
     {
       "path": "InfinitaryCombinatorics/PCF/Refinement.lean",
-      "sha256": "a39f2ba62e6f2a8a5ca0eb9871b167717e525b6be576d5847bcedf7c017cdec1"
+      "sha256": "a1ea1b9ec30c4a9f3442c8822d955edff30466c80c3efb5510e1a41e69f03493"
     },
     {
       "path": "InfinitaryCombinatorics/PCF/Reflection.lean",

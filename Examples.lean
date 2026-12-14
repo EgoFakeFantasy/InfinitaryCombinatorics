@@ -1736,6 +1736,43 @@ example {B Y : Type w} {A : Ideal Y} {b : B → Cardinal.{w}} {L σ κ : Cardina
   exact csSup_le' fun _ h => imageSpectrum_product_le h hr hb hall hs
 end ImageRepresentationsExample
 
+section ImageRefinementExample
+open PCF PcfProject
+universe w
+example {X Y : Type w} {A : Ideal Y} {κ σ : Cardinal.{w}}
+    (hj : A.IsProper) (hc : SetIdeal.CompleteBelow A σ) (hs : σ.IsRegular) (hu : ℵ₀ < σ)
+    (hst : σ ≤ #Y) (ht : #Y ≤ κ) (hl : κ < #X) :
+    ∃ (I : Type w) (a : I → Cardinal.{w}), Function.Injective a ∧
+      (∀ ρ, ρ ∈ Set.range a ↔ ρ.IsRegular ∧ κ < ρ ∧ ρ ≤ #X) ∧
+      imageCov A X κ σ = imageCofinality A a σ ∧
+      imageCofinality A a σ = sSup (ImageSpectrum A #X κ σ) ∧
+      imageCofinality A a σ = #X + sSup (ImageValues A #X κ σ) := by
+  have hk := hs.aleph0_le.trans (hst.trans ht)
+  obtain ⟨δ,hδ⟩ := mem_range_aleph_iff.mpr (hk.trans (hl.le.trans (Order.le_succ _)))
+  obtain ⟨S,b,_,hr',hp',hb',_,hall'⟩ := full_aleph_interval hδ hk
+  obtain ⟨U,_,hin,hU⟩ :=
+    (show Set.SurjOn b Set.univ (b '' Set.univ) from Set.Subset.rfl).exists_subset_injOn_image_eq
+  let a (i : U) := b i.val
+  have hr (i : U) : (a i).IsRegular := hr' _
+  have hp (i : U) : κ < a i := hp' _
+  have hb (i : U) : a i < Order.succ #X := hb' _
+  have hall (ρ) (hr : ρ.IsRegular) (hp : κ < ρ) (hb : ρ < Order.succ #X) : ρ ∈ Set.range a := by
+    have hv := hall' ρ hr hp hb
+    rw [← Set.image_univ,← hU] at hv
+    obtain ⟨i,hi,he⟩ := hv
+    exact ⟨⟨i,hi⟩,he⟩
+  have he := imageCov_eq_cofinality hj hc hs hu hst ht hl hr hp
+    (fun i => Order.lt_succ_iff.mp (hb i))
+    (fun ρ h h₁ h₂ => hall ρ h h₁ (Order.lt_succ_iff.mpr h₂))
+  refine ⟨U,a,(fun i j e => Subtype.ext (hin i.property j.property e)),?_,he,he.symm.trans (imageCov_eq_spectrum hj hc hs hu hst ht hl),
+    he.symm.trans (image_cov_pp hj hc hs hu hst ht hl)⟩
+  intro ρ
+  constructor
+  · rintro ⟨i,rfl⟩
+    exact ⟨hr i,hp i,Order.lt_succ_iff.mp (hb i)⟩
+  · exact fun h => hall ρ h.1 h.2.1 (Order.lt_succ_iff.mpr h.2.2)
+end ImageRefinementExample
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w

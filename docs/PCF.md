@@ -1096,6 +1096,12 @@ cof([μ]^{≤θ}, ⊆)≤L。这里不将逐个小支撑的谱界误充为全体
 
 `ImageRepresentations.lean` 对应 [Eisworth, §5](https://arxiv.org/pdf/2611.17157#page=18) 定义 5.5 及定理 3 的 (2)=(3)≤(4)。给定真理想 A（底集 Y），#Y ≤ κ < L，κ 无限，`imageSpectrum_eq` 计算区间 (κ,L] 中大小 ≤ κ 的正则基数集的允许真共尾度总上确界：L 加上所有 κ < ν ≤ L、σ ≤ cf ν ≤ #Y 的奇异 ν 的 `imagePP A ν σ` 的上确界。每次表示保留原 A 的像扩张要求和互异标签。复用 `extract_gamma_support` 抽出实际正支集，旧 `extract_gamma` 合同不变。`imageSpectrum_product_le` 允许全区间乘积本身不渐进。本模块不假定或推出覆盖细化的一般上界。
 
+### 按指定理想覆盖：四个量完全相等
+
+`ImageRefinement.lean` 给出 [Eisworth, §5, Theorem 3](https://arxiv.org/pdf/2611.17157#page=18) 的最后一步。设 A 为 Y 上 σ 完备真理想，ℵ₀ < σ ≤ #Y ≤ κ < #X，σ 正则。由 `imageCov_eq_spectrum`、`image_cov_pp`、`imageCov_eq_cofinality` 知，模 A 覆盖每个 g : Y → X 所需的最少小块数，等于小乘积谱总上确界、#X 加相应伪幂上确界、以及整个正则区间乘积的联合共尾度。示例利用 `full_aleph_interval` 实际构造互异标签并合并四式。
+
+`listCover_of_reductions`、`listCover_of_products` 把原精确覆盖和模理想覆盖共用的下降封装为按请求选表的接口。每个结点可有不同例外，只在当前表所选出的 < σ 个结点上取并。`ImageCofinal.select` 先局部化到真正用到大胞腔的位置集，再作推前；小位置集可直接计入误差。原 `cover_of_reductions`、`cover_of_gamma` 的签名保留，无须假设空理想为真理想。
+
 ## 尾序尺度
 
 [ScalePoints](../InfinitaryCombinatorics/PCF/ScalePoints.lean) 在同一 universe 内分开尺度长度 X、坐标 I 和正规基数族 a。这里的比较是最终逐点严格小于。尺度要求每个截面都被某项最终严格支配。通常取 I 为奇异基数 κ 的共尾度，X 为 κ⁺。定理逐一列出对这些参数用到的条件。
