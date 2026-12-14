@@ -316,6 +316,36 @@ example {I : Type} {A : Set (Set ℕ)} (ha : R0.AlmostDisjoint A) (h : SS A)
 
 end SSConsumers
 
+section MadKatetovConsumers
+open SetIdeal PcfProject.Ideal MADTheory
+
+example {J : SetIdeal ℕ} (hj : J.IsProper) :
+    (Katetov finiteSquare J ↔ KatetovBlass finiteSquare J) ∧
+    (KatetovBlass finiteSquare J ↔ CopyBelow finiteSquare J) := finiteSquare_orders hj
+
+example {A : Set (Set ℕ)} (ha : MAD A) :
+    KatetovBlass (finiteSet ℕ) (generatedIdeal A) ∧
+    ¬ Katetov (generatedIdeal A) (finiteSet ℕ) ∧
+    KatetovBlass (generatedIdeal A) finiteSquare ∧
+    ¬ Katetov finiteSquare (generatedIdeal A) :=
+  ⟨(mad_sandwich ha).1.kb,(mad_sandwich ha).2.1,
+    (mad_sandwich ha).2.2.1.kb,(mad_sandwich ha).2.2.2⟩
+
+example {A : Set (Set ℕ)} (ha : ADFamily A) {s : Set ℕ} (hs : ¬ InIdeal A s) :
+    ¬ Katetov finiteSquare ((generatedIdeal A).localize s) :=
+  (generated_weakP_local ha hs).not_finiteSquare
+
+example {J : SetIdeal ℕ} (hj : J.Admissible) (ht : J.Tall) :
+    ∃ A, MAD A ∧ ∀ s, InIdeal A s → J.Small s := by
+  obtain ⟨A,_,h,hk⟩ := small_mad_extension (A := ∅) hj ht ⟨by simp,by simp⟩ (by simp [SmallFamily])
+  exact ⟨A,h,hk⟩
+
+example {A B : Set (Set ℕ)} (ha : SS A) (hb : R0.AlmostDisjoint B)
+    (hk : KatetovBlass (generatedIdeal A) (generatedIdeal B)) :
+    Tight B := (ss_of_katetov ha hk.katetov).tight hb
+
+end MadKatetovConsumers
+
 section MadConstructions
 open MADTheory Invariants
 
