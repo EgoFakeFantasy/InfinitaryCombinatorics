@@ -945,3 +945,20 @@ example : ∃ I : Type, dominatingNumber < #I ∧
   exact ⟨I,lt,d,v⟩
 
 end RandomPredictionConsumers
+
+section SacksConsumers
+open InfinitaryCombinatorics.Forcing
+
+example : SacksProperty Sacks.Algebra ∧ ¬ CCC Sacks.Poset :=
+  ⟨Sacks.sacks,Sacks.not_ccc⟩
+
+example {X : Type} [Preorder X] (big : ℵ₀ < Order.cof X)
+    (v : ℕ → X → Sacks.Algebra) (hv : PartitionName v) :
+    (⨅ x, ⨆ i, event (v i) (fun y => x ≤ y)) = ⊥ :=
+  Sacks.no_countable_cofinal hv big
+
+example (ch : (𝔠 : Cardinal.{0}) = ℵ₁) :
+    DominatingValue PartitionName PartitionName (leStar (B := Sacks.Algebra)) ℵ₁ :=
+  (Sacks.ch_values ch).2
+
+end SacksConsumers
