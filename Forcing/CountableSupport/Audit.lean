@@ -12,6 +12,7 @@ import PrefixContinuum
 import DensePrefixes
 import OmegaTwo
 import Separative
+import RowSeparative
 import Lean
 
 open InfinitaryCombinatorics.CountableSupport
@@ -71,6 +72,10 @@ open InfinitaryCombinatorics.CountableSupport
 #print axioms Miller.separative
 #print axioms Mathias.size_le
 #print axioms Miller.size_le
+#print axioms two_separative
+#print axioms Miller.sepFactor
+#print axioms Mathias.sepFactor
+#print axioms row_separative
 #print axioms prefix_model
 #print axioms PrefixMap.factor
 #print axioms Reads.union_of_prefixes
