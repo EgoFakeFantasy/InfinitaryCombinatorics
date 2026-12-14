@@ -800,6 +800,18 @@ example (F : TailScale a X) (hi : ℵ₀ ≤ #I) (h : EverywhereVeryGood F.seq) 
     (he δ hd).tail_cof G.increasing hi hd (hg δ hd).good⟩⟩
 end ContinuousVeryGoodExample
 
+section EscapingRowsExample
+open PCF PCF.OrdinalProduct Invariants
+
+example {A : ℕ → Set ℕ} (ha : Monotone A) (hd : ∀ n, (A (n+1) \ A n).Infinite) :
+    ∃ f : PCF.Point boundingNumber → ℕ → Ordinal.{0}, OrdinalProduct.Increasing (onSet univ) f ∧
+      (∀ n, ∃ g, UniformExact (A n) f g boundingNumber) ∧
+      ∀ σ, ¬ ∃ g, ExactUpper (onSet (diagonalSet A σ)) f g := by
+  obtain ⟨f,hf,he,hn⟩ := escaping_rows ha hd
+  exact ⟨f,hf,fun n => ⟨_,he n⟩,fun σ => (hn _ (diagonalSet_covers A σ)).2⟩
+
+end EscapingRowsExample
+
 section SimultaneousReduction
 open PCF PcfProject
 universe w₁₅

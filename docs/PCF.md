@@ -260,6 +260,18 @@ Eisworth《The Pseudopower Dichotomy》定理 3.3.1：`EventuallyGammaClosed.upg
 `ExactAt.tail_cof` 确定新行在尾部的逐点共尾度；首段小因子不作虚假的全称保证。
 `singular_tight_of_square` 从统一宽度小于 κ 的方块一次构造因子和连续的全点很好尺度。
 
+### 局部精确上界的首种障碍：逃逸行
+
+[《Good and bad points in scales》§7，Lemma 7.3](https://arxiv.org/pdf/1311.5522#page=19)
+在 𝔟 = ℵ₁ 下的结论为 `OrdinalProduct.escaping_rows_alephOne`。
+更一般的 `escaping_rows` 直接取长度 𝔟：对递增且相邻差集无限的 Aₙ，
+在各差集取有限前缀。长度 𝔟 的递增无界族使前缀之并在每个 Aₙ 内有限，
+但每个模有限覆盖全部 Aₙ 的集合都与某行的前缀之并有无限交。
+将该行在这些位置移至更高的序数块，局部的同一常值精确上界不变。
+在任一共同覆盖上，哪怕对它作局部有限修改也不能得到上界；
+由局部唯一性可知，甚至没有任何精确上界。无须假设 ⋃ₙ Aₙ = ℕ 或 𝔟 = 𝔡。
+这是单个序列的结论，不宣称驻集多个坏点或解决好尺度理想的 P-理想问题。
+
 ## cov–pp 定理
 
 令 λ = |X|。`covSize X κ θ σ` 表示 cov(λ,κ⁺,θ⁺,σ)。覆盖族成员大小至多 κ，每个大小至多 θ 的目标集都包含于少于 σ 个成员的并。对于 ℵ₀ < σ ≤ θ ≤ κ < λ 且 σ 正则，[CovPP](../InfinitaryCombinatorics/PCF/CovPP.lean) 的 `cov_pp` 证明

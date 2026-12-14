@@ -36,4 +36,5 @@ import InfinitaryCombinatorics.PCF.ExactGluing
 import InfinitaryCombinatorics.PCF.ScaleReflection
 import InfinitaryCombinatorics.PCF.NarrowSquare
 import InfinitaryCombinatorics.PCF.ContinuousVeryGood
+import InfinitaryCombinatorics.PCF.EscapingRows
 import InfinitaryCombinatorics.PCF.RevisedPower
