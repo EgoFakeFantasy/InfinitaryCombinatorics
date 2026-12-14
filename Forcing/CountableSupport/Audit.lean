@@ -9,6 +9,7 @@ import MathiasValues
 import MathiasExact
 import MillerLower
 import PrefixContinuum
+import DensePrefixes
 import Lean
 
 open InfinitaryCombinatorics.CountableSupport
@@ -50,6 +51,11 @@ open InfinitaryCombinatorics.CountableSupport
 #print axioms exact_dc
 #print axioms Miller.continuum_criterion
 #print axioms Mathias.continuum_criterion
+#print axioms dense_code
+#print axioms proper_continuum
+#print axioms prefix_bound_of_density
+#print axioms Miller.values_of_density
+#print axioms Mathias.values_of_density
 #print axioms prefix_model
 #print axioms PrefixMap.factor
 #print axioms Reads.union_of_prefixes

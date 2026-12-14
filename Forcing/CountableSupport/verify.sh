@@ -12,6 +12,7 @@ lib="$upstream/.lake/build/lib/lean"
 if [[ ! -f "$lib/YesMetaZFC/Model/Forcing/Iteration/Proper/Extension.olean" ||
       ! -f "$lib/YesMetaZFC/SetTheory/Ord/FirstCrossing.olean" ||
       ! -f "$lib/YesMetaZFC/Model/Forcing/TwoStep/Generic/Recovery.olean" ||
+      ! -f "$lib/YesMetaZFC/SetTheory/Card/PowerFunction.olean" ||
       ! -f "$lib/YesMetaZFC/SetTheory/Card/PowerBound.olean" ||
       ! -f "$lib/YesMetaZFC/SetTheory/Card/CountableUnion.olean" ||
       ! -f "$lib/YesMetaZFC/SetTheory/BinaryWitnessClub.olean" ]]; then
@@ -24,7 +25,7 @@ for module in SupportBound NamedStep RealTrace Reading CountableSupport CohenChe
     CanonicalNames DefinableFactor Presentation DefinableCohen Mathias Miller Intermediate LabelledClub MathiasSteps MathiasProper \
     MillerCone MillerFront MillerRun MillerFusion MillerProper RealTables FamilyReading \
     SuccessorGeneric FactorAt MathiasReal MathiasSplitting MathiasSparse CofinalBounds MathiasValues \
-    SplittingUpper MathiasExact MillerBranch MillerLower PrefixContinuum; do
+    SplittingUpper MathiasExact MillerBranch MillerLower PrefixContinuum DenseCodes DensePrefixes; do
   lean -o "$out/$module.olean" "$module.lean"
 done
 lean Audit.lean
