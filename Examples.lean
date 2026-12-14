@@ -3214,6 +3214,27 @@ example : ∃ A B : Set (Set ℕ), Disjoint A B ∧ MAD (A ∪ B) ∧
   exact ⟨A,B,hd,hm,(TBE.PsiSpace.Franklin.frechet_iff_nowhereMAD hA.1).mpr hA,
     (TBE.PsiSpace.Franklin.frechet_iff_nowhereMAD hB.1).mpr hB,
     TBE.PsiSpace.Franklin.product_not_frechet hm⟩
+example {A : Set (Set ℕ)} (h : MADTheory.Tight A)
+    {T : Set (List ℕ)} (ht : MADTheory.PositiveBranching A T) :
+    ∃ x : ℕ → ℕ, (∀ n, Forcing.MadMiller.path x n ∈ T) ∧ ¬ InIdeal A (range x) :=
+  (MADTheory.PlusRamsey.of_tight h).2 _ ht
+
+example (h : MADTheory.almostDisjointnessNumber < Invariants.dominatingNumber) :
+    ∃ A : Set (Set ℕ), MAD A ∧ MADTheory.PlusRamsey A := by
+  obtain ⟨A,hA,_,h⟩ := MADTheory.PlusRamsey.exists_of_a_lt_d h
+  exact ⟨A,hA,h⟩
+
+
+example : ∃ X : MADTheory.SIndex → Set ℕ,
+    MADTheory.PositiveSplitters (range X) ∧ MADTheory.PlusRamsey.TreeSplitting (range X) :=
+  MADTheory.PlusRamsey.joint_tree_splitters
+
+example {p : MADTheory.PlusRamsey.Chart} {U : Set (Set ℕ)}
+    (hp : p.Rising) (hs : #U < Invariants.dominatingNumber)
+    (h : ∀ a ∈ U, p.Thin a) :
+    ∃ q : MADTheory.PlusRamsey.Chart, q.Refines p ∧ ∀ y, q.Through y →
+      ¬ InIdeal U (range y) :=
+  MADTheory.PlusRamsey.Chart.avoid hp hs (fun a ha => (h a ha).small)
 section MadConstructions
 open MADTheory Invariants
 

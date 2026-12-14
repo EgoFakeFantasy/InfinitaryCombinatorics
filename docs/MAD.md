@@ -329,6 +329,37 @@ Boolean 覆盖不必是逐点覆盖；每一层漏掉的点单独证为至多可
 - `KatetovDiagonal` 直接处理全函数。若旧小集尚不能击败 f，删去任意有限多个 B 成员后，余集的像必为旧理想正集。在一个无限正交子集上取截面，以 B 的极大性得到未删成员，其像仍正。因此有无穷多个这样的成员。列构造加进一个新成员，命中其中无穷多行各无穷次；原像有无穷多无穷迹，不能 B-小。
 - `NoKatetovTop` 复用弱 tight 的标记递归。至多 𝔠 个指定目标与所有函数配对后仍可一同安排。这里不假设所有函数单射，也没有形式化定理 27 的一般偏序假设或 𝔟 < 𝔰 的情形。
 
+### 正分枝树与 ⁺-Ramsey
+
+- [PlusTree](../InfinitaryCombinatorics/MAD/PlusTree.lean) 对照
+  [Guzmán 定义 1(4)、引理 11](https://arxiv.org/pdf/1810.08763#page=6)。
+  `PlusRamsey` 要求任意 I(A)⁺ 分枝树有一条分支的**值域**仍为正；
+  不假设分支递增，也不把它换成所有无限子集上的 Ramsey 齐同性。对子树的不同结点，
+  取互不相同的旧成员，再取两两不交的无限直接后继集；对每个旧理想小集，
+  充分深的每一行与它只有有限交。
+- [PlusMiller](../InfinitaryCombinatorics/MAD/PlusMiller.lean) 对照该文命题 12 和
+  推论 13。由单次 Miller 保持极大性，经既有的迹理想判据，在行树上反复选出
+  新成员和保证无限交的子树。融合保留此前全部命中要求，所得值域与无穷多个不同
+  旧成员无限交。于是 tight MAD 和大小小于 𝔡 的 MAD 均为 ⁺-Ramsey；
+  𝔞 < 𝔡 时可取大小恰为 𝔞 的见证。没有在此断言逆命题或一般存在性。
+
+#### Miller 树的分裂与同时避开
+
+- [MillerChart](../InfinitaryCombinatorics/MAD/MillerChart.lean) 用所有有限地址标记
+  树的分裂点，保存两次分裂之间的实际首个方向。子图由复合给出；根长严格增长的
+  相容图列有同一条实分支。这里没有改变一般力迫框架。
+- [MillerColor](../InfinitaryCombinatorics/MAD/MillerColor.lean) 对照
+  [Guzmán 推论 18](https://arxiv.org/pdf/1810.08763#page=9) 的分裂点表述。
+  保留某一色的子图存在，当且仅当不存在对所有分支最终控制该色命中的逐点界。
+  直接在可数地址树上剪枝，而不调用开博弈决定性。界可以在局部方向编号和实际值间转换。
+- [MillerSplitting](../InfinitaryCombinatorics/MAD/MillerSplitting.lean) 证明
+  定义 19、命题 20 的图版本：两色可在不同子图实现，最小分裂族大小等于 𝔰。
+  同一列也可分裂 AD 正集。
+- [MillerAvoid](../InfinitaryCombinatorics/MAD/MillerAvoid.lean) 在引理 21–22
+  与断言 24 所用处，改用可数个有限分枝扇形的最终界。在分裂值不小于地址长度时，
+  同时避开少于 𝔡 个逐点界控制的测试：所有分支的值域都不属于这些测试生成的理想。
+  这里不要求这些测试本身几乎不交。
+
 ### 函数、谱与拓扑
 
 - [van Douwen 族](../InfinitaryCombinatorics/MAD/VanDouwen.lean) 在无额外基数假设下构造大小为 𝔠 的两两最终不同函数族。用未使用的函数作为储备，每步处理一个无穷定义域上的部分函数。[Graphs](../InfinitaryCombinatorics/MAD/Graphs.lean) 给出真正的子类型定义域表述，并证明加入竖列后函数图像构成 MAD 当且仅当原族满足 van Douwen 条件。
@@ -705,6 +736,45 @@ The proof follows [Schrittesser, §§2–3](https://arxiv.org/pdf/1703.01806#pag
 
 - `KatetovDiagonal` deals directly with total maps. If the old small sets do not yet refute f, the image after deleting any finite union of B-members must be positive. Choose a section over an infinite orthogonal subset of this image and apply maximality of B. This gives an unremoved B-member with positive image, hence infinitely many such rows. The column argument adds one generator hitting infinitely many of those rows infinitely often. Its preimage has infinitely many infinite traces and cannot be B-small.
 - `NoKatetovTop` uses weak tightness bookkeeping: a list of at most 𝔠 target families paired with all maps still fits the schedule. No injectivity restriction on the maps, no general forcing hypothesis of Theorem 27 and no conclusion for 𝔟 < 𝔰.
+
+### Positive branching and the ⁺-Ramsey property
+
+- [PlusTree](../InfinitaryCombinatorics/MAD/PlusTree.lean) follows
+  [Guzmán, Definition 1(4) and Lemma 11](https://arxiv.org/pdf/1810.08763#page=6).
+  On every I(A)⁺-branching tree, `PlusRamsey` asks for a branch with positive
+  **range**. This is neither homogeneity on all infinite subsets nor a test
+  restricted to increasing branches. Refine to disjoint infinite immediate
+  successor sets inside different old members. For each old small set, all
+  sufficiently deep rows meet it only finitely.
+- [PlusMiller](../InfinitaryCombinatorics/MAD/PlusMiller.lean) proves Proposition
+  12 and Corollary 13 of the same paper. Use the existing Miller trace test
+  for one-step indestructibility. Each thinning makes a new member frequent,
+  preserving every earlier promise. The limit branch hits infinitely many
+  distinct old members infinitely often. In particular every tight MAD and
+  every MAD of size below 𝔡 is ⁺-Ramsey, with a witness of size 𝔞 when
+  𝔞 < 𝔡. These results alone assert neither a converse nor general existence.
+
+#### Splitting and simultaneous avoidance on Miller trees
+
+- [MillerChart](../InfinitaryCombinatorics/MAD/MillerChart.lean) indexes
+  splitting nodes by finite addresses, recording the actual first direction
+  between successive splits. Refinements compose. A sequence of nested charts
+  with strictly growing stems has a single real through them all.
+- [MillerColor](../InfinitaryCombinatorics/MAD/MillerColor.lean) gives the
+  split-coordinate form of [Guzmán, Corollary 18](https://arxiv.org/pdf/1810.08763#page=9).
+  A monochromatic subchart exists exactly when hits of that colour cannot be
+  eventually bounded node by node on all branches. Pruning the countable tree
+  replaces the game argument; convert local indices to actual values and back.
+- [MillerSplitting](../InfinitaryCombinatorics/MAD/MillerSplitting.lean)
+  gives the chart version of Definition 19 and Proposition 20. The two colours
+  may be realized on separate subcharts. The minimum family size is 𝔰, and
+  one sequence also splits positive sets for AD ideals.
+- [MillerAvoid](../InfinitaryCombinatorics/MAD/MillerAvoid.lean) replaces
+  the threshold step of Lemmas 21–22 and Claim 24 by eventual bounds on
+  countably many finitely branching fans. On a chart with split values at
+  least the address length, thin once so that **every** branch has range
+  outside the ideal generated by any given family of fewer than 𝔡
+  node-bounded tests. Those tests need not be almost disjoint.
 
 ### Functions, spectrum and topology
 
