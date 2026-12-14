@@ -995,6 +995,23 @@ example (hr : ∀ i, (a i).IsRegular) (hd : δ.IsRegular)
   exact ⟨V,h,fun W hw => hv.trans_le (Order.cof_le (hw.cofinal hd))⟩
 end CharacteristicCoverExample
 
+section CoveringHullsExample
+open PCF Cardinal Set
+universe w
+variable {I : Type w} [Nonempty I] {a : I → Cardinal.{w}} {δ μ : Cardinal.{w}}
+
+example (hr : ∀ i, (a i).IsRegular) (hd : δ.IsRegular)
+    (hu : ℵ₀ < δ) (hi : #I < δ) (ha : ∀ i, δ < a i)
+    (ht : δ ≤ μ) (hb : ∀ i, a i ≤ μ)
+    (hall : ∀ ν, δ ≤ ν → ν < μ → Order.succ ν ∈ range a) :
+    ∃ P : Set (Set (Point μ)), #P ≤ Order.cof (Section a) ∧
+      ∀ S : Set (Point μ), #S ≤ δ → ∃ C ∈ P, S ⊆ C ∧ #C ≤ δ := by
+  obtain ⟨P,hP,hb',h⟩ := characteristic_blocks hr hd hu hi ha ht hb hall
+  refine ⟨P,hP,fun S hs => ?_⟩
+  obtain ⟨C,hC,hS⟩ := h S hs
+  exact ⟨C,hC,hS,hb' _ hC⟩
+end CoveringHullsExample
+
 section SimultaneousReduction
 open PCF PcfProject
 universe w₁₅

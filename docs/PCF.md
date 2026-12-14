@@ -398,6 +398,20 @@ S 上每个可实现标签的生成元都包含于 S 来刻画这一点。
 因此有限多个预定行的 club 包络逐点取最大就给出精确终点。
 这里没有引入初等子模型或额外集合论公理。
 
+### 从特征截点还原小块
+
+[Abraham–Magidor, *Cardinal Arithmetic*, §5](https://www.winterschool.eu/files/3-Cardinal_Arithmetic.pdf)
+中用于定理 5.2、5.11 的闭包比较，在 `CoveringHulls` 中只用集合上的二元运算。
+`AmpleCuts.capture` 在一个可取的共同截点下给出含目标集的闭包 M；
+`ContinuousCut.common` 说明同一截点的两条正规路径有共尾多的公共值。
+`hull_comparison` 对前驱集的基数做良基归纳，从公共上界和互逆编码推出 M ⊆ N。
+
+`characteristic_blocks`：若 δ 为不可数正则基数，非空指标集 I 满足 |I| < δ，
+aᵢ 都是 (δ, μ] 中的正则基数，且 δ ≤ ν < μ 时 ν⁺ 都在值域中，
+则 μ 上存在至多 cof(∏ᵢ aᵢ, ≤) 个大小不超过 δ 的集合，
+使每个大小不超过 δ 的集合**包含于某一个块中**。不要求因子互异；
+不假设 SSH 或初等子模型。这里的 δ 仍须正则，尚不是任意无限 κ 的精确等式。
+
 ## cov–pp 定理
 
 令 λ = |X|。`covSize X κ θ σ` 表示 cov(λ,κ⁺,θ⁺,σ)。覆盖族成员大小至多 κ，每个大小至多 θ 的目标集都包含于少于 σ 个成员的并。对于 ℵ₀ < σ ≤ θ ≤ κ < λ 且 σ 正则，[CovPP](../InfinitaryCombinatorics/PCF/CovPP.lean) 的 `cov_pp` 证明
