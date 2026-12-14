@@ -75,6 +75,12 @@
 
 `tight_obstruction_rows` 直接给出大小恰为 𝔟 的无限 AD 族及一列行。每一行在任意 AD 扩张中仍为正集，但没有一个生成理想成员能与所有行无限相交。关键是让每个阻断集在当前活动行覆盖到下一活动行的函数上界；删掉有限个例外后，选择子的运行最大值将支配整个无界族。这个必要性证明不依赖 Cohen 保持定理。
 
+### 正交行与 Cohen 不可毁灭性的泛存在
+
+[Guzmán-González、Hrušák、Martínez-Ranero、Ramos-García，命题 3.1、定理 3.2](https://doi.org/10.1017/jsl.2016.54)。`orthogonal_rows_tfae` 对 κ ≤ 𝔠 给出六项等价。规定需命中的行无限；κ > 𝔠 时没有大小为 κ 的 AD 族，不作真空逆推。若 𝔟 ≤ κ ≤ 𝔠，`TightGrid.local_obstruction` 能在给定的可数列两两不交无限行上造出大小 κ 的 AD，每个正交集至少漏掉一整行。
+
+`cohen_indestructible_generic_iff`：每个大小 < 𝔠 的无限 AD 均可扩为 Cohen 不可毁灭的 MAD，当且仅当 𝔟 = 𝔠。这里用一个 Cohen 实数的实际布尔完备化。`cohen_indestructible_iff_local` 核对任意条件和任意名字；`cohen_obstruction` 给出一个大小 𝔟 的种子和同一个无穷名字，强迫它与每个地模 AD 扩张中的每个成员交有限。证明在稠密初段序列的各组后继行上放置局部阻断族，直接读布尔值；不把这里的证明当作原文中关于 ℚ 上无处稠密理想的另一个等式。
+
 ### 函数、谱与拓扑
 
 - [van Douwen 族](../InfinitaryCombinatorics/MAD/VanDouwen.lean) 在无额外基数假设下构造大小为 𝔠 的两两最终不同函数族。用未使用的函数作为储备，每步处理一个无穷定义域上的部分函数。[Graphs](../InfinitaryCombinatorics/MAD/Graphs.lean) 给出真正的子类型定义域表述，并证明加入竖列后函数图像构成 MAD 当且仅当原族满足 van Douwen 条件。
@@ -153,6 +159,12 @@ In `tight_katetov_extension`, `Orbit.tight_orbit_extension` supplies the family 
 [`tight_generic_iff`, Corollary 3.4](https://doi.org/10.1017/jsl.2016.54) and [`tight_katetov_generic_iff`, Corollary 58](https://doi.org/10.1017/jsl.2023.25) both characterize 𝔟 = 𝔠. These are statements about extending every small seed, not the existence of one example.
 
 `tight_obstruction_rows` constructs an infinite AD seed of size exactly 𝔟 with fixed rows positive in every AD extension. No member of the resulting ideal can meet all rows infinitely. On each active row a blocker looks ahead to the function envelope on its next active row. After finitely many exceptional blockers have been removed, the running maximum of a selector would bound the original unbounded family. This direct necessity argument is independent of Cohen preservation.
+
+### Orthogonal rows and generic Cohen indestructibility
+
+[Guzmán-González, Hrušák, Martínez-Ranero and Ramos-García, Proposition 3.1 and Theorem 3.2](https://doi.org/10.1017/jsl.2016.54). The six-way equivalence `orthogonal_rows_tfae` assumes κ ≤ 𝔠 and uses infinite rows for hitting tests. For κ > 𝔠 there is no AD family of size κ on ℕ. If 𝔟 ≤ κ ≤ 𝔠, `TightGrid.local_obstruction` places a size-κ AD family on any given disjoint infinite rows so that each orthogonal set misses an entire row.
+
+`cohen_indestructible_generic_iff` characterizes extension of every small infinite AD seed to a Cohen-indestructible MAD by 𝔟 = 𝔠. This is the actual Boolean completion for one Cohen real. `cohen_indestructible_iff_local` checks arbitrary conditions and names. `cohen_obstruction` supplies one size-𝔟 seed and one infinite name forced almost disjoint from every member of every ground-model AD extension. The direct proof puts local blockers on the successor rows of a tail-dense sequence of prefixes. It does not claim the paper’s separate computation for the nowhere dense ideal on ℚ.
 
 ### Functions, spectrum and topology
 

@@ -505,6 +505,35 @@ example :
 
 end TightObstructionConsumers
 
+section CohenObstructionConsumers
+open MADTheory Invariants Forcing
+
+example {κ : Cardinal} (hc : κ ≤ 𝔠) :
+    κ < boundingNumber ↔
+      ∀ A : Set (Set ℕ), R0.AlmostDisjoint A → #A = κ →
+        ∀ C : ℕ → Set ℕ, (∀ n, C n ∈ Orthogonal A) → (∀ n, (C n).Infinite) →
+          Pairwise (fun i j => Disjoint (C i) (C j)) →
+          ∃ s ∈ Orthogonal A, ∀ n, (C n ∩ s).Nonempty :=
+  (orthogonal_rows_tfae hc).out 0 5
+
+example (h : boundingNumber < 𝔠) :
+    ∃ A : Set (Set ℕ), R0.AlmostDisjoint A ∧ #A < 𝔠 ∧
+      ∃ v : ℕ → Completion (Cohen.Poset ℕ), InfiniteName v ∧
+        ∀ D, A ⊆ D → MAD D → (⨅ a : D, finiteOn v a.val) = ⊤ := by
+  obtain ⟨A,ha,hb,v,hv,ho⟩ := cohen_obstruction
+  exact ⟨A,ha,hb.trans_lt h,v,hv,fun D he hd =>
+    top_unique (le_iInf fun a => (ho D he hd.1.2 a.val a.property).ge)⟩
+
+example (h : boundingNumber = 𝔠) {A : Set (Set ℕ)} (ha : R0.AlmostDisjoint A)
+    (hc : #A < 𝔠) :
+    ∃ D, A ⊆ D ∧ MAD D ∧
+      ∀ (p : Completion (Cohen.Poset ℕ)) (v : ℕ → Completion (Cohen.Poset ℕ)),
+        p ≤ infiniteValue v → (∀ a ∈ D, p ≤ finiteOn v a) → p = ⊥ := by
+  obtain ⟨D,he,hd⟩ := cohen_indestructible_generic_iff.mpr h A ha hc
+  exact ⟨D,he,cohen_indestructible_iff_local.mp hd⟩
+
+end CohenObstructionConsumers
+
 section MadConstructions
 open MADTheory Invariants
 
