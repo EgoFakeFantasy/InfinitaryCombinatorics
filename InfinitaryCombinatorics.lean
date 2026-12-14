@@ -50,6 +50,8 @@ import InfinitaryCombinatorics.MAD.SacksTight
 import InfinitaryCombinatorics.MAD.SacksTrace
 import InfinitaryCombinatorics.MAD.SacksNewReal
 import InfinitaryCombinatorics.MAD.SacksTraceKB
+import InfinitaryCombinatorics.MAD.BorelMED
+import InfinitaryCombinatorics.MAD.ClosedMED
 import InfinitaryCombinatorics.Forcing.CohenMad
 import InfinitaryCombinatorics.Forcing.CohenPrediction
 import InfinitaryCombinatorics.Forcing.CohenRelative

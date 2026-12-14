@@ -3050,6 +3050,47 @@ example {F : Set (ℕ → ℕ)} (h : StronglyMADED F)
   rw [mk_range_eq f inj] at small
   exact large.not_ge small
 end EDPerfect
+
+section BorelMEDConsumers
+open MADTheory Invariants
+
+example {f : ℕ → ℕ} (h : (BorelMED.tips f).Finite) :
+    ∃ g, {n ∈ BorelMED.slots f | f n = BorelMED.code g n}.Infinite :=
+  BorelMED.untangled h
+
+example : ∃ E : (ℕ → ℕ) → (ℕ → ℕ), Measurable E ∧ Function.Injective E ∧
+    (∀ f g, f ≠ g → {n | E f n = E g n}.Finite) ∧
+    ∀ h : ℕ → ℕ, ∃ f, {n | h n = E f n}.Infinite :=
+  ⟨BorelMED.modify,BorelMED.measurable_modify,BorelMED.modify_injective,
+    fun _ _ ne => BorelMED.modify_ed ne,BorelMED.spanned⟩
+
+example : ∃ F : Set (ℕ → ℕ), MeasurableSet F ∧ #F = 𝔠 ∧ F.Pairwise ED ∧
+    ∀ f : ℕ → ℕ, ∃ g ∈ F, {n | f n = g n}.Infinite := by
+  obtain ⟨F,hm,hb,hs⟩ := exists_borel_maximalED
+  exact ⟨F,hb,hs,hm.1,hm.2⟩
+
+end BorelMEDConsumers
+
+section ClosedMEDConsumers
+open MADTheory Invariants
+
+example {F : Set (ℕ → ℕ)} (h : MeasurableSet F) :
+    ∃ R : Set ((ℕ → ℕ) × (ℕ → ℕ)), IsClosed R ∧ (∀ x, x ∈ F ↔ ∃ y, (x,y) ∈ R) ∧
+      ∀ x y z, (x,y) ∈ R → (x,z) ∈ R → y = z :=
+  BorelMED.ClosedWitness.of_borel h
+
+example {F : Set (ℕ → ℕ)} (h : MaximalED F) (hb : MeasurableSet F) :
+    ∃ G : Set (ℕ → ℕ), IsClosed G ∧ G.Pairwise ED ∧ #G = #F := by
+  obtain ⟨G,hc,hm,he⟩ := closed_lift_maximalED h hb
+  exact ⟨G,hc,hm.1,he⟩
+
+example : ∃ F : Set (ℕ → ℕ), IsClosed F ∧ #F = 𝔠 ∧ F.Pairwise ED ∧
+    ∀ f : ℕ → ℕ, ∃ g ∈ F, {n | f n = g n}.Infinite := by
+  obtain ⟨F,hc,hm,he⟩ := exists_closed_maximalED
+  exact ⟨F,hc,he,hm.1,hm.2⟩
+
+end ClosedMEDConsumers
+
 section MadConstructions
 open MADTheory Invariants
 
