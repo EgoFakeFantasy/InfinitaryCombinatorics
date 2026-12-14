@@ -659,6 +659,27 @@ example (ch : (𝔠 : Cardinal.{0}) = ℵ₁) :
 
 end FiniteStemConsumers
 
+section IteratedStemConsumers
+open InfinitaryCombinatorics.Forcing Invariants
+open InfinitaryCombinatorics.Forcing.StemIteration
+
+variable {κ : Cardinal.{0}} (reg : κ.IsRegular) (unc : ℵ₀ < κ) (pow : κ ^ ℵ₀ = κ)
+include reg unc pow
+
+example : ∃ C : Presentation κ.ord.ToType (· ≤ ·), C.ContinuumValue ∧
+    BoundingValue PartitionName PartitionName (leStar (B := C.Algebra)) κ ∧
+    DominatingValue PartitionName PartitionName (leStar (B := C.Algebra)) κ ∧
+    MADValue C.Algebra κ := by
+  obtain ⟨C,c,shared,b,a⟩ := hechler_values reg unc pow
+  exact ⟨C,c,b,shared.1,a⟩
+
+example : ∃ C : Presentation κ.ord.ToType (· ≠ ·), C.ContinuumValue ∧
+    TailPair C.Algebra different κ κ ∧ UltraValue C.Algebra κ := by
+  obtain ⟨C,c,shared,pair,_⟩ := ed_values reg unc pow
+  exact ⟨C,c,pair,shared.2.2.1⟩
+
+end IteratedStemConsumers
+
 section FrechetKnasterConsumers
 open InfinitaryCombinatorics.Forcing
 
