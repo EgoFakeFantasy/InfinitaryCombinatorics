@@ -2081,6 +2081,23 @@ example {κ : Cardinal.{w}} (hκ : κ.IsSingular) (hu : ℵ₀ < κ.ord.cof)
     hbig hsel
 end ExceptionalPseudopowersExample
 
+section StationarySuccessorTransferExample
+open PCF PcfProject
+universe w
+example {δ μ τ : Cardinal.{w}} {K : Ideal (Point δ)} {d k : Point δ → Cardinal.{w}}
+    (hd : δ.IsRegular) (hu : ℵ₀ < δ) (hl : δ < μ)
+    (hm : μ.IsSingular) (hk : ∀ i, k i < μ) (hc : ContinuousBelow k)
+    (hr : ∀ i, (d i).IsRegular) (hb : ∀ i, d i < μ)
+    (hj : K.IsProper) (hn : IsNormalIdeal K)
+    (he : ∀ ρ < μ, K.Eventually fun i => ρ < d i)
+    (hw : ∀ i, d i ≤ Order.succ (Order.succ (k i)))
+    (ht : τ.IsRegular) (h : HasTrueCofinality (frame d K) (length τ)) :
+    τ ≤ Order.succ (Order.succ μ) := by
+  simpa only [finStep_succ, finStep_zero] using
+    hn.tcf_le_finStep (n := 2) hd hu hl hm hk hc hr hb hj he
+      (K.eventually_of_forall (by simpa only [finStep_succ, finStep_zero] using hw)) ht h
+end StationarySuccessorTransferExample
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w

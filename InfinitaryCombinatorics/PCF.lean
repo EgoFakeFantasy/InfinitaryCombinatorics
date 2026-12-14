@@ -99,6 +99,7 @@ import InfinitaryCombinatorics.PCF.BoundedPcfCuts
 import InfinitaryCombinatorics.PCF.PcfCutClub
 import InfinitaryCombinatorics.PCF.FiniteSelectors
 import InfinitaryCombinatorics.PCF.ExceptionalPseudopowers
+import InfinitaryCombinatorics.PCF.StationarySuccessorTransfer
 import InfinitaryCombinatorics.PCF.GammaInaccessibility
 import InfinitaryCombinatorics.PCF.StrictCovPP
 import InfinitaryCombinatorics.PCF.StrictCoverSpectrum

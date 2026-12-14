@@ -1204,6 +1204,12 @@ cof([μ]^{≤θ}, ⊆)≤L。这里不将逐个小支撑的谱界误充为全体
 
 加强版 `exceptional_pp_nonstationary` 只检查 cf η≤δ 的较低奇异点，且只需选择函数的谱上界，不要求取到。证明同时选择高伪幂探针，截去固定界以下的坐标，在 club 上为同一乘积取得 pp 界，再按驻集退压后的等宽有限行，把某一截点的双后继见证转移到早期选择函数中，违背后继上界。论证不使用内模型假设，也没有为任意连续列预设全局生成元系统。
 
+### 正规乘积上的有限后继转移
+
+`StationarySuccessorTransfer.lean` 证明 [Gitik–Schindler–Shelah，定理 2.8](https://shelah.logic.at/files/199386/805.pdf#page=12) 所用的正规谱上界。设 δ 是不可数正则基数，δ<μ，μ 奇异，kᵢ<μ 在非零极限指标处从下连续，dᵢ<μ 正则、模 δ 上包含所有非驻集的真正规理想 K 趋于 μ。若模 K 有 dᵢ≤kᵢ⁺ⁿ，则同一商乘积的真共尾度至多 μ⁺ⁿ。n=0 时条件不可能同时满足。
+
+`IsNormalIdeal.above_cut` 用正规对角化跨过给定连续切点；`tcf_disagreement` 在同一理想上由两个不同真共尾度推出两行在几乎处处不同。于是 `IsNormalIdeal.tcf_le_finStep` 每步插入较低的真共尾度，严格降低相应行的后继高度。不假设纤维外的坐标大小界，不要求伪幂界。
+
 ## 尾序尺度
 
 [ScalePoints](../InfinitaryCombinatorics/PCF/ScalePoints.lean) 在同一 universe 内分开尺度长度 X、坐标 I 和正规基数族 a。这里的比较是最终逐点严格小于。尺度要求每个截面都被某项最终严格支配。通常取 I 为奇异基数 κ 的共尾度，X 为 κ⁺。定理逐一列出对这些参数用到的条件。
