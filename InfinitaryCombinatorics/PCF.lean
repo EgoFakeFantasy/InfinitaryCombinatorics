@@ -20,6 +20,7 @@ import InfinitaryCombinatorics.PCF.SmoothLabels
 import InfinitaryCombinatorics.PCF.SmoothTails
 import InfinitaryCombinatorics.PCF.ClosedSmooth
 import InfinitaryCombinatorics.PCF.SpectralSystems
+import InfinitaryCombinatorics.PCF.GeneratorCompactness
 import InfinitaryCombinatorics.PCF.GammaInaccessibility
 import InfinitaryCombinatorics.PCF.StrictCovPP
 import InfinitaryCombinatorics.PCF.StrictCoverSpectrum

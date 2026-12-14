@@ -920,6 +920,20 @@ example {I : Type w} {a : I → Cardinal.{w}} (hr : ∀ i, (a i).IsRegular)
 
 end SpectrumIntersectionExample
 
+section GeneratorCompactnessExample
+open PCF
+universe w
+
+example {I X Y : Type w} [LinearOrder Y] {a : I → Cardinal.{w}}
+    {b : X → Cardinal.{w}} {B : X → Set I} {σ : Cardinal.{w}}
+    (h : SpectralSystem a b B) (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i)
+    (hs : σ.IsRegular) (hk : ∀ ν, CompletePossible a σ ν → ν ∈ range b)
+    (hy : σ ≤ Order.cof Y) (f : Y → X) (ha : Antitone (fun y => B (f y))) :
+    ∃ y, ∀ z ≥ y, B (f z) = ⋂ t, B (f t) :=
+  generatorUnion_stabilizes h hr hp hs hk hy (fun y => generatorUnion_single hs B (f y)) ha
+
+end GeneratorCompactnessExample
+
 section SimultaneousReduction
 open PCF PcfProject
 universe w₁₅

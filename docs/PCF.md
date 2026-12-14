@@ -365,6 +365,24 @@ aᵢ ∈ pcf(Bⱼ) 当且仅当 Bᵢ ⊆ Bⱼ。没有预设幂集间隙。
 的普通谱中。这不要求指标族小于 σ；同一个见证理想集中在 Bᵧ 上，Bᵧ
 已经包含在全部 Bₓ 中。取 σ = ℵ₀ 得普通谱的任意交公式。
 
+### 小并的交紧致性与阈值理想
+
+`GeneratorCompactness.lean` 区分两个层次。对渐进正则族与正则 σ，
+`completion_cover_iff` 把集合 S 属于阈值理想的 σ 完备化等价为：
+S **包含于** 少于 σ 个标签严格小于阈值的生成元之并；
+只须列出 S 上的 σ 完备谱，不要求生成元相互嵌套。
+
+`GeneratorUnion` 则要求 S **等于** 少于 σ 个生成元之并。若同一
+`SpectralSystem` 列出全域的 σ 完备谱，`generatorUnion_iff` 以
+S 上每个可实现标签的生成元都包含于 S 来刻画这一点。
+`generatorUnion_iInter`、`generatorUnion_compact_on` 说明任意多个这样的小并
+的交仍是小并；在任意给定子集上的交只须原族中少于 σ 项。
+证明对标签作良基归纳：一条非冗余约束把当前生成元截成只能由严格
+较低标签覆盖的部分。`generatorUnion_stabilizes` 给出共尾数至少为 σ
+的递减链最终稳定。`finite_generator_compactness` 在非空族且不超过
+2^|I| 的不同因子值只有有限个时给出一套实在的普通生成元及有限交结论。
+这里未假设任意长的交都保持在同一 σ 完备滤子中。
+
 ## cov–pp 定理
 
 令 λ = |X|。`covSize X κ θ σ` 表示 cov(λ,κ⁺,θ⁺,σ)。覆盖族成员大小至多 κ，每个大小至多 θ 的目标集都包含于少于 σ 个成员的并。对于 ℵ₀ < σ ≤ θ ≤ κ < λ 且 σ 正则，[CovPP](../InfinitaryCombinatorics/PCF/CovPP.lean) 的 `cov_pp` 证明
