@@ -173,6 +173,17 @@ For κ = |I| ≥ ℵ₁ take the measure algebra of the product of I copies of t
 [Distinct coordinates](../InfinitaryCombinatorics/Forcing/RandomDistinct.lean) use the null diagonal. [Counting cylinders](../InfinitaryCombinatorics/Forcing/RandomCounting.lean) bounds all subset names. No regularity of κ is used. [Product.separation](../InfinitaryCombinatorics/Forcing/RandomSeparation.lean) takes κ = 2^𝔠 in the ground universe and proves 𝔡 < 𝔯 in Boolean semantics without CH.
 对角线零测给出连续统下界，柱集生成的 σ 代数给出上界。κ 可为奇异基数。取基模型的 2^𝔠 得到布尔值意义的严格分离，尚需对象理论解释才能得到句法相对一致性。
 
+## Ultrafilters and independence · 超滤与独立族
+
+The same computation applies to both Cohen and random products for κ ≥ ℵ₁ with κ^ℵ₀ = κ, giving **𝔯 = 𝔲 = 𝔦 = 𝔠 = κ** in Boolean name semantics. The calculation needs a common splitter for every list of fewer than κ infinite names and at most κ subset names. It uses no regularity assumption on κ.
+Cohen 乘积与随机乘积共用同一证明。对每个小于 κ 的无限集名称族，需要一个同时分裂所有成员的名称。另需全部子集名称的数量至多为 κ。
+
+* [Ultrafilter bases](../InfinitaryCombinatorics/Forcing/UltraNames.lean) use exact inclusion. Start with all cofinite tails and take a maximal directed family of forced infinite sets. If a region remains undecided, intersect each member with the proposed set on that region. The tail condition keeps the intersections infinite. [The lower bound](../InfinitaryCombinatorics/Forcing/UltraValues.lean) rules out decision on any positive condition for one common splitter.
+  超滤基从余有限尾段出发作极大扩张。决定一个集合时允许不同条件选取不同基成员。较小的候选族连共同分裂集都无法决定。
+* [Independence](../InfinitaryCombinatorics/Forcing/IndependentNames.lean) tests disjoint finite combinations, including the empty combination. [The successor step](../InfinitaryCombinatorics/Forcing/IndependentExtension.lean) copies the scheduled name where it splits every previous cell and mixes in a common splitter elsewhere. Thus the enlarged family is independent and that name can no longer split all cells anywhere. [Recursion on the initial ordinal](../InfinitaryCombinatorics/Forcing/IndependentValues.lean) handles every name. The lower bound applies the splitting property to the set of cells.
+  对每个候选名称，在它能分裂全部旧组合的区域取它自身，其余区域取共同分裂集。超限递归遍历全部名称，极限处只需处理有限组合。下界把小独立族的全部组合同时分裂。
+* Over the two truth values of `Prop`, [the base](../InfinitaryCombinatorics/Forcing/UltraGround.lean) and [maximal independence](../InfinitaryCombinatorics/Forcing/IndependentGround.lean) agree with the native ideal and finite-intersection definitions. 在二值代数上两种定义都能还原为原生定义。
+
 ## Dependencies still needed · 后续依赖
 
 1. Boolean name estimates → a verified interpretation in the chosen extension semantics → value tables with matching lower and upper bounds. 布尔值估计在指定模型接口下需要解释定理。

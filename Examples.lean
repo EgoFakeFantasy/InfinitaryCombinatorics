@@ -686,3 +686,23 @@ example {I : Type} (big : ℵ₁ ≤ #I) (pow : #I ^ ℵ₀ = #I) :
   Random.Product.reaping big pow
 
 end RandomProductConsumers
+
+section LargeFamilyConsumers
+open InfinitaryCombinatorics.Forcing
+
+example {I : Type} (big : ℵ₁ ≤ #I) (pow : #I ^ ℵ₀ = #I) :
+    UltraValue (Cohen.Algebra I) #I ∧
+    Independent.IndependenceValue (Cohen.Algebra I) #I :=
+  ⟨Cohen.ultra big pow,Cohen.independence big pow⟩
+
+example {I : Type} (big : ℵ₁ ≤ #I) (pow : #I ^ ℵ₀ = #I) :
+    UltraValue (Random.Product.Algebra I) #I ∧
+    Independent.IndependenceValue (Random.Product.Algebra I) #I :=
+  ⟨Random.Product.ultra big pow,Random.Product.independence big pow⟩
+
+example (F : Set (Set ℕ)) :
+    (UltraBase (B := Prop) F ↔ Invariants.UltrafilterBase F) ∧
+    (Independent.MaxIndependent (B := Prop) F ↔ Maximal PaperLib.IsIndependentFamily F) :=
+  ⟨prop_ultra F,Independent.prop_max F⟩
+
+end LargeFamilyConsumers
