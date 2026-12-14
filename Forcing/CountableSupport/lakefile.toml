@@ -5,7 +5,8 @@ defaultTargets = ["CountableSupport"]
 name = "CountableSupport"
 roots = ["SupportBound", "NamedStep", "RealTrace", "Reading", "CountableSupport", "CohenCheck",
   "CanonicalNames", "DefinableFactor", "Presentation", "DefinableCohen", "Mathias", "Miller", "Intermediate",
-  "LabelledClub", "MathiasSteps", "MathiasProper"]
+  "LabelledClub", "MathiasSteps", "MathiasProper",
+  "MillerCone", "MillerFront", "MillerRun", "MillerFusion", "MillerProper"]
 
 [[require]]
 name = "YesMetaZFC"
