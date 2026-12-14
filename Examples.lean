@@ -652,3 +652,22 @@ example {A : Set (Set ℕ)} (ad : ADFamily A) (s : StrongMd ℵ₁ A)
       (EventuallyDifferent.sigmaFrechet.knaster_at isRegular_aleph_one aleph0_lt_aleph_one) s hv⟩
 
 end FrechetKnasterConsumers
+
+section RandomConsumers
+open InfinitaryCombinatorics.Forcing Invariants
+
+example {S : Set ℕ} (h : S.Infinite) :
+    splits (checkSubset Random.Algebra S) Random.splitter = ⊤ :=
+  Random.splits_ground h
+
+example :
+    BoundingValue PartitionName PartitionName (leStar (B := Random.Algebra)) boundingNumber ∧
+    DominatingValue PartitionName PartitionName (leStar (B := Random.Algebra)) dominatingNumber :=
+  (Random.values Cichon.law).2
+
+example {A : Set (Set ℕ)} (s : StrongMd ℵ₁ A)
+    {v : ℕ → Random.Algebra} (hv : InfiniteName v) : (⨅ a : A, finiteOn v a.val) = ⊥ :=
+  FrechetKnaster.preserves_md isRegular_aleph_one aleph0_lt_aleph_one
+    ((Random.sigmaFrechet Cichon.law).knaster_at isRegular_aleph_one aleph0_lt_aleph_one) s hv
+
+end RandomConsumers
