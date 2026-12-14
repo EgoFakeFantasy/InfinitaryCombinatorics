@@ -286,6 +286,26 @@ example (hm : μ.IsStrongLimit) (hu : ℵ₀ < μ) (hl : μ ≤ #X) :
   revised_gch_exact hm hu hl
 end CoveringConsumers
 
+section BorelMEDConsumers
+open MADTheory Invariants
+
+example {f : ℕ → ℕ} (h : (BorelMED.tips f).Finite) :
+    ∃ g, {n ∈ BorelMED.slots f | f n = BorelMED.code g n}.Infinite :=
+  BorelMED.untangled h
+
+example : ∃ E : (ℕ → ℕ) → (ℕ → ℕ), Measurable E ∧ Function.Injective E ∧
+    (∀ f g, f ≠ g → {n | E f n = E g n}.Finite) ∧
+    ∀ h : ℕ → ℕ, ∃ f, {n | h n = E f n}.Infinite :=
+  ⟨BorelMED.modify,BorelMED.measurable_modify,BorelMED.modify_injective,
+    fun _ _ ne => BorelMED.modify_ed ne,BorelMED.spanned⟩
+
+example : ∃ F : Set (ℕ → ℕ), MeasurableSet F ∧ #F = 𝔠 ∧ F.Pairwise ED ∧
+    ∀ f : ℕ → ℕ, ∃ g ∈ F, {n | f n = g n}.Infinite := by
+  obtain ⟨F,hm,hb,hs⟩ := exists_borel_maximalED
+  exact ⟨F,hb,hs,hm.1,hm.2⟩
+
+end BorelMEDConsumers
+
 section MadConstructions
 open MADTheory Invariants
 

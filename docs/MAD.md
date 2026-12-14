@@ -19,6 +19,12 @@
 2. [Escape](../InfinitaryCombinatorics/MAD/Escape.lean) 在无穷交迹少于 𝔞 时抽取正交子集。[Tight](../InfinitaryCombinatorics/MAD/Tight.lean) 在 𝔟 以下用一个共同上界同时对角化。
 3. [块分裂](../InfinitaryCombinatorics/MAD/BlockSplitting.lean) 与 [正分裂](../InfinitaryCombinatorics/MAD/PositiveSplitting.lean) 给出长度 𝔰 的统一分裂序列。[新分支](../InfinitaryCombinatorics/MAD/SplitBranch.lean) 使用每个旧成员至多排除一条分支的事实。[正对角集](../InfinitaryCombinatorics/MAD/PositiveDiagonal.lean)、[指标上界](../InfinitaryCombinatorics/MAD/SplitCofinality.lean) 和 [早期迹计数](../InfinitaryCombinatorics/MAD/EarlyTraces.lean) 使 [node_escape](../InfinitaryCombinatorics/MAD/NodeEscape.lean) 得到新的正交成员和未用节点。最后一步用到 𝔰 ≤ 𝔞，未覆盖 𝔞 < 𝔰 < ℵω。
 
+### Borel 极大最终不同函数族
+
+`MADTheory.exists_borel_maximalED` 证明 Baire 空间中存在大小为 𝔠 的 Borel 极大最终不同函数族，对应 [Horowitz–Shelah，定理 1](https://arxiv.org/abs/1605.07123)。这里要求击中每个**全**函数，而不是每个无限部分函数。
+
+证明采用 [Schrittesser，§§2–3](https://arxiv.org/pdf/1703.01806#page=4) 的末端点构造。`EDCoherence` 给每个实数分配几乎不交的奇数地址。若末端点有限，`BorelMED.untangled` 沿递增相容链拼出同一分支；若末端点无限，它们与任何前缀编码至多一致一次。`BorelMED.modify` 只在后一种情形修改末端点。偶数地址仍可读回输入，故可用 Lusin–Souslin 定理证明像集为 Borel 集。不主张有效 Borel 等级或无选择公理的元理论结论。
+
 ### 函数、谱与拓扑
 
 - [van Douwen 族](../InfinitaryCombinatorics/MAD/VanDouwen.lean) 在无额外基数假设下构造大小为 𝔠 的两两最终不同函数族。用未使用的函数作为储备，每步处理一个无穷定义域上的部分函数。[Graphs](../InfinitaryCombinatorics/MAD/Graphs.lean) 给出真正的子类型定义域表述，并证明加入竖列后函数图像构成 MAD 当且仅当原族满足 van Douwen 条件。
@@ -41,6 +47,12 @@ Import `InfinitaryCombinatorics` and open `InfinitaryCombinatorics.MADTheory`. S
 [Bookkeeping](../InfinitaryCombinatorics/MAD/Bookkeeping.lean) schedules persistent requirements on the initial ordinal of 𝔠 and preserves pairwise constraints even for singular 𝔠. [Escape](../InfinitaryCombinatorics/MAD/Escape.lean) extracts an orthogonal subset from a positive set with fewer than 𝔞 infinite traces. Below 𝔟 one common bound supports simultaneous diagonalization.
 
 For 𝔰 ≤ 𝔞, use a sequence of 𝔰 positive splitters. Each old member rules out at most one branch. Along a fresh branch, take a positive diagonal and bound the countably many indices below 𝔰. Counting earlier traces leaves fewer than 𝔰, hence fewer than 𝔞. [NodeEscape](../InfinitaryCombinatorics/MAD/NodeEscape.lean) produces an orthogonal member with a fresh label. The argument leaves 𝔞 < 𝔰 < ℵω untreated.
+
+### A Borel maximal eventually different family
+
+`MADTheory.exists_borel_maximalED` gives a Borel maximal eventually different family of size 𝔠 in Baire space, the existence conclusion of [Horowitz–Shelah, Theorem 1](https://arxiv.org/abs/1605.07123). Maximality tests **total** functions, not every infinite partial function.
+
+The proof follows [Schrittesser, §§2–3](https://arxiv.org/pdf/1703.01806#page=4). `EDCoherence` assigns almost disjoint sets of odd addresses. With finitely many terminal addresses, `BorelMED.untangled` assembles one branch along an increasing chain of compatible codes. Infinitely many terminal addresses have at most one agreement with any prefix code. Only in the latter case does `BorelMED.modify` change those addresses. Even coordinates still recover the input; Lusin–Souslin gives Borelness of the actual range. No effective Borel rank or choice-free metatheoretic statement is claimed.
 
 ### Functions, spectrum and topology
 
