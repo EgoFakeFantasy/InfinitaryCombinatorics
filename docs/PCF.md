@@ -496,6 +496,14 @@ cof([μ]^κ, ⊆) 和 μ^κ 严格小于 ℵ_{(2^κ)⁺}。`aleph_omega_index`
 这是 [Abraham–Magidor, Theorem 5.14, (I.39)](https://www.winterschool.eu/files/3-Cardinal_Arithmetic.pdf#page=59)
 所需的特征函数部分，尚未把这些码字变成覆盖块。
 
+### 小支撑上的可能共尾数与覆盖
+
+[Abraham–Magidor，《Cardinal Arithmetic》§5，定理 5.14 及习题 5.17(1)](https://www.winterschool.eu/files/3-Cardinal_Arithmetic.pdf#page=57)。
+`AdaptiveHulls` 在给定目标产生的闭包上读取特征函数。一次只要求 ≤ θ 个坐标与同一个终值相合，足以逐级把目标移回所选的块。
+`small_support_cover` 给出所有无限 θ ≤ κ 的统一式：若 κ⁺ < μ = |X|，至多 κ 个正则因子位于 (κ, μ]，且包含从 κ⁺⁺ 到 μ 的每个后继基数，则
+`covSize X κ θ 2`（每个大小 ≤ θ 的目标包含于单个大小 ≤ κ 的块）恰为大小 ≤ θ 的支撑上所有可能共尾数的上确界。该结论并不要求上确界取得。
+若索引至少有 θ 个，`small_support_cover_exact` 允许只取大小恰为 θ 的支撑；μ 奇异且因子均小于 μ 时，`interval_cof_le_index` 自动提供 cf μ 个索引，得到 `small_support_cover_cof`。
+
 ## cov–pp 定理
 
 令 λ = |X|。`covSize X κ θ σ` 表示 cov(λ,κ⁺,θ⁺,σ)。覆盖族成员大小至多 κ，每个大小至多 θ 的目标集都包含于少于 σ 个成员的并。对于 ℵ₀ < σ ≤ θ ≤ κ < λ 且 σ 正则，[CovPP](../InfinitaryCombinatorics/PCF/CovPP.lean) 的 `cov_pp` 证明

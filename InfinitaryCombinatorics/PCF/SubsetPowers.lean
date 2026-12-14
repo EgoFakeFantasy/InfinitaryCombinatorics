@@ -133,10 +133,10 @@ theorem small_interval_power (hk : ℵ₀ ≤ κ) (hx : Order.succ κ < #X)
   rw [power_eq_cof_max hk hl,fixedSets_cof hk hl.le,
     small_interval_cover hk hx hr hi ha hb hall]
 
-theorem interval_cof_le (hs : Order.succ κ < #X)
-    (hi : #I ≤ κ) (hb : ∀ i, a i < #X)
+theorem interval_cof_le_index (hs : Order.succ κ < #X)
+    (hb : ∀ i, a i < #X)
     (hall : ∀ ν, Order.succ κ ≤ ν → ν < #X → Order.succ ν ∈ range a) :
-    (#X).ord.cof ≤ κ := by
+    (#X).ord.cof ≤ #I := by
   have hco : IsCofinal (range (fun i => (Ordinal.ToType.mk
       ⟨(a i).ord,ord_lt_ord.mpr (hb i)⟩ : Point #X))) := by
     intro x
@@ -148,8 +148,13 @@ theorem interval_cof_le (hs : Order.succ κ < #X)
     rw [OrderIso.symm_apply_apply]
     exact (lt_ord.mpr ((le_max_right _ ν).trans_lt
       ((Order.lt_succ _).trans_eq he.symm))).le
-  exact (Ordinal.cof_toType _).symm.trans_le ((Order.cof_le hco).trans
-    (mk_range_le.trans hi))
+  exact (Ordinal.cof_toType _).symm.trans_le ((Order.cof_le hco).trans mk_range_le)
+
+theorem interval_cof_le (hs : Order.succ κ < #X)
+    (hi : #I ≤ κ) (hb : ∀ i, a i < #X)
+    (hall : ∀ ν, Order.succ κ ≤ ν → ν < #X → Order.succ ν ∈ range a) :
+    (#X).ord.cof ≤ κ :=
+  (interval_cof_le_index hs hb hall).trans hi
 
 /-- For a singular strong limit with a small regular interval, the
 full power set is an attained possible cofinality, hence regular. -/

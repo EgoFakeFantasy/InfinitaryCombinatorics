@@ -1014,6 +1014,26 @@ example (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i)
 
 end AdaptiveCutsExample
 
+section AdaptiveHullsExample
+open PCF
+universe w
+variable {X I : Type w} {κ : Cardinal.{w}} {a : I → Cardinal.{w}}
+
+example (hk : κ.IsRegular) (hm : (#X).IsSingular) (hx : κ < #X)
+    (hi : #I ≤ κ)
+    (h : ∀ ν, ν ∈ range a ↔ ν.IsRegular ∧ Order.succ (Order.succ κ) ≤ ν ∧ ν < #X) :
+    IsLUB {ν | ∃ S : Set I, #S = (#X).ord.cof ∧ OnSupport a S ν}
+      (covSize X κ (#X).ord.cof 2) := by
+  have ha (i : I) := (h _).mp (mem_range_self (f := a) i)
+  refine small_support_cover_cof hm (hm.isSuccLimit.succ_lt hx) (fun i => (ha i).1) hi
+    (fun i => (Order.lt_succ κ).trans_le
+      ((Order.lt_succ _).le.trans (ha i).2.1)) (fun i => (ha i).2.2) ?_
+  intro ν hν hl
+  exact (h _).mpr ⟨isRegular_succ (hk.aleph0_le.trans
+    ((Order.lt_succ _).le.trans hν)),Order.succ_le_succ hν,hm.isSuccLimit.succ_lt hl⟩
+
+end AdaptiveHullsExample
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w
