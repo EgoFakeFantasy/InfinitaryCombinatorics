@@ -1029,6 +1029,19 @@ example (hk : ℵ₀ ≤ κ) (hx : (#X).IsSingular) (hl : κ < #X) (hi : #I ≤ 
     hx.isSuccLimit.succ_lt hv⟩
 end SmallIntervalCoverExample
 
+section SubsetPowersExample
+open PCF Cardinal Set
+universe w
+variable {I X : Type w} {a : I → Cardinal.{w}} {κ : Cardinal.{w}}
+
+example (hk : ℵ₀ ≤ κ) (hx : (#X).IsSingular) (hl : (#X).IsStrongLimit)
+    (ht : κ < #X) (hr : ∀ i, (a i).IsRegular) (hi : #I ≤ κ)
+    (ha : ∀ i, κ < a i) (hb : ∀ i, a i < #X)
+    (hall : ∀ ν, Order.succ κ ≤ ν → ν < #X → Order.succ ν ∈ range a) :
+    Cardinal.IsRegular (2 ^ #X) :=
+  (small_interval_strong_limit hk hx hl ht hr hi ha hb hall).1.1
+end SubsetPowersExample
+
 section SimultaneousReduction
 open PCF PcfProject
 universe w₁₅

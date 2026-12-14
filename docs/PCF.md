@@ -426,6 +426,20 @@ aᵢ 都是 (δ, μ] 中的正则基数，且 δ ≤ ν < μ 时 ν⁺ 都在值
 至多 κ⁺ 个 κ-小块。这样连 κ 奇异、κ = ℵ₀ 和 |I| = κ 的端点也包括在内。
 反向用 `CoverBound.pointwise_le`，将任意截面的各坐标嵌入 X 后一起覆盖。
 
+### 从共尾性恢复基数幂
+
+[Abraham–Magidor, *Cardinal Arithmetic*, (I.37) 及定理 5.11 后的应用](https://www.winterschool.eu/files/3-Cardinal_Arithmetic.pdf)。
+对 ℵ₀ ≤ κ ≤ μ = |X|，`fixedSets_card`、`fixedSets_card_mul` 给出
+|[X]^κ| = μ^κ = cof([X]^κ, ⊆) · 2^κ。若 κ < μ，则 `power_eq_cof_max`
+把乘积改写成最大值。`fixedSets_cof_jump` 在 cf μ ≤ κ < μ 时严格给出
+μ < cof([X]^κ, ⊆)，即便 2^κ 很大也不例外。
+
+`small_interval_power` 在小区间情形保留 2^κ 这一项，不能一般地省去。
+若 μ 是奇异强极限，`fixedSets_cof_strong_limit` 在整个 [cf μ, μ) 上给出
+cof([X]^κ, ⊆) = 2^μ；进一步在 `small_interval_max` 的区间条件下，
+`small_interval_strong_limit` 给出 2^μ = max pcf(A)，特别地它是正则基数。
+这里没有假设 SCH，也没有由正则性推出 2^μ = μ⁺。
+
 ## cov–pp 定理
 
 令 λ = |X|。`covSize X κ θ σ` 表示 cov(λ,κ⁺,θ⁺,σ)。覆盖族成员大小至多 κ，每个大小至多 θ 的目标集都包含于少于 σ 个成员的并。对于 ℵ₀ < σ ≤ θ ≤ κ < λ 且 σ 正则，[CovPP](../InfinitaryCombinatorics/PCF/CovPP.lean) 的 `cov_pp` 证明
