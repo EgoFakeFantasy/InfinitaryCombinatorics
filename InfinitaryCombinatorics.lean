@@ -103,6 +103,8 @@ import InfinitaryCombinatorics.MAD.VietorisDiagonal
 import InfinitaryCombinatorics.MAD.Happy
 import InfinitaryCombinatorics.MAD.Silver
 import InfinitaryCombinatorics.MAD.AnalyticCover
+import InfinitaryCombinatorics.MAD.FinIntersectionExtension
+import InfinitaryCombinatorics.MAD.PseudocompactExtension
 import InfinitaryCombinatorics.MAD.Modulo
 import InfinitaryCombinatorics.Partitions.Ramsey
 import InfinitaryCombinatorics.Partitions.Normal
