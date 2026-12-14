@@ -16,6 +16,7 @@ import InfinitaryCombinatorics.Forcing.CenteredCapture
 import InfinitaryCombinatorics.Forcing.CohenSeparation
 import InfinitaryCombinatorics.Forcing.Iteration
 import InfinitaryCombinatorics.Forcing.EDPreservation
+import InfinitaryCombinatorics.Forcing.EDSlaloms
 import InfinitaryCombinatorics.Forcing.FrechetCardinals
 import InfinitaryCombinatorics.Forcing.IndependentGround
 import InfinitaryCombinatorics.Forcing.IndependentValues
