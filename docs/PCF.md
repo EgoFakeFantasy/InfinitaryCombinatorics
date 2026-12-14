@@ -759,6 +759,12 @@ F : 𝒫(κ) × κ → κ，都有一条 p 满足 F(p ↾ s 的值域, p(s)) < p
 
 `ExtensionColours` 证明 [Abraham–Magidor, Theorem 8.29 与 Lemma 8.26](https://www.winterschool.eu/files/3-Cardinal_Arithmetic.pdf#page=84)。若 μ 无限、μ^θ = μ 且 |X| ≤ 2^μ，`engelking_karlowicz` 构造 μ 个 X → μ 的全函数，使每个大小 ≤ θ 的部分赋色都被其中一个延拓。无需 θ 或 μ 正则。对良序 X，`common_support_colours` 用 μ 色给大小 ≤ θ 的支撑赋色；同色则存在逐点固定交集的序同构。`common_value_colours` 是允许序列含重复值的版本：若同色的两列在 i、j 处取值相等，则它们在 i 和 j 两处逐项相等。
 
+### 由分层赋色给出全局相容赋色
+
+`RankedLinks` 将 [Abraham–Magidor, Lemma 8.25 与 Corollary 8.27](https://www.winterschool.eu/files/3-Cardinal_Arithmetic.pdf#page=81) 的下降论证改为一般预序上的小闭包证明。约定越小越强。若秩 i 以前的条件 z 与 x 不相容，`Screen` 要求可从一张小表中找到放宽 x 的较早条件 a，仍与 z 不相容。另要求相容两条件有秩不超过两者最大秩的共同加强。
+
+`ranked_links`：若秩集良序且大小 ≤ 2^μ、μ^θ = μ、每张表大小 ≤ θ、每一秩可用 μ 色赋色使同色相容（μ、θ 无限），则整个预序也有这样的 μ 色赋色。用 `small_binary_closure` 在每点周围构造小行，记录行内两种比较、局部颜色和共同秩标签。若有最小秩的不相容对应项，两次取表中见证会给出更早的反例。此定理未预设 ccc 自动提供这些小表。
+
 ## 尾序尺度
 
 [ScalePoints](../InfinitaryCombinatorics/PCF/ScalePoints.lean) 在同一 universe 内分开尺度长度 X、坐标 I 和正规基数族 a。这里的比较是最终逐点严格小于。尺度要求每个截面都被某项最终严格支配。通常取 I 为奇异基数 κ 的共尾度，X 为 κ⁺。定理逐一列出对这些参数用到的条件。

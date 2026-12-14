@@ -1254,6 +1254,20 @@ example {μ θ : Cardinal.{w}} (hm : ℵ₀ ≤ μ) (he : μ ^ θ = μ) :
 
 end ExtensionColoursExample
 
+section RankedLinksExample
+open PCF Forcing
+universe w
+
+example {X I : Type w} [Preorder X] [LinearOrder I] [WellFoundedLT I]
+    {μ θ : Cardinal.{w}} (ht : ℵ₀ ≤ θ) (hm : ℵ₀ ≤ μ) (he : μ ^ θ = μ) (hi : #I ≤ 2 ^ μ)
+    (r : X → I) (hp : ∀ x y, ∃ P : Set X, #P ≤ θ ∧ Screen r x (r y) P)
+    (hl : ∀ x y, Compatible x y → ∃ z, z ≤ x ∧ z ≤ y ∧ r z ≤ max (r x) (r y))
+    (p : X → Point μ) (hc : ∀ x y, r x = r y → p x = p y → Compatible x y) :
+    ∃ c : X → Point μ, ∀ x y, c x = c y → Compatible x y :=
+  ranked_links ht hm he hi hp hl p hc
+
+end RankedLinksExample
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w
