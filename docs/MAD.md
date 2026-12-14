@@ -343,6 +343,18 @@ Boolean 覆盖不必是逐点覆盖；每一层漏掉的点单独证为至多可
 - [EDAgreement](../InfinitaryCombinatorics/Forcing/EDAgreement.lean) 计算无穷命中与最终不同的互补布尔值。[CohenEDTrees](../InfinitaryCombinatorics/Forcing/CohenEDTrees.lean) 将任意正树名投到地模可能树，并双向核对旧树上的正性和稠密对角化。没有把正树名限制成旧树。
 - [BinaryCohenED](../InfinitaryCombinatorics/Forcing/BinaryCohenED.lean) 以模二满投影接到取值 0 或 1 的全部有限偏函数。因此 [Fischer–Switzer，定理 3.1](https://arxiv.org/pdf/2104.11291#page=7) 对任意 κ 的 Add(ω,κ) 在布尔值层成立，树的可数列共用同一个旧函数，条件不必加强。
 
+### 强 MAD 函数族的 Sacks 保持
+
+- [SacksED](../InfinitaryCombinatorics/Forcing/SacksED.lean) 将 [Raghavan 定理 52](https://dilip-raghavan.github.io/Papers/svmadfund.pdf#page=24) 在 Sacks 力迫上的单步后果落实到定义 26：可数列正函数名有旧成员同时无穷命中；特别地，旧族保持极大。先读全部三重指标的真值，再将可数个相对稠密的命中要求融合成真正的完美条件。
+- 旧成员可随条件的加强而变（先取旧成员的布尔上确界，后取各名字的下确界）。这里不声称在每个原条件下能预先选出同一位成员，亦未形式化初等子模型或迭代保持。
+
+### 强 MAD 函数族的 Miller 保持
+
+- [MadMillerED](../InfinitaryCombinatorics/Forcing/MadMillerED.lean) 在全部超完美树上证明 [Raghavan 定理 52](https://dilip-raghavan.github.io/Papers/svmadfund.pdf#page=24) 对 Miller 的定义 26 级单步后果。先用无穷子集名编码每个有限真值表，复用超完美树读名，使充分深的节点能决定任一指定真值；再沿每个分裂方向求相对稠密的真后继，第二次融合得到同时见证的超完美条件。
+- 同一旧函数在一个加强条件下命中可数列正函数名，旧族因而仍极大。不同加强条件的函数可不同。这里不是对任意对角融合偏序、初等子模型或迭代的结论。
+
+- [EDCells](../InfinitaryCombinatorics/Forcing/EDCells.lean) 和 [EDTreeFusion](../InfinitaryCombinatorics/Forcing/EDTreeFusion.lean) 给出共同判据，并证明单步 Sacks 和 Miller 力迫还保持**树紧性**。节点可能不在树中，故对每个节点用“不在树中或存在新的命中”作为测试，并对所有树和节点取下确界。这里证明 [Fischer–Switzer，第 4 节末](https://arxiv.org/pdf/2104.11291#page=11)及[定理 6.1](https://arxiv.org/pdf/2104.11291#page=13) 的单步后果，不是初等子模型意义的强保持。
+
 ### 函数、谱与拓扑
 
 - [van Douwen 族](../InfinitaryCombinatorics/MAD/VanDouwen.lean) 在无额外基数假设下构造大小为 𝔠 的两两最终不同函数族。用未使用的函数作为储备，每步处理一个无穷定义域上的部分函数。[Graphs](../InfinitaryCombinatorics/MAD/Graphs.lean) 给出真正的子类型定义域表述，并证明加入竖列后函数图像构成 MAD 当且仅当原族满足 van Douwen 条件。
@@ -726,6 +738,18 @@ The proof follows [Schrittesser, §§2–3](https://arxiv.org/pdf/1703.01806#pag
 
 - [EDAgreement](../InfinitaryCombinatorics/Forcing/EDAgreement.lean) computes the complementary Boolean values for infinite agreement and eventual difference. [CohenEDTrees](../InfinitaryCombinatorics/Forcing/CohenEDTrees.lean) reflects arbitrary positive tree names to ground possibility trees and verifies both positivity and dense diagonalization in both directions on check names. No name is required to be an old tree.
 - [BinaryCohenED](../InfinitaryCombinatorics/Forcing/BinaryCohenED.lean) transfers countability of the tables along the surjective reduction modulo two. This yields [Fischer–Switzer, Theorem 3.1](https://arxiv.org/pdf/2104.11291#page=7) in Boolean values for literal Add(ω,κ), all finite partial functions from κ × ω to {0,1}. The same old function densely diagonalizes every tree in the sequence without strengthening the original condition.
+
+### Sacks preservation for strongly MAD families of functions
+
+- [SacksED](../InfinitaryCombinatorics/Forcing/SacksED.lean) proves the single-step consequence of [Raghavan, Theorem 52](https://dilip-raghavan.github.io/Papers/svmadfund.pdf#page=24) for Sacks forcing in the sense of Definition 26, including preservation of maximality. Read all the Boolean digits together, then fuse the countably many relative dense hitting tests to an actual perfect condition.
+- The witness may vary on incompatible refinements. The join over old members is outside the meet over names. We do not assert a fixed witness for the original condition, elementary-submodel preservation, or an iteration theorem.
+
+### Miller preservation for strongly MAD families of functions
+
+- [MadMillerED](../InfinitaryCombinatorics/Forcing/MadMillerED.lean) proves the single Miller step at Definition 26 level from [Raghavan, Theorem 52](https://dilip-raghavan.github.io/Papers/svmadfund.pdf#page=24). Code finite truth tables as an infinite subset name and use the superperfect reading to decide any fixed bit at all sufficiently deep cells. A second fusion meets countably many dense tests, separately above every direction of each split.
+- The same old function hits all countably many positive names on a strengthening; maximality follows. Different strengthenings may use different functions. No general diagonal-fusion, elementary-submodel, or iteration result is asserted.
+
+- [EDCells](../InfinitaryCombinatorics/Forcing/EDCells.lean) and [EDTreeFusion](../InfinitaryCombinatorics/Forcing/EDTreeFusion.lean) provide a common criterion and prove that single Sacks and Miller steps also preserve **tree tightness**. Since a node may be absent, use “absent or a new match” before taking the meet over all trees and nodes. These are single-step consequences of [Fischer–Switzer, end of Section 4](https://arxiv.org/pdf/2104.11291#page=11) and [Theorem 6.1](https://arxiv.org/pdf/2104.11291#page=13), not strong preservation in the elementary-submodel sense.
 
 ### Functions, spectrum and topology
 

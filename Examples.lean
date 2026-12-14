@@ -3233,6 +3233,41 @@ example {κ : Type} {F : Set (ℕ → ℕ)} (h : TightED F)
     (⨅ f : F, tailValue different (checkName _ f.val) v) = ⊥ :=
   Cohen.binary_tables.preserves_maximal cone_dense h.stronglyMADED hv
 end AddED
+section SacksED
+open MADTheory Forcing Forcing.EDNames
+
+example {F : Set (ℕ → ℕ)} (h : StronglyMADED F)
+    (w : ℕ → ℕ → ℕ → Sacks.Algebra) (hw : ∀ i, PartitionName (w i))
+    (p : Sacks.Algebra) (pos : ∀ i, Positive F p (w i)) :
+    p ≤ ⨆ g ∈ F, ⨅ i, agree (w i) g :=
+  Sacks.preserves_strong_ed h w hw p pos
+end SacksED
+
+section SacksEDTrees
+open Forcing Forcing.EDNames MADTheory
+example {F : Set (ℕ → ℕ)} (h : TightED F)
+    (w : ℕ → List ℕ → Sacks.Algebra) (p : Sacks.Algebra) (pos : ∀ i, PositiveTree F p (w i)) :
+    p ≤ ⨆ g ∈ F, ⨅ i, diagValue g (w i) :=
+  Sacks.preserves_tight_ed h w p pos
+end SacksEDTrees
+
+section MadMillerED
+open MADTheory Forcing Forcing.EDNames
+
+example {F : Set (ℕ → ℕ)} (h : StronglyMADED F)
+    (w : ℕ → ℕ → ℕ → MadMiller.Algebra) (hw : ∀ i, PartitionName (w i))
+    (p : MadMiller.Algebra) (pos : ∀ i, Positive F p (w i)) :
+    p ≤ ⨆ g ∈ F, ⨅ i, agree (w i) g :=
+  MadMiller.preserves_strong_ed h w hw p pos
+end MadMillerED
+
+section MadMillerEDTrees
+open Forcing Forcing.EDNames MADTheory
+example {F : Set (ℕ → ℕ)} (h : TightED F)
+    (w : ℕ → List ℕ → MadMiller.Algebra) (p : MadMiller.Algebra) (pos : ∀ i, PositiveTree F p (w i)) :
+    p ≤ ⨆ g ∈ F, ⨅ i, diagValue g (w i) :=
+  MadMiller.preserves_tight_ed h w p pos
+end MadMillerEDTrees
 section MadConstructions
 open MADTheory Invariants
 
