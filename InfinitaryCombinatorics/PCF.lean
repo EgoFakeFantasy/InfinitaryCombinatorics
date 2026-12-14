@@ -101,6 +101,7 @@ import InfinitaryCombinatorics.PCF.FiniteSelectors
 import InfinitaryCombinatorics.PCF.ExceptionalPseudopowers
 import InfinitaryCombinatorics.PCF.StationarySuccessorTransfer
 import InfinitaryCombinatorics.PCF.FiniteNormalCover
+import InfinitaryCombinatorics.PCF.FiniteSuccessorProbes
 import InfinitaryCombinatorics.PCF.GammaInaccessibility
 import InfinitaryCombinatorics.PCF.StrictCovPP
 import InfinitaryCombinatorics.PCF.StrictCoverSpectrum

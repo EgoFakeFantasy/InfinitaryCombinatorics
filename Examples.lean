@@ -2115,6 +2115,16 @@ example {δ μ : Cardinal.{w}} {S : Set (Point δ)} {d k : Point δ → Cardinal
   simpa only [hj,finStep_succ,finStep_zero] using h
 end FiniteNormalCoverExample
 
+section FiniteSuccessorProbesExample
+open PCF PcfProject
+universe w
+example {μ δ : Cardinal.{w}} (hm : μ.IsSingular) (hδ : δ = μ.ord.cof)
+    (k : Point δ → Cardinal.{w}) (hp : Order.succ (Order.succ μ) ≤ pseudopower μ) :
+    ∃ (I : Type w) (a : I → Cardinal.{w}) (g : Fin 2 → I) (r : Fin 2 → Point δ → I),
+      SuccessorProbes a μ k g r :=
+  finite_successor_probes hm hδ k (by simpa only [finStep_succ,finStep_zero] using hp)
+end FiniteSuccessorProbesExample
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w

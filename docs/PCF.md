@@ -1214,6 +1214,10 @@ cof([μ]^{≤θ}, ⊆)≤L。这里不将逐个小支撑的谱界误充为全体
 
 `FiniteNormalCover.lean` 由 `least_cofinality_extension` 给出任意真理想之上所见最小超滤共尾度的一次局部化表示。对不可数正则 δ<奇异 μ，在正规谱上界的条件下，若每个正则因子大于 δ，则任一驻集限制上的普通谱均命中 (μ,μ⁺ⁿ]。相应地，在更大的 progressive 乘积中，覆盖这 n 个标签的同一组生成元至少逐点覆盖一条 club 上的因子。这是 [Gitik–Schindler–Shelah，定理 2.8](https://shelah.logic.at/files/199386/805.pdf#page=12) 所需的普通谱步骤，不把超滤假作正规。
 
+### 在同一乘积中放入全部有限后继探针
+
+`FiniteSuccessorProbes.lean` 在 μ 奇异、δ=cf μ 且 μ⁺ⁿ≤pp(μ) 时，用至多 δ 个坐标同时容纳所有全局标签 μ⁺ʲ、所有局部行 max(δ,kᵢ)⁺ʲ（1≤j≤n），以及每个全局标签在 μ 以下任一尾段的真实谱见证。前缀的截断是为了保住 progressive 条件。这里采用 [Gitik–Schindler–Shelah，定理 2.8](https://shelah.logic.at/files/199386/805.pdf#page=12) 的加点思路，但显式加入表示：只有孤立的全局标签本身不能充当下方共尾的见证。
+
 ## 尾序尺度
 
 [ScalePoints](../InfinitaryCombinatorics/PCF/ScalePoints.lean) 在同一 universe 内分开尺度长度 X、坐标 I 和正规基数族 a。这里的比较是最终逐点严格小于。尺度要求每个截面都被某项最终严格支配。通常取 I 为奇异基数 κ 的共尾度，X 为 κ⁺。定理逐一列出对这些参数用到的条件。
