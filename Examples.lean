@@ -773,3 +773,27 @@ example {B : Type} [CompleteBooleanAlgebra B] [Nontrivial B] :
   simp
 
 end SlalomTransferConsumers
+
+section LinkedProductConsumers
+open InfinitaryCombinatorics.Forcing
+
+example {I : Type} [Finite I] : SigmaFrechetLinked (I → EventuallyDifferent.Poset) :=
+  SigmaFrechetLinked.pi (P := fun _ : I => EventuallyDifferent.Poset)
+    (fun _ => EventuallyDifferent.sigmaFrechet)
+
+variable {I : Type} {P : I → Type} [∀ i, Preorder (P i)] [∀ i, OrderTop (P i)]
+  {κ : Cardinal} (reg : κ.IsRegular) (unc : ℵ₀ < κ) (factors : ∀ i, SigmaFrechetLinked (P i))
+
+include reg unc factors in
+example {A : Set (Set ℕ)} (ad : ADFamily A) (s : StrongMd κ A)
+    {v : ℕ → Completion (FSProduct.Poset P)} (hv : InfiniteName v) :
+    MAD A ∧ (⨅ a : A, finiteOn v a.val) = ⊥ :=
+  ⟨s.mad unc ad,FrechetKnaster.preserves_md reg unc (FSProduct.of_sigma reg unc factors) s hv⟩
+
+include reg unc factors in
+example {J : Type} {x : J → ℕ → ℕ} (hx : Invariants.Relational.Strong Invariants.EventuallyLE κ x)
+    {v : ℕ → ℕ → Completion (FSProduct.Poset P)} (hv : PartitionName v) :
+    #{j | leStar (checkName _ (x j)) v ≠ ⊥} < κ :=
+  FrechetKnaster.strong reg unc (FSProduct.of_sigma reg unc factors) hx hv
+
+end LinkedProductConsumers
