@@ -1919,6 +1919,21 @@ example {I : Type w} {a : I → Cardinal.{w}} {B : Set I} {μ : Cardinal.{w}}
   exact hn (hξ' i hi hj)
 end PpGeneratorTailsExample
 
+section PpClubDichotomyExample
+open PCF PcfProject
+universe w
+example {δ : Cardinal.{w}} {k : Point δ → Cardinal.{w}}
+    (hd : δ.IsRegular) (hu : ℵ₀ < δ) (hm : ∀ i, (k i).IsSingular)
+    (hg : StrictMono k) (h : ContinuousBelow k) (hh : ∃ i, δ < k i)
+    (hs : PcfProject.Stationary {i | pseudopower (k i) = Order.succ (k i)})
+    (ht : ∀ i, Order.IsSuccLimit i → StarPcfBound k i) :
+    ∃ C : Set (Point δ), IsClub C ∧ ∀ i ∈ C, pseudopower (k i) = Order.succ (k i) := by
+  refine (pp_club_indices hd hu hm hg h hh IsClub.univ (fun i _ => ht i)).resolve_right ?_
+  rintro ⟨C,hc,hb⟩
+  obtain ⟨i,he,hi⟩ := hs C hc
+  exact (hb i hi).ne (Eq.symm he)
+end PpClubDichotomyExample
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w
