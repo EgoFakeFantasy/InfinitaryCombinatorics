@@ -270,9 +270,9 @@ Under CH, [both Baire and slalom values](../InfinitaryCombinatorics/Forcing/Smal
 
 [后继因子](../Forcing/CountableSupport/FactorAt.lean) 在终模型中恢复每一坐标的泛型滤子集合，泛型性相对于实际前段模型。
 
-[Internal Mathias iteration](../Forcing/CountableSupport/MathiasValues.lean) proves 𝔟 = 𝔡 = cf(γ) in the extension for lengths of uncountable ground cofinality. [Simultaneous values](../Forcing/CountableSupport/MathiasExact.lean) also gives 𝔰 = cf(γ). Identifying this cofinality with the ground ω₂ requires a separate preservation argument.
+[Internal Mathias iteration](../Forcing/CountableSupport/MathiasValues.lean) proves 𝔟 = 𝔡 = cf(γ) in the extension for lengths of uncountable ground cofinality. [Simultaneous values](../Forcing/CountableSupport/MathiasExact.lean) also gives 𝔰 = cf(γ). The calculation at ω₂ below includes preservation.
 
-[内部 Mathias 迭代](../Forcing/CountableSupport/MathiasValues.lean) 对地模型中共尾数不可数的长度给出扩张中的 𝔟 = 𝔡 = cf(γ)。[同时取值](../Forcing/CountableSupport/MathiasExact.lean) 还给出 𝔰 = cf(γ)。将该共尾数识别为地模型的 ω₂ 仍需要单独的保持性证明。
+[内部 Mathias 迭代](../Forcing/CountableSupport/MathiasValues.lean) 对地模型中共尾数不可数的长度给出扩张中的 𝔟 = 𝔡 = cf(γ)。[同时取值](../Forcing/CountableSupport/MathiasExact.lean) 还给出 𝔰 = cf(γ)。下文的 ω₂ 计算包含所需的保持性证明。
 
 [Internal Miller iteration](../Forcing/CountableSupport/MillerLower.lean) gives 𝔡 ≥ cf(γ) in the extension when the length has uncountable ground cofinality.
 
@@ -289,6 +289,10 @@ Under CH, [both Baire and slalom values](../InfinitaryCombinatorics/Forcing/Smal
 [Preservation at ω₂](../Forcing/CountableSupport/OmegaTwo.lean) proves both classical calculations under CH and density ≤ ℵ₁ at all strict prefixes. The ω₂-chain condition, regularity and upper bound on 𝔠 are conclusions.
 
 [ω₂ 保持](../Forcing/CountableSupport/OmegaTwo.lean) 在 CH 与所有严格前段稠密度 ≤ ℵ₁ 下推出两种经典取值。ω₂ 链条件、正则性和连续统上界均由证明得到。
+
+[Long iterations](../Forcing/CountableSupport/LongIterations.lean) discharge the density assumption via [internal induction and reflection](../Forcing/CountableSupport/Density.lean). In every generic extension by the indicated countable-support iteration of length ω₂ over a CH ground, Miller gives 𝔡 = 𝔠 = ℵ₂ and classical Mathias gives 𝔟 = 𝔡 = 𝔰 = 𝔠 = ℵ₂.
+
+[长迭代](../Forcing/CountableSupport/LongIterations.lean) 通过[内部归纳和反射](../Forcing/CountableSupport/Density.lean) 消去稠密度假设。在 CH 地模型上取长度 ω₂ 的可数支撑迭代，对任意相应的泛型扩张，Miller 给出 𝔡 = 𝔠 = ℵ₂，经典 Mathias 给出 𝔟 = 𝔡 = 𝔰 = 𝔠 = ℵ₂。
 
 [LongReading](../InfinitaryCombinatorics/Forcing/LongReading.lean) treats nested complete embeddings whose ranges have dense union. With uncountable cofinality ν and the ν-chain condition, every list of fewer than ν real names comes from a common stage. [LongValues](../InfinitaryCombinatorics/Forcing/LongValues.lean) computes 𝔡, 𝔟 and 𝔰 separately when ν equals the size of the index order, using the respective earlier upper families and later real hypotheses. [LongContinuum](../InfinitaryCombinatorics/Forcing/LongContinuum.lean) lifts local covers and obtains distinct names from the diagonal lower bound on domination.
 若嵌套的完备嵌入像之并稠密，共尾数 ν 不可数且满足 ν 链条件，则少于 ν 个实数名称能在同一阶段读取。当指标集大小等于 ν 时，分别利用相应的早期上界族与后期新增实数计算 𝔡、𝔟 和 𝔰。局部覆盖给出连续统上界，支配数的对角下界提供互异名称。
@@ -464,6 +468,6 @@ For any ground width h tending to infinity, [conditions](../InfinitaryCombinator
 
 1. Boolean name estimates → a verified interpretation in the chosen extension semantics → value tables with matching lower and upper bounds. 布尔值估计在指定模型接口下需要解释定理。
 2. Relate the Boolean comparison to forcing names for general quotient posets. Countable support preservation requires separate fusion or properness arguments. 仍需接通一般商偏序名称的解释，并另证可数支撑保持。
-3. Concrete countable support models for Sacks, Miller and Mathias still need iteration proofs. The finite support Hechler and ED calculations above do not supply them. Sacks、Miller 与 Mathias 的具体可数支撑模型仍需迭代证明。上文 Hechler 和 ED 的计算采用有限支撑。
+3. Sacks iterations and additional preservation results for small invariants in the Miller model remain separate problems. Sacks 迭代及 Miller 模型中小不变量的保持仍需单独证明。
 4. Multi-dimensional iterations and simultaneous separation require coherent embeddings and support control. Cichoń’s maximum has additional route-specific hypotheses. 多维迭代、同步分离和现代论文的完整压力测试仍待开展。
 5. The reverse tower comparison is reserved for a separate cofinality spectrum development. 𝔭 = 𝔱 的逆向证明与 CSP 留到最后。
