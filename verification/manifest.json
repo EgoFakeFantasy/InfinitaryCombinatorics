@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-12-14T07:05:35.8634032Z",
+  "checked_at_utc": "2026-12-14T07:15:58.5618291Z",
   "lean_toolchain": "leanprover/lean4:v4.30.0",
   "mathlib_revision": "c5ea00351c28e24afc9f0f84379aa41082b1188f",
   "build": "passed",
@@ -7,9 +7,9 @@
   "unfolded_R0_statements": "passed",
   "formalization_statements": "passed",
   "axiom_audit": "passed",
-  "declarations": 5181,
-  "theorem_constants": 3759,
-  "library_modules": 393,
+  "declarations": 5200,
+  "theorem_constants": 3775,
+  "library_modules": 394,
   "permitted_axioms": [
     "propext",
     "Classical.choice",
@@ -19,11 +19,11 @@
   "whitespace_scan": "passed",
   "module_coverage": "passed",
   "base_import_isolation": "passed",
-  "base_modules": 316,
+  "base_modules": 317,
   "R0_snapshot_hashes": "unchanged",
   "source_hashes": [
     {
-      "sha256": "1c0b876915f266c57b865ff636cf197d45ccfd92555ec81d5e8a873d782b96c9",
+      "sha256": "051a5d57bb7661f6514706a341f75811e79bac3a6f26dde3a4d55ee961fc6caf",
       "path": "Audit.lean"
     },
     {
@@ -31,7 +31,7 @@
       "path": "CheckFormalizations.lean"
     },
     {
-      "sha256": "1f6be46f94a4be68e04e8df9b65f4b956a78987ea918a0f4f482d7a6e7fd1722",
+      "sha256": "badc1334f89892b7387378a2dbe2a3703e22ae426ce2a8668b3852250783a285",
       "path": "Examples.lean"
     },
     {
@@ -163,7 +163,7 @@
       "path": "Formalizations/Roitman/NonFI.lean"
     },
     {
-      "sha256": "783e14c6e2ecb0661f5d24cb80b49cc8941dca8036716cdcf1abaf635fb207e7",
+      "sha256": "987b2769ec3e04b8ff0b5c7755eccf0e36db38c61e50988e2ec3aa33dc7c7455",
       "path": "InfinitaryCombinatorics.lean"
     },
     {
@@ -993,6 +993,10 @@
     {
       "sha256": "b18e7ad59ac86e0aa3c9059b1d6be2248f7c0c3af19401145c90bc3ba1de9af9",
       "path": "InfinitaryCombinatorics/MAD/SacksTrace.lean"
+    },
+    {
+      "sha256": "20621eded22577a66eda69a098ec6d8a97ab29837e27c64acbd2c05691ea027e",
+      "path": "InfinitaryCombinatorics/MAD/SacksTraceKB.lean"
     },
     {
       "sha256": "23b6f043bac80e148d20e76eae6ff5cd5759aa7ad42c6b693f3a7eacd31b9afe",

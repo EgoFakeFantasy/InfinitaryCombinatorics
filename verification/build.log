@@ -1,11 +1,8 @@
-✔ [2961/2989] Built InfinitaryCombinatorics.Forcing.RandomFubini (2.5s)
-⚠ [2964/2989] Built InfinitaryCombinatorics.MAD.SacksTrace (2.7s)
+⚠ [2816/2990] Replayed InfinitaryCombinatorics.MAD.SacksTrace
 warning: InfinitaryCombinatorics/MAD/SacksTrace.lean:233:2: Try `simp at l` instead of `simpa using l`
 
 Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
-✔ [2972/2989] Built InfinitaryCombinatorics.Forcing.RandomSplitting (2.1s)
-✔ [2975/3068] Built InfinitaryCombinatorics.Forcing.RandomLocalization (2.1s)
-ℹ [3011/3068] Replayed Formalizations.A1.Check
+ℹ [3017/3131] Replayed Formalizations.A1.Check
 info: Formalizations/A1/Check.lean:91:0: 'InfinitaryCombinatorics.Formalizations.A1.cantorPair_closedForm' depends on axioms: [propext, Quot.sound]
 info: Formalizations/A1/Check.lean:92:0: 'InfinitaryCombinatorics.Formalizations.A1.countable_convex_partition' depends on axioms: [propext,
  Classical.choice,
@@ -26,9 +23,6 @@ info: Formalizations/A1/Check.lean:97:0: 'InfinitaryCombinatorics.Formalizations
 info: Formalizations/A1/Check.lean:98:0: 'InfinitaryCombinatorics.Formalizations.A1.KA_implies_KAomegaOne' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-✔ [3124/3130] Built InfinitaryCombinatorics.Forcing.RandomSeparation (2.0s)
-✔ [3126/3130] Built InfinitaryCombinatorics.Forcing.UltraValues (2.3s)
-✔ [3127/3130] Built InfinitaryCombinatorics.Forcing.MadValues (2.6s)
-✔ [3128/3130] Built InfinitaryCombinatorics.Forcing.IndependentValues (2.4s)
-✔ [3129/3130] Built InfinitaryCombinatorics (1.9s)
-Build completed successfully (3130 jobs).
+✔ [3129/3131] Built InfinitaryCombinatorics.MAD.SacksTraceKB (2.7s)
+✔ [3130/3131] Built InfinitaryCombinatorics (1.9s)
+Build completed successfully (3131 jobs).

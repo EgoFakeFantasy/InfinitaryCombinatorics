@@ -41,6 +41,17 @@ Boolean 覆盖不必是逐点覆盖；每一层漏掉的点单独证为至多可
 `continuum_le_of_reduction` 把全部分支按旧成员用可数集覆盖，另计有界标号的例外。
 `of_lt_continuum` 因此排除在任何非零部分破坏大小小于 𝔠 的 MAD，不假设 𝔠 正则或家族 tight。
 
+### Sacks 迹的正子域与单射判据
+
+[Brendle–Yatabe (2005)，定理 2.4.5(ii)–(v)](https://www.matmor.unam.mx/~michael/preprints_files/brendle_yatabe.pdf#page=14)。
+`Forcing.Sacks` 中的 `no_trace_iff_positive`、`no_trace_iff_positive_injective` 和
+`no_trace_iff_injective` 分别保留任意正子域上的任意函数、单射，以及全域单射。
+正子域 W 上的函数以 W 为实际定义域。`visits_perfect` 在无限次访问 W 的分支中取完美集，
+`thin_trace` 在其上递归选择带标记的互不交子片，每次使标签大于所有先前标签。
+这样，原迹小集的逆像仍为迹小集。对 ℕ 上可容许理想到 Sacks 迹的约化，
+≤K、≤KB 与存在单射约化等价；这不是任意目标理想的结论。
+这里只处理迹的组合判据，逆向力迫构造另列。
+
 ### 函数、谱与拓扑
 
 - [van Douwen 族](../InfinitaryCombinatorics/MAD/VanDouwen.lean) 在无额外基数假设下构造大小为 𝔠 的两两最终不同函数族。用未使用的函数作为储备，每步处理一个无穷定义域上的部分函数。[Graphs](../InfinitaryCombinatorics/MAD/Graphs.lean) 给出真正的子类型定义域表述，并证明加入竖列后函数图像构成 MAD 当且仅当原族满足 van Douwen 条件。
@@ -87,6 +98,18 @@ we prove that its exceptions are countable. `continuum_le_of_reduction` covers a
 by countable sets indexed by old members, allowing countably many exceptional bounded labels.
 Thus `of_lt_continuum` rules out destruction of a MAD family of size below 𝔠 even on a
 nonzero part. No regularity of 𝔠 or tightness assumption is used.
+
+### Positive domains and injective tests for the Sacks trace
+
+[Brendle–Yatabe (2005), Theorem 2.4.5(ii)–(v)](https://www.matmor.unam.mx/~michael/preprints_files/brendle_yatabe.pdf#page=14).
+In `Forcing.Sacks`, `no_trace_iff_positive`, `no_trace_iff_positive_injective` and
+`no_trace_iff_injective` keep the universal tests over arbitrary maps on positive domains,
+injections on positive domains and global injections. A map on W has domain W, not the whole tree.
+`visits_perfect` finds a perfect set in the limsup of the cylinders, not just in their closure.
+`thin_trace` marks a binary scheme of disjoint subcells, with each new label strictly above all
+previous labels. Preimages of trace-small sets remain trace-small. For admissible ideals on ℕ
+reducing to this particular trace, ≤K, ≤KB and the existence of an injective reduction coincide.
+The reverse forcing construction is separate.
 
 ### Functions, spectrum and topology
 
