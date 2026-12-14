@@ -214,6 +214,23 @@ For κ = |I| ≥ ℵ₁ take the measure algebra of the product of I copies of t
 [Distinct coordinates](../InfinitaryCombinatorics/Forcing/RandomDistinct.lean) use the null diagonal. [Counting cylinders](../InfinitaryCombinatorics/Forcing/RandomCounting.lean) bounds all subset names. No regularity of κ is used. [Product.separation](../InfinitaryCombinatorics/Forcing/RandomSeparation.lean) takes κ = 2^𝔠 in the ground universe and proves 𝔡 < 𝔯 in Boolean semantics without CH.
 对角线零测给出连续统下界，柱集生成的 σ 代数给出上界。κ 可为奇异基数。取基模型的 2^𝔠 得到布尔值意义的严格分离，尚需对象理论解释才能得到句法相对一致性。
 
+## Random × Cohen · 随机与 Cohen 直积
+
+[RandomCohen](../InfinitaryCombinatorics/Forcing/RandomCohen.lean) works in the Boolean completion of the ground direct product. Let κ = |I| ≥ ℵ₁ with κ^ℵ₀ = κ. Use independent random coordinates indexed by I and Cohen rows indexed by J. The computation includes singular κ satisfying the indicated power equation.
+这里使用基模型两个偏序的直积，随机部分由 I 个独立概率坐标构成。设 κ = |I| ≥ ℵ₁ 且 κ^ℵ₀ = κ。允许满足幂等式的奇异 κ。
+
+| Hypotheses · 条件 | Boolean result · 布尔值结论 | Proof · 证明 |
+| --- | --- | --- |
+| Any I, J · 任意指标 | ccc | `ccc` |
+| #J ≤ κ · 至多 κ 行 | 𝔠 = κ | `distinct`, `count` |
+| #J ≤ κ, h → ∞ | (𝔟,𝔡) of localization · 局部化 = (ℵ₁,κ) | `localization_values` |
+| J = I | 𝔟 = ℵ₁, 𝔡 = κ | `baire_values` |
+| J = I | (𝔟,𝔡) of eventual difference · 最终不同 = (ℵ₁,κ) | `ed_values` |
+| J = I, h positive infinitely often · 无限多处为正 | (𝔟,𝔡) of anti-localization · 反局部化 = (ℵ₁,κ) | `anti_values` |
+
+[Countable rectangles](../InfinitaryCombinatorics/Forcing/ProductCount.lean) and [coordinate restriction](../InfinitaryCombinatorics/Forcing/CohenProjection.lean) bound the number of names. The random bits still separate all indices. For localization, [relative goodness preserves the strong family](../InfinitaryCombinatorics/Forcing/RelativeFamilies.lean) on the random side. For the other rows, [fresh Cohen coordinates](../InfinitaryCombinatorics/Forcing/ProductRows.lean) defeat response names in the full product with any nonempty ccc first factor.
+可数矩形与坐标限制给出名称上界，随机比特给出连续统下界。局部化取值通过相对 goodness 保持随机一侧的强无界族得到。其余计算使用 Cohen 一侧的新鲜行，适用于任意非空 ccc 第一因子下的乘积名称，取值上界另用名称计数。
+
 ## Bounding and almost disjointness · 无界数与几乎不交数
 
 [Ground comparison](../InfinitaryCombinatorics/Forcing/MadGround.lean) proves uniqueness over nontrivial algebras and `MADValue Prop κ ↔ κ = almostDisjointnessNumber`. In particular, disjointness of distinct indices forces injectivity of the two-valued enumeration.
