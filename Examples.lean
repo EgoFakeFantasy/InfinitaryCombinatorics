@@ -947,6 +947,23 @@ example {X : Type w} (h : ShelahStrong.{w}) {κ σ : Cardinal.{w}}
 
 end SingularArithmeticExample
 
+section StrongSpectrumExample
+open PCF
+universe w
+
+example (h : ShelahStrong.{w}) {I : Type w} {a : I → Cardinal.{w}}
+    (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i)
+    {σ μ : Cardinal.{w}} (hl : FactorLimit a μ) (hu : ∀ i, a i < μ) (hs : ℵ₀ ≤ σ) :
+    CompletePossible a σ (Order.succ μ) ↔ σ ≤ μ.ord.cof := by
+  rw [h.complete_possible_iff hr hp hs]
+  refine ⟨?_,fun he => Or.inr ⟨μ,hl,he,rfl⟩⟩
+  rintro (⟨i,hi⟩ | ⟨ν,_,he,eq⟩)
+  · exact ((hu i).not_ge ((Order.le_succ _).trans_eq hi.symm)).elim
+  obtain rfl : μ = ν := Order.succ_injective eq
+  exact he
+
+end StrongSpectrumExample
+
 section SimultaneousReduction
 open PCF PcfProject
 universe w₁₅

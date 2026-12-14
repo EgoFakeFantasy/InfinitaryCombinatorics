@@ -437,6 +437,24 @@ $$
 这两个覆盖结论使用不可数正则 σ，不是 [Sh:420 6.3(1)](https://shelah.logic.at/files/198290/420.pdf#page=47)
 中只用一个块的结论。
 
+### 固定因子族的谱与原尾理想
+
+在 `StrongSpectrum.lean` 中，`FactorLimit a μ` 表示 μ > 0 且对每个 ξ < μ
+都存在 ξ < aᵢ < μ。`CompletePossible.coordinate_or_limit` 不假设 SSH：
+渐进正则族的 σ 完备谱中每个非坐标值都来自某个这样的奇异聚点 μ，
+并具有 Γ(|I|⁺,σ) 表示。证明在原理想中取第一个正的初段，
+把末纤维为正的情形单独处理，允许因子重复。
+
+假设 SSH 且 σ ≥ ℵ₀，`ShelahStrong.complete_possible_iff` 在同一因子族上
+把完整谱算为原坐标值加上所有共尾数至少为 σ 的聚点的后继；
+`ShelahStrong.possible_iff` 是普通谱版。`ShelahStrong.threshold_eq_bounded`
+把奇异 μ 处的 J_{<μ⁺} 识别为标签在 μ 以下有界的理想。
+`shelahStrong_iff_all_tails` 给出另一个等价形式：对奇异 μ，|I| < μ，
+所有正则因子小于 μ，任一使标签趋于 μ 的适当理想均给出 μ⁺ 的真共尾数。
+最后这条结论不要求渐进性，`tcf_iff_restrict` 使删去的小因子可以放回。
+`ShelahStrong.scale` 因而直接在所给趋于 μ 的线序指标族上产生尺度，
+不另选稀疏子族。
+
 ## 修正 GCH
 
 [RevisedPower](../InfinitaryCombinatorics/PCF/RevisedPower.lean) 的 `revised_gch` 证明，对不可数强极限 μ 和 λ ≥ μ，存在 ℵ₀ < σ < μ，使所有 σ ≤ κ < μ 都满足 $\lambda^{[\kappa]} = \lambda$。这里 $\lambda^{[\kappa]}$ 是 cov(λ,κ⁺,κ⁺,κ)，`cover_iff_exact_size` 给出使用恰好 κ 元子集的等价表述。`revised_gch_exact` 还给出同一个 σ 下的精确并集表示，每个至多 κ 元的目标集都是少于 σ 个至多 κ 元的覆盖块的并。`revised_gch_pp` 给出相应的统一伪幂上界。

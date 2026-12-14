@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-12-14T01:35:32.9157246Z",
+  "checked_at_utc": "2026-12-14T01:40:49.0817894Z",
   "lean_toolchain": "leanprover/lean4:v4.30.0",
   "mathlib_revision": "c5ea00351c28e24afc9f0f84379aa41082b1188f",
   "build": "passed",
@@ -7,9 +7,9 @@
   "unfolded_R0_statements": "passed",
   "formalization_statements": "passed",
   "axiom_audit": "passed",
-  "declarations": 5021,
-  "theorem_constants": 3633,
-  "library_modules": 313,
+  "declarations": 5036,
+  "theorem_constants": 3647,
+  "library_modules": 314,
   "permitted_axioms": [
     "propext",
     "Classical.choice",
@@ -19,12 +19,12 @@
   "whitespace_scan": "passed",
   "module_coverage": "passed",
   "base_import_isolation": "passed",
-  "base_modules": 236,
+  "base_modules": 237,
   "R0_snapshot_hashes": "unchanged",
   "source_hashes": [
     {
       "path": "Audit.lean",
-      "sha256": "d9fbb71d766f5a5321640ba34c0f7b837741eedd6292c4b290513e4b27492ffc"
+      "sha256": "803f19f2056a9b5c52958d2c6b928cdb54e94c3cfe05b022600b776274ecbcc5"
     },
     {
       "path": "CheckFormalizations.lean",
@@ -32,7 +32,7 @@
     },
     {
       "path": "Examples.lean",
-      "sha256": "eef1f970712cc164ef6f571e4bdc0974208fa02e00b385f7de1e7d8e7948b518"
+      "sha256": "b5314f7a76ae07534449d5a74196e677cbd9b6b2f32411e021697777c169c280"
     },
     {
       "path": "Formalizations.lean",
@@ -604,7 +604,7 @@
     },
     {
       "path": "InfinitaryCombinatorics/PCF.lean",
-      "sha256": "113d5ecd237a7d59d5b46291ba3952731b355a5025bfd1567c990605869c78b6"
+      "sha256": "b35f1c482e1c3e02a780f1fa0d8f5cf94990dff3cec3b9fce7af4d3eac947dbb"
     },
     {
       "path": "InfinitaryCombinatorics/PCF/AdaptiveLadders.lean",
@@ -917,6 +917,10 @@
     {
       "path": "InfinitaryCombinatorics/PCF/StrictCovPP.lean",
       "sha256": "7786afc392ddb2d189783ec2bef7235dc499487346645f5f6cde2672122d5830"
+    },
+    {
+      "path": "InfinitaryCombinatorics/PCF/StrongSpectrum.lean",
+      "sha256": "edd1c1b235f4739a1007278cc85aab576978a3e0b15e0e22cfc8045dd4903928"
     },
     {
       "path": "InfinitaryCombinatorics/PCF/StrongStar.lean",
