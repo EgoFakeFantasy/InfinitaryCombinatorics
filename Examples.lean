@@ -1181,6 +1181,20 @@ example (hc : χ.IsRegular) (hk : κ.IsRegular) (hl : Order.succ χ < κ) :
 
 end CoherentApproachExample
 
+section NormalApproachExample
+open PCF
+universe w
+variable {μ : Cardinal.{w}} {I : Type w} [LinearOrder I] {a : I → Cardinal.{w}}
+
+example (F : TailScale a (Point (Order.succ μ))) (hm : ℵ₀ ≤ μ) (ha : Factors a μ)
+    (hb : BadScale F.seq) {Y : Type w} (c : Point (Order.succ μ) → Y) (hy : #Y ≤ μ) :
+    ∃ y, ¬ ShelahSmall {z | BadAt F.seq z ∧ c z = y} := by
+  exact SetIdeal.positive_fiber _
+    (shelah_complete (isRegular_succ hm) (hm.trans_lt (Order.lt_succ μ)))
+    ((F.badScale_iff_positive hm ha).mp hb) c (Order.lt_succ_iff.mpr hy)
+
+end NormalApproachExample
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w
