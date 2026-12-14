@@ -657,6 +657,17 @@ example (ch : (𝔠 : Cardinal.{0}) = ℵ₁) :
     SplittingValues (Completion Mathias.Poset) ℵ₁ :=
   (Mathias.invariants_ch ch).2
 
+example : ∃ v : ℕ → ℕ → Mathias.Algebra, PartitionName v ∧
+    ∀ f, leStar (checkName Mathias.Algebra f) v = ⊤ := Mathias.dominates
+
+example : InfiniteName Mathias.generic ∧
+    ∀ X, splits Mathias.generic (checkSubset Mathias.Algebra X) = ⊥ :=
+  ⟨Mathias.infinite,Mathias.unsplit⟩
+
+example : PartitionName MadMiller.digit ∧
+    ∀ f, leStar MadMiller.digit (checkName MadMiller.Algebra f) = ⊥ :=
+  ⟨MadMiller.digit_name,MadMiller.digit_unbounded⟩
+
 end FiniteStemConsumers
 
 section IteratedStemConsumers
