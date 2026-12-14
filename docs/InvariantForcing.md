@@ -119,6 +119,18 @@ For a test `T` with countably many clauses and coordinates, `RowsGood T θ B` te
 * [Iteration](../InfinitaryCombinatorics/Forcing/Iteration.lean) combines the steps for any well-ordered length, regular uncountable θ and nontrivial ccc stages. It uses a small initial basis, small relative successor bases, nested complete embeddings into each stage and dense union at every nonzero limit. 适用于满足上述条件的有限支撑系统。没有假设可数支撑极限具有同样的稠密性。
 * [Cohen products](../InfinitaryCombinatorics/Forcing/CohenGood.lean) satisfy `RowsGood T ℵ₁` for arbitrary index sets by countable support and finite traces. 任意大小的 Cohen 乘积保持基模型的最终支配无界族，见 [Examples](../Examples.lean)。
 
+## Relative goodness · 中间代数上的保持
+
+For an intermediate complete embedding e from A to B, [relative goodness](../InfinitaryCombinatorics/Forcing/RelativeGood.lean) tests **all A-names** for challenges to a tail relation. Each B-response admits fewer than θ A-responses whose join of truth values bounds the comparison after applying e. No one response has to work everywhere. The property composes at regular θ and transfers goodness to ground challenges.
+对最终关系，中间代数上的相对 goodness 检验所有 A 中的挑战名称。每个 B 响应都由少于 θ 个 A 响应控制，允许不同区域用不同响应。正则 θ 下可复合，并能从中间代数的 goodness 推回基模型见证。
+
+* [Small relative bases](../InfinitaryCombinatorics/Forcing/RelativeBasis.lean) supply the property by projecting partition names below each extra condition. [Relative bounding](../InfinitaryCombinatorics/Forcing/RelativeBounding.lean) supplies it for eventual domination when B is ccc. A countable subjoin of local bounds has a common bound over A. The latter argument places no density bound on the quotient.
+  相对小稠密基给出一般最终关系的保持。对最终支配关系，也可用相对有界性和 B 的 ccc，从局部上界中抽取可数多个，再在 A 内作对角化。后一条路线不限制商力迫的稠密度。
+* [Dense limits](../InfinitaryCombinatorics/Forcing/RelativeLimit.lean) and [well-ordered systems](../InfinitaryCombinatorics/Forcing/RelativeIteration.lean) use regular uncountable θ, nontrivial ccc stages, nested images and commuting maps from the base. Successors take relative goodness for the relevant embedding. At limit stages the union of earlier images must be dense. The proof shares the stage-reading dichotomy with the original row theorem.
+  良序系统以正则不可数 θ 为阈值，要求各阶段非平凡且 ccc，嵌入像嵌套，基代数映射交换，后继步满足相对 goodness，极限处前段并稠密。极限证明与原有逐行定理共用阶段读取引理。
+* [Value transfer](../InfinitaryCombinatorics/Forcing/RelativeValues.lean) constructs Boolean Galois–Tukey maps in both directions under relative bounding and ccc of B. Both exact values 𝔟 and 𝔡 pass from A to B, even if A has already added unbounded reals. The Cohen example takes the extra bounding step as a hypothesis.
+  相对有界且 B 满足 ccc 时，双向布尔值归约同时传递 𝔟 和 𝔡 的精确取值。A 本身可以已添加无界实数。Cohen 例子显式假定后续扩张相对有界。
+
 ## Bounding and slaloms · 有界性与窄捕获
 
 [Bounding](../InfinitaryCombinatorics/Forcing/Bounding.lean) uses a local ground bound at all coordinates after strengthening a nonzero condition. `PreservesDom.bounding` recovers this from eventual domination by one ground family, deciding the finite prefix by further refinement. Conversely every ground dominating family remains dominating. `OmegaBounding.unbounded` allows the escaping member to depend on the condition.
@@ -252,7 +264,7 @@ For any ground width h tending to infinity, [conditions](../InfinitaryCombinator
 ## Dependencies still needed · 后续依赖
 
 1. Boolean name estimates → a verified interpretation in the chosen extension semantics → value tables with matching lower and upper bounds. 布尔值估计在指定模型接口下需要解释定理。
-2. Beyond small relative bases, successors require a quotient goodness theorem. Countable support preservation requires separate fusion or properness arguments. 仍需处理更一般的商力迫及可数支撑保持。
+2. Relate the Boolean comparison to forcing names for general quotient posets. Countable support preservation requires separate fusion or properness arguments. 仍需接通一般商偏序名称的解释，并另证可数支撑保持。
 3. Evasion and prediction need explicit predictor domains and a comparison with the existing systems. Sacks, Laver, Miller, Mathias, Silver and anti-localization forcings need constructions and model calculations. Hechler, localization and ED iterations still require value calculations. 尚不登记这些分离结果。
 4. Multi-dimensional iterations and simultaneous separation require coherent embeddings and support control. Cichoń’s maximum has additional route-specific hypotheses. 多维迭代、同步分离和现代论文的完整压力测试仍待开展。
 5. The reverse tower comparison is reserved for a separate cofinality spectrum development. 𝔭 = 𝔱 的逆向证明与 CSP 留到最后。

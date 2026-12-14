@@ -95,13 +95,14 @@ theorem RowsGood.directed_limit {X : Type u} {θ : Cardinal.{u}} {T : ℕ → X 
   simpa only [rowsValue,event,map_iSup,map_iInf,eq,map_bot] using
     congrArg (inc j) (esc x hx)
 
-theorem RowsGood.limit {X : Type u} {θ : Cardinal.{u}} {T : ℕ → X → ∀ n, D n → Prop}
-    [LinearOrder J] [Nonempty J] (reg : θ.IsRegular) (unc : ℵ₀ < θ)
-    (inj : ∀ j, Function.Injective (inc j)) (dense : DenseStages inc)
-    (mono : Monotone (fun j => range (inc j))) (cc : ChainCondition ℵ₁ B)
-    (good : ∀ j, RowsGood T θ (S j)) : RowsGood T θ B := by
+/-- A nested dense system either reads countable support at one stage
+or has a countable nonempty dense subsystem. -/
+theorem DenseStages.dichotomy [LinearOrder J] [Nonempty J]
+    (dense : DenseStages inc) (mono : Monotone (fun j => range (inc j))) :
+    CountablyDirectedStages inc ∨ ∃ U : Set J, U.Countable ∧ Nonempty U ∧
+      DenseStages (S := fun i : U => S i.val) (fun i => inc i.val) := by
   by_cases dir : CountablyDirectedStages inc
-  · exact directed_limit inj dense dir cc good
+  · exact Or.inl dir
   unfold CountablyDirectedStages at dir
   push Not at dir
   obtain ⟨U,c,h⟩ := dir
@@ -117,6 +118,16 @@ theorem RowsGood.limit {X : Type u} {θ : Cardinal.{u}} {T : ℕ → X → ∀ n
     obtain ⟨i,ki⟩ := cof k
     obtain ⟨p,e⟩ := mono ki (mem_range_self a)
     exact ⟨i,p,ne_of_eq_of_ne e nz,e.le.trans l⟩
+  exact Or.inr ⟨U,c,inferInstance,d⟩
+
+theorem RowsGood.limit {X : Type u} {θ : Cardinal.{u}} {T : ℕ → X → ∀ n, D n → Prop}
+    [LinearOrder J] [Nonempty J] (reg : θ.IsRegular) (unc : ℵ₀ < θ)
+    (inj : ∀ j, Function.Injective (inc j)) (dense : DenseStages inc)
+    (mono : Monotone (fun j => range (inc j))) (cc : ChainCondition ℵ₁ B)
+    (good : ∀ j, RowsGood T θ (S j)) : RowsGood T θ B := by
+  rcases dense.dichotomy mono with dir | ⟨U,c,ne,d⟩
+  · exact directed_limit inj dense dir cc good
+  let incl (i : U) : CompleteLatticeHom (S i.val) B := inc i.val
   exact short_limit (S := fun i : U => S i.val) (inc := incl) reg ((le_aleph0_iff_set_countable.mpr c).trans_lt unc)
     (fun i => inj i.val) d (fun i => good i.val)
 
