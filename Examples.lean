@@ -317,6 +317,22 @@ example : ∃ F : Set (ℕ → ℕ), MaximalED F ∧ #F = 𝔠 ∧ ¬ Measurable
 
 end MadEDConsumers
 
+section StrongED
+open MADTheory Invariants MeasureTheory
+
+example (b : boundingNumber = 𝔠) {F : Set (ℕ → ℕ)} (ad : F.Pairwise ED) (lt : #F < 𝔠) :
+    ∃ D, F ⊆ D ∧ #D = 𝔠 ∧ StronglyMADED D ∧ MAD (withColumns D) ∧ ¬ AnalyticSet D := by
+  obtain ⟨D,sub,size,strong⟩ := stronglyMADED_extension b ad lt
+  exact ⟨D,sub,size,strong,vanDouwen_iff_graph_mad.mp strong.vanDouwen,strong.not_analytic⟩
+
+example (b : boundingNumber = 𝔠) :
+    ∃ D : Set (ℕ → ℕ), #D = 𝔠 ∧ ∀ s : ℕ → Set ℕ, ∀ u : ℕ → ℕ → ℕ,
+      (∀ i, AvoidsGraphs D (partialGraph (s i) (u i))) →
+      ∃ g ∈ D, ∀ i, {n ∈ s i | u i n = g n}.Infinite := by
+  obtain ⟨D,h,size⟩ := stronglyMADED_of_b_eq_c b
+  exact ⟨D,size,h.partial⟩
+end StrongED
+
 section MadConstructions
 open MADTheory Invariants
 

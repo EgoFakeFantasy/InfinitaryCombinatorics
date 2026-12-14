@@ -9,6 +9,7 @@ import InfinitaryCombinatorics.Principles.ClubGuessing
 import InfinitaryCombinatorics.Principles.NSSaturation
 import InfinitaryCombinatorics.MAD.Square
 import InfinitaryCombinatorics.MAD.Abundance
+import InfinitaryCombinatorics.MAD.EDStrong
 import InfinitaryCombinatorics.MAD.EDAnalytic
 import InfinitaryCombinatorics.MAD.Analytic
 import InfinitaryCombinatorics.MAD.Psi

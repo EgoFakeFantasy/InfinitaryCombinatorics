@@ -33,6 +33,11 @@
 2. [Escape](../InfinitaryCombinatorics/MAD/Escape.lean) 在无穷交迹少于 𝔞 时抽取正交子集。[Tight](../InfinitaryCombinatorics/MAD/Tight.lean) 在 𝔟 以下用一个共同上界同时对角化。
 3. [块分裂](../InfinitaryCombinatorics/MAD/BlockSplitting.lean) 与 [正分裂](../InfinitaryCombinatorics/MAD/PositiveSplitting.lean) 给出长度 𝔰 的统一分裂序列。[新分支](../InfinitaryCombinatorics/MAD/SplitBranch.lean) 使用每个旧成员至多排除一条分支的事实。[正对角集](../InfinitaryCombinatorics/MAD/PositiveDiagonal.lean)、[指标上界](../InfinitaryCombinatorics/MAD/SplitCofinality.lean) 和 [早期迹计数](../InfinitaryCombinatorics/MAD/EarlyTraces.lean) 使 [node_escape](../InfinitaryCombinatorics/MAD/NodeEscape.lean) 得到新的正交成员和未用节点。最后一步用到 𝔰 ≤ 𝔞，未覆盖 𝔞 < 𝔰 < ℵω。
 
+### 强 MAD 函数族的构造
+
+- [EDStrong](../InfinitaryCombinatorics/MAD/EDStrong.lean) 对应 [Raghavan，定义 1–2、引理 14、定理 15](https://dilip-raghavan.github.io/Papers/svmadfund.pdf#page=9)。`ed_simultaneous_extension`：只要旧 ED 族大小小于 𝔟，对任意可数列避开旧族的函数，存在同一个与旧族最终不同的全函数，与每个测试函数在无穷多处相等。先把图编码为自然数集，以 `simultaneous_escape` 取正交见证，再用 `splice_active_graphs` 和备用图补全为全函数。
+- `stronglyMADED_extension` 和 `stronglyMADED_of_b_eq_c`：𝔟 = 𝔠 时，任一大小小于 𝔠 的 ED 族（包括空族）都可扩成大小 𝔠 的强 MAD 函数族。`ed_schedule` 逐步保持由有限子族检验的条件，不要求 𝔠 正则。示例将**同一族**接到部分函数测试、含垂线的图 MAD 及非解析性。避开条件本身只计有限个旧函数图与有限误差，不加入垂线。不声称此处给出强 MAD 集族、very MAD 函数族或力迫模型。
+
 ### 函数、谱与拓扑
 
 - [van Douwen 族](../InfinitaryCombinatorics/MAD/VanDouwen.lean) 在无额外基数假设下构造大小为 𝔠 的两两最终不同函数族。用未使用的函数作为储备，每步处理一个无穷定义域上的部分函数。[Graphs](../InfinitaryCombinatorics/MAD/Graphs.lean) 给出真正的子类型定义域表述，并证明加入竖列后函数图像构成 MAD 当且仅当原族满足 van Douwen 条件。
@@ -69,6 +74,11 @@ The proof uses choice. Given s, choose an ultrafilter containing s and disjoint 
 [Bookkeeping](../InfinitaryCombinatorics/MAD/Bookkeeping.lean) schedules persistent requirements on the initial ordinal of 𝔠 and preserves pairwise constraints even for singular 𝔠. [Escape](../InfinitaryCombinatorics/MAD/Escape.lean) extracts an orthogonal subset from a positive set with fewer than 𝔞 infinite traces. Below 𝔟 one common bound supports simultaneous diagonalization.
 
 For 𝔰 ≤ 𝔞, use a sequence of 𝔰 positive splitters. Each old member rules out at most one branch. Along a fresh branch, take a positive diagonal and bound the countably many indices below 𝔰. Counting earlier traces leaves fewer than 𝔰, hence fewer than 𝔞. [NodeEscape](../InfinitaryCombinatorics/MAD/NodeEscape.lean) produces an orthogonal member with a fresh label. The argument leaves 𝔞 < 𝔰 < ℵω untreated.
+
+### Constructing strongly MAD families of functions
+
+- [EDStrong](../InfinitaryCombinatorics/MAD/EDStrong.lean) covers [Raghavan, Definitions 1–2, Lemma 14 and Theorem 15](https://dilip-raghavan.github.io/Papers/svmadfund.pdf#page=9). For an ED family of size below 𝔟 and a sequence of functions avoiding it, `ed_simultaneous_extension` finds **one total function** eventually different from every old one but agreeing infinitely often with each test. It codes graphs by sets of naturals, uses `simultaneous_escape`, and thins the resulting orthogonal set by `splice_active_graphs` with a safe fallback.
+- `stronglyMADED_extension` and `stronglyMADED_of_b_eq_c`: under 𝔟 = 𝔠 any ED seed smaller than 𝔠, even the empty seed, extends to a strongly MAD family of functions of size 𝔠. `ed_schedule` handles finite-character side conditions without a regularity hypothesis. Examples give partial-function tests, a MAD of graphs with columns, and nonanalyticity for the **same** family. Avoidance itself uses only finite unions of graphs and finite errors, not columns. No claim about strongly MAD sets, very MAD functions or forcing models here.
 
 ### Functions, spectrum and topology
 
