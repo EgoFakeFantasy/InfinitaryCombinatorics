@@ -39,7 +39,8 @@ for module in SupportBound NamedStep RealTrace Reading CountableSupport CohenChe
     SmallBasis BasisUnion TraceMaster LimitBasis TwoBasis SuccessorBasis DensityInduction Density LongIterations \
     LongModels ValueSentences Reaping MathiasReaping ReapingSentence CountableBounds SmallSentences \
     SplitTransport SplitLimit MillerLimits MillerTasks MillerOptions MillerSplit MillerSplitter \
-    MillerBounds MillerUnbounded SuccessorOver MillerSuccessor UnboundedLimit MillerCuts; do
+    MillerBounds MillerUnbounded SuccessorOver MillerSuccessor UnboundedLimit MillerCuts \
+    OmegaSplit MillerRowMarks MillerRowFusion MillerOmegaSplit OmegaSplitLimit; do
   lean -o "$out/$module.olean" "$module.lean"
 done
 lean Audit.lean
