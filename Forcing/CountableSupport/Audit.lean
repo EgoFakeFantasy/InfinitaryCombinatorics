@@ -1,4 +1,7 @@
 import CohenCheck
+import DefinableCohen
+import Miller
+import Mathias
 import Lean
 
 open InfinitaryCombinatorics.CountableSupport
@@ -7,6 +10,12 @@ open InfinitaryCombinatorics.CountableSupport
 #print axioms iterate
 #print axioms extension
 #print axioms cohen_reading
+#print axioms Definable.canonical
+#print axioms Definable.factor
+#print axioms Definable.Presentation.iteration
+#print axioms Definable.omegaCohen_model
+#print axioms Miller.iteration
+#print axioms Mathias.iteration
 
 set_option maxHeartbeats 0 in
 open Lean Elab Command in
