@@ -367,6 +367,31 @@ example {A : Set (Set ℕ)} (ha : R0.AlmostDisjoint A) (h : SS A)
 
 end MadHurewiczTests
 
+section MathiasPreservationTests
+open Forcing Forcing.MadMathias SetIdeal Invariants
+
+example {A : Set (Set ℕ)} (ha : R0.AlmostDisjoint A) :
+    (PreservesUnbounded A ↔ HurewiczCodes (generatedIdeal A)) ∧
+    (AlmostBounding A ↔ PreservesUnbounded A) := by
+  have p := ideal_proper_of_infinite_ad ha
+  exact ⟨preserves_iff p, (almost_bounding_iff p).trans (preserves_iff p).symm⟩
+
+example {A : Set (Set ℕ)} (ha : R0.AlmostDisjoint A) (h : SS A)
+    {F : Set (ℕ → ℕ)} (hu : Invariants.Relational.Unbounded EventuallyLE F)
+    {v : ℕ → ℕ → Completion (Poset A univ)} (hv : PartitionName v) :
+    (∃ x ∈ F, leStar (checkName _ x) v = ⊥) ∧
+      InfiniteName (value A univ) ∧ (⨅ a : A, finiteOn (value A univ) a.val) = ⊤ := by
+  obtain ⟨_,_,pres,des⟩ := ss_preserves_and_destroys ha h
+  exact ⟨escape (ideal_proper_of_infinite_ad ha) pres hu hv, des⟩
+
+example {A : Set (Set ℕ)} {X : ℕ → Set (Set ℕ)}
+    (hx : ∀ i, FinPositive (generatedIdeal A) (X i)) :
+    ∃ v : ℕ → ℕ → Completion (Poset A univ), PartitionName v ∧
+      ∀ b, InIdeal A b → leStar (checkName _ (firstEndpoint X b)) v = ⊤ :=
+  ⟨blockName A X, block_partition hx, fun _ hb => block_dominates hx hb⟩
+
+end MathiasPreservationTests
+
 section MadConstructions
 open MADTheory Invariants
 

@@ -39,6 +39,12 @@
 
 `MAD/IdealCovers` 在 Cantor 空间的实际理想编码上处理任意环境开覆盖。`SetIdeal.selectCodes_iff` 把一次有限选择按指定行集的覆盖性质化为有限块选择。对真理想，这分别给出 Menger 与 Hurewicz 的充要条件；后者等价于每一点最终被每行覆盖。`SS.hurewiczCodes` 将结论用于无穷几乎不交族。覆盖论证参考 [Chodounský–Repovš–Zdomskyy](https://arxiv.org/pdf/1401.2283#page=3) 的紧性方法，采用理想而非对偶滤子的记法。此处不以组合定义代替力迫结论。
 
+### Mathias 力迫的保无界性
+
+`Forcing/MadMathiasReading`、`MadMathiasBlocks` 和 `MadMathiasPreservation` 在同一个 Mathias–Prikry 完备布尔代数中证明 [Chodounský–Repovš–Zdomskyy](https://arxiv.org/pdf/1401.2283#page=7) 引理 1.3、定理 1.4 的生成理想版本。对任意真生成理想，理想编码子空间为 Hurewicz，当且仅当此力迫几乎有界，当且仅当它保持每个地模无界族。无限指标集在地模函数之后选取；截断比较在指标集外填零。这里不是 ω^ω-有界性的断言。
+
+正向按每个有限茎统一控制所有余集；反向由任一正块列构造一个布尔分割名字，同时最终支配每个旧小集的首个避让端点函数。`ss_preserves_and_destroys` 表明：无穷 AD 族满足 SS 时，同一 σ-中心力迫保留所有地模无界族，却破坏该 MAD 族的极大性。
+
 ### 函数、谱与拓扑
 
 - [van Douwen 族](../InfinitaryCombinatorics/MAD/VanDouwen.lean) 在无额外基数假设下构造大小为 𝔠 的两两最终不同函数族。用未使用的函数作为储备，每步处理一个无穷定义域上的部分函数。[Graphs](../InfinitaryCombinatorics/MAD/Graphs.lean) 给出真正的子类型定义域表述，并证明加入竖列后函数图像构成 MAD 当且仅当原族满足 van Douwen 条件。
@@ -81,6 +87,12 @@ For 𝔰 ≤ 𝔞, use a sequence of 𝔰 positive splitters. Each old member ru
 - `MadMathias`: the finite stem and reservoir live on u. The reservoir is co-small there. `normalize` places it above the stem. Equal stems are centered, so the poset is σ-centered with ccc completion. `possible` identifies possible points below every cone.
 - `MadMathiasImage`: the union of the stems is supported on u and is infinite exactly for positive u. `finite_iff` and `meets_iff` give the two truth values against each ground set s according as u ∩ s is small or positive. `destroys` supplies a concrete name destroying the given ground MAD family.
 - `MadMathiasReduction`: an image under a ground f has finite intersection with s exactly when the preimage of s minus a finite exception is small on u. On ℕ, requiring preimages of finite sets to be small or finite gives `katetov_iff` or `katetovBlass_iff`. Without a fibre bound, for a MAD target A, `image_iff_local_reduction` uses precisely a reduction on a positive part of u. These last tests concern ground direct images of this name, not all names. No bounding property follows here merely from ccc.
+
+### Preservation of unbounded families by Mathias forcing
+
+`Forcing/MadMathiasReading`, `MadMathiasBlocks` and `MadMathiasPreservation` prove the generated-ideal form of [Chodounský–Repovš–Zdomskyy](https://arxiv.org/pdf/1401.2283#page=7), Lemma 1.3 and Theorem 1.4. For every proper generated ideal, Hurewicz of its Cantor codes is equivalent both to almost bounding of the Mathias–Prikry poset of its dual and to preservation of every ground unbounded family. The infinite index set comes after the ground bound and comparison is by zero extension on its complement. This does not assert ω^ω-bounding.
+
+One implication reads each finite stem uniformly over all reservoirs. Conversely each sequence of positive block families gives one Boolean partition name dominating the first avoidance endpoints for every old small set. `ss_preserves_and_destroys` specializes to infinite SS AD families: the same σ-centered forcing preserves old unbounded families but destroys this MAD family.
 
 ### Functions, spectrum and topology
 
