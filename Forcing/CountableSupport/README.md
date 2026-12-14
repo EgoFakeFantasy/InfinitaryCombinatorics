@@ -238,3 +238,13 @@ Under ground CH, `Miller.prefix_values` proves 𝔟 = 𝔰 = 𝔯 = 𝔡 = 𝔠 
 [OmegaSplit](OmegaSplit.lean) expresses ω-splitting by one splitter for all rows of each sequence of infinite sets. It proves that the power set of ω has this property. [MillerRowMarks](MillerRowMarks.lean) indexes possibilities by a tree and a row, and [MillerRowFusion](MillerRowFusion.lean) meets both colour requirements for each row above every threshold. [MillerOmegaSplit](MillerOmegaSplit.lean) proves preservation of the **same** ω-splitting family at a single step and at arbitrary successor rows. [OmegaSplitLimit](OmegaSplitLimit.lean) uses early reading of the whole sequence at limits of uncountable cofinality. The remaining countable-cofinality case needs a different argument.
 
 [OmegaSplit](OmegaSplit.lean) 要求对每列无限集，都有一个集合同时分裂各行，并证明 ω 的幂集具备此性质。[MillerRowMarks](MillerRowMarks.lean) 以树和行的二元组为指标收集可能值，[MillerRowFusion](MillerRowFusion.lean) 使每一行在每个界以上都能实现两种颜色。[MillerOmegaSplit](MillerOmegaSplit.lean) 证明单步与任意后继阶段保持**同一个** ω-分裂族。[OmegaSplitLimit](OmegaSplitLimit.lean) 在不可数共尾极限将整列提前读出。可数共尾极限仍需另外证明。
+
+## No splitting real in a single Miller extension / 单步 Miller 不添加分裂实数
+
+[MillerThinFusion](MillerThinFusion.lean) allows thinning to unboundedly many immediate successors. [MillerPrediction](MillerPrediction.lean) and [MillerFan](MillerFan.lean) choose a real at a splitting node whose finite initial segments can be decided along arbitrarily large children. The construction uses internal indexed choice, including for nonstandard ω.
+
+[MillerThinFusion](MillerThinFusion.lean) 允许在每个分裂节点只保留无界多个直接后继。[MillerPrediction](MillerPrediction.lean) 与 [MillerFan](MillerFan.lean) 在分裂节点选出一个实数，其每个有限初段都能沿任意大的后继实现。构造使用模型内部的递归选择，也适用于非标准 ω。
+
+[MillerPreference](MillerPreference.lean) takes a common almost homogeneous set for the countable family of forecasts and fixes a colour below a refinement. [MillerSpacing](MillerSpacing.lean) bounds the thresholds needed at the next stage. [MillerHomogeneous](MillerHomogeneous.lean) thins the set using Mathias sparsification and fuses the blocks. [MillerReaping](MillerReaping.lean) reads the result in the quotient. Every new real contains or misses an entire old infinite set, without CH. Under ground CH, `Miller.omega_one_bsr` proves 𝔟 = 𝔰 = 𝔯 = ℵ₁ in one extension. The old infinite sets here range over the entire immediate ground.
+
+[MillerPreference](MillerPreference.lean) 为可数个预测取共同的几乎同色集，再在一个加强条件下固定颜色。[MillerSpacing](MillerSpacing.lean) 控制下一阶段所需的界。[MillerHomogeneous](MillerHomogeneous.lean) 利用 Mathias 稀疏化选点并融合各段。[MillerReaping](MillerReaping.lean) 在泛型商里读出结论。每个新实数都包含某个旧无限集或与之不交，无需 CH。地模型满足 CH 时，`Miller.omega_one_bsr` 在同一个扩张中证明 𝔟 = 𝔰 = 𝔯 = ℵ₁。这里的旧无限集取自紧邻这一步的整个地模型。

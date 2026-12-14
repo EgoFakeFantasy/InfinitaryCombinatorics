@@ -26,17 +26,26 @@ set_predicate Rapid_d / rapid_m (f p) in M :=
 
 variable {ω A T top f : M.Domain}
 
-/-- Thin an arbitrary unbounded reservoir so each new point bounds f
-on the initial segment below every earlier point. -/
-theorem sparse (hw : M.IsOmega ω) (fn : M.IsSetFunctionFromTo pairs f ω ω)
+variable (M : Structure.{u}) in
+set_predicate InclusiveGap_d / inclusiveGap_m (f x y) in M :=
+  ⟪x ∈ y ∧ (∀ i ∈ x, ∀ v, entry_sat_l(i, v, f) → v ∈ y) ∧
+    ∀ v, entry_sat_l(x, v, f) → v ∈ y⟫
+
+variable (M : Structure.{u}) in
+set_predicate InclusiveJump_d / inclusiveJump_m (f i x y) in M :=
+  ⟪i ∈ y ∧ inclusiveGap_sat_l(f, x, y)⟫
+
+/-- Include the current endpoint in the finite bound, so that a decision
+at x can choose a new threshold strictly below every subsequent point. -/
+theorem sparse_inclusive (hw : M.IsOmega ω) (fn : M.IsSetFunctionFromTo pairs f ω ω)
     {s a} (pool : StemPool_d pairs ω s a) :
     ∃ b, StemPool_d pairs ω s b ∧ M.MemberSubset b a ∧
-      ∀ x, M.mem x b → ∀ y, M.mem y b → M.mem x y → Gap_d M f x y := by
+      ∀ x, M.mem x b → ∀ y, M.mem y b → M.mem x y → InclusiveGap_d M f x y := by
   let ρ := (Definable.nilEnv f).push f
   let φ : UnarySchema (1+2) := {
-    code := closedₛ jump_m (.bound 3) (.bound 2) (.bound 1) .newest }
-  have read i x y : φ.denote ((ρ.push i).push x) y ↔ Jump_d M f i x y :=
-    readₛ jump_sat_l M Z.1 (((ρ.push i).push x).push y) (.bound 3) (.bound 2) (.bound 1) .newest
+    code := closedₛ inclusiveJump_m (.bound 3) (.bound 2) (.bound 1) .newest }
+  have read i x y : φ.denote ((ρ.push i).push x) y ↔ InclusiveJump_d M f i x y :=
+    readₛ inclusiveJump_sat_l M Z.1 (((ρ.push i).push x).push y) (.bound 3) (.bound 2) (.bound 1) .newest
   have ord := hw.isOrdinal kp
   obtain_dep ⟨o, _, ho⟩ := hw.1.1
   obtain_dep ⟨p, hp, _⟩ := pool.2.2.2.1 o ho
@@ -56,15 +65,17 @@ theorem sparse (hw : M.IsOmega ω) (fn : M.IsSetFunctionFromTo pairs f ω ω)
     obtain_dep ⟨y, hy, my, ny⟩ := bigger m n (pool.2.1 m hm) hn
     have tr := (ord.mem (pool.2.1 y hy)).transitive
     exact ⟨y, hy, (read i x y).mpr ⟨tr m my i im, tr m my x xm,
-      fun j hj w jw => tr n ny w (bound j w (Or.inl hj) jw)⟩⟩)
-  let ψ : BinarySchema 1 := { code := closedₛ gap_m (.bound 2) (.bound 1) .newest }
-  have rel x y : ψ.denote ρ x y ↔ Gap_d M f x y :=
-    readₛ gap_sat_l M Z.1 ((ρ.push x).push y) (.bound 2) (.bound 1) .newest
+      (fun j hj w jw => tr n ny w (bound j w (Or.inl hj) jw)),
+      fun w xw => tr n ny w (bound x w (Or.inr rfl) xw)⟩⟩)
+  let ψ : BinarySchema 1 := { code := closedₛ inclusiveGap_m (.bound 2) (.bound 1) .newest }
+  have rel x y : ψ.denote ρ x y ↔ InclusiveGap_d M f x y :=
+    readₛ inclusiveGap_sat_l M Z.1 ((ρ.push x).push y) (.bound 2) (.bound 1) .newest
   have chain := ZF.rel_chain_l pairs zf ψ ρ hw seq (by
     intro x y z _ _ hz xy yz
     have tr := (ord.mem (pool.2.1 z hz)).transitive y ((rel y z).mp yz).1
     have h := (rel x y).mp xy
-    exact (rel x z).mpr ⟨tr _ h.1, fun i hi v iv => tr _ (h.2 i hi v iv)⟩)
+    exact (rel x z).mpr ⟨tr _ h.1, (fun i hi v iv => tr _ (h.2.1 i hi v iv)),
+      fun v xv => tr _ (h.2.2 v xv)⟩)
     (fun i j x y ij ix jy => (rel x y).mpr ((read i x y).mp (next i j x y ij ix jy)).2)
   obtain_dep ⟨b, range⟩ := ZF.exists_range_of_setFunction zf pairs seq.1 seq.2.1
   have sub : M.MemberSubset b a := fun m hm =>
@@ -87,6 +98,17 @@ theorem sparse (hw : M.IsOmega ω) (fn : M.IsSetFunctionFromTo pairs f ω ω)
     · exact (rel x y).mp (chain i j x y ij ix jy)
     · have yx := ((rel y x).mp (chain j i y x ji jy ix)).1
       exact (KP.mem_irrefl_d kp x ((ord.mem (pool.2.1 x (sub x hx))).transitive y yx x xy)).elim
+
+/-- Thin an arbitrary unbounded reservoir so each new point bounds f
+on the initial segment below every earlier point. -/
+theorem sparse (hw : M.IsOmega ω) (fn : M.IsSetFunctionFromTo pairs f ω ω)
+    {s a} (pool : StemPool_d pairs ω s a) :
+    ∃ b, StemPool_d pairs ω s b ∧ M.MemberSubset b a ∧
+      ∀ x, M.mem x b → ∀ y, M.mem y b → M.mem x y → Gap_d M f x y := by
+  obtain_dep ⟨b, hb, sub, gaps⟩ := sparse_inclusive Z hw fn pool
+  refine ⟨b, hb, sub, fun x hx y hy xy => ?_⟩
+  have gap := gaps x hx y hy xy
+  exact ⟨gap.1, gap.2.1⟩
 
 theorem rapid {G : M.Domain → Prop} (hw : M.IsOmega ω) (pos : Poset_d pairs ω A T top)
     (gen : Generic_d M A T A G) (fn : M.IsSetFunctionFromTo pairs f ω ω) :
