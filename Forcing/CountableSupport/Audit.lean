@@ -10,6 +10,7 @@ import MathiasExact
 import MillerLower
 import PrefixContinuum
 import DensePrefixes
+import OmegaTwo
 import Lean
 
 open InfinitaryCombinatorics.CountableSupport
@@ -56,6 +57,14 @@ open InfinitaryCombinatorics.CountableSupport
 #print axioms prefix_bound_of_density
 #print axioms Miller.values_of_density
 #print axioms Mathias.values_of_density
+#print axioms reflecting_cut
+#print axioms antichain_cut
+#print axioms prefix_chain
+#print axioms preserve_successor
+#print axioms preserve_two
+#print axioms two_model
+#print axioms Miller.omega_two_of_density
+#print axioms Mathias.omega_two_of_density
 #print axioms prefix_model
 #print axioms PrefixMap.factor
 #print axioms Reads.union_of_prefixes

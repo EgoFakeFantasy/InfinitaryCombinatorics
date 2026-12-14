@@ -116,12 +116,18 @@ Run `bash verify.sh` here. Set `YESMETA_ROOT` to an existing checkout at the pin
 
 ## Continuum criterion / 连续统判据
 
-[PrefixContinuum](PrefixContinuum.lean) uses the definable layer relation to count the union of the actual prefix power sets inside the final model. For ν = cf(γ) there, assuming ω and γ have size at most ν there, `Miller.continuum_criterion` proves 𝔡 = 𝔠 = ν iff each prefix power set of ω has final size ≤ ν. `Mathias.continuum_criterion` does the same for 𝔟 = 𝔡 = 𝔰 = 𝔠 = ν. Instantiating the classical ground ω₂ still needs preservation and the prefix size estimates.
+[PrefixContinuum](PrefixContinuum.lean) uses the definable layer relation to count the union of the actual prefix power sets inside the final model. For ν = cf(γ) there, assuming ω and γ have size at most ν there, `Miller.continuum_criterion` proves 𝔡 = 𝔠 = ν iff each prefix power set of ω has final size ≤ ν. `Mathias.continuum_criterion` does the same for 𝔟 = 𝔡 = 𝔰 = 𝔠 = ν. The ω₂ calculation below derives preservation from the prefix density estimate.
 
-[PrefixContinuum](PrefixContinuum.lean) 用可定义的前段归属关系在终模型中计算各前段幂集之并。令 ν 为终模型中的 cf(γ)，假设其中 ω 和 γ 的大小都不超过 ν。则 Miller 迭代的 𝔡 = 𝔠 = ν 等价于每个前段的 ω 幂集在终模型中大小都 ≤ ν。Mathias 迭代的 𝔟 = 𝔡 = 𝔰 = 𝔠 = ν 也有同一判据。要得到经典地模型 ω₂ 的取值，仍需要保持性和前段大小估计。
+[PrefixContinuum](PrefixContinuum.lean) 用可定义的前段归属关系在终模型中计算各前段幂集之并。令 ν 为终模型中的 cf(γ)，假设其中 ω 和 γ 的大小都不超过 ν。则 Miller 迭代的 𝔡 = 𝔠 = ν 等价于每个前段的 ω 幂集在终模型中大小都 ≤ ν。Mathias 迭代的 𝔟 = 𝔡 = 𝔰 = 𝔠 = ν 也有同一判据。下文的 ω₂ 计算从前段稠密度估计推出保持性。
 
 ## Proper forcing and density / Proper 力迫与稠密度
 
 [DenseCodes](DenseCodes.lean) proves that a proper order of density at most the ground continuum has at most that many reals in the extension, measured against the image of that ordinal. Use a countable old cover of positive witnesses from the dense set, then pair each condition with its real of decisions. [DensePrefixes](DensePrefixes.lean) applies this to all earlier rows. Both `values_of_density` theorems retain the ground prefix density hypothesis and the final bounds on the length and old continuum by the final cofinality.
 
 [DenseCodes](DenseCodes.lean) 证明，若 proper 偏序的稠密度不超过地模型连续统，则扩张中的实数集可嵌入该旧序数的像。先对稠密集中的正向见证取地模型可数覆盖，再将条件与它决定的正向信息配对编码。[DensePrefixes](DensePrefixes.lean) 把该结论用于全部前段。两条 `values_of_density` 都保留地模型中的前段稠密度假设，并要求终模型中迭代长度和旧连续统的大小都不超过终共尾数。
+
+## The two successor cardinals / 两个后继基数
+
+[ReflectRow](ReflectRow.lean) combines YesMetaZFC’s stationary-set theorem `oc_cof_gt_omega_stationary_l` with its club of closure points. [PrefixChain](PrefixChain.lean) shows that every antichain is contained in a strict prefix when earlier rows have density ≤ κ for an uncountable regular κ below the regular iteration length. [HartogsPreservation](HartogsPreservation.lean) uses the upstream chain-condition injection bound and proper preservation. Under CH and density ≤ ℵ₁ for every strict prefix, [OmegaTwo](OmegaTwo.lean) proves preservation of ω₁, ω₂ and regularity of ω₂, then 𝔡 = 𝔠 = ℵ₂ for Miller and 𝔟 = 𝔡 = 𝔰 = 𝔠 = ℵ₂ for Mathias. The prefix density estimate is still an input.
+
+[ReflectRow](ReflectRow.lean) 复用上游的驻集定理和函数闭点 club。[PrefixChain](PrefixChain.lean) 证明，若严格前段的稠密度都不超过某个小于正则迭代长度的不可数正则基数 κ，则每个反链都包含在某个严格前段中。[HartogsPreservation](HartogsPreservation.lean) 复用链条件的单射界与 proper 保持定理。[OmegaTwo](OmegaTwo.lean) 在 CH 及每个严格前段稠密度 ≤ ℵ₁ 的假设下证明 ω₁、ω₂ 及 ω₂ 正则性保持，从而得到 Miller 的 𝔡 = 𝔠 = ℵ₂ 和 Mathias 的 𝔟 = 𝔡 = 𝔰 = 𝔠 = ℵ₂。前段稠密度估计仍是输入。
