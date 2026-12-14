@@ -55,6 +55,9 @@ import InfinitaryCombinatorics.MAD.ClosedMED
 import InfinitaryCombinatorics.MAD.WeakTight
 import InfinitaryCombinatorics.MAD.NoKatetovTop
 import InfinitaryCombinatorics.MAD.KatetovDescent
+import InfinitaryCombinatorics.MAD.KatetovRefinement
+import InfinitaryCombinatorics.MAD.KatetovCones
+import InfinitaryCombinatorics.MAD.KatetovAntichain
 import InfinitaryCombinatorics.Forcing.CohenMad
 import InfinitaryCombinatorics.Forcing.CohenPrediction
 import InfinitaryCombinatorics.Forcing.CohenRelative

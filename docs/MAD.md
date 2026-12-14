@@ -78,6 +78,21 @@
 - [KatetovSum](../InfinitaryCombinatorics/MAD/KatetovSum.lean) 实现 [Hrušák–García Ferreira §2，命题 2.2](https://matmor.unam.mx/~michael/reprints_files/ordering_MAD_families.pdf#page=4)。纤维和逐行精化外层 MAD，恒等映射见证向外层的约化。每个指定内层 MAD 则有实际的行单射见证强 Katětov 约化，同时给出 Katětov–Blass 约化。任意至多 𝔠 个 MAD 理想在这两种序下都有同一个大小为 𝔠 的 MAD 所给的共同下界。
 - [KatetovDescent](../InfinitaryCombinatorics/MAD/KatetovDescent.lean) 证明命题 2.3 与推论 2.4。给每个候选映射保留一个不同的行，在该行上精化，使某个小集的原像在任何后续 AD 扩张中都为正。每个 MAD 都有严格更低的精化，且其下有长 𝔠⁺ 的严格下降链。正向可用有限对一映射，反向连一般映射也不行；不假设 CH 或 𝔠 正则。
 
+### 指定共同上界的 ZFC 反链
+
+- [KatetovCells](../InfinitaryCombinatorics/MAD/KatetovCells.lean) 和 [KatetovRefinement](../InfinitaryCombinatorics/MAD/KatetovRefinement.lean) 实现 [Hrušák–García Ferreira，命题 2.5](https://matmor.unam.mx/~michael/reprints_files/ordering_MAD_families.pdf#page=4)。每个给定 MAD 之下，都有 𝔠 个逐行精化它且两两 Katětov 不可比较的 MAD，每个也有大小 𝔠。
+- 每步预留新行和受保护行，后继阶段不能重用。若受保护行已经被切分，则使用其中一个旧子行，而非把整个行误当成小集。若两行相同，则只在指定的一个颜色内切分它。结论不需 𝔰 ≤ 𝔟，也不保证弱 tight。
+
+### Katětov 锥中的 MAD 族个数
+
+[KatetovCones](../InfinitaryCombinatorics/MAD/KatetovCones.lean) 实现 [Hrušák–García Ferreira，命题 2.7](https://matmor.unam.mx/~michael/reprints_files/ordering_MAD_families.pdf#page=5)。固定 MAD 族 A，在 Katětov 序中与它等价的族和在其上方的族都恰有 2^|A| 个，在其下方的族恰有 2^𝔠 个。先将指定的一部分行切成两个无限行，其余行不动，直接由新族恢复选择，再用已有的逆向基数界和大小 𝔠 的精化。这里数的是实际 MAD 族，不是互不等价的度或彼此不同的理想。
+
+### 双向 Katětov 不可比较性
+
+- [KatetovIncomparable](../InfinitaryCombinatorics/MAD/KatetovIncomparable.lean) 给出 [Hrušák–García Ferreira，命题 2.8](https://matmor.unam.mx/~michael/reprints_files/ordering_MAD_families.pdf#page=6)：𝔟 = 𝔠 时每个 MAD 都有不可比较的 MAD。这里是对**全部映射**的 Katětov 序，而非只排除有限对一映射。若某个映射在逃逸集上为常值，也允许用旧理想中的有限集。
+- 将反向要求加入标号分批递归：𝔰 ≤ 𝔟 时给定至多 𝔠 个 MAD 以及任意一个可数无穷 AD 种子，有共同避开两方向约化的弱 tight、完全可分、大小为 𝔠 的 MAD 扩张。反向使用互不交的整批无限子行，确保此后每个 AD 扩张中原像仍然正；另一方向用已有像集对角化。
+- [KatetovAntichain](../InfinitaryCombinatorics/MAD/KatetovAntichain.lean) 迭代这个同时版本，得到 𝔠⁺ 个上述 MAD 构成的反链。这里没有给反链指定共同上界，不能与同一文献的无条件命题 2.5 混淆。
+
 ### MAD 理想在 Katětov 序中的位置
 
 - `MAD/FiniteSquare`：[Kwela，命题 2.5(b)、2.6 的 Fin² 项](https://mat.ug.edu.pl/~akwela/papers/Unboring_ideals.pdf#page=5)。Fin² 是只有有限多个无穷截面的集合组成的理想。对可数底集上的真理想 J，Fin² ≤K J、Fin² ≤KB J、Fin² ⊑ J 和 J 不是弱 P 理想等价。`CopyBelow I J` 用双射把 I 的小集拉回为 J 的小集，不要求反方向。[Brendle 等，引理 9、10](https://arxiv.org/pdf/2206.14936#page=4)：Fin² 是 SS，SS 沿 ≤K 向上传递。
@@ -405,6 +420,21 @@ For 𝔰 ≤ 𝔞, use a sequence of 𝔰 positive splitters. Each old member ru
 
 - [KatetovSum](../InfinitaryCombinatorics/MAD/KatetovSum.lean) implements [Hrušák–García Ferreira §2, Proposition 2.2](https://matmor.unam.mx/~michael/reprints_files/ordering_MAD_families.pdf#page=4). A fibre sum refines its outer MAD by literal inclusion, giving an identity reduction. Each specified inner MAD has an actual row injection witnessing both the strong Katětov and the Katětov–Blass reduction. Any list of at most 𝔠 MAD ideals therefore has a common lower bound in both orders, from one MAD of size 𝔠.
 - [KatetovDescent](../InfinitaryCombinatorics/MAD/KatetovDescent.lean) proves Proposition 2.3 and Corollary 2.4. Each candidate map gets a distinct row whose refinement forces the pullback of a small set to remain positive in every further AD extension. Every MAD admits a strictly lower refinement and a strictly decreasing chain of length 𝔠⁺ below it. Forward maps can be finite-to-one; reverse maps fail even without that restriction. No CH or regularity of 𝔠 is needed.
+
+### A ZFC antichain below a prescribed upper bound
+
+- [KatetovCells](../InfinitaryCombinatorics/MAD/KatetovCells.lean) and [KatetovRefinement](../InfinitaryCombinatorics/MAD/KatetovRefinement.lean) implement [Hrušák–García Ferreira, Proposition 2.5](https://matmor.unam.mx/~michael/reprints_files/ordering_MAD_families.pdf#page=4). Every MAD has 𝔠 pairwise Katětov incomparable refinements below it, each of size 𝔠.
+- Each step reserves the new row and a protected row against future reuse. If the protector has already been split, use an old subrow rather than claiming the whole row is small. If both rows coincide, only the target colour splits that row. There is no 𝔰 ≤ 𝔟 assumption or weak-tightness conclusion.
+
+### Cardinalities of Katětov cones of MAD families
+
+[KatetovCones](../InfinitaryCombinatorics/MAD/KatetovCones.lean) proves [Hrušák–García Ferreira, Proposition 2.7](https://matmor.unam.mx/~michael/reprints_files/ordering_MAD_families.pdf#page=5). For a MAD A the equivalence class and upper cone each have size 2^|A|; the lower cone has size 2^𝔠. Split selected rows into two infinite pieces and recover the selection from the new family, then use the existing reverse size inequality and a continuum-sized refinement. These are counts of actual MAD families, not of distinct ideals or inequivalent degrees.
+
+### Two-way Katětov incomparability
+
+- [KatetovIncomparable](../InfinitaryCombinatorics/MAD/KatetovIncomparable.lean) realizes [Hrušák–García Ferreira, Proposition 2.8](https://matmor.unam.mx/~michael/reprints_files/ordering_MAD_families.pdf#page=6): under 𝔟 = 𝔠 every MAD has an incomparable MAD for **all maps**, not only finite-to-one ones. A finite ideal member also handles maps constant on the escape set.
+- Interleave the reverse requirement with labelled batches: under 𝔰 ≤ 𝔟, any countably infinite AD seed extends to a weakly tight, completely separable MAD of size 𝔠 incomparable with each of at most 𝔠 prescribed MADs. In the reverse direction an entire disjoint batch ensures a positive preimage in every subsequent AD extension. The other direction reuses the image diagonal.
+- [KatetovAntichain](../InfinitaryCombinatorics/MAD/KatetovAntichain.lean) iterates this simultaneous version to an antichain of size 𝔠⁺. It does not give a prescribed common upper bound, unlike the different, unconditional Proposition 2.5 in the same paper.
 
 ### Position of MAD ideals in the Katětov order
 

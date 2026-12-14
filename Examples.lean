@@ -3206,6 +3206,42 @@ example {A : Set (Set ℕ)} (ha : MAD A) :
   exact ⟨B,h,⟨id,r.identity ha⟩,g.2⟩
 
 end MadDescent
+section MadRefinement
+open MADTheory SetIdeal
+
+example {A : Set (Set ℕ)} (ha : MAD A) :
+    ∃ E : Set (Set (Set ℕ)), #E = 𝔠 ∧ E.Pairwise KatetovIncomparable ∧
+      ∀ U ∈ E, MAD U ∧ Katetov (generatedIdeal U) (generatedIdeal A) := by
+  obtain ⟨E,e,p,h⟩ := katetov_antichain_below ha
+  exact ⟨E,e,p,fun U m => ⟨(h U m).1,(h U m).2.2.2⟩⟩
+
+end MadRefinement
+
+section KatetovCardinals
+open MADTheory MADTheory.KatetovCones
+
+example {A : Set (Set ℕ)} (ha : MAD A) :
+    #(above A) = 2 ^ #A ∧ #(below A) = 2 ^ 𝔠 :=
+  ⟨(upper_and_equivalence_size ha).2,below_size ha⟩
+
+end KatetovCardinals
+
+section MadKatetovIncomparable
+open MADTheory Invariants
+
+example {A : Set (Set ℕ)} (h : boundingNumber = 𝔠) (ha : MAD A) :
+    ∃ B, MAD B ∧ KatetovIncomparable B A := incomparable_of_b_eq_c h ha
+
+end MadKatetovIncomparable
+
+section MadAntichain
+open MADTheory Invariants
+
+example (h : R0.splittingNumber ≤ boundingNumber) :
+    ∃ E : Set (Set (Set ℕ)), #E = Order.succ 𝔠 ∧ E.Pairwise KatetovIncomparable ∧
+      ∀ A ∈ E, MAD A ∧ #A = 𝔠 := katetov_antichain_of_s_le_b h
+
+end MadAntichain
 section MadConstructions
 open MADTheory Invariants
 
