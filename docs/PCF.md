@@ -1144,6 +1144,10 @@ cof([μ]^{≤θ}, ⊆)≤L。这里不将逐个小支撑的谱界误充为全体
 
 `GammaSupportSpectrum.lean` 给 [Eisworth 引理3.1](https://arxiv.org/pdf/2611.17157#page=8) 的原严格支撑版本。每个 S 满足 |S|<θ，先给 S 上的偏函数，再从一个固定族选 <σ 行逐坐标严格超过它。`gammaCofinalityStrict_eq` 在 progressive 乘积上对正则 σ（含 ω）和 1<θ 证明该最小值等于这些子积的 σ 完备真共尾度谱上确界，不要求 θ 正则或后继。`gammaCofinalityStrict_le_iff` 分开 |I|<θ 和 θ≤|I|，后一种先合并每一支撑上界的族，而非假定小支撑之并仍小。
 
+### 严格支撑的四式覆盖比较
+
+`StrictCovWindow.lean` 将 [Eisworth 定理1](https://arxiv.org/pdf/2611.17157#page=10) 应用于一般 ω<σ<θ≤κ⁺，σ 正则且 κ<|X|。对严格 <θ 目标同时比较四项，允许 θ 奇异，允许 θ=κ⁺ 和 |X|=κ⁺。小谱中的子积支撑是 < θ，不是 ≤ θ；全区间使用同一个 `regLabel κ #X`。本模块是引申结论，不把它列作原文的额外定理，也不推出 σ=ω 时的覆盖数等式。
+
 ## 尾序尺度
 
 [ScalePoints](../InfinitaryCombinatorics/PCF/ScalePoints.lean) 在同一 universe 内分开尺度长度 X、坐标 I 和正规基数族 a。这里的比较是最终逐点严格小于。尺度要求每个截面都被某项最终严格支配。通常取 I 为奇异基数 κ 的共尾度，X 为 κ⁺。定理逐一列出对这些参数用到的条件。

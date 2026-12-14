@@ -1893,6 +1893,17 @@ example {I : Type w} {a : I → Cardinal.{w}} {θ σ : Cardinal.{w}}
   gammaCofinalityStrict_eq hr hp hs ((one_lt_aleph0.trans_le hs.aleph0_le).trans hst)
 end GammaSupportSpectrumExample
 
+section StrictCovWindowExample
+open PCF PcfProject
+universe w
+example {X : Type w} {κ θ σ : Cardinal.{w}}
+    (hs : σ.IsRegular) (hu : ℵ₀ < σ) (hst : σ < θ)
+    (ht : θ ≤ Order.succ κ) (hl : κ < #X) :
+    sSup (GammaSpectrumStrict #X κ θ σ) = gammaCofinalityStrict (regLabel κ #X) θ σ :=
+  let c := strictCov_four hs hu hst ht hl
+  c.1.symm.trans c.2.2
+end StrictCovWindowExample
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w
