@@ -945,6 +945,21 @@ cov(|X|, θ⁺, θ⁺, σ) = |X|，对应原书的 |X|⟨σ,θ⟩；
 最后再按 cf θ 合并，以 σ 的正则性保证仍只用 < σ 块。
 这里不假设 θ^|I| = θ 或 2^θ ≤ |X|。
 
+### 奇异强极限端点的二参数修订幂
+
+对应 Abraham–Magidor《Cardinal Arithmetic》定义 8.2、定理 8.20。
+`exactRevisedPower L σ θ` 是 L 上使每个大小 ≤ θ 的集合都是 < σ 个成员
+**精确并**的最小基族大小，基族成员大小也 ≤ θ。它与只要求覆盖的
+`covSize (Point L) θ θ σ` 不等同：若 θ 为强极限、cf θ < σ 正则、
+θ ≤ L，`exactRevisedPower_low_cof` 给出精确式 max L (covSize …)；
+L = θ 时两者分别为 θ、1。若 θ 无限且 2^θ ≤ L，二者相等，取 σ = θ
+即与早期 `revisedPower` 对齐。
+
+`revised_gch_endpoint` 从已有的 `uniform_covers` 取得单一正则阈值
+cf θ < σ < θ，使每个 ρ ≥ σ 和 1 ≤ κ ≤ θ 都满足 L^[ρ,κ] = L；
+假设仅为 θ 奇异强极限和 θ ≤ L。先取 θ 以下所有覆盖族的并，再按
+cf θ 切分 θ 大小的目标并收缩块；端点 κ = θ 不要求 θ^cf θ = θ。
+
 ## 尾序尺度
 
 [ScalePoints](../InfinitaryCombinatorics/PCF/ScalePoints.lean) 在同一 universe 内分开尺度长度 X、坐标 I 和正规基数族 a。这里的比较是最终逐点严格小于。尺度要求每个截面都被某项最终严格支配。通常取 I 为奇异基数 κ 的共尾度，X 为 κ⁺。定理逐一列出对这些参数用到的条件。

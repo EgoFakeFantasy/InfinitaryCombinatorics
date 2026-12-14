@@ -1537,6 +1537,17 @@ example {I X : Type w} {A : I → Type w} {J : Ideal I} {σ θ : Cardinal.{w}}
 
 end SingularBoxesExample
 
+section ExactRevisedEndpointExample
+open PCF
+universe w
+
+example {θ L : Cardinal.{w}} (ht : θ.IsStrongLimit) (hs : θ.IsSingular) (hl : θ ≤ L) :
+    ∃ σ < θ, exactRevisedPower L σ θ = L := by
+  obtain ⟨σ,hσ,_,_,h⟩ := revised_gch_endpoint ht hs hl
+  exact ⟨σ,hσ,h σ le_rfl θ (one_lt_aleph0.le.trans ht.aleph0_le) le_rfl⟩
+
+end ExactRevisedEndpointExample
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w

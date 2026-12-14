@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-12-14T05:16:28.7940553Z",
+  "checked_at_utc": "2026-12-14T05:20:26.2104001Z",
   "lean_toolchain": "leanprover/lean4:v4.30.0",
   "mathlib_revision": "c5ea00351c28e24afc9f0f84379aa41082b1188f",
   "build": "passed",
@@ -7,9 +7,9 @@
   "unfolded_R0_statements": "passed",
   "formalization_statements": "passed",
   "axiom_audit": "passed",
-  "declarations": 5456,
-  "theorem_constants": 3986,
-  "library_modules": 357,
+  "declarations": 5466,
+  "theorem_constants": 3995,
+  "library_modules": 358,
   "permitted_axioms": [
     "propext",
     "Classical.choice",
@@ -19,12 +19,12 @@
   "whitespace_scan": "passed",
   "module_coverage": "passed",
   "base_import_isolation": "passed",
-  "base_modules": 280,
+  "base_modules": 281,
   "R0_snapshot_hashes": "unchanged",
   "source_hashes": [
     {
       "path": "Audit.lean",
-      "sha256": "c049a0246772f46aa9802e907bd22a66b91e39784ff961e35dfaa41dfd0a0a0e"
+      "sha256": "8c65de733a4e4dc443cc28f4c716e5c0ceda3f19fb794a86e8e26694f1626915"
     },
     {
       "path": "CheckFormalizations.lean",
@@ -32,7 +32,7 @@
     },
     {
       "path": "Examples.lean",
-      "sha256": "e7ee1abcde86ecc2b65fc645f304f1db87bb7ad0a637782a2cd9802cdbf577d5"
+      "sha256": "b3474d8866f6d5ff539ec34f076748c96339da2295915d5a22f56af8759726fd"
     },
     {
       "path": "Formalizations.lean",
@@ -604,7 +604,7 @@
     },
     {
       "path": "InfinitaryCombinatorics/PCF.lean",
-      "sha256": "f0fd436b86eaf2db7c1a928520d7f37e68abbb58867fe634e4ade9fea46f3d27"
+      "sha256": "74d1debbdb20f7f4bfc6714ccc9eeb01ab6f97f946a8e640740a0772374d8eed"
     },
     {
       "path": "InfinitaryCombinatorics/PCF/AdaptiveHulls.lean",
@@ -769,6 +769,10 @@
     {
       "path": "InfinitaryCombinatorics/PCF/ExactGluing.lean",
       "sha256": "a9ea4716c71d5ee47e40742f85400eb555e567a21651b4d740b84008fad3733a"
+    },
+    {
+      "path": "InfinitaryCombinatorics/PCF/ExactRevisedEndpoint.lean",
+      "sha256": "8b3ed6901d675cfed85a790cebf51f3f62ac6c6b17d8c7c5f99f5eaf7ab24ad5"
     },
     {
       "path": "InfinitaryCombinatorics/PCF/ExtensionColours.lean",

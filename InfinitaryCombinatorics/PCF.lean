@@ -63,6 +63,7 @@ import InfinitaryCombinatorics.PCF.SeparatedProducts
 import InfinitaryCombinatorics.PCF.DisagreementCut
 import InfinitaryCombinatorics.PCF.ProductBoxes
 import InfinitaryCombinatorics.PCF.SingularProductBoxes
+import InfinitaryCombinatorics.PCF.ExactRevisedEndpoint
 import InfinitaryCombinatorics.PCF.GammaInaccessibility
 import InfinitaryCombinatorics.PCF.StrictCovPP
 import InfinitaryCombinatorics.PCF.StrictCoverSpectrum
