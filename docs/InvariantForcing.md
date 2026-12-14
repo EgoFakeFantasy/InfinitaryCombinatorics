@@ -63,6 +63,16 @@ Relational ── Strong ── SplitSystem ────────────
 [Random.Product.prediction_separation](../InfinitaryCombinatorics/Forcing/RandomPredictionValues.lean) takes κ = 2 to the power of the ground continuum. It gives 𝔡 < 𝔳 = 𝔠 in Boolean semantics while preserving both ground bounding characteristics. No ground CH is needed.
 取 κ 为 2 的基模型连续统次幂，保留原有的 𝔟、𝔡，同时得到布尔值语义下的 𝔡 < 𝔳 = 𝔠。无须预设 CH。
 
+## Master conditions · 主条件
+
+[ProperOnClub](../InfinitaryCombinatorics/Forcing/Master.lean) uses a club of pairs (M,E) of countable sets of conditions and subsets of the forcing. It is cofinal under simultaneous inclusion and closed under increasing countable unions. For every p in M one q ≤ p must make D ∩ M predense below q for every dense D in E. Compare the dense-set criterion in [Switzer, p. 35](https://coreyswitzer.wordpress.com/wp-content/uploads/2021/12/complete-lecture-notes.pdf#page=35). This native formulation does not invoke an internal satisfaction relation for H(χ).
+这里的 club 由可数的条件集 M 与可数的子集族 E 组成，按逐坐标包含共尾且对递增可数并封闭。每个 p ∈ M 都有一个加强 q，同时使 E 中每个稠密集 D 的 D ∩ M 在 q 下预稠密。这个原生版本只使用两类对象的迹，尚未连接对象模型中的 H(χ) 满足关系。
+
+* For ccc, close each trace under the members of a predense antichain in each dense set. For countably closed orders apply the meeting criterion to a descending sequence. [Sacks forcing](../InfinitaryCombinatorics/Forcing/SacksMaster.lean) uses the same criterion with the two children of each condition. The fusion limit itself need not belong to M.
+  ccc 的情形把各稠密集内一条预稠密反链的全部成员加入闭包。可数闭的情形通过递降列满足要求。Sacks 力迫还要对二叉分裂封闭，融合极限本身无需属于 M。
+* [MasterReading](../InfinitaryCombinatorics/Forcing/MasterReading.lean) puts the deciding dense sets for countably many digits into a common trace. The resulting local countable cover rules out countable collapses and countable cofinal sequences into orders of uncountable cofinality. This applies to any ground alphabet.
+  将可数多个坐标的判定稠密集纳入同一对迹，得到局部可数覆盖，从而排除把不可数集合坍缩到可数以及给不可数共尾性的序添加可数共尾列。字母表的大小不限。
+
 ## Sacks forcing · Sacks 力迫
 
 Conditions are nonempty perfect subsets of Cantor space ordered by inclusion. [Even digits](../InfinitaryCombinatorics/Forcing/SacksAntichain.lean) give an antichain of size 𝔠. [Clopen restriction](../InfinitaryCombinatorics/Forcing/SacksReal.lean) reads a branch distinct from every checked real.
