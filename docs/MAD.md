@@ -343,6 +343,16 @@ Boolean 覆盖不必是逐点覆盖；每一层漏掉的点单独证为至多可
   在同一个固定块列上都实现全部无穷迹，因而都不是 fin-intersecting。
   这不把“每个 club”加强为“每个不可数子族”。
 
+#### 固定块列在 Cohen 扩张中的障碍
+
+- [Corral–Rodrigues，定理 8](https://arxiv.org/pdf/2309.03405#page=9)。
+  [MadCohenTraces](../InfinitaryCombinatorics/Forcing/MadCohenTraces.lean)
+  对布尔名字直接计算保留迹的有限交条件。Cohen 名字的可能点集只有
+  可数多种，因此对任意迫使指标集无穷的条件，有同一个旧集合在该条件下
+  分裂指标集。用主构造给出的两条不交旧迹，得到所有新名字都无法
+  通过的同一个块测试。CH 只用于选定旧族；对该族也独立核实旧成员
+  仍几乎不交且极大。使用任意指标集上的有限部分函数、自然数取值。
+
 ### 函数、谱与拓扑
 
 - [van Douwen 族](../InfinitaryCombinatorics/MAD/VanDouwen.lean) 在无额外基数假设下构造大小为 𝔠 的两两最终不同函数族。用未使用的函数作为储备，每步处理一个无穷定义域上的部分函数。[Graphs](../InfinitaryCombinatorics/MAD/Graphs.lean) 给出真正的子类型定义域表述，并证明加入竖列后函数图像构成 MAD 当且仅当原族满足 van Douwen 条件。
@@ -730,6 +740,19 @@ The proof follows [Schrittesser, §§2–3](https://arxiv.org/pdf/1703.01806#pag
   realizes all infinite traces on the same fixed sequence, and so fails
   fin-intersection. This is not a statement about all uncountable
   subfamilies.
+
+#### A fixed block obstruction under Cohen forcing
+
+- [Corral–Rodrigues, Theorem 8](https://arxiv.org/pdf/2309.03405#page=9).
+  [MadCohenTraces](../InfinitaryCombinatorics/Forcing/MadCohenTraces.lean)
+  evaluates the finite intersections of the retained traces on Boolean
+  names. Countably many possible-point sets give a ground splitter on
+  the whole condition forcing the index set infinite. Two disjoint old
+  traces then refute every new thinning for the same block sequence.
+  The ground AD and maximality clauses are included separately. CH is
+  used to obtain the witness, not the preservation test. The Cohen
+  presentation uses finite partial functions into the natural numbers
+  on an arbitrary set of coordinates.
 
 ### Functions, spectrum and topology
 

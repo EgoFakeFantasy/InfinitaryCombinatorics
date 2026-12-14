@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-12-14T17:07:07.3793068Z",
+  "checked_at_utc": "2026-12-14T17:14:54.8877237Z",
   "lean_toolchain": "leanprover/lean4:v4.30.0",
   "mathlib_revision": "c5ea00351c28e24afc9f0f84379aa41082b1188f",
   "build": "passed",
@@ -7,9 +7,9 @@
   "unfolded_R0_statements": "passed",
   "formalization_statements": "passed",
   "axiom_audit": "passed",
-  "declarations": 8765,
-  "theorem_constants": 6375,
-  "library_modules": 669,
+  "declarations": 8775,
+  "theorem_constants": 6384,
+  "library_modules": 670,
   "permitted_axioms": [
     "propext",
     "Classical.choice",
@@ -19,11 +19,11 @@
   "whitespace_scan": "passed",
   "module_coverage": "passed",
   "base_import_isolation": "passed",
-  "base_modules": 592,
+  "base_modules": 593,
   "R0_snapshot_hashes": "unchanged",
   "source_hashes": [
     {
-      "sha256": "b4352ea9f34e6bc53827592cdca7443ae7bcb15f6c639990e4dd881cfa119859",
+      "sha256": "50dfc51314be05a81fda04496e764281cc01695d1b4c36648d0390708a429e54",
       "path": "Audit.lean"
     },
     {
@@ -31,7 +31,7 @@
       "path": "CheckFormalizations.lean"
     },
     {
-      "sha256": "6a0b8c0b3cb13af1719c29f49baa9887a79fce6daed7d64da71c0c1dd557eae8",
+      "sha256": "62d6b99fea37c3672ec88201b9b6450b835d2d5113227b80f0c8a12596419897",
       "path": "Examples.lean"
     },
     {
@@ -163,7 +163,7 @@
       "path": "Formalizations/Roitman/NonFI.lean"
     },
     {
-      "sha256": "30a43a7c3734ef22e1f1178b53e2b5cfc26e60bf286da3b625ebbe0e79a5f299",
+      "sha256": "8b3724f427b489d7c37c467977cfaa4f1e1fe377fc8d5b6914e05bfa2db3e168",
       "path": "InfinitaryCombinatorics.lean"
     },
     {
@@ -573,6 +573,10 @@
     {
       "sha256": "791d827fd829de73ce89d5145d14ae2aab3d837c3c21c44b352eb05dd3d30073",
       "path": "InfinitaryCombinatorics/Forcing/LongValues.lean"
+    },
+    {
+      "sha256": "f698d6d734d9f63cb9bf8e58c6d261a6693682f922d69c60a4e2c5f87b79e719",
+      "path": "InfinitaryCombinatorics/Forcing/MadCohenTraces.lean"
     },
     {
       "sha256": "1997b575aee72e9f91d55d467522358624621f6dc8329b28296a8b8b769464d8",

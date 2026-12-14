@@ -3191,6 +3191,11 @@ example (ch : (𝔠 : Cardinal.{0}) = ℵ₁) :
     ∃ A : Set (Set ℕ), MAD A ∧ MemberTight A ∧ ¬ R0.FinIntersecting A := by
   obtain ⟨f,_,hm,ht,_,hk,_⟩ := tight_clubs_ch ch
   exact ⟨_,hm,ht,by simpa only [image_univ] using hk univ IsClub.univ⟩
+open Forcing Forcing.MadCohenTraces in
+example {A : Set (Set ℕ)} {C : FinSequence ℕ} (hf : MADTheory.TraceTest.Full C A)
+    (v : ℕ → Completion (Cohen.Poset (ℕ × ℕ))) :
+    infiniteValue v ⊓ centeredValue C A v = ⊥ :=
+  cohen hf v
 section MadConstructions
 open MADTheory Invariants
 
