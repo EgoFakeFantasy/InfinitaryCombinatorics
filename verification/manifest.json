@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-12-14T05:52:07.2724106Z",
+  "checked_at_utc": "2026-12-14T06:13:00.6544448Z",
   "lean_toolchain": "leanprover/lean4:v4.30.0",
   "mathlib_revision": "c5ea00351c28e24afc9f0f84379aa41082b1188f",
   "build": "passed",
@@ -7,9 +7,9 @@
   "unfolded_R0_statements": "passed",
   "formalization_statements": "passed",
   "axiom_audit": "passed",
-  "declarations": 5117,
-  "theorem_constants": 3710,
-  "library_modules": 372,
+  "declarations": 5130,
+  "theorem_constants": 3719,
+  "library_modules": 374,
   "permitted_axioms": [
     "propext",
     "Classical.choice",
@@ -19,11 +19,11 @@
   "whitespace_scan": "passed",
   "module_coverage": "passed",
   "base_import_isolation": "passed",
-  "base_modules": 295,
+  "base_modules": 297,
   "R0_snapshot_hashes": "unchanged",
   "source_hashes": [
     {
-      "sha256": "429b158e9fa1f3456377600663dcaf934973b481dc595d2ea39bab080817201b",
+      "sha256": "259dc72f6725f14363452074f8a92ee032573eda53a3b2b16e27b5dfd0ffbf43",
       "path": "Audit.lean"
     },
     {
@@ -31,7 +31,7 @@
       "path": "CheckFormalizations.lean"
     },
     {
-      "sha256": "b3b5537cbee833b9f983552a4f36c1cff94112adec71a69e660d205ef96085db",
+      "sha256": "90ab527d222fe528f6a624aadbb76a17144696dc4c9a90200547338b8d4d00d6",
       "path": "Examples.lean"
     },
     {
@@ -163,7 +163,7 @@
       "path": "Formalizations/Roitman/NonFI.lean"
     },
     {
-      "sha256": "2328e5e84fb61763fc5733edfb450fc5726cda708e9689115bce83ba699bee46",
+      "sha256": "7df3ab03f7c251def304c2f6ae56de265d91e851e98b425168f1dfa1a89783e6",
       "path": "InfinitaryCombinatorics.lean"
     },
     {
@@ -889,6 +889,14 @@
     {
       "sha256": "c78e38693e4f3055be2f47ce33e576b5e04d9838799bbddae43cecae79e5885d",
       "path": "InfinitaryCombinatorics/MAD/Raving.lean"
+    },
+    {
+      "sha256": "8c0296bae2a80a8f7b719d0bb934db8932b2ad2e1c7f534242de68caf8a51b06",
+      "path": "InfinitaryCombinatorics/MAD/RavingExtension.lean"
+    },
+    {
+      "sha256": "e3b481ace6e0a0ec653bc0ce1d58980b597c30fe84b1407591c97817045e0343",
+      "path": "InfinitaryCombinatorics/MAD/RavingPacking.lean"
     },
     {
       "sha256": "bf759e9d633140945ec10a5b2bdf4c7aad8d63dc5d46acd8323ab44b976075c0",

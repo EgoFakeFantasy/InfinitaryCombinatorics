@@ -42,6 +42,12 @@
 
 对含所有有限集的真理想，raving 同时推出 Shelah–Steprāns 和强 tight，两者各推出 tight，进而弱 tight 并排除 WT 约化。raving 和 tight 沿 Katětov 向上传递，强 tight 在这里用 Katětov–Blass；强 tight 不是函数族的 strongly MAD。
 
+### 可数逼近与 raving 扩张
+
+`MAD/RavingPacking.lean` 提取 [Brendle–Guzmán–Hrušák–Raghavan 命题 34](https://arxiv.org/pdf/2206.14936#page=13) 和 [Chodounský–Guzmán 命题 74](https://www.matmor.unam.mx/~oguzman/MAD%20survey.pdf#page=18) 的可数对角步骤。对通用 γ 序列，选出的整块最终避开每个旧成员。整并若有限，则已在理想内，不能当作新的无穷成员。
+
+`MAD/RavingExtension.lean`：CH 下，每个可数无穷 AD 种子都可扩张到同一大小为 𝔠 的 raving、完全可分 MAD。用单点行避开越来越长的初段，排除仅有有限响应的可能。本模块只作地宇宙递归，不把它当成 P-MAD 泛族定理、参数化钻石或 𝔭=𝔠 的结论。
+
 ### 函数、谱与拓扑
 
 - [van Douwen 族](../InfinitaryCombinatorics/MAD/VanDouwen.lean) 在无额外基数假设下构造大小为 𝔠 的两两最终不同函数族。用未使用的函数作为储备，每步处理一个无穷定义域上的部分函数。[Graphs](../InfinitaryCombinatorics/MAD/Graphs.lean) 给出真正的子类型定义域表述，并证明加入竖列后函数图像构成 MAD 当且仅当原族满足 van Douwen 条件。
@@ -87,6 +93,12 @@ For an infinite AD family 𝒜, weak tightness is equivalent to I(𝒜) ≰K WT.
 `MAD/StrongTightIdeal` and `MAD/Raving` follow [Brendle–Guzmán–Hrušák–Raghavan](https://arxiv.org/pdf/2206.14936#page=7), Definition 18 and Lemma 20(1–2), and [Chodounský–Guzmán](https://www.matmor.unam.mx/~oguzman/MAD%20survey.pdf#page=18), Definitions 53, 71 and Lemma 72. Rows of a strong test may be small, but any old small set almost contains only finitely many rows. Its conclusion is **one point** in each row. Only the ordinary positive test is repeated on all tails to get infinite hits. Raving allows finitely many empty rows in the eventual version and is equivalent to covering a finite block in every row when all rows are nonempty. An empty row is not a row containing the empty block.
 
 For proper ideals containing Fin, raving implies both Shelah–Steprāns and strong tightness, each implies tightness, hence weak tightness and no Katětov reduction to WT. Raving and tightness transfer up Katětov; the strong test here uses Katětov–Blass. This is distinct from strongly MAD families of functions.
+
+### Countable approximations and raving extensions
+
+`MAD/RavingPacking.lean` extracts the countable diagonal step of [Brendle–Guzmán–Hrušák–Raghavan, Proposition 34](https://arxiv.org/pdf/2206.14936#page=13) and [Chodounský–Guzmán, Proposition 74](https://www.matmor.unam.mx/~oguzman/MAD%20survey.pdf#page=18). The selected blocks of a universal γ-sequence eventually avoid each old member. A finite union of the selected blocks is already small, not a new infinite member.
+
+`MAD/RavingExtension.lean`: under CH every countably infinite AD seed extends to a continuum-sized raving, completely separable MAD. Singleton rows escaping longer and longer initial segments rule out merely finite responses. This is a ground construction, not a proof here about the P-MAD generic family, parametrized diamonds, or 𝔭=𝔠.
 
 ### Functions, spectrum and topology
 
