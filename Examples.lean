@@ -1226,6 +1226,22 @@ example {L : Cardinal.{w}} (h : ℵ₀ ≤ L) (hg : 2 ^ L = Order.succ L)
 
 end BoundedGuessesExample
 
+section RevisedDiamondExample
+open PCF Ordinal
+universe w
+
+example {L : Cardinal.{w}} (hl : ℶ_ ω ≤ L) :
+    DiamondOn (univ : Set (Point (Order.succ L))) ↔ 2 ^ L = Order.succ L :=
+  diamond_iff_gch_above_beth_omega hl
+
+example {L μ : Cardinal.{w}} (hm : μ.IsStrongLimit) (hu : ℵ₀ < μ)
+    (hl : μ ≤ L) (hg : 2 ^ L = Order.succ L) :
+    ∃ σ < μ, ℵ₀ < σ ∧ DiamondPlusOn
+      {x : Point (Order.succ L) | σ ≤ Order.cof (Iio x) ∧ Order.cof (Iio x) < μ} :=
+  revised_diamond_plus hm hu hl hg
+
+end RevisedDiamondExample
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w

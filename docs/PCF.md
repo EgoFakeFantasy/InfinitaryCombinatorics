@@ -749,6 +749,12 @@ F : 𝒫(κ) × κ → κ，都有一条 p 满足 F(p ↾ s 的值域, p(s)) < p
 
 `BoundedGuesses` 从 [Abraham–Magidor, §8.3](https://www.winterschool.eu/files/3-Cardinal_Arithmetic.pdf#page=80) 证明中分离出两项工具。对无限 λ，`cutBook_iff_gch` 把 2^λ = λ⁺ 等价地写成 λ⁺ 上存在断点编码；标签同时记录断点和初段，即使初段不变，断点不同也有不同标签。一般的 `self_diagonal_club` 允许每个位置选用的 club 依赖最终 club 在此处以前的迹；`CutBook.closed_club` 在任给 club 内得到同一个 C，对 C 上每个点，以下所有断点处 A 和 **C 自身** 的初段标签均已出现。
 
+### 修正 GCH 与菱形原则
+
+`RevisedDiamond` 中的 `diamond_iff_gch_above_beth_omega`证明 [Abraham–Magidor, Theorem 8.21](https://www.winterschool.eu/files/3-Cardinal_Arithmetic.pdf#page=80)：λ ≥ ℶ_ω 时，λ⁺ 上的 ◇ 等价于 2^λ = λ⁺。不需要 λ 正则或 λ^ω = λ。
+
+更强的 `revised_diamond_plus` 从不可数强极限 μ ≤ λ 与 2^λ = λ⁺ 给出一个 σ < μ 和 **一份** ◇⁺ 列表，定义域为 λ⁺ 上共尾度落在 [σ, μ) 的所有点。对每个目标 A，得到同一个 club C，域内 C 上的每个点同时猜中 A 和 C 的初段。在 x 处，对一条序型恰好 cf x 的共尾列编码，取标签集内一个大小 cf x 的稠密族成员，其断点仍共尾，故解码的并恰为所求初段。`revised_diamond_all` 再调用 Kunen 对角论证，给出该域每个驻子集上的普通 ◇；并不声称每个共尾度都在该域中。
+
 ## 尾序尺度
 
 [ScalePoints](../InfinitaryCombinatorics/PCF/ScalePoints.lean) 在同一 universe 内分开尺度长度 X、坐标 I 和正规基数族 a。这里的比较是最终逐点严格小于。尺度要求每个截面都被某项最终严格支配。通常取 I 为奇异基数 κ 的共尾度，X 为 κ⁺。定理逐一列出对这些参数用到的条件。
