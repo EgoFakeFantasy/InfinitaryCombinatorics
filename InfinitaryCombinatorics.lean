@@ -23,6 +23,12 @@ import InfinitaryCombinatorics.MAD.OrbitConstruction
 import InfinitaryCombinatorics.MAD.KatetovGeneric
 import InfinitaryCombinatorics.MAD.KatetovGenericConverse
 import InfinitaryCombinatorics.MAD.CohenObstruction
+import InfinitaryCombinatorics.MAD.WeakTightBorel
+import InfinitaryCombinatorics.MAD.Raving
+import InfinitaryCombinatorics.MAD.StrongTightKatetov
+import InfinitaryCombinatorics.MAD.StrongTightExtension
+import InfinitaryCombinatorics.MAD.ShelahStepransExtension
+import InfinitaryCombinatorics.MAD.SimultaneousExtension
 import InfinitaryCombinatorics.Forcing.CohenMad
 import InfinitaryCombinatorics.Forcing.CohenPrediction
 import InfinitaryCombinatorics.Forcing.CohenRelative

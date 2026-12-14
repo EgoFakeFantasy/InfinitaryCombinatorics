@@ -2093,6 +2093,30 @@ example {I : Type} {A : Set (Set ℕ)} (ha : R0.AlmostDisjoint A) (h : SS A)
 
 end SSConsumers
 
+section SSExtensionConsumers
+open SetIdeal MADTheory Invariants Forcing MeasureTheory
+
+example {A F : Set (Set ℕ)} (small : #A < pseudoIntersectionNumber)
+    (h : FinPositive (generatedIdeal A) F) :
+    ∃ Y ⊆ F, Y.Infinite ∧ (⋃₀ Y).Infinite ∧ (⋃₀ Y) ∈ Orthogonal A :=
+  ss_escape small h
+
+example {A : Set (Set ℕ)} (h : pseudoIntersectionNumber = 𝔠)
+    (ha : R0.AlmostDisjoint A) (hc : #A < 𝔠) :
+    ∃ D, A ⊆ D ∧ #D = 𝔠 ∧ CompletelySeparable D ∧ SS D ∧ Tight D := by
+  obtain ⟨D,sub,mad,card,sep,ss,_⟩ := ss_extension h ha hc
+  exact ⟨D,sub,card,sep,ss,ss.tight mad.1⟩
+
+example {X : Type} [MeasurableSpace X] (μ : Measure X) [IsFiniteMeasure μ]
+    {A : Set (Set ℕ)} (h : pseudoIntersectionNumber = 𝔠)
+    (ha : R0.AlmostDisjoint A) (hc : #A < 𝔠) :
+    ∃ D, A ⊆ D ∧ MAD D ∧ ∀ v : ℕ → Completion (Forcing.Random.Poset μ),
+      InfiniteName v → (⨅ a : D, finiteOn v a.val) = ⊥ := by
+  obtain ⟨D,sub,mad,_,_,ss,_⟩ := ss_extension h ha hc
+  exact ⟨D,sub,mad,fun _ hv => Forcing.Random.preserves_mad ss hv⟩
+
+end SSExtensionConsumers
+
 section MadKatetovConsumers
 open SetIdeal PcfProject.Ideal MADTheory
 
@@ -2310,6 +2334,121 @@ example (h : boundingNumber = 𝔠) {A : Set (Set ℕ)} (ha : R0.AlmostDisjoint 
   exact ⟨D,he,cohen_indestructible_iff_local.mp hd⟩
 
 end CohenObstructionConsumers
+
+section WeakTightIdealTests
+open SetIdeal MADTheory
+
+example {A : Set (Set ℕ)} (h : MAD A) :
+    WeaklyTight A ↔ ¬ Katetov (generatedIdeal A) wtIdeal :=
+  weaklyTight_iff_not_wt h.1
+
+example {A : Set (Set ℕ)} (ha : R0.AlmostDisjoint A) (h : ¬ WeaklyTight A) :
+    CopyBelow (generatedIdeal A) wtIdeal ∧ ¬ Katetov finiteSquare wtIdeal :=
+  ⟨copy_wt_of_not_weaklyTight ha h, wt_strict.2⟩
+
+example {A : Set (Set ℕ)} (ha : R0.AlmostDisjoint A)
+    (h : FiniteSquareLike (generatedIdeal A)) :
+    WeaklyTight A ∧ MAD A :=
+  ⟨h.weaklyTight ha,(h.weaklyTight ha).mad⟩
+
+example : MeasurableSet (codes wtNat) ∧ ¬ Katetov finiteSquare wtNat :=
+  ⟨wtNat_borel,fun hk => wt_strict.2 (hk.trans wtNat_equiv.1)⟩
+
+end WeakTightIdealTests
+
+section StrongTightTests
+open SetIdeal MADTheory
+
+example {I J : SetIdeal ℕ} (hj : Admissible J) (h : Raving I) (hk : Katetov I J) :
+    ShelahSteprans J ∧ StronglyTight J ∧ ¬ Katetov J wtIdeal := by
+  have r := h.of_katetov hk
+  exact ⟨r.shelahSteprans hj,r.strong hj,r.not_wt hj⟩
+
+example {I J : SetIdeal ℕ} (h : StronglyTight I) (hk : KatetovBlass I J)
+    (hj : Admissible J) (X : ℕ → Set ℕ) (hx : ∀ n, Positive J (X n)) :
+    ∃ b : Set ℕ, J.Small b ∧ ∀ n, (X n ∩ b).Infinite :=
+  ((h.of_kb hk).tight hj).infinite_hits hj hx
+
+example {A : Set (Set ℕ)} (ha : R0.AlmostDisjoint A) (h : Raving (generatedIdeal A)) :
+    Tight A ∧ MAD A := by
+  have ht := tight_of_strong ha (h.strong (generated_admissible ha))
+  exact ⟨ht,ht.weaklyTight.mad⟩
+
+example {I : SetIdeal ℕ} (hi : Admissible I) (h : Raving I)
+    (X : ℕ → Set (Set ℕ)) (hx : UniversalGamma I X) (hne : ∀ n, (X n).Nonempty) :
+    ∃ b : Set ℕ, I.Small b ∧ ∀ n, ∃ s ∈ X n, s ⊆ b := (raving_iff hi).mp h X hx hne
+
+end StrongTightTests
+
+section StrongKatetovTests
+open SetIdeal MADTheory
+
+example {A : Set (Set ℕ)} (ha : MAD A) (h : StronglyTight (generatedIdeal A))
+    (B : ℕ → Set ℕ) (hi : ∀ n, (B n).Infinite)
+    (f : ℕ → Set ℕ) (hf : ∀ n, f n ∈ A) (sub : ∀ n, B n ⊆ f n)
+    (fin : ∀ a, (f ⁻¹' {a}).Finite) :
+    ∃ b, InIdeal A b ∧ ∀ n, (B n ∩ b).Nonempty :=
+  (strongly_tight_iff ha).mp h B hi f hf sub ((finiteToOne_iff f).mpr fin)
+
+example {A B : Set (Set ℕ)} (ha : MAD A) (hb : R0.AlmostDisjoint B)
+    (h : StronglyTight (generatedIdeal A)) (hk : Katetov (generatedIdeal A) (generatedIdeal B)) :
+    StronglyTight (generatedIdeal B) ∧ MAD B := by
+  have perm := strongly_tight_of_katetov (generated_admissible ha.1) h hb.2 hk
+  exact ⟨perm,(tight_of_strong hb perm).weaklyTight.mad⟩
+
+example {A B : Set (Set ℕ)} (ha : MAD A) (hb : MAD B)
+    (h : StronglyTight (generatedIdeal A)) (hk : Katetov (generatedIdeal A) (generatedIdeal B)) :
+    ¬ Katetov (generatedIdeal B) wtIdeal :=
+  (((strongly_tight_mad_transfer ha hb h hk).tight
+    (generated_admissible hb.1)).weak (generated_admissible hb.1)).not_wt
+
+end StrongKatetovTests
+
+section StrongBoundTests
+open SetIdeal MADTheory Invariants
+
+example {A : Set (Set ℕ)} (ha : MAD A) (low : #A < dominatingNumber) :
+    ¬ StronglyTight (generatedIdeal A) :=
+  fun h => low.not_ge (dominating_le_strong ha.1 h)
+
+example {A : Set (Set ℕ)} (ha : ADFamily A) (small : #A < pseudoIntersectionNumber)
+    (X : ℕ → Set ℕ) (hx : StrongTest (generatedIdeal A) X) :
+    ∃ b ∈ Orthogonal A, ∀ n, (X n ∩ b).Nonempty :=
+  strong_escape_p ha small hx
+
+example {A : Set (Set ℕ)} (h : boundingNumber = 𝔠) (ha : R0.AlmostDisjoint A)
+    (hc : #A < 𝔠) :
+    ∃ D, A ⊆ D ∧ #D = 𝔠 ∧ CompletelySeparable D ∧ Tight D ∧ StrongMembers D := by
+  obtain ⟨D,sub,mad,card,sep,ht,hs⟩ := strong_extension h ha hc
+  exact ⟨D,sub,card,sep,tight_of_strong mad.1 ht,hs⟩
+
+example {A : Set (Set ℕ)} (h : pseudoIntersectionNumber = 𝔠)
+    (ha : R0.AlmostDisjoint A) (hc : #A < 𝔠) :
+    ∃ D, A ⊆ D ∧ MAD D ∧ StronglyTight (generatedIdeal D) :=
+  strong_extension_p h ha hc
+
+end StrongBoundTests
+
+section JointExtensionConsumers
+open SetIdeal MADTheory Invariants Forcing MeasureTheory
+
+example {A : Set (Set ℕ)} (pc : pseudoIntersectionNumber = 𝔠)
+    (ha : R0.AlmostDisjoint A) (hc : #A < 𝔠) :
+    ∃ D, A ⊆ D ∧ MAD D ∧ #D = 𝔠 ∧ CompletelySeparable D ∧
+      StronglyTight (generatedIdeal D) ∧ SS D ∧ Tight D ∧
+      (∀ {I : Type} (v : ℕ → Completion (Cohen.Poset I)), InfiniteName v →
+        (⨅ a : D, finiteOn v a.val) = ⊥) ∧
+      (∀ {X : Type} [MeasurableSpace X] (μ : Measure X) [IsFiniteMeasure μ]
+        (v : ℕ → Completion (Forcing.Random.Poset μ)), InfiniteName v →
+          (⨅ a : D, finiteOn v a.val) = ⊥) := by
+  obtain ⟨D,sub,mad,card,sep,st,ss,_,_⟩ := simultaneousSSStrong pc ha hc
+  refine ⟨D,sub,mad,card,sep,st,ss,ss.tight mad.1,?_,?_⟩
+  · intro I v hv
+    exact Cohen.preserves_ss_mad mad.1 ss hv
+  intro X _ μ _ v hv
+  exact Forcing.Random.preserves_mad ss hv
+
+end JointExtensionConsumers
 
 section MadConstructions
 open MADTheory Invariants
