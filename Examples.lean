@@ -730,3 +730,19 @@ example : OmegaBounding (Random.Product.Algebra Unit) ∧
   ⟨Random.bounding _,Random.Product.not_laver Unit⟩
 
 end RandomTailConsumers
+
+section LocalizerConsumers
+open InfinitaryCombinatorics.Forcing
+
+example : SigmaLinked (Localizer.Poset id) ∧ ¬ SigmaCentered (Localizer.Poset id) ∧
+    ¬ SigmaFrechetLinked (Localizer.Poset id) := by
+  have grow : Localizer.Grows id := fun i => ⟨i+1,fun _ l => l⟩
+  exact ⟨Localizer.sigmaLinked grow,Localizer.not_sigmaCentered grow,
+    Localizer.not_sigmaFrechet grow⟩
+
+example {h : ℕ → ℕ} (grow : Localizer.Grows h) (f : ℕ → ℕ) :
+    tailValue (caught h) (checkName _ f) (Localizer.generic h) = ⊤ ∧
+    leStar (checkName _ f) (Localizer.real h) = ⊤ :=
+  ⟨Localizer.captures grow f,(Localizer.dominates grow f).2⟩
+
+end LocalizerConsumers

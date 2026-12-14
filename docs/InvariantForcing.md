@@ -200,10 +200,21 @@ For κ ≥ ℵ₁ and κ^ℵ₀ = κ, each entry is the pair **(bounding, domina
 
 Even [one random factor](../InfinitaryCombinatorics/Forcing/RandomSlalom.lean) is bounding and fails both Laver and Sacks capture for every width. For each fixed width a single name eventually avoids every ground slalom of that width. 单个随机因子已经给出有界但没有 Laver 性质的例子。每个固定宽度都有一个统一逃逸名称。
 
+## Localization forcing · 局部化力迫
+
+For any ground width h tending to infinity, [conditions](../InfinitaryCombinatorics/Forcing/Localizer.lean) reserve twice the size of the finite family at every future coordinate. This allows two conditions with the same stem to merge even if h decreases locally. The forcing is σ-linked, hence Knaster and ccc. [Prefix names](../InfinitaryCombinatorics/Forcing/PrefixNames.lean) also handle the constant digit types used for Hechler and eventually different forcing.
+对任意趋于无穷的宽度 h，条件在所有未来坐标预留有限函数族大小两倍的空间。同前缀的两个条件总可合并，不要求 h 单调。因而力迫是 σ-linked，满足 Knaster 和 ccc。依坐标变化的前缀名称也供 Hechler 和最终不同力迫使用。
+
+[The generic slalom](../InfinitaryCombinatorics/Forcing/LocalizerNames.lean) eventually captures each ground function. Its coordinatewise maximum dominates them all, ruling out both ω^ω-bounding and σ-Fréchet-linkedness. Size at most 𝔠 and ccc give the old continuum via `CCC.continuum`. Under ground CH one step gives 𝔟 = 𝔡 = 𝔠 = ℵ₁.
+泛型窄集序列最终捕获每个基模型函数。逐坐标取最大值得到支配实数，故该力迫既不保持有界性，也不是 σ-Fréchet-linked。单步保持连续统大小，基模型满足 CH 时得到上述三个取值。
+
+[Centered pieces](../InfinitaryCombinatorics/Forcing/CenteredCapture.lean) each yield one ground slalom of the same width. Any finite collection of values required at a coordinate must fit a single possible digit. Hence a cover by fewer than θ centered pieces gives θ-goodness for capture, and diagonal escape rules out a σ-centered cover of this forcing.
+每个中心化子集在每个坐标强制要求的值都能放进一个宽度为 h 的槽中。因此少于 θ 个中心化子集的覆盖给出捕获关系的 θ-goodness。对角逃逸排除了局部化力迫的可数中心化覆盖。
+
 ## Dependencies still needed · 后续依赖
 
 1. Boolean name estimates → a verified interpretation in the chosen extension semantics → value tables with matching lower and upper bounds. 布尔值估计在指定模型接口下需要解释定理。
 2. Beyond small relative bases, successors require a quotient goodness theorem. Countable support preservation requires separate fusion or properness arguments. 仍需处理更一般的商力迫及可数支撑保持。
-3. Evasion and prediction need explicit predictor domains and a comparison with the existing systems. Sacks, Laver, Miller, Mathias, Silver and localization forcings need constructions and model calculations. Hechler and ED iterations still require value calculations. 尚不登记这些分离结果。
+3. Evasion and prediction need explicit predictor domains and a comparison with the existing systems. Sacks, Laver, Miller, Mathias, Silver and anti-localization forcings need constructions and model calculations. Hechler, localization and ED iterations still require value calculations. 尚不登记这些分离结果。
 4. Multi-dimensional iterations and simultaneous separation require coherent embeddings and support control. Cichoń’s maximum has additional route-specific hypotheses. 多维迭代、同步分离和现代论文的完整压力测试仍待开展。
 5. The reverse tower comparison is reserved for a separate cofinality spectrum development. 𝔭 = 𝔱 的逆向证明与 CSP 留到最后。
