@@ -30,6 +30,12 @@
 - `MAD/FiniteSquare`：[Kwela，命题 2.5(b)、2.6 的 Fin² 项](https://mat.ug.edu.pl/~akwela/papers/Unboring_ideals.pdf#page=5)。Fin² 是只有有限多个无穷截面的集合组成的理想。对可数底集上的真理想 J，Fin² ≤K J、Fin² ≤KB J、Fin² ⊑ J 和 J 不是弱 P 理想等价。`CopyBelow I J` 用双射把 I 的小集拉回为 J 的小集，不要求反方向。[Brendle 等，引理 9、10](https://arxiv.org/pdf/2206.14936#page=4)：Fin² 是 SS，SS 沿 ≤K 向上传递。
 - `MAD/Katetov`：[Guzmán，导言与引理 10、11](https://doi.org/10.1017/jsl.2023.25)，[Chodounský–Guzmán，命题 33 前](https://www.matmor.unam.mx/~oguzman/MAD%20survey.pdf#page=11)。`positive_diagonal` → `generated_weakP_local` 处理所有正集限制；`exists_equiv_almostMatching` 与有限迹给出双射上界。`mad_sandwich`：Fin ⊑ I(A) ⊑ Fin²，两处反向连普通 Katětov 约化都不成立。`small_mad_extension`：每个含有限集的真 tall 理想中，任意由小集组成的 AD 初始族都可扩张为小集组成的 MAD，故这些 MAD 理想在 tall 理想中共初。这里不主张 Katětov 极大性或顶元。
 
+### 弱 tight 的 WT 判据
+
+`MAD/WeakTightIdeal`、`WeakTightTest`、`WeakTightBorel` 形式化 [Brendle–Guzmán–Hrušák–Raghavan](https://arxiv.org/pdf/2206.14936#page=10) 定义 23(3)、25，命题 26、引理 27、推论 28。WT 的每列均为 Fin²-小，且只有有限多列无穷。实证其 Borel 编码和弱 P 性，故 WT 严格低于 Fin²。
+
+对无穷 AD 族 𝒜，弱 tight 等价于 I(𝒜) ≰K WT。反向用全体行上的单射选取，允许原测试集相互重叠；有限迹时另取正交尾，故无需先假设极大性。失败时甚至可给出双射单向约化，不是理想同构。仅测试 Borel 理想的 Fin²-like 条件就足以推出 𝒜 弱 tight；并非对任意理想作此断言。
+
 ### 函数、谱与拓扑
 
 - [van Douwen 族](../InfinitaryCombinatorics/MAD/VanDouwen.lean) 在无额外基数假设下构造大小为 𝔠 的两两最终不同函数族。用未使用的函数作为储备，每步处理一个无穷定义域上的部分函数。[Graphs](../InfinitaryCombinatorics/MAD/Graphs.lean) 给出真正的子类型定义域表述，并证明加入竖列后函数图像构成 MAD 当且仅当原族满足 van Douwen 条件。
@@ -63,6 +69,12 @@ For 𝔰 ≤ 𝔞, use a sequence of 𝔰 positive splitters. Each old member ru
 
 - `MAD/FiniteSquare`: [Kwela, Propositions 2.5(b) and 2.6, Fin² case](https://mat.ug.edu.pl/~akwela/papers/Unboring_ideals.pdf#page=5). Fin² allows finitely many infinite sections. On a countable carrier, for a proper ideal J the statements Fin² ≤K J, Fin² ≤KB J, Fin² ⊑ J and failure of weak P are equivalent. `CopyBelow I J` uses a bijection pulling small sets back, with no converse. [Brendle et al., Lemmas 9–10](https://arxiv.org/pdf/2206.14936#page=4): Fin² is SS and SS transfers upward along ≤K.
 - `MAD/Katetov`: [Guzmán, introduction and Lemmas 10–11](https://doi.org/10.1017/jsl.2023.25), [Chodounský–Guzmán before Proposition 33](https://www.matmor.unam.mx/~oguzman/MAD%20survey.pdf#page=11). `positive_diagonal` → `generated_weakP_local` on every positive restriction; `exists_equiv_almostMatching` and finite traces give the bijective upper bound. For MAD, `mad_sandwich` gives Fin ⊑ I(A) ⊑ Fin² with neither reverse Katětov reduction. `small_mad_extension` extends any small-set AD seed inside any admissible tall ideal, hence coinitiality among tall ideals. No claim about Katětov maximality or a top element.
+
+### The WT obstruction to weak tightness
+
+`MAD/WeakTightIdeal`, `WeakTightTest` and `WeakTightBorel` cover [Brendle–Guzmán–Hrušák–Raghavan](https://arxiv.org/pdf/2206.14936#page=10), Definitions 23(3), 25, Proposition 26, Lemma 27 and Corollary 28. Every column is Fin²-small and only finitely many are infinite. A direct diagonal proves the weak P property; the Borel coding on ℕ is verified. WT lies strictly below Fin².
+
+For an infinite AD family 𝒜, weak tightness is equivalent to I(𝒜) ≰K WT. A single injective selection over all rows allows overlapping tests. Orthogonal tails handle finite traces, so maximality need not be assumed. Failure even gives a bijective pullback reduction, not an isomorphism. Testing finite-square-likeness only against Borel ideals already suffices for this implication, which is not asserted for arbitrary ideals.
 
 ### Functions, spectrum and topology
 

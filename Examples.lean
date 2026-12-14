@@ -346,6 +346,27 @@ example {A B : Set (Set ℕ)} (ha : SS A) (hb : R0.AlmostDisjoint B)
 
 end MadKatetovConsumers
 
+section WeakTightIdealTests
+open SetIdeal MADTheory
+
+example {A : Set (Set ℕ)} (h : MAD A) :
+    WeaklyTight A ↔ ¬ Katetov (generatedIdeal A) wtIdeal :=
+  weaklyTight_iff_not_wt h.1
+
+example {A : Set (Set ℕ)} (ha : R0.AlmostDisjoint A) (h : ¬ WeaklyTight A) :
+    CopyBelow (generatedIdeal A) wtIdeal ∧ ¬ Katetov finiteSquare wtIdeal :=
+  ⟨copy_wt_of_not_weaklyTight ha h, wt_strict.2⟩
+
+example {A : Set (Set ℕ)} (ha : R0.AlmostDisjoint A)
+    (h : FiniteSquareLike (generatedIdeal A)) :
+    WeaklyTight A ∧ MAD A :=
+  ⟨h.weaklyTight ha,(h.weaklyTight ha).mad⟩
+
+example : MeasurableSet (codes wtNat) ∧ ¬ Katetov finiteSquare wtNat :=
+  ⟨wtNat_borel,fun hk => wt_strict.2 (hk.trans wtNat_equiv.1)⟩
+
+end WeakTightIdealTests
+
 section MadConstructions
 open MADTheory Invariants
 
