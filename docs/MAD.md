@@ -19,6 +19,11 @@
 2. [Escape](../InfinitaryCombinatorics/MAD/Escape.lean) 在无穷交迹少于 𝔞 时抽取正交子集。[Tight](../InfinitaryCombinatorics/MAD/Tight.lean) 在 𝔟 以下用一个共同上界同时对角化。
 3. [块分裂](../InfinitaryCombinatorics/MAD/BlockSplitting.lean) 与 [正分裂](../InfinitaryCombinatorics/MAD/PositiveSplitting.lean) 给出长度 𝔰 的统一分裂序列。[新分支](../InfinitaryCombinatorics/MAD/SplitBranch.lean) 使用每个旧成员至多排除一条分支的事实。[正对角集](../InfinitaryCombinatorics/MAD/PositiveDiagonal.lean)、[指标上界](../InfinitaryCombinatorics/MAD/SplitCofinality.lean) 和 [早期迹计数](../InfinitaryCombinatorics/MAD/EarlyTraces.lean) 使 [node_escape](../InfinitaryCombinatorics/MAD/NodeEscape.lean) 得到新的正交成员和未用节点。最后一步用到 𝔰 ≤ 𝔞，未覆盖 𝔞 < 𝔰 < ℵω。
 
+### 分配数与宽反链
+
+- [BaseTreeWidth](../InfinitaryCombinatorics/MAD/BaseTreeWidth.lean) 复用 `PsiForcingAxiom`、`PositiveDiagonal` 与 `Invariants.Cofinality`。对 ([ω]^ω, ⊆*)，`splitting_rows` → `wide_rows` → `allocation`：𝔥 行极大反链，每个无限集都与同一行内 𝔠 个成员无限交。每个无限集的 𝔠 种颜色在该行各取一个成员，所有配对所取成员两两不同。只用 𝔥 的正则性，不假定 𝔠 正则。参看 [Balcar–Doucha–Hrušák 定理 2.1 的宽度步骤](https://arxiv.org/pdf/1211.3350#page=4)；这里不要求这些行本身构成树。
+- `fa_height`：同时命中 𝔠 个稠密集的力迫公理蕴含 𝔥 = 𝔠。`bad_hyperspace_of_gap`：若 𝔥 < 𝔠，存在势为 𝔠 的 MAD 族，其 Ψ 空间的非空闭集 Vietoris 超空间不伪紧。由稠密集编码得到 [Hrušák 等，定理 4.2](https://www.matmor.unam.mx/~michael/reprints_files/pseudocompactness_of_hyperspaces.pdf#page=5) 的结论，非断言所有 MAD 族都给出反例。
+
 ### 函数、谱与拓扑
 
 - [van Douwen 族](../InfinitaryCombinatorics/MAD/VanDouwen.lean) 在无额外基数假设下构造大小为 𝔠 的两两最终不同函数族。用未使用的函数作为储备，每步处理一个无穷定义域上的部分函数。[Graphs](../InfinitaryCombinatorics/MAD/Graphs.lean) 给出真正的子类型定义域表述，并证明加入竖列后函数图像构成 MAD 当且仅当原族满足 van Douwen 条件。
@@ -54,6 +59,11 @@ Import `InfinitaryCombinatorics` and open `InfinitaryCombinatorics.MADTheory`. S
 [Bookkeeping](../InfinitaryCombinatorics/MAD/Bookkeeping.lean) schedules persistent requirements on the initial ordinal of 𝔠 and preserves pairwise constraints even for singular 𝔠. [Escape](../InfinitaryCombinatorics/MAD/Escape.lean) extracts an orthogonal subset from a positive set with fewer than 𝔞 infinite traces. Below 𝔟 one common bound supports simultaneous diagonalization.
 
 For 𝔰 ≤ 𝔞, use a sequence of 𝔰 positive splitters. Each old member rules out at most one branch. Along a fresh branch, take a positive diagonal and bound the countably many indices below 𝔰. Counting earlier traces leaves fewer than 𝔰, hence fewer than 𝔞. [NodeEscape](../InfinitaryCombinatorics/MAD/NodeEscape.lean) produces an orthogonal member with a fresh label. The argument leaves 𝔞 < 𝔰 < ℵω untreated.
+
+### Distributivity and wide antichains
+
+- [BaseTreeWidth](../InfinitaryCombinatorics/MAD/BaseTreeWidth.lean) uses `PsiForcingAxiom`, `PositiveDiagonal`, and `Invariants.Cofinality`. For ([ω]^ω, ⊆*), `splitting_rows` → `wide_rows` → `allocation` gives 𝔥 maximal antichains. Every infinite set is compatible with 𝔠 members of a single row. All pairs (condition, color) receive distinct compatible representatives, using one row per condition and 𝔠 colors. The proof uses the regularity theorem for 𝔥, not regularity of 𝔠. Compare the width step in [Balcar–Doucha–Hrušák, Theorem 2.1](https://arxiv.org/pdf/1211.3350#page=4). The rows themselves need not form a tree.
+- `fa_height`: the continuum forcing axiom on this order implies 𝔥 = 𝔠. By dense-set coding, `bad_hyperspace_of_gap` yields [Hrušák et al., Theorem 4.2](https://www.matmor.unam.mx/~michael/reprints_files/pseudocompactness_of_hyperspaces.pdf#page=5): if 𝔥 < 𝔠 there is a MAD family of size 𝔠 with nonpseudocompact Vietoris hyperspace of nonempty closed sets of its Ψ space. This does not assert failure for every MAD family.
 
 ### Functions, spectrum and topology
 

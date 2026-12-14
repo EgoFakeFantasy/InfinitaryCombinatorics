@@ -332,6 +332,24 @@ example {A : Set (Set ℕ)} {C : FinSequence ℕ} {p : Ultrafilter ℕ}
 
 end VietorisConsumers
 
+section WideAntichainConsumers
+open BaseTree Invariants TBE TBE.PsiSpace
+
+example (X : Set ℕ) (hx : X.Infinite) :
+    ∃ A, MADTheory.MaximalOn A univ ∧ #{b ∈ A | (X ∩ b).Infinite} = 𝔠 := by
+  obtain ⟨B,hb,h⟩ := wide_rows
+  obtain ⟨j,hj⟩ := h X hx
+  exact ⟨B j,hb j,hj⟩
+
+example (h : 𝔠 < novakOmegaStar) : distributivityNumber = 𝔠 :=
+  fa_height (continuum_FA_iff.mpr h)
+
+example (h : distributivityNumber < 𝔠) :
+    ∃ M : Set (Set ℕ), MAD M ∧ #M = 𝔠 ∧ ¬ Pseudocompact (Exp (PsiSpace M)) :=
+  bad_hyperspace_of_gap h
+
+end WideAntichainConsumers
+
 section MadConstructions
 open MADTheory Invariants
 
