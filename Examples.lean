@@ -964,6 +964,24 @@ example (h : ShelahStrong.{w}) {I : Type w} {a : I → Cardinal.{w}}
 
 end StrongSpectrumExample
 
+section StrongGeneratorsExample
+open PCF
+universe w
+variable {I : Type w} {a : I → Cardinal.{w}}
+  (h : ShelahStrong.{w}) (hr : ∀ i, (a i).IsRegular)
+  (hp : ∀ i, Cardinal.mk I < a i)
+include h hr hp
+
+example :
+    SpectralSystem a (fun t : {ν // Possible a ν} => t.val)
+      (fun t => {i | a i ≤ t.val}) :=
+  h.initial_system hr hp (fun t => t.property.1)
+
+example (σ : Cardinal.{w}) :
+    Cardinal.mk {ν // CompletePossible a σ ν} = Cardinal.mk (Set.range a) :=
+  h.complete_card hr hp σ
+end StrongGeneratorsExample
+
 section SimultaneousReduction
 open PCF PcfProject
 universe w₁₅

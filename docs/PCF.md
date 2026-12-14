@@ -455,6 +455,23 @@ $$
 `ShelahStrong.scale` 因而直接在所给趋于 μ 的线序指标族上产生尺度，
 不另选稀疏子族。
 
+### SSH 下的谱大小与标准生成元
+
+[Shelah, Sh:420 §6.1、Claim 6.2(1)](https://shelah.logic.at/files/198290/420.pdf#page=47)
+的 (A) ⇒ (B) ⇒ (C) 对应 `ShelahStrong.spectrum_card` 与
+`spectrum_bounded_of_card`。沿用正则因子、#I 严格小于各因子的前提，
+即使有重复值，计数的也是不同因子的个数。事实上
+`ShelahStrong.complete_card` 对任意完备度 σ 给出同样的等式；
+谱在任一正则基数以下都有界，不仅限于不可达基数。
+
+由精确谱公式得到一组不需要任何新选择的生成元：
+`ShelahStrong.initial_system` 对任意正则标签 τ 直接取 {i | aᵢ ≤ τ}，
+允许标签在不同宇宙任意编号，不要求对整个标签集再作渐进性假设。
+`ShelahStrong.complete_initial_iff` 说明在任意支撑上截取此初段，
+恰好将 σ 完备谱截到 τ；`shelahStrong_iff_initial_generators` 给出
+初段普遍生成性与 SSH 的等价。这里 τ 必须正则：奇异截点的判据是
+`ShelahStrong.threshold_eq_bounded`，不能直接替成逐点不超过截点。
+
 ## 修正 GCH
 
 [RevisedPower](../InfinitaryCombinatorics/PCF/RevisedPower.lean) 的 `revised_gch` 证明，对不可数强极限 μ 和 λ ≥ μ，存在 ℵ₀ < σ < μ，使所有 σ ≤ κ < μ 都满足 $\lambda^{[\kappa]} = \lambda$。这里 $\lambda^{[\kappa]}$ 是 cov(λ,κ⁺,κ⁺,κ)，`cover_iff_exact_size` 给出使用恰好 κ 元子集的等价表述。`revised_gch_exact` 还给出同一个 σ 下的精确并集表示，每个至多 κ 元的目标集都是少于 σ 个至多 κ 元的覆盖块的并。`revised_gch_pp` 给出相应的统一伪幂上界。

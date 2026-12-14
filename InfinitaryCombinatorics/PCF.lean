@@ -36,6 +36,7 @@ import InfinitaryCombinatorics.PCF.GammaFiniteRange
 import InfinitaryCombinatorics.PCF.StrictCoverFinite
 import InfinitaryCombinatorics.PCF.SingularArithmetic
 import InfinitaryCombinatorics.PCF.StrongSpectrum
+import InfinitaryCombinatorics.PCF.StrongGenerators
 import InfinitaryCombinatorics.PCF.SingularScales
 import InfinitaryCombinatorics.PCF.BoundedRepresentation
 import InfinitaryCombinatorics.PCF.LocalExact
