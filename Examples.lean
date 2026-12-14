@@ -3186,6 +3186,16 @@ example (h : R0.splittingNumber ≤ boundingNumber) :
 
 end NoKatetovTopConsumers
 
+open TBE in
+example {p : FreeUltra} {A : Set (Set ℕ)} (ham : MAD A) (hs : #A < p.pseudoNumber) :
+    PPseudocompact p (PsiSpace A) :=
+  Exp.pPseudo_iff.mp (PsiSpace.pPseudo_of_lt_internal ham hs)
+
+open TBE in
+example {p : FreeUltra} {A : Set (Set ℕ)} (hr : (𝔠 : Cardinal.{0}).IsRegular)
+    (hb : p.ChainBase 𝔠) (ha : R0.AlmostDisjoint A) (hc : #A < 𝔠) :
+    ∃ B, A ⊆ B ∧ MAD B ∧ Pseudocompact (Exp (PsiSpace B)) :=
+  PsiSpace.hyperspace_extension_of_internal (p.simple_iff.mpr ⟨hr,hb⟩) ha hc
 section MadConstructions
 open MADTheory Invariants
 

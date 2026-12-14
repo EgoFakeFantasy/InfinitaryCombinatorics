@@ -329,6 +329,22 @@ Boolean 覆盖不必是逐点覆盖；每一层漏掉的点单独证为至多可
 - `KatetovDiagonal` 直接处理全函数。若旧小集尚不能击败 f，删去任意有限多个 B 成员后，余集的像必为旧理想正集。在一个无限正交子集上取截面，以 B 的极大性得到未删成员，其像仍正。因此有无穷多个这样的成员。列构造加进一个新成员，命中其中无穷多行各无穷次；原像有无穷多无穷迹，不能 B-小。
 - `NoKatetovTop` 复用弱 tight 的标记递归。至多 𝔠 个指定目标与所有函数配对后仍可一同安排。这里不假设所有函数单射，也没有形式化定理 27 的一般偏序假设或 𝔟 < 𝔰 的情形。
 
+#### 固定自由超滤的内部伪交
+
+- [Guzmán–Hrušák–Rodrigues–Todorčević–Tomita，§3](https://arxiv.org/pdf/2004.08760#page=6)。
+  [UltraIntersection](../InfinitaryCombinatorics/MAD/UltraIntersection.lean)
+  定义 𝔭(U) 时要求伪交也属于指定的 U。它是正则基数，ℵ₀ ≤ 𝔭(U) ≤ 𝔰，
+  且 ℵ₀ < 𝔭(U) 正好是可数族的 P 点条件。
+  [UltraChain](../InfinitaryCombinatorics/MAD/UltraChain.lean)
+  给出长为 𝔭(U) 的模有限严格下降链，排除的是 U 内部伪交。
+  𝔭(U) = 𝔠 当且仅当 𝔠 正则且 U 具有长为 𝔠 的下降链基。
+- [PsiUltraExtension](../InfinitaryCombinatorics/MAD/PsiUltraExtension.lean)
+  证明定理 3.1 和推论 3.2。给定 U，大小小于 𝔭(U) 的 MAD 的
+  Vietoris 超空间是 U-伪紧致的；若 𝔭(U) = 𝔠，每个大小小于 𝔠
+  的无穷 AD 族可以扩张到这样的 MAD。每步安排任意函数，不假设
+  U 可选；若已有 U-大常值纤维或被旧成员捕获，就允许复用旧成员。
+  所以不强求扩张的大小为 𝔠，也不声称 𝔭(U) = 𝔠 在 ZFC 中可得。
+
 ### 函数、谱与拓扑
 
 - [van Douwen 族](../InfinitaryCombinatorics/MAD/VanDouwen.lean) 在无额外基数假设下构造大小为 𝔠 的两两最终不同函数族。用未使用的函数作为储备，每步处理一个无穷定义域上的部分函数。[Graphs](../InfinitaryCombinatorics/MAD/Graphs.lean) 给出真正的子类型定义域表述，并证明加入竖列后函数图像构成 MAD 当且仅当原族满足 van Douwen 条件。
@@ -698,6 +714,24 @@ The proof follows [Schrittesser, §§2–3](https://arxiv.org/pdf/1703.01806#pag
 
 - `KatetovDiagonal` deals directly with total maps. If the old small sets do not yet refute f, the image after deleting any finite union of B-members must be positive. Choose a section over an infinite orthogonal subset of this image and apply maximality of B. This gives an unremoved B-member with positive image, hence infinitely many such rows. The column argument adds one generator hitting infinitely many of those rows infinitely often. Its preimage has infinitely many infinite traces and cannot be B-small.
 - `NoKatetovTop` uses weak tightness bookkeeping: a list of at most 𝔠 target families paired with all maps still fits the schedule. No injectivity restriction on the maps, no general forcing hypothesis of Theorem 27 and no conclusion for 𝔟 < 𝔰.
+
+#### Internal pseudointersections in one free ultrafilter
+
+- [Guzmán–Hrušák–Rodrigues–Todorčević–Tomita, §3](https://arxiv.org/pdf/2004.08760#page=6).
+  [UltraIntersection](../InfinitaryCombinatorics/MAD/UltraIntersection.lean)
+  requires the pseudointersection itself to belong to U. The minimum is
+  regular, ℵ₀ ≤ 𝔭(U) ≤ 𝔰, and ℵ₀ < 𝔭(U) is the countable P-point test.
+  [UltraChain](../InfinitaryCombinatorics/MAD/UltraChain.lean)
+  builds a strictly decreasing chain modulo finite of length 𝔭(U) with
+  no internal pseudointersection. Equality 𝔭(U) = 𝔠 is equivalent to
+  regularity of 𝔠 together with a decreasing base of length 𝔠.
+- [PsiUltraExtension](../InfinitaryCombinatorics/MAD/PsiUltraExtension.lean)
+  proves Theorem 3.1 and Corollary 3.2. The Vietoris hyperspace of a MAD
+  of size below 𝔭(U) is U-pseudocompact. If 𝔭(U) = 𝔠, every infinite AD
+  family of size below 𝔠 extends to such a MAD, for that very U. Schedule
+  all functions, not just selectors; a large constant fibre or an old
+  hit allows repetition. Neither selectivity nor size 𝔠 of the output
+  is asserted, and the hypothesis on U is not a ZFC existence claim.
 
 ### Functions, spectrum and topology
 
