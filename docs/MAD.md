@@ -398,6 +398,27 @@ Boolean 覆盖不必是逐点覆盖；每一层漏掉的点单独证为至多可
   而且在 Sacks 中有全布尔值的破坏名字。任何加入新二进制序列的完全布尔代数
   （按库的全值名字定义）也破坏该族；不是在声称不加实数的强迫也有这种性质。
 
+#### CH 下不具有 ⁺-Ramsey 性的两个分离例
+
+- [Guzmán，命题 31、34](https://arxiv.org/pdf/1810.08763#page=16)。
+  [BranchFans](../InfinitaryCombinatorics/MAD/BranchFans.lean) 沿用最新项在前的
+  地址编码。每个后继集都容纳可数无穷多个旧成员，所以在 AD 扩张中仍是正集；
+  每条路径的值域却包含在一个固定的分支成员里。分支全族有连续统多个成员，
+  不把它算入 CH 递归时的可数阶段。只对初始片与所有分支作极大扩张时，
+  已在 ZFC 得到一个大小为连续统的非 ⁺-Ramsey MAD。
+- [FSigmaDiagonal](../InfinitaryCombinatorics/MAD/FSigmaDiagonal.lean) 直接在
+  Cantor 空间上对闭片作有限子覆盖，编码所有 Fσ 理想，并同时决定可数个锥、
+  避开可数个小集。由此得到的正集至多与一个分支有无限交，删掉那一支仍为正集。
+  [LaflammeBranch](../InfinitaryCombinatorics/MAD/LaflammeBranch.lean) 用这个选择
+  排除每一个可能包含生成理想的真 Fσ 理想，得到不是 ⁺-Ramsey 的 Laflamme MAD。
+- [PairSeparators](../InfinitaryCombinatorics/MAD/PairSeparators.lean) 中的假设是
+  用可数个集合分离每一有序对，只要求负责该对的集合在指定的一边几乎包含、
+  另一边交有限。在记录“仅有限多行仍为正”的理想上作决定，每次至多留一个例外；
+  可同时从无穷多条正行各取无穷多点，并与旧族所有成员交有限。
+  [WeakTightBranch](../InfinitaryCombinatorics/MAD/WeakTightBranch.lean) 将它用于
+  弱紧但不是 ⁺-Ramsey 的 MAD。这里只需要与每条分支正交，不把这条选择引理说成
+  原文引理 33 的反链结论。两项存在定理都用 CH，不断言见证相同。
+
 ### 函数、谱与拓扑
 
 - [van Douwen 族](../InfinitaryCombinatorics/MAD/VanDouwen.lean) 在无额外基数假设下构造大小为 𝔠 的两两最终不同函数族。用未使用的函数作为储备，每步处理一个无穷定义域上的部分函数。[Graphs](../InfinitaryCombinatorics/MAD/Graphs.lean) 给出真正的子类型定义域表述，并证明加入竖列后函数图像构成 MAD 当且仅当原族满足 van Douwen 条件。
@@ -861,6 +882,35 @@ The proof follows [Schrittesser, §§2–3](https://arxiv.org/pdf/1703.01806#pag
   tight nor Laflamme and admits a full Boolean destruction name for Sacks.
   The same family is destroyed by every complete Boolean algebra carrying
   a forced-new binary sequence, not by assertion for no-new-reals forcings.
+
+#### Two counterexamples to ⁺-Ramsey under CH
+
+- [Guzmán, Propositions 31 and 34](https://arxiv.org/pdf/1810.08763#page=16).
+  [BranchFans](../InfinitaryCombinatorics/MAD/BranchFans.lean) codes each
+  successor fan by countably many disjoint old members. This keeps it
+  positive through every AD extension, but each path range lies on an
+  old branch. The entire continuum-sized branch family is kept out of
+  the countable stage and tested for orthogonality throughout. Maximal
+  extension of the seed together with all branches already gives a
+  continuum-sized MAD which is not ⁺-Ramsey in ZFC.
+- [FSigmaDiagonal](../InfinitaryCombinatorics/MAD/FSigmaDiagonal.lean)
+  uses compact closed slices of the actual Cantor space. Finite blockers
+  code all Fσ ideals. Decide the countably many cones and avoid
+  countably many prescribed small sets while staying positive. At most
+  one ray can have infinite trace, and that ray can be removed.
+  [LaflammeBranch](../InfinitaryCombinatorics/MAD/LaflammeBranch.lean)
+  uses this to exclude every proper Fσ superideal, yielding a Laflamme
+  MAD which is not ⁺-Ramsey.
+- [PairSeparators](../InfinitaryCombinatorics/MAD/PairSeparators.lean)
+  asks only that each ordered pair be separated by one test on a
+  countable list. Make decisions in the ideal of sets leaving only
+  finitely many positive rows, removing at most one exceptional member.
+  This hits infinitely many rows infinitely often by one orthogonal set.
+  [WeakTightBranch](../InfinitaryCombinatorics/MAD/WeakTightBranch.lean)
+  uses the selection to obtain a weakly tight MAD which is not ⁺-Ramsey.
+  Orthogonality to branches suffices; the selection lemma is not stated
+  as the antichain conclusion of Lemma 33. Both existence results use CH;
+  the witnesses need not coincide.
 
 ### Functions, spectrum and topology
 

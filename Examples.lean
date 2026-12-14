@@ -3244,6 +3244,30 @@ example : SetIdeal.Tall SetIdeal.dyadicWidth ∧ SetIdeal.FSigma SetIdeal.dyadic
   ⟨SetIdeal.dyadic_tall, SetIdeal.dyadic_fsigma⟩
 example : SetIdeal.Tall Forcing.Sacks.trace := Forcing.Sacks.tall_trace
 example : SetIdeal.Tall SetIdeal.wtIdeal := SetIdeal.tall_wt
+
+open MADTheory.BranchFans in
+example {A : Set (Set ℕ)} (ha : ADFamily A) (hs : seed ⊆ A) (hb : branches ⊆ A) :
+    ¬ MADTheory.PlusRamsey A := not_ramsey ha hs hb
+
+
+open MADTheory in
+example (h : (𝔠 : Cardinal.{0}) = ℵ₁) :
+    ∃ A : Set (Set ℕ), MAD A ∧ ¬ PlusRamsey A ∧
+      (∀ J : SetIdeal ℕ, SetIdeal.Admissible J → SetIdeal.FSigma J → ¬ SetIdeal.SmallFamily J A) := by
+  obtain ⟨A,ha,hl,hn⟩ := laflamme_not_plus_ramsey_ch h
+  exact ⟨A,ha,hn,laflamme_iff.mp hl⟩
+
+
+open MADTheory in
+example {A : Set (Set ℕ)} (hp : PairSeparators A) (ha : ADFamily A) :
+    NowhereMAD A := hp.nowhere ha
+
+
+open MADTheory in
+example (h : (𝔠 : Cardinal.{0}) = ℵ₁) :
+    ∃ A : Set (Set ℕ), WeaklyTight A ∧ ¬ PlusRamsey A := by
+  obtain ⟨A,_,hw,hn⟩ := weakly_tight_not_plus_ramsey_ch h
+  exact ⟨A,hw,hn⟩
 section MadConstructions
 open MADTheory Invariants
 
