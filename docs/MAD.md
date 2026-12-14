@@ -45,6 +45,12 @@
 
 正向按每个有限茎统一控制所有余集；反向由任一正块列构造一个布尔分割名字，同时最终支配每个旧小集的首个避让端点函数。`ss_preserves_and_destroys` 表明：无穷 AD 族满足 SS 时，同一 σ-中心力迫保留所有地模无界族，却破坏该 MAD 族的极大性。
 
+### Canjar 判据与对偶滤子
+
+`Forcing/MadMathiasCanjar` 用同一 Mathias 有限茎读取及首端点名字证明：真生成理想的 Menger 性当且仅当其对偶滤子的 Mathias 力迫不加支配实。若有限选择失败，一个名字以布尔值顶支配所有旧函数；若成功，每个名字都被某个固定旧函数以布尔值顶逃开。这比保持所有旧无界族的要求弱，不把 Menger 与 Hurewicz 混同。
+
+`Forcing/MadMathiasFilter` 证明真自由滤子的余集条件与原力迫完全一致；利用逐位取反把环境开覆盖在理想编码与滤子自身编码之间双向搬运。因此 [Chodounský–Repovš–Zdomskyy](https://arxiv.org/pdf/1401.2283) 定理 1.1、1.4 的滤子原述不再要求给定 AD 生成族。
+
 ### 函数、谱与拓扑
 
 - [van Douwen 族](../InfinitaryCombinatorics/MAD/VanDouwen.lean) 在无额外基数假设下构造大小为 𝔠 的两两最终不同函数族。用未使用的函数作为储备，每步处理一个无穷定义域上的部分函数。[Graphs](../InfinitaryCombinatorics/MAD/Graphs.lean) 给出真正的子类型定义域表述，并证明加入竖列后函数图像构成 MAD 当且仅当原族满足 van Douwen 条件。
@@ -93,6 +99,12 @@ For 𝔰 ≤ 𝔞, use a sequence of 𝔰 positive splitters. Each old member ru
 `Forcing/MadMathiasReading`, `MadMathiasBlocks` and `MadMathiasPreservation` prove the generated-ideal form of [Chodounský–Repovš–Zdomskyy](https://arxiv.org/pdf/1401.2283#page=7), Lemma 1.3 and Theorem 1.4. For every proper generated ideal, Hurewicz of its Cantor codes is equivalent both to almost bounding of the Mathias–Prikry poset of its dual and to preservation of every ground unbounded family. The infinite index set comes after the ground bound and comparison is by zero extension on its complement. This does not assert ω^ω-bounding.
 
 One implication reads each finite stem uniformly over all reservoirs. Conversely each sequence of positive block families gives one Boolean partition name dominating the first avoidance endpoints for every old small set. `ss_preserves_and_destroys` specializes to infinite SS AD families: the same σ-centered forcing preserves old unbounded families but destroys this MAD family.
+
+### Canjar's criterion and the dual filters
+
+`Forcing/MadMathiasCanjar` uses the same finite-stem reading and first-endpoint names. For any proper generated ideal the Menger property is equivalent to adding no dominating real by the Mathias forcing of its dual. If selection fails, one name dominates every old function at Boolean top. If it holds, for each name some fixed old function escapes at top. This does not equate Menger with preservation of all unbounded families.
+
+`Forcing/MadMathiasFilter` identifies the admissible reservoirs for every proper free filter and transfers ambient open covers in both directions by bitwise complement. The original filter-subspace versions of [Chodounský–Repovš–Zdomskyy](https://arxiv.org/pdf/1401.2283), Theorems 1.1 and 1.4, thus need no AD generating-family hypothesis.
 
 ### Functions, spectrum and topology
 

@@ -392,6 +392,32 @@ example {A : Set (Set ℕ)} {X : ℕ → Set (Set ℕ)}
 
 end MathiasPreservationTests
 
+section MathiasFilterTests
+open Forcing Forcing.MadMathias SetIdeal
+
+example {A : Set (Set ℕ)} (ha : R0.AlmostDisjoint A)
+    (h : ¬ MengerCodes (generatedIdeal A)) :
+    ∃ v : ℕ → ℕ → Completion (Poset A univ), PartitionName v ∧
+      ∀ x, leStar (checkName _ x) v = ⊤ :=
+  adds_dominating (mt (mengerCodes_iff
+    (J := generatedIdeal A) (ideal_proper_of_infinite_ad ha)).mpr h)
+
+example {A : Set (Set ℕ)} (ha : R0.AlmostDisjoint A) (h : SS A) :
+    NoDominating A ∧ InfiniteName (value A univ) ∧
+      (⨅ a : A, finiteOn (value A univ) a.val) = ⊤ :=
+  ⟨no_dominating (ideal_proper_of_infinite_ad ha) (h.finHurewicz ha.2).canjar,
+    destroys (h.mad ha)⟩
+
+example (F : Filter ℕ) [F.NeBot] (free : F ≤ Filter.cofinite) :
+    (∀ s : Set ℕ, InIdeal (generators F) (univ \ s) ↔ s ∈ F) ∧
+    (NoDominating (generators F) ↔ Covers (filterCodes F) {Set.univ}) ∧
+    (AlmostBounding (generators F) ↔ Covers (filterCodes F) {D | D.Infinite}) ∧
+    (PreservesUnbounded (generators F) ↔ Covers (filterCodes F) {D | D.Infinite}) :=
+  ⟨reservoir_iff free, canjar_filter_iff free, almost_bounding_filter_iff free,
+    preserves_filter_iff free⟩
+
+end MathiasFilterTests
+
 section MadConstructions
 open MADTheory Invariants
 
