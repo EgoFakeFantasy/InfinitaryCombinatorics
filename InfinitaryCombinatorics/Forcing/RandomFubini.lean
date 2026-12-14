@@ -54,21 +54,29 @@ theorem hit_meas (k b) : MeasurableSet (hit k b) := by
     (measurable_pi_apply _).comp measurable_fst
   exact h (measurableSet_singleton true)
 
+/-- Use a fresh coordinate to avoid almost surely null sections. -/
+theorem independent_null {f : Sample I → Bits} (mf : Measurable f)
+    {i : I} (ind : IndepFun f (fun x => x i) (prob I))
+    {U : Set (Bits × Bits)} (m : MeasurableSet U)
+    (small : ∀ᵐ x ∂prob I, law (Prod.mk (f x) ⁻¹' U) = 0) :
+    prob I ((fun x => (f x,x i)) ⁻¹' U) = 0 := by
+  have mi : Measurable (fun x : Sample I => x i) := measurable_pi_apply _
+  have row : (prob I).map (fun x => x i) = law :=
+    Measure.infinitePi_map_eval (fun _ => law) i
+  rw [← Measure.map_apply (mf.prodMk mi) m,
+    ind.map_prod_eq_prod_map_map mf.aemeasurable mi.aemeasurable,row]
+  apply Measure.measure_prod_null_of_ae_null m
+  change ∀ᵐ y ∂(prob I).map f, law (Prod.mk y ⁻¹' U) = 0
+  have meas : Measurable (fun y => law (Prod.mk y ⁻¹' U)) :=
+    measurable_measure_prodMk_left m
+  apply (ae_map_iff mf.aemeasurable (meas (measurableSet_singleton 0))).mpr
+  exact small
+
 theorem miss_null {f : Sample I → Bits} (mf : Measurable f)
     (inf : ∀ᵐ x ∂prob I, {n | f x n = true}.Infinite)
     {i : I} (ind : IndepFun f (fun x => x i) (prob I)) (k : ℕ) (b : Bool) :
     prob I ((fun x => (f x,x i)) ⁻¹' (hit k b)ᶜ) = 0 := by
-  have mi : Measurable (fun x : Sample I => x i) := measurable_pi_apply _
-  have row : (prob I).map (fun x => x i) = law :=
-    Measure.infinitePi_map_eval (fun _ => law) i
-  have m := (hit_meas k b).compl
-  rw [← Measure.map_apply (mf.prodMk mi) m,
-    ind.map_prod_eq_prod_map_map mf.aemeasurable mi.aemeasurable,row]
-  apply Measure.measure_prod_null_of_ae_null m
-  change ∀ᵐ y ∂(prob I).map f, law (Prod.mk y ⁻¹' (hit k b)ᶜ) = 0
-  have meas : Measurable (fun y => law (Prod.mk y ⁻¹' (hit k b)ᶜ)) :=
-    measurable_measure_prodMk_left m
-  apply (ae_map_iff mf.aemeasurable (meas (measurableSet_singleton 0))).mpr
+  apply independent_null mf ind (hit_meas k b).compl
   filter_upwards [inf] with x hx
   refine measure_mono_null ?_ (constant_null (hx.diff (finite_lt_nat k)) (!b))
   intro y hy n hn

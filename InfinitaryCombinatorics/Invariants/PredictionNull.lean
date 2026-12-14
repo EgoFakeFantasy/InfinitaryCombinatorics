@@ -43,7 +43,9 @@ private theorem step_bound (n : ℕ) (s : Set Real₂)
     ENNReal.mul_inv_cancel_left (by positivity) (by finiteness)]
   exact pow_le_pow_of_le_one bot_le (by norm_num) (by omega)
 
-theorem null_le : GT (membership nullIdeal) Predicts := by
+theorem measurable_code :
+    ∃ code : Real₂ → ℕ → ℕ, Measurable code ∧
+      ∀ p : Predictor, nullIdeal.Small {x | Predicts (code x) p} := by
   choose e inj using fun m => Countable.exists_injective_nat (Fin m → Bool)
   let code (x : Real₂) (n : ℕ) := e _ (readBits ((n+1)*(n+1)) x)
   have small (p : Predictor) : nullIdeal.Small {x | Predicts (code x) p} := by
@@ -65,6 +67,12 @@ theorem null_le : GT (membership nullIdeal) Predicts := by
       have kn := (le_max_right _ _).trans l.le
       exact inj _ ((hx n kn hn).symm.trans ((congrArg (p.2 n) prev).trans (hy n kn hn)))
     exact measure_mono_null (fun x hx => mem_iUnion.mpr hx) (measure_iUnion_null fixed)
+  refine ⟨code,measurable_pi_lambda _ (fun n => ?_),small⟩
+  exact (measurable_of_countable (e ((n+1)*(n+1)))).comp
+    (measurable_pi_lambda _ fun i => measurable_pi_apply _)
+
+theorem null_le : GT (membership nullIdeal) Predicts := by
+  obtain ⟨code,_,small⟩ := measurable_code
   exact ⟨code,fun p => ⟨_,small p⟩,fun _ _ => id⟩
 
 end InfinitaryCombinatorics.Invariants.Prediction

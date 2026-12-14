@@ -57,6 +57,12 @@ Relational ── Strong ── SplitSystem ────────────
 [Cohen.prediction_values](../InfinitaryCombinatorics/Forcing/CohenPrediction.lean) gives 𝔢 = ℵ₁ and 𝔳 = κ for κ ≥ ℵ₁ with κ^ℵ₀ = κ. Off countably many rows, decide an active position and the earlier digits while leaving the next digit free. One fresh row defeats any fewer than κ predictor names, including at singular κ. The upper bound on 𝔳 counts names for reals.
 在 κ ≥ ℵ₁ 且 κ^ℵ₀ = κ 的 Cohen 乘积中，逃逸数为 ℵ₁，预测数为 κ。固定预测器后，在可数支撑外决定一个有效预测位置及其前缀，保留下一个数字的自由度。少于 κ 个预测器名称可由一行同时逃逸，预测数的上界由实数名称计数给出。
 
+[Random.Product.prediction_values](../InfinitaryCombinatorics/Forcing/RandomPrediction.lean) gives the same two values under the same cardinal arithmetic. [Read the whole predictor](../InfinitaryCombinatorics/Forcing/RandomTable.lean) on countably many coordinates. At almost every reading the active domain is infinite and each table entry has at most one answer. A missing answer can be filled for the null-section bound. The [measurable prediction test](../InfinitaryCombinatorics/Forcing/RandomPredictionEvent.lean) then has null sections on fresh coordinates. Both models use [one cardinal calculation](../InfinitaryCombinatorics/Forcing/PredictorValues.lean).
+在相同基数算术下，随机乘积也给出 𝔢 = ℵ₁、𝔳 = κ。对可数支撑上的预测器读取，几乎处处有效位置无限、每个表项至多一个答案。零测截面估计允许任意补全空缺。独立坐标的逃逸由 Fubini 定理得到。两个模型共用同一个基数计算。
+
+[Random.Product.prediction_separation](../InfinitaryCombinatorics/Forcing/RandomPredictionValues.lean) takes κ = 2 to the power of the ground continuum. It gives 𝔡 < 𝔳 = 𝔠 in Boolean semantics while preserving both ground bounding characteristics. No ground CH is needed.
+取 κ 为 2 的基模型连续统次幂，保留原有的 𝔟、𝔡，同时得到布尔值语义下的 𝔡 < 𝔳 = 𝔠。无须预设 CH。
+
 ## Extension and consistency index · 扩张与一致性索引
 
 The [Suslin project](../Principles/Suslin/README.md) pins YesMetaZFC 7b7a99e under Lean 4.36. The main Mathlib library and the bundled FI MAD paper use a different pin under Lean 4.30. Links in this table point to the precise implementations. The upstream results are dependencies available at their own pin.
