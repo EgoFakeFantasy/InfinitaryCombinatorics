@@ -57,6 +57,7 @@ import InfinitaryCombinatorics.PCF.ClubRepresentation
 import InfinitaryCombinatorics.PCF.ContinuousResponses
 import InfinitaryCombinatorics.PCF.LadderBounds
 import InfinitaryCombinatorics.PCF.RegularInterval
+import InfinitaryCombinatorics.PCF.IntervalSize
 import InfinitaryCombinatorics.PCF.GammaInaccessibility
 import InfinitaryCombinatorics.PCF.StrictCovPP
 import InfinitaryCombinatorics.PCF.StrictCoverSpectrum

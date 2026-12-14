@@ -855,6 +855,19 @@ Theorem 3.9：若 |I| < min a 且 a 为正则区间，则 pcf(a) 为正则区间
 再以区间性将各标签送回原积，保留同一完备度。
 `RegularInterval.complete_no_holes` 因而给出任意 σ-完备理想版本，不以 SSH 为前提。
 
+### 渐进正则区间的四次后继界
+
+`IntervalSize` 给出 Abraham–Magidor, [Cardinal Arithmetic](https://www.winterschool.eu/files/3-Cardinal_Arithmetic.pdf#page=66),
+Theorem 7.1。设 |I| < min a，A = range a 为正则区间；
+`RegularInterval.spectrum_size_lt_range` 直接对两个基数集计数：|pcf(A)| < |A|⁺⁴。
+即使 a 有重复坐标，右侧也只数不同标签；`spectrum_size_lt` 另给按 |I| 计的版本。
+有限情形由 `spectrum_eq_range_of_finite` 单独处理。
+
+`RegularInterval.label_lt` 给出定量形式：如果 |I| ≤ κ < min a，κ 无穷，且某一因子 ≤ ℵ_ξ，
+则每个可能共尾度都小于 ℵ_(ξ + ord(κ⁺⁴))。把后继缺口和无孔性应用于同一个因子族；
+为得到严格的基数界，再利用谱中实际存在最大元，将整个谱注入长度严格小于 ord(κ⁺⁴) 的初段。
+不设 CH、SSH、幂集上界或 |pcf(A)| < min A。
+
 ## 尾序尺度
 
 [ScalePoints](../InfinitaryCombinatorics/PCF/ScalePoints.lean) 在同一 universe 内分开尺度长度 X、坐标 I 和正规基数族 a。这里的比较是最终逐点严格小于。尺度要求每个截面都被某项最终严格支配。通常取 I 为奇异基数 κ 的共尾度，X 为 κ⁺。定理逐一列出对这些参数用到的条件。

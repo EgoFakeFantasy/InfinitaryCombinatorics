@@ -1448,6 +1448,19 @@ example {I : Type w} {a : I → Cardinal.{w}} {μ ν τ σ : Cardinal.{w}}
 
 end RegularIntervalExample
 
+section IntervalSizeExample
+open PCF
+universe w
+
+example {I : Type w} {a : I → Cardinal.{w}} (hi : #I = ℵ₀)
+    (ha : RegularInterval a) (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, ℵ₀ < a i) :
+    #{ν // Possible a ν} < lift.{w+1} (ℵ_ (4 : Ordinal.{w})) := by
+  have h := ha.spectrum_size_lt hr (fun i => hi.trans_lt (hp i))
+  rw [hi] at h
+  simpa only [← aleph_zero, succ_aleph] using h
+
+end IntervalSizeExample
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w
