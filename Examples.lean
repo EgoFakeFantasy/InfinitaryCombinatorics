@@ -1359,6 +1359,19 @@ example {B : Type w} [BooleanAlgebra B] {κ μ : Cardinal.{w}}
 
 end ChainKnasterExample
 
+section FreeSpectrumExample
+open PCF
+universe w
+
+example {I : Type w} {a : I → Cardinal.{w}} {κ : Cardinal.{w}}
+    (hk : ℵ₀ ≤ κ) (hi : #I ≤ κ) (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, κ < a i)
+    (b : Point (Order.succ κ) → Cardinal.{w}) (hb : ∀ x, Possible a (b x)) :
+    ¬ ∀ x, (belowIdeal b (b x)).Small (Iio x) := by
+  obtain ⟨x,ν,hν,h⟩ := spectrum_no_long_free hk hi hr hp hb
+  exact fun he => hν.not_gt ((below_iff_onSupport (fun y => (hb y).1)).mp (he x) ν h)
+
+end FreeSpectrumExample
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w

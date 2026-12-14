@@ -51,6 +51,7 @@ import InfinitaryCombinatorics.PCF.BooleanLayers
 import InfinitaryCombinatorics.PCF.CCCLinked
 import InfinitaryCombinatorics.PCF.RevisedKnaster
 import InfinitaryCombinatorics.PCF.ChainKnaster
+import InfinitaryCombinatorics.PCF.FreeSpectrum
 import InfinitaryCombinatorics.PCF.GammaInaccessibility
 import InfinitaryCombinatorics.PCF.StrictCovPP
 import InfinitaryCombinatorics.PCF.StrictCoverSpectrum

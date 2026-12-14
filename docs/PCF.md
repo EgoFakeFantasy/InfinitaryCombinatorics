@@ -799,6 +799,12 @@ F : 𝒫(κ) × κ → κ，都有一条 p 满足 F(p ↾ s 的值域, p(s)) < p
 
 `linked_with_chain` 把 #131 的归纳推广到 κ < τ：高共尾度时用 `rich_stages_above` 选择 σ > κ。通过 `positive_completion_cc` 转回不要求完备的布尔代数。实际上 `chain_linked`、`chain_knaster` 只需 μ^{<τ} = μ，不用 κ 正则，后者只需 μ < cf λ。这里不把其他链条件逆命题、独立性结论计作已证。
 
+### 谱中不存在长自由序列
+
+`FreeSpectrum.spectrum_no_long_free`（声明位于 `PCF`）是 [Abraham–Magidor, *Cardinal Arithmetic*, 定理 6.4](https://www.winterschool.eu/files/3-Cardinal_Arithmetic.pdf#page=64) 的带指标版本。κ 无限，|I| ≤ κ，所有 aᵢ 都是大于 κ 的正则基数。对任意 κ⁺ 长的序列 bₓ ∈ pcf(a)，必有某个 x，使得前段 {bᵧ : y < x} 的谱含有某个 ≥ bₓ 的基数。无需预设序列单射，也不要求 pcf(a) 本身渐进。严格递增枚举给出通常的集合表述。
+
+证明先用 `spectrum_thinning_high`：在 δ 正则、ℵ₁ < δ、|I| 和总行数均 < δ < min a 时，按单次比较成功的每个坐标取一行，所得 ≤ |I| 行的谱就上界支配所有行标号。失败时把原乘积限制在失败那一行的超滤大支集，再将阻碍提升回原乘积；这一步不假设所有行共用超滤。取 δ = κ⁺⁺，分开 κ⁺、κ⁺⁺ 两个低值，在严格递增的行序列中越过取出的短行集便得到矛盾。
+
 ## 尾序尺度
 
 [ScalePoints](../InfinitaryCombinatorics/PCF/ScalePoints.lean) 在同一 universe 内分开尺度长度 X、坐标 I 和正规基数族 a。这里的比较是最终逐点严格小于。尺度要求每个截面都被某项最终严格支配。通常取 I 为奇异基数 κ 的共尾度，X 为 κ⁺。定理逐一列出对这些参数用到的条件。

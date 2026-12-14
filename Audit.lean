@@ -770,6 +770,8 @@ run_elab do
     `InfinitaryCombinatorics.PCF.chain_linked,
     `InfinitaryCombinatorics.PCF.chain_knaster,
     `InfinitaryCombinatorics.PCF.chain_consequences,
+    `InfinitaryCombinatorics.PCF.spectrum_thinning_high,
+    `InfinitaryCombinatorics.PCF.spectrum_no_long_free,
     `InfinitaryCombinatorics.PCF.subset_pairHull,
     `InfinitaryCombinatorics.PCF.pairHull_closed,
     `InfinitaryCombinatorics.PCF.pairHull_mono,

@@ -322,6 +322,7 @@ _private.InfinitaryCombinatorics.Bridges.Atlas.SpeckerNegative.0.InfinitaryCombi
  Quot.sound]
 InfinitaryCombinatorics.Formalizations.A1.jk_pos: [propext, Quot.sound]
 InfinitaryCombinatorics.Formalizations.R0.selector_inter_finite._proof_1_1: [propext, Quot.sound]
+InfinitaryCombinatorics.PCF.spectrum_no_long_free: [propext, Classical.choice, Quot.sound]
 InfinitaryCombinatorics.LevelTree.survives_down: [propext]
 InfinitaryCombinatorics.Formalizations.A2.extendOmega_omega: [propext, Classical.choice, Quot.sound]
 InfinitaryCombinatorics.guess_overlap_bounded: [propext, Classical.choice, Quot.sound]
@@ -1236,6 +1237,7 @@ InfinitaryCombinatorics.TBE.PsiSpace.instTopologicalSpace._proof_2: [propext, Cl
 _private.InfinitaryCombinatorics.Bridges.PaperLib.Independent.0.InfinitaryCombinatorics.PaperLib.mk_compl_finset_eq_of_infinite: [propext,
  Classical.choice,
  Quot.sound]
+InfinitaryCombinatorics.PCF.spectrum_thinning_high: [propext, Classical.choice, Quot.sound]
 InfinitaryCombinatorics.PCF.CoverBound.enlarge: [propext, Classical.choice, Quot.sound]
 InfinitaryCombinatorics.Invariants.Relational.Dominates.eq_1: []
 PcfProject.Ideal.excludePoint_isProper: []
@@ -4325,4 +4327,4 @@ InfinitaryCombinatorics.Invariants.risingSelector_strictMono: [propext, Classica
 InfinitaryCombinatorics.Forcing.Cohen.partition: [propext, Classical.choice, Quot.sound]
 InfinitaryCombinatorics.Formalizations.A2.delta_maximal._proof_1_3: [propext, Quot.sound]
 InfinitaryCombinatorics.Formalizations.R0.regularCode_injective._proof_1_1: [propext, Quot.sound]
-Kernel audit passed: 5374 declarations, 3909 theorem constants; axioms: [propext, Classical.choice, Quot.sound]
+Kernel audit passed: 5376 declarations, 3911 theorem constants; axioms: [propext, Classical.choice, Quot.sound]
