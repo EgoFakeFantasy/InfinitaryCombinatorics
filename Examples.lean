@@ -885,6 +885,22 @@ example {I : Type w} {a : I → Cardinal.{w}} (hr : ∀ i, (a i).IsRegular)
 
 end SmoothTailExample
 
+section ClosedSmoothExample
+open PCF
+universe w
+
+example {I : Type w} {a : I → Cardinal.{w}} (hr : ∀ i, (a i).IsRegular)
+    (hp : ∀ i, #I < a i) :
+    ∃ B : I → Set I, (∀ j, Generates a (a j) (B j)) ∧
+      ∀ i j, OnSupport a (B j) (a i) ↔ B i ⊆ B j := by
+  obtain ⟨B,hb,hc⟩ := closed_smooth_generators hr hp
+  refine ⟨B,hb.generates,fun i j => ?_⟩
+  change i ∈ pcfClosure a (B j) ↔ _
+  rw [hc]
+  exact hb.mem_iff hr hp
+
+end ClosedSmoothExample
+
 section SimultaneousReduction
 open PCF PcfProject
 universe w₁₅

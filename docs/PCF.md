@@ -337,6 +337,20 @@ Eisworth《The Pseudopower Dichotomy》定理 3.3.1：`EventuallyGammaClosed.upg
 便同时对整个 pcf(a) 的标签在 **a 上** 给出光滑生成元。例子允许 2^|I| = min(a)。
 结论既不要求把整个谱当作渐进乘积，也不包括无条件的全谱光滑或闭且光滑生成元。
 
+### 闭且光滑的同一套生成元
+
+`ClosedSmooth` 对应 Shelah [Sh:430](https://shelah.logic.at/papers/430/) Claim 6.7。
+`closed_smooth_generators` 只要求每个 aᵢ 正则且 |I| < aᵢ。它在原坐标上同时给
+出生成理想等式、传递性和 Bⱼ = {i | aᵢ ∈ pcf(Bⱼ)}，标签可重复。由此
+aᵢ ∈ pcf(Bⱼ) 当且仅当 Bᵢ ⊆ Bⱼ。没有预设幂集间隙。
+`closed_smooth_extension` 对其余基数标签也给闭生成元，传递性仍只在原标签上。
+
+证明用 `tight_club_envelope` 和 `simultaneous_read` 选两个阶段，使所有相应
+严格比较集都能读出同一个截点的坐标。在满足这些读法和局部最小上界条件的
+全体截点中，令 Bⱼ 为从第 j 坐标可确定的坐标集。确定性本身可传递；
+`LeastAt.eq_of_agree` 使它对 PCF 闭合。`determined_bound` 在截点选择前
+给出逐阶段对的界，保证 Bⱼ 属于后继理想。最后将最低标签与较高的尾段拼合。
+
 ## cov–pp 定理
 
 令 λ = |X|。`covSize X κ θ σ` 表示 cov(λ,κ⁺,θ⁺,σ)。覆盖族成员大小至多 κ，每个大小至多 θ 的目标集都包含于少于 σ 个成员的并。对于 ℵ₀ < σ ≤ θ ≤ κ < λ 且 σ 正则，[CovPP](../InfinitaryCombinatorics/PCF/CovPP.lean) 的 `cov_pp` 证明
