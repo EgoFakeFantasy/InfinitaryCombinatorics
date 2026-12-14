@@ -23,22 +23,26 @@ theorem small_union_cof (hl : ℵ₀ ≤ L) (hi : #I < L.ord.cof)
   mk_iUnion_le_sum_mk.trans_lt ((sum_le_mk_mul_iSup _).trans_lt
     (mul_lt_of_lt hl (hi.trans_le (Ordinal.cof_ord_le _)) (iSup_lt_of_lt_cof_ord hi h)))
 
-theorem density_below (hm : μ.IsStrongLimit) (hu : ℵ₀ < μ) (hl : μ < L.ord.cof) :
-    ∃ σ < μ, ℵ₀ < σ ∧ σ.IsRegular ∧ DensityBelow L σ := by
+/-- A single cutoff works for all smaller spaces and all sufficiently
+high cofinalities below μ. This is stronger than selecting one regular
+exponent. It lets the application raise σ past a given chain condition. -/
+theorem density_tail (hm : μ.IsStrongLimit) (hu : ℵ₀ < μ) (hl : μ < L.ord.cof) :
+    ∃ σ < μ, ℵ₀ < σ ∧ ∀ κ < μ, σ ≤ κ.ord.cof → DensityBelow L κ := by
   classical
   have hm' := hl.trans_le (Ordinal.cof_ord_le L)
   have hl' := hu.le.trans hm'.le
   by_contra no
   have bad (i : Point μ) : ∃ X : Type u, #X < L ∧
-      (ℵ₀ < #(Iio i) → (#(Iio i)).IsRegular →
-        ¬ ∃ P : Set (Set X), #P < L ∧ DenseSubsets P #(Iio i)) := by
-    by_cases h : ℵ₀ < #(Iio i) ∧ (#(Iio i)).IsRegular
-    · have hn : ¬ DensityBelow L #(Iio i) := fun h' => no ⟨_,initial_small i,h.1,h.2,h'⟩
+      (ℵ₀ < #(Iio i) → ∃ κ < μ, #(Iio i) ≤ κ.ord.cof ∧
+        ¬ ∃ P : Set (Set X), #P < L ∧ DenseSubsets P κ) := by
+    by_cases h : ℵ₀ < #(Iio i)
+    · have hn : ¬ ∀ κ < μ, #(Iio i) ≤ κ.ord.cof → DensityBelow L κ :=
+        fun h' => no ⟨_,initial_small i,h,h'⟩
       unfold DensityBelow at hn
       push Not at hn
-      obtain ⟨X,hx,hp⟩ := hn
-      exact ⟨X,hx,fun _ _ ⟨P,hP,he⟩ => hp P hP he⟩
-    exact ⟨Point μ,(mk_ord_toType _).trans_lt hm',fun hu hr => (h ⟨hu,hr⟩).elim⟩
+      obtain ⟨κ,hκ,hc,X,hx,hp⟩ := hn
+      exact ⟨X,hx,fun _ => ⟨κ,hκ,hc,fun ⟨P,hP,he⟩ => hp P hP he⟩⟩
+    exact ⟨Point μ,(mk_ord_toType _).trans_lt hm',fun hu => (h hu).elim⟩
   choose Y hy hb using bad
   let U := Point μ ⊕ (Σ i, Y i)
   have hu' : μ ≤ #U := (mk_ord_toType _).symm.trans_le (mk_le_of_injective Sum.inl_injective)
@@ -47,7 +51,7 @@ theorem density_below (hm : μ.IsStrongLimit) (hu : ℵ₀ < μ) (hl : μ < L.or
     exact add_lt_of_lt hl' hm' ((sum_le_mk_mul_iSup _).trans_lt
       (mul_lt_of_lt hl' ((mk_ord_toType _).trans_lt hm')
         (iSup_lt_of_lt_cof_ord ((mk_ord_toType _).trans_lt hl) hy)))
-  obtain ⟨σ,hσ,hs,hr,P,hP,hp⟩ := regular_density hm hu hu'
+  obtain ⟨σ,hσ,hs,hd⟩ := revised_density hm hu hu'
   have ht : σ.ord < Ordinal.type (α := Point μ) (· < ·) := by
     rw [Ordinal.type_toType]
     exact ord_lt_ord.mpr hσ
@@ -55,9 +59,28 @@ theorem density_below (hm : μ.IsStrongLimit) (hu : ℵ₀ < μ) (hl : μ < L.or
   have he : #(Iio i) = σ := (congrArg Ordinal.card hi).trans (card_ord σ)
   have hn := hb i
   rw [he] at hn
+  obtain ⟨κ,hκ,hc,hbad⟩ := hn hs
+  obtain ⟨P,hP,hp⟩ := hd κ hc hκ
   let e : Y i ↪ U := ⟨fun y => Sum.inr ⟨i,y⟩,fun _ _ h => eq_of_heq (Sigma.mk.inj (Sum.inr.inj h)).2⟩
   obtain ⟨Q,hQ,hq⟩ := hp.transfer e
-  exact hn hs hr ⟨Q,hQ.trans_lt (hP.trans_lt hsize),hq⟩
+  exact hbad ⟨Q,hQ.trans_lt (hP.trans_lt hsize),hq⟩
+
+theorem density_above (hm : μ.IsStrongLimit) (hu : ℵ₀ < μ) (hl : μ < L.ord.cof)
+    {κ : Cardinal.{u}} (hk : κ < μ) :
+    ∃ σ < μ, κ < σ ∧ ℵ₀ < σ ∧ σ.IsRegular ∧ DensityBelow L σ := by
+  obtain ⟨δ,hδ,hd,h⟩ := density_tail hm hu hl
+  have hlt := hm.isSuccLimit.succ_lt (max_lt hδ hk)
+  have hr := isRegular_succ (hd.le.trans (le_max_left δ κ))
+  have hl' := Order.lt_succ (max δ κ)
+  refine ⟨_,hlt,(le_max_right _ _).trans_lt hl',hd.trans_le ?_,hr,h _ hlt ?_⟩
+  · exact (le_max_left _ _).trans hl'.le
+  · rw [hr.cof_ord]
+    exact (le_max_left _ _).trans hl'.le
+
+theorem density_below (hm : μ.IsStrongLimit) (hu : ℵ₀ < μ) (hl : μ < L.ord.cof) :
+    ∃ σ < μ, ℵ₀ < σ ∧ σ.IsRegular ∧ DensityBelow L σ := by
+  obtain ⟨σ,hσ,_,h⟩ := density_above hm hu hl hu
+  exact ⟨σ,hσ,h⟩
 
 /-- A transfinite succession of small enlargements. At limit stages
 we first take all earlier values, and then apply the rule. -/
@@ -166,11 +189,18 @@ theorem DensityBelow.rich (h : DensityBelow L σ) (hs : ℵ₀ ≤ σ)
     obtain ⟨P,hp,hP,he⟩ := (hr j).2 A hj hA
     exact ⟨P,hp,hP,fun T hT => mem_iUnion.mpr ⟨_,he T hT⟩⟩
 
+theorem rich_stages_above (hm : μ.IsStrongLimit) (hu : ℵ₀ < μ) (hl : μ < L.ord.cof)
+    {κ : Cardinal.{u}} (hk : κ < μ) :
+    ∃ σ < μ, κ < σ ∧ ℵ₀ < σ ∧ σ.IsRegular ∧
+      ∀ S : Set B, #S < L → ∃ D : Set B, #D < L ∧ S ⊆ D ∧ BoolStage D ∧ MeetRich D σ := by
+  obtain ⟨σ,hσ,hk',hs,hr,h⟩ := density_above hm hu hl hk
+  exact ⟨σ,hσ,hk',hs,hr,fun _ hS => h.rich hs.le ((hm.isSuccLimit.succ_lt hσ).trans hl)
+    ((hm.isStrongPrelimit hσ).trans (hl.trans_le (Ordinal.cof_ord_le _))) hS⟩
+
 theorem rich_stages (hm : μ.IsStrongLimit) (hu : ℵ₀ < μ) (hl : μ < L.ord.cof) :
     ∃ σ < μ, ℵ₀ < σ ∧ σ.IsRegular ∧
       ∀ S : Set B, #S < L → ∃ D : Set B, #D < L ∧ S ⊆ D ∧ BoolStage D ∧ MeetRich D σ := by
-  obtain ⟨σ,hσ,hs,hr,h⟩ := density_below hm hu hl
-  exact ⟨σ,hσ,hs,hr,fun _ hS => h.rich hs.le ((hm.isSuccLimit.succ_lt hσ).trans hl)
-    ((hm.isStrongPrelimit hσ).trans (hl.trans_le (Ordinal.cof_ord_le _))) hS⟩
+  obtain ⟨σ,hσ,_,h⟩ := rich_stages_above (B := B) hm hu hl hu
+  exact ⟨σ,hσ,h⟩
 
 end InfinitaryCombinatorics.PCF

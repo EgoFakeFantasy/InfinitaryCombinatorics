@@ -789,6 +789,10 @@ F : 𝒫(κ) × κ → κ，都有一条 p 满足 F(p ↾ s 的值域, p(s)) < p
 
 `revised_knaster_family` 和 `revised_knaster_product` 允许把 ℶ_ω 换成任意不可数强极限 τ（相应有 μ^{<τ} = μ）、λ 换成满足 μ < cf λ 且 λ ≤ 2^μ 的奇异基数，并允许同时处理少于 τ 个 ccc 预序：将每个投影的颜色合成一个元组，再取有 λ 个指标的同色纤维。允许坐标重复，也不假设整个直积是 ccc。
 
+### 共尾度以下的统一尾段
+
+`density_tail` 将 `density_below` 的一个正则指数提升为共用的尾段：设 μ 为不可数强极限，μ < cf L；有同一个 σ ∈ (ω,μ)，使得每个 κ < μ 满足 cf κ ≥ σ 时、对每个大小 < L 的 X，都有大小 < L 的 [X]^κ 向下稠密族。反设每个截点都有某个后续 κ 和 X 失败，将对应空间取不交并后对它应用一次 `revised_density`。`density_above` 和 `rich_stages_above` 允许把所选正则指数推到预先指定的任何 κ < μ 以上，适合 [Sh:575 §8](https://arxiv.org/pdf/math/9508221#page=65) 的较高链条件应用；原单指数接口不变。
+
 ## 尾序尺度
 
 [ScalePoints](../InfinitaryCombinatorics/PCF/ScalePoints.lean) 在同一 universe 内分开尺度长度 X、坐标 I 和正规基数族 a。这里的比较是最终逐点严格小于。尺度要求每个截面都被某项最终严格支配。通常取 I 为奇异基数 κ 的共尾度，X 为 κ⁺。定理逐一列出对这些参数用到的条件。

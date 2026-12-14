@@ -1294,6 +1294,17 @@ example {μ L : Cardinal.{w}} (hm : μ.IsStrongLimit) (hu : ℵ₀ < μ)
 
 end UniformDensityExample
 
+section DensityTailExample
+open PCF
+universe w
+
+example {μ L : Cardinal.{w}} (hm : μ.IsStrongLimit) (hu : ℵ₀ < μ) (hl : μ < L.ord.cof) :
+    ∃ σ < μ, ℵ₀ < σ ∧ ∀ κ < μ, σ ≤ κ.ord.cof → ∀ X : Type w, #X < L →
+      ∃ P : Set (Set X), #P < L ∧ DenseSubsets P κ :=
+  density_tail hm hu hl
+
+end DensityTailExample
+
 section BooleanLayersExample
 open PCF Forcing
 universe w

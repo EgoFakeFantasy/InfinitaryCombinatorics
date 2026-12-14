@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-12-14T04:13:32.0499377Z",
+  "checked_at_utc": "2026-12-14T04:15:52.7882174Z",
   "lean_toolchain": "leanprover/lean4:v4.30.0",
   "mathlib_revision": "c5ea00351c28e24afc9f0f84379aa41082b1188f",
   "build": "passed",
@@ -7,8 +7,8 @@
   "unfolded_R0_statements": "passed",
   "formalization_statements": "passed",
   "axiom_audit": "passed",
-  "declarations": 5359,
-  "theorem_constants": 3895,
+  "declarations": 5362,
+  "theorem_constants": 3898,
   "library_modules": 344,
   "permitted_axioms": [
     "propext",
@@ -24,7 +24,7 @@
   "source_hashes": [
     {
       "path": "Audit.lean",
-      "sha256": "383ef7b2d0718a396a301d8ff0b5423e984ac4836b1b6ea4f1d26768c1a35e54"
+      "sha256": "a39c6000fd12c12245648d66e90df8f6aa3666b507e3412a1c2048cfeacf768b"
     },
     {
       "path": "CheckFormalizations.lean",
@@ -32,7 +32,7 @@
     },
     {
       "path": "Examples.lean",
-      "sha256": "6936e53eb4cc3d173749307050edca35ce2555168dcd72d025c7c5b1faceb776"
+      "sha256": "d82cc86a1fbb3e393f3ff81e868a4e2e6d1c2a7f1446ea251db87ecd7a48e809"
     },
     {
       "path": "Formalizations.lean",
@@ -1068,7 +1068,7 @@
     },
     {
       "path": "InfinitaryCombinatorics/PCF/UniformDensity.lean",
-      "sha256": "89feb57bf1a18055b726a33097b15a52acff966ae26c5542ce2772e9db721734"
+      "sha256": "7d028446f71eb080553525d3827e82f35118e8b4e8ffcac135374b242d240ec1"
     },
     {
       "path": "InfinitaryCombinatorics/PCF/Universal.lean",
