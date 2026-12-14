@@ -20,6 +20,7 @@ import ReapingSentence
 import SmallSentences
 import MillerLimits
 import MillerSplitter
+import MillerUnbounded
 import Lean
 
 open InfinitaryCombinatorics.CountableSupport
@@ -131,6 +132,10 @@ open InfinitaryCombinatorics.CountableSupport
 #print axioms Miller.resolve
 #print axioms Miller.old_splitters
 #print axioms Miller.omega_one_split
+#print axioms Miller.approximate
+#print axioms Miller.win
+#print axioms Miller.preserve_unbounded
+#print axioms Miller.omega_one_bs
 #print axioms prefix_model
 #print axioms PrefixMap.factor
 #print axioms Reads.union_of_prefixes
