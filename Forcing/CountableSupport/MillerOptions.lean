@@ -28,13 +28,13 @@ set_predicate Plenty_d / plenty_m (ω A H p) in M :=
 
 variable {H p N : M.Domain}
 
-/-- Countably many labels suffice to follow all named positive decisions.
-Closure is only required for taking cones and finding a point above i. -/
-theorem options (hw : M.IsOmega ω) (pos : Poset_d pairs ω A T S) (hp : M.mem p A)
-    (many : Plenty_d M ω A H p) :
+theorem options_for (hw : M.IsOmega ω) (pos : Poset_d pairs ω A T S) (hp : M.mem p A)
+    {n} (ψ : UnarySchema (n+1+2)) (ρ : Env M n)
+    (many : ∀ P, M.mem P A → M.MemberSubset P p → ∀ i, M.mem i ω →
+      ∃ Q, M.mem Q A ∧ M.MemberSubset Q P ∧ ψ.denote (((ρ.push i).push P).push p) Q) :
     ∃ N, M.mem p N ∧ M.MemberSubset N A ∧ M.CardinalLessOrEqual pairs N ω ∧
       (∀ P, M.mem P N → ∀ w, M.mem w P → ∃ Q, M.mem Q N ∧ Narrow_d M P w Q) ∧
-      ∀ P, M.mem P N → ∀ i, M.mem i ω → ∃ Q, M.mem Q N ∧ LaterMark_d M ω A H i P Q := by
+      ∀ P, M.mem P N → ∀ i, M.mem i ω → ∃ Q, M.mem Q N ∧ ψ.denote (((ρ.push i).push P).push p) Q := by
   let θ : UnarySchema 1 := { code := closedₛ Formula.subset .newest (.bound 1) }
   let η := (Definable.nilEnv p).push p
   obtain_dep ⟨B, cut⟩ := ZF.separation_exists_d zf θ η A
@@ -47,12 +47,6 @@ theorem options (hw : M.IsOmega ω) (pos : Poset_d pairs ω A T S) (hp : M.mem p
       Narrow_d M P w Q :=
     readₛ narrow_sat_l M (((((Definable.nilEnv p).push w).push P).push p).push Q)
       (.bound 2) (.bound 3) .newest
-  let ρ := (((Definable.nilEnv p).push ω).push A).push H
-  let ψ : UnarySchema (3+1+2) := {
-    code := closedₛ laterMark_m (.bound 6) (.bound 5) (.bound 4) (.bound 3) (.bound 2) .newest }
-  have mark i P Q : ψ.denote (((ρ.push i).push P).push p) Q ↔ LaterMark_d M ω A H i P Q :=
-    readₛ laterMark_sat_l M Z.1 ((((ρ.push i).push P).push p).push Q)
-      (.bound 6) (.bound 5) (.bound 4) (.bound 3) (.bound 2) .newest
   obtain_dep ⟨C, hc, _⟩ := ZFC.cc_all_l pairs Z hw B
   obtain_dep ⟨V, hv, cones⟩ := labelled_club pairs Z hw small hc φ (Definable.nilEnv p)
   obtain_dep ⟨W, hw', points⟩ := labelled_club pairs Z hw size hv ψ ρ
@@ -76,10 +70,31 @@ theorem options (hw : M.IsOmega ω) (pos : Poset_d pairs ω A T S) (hp : M.mem p
     exact ⟨R, rn, (narrow w P R).mp fit⟩
   · intro P hP i hi
     obtain ⟨pa, pp⟩ := (below P).mp (nb P hP)
-    obtain_dep ⟨Q, qa, hq⟩ := many P pa pp i hi
+    obtain_dep ⟨Q, qa, qp, hq⟩ := many P pa pp i hi
     obtain_dep ⟨R, rn, fit⟩ := pick i P p hi hP pn
-      ⟨Q, (below Q).mpr ⟨qa, go hq.1 pp⟩, (mark i P Q).mpr hq⟩
-    exact ⟨R, rn, (mark i P R).mp fit⟩
+      ⟨Q, (below Q).mpr ⟨qa, go qp pp⟩, hq⟩
+    exact ⟨R, rn, fit⟩
+
+/-- Countably many labels suffice to follow all named positive decisions.
+Closure is only required for taking cones and finding a point above i. -/
+theorem options (hw : M.IsOmega ω) (pos : Poset_d pairs ω A T S) (hp : M.mem p A)
+    (many : Plenty_d M ω A H p) :
+    ∃ N, M.mem p N ∧ M.MemberSubset N A ∧ M.CardinalLessOrEqual pairs N ω ∧
+      (∀ P, M.mem P N → ∀ w, M.mem w P → ∃ Q, M.mem Q N ∧ Narrow_d M P w Q) ∧
+      ∀ P, M.mem P N → ∀ i, M.mem i ω → ∃ Q, M.mem Q N ∧ LaterMark_d M ω A H i P Q := by
+  let ρ := (((Definable.nilEnv p).push ω).push A).push H
+  let ψ : UnarySchema (3+1+2) := {
+    code := closedₛ laterMark_m (.bound 6) (.bound 5) (.bound 4) (.bound 3) (.bound 2) .newest }
+  have mark i P Q : ψ.denote (((ρ.push i).push P).push p) Q ↔ LaterMark_d M ω A H i P Q :=
+    readₛ laterMark_sat_l M Z.1 ((((ρ.push i).push P).push p).push Q)
+      (.bound 6) (.bound 5) (.bound 4) (.bound 3) (.bound 2) .newest
+  obtain_dep ⟨N, pn, sub, count, cones, pick⟩ := options_for Z hw pos hp ψ ρ (by
+    intro P pa pp i hi
+    obtain_dep ⟨Q, qa, hq⟩ := many P pa pp i hi
+    exact ⟨Q, qa, hq.1, (mark i P Q).mpr hq⟩)
+  refine ⟨N, pn, sub, count, cones, fun P hP i hi => ?_⟩
+  obtain_dep ⟨Q, qn, hq⟩ := pick P hP i hi
+  exact ⟨Q, qn, (mark i P Q).mp hq⟩
 
 variable (M : Structure.{u}) in
 set_predicate PossibleMark_d / possibleMark_m (A N H P m) in M :=

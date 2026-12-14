@@ -132,11 +132,8 @@ theorem continuum_iff {n} {φ : BinarySchema (n+4)} {ρ : Env M n} {cf}
     subst x
     exact (h.full Y _).mpr ⟨y, (py y).mpr ((PrefixMap.real_iff Z h L gen wn nat y).mp sub), rfl⟩
 
-/-- All functions form a dominating family of size at most continuum,
-by injecting their graphs into the power set of omega. -/
-theorem all_functions {w P} (hw : M.IsOmega w) (power : M.IsPowerSetOf P w) :
-    ∃ X, M.CardinalLessOrEqual pairs X P ∧ DominatingFamily pairs w X := by
-  obtain_dep ⟨X, space⟩ := ZF.exists_functionSpace zf pairs w w
+theorem function_space_bound {w P X} (hw : M.IsOmega w) (power : M.IsPowerSetOf P w)
+    (space : M.IsFunctionSpace pairs X w w) : M.CardinalLessOrEqual pairs X P := by
   obtain_dep ⟨W, prod⟩ := ZF.exists_cartesianProduct zf pairs w w
   obtain_dep ⟨Q, pq⟩ := ZF.exists_powerSet zf W
   obtain_dep ⟨id, bij⟩ := ZF.exists_identityBijection zf pairs w
@@ -145,8 +142,15 @@ theorem all_functions {w P} (hw : M.IsOmega w) (power : M.IsPowerSetOf P w) :
   obtain_dep ⟨g, hg⟩ := ZF.power_injection_l pairs zf pq power hf
   have sub : M.MemberSubset X Q := fun x hx => (pq x).mpr (graph_sub Z prod ((space x).mp hx))
   obtain_dep ⟨h, hh⟩ := ZF.exists_inclusionInjection zf pairs sub
+  exact ZF.exists_compositionInjection zf pairs hh hg
+
+/-- All functions form a dominating family of size at most continuum,
+by injecting their graphs into the power set of omega. -/
+theorem all_functions {w P} (hw : M.IsOmega w) (power : M.IsPowerSetOf P w) :
+    ∃ X, M.CardinalLessOrEqual pairs X P ∧ DominatingFamily pairs w X := by
+  obtain_dep ⟨X, space⟩ := ZF.exists_functionSpace zf pairs w w
   obtain_dep ⟨o, _, ho⟩ := hw.1.1
-  exact ⟨X, ZF.exists_compositionInjection zf pairs hh hg, fun x => (space x).mp,
+  exact ⟨X, function_space_bound Z hw power space, fun x => (space x).mp,
     fun x hx => ⟨x, (space x).mpr hx, o, ho, fun i _ _ a c ia ic => Or.inl (hx.1.2 i a c ia ic)⟩⟩
 
 theorem exact_dc {w P ν} (hw : M.IsOmega w) (power : M.IsPowerSetOf P w)

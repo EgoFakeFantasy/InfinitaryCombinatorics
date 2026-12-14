@@ -210,3 +210,9 @@ Under CH, `Mathias.omega_two_reaping` gives 𝔟 = 𝔰 = 𝔡 = 𝔯 = 𝔠 = �
 `Miller.old_splitters` proves that the ground power set of ω splits every infinite subset of ω in a single Miller extension, without CH. Under ground CH, `Miller.omega_one_split` gives 𝔰 = ℵ₁ in this extension. Preservation of a particular older family across further steps requires a separate argument.
 
 `Miller.old_splitters` 证明单步 Miller 扩张中每个无限自然数集都被地模型中的某个集合分裂，无需 CH。地模型满足 CH 时，`Miller.omega_one_split` 给出该扩张中的 𝔰 = ℵ₁。继续迭代时需要单独证明指定的更早分裂族得到保持。
+
+## Unbounded families after one Miller step / 单步 Miller 后的无界族
+
+[MillerBounds](MillerBounds.lean) chooses one possible value at each input for every label and bounds the resulting countable collection of functions. An old family member escaping that bound gives local decisions arbitrarily late. [MillerUnbounded](MillerUnbounded.lean) interprets these decisions in the quotient. `Miller.preserve_unbounded` preserves every old unbounded family without CH. With CH in the ground, `Miller.omega_one_bs` proves 𝔟 = 𝔰 = ℵ₁ jointly after one step.
+
+[MillerBounds](MillerBounds.lean) 对每个标签在各个输入处选择可行值，再对所得的可数函数族取共同上界。选取旧无界族中逃过该界的成员，可在任意晚的坐标取得所需局部决定。[MillerUnbounded](MillerUnbounded.lean) 在泛型商中解释这些决定。`Miller.preserve_unbounded` 无需 CH，保持任意旧无界族。在地模型满足 CH 时，`Miller.omega_one_bs` 在同一个单步扩张中证明 𝔟 = 𝔰 = ℵ₁。
