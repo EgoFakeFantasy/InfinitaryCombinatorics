@@ -329,6 +329,11 @@ Boolean 覆盖不必是逐点覆盖；每一层漏掉的点单独证为至多可
 - `KatetovDiagonal` 直接处理全函数。若旧小集尚不能击败 f，删去任意有限多个 B 成员后，余集的像必为旧理想正集。在一个无限正交子集上取截面，以 B 的极大性得到未删成员，其像仍正。因此有无穷多个这样的成员。列构造加进一个新成员，命中其中无穷多行各无穷次；原像有无穷多无穷迹，不能 B-小。
 - `NoKatetovTop` 复用弱 tight 的标记递归。至多 𝔠 个指定目标与所有函数配对后仍可一同安排。这里不假设所有函数单射，也没有形式化定理 27 的一般偏序假设或 𝔟 < 𝔰 的情形。
 
+### 饱和与代表元
+
+- [Saturation](../InfinitaryCombinatorics/MAD/Saturation.lean) 对应 [Shelah，Sh:935 定义 0.3(4)](https://arxiv.org/pdf/0904.0816#page=2)。`ShelahSaturated` 要求每个正集模有限包含一个成员，等价于模有限包含连续统多个成员。证明在给定正集内抽出连续统多个两两几乎不交的正集：第 k 列只在前 k+1 个迹中各取一点。
+- 库的 `CompletelySeparable` 要求真正包含。在每个成员上作任意有限修改保持原理想及模有限饱和，但给所有成员添加同一点会破坏真正包含。`ShelahSaturated.rectify` 同时挑选代表元使真正包含成立，还可原封保留指定的、大小严格小于连续统的子族，无需连续统正则。两种**存在命题**等价，未假设无条件存在。
+
 ### 函数、谱与拓扑
 
 - [van Douwen 族](../InfinitaryCombinatorics/MAD/VanDouwen.lean) 在无额外基数假设下构造大小为 𝔠 的两两最终不同函数族。用未使用的函数作为储备，每步处理一个无穷定义域上的部分函数。[Graphs](../InfinitaryCombinatorics/MAD/Graphs.lean) 给出真正的子类型定义域表述，并证明加入竖列后函数图像构成 MAD 当且仅当原族满足 van Douwen 条件。
@@ -698,6 +703,11 @@ The proof follows [Schrittesser, §§2–3](https://arxiv.org/pdf/1703.01806#pag
 
 - `KatetovDiagonal` deals directly with total maps. If the old small sets do not yet refute f, the image after deleting any finite union of B-members must be positive. Choose a section over an infinite orthogonal subset of this image and apply maximality of B. This gives an unremoved B-member with positive image, hence infinitely many such rows. The column argument adds one generator hitting infinitely many of those rows infinitely often. Its preimage has infinitely many infinite traces and cannot be B-small.
 - `NoKatetovTop` uses weak tightness bookkeeping: a list of at most 𝔠 target families paired with all maps still fits the schedule. No injectivity restriction on the maps, no general forcing hypothesis of Theorem 27 and no conclusion for 𝔟 < 𝔰.
+
+### Saturation and representatives
+
+- [Saturation](../InfinitaryCombinatorics/MAD/Saturation.lean) formalizes [Shelah, Sh:935, Definition 0.3(4)](https://arxiv.org/pdf/0904.0816#page=2). For `ShelahSaturated`, each positive set almost contains a member, equivalently continuum many. Inside any positive set of a MAD ideal we produce a continuum-sized antichain of positive sets modulo finite: column k takes one fresh point from each of the first k+1 traces.
+- Here `CompletelySeparable` means literal containment. Arbitrary finite changes to each member preserve the ideal and saturation; adding a common point defeats literal containment. Conversely, `ShelahSaturated.rectify` simultaneously chooses representatives giving literal containment while fixing any prescribed subfamily smaller than the continuum, without assuming regularity. Thus the two **existence statements** are equivalent; no unconditional existence is claimed.
 
 ### Functions, spectrum and topology
 
