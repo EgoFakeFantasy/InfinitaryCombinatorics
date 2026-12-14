@@ -1654,6 +1654,18 @@ example {I : Type w} [Nonempty I] {a : I → Cardinal.{w}} {μ : Cardinal.{w}}
   cover_of_sparse_tails hr le_rfl ha hb hall htail
 end UniformRowsExample
 
+section SparseDominationExample
+open PCF
+universe w
+example {I : Type w} {a : I → Cardinal.{w}} {μ δ : Cardinal.{w}}
+    (h : StrictCoverBound (Point μ) μ δ 2 (Order.succ μ))
+    (hm : μ.IsSingular) (hr : ∀ i, (a i).IsRegular) :
+    ∃ d, SparseTail a δ μ d ∧
+      ∀ s t, s < t → ∃ ξ < μ, ∀ i, ξ < a i → d s i < d t i := by
+  obtain ⟨D,hD,hd⟩ := h.sparse_dominating hm.aleph0_le hr
+  exact hd.to_increasing hm hr hD
+end SparseDominationExample
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w

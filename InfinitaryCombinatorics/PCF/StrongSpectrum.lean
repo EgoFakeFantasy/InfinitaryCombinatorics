@@ -96,12 +96,11 @@ theorem CompletePossible.coordinate_or_limit (h : CompletePossible a σ τ)
   rw [he] at hc
   exact ⟨i,(unique_tcf _ hc (constant_tcf (hr i) ((mk_set_le F).trans_lt (hp i)) hk)).symm⟩
 
-/-- The given ideal contains the threshold ideal at μ⁺ whenever it
-eventually sees factors above each ξ < μ. No SSH here. -/
-theorem below_le_of_tails (hm : μ.IsSingular) (hr : ∀ i, (a i).IsRegular)
+/-- Tail comparison needs directedness only; the index type can
+be as large as the limit, or larger. -/
+theorem strict_directed_of_tails (hm : μ.IsSingular) (hr : ∀ i, (a i).IsRegular)
     (he : ∀ ξ < μ, J.Eventually fun i => ξ < a i) :
-    (belowIdeal a (Order.succ μ)).Le J := by
-  apply below_le_of_directed
+    (frame a J).PointwiseStrictDirectedBelow (Order.succ μ) := by
   apply pointwiseStrictDirectedBelow_succ_of_isSingular hm
   intro X hx g
   change X → Section a at g
@@ -113,6 +112,13 @@ theorem below_le_of_tails (hm : μ.IsSingular) (hr : ∀ i, (a i).IsRegular)
   choose b hb using coord
   exact ⟨b,fun x => J.eventually_mono (he _ hx) fun i h =>
     ⟨(hb i h x).le,(hb i h x).not_ge⟩⟩
+
+/-- The given ideal contains the threshold ideal at μ⁺ whenever it
+eventually sees factors above each ξ < μ. No SSH here. -/
+theorem below_le_of_tails (hm : μ.IsSingular) (hr : ∀ i, (a i).IsRegular)
+    (he : ∀ ξ < μ, J.Eventually fun i => ξ < a i) :
+    (belowIdeal a (Order.succ μ)).Le J :=
+  below_le_of_directed (strict_directed_of_tails hm hr he)
 
 /-- Restricting to a large domain reflects true cofinality as well as
 preserving it. The original ideal is recovered by pushforward. -/

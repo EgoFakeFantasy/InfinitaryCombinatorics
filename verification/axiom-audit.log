@@ -1334,6 +1334,7 @@ InfinitaryCombinatorics.PCF.fubini_cof: [propext, Classical.choice, Quot.sound]
 InfinitaryCombinatorics.Formalizations.R0.orthogonal_restriction: [propext, Classical.choice, Quot.sound]
 _private.InfinitaryCombinatorics.Bridges.Atlas.SpeckerNegative.0.InfinitaryCombinatorics.Atlas.tuple_triangle_free._proof_1_7: [propext,
  Quot.sound]
+InfinitaryCombinatorics.PCF.strict_directed_of_tails: [propext, Classical.choice, Quot.sound]
 InfinitaryCombinatorics.Formalizations.FIMAD.Internal.Syntax.satisfies_FinSequenceFormula._simp_1_3: [propext,
  Quot.sound]
 InfinitaryCombinatorics.Formalizations.A1.thin._proof_3: [propext, Classical.choice, Quot.sound]
@@ -1523,6 +1524,7 @@ InfinitaryCombinatorics.PCF.ladder_spectrum_bounds: [propext, Classical.choice, 
 InfinitaryCombinatorics.Formalizations.FIMAD.Internal.Syntax.satisfies_FinSequenceFormula: [propext, Quot.sound]
 InfinitaryCombinatorics.Invariants.infinite_ad_not_mad_of_bounding: [propext, Classical.choice, Quot.sound]
 InfinitaryCombinatorics.DisjointType.swap._proof_1: []
+InfinitaryCombinatorics.PCF.sparse_domination_iff: [propext, Classical.choice, Quot.sound]
 InfinitaryCombinatorics.PCF.OrdinalProduct.onSet_eventually_iff: [propext, Classical.choice, Quot.sound]
 InfinitaryCombinatorics.Invariants.Cichon.category._proof_2: [propext, Classical.choice, Quot.sound]
 InfinitaryCombinatorics.PCF.ShelahStrong.inclusion_cof: [propext, Classical.choice, Quot.sound]
@@ -2624,6 +2626,7 @@ InfinitaryCombinatorics.Formalizations.FIMAD.Internal.Syntax.FunctionOnFormula._
 InfinitaryCombinatorics.Formalizations.A2.omegaCoord.eq_1: [propext, Classical.choice, Quot.sound]
 PcfProject.exists_stationary_eqOn_const_of_small_codomain: [propext, Classical.choice, Quot.sound]
 InfinitaryCombinatorics.PCF.density_tail: [propext, Classical.choice, Quot.sound]
+InfinitaryCombinatorics.PCF.SparseDominating.to_increasing: [propext, Classical.choice, Quot.sound]
 InfinitaryCombinatorics.PCF.completeOn_iUnion_iff: [propext, Classical.choice, Quot.sound]
 InfinitaryCombinatorics.PCF.OrdinalProduct.diagonalSet_subset: []
 InfinitaryCombinatorics.Invariants.Cichon.null_localization._proof_1_1: [propext, Quot.sound]
@@ -2785,6 +2788,7 @@ InfinitaryCombinatorics.Formalizations.A2.finiteIndex_natCoord: [propext, Classi
 InfinitaryCombinatorics.PCF.exists_localizedScaleAbsorbingFamily_of_supportEmbedding: [propext,
  Classical.choice,
  Quot.sound]
+InfinitaryCombinatorics.PCF.StrictCoverBound.sparse_dominating: [propext, Classical.choice, Quot.sound]
 InfinitaryCombinatorics.not_finIntersecting_of_split_traces: [propext, Classical.choice, Quot.sound]
 InfinitaryCombinatorics.SetIdeal.quotientBoolean._proof_11: [propext, Classical.choice, Quot.sound]
 InfinitaryCombinatorics.generatedIdeal._proof_2: [propext, Classical.choice, Quot.sound]
@@ -3964,6 +3968,7 @@ _private.Formalizations.Roitman.Construction.0.InfinitaryCombinatorics.Formaliza
  Quot.sound]
 InfinitaryCombinatorics.Formalizations.R0.blockSize_pos: [propext, Classical.choice, Quot.sound]
 InfinitaryCombinatorics.PCF.initial_generator: [propext, Classical.choice, Quot.sound]
+InfinitaryCombinatorics.PCF.SparseTail.dominating: [propext, Classical.choice, Quot.sound]
 PcfProject.Ideal.le_of_equivalent_left: []
 _private.InfinitaryCombinatorics.Bridges.Atlas.Shelah.0.InfinitaryCombinatorics.Atlas.BlocksAt.agrees: [Quot.sound]
 InfinitaryCombinatorics.Formalizations.FIMAD.Internal.Syntax.satisfies_RestrictedTraceFormula: [propext, Quot.sound]
@@ -4493,4 +4498,4 @@ InfinitaryCombinatorics.Forcing.Cohen.partition: [propext, Classical.choice, Quo
 InfinitaryCombinatorics.PCF.club_in_succ_generator: [propext, Classical.choice, Quot.sound]
 InfinitaryCombinatorics.Formalizations.A2.delta_maximal._proof_1_3: [propext, Quot.sound]
 InfinitaryCombinatorics.Formalizations.R0.regularCode_injective._proof_1_1: [propext, Quot.sound]
-Kernel audit passed: 5568 declarations, 4067 theorem constants; axioms: [propext, Classical.choice, Quot.sound]
+Kernel audit passed: 5574 declarations, 4072 theorem constants; axioms: [propext, Classical.choice, Quot.sound]
