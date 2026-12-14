@@ -45,6 +45,7 @@ import InfinitaryCombinatorics.Forcing.MadMillerKB
 import InfinitaryCombinatorics.MAD.SacksTight
 import InfinitaryCombinatorics.MAD.SacksTrace
 import InfinitaryCombinatorics.MAD.SacksNewReal
+import InfinitaryCombinatorics.MAD.SacksTraceKB
 import InfinitaryCombinatorics.Forcing.CohenMad
 import InfinitaryCombinatorics.Forcing.CohenPrediction
 import InfinitaryCombinatorics.Forcing.CohenRelative

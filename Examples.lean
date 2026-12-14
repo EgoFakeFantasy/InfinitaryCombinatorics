@@ -2968,6 +2968,24 @@ example {B : Type} [CompleteBooleanAlgebra B] {p : B} {x : ℕ → Bool → B}
   exact ⟨w,inf,le_iInf fun a => small _ (inIdeal_of_mem a.property)⟩
 end SacksNewRealConsumers
 
+section SacksDomainConsumers
+open Invariants Forcing SetIdeal
+
+example {J : SetIdeal ℕ} (hj : Admissible J)
+    {b : Sacks.Algebra} {v : ℕ → Sacks.Algebra} (hb : b ≠ ⊥)
+    (hi : b ≤ infiniteValue v) (hm : ∀ a : Set ℕ, J.Small a → b ≤ finiteOn v a) :
+    KatetovBlass J Sacks.trace :=
+  (Sacks.trace_iff_katetovBlass hj).mp (Sacks.trace_reduction hb hi hm)
+
+example {A : Set (Set ℕ)} (ha : MAD A) (small : #A < 𝔠)
+    {W : Set (List Bool)} (hW : Positive Sacks.trace W) (f : W → ℕ) :
+    ∃ a : Set ℕ, (generatedIdeal A).Small a ∧
+      Positive Sacks.trace (Subtype.val '' (f ⁻¹' a : Set W)) :=
+  (Sacks.no_trace_iff_positive (J := generatedIdeal A)
+    ⟨ideal_proper_of_infinite_ad ha.1,fun _ => inIdeal_of_finite _ (finite_singleton _)⟩).mp
+    (fun h => small.not_ge (Sacks.continuum_le_of_reduction ha h)) W hW f
+end SacksDomainConsumers
+
 section MadConstructions
 open MADTheory Invariants
 

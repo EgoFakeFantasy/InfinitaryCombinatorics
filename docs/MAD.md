@@ -270,6 +270,17 @@ Boolean 覆盖不必是逐点覆盖；每一层漏掉的点单独证为至多可
 由此同一个 Cohen 不可毁 MAD 在单次 Sacks 下也不可毁，无需 tight。
 名字和 Boolean 代数均在本库的 `Type` 内；不声称任意迭代保持。
 
+### Sacks 迹的正子域与单射判据
+
+[Brendle–Yatabe (2005)，定理 2.4.5(ii)–(v)](https://www.matmor.unam.mx/~michael/preprints_files/brendle_yatabe.pdf#page=14)。
+`Forcing.Sacks` 中的 `no_trace_iff_positive`、`no_trace_iff_positive_injective` 和
+`no_trace_iff_injective` 分别保留任意正子域上的任意函数、单射，以及全域单射。
+正子域 W 上的函数以 W 为实际定义域。`visits_perfect` 在无限次访问 W 的分支中取完美集，
+`thin_trace` 在其上递归选择带标记的互不交子片，每次使标签大于所有先前标签。
+这样，原迹小集的逆像仍为迹小集。对 ℕ 上可容许理想到 Sacks 迹的约化，
+≤K、≤KB 与存在单射约化等价；这不是任意目标理想的结论。
+这里只处理迹的组合判据，逆向力迫构造另列。
+
 ### 函数、谱与拓扑
 
 - [van Douwen 族](../InfinitaryCombinatorics/MAD/VanDouwen.lean) 在无额外基数假设下构造大小为 𝔠 的两两最终不同函数族。用未使用的函数作为储备，每步处理一个无穷定义域上的部分函数。[Graphs](../InfinitaryCombinatorics/MAD/Graphs.lean) 给出真正的子类型定义域表述，并证明加入竖列后函数图像构成 MAD 当且仅当原族满足 van Douwen 条件。
@@ -579,6 +590,18 @@ not by taking a nonzero countable meet. `of_cohen` reads a fresh binary name by 
 of one Cohen real for zero, so single-Cohen indestructibility gives single-Sacks indestructibility
 of the same MAD family. Tightness is not assumed. The names and algebras live in the project's
 `Type`; there is no iteration claim.
+
+### Positive domains and injective tests for the Sacks trace
+
+[Brendle–Yatabe (2005), Theorem 2.4.5(ii)–(v)](https://www.matmor.unam.mx/~michael/preprints_files/brendle_yatabe.pdf#page=14).
+In `Forcing.Sacks`, `no_trace_iff_positive`, `no_trace_iff_positive_injective` and
+`no_trace_iff_injective` keep the universal tests over arbitrary maps on positive domains,
+injections on positive domains and global injections. A map on W has domain W, not the whole tree.
+`visits_perfect` finds a perfect set in the limsup of the cylinders, not just in their closure.
+`thin_trace` marks a binary scheme of disjoint subcells, with each new label strictly above all
+previous labels. Preimages of trace-small sets remain trace-small. For admissible ideals on ℕ
+reducing to this particular trace, ≤K, ≤KB and the existence of an injective reduction coincide.
+The reverse forcing construction is separate.
 
 ### Functions, spectrum and topology
 
