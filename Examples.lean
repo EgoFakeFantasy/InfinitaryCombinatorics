@@ -989,3 +989,15 @@ example {P : Type} [Preorder P] (h : PreservesStationary P (P ⊕ Set P)) (X : T
   (properOnClub_of_stationary h).preserves_stationary
 
 end StationaryConsumers
+
+section ProperProjectionConsumers
+open InfinitaryCombinatorics.Forcing
+
+example : ProperOnClub (Sacks.Poset × Hechler.Poset) :=
+  (Stem.sigmaCentered (· ≤ ·)).sigmaLinked.proper_product_iff.mpr Sacks.properOnClub
+
+example {P Q : Type} [Preorder P] [Preorder Q] {π : Q → P} (proj : IsProjection π)
+    (proper : ProperOnClub Q) : ProperOnClub P :=
+  proper.of_embedding proj.injective
+
+end ProperProjectionConsumers

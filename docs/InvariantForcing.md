@@ -88,6 +88,15 @@ Relational ── Strong ── SplitSystem ────────────
 These statements concern ground stationary sets and arbitrary partition names for closure functions. No claim that a ground club remains closed under new sequences is needed.
 这里对基模型驻集和任意闭包函数分割名称量化，未假定旧 club 对新序列仍然封闭。
 
+## Properness and projections · proper 性与投影
+
+* [Descent](../InfinitaryCombinatorics/Forcing/ProperProjection.lean) works along every injective complete lattice homomorphism of the two Boolean completions. Push a partition name upward and reflect the value of the stationary closure test.
+  两个布尔完备化之间有单射完备格同态时，proper 性可以向下传递。证明把分割名称送到上层，再反映驻集闭包检验的布尔值。
+* [Countable reading](../InfinitaryCombinatorics/Forcing/RelativeCover.lean) suffices for the upward direction. For arbitrary indices and nonempty ground alphabets, each digit is covered by countably many names over the base. These readings compose by pairing indices. To preserve stationarity, put all candidate outputs in a single closure-function name over the base.
+  向上传递使用相对可数读取。对任意指标集和非空基模型字母表，每位由可数多个下层名称覆盖。这些名称可依赖中间泛型。两次读取用配对函数复合，驻集保持则将所有候选输出放入同一个下层闭包函数名称。
+* [SigmaLinkedOver](../InfinitaryCombinatorics/Forcing/RelativeLinked.lean) asks for a countable cover on each piece of which compatibility of projections implies compatibility upstairs. On each piece the projected conditions deciding distinct digits are incompatible. Their Boolean joins extend to a partition. In particular, for nonempty σ-linked Q, P × Q is proper exactly when P is proper in this formulation. The example combines Sacks and Hechler forcing.
+  若上层偏序有可数覆盖，且在每块内投影相容蕴含原条件相容，则每块内判定不同值的条件投影互不相容。按值取布尔上确界后可补成分割。因此对任意非空 σ-linked 的 Q，P × Q 的 proper 性等价于 P 的 proper 性。例子取 Sacks 和 Hechler 的直积。
+
 ## Sacks forcing · Sacks 力迫
 
 Conditions are nonempty perfect subsets of Cantor space ordered by inclusion. [Even digits](../InfinitaryCombinatorics/Forcing/SacksAntichain.lean) give an antichain of size 𝔠. [Clopen restriction](../InfinitaryCombinatorics/Forcing/SacksReal.lean) reads a branch distinct from every checked real.
