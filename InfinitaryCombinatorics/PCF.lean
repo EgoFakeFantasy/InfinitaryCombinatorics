@@ -47,6 +47,7 @@ import InfinitaryCombinatorics.PCF.ExtensionColours
 import InfinitaryCombinatorics.PCF.RankedLinks
 import InfinitaryCombinatorics.PCF.TraceBases
 import InfinitaryCombinatorics.PCF.UniformDensity
+import InfinitaryCombinatorics.PCF.BooleanLayers
 import InfinitaryCombinatorics.PCF.GammaInaccessibility
 import InfinitaryCombinatorics.PCF.StrictCovPP
 import InfinitaryCombinatorics.PCF.StrictCoverSpectrum

@@ -1294,6 +1294,20 @@ example {μ L : Cardinal.{w}} (hm : μ.IsStrongLimit) (hu : ℵ₀ < μ)
 
 end UniformDensityExample
 
+section BooleanLayersExample
+open PCF Forcing
+universe w
+
+example {B I : Type w} [CompleteBooleanAlgebra B] [LinearOrder I] [WellFoundedLT I]
+    {σ μ : Cardinal.{w}} (hs : ℵ₀ ≤ σ) (hm : ℵ₀ ≤ μ) (he : μ ^ ((2 : Cardinal.{w}) ^ σ) = μ)
+    (hi : #I ≤ 2 ^ μ) (hcc : ChainCondition σ B) (F : I → Set B)
+    (hF : Monotone F) (hf : ∀ i, BoolStage (F i)) (hc : ∀ i, LinkedOn (F i) μ)
+    (hd : ∀ i, MeetRich (F i) σ) : LinkedOn (⋃ i, F i) μ :=
+  linked_rich_layers hs hm he (cantor σ).le
+    (fun _ h => power_le_power_left (by simp) h.le) hi hcc hF hf hc hd
+
+end BooleanLayersExample
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w
