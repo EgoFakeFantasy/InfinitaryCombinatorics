@@ -35,13 +35,18 @@ theorem splits_no_decision {v s : ℕ → B} (h : splits v s = ⊤) :
   simp only [Pi.compl_apply,compl_compl,first,inf_top_eq] at b
   rw [a,b,sup_bot_eq]
 
+theorem ultraValue_of_small_base
+    (h : BoundingValue InfiniteName (fun _ => True) (splits (B := B)) κ)
+    (base : ∃ F : Set (ℕ → B), #F ≤ κ ∧ UltraBase F) : UltraValue B κ := by
+  refine ⟨base,fun J small f hf => ?_⟩
+  obtain ⟨s,_,hs⟩ := h.2 J small f hf
+  exact ⟨s,bot_unique (iSup_le fun j => (splits_no_decision (hs j)).le)⟩
+
 theorem ultraValue_of_reaping
     (h : BoundingValue InfiniteName (fun _ => True) (splits (B := B)) κ)
     (cnt : #(ℕ → B) ≤ κ) : UltraValue B κ := by
   obtain ⟨F,hF⟩ := exists_ultraBase B
-  refine ⟨⟨F,(mk_set_le F).trans cnt,hF⟩,fun J small f hf => ?_⟩
-  obtain ⟨s,_,hs⟩ := h.2 J small f hf
-  exact ⟨s,bot_unique (iSup_le fun j => (splits_no_decision (hs j)).le)⟩
+  exact ultraValue_of_small_base h ⟨F,(mk_set_le F).trans cnt,hF⟩
 
 variable {I : Type}
 

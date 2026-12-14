@@ -668,6 +668,10 @@ example : PartitionName MadMiller.digit ∧
     ∀ f, leStar MadMiller.digit (checkName MadMiller.Algebra f) = ⊥ :=
   ⟨MadMiller.digit_name,MadMiller.digit_unbounded⟩
 
+example (ch : (𝔠 : Cardinal.{0}) = ℵ₁) :
+    FamilyValues MadMiller.Algebra ℵ₁ ∧ FamilyValues Mathias.Algebra ℵ₁ :=
+  ⟨MadMiller.families_ch ch,Mathias.families_ch ch⟩
+
 end FiniteStemConsumers
 
 section LongLimitConsumers

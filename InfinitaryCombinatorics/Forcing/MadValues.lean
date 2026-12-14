@@ -1,8 +1,9 @@
+import InfinitaryCombinatorics.Forcing.SubsetSchedule
 import InfinitaryCombinatorics.Forcing.SmallCCC
 import InfinitaryCombinatorics.Forcing.MadExtension
 import InfinitaryCombinatorics.Forcing.RandomSeparation
 
-/-! A matching upper bound when all subset names can be scheduled
+/-! A matching upper bound when local representatives can be scheduled
 in 𝔟 steps. The recursion uses the initial ordinal, with no regularity
 assumption on the schedule. -/
 namespace InfinitaryCombinatorics.Forcing
@@ -13,9 +14,9 @@ open MadConstruction MADTheory
 
 variable {B : Type} [CompleteBooleanAlgebra B] {κ : Cardinal}
 
-theorem mad_of_bounding [Nontrivial B]
+theorem mad_of_bounding_scheduled [Nontrivial B]
     (bound : BoundingValue PartitionName PartitionName (leStar (B := B)) κ)
-    (unc : ℵ₀ < κ) (cnt : #(ℕ → B) ≤ κ) : MADValue B κ := by
+    (unc : ℵ₀ < κ) (schedule : SubsetSchedule (B := B) InfiniteName κ) : MADValue B κ := by
   classical
   obtain ⟨U,hu,count⟩ := countable_seed
   letI : Infinite U := infinite_coe_iff.mpr hu.1
@@ -24,9 +25,7 @@ theorem mad_of_bounding [Nontrivial B]
   have initial : ADNames seed := ground_ad hu.2
   let J := κ.ord.ToType
   have size : #J = κ := mk_ord_toType _
-  obtain ⟨e⟩ := (show Nonempty ((ℕ → B) ↪ J) from cnt.trans_eq size.symm)
-  let target := Function.invFun e
-  have onto : Function.Surjective target := Function.invFun_surjective e.injective
+  obtain ⟨target,validTarget,read⟩ := schedule
   have sm (i : J) : #(U ⊕ Iio i) < κ := by
     rw [mk_sum,lift_id,lift_id]
     exact add_lt_of_lt unc.le small
@@ -57,10 +56,14 @@ theorem mad_of_bounding [Nontrivial B]
   refine ⟨⟨U ⊕ J,Sum.elim seed f,inferInstance,?_,valid,fun v hv => ?_⟩,
     fun _ hJ lt _ ad => ad.escape_of_bounding bound hJ lt⟩
   · rw [mk_sum,lift_id,lift_id,size,Cardinal.add_eq_right unc.le small.le]
-  obtain ⟨i,rfl⟩ := onto v
+  refine schedule_test read
+    (fun x => ⨅ j, (infiniteValue (x ⊓ Sum.elim seed f j))ᶜ) ?_ v hv (fun i => ?_)
+  · intro q x y eq
+    exact AgreeOn.meet fun j => (AgreeOn.meet fun _ => AgreeOn.join fun n =>
+      AgreeOn.join fun _ => (eq n).inf (AgreeOn.refl q (Sum.elim seed f j n))).compl
   let p := ⨅ j, (infiniteValue (target i ⊓ Sum.elim seed f j))ᶜ
   have le : p ≤ infiniteValue (target i ⊓ f i) := by
-    refine le_trans (le_inf (le_top.trans (infiniteValue_iff.mpr hv).ge)
+    refine le_trans (le_inf (le_top.trans (infiniteValue_iff.mpr (validTarget i)).ge)
       (le_iInf fun j => ?_)) (step i (before i)).2.2
     rcases j with u | j
     · exact iInf_le _ (Sum.inl u)
@@ -68,6 +71,11 @@ theorem mad_of_bounding [Nontrivial B]
   have miss : p ≤ (infiniteValue (target i ⊓ f i))ᶜ := iInf_le _ (Sum.inr i)
   exact bot_unique ((le_inf le miss).trans inf_compl_eq_bot.le)
 
+theorem mad_of_bounding [Nontrivial B]
+    (bound : BoundingValue PartitionName PartitionName (leStar (B := B)) κ)
+    (unc : ℵ₀ < κ) (cnt : #(ℕ → B) ≤ κ) : MADValue B κ :=
+  mad_of_bounding_scheduled bound unc
+    (SubsetSchedule.of_global cnt ⟨⊤,fun k => top_unique (le_iSup_of_le k (le_iSup_of_le le_rfl le_rfl))⟩)
 
 theorem bounding_le_madValue [Nontrivial B] {μ : Cardinal}
     (bound : BoundingValue PartitionName PartitionName (leStar (B := B)) κ)
