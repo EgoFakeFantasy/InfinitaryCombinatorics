@@ -277,6 +277,34 @@ example (hs : omegaSplittingNumber = Cardinal.aleph 1)
 #print axioms exists_fi_mad_of_a_lt_s
 end FIMADAcceptance
 
+section GuzmanChecks
+open InfinitaryCombinatorics
+
+/-- The branch has positive range, not merely infinitely many distinct
+values or a range meeting one or several members infinitely often. -/
+example : ∃ A : Set (Set ℕ), MAD A ∧ ∀ T : Set (List ℕ),
+    [] ∈ T → (∀ ⦃s t⦄, t ∈ T → s <:+ t → s ∈ T) →
+    (∀ s ∈ T, ¬ InIdeal A {n | n :: s ∈ T}) →
+    ∃ x : ℕ → ℕ, (∀ n, Forcing.MadMiller.path x n ∈ T) ∧
+      ∀ F : Set (Set ℕ), F.Finite → F ⊆ A → (range x \ ⋃ a ∈ F, a).Infinite := by
+  obtain ⟨A,hA,h⟩ := Formalizations.Classics.Guzman.plus_ramsey_mad
+  refine ⟨A,hA,fun T h0 down succ => ?_⟩
+  obtain ⟨x,hx,ok⟩ := h.2 T ⟨h0,down,succ⟩
+  exact ⟨x,hx,fun F fin sub bad => ok ⟨F,fin,sub,bad⟩⟩
+
+example {D : Set (Set ℕ)}
+    (sa : R0.splittingNumber ≤ MADTheory.almostDisjointnessNumber)
+    (ha : R0.AlmostDisjoint D) (hc : D.Countable) :
+    ∃ A, D ⊆ A ∧ MAD A ∧ #A = 𝔠 ∧
+      (∀ s, ¬ InIdeal A s → ∃ a ∈ A, a ⊆ s) ∧
+      ∀ T, MADTheory.PositiveBranching A T →
+        ∃ x : ℕ → ℕ, (∀ n, Forcing.MadMiller.path x n ∈ T) ∧
+          #{a ∈ A | a ⊆ range x} = 𝔠 := by
+  obtain ⟨A,sub,hA,e,cs,pr⟩ := Formalizations.Classics.Guzman.extend_countable sa ha hc
+  exact ⟨A,sub,hA,e,cs.2,fun _ => MADTheory.PlusRamsey.continuum_branch cs pr⟩
+
+end GuzmanChecks
+
 section ClassicalChecks
 open InfinitaryCombinatorics InfinitaryCombinatorics.Invariants
 open InfinitaryCombinatorics.Formalizations.Classics

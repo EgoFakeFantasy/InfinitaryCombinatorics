@@ -3235,6 +3235,11 @@ example {p : MADTheory.PlusRamsey.Chart} {U : Set (Set ℕ)}
     ∃ q : MADTheory.PlusRamsey.Chart, q.Refines p ∧ ∀ y, q.Through y →
       ¬ InIdeal U (range y) :=
   MADTheory.PlusRamsey.Chart.avoid hp hs (fun a ha => (h a ha).small)
+
+example {A : Set (Set ℕ)} {T : Set (List ℕ)} (cs : MADTheory.CompletelySeparable A)
+    (pr : MADTheory.PlusRamsey A) (h : MADTheory.PositiveBranching A T) :
+    ∃ x : ℕ → ℕ, (∀ n, Forcing.MadMiller.path x n ∈ T) ∧ #{a ∈ A | a ⊆ range x} = 𝔠 :=
+  MADTheory.PlusRamsey.continuum_branch cs pr h
 section MadConstructions
 open MADTheory Invariants
 

@@ -73,16 +73,16 @@ theorem accumulate {I : Type} [LinearOrder I] (f : I → Batch X) (ha : ADFamily
 
 /-- Interleave arbitrary requirements whose witnesses survive further AD
 extensions. Each stage has fewer than 𝔠 batches, including at singular 𝔠. -/
-theorem run {T : Type} [Nonempty T] (X : SIndex → Set ℕ)
+theorem run_inside {T : Type} [Nonempty T] (X : SIndex → Set ℕ)
     (ht : #T ≤ 𝔠) (P : T → Set (Set ℕ) → Prop)
-    (ha : R0.AlmostDisjoint D) (hc : D.Countable)
+    (ha : R0.AlmostDisjoint D) (hc : D.Countable) {pool : Set (Set ℕ)} (hd : D ⊆ pool)
     (step : ∀ t (M : Set (Batch X)), Stage D M →
-      ∃ p, Extends D M p ∧ ∀ A, family D (insert p M) ⊆ A → P t A) :
-    ∃ A, D ⊆ A ∧ R0.AlmostDisjoint A ∧ ∀ t, P t A := by
+      ∃ p, Extends D M p ∧ p.members ⊆ pool ∧ ∀ A, family D (insert p M) ⊆ A → P t A) :
+    ∃ A, D ⊆ A ∧ A ⊆ pool ∧ R0.AlmostDisjoint A ∧ ∀ t, P t A := by
   classical
   obtain ⟨q,hq⟩ := continuum_schedule T ht
   have pick (i : CIndex) (M : Set (Batch X)) : ∃ p, Stage D M →
-      Extends D M p ∧ ∀ A, family D (insert p M) ⊆ A → P (q i) A := by
+      Extends D M p ∧ p.members ⊆ pool ∧ ∀ A, family D (insert p M) ⊆ A → P (q i) A := by
     by_cases h : Stage D M
     · obtain ⟨p,hp⟩ := step (q i) M h
       exact ⟨p,fun _ => hp⟩
@@ -91,8 +91,8 @@ theorem run {T : Type} [Nonempty T] (X : SIndex → Set ℕ)
     (pick i (range (fun j : Iio i => v j.val j.property))).choose
   let B (i : CIndex) := f '' Iio i
   let A := family D (f '' Set.univ)
-  have ok (i : CIndex) : Extends D (B i) (f i) ∧ P (q i) A := by
-    refine wellFounded_lt.induction (C := fun j => Extends D (B j) (f j) ∧ P (q j) A) i ?_
+  have ok (i : CIndex) : Extends D (B i) (f i) ∧ (f i).members ⊆ pool ∧ P (q i) A := by
+    refine wellFounded_lt.induction (C := fun j => Extends D (B j) (f j) ∧ (f j).members ⊆ pool ∧ P (q j) A) i ?_
     intro i ih
     have e : f i = (pick i (B i)).choose := by
       have eq : f i = (pick i (range (fun j : Iio i => f j.val))).choose :=
@@ -105,11 +105,28 @@ theorem run {T : Type} [Nonempty T] (X : SIndex → Set ℕ)
     have hi : #(Iio i) < 𝔠 := lt_ord.mp (Ordinal.typein_lt_self i)
     have hb := (pick i (B i)).choose_spec ⟨hc,had,sep,mk_image_le.trans_lt hi⟩
     rw [← e] at hb
-    exact ⟨hb.1,hb.2 A (family_mono (insert_subset (mem_image_of_mem _ (mem_univ i))
+    exact ⟨hb.1,hb.2.1,hb.2.2 A (family_mono (insert_subset (mem_image_of_mem _ (mem_univ i))
       (image_mono (subset_univ _))))⟩
-  refine ⟨A,subset_union_left,⟨ha.1.mono subset_union_left,
+  have contained : A ⊆ pool := by
+    rintro a (ha | ha)
+    · exact hd ha
+    obtain ⟨_,⟨i,_,rfl⟩,hm⟩ := mem_iUnion₂.mp ha
+    exact (ok i).2.1 hm
+  refine ⟨A,subset_union_left,contained,⟨ha.1.mono subset_union_left,
     (accumulate f ha.2 _ (fun i _ => (ok i).1)).1⟩,fun t => ?_⟩
   obtain ⟨i,rfl⟩ := hq t
-  exact (ok i).2
+  exact (ok i).2.2
+
+/-- The unrestricted version uses the whole powerset as the pool. -/
+theorem run {T : Type} [Nonempty T] (X : SIndex → Set ℕ)
+    (ht : #T ≤ 𝔠) (P : T → Set (Set ℕ) → Prop)
+    (ha : R0.AlmostDisjoint D) (hc : D.Countable)
+    (step : ∀ t (M : Set (Batch X)), Stage D M →
+      ∃ p, Extends D M p ∧ ∀ A, family D (insert p M) ⊆ A → P t A) :
+    ∃ A, D ⊆ A ∧ R0.AlmostDisjoint A ∧ ∀ t, P t A := by
+  obtain ⟨A,hA,_,ad,h⟩ := run_inside X ht P ha hc (subset_univ D) (fun t M st => by
+    obtain ⟨p,he,ok⟩ := step t M st
+    exact ⟨p,he,subset_univ _,ok⟩)
+  exact ⟨A,hA,ad,h⟩
 
 end InfinitaryCombinatorics.MADTheory.WeakTower
