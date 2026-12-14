@@ -41,6 +41,7 @@ import InfinitaryCombinatorics.PCF.RecordPrefixes
 import InfinitaryCombinatorics.PCF.CoherentApproach
 import InfinitaryCombinatorics.PCF.NormalApproach
 import InfinitaryCombinatorics.PCF.RevisedDensity
+import InfinitaryCombinatorics.PCF.BoundedGuesses
 import InfinitaryCombinatorics.PCF.GammaInaccessibility
 import InfinitaryCombinatorics.PCF.StrictCovPP
 import InfinitaryCombinatorics.PCF.StrictCoverSpectrum

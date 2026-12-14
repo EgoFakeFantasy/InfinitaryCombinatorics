@@ -1207,6 +1207,25 @@ example {X : Type w} {μ : Cardinal.{w}} (hm : μ.IsStrongLimit) (hu : ℵ₀ < 
 
 end RevisedDensityExample
 
+section BoundedGuessesExample
+open PCF
+universe w
+
+example {L : Cardinal.{w}} (h : ℵ₀ ≤ L) (hg : 2 ^ L = Order.succ L)
+    (A : Set (Point (Order.succ L))) :
+    ∃ b : CutBook (Point (Order.succ L)), ∃ C : Set (Point (Order.succ L)), IsClub C ∧
+      ∀ x ∈ C, ∀ y < x, b.tag y A < x ∧ b.tag y C < x := by
+  letI := Cardinal.noMaxOrder (h.trans (Order.le_succ _))
+  obtain ⟨b⟩ := cutBook_of_gch h hg
+  have hr := isRegular_succ h
+  obtain ⟨C,hC,_,he⟩ := b.closed_club
+    (PcfProject.cof_ord_toType_ne_aleph0_of_isRegular_of_aleph0_lt hr
+      (h.trans_lt (Order.lt_succ L)))
+    (PcfProject.smallInitialSegments_ord_toType_of_isRegular hr) IsClub.univ A
+  exact ⟨b,C,hC,he⟩
+
+end BoundedGuessesExample
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w

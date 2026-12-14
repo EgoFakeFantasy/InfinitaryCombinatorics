@@ -745,6 +745,10 @@ F : 𝒫(κ) × κ → κ，都有一条 p 满足 F(p ↾ s 的值域, p(s)) < p
 
 `RevisedDensity` 形式化 [Abraham–Magidor, Cardinal Arithmetic, (I.49)](https://www.winterschool.eu/files/3-Cardinal_Arithmetic.pdf#page=79) 的一般强极限形式。若 μ 是不可数强极限且 μ ≤ |X|，`revised_density` 给出同一阈值 σ < μ：每个 κ < μ 且 cf κ ≥ σ 都有大小恰好 |X| 的 P ⊆ [X]^κ，使每个 κ 元子集包含某个 P 成员。这里用的是 **精确并**，而非仅覆盖；不要求 κ 正则。由此可任选一个足够大的不可数正则指数（`regular_density`），沿嵌入下拉见证（`DenseSubsets.transfer`），并对每个相同范围的 κ，界定两两交均小于 κ 的 κ 元集族的大小不超过 |X|（`revised_ad_bound`）。
 
+### 断点编码与自指对角交
+
+`BoundedGuesses` 从 [Abraham–Magidor, §8.3](https://www.winterschool.eu/files/3-Cardinal_Arithmetic.pdf#page=80) 证明中分离出两项工具。对无限 λ，`cutBook_iff_gch` 把 2^λ = λ⁺ 等价地写成 λ⁺ 上存在断点编码；标签同时记录断点和初段，即使初段不变，断点不同也有不同标签。一般的 `self_diagonal_club` 允许每个位置选用的 club 依赖最终 club 在此处以前的迹；`CutBook.closed_club` 在任给 club 内得到同一个 C，对 C 上每个点，以下所有断点处 A 和 **C 自身** 的初段标签均已出现。
+
 ## 尾序尺度
 
 [ScalePoints](../InfinitaryCombinatorics/PCF/ScalePoints.lean) 在同一 universe 内分开尺度长度 X、坐标 I 和正规基数族 a。这里的比较是最终逐点严格小于。尺度要求每个截面都被某项最终严格支配。通常取 I 为奇异基数 κ 的共尾度，X 为 κ⁺。定理逐一列出对这些参数用到的条件。
