@@ -49,20 +49,22 @@ theorem common_cut {ω δ F G b γ D V cf A}
     (fun i t => (rest.2 i t).trans (self.2 i t).symm)
   exact eq ▸ hq
 
+theorem pull_eq {B j : M.Domain} (graph : ∀ p q, Entry_d M p q j ↔ M.mem p B ∧ q = p)
+    (U : M.Domain → Prop) : Pull_generic_d M j U = fun p => M.mem p B ∧ U p := by
+  funext p
+  apply propext
+  constructor
+  · rintro ⟨q, edge, hq⟩
+    obtain ⟨hp, rfl⟩ := (graph p q).mp edge
+    exact ⟨hp, hq⟩
+  · exact fun h => ⟨p, (graph p p).mpr ⟨h.1, rfl⟩, h.2⟩
+
 /-- A stage cut induces a genuine generic for the earlier forcing. -/
 theorem prefix_generic {α B R D V} (O : Cond_order_d M B R B) (L : Cond_order_d M D V D)
     (link : Row_link_d pairs α B R D V) {U : M.Domain → Prop} (gen : Generic_d M D V D U) :
     Generic_d M B R B (fun p => M.mem p B ∧ U p) := by
   obtain_dep ⟨j, graph, reg⟩ := row_link_embed_l zf link
   have g := reg_generic_l O L zf reg gen (reg.pull_inhabited_l O zf gen)
-  have eq : Pull_generic_d M j U = fun p => M.mem p B ∧ U p := by
-    funext p
-    apply propext
-    constructor
-    · rintro ⟨q, edge, hq⟩
-      obtain ⟨hp, rfl⟩ := (graph p q).mp edge
-      exact ⟨hp, hq⟩
-    · exact fun h => ⟨p, (graph p p).mpr ⟨h.1, rfl⟩, h.2⟩
-  exact eq ▸ g
+  exact pull_eq graph U ▸ g
 
 end InfinitaryCombinatorics.CountableSupport
