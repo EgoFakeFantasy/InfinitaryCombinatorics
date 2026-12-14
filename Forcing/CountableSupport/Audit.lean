@@ -28,6 +28,7 @@ import MillerReaping
 import MillerPPoint
 import PPointSentence
 import MillerIterationValues
+import PPointMaster
 import Lean
 
 open InfinitaryCombinatorics.CountableSupport
@@ -194,6 +195,13 @@ open InfinitaryCombinatorics.CountableSupport
 #print axioms Miller.pbase_iteration
 #print axioms Miller.pbase_of_limit_decisions
 #print axioms Miller.values_of_countable_steps
+#print axioms PPoint.diagonal
+#print axioms PPoint.finite_levels
+#print axioms PPoint.level_diagonal
+#print axioms PPoint.reflect_diagonal
+#print axioms PPoint.lift_at
+#print axioms PPoint.master_diagonal
+#print axioms PPoint.master_family
 #print axioms prefix_model
 #print axioms PrefixMap.factor
 #print axioms Reads.union_of_prefixes

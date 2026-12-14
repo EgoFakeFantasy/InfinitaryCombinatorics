@@ -270,3 +270,13 @@ Under ground CH, `Miller.prefix_values` proves 𝔟 = 𝔰 = 𝔯 = 𝔡 = 𝔠 
 [CheckedTable](CheckedTable.lean) 对固定的双参数公式复用 YesMetaZFC 的力迫翻译和真值引理。[CheckedInduction](CheckedInduction.lean) 用最终泛型滤子读取地模型里的力迫判定表，在最终扩张中通过分离实现对较早阶段的序数归纳，允许迭代在外部看来非良基。[CheckedZero](CheckedZero.lean) 在零阶段调用上游平凡力迫同构。
 
 [CheckedIteration](CheckedIteration.lean) 在不假定 CH 的条件下证明，任意内部有限长的 Miller 前缀保持原来的 ω-分裂族和 P 点基。一般长度的归纳已处理零、后继及所有可数子集有界的极限。[MillerIterationValues](MillerIterationValues.lean) 将其与地模型 CH 和长迭代基数计算结合。**条件性结论** `Miller.values_of_countable_steps` 仍需证明 ω₂ 以下共尾性为 ω 的极限处的两项性质。每个新序列的所有行都要由同一个旧分裂集分裂，每个新实数都要被旧基的一个成员判定。两项都可使用给定泛型的每个严格前缀上的保持性。
+
+## P-point diagonalization at master conditions / 主条件下的 P 点对角化
+
+[Blass and Shelah, §4](https://backend.production.deepblue-documents.lib.umich.edu/server/api/core/bitstreams/fd30bfb0-3b47-4ffe-b9a0-efe39ae4eff1/content#page=16) use the diagonal property of Lemmas 4.4 and 4.6. [PPointDiagonal](PPointDiagonal.lean) proves that some base member Y satisfies Y ∖ n ⊆ Xₙ for unboundedly many n. The tail includes n. [PPointLevels](PPointLevels.lean) allows finitely many requests at each level. [PPointReflection](PPointReflection.lean) reflects the bounded assertion in the membership structure of H(χ).
+
+[PPointLift](PPointLift.lean) and [PPointMaster](PPointMaster.lean) reuse the YesMetaZFC proper iteration lemma, the elementary lift and ground trace. The ground choice of N and X precedes the choice of row, master, generic and list in N[G]. This applies to rows in N where the original base still generates a P-point. Choosing the successive quotient conditions and fusing them at countable cofinality still require proof.
+
+[Blass 与 Shelah 第 4 节](https://backend.production.deepblue-documents.lib.umich.edu/server/api/core/bitstreams/fd30bfb0-3b47-4ffe-b9a0-efe39ae4eff1/content#page=16) 使用引理 4.4 和 4.6 中的对角化性质。[PPointDiagonal](PPointDiagonal.lean) 证明存在基成员 Y，使得对无界多个 n 有 Y ∖ n ⊆ Xₙ，其中尾段包含 n。[PPointLevels](PPointLevels.lean) 允许每一层有有限多个要求。[PPointReflection](PPointReflection.lean) 在 H(χ) 的成员关系结构中反射该有界断言。
+
+[PPointLift](PPointLift.lean) 和 [PPointMaster](PPointMaster.lean) 复用 YesMetaZFC 的 proper 迭代引理、初等提升和地模型回拉。在地模型中先选定 N 和 X，之后才选阶段、主条件、泛型以及 N[G] 内的序列。它适用于 N 中仍保持原 P 点基的阶段。可数共尾极限处逐步选取商力迫条件并完成融合的证明仍待完成。

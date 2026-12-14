@@ -47,7 +47,8 @@ for module in SupportBound NamedStep RealTrace Reading CountableSupport CohenChe
     OmegaSplit MillerRowMarks MillerRowFusion MillerOmegaSplit OmegaSplitLimit \
     MillerThinFusion MillerPrediction MillerFan MillerPreference MillerSpacing MillerHomogeneous MillerReaping \
     MillerBase MillerPPoint CountableTower CHTower CHPPoint PPointSentence \
-    CheckedTable CheckedInduction CheckedZero CheckedIteration MillerIterationValues; do
+    CheckedTable CheckedInduction CheckedZero CheckedIteration MillerIterationValues \
+    PPointDiagonal PPointLevels PPointReflection PPointLift PPointMaster; do
   lean -o "$out/$module.olean" "$module.lean"
 done
 lean Audit.lean
