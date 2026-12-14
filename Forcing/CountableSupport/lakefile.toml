@@ -7,7 +7,7 @@ roots = ["SupportBound", "NamedStep", "RealTrace", "Reading", "CountableSupport"
   "CanonicalNames", "DefinableFactor", "Presentation", "DefinableCohen", "Mathias", "Miller", "Intermediate",
   "LabelledClub", "MathiasSteps", "MathiasProper",
   "MillerCone", "MillerFront", "MillerRun", "MillerFusion", "MillerProper",
-  "RealTables", "FamilyReading", "SuccessorGeneric", "FactorAt"]
+  "RealTables", "FamilyReading", "SuccessorGeneric", "FactorAt", "MathiasReal", "MathiasSplitting"]
 
 [[require]]
 name = "YesMetaZFC"
