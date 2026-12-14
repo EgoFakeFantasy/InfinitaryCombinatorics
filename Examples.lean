@@ -1597,6 +1597,24 @@ example {σ μ : Cardinal.{w}} {c : Point σ → Cardinal.{w}} {S : Set (Point �
 
 end StationaryCoversExample
 
+section LocalHullComparisonExample
+open PCF
+universe w
+
+example {κ μ : Cardinal.{w}} (hi : ℵ₀ ≤ κ) (M N : Set (Point μ))
+    (hc : IsCofinal (M ∩ N))
+    (hb : ∀ x, #(Iio x) < κ → x ∈ N)
+    (ha : ∀ y ∈ M ∩ N, (#(Iio y)).IsRegular → κ < #(Iio y) →
+      ∀ x ∈ M, x < y → ∃ z ∈ M ∩ N, x ≤ z ∧ z < y)
+    {h : Point μ → Point μ → Point μ} (hh : CofinalTable h)
+    (hm : ∀ y ∈ M, ∀ x ∈ M, h y x ∈ M)
+    (hn : ∀ y ∈ N, ∀ x ∈ N, h y x ∈ N) :
+    M ⊆ N :=
+  hh.subset hm hn hb hc fun _ hy he ht =>
+    ha _ hy (cofAnchor_regular he (hi.trans ht.le)) ht
+
+end LocalHullComparisonExample
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w

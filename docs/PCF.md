@@ -1002,6 +1002,19 @@ cf θ 切分 θ 大小的目标并收缩块；端点 κ = θ 不要求 θ^cf θ 
   对所有较早层遗漏的点作对角闭包得到单块。下界由 μ⁺ 的表示给出。
 - 这里 σ 不可数；这不处理 cf μ = ℵ₀ 的 aleph 不动点。
 
+### 两个序数闭包只比较共同的正则坐标
+
+参考 [Shelah Sh:430, Claim 1.1（印刷页 65 引 Sh:400, 5.1A(1)）](https://shelah.logic.at/files/198316/430.pdf#page=7)
+的闭包比较步骤。`cofinalTable_exists` 在每个 μ 上构造一张二元表：
+对角元是 y 的共尾数取初始序数，两个三角区分别选取和解读共尾列下标。
+`cofAnchor_key` 给 μ 以下每个正则基数唯一的固定标签。
+
+`CofinalTable.compare` 证明两个对表封闭的集合 M、N 只需在共同的大正则标签 y 处
+让 M ∩ N 在 M ∩ y 中共尾，再包含底段，就有每个共同点以下的 M 都进入 N；
+若交集还在 μ 中共尾，`CofinalTable.subset` 给出 M ⊆ N。
+与 `hull_comparison` 的逐点要求不同，不需要在所有正则坐标上同时读值。
+这是序数闭包版比较引理；没有假设初等子模型，也没有形式化整个 Sh:430 Claim 1.1。
+
 ## 尾序尺度
 
 [ScalePoints](../InfinitaryCombinatorics/PCF/ScalePoints.lean) 在同一 universe 内分开尺度长度 X、坐标 I 和正规基数族 a。这里的比较是最终逐点严格小于。尺度要求每个截面都被某项最终严格支配。通常取 I 为奇异基数 κ 的共尾度，X 为 κ⁺。定理逐一列出对这些参数用到的条件。

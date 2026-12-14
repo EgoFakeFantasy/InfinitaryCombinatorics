@@ -67,6 +67,7 @@ import InfinitaryCombinatorics.PCF.ExactRevisedEndpoint
 import InfinitaryCombinatorics.PCF.StrictRevisedPowers
 import InfinitaryCombinatorics.PCF.ProductCompletion
 import InfinitaryCombinatorics.PCF.StationaryCovers
+import InfinitaryCombinatorics.PCF.LocalHullComparison
 import InfinitaryCombinatorics.PCF.GammaInaccessibility
 import InfinitaryCombinatorics.PCF.StrictCovPP
 import InfinitaryCombinatorics.PCF.StrictCoverSpectrum
