@@ -122,19 +122,17 @@ theorem branch_unique (hw : M.IsOmega ω) (pos : Poset_d pairs ω A T S)
   subst b
   exact fseq_end_rebuild_l pairs Z.1 ext ext'
 
-/-- Uniformize once on the whole set of immediate successors. Each
-such successor has just one selected descendant on the next front. -/
-theorem advance_of_choices (hw : M.IsOmega ω) (pos : Poset_d pairs ω A T S)
-    (front : Front_d pairs ω A N L) (i : M.Domain)
-    (pickLabel : ∀ w, BranchAt_d pairs ω L w → ∃ y, Choose_d pairs ω A T N J i L w y)
-    {W} (prod : M.IsCartesianProduct pairs W S A) :
+variable (I : kpair_convention_l.Interpretation M) in
+set_predicate Viable_d / viable_m (ω A T N J i L W w) in M using I :=
+  ⟪∃ y ∈ W, choose_sat_l(ω, A, T, N, J, i, L, w, y)⟫
+
+/-- Keep only immediate successors admitting a permitted new label.
+Unboundedly many at each node suffice for the same fusion theorem. -/
+theorem advance_thin (hw : M.IsOmega ω) (pos : Poset_d pairs ω A T S)
+    (front : Front_d pairs ω A N L) (i : M.Domain) {W}
+    (many : ∀ t P, Entry_d M t P L → ∀ n, M.mem n ω → ∃ m, M.mem m ω ∧ M.mem n m ∧
+      ∃ w, M.mem w P ∧ Fseq_end_d pairs ω w t m ∧ Viable_d pairs ω A T N J i L W w) :
     ∃ K, M.MemberSubset K W ∧ Front_d pairs ω A N K ∧ Advance_d pairs ω A T J i L K := by
-  let η := ((Definable.nilEnv ω).push ω).push L
-  let ψ : UnarySchema 2 := { code := closedₛ branchAt_m (.bound 2) (.bound 1) .newest }
-  obtain_dep ⟨B, spec⟩ := ZF.separation_exists_d zf ψ η S
-  have br w : M.mem w B ↔ M.mem w S ∧ BranchAt_d pairs ω L w :=
-    (spec w).trans (and_congr Iff.rfl (readₛ branchAt_sat_l pairs Z.1 (η.push w)
-      (.bound 2) (.bound 1) .newest))
   let ρ := (((((((Definable.nilEnv ω).push ω).push A).push T).push N).push J).push i).push L
   let φ : BinarySchema 7 := {
     code := closedₛ choose_m (.bound 8) (.bound 7) (.bound 6) (.bound 5) (.bound 4)
@@ -142,11 +140,21 @@ theorem advance_of_choices (hw : M.IsOmega ω) (pos : Poset_d pairs ω A T S)
   have read w y : φ.denote ρ w y ↔ Choose_d pairs ω A T N J i L w y :=
     readₛ choose_sat_l pairs Z.1 ((ρ.push w).push y) (.bound 8) (.bound 7) (.bound 6) (.bound 5)
       (.bound 4) (.bound 3) (.bound 2) (.bound 1) .newest
+  let η := ρ.push W
+  let ψ : UnarySchema 8 := {
+    code := closedₛ viable_m (.bound 8) (.bound 7) (.bound 6) (.bound 5) (.bound 4)
+      (.bound 3) (.bound 2) (.bound 1) .newest }
+  obtain_dep ⟨B, spec⟩ := ZF.separation_exists_d zf ψ η S
+  have br w : M.mem w B ↔ M.mem w S ∧ Viable_d pairs ω A T N J i L W w :=
+    (spec w).trans (and_congr Iff.rfl (readₛ viable_sat_l pairs Z.1 (η.push w)
+      (.bound 8) (.bound 7) (.bound 6) (.bound 5) (.bound 4) (.bound 3) (.bound 2) (.bound 1) .newest))
+  have branch w (hb : M.mem w B) : BranchAt_d pairs ω L w := by
+    obtain_dep ⟨_, _, _, _, _, _, _, _, _, _, _, t, P, a, tp, wp, ext, _⟩ := ((br w).mp hb).2
+    exact ⟨t, P, a, tp, wp, ext⟩
   obtain_dep ⟨H, fn, pick⟩ := ZFC.uniformize_formula_l pairs Z φ ρ (X := B) (Y := W) (by
     intro w hw'
-    obtain_dep ⟨y, hy⟩ := pickLabel w ((br w).mp hw').2
-    obtain_dep ⟨v, Q, pair, hq, _, hv, _⟩ := id hy
-    exact ⟨y, (prod y).mpr ⟨v, ((pos.2.1 Q).mp hq).1.1 v hv, Q, hq, pair⟩, (read w y).mpr hy⟩)
+    obtain_dep ⟨y, hy, ok⟩ := ((br w).mp hw').2
+    exact ⟨y, hy, (read w y).mpr ok⟩)
   obtain_dep ⟨K, range⟩ := ZF.exists_range_of_setFunction zf pairs fn.1 fn.2.1
   have sub : M.MemberSubset K W := fun y hy =>
     ((range y).mp hy).elim fun _ h => fn.output_mem_of_pairMember h
@@ -164,7 +172,7 @@ theorem advance_of_choices (hw : M.IsOmega ω) (pos : Poset_d pairs ω A T S)
       (pair : KPair_d M y v Q) (zr : Entry_d M z R K) (wz : M.MemberSubset w z) :
       v = z ∧ Q = R := by
     obtain_dep ⟨u, x, hu, ux, code, hr, _, hz, _, uz, _⟩ := info z R zr
-    have same := branch_unique Z hw pos front ((br w).mp hb).2 ((br u).mp hu).2
+    have same := branch_unique Z hw pos front (branch w hb) (branch u hu)
       (((pos.2.1 R).mp hr).1.1 z hz) wz uz
     subst u
     have eq := fn.1.2 w y x wy ux
@@ -178,9 +186,9 @@ theorem advance_of_choices (hw : M.IsOmega ω) (pos : Poset_d pairs ω A T S)
     obtain_dep ⟨w, y, hb, wy, pair, _, _, _, _, wv, _⟩ := info v Q e
     exact unique w y v Q z R hb wy pair zr (go wv vz)
   · intro t P e n hn
-    obtain ⟨hp, _, _, split⟩ := front.1 t P e
-    obtain_dep ⟨m, hm, nm, w, wp, ext⟩ := split n hn
-    have hb := (br w).mpr ⟨((pos.2.1 P).mp hp).1.1 w wp, t, P, m, e, wp, ext⟩
+    have hp := (front.1 t P e).1
+    obtain_dep ⟨m, hm, nm, w, wp, ext, x, xw, ok⟩ := many t P e n hn
+    have hb := (br w).mpr ⟨((pos.2.1 P).mp hp).1.1 w wp, x, xw, ok⟩
     obtain_dep ⟨y, _, wy⟩ := fn.2.2 w hb
     obtain_dep ⟨v, Q, pair, _, _, _, _, wv, _⟩ := (read w y).mp (pick w y wy)
     exact ⟨m, hm, nm, w, v, Q, ext, wv, y, pair, (range y).mpr ⟨w, wy⟩⟩
@@ -188,6 +196,21 @@ theorem advance_of_choices (hw : M.IsOmega ω) (pos : Poset_d pairs ω A T S)
     obtain_dep ⟨w, y, hb, wy, pair, _, _, _, _, wv, hit, t, P, a, entry, _, ext, qp⟩ := info v Q e
     exact ⟨hit, t, P, a, w, entry, ext, wv, qp, fun z R zr wz =>
       (unique w y v Q z R hb wy pair zr wz).1⟩
+
+/-- Uniformize once on the whole set of immediate successors. Each
+such successor has just one selected descendant on the next front. -/
+theorem advance_of_choices (hw : M.IsOmega ω) (pos : Poset_d pairs ω A T S)
+    (front : Front_d pairs ω A N L) (i : M.Domain)
+    (pickLabel : ∀ w, BranchAt_d pairs ω L w → ∃ y, Choose_d pairs ω A T N J i L w y)
+    {W} (prod : M.IsCartesianProduct pairs W S A) :
+    ∃ K, M.MemberSubset K W ∧ Front_d pairs ω A N K ∧ Advance_d pairs ω A T J i L K := by
+  apply advance_thin Z hw pos front i
+  intro t P e n hn
+  obtain_dep ⟨m, hm, nm, w, wp, ext⟩ := (front.1 t P e).2.2.2 n hn
+  obtain_dep ⟨y, hy⟩ := pickLabel w ⟨t, P, m, e, wp, ext⟩
+  obtain_dep ⟨v, Q, pair, hq, _, hv, _⟩ := id hy
+  exact ⟨m, hm, nm, w, wp, ext, y,
+    (prod y).mpr ⟨v, ((pos.2.1 Q).mp hq).1.1 v hv, Q, hq, pair⟩, hy⟩
 
 theorem advance (hw : M.IsOmega ω) (pos : Poset_d pairs ω A T S)
     (closed : Closed (M := M) A S N) (inj : M.IsSetInjectionFromTo pairs J N ω)
