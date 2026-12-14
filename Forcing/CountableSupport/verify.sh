@@ -32,7 +32,7 @@ for module in SupportBound NamedStep RealTrace Reading CountableSupport CohenChe
     SplittingUpper MathiasExact MillerBranch MillerLower PrefixContinuum DenseCodes DensePrefixes \
     ReflectRow PrefixChain HartogsPreservation OmegaTwo Separative TwoSeparative RowSeparative \
     SmallBasis BasisUnion TraceMaster LimitBasis TwoBasis SuccessorBasis DensityInduction Density LongIterations \
-    LongModels ValueSentences; do
+    LongModels ValueSentences Reaping MathiasReaping ReapingSentence; do
   lean -o "$out/$module.olean" "$module.lean"
 done
 lean Audit.lean

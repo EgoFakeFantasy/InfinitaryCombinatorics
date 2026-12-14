@@ -70,14 +70,9 @@ theorem small_range {ν Y X G} (ord : M.IsOrdinal ν) (size : M.CardinalLessOrEq
   exact ZF.ordinal_image_bound_l pairs zf ord size onto
     (fun y hy => ((ran y).mp hy).imp (fun x h => ⟨onto.input_mem_of_pairMember h, h⟩))
 
-/-- Internal uniformization over the range of a cofinal sequence.
-No enumeration of the final functions or continuum hypothesis is needed. -/
-theorem cofinal_bounds {w W F C G ν γ}
-    (prod : M.IsCartesianProduct pairs W w w) (cf : M.IsCofinality pairs ν γ)
-    (bounds : ∀ a, M.mem a γ → ∃ g, StageBound_d pairs w W F C G a g)
-    (read : ∀ f, M.IsSetFunctionFromTo pairs f w w → ∃ i, M.mem i γ ∧
-      ∀ a, M.mem a γ → M.mem i a → AtStage_d M W F C G f a) :
-    CofinalBounds (M := M) pairs w ν := by
+/-- The range of an internal cofinal sequence, with its size bound. -/
+theorem cofinal_range {γ ν} (cf : M.IsCofinality pairs ν γ) :
+    ∃ D, M.CardinalLessOrEqual pairs D ν ∧ M.MemberSubset D γ ∧ M.IsUnionOf γ D := by
   obtain_dep ⟨S, seq⟩ := cf.hasCofinalSequence
   obtain_dep ⟨D, ran, sup⟩ := seq.2.2.1.2.2
   obtain_dep ⟨id, bij⟩ := ZF.exists_identityBijection zf pairs ν
@@ -87,6 +82,17 @@ theorem cofinal_bounds {w W F C G ν γ}
     intro a ha
     obtain_dep ⟨i, ia⟩ := (ran a).mp ha
     exact seq.2.2.2 i ((s.2.2 i).mpr ⟨a, ia⟩) a ia
+  exact ⟨D, small, sub, sup⟩
+
+/-- Internal uniformization over the range of a cofinal sequence.
+No enumeration of the final functions or continuum hypothesis is needed. -/
+theorem cofinal_bounds {w W F C G ν γ}
+    (prod : M.IsCartesianProduct pairs W w w) (cf : M.IsCofinality pairs ν γ)
+    (bounds : ∀ a, M.mem a γ → ∃ g, StageBound_d pairs w W F C G a g)
+    (read : ∀ f, M.IsSetFunctionFromTo pairs f w w → ∃ i, M.mem i γ ∧
+      ∀ a, M.mem a γ → M.mem i a → AtStage_d M W F C G f a) :
+    CofinalBounds (M := M) pairs w ν := by
+  obtain_dep ⟨D, small, sub, sup⟩ := cofinal_range Z cf
   obtain_dep ⟨P, power⟩ := ZF.exists_powerSet zf W
   let ρ := (((((Definable.nilEnv w).push w).push W).push F).push C).push G
   let φ : BinarySchema 5 := {

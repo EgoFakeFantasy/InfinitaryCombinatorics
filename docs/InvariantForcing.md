@@ -298,6 +298,10 @@ Under CH, [both Baire and slalom values](../InfinitaryCombinatorics/Forcing/Smal
 
 [模型见证](../Forcing/CountableSupport/LongModels.lean) 与[对象句子](../Forcing/CountableSupport/ValueSentences.lean) 给出两个完整取值陈述在 Project 中的一致性及独立性。两句都包含 𝔠 = ℵ₂，故 CH 模型可同时作为反例。
 
+[Mathias reaping](../Forcing/CountableSupport/MathiasReaping.lean) also gives 𝔯 = cf(γ) for lengths of uncountable ground cofinality. [Joint consistency](../Forcing/CountableSupport/ReapingSentence.lean) adds 𝔯 to the Mathias calculation at ω₂ over CH.
+
+[Mathias 收割数](../Forcing/CountableSupport/MathiasReaping.lean) 对地模型中共尾数不可数的长度还给出 𝔯 = cf(γ)。[联合一致性](../Forcing/CountableSupport/ReapingSentence.lean) 在 CH 上的 ω₂ 长度 Mathias 取值中加入 𝔯。
+
 [LongReading](../InfinitaryCombinatorics/Forcing/LongReading.lean) treats nested complete embeddings whose ranges have dense union. With uncountable cofinality ν and the ν-chain condition, every list of fewer than ν real names comes from a common stage. [LongValues](../InfinitaryCombinatorics/Forcing/LongValues.lean) computes 𝔡, 𝔟 and 𝔰 separately when ν equals the size of the index order, using the respective earlier upper families and later real hypotheses. [LongContinuum](../InfinitaryCombinatorics/Forcing/LongContinuum.lean) lifts local covers and obtains distinct names from the diagonal lower bound on domination.
 若嵌套的完备嵌入像之并稠密，共尾数 ν 不可数且满足 ν 链条件，则少于 ν 个实数名称能在同一阶段读取。当指标集大小等于 ν 时，分别利用相应的早期上界族与后期新增实数计算 𝔡、𝔟 和 𝔰。局部覆盖给出连续统上界，支配数的对角下界提供互异名称。
 
