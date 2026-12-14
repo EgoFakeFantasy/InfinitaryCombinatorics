@@ -843,6 +843,18 @@ Theorem 7.1 的递归和反证，不在这一步要求原正则因子构成区�
   任一指标的所有前项都在该指标之前的闭前段内，因而与 `spectrum_no_long_free` 矛盾。
   这里尚不借用正则区间的无孔性。
 
+### 渐进正则区间的完整无孔性
+
+`RegularInterval` 只要求两个坐标间的每个正则基数仍在值域中。
+`RegularInterval.no_holes` 是 Abraham–Magidor, [Cardinal Arithmetic](https://www.winterschool.eu/files/3-Cardinal_Arithmetic.pdf#page=35),
+Theorem 3.9：若 |I| < min a 且 a 为正则区间，则 pcf(a) 为正则区间。
+和 `no_holes_indexed` 不同，目标无需大于 2^|I|，也不要求 I 无穷。
+
+`RegularInterval.complete_iff` 刻画任意 σ 的完整谱：恰为原坐标和从每个严格聚点 μ
+得到的 Γ(|I|⁺,σ) 表示的并。反向先把见证理想限制在某个原坐标以上，
+再以区间性将各标签送回原积，保留同一完备度。
+`RegularInterval.complete_no_holes` 因而给出任意 σ-完备理想版本，不以 SSH 为前提。
+
 ## 尾序尺度
 
 [ScalePoints](../InfinitaryCombinatorics/PCF/ScalePoints.lean) 在同一 universe 内分开尺度长度 X、坐标 I 和正规基数族 a。这里的比较是最终逐点严格小于。尺度要求每个截面都被某项最终严格支配。通常取 I 为奇异基数 κ 的共尾度，X 为 κ⁺。定理逐一列出对这些参数用到的条件。

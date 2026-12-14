@@ -1435,6 +1435,19 @@ example {I : Type w} {a : I → Cardinal.{w}} {κ L : Cardinal.{w}}
 
 end LadderBoundsExample
 
+section RegularIntervalExample
+open PCF
+universe w
+
+example {I : Type w} {a : I → Cardinal.{w}} {μ ν τ σ : Cardinal.{w}}
+    (ha : RegularInterval a) (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i)
+    (hm : CompletePossible a σ μ) (ht : CompletePossible a σ τ)
+    (hn : ν.IsRegular) (hl : μ ≤ ν) (hu : ν ≤ τ) : CompletePossible a σ ν := by
+  obtain ⟨i,hi⟩ := (hm.possible hr).lower hr
+  exact ha.complete_no_holes hr hp ht i hn (hi.trans hl) hu
+
+end RegularIntervalExample
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w
