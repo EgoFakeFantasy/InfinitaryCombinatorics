@@ -3268,6 +3268,12 @@ example (h : (𝔠 : Cardinal.{0}) = ℵ₁) :
     ∃ A : Set (Set ℕ), WeaklyTight A ∧ ¬ PlusRamsey A := by
   obtain ⟨A,_,hw,hn⟩ := weakly_tight_not_plus_ramsey_ch h
   exact ⟨A,hw,hn⟩
+open Forcing in
+example :
+    ∃ A, MAD A ∧ #A = 𝔠 ∧ ¬ MADTheory.PlusRamsey A ∧
+      ∀ (B : Type) [CompleteBooleanAlgebra B] (p : B),
+        Sacks.Destroys (generatedIdeal A) p ↔ BranchCodes.AddsReal p :=
+  BranchCodes.zfc
 section MadConstructions
 open MADTheory Invariants
 

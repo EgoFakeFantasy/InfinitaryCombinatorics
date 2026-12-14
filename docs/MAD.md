@@ -419,6 +419,22 @@ Boolean 覆盖不必是逐点覆盖；每一层漏掉的点单独证为至多可
   弱紧但不是 ⁺-Ramsey 的 MAD。这里只需要与每条分支正交，不把这条选择引理说成
   原文引理 33 的反链结论。两项存在定理都用 CH，不断言见证相同。
 
+#### 含 Cantor 子族的 MAD 恰由添实破坏
+
+- [Brendle–Yatabe，第 2 页](https://www.matmor.unam.mx/~michael/preprints_files/brendle_yatabe.pdf#page=2)
+  给出二叉树分支的例子；这里再用其[定理 2.4.5](https://www.matmor.unam.mx/~michael/preprints_files/brendle_yatabe.pdf#page=14)
+  及已核的 Sacks 接口。[MadBranchCodes](../InfinitaryCombinatorics/Forcing/MadBranchCodes.lean)
+  只要从 Cantor 空间到旧 AD 的单射逐坐标的成员判定是开集，就能给每个柱标号：
+  每个小集的逆像只被有限多条分支无穷次访问。对完整树的分支例还得到
+  Katětov–Blass 约化；更换标号后只保留原迹理想的可数界。
+- [MadBranchDestruction](../InfinitaryCombinatorics/Forcing/MadBranchDestruction.lean)
+  对含不可数 Borel 子族的 MAD 及全分支例，在同一非零条件下把一个无限正交名字的
+  存在性与一个不同于全部旧实数的二进名字的存在性等同。从破坏推出添实只用
+  原族极大性。特别得到 ZFC 的连续统大小且非 ⁺-Ramsey 的 MAD，被单次 Sacks 破坏。
+  [MadBranchExamples](../InfinitaryCombinatorics/Forcing/MadBranchExamples.lean)
+  将此结论应用于 [Guzmán，命题 31、34](https://arxiv.org/pdf/1810.08763#page=16)
+  的两个 CH 见证，不断言所有非 ⁺-Ramsey、Laflamme 或弱紧 MAD 都会这样。
+
 ### 函数、谱与拓扑
 
 - [van Douwen 族](../InfinitaryCombinatorics/MAD/VanDouwen.lean) 在无额外基数假设下构造大小为 𝔠 的两两最终不同函数族。用未使用的函数作为储备，每步处理一个无穷定义域上的部分函数。[Graphs](../InfinitaryCombinatorics/MAD/Graphs.lean) 给出真正的子类型定义域表述，并证明加入竖列后函数图像构成 MAD 当且仅当原族满足 van Douwen 条件。
@@ -911,6 +927,26 @@ The proof follows [Schrittesser, §§2–3](https://arxiv.org/pdf/1703.01806#pag
   Orthogonality to branches suffices; the selection lemma is not stated
   as the antichain conclusion of Lemma 33. Both existence results use CH;
   the witnesses need not coincide.
+
+#### MAD families with a Cantor subfamily detect the addition of a real
+
+- Start with [Brendle–Yatabe's example, p. 2](https://www.matmor.unam.mx/~michael/preprints_files/brendle_yatabe.pdf#page=2)
+  and the existing Sacks API for [Theorem 2.4.5](https://www.matmor.unam.mx/~michael/preprints_files/brendle_yatabe.pdf#page=14).
+  [MadBranchCodes](../InfinitaryCombinatorics/Forcing/MadBranchCodes.lean)
+  needs only an injection from Cantor space into the AD family whose
+  coordinate membership tests are open. Its cylinder labels give **finite**
+  visiting sets for the preimages of all small sets. For the full branch
+  example a Katětov–Blass map also follows, retaining only the countable
+  trace bound when changing labels.
+- [MadBranchDestruction](../InfinitaryCombinatorics/Forcing/MadBranchDestruction.lean)
+  equates an infinite orthogonal name with a new binary real below the
+  same positive condition for a MAD containing an uncountable Borel
+  subfamily or all old branches. Destruction implies a new real for
+  *any* MAD. Apply this to the ZFC continuum-sized non-⁺-Ramsey example,
+  in particular for Sacks forcing. [MadBranchExamples](../InfinitaryCombinatorics/Forcing/MadBranchExamples.lean)
+  gives the two CH instances from [Guzmán, Propositions 31 and 34](https://arxiv.org/pdf/1810.08763#page=16).
+  No general implication from failure of ⁺-Ramsey, the Laflamme property
+  or weak tightness alone is asserted.
 
 ### Functions, spectrum and topology
 

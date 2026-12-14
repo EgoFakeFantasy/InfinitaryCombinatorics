@@ -60,6 +60,7 @@ import InfinitaryCombinatorics.MAD.PlusExtension
 import InfinitaryCombinatorics.MAD.PlusObstruction
 import InfinitaryCombinatorics.MAD.LaflammeBranch
 import InfinitaryCombinatorics.MAD.WeakTightBranch
+import InfinitaryCombinatorics.Forcing.MadBranchExamples
 import InfinitaryCombinatorics.Forcing.CohenMad
 import InfinitaryCombinatorics.Forcing.CohenPrediction
 import InfinitaryCombinatorics.Forcing.CohenRelative
