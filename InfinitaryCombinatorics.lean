@@ -13,6 +13,7 @@ import InfinitaryCombinatorics.MAD.Psi
 import InfinitaryCombinatorics.Forcing.Closed
 import InfinitaryCombinatorics.Forcing.CohenLocalization
 import InfinitaryCombinatorics.Forcing.CenteredCapture
+import InfinitaryCombinatorics.Forcing.RandomMad
 import InfinitaryCombinatorics.Forcing.CohenMad
 import InfinitaryCombinatorics.Forcing.CohenRelative
 import InfinitaryCombinatorics.Forcing.Iteration

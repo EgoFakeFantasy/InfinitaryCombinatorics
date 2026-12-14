@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-12-14T01:52:26.9608903Z",
+  "checked_at_utc": "2026-12-14T02:42:26.0433091Z",
   "lean_toolchain": "leanprover/lean4:v4.30.0",
   "mathlib_revision": "c5ea00351c28e24afc9f0f84379aa41082b1188f",
   "build": "passed",
@@ -7,9 +7,9 @@
   "unfolded_R0_statements": "passed",
   "formalization_statements": "passed",
   "axiom_audit": "passed",
-  "declarations": 4997,
-  "theorem_constants": 3611,
-  "library_modules": 363,
+  "declarations": 5021,
+  "theorem_constants": 3631,
+  "library_modules": 365,
   "permitted_axioms": [
     "propext",
     "Classical.choice",
@@ -19,11 +19,11 @@
   "whitespace_scan": "passed",
   "module_coverage": "passed",
   "base_import_isolation": "passed",
-  "base_modules": 286,
+  "base_modules": 288,
   "R0_snapshot_hashes": "unchanged",
   "source_hashes": [
     {
-      "sha256": "4b942c008bb0750a8f7c8274ad12d76865f676757b4651060c90e871872d7e70",
+      "sha256": "ecb6d5f82adcaa304377d4fd61e8f7dc43d14a0baffeb590c6d184810d818332",
       "path": "Audit.lean"
     },
     {
@@ -31,7 +31,7 @@
       "path": "CheckFormalizations.lean"
     },
     {
-      "sha256": "603643f5d8bcab07126c4763be40460f7040a22d133633c846bd817be3513878",
+      "sha256": "12cc2f49af583550595bb7401909d8a4c751f4f82a873cdd49241c2bd2c7db00",
       "path": "Examples.lean"
     },
     {
@@ -163,7 +163,7 @@
       "path": "Formalizations/Roitman/NonFI.lean"
     },
     {
-      "sha256": "d076e3174a44c90aa9cbbe1fb9e9a30887b070d3685a9fc79d785cd36b707117",
+      "sha256": "953ae18ee7cffbf1650ed3638516bc2c4ebc7cfa929ec378f83893e980043779",
       "path": "InfinitaryCombinatorics.lean"
     },
     {
@@ -575,6 +575,10 @@
       "path": "InfinitaryCombinatorics/Forcing/RandomLocalization.lean"
     },
     {
+      "sha256": "c25bf9e382d42b7ff32538cb73fc7b0d7efc12e58ff3e1e45266e135ac1b408a",
+      "path": "InfinitaryCombinatorics/Forcing/RandomMad.lean"
+    },
+    {
       "sha256": "fe7f20f82068df3d8de9c546a14202f203af4c6ff82f1806437cb559913c5123",
       "path": "InfinitaryCombinatorics/Forcing/RandomReal.lean"
     },
@@ -873,6 +877,10 @@
     {
       "sha256": "e63decd85fa49e6d5cd645c623df9868b8e6ffca85c307e179aebf0a536a03a5",
       "path": "InfinitaryCombinatorics/MAD/Psi.lean"
+    },
+    {
+      "sha256": "bf759e9d633140945ec10a5b2bdf4c7aad8d63dc5d46acd8323ab44b976075c0",
+      "path": "InfinitaryCombinatorics/MAD/ShelahSteprans.lean"
     },
     {
       "sha256": "23b6f043bac80e148d20e76eae6ff5cd5759aa7ad42c6b693f3a7eacd31b9afe",

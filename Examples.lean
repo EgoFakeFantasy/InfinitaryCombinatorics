@@ -286,6 +286,36 @@ example (hm : μ.IsStrongLimit) (hu : ℵ₀ < μ) (hl : μ ≤ #X) :
   revised_gch_exact hm hu hl
 end CoveringConsumers
 
+section SSConsumers
+open Forcing MeasureTheory
+
+example {X : Type*} [Countable X] (J : SetIdeal X) (h : J.ShelahSteprans)
+    (F : ℕ → Set (Set X)) (hf : ∀ n, J.FinPositive (F n)) :
+    ∃ b, J.Small b ∧ ∀ n, {s ∈ F n | s ⊆ b}.Infinite :=
+  h.simultaneous F hf
+
+example {A : Set (Set ℕ)} (ha : R0.AlmostDisjoint A) (h : AlmostStronglySeparable A) :
+    MADTheory.Tight A := (almostStronglySeparable_implies_SS h).tight ha
+
+example {X : Type} [MeasurableSpace X] (μ : Measure X) [IsFiniteMeasure μ]
+    {A : Set (Set ℕ)} (h : SS A) {p : Completion (Forcing.Random.Poset μ)}
+    (v : ℕ → ℕ → Completion (Forcing.Random.Poset μ)) (hp : p ≠ ⊥)
+    (hv : ∀ i, ∀ b, InIdeal A b → p ≤ meetValue (v i) bᶜ) :
+    ∃ b, InIdeal A b ∧ ∀ i, p ≤ meetValue (v i) b :=
+  Forcing.Random.tight_of_ss h v hp hv
+
+example {X : Type} [MeasurableSpace X] (μ : Measure X) [IsFiniteMeasure μ]
+    {A : Set (Set ℕ)} (h : SS A) {p : Completion (Forcing.Random.Poset μ)}
+    (v : ℕ → Completion (Forcing.Random.Poset μ)) (hv : p ≤ infiniteValue v)
+    (ho : ∀ a ∈ A, p ≤ finiteOn v a) : p = ⊥ :=
+  Forcing.Random.mad_below_of_ss h hv ho
+
+example {I : Type} {A : Set (Set ℕ)} (ha : R0.AlmostDisjoint A) (h : SS A)
+    (v : ℕ → Completion (Cohen.Poset I)) (hv : InfiniteName v) :
+    (⨅ a : A, finiteOn v a.val) = ⊥ := Cohen.preserves_ss_mad ha h hv
+
+end SSConsumers
+
 section MadConstructions
 open MADTheory Invariants
 
