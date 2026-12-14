@@ -25,6 +25,13 @@
 - [谱](../InfinitaryCombinatorics/MAD/Spectrum.lean) 的最小元为 𝔞，最大元为 𝔠。把 MAD 族 A 的各成员细分成谱中大小 κₐ 的 MAD 族，得到大小 max(|A|, supₐ κₐ)。由此谱对可数上确界封闭。
 - [Ψ 空间](../InfinitaryCombinatorics/MAD/Psi.lean) 中自然数子集的闭包紧当且仅当它属于 I(A)。tight 等价于对每列闭包非紧的自然数子集，存在同一个紧集与每项有无穷交。[经典应用](../Formalizations/Classics/Psi.lean) 用非空开集列的聚点判据表述伪紧性。
 
+### ω*、同一超滤与全称伪紧致性
+
+- [UltraPseudo](../InfinitaryCombinatorics/MAD/UltraPseudo.lean) → [OmegaStar](../InfinitaryCombinatorics/MAD/OmegaStar.lean) → [PsiUltra](../InfinitaryCombinatorics/MAD/PsiUltra.lean)（另用 `VietorisTrace`）→ [PsiForcingAxiom](../InfinitaryCombinatorics/MAD/PsiForcingAxiom.lean)（另用 `Extension`）。
+- `Exp.pPseudo_iff`：固定同一自由超滤 p，对任意 T₁ 空间在 X 与 Exp X 之间双向转移开集序列的 p-伪紧致性。并不要求每个点序列都有 p-极限。ω* 用 mathlib 超滤拓扑的子空间，`novakOmegaStar` 以开稠集空交定义并证明最小值达到。`modFinFA_iff_lt_novak` 的稠集不必向下闭，滤子是按模有限包含的原偏序滤子。
+- `simultaneous_of_lt_novak` 对少于 n(ω*) 行的开集序列给出一个共同的 p。`continuum_FA_iff`、`all_simultaneous_iff`、`all_p_psi_iff`、`all_p_exp_iff`、`all_hyperspaces_iff` 分别把 FA𝔠、每个 MAD 的 (𝔠,ω*) 性质、某 p 下的两个版本、每个 MAD 的超空间伪紧致性同 𝔠 < n(ω*) 等价起来。p 可依赖于 MAD；不能把“每个”替换成“存在”。
+- 反向的 `encode_dense` 把任意连续统多条稠密要求编码成一个大小为 𝔠 的 MAD 和一列不交有限块。支撑这列极限的每个 p 本身都满足全部要求，所以只测试大小恰为 𝔠 的 MAD 也足够（`large_hyperspaces_iff`）。这里不建立基树等价项，不推出无条件存在性。
+
 ### 非空闭集的 Vietoris 超空间
 
 - [Vietoris](../InfinitaryCombinatorics/MAD/Vietoris.lean) → [PsiBlocks](../InfinitaryCombinatorics/MAD/PsiBlocks.lean) → [VietorisTrace](../InfinitaryCombinatorics/MAD/VietorisTrace.lean) → [VietorisDiagonal](../InfinitaryCombinatorics/MAD/VietorisDiagonal.lean)。`Exp X` 采用 mathlib 幂集 Vietoris 拓扑诱导的子空间拓扑，对象为全部非空闭集，不限紧集。`Pseudocompact` 要求每个连续实函数有界。
@@ -53,6 +60,12 @@ For 𝔰 ≤ 𝔞, use a sequence of 𝔰 positive splitters. Each old member ru
 - [VanDouwen](../InfinitaryCombinatorics/MAD/VanDouwen.lean) spends one reserve function per task to construct a continuum-sized eventually different family meeting every infinite partial function infinitely often, without cardinal hypotheses. [Graphs](../InfinitaryCombinatorics/MAD/Graphs.lean) gives the subtype-domain version and the characterization by maximality of the graphs together with all vertical columns.
 - [Spectrum](../InfinitaryCombinatorics/MAD/Spectrum.lean) proves minimum 𝔞, maximum 𝔠 and closure under countable suprema. Refining each member a of a MAD family A by a MAD family of size κₐ realizes max(|A|, supₐ κₐ).
 - In [Ψ(A)](../InfinitaryCombinatorics/MAD/Psi.lean), a set of natural numbers has compact closure exactly when it belongs to I(A). Tightness means a single compact set meets every term of any sequence of such sets with noncompact closures infinitely often. The [classical application](../Formalizations/Classics/Psi.lean) uses the open-family criterion for pseudocompactness.
+
+### ω*, simultaneous limits and universal pseudocompactness
+
+- [UltraPseudo](../InfinitaryCombinatorics/MAD/UltraPseudo.lean) → [OmegaStar](../InfinitaryCombinatorics/MAD/OmegaStar.lean) → [PsiUltra](../InfinitaryCombinatorics/MAD/PsiUltra.lean) (+ `VietorisTrace`) → [PsiForcingAxiom](../InfinitaryCombinatorics/MAD/PsiForcingAxiom.lean) (+ `Extension`).
+- [Corral–Rodrigues, arXiv:2309.03405v2, Prop. 13, Cor. 14, Prop. 15, Cor. 16 (1)–(6)](https://arxiv.org/pdf/2309.03405v2#page=13). `Exp.pPseudo_iff` uses the **same fixed** free ultrafilter in both directions for all T₁ spaces, with sequences of nonempty opens, not arbitrary point sequences. `simultaneous_exp_iff` permits an arbitrary pool of ultrafilters. `rowTest_dense` → `rowTest_limit` → `simultaneous_of_lt_novak` handles all arrays with fewer than n(ω*) rows. For continuum many rows see `all_simultaneous_iff`, `all_p_psi_iff`, `all_p_exp_iff`: the witness may depend on the MAD family.
+- [Guzmán–Hrušák–Rodrigues–Todorčević–Tomita, arXiv:2004.08760v1, Thm. 2.4 (a), (b), (d)](https://arxiv.org/pdf/2004.08760v1#page=4). `modFinFA_iff_lt_novak` uses the actual ultrafilter topology, an attained open-dense minimum, and filters on the almost-inclusion preorder meeting arbitrary dense sets. `continuum_FA_iff` and `all_hyperspaces_iff` give the continuum equivalences. For the converse, `binary_selectors` + `ModFinDense.maximal` → `path_readback` → `encode_dense` forces *each* ultrafilter supporting a limit of one block sequence to meet all coded requirements. Testing just MAD families of size continuum suffices (`large_hyperspaces_iff`). This direct route omits the base-tree assertion. These are universal equivalences, not an unconditional existence claim.
 
 ### Vietoris hyperspaces of nonempty closed sets
 

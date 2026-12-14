@@ -286,6 +286,32 @@ example (hm : μ.IsStrongLimit) (hu : ℵ₀ < μ) (hl : μ ≤ #X) :
   revised_gch_exact hm hu hl
 end CoveringConsumers
 
+section OmegaStarConsumers
+open TBE TBE.PsiSpace Topology
+
+example {X : Type*} [TopologicalSpace X] [T1Space X] (p : FreeUltra) :
+    PPseudocompact p (Exp X) ↔ PPseudocompact p X := Exp.pPseudo_iff
+
+example (D : Set ℕ → Set (Set ℕ)) (hD : ∀ i, ModFinDense (D i)) :
+    ∃ (M : Set (Set ℕ)) (C : FinSequence ℕ), MAD M ∧ #M = 𝔠 ∧
+      ∀ (p : FreeUltra) (K : Exp (PsiSpace M)),
+        Filter.Tendsto (blocks M C) (p.val : Filter ℕ) (𝓝 K) →
+          ∀ i, ∃ B ∈ D i, B ∈ p.val :=
+  encode_dense D hD
+
+example :
+    (∀ M : Set (Set ℕ), MAD M → Pseudocompact (Exp (PsiSpace M))) ↔
+      ∀ D : Set ℕ → Set (Set ℕ), (∀ i, ModFinDense (D i)) →
+        ∃ G, ModFinFilter G ∧ ∀ i, ∃ B ∈ D i, B ∈ G :=
+  all_hyperspaces_iff.trans continuum_FA_iff.symm
+
+example (h : novakOmegaStar ≤ 𝔠) :
+    ∃ M : Set (Set ℕ), MAD M ∧ #M = 𝔠 ∧ ¬ Pseudocompact (Exp (PsiSpace M)) := by
+  by_contra! hn
+  exact h.not_gt (large_hyperspaces_iff.mp hn)
+
+end OmegaStarConsumers
+
 section VietorisConsumers
 open TBE TBE.PsiSpace Filter Topology
 
