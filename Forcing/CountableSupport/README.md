@@ -143,3 +143,9 @@ Run `bash verify.sh` here. Set `YESMETA_ROOT` to an existing checkout at the pin
 [TwoSeparative](TwoSeparative.lean) projects common refinements to the first generic and uses the actual second-stage order. [RowSeparative](RowSeparative.lean) proves separativity by internal ordinal induction for both iterations over externally countable ZFC models. External enumeration enters the all-generics test at successors. No external well-foundedness is assumed.
 
 [TwoSeparative](TwoSeparative.lean) 将共同加强投影到第一步泛型，并在第二步原偏序中比较。[RowSeparative](RowSeparative.lean) 在外部可数的 ZFC 地模型上用内部序数归纳证明两种迭代的可分离性。外部枚举用于后继步的全泛型判据，未假设外部良基性。
+
+## Density at limits / 极限步的稠密度
+
+[LimitBasis](LimitBasis.lean) proves the density bound at zero and at every limit of size at most the ground continuum κ, given properness, countable supports and separative earlier rows of density ≤ κ. [BasisUnion](BasisUnion.lean) handles bounded supports. Otherwise [TraceMaster](TraceMaster.lean) takes one master condition for a countable cofinal set of cuts. Each trace records countably many tagged witnesses below the original projections. Separativity shows that **any** condition realizing their predensity refines the original condition. [SmallBasis](SmallBasis.lean) counts these traces and chooses representatives.
+
+[LimitBasis](LimitBasis.lean) 在零和大小不超过地模型连续统 κ 的极限步证明稠密度上界，使用 proper 性、可数支撑及先前各行的可分离性和稠密度上界 κ。[BasisUnion](BasisUnion.lean) 处理支撑有界情形。否则 [TraceMaster](TraceMaster.lean) 为可数共尾集选取同一个主条件。每份记录包含可数个带阶段标记的见证，分别加强原条件的投影。由可分离性，满足这些预稠密要求的任意条件均加强原条件。[SmallBasis](SmallBasis.lean) 计数并选取代表。

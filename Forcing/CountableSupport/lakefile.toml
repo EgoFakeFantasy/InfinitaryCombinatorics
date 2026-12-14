@@ -9,7 +9,7 @@ roots = ["SupportBound", "NamedStep", "RealTrace", "Reading", "CountableSupport"
   "MillerCone", "MillerFront", "MillerRun", "MillerFusion", "MillerProper",
   "RealTables", "FamilyReading", "SuccessorGeneric", "FactorAt", "MathiasReal", "MathiasSplitting",
   "MathiasSparse", "CofinalBounds", "MathiasValues", "SplittingUpper", "MathiasExact", "MillerBranch", "MillerLower",
-  "PrefixContinuum", "DenseCodes", "DensePrefixes", "ReflectRow", "PrefixChain", "HartogsPreservation", "OmegaTwo", "Separative", "TwoSeparative", "RowSeparative"]
+  "PrefixContinuum", "DenseCodes", "DensePrefixes", "ReflectRow", "PrefixChain", "HartogsPreservation", "OmegaTwo", "Separative", "TwoSeparative", "RowSeparative", "SmallBasis", "BasisUnion", "TraceMaster", "LimitBasis"]
 
 [[require]]
 name = "YesMetaZFC"

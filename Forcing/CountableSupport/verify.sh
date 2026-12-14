@@ -27,7 +27,7 @@ for module in SupportBound NamedStep RealTrace Reading CountableSupport CohenChe
     MillerCone MillerFront MillerRun MillerFusion MillerProper RealTables FamilyReading \
     SuccessorGeneric FactorAt MathiasReal MathiasSplitting MathiasSparse CofinalBounds MathiasValues \
     SplittingUpper MathiasExact MillerBranch MillerLower PrefixContinuum DenseCodes DensePrefixes \
-    ReflectRow PrefixChain HartogsPreservation OmegaTwo Separative TwoSeparative RowSeparative; do
+    ReflectRow PrefixChain HartogsPreservation OmegaTwo Separative TwoSeparative RowSeparative SmallBasis BasisUnion TraceMaster LimitBasis; do
   lean -o "$out/$module.olean" "$module.lean"
 done
 lean Audit.lean
