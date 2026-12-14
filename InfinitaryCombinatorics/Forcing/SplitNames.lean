@@ -167,5 +167,64 @@ theorem small_unsplit {J : Type} (small : #J < ℵ₁) (s : J → ℕ → B) :
   obtain ⟨i,rfl⟩ := hf j
   exact miss i
 
-
+/-- Reserve one fresh point per task, alternating the requested sides.
+The occupied set at a finite stage has Boolean limsup zero. -/
+theorem countable_split {J : Type} [Countable J] (v : J → ℕ → B)
+    (hv : ∀ j, InfiniteName (v j)) : ∃ s, ∀ j, splits (v j) s = ⊤ := by
+  classical
+  rcases isEmpty_or_nonempty J with h | h
+  · exact ⟨fun _ => ⊥,isEmptyElim⟩
+  obtain ⟨e,he⟩ := exists_surjective_nat (J × Bool)
+  let job (k : ℕ) := e k.unpair.1
+  let A := {w : ℕ → B // infiniteValue w = ⊥}
+  let avail (k : ℕ) (w : A) (n : ℕ) := ⨆ _ : k ≤ n, v (job k).1 n ⊓ (w.val n)ᶜ
+  let pick (k : ℕ) (w : A) := disjointed (avail k w)
+  have total (k) (w : A) : (⨆ n, pick k w n) = ⊤ := by
+    refine (iSup_disjointed (avail k w)).trans ?_
+    let r n := v (job k).1 n ⊓ (w.val n)ᶜ
+    have good : InfiniteName r := by
+      apply infiniteValue_iff.mp
+      apply top_unique
+      have l : v (job k).1 ≤ fun n => w.val n ⊔ r n := by
+        intro n
+        simp [r,sup_inf_left]
+      have u := (infiniteValue_iff.mpr (hv _)).ge.trans (infiniteValue_mono l)
+      rwa [infiniteValue_union,w.property,bot_sup_eq] at u
+    exact good k
+  let step (k : ℕ) (w : A) : A := ⟨fun n => w.val n ⊔ pick k w n,by
+    rw [infiniteValue_union,w.property,thin (disjoint_disjointed (avail k w)),bot_sup_eq]⟩
+  let seq (k : ℕ) : A := Nat.rec ⟨fun _ => ⊥,by simp [infiniteValue]⟩ step k
+  let t k := pick k (seq k)
+  have inc : Monotone (fun k => (seq k).val) :=
+    monotone_nat_of_le_succ fun _ _ => le_sup_left
+  have dis (k l n : ℕ) (lt : k < l) : Disjoint (t k n) (t l n) := by
+    have a : t k n ≤ (seq l).val n := le_sup_right.trans (inc lt n)
+    have b : t l n ≤ ((seq l).val n)ᶜ :=
+      (disjointed_le (avail l (seq l)) n).trans (iSup_le fun _ => inf_le_right)
+    exact (le_compl_iff_disjoint_right.mp b).symm.mono_left a
+  let side (b : Bool) (n : ℕ) := ⨆ k, ⨆ _ : (job k).2 = b, t k n
+  have neg (n) : side false n ≤ (side true n)ᶜ := by
+    apply le_compl_iff_disjoint_right.mpr
+    simp only [side,iSup_disjoint_iff,disjoint_iSup_iff]
+    intro k hk l hl
+    rcases lt_trichotomy k l with hlt|rfl|hlt
+    · exact (dis k l n hlt).symm
+    · simp [hk] at hl
+    · exact dis l k n hlt
+  have hits (j : J) (b : Bool) : InfiniteName (fun n => v j n ⊓ side b n) := by
+    obtain ⟨i,hi⟩ := he (j,b)
+    intro m
+    let k := Nat.pair i m
+    have eq : job k = (j,b) := by simp [job,k,hi]
+    refine top_unique ((total k (seq k)).ge.trans (iSup_le fun n => ?_))
+    by_cases l : k ≤ n
+    · refine le_iSup_of_le n (le_iSup_of_le ((Nat.right_le_pair i m).trans l)
+        (le_inf ?_ (le_iSup_of_le k (le_iSup_of_le (show (job k).2 = b by rw [eq]) le_rfl))))
+      refine (disjointed_le (avail k (seq k)) n).trans (iSup_le fun _ => ?_)
+      rw [eq]
+      exact inf_le_left
+    exact (disjointed_le (avail k (seq k)) n).trans (iSup_le fun h => (l h).elim)
+  refine ⟨side true,fun j => top_unique (le_inf (infiniteValue_iff.mpr (hits j true)).ge ?_)⟩
+  exact (infiniteValue_iff.mpr (hits j false)).ge.trans
+    (infiniteValue_mono fun n => inf_le_inf_left _ (neg n))
 end InfinitaryCombinatorics.Forcing
