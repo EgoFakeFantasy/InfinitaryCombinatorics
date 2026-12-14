@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-12-14T03:27:06.7009496Z",
+  "checked_at_utc": "2026-12-14T04:10:05.5121729Z",
   "lean_toolchain": "leanprover/lean4:v4.30.0",
   "mathlib_revision": "c5ea00351c28e24afc9f0f84379aa41082b1188f",
   "build": "passed",
@@ -7,9 +7,9 @@
   "unfolded_R0_statements": "passed",
   "formalization_statements": "passed",
   "axiom_audit": "passed",
-  "declarations": 5104,
-  "theorem_constants": 3670,
-  "library_modules": 369,
+  "declarations": 5111,
+  "theorem_constants": 3676,
+  "library_modules": 371,
   "permitted_axioms": [
     "propext",
     "Classical.choice",
@@ -19,11 +19,11 @@
   "whitespace_scan": "passed",
   "module_coverage": "passed",
   "base_import_isolation": "passed",
-  "base_modules": 292,
+  "base_modules": 294,
   "R0_snapshot_hashes": "unchanged",
   "source_hashes": [
     {
-      "sha256": "e5d220704e82542d69e3400986de9d0f9ad3ceec2c3fb19684638a3684a0301e",
+      "sha256": "eb1cbfd98dd99afec2826906875f4b27f92bb6f8a9e795ffcd325cb956816f15",
       "path": "Audit.lean"
     },
     {
@@ -31,7 +31,7 @@
       "path": "CheckFormalizations.lean"
     },
     {
-      "sha256": "0a72ae519fd5b6c4300550ba7e37f5233025f10598b5479b1b1375bc543ae08f",
+      "sha256": "f13d93919b142e45b6d5038b291373d74f47a8ee8569fb274f102bfce477bee2",
       "path": "Examples.lean"
     },
     {
@@ -163,7 +163,7 @@
       "path": "Formalizations/Roitman/NonFI.lean"
     },
     {
-      "sha256": "0d883da31b7ea9d01e185744d6fb269e401c938ae85b3f62c3b3362c7ecc02df",
+      "sha256": "e8ba5610681e8070b87e00df67acd6a712647f7fe5d7a23c20eba5d9560d4291",
       "path": "InfinitaryCombinatorics.lean"
     },
     {
@@ -859,12 +859,20 @@
       "path": "InfinitaryCombinatorics/MAD/Ideal.lean"
     },
     {
+      "sha256": "ff1ae20050f0385e912b2e88bd0bbf4e47a9e2b8afc3b855e2e9827ea0525112",
+      "path": "InfinitaryCombinatorics/MAD/KatetovDiagonal.lean"
+    },
+    {
       "sha256": "5a1c16ebb6141bd67f574d758772914556adf20a5b65646dcf70f60f31bfeea7",
       "path": "InfinitaryCombinatorics/MAD/Modulo.lean"
     },
     {
       "sha256": "03047acda6cb62d128bcf8393c5a30848f8d33ee80184f35979e9e4b07647ab0",
       "path": "InfinitaryCombinatorics/MAD/NodeEscape.lean"
+    },
+    {
+      "sha256": "7e6cda851f01bc36347b1d4e660a6ea3a5910b2bf3c88ae9f4fe19bd3741d2ae",
+      "path": "InfinitaryCombinatorics/MAD/NoKatetovTop.lean"
     },
     {
       "sha256": "732346d9a3245f40944d35f90b4b1109667853f8552e3806d0d5f333e85504b4",

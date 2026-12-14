@@ -311,6 +311,33 @@ example (h : R0.splittingNumber = ℵ₁) :
 
 end MadWeakTightConsumers
 
+section NoKatetovTopConsumers
+open MADTheory Invariants SetIdeal
+
+example (h : R0.splittingNumber ≤ boundingNumber) {B : Set (Set ℕ)} (hb : MAD B) :
+    ∃ A, MAD A ∧ ∀ f : ℕ → ℕ, ∃ s, InIdeal A s ∧ ¬ InIdeal B (f ⁻¹' s) := by
+  classical
+  obtain ⟨A,_,_,hm,_,hk⟩ := exists_not_katetov_below h hb
+  refine ⟨A,hm,fun f => ?_⟩
+  by_contra! hn
+  exact hk ⟨f,hn⟩
+
+example {D : Set (Set ℕ)} (h : R0.splittingNumber ≤ boundingNumber)
+    (ha : R0.AlmostDisjoint D) (hc : D.Countable)
+    (B : ℕ → Set (Set ℕ)) (hb : ∀ n, MAD (B n)) :
+    ∃ A, D ⊆ A ∧ WeaklyTight A ∧ CompletelySeparable A ∧ #A = 𝔠 ∧
+      ∀ n, ¬ Katetov (generatedIdeal A) (generatedIdeal (B n)) := by
+  obtain ⟨A,sub,wt,cs,_,he,_,hn⟩ := avoid_katetov_targets h ha hc B
+    (mk_nat.trans_le aleph0_le_continuum) hb
+  exact ⟨A,sub,wt,cs,he,hn⟩
+
+example (h : R0.splittingNumber ≤ boundingNumber) :
+    ¬ ∃ B : Set (Set ℕ), MAD B ∧
+      ∀ A : Set (Set ℕ), MAD A → Katetov (generatedIdeal A) (generatedIdeal B) :=
+  no_katetov_top_of_s_le_b h
+
+end NoKatetovTopConsumers
+
 section MadConstructions
 open MADTheory Invariants
 

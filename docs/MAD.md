@@ -24,6 +24,13 @@
 - [Mildenberger–Raghavan–Steprāns，定理 6](https://arxiv.org/pdf/1204.1810#page=3)。`MAD/ColumnSplitting` 的 `ColumnSplitting.bound` 与 `exists_minimum_columnSplitting` 合给 𝔰_{ω,ω} = 𝔰：两侧各无穷命中无穷多行，两批行无需相同。不同于逐行都要分裂的 `OmegaSplitting`。在 𝔰 < 𝔟 时用公共截尾函数；在 𝔟 ≤ 𝔰 时复用已有逐行分裂界。
 - [Raghavan–Steprāns，§2 定理 5](https://arxiv.org/pdf/1010.1226#page=4)，合并表述见 [Guzmán，定理 13](https://doi.org/10.1017/jsl.2023.25)。`MAD/FreshRoute` → `TaggedEscape` → `WeakColumns` → `WeakBookkeeping` → `WeakTight`。在生成理想和行理想上各用一次二叉树。每批有可数多个标签：在单行有无穷交的子集沿行标签，逐行有限交的子集沿总标签。只需显式避开短标签及对角化丢掉的有限覆盖；全程保留任意可数无限 AD 种子，不假设 𝔠 正则。结论 `weakly_tight_separable_extension`：同一个大小 𝔠 的 MAD 族完全可分且弱紧。对每列正集都有一个族员包含在其并中并无穷命中无穷多项；常值序列给出逐点包含而非模有限包含。这不声称紧性或 𝔰 > 𝔟 的存在性。
 
+### Katětov 顶元的排除
+
+[Guzmán，推论 28](https://doi.org/10.1017/jsl.2023.25)：若 𝔰 ≤ 𝔟，MAD 理想没有 Katětov **顶元**。这不排除极大元。约化 I(A) ≤K I(B) 由函数 f 将 A-小集拉回 B-小集。`MADTheory.exists_not_katetov_below` 对每个 B 造出一个完全可分且弱 tight 的 A，所有 f 都失败。
+
+- `KatetovDiagonal` 直接处理全函数。若旧小集尚不能击败 f，删去任意有限多个 B 成员后，余集的像必为旧理想正集。在一个无限正交子集上取截面，以 B 的极大性得到未删成员，其像仍正。因此有无穷多个这样的成员。列构造加进一个新成员，命中其中无穷多行各无穷次；原像有无穷多无穷迹，不能 B-小。
+- `NoKatetovTop` 复用弱 tight 的标记递归。至多 𝔠 个指定目标与所有函数配对后仍可一同安排。这里不假设所有函数单射，也没有形式化定理 27 的一般偏序假设或 𝔟 < 𝔰 的情形。
+
 ### 函数、谱与拓扑
 
 - [van Douwen 族](../InfinitaryCombinatorics/MAD/VanDouwen.lean) 在无额外基数假设下构造大小为 𝔠 的两两最终不同函数族。用未使用的函数作为储备，每步处理一个无穷定义域上的部分函数。[Graphs](../InfinitaryCombinatorics/MAD/Graphs.lean) 给出真正的子类型定义域表述，并证明加入竖列后函数图像构成 MAD 当且仅当原族满足 van Douwen 条件。
@@ -51,6 +58,13 @@ For 𝔰 ≤ 𝔞, use a sequence of 𝔰 positive splitters. Each old member ru
 
 - [Mildenberger–Raghavan–Steprāns, Theorem 6](https://arxiv.org/pdf/1204.1810#page=3). In `MAD/ColumnSplitting`, `ColumnSplitting.bound` and `exists_minimum_columnSplitting` give 𝔰_{ω,ω} = 𝔰. Each side has infinite intersection with infinitely many rows; the two sets of rows need not coincide. This differs from `OmegaSplitting`, which splits every row. Use a common cutoff if 𝔰 < 𝔟 and the existing simultaneous splitting bound if 𝔟 ≤ 𝔰.
 - [Raghavan–Steprāns, §2, Theorem 5](https://arxiv.org/pdf/1010.1226#page=4); combined statement in [Guzmán, Theorem 13](https://doi.org/10.1017/jsl.2023.25). `MAD/FreshRoute` → `TaggedEscape` → `WeakColumns` → `WeakBookkeeping` → `WeakTight`. Use the binary tree for the generated ideal and again for the row ideal. A batch has countably many labels: infinite traces on individual rows inherit a row label; sets finite on every row follow a master label. Explicitly avoid short labels and finite covers lost on the diagonal. The recursion works at singular continuum as well. `weakly_tight_separable_extension` retains any countably infinite AD seed in one completely separable weakly tight MAD family of size 𝔠. Every positive sequence has one member inside its union meeting infinitely many terms infinitely; constant sequences enforce literal containment. No tightness or existence above 𝔟 is inferred.
+
+### No greatest MAD ideal under 𝔰 ≤ 𝔟
+
+[Guzmán, Corollary 28](https://doi.org/10.1017/jsl.2023.25): if 𝔰 ≤ 𝔟, the Katětov order on MAD ideals has no **top**. This does not rule out maximal elements. A map witnessing I(A) ≤K I(B) pulls A-small sets back to B-small sets. For any given B, `MADTheory.exists_not_katetov_below` constructs a completely separable weakly tight A defeating every such map.
+
+- `KatetovDiagonal` deals directly with total maps. If the old small sets do not yet refute f, the image after deleting any finite union of B-members must be positive. Choose a section over an infinite orthogonal subset of this image and apply maximality of B. This gives an unremoved B-member with positive image, hence infinitely many such rows. The column argument adds one generator hitting infinitely many of those rows infinitely often. Its preimage has infinitely many infinite traces and cannot be B-small.
+- `NoKatetovTop` uses weak tightness bookkeeping: a list of at most 𝔠 target families paired with all maps still fits the schedule. No injectivity restriction on the maps, no general forcing hypothesis of Theorem 27 and no conclusion for 𝔟 < 𝔰.
 
 ### Functions, spectrum and topology
 
