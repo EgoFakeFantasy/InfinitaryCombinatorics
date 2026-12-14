@@ -80,6 +80,7 @@ import InfinitaryCombinatorics.PCF.ImageCovering
 import InfinitaryCombinatorics.PCF.ImageRepresentations
 import InfinitaryCombinatorics.PCF.ImageRefinement
 import InfinitaryCombinatorics.PCF.DiagonalCovering
+import InfinitaryCombinatorics.PCF.NormalSpectrum
 import InfinitaryCombinatorics.PCF.GammaInaccessibility
 import InfinitaryCombinatorics.PCF.StrictCovPP
 import InfinitaryCombinatorics.PCF.StrictCoverSpectrum

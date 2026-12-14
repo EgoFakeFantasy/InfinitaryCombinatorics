@@ -1106,6 +1106,10 @@ cof([μ]^{≤θ}, ⊆)≤L。这里不将逐个小支撑的谱界误充为全体
 
 `DiagonalCovering.lean` 对应 [Eisworth, §4，命题 4.2、定义 4.4](https://arxiv.org/pdf/2611.17157#page=12)。在不可数正则 κ 上，`IsNormalIdeal` 要求包含非驻集理想、对角并封闭，真性另列。`diagonalHull` 通过一列原族成员的对角并加非驻集误差，实际构造最小正规闭包；`normalHull` 是输入本身为理想时的特例，可能不真。`diagonalCover_iff_normal` 给任意系统（包括空系统）的全域对角覆盖判据；`diagonalCofinal_iff_normal` 推出被每个正规真理想判为无界等价于对角共尾。本处还未计算其最小势。
 
+### 正规谱的生成元判据
+
+`NormalSpectrum.lean` 证明 [Eisworth, §4，定义 4.4 后的等价性](https://arxiv.org/pdf/2611.17157#page=13)。固定 κ 上的渐进序列及任意 τ 生成元 B，`Generates.normalPossible_iff` 断言：存在给出真共尾度 τ 的正规真理想，当且仅当 B 不属于下阈值理想的正规闭包。反向恰用该闭包在 B 上的局部化，不替换成超滤商。一般的 `Generates.tcf_iff` 在任意渐进指标族、任一真理想上，给出 τ 正则且真共尾度为 τ 的充分必要条件（包含下阈值理想且集中到 B）。`NormalPossible.congr` 允许非驻集扰动，不声称任意重排也不变。
+
 ## 尾序尺度
 
 [ScalePoints](../InfinitaryCombinatorics/PCF/ScalePoints.lean) 在同一 universe 内分开尺度长度 X、坐标 I 和正规基数族 a。这里的比较是最终逐点严格小于。尺度要求每个截面都被某项最终严格支配。通常取 I 为奇异基数 κ 的共尾度，X 为 κ⁺。定理逐一列出对这些参数用到的条件。

@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-12-14T06:57:06.6130187Z",
+  "checked_at_utc": "2026-12-14T07:02:16.2287428Z",
   "lean_toolchain": "leanprover/lean4:v4.30.0",
   "mathlib_revision": "c5ea00351c28e24afc9f0f84379aa41082b1188f",
   "build": "passed",
@@ -7,9 +7,9 @@
   "unfolded_R0_statements": "passed",
   "formalization_statements": "passed",
   "axiom_audit": "passed",
-  "declarations": 5667,
-  "theorem_constants": 4143,
-  "library_modules": 374,
+  "declarations": 5675,
+  "theorem_constants": 4150,
+  "library_modules": 375,
   "permitted_axioms": [
     "propext",
     "Classical.choice",
@@ -19,12 +19,12 @@
   "whitespace_scan": "passed",
   "module_coverage": "passed",
   "base_import_isolation": "passed",
-  "base_modules": 297,
+  "base_modules": 298,
   "R0_snapshot_hashes": "unchanged",
   "source_hashes": [
     {
       "path": "Audit.lean",
-      "sha256": "37338e7f46ea65b2128e539f86214e073ca3e61c6107248bd570689599bc3156"
+      "sha256": "b50d9190470c2a03de9f7fd2c0d3fb5cb341b53342c268b5786ba36e7a44deed"
     },
     {
       "path": "CheckFormalizations.lean",
@@ -32,7 +32,7 @@
     },
     {
       "path": "Examples.lean",
-      "sha256": "8d9c03ece76c08b8c20cee07e76b18372c29818900388be264475a8691931e33"
+      "sha256": "1651e9a9f62f1e61db62c76cd0ac68e1f8f3aa8017a059210dbbf527c900ce78"
     },
     {
       "path": "Formalizations.lean",
@@ -604,7 +604,7 @@
     },
     {
       "path": "InfinitaryCombinatorics/PCF.lean",
-      "sha256": "c9628bec2eeb1dbb211ab9f4d6a6c1830eeedfb9b04e9aab282e9fbb2217e811"
+      "sha256": "f95ead057db4ad7e1c034325b9f820d94d76fe15b2038afcde981a92aa26e601"
     },
     {
       "path": "InfinitaryCombinatorics/PCF/AdaptiveHulls.lean",
@@ -945,6 +945,10 @@
     {
       "path": "InfinitaryCombinatorics/PCF/NormalApproach.lean",
       "sha256": "1945750231e42a4bc89f61f31bc8d151981df4a309dd66fbc0aa457beba2a704"
+    },
+    {
+      "path": "InfinitaryCombinatorics/PCF/NormalSpectrum.lean",
+      "sha256": "830e7688e058af984ed99df258624751362d2d64db436a0e22c7385eba3bab88"
     },
     {
       "path": "InfinitaryCombinatorics/PCF/OrdinalTrichotomy.lean",

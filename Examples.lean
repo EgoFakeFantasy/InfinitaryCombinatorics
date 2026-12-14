@@ -1786,6 +1786,18 @@ example {κ : Cardinal.{w}} (hk : κ.IsRegular) (hu : ℵ₀ < κ)
     exact hK ((normalHull_le hk hu hn).mpr he _ h)
 end DiagonalCoveringExample
 
+section NormalSpectrumExample
+open PCF PcfProject
+universe w
+example {κ τ : Cardinal.{w}} (hk : κ.IsRegular) (hu : ℵ₀ < κ)
+    (a : Point κ → Cardinal.{w}) (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, κ < a i)
+    (ht : Possible a τ) :
+    ∃ S : Set (Point κ), Generates a τ S ∧
+      (NormalPossible a τ ↔ ¬ (normalHull hk hu (belowIdeal a τ)).Small S) := by
+  obtain ⟨S,h⟩ := progressive_generator hr (fun i => (mk_ord_toType _).trans_lt (hp i)) ht
+  exact ⟨S,h,h.normalPossible_iff hk hu hr hp⟩
+end NormalSpectrumExample
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w
