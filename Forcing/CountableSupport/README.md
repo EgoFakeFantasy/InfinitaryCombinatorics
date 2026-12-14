@@ -21,7 +21,12 @@ The model may have nonstandard natural numbers. The iteration, cofinalities, nam
 * Miller conditions are nonempty prefix trees on all internal finite sequences of naturals. Each node extends to one with unboundedly many immediate successors. Stronger trees are smaller. Miller 条件是内部自然数有限序列上的非空前缀树，每个节点都能延长到直接后继无界的节点，子树更强。
 * Classical Mathias conditions have an internally finite stem and an arbitrary unbounded reservoir above the stem. Strengthening grows the stem from the old reservoir and shrinks the reservoir. 经典 Mathias 条件为内部有限初段和位于其后的任意无界余集，加强条件从旧余集添加初段元素并缩小余集。
 
-Internal properness of these two individual forcings is still required to apply the preservation and reading theorems below. The native Boolean proofs use different model semantics. 下文的保持与读取定理仍需要两个因子各自在内部模型中的 proper 性证明，原生布尔值证明使用另一套模型语义。
+[MathiasProper](MathiasProper.lean) proves internal properness of classical Mathias forcing. [LabelledClub](LabelledClub.lean) adapts the binary witness argument from [YesMetaZFC](https://github.com/lanxinge/YesMetaZFC/blob/7b7a99ed15fc877936e71d97396066f94c7c4fea/YesMetaZFC/SetTheory/BinaryWitnessClub.lean) to countably many labels. [MathiasSteps](MathiasSteps.lean) schedules all finite stems against all dense sets in the countable model. A diagonal reservoir almost contained in each chosen reservoir produces a master condition with the original stem. No selective ultrafilter is assumed.
+
+[MathiasProper](MathiasProper.lean) 证明经典 Mathias 力迫的内部 proper 性。[LabelledClub](LabelledClub.lean) 将上游二元见证闭包推广到内部可数的标签族。[MathiasSteps](MathiasSteps.lean) 将每个有限初段与可数模型中的每个稠密集配对。取对角余集使其几乎包含于每步余集，再配上原初段得到主条件。无需假设选择性超滤子。
+
+`Mathias.proper_iteration` gives properness of every row. Apply `Definable.Presentation.iteration` with `Mathias.presentation` for real reading at uncountable cofinality. Miller still needs its internal one-step proof.
+`Mathias.proper_iteration` 给出各阶段 proper 性。把 `Mathias.presentation` 传给 `Definable.Presentation.iteration` 可在不可数共尾的极限读取实数。Miller 仍需内部单步证明。
 
 ## Definable factors · 可定义因子
 

@@ -1,7 +1,7 @@
 import CohenCheck
 import DefinableCohen
 import Miller
-import Mathias
+import MathiasProper
 import Intermediate
 import Lean
 
@@ -17,6 +17,9 @@ open InfinitaryCombinatorics.CountableSupport
 #print axioms Definable.omegaCohen_model
 #print axioms Miller.iteration
 #print axioms Mathias.iteration
+#print axioms Mathias.master
+#print axioms Mathias.proper
+#print axioms Mathias.proper_iteration
 #print axioms prefix_model
 #print axioms PrefixMap.factor
 #print axioms Reads.union_of_prefixes
