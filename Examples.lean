@@ -286,6 +286,31 @@ example (hm : μ.IsStrongLimit) (hu : ℵ₀ < μ) (hl : μ ≤ #X) :
   revised_gch_exact hm hu hl
 end CoveringConsumers
 
+section MadWeakTightConsumers
+open MADTheory Invariants
+
+example : ∃ S, ColumnSplitting S ∧ #S = R0.splittingNumber :=
+  exists_minimum_columnSplitting
+
+example {D : Set (Set ℕ)} (ha : R0.AlmostDisjoint D) (hc : D.Countable)
+    (h : R0.splittingNumber ≤ boundingNumber) (s : ℕ → Set ℕ) :
+    ∃ A, D ⊆ A ∧ MAD A ∧ ((∀ n, ¬ InIdeal A (s n)) →
+      ∃ b ∈ A, b ⊆ (⋃ n, s n) ∧ {n | (s n ∩ b).Infinite}.Infinite) := by
+  obtain ⟨A,hD,_,_,hm,_,hp⟩ := weakly_tight_separable_extension h ha hc
+  exact ⟨A,hD,hm,hp s⟩
+
+example (h : R0.splittingNumber = boundingNumber) :
+    ∃ A : Set (Set ℕ), WeaklyTight A ∧ CompletelySeparable A ∧ #A = 𝔠 := by
+  obtain ⟨A,wt,cs,_,he⟩ := weakly_tight_of_s_le_b h.le
+  exact ⟨A,wt,cs,he⟩
+
+example (h : R0.splittingNumber = ℵ₁) :
+    ∃ A : Set (Set ℕ), WeaklyTight A ∧ MAD A ∧ #A = 𝔠 := by
+  obtain ⟨A,wt,_,hm,he⟩ := weakly_tight_of_s_le_b (h.le.trans almostDisjointness_bounds.1)
+  exact ⟨A,wt,hm,he⟩
+
+end MadWeakTightConsumers
+
 section MadConstructions
 open MADTheory Invariants
 
