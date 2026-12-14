@@ -286,6 +286,35 @@ example (hm : μ.IsStrongLimit) (hu : ℵ₀ < μ) (hl : μ ≤ #X) :
   revised_gch_exact hm hu hl
 end CoveringConsumers
 
+section MadSacksConsumers
+open Forcing MADTheory Invariants
+
+example {A : Set (Set ℕ)} (h : Tight A) (v : ℕ → ℕ → Sacks.Algebra)
+    {p : Sacks.Algebra} (hp : p ≠ ⊥) (hv : ∀ j, PositiveBelow A p (v j)) :
+    ∃ r : Sacks.Poset, cone r ≤ p ∧ ∃ b, InIdeal A b ∧ ∀ j, cone r ≤ meetValue (v j) b :=
+  Sacks.preserves_tight h v hp hv
+
+example {A : Set (Set ℕ)} (h : Tight A) (v : ℕ → ℕ → Sacks.Algebra)
+    {p : Sacks.Algebra} (hv : ∀ j, PositiveBelow A p (v j)) :
+    p ≤ ⨆ b, ⨆ _ : InIdeal A b, ⨅ j, meetValue (v j) b :=
+  Sacks.hits_value (I := generatedIdeal A) h.2 v hv
+
+example {A : Set (Set ℕ)} (h : Tight A) {v : ℕ → Sacks.Algebra}
+    {p : Sacks.Algebra} (hv : p ≤ infiniteValue v)
+    (ho : ∀ a ∈ A, p ≤ finiteOn v a) : p = ⊥ :=
+  Sacks.mad_below h hv ho
+
+example (h : boundingNumber = 𝔠) :
+    ∃ A : Set (Set ℕ), CompletelySeparable A ∧ MAD A ∧ #A = 𝔠 ∧
+      ∀ v : ℕ → Sacks.Algebra, InfiniteName v → (⨅ a : A, finiteOn v a.val) = ⊥ := by
+  obtain ⟨A,ht,hc,hm,he⟩ := tight_of_b_eq_c h
+  exact ⟨A,hc,hm,he,fun _ hv => Sacks.preserves_mad ht hv⟩
+
+example (ch : (𝔠 : Cardinal.{0}) = ℵ₁) : MADValue Sacks.Algebra ℵ₁ :=
+  Sacks.mad ch
+
+end MadSacksConsumers
+
 section MadConstructions
 open MADTheory Invariants
 

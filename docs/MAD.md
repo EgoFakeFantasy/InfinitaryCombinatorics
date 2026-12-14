@@ -19,6 +19,17 @@
 2. [Escape](../InfinitaryCombinatorics/MAD/Escape.lean) 在无穷交迹少于 𝔞 时抽取正交子集。[Tight](../InfinitaryCombinatorics/MAD/Tight.lean) 在 𝔟 以下用一个共同上界同时对角化。
 3. [块分裂](../InfinitaryCombinatorics/MAD/BlockSplitting.lean) 与 [正分裂](../InfinitaryCombinatorics/MAD/PositiveSplitting.lean) 给出长度 𝔰 的统一分裂序列。[新分支](../InfinitaryCombinatorics/MAD/SplitBranch.lean) 使用每个旧成员至多排除一条分支的事实。[正对角集](../InfinitaryCombinatorics/MAD/PositiveDiagonal.lean)、[指标上界](../InfinitaryCombinatorics/MAD/SplitCofinality.lean) 和 [早期迹计数](../InfinitaryCombinatorics/MAD/EarlyTraces.lean) 使 [node_escape](../InfinitaryCombinatorics/MAD/NodeEscape.lean) 得到新的正交成员和未用节点。最后一步用到 𝔰 ≤ 𝔞，未覆盖 𝔞 < 𝔰 < ℵω。
 
+### 单次 Sacks 力迫与紧 MAD 族
+
+`MAD.SacksCells` 和 `MAD.SacksTight` 复用 `Forcing.SacksFusion` 中的完善集偏序和布尔完备化。下列名称在 `Forcing.Sacks` 中。
+
+- `cell_reading` 从每位有限决定覆盖得到相对基本柱上的读名：若某一位在柱中可能为真，则可缩成使此位为真的非空子柱。并未假设 Sacks 偏序有可数稠密子集。
+- `Cell.realize` 始终在相对基本柱中再次融合。极限闭集含 Cantor 空间的单射像，故含非空完善集。不能仅由相对开稠就断定原条件强迫结论。
+- `hits_below` 对可数列正集名取同一个旧理想成员，使某个非零加强强迫逐行无限相交。`hits_value` 对整个条件成立，但旧见证置于布尔上确界之内。`no_orthogonal` 排除正交破坏。
+- `preserves_tight`、`mad_below`、`preserves_mad` 用生成理想处理有限并与有限误差。`mad_of_tight` 和 `mad` 分别从大小至多 ℵ₁ 的紧 MAD 和 CH 得到 `MADValue Algebra ℵ₁` 的上下界。
+
+文献对应：[Brendle–Guzmán–Hrušák–Raghavan，命题 30(3)](https://arxiv.org/pdf/2206.14936#page=11) 的 Shelah–Steprāns 理想对单次 Sacks 力迫不可毁灭这一支，只需把单点有限集族的可数同时命中结论交给 `no_orthogonal`。本模块直接以理想紧性为前提，不另设 SS 定义，不含一般 fin×fin-like、初等子模型强保持或迭代结论。
+
 ### 函数、谱与拓扑
 
 - [van Douwen 族](../InfinitaryCombinatorics/MAD/VanDouwen.lean) 在无额外基数假设下构造大小为 𝔠 的两两最终不同函数族。用未使用的函数作为储备，每步处理一个无穷定义域上的部分函数。[Graphs](../InfinitaryCombinatorics/MAD/Graphs.lean) 给出真正的子类型定义域表述，并证明加入竖列后函数图像构成 MAD 当且仅当原族满足 van Douwen 条件。
@@ -41,6 +52,17 @@ Import `InfinitaryCombinatorics` and open `InfinitaryCombinatorics.MADTheory`. S
 [Bookkeeping](../InfinitaryCombinatorics/MAD/Bookkeeping.lean) schedules persistent requirements on the initial ordinal of 𝔠 and preserves pairwise constraints even for singular 𝔠. [Escape](../InfinitaryCombinatorics/MAD/Escape.lean) extracts an orthogonal subset from a positive set with fewer than 𝔞 infinite traces. Below 𝔟 one common bound supports simultaneous diagonalization.
 
 For 𝔰 ≤ 𝔞, use a sequence of 𝔰 positive splitters. Each old member rules out at most one branch. Along a fresh branch, take a positive diagonal and bound the countably many indices below 𝔰. Counting earlier traces leaves fewer than 𝔰, hence fewer than 𝔞. [NodeEscape](../InfinitaryCombinatorics/MAD/NodeEscape.lean) produces an orthogonal member with a fresh label. The argument leaves 𝔞 < 𝔰 < ℵω untreated.
+
+### Tight MAD families and a single Sacks algebra
+
+`MAD.SacksCells` and `MAD.SacksTight` use the perfect-set order and Boolean completion in `Forcing.SacksFusion`. API names below are in `Forcing.Sacks`.
+
+- `cell_reading` turns finite deciding covers into relative cylinder reading. A possible digit in a cell is true on a smaller nonempty cell. This is not countable density of the forcing order.
+- `Cell.realize` fuses *inside* the relative cylinders. The closed limit contains an injection of Cantor space, hence contains a nonempty perfect set. Relative comeagerness alone would not force the conclusion.
+- `hits_below` obtains a nonzero refinement and a single old ideal member hitting countably many positive names infinitely. In `hits_value` the whole condition suffices, with the witness under a Boolean join. `no_orthogonal` prevents destruction.
+- `preserves_tight`, `mad_below`, `preserves_mad` use the generated ideal including finite errors. `mad_of_tight` and `mad` give both clauses of `MADValue Algebra ℵ₁` from a tight MAD of size at most ℵ₁ and from CH respectively.
+
+Reference: [Brendle–Guzmán–Hrušák–Raghavan, Proposition 30(3)](https://arxiv.org/pdf/2206.14936#page=11), the Shelah–Steprāns ideal / single Sacks case. Feed simultaneous infinite hitting for singleton tests to `no_orthogonal`. This module takes ideal tightness directly, without a second definition of SS. It does not address general fin×fin-like ideals, strong preservation via elementary submodels, or iterations.
 
 ### Functions, spectrum and topology
 
