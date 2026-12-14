@@ -1,4 +1,4 @@
-ℹ [3038/3098] Replayed Formalizations.A1.Check
+ℹ [3060/3123] Replayed Formalizations.A1.Check
 info: Formalizations/A1/Check.lean:91:0: 'InfinitaryCombinatorics.Formalizations.A1.cantorPair_closedForm' depends on axioms: [propext, Quot.sound]
 info: Formalizations/A1/Check.lean:92:0: 'InfinitaryCombinatorics.Formalizations.A1.countable_convex_partition' depends on axioms: [propext,
  Classical.choice,
@@ -19,24 +19,22 @@ info: Formalizations/A1/Check.lean:97:0: 'InfinitaryCombinatorics.Formalizations
 info: Formalizations/A1/Check.lean:98:0: 'InfinitaryCombinatorics.Formalizations.A1.KA_implies_KAomegaOne' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-✔ [3156/3176] Built InfinitaryCombinatorics.Forcing.LongContinuum (28s)
-✔ [3157/3176] Built InfinitaryCombinatorics.Forcing.StemOrder (28s)
-✔ [3158/3176] Built InfinitaryCombinatorics.Forcing.UltCluster (28s)
-✔ [3159/3176] Built InfinitaryCombinatorics.Forcing.LongPreservation (27s)
-✔ [3160/3176] Built InfinitaryCombinatorics.Forcing.StemRecursion (27s)
-✔ [3161/3176] Built InfinitaryCombinatorics.Forcing.LongExact (27s)
-✔ [3162/3176] Built InfinitaryCombinatorics.Forcing.StemStages (27s)
-✔ [3163/3176] Built InfinitaryCombinatorics.Forcing.StemDigit (26s)
-✔ [3164/3176] Built InfinitaryCombinatorics.Forcing.StemInteraction (28s)
-✔ [3165/3176] Built InfinitaryCombinatorics.Forcing.StemContinuum (29s)
-✔ [3166/3176] Built InfinitaryCombinatorics.Forcing.EDRoot (29s)
-✔ [3167/3176] Built InfinitaryCombinatorics.Forcing.StemLimit (27s)
-✔ [3168/3176] Built InfinitaryCombinatorics.Forcing.EDGlue (27s)
-✔ [3169/3176] Built InfinitaryCombinatorics.Forcing.StemModels (27s)
-✔ [3170/3176] Built InfinitaryCombinatorics.Forcing.StemSplitting (28s)
-✔ [3171/3176] Built InfinitaryCombinatorics.Forcing.EDAccum (28s)
-✔ [3172/3176] Built InfinitaryCombinatorics.Forcing.StemJoint (27s)
-✔ [3173/3176] Built InfinitaryCombinatorics.Forcing.EDKnaster (26s)
-✔ [3174/3176] Built InfinitaryCombinatorics.Forcing.EDSeparation (26s)
-✔ [3175/3176] Built InfinitaryCombinatorics (25s)
-Build completed successfully (3176 jobs).
+✔ [3163/3181] Built InfinitaryCombinatorics.Forcing.StemDigit (26s)
+✔ [3164/3181] Built InfinitaryCombinatorics.Forcing.StemInteraction (28s)
+✔ [3165/3181] Built InfinitaryCombinatorics.Forcing.StemContinuum (28s)
+✔ [3166/3181] Built InfinitaryCombinatorics.Forcing.EDRoot (29s)
+✔ [3167/3181] Built InfinitaryCombinatorics.Forcing.StemLimit (27s)
+✔ [3168/3181] Built InfinitaryCombinatorics.Forcing.EDGlue (27s)
+✔ [3169/3181] Built InfinitaryCombinatorics.Forcing.EDAccum (28s)
+✔ [3170/3181] Built InfinitaryCombinatorics.Forcing.StemModels (28s)
+✔ [3171/3181] Built InfinitaryCombinatorics.Forcing.StemSplitting (29s)
+✔ [3172/3181] Built InfinitaryCombinatorics.Forcing.EDKnaster (27s)
+✔ [3173/3181] Built InfinitaryCombinatorics.Forcing.StemJoint (27s)
+✔ [3174/3181] Built InfinitaryCombinatorics.Forcing.EDDiagonal (28s)
+✔ [3175/3181] Built InfinitaryCombinatorics.Forcing.EDSeparation (27s)
+✔ [3176/3181] Built InfinitaryCombinatorics.Forcing.EDUnbounded (28s)
+✔ [3177/3181] Built InfinitaryCombinatorics.Forcing.EDBlock (28s)
+✔ [3178/3181] Built InfinitaryCombinatorics.Forcing.EDSplit (36s)
+✔ [3179/3181] Built InfinitaryCombinatorics.Forcing.EDJoint (24s)
+✔ [3180/3181] Built InfinitaryCombinatorics (26s)
+Build completed successfully (3181 jobs).

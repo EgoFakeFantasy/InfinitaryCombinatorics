@@ -277,10 +277,13 @@ Assume κ is regular uncountable and κ^ℵ₀ = κ. Use the initial ordinal of 
 | [Final theorem · 联合取值](../InfinitaryCombinatorics/Forcing/StemJoint.lean) | Common · 共同取值 | Further values · 其他取值 |
 | --- | --- | --- |
 | `StemIteration.hechler_values` | 𝔡 = 𝔯 = 𝔲 = 𝔦 = 𝔠 = κ | 𝔟 = 𝔞 = κ |
-| `StemIteration.ed_values` | 𝔡 = 𝔯 = 𝔲 = 𝔦 = 𝔠 = κ | Both sides of eventual difference and anti-localization equal κ. 最终不同关系和反局部化关系的两侧均为 κ。 |
+| `StemIteration.ed_coordinate_values` | 𝔡 = 𝔯 = 𝔲 = 𝔦 = 𝔠 = κ | 𝔟 = 𝔰 = 𝔰ω = ℵ₁. Both sides of eventual difference and anti-localization equal κ. 最终不同关系和反局部化关系的两侧均为 κ。 |
 
-For anti-localization the ground width must be positive infinitely often. If additionally κ > ℵ₁ and ground 𝔟 = ℵ₁, [the ED separation](../InfinitaryCombinatorics/Forcing/EDSeparation.lean) gives **𝔟 = ℵ₁ < 𝔡 = 𝔯 = 𝔲 = 𝔦 = 𝔠 = κ**. With an additional ground AD family of size ℵ₁ satisfying strong Md, `Presentation.small_a` also gives 𝔞 = ℵ₁.
-反局部化的基模型宽度须在无穷多处为正。若 κ > ℵ₁ 且基模型 𝔟 = ℵ₁，ED 迭代给出上述严格分离。若基模型另有大小为 ℵ₁ 的强 Md 几乎不交族，则还得到 𝔞 = ℵ₁。
+For anti-localization the ground width must be positive infinitely often. For κ > ℵ₁ the [joint calculation](../InfinitaryCombinatorics/Forcing/EDJoint.lean) gives **𝔟 = 𝔰 = 𝔰ω = ℵ₁ < 𝔡 = 𝔯 = 𝔲 = 𝔦 = 𝔠 = κ**, with no assumption on the initial bounding or splitting numbers. With an additional ground AD family of size ℵ₁ satisfying strong Md, [`Presentation.small_a`](../InfinitaryCombinatorics/Forcing/EDSeparation.lean) gives 𝔞 = ℵ₁.
+反局部化的基模型宽度须在无穷多处为正。若 κ > ℵ₁，ED 迭代给出上述严格分离，无需假设基模型的无界数或分裂数。若基模型另有大小为 ℵ₁ 的强 Md 几乎不交族，则还得到 𝔞 = ℵ₁。
+
+Any ℵ₁ coordinates give an [unbounded family](../InfinitaryCombinatorics/Forcing/EDUnbounded.lean). Color t by the parity of the [first digit above t](../InfinitaryCombinatorics/Forcing/EDBlock.lean) to obtain a [simultaneous splitting family](../InfinitaryCombinatorics/Forcing/EDSplit.lean). The common [diagonal argument](../InfinitaryCombinatorics/Forcing/EDDiagonal.lean) thins the supports before choosing the last digit. A failure would yield a sequence with a cluster condition whose terms exclude successively longer initial segments of one fixed countable cover.
+任取 ℵ₁ 个坐标即得无界族。按首个大于 t 的数字的奇偶性给 t 染色，即得同时分裂族。两者共用同一对角论证，先抽稀支撑再选择最后一位。若结论失败，就能构造一列有聚点条件的条件，逐项排除同一可数覆盖越来越长的初段。
 
 [Fréchet–Knaster](../InfinitaryCombinatorics/Forcing/EDKnaster.lean) holds at every regular uncountable parameter for this ED iteration. Thin to a Δ-system with equal stems and promise counts on its root. At a [shared coordinate](../InfinitaryCombinatorics/Forcing/EDRoot.lean), an [ultrafilter base](../InfinitaryCombinatorics/Forcing/UltCluster.lean) in the earlier algebra selects limit names whose finite tests can be met arbitrarily late. [Amalgamation](../InfinitaryCombinatorics/Forcing/EDGlue.lean) and [induction on the root](../InfinitaryCombinatorics/Forcing/EDAccum.lean) give the cluster condition. Apply the strong unboundedness theorem to a ground family of length 𝔟.
 该 ED 迭代在任意正则不可数参数下具有 Fréchet–Knaster 性。先取根上初段和承诺数一致的 Δ 系统。对每个公共坐标，在较早的布尔代数内利用超滤基选择极限名称，保证任一有限检验可由任意晚的序列项实现。对根归纳并合并条件，再应用强无界族保持定理。

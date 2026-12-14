@@ -26,7 +26,7 @@ import InfinitaryCombinatorics.Forcing.MadMillerBranch
 import InfinitaryCombinatorics.Forcing.MathiasReal
 import InfinitaryCombinatorics.Forcing.MillerBounding
 import InfinitaryCombinatorics.Forcing.ProperFamilies
-import InfinitaryCombinatorics.Forcing.EDSeparation
+import InfinitaryCombinatorics.Forcing.EDJoint
 import InfinitaryCombinatorics.Forcing.FrechetCardinals
 import InfinitaryCombinatorics.Forcing.IndependentGround
 import InfinitaryCombinatorics.Forcing.IndependentValues
