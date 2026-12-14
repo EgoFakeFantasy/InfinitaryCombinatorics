@@ -2125,6 +2125,18 @@ example {μ δ : Cardinal.{w}} (hm : μ.IsSingular) (hδ : δ = μ.ord.cof)
   finite_successor_probes hm hδ k (by simpa only [finStep_succ,finStep_zero] using hp)
 end FiniteSuccessorProbesExample
 
+section GeneratorBandsExample
+open PCF PcfProject
+universe w
+example {I : Type w} {a : I → Cardinal.{w}} {B : I → Set I} {S : Set I}
+    {n : ℕ} {g : Fin n → I} (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i)
+    (h : SmoothOn a a B) (hg : StrictMono (a ∘ g))
+    {j : Fin n} (hw : OnSupport a S (a (g j))) :
+    ∃ i ∈ S, ∀ l < j, i ∉ B (g l) := by
+  obtain ⟨i,hi,hb⟩ := hw.meets_band hr hp h hg
+  exact ⟨i,hi,hb.2⟩
+end GeneratorBandsExample
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w
