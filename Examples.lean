@@ -329,6 +329,21 @@ example {A : Set (Set ℕ)} (hap : almostDisjointSeparationNumber = 𝔠)
 
 end FinIntersectionConsumers
 
+section GreedyTraceConsumers
+open MADTheory Invariants
+
+example (h : almostDisjointSeparationNumber = 𝔠) :
+    ∃ D : Set (Set ℕ), MAD D ∧ #D = 𝔠 ∧
+      ∀ f : Exp (TBE.PsiSpace D) → ℝ, Continuous f → ∃ b : ℝ, ∀ K, |f K| ≤ b :=
+  pseudocompact_of_ap_eq_c h
+
+example {A : Set (Set ℕ)} (h : almostDisjointSeparationNumber = 𝔠)
+    (ha : R0.AlmostDisjoint A) (hc : #A < 𝔠) :
+    ∃ D, A ⊆ D ∧ MAD D ∧ #D = 𝔠 ∧ Pseudocompact (Exp (TBE.PsiSpace D)) :=
+  pseudocompact_extension_of_ap_eq_c h ha hc
+
+end GreedyTraceConsumers
+
 section MadConstructions
 open MADTheory Invariants
 
