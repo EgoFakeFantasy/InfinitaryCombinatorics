@@ -150,6 +150,66 @@ section NewConsumers
 universe w
 variable {I : Type w} [Infinite I] {a : I → Cardinal.{w}}
 
+-- The finite stem need not itself be a subset of the chosen diagonal.
+example {A : Set (Set ℕ)} (ha : R0.AlmostDisjoint A) (V : Finset ℕ → Set ℕ)
+    (h : ∀ D : Finset (Finset ℕ), ¬ InIdeal A (⋂ u ∈ D, V u)) :
+    ∃ x, ¬ InIdeal A x ∧ x ⊆ V ∅ ∧ ∀ u : Finset ℕ, ∀ hu : u.Nonempty,
+      u.max' hu ∈ x → ∀ n ∈ x, u.max' hu < n → n ∈ V u :=
+  (MADTheory.generated_happy ha).2 V h
+
+example {A : Set (Set ℕ)} (ha : MAD A) :
+    ¬ InIdeal A univ ∧ (∀ s : Set ℕ, s.Infinite → ∃ t ⊆ s, t.Infinite ∧ InIdeal A t) ∧
+      ¬ (generatedIdeal A).IsUltrafilterDual ∧ SetIdeal.Happy (generatedIdeal A) :=
+  MADTheory.mathias_mad ha
+
+example {A : Set (Set ℕ)} (ha : R0.AlmostDisjoint A) {s : Set ℕ} (hs : ¬ InIdeal A s)
+    {L : Type*} [Finite L] (c : PairColoring ℕ L) :
+    ∃ t ⊆ s, ¬ InIdeal A t ∧ ∃ k, ∀ i ∈ t, ∀ j ∈ t, i ≠ j → c.color i j = k :=
+  (MADTheory.generated_happy ha).ramsey hs c
+
+-- A prescribed finite stem; continuations need not be positive.
+example {A : Set (Set ℕ)} (ha : R0.AlmostDisjoint A)
+    {C : Set (Set ℕ)}
+    (hc : MeasureTheory.AnalyticSet {w : ℕ → Bool | {i | w i = true} ∈ C})
+    (a : Finset ℕ) {x : Set ℕ} (hx : ¬ InIdeal A x) :
+    ∃ y ⊆ x, ¬ InIdeal A y ∧
+      ((∀ z ⊆ y, z.Infinite → (↑a : Set ℕ) ∪ z ∈ C) ∨
+       (∀ z ⊆ y, z.Infinite → (↑a : Set ℕ) ∪ z ∉ C)) :=
+  (MADTheory.generated_happy ha).analytic_ramsey hc a x hx
+
+example {J : SetIdeal ℕ} (hh : SetIdeal.Happy J)
+    {C : List ℕ → Set (Set ℕ)} (hc : ∀ v, SetIdeal.CompletelyRamsey J (C v))
+    (a : Finset ℕ) {x : Set ℕ} (hx : J.Positive x) :
+    ∃ y ⊆ x, J.Positive y ∧
+      ((∀ z ⊆ y, z.Infinite → ∃ b : ℕ → ℕ, ∀ n, (↑a : Set ℕ) ∪ z ∈ C (SetIdeal.word b n)) ∨
+       (∀ z ⊆ y, z.Infinite → ¬ ∃ b : ℕ → ℕ, ∀ n, (↑a : Set ℕ) ∪ z ∈ C (SetIdeal.word b n))) :=
+  hh.ramsey_souslin hc a x hx
+
+example {A : Set (Set ℕ)} (ha : MAD A) :
+    ¬ MeasureTheory.AnalyticSet {w : ℕ → Bool | InIdeal A {i | w i = true}} ∧
+    ¬ MeasureTheory.AnalyticSet {w : ℕ → Bool | ¬ InIdeal A {i | w i = true}} :=
+  MADTheory.mad_ideal_nonanalytic ha
+
+-- An arbitrary analytic cover of a single AD family; the blocks may overlap.
+example {ι : Type} (F : ι → Set (Set ℕ)) (h : MAD (⋃ i, F i))
+    (hc : ∀ i, MeasureTheory.AnalyticSet {w : ℕ → Bool | {k | w k = true} ∈ F i}) :
+    Invariants.distributivityNumber ≤ #ι :=
+  MADTheory.distributivity_le_analytic_index h hc
+
+example (B : Set (Set (Set ℕ))) (ha : ADFamily (⋃₀ B))
+    (hc : ∀ D ∈ B, MeasureTheory.AnalyticSet {w : ℕ → Bool | {i | w i = true} ∈ D})
+    (hb : #B < Invariants.distributivityNumber)
+    (x : Set ℕ) (hx : ¬ InIdeal (⋃₀ B) x) :
+    ∃ y ⊆ x, y.Infinite ∧ ∀ a ∈ ⋃₀ B, (y ∩ a).Finite :=
+  MADTheory.analytic_cover_escape ha hc hb hx
+
+example :
+    ℵ₁ ≤ Invariants.distributivityNumber ∧
+    Invariants.distributivityNumber ≤ MADTheory.analyticMADNumber ∧
+    MADTheory.analyticMADNumber ≤ MADTheory.borelMADNumber ∧
+    MADTheory.borelMADNumber ≤ MADTheory.almostDisjointnessNumber :=
+  MADTheory.analytic_cover_bounds
+
 example (ha : Function.Injective a) (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, 2 ^ #I < a i)
     {θ : Cardinal.{w}} (ht : PCF.Possible a θ) :
     ∃ b : Set I, PCF.Generates a θ b ∧ ¬ (PCF.belowIdeal a θ).Small b ∧
