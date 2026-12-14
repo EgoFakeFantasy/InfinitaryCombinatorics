@@ -328,6 +328,23 @@ example (h : MADTheory.almostDisjointnessNumber < dominatingNumber) :
   exact ⟨A,ha,hc,fun _ hv => MadMiller.preserves_small ha (hc.trans_lt h) hv⟩
 end MillerTraceConsumers
 
+section MillerDomainConsumers
+open Invariants Forcing SetIdeal
+
+example {J : SetIdeal ℕ} (hj : Admissible J)
+    {b : MadMiller.Algebra} {v : ℕ → MadMiller.Algebra} (hb : b ≠ ⊥)
+    (hi : b ≤ infiniteValue v) (hm : ∀ a : Set ℕ, J.Small a → b ≤ finiteOn v a) :
+    KatetovBlass J MadMiller.trace :=
+  (MadMiller.trace_iff_katetovBlass hj).mp (MadMiller.trace_reduction hb hi hm)
+
+example {A : Set (Set ℕ)} (ha : MAD A) (small : #A < dominatingNumber)
+    {W : Set (List ℕ)} (hW : Positive MadMiller.trace W) (f : W → ℕ) :
+    ∃ a : Set ℕ, (generatedIdeal A).Small a ∧
+      Positive MadMiller.trace (Subtype.val '' (f ⁻¹' a : Set W)) :=
+  MadMiller.no_trace_iff_positive.mp
+    (fun h => small.not_ge (MadMiller.dominating_le_of_reduction ha h)) W hW f
+end MillerDomainConsumers
+
 section MadConstructions
 open MADTheory Invariants
 

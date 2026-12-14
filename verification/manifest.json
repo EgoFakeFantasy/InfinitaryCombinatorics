@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-12-14T06:44:48.6329643Z",
+  "checked_at_utc": "2026-12-14T06:56:12.8708013Z",
   "lean_toolchain": "leanprover/lean4:v4.30.0",
   "mathlib_revision": "c5ea00351c28e24afc9f0f84379aa41082b1188f",
   "build": "passed",
@@ -7,9 +7,9 @@
   "unfolded_R0_statements": "passed",
   "formalization_statements": "passed",
   "axiom_audit": "passed",
-  "declarations": 5136,
-  "theorem_constants": 3689,
-  "library_modules": 367,
+  "declarations": 5159,
+  "theorem_constants": 3707,
+  "library_modules": 368,
   "permitted_axioms": [
     "propext",
     "Classical.choice",
@@ -19,11 +19,11 @@
   "whitespace_scan": "passed",
   "module_coverage": "passed",
   "base_import_isolation": "passed",
-  "base_modules": 290,
+  "base_modules": 291,
   "R0_snapshot_hashes": "unchanged",
   "source_hashes": [
     {
-      "sha256": "213d9ae4e94b81d6b40b0109a6e60be3429a3b978dda0554ac8cb52e90c4245f",
+      "sha256": "312ebdf171956d46330e6cd6050cc548a014c259d94453e6643128c1a44c7397",
       "path": "Audit.lean"
     },
     {
@@ -31,7 +31,7 @@
       "path": "CheckFormalizations.lean"
     },
     {
-      "sha256": "d58435b52fc5d8963515dbd172c7fff74925c058232bc8c68fe04f62b9bba7fe",
+      "sha256": "518958bea94a252907d8a030e73eefe45f09d5ed42bfff49fc3d212541ff4439",
       "path": "Examples.lean"
     },
     {
@@ -163,7 +163,7 @@
       "path": "Formalizations/Roitman/NonFI.lean"
     },
     {
-      "sha256": "42bdaf28e5bf1ee6b2d1cefb16164ebcdab75b6ac407b44a846d575175211b9a",
+      "sha256": "eca46564178d5ad0da5ff59275efe003711e018fcccf1a5b07602424d1ead123",
       "path": "InfinitaryCombinatorics.lean"
     },
     {
@@ -501,6 +501,10 @@
     {
       "sha256": "6588370acd501b6863bd8ef28be60ed9144915fc54cca0edf06d6d7060cd2ec0",
       "path": "InfinitaryCombinatorics/Forcing/MadMillerCohen.lean"
+    },
+    {
+      "sha256": "f49545dc4eac9d2159598b1ba0ef0cb3e70fec3d9c89c12343695729f60c67b9",
+      "path": "InfinitaryCombinatorics/Forcing/MadMillerKB.lean"
     },
     {
       "sha256": "7fb80d0b137a9ffd29ac7a847a1de7473fbf11f794a9b3f5c10d00340e578fe0",

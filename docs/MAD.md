@@ -39,6 +39,16 @@
 `dominating_le_of_reduction` 对任意约化证明 MAD 族大小至少 𝔡，单独处理沿枝标签有界的情形。
 因此 `of_lt_d` 在任意 Boolean 部分排除大小小于 𝔡 的 MAD 被单次 Miller 破坏。此界不要求 tight。
 
+### Miller 迹的正子域与单射判据
+
+[Brendle–Yatabe (2005)，定理 2.4.6(ii)–(v)](https://www.matmor.unam.mx/~michael/preprints_files/brendle_yatabe.pdf#page=15)。
+`Forcing.MadMiller` 对任意迹正域 W 和真正以 W 为定义域的函数证明
+`no_trace_iff_positive`、`no_trace_iff_positive_injective`、`no_trace_iff_injective`。
+先沿分裂树构造逐次超过任意给定界的路径，由此证明读出长度递增的标记保持迹小性。
+对 ℕ 上可容许理想的任意约化，`thin_injective` 先处理父地址再处理子地址，令每个新标签大于此前全部标签。
+因此在这个特定目标理想下，≤K、≤KB 与存在单射约化三者等价；这不是任意目标理想的结论。
+这里只证明迹的组合判据，Miller 力迫的反向构造不在本模块。
+
 ### 函数、谱与拓扑
 
 - [van Douwen 族](../InfinitaryCombinatorics/MAD/VanDouwen.lean) 在无额外基数假设下构造大小为 𝔠 的两两最终不同函数族。用未使用的函数作为储备，每步处理一个无穷定义域上的部分函数。[Graphs](../InfinitaryCombinatorics/MAD/Graphs.lean) 给出真正的子类型定义域表述，并证明加入竖列后函数图像构成 MAD 当且仅当原族满足 van Douwen 条件。
@@ -85,6 +95,18 @@ at once, then alternates marks and infinite splitting in the remaining cones. Re
 ⇒ I ≤K tr(Kσ). `dominating_le_of_reduction` works for any reduction, treating bounded ranges of labels separately.
 Consequently `of_lt_d` rules out destruction of MAD families smaller than 𝔡 on any nonzero Boolean part
 of one Miller forcing; no tightness assumption is needed.
+
+### Positive domains and injective tests for the Miller trace
+
+[Brendle–Yatabe (2005), Theorem 2.4.6(ii)–(v)](https://www.matmor.unam.mx/~michael/preprints_files/brendle_yatabe.pdf#page=15).
+`Forcing.MadMiller` states the universal tests as `no_trace_iff_positive`,
+`no_trace_iff_positive_injective` and `no_trace_iff_injective`. The restricted maps really have
+domain W, for every trace-positive W. A path beating any prescribed bound at successive splitting
+levels gives the converse to the marked-tree criterion. Reading marks with a growing length
+lower bound then preserves trace-smallness. For admissible ideals on ℕ, `thin_injective` treats
+each parent before its children and makes each label larger than all preceding ones.
+Thus ≤K, ≤KB and the existence of an injective reduction coincide for this particular target.
+This is a combinatorial trace result; the reverse forcing construction is separate.
 
 ### Functions, spectrum and topology
 
