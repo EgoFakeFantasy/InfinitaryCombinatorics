@@ -30,6 +30,7 @@ import PPointSentence
 import MillerIterationValues
 import PPointMaster
 import QuotientSides
+import QuotientAdvance
 import Lean
 
 open InfinitaryCombinatorics.CountableSupport
@@ -214,6 +215,15 @@ open InfinitaryCombinatorics.CountableSupport
 #print axioms RowQuotient.reflect_possible
 #print axioms RowQuotient.alternative
 #print axioms RowQuotient.switch_side
+#print axioms RowQuotient.denied_iff
+#print axioms RowQuotient.denial_truth
+#print axioms RowQuotient.localize
+#print axioms RowQuotient.stabilize
+#print axioms RowQuotient.window
+#print axioms RowQuotient.windows
+#print axioms RowQuotient.choose_candidate
+#print axioms RowQuotient.retain
+#print axioms RowQuotient.advance
 #print axioms prefix_model
 #print axioms PrefixMap.factor
 #print axioms Reads.union_of_prefixes
