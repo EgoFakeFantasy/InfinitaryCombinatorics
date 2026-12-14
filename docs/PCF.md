@@ -975,6 +975,20 @@ cf θ 切分 θ 大小的目标并收缩块；端点 κ = θ 不要求 θ^cf θ 
 正向将表示切到测试区间，较低表示由各个 2^r 支付，不需要 2^θ ≤ L；
 低共尾度时才用少于 σ 个真小目标补上端点。
 
+### 少于 σ 行的联合共尾度与阈值理想
+
+对应 Abraham–Magidor《Cardinal Arithmetic》定理 8.5–8.6 和推论 8.7。
+`JointlyCofinal` 要求每个目标都由少于 σ 行在每个坐标上**严格**超过；
+允许不同坐标使用不同的已选行。对 progressive 正则族和正则 σ，
+`jointCofinality_eq` 证明这种行族的最小基数就是 σ-完备谱的上确界。
+在少于 σ 个支撑之并上，`jointCofinality_iUnion` 精确给出各支撑联合共尾度
+的上确界，支撑可交叠；空支撑的值为零。
+
+`completion_small_iff_joint_lt` 将阈值 L 以下理想的 σ-完备化刻画为限制积
+的联合共尾度 < L，条件为 σ ≤ cf L。阈值取 L⁺ 时，
+`completion_small_iff_joint_le` 给出 ≤ L 的刻画，不要求 L 的共尾度。
+`smallProductTest_iff_joint` 可直接把前述修订幂判据改写成联合共尾度判据。
+
 ## 尾序尺度
 
 [ScalePoints](../InfinitaryCombinatorics/PCF/ScalePoints.lean) 在同一 universe 内分开尺度长度 X、坐标 I 和正规基数族 a。这里的比较是最终逐点严格小于。尺度要求每个截面都被某项最终严格支配。通常取 I 为奇异基数 κ 的共尾度，X 为 κ⁺。定理逐一列出对这些参数用到的条件。

@@ -1566,6 +1566,21 @@ example {θ σ L : Cardinal.{w}} (hl : θ < L) (hs : σ.IsRegular)
 
 end StrictRevisedPowersExample
 
+section ProductCompletionExample
+open PCF
+universe w
+
+example {I : Type w} {a : I → Cardinal.{w}} {S : Set I} {L σ : Cardinal.{w}}
+    (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i) (hs : σ.IsRegular)
+    (h : (completion (belowIdeal a (Order.succ L)) hs).Small S) :
+    ∃ D : Set (Section (fun i : S => a i.val)), #D ≤ L ∧
+      JointlyCofinal (fun i : S => a i.val) σ D := by
+  obtain ⟨D,hD,hd⟩ := (jointCofinality_spec (fun i : S => hr i.val)
+    (one_lt_aleph0.trans_le hs.aleph0_le)).1
+  exact ⟨D,hD.trans ((completion_small_iff_joint_le hr hp hs).mp h),hd⟩
+
+end ProductCompletionExample
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w
