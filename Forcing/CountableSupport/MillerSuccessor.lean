@@ -26,13 +26,32 @@ def UnboundedAt (ω X b D V : M.Domain) (U : M.Domain → Prop) : Prop :=
 
 namespace Miller
 
-/-- Preservation across an arbitrary internal successor of the Miller
-iteration. The incoming family can be much older than the last factor. -/
-theorem unbounded_successor {ρ : Env M 0} (hw : M.IsOmega ω)
+/-- Two-parameter properties represented by a first-order formula.
+The quotient parameter is always the check value of the original family. -/
+def CheckedAt (P : ∀ N : Structure.{u}, N.Models ZFC → N.Domain → N.Domain → Prop)
+    (ω X b D V : M.Domain) (U : M.Domain → Prop) : Prop :=
+  ∃ (ez : (later).Models ZFC) (e : M.Domain → (later).Domain),
+    (∀ a s, Check_d M b a s → Qval_d M D V D U s (e a)) ∧ P (later) ez (e ω) (e X)
+
+/-- Lift a one-step preservation theorem to an actual successor row.
+Only the two checked parameters are transported through the isomorphism. -/
+theorem checked_successor {ρ : Env M 0}
+    (P : ∀ N : Structure.{u}, N.Models ZFC → N.Domain → N.Domain → Prop)
+    (φ : Formula 1 2)
+    (read : ∀ (N : Structure.{u}) (C : N.Models ZFC) (η : Env N 2),
+      Formula.satisfies η φ ↔ P N C (η.bound 1) (η.bound 0))
+    (step : ∀ (N : Structure.{u}) (C : N.Models ZFC) (w A T S X : N.Domain) (G : N.Domain → Prop),
+      N.IsOmega w → Poset_d (pairing C) w A T S → Generic_d N A T A G →
+      let E := extension_l N (ZFC.models_zf_l C) A T A G
+      ∀ (Y : E.Models ZFC) (e : N.Domain → E.Domain),
+      (∀ a s, Check_d N S a s → Qval_d N A T A G s (e a)) →
+      (∀ a y, E.mem y (e a) ↔ ∃ x, N.mem x a ∧ e x = y) → Function.Injective e →
+      P N C w X → P E Y (e w) (e X))
+    (hw : M.IsOmega ω)
     (it : Row_iteration_d pairs true ω b (successor (Definable.nameSchema formula)) ρ δ F K)
     (succ : M.SuccessorOf β α) (hb : Entry_d M α B F) (hr : Entry_d M α R K)
     (hd : Entry_d M β D F) (hv : Entry_d M β V K) (gen : Generic_d M D V D U)
-    (before : UnboundedAt Z ω X b B R cut) : UnboundedAt Z ω X b D V U := by
+    (before : CheckedAt Z P ω X b B R cut) : CheckedAt Z P ω X b D V U := by
   obtain_dep ⟨g, η, sat, H, j, chk, full, inj, hg, over⟩ :=
     successor_over Z hw ordered it succ hb hr hd hv gen
   have st := it.1.stages α B R hb hr
@@ -43,7 +62,7 @@ theorem unbounded_successor {ρ : Env M 0} (hw : M.IsOmega ω)
     (fun Y => KP.difference_exists_d (ZF.modelsKP (ZFC.models_zf_l C)) Y (j ω))
   have eq := C.1.eq_of_same_members w (j ω) (fun i => ⟨hn.2 _ nat.1 i, nat.2 _ hn.1 i⟩)
   subst w
-  obtain_dep ⟨_, i, ci, ub⟩ := before
+  obtain_dep ⟨_, i, ci, old⟩ := before
   have same : i = j := by
     funext x
     obtain_dep ⟨s, hs, _⟩ := zf_check_l M zf st.base x
@@ -59,7 +78,7 @@ theorem unbounded_successor {ρ : Env M 0} (hw : M.IsOmega ω)
   have gt := hg.upward q _ hq top.1 (top.2 q (hg.proper q hq).1)
   obtain_dep ⟨k, ck, fk, ik⟩ := check_map_l O (ZFC.models_zf_l C) hg gt
   have Y := preserves_zfc_l O C hg
-  have after := preserve_unbounded C nat pos hg Y k ck fk ik ub
+  have after := step _ C _ _ _ _ _ _ nat pos hg Y k ck fk ik old
   have row := it.1.stages β D V hd hv
   obtain_dep ⟨p, hp⟩ := gen.inhabited
   have gb := gen.upward p b hp row.base (row.top p (gen.proper p hp).1)
@@ -68,7 +87,6 @@ theorem unbounded_successor {ρ : Env M 0} (hw : M.IsOmega ω)
   refine ⟨L, e, ce, ?_⟩
   -- Interpret the same two-parameter formula in the two isomorphic quotients.
   let v : Fin 2 → M.Domain := Fin.cases X (fun _ => ω)
-  let φ : Formula 1 2 := Values.unbFamily_m (.bound 1) .newest
   have transport := over.formula_l e (fun a => k (j a))
     (fun a => (gval_check_map_l row.order zf gen gb e ce a _).mpr rfl)
     (fun a => (gval_check_map_l O (ZFC.models_zf_l C) hg gt k ck (j a) _).mpr rfl)
@@ -76,9 +94,20 @@ theorem unbounded_successor {ρ : Env M 0} (hw : M.IsOmega ω)
   let left : Env (later) 2 := ⟨fun i => e (v i), fun _ => e ω⟩
   let right : Env (extension_l (earlier) (ZFC.models_zf_l C) Q J Q H) 2 :=
     ⟨fun i => k (j (v i)), fun _ => k (j ω)⟩
-  apply (Values.unbFamily_sat_l (pairing L) L.1 left (.bound 1) .newest).mp
-  apply transport.mpr
-  exact (Values.unbFamily_sat_l (pairing Y) Y.1 right (.bound 1) .newest).mpr after
+  exact (read _ L left).mp (transport.mpr ((read _ Y right).mpr after))
+
+/-- Preservation across an arbitrary internal successor of the Miller
+iteration. The incoming family can be much older than the last factor. -/
+theorem unbounded_successor {ρ : Env M 0} (hw : M.IsOmega ω)
+    (it : Row_iteration_d pairs true ω b (successor (Definable.nameSchema formula)) ρ δ F K)
+    (succ : M.SuccessorOf β α) (hb : Entry_d M α B F) (hr : Entry_d M α R K)
+    (hd : Entry_d M β D F) (hv : Entry_d M β V K) (gen : Generic_d M D V D U)
+    (before : UnboundedAt Z ω X b B R cut) : UnboundedAt Z ω X b D V U := by
+  exact checked_successor Z (fun _ C w X => UnboundedFamily (pairing C) w X)
+    (Values.unbFamily_m (.bound 1) .newest)
+    (fun _ C η => Values.unbFamily_sat_l (pairing C) C.1 η (.bound 1) .newest)
+    (fun _ C _ _ _ _ X _ wn pos gen => preserve_unbounded C wn pos gen (B := X))
+    hw it succ hb hr hd hv gen before
 
 end Miller
 

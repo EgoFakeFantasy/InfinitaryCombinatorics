@@ -23,6 +23,7 @@ import MillerSplitter
 import MillerUnbounded
 import MillerSuccessor
 import MillerCuts
+import OmegaSplitLimit
 import Lean
 
 open InfinitaryCombinatorics.CountableSupport
@@ -146,6 +147,15 @@ open InfinitaryCombinatorics.CountableSupport
 #print axioms values_of_ch
 #print axioms Miller.prefix_values
 #print axioms Miller.unbounded_omega_iff
+#print axioms OmegaSplit_d.splitting
+#print axioms OmegaSplit_d.indexed
+#print axioms omega_split_power
+#print axioms Miller.colour_rows
+#print axioms Miller.resolve_rows
+#print axioms Miller.preserve_omega_split
+#print axioms Miller.checked_successor
+#print axioms Miller.omega_split_successor
+#print axioms omega_split_limit
 #print axioms prefix_model
 #print axioms PrefixMap.factor
 #print axioms Reads.union_of_prefixes

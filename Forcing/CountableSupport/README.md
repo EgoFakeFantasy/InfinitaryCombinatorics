@@ -232,3 +232,9 @@ Under CH, `Mathias.omega_two_reaping` gives 𝔟 = 𝔰 = 𝔡 = 𝔯 = 𝔠 = �
 Under ground CH, `Miller.prefix_values` proves 𝔟 = 𝔰 = 𝔯 = 𝔡 = 𝔠 = ℵ₁ at **every** stage β < ω₂, including countable-cofinality limits. It computes witnesses in each prefix from properness and the dense basis. At ω₂ we have 𝔡 = 𝔠 = ℵ₂. The argument for small 𝔟, 𝔰 and 𝔯 there still needs witnesses that survive across stages.
 
 地模型满足 CH 时，`Miller.prefix_values` 证明**每个** β < ω₂ 的阶段都有 𝔟 = 𝔰 = 𝔯 = 𝔡 = 𝔠 = ℵ₁，包括共尾性可数的极限。证明通过 proper 性与稠密基，在各截段内分别取得见证。在 ω₂ 处已知 𝔡 = 𝔠 = ℵ₂。要在该处得到小的 𝔟、𝔰、𝔯，仍需证明见证族能跨阶段保持。
+
+## Simultaneous splitting / 同时分裂
+
+[OmegaSplit](OmegaSplit.lean) expresses ω-splitting by one splitter for all rows of each sequence of infinite sets. It proves that the power set of ω has this property. [MillerRowMarks](MillerRowMarks.lean) indexes possibilities by a tree and a row, and [MillerRowFusion](MillerRowFusion.lean) meets both colour requirements for each row above every threshold. [MillerOmegaSplit](MillerOmegaSplit.lean) proves preservation of the **same** ω-splitting family at a single step and at arbitrary successor rows. [OmegaSplitLimit](OmegaSplitLimit.lean) uses early reading of the whole sequence at limits of uncountable cofinality. The remaining countable-cofinality case needs a different argument.
+
+[OmegaSplit](OmegaSplit.lean) 要求对每列无限集，都有一个集合同时分裂各行，并证明 ω 的幂集具备此性质。[MillerRowMarks](MillerRowMarks.lean) 以树和行的二元组为指标收集可能值，[MillerRowFusion](MillerRowFusion.lean) 使每一行在每个界以上都能实现两种颜色。[MillerOmegaSplit](MillerOmegaSplit.lean) 证明单步与任意后继阶段保持**同一个** ω-分裂族。[OmegaSplitLimit](OmegaSplitLimit.lean) 在不可数共尾极限将整列提前读出。可数共尾极限仍需另外证明。
