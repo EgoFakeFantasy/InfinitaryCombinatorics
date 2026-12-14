@@ -342,6 +342,13 @@ Boolean 覆盖不必是逐点覆盖；每一层漏掉的点单独证为至多可
 - `simultaneous_of_lt_novak` 对少于 n(ω*) 行的开集序列给出一个共同的 p。`continuum_FA_iff`、`all_simultaneous_iff`、`all_p_psi_iff`、`all_p_exp_iff`、`all_hyperspaces_iff` 分别把 FA𝔠、每个 MAD 的 (𝔠,ω*) 性质、某 p 下的两个版本、每个 MAD 的超空间伪紧致性同 𝔠 < n(ω*) 等价起来。p 可依赖于 MAD；不能把“每个”替换成“存在”。
 - 反向的 `encode_dense` 把任意连续统多条稠密要求编码成一个大小为 𝔠 的 MAD 和一列不交有限块。支撑这列极限的每个 p 本身都满足全部要求，所以只测试大小恰为 𝔠 的 MAD 也足够（`large_hyperspaces_iff`）。这里不建立基树等价项，不推出无条件存在性。
 
+### Franklin 紧空间与 Simon 反例
+
+- [Franklin](../InfinitaryCombinatorics/MAD/Franklin.lean) 在实际的一点紧化 F(A) = Ψ(A) ∪ {∞} 上证明 [Hrušák §10.1，命题 14](https://www.matmor.unam.mx/~michael/preprints_files/rpgt-hrusak.pdf#page=28)：F(A) 是 Fréchet–Urysohn 空间当且仅当 A 是 nowhere MAD。对每个子集，两次序列闭包等于闭包。一次不足当且仅当 A 不是 nowhere MAD。若 A 极大，每个理想正的自然数集都见证这个差别。
+- [Corral–Hrušák §2](https://www.matmor.unam.mx/~michael/preprints_files/FrechetAD.pdf#page=4) 中的 a.d.-子空间是 **ω ∪ {∞}**，仅在此子空间上，序列性本身就等价于 nowhere MAD。因而“少于 𝔥 个解析块覆盖”的定理给出两空间的正例。
+- [Simon](../InfinitaryCombinatorics/MAD/Simon.lean) 证明 [Simon 1980，第 751–753 页](https://dml.cz/handle/10338.dmlcz/106040) 的定理与末尾附注（另见 Hrušák 定理 46）。给任一 MAD 与任一理想正集，找到更小的正集，使它上面的无限迹能分成两个 nowhere MAD 族。先在原族用某个坐标染色，取迹后保留该颜色，不要求此坐标仍在限制集内。结论保留真实子类型，再经双射搬回 ω；**不**宣称原 MAD 本身一定可分割。
+- [FranklinSquare](../InfinitaryCombinatorics/MAD/FranklinSquare.lean) 对任意并成 MAD 的两族证明其紧化乘积不满足 Fréchet–Urysohn（Hrušák 命题 15）。对角自然点的闭包包含 (∞,∞)，但没有对角序列收敛到它。将 Simon 反例的两紧化取拓扑和，得到一个紧 Hausdorff Fréchet–Urysohn 空间，其平方不是 Fréchet–Urysohn。无 CH 假设。
+
 ### 非空闭集的 Vietoris 超空间
 
 - [Vietoris](../InfinitaryCombinatorics/MAD/Vietoris.lean) → [PsiBlocks](../InfinitaryCombinatorics/MAD/PsiBlocks.lean) → [VietorisTrace](../InfinitaryCombinatorics/MAD/VietorisTrace.lean) → [VietorisDiagonal](../InfinitaryCombinatorics/MAD/VietorisDiagonal.lean)。`Exp X` 采用 mathlib 幂集 Vietoris 拓扑诱导的子空间拓扑，对象为全部非空闭集，不限紧集。`Pseudocompact` 要求每个连续实函数有界。
@@ -710,6 +717,13 @@ The proof follows [Schrittesser, §§2–3](https://arxiv.org/pdf/1703.01806#pag
 - [UltraPseudo](../InfinitaryCombinatorics/MAD/UltraPseudo.lean) → [OmegaStar](../InfinitaryCombinatorics/MAD/OmegaStar.lean) → [PsiUltra](../InfinitaryCombinatorics/MAD/PsiUltra.lean) (+ `VietorisTrace`) → [PsiForcingAxiom](../InfinitaryCombinatorics/MAD/PsiForcingAxiom.lean) (+ `Extension`).
 - [Corral–Rodrigues, arXiv:2309.03405v2, Prop. 13, Cor. 14, Prop. 15, Cor. 16 (1)–(6)](https://arxiv.org/pdf/2309.03405v2#page=13). `Exp.pPseudo_iff` uses the **same fixed** free ultrafilter in both directions for all T₁ spaces, with sequences of nonempty opens, not arbitrary point sequences. `simultaneous_exp_iff` permits an arbitrary pool of ultrafilters. `rowTest_dense` → `rowTest_limit` → `simultaneous_of_lt_novak` handles all arrays with fewer than n(ω*) rows. For continuum many rows see `all_simultaneous_iff`, `all_p_psi_iff`, `all_p_exp_iff`: the witness may depend on the MAD family.
 - [Guzmán–Hrušák–Rodrigues–Todorčević–Tomita, arXiv:2004.08760v1, Thm. 2.4 (a), (b), (d)](https://arxiv.org/pdf/2004.08760v1#page=4). `modFinFA_iff_lt_novak` uses the actual ultrafilter topology, an attained open-dense minimum, and filters on the almost-inclusion preorder meeting arbitrary dense sets. `continuum_FA_iff` and `all_hyperspaces_iff` give the continuum equivalences. For the converse, `binary_selectors` + `ModFinDense.maximal` → `path_readback` → `encode_dense` forces *each* ultrafilter supporting a limit of one block sequence to meet all coded requirements. Testing just MAD families of size continuum suffices (`large_hyperspaces_iff`). This direct route omits the base-tree assertion. These are universal equivalences, not an unconditional existence claim.
+
+### Franklin compacta and Simon's counterexample
+
+- [Franklin](../InfinitaryCombinatorics/MAD/Franklin.lean) proves [Hrušák §10.1, Proposition 14](https://www.matmor.unam.mx/~michael/preprints_files/rpgt-hrusak.pdf#page=28) on the actual one-point compactification F(A) of Ψ(A). F(A) is Fréchet–Urysohn iff A is nowhere MAD. Two applications of sequential closure give closure on every subset; one fails somewhere iff A is not nowhere MAD. For MAD families every ideal-positive natural trace witnesses the failure.
+- The a.d.-space of [Corral–Hrušák §2](https://www.matmor.unam.mx/~michael/preprints_files/FrechetAD.pdf#page=4) is **ω ∪ {∞}**. On this subspace even sequentiality is equivalent to nowhere MAD. Both spaces are Fréchet–Urysohn for AD families covered by fewer than 𝔥 analytic blocks.
+- [Simon](../InfinitaryCombinatorics/MAD/Simon.lean) proves [Simon (1980), pp. 751–753](https://dml.cz/handle/10338.dmlcz/106040), theorem and closing remark (also Hrušák, Theorem 46). Below every positive set of a MAD ideal, some positive restriction can be partitioned into two nowhere MAD families. The bit colors original members; that coordinate need not survive restriction. Prove the result on the true trace carrier before transporting it to ω. Not every whole MAD family is asserted partitionable.
+- [FranklinSquare](../InfinitaryCombinatorics/MAD/FranklinSquare.lean) proves the obstruction for the product whenever the union is MAD (Hrušák, Proposition 15). The closure of the natural diagonal contains (∞,∞) but no sequence from that diagonal converges to it. The topological sum of Simon's two compacta gives a compact Hausdorff Fréchet–Urysohn space whose square is not Fréchet–Urysohn. No CH is used.
 
 ### Vietoris hyperspaces of nonempty closed sets
 

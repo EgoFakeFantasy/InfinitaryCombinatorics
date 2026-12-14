@@ -3186,6 +3186,34 @@ example (h : R0.splittingNumber ≤ boundingNumber) :
 
 end NoKatetovTopConsumers
 
+example {B : Set (Set (Set ℕ))} (ha : ADFamily (⋃₀ B))
+    (hc : ∀ D ∈ B, MADTheory.IsAnalyticFamily D) (hb : #B < Invariants.distributivityNumber) :
+    FrechetUrysohnSpace (OnePoint (TBE.PsiSpace (⋃₀ B))) ∧
+      SequentialSpace (TBE.PsiSpace.Franklin.adSpace (⋃₀ B)) := by
+  have h := MADTheory.nowhereMAD_of_analytic_cover ha hc hb
+  exact ⟨(TBE.PsiSpace.Franklin.frechet_iff_nowhereMAD ha).mpr h,
+    (TBE.PsiSpace.Franklin.adSpace_sequential_iff_nowhereMAD ha).mpr h⟩
+
+example {A : Set (Set ℕ)} (hm : MAD A) :
+    SequentialSpace (OnePoint (TBE.PsiSpace A)) ∧
+      ¬ SequentialSpace (TBE.PsiSpace.Franklin.adSpace A) :=
+  ⟨TBE.PsiSpace.Franklin.sequential hm.1.2,fun h => nowhereMAD_not_MAD hm.1
+    ((TBE.PsiSpace.Franklin.adSpace_sequential_iff_nowhereMAD hm.1.2).mp h) hm⟩
+
+example {A : Set (Set ℕ)} (hm : MAD A) {s : Set ℕ} (hs : ¬ InIdeal A s) :
+    ∃ t ⊆ s, ∃ D E : Set (Set t), Disjoint D E ∧ MAD (D ∪ E) ∧
+      NowhereMAD D ∧ NowhereMAD E := by
+  obtain ⟨t,ht,_,hm',D,E,hd,he,hD,hE⟩ := MADTheory.Simon.partitionable_restriction hm hs
+  exact ⟨t,ht,D,E,hd,he.symm ▸ hm',hD,hE⟩
+
+example : ∃ A B : Set (Set ℕ), Disjoint A B ∧ MAD (A ∪ B) ∧
+    FrechetUrysohnSpace (OnePoint (TBE.PsiSpace A)) ∧
+    FrechetUrysohnSpace (OnePoint (TBE.PsiSpace B)) ∧
+    ¬ FrechetUrysohnSpace (OnePoint (TBE.PsiSpace A) × OnePoint (TBE.PsiSpace B)) := by
+  obtain ⟨A,B,hd,hm,hA,hB⟩ := MADTheory.Simon.exists_partitioned_mad
+  exact ⟨A,B,hd,hm,(TBE.PsiSpace.Franklin.frechet_iff_nowhereMAD hA.1).mpr hA,
+    (TBE.PsiSpace.Franklin.frechet_iff_nowhereMAD hB.1).mpr hB,
+    TBE.PsiSpace.Franklin.product_not_frechet hm⟩
 section MadConstructions
 open MADTheory Invariants
 
