@@ -1474,6 +1474,20 @@ example (h : (2 : Cardinal.{w}) ^ ℵ₀ < ℵ_ Ordinal.omega0) :
 
 end FourthSuccessorExample
 
+section SeparatedProductsExample
+open PCF PcfProject
+universe w
+
+example {I : Type w} {a : I → Cardinal.{w}} {J : Ideal I} {τ : Cardinal.{w}}
+    (hr : ∀ i, (a i).IsRegular) (hj : J.IsProper) (ht : τ.IsRegular)
+    (h : HasTrueCofinality (frame a J) (length τ)) (hp : 2 ^ #I < τ) :
+    ∃ F : Set (Section a), τ ≤ #F ∧ ProductSeparated J F ∧ PositiveReader J F := by
+  have hl := tcf_le_disagreementNumber hr hj ht h
+  obtain ⟨F,hF,hs,hread⟩ := separated_realization hj (hp.trans_le hl)
+  exact ⟨F,hl.trans_eq hF.symm,hs,hread⟩
+
+end SeparatedProductsExample
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w

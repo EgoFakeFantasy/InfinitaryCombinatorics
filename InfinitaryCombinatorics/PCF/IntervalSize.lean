@@ -46,16 +46,8 @@ theorem RegularInterval.label_lt (ha : RegularInterval a) (hk : ℵ₀ ≤ κ)
 so the spectrum is exactly the set of coordinates. -/
 theorem spectrum_eq_range_of_finite (hi : #I < ℵ₀) (hr : ∀ i, (a i).IsRegular) :
     {ν | Possible a ν} = range a := by
-  ext ν
-  constructor
-  · intro h
-    rcases ((completePossible_aleph0_iff hr).mpr h).coordinate_or_limit hr
-      (fun i => hi.trans_le (hr i).aleph0_le) with h | ⟨μ,hμ,h⟩
-    · exact h
-    · exact (hi.not_ge ((isRegular_cof (isSuccLimit_ord h.1.aleph0_le)).aleph0_le.trans
-        hμ.cof_le)).elim
-  · rintro ⟨i,rfl⟩
-    exact possible_coordinate a hr i
+  letI : Finite I := lt_aleph0_iff_finite.mp hi
+  exact Set.ext (finite_possible_iff a hr)
 
 /-- The size bound with the spectrum itself, rather than an arbitrarily
 chosen listing. The lift accounts for the universe of the factors. -/

@@ -59,6 +59,7 @@ import InfinitaryCombinatorics.PCF.LadderBounds
 import InfinitaryCombinatorics.PCF.RegularInterval
 import InfinitaryCombinatorics.PCF.IntervalSize
 import InfinitaryCombinatorics.PCF.FourthSuccessor
+import InfinitaryCombinatorics.PCF.SeparatedProducts
 import InfinitaryCombinatorics.PCF.GammaInaccessibility
 import InfinitaryCombinatorics.PCF.StrictCovPP
 import InfinitaryCombinatorics.PCF.StrictCoverSpectrum

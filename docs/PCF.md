@@ -884,6 +884,19 @@ Theorems 7.2–7.3。以下 κ⁺⁴ 的下标均指其初始序数。
   `aleph_omega_fourth_power_iff` 给 (ℵ_ω)^ω < ℵ_(ω₄) 当且仅当 2^ω < ℵ_(ω₄)。
   不把前者与含有连续统项的后者混同。
 
+### 模理想两两不同的乘积族
+
+见 Abraham–Magidor, [Cardinal Arithmetic](https://www.winterschool.eu/files/3-Cardinal_Arithmetic.pdf#page=75),
+§8.1，8.11–8.12。`disagreementNumber J A` 是一般依赖乘积上 T⁰_D 的上确界版本，D 是 J 的对偶。
+`ProductSeparated` 要求两行的**相等集属于 J**；`PositiveReader` 要求每个乘积元素
+与某行的相等集不属于 J。二者合在一起等价于按包含极大。
+
+* `PositiveReader.bound` 把任一两两不同族编码入读出行与相等集的积。有限指标另有不带幂集因子的界。
+  因此当 2^|I| < T⁰_D 时，`maximal_size_of_power_lt` 给出每个极大族的精确大小；
+  `separated_realization` 同时给出达到上确界并读出全积的见证。
+* `chain_le_disagreementNumber` 适用于任意逐坐标偏序上的模理想逐点严格链。
+  `tcf_le_disagreementNumber` 先把正则因子原商序的尺度改为模 J 逐点严格链；不把商序不对称性当成该链。
+
 ## 尾序尺度
 
 [ScalePoints](../InfinitaryCombinatorics/PCF/ScalePoints.lean) 在同一 universe 内分开尺度长度 X、坐标 I 和正规基数族 a。这里的比较是最终逐点严格小于。尺度要求每个截面都被某项最终严格支配。通常取 I 为奇异基数 κ 的共尾度，X 为 κ⁺。定理逐一列出对这些参数用到的条件。
