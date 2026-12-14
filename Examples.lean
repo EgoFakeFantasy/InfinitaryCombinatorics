@@ -797,3 +797,26 @@ example {J : Type} {x : J → ℕ → ℕ} (hx : Invariants.Relational.Strong In
   FrechetKnaster.strong reg unc (FSProduct.of_sigma reg unc factors) hx hv
 
 end LinkedProductConsumers
+
+section CohenMADConsumers
+open InfinitaryCombinatorics.Forcing
+
+example {I : Type} {A : Set (Set ℕ)} (ht : MADTheory.Tight A)
+    (w : ℕ → ℕ → Cohen.Algebra I) {p : Cohen.Algebra I} (nz : p ≠ ⊥)
+    (pos : ∀ j, PositiveBelow A p (w j)) :
+    ∃ b, InIdeal A b ∧ ∀ j, p ≤ meetValue (w j) b :=
+  Cohen.preserves_tight ht w nz pos
+
+example {B : Type} [CompleteBooleanAlgebra B] {f : ℕ → ℕ → B} (h : ADNames f) :
+    ∃ v, InfiniteName v ∧ ∀ i, infiniteValue (v ⊓ f i) = ⊥ :=
+  h.diagonal
+
+example {I : Type} (big : ℵ₁ < #I) (pow : #I ^ ℵ₀ = #I) (ch : (𝔠 : Cardinal.{0}) = ℵ₁) :
+    MADValue (Cohen.Algebra I) ℵ₁ ∧
+    DominatingValue PartitionName PartitionName (leStar (B := Cohen.Algebra I)) #I ∧
+    UltraValue (Cohen.Algebra I) #I ∧
+    Independent.IndependenceValue (Cohen.Algebra I) #I :=
+  ⟨Cohen.mad I ch,Cohen.dominating big.le pow,Cohen.ultra big.le pow,
+    Cohen.independence big.le pow⟩
+
+end CohenMADConsumers
