@@ -3186,6 +3186,31 @@ example (h : R0.splittingNumber ≤ boundingNumber) :
 
 end NoKatetovTopConsumers
 
+section PsiNormality
+open TBE TBE.PsiSpace
+
+example {A : Set (Set ℕ)} (hm : MAD A) : ¬ NormalSpace (PsiSpace A) :=
+  not_normal_of_mad hm
+
+example {A : Set (Set ℕ)} (ha : R0.AlmostDisjoint A)
+    (h : NormalSpace (PsiSpace A)) : (2 : Cardinal) ^ #A = 𝔠 ∧ NowhereMAD A :=
+  ⟨normal_power ha h,normal_nowhereMAD ha.2 h⟩
+
+end PsiNormality
+
+section PsiQSets
+open TBE TBE.PsiSpace
+
+example {κ : Cardinal.{0}} (hk : ℵ₀ < κ) :
+    (∃ A, ADFamily A ∧ NormalSpace (PsiSpace A) ∧ #A = κ) ↔
+      ∃ X, QSet X ∧ #X = κ :=
+  normal_iff_qSet_card hk
+
+example {X : Set (ℕ → Bool)} (h : QSet X) :
+    ADFamily (Branch.family X) ∧ NormalSpace (PsiSpace (Branch.family X)) :=
+  ⟨Branch.ad X,Branch.normal_of_gdelta h.2⟩
+
+end PsiQSets
 section MadConstructions
 open MADTheory Invariants
 

@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-12-14T09:52:08.4431168Z",
+  "checked_at_utc": "2026-12-14T11:56:17.2738868Z",
   "lean_toolchain": "leanprover/lean4:v4.30.0",
   "mathlib_revision": "c5ea00351c28e24afc9f0f84379aa41082b1188f",
   "build": "passed",
@@ -7,9 +7,9 @@
   "unfolded_R0_statements": "passed",
   "formalization_statements": "passed",
   "axiom_audit": "passed",
-  "declarations": 8698,
-  "theorem_constants": 6338,
-  "library_modules": 666,
+  "declarations": 8745,
+  "theorem_constants": 6375,
+  "library_modules": 668,
   "permitted_axioms": [
     "propext",
     "Classical.choice",
@@ -19,11 +19,11 @@
   "whitespace_scan": "passed",
   "module_coverage": "passed",
   "base_import_isolation": "passed",
-  "base_modules": 589,
+  "base_modules": 591,
   "R0_snapshot_hashes": "unchanged",
   "source_hashes": [
     {
-      "sha256": "2db7f7eed4f5445137a2523fa2841070c8bedfa73751909e1964293f4e7b8377",
+      "sha256": "37a6ac9732b424bb94300d8cb9a4b2a49e423df06ec919d21455124df70460f8",
       "path": "Audit.lean"
     },
     {
@@ -31,7 +31,7 @@
       "path": "CheckFormalizations.lean"
     },
     {
-      "sha256": "b05302896c84aec590310991ff8d235a31f731e456553951c3e811feb96c1e30",
+      "sha256": "44e01abeee20fe2c710617bbd6d8a7c9fac0dc1b5aba683cf6eb688eb5398853",
       "path": "Examples.lean"
     },
     {
@@ -163,7 +163,7 @@
       "path": "Formalizations/Roitman/NonFI.lean"
     },
     {
-      "sha256": "7be4b93099db31c15c470c77060347771cd8df2910b224d63ea36a714729457b",
+      "sha256": "5bd977f7b6f4d0e4e6671d8add937da9c5fa62a0dbcd24c69a1ff2201368e1ba",
       "path": "InfinitaryCombinatorics.lean"
     },
     {
@@ -1477,6 +1477,14 @@
     {
       "sha256": "ec74d33e8a20ed018ddb33ffeec9e062e9f5e5644797e77d1560842fc0f43959",
       "path": "InfinitaryCombinatorics/MAD/PsiForcingAxiom.lean"
+    },
+    {
+      "sha256": "3dbf7112e19dc14650df36b8689577c212196839a844d240fb2f2fe520ab1123",
+      "path": "InfinitaryCombinatorics/MAD/PsiNormal.lean"
+    },
+    {
+      "sha256": "c8c5f1ccad819111c4a782c288a32467bf1f4f5e64e7c477ec33796a24810d17",
+      "path": "InfinitaryCombinatorics/MAD/PsiQSet.lean"
     },
     {
       "sha256": "ccb89145c7814ff7be361e4e80136303a162843b6807239e134a75c10ab1c255",
