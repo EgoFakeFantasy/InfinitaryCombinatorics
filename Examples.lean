@@ -678,6 +678,20 @@ example (hm : μ.IsSingular) (hu : ℵ₀ < μ.ord.cof) :
     hm.isSuccLimit.succ_lt ht,(ppGammaStrict_aleph0 hm ht).symm⟩
 end GammaFiniteRangeExample
 
+section StrictCoverFiniteExample
+open PCF
+universe w₂₁
+variable {κ μ : Cardinal.{w₂₁}}
+
+example (h : κ < μ) (θ : ℕ → Cardinal.{w₂₁}) (ht : ∀ i, θ i < κ) :
+    ¬StrictMono (fun i => strictCov (Point μ) κ (θ i) (ℵ_ 1)) := by
+  intro hm
+  exact infinite_range_of_injective hm.injective
+    ((gitik_shelah_cover_finite h).subset (by
+      rintro _ ⟨i,rfl⟩
+      exact ⟨θ i,ht i,rfl⟩))
+end StrictCoverFiniteExample
+
 section SimultaneousReduction
 open PCF PcfProject
 universe w₁₅

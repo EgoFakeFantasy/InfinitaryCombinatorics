@@ -215,6 +215,12 @@ $$
 
 这是 [Gitik–Shelah, Sh:412, p. 222, Theorem C](https://shelah.logic.at/files/95597/412.pdf#page=4) 所用覆盖公式在严格参数下的版本，明确保留基数项 |X|，空区间也成立。κ、θ 均可奇异。若把块先放宽到 ≤κ，原 `cover_of_gamma` 只控制 κ **以上** 的项；`StrictCoverBound.refine` 对每个 κ 大小的块再分别缩域。当 cf κ 不在 [σ,θ) 时真初段已足够，否则 `strictCoverBound_endpoint` 在 κ 本身使用 cov–pp，不能忽略这个端点。`strictCov_le_of_regular` 与 `strictCov_mono` 允许在不假定 θ 正则的情况下按较小正则参数工作。
 
+### Gitik–Shelah 覆盖数有限值域
+
+[Sh:412 定理 1.5，p. 223](https://shelah.logic.at/files/95597/412.pdf#page=5)：只要 κ < μ，集合 {cov(μ, κ, θ, ℵ₁) : θ < κ} 有限。直接入口是 `gitik_shelah_cover_finite`；`strictCov_finite` 将 ℵ₁ 换成任意不可数正则 σ，并允许任意底集 X，|X| = μ。
+
+证明中，`strictCov_range_cases` 把正则测试参数的值分为 |X|、κ 处的伪幂值、严格大于 κ 的最小越界基数所给的值。最后一类来自有限多个最小元，第二类仅当 σ ≤ cf κ 时才出现，因此能用不可数共尾数版本的伪幂有限性。不能把下端点 κ 当作在 κ 以上最终闭的普通最小元。最后 `strictCov_attained_cutoff` 用所有较小正则参数的覆盖族取并，证明奇异测试参数不产生新值。有限 κ 和 θ ≤ ℵ₀ 也被单列处理。
+
 ## 修正 GCH
 
 [RevisedPower](../InfinitaryCombinatorics/PCF/RevisedPower.lean) 的 `revised_gch` 证明，对不可数强极限 μ 和 λ ≥ μ，存在 ℵ₀ < σ < μ，使所有 σ ≤ κ < μ 都满足 $\lambda^{[\kappa]} = \lambda$。这里 $\lambda^{[\kappa]}$ 是 cov(λ,κ⁺,κ⁺,κ)，`cover_iff_exact_size` 给出使用恰好 κ 元子集的等价表述。`revised_gch_exact` 还给出同一个 σ 下的精确并集表示，每个至多 κ 元的目标集都是少于 σ 个至多 κ 元的覆盖块的并。`revised_gch_pp` 给出相应的统一伪幂上界。
