@@ -350,6 +350,10 @@ Boolean 覆盖不必是逐点覆盖；每一层漏掉的点单独证为至多可
 
 [MadExhaustion](../InfinitaryCombinatorics/Forcing/MadExhaustion.lean)、[RandomNoP](../InfinitaryCombinatorics/Forcing/RandomNoP.lean)、[SacksNoP](../InfinitaryCombinatorics/Forcing/SacksNoP.lean) 证明 [BGHR 命题 30(3–4)](https://arxiv.org/pdf/2206.14936#page=11) 的随机与 Sacks 情形。有限测度代数中的破坏名字给出下半连续次测度，并使其耗尽理想成为真的解析 P-理想扩张。Sacks 迹的单射标号把破坏见证送入固定无原子 Cantor 概率代数。证明并不假设可数访问迹理想本身为 Borel，也没有迭代保持结论。
 
+### 用零测集迹理想刻画 Random 不可毁性
+
+[Brendle–Yatabe 定理 2.4.9](https://www.matmor.unam.mx/~michael/preprints_files/brendle_yatabe.pdf#page=16)。`Forcing.Random.iff_rows` 与 `iff_finite_rows` 使用二叉树上的零测集迹理想，刻画加入一个随机实数后（采用库中边缘概率不必相同的无原子乘积测度 `Invariants.Cichon.law`）的不可毁性。两式都遍历每个正定义域，一式检验所有到 ℕ 的映射，另一式仅检验有限对一映射。有限前缀逼近的误差可求和，故一个零测例外集就控制全部旧的无限命中检验，不假设事件独立。
+
 ### 非空闭集的 Vietoris 超空间
 
 - [Vietoris](../InfinitaryCombinatorics/MAD/Vietoris.lean) → [PsiBlocks](../InfinitaryCombinatorics/MAD/PsiBlocks.lean) → [VietorisTrace](../InfinitaryCombinatorics/MAD/VietorisTrace.lean) → [VietorisDiagonal](../InfinitaryCombinatorics/MAD/VietorisDiagonal.lean)。`Exp X` 采用 mathlib 幂集 Vietoris 拓扑诱导的子空间拓扑，对象为全部非空闭集，不限紧集。`Pseudocompact` 要求每个连续实函数有界。
@@ -726,6 +730,10 @@ The proof follows [Schrittesser, §§2–3](https://arxiv.org/pdf/1703.01806#pag
 ### Random forcing, Sacks forcing and analytic P-ideals
 
 [Brendle–Guzmán–Hrušák–Raghavan, Proposition 30(3–4), random and Sacks parts](https://arxiv.org/pdf/2206.14936#page=11). A destructive name below p in any finite measure algebra gives a lower semicontinuous submeasure by taking the measure of the union of its events restricted to p. Its exhaustive ideal is proper and contains the ground ideal. This rules out destruction for not-P, even for the Borel-only square obstruction. The existing injective Sacks reduction produces a destructive name for the fixed atomless Cantor probability; infinite visits to each small set occur only on countably many paths. Thus random preservation implies Sacks preservation here, without assuming the Sacks trace ideal Borel. Single-step statements, no proper iteration or determinacy theorem.
+
+### Random indestructibility via the null trace
+
+[Brendle–Yatabe, Theorem 2.4.9](https://www.matmor.unam.mx/~michael/preprints_files/brendle_yatabe.pdf#page=16). `Forcing.Random.iff_rows` and `iff_finite_rows` characterize indestructibility by a single random real (the atomless product `Invariants.Cichon.law`, with varying marginals), using the trace of the null ideal on the binary tree. Quantify over every positive domain. In one form all maps to ℕ are tested, in the other only finite-to-one maps. The proof builds finite prefix approximations with summable errors. One null exceptional set works simultaneously for all old tests of recurrence; no independence is needed.
 
 ### Vietoris hyperspaces of nonempty closed sets
 

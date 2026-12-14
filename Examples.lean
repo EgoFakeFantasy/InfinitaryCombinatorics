@@ -3211,6 +3211,16 @@ example {X : Type} [MeasurableSpace X] (μ : MeasureTheory.Measure X)
   Random.square_preserves_mad h (le_top.trans hv) (fun a m => iInf_le _ (⟨a,m⟩ : A))
 
 end SquareRandomSacks
+section MadRandomTrace
+open SetIdeal MADTheory Forcing
+
+example {A : Set (Set ℕ)} (ad : R0.AlmostDisjoint A)
+    (h : NoPEnvelope (generatedIdeal A))
+    (W : Set (List Bool)) (big : Positive Random.trace W) (f : W → ℕ) :
+    ∃ a : Set ℕ, InIdeal A a ∧ Positive Random.trace (Subtype.val '' (f ⁻¹' a)) :=
+  Random.hit_test (J := generatedIdeal A) (fun _ _ i m =>
+    Random.noP_orthogonal_bot h i m) (generated_admissible ad) W big f
+end MadRandomTrace
 section MadConstructions
 open MADTheory Invariants
 
