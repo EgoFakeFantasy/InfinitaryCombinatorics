@@ -28,28 +28,42 @@ theorem pull_clause {p : B} {a : A} {v : ∀ n, E n → B}
   rw [inf_inf_inf_comm]
   exact bot_unique ((inf_le_inf_left _ (l n j)).trans_eq ((project_inf_eq_bot e).mpr zero))
 
-theorem DenseOver.relative_good [Nontrivial B] {P : Set B} (basis : DenseOver e P)
-    (small : #P < θ) (R : ∀ n, D n → E n → Prop) : RelativeGood R θ e := by
+/-- For a given response name it suffices to approximate the rows with
+a small set of names. The dense family itself may be much larger. -/
+theorem DenseOver.relative_good_of_approximations {P : Set B} (basis : DenseOver e P)
+    (R : ∀ n, D n → E n → Prop)
+    (approx : ∀ v : ∀ n, E n → B, PartitionName v →
+      ∃ H : Set (∀ n, E n → A), H.Nonempty ∧ #H < θ ∧ (∀ w ∈ H, PartitionName w) ∧
+        ∀ p ∈ P, ∃ w ∈ H, ∀ n b, project e p ⊓ w n b ≤ project e (p ⊓ v n b)) :
+    RelativeGood R θ e := by
   intro v hv
-  choose w hw l using fun p : P => hv.below (e := e) p.val
-  obtain ⟨p,hp,_⟩ := basis _ top_ne_bot
-  haveI : Nonempty P := ⟨⟨p,hp⟩⟩
-  refine ⟨range w,range_nonempty _,mk_range_le.trans_lt small,
-    forall_mem_range.mpr hw,fun x _ => ?_⟩
-  let z := ⨆ y ∈ range w, tailValue R x y
+  obtain ⟨H,ne,size,ok,test⟩ := approx v hv
+  refine ⟨H,ne,size,ok,fun x _ => ?_⟩
+  let z := ⨆ y ∈ H, tailValue R x y
   refine iSup_le fun k => ?_
   change _ ≤ e z
   rw [← compl_compl (e z),le_compl_iff_disjoint_right,disjoint_iff]
   by_contra nonzero
   obtain ⟨b,hb,a,nz,hit⟩ := basis _ nonzero
-  let t : P := ⟨b,hb⟩
-  have u : a ⊓ project e b ≤ z := (pull_clause (R := R) (k := k) (l t) x
-    (hit.trans inf_le_left)).trans (le_iSup_of_le (w t) (le_iSup_of_le (mem_range_self t) le_rfl))
+  obtain ⟨w,hw,l⟩ := test b hb
+  have u : a ⊓ project e b ≤ z := (pull_clause (R := R) (k := k) l x
+    (hit.trans inf_le_left)).trans (le_iSup_of_le w (le_iSup_of_le hw le_rfl))
   have le : e a ⊓ b ≤ e z := by
     refine le_trans ?_ (OrderHomClass.mono e u)
     rw [map_inf]
     exact inf_le_inf_left _ (le_map_project e b)
   exact nz (bot_unique ((le_inf le (hit.trans inf_le_right)).trans inf_compl_eq_bot.le))
+
+theorem DenseOver.relative_good [Nontrivial B] {P : Set B} (basis : DenseOver e P)
+    (small : #P < θ) (R : ∀ n, D n → E n → Prop) : RelativeGood R θ e := by
+  apply basis.relative_good_of_approximations R
+  intro v hv
+  choose w hw l using fun p : P => hv.below (e := e) p.val
+  obtain ⟨p,hp,_⟩ := basis _ top_ne_bot
+  haveI : Nonempty P := ⟨⟨p,hp⟩⟩
+  refine ⟨range w,range_nonempty _,mk_range_le.trans_lt small,
+    forall_mem_range.mpr hw,fun b hb => ?_⟩
+  exact ⟨_,mem_range_self (f := w) (⟨b,hb⟩ : P),l ⟨b,hb⟩⟩
 
 
 end InfinitaryCombinatorics.Forcing
