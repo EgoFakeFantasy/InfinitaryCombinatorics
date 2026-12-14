@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-12-14T01:12:07.4465461Z",
+  "checked_at_utc": "2026-12-14T03:46:48.9726509Z",
   "lean_toolchain": "leanprover/lean4:v4.30.0",
   "mathlib_revision": "c5ea00351c28e24afc9f0f84379aa41082b1188f",
   "build": "passed",
@@ -7,9 +7,9 @@
   "unfolded_R0_statements": "passed",
   "formalization_statements": "passed",
   "axiom_audit": "passed",
-  "declarations": 4871,
-  "theorem_constants": 3502,
-  "library_modules": 342,
+  "declarations": 4908,
+  "theorem_constants": 3532,
+  "library_modules": 345,
   "permitted_axioms": [
     "propext",
     "Classical.choice",
@@ -19,12 +19,12 @@
   "whitespace_scan": "passed",
   "module_coverage": "passed",
   "base_import_isolation": "passed",
-  "base_modules": 265,
+  "base_modules": 268,
   "R0_snapshot_hashes": "unchanged",
   "source_hashes": [
     {
       "path": "Audit.lean",
-      "sha256": "7903c67e911d751d6f4326555a475e5adb39b1aa8221f87e553fbfdf8d94ef2b"
+      "sha256": "5442e8c349eaad31a60017c245df6af534a4881edcde4ab0b631eef383e6da6a"
     },
     {
       "path": "CheckFormalizations.lean",
@@ -32,7 +32,7 @@
     },
     {
       "path": "Examples.lean",
-      "sha256": "9b67295511e4acb9bc66be19e6a8aabf6166a8f6bb09bff11efadcb470683e52"
+      "sha256": "b097c7b8b773874992eb72edb5eb1e465e7700594bf68e053ae2ddc6b05fff15"
     },
     {
       "path": "Formalizations.lean",
@@ -164,7 +164,7 @@
     },
     {
       "path": "InfinitaryCombinatorics.lean",
-      "sha256": "83a07e180f24bfae6b3073b138e09db5834320bffbd49c88665395f03e04bb69"
+      "sha256": "f7aea51f80d1269317ec34220480673de142d7095ce4b278aab770f4f320090f"
     },
     {
       "path": "InfinitaryCombinatorics/AlmostContainment.lean",
@@ -753,6 +753,18 @@
     {
       "path": "InfinitaryCombinatorics/MAD/EarlyTraces.lean",
       "sha256": "de4d3cd2787cdc3f44f38ac100d4a1c093d6e37151bda67a027f294430cee3bc"
+    },
+    {
+      "path": "InfinitaryCombinatorics/MAD/EDAnalytic.lean",
+      "sha256": "3c2c593624f0284d8684998a596a434d461946453c67140889865e84dcd1ed15"
+    },
+    {
+      "path": "InfinitaryCombinatorics/MAD/EDLocal.lean",
+      "sha256": "7da1131e490933b1fed701ca3adc8f660a566a4d3b1007a3ac6ebe0723edd85e"
+    },
+    {
+      "path": "InfinitaryCombinatorics/MAD/EDTrace.lean",
+      "sha256": "8be88ec101db6370812bfe579b3817ac5ea490f5b589e19815c02e4ded7df0b1"
     },
     {
       "path": "InfinitaryCombinatorics/MAD/Escape.lean",

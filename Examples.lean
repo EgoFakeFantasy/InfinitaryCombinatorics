@@ -286,6 +286,37 @@ example (hm : μ.IsStrongLimit) (hu : ℵ₀ < μ) (hl : μ ≤ #X) :
   revised_gch_exact hm hu hl
 end CoveringConsumers
 
+section MadEDConsumers
+open MADTheory Invariants MeasureTheory
+
+example {F : Set (ℕ → ℕ)} (h : F.Pairwise ED) {f : ℕ → ℕ} :
+    MaximalOn (graphSlices F f) (graph f) ↔
+      ∀ s : Set ℕ, s.Infinite → ∃ g ∈ F, {n ∈ s | f n = g n}.Infinite :=
+  mem_edTrace_iff_agreement h
+
+example {F : Set (ℕ → ℕ)} (h : StronglyMADED F) (s : ℕ → Set ℕ) (u : ℕ → ℕ → ℕ)
+    (pos : ∀ i, ¬ InIdeal (graph '' F) (partialGraph (s i) (u i))) :
+    ∃ g ∈ F, ∀ i, {n ∈ s i | u i n = g n}.Infinite := h.partial s u pos
+
+example {F : Set (ℕ → ℕ)} (h : MaximalED F) :
+    TrivialEDTrace F ↔ SetIdeal.Frechet (generatedIdeal (graph '' F)) :=
+  (trivial_trace_iff_graph_nowhereMAD h.1).trans (nowhereMAD_iff_frechet (graph_ad h.1))
+
+example {F : Set (ℕ → ℕ)} (h : F.Pairwise ED) (ha : AnalyticSet F)
+    {X : Set (ℕ × ℕ)} (pos : ¬ InIdeal (graph '' F) X) :
+    ∃ Y ⊆ X, Y.Infinite ∧ ∀ g ∈ F, (Y ∩ graph g).Finite :=
+  analytic_graph_escape h ha pos
+
+example {F : Set (ℕ → ℕ)} (h : StronglyMADED F) :
+    MAD (withColumns F) ∧ ¬ AnalyticSet F :=
+  ⟨vanDouwen_iff_graph_mad.mp h.vanDouwen,h.not_analytic⟩
+
+example : ∃ F : Set (ℕ → ℕ), MaximalED F ∧ #F = 𝔠 ∧ ¬ MeasurableSet F := by
+  obtain ⟨F,h,size⟩ := exists_vanDouwen
+  exact ⟨F,maximalED_of_vanDouwen h,size,h.not_borel⟩
+
+end MadEDConsumers
+
 section MadConstructions
 open MADTheory Invariants
 
