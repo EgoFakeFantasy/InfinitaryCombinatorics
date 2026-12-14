@@ -3563,6 +3563,17 @@ example {B I : Type} [CompleteBooleanAlgebra B] [LinearOrder I]
     LongContinuumValue B #I :=
   h.unbounded_steps reg proper size ch regular fresh
 
+example {P : Type} [Preorder P] (v : ℕ → ℕ → Completion P) (hv : PartitionName v) :
+    leStar RelativeMiller.digit (liftName RelativeMiller.projection.embed v) = ⊥ :=
+  RelativeMiller.unbounded hv
+
+example {P : Type} [Preorder P] :
+    (∃ w : ℕ → ℕ → Completion (RelativeMathias.Stage P), PartitionName w ∧
+      ∀ v, PartitionName v → leStar (liftName RelativeMathias.projection.embed v) w = ⊤) ∧
+    (∀ x : ℕ → Completion P, splits RelativeMathias.generic
+      (RelativeMathias.projection.embed ∘ x) = ⊥) :=
+  ⟨RelativeMathias.dominates,RelativeMathias.unsplit⟩
+
 end LongLimitConsumers
 
 section IteratedStemConsumers

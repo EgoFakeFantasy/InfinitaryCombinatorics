@@ -61,7 +61,7 @@ import InfinitaryCombinatorics.Forcing.Iteration
 import InfinitaryCombinatorics.Forcing.EDPreservation
 import InfinitaryCombinatorics.Forcing.EDSlaloms
 import InfinitaryCombinatorics.Forcing.EDValues
-import InfinitaryCombinatorics.Forcing.LongExact
+import InfinitaryCombinatorics.Forcing.SuccessorValues
 import InfinitaryCombinatorics.Forcing.LongSupport
 import InfinitaryCombinatorics.Forcing.MadMillerBranch
 import InfinitaryCombinatorics.Forcing.MathiasReal
