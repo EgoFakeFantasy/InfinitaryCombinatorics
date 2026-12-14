@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-12-14T06:13:57.3168693Z",
+  "checked_at_utc": "2026-12-14T06:20:29.5327887Z",
   "lean_toolchain": "leanprover/lean4:v4.30.0",
   "mathlib_revision": "c5ea00351c28e24afc9f0f84379aa41082b1188f",
   "build": "passed",
@@ -7,9 +7,9 @@
   "unfolded_R0_statements": "passed",
   "formalization_statements": "passed",
   "axiom_audit": "passed",
-  "declarations": 5574,
-  "theorem_constants": 4072,
-  "library_modules": 366,
+  "declarations": 5580,
+  "theorem_constants": 4077,
+  "library_modules": 367,
   "permitted_axioms": [
     "propext",
     "Classical.choice",
@@ -19,12 +19,12 @@
   "whitespace_scan": "passed",
   "module_coverage": "passed",
   "base_import_isolation": "passed",
-  "base_modules": 289,
+  "base_modules": 290,
   "R0_snapshot_hashes": "unchanged",
   "source_hashes": [
     {
       "path": "Audit.lean",
-      "sha256": "6b3eca39adaacf9599ea01634c62051b8d09337e9712c0f4715cae1a200aa294"
+      "sha256": "d0f49b658b46a72c0ad42c4c6ec3d5c24106ef0c9aee4743abbf65104ee383f5"
     },
     {
       "path": "CheckFormalizations.lean",
@@ -32,7 +32,7 @@
     },
     {
       "path": "Examples.lean",
-      "sha256": "22157ad1ade671cc2eef9c6b203bfc846e51c977d3e15bc82b0aef64703a83d8"
+      "sha256": "ec12ea4d9e98d30e5918ecfe5ae5d16608f04d0ddec251ffb9c75b335f92c578"
     },
     {
       "path": "Formalizations.lean",
@@ -604,7 +604,7 @@
     },
     {
       "path": "InfinitaryCombinatorics/PCF.lean",
-      "sha256": "8f8dbee83984986af5f54fa678cf1f8a22d1e0bd5d9f80b9a1ce236a4e989022"
+      "sha256": "b7241a73d83f03ca2410405c839371e3de3ecc1dd602280a27941de3da384b34"
     },
     {
       "path": "InfinitaryCombinatorics/PCF/AdaptiveHulls.lean",
@@ -725,6 +725,10 @@
     {
       "path": "InfinitaryCombinatorics/PCF/ContinuousVeryGood.lean",
       "sha256": "e99e012de38f035258e077f1898fe5f2c8324893d033157a1224b6e0985517bf"
+    },
+    {
+      "path": "InfinitaryCombinatorics/PCF/CountableDomination.lean",
+      "sha256": "3c73b51ebd5dff147662154bdc6f921509d65732a754bfd57aa88b559b319d6e"
     },
     {
       "path": "InfinitaryCombinatorics/PCF/CoverCodes.lean",

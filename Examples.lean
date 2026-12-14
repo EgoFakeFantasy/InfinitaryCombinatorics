@@ -1666,6 +1666,19 @@ example {I : Type w} {a : I → Cardinal.{w}} {μ δ : Cardinal.{w}}
   exact hd.to_increasing hm hr hD
 end SparseDominationExample
 
+section CountableDominationExample
+open PCF
+universe w
+example {I : Type w} {a : I → Cardinal.{w}} {μ : Cardinal.{w}}
+    {d : Point (Order.succ μ) → Section a} (hm : μ.IsSingular)
+    (hr : ∀ i, (a i).IsRegular) (h : SparseUniversal a (Order.succ ℵ₀) μ d) :
+    ∃ D : Set (Section a), #D ≤ Order.succ μ ∧ SparseDominating a (Order.succ ℵ₀) μ D := by
+  haveI : Infinite (Point (Order.succ μ)) := aleph0_le_mk_iff.mp
+    ((hm.aleph0_le.trans (Order.le_succ _)).trans_eq (mk_ord_toType _).symm)
+  obtain ⟨D,hD,hd⟩ := h.dominating (aleph0_pos.trans_le hm.aleph0_le) hr
+  exact ⟨D,hD.trans_eq (mk_ord_toType _),hd⟩
+end CountableDominationExample
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w

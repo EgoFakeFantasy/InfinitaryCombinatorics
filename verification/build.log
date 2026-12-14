@@ -1,4 +1,4 @@
-ℹ [2956/3089] Replayed Formalizations.A1.Check
+ℹ [2974/3047] Replayed Formalizations.A1.Check
 info: Formalizations/A1/Check.lean:91:0: 'InfinitaryCombinatorics.Formalizations.A1.cantorPair_closedForm' depends on axioms: [propext, Quot.sound]
 info: Formalizations/A1/Check.lean:92:0: 'InfinitaryCombinatorics.Formalizations.A1.countable_convex_partition' depends on axioms: [propext,
  Classical.choice,
@@ -19,25 +19,7 @@ info: Formalizations/A1/Check.lean:97:0: 'InfinitaryCombinatorics.Formalizations
 info: Formalizations/A1/Check.lean:98:0: 'InfinitaryCombinatorics.Formalizations.A1.KA_implies_KAomegaOne' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-✔ [3068/3089] Built InfinitaryCombinatorics.PCF.StrongSpectrum (1.6s)
-✔ [3069/3089] Built InfinitaryCombinatorics.PCF.SmallIntervalPP (1.6s)
-✔ [3070/3089] Built InfinitaryCombinatorics.PCF.StrictRevisedPowers (1.7s)
-✔ [3071/3089] Built InfinitaryCombinatorics.PCF.UniformRows (1.7s)
-✔ [3072/3089] Built InfinitaryCombinatorics.PCF.RegularInterval (1.4s)
-✔ [3073/3089] Built InfinitaryCombinatorics.PCF.StrongGenerators (1.7s)
-✔ [3074/3089] Built InfinitaryCombinatorics.PCF.ClubRepresentation (1.7s)
-✔ [3075/3089] Built InfinitaryCombinatorics.PCF.AlephSpectrum (1.6s)
-✔ [3076/3089] Built InfinitaryCombinatorics.PCF.ProductCompletion (1.7s)
-✔ [3077/3089] Built InfinitaryCombinatorics.PCF.SparseDomination (1.7s)
-✔ [3078/3089] Built InfinitaryCombinatorics.PCF.Localization (1.5s)
-✔ [3079/3089] Built InfinitaryCombinatorics.PCF.ContinuousResponses (1.7s)
-✔ [3080/3089] Built InfinitaryCombinatorics.PCF.StationaryCovers (1.9s)
-✔ [3081/3089] Built InfinitaryCombinatorics.PCF.AlephIndex (1.6s)
-✔ [3082/3089] Built InfinitaryCombinatorics.PCF.AlephCover (1.6s)
-✔ [3083/3089] Built InfinitaryCombinatorics.PCF.FixedReduction (1.5s)
-✔ [3084/3089] Built InfinitaryCombinatorics.PCF.LadderBounds (8.6s)
-✔ [3085/3089] Built InfinitaryCombinatorics.PCF.IntervalSize (1.7s)
-✔ [3086/3089] Built InfinitaryCombinatorics.PCF.FourthSuccessor (1.4s)
-✔ [3087/3089] Built InfinitaryCombinatorics.PCF (1.4s)
-✔ [3088/3089] Built InfinitaryCombinatorics (1.7s)
-Build completed successfully (3089 jobs).
+✔ [3087/3090] Built InfinitaryCombinatorics.PCF.CountableDomination (1.8s)
+✔ [3088/3090] Built InfinitaryCombinatorics.PCF (1.5s)
+✔ [3089/3090] Built InfinitaryCombinatorics (1.8s)
+Build completed successfully (3090 jobs).
