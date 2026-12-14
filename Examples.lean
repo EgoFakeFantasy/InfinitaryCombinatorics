@@ -1994,6 +1994,17 @@ example {δ : Cardinal.{w}} {k : Point δ → Cardinal.{w}}
   h.singular hg hi hu hb
 end PcfCutClubExample
 
+section FiniteSelectorsExample
+open PCF PcfProject
+universe w
+example {X R : Type w} {τ : Cardinal.{w}} {b : X → Cardinal.{w}}
+    (h : Possible b τ) (hr : ∀ x, (b x).IsRegular)
+    (f : Fin 2 → R → Cardinal.{w}) (hf : ∀ c r, (f c r).IsRegular)
+    (hp : ∀ c r, #X < f c r) (hw : ∀ x, ∃ c r, b x = f c r) :
+    ∃ c, Possible (f c) τ :=
+  h.finite_profiles hr f hf hp hw
+end FiniteSelectorsExample
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w

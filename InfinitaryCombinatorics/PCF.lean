@@ -97,6 +97,7 @@ import InfinitaryCombinatorics.PCF.DoubleCutSupport
 import InfinitaryCombinatorics.PCF.FinitePcfRows
 import InfinitaryCombinatorics.PCF.BoundedPcfCuts
 import InfinitaryCombinatorics.PCF.PcfCutClub
+import InfinitaryCombinatorics.PCF.FiniteSelectors
 import InfinitaryCombinatorics.PCF.GammaInaccessibility
 import InfinitaryCombinatorics.PCF.StrictCovPP
 import InfinitaryCombinatorics.PCF.StrictCoverSpectrum
