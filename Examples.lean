@@ -982,6 +982,19 @@ example (σ : Cardinal.{w}) :
   h.complete_card hr hp σ
 end StrongGeneratorsExample
 
+section CharacteristicCoverExample
+open PCF Cardinal
+universe w
+variable {I : Type w} [Nonempty I] {a : I → Cardinal.{w}} {δ : Cardinal.{w}}
+
+example (hr : ∀ i, (a i).IsRegular) (hd : δ.IsRegular)
+    (hu : ℵ₀ < δ) (hi : #I < δ) (ha : ∀ i, δ < a i) :
+    ∃ V : Set (Section a), AmpleCuts a δ V ∧
+      ∀ W : Set (Section a), AmpleCuts a δ W → #V ≤ #W := by
+  obtain ⟨V,hv,h⟩ := characteristic_cover hr hd hu hi ha
+  exact ⟨V,h,fun W hw => hv.trans_le (Order.cof_le (hw.cofinal hd))⟩
+end CharacteristicCoverExample
+
 section SimultaneousReduction
 open PCF PcfProject
 universe w₁₅
