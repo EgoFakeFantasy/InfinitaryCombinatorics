@@ -1548,6 +1548,24 @@ example {θ L : Cardinal.{w}} (ht : θ.IsStrongLimit) (hs : θ.IsSingular) (hl :
 
 end ExactRevisedEndpointExample
 
+section StrictRevisedPowersExample
+open PCF
+universe w
+
+example {θ σ L : Cardinal.{w}} (hl : θ < L) (hs : σ.IsRegular)
+    (hu : ℵ₀ < σ) (hst : σ < θ) (hp : ∀ r < θ, 2 ^ r ≤ L)
+    (ht : θ.IsRegular) (hc : SmallProductTest L θ σ L) :
+    strictExactRevisedPower L σ θ = L :=
+  (strictExactRevisedPower_eq_iff ht hl hs hu hst hp).mpr hc
+
+example {θ σ L : Cardinal.{w}} (hl : θ < L) (hs : σ.IsRegular)
+    (hu : ℵ₀ < σ) (hst : σ < θ) (hp : ∀ r < θ, 2 ^ r ≤ L)
+    (ht : θ.ord.cof < σ) (hc : exactRevisedPower L σ θ = L) :
+    SmallProductTest L θ σ L :=
+  (exactRevisedPower_eq_iff ht hl hs hu hst hp).mp hc
+
+end StrictRevisedPowersExample
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w

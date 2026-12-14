@@ -960,6 +960,21 @@ cf θ < σ < θ，使每个 ρ ≥ σ 和 1 ≤ κ ≤ θ 都满足 L^[ρ,κ] = 
 假设仅为 θ 奇异强极限和 θ ≤ L。先取 θ 以下所有覆盖族的并，再按
 cf θ 切分 θ 大小的目标并收缩块；端点 κ = θ 不要求 θ^cf θ = θ。
 
+### 小乘积判据与严格修订幂
+
+对应 Abraham–Magidor《Cardinal Arithmetic》定理 8.8、推论 8.10，同时给出逆向。
+`SmallProductTest L θ σ M` 对每个 [θ,L) 中、大小 < θ 的正则基数集
+检验其所有 σ-完备可能共尾度 ≤ M。`strictExactRevisedPower L σ θ` 对
+成员和目标都取 **< θ**，并要求目标是 **< σ** 个成员的精确并；
+`strictExactRevisedPower_succ` 将后继截点改写成含端点的修订幂。
+
+设 L > θ > σ > ℵ₀，σ 正则，所有 r < θ 满足 2^r ≤ L。
+θ 正则时，`strictExactRevisedPower_eq_iff` 给出上述乘积判据（M = L）
+与 L^[σ,<θ] = L 的等价；cf θ < σ 时，`exactRevisedPower_eq_iff`
+给出同一判据与 L^[σ,θ] = L 的等价。反向对重复坐标及等于 L 的因子也成立。
+正向将表示切到测试区间，较低表示由各个 2^r 支付，不需要 2^θ ≤ L；
+低共尾度时才用少于 σ 个真小目标补上端点。
+
 ## 尾序尺度
 
 [ScalePoints](../InfinitaryCombinatorics/PCF/ScalePoints.lean) 在同一 universe 内分开尺度长度 X、坐标 I 和正规基数族 a。这里的比较是最终逐点严格小于。尺度要求每个截面都被某项最终严格支配。通常取 I 为奇异基数 κ 的共尾度，X 为 κ⁺。定理逐一列出对这些参数用到的条件。
