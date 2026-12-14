@@ -82,6 +82,7 @@ import InfinitaryCombinatorics.PCF.ImageRefinement
 import InfinitaryCombinatorics.PCF.DiagonalCovering
 import InfinitaryCombinatorics.PCF.NormalSpectrum
 import InfinitaryCombinatorics.PCF.NormalCofinality
+import InfinitaryCombinatorics.PCF.NormalPseudopowers
 import InfinitaryCombinatorics.PCF.GammaInaccessibility
 import InfinitaryCombinatorics.PCF.StrictCovPP
 import InfinitaryCombinatorics.PCF.StrictCoverSpectrum

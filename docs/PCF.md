@@ -1114,6 +1114,10 @@ cof([μ]^{≤θ}, ⊆)≤L。这里不将逐个小支撑的谱界误充为全体
 
 `NormalCofinality.lean` 对应 [Eisworth, §4 引理 4.5 与 4.7](https://arxiv.org/pdf/2611.17157#page=14)。对不可数正则 κ、正则因子 aᵢ > κ 且 aᵢ > |I|，`normalCofinalOn_iff` 断言：能用一个大小 ≤ M 的截面族同时对所有指定的 p : κ → I 作对角共尾，当且仅当所有这些带重复的列 a ∘ p 的正规真共尾度都 ≤ M。证明保留正规局部化产生的真共尾度，再借同值的辅助超滤子作推前，并不要求超滤子正规。`diagonalCofinality_eq` 只测恒等映射；`normalCofinalityOn_eq` 取全部映射即同时版。`normalCofinalityOn_spec` 给非渐进大乘积上的最小值，不能直接在大乘积上套用上确界公式。
 
+### 正规伪幂与原定义域上的奇异截点
+
+`NormalPseudopowers.lean` 对应 [Eisworth, §4 定义 4.8 及定理 2 的 (2) = (3)](https://arxiv.org/pdf/2611.17157#page=14)。`NormalRep κ ν τ` 允许重复正则标签，给出 κ 上正规理想下趋于 ν 且真共尾度为 τ 的列。`NormalRep.cof_eq` 由表示推出 cf ν = κ。`tcf_thin` 为每个标签留一个坐标并记住推前映射；`NormalPossible.extract` 将正支撑拉回，在 κ 本身上局部化原正规理想，只在支撑外填值，并不要求推前保正规性。对不可数正则 κ < λ，`normalSpectrum_eq` 将大小至多 κ 的非空正则子集上的正规谱上确界算成 λ 加上 κ < ν ≤ λ、cf ν = κ 处的正规伪幂上确界。
+
 ## 尾序尺度
 
 [ScalePoints](../InfinitaryCombinatorics/PCF/ScalePoints.lean) 在同一 universe 内分开尺度长度 X、坐标 I 和正规基数族 a。这里的比较是最终逐点严格小于。尺度要求每个截面都被某项最终严格支配。通常取 I 为奇异基数 κ 的共尾度，X 为 κ⁺。定理逐一列出对这些参数用到的条件。

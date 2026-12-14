@@ -1810,6 +1810,16 @@ example {κ : Cardinal.{w}} (hk : κ.IsRegular) (hu : ℵ₀ < κ)
   simp [NormalSpectrumOn]
 end NormalCofinalityExample
 
+section NormalPseudopowersExample
+open PCF PcfProject
+universe w
+example {κ L : Cardinal.{w}} (hk : κ.IsRegular) (hu : ℵ₀ < κ) (hL : κ < L)
+    (h : ∀ ν : Cardinal.{w}, κ < ν → ν ≤ L → ν.ord.cof = κ → normalPP κ ν ≤ L) :
+    sSup (NormalSpectrum κ L) = L := by
+  rw [normalSpectrum_eq hk hu hL, add_eq_max (hu.trans hL).le]
+  exact max_eq_left (csSup_le' fun _ ⟨_,hν,hv,hc,he⟩ => he.trans_le (h _ hν hv hc))
+end NormalPseudopowersExample
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w
