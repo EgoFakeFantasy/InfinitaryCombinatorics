@@ -3186,6 +3186,11 @@ example (h : R0.splittingNumber ≤ boundingNumber) :
 
 end NoKatetovTopConsumers
 
+open MADTheory.TraceTest in
+example (ch : (𝔠 : Cardinal.{0}) = ℵ₁) :
+    ∃ A : Set (Set ℕ), MAD A ∧ MemberTight A ∧ ¬ R0.FinIntersecting A := by
+  obtain ⟨f,_,hm,ht,_,hk,_⟩ := tight_clubs_ch ch
+  exact ⟨_,hm,ht,by simpa only [image_univ] using hk univ IsClub.univ⟩
 section MadConstructions
 open MADTheory Invariants
 

@@ -329,6 +329,20 @@ Boolean 覆盖不必是逐点覆盖；每一层漏掉的点单独证为至多可
 - `KatetovDiagonal` 直接处理全函数。若旧小集尚不能击败 f，删去任意有限多个 B 成员后，余集的像必为旧理想正集。在一个无限正交子集上取截面，以 B 的极大性得到未删成员，其像仍正。因此有无穷多个这样的成员。列构造加进一个新成员，命中其中无穷多行各无穷次；原像有无穷多无穷迹，不能 B-小。
 - `NoKatetovTop` 复用弱 tight 的标记递归。至多 𝔠 个指定目标与所有函数配对后仍可一同安排。这里不假设所有函数单射，也没有形式化定理 27 的一般偏序假设或 𝔟 < 𝔰 的情形。
 
+#### 驻集子族与 club 上的非有限交性
+
+- [Corral–Rodrigues，定理 10](https://arxiv.org/pdf/2309.03405#page=11)。
+  [StationarySelectors](../InfinitaryCombinatorics/MAD/StationarySelectors.lean)
+  对同一个宽块列逐步选点。每个新成员在每一块至多取一点；
+  可精确实现任意无穷迹，也可同时与可数个正集各有无穷交。
+  [StationaryRequests](../InfinitaryCombinatorics/MAD/StationaryRequests.lean)
+  复用 Ulam 矩阵的驻集分割，每个旧块测试沿用它自己的齐同性指标集。
+- [StationaryTraces](../InfinitaryCombinatorics/MAD/StationaryTraces.lean)
+  在 CH 下给出单射编号的同一个 MAD：每列正集有同一个族成员与每项
+  都有无穷交；有一个驻集子族是 fin-intersecting，但每个 club 子族
+  在同一个固定块列上都实现全部无穷迹，因而都不是 fin-intersecting。
+  这不把“每个 club”加强为“每个不可数子族”。
+
 ### 函数、谱与拓扑
 
 - [van Douwen 族](../InfinitaryCombinatorics/MAD/VanDouwen.lean) 在无额外基数假设下构造大小为 𝔠 的两两最终不同函数族。用未使用的函数作为储备，每步处理一个无穷定义域上的部分函数。[Graphs](../InfinitaryCombinatorics/MAD/Graphs.lean) 给出真正的子类型定义域表述，并证明加入竖列后函数图像构成 MAD 当且仅当原族满足 van Douwen 条件。
@@ -698,6 +712,24 @@ The proof follows [Schrittesser, §§2–3](https://arxiv.org/pdf/1703.01806#pag
 
 - `KatetovDiagonal` deals directly with total maps. If the old small sets do not yet refute f, the image after deleting any finite union of B-members must be positive. Choose a section over an infinite orthogonal subset of this image and apply maximality of B. This gives an unremoved B-member with positive image, hence infinitely many such rows. The column argument adds one generator hitting infinitely many of those rows infinitely often. Its preimage has infinitely many infinite traces and cannot be B-small.
 - `NoKatetovTop` uses weak tightness bookkeeping: a list of at most 𝔠 target families paired with all maps still fits the schedule. No injectivity restriction on the maps, no general forcing hypothesis of Theorem 27 and no conclusion for 𝔟 < 𝔰.
+
+#### A stationary fin-intersecting subfamily, but none on a club
+
+- [Corral–Rodrigues, Theorem 10](https://arxiv.org/pdf/2309.03405#page=11).
+  [StationarySelectors](../InfinitaryCombinatorics/MAD/StationarySelectors.lean)
+  chooses at most one point per block of a fixed wide sequence. A stage
+  can realize any exact infinite trace or simultaneously meet all
+  countably many positive requests infinitely often.
+  [StationaryRequests](../InfinitaryCombinatorics/MAD/StationaryRequests.lean)
+  uses an Ulam stationary partition and the original homogeneous mark
+  of each previous block test.
+- [StationaryTraces](../InfinitaryCombinatorics/MAD/StationaryTraces.lean)
+  constructs a single injectively indexed MAD under CH. One actual
+  member meets each set of a prescribed positive sequence infinitely
+  often. A stationary subfamily is fin-intersecting. Every club subfamily
+  realizes all infinite traces on the same fixed sequence, and so fails
+  fin-intersection. This is not a statement about all uncountable
+  subfamilies.
 
 ### Functions, spectrum and topology
 
