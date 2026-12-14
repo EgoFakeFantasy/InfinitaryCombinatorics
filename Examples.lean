@@ -286,6 +286,28 @@ example (hm : μ.IsStrongLimit) (hu : ℵ₀ < μ) (hl : μ ≤ #X) :
   revised_gch_exact hm hu hl
 end CoveringConsumers
 
+section OrbitConsumers
+open MADTheory MADTheory.Orbit
+variable {S : Set Shift} {A : Set (Set ℕ)}
+
+example (hg : Good S A) {u v : Word} (hu : Over S u) (hru : Red u)
+    (hv : Over S v) (hrv : Red v) (hne : u ≠ v) :
+    {i | ∃ j, Walk u i j ∧ Walk v i j}.Finite :=
+  free_iff.mp hg.free u v hu hru hv hrv hne
+
+example (hc : Covers S A) (hg : Good S A) (ha : A.Infinite) : MAD (family S A) :=
+  (hc.separable ⟨ha,hg.ad⟩ hg.family_ad).mad
+
+example (hc : Covers S A) {s : Set ℕ} (hs : ¬ InIdeal (family S A) s) :
+    ∃ f : ℕ → ℕ, range f ⊆ s ∧ Function.Injective f ∧
+      ∀ a ∈ family S A, InIdeal (family S A) (f ⁻¹' a) :=
+  hc.maps hs
+
+example {f : Shift} (hf : f ∈ S) {s : Set ℕ} (ho : s ∈ Orthogonal (family S A)) :
+    f ⁻¹' s ∈ Orthogonal (family S A) :=
+  step_orthogonal (l := (f,false)) hf ho
+
+end OrbitConsumers
 section MadConstructions
 open MADTheory Invariants
 

@@ -19,6 +19,16 @@
 2. [Escape](../InfinitaryCombinatorics/MAD/Escape.lean) 在无穷交迹少于 𝔞 时抽取正交子集。[Tight](../InfinitaryCombinatorics/MAD/Tight.lean) 在 𝔟 以下用一个共同上界同时对角化。
 3. [块分裂](../InfinitaryCombinatorics/MAD/BlockSplitting.lean) 与 [正分裂](../InfinitaryCombinatorics/MAD/PositiveSplitting.lean) 给出长度 𝔰 的统一分裂序列。[新分支](../InfinitaryCombinatorics/MAD/SplitBranch.lean) 使用每个旧成员至多排除一条分支的事实。[正对角集](../InfinitaryCombinatorics/MAD/PositiveDiagonal.lean)、[指标上界](../InfinitaryCombinatorics/MAD/SplitCofinality.lean) 和 [早期迹计数](../InfinitaryCombinatorics/MAD/EarlyTraces.lean) 使 [node_escape](../InfinitaryCombinatorics/MAD/NodeEscape.lean) 得到新的正交成员和未用节点。最后一步用到 𝔰 ≤ 𝔞，未覆盖 𝔞 < 𝔰 < ℵω。
 
+### 部分余有限轨道
+
+[Guzmán §5](https://doi.org/10.1017/jsl.2023.25) 的定义 35、44 采用部分单射。这里以空词表示恒等，负字母只在像上有定义。以下均在 `MADTheory.Orbit` 中：
+
+* `OrbitPoint` 将趋于无穷的序列按最终相等取商。`finite_inter` 把有限交等价为不存在共同的点，`on_image` 在非满射情形也成立。
+* `OrbitWord` 定义约化词、部分图与作用，`path_iff` 和 `agreement_iff` 将点上的计算还原到自然数上的同一个词。
+* `OrbitFamily` 中 `free_iff` 精确刻画任意两个不同约化词的有限重合。`Good` 另要求不同路径不能把种子相连，是比定义 44 更强的充分条件。`Good.family_ad` 给出所有**无限**像组成的几乎不交族；`orbit_orthogonal` 证明引理 45。`Covers.separable` 和 `Covers.maps` 给出引理 54 的完全可分性和作用于生成元的单射，后者可接入 Katětov 齐一性判据。
+
+不假设逆像保持无限；这里尚不构造满足覆盖条件的轨道系统。
+
 ### 函数、谱与拓扑
 
 - [van Douwen 族](../InfinitaryCombinatorics/MAD/VanDouwen.lean) 在无额外基数假设下构造大小为 𝔠 的两两最终不同函数族。用未使用的函数作为储备，每步处理一个无穷定义域上的部分函数。[Graphs](../InfinitaryCombinatorics/MAD/Graphs.lean) 给出真正的子类型定义域表述，并证明加入竖列后函数图像构成 MAD 当且仅当原族满足 van Douwen 条件。
@@ -41,6 +51,16 @@ Import `InfinitaryCombinatorics` and open `InfinitaryCombinatorics.MADTheory`. S
 [Bookkeeping](../InfinitaryCombinatorics/MAD/Bookkeeping.lean) schedules persistent requirements on the initial ordinal of 𝔠 and preserves pairwise constraints even for singular 𝔠. [Escape](../InfinitaryCombinatorics/MAD/Escape.lean) extracts an orthogonal subset from a positive set with fewer than 𝔞 infinite traces. Below 𝔟 one common bound supports simultaneous diagonalization.
 
 For 𝔰 ≤ 𝔞, use a sequence of 𝔰 positive splitters. Each old member rules out at most one branch. Along a fresh branch, take a positive diagonal and bound the countably many indices below 𝔰. Counting earlier traces leaves fewer than 𝔰, hence fewer than 𝔞. [NodeEscape](../InfinitaryCombinatorics/MAD/NodeEscape.lean) produces an orthogonal member with a fresh label. The argument leaves 𝔞 < 𝔰 < ℵω untreated.
+
+### Partial cofinitary orbits
+
+[Guzmán §5](https://doi.org/10.1017/jsl.2023.25), Definitions 35 and 44: the empty word denotes the identity and a negative letter acts only on the range. In `MADTheory.Orbit`:
+
+* `OrbitPoint` identifies sequences escaping finite sets modulo eventual equality. By `finite_inter`, finite intersection means no common point. The image formula `on_image` needs no surjectivity.
+* `OrbitWord` treats reduced words, concrete partial graphs and their actions. Theorems `path_iff` and `agreement_iff` relate points to the very same words on ℕ.
+* In `OrbitFamily`, `free_iff` characterizes finite agreement of distinct reduced words. The additional seed separation in `Good` is a stronger sufficient invariant than Definition 44. Theorem `Good.family_ad` handles all **infinite** images, and `orbit_orthogonal` gives Lemma 45. Theorems `Covers.separable` and `Covers.maps` supply complete separability and the generator-level injections of Lemma 54 for the Katětov uniformity test.
+
+Preimages need not be infinite. This step does not yet construct a covering orbit system.
 
 ### Functions, spectrum and topology
 
