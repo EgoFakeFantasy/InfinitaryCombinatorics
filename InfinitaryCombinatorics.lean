@@ -20,7 +20,9 @@ import InfinitaryCombinatorics.Forcing.IndependentGround
 import InfinitaryCombinatorics.Forcing.IndependentValues
 import InfinitaryCombinatorics.Forcing.MdPreservation
 import InfinitaryCombinatorics.Forcing.Preservation
+import InfinitaryCombinatorics.Forcing.RandomLocalization
 import InfinitaryCombinatorics.Forcing.RandomReal
+import InfinitaryCombinatorics.Forcing.RandomSlalom
 import InfinitaryCombinatorics.Forcing.RandomSeparation
 import InfinitaryCombinatorics.Forcing.Splitting
 import InfinitaryCombinatorics.Forcing.TailRelations

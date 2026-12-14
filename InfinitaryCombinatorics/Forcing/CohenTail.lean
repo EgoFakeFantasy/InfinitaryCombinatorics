@@ -1,5 +1,5 @@
 import InfinitaryCombinatorics.Forcing.CohenSlalom
-import InfinitaryCombinatorics.Forcing.TailValue
+import InfinitaryCombinatorics.Forcing.TailFamilies
 
 /-! Simultaneous calculation for tail systems with finite capacity.
 A fresh digit can defeat one response. Finite lists of challenges can
@@ -36,39 +36,18 @@ theorem tail_bounding [∀ n, Countable (E n)] (fit : Fits R h)
     (grow : ∀ i, ∃ k, ∀ n ≥ k, i < h n) (code : ∀ n, ℕ → D n)
     (miss : ∀ n b, ∃ a, ¬ R n (code n a) b)
     (big : ℵ₁ ≤ #I) :
-    BoundingValue PartitionName PartitionName (tailValue (B := Algebra I) R) ℵ₁ := by
-  obtain ⟨S,size,escape⟩ := one_outside big
-  refine ⟨⟨(fun i => mapName code (row i)) '' S,mk_image_le.trans size,?_,?_⟩,fun _ small => fit.small grow small⟩
-  · rintro _ ⟨i,_,rfl⟩
-    exact (row_name i).map code
-  intro w hw
-  obtain ⟨i,hi,out⟩ := escape _ (few_tail code miss hw)
-  exact bot_unique ((iInf_le_of_le (mapName code (row i)) (iInf_le _ (mem_image_of_mem (fun j => mapName code (row j)) hi))).trans_eq
-    (Classical.byContradiction out))
+    BoundingValue PartitionName PartitionName (tailValue (B := Algebra I) R) ℵ₁ :=
+  tail_unbounded_family fit grow (fun i => mapName code (row i))
+    (fun i => (row_name i).map code) (fun _ => few_tail code miss) big
 
 theorem tail_dominating [∀ n, Countable (E n)] (fit : Fits R h)
     (grow : ∀ i, ∃ k, ∀ n ≥ k, i < h n) (code : ∀ n, ℕ → D n)
     (miss : ∀ n b, ∃ a, ¬ R n (code n a) b)
     (big : ℵ₁ ≤ #I) (pow : #I ^ ℵ₀ = #I) :
-    DominatingValue PartitionName PartitionName (tailValue (B := Algebra I) R) #I := by
-  haveI (n : ℕ) : Nonempty (E n) := (fit n ∅ (Nat.zero_le _)).nonempty
-  choose f sur using fun n => exists_surjective_nat (E n)
-  let enc (v : ∀ n, E n → Algebra I) (n m : ℕ) := v n (f n m)
-  have inj : Function.Injective enc := by
-    intro v w eq
-    funext n a
-    obtain ⟨m,rfl⟩ := sur n a
-    exact congrFun (congrFun eq n) m
-  have cnt := count_sequences (count_sequences
-    (size (aleph0_lt_aleph_one.le.trans big) pow) pow) pow
-  refine ⟨⟨{w | PartitionName w},(mk_set_le _).trans ((mk_le_of_injective inj).trans cnt),
-    fun _ h => h,?_⟩,?_⟩
-  · intro v hv
-    obtain ⟨w,hw,test⟩ := fit.diagonal grow (fun _ => v) (fun _ => hv)
-    exact top_unique (le_iSup_of_le w (le_iSup_of_le hw (test 0).ge))
-  intro J small f hf
-  obtain ⟨i,hi⟩ := outside big small _ (fun j => few_tail code miss (hf j))
-  exact ⟨_,(row_name i).map code,fun j => Classical.byContradiction (hi j)⟩
+    DominatingValue PartitionName PartitionName (tailValue (B := Algebra I) R) #I :=
+  tail_dominating_of_family fit grow (fun i => mapName code (row i))
+    (fun i => (row_name i).map code) (fun _ => few_tail code miss) big pow
+    (count_sequences (size (aleph0_lt_aleph_one.le.trans big) pow) pow)
 
 end Cohen
 

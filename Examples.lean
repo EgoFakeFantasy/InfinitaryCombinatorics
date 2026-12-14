@@ -706,3 +706,27 @@ example (F : Set (Set ℕ)) :
   ⟨prop_ultra F,Independent.prop_max F⟩
 
 end LargeFamilyConsumers
+
+section RandomTailConsumers
+open InfinitaryCombinatorics.Forcing
+
+example {I : Type} (big : ℵ₁ ≤ #I) (pow : #I ^ ℵ₀ = #I) :
+    BoundingValue PartitionName PartitionName
+        (tailValue (B := Random.Product.Algebra I) different) #I ∧
+    DominatingValue PartitionName PartitionName
+        (tailValue (B := Random.Product.Algebra I) different) ℵ₁ :=
+  Random.Product.ed_values big pow
+
+example {I : Type} (big : ℵ₁ ≤ #I) (pow : #I ^ ℵ₀ = #I) :
+    DominatingValue PartitionName PartitionName
+        (tailValue (B := Random.Product.Algebra I) (caught id)) #I ∧
+    DominatingValue PartitionName PartitionName
+        (tailValue (B := Random.Product.Algebra I) (avoided Nat.succ)) ℵ₁ :=
+  ⟨(Random.Product.localization_values (h := id) (fun i => ⟨i+1,fun _ l => l⟩) big pow).2,
+    (Random.Product.anti_localization_values Nat.succ_pos big pow).2⟩
+
+example : OmegaBounding (Random.Product.Algebra Unit) ∧
+    ¬ LaverProperty (Random.Product.Algebra Unit) :=
+  ⟨Random.bounding _,Random.Product.not_laver Unit⟩
+
+end RandomTailConsumers
