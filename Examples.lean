@@ -1703,6 +1703,17 @@ example {I : Type w} {a : I → Cardinal.{w}} {μ δ : Cardinal.{w}}
   exact ⟨d,fun U hu ht he => hd U ht (hh U hu ht he)⟩
 end SparseObstructionsExample
 
+section ImageCofinalityExample
+open PCF PcfProject
+universe w
+example {I X : Type w} {a : I → Cardinal.{w}} {σ : Cardinal.{w}}
+    (A : Ideal X) (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i)
+    (hs : σ.IsRegular) (h : ∀ τ, ¬ ImagePossible A a σ τ) :
+    imageCofinality A a σ = 0 := by
+  have he := imageCofinality_spec A hr (one_lt_aleph0.trans_le hs.aleph0_le)
+  exact le_bot_iff.mp (he.2 ((imageCofinal_iff hr hp hs).mpr fun τ ht => (h τ ht).elim))
+end ImageCofinalityExample
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w
