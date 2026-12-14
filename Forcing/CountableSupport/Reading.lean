@@ -50,11 +50,11 @@ theorem trim_name (O : Cond_order_d M D V D) (gen : Generic_d M D V D U)
 /-- No new subset of an old countable set first appears at an internal limit of uncountable cofinality.
 The index, omega and countability are calculated inside the given models.
 The same embedding of the ground works for all reals. -/
-theorem read_subsets {n} {φ : BinarySchema (n+4)} {ρ : Env M n} {ω δ F G γ cf}
+theorem read_subsets_bounded {n} {φ : BinarySchema (n+4)} {ρ : Env M n} {ω δ F G γ}
     (hw : M.IsOmega ω) {W} (smallW : M.CardinalLessOrEqual pairs W ω)
     (rule : Row_rule_d pairs true ω φ ρ)
     (proper : Row_pr_rule_d pairs φ ρ) (it : Row_iteration_d pairs true ω b φ ρ δ F G)
-    (hc : M.IsCofinality pairs cf γ) (large : M.mem ω cf)
+    (lim : BoundedLimit Z ω γ)
     (hd : Entry_d M γ D F) (hv : Entry_d M γ V G) (gen : Generic_d M D V D U) :
     (extM).Models ZFC ∧ ∃ e : M.Domain → (extM).Domain,
       (∀ a s, Check_d M b a s → Qval_d M D V D U s (e a)) ∧
@@ -74,7 +74,7 @@ theorem read_subsets {n} {φ : BinarySchema (n+4)} {ρ : Env M n} {ω δ F G γ 
     subset_witnesses Z st.order gen st.base ez e checks full inj omega ((countOld W).mpr smallW) sub val
   obtain_dep ⟨A, hA, count, hY⟩ := cover D Y inD small
   obtain_dep ⟨α, B, R, ha, hB, hR, cut, link⟩ :=
-    common_cut Z it.1 it.2.1 hw hc large hd hv hA count
+    common_cut_bounded Z it.1 it.2.1 hw lim hd hv hA count
   have earlier := it.1.stages α B R hB hR
   have keep p (hp : e p ∈ Y) : M.mem p B := by
     obtain ⟨q, hq, eq⟩ := (full A _).mp (hY _ hp)
@@ -86,6 +86,22 @@ theorem read_subsets {n} {φ : BinarySchema (n+4)} {ρ : Env M n} {ω δ F G γ 
     exact ⟨p, s, keep p hp, rest⟩
   obtain_dep ⟨r, nr, vr⟩ := trim_name Z st.order gen link earlier.base val witnesses
   exact ⟨α, B, R, r, ha, hB, hR, prefix_generic Z earlier.order st.order link gen, nr, vr⟩
+
+theorem read_subsets {n} {φ : BinarySchema (n+4)} {ρ : Env M n} {ω δ F G γ cf}
+    (hw : M.IsOmega ω) {W} (smallW : M.CardinalLessOrEqual pairs W ω)
+    (rule : Row_rule_d pairs true ω φ ρ)
+    (proper : Row_pr_rule_d pairs φ ρ) (it : Row_iteration_d pairs true ω b φ ρ δ F G)
+    (hc : M.IsCofinality pairs cf γ) (large : M.mem ω cf)
+    (hd : Entry_d M γ D F) (hv : Entry_d M γ V G) (gen : Generic_d M D V D U) :
+    (extM).Models ZFC ∧ ∃ e : M.Domain → (extM).Domain,
+      (∀ a s, Check_d M b a s → Qval_d M D V D U s (e a)) ∧
+      (∀ a y, y ∈ e a ↔ ∃ x, M.mem x a ∧ e x = y) ∧
+      Function.Injective e ∧ (extM).IsOmega (e ω) ∧
+      ∀ X, (extM).MemberSubset X (e W) → ∃ α B R r,
+        M.mem α γ ∧ Entry_d M α B F ∧ Entry_d M α R G ∧
+        Generic_d M B R B (fun p => M.mem p B ∧ U p) ∧
+        Name_d M B r ∧ Qval_d M D V D U r X :=
+  read_subsets_bounded Z hw smallW rule proper it (bounded_limit_of_large Z hc large) hd hv gen
 
 theorem read_reals {n} {φ : BinarySchema (n+4)} {ρ : Env M n} {ω δ F G γ cf}
     (hw : M.IsOmega ω) (rule : Row_rule_d pairs true ω φ ρ)

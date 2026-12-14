@@ -18,22 +18,21 @@ local_alias "later" => extension_l M zf D V D U
 
 /-- Read a whole sequence at once. Arbitrary coding outside the
 cartesian square is immaterial to the rows. -/
-theorem omega_split_limit {n} {φ : BinarySchema (n+4)} {ρ : Env M n} {cf}
+theorem omega_split_limit_bounded {n} {φ : BinarySchema (n+4)} {ρ : Env M n}
     (hw : M.IsOmega ω) (rule : Row_rule_d pairs true ω φ ρ) (pr : Row_pr_rule_d pairs φ ρ)
     (it : Row_iteration_d pairs true ω b φ ρ δ F K)
-    (hc : M.IsCofinality pairs cf β) (large : M.mem ω cf)
+    (lim : BoundedLimit Z ω β)
     (hd : Entry_d M β D F) (hv : Entry_d M β V K) (gen : Generic_d M D V D U)
     (family : ∀ x, M.mem x X → M.MemberSubset x ω)
     (cofinal : ∀ α, M.mem α β → ∃ a B R, M.mem a β ∧ M.MemberSubset α a ∧
       Entry_d M a B F ∧ Entry_d M a R K ∧
       Miller.CheckedAt Z (fun N _ => OmegaSplit_d N) ω X b B R (fun p => M.mem p B ∧ U p)) :
     Miller.CheckedAt Z (fun N _ => OmegaSplit_d N) ω X b D V U := by
-  obtain_dep ⟨_, seq⟩ := hc.hasCofinalSequence
-  have ord := seq.isLimitOrdinal.1
+  have ord := lim.1.1
   obtain_dep ⟨W, prod⟩ := ZF.exists_cartesianProduct zf pairs ω ω
   have small : M.CardinalLessOrEqual pairs ω ω := ZF.exists_inclusionInjection zf pairs (fun _ h => h)
   have count := ZF.countable_product_l pairs zf hw small small prod
-  obtain_dep ⟨ez, e, chk, full, inj, _, read⟩ := read_subsets Z hw count rule pr it hc large hd hv gen
+  obtain_dep ⟨ez, e, chk, full, inj, _, read⟩ := read_subsets_bounded Z hw count rule pr it lim hd hv gen
   refine ⟨ez, e, chk, ?_, fun Y big => ?_⟩
   · intro x hx
     obtain ⟨f, hf, rfl⟩ := (full X x).mp hx
@@ -82,5 +81,17 @@ theorem omega_split_limit {n} {φ : BinarySchema (n+4)} {ρ : Env M n} {cf}
   obtain_dep ⟨⟨m, hm, tm, mx, km⟩, v, hv, tv, vx, kv⟩ := both k hk t ht
   exact ⟨⟨j m, mem.mpr hm, mem.mpr tm, mem.mpr mx, liftRow m km⟩,
     j v, mem.mpr hv, mem.mpr tv, fun h => vx (mem.mp h), liftRow v kv⟩
+
+theorem omega_split_limit {n} {φ : BinarySchema (n+4)} {ρ : Env M n} {cf}
+    (hw : M.IsOmega ω) (rule : Row_rule_d pairs true ω φ ρ) (pr : Row_pr_rule_d pairs φ ρ)
+    (it : Row_iteration_d pairs true ω b φ ρ δ F K)
+    (hc : M.IsCofinality pairs cf β) (large : M.mem ω cf)
+    (hd : Entry_d M β D F) (hv : Entry_d M β V K) (gen : Generic_d M D V D U)
+    (family : ∀ x, M.mem x X → M.MemberSubset x ω)
+    (cofinal : ∀ α, M.mem α β → ∃ a B R, M.mem a β ∧ M.MemberSubset α a ∧
+      Entry_d M a B F ∧ Entry_d M a R K ∧
+      Miller.CheckedAt Z (fun N _ => OmegaSplit_d N) ω X b B R (fun p => M.mem p B ∧ U p)) :
+    Miller.CheckedAt Z (fun N _ => OmegaSplit_d N) ω X b D V U :=
+  omega_split_limit_bounded Z hw rule pr it (bounded_limit_of_large Z hc large) hd hv gen family cofinal
 
 end InfinitaryCombinatorics.CountableSupport
