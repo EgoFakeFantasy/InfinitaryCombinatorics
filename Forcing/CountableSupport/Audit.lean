@@ -18,6 +18,7 @@ import LongIterations
 import ValueSentences
 import ReapingSentence
 import SmallSentences
+import MillerLimits
 import Lean
 
 open InfinitaryCombinatorics.CountableSupport
@@ -116,6 +117,13 @@ open InfinitaryCombinatorics.CountableSupport
 #print axioms Mathias.omega_two_reaping
 #print axioms Values.mathias_reaping_model
 #print axioms Values.reaping_consistency
+#print axioms split_iff
+#print axioms reflect_survival
+#print axioms preserved_prefix
+#print axioms survival_limit
+#print axioms omega_tests_iff
+#print axioms full_families
+#print axioms Miller.values_of_omega_tests
 #print axioms prefix_model
 #print axioms PrefixMap.factor
 #print axioms Reads.union_of_prefixes

@@ -10,6 +10,7 @@ pin=$(awk -F'"' '/^rev = / {print $2}' lakefile.toml)
 [[ $(git -C "$upstream" rev-parse HEAD) == "$pin" ]] || { echo "Unexpected YesMetaZFC revision" >&2; exit 1; }
 lib="$upstream/.lake/build/lib/lean"
 if [[ ! -f "$lib/YesMetaZFC/Model/Forcing/Iteration/Proper/Extension.olean" ||
+      ! -f "$lib/YesMetaZFC/SetTheory/Card/Cofinality/OmegaAddition.olean" || \
       ! -f "$lib/YesMetaZFC/SetTheory/Ord/FirstCrossing.olean" ||
       ! -f "$lib/YesMetaZFC/Model/Forcing/TwoStep/Generic/Recovery.olean" ||
       ! -f "$lib/YesMetaZFC/SetTheory/Pmax/Prep/LevyChainCond.olean" ||
@@ -33,7 +34,8 @@ for module in SupportBound NamedStep RealTrace Reading CountableSupport CohenChe
     SplittingUpper MathiasExact MillerBranch MillerLower PrefixContinuum DenseCodes DensePrefixes \
     ReflectRow PrefixChain HartogsPreservation OmegaTwo Separative TwoSeparative RowSeparative \
     SmallBasis BasisUnion TraceMaster LimitBasis TwoBasis SuccessorBasis DensityInduction Density LongIterations \
-    LongModels ValueSentences Reaping MathiasReaping ReapingSentence CountableBounds SmallSentences; do
+    LongModels ValueSentences Reaping MathiasReaping ReapingSentence CountableBounds SmallSentences \
+    SplitTransport SplitLimit MillerLimits; do
   lean -o "$out/$module.olean" "$module.lean"
 done
 lean Audit.lean
