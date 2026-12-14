@@ -107,3 +107,9 @@ Run `bash verify.sh` here. Set `YESMETA_ROOT` to an existing checkout at the pin
 [SplittingUpper](SplittingUpper.lean) turns a strictly dominating family into a splitting family of at most the same size by spacing intervals. [MathiasExact](MathiasExact.lean) combines both bounds to obtain 𝔟 = 𝔡 = 𝔰 = cf(γ) in the same extension.
 
 [SplittingUpper](SplittingUpper.lean) 以间隔区间将严格支配族转成大小不超过原族的分裂族。[MathiasExact](MathiasExact.lean) 合并上下界，在同一扩张中得到 𝔟 = 𝔡 = 𝔰 = cf(γ)。
+
+## Miller lower bound / Miller 下界
+
+[MillerBranch](MillerBranch.lean) constructs the branch in the later extension. Internal induction reaches every level. Cones decide each coordinate, and a splitting extension forces a value above any given old function beyond any old threshold. [MillerLower](MillerLower.lean) applies this simultaneously to a family in a common prefix, giving 𝔡 ≥ cf(γ) in the extension for lengths of uncountable ground cofinality.
+
+[MillerBranch](MillerBranch.lean) 在较晚的扩张中构造泛型分支，通过内部归纳到达每层，再用锥限制决定坐标。对每个旧函数和每个阈值，可在更高的分裂节点取超过函数值的后继。[MillerLower](MillerLower.lean) 将其用于同一前段中的整族函数，得到在地模型中共尾数不可数的长度下，扩张满足 𝔡 ≥ cf(γ)。
