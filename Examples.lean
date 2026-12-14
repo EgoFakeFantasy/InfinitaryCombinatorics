@@ -1862,6 +1862,16 @@ example {κ : Cardinal.{w}} {X : Type w} (h : ShelahStrong.{w})
   rw [h.diagonal_cov hk hu hx,if_neg hc]
 end NormalArithmeticExample
 
+section GammaIdealImagesExample
+open PCF PcfProject
+universe w
+example {I : Type w} {a : I → Cardinal.{w}} (θ σ : Cardinal.{w})
+    (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i) (hs : σ.IsRegular) :
+    gammaCofinality a θ σ = sSup {τ | ∃ S : Set I, #S ≤ θ ∧
+      CompletePossible (fun i : S => a i.val) σ τ} :=
+  gammaCofinality_eq θ hr hp hs
+end GammaIdealImagesExample
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w
