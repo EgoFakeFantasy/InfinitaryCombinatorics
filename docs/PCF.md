@@ -351,6 +351,20 @@ aᵢ ∈ pcf(Bⱼ) 当且仅当 Bᵢ ⊆ Bⱼ。没有预设幂集间隙。
 `LeastAt.eq_of_agree` 使它对 PCF 闭合。`determined_bound` 在截点选择前
 给出逐阶段对的界，保证 Bⱼ 属于后继理想。最后将最低标签与较高的尾段拼合。
 
+### 谱标签与任意交
+
+`SpectralSystem` 要求每个 Bₓ 是闭生成元，并把传递性加强为：若 bᵧ ∈ pcf(Bₓ)，
+则 Bᵧ ⊆ Bₓ。标签 bᵧ 不必出现在原坐标中；只要它属于全谱，逆向也成立。
+`spectral_small` 经扩张和拉回构造这一系统，`spectral_of_finite_initial`
+允许 |L| 以下（含端点）只有有限多个不同的坐标值。对高一层 universe 的
+谱标签集用 `spectral_set`；若 ≤ 2^|I| 的不同坐标值有限，则 `spectral_full`
+适用于整个谱作为标签集，仍在原坐标上生成理想。
+
+`SpectralSystem.complete_inter` 在任意子集 S 上同时判定与任意多个 Bₓ
+取交后的 σ-完备谱：目标 bᵧ 须在 S 的 σ-完备谱中，并在每个所交的 Bₓ
+的普通谱中。这不要求指标族小于 σ；同一个见证理想集中在 Bᵧ 上，Bᵧ
+已经包含在全部 Bₓ 中。取 σ = ℵ₀ 得普通谱的任意交公式。
+
 ## cov–pp 定理
 
 令 λ = |X|。`covSize X κ θ σ` 表示 cov(λ,κ⁺,θ⁺,σ)。覆盖族成员大小至多 κ，每个大小至多 θ 的目标集都包含于少于 σ 个成员的并。对于 ℵ₀ < σ ≤ θ ≤ κ < λ 且 σ 正则，[CovPP](../InfinitaryCombinatorics/PCF/CovPP.lean) 的 `cov_pp` 证明

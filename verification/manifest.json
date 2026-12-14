@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-12-14T01:18:08.5528310Z",
+  "checked_at_utc": "2026-12-14T01:23:03.6851367Z",
   "lean_toolchain": "leanprover/lean4:v4.30.0",
   "mathlib_revision": "c5ea00351c28e24afc9f0f84379aa41082b1188f",
   "build": "passed",
@@ -7,9 +7,9 @@
   "unfolded_R0_statements": "passed",
   "formalization_statements": "passed",
   "axiom_audit": "passed",
-  "declarations": 4975,
-  "theorem_constants": 3595,
-  "library_modules": 310,
+  "declarations": 4996,
+  "theorem_constants": 3610,
+  "library_modules": 311,
   "permitted_axioms": [
     "propext",
     "Classical.choice",
@@ -19,12 +19,12 @@
   "whitespace_scan": "passed",
   "module_coverage": "passed",
   "base_import_isolation": "passed",
-  "base_modules": 233,
+  "base_modules": 234,
   "R0_snapshot_hashes": "unchanged",
   "source_hashes": [
     {
       "path": "Audit.lean",
-      "sha256": "19f6a9562de2a8b5240f88070e561109c5f4364da4421fa02a7f3b8de1dcb110"
+      "sha256": "dc008c61c3aea382cb96f89bde139c993225a71b6da9abf61e39151a5c34b6ff"
     },
     {
       "path": "CheckFormalizations.lean",
@@ -32,7 +32,7 @@
     },
     {
       "path": "Examples.lean",
-      "sha256": "3b3906f7bc6427b9d979549248f89a7a0b5d7be30d5adc0cae1775e69577635d"
+      "sha256": "aa29df17fc57721c3f862cdccd1c90194377912a2041b2229221dfa22d2a11e9"
     },
     {
       "path": "Formalizations.lean",
@@ -604,7 +604,7 @@
     },
     {
       "path": "InfinitaryCombinatorics/PCF.lean",
-      "sha256": "161f72188fb61535aa774ac40543ed3d50372225bebdad6246a5145cffd740c2"
+      "sha256": "4835182d1ca811cfd7fd9c114cb5d47f99424fb5362c9ecf327cbde178c230ce"
     },
     {
       "path": "InfinitaryCombinatorics/PCF/AdaptiveLadders.lean",
@@ -869,6 +869,10 @@
     {
       "path": "InfinitaryCombinatorics/PCF/SmoothTails.lean",
       "sha256": "0f8c34eee5e0a3a05d170c6264415949cb511b804e6edc4377d337a12658e1be"
+    },
+    {
+      "path": "InfinitaryCombinatorics/PCF/SpectralSystems.lean",
+      "sha256": "25dfa4f8aa5e7d1cb9a053ccd74ae8d73c81976602b9b1236e2b07e38a59ba68"
     },
     {
       "path": "InfinitaryCombinatorics/PCF/Spectrum.lean",

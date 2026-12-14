@@ -901,6 +901,25 @@ example {I : Type w} {a : I → Cardinal.{w}} (hr : ∀ i, (a i).IsRegular)
 
 end ClosedSmoothExample
 
+section SpectrumIntersectionExample
+open PCF
+universe w z
+
+example {I : Type w} {a : I → Cardinal.{w}} (hr : ∀ i, (a i).IsRegular)
+    (hp : ∀ i, #I < a i) (hl : (range a ∩ Iic (2 ^ #I)).Finite) :
+    ∃ C : {ν // Possible a ν} → Set I, (∀ x, pcfClosure a (C x) = C x) ∧
+      ∀ (X : Type z) (f : X → {ν // Possible a ν}) (τ σ : Cardinal.{w}) (S : Set I),
+        CompleteOn a (S ∩ ⋂ t, C (f t)) σ τ ↔
+          CompleteOn a S σ τ ∧ ∀ t, OnSupport a (C (f t)) τ := by
+  obtain ⟨C,h⟩ := spectral_full hr hp hl
+  refine ⟨C,h.closed,fun X f τ σ S => ?_⟩
+  by_cases ht : Possible a τ
+  · exact h.complete_inter hr hp ⟨τ,ht⟩ f S σ
+  exact ⟨fun hc => (ht (hc.completePossible.possible hr)).elim,
+    fun hc => (ht (hc.1.completePossible.possible hr)).elim⟩
+
+end SpectrumIntersectionExample
+
 section SimultaneousReduction
 open PCF PcfProject
 universe w₁₅
