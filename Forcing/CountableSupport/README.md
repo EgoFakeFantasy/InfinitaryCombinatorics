@@ -131,3 +131,9 @@ Run `bash verify.sh` here. Set `YESMETA_ROOT` to an existing checkout at the pin
 [ReflectRow](ReflectRow.lean) combines YesMetaZFC’s stationary-set theorem `oc_cof_gt_omega_stationary_l` with its club of closure points. [PrefixChain](PrefixChain.lean) shows that every antichain is contained in a strict prefix when earlier rows have density ≤ κ for an uncountable regular κ below the regular iteration length. [HartogsPreservation](HartogsPreservation.lean) uses the upstream chain-condition injection bound and proper preservation. Under CH and density ≤ ℵ₁ for every strict prefix, [OmegaTwo](OmegaTwo.lean) proves preservation of ω₁, ω₂ and regularity of ω₂, then 𝔡 = 𝔠 = ℵ₂ for Miller and 𝔟 = 𝔡 = 𝔰 = 𝔠 = ℵ₂ for Mathias. The prefix density estimate is still an input.
 
 [ReflectRow](ReflectRow.lean) 复用上游的驻集定理和函数闭点 club。[PrefixChain](PrefixChain.lean) 证明，若严格前段的稠密度都不超过某个小于正则迭代长度的不可数正则基数 κ，则每个反链都包含在某个严格前段中。[HartogsPreservation](HartogsPreservation.lean) 复用链条件的单射界与 proper 保持定理。[OmegaTwo](OmegaTwo.lean) 在 CH 及每个严格前段稠密度 ≤ ℵ₁ 的假设下证明 ω₁、ω₂ 及 ω₂ 正则性保持，从而得到 Miller 的 𝔡 = 𝔠 = ℵ₂ 和 Mathias 的 𝔟 = 𝔡 = 𝔰 = 𝔠 = ℵ₂。前段稠密度估计仍是输入。
+
+## Separativity and size of iterands / 因子的可分离性与大小
+
+[Separative](Separative.lean) proves separativity in the original orders and bounds the sizes of the two factors by any infinite cardinal bounding the continuum in the factor model. The proofs use cones through specified nodes and extensions by specified reservoir points.
+
+[Separative](Separative.lean) 在两个因子的原偏序上证明可分离性。若因子所在模型中的无穷基数 κ 不小于该模型的连续统，两种偏序的大小也都不超过 κ。证明使用指定节点的锥和加入指定余集点的初段延长。

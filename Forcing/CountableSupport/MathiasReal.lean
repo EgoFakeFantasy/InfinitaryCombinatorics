@@ -37,20 +37,12 @@ theorem meet (gen : Generic_d M A T A G) {n} (φ : UnarySchema n) (ρ : Env M n)
   obtain_dep ⟨q, hq, h⟩ := gen.meets p hp D hd
   exact ⟨q, hq, ((spec q).mp h).2⟩
 
-theorem long (hw : M.IsOmega ω) (pos : Poset_d pairs ω A T top)
-    (gen : Generic_d M A T A G) {n} (hn : M.mem n ω) :
-    ∃ q, G q ∧ Long_d M n q := by
-  let ρ := (Definable.nilEnv n).push n
-  let φ : UnarySchema 1 := { code := closedₛ long_m (.bound 1) .newest }
-  have read q : φ.denote ρ q ↔ Long_d M n q :=
-    readₛ long_sat_l M Z.1 (ρ.push q) (.bound 1) .newest
-  suffices ∃ q, G q ∧ φ.denote ρ q by
-    obtain_dep ⟨q, hq, h⟩ := this
-    exact ⟨q, hq, (read q).mp h⟩
-  apply meet Z gen φ ρ
-  intro p hp
-  obtain_dep ⟨s, a, ps, pool⟩ := (pos.1 p).mp hp
-  obtain_dep ⟨m, hm, nm⟩ := pool.2.2.2.1 n hn
+/-- Extend by a prescribed reservoir point and discard the initial segment
+through that point. The same choice is used to test separativity. -/
+theorem append_point (hw : M.IsOmega ω) (pos : Poset_d pairs ω A T top)
+    {p s a m} (hp : M.mem p A) (ps : KPair_d M p s a)
+    (pool : StemPool_d pairs ω s a) (hm : M.mem m a) :
+    ∃ q r b, M.mem q A ∧ Entry_d M q p T ∧ KPair_d M q r b ∧ M.mem m r := by
   have mw := pool.2.1 m hm
   obtain_dep ⟨r, ins⟩ := KP.exists_insert kp s m
   obtain_dep ⟨u, succ, _⟩ := hw.1.2 m mw
@@ -77,13 +69,30 @@ theorem long (hw : M.IsOmega ω) (pos : Poset_d pairs ω A T top)
     · exact (no ((succ j).mpr (Or.inl jm))).elim
   obtain_dep ⟨q, qr⟩ := (pairs).total r b
   have hq := (pos.1 q).mpr ⟨r, b, qr, next⟩
-  refine ⟨q, hq, (pos.2.2.1 q p).mpr ⟨hq, hp, r, b, s, a, qr, ps,
+  refine ⟨q, r, b, hq, (pos.2.2.1 q p).mpr ⟨hq, hp, r, b, s, a, qr, ps,
     fun i hi => (ins i).mpr (Or.inl hi), ba, ?_⟩,
-    (read q).mpr ⟨r, b, qr, m, (ins m).mpr (Or.inr rfl), nm⟩⟩
+    qr, (ins m).mpr (Or.inr rfl)⟩
   intro i hi
   rcases (ins i).mp hi with old | e
   · exact Or.inl old
   · exact Or.inr (e.symm ▸ hm)
+
+theorem long (hw : M.IsOmega ω) (pos : Poset_d pairs ω A T top)
+    (gen : Generic_d M A T A G) {n} (hn : M.mem n ω) :
+    ∃ q, G q ∧ Long_d M n q := by
+  let ρ := (Definable.nilEnv n).push n
+  let φ : UnarySchema 1 := { code := closedₛ long_m (.bound 1) .newest }
+  have read q : φ.denote ρ q ↔ Long_d M n q :=
+    readₛ long_sat_l M Z.1 (ρ.push q) (.bound 1) .newest
+  suffices ∃ q, G q ∧ φ.denote ρ q by
+    obtain_dep ⟨q, hq, h⟩ := this
+    exact ⟨q, hq, (read q).mp h⟩
+  apply meet Z gen φ ρ
+  intro p hp
+  obtain_dep ⟨s, a, ps, pool⟩ := (pos.1 p).mp hp
+  obtain_dep ⟨m, hm, nm⟩ := pool.2.2.2.1 n hn
+  obtain_dep ⟨q, r, b, hq, qp, qr, mr⟩ := append_point Z hw pos hp ps pool hm
+  exact ⟨q, hq, qp, (read q).mpr ⟨r, b, qr, m, mr, nm⟩⟩
 
 theorem pure (hw : M.IsOmega ω) (pos : Poset_d pairs ω A T top)
     (gen : Generic_d M A T A G) (X : M.Domain) :

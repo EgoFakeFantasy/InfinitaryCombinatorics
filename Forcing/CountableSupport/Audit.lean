@@ -11,6 +11,7 @@ import MillerLower
 import PrefixContinuum
 import DensePrefixes
 import OmegaTwo
+import Separative
 import Lean
 
 open InfinitaryCombinatorics.CountableSupport
@@ -65,6 +66,11 @@ open InfinitaryCombinatorics.CountableSupport
 #print axioms two_model
 #print axioms Miller.omega_two_of_density
 #print axioms Mathias.omega_two_of_density
+#print axioms Mathias.append_point
+#print axioms Mathias.separative
+#print axioms Miller.separative
+#print axioms Mathias.size_le
+#print axioms Miller.size_le
 #print axioms prefix_model
 #print axioms PrefixMap.factor
 #print axioms Reads.union_of_prefixes
