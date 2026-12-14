@@ -255,6 +255,25 @@ Under CH, [both Baire and slalom values](../InfinitaryCombinatorics/Forcing/Smal
 [Local covers](../InfinitaryCombinatorics/Forcing/LocalNames.lean) code real names below stronger conditions by countable traces. [Local comparison](../InfinitaryCombinatorics/Forcing/LocalComparison.lean) transfers the diagonal arguments to those covers. For the continuum, checked reals stay distinct, properness rules out a countable enumeration and the cover gives the upper bound under CH. The ccc argument counting **all** subset names is only used for the three additional family values. Long iterations require separate limit arguments.
 局部覆盖用可数迹编码加强条件下的实数名称，局部比较把对角论证传给代表族。旧实数互异，proper 性排除可数枚举，CH 下覆盖给出连续统上界。三个额外的族不变量使用 ccc 对全体子集名称计数。长迭代的极限步骤另计。
 
+## Finite support Hechler and ED iterations · Hechler 与 ED 有限支撑迭代
+
+Assume κ is regular uncountable and κ^ℵ₀ = κ. Use the initial ordinal of κ, with finite support. Each row concerns one Boolean completion. No ground CH is required.
+取正则不可数基数 κ，满足 κ^ℵ₀ = κ，沿其初始序数作有限支撑迭代。每行中的所有值在同一个布尔完备化中取得，无须 CH。
+
+| [Final theorem · 联合取值](../InfinitaryCombinatorics/Forcing/StemJoint.lean) | Common · 共同取值 | Further values · 其他取值 |
+| --- | --- | --- |
+| `StemIteration.hechler_values` | 𝔡 = 𝔯 = 𝔲 = 𝔦 = 𝔠 = κ | 𝔟 = 𝔞 = κ |
+| `StemIteration.ed_values` | 𝔡 = 𝔯 = 𝔲 = 𝔦 = 𝔠 = κ | Both sides of eventual difference and anti-localization equal κ. 最终不同关系和反局部化关系的两侧均为 κ。 |
+
+For anti-localization the ground width must be positive infinitely often. The ED row does not determine the ordinary bounding number. The single-step ED preservation result above alone does not justify preservation at limits.
+反局部化的基模型宽度须在无穷多处为正。ED 行尚未计算通常的 𝔟，单步 ED 保持定理不能直接用于极限步。
+
+1. [Order](../InfinitaryCombinatorics/Forcing/StemOrder.lean) and [recursion](../InfinitaryCombinatorics/Forcing/StemRecursion.lean). Conditions use finite stems and finite lists of indices for promises. A Δ-system with matching stems on the root gives Knaster independently of the promises. Nice-name counting then permits an enumeration of **all** Baire names over the preceding completion. A new digit must respect each old promise as forced by the stronger earlier condition.
+   有限初段加有限承诺编号构成条件。Δ 系统根上的初段一致即相容，先得到 Knaster 性再数名称。承诺可取前面各阶段新增的函数，每个新位都要由加强后的早期条件保证满足旧承诺。
+2. [Projections](../InfinitaryCombinatorics/Forcing/StemStages.lean) splice a stronger initial segment into a condition. This proves the complete embeddings are nested and their union is dense. [Digit extension](../InfinitaryCombinatorics/Forcing/StemDigit.lean) decides finitely many promised values before appending. [Continuum](../InfinitaryCombinatorics/Forcing/StemContinuum.lean) separates coordinate names, bounds all Baire names and excludes a collapse of κ.
+   初段拼接给出完备嵌入的嵌套性和并的稠密性。添加一位之前先判定有限多个承诺值。连续统计算同时证明坐标实数互异、名称数上界与 κ 不坍缩。
+3. [Interaction](../InfinitaryCombinatorics/Forcing/StemInteraction.lean) and [limit](../InfinitaryCombinatorics/Forcing/StemLimit.lean). A list shorter than the cofinality is read at one earlier stage. The next real meets each earlier challenge. For the dual lower bound [ED](../InfinitaryCombinatorics/Forcing/StemModels.lean) decodes the first component of a pairing function, allowing arbitrarily large digits to match a prescribed value. [Parity](../InfinitaryCombinatorics/Forcing/StemSplitting.lean) splits every earlier infinite name.
+   小于共尾性的名称族可在同一早期阶段读取。新坐标应对所有早期挑战。ED 的对偶下界取配对函数逆映射的第一分量，因此任意高处仍能选出解码后与指定值相等的数。奇偶位同时分裂所有早期无限集名称。
 
 ## Strong families · 强无界族与强 Md 族
 
