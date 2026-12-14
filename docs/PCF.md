@@ -817,6 +817,18 @@ F : 𝒫(κ) × κ → κ，都有一条 p 满足 F(p ↾ s 的值域, p(s)) < p
 
 先在尾理想上取得正则共尾度剖面。对角交和连续性使它在一个 club 上逐项等于原后继因子。将理想局限到该 club 后，`tcf_of_eventual_eq` 移送真共尾度，`club_in_succ_generator` 再把 club 缩到 μ⁺ 的生成元内。只有此时才能控制所有子集的谱上界，最后用 μ 奇异消去 J<μ⁺ 与 J<μ 的差别。
 
+### 不预设剖面的奇异基数表示
+
+`ContinuousResponses` 的 `continuous_responses` 在极限基数 L 以下递归；每步响应可以依赖整个闭前段。
+长度可等于 cf L，只有真初段需要严格小于 cf L。后继步越过响应，在严格极限点精确取上确界。
+`cardinal_club_image` 证明连续严格递增共尾基数列把指标 club 送到初始序数本身的 club。
+
+`singular_club_representation` 只要求 μ 奇异及 cf μ > ℵ₀。取上述递归的响应为一条共尾列，
+应用 `club_representation`，在同一 club 的后继基数上同时得到最大可能共尾度 μ⁺、
+模低因子理想的真共尾度 μ⁺ 和通常尾序尺度。指标 club 和 μ 内实际的 club 均显式给出。
+参见 Abraham–Magidor, [Cardinal Arithmetic](https://www.winterschool.eu/files/3-Cardinal_Arithmetic.pdf),
+2.23 与 Exercise 4.17。未将不可数共尾度条件删去。
+
 ## 尾序尺度
 
 [ScalePoints](../InfinitaryCombinatorics/PCF/ScalePoints.lean) 在同一 universe 内分开尺度长度 X、坐标 I 和正规基数族 a。这里的比较是最终逐点严格小于。尺度要求每个截面都被某项最终严格支配。通常取 I 为奇异基数 κ 的共尾度，X 为 κ⁺。定理逐一列出对这些参数用到的条件。

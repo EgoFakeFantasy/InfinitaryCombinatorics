@@ -1401,6 +1401,20 @@ example {μ κ : Cardinal.{w}} (hm : μ.IsSingular) (hk : κ.IsRegular) (hu : �
 
 end ClubRepresentationExample
 
+section ContinuousResponsesExample
+open PCF
+universe w
+
+example {μ : Cardinal.{w}} (hm : μ.IsSingular) (hu : ℵ₀ < μ.ord.cof) :
+    ∃ c : Point μ.ord.cof → Cardinal.{w}, StrictMono c ∧
+      (∀ i, μ.ord.cof ≤ c i ∧ c i < μ) ∧
+      ∃ C : Set (Point μ.ord.cof), IsClub C ∧
+        Nonempty (TailScale (fun i : C => Order.succ (c i.val)) (Point (Order.succ μ))) := by
+  obtain ⟨c,hb,hc,hp,_,_,C,hC,_,_,_,hsc⟩ := singular_club_representation hm hu
+  exact ⟨c,hc,fun i => ⟨hp i,hb i⟩,C,hC,hsc⟩
+
+end ContinuousResponsesExample
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w
