@@ -236,6 +236,40 @@
 因此在这个特定目标理想下，≤K、≤KB 与存在单射约化三者等价；这不是任意目标理想的结论。
 这里只证明迹的组合判据，Miller 力迫的反向构造不在本模块。
 
+### 单次 Sacks 力迫与紧 MAD 族
+
+`MAD.SacksCells` 和 `MAD.SacksTight` 复用 `Forcing.SacksFusion` 中的完善集偏序和布尔完备化。下列名称在 `Forcing.Sacks` 中。
+
+- `cell_reading` 从每位有限决定覆盖得到相对基本柱上的读名：若某一位在柱中可能为真，则可缩成使此位为真的非空子柱。并未假设 Sacks 偏序有可数稠密子集。
+- `Cell.realize` 始终在相对基本柱中再次融合。极限闭集含 Cantor 空间的单射像，故含非空完善集。不能仅由相对开稠就断定原条件强迫结论。
+- `hits_below` 对可数列正集名取同一个旧理想成员，使某个非零加强强迫逐行无限相交。`hits_value` 对整个条件成立，但旧见证置于布尔上确界之内。`no_orthogonal` 排除正交破坏。
+- `preserves_tight`、`mad_below`、`preserves_mad` 用生成理想处理有限并与有限误差。`mad_of_tight` 和 `mad` 分别从大小至多 ℵ₁ 的紧 MAD 和 CH 得到 `MADValue Algebra ℵ₁` 的上下界。
+
+文献对应：[Brendle–Guzmán–Hrušák–Raghavan，命题 30(3)](https://arxiv.org/pdf/2206.14936#page=11) 的 Shelah–Steprāns 理想对单次 Sacks 力迫不可毁灭这一支，只需把单点有限集族的可数同时命中结论交给 `no_orthogonal`。本模块直接以理想紧性为前提，不另设 SS 定义，不含一般 fin×fin-like、初等子模型强保持或迭代结论。
+
+### 单次 Sacks 与连续统界
+
+[Brendle–Yatabe (2005)，定理 2.4.5(i)、(v)](https://www.matmor.unam.mx/~michael/preprints_files/brendle_yatabe.pdf#page=14) 的破坏到迹约化方向，
+以及 [Chodounský–Guzmán (2021)，命题 32(1)](https://www.matmor.unam.mx/~oguzman/MAD%20survey.pdf#page=11)。
+`Forcing.Sacks.trace_reduction` 从任意非零 Boolean 部分的破坏名出发，
+目标迹小指无穷次访问的分支至多可数，而非闭包的分支至多可数。
+由相对柱集读出、融合与 Borel 不可数集的完美子集，得到连续标号所需的读出域。
+Boolean 覆盖不必是逐点覆盖；每一层漏掉的点单独证为至多可数。
+`continuum_le_of_reduction` 把全部分支按旧成员用可数集覆盖，另计有界标号的例外。
+`of_lt_continuum` 因此排除在任何非零部分破坏大小小于 𝔠 的 MAD，不假设 𝔠 正则或家族 tight。
+
+### 加入新实数的判据
+
+[Brendle–Yatabe (2005)，定理 2.4.5(i)、(v)、(vi)](https://www.matmor.unam.mx/~michael/preprints_files/brendle_yatabe.pdf#page=14)；
+[Chodounský–Guzmán (2021)，命题 20](https://www.matmor.unam.mx/~oguzman/MAD%20survey.pdf#page=9)。
+`Forcing.Sacks` 对 ℕ 上的可容许理想证明：单次 Sacks 在某个非零部分可毁、可约化到二叉树可数迹、
+以及每个加入新二进实数的非平凡完备 Boolean 代数都在顶元破坏它，三者等价。
+`from_new_real` 保留加入实数的同一局部条件。对例外分支逐条要求不同，
+由有限相容的决定构造一个地模分支，不取可数非零下界。
+`of_cohen` 在单次普通 Cohen 名中读取“该位是否为零”，得到新二进实数。
+由此同一个 Cohen 不可毁 MAD 在单次 Sacks 下也不可毁，无需 tight。
+名字和 Boolean 代数均在本库的 `Type` 内；不声称任意迭代保持。
+
 ### 函数、谱与拓扑
 
 - [van Douwen 族](../InfinitaryCombinatorics/MAD/VanDouwen.lean) 在无额外基数假设下构造大小为 𝔠 的两两最终不同函数族。用未使用的函数作为储备，每步处理一个无穷定义域上的部分函数。[Graphs](../InfinitaryCombinatorics/MAD/Graphs.lean) 给出真正的子类型定义域表述，并证明加入竖列后函数图像构成 MAD 当且仅当原族满足 van Douwen 条件。
@@ -508,6 +542,43 @@ lower bound then preserves trace-smallness. For admissible ideals on ℕ, `thin_
 each parent before its children and makes each label larger than all preceding ones.
 Thus ≤K, ≤KB and the existence of an injective reduction coincide for this particular target.
 This is a combinatorial trace result; the reverse forcing construction is separate.
+
+### Tight MAD families and a single Sacks algebra
+
+`MAD.SacksCells` and `MAD.SacksTight` use the perfect-set order and Boolean completion in `Forcing.SacksFusion`. API names below are in `Forcing.Sacks`.
+
+- `cell_reading` turns finite deciding covers into relative cylinder reading. A possible digit in a cell is true on a smaller nonempty cell. This is not countable density of the forcing order.
+- `Cell.realize` fuses *inside* the relative cylinders. The closed limit contains an injection of Cantor space, hence contains a nonempty perfect set. Relative comeagerness alone would not force the conclusion.
+- `hits_below` obtains a nonzero refinement and a single old ideal member hitting countably many positive names infinitely. In `hits_value` the whole condition suffices, with the witness under a Boolean join. `no_orthogonal` prevents destruction.
+- `preserves_tight`, `mad_below`, `preserves_mad` use the generated ideal including finite errors. `mad_of_tight` and `mad` give both clauses of `MADValue Algebra ℵ₁` from a tight MAD of size at most ℵ₁ and from CH respectively.
+
+Reference: [Brendle–Guzmán–Hrušák–Raghavan, Proposition 30(3)](https://arxiv.org/pdf/2206.14936#page=11), the Shelah–Steprāns ideal / single Sacks case. Feed simultaneous infinite hitting for singleton tests to `no_orthogonal`. This module takes ideal tightness directly, without a second definition of SS. It does not address general fin×fin-like ideals, strong preservation via elementary submodels, or iterations.
+
+### Single Sacks forcing below the continuum
+
+Destruction to trace reduction in [Brendle–Yatabe (2005), Theorem 2.4.5(i),(v)](https://www.matmor.unam.mx/~michael/preprints_files/brendle_yatabe.pdf#page=14),
+and [Chodounský–Guzmán (2021), Proposition 32(1)](https://www.matmor.unam.mx/~oguzman/MAD%20survey.pdf#page=11).
+`Forcing.Sacks.trace_reduction` starts from a destruction name on any nonzero Boolean part.
+Smallness counts branches with infinitely many visits, not branches in the closure.
+Relative cylinders, fusion and the perfect set property for uncountable Borel sets yield
+the domain for cylinder labeling. A Boolean cover need not be a pointwise cover: for each level
+we prove that its exceptions are countable. `continuum_le_of_reduction` covers all branches
+by countable sets indexed by old members, allowing countably many exceptional bounded labels.
+Thus `of_lt_continuum` rules out destruction of a MAD family of size below 𝔠 even on a
+nonzero part. No regularity of 𝔠 or tightness assumption is used.
+
+### The new-real test
+
+[Brendle–Yatabe (2005), Theorem 2.4.5(i),(v),(vi)](https://www.matmor.unam.mx/~michael/preprints_files/brendle_yatabe.pdf#page=14);
+[Chodounský–Guzmán (2021), Proposition 20](https://www.matmor.unam.mx/~oguzman/MAD%20survey.pdf#page=9).
+For admissible ideals on ℕ, `Forcing.Sacks` identifies destruction on a nonzero Sacks part,
+Katětov reducibility to the countable branch trace, and destruction at the top of every nontrivial
+complete Boolean algebra adding a new binary real. `from_new_real` retains the same local condition.
+Deciding one disagreement per exceptional branch produces a ground path by finite compatibility,
+not by taking a nonzero countable meet. `of_cohen` reads a fresh binary name by testing each digit
+of one Cohen real for zero, so single-Cohen indestructibility gives single-Sacks indestructibility
+of the same MAD family. Tightness is not assumed. The names and algebras live in the project's
+`Type`; there is no iteration claim.
 
 ### Functions, spectrum and topology
 

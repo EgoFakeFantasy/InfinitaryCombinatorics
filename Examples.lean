@@ -2895,6 +2895,79 @@ example {A : Set (Set ℕ)} (ha : MAD A) (small : #A < dominatingNumber)
     (fun h => small.not_ge (MadMiller.dominating_le_of_reduction ha h)) W hW f
 end MillerDomainConsumers
 
+section MadSacksConsumers
+open Forcing MADTheory Invariants
+
+example {A : Set (Set ℕ)} (h : Tight A) (v : ℕ → ℕ → Sacks.Algebra)
+    {p : Sacks.Algebra} (hp : p ≠ ⊥) (hv : ∀ j, PositiveBelow A p (v j)) :
+    ∃ r : Sacks.Poset, cone r ≤ p ∧ ∃ b, InIdeal A b ∧ ∀ j, cone r ≤ meetValue (v j) b :=
+  Sacks.preserves_tight h v hp hv
+
+example {A : Set (Set ℕ)} (h : Tight A) (v : ℕ → ℕ → Sacks.Algebra)
+    {p : Sacks.Algebra} (hv : ∀ j, PositiveBelow A p (v j)) :
+    p ≤ ⨆ b, ⨆ _ : InIdeal A b, ⨅ j, meetValue (v j) b :=
+  Sacks.hits_value (I := generatedIdeal A) h.2 v hv
+
+example {A : Set (Set ℕ)} (h : Tight A) {v : ℕ → Sacks.Algebra}
+    {p : Sacks.Algebra} (hv : p ≤ infiniteValue v)
+    (ho : ∀ a ∈ A, p ≤ finiteOn v a) : p = ⊥ :=
+  Sacks.mad_below h hv ho
+
+example (h : boundingNumber = 𝔠) :
+    ∃ A : Set (Set ℕ), CompletelySeparable A ∧ MAD A ∧ #A = 𝔠 ∧
+      ∀ v : ℕ → Sacks.Algebra, InfiniteName v → (⨅ a : A, finiteOn v a.val) = ⊥ := by
+  obtain ⟨A,ht,hc,hm,he⟩ := tight_of_b_eq_c h
+  exact ⟨A,hc,hm,he,fun _ hv => Sacks.preserves_mad ht hv⟩
+
+example (ch : (𝔠 : Cardinal.{0}) = ℵ₁) : MADValue Sacks.Algebra ℵ₁ :=
+  Sacks.mad ch
+
+end MadSacksConsumers
+
+section SacksTraceConsumers
+open Invariants Forcing SetIdeal
+
+example {A : Set (Set ℕ)} (ha : MAD A) (small : #A < 𝔠) :
+    ¬ Katetov (generatedIdeal A) Sacks.trace :=
+  fun h => small.not_ge (Sacks.continuum_le_of_reduction ha h)
+
+example {A : Set (Set ℕ)} (ha : MAD A) (small : #A < 𝔠)
+    (v : ℕ → Sacks.Algebra) :
+    infiniteValue v ⊓ (⨅ a : A, finiteOn v a.val) = ⊥ :=
+  Sacks.of_lt_continuum ha small inf_le_left (fun a ha => inf_le_right.trans (iInf_le _ (⟨a,ha⟩ : A)))
+
+example (h : MADTheory.almostDisjointnessNumber < 𝔠) :
+    ∃ A : Set (Set ℕ), MAD A ∧ #A = MADTheory.almostDisjointnessNumber ∧
+      ∀ v : ℕ → Sacks.Algebra, InfiniteName v → (⨅ a : A, finiteOn v a.val) = ⊥ := by
+  obtain ⟨A,ha,hc⟩ := MADTheory.spectrum_min.1
+  exact ⟨A,ha,hc,fun _ hv => Sacks.preserves_small ha (hc.trans_lt h) hv⟩
+end SacksTraceConsumers
+
+section SacksNewRealConsumers
+open Invariants Forcing SetIdeal
+
+example {J : SetIdeal ℕ} (hj : Admissible J) :
+    Sacks.Destroys J (⊤ : Sacks.Algebra) ↔ Katetov J Sacks.trace :=
+  (Sacks.sacks_local_iff_top hj).symm.trans (Sacks.sacks_iff_trace hj)
+
+example {A : Set (Set ℕ)} (ha : MAD A) (h : ∀ w : ℕ → Completion (Cohen.Poset ℕ), InfiniteName w →
+      (⨅ a : A, finiteOn w a.val) = ⊥) :
+    ¬ Katetov (generatedIdeal A) Sacks.trace :=
+  (Sacks.mad_iff_trace ha).mp fun _ hw =>
+    Sacks.of_cohen ha h (le_top.trans (infiniteValue_iff.mpr hw).ge)
+      (fun a ha => iInf_le _ (⟨a,ha⟩ : A))
+
+example {B : Type} [CompleteBooleanAlgebra B] {p : B} {x : ℕ → Bool → B}
+    {A : Set (Set ℕ)} (ha : R0.AlmostDisjoint A) (hx : PartitionName x)
+    (ub : Sacks.Fresh x p)
+    (red : Katetov (generatedIdeal A) Sacks.trace) :
+    ∃ w : ℕ → B, p ≤ infiniteValue w ∧ p ≤ ⨅ a : A, finiteOn w a.val := by
+  have hj : Admissible (generatedIdeal A) :=
+    ⟨ideal_proper_of_infinite_ad ha,fun _ => inIdeal_of_finite _ (finite_singleton _)⟩
+  obtain ⟨w,inf,small⟩ := Sacks.from_new_real hj red hx ub
+  exact ⟨w,inf,le_iInf fun a => small _ (inIdeal_of_mem a.property)⟩
+end SacksNewRealConsumers
+
 section MadConstructions
 open MADTheory Invariants
 
