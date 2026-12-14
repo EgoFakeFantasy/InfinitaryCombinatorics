@@ -28,6 +28,7 @@ import InfinitaryCombinatorics.Forcing.MadValues
 import InfinitaryCombinatorics.Forcing.MdPreservation
 import InfinitaryCombinatorics.Forcing.Preservation
 import InfinitaryCombinatorics.Forcing.MasterReading
+import InfinitaryCombinatorics.Forcing.ProperProjection
 import InfinitaryCombinatorics.Forcing.RandomCohen
 import InfinitaryCombinatorics.Forcing.RandomLocalization
 import InfinitaryCombinatorics.Forcing.RandomPredictionValues
