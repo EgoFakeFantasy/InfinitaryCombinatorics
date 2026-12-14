@@ -3186,6 +3186,25 @@ example (h : R0.splittingNumber ≤ boundingNumber) :
 
 end NoKatetovTopConsumers
 
+section EDCategoryBound
+open MADTheory MADTheory.EDCategory Invariants Invariants.Cichon
+open Invariants.Localization SetIdeal
+
+example {ι : Type} (h : #ι < covering category)
+    (s : ι → Set ℕ) (hs : ∀ i, (s i).Infinite) (u : ι → ℕ → ℕ) :
+    ∃ g : ℕ → ℕ, ∀ i, {n ∈ s i | u i n = g n}.Infinite :=
+  partialMatches_iff.mpr h s hs u
+
+example {ι : Type} (h : #ι < Relational.dominating ED)
+    (S : ι → Wide) : ∃ g, ∀ i, Hits g (S i).val :=
+  wide_iff.mpr (h.trans_eq dominating_ED) S
+
+example {ι : Type} (h : #ι = covering category) :
+    ∃ S : ι → Wide, ∀ g, ∃ i, Avoid (S i).val g := by
+  have bad := mt (wide_iff (ι := ι)).mp (not_lt.mpr h.ge)
+  push Not at bad
+  exact bad
+end EDCategoryBound
 section MadConstructions
 open MADTheory Invariants
 

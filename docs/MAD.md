@@ -329,6 +329,11 @@ Boolean 覆盖不必是逐点覆盖；每一层漏掉的点单独证为至多可
 - `KatetovDiagonal` 直接处理全函数。若旧小集尚不能击败 f，删去任意有限多个 B 成员后，余集的像必为旧理想正集。在一个无限正交子集上取截面，以 B 的极大性得到未删成员，其像仍正。因此有无穷多个这样的成员。列构造加进一个新成员，命中其中无穷多行各无穷次；原像有无穷多无穷迹，不能 B-小。
 - `NoKatetovTop` 复用弱 tight 的标记递归。至多 𝔠 个指定目标与所有函数配对后仍可一同安排。这里不假设所有函数单射，也没有形式化定理 27 的一般偏序假设或 𝔟 < 𝔰 的情形。
 
+### 函数的无穷相等与第一范畴覆盖数
+
+- [EDCategory](../InfinitaryCombinatorics/MAD/EDCategory.lean) 证明 [Raghavan 定理 18、20](https://dilip-raghavan.github.io/Papers/svmadfund.pdf#page=11)：以真实 Cantor 空间的第一范畴理想为准，|ι| < cov(𝓜) 当且仅当任意 ι 族全函数有一个同时无穷命中的函数；换成无限定义域的部分函数，或每行恰有 2ⁿ 个候选值的宽障栅，结论不变。有限包挑选和移动窗口分块参见 [Bartoszyński §4](https://arxiv.org/pdf/math/9910015#page=14)。
+- 关系系统里相应的是 `Relational.dominating ED`，不是极大 ED 族的最小势 `edNumber`。障栅如果只要求宽度上界，空行就足以破坏无穷命中结论。
+
 ### 函数、谱与拓扑
 
 - [van Douwen 族](../InfinitaryCombinatorics/MAD/VanDouwen.lean) 在无额外基数假设下构造大小为 𝔠 的两两最终不同函数族。用未使用的函数作为储备，每步处理一个无穷定义域上的部分函数。[Graphs](../InfinitaryCombinatorics/MAD/Graphs.lean) 给出真正的子类型定义域表述，并证明加入竖列后函数图像构成 MAD 当且仅当原族满足 van Douwen 条件。
@@ -698,6 +703,11 @@ The proof follows [Schrittesser, §§2–3](https://arxiv.org/pdf/1703.01806#pag
 
 - `KatetovDiagonal` deals directly with total maps. If the old small sets do not yet refute f, the image after deleting any finite union of B-members must be positive. Choose a section over an infinite orthogonal subset of this image and apply maximality of B. This gives an unremoved B-member with positive image, hence infinitely many such rows. The column argument adds one generator hitting infinitely many of those rows infinitely often. Its preimage has infinitely many infinite traces and cannot be B-small.
 - `NoKatetovTop` uses weak tightness bookkeeping: a list of at most 𝔠 target families paired with all maps still fits the schedule. No injectivity restriction on the maps, no general forcing hypothesis of Theorem 27 and no conclusion for 𝔟 < 𝔰.
+
+### Infinite agreement and category
+
+- [EDCategory](../InfinitaryCombinatorics/MAD/EDCategory.lean) proves [Raghavan, Theorems 18 and 20](https://dilip-raghavan.github.io/Papers/svmadfund.pdf#page=11) for the actual meagre ideal on Cantor space. An arbitrary ι-indexed family can be met infinitely often by a single function exactly when |ι| < cov(𝓜), equivalently for total functions, partial functions with infinite domains, or wide slaloms of width **exactly** 2ⁿ. For finite packets and interval selection see [Bartoszyński, §4](https://arxiv.org/pdf/math/9910015#page=14).
+- This identifies `Relational.dominating ED`, not the least size `edNumber` of a maximal ED family. A mere upper bound on widths would allow empty rows.
 
 ### Functions, spectrum and topology
 
