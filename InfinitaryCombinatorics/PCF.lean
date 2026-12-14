@@ -70,6 +70,7 @@ import InfinitaryCombinatorics.PCF.StationaryCovers
 import InfinitaryCombinatorics.PCF.LocalHullComparison
 import InfinitaryCombinatorics.PCF.SparseCuts
 import InfinitaryCombinatorics.PCF.SparseReading
+import InfinitaryCombinatorics.PCF.UniformRows
 import InfinitaryCombinatorics.PCF.GammaInaccessibility
 import InfinitaryCombinatorics.PCF.StrictCovPP
 import InfinitaryCombinatorics.PCF.StrictCoverSpectrum

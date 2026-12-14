@@ -248,9 +248,18 @@ structure SmallCutReading (a : I → Cardinal.{u}) (b : X → Cardinal.{u})
         let T := S ∩ {i | d (p S) t i ≤ v i}
         T.Nonempty → b (p T) < b (p S)
 
+/-- The comparison index may depend on the support, even for two
+supports charged to the *same* row. -/
+structure LocalCutReading (a : I → Cardinal.{u}) (b : X → Cardinal.{u})
+    (p : Set I → X) (d : ∀ x, Point (b x) → Section a) (δ : Cardinal.{u}) : Prop where
+  drops : ∃ weight : Set I → Cardinal.{u}, ∀ S : Set I, S.Nonempty → #S < δ → ∀ v : Section a,
+    ∃ k : Point (b (p S)), ∀ t : Point (b (p S)), k < t →
+        let T := S ∩ {i | d (p S) t i ≤ v i}
+        T.Nonempty → weight T < weight S
+
 /-- A single codebook: intersect clubs only on the small support in
 question and charge only the labels selected on small supports. -/
-theorem SmallCutReading.adaptive (hc : SmallCutReading a b p d δ)
+theorem LocalCutReading.adaptive (hc : LocalCutReading a b p d δ)
     (hr : ∀ i, (a i).IsRegular) (hd : δ.IsRegular) (hu : ℵ₀ < δ)
     (ha : ∀ i, δ < a i) (hb : ∀ x, (b x).IsRegular) (hx : ∀ x, δ < b x)
     (hm : ℵ₀ ≤ M) (Y : Set X) (hsize : #Y ≤ M) (hle : ∀ x ∈ Y, b x ≤ M)
@@ -258,7 +267,17 @@ theorem SmallCutReading.adaptive (hc : SmallCutReading a b p d δ)
     ∃ V : Set (Section a), #V ≤ M ∧ AdaptiveCuts a δ V := by
   classical
   letI := Cardinal.noMaxOrder hd.aleph0_le
-  obtain ⟨rank,hRank⟩ := hc.drops
+  obtain ⟨weight,hdrop⟩ := hc.drops
+  have localRank (v : Section a) (S : Set I) : ∃ k : Point (b (p S)),
+      S.Nonempty → #S < δ → ∀ t : Point (b (p S)), k < t →
+        let T := S ∩ {i | d (p S) t i ≤ v i}
+        T.Nonempty → weight T < weight S := by
+    by_cases h : S.Nonempty ∧ #S < δ
+    · obtain ⟨k,hk⟩ := hdrop S h.1 h.2 v
+      exact ⟨k,fun _ _ => hk⟩
+    obtain ⟨k⟩ := point_nonempty (hb (p S))
+    exact ⟨k,fun hn hs => (h ⟨hn,hs⟩).elim⟩
+  choose rank hRank using localRank
   choose z' hz' using fun (x : X) (i : I) =>
     tight_club_envelope (a := fun _ : PUnit.{u+1} => a i) (fun _ => hr i) hd hu
       (by simpa using (one_lt_aleph0.trans hu)) (fun _ => ha i) (fun t _ => d x t i)
@@ -274,20 +293,21 @@ theorem SmallCutReading.adaptive (hc : SmallCutReading a b p d δ)
     exact (mk_list_le_max _).trans (max_le hm hU)
   refine ⟨range code,mk_range_le.trans hf,fun seed hseed F => ?_⟩
   obtain ⟨r,w,c,q,A,hcut,hq,hF,hR,h0,hstep,hbound⟩ :=
-    reading_history_adaptive hr hd hu ha hb hx p d rank seed F
+    reading_history_adaptive (b := b ∘ p) hr hd hu ha (fun S => hb (p S))
+      (fun S => hx (p S)) id (fun S => d (p S)) rank seed F
   let read (S : Set I) : Prop :=
     ∃ L : Finset U, (∀ y ∈ L, ∀ i, y.val i ≤ c i) ∧
       ∀ i ∈ S, ∃ y ∈ L, y.val i = c i
   have rempty (S : Set I) (hn : ¬ S.Nonempty) : read S :=
     ⟨∅,by simp,fun i h => (hn ⟨i,h⟩).elim⟩
-  have readAll (ν : Cardinal.{u}) : ∀ S ∈ A, #S < δ → b (p S) = ν → read S := by
+  have readAll (ν : Cardinal.{u}) : ∀ S ∈ A, #S < δ → weight S = ν → read S := by
     induction ν using Cardinal.lt_wf.induction with
     | h ν ih =>
       rintro S hS hsmall rfl
       by_cases hn : S.Nonempty
       · let x := p S
-        let g : U := ⟨e x (q x),mem_iUnion.mpr ⟨⟨x,hpeak S hn hsmall⟩,mem_range_self _⟩⟩
-        have hpath (i : I) := hz' x i _ _ (hq x)
+        let g : U := ⟨e x (q S),mem_iUnion.mpr ⟨⟨x,hpeak S hn hsmall⟩,mem_range_self _⟩⟩
+        have hpath (i : I) := hz' x i _ _ (hq S)
         choose D hD hlo using fun i : S => (hpath i.val).1
         have hco : Order.cof (Point δ) = δ := (Ordinal.cof_toType _).trans hd.cof_ord
         have hclub := IsClub.iInter (hco.trans_ne hu.ne')
@@ -298,10 +318,10 @@ theorem SmallCutReading.adaptive (hc : SmallCutReading a b p d δ)
         obtain ⟨s,hs⟩ := exists_gt t
         obtain ⟨u,hu',hsu⟩ := hclub.isCofinal s
         have htu := hs.trans_le hsu
-        let T := S ∩ {i | d x (w u x) i ≤ r t i}
+        let T := S ∩ {i | d x (w u S) i ≤ r t i}
         have hT : read T := by
           by_cases hm : T.Nonempty
-          · exact ih _ (hRank S hn hsmall _ _ (hR _ _ htu x) hm) T (hstep S hS t u)
+          · exact ih _ (hRank _ S hn hsmall _ (hR _ _ htu S) hm) T (hstep S hS t u)
               ((mk_le_mk_of_subset inter_subset_left).trans_lt hsmall) rfl
           exact rempty T hm
         obtain ⟨L,hL,heq⟩ := hT
@@ -313,7 +333,7 @@ theorem SmallCutReading.adaptive (hc : SmallCutReading a b p d δ)
           · exact hg
           exact hL _ h
         intro i hi'
-        by_cases hm : d x (w u x) i ≤ r t i
+        by_cases hm : d x (w u S) i ≤ r t i
         · obtain ⟨y,hy,hy'⟩ := heq i ⟨hi',hm⟩
           exact ⟨y,Finset.mem_insert_of_mem hy,hy'⟩
         have hlt := hlo ⟨i,hi'⟩ u (mem_iInter.mp hu' _) PUnit.unit
@@ -328,6 +348,19 @@ theorem SmallCutReading.adaptive (hc : SmallCutReading a b p d δ)
   simp only [code,dif_pos hn]
   exact le_antisymm (Finset.sup'_le _ _ fun v hv => hL _ hv i)
     (hvi.symm.trans_le (Finset.le_sup' (fun v => v.val i) hv))
+
+/-- A single codebook: intersect clubs only on the small support in
+question and charge only the labels selected on small supports. -/
+theorem SmallCutReading.adaptive (hc : SmallCutReading a b p d δ)
+    (hr : ∀ i, (a i).IsRegular) (hd : δ.IsRegular) (hu : ℵ₀ < δ)
+    (ha : ∀ i, δ < a i) (hb : ∀ x, (b x).IsRegular) (hx : ∀ x, δ < b x)
+    (hm : ℵ₀ ≤ M) (Y : Set X) (hsize : #Y ≤ M) (hle : ∀ x ∈ Y, b x ≤ M)
+    (hpeak : ∀ S : Set I, S.Nonempty → #S < δ → p S ∈ Y) :
+    ∃ V : Set (Section a), #V ≤ M ∧ AdaptiveCuts a δ V := by
+  obtain ⟨r,hr'⟩ := hc.drops
+  have h : LocalCutReading a b p d δ :=
+    ⟨fun S => b (p S),fun S hn hs v => ⟨r v (p S),hr' S hn hs v⟩⟩
+  exact h.adaptive hr hd hu ha hb hx hm Y hsize hle hpeak
 
 /-- A single codebook: intersect clubs only on the small support in
 question and charge only the labels selected on small supports. -/

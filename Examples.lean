@@ -1641,6 +1641,19 @@ example {I : Type w} [Nonempty I] {a : I → Cardinal.{w}} {μ θ L : Cardinal.{
   sparse_cuts_iff hr ht hx hI ha hb hall hL
 end SparseReadingExample
 
+section UniformRowsExample
+open PCF
+universe w
+example {I : Type w} [Nonempty I] {a : I → Cardinal.{w}} {μ : Cardinal.{w}}
+    (hr : ∀ i, (a i).IsRegular)
+    (ha : ∀ i, Order.succ ℵ₀ < a i) (hb : ∀ i, a i ≤ μ)
+    (hall : ∀ ν, ν.IsRegular → Order.succ ℵ₀ < ν → ν ≤ μ → ν ∈ range a)
+    (htail : ∀ ν ≤ μ, ν.IsSingular → ν.ord.cof ≤ ℵ₀ → Order.succ ℵ₀ < ν →
+      ∃ d, SparseTail a (Order.succ ℵ₀) ν d) :
+    CoverBound (Point μ) ℵ₀ ℵ₀ 2 (Order.succ μ) :=
+  cover_of_sparse_tails hr le_rfl ha hb hall htail
+end UniformRowsExample
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w
