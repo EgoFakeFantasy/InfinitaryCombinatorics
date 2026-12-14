@@ -201,6 +201,14 @@ $$
 
 对应 Shelah, *Cardinal Arithmetic*, II.5.4 及 [Eisworth, *The Pseudopower Dichotomy*, Theorem 1.5.1](https://arxiv.org/pdf/2101.12687#page=5)。不把 σ = ℵ₀ 时的一般上界作为已证结论。
 
+### 严格覆盖数的整个奇异区间
+
+`strictCov_eq_interval` 对 1 < θ < κ < |X|、κ 无限、σ 不可数正则给出
+
+> cov(|X|, κ, θ, σ) = |X| + sup {ppΓ(θ,σ)(ν) : κ ≤ ν ≤ |X|，ν 奇异，σ ≤ cf ν < θ}。
+
+这是 [Gitik–Shelah, Sh:412, p. 222, Theorem C](https://shelah.logic.at/files/95597/412.pdf#page=4) 所用覆盖公式在严格参数下的版本，明确保留基数项 |X|，空区间也成立。κ、θ 均可奇异。若把块先放宽到 ≤κ，原 `cover_of_gamma` 只控制 κ **以上** 的项；`StrictCoverBound.refine` 对每个 κ 大小的块再分别缩域。当 cf κ 不在 [σ,θ) 时真初段已足够，否则 `strictCoverBound_endpoint` 在 κ 本身使用 cov–pp，不能忽略这个端点。`strictCov_le_of_regular` 与 `strictCov_mono` 允许在不假定 θ 正则的情况下按较小正则参数工作。
+
 ## 修正 GCH
 
 [RevisedPower](../InfinitaryCombinatorics/PCF/RevisedPower.lean) 的 `revised_gch` 证明，对不可数强极限 μ 和 λ ≥ μ，存在 ℵ₀ < σ < μ，使所有 σ ≤ κ < μ 都满足 $\lambda^{[\kappa]} = \lambda$。这里 $\lambda^{[\kappa]}$ 是 cov(λ,κ⁺,κ⁺,κ)，`cover_iff_exact_size` 给出使用恰好 κ 元子集的等价表述。`revised_gch_exact` 还给出同一个 σ 下的精确并集表示，每个至多 κ 元的目标集都是少于 σ 个至多 κ 元的覆盖块的并。`revised_gch_pp` 给出相应的统一伪幂上界。

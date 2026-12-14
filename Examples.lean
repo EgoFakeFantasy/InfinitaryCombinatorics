@@ -649,6 +649,22 @@ example (h : GammaRepresentable μ θ σ τ) (hθ : θ < μ) (hr : θ.IsRegular)
   exact hg.resolve_left fun ht => hsmall ((gammaRepresentable_succ_iff h.1 h.1.cof_ord_lt).mp ht)
 end GammaUnionExample
 
+section StrictCoverSpectrumExample
+open PCF
+universe w₁₉
+variable {X : Type w₁₉} {θ κ σ : Cardinal.{w₁₉}}
+
+example (ht : θ < κ) (hk : ℵ₀ ≤ κ) (h1 : 1 < θ) (hl : κ < #X)
+    (hs : σ.IsRegular) (hu : ℵ₀ < σ)
+    (hn : ∀ ν, κ ≤ ν → ν ≤ #X → ν.IsSingular → σ ≤ ν.ord.cof → θ ≤ ν.ord.cof) :
+    strictCov X κ θ σ = #X := by
+  have h := strictCov_le_iff_interval ht hk h1 hl hs hu
+    (M := strictCov X κ θ σ)
+  exact le_antisymm ((strictCov_le_iff_interval ht hk h1 hl hs hu).mpr
+    ⟨le_rfl,fun ν hν hX hs' hlo hhi => False.elim ((hn ν hν hX hs' hlo).not_gt hhi)⟩)
+    (h.mp le_rfl).1
+end StrictCoverSpectrumExample
+
 section SimultaneousReduction
 open PCF PcfProject
 universe w₁₅
