@@ -63,6 +63,12 @@
 
 `KatetovMaximal.uniform` 显式重标记正限制以便应用 ω 上的极大性。反向对弱 tight 族成立：`WeaklyTight.reverse_trace` 从给定约化及任一正集取子集，使原映射的像给出反向约化的正限制。配合齐一性，得到 `WeaklyTight.maximal_iff_uniform`。构造时可用 `uniform_of_generator_maps`，只需检查单射把生成元拉回小集。本模块不证明定理 55 的递归存在性。
 
+### 𝔟 = 𝔠 下的 Katětov 极大扩张
+
+[Guzmán，定理 55](https://doi.org/10.1017/jsl.2023.25)：`tight_katetov_generic` 对每个大小 < 𝔠 的无限 AD 族给出一个 tight 且 Katětov 极大的 MAD 扩张。这里的“泛存在”是任给小种子均可扩张，不指力迫泛性。极大只要求更高的 MAD 理想能反向约化，而不是在所有 MAD 理想之上。
+
+在 `tight_katetov_extension` 中，`Orbit.tight_orbit_extension` 给出同一个族及全部生成元拉回；`uniform_of_generator_maps` 将其升级为每个正限制上的齐一性，再由 `Tight.maximal_iff_uniform` 得极大性。同一族大小 𝔠、完全可分；对可数列正集，可以挑一个成员留在并集内并与每一行无限相交。`Orbit.Covers.uniform` 独立给出引理 54。
+
 ### 函数、谱与拓扑
 
 - [van Douwen 族](../InfinitaryCombinatorics/MAD/VanDouwen.lean) 在无额外基数假设下构造大小为 𝔠 的两两最终不同函数族。用未使用的函数作为储备，每步处理一个无穷定义域上的部分函数。[Graphs](../InfinitaryCombinatorics/MAD/Graphs.lean) 给出真正的子类型定义域表述，并证明加入竖列后函数图像构成 MAD 当且仅当原族满足 van Douwen 条件。
@@ -129,6 +135,12 @@ Theorem `Good.orthogonal_shift` requires fewer than 𝔟 generators; `Good.posit
 In `OrbitLimit`, `Good.past` captures both seeds and every letter of a finite word at one stage. Theorem `Good.advance` first adds the injection for a positive set, then adds a common seed for the rows if all are still positive. Small sets remain small. No regularity of 𝔠 is needed.
 
 Construction in [Theorem 55](https://doi.org/10.1017/jsl.2023.25): under 𝔟 = 𝔠, `tight_orbit_extension` extends any infinite AD seed of size < 𝔠 to a single tight, completely separable MAD family of size 𝔠. Every final positive set contains the range of an injection pulling **all final generators**, even those added later, back to small sets. One member hits all positive rows infinitely often while staying inside their union. The final Katětov maximality implication uses the uniformity criterion.
+
+### Katětov-maximal extensions under 𝔟 = 𝔠
+
+[Guzmán, Theorem 55](https://doi.org/10.1017/jsl.2023.25): `tight_katetov_generic` extends every infinite AD family of size < 𝔠 to a tight Katětov-maximal MAD family. Generic existence means extension of each small seed, not forcing genericity. Maximality means every MAD ideal above the result reduces back, not that the result lies above all MAD ideals.
+
+In `tight_katetov_extension`, `Orbit.tight_orbit_extension` supplies the family with all generator pullbacks. The criterion `uniform_of_generator_maps` yields uniformity on the actual positive restrictions, then `Tight.maximal_iff_uniform` yields maximality. The same family has size 𝔠, is completely separable and supplies one member inside the union meeting every row of a countable positive list infinitely often. Theorem `Orbit.Covers.uniform` gives the separate orbit criterion of Lemma 54.
 
 ### Functions, spectrum and topology
 

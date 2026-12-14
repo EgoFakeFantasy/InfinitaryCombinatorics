@@ -20,6 +20,7 @@ import InfinitaryCombinatorics.MAD.KatetovMaximal
 import InfinitaryCombinatorics.MAD.OrbitFamily
 import InfinitaryCombinatorics.MAD.OrbitExtension
 import InfinitaryCombinatorics.MAD.OrbitConstruction
+import InfinitaryCombinatorics.MAD.KatetovGeneric
 import InfinitaryCombinatorics.Forcing.CohenMad
 import InfinitaryCombinatorics.Forcing.CohenRelative
 import InfinitaryCombinatorics.Forcing.Iteration

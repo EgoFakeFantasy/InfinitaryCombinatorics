@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-12-14T04:44:09.8795484Z",
+  "checked_at_utc": "2026-12-14T04:45:53.8658222Z",
   "lean_toolchain": "leanprover/lean4:v4.30.0",
   "mathlib_revision": "c5ea00351c28e24afc9f0f84379aa41082b1188f",
   "build": "passed",
@@ -7,9 +7,9 @@
   "unfolded_R0_statements": "passed",
   "formalization_statements": "passed",
   "axiom_audit": "passed",
-  "declarations": 5318,
-  "theorem_constants": 3846,
-  "library_modules": 378,
+  "declarations": 5322,
+  "theorem_constants": 3850,
+  "library_modules": 379,
   "permitted_axioms": [
     "propext",
     "Classical.choice",
@@ -19,11 +19,11 @@
   "whitespace_scan": "passed",
   "module_coverage": "passed",
   "base_import_isolation": "passed",
-  "base_modules": 301,
+  "base_modules": 302,
   "R0_snapshot_hashes": "unchanged",
   "source_hashes": [
     {
-      "sha256": "018b001483e1c74a8598abe98299f33dd7063c2f43761e7a03b528e4464552c6",
+      "sha256": "4f0022d5e66c4ba8be064d42ab217f307f5cab43f8d36349829441b4c4e0c130",
       "path": "Audit.lean"
     },
     {
@@ -31,7 +31,7 @@
       "path": "CheckFormalizations.lean"
     },
     {
-      "sha256": "d312559f1bbc869c325bd305f102bf779d04bd0216aa1e3c75d1dda104931594",
+      "sha256": "76febba2b7571729a4090a531228fa7ca06a32ea76578e721065e3353d164bf3",
       "path": "Examples.lean"
     },
     {
@@ -163,7 +163,7 @@
       "path": "Formalizations/Roitman/NonFI.lean"
     },
     {
-      "sha256": "62e4da1ead51c81c4f57c3789ba74c85e75f536c5a1adfd0c773802da9bf1085",
+      "sha256": "a4058bfcb3e2a7be82fbef86fbf2ab8b85311686f6dd27ee9f9306a7d4c97d15",
       "path": "InfinitaryCombinatorics.lean"
     },
     {
@@ -861,6 +861,10 @@
     {
       "sha256": "bc13b338b2714322bfe07bc2175e5dd9afb8456e73b72047cafc268f55a8eda3",
       "path": "InfinitaryCombinatorics/MAD/Katetov.lean"
+    },
+    {
+      "sha256": "3ac832ad61d954e01bdda7947ce8b71d697e3ecc610252048f31c2ddacbac340",
+      "path": "InfinitaryCombinatorics/MAD/KatetovGeneric.lean"
     },
     {
       "sha256": "b6cb5769e42b54989511f690a08605305437d6572201e40700ecfde5fcfda52a",

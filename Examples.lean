@@ -468,6 +468,25 @@ example (h : boundingNumber = 𝔠) :
   exact ⟨D,cs,hr⟩
 
 end OrbitRecursionConsumers
+section GenericKatetovConsumers
+open MADTheory SetIdeal Invariants
+
+example (h : boundingNumber = 𝔠) (A : Set (Set ℕ)) (ha : R0.AlmostDisjoint A)
+    (hc : #A < 𝔠) :
+    ∃ D, A ⊆ D ∧ Tight D ∧ MAD D ∧ ∀ B : Set (Set ℕ), MAD B →
+      (∃ f : ℕ → ℕ, ∀ s, InIdeal D s → InIdeal B (f ⁻¹' s)) →
+      ∃ g : ℕ → ℕ, ∀ s, InIdeal B s → InIdeal D (g ⁻¹' s) :=
+  tight_katetov_generic h A ha hc
+
+example (h : boundingNumber = 𝔠) (A : Set (Set ℕ)) (ha : R0.AlmostDisjoint A)
+    (hc : #A < 𝔠) :
+    ∃ D, A ⊆ D ∧ Tight D ∧ #D = 𝔠 ∧ CompletelySeparable D ∧ KatetovMaximal D ∧
+      ∀ s, ¬ InIdeal D s →
+        Katetov (generatedIdeal (traceFamily D s)) (generatedIdeal D) := by
+  obtain ⟨D,had,_,hd,hcs,ht,hu,hk,_⟩ := tight_katetov_extension h ha hc
+  exact ⟨D,had,ht,hd,hcs,hk,hu.2⟩
+
+end GenericKatetovConsumers
 section MadConstructions
 open MADTheory Invariants
 
