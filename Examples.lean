@@ -3186,6 +3186,21 @@ example (h : R0.splittingNumber ≤ boundingNumber) :
 
 end NoKatetovTopConsumers
 
+example {F : Set (ℕ → ℕ)} (h : MADTheory.TightED F) :
+    MADTheory.VanDouwen F ∧ ¬ MeasureTheory.AnalyticSet F :=
+  ⟨h.stronglyMADED.vanDouwen, h.stronglyMADED.not_analytic⟩
+
+example {F : Set (ℕ → ℕ)} (h : MADTheory.TightED F) {ι : Type} [Countable ι]
+    (v : ι → Set (ℕ × ℕ)) (hyp : ∀ i, MADTheory.EDTrees.TailEscapes F (v i)) :
+    ∃ g ∈ F, ∀ i N, ∃ n ≥ N, (n, g n) ∈ v i :=
+  h.stronglyMADED.relations v hyp
+
+example (ma : MADTheory.EDMartin.SigmaCenteredMA) :
+    ∃ D : Set (ℕ → ℕ), #D = 𝔠 ∧ MADTheory.TightED D ∧ Invariants.MaximalED D := by
+  obtain ⟨D,_,size,h⟩ := MADTheory.tightED_of_martin (F := ∅) ma
+    (by simp) (by simpa using (aleph0_pos.trans aleph0_lt_continuum :
+      (0 : Cardinal.{0}) < 𝔠))
+  exact ⟨D,size,h,h.maximal⟩
 section MadConstructions
 open MADTheory Invariants
 

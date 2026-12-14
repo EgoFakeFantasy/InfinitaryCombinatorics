@@ -329,6 +329,12 @@ Boolean 覆盖不必是逐点覆盖；每一层漏掉的点单独证为至多可
 - `KatetovDiagonal` 直接处理全函数。若旧小集尚不能击败 f，删去任意有限多个 B 成员后，余集的像必为旧理想正集。在一个无限正交子集上取截面，以 B 的极大性得到未删成员，其像仍正。因此有无穷多个这样的成员。列构造加进一个新成员，命中其中无穷多行各无穷次；原像有无穷多无穷迹，不能 B-小。
 - `NoKatetovTop` 复用弱 tight 的标记递归。至多 𝔠 个指定目标与所有函数配对后仍可一同安排。这里不假设所有函数单射，也没有形式化定理 27 的一般偏序假设或 𝔟 < 𝔰 的情形。
 
+### 函数族的树紧性
+
+- [EDTree](../InfinitaryCombinatorics/MAD/EDTree.lean) 按 [Fischer–Switzer，定义 2.1–2.2 与命题 2.3](https://arxiv.org/pdf/2104.11291#page=5) 定义树紧的最终不同族：同一旧函数在每棵正的无叶树上，从任一节点都能严格延长并在新坐标上命中。证明它等价于 Raghavan 的强 MAD 函数族，特别地蕴含极大。这里并不把“树理想”当作对并封闭的理想。
+- 等价的关系测试需要避开有限个函数图和有限多列。先在树上向下移动到指定长度，才能从“除有限多个点对外不被覆盖”推出新坐标命中。对图加列的普通集合族，推出理想意义的 tight，不主张该推论反向成立。
+- [EDTreeMartin](../InfinitaryCombinatorics/MAD/EDTreeMartin.lean) 给出[定理 2.4](https://arxiv.org/pdf/2104.11291#page=6) 的原量词：在 MA(σ-中心) 或 CH 下，每个势小于连续统的最终不同族都能扩张为势为连续统的树紧族。实际证明只需 𝔟 = 𝔠，复用已有的强 MAD 扩张。这里仅用对偶 Mathias–Příkrý 偏序证明 MA(σ-中心) ⇒ 𝔭 = 𝔠，不用 Bell 逆向或新力迫模型。
+
 ### 函数、谱与拓扑
 
 - [van Douwen 族](../InfinitaryCombinatorics/MAD/VanDouwen.lean) 在无额外基数假设下构造大小为 𝔠 的两两最终不同函数族。用未使用的函数作为储备，每步处理一个无穷定义域上的部分函数。[Graphs](../InfinitaryCombinatorics/MAD/Graphs.lean) 给出真正的子类型定义域表述，并证明加入竖列后函数图像构成 MAD 当且仅当原族满足 van Douwen 条件。
@@ -698,6 +704,12 @@ The proof follows [Schrittesser, §§2–3](https://arxiv.org/pdf/1703.01806#pag
 
 - `KatetovDiagonal` deals directly with total maps. If the old small sets do not yet refute f, the image after deleting any finite union of B-members must be positive. Choose a section over an infinite orthogonal subset of this image and apply maximality of B. This gives an unremoved B-member with positive image, hence infinitely many such rows. The column argument adds one generator hitting infinitely many of those rows infinitely often. Its preimage has infinitely many infinite traces and cannot be B-small.
 - `NoKatetovTop` uses weak tightness bookkeeping: a list of at most 𝔠 target families paired with all maps still fits the schedule. No injectivity restriction on the maps, no general forcing hypothesis of Theorem 27 and no conclusion for 𝔟 < 𝔰.
+
+### Tree tightness for families of functions
+
+- [EDTree](../InfinitaryCombinatorics/MAD/EDTree.lean) uses [Fischer–Switzer, Definitions 2.1–2.2 and Proposition 2.3](https://arxiv.org/pdf/2104.11291#page=5): one old function densely diagonalizes all the positive pruned trees, matching at a **new** coordinate above every node. It proves equivalence with Raghavan's strong MAD property for functions, in particular maximality. No closure under unions is assumed for the “tree ideal”.
+- The equivalent test by countably many relations excludes finite unions of graphs **and columns**. Descend in each tree before using the finite exceptional set of pairs; a large supply of values at just one coordinate would not suffice. The associated graph-plus-columns family is tight in the ordinary set-ideal sense; no converse to that last implication is claimed.
+- [EDTreeMartin](../InfinitaryCombinatorics/MAD/EDTreeMartin.lean) gives the full conclusion of [Theorem 2.4](https://arxiv.org/pdf/2104.11291#page=6) under MA(σ-centered) or CH. Every ED seed of size less than the continuum extends to a tree-tight ED family of size continuum. The proof only needs 𝔟 = 𝔠 via the existing strong MAD extension. The directed-set Martin principle implies 𝔭 = 𝔠 using the dual Mathias–Příkrý order; we use neither Bell's converse nor a generic-extension construction.
 
 ### Functions, spectrum and topology
 

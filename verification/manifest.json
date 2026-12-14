@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-12-14T09:52:08.4431168Z",
+  "checked_at_utc": "2026-12-14T10:26:49.1323354Z",
   "lean_toolchain": "leanprover/lean4:v4.30.0",
   "mathlib_revision": "c5ea00351c28e24afc9f0f84379aa41082b1188f",
   "build": "passed",
@@ -7,9 +7,9 @@
   "unfolded_R0_statements": "passed",
   "formalization_statements": "passed",
   "axiom_audit": "passed",
-  "declarations": 8698,
-  "theorem_constants": 6338,
-  "library_modules": 666,
+  "declarations": 8739,
+  "theorem_constants": 6369,
+  "library_modules": 668,
   "permitted_axioms": [
     "propext",
     "Classical.choice",
@@ -19,11 +19,11 @@
   "whitespace_scan": "passed",
   "module_coverage": "passed",
   "base_import_isolation": "passed",
-  "base_modules": 589,
+  "base_modules": 591,
   "R0_snapshot_hashes": "unchanged",
   "source_hashes": [
     {
-      "sha256": "2db7f7eed4f5445137a2523fa2841070c8bedfa73751909e1964293f4e7b8377",
+      "sha256": "fb1844889577e82aed3fd36aee37d31fe3201d27f4965280cb078b75b07ee96e",
       "path": "Audit.lean"
     },
     {
@@ -31,7 +31,7 @@
       "path": "CheckFormalizations.lean"
     },
     {
-      "sha256": "b05302896c84aec590310991ff8d235a31f731e456553951c3e811feb96c1e30",
+      "sha256": "fe3c008a42f626ca0c7cdeff320d5b27f5ff3dcd01fe0705e9d7f7b62b659ae6",
       "path": "Examples.lean"
     },
     {
@@ -163,7 +163,7 @@
       "path": "Formalizations/Roitman/NonFI.lean"
     },
     {
-      "sha256": "7be4b93099db31c15c470c77060347771cd8df2910b224d63ea36a714729457b",
+      "sha256": "8262baef0159e3e1bcb8b3cbcec4a16c72620c80451054aa0ebbf628cc68b431",
       "path": "InfinitaryCombinatorics.lean"
     },
     {
@@ -1321,6 +1321,14 @@
     {
       "sha256": "8be88ec101db6370812bfe579b3817ac5ea490f5b589e19815c02e4ded7df0b1",
       "path": "InfinitaryCombinatorics/MAD/EDTrace.lean"
+    },
+    {
+      "sha256": "0899e1471344711d5124c0b9976f587c4514d35b10cf09b25dd00500b5af2f63",
+      "path": "InfinitaryCombinatorics/MAD/EDTree.lean"
+    },
+    {
+      "sha256": "046f7b2dcac60d55fc0d989582d44caaf3e0358673fed8269458fc18fb29d8b5",
+      "path": "InfinitaryCombinatorics/MAD/EDTreeMartin.lean"
     },
     {
       "sha256": "e66fe5d3cb076a4e3682504ab3a0ad822efdc3278205b0d8a7656b6a13b0c038",
