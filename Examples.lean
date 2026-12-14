@@ -3202,6 +3202,28 @@ example {J : SetIdeal ℕ} (hj : J.Admissible) (hu : J.IsUltrafilterDual)
     hu (infiniteValue_iff.mpr hi).ge (fun a ha => (hm a ha).ge))
 
 end PositiveReservoirs
+section PositiveMaster
+open Forcing MADTheory
+
+example {A : Set (Set ℕ)} (h : MAD A) :
+    CCC (MadMathias.Poset A univ) ∧
+    ProperOnClub (HappyMathias.Condition (generatedIdeal A)) ∧
+      ¬ CCC (HappyMathias.Condition (generatedIdeal A)) :=
+  ⟨(MadMathias.sigmaCentered A univ).sigmaLinked.knaster.ccc,
+    HappyMathias.proper_not_ccc h.1⟩
+
+end PositiveMaster
+
+section HappyRapid
+open Forcing Forcing.HappyMathias MADTheory
+
+example {A : Set (Set ℕ)} (h : MAD A) {B : Type} [CompleteBooleanAlgebra B]
+    (x y : ℕ → B) {b : B} (g : b ≤ genericValue (generatedIdeal A) y)
+    (i : b ≤ infiniteValue x) (s : b ≤ subsetValue x y) :
+    ∃ v : ℕ → ℕ → B, PartitionName v ∧ ∀ f, b ≤ leStar (checkName B f) v :=
+  (rapid_subsets (generated_happy h.1) g i s).2
+
+end HappyRapid
 section MadConstructions
 open MADTheory Invariants
 

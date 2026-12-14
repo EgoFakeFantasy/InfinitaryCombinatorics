@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-12-14T17:47:23.9455646Z",
+  "checked_at_utc": "2026-12-14T17:54:34.5075835Z",
   "lean_toolchain": "leanprover/lean4:v4.30.0",
   "mathlib_revision": "c5ea00351c28e24afc9f0f84379aa41082b1188f",
   "build": "passed",
@@ -7,9 +7,9 @@
   "unfolded_R0_statements": "passed",
   "formalization_statements": "passed",
   "axiom_audit": "passed",
-  "declarations": 8745,
-  "theorem_constants": 6377,
-  "library_modules": 670,
+  "declarations": 8765,
+  "theorem_constants": 6393,
+  "library_modules": 673,
   "permitted_axioms": [
     "propext",
     "Classical.choice",
@@ -19,11 +19,11 @@
   "whitespace_scan": "passed",
   "module_coverage": "passed",
   "base_import_isolation": "passed",
-  "base_modules": 593,
+  "base_modules": 596,
   "R0_snapshot_hashes": "unchanged",
   "source_hashes": [
     {
-      "sha256": "03df2dea023010f1c04c8a8b59f28fe2be671d8b61f48dad9bb545715168ba37",
+      "sha256": "3a52334c62e3dbf2fa34427af5b4636d718e7cc8ad03700879e7c69da73bbf19",
       "path": "Audit.lean"
     },
     {
@@ -31,7 +31,7 @@
       "path": "CheckFormalizations.lean"
     },
     {
-      "sha256": "0b11c5c77f2b0f987786a0caedcdb22219f2c56df838389d48853be78ca9c57a",
+      "sha256": "bcff8b42f2e1b02d3f4745c12263ded01a0dd55bc91ef5de3fb0d6939d7b7088",
       "path": "Examples.lean"
     },
     {
@@ -163,7 +163,7 @@
       "path": "Formalizations/Roitman/NonFI.lean"
     },
     {
-      "sha256": "4e5421cf188f0fc9cc268813c1c5aa9076840354148c1071ba96554b35c51e92",
+      "sha256": "8588fe86c27ed4f498ab081bc4a568b60af5d475acbe5a615ad206ba07c44d1d",
       "path": "InfinitaryCombinatorics.lean"
     },
     {
@@ -503,8 +503,20 @@
       "path": "InfinitaryCombinatorics/Forcing/HappyGeneric.lean"
     },
     {
+      "sha256": "eb9685b61872690397fb3c282de1615d7683eb85202d751c8b044ab931322f2d",
+      "path": "InfinitaryCombinatorics/Forcing/HappyProper.lean"
+    },
+    {
+      "sha256": "2cd0a77b81128a555bca37f3cc29850385bd59769604000af41404c2ca563e71",
+      "path": "InfinitaryCombinatorics/Forcing/HappyRapid.lean"
+    },
+    {
       "sha256": "04e1dbb3ababb50eac0737955d71d75733a61fffa67714ca3246096c012a78b8",
       "path": "InfinitaryCombinatorics/Forcing/HappyReading.lean"
+    },
+    {
+      "sha256": "493abc5196f74ff3a5c9099cac99c30e79553b714b531c414d25e9936456f3e6",
+      "path": "InfinitaryCombinatorics/Forcing/HappyWidth.lean"
     },
     {
       "sha256": "5a29184ee3a8a350444f2316ea17c3144b6cac8be6e5635cc8a47fc741e7cd1c",

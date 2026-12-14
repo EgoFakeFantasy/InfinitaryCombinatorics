@@ -346,6 +346,10 @@ Boolean 覆盖不必是逐点覆盖；每一层漏掉的点单独证为至多可
 
 [Mathias 原文 §2](https://people.math.wisc.edu/~awmille1/old/m873-09/bib/mathias-happy.pdf#page=14) 的 2.0、2.3、2.5、2.9 在 Ramsey 超滤下叙述。这里取现有 Mathias 偏序中储备为正集的子序。在任意 happy 正族下，保留完整茎即可决定任一布尔值；在任意本层完备布尔代数及同一条件下，泛名字的任意无限子名字仍泛。证明通过逐个有限前缀处理可能的新实数，并核对所有稠密集和向下封闭稠密集的两种定义等价。只有在超滤情形才用伪交给出泛性的充要条件。对 MAD 生成理想的应用保留同一偏序和同一族，不使用超滤假设。
 
+### MAD 正储备：真性与每个条件下的连续统反链
+
+把[有限前缀捕捉](https://people.math.wisc.edu/~awmille1/old/m873-09/bib/mathias-happy.pdf#page=14)加强到同一正储备上所有最大元落在其中的茎。每个稠密集只需可数见证，经对角化得到项目原有 ProperOnClub 意义的真性。若理想由任意无限 AD 族生成，在每个条件下都能取到与原茎相同且两两不相容的连续统个条件。例子把这条结论与同族对偶滤子序的 ccc 逐项对比，不涉及迭代或建模。 对同一 Shelah–Steprāns AD 族，两种力迫都破坏极大性；正集一侧会加未分裂实数和支配实数，对偶一侧由 Chodounský–Guzmán 命题 70 两者均不加。Forcing.HappyMathias.rapid_subsets 还给出任意布尔条件上无限子名字的相应结论。
+
 ### 非空闭集的 Vietoris 超空间
 
 - [Vietoris](../InfinitaryCombinatorics/MAD/Vietoris.lean) → [PsiBlocks](../InfinitaryCombinatorics/MAD/PsiBlocks.lean) → [VietorisTrace](../InfinitaryCombinatorics/MAD/VietorisTrace.lean) → [VietorisDiagonal](../InfinitaryCombinatorics/MAD/VietorisDiagonal.lean)。`Exp X` 采用 mathlib 幂集 Vietoris 拓扑诱导的子空间拓扑，对象为全部非空闭集，不限紧集。`Pseudocompact` 要求每个连续实函数有界。
@@ -718,6 +722,10 @@ The proof follows [Schrittesser, §§2–3](https://arxiv.org/pdf/1703.01806#pag
 ### Happy families and Mathias names
 
 [Mathias, Happy families, §2, Propositions 2.3 and 2.9, Corollary 2.5 and Theorem 2.0](https://people.math.wisc.edu/~awmille1/old/m873-09/bib/mathias-happy.pdf#page=14). Restrict the existing Mathias order to positive reservoirs. For a happy coideal prove exact capture, decision of every Boolean value with the same stem, and hereditary genericity. In **any** complete Boolean algebra of the indicated universe and below the same condition, an infinite subname of a dense-set generic name satisfies all ground dense sets. A finite-pattern argument avoids reducing names to old subsets. For a Ramsey ultrafilter also prove the converse criterion by almost inclusion in every ground member. The MAD instance uses the coideal conclusions, not the ultrafilter criterion. This is Boolean-name semantics in the present foundations, not a construction of transitive models under weak choice.
+
+### Properness and width for MAD reservoirs
+
+Use the front construction for the positive-reservoir order, not the dual filter. Compare [Mathias, §2](https://people.math.wisc.edu/~awmille1/old/m873-09/bib/mathias-happy.pdf#page=14) for capture. A single positive pool gives fronts for all stems whose maximum is in the pool. A countable set of witnesses suffices for each dense requirement. Taking a happy diagonal yields properness in the repository's ProperOnClub sense. Below **every** condition for an infinite AD family, build continuum many pairwise incompatible conditions with the same stem via positive splitting and diagonalization. The example checks the contrast with the original σ-centered dual-filter order on the very same family. No iteration or generic model separation is asserted. Compare Forcing.HappyMathias.contrast with Chodounský–Guzmán, Proposition 70: both orders destroy the same Shelah–Steprāns MAD family. Only the positive-reservoir side adds an unsplit real and a dominating real. See rapid_subsets for each infinite subname on the same Boolean piece.
 
 ### Vietoris hyperspaces of nonempty closed sets
 
