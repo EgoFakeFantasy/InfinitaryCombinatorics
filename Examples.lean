@@ -3211,6 +3211,12 @@ example {X : Type} [MeasurableSpace X] (μ : MeasureTheory.Measure X)
   Random.square_preserves_mad h (le_top.trans hv) (fun a m => iInf_le _ (⟨a,m⟩ : A))
 
 end SquareRandomSacks
+open Forcing MADTheory in
+example (ch : (𝔠 : Cardinal.{0}) = ℵ₁) :
+    ∃ A : Set (Set ℕ), MAD A ∧ SetIdeal.StronglyTight (generatedIdeal A) ∧
+      ∃ x : ℕ → Random.Algebra, InfiniteName x ∧ (⨅ a : A, finiteOn x a.val) = ⊤ := by
+  obtain ⟨A,mad,strong,_,inf,avoid,_⟩ := strong_random_ch ch
+  exact ⟨A,mad,strong,Random.Harmonic.name,inf,avoid⟩
 section MadConstructions
 open MADTheory Invariants
 

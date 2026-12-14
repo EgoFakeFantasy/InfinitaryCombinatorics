@@ -350,6 +350,12 @@ Boolean 覆盖不必是逐点覆盖；每一层漏掉的点单独证为至多可
 
 [MadExhaustion](../InfinitaryCombinatorics/Forcing/MadExhaustion.lean)、[RandomNoP](../InfinitaryCombinatorics/Forcing/RandomNoP.lean)、[SacksNoP](../InfinitaryCombinatorics/Forcing/SacksNoP.lean) 证明 [BGHR 命题 30(3–4)](https://arxiv.org/pdf/2206.14936#page=11) 的随机与 Sacks 情形。有限测度代数中的破坏名字给出下半连续次测度，并使其耗尽理想成为真的解析 P-理想扩张。Sacks 迹的单射标号把破坏见证送入固定无原子 Cantor 概率代数。证明并不假设可数访问迹理想本身为 Borel，也没有迭代保持结论。
 
+### 高 P 理想内的强紧族和随机力迫反例
+
+[Brendle–Guzmán–Hrušák–Raghavan， 引理 49 与命题 50](https://arxiv.org/pdf/2206.14936#page=16)。
+`MADTheory.strong_extension_inside` 在 𝔟 = 𝔠 下保留给定高 P 理想中大小小于 𝔠 的无限 AD 族，在同一理想中扩张为强紧且完全可分的 MAD 族。先用强检验的稀疏化引理再取 P 上界，不能逐行任意稀疏化。
+`Forcing.Random.Harmonic.name` 从库中已有概率律的公平行读取二进前缀。在第 n 个倍增区间中选中 k 的概率不超过 2/(k+1)，故对每个原有调和可和集分别应用第一 Borel–Cantelli 引理。`MADTheory.strong_random_ch` 给出原命题的 CH 特例，包含顶真值破坏与真 Fσ 理想包络，不含迭代结论。
+
 ### 非空闭集的 Vietoris 超空间
 
 - [Vietoris](../InfinitaryCombinatorics/MAD/Vietoris.lean) → [PsiBlocks](../InfinitaryCombinatorics/MAD/PsiBlocks.lean) → [VietorisTrace](../InfinitaryCombinatorics/MAD/VietorisTrace.lean) → [VietorisDiagonal](../InfinitaryCombinatorics/MAD/VietorisDiagonal.lean)。`Exp X` 采用 mathlib 幂集 Vietoris 拓扑诱导的子空间拓扑，对象为全部非空闭集，不限紧集。`Pseudocompact` 要求每个连续实函数有界。
@@ -726,6 +732,12 @@ The proof follows [Schrittesser, §§2–3](https://arxiv.org/pdf/1703.01806#pag
 ### Random forcing, Sacks forcing and analytic P-ideals
 
 [Brendle–Guzmán–Hrušák–Raghavan, Proposition 30(3–4), random and Sacks parts](https://arxiv.org/pdf/2206.14936#page=11). A destructive name below p in any finite measure algebra gives a lower semicontinuous submeasure by taking the measure of the union of its events restricted to p. Its exhaustive ideal is proper and contains the ground ideal. This rules out destruction for not-P, even for the Borel-only square obstruction. The existing injective Sacks reduction produces a destructive name for the fixed atomless Cantor probability; infinite visits to each small set occur only on countably many paths. Thus random preservation implies Sacks preservation here, without assuming the Sacks trace ideal Borel. Single-step statements, no proper iteration or determinacy theorem.
+
+### Strong tightness inside tall P-ideals
+
+[Brendle–Guzmán–Hrušák–Raghavan, Lemma 49 and Proposition 50](https://arxiv.org/pdf/2206.14936#page=16).
+`MADTheory.strong_extension_inside` uses 𝔟 = 𝔠 and preserves any given infinite AD seed of size below 𝔠 inside a tall P-ideal. It yields strong tightness and complete separability of the same family. Thin the test rows first; arbitrary individual thinnings need not be strong tests.
+`Forcing.Random.Harmonic.name` uses the fair row of the library law. For k in the nth dyadic interval its membership probability is at most 2/(k+1). First Borel–Cantelli then applies to each old harmonically summable set. `MADTheory.strong_random_ch` exhibits the CH instance, including destruction with Boolean value top and a proper Fσ envelope. No iteration conclusion.
 
 ### Vietoris hyperspaces of nonempty closed sets
 
