@@ -844,3 +844,27 @@ example {I : Type} (size : #I = 𝔠) (bc : Invariants.boundingNumber = 𝔠) :
     Random.Product.mad size bc⟩
 
 end BoundingMadConsumers
+
+section RelativeGoodConsumers
+open InfinitaryCombinatorics.Forcing
+variable {A B : Type} [CompleteBooleanAlgebra A] [CompleteBooleanAlgebra B]
+
+example {I : Type} (e : CompleteLatticeHom A (Random.Product.Algebra I)) :
+    RelativeGood (D := fun _ => ℕ) (E := fun _ => ℕ) (fun _ => (· ≤ ·)) ℵ₁ e :=
+  ((Random.bounding (Random.Product.prob I)).relative e).good
+    (Random.ccc _).completion aleph0_lt_aleph_one
+
+example {I : Type} (big : ℵ₁ ≤ #I) (pow : #I ^ ℵ₀ = #I)
+    {e : CompleteLatticeHom (Cohen.Algebra I) B} (rel : RelativeBounding e)
+    (cc : ChainCondition ℵ₁ B) :
+    BoundingValue PartitionName PartitionName (leStar (B := B)) ℵ₁ ∧
+    DominatingValue PartitionName PartitionName (leStar (B := B)) #I :=
+  ⟨rel.bounding_value cc (Cohen.bounding big),
+    rel.dominating_value cc (Cohen.dominating big pow)⟩
+
+example [Nontrivial B] {e : CompleteLatticeHom A B} {P : Set B} (d : DenseOver e P)
+    (small : P.Countable) (h : ℕ → ℕ) :
+    RelativeGood (avoided h) ℵ₁ e :=
+  d.relative_good (lt_aleph_one_iff.mpr (le_aleph0_iff_set_countable.mpr small)) _
+
+end RelativeGoodConsumers
