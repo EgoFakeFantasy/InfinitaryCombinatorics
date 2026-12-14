@@ -19,7 +19,8 @@ roots = ["SupportBound", "NamedStep", "RealTrace", "Reading", "CountableSupport"
   "MillerHomogeneous", "MillerReaping", "MillerBase", "MillerPPoint",
   "CountableTower", "CHTower", "CHPPoint", "PPointSentence",
   "CheckedTable", "CheckedInduction", "CheckedZero", "CheckedIteration", "MillerIterationValues",
-  "PPointDiagonal", "PPointLevels", "PPointReflection", "PPointLift", "PPointMaster"]
+  "PPointDiagonal", "PPointLevels", "PPointReflection", "PPointLift", "PPointMaster",
+  "RowQuotient", "QuotientBits", "QuotientTransfer", "QuotientApproximation", "QuotientSides"]
 
 [[require]]
 name = "YesMetaZFC"
