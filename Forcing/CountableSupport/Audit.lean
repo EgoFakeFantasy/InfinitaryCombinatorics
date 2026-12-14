@@ -27,6 +27,7 @@ import OmegaSplitLimit
 import MillerReaping
 import MillerPPoint
 import PPointSentence
+import MillerIterationValues
 import Lean
 
 open InfinitaryCombinatorics.CountableSupport
@@ -184,6 +185,15 @@ open InfinitaryCombinatorics.CountableSupport
 #print axioms PPoint.tower
 #print axioms PPoint.of_ch
 #print axioms Values.derives_chBase
+#print axioms Miller.checked_truth
+#print axioms Miller.checked_induction
+#print axioms Miller.checked_zero
+#print axioms Miller.checked_iteration
+#print axioms Miller.finite_preservation
+#print axioms Miller.omega_split_iteration
+#print axioms Miller.pbase_iteration
+#print axioms Miller.pbase_of_limit_decisions
+#print axioms Miller.values_of_countable_steps
 #print axioms prefix_model
 #print axioms PrefixMap.factor
 #print axioms Reads.union_of_prefixes

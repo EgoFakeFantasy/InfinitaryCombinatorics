@@ -260,3 +260,13 @@ Under ground CH, `Miller.prefix_values` proves 𝔟 = 𝔰 = 𝔯 = 𝔡 = 𝔠 
 [CountableTower](CountableTower.lean) constructs an infinite pseudointersection for a countable chain modulo finite. [CHTower](CHTower.lean) uses YesMetaZFC’s internal recursion to decide an enumeration of all reals along ω₁. [CHPPoint](CHPPoint.lean) bounds the indices of every countable subfamily by regularity. The upward closure modulo finite gives the required base. [PPointSentence](PPointSentence.lean) proves the membership-language implication `Values.derives_chBase` in Project ZFC. This supplies the initial base for Miller preservation. Preservation at limits of countable cofinality remains open in this development.
 
 [CountableTower](CountableTower.lean) 为模有限可数链构造无限伪交。[CHTower](CHTower.lean) 用 YesMetaZFC 的内部递归沿 ω₁ 依次判定枚举中的每个实数。[CHPPoint](CHPPoint.lean) 用正则性给出每个可数子族的指标上界，再取模有限向上闭包得到所需的基。[PPointSentence](PPointSentence.lean) 在 Project ZFC 中证明了成员关系语言的蕴涵 `Values.derives_chBase`。这给出了 Miller 保持证明的初始基。可数共尾极限处的保持仍待证明。
+
+## Internal induction over prefixes / 前缀的内部归纳
+
+[CheckedTable](CheckedTable.lean) uses YesMetaZFC’s forcing translation and truth lemma for a fixed two-parameter formula. [CheckedInduction](CheckedInduction.lean) reads the ground table of forcing decisions against the final generic. Separation in the final extension then supports ordinal induction over all earlier rows, including externally ill-founded systems. [CheckedZero](CheckedZero.lean) applies the upstream trivial-forcing isomorphism at zero.
+
+[CheckedIteration](CheckedIteration.lean) proves preservation of the original ω-splitting family and P-point base at every internally finite Miller cut without CH. For arbitrary lengths, the induction discharges zero, successor and all limits where countable subsets are bounded. [MillerIterationValues](MillerIterationValues.lean) combines this with CH at the ground and the long-model cardinal calculation. **Conditional** `Miller.values_of_countable_steps` still needs two proofs at limits of cofinality ω below ω₂. One old splitter must handle every row of each new sequence, and a member of the old base must decide each new real. Both steps may assume preservation at every strict prefix of the given generic.
+
+[CheckedTable](CheckedTable.lean) 对固定的双参数公式复用 YesMetaZFC 的力迫翻译和真值引理。[CheckedInduction](CheckedInduction.lean) 用最终泛型滤子读取地模型里的力迫判定表，在最终扩张中通过分离实现对较早阶段的序数归纳，允许迭代在外部看来非良基。[CheckedZero](CheckedZero.lean) 在零阶段调用上游平凡力迫同构。
+
+[CheckedIteration](CheckedIteration.lean) 在不假定 CH 的条件下证明，任意内部有限长的 Miller 前缀保持原来的 ω-分裂族和 P 点基。一般长度的归纳已处理零、后继及所有可数子集有界的极限。[MillerIterationValues](MillerIterationValues.lean) 将其与地模型 CH 和长迭代基数计算结合。**条件性结论** `Miller.values_of_countable_steps` 仍需证明 ω₂ 以下共尾性为 ω 的极限处的两项性质。每个新序列的所有行都要由同一个旧分裂集分裂，每个新实数都要被旧基的一个成员判定。两项都可使用给定泛型的每个严格前缀上的保持性。

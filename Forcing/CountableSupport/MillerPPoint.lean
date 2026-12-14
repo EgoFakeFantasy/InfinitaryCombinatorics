@@ -102,24 +102,23 @@ end Miller
 /-- At uncountable cofinality the decision for each new real is
 obtained in an earlier quotient. The pseudointersections come
 directly from proper covering at the terminal row. -/
-theorem pbase_limit {β F K δ} {n} {φ : BinarySchema (n+4)} {ρ : Env M n} {cf}
+theorem pbase_limit_bounded {β F K δ} {n} {φ : BinarySchema (n+4)} {ρ : Env M n}
     (hw : M.IsOmega ω) (rule : Row_rule_d pairs true ω φ ρ) (pr : Row_pr_rule_d pairs φ ρ)
     (it : Row_iteration_d pairs true ω b φ ρ δ F K)
-    (hc : M.IsCofinality pairs cf β) (large : M.mem ω cf)
+    (lim : BoundedLimit Z ω β)
     (ha : Entry_d M β A F) (ht : Entry_d M β T K) (gen : Generic_d M A T A G)
     (base : PBase_d pairs ω D)
     (cofinal : ∀ α, M.mem α β → ∃ a B R, M.mem a β ∧ M.MemberSubset α a ∧
       Entry_d M a B F ∧ Entry_d M a R K ∧
       Miller.CheckedAt Z (fun _ C => PBase_d (pairing C)) ω D b B R (fun p => M.mem p B ∧ G p)) :
     Miller.CheckedAt Z (fun _ C => PBase_d (pairing C)) ω D b A T G := by
-  obtain_dep ⟨_, seq⟩ := hc.hasCofinalSequence
-  have ord := seq.isLimitOrdinal.1
+  have ord := lim.1.1
   have st := it.1.stages β A T ha ht
   have proper := row_iteration_proper_l Z hw rule pr it β A T ha ht
   obtain_dep ⟨p, hp⟩ := gen.inhabited
   have gb := gen.upward p b hp st.base (st.top p (gen.proper p hp).1)
   have count : M.CardinalLessOrEqual pairs ω ω := ZF.exists_inclusionInjection zf pairs (fun _ h => h)
-  obtain_dep ⟨ez, e, chk, full, inj, _, read⟩ := read_subsets Z hw count rule pr it hc large ha ht gen
+  obtain_dep ⟨ez, e, chk, full, inj, _, read⟩ := read_subsets_bounded Z hw count rule pr it lim ha ht gen
   refine ⟨ez, e, chk, pbase_of_decisions Z hw base st.order proper gen gb ez e chk full inj ?_⟩
   intro Y sub
   obtain_dep ⟨α, C, L, r, hα, hC, hL, _, nr, val⟩ := read Y sub
@@ -137,5 +136,17 @@ theorem pbase_limit {β F K δ} {n} {φ : BinarySchema (n+4)} {ρ : Env M n} {cf
   obtain_dep ⟨X, xd, mono⟩ := good.2.1 y ((subset_iff j h.injective h.full).mp sub)
   rw [← same, ← comm D]
   exact ⟨j X, (image_member_l j h.injective h.full).mpr xd, mono_image j h.injective h.full mono⟩
+
+theorem pbase_limit {β F K δ} {n} {φ : BinarySchema (n+4)} {ρ : Env M n} {cf}
+    (hw : M.IsOmega ω) (rule : Row_rule_d pairs true ω φ ρ) (pr : Row_pr_rule_d pairs φ ρ)
+    (it : Row_iteration_d pairs true ω b φ ρ δ F K)
+    (hc : M.IsCofinality pairs cf β) (large : M.mem ω cf)
+    (ha : Entry_d M β A F) (ht : Entry_d M β T K) (gen : Generic_d M A T A G)
+    (base : PBase_d pairs ω D)
+    (cofinal : ∀ α, M.mem α β → ∃ a B R, M.mem a β ∧ M.MemberSubset α a ∧
+      Entry_d M a B F ∧ Entry_d M a R K ∧
+      Miller.CheckedAt Z (fun _ C => PBase_d (pairing C)) ω D b B R (fun p => M.mem p B ∧ G p)) :
+    Miller.CheckedAt Z (fun _ C => PBase_d (pairing C)) ω D b A T G :=
+  pbase_limit_bounded Z hw rule pr it (bounded_limit_of_large Z hc large) ha ht gen base cofinal
 
 end InfinitaryCombinatorics.CountableSupport
