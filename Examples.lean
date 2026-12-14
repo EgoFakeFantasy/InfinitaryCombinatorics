@@ -2063,6 +2063,254 @@ example (hr : ∀ i, (a i).IsRegular) (ht : CompletePossible a ρ τ)
     (completeOn_aleph0_iff hr).mp ((hL r).2 x hx)⟩,fun U h => (hsim U h).1⟩
 end SimultaneousReduction
 
+section SSConsumers
+open Forcing MeasureTheory
+
+example {X : Type*} [Countable X] (J : SetIdeal X) (h : J.ShelahSteprans)
+    (F : ℕ → Set (Set X)) (hf : ∀ n, J.FinPositive (F n)) :
+    ∃ b, J.Small b ∧ ∀ n, {s ∈ F n | s ⊆ b}.Infinite :=
+  h.simultaneous F hf
+
+example {A : Set (Set ℕ)} (ha : R0.AlmostDisjoint A) (h : AlmostStronglySeparable A) :
+    MADTheory.Tight A := (almostStronglySeparable_implies_SS h).tight ha
+
+example {X : Type} [MeasurableSpace X] (μ : Measure X) [IsFiniteMeasure μ]
+    {A : Set (Set ℕ)} (h : SS A) {p : Completion (Forcing.Random.Poset μ)}
+    (v : ℕ → ℕ → Completion (Forcing.Random.Poset μ)) (hp : p ≠ ⊥)
+    (hv : ∀ i, ∀ b, InIdeal A b → p ≤ meetValue (v i) bᶜ) :
+    ∃ b, InIdeal A b ∧ ∀ i, p ≤ meetValue (v i) b :=
+  Forcing.Random.tight_of_ss h v hp hv
+
+example {X : Type} [MeasurableSpace X] (μ : Measure X) [IsFiniteMeasure μ]
+    {A : Set (Set ℕ)} (h : SS A) {p : Completion (Forcing.Random.Poset μ)}
+    (v : ℕ → Completion (Forcing.Random.Poset μ)) (hv : p ≤ infiniteValue v)
+    (ho : ∀ a ∈ A, p ≤ finiteOn v a) : p = ⊥ :=
+  Forcing.Random.mad_below_of_ss h hv ho
+
+example {I : Type} {A : Set (Set ℕ)} (ha : R0.AlmostDisjoint A) (h : SS A)
+    (v : ℕ → Completion (Cohen.Poset I)) (hv : InfiniteName v) :
+    (⨅ a : A, finiteOn v a.val) = ⊥ := Cohen.preserves_ss_mad ha h hv
+
+end SSConsumers
+
+section MadKatetovConsumers
+open SetIdeal PcfProject.Ideal MADTheory
+
+example {J : SetIdeal ℕ} (hj : J.IsProper) :
+    (Katetov finiteSquare J ↔ KatetovBlass finiteSquare J) ∧
+    (KatetovBlass finiteSquare J ↔ CopyBelow finiteSquare J) := finiteSquare_orders hj
+
+example {A : Set (Set ℕ)} (ha : MAD A) :
+    KatetovBlass (finiteSet ℕ) (generatedIdeal A) ∧
+    ¬ Katetov (generatedIdeal A) (finiteSet ℕ) ∧
+    KatetovBlass (generatedIdeal A) finiteSquare ∧
+    ¬ Katetov finiteSquare (generatedIdeal A) :=
+  ⟨(mad_sandwich ha).1.kb,(mad_sandwich ha).2.1,
+    (mad_sandwich ha).2.2.1.kb,(mad_sandwich ha).2.2.2⟩
+
+example {A : Set (Set ℕ)} (ha : ADFamily A) {s : Set ℕ} (hs : ¬ InIdeal A s) :
+    ¬ Katetov finiteSquare ((generatedIdeal A).localize s) :=
+  (generated_weakP_local ha hs).not_finiteSquare
+
+example {J : SetIdeal ℕ} (hj : J.Admissible) (ht : J.Tall) :
+    ∃ A, MAD A ∧ ∀ s, InIdeal A s → J.Small s := by
+  obtain ⟨A,_,h,hk⟩ := small_mad_extension (A := ∅) hj ht ⟨by simp,by simp⟩ (by simp [SmallFamily])
+  exact ⟨A,h,hk⟩
+
+example {A B : Set (Set ℕ)} (ha : SS A) (hb : R0.AlmostDisjoint B)
+    (hk : KatetovBlass (generatedIdeal A) (generatedIdeal B)) :
+    Tight B := (ss_of_katetov ha hk.katetov).tight hb
+
+end MadKatetovConsumers
+
+section MadStrongKatetovConsumers
+open SetIdeal MADTheory
+variable {A B : Set (Set ℕ)} {s : Set ℕ}
+
+example (ha : MAD A) (hb : MAD B) (hc : #A < #B) :
+    ¬ Katetov (generatedIdeal A) (generatedIdeal B) :=
+  fun h => hc.not_ge (mad_card_of_katetov ha hb.1.2 h)
+
+example (ha : WeaklyTight A) (hb : MAD B)
+    (h : Katetov (generatedIdeal A) (generatedIdeal B)) :
+    WeaklyTight B ∧ StrongKatetov (generatedIdeal A) (generatedIdeal B) :=
+  ⟨ha.of_katetov hb.1 h,(ha.strong_iff_katetov hb.1.2).mpr h⟩
+
+example (ha : MAD A) (hs : s ∈ dual (generatedIdeal A)) :
+    MAD (traceFamily A s) ∧ Katetov (generatedIdeal (traceFamily A s)) (generatedIdeal A) :=
+  ⟨traceFamily_mad ha (dual_positive ha.1 hs),(traceFamily_dual ha.1 hs).2.katetov⟩
+
+example (hb : MAD B) (hs : ¬ InIdeal B s)
+    (h : Katetov (generatedIdeal A) (generatedIdeal B)) :
+    ∃ t ⊆ s, ¬ InIdeal B t ∧
+      KatetovBlass (generatedIdeal A) (generatedIdeal (traceFamily B t)) :=
+  kb_trace (fun i => inIdeal_of_finite A (finite_singleton i)) hb h hs
+
+example (ha : WeaklyTight A) (hb : MAD B) (hs : ¬ InIdeal B s)
+    (h : Katetov (generatedIdeal A) (generatedIdeal B)) :
+    ∃ t ⊆ s, ¬ InIdeal B t ∧ ∃ u, ¬ InIdeal A u ∧ ∃ e : t ≃ ↥u,
+      ∀ r : Set t, InIdeal (traceFamily B t) r ↔ InIdeal (traceFamily A u) (e '' r) := by
+  obtain ⟨f,hf⟩ := h
+  obtain ⟨t,ht,hp,hq,e,_,he⟩ := ha.equiv_trace hb hf hs
+  exact ⟨t,ht,hp,_,hq,e,he⟩
+
+end MadStrongKatetovConsumers
+
+section KatetovMaximalConsumers
+open MADTheory SetIdeal
+
+example {A : Set (Set ℕ)} (h : KatetovMaximal A) {s : Set ℕ} (hs : ¬ InIdeal A s) :
+    Katetov (generatedIdeal A) (generatedIdeal (traceFamily A s)) ∧
+    Katetov (generatedIdeal (traceFamily A s)) (generatedIdeal A) :=
+  h.uniform.equivalent hs
+
+example {A B : Set (Set ℕ)} (ha : WeaklyTight A) (hb : MAD B)
+    (hm : ∀ s, ¬ InIdeal A s → ∃ f : ℕ → ℕ, range f ⊆ s ∧ Function.Injective f ∧
+      ∀ a ∈ A, InIdeal A (f ⁻¹' a)) (hk : Katetov (generatedIdeal A) (generatedIdeal B)) :
+    ∃ g : ℕ → ℕ, ∀ s, InIdeal B s → InIdeal A (g ⁻¹' s) :=
+  (ha.maximal_of_uniform (uniform_of_generator_maps ha.mad hm)).2 _ hb hk
+
+example {A : Set (Set ℕ)} (ha : Tight A) : KatetovMaximal A ↔
+    MAD A ∧ ∀ s, ¬ InIdeal A s → ∃ f : ℕ → ℕ, range f ⊆ s ∧
+      ∀ u, InIdeal A u → InIdeal A (f ⁻¹' u) :=
+  ha.maximal_iff_uniform.trans katetovUniform_iff
+
+end KatetovMaximalConsumers
+
+section OrbitConsumers
+open MADTheory MADTheory.Orbit
+variable {S : Set Shift} {A : Set (Set ℕ)}
+
+example (hg : Good S A) {u v : Word} (hu : Over S u) (hru : Red u)
+    (hv : Over S v) (hrv : Red v) (hne : u ≠ v) :
+    {i | ∃ j, Walk u i j ∧ Walk v i j}.Finite :=
+  free_iff.mp hg.free u v hu hru hv hrv hne
+
+example (hc : Covers S A) (hg : Good S A) (ha : A.Infinite) : MAD (family S A) :=
+  (hc.separable ⟨ha,hg.ad⟩ hg.family_ad).mad
+
+example (hc : Covers S A) {s : Set ℕ} (hs : ¬ InIdeal (family S A) s) :
+    ∃ f : ℕ → ℕ, range f ⊆ s ∧ Function.Injective f ∧
+      ∀ a ∈ family S A, InIdeal (family S A) (f ⁻¹' a) :=
+  hc.maps hs
+
+example {f : Shift} (hf : f ∈ S) {s : Set ℕ} (ho : s ∈ Orthogonal (family S A)) :
+    f ⁻¹' s ∈ Orthogonal (family S A) :=
+  step_orthogonal (l := (f,false)) hf ho
+
+end OrbitConsumers
+section SparseOrbitConsumers
+open MADTheory MADTheory.Orbit Invariants
+variable {S : Set Shift} {A : Set (Set ℕ)}
+
+example (hg : Good S A) (hs : #S < boundingNumber)
+    {s : Set ℕ} (hi : s.Infinite) (ho : s ∈ Orthogonal (family S A)) :
+    ∃ f : Shift, range f ⊆ s ∧ ADFamily (family (insert f S) A) ∧
+      ∀ a ∈ family (insert f S) A, InIdeal (family (insert f S) A) (f ⁻¹' a) := by
+  obtain ⟨f,h,hg'⟩ := hg.orthogonal_shift hs hi ho
+  exact ⟨f,h,hg'.family_ad,fun _ k => generator_pullback (mem_insert _ _) k⟩
+
+example (hg : Good S A) (hs : #S < boundingNumber)
+    (ha : #A < boundingNumber) (X : ℕ → Set ℕ)
+    (hx : ∀ i, ¬ InIdeal (family S A) (X i)) :
+    ∃ b : Set ℕ, b ∈ family S (insert b A) ∧ b ⊆ (⋃ i, X i) ∧ ∀ i, (X i ∩ b).Infinite := by
+  obtain ⟨b,h,hi,hg'⟩ := hg.positive_seed hs ha X hx
+  exact ⟨b,subset_family S hg'.ad (mem_insert _ _),h,hi⟩
+
+example (hg : Good S A) (hs : #S < boundingNumber) (ha : #A < boundingNumber)
+    {s : Set ℕ} (hp : ¬ InIdeal (family S A) s) :
+    ∃ f : Shift, range f ⊆ s ∧ Free (insert f S) := by
+  obtain ⟨f,h,hg'⟩ := hg.positive_shift hs ha hp
+  exact ⟨f,h,hg'.free⟩
+
+end SparseOrbitConsumers
+section OrbitRecursionConsumers
+open MADTheory MADTheory.Orbit Invariants
+
+example (h : boundingNumber = 𝔠) (A : Set (Set ℕ))
+    (ha : R0.AlmostDisjoint A) (hc : #A < 𝔠) :
+    ∃ D, A ⊆ D ∧ MAD D ∧ #D = 𝔠 ∧ Tight D ∧
+      ∀ s, ¬ InIdeal D s → ∃ f : ℕ → ℕ, range f ⊆ s ∧ Function.Injective f ∧
+        ∀ a ∈ D, InIdeal D (f ⁻¹' a) := by
+  obtain ⟨D,hD,hm,hsize,_,ht,hf,_⟩ := tight_orbit_extension h ha hc
+  exact ⟨D,hD,hm,hsize,ht,hf⟩
+
+example (h : boundingNumber = 𝔠) :
+    ∃ D, CompletelySeparable D ∧
+      ∀ X : ℕ → Set ℕ, (∀ n, ¬ InIdeal D (X n)) →
+        ∃ b ∈ D, b ⊆ (⋃ n, X n) ∧ ∀ n, (X n ∩ b).Infinite := by
+  obtain ⟨A,ha,hc⟩ := countable_seed
+  obtain ⟨D,_,_,_,cs,_,_,hr⟩ := tight_orbit_extension h ha
+    ((le_aleph0_iff_set_countable.mpr hc).trans_lt aleph0_lt_continuum)
+  exact ⟨D,cs,hr⟩
+
+end OrbitRecursionConsumers
+section GenericKatetovConsumers
+open MADTheory SetIdeal Invariants
+
+example (h : boundingNumber = 𝔠) (A : Set (Set ℕ)) (ha : R0.AlmostDisjoint A)
+    (hc : #A < 𝔠) :
+    ∃ D, A ⊆ D ∧ Tight D ∧ MAD D ∧ ∀ B : Set (Set ℕ), MAD B →
+      (∃ f : ℕ → ℕ, ∀ s, InIdeal D s → InIdeal B (f ⁻¹' s)) →
+      ∃ g : ℕ → ℕ, ∀ s, InIdeal B s → InIdeal D (g ⁻¹' s) :=
+  tight_katetov_generic h A ha hc
+
+example (h : boundingNumber = 𝔠) (A : Set (Set ℕ)) (ha : R0.AlmostDisjoint A)
+    (hc : #A < 𝔠) :
+    ∃ D, A ⊆ D ∧ Tight D ∧ #D = 𝔠 ∧ CompletelySeparable D ∧ KatetovMaximal D ∧
+      ∀ s, ¬ InIdeal D s →
+        Katetov (generatedIdeal (traceFamily D s)) (generatedIdeal D) := by
+  obtain ⟨D,had,_,hd,hcs,ht,hu,hk,_⟩ := tight_katetov_extension h ha hc
+  exact ⟨D,had,ht,hd,hcs,hk,hu.2⟩
+
+end GenericKatetovConsumers
+section TightObstructionConsumers
+open MADTheory Invariants
+
+example (h : boundingNumber < 𝔠) :
+    ∃ A : Set (Set ℕ), R0.AlmostDisjoint A ∧ #A < 𝔠 ∧
+      ∀ D, A ⊆ D → ¬ Tight D := by
+  obtain ⟨A,ha,hb,hn⟩ := tight_obstruction
+  exact ⟨A,ha,hb.trans_lt h,hn⟩
+
+example :
+    (∀ A : Set (Set ℕ), R0.AlmostDisjoint A → #A < 𝔠 →
+      ∃ D, A ⊆ D ∧ Tight D ∧ KatetovMaximal D) ↔
+    (∀ A : Set (Set ℕ), R0.AlmostDisjoint A → #A < 𝔠 →
+      ∃ D, A ⊆ D ∧ Tight D) :=
+  tight_katetov_generic_iff.trans tight_generic_iff.symm
+
+end TightObstructionConsumers
+
+section CohenObstructionConsumers
+open MADTheory Invariants Forcing
+
+example {κ : Cardinal} (hc : κ ≤ 𝔠) :
+    κ < boundingNumber ↔
+      ∀ A : Set (Set ℕ), R0.AlmostDisjoint A → #A = κ →
+        ∀ C : ℕ → Set ℕ, (∀ n, C n ∈ Orthogonal A) → (∀ n, (C n).Infinite) →
+          Pairwise (fun i j => Disjoint (C i) (C j)) →
+          ∃ s ∈ Orthogonal A, ∀ n, (C n ∩ s).Nonempty :=
+  (orthogonal_rows_tfae hc).out 0 5
+
+example (h : boundingNumber < 𝔠) :
+    ∃ A : Set (Set ℕ), R0.AlmostDisjoint A ∧ #A < 𝔠 ∧
+      ∃ v : ℕ → Completion (Cohen.Poset ℕ), InfiniteName v ∧
+        ∀ D, A ⊆ D → MAD D → (⨅ a : D, finiteOn v a.val) = ⊤ := by
+  obtain ⟨A,ha,hb,v,hv,ho⟩ := cohen_obstruction
+  exact ⟨A,ha,hb.trans_lt h,v,hv,fun D he hd =>
+    top_unique (le_iInf fun a => (ho D he hd.1.2 a.val a.property).ge)⟩
+
+example (h : boundingNumber = 𝔠) {A : Set (Set ℕ)} (ha : R0.AlmostDisjoint A)
+    (hc : #A < 𝔠) :
+    ∃ D, A ⊆ D ∧ MAD D ∧
+      ∀ (p : Completion (Cohen.Poset ℕ)) (v : ℕ → Completion (Cohen.Poset ℕ)),
+        p ≤ infiniteValue v → (∀ a ∈ D, p ≤ finiteOn v a) → p = ⊥ := by
+  obtain ⟨D,he,hd⟩ := cohen_indestructible_generic_iff.mpr h A ha hc
+  exact ⟨D,he,cohen_indestructible_iff_local.mp hd⟩
+
+end CohenObstructionConsumers
+
 section MadConstructions
 open MADTheory Invariants
 
