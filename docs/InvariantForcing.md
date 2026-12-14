@@ -146,10 +146,23 @@ The [Fréchet-Knaster theorem](../InfinitaryCombinatorics/Forcing/FrechetKnaster
 
 Paper comparison · 文献对应 — [Filter-linkedness and its effect on preservation of cardinal characteristics, §3.2](https://arxiv.org/pdf/1809.05004#page=15), Theorems 3.12 and 3.16 in Boolean semantics, using Definition 3.13 and the positive-set argument of Lemma 3.14. The construction of such families by iterations is a separate obligation. 迭代构造这种族仍待证明。
 
+## Random forcing · 随机力迫
+
+[Exact bounding and dominating values](../InfinitaryCombinatorics/Forcing/BoundingValues.lean) apply to any ccc complete Boolean algebra with ω^ω-bounding. Refine the cover of possible ground bounds to an antichain, then dominate its countable support. This gives a single eventual ground bound per name. The lower bound for 𝔡 uses `ground_sandwich` to exclude even a positive overlap of the two comparisons. No CH assumption is used.
+对 ccc 且满足 ω^ω-bounding 的完备布尔代数，给每个名称选取一个布尔值为一的最终上界。任意小于原 𝔟 的名称族都有共同上界，任意小于原 𝔡 的名称族都遗漏某个基模型函数。
+
+[Random](../InfinitaryCombinatorics/Forcing/Random.lean) orders positive measurable sets by inclusion. For a finite measure, sets of measure at least ε > 0 are Fréchet-linked by continuity from above. This proves σ-Fréchet-linkedness, ccc and the strong-family preservation results above. [Measurable representatives](../InfinitaryCombinatorics/Forcing/RandomValue.lean) identify the completion order with inclusion modulo null sets. Every Boolean element is represented, including arbitrary name digits.
+有限测度下用尾并的交见证 Fréchet-linked 性。由可数反链读取每个布尔值，得到模零包含与布尔序的对应。
+
+| Scope · 范围 | Boolean calculation · 布尔值结论 | Proof · 证明 |
+| --- | --- | --- |
+| Any nonzero finite measure · 任意非零有限测度 | 𝔟 and 𝔡 retain their ground values · 𝔟 和 𝔡 不变 | [Finite cuts with summable error](../InfinitaryCombinatorics/Forcing/RandomBounding.lean) below each condition · 用总和小于条件测度的误差得到逐点上界 |
+| The existing Cichoń law · 仓库已有的乘积概率测度 | 𝔠 retains its ground value and a new real splits every ground infinite subset of ℕ · 连续统不变，加入分裂实数 | [Countably generated σ-algebra and row zero](../InfinitaryCombinatorics/Forcing/RandomReal.lean) · 可数生成的 σ 代数及第零行独立公平位 |
+
 ## Dependencies still needed · 后续依赖
 
 1. Boolean name estimates → a verified interpretation in the chosen extension semantics → value tables with matching lower and upper bounds. 布尔值估计在指定模型接口下需要解释定理。
 2. Beyond small relative bases, successors require a quotient goodness theorem. Countable support preservation requires separate fusion or properness arguments. 仍需处理更一般的商力迫及可数支撑保持。
-3. Evasion and prediction need explicit predictor domains and a comparison with the existing systems. Random, Sacks, Laver, Miller, Mathias, Silver and localization forcings need constructions and model calculations. Hechler and ED iterations still require value calculations. 尚不登记这些分离结果。
+3. Evasion and prediction need explicit predictor domains and a comparison with the existing systems. Sacks, Laver, Miller, Mathias, Silver and localization forcings need constructions and model calculations. Hechler and ED iterations still require value calculations. 尚不登记这些分离结果。
 4. Multi-dimensional iterations and simultaneous separation require coherent embeddings and support control. Cichoń’s maximum has additional route-specific hypotheses. 多维迭代、同步分离和现代论文的完整压力测试仍待开展。
 5. The reverse tower comparison is reserved for a separate cofinality spectrum development. 𝔭 = 𝔱 的逆向证明与 CSP 留到最后。
