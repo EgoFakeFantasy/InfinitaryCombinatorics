@@ -4,7 +4,7 @@
 
 This Lean 4 and mathlib library provides reusable definitions and theorems for almost disjoint families, splitting, colorings, disjoint types and ordinal ladders.
 
-The [square and cardinal characteristics guide](docs/SquareCichon.md) covers approachability and the special Aronszajn tree from weak square, the ladder construction for MAD families, scale points on well orders, very good scales from square and local GCH, and the generating inequalities and two equalities of Cichoń’s diagram. The [Jensen](Jensen/README.md) and [Suslin independence](Principles/Suslin/README.md) subprojects check object-language proofs separately against YesMetaZFC.
+The [square and cardinal characteristics guide](docs/SquareCichon.md) covers approachability and the special Aronszajn tree from weak square, the ladder construction for MAD families, scale points on well orders, very good scales from square and local GCH, and the generating inequalities and two equalities of Cichoń’s diagram. The [Jensen](Jensen/README.md) and [Suslin independence](Principles/Suslin/README.md) subprojects check object-language proofs separately against YesMetaZFC. The [countable-support project](Forcing/CountableSupport/README.md) uses its internal model semantics for proper iterations and reading reals.
 
 The [indexed PCF library](docs/PCF.md) proves the maximum and pointwise cofinality theorems for progressive products, provides closed generators for the spectrum and transitive generators on the original coordinates, and develops singular cardinal arithmetic and pseudopowers. It also proves local PCF for arbitrary ideals, the cov–pp theorem for uncountable regular σ, and Shelah’s revised GCH.
 

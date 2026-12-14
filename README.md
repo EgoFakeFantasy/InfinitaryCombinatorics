@@ -81,6 +81,6 @@ Windows 的 `./verify.ps1` 会完成构建、使用示例、主定理陈述检�
 
 ## 统一验收
 
-主库统一验收检查完整构建、公共接口示例、主定理陈述、全声明公理依赖及源码缺口；允许的公理仅为 `propext`、`Classical.choice`、`Quot.sound`。当前覆盖范围、声明数量、精确时间、源哈希和日志见 [验收清单](verification/manifest.json)。Jensen、Suslin 子项目和外部仓库原生检查各自独立，均不计入主库清单。
+主库统一验收检查完整构建、公共接口示例、主定理陈述、全声明公理依赖及源码缺口；允许的公理仅为 `propext`、`Classical.choice`、`Quot.sound`。当前覆盖范围、声明数量、精确时间、源哈希和日志见 [验收清单](verification/manifest.json)。Jensen、Suslin、[可数支撑迭代](Forcing/CountableSupport/README.md) 子项目和外部仓库原生检查各自独立，均不计入主库清单。
 
 定义和定理的适用条件见 [语义审查](docs/SEMANTIC_REVIEW.md)，模块入口见 [工具导航](docs/ROADMAP.md)。[Examples.lean](Examples.lean) 提供实际编译的使用示例；各问题的成果说明见 [Formalizations/](Formalizations/README.md)。
