@@ -134,6 +134,27 @@ theorem cutter (hw : M.IsOmega w) (fn : M.IsSetFunctionFromTo pairs g w w) :
   · have tx := ((gap j i y x ji jy ix).2 t yt).1
     exact no (tb t (tb x (tb u bu x ux) t tx) b bt)
 
+variable (M : Structure.{u}) in
+set_predicate InfiniteReal_d / infiniteReal_m (w Y) in M :=
+  ⟪Y ⊆ w ∧ (∀ n ∈ w, ∃ m ∈ Y, n ∈ m)⟫
+
+variable (I : kpair_convention_l.Interpretation M) in
+set_predicate LaterPoint_d / laterPoint_m (w Y f) in M using I :=
+  ⟪Formula.satisfies_isFunctionFromTo_iff(f, w, w) ∧
+    (∀ i v, entry_sat_l(i, v, f) → i ∈ v ∧ v ∈ Y)⟫
+
+theorem later_point {Y} (big : InfiniteReal_d M w Y) :
+    ∃ f, LaterPoint_d pairs w Y f := by
+  let ψ : BinarySchema 0 := { code := closedₛ .mem (.bound 1) .newest }
+  have lt i v : ψ.denote (Definable.nilEnv Y) i v ↔ M.mem i v := by rfl
+  obtain_dep ⟨f, ff, hit⟩ := ZFC.uniformize_formula_l pairs Z ψ (Definable.nilEnv Y)
+    (X := w) (Y := Y) (by
+      intro n hn
+      obtain_dep ⟨m, hm, nm⟩ := big.2 n hn
+      exact ⟨m, hm, (lt n m).mpr nm⟩)
+  exact ⟨f, ff.mono_target_l pairs big.1,
+    fun i v iv => ⟨(lt i v).mp (hit i v iv), ff.output_mem_of_pairMember iv⟩⟩
+
 def SplittingFamily (N : Structure.{u}) (w D : N.Domain) : Prop :=
   (∀ X, N.mem X D → N.MemberSubset X w) ∧
     ∀ Y, N.MemberSubset Y w → (∀ n, N.mem n w → ∃ m, N.mem m Y ∧ N.mem n m) →
@@ -158,18 +179,9 @@ theorem splitting_upper {ν} (hw : M.IsOmega w) (ord : M.IsOrdinal ν)
     obtain_dep ⟨g, gx⟩ := (range X).mp hx
     exact ((rel g X).mp (law g X gx)).1
   intro Y sub big
-  let ψ : BinarySchema 0 := { code := closedₛ .mem (.bound 1) .newest }
-  have lt i v : ψ.denote (Definable.nilEnv Y) i v ↔ M.mem i v := by rfl
-  obtain_dep ⟨f, ff, hit⟩ := ZFC.uniformize_formula_l pairs Z ψ (Definable.nilEnv Y)
-    (X := w) (Y := Y) (by
-      intro n hn
-      obtain_dep ⟨m, hm, nm⟩ := big n hn
-      exact ⟨m, hm, (lt n m).mpr nm⟩)
-  have funw : M.IsSetFunctionFromTo pairs f w w :=
-    ⟨ff.1, ff.2.1, fun i hi => (ff.2.2 i hi).imp fun v h => ⟨sub v h.1, h.2⟩⟩
+  obtain_dep ⟨f, funw, hit⟩ := later_point Z (Y := Y) (w := w) ⟨sub, big⟩
   obtain_dep ⟨g, hg, gt⟩ := all f funw
   obtain_dep ⟨X, _, gx⟩ := fn.2.2 g hg
-  exact ⟨X, (range X).mpr ⟨g, gx⟩, ((rel g X).mp (law g X gx)).2 f Y funw gt
-    (fun i v iv => ⟨(lt i v).mp (hit i v iv), ff.output_mem_of_pairMember iv⟩)⟩
+  exact ⟨X, (range X).mpr ⟨g, gx⟩, ((rel g X).mp (law g X gx)).2 f Y funw gt hit⟩
 
 end InfinitaryCombinatorics.CountableSupport

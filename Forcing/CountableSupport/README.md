@@ -170,3 +170,13 @@ Run `bash verify.sh` here. Set `YESMETA_ROOT` to an existing checkout at the pin
 `Values.consistency` uses Project soundness to prove syntactic consistency for both augmented theories. `Values.independence` proves that ZFC derives neither sentence nor its negation. CH refutes each entire conjunction through its continuum clause. The Miller calculation leaves 𝔟 and 𝔰 open in the formalization.
 
 `Values.consistency` 用 Project 可靠性证明两种扩充理论的句法一致性。`Values.independence` 证明对每个句子，ZFC 既不能推出它，也不能推出它的否定。CH 通过连续统取值排除整个合取。Miller 模型中 𝔟 和 𝔰 的取值仍待形式化。
+
+## Reaping in the Mathias extension / Mathias 扩张中的收割数
+
+[MathiasReaping](MathiasReaping.lean) proves `Mathias.exact_reaping` for any length γ of uncountable ground cofinality. In the extension, 𝔯 = cf(γ). [Reaping](Reaping.lean) obtains the lower bound by splitting all members of a small family with a single set. For the upper bound, choose one unsplit real at each stage of a cofinal set in the extension. Every proposed splitter appears at an earlier stage.
+
+[MathiasReaping](MathiasReaping.lean) 中的 `Mathias.exact_reaping` 适用于地模型中共尾数不可数的任意迭代长度 γ，扩张中有 𝔯 = cf(γ)。[Reaping](Reaping.lean) 用同一个集合分裂小族的所有成员以证明下界。上界在扩张中沿共尾集选取各阶段不被前段实数分裂的实数，每个候选分裂集都出现在某个更早的阶段。
+
+Under CH, `Mathias.omega_two_reaping` gives 𝔟 = 𝔰 = 𝔡 = 𝔯 = 𝔠 = ℵ₂ at length ω₂. [ReapingSentence](ReapingSentence.lean) proves `Values.reaping_consistency` for ZFC augmented by this joint value sentence.
+
+在 CH 下，`Mathias.omega_two_reaping` 对长度 ω₂ 给出 𝔟 = 𝔰 = 𝔡 = 𝔯 = 𝔠 = ℵ₂。[ReapingSentence](ReapingSentence.lean) 中的 `Values.reaping_consistency` 证明 ZFC 加上这一联合取值句子的句法一致性。

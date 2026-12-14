@@ -16,6 +16,7 @@ import RowSeparative
 import LimitBasis
 import LongIterations
 import ValueSentences
+import ReapingSentence
 import Lean
 
 open InfinitaryCombinatorics.CountableSupport
@@ -99,6 +100,14 @@ open InfinitaryCombinatorics.CountableSupport
 #print axioms Values.models
 #print axioms Values.consistency
 #print axioms Values.independence
+#print axioms cofinal_range
+#print axioms later_point
+#print axioms reaping_lower
+#print axioms reaping_upper
+#print axioms Mathias.exact_reaping
+#print axioms Mathias.omega_two_reaping
+#print axioms Values.mathias_reaping_model
+#print axioms Values.reaping_consistency
 #print axioms prefix_model
 #print axioms PrefixMap.factor
 #print axioms Reads.union_of_prefixes
