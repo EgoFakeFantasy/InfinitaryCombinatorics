@@ -671,3 +671,18 @@ example {A : Set (Set ℕ)} (s : StrongMd ℵ₁ A)
     ((Random.sigmaFrechet Cichon.law).knaster_at isRegular_aleph_one aleph0_lt_aleph_one) s hv
 
 end RandomConsumers
+
+section RandomProductConsumers
+open InfinitaryCombinatorics.Forcing
+
+example {I : Type} (big : ℵ₁ ≤ #I) :
+    DominatingValue (fun v : ℕ → ℕ → Random.Product.Algebra I => ∀ n, InfiniteName (v n))
+      (fun _ => True) (fun v s => ⨅ n, splits (v n) s) ℵ₁ :=
+  StrongSplitting.omega_splitting (splitter := Random.Product.splitter)
+    (fun {_} => Random.Product.few_unsplit) big
+
+example {I : Type} (big : ℵ₁ ≤ #I) (pow : #I ^ ℵ₀ = #I) :
+    BoundingValue InfiniteName (fun _ => True) (splits (B := Random.Product.Algebra I)) #I :=
+  Random.Product.reaping big pow
+
+end RandomProductConsumers
