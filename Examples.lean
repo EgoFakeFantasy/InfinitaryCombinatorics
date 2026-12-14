@@ -995,6 +995,25 @@ example (hr : ∀ i, (a i).IsRegular) (hd : δ.IsRegular)
   exact ⟨V,h,fun W hw => hv.trans_le (Order.cof_le (hw.cofinal hd))⟩
 end CharacteristicCoverExample
 
+section AdaptiveCutsExample
+open PCF
+universe w
+variable {I : Type w} [Nonempty I] {a : I → Cardinal.{w}} {δ M : Cardinal.{w}}
+
+example (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i)
+    (hd : δ.IsRegular) (hu : ℵ₀ < δ) (ha : ∀ i, δ < a i) (hm : ℵ₀ ≤ M)
+    (hb : ∀ (S : Set I), #S < δ → ∀ ν, OnSupport a S ν → ν ≤ M)
+    (seed : ∀ t : Point δ, (Iio t → Section a) → Set I)
+    (hs : ∀ t h, #(seed t h) < δ) :
+    ∃ V : Set (Section a), #V ≤ M ∧ ∃ (r : Point δ → Section a) (c : Section a),
+      (∀ i, ContinuousCut (fun t => r t i) (c i)) ∧
+      ∀ t, ∃ v ∈ V, ∀ i ∈ seed t (fun z => r z.val), v i = c i := by
+  obtain ⟨V,hV,h⟩ := (adaptive_cuts_iff hr hp hd hu ha hm).mpr hb
+  obtain ⟨r,c,hc,_,hv⟩ := h seed hs fun _ _ v => v
+  exact ⟨V,hV,r,c,hc,hv⟩
+
+end AdaptiveCutsExample
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w

@@ -1,4 +1,4 @@
-ℹ [2930/3045] Replayed Formalizations.A1.Check
+ℹ [2923/3028] Replayed Formalizations.A1.Check
 info: Formalizations/A1/Check.lean:91:0: 'InfinitaryCombinatorics.Formalizations.A1.cantorPair_closedForm' depends on axioms: [propext, Quot.sound]
 info: Formalizations/A1/Check.lean:92:0: 'InfinitaryCombinatorics.Formalizations.A1.countable_convex_partition' depends on axioms: [propext,
  Classical.choice,
@@ -19,7 +19,13 @@ info: Formalizations/A1/Check.lean:97:0: 'InfinitaryCombinatorics.Formalizations
 info: Formalizations/A1/Check.lean:98:0: 'InfinitaryCombinatorics.Formalizations.A1.KA_implies_KAomegaOne' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-✔ [3042/3045] Built InfinitaryCombinatorics.PCF.AlephIndex (1.6s)
-✔ [3043/3045] Built InfinitaryCombinatorics.PCF (1.3s)
+✔ [3036/3045] Built InfinitaryCombinatorics.PCF.CharacteristicCover (2.4s)
+✔ [3037/3045] Built InfinitaryCombinatorics.PCF.CoveringHulls (1.4s)
+✔ [3038/3045] Built InfinitaryCombinatorics.PCF.SmallIntervalCover (1.6s)
+✔ [3039/3045] Built InfinitaryCombinatorics.PCF.SubsetPowers (1.4s)
+✔ [3040/3045] Built InfinitaryCombinatorics.PCF.SmallIntervalPP (1.3s)
+✔ [3041/3045] Built InfinitaryCombinatorics.PCF.AlephSpectrum (1.3s)
+✔ [3042/3045] Built InfinitaryCombinatorics.PCF.AlephIndex (1.5s)
+✔ [3043/3045] Built InfinitaryCombinatorics.PCF (1.6s)
 ✔ [3044/3045] Built InfinitaryCombinatorics (2.0s)
 Build completed successfully (3045 jobs).

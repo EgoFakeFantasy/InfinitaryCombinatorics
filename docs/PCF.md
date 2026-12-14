@@ -483,6 +483,19 @@ cof([μ]^κ, ⊆) 和 μ^κ 严格小于 ℵ_{(2^κ)⁺}。`aleph_omega_index`
 对非不动点奇异强极限，`strong_limit_index` 把 2^μ 的上界收紧到
 ℵ_{(|α|^(cf α))⁺}。这个末项使用强极限，不是一般的 Theorem 5.14。
 
+### 自适应小支撑与特征函数
+
+`AdaptiveCuts` 允许在第 t 步读完严格前史后，才请求一个大小 < δ 的坐标集。
+`adaptive_cuts_iff` 证明：对非空渐进正则族，δ 不可数正则且严格小于每个因子，
+存在大小 ≤ M 的统一码本，当且仅当每个大小 < δ 的支撑上的可能共尾度均 ≤ M
+（M 无限）。不要求整个坐标集小于 δ。每个请求可用不同码字，但所读的是同一
+连续递增序列的同一终值，且序列可同时满足任意指定的前史约束。
+
+`reading_history_adaptive` 只在已激活的支撑上递归比较；
+`CutReading.adaptive` 只在当前小支撑上交 club。全支撑的旧接口仍保留。
+这是 [Abraham–Magidor, Theorem 5.14, (I.39)](https://www.winterschool.eu/files/3-Cardinal_Arithmetic.pdf#page=59)
+所需的特征函数部分，尚未把这些码字变成覆盖块。
+
 ## cov–pp 定理
 
 令 λ = |X|。`covSize X κ θ σ` 表示 cov(λ,κ⁺,θ⁺,σ)。覆盖族成员大小至多 κ，每个大小至多 θ 的目标集都包含于少于 σ 个成员的并。对于 ℵ₀ < σ ≤ θ ≤ κ < λ 且 σ 正则，[CovPP](../InfinitaryCombinatorics/PCF/CovPP.lean) 的 `cov_pp` 证明
