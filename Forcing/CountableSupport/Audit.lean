@@ -21,6 +21,7 @@ import SmallSentences
 import MillerLimits
 import MillerSplitter
 import MillerUnbounded
+import MillerSuccessor
 import Lean
 
 open InfinitaryCombinatorics.CountableSupport
@@ -136,6 +137,8 @@ open InfinitaryCombinatorics.CountableSupport
 #print axioms Miller.win
 #print axioms Miller.preserve_unbounded
 #print axioms Miller.omega_one_bs
+#print axioms successor_over
+#print axioms Miller.unbounded_successor
 #print axioms prefix_model
 #print axioms PrefixMap.factor
 #print axioms Reads.union_of_prefixes
