@@ -3186,6 +3186,22 @@ example (h : R0.splittingNumber ≤ boundingNumber) :
 
 end NoKatetovTopConsumers
 
+section PositiveReservoirs
+open Forcing Forcing.HappyMathias MADTheory
+
+example {A : Set (Set ℕ)} (h : MAD A) :
+    InfiniteName (points (generatedIdeal A)) ∧
+      ∀ a ∈ A, finiteOn (points (generatedIdeal A)) a = ⊤ :=
+  ⟨infiniteValue_iff.mp (positive_mad h).1,(positive_mad h).2.1⟩
+
+example {J : SetIdeal ℕ} (hj : J.Admissible) (hu : J.IsUltrafilterDual)
+    (hs : SetIdeal.Selective J.dual) {B : Type} [CompleteBooleanAlgebra B] (x : ℕ → B)
+    (hi : InfiniteName x) (hm : ∀ a, J.Small a → finiteOn x a = ⊤) :
+    genericValue J x = ⊤ :=
+  top_unique (of_pseudointersection ((SetIdeal.happy_iff_selective hj hu).mpr hs)
+    hu (infiniteValue_iff.mpr hi).ge (fun a ha => (hm a ha).ge))
+
+end PositiveReservoirs
 section MadConstructions
 open MADTheory Invariants
 
