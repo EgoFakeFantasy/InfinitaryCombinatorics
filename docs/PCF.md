@@ -510,6 +510,12 @@ cof([μ]^κ, ⊆) 和 μ^κ 严格小于 ℵ_{(2^κ)⁺}。`aleph_omega_index`
 `small_support_pp_lub` 的数学含义是：在上述小区间条件下，可把大小 ≤ θ 的支撑所给出的上确界改写成 μ 与所有 pp_θ(ν) 的上确界，其中 κ < ν ≤ μ，ν 奇异且 cf ν ≤ θ。每个严格位于 μ 与覆盖数之间的正则基数都有实际表示，基数 ν 可以随它变化。
 `power_eq_cover` 给出 |X|^θ = max(covSize X κ θ 2, κ^θ)，其中 ℵ₀ ≤ θ ≤ κ < |X|。对极限序数 α、|α| < ℵ_α 及任意 ℵ₀ ≤ θ ≤ |α|，`aleph_power_index` 同时给出单块覆盖数与 (ℵ_α)^θ 严格小于 ℵ_{(|α|^θ)⁺}；`aleph_cof_index`、`aleph_countable_index` 分别取 θ = cf α、θ = ℵ₀。无需强极限、SSH 或 GCH。
 
+### 单块覆盖的两种归约
+
+`BlockCalculus` 分开处理[Sh:420 §6 定理 6.3(1)](https://shelah.logic.at/files/198290/420.pdf#page=47)所需的两种归约；这几条工具本身均不假设 SSH。
+`CoverBound.shrink` 把大块的单块覆盖与每个块内部的小块覆盖合成；`cover_of_high_cof` 在目标大小低于环境共尾度时只用各有界初段。
+`CoverBound.bundle` 对使用的块索引再作一次覆盖。特别地，若大小 ≤ κ 的块共至多 μ⁺ 个，目标可由可数多块覆盖，而原空间上所有可数集各自包含在 μ⁺ 个可数块之一，则 `CoverBound.bundle_countable` 把每个目标装进**单个**大小 ≤ κ 的块，总预算仍为 μ⁺。
+
 ## cov–pp 定理
 
 令 λ = |X|。`covSize X κ θ σ` 表示 cov(λ,κ⁺,θ⁺,σ)。覆盖族成员大小至多 κ，每个大小至多 θ 的目标集都包含于少于 σ 个成员的并。对于 ℵ₀ < σ ≤ θ ≤ κ < λ 且 σ 正则，[CovPP](../InfinitaryCombinatorics/PCF/CovPP.lean) 的 `cov_pp` 证明

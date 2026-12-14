@@ -30,6 +30,7 @@ import InfinitaryCombinatorics.PCF.AlephSpectrum
 import InfinitaryCombinatorics.PCF.AlephIndex
 import InfinitaryCombinatorics.PCF.AdaptiveHulls
 import InfinitaryCombinatorics.PCF.AlephCover
+import InfinitaryCombinatorics.PCF.BlockCalculus
 import InfinitaryCombinatorics.PCF.GammaInaccessibility
 import InfinitaryCombinatorics.PCF.StrictCovPP
 import InfinitaryCombinatorics.PCF.StrictCoverSpectrum

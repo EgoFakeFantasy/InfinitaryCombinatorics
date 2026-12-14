@@ -1047,6 +1047,18 @@ example (hs : Order.IsSuccLimit α) (hα : α.card < ℵ_ α) :
 
 end AlephCoverExample
 
+section BlockCalculusExample
+open PCF
+universe w
+variable {X : Type w} {κ θ σ M : Cardinal.{w}}
+
+example (hk : ℵ₀ ≤ κ) (hs : σ ≤ Order.succ κ)
+    (h : CoverBound X κ θ σ M) (hc : CoverBound (Point M) κ κ 2 M) :
+    CoverBound X κ θ 2 M :=
+  h.bundle hk hs hc
+
+end BlockCalculusExample
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w
