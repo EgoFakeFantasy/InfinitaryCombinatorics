@@ -2098,6 +2098,23 @@ example {δ μ τ : Cardinal.{w}} {K : Ideal (Point δ)} {d k : Point δ → Car
       (K.eventually_of_forall (by simpa only [finStep_succ, finStep_zero] using hw)) ht h
 end StationarySuccessorTransferExample
 
+section FiniteNormalCoverExample
+open PCF PcfProject
+universe w
+example {δ μ : Cardinal.{w}} {S : Set (Point δ)} {d k : Point δ → Cardinal.{w}}
+    (hd : δ.IsRegular) (hu : ℵ₀ < δ) (hl : δ < μ)
+    (hm : μ.IsSingular) (hk : ∀ i, k i < μ) (hc : ContinuousBelow k)
+    (hr : ∀ i, (d i).IsRegular) (hp : ∀ i, δ < d i) (hb : ∀ i, d i < μ)
+    (he : ∀ ρ < μ, (pointNS hd hu).Eventually fun i => ρ < d i)
+    (hw : ∀ i, d i ≤ Order.succ (k i)) (hs : PcfProject.Stationary S) :
+    OnSupport d S (Order.succ μ) := by
+  have hw' : (pointNS hd hu).Eventually fun i => d i ≤ finStep (k i) 1 :=
+    (pointNS hd hu).eventually_of_forall (by simpa only [finStep_succ,finStep_zero] using hw)
+  obtain ⟨j,h⟩ := stationary_finStep_hit hd hu hl hm hk hc hr hp hb he hw' hs
+  have hj : j.val = 0 := by omega
+  simpa only [hj,finStep_succ,finStep_zero] using h
+end FiniteNormalCoverExample
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w

@@ -1210,6 +1210,10 @@ cof([μ]^{≤θ}, ⊆)≤L。这里不将逐个小支撑的谱界误充为全体
 
 `IsNormalIdeal.above_cut` 用正规对角化跨过给定连续切点；`tcf_disagreement` 在同一理想上由两个不同真共尾度推出两行在几乎处处不同。于是 `IsNormalIdeal.tcf_le_finStep` 每步插入较低的真共尾度，严格降低相应行的后继高度。不假设纤维外的坐标大小界，不要求伪幂界。
 
+### 驻集上的有限后继命中
+
+`FiniteNormalCover.lean` 由 `least_cofinality_extension` 给出任意真理想之上所见最小超滤共尾度的一次局部化表示。对不可数正则 δ<奇异 μ，在正规谱上界的条件下，若每个正则因子大于 δ，则任一驻集限制上的普通谱均命中 (μ,μ⁺ⁿ]。相应地，在更大的 progressive 乘积中，覆盖这 n 个标签的同一组生成元至少逐点覆盖一条 club 上的因子。这是 [Gitik–Schindler–Shelah，定理 2.8](https://shelah.logic.at/files/199386/805.pdf#page=12) 所需的普通谱步骤，不把超滤假作正规。
+
 ## 尾序尺度
 
 [ScalePoints](../InfinitaryCombinatorics/PCF/ScalePoints.lean) 在同一 universe 内分开尺度长度 X、坐标 I 和正规基数族 a。这里的比较是最终逐点严格小于。尺度要求每个截面都被某项最终严格支配。通常取 I 为奇异基数 κ 的共尾度，X 为 κ⁺。定理逐一列出对这些参数用到的条件。
