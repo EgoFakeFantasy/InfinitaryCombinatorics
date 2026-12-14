@@ -28,10 +28,13 @@ def Approachable (A : X → Set X) (δ : X) : Prop :=
 def Approachability (X : Type u) [LinearOrder X] [WellFoundedLT X] : Prop :=
   ∃ A : X → Set X, (∀ x, BddAbove (A x)) ∧ ∃ D, IsClub D ∧ ∀ δ ∈ D, Approachable A δ
 
-theorem TailScale.good_of_approachability [Nonempty X] [NoMaxOrder X]
+/-- A fixed sequence of codes works on a club of points: only the
+individual point there needs to be approachable. -/
+theorem TailScale.club_good_of_approachable [Nonempty X] [NoMaxOrder X]
     (F : TailScale a X) (ha : Factors a κ) (hk : ℵ₀ ≤ κ) (hcf : κ < Order.cof X)
-    (hi : ∀ x : X, #(Iio x) ≤ κ) (hap : Approachability X) : GoodScale F.seq := by
-  obtain ⟨A,_,D,hd,hD⟩ := hap
+    (hi : ∀ x : X, #(Iio x) ≤ κ) (A : X → Set X) :
+    ∃ E : Set X, IsClub E ∧ ∀ δ ∈ E, Approachable A δ →
+      #I < Order.cof (Iio δ) → GoodAt F.seq δ := by
   have step (x : X) : ∃ t : X, #(A x) < κ → ∃ z < t, BoundsAt F.seq (A x) z := by
     by_cases h : #(A x) < κ
     · obtain ⟨z,hz⟩ := F.uniform_bound ha h
@@ -47,8 +50,8 @@ theorem TailScale.good_of_approachability [Nonempty X] [NoMaxOrder X]
   have hn := (hk.trans_lt hcf).ne'
   have he := PcfProject.diagonalClubHypothesis_of_small_initial_segments hn hsmall
     (fun x => Ici (t x)) (fun _ => PcfProject.isClub_Ici _)
-  refine ⟨_,he.inter hn hd,fun δ hδ h => ?_⟩
-  obtain ⟨c,_,hc,ho,hcode⟩ := hD δ hδ.2
+  refine ⟨_,he,fun δ hδ hA h => ?_⟩
+  obtain ⟨c,_,hc,ho,hcode⟩ := hA
   have hle : typeLT c ≤ κ.ord :=
     ho.trans_le (ord_le_ord.mpr ((Order.cof_le_cardinalMk _).trans (hi δ)))
   apply F.good_of_cofinal_bounds hc h
@@ -56,7 +59,14 @@ theorem TailScale.good_of_approachability [Nonempty X] [NoMaxOrder X]
   obtain ⟨x,hx,hcode'⟩ := hcode y hy
   rw [← hcode']
   obtain ⟨z,hz,hb⟩ := ht x (by rw [hcode']; exact short_cut hc hle hy)
-  exact ⟨z,hz.trans_le (hδ.1 x hx),hb⟩
+  exact ⟨z,hz.trans_le (hδ x hx),hb⟩
+
+theorem TailScale.good_of_approachability [Nonempty X] [NoMaxOrder X]
+    (F : TailScale a X) (ha : Factors a κ) (hk : ℵ₀ ≤ κ) (hcf : κ < Order.cof X)
+    (hi : ∀ x : X, #(Iio x) ≤ κ) (hap : Approachability X) : GoodScale F.seq := by
+  obtain ⟨A,_,D,hd,hD⟩ := hap
+  obtain ⟨E,he,hE⟩ := F.club_good_of_approachable ha hk hcf hi A
+  exact ⟨_,he.inter (hk.trans_lt hcf).ne' hd,fun δ hδ => hE δ hδ.1 (hD δ hδ.2)⟩
 
 /-- A two-cardinal reflection principle for algebras. Every family of
 coordinate operations and one extra operation has a closed suborder

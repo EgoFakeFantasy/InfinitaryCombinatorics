@@ -35,13 +35,28 @@ theorem gamma_select {a : I → Cardinal.{u}} {D : Set (Section a)}
   obtain ⟨d,hd,he⟩ := h _ (mem_range_self y)
   exact ⟨d,hd,(hg (p y) y rfl).le.trans he⟩
 
-theorem cover_of_gamma (hk : ℵ₀ ≤ κ) (ht : θ ≤ κ) (hl : κ < #X)
+/-! Generic refinement by products of the distinct large cell
+cofinalities. This works for simultaneous lists with their own ideals,
+not just for subsets of bounded cardinality. -/
+section Lists
+variable {T : Type u} {Y' : T → Type u} {J : ∀ t, Ideal (Y' t)} {g : ∀ t, Y' t → X}
+
+def ListSelect {T : Type u} {Y' : T → Type u} (J : ∀ t, Ideal (Y' t))
+    (a : I → Cardinal.{u}) (σ : Cardinal.{u}) (D : Set (Section a)) : Prop :=
+  ∀ (t : T) (Z : Set (Y' t)) (p : Z → I) (v : ∀ z, Point (a (p z))),
+    ∃ F : Set D, #F < σ ∧ (J t).Eventually fun y =>
+      ∀ h : y ∈ Z, ∃ d ∈ F, v ⟨y,h⟩ ≤ d.val (p ⟨y,h⟩)
+
+theorem listCover_of_products (hk : ℵ₀ ≤ κ) (hl : κ < #X)
     (hs : σ.IsRegular) (hu : ℵ₀ < σ) (hm : #X ≤ M)
-    (hb : ∀ ν, κ < ν → ν ≤ #X → ∀ τ, GammaRep ν θ σ τ → τ ≤ M) :
-    CoverBound X κ θ σ M := by
+    (hc : ∀ t, SetIdeal.CompleteBelow (J t) σ)
+    (prod : ∀ (I : Type u) (a : I → Cardinal.{u}), #I ≤ κ → Function.Injective a →
+      (∀ i, (a i).IsRegular) → (∀ i, κ < a i) → (∀ i, a i ≤ #X) →
+        ∃ D : Set (Section a), #D ≤ M ∧ ListSelect J a σ D) :
+    ListCoverBound J g κ σ M := by
   classical
   have hin := (hk.trans hl.le).trans hm
-  apply cover_of_reductions hk hs hu hin
+  apply listCover_of_reductions hk hs hu hin hc
   intro P
   let cf (C : Set X) := (#C).ord.cof
   let large := {C ∈ P.val | κ < cf C}
@@ -52,15 +67,9 @@ theorem cover_of_gamma (hk : ℵ₀ ≤ κ) (ht : θ ≤ κ) (hl : κ < #X)
   have big (C : Set X) (h : C ∈ large) : κ < #C := h.2.trans_le (Ordinal.cof_ord_le _)
   have hr (i : A) : (a i).IsRegular :=
     isRegular_cof (Cardinal.isSuccLimit_ord (hk.trans (big _ (ha i.property)).le))
-  have hp (i : A) : #A < a i := ((mk_le_mk_of_subset ha).trans hlarge).trans_lt (ha' i)
-  have ex : ∃ D : Set (Section a), #D ≤ M ∧ GammaCofinal a θ σ D := by
-    rcases gamma_alternative hr hp hs hin θ with h | ⟨J,S,τ,hj,hc,hs',he,hlt,hτ,⟨s⟩⟩
-    · exact h
-    have inj : Function.Injective a := fun x y h => Subtype.ext (hinj x.property y.property h)
-    obtain ⟨ν,hν,hle,hrep⟩ := extract_gamma hr inj ha'
-      (fun i => (Ordinal.cof_ord_le _).trans (mk_set_le i.val)) hj hc hs' he (hm.trans_lt hlt) hτ s
-    exact (hlt.not_ge (hb ν hν hle τ hrep)).elim
-  obtain ⟨D,hD,hd⟩ := ex
+  have inj : Function.Injective a := fun x y h => Subtype.ext (hinj x.property y.property h)
+  obtain ⟨D,hD,hd⟩ := prod A a ((mk_le_mk_of_subset ha).trans hlarge) inj hr ha'
+    (fun i => (Ordinal.cof_ord_le _).trans (mk_set_le i.val))
   have lift (C : large) : ∃ i : A, a i = cf C.val := by
     have h : cf C.val ∈ cf '' A := hA.symm ▸ mem_image_of_mem cf C.property
     obtain ⟨B,hB,he⟩ := h
@@ -77,27 +86,46 @@ theorem cover_of_gamma (hk : ℵ₀ ≤ κ) (ht : θ ≤ κ) (hl : κ < #X)
     (fun C => mk_range_le.trans ((mk_ord_toType _).trans_le C.property.2.2))
   let base : Cells X κ := ⟨pieces,hpieces⟩
   let next (d : D) : Cells X κ := ⟨range fun C : large => L C (d.val (p C)),mk_range_le.trans hlarge⟩
-  refine ⟨insert base (range next),?_,fun T hT => ?_⟩
+  refine ⟨insert base (range next),?_,fun t => ?_⟩
   · exact mk_insert_le.trans ((add_le_add (mk_range_le.trans hD) le_rfl).trans_eq
       (add_one_eq hin))
-  let Z := {x ∈ T | ∃ C : large, x ∈ C.val ∧ ∀ B ∈ P.val, x ∈ B → #C.val ≤ #B}
-  have hz : #Z ≤ θ := (mk_le_mk_of_subset (sep_subset _ _)).trans hT
-  choose c hc using fun x : Z => x.property.2
-  choose v hv using fun x : Z => hl' (c x) x.val (hc x).1
-  obtain ⟨F,hF,hsel⟩ := gamma_select hr (fun i => ht.trans_lt (ha' i)) hd hz
-    (fun x => p (c x)) v
+  let Z := {z : Y' t | ∃ C : large, g t z ∈ C.val ∧ ∀ B ∈ P.val, g t z ∈ B → #C.val ≤ #B}
+  choose c hc using fun z : Z => z.property
+  choose v hv using fun z : Z => hl' (c z) (g t z.val) (hc z).1
+  obtain ⟨F,hF,hsel⟩ := hd t Z (fun z => p (c z)) v
   refine ⟨insert base (next '' F),insert_subset_insert (image_subset_range _ _),
     mk_insert_le.trans_lt (add_one_lt_of_lt hs.aleph0_le (mk_image_le.trans_lt hF)),?_⟩
-  intro x hx C hC hxc hbig hleast
+  apply (J t).eventually_mono hsel
+  intro y hy C hC hxc hbig hleast
   by_cases h : κ < cf C
-  · let z : Z := ⟨x,hx,⟨⟨C,hC,h⟩,hxc,hleast⟩⟩
-    obtain ⟨d,hd',hle⟩ := hsel z
+  · let z : Z := ⟨y,⟨C,hC,h⟩,hxc,hleast⟩
+    obtain ⟨d,hd',hle⟩ := hy z.property
     refine ⟨next d,Or.inr (mem_image_of_mem _ hd'),_,mem_range_self (c z),hv z _ hle,?_⟩
     -- Only a least cell needs shrinking. Choose a large cell of least size.
     exact (hL (c z) _).trans_le ((hc z).2 C hC hxc)
   · let t : med := ⟨C,hC,hbig,le_of_not_gt h⟩
-    obtain ⟨y,hy⟩ := hr' t x hxc
+    obtain ⟨y,hy⟩ := hr' t _ hxc
     exact ⟨base,mem_insert _ _,R t y,mem_iUnion.mpr ⟨t,mem_range_self y⟩,
       hy y le_rfl,hR t y⟩
+
+end Lists
+
+theorem cover_of_gamma (hk : ℵ₀ ≤ κ) (ht : θ ≤ κ) (hl : κ < #X)
+    (hs : σ.IsRegular) (hu : ℵ₀ < σ) (hm : #X ≤ M)
+    (hb : ∀ ν, κ < ν → ν ≤ #X → ∀ τ, GammaRep ν θ σ τ → τ ≤ M) :
+    CoverBound X κ θ σ M := by
+  classical
+  have hin := (hk.trans hl.le).trans hm
+  apply (listCover_exact X κ θ σ M).mp
+  apply listCover_of_products hk hl hs hu hm (fun _ => complete_emptyOnly _ _)
+  intro I a hi inj hr ha hb'
+  have hp (i : I) : #I < a i := hi.trans_lt (ha i)
+  rcases gamma_alternative hr hp hs hin θ with ⟨D,hD,hd⟩ | ⟨J,S,τ,hj,hc,hs',he,hlt,hτ,⟨s⟩⟩
+  · refine ⟨D,hD,fun T Z p v => ?_⟩
+    obtain ⟨F,hF,h⟩ := gamma_select hr (fun i => ht.trans_lt (ha i)) hd
+      ((mk_set_le Z).trans T.property) p v
+    exact ⟨F,hF,(Ideal.emptyOnly _).eventually_of_forall fun y hy => h ⟨y,hy⟩⟩
+  obtain ⟨ν,hν,hle,hrep⟩ := extract_gamma hr inj ha hb' hj hc hs' he (hm.trans_lt hlt) hτ s
+  exact (hlt.not_ge (hb ν hν hle τ hrep)).elim
 
 end InfinitaryCombinatorics.PCF

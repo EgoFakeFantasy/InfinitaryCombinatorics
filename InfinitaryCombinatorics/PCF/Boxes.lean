@@ -14,23 +14,27 @@ theorem pi_size {B : I → Type u} (h : ∀ i, #(B i) ≤ κ) :
   rw [mk_pi]
   exact (Cardinal.prod_le_prod _ (fun _ : I => κ) h).trans_eq (prod_const' _ _)
 
-theorem box_cover (hm : μ.IsStrongLimit) (hi : #I < μ) (hl : μ ≤ #X)
-    (hk : ℵ₀ ≤ κ) (hσ : max ℵ₀ (max ((ρ + 1) ^ #I) (2 ^ #I)) < σ)
+/-- Boxes on positive sets, with a separate bound for the codes
+selected by each target. No regularity or strong limit is built in. -/
+theorem box_cover_of_budget (hl : ℵ₀ ≤ #X) (hi : 2 ^ #I ≤ #X)
+    (hk : ℵ₀ ≤ κ) (hr : 0 < ρ) (hu : ℵ₀ ≤ σ) (hpwr : 2 ^ #I < σ)
+    (hpow : ∀ t : I → Cardinal.{u}, (∀ i, t i < ρ) →
+      ∃ r, (∀ i, t i ≤ r) ∧ (r + 1) ^ #I < σ)
     (hs : Sparse J g #X) {d : X → Section a} (hd : Diverse J g d)
     (T : Set I) (ht : J.Eventually T)
     (hcov : ∀ i ∈ T, ∃ τ ≤ ρ, CoverBound (Iio (g i)) κ κ τ #(Iio (g i))) :
     CoverBound X (κ ^ #I) κ σ #X := by
   classical
   have codes (i : I) : ∃ P : Point (a i) → Set (Point (a i)), (∀ y, #(P y) ≤ κ) ∧
-      ∀ S : Set X, #S ≤ κ → ∃ F : Set (Point (a i)), #F ≤ ρ ∧
+      ∀ S : Set X, #S ≤ κ → ∃ F : Set (Point (a i)), #F < ρ ∧
         ∀ x ∈ S, i ∈ T → d x i < g i → ∃ y ∈ F, y < g i ∧ d x i ∈ P y := by
     by_cases h : i ∈ T
     · obtain ⟨τ,hτ,hc⟩ := hcov i h
-      obtain ⟨P,hp,he⟩ := cover_codes hc
+      obtain ⟨P,hp,he⟩ := cover_codes_strict hc
       refine ⟨P,hp,fun S hS => ?_⟩
       obtain ⟨F,hF,hh⟩ := he ((fun x => d x i) '' S) (mk_image_le.trans hS)
-      exact ⟨F,hF.trans hτ,fun x hx _ => hh _ (mem_image_of_mem _ hx)⟩
-    · exact ⟨fun _ => ∅,by simp,fun _ _ => ⟨∅,by simp,fun _ _ he => (h he).elim⟩⟩
+      exact ⟨F,hF.trans_le hτ,fun x hx _ => hh _ (mem_image_of_mem _ hx)⟩
+    · exact ⟨fun _ => ∅,by simp,fun _ _ => ⟨∅,by simpa using hr,fun _ _ he => (h he).elim⟩⟩
   choose P hp he using codes
   let A := {s : Set I | ¬ J.Small s}
   have ha : #A ≤ 2 ^ #I := (mk_set_le _).trans_eq mk_set
@@ -48,25 +52,27 @@ theorem box_cover (hm : μ.IsStrongLimit) (hi : #I < μ) (hl : μ ≤ #X)
     exact (mk_le_of_injective inj).trans ((pi_size (fun i : s.val => hp i.val (e i.val))).trans
       (power_le_power_left (aleph0_pos.trans_le hk).ne' (mk_set_le _)))
   obtain ⟨D,hD,hd'⟩ := hs.matching
-  refine ⟨⋃ z : D, range (box z.val),union_size (hm.aleph0_le.trans hl) hD
-    (fun _ => mk_range_le.trans (ha.trans ((hm.isStrongPrelimit hi).le.trans hl))),?_,?_⟩
+  refine ⟨⋃ z : D, range (box z.val),union_size hl hD
+    (fun _ => mk_range_le.trans (ha.trans hi)),?_,?_⟩
   · intro C hC
     obtain ⟨z,w,rfl⟩ := mem_iUnion.mp hC
     exact size z.val w
   intro S hS
   choose F hF hcode using fun i => he i S hS
+  obtain ⟨r,hr',hpow'⟩ := hpow _ hF
   let G (i) := insert (g i) (F i)
   let val (v : ∀ i, ↥(G i)) : Section a := fun i => (v i).val
   let U := {v | ModLT J (val v) g}
-  have hU : #U ≤ (ρ + 1) ^ #I :=
-    (mk_set_le _).trans (pi_size (fun i => mk_insert_le.trans (add_le_add (hF i) le_rfl)))
+  have hU : #U ≤ (r + 1) ^ #I :=
+    (mk_set_le _).trans (pi_size (fun i => mk_insert_le.trans (add_le_add (hr' i) le_rfl)))
   choose e ed em using fun v : U => hd' (val v.val) v.property
   refine ⟨⋃ v : U, range (box (e v)),?_,?_,?_⟩
   · intro C hC
     obtain ⟨v,hv⟩ := mem_iUnion.mp hC
     exact mem_iUnion.mpr ⟨⟨e v,ed v⟩,hv⟩
-  · exact (union_size (le_max_left _ _) (hU.trans ((le_max_left _ _).trans (le_max_right _ _)))
-      (fun _ => mk_range_le.trans (ha.trans ((le_max_right _ _).trans (le_max_right _ _))))).trans_lt hσ
+  · apply (mk_iUnion_le _).trans_lt
+    exact mul_lt_of_lt hu (hU.trans_lt hpow')
+      ((ciSup_le' (fun _ => mk_range_le.trans ha)).trans_lt hpwr)
   intro x hx
   let good (i) := i ∈ T ∧ d x i < g i
   have hg : J.Eventually good := J.eventually_and ht (hd.1 x)
@@ -90,5 +96,21 @@ theorem box_cover (hm : μ.IsStrongLimit) (hi : #I < μ) (hl : μ ≤ #X)
   refine ⟨box (e u) ⟨W,hw⟩,mem_iUnion.mpr ⟨u,mem_range_self _⟩,fun i h => ?_⟩
   rw [h.1]
   exact (hv i h.2).2
+
+theorem box_cover (hm : μ.IsStrongLimit) (hi : #I < μ) (hl : μ ≤ #X)
+    (hk : ℵ₀ ≤ κ) (hσ : max ℵ₀ (max ((ρ + 1) ^ #I) (2 ^ #I)) < σ)
+    (hs : Sparse J g #X) {d : X → Section a} (hd : Diverse J g d)
+    (T : Set I) (ht : J.Eventually T)
+    (hcov : ∀ i ∈ T, ∃ τ ≤ ρ, CoverBound (Iio (g i)) κ κ τ #(Iio (g i))) :
+    CoverBound X (κ ^ #I) κ σ #X := by
+  have hp := (le_max_right _ _).trans_lt hσ
+  refine box_cover_of_budget (ρ := Order.succ ρ) (hm.aleph0_le.trans hl)
+    ((hm.isStrongPrelimit hi).le.trans hl) hk (zero_le.trans_lt (Order.lt_succ ρ))
+    ((le_max_left _ _).trans hσ.le) ((le_max_right _ _).trans_lt hp)
+    (fun t ht => ⟨ρ,fun i => Order.lt_succ_iff.mp (ht i),(le_max_left _ _).trans_lt hp⟩)
+    hs hd T ht ?_
+  intro i hi
+  obtain ⟨τ,hτ,hc⟩ := hcov i hi
+  exact ⟨τ,hτ.trans (Order.lt_succ _).le,hc⟩
 
 end InfinitaryCombinatorics.PCF

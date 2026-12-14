@@ -55,23 +55,40 @@ def Reduces (T : Set X) (P : Cells X κ) (D : Set (Cells X κ)) : Prop :=
   ∀ x ∈ T, ∀ C ∈ P.val, x ∈ C → κ < #C → (∀ B ∈ P.val, x ∈ B → #C ≤ #B) →
     ∃ Q ∈ D, ∃ B ∈ Q.val, x ∈ B ∧ #B < #C
 
-theorem cover_of_reductions (hk : ℵ₀ ≤ κ) (hs : σ.IsRegular) (hu : ℵ₀ < σ)
-    (hm : ℵ₀ ≤ M)
+/-! Cells and lists are separate: the indexing type of a list and
+its notion of a negligible exception may vary with the request. -/
+section Lists
+variable {T : Type u} {Z : T → Type u} {J : ∀ t, Ideal (Z t)} {v : ∀ t, Z t → X}
+
+/-- A single small-block family covering each requested list modulo
+the ideal attached to that list. -/
+def ListCoverBound {T : Type u} {Z : T → Type u} (J : ∀ t, Ideal (Z t))
+    (v : ∀ t, Z t → X) (κ σ M : Cardinal.{u}) : Prop :=
+  ∃ P : Set (Set X), #P ≤ M ∧ (∀ C ∈ P, #C ≤ κ) ∧
+    ∀ t, ∃ F : Set (Set X), F ⊆ P ∧ #F < σ ∧ (J t).Eventually fun z => v t z ∈ ⋃₀ F
+
+def ShrinksAt (x : X) (P : Cells X κ) (D : Set (Cells X κ)) : Prop :=
+  ∀ C ∈ P.val, x ∈ C → κ < #C → (∀ B ∈ P.val, x ∈ B → #C ≤ #B) →
+    ∃ Q ∈ D, ∃ B ∈ Q.val, x ∈ B ∧ #B < #C
+
+theorem listCover_of_reductions (hk : ℵ₀ ≤ κ) (hs : σ.IsRegular) (hu : ℵ₀ < σ)
+    (hm : ℵ₀ ≤ M) (hc : ∀ t, SetIdeal.CompleteBelow (J t) σ)
     (step : ∀ P : Cells X κ, ∃ D : Set (Cells X κ), #D ≤ M ∧
-      ∀ T : Set X, #T ≤ θ → ∃ E ⊆ D, #E < σ ∧ Reduces T P E) :
-    CoverBound X κ θ σ M := by
+      ∀ t, ∃ E ⊆ D, #E < σ ∧ (J t).Eventually fun z => ShrinksAt (v t z) P E) :
+    ListCoverBound J v κ σ M := by
   classical
   choose next hn red using step
   let root : Cells X κ := ⟨{Set.univ},by simpa using one_lt_aleph0.le.trans hk⟩
   obtain ⟨A,hA,h0,ha⟩ := close_small (isRegular_succ hm) (hm.trans_lt (Order.lt_succ _))
     root next (fun p => Order.lt_succ_iff.mpr (hn p))
   let out (P : Cells X κ) := ⋃₀ {s ∈ P.val | #s ≤ κ}
-  refine ⟨out '' A,mk_image_le.trans (Order.lt_succ_iff.mp hA),?_,fun T hT => ?_⟩
+  refine ⟨out '' A,mk_image_le.trans (Order.lt_succ_iff.mp hA),?_,fun t => ?_⟩
   · rintro _ ⟨P,_,rfl⟩
     exact sUnion_size hk ((mk_le_mk_of_subset (sep_subset _ _)).trans P.property)
       (fun _ h => h.2)
-  have chooseStep (P : A) : ∃ F : Set A, #F < σ ∧ Reduces T P.val (Subtype.val '' F) := by
-    obtain ⟨E,he,hs',hr⟩ := red P.val T hT
+  have chooseStep (P : A) : ∃ F : Set A, #F < σ ∧
+      (J t).Eventually fun z => ShrinksAt (v t z) P.val (Subtype.val '' F) := by
+    obtain ⟨E,he,hs',hr⟩ := red P.val t
     let e : E → A := fun q => ⟨q.val, ha _ P.property (he q.property)⟩
     refine ⟨range e,mk_range_le.trans_lt hs',?_⟩
     have eq : Subtype.val '' range e = E := by
@@ -84,17 +101,67 @@ theorem cover_of_reductions (hk : ℵ₀ ≤ κ) (hs : σ.IsRegular) (hu : ℵ�
   choose small hh hs' using chooseStep
   obtain ⟨G,hG,hroot,hg⟩ := close_small hs hu (⟨root,h0⟩ : A) small hh
   let f (z : A) := out z.val
-  refine ⟨f '' G,?_,mk_image_le.trans_lt hG,fun x hx => ?_⟩
+  refine ⟨f '' G,?_,mk_image_le.trans_lt hG,?_⟩
   · rintro _ ⟨p,_,rfl⟩
     exact mem_image_of_mem _ p.property
+  -- No global bound on the union of the exceptions of the full tree
+  -- is needed. Only the small subtree chosen for this list matters.
+  have good : (J t).Eventually (fun z =>
+      ∀ p ∈ G, ShrinksAt (v t z) p.val (Subtype.val '' small p)) := by
+    apply (J t).subset_small (hc t hG
+      (fun p : G => {z | ¬ ShrinksAt (v t z) p.val.val (Subtype.val '' small p.val)})
+      (fun p => hs' p.val))
+    intro z hz
+    by_contra h
+    exact hz fun p hp => Classical.byContradiction fun hn =>
+      h (mem_iUnion.mpr ⟨⟨p,hp⟩,hn⟩)
+  apply (J t).eventually_mono good
+  intro z hz
+  let x := v t z
   let ranks := {ρ : Cardinal.{u} | ∃ p ∈ G, ∃ C ∈ p.val.val, x ∈ C ∧ #C = ρ}
   obtain ⟨_,⟨p,hp,C,hC,hxC,rfl⟩,hmin⟩ := Cardinal.lt_wf.has_min ranks
     ⟨_,⟨root,h0⟩,hroot,Set.univ,rfl,mem_univ x,rfl⟩
-  have hc : #C ≤ κ := by
+  have hb : #C ≤ κ := by
     by_contra! hl
-    obtain ⟨_,⟨q,hq,rfl⟩,B,hB,hxB,lt⟩ := hs' p x hx C hC hxC hl
+    obtain ⟨_,⟨q,hq,rfl⟩,B,hB,hxB,lt⟩ := hz p hp C hC hxC hl
       (fun B hb hx' => le_of_not_gt (hmin _ ⟨p,hp,B,hb,hx',rfl⟩))
     exact hmin _ ⟨q,hg _ hp hq,B,hB,hxB,rfl⟩ lt
-  exact mem_sUnion.mpr ⟨_,mem_image_of_mem f hp,mem_sUnion.mpr ⟨C,⟨hC,hc⟩,hxC⟩⟩
+  exact mem_sUnion.mpr ⟨_,mem_image_of_mem f hp,mem_sUnion.mpr ⟨C,⟨hC,hb⟩,hxC⟩⟩
+
+end Lists
+
+/-- Exact covering is the case of inclusions with no exceptions. -/
+theorem listCover_exact (X : Type u) (κ θ σ M : Cardinal.{u}) :
+    ListCoverBound (T := {T : Set X // #T ≤ θ}) (Z := fun T => T.val)
+      (fun T => Ideal.emptyOnly T.val) (fun _ => Subtype.val) κ σ M ↔
+    CoverBound X κ θ σ M := by
+  constructor
+  · rintro ⟨P,hp,hc,h⟩
+    refine ⟨P,hp,hc,fun T hT => ?_⟩
+    obtain ⟨F,hF,hf,he⟩ := h ⟨T,hT⟩
+    exact ⟨F,hF,hf,fun x hx => not_not.mp (he ⟨x,hx⟩)⟩
+  · rintro ⟨P,hp,hc,h⟩
+    refine ⟨P,hp,hc,fun T => ?_⟩
+    obtain ⟨F,hF,hf,he⟩ := h T.val T.property
+    exact ⟨F,hF,hf,(Ideal.emptyOnly _).eventually_of_forall fun x => he x.property⟩
+
+theorem complete_emptyOnly (Y : Type u) (σ : Cardinal.{u}) :
+    SetIdeal.CompleteBelow (Ideal.emptyOnly Y) σ := by
+  intro T _ f h y hy
+  obtain ⟨t,ht⟩ := mem_iUnion.mp hy
+  exact h t y ht
+
+theorem cover_of_reductions (hk : ℵ₀ ≤ κ) (hs : σ.IsRegular) (hu : ℵ₀ < σ)
+    (hm : ℵ₀ ≤ M)
+    (step : ∀ P : Cells X κ, ∃ D : Set (Cells X κ), #D ≤ M ∧
+      ∀ T : Set X, #T ≤ θ → ∃ E ⊆ D, #E < σ ∧ Reduces T P E) :
+    CoverBound X κ θ σ M := by
+  apply (listCover_exact X κ θ σ M).mp
+  apply listCover_of_reductions hk hs hu hm (fun t => complete_emptyOnly _ _)
+  intro P
+  obtain ⟨D,hD,hr⟩ := step P
+  refine ⟨D,hD,fun T => ?_⟩
+  obtain ⟨E,hE,he,h⟩ := hr T.val T.property
+  exact ⟨E,hE,he,(Ideal.emptyOnly _).eventually_of_forall fun z => h z.val z.property⟩
 
 end InfinitaryCombinatorics.PCF

@@ -73,6 +73,459 @@ example {I : Type u} [Finite I] (a : I → Cardinal.{u})
 - [GammaBounds](../InfinitaryCombinatorics/PCF/GammaBounds.lean) 的 `gamma_cofinal_iff` 取正则 σ 和无限 M。存在大小至多 M 的截面族，使任意截面在任意大小至多 θ 的支集上能由少于 σ 个成员逐坐标支配，当且仅当所有集中在此类支集上的适当 σ-完备理想所给出的正则真共尾数都至多为 M。所选成员可以随截面和支集变化，各坐标也可以使用不同的成员。
 - [GammaRepresentation](../InfinitaryCombinatorics/PCF/GammaRepresentation.lean) 的 `GammaRep ν θ σ τ` 表示 τ 属于 Γ(θ⁺,σ) 谱。见证使用至多 θ 个彼此不同、严格低于 ν 的正则基数，模适当 σ-完备理想趋向 ν，乘积的真共尾数为 τ。`ppGamma` 取这些 τ 的上确界。`GammaRep.cof_bounds` 从表示本身推出 σ ≤ cf ν ≤ θ。
 
+### σ 完备谱与生成元覆盖
+
+[CompleteSpectrum](../InfinitaryCombinatorics/PCF/CompleteSpectrum.lean) 提供 [Eisworth §1.4、§2.1](https://arxiv.org/abs/2101.12687) 使用的 σ 完备谱，沿用同一 universe 的指标与理想。
+
+- `CompletePossible a σ τ` 用适当的 σ 完备理想见证 τ 是真共尾数。`CompleteOn a S σ τ` 要求理想集中在 S 上，等价于在 S 上计算完备谱。σ = ℵ₀ 时两者分别等价于 `Possible`、`OnSupport`，无需假设任意 σ 完备理想有 σ 完备的超滤延拓。
+- `CompleteOn.compose`、`CompletePossible.compose` 允许把少于每个内层因子的多个完备谱标签合成；先取依赖和理想，再把同指标的坐标并回原积，保持 σ 完备。
+- 对 progressive 族和正则 σ，`Generates.completeOn_iff` 用阈值理想的 σ 完备化检验生成元与 S 的交。`complete_cover` 仅从 S 的 σ 完备谱中选出少于 σ 个生成元覆盖 S。`completeOn_cofinal` 给出少于 σ 个标签组成的共尾族，不声称有最大值；`completeOn_bounded` 在上界的共尾度至少 σ 时将逐个严格界统一为一个更小的界。
+
+### 严格大小界与最大谱
+
+[GammaStrict](../InfinitaryCombinatorics/PCF/GammaStrict.lean) 对应 [Eisworth, *The Pseudopower Dichotomy*, 定义 1.4.1–1.4.2](https://arxiv.org/abs/2101.12687)。`GammaRepresentable μ θ σ τ` 明确要求 μ 奇异、τ > μ 正则、支集大小严格小于 θ、每个标签均大于支集大小，且 τ 同时是模原理想的真共尾数和整个支集的最大谱值。`tcf_iff_strict_sequence` 逐点展开文献中的两个严格比较。
+
+- `gammaRepresentable_iff`：μ 奇异且 θ ≤ μ 时，严格表示等价于存在 ρ < θ 满足 `GammaRep μ ρ σ τ`。先删去过小标签，再用 `Generates.eventually_of_tcf` 限制到一个生成元。两次都只去掉原理想中的小集，保留 σ-完备性和同一个 τ。没有推断原支集无需缩小就有 τ 为最大谱值。
+- `GammaRepresentable.mono` 与 `ppGammaStrict_mono` 对应式 (1.4.8)：大小上界放宽、完备度要求降低。极限参数用 `ppGammaStrict_eq_sSup`，后继参数用 `ppGammaStrict_succ` 对接原来的 `ppGamma`。
+- `tcf_pushforward_of_small_fibres` 允许合并重复标签，要求每个纤维的大小小于相应正则基数。用它按初始序数重排可得 `gammaRepresentable_aleph0_iff` 和 `ppGammaStrict_aleph0`；取 ρ = cf μ 时，`ppGammaStrict_cof` 与 `pseudopower μ` 一致。
+
+### Γ 表示的复合与连续性
+
+[GammaContinuity](../InfinitaryCombinatorics/PCF/GammaContinuity.lean) 给出 [Eisworth, *The Pseudopower Dichotomy*](https://arxiv.org/abs/2101.12687) 中两条伪幂运算规则。这里 θ 正则、θ ≤ μ；σ 只需满足相应的完备度条件。
+
+- `sumIdeal_complete`、`tcf_sumIdeal`：外指标 i 上每个内积域 T i 可以不同。对不交并上的理想，外层和各内层的 σ-完备性传到总积；各内积的真共尾数作为外层因子时，外积和总积的真共尾数相同。不要求理想是超滤的对偶。
+- `GammaRepresentable.of_product` 先删小坐标再合并重复标签。`GammaRepresentable.compose` 因而允许各个内表示的支集重叠、大小在 θ 以下无预定共同界。θ 正则用于保证不交并仍有大小 < θ。
+- `GammaRepresentable.closed`（式 1.4.10）：同一 μ 处的 Γ(θ,σ) 可表基数集对大小 < θ 的 σ-完备 pcf 运算封闭。`GammaRepresentable.continuous`（命题 1.4.4）：若 σ ≤ cf μ < θ、正则 τ > μ 在无界多个 ν < μ 处可表，则它在 μ 处可表。使用命题正文的共尾数条件，不采用式 (1.4.13) 中自相矛盾的连写。连续性通过取标签有界理想和常值外积得到，不依赖无洞定理。
+
+### Γ 表示的无空隙与逆单调性
+
+[GammaNoHoles](../InfinitaryCombinatorics/PCF/GammaNoHoles.lean) 对应 [Eisworth, *The Pseudopower Dichotomy*, §1.4](https://arxiv.org/abs/2101.12687)，包括 (1.4.9) 和命题 1.4.3。这里使用严格大小界 < θ 和 σ 完备理想。
+
+- `GammaRepresentable.no_holes`：若 τ 可表示，则 (μ, τ] 内每个正则基数都可表示，保留相同的 θ、σ。先从真共尾数得到严格有向性，作阶梯插值，再规整到单射坐标和最大谱。不要求 2^|I| < τ。`GammaRep.no_holes` 与 `Represented.no_holes` 给出原先非严格大小界的版本。
+- `GammaRepresentable.succ`：当 μ 奇异且 σ ≤ cf μ < θ 时，μ⁺ 总可表示。结合 `gammaRepresentable_nonempty_iff` 与 `ppGammaStrict_lower` 得到非空的精确范围和下界。`GammaRepresentable.of_lt_pp` 要求严格小于上确界；对后继目标 ν⁺，`gammaRepresentable_succ_target_iff` 精确刻画能否取到端点。
+- `GammaRepresentable.inverse_mono`、`ppGammaStrict_inverse_mono`：η 奇异，θ 正则且 θ ≤ η < μ ≤ ppΓ(θ,σ)(η) 时，μ 处整个表示谱包含于 η 处的谱，上确界也逆单调。
+
+### 伪幂二分定理
+
+[GammaDichotomy](../InfinitaryCombinatorics/PCF/GammaDichotomy.lean) 对应 [Eisworth, *The Pseudopower Dichotomy*, 定义 3.1.2、4.2.1 和引理 4.1.1](https://arxiv.org/abs/2101.12687)。
+
+- `GammaClosedBeyond μ θ σ ξ` 要求 ξ < μ，且 (ξ,μ) 内每个满足 σ ≤ cf η < θ 的奇异基数 η 都有 ppΓ(θ,σ)(η) < μ。`EventuallyGammaClosed` 断言存在这样的 ξ。
+- `pseudopower_dichotomy`：μ 奇异，θ 正则，σ ≤ cf μ < θ < μ。μ 不是最终 Γ 闭的，当且仅当 μ 是 `gammaPoints μ θ σ` 的极限。其中每个 η 都最终 Γ 闭，σ ≤ cf η < θ < η < μ，且 **整个** PPΓ(μ) 恰为 PPΓ(η) 中大于 μ 的部分，不仅是上确界相等。证明不需 σ 正则。
+- `gamma_eventual_descent` 由最小缺失正则目标、无空隙和连续性给出统一的谱下降阈值；`exists_gammaClosedBeyond` 用逆单调性说明每个截点以上最早破坏闭性的基数本身是最终闭的。`ppGammaStrict_eq_of_mem_gammaPoints` 单独输出伪幂相等。
+
+### 最终 Γ 封闭与 PCF 不可达性
+
+[GammaInaccessibility](../InfinitaryCombinatorics/PCF/GammaInaccessibility.lean) 对照 [Eisworth, *The Pseudopower Dichotomy*, Lemma 3.1.3](https://arxiv.org/pdf/2101.12687#page=10)。这里显式写出原证明中用到的大小条件 |A| < θ，不主张可以对任意大 A 删去它。
+
+若 μ 奇异，θ 正则，σ ≤ cf μ < θ < μ，则 `eventuallyGammaClosed_iff_inaccessible` 给出：最终 Γ(θ,σ) 封闭等价于存在界 ξ < μ，使得对 (ξ,μ) 内每个在 μ 下有界的、大小 < θ 的正则基数集 A，pcfσ(A) 中每个值都严格小于 μ。ξ ≥ θ 时，同一 ξ 上还等价于每个 ξ < η < μ 都不能表示 μ⁺（`gammaClosedBeyond_iff_excludes_succ`）；逆单调性处理 ppΓ(η) = μ 的边界，不假定上确界取到。
+
+`GammaInaccessibleBeyond.tails` 允许有重复标签。若 σ 完备见证的真共尾数 ≥ μ，且所有标签都高于界 ξ ≥ θ，则原理想已包含所有标签有界的子集。`GammaInaccessibleBeyond.representable` 在标签全都 < μ 时给出 μ 处的严格表示。
+
+### 乘积中的连续截面与尺度读出
+
+[ContinuousCuts](../InfinitaryCombinatorics/PCF/ContinuousCuts.lean) 是处理两层乘积的辅助工具，背景见 [Eisworth, *The Pseudopower Dichotomy*, §2](https://arxiv.org/pdf/2101.12687#page=7)。这里的连续截面构造不是对该文黑箱定理的重新表述。
+
+- `continuous_history` 在各坐标都是 > δ 的正则基数、δ 正则时，对任意依赖全部过去和当前截面的操作给出坐标逐一正规、并在后续步骤逐点超过该操作的 δ 长链。链的每个坐标有共尾数 δ 的严格上确界。
+- `club_envelope` 先为每个截点选定一个包络，再对任意通往该截点的正规道路在闭无界集上逐点控制。`diagonal_envelope` 在 ℵ₀ < δ 且 |I| < δ 时允许按每批 < δ 个动态指定行，不要求所有行合起来仍少于 δ。
+- `read_continuous_cut` 对原理想上的逐点严格尺度，在 |I| < δ < τ、δ 和尺度长 τ 都正则时给出两个固定映射。只要截面链从某步起对第一个操作的像严格低于极限，第二个映射就在原理想模下从单个尺度位置读出极限。不要求任意截点都有精确上界。
+
+### 由梯子选取自适应比较序列
+
+[AdaptiveLadders](../InfinitaryCombinatorics/PCF/AdaptiveLadders.lean) 的 `adaptive_envelope` 在 δ 正则、ℵ₁ < δ、|I| < δ、两侧坐标正则且严格高于 δ 时适用，另一侧的行空间 X 不受大小限制。这是为 [Eisworth, *The Pseudopower Dichotomy*, §2](https://arxiv.org/pdf/2101.12687#page=8) 的大小约化问题提供的组合工具。
+
+先固定包络，再允许第 n 步从前 n 对截面选择 < δ 个行。每一步都能使第二个截面逐点超过第一个截面的给定秩，且选中行上的成功比较传到最终截点。两个额外的闭包条件可由整条可数序列决定。证明只对有限历史取对角交，再由 `bounded_ladder_guess` 找到落入这个闭无界集的一条梯子。不要求 δ 对可数幂封闭，也没有把一条成功序列上的结论提升到所有序列。
+
+### 自适应投影与完备谱
+
+`CompleteProjection.lean` 将完整比较链上的坐标覆盖转为真正的 σ-完备余终数。设 τ 由原积上一个 σ-完备理想表示，δ 是高于 ℵ₁ 和原指标数、低于两积所有正则因子的正则基数。每段有限历史可选择 <δ 行，整个行空间不必小。若每次尊重秩的运行都使每个原坐标至少一次被所选行严格超过，`complete_projection` 就给出一次运行，其访问行上的 σ-完备谱含有 ν ≥ τ。
+
+核心是 `cut_obstruction`：沿固定投影推前原理想，并在正集上局部化，从而保留 σ-完备性。在投影谱全部偏低的假设下，读出连续截口所用的短尺度被原积的有向性压住，产生对最终截口比较的反证。若行标签来自原 pcf 且 τ 为普通最大值，`complete_projection_max` 保留最大值本身，并给出访问行的基数界。这里尚需由具体的覆盖问题提供有限历史上的选行策略；未假定所有 pcf 标签构成渐进集。
+
+### 完备表示的缩域定理
+
+`SizeReduction.lean` 的 `complete_size_reduction` 对应 Eisworth《The Pseudopower Dichotomy》定理 2.2.1。设由正则因子组成的渐进积以 R 为指标被任意子族覆盖，σ 正则，τ 是普通 pcf 最大值且属于全积的 σ-完备谱，但不属于任何覆盖块的 σ-完备谱。则存在至多 |R| 个互异标签，每个取自某一块的 σ-完备谱，且新积的 σ-完备谱仍含 τ，普通最大值仍是 τ。输入不要求块互斥，也不额外要求 |A|⁺ < min(A)。
+
+证明不用假设整个 pcf(A) 渐进。若块数小于原指标数，σ-完备性给出 σ ≤ |R|，由低标签引理在原见证理想上删去首个可能碍事的后继，再用同一套生成元反复覆盖各块剩下的坐标。对某一行比较失败的余集落在该行标签以下的理想中；若某个坐标永不成功，选覆盖它的最小标签就得到矛盾。应用 `complete_projection_max` 后去掉重复标签。这个论证替代了原文所用的初等子模型步骤，并不主张已构造定理 2.1.3 的整套内部反射生成元。
+
+### 最终闭合基数上的最小表示
+
+`GammaReduction.lean` 将缩域定理用于 Eisworth 定理 3.2.1。当 μ 最终 Γ(θ,σ)-闭合且 σ ≤ cf μ < θ < μ，σ、θ 正则时，`EventuallyGammaClosed.spectrum_iff` 给出每个 τ 在 Γ(θ,σ) 与 Γ((cf μ)⁺,σ) 下可表示性的等价，`pp_eq` 再取上确界。这里右端用严格阈值 (cf μ)⁺，即指标至多 cf μ 个；由终段条件不能更少。证明先在闭合阈值上方取尾积，按 cf μ 个有界片覆盖并缩域，再对缩域所得的同一个理想验证全部终段条件，未将该理想等同于有界理想。
+
+`unbounded_gammaPoints_of_pp_lt` 和 `spectrum_iff_of_small_cof_points` 分别对应推论 4.1.2、命题 4.2.2：严格的伪幂差迫使具有同一伪幂的最终闭合点无界；若二分法中共尾度不超过 cf μ 的点无界，则连续性也给出最小表示，毋需在 μ 处假设最终闭合。
+
+### 对所有子覆盖同时缩域
+
+`simultaneous_projection` 把投影结论加强为同一次运行上所有仍能覆盖原坐标的访问行子族都有效。`simultaneous_size_reduction` 给出 Eisworth 引理 3.2.2 所需的组合步骤：设 δ 正则且高于 ℵ₁、原指标数和块数，所有原因子大于 δ，σ 正则且不超过块数。若普通最大值 τ 属于原积的 ρ-完备谱，则可给每块一次选定 <σ 个来自块内 σ-完备谱的标签；任意子覆盖所选标签的并仍以 τ 为普通最大值，并保持原来的 ρ-完备表示。这里有意区分选行参数 σ 与最终理想的完备性 ρ。
+
+每次比较只产生 <σ 个子任务，未解决坐标对应的标签严格下降。对标签做良基归纳，可将每一块所需的所有行限制到 <σ 个；这在 σ = ℵ₀ 时给出的是有限集，而不是可数并界。旧的单次投影和缩域 API 保持原签名。
+
+### 可在任意充分多行上读取的表示
+
+`GammaRows.lean` 给出 Eisworth 引理 3.2.2 的数组接口。原表示的理想完备性记作 ρ，最终闭合的参数记作 σ。先由 `GammaRepresentable.organized` 得到 cf μ 行、互异的正则标签和每行 <σ 的界。任取 cf μ 行，所选标签并集的普通 pcf 最大值不变，且仍由 ρ-完备理想表示它（`GammaRows.full_spec`）；少于 cf μ 行的所有 σ-完备余终数都低于 μ（`GammaRows.small`）。同一标签可以出现在多行；以 cf μ 的初始序数编号时，满基数子集恰为无界子集。
+
+原文陈述写 σ ≤ cf μ，证明中抽取统一宽度时使用 σ < cf μ。`GammaRepresentable.organized_uniform` 在此严格条件下给出共同宽度 w < σ，足以用于随后定理 3.3.1；等号情形只断言逐行 <σ 的版本，不将正则性误用为等号端点的常值抽取。
+
+### 提高表示理想的完备度
+
+Eisworth《The Pseudopower Dichotomy》定理 3.3.1：`EventuallyGammaClosed.upgrade_iff` 在 μ 最终 Γ(θ, σ)-闭、σ ≤ ρ ≤ υ 及每个 ρ ≤ η < υ 满足 cov(η, η, σ, 2) < cf μ 时，将 Γ(θ, ρ) 表示谱化为 Γ((cf μ)⁺, υ) 表示谱。这里 ρ 是原文的 τ。证明并不要求各行等宽：若 <υ 个小集能覆盖 cf μ 行，`row_completion` 用覆盖数界同时缩减一大批行用到的集合数，直至与原 ρ-完备阈值矛盾。高真余终度由阈值理想的完备化产生，原最大元再把它钉在目标值上。
+
+定理 4.2.3：`spectrum_iff_of_upgrade_points` 和 `pp_eq_of_upgrade_points` 在无界多个局部点 η ∈ XΓ(θ,σ)(μ) 上逐一检查 cf η < χ 及每个 σ ≤ ζ < υ 的 cov(ζ, ζ, σ, 2) < cf η。先提升局部完备度，再用连续性回到 μ。这里比较的是 **cf η**，无需擅加 cov(ζ, ζ, σ, 2) < υ。
+
+### 表示谱的并与覆盖数分解
+
+`GammaUnion` 给出 Eisworth《The Pseudopower Dichotomy》§§5.1、5.2、7.1 的主要公式。μ 奇异，σ ≤ υ ≤ cf μ < θ < μ，σ、υ、θ 正则。若每个 σ ≤ η < υ 都有 cov(η, η, σ, 2) < cf μ，则：
+
+- `gamma_spectrum_choice` 在所有目标上统一选一边：要么都能改用 cf μ 个因子，要么都能把理想完备度提升到 υ。`gamma_union_iff` 是 (5.2.1) 的逐点等价；`ppGammaStrict_add` 是对应的基数和公式 (5.2.3)。
+- `gamma_union_finite`、`ppGammaStrict_add_finite` 消去有限次后继区间的覆盖假设。正则 η 用真初段覆盖，σ = ℵ₀ 时即使 η 奇异也可用有限子集覆盖。
+- `represented_union_iff`、`ppAt_add` 使用原来的 **≤θ** 接口，其中 cf μ ≤ θ < μ，θ 不必正则。严格参数是 θ⁺，与原文 (5.1.1)、(5.1.3) 和证明一致。
+- 当 ℵ₀ < σ 时，`strictCov_add` 将相同的分解传给 cov(μ, μ, θ, σ)，`strictCov_add_succ` 给出 (7.1.5)，`strictCov_add_cof` 给出 (7.1.9)。后二者沿用 §7.1 的范围 (7.1.1)，不把公式延伸到 θ ≥ μ。
+
+### 最小基数与伪幂有限值域
+
+固定开下界 κ，`gammaCrossings μ κ θ σ` 由 κ < η ≤ μ 中满足 σ ≤ cf η < θ、ppΓ(θ,σ)(η) ≥ μ 的奇异 η 组成。随 θ 增大这些集合递增，故非空时最小元只有有限多种（`finite_least_crossings`）。θ ≤ κ 正则时，最小元在 κ 以上 Γ 闭，否则逆单调性会使更早的 η 也达到 μ。`pp_of_least_crossing` 由此把最小元处的值化为与 θ 无关的 ppΓ((cf η)⁺,σ)(η)，并证明它控制开区间中全部相关值。
+
+对应 [Eisworth 定理 5.3.1](https://arxiv.org/pdf/2101.12687#page=20) 的不可数共尾数情形：`ppGammaStrict_finite` 在 μ 奇异、ℵ₀ < cf μ、σ 正则且 σ ≤ cf μ 时证明正则 θ ∈ (cf μ, μ) 对应的伪幂值域有限。`ppGammaStrict_finite_all` 还允许奇异 θ。这里先对任取的可数多个 θ 及其下降阈值求共同上界，再取同一开区间上的最小元；并未假设各自从不同下界取出的最小元单调。cf μ = ℵ₀ 时没有使用这一步，也不据此断言该端点的有限性。
+
+### 奇异基数上的尺度（无额外基数算术假设）
+
+- `singular_scale` 给每个奇异 μ 选出长度 cf μ 的严格递增正则基数列 a，逐项大于 cf μ，在 μ 中共尾。乘积的逐点共尾度是 μ⁺，且在**有界理想**上有长度 μ⁺ 的尺度。这里断言存在这样的列，不是任意共尾列都可以。参见 Lambie-Hanson, *Good and bad points in scales* §1 和 Eisworth, *The Pseudopower Dichotomy* §1.4。
+- 依赖顺序：`GammaRepresentable.succ` 给谱顶为 μ⁺ 的族 → `singular_sequence` 递归抽稀并用 PCF 复合保留谱上界 → `Factors.scale_of_spectrum` 用对角定向性把阈值理想压进有界理想。`tailScale_iff_threshold` 刻画渐进乘积何时在真尾部实现谱顶；`tailScale_iff_tcf` 对接 tcf 与原 `TailScale`。
+- `singular_veryGood_of_square`、`singular_bad_of_transfer` 分别由全平方或原 `OrderedTransfer` 产生很好尺度或指定共尾度上的驻集坏点，不假设 GCH。若因子预先给定，仍可用原 `Factors.veryGood_of_gch_square` 等。
+
+### 有界理想上的完整表示
+
+[BoundedRepresentation](../InfinitaryCombinatorics/PCF/BoundedRepresentation.lean) 对照 [Eisworth, *The Pseudopower Dichotomy*, Corollary 3.2.3（Shelah）](https://arxiv.org/pdf/2101.12687#page=13)。
+
+- `Represented.by_bounded`：ℵ₀ < cf μ ≤ θ < μ，且对充分大的奇异 ν < μ 有 cf ν ≤ θ ⇒ ppθ(ν) < μ，则每个 τ ∈ PPθ(μ) 均能用次序型 cf μ 的严格递增正则基数列在有界理想上表示。θ 不必正则。`represented_iff_bounded` 给出全谱等价；不将 cf μ = ℵ₀ 纳入此结论。
+- 证明链：`GammaRepresentable.organized_uniform` 的等宽有限行 → `finite_positive_column`、`GammaRows.column` 对一列的每个大子集保留谱顶 → `singular_sequence` 抽稀并用 `onSupport_image_iff` 运输支集谱 → `belowIdeal_eq_tail` 识别整个阈值理想 → `GammaRows.bounded_sequence`。可经 `BoundedRepresentation.gamma` 回到 cf μ 完备谱。
+
+### 好点、统一精确上界与逐点阶梯
+
+[LocalExact](../InfinitaryCombinatorics/PCF/LocalExact.lean) 对应
+[Lambie-Hanson, *Good and bad points in scales*](https://arxiv.org/abs/1311.5522)
+命题 5.1、引理 7.2 与第 7 节的两类障碍。
+
+- `good_iff_interleaved`、`good_iff_uniform_exact`：对原有序尾部递增列，若坐标数严格小于列的共尾度，
+  有好子列、与逐坐标严格递增的阶梯双向交错、存在逐坐标共尾度均为列共尾度的精确上界三者等价。
+  取初段 `Iio β` 即得尺度的好点判据。阶梯的逐点上确界就是所求上界。
+- `OrdinalProduct.uniform_exact_iff_interleaved` 对任意理想有效。上界和比较取模，
+  但阶梯严格增长以及共尾度等式要求每个坐标都满足。`ExactUpper.mono`、
+  `ExactUpper.unique` 处理局部化及唯一性；`UniformLadder.obstructions` 区分上界本身失效和某级阶梯逃逸。
+
+### 可数片上的精确上界拼接
+
+[ExactGluing](../InfinitaryCombinatorics/PCF/ExactGluing.lean) 对应
+[Lambie-Hanson 引理 7.1](https://arxiv.org/pdf/1311.5522#page=19)。
+`OrdinalProduct.glue_exact`：θ 不可数正则，θ < 𝔟 或 𝔡 < θ，原列在并集上模有限严格递增；
+若每片有共尾度逐点为 θ 的精确上界，则有并集的子集 B，几乎包含每一片，且在 B 上仍有这样的精确上界。
+不要求并集是整个 ℕ，甚至无需各片递增。用片间交集上的唯一性拼合，再用同一张对角表同时处理双向交错。
+
+`glue_exact_iff_diagonal`、`diagonal_obstructions` 不预设 θ 与 𝔟、𝔡 的次序。
+固定候选上界若在所有对角集上失效，则有一种障碍在每个对角集上成立，见证行可以随对角集而变。
+
+### 很好尺度与同时反射
+
+[ScaleReflection](../InfinitaryCombinatorics/PCF/ScaleReflection.lean) 对应
+[Cummings–Foreman–Magidor, *Squares, scales and stationary reflection*](https://www.math.cmu.edu/users/jcumming/papers/jpaper.pdf#page=13)
+定义 3.3(4)、3.11、定理 5 及注 3.12。
+
+- `EverywhereVeryGood` 在所有符合共尾度条件的点要求很好性；`VeryGoodScale` 仅在一个 club 上要求。
+  `VeryGoodScale.reflection_obstruction` 使用后一条件：对任意驻集 T，先交该 club，再逐坐标取常值驻集纤维。
+  在每个高共尾度点，能在那里反射的纤维指标都有界。
+- `TailScale.few_reflections`、`TailScale.not_simultaneous`：在奇异 κ 的后继上，同一组 cf κ 个驻集在每个
+  共尾度 > cf κ 的点至多有严格少于 cf κ 个指标能反射，故 Refl(cf κ,T,≥(cf κ)⁺) 失败。这并不排除较短组的同时反射。
+  `not_simultaneous_of_square` 将此与无 GCH 的 Jensen 方块应用相接。
+
+### 有界宽度的方块与全点很好性
+
+[NarrowSquare](../InfinitaryCombinatorics/PCF/NarrowSquare.lean) 对应
+[Cummings–Foreman–Magidor 定理 4](https://www.math.cmu.edu/users/jcumming/papers/jpaper.pdf#page=13)。
+`TailScale.follow_rows` 允许一行内按坐标选择控制集；
+`TailScale.follow_families` 在每个坐标合并所有装得下的短行。
+`veryGoodAt_of_cuts` 只用指定 club 的真初段，因此容许整个 club 的序型恰为 κ。
+
+`singular_everywhereVeryGood_of_square`：κ 奇异，固定 μ < κ，□(κ,≤μ) 推出存在一条
+在每个共尾度 > cf κ 的点都很好的尺度。不假定 GCH、不要求 μ 小于首项。
+`not_simultaneous_of_squareAtMost` 合并定理 4 和 5 得到同时反射限制。
+这里要求统一的 μ，不能把宽度逐点小于 κ 或弱方块直接代入。
+
+### 很好尺度的连续化
+
+[ContinuousVeryGood](../InfinitaryCombinatorics/PCF/ContinuousVeryGood.lean) 对应
+[Cummings–Foreman–Magidor 定义 3.16 与定理 6](https://www.math.cmu.edu/users/jcumming/papers/jpaper.pdf#page=14)。
+`TailScale.tighten` 在同一组因子上逐点下调一条全点很好尺度，保持低共尾度行不变，
+在每个高共尾度点使该行成为新初段的精确上界。这里的测试函数任取序数值，不预设属于乘积。
+
+`ClubColumn.unique`、`ClubColumn.trace` 分别处理不同 club 的列上确界和嵌套极限点。
+`ExactAt.tail_cof` 确定新行在尾部的逐点共尾度；首段小因子不作虚假的全称保证。
+`singular_tight_of_square` 从统一宽度小于 κ 的方块一次构造因子和连续的全点很好尺度。
+
+### 局部精确上界的首种障碍：逃逸行
+
+[《Good and bad points in scales》§7，Lemma 7.3](https://arxiv.org/pdf/1311.5522#page=19)
+在 𝔟 = ℵ₁ 下的结论为 `OrdinalProduct.escaping_rows_alephOne`。
+更一般的 `escaping_rows` 直接取长度 𝔟：对递增且相邻差集无限的 Aₙ，
+在各差集取有限前缀。长度 𝔟 的递增无界族使前缀之并在每个 Aₙ 内有限，
+但每个模有限覆盖全部 Aₙ 的集合都与某行的前缀之并有无限交。
+将该行在这些位置移至更高的序数块，局部的同一常值精确上界不变。
+在任一共同覆盖上，哪怕对它作局部有限修改也不能得到上界；
+由局部唯一性可知，甚至没有任何精确上界。无须假设 ⋃ₙ Aₙ = ℕ 或 𝔟 = 𝔡。
+这是单个序列的结论，不宣称驻集多个坏点或解决好尺度理想的 P-理想问题。
+
+### 局部精确上界的第二种障碍：上界仍在，梯子逃逸
+
+[同文 §7，Lemma 7.8](https://arxiv.org/pdf/1311.5522#page=21)。
+`OrdinalProduct.escaping_ladders` 在 𝔡 = ℵ₁ 下取长度 ω₁，显式使用序数积 ω₁ · ω₁。
+同一常值现在是全域严格上界，并在每个 Aₙ 上精确；但每个共同的模有限覆盖上
+都有一个固定的块起点不受任何一行最终严格控制，因而不存在精确上界。
+`escaping_ladders_diagonal` 还允许任意局部精确的候选上界及其任意一致梯子；
+台阶依赖于对角集，却同时反驳全部行。
+证明改用 `Delays`：每个时刻只有有限多前驱激活，推迟激活的时刻在行间
+只容许有限多个例外。取最早激活标记的秩为第一分量、行号为第二分量，
+既保持模有限严格递增，又让支配族挑出的标记永远处于低块。
+
+### 驻多初段与全局精确上界
+
+[同文 §7，Fact 7.13](https://arxiv.org/pdf/1311.5522#page=23) 对应
+`OrdinalProduct.stationary_uniform_iff`。任意理想 J、任意良序长度 ζ、
+模 J 严格递增的序数函数列，以及正则 |I| < θ < cf ζ：
+驻集多个共尾度为 θ 的初段有各坐标共尾度**等于** θ 的精确上界，
+当且仅当全列有各坐标共尾度**至少** θ 的精确上界。
+从右往左用 `Good.sandwich` 在任意 club 上构造逐点严格递增的夹逼梯子；
+从左往右用 `sparse_cofinal` 跳过每个投影失败见证，在所取序列的极限点反证，
+再接 `Projects.good`。这里无需假定 ζ 正则；有限坐标另由
+`Increasing.good_finite` 逐一处理非小单点，包含 θ = ℵ₀ 的边界。
+
+### 强增、任意共尾子列与投影
+
+[Abraham–Magidor, *Cardinal Arithmetic*, §2](https://www.winterschool.eu/files/3-Cardinal_Arithmetic.pdf#page=14)。
+`OrdinalProduct.StronglyIncreasing` 依 Definition 2.4 为每行选一个固定小集，
+一对行只排掉这两行的小集；`FreeEarlier` 是只能排后行的更强版本（2.5）。
+`strong_iff_exact` 和 `strong_iff_interleaved` 处理 2.6 的三个等价条件：
+长度为正则 θ > |I| 时，存在同长度强增子列、存在模理想几乎处处共尾度
+等于 θ 的精确上界、与逐点递增列共尾交错。这里不要求 θ > |I|⁺。
+`BoundingProjection` 按 2.10 仅要求坐标上确界模 J 严格控制各行；
+`projects_iff_sup` 证明它与处处严格控制、原全定义网格等价。
+`Star.boundingProjection` 是 2.12。对全列共尾度 λ > |I|⁺ 及正则 |I| < θ ≤ λ，
+`star_iff_bounding_projection` 给出 2.15：每个共尾集可抽取序型 θ 的强增列、
+模理想投影性质、存在模理想几乎处处共尾度至少 θ 的精确上界，三者等价。
+
+### 限制生成元与小谱上的光滑系统
+
+[Abraham–Magidor §6](https://www.winterschool.eu/files/3-Cardinal_Arithmetic.pdf)
+与 [Eisworth §2.1](https://arxiv.org/abs/2101.12687) 的生成元采用同一个阈值理想等式。
+`completeOn_image_iff` 在支撑上只要 |S| < b(g i) 即保留 σ 完备谱，允许 g 重复坐标。
+`below_image_iff`、`Generates.comap` 与 `closed_preimage` 分别给出阈值、生成元与闭性的限制。
+
+对渐进列 a 和任意清单 b : X → pcf(a)，若 |X| < 每个 a(i)，
+`smooth_enlargement` 把两列并在同一渐进乘积里且不改变谱。
+`smooth_labels` 同时在原列上取两类标签的光滑生成元；同值标签共享生成元，
+成员关系 i ∈ B(x) 等价于 B(a(i)) ⊆ B(x)。
+`smooth_generators_for` 只保留所需标签，`SmoothOn.reindex` 可再任意限制。
+这不假定整个 pcf(a) 渐进，也不声称给出了初等子模型内部的同时覆盖或同一系统的闭性。
+
+### 光滑生成元的截尾与端点
+
+沿用 [Eisworth §2.1](https://arxiv.org/abs/2101.12687) 的传递性定义。
+`Generates.extend_support` 将生成元从支撑 S 原样推回原乘积，要求 S 的补集在该标签的下阈值理想中小。
+据此，`smooth_of_finite_initial` 只要求 ≤ |X| 的坐标**取值**有穷多种，不限制它们的重复次数。
+对低标签用整个初段，对高标签在删去初段后的乘积上用光滑生成元，两部分支撑不交。
+这包含 `smooth_endpoint` 的 |X| = min(a) 情形。
+
+`smooth_spectral_set` 允许直接使用高一层的基数集合 Λ，大小条件是 |Λ| ≤ lift(σ)，
+其中 ≤ σ 的坐标取值有穷。若 ≤ 2^|I| 的坐标取值有穷，`smooth_full_spectrum`
+便同时对整个 pcf(a) 的标签在 **a 上** 给出光滑生成元。例子允许 2^|I| = min(a)。
+结论既不要求把整个谱当作渐进乘积，也不包括无条件的全谱光滑或闭且光滑生成元。
+
+### 闭且光滑的同一套生成元
+
+`ClosedSmooth` 对应 Shelah [Sh:430](https://shelah.logic.at/papers/430/) Claim 6.7。
+`closed_smooth_generators` 只要求每个 aᵢ 正则且 |I| < aᵢ。它在原坐标上同时给
+出生成理想等式、传递性和 Bⱼ = {i | aᵢ ∈ pcf(Bⱼ)}，标签可重复。由此
+aᵢ ∈ pcf(Bⱼ) 当且仅当 Bᵢ ⊆ Bⱼ。没有预设幂集间隙。
+`closed_smooth_extension` 对其余基数标签也给闭生成元，传递性仍只在原标签上。
+
+证明用 `tight_club_envelope` 和 `simultaneous_read` 选两个阶段，使所有相应
+严格比较集都能读出同一个截点的坐标。在满足这些读法和局部最小上界条件的
+全体截点中，令 Bⱼ 为从第 j 坐标可确定的坐标集。确定性本身可传递；
+`LeastAt.eq_of_agree` 使它对 PCF 闭合。`determined_bound` 在截点选择前
+给出逐阶段对的界，保证 Bⱼ 属于后继理想。最后将最低标签与较高的尾段拼合。
+
+### 谱标签与任意交
+
+`SpectralSystem` 要求每个 Bₓ 是闭生成元，并把传递性加强为：若 bᵧ ∈ pcf(Bₓ)，
+则 Bᵧ ⊆ Bₓ。标签 bᵧ 不必出现在原坐标中；只要它属于全谱，逆向也成立。
+`spectral_small` 经扩张和拉回构造这一系统，`spectral_of_finite_initial`
+允许 |L| 以下（含端点）只有有限多个不同的坐标值。对高一层 universe 的
+谱标签集用 `spectral_set`；若 ≤ 2^|I| 的不同坐标值有限，则 `spectral_full`
+适用于整个谱作为标签集，仍在原坐标上生成理想。
+
+`SpectralSystem.complete_inter` 在任意子集 S 上同时判定与任意多个 Bₓ
+取交后的 σ-完备谱：目标 bᵧ 须在 S 的 σ-完备谱中，并在每个所交的 Bₓ
+的普通谱中。这不要求指标族小于 σ；同一个见证理想集中在 Bᵧ 上，Bᵧ
+已经包含在全部 Bₓ 中。取 σ = ℵ₀ 得普通谱的任意交公式。
+
+### 小并的交紧致性与阈值理想
+
+`GeneratorCompactness.lean` 区分两个层次。对渐进正则族与正则 σ，
+`completion_cover_iff` 把集合 S 属于阈值理想的 σ 完备化等价为：
+S **包含于** 少于 σ 个标签严格小于阈值的生成元之并；
+只须列出 S 上的 σ 完备谱，不要求生成元相互嵌套。
+
+`GeneratorUnion` 则要求 S **等于** 少于 σ 个生成元之并。若同一
+`SpectralSystem` 列出全域的 σ 完备谱，`generatorUnion_iff` 以
+S 上每个可实现标签的生成元都包含于 S 来刻画这一点。
+`generatorUnion_iInter`、`generatorUnion_compact_on` 说明任意多个这样的小并
+的交仍是小并；在任意给定子集上的交只须原族中少于 σ 项。
+证明对标签作良基归纳：一条非冗余约束把当前生成元截成只能由严格
+较低标签覆盖的部分。`generatorUnion_stabilizes` 给出共尾数至少为 σ
+的递减链最终稳定。`finite_generator_compactness` 在非空族且不超过
+2^|I| 的不同因子值只有有限个时给出一套实在的普通生成元及有限交结论。
+这里未假设任意长的交都保持在同一 σ 完备滤子中。
+
+### 用有限个谱标签编码连续特征函数
+
+`AmpleCuts a δ V` 要求先固定截点族 V，然后给定任意读取全部旧阶段与
+当前截面的封闭要求，仍能选到各坐标严格递增连续、服从要求且终点在 V
+中的 δ 长链。`characteristic_cover` 证明 V 的最小大小恰好是乘积
+的逐点共尾数。前提是非空正则因子族及不可数正则 δ 满足 #I < δ < aᵢ；
+不假设谱的基数小于最小因子，也不假设 SSH。
+
+这是 [Abraham–Magidor, *Cardinal Arithmetic* §5，特别是推论 5.9](https://www.winterschool.eu/files/3-Cardinal_Arithmetic.pdf)
+的乘积版。用 `reading_history` 同时构造主链与各谱标签的行，
+每阶段只对用旧比较能到达的支撑付出封闭代价。
+`CutReading.ample` 每次剔除读准的坐标，余部最大谱值严格下降；
+因此有限多个预定行的 club 包络逐点取最大就给出精确终点。
+这里没有引入初等子模型或额外集合论公理。
+
+### 从特征截点还原小块
+
+[Abraham–Magidor, *Cardinal Arithmetic*, §5](https://www.winterschool.eu/files/3-Cardinal_Arithmetic.pdf)
+中用于定理 5.2、5.11 的闭包比较，在 `CoveringHulls` 中只用集合上的二元运算。
+`AmpleCuts.capture` 在一个可取的共同截点下给出含目标集的闭包 M；
+`ContinuousCut.common` 说明同一截点的两条正规路径有共尾多的公共值。
+`hull_comparison` 对前驱集的基数做良基归纳，从公共上界和互逆编码推出 M ⊆ N。
+
+`characteristic_blocks`：若 δ 为不可数正则基数，非空指标集 I 满足 |I| < δ，
+aᵢ 都是 (δ, μ] 中的正则基数，且 δ ≤ ν < μ 时 ν⁺ 都在值域中，
+则 μ 上存在至多 cof(∏ᵢ aᵢ, ≤) 个大小不超过 δ 的集合，
+使每个大小不超过 δ 的集合**包含于某一个块中**。不要求因子互异；
+不假设 SSH 或初等子模型。这里的 δ 仍须正则，尚不是任意无限 κ 的精确等式。
+
+### 小区间与包含序的共尾性
+
+[Abraham–Magidor, *Cardinal Arithmetic*, 定理 5.11（印刷页 55–56）](https://www.winterschool.eu/files/3-Cardinal_Arithmetic.pdf)：
+若 μ = |X| 奇异，ℵ₀ ≤ κ < μ，区间 (κ, μ) 中的正则基数至多 κ 个，
+则 cof([X]^κ, ⊆) 是该区间的最大可能共尾性。
+`FixedSets X κ` 是势恰为 κ 的子集按包含排序；`fixedSets_cof` 把它的共尾性
+与 `covSize X κ κ 2` 等同。`small_interval_max` 给出实际 `IsGreatest`，
+而不只是上确界；`Examples.lean` 按整个正则区间调用。
+
+`small_interval_cover` 的更一般形式允许重复坐标，且 (κ⁺, μ] 中只需收齐
+每个后继基数。先在 κ⁺ 以上应用 `characteristic_blocks`，再将每个大块细化为
+至多 κ⁺ 个 κ-小块。这样连 κ 奇异、κ = ℵ₀ 和 |I| = κ 的端点也包括在内。
+反向用 `CoverBound.pointwise_le`，将任意截面的各坐标嵌入 X 后一起覆盖。
+
+### 从共尾性恢复基数幂
+
+[Abraham–Magidor, *Cardinal Arithmetic*, (I.37) 及定理 5.11 后的应用](https://www.winterschool.eu/files/3-Cardinal_Arithmetic.pdf)。
+对 ℵ₀ ≤ κ ≤ μ = |X|，`fixedSets_card`、`fixedSets_card_mul` 给出
+|[X]^κ| = μ^κ = cof([X]^κ, ⊆) · 2^κ。若 κ < μ，则 `power_eq_cof_max`
+把乘积改写成最大值。`fixedSets_cof_jump` 在 cf μ ≤ κ < μ 时严格给出
+μ < cof([X]^κ, ⊆)，即便 2^κ 很大也不例外。
+
+`small_interval_power` 在小区间情形保留 2^κ 这一项，不能一般地省去。
+若 μ 是奇异强极限，`fixedSets_cof_strong_limit` 在整个 [cf μ, μ) 上给出
+cof([X]^κ, ⊆) = 2^μ；进一步在 `small_interval_max` 的区间条件下，
+`small_interval_strong_limit` 给出 2^μ = max pcf(A)，特别地它是正则基数。
+这里没有假设 SCH，也没有由正则性推出 2^μ = μ⁺。
+
+### 单块覆盖的伪幂定位
+
+`SmallIntervalPP` 把 [Abraham–Magidor 定理 5.11](https://www.winterschool.eu/files/3-Cardinal_Arithmetic.pdf)
+与 `CompletePossible.coordinate_or_limit`、[Eisworth 定理 3.2.1](https://arxiv.org/abs/2101.12687)
+结合。μ = |X| 奇异、κ 与正则坐标同 `small_interval_max`。
+`fixedSets_cof_representation`、`fixedSets_cof_pp_max` 给出
+cof([X]^κ, ⊆) = max {pp_κ(ν) | κ < ν ≤ μ，ν 奇异，cf ν ≤ κ}，且该值
+在某个这样的 ν 上真正有表示。不能不加论证把 ν 换成 μ。
+
+若每个严格较小的相关 ν 满足 pp_κ(ν) < μ，`fixedSets_cof_pseudopower`
+将基数定位在 μ，再把坐标数降到 cf μ。强极限时这一前提自动成立，
+`small_interval_pp_strong_limit` 给出 pp(μ) = 2^μ 及取到 2^μ 的表示。
+`ShelahStrong.small_interval` 则在小区间假设下得到
+[Sh:420 定理 6.3(1)](https://shelah.logic.at/files/198290/420.pdf#page=47) 的 μ⁺ 分支，
+不另加幂集假设。上面的单块结果没有用不可数覆盖重数的定理替代重数 2。
+
+### 非不动点强极限上的全表示谱
+
+设 μ 是奇异强极限，μ < ℵ_μ（即 μ 不是 aleph 不动点）。
+`aleph_exponent`、`aleph_interval` 用 μ 的 aleph 指标显式枚举所需的正则区间，
+不另假设存在小枚举。`strong_limit_endpoint` 证明 pp(μ) = 2^μ，且该值在
+cf μ 个坐标上实际达到。因此 `ppAt_strong_limit`、`represented_strong_limit_iff`
+对 cf μ ≤ κ < μ 给出 pp_κ(μ) = 2^μ，表示谱恰是 (μ, 2^μ] 中所有正则基数。
+
+当 cf μ > ℵ₀ 时，`bounded_strong_limit` 还把每个这样的表示移到 cf μ 上的有界理想。
+`aleph_omega_spectrum` 的可数共尾情形仅断言有适当真理想，不断言它是 Fin。
+这是 [Abraham–Magidor, §5, Theorem 5.11](https://www.winterschool.eu/files/3-Cardinal_Arithmetic.pdf)
+与 [Eisworth, §§3–4](https://arxiv.org/abs/2101.12687) 中局部化、无洞和有界理想技术的一个应用。
+
+### Aleph 指标的严格上界
+
+[Abraham–Magidor, Theorems 5.12、5.13 及其后的练习](https://www.winterschool.eu/files/3-Cardinal_Arithmetic.pdf#page=56)。
+在 μ = ℵ_α 奇异、ℵ₀ ≤ κ < μ、|α| ≤ κ 下，`small_interval_index` 同时给出
+cof([μ]^κ, ⊆) 和 μ^κ 严格小于 ℵ_{(2^κ)⁺}。`aleph_omega_index`
+取 μ = ℵ_ω、κ = ℵ₀，不需要强极限、CH 或 SSH。
+
+`Represented.jump_code` 先把表示限到大于 κ 的因子，补成 κ 长的指标表，
+再用跳跃集编码，而不是计数全部超滤。`represented_index_bound`
+允许区间内不同目标使用不同的奇异底。`ppAt_index_bound` 不要求 |α| ≤ κ，
+给出 pp_κ(ℵ_α) < ℵ_{(max(2, |α|)^κ)⁺}。
+对非不动点奇异强极限，`strong_limit_index` 把 2^μ 的上界收紧到
+ℵ_{(|α|^(cf α))⁺}。这个末项使用强极限，不是一般的 Theorem 5.14。
+
+### 自适应小支撑与特征函数
+
+`AdaptiveCuts` 允许在第 t 步读完严格前史后，才请求一个大小 < δ 的坐标集。
+`adaptive_cuts_iff` 证明：对非空渐进正则族，δ 不可数正则且严格小于每个因子，
+存在大小 ≤ M 的统一码本，当且仅当每个大小 < δ 的支撑上的可能共尾度均 ≤ M
+（M 无限）。不要求整个坐标集小于 δ。每个请求可用不同码字，但所读的是同一
+连续递增序列的同一终值，且序列可同时满足任意指定的前史约束。
+
+`reading_history_adaptive` 只在已激活的支撑上递归比较；
+`CutReading.adaptive` 只在当前小支撑上交 club。全支撑的旧接口仍保留。
+这是 [Abraham–Magidor, Theorem 5.14, (I.39)](https://www.winterschool.eu/files/3-Cardinal_Arithmetic.pdf#page=59)
+所需的特征函数部分，尚未把这些码字变成覆盖块。
+
+### 小支撑上的可能共尾数与覆盖
+
+[Abraham–Magidor，《Cardinal Arithmetic》§5，定理 5.14 及习题 5.17(1)](https://www.winterschool.eu/files/3-Cardinal_Arithmetic.pdf#page=57)。
+`AdaptiveHulls` 在给定目标产生的闭包上读取特征函数。一次只要求 ≤ θ 个坐标与同一个终值相合，足以逐级把目标移回所选的块。
+`small_support_cover` 给出所有无限 θ ≤ κ 的统一式：若 κ⁺ < μ = |X|，至多 κ 个正则因子位于 (κ, μ]，且包含从 κ⁺⁺ 到 μ 的每个后继基数，则
+`covSize X κ θ 2`（每个大小 ≤ θ 的目标包含于单个大小 ≤ κ 的块）恰为大小 ≤ θ 的支撑上所有可能共尾数的上确界。该结论并不要求上确界取得。
+若索引至少有 θ 个，`small_support_cover_exact` 允许只取大小恰为 θ 的支撑；μ 奇异且因子均小于 μ 时，`interval_cof_le_index` 自动提供 cf μ 个索引，得到 `small_support_cover_cof`。
+
+### 非不动点 ℵ 的幂与覆盖的精细指标界
+
+[Abraham–Magidor，《Cardinal Arithmetic》§5，推论 5.15 与习题 5.17(1)](https://www.winterschool.eu/files/3-Cardinal_Arithmetic.pdf#page=57)。
+`small_support_pp_lub` 的数学含义是：在上述小区间条件下，可把大小 ≤ θ 的支撑所给出的上确界改写成 μ 与所有 pp_θ(ν) 的上确界，其中 κ < ν ≤ μ，ν 奇异且 cf ν ≤ θ。每个严格位于 μ 与覆盖数之间的正则基数都有实际表示，基数 ν 可以随它变化。
+`power_eq_cover` 给出 |X|^θ = max(covSize X κ θ 2, κ^θ)，其中 ℵ₀ ≤ θ ≤ κ < |X|。对极限序数 α、|α| < ℵ_α 及任意 ℵ₀ ≤ θ ≤ |α|，`aleph_power_index` 同时给出单块覆盖数与 (ℵ_α)^θ 严格小于 ℵ_{(|α|^θ)⁺}；`aleph_cof_index`、`aleph_countable_index` 分别取 θ = cf α、θ = ℵ₀。无需强极限、SSH 或 GCH。
+
+### 单块覆盖的两种归约
+
+`BlockCalculus` 分开处理[Sh:420 §6 定理 6.3(1)](https://shelah.logic.at/files/198290/420.pdf#page=47)所需的两种归约；这几条工具本身均不假设 SSH。
+`CoverBound.shrink` 把大块的单块覆盖与每个块内部的小块覆盖合成；`cover_of_high_cof` 在目标大小低于环境共尾度时只用各有界初段。
+`CoverBound.bundle` 对使用的块索引再作一次覆盖。特别地，若大小 ≤ κ 的块共至多 μ⁺ 个，目标可由可数多块覆盖，而原空间上所有可数集各自包含在 μ⁺ 个可数块之一，则 `CoverBound.bundle_countable` 把每个目标装进**单个**大小 ≤ κ 的块，总预算仍为 μ⁺。
+
+### SSH 与单块覆盖：只剩可数共尾的 ℵ 不动点检验
+
+`FixedReduction` 处理 [Sh:420 §6 定理 6.3(1)](https://shelah.logic.at/files/198290/420.pdf#page=47)。
+在 SSH 下，`ShelahStrong.fixed_reduction` 证明任意上限 M 内两条陈述等价：
+1. 每个不可数 ℵ 不动点 μ ≤ M 若 cf μ = ℵ₀，则有至多 μ⁺ 个可数块把每个可数集包含于单个块中；
+2. 每个 ℵ₀ ≤ κ < μ ≤ M 的 cof([μ]^κ, ⊆) 在 cf μ ≤ κ 时等于 μ⁺，否则等于 μ。
+
+前者只测试可数块，不把它当作 SSH 的定义。证明在非不动点的可数共尾处先对指标大小使用小区间定理，再缩小各块；其余指数用 ℵ₁ 重数上界和索引合并。
+`ShelahStrong.below_first_fixed` 对首个 ℵ 不动点以下的所有 μ 只需 SSH；本模块不宣称已从 SSH 单独得到不动点检验。
+
 ## cov–pp 定理
 
 令 λ = |X|。`covSize X κ θ σ` 表示 cov(λ,κ⁺,θ⁺,σ)。覆盖族成员大小至多 κ，每个大小至多 θ 的目标集都包含于少于 σ 个成员的并。对于 ℵ₀ < σ ≤ θ ≤ κ < λ 且 σ 正则，[CovPP](../InfinitaryCombinatorics/PCF/CovPP.lean) 的 `cov_pp` 证明
@@ -84,6 +537,83 @@ $$
 $$
 
 证明沿用 [Eisworth, Covering numbers and pcf theory, Theorem 1](https://arxiv.org/abs/2611.17157) 的参数范围。下界用尺度避开所有候选覆盖块。[Refinement](../InfinitaryCombinatorics/PCF/Refinement.lean) 按共尾数分组并用小支集上的支配族缩小覆盖块。[Covering](../InfinitaryCombinatorics/PCF/Covering.lean) 在可达覆盖块中对每个点取最小基数，排除仍需缩小的情形。这里用到少于 σ 个选择在可数轮闭包后仍少于 σ，证明不包含 σ = ℵ₀ 的端点。
+
+### 奇异基数处的严格覆盖数
+
+[StrictCovPP](../InfinitaryCombinatorics/PCF/StrictCovPP.lean) 的 `strictCov X κ θ σ` 是 cov(|X|,κ,θ,σ)：块大小 < κ，待覆盖集大小 < θ，子覆盖大小 < σ。`strictCov_succ` 给出和 `covSize` 的换算。取 |X| = μ 时：
+
+- `pp_le_strictCov` 给出 ppΓ(θ,σ)(μ) ≤ cov(μ,μ,θ,σ)，对 θ ≤ μ、σ > 1 成立，包括 σ = ℵ₀。块的大小可以无界于 μ；`GammaRep.escape` 对每个块只用它自己的尾集。
+- 若 μ 奇异，θ、σ 正则，ℵ₀ < σ ≤ cf μ < θ < μ，则 `strictCov_eq_pp` 给出等式，`strictCov_stabilizes` 还证明把第二参数换成任意充分大的 κ⁺ < μ 后值不变。对所有 ρ < θ，取同一界以上各 ν ≤ μ 的 Γ 表示：目标 ≤ μ 的直接估计，更大的由 `gamma_eventual_descent` 统一转回 μ。逐 ρ 用 `cover_of_gamma` 后对覆盖族取并，不需要假设 μ 最终 Γ 封闭。
+
+对应 Shelah, *Cardinal Arithmetic*, II.5.4 及 [Eisworth, *The Pseudopower Dichotomy*, Theorem 1.5.1](https://arxiv.org/pdf/2101.12687#page=5)。不把 σ = ℵ₀ 时的一般上界作为已证结论。
+
+### 严格覆盖数的整个奇异区间
+
+`strictCov_eq_interval` 对 1 < θ < κ < |X|、κ 无限、σ 不可数正则给出
+
+> cov(|X|, κ, θ, σ) = |X| + sup {ppΓ(θ,σ)(ν) : κ ≤ ν ≤ |X|，ν 奇异，σ ≤ cf ν < θ}。
+
+这是 [Gitik–Shelah, Sh:412, p. 222, Theorem C](https://shelah.logic.at/files/95597/412.pdf#page=4) 所用覆盖公式在严格参数下的版本，明确保留基数项 |X|，空区间也成立。κ、θ 均可奇异。若把块先放宽到 ≤κ，原 `cover_of_gamma` 只控制 κ **以上** 的项；`StrictCoverBound.refine` 对每个 κ 大小的块再分别缩域。当 cf κ 不在 [σ,θ) 时真初段已足够，否则 `strictCoverBound_endpoint` 在 κ 本身使用 cov–pp，不能忽略这个端点。`strictCov_le_of_regular` 与 `strictCov_mono` 允许在不假定 θ 正则的情况下按较小正则参数工作。
+
+### Gitik–Shelah 覆盖数有限值域
+
+[Sh:412 定理 1.5，p. 223](https://shelah.logic.at/files/95597/412.pdf#page=5)：只要 κ < μ，集合 {cov(μ, κ, θ, ℵ₁) : θ < κ} 有限。直接入口是 `gitik_shelah_cover_finite`；`strictCov_finite` 将 ℵ₁ 换成任意不可数正则 σ，并允许任意底集 X，|X| = μ。
+
+证明中，`strictCov_range_cases` 把正则测试参数的值分为 |X|、κ 处的伪幂值、严格大于 κ 的最小越界基数所给的值。最后一类来自有限多个最小元，第二类仅当 σ ≤ cf κ 时才出现，因此能用不可数共尾数版本的伪幂有限性。不能把下端点 κ 当作在 κ 以上最终闭的普通最小元。最后 `strictCov_attained_cutoff` 用所有较小正则参数的覆盖族取并，证明奇异测试参数不产生新值。有限 κ 和 θ ≤ ℵ₀ 也被单列处理。
+
+## Shelah 强假设
+
+`SingularArithmetic.lean` 把 [Sh:400a §8.1](https://shelah.logic.at/files/198206/400a.pdf#page=10)
+的强假设 SSH 写为命题 `ShelahStrong`：同一 universe 的每个奇异 μ 满足 pp(μ) = μ⁺。
+`GammaRepresentable.reduce_of_smaller` 并不假设 SSH 在 μ 成立；
+只须所有共尾数小于 θ 的更小奇异基数满足它，即可把每一个 Γ(θ,σ)
+表示缩到 cf μ 个坐标、普通理想，适用于 θ ≤ μ、σ ≥ ℵ₀。
+`ppGammaStrict_eq_of_smaller` 给出 Γ(θ,ℵ₀) 伪幂在 cf μ < θ ≤ μ 上等于 pp(μ)。
+此处 θ 可以是奇异基数：对单个见证先取其大小的后继作正则截断。
+
+`shelahStrong_iff_full_spectrum` 把 SSH 等价成全谱计算：θ ≤ μ、σ ≥ ℵ₀ 时，
+Γ(θ,σ) 恰在 σ ≤ cf μ < θ 时非空，唯一目标是 μ⁺。
+`ShelahStrong.pp_at`、`ShelahStrong.pp_gamma` 是对应的数值版。
+对 ℵ₀ ≤ κ < |X|、1 < θ ≤ κ、不可数正则 σ，`ShelahStrong.strict_cov`
+把 cov(|X|,κ,θ,σ) 算为 |X|⁺（σ ≤ cf |X| < θ）或 |X|（其余情形）。
+`ShelahStrong.cov_size` 计算包含端点版，后一处严格不等号改为 ≤。
+这两个覆盖结论使用不可数正则 σ，不是 [Sh:420 6.3(1)](https://shelah.logic.at/files/198290/420.pdf#page=47)
+中只用一个块的结论。
+
+### 固定因子族的谱与原尾理想
+
+在 `StrongSpectrum.lean` 中，`FactorLimit a μ` 表示 μ > 0 且对每个 ξ < μ
+都存在 ξ < aᵢ < μ。`CompletePossible.coordinate_or_limit` 不假设 SSH：
+渐进正则族的 σ 完备谱中每个非坐标值都来自某个这样的奇异聚点 μ，
+并具有 Γ(|I|⁺,σ) 表示。证明在原理想中取第一个正的初段，
+把末纤维为正的情形单独处理，允许因子重复。
+
+假设 SSH 且 σ ≥ ℵ₀，`ShelahStrong.complete_possible_iff` 在同一因子族上
+把完整谱算为原坐标值加上所有共尾数至少为 σ 的聚点的后继；
+`ShelahStrong.possible_iff` 是普通谱版。`ShelahStrong.threshold_eq_bounded`
+把奇异 μ 处的 J_{<μ⁺} 识别为标签在 μ 以下有界的理想。
+`shelahStrong_iff_all_tails` 给出另一个等价形式：对奇异 μ，|I| < μ，
+所有正则因子小于 μ，任一使标签趋于 μ 的适当理想均给出 μ⁺ 的真共尾数。
+最后这条结论不要求渐进性，`tcf_iff_restrict` 使删去的小因子可以放回。
+`ShelahStrong.scale` 因而直接在所给趋于 μ 的线序指标族上产生尺度，
+不另选稀疏子族。
+
+### SSH 下的谱大小与标准生成元
+
+[Shelah, Sh:420 §6.1、Claim 6.2(1)](https://shelah.logic.at/files/198290/420.pdf#page=47)
+的 (A) ⇒ (B) ⇒ (C) 对应 `ShelahStrong.spectrum_card` 与
+`spectrum_bounded_of_card`。沿用正则因子、#I 严格小于各因子的前提，
+即使有重复值，计数的也是不同因子的个数。事实上
+`ShelahStrong.complete_card` 对任意完备度 σ 给出同样的等式；
+谱在任一正则基数以下都有界，不仅限于不可达基数。
+
+由精确谱公式得到一组不需要任何新选择的生成元：
+`ShelahStrong.initial_system` 对任意正则标签 τ 直接取 {i | aᵢ ≤ τ}，
+允许标签在不同宇宙任意编号，不要求对整个标签集再作渐进性假设。
+`ShelahStrong.complete_initial_iff` 说明在任意支撑上截取此初段，
+恰好将 σ 完备谱截到 τ；`shelahStrong_iff_initial_generators` 给出
+初段普遍生成性与 SSH 的等价。这里 τ 必须正则：奇异截点的判据是
+`ShelahStrong.threshold_eq_bounded`，不能直接替成逐点不超过截点。
 
 ## 修正 GCH
 
@@ -103,6 +633,26 @@ $$
 
 旧单射版公开定理保留。新代码可优先使用不要求单射的版本。原谓词版 PCF/Internal 文件及其枚举转换已退出主库。旧接口不附带额外的闭性或传递性条件。
 
+## 序数函数的三分定理
+
+[OrdinalTrichotomy](../InfinitaryCombinatorics/PCF/OrdinalTrichotomy.lean) 的接口在 `PCF.OrdinalProduct` 下。与上面的有向性分类不同，`shelah_trichotomy` 处理无限集 I 上的任意理想 J、正则 θ > |I|⁺ 和模 J 严格递增的 θ 长序数函数列 f，不要求 2^|I| < θ。结论是以下三者至少一个成立：
+
+- `Good`：存在精确上界 h，每个坐标均满足 cf(h(i)) > |I|。这里精确是指每个严格低于 h 的函数都严格低于某一项，两个比较都在模 J 意义下。
+- `Chaotic`（Bad）：每个坐标可固定至多 |I| 个序数，同时固定一个延伸 J 的对偶滤子的超滤子。对每一项，都有从这些固定集合取值的函数，在该超滤子下严格介于该项与另一项之间。
+- `Ugly`：存在一个 g，使得比较集 {i | g(i) < f(x,i)} 不模 J 稳定。`not_ugly_iff` 给出逐个 g 最终模 J 相等的表述。
+
+`good_iff_projects` 和 `good_iff_not_chaotic_not_ugly` 允许任意共尾度大于 |I|⁺ 的线序和参数 κ > |I|：好界要求各坐标共尾度至少 κ，混沌见证的坐标集大小严格小于 κ。`cof_eq_succ_of_cut` 在超滤子下证明，若无端点的切割能避开所有上述 |I| 大小的坐标网格，且左共尾度大于 |I|，则左共尾度等于 |I|⁺。切割与避网格条件是该推论的假设，不包含力迫构造。
+
+参见 [Kojman–Shelah, *Fallen Cardinals*, Theorem 1.5 和 Lemma 2.11](https://shelah.logic.at/files/181328/720.pdf#page=4) 及 [Abraham–Magidor, *Cardinal Arithmetic*, §2，定理 2.13、2.15 和习题 2.27](https://www.winterschool.eu/files/3-Cardinal_Arithmetic.pdf)。
+
+### 不用幂集间隙的共尾数插值
+
+[LadderProjection](../InfinitaryCombinatorics/PCF/LadderProjection.lean) 使用 [Abraham–Magidor, *Cardinal Arithmetic*, §2](https://www.winterschool.eu/files/3-Cardinal_Arithmetic.pdf) 的阶梯与投影方法，接口仍在 `PCF.OrdinalProduct` 下。
+
+- `projects_of_ladder`：当 |I| ≤ κ、κ 无限且 κ⁺⁺⁺ 严格小于正则列长时，若每个端点模 J 同时支配其 κ⁺⁺⁺ 阶梯上的全部行，则每坐标至多 κ 个值的网格都有有界投影。将低于各行的网格点编码到 I × κ，在外层 J、内层空理想下调用一次 `stabilizes`，无需合并 κ 个例外集。
+- `simultaneous_ladders` 在有向乘积中同时安排所有基数的阶梯。旧 `obedient` 现在用这一通用构造，不改变原签名。`exact_of_ladders` 给同一个精确上界 h，使 cf h(i) 模 J 趋向 μ；`ExactUpper.tcf` 用逐坐标共尾映射在原理想上转回真共尾数。
+- `profile_of_directed`：μ 奇异、|I| < μ、a(i) 为 μ 以下正则基数且模适当理想 J 趋于 μ。若 θ > μ 正则且原积对大小 < θ 的族严格有向，则可取正则 b(i) ≤ a(i)，仍模同一 J 趋于 μ，并且 tcf(∏ b/J) = θ。允许重复坐标，不要求超滤或 2^|I| < θ。
+
 ## 无空隙
 
 [NoHoles](../InfinitaryCombinatorics/PCF/NoHoles.lean) 的 `no_holes_indexed` 要求各坐标正则，|I| < a(i)，且每个满足 2^|I| < ρ ≤ a(i) 的正则 ρ 都在值域里。若 μ 属于谱，θ 正则且 2^|I| < θ ≤ μ，则 θ 也属于谱。
@@ -110,6 +660,519 @@ $$
 [Profile](../InfinitaryCombinatorics/PCF/Profile.lean) 把闭坐标下方的开初段表示为原坐标的子类型，用该良序的共尾度定义剖面。若在超滤子大集上各初段共尾度至多 λ，可用 λ^|I| 个截面支配，故 λ^|I| < θ 时不可能。[Transfer](../InfinitaryCombinatorics/PCF/Transfer.lean) 把剖面映回原指标，逐点舍入到共尾列后再在同一纤维上统一取界。该证明允许指标映射多对一。
 
 这一插值定理仍使用 2^|I| < θ 和正则标签区间的闭合性。一般 progressive 的生成元定理不需要它们。
+
+## 初段编码与可逼近点
+
+`history_ladders` 给出对初段请求封闭的梯子族。设 χ < σ < τ < κ 均为无限
+正则基数。可先固定 κ 条严格递增的 χ-梯子到 κ；以后任给函数
+F : 𝒫(κ) × κ → κ，都有一条 p 满足 F(p ↾ s 的值域, p(s)) < p(t)
+（每对 s < t）。`history_ladders_club` 还允许预先指定任意 club，使
+这条梯子的上确界落在其中。不是让梯子依赖于 F 后才开始枚举候选。
+
+证明先用 `ContinuousCut.equalizer` 使两条趋向同一截点的正规 τ-长路径
+在一个 club 上逐坐标相等，再用 `ordered_ladder_guess` 把一条短梯子放进
+这个 club。长路径只需同时处理 τ 个候选请求，不需要 κ 的小幂等于 κ。
+这是 [Shelah, Sh:420, Conclusion 1.7](https://shelah.logic.at/files/198290/420.pdf#page=9)
+中 κ > χ⁺⁺ 情形的一条直接证明路线；这一引理本身不覆盖 κ = χ⁺⁺，
+也不声称全局可逼近性。
+
+### 无须假设全局 AP 的好点
+
+`stationary_approachable_large_gap` 证明
+[Shelah, Sh:420, Conclusion 1.7](https://shelah.logic.at/files/198290/420.pdf#page=9)
+中 κ > χ⁺⁺ 的情形：有一列大小均 < χ 的集合 A，使 κ 中共尾度恰为 χ、
+且相对于同一 A 可逼近的点组成驻集。给每条梯子的每个真初段一个码，
+以“取已有的码”为请求函数即可。任意截断等于在第一个不小于截点的梯子项
+之前的真初段，故所需量词是对所有截点，而非仅对梯子成员。
+
+μ 奇异、χ < μ 正则时，两层间隔自动存在，所以
+`stationary_approachable_succ_singular` 对 μ⁺ 无额外假设。
+`TailScale.club_good_of_approachable` 把已有 AP 证明分解到逐点版本：
+固定编码后在某个 club 中，只要该点可逼近且共尾度大于坐标集基数，
+它就是好点。`common_good_points` 因而让至多 μ 条尺度在驻集多个
+共尾度为 χ 的点上同时好。各尺度的有序坐标集和趋向 μ 的正则因子可不同，
+只要求各坐标集基数均 < χ。单条尺度见 `TailScale.stationary_good`；
+驻集多个好点不等于该尺度是好尺度。
+
+### 正则基数后继上的局部相干性
+
+`initial_charts` 为每个真初段独立选入 μ 的单射。令 B(z,i) 为 z 以下
+编码 < i 的点。`chartSegment_club` 证明：μ 不可数正则时，对每个 z，
+给定任意大小 < μ 的 U ⊆ z，在 μ 的一个 club 上，B(z,i) 包含 U，
+且每个 y ∈ B(z,i) 都有 B(y,i) = B(z,i) ∩ y。对两个方向的编码转换同时
+取界再取对角交，无须事先假设单射之间相干。
+
+`coherent_segments` 在 μ⁺ 上选出一套这样的系统。每个共尾度 < μ 的 z
+都有一个 club 的指标使相应行共尾于 z 且在行内逐点相干。此 club 可依赖于 z，
+不是一个全局相干的平方序列；这是补
+[Sh:420, Conclusion 1.7](https://shelah.logic.at/files/198290/420.pdf#page=9)
+临界情形的局部引理。
+
+### 任意正则基数间隔下的驻集可逼近点
+
+`stationary_approachable` 和 `stationary_subset_approachability` 补齐
+[Sh:420, Conclusion 1.7](https://shelah.logic.at/files/198290/420.pdf#page=9)
+的门槛：χ、κ 正则且 χ⁺ < κ。前者给出一个固定列表，列表各项基数 < χ；
+后者直接给出共尾度为 χ 的驻集，且它是仓库现有 `ApproachabilitySmall`
+意义下的小集。没有假设 χ 的小幂有界，也不把 χ⁺ < κ 改为 χ⁺⁺ < κ。
+
+临界情形由更统一的 `approachable_below_regular` 提供：对每个不可数正则 μ，
+在 μ⁺ 的同一个 club 上，所有无限共尾度 < μ 的点都能相对于同一列表逼近。
+`rowTrace` 按行的序型取共尾子列；`rowTrace_cut` 确保在真初段上用原序型
+参数便能得到截断后的同一子列。`early_rows` 将每级至多 μ 个候选编码成一列。
+这不处理共尾度 μ 本身，也不声称 μ⁺ 满足全局 AP。
+
+### 两种可逼近性理想表述的比较
+
+`ApproachIdeal` 按 [Shelah, Sh:420, Definition 1.1 与 Observation 1.2](https://shelah.logic.at/files/198290/420.pdf#page=3) 处理每层少于 κ 个子集、点下序型严格小于该点的共尾列。`SmallLevels.fill` 使 club 上的供应扩展到所需的全部奇异极限点；`SmallLevels.single` 先按原行的序型作共尾抽稀，再统一编码，得到单列、最小序型的定义。
+`shelahSmall_iff` 在任意不可数正则 κ 上保留另一个必要条件：集合内的正则点必须非驻。`shelahSmall_succ_iff` 说明在无限基数的后继这个条件自动成立。`stationary_shelahSmall` 把驻集构造直接送入上述原定义。
+
+### 以破纪录的前缀编码构造相干行
+
+`RecordPrefixes` 给 [Shelah, Sh:420, Claim 1.3(1)](https://shelah.logic.at/files/198290/420.pdf#page=3) 的后继点部分提供一种直接构造。先将清单中的每个有界集编码到严格高于它的后继点，且编码只依赖于该集合，而不依赖它在清单上出现的位置。沿共尾列保留前缀编码首次超过此前所有值的那些点：`PrefixCode.records_cut` 说明当前记录值就能确定此前的整行。`successorRows_of_list` 一次构造所有相干行，并在同一 club 上为原清单的每个可逼近点保留共尾性和最小序型。这里的行尚未取闭包，不要求在聚点处也相干。
+
+### 非聚点相干刻画
+
+`CoherentApproach` 中的 `shelahSmall_iff_system`证明 [Sh:420, Claim 1.3(1)](https://shelah.logic.at/files/198290/420.pdf#page=3) 的双向刻画。每一行是其下标以下的闭集，所有非聚点都是后继点，并且对每个非聚点 x ∈ C(z) 均有 C(x) = C(z) ∩ x。要求在所给集合与某 club 的交上 cf(z) < z，且 C(z) 在 z 共尾、序型为 cf(z)。这不是在聚点处相干的 square。
+`closeRow_type` 证明取闭包后最小序型不变，包括可数共尾数。`IsApproachSystem.read_cut` 反向取截点之后的首个行成员，将任意真前缀放进更早的小层。
+
+### 可逼近性理想的正规性与坏点
+
+`NormalApproach` 将 [Sh:420, Claim 1.3(2)](https://shelah.logic.at/files/198290/420.pdf#page=3) 的原定义接入 `SetIdeal`。`shelahIdeal` 在每个不可数正则 κ 上包含非驻理想、对角并封闭且 κ-完备；不预设它是真理想。
+对后继 μ⁺ 上因子为趋于 μ 的正则基数的任意尾尺度，`TailScale.shelahSmall_iff_ns_on_bad` 说明：限制在该尺度的坏点上，I[μ⁺] 与非驻理想相等。`positive_bad_of_transfer` 把代数反射产生的指定共尾度坏点集提升为 I[μ⁺] 正集。`bad_fiber_against_systems` 对给定退缩标记先固定一个纤维，再对任意相干逼近系统和任意 club 给出失败点。
+
+### 修正 GCH 的向下稠密族
+
+`RevisedDensity` 形式化 [Abraham–Magidor, Cardinal Arithmetic, (I.49)](https://www.winterschool.eu/files/3-Cardinal_Arithmetic.pdf#page=79) 的一般强极限形式。若 μ 是不可数强极限且 μ ≤ |X|，`revised_density` 给出同一阈值 σ < μ：每个 κ < μ 且 cf κ ≥ σ 都有大小恰好 |X| 的 P ⊆ [X]^κ，使每个 κ 元子集包含某个 P 成员。这里用的是 **精确并**，而非仅覆盖；不要求 κ 正则。由此可任选一个足够大的不可数正则指数（`regular_density`），沿嵌入下拉见证（`DenseSubsets.transfer`），并对每个相同范围的 κ，界定两两交均小于 κ 的 κ 元集族的大小不超过 |X|（`revised_ad_bound`）。
+
+### 断点编码与自指对角交
+
+`BoundedGuesses` 从 [Abraham–Magidor, §8.3](https://www.winterschool.eu/files/3-Cardinal_Arithmetic.pdf#page=80) 证明中分离出两项工具。对无限 λ，`cutBook_iff_gch` 把 2^λ = λ⁺ 等价地写成 λ⁺ 上存在断点编码；标签同时记录断点和初段，即使初段不变，断点不同也有不同标签。一般的 `self_diagonal_club` 允许每个位置选用的 club 依赖最终 club 在此处以前的迹；`CutBook.closed_club` 在任给 club 内得到同一个 C，对 C 上每个点，以下所有断点处 A 和 **C 自身** 的初段标签均已出现。
+
+### 修正 GCH 与菱形原则
+
+`RevisedDiamond` 中的 `diamond_iff_gch_above_beth_omega`证明 [Abraham–Magidor, Theorem 8.21](https://www.winterschool.eu/files/3-Cardinal_Arithmetic.pdf#page=80)：λ ≥ ℶ_ω 时，λ⁺ 上的 ◇ 等价于 2^λ = λ⁺。不需要 λ 正则或 λ^ω = λ。
+
+更强的 `revised_diamond_plus` 从不可数强极限 μ ≤ λ 与 2^λ = λ⁺ 给出一个 σ < μ 和 **一份** ◇⁺ 列表，定义域为 λ⁺ 上共尾度落在 [σ, μ) 的所有点。对每个目标 A，得到同一个 club C，域内 C 上的每个点同时猜中 A 和 C 的初段。在 x 处，对一条序型恰好 cf x 的共尾列编码，取标签集内一个大小 cf x 的稠密族成员，其断点仍共尾，故解码的并恰为所求初段。`revised_diamond_all` 再调用 Kunen 对角论证，给出该域每个驻子集上的普通 ◇；并不声称每个共尾度都在该域中。
+
+### 小支撑赋色的延拓
+
+`ExtensionColours` 证明 [Abraham–Magidor, Theorem 8.29 与 Lemma 8.26](https://www.winterschool.eu/files/3-Cardinal_Arithmetic.pdf#page=84)。若 μ 无限、μ^θ = μ 且 |X| ≤ 2^μ，`engelking_karlowicz` 构造 μ 个 X → μ 的全函数，使每个大小 ≤ θ 的部分赋色都被其中一个延拓。无需 θ 或 μ 正则。对良序 X，`common_support_colours` 用 μ 色给大小 ≤ θ 的支撑赋色；同色则存在逐点固定交集的序同构。`common_value_colours` 是允许序列含重复值的版本：若同色的两列在 i、j 处取值相等，则它们在 i 和 j 两处逐项相等。
+
+### 由分层赋色给出全局相容赋色
+
+`RankedLinks` 将 [Abraham–Magidor, Lemma 8.25 与 Corollary 8.27](https://www.winterschool.eu/files/3-Cardinal_Arithmetic.pdf#page=81) 的下降论证改为一般预序上的小闭包证明。约定越小越强。若秩 i 以前的条件 z 与 x 不相容，`Screen` 要求可从一张小表中找到放宽 x 的较早条件 a，仍与 z 不相容。另要求相容两条件有秩不超过两者最大秩的共同加强。
+
+`ranked_links`：若秩集良序且大小 ≤ 2^μ、μ^θ = μ、每张表大小 ≤ θ、每一秩可用 μ 色赋色使同色相容（μ、θ 无限），则整个预序也有这样的 μ 色赋色。用 `small_binary_closure` 在每点周围构造小行，记录行内两种比较、局部颜色和共同秩标签。若有最小秩的不相容对应项，两次取表中见证会给出更早的反例。此定理未预设 ccc 自动提供这些小表。
+
+### 主滤子的迹基
+
+`TraceBases` 提取 [Abraham–Magidor, Definition 8.24 与 Lemma 8.28](https://www.winterschool.eu/files/3-Cardinal_Arithmetic.pdf#page=83) 中的布尔代数论证。`MeetRich D σ` 要求 D 的每个 σ 元子集含有 σ 元子集 P，且 P 的所有子集的交都在 D 内。若完备布尔代数不含大小 σ 的正元反链，则每个主滤子在 D 上的迹有大小 ≤ 2^{<σ} 的向下共尾基（`MeetRich.trace`）。否则沿 σ 步递归避开已有项的所有可用小交，抽出 P 后，各步差集构成禁用的反链。`trace_of_chain` 进一步给出任意递增链之并的迹基；共尾度 ≤ σ 时改取一族共尾阶段的基的并，不假定小共尾极限仍满足 `MeetRich`。
+
+### 同一指数与小阶段
+
+`UniformDensity` 对 [Abraham–Magidor, §8.3 的 8.28 前后构造](https://www.winterschool.eu/files/3-Cardinal_Arithmetic.pdf#page=83) 给出不依赖初等子模型的实现。若 μ 为不可数强极限且 μ < cf λ，`density_below` 给出同一个不可数正则 σ < μ，使每个 |X| < λ 均有大小 < λ 的 [X]^σ 向下稠密族。证明若每个候选指数都失败，就把反例放在一个大小仍 < λ 的不交并中，对它施用一次修正 GCH 再沿嵌入下拉。
+
+`rich_stages` 在任意完备布尔代数中把任给的 < λ 元集扩成仍小于 λ 的阶段，封闭于二元交与补，且满足 `MeetRich`。沿 σ⁺ 步将稠密族的所有子交加入下一阶段；每个 σ 元子集都已在较早阶段出现。未假定 λ 正则，亦不要求完整布尔代数本身的大小有界。
+
+### 布尔阶段的联结
+
+`BooleanLayers` 的 `LinkedOn D μ` 只给 D 的非零元施加同色相交要求。`linked_layers` 为 [Abraham–Magidor, Corollary 8.27](https://www.winterschool.eu/files/3-Cardinal_Arithmetic.pdf#page=82) 的集合版本：对良序递增的布尔阶段，在每个严格前段的并上有大小 ≤ θ 的主滤子迹基，且每阶段 μ-linked、μ^θ = μ、阶段数 ≤ 2^μ（μ、θ 无限），则全并 μ-linked。按首次出现赋秩，对不相交的较早元素 z，从 z 的补下选一个迹基元素得到 `Screen`；二元交提供有界秩的共同加强。`linked_rich_layers` 改从每阶段 `MeetRich` 与环境的链条件取得这些迹基，不预设极限阶段的闭性。
+
+### 修订 GCH 推出 ccc 布尔代数的联结分解
+
+文件 `CCCLinked` 的 `PCF.ccc_linked`对应 [Shelah, Sh:575, Theorem 8.1(1)](https://arxiv.org/pdf/math/9508221#page=60) 和 [Abraham–Magidor, Thm 8.23](https://www.winterschool.eu/files/3-Cardinal_Arithmetic.pdf#page=80)：μ 无限且 μ^{<ℶ_ω} = μ，任意大小 ≤ 2^μ 的 ccc 布尔代数的非零元可用 μ 色联结。布尔代数本身无需完备。`linked_of_revised` 先在任意完备代数上对给定小子集按大小归纳，余终度 ≤ μ 时分段合并，否则由 `rich_stages` 在统一指数 σ 上生成小阶段，用 θ = 2^σ 应用 `linked_rich_layers`。这里 ℶ_ω 可换成任意不可数强极限 τ，须相应满足 μ^{<τ} = μ。`ccc_colour` 经正则锥映射把结论传给任意 ccc 预序的 ≤ 2^μ 个指定条件，不要求不同条件由不同锥表示或完备化的大小界。
+
+### 无大小限制的 Knaster 推论
+
+`RevisedKnaster` 的 `ccc_knaster` 对应 [Sh:575, Thm 8.1(2)](https://arxiv.org/pdf/math/9508221#page=60)：仍设 μ 无限且 μ^{<ℶ_ω} = μ，若 μ < λ ≤ 2^μ 且 λ 正则，则任意 ccc 布尔代数的每个大小 λ 的非零元集合都包含大小 λ 的联结子集。这里没有对整个代数的大小限制。
+
+`revised_knaster_family` 和 `revised_knaster_product` 允许把 ℶ_ω 换成任意不可数强极限 τ（相应有 μ^{<τ} = μ）、λ 换成满足 μ < cf λ 且 λ ≤ 2^μ 的奇异基数，并允许同时处理少于 τ 个 ccc 预序：将每个投影的颜色合成一个元组，再取有 λ 个指标的同色纤维。允许坐标重复，也不假设整个直积是 ccc。
+
+### 共尾度以下的统一尾段
+
+`density_tail` 将 `density_below` 的一个正则指数提升为共用的尾段：设 μ 为不可数强极限，μ < cf L；有同一个 σ ∈ (ω,μ)，使得每个 κ < μ 满足 cf κ ≥ σ 时、对每个大小 < L 的 X，都有大小 < L 的 [X]^κ 向下稠密族。反设每个截点都有某个后续 κ 和 X 失败，将对应空间取不交并后对它应用一次 `revised_density`。`density_above` 和 `rich_stages_above` 允许把所选正则指数推到预先指定的任何 κ < μ 以上，适合 [Sh:575 §8](https://arxiv.org/pdf/math/9508221#page=65) 的较高链条件应用；原单指数接口不变。
+
+### 高阶链条件
+
+`ChainKnaster` 的 `chain_consequences` 对应 [Shelah, Sh:575, Main Conclusion 8.6](https://arxiv.org/pdf/math/9508221#page=65)。令 τ = ℶ_ω(κ) 为从 κ 反复取幂集基数的 ω 步上确界，`bethOmegaAbove` 证明它是严格大于 κ 的最小强极限。设 κ、μ 无限，μ^τ = μ，布尔代数每个互不相交的非零元族都小于 κ。若 |B| ≤ 2^μ 则其非零元可分为 μ 个联结族；无论 B 多大，对 μ < λ ≤ 2^μ 的正则 λ 都有 λ-Knaster 性质。
+
+`linked_with_chain` 把 #131 的归纳推广到 κ < τ：高共尾度时用 `rich_stages_above` 选择 σ > κ。通过 `positive_completion_cc` 转回不要求完备的布尔代数。实际上 `chain_linked`、`chain_knaster` 只需 μ^{<τ} = μ，不用 κ 正则，后者只需 μ < cf λ。这里不把其他链条件逆命题、独立性结论计作已证。
+
+### 谱中不存在长自由序列
+
+`FreeSpectrum` 中的 `spectrum_no_long_free`是 [Abraham–Magidor, *Cardinal Arithmetic*, 定理 6.4](https://www.winterschool.eu/files/3-Cardinal_Arithmetic.pdf#page=64) 的带指标版本。κ 无限，|I| ≤ κ，所有 aᵢ 都是大于 κ 的正则基数。对任意 κ⁺ 长的序列 bₓ ∈ pcf(a)，必有某个 x，使得前段 {bᵧ : y < x} 的谱含有某个 ≥ bₓ 的基数。无需预设序列单射，也不要求 pcf(a) 本身渐进。严格递增枚举给出通常的集合表述。
+
+证明先用 `spectrum_thinning_high`：在 δ 正则、ℵ₁ < δ、|I| 和总行数均 < δ < min a 时，按单次比较成功的每个坐标取一行，所得 ≤ |I| 行的谱就上界支配所有行标号。失败时把原乘积限制在失败那一行的超滤大支集，再将阻碍提升回原乘积；这一步不假设所有行共用超滤。取 δ = κ⁺⁺，分开 κ⁺、κ⁺⁺ 两个低值，在严格递增的行序列中越过取出的短行集便得到矛盾。
+
+### 任意渐进子谱上的定位
+
+`spectrum_localization` 对应 [Abraham–Magidor, *Cardinal Arithmetic*, 定理 6.6](https://www.winterschool.eu/files/3-Cardinal_Arithmetic.pdf#page=65)：设 a 为渐进正则族，b 为取值于 pcf(a) 的渐进族，则每个 τ ∈ pcf(b) 均可在至多 |I| 个 b 坐标上实现。这里 I 为 a 的指标集，取通常无重复的集合枚举即得到 |A| 界。`OnSupport.localize` 把外层渐进性局限到所考察的支集；`possible_of_progressive` 因此证明 pcf(b) ⊆ pcf(a)，不再要求 |X| < min a。两层各自渐进即可，无需假设整个 pcf(a) 渐进，也无需 SSH。
+
+证明让 `SmallOn` 记录在 ≤ κ 个坐标上实现的标签。先证这类标签对 ≤ κ 长的谱复合封闭；否则若无最大元，可逐步越过前段谱的最大值，违反不存在 κ⁺ 长自由序列。`smallOn_maximum` 这一步不要求整个 b 渐进。随后在 b 渐进时，若有更高的标签，从当前支集删掉小谱最大元的生成元，高标签仍在而小谱最大元严格下降，矛盾。最后在目标标签自己的生成元上应用此结论；有限 I 用有限值域单独处理。
+
+### 指定后继因子上的 club 表示
+
+`ClubRepresentation` 给出 [Abraham–Magidor, 定理 2.23 与习题 4.17](https://www.winterschool.eu/files/3-Cardinal_Arithmetic.pdf#page=44) 的指定序列形式。μ 奇异，κ 不可数正则，沿 κ 取 cᵢ ≥ κ，使后继因子 cᵢ⁺ 在 μ 下方且按尾趋于 μ；在极限下标 j 仅要求 cⱼ ≤ supᵢ<ⱼ cᵢ。`club_representation` 给出同一个 club C，使这些原后继因子限制到 C 后，最大可能共尾度恰为 μ⁺，模 J<μ 的真共尾度也是 μ⁺，且有长 μ⁺ 的尾尺度。这里不是把任意非有界子列称为 club。
+
+先在尾理想上取得正则共尾度剖面。对角交和连续性使它在一个 club 上逐项等于原后继因子。将理想局限到该 club 后，`tcf_of_eventual_eq` 移送真共尾度，`club_in_succ_generator` 再把 club 缩到 μ⁺ 的生成元内。只有此时才能控制所有子集的谱上界，最后用 μ 奇异消去 J<μ⁺ 与 J<μ 的差别。
+
+### 不预设剖面的奇异基数表示
+
+`ContinuousResponses` 的 `continuous_responses` 在极限基数 L 以下递归；每步响应可以依赖整个闭前段。
+长度可等于 cf L，只有真初段需要严格小于 cf L。后继步越过响应，在严格极限点精确取上确界。
+`cardinal_club_image` 证明连续严格递增共尾基数列把指标 club 送到初始序数本身的 club。
+
+`singular_club_representation` 只要求 μ 奇异及 cf μ > ℵ₀。取上述递归的响应为一条共尾列，
+应用 `club_representation`，在同一 club 的后继基数上同时得到最大可能共尾度 μ⁺、
+模低因子理想的真共尾度 μ⁺ 和通常尾序尺度。指标 club 和 μ 内实际的 club 均显式给出。
+参见 Abraham–Magidor, [Cardinal Arithmetic](https://www.winterschool.eu/files/3-Cardinal_Arithmetic.pdf),
+2.23 与 Exercise 4.17。未将不可数共尾度条件删去。
+
+### 任意渐进谱的后继缺口
+
+`LadderBounds` 分离 Abraham–Magidor, [Cardinal Arithmetic](https://www.winterschool.eu/files/3-Cardinal_Arithmetic.pdf#page=66),
+Theorem 7.1 的递归和反证，不在这一步要求原正则因子构成区间。
+
+* `ladder_spectrum_bounds` 同时预见任意 τ 条梯子。递归时只越过低于 L 的前段乘积共尾度；
+  得到表示 club 以后，落在 club 上的每条梯子、每个闭前段都自动满足该界。
+  通过子乘积的最大可能共尾度控制前段的**所有**可能共尾度，空前段无需假定非空。
+* `spectrum_successor_gap`：设 |I| ≤ κ < min a，κ 无穷，L 为极限基数，
+  cf L > κ⁺³。对每个 κ⁺³ ≤ ρ < L，存在 ρ ≤ γ < L 使 γ⁺ 不在 pcf(a)。
+  用 κ⁺³ 上长度 κ⁺ 的猜测梯子，取其后继指标；
+  任一指标的所有前项都在该指标之前的闭前段内，因而与 `spectrum_no_long_free` 矛盾。
+  这里尚不借用正则区间的无孔性。
+
+### 渐进正则区间的完整无孔性
+
+`RegularInterval` 只要求两个坐标间的每个正则基数仍在值域中。
+`RegularInterval.no_holes` 是 Abraham–Magidor, [Cardinal Arithmetic](https://www.winterschool.eu/files/3-Cardinal_Arithmetic.pdf#page=35),
+Theorem 3.9：若 |I| < min a 且 a 为正则区间，则 pcf(a) 为正则区间。
+和 `no_holes_indexed` 不同，目标无需大于 2^|I|，也不要求 I 无穷。
+
+`RegularInterval.complete_iff` 刻画任意 σ 的完整谱：恰为原坐标和从每个严格聚点 μ
+得到的 Γ(|I|⁺,σ) 表示的并。反向先把见证理想限制在某个原坐标以上，
+再以区间性将各标签送回原积，保留同一完备度。
+`RegularInterval.complete_no_holes` 因而给出任意 σ-完备理想版本，不以 SSH 为前提。
+
+### 渐进正则区间的四次后继界
+
+`IntervalSize` 给出 Abraham–Magidor, [Cardinal Arithmetic](https://www.winterschool.eu/files/3-Cardinal_Arithmetic.pdf#page=66),
+Theorem 7.1。设 |I| < min a，A = range a 为正则区间；
+`RegularInterval.spectrum_size_lt_range` 直接对两个基数集计数：|pcf(A)| < |A|⁺⁴。
+即使 a 有重复坐标，右侧也只数不同标签；`spectrum_size_lt` 另给按 |I| 计的版本。
+有限情形由 `spectrum_eq_range_of_finite` 单独处理。
+
+`RegularInterval.label_lt` 给出定量形式：如果 |I| ≤ κ < min a，κ 无穷，且某一因子 ≤ ℵ_ξ，
+则每个可能共尾度都小于 ℵ_(ξ + ord(κ⁺⁴))。把后继缺口和无孔性应用于同一个因子族；
+为得到严格的基数界，再利用谱中实际存在最大元，将整个谱注入长度严格小于 ord(κ⁺⁴) 的初段。
+不设 CH、SSH、幂集上界或 |pcf(A)| < min A。
+
+### 四次后继的基数算术应用
+
+`FourthSuccessor` 形式化 Abraham–Magidor, [Cardinal Arithmetic](https://www.winterschool.eu/files/3-Cardinal_Arithmetic.pdf#page=68),
+Theorems 7.2–7.3。以下 κ⁺⁴ 的下标均指其初始序数。
+
+* `full_aleph_interval` 取 (κ,ℵ_δ) 中的**所有**正则基数；并非只取后继基数。
+  `fixedSets_fourth` 对奇异 |X| = ℵ_δ、ℵ₀ ≤ κ、|δ| ≤ κ < |X|，
+  给出 cof([X]^κ,⊆) < ℵ_(κ⁺⁴)，其中集合大小恰为 κ。
+  `aleph_fourth_cof` 即 κ = |δ| 的原式，不含连续统大小假设。
+* `power_fourth_iff`：对任何 ℵ₀ ≤ θ ≤ κ，|X|^θ < ℵ_(κ⁺⁴) 当且仅当 κ^θ < ℵ_(κ⁺⁴)。
+  `aleph_fourth_power` 由极限 δ 及 |δ|^cf(δ) < ℵ_δ 直接推出 (ℵ_δ)^cf(δ) < ℵ_(|δ|⁺⁴)；
+  `aleph_fourth_strong_limit` 给非不动点奇异强极限的幂集版本。
+* `aleph_omega_fourth_cof` 无条件给 cof([ℵ_ω]^ω,⊆) < ℵ_(ω₄)；
+  `aleph_omega_fourth_power_iff` 给 (ℵ_ω)^ω < ℵ_(ω₄) 当且仅当 2^ω < ℵ_(ω₄)。
+  不把前者与含有连续统项的后者混同。
+
+### 模理想两两不同的乘积族
+
+见 Abraham–Magidor, [Cardinal Arithmetic](https://www.winterschool.eu/files/3-Cardinal_Arithmetic.pdf#page=75),
+§8.1，8.11–8.12。`disagreementNumber J A` 是一般依赖乘积上 T⁰_D 的上确界版本，D 是 J 的对偶。
+`ProductSeparated` 要求两行的**相等集属于 J**；`PositiveReader` 要求每个乘积元素
+与某行的相等集不属于 J。二者合在一起等价于按包含极大。
+
+* `PositiveReader.bound` 把任一两两不同族编码入读出行与相等集的积。有限指标另有不带幂集因子的界。
+  因此当 2^|I| < T⁰_D 时，`maximal_size_of_power_lt` 给出每个极大族的精确大小；
+  `separated_realization` 同时给出达到上确界并读出全积的见证。
+* `chain_le_disagreementNumber` 适用于任意逐坐标偏序上的模理想逐点严格链。
+  `tcf_le_disagreementNumber` 先把正则因子原商序的尺度改为模 J 逐点严格链；不把商序不对称性当成该链。
+
+### 在指定基数处截取乘积
+
+`DisagreementCut` 证明 Abraham–Magidor《Cardinal Arithmetic》§8.1 引理 8.13。
+设 J 为 I 上的真理想，对少于 σ 个集合的并封闭，ℵ₀ < σ。
+若 2^|I| < L ≤ T_J(f)，则 `ordinal_disagreement_cut` 给出逐点
+0 < bᵢ ≤ fᵢ 且 T_J(b) = L 的序数列。无需 L 正则。任意同宇宙类型族也有
+对应的基数版本 `exists_disagreement_cut`，不要求因子正则或 J 为超滤子的对偶。
+
+证明把 `Diverse` / `Sparse` 与实际初段乘积互译；模 J 合法的行逐点修正，
+不把正集误当成余大集。无限指标情形在原上界以下作良基极小化，
+用 `greedy_color` 与二元 Erdős–Rado 得到 2^|I| 的反链界；
+原有的强极限版 `minimal_diverse` 复用同一递降引理，签名不变。
+有限指标情形单独在非小单点上比较。此处截取的是两两不同数，不是
+原理想下的真共尾度，也不要求截取后的每个序数都是极限序数。
+
+### 可变预算的正集盒覆盖
+
+`ProductBoxes` 给出 Abraham–Magidor《Cardinal Arithmetic》8.14–8.18。
+设 σ 正则，|I| < σ ≤ θ < |X|，对每个 r < σ 有 r^|I| < σ。
+若 T_J(A) = |X| 且每个因子 Aᵢ 都有大小至多 |Aᵢ| 的 θ 块覆盖
+（每个大小 ≤ θ 的目标只用 < σ 块），则 `product_boxes`
+为 X 上同样的目标给出块大小至多 θ^|I| 的覆盖。每次先固定目标，
+再用 σ 的正则性统一此次的局部预算；不要求一个全局 r < σ。
+这里 J 只需是真理想，不要求可数完备；各因子不需要正则。
+
+在 θ^|I| = θ 时，`covSize_of_disagreement` 证明
+cov(|X|, θ⁺, θ⁺, σ) = |X|，对应原书的 |X|⟨σ,θ⟩；
+`cover_iff_exact_size` 把目标和块都改写为大小恰为 θ。
+若还有 2^θ ≤ |X|，`exact_of_disagreement` 才进一步给出精确并。
+原 `box_cover` 与 `CoverBound.trim` 现在是通用预算版的推论，旧签名不变。
+
+### 奇异强极限处的盒覆盖与精确并
+
+`SingularProductBoxes` 证明 Abraham–Magidor 8.19，保留
+|I| < σ = cf σ < θ < |X|、θ 为强极限、cf θ < σ、
+每个 r < σ 都有 r^|I| < σ，以及 T_J(A) = |X|。
+`singular_product_boxes` 的局部输入是大小至少 θ 的因子各自具有
+大小至多 |Aᵢ| 的 θ 块覆盖；也允许大小至多 σ 的小因子。
+`covSize_of_singular_disagreement` 从每个因子的覆盖数等于其大小
+直接得到全局覆盖数等式和精确并；大小不足 θ 的因子若满足此等式则至多为单点。
+
+`StrictCoverBound.shrink_limit`、`include_limit` 分别处理块和目标。
+切开 θ 大小的块后，每一块的幂集都可负担；`CoverBound.exact_below`
+保留原预算，为所有较小参数提供精确并。逐个较小目标使用
+`product_boxes`，只需 r^|I| < θ（r < θ），不需要 r^|I| = r。
+最后再按 cf θ 合并，以 σ 的正则性保证仍只用 < σ 块。
+这里不假设 θ^|I| = θ 或 2^θ ≤ |X|。
+
+### 奇异强极限端点的二参数修订幂
+
+对应 Abraham–Magidor《Cardinal Arithmetic》定义 8.2、定理 8.20。
+`exactRevisedPower L σ θ` 是 L 上使每个大小 ≤ θ 的集合都是 < σ 个成员
+**精确并**的最小基族大小，基族成员大小也 ≤ θ。它与只要求覆盖的
+`covSize (Point L) θ θ σ` 不等同：若 θ 为强极限、cf θ < σ 正则、
+θ ≤ L，`exactRevisedPower_low_cof` 给出精确式 max L (covSize …)；
+L = θ 时两者分别为 θ、1。若 θ 无限且 2^θ ≤ L，二者相等，取 σ = θ
+即与早期 `revisedPower` 对齐。
+
+`revised_gch_endpoint` 从已有的 `uniform_covers` 取得单一正则阈值
+cf θ < σ < θ，使每个 ρ ≥ σ 和 1 ≤ κ ≤ θ 都满足 L^[ρ,κ] = L；
+假设仅为 θ 奇异强极限和 θ ≤ L。先取 θ 以下所有覆盖族的并，再按
+cf θ 切分 θ 大小的目标并收缩块；端点 κ = θ 不要求 θ^cf θ = θ。
+
+### 小乘积判据与严格修订幂
+
+对应 Abraham–Magidor《Cardinal Arithmetic》定理 8.8、推论 8.10，同时给出逆向。
+`SmallProductTest L θ σ M` 对每个 [θ,L) 中、大小 < θ 的正则基数集
+检验其所有 σ-完备可能共尾度 ≤ M。`strictExactRevisedPower L σ θ` 对
+成员和目标都取 **< θ**，并要求目标是 **< σ** 个成员的精确并；
+`strictExactRevisedPower_succ` 将后继截点改写成含端点的修订幂。
+
+设 L > θ > σ > ℵ₀，σ 正则，所有 r < θ 满足 2^r ≤ L。
+θ 正则时，`strictExactRevisedPower_eq_iff` 给出上述乘积判据（M = L）
+与 L^[σ,<θ] = L 的等价；cf θ < σ 时，`exactRevisedPower_eq_iff`
+给出同一判据与 L^[σ,θ] = L 的等价。反向对重复坐标及等于 L 的因子也成立。
+正向将表示切到测试区间，较低表示由各个 2^r 支付，不需要 2^θ ≤ L；
+低共尾度时才用少于 σ 个真小目标补上端点。
+
+### 少于 σ 行的联合共尾度与阈值理想
+
+对应 Abraham–Magidor《Cardinal Arithmetic》定理 8.5–8.6 和推论 8.7。
+`JointlyCofinal` 要求每个目标都由少于 σ 行在每个坐标上**严格**超过；
+允许不同坐标使用不同的已选行。对 progressive 正则族和正则 σ，
+`jointCofinality_eq` 证明这种行族的最小基数就是 σ-完备谱的上确界。
+在少于 σ 个支撑之并上，`jointCofinality_iUnion` 精确给出各支撑联合共尾度
+的上确界，支撑可交叠；空支撑的值为零。
+
+`completion_small_iff_joint_lt` 将阈值 L 以下理想的 σ-完备化刻画为限制积
+的联合共尾度 < L，条件为 σ ≤ cf L。阈值取 L⁺ 时，
+`completion_small_iff_joint_le` 给出 ≤ L 的刻画，不要求 L 的共尾度。
+`smallProductTest_iff_joint` 可直接把前述修订幂判据改写成联合共尾度判据。
+
+### 从驻集上的局部覆盖反射到一个全局块
+
+[Matet, *Large cardinals and covering numbers*, Proposition 3.3](https://www.impan.pl/shop/publication/transaction/download/product/89145#page=9)
+（推广 Liu 的 κ = ℵ₀ 情形）。令 μ 奇异、σ = cf μ > κ ≥ ℵ₀，取上升连续共尾列 cᵢ < μ，
+σ ≤ cᵢ。若在驻多满足 cf i ≥ κ 的 i 上有 cov(cᵢ,cᵢ,σ,κ) ≤ cᵢ⁺，
+`stationary_cover_eq` 给出 **cov(μ,μ,σ⁺,2) = μ⁺**。局部目标严格小于 σ，用 < κ 个块；
+全局目标允许等于 σ，只用一个大小严格小于 μ 的块。证明不使用 κ 的正则性或 SSH。
+
+- `prefix_filtration`、`StrictCoverBound.local_envelopes` 同时限制局部前缀的成员编号和成员大小。
+- `stationary_cover_bound` 在 `club_representation` 给出的闭无界集上取逐点共尾族，
+  对所有较早层遗漏的点作对角闭包得到单块。下界由 μ⁺ 的表示给出。
+- 这里 σ 不可数；这不处理 cf μ = ℵ₀ 的 aleph 不动点。
+
+### 两个序数闭包只比较共同的正则坐标
+
+参考 [Shelah Sh:430, Claim 1.1（印刷页 65 引 Sh:400, 5.1A(1)）](https://shelah.logic.at/files/198316/430.pdf#page=7)
+的闭包比较步骤。`cofinalTable_exists` 在每个 μ 上构造一张二元表：
+对角元是 y 的共尾数取初始序数，两个三角区分别选取和解读共尾列下标。
+`cofAnchor_key` 给 μ 以下每个正则基数唯一的固定标签。
+
+`CofinalTable.compare` 证明两个对表封闭的集合 M、N 只需在共同的大正则标签 y 处
+让 M ∩ N 在 M ∩ y 中共尾，再包含底段，就有每个共同点以下的 M 都进入 N；
+若交集还在 μ 中共尾，`CofinalTable.subset` 给出 M ⊆ N。
+与 `hull_comparison` 的逐点要求不同，不需要在所有正则坐标上同时读值。
+这是序数闭包版比较引理；没有假设初等子模型，也没有形式化整个 Sh:430 Claim 1.1。
+
+### 稀疏坐标与单块覆盖
+
+`SparseCuts` 将 Sh:430 Claim 1.1 的共享正则坐标比较与 Abraham–Magidor §5
+的切点读码结合。令 θ≥ℵ₀，θ<μ，坐标穷尽 (θ⁺, μ] 的正则基数；
+**不要求**整个坐标集小于最小因子。若有一个码本 V，能在长度 θ⁺ 的每次历史中
+对动态请求的每一个 ≤θ 支撑精确读出同一终切点，则
+`AdaptiveCuts.sparse_blocks` 每码只产生一个至多 θ⁺ 大的块，覆盖所有 ≤θ 子集。
+证明只向闭包中已到达的正则坐标添加路径；先在完整历史中求共同上界，
+再缩至含目标和这些比较值的 θ 大子闭包，才请求读码。
+`AdaptiveCuts.sparse_cover` 将块细化为 θ 大：若 θ<L 且 #V≤L，
+则 cof([μ]^{≤θ}, ⊆)≤L。本项不把逐预定支撑的余终性当成自适应读码，
+也未从 SSH 无条件推出所需码本。
+
+### 自适应读码的局部拼接与反向刻画
+
+`CharacteristicCover` 保留原入口，并将原证明中实际得到的最大谱标号
+`cutReading_with_maxima` 与仅在小支撑上要求下降的
+`SmallCutReading.adaptive` 单列出来。
+`SparseReading` 的 `adaptive_of_atlas`
+允许非渐进的整族：小支撑只要能嵌入某张渐进图，且图数和各图的谱均不超过 L 即可。
+余支撑切换到另一张图时，用 `onSupport_image_local` 把最大标号送回旧图；
+这一步不要求各图的生成元或尺度相互相容。
+`CoverBound.adaptive` 从单块覆盖同时构造图及其谱界。
+由 `sparse_cuts_iff`，坐标穷尽 (θ⁺, μ] 的正则基数、总数 ≤μ、非空，
+ℵ₀≤θ<min(μ,L) 时，大小 ≤L 的自适应码本恰好等价于
+cof([μ]^{≤θ}, ⊆)≤L。这里不将逐个小支撑的谱界误充为全体自适应码本。
+
+### 局部比较指标与共享尾行
+
+`LocalCutReading.adaptive` 把行的**比较起点**和用于终止递归的**秩**与行长分开：
+相同一行在不同支撑上可有不同的比较起点；历史中的切点也可按支撑分别生成。
+码本仍只按原行计费，不按支撑总数计费。原 `SmallCutReading` 的接口不变。
+`UniformRows` 在正则区间上取支撑标签的实际上确界作秩（ν 与 ν⁺ 对应的行均可能长 ν⁺）。
+`SparseTail a δ ν d` 要求同一行 d 在每个 <δ 的支撑上最终模有界标签严格支配；
+不要求 d 在全乘积上余终或自身递增。由 `cover_of_sparse_tails`，
+θ⁺<ν≤μ、cf ν≤θ 的每个奇异 ν 只需提供一条这样的行（δ=θ⁺），
+即可得 cof([μ]^{≤θ},⊆)≤μ⁺。该归约把共享一行与各支撑独立取尺度严格区分。
+
+### 单次稀疏支配
+
+`SparseDominating` 的量词是先固定整个函数族 D，再对每个 <δ 的支撑及每个输入，
+取 D 中**一个**函数在该支撑上模 ν 以下有界标签严格支配。
+`SparseDominating.to_increasing` 由奇异 ν 的 ν⁺ 定向性将 |D|≤ν⁺ 的证人排成
+模有界严格递增、在每个小支撑上最终支配的同一行；不缩坐标集。
+`StrictCoverBound.sparse_dominating` 允许覆盖块的大小在 ν 下无界，
+例外阈值只取这一次所用块的大小。
+`sparse_domination_iff` 给出奇异 μ 处的精确剩余条件：
+若 θ⁺ 与 μ 之间各共尾度 ≤θ 的奇异 ν 有 cov(ν,ν,θ⁺,2)≤ν⁺，
+则在正则区间 (θ⁺,μ] 上有 ≤μ⁺ 个函数给出上述单次支配（δ=θ⁺）
+当且仅当 cof([μ]^{≤θ},⊆)≤μ⁺。
+
+### 小支集超积的一致余终性
+
+`CountableDomination` 的 `SparseUniversal a δ μ d` 先固定 d，再遍历所有含一小于 δ 的支集、且标签趋于 μ 的超滤。等价的有限子覆盖判据是：逐个支集 S 和输入 v，有限多个行在 S 上除去有界标签后逐点覆盖 v。正向把一个失败支集加到有界理想的对偶滤子中，再一次延拓成败坏所有行的超滤；反向用超滤在有限并中的选择性。对无限行数取逐点有限最大，不增加基数，即得 `SparseDominating`。
+
+在 SSH 下，只要支集上的标签全比支集大且所有标签正则、小于 μ，`ShelahStrong.sparse_tcf_iff` 把该超滤趋于奇异 μ 的条件精确换成真余终数 μ⁺。环境指标不必渐进。这个结论鉴别应测试哪些超积，不断言一列共享的余终函数已经存在。
+
+### SSH 剩余问题的超积刻画
+
+`FixedUniversality` 给出与单块覆盖公式等价的纯乘积任务 `FixedPointUniform M`。在 M 以下（含端点）仅测试余终数为 ω 的 aleph 不动点 μ；标签为小于 μ 的不可数正则数，指标数可达 μ。要求存在同一 μ⁺ 长的族，对每个由可数支集承载、真余终数为 μ⁺ 的超积都余终。`ShelahStrong.fixed_uniform_iff` 从覆盖生成这样的共享族；反向取全正则区间，先由有限并紧性还原稀疏支配，再用良基归纳支付每个较小奇异数的变块覆盖，最后在本级恢复单个可数块。`ShelahStrong.uniform_reduction` 由此得到与任意无限块长的整体公式的精确等价。逐个超积选各自的尺度不够；这里未证共享族的无条件存在。
+
+### 指定支集表能同步到什么程度
+
+`SparseObstructions` 在 SSH 下处理任意不超过 μ⁺ 个已指定支集，每个大小小于 μ，不要求有共同的小上界。对任意取小于奇异 μ 的正则值的产品，`ShelahStrong.uniform_catalogue` 构造一条模标签有界理想严格递增的 μ⁺ 行序列，凡使标签趋向 μ 且含表中某支集为大的理想，其商中这同一列都余终。证明先把每个支集上的尺度提升，再通过模有界的有向性同步，未用环境渐进性。
+
+`sparse_escape` 把剩余困难限制得更精确：若没有统一族，则任给上面的支集表和至多 μ⁺ 个函数，存在同一个小支集承载的超滤，避开表中所有支集且整批函数在该商中有严格上界。预先指定的支集表不能无条件改成所有可数支集。
+
+### Eisworth 2026 §5：保留给定理想的乘积余终性
+
+`ImageCofinality` 实现 [Covering numbers and pcf theory](https://arxiv.org/abs/2611.17157) 定义 5.1–5.3 和引理 5.4。`ExtendsImage A J` 允许任意非单射映射及其推前理想的扩张，非要求 J 本身就是推前。对每个渐进正则乘积，取少于 σ 行逐点严格压过目标，允许例外属于每个此类真 σ-完全理想；同一族必须先于理想选定。其最小大小正好是这些理想的真余终数谱上确界，空谱也成立。证明以 `residualIdeal` 在原理想上同时加入所有行的命中测试，经局部 PCF 仍保留原推前下界。这里尚不调用 §5 的覆盖数等式。
+
+### Eisworth 2026 定理 3：覆盖数下界与理想的传递
+
+`ImageCovering` 实现 `imageCov A X κ σ`：用大小至多 κ 的块，对原指标上的每个 X 值列选少于 σ 块，其并覆盖除 A 小集外的全部项。`ImageCoverBound.cofinal` 由每块在每个正则坐标上的严格界，得到同一个 Γ(A,σ) 余终族，故原式 (4) ≤ (1)，不要求整个正则区间渐进。
+
+`ExtendsImage.restrict` 对任意正集限制保留“扩张某个像”的性质，像映射落在正集外的点一律送到正集中的同一个固定点；不假设原映射本来落在正集。`ImagePossible.map` 则沿标签保持且纤维小的映射传递同一个真余终数。
+
+### 指定理想的伪幂与小乘积谱
+
+`ImageRepresentations.lean` 对应 [Eisworth, §5](https://arxiv.org/pdf/2611.17157#page=18) 定义 5.5 及定理 3 的 (2)=(3)≤(4)。给定真理想 A（底集 Y），#Y ≤ κ < L，κ 无限，`imageSpectrum_eq` 计算区间 (κ,L] 中大小 ≤ κ 的正则基数集的允许真共尾度总上确界：L 加上所有 κ < ν ≤ L、σ ≤ cf ν ≤ #Y 的奇异 ν 的 `imagePP A ν σ` 的上确界。每次表示保留原 A 的像扩张要求和互异标签。复用 `extract_gamma_support` 抽出实际正支集，旧 `extract_gamma` 合同不变。`imageSpectrum_product_le` 允许全区间乘积本身不渐进。本模块不假定或推出覆盖细化的一般上界。
+
+### 按指定理想覆盖：四个量完全相等
+
+`ImageRefinement.lean` 给出 [Eisworth, §5, Theorem 3](https://arxiv.org/pdf/2611.17157#page=18) 的最后一步。设 A 为 Y 上 σ 完备真理想，ℵ₀ < σ ≤ #Y ≤ κ < #X，σ 正则。由 `imageCov_eq_spectrum`、`image_cov_pp`、`imageCov_eq_cofinality` 知，模 A 覆盖每个 g : Y → X 所需的最少小块数，等于小乘积谱总上确界、#X 加相应伪幂上确界、以及整个正则区间乘积的联合共尾度。示例利用 `full_aleph_interval` 实际构造互异标签并合并四式。
+
+`listCover_of_reductions`、`listCover_of_products` 把原精确覆盖和模理想覆盖共用的下降封装为按请求选表的接口。每个结点可有不同例外，只在当前表所选出的 < σ 个结点上取并。`ImageCofinal.select` 先局部化到真正用到大胞腔的位置集，再作推前；小位置集可直接计入误差。原 `cover_of_reductions`、`cover_of_gamma` 的签名保留，无须假设空理想为真理想。
+
+### 对角覆盖与正规闭包
+
+`DiagonalCovering.lean` 对应 [Eisworth, §4，命题 4.2、定义 4.4](https://arxiv.org/pdf/2611.17157#page=12)。在不可数正则 κ 上，`IsNormalIdeal` 要求包含非驻集理想、对角并封闭，真性另列。`diagonalHull` 通过一列原族成员的对角并加非驻集误差，实际构造最小正规闭包；`normalHull` 是输入本身为理想时的特例，可能不真。`diagonalCover_iff_normal` 给任意系统（包括空系统）的全域对角覆盖判据；`diagonalCofinal_iff_normal` 推出被每个正规真理想判为无界等价于对角共尾。本处还未计算其最小势。
+
+### 正规谱的生成元判据
+
+`NormalSpectrum.lean` 证明 [Eisworth, §4，定义 4.4 后的等价性](https://arxiv.org/pdf/2611.17157#page=13)。固定 κ 上的渐进序列及任意 τ 生成元 B，`Generates.normalPossible_iff` 断言：存在给出真共尾度 τ 的正规真理想，当且仅当 B 不属于下阈值理想的正规闭包。反向恰用该闭包在 B 上的局部化，不替换成超滤商。一般的 `Generates.tcf_iff` 在任意渐进指标族、任一真理想上，给出 τ 正则且真共尾度为 τ 的充分必要条件（包含下阈值理想且集中到 B）。`NormalPossible.congr` 允许非驻集扰动，不声称任意重排也不变。
+
+### 单列与多列的正规共尾度
+
+`NormalCofinality.lean` 对应 [Eisworth, §4 引理 4.5 与 4.7](https://arxiv.org/pdf/2611.17157#page=14)。对不可数正则 κ、正则因子 aᵢ > κ 且 aᵢ > |I|，`normalCofinalOn_iff` 断言：能用一个大小 ≤ M 的截面族同时对所有指定的 p : κ → I 作对角共尾，当且仅当所有这些带重复的列 a ∘ p 的正规真共尾度都 ≤ M。证明保留正规局部化产生的真共尾度，再借同值的辅助超滤子作推前，并不要求超滤子正规。`diagonalCofinality_eq` 只测恒等映射；`normalCofinalityOn_eq` 取全部映射即同时版。`normalCofinalityOn_spec` 给非渐进大乘积上的最小值，不能直接在大乘积上套用上确界公式。
+
+### 正规伪幂与原定义域上的奇异截点
+
+`NormalPseudopowers.lean` 对应 [Eisworth, §4 定义 4.8 及定理 2 的 (2) = (3)](https://arxiv.org/pdf/2611.17157#page=14)。`NormalRep κ ν τ` 允许重复正则标签，给出 κ 上正规理想下趋于 ν 且真共尾度为 τ 的列。`NormalRep.cof_eq` 由表示推出 cf ν = κ。`tcf_thin` 为每个标签留一个坐标并记住推前映射；`NormalPossible.extract` 将正支撑拉回，在 κ 本身上局部化原正规理想，只在支撑外填值，并不要求推前保正规性。对不可数正则 κ < λ，`normalSpectrum_eq` 将大小至多 κ 的非空正则子集上的正规谱上确界算成 λ 加上 κ < ν ≤ λ、cf ν = κ 处的正规伪幂上确界。
+
+### 对角覆盖的乘积下界
+
+`DiagonalSpectrum.lean` 对应 [Eisworth, §4 定义 4.9 与定理 2 的 (2) ≤ (4) ≤ (1)](https://arxiv.org/pdf/2611.17157#page=15)。`DiagonalCoverBound` 使用大小**恰为** κ 的块，对每个 g : κ → X 选择一个 κ 长列，要求除去非驻集后每个位置 z 都由某个严格较早的块覆盖。`diagonalCoverBound_iff` 证明等价的正规理想判据，并以固定 κ 元集补齐所有小块。`DiagonalCoverBound.cofinal` 对每个块只取一个截面，统一服务所有拉回列。`normalSpectrum_product_le` 在整个正则区间的任意枚举上给出另一侧不等式，不假定整个区间渐进。
+
+### 正规覆盖与伪幂的四项等式
+
+`NormalCovPP.lean` 完成 [Eisworth, §4 定理 2](https://arxiv.org/pdf/2611.17157#page=15)。对不可数正则 κ < |X|，`diagonalCov_eq_spectrum`、`diagonal_cov_pp` 与 `diagonalCov_eq_cofinality` 分别将对角覆盖数等同于小正规谱的上确界、|X| 加正规伪幂上确界、整个正则区间乘积的正规共尾度。
+
+上界由 `IsNormalIdeal.traces` 对任意状态转移系统逐层取对角交，再以可数完备性保留全部有限深度，得到对下标 z 以下全部转移封闭的状态集。`diagonalCover_of_reductions` 选其中含目标点的最小基数单元排除漏盖；`NormalCofinalOn.select` 对部分定义的坐标选择列取严格较早的截面，允许重复标签。整个构造不假定 κ 个 club 的通常交是 club。
+
+### 正规伪幂与 SSH
+
+`NormalArithmetic.lean` 将 [Eisworth 正规表示，定义4.8](https://arxiv.org/pdf/2611.17157#page=14) 接到原库的尾尺度与有界表示定理。这是应用，不是原文归属。奇异 μ、cf μ>ω，`normalPP_bounds` 给 μ⁺ ≤ pp_nor μ ≤ pp μ。在 cf μ ≤ θ < μ 且最终每个低于 μ、共尾度 ≤ θ 的奇异 ν 满足 pp_θ(ν)<μ 时，`normalRep_iff_represented` 给实际谱等价与无洞推论，不声称无条件无洞。对不可数正则 κ<|X|，`ShelahStrong.diagonal_cov` 在 SSH 下按 cf |X| 是否等于 κ 分别得 |X|⁺ 与 |X|，不代替单块覆盖问题。
+
+### Γ 小支撑乘积与平凡理想像
+
+`GammaIdealImages.lean` 逐项对照 [Eisworth 定义1.3与引理3.1](https://arxiv.org/pdf/2611.17157#page=3)，用 ≤ θ 记 Γ(θ⁺, σ) 的支撑。对同一族，`gammaCofinal_iff_partial` 在支撑上的偏函数取严格上界，所选 < σ 行可依赖支撑与偏函数；`imagePossible_empty_iff` 在支撑子积自身取真共尾度。`gammaCofinality_eq` 在 progressive 时给小谱上确界，可取 σ=ω；这里 θ 是包含端点的参数。
+
+### 小谱、伪幂、全区间乘积与覆盖数
+
+`GammaCovProduct.lean` 补齐 [Eisworth 定理1](https://arxiv.org/pdf/2611.17157#page=10) 的四个量。在 σ 正则且 ω<σ≤θ≤κ<|X| 时，`cov_pp_window` 给 cov(|X|, κ⁺, θ⁺, σ)、≤ κ 个正则标签的 Γ(θ⁺,σ) 小谱上确界、|X| 加原 `GammaValues` 上确界、整个 (κ, |X|] 正则区间的 Γ(θ⁺,σ) 共尾度相等。直接复用 `cov_pp`，另外两项由平凡理想像导出。`regLabel_spec` 构造同一 universe 内的无重复全区间，不要求全区间 progressive；`cov_pp_four` 也接受有重复的枚举。
+
+### 极限支撑参数下的 Γ 共尾度
+
+`GammaSupportSpectrum.lean` 给 [Eisworth 引理3.1](https://arxiv.org/pdf/2611.17157#page=8) 的原严格支撑版本。每个 S 满足 |S|<θ，先给 S 上的偏函数，再从一个固定族选 <σ 行逐坐标严格超过它。`gammaCofinalityStrict_eq` 在 progressive 乘积上对正则 σ（含 ω）和 1<θ 证明该最小值等于这些子积的 σ 完备真共尾度谱上确界，不要求 θ 正则或后继。`gammaCofinalityStrict_le_iff` 分开 |I|<θ 和 θ≤|I|，后一种先合并每一支撑上界的族，而非假定小支撑之并仍小。
+
+### 严格支撑的四式覆盖比较
+
+`StrictCovWindow.lean` 将 [Eisworth 定理1](https://arxiv.org/pdf/2611.17157#page=10) 应用于一般 ω<σ<θ≤κ⁺，σ 正则且 κ<|X|。对严格 <θ 目标同时比较四项，允许 θ 奇异，允许 θ=κ⁺ 和 |X|=κ⁺。小谱中的子积支撑是 < θ，不是 ≤ θ；全区间使用同一个 `regLabel κ #X`。本模块是引申结论，不把它列作原文的额外定理，也不推出 σ=ω 时的覆盖数等式。
+
+### 奇异截点与后继生成元的尾段判准
+
+`PpGeneratorTails.lean` 提取 [Gitik–Schindler–Shelah，Sh:805 定理 2.1](https://shelah.logic.at/files/199386/805.pdf#page=5) 的乘积论证。给定奇异 μ，任意在 μ 下方共尾的正则因子集都能见到 [μ⁺, pp(μ)] 内的谱标签；`Generates.tail_dichotomy` 只抽取 cf μ 个因子，不把整个有界初段的最大谱误当成受 pp(μ) 控制。若 pp(μ)=μ⁺ 或指定子集的谱不超过 μ⁺，任意 μ⁺ 生成元都覆盖对应尾段。
+
+`pp_probe` 在任意指定下界上方用 ≤ cf μ 个正则标签构造探针：若 pp(μ)>μ⁺，其每个尾段均可见 μ⁺⁺。`PpProbe.transfer` 将其接入更大乘积；`Generates.tail_iff_pp` 由同一乘积上任意 μ⁺ 生成元读出 pp(μ) 是否最小。这里未用全局 SSH，也没有假设 pp 上确界取到。
+
+`simultaneous_pp_probes` 与 `pp_cut_table` 将这些判准同时放进一个渐进乘积：给定无限 δ 和至多 δ 个奇异 μ，若每个都满足 cf μ ≤ δ < μ，则可用同一套光滑生成元读出全部 pp 极小性。对任一初段或子族，若后继坐标上的谱不超过 μ⁺，较低的生成元在接近 μ 时真正包含于 μ⁺ 的生成元，而不只是模理想包含。
+
+### 奇异伪幂的 club 二分
+
+`PpClubDichotomy.lean` 的 `star_pp_dichotomy` 证明 [Gitik–Schindler–Shelah (2006), 定理 2.1](https://shelah.logic.at/files/203636/Sh-805.pdf#page=4)。设 κ 奇异，δ=cf κ>ω，⟨κᵢ:i<δ⟩ 严增连续、共尾且每项奇异。若每个非零极限 i 处，所有 j<i 的后继 κⱼ⁺ 所成乘积的最大可能共尾度为 κᵢ⁺，则 κ 中有一条由奇异基数组成的 club，其上或者处处 pp(ν)=ν⁺，或者处处 pp(ν)>ν⁺。结论落在 κ 的初始序数上，并非仅在 δ 上。
+
+`pp_stationary_refinement` 在各高截点同时使用小乘积上的后继生成元和探针。光滑性给出的包含方向是低生成元 ⊆ 高生成元；取早期驻集上的统一阈值后即可在其极限点拼接。只需一条 club 上的谱上界，见 `pp_club_indices`。没有预设 κ₀>δ、SSH 或任何大基数假设；这不是同文的幂集版或内模型部分。
+
+### 稀疏高谱与驻集截点
+
+`SparseSuccessorCuts.lean` 给出 [Gitik–Schindler–Shelah (2006), 定理 2.5 及其后说明](https://shelah.logic.at/files/203636/Sh-805.pdf#page=8) 的显式支持版。设 δ 不可数正则，κᵢ>δ 严增连续，S⊆δ。在 S 的每个自极限点 i，若 κᵢ⁺⁺ 由稀疏正则表中**低于 κᵢ 的坐标**实现，而 {κⱼ⁺⁺:j∈S∩i} 的谱 ≤κᵢ⁺，则 S 非驻。稀疏只数 κⱼ 下不同的因子值，不数重复代码。`sparse_double_rows` 允许每行不同的 ≤δ 个、均高于 δ 的正则因子；低于截点的部分须对见证超滤为正。
+
+`Generates.separate_on` 选出高生成元中不在低生成元里的低标签；一并对该标签的上界和前行的生成元阈值作退压，光滑性迫使所得标签在驻集上两两不同，违背稀疏性。`sparse_double_aleph` 在 κᵢ<ℵ_δ 时只需 pp(κᵢ)>κᵢ⁺：正则坐标可按 δ 内的阿列夫下标编码，高谱探针由无洞定理供应，无须假定给定一张表。这里不把无坐标限制的超滤乘积等式认作 pp 表示。
+
+### 对双后继乘积的支持条件做回归测试
+
+`DoubleCutSupport.lean` 区分 [Gitik–Schindler–Shelah (2006), 第 179 页定理 2.5](https://shelah.logic.at/files/203636/Sh-805.pdf#page=8) 中乘积等式的两种读法。标准的低坐标 pp 表示与上一项相容。若只要求那条超滤等式和稀疏性而不把因子与相应截点联系起来，则在 SSH 下，即使加上原条件 (2)，仍可在 club 上满足这些要求。
+
+`ShelahStrong.unrestricted_vs_supported` 对每个不可数正则 δ 构造 κ=ℵ_{ord(δ⁺)+ord(δ)} 及连续共尾列。在极限 i 上，把 κᵢ⁺⁺ 重复 cf(i) 次。所有因子均为大于 δ 的正则基数，超滤包含全部序尾，每个 κⱼ 以下出现的不同值少于 δ 个。SSH 保证每个相关截点的**整个**前段双后继谱的最大值恰是 κᵢ⁺。但在同一 club 上，任何满足截点以下正支持条件的另一张稀疏阵列都不可能存在。这是带 SSH 前提的接口分离，不声称在此证明 SSH 的相容性，也不否定以 pp 表示为约定的版本。
 
 ## 尾序尺度
 

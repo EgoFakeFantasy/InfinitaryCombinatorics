@@ -49,13 +49,18 @@ theorem greedy_color {R : Y → Y → Prop} (hw : WellFounded R)
   rw [e]
   exact (fresh y (fun z _ => c z)).choose_spec x h
 
-theorem minimal_diverse (hm : μ.IsStrongLimit) (hu : ℵ₀ < μ) (hi : #I < μ)
-    (hl : μ ≤ #X) (hw : WellFounded (ModLT (a := a) J))
-    (h : ∃ g, ∃ d : X → Section a, Diverse J g d) :
-    ∃ g, Sparse J g #X ∧ ∃ d : X → Section a, Diverse J g d := by
+/-- Descend inside any downward-closed class of bounds. The size
+needed from the antichain estimate is precisely the target size. -/
+theorem minimal_diverse_in {P : Section a → Prop} (hx : ℵ₀ ≤ #X)
+    (ha : ∀ {Z : Type u} (v : Z → Section a),
+      (∀ x y, x ≠ y → ∃ i, v y i < v x i) → #Z ≤ #X)
+    (hw : WellFounded (ModLT (a := a) J))
+    (hp : ∀ {b c}, P b → ModLT J c b → P c)
+    (h : ∃ g, P g ∧ ∃ d : X → Section a, Diverse J g d) :
+    ∃ g, P g ∧ Sparse J g #X ∧ ∃ d : X → Section a, Diverse J g d := by
   classical
-  obtain ⟨b,hb,hmin⟩ := hw.has_min {g | ∃ d : X → Section a, Diverse J g d} h
-  refine ⟨b,?_,hb⟩
+  obtain ⟨b,hb,hmin⟩ := hw.has_min {g | P g ∧ ∃ d : X → Section a, Diverse J g d} h
+  refine ⟨b,hb.1,?_,hb.2⟩
   rintro ⟨v,hv⟩
   let Z := Point (Order.succ #X)
   let R (x y : Z) := ModLT J (v x) (v y)
@@ -63,20 +68,30 @@ theorem minimal_diverse (hm : μ.IsStrongLimit) (hu : ℵ₀ < μ) (hi : #I < μ
     by_contra! he
     obtain ⟨e⟩ := (show Nonempty (X ↪ {x | R x y}) from he)
     apply hmin _ _ (hv.1 y)
+    refine ⟨hp hb.1 (hv.1 y),?_⟩
     exact ⟨fun x => v (e x).val,fun x => (e x).property,fun x z hx =>
       hv.2 _ _ (fun eq => hx (e.injective (Subtype.ext eq)))⟩
   obtain ⟨c,hc⟩ := greedy_color (R := R) (InvImage.wf v hw) hs
   let F (x : X) := {y | c y = x}
   have hf (x : X) : #(F x) ≤ #X := by
-    refine (history_bound hm hu hi (fun z : F x => v z.val) ?_).le.trans hl
+    refine ha (fun z : F x => v z.val) ?_
     intro y z hyz
     by_contra! hn
     apply hc y.val z.val _ (y.property.trans z.property.symm)
     apply J.subset_small (hv.2 y.val z.val (fun e => hyz (Subtype.ext e)))
     exact fun i h => le_antisymm (hn i) (le_of_not_gt h)
-  have bound := union_size (hu.le.trans hl) le_rfl hf
+  have bound := union_size hx le_rfl hf
   have he : (⋃ x, F x) = Set.univ := eq_univ_of_forall fun y => mem_iUnion.mpr ⟨c y,rfl⟩
   rw [he,mk_univ] at bound
   exact (Order.lt_succ #X).not_ge ((mk_ord_toType _).symm.trans_le bound)
+
+theorem minimal_diverse (hm : μ.IsStrongLimit) (hu : ℵ₀ < μ) (hi : #I < μ)
+    (hl : μ ≤ #X) (hw : WellFounded (ModLT (a := a) J))
+    (h : ∃ g, ∃ d : X → Section a, Diverse J g d) :
+    ∃ g, Sparse J g #X ∧ ∃ d : X → Section a, Diverse J g d := by
+  obtain ⟨g,_,hs,d,hd⟩ := minimal_diverse_in (P := fun _ => True) (hu.le.trans hl)
+    (fun v h => (history_bound hm hu hi v h).le.trans hl) hw (fun _ _ => trivial)
+    (by obtain ⟨g,hg⟩ := h; exact ⟨g,trivial,hg⟩)
+  exact ⟨g,hs,d,hd⟩
 
 end InfinitaryCombinatorics.PCF

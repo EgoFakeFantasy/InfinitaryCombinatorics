@@ -256,6 +256,57 @@ example (hk : κ.IsSingular) (hl : κ.IsStrongLimit) :
   exact ppAt_bounds hk le_rfl
 end ProgressiveConsumers
 
+section OrdinalTrichotomyConsumers
+open PCF
+universe w₁
+
+example {I : Type w₁} [Infinite I] {J : PcfProject.Ideal I}
+    {θ : Cardinal.{w₁}} (hr : θ.IsRegular) (hs : Order.succ #I < θ)
+    {d : Point θ → I → Ordinal.{w₁}}
+    (inc : ∀ ⦃x y⦄, x < y → J.Eventually fun i => d x i < d y i) :
+    (∃ h : I → Ordinal.{w₁},
+      ((∀ x, J.Eventually fun i => d x i < h i) ∧
+        ∀ g : I → Ordinal.{w₁}, (J.Eventually fun i => g i < h i) →
+          ∃ x, J.Eventually fun i => g i < d x i) ∧
+      ∀ i, #I < (h i).cof) ∨
+    (∃ (S : I → Set Ordinal.{w₁}) (U : PcfProject.Ideal I),
+      (∀ i, #(S i) ≤ lift.{w₁+1} #I) ∧ U.IsUltrafilterDual ∧ PcfProject.Ideal.Le J U ∧
+      ∀ x, ∃ (g : I → Ordinal.{w₁}) (y : Point θ), (∀ i, g i ∈ S i) ∧
+        (U.Eventually fun i => d x i < g i) ∧ (U.Eventually fun i => g i < d y i)) ∨
+    (∃ g : I → Ordinal.{w₁}, ∀ x, ∃ y > x,
+      ¬ J.Small (fun i => g i < d y i ∧ ¬ g i < d x i)) := by
+  simpa only [OrdinalProduct.Good, OrdinalProduct.ExactUpper, OrdinalProduct.Upper,
+    OrdinalProduct.Chaotic, OrdinalProduct.LtMod, OrdinalProduct.Ugly, Cardinal.lift_succ,
+    Order.succ_le_iff, Order.lt_succ_iff] using
+      OrdinalProduct.shelah_trichotomy (J := J) (d := d) hr hs inc
+
+end OrdinalTrichotomyConsumers
+
+section LadderConsumers
+open PCF PcfProject
+universe w₄
+
+example {I : Type w₄} {a : I → Cardinal.{w₄}} {J : Ideal I}
+    {μ θ : Cardinal.{w₄}} (hm : μ.IsSingular) (hi : #I < μ)
+    (hr : ∀ i, (a i).IsRegular) (hb : ∀ i, a i < μ)
+    (hj : J.IsProper) (he : ∀ ρ < μ, J.Eventually fun i => ρ < a i)
+    (hθ : θ.IsRegular) (ht : μ < θ)
+    (hd : ∀ X : Type w₄, #X < θ → ∀ g : X → Section a,
+      ∃ b : Section a, ∀ x, J.Eventually fun i => g x i < b i) :
+    ∃ b : I → Cardinal.{w₄}, (∀ i, (b i).IsRegular ∧ b i ≤ a i) ∧
+      (∀ ρ < μ, J.Eventually fun i => ρ < b i) ∧
+      ∃ s : Point θ → Section b,
+        (∀ ⦃x y⦄, x < y → J.Eventually fun i => s x i < s y i) ∧
+        ∀ g : Section b, ∃ x, J.Eventually fun i => g i < s x i := by
+  have hdir : (frame a J).PointwiseStrictDirectedBelow θ := by
+    intro X hx g
+    obtain ⟨b,h⟩ := hd X hx g
+    exact ⟨b,fun x => J.eventually_mono (h x) fun _ h => ⟨h.le,h.not_ge⟩⟩
+  obtain ⟨b,hr',hb',he',hc⟩ :=
+    OrdinalProduct.profile_of_directed hm hi hr hb hj he hθ ht hdir
+  exact ⟨b,fun i => ⟨hr' i,hb' i⟩,he',(tcf_iff_strict_sequence hr' hj hθ).mp hc⟩
+end LadderConsumers
+
 section CoveringConsumers
 open PCF
 universe r
@@ -285,6 +336,1732 @@ example (hm : μ.IsStrongLimit) (hu : ℵ₀ < μ) (hl : μ ≤ #X) :
         ∀ S : Set X, #S ≤ κ → ∃ F : Set (Set X), F ⊆ P ∧ #F < σ ∧ ⋃₀ F = S :=
   revised_gch_exact hm hu hl
 end CoveringConsumers
+
+section GammaConsumers
+open PCF PcfProject
+universe w₂
+variable {μ θ σ τ ρ : Cardinal.{w₂}}
+
+example (hm : μ.IsSingular) (hr : ρ < μ) (h : GammaRep μ ρ σ τ) :
+    μ < τ ∧ τ.IsRegular ∧ ∃ (I : Type w₂) (a : I → Cardinal.{w₂}) (J : Ideal I),
+      #I < Order.succ ρ ∧ Function.Injective a ∧ (∀ i, (a i).IsRegular) ∧
+      (∀ i, #I < a i) ∧ (∀ i, a i < μ) ∧ J.IsProper ∧ SetIdeal.CompleteBelow J σ ∧
+      (∀ ν < μ, J.Eventually fun i => ν < a i) ∧
+      (∃ d : Point τ → Section a,
+        (∀ ⦃x y⦄, x < y → J.Eventually fun i => d x i < d y i) ∧
+        ∀ g : Section a, ∃ x, J.Eventually fun i => g i < d x i) ∧
+      (Possible a τ ∧ ∀ ν, Possible a ν → ν ≤ τ) := by
+  obtain ⟨_,hlt,ht,I,a,J,hi,hin,ha,hp,hb,hj,hc,he,hq,hmax⟩ :=
+    (gammaRepresentable_succ_iff hm hr).mpr h
+  exact ⟨hlt,ht,I,a,J,hi,hin,ha,hp,hb,hj,hc,he,
+    (tcf_iff_strict_sequence ha hj ht).mp hq,hmax.1,fun _ hv => hmax.2 hv⟩
+
+example (hm : μ.IsSingular) (hθ : θ ≤ μ) :
+    GammaRepresentable μ θ σ τ ↔ ∃ ρ < θ, GammaRep μ ρ σ τ :=
+  gammaRepresentable_iff hm hθ
+
+example (hm : μ.IsSingular) :
+    ppGammaStrict μ (Order.succ μ.ord.cof) ℵ₀ = pseudopower μ :=
+  ppGammaStrict_cof hm
+end GammaConsumers
+
+section GammaLimits
+open PCF PcfProject
+universe w₃
+variable {μ θ σ τ : Cardinal.{w₃}}
+
+example {I : Type w₃} {a : I → Cardinal.{w₃}} {J : Ideal I}
+    (hm : μ.IsSingular) (hθ : θ ≤ μ) (hr : θ.IsRegular) (hi : #I < θ)
+    (hj : J.IsProper) (hc : SetIdeal.CompleteBelow J σ)
+    (h : ∀ i, GammaRepresentable μ θ σ (a i)) (ht : τ.IsRegular)
+    (s : Point τ → Section a)
+    (hs : ∀ ⦃x y⦄, x < y → J.Eventually fun i => s x i < s y i)
+    (hco : ∀ g : Section a, ∃ x, J.Eventually fun i => g i < s x i) :
+    GammaRepresentable μ θ σ τ :=
+  GammaRepresentable.closed hm hθ hr hi hj hc h ht
+    ((tcf_iff_strict_sequence (fun i => (h i).2.2.1) hj ht).mpr ⟨s,hs,hco⟩)
+
+example (hm : μ.IsSingular) (hθ : θ ≤ μ) (hr : θ.IsRegular)
+    (hlo : σ ≤ μ.ord.cof) (hhi : μ.ord.cof < θ) (ht : τ.IsRegular) (hlt : μ < τ)
+    (hu : ∀ ρ < μ, ∃ ν < μ, ρ < ν ∧ ν.IsSingular ∧ σ ≤ ν.ord.cof ∧
+      ν.ord.cof < θ ∧ θ < ν ∧ GammaRepresentable ν θ σ τ) :
+    GammaRepresentable μ θ σ τ := by
+  apply GammaRepresentable.continuous hm hθ hr hlo hhi ht hlt
+  intro ρ hρ
+  obtain ⟨ν,hν,hρν,_,_,_,_,h⟩ := hu ρ hρ
+  exact ⟨ν,hν,hρν,h⟩
+end GammaLimits
+
+section GammaIntervals
+open PCF
+universe w₅
+variable {μ η θ σ τ ν : Cardinal.{w₅}}
+
+example (hm : μ.IsSingular) (hlo : σ ≤ μ.ord.cof) (hhi : μ.ord.cof < θ) :
+    GammaRepresentable μ θ σ (Order.succ μ) ∧
+      ∀ τ, GammaRepresentable μ θ σ τ → ∀ ν, ν.IsRegular → μ < ν → ν ≤ τ →
+        GammaRepresentable μ θ σ ν :=
+  ⟨GammaRepresentable.succ hm hlo hhi,fun _ h _ => h.no_holes⟩
+
+example (h : GammaRepresentable μ θ σ τ) (hη : η.IsSingular) (hθ : θ ≤ η)
+    (hr : θ.IsRegular) (hlt : η < μ) (hu : μ ≤ ppGammaStrict η θ σ) :
+    GammaRepresentable η θ σ τ ∧ ppGammaStrict μ θ σ ≤ ppGammaStrict η θ σ :=
+  ⟨h.inverse_mono hη hθ hr hlt hu,ppGammaStrict_inverse_mono hη hθ hr hlt hu⟩
+
+example (hm : μ.IsSingular) (hl : μ ≤ ν) :
+    GammaRepresentable μ θ σ (Order.succ ν) ↔ ν < ppGammaStrict μ θ σ :=
+  gammaRepresentable_succ_target_iff hm hl
+end GammaIntervals
+
+section GammaSpectrum
+open PCF
+universe w₆
+variable {μ θ σ : Cardinal.{w₆}}
+
+example (hm : μ.IsSingular) (hlt : θ < μ) (hr : θ.IsRegular) (hlo : σ ≤ μ.ord.cof)
+    (hhi : μ.ord.cof < θ) :
+    (¬∃ ξ < μ, ∀ η, ξ < η → η < μ → η.IsSingular → σ ≤ η.ord.cof →
+      η.ord.cof < θ → ppGammaStrict η θ σ < μ) ↔
+      ∀ ξ < μ, ∃ η, ξ < η ∧ η.IsSingular ∧ σ ≤ η.ord.cof ∧ η.ord.cof < θ ∧
+        θ < η ∧ η < μ ∧ EventuallyGammaClosed η θ σ ∧
+        {τ | GammaRepresentable μ θ σ τ} =
+          {τ | GammaRepresentable η θ σ τ} \ Set.Iio (Order.succ μ) := by
+  change (¬EventuallyGammaClosed μ θ σ) ↔ _
+  rw [pseudopower_dichotomy hm hlt hr hlo hhi]
+  simp only [gammaPoints,Set.mem_setOf_eq,Set.ext_iff,Set.mem_diff,Set.mem_Iio,
+    not_lt,Order.succ_le_iff]
+  exact forall_congr' fun _ => forall_congr' fun _ => exists_congr fun _ => by
+    simp only [and_comm,and_left_comm]
+
+example (hm : μ.IsSingular) (hlo : σ ≤ μ.ord.cof) (hhi : μ.ord.cof < θ)
+    {η} (he : η ∈ gammaPoints μ θ σ) :
+    ppGammaStrict μ θ σ = ppGammaStrict η θ σ :=
+  ppGammaStrict_eq_of_mem_gammaPoints hm hlo hhi he
+end GammaSpectrum
+
+section CompleteSpectra
+open PCF PcfProject
+universe w₇
+variable {I X : Type w₇} {a : I → Cardinal.{w₇}} {b : X → Cardinal.{w₇}}
+  {S B : Set I} {τ σ : Cardinal.{w₇}}
+
+example (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #X < a i)
+    (hb : ∀ x, CompletePossible (fun i : S => a i.val) σ (b x))
+    (h : CompletePossible b σ τ) :
+    ∃ J : Ideal I, J.IsProper ∧ SetIdeal.CompleteBelow J σ ∧ J.Eventually S ∧
+      HasTrueCofinality (frame a J) (length τ) :=
+  (CompleteOn.compose hr hp (fun x => (completePossible_restrict_iff hr S).mp (hb x)) h).2
+
+example (hg : Generates a τ B) (hr : ∀ i, (a i).IsRegular)
+    (hp : ∀ i, #I < a i) (hs : σ.IsRegular) :
+    CompletePossible (fun i : S => a i.val) σ τ ↔
+      ¬ (completion (belowIdeal a τ) hs).Small (S ∩ B : Set I) :=
+  (completePossible_restrict_iff hr S).trans (hg.completeOn_iff hr hp hs)
+end CompleteSpectra
+
+section GammaAccess
+open PCF
+universe w₈
+variable {I : Type w₈} {a : I → Cardinal.{w₈}} {μ θ σ ξ τ : Cardinal.{w₈}}
+
+example (hm : μ.IsSingular) (ht : θ < μ) (hr : θ.IsRegular)
+    (hlo : σ ≤ μ.ord.cof) (hhi : μ.ord.cof < θ) :
+    EventuallyGammaClosed μ θ σ ↔ ∃ ξ, GammaInaccessibleBeyond μ θ σ ξ :=
+  eventuallyGammaClosed_iff_inaccessible hm ht hr hlo hhi
+
+example (h : GammaClosedBeyond μ θ σ ξ) (hm : μ.IsSingular) (ht : θ.IsRegular)
+    (hl : θ ≤ ξ) (hi : #I < θ) (hr : ∀ i, (a i).IsRegular)
+    (hb : ∀ i, a i ∈ Ioo ξ μ) (hu : μ ≤ τ) (hw : CompletePossible a σ τ) :
+    GammaRepresentable μ θ σ τ :=
+  (h.inaccessible ht hl).representable hm hl hi hr (fun i => (hb i).1)
+    (fun i => (hb i).2) hu hw
+end GammaAccess
+
+section StrictCovPP
+open PCF
+universe w₉
+variable {X : Type w₉} {μ θ σ : Cardinal.{w₉}}
+
+example (hX : #X = μ) (ht : θ ≤ μ) :
+    ppGammaStrict μ θ ℵ₀ ≤ strictCov X μ θ ℵ₀ :=
+  pp_le_strictCov hX ht one_lt_aleph0
+
+example (hX : #X = μ) (hm : μ.IsSingular) (ht : θ < μ) (hr : θ.IsRegular)
+    (hs : σ.IsRegular) (hu : ℵ₀ < σ) (hlo : σ ≤ μ.ord.cof) (hhi : μ.ord.cof < θ) :
+    strictCov X μ θ σ = ppGammaStrict μ θ σ :=
+  strictCov_eq_pp hX hm ht hr hs hu hlo hhi
+
+example (hX : #X = μ) (hm : μ.IsSingular) (ht : θ < μ) (hr : θ.IsRegular)
+    (hs : σ.IsRegular) (hu : ℵ₀ < σ) (hlo : σ ≤ μ.ord.cof) (hhi : μ.ord.cof < θ) :
+    ∃ κ < μ, strictCov X (Order.succ κ) θ σ = strictCov X μ θ σ := by
+  obtain ⟨κ,hκ,_,h⟩ := strictCov_stabilizes hX hm ht hr hs hu hlo hhi
+  exact ⟨κ,hκ,(h κ le_rfl hκ).trans (strictCov_eq_pp hX hm ht hr hs hu hlo hhi).symm⟩
+end StrictCovPP
+
+section ContinuousCuts
+open PCF PcfProject
+universe w₁₀
+variable {I : Type w₁₀} {a : I → Cardinal.{w₁₀}} {δ τ : Cardinal.{w₁₀}} {J : Ideal I}
+
+example (hr : ∀ i, (a i).IsRegular) (hd : δ.IsRegular)
+    (hp : ∀ i, δ < a i) (hi : #I < δ) (ht : τ.IsRegular) (hl : δ < τ)
+    (s : PointwiseStrictScale (frame a J) (length τ)) :
+    ∃ e : Point τ → Section a, ∀ H : Section a → Section a,
+      ∃ (r : Point δ → Section a) (c : Section a) (z : Point τ),
+        (∀ i, ContinuousCut (fun t => r t i) (c i)) ∧
+        (∀ t i, H (r t) i < c i) ∧ J.Eventually (fun i => e z i = c i) := by
+  obtain ⟨e,F,he⟩ := read_continuous_cut hd hi ht hl s
+  refine ⟨e,fun H => ?_⟩
+  letI := Cardinal.noMaxOrder hd.aleph0_le
+  obtain ⟨t₀⟩ := point_nonempty hd
+  obtain ⟨r,c,hc,h⟩ := continuous_history hr hd hp (fun _ _ v i => max (F v i) (H v i))
+  have hbound (t i) : max (F (r t) i) (H (r t) i) < c i := by
+    obtain ⟨u,hu⟩ := exists_gt t
+    exact (h t u hu i).trans ((hc i).lt u)
+  obtain ⟨z,hz⟩ := he r c hc ⟨t₀,fun t _ i => (le_max_left _ _).trans_lt (hbound t i)⟩
+  exact ⟨r,c,z,hc,fun t i => (le_max_right _ _).trans_lt (hbound t i),hz⟩
+end ContinuousCuts
+
+section AdaptiveLadders
+open PCF PcfProject
+universe w₁₁
+variable {I X : Type w₁₁} {a : I → Cardinal.{w₁₁}} {b : X → Cardinal.{w₁₁}}
+  {δ : Cardinal.{w₁₁}}
+
+example (hr : ∀ i, (a i).IsRegular) (hb : ∀ x, (b x).IsRegular)
+    (hd : δ.IsRegular) (hu : ℵ₁ < δ) (hi : #I < δ)
+    (ha : ∀ i, δ < a i) (hX : ∀ x, δ < b x)
+    (rank : Section a → Section b) (f : ∀ x, Point (b x) → Section a)
+    (pick : List (Section a × Section b) → X) :
+    ∃ e : ∀ x, Point (b x) → Section a,
+      ∀ F : (ℕ → Section a × Section b) → Section a,
+      ∃ (v : ℕ → Section a × Section b) (q : Section b),
+        (∀ n x, rank (v n).1 x < (v n).2 x) ∧
+        ∀ n i, let x := pick (pastPairs v n)
+               (v n).1 i < f x ((v n).2 x) i → F v i < e x (q x) i := by
+  obtain ⟨e,he⟩ := adaptive_envelope hr hb hd hu hi ha hX rank f
+  refine ⟨e,fun F => ?_⟩
+  obtain ⟨v,c,w,q,_,hv,hc,hf,_⟩ := he (fun l => {pick l})
+    (fun _ => by simpa using one_lt_aleph0.trans_le hd.aleph0_le) F (fun _ => id)
+  exact ⟨v,q,hv,fun n i h => (hf i).trans_le (hc n _ (mem_singleton _) i h)⟩
+end AdaptiveLadders
+
+section CompleteProjection
+open PCF PcfProject
+universe w₁₂
+variable {I X : Type w₁₂} {a : I → Cardinal.{w₁₂}} {b : X → Cardinal.{w₁₂}}
+  {δ σ τ : Cardinal.{w₁₂}}
+
+example (hr : ∀ i, (a i).IsRegular) (ht : CompletePossible a σ τ)
+    (hb : ∀ x, (b x).IsRegular) (hd : δ.IsRegular) (hu : ℵ₁ < δ) (hi : #I < δ)
+    (ha : ∀ i, δ < a i) (hX : ∀ x, δ < b x)
+    (rank : Section a → Section b) (f : ∀ x, Point (b x) → Section a)
+    (S : Set X) (hs : #S < δ)
+    (hcov : ∀ v : Section a, ∀ w : Section b, (∀ x, rank v x < w x) →
+      ∀ i, ∃ x ∈ S, v i < f x (w x) i) :
+    ∃ ν ≥ τ, CompletePossible (fun x : S => b x.val) σ ν := by
+  obtain ⟨v,_,hp⟩ := complete_projection hr ht hb hd hu hi ha hX rank f
+    (fun _ => S) (fun _ => hs)
+    (fun v hv i => ⟨0,hcov _ _ (hv 0) i⟩)
+  have h : visited (fun _ => S) v = S := by
+    ext x
+    exact ⟨fun h => (mem_iUnion.mp h).choose_spec,fun h => mem_iUnion.mpr ⟨0,h⟩⟩
+  rw [h] at hp
+  exact hp
+end CompleteProjection
+
+section SizeReduction
+open PCF PcfProject
+universe w₁₃
+variable {I R : Type w₁₃} {a : I → Cardinal.{w₁₃}} {τ : Cardinal.{w₁₃}}
+
+example (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i)
+    (ht : IsGreatest {ν | Possible a ν} τ)
+    (S : R → Set I) (hc : ∀ i, ∃ r, i ∈ S r) (hex : ∀ r, ¬ OnSupport a (S r) τ) :
+    ∃ (Y : Type w₁₃) (d : Y → Cardinal.{w₁₃}), #Y ≤ #R ∧ Function.Injective d ∧
+      (∀ y, ∃ r, OnSupport a (S r) (d y)) ∧ IsGreatest {ν | Possible d ν} τ := by
+  obtain ⟨Y,d,hy,hd,hrep,_,hmax⟩ := complete_size_reduction hr hp isRegular_aleph0
+    ((completePossible_aleph0_iff hr).mpr ht.1) (fun _ h => ht.2 h) S hc
+    (fun r h => hex r ((completeOn_aleph0_iff hr).mp h))
+  refine ⟨Y,d,hy,hd,?_,hmax⟩
+  intro y
+  obtain ⟨r,h⟩ := hrep y
+  exact ⟨r,(completeOn_aleph0_iff hr).mp h⟩
+end SizeReduction
+
+section GammaReduction
+open PCF PcfProject
+universe w₁₄
+variable {μ θ σ τ : Cardinal.{w₁₄}}
+
+example (hm : μ.IsSingular) (hθ : θ < μ) (hs : σ.IsRegular)
+    (hc : EventuallyGammaClosed μ (Order.succ θ) σ) (h : GammaRep μ θ σ τ) :
+    GammaRep μ μ.ord.cof σ τ := by
+  apply (gammaRepresentable_succ_iff hm hm.cof_ord_lt).mp
+  exact (h.representable hm (Order.lt_succ θ) hθ).reduce_closed
+    (hm.isSuccLimit.succ_lt hθ) (isRegular_succ
+      ((hs.aleph0_le.trans h.cof_bounds.1).trans h.cof_bounds.2)) hs hc
+end GammaReduction
+
+section GammaRowsExample
+open PCF PcfProject
+universe w₁₆
+variable {μ θ σ ρ τ : Cardinal.{w₁₆}}
+
+example (h : GammaRepresentable μ θ ρ τ) (hθ : θ < μ)
+    (hrθ : θ.IsRegular) (hs : σ.IsRegular) (hle : σ ≤ μ.ord.cof)
+    (hc : EventuallyGammaClosed μ θ σ) (hsρ : σ ≤ ρ) :
+    ∃ (X : Type w₁₆) (b : X → Cardinal.{w₁₆}) (L : Point μ.ord.cof → Set X),
+      ∀ U, CompleteOn b (rowUnion L U) ρ τ ↔ μ.ord.cof ≤ #U := by
+  obtain ⟨X,b,L,hL⟩ := h.organized hθ hrθ hs hle hc
+  refine ⟨X,b,L,fun U => ⟨?_,hL.full U⟩⟩
+  rintro ⟨ht,J,hj,hJ,he,hc'⟩
+  by_contra! hlt
+  exact h.2.1.not_ge (hL.small h.1 hle U hlt τ
+    ⟨ht,J,hj,fun _ hT => hJ (hT.trans_le hsρ),he,hc'⟩).le
+end GammaRowsExample
+
+section GammaUpgradeExample
+open PCF PcfProject
+universe w₁₇
+variable {μ θ σ ρ υ τ : Cardinal.{w₁₇}}
+
+example (h : GammaRepresentable μ θ ρ τ) (hθ : θ < μ) (hrθ : θ.IsRegular)
+    (hc : EventuallyGammaClosed μ θ σ) (hs : σ.IsRegular)
+    (hle : σ ≤ ρ) (hr : ρ.IsRegular) (hrυ : ρ ≤ υ) (hu : υ.IsRegular)
+    (hb : ∀ η, ρ ≤ η → η < υ → strictCov (Point η) η σ 2 < μ.ord.cof) :
+    GammaRep μ μ.ord.cof υ τ :=
+  (gammaRepresentable_succ_iff h.1 h.1.cof_ord_lt).mp
+    ((hc.upgrade_iff hθ hrθ h.cof_bounds.2 hs hle hr hrυ hu hb).mp h)
+end GammaUpgradeExample
+
+section GammaUnionExample
+open PCF PcfProject
+universe w₁₈
+variable {μ θ σ τ : Cardinal.{w₁₈}}
+
+example (h : GammaRepresentable μ θ σ τ) (hθ : θ < μ) (hr : θ.IsRegular)
+    (hs : σ.IsRegular) (hlo : σ < μ.ord.cof)
+    (hsmall : ¬GammaRep μ μ.ord.cof σ τ) :
+    GammaRepresentable μ θ (Order.succ σ) τ := by
+  have hg := (gamma_union_finite h.1 hθ hr hs 1 (Order.lt_succ σ).le le_rfl
+    (Order.succ_le_iff.mpr hlo) h.cof_bounds.2).mp h
+  exact hg.resolve_left fun ht => hsmall ((gammaRepresentable_succ_iff h.1 h.1.cof_ord_lt).mp ht)
+end GammaUnionExample
+
+section StrictCoverSpectrumExample
+open PCF
+universe w₁₉
+variable {X : Type w₁₉} {θ κ σ : Cardinal.{w₁₉}}
+
+example (ht : θ < κ) (hk : ℵ₀ ≤ κ) (h1 : 1 < θ) (hl : κ < #X)
+    (hs : σ.IsRegular) (hu : ℵ₀ < σ)
+    (hn : ∀ ν, κ ≤ ν → ν ≤ #X → ν.IsSingular → σ ≤ ν.ord.cof → θ ≤ ν.ord.cof) :
+    strictCov X κ θ σ = #X := by
+  have h := strictCov_le_iff_interval ht hk h1 hl hs hu
+    (M := strictCov X κ θ σ)
+  exact le_antisymm ((strictCov_le_iff_interval ht hk h1 hl hs hu).mpr
+    ⟨le_rfl,fun ν hν hX hs' hlo hhi => False.elim ((hn ν hν hX hs' hlo).not_gt hhi)⟩)
+    (h.mp le_rfl).1
+end StrictCoverSpectrumExample
+
+section GammaFiniteRangeExample
+open PCF
+universe w₂₀
+variable {μ : Cardinal.{w₂₀}}
+
+example (hm : μ.IsSingular) (hu : ℵ₀ < μ.ord.cof) :
+    {M | ∃ θ, μ.ord.cof ≤ θ ∧ θ < μ ∧ M = ppAt μ θ}.Finite := by
+  refine (ppGammaStrict_finite hm hu isRegular_aleph0 hu.le).subset ?_
+  rintro _ ⟨θ,hlo,ht,rfl⟩
+  exact ⟨_,isRegular_succ (hu.le.trans hlo),hlo.trans_lt (Order.lt_succ _),
+    hm.isSuccLimit.succ_lt ht,(ppGammaStrict_aleph0 hm ht).symm⟩
+end GammaFiniteRangeExample
+
+section StrictCoverFiniteExample
+open PCF
+universe w₂₁
+variable {κ μ : Cardinal.{w₂₁}}
+
+example (h : κ < μ) (θ : ℕ → Cardinal.{w₂₁}) (ht : ∀ i, θ i < κ) :
+    ¬StrictMono (fun i => strictCov (Point μ) κ (θ i) (ℵ_ 1)) := by
+  intro hm
+  exact infinite_range_of_injective hm.injective
+    ((gitik_shelah_cover_finite h).subset (by
+      rintro _ ⟨i,rfl⟩
+      exact ⟨θ i,ht i,rfl⟩))
+end StrictCoverFiniteExample
+
+section SingularScalesExample
+open PCF
+universe w₂₂
+variable {μ τ : Cardinal.{w₂₂}}
+
+example (hm : μ.IsSingular) (ht : τ.IsRegular) (hl : μ.ord.cof < τ) (hu : τ ≤ μ)
+    (h : OrderedTransfer (Point (Order.succ μ)) (Point μ.ord.cof) μ τ) : ¬ WeakSquare μ := by
+  obtain ⟨_,_,ha,F,hf,_⟩ := singular_bad_of_transfer hm ht hl hu h
+  exact F.bad_not_weakSquare ha hm.aleph0_le hf
+
+example (hm : μ.IsSingular) (hs : JensenSquare μ) :
+    ∃ a : Point μ.ord.cof → Cardinal.{w₂₂}, StrictMono a ∧ Factors a μ ∧
+      ∃ F : TailScale a (Point (Order.succ μ)), ¬Stationary {δ | BadAt F.seq δ} := by
+  obtain ⟨a,h,ha,F,hf⟩ := singular_veryGood_of_square hm hs
+  exact ⟨a,h,ha,F,fun ht => (bad_iff_stationary _).mpr ht hf.good⟩
+end SingularScalesExample
+
+section BoundedRepresentationExample
+open PCF PcfProject
+universe w₂₃
+variable {μ θ τ : Cardinal.{w₂₃}}
+
+example (h : Represented μ θ τ) (hm : μ.IsSingular)
+    (hω : ℵ₀ < μ.ord.cof) (hle : μ.ord.cof ≤ θ) (hθ : θ < μ)
+    (hc : ∃ ξ < μ, ∀ ν, ξ < ν → ν < μ → ν.IsSingular → ν.ord.cof ≤ θ → ppAt ν θ < μ) :
+    ∃ c : Point μ.ord.cof → Cardinal.{w₂₃}, StrictMono c ∧ Factors c μ ∧
+      HasTrueCofinality (frame c (boundedTags c (aleph0_pos.trans_le hm.aleph0_le)))
+        (PCF.length τ) := by
+  obtain ⟨c,H⟩ := h.by_bounded hm hω hle hθ hc
+  letI := point_nonempty (isRegular_cof (isSuccLimit_ord hm.aleph0_le))
+  refine ⟨c,H.increasing,H.factors,?_⟩
+  rw [H.factors.boundedTags_eq_tail H.increasing.monotone]
+  exact (tailScale_iff_tcf H.factors.regular h.1).mp H.scale
+end BoundedRepresentationExample
+
+section LocalExactExample
+open PCF PcfProject
+universe w₂₄
+variable {I X : Type w₂₄} [LinearOrder I] [Nonempty I] [LinearOrder X] [WellFoundedLT X]
+  {a : I → Cardinal.{w₂₄}}
+
+example (F : TailScale a X) (β : X) [Nonempty (Iio β)] [NoMaxOrder (Iio β)]
+    (hi : #I < Order.cof (Iio β)) :
+    GoodAt F.seq β ↔ ∃ g, OrdinalProduct.ExactUpper (SetIdeal.ofFilter Filter.atTop)
+      (ordinalRows (fun x : Iio β => F.seq x.val)) g ∧ ∀ i, (g i).cof = Order.cof (Iio β) :=
+  good_iff_uniform_exact (F := fun x : Iio β => F.seq x.val)
+    (fun {_ _} h => F.increasing h) hi
+end LocalExactExample
+
+section ExactGluingExample
+open PCF PCF.OrdinalProduct Invariants
+
+example {θ : Cardinal.{0}} (hr : θ.IsRegular) (hω : ℵ₀ < θ)
+    (hb : θ < boundingNumber ∨ dominatingNumber < θ)
+    (A : ℕ → Set ℕ) (ha : ∀ n, (A n).Infinite)
+    (r : Point θ → ℕ → Ordinal.{0})
+    (h : OrdinalProduct.Increasing (onSet (⋃ n, A n)) r)
+    (he : ∀ n, ∃ g, UniformExact (A n) r g θ) :
+    ∃ B : Set ℕ, B.Infinite ∧ B ⊆ ⋃ n, A n ∧ (∀ n, (A n \ B).Finite) ∧
+      ∃ g, UniformExact B r g θ := by
+  obtain ⟨B,hB,hA,hg⟩ := glue_exact hr hω hb h he
+  refine ⟨B,fun hm => ha 0 ?_,hB,hA,hg⟩
+  exact ((hA 0).union hm).subset fun i hi => by
+    by_cases h : i ∈ B
+    · exact Or.inr h
+    exact Or.inl ⟨hi,h⟩
+end ExactGluingExample
+
+section ScaleReflectionExample
+open PCF
+universe w₂₆
+variable {κ : Cardinal.{w₂₆}} {a : Point κ.ord.cof → Cardinal.{w₂₆}}
+  {T : Set (Point (Order.succ κ))}
+
+example (hk : κ.IsSingular) (ha : Factors a κ) (F : TailScale a (Point (Order.succ κ)))
+    (hv : EverywhereVeryGood F.seq) (ht : Stationary T)
+    (hs : Simultaneous (Point κ.ord.cof) T (Order.succ κ.ord.cof)) : False :=
+  F.not_simultaneous hk ha hv.veryGood ht hs
+end ScaleReflectionExample
+
+section NarrowSquareExample
+open PCF
+universe w₂₇
+variable {κ μ : Cardinal.{w₂₇}} {T : Set (Point (Order.succ κ))}
+
+example (hk : κ.IsSingular) (hm : μ < κ) (hs : SquareAtMost κ μ)
+    (ht : Stationary T) :
+    ∃ S : Point κ.ord.cof → Set (Point (Order.succ κ)),
+      (∀ i, S i ⊆ T ∧ Stationary (S i)) ∧
+      ∀ δ, κ.ord.cof < Order.cof (Iio δ) → #{i | ReflectsAt (S i) δ} < κ.ord.cof := by
+  obtain ⟨_,_,ha,F,hv⟩ := singular_everywhereVeryGood_of_square hk hm hs
+  exact F.few_reflections hk ha hv.veryGood ht
+end NarrowSquareExample
+
+section ContinuousVeryGoodExample
+open PCF
+universe w₂₈
+variable {I X : Type w₂₈} [LinearOrder I] [Nonempty I] [LinearOrder X]
+  [WellFoundedLT X] [NoMaxOrder X] {a : I → Cardinal.{w₂₈}}
+
+example (F : TailScale a X) (hi : ℵ₀ ≤ #I) (h : EverywhereVeryGood F.seq) :
+    ∃ G : TailScale a X, EverywhereVeryGood G.seq ∧ ∀ δ, #I < Order.cof (Iio δ) →
+      ExactAt G.seq δ ∧ ∃ i, ∀ j ≥ i, (ordinalRows G.seq δ j).cof = Order.cof (Iio δ) := by
+  obtain ⟨G,_,hg,he⟩ := F.tighten hi h
+  exact ⟨G,hg,fun δ hd => ⟨he δ hd,
+    (he δ hd).tail_cof G.increasing hi hd (hg δ hd).good⟩⟩
+end ContinuousVeryGoodExample
+
+section EscapingRowsExample
+open PCF PCF.OrdinalProduct Invariants
+
+example {A : ℕ → Set ℕ} (ha : Monotone A) (hd : ∀ n, (A (n+1) \ A n).Infinite) :
+    ∃ f : PCF.Point boundingNumber → ℕ → Ordinal.{0}, OrdinalProduct.Increasing (onSet univ) f ∧
+      (∀ n, ∃ g, UniformExact (A n) f g boundingNumber) ∧
+      ∀ σ, ¬ ∃ g, ExactUpper (onSet (diagonalSet A σ)) f g := by
+  obtain ⟨f,hf,he,hn⟩ := escaping_rows ha hd
+  exact ⟨f,hf,fun n => ⟨_,he n⟩,fun σ => (hn _ (diagonalSet_covers A σ)).2⟩
+
+end EscapingRowsExample
+
+section EscapingLaddersExample
+open PCF PCF.OrdinalProduct Invariants
+
+example {A : ℕ → Set ℕ} (ha : Monotone A)
+    (hd : ∀ n, (A (n+1) \ A n).Infinite) (h : dominatingNumber = ℵ₁) :
+    ∃ f : PCF.Point ℵ₁ → ℕ → Ordinal.{0}, OrdinalProduct.Increasing (onSet univ) f ∧
+      (∃ g, Upper (onSet univ) f g ∧ ∀ n, UniformExact (A n) f g ℵ₁) ∧
+      ∀ σ, ¬ ∃ g, ExactUpper (onSet (diagonalSet A σ)) f g := by
+  obtain ⟨f,hf,hu,he,hn⟩ := escaping_ladders ha hd h
+  exact ⟨f,hf,⟨_,hu,he⟩,fun σ => (hn _ (diagonalSet_covers A σ)).2⟩
+
+end EscapingLaddersExample
+
+section StationaryExactExample
+open PCF PCF.OrdinalProduct
+
+example {I : Type*} {J : PcfProject.Ideal I} {ζ : Ordinal} {θ : Cardinal}
+    {f : ζ.ToType → I → Ordinal}
+    (hf : OrdinalProduct.Increasing J f) (ht : θ.IsRegular) (hi : #I < θ) (hx : θ < ζ.cof) :
+    PcfProject.Stationary (UniformPoints J f θ) ↔
+      ∃ g, ExactUpper J f g ∧ ∀ i, θ ≤ (g i).cof :=
+  stationary_uniform_iff hf ht hi (hx.trans_eq (Ordinal.cof_toType _).symm)
+
+end StationaryExactExample
+
+section StrongStarExample
+open PCF PCF.OrdinalProduct
+universe w
+
+example {I : Type w} {J : PcfProject.Ideal I} {θ κ : Cardinal.{w}}
+    {f : PCF.Point κ → I → Ordinal.{w}} (hf : OrdinalProduct.Increasing J f)
+    (ht : θ.IsRegular) (hl : κ.IsRegular) (hi : #I < θ) (h : θ ≤ κ)
+    (hg : Order.succ #I < κ) :
+    (Star J f θ ↔ BoundingProjection J f θ) ∧
+    (BoundingProjection J f θ ↔ ∃ g, ExactUpper J f g ∧ J.Eventually fun i => θ ≤ (g i).cof) := by
+  have hc : Order.cof (PCF.Point κ) = κ := (Ordinal.cof_toType _).trans hl.cof_ord
+  exact star_iff_bounding_projection hf ht hi (h.trans_eq hc.symm) (hg.trans_eq hc.symm)
+
+end StrongStarExample
+
+section SmoothLabelsExample
+open PCF
+universe w
+
+example {I X : Type w} {a : I → Cardinal.{w}} {b : X → Cardinal.{w}}
+    (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i) (hx : ∀ i, #X < a i)
+    (hb : ∀ x, Possible a (b x)) :
+    ∃ B, SmoothOn a b B ∧ ∀ s : Set I,
+      SmoothOn (fun i : s => a i.val) b (fun x => Subtype.val ⁻¹' B x) := by
+  obtain ⟨B,h,_⟩ := smooth_generators_for hr hp hx hb
+  exact ⟨B,h,fun s => h.reindex Subtype.val id hr
+    (fun i => (mk_set_le s).trans_lt (hp i.val))⟩
+
+end SmoothLabelsExample
+
+section SmoothTailExample
+open PCF
+universe w
+
+example {I : Type w} {a : I → Cardinal.{w}} (hr : ∀ i, (a i).IsRegular)
+    (hp : ∀ i, #I < a i) (h : ∀ i, 2 ^ #I ≤ a i) :
+    ∃ B : {τ // Possible a τ} → Set I,
+      (∀ x, Generates a x.val (B x)) ∧
+      (∀ x y i, i ∈ B x → a i = y.val → B y ⊆ B x) := by
+  have hl : (range a ∩ Iic (2 ^ #I)).Finite := by
+    apply (Set.finite_singleton (2 ^ #I)).subset
+    rintro _ ⟨⟨i,rfl⟩,hi⟩
+    exact mem_singleton_iff.mpr (le_antisymm hi (h i))
+  obtain ⟨B,hg,ht,_⟩ := smooth_full_spectrum hr hp hl
+  exact ⟨B,hg,ht⟩
+
+end SmoothTailExample
+
+section ClosedSmoothExample
+open PCF
+universe w
+
+example {I : Type w} {a : I → Cardinal.{w}} (hr : ∀ i, (a i).IsRegular)
+    (hp : ∀ i, #I < a i) :
+    ∃ B : I → Set I, (∀ j, Generates a (a j) (B j)) ∧
+      ∀ i j, OnSupport a (B j) (a i) ↔ B i ⊆ B j := by
+  obtain ⟨B,hb,hc⟩ := closed_smooth_generators hr hp
+  refine ⟨B,hb.generates,fun i j => ?_⟩
+  change i ∈ pcfClosure a (B j) ↔ _
+  rw [hc]
+  exact hb.mem_iff hr hp
+
+end ClosedSmoothExample
+
+section SpectrumIntersectionExample
+open PCF
+universe w z
+
+example {I : Type w} {a : I → Cardinal.{w}} (hr : ∀ i, (a i).IsRegular)
+    (hp : ∀ i, #I < a i) (hl : (range a ∩ Iic (2 ^ #I)).Finite) :
+    ∃ C : {ν // Possible a ν} → Set I, (∀ x, pcfClosure a (C x) = C x) ∧
+      ∀ (X : Type z) (f : X → {ν // Possible a ν}) (τ σ : Cardinal.{w}) (S : Set I),
+        CompleteOn a (S ∩ ⋂ t, C (f t)) σ τ ↔
+          CompleteOn a S σ τ ∧ ∀ t, OnSupport a (C (f t)) τ := by
+  obtain ⟨C,h⟩ := spectral_full hr hp hl
+  refine ⟨C,h.closed,fun X f τ σ S => ?_⟩
+  by_cases ht : Possible a τ
+  · exact h.complete_inter hr hp ⟨τ,ht⟩ f S σ
+  exact ⟨fun hc => (ht (hc.completePossible.possible hr)).elim,
+    fun hc => (ht (hc.1.completePossible.possible hr)).elim⟩
+
+end SpectrumIntersectionExample
+
+section GeneratorCompactnessExample
+open PCF
+universe w
+
+example {I X Y : Type w} [LinearOrder Y] {a : I → Cardinal.{w}}
+    {b : X → Cardinal.{w}} {B : X → Set I} {σ : Cardinal.{w}}
+    (h : SpectralSystem a b B) (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i)
+    (hs : σ.IsRegular) (hk : ∀ ν, CompletePossible a σ ν → ν ∈ range b)
+    (hy : σ ≤ Order.cof Y) (f : Y → X) (ha : Antitone (fun y => B (f y))) :
+    ∃ y, ∀ z ≥ y, B (f z) = ⋂ t, B (f t) :=
+  generatorUnion_stabilizes h hr hp hs hk hy (fun y => generatorUnion_single hs B (f y)) ha
+
+end GeneratorCompactnessExample
+
+section SingularArithmeticExample
+open PCF
+universe w
+
+example {X : Type w} (h : ShelahStrong.{w}) {κ σ : Cardinal.{w}}
+    (hu : ℵ₀ < σ) (hs : σ.IsRegular) (hl : σ ≤ κ) (ht : κ < #X)
+    (hlo : σ ≤ (#X).ord.cof) (hhi : (#X).ord.cof ≤ κ) :
+    covSize X κ κ σ = Order.succ #X := by
+  rw [h.cov_size (hu.le.trans hl) le_rfl ((one_lt_aleph0.trans hu).le.trans hl) ht hs hu,
+    if_pos ⟨hlo,hhi⟩]
+
+end SingularArithmeticExample
+
+section StrongSpectrumExample
+open PCF
+universe w
+
+example (h : ShelahStrong.{w}) {I : Type w} {a : I → Cardinal.{w}}
+    (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i)
+    {σ μ : Cardinal.{w}} (hl : FactorLimit a μ) (hu : ∀ i, a i < μ) (hs : ℵ₀ ≤ σ) :
+    CompletePossible a σ (Order.succ μ) ↔ σ ≤ μ.ord.cof := by
+  rw [h.complete_possible_iff hr hp hs]
+  refine ⟨?_,fun he => Or.inr ⟨μ,hl,he,rfl⟩⟩
+  rintro (⟨i,hi⟩ | ⟨ν,_,he,eq⟩)
+  · exact ((hu i).not_ge ((Order.le_succ _).trans_eq hi.symm)).elim
+  obtain rfl : μ = ν := Order.succ_injective eq
+  exact he
+
+end StrongSpectrumExample
+
+section StrongGeneratorsExample
+open PCF
+universe w
+variable {I : Type w} {a : I → Cardinal.{w}}
+  (h : ShelahStrong.{w}) (hr : ∀ i, (a i).IsRegular)
+  (hp : ∀ i, Cardinal.mk I < a i)
+include h hr hp
+
+example :
+    SpectralSystem a (fun t : {ν // Possible a ν} => t.val)
+      (fun t => {i | a i ≤ t.val}) :=
+  h.initial_system hr hp (fun t => t.property.1)
+
+example (σ : Cardinal.{w}) :
+    Cardinal.mk {ν // CompletePossible a σ ν} = Cardinal.mk (Set.range a) :=
+  h.complete_card hr hp σ
+end StrongGeneratorsExample
+
+section CharacteristicCoverExample
+open PCF Cardinal
+universe w
+variable {I : Type w} [Nonempty I] {a : I → Cardinal.{w}} {δ : Cardinal.{w}}
+
+example (hr : ∀ i, (a i).IsRegular) (hd : δ.IsRegular)
+    (hu : ℵ₀ < δ) (hi : #I < δ) (ha : ∀ i, δ < a i) :
+    ∃ V : Set (Section a), AmpleCuts a δ V ∧
+      ∀ W : Set (Section a), AmpleCuts a δ W → #V ≤ #W := by
+  obtain ⟨V,hv,h⟩ := characteristic_cover hr hd hu hi ha
+  exact ⟨V,h,fun W hw => hv.trans_le (Order.cof_le (hw.cofinal hd))⟩
+end CharacteristicCoverExample
+
+section AdaptiveCutsExample
+open PCF
+universe w
+variable {I : Type w} [Nonempty I] {a : I → Cardinal.{w}} {δ M : Cardinal.{w}}
+
+example (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i)
+    (hd : δ.IsRegular) (hu : ℵ₀ < δ) (ha : ∀ i, δ < a i) (hm : ℵ₀ ≤ M)
+    (hb : ∀ (S : Set I), #S < δ → ∀ ν, OnSupport a S ν → ν ≤ M)
+    (seed : ∀ t : Point δ, (Iio t → Section a) → Set I)
+    (hs : ∀ t h, #(seed t h) < δ) :
+    ∃ V : Set (Section a), #V ≤ M ∧ ∃ (r : Point δ → Section a) (c : Section a),
+      (∀ i, ContinuousCut (fun t => r t i) (c i)) ∧
+      ∀ t, ∃ v ∈ V, ∀ i ∈ seed t (fun z => r z.val), v i = c i := by
+  obtain ⟨V,hV,h⟩ := (adaptive_cuts_iff hr hp hd hu ha hm).mpr hb
+  obtain ⟨r,c,hc,_,hv⟩ := h seed hs fun _ _ v => v
+  exact ⟨V,hV,r,c,hc,hv⟩
+
+end AdaptiveCutsExample
+
+section AdaptiveHullsExample
+open PCF
+universe w
+variable {X I : Type w} {κ : Cardinal.{w}} {a : I → Cardinal.{w}}
+
+example (hk : κ.IsRegular) (hm : (#X).IsSingular) (hx : κ < #X)
+    (hi : #I ≤ κ)
+    (h : ∀ ν, ν ∈ range a ↔ ν.IsRegular ∧ Order.succ (Order.succ κ) ≤ ν ∧ ν < #X) :
+    IsLUB {ν | ∃ S : Set I, #S = (#X).ord.cof ∧ OnSupport a S ν}
+      (covSize X κ (#X).ord.cof 2) := by
+  have ha (i : I) := (h _).mp (mem_range_self (f := a) i)
+  refine small_support_cover_cof hm (hm.isSuccLimit.succ_lt hx) (fun i => (ha i).1) hi
+    (fun i => (Order.lt_succ κ).trans_le
+      ((Order.lt_succ _).le.trans (ha i).2.1)) (fun i => (ha i).2.2) ?_
+  intro ν hν hl
+  exact (h _).mpr ⟨isRegular_succ (hk.aleph0_le.trans
+    ((Order.lt_succ _).le.trans hν)),Order.succ_le_succ hν,hm.isSuccLimit.succ_lt hl⟩
+
+end AdaptiveHullsExample
+
+section AlephCoverExample
+open PCF
+universe w
+variable {α : Ordinal.{w}}
+
+example (hs : Order.IsSuccLimit α) (hα : α.card < ℵ_ α) :
+    strictCov (Point (ℵ_ α)) (Order.succ α.card) (Order.succ α.cof) 2 <
+      ℵ_ (Order.succ (α.card ^ α.cof)).ord := by
+  rw [strictCov_succ]
+  exact (aleph_cof_index hs hα).1
+
+end AlephCoverExample
+
+section BlockCalculusExample
+open PCF
+universe w
+variable {X : Type w} {κ θ σ M : Cardinal.{w}}
+
+example (hk : ℵ₀ ≤ κ) (hs : σ ≤ Order.succ κ)
+    (h : CoverBound X κ θ σ M) (hc : CoverBound (Point M) κ κ 2 M) :
+    CoverBound X κ θ 2 M :=
+  h.bundle hk hs hc
+
+end BlockCalculusExample
+
+section FixedReductionExample
+open PCF
+universe w
+variable {X : Type w} {κ : Cardinal.{w}}
+
+example (h : ShelahStrong.{w}) (hk : ℵ₀ ≤ κ) (hx : κ < #X)
+    (hb : (#X).ord < Ordinal.nfp (fun α => (ℵ_ α).ord) 0) :
+    covSize X κ κ 2 = if (#X).ord.cof ≤ κ then Order.succ #X else #X := by
+  rw [← fixedSets_cof hk hx.le]
+  exact h.below_first_fixed hk hx hb
+
+end FixedReductionExample
+
+section ApproachLaddersExample
+open PCF
+universe w
+variable {χ σ τ κ : Cardinal.{w}}
+
+example (hc : χ.IsRegular) (hs : σ.IsRegular) (ht : τ.IsRegular) (hk : κ.IsRegular)
+    (hcs : χ < σ) (hst : σ < τ) (htk : τ < κ) :
+    ∃ p : Point κ × Point τ → Point χ → Point κ, (∀ j, StrictMono (p j)) ∧
+      ∀ F : Set (Point κ) → Point κ, ∃ j,
+        ∀ s t, s < t → F (p j '' Iio s) < p j t := by
+  obtain ⟨p,hp,h⟩ := history_ladders hc hs ht hk hcs hst htk
+  exact ⟨p,hp,fun F => h (fun A _ => F A)⟩
+
+end ApproachLaddersExample
+
+section ApproachableStationaryExample
+open PCF
+universe w
+variable {μ χ : Cardinal.{w}} {I : Type w} [LinearOrder I] {a : I → Cardinal.{w}}
+
+example (hm : μ.IsSingular) (hc : χ.IsRegular) (hχ : χ < μ) (ha : Factors a μ)
+    (hi : #I < χ) (F : TailScale a (Point (Order.succ μ))) :
+    Stationary {z | Order.cof (Iio z) = χ ∧ ¬ BadAt F.seq z} :=
+  (F.stationary_good hm hc hχ ha hi).mono fun _ h => ⟨h.1,fun hb => hb.2 h.2⟩
+
+end ApproachableStationaryExample
+
+section CoherentSegmentsExample
+open PCF
+universe w
+variable {μ : Cardinal.{w}}
+
+example (hm : μ.IsRegular) (hu : ℵ₀ < μ) :
+    ∃ B : Point (Order.succ μ) → Point μ → Set (Point (Order.succ μ)),
+      ∀ z, Order.cof (Iio z) < μ → ∃ i, #(B z i) < μ ∧
+        (∀ x < z, ∃ y ∈ B z i, x ≤ y) ∧ ∀ y ∈ B z i, B y i = B z i ∩ Iio y := by
+  letI := point_nonempty hm
+  obtain ⟨B,hB,_,h⟩ := coherent_segments hm hu
+  refine ⟨B,fun z hz => ?_⟩
+  obtain ⟨C,hC,hi⟩ := h z hz
+  obtain ⟨i,hi'⟩ := PcfProject.isClub_nonempty hC
+  exact ⟨i,(hB z i).2,hi i hi'⟩
+
+end CoherentSegmentsExample
+
+section ApproachRegularExample
+open PCF
+universe w
+variable {χ : Cardinal.{w}}
+
+example (hc : χ.IsRegular) :
+    ∃ A : Point (Order.succ (Order.succ χ)) → Set (Point (Order.succ (Order.succ χ))),
+      (∀ x, #(A x) < χ) ∧ Stationary {z | Order.cof (Iio z) = χ ∧ Approachable A z} :=
+  stationary_approachable hc (isRegular_succ (isRegular_succ hc.aleph0_le).aleph0_le)
+    (Order.lt_succ _)
+
+end ApproachRegularExample
+
+section ApproachIdealExample
+open PCF
+universe w
+variable {χ κ : Cardinal.{w}}
+
+example (hc : χ.IsRegular) (hk : κ.IsRegular) (hl : Order.succ χ < κ) :
+    ∃ S : Set (Point κ), Stationary S ∧
+      ∃ P, SmallLevels P ∧ ∀ z ∈ S, Order.IsSuccLimit z →
+        χ.ord < Ordinal.type (α := Iio z) (· < ·) → ShortApproach P z := by
+  obtain ⟨S,hS,⟨_,P,hP,h⟩,he⟩ := stationary_shelahSmall hc hk hl
+  exact ⟨S,hS,P,hP,fun z hz hlim hlt => h z hz hlim (by rw [he z hz]; exact hlt)⟩
+
+end ApproachIdealExample
+
+section RecordPrefixesExample
+open PCF
+universe w
+variable {κ : Cardinal.{w}}
+
+example (hk : κ.IsRegular) (hu : ℵ₀ < κ)
+    {L : Point κ → Set (Point κ)} (hL : ∀ i, BddAbove (L i)) :
+    ∃ R, SuccessorRows R ∧ ∃ D, IsClub D ∧ ∀ z ∈ D, Approachable L z →
+      ∀ y < z, ∃ x ∈ R z, y < x ∧ R x = R z ∩ Iio x := by
+  obtain ⟨R,hr,D,hd,h⟩ := successorRows_of_list hk hu hL
+  refine ⟨R,hr,D,hd,fun z hz ha y hy => ?_⟩
+  obtain ⟨x,hx,hlt,_⟩ := (h z hz ha).1.2 y hy
+  exact ⟨x,hx,hlt,(hr.2 z x hx).2⟩
+
+end RecordPrefixesExample
+
+section CoherentApproachExample
+open PCF
+universe w
+variable {χ κ : Cardinal.{w}}
+
+example (hc : χ.IsRegular) (hk : κ.IsRegular) (hl : Order.succ χ < κ) :
+    ∃ C : Point κ → Set (Point κ), IsApproachSystem C ∧
+      Stationary {z | Order.cof (Iio z) = χ ∧ ClubBelow (C z) z ∧
+        Ordinal.type (α := C z) (· < ·) = χ.ord} := by
+  obtain ⟨S,hS,hs,he⟩ := stationary_shelahSmall hc hk hl
+  have hu := hc.aleph0_le.trans_lt ((Order.le_succ χ).trans_lt hl)
+  obtain ⟨C,hc',D,hd,h⟩ := (shelahSmall_iff_system hk hu S).mp hs
+  refine ⟨C,hc',fun E hE => ?_⟩
+  have hn := PcfProject.cof_ord_toType_ne_aleph0_of_isRegular_of_aleph0_lt hk hu
+  obtain ⟨z,hz,hD,hzE⟩ := hS _ (hd.inter hn hE)
+  obtain ⟨_,hlim,hord⟩ := h z hz hD
+  exact ⟨z,⟨he z hz,⟨(hc' z).1,hlim,(hc' z).2.1⟩,
+    hord.trans (congrArg Cardinal.ord (he z hz))⟩,hzE⟩
+
+end CoherentApproachExample
+
+section NormalApproachExample
+open PCF
+universe w
+variable {μ : Cardinal.{w}} {I : Type w} [LinearOrder I] {a : I → Cardinal.{w}}
+
+example (F : TailScale a (Point (Order.succ μ))) (hm : ℵ₀ ≤ μ) (ha : Factors a μ)
+    (hb : BadScale F.seq) {Y : Type w} (c : Point (Order.succ μ) → Y) (hy : #Y ≤ μ) :
+    ∃ y, ¬ ShelahSmall {z | BadAt F.seq z ∧ c z = y} := by
+  exact SetIdeal.positive_fiber _
+    (shelah_complete (isRegular_succ hm) (hm.trans_lt (Order.lt_succ μ)))
+    ((F.badScale_iff_positive hm ha).mp hb) c (Order.lt_succ_iff.mpr hy)
+
+end NormalApproachExample
+
+section RevisedDensityExample
+open PCF
+universe w
+
+example {X : Type w} {μ : Cardinal.{w}} (hm : μ.IsStrongLimit) (hu : ℵ₀ < μ)
+    (hl : μ ≤ #X) :
+    ∃ σ < μ, ℵ₀ < σ ∧ σ.IsRegular ∧
+      ∃ P : Set (Set X), #P = #X ∧ DenseSubsets P σ :=
+  regular_density hm hu hl
+
+end RevisedDensityExample
+
+section BoundedGuessesExample
+open PCF
+universe w
+
+example {L : Cardinal.{w}} (h : ℵ₀ ≤ L) (hg : 2 ^ L = Order.succ L)
+    (A : Set (Point (Order.succ L))) :
+    ∃ b : CutBook (Point (Order.succ L)), ∃ C : Set (Point (Order.succ L)), IsClub C ∧
+      ∀ x ∈ C, ∀ y < x, b.tag y A < x ∧ b.tag y C < x := by
+  letI := Cardinal.noMaxOrder (h.trans (Order.le_succ _))
+  obtain ⟨b⟩ := cutBook_of_gch h hg
+  have hr := isRegular_succ h
+  obtain ⟨C,hC,_,he⟩ := b.closed_club
+    (PcfProject.cof_ord_toType_ne_aleph0_of_isRegular_of_aleph0_lt hr
+      (h.trans_lt (Order.lt_succ L)))
+    (PcfProject.smallInitialSegments_ord_toType_of_isRegular hr) IsClub.univ A
+  exact ⟨b,C,hC,he⟩
+
+end BoundedGuessesExample
+
+section RevisedDiamondExample
+open PCF Ordinal
+universe w
+
+example {L : Cardinal.{w}} (hl : ℶ_ ω ≤ L) :
+    DiamondOn (univ : Set (Point (Order.succ L))) ↔ 2 ^ L = Order.succ L :=
+  diamond_iff_gch_above_beth_omega hl
+
+example {L μ : Cardinal.{w}} (hm : μ.IsStrongLimit) (hu : ℵ₀ < μ)
+    (hl : μ ≤ L) (hg : 2 ^ L = Order.succ L) :
+    ∃ σ < μ, ℵ₀ < σ ∧ DiamondPlusOn
+      {x : Point (Order.succ L) | σ ≤ Order.cof (Iio x) ∧ Order.cof (Iio x) < μ} :=
+  revised_diamond_plus hm hu hl hg
+
+end RevisedDiamondExample
+
+section ExtensionColoursExample
+open PCF
+universe w
+
+example {μ θ : Cardinal.{w}} (hm : ℵ₀ ≤ μ) (he : μ ^ θ = μ) :
+    ∃ w : Point μ → Point (2 ^ μ) → Point μ,
+      ∀ A : Set (Point (2 ^ μ)), #A ≤ θ → ∀ f : A → Point μ,
+        ∃ i, ∀ a : A, w i a = f a :=
+  engelking_karlowicz hm he (mk_ord_toType _).le
+
+end ExtensionColoursExample
+
+section RankedLinksExample
+open PCF Forcing
+universe w
+
+example {X I : Type w} [Preorder X] [LinearOrder I] [WellFoundedLT I]
+    {μ θ : Cardinal.{w}} (ht : ℵ₀ ≤ θ) (hm : ℵ₀ ≤ μ) (he : μ ^ θ = μ) (hi : #I ≤ 2 ^ μ)
+    (r : X → I) (hp : ∀ x y, ∃ P : Set X, #P ≤ θ ∧ Screen r x (r y) P)
+    (hl : ∀ x y, Compatible x y → ∃ z, z ≤ x ∧ z ≤ y ∧ r z ≤ max (r x) (r y))
+    (p : X → Point μ) (hc : ∀ x y, r x = r y → p x = p y → Compatible x y) :
+    ∃ c : X → Point μ, ∀ x y, c x = c y → Compatible x y :=
+  ranked_links ht hm he hi hp hl p hc
+
+end RankedLinksExample
+
+section TraceBasesExample
+open PCF Forcing
+universe w
+
+example {I B : Type w} [LinearOrder I] [CompleteBooleanAlgebra B] {σ : Cardinal.{w}}
+    (hu : ℵ₀ < σ) (hcc : ChainCondition ℵ₁ B) (F : I → Set B)
+    (hm : Monotone F) (h : ∀ i, MeetRich (F i) σ) :
+    TraceBasis (⋃ i, F i) (2 ^ σ) :=
+  trace_of_chain hm h
+    (fun A ha hd => (hcc A ha hd).trans_le (aleph_one_le_iff.mpr hu))
+    hu.le (cantor σ).le (fun _ h => power_le_power_left (by simp) h.le)
+
+end TraceBasesExample
+
+section UniformDensityExample
+open PCF
+universe w
+
+example {μ L : Cardinal.{w}} (hm : μ.IsStrongLimit) (hu : ℵ₀ < μ)
+    (hl : μ < L.ord.cof) :
+    ∃ σ < μ, ℵ₀ < σ ∧ σ.IsRegular ∧ ∀ X : Type w, #X < L →
+      ∃ P : Set (Set X), #P < L ∧ DenseSubsets P σ :=
+  density_below hm hu hl
+
+end UniformDensityExample
+
+section DensityTailExample
+open PCF
+universe w
+
+example {μ L : Cardinal.{w}} (hm : μ.IsStrongLimit) (hu : ℵ₀ < μ) (hl : μ < L.ord.cof) :
+    ∃ σ < μ, ℵ₀ < σ ∧ ∀ κ < μ, σ ≤ κ.ord.cof → ∀ X : Type w, #X < L →
+      ∃ P : Set (Set X), #P < L ∧ DenseSubsets P κ :=
+  density_tail hm hu hl
+
+end DensityTailExample
+
+section BooleanLayersExample
+open PCF Forcing
+universe w
+
+example {B I : Type w} [CompleteBooleanAlgebra B] [LinearOrder I] [WellFoundedLT I]
+    {σ μ : Cardinal.{w}} (hs : ℵ₀ ≤ σ) (hm : ℵ₀ ≤ μ) (he : μ ^ ((2 : Cardinal.{w}) ^ σ) = μ)
+    (hi : #I ≤ 2 ^ μ) (hcc : ChainCondition σ B) (F : I → Set B)
+    (hF : Monotone F) (hf : ∀ i, BoolStage (F i)) (hc : ∀ i, LinkedOn (F i) μ)
+    (hd : ∀ i, MeetRich (F i) σ) : LinkedOn (⋃ i, F i) μ :=
+  linked_rich_layers hs hm he (cantor σ).le
+    (fun _ h => power_le_power_left (by simp) h.le) hi hcc hF hf hc hd
+
+end BooleanLayersExample
+
+section CCCLinkedExample
+open PCF Forcing
+open scoped Ordinal
+universe w
+
+example {B : Type w} [BooleanAlgebra B] {μ : Cardinal.{w}}
+    (hcc : ∀ A : Set B, (∀ x ∈ A, x ≠ ⊥) → A.Pairwise (fun x y => x ⊓ y = ⊥) → A.Countable)
+    (hm : ℵ₀ ≤ μ) (hp : μ ^< (ℶ_ ω) = μ) (hb : #B ≤ 2 ^ μ) :
+    LinkedOn (univ : Set B) μ :=
+  ccc_linked hcc hm hp hb
+
+end CCCLinkedExample
+
+section RevisedKnasterExample
+open PCF Forcing
+open scoped Ordinal
+universe w
+
+example {V I : Type w} {Q : I → Type w} [∀ i, Preorder (Q i)] {μ : Cardinal.{w}}
+    (hcc : ∀ i, CCC (Q i)) (hm : ℵ₀ ≤ μ) (hp : μ ^< (ℶ_ ω) = μ)
+    (hi : #I < ℶ_ ω) (hv : μ < (#V).ord.cof) (hb : #V ≤ 2 ^ μ) (f : V → ∀ i, Q i) :
+    ∃ T : Set V, #T = #V ∧ ∀ x ∈ T, ∀ y ∈ T, ∀ i, Compatible (f x i) (f y i) :=
+  revised_knaster_family hcc
+    (isStrongLimit_beth.mpr Ordinal.isSuccLimit_omega0.isSuccPrelimit)
+    (beth_zero.symm.trans_lt (beth_strictMono Ordinal.omega0_pos)) hm hp hi hv hb f
+
+end RevisedKnasterExample
+
+section ChainKnasterExample
+open PCF
+universe w
+
+example {B : Type w} [BooleanAlgebra B] {κ μ : Cardinal.{w}}
+    (hcc : ∀ A : Set B, (∀ x ∈ A, x ≠ ⊥) → A.Pairwise (fun x y => x ⊓ y = ⊥) → #A < κ)
+    (hk : ℵ₀ ≤ κ) (hm : ℵ₀ ≤ μ) (hp : μ ^ bethOmegaAbove κ = μ) (hb : #B ≤ 2 ^ μ) :
+    LinkedOn (univ : Set B) μ :=
+  (chain_consequences hcc hk hm hp).1 hb
+
+end ChainKnasterExample
+
+section FreeSpectrumExample
+open PCF
+universe w
+
+example {I : Type w} {a : I → Cardinal.{w}} {κ : Cardinal.{w}}
+    (hk : ℵ₀ ≤ κ) (hi : #I ≤ κ) (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, κ < a i)
+    (b : Point (Order.succ κ) → Cardinal.{w}) (hb : ∀ x, Possible a (b x)) :
+    ¬ ∀ x, (belowIdeal b (b x)).Small (Iio x) := by
+  obtain ⟨x,ν,hν,h⟩ := spectrum_no_long_free hk hi hr hp hb
+  exact fun he => hν.not_gt ((below_iff_onSupport (fun y => (hb y).1)).mp (he x) ν h)
+
+end FreeSpectrumExample
+
+section LocalizationExample
+open PCF
+universe w
+
+example {I X : Type w} {a : I → Cardinal.{w}} {b : X → Cardinal.{w}}
+    {τ : Cardinal.{w}} (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i)
+    (hb : ∀ x, Possible a (b x)) (hx : ∀ x, #X < b x) (h : Possible b τ) :
+    ∃ S : Set X, #S ≤ #I ∧ Possible (fun x : S => b x.val) τ := by
+  obtain ⟨S,_,hs,ho⟩ := spectrum_localization hr hp hb hx h
+  exact ⟨S,hs,(possible_restrict_iff (fun x => (hb x).1) S).mpr ho⟩
+
+end LocalizationExample
+
+section ClubRepresentationExample
+open PCF
+universe w
+
+example {μ κ : Cardinal.{w}} (hm : μ.IsSingular) (hk : κ.IsRegular) (hu : ℵ₀ < κ)
+    {c : Point κ → Cardinal.{w}} (hp : ∀ i, κ ≤ c i)
+    (ha : Factors (fun i => Order.succ (c i)) μ)
+    (hc : ∀ j ∈ PcfProject.StrictLimitPoints (univ : Set (Point κ)),
+      c j ≤ ⨆ i : Iio j, c i.val) :
+    ∃ C : Set (Point κ), IsClub C ∧ ∀ S ⊆ C, ∀ ν,
+      OnSupport (fun i => Order.succ (c i)) S ν → ν ≤ Order.succ μ := by
+  obtain ⟨C,hC,hmax,_⟩ := club_representation hm hk hu hp ha hc
+  exact ⟨C,hC,fun _ hS _ h => hmax.2 ((possible_restrict_iff ha.regular C).mpr (h.mono hS))⟩
+
+end ClubRepresentationExample
+
+section ContinuousResponsesExample
+open PCF
+universe w
+
+example {μ : Cardinal.{w}} (hm : μ.IsSingular) (hu : ℵ₀ < μ.ord.cof) :
+    ∃ c : Point μ.ord.cof → Cardinal.{w}, StrictMono c ∧
+      (∀ i, μ.ord.cof ≤ c i ∧ c i < μ) ∧
+      ∃ C : Set (Point μ.ord.cof), IsClub C ∧
+        Nonempty (TailScale (fun i : C => Order.succ (c i.val)) (Point (Order.succ μ))) := by
+  obtain ⟨c,hb,hc,hp,_,_,C,hC,_,_,_,hsc⟩ := singular_club_representation hm hu
+  exact ⟨c,hc,fun i => ⟨hp i,hb i⟩,C,hC,hsc⟩
+
+end ContinuousResponsesExample
+
+section LadderBoundsExample
+open PCF
+universe w
+
+example {I : Type w} {a : I → Cardinal.{w}} {κ L : Cardinal.{w}}
+    (hk : ℵ₀ ≤ κ) (hi : #I ≤ κ) (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, κ < a i)
+    (hL : Order.IsSuccLimit L) (hl : Order.succ (Order.succ (Order.succ κ)) < L.ord.cof)
+    (δ : Cardinal.{w}) (hd : δ < L) :
+    ∃ ν, ν.IsRegular ∧ δ < ν ∧ ν < L ∧ ¬ Possible a ν := by
+  have h := hl.trans_le (Ordinal.cof_le_card L.ord |>.trans_eq (card_ord L))
+  obtain ⟨γ,hg,hg',hnot⟩ := spectrum_successor_gap hk hi hr hp hL hl
+    (le_max_left _ δ) (max_lt h hd)
+  have hl' := (le_max_left _ δ).trans hg
+  have hi' := hk.trans (Order.le_succ _ |>.trans (Order.le_succ _ |>.trans
+    (Order.le_succ _ |>.trans hl')))
+  exact ⟨_,isRegular_succ hi',Order.lt_succ_of_le ((le_max_right _ _).trans hg),
+    hL.succ_lt hg',hnot⟩
+
+end LadderBoundsExample
+
+section RegularIntervalExample
+open PCF
+universe w
+
+example {I : Type w} {a : I → Cardinal.{w}} {μ ν τ σ : Cardinal.{w}}
+    (ha : RegularInterval a) (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i)
+    (hm : CompletePossible a σ μ) (ht : CompletePossible a σ τ)
+    (hn : ν.IsRegular) (hl : μ ≤ ν) (hu : ν ≤ τ) : CompletePossible a σ ν := by
+  obtain ⟨i,hi⟩ := (hm.possible hr).lower hr
+  exact ha.complete_no_holes hr hp ht i hn (hi.trans hl) hu
+
+end RegularIntervalExample
+
+section IntervalSizeExample
+open PCF
+universe w
+
+example {I : Type w} {a : I → Cardinal.{w}} (hi : #I = ℵ₀)
+    (ha : RegularInterval a) (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, ℵ₀ < a i) :
+    #{ν // Possible a ν} < lift.{w+1} (ℵ_ (4 : Ordinal.{w})) := by
+  have h := ha.spectrum_size_lt hr (fun i => hi.trans_lt (hp i))
+  rw [hi] at h
+  simpa only [← aleph_zero, succ_aleph] using h
+
+end IntervalSizeExample
+
+section FourthSuccessorExample
+open PCF
+universe w
+
+example (h : (2 : Cardinal.{w}) ^ ℵ₀ < ℵ_ Ordinal.omega0) :
+    (ℵ_ Ordinal.omega0.{w}) ^ ℵ₀ < ℵ_ (Ordinal.omega (4 : Ordinal.{w})) := by
+  have h' := aleph_omega_fourth_cof.{w}
+  rw [fixedSets_cof_eq_power (le_refl ℵ₀) (by simp) (by simpa only [Point,mk_ord_toType] using h),
+    Point,mk_ord_toType] at h'
+  exact h'
+
+end FourthSuccessorExample
+
+section SeparatedProductsExample
+open PCF PcfProject
+universe w
+
+example {I : Type w} {a : I → Cardinal.{w}} {J : Ideal I} {τ : Cardinal.{w}}
+    (hr : ∀ i, (a i).IsRegular) (hj : J.IsProper) (ht : τ.IsRegular)
+    (h : HasTrueCofinality (frame a J) (length τ)) (hp : 2 ^ #I < τ) :
+    ∃ F : Set (Section a), τ ≤ #F ∧ ProductSeparated J F ∧ PositiveReader J F := by
+  have hl := tcf_le_disagreementNumber hr hj ht h
+  obtain ⟨F,hF,hs,hread⟩ := separated_realization hj (hp.trans_le hl)
+  exact ⟨F,hl.trans_eq hF.symm,hs,hread⟩
+
+end SeparatedProductsExample
+
+section DisagreementCutExample
+open PCF PcfProject
+universe w
+
+example {I : Type w} {a : I → Cardinal.{w}} {J : Ideal I} {τ L σ : Cardinal.{w}}
+    (hr : ∀ i, (a i).IsRegular) (hj : J.IsProper) (ht : τ.IsRegular)
+    (hc : SetIdeal.CompleteBelow J σ) (hu : ℵ₀ < σ)
+    (h : HasTrueCofinality (frame a J) (length τ)) (hp : 2 ^ #I < L) (hl : L ≤ τ) :
+    ∃ b : I → Cardinal.{w}, (∀ i, 0 < b i ∧ b i ≤ a i) ∧
+      disagreementNumber J (fun i => Point (b i)) = L := by
+  obtain ⟨b,hb,he⟩ := exists_disagreement_cut hj hc hu hp
+    (hl.trans (tcf_le_disagreementNumber hr hj ht h))
+  exact ⟨b,fun i => ⟨(hb i).1,(hb i).2.trans_eq (mk_ord_toType _)⟩,he⟩
+
+end DisagreementCutExample
+
+section ProductBoxesExample
+open PCF PcfProject
+universe w
+
+example {I X : Type w} {A : I → Type w} {J : Ideal I} {σ θ : Cardinal.{w}}
+    (hj : J.IsProper) (hs : σ.IsRegular) (hi : #I < σ) (ht : σ ≤ θ)
+    (hpow : ∀ r < σ, r ^ #I < σ) (hθ : θ ^ #I = θ) (hl : θ < #X)
+    (he : disagreementNumber J A = #X)
+    (hc : ∀ i, covSize (A i) θ θ σ = #(A i)) :
+    ∃ P : Set (Set X), #P ≤ #X ∧ (∀ C ∈ P, #C = θ) ∧
+      ∀ S : Set X, #S = θ → ∃ F ⊆ P, #F < σ ∧ S ⊆ ⋃₀ F := by
+  apply (cover_iff_exact_size (hs.aleph0_le.trans ht) hl.le).mp
+  have h := product_boxes hj hs hi ht hpow hl he (fun i =>
+    CoverBound.enlarge (covSize_spec le_rfl (one_lt_aleph0.trans_le hs.aleph0_le)).1 (hc i).le)
+  rwa [hθ] at h
+
+end ProductBoxesExample
+
+section SingularBoxesExample
+open PCF PcfProject
+universe w
+
+example {I X : Type w} {A : I → Type w} {J : Ideal I} {σ θ : Cardinal.{w}}
+    (hj : J.IsProper) (hs : σ.IsRegular) (hi : #I < σ) (hst : σ < θ)
+    (hpow : ∀ r < σ, r ^ #I < σ) (ht : θ.IsStrongLimit) (hc : θ.ord.cof < σ)
+    (hl : θ < #X) (he : disagreementNumber J A = #X)
+    (ha : ∀ i, θ ≤ #(A i)) (hcov : ∀ i, CoverBound (A i) θ θ σ #(A i)) :
+    ∃ P : Set (Set X), #P ≤ #X ∧ (∀ C ∈ P, #C ≤ θ) ∧
+      ∀ S : Set X, #S ≤ θ → ∃ F ⊆ P, #F < σ ∧ ⋃₀ F = S :=
+  singular_product_boxes hj hs hi hst hpow ht hc hl he (fun i => Or.inr (ha i)) hcov
+
+end SingularBoxesExample
+
+section ExactRevisedEndpointExample
+open PCF
+universe w
+
+example {θ L : Cardinal.{w}} (ht : θ.IsStrongLimit) (hs : θ.IsSingular) (hl : θ ≤ L) :
+    ∃ σ < θ, exactRevisedPower L σ θ = L := by
+  obtain ⟨σ,hσ,_,_,h⟩ := revised_gch_endpoint ht hs hl
+  exact ⟨σ,hσ,h σ le_rfl θ (one_lt_aleph0.le.trans ht.aleph0_le) le_rfl⟩
+
+end ExactRevisedEndpointExample
+
+section StrictRevisedPowersExample
+open PCF
+universe w
+
+example {θ σ L : Cardinal.{w}} (hl : θ < L) (hs : σ.IsRegular)
+    (hu : ℵ₀ < σ) (hst : σ < θ) (hp : ∀ r < θ, 2 ^ r ≤ L)
+    (ht : θ.IsRegular) (hc : SmallProductTest L θ σ L) :
+    strictExactRevisedPower L σ θ = L :=
+  (strictExactRevisedPower_eq_iff ht hl hs hu hst hp).mpr hc
+
+example {θ σ L : Cardinal.{w}} (hl : θ < L) (hs : σ.IsRegular)
+    (hu : ℵ₀ < σ) (hst : σ < θ) (hp : ∀ r < θ, 2 ^ r ≤ L)
+    (ht : θ.ord.cof < σ) (hc : exactRevisedPower L σ θ = L) :
+    SmallProductTest L θ σ L :=
+  (exactRevisedPower_eq_iff ht hl hs hu hst hp).mp hc
+
+end StrictRevisedPowersExample
+
+section ProductCompletionExample
+open PCF
+universe w
+
+example {I : Type w} {a : I → Cardinal.{w}} {S : Set I} {L σ : Cardinal.{w}}
+    (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i) (hs : σ.IsRegular)
+    (h : (completion (belowIdeal a (Order.succ L)) hs).Small S) :
+    ∃ D : Set (Section (fun i : S => a i.val)), #D ≤ L ∧
+      JointlyCofinal (fun i : S => a i.val) σ D := by
+  obtain ⟨D,hD,hd⟩ := (jointCofinality_spec (fun i : S => hr i.val)
+    (one_lt_aleph0.trans_le hs.aleph0_le)).1
+  exact ⟨D,hD.trans ((completion_small_iff_joint_le hr hp hs).mp h),hd⟩
+
+end ProductCompletionExample
+
+section StationaryCoversExample
+open PCF
+universe w
+
+example {σ μ : Cardinal.{w}} {c : Point σ → Cardinal.{w}} {S : Set (Point σ)}
+    (hm : μ.IsSingular) (he : μ.ord.cof = σ) (hu : ℵ₀ < σ) (hc : Monotone c)
+    (hi : ∀ i, σ ≤ c i) (ha : Factors (fun i => Order.succ (c i)) μ)
+    (hcont : ∀ i ∈ PcfProject.StrictLimitPoints (univ : Set (Point σ)),
+      c i ≤ ⨆ j : Iio i, c j.val)
+    (hS : Stationary S) (hcf : ∀ i ∈ S, ℵ₀ ≤ Order.cof (Iio i))
+    (h : ∀ i ∈ S, strictCov (Point (c i)) (c i) σ ℵ₀ ≤ Order.succ (c i)) :
+    strictCov (Point μ) μ (Order.succ σ) 2 = Order.succ μ :=
+  stationary_cover_eq hm he hu le_rfl hu hc hi ha hcont hS hcf h
+
+end StationaryCoversExample
+
+section LocalHullComparisonExample
+open PCF
+universe w
+
+example {κ μ : Cardinal.{w}} (hi : ℵ₀ ≤ κ) (M N : Set (Point μ))
+    (hc : IsCofinal (M ∩ N))
+    (hb : ∀ x, #(Iio x) < κ → x ∈ N)
+    (ha : ∀ y ∈ M ∩ N, (#(Iio y)).IsRegular → κ < #(Iio y) →
+      ∀ x ∈ M, x < y → ∃ z ∈ M ∩ N, x ≤ z ∧ z < y)
+    {h : Point μ → Point μ → Point μ} (hh : CofinalTable h)
+    (hm : ∀ y ∈ M, ∀ x ∈ M, h y x ∈ M)
+    (hn : ∀ y ∈ N, ∀ x ∈ N, h y x ∈ N) :
+    M ⊆ N :=
+  hh.subset hm hn hb hc fun _ hy he ht =>
+    ha _ hy (cofAnchor_regular he (hi.trans ht.le)) ht
+
+end LocalHullComparisonExample
+
+section SparseCutsExample
+open PCF
+universe w
+example {I : Type w} [Nonempty I] {a : I → Cardinal.{w}} {V : Set (Section a)}
+    {μ θ L : Cardinal.{w}} (hv : AdaptiveCuts a (Order.succ θ) V)
+    (hr : ∀ i, (a i).IsRegular) (ht : ℵ₀ ≤ θ) (hx : θ < μ)
+    (ha : ∀ i, Order.succ θ < a i) (hb : ∀ i, a i ≤ μ)
+    (hall : ∀ ν, ν.IsRegular → Order.succ θ < ν → ν ≤ μ → ν ∈ range a)
+    (hV : #V ≤ L) (hL : θ < L) :
+    CoverBound (Point μ) θ θ 2 L :=
+  hv.sparse_cover hr ht hx ha hb hall hV hL
+end SparseCutsExample
+
+section SparseReadingExample
+open PCF
+universe w
+example {I : Type w} [Nonempty I] {a : I → Cardinal.{w}} {μ θ L : Cardinal.{w}}
+    (hr : ∀ i, (a i).IsRegular) (ht : ℵ₀ ≤ θ) (hx : θ < μ) (hI : #I ≤ μ)
+    (ha : ∀ i, Order.succ θ < a i) (hb : ∀ i, a i ≤ μ)
+    (hall : ∀ ν, ν.IsRegular → Order.succ θ < ν → ν ≤ μ → ν ∈ range a)
+    (hL : θ < L) :
+    (∃ V : Set (Section a), #V ≤ L ∧ AdaptiveCuts a (Order.succ θ) V) ↔
+      CoverBound (Point μ) θ θ 2 L :=
+  sparse_cuts_iff hr ht hx hI ha hb hall hL
+end SparseReadingExample
+
+section UniformRowsExample
+open PCF
+universe w
+example {I : Type w} [Nonempty I] {a : I → Cardinal.{w}} {μ : Cardinal.{w}}
+    (hr : ∀ i, (a i).IsRegular)
+    (ha : ∀ i, Order.succ ℵ₀ < a i) (hb : ∀ i, a i ≤ μ)
+    (hall : ∀ ν, ν.IsRegular → Order.succ ℵ₀ < ν → ν ≤ μ → ν ∈ range a)
+    (htail : ∀ ν ≤ μ, ν.IsSingular → ν.ord.cof ≤ ℵ₀ → Order.succ ℵ₀ < ν →
+      ∃ d, SparseTail a (Order.succ ℵ₀) ν d) :
+    CoverBound (Point μ) ℵ₀ ℵ₀ 2 (Order.succ μ) :=
+  cover_of_sparse_tails hr le_rfl ha hb hall htail
+end UniformRowsExample
+
+section SparseDominationExample
+open PCF
+universe w
+example {I : Type w} {a : I → Cardinal.{w}} {μ δ : Cardinal.{w}}
+    (h : StrictCoverBound (Point μ) μ δ 2 (Order.succ μ))
+    (hm : μ.IsSingular) (hr : ∀ i, (a i).IsRegular) :
+    ∃ d, SparseTail a δ μ d ∧
+      ∀ s t, s < t → ∃ ξ < μ, ∀ i, ξ < a i → d s i < d t i := by
+  obtain ⟨D,hD,hd⟩ := h.sparse_dominating hm.aleph0_le hr
+  exact hd.to_increasing hm hr hD
+end SparseDominationExample
+
+section CountableDominationExample
+open PCF
+universe w
+example {I : Type w} {a : I → Cardinal.{w}} {μ : Cardinal.{w}}
+    {d : Point (Order.succ μ) → Section a} (hm : μ.IsSingular)
+    (hr : ∀ i, (a i).IsRegular) (h : SparseUniversal a (Order.succ ℵ₀) μ d) :
+    ∃ D : Set (Section a), #D ≤ Order.succ μ ∧ SparseDominating a (Order.succ ℵ₀) μ D := by
+  haveI : Infinite (Point (Order.succ μ)) := aleph0_le_mk_iff.mp
+    ((hm.aleph0_le.trans (Order.le_succ _)).trans_eq (mk_ord_toType _).symm)
+  obtain ⟨D,hD,hd⟩ := h.dominating (aleph0_pos.trans_le hm.aleph0_le) hr
+  exact ⟨D,hD.trans_eq (mk_ord_toType _),hd⟩
+end CountableDominationExample
+
+section FixedUniversalityExample
+open PCF
+universe w
+example {M : Cardinal.{w}} (ssh : ShelahStrong.{w}) (h : FixedPointUniform M)
+    {X : Type w} {κ : Cardinal.{w}} (he : #X ≤ M) (hk : ℵ₀ ≤ κ)
+    (hx : κ < #X) (hc : (#X).ord.cof ≤ κ) :
+    Order.cof (FixedSets X κ) = Order.succ #X := by
+  rw [(ssh.uniform_reduction).mp h X κ hk hx he,if_pos hc]
+end FixedUniversalityExample
+
+section SparseObstructionsExample
+open PCF PcfProject
+universe w
+example {I : Type w} {a : I → Cardinal.{w}} {μ δ : Cardinal.{w}}
+    {P : Set (Set I)} (ssh : ShelahStrong.{w}) (hm : μ.IsSingular)
+    (hr : ∀ i, (a i).IsRegular) (ha : ∀ i, a i < μ)
+    (hp : #P ≤ Order.succ μ) (hs : ∀ S ∈ P, #S < μ)
+    (hh : ∀ U : Ideal I, U.IsUltrafilterDual → (∀ ξ < μ, U.Eventually fun i => ξ < a i) →
+      (∃ S : Set I, #S < δ ∧ U.Eventually S) → ∃ T ∈ P, U.Eventually T) :
+    ∃ d : Point (Order.succ μ) → Section a, SparseUniversal a δ μ d := by
+  obtain ⟨d,_,hd⟩ := ssh.uniform_catalogue hm hr ha hp hs
+  exact ⟨d,fun U hu ht he => hd U ht (hh U hu ht he)⟩
+end SparseObstructionsExample
+
+section ImageCofinalityExample
+open PCF PcfProject
+universe w
+example {I X : Type w} {a : I → Cardinal.{w}} {σ : Cardinal.{w}}
+    (A : Ideal X) (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i)
+    (hs : σ.IsRegular) (h : ∀ τ, ¬ ImagePossible A a σ τ) :
+    imageCofinality A a σ = 0 := by
+  have he := imageCofinality_spec A hr (one_lt_aleph0.trans_le hs.aleph0_le)
+  exact le_bot_iff.mp (he.2 ((imageCofinal_iff hr hp hs).mpr fun τ ht => (h τ ht).elim))
+end ImageCofinalityExample
+
+section ImageCoveringExample
+open PCF PcfProject
+universe w
+example {I X Y : Type w} {A : Ideal Y} {a : I → Cardinal.{w}} {σ κ τ : Cardinal.{w}}
+    (hr : ∀ i, (a i).IsRegular) (ha : ∀ i, κ < a i) (hb : ∀ i, a i ≤ #X)
+    (hs : 1 < σ) (ht : #Y ≤ κ) (h : ImagePossible A a σ τ) : τ ≤ imageCov A X κ σ :=
+  (h.product_le hr hs).trans ((show ImageCoverBound A X κ σ (imageCov A X κ σ) from
+    (imageCov_spec A X ht hs).1).product_le hr ha hb hs)
+end ImageCoveringExample
+
+section ImageRepresentationsExample
+open PCF PcfProject
+universe w
+example {B Y : Type w} {A : Ideal Y} {b : B → Cardinal.{w}} {L σ κ : Cardinal.{w}}
+    (hj : A.IsProper) (hk : ℵ₀ ≤ κ) (ht : #Y ≤ κ) (hl : κ < L) (hs : 1 < σ)
+    (hr : ∀ i, (b i).IsRegular) (hb : ∀ i, κ < b i)
+    (hall : ∀ ρ, ρ.IsRegular → κ < ρ → ρ ≤ L → ρ ∈ Set.range b) :
+    L + sSup (ImageValues A L κ σ) ≤ imageCofinality A b σ := by
+  rw [← imageSpectrum_eq hj hk ht hl]
+  exact csSup_le' fun _ h => imageSpectrum_product_le h hr hb hall hs
+end ImageRepresentationsExample
+
+section ImageRefinementExample
+open PCF PcfProject
+universe w
+example {X Y : Type w} {A : Ideal Y} {κ σ : Cardinal.{w}}
+    (hj : A.IsProper) (hc : SetIdeal.CompleteBelow A σ) (hs : σ.IsRegular) (hu : ℵ₀ < σ)
+    (hst : σ ≤ #Y) (ht : #Y ≤ κ) (hl : κ < #X) :
+    ∃ (I : Type w) (a : I → Cardinal.{w}), Function.Injective a ∧
+      (∀ ρ, ρ ∈ Set.range a ↔ ρ.IsRegular ∧ κ < ρ ∧ ρ ≤ #X) ∧
+      imageCov A X κ σ = imageCofinality A a σ ∧
+      imageCofinality A a σ = sSup (ImageSpectrum A #X κ σ) ∧
+      imageCofinality A a σ = #X + sSup (ImageValues A #X κ σ) := by
+  have hk := hs.aleph0_le.trans (hst.trans ht)
+  obtain ⟨δ,hδ⟩ := mem_range_aleph_iff.mpr (hk.trans (hl.le.trans (Order.le_succ _)))
+  obtain ⟨S,b,_,hr',hp',hb',_,hall'⟩ := full_aleph_interval hδ hk
+  obtain ⟨U,_,hin,hU⟩ :=
+    (show Set.SurjOn b Set.univ (b '' Set.univ) from Set.Subset.rfl).exists_subset_injOn_image_eq
+  let a (i : U) := b i.val
+  have hr (i : U) : (a i).IsRegular := hr' _
+  have hp (i : U) : κ < a i := hp' _
+  have hb (i : U) : a i < Order.succ #X := hb' _
+  have hall (ρ) (hr : ρ.IsRegular) (hp : κ < ρ) (hb : ρ < Order.succ #X) : ρ ∈ Set.range a := by
+    have hv := hall' ρ hr hp hb
+    rw [← Set.image_univ,← hU] at hv
+    obtain ⟨i,hi,he⟩ := hv
+    exact ⟨⟨i,hi⟩,he⟩
+  have he := imageCov_eq_cofinality hj hc hs hu hst ht hl hr hp
+    (fun i => Order.lt_succ_iff.mp (hb i))
+    (fun ρ h h₁ h₂ => hall ρ h h₁ (Order.lt_succ_iff.mpr h₂))
+  refine ⟨U,a,(fun i j e => Subtype.ext (hin i.property j.property e)),?_,he,he.symm.trans (imageCov_eq_spectrum hj hc hs hu hst ht hl),
+    he.symm.trans (image_cov_pp hj hc hs hu hst ht hl)⟩
+  intro ρ
+  constructor
+  · rintro ⟨i,rfl⟩
+    exact ⟨hr i,hp i,Order.lt_succ_iff.mp (hb i)⟩
+  · exact fun h => hall ρ h.1 h.2.1 (Order.lt_succ_iff.mpr h.2.2)
+end ImageRefinementExample
+
+section DiagonalCoveringExample
+open PCF PcfProject
+universe w
+example {κ : Cardinal.{w}} (hk : κ.IsRegular) (hu : ℵ₀ < κ)
+    (J : Ideal (Point κ)) :
+    (normalHull hk hu J).IsProper ↔
+      ∃ K : Ideal (Point κ), K.IsProper ∧ IsNormalIdeal K ∧ Ideal.Le J K := by
+  constructor
+  · exact fun h => ⟨_,h,normalHull_normal hk hu J,le_normalHull hk hu J⟩
+  · rintro ⟨K,hK,hn,he⟩ h
+    exact hK ((normalHull_le hk hu hn).mpr he _ h)
+end DiagonalCoveringExample
+
+section NormalSpectrumExample
+open PCF PcfProject
+universe w
+example {κ τ : Cardinal.{w}} (hk : κ.IsRegular) (hu : ℵ₀ < κ)
+    (a : Point κ → Cardinal.{w}) (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, κ < a i)
+    (ht : Possible a τ) :
+    ∃ S : Set (Point κ), Generates a τ S ∧
+      (NormalPossible a τ ↔ ¬ (normalHull hk hu (belowIdeal a τ)).Small S) := by
+  obtain ⟨S,h⟩ := progressive_generator hr (fun i => (mk_ord_toType _).trans_lt (hp i)) ht
+  exact ⟨S,h,h.normalPossible_iff hk hu hr hp⟩
+end NormalSpectrumExample
+
+section NormalCofinalityExample
+open PCF PcfProject
+universe w
+example {κ : Cardinal.{w}} (hk : κ.IsRegular) (hu : ℵ₀ < κ)
+    {I : Type w} (a : I → Cardinal.{w}) (hi : #I ≤ κ)
+    (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, κ < a i) :
+    normalCofinalityOn a (Set.univ : Set (Point κ → I)) =
+      sSup {τ | ∃ p : Point κ → I, NormalPossible (a ∘ p) τ} := by
+  rw [normalCofinalityOn_eq hk hu hr hp (fun i => hi.trans_lt (hp i))]
+  simp [NormalSpectrumOn]
+end NormalCofinalityExample
+
+section NormalPseudopowersExample
+open PCF PcfProject
+universe w
+example {κ L : Cardinal.{w}} (hk : κ.IsRegular) (hu : ℵ₀ < κ) (hL : κ < L)
+    (h : ∀ ν : Cardinal.{w}, κ < ν → ν ≤ L → ν.ord.cof = κ → normalPP κ ν ≤ L) :
+    sSup (NormalSpectrum κ L) = L := by
+  rw [normalSpectrum_eq hk hu hL, add_eq_max (hu.trans hL).le]
+  exact max_eq_left (csSup_le' fun _ ⟨_,hν,hv,hc,he⟩ => he.trans_le (h _ hν hv hc))
+end NormalPseudopowersExample
+
+section DiagonalSpectrumExample
+open PCF PcfProject
+universe w
+example {κ : Cardinal.{w}} {X : Type w}
+    (hk : κ.IsRegular) (hu : ℵ₀ < κ) (hx : κ ≤ #X)
+    {a : Point κ → Cardinal.{w}} {τ : Cardinal.{w}} (ht : NormalPossible a τ)
+    (hr : ∀ i, (a i).IsRegular) (ha : ∀ i, κ < a i) (hb : ∀ i, a i ≤ #X) :
+    τ ≤ diagonalCov X κ := by
+  have hc : DiagonalCoverBound X κ (diagonalCov X κ) := (diagonalCov_spec X hk hu hx).1
+  obtain ⟨D,hD,hd⟩ := hc.cofinal hr ha hb
+  exact ((hd id (Set.mem_univ _)).lower hk hu ht).trans hD
+end DiagonalSpectrumExample
+
+section NormalCovPPExample
+open PCF PcfProject
+universe w
+example {κ : Cardinal.{w}} {X : Type w} (hk : κ.IsRegular) (hu : ℵ₀ < κ)
+    (hx : κ < #X) (h : ∀ ν : Cardinal.{w}, κ < ν → ν ≤ #X → ν.ord.cof = κ →
+      normalPP κ ν ≤ #X) :
+    ∃ P : Set (Set X), #P ≤ #X ∧ (∀ C ∈ P, #C = κ) ∧
+      ∀ g : Point κ → X, ∃ s : Point κ → P,
+        Nonstationary {z | ¬ ∃ i < z, g z ∈ (s i).val} := by
+  have hcov : DiagonalCoverBound X κ (diagonalCov X κ) := (diagonalCov_spec X hk hu hx.le).1
+  rw [diagonal_cov_pp hk hu hx,add_eq_max (hu.trans hx).le,
+    max_eq_left (csSup_le' (s := NormalValues κ #X) fun _ ⟨_,hν,hv,hc,he⟩ =>
+      he.trans_le (h _ hν hv hc))] at hcov
+  obtain ⟨P,hP,hc,hg⟩ := hcov
+  refine ⟨P,hP,hc,fun g => ?_⟩
+  obtain ⟨s,hs⟩ := hg g
+  refine ⟨s,nonstationary_mono ?_ hs⟩
+  exact fun z hz => ⟨trivial,hz⟩
+end NormalCovPPExample
+
+section NormalArithmeticExample
+open PCF PcfProject
+universe w
+example {κ : Cardinal.{w}} {X : Type w} (h : ShelahStrong.{w})
+    (hk : κ.IsRegular) (hu : ℵ₀ < κ) (hx : κ < #X) (hc : (#X).ord.cof ≠ κ) :
+    diagonalCov X κ = #X := by
+  rw [h.diagonal_cov hk hu hx,if_neg hc]
+end NormalArithmeticExample
+
+section GammaIdealImagesExample
+open PCF PcfProject
+universe w
+example {I : Type w} {a : I → Cardinal.{w}} (θ σ : Cardinal.{w})
+    (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i) (hs : σ.IsRegular) :
+    gammaCofinality a θ σ = sSup {τ | ∃ S : Set I, #S ≤ θ ∧
+      CompletePossible (fun i : S => a i.val) σ τ} :=
+  gammaCofinality_eq θ hr hp hs
+end GammaIdealImagesExample
+
+section GammaCovProductExample
+open PCF PcfProject
+universe w
+example {X : Type w} {κ θ σ : Cardinal.{w}}
+    (hs : σ.IsRegular) (hu : ℵ₀ < σ) (hst : σ ≤ θ) (ht : θ ≤ κ) (hl : κ < #X) :
+    sSup (GammaSpectrum #X κ θ σ) = gammaCofinality (regLabel κ #X) θ σ :=
+  let c := cov_pp_window hs hu hst ht hl
+  c.1.symm.trans c.2.2
+end GammaCovProductExample
+
+section GammaSupportSpectrumExample
+open PCF PcfProject
+universe w
+example {I : Type w} {a : I → Cardinal.{w}} {θ σ : Cardinal.{w}}
+    (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i)
+    (hs : σ.IsRegular) (hst : σ < θ) :
+    gammaCofinalityStrict a θ σ = sSup {τ | ∃ S : Set I, #S < θ ∧
+      CompletePossible (fun i : S => a i.val) σ τ} :=
+  gammaCofinalityStrict_eq hr hp hs ((one_lt_aleph0.trans_le hs.aleph0_le).trans hst)
+end GammaSupportSpectrumExample
+
+section StrictCovWindowExample
+open PCF PcfProject
+universe w
+example {X : Type w} {κ θ σ : Cardinal.{w}}
+    (hs : σ.IsRegular) (hu : ℵ₀ < σ) (hst : σ < θ)
+    (ht : θ ≤ Order.succ κ) (hl : κ < #X) :
+    sSup (GammaSpectrumStrict #X κ θ σ) = gammaCofinalityStrict (regLabel κ #X) θ σ :=
+  let c := strictCov_four hs hu hst ht hl
+  c.1.symm.trans c.2.2
+end StrictCovWindowExample
+
+section PpGeneratorTailsExample
+open PCF PcfProject
+universe w
+example {I : Type w} {a : I → Cardinal.{w}} {B : Set I} {μ : Cardinal.{w}}
+    (h : Generates a (Order.succ μ) B) (hm : μ.IsSingular)
+    (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i) (ha : PpProbe a μ)
+    (hb : ∀ ξ < μ, ∃ i, ξ < a i ∧ a i < μ ∧ i ∉ B) :
+    Order.succ μ < pseudopower μ := by
+  refine ((ppAt_bounds hm le_rfl).1).lt_of_ne ?_
+  intro e
+  obtain ⟨ξ,hξ,hξ'⟩ := (h.tail_iff_pp hm hr hp ha).mpr e.symm
+  obtain ⟨i,hi,hj,hn⟩ := hb ξ hξ
+  exact hn (hξ' i hi hj)
+end PpGeneratorTailsExample
+
+section PpClubDichotomyExample
+open PCF PcfProject
+universe w
+example {δ : Cardinal.{w}} {k : Point δ → Cardinal.{w}}
+    (hd : δ.IsRegular) (hu : ℵ₀ < δ) (hm : ∀ i, (k i).IsSingular)
+    (hg : StrictMono k) (h : ContinuousBelow k) (hh : ∃ i, δ < k i)
+    (hs : PcfProject.Stationary {i | pseudopower (k i) = Order.succ (k i)})
+    (ht : ∀ i, Order.IsSuccLimit i → StarPcfBound k i) :
+    ∃ C : Set (Point δ), IsClub C ∧ ∀ i ∈ C, pseudopower (k i) = Order.succ (k i) := by
+  refine (pp_club_indices hd hu hm hg h hh IsClub.univ (fun i _ => ht i)).resolve_right ?_
+  rintro ⟨C,hc,hb⟩
+  obtain ⟨i,he,hi⟩ := hs C hc
+  exact (hb i hi).ne (Eq.symm he)
+end PpClubDichotomyExample
+
+section SparseSuccessorCutsExample
+open PCF PcfProject
+universe w
+example {δ : Cardinal.{w}} {k : Point δ → Cardinal.{w}} {D : Set (Point δ)}
+    (hd : δ.IsRegular) (hu : ℵ₀ < δ) (hg : StrictMono k) (h : ContinuousBelow k)
+    (hb : ∀ i, δ < k i) (he : ∀ i, k i < ℵ_ δ.ord)
+    (hw : ∀ i ∈ D, Order.succ (k i) < pseudopower (k i)) (hs : PcfProject.Stationary D) :
+    ∃ i ∈ D ∩ StrictLimitPoints D, ∃ τ,
+      OnSupport (fun j => Order.succ (Order.succ (k j))) (D ∩ Iio i) τ ∧
+      Order.succ (k i) < τ := by
+  by_contra! hn
+  exact sparse_double_aleph hd hu hg h hb he (fun i hi => hw i hi.1) hn hs
+end SparseSuccessorCutsExample
+
+section DoubleCutSupportExample
+open PCF PcfProject
+universe w
+example (ssh : ShelahStrong.{w}) :
+    ∃ (κ : Cardinal.{w}) (k : Point ℵ₁ → Cardinal.{w}) (D : Set (Point ℵ₁)),
+      κ.IsSingular ∧ κ.ord.cof = ℵ₁ ∧ PcfProject.Stationary D ∧ UnrestrictedRows k D ∧
+      ∀ i ∈ D ∩ StrictLimitPoints D,
+        IsGreatest {τ | Possible (fun j : ↥(D ∩ Iio i) =>
+          Order.succ (Order.succ (k j.val))) τ} (Order.succ (k i)) := by
+  obtain ⟨κ,k,D,hκ,he,_,_,_,_,_,_,hs,hw,hc,_⟩ :=
+    ssh.unrestricted_vs_supported isRegular_aleph_one aleph0_lt_aleph_one
+  exact ⟨κ,k,D,hκ,he,hs,hw,hc⟩
+end DoubleCutSupportExample
+
+section CoveringHullsExample
+open PCF Cardinal Set
+universe w
+variable {I : Type w} [Nonempty I] {a : I → Cardinal.{w}} {δ μ : Cardinal.{w}}
+
+example (hr : ∀ i, (a i).IsRegular) (hd : δ.IsRegular)
+    (hu : ℵ₀ < δ) (hi : #I < δ) (ha : ∀ i, δ < a i)
+    (ht : δ ≤ μ) (hb : ∀ i, a i ≤ μ)
+    (hall : ∀ ν, δ ≤ ν → ν < μ → Order.succ ν ∈ range a) :
+    ∃ P : Set (Set (Point μ)), #P ≤ Order.cof (Section a) ∧
+      ∀ S : Set (Point μ), #S ≤ δ → ∃ C ∈ P, S ⊆ C ∧ #C ≤ δ := by
+  obtain ⟨P,hP,hb',h⟩ := characteristic_blocks hr hd hu hi ha ht hb hall
+  refine ⟨P,hP,fun S hs => ?_⟩
+  obtain ⟨C,hC,hS⟩ := h S hs
+  exact ⟨C,hC,hS,hb' _ hC⟩
+end CoveringHullsExample
+
+section SmallIntervalCoverExample
+open PCF Cardinal Set
+universe w
+variable {I X : Type w} {a : I → Cardinal.{w}} {κ : Cardinal.{w}}
+
+example (hk : ℵ₀ ≤ κ) (hx : (#X).IsSingular) (hl : κ < #X) (hi : #I ≤ κ)
+    (h : ∀ ν, ν ∈ range a ↔ ν.IsRegular ∧ κ < ν ∧ ν < #X) :
+    IsGreatest {τ | Possible a τ} (Order.cof (FixedSets X κ)) := by
+  have he (i) := (h _).mp (mem_range_self i)
+  refine small_interval_max hk hx hl (fun i => (he i).1) hi
+    (fun i => (he i).2.1) (fun i => (he i).2.2) ?_
+  intro ν hν hv
+  have hlt := Order.succ_le_iff.mp hν
+  exact (h _).mpr ⟨isRegular_succ (hk.trans hlt.le),hlt.trans (Order.lt_succ _),
+    hx.isSuccLimit.succ_lt hv⟩
+end SmallIntervalCoverExample
+
+section SubsetPowersExample
+open PCF Cardinal Set
+universe w
+variable {I X : Type w} {a : I → Cardinal.{w}} {κ : Cardinal.{w}}
+
+example (hk : ℵ₀ ≤ κ) (hx : (#X).IsSingular) (hl : (#X).IsStrongLimit)
+    (ht : κ < #X) (hr : ∀ i, (a i).IsRegular) (hi : #I ≤ κ)
+    (ha : ∀ i, κ < a i) (hb : ∀ i, a i < #X)
+    (hall : ∀ ν, Order.succ κ ≤ ν → ν < #X → Order.succ ν ∈ range a) :
+    Cardinal.IsRegular (2 ^ #X) :=
+  (small_interval_strong_limit hk hx hl ht hr hi ha hb hall).1.1
+end SubsetPowersExample
+
+section SmallIntervalPPExample
+open PCF Cardinal Set
+universe w
+variable {I X : Type w} {a : I → Cardinal.{w}} {κ : Cardinal.{w}}
+
+example (hk : ℵ₀ ≤ κ) (hx : (#X).IsSingular) (hl : (#X).IsStrongLimit)
+    (ht : κ < #X) (hr : ∀ i, (a i).IsRegular) (hi : #I ≤ κ)
+    (ha : ∀ i, κ < a i) (hb : ∀ i, a i < #X)
+    (hall : ∀ ν, Order.succ κ ≤ ν → ν < #X → Order.succ ν ∈ range a)
+    (h : pseudopower #X = Order.succ #X) :
+    2 ^ #X = Order.succ #X :=
+  (small_interval_pp_strong_limit hk hx hl ht hr hi ha hb hall).2.symm.trans h
+end SmallIntervalPPExample
+
+section AlephSpectrumExample
+open PCF
+universe w
+
+example (hl : (ℵ_ Ordinal.omega0.{w}).IsStrongLimit) (τ : Cardinal.{w}) (hr : τ.IsRegular)
+    (h₁ : ℵ_ Ordinal.omega0 < τ) (h₂ : τ ≤ 2 ^ (ℵ_ Ordinal.omega0)) :
+    Represented (ℵ_ Ordinal.omega0) ℵ₀ τ :=
+  (aleph_omega_spectrum hl).mpr ⟨hr,h₁,h₂⟩
+
+end AlephSpectrumExample
+
+section AlephIndexExample
+open PCF
+universe w
+
+example : (ℵ_ Ordinal.omega0.{w}) ^ ℵ₀ <
+    ℵ_ (Order.succ ((2 : Cardinal.{w}) ^ ℵ₀)).ord :=
+  aleph_omega_index.2
+
+end AlephIndexExample
+
+section SimultaneousReduction
+open PCF PcfProject
+universe w₁₅
+variable {I R : Type w₁₅} {a : I → Cardinal.{w₁₅}} {δ ρ τ : Cardinal.{w₁₅}}
+
+example (hr : ∀ i, (a i).IsRegular) (ht : CompletePossible a ρ τ)
+    (hm : ∀ ν, Possible a ν → ν ≤ τ) (S : R → Set I)
+    (hd : δ.IsRegular) (hu : ℵ₁ < δ) (hi : #I < δ)
+    (ha : ∀ i, δ < a i) (hsr : ℵ₀ ≤ #R) (hk : #R < δ) :
+    ∃ (X : Type w₁₅) (b : X → Cardinal.{w₁₅}) (L : R → Set X),
+      (∀ r, (L r).Finite ∧ ∀ x ∈ L r, OnSupport a (S r) (b x)) ∧
+      ∀ U : Set R, (∀ i, ∃ r ∈ U, i ∈ S r) →
+        CompletePossible (fun x : (⋃ r ∈ U, L r) => b x.val) ρ τ := by
+  obtain ⟨X,b,L,_,hL,hsim⟩ := simultaneous_size_reduction hr isRegular_aleph0 ht hm S
+    hd hu hi ha hsr hk
+  exact ⟨X,b,L,fun r => ⟨finite_coe_iff.mp (mk_lt_aleph0_iff.mp (hL r).1),fun x hx =>
+    (completeOn_aleph0_iff hr).mp ((hL r).2 x hx)⟩,fun U h => (hsim U h).1⟩
+end SimultaneousReduction
 
 section MadConstructions
 open MADTheory Invariants
