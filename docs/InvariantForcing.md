@@ -98,6 +98,17 @@ With the same κ ≥ ℵ₁ and κ^ℵ₀ = κ as above, each of the [following 
 These are values of relational systems. The size of a smallest maximal eventually different family is a separate invariant.
 极大最终不同族的极小大小另由 `edNumber` 定义，本表没有计算该值。
 
+## Tight MAD families in Cohen products · Cohen 乘积中的紧 MAD 族
+
+[Ideal tests](../InfinitaryCombinatorics/Forcing/IdealNames.lean) take finite unions and finite errors into account. If a nonzero condition forces each of a countable list of names positive modulo the ground ideal, [one ground ideal member](../InfinitaryCombinatorics/Forcing/CohenTight.lean) meets all of them infinitely below that same condition, provided the original AD family is tight. Countable support leaves only countably many possible-point sets, even for arbitrarily many Cohen coordinates. This also preserves maximality without CH.
+正性检验允许有限并和有限误差。对任意多个 Cohen 坐标，有限迹只产生可数多个可能点集。若同一个非零条件迫使一列名称都为正，基模型中的紧性便给出一个理想成员，在原条件下与所有名称有无穷交。极大性保持不需要 CH。
+
+[ADNames and MADValue](../InfinitaryCombinatorics/Forcing/MadNames.lean) require infinite families, infinite members and pairwise finite intersections. For the lower bound, from the nth name delete the previous n members, then select one point at least n by a partition of unity. Each fixed member can only meet the union of finitely many selections. The argument handles new countably infinite families over any complete Boolean algebra.
+下界对任意完备布尔代数上的新可数无穷族成立。第 n 步从第 n 个成员删除此前各成员，再用单位分割选取一个不小于 n 的点。每个固定成员只可能遇到有限多次选点。
+
+[The separation](../InfinitaryCombinatorics/Forcing/CohenMad.lean) uses ground CH to obtain the small witness from [the native tight construction](../InfinitaryCombinatorics/MAD/Tight.lean). With κ > ℵ₁ and κ^ℵ₀ = κ this gives **𝔞 = ℵ₁ < 𝔡 = 𝔯 = 𝔲 = 𝔦 = 𝔠 = κ** in the same Boolean calculation. `Cohen.mad_separation` chooses κ = 2^ℵ₁ in the ground universe. The other Cohen values above retain their original hypotheses.
+基模型满足 CH 时，复用原生构造取得大小为 ℵ₁ 的紧 MAD 族。与同一布尔代数的已有取值合用得到上面的严格分离。这里额外的 CH 用于取得小见证。
+
 ## Iteration and goodness · 迭代与保持
 
 For a test `T` with countably many clauses and coordinates, `RowsGood T θ B` tests **all** partition names for the ground product. The alternatives at each coordinate need not be countable. 每个子句逐坐标检验，允许不可数的候选值。见证集的大小严格小于 θ。
