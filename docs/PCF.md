@@ -284,6 +284,18 @@ Eisworth《The Pseudopower Dichotomy》定理 3.3.1：`EventuallyGammaClosed.upg
 只容许有限多个例外。取最早激活标记的秩为第一分量、行号为第二分量，
 既保持模有限严格递增，又让支配族挑出的标记永远处于低块。
 
+### 驻多初段与全局精确上界
+
+[同文 §7，Fact 7.13](https://arxiv.org/pdf/1311.5522#page=23) 对应
+`OrdinalProduct.stationary_uniform_iff`。任意理想 J、任意良序长度 ζ、
+模 J 严格递增的序数函数列，以及正则 |I| < θ < cf ζ：
+驻集多个共尾度为 θ 的初段有各坐标共尾度**等于** θ 的精确上界，
+当且仅当全列有各坐标共尾度**至少** θ 的精确上界。
+从右往左用 `Good.sandwich` 在任意 club 上构造逐点严格递增的夹逼梯子；
+从左往右用 `sparse_cofinal` 跳过每个投影失败见证，在所取序列的极限点反证，
+再接 `Projects.good`。这里无需假定 ζ 正则；有限坐标另由
+`Increasing.good_finite` 逐一处理非小单点，包含 θ = ℵ₀ 的边界。
+
 ## cov–pp 定理
 
 令 λ = |X|。`covSize X κ θ σ` 表示 cov(λ,κ⁺,θ⁺,σ)。覆盖族成员大小至多 κ，每个大小至多 θ 的目标集都包含于少于 σ 个成员的并。对于 ℵ₀ < σ ≤ θ ≤ κ < λ 且 σ 正则，[CovPP](../InfinitaryCombinatorics/PCF/CovPP.lean) 的 `cov_pp` 证明

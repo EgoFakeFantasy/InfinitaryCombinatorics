@@ -38,4 +38,5 @@ import InfinitaryCombinatorics.PCF.NarrowSquare
 import InfinitaryCombinatorics.PCF.ContinuousVeryGood
 import InfinitaryCombinatorics.PCF.EscapingRows
 import InfinitaryCombinatorics.PCF.EscapingLadders
+import InfinitaryCombinatorics.PCF.StationaryExact
 import InfinitaryCombinatorics.PCF.RevisedPower

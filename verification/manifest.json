@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-12-14T00:43:34.5817234Z",
+  "checked_at_utc": "2026-12-14T00:48:27.6634792Z",
   "lean_toolchain": "leanprover/lean4:v4.30.0",
   "mathlib_revision": "c5ea00351c28e24afc9f0f84379aa41082b1188f",
   "build": "passed",
@@ -7,9 +7,9 @@
   "unfolded_R0_statements": "passed",
   "formalization_statements": "passed",
   "axiom_audit": "passed",
-  "declarations": 4892,
-  "theorem_constants": 3529,
-  "library_modules": 305,
+  "declarations": 4901,
+  "theorem_constants": 3537,
+  "library_modules": 306,
   "permitted_axioms": [
     "propext",
     "Classical.choice",
@@ -19,12 +19,12 @@
   "whitespace_scan": "passed",
   "module_coverage": "passed",
   "base_import_isolation": "passed",
-  "base_modules": 228,
+  "base_modules": 229,
   "R0_snapshot_hashes": "unchanged",
   "source_hashes": [
     {
       "path": "Audit.lean",
-      "sha256": "f4bf5783af5e7c09a023be21cd472de0fa6ddeaa7644b960dc063c14ac1aff7d"
+      "sha256": "f15bfb1368d939287309ce27c003bd69e5af18b3ddcdbbc115773533eb650a59"
     },
     {
       "path": "CheckFormalizations.lean",
@@ -32,7 +32,7 @@
     },
     {
       "path": "Examples.lean",
-      "sha256": "279a06e804c425549b0ba2b1543d438b3d3de7dde61df7116bb3e64ecd119081"
+      "sha256": "b79ffcadc54af91adfa7cae2d6e418a56bf08a833ce4bb3b4ffa0b2bc690d3e1"
     },
     {
       "path": "Formalizations.lean",
@@ -604,7 +604,7 @@
     },
     {
       "path": "InfinitaryCombinatorics/PCF.lean",
-      "sha256": "be7b5dcd23e988acb4c481195fd07070ff179153bfd022e2bba6a575da627d9f"
+      "sha256": "f26b7b2f71c074935e50b032f52d88626d68bcacb6942fa975c3130c508b5113"
     },
     {
       "path": "InfinitaryCombinatorics/PCF/AdaptiveLadders.lean",
@@ -792,7 +792,7 @@
     },
     {
       "path": "InfinitaryCombinatorics/PCF/OrdinalTrichotomy.lean",
-      "sha256": "131755a14567c268ab306d0454202e398a7075b028fe52440292d1e44d16d243"
+      "sha256": "c9d02fffe7c18a8360e4ebc846fd8ecec6da0bb359a9ff3bff3295e2aa7f6306"
     },
     {
       "path": "InfinitaryCombinatorics/PCF/PointwiseCover.lean",
@@ -873,6 +873,10 @@
     {
       "path": "InfinitaryCombinatorics/PCF/Stationary.lean",
       "sha256": "978fed946c12a3933c137e26dd2a26487235542c84376139107775d078bfde86"
+    },
+    {
+      "path": "InfinitaryCombinatorics/PCF/StationaryExact.lean",
+      "sha256": "a240f2ef5de885d0672bb00ead879e81c44eafea6c18bd531e2e90047cf395ca"
     },
     {
       "path": "InfinitaryCombinatorics/PCF/StationaryIdeal.lean",

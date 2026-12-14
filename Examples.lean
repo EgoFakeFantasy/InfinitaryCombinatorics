@@ -825,6 +825,18 @@ example {A : ℕ → Set ℕ} (ha : Monotone A)
 
 end EscapingLaddersExample
 
+section StationaryExactExample
+open PCF PCF.OrdinalProduct
+
+example {I : Type*} {J : PcfProject.Ideal I} {ζ : Ordinal} {θ : Cardinal}
+    {f : ζ.ToType → I → Ordinal}
+    (hf : OrdinalProduct.Increasing J f) (ht : θ.IsRegular) (hi : #I < θ) (hx : θ < ζ.cof) :
+    PcfProject.Stationary (UniformPoints J f θ) ↔
+      ∃ g, ExactUpper J f g ∧ ∀ i, θ ≤ (g i).cof :=
+  stationary_uniform_iff hf ht hi (hx.trans_eq (Ordinal.cof_toType _).symm)
+
+end StationaryExactExample
+
 section SimultaneousReduction
 open PCF PcfProject
 universe w₁₅

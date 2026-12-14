@@ -100,7 +100,8 @@ private noncomputable def ceiling (f : X → I → Ordinal.{u}) (i : I) :=
 private theorem ceiling_le (f : X → I → Ordinal.{u}) (x : X) (i : I) :
     f x i ≤ ceiling f i := (Ordinal.lt_iSup_add_one (fun y => f y i) x).le
 
-private theorem bound_family {Y : Type u} [LinearOrder X] (h : #Y < Order.cof X) (d : Y → X) :
+/-- A family of size below the cofinality has a strict common upper bound. -/
+theorem bound_family {Y : Type u} [LinearOrder X] (h : #Y < Order.cof X) (d : Y → X) :
     ∃ x, ∀ y, d y < x := by
   by_contra! hn
   have hc : IsCofinal (range d) := by
