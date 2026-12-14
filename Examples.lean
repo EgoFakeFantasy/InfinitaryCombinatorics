@@ -1522,6 +1522,21 @@ example {I X : Type w} {A : I → Type w} {J : Ideal I} {σ θ : Cardinal.{w}}
 
 end ProductBoxesExample
 
+section SingularBoxesExample
+open PCF PcfProject
+universe w
+
+example {I X : Type w} {A : I → Type w} {J : Ideal I} {σ θ : Cardinal.{w}}
+    (hj : J.IsProper) (hs : σ.IsRegular) (hi : #I < σ) (hst : σ < θ)
+    (hpow : ∀ r < σ, r ^ #I < σ) (ht : θ.IsStrongLimit) (hc : θ.ord.cof < σ)
+    (hl : θ < #X) (he : disagreementNumber J A = #X)
+    (ha : ∀ i, θ ≤ #(A i)) (hcov : ∀ i, CoverBound (A i) θ θ σ #(A i)) :
+    ∃ P : Set (Set X), #P ≤ #X ∧ (∀ C ∈ P, #C ≤ θ) ∧
+      ∀ S : Set X, #S ≤ θ → ∃ F ⊆ P, #F < σ ∧ ⋃₀ F = S :=
+  singular_product_boxes hj hs hi hst hpow ht hc hl he (fun i => Or.inr (ha i)) hcov
+
+end SingularBoxesExample
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w

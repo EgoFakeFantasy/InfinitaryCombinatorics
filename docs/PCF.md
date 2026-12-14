@@ -928,6 +928,23 @@ cov(|X|, θ⁺, θ⁺, σ) = |X|，对应原书的 |X|⟨σ,θ⟩；
 若还有 2^θ ≤ |X|，`exact_of_disagreement` 才进一步给出精确并。
 原 `box_cover` 与 `CoverBound.trim` 现在是通用预算版的推论，旧签名不变。
 
+### 奇异强极限处的盒覆盖与精确并
+
+`SingularProductBoxes` 证明 Abraham–Magidor 8.19，保留
+|I| < σ = cf σ < θ < |X|、θ 为强极限、cf θ < σ、
+每个 r < σ 都有 r^|I| < σ，以及 T_J(A) = |X|。
+`singular_product_boxes` 的局部输入是大小至少 θ 的因子各自具有
+大小至多 |Aᵢ| 的 θ 块覆盖；也允许大小至多 σ 的小因子。
+`covSize_of_singular_disagreement` 从每个因子的覆盖数等于其大小
+直接得到全局覆盖数等式和精确并；大小不足 θ 的因子若满足此等式则至多为单点。
+
+`StrictCoverBound.shrink_limit`、`include_limit` 分别处理块和目标。
+切开 θ 大小的块后，每一块的幂集都可负担；`CoverBound.exact_below`
+保留原预算，为所有较小参数提供精确并。逐个较小目标使用
+`product_boxes`，只需 r^|I| < θ（r < θ），不需要 r^|I| = r。
+最后再按 cf θ 合并，以 σ 的正则性保证仍只用 < σ 块。
+这里不假设 θ^|I| = θ 或 2^θ ≤ |X|。
+
 ## 尾序尺度
 
 [ScalePoints](../InfinitaryCombinatorics/PCF/ScalePoints.lean) 在同一 universe 内分开尺度长度 X、坐标 I 和正规基数族 a。这里的比较是最终逐点严格小于。尺度要求每个截面都被某项最终严格支配。通常取 I 为奇异基数 κ 的共尾度，X 为 κ⁺。定理逐一列出对这些参数用到的条件。

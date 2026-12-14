@@ -50,16 +50,17 @@ def ExactBound (X : Type u) (κ σ M : Cardinal.{u}) :=
   ∃ P : Set (Set X), #P ≤ M ∧ (∀ C ∈ P, #C ≤ κ) ∧
     ∀ S : Set X, #S ≤ κ → ∃ F : Set (Set X), F ⊆ P ∧ #F < σ ∧ ⋃₀ F = S
 
-/-- A direct bound on the number of subsets of each block is sufficient. -/
-theorem CoverBound.trim_of_power {β : Cardinal.{u}} (h : CoverBound X β κ σ #X)
-    (hl : ℵ₀ ≤ #X) (hb : 2 ^ β ≤ #X) :
-    ExactBound X κ σ #X := by
-  obtain ⟨P,hp,hc,hcov⟩ := h
+/-- The cost of each block may vary. This also handles strictly
+sub-limit block sizes with no uniform common bound below the limit. -/
+theorem exactBound_of_power {M : Cardinal.{u}} {P : Set (Set X)} (hl : ℵ₀ ≤ M) (hp : #P ≤ M)
+    (hb : ∀ C ∈ P, 2 ^ #C ≤ M)
+    (hcov : ∀ S : Set X, #S ≤ κ → ∃ F : Set (Set X), F ⊆ P ∧ #F < σ ∧ S ⊆ ⋃₀ F) :
+    ExactBound X κ σ M := by
   let B (s : P) := {C : Set X | C ⊆ s.val ∧ #C ≤ κ}
   refine ⟨⋃ s, B s,union_size hl hp (fun s => ?_),?_,?_⟩
   · apply (mk_le_mk_of_subset (show B s ⊆ 𝒫 s.val from fun _ h => h.1)).trans
     rw [mk_powerset]
-    exact (power_le_power_left (by simp) (hc _ s.property)).trans hb
+    exact hb _ s.property
   · intro C hC
     obtain ⟨s,hs⟩ := mem_iUnion.mp hC
     exact hs.2
@@ -75,6 +76,14 @@ theorem CoverBound.trim_of_power {β : Cardinal.{u}} (h : CoverBound X β κ σ 
     · intro x hx
       obtain ⟨b,hb,h⟩ := mem_sUnion.mp (he hx)
       exact mem_sUnion.mpr ⟨_,mem_image_of_mem _ hb,h,hx⟩
+
+/-- A direct bound on the number of subsets of each block is sufficient. -/
+theorem CoverBound.trim_of_power {β : Cardinal.{u}} (h : CoverBound X β κ σ #X)
+    (hl : ℵ₀ ≤ #X) (hb : 2 ^ β ≤ #X) :
+    ExactBound X κ σ #X := by
+  obtain ⟨P,hp,hc,hcov⟩ := h
+  exact exactBound_of_power hl hp (fun C hC =>
+    (power_le_power_left (by simp) (hc C hC)).trans hb) hcov
 
 theorem CoverBound.trim {β : Cardinal.{u}} (h : CoverBound X β κ σ #X)
     (hm : μ.IsStrongLimit) (hl : μ ≤ #X) (hb : β < μ) :
