@@ -52,6 +52,8 @@ import InfinitaryCombinatorics.MAD.SacksNewReal
 import InfinitaryCombinatorics.MAD.SacksTraceKB
 import InfinitaryCombinatorics.MAD.BorelMED
 import InfinitaryCombinatorics.MAD.ClosedMED
+import InfinitaryCombinatorics.MAD.WeakTight
+import InfinitaryCombinatorics.MAD.NoKatetovTop
 import InfinitaryCombinatorics.Forcing.CohenMad
 import InfinitaryCombinatorics.Forcing.CohenPrediction
 import InfinitaryCombinatorics.Forcing.CohenRelative

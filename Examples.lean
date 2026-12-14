@@ -3091,6 +3091,58 @@ example : ∃ F : Set (ℕ → ℕ), IsClosed F ∧ #F = 𝔠 ∧ F.Pairwise ED 
 
 end ClosedMEDConsumers
 
+section MadWeakTightConsumers
+open MADTheory Invariants
+
+example : ∃ S, ColumnSplitting S ∧ #S = R0.splittingNumber :=
+  exists_minimum_columnSplitting
+
+example {D : Set (Set ℕ)} (ha : R0.AlmostDisjoint D) (hc : D.Countable)
+    (h : R0.splittingNumber ≤ boundingNumber) (s : ℕ → Set ℕ) :
+    ∃ A, D ⊆ A ∧ MAD A ∧ ((∀ n, ¬ InIdeal A (s n)) →
+      ∃ b ∈ A, b ⊆ (⋃ n, s n) ∧ {n | (s n ∩ b).Infinite}.Infinite) := by
+  obtain ⟨A,hD,_,_,hm,_,hp⟩ := weakly_tight_separable_extension h ha hc
+  exact ⟨A,hD,hm,hp s⟩
+
+example (h : R0.splittingNumber = boundingNumber) :
+    ∃ A : Set (Set ℕ), WeaklyTight A ∧ CompletelySeparable A ∧ #A = 𝔠 := by
+  obtain ⟨A,wt,cs,_,he⟩ := weakly_tight_of_s_le_b h.le
+  exact ⟨A,wt,cs,he⟩
+
+example (h : R0.splittingNumber = ℵ₁) :
+    ∃ A : Set (Set ℕ), WeaklyTight A ∧ MAD A ∧ #A = 𝔠 := by
+  obtain ⟨A,wt,_,hm,he⟩ := weakly_tight_of_s_le_b (h.le.trans almostDisjointness_bounds.1)
+  exact ⟨A,wt,hm,he⟩
+
+end MadWeakTightConsumers
+
+section NoKatetovTopConsumers
+open MADTheory Invariants SetIdeal
+
+example (h : R0.splittingNumber ≤ boundingNumber) {B : Set (Set ℕ)} (hb : MAD B) :
+    ∃ A, MAD A ∧ ∀ f : ℕ → ℕ, ∃ s, InIdeal A s ∧ ¬ InIdeal B (f ⁻¹' s) := by
+  classical
+  obtain ⟨A,_,_,hm,_,hk⟩ := exists_not_katetov_below h hb
+  refine ⟨A,hm,fun f => ?_⟩
+  by_contra! hn
+  exact hk ⟨f,hn⟩
+
+example {D : Set (Set ℕ)} (h : R0.splittingNumber ≤ boundingNumber)
+    (ha : R0.AlmostDisjoint D) (hc : D.Countable)
+    (B : ℕ → Set (Set ℕ)) (hb : ∀ n, MAD (B n)) :
+    ∃ A, D ⊆ A ∧ WeaklyTight A ∧ CompletelySeparable A ∧ #A = 𝔠 ∧
+      ∀ n, ¬ Katetov (generatedIdeal A) (generatedIdeal (B n)) := by
+  obtain ⟨A,sub,wt,cs,_,he,_,hn⟩ := avoid_katetov_targets h ha hc B
+    (mk_nat.trans_le aleph0_le_continuum) hb
+  exact ⟨A,sub,wt,cs,he,hn⟩
+
+example (h : R0.splittingNumber ≤ boundingNumber) :
+    ¬ ∃ B : Set (Set ℕ), MAD B ∧
+      ∀ A : Set (Set ℕ), MAD A → Katetov (generatedIdeal A) (generatedIdeal B) :=
+  no_katetov_top_of_s_le_b h
+
+end NoKatetovTopConsumers
+
 section MadConstructions
 open MADTheory Invariants
 
