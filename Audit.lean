@@ -904,6 +904,8 @@ run_elab do
     `InfinitaryCombinatorics.PCF.CofinalTable.subset,
     `InfinitaryCombinatorics.PCF.cofAnchor_regular,
     `InfinitaryCombinatorics.PCF.cofAnchor_key,
+    `InfinitaryCombinatorics.PCF.AdaptiveCuts.sparse_blocks,
+    `InfinitaryCombinatorics.PCF.AdaptiveCuts.sparse_cover,
     `InfinitaryCombinatorics.PCF.subset_pairHull,
     `InfinitaryCombinatorics.PCF.pairHull_closed,
     `InfinitaryCombinatorics.PCF.pairHull_mono,

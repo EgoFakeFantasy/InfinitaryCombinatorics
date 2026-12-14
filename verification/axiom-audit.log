@@ -770,6 +770,7 @@ InfinitaryCombinatorics.Formalizations.FIMAD.finite_family_homogeneous: [propext
 InfinitaryCombinatorics.DisjointType.separated._proof_2: [propext, Quot.sound]
 InfinitaryCombinatorics.SetIdeal.fubiniSum_const: [propext, Classical.choice, Quot.sound]
 InfinitaryCombinatorics.PCF.covered_single: [propext, Classical.choice, Quot.sound]
+InfinitaryCombinatorics.PCF.AdaptiveCuts.sparse_blocks: [propext, Classical.choice, Quot.sound]
 InfinitaryCombinatorics.Formalizations.A2.sharpColoringC.eq_1: [propext, Classical.choice, Quot.sound]
 InfinitaryCombinatorics.Formalizations.Roitman.dominatingSet_implies_MAD_of_construction: [propext,
  Classical.choice,
@@ -1169,6 +1170,7 @@ InfinitaryCombinatorics.DiamondOn.power_bound._simp_1_1: [propext]
 R0.splittingNumber_isLeast: [propext, Classical.choice, Quot.sound]
 InfinitaryCombinatorics.PCF.ShortApproach._proof_2: [propext, Classical.choice, Quot.sound]
 InfinitaryCombinatorics.Formalizations.A2.rigid_lower_bound._proof_1_3: [propext, Classical.choice, Quot.sound]
+InfinitaryCombinatorics.PCF.AdaptiveCuts.sparse_cover: [propext, Classical.choice, Quot.sound]
 R0.retainedTraces_map: [propext, Classical.choice, Quot.sound]
 PcfProject.Ideal.pushforward_eventually_iff: []
 InfinitaryCombinatorics.Formalizations.R0.treeFamily_extensionCost: [propext, Classical.choice, Quot.sound]
@@ -4460,4 +4462,4 @@ InfinitaryCombinatorics.Forcing.Cohen.partition: [propext, Classical.choice, Quo
 InfinitaryCombinatorics.PCF.club_in_succ_generator: [propext, Classical.choice, Quot.sound]
 InfinitaryCombinatorics.Formalizations.A2.delta_maximal._proof_1_3: [propext, Quot.sound]
 InfinitaryCombinatorics.Formalizations.R0.regularCode_injective._proof_1_1: [propext, Quot.sound]
-Kernel audit passed: 5527 declarations, 4044 theorem constants; axioms: [propext, Classical.choice, Quot.sound]
+Kernel audit passed: 5529 declarations, 4046 theorem constants; axioms: [propext, Classical.choice, Quot.sound]

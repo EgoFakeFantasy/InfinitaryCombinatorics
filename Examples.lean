@@ -1615,6 +1615,19 @@ example {κ μ : Cardinal.{w}} (hi : ℵ₀ ≤ κ) (M N : Set (Point μ))
 
 end LocalHullComparisonExample
 
+section SparseCutsExample
+open PCF
+universe w
+example {I : Type w} [Nonempty I] {a : I → Cardinal.{w}} {V : Set (Section a)}
+    {μ θ L : Cardinal.{w}} (hv : AdaptiveCuts a (Order.succ θ) V)
+    (hr : ∀ i, (a i).IsRegular) (ht : ℵ₀ ≤ θ) (hx : θ < μ)
+    (ha : ∀ i, Order.succ θ < a i) (hb : ∀ i, a i ≤ μ)
+    (hall : ∀ ν, ν.IsRegular → Order.succ θ < ν → ν ≤ μ → ν ∈ range a)
+    (hV : #V ≤ L) (hL : θ < L) :
+    CoverBound (Point μ) θ θ 2 L :=
+  hv.sparse_cover hr ht hx ha hb hall hV hL
+end SparseCutsExample
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w
