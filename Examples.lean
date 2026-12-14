@@ -334,6 +334,31 @@ example (h : MADTheory.almostDisjointnessNumber < 𝔠) :
   exact ⟨A,ha,hc,fun _ hv => Sacks.preserves_small ha (hc.trans_lt h) hv⟩
 end SacksTraceConsumers
 
+section SacksNewRealConsumers
+open Invariants Forcing SetIdeal
+
+example {J : SetIdeal ℕ} (hj : Admissible J) :
+    Sacks.Destroys J (⊤ : Sacks.Algebra) ↔ Katetov J Sacks.trace :=
+  (Sacks.sacks_local_iff_top hj).symm.trans (Sacks.sacks_iff_trace hj)
+
+example {A : Set (Set ℕ)} (ha : MAD A) (h : ∀ w : ℕ → Completion (Cohen.Poset ℕ), InfiniteName w →
+      (⨅ a : A, finiteOn w a.val) = ⊥) :
+    ¬ Katetov (generatedIdeal A) Sacks.trace :=
+  (Sacks.mad_iff_trace ha).mp fun _ hw =>
+    Sacks.of_cohen ha h (le_top.trans (infiniteValue_iff.mpr hw).ge)
+      (fun a ha => iInf_le _ (⟨a,ha⟩ : A))
+
+example {B : Type} [CompleteBooleanAlgebra B] {p : B} {x : ℕ → Bool → B}
+    {A : Set (Set ℕ)} (ha : R0.AlmostDisjoint A) (hx : PartitionName x)
+    (ub : Sacks.Fresh x p)
+    (red : Katetov (generatedIdeal A) Sacks.trace) :
+    ∃ w : ℕ → B, p ≤ infiniteValue w ∧ p ≤ ⨅ a : A, finiteOn w a.val := by
+  have hj : Admissible (generatedIdeal A) :=
+    ⟨ideal_proper_of_infinite_ad ha,fun _ => inIdeal_of_finite _ (finite_singleton _)⟩
+  obtain ⟨w,inf,small⟩ := Sacks.from_new_real hj red hx ub
+  exact ⟨w,inf,le_iInf fun a => small _ (inIdeal_of_mem a.property)⟩
+end SacksNewRealConsumers
+
 section MadConstructions
 open MADTheory Invariants
 

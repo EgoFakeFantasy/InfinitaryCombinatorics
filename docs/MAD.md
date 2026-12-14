@@ -41,6 +41,18 @@ Boolean 覆盖不必是逐点覆盖；每一层漏掉的点单独证为至多可
 `continuum_le_of_reduction` 把全部分支按旧成员用可数集覆盖，另计有界标号的例外。
 `of_lt_continuum` 因此排除在任何非零部分破坏大小小于 𝔠 的 MAD，不假设 𝔠 正则或家族 tight。
 
+### 加入新实数的判据
+
+[Brendle–Yatabe (2005)，定理 2.4.5(i)、(v)、(vi)](https://www.matmor.unam.mx/~michael/preprints_files/brendle_yatabe.pdf#page=14)；
+[Chodounský–Guzmán (2021)，命题 20](https://www.matmor.unam.mx/~oguzman/MAD%20survey.pdf#page=9)。
+`Forcing.Sacks` 对 ℕ 上的可容许理想证明：单次 Sacks 在某个非零部分可毁、可约化到二叉树可数迹、
+以及每个加入新二进实数的非平凡完备 Boolean 代数都在顶元破坏它，三者等价。
+`from_new_real` 保留加入实数的同一局部条件。对例外分支逐条要求不同，
+由有限相容的决定构造一个地模分支，不取可数非零下界。
+`of_cohen` 在单次普通 Cohen 名中读取“该位是否为零”，得到新二进实数。
+由此同一个 Cohen 不可毁 MAD 在单次 Sacks 下也不可毁，无需 tight。
+名字和 Boolean 代数均在本库的 `Type` 内；不声称任意迭代保持。
+
 ### 函数、谱与拓扑
 
 - [van Douwen 族](../InfinitaryCombinatorics/MAD/VanDouwen.lean) 在无额外基数假设下构造大小为 𝔠 的两两最终不同函数族。用未使用的函数作为储备，每步处理一个无穷定义域上的部分函数。[Graphs](../InfinitaryCombinatorics/MAD/Graphs.lean) 给出真正的子类型定义域表述，并证明加入竖列后函数图像构成 MAD 当且仅当原族满足 van Douwen 条件。
@@ -87,6 +99,19 @@ we prove that its exceptions are countable. `continuum_le_of_reduction` covers a
 by countable sets indexed by old members, allowing countably many exceptional bounded labels.
 Thus `of_lt_continuum` rules out destruction of a MAD family of size below 𝔠 even on a
 nonzero part. No regularity of 𝔠 or tightness assumption is used.
+
+### The new-real test
+
+[Brendle–Yatabe (2005), Theorem 2.4.5(i),(v),(vi)](https://www.matmor.unam.mx/~michael/preprints_files/brendle_yatabe.pdf#page=14);
+[Chodounský–Guzmán (2021), Proposition 20](https://www.matmor.unam.mx/~oguzman/MAD%20survey.pdf#page=9).
+For admissible ideals on ℕ, `Forcing.Sacks` identifies destruction on a nonzero Sacks part,
+Katětov reducibility to the countable branch trace, and destruction at the top of every nontrivial
+complete Boolean algebra adding a new binary real. `from_new_real` retains the same local condition.
+Deciding one disagreement per exceptional branch produces a ground path by finite compatibility,
+not by taking a nonzero countable meet. `of_cohen` reads a fresh binary name by testing each digit
+of one Cohen real for zero, so single-Cohen indestructibility gives single-Sacks indestructibility
+of the same MAD family. Tightness is not assumed. The names and algebras live in the project's
+`Type`; there is no iteration claim.
 
 ### Functions, spectrum and topology
 

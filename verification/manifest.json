@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-12-14T07:05:35.8634032Z",
+  "checked_at_utc": "2026-12-14T07:10:42.2534929Z",
   "lean_toolchain": "leanprover/lean4:v4.30.0",
   "mathlib_revision": "c5ea00351c28e24afc9f0f84379aa41082b1188f",
   "build": "passed",
@@ -7,9 +7,9 @@
   "unfolded_R0_statements": "passed",
   "formalization_statements": "passed",
   "axiom_audit": "passed",
-  "declarations": 5181,
-  "theorem_constants": 3759,
-  "library_modules": 393,
+  "declarations": 5205,
+  "theorem_constants": 3774,
+  "library_modules": 394,
   "permitted_axioms": [
     "propext",
     "Classical.choice",
@@ -19,11 +19,11 @@
   "whitespace_scan": "passed",
   "module_coverage": "passed",
   "base_import_isolation": "passed",
-  "base_modules": 316,
+  "base_modules": 317,
   "R0_snapshot_hashes": "unchanged",
   "source_hashes": [
     {
-      "sha256": "1c0b876915f266c57b865ff636cf197d45ccfd92555ec81d5e8a873d782b96c9",
+      "sha256": "162a7807c8b668d5bbd94fca2fae6dedf83abadb586b71df5758c75afd18f675",
       "path": "Audit.lean"
     },
     {
@@ -31,7 +31,7 @@
       "path": "CheckFormalizations.lean"
     },
     {
-      "sha256": "1f6be46f94a4be68e04e8df9b65f4b956a78987ea918a0f4f482d7a6e7fd1722",
+      "sha256": "8f7243a284e07fcd5546ee3d5ad4ea33a7ddacd3c2b9939d0e692627e5ed97df",
       "path": "Examples.lean"
     },
     {
@@ -163,7 +163,7 @@
       "path": "Formalizations/Roitman/NonFI.lean"
     },
     {
-      "sha256": "783e14c6e2ecb0661f5d24cb80b49cc8941dca8036716cdcf1abaf635fb207e7",
+      "sha256": "78cc747a5160a0864ebb30f28e31297521eddc4129db35558bf8c02ba63418b9",
       "path": "InfinitaryCombinatorics.lean"
     },
     {
@@ -987,11 +987,15 @@
       "path": "InfinitaryCombinatorics/MAD/SacksCells.lean"
     },
     {
+      "sha256": "f68c1fecc1a93fe2f82114bde2bea0e94a63afe6addbb838d4fde1d56c66c0c6",
+      "path": "InfinitaryCombinatorics/MAD/SacksNewReal.lean"
+    },
+    {
       "sha256": "e63c5eeff6727da610554705685517e8564d5047a564a1783bc38db0f92efdd7",
       "path": "InfinitaryCombinatorics/MAD/SacksTight.lean"
     },
     {
-      "sha256": "b18e7ad59ac86e0aa3c9059b1d6be2248f7c0c3af19401145c90bc3ba1de9af9",
+      "sha256": "067613a72940b028aa6e9a059862e1c403b0a8237ea6dec03ba3af99346a64c4",
       "path": "InfinitaryCombinatorics/MAD/SacksTrace.lean"
     },
     {

@@ -230,7 +230,7 @@ theorem continuum_le_of_reduction {A : Set (Set ℕ)} (ha : MAD A)
   by_contra! lt
   have l := (mk_le_mk_of_subset all).trans_lt
     (SmallUnions.uniform lt aleph0_lt_continuum.le X aleph0_lt_continuum small)
-  simpa only [mk_univ,Space,lift_id,mk_arrow,mk_bool,mk_nat,two_power_aleph0,lt_self_iff_false] using l
+  simp only [mk_univ,Space,lift_id,mk_arrow,mk_bool,mk_nat,two_power_aleph0,lt_self_iff_false] at l
 
 /-- Chodounský–Guzmán (2021), Proposition 32(1). The local version
 prohibits a witness even below a single nonzero Boolean part. -/
