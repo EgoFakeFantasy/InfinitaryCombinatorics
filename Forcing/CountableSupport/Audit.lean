@@ -17,6 +17,7 @@ import LimitBasis
 import LongIterations
 import ValueSentences
 import ReapingSentence
+import SmallSentences
 import Lean
 
 open InfinitaryCombinatorics.CountableSupport
@@ -102,6 +103,13 @@ open InfinitaryCombinatorics.CountableSupport
 #print axioms Values.independence
 #print axioms cofinal_range
 #print axioms later_point
+#print axioms Mathias.thin_side
+#print axioms countable_bounds
+#print axioms Mathias.countable_unsplit
+#print axioms unbounded_of_reaping
+#print axioms small_bsr
+#print axioms Values.derives_reapBound
+#print axioms Values.derives_smallValues
 #print axioms reaping_lower
 #print axioms reaping_upper
 #print axioms Mathias.exact_reaping

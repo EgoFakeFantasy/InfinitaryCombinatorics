@@ -17,12 +17,12 @@ set_predicate ReapingFamily / reapingFamily_m (w A) in M :=
 
 variable {w ν : M.Domain}
 
-/-- A single function bounding all the later-point selectors yields a
-single splitter, by the same spaced-interval construction as for 𝔰 ≤ 𝔡. -/
-theorem reaping_lower (hw : M.IsOmega w) (ord : M.IsOrdinal ν)
-    (lower : SmallBounded pairs w ν) {μ A} (lt : M.mem μ ν)
-    (size : M.CardinalLessOrEqual pairs A μ) : ¬ ReapingFamily M w A := by
-  intro reap
+/-- The later-point selectors of a reaping family form an unbounded
+family of at most the same size. Compose a proposed non-strict bound
+with a later-point selector on ω before cutting intervals. -/
+theorem unbounded_of_reaping (hw : M.IsOmega w) (ord : M.IsOrdinal ν)
+    {A} (size : M.CardinalLessOrEqual pairs A ν) (reap : ReapingFamily M w A) :
+    ∃ B, M.CardinalLessOrEqual pairs B ν ∧ UnboundedFamily pairs w B := by
   obtain_dep ⟨H, space⟩ := ZF.exists_functionSpace zf pairs w w
   let η := (Definable.nilEnv w).push w
   let φ : BinarySchema 1 := { code := closedₛ laterPoint_m (.bound 2) (.bound 1) .newest }
@@ -37,13 +37,38 @@ theorem reaping_lower (hw : M.IsOmega w) (ord : M.IsOrdinal ν)
     intro f hf
     obtain_dep ⟨Y, yf⟩ := (ran f).mp hf
     exact (space f).mp (fn.output_mem_of_pairMember yf)
-  obtain_dep ⟨g, hg, bound⟩ := lower μ B lt
-    (small_range Z (ord.mem lt) size fn.1 fn.2.1 ran) all
+  refine ⟨B, small_range Z ord size fn.1 fn.2.1 ran, all, fun h hh => ?_⟩
+  have big : InfiniteReal_d M w w := by
+    refine ⟨fun _ m => m, fun n hn => ?_⟩
+    obtain_dep ⟨m, succ, hm⟩ := hw.1.2 n hn
+    exact ⟨m, hm, succ.predecessor_mem⟩
+  obtain_dep ⟨u, fu, up⟩ := later_point Z big
+  obtain_dep ⟨g, hg, comp⟩ := ZF.exists_compositionFunction zf pairs hh fu
   obtain_dep ⟨X, sub, split⟩ := cutter Z hw hg
   obtain_dep ⟨Y, hy, no⟩ := reap.2 X sub
   obtain_dep ⟨f, _, yf⟩ := fn.2.2 Y hy
   obtain ⟨fw, pick⟩ := (read Y f).mp (law Y f yf)
-  exact no (split f Y fw (bound f ((ran f).mpr ⟨Y, yf⟩)) pick)
+  refine ⟨f, (ran f).mpr ⟨Y, yf⟩, ?_⟩
+  rintro ⟨n, hn, bound⟩
+  apply no
+  refine split f Y fw ⟨n, hn, ?_⟩ pick
+  intro i hi ni x y ix iy
+  obtain_dep ⟨_, a, ia, ay⟩ := (comp i y).mp iy
+  have lt := up a y ay
+  rcases bound i hi ni x a ix ia with eq | xa
+  · exact eq.symm ▸ lt.1
+  · exact ((hw.isOrdinal kp).mem lt.2).transitive a lt.1 x xa
+
+/-- A single function bounding all the later-point selectors yields a
+single splitter, by the same spaced-interval construction as for 𝔰 ≤ 𝔡. -/
+theorem reaping_lower (hw : M.IsOmega w) (ord : M.IsOrdinal ν)
+    (lower : SmallBounded pairs w ν) {μ A} (lt : M.mem μ ν)
+    (size : M.CardinalLessOrEqual pairs A μ) : ¬ ReapingFamily M w A := by
+  intro reap
+  obtain_dep ⟨B, small, all, unb⟩ := unbounded_of_reaping Z hw (ord.mem lt) size reap
+  obtain_dep ⟨g, hg, bound⟩ := lower μ B lt small all
+  obtain_dep ⟨f, hf, no⟩ := unb g hg
+  exact no (Strict_d.le (bound f hf))
 
 variable (M : Structure.{u}) in
 set_predicate ReapStage_d / reapStage_m (w F C G a Y) in M :=
