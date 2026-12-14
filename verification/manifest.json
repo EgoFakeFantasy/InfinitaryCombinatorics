@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-12-14T05:41:29.6811297Z",
+  "checked_at_utc": "2026-12-14T05:52:07.2724106Z",
   "lean_toolchain": "leanprover/lean4:v4.30.0",
   "mathlib_revision": "c5ea00351c28e24afc9f0f84379aa41082b1188f",
   "build": "passed",
@@ -7,9 +7,9 @@
   "unfolded_R0_statements": "passed",
   "formalization_statements": "passed",
   "axiom_audit": "passed",
-  "declarations": 5096,
-  "theorem_constants": 3694,
-  "library_modules": 370,
+  "declarations": 5117,
+  "theorem_constants": 3710,
+  "library_modules": 372,
   "permitted_axioms": [
     "propext",
     "Classical.choice",
@@ -19,11 +19,11 @@
   "whitespace_scan": "passed",
   "module_coverage": "passed",
   "base_import_isolation": "passed",
-  "base_modules": 293,
+  "base_modules": 295,
   "R0_snapshot_hashes": "unchanged",
   "source_hashes": [
     {
-      "sha256": "5b33289e761bec8d814bc83e6b061bec178d7276f8adac38ba9eee61fc686be1",
+      "sha256": "429b158e9fa1f3456377600663dcaf934973b481dc595d2ea39bab080817201b",
       "path": "Audit.lean"
     },
     {
@@ -31,7 +31,7 @@
       "path": "CheckFormalizations.lean"
     },
     {
-      "sha256": "347bda091a2ab0019287a386ee9aeae918b06a2e957ddc07357207b38640de38",
+      "sha256": "b3b5537cbee833b9f983552a4f36c1cff94112adec71a69e660d205ef96085db",
       "path": "Examples.lean"
     },
     {
@@ -163,7 +163,7 @@
       "path": "Formalizations/Roitman/NonFI.lean"
     },
     {
-      "sha256": "3f72e330035d0f606734b8d9c7e769d9301f22932d6d8a0cd598b8a4a2798d1e",
+      "sha256": "2328e5e84fb61763fc5733edfb450fc5726cda708e9689115bce83ba699bee46",
       "path": "InfinitaryCombinatorics.lean"
     },
     {
@@ -887,6 +887,10 @@
       "path": "InfinitaryCombinatorics/MAD/Psi.lean"
     },
     {
+      "sha256": "c78e38693e4f3055be2f47ce33e576b5e04d9838799bbddae43cecae79e5885d",
+      "path": "InfinitaryCombinatorics/MAD/Raving.lean"
+    },
+    {
       "sha256": "bf759e9d633140945ec10a5b2bdf4c7aad8d63dc5d46acd8323ab44b976075c0",
       "path": "InfinitaryCombinatorics/MAD/ShelahSteprans.lean"
     },
@@ -905,6 +909,10 @@
     {
       "sha256": "8e68f34c7484364c4e232d62262fbfc4c3552d7cef7adc3b13e1e0c9c69968df",
       "path": "InfinitaryCombinatorics/MAD/Square.lean"
+    },
+    {
+      "sha256": "d2368ec88d1fcde80717a2e6a956ab0a1e4e3cdeeabb4746b20f51d1b933e313",
+      "path": "InfinitaryCombinatorics/MAD/StrongTightIdeal.lean"
     },
     {
       "sha256": "b4bea91b0b1949466816329a7e09f0be18550a3c7c8fd8efbe08a83bb5a861a0",

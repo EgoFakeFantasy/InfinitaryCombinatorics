@@ -36,6 +36,12 @@
 
 对无穷 AD 族 𝒜，弱 tight 等价于 I(𝒜) ≰K WT。反向用全体行上的单射选取，允许原测试集相互重叠；有限迹时另取正交尾，故无需先假设极大性。失败时甚至可给出双射单向约化，不是理想同构。仅测试 Borel 理想的 Fin²-like 条件就足以推出 𝒜 弱 tight；并非对任意理想作此断言。
 
+### 强 tight 与 raving
+
+`MAD/StrongTightIdeal` 和 `MAD/Raving` 对照 [Brendle–Guzmán–Hrušák–Raghavan](https://arxiv.org/pdf/2206.14936#page=7) 定义 18、引理 20(1–2) 及 [Chodounský–Guzmán](https://www.matmor.unam.mx/~oguzman/MAD%20survey.pdf#page=18) 定义 53、71 和引理 72。强 tight 的各行可以是小集，但每个旧小集只准模有限包含有限多行；结论是每行命中**一点**。只有普通正集测试才通过遍历所有尾部得到逐行无穷交。raving 的最终命中版本允许有限多空行，在各行非空时等价于逐行包含一个有限块，不能把空行与含空块的行混为一谈。
+
+对含所有有限集的真理想，raving 同时推出 Shelah–Steprāns 和强 tight，两者各推出 tight，进而弱 tight 并排除 WT 约化。raving 和 tight 沿 Katětov 向上传递，强 tight 在这里用 Katětov–Blass；强 tight 不是函数族的 strongly MAD。
+
 ### 函数、谱与拓扑
 
 - [van Douwen 族](../InfinitaryCombinatorics/MAD/VanDouwen.lean) 在无额外基数假设下构造大小为 𝔠 的两两最终不同函数族。用未使用的函数作为储备，每步处理一个无穷定义域上的部分函数。[Graphs](../InfinitaryCombinatorics/MAD/Graphs.lean) 给出真正的子类型定义域表述，并证明加入竖列后函数图像构成 MAD 当且仅当原族满足 van Douwen 条件。
@@ -75,6 +81,12 @@ For 𝔰 ≤ 𝔞, use a sequence of 𝔰 positive splitters. Each old member ru
 `MAD/WeakTightIdeal`, `WeakTightTest` and `WeakTightBorel` cover [Brendle–Guzmán–Hrušák–Raghavan](https://arxiv.org/pdf/2206.14936#page=10), Definitions 23(3), 25, Proposition 26, Lemma 27 and Corollary 28. Every column is Fin²-small and only finitely many are infinite. A direct diagonal proves the weak P property; the Borel coding on ℕ is verified. WT lies strictly below Fin².
 
 For an infinite AD family 𝒜, weak tightness is equivalent to I(𝒜) ≰K WT. A single injective selection over all rows allows overlapping tests. Orthogonal tails handle finite traces, so maximality need not be assumed. Failure even gives a bijective pullback reduction, not an isomorphism. Testing finite-square-likeness only against Borel ideals already suffices for this implication, which is not asserted for arbitrary ideals.
+
+### Strong tightness and raving
+
+`MAD/StrongTightIdeal` and `MAD/Raving` follow [Brendle–Guzmán–Hrušák–Raghavan](https://arxiv.org/pdf/2206.14936#page=7), Definition 18 and Lemma 20(1–2), and [Chodounský–Guzmán](https://www.matmor.unam.mx/~oguzman/MAD%20survey.pdf#page=18), Definitions 53, 71 and Lemma 72. Rows of a strong test may be small, but any old small set almost contains only finitely many rows. Its conclusion is **one point** in each row. Only the ordinary positive test is repeated on all tails to get infinite hits. Raving allows finitely many empty rows in the eventual version and is equivalent to covering a finite block in every row when all rows are nonempty. An empty row is not a row containing the empty block.
+
+For proper ideals containing Fin, raving implies both Shelah–Steprāns and strong tightness, each implies tightness, hence weak tightness and no Katětov reduction to WT. Raving and tightness transfer up Katětov; the strong test here uses Katětov–Blass. This is distinct from strongly MAD families of functions.
 
 ### Functions, spectrum and topology
 

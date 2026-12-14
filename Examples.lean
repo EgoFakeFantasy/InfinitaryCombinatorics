@@ -367,6 +367,30 @@ example : MeasurableSet (codes wtNat) ∧ ¬ Katetov finiteSquare wtNat :=
 
 end WeakTightIdealTests
 
+section StrongTightTests
+open SetIdeal MADTheory
+
+example {I J : SetIdeal ℕ} (hj : Admissible J) (h : Raving I) (hk : Katetov I J) :
+    ShelahSteprans J ∧ StronglyTight J ∧ ¬ Katetov J wtIdeal := by
+  have r := h.of_katetov hk
+  exact ⟨r.shelahSteprans hj,r.strong hj,r.not_wt hj⟩
+
+example {I J : SetIdeal ℕ} (h : StronglyTight I) (hk : KatetovBlass I J)
+    (hj : Admissible J) (X : ℕ → Set ℕ) (hx : ∀ n, Positive J (X n)) :
+    ∃ b : Set ℕ, J.Small b ∧ ∀ n, (X n ∩ b).Infinite :=
+  ((h.of_kb hk).tight hj).infinite_hits hj hx
+
+example {A : Set (Set ℕ)} (ha : R0.AlmostDisjoint A) (h : Raving (generatedIdeal A)) :
+    Tight A ∧ MAD A := by
+  have ht := tight_of_strong ha (h.strong (generated_admissible ha))
+  exact ⟨ht,ht.weaklyTight.mad⟩
+
+example {I : SetIdeal ℕ} (hi : Admissible I) (h : Raving I)
+    (X : ℕ → Set (Set ℕ)) (hx : UniversalGamma I X) (hne : ∀ n, (X n).Nonempty) :
+    ∃ b : Set ℕ, I.Small b ∧ ∀ n, ∃ s ∈ X n, s ⊆ b := (raving_iff hi).mp h X hx hne
+
+end StrongTightTests
+
 section MadConstructions
 open MADTheory Invariants
 
