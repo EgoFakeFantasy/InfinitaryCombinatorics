@@ -89,3 +89,9 @@ Run `bash verify.sh` here. Set `YESMETA_ROOT` to an existing checkout at the pin
 [SuccessorGeneric](SuccessorGeneric.lean) 沿两步编码双射拉回行泛型，将第一投影识别为前段滤子，再调用 YesMetaZFC 的 `two_step_second_l`。通过第二坐标名称和后继扩张中的分离得到实际的滤子集合。
 
 [FactorAt](FactorAt.lean) 的 `factor_at` 适用于任意可定义的有序因子。给定 α、α+1 和 γ ≥ α+1 三行，因子定义在 α 前段模型中解释，终模型中有其像偏序上的滤子，满足相对于该前段的泛型性。稠密集取自前段。
+
+## Splitting in the Mathias iteration / Mathias 迭代的分裂数
+
+[MathiasReal](MathiasReal.lean) forms the union of the generic stems in the final model. It is unbounded in internal ω and almost contained in every generic reservoir. [MathiasSplitting](MathiasSplitting.lean) proves `splitting_lower`. If γ has uncountable ground cofinality, then 𝔰 ≥ cf(γ) in the extension, where the cofinality on the right is computed in the extension.
+
+[MathiasReal](MathiasReal.lean) 在终模型中构造泛型初段之并，证明它在内部 ω 中无界且几乎包含于每个泛型余集。[MathiasSplitting](MathiasSplitting.lean) 的 `splitting_lower` 证明，若 γ 在地模型中的共尾数不可数，则终模型满足 𝔰 ≥ cf(γ)，右侧共尾数在终模型中计算。

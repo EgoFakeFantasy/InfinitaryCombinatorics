@@ -4,6 +4,7 @@ import MillerProper
 import MathiasProper
 import FamilyReading
 import FactorAt
+import MathiasSplitting
 import Lean
 
 open InfinitaryCombinatorics.CountableSupport
@@ -30,6 +31,8 @@ open InfinitaryCombinatorics.CountableSupport
 #print axioms Mathias.proper_iteration
 #print axioms successor_generic
 #print axioms factor_at
+#print axioms Mathias.real
+#print axioms Mathias.splitting_lower
 #print axioms prefix_model
 #print axioms PrefixMap.factor
 #print axioms Reads.union_of_prefixes
