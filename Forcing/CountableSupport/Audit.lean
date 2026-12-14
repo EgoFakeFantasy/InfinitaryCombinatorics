@@ -31,6 +31,7 @@ import MillerIterationValues
 import PPointMaster
 import QuotientSides
 import QuotientAdvance
+import ContinuationTail
 import Lean
 
 open InfinitaryCombinatorics.CountableSupport
@@ -224,6 +225,20 @@ open InfinitaryCombinatorics.CountableSupport
 #print axioms RowQuotient.choose_candidate
 #print axioms RowQuotient.retain
 #print axioms RowQuotient.advance
+#print axioms RowQuotient.meet_or_avoid
+#print axioms RowQuotient.extend
+#print axioms RowQuotient.continue_iff
+#print axioms RowQuotient.continue_truth
+#print axioms RowQuotient.continuation_table
+#print axioms RowQuotient.ready
+#print axioms RowQuotient.realize
+#print axioms RowQuotient.transfer_ready
+#print axioms RowQuotient.relation
+#print axioms RowQuotient.next_windows
+#print axioms RowQuotient.move_of_diagonal
+#print axioms RowQuotient.move_family
+#print axioms RowQuotient.stable_moves
+#print axioms RowQuotient.moves_on_tail
 #print axioms prefix_model
 #print axioms PrefixMap.factor
 #print axioms Reads.union_of_prefixes
