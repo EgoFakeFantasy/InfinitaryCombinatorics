@@ -131,6 +131,16 @@ For an intermediate complete embedding e from A to B, [relative goodness](../Inf
 * [Value transfer](../InfinitaryCombinatorics/Forcing/RelativeValues.lean) constructs Boolean Galois–Tukey maps in both directions under relative bounding and ccc of B. Both exact values 𝔟 and 𝔡 pass from A to B, even if A has already added unbounded reals. The Cohen example takes the extra bounding step as a hypothesis.
   相对有界且 B 满足 ccc 时，双向布尔值归约同时传递 𝔟 和 𝔡 的精确取值。A 本身可以已添加无界实数。Cohen 例子显式假定后续扩张相对有界。
 
+## Complete suborders and products · 完备子序与乘积
+
+[Order projections](../InfinitaryCombinatorics/Forcing/OrderProjection.lean) are monotone maps with dense range and the weakening form of the lifting property. They induce injective complete Boolean homomorphisms in the reverse direction. The left adjoint takes each cone to the cone of the projected condition. Embeddings compose even for nonseparative preorders without largest conditions.
+[偏序投影](../InfinitaryCombinatorics/Forcing/OrderProjection.lean)满足单调性、值域稠密性，且像中的加强可通过进一步加强提升。诱导的布尔完备嵌入反向复合。左伴随把主锥送到投影条件的主锥，无须偏序可分离或存在最大条件。
+
+* [Product projections](../InfinitaryCombinatorics/Forcing/ProductProjection.lean) give the rectangle formula and independence of the two coordinate algebras. A ccc factor times a Knaster factor is ccc. A small dense basis in the second factor suffices for relative goodness.
+  乘积中的矩形公式给出两个坐标代数的独立性，ccc 因子与 Knaster 因子之积仍满足 ccc。第二因子有小稠密基时直接得到相对 goodness。
+* For a ccc product, [read a response name](../InfinitaryCombinatorics/Forcing/ProductReading.lean) on countably many tests. It suffices that in the second factor every countable list of tests admits countably many representatives whose compatibility patterns refine all patterns on that list. [Cohen factors](../InfinitaryCombinatorics/Forcing/CohenRelative.lean) of **any size** satisfy this criterion. This proves ℵ₁-goodness for tail relations against all first-factor names, with arbitrary nonempty ccc first factor.
+  对 ccc 乘积，每个响应名称只需可数多个测试条件。若对每组这样的测试，第二因子内有可数个代表使每个条件都能选到兼容测试集合更小或相同的代表，则可在第一因子上证明相对保持。任意大小的 Cohen 因子通过有限迹满足这一条件。第一因子可以是任意非空 ccc 偏序，结论覆盖所有第一因子名称。
+
 ## Bounding and slaloms · 有界性与窄捕获
 
 [Bounding](../InfinitaryCombinatorics/Forcing/Bounding.lean) uses a local ground bound at all coordinates after strengthening a nonzero condition. `PreservesDom.bounding` recovers this from eventual domination by one ground family, deciding the finite prefix by further refinement. Conversely every ground dominating family remains dominating. `OmegaBounding.unbounded` allows the escaping member to depend on the condition.

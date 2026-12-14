@@ -868,3 +868,20 @@ example [Nontrivial B] {e : CompleteLatticeHom A B} {P : Set B} (d : DenseOver e
   d.relative_good (lt_aleph_one_iff.mpr (le_aleph0_iff_set_countable.mpr small)) _
 
 end RelativeGoodConsumers
+
+section ProductProjectionConsumers
+open InfinitaryCombinatorics.Forcing
+
+example {P Q S : Type} [Preorder P] [Preorder Q] [Preorder S] [Nonempty Q] [Nonempty S]
+    (p : P) (q : Q) (s : S) :
+    project ((Product.snd S (P × Q)).embed.comp (Product.fst P Q).embed)
+      (cone (s,(p,q))) = cone p := by
+  rw [← (Product.fst P Q).embed_comp (Product.snd S (P × Q))]
+  exact ((Product.fst P Q).comp (Product.snd S (P × Q))).project_cone _
+
+example (I J : Type) (h : ℕ → ℕ) :
+    RelativeGood (caught h) ℵ₁
+      (Product.fst (Random.Poset (Random.Product.prob I)) (Cohen.Poset (J × ℕ))).embed :=
+  Cohen.relative_good (Random.ccc _) _ _
+
+end ProductProjectionConsumers
