@@ -19,6 +19,17 @@
 2. [Escape](../InfinitaryCombinatorics/MAD/Escape.lean) 在无穷交迹少于 𝔞 时抽取正交子集。[Tight](../InfinitaryCombinatorics/MAD/Tight.lean) 在 𝔟 以下用一个共同上界同时对角化。
 3. [块分裂](../InfinitaryCombinatorics/MAD/BlockSplitting.lean) 与 [正分裂](../InfinitaryCombinatorics/MAD/PositiveSplitting.lean) 给出长度 𝔰 的统一分裂序列。[新分支](../InfinitaryCombinatorics/MAD/SplitBranch.lean) 使用每个旧成员至多排除一条分支的事实。[正对角集](../InfinitaryCombinatorics/MAD/PositiveDiagonal.lean)、[指标上界](../InfinitaryCombinatorics/MAD/SplitCofinality.lean) 和 [早期迹计数](../InfinitaryCombinatorics/MAD/EarlyTraces.lean) 使 [node_escape](../InfinitaryCombinatorics/MAD/NodeEscape.lean) 得到新的正交成员和未用节点。最后一步用到 𝔰 ≤ 𝔞，未覆盖 𝔞 < 𝔰 < ℵω。
 
+### 单次 Miller 与 Cohen 不可毁灭性
+
+[Brendle–Yatabe (2005)，定义 2.1.3、引理 2.2.3](https://www.matmor.unam.mx/~michael/preprints_files/brendle_yatabe.pdf#page=6)；
+[Chodounský–Guzmán (2021)，命题 21](https://www.matmor.unam.mx/~oguzman/MAD%20survey.pdf#page=9) 的 Cohen 推论。
+`Forcing.MadMiller` 在非空超完美树的 Boolean 完成中工作。有限串以最新项在左存储，序是子树包含。
+`reading` 从原条件下的无穷名字选出分裂骨架，每个地址附加强条件和不小于深度的命中点。
+`child_dense` 与 `Reading.sparse` 用真子树排除标记子骨架，允许命中早于下次分裂。
+`destruction_transfer` 将非零部分上的 Miller 破坏转成单个 Cohen 实数在顶元的破坏，有限界可依赖成员及条件。
+`of_cohen`、`preserves_tight` 给出 Cohen 不可毁或 tight 的 MAD 经受单次 Miller。
+这里没有断言所有无界实力迫的等价判据、任意迭代保持或完整的单射读名定理。
+
 ### 函数、谱与拓扑
 
 - [van Douwen 族](../InfinitaryCombinatorics/MAD/VanDouwen.lean) 在无额外基数假设下构造大小为 𝔠 的两两最终不同函数族。用未使用的函数作为储备，每步处理一个无穷定义域上的部分函数。[Graphs](../InfinitaryCombinatorics/MAD/Graphs.lean) 给出真正的子类型定义域表述，并证明加入竖列后函数图像构成 MAD 当且仅当原族满足 van Douwen 条件。
@@ -41,6 +52,19 @@ Import `InfinitaryCombinatorics` and open `InfinitaryCombinatorics.MADTheory`. S
 [Bookkeeping](../InfinitaryCombinatorics/MAD/Bookkeeping.lean) schedules persistent requirements on the initial ordinal of 𝔠 and preserves pairwise constraints even for singular 𝔠. [Escape](../InfinitaryCombinatorics/MAD/Escape.lean) extracts an orthogonal subset from a positive set with fewer than 𝔞 infinite traces. Below 𝔟 one common bound supports simultaneous diagonalization.
 
 For 𝔰 ≤ 𝔞, use a sequence of 𝔰 positive splitters. Each old member rules out at most one branch. Along a fresh branch, take a positive diagonal and bound the countably many indices below 𝔰. Counting earlier traces leaves fewer than 𝔰, hence fewer than 𝔞. [NodeEscape](../InfinitaryCombinatorics/MAD/NodeEscape.lean) produces an orthogonal member with a fresh label. The argument leaves 𝔞 < 𝔰 < ℵω untreated.
+
+### One Miller real and Cohen indestructibility
+
+[Brendle–Yatabe (2005), Def. 2.1.3 and Lemma 2.2.3](https://www.matmor.unam.mx/~michael/preprints_files/brendle_yatabe.pdf#page=6);
+the Cohen consequence of [Chodounský–Guzmán (2021), Prop. 21](https://www.matmor.unam.mx/~oguzman/MAD%20survey.pdf#page=9).
+`Forcing.MadMiller` uses the Boolean completion of nonempty rational perfect trees ordered by inclusion.
+Lists store the newest entry first. From a locally infinite name, `reading` extracts a splitting skeleton,
+with stronger conditions deciding points at least as large as their depths.
+`child_dense` and `Reading.sparse` rule out a marked subskeleton by an actual subtree; a hit may precede the next split.
+`destruction_transfer` converts destruction below a nonzero Miller value into destruction at the top for one Cohen real;
+cutoffs need not be uniform in either the member or the condition. Thus `of_cohen` and `preserves_tight` preserve
+Cohen-indestructible and tight MAD families under one Miller forcing.
+This is not an equivalence for arbitrary unbounded-real forcings, an iteration result or full injective name reading.
 
 ### Functions, spectrum and topology
 

@@ -286,6 +286,29 @@ example (hm : μ.IsStrongLimit) (hu : ℵ₀ < μ) (hl : μ ≤ #X) :
   revised_gch_exact hm hu hl
 end CoveringConsumers
 
+section MillerMadConsumers
+open MADTheory Invariants Forcing
+
+example {A : Set (Set ℕ)} {p : MadMiller.Algebra} {v : ℕ → MadMiller.Algebra}
+    (hp : p ≠ ⊥) (h : p ≤ infiniteValue v) (f : ∀ a ∈ A, p ≤ finiteOn v a) :
+    ∃ w : ℕ → Completion (Cohen.Poset ℕ), InfiniteName w ∧
+      ∀ s, InIdeal A s → finiteOn w s = ⊤ := by
+  obtain ⟨w,hw,hf⟩ := MadMiller.destruction_transfer hp h f
+  exact ⟨w,hw,fun _ hs => top_unique (finiteOn_ideal hs (fun a ha => (hf a ha).ge))⟩
+
+example {A : Set (Set ℕ)}
+    (h : ∀ w : ℕ → Completion (Cohen.Poset ℕ), InfiniteName w →
+      (⨅ a : A, finiteOn w a.val) = ⊥) (v : ℕ → MadMiller.Algebra) :
+    infiniteValue v ⊓ (⨅ a : A, finiteOn v a.val) = ⊥ :=
+  MadMiller.of_cohen h inf_le_left (fun a ha => inf_le_right.trans (iInf_le _ (⟨a,ha⟩ : A)))
+
+example (h : boundingNumber = 𝔠) :
+    ∃ A, Tight A ∧ CompletelySeparable A ∧ MAD A ∧ #A = 𝔠 ∧
+      ∀ v : ℕ → MadMiller.Algebra, InfiniteName v → (⨅ a : A, finiteOn v a.val) = ⊥ := by
+  obtain ⟨A,ht,hs,hm,hc⟩ := tight_of_b_eq_c h
+  exact ⟨A,ht,hs,hm,hc,fun _ hv => MadMiller.preserves_tight ht hv⟩
+end MillerMadConsumers
+
 section MadConstructions
 open MADTheory Invariants
 
