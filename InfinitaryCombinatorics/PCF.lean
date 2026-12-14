@@ -30,4 +30,5 @@ import InfinitaryCombinatorics.PCF.GammaUnion
 import InfinitaryCombinatorics.PCF.GammaFiniteRange
 import InfinitaryCombinatorics.PCF.StrictCoverFinite
 import InfinitaryCombinatorics.PCF.SingularScales
+import InfinitaryCombinatorics.PCF.BoundedRepresentation
 import InfinitaryCombinatorics.PCF.RevisedPower

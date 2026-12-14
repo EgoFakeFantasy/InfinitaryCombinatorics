@@ -709,6 +709,24 @@ example (hm : μ.IsSingular) (hs : JensenSquare μ) :
   exact ⟨a,h,ha,F,fun ht => (bad_iff_stationary _).mpr ht hf.good⟩
 end SingularScalesExample
 
+section BoundedRepresentationExample
+open PCF PcfProject
+universe w₂₃
+variable {μ θ τ : Cardinal.{w₂₃}}
+
+example (h : Represented μ θ τ) (hm : μ.IsSingular)
+    (hω : ℵ₀ < μ.ord.cof) (hle : μ.ord.cof ≤ θ) (hθ : θ < μ)
+    (hc : ∃ ξ < μ, ∀ ν, ξ < ν → ν < μ → ν.IsSingular → ν.ord.cof ≤ θ → ppAt ν θ < μ) :
+    ∃ c : Point μ.ord.cof → Cardinal.{w₂₃}, StrictMono c ∧ Factors c μ ∧
+      HasTrueCofinality (frame c (boundedTags c (aleph0_pos.trans_le hm.aleph0_le)))
+        (PCF.length τ) := by
+  obtain ⟨c,H⟩ := h.by_bounded hm hω hle hθ hc
+  letI := point_nonempty (isRegular_cof (isSuccLimit_ord hm.aleph0_le))
+  refine ⟨c,H.increasing,H.factors,?_⟩
+  rw [H.factors.boundedTags_eq_tail H.increasing.monotone]
+  exact (tailScale_iff_tcf H.factors.regular h.1).mp H.scale
+end BoundedRepresentationExample
+
 section SimultaneousReduction
 open PCF PcfProject
 universe w₁₅

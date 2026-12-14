@@ -192,6 +192,13 @@ Eisworth《The Pseudopower Dichotomy》定理 3.3.1：`EventuallyGammaClosed.upg
 - 依赖顺序：`GammaRepresentable.succ` 给谱顶为 μ⁺ 的族 → `singular_sequence` 递归抽稀并用 PCF 复合保留谱上界 → `Factors.scale_of_spectrum` 用对角定向性把阈值理想压进有界理想。`tailScale_iff_threshold` 刻画渐进乘积何时在真尾部实现谱顶；`tailScale_iff_tcf` 对接 tcf 与原 `TailScale`。
 - `singular_veryGood_of_square`、`singular_bad_of_transfer` 分别由全平方或原 `OrderedTransfer` 产生很好尺度或指定共尾度上的驻集坏点，不假设 GCH。若因子预先给定，仍可用原 `Factors.veryGood_of_gch_square` 等。
 
+### 有界理想上的完整表示
+
+[BoundedRepresentation](../InfinitaryCombinatorics/PCF/BoundedRepresentation.lean) 对照 [Eisworth, *The Pseudopower Dichotomy*, Corollary 3.2.3（Shelah）](https://arxiv.org/pdf/2101.12687#page=13)。
+
+- `Represented.by_bounded`：ℵ₀ < cf μ ≤ θ < μ，且对充分大的奇异 ν < μ 有 cf ν ≤ θ ⇒ ppθ(ν) < μ，则每个 τ ∈ PPθ(μ) 均能用次序型 cf μ 的严格递增正则基数列在有界理想上表示。θ 不必正则。`represented_iff_bounded` 给出全谱等价；不将 cf μ = ℵ₀ 纳入此结论。
+- 证明链：`GammaRepresentable.organized_uniform` 的等宽有限行 → `finite_positive_column`、`GammaRows.column` 对一列的每个大子集保留谱顶 → `singular_sequence` 抽稀并用 `onSupport_image_iff` 运输支集谱 → `belowIdeal_eq_tail` 识别整个阈值理想 → `GammaRows.bounded_sequence`。可经 `BoundedRepresentation.gamma` 回到 cf μ 完备谱。
+
 ## cov–pp 定理
 
 令 λ = |X|。`covSize X κ θ σ` 表示 cov(λ,κ⁺,θ⁺,σ)。覆盖族成员大小至多 κ，每个大小至多 θ 的目标集都包含于少于 σ 个成员的并。对于 ℵ₀ < σ ≤ θ ≤ κ < λ 且 σ 正则，[CovPP](../InfinitaryCombinatorics/PCF/CovPP.lean) 的 `cov_pp` 证明
