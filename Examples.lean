@@ -1130,6 +1130,20 @@ example (hc : χ.IsRegular) :
 
 end ApproachRegularExample
 
+section ApproachIdealExample
+open PCF
+universe w
+variable {χ κ : Cardinal.{w}}
+
+example (hc : χ.IsRegular) (hk : κ.IsRegular) (hl : Order.succ χ < κ) :
+    ∃ S : Set (Point κ), Stationary S ∧
+      ∃ P, SmallLevels P ∧ ∀ z ∈ S, Order.IsSuccLimit z →
+        χ.ord < Ordinal.type (α := Iio z) (· < ·) → ShortApproach P z := by
+  obtain ⟨S,hS,⟨_,P,hP,h⟩,he⟩ := stationary_shelahSmall hc hk hl
+  exact ⟨S,hS,P,hP,fun z hz hlim hlt => h z hz hlim (by rw [he z hz]; exact hlt)⟩
+
+end ApproachIdealExample
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w

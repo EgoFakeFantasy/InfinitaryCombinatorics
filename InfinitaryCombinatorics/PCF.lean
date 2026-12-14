@@ -36,6 +36,7 @@ import InfinitaryCombinatorics.PCF.ApproachLadders
 import InfinitaryCombinatorics.PCF.ApproachableStationary
 import InfinitaryCombinatorics.PCF.CoherentSegments
 import InfinitaryCombinatorics.PCF.ApproachRegular
+import InfinitaryCombinatorics.PCF.ApproachIdeal
 import InfinitaryCombinatorics.PCF.GammaInaccessibility
 import InfinitaryCombinatorics.PCF.StrictCovPP
 import InfinitaryCombinatorics.PCF.StrictCoverSpectrum
