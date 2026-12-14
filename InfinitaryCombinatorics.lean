@@ -18,6 +18,7 @@ import InfinitaryCombinatorics.MAD.IdealCovers
 import InfinitaryCombinatorics.Forcing.MadMathiasReduction
 import InfinitaryCombinatorics.Forcing.MadMathiasPreservation
 import InfinitaryCombinatorics.Forcing.MadMathiasFilter
+import InfinitaryCombinatorics.Forcing.MadMathiasSplit
 import InfinitaryCombinatorics.Forcing.CohenMad
 import InfinitaryCombinatorics.Forcing.CohenRelative
 import InfinitaryCombinatorics.Forcing.Iteration

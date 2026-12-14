@@ -51,6 +51,10 @@
 
 `Forcing/MadMathiasFilter` 证明真自由滤子的余集条件与原力迫完全一致；利用逐位取反把环境开覆盖在理想编码与滤子自身编码之间双向搬运。因此 [Chodounský–Repovš–Zdomskyy](https://arxiv.org/pdf/1401.2283) 定理 1.1、1.4 的滤子原述不再要求给定 AD 生成族。
 
+### Mathias 力迫中的旧分裂集
+
+`Forcing/MadMathiasSplit` 在原完备布尔代数中处理任意子集名字，仅读取其无穷部分。对小于 𝔟 个名字有同一列旧区间，使每个名字在其无穷部分都与任意旧无穷子列的区间并无穷相交；取奇偶子列即得同一个旧分裂集。这用的是 Hurewicz 选择，不只是 Menger 选择。`shelah_steprans_mathias` 把 [Chodounský–Guzmán](https://www.matmor.unam.mx/~oguzman/MAD%20survey.pdf#page=18) 命题 70 的各项接在一起：同一 σ-中心力迫满足 ccc，不加未被旧集分裂的无穷集、不加支配实且几乎有界，保持所有旧无界族，但由泛实本身破坏原 MAD 的极大性。没有迭代假设或迭代结论。
+
 ### 函数、谱与拓扑
 
 - [van Douwen 族](../InfinitaryCombinatorics/MAD/VanDouwen.lean) 在无额外基数假设下构造大小为 𝔠 的两两最终不同函数族。用未使用的函数作为储备，每步处理一个无穷定义域上的部分函数。[Graphs](../InfinitaryCombinatorics/MAD/Graphs.lean) 给出真正的子类型定义域表述，并证明加入竖列后函数图像构成 MAD 当且仅当原族满足 van Douwen 条件。
@@ -105,6 +109,10 @@ One implication reads each finite stem uniformly over all reservoirs. Conversely
 `Forcing/MadMathiasCanjar` uses the same finite-stem reading and first-endpoint names. For any proper generated ideal the Menger property is equivalent to adding no dominating real by the Mathias forcing of its dual. If selection fails, one name dominates every old function at Boolean top. If it holds, for each name some fixed old function escapes at top. This does not equate Menger with preservation of all unbounded families.
 
 `Forcing/MadMathiasFilter` identifies the admissible reservoirs for every proper free filter and transfers ambient open covers in both directions by bitwise complement. The original filter-subspace versions of [Chodounský–Repovš–Zdomskyy](https://arxiv.org/pdf/1401.2283), Theorems 1.1 and 1.4, thus need no AD generating-family hypothesis.
+
+### Ground splitting in Mathias forcing
+
+`Forcing/MadMathiasSplit` reads the infinite part of arbitrary subset names in the same Boolean completion. A single ground interval sequence works for fewer than 𝔟 names: whenever a name is infinite it meets every old infinite subunion infinitely often. Even and odd intervals give one simultaneous ground splitter. The argument uses Hurewicz, not just Menger, selections. `shelah_steprans_mathias` assembles [Chodounský–Guzmán](https://www.matmor.unam.mx/~oguzman/MAD%20survey.pdf#page=18), Proposition 70: the same σ-centered forcing is ccc, adds no unsplit or dominating real, is almost bounding and preserves all old unbounded families, yet its own generic union destroys the old MAD. No iteration claim.
 
 ### Functions, spectrum and topology
 

@@ -418,6 +418,29 @@ example (F : Filter ℕ) [F.NeBot] (free : F ≤ Filter.cofinite) :
 
 end MathiasFilterTests
 
+section MathiasSplittingTests
+open Forcing Forcing.MadMathias SetIdeal Invariants
+
+example {A : Set (Set ℕ)} (ha : R0.AlmostDisjoint A) (h : SS A)
+    (v : ℕ → ℕ → Completion (Poset A univ)) (hv : ∀ n, InfiniteName (v n)) :
+    ∃ s, ∀ n, splits (v n) (checkSubset _ s) = ⊤ := by
+  obtain ⟨s,hs⟩ := ground_split (ideal_proper_of_infinite_ad ha)
+    (h.finHurewicz ha.2) (by simpa using aleph0_lt_boundingNumber) v
+  exact ⟨s,fun n => top_unique ((infiniteValue_iff.mpr (hv n)).ge.trans (hs n))⟩
+
+example {A : Set (Set ℕ)} (proper : ¬ InIdeal A univ)
+    (hp : PreservesUnbounded A) :
+    NoUnsplit A ∧ NoDominating A :=
+  ⟨no_unsplit proper hp.selection,no_dominating proper hp.selection.canjar⟩
+
+example {A : Set (Set ℕ)} (ha : R0.AlmostDisjoint A) (h : SS A) :
+    NoUnsplit A ∧ InfiniteName (value A univ) ∧
+      (⨅ a : A, finiteOn (value A univ) a.val) = ⊤ := by
+  obtain ⟨_,_,u,_,_,_,z⟩ := shelah_steprans_mathias ha h
+  exact ⟨u,z⟩
+
+end MathiasSplittingTests
+
 section MadConstructions
 open MADTheory Invariants
 
