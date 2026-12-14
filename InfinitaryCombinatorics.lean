@@ -14,6 +14,7 @@ import InfinitaryCombinatorics.Forcing.Closed
 import InfinitaryCombinatorics.Forcing.CohenLocalization
 import InfinitaryCombinatorics.Forcing.CenteredCapture
 import InfinitaryCombinatorics.MAD.SacksTight
+import InfinitaryCombinatorics.MAD.SacksTrace
 import InfinitaryCombinatorics.Forcing.CohenMad
 import InfinitaryCombinatorics.Forcing.CohenPrediction
 import InfinitaryCombinatorics.Forcing.CohenRelative

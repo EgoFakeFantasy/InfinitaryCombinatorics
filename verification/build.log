@@ -1,34 +1,11 @@
-✔ [2859/2988] Built InfinitaryCombinatorics.Forcing.CohenProjection (1.5s)
-✔ [2860/2988] Built InfinitaryCombinatorics.Invariants.Prediction (2.1s)
-✔ [2861/2988] Built InfinitaryCombinatorics.Forcing.ProductCount (2.1s)
-✔ [2865/2988] Built InfinitaryCombinatorics.Forcing.RelativeFamilies (1.9s)
-✔ [2866/2988] Built InfinitaryCombinatorics.Forcing.SacksAntichain (1.9s)
-✔ [2872/2988] Built InfinitaryCombinatorics.Forcing.SacksCover (1.8s)
-✔ [2894/2988] Built InfinitaryCombinatorics.Forcing.SacksReal (1.6s)
-✔ [2895/2988] Built InfinitaryCombinatorics.Invariants.PredictionPacking (1.0s)
-✔ [2896/2988] Built InfinitaryCombinatorics.Invariants.PredictionNull (2.2s)
-✔ [2900/2988] Built InfinitaryCombinatorics.Forcing.PredictorNames (2.1s)
-✔ [2917/2988] Built InfinitaryCombinatorics.Forcing.SacksPreservation (1.8s)
-✔ [2918/2988] Built InfinitaryCombinatorics.Forcing.SacksValues (1.8s)
-✔ [2936/2988] Built InfinitaryCombinatorics.Invariants.PredictionBounds (1.7s)
-✔ [2938/2988] Built InfinitaryCombinatorics.Forcing.PredictorTable (1.9s)
-✔ [2950/2988] Built InfinitaryCombinatorics.Forcing.ProductRows (1.9s)
-✔ [2958/2988] Built InfinitaryCombinatorics.Forcing.PredictorCountable (1.9s)
-✔ [2961/2988] Built InfinitaryCombinatorics.Forcing.RandomFubini (1.8s)
-✔ [2963/2988] Built InfinitaryCombinatorics.Forcing.PredictorValues (1.9s)
-✔ [2965/2988] Built InfinitaryCombinatorics.Forcing.RandomReadReal (2.4s)
-✔ [2966/2988] Built InfinitaryCombinatorics.Forcing.RandomTable (2.7s)
-✔ [2968/2988] Built InfinitaryCombinatorics.Forcing.RandomSplitting (2.5s)
-✔ [2969/2988] Built InfinitaryCombinatorics.Forcing.CohenPrediction (4.4s)
-✔ [2971/2988] Built InfinitaryCombinatorics.Forcing.RandomLocalization (5.3s)
-✔ [2973/2988] Built InfinitaryCombinatorics.Forcing.RandomPredictionEvent (2.6s)
-✔ [2974/2988] Built InfinitaryCombinatorics.Forcing.RandomSeparation (1.0s)
-✔ [2976/2988] Built InfinitaryCombinatorics.Forcing.RandomCohen (2.1s)
-✔ [2977/2988] Built InfinitaryCombinatorics.Forcing.RandomPrediction (2.0s)
-✔ [2978/2988] Built InfinitaryCombinatorics.Forcing.MadValues (2.2s)
-✔ [2979/2988] Built InfinitaryCombinatorics.Forcing.UltraValues (2.0s)
-✔ [2981/3071] Built InfinitaryCombinatorics.Forcing.IndependentValues (2.2s)
-ℹ [3014/3071] Replayed Formalizations.A1.Check
+✔ [2961/2989] Built InfinitaryCombinatorics.Forcing.RandomFubini (2.5s)
+⚠ [2964/2989] Built InfinitaryCombinatorics.MAD.SacksTrace (2.7s)
+warning: InfinitaryCombinatorics/MAD/SacksTrace.lean:233:2: Try `simp at l` instead of `simpa using l`
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+✔ [2972/2989] Built InfinitaryCombinatorics.Forcing.RandomSplitting (2.1s)
+✔ [2975/3068] Built InfinitaryCombinatorics.Forcing.RandomLocalization (2.1s)
+ℹ [3011/3068] Replayed Formalizations.A1.Check
 info: Formalizations/A1/Check.lean:91:0: 'InfinitaryCombinatorics.Formalizations.A1.cantorPair_closedForm' depends on axioms: [propext, Quot.sound]
 info: Formalizations/A1/Check.lean:92:0: 'InfinitaryCombinatorics.Formalizations.A1.countable_convex_partition' depends on axioms: [propext,
  Classical.choice,
@@ -49,6 +26,9 @@ info: Formalizations/A1/Check.lean:97:0: 'InfinitaryCombinatorics.Formalizations
 info: Formalizations/A1/Check.lean:98:0: 'InfinitaryCombinatorics.Formalizations.A1.KA_implies_KAomegaOne' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-✔ [3127/3129] Built InfinitaryCombinatorics.Forcing.RandomPredictionValues (2.1s)
-✔ [3128/3129] Built InfinitaryCombinatorics (1.9s)
-Build completed successfully (3129 jobs).
+✔ [3124/3130] Built InfinitaryCombinatorics.Forcing.RandomSeparation (2.0s)
+✔ [3126/3130] Built InfinitaryCombinatorics.Forcing.UltraValues (2.3s)
+✔ [3127/3130] Built InfinitaryCombinatorics.Forcing.MadValues (2.6s)
+✔ [3128/3130] Built InfinitaryCombinatorics.Forcing.IndependentValues (2.4s)
+✔ [3129/3130] Built InfinitaryCombinatorics (1.9s)
+Build completed successfully (3130 jobs).

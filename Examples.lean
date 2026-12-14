@@ -315,6 +315,25 @@ example (ch : (𝔠 : Cardinal.{0}) = ℵ₁) : MADValue Sacks.Algebra ℵ₁ :=
 
 end MadSacksConsumers
 
+section SacksTraceConsumers
+open Invariants Forcing SetIdeal
+
+example {A : Set (Set ℕ)} (ha : MAD A) (small : #A < 𝔠) :
+    ¬ Katetov (generatedIdeal A) Sacks.trace :=
+  fun h => small.not_ge (Sacks.continuum_le_of_reduction ha h)
+
+example {A : Set (Set ℕ)} (ha : MAD A) (small : #A < 𝔠)
+    (v : ℕ → Sacks.Algebra) :
+    infiniteValue v ⊓ (⨅ a : A, finiteOn v a.val) = ⊥ :=
+  Sacks.of_lt_continuum ha small inf_le_left (fun a ha => inf_le_right.trans (iInf_le _ (⟨a,ha⟩ : A)))
+
+example (h : MADTheory.almostDisjointnessNumber < 𝔠) :
+    ∃ A : Set (Set ℕ), MAD A ∧ #A = MADTheory.almostDisjointnessNumber ∧
+      ∀ v : ℕ → Sacks.Algebra, InfiniteName v → (⨅ a : A, finiteOn v a.val) = ⊥ := by
+  obtain ⟨A,ha,hc⟩ := MADTheory.spectrum_min.1
+  exact ⟨A,ha,hc,fun _ hv => Sacks.preserves_small ha (hc.trans_lt h) hv⟩
+end SacksTraceConsumers
+
 section MadConstructions
 open MADTheory Invariants
 

@@ -30,6 +30,17 @@
 
 文献对应：[Brendle–Guzmán–Hrušák–Raghavan，命题 30(3)](https://arxiv.org/pdf/2206.14936#page=11) 的 Shelah–Steprāns 理想对单次 Sacks 力迫不可毁灭这一支，只需把单点有限集族的可数同时命中结论交给 `no_orthogonal`。本模块直接以理想紧性为前提，不另设 SS 定义，不含一般 fin×fin-like、初等子模型强保持或迭代结论。
 
+### 单次 Sacks 与连续统界
+
+[Brendle–Yatabe (2005)，定理 2.4.5(i)、(v)](https://www.matmor.unam.mx/~michael/preprints_files/brendle_yatabe.pdf#page=14) 的破坏到迹约化方向，
+以及 [Chodounský–Guzmán (2021)，命题 32(1)](https://www.matmor.unam.mx/~oguzman/MAD%20survey.pdf#page=11)。
+`Forcing.Sacks.trace_reduction` 从任意非零 Boolean 部分的破坏名出发，
+目标迹小指无穷次访问的分支至多可数，而非闭包的分支至多可数。
+由相对柱集读出、融合与 Borel 不可数集的完美子集，得到连续标号所需的读出域。
+Boolean 覆盖不必是逐点覆盖；每一层漏掉的点单独证为至多可数。
+`continuum_le_of_reduction` 把全部分支按旧成员用可数集覆盖，另计有界标号的例外。
+`of_lt_continuum` 因此排除在任何非零部分破坏大小小于 𝔠 的 MAD，不假设 𝔠 正则或家族 tight。
+
 ### 函数、谱与拓扑
 
 - [van Douwen 族](../InfinitaryCombinatorics/MAD/VanDouwen.lean) 在无额外基数假设下构造大小为 𝔠 的两两最终不同函数族。用未使用的函数作为储备，每步处理一个无穷定义域上的部分函数。[Graphs](../InfinitaryCombinatorics/MAD/Graphs.lean) 给出真正的子类型定义域表述，并证明加入竖列后函数图像构成 MAD 当且仅当原族满足 van Douwen 条件。
@@ -63,6 +74,19 @@ For 𝔰 ≤ 𝔞, use a sequence of 𝔰 positive splitters. Each old member ru
 - `preserves_tight`, `mad_below`, `preserves_mad` use the generated ideal including finite errors. `mad_of_tight` and `mad` give both clauses of `MADValue Algebra ℵ₁` from a tight MAD of size at most ℵ₁ and from CH respectively.
 
 Reference: [Brendle–Guzmán–Hrušák–Raghavan, Proposition 30(3)](https://arxiv.org/pdf/2206.14936#page=11), the Shelah–Steprāns ideal / single Sacks case. Feed simultaneous infinite hitting for singleton tests to `no_orthogonal`. This module takes ideal tightness directly, without a second definition of SS. It does not address general fin×fin-like ideals, strong preservation via elementary submodels, or iterations.
+
+### Single Sacks forcing below the continuum
+
+Destruction to trace reduction in [Brendle–Yatabe (2005), Theorem 2.4.5(i),(v)](https://www.matmor.unam.mx/~michael/preprints_files/brendle_yatabe.pdf#page=14),
+and [Chodounský–Guzmán (2021), Proposition 32(1)](https://www.matmor.unam.mx/~oguzman/MAD%20survey.pdf#page=11).
+`Forcing.Sacks.trace_reduction` starts from a destruction name on any nonzero Boolean part.
+Smallness counts branches with infinitely many visits, not branches in the closure.
+Relative cylinders, fusion and the perfect set property for uncountable Borel sets yield
+the domain for cylinder labeling. A Boolean cover need not be a pointwise cover: for each level
+we prove that its exceptions are countable. `continuum_le_of_reduction` covers all branches
+by countable sets indexed by old members, allowing countably many exceptional bounded labels.
+Thus `of_lt_continuum` rules out destruction of a MAD family of size below 𝔠 even on a
+nonzero part. No regularity of 𝔠 or tightness assumption is used.
 
 ### Functions, spectrum and topology
 
