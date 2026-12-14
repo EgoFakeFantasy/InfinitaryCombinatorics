@@ -137,3 +137,9 @@ Run `bash verify.sh` here. Set `YESMETA_ROOT` to an existing checkout at the pin
 [Separative](Separative.lean) proves separativity in the original orders and bounds the sizes of the two factors by any infinite cardinal bounding the continuum in the factor model. The proofs use cones through specified nodes and extensions by specified reservoir points.
 
 [Separative](Separative.lean) 在两个因子的原偏序上证明可分离性。若因子所在模型中的无穷基数 κ 不小于该模型的连续统，两种偏序的大小也都不超过 κ。证明使用指定节点的锥和加入指定余集点的初段延长。
+
+## Separativity of the iteration / 迭代的可分离性
+
+[TwoSeparative](TwoSeparative.lean) projects common refinements to the first generic and uses the actual second-stage order. [RowSeparative](RowSeparative.lean) proves separativity by internal ordinal induction for both iterations over externally countable ZFC models. External enumeration enters the all-generics test at successors. No external well-foundedness is assumed.
+
+[TwoSeparative](TwoSeparative.lean) 将共同加强投影到第一步泛型，并在第二步原偏序中比较。[RowSeparative](RowSeparative.lean) 在外部可数的 ZFC 地模型上用内部序数归纳证明两种迭代的可分离性。外部枚举用于后继步的全泛型判据，未假设外部良基性。
