@@ -1110,6 +1110,10 @@ cof([μ]^{≤θ}, ⊆)≤L。这里不将逐个小支撑的谱界误充为全体
 
 `NormalSpectrum.lean` 证明 [Eisworth, §4，定义 4.4 后的等价性](https://arxiv.org/pdf/2611.17157#page=13)。固定 κ 上的渐进序列及任意 τ 生成元 B，`Generates.normalPossible_iff` 断言：存在给出真共尾度 τ 的正规真理想，当且仅当 B 不属于下阈值理想的正规闭包。反向恰用该闭包在 B 上的局部化，不替换成超滤商。一般的 `Generates.tcf_iff` 在任意渐进指标族、任一真理想上，给出 τ 正则且真共尾度为 τ 的充分必要条件（包含下阈值理想且集中到 B）。`NormalPossible.congr` 允许非驻集扰动，不声称任意重排也不变。
 
+### 单列与多列的正规共尾度
+
+`NormalCofinality.lean` 对应 [Eisworth, §4 引理 4.5 与 4.7](https://arxiv.org/pdf/2611.17157#page=14)。对不可数正则 κ、正则因子 aᵢ > κ 且 aᵢ > |I|，`normalCofinalOn_iff` 断言：能用一个大小 ≤ M 的截面族同时对所有指定的 p : κ → I 作对角共尾，当且仅当所有这些带重复的列 a ∘ p 的正规真共尾度都 ≤ M。证明保留正规局部化产生的真共尾度，再借同值的辅助超滤子作推前，并不要求超滤子正规。`diagonalCofinality_eq` 只测恒等映射；`normalCofinalityOn_eq` 取全部映射即同时版。`normalCofinalityOn_spec` 给非渐进大乘积上的最小值，不能直接在大乘积上套用上确界公式。
+
 ## 尾序尺度
 
 [ScalePoints](../InfinitaryCombinatorics/PCF/ScalePoints.lean) 在同一 universe 内分开尺度长度 X、坐标 I 和正规基数族 a。这里的比较是最终逐点严格小于。尺度要求每个截面都被某项最终严格支配。通常取 I 为奇异基数 κ 的共尾度，X 为 κ⁺。定理逐一列出对这些参数用到的条件。

@@ -1798,6 +1798,18 @@ example {κ τ : Cardinal.{w}} (hk : κ.IsRegular) (hu : ℵ₀ < κ)
   exact ⟨S,h,h.normalPossible_iff hk hu hr hp⟩
 end NormalSpectrumExample
 
+section NormalCofinalityExample
+open PCF PcfProject
+universe w
+example {κ : Cardinal.{w}} (hk : κ.IsRegular) (hu : ℵ₀ < κ)
+    {I : Type w} (a : I → Cardinal.{w}) (hi : #I ≤ κ)
+    (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, κ < a i) :
+    normalCofinalityOn a (Set.univ : Set (Point κ → I)) =
+      sSup {τ | ∃ p : Point κ → I, NormalPossible (a ∘ p) τ} := by
+  rw [normalCofinalityOn_eq hk hu hr hp (fun i => hi.trans_lt (hp i))]
+  simp [NormalSpectrumOn]
+end NormalCofinalityExample
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w
