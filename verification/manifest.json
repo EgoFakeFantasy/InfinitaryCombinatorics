@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-12-14T09:52:08.4431168Z",
+  "checked_at_utc": "2026-12-14T11:21:50.5016479Z",
   "lean_toolchain": "leanprover/lean4:v4.30.0",
   "mathlib_revision": "c5ea00351c28e24afc9f0f84379aa41082b1188f",
   "build": "passed",
@@ -7,9 +7,9 @@
   "unfolded_R0_statements": "passed",
   "formalization_statements": "passed",
   "axiom_audit": "passed",
-  "declarations": 8698,
-  "theorem_constants": 6338,
-  "library_modules": 666,
+  "declarations": 8714,
+  "theorem_constants": 6351,
+  "library_modules": 667,
   "permitted_axioms": [
     "propext",
     "Classical.choice",
@@ -19,11 +19,11 @@
   "whitespace_scan": "passed",
   "module_coverage": "passed",
   "base_import_isolation": "passed",
-  "base_modules": 589,
+  "base_modules": 590,
   "R0_snapshot_hashes": "unchanged",
   "source_hashes": [
     {
-      "sha256": "2db7f7eed4f5445137a2523fa2841070c8bedfa73751909e1964293f4e7b8377",
+      "sha256": "252f182c0d5b42f1bb23e8978cb7edf7a7775a4d51f42d21016808fd3076471d",
       "path": "Audit.lean"
     },
     {
@@ -31,7 +31,7 @@
       "path": "CheckFormalizations.lean"
     },
     {
-      "sha256": "b05302896c84aec590310991ff8d235a31f731e456553951c3e811feb96c1e30",
+      "sha256": "b9f1a2e39169e9d22d683e1573be20193bbc8fbbb665d34b30e31be4c28bc860",
       "path": "Examples.lean"
     },
     {
@@ -163,7 +163,7 @@
       "path": "Formalizations/Roitman/NonFI.lean"
     },
     {
-      "sha256": "7be4b93099db31c15c470c77060347771cd8df2910b224d63ea36a714729457b",
+      "sha256": "42664559847ec55745b2b3a80864b96145062835d3555f3acf8753ff7179a3e6",
       "path": "InfinitaryCombinatorics.lean"
     },
     {
@@ -417,6 +417,10 @@
     {
       "sha256": "85e12059655c787ea9cf6c54d372fcf1c9c5c4026f71e873763ab55a7b13c1df",
       "path": "InfinitaryCombinatorics/Forcing/EDBlock.lean"
+    },
+    {
+      "sha256": "0506a08ce38e7518ba1ecd3b750aa6bf746640a4a267879f327cdb12d526cbaf",
+      "path": "InfinitaryCombinatorics/Forcing/EDDestruction.lean"
     },
     {
       "sha256": "1da55a93b8529aa6b0aa258a6962fa27d3d4b4a836ef6f6a5961042db034b341",

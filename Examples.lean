@@ -3186,6 +3186,20 @@ example (h : R0.splittingNumber ≤ boundingNumber) :
 
 end NoKatetovTopConsumers
 
+section EDDestruction
+open Invariants Forcing Forcing.EDDestruction
+
+example {I : Type} [Nonempty I] :
+    ∃ v : ℕ → ℕ → Random.Product.Algebra I, PartitionName v ∧
+      ∀ F, MaximalED F → misses v F = ⊤ :=
+  random.simultaneous
+
+example (v : ℕ → ℕ → Mathias.Algebra)
+    (h : ∀ F, MaximalED F → #F = edNumber → misses v F = ⊤) :
+    allOld v = ⊤ := by
+  rw [allOld_minimum]
+  exact top_unique (le_iInf fun F => le_iInf fun hF => le_iInf fun e => (h F hF e).ge)
+end EDDestruction
 section MadConstructions
 open MADTheory Invariants
 

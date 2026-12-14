@@ -329,6 +329,11 @@ Boolean 覆盖不必是逐点覆盖；每一层漏掉的点单独证为至多可
 - `KatetovDiagonal` 直接处理全函数。若旧小集尚不能击败 f，删去任意有限多个 B 成员后，余集的像必为旧理想正集。在一个无限正交子集上取截面，以 B 的极大性得到未删成员，其像仍正。因此有无穷多个这样的成员。列构造加进一个新成员，命中其中无穷多行各无穷次；原像有无穷多无穷迹，不能 B-小。
 - `NoKatetovTop` 复用弱 tight 的标记递归。至多 𝔠 个指定目标与所有函数配对后仍可一同安排。这里不假设所有函数单射，也没有形式化定理 27 的一般偏序假设或 𝔟 < 𝔰 的情形。
 
+### 极大 ED 族的统一破坏
+
+- [EDDestruction](../InfinitaryCombinatorics/Forcing/EDDestruction.lean) 将 [Raghavan §5，第 14 页](https://dilip-raghavan.github.io/Papers/svmadfund.pdf#page=14) 的共同障碍写成布尔值等式。一个固定名字与所有旧函数最终不同，等价于它对任一固定可实现大小的**全部**旧极大 ED 族均如此。可只测最小大小 edNumber；证明是对整族逐坐标换位。每族各取不同的名字不包含在这个等价中。
+- 非空指标的随机乘积、经典 Mathias 力迫、Hechler 以及标准最终不同力迫都给出顶元上的同一个名字，统一破坏所有旧极大 ED 族。经典 Mathias 用任意无穷储备，不等同于固定滤子上的 Mathias–Prikry。这里讨论函数图像，不是对 ω 上一般 MAD 族的否定。
+
 ### 函数、谱与拓扑
 
 - [van Douwen 族](../InfinitaryCombinatorics/MAD/VanDouwen.lean) 在无额外基数假设下构造大小为 𝔠 的两两最终不同函数族。用未使用的函数作为储备，每步处理一个无穷定义域上的部分函数。[Graphs](../InfinitaryCombinatorics/MAD/Graphs.lean) 给出真正的子类型定义域表述，并证明加入竖列后函数图像构成 MAD 当且仅当原族满足 van Douwen 条件。
@@ -698,6 +703,11 @@ The proof follows [Schrittesser, §§2–3](https://arxiv.org/pdf/1703.01806#pag
 
 - `KatetovDiagonal` deals directly with total maps. If the old small sets do not yet refute f, the image after deleting any finite union of B-members must be positive. Choose a section over an infinite orthogonal subset of this image and apply maximality of B. This gives an unremoved B-member with positive image, hence infinitely many such rows. The column argument adds one generator hitting infinitely many of those rows infinitely often. Its preimage has infinitely many infinite traces and cannot be B-small.
 - `NoKatetovTop` uses weak tightness bookkeeping: a list of at most 𝔠 target families paired with all maps still fits the schedule. No injectivity restriction on the maps, no general forcing hypothesis of Theorem 27 and no conclusion for 𝔟 < 𝔰.
+
+### Uniform destruction of maximal ED families
+
+- [EDDestruction](../InfinitaryCombinatorics/Forcing/EDDestruction.lean) gives a Boolean version of the common obstruction in [Raghavan §5, p. 14](https://dilip-raghavan.github.io/Papers/svmadfund.pdf#page=14). For a fixed name, eventual difference from all old functions is equivalent to missing **every** old maximal ED family of any one realized size. It suffices to test the minimum size edNumber by applying coordinatewise transpositions to a whole family. The equivalence does not allow a different name for each family.
+- Nonempty random products, classical Mathias, Hechler and standard eventually different forcing each have a single top-condition witness destroying all old maximal ED families. Classical Mathias allows arbitrary infinite reservoirs, unlike Mathias–Prikry over a fixed filter. These conclusions concern graphs of functions, not arbitrary MAD families on the naturals.
 
 ### Functions, spectrum and topology
 
