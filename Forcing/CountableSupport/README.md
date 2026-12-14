@@ -113,3 +113,9 @@ Run `bash verify.sh` here. Set `YESMETA_ROOT` to an existing checkout at the pin
 [MillerBranch](MillerBranch.lean) constructs the branch in the later extension. Internal induction reaches every level. Cones decide each coordinate, and a splitting extension forces a value above any given old function beyond any old threshold. [MillerLower](MillerLower.lean) applies this simultaneously to a family in a common prefix, giving 𝔡 ≥ cf(γ) in the extension for lengths of uncountable ground cofinality.
 
 [MillerBranch](MillerBranch.lean) 在较晚的扩张中构造泛型分支，通过内部归纳到达每层，再用锥限制决定坐标。对每个旧函数和每个阈值，可在更高的分裂节点取超过函数值的后继。[MillerLower](MillerLower.lean) 将其用于同一前段中的整族函数，得到在地模型中共尾数不可数的长度下，扩张满足 𝔡 ≥ cf(γ)。
+
+## Continuum criterion / 连续统判据
+
+[PrefixContinuum](PrefixContinuum.lean) uses the definable layer relation to count the union of the actual prefix power sets inside the final model. For ν = cf(γ) there, assuming ω and γ have size at most ν there, `Miller.continuum_criterion` proves 𝔡 = 𝔠 = ν iff each prefix power set of ω has final size ≤ ν. `Mathias.continuum_criterion` does the same for 𝔟 = 𝔡 = 𝔰 = 𝔠 = ν. Instantiating the classical ground ω₂ still needs preservation and the prefix size estimates.
+
+[PrefixContinuum](PrefixContinuum.lean) 用可定义的前段归属关系在终模型中计算各前段幂集之并。令 ν 为终模型中的 cf(γ)，假设其中 ω 和 γ 的大小都不超过 ν。则 Miller 迭代的 𝔡 = 𝔠 = ν 等价于每个前段的 ω 幂集在终模型中大小都 ≤ ν。Mathias 迭代的 𝔟 = 𝔡 = 𝔰 = 𝔠 = ν 也有同一判据。要得到经典地模型 ω₂ 的取值，仍需要保持性和前段大小估计。

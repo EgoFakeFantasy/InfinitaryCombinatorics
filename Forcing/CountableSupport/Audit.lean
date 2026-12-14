@@ -8,6 +8,7 @@ import MathiasSplitting
 import MathiasValues
 import MathiasExact
 import MillerLower
+import PrefixContinuum
 import Lean
 
 open InfinitaryCombinatorics.CountableSupport
@@ -45,6 +46,10 @@ open InfinitaryCombinatorics.CountableSupport
 #print axioms Miller.branch
 #print axioms Miller.unbounded
 #print axioms Miller.dominating_lower
+#print axioms continuum_iff
+#print axioms exact_dc
+#print axioms Miller.continuum_criterion
+#print axioms Mathias.continuum_criterion
 #print axioms prefix_model
 #print axioms PrefixMap.factor
 #print axioms Reads.union_of_prefixes
