@@ -670,6 +670,23 @@ example : PartitionName MadMiller.digit ∧
 
 end FiniteStemConsumers
 
+section LongLimitConsumers
+open InfinitaryCombinatorics.Forcing
+
+example {B I : Type} [CompleteBooleanAlgebra B] [LinearOrder I]
+    {P : I → Type} [∀ i, Preorder (P i)]
+    {e : ∀ i, CompleteLatticeHom (Completion (P i)) B}
+    (h : LongLimit e) (reg : Order.cof I = #I) (proper : ∀ i, ProperOnClub (P i))
+    (size : ∀ i, #(P i) ≤ 𝔠) (ch : (𝔠 : Cardinal.{0}) = ℵ₁)
+    (regular : (#I).IsRegular)
+    (fresh : ∀ i, ∃ v : ℕ → ℕ → B, PartitionName v ∧
+      ∀ w, PartitionName w → leStar v (liftName (e i) w) = ⊥) :
+    DominatingValue PartitionName PartitionName (leStar (B := B)) #I ∧
+    LongContinuumValue B #I :=
+  h.unbounded_steps reg proper size ch regular fresh
+
+end LongLimitConsumers
+
 section IteratedStemConsumers
 open InfinitaryCombinatorics.Forcing Invariants
 open InfinitaryCombinatorics.Forcing.StemIteration

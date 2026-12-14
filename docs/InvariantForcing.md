@@ -260,8 +260,14 @@ Under CH, [both Baire and slalom values](../InfinitaryCombinatorics/Forcing/Smal
 [LongReading](../InfinitaryCombinatorics/Forcing/LongReading.lean) treats nested complete embeddings whose ranges have dense union. With uncountable cofinality ν and the ν-chain condition, every list of fewer than ν real names comes from a common stage. [LongValues](../InfinitaryCombinatorics/Forcing/LongValues.lean) computes 𝔡, 𝔟 and 𝔰 separately when ν equals the size of the index order, using the respective earlier upper families and later real hypotheses. [LongContinuum](../InfinitaryCombinatorics/Forcing/LongContinuum.lean) lifts local covers and obtains distinct names from the diagonal lower bound on domination.
 若嵌套的完备嵌入像之并稠密，共尾数 ν 不可数且满足 ν 链条件，则少于 ν 个实数名称能在同一阶段读取。当指标集大小等于 ν 时，分别利用相应的早期上界族与后期新增实数计算 𝔡、𝔟 和 𝔰。局部覆盖给出连续统上界，支配数的对角下界提供互异名称。
 
-[Miller](../InfinitaryCombinatorics/Forcing/MadMillerBranch.lean) adds an unbounded branch. [Classical Mathias](../InfinitaryCombinatorics/Forcing/MathiasReal.lean) adds an infinite set unsplit by any ground set and a real dominating every ground function. The long-limit results are conditional. Applying them to countable support iterations still requires the actual system, its chain condition, the preservation arguments and lifting the successor results over intermediate names.
-Miller 加入无界分支，经典 Mathias 加入不被任何旧集合分裂的无限集和支配所有旧函数的实数。长极限定理目前保留条件。具体可数支撑迭代仍需构造系统、证明链条件和保持性，并将后继步结论提升到中间名称。
+[Countable supports](../InfinitaryCombinatorics/Forcing/LongSupport.lean) give the [κ-chain condition](../InfinitaryCombinatorics/Forcing/LongChain.lean) for nested complete embeddings indexed by regular κ > ℵ₁ with earlier orders of size < κ. Every cut above a support must contain the Boolean value of the condition. Press down at points of cofinality ω₁ and thin again to a fixed reduction. [Preservation of ℵ₁](../InfinitaryCombinatorics/Forcing/LongPreservation.lean) follows by reading a putative enumeration at one proper stage.
+设 κ > ℵ₁ 正则，较早偏序大小均小于 κ，完备嵌入嵌套。若每个条件的布尔值属于其可数支撑以上的每个截断，则在共尾数为 ω₁ 的点上压低，再固定共同约化条件，得到 κ 链条件。将假想的可数枚举读回某一 proper 阶段，即得到 ℵ₁ 保持。
+
+[Exact limit values](../InfinitaryCombinatorics/Forcing/LongExact.lean) under ground CH and proper earlier orders of size ≤ ℵ₁ require witnesses over **all names of each earlier stage**. Unbounded reals give 𝔡 = 𝔠 = κ, dominating reals additionally give 𝔟 = κ, and unsplit sets give 𝔰 = κ independently.
+在基模型 CH、早期偏序 proper 且大小至多 ℵ₁ 的条件下，见证必须针对每个早期阶段的**全部名称**。无界实数给出 𝔡 = 𝔠 = κ，支配实数还给出 𝔟 = κ，不被分裂的无限集单独给出 𝔰 = κ。
+
+[Miller](../InfinitaryCombinatorics/Forcing/MadMillerBranch.lean) adds an unbounded branch. [Classical Mathias](../InfinitaryCombinatorics/Forcing/MathiasReal.lean) adds an infinite set unsplit by any ground set and a real dominating every ground function. The long-limit results are conditional. Applying them to countable support iterations still requires the actual system, the support and size estimates, properness of earlier stages and lifting the successor results over intermediate names.
+Miller 加入无界分支，经典 Mathias 加入不被任何旧集合分裂的无限集和支配所有旧函数的实数。长极限定理目前保留条件。具体可数支撑迭代仍需构造系统、验证支撑与大小估计、早期阶段的 proper 性，并将后继步结论提升到中间名称。
 
 ## Finite support Hechler and ED iterations · Hechler 与 ED 有限支撑迭代
 
@@ -411,6 +417,6 @@ For any ground width h tending to infinity, [conditions](../InfinitaryCombinator
 
 1. Boolean name estimates → a verified interpretation in the chosen extension semantics → value tables with matching lower and upper bounds. 布尔值估计在指定模型接口下需要解释定理。
 2. Relate the Boolean comparison to forcing names for general quotient posets. Countable support preservation requires separate fusion or properness arguments. 仍需接通一般商偏序名称的解释，并另证可数支撑保持。
-3. Laver, Miller, Mathias, Silver and anti-localization forcings need constructions and model calculations. Sacks, Hechler, localization and ED iterations still require value calculations. 单步 Sacks 力迫的结果不涵盖可数支撑迭代，以上分离模型仍待完成。
+3. Concrete countable support models for Sacks, Miller and Mathias still need iteration proofs. The finite support Hechler and ED calculations above do not supply them. Sacks、Miller 与 Mathias 的具体可数支撑模型仍需迭代证明。上文 Hechler 和 ED 的计算采用有限支撑。
 4. Multi-dimensional iterations and simultaneous separation require coherent embeddings and support control. Cichoń’s maximum has additional route-specific hypotheses. 多维迭代、同步分离和现代论文的完整压力测试仍待开展。
 5. The reverse tower comparison is reserved for a separate cofinality spectrum development. 𝔭 = 𝔱 的逆向证明与 CSP 留到最后。
