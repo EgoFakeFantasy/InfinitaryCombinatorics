@@ -39,6 +39,18 @@
 `dominating_le_of_reduction` 对任意约化证明 MAD 族大小至少 𝔡，单独处理沿枝标签有界的情形。
 因此 `of_lt_d` 在任意 Boolean 部分排除大小小于 𝔡 的 MAD 被单次 Miller 破坏。此界不要求 tight。
 
+### Miller 破坏的三个判据
+
+[Brendle–Yatabe (2005)，定理 2.4.6(i)、(v)、(vi)](https://www.matmor.unam.mx/~michael/preprints_files/brendle_yatabe.pdf#page=15)；
+[Chodounský–Guzmán (2021)，命题 21](https://www.matmor.unam.mx/~oguzman/MAD%20survey.pdf#page=9)。
+对 ℕ 上的可容许理想，`Forcing.MadMiller` 证明以下三者等价：
+单次 Miller 在某个非零部分破坏理想；理想 ≤K tr(Kσ)；每个加入无界实数的非平凡完备 Boolean 代数均在顶元破坏它。
+`digit_unbounded` 证明实际树偏序有这样的无界名。
+反向 `from_unbounded` 还保留同一局部条件，收集该名所有初段的标签。
+`trace_avoidance` 若失败，沿递降非零条件逐次决定一个坐标、一个超过固定界的晚坐标和一个高分初段，
+得到违背地模最终界的地模路径。没有假设递降列有非零下界。
+`mad_iff_trace` 在原生成理想上给出单次 Miller 不可毁的充要条件。范围是本库 `Type` 中的集合大小 Boolean 代数与名字，并非任意类力迫。
+
 ### 函数、谱与拓扑
 
 - [van Douwen 族](../InfinitaryCombinatorics/MAD/VanDouwen.lean) 在无额外基数假设下构造大小为 𝔠 的两两最终不同函数族。用未使用的函数作为储备，每步处理一个无穷定义域上的部分函数。[Graphs](../InfinitaryCombinatorics/MAD/Graphs.lean) 给出真正的子类型定义域表述，并证明加入竖列后函数图像构成 MAD 当且仅当原族满足 van Douwen 条件。
@@ -85,6 +97,19 @@ at once, then alternates marks and infinite splitting in the remaining cones. Re
 ⇒ I ≤K tr(Kσ). `dominating_le_of_reduction` works for any reduction, treating bounded ranges of labels separately.
 Consequently `of_lt_d` rules out destruction of MAD families smaller than 𝔡 on any nonzero Boolean part
 of one Miller forcing; no tightness assumption is needed.
+
+### Three tests for Miller destruction
+
+[Brendle–Yatabe (2005), Theorem 2.4.6(i), (v), (vi)](https://www.matmor.unam.mx/~michael/preprints_files/brendle_yatabe.pdf#page=15);
+[Chodounský–Guzmán (2021), Proposition 21](https://www.matmor.unam.mx/~oguzman/MAD%20survey.pdf#page=9).
+For an admissible ideal on ℕ, `Forcing.MadMiller` identifies three conditions: destruction on a nonzero Miller part,
+Katětov reducibility to tr(Kσ), and destruction at the top of every nontrivial complete Boolean algebra adding
+an unbounded real. `digit_unbounded` supplies that name in the actual tree order.
+Conversely `from_unbounded` retains the same local condition, reporting the labels of all prefixes of the name.
+Failure of `trace_avoidance` would decide, along decreasing nonzero conditions, successive digits, late overshoots
+and high-scoring prefixes, producing a ground path violating its ground eventual bound. No nonzero lower bound of
+this chain is assumed. `mad_iff_trace` gives the biconditional for the original generated ideal. The interface uses
+set-sized Boolean algebras and names in the project's `Type`, not class forcing.
 
 ### Functions, spectrum and topology
 
