@@ -310,6 +310,20 @@ Eisworth《The Pseudopower Dichotomy》定理 3.3.1：`EventuallyGammaClosed.upg
 `star_iff_bounding_projection` 给出 2.15：每个共尾集可抽取序型 θ 的强增列、
 模理想投影性质、存在模理想几乎处处共尾度至少 θ 的精确上界，三者等价。
 
+### 限制生成元与小谱上的光滑系统
+
+[Abraham–Magidor §6](https://www.winterschool.eu/files/3-Cardinal_Arithmetic.pdf)
+与 [Eisworth §2.1](https://arxiv.org/abs/2101.12687) 的生成元采用同一个阈值理想等式。
+`completeOn_image_iff` 在支撑上只要 |S| < b(g i) 即保留 σ 完备谱，允许 g 重复坐标。
+`below_image_iff`、`Generates.comap` 与 `closed_preimage` 分别给出阈值、生成元与闭性的限制。
+
+对渐进列 a 和任意清单 b : X → pcf(a)，若 |X| < 每个 a(i)，
+`smooth_enlargement` 把两列并在同一渐进乘积里且不改变谱。
+`smooth_labels` 同时在原列上取两类标签的光滑生成元；同值标签共享生成元，
+成员关系 i ∈ B(x) 等价于 B(a(i)) ⊆ B(x)。
+`smooth_generators_for` 只保留所需标签，`SmoothOn.reindex` 可再任意限制。
+这不假定整个 pcf(a) 渐进，也不声称给出了初等子模型内部的同时覆盖或同一系统的闭性。
+
 ## cov–pp 定理
 
 令 λ = |X|。`covSize X κ θ σ` 表示 cov(λ,κ⁺,θ⁺,σ)。覆盖族成员大小至多 κ，每个大小至多 θ 的目标集都包含于少于 σ 个成员的并。对于 ℵ₀ < σ ≤ θ ≤ κ < λ 且 σ 正则，[CovPP](../InfinitaryCombinatorics/PCF/CovPP.lean) 的 `cov_pp` 证明

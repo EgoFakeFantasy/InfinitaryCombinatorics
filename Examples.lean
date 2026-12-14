@@ -852,6 +852,21 @@ example {I : Type w} {J : PcfProject.Ideal I} {θ κ : Cardinal.{w}}
 
 end StrongStarExample
 
+section SmoothLabelsExample
+open PCF
+universe w
+
+example {I X : Type w} {a : I → Cardinal.{w}} {b : X → Cardinal.{w}}
+    (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i) (hx : ∀ i, #X < a i)
+    (hb : ∀ x, Possible a (b x)) :
+    ∃ B, SmoothOn a b B ∧ ∀ s : Set I,
+      SmoothOn (fun i : s => a i.val) b (fun x => Subtype.val ⁻¹' B x) := by
+  obtain ⟨B,h,_⟩ := smooth_generators_for hr hp hx hb
+  exact ⟨B,h,fun s => h.reindex Subtype.val id hr
+    (fun i => (mk_set_le s).trans_lt (hp i.val))⟩
+
+end SmoothLabelsExample
+
 section SimultaneousReduction
 open PCF PcfProject
 universe w₁₅

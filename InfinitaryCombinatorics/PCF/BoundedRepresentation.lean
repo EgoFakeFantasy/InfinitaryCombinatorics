@@ -1,5 +1,6 @@
 import InfinitaryCombinatorics.PCF.SingularScales
 import InfinitaryCombinatorics.PCF.GammaRows
+import InfinitaryCombinatorics.PCF.SmoothLabels
 
 /-!
 # Representations modulo the bounded ideal
@@ -41,18 +42,7 @@ be injective. -/
 theorem onSupport_image_iff (g : I → X) (hr : ∀ x, (b x).IsRegular)
     (hp : ∀ x, #I < b x) (S : Set I) :
     OnSupport b (g '' S) τ ↔ OnSupport (b ∘ g) S τ := by
-  rw [← possible_restrict_iff hr,← possible_restrict_iff (a := b ∘ g) (fun i => hr (g i))]
-  constructor
-  · intro h
-    refine possible_of_possible (fun i : S => hr (g i.val))
-      (fun i => (mk_image_le.trans (mk_set_le S)).trans_lt (hp (g i.val))) ?_ h
-    rintro ⟨_,i,hi,rfl⟩
-    exact possible_coordinate _ (fun j : S => hr (g j.val)) ⟨i,hi⟩
-  intro h
-  exact possible_of_possible (fun x : g '' S => hr x.val)
-    (fun x => (mk_set_le S).trans_lt (hp x.val))
-    (fun i : S => possible_coordinate _ (fun x : g '' S => hr x.val)
-      ⟨g i.val,mem_image_of_mem g i.property⟩) h
+  exact onSupport_image_local g hr S (fun i _ => (mk_set_le S).trans_lt (hp (g i)))
 
 /-- The column selection argument for finite rows. The output remains
 positive for every large subset, not just the first selected one. -/
