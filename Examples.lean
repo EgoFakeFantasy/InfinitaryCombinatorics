@@ -691,6 +691,20 @@ example : ∃ C : Presentation κ.ord.ToType (· ≠ ·), C.ContinuumValue ∧
 
 end IteratedStemConsumers
 
+section EDIterationConsumers
+open InfinitaryCombinatorics.Forcing Invariants
+open InfinitaryCombinatorics.Forcing.StemIteration
+
+example {κ : Cardinal.{0}} (reg : κ.IsRegular) (big : ℵ₁ < κ) (pow : κ ^ ℵ₀ = κ)
+    (b : boundingNumber = ℵ₁) :
+    ∃ C : Presentation κ.ord.ToType (· ≠ ·), C.ContinuumValue ∧
+      BoundingValue PartitionName PartitionName (leStar (B := C.Algebra)) ℵ₁ ∧
+      DominatingValue PartitionName PartitionName (leStar (B := C.Algebra)) κ := by
+  obtain ⟨C,c,low,shared,_⟩ := ed_separation reg big pow b
+  exact ⟨C,c,low,shared.1⟩
+
+end EDIterationConsumers
+
 section FrechetKnasterConsumers
 open InfinitaryCombinatorics.Forcing
 
