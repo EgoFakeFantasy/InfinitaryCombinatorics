@@ -13,6 +13,7 @@ import DensePrefixes
 import OmegaTwo
 import Separative
 import RowSeparative
+import LimitBasis
 import Lean
 
 open InfinitaryCombinatorics.CountableSupport
@@ -76,6 +77,13 @@ open InfinitaryCombinatorics.CountableSupport
 #print axioms Miller.sepFactor
 #print axioms Mathias.sepFactor
 #print axioms row_separative
+#print axioms small_refiners
+#print axioms small_traces
+#print axioms bounded_basis
+#print axioms trace_master
+#print axioms make_trace
+#print axioms trace_compare
+#print axioms limit_basis
 #print axioms prefix_model
 #print axioms PrefixMap.factor
 #print axioms Reads.union_of_prefixes
