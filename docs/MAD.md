@@ -19,6 +19,12 @@
 2. [Escape](../InfinitaryCombinatorics/MAD/Escape.lean) 在无穷交迹少于 𝔞 时抽取正交子集。[Tight](../InfinitaryCombinatorics/MAD/Tight.lean) 在 𝔟 以下用一个共同上界同时对角化。
 3. [块分裂](../InfinitaryCombinatorics/MAD/BlockSplitting.lean) 与 [正分裂](../InfinitaryCombinatorics/MAD/PositiveSplitting.lean) 给出长度 𝔰 的统一分裂序列。[新分支](../InfinitaryCombinatorics/MAD/SplitBranch.lean) 使用每个旧成员至多排除一条分支的事实。[正对角集](../InfinitaryCombinatorics/MAD/PositiveDiagonal.lean)、[指标上界](../InfinitaryCombinatorics/MAD/SplitCofinality.lean) 和 [早期迹计数](../InfinitaryCombinatorics/MAD/EarlyTraces.lean) 使 [node_escape](../InfinitaryCombinatorics/MAD/NodeEscape.lean) 得到新的正交成员和未用节点。最后一步用到 𝔰 ≤ 𝔞，未覆盖 𝔞 < 𝔰 < ℵω。
 
+### 基树与全称超空间判据
+
+- [BaseTree](../InfinitaryCombinatorics/MAD/BaseTree.lean) 依赖 `BaseTreeWidth`。`IsBase` 在 ([ω]^ω, ⊆*) 上按 𝔥 的初始序数分层。每层是极大反链，沿树严格模有限递减；`IsBase.ancestor_order` 识别一个节点的**全部**严格前驱，次序型正好是它的层号。每个节点有 𝔠 个直接后继，全树稠密。
+- `routing` → `split_requirement` → `exists_refining`：给定任意 𝔥 列稠密集，第 i 层的每个成员都模有限包含于第 i 个稠密集的某个成员。稠密集不必向下封闭。这里没有假定 𝔥 = 𝔠，得到 [Hrušák 等，定理 4.1](https://www.matmor.unam.mx/~michael/reprints_files/pseudocompactness_of_hyperspaces.pdf#page=5) 的 Balcar–Pelant–Simon 基树定理，参照 [Balcar–Doucha–Hrušák 定理 2.1](https://arxiv.org/pdf/1211.3350#page=4)；不含一般偏序类。
+- `fa_iff_cofinal`、`fa_iff_cardinal`、`all_hyperspaces_iff_cofinal`、`all_hyperspaces_iff_cardinal` 接上 [Guzmán 等，定理 2.4(c)](https://arxiv.org/pdf/2004.08760v1#page=4) 和 [Corral–Rodrigues，推论 16(7)](https://arxiv.org/pdf/2309.03405v2#page=15)。每个 MAD 的 Ψ 超空间伪紧，当且仅当 𝔥 = 𝔠 且**每棵**基树有共尾分支；也当且仅当 𝔥 = 𝔠 且每棵基树有势为 𝔠 的分支。分支定义为包含极大的链，不只是一个有穷相交性质的族。
+
 ### 分配数与宽反链
 
 - [BaseTreeWidth](../InfinitaryCombinatorics/MAD/BaseTreeWidth.lean) 复用 `PsiForcingAxiom`、`PositiveDiagonal` 与 `Invariants.Cofinality`。对 ([ω]^ω, ⊆*)，`splitting_rows` → `wide_rows` → `allocation`：𝔥 行极大反链，每个无限集都与同一行内 𝔠 个成员无限交。每个无限集的 𝔠 种颜色在该行各取一个成员，所有配对所取成员两两不同。只用 𝔥 的正则性，不假定 𝔠 正则。参看 [Balcar–Doucha–Hrušák 定理 2.1 的宽度步骤](https://arxiv.org/pdf/1211.3350#page=4)；这里不要求这些行本身构成树。
@@ -59,6 +65,12 @@ Import `InfinitaryCombinatorics` and open `InfinitaryCombinatorics.MADTheory`. S
 [Bookkeeping](../InfinitaryCombinatorics/MAD/Bookkeeping.lean) schedules persistent requirements on the initial ordinal of 𝔠 and preserves pairwise constraints even for singular 𝔠. [Escape](../InfinitaryCombinatorics/MAD/Escape.lean) extracts an orthogonal subset from a positive set with fewer than 𝔞 infinite traces. Below 𝔟 one common bound supports simultaneous diagonalization.
 
 For 𝔰 ≤ 𝔞, use a sequence of 𝔰 positive splitters. Each old member rules out at most one branch. Along a fresh branch, take a positive diagonal and bound the countably many indices below 𝔰. Counting earlier traces leaves fewer than 𝔰, hence fewer than 𝔞. [NodeEscape](../InfinitaryCombinatorics/MAD/NodeEscape.lean) produces an orthogonal member with a fresh label. The argument leaves 𝔞 < 𝔰 < ℵω untreated.
+
+### Base trees and the universal hyperspace criterion
+
+- [BaseTree](../InfinitaryCombinatorics/MAD/BaseTree.lean) builds on `BaseTreeWidth`. `IsBase` is indexed by the initial ordinal of 𝔥. Each level is a maximal antichain, the order is strict reverse mod-finite containment, each node has 𝔠 immediate successors and the union is dense. `IsBase.ancestor_order` identifies **all** strict predecessors with the initial segment below the node's level.
+- `routing` → `split_requirement` → `exists_refining` builds such a tree refining 𝔥 prescribed dense sets: each node at level i refines a condition of the i-th set. These sets need not be downward closed. This is the Balcar–Pelant–Simon theorem for ([ω]^ω, ⊆*), [Hrušák et al., Theorem 4.1](https://www.matmor.unam.mx/~michael/reprints_files/pseudocompactness_of_hyperspaces.pdf#page=5), using the method of [Balcar–Doucha–Hrušák, Theorem 2.1](https://arxiv.org/pdf/1211.3350#page=4). No assumption 𝔥 = 𝔠; no claim about general partial orders.
+- `fa_iff_cofinal`, `fa_iff_cardinal`, `all_hyperspaces_iff_cofinal` and `all_hyperspaces_iff_cardinal` supply [Guzmán et al., Theorem 2.4(c)](https://arxiv.org/pdf/2004.08760v1#page=4) and [Corral–Rodrigues, Corollary 16(7)](https://arxiv.org/pdf/2309.03405v2#page=15). Universal pseudocompactness of the Vietoris hyperspaces is equivalent to 𝔥 = 𝔠 and a cofinal branch in **every** base tree. Equivalently require 𝔥 = 𝔠 and a branch of size 𝔠 in every such tree. Branches are inclusion-maximal chains, not just centered families.
 
 ### Distributivity and wide antichains
 

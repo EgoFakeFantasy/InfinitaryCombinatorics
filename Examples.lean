@@ -350,6 +350,30 @@ example (h : distributivityNumber < 𝔠) :
 
 end WideAntichainConsumers
 
+section BaseTreeConsumers
+open BaseTree Invariants TBE TBE.PsiSpace
+
+example (D : Rows) (hd : ∀ i, ModFinDense (D i)) :
+    ∃ T : Rows, IsBase T ∧ ∀ i, ∀ x ∈ T i, ∃ b ∈ D i, AlmostSubset x b := by
+  obtain ⟨T,ht,h⟩ := exists_refining D hd
+  exact ⟨T,ht,fun i _ hx => (h i hx).2⟩
+
+example {T : Rows} (ht : IsBase T) {i j : Height} {y : Set ℕ} (hij : i < j) (hy : y ∈ T j) :
+    ∃! x, x ∈ T i ∧ AlmostSubset y x :=
+  ht.predecessor hij hy
+
+example :
+    (∀ M : Set (Set ℕ), MAD M → Pseudocompact (Exp (PsiSpace M))) ↔
+    distributivityNumber = 𝔠 ∧ ∀ T : Rows, IsBase T → ∃ C, IsBranch T C ∧ #C = 𝔠 :=
+  all_hyperspaces_iff_cardinal
+
+example {T : Rows} (ht : IsBase T) (h : ¬ ∃ C, IsBranch T C ∧ Cofinal T C) :
+    ∃ M : Set (Set ℕ), MAD M ∧ #M = 𝔠 ∧ ¬ Pseudocompact (Exp (PsiSpace M)) := by
+  by_contra! hn
+  exact h ((fa_iff_cofinal.mp (continuum_FA_iff.mpr (large_hyperspaces_iff.mp hn))).2 T ht)
+
+end BaseTreeConsumers
+
 section MadConstructions
 open MADTheory Invariants
 

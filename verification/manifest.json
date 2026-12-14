@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-12-14T07:39:55.5325209Z",
+  "checked_at_utc": "2026-12-14T07:52:19.2852431Z",
   "lean_toolchain": "leanprover/lean4:v4.30.0",
   "mathlib_revision": "c5ea00351c28e24afc9f0f84379aa41082b1188f",
   "build": "passed",
@@ -7,9 +7,9 @@
   "unfolded_R0_statements": "passed",
   "formalization_statements": "passed",
   "axiom_audit": "passed",
-  "declarations": 5099,
-  "theorem_constants": 3686,
-  "library_modules": 368,
+  "declarations": 5138,
+  "theorem_constants": 3712,
+  "library_modules": 369,
   "permitted_axioms": [
     "propext",
     "Classical.choice",
@@ -19,12 +19,12 @@
   "whitespace_scan": "passed",
   "module_coverage": "passed",
   "base_import_isolation": "passed",
-  "base_modules": 291,
+  "base_modules": 292,
   "R0_snapshot_hashes": "unchanged",
   "source_hashes": [
     {
       "path": "Audit.lean",
-      "sha256": "49e70462716b195168c1ef1606c391b91f85534ef9f692a5df1fd9b35279308e"
+      "sha256": "691fba2d7e2dff2d93988f75c0dad6057c74388b98ef18d0fd2c0f3d3bee77a6"
     },
     {
       "path": "CheckFormalizations.lean",
@@ -32,7 +32,7 @@
     },
     {
       "path": "Examples.lean",
-      "sha256": "32151ad47699129296e75766cb38f88f8034fea302e2eb72ee2263749b3b184e"
+      "sha256": "f1f9356c12f9874a29c114696907b9816f73a18e17ed6a496615c1b2a48c4d5c"
     },
     {
       "path": "Formalizations.lean",
@@ -164,7 +164,7 @@
     },
     {
       "path": "InfinitaryCombinatorics.lean",
-      "sha256": "a85cfa4c5f38551df2fbb4898f84c4b62be8c468a7845928fb22b45a415fa047"
+      "sha256": "44c2bb8481cc48c38b890696bb86905a9acdd9100015a7417ea1b76a1fb847c3"
     },
     {
       "path": "InfinitaryCombinatorics/AlmostContainment.lean",
@@ -797,6 +797,10 @@
     {
       "path": "InfinitaryCombinatorics/MAD/Abundance.lean",
       "sha256": "cd1c109142ccc5b8ab659806b831b4ffcf722e971dc290af37ec9f1db8b4bee7"
+    },
+    {
+      "path": "InfinitaryCombinatorics/MAD/BaseTree.lean",
+      "sha256": "ca5600d7a858c64a58eea21aa077f0bf46b4d9be39e960fe6ee067960e485e17"
     },
     {
       "path": "InfinitaryCombinatorics/MAD/BaseTreeWidth.lean",
