@@ -254,3 +254,9 @@ Under ground CH, `Miller.prefix_values` proves 𝔟 = 𝔰 = 𝔯 = 𝔡 = 𝔠 
 [MillerBase](MillerBase.lean) uses a family of infinite subsets that decides every real, admits common refinements past any finite bound, and has lower bounds modulo finite for countable subfamilies. The interval cutter gives arbitrarily late gaps for the fusion argument. It does not require a rapid ultrafilter. [MillerPPoint](MillerPPoint.lean) uses YesMetaZFC’s `proper_set_cover_l` for new countable subfamilies. Given such a ground base, its check image is still a P-point base after a Miller step, at successors where it survived the preceding row, and at uncountable-cofinality limits with cofinally many good rows.
 
 [MillerBase](MillerBase.lean) 使用由无限集组成的基，要求它能判定任意实数，任意两个成员在任意有限界以上都有共同细化，且可数子族有模有限下界。区间分裂引理提供融合所需的任意晚的空隙，无需假设超滤子是 rapid。[MillerPPoint](MillerPPoint.lean) 用 YesMetaZFC 的 `proper_set_cover_l` 覆盖扩张中的可数子族。给定这样的地模型基，其检查像在 Miller 单步后仍为 P 点基。若它在前一阶段得到保持，则在后继阶段也得到保持。对地模型共尾性不可数的极限，只需共尾多个较早阶段保持该基。
+
+## A ground P-point under CH / CH 下的地模型 P 点
+
+[CountableTower](CountableTower.lean) constructs an infinite pseudointersection for a countable chain modulo finite. [CHTower](CHTower.lean) uses YesMetaZFC’s internal recursion to decide an enumeration of all reals along ω₁. [CHPPoint](CHPPoint.lean) bounds the indices of every countable subfamily by regularity. The upward closure modulo finite gives the required base. [PPointSentence](PPointSentence.lean) proves the membership-language implication `Values.derives_chBase` in Project ZFC. This supplies the initial base for Miller preservation. Preservation at limits of countable cofinality remains open in this development.
+
+[CountableTower](CountableTower.lean) 为模有限可数链构造无限伪交。[CHTower](CHTower.lean) 用 YesMetaZFC 的内部递归沿 ω₁ 依次判定枚举中的每个实数。[CHPPoint](CHPPoint.lean) 用正则性给出每个可数子族的指标上界，再取模有限向上闭包得到所需的基。[PPointSentence](PPointSentence.lean) 在 Project ZFC 中证明了成员关系语言的蕴涵 `Values.derives_chBase`。这给出了 Miller 保持证明的初始基。可数共尾极限处的保持仍待证明。

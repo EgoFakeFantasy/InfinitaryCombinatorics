@@ -11,6 +11,7 @@ pin=$(awk -F'"' '/^rev = / {print $2}' lakefile.toml)
 lib="$upstream/.lake/build/lib/lean"
 if [[ ! -f "$lib/YesMetaZFC/Model/Forcing/Iteration/Proper/Extension.olean" ||
       ! -f "$lib/YesMetaZFC/SetTheory/Card/Cofinality/OmegaAddition.olean" || \
+      ! -f "$lib/YesMetaZFC/SetTheory/Card/Cofinality/RangeBound.olean" ||
       ! -f "$lib/YesMetaZFC/SetTheory/Ord/FirstCrossing.olean" ||
       ! -f "$lib/YesMetaZFC/Model/Forcing/TwoStep/Generic/Recovery.olean" ||
       ! -f "$lib/YesMetaZFC/Model/Forcing/TwoStep/FactorExtension.olean" ||
@@ -42,7 +43,7 @@ for module in SupportBound NamedStep RealTrace Reading CountableSupport CohenChe
     MillerBounds MillerUnbounded SuccessorOver MillerSuccessor UnboundedLimit MillerCuts \
     OmegaSplit MillerRowMarks MillerRowFusion MillerOmegaSplit OmegaSplitLimit \
     MillerThinFusion MillerPrediction MillerFan MillerPreference MillerSpacing MillerHomogeneous MillerReaping \
-    MillerBase MillerPPoint; do
+    MillerBase MillerPPoint CountableTower CHTower CHPPoint PPointSentence; do
   lean -o "$out/$module.olean" "$module.lean"
 done
 lean Audit.lean

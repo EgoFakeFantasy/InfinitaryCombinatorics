@@ -26,6 +26,7 @@ import MillerCuts
 import OmegaSplitLimit
 import MillerReaping
 import MillerPPoint
+import PPointSentence
 import Lean
 
 open InfinitaryCombinatorics.CountableSupport
@@ -179,6 +180,10 @@ open InfinitaryCombinatorics.CountableSupport
 #print axioms Miller.preserve_pbase
 #print axioms Miller.pbase_successor
 #print axioms pbase_limit
+#print axioms Mathias.countable_tower
+#print axioms PPoint.tower
+#print axioms PPoint.of_ch
+#print axioms Values.derives_chBase
 #print axioms prefix_model
 #print axioms PrefixMap.factor
 #print axioms Reads.union_of_prefixes
