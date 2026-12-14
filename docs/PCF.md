@@ -324,6 +324,19 @@ Eisworth《The Pseudopower Dichotomy》定理 3.3.1：`EventuallyGammaClosed.upg
 `smooth_generators_for` 只保留所需标签，`SmoothOn.reindex` 可再任意限制。
 这不假定整个 pcf(a) 渐进，也不声称给出了初等子模型内部的同时覆盖或同一系统的闭性。
 
+### 光滑生成元的截尾与端点
+
+沿用 [Eisworth §2.1](https://arxiv.org/abs/2101.12687) 的传递性定义。
+`Generates.extend_support` 将生成元从支撑 S 原样推回原乘积，要求 S 的补集在该标签的下阈值理想中小。
+据此，`smooth_of_finite_initial` 只要求 ≤ |X| 的坐标**取值**有穷多种，不限制它们的重复次数。
+对低标签用整个初段，对高标签在删去初段后的乘积上用光滑生成元，两部分支撑不交。
+这包含 `smooth_endpoint` 的 |X| = min(a) 情形。
+
+`smooth_spectral_set` 允许直接使用高一层的基数集合 Λ，大小条件是 |Λ| ≤ lift(σ)，
+其中 ≤ σ 的坐标取值有穷。若 ≤ 2^|I| 的坐标取值有穷，`smooth_full_spectrum`
+便同时对整个 pcf(a) 的标签在 **a 上** 给出光滑生成元。例子允许 2^|I| = min(a)。
+结论既不要求把整个谱当作渐进乘积，也不包括无条件的全谱光滑或闭且光滑生成元。
+
 ## cov–pp 定理
 
 令 λ = |X|。`covSize X κ θ σ` 表示 cov(λ,κ⁺,θ⁺,σ)。覆盖族成员大小至多 κ，每个大小至多 θ 的目标集都包含于少于 σ 个成员的并。对于 ℵ₀ < σ ≤ θ ≤ κ < λ 且 σ 正则，[CovPP](../InfinitaryCombinatorics/PCF/CovPP.lean) 的 `cov_pp` 证明

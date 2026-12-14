@@ -867,6 +867,24 @@ example {I X : Type w} {a : I → Cardinal.{w}} {b : X → Cardinal.{w}}
 
 end SmoothLabelsExample
 
+section SmoothTailExample
+open PCF
+universe w
+
+example {I : Type w} {a : I → Cardinal.{w}} (hr : ∀ i, (a i).IsRegular)
+    (hp : ∀ i, #I < a i) (h : ∀ i, 2 ^ #I ≤ a i) :
+    ∃ B : {τ // Possible a τ} → Set I,
+      (∀ x, Generates a x.val (B x)) ∧
+      (∀ x y i, i ∈ B x → a i = y.val → B y ⊆ B x) := by
+  have hl : (range a ∩ Iic (2 ^ #I)).Finite := by
+    apply (Set.finite_singleton (2 ^ #I)).subset
+    rintro _ ⟨⟨i,rfl⟩,hi⟩
+    exact mem_singleton_iff.mpr (le_antisymm hi (h i))
+  obtain ⟨B,hg,ht,_⟩ := smooth_full_spectrum hr hp hl
+  exact ⟨B,hg,ht⟩
+
+end SmoothTailExample
+
 section SimultaneousReduction
 open PCF PcfProject
 universe w₁₅

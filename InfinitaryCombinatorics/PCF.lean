@@ -17,6 +17,7 @@ import InfinitaryCombinatorics.PCF.GammaStrict
 import InfinitaryCombinatorics.PCF.GammaContinuity
 import InfinitaryCombinatorics.PCF.CompleteSpectrum
 import InfinitaryCombinatorics.PCF.SmoothLabels
+import InfinitaryCombinatorics.PCF.SmoothTails
 import InfinitaryCombinatorics.PCF.GammaInaccessibility
 import InfinitaryCombinatorics.PCF.StrictCovPP
 import InfinitaryCombinatorics.PCF.StrictCoverSpectrum
