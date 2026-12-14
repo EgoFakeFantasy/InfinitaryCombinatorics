@@ -14,6 +14,7 @@ import InfinitaryCombinatorics.Forcing.Closed
 import InfinitaryCombinatorics.Forcing.CohenLocalization
 import InfinitaryCombinatorics.Forcing.CenteredCapture
 import InfinitaryCombinatorics.Forcing.RandomMad
+import InfinitaryCombinatorics.MAD.ShelahStepransExtension
 import InfinitaryCombinatorics.Forcing.CohenMad
 import InfinitaryCombinatorics.Forcing.CohenRelative
 import InfinitaryCombinatorics.Forcing.Iteration

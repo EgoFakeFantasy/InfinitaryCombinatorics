@@ -25,6 +25,10 @@
 - `MAD/ShelahSteprans`：`SetIdeal.FinPositive` 要求对每个小集有一整块与之不交。`ShelahSteprans.select_nat` 的有限打包给出 `simultaneous`，即对任意可数多行，**同一**小集逐行包含无穷多块。经单点块与 `ss_iff_generated` 得到 `SS.tight`、`SS.mad`（还需无穷 AD）。
 - `Forcing/RandomMad`：`Random.finite_cut` → `hitTests_positive` → `simultaneous_small`。对任意有限测度、非零布尔条件及可数多正集名字，找同一旧小集，在原条件下与各名字交无穷；不要求独立性。`mad_below_of_ss` 排除任何条件下的新正交无穷集，`ground_mad_of_ss` 同时给出 AD 与极大性。`Cohen.preserves_ss_mad` 复用 tight 保持。均不声明新模型中的最小基数。
 
+### 从指定的 AD 族扩张到 Shelah–Steprāns MAD
+
+`MAD/ShelahStepransExtension.lean`：[Brendle–Guzmán–Hrušák–Raghavan 命题 45](https://arxiv.org/pdf/2206.14936#page=15)。`ss_escape` 把有限集提升的正族无重复枚举；避开每个旧成员的块指标构成中心族，故 < 𝔭 个约束时可选无穷多个不同块，其整并与所有旧成员几乎不交。`ss_extension` 在 𝔭=𝔠 下扩张任意大小 < 𝔠 的无限 AD 族。每个正块族都有一个实际成员包含其中无穷多块且不超出其并，故同一 MAD 完全可分、大小为 𝔠。例子直接接入 Random 保持；不据此声称 raving。
+
 ### 函数、谱与拓扑
 
 - [van Douwen 族](../InfinitaryCombinatorics/MAD/VanDouwen.lean) 在无额外基数假设下构造大小为 𝔠 的两两最终不同函数族。用未使用的函数作为储备，每步处理一个无穷定义域上的部分函数。[Graphs](../InfinitaryCombinatorics/MAD/Graphs.lean) 给出真正的子类型定义域表述，并证明加入竖列后函数图像构成 MAD 当且仅当原族满足 van Douwen 条件。
@@ -53,6 +57,10 @@ For 𝔰 ≤ 𝔞, use a sequence of 𝔰 positive splitters. Each old member ru
 - [Brendle–Guzmán–Hrušák–Raghavan](https://arxiv.org/pdf/2206.14936), Definition 7, Proposition 12, Lemma 17 and the SS → Random and Cohen cases of Proposition 30(3). Not the Sacks case or the fin×fin-like hypothesis.
 - `MAD/ShelahSteprans`: `SetIdeal.FinPositive` requires one **whole** block disjoint from any given small set. Finite packing in `ShelahSteprans.select_nat` gives `simultaneous`: one small set contains infinitely many blocks from each of countably many rows. Singletons and `ss_iff_generated` give `SS.tight` and `SS.mad` for infinite AD families.
 - `Forcing/RandomMad`: `Random.finite_cut` → `hitTests_positive` → `simultaneous_small`. For any finite measure and countable list of positive names below a nonzero Boolean condition, one ground small set meets every name infinitely often **below that same condition**. No independence needed. `mad_below_of_ss` rules out a new infinite orthogonal set locally and `ground_mad_of_ss` supplies AD and maximality. `Cohen.preserves_ss_mad` uses the existing tight preservation. No minimality in the extension is asserted.
+
+### Extending a prescribed family to a Shelah–Steprāns MAD
+
+`MAD/ShelahStepransExtension.lean`: [Brendle–Guzmán–Hrušák–Raghavan, Proposition 45](https://arxiv.org/pdf/2206.14936#page=15). In `ss_escape` enumerate a positive family in the finite-set lift without repetitions. The sets of indices avoiding each old member are centered, so below 𝔭 one can select infinitely many distinct blocks whose entire union is orthogonal to every old member. Under 𝔭=𝔠, `ss_extension` extends any infinite AD family of size < 𝔠. For each positive family an actual member contains infinitely many input blocks and lies in their union, yielding complete separability and size 𝔠 for this same MAD. The examples feed it to Random preservation. No raving conclusion is asserted.
 
 ### Functions, spectrum and topology
 
