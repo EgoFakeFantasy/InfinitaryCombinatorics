@@ -273,8 +273,11 @@ Assume κ is regular uncountable and κ^ℵ₀ = κ. Use the initial ordinal of 
 | `StemIteration.hechler_values` | 𝔡 = 𝔯 = 𝔲 = 𝔦 = 𝔠 = κ | 𝔟 = 𝔞 = κ |
 | `StemIteration.ed_values` | 𝔡 = 𝔯 = 𝔲 = 𝔦 = 𝔠 = κ | Both sides of eventual difference and anti-localization equal κ. 最终不同关系和反局部化关系的两侧均为 κ。 |
 
-For anti-localization the ground width must be positive infinitely often. The ED row does not determine the ordinary bounding number. The single-step ED preservation result above alone does not justify preservation at limits.
-反局部化的基模型宽度须在无穷多处为正。ED 行尚未计算通常的 𝔟，单步 ED 保持定理不能直接用于极限步。
+For anti-localization the ground width must be positive infinitely often. If additionally κ > ℵ₁ and ground 𝔟 = ℵ₁, [the ED separation](../InfinitaryCombinatorics/Forcing/EDSeparation.lean) gives **𝔟 = ℵ₁ < 𝔡 = 𝔯 = 𝔲 = 𝔦 = 𝔠 = κ**. With an additional ground AD family of size ℵ₁ satisfying strong Md, `Presentation.small_a` also gives 𝔞 = ℵ₁.
+反局部化的基模型宽度须在无穷多处为正。若 κ > ℵ₁ 且基模型 𝔟 = ℵ₁，ED 迭代给出上述严格分离。若基模型另有大小为 ℵ₁ 的强 Md 几乎不交族，则还得到 𝔞 = ℵ₁。
+
+[Fréchet–Knaster](../InfinitaryCombinatorics/Forcing/EDKnaster.lean) holds at every regular uncountable parameter for this ED iteration. Thin to a Δ-system with equal stems and promise counts on its root. At a [shared coordinate](../InfinitaryCombinatorics/Forcing/EDRoot.lean), an [ultrafilter base](../InfinitaryCombinatorics/Forcing/UltCluster.lean) in the earlier algebra selects limit names whose finite tests can be met arbitrarily late. [Amalgamation](../InfinitaryCombinatorics/Forcing/EDGlue.lean) and [induction on the root](../InfinitaryCombinatorics/Forcing/EDAccum.lean) give the cluster condition. Apply the strong unboundedness theorem to a ground family of length 𝔟.
+该 ED 迭代在任意正则不可数参数下具有 Fréchet–Knaster 性。先取根上初段和承诺数一致的 Δ 系统。对每个公共坐标，在较早的布尔代数内利用超滤基选择极限名称，保证任一有限检验可由任意晚的序列项实现。对根归纳并合并条件，再应用强无界族保持定理。
 
 1. [Order](../InfinitaryCombinatorics/Forcing/StemOrder.lean) and [recursion](../InfinitaryCombinatorics/Forcing/StemRecursion.lean). Conditions use finite stems and finite lists of indices for promises. A Δ-system with matching stems on the root gives Knaster independently of the promises. Nice-name counting then permits an enumeration of **all** Baire names over the preceding completion. A new digit must respect each old promise as forced by the stronger earlier condition.
    有限初段加有限承诺编号构成条件。Δ 系统根上的初段一致即相容，先得到 Knaster 性再数名称。承诺可取前面各阶段新增的函数，每个新位都要由加强后的早期条件保证满足旧承诺。
