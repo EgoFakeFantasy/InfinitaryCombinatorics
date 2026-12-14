@@ -55,6 +55,7 @@ import InfinitaryCombinatorics.Invariants.Groupwise
 import InfinitaryCombinatorics.Invariants.Generalized
 import InfinitaryCombinatorics.Invariants.Independence
 import InfinitaryCombinatorics.Invariants.Permutations
+import InfinitaryCombinatorics.Invariants.PredictionBounds
 import InfinitaryCombinatorics.Invariants.Slaloms
 import InfinitaryCombinatorics.MAD.Modulo
 import InfinitaryCombinatorics.Partitions.Ramsey

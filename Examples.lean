@@ -903,3 +903,17 @@ example {I : Type} (pow : #I ^ ℵ₀ = #I) (strict : ℵ₁ < #I) :
   ⟨_,_,strict,RandomCohen.baire_values strict.le pow⟩
 
 end RandomCohenConsumers
+
+section PredictionConsumers
+open InfinitaryCombinatorics.Invariants InfinitaryCombinatorics.SetIdeal
+open InfinitaryCombinatorics.Invariants.Cichon
+
+example : additivity nullIdeal ≤ evasionNumber ∧
+    covering category ≤ predictionNumber :=
+  ⟨Prediction.evasion_bounds.2.1,(le_max_left _ _).trans Prediction.prediction_bounds.1⟩
+
+example (s : ℕ → Predictor) : ∃ x, ∀ i, ¬ Predicts x (s i) := by
+  obtain ⟨x,h⟩ := Prediction.countable_evadable (Set.countable_range s)
+  exact ⟨x,fun i => h _ (Set.mem_range_self i)⟩
+
+end PredictionConsumers
