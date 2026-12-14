@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-12-14T17:30:36.6312349Z",
+  "checked_at_utc": "2026-12-14T17:40:43.6752051Z",
   "lean_toolchain": "leanprover/lean4:v4.30.0",
   "mathlib_revision": "c5ea00351c28e24afc9f0f84379aa41082b1188f",
   "build": "passed",
@@ -7,9 +7,9 @@
   "unfolded_R0_statements": "passed",
   "formalization_statements": "passed",
   "axiom_audit": "passed",
-  "declarations": 8884,
-  "theorem_constants": 6434,
-  "library_modules": 675,
+  "declarations": 8950,
+  "theorem_constants": 6477,
+  "library_modules": 681,
   "permitted_axioms": [
     "propext",
     "Classical.choice",
@@ -19,11 +19,11 @@
   "whitespace_scan": "passed",
   "module_coverage": "passed",
   "base_import_isolation": "passed",
-  "base_modules": 598,
+  "base_modules": 604,
   "R0_snapshot_hashes": "unchanged",
   "source_hashes": [
     {
-      "sha256": "58b4252727f40da34ee3bff6ad4596044a9c037751781c708c665265cf21c7ad",
+      "sha256": "aae376051487ab4b8393b9c9e7b528441d91d24060269d59e89e287e6f0aa1c0",
       "path": "Audit.lean"
     },
     {
@@ -31,7 +31,7 @@
       "path": "CheckFormalizations.lean"
     },
     {
-      "sha256": "61d4fde78e20b4b247f6a6a6c84ac7731d8a0e1c3064ad222e21fc487ed78e86",
+      "sha256": "e3e5c605a12461d98f0a1b4e0e3306f0b0848c5f3caa6457858f405f2775517b",
       "path": "Examples.lean"
     },
     {
@@ -163,7 +163,7 @@
       "path": "Formalizations/Roitman/NonFI.lean"
     },
     {
-      "sha256": "856f247d6d01eb70b45b2de73df68dc296d96a193e76663b92e2fab85bbb60ff",
+      "sha256": "7b6d67681372f738d3a73cbf0904dfac039e80c1adf0684159794d787bed6988",
       "path": "InfinitaryCombinatorics.lean"
     },
     {
@@ -1239,6 +1239,10 @@
       "path": "InfinitaryCombinatorics/MAD/Abundance.lean"
     },
     {
+      "sha256": "f1bff185772900a5f711f2b7c19f2738ced7549ee2544a3b40cd0cc50d31bc4b",
+      "path": "InfinitaryCombinatorics/MAD/AlephPlanks.lean"
+    },
+    {
       "sha256": "c764427b8d832901d2ac49f7a5471f7410230a682e825364d34bdde61c7d9467",
       "path": "InfinitaryCombinatorics/MAD/Analytic.lean"
     },
@@ -1253,6 +1257,10 @@
     {
       "sha256": "7f15d461cbbe6689ce24fb7fe833ffeb2f9da5132d2a0a25169842fb2379f23d",
       "path": "InfinitaryCombinatorics/MAD/BaseTreeWidth.lean"
+    },
+    {
+      "sha256": "be177c92e4ce149b45306a5100a87a124f78c926ba983ef9e535d7e47be0aa6a",
+      "path": "InfinitaryCombinatorics/MAD/BelowFirstLimit.lean"
     },
     {
       "sha256": "94b0640d31d7171cb2a021d5b7e67d368e833fd808b225367f59d08a9af6e6ff",
@@ -1337,6 +1345,10 @@
     {
       "sha256": "7834fdcf6e0e04bdedba5242306c5fb39eb4683654ad2d563990cde511a59f71",
       "path": "InfinitaryCombinatorics/MAD/FinIntersectionExtension.lean"
+    },
+    {
+      "sha256": "703033f5cafcb0b9b05bec3ea2358077a467bf76e3f960c910a32bf2714f7be9",
+      "path": "InfinitaryCombinatorics/MAD/FiniteAlephMasks.lean"
     },
     {
       "sha256": "88228bd25f5c269d464ea0715f7a7c394bd52975dc348cf135b2cbe6cb570d01",
@@ -1463,8 +1475,16 @@
       "path": "InfinitaryCombinatorics/MAD/OrbitWord.lean"
     },
     {
+      "sha256": "25a0ec736964d66011571ac17124bbd889c27709aaaf5037cde7f5610d46b41e",
+      "path": "InfinitaryCombinatorics/MAD/OrdinalMasks.lean"
+    },
+    {
       "sha256": "8dda2f490a27f9fcdf90213755313bf243e9bbfbfe637c6fa33a2c87e3f4e6c4",
       "path": "InfinitaryCombinatorics/MAD/OrthogonalRows.lean"
+    },
+    {
+      "sha256": "a4650f27da76eaba3031965d584e69672c1cdf896a76890edfe163939571f688",
+      "path": "InfinitaryCombinatorics/MAD/ParallelRows.lean"
     },
     {
       "sha256": "732346d9a3245f40944d35f90b4b1109667853f8552e3806d0d5f333e85504b4",
@@ -1513,6 +1533,10 @@
     {
       "sha256": "e3b481ace6e0a0ec653bc0ce1d58980b597c30fe84b1407591c97817045e0343",
       "path": "InfinitaryCombinatorics/MAD/RavingPacking.lean"
+    },
+    {
+      "sha256": "74a9addf6b48809de32cfa1eba695777b19e8978ff2c2a15e34a5b4a67ee8407",
+      "path": "InfinitaryCombinatorics/MAD/RealizeRows.lean"
     },
     {
       "sha256": "410ebaeb77641e1b804bce6618c6b0ef2c42df9e118e1d956f5fbf0c018079c4",

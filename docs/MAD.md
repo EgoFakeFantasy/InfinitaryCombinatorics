@@ -340,6 +340,25 @@ Boolean 覆盖不必是逐点覆盖；每一层漏掉的点单独证为至多可
   在极限步保留旧标签的所有先行测试。不假设 𝔰 或 𝔠 正则；
   𝔰 ≤ 𝔞 的一支调用库中原有的另一构造，未断言 ZFC 总能提供 P(𝔟,𝔰)。
 
+#### 第一个奇异极限以下的完全可分扩张
+
+- [Guzmán，引理 24、26、推论 27 与命题 29](https://www.matmor.unam.mx/~oguzman/complsep.pdf#page=16)。
+  [OrdinalMasks](../InfinitaryCombinatorics/MAD/OrdinalMasks.lean)
+  用 𝔟 个函数组成的无界族，在可数良序上用序型 ω 的表无限命中每个无限子集。
+  [FiniteAlephMasks](../InfinitaryCombinatorics/MAD/FiniteAlephMasks.lean)
+  把这一构造推广到不小于 𝔟 的所有有限下标阿列夫。
+- [AlephPlanks](../InfinitaryCombinatorics/MAD/AlephPlanks.lean)
+  将后继基数的初始序数按前驱基数等长分段。若没有一段含待测集的 𝔟 个点，
+  则能在无限初样本和更靠后的一个点之间找到一整段。
+  [ParallelRows](../InfinitaryCombinatorics/MAD/ParallelRows.lean)
+  把初样本的会面表安排在这一段，用不同的槽位同时容纳段内局部表。
+  [RealizeRows](../InfinitaryCombinatorics/MAD/RealizeRows.lean)
+  化为每个下标仅一张表，保证命中严格早于待测集的上确界。
+  这里只形式化命题 29 在 𝔟 < 𝔰 < ℵ_ω 所需的初始序数特例，不称任意序数版。
+- [BelowFirstLimit](../InfinitaryCombinatorics/MAD/BelowFirstLimit.lean)：
+  `extension_below_first_limit_successor` 在 𝔰 < ℵ_{ω+1} 时把任意可数无限 AD
+  种子扩张为大小 𝔠 的完全可分 MAD。分裂指标的可数有界性排除 𝔰 = ℵ_ω。
+  无需限制 𝔠；并未无条件处理 𝔰 = ℵ_{ω+1}。
 ### 𝔰 ≤ 𝔟 时的完全可分弱紧族
 
 - [Mildenberger–Raghavan–Steprāns，定理 6](https://arxiv.org/pdf/1204.1810#page=3)。`MAD/ColumnSplitting` 的 `ColumnSplitting.bound` 与 `exists_minimum_columnSplitting` 合给 𝔰_{ω,ω} = 𝔰：两侧各无穷命中无穷多行，两批行无需相同。不同于逐行都要分裂的 `OmegaSplitting`。在 𝔰 < 𝔟 时用公共截尾函数；在 𝔟 ≤ 𝔰 时复用已有逐行分裂界。
@@ -738,6 +757,31 @@ The proof follows [Schrittesser, §§2–3](https://arxiv.org/pdf/1703.01806#pag
   of 𝔰 or 𝔠 is assumed. The complementary 𝔰 ≤ 𝔞 case uses the separate
   construction already in the library. No unconditional P(𝔟,𝔰) is claimed.
 
+#### Completely separable extensions below the first singular limit
+
+- [Guzmán, Lemmas 24, 26, Corollary 27 and Proposition 29](https://www.matmor.unam.mx/~oguzman/complsep.pdf#page=16).
+  [OrdinalMasks](../InfinitaryCombinatorics/MAD/OrdinalMasks.lean)
+  uses an unbounded family of 𝔟 functions to hit every infinite subset
+  of a countable well-order by a table of order type ω.
+  [FiniteAlephMasks](../InfinitaryCombinatorics/MAD/FiniteAlephMasks.lean)
+  lifts those tables to every finite-index aleph at least 𝔟.
+- [AlephPlanks](../InfinitaryCombinatorics/MAD/AlephPlanks.lean)
+  decomposes a successor initial order into consecutive intervals of
+  predecessor length. If no interval contains 𝔟 points of a given test
+  set, one spare interval lies between an infinite initial sample and a
+  later point. [ParallelRows](../InfinitaryCombinatorics/MAD/ParallelRows.lean)
+  uses that interval to store the tables needed for the sample; local
+  tables for the other case run in separate lanes.
+  [RealizeRows](../InfinitaryCombinatorics/MAD/RealizeRows.lean)
+  turns this into one table per index with a strictly early witness.
+  This proves the initial-cardinal instance of Proposition 29 needed
+  for 𝔟 < 𝔰 < ℵ_ω, not its arbitrary-ordinal formulation.
+- [BelowFirstLimit](../InfinitaryCombinatorics/MAD/BelowFirstLimit.lean):
+  `extension_below_first_limit_successor` extends every countably
+  infinite AD seed to a completely separable MAD of size 𝔠 under
+  𝔰 < ℵ_{ω+1}. The endpoint 𝔰 = ℵ_ω is impossible by the countable
+  boundedness lemma for splitting. No bound on 𝔠 is needed; nothing
+  here addresses 𝔰 = ℵ_{ω+1} without additional hypotheses.
 ### Completely separable weakly tight families when 𝔰 ≤ 𝔟
 
 - [Mildenberger–Raghavan–Steprāns, Theorem 6](https://arxiv.org/pdf/1204.1810#page=3). In `MAD/ColumnSplitting`, `ColumnSplitting.bound` and `exists_minimum_columnSplitting` give 𝔰_{ω,ω} = 𝔰. Each side has infinite intersection with infinitely many rows; the two sets of rows need not coincide. This differs from `OmegaSplitting`, which splits every row. Use a common cutoff if 𝔰 < 𝔟 and the existing simultaneous splitting bound if 𝔟 ≤ 𝔰.

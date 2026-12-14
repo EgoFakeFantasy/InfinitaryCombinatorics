@@ -55,6 +55,7 @@ import InfinitaryCombinatorics.MAD.ClosedMED
 import InfinitaryCombinatorics.MAD.WeakTight
 import InfinitaryCombinatorics.MAD.NoKatetovTop
 import InfinitaryCombinatorics.MAD.ShelahMeeting
+import InfinitaryCombinatorics.MAD.BelowFirstLimit
 import InfinitaryCombinatorics.Forcing.CohenMad
 import InfinitaryCombinatorics.Forcing.CohenPrediction
 import InfinitaryCombinatorics.Forcing.CohenRelative

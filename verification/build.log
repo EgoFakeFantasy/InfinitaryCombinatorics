@@ -1,14 +1,11 @@
-✔ [2794/2983] Built InfinitaryCombinatorics.MAD.ColumnTests (38s)
-✔ [2807/2983] Built InfinitaryCombinatorics.MAD.SplitterSeats (18s)
-✔ [2821/2987] Built InfinitaryCombinatorics.MAD.MovingTests (15s)
-✔ [2835/2987] Built InfinitaryCombinatorics.MAD.PositiveAddress (40s)
-✔ [2852/2987] Built InfinitaryCombinatorics.MAD.FreshAddress (31s)
-✔ [2856/2987] Built InfinitaryCombinatorics.MAD.FirstExit (17s)
-✔ [2887/3273] Built InfinitaryCombinatorics.MAD.ScheduledEscape (26s)
-✔ [2905/3273] Built InfinitaryCombinatorics.MAD.ShelahTower (55s)
-✔ [2995/3327] Built InfinitaryCombinatorics.MAD.ShelahMeeting (71s)
-✔ [3303/3386] Built InfinitaryCombinatorics (43s)
-ℹ [3316/3386] Replayed Formalizations.A1.Check
+✔ [3006/3279] Built InfinitaryCombinatorics.MAD.OrdinalMasks (33s)
+✔ [3039/3279] Built InfinitaryCombinatorics.MAD.FiniteAlephMasks (13s)
+✔ [3059/3279] Built InfinitaryCombinatorics.MAD.AlephPlanks (15s)
+✔ [3077/3279] Built InfinitaryCombinatorics.MAD.ParallelRows (13s)
+✔ [3087/3279] Built InfinitaryCombinatorics.MAD.RealizeRows (14s)
+✔ [3097/3331] Built InfinitaryCombinatorics.MAD.BelowFirstLimit (28s)
+✔ [3308/3389] Built InfinitaryCombinatorics (41s)
+ℹ [3322/3389] Replayed Formalizations.A1.Check
 info: Formalizations/A1/Check.lean:91:0: 'InfinitaryCombinatorics.Formalizations.A1.cantorPair_closedForm' depends on axioms: [propext, Quot.sound]
 info: Formalizations/A1/Check.lean:92:0: 'InfinitaryCombinatorics.Formalizations.A1.countable_convex_partition' depends on axioms: [propext,
  Classical.choice,
@@ -29,4 +26,4 @@ info: Formalizations/A1/Check.lean:97:0: 'InfinitaryCombinatorics.Formalizations
 info: Formalizations/A1/Check.lean:98:0: 'InfinitaryCombinatorics.Formalizations.A1.KA_implies_KAomegaOne' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-Build completed successfully (3414 jobs).
+Build completed successfully (3420 jobs).
