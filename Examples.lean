@@ -424,6 +424,26 @@ example {A : Set (Set ℕ)} (ch : (𝔠 : Cardinal.{0}) = ℵ₁)
 
 end RavingPackingConsumers
 
+section PMadConsumers
+open Forcing PMad
+
+example (p : PMad.Poset) (b : Set ℕ) (h : InIdeal p.fam b) :
+    cone p ≤ smallName (checkSubset PMad.Algebra b) :=
+  (small_le h).trans_eq (check_small b).symm
+
+example (v : ℕ → PMad.Algebra) (h : InfiniteName v) :
+    (⨆ a, PMad.member a ⊓ meetValue v a) = ⊤ :=
+  top_unique ((infiniteValue_iff.mpr h).ge.trans (PMad.maximal v))
+
+example (X : PMad.Table) (p : PMad.Algebra) (h : p ≤ gammaValue X) :
+    p ≤ packedValue X := h.trans (PMad.raving X)
+
+example (X : PMad.Table) (h : gammaValue X = ⊤) :
+    GenericMAD ∧ packedValue X = ⊤ :=
+  ⟨generic_raving_mad.1, top_unique (h.ge.trans (generic_raving_mad.2 X))⟩
+
+end PMadConsumers
+
 section MadConstructions
 open MADTheory Invariants
 
