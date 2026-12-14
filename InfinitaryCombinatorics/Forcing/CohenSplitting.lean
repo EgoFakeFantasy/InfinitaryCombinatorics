@@ -1,5 +1,4 @@
-import InfinitaryCombinatorics.Forcing.CohenBounds
-import InfinitaryCombinatorics.Forcing.SplitNames
+import InfinitaryCombinatorics.Forcing.SplittingValues
 
 /-! Cohen splitting and reaping. A fresh row splits an arbitrary infinite
 subset name. One fresh row can serve a whole small list of names. -/
@@ -35,27 +34,15 @@ theorem few_unsplit {v : ℕ → Algebra I} (hv : InfiniteName v) :
       le_compl_iff_disjoint_right.mpr (disjoint_iff.mpr (exclusive (i,n) 1 0 one_ne_zero)))).ge)
 
 theorem splitting (big : ℵ₁ ≤ #I) :
-    DominatingValue InfiniteName (fun _ => True) (splits (B := Algebra I)) ℵ₁ := by
-  obtain ⟨S,size,miss⟩ := one_outside big
-  refine ⟨⟨splitter '' S,mk_image_le.trans size,fun _ _ => trivial,?_⟩,
-    fun _ small f _ => small_unsplit small f⟩
-  intro v hv
-  obtain ⟨i,hi,out⟩ := miss _ (few_unsplit hv)
-  have eq : splits v (splitter i) = ⊤ := Classical.byContradiction out
-  exact top_unique (le_iSup_of_le (splitter i)
-    (le_iSup_of_le (mem_image_of_mem splitter hi) eq.ge))
+    DominatingValue InfiniteName (fun _ => True) (splits (B := Algebra I)) ℵ₁ :=
+  StrongSplitting.splitting (splitter := splitter) (fun {_} => few_unsplit) big
 
 theorem reaping (big : ℵ₁ ≤ #I) (pow : #I ^ ℵ₀ = #I) :
-    BoundingValue InfiniteName (fun _ => True) (splits (B := Algebra I)) #I := by
-  have cnt := count_sequences (size (aleph0_lt_aleph_one.le.trans big) pow) pow
-  refine ⟨⟨{v | InfiniteName v},(mk_set_le _).trans cnt,fun _ h => h,?_⟩,?_⟩
-  · intro s _
-    obtain ⟨v,hv,h⟩ := unsplit_diagonal (fun _ => s)
-    exact bot_unique ((iInf_le_of_le v (iInf_le _ hv)).trans_eq (h 0))
-  intro J small f hf
-  obtain ⟨i,hi⟩ := outside big small _ (fun j => few_unsplit (hf j))
-  exact ⟨splitter i,trivial,fun j => Classical.byContradiction (hi j)⟩
+    BoundingValue InfiniteName (fun _ => True) (splits (B := Algebra I)) #I :=
+  StrongSplitting.reaping (splitter := splitter) (fun {_} => few_unsplit) big
+    (count_sequences (size (aleph0_lt_aleph_one.le.trans big) pow) pow)
 
 end Cohen
+
 
 end InfinitaryCombinatorics.Forcing

@@ -159,6 +159,20 @@ Paper comparison · 文献对应 — [Filter-linkedness and its effect on preser
 | Any nonzero finite measure · 任意非零有限测度 | 𝔟 and 𝔡 retain their ground values · 𝔟 和 𝔡 不变 | [Finite cuts with summable error](../InfinitaryCombinatorics/Forcing/RandomBounding.lean) below each condition · 用总和小于条件测度的误差得到逐点上界 |
 | The existing Cichoń law · 仓库已有的乘积概率测度 | 𝔠 retains its ground value and a new real splits every ground infinite subset of ℕ · 连续统不变，加入分裂实数 | [Countably generated σ-algebra and row zero](../InfinitaryCombinatorics/Forcing/RandomReal.lean) · 可数生成的 σ 代数及第零行独立公平位 |
 
+## Random products · 随机实数乘积模型
+
+For κ = |I| ≥ ℵ₁ take the measure algebra of the product of I copies of the existing probability law. This uses the product σ-algebra. [Support](../InfinitaryCombinatorics/Forcing/RandomSupport.lean) gives each subset name a measurable reading independent of every row outside a countable set. [Fubini](../InfinitaryCombinatorics/Forcing/RandomFubini.lean) applied to this joint law gives [splitting of new infinite sets](../InfinitaryCombinatorics/Forcing/RandomSplitting.lean). The same countable-exception argument works for Cohen forcing via [StrongSplitting](../InfinitaryCombinatorics/Forcing/SplittingValues.lean).
+在乘积 σ 代数上取测度代数。对每个无限集名称取可测读法。支撑外每个坐标与它独立，利用截面零测得到两种颜色都在每个尾段出现。可数列名称的例外集仍可数。
+
+| Quantity · 不变量 | Value · 取值 | Additional hypothesis · 附加假设 |
+| --- | --- | --- |
+| 𝔟, 𝔡 | Their respective ground values · 各自的基模型值 | None · 无 |
+| 𝔰, 𝔰ω | ℵ₁ | None · 无 |
+| 𝔯, 𝔠 | κ | κ^ℵ₀ = κ |
+
+[Distinct coordinates](../InfinitaryCombinatorics/Forcing/RandomDistinct.lean) use the null diagonal. [Counting cylinders](../InfinitaryCombinatorics/Forcing/RandomCounting.lean) bounds all subset names. No regularity of κ is used. [Product.separation](../InfinitaryCombinatorics/Forcing/RandomSeparation.lean) takes κ = 2^𝔠 in the ground universe and proves 𝔡 < 𝔯 in Boolean semantics without CH.
+对角线零测给出连续统下界，柱集生成的 σ 代数给出上界。κ 可为奇异基数。取基模型的 2^𝔠 得到布尔值意义的严格分离，尚需对象理论解释才能得到句法相对一致性。
+
 ## Dependencies still needed · 后续依赖
 
 1. Boolean name estimates → a verified interpretation in the chosen extension semantics → value tables with matching lower and upper bounds. 布尔值估计在指定模型接口下需要解释定理。
