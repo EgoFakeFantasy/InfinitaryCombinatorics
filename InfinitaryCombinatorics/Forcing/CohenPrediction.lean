@@ -1,5 +1,4 @@
-import InfinitaryCombinatorics.Forcing.PredictorCountable
-import InfinitaryCombinatorics.Forcing.CohenBounds
+import InfinitaryCombinatorics.Forcing.PredictorValues
 
 /-! A predictor may choose its own infinite set of active positions.
 Outside the support of both that set and the prediction table, a Cohen
@@ -86,28 +85,8 @@ theorem few_predicted {v : PredictorCode (Algebra I)} (hv : PredictorName v) :
 
 theorem prediction_values (big : ℵ₁ ≤ #I) (pow : #I ^ ℵ₀ = #I) :
     BoundingValue PartitionName PredictorName (predictsValue (B := Algebra I)) ℵ₁ ∧
-    DominatingValue PartitionName PredictorName (predictsValue (B := Algebra I)) #I := by
-  obtain ⟨S,size,escape⟩ := one_outside big
-  have upper : ∃ F : Set (ℕ → ℕ → Algebra I), #F ≤ ℵ₁ ∧ (∀ x ∈ F, PartitionName x) ∧
-      ∀ p, PredictorName p → (⨅ x ∈ F, predictsValue x p) = ⊥ := by
-    refine ⟨row '' S,mk_image_le.trans size,?_,?_⟩
-    · rintro _ ⟨i,_,rfl⟩
-      exact row_name i
-    intro p hp
-    obtain ⟨i,hi,out⟩ := escape _ (few_predicted hp)
-    exact bot_unique ((iInf_le_of_le (row i) (iInf_le _ (mem_image_of_mem _ hi))).trans_eq
-      (Classical.byContradiction out))
-  refine ⟨⟨upper,fun _ small => Predictors.small small⟩,?_,?_⟩
-  · let X := {x : ℕ → ℕ → Algebra I | PartitionName x}
-    choose p valid full using fun x : X => PredictorName.of_real x.property
-    refine ⟨range p,mk_range_le.trans (continuum big pow).2,forall_mem_range.mpr valid,
-      fun x hx => ?_⟩
-    let i : X := ⟨x,hx⟩
-    exact top_unique (le_iSup_of_le (p i)
-      (le_iSup_of_le (mem_range_self i) (full i).ge))
-  intro J small p hp
-  obtain ⟨i,hi⟩ := outside big small _ (fun j => few_predicted (hp j))
-  exact ⟨_,row_name i,fun j => Classical.byContradiction (hi j)⟩
+    DominatingValue PartitionName PredictorName (predictsValue (B := Algebra I)) #I :=
+  Predictors.values row row_name (fun _ => few_predicted) big (continuum big pow).2
 
 end Cohen
 

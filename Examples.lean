@@ -932,3 +932,16 @@ example {I : Type} (big : ℵ₁ ≤ #I) (pow : #I ^ ℵ₀ = #I)
   (Cohen.prediction_values big pow).2.2 J small p valid
 
 end PredictionNameConsumers
+
+section RandomPredictionConsumers
+open InfinitaryCombinatorics.Forcing InfinitaryCombinatorics.Invariants
+
+example : ∃ I : Type, dominatingNumber < #I ∧
+    DominatingValue PartitionName PartitionName (leStar (B := Random.Product.Algebra I))
+      dominatingNumber ∧
+    DominatingValue PartitionName PredictorName
+      (predictsValue (B := Random.Product.Algebra I)) #I := by
+  obtain ⟨I,_,lt,_,_,_,_,_,d,_,v⟩ := Random.Product.prediction_separation
+  exact ⟨I,lt,d,v⟩
+
+end RandomPredictionConsumers
