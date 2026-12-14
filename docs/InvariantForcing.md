@@ -266,8 +266,16 @@ Under CH, [both Baire and slalom values](../InfinitaryCombinatorics/Forcing/Smal
 [Exact limit values](../InfinitaryCombinatorics/Forcing/LongExact.lean) under ground CH and proper earlier orders of size ≤ ℵ₁ require witnesses over **all names of each earlier stage**. Unbounded reals give 𝔡 = 𝔠 = κ, dominating reals additionally give 𝔟 = κ, and unsplit sets give 𝔰 = κ independently.
 在基模型 CH、早期偏序 proper 且大小至多 ℵ₁ 的条件下，见证必须针对每个早期阶段的**全部名称**。无界实数给出 𝔡 = 𝔠 = κ，支配实数还给出 𝔟 = κ，不被分裂的无限集单独给出 𝔰 = κ。
 
-[Miller](../InfinitaryCombinatorics/Forcing/MadMillerBranch.lean) adds an unbounded branch. [Classical Mathias](../InfinitaryCombinatorics/Forcing/MathiasReal.lean) adds an infinite set unsplit by any ground set and a real dominating every ground function. The long-limit results are conditional. Applying them to countable support iterations still requires the actual system, the support and size estimates, properness of earlier stages and lifting the successor results over intermediate names.
-Miller 加入无界分支，经典 Mathias 加入不被任何旧集合分裂的无限集和支配所有旧函数的实数。长极限定理目前保留条件。具体可数支撑迭代仍需构造系统、验证支撑与大小估计、早期阶段的 proper 性，并将后继步结论提升到中间名称。
+[Miller](../InfinitaryCombinatorics/Forcing/MadMillerBranch.lean) adds an unbounded branch. [Classical Mathias](../InfinitaryCombinatorics/Forcing/MathiasReal.lean) adds an unsplit infinite set and a dominating real. Both results extend over an arbitrary earlier preorder P.
+Miller 加入无界分支，经典 Mathias 加入不被分裂的无限集和支配实数。两项结论都已推广到任意前序力迫 P 之上。
+
+* [Relative Miller](../InfinitaryCombinatorics/Forcing/RelativeMiller.lean) uses a tree name and a decided stem. First locate an infinite split, then decide the old bound at its length. The [branch](../InfinitaryCombinatorics/Forcing/MillerSuccessor.lean) escapes every function name over P.
+  相对 Miller 后继步采用树名称和已决定的初段，先找到无限分裂节点，再决定旧函数在该层的值。同一分支逃逸 P 上的全部函数名称。
+* [Relative Mathias](../InfinitaryCombinatorics/Forcing/RelativeMathias.lean) allows all reservoir names forced infinite below the first component. Thinning to a side gives [nonsplitting](../InfinitaryCombinatorics/Forcing/MathiasUnsplit.lean). [Boolean greedy thinning](../InfinitaryCombinatorics/Forcing/SparseReservoir.lean) makes pairs of generic points yield a [dominating real](../InfinitaryCombinatorics/Forcing/MathiasSuccessor.lean).
+  相对 Mathias 后继步允许第一分量下被迫无限的任意余集名称。选取一侧可排除分裂。对布尔值余集贪心抽稀后，用泛型集的点对给出支配实数。
+
+[Applications to towers](../InfinitaryCombinatorics/Forcing/SuccessorValues.lean) need the stage embeddings to factor through these completions. They derive the real witnesses, leaving the countable support tower, its factorization, the size bounds and properness of its initial segments to be constructed.
+长极限应用从阶段嵌入经相应后继步完备化的分解推出实数见证。具体可数支撑塔及其分解、初段大小上界与 proper 性仍需构造和证明。
 
 ## Finite support Hechler and ED iterations · Hechler 与 ED 有限支撑迭代
 
