@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-12-14T15:50:24.3415177Z",
+  "checked_at_utc": "2026-12-14T15:57:08.6692025Z",
   "lean_toolchain": "leanprover/lean4:v4.30.0",
   "mathlib_revision": "c5ea00351c28e24afc9f0f84379aa41082b1188f",
   "build": "passed",
@@ -7,9 +7,9 @@
   "unfolded_R0_statements": "passed",
   "formalization_statements": "passed",
   "axiom_audit": "passed",
-  "declarations": 8769,
-  "theorem_constants": 6384,
-  "library_modules": 673,
+  "declarations": 8797,
+  "theorem_constants": 6406,
+  "library_modules": 676,
   "permitted_axioms": [
     "propext",
     "Classical.choice",
@@ -19,11 +19,11 @@
   "whitespace_scan": "passed",
   "module_coverage": "passed",
   "base_import_isolation": "passed",
-  "base_modules": 596,
+  "base_modules": 599,
   "R0_snapshot_hashes": "unchanged",
   "source_hashes": [
     {
-      "sha256": "7f70119ed7ecbabce23064e0da97f33185e5ab7314f8fba063248cbe0ec4cead",
+      "sha256": "e2628164d545f03360d6cd2e14a206fa46caecf28d0f345dcac745889cefc0a7",
       "path": "Audit.lean"
     },
     {
@@ -31,7 +31,7 @@
       "path": "CheckFormalizations.lean"
     },
     {
-      "sha256": "1d762777be242617400210115eb4110c48ecc43b21b2e509c173c1ad47cd499a",
+      "sha256": "8173b37c0fd266be028cf2cb1e933c72d123aa1743028dbd2f1cd8981fe299eb",
       "path": "Examples.lean"
     },
     {
@@ -163,7 +163,7 @@
       "path": "Formalizations/Roitman/NonFI.lean"
     },
     {
-      "sha256": "c20e590b2fde1ed17fe1b9053589b2e146f095d50426352a61fff9b5160979aa",
+      "sha256": "62a98460c27cc706408bc63e8101cd9165537d9ae28308d244a3d0a9019efb33",
       "path": "InfinitaryCombinatorics.lean"
     },
     {
@@ -1419,6 +1419,14 @@
       "path": "InfinitaryCombinatorics/MAD/KatetovRestriction.lean"
     },
     {
+      "sha256": "4309dad33f1e8808dbb9debe5d8705e3850bd63dff88a2527a67aa27e0071441",
+      "path": "InfinitaryCombinatorics/MAD/KatetovStar.lean"
+    },
+    {
+      "sha256": "694963fa1293697f25bf5210dc11876305b3e23e6301c925e83d2e3737a8c6c2",
+      "path": "InfinitaryCombinatorics/MAD/KatetovStarAntichain.lean"
+    },
+    {
       "sha256": "f63796e3236d221bd08237a5bc37a8e326c496a5271ad601f77b01474673a936",
       "path": "InfinitaryCombinatorics/MAD/KatetovSum.lean"
     },
@@ -1505,6 +1513,10 @@
     {
       "sha256": "ec74d33e8a20ed018ddb33ffeec9e062e9f5e5644797e77d1560842fc0f43959",
       "path": "InfinitaryCombinatorics/MAD/PsiForcingAxiom.lean"
+    },
+    {
+      "sha256": "b54fe3486349d3ada80bd23de4bfaffb1676133871ca3d9f168efcb18244c6ae",
+      "path": "InfinitaryCombinatorics/MAD/PsiOrder.lean"
     },
     {
       "sha256": "ccb89145c7814ff7be361e4e80136303a162843b6807239e134a75c10ab1c255",

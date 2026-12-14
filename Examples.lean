@@ -3242,6 +3242,23 @@ example (h : R0.splittingNumber ≤ boundingNumber) :
       ∀ A ∈ E, MAD A ∧ #A = 𝔠 := katetov_antichain_of_s_le_b h
 
 end MadAntichain
+section MadStarOrder
+open MADTheory SetIdeal
+
+example {A B : Set (Set ℕ)} (t : KatetovStar A B) (h : ⋃₀ A = Set.univ) :
+    Katetov (generatedIdeal A) (generatedIdeal B) :=
+  t.katetov h
+
+end MadStarOrder
+
+section PsiTopOrder
+open TBE.PsiSpace MADTheory SetIdeal
+
+example {A B : Set (Set ℕ)} (ha : MAD A) (hb : MAD B)
+    (h : PsiBelow A B) : Katetov (generatedIdeal A) (generatedIdeal B) :=
+  h.katetov ha hb
+
+end PsiTopOrder
 section MadConstructions
 open MADTheory Invariants
 

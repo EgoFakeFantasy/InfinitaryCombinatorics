@@ -93,6 +93,14 @@
 - 将反向要求加入标号分批递归：𝔰 ≤ 𝔟 时给定至多 𝔠 个 MAD 以及任意一个可数无穷 AD 种子，有共同避开两方向约化的弱 tight、完全可分、大小为 𝔠 的 MAD 扩张。反向使用互不交的整批无限子行，确保此后每个 AD 扩张中原像仍然正；另一方向用已有像集对角化。
 - [KatetovAntichain](../InfinitaryCombinatorics/MAD/KatetovAntichain.lean) 迭代这个同时版本，得到 𝔠⁺ 个上述 MAD 构成的反链。这里没有给反链指定共同上界，不能与同一文献的无条件命题 2.5 混淆。
 
+### 单行 Katětov 约化
+
+[KatetovStar](../InfinitaryCombinatorics/MAD/KatetovStar.lean) 和 [KatetovStarAntichain](../InfinitaryCombinatorics/MAD/KatetovStarAntichain.lean) 对应 [Hrušák–García Ferreira 定义 5.2 与定理 5.3](https://matmor.unam.mx/~michael/reprints_files/ordering_MAD_families.pdf#page=14)。每个成员的原像须几乎包含在一个成员中，不能换成有限并。区分原文任意函数测试和单射版本，不使用前者的传递性。若源族漏掉一个自然数，常值函数对任意非空目标都通过原测试。有限修改即可见证原始测试不传递（star_omission_test）。给各行补上有限个遗漏点可保留基数和双向的恒等约化。用盖满 ω 的代表族可给出共同下界，并在任意 MAD 之下构造长 𝔠⁺ 的严格下降链和大小为 𝔠 的反链。若还要求链中各项与给定原族的比较也严格，恰须原族盖满 ω。
+
+### Ψ 空间的连续像
+
+[PsiOrder](../InfinitaryCombinatorics/MAD/PsiOrder.lean) 采用 [Hrušák–García Ferreira 定义 5.2](https://matmor.unam.mx/~michael/reprints_files/ordering_MAD_families.pdf#page=14)。每个连续满射 Ψ(A) → Ψ(B) 都给出从 B 的底集到 A 的底集的单射，见证单行约化和 I(A) ≤ₖ I(B)。存在固定每个自然数的连续满射，当且仅当 A 的每一行都几乎包含在 B 的某一行中。因而每个 MAD 在连续像关系下都有一个严格更低的族，也都有一条大小为 𝔠 的局部反链。
+
 ### MAD 理想在 Katětov 序中的位置
 
 - `MAD/FiniteSquare`：[Kwela，命题 2.5(b)、2.6 的 Fin² 项](https://mat.ug.edu.pl/~akwela/papers/Unboring_ideals.pdf#page=5)。Fin² 是只有有限多个无穷截面的集合组成的理想。对可数底集上的真理想 J，Fin² ≤K J、Fin² ≤KB J、Fin² ⊑ J 和 J 不是弱 P 理想等价。`CopyBelow I J` 用双射把 I 的小集拉回为 J 的小集，不要求反方向。[Brendle 等，引理 9、10](https://arxiv.org/pdf/2206.14936#page=4)：Fin² 是 SS，SS 沿 ≤K 向上传递。
@@ -435,6 +443,14 @@ For 𝔰 ≤ 𝔞, use a sequence of 𝔰 positive splitters. Each old member ru
 - [KatetovIncomparable](../InfinitaryCombinatorics/MAD/KatetovIncomparable.lean) realizes [Hrušák–García Ferreira, Proposition 2.8](https://matmor.unam.mx/~michael/reprints_files/ordering_MAD_families.pdf#page=6): under 𝔟 = 𝔠 every MAD has an incomparable MAD for **all maps**, not only finite-to-one ones. A finite ideal member also handles maps constant on the escape set.
 - Interleave the reverse requirement with labelled batches: under 𝔰 ≤ 𝔟, any countably infinite AD seed extends to a weakly tight, completely separable MAD of size 𝔠 incomparable with each of at most 𝔠 prescribed MADs. In the reverse direction an entire disjoint batch ensures a positive preimage in every subsequent AD extension. The other direction reuses the image diagonal.
 - [KatetovAntichain](../InfinitaryCombinatorics/MAD/KatetovAntichain.lean) iterates this simultaneous version to an antichain of size 𝔠⁺. It does not give a prescribed common upper bound, unlike the different, unconditional Proposition 2.5 in the same paper.
+
+### Single-row Katětov witnesses
+
+[KatetovStar](../InfinitaryCombinatorics/MAD/KatetovStar.lean) and [KatetovStarAntichain](../InfinitaryCombinatorics/MAD/KatetovStarAntichain.lean) implement [Hrušák–García Ferreira, Definition 5.2 and Theorem 5.3](https://matmor.unam.mx/~michael/reprints_files/ordering_MAD_families.pdf#page=14). The preimage of a member must be almost contained in one member. We distinguish the literal test on arbitrary maps from its injective version, and do not use transitivity of the former. An omitted natural in the source allows a constant map into every nonempty target. `star_omission_test` exhibits a failure of transitivity for the literal test under this convention. Completing the union by finitely editing the rows preserves cardinality and both identity comparisons. With these covering representatives we obtain a shared lower bound, a strict chain of length 𝔠⁺, and an antichain of size 𝔠 below any MAD. The chain can also begin strictly below the original family exactly when that family covers ω.
+
+### Continuous images of Ψ-spaces
+
+[PsiOrder](../InfinitaryCombinatorics/MAD/PsiOrder.lean), following [Hrušák–García Ferreira, Definition 5.2](https://matmor.unam.mx/~michael/reprints_files/ordering_MAD_families.pdf#page=14), relates three types of comparison. Each continuous surjection Ψ(A) → Ψ(B) gives an injective single-row witness B's carrier → A's carrier, hence a Katětov reduction I(A) ≤ₖ I(B). A continuous surjection fixing every natural exists exactly when each row of A is almost contained in a row of B. Thus every MAD has a strict predecessor and a local antichain of size 𝔠 for the continuous-image relation.
 
 ### Position of MAD ideals in the Katětov order
 
