@@ -3233,6 +3233,15 @@ example {κ : Type} {F : Set (ℕ → ℕ)} (h : TightED F)
     (⨅ f : F, tailValue different (checkName _ f.val) v) = ⊥ :=
   Cohen.binary_tables.preserves_maximal cone_dense h.stronglyMADED hv
 end AddED
+section AnalyticED
+open Forcing Forcing.EDNames Invariants MADTheory
+
+example : ∃ F : Set (ℕ → ℕ), IsClosed F ∧ MaximalED F ∧ #F = 𝔠 ∧
+    ∃ w : ℕ → ℕ → Sacks.Algebra, PartitionName w ∧
+      ∀ g ∈ F, tailValue different (checkName Sacks.Algebra g) w = ⊤ := by
+  obtain ⟨F, hc, hm, size⟩ := exists_closed_maximalED
+  exact ⟨F, hc, hm, size, analytic_destroyed_sacks hm hc.measurableSet.analyticSet⟩
+end AnalyticED
 section MadConstructions
 open MADTheory Invariants
 

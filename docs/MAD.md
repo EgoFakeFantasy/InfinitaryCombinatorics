@@ -343,6 +343,12 @@ Boolean 覆盖不必是逐点覆盖；每一层漏掉的点单独证为至多可
 - [EDAgreement](../InfinitaryCombinatorics/Forcing/EDAgreement.lean) 计算无穷命中与最终不同的互补布尔值。[CohenEDTrees](../InfinitaryCombinatorics/Forcing/CohenEDTrees.lean) 将任意正树名投到地模可能树，并双向核对旧树上的正性和稠密对角化。没有把正树名限制成旧树。
 - [BinaryCohenED](../InfinitaryCombinatorics/Forcing/BinaryCohenED.lean) 以模二满投影接到取值 0 或 1 的全部有限偏函数。因此 [Fischer–Switzer，定理 3.1](https://arxiv.org/pdf/2104.11291#page=7) 对任意 κ 的 Add(ω,κ) 在布尔值层成立，树的可数列共用同一个旧函数，条件不必加强。
 
+### 添加实数对解析极大最终不同族的影响
+
+- [EDCantor](../InfinitaryCombinatorics/MAD/EDCantor.lean) 在 Baire 空间的任意不可数解析集中构造 Cantor 空间的连续单射；对任意 Polish 参数化按**像**分裂，不预设参数化单射。[AnalyticED](../InfinitaryCombinatorics/Forcing/AnalyticED.lean) 给出 [Fischer–Switzer，定理 3.3 与 3.4(1)](https://arxiv.org/pdf/2104.11291#page=8) 的布尔值证明。
+- 任意完备布尔代数中，若条件 p 迫使一个二进实数名异于所有旧实数，则对每个含不可数解析子集（尤其非空完美子集）的旧最终不同族，有一个函数名在**同一 p** 下与其每个旧成员最终不同。尤其每个解析极大最终不同族都失去极大性。这是原旧族，不是把它的定义在扩张中重新解释。对解析极大族也给出 Baire 实数名版本，并把闭的极大族接到 Sacks 分支。
+- 若某个旧成员被迫与连续读取的函数无穷次相等，读取的单射性和最终不同性会将输入确定为同一个旧实数。没有假定可数递降列有非零下界，也不涉及大基数或定理 3.4(2)。
+
 ### 函数、谱与拓扑
 
 - [van Douwen 族](../InfinitaryCombinatorics/MAD/VanDouwen.lean) 在无额外基数假设下构造大小为 𝔠 的两两最终不同函数族。用未使用的函数作为储备，每步处理一个无穷定义域上的部分函数。[Graphs](../InfinitaryCombinatorics/MAD/Graphs.lean) 给出真正的子类型定义域表述，并证明加入竖列后函数图像构成 MAD 当且仅当原族满足 van Douwen 条件。
@@ -726,6 +732,12 @@ The proof follows [Schrittesser, §§2–3](https://arxiv.org/pdf/1703.01806#pag
 
 - [EDAgreement](../InfinitaryCombinatorics/Forcing/EDAgreement.lean) computes the complementary Boolean values for infinite agreement and eventual difference. [CohenEDTrees](../InfinitaryCombinatorics/Forcing/CohenEDTrees.lean) reflects arbitrary positive tree names to ground possibility trees and verifies both positivity and dense diagonalization in both directions on check names. No name is required to be an old tree.
 - [BinaryCohenED](../InfinitaryCombinatorics/Forcing/BinaryCohenED.lean) transfers countability of the tables along the surjective reduction modulo two. This yields [Fischer–Switzer, Theorem 3.1](https://arxiv.org/pdf/2104.11291#page=7) in Boolean values for literal Add(ω,κ), all finite partial functions from κ × ω to {0,1}. The same old function densely diagonalizes every tree in the sequence without strengthening the original condition.
+
+### Adding a real destroys old analytic maximal ED families
+
+- [EDCantor](../InfinitaryCombinatorics/MAD/EDCantor.lean) embeds Cantor space continuously and injectively into any uncountable analytic subset of Baire space. Its binary splitting separates **images** of the original Polish parametrization, which need not be injective. [AnalyticED](../InfinitaryCombinatorics/Forcing/AnalyticED.lean) proves the Boolean form of [Fischer–Switzer, Theorems 3.3 and 3.4(1)](https://arxiv.org/pdf/2104.11291#page=8).
+- For any complete Boolean algebra and any condition p forcing a binary name to differ from all old reals, every old ED family containing an uncountable analytic subset or a nonempty perfect subset admits one name forced by **that same p** to be eventually different from all its old members. Thus every analytic maximal ED family loses maximality. This tests the old family, not its reinterpretation in the extension. There is also a Baire-name version for analytic maximal families and a concrete Sacks-branch test on a closed maximal family.
+- Infinite agreement with one old member determines a unique old input to the continuous injection. The proof never takes a countable descent to have a nonzero lower bound and makes no large-cardinal claim from Theorem 3.4(2).
 
 ### Functions, spectrum and topology
 
