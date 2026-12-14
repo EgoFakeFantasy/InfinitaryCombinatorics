@@ -149,6 +149,16 @@
 
 `Forcing/MadMathiasSplit` 在原完备布尔代数中处理任意子集名字，仅读取其无穷部分。对小于 𝔟 个名字有同一列旧区间，使每个名字在其无穷部分都与任意旧无穷子列的区间并无穷相交；取奇偶子列即得同一个旧分裂集。这用的是 Hurewicz 选择，不只是 Menger 选择。`shelah_steprans_mathias` 把 [Chodounský–Guzmán](https://www.matmor.unam.mx/~oguzman/MAD%20survey.pdf#page=18) 命题 70 的各项接在一起：同一 σ-中心力迫满足 ccc，不加未被旧集分裂的无穷集、不加支配实且几乎有界，保持所有旧无界族，但由泛实本身破坏原 MAD 的极大性。没有迭代假设或迭代结论。
 
+### 可数逼近与 raving 扩张
+
+`MAD/RavingPacking.lean` 提取 [Brendle–Guzmán–Hrušák–Raghavan 命题 34](https://arxiv.org/pdf/2206.14936#page=13) 和 [Chodounský–Guzmán 命题 74](https://www.matmor.unam.mx/~oguzman/MAD%20survey.pdf#page=18) 的可数对角步骤。对通用 γ 序列，选出的整块最终避开每个旧成员。整并若有限，则已在理想内，不能当作新的无穷成员。
+
+`MAD/RavingExtension.lean`：CH 下，每个可数无穷 AD 种子都可扩张到同一大小为 𝔠 的 raving、完全可分 MAD。用单点行避开越来越长的初段，排除仅有有限响应的可能。本模块只作地宇宙递归，不把它当成 P-MAD 泛族定理、参数化钻石或 𝔭=𝔠 的结论。
+
+### P-MAD 的泛族
+
+`Forcing/PMad.lean`、`PMadNames.lean`、`PMadRaving.lean`：[Brendle–Guzmán–Hrušák–Raghavan 命题 34](https://arxiv.org/pdf/2206.14936#page=13) 和 [Chodounský–Guzmán 命题 74](https://www.matmor.unam.mx/~oguzman/MAD%20survey.pdf#page=18)。以可数无穷 AD 族按反包含排序，证明其可数闭性，在已有 Boolean 完成中定义泛并的成员真值。`ground_cover`、`small_eq` 分别给出实数名的地面读取与生成理想有限并模有限的公式。对任意子集名证明极大性，对任意有限块行表名证明 `gammaValue X ≤ packedValue X`，不是仅对地面行或顶元强迫有效。此处不用 CH，也没有在地面假定存在泛滤子。
+
 ### 函数、谱与拓扑
 
 - [van Douwen 族](../InfinitaryCombinatorics/MAD/VanDouwen.lean) 在无额外基数假设下构造大小为 𝔠 的两两最终不同函数族。用未使用的函数作为储备，每步处理一个无穷定义域上的部分函数。[Graphs](../InfinitaryCombinatorics/MAD/Graphs.lean) 给出真正的子类型定义域表述，并证明加入竖列后函数图像构成 MAD 当且仅当原族满足 van Douwen 条件。
@@ -303,6 +313,16 @@ One implication reads each finite stem uniformly over all reservoirs. Conversely
 ### Ground splitting in Mathias forcing
 
 `Forcing/MadMathiasSplit` reads the infinite part of arbitrary subset names in the same Boolean completion. A single ground interval sequence works for fewer than 𝔟 names: whenever a name is infinite it meets every old infinite subunion infinitely often. Even and odd intervals give one simultaneous ground splitter. The argument uses Hurewicz, not just Menger, selections. `shelah_steprans_mathias` assembles [Chodounský–Guzmán](https://www.matmor.unam.mx/~oguzman/MAD%20survey.pdf#page=18), Proposition 70: the same σ-centered forcing is ccc, adds no unsplit or dominating real, is almost bounding and preserves all old unbounded families, yet its own generic union destroys the old MAD. No iteration claim.
+
+### Countable approximations and raving extensions
+
+`MAD/RavingPacking.lean` extracts the countable diagonal step of [Brendle–Guzmán–Hrušák–Raghavan, Proposition 34](https://arxiv.org/pdf/2206.14936#page=13) and [Chodounský–Guzmán, Proposition 74](https://www.matmor.unam.mx/~oguzman/MAD%20survey.pdf#page=18). The selected blocks of a universal γ-sequence eventually avoid each old member. A finite union of the selected blocks is already small, not a new infinite member.
+
+`MAD/RavingExtension.lean`: under CH every countably infinite AD seed extends to a continuum-sized raving, completely separable MAD. Singleton rows escaping longer and longer initial segments rule out merely finite responses. This is a ground construction, not a proof here about the P-MAD generic family, parametrized diamonds, or 𝔭=𝔠.
+
+### Generic family for P-MAD
+
+`Forcing/PMad.lean`, `PMadNames.lean`, `PMadRaving.lean`: [Brendle–Guzmán–Hrušák–Raghavan, Proposition 34](https://arxiv.org/pdf/2206.14936#page=13) and [Chodounský–Guzmán, Proposition 74](https://www.matmor.unam.mx/~oguzman/MAD%20survey.pdf#page=18). Prove countable closure for countably infinite AD families ordered by reverse inclusion, and use variable membership in their generic union in the existing Boolean completion. `ground_cover` reads subset names locally and `small_eq` identifies the ideal as finite unions modulo finite errors. Maximality uses arbitrary subset names; `gammaValue X ≤ packedValue X` treats arbitrary Boolean tables of finite blocks on the part where the test holds, not just ground rows or tests forced by the top. No CH or generic filter in the ground universe is assumed.
 
 ### Functions, spectrum and topology
 

@@ -2575,6 +2575,59 @@ example {A : Set (Set ℕ)} (ha : R0.AlmostDisjoint A) (h : SS A) :
 
 end MathiasSplittingTests
 
+section RavingPackingConsumers
+open SetIdeal MADTheory Invariants
+
+example {A : Set (Set ℕ)} (ha : R0.AlmostDisjoint A) (hc : A.Countable)
+    {X : ℕ → Set (Set ℕ)} (h : UniversalGamma (generatedIdeal A) X)
+    (hne : ∀ n, (X n).Nonempty) :
+    ∃ b, ADFamily (insert b A) ∧ ∃ c, InIdeal (insert b A) c ∧
+      ∀ n, ∃ s ∈ X n, s ⊆ c := by
+  obtain ⟨b,_,ho,hit⟩ := gamma_pack hc ha.1.nonempty h
+  obtain ⟨a,ha'⟩ := ha.1.nonempty
+  have small : ∃ d, ADFamily (insert d A) ∧ InIdeal (insert d A) b := by
+    rcases b.finite_or_infinite with f | i
+    · exact ⟨a,by rw [insert_eq_of_mem ha']; exact ha.2,inIdeal_of_finite _ f⟩
+    exact ⟨b,ad_insert_orthogonal ha.2 i ho,inIdeal_of_mem (mem_insert _ _)⟩
+  obtain ⟨d,ad,hb⟩ := small
+  choose t ht using hne
+  refine ⟨d,ad,_,hb.union (inIdeal_of_finite _ (hit.biUnion
+    (t := t) (fun i _ => h.1 i _ (ht i)))),fun n => ?_⟩
+  by_cases good : ∃ s ∈ X n, s ⊆ b
+  · obtain ⟨s,mem,sub⟩ := good
+    exact ⟨s,mem,sub.trans subset_union_left⟩
+  exact ⟨_,ht n,fun _ hs => Or.inr (mem_iUnion₂.mpr ⟨n,good,hs⟩)⟩
+
+example {A : Set (Set ℕ)} (ch : (𝔠 : Cardinal.{0}) = ℵ₁)
+    (ha : R0.AlmostDisjoint A) (hc : A.Countable) :
+    ∃ D, A ⊆ D ∧ #D = 𝔠 ∧ CompletelySeparable D ∧ SS D ∧
+      StronglyTight (generatedIdeal D) ∧ ¬ Katetov (generatedIdeal D) wtIdeal := by
+  obtain ⟨D,sub,mad,card,sep,r,_⟩ := raving_extension_ch ch ha hc
+  have adm := generated_admissible mad.1
+  exact ⟨D,sub,card,sep,r.shelahSteprans adm,r.strong adm,r.not_wt adm⟩
+
+end RavingPackingConsumers
+
+section PMadConsumers
+open Forcing PMad
+
+example (p : PMad.Poset) (b : Set ℕ) (h : InIdeal p.fam b) :
+    cone p ≤ smallName (checkSubset PMad.Algebra b) :=
+  (small_le h).trans_eq (check_small b).symm
+
+example (v : ℕ → PMad.Algebra) (h : InfiniteName v) :
+    (⨆ a, PMad.member a ⊓ meetValue v a) = ⊤ :=
+  top_unique ((infiniteValue_iff.mpr h).ge.trans (PMad.maximal v))
+
+example (X : PMad.Table) (p : PMad.Algebra) (h : p ≤ gammaValue X) :
+    p ≤ packedValue X := h.trans (PMad.raving X)
+
+example (X : PMad.Table) (h : gammaValue X = ⊤) :
+    GenericMAD ∧ packedValue X = ⊤ :=
+  ⟨generic_raving_mad.1, top_unique (h.ge.trans (generic_raving_mad.2 X))⟩
+
+end PMadConsumers
+
 section MadConstructions
 open MADTheory Invariants
 
