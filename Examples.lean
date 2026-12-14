@@ -286,6 +286,26 @@ example (hm : μ.IsStrongLimit) (hu : ℵ₀ < μ) (hl : μ ≤ #X) :
   revised_gch_exact hm hu hl
 end CoveringConsumers
 
+section VietorisConsumers
+open TBE TBE.PsiSpace Filter Topology
+
+example {A : Set (Set ℕ)} (hA : ADFamily A) :
+    (∀ f : Exp (PsiSpace A) → ℝ, Continuous f → ∃ b : ℝ, ∀ x, |f x| ≤ b) ↔
+    ∀ C : FinSequence ℕ, ∃ K, MapClusterPt K atTop (blocks A C) := hyperspace_iff hA.1
+
+example {A : Set (Set ℕ)} {C : FinSequence ℕ} {L : Set A} (hL : L.Nonempty) :
+    MapClusterPt (branches L hL) atTop (blocks A C) ↔
+      ∀ P : Set ℕ, (∀ a ∈ L, (a.val \ P).Finite) →
+        R0.Centered (insert {n | C.block n ⊆ P} ((fun a : A => R0.trace C a.val) '' L)) :=
+  cluster_branches_iff hL
+
+example {A : Set (Set ℕ)} {C : FinSequence ℕ} {p : Ultrafilter ℕ}
+    (hp : (p : Filter ℕ) ≤ atTop)
+    (h : ∀ f : ℕ → ℕ, (∀ n, f n ∈ C.block n) → ∃ a ∈ A, {n | f n ∈ a} ∈ p) :
+    ∃ K, Tendsto (blocks A C) (p : Filter ℕ) (𝓝 K) := tendsto_of_captures hp h
+
+end VietorisConsumers
+
 section MadConstructions
 open MADTheory Invariants
 

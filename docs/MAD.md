@@ -25,6 +25,12 @@
 - [谱](../InfinitaryCombinatorics/MAD/Spectrum.lean) 的最小元为 𝔞，最大元为 𝔠。把 MAD 族 A 的各成员细分成谱中大小 κₐ 的 MAD 族，得到大小 max(|A|, supₐ κₐ)。由此谱对可数上确界封闭。
 - [Ψ 空间](../InfinitaryCombinatorics/MAD/Psi.lean) 中自然数子集的闭包紧当且仅当它属于 I(A)。tight 等价于对每列闭包非紧的自然数子集，存在同一个紧集与每项有无穷交。[经典应用](../Formalizations/Classics/Psi.lean) 用非空开集列的聚点判据表述伪紧性。
 
+### 非空闭集的 Vietoris 超空间
+
+- [Vietoris](../InfinitaryCombinatorics/MAD/Vietoris.lean) → [PsiBlocks](../InfinitaryCombinatorics/MAD/PsiBlocks.lean) → [VietorisTrace](../InfinitaryCombinatorics/MAD/VietorisTrace.lean) → [VietorisDiagonal](../InfinitaryCombinatorics/MAD/VietorisDiagonal.lean)。`Exp X` 采用 mathlib 幂集 Vietoris 拓扑诱导的子空间拓扑，对象为全部非空闭集，不限紧集。`Pseudocompact` 要求每个连续实函数有界。
+- `TBE.PsiSpace.hyperspace_iff`：若每个成员无限，则超空间伪紧当且仅当每列两两不交的非空有限自然数集有聚点。证明先用超滤取逐点稳定部分，再抽互不交的余块；还原时必须加上稳定部分的闭包。见 [Rodrigues–Tomita 命题 2.1](https://arxiv.org/pdf/1806.01402#page=4)。
+- `cluster_branches`、`cluster_branches_iff` 与 `blocks_tendsto_iff` 给出聚点形状、中心族与固定超滤的精确判据；`tendsto_of_captures` 只需一个自由超滤同时控制所有选择子。见 [Guzmán 等，预印本 v1，引理 2.2–2.3](https://arxiv.org/pdf/2004.08760v1#page=3)。上邻域对每个所选成员都只要求模有限包含。若照第 3 页文字改成真包含，`exact_tests_insufficient` 给出反例：在任意包含所有行的 MAD 扩张中，第 n 块取第 n 列的前 n+1 个点；每行终被击中，但各行各删一个对角点就排除了全部块。这里只排除指定的聚点，不是超空间非伪紧的证明。
+
 ## English
 
 Import `InfinitaryCombinatorics` and open `InfinitaryCombinatorics.MADTheory`. See [Examples](../Examples.lean). MAD families are infinite here. A positive set lies outside the generated ideal I(A). Complete separability requires literal containment of a member.
@@ -47,6 +53,12 @@ For 𝔰 ≤ 𝔞, use a sequence of 𝔰 positive splitters. Each old member ru
 - [VanDouwen](../InfinitaryCombinatorics/MAD/VanDouwen.lean) spends one reserve function per task to construct a continuum-sized eventually different family meeting every infinite partial function infinitely often, without cardinal hypotheses. [Graphs](../InfinitaryCombinatorics/MAD/Graphs.lean) gives the subtype-domain version and the characterization by maximality of the graphs together with all vertical columns.
 - [Spectrum](../InfinitaryCombinatorics/MAD/Spectrum.lean) proves minimum 𝔞, maximum 𝔠 and closure under countable suprema. Refining each member a of a MAD family A by a MAD family of size κₐ realizes max(|A|, supₐ κₐ).
 - In [Ψ(A)](../InfinitaryCombinatorics/MAD/Psi.lean), a set of natural numbers has compact closure exactly when it belongs to I(A). Tightness means a single compact set meets every term of any sequence of such sets with noncompact closures infinitely often. The [classical application](../Formalizations/Classics/Psi.lean) uses the open-family criterion for pseudocompactness.
+
+### Vietoris hyperspaces of nonempty closed sets
+
+- [Vietoris](../InfinitaryCombinatorics/MAD/Vietoris.lean) → [PsiBlocks](../InfinitaryCombinatorics/MAD/PsiBlocks.lean) → [VietorisTrace](../InfinitaryCombinatorics/MAD/VietorisTrace.lean) → [VietorisDiagonal](../InfinitaryCombinatorics/MAD/VietorisDiagonal.lean). `Exp X` inherits mathlib's Vietoris topology on the powerset and contains **all nonempty closed sets**, not only compact sets. `Pseudocompact` means that every continuous real-valued function is bounded.
+- `TBE.PsiSpace.hyperspace_iff` proves the disjoint finite-block test of [Rodrigues–Tomita, Proposition 2.1](https://arxiv.org/pdf/1806.01402#page=4) for any family of infinite sets. In this proof an ultrafilter first identifies the persistent part. After extracting disjoint remainders we restore the **closure** of the persistent part.
+- `cluster_branches`, `cluster_branches_iff` and `blocks_tendsto_iff` characterize the possible points, the centered tests and convergence along a fixed free ultrafilter. `tendsto_of_captures` uses the **same** free ultrafilter for all selectors. See [Guzmán et al., preprint v1, Lemmas 2.2–2.3](https://arxiv.org/pdf/2004.08760v1#page=3). The proof of 2.2 uses upper tests containing each selected member **modulo finite**. Literal containment, as printed on p. 3, does not suffice: `exact_tests_insufficient` completes the rows of ω × ω to a MAD family and tests column n through row n. Every row is eventually hit, but deleting just its diagonal point from each row excludes every block. This rules out one proposed cluster point, not pseudocompactness.
 
 ## 参考文献 · References
 
