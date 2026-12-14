@@ -1689,6 +1689,20 @@ example {M : Cardinal.{w}} (ssh : ShelahStrong.{w}) (h : FixedPointUniform M)
   rw [(ssh.uniform_reduction).mp h X κ hk hx he,if_pos hc]
 end FixedUniversalityExample
 
+section SparseObstructionsExample
+open PCF PcfProject
+universe w
+example {I : Type w} {a : I → Cardinal.{w}} {μ δ : Cardinal.{w}}
+    {P : Set (Set I)} (ssh : ShelahStrong.{w}) (hm : μ.IsSingular)
+    (hr : ∀ i, (a i).IsRegular) (ha : ∀ i, a i < μ)
+    (hp : #P ≤ Order.succ μ) (hs : ∀ S ∈ P, #S < μ)
+    (hh : ∀ U : Ideal I, U.IsUltrafilterDual → (∀ ξ < μ, U.Eventually fun i => ξ < a i) →
+      (∃ S : Set I, #S < δ ∧ U.Eventually S) → ∃ T ∈ P, U.Eventually T) :
+    ∃ d : Point (Order.succ μ) → Section a, SparseUniversal a δ μ d := by
+  obtain ⟨d,_,hd⟩ := ssh.uniform_catalogue hm hr ha hp hs
+  exact ⟨d,fun U hu ht he => hd U ht (hh U hu ht he)⟩
+end SparseObstructionsExample
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w

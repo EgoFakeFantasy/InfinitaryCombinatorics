@@ -1,4 +1,4 @@
-ℹ [2975/3072] Replayed Formalizations.A1.Check
+ℹ [2974/3014] Replayed Formalizations.A1.Check
 info: Formalizations/A1/Check.lean:91:0: 'InfinitaryCombinatorics.Formalizations.A1.cantorPair_closedForm' depends on axioms: [propext, Quot.sound]
 info: Formalizations/A1/Check.lean:92:0: 'InfinitaryCombinatorics.Formalizations.A1.countable_convex_partition' depends on axioms: [propext,
  Classical.choice,
@@ -19,7 +19,7 @@ info: Formalizations/A1/Check.lean:97:0: 'InfinitaryCombinatorics.Formalizations
 info: Formalizations/A1/Check.lean:98:0: 'InfinitaryCombinatorics.Formalizations.A1.KA_implies_KAomegaOne' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-✔ [3088/3091] Built InfinitaryCombinatorics.PCF.FixedUniversality (1.7s)
-✔ [3089/3091] Built InfinitaryCombinatorics.PCF (1.5s)
-✔ [3090/3091] Built InfinitaryCombinatorics (1.9s)
-Build completed successfully (3091 jobs).
+✔ [3089/3092] Built InfinitaryCombinatorics.PCF.SparseObstructions (1.6s)
+✔ [3090/3092] Built InfinitaryCombinatorics.PCF (1.5s)
+✔ [3091/3092] Built InfinitaryCombinatorics (1.7s)
+Build completed successfully (3092 jobs).
