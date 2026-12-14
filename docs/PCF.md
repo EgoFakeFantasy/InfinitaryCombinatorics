@@ -1239,6 +1239,32 @@ cof([μ]^{≤θ}, ⊆)≤L。这里不将逐个小支撑的谱界误充为全体
 `all_cut_extensions_request` 只选一个假想的失败标签作为请求，不把整个 pcf(a) 当成小指标族。
 参见 [Jech，定理 9.5](https://personal.science.psu.edu/txj1/preprints/singular.pdf#page=17) 的原坐标隶属版本。
 
+### 整套标签共用相同的原坐标生成元
+
+`JechSystem` 对所有同宇宙基数取生成元，谱外取空；每个支集闭，且 i ∈ B(τ) 推出 B(aᵢ) ⊆ B(τ)，不要求 τ 是原坐标。
+`jech_above` 当指标大小与最小因子之间有一个不可数正则切点时构造整套见证。候选阶段的每一对只需针对一个假想失败标签提出请求，
+从而不要求 pcf(a) 渐进。这里按 [Jech，定理 9.5](https://personal.science.psu.edu/txj1/preprints/singular.pdf#page=17) 的原坐标隶属关系要求传递性，
+不将任意外部标签属于 pcf(B(τ)) 的情形混进来。
+
+### 任意渐进乘积上全标签的闭且传递生成元
+
+`jech_9_5` 证明 [Jech，《Singular cardinals and the PCF theory》定理 9.5](https://personal.science.psu.edu/txj1/preprints/singular.pdf#page=17) 的原坐标隶属版本。
+仅要求每个正则因子大于原指标集的势，可有重复。整套 B 按所有基数给出，在谱外为空，每个 B(τ) 都是闭生成元，且 i ∈ B(τ) ⇔ B(aᵢ) ⊆ B(τ)。
+不再需要对外部标签族的大小或低值的个数加假设；`full_closed_smooth` 允许选好 B 之后再传入任意标签族。
+本定理不等同于把任意外部 σ ∈ pcf(B(τ)) 都提升成 B(σ) ⊆ B(τ) 的 `SpectralSystem`。
+
+### 小内层标签同时检验全部外层生成元
+
+`jech_tests_finite_initial` 选出全标签的同一套闭且传递生成元。预定标签 bₓ 若在 B(τ) 的谱中，就有 B(bₓ) ⊆ B(τ)，对**所有** τ 同时成立，τ 不必是预定标签。
+要求不超过预定清单大小的因子值仅有限个，允许清单大小等于最小因子。`jech_tests_set` 只数不同标签，允许上一层的基数集合。
+这是 [Abraham–Magidor §6](https://www.winterschool.eu/files/3-Cardinal_Arithmetic.pdf#page=60) 的扩张方法与 [Jech 定理 9.5](https://personal.science.psu.edu/txj1/preprints/singular.pdf#page=17) 原隶属版本的应用，不把整个谱假定为渐进。
+
+### 支撑上的完备谱与外部生成元的局部交紧致性
+
+`local_generator_compactness` 在 S 的 σ 完备谱有一份可用的小清单时，**先**选出环境全谱的闭传递系统。之后每个约束可独立选任意少于 σ 个环境生成元作并，不限于那份清单。在 S 上，全部约束之交已经由少于 σ 个约束决定。
+`TestsLabels.trace` 将每个约束的迹还原为清单中的生成元之小并；`TestsLabels.compact_on` 复用限制乘积上的原交紧致性，交的迹仍有这一形式。
+σ 正则，且只限制不超过清单大小的因子值为有限种。例子在 σ = ℵ₀ 上从任意环境标签约束抽出有限多项。参见 [Abraham–Magidor §6](https://www.winterschool.eu/files/3-Cardinal_Arithmetic.pdf#page=60) 与 [Eisworth §2](https://arxiv.org/pdf/2101.12687#page=7)。
+
 ## 尾序尺度
 
 [ScalePoints](../InfinitaryCombinatorics/PCF/ScalePoints.lean) 在同一 universe 内分开尺度长度 X、坐标 I 和正规基数族 a。这里的比较是最终逐点严格小于。尺度要求每个截面都被某项最终严格支配。通常取 I 为奇异基数 κ 的共尾度，X 为 κ⁺。定理逐一列出对这些参数用到的条件。

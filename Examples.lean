@@ -2178,6 +2178,55 @@ example {I : Type w} {a : I → Cardinal.{w}} {τ : Cardinal.{w}}
   exact hT.le hr (ht j (hT.fiber hr hp hj) hij)
 end GeneratorRequestsExample
 
+section FullGeneratorSystemExample
+open PCF PcfProject
+universe w
+example {I X : Type w} {a : I → Cardinal.{w}} {δ : Cardinal.{w}} (b : X → Cardinal.{w})
+    (hr : ∀ i, (a i).IsRegular) (hd : δ.IsRegular) (hu : ℵ₀ < δ)
+    (hi : #I < δ) (ha : ∀ i, δ < a i) :
+    ∃ B, SmoothOn a b B ∧ ∀ x, pcfClosure a (B x) = B x := by
+  obtain ⟨B,h⟩ := jech_above hr hd hu hi ha
+  exact ⟨_,h.smooth b,fun x => h.closed (b x)⟩
+end FullGeneratorSystemExample
+
+section JechGeneratorsExample
+open PCF PcfProject
+universe w
+example {I : Type w} {a : I → Cardinal.{w}}
+    (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i) :
+    ∃ B : Cardinal.{w} → Set I, (∀ τ, Generates a τ (B τ)) ∧
+      (∀ τ, pcfClosure a (B τ) = B τ) ∧
+      ∀ τ, ∀ i ∈ B τ, B (a i) ⊆ B τ := by
+  obtain ⟨B,hB⟩ := jech_9_5 hr hp
+  exact ⟨_,hB.generates,hB.closed,hB.transitive⟩
+end JechGeneratorsExample
+
+section InnerLabelsExample
+open PCF PcfProject
+universe w
+example {I L : Type w} {a : I → Cardinal.{w}} {b : L → Cardinal.{w}}
+    (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i)
+    (hl : (Set.range a ∩ Set.Iic #L).Finite) (hb : ∀ x, Possible a (b x)) :
+    ∃ B, JechSystem a B ∧ ∀ τ x, OnSupport a (B τ) (b x) → B (b x) ⊆ B τ :=
+  jech_tests_finite_initial hr hp hl hb
+end InnerLabelsExample
+
+section LocalGeneratorCompactnessExample
+open PCF PcfProject
+universe w
+example {I L : Type w} {a : I → Cardinal.{w}} {k : L → Cardinal.{w}}
+    (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i) (S : Set I)
+    (hl : (Set.range a ∩ Set.Iic #L).Finite) (hb : ∀ x, Possible a (k x))
+    (hk : ∀ ν, OnSupport a S ν → ν ∈ Set.range k) :
+    ∃ B, JechSystem a B ∧ ∀ (Y : Type w) (c : Y → Cardinal.{w}),
+      ∃ F : Set Y, F.Finite ∧ S ∩ (⋂ y ∈ F, B (c y)) = S ∩ (⋂ y, B (c y)) := by
+  obtain ⟨B,hB,h⟩ := local_generator_compactness hr hp isRegular_aleph0 S hl hb
+    (fun _ hh => hk _ (hh.onSupport hr))
+  refine ⟨_,hB,fun Y c => ?_⟩
+  obtain ⟨F,hF,e⟩ := h Y (B ∘ c) (fun y => OuterUnion.single isRegular_aleph0 B (c y))
+  exact ⟨F,Set.finite_coe_iff.mp (mk_lt_aleph0_iff.mp hF),e⟩
+end LocalGeneratorCompactnessExample
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w
