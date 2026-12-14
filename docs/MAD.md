@@ -342,6 +342,10 @@ Boolean 覆盖不必是逐点覆盖；每一层漏掉的点单独证为至多可
 - `simultaneous_of_lt_novak` 对少于 n(ω*) 行的开集序列给出一个共同的 p。`continuum_FA_iff`、`all_simultaneous_iff`、`all_p_psi_iff`、`all_p_exp_iff`、`all_hyperspaces_iff` 分别把 FA𝔠、每个 MAD 的 (𝔠,ω*) 性质、某 p 下的两个版本、每个 MAD 的超空间伪紧致性同 𝔠 < n(ω*) 等价起来。p 可依赖于 MAD；不能把“每个”替换成“存在”。
 - 反向的 `encode_dense` 把任意连续统多条稠密要求编码成一个大小为 𝔠 的 MAD 和一列不交有限块。支撑这列极限的每个 p 本身都满足全部要求，所以只测试大小恰为 𝔠 的 MAD 也足够（`large_hyperspaces_iff`）。这里不建立基树等价项，不推出无条件存在性。
 
+### 解析 P-理想扩张障碍
+
+[NoPEnvelope](../InfinitaryCombinatorics/MAD/NoPEnvelope.lean) 证明 [BGHR，定义 23、引理 24(2)](https://arxiv.org/pdf/2206.14936#page=10)：不存在真的解析 P-理想扩张等价于不能 Katětov–Blass 约化到任何这种理想，也等价于不能作普通 Katětov 约化。对映射的推前保留整个纤维都落在伪并中的值。解析性由 Cantor 码上的连续原像传递。并给出 fin×fin-like 的扩张判据及其推出 not-P 的证明。这里 not-P 不只是说原理想不是 P-理想。
+
 ### 非空闭集的 Vietoris 超空间
 
 - [Vietoris](../InfinitaryCombinatorics/MAD/Vietoris.lean) → [PsiBlocks](../InfinitaryCombinatorics/MAD/PsiBlocks.lean) → [VietorisTrace](../InfinitaryCombinatorics/MAD/VietorisTrace.lean) → [VietorisDiagonal](../InfinitaryCombinatorics/MAD/VietorisDiagonal.lean)。`Exp X` 采用 mathlib 幂集 Vietoris 拓扑诱导的子空间拓扑，对象为全部非空闭集，不限紧集。`Pseudocompact` 要求每个连续实函数有界。
@@ -710,6 +714,10 @@ The proof follows [Schrittesser, §§2–3](https://arxiv.org/pdf/1703.01806#pag
 - [UltraPseudo](../InfinitaryCombinatorics/MAD/UltraPseudo.lean) → [OmegaStar](../InfinitaryCombinatorics/MAD/OmegaStar.lean) → [PsiUltra](../InfinitaryCombinatorics/MAD/PsiUltra.lean) (+ `VietorisTrace`) → [PsiForcingAxiom](../InfinitaryCombinatorics/MAD/PsiForcingAxiom.lean) (+ `Extension`).
 - [Corral–Rodrigues, arXiv:2309.03405v2, Prop. 13, Cor. 14, Prop. 15, Cor. 16 (1)–(6)](https://arxiv.org/pdf/2309.03405v2#page=13). `Exp.pPseudo_iff` uses the **same fixed** free ultrafilter in both directions for all T₁ spaces, with sequences of nonempty opens, not arbitrary point sequences. `simultaneous_exp_iff` permits an arbitrary pool of ultrafilters. `rowTest_dense` → `rowTest_limit` → `simultaneous_of_lt_novak` handles all arrays with fewer than n(ω*) rows. For continuum many rows see `all_simultaneous_iff`, `all_p_psi_iff`, `all_p_exp_iff`: the witness may depend on the MAD family.
 - [Guzmán–Hrušák–Rodrigues–Todorčević–Tomita, arXiv:2004.08760v1, Thm. 2.4 (a), (b), (d)](https://arxiv.org/pdf/2004.08760v1#page=4). `modFinFA_iff_lt_novak` uses the actual ultrafilter topology, an attained open-dense minimum, and filters on the almost-inclusion preorder meeting arbitrary dense sets. `continuum_FA_iff` and `all_hyperspaces_iff` give the continuum equivalences. For the converse, `binary_selectors` + `ModFinDense.maximal` → `path_readback` → `encode_dense` forces *each* ultrafilter supporting a limit of one block sequence to meet all coded requirements. Testing just MAD families of size continuum suffices (`large_hyperspaces_iff`). This direct route omits the base-tree assertion. These are universal equivalences, not an unconditional existence claim.
+
+### Analytic P-ideal extensions
+
+[Brendle–Guzmán–Hrušák–Raghavan, Definition 23, Lemma 24(2) and the remarks following it](https://arxiv.org/pdf/2206.14936#page=10). For an admissible ideal J, having no proper analytic P-ideal extension is equivalent to having no Katětov–Blass reduction to such an ideal. Also prove the version for arbitrary Katětov maps: in a pushforward retain each value whose *entire* fibre is contained in the pseudo-union. Transport analyticity by a continuous map of the actual codes. The same argument gives the extension criterion for fin×fin-like and proves the implication to not-P without any determinacy or representation assumption.
 
 ### Vietoris hyperspaces of nonempty closed sets
 

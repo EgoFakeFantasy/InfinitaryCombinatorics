@@ -3186,6 +3186,15 @@ example (h : R0.splittingNumber ≤ boundingNumber) :
 
 end NoKatetovTopConsumers
 
+section AnalyticPEnvelope
+open SetIdeal MeasureTheory
+
+example {J : SetIdeal ℕ} (hj : Admissible J) (h : FiniteSquareLike J)
+    (I : SetIdeal ℕ) (hi : Admissible I) (a : AnalyticSet (codes I)) (p : PIdeal I) :
+    ¬ KatetovBlass J I :=
+  (noPEnvelope_iff_katetovBlass hj).mp h.noPEnvelope I hi a p
+
+end AnalyticPEnvelope
 section MadConstructions
 open MADTheory Invariants
 
