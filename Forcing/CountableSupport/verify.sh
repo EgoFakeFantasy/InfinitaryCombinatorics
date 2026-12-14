@@ -51,7 +51,9 @@ for module in SupportBound NamedStep RealTrace Reading CountableSupport CohenChe
     CheckedTable CheckedInduction CheckedZero CheckedIteration MillerIterationValues \
     PPointDiagonal PPointLevels PPointReflection PPointLift PPointMaster \
     RowQuotient QuotientBits QuotientTransfer QuotientApproximation QuotientSides \
-    QuotientDenial QuotientStability QuotientCandidates QuotientAdvance; do
+    QuotientDenial QuotientStability QuotientCandidates QuotientAdvance \
+    QuotientGeneric ContinuationTruth ContinuationTable ContinuationRelation \
+    ContinuationWindows ContinuationStep ContinuationTail; do
   lean -o "$out/$module.olean" "$module.lean"
 done
 lean Audit.lean

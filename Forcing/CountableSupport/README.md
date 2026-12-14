@@ -300,3 +300,13 @@ Under ground CH, `Miller.prefix_values` proves 𝔟 = 𝔰 = 𝔯 = 𝔡 = 𝔠 
 [QuotientDenial](QuotientDenial.lean) 用典范泛型名称写出一种颜色失败的公式。[QuotientStability](QuotientStability.lean) 用真值引理和拼接将失败固定在某个条件上。`stabilize` 先选定加强条件、起始阶段和颜色，再量化后续阶段、保持原基的泛型以及更强的商条件。
 
 [QuotientCandidates](QuotientCandidates.lean) 复用 YesMetaZFC 的内部有限幂集定理，对每个长度的所有可实现正位要求同时细化延续集合。[QuotientAdvance](QuotientAdvance.lean) 用对角化成员选取一个候选条件，判定该成员超过指定下标的初段。此后对任何加强条件，在下一商中只需满足尾段要求。用于主条件序列时，仍需从下一阶段得到延续关系，在 N[G] 中取得相应序列并完成融合。
+
+## Moving between two cuts / 两个阶段之间的延续
+
+[QuotientGeneric](QuotientGeneric.lean) applies YesMetaZFC’s `generic_countable_l` to active conditions over an **externally countable** ground model. Internal ω may be nonstandard. [ContinuationTruth](ContinuationTruth.lean) and [ContinuationTable](ContinuationTable.lean) encode the request at the next cut by the forcing truth lemma. The request is conditional on the original base surviving at that cut. [ContinuationRelation](ContinuationRelation.lean) finds an active condition committing to the request. [ContinuationWindows](ContinuationWindows.lean) constructs the sequence in the earlier extension.
+
+[ContinuationStep](ContinuationStep.lean) proves the transition for a given diagonal member and separately constructs one for a prescribed pair of cuts. In [ContinuationTail](ContinuationTail.lean), `moves_on_tail` fixes one strengthening, cut and colour before the two later rows are chosen. The base member can depend on these rows and the earlier generic. It works for every requested length. This does not yet produce one member for an entire cofinal sequence. The remaining steps include selecting in N[G] and fusing the master conditions.
+
+[QuotientGeneric](QuotientGeneric.lean) 在**外部可数**的地模型上对商条件使用 YesMetaZFC 的 `generic_countable_l`，允许内部 ω 非标准。[ContinuationTruth](ContinuationTruth.lean) 和 [ContinuationTable](ContinuationTable.lean) 用力迫真值引理记录下一阶段的要求，该要求以原基在该阶段仍被保持为前提。[ContinuationRelation](ContinuationRelation.lean) 找到确保该要求的商条件。[ContinuationWindows](ContinuationWindows.lean) 在较早的前缀扩张中构造所需序列。
+
+[ContinuationStep](ContinuationStep.lean) 证明了给定对角化成员时的延续步骤，也能为指定的一对阶段构造该成员。[ContinuationTail](ContinuationTail.lean) 的 `moves_on_tail` 在给定后续两阶段之前固定加强条件、起始阶段和颜色。基成员可以依赖这两个阶段和较早的泛型，对任意要求长度均有效。要为整条共尾序列固定同一个成员，仍需在 N[G] 中选取见证并融合主条件。
