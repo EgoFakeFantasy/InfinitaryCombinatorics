@@ -746,3 +746,30 @@ example {h : ℕ → ℕ} (grow : Localizer.Grows h) (f : ℕ → ℕ) :
   ⟨Localizer.captures grow f,(Localizer.dominates grow f).2⟩
 
 end LocalizerConsumers
+
+section SlalomTransferConsumers
+open InfinitaryCombinatorics.Forcing
+
+example {I : Type} (big : ℵ₁ ≤ #I) (pow : #I ^ ℵ₀ = #I)
+    {h : ℕ → ℕ} (hs : {n | 0 < h n}.Infinite) :
+    BoundingValue PartitionName PartitionName
+      (tailValue (B := Random.Product.Algebra I) (avoided h)) #I ∧
+    DominatingValue PartitionName PartitionName
+      (tailValue (B := Random.Product.Algebra I) (avoided h)) ℵ₁ :=
+  SlalomBlocks.transfer hs (Random.Product.ed_values big pow)
+
+example {I : Type} (big : ℵ₁ ≤ #I) (pow : #I ^ ℵ₀ = #I)
+    {h : ℕ → ℕ} (hs : {n | 0 < h n}.Infinite) :
+    BoundingValue PartitionName PartitionName
+      (tailValue (B := Cohen.Algebra I) (avoided h)) ℵ₁ ∧
+    DominatingValue PartitionName PartitionName
+      (tailValue (B := Cohen.Algebra I) (avoided h)) #I :=
+  SlalomBlocks.transfer hs (Cohen.ed_values big pow)
+
+example {B : Type} [CompleteBooleanAlgebra B] [Nontrivial B] :
+    ¬ NameGT PartitionName PartitionName (tailValue (B := B) different)
+      PartitionName PartitionName (tailValue (avoided (fun _ => 0))) := by
+  rw [SlalomBlocks.ed_le_anti_iff]
+  simp
+
+end SlalomTransferConsumers

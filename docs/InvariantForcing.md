@@ -193,7 +193,12 @@ For κ ≥ ℵ₁ and κ^ℵ₀ = κ, each entry is the pair **(bounding, domina
 | --- | --- | --- |
 | Eventually different · 最终不同 | (ℵ₁, κ) | (κ, ℵ₁) |
 | Localization, h tending to infinity · 宽度趋于无穷的局部化 | (ℵ₁, κ) | (ℵ₁, κ) |
-| Anti-localization, h positive · 处处正宽度的反局部化 | (ℵ₁, κ) | (κ, ℵ₁) |
+| Anti-localization, h positive infinitely often · 无穷多个坐标宽度为正的反局部化 | (ℵ₁, κ) | (κ, ℵ₁) |
+
+[Boolean Galois–Tukey connections](../InfinitaryCombinatorics/Forcing/NameGT.lean) compare truth values on all valid names. Reductions in both directions transport the upper witnesses and every smaller-family obstruction. [Packing finite blocks](../InfinitaryCombinatorics/Forcing/SlalomBlocks.lean) reduces anti-localization on the natural number alphabet to eventual difference for **every** ground width. Each forbidden code receives a different input coordinate. [The reverse reduction](../InfinitaryCombinatorics/Forcing/SlalomTransfer.lean) uses the increasing enumeration of positive-width coordinates. On a nontrivial algebra it exists exactly when there are infinitely many such coordinates. This gives the last row above by applying `SlalomBlocks.transfer` to each product’s `ed_values`.
+布尔值 Galois–Tukey 映射对所有有效名称比较真值。双向归约同时迁移上界见证和小族下界。对自然数字母表，把每个禁用编码分配到不同输入坐标，即可从最终不同得到反局部化。非平凡布尔代数上，反方向恰好要求宽度在无穷多个坐标为正。若只有有限多个，任意响应都最终避开禁集。
+
+[Ground interpretation](../InfinitaryCombinatorics/Forcing/EDSlaloms.lean) gives the native relational equivalence and a name in eventually different forcing that avoids every ground slalom of the chosen width. The name can depend on the width. 原生等价与强制扩张中的读取共用这组映射。每个基模型宽度对应一个统一逃逸名称。
 
 [Thin trials](../InfinitaryCombinatorics/Forcing/RandomTrials.lean) choose a response at a successful trial, with digit probabilities small enough for the given ground widths. Off the countable support of the forbidden sets, [the probability of a hit](../InfinitaryCombinatorics/Forcing/RandomCollision.lean) is at most the width times the trial probability. [Borel–Cantelli](../InfinitaryCombinatorics/Forcing/RandomAvoidance.lean) gives eventual avoidance. [Diagonal escape](../InfinitaryCombinatorics/Forcing/TailEscape.lean) defeats each member of a countable list at infinitely many coordinates. [Countable exceptions](../InfinitaryCombinatorics/Forcing/TailFamilies.lean) give the shared cardinal bounds.
 随机试验的成功概率按基模型给定的宽度选取，使碰撞概率之和有限。每个新禁集名称只有可数多个例外坐标。可数族的对角逃逸及反方向的基数估计同时适用于两种力迫。
