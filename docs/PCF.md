@@ -779,6 +779,10 @@ F : 𝒫(κ) × κ → κ，都有一条 p 满足 F(p ↾ s 的值域, p(s)) < p
 
 `BooleanLayers` 的 `LinkedOn D μ` 只给 D 的非零元施加同色相交要求。`linked_layers` 为 [Abraham–Magidor, Corollary 8.27](https://www.winterschool.eu/files/3-Cardinal_Arithmetic.pdf#page=82) 的集合版本：对良序递增的布尔阶段，在每个严格前段的并上有大小 ≤ θ 的主滤子迹基，且每阶段 μ-linked、μ^θ = μ、阶段数 ≤ 2^μ（μ、θ 无限），则全并 μ-linked。按首次出现赋秩，对不相交的较早元素 z，从 z 的补下选一个迹基元素得到 `Screen`；二元交提供有界秩的共同加强。`linked_rich_layers` 改从每阶段 `MeetRich` 与环境的链条件取得这些迹基，不预设极限阶段的闭性。
 
+### 修订 GCH 推出 ccc 布尔代数的联结分解
+
+文件 `CCCLinked` 的 `PCF.ccc_linked`对应 [Shelah, Sh:575, Theorem 8.1(1)](https://arxiv.org/pdf/math/9508221#page=60) 和 [Abraham–Magidor, Thm 8.23](https://www.winterschool.eu/files/3-Cardinal_Arithmetic.pdf#page=80)：μ 无限且 μ^{<ℶ_ω} = μ，任意大小 ≤ 2^μ 的 ccc 布尔代数的非零元可用 μ 色联结。布尔代数本身无需完备。`linked_of_revised` 先在任意完备代数上对给定小子集按大小归纳，余终度 ≤ μ 时分段合并，否则由 `rich_stages` 在统一指数 σ 上生成小阶段，用 θ = 2^σ 应用 `linked_rich_layers`。这里 ℶ_ω 可换成任意不可数强极限 τ，须相应满足 μ^{<τ} = μ。`ccc_colour` 经正则锥映射把结论传给任意 ccc 预序的 ≤ 2^μ 个指定条件，不要求不同条件由不同锥表示或完备化的大小界。
+
 ## 尾序尺度
 
 [ScalePoints](../InfinitaryCombinatorics/PCF/ScalePoints.lean) 在同一 universe 内分开尺度长度 X、坐标 I 和正规基数族 a。这里的比较是最终逐点严格小于。尺度要求每个截面都被某项最终严格支配。通常取 I 为奇异基数 κ 的共尾度，X 为 κ⁺。定理逐一列出对这些参数用到的条件。

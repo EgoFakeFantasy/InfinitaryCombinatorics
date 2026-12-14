@@ -1308,6 +1308,19 @@ example {B I : Type w} [CompleteBooleanAlgebra B] [LinearOrder I] [WellFoundedLT
 
 end BooleanLayersExample
 
+section CCCLinkedExample
+open PCF Forcing
+open scoped Ordinal
+universe w
+
+example {B : Type w} [BooleanAlgebra B] {μ : Cardinal.{w}}
+    (hcc : ∀ A : Set B, (∀ x ∈ A, x ≠ ⊥) → A.Pairwise (fun x y => x ⊓ y = ⊥) → A.Countable)
+    (hm : ℵ₀ ≤ μ) (hp : μ ^< (ℶ_ ω) = μ) (hb : #B ≤ 2 ^ μ) :
+    LinkedOn (univ : Set B) μ :=
+  ccc_linked hcc hm hp hb
+
+end CCCLinkedExample
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w
