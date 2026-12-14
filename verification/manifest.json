@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-12-14T06:20:29.5327887Z",
+  "checked_at_utc": "2026-12-14T06:22:52.2158523Z",
   "lean_toolchain": "leanprover/lean4:v4.30.0",
   "mathlib_revision": "c5ea00351c28e24afc9f0f84379aa41082b1188f",
   "build": "passed",
@@ -7,9 +7,9 @@
   "unfolded_R0_statements": "passed",
   "formalization_statements": "passed",
   "axiom_audit": "passed",
-  "declarations": 5580,
-  "theorem_constants": 4077,
-  "library_modules": 367,
+  "declarations": 5584,
+  "theorem_constants": 4080,
+  "library_modules": 368,
   "permitted_axioms": [
     "propext",
     "Classical.choice",
@@ -19,12 +19,12 @@
   "whitespace_scan": "passed",
   "module_coverage": "passed",
   "base_import_isolation": "passed",
-  "base_modules": 290,
+  "base_modules": 291,
   "R0_snapshot_hashes": "unchanged",
   "source_hashes": [
     {
       "path": "Audit.lean",
-      "sha256": "d0f49b658b46a72c0ad42c4c6ec3d5c24106ef0c9aee4743abbf65104ee383f5"
+      "sha256": "e390d2aca12ef1b45d6c1adee70a9cab1e500509efb50951ad94662e9234753b"
     },
     {
       "path": "CheckFormalizations.lean",
@@ -32,7 +32,7 @@
     },
     {
       "path": "Examples.lean",
-      "sha256": "ec12ea4d9e98d30e5918ecfe5ae5d16608f04d0ddec251ffb9c75b335f92c578"
+      "sha256": "7ff2298bcea27085f51b6fd91e43e79e74f1f3987daa22db0afd6440f3eec058"
     },
     {
       "path": "Formalizations.lean",
@@ -604,7 +604,7 @@
     },
     {
       "path": "InfinitaryCombinatorics/PCF.lean",
-      "sha256": "b7241a73d83f03ca2410405c839371e3de3ecc1dd602280a27941de3da384b34"
+      "sha256": "74c90c27c220d78260be31133f838068c35d4cdc7f6deb8a9b72327f0394248e"
     },
     {
       "path": "InfinitaryCombinatorics/PCF/AdaptiveHulls.lean",
@@ -785,6 +785,10 @@
     {
       "path": "InfinitaryCombinatorics/PCF/FixedReduction.lean",
       "sha256": "ffece8933d74be9d455b61db0222ad5e10c89dc7b10139c5e6f1d5902f7770de"
+    },
+    {
+      "path": "InfinitaryCombinatorics/PCF/FixedUniversality.lean",
+      "sha256": "7dfbb70380fa544ee948e32cf71083d69a2dc8af83b51ac8f49a5290b0de1ca7"
     },
     {
       "path": "InfinitaryCombinatorics/PCF/FourthSuccessor.lean",

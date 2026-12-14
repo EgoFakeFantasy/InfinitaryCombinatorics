@@ -452,6 +452,7 @@ InfinitaryCombinatorics.Forcing.PartitionName.possible: [propext, Classical.choi
 PcfProject.Ideal.subset_small: []
 InfinitaryCombinatorics.MADTheory.maximalOn_image: [propext, Classical.choice, Quot.sound]
 InfinitaryCombinatorics.SetIdeal.IsSubmeasure.exh._proof_1: [propext, Classical.choice, Quot.sound]
+InfinitaryCombinatorics.PCF.ShelahStrong.fixed_uniform_iff: [propext, Classical.choice, Quot.sound]
 InfinitaryCombinatorics.SuslinConstruction.tree._proof_3: [propext]
 InfinitaryCombinatorics.PCF.large_segments: [propext, Classical.choice, Quot.sound]
 _private.InfinitaryCombinatorics.Filters.TukeyMaximum.0.InfinitaryCombinatorics.SetIdeal.familyFilter._proof_1: [propext,
@@ -531,6 +532,7 @@ InfinitaryCombinatorics.PCF.small_support_interval: [propext, Classical.choice, 
 InfinitaryCombinatorics.SetIdeal.summable_eq_exh: [propext, Classical.choice, Quot.sound]
 InfinitaryCombinatorics.PCF.initial_chart: [propext, Classical.choice, Quot.sound]
 InfinitaryCombinatorics.PCF.belowIdeal_eq_tail: [propext, Classical.choice, Quot.sound]
+InfinitaryCombinatorics.PCF.ShelahStrong.uniform_reduction: [propext, Classical.choice, Quot.sound]
 PcfProject.Scale.mk.injEq: [propext]
 InfinitaryCombinatorics.Invariants.unbounded_unsplit: [propext, Classical.choice, Quot.sound]
 InfinitaryCombinatorics.Formalizations.R0.exists_remainder: [propext, Classical.choice, Quot.sound]
@@ -865,6 +867,7 @@ InfinitaryCombinatorics.Formalizations.FIMAD.Internal.Syntax.satisfies_FIFormula
 InfinitaryCombinatorics.PCF.possible_of_progressive: [propext, Classical.choice, Quot.sound]
 InfinitaryCombinatorics.PCF.ppAt_add: [propext, Classical.choice, Quot.sound]
 InfinitaryCombinatorics.PCF.CutBook.unique: [propext]
+InfinitaryCombinatorics.PCF.ShelahStrong.fixed_uniform_iff._simp_1_1: [propext, Classical.choice, Quot.sound]
 InfinitaryCombinatorics.PCF.cutReading_exists: [propext, Classical.choice, Quot.sound]
 _private.InfinitaryCombinatorics.PCF.OrdinalTrichotomy.0.InfinitaryCombinatorics.PCF.OrdinalProduct.coordinate_grid: [propext,
  Classical.choice,
@@ -4503,4 +4506,4 @@ InfinitaryCombinatorics.Forcing.Cohen.partition: [propext, Classical.choice, Quo
 InfinitaryCombinatorics.PCF.club_in_succ_generator: [propext, Classical.choice, Quot.sound]
 InfinitaryCombinatorics.Formalizations.A2.delta_maximal._proof_1_3: [propext, Quot.sound]
 InfinitaryCombinatorics.Formalizations.R0.regularCode_injective._proof_1_1: [propext, Quot.sound]
-Kernel audit passed: 5580 declarations, 4077 theorem constants; axioms: [propext, Classical.choice, Quot.sound]
+Kernel audit passed: 5584 declarations, 4080 theorem constants; axioms: [propext, Classical.choice, Quot.sound]

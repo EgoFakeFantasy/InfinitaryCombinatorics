@@ -1679,6 +1679,16 @@ example {I : Type w} {a : I → Cardinal.{w}} {μ : Cardinal.{w}}
   exact ⟨D,hD.trans_eq (mk_ord_toType _),hd⟩
 end CountableDominationExample
 
+section FixedUniversalityExample
+open PCF
+universe w
+example {M : Cardinal.{w}} (ssh : ShelahStrong.{w}) (h : FixedPointUniform M)
+    {X : Type w} {κ : Cardinal.{w}} (he : #X ≤ M) (hk : ℵ₀ ≤ κ)
+    (hx : κ < #X) (hc : (#X).ord.cof ≤ κ) :
+    Order.cof (FixedSets X κ) = Order.succ #X := by
+  rw [(ssh.uniform_reduction).mp h X κ hk hx he,if_pos hc]
+end FixedUniversalityExample
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w
