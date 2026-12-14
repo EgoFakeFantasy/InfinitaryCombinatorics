@@ -786,6 +786,20 @@ example (hk : κ.IsSingular) (hm : μ < κ) (hs : SquareAtMost κ μ)
   exact F.few_reflections hk ha hv.veryGood ht
 end NarrowSquareExample
 
+section ContinuousVeryGoodExample
+open PCF
+universe w₂₈
+variable {I X : Type w₂₈} [LinearOrder I] [Nonempty I] [LinearOrder X]
+  [WellFoundedLT X] [NoMaxOrder X] {a : I → Cardinal.{w₂₈}}
+
+example (F : TailScale a X) (hi : ℵ₀ ≤ #I) (h : EverywhereVeryGood F.seq) :
+    ∃ G : TailScale a X, EverywhereVeryGood G.seq ∧ ∀ δ, #I < Order.cof (Iio δ) →
+      ExactAt G.seq δ ∧ ∃ i, ∀ j ≥ i, (ordinalRows G.seq δ j).cof = Order.cof (Iio δ) := by
+  obtain ⟨G,_,hg,he⟩ := F.tighten hi h
+  exact ⟨G,hg,fun δ hd => ⟨he δ hd,
+    (he δ hd).tail_cof G.increasing hi hd (hg δ hd).good⟩⟩
+end ContinuousVeryGoodExample
+
 section SimultaneousReduction
 open PCF PcfProject
 universe w₁₅

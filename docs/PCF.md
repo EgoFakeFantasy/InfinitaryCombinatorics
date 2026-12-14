@@ -249,6 +249,17 @@ Eisworth《The Pseudopower Dichotomy》定理 3.3.1：`EventuallyGammaClosed.upg
 `not_simultaneous_of_squareAtMost` 合并定理 4 和 5 得到同时反射限制。
 这里要求统一的 μ，不能把宽度逐点小于 κ 或弱方块直接代入。
 
+### 很好尺度的连续化
+
+[ContinuousVeryGood](../InfinitaryCombinatorics/PCF/ContinuousVeryGood.lean) 对应
+[Cummings–Foreman–Magidor 定义 3.16 与定理 6](https://www.math.cmu.edu/users/jcumming/papers/jpaper.pdf#page=14)。
+`TailScale.tighten` 在同一组因子上逐点下调一条全点很好尺度，保持低共尾度行不变，
+在每个高共尾度点使该行成为新初段的精确上界。这里的测试函数任取序数值，不预设属于乘积。
+
+`ClubColumn.unique`、`ClubColumn.trace` 分别处理不同 club 的列上确界和嵌套极限点。
+`ExactAt.tail_cof` 确定新行在尾部的逐点共尾度；首段小因子不作虚假的全称保证。
+`singular_tight_of_square` 从统一宽度小于 κ 的方块一次构造因子和连续的全点很好尺度。
+
 ## cov–pp 定理
 
 令 λ = |X|。`covSize X κ θ σ` 表示 cov(λ,κ⁺,θ⁺,σ)。覆盖族成员大小至多 κ，每个大小至多 θ 的目标集都包含于少于 σ 个成员的并。对于 ℵ₀ < σ ≤ θ ≤ κ < λ 且 σ 正则，[CovPP](../InfinitaryCombinatorics/PCF/CovPP.lean) 的 `cov_pp` 证明
