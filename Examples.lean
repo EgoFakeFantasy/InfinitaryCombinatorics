@@ -885,3 +885,21 @@ example (I J : Type) (h : ℕ → ℕ) :
   Cohen.relative_good (Random.ccc _) _ _
 
 end ProductProjectionConsumers
+
+section RandomCohenConsumers
+open InfinitaryCombinatorics.Forcing
+
+example {I : Type} (big : ℵ₁ ≤ #I) (pow : #I ^ ℵ₀ = #I) :
+    DominatingValue PartitionName PartitionName
+      (tailValue (B := RandomCohen.Algebra I Unit) (caught id)) #I :=
+  (RandomCohen.localization_values (J := Unit) (h := id) big pow
+    (mk_unit.le.trans (one_le_aleph0.trans (aleph0_lt_aleph_one.le.trans big)))
+    (fun i => ⟨i+1,fun _ l => l⟩)).2
+
+example {I : Type} (pow : #I ^ ℵ₀ = #I) (strict : ℵ₁ < #I) :
+    ∃ κ μ : Cardinal, κ < μ ∧
+      BoundingValue PartitionName PartitionName (leStar (B := RandomCohen.Algebra I I)) κ ∧
+      DominatingValue PartitionName PartitionName (leStar (B := RandomCohen.Algebra I I)) μ :=
+  ⟨_,_,strict,RandomCohen.baire_values strict.le pow⟩
+
+end RandomCohenConsumers

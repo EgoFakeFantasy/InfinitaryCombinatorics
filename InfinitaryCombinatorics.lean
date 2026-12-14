@@ -26,6 +26,7 @@ import InfinitaryCombinatorics.Forcing.MadGround
 import InfinitaryCombinatorics.Forcing.MadValues
 import InfinitaryCombinatorics.Forcing.MdPreservation
 import InfinitaryCombinatorics.Forcing.Preservation
+import InfinitaryCombinatorics.Forcing.RandomCohen
 import InfinitaryCombinatorics.Forcing.RandomLocalization
 import InfinitaryCombinatorics.Forcing.RandomReal
 import InfinitaryCombinatorics.Forcing.RandomSlalom

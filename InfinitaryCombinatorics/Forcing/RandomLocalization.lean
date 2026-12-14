@@ -66,10 +66,9 @@ theorem anti_localization_values {h : ℕ → ℕ} (pos : ∀ n, 0 < h n)
   exact avoidance_values (h := h) (fun n (s : NatSlot h n) => s.val) (fun _ s => s.property)
     pick (fun _ _ => Finset.mem_singleton_self _) big pow
 
-theorem localization_values {h : ℕ → ℕ} (grow : ∀ i, ∃ k, ∀ n ≥ k, i < h n)
-    (big : ℵ₁ ≤ #I) (pow : #I ^ ℵ₀ = #I) :
-    BoundingValue PartitionName PartitionName (tailValue (B := Algebra I) (caught h)) ℵ₁ ∧
-    DominatingValue PartitionName PartitionName (tailValue (B := Algebra I) (caught h)) #I := by
+theorem localization_family (I : Type) (h : ℕ → ℕ) :
+    ∃ w : I → ℕ → ℕ → Algebra I, (∀ i, PartitionName (w i)) ∧
+      ∀ v, PartitionName v → {i | tailValue (caught h) (w i) v ≠ ⊥}.Countable := by
   obtain ⟨w,hw,few⟩ := avoidance (I := I) (h := h)
     (fun n (s : NatSlot h n) => s.val) (fun _ s => s.property)
   have miss (v : ∀ n, NatSlot h n → Algebra I) (hv : PartitionName v) :
@@ -77,6 +76,13 @@ theorem localization_values {h : ℕ → ℕ} (grow : ∀ i, ∃ k, ∀ n ≥ k,
     apply (few v hv).mono
     intro i hi hit
     exact hi (tail_opposite hv (hw i) (fun _ _ _ outside => outside) hit)
+  exact ⟨w,hw,miss⟩
+
+theorem localization_values {h : ℕ → ℕ} (grow : ∀ i, ∃ k, ∀ n ≥ k, i < h n)
+    (big : ℵ₁ ≤ #I) (pow : #I ^ ℵ₀ = #I) :
+    BoundingValue PartitionName PartitionName (tailValue (B := Algebra I) (caught h)) ℵ₁ ∧
+    DominatingValue PartitionName PartitionName (tailValue (B := Algebra I) (caught h)) #I := by
+  obtain ⟨w,hw,miss⟩ := localization_family I h
   have fit : Fits (caught h) h := fun _ A l => ⟨⟨A,l⟩,fun _ ha => ha⟩
   exact ⟨tail_unbounded_family fit grow w hw miss big,
     tail_dominating_of_family fit grow w hw miss big pow
