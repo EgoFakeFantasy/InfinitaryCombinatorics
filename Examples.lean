@@ -665,6 +665,19 @@ example (ht : θ < κ) (hk : ℵ₀ ≤ κ) (h1 : 1 < θ) (hl : κ < #X)
     (h.mp le_rfl).1
 end StrictCoverSpectrumExample
 
+section GammaFiniteRangeExample
+open PCF
+universe w₂₀
+variable {μ : Cardinal.{w₂₀}}
+
+example (hm : μ.IsSingular) (hu : ℵ₀ < μ.ord.cof) :
+    {M | ∃ θ, μ.ord.cof ≤ θ ∧ θ < μ ∧ M = ppAt μ θ}.Finite := by
+  refine (ppGammaStrict_finite hm hu isRegular_aleph0 hu.le).subset ?_
+  rintro _ ⟨θ,hlo,ht,rfl⟩
+  exact ⟨_,isRegular_succ (hu.le.trans hlo),hlo.trans_lt (Order.lt_succ _),
+    hm.isSuccLimit.succ_lt ht,(ppGammaStrict_aleph0 hm ht).symm⟩
+end GammaFiniteRangeExample
+
 section SimultaneousReduction
 open PCF PcfProject
 universe w₁₅

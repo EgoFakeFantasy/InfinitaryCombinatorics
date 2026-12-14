@@ -1900,6 +1900,7 @@ PcfProject.Ideal.IsProper.not_eventually_of_forall_not: []
 InfinitaryCombinatorics.MADTheory.maximalOn_univ_iff: []
 InfinitaryCombinatorics.SuslinConstruction.Extends.trans: [propext, Quot.sound]
 InfinitaryCombinatorics.TBE.MADSlicing.exists_slicing: [propext, Classical.choice, Quot.sound]
+InfinitaryCombinatorics.PCF.pp_of_least_crossing: [propext, Classical.choice, Quot.sound]
 PcfProject.Ideal.fubini_eventually_iff._simp_1: [propext, Classical.choice, Quot.sound]
 InfinitaryCombinatorics.LevelTree.prune_suslin: [propext, Classical.choice, Quot.sound]
 _private.InfinitaryCombinatorics.Bridges.Atlas.Shelah.0.InfinitaryCombinatorics.Atlas.mk_smallSets_le: [propext,
@@ -2501,6 +2502,7 @@ InfinitaryCombinatorics.LevelTree.normalize_splits: [propext, Classical.choice, 
 PcfProject.Ideal.generator_small_in_extendBy: []
 InfinitaryCombinatorics.TBE.PsiSpace.isOpen_iff: [propext, Classical.choice, Quot.sound]
 InfinitaryCombinatorics.Formalizations.A1.jk_succ_lt_nk._proof_1_1: [propext, Quot.sound]
+InfinitaryCombinatorics.PCF.closed_of_least_crossing: [propext, Classical.choice, Quot.sound]
 InfinitaryCombinatorics.Palomar.EndHomogeneous.nodeLive_restrict: [propext, Classical.choice, Quot.sound]
 InfinitaryCombinatorics.SetIdeal.ratio_union._simp_1_1: [propext]
 InfinitaryCombinatorics.Formalizations.A1.le_cantorPair_left._proof_1_1: [propext, Quot.sound]
@@ -2770,6 +2772,7 @@ InfinitaryCombinatorics.SetIdeal.IsSubmeasure.closed_tail: [propext, Classical.c
 InfinitaryCombinatorics.SuslinConstruction.pruned: [propext, Quot.sound]
 InfinitaryCombinatorics.LevelTree.pred: [propext]
 InfinitaryCombinatorics.monochromatic_recolor: []
+InfinitaryCombinatorics.PCF.ppGammaStrict_finite: [propext, Classical.choice, Quot.sound]
 InfinitaryCombinatorics.LevelTree.product._proof_1: [propext]
 InfinitaryCombinatorics.PCF.GammaRows.top: [propext, Classical.choice, Quot.sound]
 InfinitaryCombinatorics.LevelTree.normalize_pruned: [propext, Classical.choice, Quot.sound]
@@ -3021,6 +3024,7 @@ InfinitaryCombinatorics.FirstDifference.ne: [propext]
 _private.InfinitaryCombinatorics.Bridges.Atlas.Shelah.0.InfinitaryCombinatorics.Atlas.exists_representative: [propext,
  Classical.choice,
  Quot.sound]
+InfinitaryCombinatorics.PCF.gammaCrossings_mono: [propext, Classical.choice, Quot.sound]
 InfinitaryCombinatorics.MADTheory.finite_change_inter: [propext, Classical.choice, Quot.sound]
 _private.InfinitaryCombinatorics.Bridges.Atlas.SpeckerNegative.0.InfinitaryCombinatorics.Atlas.tupleLinearOrder._proof_1: [propext,
  Classical.choice,
@@ -3277,6 +3281,7 @@ _private.InfinitaryCombinatorics.Invariants.Localization.0.InfinitaryCombinatori
  Classical.choice,
  Quot.sound]
 InfinitaryCombinatorics.Formalizations.Roitman.normalizedI.eq_1: [propext, Classical.choice, Quot.sound]
+InfinitaryCombinatorics.PCF.max_cutoff: [propext, Classical.choice, Quot.sound]
 InfinitaryCombinatorics.partition_of_disjoint: [propext, Classical.choice, Quot.sound]
 InfinitaryCombinatorics.PCF.CompletePossible.distinct: [propext, Classical.choice, Quot.sound]
 InfinitaryCombinatorics.PCF.strictCov_spec: [propext, Classical.choice, Quot.sound]
@@ -3303,6 +3308,7 @@ R0.FinSequence.mk.congr_simp: [propext, Classical.choice, Quot.sound]
 InfinitaryCombinatorics.Invariants.Generalized.transitive: [propext, Classical.choice, Quot.sound]
 R0.centered_of_cofinite._simp_1_2: [propext]
 InfinitaryCombinatorics.Palomar.EndHomogeneous.exists_endHomogeneous_of_large: [propext, Classical.choice, Quot.sound]
+InfinitaryCombinatorics.PCF.ppGammaStrict_finite_all: [propext, Classical.choice, Quot.sound]
 InfinitaryCombinatorics.Palomar.EndHomogeneous.nodeChosen_congr: [propext, Classical.choice, Quot.sound]
 InfinitaryCombinatorics.MADTheory.nowhereMAD_iff_frechet: [propext, Classical.choice, Quot.sound]
 InfinitaryCombinatorics.Palomar.Tools.instNonemptySource: [propext, Classical.choice, Quot.sound]
@@ -3495,6 +3501,7 @@ PcfProject.ReducedProductFrame.IsPointwiseStrictExactUpperBound.isUpperBound: []
 InfinitaryCombinatorics.Ladder.below: [propext, Classical.choice, Quot.sound]
 InfinitaryCombinatorics.TBE.MADSlicing.positive_univ: [propext, Quot.sound]
 InfinitaryCombinatorics.MADTheory.block_split: [propext, Classical.choice, Quot.sound]
+InfinitaryCombinatorics.PCF.finite_least_crossings: [propext, Classical.choice, Quot.sound]
 InfinitaryCombinatorics.SetIdeal.ramsey_iff_selective: [propext, Classical.choice, Quot.sound]
 InfinitaryCombinatorics.Forcing.GoodAt.pull: [propext, Classical.choice, Quot.sound]
 InfinitaryCombinatorics.SetIdeal.densityZero_tall._simp_1_1: [propext]
@@ -3557,6 +3564,7 @@ InfinitaryCombinatorics.Formalizations.FIMAD.Internal.Syntax.closed_PairFormula.
 InfinitaryCombinatorics.PCF.cofBelow_iff: [propext, Classical.choice, Quot.sound]
 InfinitaryCombinatorics.PCF.Factors.product_bound: [propext, Classical.choice, Quot.sound]
 InfinitaryCombinatorics.PCF.GammaRepresentable.upper: [propext, Classical.choice, Quot.sound]
+InfinitaryCombinatorics.PCF.pp_tail_minimum: [propext, Classical.choice, Quot.sound]
 InfinitaryCombinatorics.Formalizations.A1.block_pair._proof_1_1: [propext, Quot.sound]
 _private.InfinitaryCombinatorics.PCF.RevisedGCH.0.InfinitaryCombinatorics.PCF.covers_of_large_rep: [propext,
  Classical.choice,
@@ -3574,6 +3582,7 @@ _private.InfinitaryCombinatorics.Bridges.Palomar.EndHomogeneous.0.InfinitaryComb
  Classical.choice,
  Quot.sound]
 InfinitaryCombinatorics.WalkSystem.tape._proof_3: [propext, Classical.choice, Quot.sound]
+InfinitaryCombinatorics.PCF.ppGammaStrict_attained_cutoff: [propext, Classical.choice, Quot.sound]
 InfinitaryCombinatorics.Forcing.SigmaLinked.knaster: [propext, Classical.choice, Quot.sound]
 PcfProject.exists_nonprincipal_ultrafilterDual_ideal_avoiding_eventual_family: [propext, Classical.choice, Quot.sound]
 InfinitaryCombinatorics.splitPick.eq_def: [propext, Classical.choice, Quot.sound]
@@ -3795,4 +3804,4 @@ InfinitaryCombinatorics.Invariants.risingSelector_strictMono: [propext, Classica
 InfinitaryCombinatorics.Forcing.Cohen.partition: [propext, Classical.choice, Quot.sound]
 InfinitaryCombinatorics.Formalizations.A2.delta_maximal._proof_1_3: [propext, Quot.sound]
 InfinitaryCombinatorics.Formalizations.R0.regularCode_injective._proof_1_1: [propext, Quot.sound]
-Kernel audit passed: 4694 declarations, 3385 theorem constants; axioms: [propext, Classical.choice, Quot.sound]
+Kernel audit passed: 4704 declarations, 3394 theorem constants; axioms: [propext, Classical.choice, Quot.sound]

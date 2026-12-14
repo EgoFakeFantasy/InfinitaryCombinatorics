@@ -27,4 +27,5 @@ import InfinitaryCombinatorics.PCF.GammaReduction
 import InfinitaryCombinatorics.PCF.GammaRows
 import InfinitaryCombinatorics.PCF.GammaUpgrade
 import InfinitaryCombinatorics.PCF.GammaUnion
+import InfinitaryCombinatorics.PCF.GammaFiniteRange
 import InfinitaryCombinatorics.PCF.RevisedPower

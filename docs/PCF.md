@@ -180,6 +180,12 @@ Eisworth《The Pseudopower Dichotomy》定理 3.3.1：`EventuallyGammaClosed.upg
 - `represented_union_iff`、`ppAt_add` 使用原来的 **≤θ** 接口，其中 cf μ ≤ θ < μ，θ 不必正则。严格参数是 θ⁺，与原文 (5.1.1)、(5.1.3) 和证明一致。
 - 当 ℵ₀ < σ 时，`strictCov_add` 将相同的分解传给 cov(μ, μ, θ, σ)，`strictCov_add_succ` 给出 (7.1.5)，`strictCov_add_cof` 给出 (7.1.9)。后二者沿用 §7.1 的范围 (7.1.1)，不把公式延伸到 θ ≥ μ。
 
+### 最小基数与伪幂有限值域
+
+固定开下界 κ，`gammaCrossings μ κ θ σ` 由 κ < η ≤ μ 中满足 σ ≤ cf η < θ、ppΓ(θ,σ)(η) ≥ μ 的奇异 η 组成。随 θ 增大这些集合递增，故非空时最小元只有有限多种（`finite_least_crossings`）。θ ≤ κ 正则时，最小元在 κ 以上 Γ 闭，否则逆单调性会使更早的 η 也达到 μ。`pp_of_least_crossing` 由此把最小元处的值化为与 θ 无关的 ppΓ((cf η)⁺,σ)(η)，并证明它控制开区间中全部相关值。
+
+对应 [Eisworth 定理 5.3.1](https://arxiv.org/pdf/2101.12687#page=20) 的不可数共尾数情形：`ppGammaStrict_finite` 在 μ 奇异、ℵ₀ < cf μ、σ 正则且 σ ≤ cf μ 时证明正则 θ ∈ (cf μ, μ) 对应的伪幂值域有限。`ppGammaStrict_finite_all` 还允许奇异 θ。这里先对任取的可数多个 θ 及其下降阈值求共同上界，再取同一开区间上的最小元；并未假设各自从不同下界取出的最小元单调。cf μ = ℵ₀ 时没有使用这一步，也不据此断言该端点的有限性。
+
 ## cov–pp 定理
 
 令 λ = |X|。`covSize X κ θ σ` 表示 cov(λ,κ⁺,θ⁺,σ)。覆盖族成员大小至多 κ，每个大小至多 θ 的目标集都包含于少于 σ 个成员的并。对于 ℵ₀ < σ ≤ θ ≤ κ < λ 且 σ 正则，[CovPP](../InfinitaryCombinatorics/PCF/CovPP.lean) 的 `cov_pp` 证明
