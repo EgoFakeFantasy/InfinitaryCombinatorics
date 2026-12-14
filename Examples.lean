@@ -1984,6 +1984,16 @@ example {I : Type w} {a : I → Cardinal.{w}} {μ τ : Cardinal.{w}}
   h.le_pp hm hr hp hb ht
 end BoundedPcfCutsExample
 
+section PcfCutClubExample
+open PCF PcfProject
+universe w
+example {δ : Cardinal.{w}} {k : Point δ → Cardinal.{w}}
+    (h : ContinuousBelow k) (hg : StrictMono k)
+    {i : Point δ} (hi : Order.IsSuccLimit i) (hu : ℵ₀ < δ) (hb : δ < k i) :
+    (k i).IsSingular :=
+  h.singular hg hi hu hb
+end PcfCutClubExample
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w
