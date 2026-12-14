@@ -333,6 +333,27 @@ example (hg : Good S A) (hs : #S < boundingNumber) (ha : #A < boundingNumber)
   exact ⟨f,h,hg'.free⟩
 
 end SparseOrbitConsumers
+section OrbitRecursionConsumers
+open MADTheory MADTheory.Orbit Invariants
+
+example (h : boundingNumber = 𝔠) (A : Set (Set ℕ))
+    (ha : R0.AlmostDisjoint A) (hc : #A < 𝔠) :
+    ∃ D, A ⊆ D ∧ MAD D ∧ #D = 𝔠 ∧ Tight D ∧
+      ∀ s, ¬ InIdeal D s → ∃ f : ℕ → ℕ, range f ⊆ s ∧ Function.Injective f ∧
+        ∀ a ∈ D, InIdeal D (f ⁻¹' a) := by
+  obtain ⟨D,hD,hm,hsize,_,ht,hf,_⟩ := tight_orbit_extension h ha hc
+  exact ⟨D,hD,hm,hsize,ht,hf⟩
+
+example (h : boundingNumber = 𝔠) :
+    ∃ D, CompletelySeparable D ∧
+      ∀ X : ℕ → Set ℕ, (∀ n, ¬ InIdeal D (X n)) →
+        ∃ b ∈ D, b ⊆ (⋃ n, X n) ∧ ∀ n, (X n ∩ b).Infinite := by
+  obtain ⟨A,ha,hc⟩ := countable_seed
+  obtain ⟨D,_,_,_,cs,_,_,hr⟩ := tight_orbit_extension h ha
+    ((le_aleph0_iff_set_countable.mpr hc).trans_lt aleph0_lt_continuum)
+  exact ⟨D,cs,hr⟩
+
+end OrbitRecursionConsumers
 section MadConstructions
 open MADTheory Invariants
 

@@ -35,6 +35,12 @@
 
 `Good.orthogonal_shift` 仅要求生成元数小于 𝔟；`Good.positive_shift` 与 `Good.positive_seed` 要求种子数也小于 𝔟。后者直接处理任意可数列正集，无需先验不交。`Good.orthogonal_rows` 给出逐行子集的并。这里使用强不变量，未声称一般 non(𝓜) 阈值的命题 46。
 
+### 同一轨道族的连续统递归
+
+`OrbitLimit` 中的 `MADTheory.Orbit.Good.past`把一个词的全部字母和两个种子放在同一阶段复核。由 `Good.advance`，正集里可以加入新单射，之后仍为正的各行再用同一个种子无限命中。已经变小的行在更大理想中依然小。整个递归不需要 𝔠 正则。
+
+[定理 55](https://doi.org/10.1017/jsl.2023.25) 的构造部分：`tight_orbit_extension` 在 𝔟 = 𝔠 下，把任意大小小于 𝔠 的无限 AD 族扩成大小 𝔠 的 tight、完全可分 MAD 族。每个最终正集包含一个单射的像；该单射把每个最终生成元拉回小集，包括后加入的成员。它也给出单成员同时命中以及包含在各行并集内的保证。Katětov 极大性的最后一步要配合齐一性判据。
+
 ### 函数、谱与拓扑
 
 - [van Douwen 族](../InfinitaryCombinatorics/MAD/VanDouwen.lean) 在无额外基数假设下构造大小为 𝔠 的两两最终不同函数族。用未使用的函数作为储备，每步处理一个无穷定义域上的部分函数。[Graphs](../InfinitaryCombinatorics/MAD/Graphs.lean) 给出真正的子类型定义域表述，并证明加入竖列后函数图像构成 MAD 当且仅当原族满足 van Douwen 条件。
@@ -73,6 +79,12 @@ Preimages need not be infinite. This step does not yet construct a covering orbi
 For the successor steps of [Guzmán §5, Theorem 55](https://doi.org/10.1017/jsl.2023.25), we use bounding directly. In `OrbitScale`, `bounded` controls old injections and their inverses at once, so endpoints of old paths are comparable in both directions by finite iterates. Theorem `thin_rows` hits each prescribed infinite row infinitely often while separating range points into distinct comparison classes. A fast new injection moves strictly upwards. The proof of `Free.insert_fast` shortens every hypothetical nonempty reduced cycle by identifying two returns to the same range point.
 
 Theorem `Good.orthogonal_shift` requires fewer than 𝔟 generators; `Good.positive_shift` and `Good.positive_seed` also bound the seed size by < 𝔟. The latter handles arbitrary countable lists of positive sets, without disjointness. Theorem `Good.orthogonal_rows` gives the rowwise union formulation. The invariant is stronger than niceness; this is not a claim at the general non(𝓜) threshold of Proposition 46.
+
+### Continuum recursion for a single orbit family
+
+In `OrbitLimit`, `Good.past` captures both seeds and every letter of a finite word at one stage. Theorem `Good.advance` first adds the injection for a positive set, then adds a common seed for the rows if all are still positive. Small sets remain small. No regularity of 𝔠 is needed.
+
+Construction in [Theorem 55](https://doi.org/10.1017/jsl.2023.25): under 𝔟 = 𝔠, `tight_orbit_extension` extends any infinite AD seed of size < 𝔠 to a single tight, completely separable MAD family of size 𝔠. Every final positive set contains the range of an injection pulling **all final generators**, even those added later, back to small sets. One member hits all positive rows infinitely often while staying inside their union. The final Katětov maximality implication uses the uniformity criterion.
 
 ### Functions, spectrum and topology
 
