@@ -87,6 +87,7 @@ import InfinitaryCombinatorics.PCF.DiagonalSpectrum
 import InfinitaryCombinatorics.PCF.NormalCovPP
 import InfinitaryCombinatorics.PCF.NormalArithmetic
 import InfinitaryCombinatorics.PCF.GammaIdealImages
+import InfinitaryCombinatorics.PCF.GammaCovProduct
 import InfinitaryCombinatorics.PCF.GammaInaccessibility
 import InfinitaryCombinatorics.PCF.StrictCovPP
 import InfinitaryCombinatorics.PCF.StrictCoverSpectrum

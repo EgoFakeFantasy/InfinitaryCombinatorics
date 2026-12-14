@@ -1136,6 +1136,10 @@ cof([μ]^{≤θ}, ⊆)≤L。这里不将逐个小支撑的谱界误充为全体
 
 `GammaIdealImages.lean` 逐项对照 [Eisworth 定义1.3与引理3.1](https://arxiv.org/pdf/2611.17157#page=3)，用 ≤ θ 记 Γ(θ⁺, σ) 的支撑。对同一族，`gammaCofinal_iff_partial` 在支撑上的偏函数取严格上界，所选 < σ 行可依赖支撑与偏函数；`imagePossible_empty_iff` 在支撑子积自身取真共尾度。`gammaCofinality_eq` 在 progressive 时给小谱上确界，可取 σ=ω；这里 θ 是包含端点的参数。
 
+### 小谱、伪幂、全区间乘积与覆盖数
+
+`GammaCovProduct.lean` 补齐 [Eisworth 定理1](https://arxiv.org/pdf/2611.17157#page=10) 的四个量。在 σ 正则且 ω<σ≤θ≤κ<|X| 时，`cov_pp_window` 给 cov(|X|, κ⁺, θ⁺, σ)、≤ κ 个正则标签的 Γ(θ⁺,σ) 小谱上确界、|X| 加原 `GammaValues` 上确界、整个 (κ, |X|] 正则区间的 Γ(θ⁺,σ) 共尾度相等。直接复用 `cov_pp`，另外两项由平凡理想像导出。`regLabel_spec` 构造同一 universe 内的无重复全区间，不要求全区间 progressive；`cov_pp_four` 也接受有重复的枚举。
+
 ## 尾序尺度
 
 [ScalePoints](../InfinitaryCombinatorics/PCF/ScalePoints.lean) 在同一 universe 内分开尺度长度 X、坐标 I 和正规基数族 a。这里的比较是最终逐点严格小于。尺度要求每个截面都被某项最终严格支配。通常取 I 为奇异基数 κ 的共尾度，X 为 κ⁺。定理逐一列出对这些参数用到的条件。

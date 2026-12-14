@@ -1872,6 +1872,16 @@ example {I : Type w} {a : I → Cardinal.{w}} (θ σ : Cardinal.{w})
   gammaCofinality_eq θ hr hp hs
 end GammaIdealImagesExample
 
+section GammaCovProductExample
+open PCF PcfProject
+universe w
+example {X : Type w} {κ θ σ : Cardinal.{w}}
+    (hs : σ.IsRegular) (hu : ℵ₀ < σ) (hst : σ ≤ θ) (ht : θ ≤ κ) (hl : κ < #X) :
+    sSup (GammaSpectrum #X κ θ σ) = gammaCofinality (regLabel κ #X) θ σ :=
+  let c := cov_pp_window hs hu hst ht hl
+  c.1.symm.trans c.2.2
+end GammaCovProductExample
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w
