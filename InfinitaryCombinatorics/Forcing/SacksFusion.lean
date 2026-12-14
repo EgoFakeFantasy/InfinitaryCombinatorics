@@ -60,11 +60,19 @@ private theorem fork (p : Poset) :
 
 /-- Build a closed intersection containing an injection of Cantor
 space, then pass to a nonempty perfect subset by Cantor–Bendixson. -/
-theorem fusion (p : Poset) (g : ℕ → Poset → Poset) (le : ∀ n r, g n r ≤ r) :
+theorem fusion_in {M : Set Poset} (split : Poset → Bool → Poset)
+    (sub : ∀ r b, split r b ≤ r)
+    (apart : ∀ r, Disjoint (split r false).val (split r true).val)
+    (children : ∀ r ∈ M, ∀ b, split r b ∈ M)
+    {p : Poset} (hp : p ∈ M) (g : ℕ → Poset → Poset)
+    (le : ∀ n r, g n r ≤ r) (keep : ∀ n r, r ∈ M → g n r ∈ M) :
     ∃ q ≤ p, ∀ n, ∃ v : List.Vector Bool n → Poset,
-      cone q ≤ ⨆ s, cone (g n (v s)) := by
-  choose split sub apart using fork
+      (∀ s, v s ∈ M) ∧ cone q ≤ ⨆ s, cone (g n (v s)) := by
   let T : List Bool → Poset := List.rec (motive := fun _ => Poset) p (fun b l r => split (g l.length r) b)
+  have inside (l : List Bool) : T l ∈ M := by
+    induction l with
+    | nil => exact hp
+    | cons b l ih => exact children _ (keep l.length _ ih) b
   let D (l : List Bool) := (T l).val
   have step (l : List Bool) (b : Bool) : D (b :: l) ⊆ (g l.length (T l)).val :=
     sub _ b
@@ -99,9 +107,22 @@ theorem fusion (p : Poset) (g : ℕ → Poset → Poset) (le : ∀ n r, g n r �
     exact mem
   obtain ⟨K,h,nk,l⟩ := exists_perfect_nonempty_of_isClosed_of_not_countable closed (large inc inj)
   exact ⟨⟨K,h,nk⟩,fun _ hx => (l hx).1,fun n =>
-    ⟨V n,cover (fun _ hx => mem_iInter.mp (l hx).2 n)⟩⟩
+    ⟨V n,fun s => inside s.val,cover (fun _ hx => mem_iInter.mp (l hx).2 n)⟩⟩
+
+theorem splitting_rule :
+    ∃ split : Poset → Bool → Poset, (∀ r b, split r b ≤ r) ∧
+      ∀ r, Disjoint (split r false).val (split r true).val := by
+  choose split sub apart using fork
+  exact ⟨split,sub,apart⟩
+
+theorem fusion (p : Poset) (g : ℕ → Poset → Poset) (le : ∀ n r, g n r ≤ r) :
+    ∃ q ≤ p, ∀ n, ∃ v : List.Vector Bool n → Poset,
+      cone q ≤ ⨆ s, cone (g n (v s)) := by
+  obtain ⟨split,sub,apart⟩ := splitting_rule
+  obtain ⟨q,l,level⟩ := fusion_in split sub apart (fun _ _ _ => mem_univ _)
+    (mem_univ p) g le (fun _ _ _ => mem_univ _)
+  exact ⟨q,l,fun n => (level n).imp fun _ h => h.2⟩
 
 end Sacks
-
 
 end InfinitaryCombinatorics.Forcing

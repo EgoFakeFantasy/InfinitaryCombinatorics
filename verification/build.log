@@ -1,4 +1,4 @@
-ℹ [3028/3127] Replayed Formalizations.A1.Check
+ℹ [3005/3071] Replayed Formalizations.A1.Check
 info: Formalizations/A1/Check.lean:91:0: 'InfinitaryCombinatorics.Formalizations.A1.cantorPair_closedForm' depends on axioms: [propext, Quot.sound]
 info: Formalizations/A1/Check.lean:92:0: 'InfinitaryCombinatorics.Formalizations.A1.countable_convex_partition' depends on axioms: [propext,
  Classical.choice,
@@ -19,5 +19,16 @@ info: Formalizations/A1/Check.lean:97:0: 'InfinitaryCombinatorics.Formalizations
 info: Formalizations/A1/Check.lean:98:0: 'InfinitaryCombinatorics.Formalizations.A1.KA_implies_KAomegaOne' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-✔ [3126/3127] Built InfinitaryCombinatorics (23s)
-Build completed successfully (3127 jobs).
+✔ [3118/3130] Built InfinitaryCombinatorics.Forcing.SacksFusion (22s)
+✔ [3119/3130] Built InfinitaryCombinatorics.Forcing.Master (26s)
+✔ [3120/3130] Built InfinitaryCombinatorics.Forcing.SacksReal (23s)
+✔ [3121/3130] Built InfinitaryCombinatorics.Forcing.SacksReading (26s)
+✔ [3122/3130] Built InfinitaryCombinatorics.Forcing.SacksMaster (26s)
+✔ [3123/3130] Built InfinitaryCombinatorics.Forcing.MasterReading (26s)
+✔ [3124/3130] Built InfinitaryCombinatorics.Forcing.SacksCodes (25s)
+✔ [3125/3130] Built InfinitaryCombinatorics.Forcing.SacksCover (25s)
+✔ [3126/3130] Built InfinitaryCombinatorics.Forcing.SacksAntichain (25s)
+✔ [3127/3130] Built InfinitaryCombinatorics.Forcing.SacksPreservation (26s)
+✔ [3128/3130] Built InfinitaryCombinatorics.Forcing.SacksValues (26s)
+✔ [3129/3130] Built InfinitaryCombinatorics (23s)
+Build completed successfully (3130 jobs).

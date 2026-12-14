@@ -962,3 +962,15 @@ example (ch : (𝔠 : Cardinal.{0}) = ℵ₁) :
   (Sacks.ch_values ch).2
 
 end SacksConsumers
+
+section MasterConsumers
+open InfinitaryCombinatorics.Forcing
+
+example : ProperOnClub Sacks.Poset ∧ ¬ CCC Sacks.Poset :=
+  ⟨Sacks.properOnClub,Sacks.not_ccc⟩
+
+example {P X : Type} [Preorder P] (proper : ProperOnClub P) (big : ℵ₀ < #X)
+    (v : ℕ → X → Completion P) (hv : PartitionName v) : (⨅ x, ⨆ n, v n x) = ⊥ :=
+  proper.no_collapse hv big
+
+end MasterConsumers
