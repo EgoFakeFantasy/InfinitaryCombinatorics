@@ -74,10 +74,11 @@ variable {p : Set I → X} {d : ∀ x, Point (b x) → Section a}
 
 /-- Only one scale per distinct label is needed: at a support of
 maximum μ its complement to the μ-generator is already small. -/
-theorem cutReading_with_peaks [Nonempty X] (hr : ∀ i, (a i).IsRegular)
+theorem cutReading_with_maxima [Nonempty X] (hr : ∀ i, (a i).IsRegular)
     (hp : ∀ i, #I < a i) (hb : ∀ x, Possible a (b x))
     (hk : ∀ μ, Possible a μ → μ ∈ range b) :
-    ∃ p d, CutReading a b p d ∧ ∀ S, S.Nonempty → OnSupport a S (b (p S)) := by
+    ∃ p d, CutReading a b p d ∧ ∀ S, S.Nonempty →
+      OnSupport a S (b (p S)) ∧ (∀ ν, OnSupport a S ν → ν ≤ b (p S)) := by
   classical
   obtain ⟨B,hB⟩ := closed_generators_for hr hp b
   let J (x) := (belowIdeal a (b x)).localize (B x)
@@ -94,7 +95,7 @@ theorem cutReading_with_peaks [Nonempty X] (hr : ∀ i, (a i).IsRegular)
   choose p hpeak using hs
   choose rank hRank using fun v : Section a => fun x => (s x).cofinal v
   let d (x) : Point (b x) → Section a := (s x).seq
-  refine ⟨p,d,⟨rank,?_⟩,fun S hS => (hpeak S hS).1⟩
+  refine ⟨p,d,⟨rank,?_⟩,hpeak⟩
   intro S hS v t ht T hT
   have hc : (belowIdeal a (Order.succ (b (p S)))).Small S :=
     (below_iff_onSupport hr).mpr fun _ hw => Order.lt_succ_iff.mpr ((hpeak S hS).2 _ hw)
@@ -108,6 +109,13 @@ theorem cutReading_with_peaks [Nonempty X] (hr : ∀ i, (a i).IsRegular)
     exact or_iff_not_imp_left.mpr fun hn => ⟨not_lt.mpr hi.2,
       Classical.byContradiction fun hm => hn ⟨hi.1,hm⟩⟩
   exact (below_iff_onSupport hr).mp hsm _ (hpeak T hT).1
+
+theorem cutReading_with_peaks [Nonempty X] (hr : ∀ i, (a i).IsRegular)
+    (hp : ∀ i, #I < a i) (hb : ∀ x, Possible a (b x))
+    (hk : ∀ μ, Possible a μ → μ ∈ range b) :
+    ∃ p d, CutReading a b p d ∧ ∀ S, S.Nonempty → OnSupport a S (b (p S)) := by
+  obtain ⟨p,d,h,hp'⟩ := cutReading_with_maxima hr hp hb hk
+  exact ⟨p,d,h,fun S hs => (hp' S hs).1⟩
 
 theorem cutReading_exists [Nonempty X] (hr : ∀ i, (a i).IsRegular)
     (hp : ∀ i, #I < a i) (hb : ∀ x, Possible a (b x))
@@ -231,9 +239,18 @@ def AdaptiveCuts (a : I → Cardinal.{u}) (δ : Cardinal.{u}) (V : Set (Section 
       (∀ t u, t < u → ∀ i, F t (fun z => r z.val) (r t) i < r u i) ∧
       ∀ t, ∃ v ∈ V, ∀ i ∈ seed t (fun z => r z.val), v i = c i
 
+/-- Comparison rows need drop in rank only on nonempty small supports.
+No row has to work on the entire index set. -/
+structure SmallCutReading (a : I → Cardinal.{u}) (b : X → Cardinal.{u})
+    (p : Set I → X) (d : ∀ x, Point (b x) → Section a) (δ : Cardinal.{u}) : Prop where
+  drops : ∃ rank : Section a → Section b, ∀ (S : Set I), S.Nonempty → #S < δ →
+    ∀ (v : Section a) (t : Point (b (p S))), rank v (p S) < t →
+        let T := S ∩ {i | d (p S) t i ≤ v i}
+        T.Nonempty → b (p T) < b (p S)
+
 /-- A single codebook: intersect clubs only on the small support in
 question and charge only the labels selected on small supports. -/
-theorem CutReading.adaptive (hc : CutReading a b p d)
+theorem SmallCutReading.adaptive (hc : SmallCutReading a b p d δ)
     (hr : ∀ i, (a i).IsRegular) (hd : δ.IsRegular) (hu : ℵ₀ < δ)
     (ha : ∀ i, δ < a i) (hb : ∀ x, (b x).IsRegular) (hx : ∀ x, δ < b x)
     (hm : ℵ₀ ≤ M) (Y : Set X) (hsize : #Y ≤ M) (hle : ∀ x ∈ Y, b x ≤ M)
@@ -284,7 +301,7 @@ theorem CutReading.adaptive (hc : CutReading a b p d)
         let T := S ∩ {i | d x (w u x) i ≤ r t i}
         have hT : read T := by
           by_cases hm : T.Nonempty
-          · exact ih _ (hRank S hn _ _ (hR _ _ htu x) hm) T (hstep S hS t u)
+          · exact ih _ (hRank S hn hsmall _ _ (hR _ _ htu x) hm) T (hstep S hS t u)
               ((mk_le_mk_of_subset inter_subset_left).trans_lt hsmall) rfl
           exact rempty T hm
         obtain ⟨L,hL,heq⟩ := hT
@@ -311,6 +328,18 @@ theorem CutReading.adaptive (hc : CutReading a b p d)
   simp only [code,dif_pos hn]
   exact le_antisymm (Finset.sup'_le _ _ fun v hv => hL _ hv i)
     (hvi.symm.trans_le (Finset.le_sup' (fun v => v.val i) hv))
+
+/-- A single codebook: intersect clubs only on the small support in
+question and charge only the labels selected on small supports. -/
+theorem CutReading.adaptive (hc : CutReading a b p d)
+    (hr : ∀ i, (a i).IsRegular) (hd : δ.IsRegular) (hu : ℵ₀ < δ)
+    (ha : ∀ i, δ < a i) (hb : ∀ x, (b x).IsRegular) (hx : ∀ x, δ < b x)
+    (hm : ℵ₀ ≤ M) (Y : Set X) (hsize : #Y ≤ M) (hle : ∀ x ∈ Y, b x ≤ M)
+    (hpeak : ∀ S : Set I, S.Nonempty → #S < δ → p S ∈ Y) :
+    ∃ V : Set (Section a), #V ≤ M ∧ AdaptiveCuts a δ V := by
+  obtain ⟨r,hr'⟩ := hc.drops
+  have h : SmallCutReading a b p d δ := ⟨r,fun S hS _ => hr' S hS⟩
+  exact h.adaptive hr hd hu ha hb hx hm Y hsize hle hpeak
 
 /-- A uniform finite codebook for cuts satisfying arbitrary prescribed
 history requirements. `M` only bounds the number and lengths of the

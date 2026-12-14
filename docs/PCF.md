@@ -1028,6 +1028,20 @@ cf θ 切分 θ 大小的目标并收缩块；端点 κ = θ 不要求 θ^cf θ 
 则 cof([μ]^{≤θ}, ⊆)≤L。本项不把逐预定支撑的余终性当成自适应读码，
 也未从 SSH 无条件推出所需码本。
 
+### 自适应读码的局部拼接与反向刻画
+
+`CharacteristicCover` 保留原入口，并将原证明中实际得到的最大谱标号
+`cutReading_with_maxima` 与仅在小支撑上要求下降的
+`SmallCutReading.adaptive` 单列出来。
+`SparseReading` 的 `adaptive_of_atlas`
+允许非渐进的整族：小支撑只要能嵌入某张渐进图，且图数和各图的谱均不超过 L 即可。
+余支撑切换到另一张图时，用 `onSupport_image_local` 把最大标号送回旧图；
+这一步不要求各图的生成元或尺度相互相容。
+`CoverBound.adaptive` 从单块覆盖同时构造图及其谱界。
+由 `sparse_cuts_iff`，坐标穷尽 (θ⁺, μ] 的正则基数、总数 ≤μ、非空，
+ℵ₀≤θ<min(μ,L) 时，大小 ≤L 的自适应码本恰好等价于
+cof([μ]^{≤θ}, ⊆)≤L。这里不将逐个小支撑的谱界误充为全体自适应码本。
+
 ## 尾序尺度
 
 [ScalePoints](../InfinitaryCombinatorics/PCF/ScalePoints.lean) 在同一 universe 内分开尺度长度 X、坐标 I 和正规基数族 a。这里的比较是最终逐点严格小于。尺度要求每个截面都被某项最终严格支配。通常取 I 为奇异基数 κ 的共尾度，X 为 κ⁺。定理逐一列出对这些参数用到的条件。

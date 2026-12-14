@@ -1628,6 +1628,19 @@ example {I : Type w} [Nonempty I] {a : I → Cardinal.{w}} {V : Set (Section a)}
   hv.sparse_cover hr ht hx ha hb hall hV hL
 end SparseCutsExample
 
+section SparseReadingExample
+open PCF
+universe w
+example {I : Type w} [Nonempty I] {a : I → Cardinal.{w}} {μ θ L : Cardinal.{w}}
+    (hr : ∀ i, (a i).IsRegular) (ht : ℵ₀ ≤ θ) (hx : θ < μ) (hI : #I ≤ μ)
+    (ha : ∀ i, Order.succ θ < a i) (hb : ∀ i, a i ≤ μ)
+    (hall : ∀ ν, ν.IsRegular → Order.succ θ < ν → ν ≤ μ → ν ∈ range a)
+    (hL : θ < L) :
+    (∃ V : Set (Section a), #V ≤ L ∧ AdaptiveCuts a (Order.succ θ) V) ↔
+      CoverBound (Point μ) θ θ 2 L :=
+  sparse_cuts_iff hr ht hx hI ha hb hall hL
+end SparseReadingExample
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w
