@@ -1882,6 +1882,17 @@ example {X : Type w} {κ θ σ : Cardinal.{w}}
   c.1.symm.trans c.2.2
 end GammaCovProductExample
 
+section GammaSupportSpectrumExample
+open PCF PcfProject
+universe w
+example {I : Type w} {a : I → Cardinal.{w}} {θ σ : Cardinal.{w}}
+    (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i)
+    (hs : σ.IsRegular) (hst : σ < θ) :
+    gammaCofinalityStrict a θ σ = sSup {τ | ∃ S : Set I, #S < θ ∧
+      CompletePossible (fun i : S => a i.val) σ τ} :=
+  gammaCofinalityStrict_eq hr hp hs ((one_lt_aleph0.trans_le hs.aleph0_le).trans hst)
+end GammaSupportSpectrumExample
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w
