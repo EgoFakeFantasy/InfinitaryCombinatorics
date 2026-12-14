@@ -812,6 +812,19 @@ example {A : ℕ → Set ℕ} (ha : Monotone A) (hd : ∀ n, (A (n+1) \ A n).Inf
 
 end EscapingRowsExample
 
+section EscapingLaddersExample
+open PCF PCF.OrdinalProduct Invariants
+
+example {A : ℕ → Set ℕ} (ha : Monotone A)
+    (hd : ∀ n, (A (n+1) \ A n).Infinite) (h : dominatingNumber = ℵ₁) :
+    ∃ f : PCF.Point ℵ₁ → ℕ → Ordinal.{0}, OrdinalProduct.Increasing (onSet univ) f ∧
+      (∃ g, Upper (onSet univ) f g ∧ ∀ n, UniformExact (A n) f g ℵ₁) ∧
+      ∀ σ, ¬ ∃ g, ExactUpper (onSet (diagonalSet A σ)) f g := by
+  obtain ⟨f,hf,hu,he,hn⟩ := escaping_ladders ha hd h
+  exact ⟨f,hf,⟨_,hu,he⟩,fun σ => (hn _ (diagonalSet_covers A σ)).2⟩
+
+end EscapingLaddersExample
+
 section SimultaneousReduction
 open PCF PcfProject
 universe w₁₅
