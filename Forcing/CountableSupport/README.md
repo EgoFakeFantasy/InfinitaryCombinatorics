@@ -155,3 +155,18 @@ Run `bash verify.sh` here. Set `YESMETA_ROOT` to an existing checkout at the pin
 [LongIterations](LongIterations.lean) proves `Miller.omega_two` and `Mathias.omega_two` in every corresponding generic extension over a CH ground. Both preserve ω₁ and ω₂ and prove regularity of ω₂. Miller gives 𝔡 = 𝔠 = ℵ₂ and Mathias gives 𝔟 = 𝔡 = 𝔰 = 𝔠 = ℵ₂. [SuccessorBasis](SuccessorBasis.lean) uses one injection name for the factor and [TwoBasis](TwoBasis.lean) chooses representatives by a dense first component and the forced index. [DensityInduction](DensityInduction.lean) combines this with the limit argument. [Density](Density.lean) reflects the ground formulas using YesMetaZFC, removing the external enumeration.
 
 [LongIterations](LongIterations.lean) 中的 `Miller.omega_two` 和 `Mathias.omega_two` 对任意相应的泛型扩张成立，地模型假设为 CH。二者均保持 ω₁ 和 ω₂ 并证明 ω₂ 正则。Miller 给出 𝔡 = 𝔠 = ℵ₂，Mathias 给出 𝔟 = 𝔡 = 𝔰 = 𝔠 = ℵ₂。[SuccessorBasis](SuccessorBasis.lean) 取因子的单射名称，[TwoBasis](TwoBasis.lean) 根据第一坐标稠密集中的条件及其强制的编号选代表。[DensityInduction](DensityInduction.lean) 将后继步与极限步合并。[Density](Density.lean) 调用上游对地模型公式的反射，消去外部枚举。
+
+## Generic extensions and object sentences / 泛型扩张与对象句子
+
+[LongModels](LongModels.lean) starts with the YesMetaZFC collapse model of CH and takes a countable elementary substructure. The two `extension_model` theorems construct the row histories, terminal generics and quotient models. [ValueSentences](ValueSentences.lean) connects their least-cardinality results to closed sentences in the language of membership.
+
+[LongModels](LongModels.lean) 取 YesMetaZFC 的 CH 塌缩模型的可数初等子结构。两个 `extension_model` 定理构造迭代历史、终阶段泛型及商模型。[ValueSentences](ValueSentences.lean) 把最小基数结论对应到隶属语言的闭句。
+
+| Sentence / 句子 | Values / 取值 | Witness / 见证 |
+| --- | --- | --- |
+| `Values.dc` | 𝔡 = 𝔠 = ℵ₂ | Miller |
+| `Values.bsdc` | 𝔟 = 𝔰 = 𝔡 = 𝔠 = ℵ₂ | Mathias |
+
+`Values.consistency` uses Project soundness to prove syntactic consistency for both augmented theories. `Values.independence` proves that ZFC derives neither sentence nor its negation. CH refutes each entire conjunction through its continuum clause. The Miller calculation leaves 𝔟 and 𝔰 open in the formalization.
+
+`Values.consistency` 用 Project 可靠性证明两种扩充理论的句法一致性。`Values.independence` 证明对每个句子，ZFC 既不能推出它，也不能推出它的否定。CH 通过连续统取值排除整个合取。Miller 模型中 𝔟 和 𝔰 的取值仍待形式化。
