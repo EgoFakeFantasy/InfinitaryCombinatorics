@@ -2227,6 +2227,38 @@ example {I L : Type w} {a : I → Cardinal.{w}} {k : L → Cardinal.{w}}
   exact ⟨F,Set.finite_coe_iff.mp (mk_lt_aleph0_iff.mp hF),e⟩
 end LocalGeneratorCompactnessExample
 
+section OmegaSuccessorsExample
+
+open PCF
+universe u
+variable {κ : Cardinal.{u}}
+
+/-- Thin the finite-successor tower arbitrarily while retaining
+  the full pseudopower value at its limit. -/
+example (hk : ℵ₀ ≤ κ)
+    (he : pseudopower (omegaStep κ) = Order.succ (omegaStep κ))
+    {S : Set (ULift.{u} ℕ)} (hs : ∀ n : ℕ, ∃ m ≥ n, ULift.up m ∈ S) :
+    OnSupport (fun i : ULift.{u} ℕ => finStep κ (i.down+1)) S
+      (Order.succ (omegaStep κ)) :=
+  omegaStep_support (r := ULift.up) hk (fun i => finStep_regular hk i.down) he
+    (fun _ => rfl) hs
+
+end OmegaSuccessorsExample
+
+section FirstSupportCutExample
+open PCF PcfProject
+universe w
+example {δ μ τ : Cardinal.{w}} {k a : Point δ → Cardinal.{w}}
+    {S : Set (Point δ)} (hr : ∀ i, (a i).IsRegular)
+    (hg : StrictMono k) (hc : ContinuousBelow k) (hm : ∀ i, k i ≤ a i)
+    (he : ∀ ξ < μ, ∃ i, ξ < k i)
+    (hw : OnSupport a S τ) (ht : τ < μ) (hn : τ ∉ Set.range a) :
+    ∃ i ∈ StrictLimitPoints S, k i ≤ τ ∧ OnSupport a (S ∩ Set.Iio i) τ := by
+  rcases hw.first_cut ht hr hm hg.monotone hc he with ⟨i,_,hi⟩ | h
+  · exact (hn ⟨i,hi⟩).elim
+  exact ⟨h.choose,h.choose_spec.1,h.choose_spec.2.1,h.choose_spec.2.2.1⟩
+end FirstSupportCutExample
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w

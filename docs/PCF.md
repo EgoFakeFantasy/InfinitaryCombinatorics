@@ -1265,6 +1265,20 @@ cof([μ]^{≤θ}, ⊆)≤L。这里不将逐个小支撑的谱界误充为全体
 `TestsLabels.trace` 将每个约束的迹还原为清单中的生成元之小并；`TestsLabels.compact_on` 复用限制乘积上的原交紧致性，交的迹仍有这一形式。
 σ 正则，且只限制不超过清单大小的因子值为有限种。例子在 σ = ℵ₀ 上从任意环境标签约束抽出有限多项。参见 [Abraham–Magidor §6](https://www.winterschool.eu/files/3-Cardinal_Arithmetic.pdf#page=60) 与 [Eisworth §2](https://arxiv.org/pdf/2101.12687#page=7)。
 
+### ω 次后继和闭生成元
+
+`omegaStep κ` 是 κ 的所有有限次后继的上确界。对 κ ≥ ℵ₀，它是可数共尾的奇异基数。
+`omegaStep_support`：若此极限上的 pp 取最小值，则任意无界的有限高度子列都保留整个后继标签。
+`SmoothOn.omegaStep_iff` 将 ω+1 标签属于给定闭生成元刻画为任意高的有限标签在其中出现；
+光滑性再给出尾段包含。对应 Gitik–Schindler–Shelah（Sh:805）2.7 的单列步骤，不包含从各列合成 club 的部分。
+
+### 早先行的谱与全局标签
+
+`OnSupport.first_cut` 在任意支撑上对低于终点的谱值找第一个可能实现它的截点。
+若该值不是坐标值，这个截点是支撑的严格聚点，原谱值由严格初段实现且不低于截点基数。
+`OnSupport.in_range_of_cuts` 只检查这些高于截点的值，便得到全局标签包含。
+这是 Gitik–Schindler–Shelah（Sh:805）§2 中局部到全局的方向；不反过来假设全局包含已经控制了每个初段。
+
 ## 尾序尺度
 
 [ScalePoints](../InfinitaryCombinatorics/PCF/ScalePoints.lean) 在同一 universe 内分开尺度长度 X、坐标 I 和正规基数族 a。这里的比较是最终逐点严格小于。尺度要求每个截面都被某项最终严格支配。通常取 I 为奇异基数 κ 的共尾度，X 为 κ⁺。定理逐一列出对这些参数用到的条件。
