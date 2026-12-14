@@ -29,6 +29,11 @@ import InfinitaryCombinatorics.MAD.StrongTightKatetov
 import InfinitaryCombinatorics.MAD.StrongTightExtension
 import InfinitaryCombinatorics.MAD.ShelahStepransExtension
 import InfinitaryCombinatorics.MAD.SimultaneousExtension
+import InfinitaryCombinatorics.MAD.IdealCovers
+import InfinitaryCombinatorics.Forcing.MadMathiasReduction
+import InfinitaryCombinatorics.Forcing.MadMathiasPreservation
+import InfinitaryCombinatorics.Forcing.MadMathiasFilter
+import InfinitaryCombinatorics.Forcing.MadMathiasSplit
 import InfinitaryCombinatorics.Forcing.CohenMad
 import InfinitaryCombinatorics.Forcing.CohenPrediction
 import InfinitaryCombinatorics.Forcing.CohenRelative

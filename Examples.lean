@@ -2063,6 +2063,33 @@ example (hr : ∀ i, (a i).IsRegular) (ht : CompletePossible a ρ τ)
     (completeOn_aleph0_iff hr).mp ((hL r).2 x hx)⟩,fun U h => (hsim U h).1⟩
 end SimultaneousReduction
 
+section MadMathiasTests
+open Forcing Forcing.MadMathias SetIdeal
+
+example {A : Set (Set ℕ)} (ha : MAD A) :
+    ChainCondition ℵ₁ (Completion (Poset A univ)) ∧
+      InfiniteName (value A univ) ∧ (⨅ a : A, finiteOn (value A univ) a.val) = ⊤ :=
+  ⟨MadMathias.ccc _ _,destroys ha⟩
+
+example {A : Set (Set ℕ)} {u : Set ℕ} (pos : ¬ InIdeal A u) :
+    InfiniteName (value A u) ∧ (∀ n, n ∉ u → value A u n = ⊥) ∧
+      ∀ s, meetValue (value A u) s = ⊤ ↔ ¬ InIdeal A (u ∩ s) :=
+  ⟨infinite_iff.mpr pos,fun _ h => supported h,fun _ => meets_iff⟩
+
+example {A B : Set (Set ℕ)} (hb : MAD B)
+    (red : KatetovBlass (generatedIdeal A) (generatedIdeal B)) :
+    ∃ f, FiniteToOne f ∧ InfiniteName (imageValue B univ f) ∧
+      ∀ a ∈ A, finiteOn (imageValue B univ f) a = ⊤ :=
+  (katetovBlass_iff A hb.1).mp red
+
+example {A B : Set (Set ℕ)} (ha : MAD A) {f : ℕ → ℕ}
+    (h : DiagonalImage A B univ f) :
+    ∃ u : Set ℕ, ¬ InIdeal B u ∧ ∀ s, InIdeal A s → InIdeal B (u ∩ f ⁻¹' s) := by
+  obtain ⟨u,_,pos,red⟩ := h.local_reduction ha
+  exact ⟨u,pos,red⟩
+
+end MadMathiasTests
+
 section SSConsumers
 open Forcing MeasureTheory
 
@@ -2449,6 +2476,104 @@ example {A : Set (Set ℕ)} (pc : pseudoIntersectionNumber = 𝔠)
   exact Forcing.Random.preserves_mad ss hv
 
 end JointExtensionConsumers
+
+section MadHurewiczTests
+open SetIdeal MADTheory
+
+example {A : Set (Set ℕ)} (ha : R0.AlmostDisjoint A) (h : SS A) :
+    MAD A ∧ HurewiczCodes (generatedIdeal A) ∧ MengerCodes (generatedIdeal A) :=
+  ⟨h.mad ha, h.hurewiczCodes ha,
+    (mengerCodes_iff (J := generatedIdeal A) (ideal_proper_of_infinite_ad ha)).mpr
+      (h.finHurewicz ha.2).canjar⟩
+
+example {A : Set (Set ℕ)} (ha : ADFamily A) (h : SS A) (X : ℕ → Set (Set ℕ))
+    (hx : ∀ n, FinPositive (generatedIdeal A) (X n)) :
+    ∃ t : ℕ → ℕ → Set ℕ, (∀ i n, t i n ∈ X n) ∧
+      ∀ b, InIdeal A b → ∃ i k, ∀ n ≥ k, Disjoint (t i n) b :=
+  ss_columns h ha hx
+
+example {A : Set (Set ℕ)} (ha : R0.AlmostDisjoint A) (h : SS A)
+    (U : ℕ → Set (Set (ℕ → Bool)))
+    (hu : ∀ n, (∀ W ∈ U n, IsOpen W) ∧ (generatedIdeal A).codes ⊆ ⋃₀ (U n)) :
+    ∃ V : ℕ → Set (Set (ℕ → Bool)), (∀ n, (V n).Finite ∧ V n ⊆ U n) ∧
+      ∀ x ∈ (generatedIdeal A).codes, ∃ k, ∀ n ≥ k, x ∈ ⋃₀ (V n) :=
+  hurewiczCodes_iff_eventually.mp (h.hurewiczCodes ha) U hu
+
+end MadHurewiczTests
+
+section MathiasPreservationTests
+open Forcing Forcing.MadMathias SetIdeal Invariants
+
+example {A : Set (Set ℕ)} (ha : R0.AlmostDisjoint A) :
+    (PreservesUnbounded A ↔ HurewiczCodes (generatedIdeal A)) ∧
+    (AlmostBounding A ↔ PreservesUnbounded A) := by
+  have p := ideal_proper_of_infinite_ad ha
+  exact ⟨preserves_iff p, (almost_bounding_iff p).trans (preserves_iff p).symm⟩
+
+example {A : Set (Set ℕ)} (ha : R0.AlmostDisjoint A) (h : SS A)
+    {F : Set (ℕ → ℕ)} (hu : Invariants.Relational.Unbounded EventuallyLE F)
+    {v : ℕ → ℕ → Completion (Poset A univ)} (hv : PartitionName v) :
+    (∃ x ∈ F, leStar (checkName _ x) v = ⊥) ∧
+      InfiniteName (value A univ) ∧ (⨅ a : A, finiteOn (value A univ) a.val) = ⊤ := by
+  obtain ⟨_,_,pres,des⟩ := ss_preserves_and_destroys ha h
+  exact ⟨escape (ideal_proper_of_infinite_ad ha) pres hu hv, des⟩
+
+example {A : Set (Set ℕ)} {X : ℕ → Set (Set ℕ)}
+    (hx : ∀ i, FinPositive (generatedIdeal A) (X i)) :
+    ∃ v : ℕ → ℕ → Completion (Poset A univ), PartitionName v ∧
+      ∀ b, InIdeal A b → leStar (checkName _ (firstEndpoint X b)) v = ⊤ :=
+  ⟨blockName A X, block_partition hx, fun _ hb => block_dominates hx hb⟩
+
+end MathiasPreservationTests
+
+section MathiasFilterTests
+open Forcing Forcing.MadMathias SetIdeal
+
+example {A : Set (Set ℕ)} (ha : R0.AlmostDisjoint A)
+    (h : ¬ MengerCodes (generatedIdeal A)) :
+    ∃ v : ℕ → ℕ → Completion (Poset A univ), PartitionName v ∧
+      ∀ x, leStar (checkName _ x) v = ⊤ :=
+  adds_dominating (mt (mengerCodes_iff
+    (J := generatedIdeal A) (ideal_proper_of_infinite_ad ha)).mpr h)
+
+example {A : Set (Set ℕ)} (ha : R0.AlmostDisjoint A) (h : SS A) :
+    NoDominating A ∧ InfiniteName (value A univ) ∧
+      (⨅ a : A, finiteOn (value A univ) a.val) = ⊤ :=
+  ⟨no_dominating (ideal_proper_of_infinite_ad ha) (h.finHurewicz ha.2).canjar,
+    destroys (h.mad ha)⟩
+
+example (F : Filter ℕ) [F.NeBot] (free : F ≤ Filter.cofinite) :
+    (∀ s : Set ℕ, InIdeal (generators F) (univ \ s) ↔ s ∈ F) ∧
+    (NoDominating (generators F) ↔ Covers (filterCodes F) {Set.univ}) ∧
+    (AlmostBounding (generators F) ↔ Covers (filterCodes F) {D | D.Infinite}) ∧
+    (PreservesUnbounded (generators F) ↔ Covers (filterCodes F) {D | D.Infinite}) :=
+  ⟨reservoir_iff free, canjar_filter_iff free, almost_bounding_filter_iff free,
+    preserves_filter_iff free⟩
+
+end MathiasFilterTests
+
+section MathiasSplittingTests
+open Forcing Forcing.MadMathias SetIdeal Invariants
+
+example {A : Set (Set ℕ)} (ha : R0.AlmostDisjoint A) (h : SS A)
+    (v : ℕ → ℕ → Completion (Poset A univ)) (hv : ∀ n, InfiniteName (v n)) :
+    ∃ s, ∀ n, splits (v n) (checkSubset _ s) = ⊤ := by
+  obtain ⟨s,hs⟩ := ground_split (ideal_proper_of_infinite_ad ha)
+    (h.finHurewicz ha.2) (by simpa using aleph0_lt_boundingNumber) v
+  exact ⟨s,fun n => top_unique ((infiniteValue_iff.mpr (hv n)).ge.trans (hs n))⟩
+
+example {A : Set (Set ℕ)} (proper : ¬ InIdeal A univ)
+    (hp : PreservesUnbounded A) :
+    NoUnsplit A ∧ NoDominating A :=
+  ⟨no_unsplit proper hp.selection,no_dominating proper hp.selection.canjar⟩
+
+example {A : Set (Set ℕ)} (ha : R0.AlmostDisjoint A) (h : SS A) :
+    NoUnsplit A ∧ InfiniteName (value A univ) ∧
+      (⨅ a : A, finiteOn (value A univ) a.val) = ⊤ := by
+  obtain ⟨_,_,u,_,_,_,z⟩ := shelah_steprans_mathias ha h
+  exact ⟨u,z⟩
+
+end MathiasSplittingTests
 
 section MadConstructions
 open MADTheory Invariants
