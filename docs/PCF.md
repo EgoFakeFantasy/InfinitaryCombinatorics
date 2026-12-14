@@ -1086,6 +1086,12 @@ cof([μ]^{≤θ}, ⊆)≤L。这里不将逐个小支撑的谱界误充为全体
 
 `ImageCofinality` 实现 [Covering numbers and pcf theory](https://arxiv.org/abs/2611.17157) 定义 5.1–5.3 和引理 5.4。`ExtendsImage A J` 允许任意非单射映射及其推前理想的扩张，非要求 J 本身就是推前。对每个渐进正则乘积，取少于 σ 行逐点严格压过目标，允许例外属于每个此类真 σ-完全理想；同一族必须先于理想选定。其最小大小正好是这些理想的真余终数谱上确界，空谱也成立。证明以 `residualIdeal` 在原理想上同时加入所有行的命中测试，经局部 PCF 仍保留原推前下界。这里尚不调用 §5 的覆盖数等式。
 
+### Eisworth 2026 定理 3：覆盖数下界与理想的传递
+
+`ImageCovering` 实现 `imageCov A X κ σ`：用大小至多 κ 的块，对原指标上的每个 X 值列选少于 σ 块，其并覆盖除 A 小集外的全部项。`ImageCoverBound.cofinal` 由每块在每个正则坐标上的严格界，得到同一个 Γ(A,σ) 余终族，故原式 (4) ≤ (1)，不要求整个正则区间渐进。
+
+`ExtendsImage.restrict` 对任意正集限制保留“扩张某个像”的性质，像映射落在正集外的点一律送到正集中的同一个固定点；不假设原映射本来落在正集。`ImagePossible.map` 则沿标签保持且纤维小的映射传递同一个真余终数。
+
 ## 尾序尺度
 
 [ScalePoints](../InfinitaryCombinatorics/PCF/ScalePoints.lean) 在同一 universe 内分开尺度长度 X、坐标 I 和正规基数族 a。这里的比较是最终逐点严格小于。尺度要求每个截面都被某项最终严格支配。通常取 I 为奇异基数 κ 的共尾度，X 为 κ⁺。定理逐一列出对这些参数用到的条件。

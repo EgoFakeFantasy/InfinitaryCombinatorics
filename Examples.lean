@@ -1714,6 +1714,16 @@ example {I X : Type w} {a : I → Cardinal.{w}} {σ : Cardinal.{w}}
   exact le_bot_iff.mp (he.2 ((imageCofinal_iff hr hp hs).mpr fun τ ht => (h τ ht).elim))
 end ImageCofinalityExample
 
+section ImageCoveringExample
+open PCF PcfProject
+universe w
+example {I X Y : Type w} {A : Ideal Y} {a : I → Cardinal.{w}} {σ κ τ : Cardinal.{w}}
+    (hr : ∀ i, (a i).IsRegular) (ha : ∀ i, κ < a i) (hb : ∀ i, a i ≤ #X)
+    (hs : 1 < σ) (ht : #Y ≤ κ) (h : ImagePossible A a σ τ) : τ ≤ imageCov A X κ σ :=
+  (h.product_le hr hs).trans ((show ImageCoverBound A X κ σ (imageCov A X κ σ) from
+    (imageCov_spec A X ht hs).1).product_le hr ha hb hs)
+end ImageCoveringExample
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w
