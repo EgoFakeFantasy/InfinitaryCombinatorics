@@ -39,6 +39,18 @@ Relational ── Strong ── SplitSystem ────────────
 
 [Cardona & Mejía, §4](https://arxiv.org/abs/1703.08634) motivates the indexed family bounds and the nonempty witness convention for goodness. 这里明确区分单个名称的见证与整个名称类的全称结论。
 
+## Prediction and evasion · 预测与逃逸
+
+[Predicts](../InfinitaryCombinatorics/Invariants/Prediction.lean) uses the convention in [Definitions 2.1–2.2](https://arxiv.org/pdf/1706.07987#page=4). A predictor has an infinite domain D ⊆ ℕ. Its answer at n uses only the prefix of length n. We require correctness at all but finitely many positions in D. The prediction number here is the dominating number, dual to the evasion number.
+预测器只在无限集 D 上接受检验，第 n 次作答只看长度 n 的前缀。要求在 D 上除有限多个位置外全部正确。逃逸数与预测数分别是该系统的无界数与支配数。
+
+* [Packing](../InfinitaryCombinatorics/Invariants/PredictionPacking.lean) reduces prediction to localization at **any** width by avoiding pairwise first differences. Composing with the established localization comparison gives a reduction to inclusion on the null ideal.
+  有限个候选前缀的两两首次分歧位置只有有限多个。避开这些位置得到预测表，进而把预测归约到任意宽度的局部化，再复合到零测理想的包含关系。
+* The binary code gives meagre prediction fibers. [The null code](../InfinitaryCombinatorics/Invariants/PredictionNull.lean) uses the fair row of the repository law. A correct answer determines (n+1)² bits from at most n² previous bits.
+  二进制编码给出第一纲的预测原像。零测编码取现有概率律的公平行，每次成功预测都用至多 n² 个旧比特确定 (n+1)² 个比特。
+* [Bounds](../InfinitaryCombinatorics/Invariants/PredictionBounds.lean) give add(𝒩) ≤ 𝔢 ≤ min(non(ℳ), non(𝒩)) and max(cov(ℳ), cov(𝒩)) ≤ 𝔳 ≤ cof(𝒩). Every countable family of reals has a common predictor and every countable family of predictors has a common evader.
+  两组不等式同时给出可数实数族的共同预测器和逃逸可数多个预测器的单个实数。
+
 ## Extension and consistency index · 扩张与一致性索引
 
 The [Suslin project](../Principles/Suslin/README.md) pins YesMetaZFC 7b7a99e under Lean 4.36. The main Mathlib library and the bundled FI MAD paper use a different pin under Lean 4.30. Links in this table point to the precise implementations. The upstream results are dependencies available at their own pin.
@@ -292,6 +304,6 @@ For any ground width h tending to infinity, [conditions](../InfinitaryCombinator
 
 1. Boolean name estimates → a verified interpretation in the chosen extension semantics → value tables with matching lower and upper bounds. 布尔值估计在指定模型接口下需要解释定理。
 2. Relate the Boolean comparison to forcing names for general quotient posets. Countable support preservation requires separate fusion or properness arguments. 仍需接通一般商偏序名称的解释，并另证可数支撑保持。
-3. Evasion and prediction need explicit predictor domains and a comparison with the existing systems. Sacks, Laver, Miller, Mathias, Silver and anti-localization forcings need constructions and model calculations. Hechler, localization and ED iterations still require value calculations. 尚不登记这些分离结果。
+3. Sacks, Laver, Miller, Mathias, Silver and anti-localization forcings need constructions and model calculations. Hechler, localization and ED iterations still require value calculations. 尚不登记这些分离结果。
 4. Multi-dimensional iterations and simultaneous separation require coherent embeddings and support control. Cichoń’s maximum has additional route-specific hypotheses. 多维迭代、同步分离和现代论文的完整压力测试仍待开展。
 5. The reverse tower comparison is reserved for a separate cofinality spectrum development. 𝔭 = 𝔱 的逆向证明与 CSP 留到最后。
