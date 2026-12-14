@@ -286,6 +286,33 @@ example (hm : μ.IsStrongLimit) (hu : ℵ₀ < μ) (hl : μ ≤ #X) :
   revised_gch_exact hm hu hl
 end CoveringConsumers
 
+section MadMathiasTests
+open Forcing Forcing.MadMathias SetIdeal
+
+example {A : Set (Set ℕ)} (ha : MAD A) :
+    ChainCondition ℵ₁ (Completion (Poset A univ)) ∧
+      InfiniteName (value A univ) ∧ (⨅ a : A, finiteOn (value A univ) a.val) = ⊤ :=
+  ⟨MadMathias.ccc _ _,destroys ha⟩
+
+example {A : Set (Set ℕ)} {u : Set ℕ} (pos : ¬ InIdeal A u) :
+    InfiniteName (value A u) ∧ (∀ n, n ∉ u → value A u n = ⊥) ∧
+      ∀ s, meetValue (value A u) s = ⊤ ↔ ¬ InIdeal A (u ∩ s) :=
+  ⟨infinite_iff.mpr pos,fun _ h => supported h,fun _ => meets_iff⟩
+
+example {A B : Set (Set ℕ)} (hb : MAD B)
+    (red : KatetovBlass (generatedIdeal A) (generatedIdeal B)) :
+    ∃ f, FiniteToOne f ∧ InfiniteName (imageValue B univ f) ∧
+      ∀ a ∈ A, finiteOn (imageValue B univ f) a = ⊤ :=
+  (katetovBlass_iff A hb.1).mp red
+
+example {A B : Set (Set ℕ)} (ha : MAD A) {f : ℕ → ℕ}
+    (h : DiagonalImage A B univ f) :
+    ∃ u : Set ℕ, ¬ InIdeal B u ∧ ∀ s, InIdeal A s → InIdeal B (u ∩ f ⁻¹' s) := by
+  obtain ⟨u,_,pos,red⟩ := h.local_reduction ha
+  exact ⟨u,pos,red⟩
+
+end MadMathiasTests
+
 section MadConstructions
 open MADTheory Invariants
 
