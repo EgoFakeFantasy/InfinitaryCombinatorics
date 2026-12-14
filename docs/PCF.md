@@ -731,6 +731,11 @@ F : 𝒫(κ) × κ → κ，都有一条 p 满足 F(p ↾ s 的值域, p(s)) < p
 
 `RecordPrefixes` 给 [Shelah, Sh:420, Claim 1.3(1)](https://shelah.logic.at/files/198290/420.pdf#page=3) 的后继点部分提供一种直接构造。先将清单中的每个有界集编码到严格高于它的后继点，且编码只依赖于该集合，而不依赖它在清单上出现的位置。沿共尾列保留前缀编码首次超过此前所有值的那些点：`PrefixCode.records_cut` 说明当前记录值就能确定此前的整行。`successorRows_of_list` 一次构造所有相干行，并在同一 club 上为原清单的每个可逼近点保留共尾性和最小序型。这里的行尚未取闭包，不要求在聚点处也相干。
 
+### 非聚点相干刻画
+
+`CoherentApproach` 中的 `shelahSmall_iff_system`证明 [Sh:420, Claim 1.3(1)](https://shelah.logic.at/files/198290/420.pdf#page=3) 的双向刻画。每一行是其下标以下的闭集，所有非聚点都是后继点，并且对每个非聚点 x ∈ C(z) 均有 C(x) = C(z) ∩ x。要求在所给集合与某 club 的交上 cf(z) < z，且 C(z) 在 z 共尾、序型为 cf(z)。这不是在聚点处相干的 square。
+`closeRow_type` 证明取闭包后最小序型不变，包括可数共尾数。`IsApproachSystem.read_cut` 反向取截点之后的首个行成员，将任意真前缀放进更早的小层。
+
 ## 尾序尺度
 
 [ScalePoints](../InfinitaryCombinatorics/PCF/ScalePoints.lean) 在同一 universe 内分开尺度长度 X、坐标 I 和正规基数族 a。这里的比较是最终逐点严格小于。尺度要求每个截面都被某项最终严格支配。通常取 I 为奇异基数 κ 的共尾度，X 为 κ⁺。定理逐一列出对这些参数用到的条件。

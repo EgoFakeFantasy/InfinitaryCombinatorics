@@ -1160,6 +1160,27 @@ example (hk : κ.IsRegular) (hu : ℵ₀ < κ)
 
 end RecordPrefixesExample
 
+section CoherentApproachExample
+open PCF
+universe w
+variable {χ κ : Cardinal.{w}}
+
+example (hc : χ.IsRegular) (hk : κ.IsRegular) (hl : Order.succ χ < κ) :
+    ∃ C : Point κ → Set (Point κ), IsApproachSystem C ∧
+      Stationary {z | Order.cof (Iio z) = χ ∧ ClubBelow (C z) z ∧
+        Ordinal.type (α := C z) (· < ·) = χ.ord} := by
+  obtain ⟨S,hS,hs,he⟩ := stationary_shelahSmall hc hk hl
+  have hu := hc.aleph0_le.trans_lt ((Order.le_succ χ).trans_lt hl)
+  obtain ⟨C,hc',D,hd,h⟩ := (shelahSmall_iff_system hk hu S).mp hs
+  refine ⟨C,hc',fun E hE => ?_⟩
+  have hn := PcfProject.cof_ord_toType_ne_aleph0_of_isRegular_of_aleph0_lt hk hu
+  obtain ⟨z,hz,hD,hzE⟩ := hS _ (hd.inter hn hE)
+  obtain ⟨_,hlim,hord⟩ := h z hz hD
+  exact ⟨z,⟨he z hz,⟨(hc' z).1,hlim,(hc' z).2.1⟩,
+    hord.trans (congrArg Cardinal.ord (he z hz))⟩,hzE⟩
+
+end CoherentApproachExample
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w

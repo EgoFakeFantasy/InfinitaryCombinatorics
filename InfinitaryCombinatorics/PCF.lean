@@ -38,6 +38,7 @@ import InfinitaryCombinatorics.PCF.CoherentSegments
 import InfinitaryCombinatorics.PCF.ApproachRegular
 import InfinitaryCombinatorics.PCF.ApproachIdeal
 import InfinitaryCombinatorics.PCF.RecordPrefixes
+import InfinitaryCombinatorics.PCF.CoherentApproach
 import InfinitaryCombinatorics.PCF.GammaInaccessibility
 import InfinitaryCombinatorics.PCF.StrictCovPP
 import InfinitaryCombinatorics.PCF.StrictCoverSpectrum
