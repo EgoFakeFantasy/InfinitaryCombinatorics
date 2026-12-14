@@ -33,7 +33,7 @@ noncomputable def reapBound : Sentence := ⟨reapBound_m, reapBound_m_freeClosed
 noncomputable def smallValues : Sentence := ⟨smallValues_m, smallValues_m_freeClosed⟩
 
 open Logic.FirstOrder in
-private theorem extensionality : YesMetaZFC.SetTheory.Definitional.Project.Derives ZFC Axioms.extensionality := by
+theorem extensionality : YesMetaZFC.SetTheory.Definitional.Project.Derives ZFC Axioms.extensionality := by
   have ax : fo_theory ZFC (fo_sentence Axioms.extensionality) :=
     ⟨_, .zf .extensionality, rfl⟩
   unfold YesMetaZFC.SetTheory.Definitional.Project.Derives
