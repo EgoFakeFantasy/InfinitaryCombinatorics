@@ -1581,6 +1581,22 @@ example {I : Type w} {a : I → Cardinal.{w}} {S : Set I} {L σ : Cardinal.{w}}
 
 end ProductCompletionExample
 
+section StationaryCoversExample
+open PCF
+universe w
+
+example {σ μ : Cardinal.{w}} {c : Point σ → Cardinal.{w}} {S : Set (Point σ)}
+    (hm : μ.IsSingular) (he : μ.ord.cof = σ) (hu : ℵ₀ < σ) (hc : Monotone c)
+    (hi : ∀ i, σ ≤ c i) (ha : Factors (fun i => Order.succ (c i)) μ)
+    (hcont : ∀ i ∈ PcfProject.StrictLimitPoints (univ : Set (Point σ)),
+      c i ≤ ⨆ j : Iio i, c j.val)
+    (hS : Stationary S) (hcf : ∀ i ∈ S, ℵ₀ ≤ Order.cof (Iio i))
+    (h : ∀ i ∈ S, strictCov (Point (c i)) (c i) σ ℵ₀ ≤ Order.succ (c i)) :
+    strictCov (Point μ) μ (Order.succ σ) 2 = Order.succ μ :=
+  stationary_cover_eq hm he hu le_rfl hu hc hi ha hcont hS hcf h
+
+end StationaryCoversExample
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w

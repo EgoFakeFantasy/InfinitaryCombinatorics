@@ -989,6 +989,19 @@ cf θ 切分 θ 大小的目标并收缩块；端点 κ = θ 不要求 θ^cf θ 
 `completion_small_iff_joint_le` 给出 ≤ L 的刻画，不要求 L 的共尾度。
 `smallProductTest_iff_joint` 可直接把前述修订幂判据改写成联合共尾度判据。
 
+### 从驻集上的局部覆盖反射到一个全局块
+
+[Matet, *Large cardinals and covering numbers*, Proposition 3.3](https://www.impan.pl/shop/publication/transaction/download/product/89145#page=9)
+（推广 Liu 的 κ = ℵ₀ 情形）。令 μ 奇异、σ = cf μ > κ ≥ ℵ₀，取上升连续共尾列 cᵢ < μ，
+σ ≤ cᵢ。若在驻多满足 cf i ≥ κ 的 i 上有 cov(cᵢ,cᵢ,σ,κ) ≤ cᵢ⁺，
+`stationary_cover_eq` 给出 **cov(μ,μ,σ⁺,2) = μ⁺**。局部目标严格小于 σ，用 < κ 个块；
+全局目标允许等于 σ，只用一个大小严格小于 μ 的块。证明不使用 κ 的正则性或 SSH。
+
+- `prefix_filtration`、`StrictCoverBound.local_envelopes` 同时限制局部前缀的成员编号和成员大小。
+- `stationary_cover_bound` 在 `club_representation` 给出的闭无界集上取逐点共尾族，
+  对所有较早层遗漏的点作对角闭包得到单块。下界由 μ⁺ 的表示给出。
+- 这里 σ 不可数；这不处理 cf μ = ℵ₀ 的 aleph 不动点。
+
 ## 尾序尺度
 
 [ScalePoints](../InfinitaryCombinatorics/PCF/ScalePoints.lean) 在同一 universe 内分开尺度长度 X、坐标 I 和正规基数族 a。这里的比较是最终逐点严格小于。尺度要求每个截面都被某项最终严格支配。通常取 I 为奇异基数 κ 的共尾度，X 为 κ⁺。定理逐一列出对这些参数用到的条件。
