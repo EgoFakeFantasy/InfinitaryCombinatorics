@@ -1242,6 +1242,18 @@ example {L μ : Cardinal.{w}} (hm : μ.IsStrongLimit) (hu : ℵ₀ < μ)
 
 end RevisedDiamondExample
 
+section ExtensionColoursExample
+open PCF
+universe w
+
+example {μ θ : Cardinal.{w}} (hm : ℵ₀ ≤ μ) (he : μ ^ θ = μ) :
+    ∃ w : Point μ → Point (2 ^ μ) → Point μ,
+      ∀ A : Set (Point (2 ^ μ)), #A ≤ θ → ∀ f : A → Point μ,
+        ∃ i, ∀ a : A, w i a = f a :=
+  engelking_karlowicz hm he (mk_ord_toType _).le
+
+end ExtensionColoursExample
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w

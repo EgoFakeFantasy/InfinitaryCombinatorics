@@ -755,6 +755,10 @@ F : 𝒫(κ) × κ → κ，都有一条 p 满足 F(p ↾ s 的值域, p(s)) < p
 
 更强的 `revised_diamond_plus` 从不可数强极限 μ ≤ λ 与 2^λ = λ⁺ 给出一个 σ < μ 和 **一份** ◇⁺ 列表，定义域为 λ⁺ 上共尾度落在 [σ, μ) 的所有点。对每个目标 A，得到同一个 club C，域内 C 上的每个点同时猜中 A 和 C 的初段。在 x 处，对一条序型恰好 cf x 的共尾列编码，取标签集内一个大小 cf x 的稠密族成员，其断点仍共尾，故解码的并恰为所求初段。`revised_diamond_all` 再调用 Kunen 对角论证，给出该域每个驻子集上的普通 ◇；并不声称每个共尾度都在该域中。
 
+### 小支撑赋色的延拓
+
+`ExtensionColours` 证明 [Abraham–Magidor, Theorem 8.29 与 Lemma 8.26](https://www.winterschool.eu/files/3-Cardinal_Arithmetic.pdf#page=84)。若 μ 无限、μ^θ = μ 且 |X| ≤ 2^μ，`engelking_karlowicz` 构造 μ 个 X → μ 的全函数，使每个大小 ≤ θ 的部分赋色都被其中一个延拓。无需 θ 或 μ 正则。对良序 X，`common_support_colours` 用 μ 色给大小 ≤ θ 的支撑赋色；同色则存在逐点固定交集的序同构。`common_value_colours` 是允许序列含重复值的版本：若同色的两列在 i、j 处取值相等，则它们在 i 和 j 两处逐项相等。
+
 ## 尾序尺度
 
 [ScalePoints](../InfinitaryCombinatorics/PCF/ScalePoints.lean) 在同一 universe 内分开尺度长度 X、坐标 I 和正规基数族 a。这里的比较是最终逐点严格小于。尺度要求每个截面都被某项最终严格支配。通常取 I 为奇异基数 κ 的共尾度，X 为 κ⁺。定理逐一列出对这些参数用到的条件。
