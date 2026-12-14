@@ -3,7 +3,8 @@ defaultTargets = ["CountableSupport"]
 
 [[lean_lib]]
 name = "CountableSupport"
-roots = ["SupportBound", "NamedStep", "RealTrace", "Reading", "CountableSupport", "CohenCheck"]
+roots = ["SupportBound", "NamedStep", "RealTrace", "Reading", "CountableSupport", "CohenCheck",
+  "CanonicalNames", "DefinableFactor", "Presentation", "DefinableCohen", "Mathias", "Miller"]
 
 [[require]]
 name = "YesMetaZFC"

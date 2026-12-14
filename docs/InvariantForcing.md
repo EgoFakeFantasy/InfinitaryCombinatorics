@@ -269,6 +269,9 @@ Under CH, [both Baire and slalom values](../InfinitaryCombinatorics/Forcing/Smal
 [Exact limit values](../InfinitaryCombinatorics/Forcing/LongExact.lean) under ground CH and proper earlier orders of size ≤ ℵ₁ require witnesses over **all names of each earlier stage**. Unbounded reals give 𝔡 = 𝔠 = κ, dominating reals additionally give 𝔟 = κ, and unsplit sets give 𝔰 = κ independently.
 在基模型 CH、早期偏序 proper 且大小至多 ℵ₁ 的条件下，见证必须针对每个早期阶段的**全部名称**。无界实数给出 𝔡 = 𝔠 = κ，支配实数还给出 𝔟 = κ，不被分裂的无限集单独给出 𝔰 = κ。
 
+The internal [Miller](../Forcing/CountableSupport/Miller.lean) and [Mathias](../Forcing/CountableSupport/Mathias.lean) systems exist through every internal ordinal. Applying the proper preservation theorem still requires the one-step internal properness proofs.
+两个内部迭代系统均已构造到任意内部序数。应用 proper 保持定理仍需分别完成内部单步 proper 性证明。
+
 [Miller](../InfinitaryCombinatorics/Forcing/MadMillerBranch.lean) adds an unbounded branch. [Classical Mathias](../InfinitaryCombinatorics/Forcing/MathiasReal.lean) adds an unsplit infinite set and a dominating real. Both results extend over an arbitrary earlier preorder P.
 Miller 加入无界分支，经典 Mathias 加入不被分裂的无限集和支配实数。两项结论都已推广到任意前序力迫 P 之上。
 

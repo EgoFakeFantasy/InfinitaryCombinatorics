@@ -46,6 +46,14 @@ theorem successor_denote (δ F G b D V : M.Domain) :
 
 /-- Only one-step facts are required. Uniqueness here concerns actual
 name codes, not equality of their interpretations in one extension. -/
+noncomputable def OrderedFactor : Prop :=
+  ∀ α B R b, Row_stage_d M α B R b →
+    ∃ A T t, names ψ ρ B R b A T t ∧ Name_d M B A ∧ Name_d M B T ∧ Name_d M B t ∧
+      Forces_d M B R B (preord_m .newest (.bound 1)) (ord_env_l M A T) b ∧
+      Forces_d M B R B (top_m (.bound 1) (.bound 2) .newest) (top_env_l A T t) b ∧
+      ∀ A' T' t', names ψ ρ B R b A' T' t' → A' = A ∧ T' = T ∧ t' = t
+
+/-- In addition to the order, the predecessor forces properness. -/
 noncomputable def ProperFactor : Prop :=
   ∀ α B R b, Row_stage_d M α B R b →
     ∃ A T t, names ψ ρ B R b A T t ∧ Name_d M B A ∧ Name_d M B T ∧ Name_d M B t ∧
@@ -58,35 +66,42 @@ variable {ψ ρ}
 
 /-- Use the upstream two-step construction and its uniqueness theorem,
 including the links from every previous row. -/
+theorem order_rule {ω} (hw : M.IsOmega ω) (factor : OrderedFactor ψ ρ) :
+    Row_rule_d pairs true ω (successor ψ) ρ := by
+  intro δ F G b sys supp succ
+  obtain ⟨α, ha⟩ := succ
+  obtain_dep ⟨B, hB⟩ := (sys.conditions.2.2 α).mp ha.predecessor_mem
+  obtain_dep ⟨R, hR⟩ := (sys.relations.2.2 α).mp ha.predecessor_mem
+  obtain_dep ⟨A, T, t, raw, na, nt, top, ord, greatest, uniq⟩ :=
+    factor α B R b (sys.stages α B R hB hR)
+  obtain_dep ⟨_, D, V, _, _, _, _, nextSys, step, _, _, cf, cg, support⟩ :=
+    row_system_successor_l zf sys ha hB hR na nt top ord greatest
+  have d := (cf δ D).mpr (Or.inr ⟨rfl, rfl⟩)
+  have v := (cg δ V).mpr (Or.inr ⟨rfl, rfl⟩)
+  refine ⟨D, V, (successor_denote Z ψ ρ δ F G b D V).mpr
+    ⟨α, B, R, A, T, t, ha, hB, hR, raw, step⟩,
+    ⟨nextSys.stages δ D V d v, ?_, (support pairs true ω hw supp) δ D d⟩, ?_⟩
+  · intro i P S ip isr
+    exact nextSys.links i δ P S D V ((cf i P).mpr (Or.inl ip)) ((cg i S).mpr (Or.inl isr))
+      d v (sys.conditions.1.transitive.memberSubset ((sys.conditions.2.2 i).mpr ⟨P, ip⟩))
+  · intro D' V' other
+    obtain_dep ⟨α', B', R', A', T', t', ha', hb', hr', raw', step'⟩ :=
+      (successor_denote Z ψ ρ δ F G b D' V').mp other
+    have eq := Structure.SuccessorOf.predecessor_eq Z.1 (sys.conditions.1.mem ha.predecessor_mem) ha ha'
+    subst α'
+    have eb := sys.conditions.2.1.2 α B B' hB hb'
+    have er := sys.relations.2.1.2 α R R' hR hr'
+    subst B' R'
+    obtain ⟨rfl, rfl, rfl⟩ := uniq A' T' t' raw'
+    exact row_next_unique_l M Z.1 step' step
+
 theorem rules {ω} (hw : M.IsOmega ω) (factor : ProperFactor ψ ρ) :
     Row_rule_d pairs true ω (successor ψ) ρ ∧ Row_pr_rule_d pairs (successor ψ) ρ := by
   constructor
-  · intro δ F G b sys supp succ
-    obtain ⟨α, ha⟩ := succ
-    obtain_dep ⟨B, hB⟩ := (sys.conditions.2.2 α).mp ha.predecessor_mem
-    obtain_dep ⟨R, hR⟩ := (sys.relations.2.2 α).mp ha.predecessor_mem
-    obtain_dep ⟨A, T, t, raw, na, nt, top, ord, greatest, _, uniq⟩ :=
-      factor α B R b (sys.stages α B R hB hR)
-    obtain_dep ⟨_, D, V, _, _, _, _, nextSys, step, _, _, cf, cg, support⟩ :=
-      row_system_successor_l zf sys ha hB hR na nt top ord greatest
-    have d := (cf δ D).mpr (Or.inr ⟨rfl, rfl⟩)
-    have v := (cg δ V).mpr (Or.inr ⟨rfl, rfl⟩)
-    refine ⟨D, V, (successor_denote Z ψ ρ δ F G b D V).mpr
-      ⟨α, B, R, A, T, t, ha, hB, hR, raw, step⟩,
-      ⟨nextSys.stages δ D V d v, ?_, (support pairs true ω hw supp) δ D d⟩, ?_⟩
-    · intro i P S ip isr
-      exact nextSys.links i δ P S D V ((cf i P).mpr (Or.inl ip)) ((cg i S).mpr (Or.inl isr))
-        d v (sys.conditions.1.transitive.memberSubset ((sys.conditions.2.2 i).mpr ⟨P, ip⟩))
-    · intro D' V' other
-      obtain_dep ⟨α', B', R', A', T', t', ha', hb', hr', raw', step'⟩ :=
-        (successor_denote Z ψ ρ δ F G b D' V').mp other
-      have eq := Structure.SuccessorOf.predecessor_eq Z.1 (sys.conditions.1.mem ha.predecessor_mem) ha ha'
-      subst α'
-      have eb := sys.conditions.2.1.2 α B B' hB hb'
-      have er := sys.relations.2.1.2 α R R' hR hr'
-      subst B' R'
-      obtain ⟨rfl, rfl, rfl⟩ := uniq A' T' t' raw'
-      exact row_next_unique_l M Z.1 step' step
+  · apply order_rule Z hw
+    intro α B R b stage
+    obtain_dep ⟨A, T, t, raw, a, r, u, ord, top, _, uniq⟩ := factor α B R b stage
+    exact ⟨A, T, t, raw, a, r, u, ord, top, uniq⟩
   · intro δ F G b D V sys _ output
     obtain_dep ⟨α, B, R, A, T, t, ha, hb, hr, raw, step⟩ :=
       (successor_denote Z ψ ρ δ F G b D V).mp output

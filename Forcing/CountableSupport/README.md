@@ -12,6 +12,27 @@ The model may have nonstandard natural numbers. The iteration, cofinalities, nam
 * `iterate` invokes `row_iteration_proper_exists_l` at length γ+1, so the system includes the forcing at γ. For cf(γ) > ω, `read_reals` applies to every generic at γ. Only `extension`, which also constructs a generic, requests an external enumeration of the ground.
 * `iterate` 使用上游 `row_iteration_proper_exists_l`，取长度 γ+1 以包含第 γ 阶段。若 cf(γ) > ω，`read_reals` 适用于第 γ 阶段任意泛型。只有实际构造泛型的 `extension` 需要地模型的外部枚举。
 
+## Miller and Mathias · Miller 与 Mathias
+
+[Miller.iteration](Miller.lean) and [Mathias.iteration](Mathias.lean) construct the actual internal countable-support iterations through any ordinal γ of a ZFC ground. Their hypotheses are only ZFC, the internal ω and the ordinal. Both call `row_iteration_l` with the generated successor formula. The construction includes stage γ even when γ is zero or a limit of countable cofinality.
+
+[Miller.iteration](Miller.lean) 和 [Mathias.iteration](Mathias.lean) 在任意 ZFC 地模型中构造到内部序数 γ 为止的可数支撑迭代。输入只有 ZFC、内部 ω 和序数条件。两个定理都把生成的后继公式传给 `row_iteration_l`。阶段 γ 本身也在系统中，包括零和可数共尾的极限。
+
+* Miller conditions are nonempty prefix trees on all internal finite sequences of naturals. Each node extends to one with unboundedly many immediate successors. Stronger trees are smaller. Miller 条件是内部自然数有限序列上的非空前缀树，每个节点都能延长到直接后继无界的节点，子树更强。
+* Classical Mathias conditions have an internally finite stem and an arbitrary unbounded reservoir above the stem. Strengthening grows the stem from the old reservoir and shrinks the reservoir. 经典 Mathias 条件为内部有限初段和位于其后的任意无界余集，加强条件从旧余集添加初段元素并缩小余集。
+
+Internal properness of these two individual forcings is still required to apply the preservation and reading theorems below. The native Boolean proofs use different model semantics. 下文的保持与读取定理仍需要两个因子各自在内部模型中的 proper 性证明，原生布尔值证明使用另一套模型语义。
+
+## Definable factors · 可定义因子
+
+For a parameter-free poset, import [Presentation](Presentation.lean). Supply one formula with bound variables 0, 1 and 2 for the top, carrier and order respectively. Prove `Definable.Presentation` in arbitrary ZFC models. This requires existence and uniqueness of the triple, a preorder with the stated top, and internal properness. The theorem `Presentation.iteration` gives the iteration and the reading theorem. Use `Definable.model` with `h.projections` for an externally countable ground.
+
+无参数偏序可导入 [Presentation](Presentation.lean)。在同一公式中，变量 0、1、2 分别表示顶元、条件集和序。对任意 ZFC 模型证明三元组存在唯一、前序、指定顶元和内部 proper 性，即得到 `Definable.Presentation`。此时 `Presentation.iteration` 直接给出迭代和实数读取定理。地模型外部可数时，可把 `h.projections` 传给 `Definable.model` 构造扩张。
+
+[CanonicalNames](CanonicalNames.lean) applies the upstream unique maximum principle three times to the projections of this formula. [DefinableFactor](DefinableFactor.lean) transfers its ZFC consequences to each preceding forcing. Thus the poset is defined afresh in each extension. [DefinableCohen](DefinableCohen.lean) tests this path with ω Cohen rows, starting from the ordinary poset definition.
+
+[CanonicalNames](CanonicalNames.lean) 对该公式的投影三次应用上游唯一最大值原理。[DefinableFactor](DefinableFactor.lean) 把 ZFC 下的语义结论转为各前段的力迫断言。每个扩张都重新解释偏序定义。[DefinableCohen](DefinableCohen.lean) 从普通偏序定义出发，以 ω 行 Cohen 力迫验证这条路径。
+
 ## Reading a real · 实数读取
 
 For each real X in the final extension, there is a strict prefix and a name over it whose value in the final quotient is exactly X. The name and cut may depend on the generic. The argument requires neither CH nor regularity of γ.
@@ -22,9 +43,7 @@ For each real X in the final extension, there is a strict prefix and a name over
 2. [SupportBound](SupportBound.lean) uses `row_countable_coords_l` to bound the union of supports of an old countable cover. The inclusion is a regular embedding and the restricted filter is generic. 对旧可数覆盖使用上游的可数支撑并定理，得到共同的严格界。阶段包含是正则嵌入，泛型限制仍为泛型。
 3. [Reading](Reading.lean) obtains the cover from `row_iteration_preserves_l`. It constructs a prefix name from the old decision relation, then proves equality by the atomic truth lemma in both directions. 由上游保持定理取得旧可数覆盖，在前段构造名称，用原子真值定理双向证明其解释准确。
 
-[CohenCheck](CohenCheck.lean) instantiates the construction on the upstream Cohen names. The [native Miller and Mathias successors](../../docs/InvariantForcing.md) use Boolean completions. Each still needs an internal factor formula and a proof of `ProperFactor` before these theorems apply to its model.
-
-[CohenCheck](CohenCheck.lean) 以已有的 Cohen 名称实例化整条构造。原生 Miller、Mathias 后继步使用布尔完备化，分别还需给出内部因子公式和 `ProperFactor` 证明才能得到相应模型。
+[CohenCheck](CohenCheck.lean) exercises the direct route with the upstream Cohen names. [CohenCheck](CohenCheck.lean) 用上游 Cohen 名称验证直接接入路径。
 
 ## Verification · 验证
 
