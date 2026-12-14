@@ -1833,6 +1833,26 @@ example {κ : Cardinal.{w}} {X : Type w}
   exact ((hd id (Set.mem_univ _)).lower hk hu ht).trans hD
 end DiagonalSpectrumExample
 
+section NormalCovPPExample
+open PCF PcfProject
+universe w
+example {κ : Cardinal.{w}} {X : Type w} (hk : κ.IsRegular) (hu : ℵ₀ < κ)
+    (hx : κ < #X) (h : ∀ ν : Cardinal.{w}, κ < ν → ν ≤ #X → ν.ord.cof = κ →
+      normalPP κ ν ≤ #X) :
+    ∃ P : Set (Set X), #P ≤ #X ∧ (∀ C ∈ P, #C = κ) ∧
+      ∀ g : Point κ → X, ∃ s : Point κ → P,
+        Nonstationary {z | ¬ ∃ i < z, g z ∈ (s i).val} := by
+  have hcov : DiagonalCoverBound X κ (diagonalCov X κ) := (diagonalCov_spec X hk hu hx.le).1
+  rw [diagonal_cov_pp hk hu hx,add_eq_max (hu.trans hx).le,
+    max_eq_left (csSup_le' (s := NormalValues κ #X) fun _ ⟨_,hν,hv,hc,he⟩ =>
+      he.trans_le (h _ hν hv hc))] at hcov
+  obtain ⟨P,hP,hc,hg⟩ := hcov
+  refine ⟨P,hP,hc,fun g => ?_⟩
+  obtain ⟨s,hs⟩ := hg g
+  refine ⟨s,nonstationary_mono ?_ hs⟩
+  exact fun z hz => ⟨trivial,hz⟩
+end NormalCovPPExample
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w

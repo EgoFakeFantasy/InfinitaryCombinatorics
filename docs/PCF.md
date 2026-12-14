@@ -1122,6 +1122,12 @@ cof([μ]^{≤θ}, ⊆)≤L。这里不将逐个小支撑的谱界误充为全体
 
 `DiagonalSpectrum.lean` 对应 [Eisworth, §4 定义 4.9 与定理 2 的 (2) ≤ (4) ≤ (1)](https://arxiv.org/pdf/2611.17157#page=15)。`DiagonalCoverBound` 使用大小**恰为** κ 的块，对每个 g : κ → X 选择一个 κ 长列，要求除去非驻集后每个位置 z 都由某个严格较早的块覆盖。`diagonalCoverBound_iff` 证明等价的正规理想判据，并以固定 κ 元集补齐所有小块。`DiagonalCoverBound.cofinal` 对每个块只取一个截面，统一服务所有拉回列。`normalSpectrum_product_le` 在整个正则区间的任意枚举上给出另一侧不等式，不假定整个区间渐进。
 
+### 正规覆盖与伪幂的四项等式
+
+`NormalCovPP.lean` 完成 [Eisworth, §4 定理 2](https://arxiv.org/pdf/2611.17157#page=15)。对不可数正则 κ < |X|，`diagonalCov_eq_spectrum`、`diagonal_cov_pp` 与 `diagonalCov_eq_cofinality` 分别将对角覆盖数等同于小正规谱的上确界、|X| 加正规伪幂上确界、整个正则区间乘积的正规共尾度。
+
+上界由 `IsNormalIdeal.traces` 对任意状态转移系统逐层取对角交，再以可数完备性保留全部有限深度，得到对下标 z 以下全部转移封闭的状态集。`diagonalCover_of_reductions` 选其中含目标点的最小基数单元排除漏盖；`NormalCofinalOn.select` 对部分定义的坐标选择列取严格较早的截面，允许重复标签。整个构造不假定 κ 个 club 的通常交是 club。
+
 ## 尾序尺度
 
 [ScalePoints](../InfinitaryCombinatorics/PCF/ScalePoints.lean) 在同一 universe 内分开尺度长度 X、坐标 I 和正规基数族 a。这里的比较是最终逐点严格小于。尺度要求每个截面都被某项最终严格支配。通常取 I 为奇异基数 κ 的共尾度，X 为 κ⁺。定理逐一列出对这些参数用到的条件。

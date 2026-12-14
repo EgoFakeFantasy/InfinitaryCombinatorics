@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-12-14T07:18:35.1720962Z",
+  "checked_at_utc": "2026-12-14T07:22:04.3898561Z",
   "lean_toolchain": "leanprover/lean4:v4.30.0",
   "mathlib_revision": "c5ea00351c28e24afc9f0f84379aa41082b1188f",
   "build": "passed",
@@ -7,9 +7,9 @@
   "unfolded_R0_statements": "passed",
   "formalization_statements": "passed",
   "axiom_audit": "passed",
-  "declarations": 5706,
-  "theorem_constants": 4172,
-  "library_modules": 378,
+  "declarations": 5713,
+  "theorem_constants": 4179,
+  "library_modules": 379,
   "permitted_axioms": [
     "propext",
     "Classical.choice",
@@ -19,12 +19,12 @@
   "whitespace_scan": "passed",
   "module_coverage": "passed",
   "base_import_isolation": "passed",
-  "base_modules": 301,
+  "base_modules": 302,
   "R0_snapshot_hashes": "unchanged",
   "source_hashes": [
     {
       "path": "Audit.lean",
-      "sha256": "e4bb88cf66cb1aa1bffc83d3726f855a10eef98ed62f68064be6b37cb8e50e1a"
+      "sha256": "0007a45d19cae5818a9dfe4b40a7a0b8b85de4d43c1ad086c46cd0d3e619ba75"
     },
     {
       "path": "CheckFormalizations.lean",
@@ -32,7 +32,7 @@
     },
     {
       "path": "Examples.lean",
-      "sha256": "517401988044a06f3673b8e7cf57b93ffb12b1699e3bdfcb6339ff528c95fa24"
+      "sha256": "8033c182dfa95918abe673e74b3cec7532ce8aa2d76436c436655dbf473e1898"
     },
     {
       "path": "Formalizations.lean",
@@ -604,7 +604,7 @@
     },
     {
       "path": "InfinitaryCombinatorics/PCF.lean",
-      "sha256": "580684c87b6aa8fd213fa55f7137084cf154d22907fea77747931d151c0c0f58"
+      "sha256": "7b7f974a3712493d0ef756e7ce8265b8f9e94277fd5145e82b6043db7d4bcf99"
     },
     {
       "path": "InfinitaryCombinatorics/PCF/AdaptiveHulls.lean",
@@ -953,6 +953,10 @@
     {
       "path": "InfinitaryCombinatorics/PCF/NormalCofinality.lean",
       "sha256": "50407c5280064aa30cf717901352ac70f45c28dd9458881281188c7ef249d0ec"
+    },
+    {
+      "path": "InfinitaryCombinatorics/PCF/NormalCovPP.lean",
+      "sha256": "3b214b41df69b6f416d720885fc9c4d551e466d89f0970fc2eb8ac8f9d011a9d"
     },
     {
       "path": "InfinitaryCombinatorics/PCF/NormalPseudopowers.lean",
