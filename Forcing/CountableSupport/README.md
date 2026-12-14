@@ -222,3 +222,13 @@ Under CH, `Mathias.omega_two_reaping` gives 𝔟 = 𝔰 = 𝔡 = 𝔯 = 𝔠 = �
 [SuccessorOver](SuccessorOver.lean) identifies the actual successor extension with the extension by the formula-defined factor over the preceding cut. It uses YesMetaZFC’s `two_step_factors_over_l` and `extension_order_congr_l` to fix every checked ground parameter. [MillerSuccessor](MillerSuccessor.lean) applies this to the formula for unboundedness. `Miller.unbounded_successor` carries the same ground family from any internal row to its successor without CH. Countable-cofinality limits still require preservation.
 
 [SuccessorOver](SuccessorOver.lean) 将实际后继扩张与前一截段上由公式定义的因子扩张识别。它复用 YesMetaZFC 的 `two_step_factors_over_l` 和 `extension_order_congr_l`，固定每个地模型检查参数。[MillerSuccessor](MillerSuccessor.lean) 将同构用于无界性公式。`Miller.unbounded_successor` 无需 CH，把同一地模型族的无界性从任意内部阶段传递到后继阶段。可数共尾极限的保持性仍需证明。
+
+## Limits and exact prefix values / 极限与截段精确值
+
+[UnboundedLimit](UnboundedLimit.lean) proves absoluteness of eventual domination between old functions. At a limit of uncountable ground cofinality, a ground family remains unbounded iff it does so at cofinally many earlier rows. [MillerCuts](MillerCuts.lean) reduces the test to cuts of the form α + ω.
+
+[UnboundedLimit](UnboundedLimit.lean) 证明旧函数间最终支配关系的绝对性。在地模型共尾性不可数的极限，地模型族保持无界当且仅当它在共尾多个较早阶段保持无界。[MillerCuts](MillerCuts.lean) 将检验归约到 α + ω 形式的截段。
+
+Under ground CH, `Miller.prefix_values` proves 𝔟 = 𝔰 = 𝔯 = 𝔡 = 𝔠 = ℵ₁ at **every** stage β < ω₂, including countable-cofinality limits. It computes witnesses in each prefix from properness and the dense basis. At ω₂ we have 𝔡 = 𝔠 = ℵ₂. The argument for small 𝔟, 𝔰 and 𝔯 there still needs witnesses that survive across stages.
+
+地模型满足 CH 时，`Miller.prefix_values` 证明**每个** β < ω₂ 的阶段都有 𝔟 = 𝔰 = 𝔯 = 𝔡 = 𝔠 = ℵ₁，包括共尾性可数的极限。证明通过 proper 性与稠密基，在各截段内分别取得见证。在 ω₂ 处已知 𝔡 = 𝔠 = ℵ₂。要在该处得到小的 𝔟、𝔰、𝔯，仍需证明见证族能跨阶段保持。
