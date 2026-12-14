@@ -30,6 +30,15 @@
 `of_cohen`、`preserves_tight` 给出 Cohen 不可毁或 tight 的 MAD 经受单次 Miller。
 这里没有断言所有无界实力迫的等价判据、任意迭代保持或完整的单射读名定理。
 
+### Miller 迹理想与 𝔡 界
+
+[Brendle–Yatabe (2005)，定义 2.1.3(2)、引理 3.1.2、推论 3.1.3](https://www.matmor.unam.mx/~michael/preprints_files/brendle_yatabe.pdf#page=17)；
+[Chodounský–Guzmán (2021)，定义 5、命题 21 和 32(2)](https://www.matmor.unam.mx/~oguzman/MAD%20survey.pdf#page=11)。
+`Forcing.MadMiller.trace` 以无穷多个初段落入给定集的分支族为准，证明最终有界等价于可数个逐点有界盒覆盖。
+`marked_of_positive` 一次删除全部有界锥，再从无界锥交替取标记与无穷分裂；结合读名得 Miller 破坏 ⇒ I ≤K tr(Kσ)。
+`dominating_le_of_reduction` 对任意约化证明 MAD 族大小至少 𝔡，单独处理沿枝标签有界的情形。
+因此 `of_lt_d` 在任意 Boolean 部分排除大小小于 𝔡 的 MAD 被单次 Miller 破坏。此界不要求 tight。
+
 ### 函数、谱与拓扑
 
 - [van Douwen 族](../InfinitaryCombinatorics/MAD/VanDouwen.lean) 在无额外基数假设下构造大小为 𝔠 的两两最终不同函数族。用未使用的函数作为储备，每步处理一个无穷定义域上的部分函数。[Graphs](../InfinitaryCombinatorics/MAD/Graphs.lean) 给出真正的子类型定义域表述，并证明加入竖列后函数图像构成 MAD 当且仅当原族满足 van Douwen 条件。
@@ -65,6 +74,17 @@ with stronger conditions deciding points at least as large as their depths.
 cutoffs need not be uniform in either the member or the condition. Thus `of_cohen` and `preserves_tight` preserve
 Cohen-indestructible and tight MAD families under one Miller forcing.
 This is not an equivalence for arbitrary unbounded-real forcings, an iteration result or full injective name reading.
+
+### Miller trace and the 𝔡 bound
+
+[Brendle–Yatabe (2005), Def. 2.1.3(2), Lemma 3.1.2 and Cor. 3.1.3](https://www.matmor.unam.mx/~michael/preprints_files/brendle_yatabe.pdf#page=17);
+[Chodounský–Guzmán (2021), Def. 5, Props. 21 and 32(2)](https://www.matmor.unam.mx/~oguzman/MAD%20survey.pdf#page=11).
+`Forcing.MadMiller.trace` uses branches hitting infinitely many initial segments. Eventual boundedness is proved
+equivalent to a countable cover by pointwise bounded boxes. `marked_of_positive` discards all bounded cones
+at once, then alternates marks and infinite splitting in the remaining cones. Reading names gives Miller destruction
+⇒ I ≤K tr(Kσ). `dominating_le_of_reduction` works for any reduction, treating bounded ranges of labels separately.
+Consequently `of_lt_d` rules out destruction of MAD families smaller than 𝔡 on any nonzero Boolean part
+of one Miller forcing; no tightness assumption is needed.
 
 ### Functions, spectrum and topology
 

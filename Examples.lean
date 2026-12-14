@@ -309,6 +309,25 @@ example (h : boundingNumber = 𝔠) :
   exact ⟨A,ht,hs,hm,hc,fun _ hv => MadMiller.preserves_tight ht hv⟩
 end MillerMadConsumers
 
+section MillerTraceConsumers
+open Invariants Forcing SetIdeal
+
+example {A : Set (Set ℕ)} (ha : MAD A) (small : #A < dominatingNumber) :
+    ¬ Katetov (generatedIdeal A) MadMiller.trace :=
+  fun h => small.not_ge (MadMiller.dominating_le_of_reduction ha h)
+
+example {A : Set (Set ℕ)} (ha : MAD A) (small : #A < dominatingNumber)
+    (v : ℕ → MadMiller.Algebra) :
+    infiniteValue v ⊓ (⨅ a : A, finiteOn v a.val) = ⊥ :=
+  MadMiller.of_lt_d ha small inf_le_left (fun a ha => inf_le_right.trans (iInf_le _ (⟨a,ha⟩ : A)))
+
+example (h : MADTheory.almostDisjointnessNumber < dominatingNumber) :
+    ∃ A : Set (Set ℕ), MAD A ∧ #A = MADTheory.almostDisjointnessNumber ∧
+      ∀ v : ℕ → MadMiller.Algebra, InfiniteName v → (⨅ a : A, finiteOn v a.val) = ⊥ := by
+  obtain ⟨A,ha,hc⟩ := MADTheory.spectrum_min.1
+  exact ⟨A,ha,hc,fun _ hv => MadMiller.preserves_small ha (hc.trans_lt h) hv⟩
+end MillerTraceConsumers
+
 section MadConstructions
 open MADTheory Invariants
 
