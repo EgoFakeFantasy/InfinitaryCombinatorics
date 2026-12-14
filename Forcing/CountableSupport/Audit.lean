@@ -1,0 +1,25 @@
+import CohenCheck
+import Lean
+
+open InfinitaryCombinatorics.CountableSupport
+#print axioms rules
+#print axioms read_reals
+#print axioms iterate
+#print axioms extension
+#print axioms cohen_reading
+
+set_option maxHeartbeats 0 in
+open Lean Elab Command in
+run_elab do
+  let env ← getEnv
+  let mut count : Nat := 0
+  let mut thms : Nat := 0
+  for (name, info) in env.constants.toList do
+    if (name.toString.splitOn ".").contains "InfinitaryCombinatorics" then
+      count := count + 1
+      if info.isTheorem then thms := thms + 1
+      for ax in ← collectAxioms name do
+        unless #[`propext, `Classical.choice, `Quot.sound].contains ax do
+          throwError "Unexpected axiom {ax} in {name}"
+  unless thms > 0 do throwError "No local theorems found"
+  logInfo m!"Audited {count} countable-support declarations including {thms} theorem constants"

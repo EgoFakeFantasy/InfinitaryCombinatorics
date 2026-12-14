@@ -1,0 +1,11 @@
+name = "icCountableSupport"
+defaultTargets = ["CountableSupport"]
+
+[[lean_lib]]
+name = "CountableSupport"
+roots = ["SupportBound", "NamedStep", "RealTrace", "Reading", "CountableSupport", "CohenCheck"]
+
+[[require]]
+name = "YesMetaZFC"
+git = "https://github.com/lanxinge/YesMetaZFC.git"
+rev = "7b7a99ed15fc877936e71d97396066f94c7c4fea"

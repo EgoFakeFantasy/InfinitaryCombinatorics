@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")"
+upstream=${YESMETA_ROOT:-.lake/packages/YesMetaZFC}
+if [[ ! -d "$upstream" ]]; then
+  if [[ -n "${YESMETA_ROOT:-}" ]]; then echo "Missing $upstream" >&2; exit 1; fi
+  lake build CountableSupport
+fi
+pin=$(awk -F'"' '/^rev = / {print $2}' lakefile.toml)
+[[ $(git -C "$upstream" rev-parse HEAD) == "$pin" ]] || { echo "Unexpected YesMetaZFC revision" >&2; exit 1; }
+lib="$upstream/.lake/build/lib/lean"
+if [[ ! -f "$lib/YesMetaZFC/Model/Forcing/Iteration/Proper/Extension.olean" ]]; then
+  (cd "$upstream" && python3 scripts/lean_cache.py get --repo lanxinge/YesMetaZFC)
+fi
+out=$(mktemp -d)
+trap 'rm -f "$out"/*.olean "$out"/*.olean.* "$out"/*.ir; rmdir "$out"' EXIT
+export LEAN_PATH="$lib:$out"
+for module in SupportBound NamedStep RealTrace Reading CountableSupport CohenCheck; do
+  lean -o "$out/$module.olean" "$module.lean"
+done
+lean Audit.lean

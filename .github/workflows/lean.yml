@@ -53,3 +53,8 @@ jobs:
       - name: Verify Suslin independence and audit local declarations
         working-directory: Principles/Suslin
         run: bash verify.sh
+      - name: Verify internal countable-support iterations and audit local declarations
+        working-directory: Forcing/CountableSupport
+        env:
+          YESMETA_ROOT: ${{ github.workspace }}/Principles/Suslin/.lake/packages/YesMetaZFC
+        run: bash verify.sh

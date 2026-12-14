@@ -1,0 +1,16 @@
+{"version": "1.3.0",
+ "packagesDir": ".lake/packages",
+ "packages":
+ [{"url": "https://github.com/lanxinge/YesMetaZFC.git",
+   "type": "git",
+   "subDir": null,
+   "scope": "",
+   "rev": "7b7a99ed15fc877936e71d97396066f94c7c4fea",
+   "name": "YesMetaZFC",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "7b7a99ed15fc877936e71d97396066f94c7c4fea",
+   "inherited": false,
+   "configFile": "lakefile.toml"}],
+ "name": "icCountableSupport",
+ "lakeDir": ".lake",
+ "fixedToolchain": false}
