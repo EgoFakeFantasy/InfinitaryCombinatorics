@@ -24,12 +24,13 @@ theorem stable (i : I) : PrefixNames.EndExtends (D := fun _ => ℕ) (C.len i) (C
   exact ⟨e.1,e.2.2.1⟩
 
 /-- Alter one coordinate, leaving the earlier part fixed. -/
-theorem changeAt (i : I) (p : C.Poset) (a : Cell I)
+theorem changeAt_fixed (i : I) (p : C.Poset) (a : Cell I)
     (ok : let b := (raw p).atCoord i
           b.1.1 ≤ a.1.1 ∧ b.2 ⊆ a.2 ∧
           (∀ n (h : n < b.1.1) (k : n < a.1.1), digit a n k = digit b n h) ∧
           ∀ n, b.1.1 ≤ n → ∀ k : n < a.1.1, ∀ j ∈ b.2, C.rule i (raw p) j n (digit a n k)) :
-    ∃ q ≤ p, (raw q).atCoord i = a := by
+    ∃ q ≤ p, (raw q).atCoord i = a ∧
+      ∀ j, j ≠ i → (raw q).atCoord j = (raw p).atCoord j := by
   classical
   let f (j) := if j = i then a else (raw p).atCoord j
   have fin : {j | f j ≠ blank}.Finite :=
@@ -40,7 +41,7 @@ theorem changeAt (i : I) (p : C.Poset) (a : Cell I)
   let q := cond C.finalOrder ⟨f,fin⟩
   have same (j) (ne : j ≠ i) : (raw q).atCoord j = (raw p).atCoord j := if_neg ne
   have eq : (raw q).atCoord i = a := if_pos rfl
-  refine ⟨q,C.ext.mpr ?_,eq⟩
+  refine ⟨q,C.ext.mpr ?_,eq,same⟩
   intro j _
   by_cases ne : j = i
   · subst j
@@ -50,6 +51,15 @@ theorem changeAt (i : I) (p : C.Poset) (a : Cell I)
       C.mono (C.copy fun r lt => same r (ne_of_lt lt)) (d n h k t u)⟩
   simp only [same j ne]
   exact ⟨le_rfl,Finset.Subset.refl _,fun _ _ _ => trivial,fun _ l k => (k.not_ge l).elim⟩
+
+theorem changeAt (i : I) (p : C.Poset) (a : Cell I)
+    (ok : let b := (raw p).atCoord i
+          b.1.1 ≤ a.1.1 ∧ b.2 ⊆ a.2 ∧
+          (∀ n (h : n < b.1.1) (k : n < a.1.1), digit a n k = digit b n h) ∧
+          ∀ n, b.1.1 ≤ n → ∀ k : n < a.1.1, ∀ j ∈ b.2, C.rule i (raw p) j n (digit a n k)) :
+    ∃ q ≤ p, (raw q).atCoord i = a := by
+  obtain ⟨q,l,h,_⟩ := C.changeAt_fixed i p a ok
+  exact ⟨q,l,h⟩
 
 theorem promise (i : I) (p : C.Poset) (j : I) :
     ∃ q ≤ p, j ∈ ((raw q).atCoord i).2 := by
@@ -78,15 +88,18 @@ theorem allowance (large : Stem.AllowsLarge R) (i : I) (p : C.Poset) (n : ℕ) (
     rw [C.earlier_eq] at u
     exact C.mono u (h a ((le_max_left _ _).trans_lt ha) k old)
 
-theorem append (large : Stem.AllowsLarge R) (i : I) (p : C.Poset) :
-    ∃ m : ℕ, ∀ a > m, ∃ q ≤ p, C.len i q = C.len i p + 1 ∧
-      cone q ≤ C.real i (C.len i p) a := by
+/-- Prepare all earlier decisions once. Changing the chosen digit
+then leaves every other coordinate unchanged. -/
+theorem append_fixed (large : Stem.AllowsLarge R) (i : I) (p : C.Poset) :
+    ∃ r : C.Poset, ∃ m : ℕ, ∀ a > m, ∃ q ≤ p, C.len i q = C.len i p + 1 ∧
+      cone q ≤ C.real i (C.len i p) a ∧
+      ∀ j, j ≠ i → (raw q).atCoord j = (raw r).atCoord j := by
   let n := C.len i p
   obtain ⟨w,l,m,h⟩ := C.allowance large i p n ((raw p).atCoord i).2
   obtain ⟨r,rp,rw,eq⟩ := C.graft C.final_eq i p w l
   have sub : (C.earlier i).le (raw r) (raw w) := rw
   rw [C.earlier_eq] at sub
-  refine ⟨m,fun a ha => ?_⟩
+  refine ⟨r,m,fun a ha => ?_⟩
   let b := (raw p).atCoord i
   let d : Cell I := (⟨n+1,fun j => if u : j.val < n then digit b j.val u else a⟩,b.2)
   have ok : let c := (raw r).atCoord i
@@ -101,7 +114,7 @@ theorem append (large : Stem.AllowsLarge R) (i : I) (p : C.Poset) :
     have hit : digit d n v = a := dif_neg (lt_irrefl n)
     rw [hit]
     exact C.mono sub (h a ha j hj)
-  obtain ⟨q,qr,qeq⟩ := C.changeAt i r d ok
+  obtain ⟨q,qr,qeq,same⟩ := C.changeAt_fixed i r d ok
   have length : C.len i q = n+1 := congrArg (fun c : Cell I => c.1.1) qeq
   have lt : n < C.len i q := length.symm ▸ Nat.lt_succ_self n
   have val : C.read i q n lt = a := by
@@ -110,7 +123,15 @@ theorem append (large : Stem.AllowsLarge R) (i : I) (p : C.Poset) :
       exact dif_neg (lt_irrefl n)
     exact aux _ qeq lt
   exact ⟨q,qr.trans rp,length,(PrefixNames.decides (D := fun _ => ℕ)
-    (C.len i) (C.read i) lt).trans_eq (congrArg (C.real i n) val)⟩
+    (C.len i) (C.read i) lt).trans_eq (congrArg (C.real i n) val),same⟩
+
+theorem append (large : Stem.AllowsLarge R) (i : I) (p : C.Poset) :
+    ∃ m : ℕ, ∀ a > m, ∃ q ≤ p, C.len i q = C.len i p + 1 ∧
+      cone q ≤ C.real i (C.len i p) a := by
+  obtain ⟨_,m,h⟩ := C.append_fixed large i p
+  refine ⟨m,fun a ha => ?_⟩
+  obtain ⟨q,l,len,hit,_⟩ := h a ha
+  exact ⟨q,l,len,hit⟩
 
 theorem extend (large : Stem.AllowsLarge R) (i : I) (p : C.Poset) (n : ℕ) :
     ∃ q ≤ p, n ≤ C.len i q := by

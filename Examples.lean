@@ -724,6 +724,14 @@ example {κ : Cardinal.{0}} (reg : κ.IsRegular) (big : ℵ₁ < κ) (pow : κ ^
   obtain ⟨C,c,low,shared,_⟩ := ed_separation reg big pow b
   exact ⟨C,c,low,shared.1⟩
 
+example {κ : Cardinal.{0}} (reg : κ.IsRegular) (big : ℵ₁ < κ) (pow : κ ^ ℵ₀ = κ) :
+    ∃ C : Presentation κ.ord.ToType (· ≠ ·),
+      BoundingValue PartitionName PartitionName (leStar (B := C.Algebra)) ℵ₁ ∧
+      DominatingValue InfiniteName (fun _ => True) (splits (B := C.Algebra)) ℵ₁ ∧
+      BoundingValue InfiniteName (fun _ => True) (splits (B := C.Algebra)) κ := by
+  obtain ⟨C,_,b,s,_,shared,_⟩ := ed_coordinate_values reg (aleph0_lt_aleph_one.trans big) pow
+  exact ⟨C,b,s,shared.2.1⟩
+
 end EDIterationConsumers
 
 section FrechetKnasterConsumers
