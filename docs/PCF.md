@@ -661,6 +661,21 @@ $$
 
 这一插值定理仍使用 2^|I| < θ 和正则标签区间的闭合性。一般 progressive 的生成元定理不需要它们。
 
+## 初段编码与可逼近点
+
+`history_ladders` 给出对初段请求封闭的梯子族。设 χ < σ < τ < κ 均为无限
+正则基数。可先固定 κ 条严格递增的 χ-梯子到 κ；以后任给函数
+F : 𝒫(κ) × κ → κ，都有一条 p 满足 F(p ↾ s 的值域, p(s)) < p(t)
+（每对 s < t）。`history_ladders_club` 还允许预先指定任意 club，使
+这条梯子的上确界落在其中。不是让梯子依赖于 F 后才开始枚举候选。
+
+证明先用 `ContinuousCut.equalizer` 使两条趋向同一截点的正规 τ-长路径
+在一个 club 上逐坐标相等，再用 `ordered_ladder_guess` 把一条短梯子放进
+这个 club。长路径只需同时处理 τ 个候选请求，不需要 κ 的小幂等于 κ。
+这是 [Shelah, Sh:420, Conclusion 1.7](https://shelah.logic.at/files/198290/420.pdf#page=9)
+中 κ > χ⁺⁺ 情形的一条直接证明路线；这一引理本身不覆盖 κ = χ⁺⁺，
+也不声称全局可逼近性。
+
 ## 尾序尺度
 
 [ScalePoints](../InfinitaryCombinatorics/PCF/ScalePoints.lean) 在同一 universe 内分开尺度长度 X、坐标 I 和正规基数族 a。这里的比较是最终逐点严格小于。尺度要求每个截面都被某项最终严格支配。通常取 I 为奇异基数 κ 的共尾度，X 为 κ⁺。定理逐一列出对这些参数用到的条件。

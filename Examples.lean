@@ -1072,6 +1072,21 @@ example (h : ShelahStrong.{w}) (hk : ℵ₀ ≤ κ) (hx : κ < #X)
 
 end FixedReductionExample
 
+section ApproachLaddersExample
+open PCF
+universe w
+variable {χ σ τ κ : Cardinal.{w}}
+
+example (hc : χ.IsRegular) (hs : σ.IsRegular) (ht : τ.IsRegular) (hk : κ.IsRegular)
+    (hcs : χ < σ) (hst : σ < τ) (htk : τ < κ) :
+    ∃ p : Point κ × Point τ → Point χ → Point κ, (∀ j, StrictMono (p j)) ∧
+      ∀ F : Set (Point κ) → Point κ, ∃ j,
+        ∀ s t, s < t → F (p j '' Iio s) < p j t := by
+  obtain ⟨p,hp,h⟩ := history_ladders hc hs ht hk hcs hst htk
+  exact ⟨p,hp,fun F => h (fun A _ => F A)⟩
+
+end ApproachLaddersExample
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w
