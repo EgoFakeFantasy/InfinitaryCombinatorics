@@ -1372,6 +1372,19 @@ example {I : Type w} {a : I → Cardinal.{w}} {κ : Cardinal.{w}}
 
 end FreeSpectrumExample
 
+section LocalizationExample
+open PCF
+universe w
+
+example {I X : Type w} {a : I → Cardinal.{w}} {b : X → Cardinal.{w}}
+    {τ : Cardinal.{w}} (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i)
+    (hb : ∀ x, Possible a (b x)) (hx : ∀ x, #X < b x) (h : Possible b τ) :
+    ∃ S : Set X, #S ≤ #I ∧ Possible (fun x : S => b x.val) τ := by
+  obtain ⟨S,_,hs,ho⟩ := spectrum_localization hr hp hb hx h
+  exact ⟨S,hs,(possible_restrict_iff (fun x => (hb x).1) S).mpr ho⟩
+
+end LocalizationExample
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w

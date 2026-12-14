@@ -801,9 +801,15 @@ F : 𝒫(κ) × κ → κ，都有一条 p 满足 F(p ↾ s 的值域, p(s)) < p
 
 ### 谱中不存在长自由序列
 
-`FreeSpectrum.spectrum_no_long_free`（声明位于 `PCF`）是 [Abraham–Magidor, *Cardinal Arithmetic*, 定理 6.4](https://www.winterschool.eu/files/3-Cardinal_Arithmetic.pdf#page=64) 的带指标版本。κ 无限，|I| ≤ κ，所有 aᵢ 都是大于 κ 的正则基数。对任意 κ⁺ 长的序列 bₓ ∈ pcf(a)，必有某个 x，使得前段 {bᵧ : y < x} 的谱含有某个 ≥ bₓ 的基数。无需预设序列单射，也不要求 pcf(a) 本身渐进。严格递增枚举给出通常的集合表述。
+`FreeSpectrum` 中的 `spectrum_no_long_free`是 [Abraham–Magidor, *Cardinal Arithmetic*, 定理 6.4](https://www.winterschool.eu/files/3-Cardinal_Arithmetic.pdf#page=64) 的带指标版本。κ 无限，|I| ≤ κ，所有 aᵢ 都是大于 κ 的正则基数。对任意 κ⁺ 长的序列 bₓ ∈ pcf(a)，必有某个 x，使得前段 {bᵧ : y < x} 的谱含有某个 ≥ bₓ 的基数。无需预设序列单射，也不要求 pcf(a) 本身渐进。严格递增枚举给出通常的集合表述。
 
 证明先用 `spectrum_thinning_high`：在 δ 正则、ℵ₁ < δ、|I| 和总行数均 < δ < min a 时，按单次比较成功的每个坐标取一行，所得 ≤ |I| 行的谱就上界支配所有行标号。失败时把原乘积限制在失败那一行的超滤大支集，再将阻碍提升回原乘积；这一步不假设所有行共用超滤。取 δ = κ⁺⁺，分开 κ⁺、κ⁺⁺ 两个低值，在严格递增的行序列中越过取出的短行集便得到矛盾。
+
+### 任意渐进子谱上的定位
+
+`spectrum_localization` 对应 [Abraham–Magidor, *Cardinal Arithmetic*, 定理 6.6](https://www.winterschool.eu/files/3-Cardinal_Arithmetic.pdf#page=65)：设 a 为渐进正则族，b 为取值于 pcf(a) 的渐进族，则每个 τ ∈ pcf(b) 均可在至多 |I| 个 b 坐标上实现。这里 I 为 a 的指标集，取通常无重复的集合枚举即得到 |A| 界。`OnSupport.localize` 把外层渐进性局限到所考察的支集；`possible_of_progressive` 因此证明 pcf(b) ⊆ pcf(a)，不再要求 |X| < min a。两层各自渐进即可，无需假设整个 pcf(a) 渐进，也无需 SSH。
+
+证明让 `SmallOn` 记录在 ≤ κ 个坐标上实现的标签。先证这类标签对 ≤ κ 长的谱复合封闭；否则若无最大元，可逐步越过前段谱的最大值，违反不存在 κ⁺ 长自由序列。`smallOn_maximum` 这一步不要求整个 b 渐进。随后在 b 渐进时，若有更高的标签，从当前支集删掉小谱最大元的生成元，高标签仍在而小谱最大元严格下降，矛盾。最后在目标标签自己的生成元上应用此结论；有限 I 用有限值域单独处理。
 
 ## 尾序尺度
 
