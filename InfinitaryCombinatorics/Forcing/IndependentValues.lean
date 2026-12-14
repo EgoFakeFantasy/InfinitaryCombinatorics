@@ -1,9 +1,10 @@
+import InfinitaryCombinatorics.Forcing.SubsetSchedule
 import InfinitaryCombinatorics.Forcing.IndependentExtension
 import InfinitaryCombinatorics.Forcing.CohenSplitting
 import InfinitaryCombinatorics.Forcing.RandomSeparation
 import Mathlib.Data.Set.Finite.Lemmas
 
-/-! If 𝔯 reaches the number of subset names, construct a maximal
+/-! If 𝔯 reaches the number of local representatives, construct a maximal
 independent family by recursion on the initial ordinal. No regularity
 of the size is required. -/
 namespace InfinitaryCombinatorics.Forcing
@@ -44,16 +45,14 @@ theorem of_stages (S : Set J) (h : ∀ i ∈ S, Free (stage f i)) :
 
 end Stages
 
-theorem exists_maxIndependent
+theorem exists_maxIndependent_scheduled
     (r : BoundingValue InfiniteName (fun _ => True) (splits (B := B)) κ)
-    (unc : ℵ₀ < κ) (cnt : #(ℕ → B) ≤ κ) :
+    (unc : ℵ₀ < κ) (schedule : SubsetSchedule (B := B) (fun _ => True) κ) :
     ∃ F : Set (ℕ → B), #F ≤ κ ∧ MaxIndependent F := by
   classical
   let J := κ.ord.ToType
   have size : #J = κ := mk_ord_toType _
-  obtain ⟨e⟩ := (show Nonempty ((ℕ → B) ↪ J) from cnt.trans_eq size.symm)
-  let target := Function.invFun e
-  have onto : Function.Surjective target := Function.invFun_surjective e.injective
+  obtain ⟨target,_,read⟩ := schedule
   have step (i : J) (v : ∀ j : J, j < i → ℕ → B) :
       let F := range fun j : Set.Iio i => v j j.property
       ∃ w, Free F → Free (insert w F) ∧
@@ -77,7 +76,10 @@ theorem exists_maxIndependent
     rw [← image_univ]
     exact of_stages f _ fun j _ => (each j (before j)).1
   refine ⟨range f,mk_range_le.trans_eq size,all,fun s => ?_⟩
-  obtain ⟨i,rfl⟩ := onto s
+  refine schedule_test read (fun x => ⨅ a ∈ Cells (range f), splits a x) ?_ s trivial (fun i => ?_)
+  · intro q x y eq
+    exact AgreeOn.meet fun a => AgreeOn.meet fun _ =>
+      AgreeOn.splitting (v := a) (w := a) (fun n => AgreeOn.refl q (a n)) eq
   have sub : stage f i ⊆ range f := by
     rintro _ (rfl | ⟨j,rfl⟩)
     · exact mem_range_self _
@@ -86,17 +88,29 @@ theorem exists_maxIndependent
   exact le_iInf fun a => le_iInf fun ha =>
     (iInf_le _ a).trans (iInf_le _ (cells_mono sub ha))
 
+theorem exists_maxIndependent
+    (r : BoundingValue InfiniteName (fun _ => True) (splits (B := B)) κ)
+    (unc : ℵ₀ < κ) (cnt : #(ℕ → B) ≤ κ) :
+    ∃ F : Set (ℕ → B), #F ≤ κ ∧ MaxIndependent F :=
+  exists_maxIndependent_scheduled r unc
+    (SubsetSchedule.of_global cnt ⟨⊤,trivial⟩)
+
 def IndependenceValue (B : Type) [CompleteBooleanAlgebra B] (κ : Cardinal) :=
   (∃ F : Set (ℕ → B), #F ≤ κ ∧ MaxIndependent F) ∧
   ∀ F : Set (ℕ → B), #F < κ → Free F → ∃ s, ∀ a ∈ Cells F, splits a s = ⊤
 
-theorem value_of_reaping
+theorem value_of_schedule
     (r : BoundingValue InfiniteName (fun _ => True) (splits (B := B)) κ)
-    (unc : ℵ₀ < κ) (cnt : #(ℕ → B) ≤ κ) : IndependenceValue B κ := by
-  refine ⟨exists_maxIndependent r unc cnt,fun F small free => ?_⟩
+    (unc : ℵ₀ < κ) (schedule : SubsetSchedule (B := B) (fun _ => True) κ) : IndependenceValue B κ := by
+  refine ⟨exists_maxIndependent_scheduled r unc schedule,fun F small free => ?_⟩
   obtain ⟨s,_,hs⟩ := r.2 (Cells F) ((count F).trans_lt (max_lt unc small))
     (fun a => a.val) (fun a => free _ a.property)
   exact ⟨s,fun a ha => hs ⟨a,ha⟩⟩
+
+theorem value_of_reaping
+    (r : BoundingValue InfiniteName (fun _ => True) (splits (B := B)) κ)
+    (unc : ℵ₀ < κ) (cnt : #(ℕ → B) ≤ κ) : IndependenceValue B κ :=
+  value_of_schedule r unc (SubsetSchedule.of_global cnt ⟨⊤,trivial⟩)
 
 end Independent
 
