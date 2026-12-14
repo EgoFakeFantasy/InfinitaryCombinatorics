@@ -676,6 +676,24 @@ F : 𝒫(κ) × κ → κ，都有一条 p 满足 F(p ↾ s 的值域, p(s)) < p
 中 κ > χ⁺⁺ 情形的一条直接证明路线；这一引理本身不覆盖 κ = χ⁺⁺，
 也不声称全局可逼近性。
 
+### 无须假设全局 AP 的好点
+
+`stationary_approachable_large_gap` 证明
+[Shelah, Sh:420, Conclusion 1.7](https://shelah.logic.at/files/198290/420.pdf#page=9)
+中 κ > χ⁺⁺ 的情形：有一列大小均 < χ 的集合 A，使 κ 中共尾度恰为 χ、
+且相对于同一 A 可逼近的点组成驻集。给每条梯子的每个真初段一个码，
+以“取已有的码”为请求函数即可。任意截断等于在第一个不小于截点的梯子项
+之前的真初段，故所需量词是对所有截点，而非仅对梯子成员。
+
+μ 奇异、χ < μ 正则时，两层间隔自动存在，所以
+`stationary_approachable_succ_singular` 对 μ⁺ 无额外假设。
+`TailScale.club_good_of_approachable` 把已有 AP 证明分解到逐点版本：
+固定编码后在某个 club 中，只要该点可逼近且共尾度大于坐标集基数，
+它就是好点。`common_good_points` 因而让至多 μ 条尺度在驻集多个
+共尾度为 χ 的点上同时好。各尺度的有序坐标集和趋向 μ 的正则因子可不同，
+只要求各坐标集基数均 < χ。单条尺度见 `TailScale.stationary_good`；
+驻集多个好点不等于该尺度是好尺度。
+
 ## 尾序尺度
 
 [ScalePoints](../InfinitaryCombinatorics/PCF/ScalePoints.lean) 在同一 universe 内分开尺度长度 X、坐标 I 和正规基数族 a。这里的比较是最终逐点严格小于。尺度要求每个截面都被某项最终严格支配。通常取 I 为奇异基数 κ 的共尾度，X 为 κ⁺。定理逐一列出对这些参数用到的条件。

@@ -1087,6 +1087,18 @@ example (hc : χ.IsRegular) (hs : σ.IsRegular) (ht : τ.IsRegular) (hk : κ.IsR
 
 end ApproachLaddersExample
 
+section ApproachableStationaryExample
+open PCF
+universe w
+variable {μ χ : Cardinal.{w}} {I : Type w} [LinearOrder I] {a : I → Cardinal.{w}}
+
+example (hm : μ.IsSingular) (hc : χ.IsRegular) (hχ : χ < μ) (ha : Factors a μ)
+    (hi : #I < χ) (F : TailScale a (Point (Order.succ μ))) :
+    Stationary {z | Order.cof (Iio z) = χ ∧ ¬ BadAt F.seq z} :=
+  (F.stationary_good hm hc hχ ha hi).mono fun _ h => ⟨h.1,fun hb => hb.2 h.2⟩
+
+end ApproachableStationaryExample
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w
