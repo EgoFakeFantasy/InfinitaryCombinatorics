@@ -694,6 +694,20 @@ F : 𝒫(κ) × κ → κ，都有一条 p 满足 F(p ↾ s 的值域, p(s)) < p
 只要求各坐标集基数均 < χ。单条尺度见 `TailScale.stationary_good`；
 驻集多个好点不等于该尺度是好尺度。
 
+### 正则基数后继上的局部相干性
+
+`initial_charts` 为每个真初段独立选入 μ 的单射。令 B(z,i) 为 z 以下
+编码 < i 的点。`chartSegment_club` 证明：μ 不可数正则时，对每个 z，
+给定任意大小 < μ 的 U ⊆ z，在 μ 的一个 club 上，B(z,i) 包含 U，
+且每个 y ∈ B(z,i) 都有 B(y,i) = B(z,i) ∩ y。对两个方向的编码转换同时
+取界再取对角交，无须事先假设单射之间相干。
+
+`coherent_segments` 在 μ⁺ 上选出一套这样的系统。每个共尾度 < μ 的 z
+都有一个 club 的指标使相应行共尾于 z 且在行内逐点相干。此 club 可依赖于 z，
+不是一个全局相干的平方序列；这是补
+[Sh:420, Conclusion 1.7](https://shelah.logic.at/files/198290/420.pdf#page=9)
+临界情形的局部引理。
+
 ## 尾序尺度
 
 [ScalePoints](../InfinitaryCombinatorics/PCF/ScalePoints.lean) 在同一 universe 内分开尺度长度 X、坐标 I 和正规基数族 a。这里的比较是最终逐点严格小于。尺度要求每个截面都被某项最终严格支配。通常取 I 为奇异基数 κ 的共尾度，X 为 κ⁺。定理逐一列出对这些参数用到的条件。

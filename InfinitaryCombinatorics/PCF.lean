@@ -34,6 +34,7 @@ import InfinitaryCombinatorics.PCF.BlockCalculus
 import InfinitaryCombinatorics.PCF.FixedReduction
 import InfinitaryCombinatorics.PCF.ApproachLadders
 import InfinitaryCombinatorics.PCF.ApproachableStationary
+import InfinitaryCombinatorics.PCF.CoherentSegments
 import InfinitaryCombinatorics.PCF.GammaInaccessibility
 import InfinitaryCombinatorics.PCF.StrictCovPP
 import InfinitaryCombinatorics.PCF.StrictCoverSpectrum

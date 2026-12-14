@@ -1099,6 +1099,24 @@ example (hm : μ.IsSingular) (hc : χ.IsRegular) (hχ : χ < μ) (ha : Factors a
 
 end ApproachableStationaryExample
 
+section CoherentSegmentsExample
+open PCF
+universe w
+variable {μ : Cardinal.{w}}
+
+example (hm : μ.IsRegular) (hu : ℵ₀ < μ) :
+    ∃ B : Point (Order.succ μ) → Point μ → Set (Point (Order.succ μ)),
+      ∀ z, Order.cof (Iio z) < μ → ∃ i, #(B z i) < μ ∧
+        (∀ x < z, ∃ y ∈ B z i, x ≤ y) ∧ ∀ y ∈ B z i, B y i = B z i ∩ Iio y := by
+  letI := point_nonempty hm
+  obtain ⟨B,hB,_,h⟩ := coherent_segments hm hu
+  refine ⟨B,fun z hz => ?_⟩
+  obtain ⟨C,hC,hi⟩ := h z hz
+  obtain ⟨i,hi'⟩ := PcfProject.isClub_nonempty hC
+  exact ⟨i,(hB z i).2,hi i hi'⟩
+
+end CoherentSegmentsExample
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w
