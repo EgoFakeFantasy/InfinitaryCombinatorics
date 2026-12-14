@@ -1,4 +1,33 @@
-ℹ [3038/3106] Replayed Formalizations.A1.Check
+✔ [2911/3007] Built InfinitaryCombinatorics.Forcing.CohenSeparation (23s)
+✔ [2916/3010] Built InfinitaryCombinatorics.Forcing.UltraGround (30s)
+✔ [2920/3010] Built InfinitaryCombinatorics.Forcing.FrechetCardinals (30s)
+✔ [2926/3010] Built InfinitaryCombinatorics.Forcing.Md (31s)
+✔ [2927/3010] Built InfinitaryCombinatorics.Forcing.CohenTight (31s)
+✔ [2929/3010] Built InfinitaryCombinatorics.Forcing.PredictorNames (32s)
+✔ [2936/3010] Built InfinitaryCombinatorics.Forcing.RelativeBounding (29s)
+✔ [2937/3010] Built InfinitaryCombinatorics.Forcing.LinkedProduct (30s)
+✔ [2940/3010] Built InfinitaryCombinatorics.Forcing.SacksReading (30s)
+✔ [2943/3010] Built InfinitaryCombinatorics.Forcing.MadGround (30s)
+✔ [2947/3010] Built InfinitaryCombinatorics.Forcing.IndependentGround (30s)
+✔ [2948/3010] Built InfinitaryCombinatorics.Forcing.MdPreservation (31s)
+✔ [2949/3010] Built InfinitaryCombinatorics.Forcing.CohenMad (29s)
+✔ [2953/3010] Built InfinitaryCombinatorics.Forcing.SacksMaster (29s)
+✔ [2957/3010] Built InfinitaryCombinatorics.Forcing.TraceHull (29s)
+✔ [2959/3010] Built InfinitaryCombinatorics.Forcing.RelativeValues (29s)
+✔ [2960/3010] Built InfinitaryCombinatorics.Forcing.PredictorTable (30s)
+✔ [2966/3010] Built InfinitaryCombinatorics.Forcing.LinkedSupport (30s)
+✔ [2970/3010] Built InfinitaryCombinatorics.Forcing.SacksCodes (29s)
+✔ [2971/3010] Built InfinitaryCombinatorics.Forcing.SacksCover (30s)
+✔ [2972/3010] Built InfinitaryCombinatorics.Forcing.Localizer (30s)
+✔ [2975/3010] Built InfinitaryCombinatorics.Forcing.StationaryNames (30s)
+✔ [2976/3021] Built InfinitaryCombinatorics.Forcing.RandomTrials (30s)
+✔ [2977/3021] Built InfinitaryCombinatorics.Forcing.PredictorCountable (29s)
+✔ [2978/3021] Built InfinitaryCombinatorics.Forcing.ProductRows (29s)
+✔ [2981/3021] Built InfinitaryCombinatorics.Forcing.SacksAntichain (29s)
+✔ [2982/3021] Built InfinitaryCombinatorics.Forcing.EDSlaloms (30s)
+✔ [2988/3053] Built InfinitaryCombinatorics.Forcing.SacksPreservation (30s)
+✔ [2989/3055] Built InfinitaryCombinatorics.Forcing.SacksValues (30s)
+ℹ [3022/3069] Replayed Formalizations.A1.Check
 info: Formalizations/A1/Check.lean:91:0: 'InfinitaryCombinatorics.Formalizations.A1.cantorPair_closedForm' depends on axioms: [propext, Quot.sound]
 info: Formalizations/A1/Check.lean:92:0: 'InfinitaryCombinatorics.Formalizations.A1.countable_convex_partition' depends on axioms: [propext,
  Classical.choice,
@@ -19,5 +48,24 @@ info: Formalizations/A1/Check.lean:97:0: 'InfinitaryCombinatorics.Formalizations
 info: Formalizations/A1/Check.lean:98:0: 'InfinitaryCombinatorics.Formalizations.A1.KA_implies_KAomegaOne' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-✔ [3136/3137] Built InfinitaryCombinatorics (26s)
-Build completed successfully (3137 jobs).
+✔ [3128/3148] Built InfinitaryCombinatorics.Forcing.LocalizerNames (30s)
+✔ [3129/3148] Built InfinitaryCombinatorics.Forcing.TraceClub (28s)
+✔ [3130/3148] Built InfinitaryCombinatorics.Forcing.PredictorValues (29s)
+✔ [3131/3148] Built InfinitaryCombinatorics.Forcing.RandomCollision (29s)
+✔ [3132/3148] Built InfinitaryCombinatorics.Forcing.MillerBounding (29s)
+✔ [3133/3148] Built InfinitaryCombinatorics.Forcing.CenteredCapture (29s)
+✔ [3134/3148] Built InfinitaryCombinatorics.Forcing.StationaryMaster (28s)
+✔ [3135/3148] Built InfinitaryCombinatorics.Forcing.CohenPrediction (29s)
+✔ [3136/3148] Built InfinitaryCombinatorics.Forcing.RandomReadReal (29s)
+✔ [3137/3148] Built InfinitaryCombinatorics.Forcing.RandomTable (30s)
+✔ [3138/3148] Built InfinitaryCombinatorics.Forcing.RandomAvoidance (29s)
+✔ [3139/3148] Built InfinitaryCombinatorics.Forcing.RelativeCover (27s)
+✔ [3140/3148] Built InfinitaryCombinatorics.Forcing.RandomPredictionEvent (28s)
+✔ [3141/3148] Built InfinitaryCombinatorics.Forcing.RandomLocalization (28s)
+✔ [3142/3148] Built InfinitaryCombinatorics.Forcing.RandomSlalom (28s)
+✔ [3143/3148] Built InfinitaryCombinatorics.Forcing.ProperProjection (26s)
+✔ [3144/3148] Built InfinitaryCombinatorics.Forcing.RandomPrediction (26s)
+✔ [3145/3148] Built InfinitaryCombinatorics.Forcing.RandomCohen (26s)
+✔ [3146/3148] Built InfinitaryCombinatorics.Forcing.RandomPredictionValues (25s)
+✔ [3147/3148] Built InfinitaryCombinatorics (25s)
+Build completed successfully (3148 jobs).

@@ -238,6 +238,24 @@ For a nonempty index set, [Cohen forcing](../InfinitaryCombinatorics/Forcing/Coh
 
 [Small ccc forcings](../InfinitaryCombinatorics/Forcing/SmallCCC.lean) of size at most the ground continuum preserve the continuum by antichain counting and ground real distinctness. Under ground CH, `Stem.ch_values` gives 𝔟 = 𝔡 = 𝔠 = ℵ₁ in Boolean semantics for both single steps. The strict diagonal lower bound for 𝔡 needs no CH. 两种单步力迫均保持连续统。𝔟 和 𝔡 的这项精确计算假设基模型满足 CH，不包含长迭代的取值。
 
+### Single steps with small proper orders · 小型 proper 偏序的单步取值
+
+All entries refer to Boolean values in the regular open completion. CH in the table is a **ground** hypothesis. Each pair includes both an upper family and a lower bound against arbitrary shorter lists of names.
+表中 CH 指基模型的假设。每对数值都给出见证族，并排除任意较短的名称列。这些结论使用正则开代数的布尔值语义。
+
+| Forcing · 力迫 | Under CH · CH 下 | Without CH · 不要求 CH |
+| --- | --- | --- |
+| [Miller](../InfinitaryCombinatorics/Forcing/MillerValues.lean) | Common row below · 下列公共取值 | [Every ground unbounded family stays unbounded](../InfinitaryCombinatorics/Forcing/MillerBounding.lean). Thus 𝔟 = ℵ₁ if initially so. 保持所有旧无界族，因而保持 𝔟 = ℵ₁。 |
+| [Classical Mathias](../InfinitaryCombinatorics/Forcing/MathiasValues.lean) | Common row · 公共取值 | Master conditions for [arbitrary infinite reservoirs](../InfinitaryCombinatorics/Forcing/Mathias.lean). 任意无限余集，有限初段记账后对角选取主条件。 |
+| [Hechler and eventually different](../InfinitaryCombinatorics/Forcing/StemValues.lean) | Common row and 𝔞 = 𝔲 = 𝔦 = ℵ₁ · 公共取值另加这三项 | Both preserve 𝔠. [ED](../InfinitaryCombinatorics/Forcing/EDValues.lean) preserves 𝔟 = ℵ₁ and 𝔡 = 𝔠 separately. 两者保持连续统，ED 还分别保持这两个等式。 |
+
+Under CH, [both Baire and slalom values](../InfinitaryCombinatorics/Forcing/SmallProper.lean) and [splitting values](../InfinitaryCombinatorics/Forcing/SmallSplitting.lean) give **𝔟 = 𝔡 = 𝔯 = 𝔰 = 𝔰ω = 𝔠 = ℵ₁**. The bounding and dominating numbers for eventual difference, localization (width tending to infinity) and anti-localization (positive width infinitely often) are all ℵ₁. The width is a ground function.
+公共取值还包括最终不同、局部化和反局部化关系的两侧基数，均为 ℵ₁。局部化的宽度趋向无穷，反局部化只要求无穷多处为正。宽度为基模型函数。
+
+[Local covers](../InfinitaryCombinatorics/Forcing/LocalNames.lean) code real names below stronger conditions by countable traces. [Local comparison](../InfinitaryCombinatorics/Forcing/LocalComparison.lean) transfers the diagonal arguments to those covers. For the continuum, checked reals stay distinct, properness rules out a countable enumeration and the cover gives the upper bound under CH. The ccc argument counting **all** subset names is only used for the three additional family values. Long iterations require separate limit arguments.
+局部覆盖用可数迹编码加强条件下的实数名称，局部比较把对角论证传给代表族。旧实数互异，proper 性排除可数枚举，CH 下覆盖给出连续统上界。三个额外的族不变量使用 ccc 对全体子集名称计数。长迭代的极限步骤另计。
+
+
 ## Strong families · 强无界族与强 Md 族
 
 The [Fréchet-Knaster theorem](../InfinitaryCombinatorics/Forcing/FrechetKnaster.lean) uses regular uncountable θ. It also handles indexed lists of conditions with repetitions. A cover by fewer than θ Fréchet-linked sets suffices. Erdős–Dushnik–Miller gives linked subsets, hence [the θ-chain condition on the completion](../InfinitaryCombinatorics/Forcing/FrechetCardinals.lean) and cardinal preservation from θ upwards.

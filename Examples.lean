@@ -639,6 +639,24 @@ example (F : Set (ℕ → ℕ)) :
       (⨅ f ∈ F, leStar (checkName _ f) v) = ⊤ :=
   ⟨_,Hechler.large.free.partition,Hechler.bounds_ground F⟩
 
+example (ch : (𝔠 : Cardinal.{0}) = ℵ₁) :
+    FamilyValues (Completion Hechler.Poset) ℵ₁ :=
+  (Stem.invariants_ch (· ≤ ·) ch).2.2
+
+example (d : dominatingNumber = 𝔠) :
+    DominatingValue PartitionName PartitionName
+      (leStar (B := Completion EventuallyDifferent.Poset)) 𝔠 :=
+  EventuallyDifferent.sigmaFrechet.dominating_continuum
+    (Stem.sigmaCentered _).sigmaLinked.knaster.ccc (Stem.size _) d
+
+example (b : boundingNumber = ℵ₁) :
+    BoundingValue PartitionName PartitionName (leStar (B := MadMiller.Algebra)) ℵ₁ :=
+  MadMiller.bounding_one b
+
+example (ch : (𝔠 : Cardinal.{0}) = ℵ₁) :
+    SplittingValues (Completion Mathias.Poset) ℵ₁ :=
+  (Mathias.invariants_ch ch).2
+
 end FiniteStemConsumers
 
 section FrechetKnasterConsumers
