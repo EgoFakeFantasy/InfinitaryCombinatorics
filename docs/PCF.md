@@ -469,6 +469,20 @@ cf μ 个坐标上实际达到。因此 `ppAt_strong_limit`、`represented_stron
 这是 [Abraham–Magidor, §5, Theorem 5.11](https://www.winterschool.eu/files/3-Cardinal_Arithmetic.pdf)
 与 [Eisworth, §§3–4](https://arxiv.org/abs/2101.12687) 中局部化、无洞和有界理想技术的一个应用。
 
+### Aleph 指标的严格上界
+
+[Abraham–Magidor, Theorems 5.12、5.13 及其后的练习](https://www.winterschool.eu/files/3-Cardinal_Arithmetic.pdf#page=56)。
+在 μ = ℵ_α 奇异、ℵ₀ ≤ κ < μ、|α| ≤ κ 下，`small_interval_index` 同时给出
+cof([μ]^κ, ⊆) 和 μ^κ 严格小于 ℵ_{(2^κ)⁺}。`aleph_omega_index`
+取 μ = ℵ_ω、κ = ℵ₀，不需要强极限、CH 或 SSH。
+
+`Represented.jump_code` 先把表示限到大于 κ 的因子，补成 κ 长的指标表，
+再用跳跃集编码，而不是计数全部超滤。`represented_index_bound`
+允许区间内不同目标使用不同的奇异底。`ppAt_index_bound` 不要求 |α| ≤ κ，
+给出 pp_κ(ℵ_α) < ℵ_{(max(2, |α|)^κ)⁺}。
+对非不动点奇异强极限，`strong_limit_index` 把 2^μ 的上界收紧到
+ℵ_{(|α|^(cf α))⁺}。这个末项使用强极限，不是一般的 Theorem 5.14。
+
 ## cov–pp 定理
 
 令 λ = |X|。`covSize X κ θ σ` 表示 cov(λ,κ⁺,θ⁺,σ)。覆盖族成员大小至多 κ，每个大小至多 θ 的目标集都包含于少于 σ 个成员的并。对于 ℵ₀ < σ ≤ θ ≤ κ < λ 且 σ 正则，[CovPP](../InfinitaryCombinatorics/PCF/CovPP.lean) 的 `cov_pp` 证明

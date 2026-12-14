@@ -1067,6 +1067,16 @@ example (hl : (ℵ_ Ordinal.omega0.{w}).IsStrongLimit) (τ : Cardinal.{w}) (hr :
 
 end AlephSpectrumExample
 
+section AlephIndexExample
+open PCF
+universe w
+
+example : (ℵ_ Ordinal.omega0.{w}) ^ ℵ₀ <
+    ℵ_ (Order.succ ((2 : Cardinal.{w}) ^ ℵ₀)).ord :=
+  aleph_omega_index.2
+
+end AlephIndexExample
+
 section SimultaneousReduction
 open PCF PcfProject
 universe w₁₅
