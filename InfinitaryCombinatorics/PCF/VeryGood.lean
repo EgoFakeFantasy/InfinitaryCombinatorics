@@ -57,21 +57,24 @@ theorem TailScale.prefix_bound (F : TailScale a X)
 
 variable [WellFoundedLT X]
 
-theorem TailScale.follow (F : TailScale a X) [NoMaxOrder X]
+/-- Rows may vary with both the stage and the coordinate. Only rows
+strictly smaller than the current regular factor are charged. -/
+theorem TailScale.follow_rows (F : TailScale a X) [NoMaxOrder X]
     (ha : ∀ j, (a j).IsRegular) (hi : PcfProject.SmallInitialSegments (alpha := X))
-    (C : X → Set X) :
-    ∃ G : TailScale a X, (∀ y, TailLT (F.seq y) (G.seq y)) ∧ Follows C G.seq := by
+    (C : X → I → Set X) :
+    ∃ G : TailScale a X, (∀ y, TailLT (F.seq y) (G.seq y)) ∧
+      ∀ y x, x < y → ∀ j, x ∈ C y j → #(C y j) < a j → G.seq x j < G.seq y j := by
   classical
   have step (y : X) (v : ∀ x, x < y → Section a) :
       ∃ g : Section a, TailLT (F.seq y) g ∧ (∀ x h, TailLT (v x h) g) ∧
-        ∀ x (h : x < y), x ∈ C y → ∀ j, #(C y) < a j → v x h j < g j := by
+        ∀ x (h : x < y), ∀ j, x ∈ C y j → #(C y j) < a j → v x h j < g j := by
     obtain ⟨b,hb⟩ := F.prefix_bound hi y v
     obtain ⟨z,hz⟩ := exists_gt (max y b)
     obtain ⟨hy,hbz⟩ := max_lt_iff.mp hz
     have bound (j : I) : ∃ t : Point (a j), F.seq z j ≤ t ∧
-        ∀ x (h : x < y), x ∈ C y → #(C y) < a j → v x h j < t := by
-      by_cases hs : #(C y) < a j
-      · let d (x : C y) := if h : x.val < y then v x.val h j else F.seq z j
+        ∀ x (h : x < y), x ∈ C y j → #(C y j) < a j → v x h j < t := by
+      by_cases hs : #(C y j) < a j
+      · let d (x : C y j) := if h : x.val < y then v x.val h j else F.seq z j
         obtain ⟨u,hu⟩ := strict_bound (ha j) hs d
         refine ⟨max (F.seq z j) u,le_max_left _ _,fun x h hx _ => ?_⟩
         have hlt : v x h j < u := by simpa only [d,dif_pos h] using hu ⟨x,hx⟩
@@ -82,11 +85,11 @@ theorem TailScale.follow (F : TailScale a X) [NoMaxOrder X]
       obtain ⟨i,hi'⟩ := h
       exact ⟨i,fun j hj => (hi' j hj).trans_le (hg j).1⟩
     exact ⟨g,pass (F.increasing hy),fun x h => pass ((hb x h).trans (F.increasing hbz)),
-      fun x h hx j => (hg j).2 x h hx⟩
+      fun x h j hx => (hg j).2 x h hx⟩
   let f : X → Section a := WellFounded.fix wellFounded_lt (fun y v => (step y v).choose)
   have eq (y) : f y = (step y (fun x _ => f x)).choose := WellFounded.fix_eq _ _ _
   have rule (y) : TailLT (F.seq y) (f y) ∧ (∀ x < y, TailLT (f x) (f y)) ∧
-      ∀ x, x < y → x ∈ C y → ∀ j, #(C y) < a j → f x j < f y j := by
+      ∀ x, x < y → ∀ j, x ∈ C y j → #(C y j) < a j → f x j < f y j := by
     rw [eq y]
     exact (step y (fun x _ => f x)).choose_spec
   have cf (g) : ∃ y, TailLT g (f y) := by
@@ -94,38 +97,56 @@ theorem TailScale.follow (F : TailScale a X) [NoMaxOrder X]
     exact ⟨y,hy.trans (rule y).1⟩
   exact ⟨⟨f,fun {_ y} h => (rule y).2.1 _ h,cf⟩,fun y => (rule y).1,fun y => (rule y).2.2⟩
 
+theorem TailScale.follow (F : TailScale a X) [NoMaxOrder X]
+    (ha : ∀ j, (a j).IsRegular) (hi : PcfProject.SmallInitialSegments (alpha := X))
+    (C : X → Set X) :
+    ∃ G : TailScale a X, (∀ y, TailLT (F.seq y) (G.seq y)) ∧ Follows C G.seq := by
+  obtain ⟨G,hg,h⟩ := F.follow_rows ha hi (fun y _ => C y)
+  exact ⟨G,hg,fun y x hxy hx j => h y x hxy j hx⟩
+
 /-- Each cut has a tail threshold. A cofinal fiber of thresholds controls
 all smaller cuts, even when the order type bound is attained. -/
-theorem Follows.veryGoodAt {C : X → Set X} {f : X → Section a} (hf : Follows C f)
-    (ha : Factors a κ) (hk : ℵ₀ ≤ κ) (hc : CoherentClubs C)
-    {δ : X} (hd : δ ∈ PcfProject.StrictLimitPoints univ) (ht : typeLT (C δ) ≤ κ.ord)
+theorem veryGoodAt_of_cuts {c : Set X} {f : X → Section a} {δ : X} {μ : Cardinal.{u}}
+    (ha : Factors a κ) (hk : ℵ₀ ≤ κ) (hμ : μ < κ)
+    (hrow : ClubBelow c δ) (ht : typeLT c ≤ κ.ord)
+    (hf : ∀ y < δ, y ∈ PcfProject.StrictLimitPoints c →
+      ∀ x ∈ c, x < y → ∀ j, μ < a j → #(c ∩ Iio y : Set X) < a j → f x j < f y j)
     (hcf : #I < Order.cof (Iio δ)) : VeryGoodAt f δ := by
-  obtain ⟨a₀,h₀⟩ := hd.1
+  obtain ⟨a₀,h₀⟩ := hrow.2.1.1
   letI : Nonempty (Iio δ) := ⟨⟨a₀,h₀⟩⟩
   letI : NoMaxOrder (Iio δ) := ⟨fun x => by
-    obtain ⟨y,_,h1,h2⟩ := hd.2 _ x.property
+    obtain ⟨y,_,h1,h2⟩ := hrow.2.1.2 _ x.property
     exact ⟨⟨y,h2⟩,h1⟩⟩
-  have hrow := hc.1 δ hd
-  have hu : IsCofinal {x : Iio δ | x.val ∈ C δ} := by
+  obtain ⟨i₀,hi₀⟩ := ha.tend μ hμ
+  have hu : IsCofinal {x : Iio δ | x.val ∈ c} := by
     intro x
     obtain ⟨y,hy,h1,h2⟩ := hrow.2.1.2 _ x.property
     exact ⟨⟨y,h2⟩,hy,h1.le⟩
-  let A (i : I) := {x : Iio δ | ∀ j ≥ i, #(C δ ∩ Iio x.val : Set X) < a j}
+  let A (i : I) := {x : Iio δ | ∀ j ≥ i, #(c ∩ Iio x.val : Set X) < a j}
   have cover : IsCofinal (⋃ i, A i) := by
     intro x
     obtain ⟨i,hi⟩ := ha.tend _ (short_cut hrow.2.1 ht x.property)
     exact ⟨x,mem_iUnion.mpr ⟨i,hi⟩,le_rfl⟩
   obtain ⟨i,hi⟩ := isCofinal_of_isCofinal_iUnion cover hcf
   refine ⟨_,PcfProject.strictLimitPoints_isClub ((ha.large_index hk).trans_lt hcf).ne' hu,
-    i,fun x hx y hy hxy j hj => ?_⟩
-  have row := hc.2 δ hd y.val y.property (acc_below hy)
-  apply hf _ _ hxy
-  · rw [row]
-    exact ⟨hrow.2.2 x.val x.property (acc_below hx),hxy⟩
-  · obtain ⟨z,hz,hyz⟩ := hi y
-    rw [row]
-    exact lt_of_le_of_lt (mk_le_mk_of_subset (inter_subset_inter_right _ (Iio_subset_Iio hyz)))
-      (hz j hj)
+    max i i₀,fun x hx y hy hxy j hj => ?_⟩
+  obtain ⟨h₁,h₂⟩ := max_le_iff.mp hj
+  apply hf _ y.property (acc_below hy) x.val (hrow.2.2 x.val x.property (acc_below hx))
+    hxy j (hi₀ j h₂)
+  obtain ⟨z,hz,hyz⟩ := hi y
+  exact lt_of_le_of_lt (mk_le_mk_of_subset (inter_subset_inter_right _ (Iio_subset_Iio hyz)))
+    (hz j h₁)
+
+theorem Follows.veryGoodAt {C : X → Set X} {f : X → Section a} (hf : Follows C f)
+    (ha : Factors a κ) (hk : ℵ₀ ≤ κ) (hc : CoherentClubs C)
+    {δ : X} (hd : δ ∈ PcfProject.StrictLimitPoints univ) (ht : typeLT (C δ) ≤ κ.ord)
+    (hcf : #I < Order.cof (Iio δ)) : VeryGoodAt f δ := by
+  apply veryGoodAt_of_cuts ha hk (aleph0_pos.trans_le hk) (hc.1 δ hd) ht _ hcf
+  intro y hy hcy x hx hxy j _ hs
+  apply hf y x hxy _ j
+  · rwa [hc.2 δ hd y hy hcy]
+  · rw [hc.2 δ hd y hy hcy]
+    exact ⟨hx,hxy⟩
 
 theorem TailScale.veryGood_of_square (F : TailScale a (Point (Order.succ κ)))
     (ha : Factors a κ) (hk : ℵ₀ ≤ κ) (hs : JensenSquare κ) :

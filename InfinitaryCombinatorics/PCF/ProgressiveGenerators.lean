@@ -1,5 +1,5 @@
 import InfinitaryCombinatorics.PCF.Universal
-import InfinitaryCombinatorics.PCF.Stabilization
+import InfinitaryCombinatorics.PCF.LadderProjection
 import InfinitaryCombinatorics.PCF.Closure
 
 /-! Generators for progressive indexed products. A universally cofinal
@@ -41,43 +41,15 @@ theorem obedient (h : Possible a θ) (τ : Cardinal.{u}) :
     ∃ d : Point θ → Section a, Universal a θ d ∧
       (∀ ⦃x y⦄, x < y → (frame a (belowIdeal a θ)).eventuallyPointwiseLt (d x) (d y)) ∧
       ∀ y, ∀ x ∈ ladder τ y, ∀ i, τ < a i → d x i < d y i := by
-  classical
   obtain ⟨f,hf,_⟩ := universal_sequence hr hp h
   let J := belowIdeal a θ
-  have step (y : Point θ) (v : ∀ x, x < y → Section a) :
-      ∃ g : Section a, (∀ i, f y i ≤ g i) ∧
-        (∀ x hx, (frame a J).eventuallyPointwiseLt (v x hx) g) ∧
-        ∀ x : ladder τ y, ∀ i, τ < a i → v x.val (ladder_lt x.property) i < g i := by
-    obtain ⟨q,hq⟩ := progressive_directed hr hp θ _ (initial_small y)
-      (fun x : Iio y => v x.val x.property)
-    change Section a at q
-    have coord (i) : ∃ b : Point (a i), ∀ x : ladder τ y,
-        τ < a i → v x.val (ladder_lt x.property) i < b := by
-      by_cases hi : τ < a i
-      · obtain ⟨b,hb⟩ := strict_bound (hr i) ((ladder_small y).trans_lt hi)
-          (fun x : ladder τ y => v x.val (ladder_lt x.property) i)
-        exact ⟨b, fun x _ => hb x⟩
-      · exact ⟨q i, fun _ h' => (hi h').elim⟩
-    choose b hb using coord
-    refine ⟨fun i => max (f y i) (max (q i) (b i)),fun _ => le_max_left _ _,?_,
-      fun x i hi => (hb i x hi).trans_le ((le_max_right _ _).trans (le_max_right _ _))⟩
-    intro x hx
-    apply J.eventually_mono (hq ⟨x,hx⟩)
-    intro i hi
-    have hlt : v x hx i < q i := lt_of_not_ge hi.2
-    have h' := hlt.trans_le ((le_max_left (q i) (b i)).trans (le_max_right (f y i) _))
-    exact ⟨h'.le,h'.not_ge⟩
-  let d : Point θ → Section a := wellFounded_lt.fix fun y v => (step y v).choose
-  have spec (y) : (∀ i, f y i ≤ d y i) ∧
-      (∀ x < y, (frame a J).eventuallyPointwiseLt (d x) (d y)) ∧
-      ∀ x : ladder τ y, ∀ i, τ < a i → d x.val i < d y i := by
-    have he : d y = (step y (fun x _ => d x)).choose := WellFounded.fix_eq _ _ _
-    rw [he]
-    exact (step y (fun x _ => d x)).choose_spec
-  refine ⟨d,fun U hu ht g => ?_,fun {_ y} hxy => (spec y).2.1 _ hxy,
-    fun y x hx => (spec y).2.2 ⟨x,hx⟩⟩
-  obtain ⟨x,hx⟩ := hf U hu ht g
-  exact ⟨x,(frame a U).eventuallyLe_trans hx (U.eventually_of_forall (spec x).1)⟩
+  obtain ⟨d,hg,hm,hl⟩ := OrdinalProduct.simultaneous_ladders hr
+    (progressive_directed hr hp θ) f
+  refine ⟨d,fun U hu ht g => ?_,?_,hl τ⟩
+  · obtain ⟨x,hx⟩ := hf U hu ht g
+    exact ⟨x,(frame a U).eventuallyLe_trans hx (U.eventually_of_forall (hg x))⟩
+  · intro x y hxy
+    exact J.eventually_mono (hm hxy) fun _ h => ⟨h.le,h.not_ge⟩
 
 /-- Only three initial successor labels can obstruct pointwise ladder bounds. -/
 theorem low_labels (θ : Cardinal.{u}) :

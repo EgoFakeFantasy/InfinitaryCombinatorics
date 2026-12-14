@@ -91,11 +91,12 @@ theorem GammaRep.cof_bounds (h : GammaRep ν θ σ τ) :
 
 /-- Above the ambient size, no coordinate can be positive. Cut at the
 least cardinal with a positive initial segment and remove its last fibre. -/
-theorem extract_gamma (hr : ∀ i, (a i).IsRegular) (hin : Function.Injective a)
+theorem extract_gamma_support (hr : ∀ i, (a i).IsRegular) (hin : Function.Injective a)
     (hmin : ∀ i, κ < a i) (hle : ∀ i, a i ≤ L) (hj : J.IsProper)
-    (hc : SetIdeal.CompleteBelow J σ) {S : Set I} (hs : #S ≤ θ) (he : J.Eventually S)
+    {S : Set I} (he : J.Eventually S)
     (ht : L < τ) (hτ : τ.IsRegular) (s : PointwiseStrictScale (frame a J) (length τ)) :
-    ∃ ν, κ < ν ∧ ν ≤ L ∧ GammaRep ν θ σ τ := by
+    ∃ ν, κ < ν ∧ ν ≤ L ∧ ∃ T : Set I, T ⊆ S ∧ ¬ J.Small T ∧
+      (∀ i ∈ T, a i < ν) ∧ (∀ ρ < ν, J.Small {i | a i ≤ ρ}) := by
   classical
   have fiber (ρ) : J.Small {i | a i = ρ} := by
     by_contra hn
@@ -128,16 +129,26 @@ theorem extract_gamma (hr : ∀ i, (a i).IsRegular) (hin : Function.Injective a)
   have hk : κ < ν := by
     by_contra! h
     exact hpos (J.subset_small J.empty_small fun i hi => (hmin i).not_ge (hi.2.le.trans h))
+  exact ⟨ν,hk,le_of_not_gt (hm L hL),T,fun _ hi => hi.1,hpos,
+    fun _ hi => hi.2,fun ρ hρ => by_contra fun h => hm ρ h hρ⟩
+
+/-- The original representation consequence after forgetting the
+specific support and the original ideal. -/
+theorem extract_gamma (hr : ∀ i, (a i).IsRegular) (hin : Function.Injective a)
+    (hmin : ∀ i, κ < a i) (hle : ∀ i, a i ≤ L) (hj : J.IsProper)
+    (hc : SetIdeal.CompleteBelow J σ) {S : Set I} (hs : #S ≤ θ) (he : J.Eventually S)
+    (ht : L < τ) (hτ : τ.IsRegular) (s : PointwiseStrictScale (frame a J) (length τ)) :
+    ∃ ν, κ < ν ∧ ν ≤ L ∧ GammaRep ν θ σ τ := by
+  obtain ⟨ν,hk,hv,T,hT,hpos,ha,he'⟩ := extract_gamma_support hr hin hmin hle hj he ht hτ s
   let K := J.restrictAlong (Subtype.val : T → I)
   have hK : K.IsProper := fun h => hpos (J.subset_small h fun i hi => ⟨⟨i,hi⟩,rfl,trivial⟩)
   obtain ⟨t⟩ := strict_restrict hr s T
-  refine ⟨ν,hk,le_of_not_gt (hm L hL),hτ,T,fun i => a i.val,K,
-    (mk_le_mk_of_subset (show T ⊆ S from fun _ hi => hi.1)).trans hs,
-    hin.comp Subtype.val_injective,fun i => hr _,fun i => i.property.2,hK,
+  refine ⟨ν,hk,hv,hτ,T,fun i => a i.val,K,
+    (mk_le_mk_of_subset hT).trans hs,
+    hin.comp Subtype.val_injective,fun i => hr _,fun i => ha i.val i.property,hK,
     complete_restrict hc T,?_,tcf_of_scale _ hτ (t.toScale hK)⟩
   intro ρ hρ
-  have hsmall : J.Small {i | a i ≤ ρ} := Classical.byContradiction fun h => hm ρ h hρ
-  apply J.subset_small hsmall
+  apply J.subset_small (he' ρ hρ)
   rintro _ ⟨i,rfl,h⟩
   exact le_of_not_gt h
 
