@@ -897,6 +897,21 @@ Theorems 7.2–7.3。以下 κ⁺⁴ 的下标均指其初始序数。
 * `chain_le_disagreementNumber` 适用于任意逐坐标偏序上的模理想逐点严格链。
   `tcf_le_disagreementNumber` 先把正则因子原商序的尺度改为模 J 逐点严格链；不把商序不对称性当成该链。
 
+### 在指定基数处截取乘积
+
+`DisagreementCut` 证明 Abraham–Magidor《Cardinal Arithmetic》§8.1 引理 8.13。
+设 J 为 I 上的真理想，对少于 σ 个集合的并封闭，ℵ₀ < σ。
+若 2^|I| < L ≤ T_J(f)，则 `ordinal_disagreement_cut` 给出逐点
+0 < bᵢ ≤ fᵢ 且 T_J(b) = L 的序数列。无需 L 正则。任意同宇宙类型族也有
+对应的基数版本 `exists_disagreement_cut`，不要求因子正则或 J 为超滤子的对偶。
+
+证明把 `Diverse` / `Sparse` 与实际初段乘积互译；模 J 合法的行逐点修正，
+不把正集误当成余大集。无限指标情形在原上界以下作良基极小化，
+用 `greedy_color` 与二元 Erdős–Rado 得到 2^|I| 的反链界；
+原有的强极限版 `minimal_diverse` 复用同一递降引理，签名不变。
+有限指标情形单独在非小单点上比较。此处截取的是两两不同数，不是
+原理想下的真共尾度，也不要求截取后的每个序数都是极限序数。
+
 ## 尾序尺度
 
 [ScalePoints](../InfinitaryCombinatorics/PCF/ScalePoints.lean) 在同一 universe 内分开尺度长度 X、坐标 I 和正规基数族 a。这里的比较是最终逐点严格小于。尺度要求每个截面都被某项最终严格支配。通常取 I 为奇异基数 κ 的共尾度，X 为 κ⁺。定理逐一列出对这些参数用到的条件。

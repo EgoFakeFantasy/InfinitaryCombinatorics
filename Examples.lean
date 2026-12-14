@@ -1488,6 +1488,22 @@ example {I : Type w} {a : I → Cardinal.{w}} {J : Ideal I} {τ : Cardinal.{w}}
 
 end SeparatedProductsExample
 
+section DisagreementCutExample
+open PCF PcfProject
+universe w
+
+example {I : Type w} {a : I → Cardinal.{w}} {J : Ideal I} {τ L σ : Cardinal.{w}}
+    (hr : ∀ i, (a i).IsRegular) (hj : J.IsProper) (ht : τ.IsRegular)
+    (hc : SetIdeal.CompleteBelow J σ) (hu : ℵ₀ < σ)
+    (h : HasTrueCofinality (frame a J) (length τ)) (hp : 2 ^ #I < L) (hl : L ≤ τ) :
+    ∃ b : I → Cardinal.{w}, (∀ i, 0 < b i ∧ b i ≤ a i) ∧
+      disagreementNumber J (fun i => Point (b i)) = L := by
+  obtain ⟨b,hb,he⟩ := exists_disagreement_cut hj hc hu hp
+    (hl.trans (tcf_le_disagreementNumber hr hj ht h))
+  exact ⟨b,fun i => ⟨(hb i).1,(hb i).2.trans_eq (mk_ord_toType _)⟩,he⟩
+
+end DisagreementCutExample
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w

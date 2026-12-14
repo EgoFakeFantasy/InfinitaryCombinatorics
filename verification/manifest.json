@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-12-14T05:01:10.8657773Z",
+  "checked_at_utc": "2026-12-14T05:08:52.7370250Z",
   "lean_toolchain": "leanprover/lean4:v4.30.0",
   "mathlib_revision": "c5ea00351c28e24afc9f0f84379aa41082b1188f",
   "build": "passed",
@@ -7,9 +7,9 @@
   "unfolded_R0_statements": "passed",
   "formalization_statements": "passed",
   "axiom_audit": "passed",
-  "declarations": 5429,
-  "theorem_constants": 3959,
-  "library_modules": 354,
+  "declarations": 5441,
+  "theorem_constants": 3971,
+  "library_modules": 355,
   "permitted_axioms": [
     "propext",
     "Classical.choice",
@@ -19,12 +19,12 @@
   "whitespace_scan": "passed",
   "module_coverage": "passed",
   "base_import_isolation": "passed",
-  "base_modules": 277,
+  "base_modules": 278,
   "R0_snapshot_hashes": "unchanged",
   "source_hashes": [
     {
       "path": "Audit.lean",
-      "sha256": "e58f99f81aea941de17b79b0aec8a6a5e9e3e3958ad97919baa5ac4cd4cfd4b3"
+      "sha256": "95b6f329d94790a04960725442071b21a4356e920aac52216304c87a1483959d"
     },
     {
       "path": "CheckFormalizations.lean",
@@ -32,7 +32,7 @@
     },
     {
       "path": "Examples.lean",
-      "sha256": "d41b51b0a5c1bdac9c9e35b8f9e46070a7f77401a58ee90d4c72c7bd67bef764"
+      "sha256": "e5993a30801333d8382ce380be01aa4caf7b41e18f67c3130332add3883cc952"
     },
     {
       "path": "Formalizations.lean",
@@ -604,7 +604,7 @@
     },
     {
       "path": "InfinitaryCombinatorics/PCF.lean",
-      "sha256": "9e0b41d9be1a7f20f86149cd7ac96d522bfc0cd8d1634c3dfc10b5f1358e4643"
+      "sha256": "a86dcd75ff8528322ad9cab6da3ca6331abb74d82a5f3f1fa3fa048c53c3f2c9"
     },
     {
       "path": "InfinitaryCombinatorics/PCF/AdaptiveHulls.lean",
@@ -747,8 +747,12 @@
       "sha256": "387e2efadf628eafc59f6c1d1f9d8b2c856e6ccbb0136f41b4d72e0f3dfa08e5"
     },
     {
+      "path": "InfinitaryCombinatorics/PCF/DisagreementCut.lean",
+      "sha256": "ecd5a5b2c8f8c86cb5f90ce00116cc3641e40366765a6a040542a72959def42c"
+    },
+    {
       "path": "InfinitaryCombinatorics/PCF/Diversity.lean",
-      "sha256": "32638840ec1d7ccd92f3f135a7515d5bff7cccb293d25056c6bf2483b5d5d525"
+      "sha256": "af73827f1233770a8e360a26ddd1fe3b1cc93ce08c32b8bb699ac04214f32768"
     },
     {
       "path": "InfinitaryCombinatorics/PCF/EscapingLadders.lean",
