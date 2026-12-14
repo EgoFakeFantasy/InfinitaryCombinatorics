@@ -180,3 +180,13 @@ Run `bash verify.sh` here. Set `YESMETA_ROOT` to an existing checkout at the pin
 Under CH, `Mathias.omega_two_reaping` gives 𝔟 = 𝔰 = 𝔡 = 𝔯 = 𝔠 = ℵ₂ at length ω₂. [ReapingSentence](ReapingSentence.lean) proves `Values.reaping_consistency` for ZFC augmented by this joint value sentence.
 
 在 CH 下，`Mathias.omega_two_reaping` 对长度 ω₂ 给出 𝔟 = 𝔰 = 𝔡 = 𝔯 = 𝔠 = ℵ₂。[ReapingSentence](ReapingSentence.lean) 中的 `Values.reaping_consistency` 证明 ZFC 加上这一联合取值句子的句法一致性。
+
+## Small families / 小基数族
+
+[CountableBounds](CountableBounds.lean) diagonalizes over internal countable families. An injection assigns slots to the members, so empty families and unused slots need no special enumeration. For splitting, the argument uses the same thinning and diagonal reservoir as classical Mathias forcing. [Reaping](Reaping.lean) turns any reaping family into an unbounded family of at most its size.
+
+[CountableBounds](CountableBounds.lean) 对内部可数族作对角化。用单射分配编号，允许空族与空缺编号。分裂数下界复用经典 Mathias 力迫的抽稀与对角余集。[Reaping](Reaping.lean) 将任意收割族变为大小不超过它的无界族。
+
+[SmallSentences](SmallSentences.lean) gives two ZFC derivations in the Project calculus. `Values.derives_reapBound` proves 𝔟 ≤ 𝔯. By `Values.derives_smallValues`, a splitting family and a reaping family each of size at most ℵ₁ suffice for 𝔟 = 𝔰 = 𝔯 = ℵ₁. The two families may be different.
+
+[SmallSentences](SmallSentences.lean) 在 Project 推导核中给出两个 ZFC 推导。`Values.derives_reapBound` 证明 𝔟 ≤ 𝔯。`Values.derives_smallValues` 证明若存在大小均不超过 ℵ₁ 的分裂族与收割族，则 𝔟 = 𝔰 = 𝔯 = ℵ₁。两族可以不同。

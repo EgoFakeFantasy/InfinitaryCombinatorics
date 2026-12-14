@@ -94,6 +94,24 @@ theorem long (hw : M.IsOmega ω) (pos : Poset_d pairs ω A T top)
   obtain_dep ⟨q, r, b, hq, qp, qr, mr⟩ := append_point Z hw pos hp ps pool hm
   exact ⟨q, hq, qp, (read q).mpr ⟨r, b, qr, m, mr, nm⟩⟩
 
+theorem thin_side (hw : M.IsOmega ω) (X : M.Domain) {s a}
+    (pool : StemPool_d pairs ω s a) :
+    ∃ b, StemPool_d pairs ω s b ∧ M.MemberSubset b a ∧
+      (M.MemberSubset b X ∨ ∀ i, M.mem i b → ¬ M.mem i X) := by
+  obtain_dep ⟨c, inter⟩ := KP.intersection_exists_d kp a X
+  by_cases big : ∀ i, M.mem i ω → ∃ m, M.mem m c ∧ M.mem i m
+  · have sub : M.MemberSubset c a := fun m hm => ((inter m).mp hm).1
+    exact ⟨c, ⟨pool.1, fun m hm => pool.2.1 m (sub m hm), pool.2.2.1, big,
+      fun i hi j hj => pool.2.2.2.2 i hi j (sub j hj)⟩, sub,
+      Or.inl (fun m hm => ((inter m).mp hm).2)⟩
+  obtain_dep ⟨i, no⟩ := Classical.not_forall.mp big
+  obtain_dep ⟨hi, none⟩ := Classical.not_imp.mp no
+  obtain_dep ⟨d, diff⟩ := KP.difference_exists_d kp X a
+  have am : Almost M ω a d := ⟨i, hi, fun m hm im => (diff m).mpr
+    ⟨hm, fun mx => none ⟨m, (inter m).mpr ⟨hm, mx⟩, im⟩⟩⟩
+  obtain_dep ⟨b, hb, ba, bd⟩ := trim Z hw pool am
+  exact ⟨b, hb, ba, Or.inr (fun m hm => ((diff m).mp (bd m hm)).2)⟩
+
 theorem pure (hw : M.IsOmega ω) (pos : Poset_d pairs ω A T top)
     (gen : Generic_d M A T A G) (X : M.Domain) :
     ∃ q, G q ∧ Pure_d M X q := by
@@ -107,22 +125,7 @@ theorem pure (hw : M.IsOmega ω) (pos : Poset_d pairs ω A T top)
   apply meet Z gen φ ρ
   intro p hp
   obtain_dep ⟨s, a, ps, pool⟩ := (pos.1 p).mp hp
-  have choose : ∃ b, StemPool_d pairs ω s b ∧ M.MemberSubset b a ∧
-      (M.MemberSubset b X ∨ ∀ i, M.mem i b → ¬ M.mem i X) := by
-    obtain_dep ⟨c, inter⟩ := KP.intersection_exists_d kp a X
-    by_cases big : ∀ i, M.mem i ω → ∃ m, M.mem m c ∧ M.mem i m
-    · have sub : M.MemberSubset c a := fun m hm => ((inter m).mp hm).1
-      exact ⟨c, ⟨pool.1, fun m hm => pool.2.1 m (sub m hm), pool.2.2.1, big,
-        fun i hi j hj => pool.2.2.2.2 i hi j (sub j hj)⟩, sub,
-        Or.inl (fun m hm => ((inter m).mp hm).2)⟩
-    obtain_dep ⟨i, no⟩ := Classical.not_forall.mp big
-    obtain_dep ⟨hi, none⟩ := Classical.not_imp.mp no
-    obtain_dep ⟨d, diff⟩ := KP.difference_exists_d kp X a
-    have am : Almost M ω a d := ⟨i, hi, fun m hm im => (diff m).mpr
-      ⟨hm, fun mx => none ⟨m, (inter m).mpr ⟨hm, mx⟩, im⟩⟩⟩
-    obtain_dep ⟨b, hb, ba, bd⟩ := trim Z hw pool am
-    exact ⟨b, hb, ba, Or.inr (fun m hm => ((diff m).mp (bd m hm)).2)⟩
-  obtain_dep ⟨b, hb, ba, h⟩ := choose
+  obtain_dep ⟨b, hb, ba, h⟩ := thin_side Z hw X pool
   obtain_dep ⟨q, qs⟩ := (pairs).total s b
   have hq := (pos.1 q).mpr ⟨s, b, qs, hb⟩
   exact ⟨q, hq, (pos.2.2.1 q p).mpr ⟨hq, hp, s, b, s, a, qs, ps, fun _ h => h, ba,

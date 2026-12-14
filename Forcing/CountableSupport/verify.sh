@@ -14,6 +14,7 @@ if [[ ! -f "$lib/YesMetaZFC/Model/Forcing/Iteration/Proper/Extension.olean" ||
       ! -f "$lib/YesMetaZFC/Model/Forcing/TwoStep/Generic/Recovery.olean" ||
       ! -f "$lib/YesMetaZFC/SetTheory/Pmax/Prep/LevyChainCond.olean" ||
       ! -f "$lib/YesMetaZFC/Model/Forcing/Applications/Continuum/CH.olean" ||
+      ! -f "$lib/YesMetaZFC/Model/SetTheory/ProjectCompleteness.olean" || \
       ! -f "$lib/YesMetaZFC/Model/SetTheory/ProjectSoundness.olean" ||
       ! -f "$lib/YesMetaZFC/SetTheory/Continuum.olean" ||
       ! -f "$lib/YesMetaZFC/SetTheory/Card/PowerFunction.olean" ||
@@ -32,7 +33,7 @@ for module in SupportBound NamedStep RealTrace Reading CountableSupport CohenChe
     SplittingUpper MathiasExact MillerBranch MillerLower PrefixContinuum DenseCodes DensePrefixes \
     ReflectRow PrefixChain HartogsPreservation OmegaTwo Separative TwoSeparative RowSeparative \
     SmallBasis BasisUnion TraceMaster LimitBasis TwoBasis SuccessorBasis DensityInduction Density LongIterations \
-    LongModels ValueSentences Reaping MathiasReaping ReapingSentence; do
+    LongModels ValueSentences Reaping MathiasReaping ReapingSentence CountableBounds SmallSentences; do
   lean -o "$out/$module.olean" "$module.lean"
 done
 lean Audit.lean
