@@ -3211,6 +3211,17 @@ example {X : Type} [MeasurableSpace X] (μ : MeasureTheory.Measure X)
   Random.square_preserves_mad h (le_top.trans hv) (fun a m => iInf_le _ (⟨a,m⟩ : A))
 
 end SquareRandomSacks
+
+open InfinitaryCombinatorics Forcing Cardinal in
+example (add : SetIdeal.additivity Invariants.Cichon.nullIdeal = 𝔠) :
+    ∃ A : Set (Set ℕ), MAD A ∧ #A = 𝔠 ∧
+      (∀ v : ℕ → Forcing.Random.Algebra, Forcing.InfiniteName v →
+        (⨅ a : A, Forcing.finiteOn v a.val) = ⊥) ∧
+      ∃ w : ℕ → Forcing.MadMiller.Algebra, Forcing.InfiniteName w ∧
+        (⨅ a : A, Forcing.finiteOn w a.val) ≠ ⊥ := by
+  obtain ⟨A,h,sz,keep,lose⟩ := Forcing.Random.MillerSeparation.separation add
+  exact ⟨A,h,sz,fun v hv => keep v _ (le_top.trans (Forcing.infiniteValue_iff.mpr hv).ge)
+    (fun a ha => iInf_le _ (⟨a,ha⟩ : A)),lose⟩
 section MadConstructions
 open MADTheory Invariants
 
