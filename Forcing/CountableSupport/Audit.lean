@@ -14,6 +14,7 @@ import OmegaTwo
 import Separative
 import RowSeparative
 import LimitBasis
+import LongIterations
 import Lean
 
 open InfinitaryCombinatorics.CountableSupport
@@ -84,6 +85,13 @@ open InfinitaryCombinatorics.CountableSupport
 #print axioms make_trace
 #print axioms trace_compare
 #print axioms limit_basis
+#print axioms two_basis
+#print axioms injection_name
+#print axioms successor_basis
+#print axioms countable_density
+#print axioms prefix_density
+#print axioms Miller.omega_two
+#print axioms Mathias.omega_two
 #print axioms prefix_model
 #print axioms PrefixMap.factor
 #print axioms Reads.union_of_prefixes
