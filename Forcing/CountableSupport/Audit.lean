@@ -19,6 +19,7 @@ import ValueSentences
 import ReapingSentence
 import SmallSentences
 import MillerLimits
+import MillerSplitter
 import Lean
 
 open InfinitaryCombinatorics.CountableSupport
@@ -124,6 +125,12 @@ open InfinitaryCombinatorics.CountableSupport
 #print axioms omega_tests_iff
 #print axioms full_families
 #print axioms Miller.values_of_omega_tests
+#print axioms Miller.local_fusion
+#print axioms Miller.options
+#print axioms Miller.split_options
+#print axioms Miller.resolve
+#print axioms Miller.old_splitters
+#print axioms Miller.omega_one_split
 #print axioms prefix_model
 #print axioms PrefixMap.factor
 #print axioms Reads.union_of_prefixes

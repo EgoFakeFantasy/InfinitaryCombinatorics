@@ -124,9 +124,9 @@ theorem branch_unique (hw : M.IsOmega ω) (pos : Poset_d pairs ω A T S)
 
 /-- Uniformize once on the whole set of immediate successors. Each
 such successor has just one selected descendant on the next front. -/
-theorem advance (hw : M.IsOmega ω) (pos : Poset_d pairs ω A T S)
-    (closed : Closed (M := M) A S N) (inj : M.IsSetInjectionFromTo pairs J N ω)
+theorem advance_of_choices (hw : M.IsOmega ω) (pos : Poset_d pairs ω A T S)
     (front : Front_d pairs ω A N L) (i : M.Domain)
+    (pickLabel : ∀ w, BranchAt_d pairs ω L w → ∃ y, Choose_d pairs ω A T N J i L w y)
     {W} (prod : M.IsCartesianProduct pairs W S A) :
     ∃ K, M.MemberSubset K W ∧ Front_d pairs ω A N K ∧ Advance_d pairs ω A T J i L K := by
   let η := ((Definable.nilEnv ω).push ω).push L
@@ -144,7 +144,7 @@ theorem advance (hw : M.IsOmega ω) (pos : Poset_d pairs ω A T S)
       (.bound 4) (.bound 3) (.bound 2) (.bound 1) .newest
   obtain_dep ⟨H, fn, pick⟩ := ZFC.uniformize_formula_l pairs Z φ ρ (X := B) (Y := W) (by
     intro w hw'
-    obtain_dep ⟨y, hy⟩ := branch_choice Z hw pos closed inj front i ((br w).mp hw').2
+    obtain_dep ⟨y, hy⟩ := pickLabel w ((br w).mp hw').2
     obtain_dep ⟨v, Q, pair, hq, _, hv, _⟩ := id hy
     exact ⟨y, (prod y).mpr ⟨v, ((pos.2.1 Q).mp hq).1.1 v hv, Q, hq, pair⟩, (read w y).mpr hy⟩)
   obtain_dep ⟨K, range⟩ := ZF.exists_range_of_setFunction zf pairs fn.1 fn.2.1
@@ -188,6 +188,14 @@ theorem advance (hw : M.IsOmega ω) (pos : Poset_d pairs ω A T S)
     obtain_dep ⟨w, y, hb, wy, pair, _, _, _, _, wv, hit, t, P, a, entry, _, ext, qp⟩ := info v Q e
     exact ⟨hit, t, P, a, w, entry, ext, wv, qp, fun z R zr wz =>
       (unique w y v Q z R hb wy pair zr wz).1⟩
+
+theorem advance (hw : M.IsOmega ω) (pos : Poset_d pairs ω A T S)
+    (closed : Closed (M := M) A S N) (inj : M.IsSetInjectionFromTo pairs J N ω)
+    (front : Front_d pairs ω A N L) (i : M.Domain)
+    {W} (prod : M.IsCartesianProduct pairs W S A) :
+    ∃ K, M.MemberSubset K W ∧ Front_d pairs ω A N K ∧ Advance_d pairs ω A T J i L K := by
+  exact advance_of_choices Z hw pos front i
+    (fun _ branch => branch_choice Z hw pos closed inj front i branch) prod
 
 end Miller
 

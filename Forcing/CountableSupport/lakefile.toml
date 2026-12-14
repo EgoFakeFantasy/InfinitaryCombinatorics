@@ -11,7 +11,8 @@ roots = ["SupportBound", "NamedStep", "RealTrace", "Reading", "CountableSupport"
   "MathiasSparse", "CofinalBounds", "MathiasValues", "SplittingUpper", "MathiasExact", "MillerBranch", "MillerLower",
   "PrefixContinuum", "DenseCodes", "DensePrefixes", "ReflectRow", "PrefixChain", "HartogsPreservation", "OmegaTwo", "Separative", "TwoSeparative", "RowSeparative", "SmallBasis", "BasisUnion", "TraceMaster", "LimitBasis", "TwoBasis", "SuccessorBasis", "DensityInduction", "Density", "LongIterations",
   "LongModels", "ValueSentences", "Reaping", "MathiasReaping", "ReapingSentence",
-  "CountableBounds", "SmallSentences", "SplitTransport", "SplitLimit", "MillerLimits"]
+  "CountableBounds", "SmallSentences", "SplitTransport", "SplitLimit", "MillerLimits",
+  "MillerTasks", "MillerOptions", "MillerSplit", "MillerSplitter"]
 
 [[require]]
 name = "YesMetaZFC"
