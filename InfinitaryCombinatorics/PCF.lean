@@ -92,6 +92,7 @@ import InfinitaryCombinatorics.PCF.GammaSupportSpectrum
 import InfinitaryCombinatorics.PCF.StrictCovWindow
 import InfinitaryCombinatorics.PCF.PpGeneratorTails
 import InfinitaryCombinatorics.PCF.PpClubDichotomy
+import InfinitaryCombinatorics.PCF.SparseSuccessorCuts
 import InfinitaryCombinatorics.PCF.GammaInaccessibility
 import InfinitaryCombinatorics.PCF.StrictCovPP
 import InfinitaryCombinatorics.PCF.StrictCoverSpectrum

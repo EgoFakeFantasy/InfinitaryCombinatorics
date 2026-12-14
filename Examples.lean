@@ -1934,6 +1934,20 @@ example {δ : Cardinal.{w}} {k : Point δ → Cardinal.{w}}
   exact (hb i hi).ne (Eq.symm he)
 end PpClubDichotomyExample
 
+section SparseSuccessorCutsExample
+open PCF PcfProject
+universe w
+example {δ : Cardinal.{w}} {k : Point δ → Cardinal.{w}} {D : Set (Point δ)}
+    (hd : δ.IsRegular) (hu : ℵ₀ < δ) (hg : StrictMono k) (h : ContinuousBelow k)
+    (hb : ∀ i, δ < k i) (he : ∀ i, k i < ℵ_ δ.ord)
+    (hw : ∀ i ∈ D, Order.succ (k i) < pseudopower (k i)) (hs : PcfProject.Stationary D) :
+    ∃ i ∈ D ∩ StrictLimitPoints D, ∃ τ,
+      OnSupport (fun j => Order.succ (Order.succ (k j))) (D ∩ Iio i) τ ∧
+      Order.succ (k i) < τ := by
+  by_contra! hn
+  exact sparse_double_aleph hd hu hg h hb he (fun i hi => hw i hi.1) hn hs
+end SparseSuccessorCutsExample
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w
