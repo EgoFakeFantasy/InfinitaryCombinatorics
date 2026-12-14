@@ -51,6 +51,12 @@ Relational ── Strong ── SplitSystem ────────────
 * [Bounds](../InfinitaryCombinatorics/Invariants/PredictionBounds.lean) give add(𝒩) ≤ 𝔢 ≤ min(non(ℳ), non(𝒩)) and max(cov(ℳ), cov(𝒩)) ≤ 𝔳 ≤ cof(𝒩). Every countable family of reals has a common predictor and every countable family of predictors has a common evader.
   两组不等式同时给出可数实数族的共同预测器和逃逸可数多个预测器的单个实数。
 
+[Predictor names](../InfinitaryCombinatorics/Forcing/PredictorNames.lean) have a Boolean subset name forced infinite and a partition of unity for every table entry. The comparison agrees with the native relation on check names. [The earliest matching row](../InfinitaryCombinatorics/Forcing/PredictorTable.lean) predicts a [countable family](../InfinitaryCombinatorics/Forcing/PredictorCountable.lean) in any complete Boolean algebra.
+预测位置集本身也是名称，要求强制为无限集。每个表项都是单位分割。对基模型名称，比较结果与原生关系一致。取最早匹配前缀的行可以在任意完备布尔代数中同时预测可数族。
+
+[Cohen.prediction_values](../InfinitaryCombinatorics/Forcing/CohenPrediction.lean) gives 𝔢 = ℵ₁ and 𝔳 = κ for κ ≥ ℵ₁ with κ^ℵ₀ = κ. Off countably many rows, decide an active position and the earlier digits while leaving the next digit free. One fresh row defeats any fewer than κ predictor names, including at singular κ. The upper bound on 𝔳 counts names for reals.
+在 κ ≥ ℵ₁ 且 κ^ℵ₀ = κ 的 Cohen 乘积中，逃逸数为 ℵ₁，预测数为 κ。固定预测器后，在可数支撑外决定一个有效预测位置及其前缀，保留下一个数字的自由度。少于 κ 个预测器名称可由一行同时逃逸，预测数的上界由实数名称计数给出。
+
 ## Extension and consistency index · 扩张与一致性索引
 
 The [Suslin project](../Principles/Suslin/README.md) pins YesMetaZFC 7b7a99e under Lean 4.36. The main Mathlib library and the bundled FI MAD paper use a different pin under Lean 4.30. Links in this table point to the precise implementations. The upstream results are dependencies available at their own pin.
