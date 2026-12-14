@@ -280,3 +280,13 @@ Under ground CH, `Miller.prefix_values` proves 𝔟 = 𝔰 = 𝔯 = 𝔡 = 𝔠 
 [Blass 与 Shelah 第 4 节](https://backend.production.deepblue-documents.lib.umich.edu/server/api/core/bitstreams/fd30bfb0-3b47-4ffe-b9a0-efe39ae4eff1/content#page=16) 使用引理 4.4 和 4.6 中的对角化性质。[PPointDiagonal](PPointDiagonal.lean) 证明存在基成员 Y，使得对无界多个 n 有 Y ∖ n ⊆ Xₙ，其中尾段包含 n。[PPointLevels](PPointLevels.lean) 允许每一层有有限多个要求。[PPointReflection](PPointReflection.lean) 在 H(χ) 的成员关系结构中反射该有界断言。
 
 [PPointLift](PPointLift.lean) 和 [PPointMaster](PPointMaster.lean) 复用 YesMetaZFC 的 proper 迭代引理、初等提升和地模型回拉。在地模型中先选定 N 和 X，之后才选阶段、主条件、泛型以及 N[G] 内的序列。它适用于 N 中仍保持原 P 点基的阶段。可数共尾极限处逐步选取商力迫条件并完成融合的证明仍待完成。
+
+## Decisions in the quotient / 商力迫中的判定
+
+[RowQuotient](RowQuotient.lean) forms the set of conditions whose restrictions belong to the prefix generic. YesMetaZFC’s projection and splicing lemmas give density in this quotient for every ground dense set. [QuotientBits](QuotientBits.lean) constructs two tables for membership and nonmembership in a terminal name. [QuotientTransfer](QuotientTransfer.lean) transfers dense decidability to the quotient.
+
+[QuotientApproximation](QuotientApproximation.lean) constructs a real whose every finite initial segment is attainable below the given condition. When the original P-point base survives, [QuotientSides](QuotientSides.lean) gives a base member with one attainable colour. If the positive alternative fails for every member at a cut, the negative alternative works below each stronger active condition at later coherent cuts that preserve the base. The member can vary with the condition, and the deciding extension can vary with the length. Fusion must still produce simultaneous decisions on one fixed member.
+
+[RowQuotient](RowQuotient.lean) 在前缀扩张中取出限制属于前缀泛型的条件。用 YesMetaZFC 的投影和拼接引理证明每个地模型稠密集在商中仍稠密。[QuotientBits](QuotientBits.lean) 为末端名称构造属于和不属于两张判定表。[QuotientTransfer](QuotientTransfer.lean) 将稠密可判定性传到商中。
+
+[QuotientApproximation](QuotientApproximation.lean) 构造一个实数，使其任意有限初段都可在给定条件下实现。若原 P 点基仍被保持，[QuotientSides](QuotientSides.lean) 给出一个基成员和一种可实现的颜色。若某阶段所有成员都无法取正色，则在保持原基的相容后续阶段，每个更强的商条件下都可取反色。此处基成员可随条件变化，判定条件也可随初段长度变化。仍需通过融合在同一个固定成员上实现同时判定。

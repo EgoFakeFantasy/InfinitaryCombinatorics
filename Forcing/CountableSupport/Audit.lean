@@ -29,6 +29,7 @@ import MillerPPoint
 import PPointSentence
 import MillerIterationValues
 import PPointMaster
+import QuotientSides
 import Lean
 
 open InfinitaryCombinatorics.CountableSupport
@@ -202,6 +203,17 @@ open InfinitaryCombinatorics.CountableSupport
 #print axioms PPoint.lift_at
 #print axioms PPoint.master_diagonal
 #print axioms PPoint.master_family
+#print axioms RowQuotient.active_iff
+#print axioms RowQuotient.dense
+#print axioms RowQuotient.carrier
+#print axioms RowQuotient.name_bits
+#print axioms RowQuotient.active_decision
+#print axioms RowQuotient.quotient_bits
+#print axioms RowQuotient.predict
+#print axioms RowQuotient.possible_side
+#print axioms RowQuotient.reflect_possible
+#print axioms RowQuotient.alternative
+#print axioms RowQuotient.switch_side
 #print axioms prefix_model
 #print axioms PrefixMap.factor
 #print axioms Reads.union_of_prefixes
