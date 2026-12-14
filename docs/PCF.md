@@ -769,6 +769,12 @@ F : 𝒫(κ) × κ → κ，都有一条 p 满足 F(p ↾ s 的值域, p(s)) < p
 
 `TraceBases` 提取 [Abraham–Magidor, Definition 8.24 与 Lemma 8.28](https://www.winterschool.eu/files/3-Cardinal_Arithmetic.pdf#page=83) 中的布尔代数论证。`MeetRich D σ` 要求 D 的每个 σ 元子集含有 σ 元子集 P，且 P 的所有子集的交都在 D 内。若完备布尔代数不含大小 σ 的正元反链，则每个主滤子在 D 上的迹有大小 ≤ 2^{<σ} 的向下共尾基（`MeetRich.trace`）。否则沿 σ 步递归避开已有项的所有可用小交，抽出 P 后，各步差集构成禁用的反链。`trace_of_chain` 进一步给出任意递增链之并的迹基；共尾度 ≤ σ 时改取一族共尾阶段的基的并，不假定小共尾极限仍满足 `MeetRich`。
 
+### 同一指数与小阶段
+
+`UniformDensity` 对 [Abraham–Magidor, §8.3 的 8.28 前后构造](https://www.winterschool.eu/files/3-Cardinal_Arithmetic.pdf#page=83) 给出不依赖初等子模型的实现。若 μ 为不可数强极限且 μ < cf λ，`density_below` 给出同一个不可数正则 σ < μ，使每个 |X| < λ 均有大小 < λ 的 [X]^σ 向下稠密族。证明若每个候选指数都失败，就把反例放在一个大小仍 < λ 的不交并中，对它施用一次修正 GCH 再沿嵌入下拉。
+
+`rich_stages` 在任意完备布尔代数中把任给的 < λ 元集扩成仍小于 λ 的阶段，封闭于二元交与补，且满足 `MeetRich`。沿 σ⁺ 步将稠密族的所有子交加入下一阶段；每个 σ 元子集都已在较早阶段出现。未假定 λ 正则，亦不要求完整布尔代数本身的大小有界。
+
 ## 尾序尺度
 
 [ScalePoints](../InfinitaryCombinatorics/PCF/ScalePoints.lean) 在同一 universe 内分开尺度长度 X、坐标 I 和正规基数族 a。这里的比较是最终逐点严格小于。尺度要求每个截面都被某项最终严格支配。通常取 I 为奇异基数 κ 的共尾度，X 为 κ⁺。定理逐一列出对这些参数用到的条件。

@@ -1282,6 +1282,18 @@ example {I B : Type w} [LinearOrder I] [CompleteBooleanAlgebra B] {σ : Cardinal
 
 end TraceBasesExample
 
+section UniformDensityExample
+open PCF
+universe w
+
+example {μ L : Cardinal.{w}} (hm : μ.IsStrongLimit) (hu : ℵ₀ < μ)
+    (hl : μ < L.ord.cof) :
+    ∃ σ < μ, ℵ₀ < σ ∧ σ.IsRegular ∧ ∀ X : Type w, #X < L →
+      ∃ P : Set (Set X), #P < L ∧ DenseSubsets P σ :=
+  density_below hm hu hl
+
+end UniformDensityExample
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w
