@@ -708,6 +708,20 @@ F : 𝒫(κ) × κ → κ，都有一条 p 满足 F(p ↾ s 的值域, p(s)) < p
 [Sh:420, Conclusion 1.7](https://shelah.logic.at/files/198290/420.pdf#page=9)
 临界情形的局部引理。
 
+### 任意正则基数间隔下的驻集可逼近点
+
+`stationary_approachable` 和 `stationary_subset_approachability` 补齐
+[Sh:420, Conclusion 1.7](https://shelah.logic.at/files/198290/420.pdf#page=9)
+的门槛：χ、κ 正则且 χ⁺ < κ。前者给出一个固定列表，列表各项基数 < χ；
+后者直接给出共尾度为 χ 的驻集，且它是仓库现有 `ApproachabilitySmall`
+意义下的小集。没有假设 χ 的小幂有界，也不把 χ⁺ < κ 改为 χ⁺⁺ < κ。
+
+临界情形由更统一的 `approachable_below_regular` 提供：对每个不可数正则 μ，
+在 μ⁺ 的同一个 club 上，所有无限共尾度 < μ 的点都能相对于同一列表逼近。
+`rowTrace` 按行的序型取共尾子列；`rowTrace_cut` 确保在真初段上用原序型
+参数便能得到截断后的同一子列。`early_rows` 将每级至多 μ 个候选编码成一列。
+这不处理共尾度 μ 本身，也不声称 μ⁺ 满足全局 AP。
+
 ## 尾序尺度
 
 [ScalePoints](../InfinitaryCombinatorics/PCF/ScalePoints.lean) 在同一 universe 内分开尺度长度 X、坐标 I 和正规基数族 a。这里的比较是最终逐点严格小于。尺度要求每个截面都被某项最终严格支配。通常取 I 为奇异基数 κ 的共尾度，X 为 κ⁺。定理逐一列出对这些参数用到的条件。

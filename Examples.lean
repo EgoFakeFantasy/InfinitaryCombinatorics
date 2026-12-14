@@ -1117,6 +1117,19 @@ example (hm : μ.IsRegular) (hu : ℵ₀ < μ) :
 
 end CoherentSegmentsExample
 
+section ApproachRegularExample
+open PCF
+universe w
+variable {χ : Cardinal.{w}}
+
+example (hc : χ.IsRegular) :
+    ∃ A : Point (Order.succ (Order.succ χ)) → Set (Point (Order.succ (Order.succ χ))),
+      (∀ x, #(A x) < χ) ∧ Stationary {z | Order.cof (Iio z) = χ ∧ Approachable A z} :=
+  stationary_approachable hc (isRegular_succ (isRegular_succ hc.aleph0_le).aleph0_le)
+    (Order.lt_succ _)
+
+end ApproachRegularExample
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w
