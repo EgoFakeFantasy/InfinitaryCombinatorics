@@ -464,6 +464,27 @@ example {A : Set (Set ℕ)} (h : pseudoIntersectionNumber = 𝔠)
 
 end StrongBoundTests
 
+section JointExtensionConsumers
+open SetIdeal MADTheory Invariants Forcing MeasureTheory
+
+example {A : Set (Set ℕ)} (pc : pseudoIntersectionNumber = 𝔠)
+    (ha : R0.AlmostDisjoint A) (hc : #A < 𝔠) :
+    ∃ D, A ⊆ D ∧ MAD D ∧ #D = 𝔠 ∧ CompletelySeparable D ∧
+      StronglyTight (generatedIdeal D) ∧ SS D ∧ Tight D ∧
+      (∀ {I : Type} (v : ℕ → Completion (Cohen.Poset I)), InfiniteName v →
+        (⨅ a : D, finiteOn v a.val) = ⊥) ∧
+      (∀ {X : Type} [MeasurableSpace X] (μ : Measure X) [IsFiniteMeasure μ]
+        (v : ℕ → Completion (Forcing.Random.Poset μ)), InfiniteName v →
+          (⨅ a : D, finiteOn v a.val) = ⊥) := by
+  obtain ⟨D,sub,mad,card,sep,st,ss,_,_⟩ := simultaneousSSStrong pc ha hc
+  refine ⟨D,sub,mad,card,sep,st,ss,ss.tight mad.1,?_,?_⟩
+  · intro I v hv
+    exact Cohen.preserves_ss_mad mad.1 ss hv
+  intro X _ μ _ v hv
+  exact Forcing.Random.preserves_mad ss hv
+
+end JointExtensionConsumers
+
 section MadConstructions
 open MADTheory Invariants
 

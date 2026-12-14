@@ -58,6 +58,16 @@
 
 故 𝔟 = 𝔠 时每个大小 < 𝔠 的无穷 AD 种子均可扩成大小 𝔠 的强 tight、完全可分 MAD，每个强测试都有族中真实成员作见证，且该成员包含于各行之并。原文的 𝔭 上界和 𝔭 = 𝔠 由 𝔭 ≤ 𝔱 ≤ 𝔥 ≤ 𝔟 接入。不是对 raving 的存在性断言。
 
+### 一次扩张同时满足两类测试
+
+`MAD/SimultaneousExtension.lean` 的 `MADTheory.simultaneousSSStrong` 把
+[Brendle–Guzmán–Hrušák–Raghavan 的命题 45 与 47](https://arxiv.org/pdf/2206.14936#page=15)
+所用的两种扩张步骤编入**同一次递归**。假设 𝔭 = 𝔠，给定大小小于 𝔠 的无穷 AD 族，
+得到包含它且大小为 𝔠 的完全可分 MAD 族 D。对最终的 I(D)，每个强紧性测试都由 D 的
+某个成员逐行命中，每个正有限块族都有 D 的某个成员包含其中无穷多个整块；
+两类见证各自包含在相应的并集内。这里的联合结论是对两个构造的应用，不是对原文的逐字引用。
+例子把同一 D 代入 Cohen 和有限测度随机力迫的单次保持结论，不涉及两者的乘积或迭代。
+
 ### 函数、谱与拓扑
 
 - [van Douwen 族](../InfinitaryCombinatorics/MAD/VanDouwen.lean) 在无额外基数假设下构造大小为 𝔠 的两两最终不同函数族。用未使用的函数作为储备，每步处理一个无穷定义域上的部分函数。[Graphs](../InfinitaryCombinatorics/MAD/Graphs.lean) 给出真正的子类型定义域表述，并证明加入竖列后函数图像构成 MAD 当且仅当原族满足 van Douwen 条件。
@@ -119,6 +129,18 @@ Thus under 𝔟 = 𝔠 every infinite AD seed of size < 𝔠 extends to a contin
 ### Extending a prescribed family to a Shelah–Steprāns MAD
 
 `MAD/ShelahStepransExtension.lean`: [Brendle–Guzmán–Hrušák–Raghavan, Proposition 45](https://arxiv.org/pdf/2206.14936#page=15). In `ss_escape` enumerate a positive family in the finite-set lift without repetitions. The sets of indices avoiding each old member are centered, so below 𝔭 one can select infinitely many distinct blocks whose entire union is orthogonal to every old member. Under 𝔭=𝔠, `ss_extension` extends any infinite AD family of size < 𝔠. For each positive family an actual member contains infinitely many input blocks and lies in their union, yielding complete separability and size 𝔠 for this same MAD. The examples feed it to Random preservation. No raving conclusion is asserted.
+
+### One extension meeting both tests
+
+`MADTheory.simultaneousSSStrong` in `MAD/SimultaneousExtension.lean` combines the steps for
+[Brendle–Guzmán–Hrušák–Raghavan, Propositions 45 and 47](https://arxiv.org/pdf/2206.14936#page=15).
+Assume 𝔭 = 𝔠. Every infinite AD family of size below 𝔠 extends to **one** completely separable MAD
+family D of size 𝔠. For the final ideal I(D), each strong test has a member of D meeting every
+row and each positive family of finite blocks has a member of D containing infinitely many whole
+blocks. In both cases the witness stays inside the union of that test. This joint form is a
+consequence of combining the constructions, not an attribution of its statement to the paper.
+The consumer uses the same D for Cohen and finite-measure random preservation separately, not
+for a product or an iteration.
 
 ### Functions, spectrum and topology
 

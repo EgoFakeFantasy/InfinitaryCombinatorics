@@ -339,6 +339,7 @@ run_elab do
     `InfinitaryCombinatorics.MADTheory.SSMembers.separable,
     `InfinitaryCombinatorics.MADTheory.ss_step,
     `InfinitaryCombinatorics.MADTheory.ss_extension,
+    `InfinitaryCombinatorics.MADTheory.simultaneousSSStrong,
     `InfinitaryCombinatorics.MADTheory.tight_of_b_eq_c,
     `InfinitaryCombinatorics.MADTheory.tight_separable_extension,
     `InfinitaryCombinatorics.MADTheory.completely_separable_extension,

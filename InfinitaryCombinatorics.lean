@@ -20,6 +20,7 @@ import InfinitaryCombinatorics.MAD.Raving
 import InfinitaryCombinatorics.MAD.StrongTightKatetov
 import InfinitaryCombinatorics.MAD.StrongTightExtension
 import InfinitaryCombinatorics.MAD.ShelahStepransExtension
+import InfinitaryCombinatorics.MAD.SimultaneousExtension
 import InfinitaryCombinatorics.Forcing.CohenMad
 import InfinitaryCombinatorics.Forcing.CohenRelative
 import InfinitaryCombinatorics.Forcing.Iteration
