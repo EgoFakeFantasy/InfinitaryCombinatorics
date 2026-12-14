@@ -3220,6 +3220,17 @@ example {A : Set (Set ℕ)} (h : MAD A) (c : IsConnected (remainder A))
   ((no_partitioner_iff_connected h).mp c B D p).resolve_left pos
 
 end PsiRemainder
+section Mrowka
+open TBE.PsiSpace MADTheory
+
+example : ∃ A, MAD A ∧ #A = 𝔠 ∧
+    ∀ (S : Set A) (D : Set ℕ), Partitions S D → S.Finite ∨ (Sᶜ : Set A).Finite := by
+  obtain ⟨A,⟨h,⟨x,m⟩⟩,sz⟩ := exists_mrowka
+  refine ⟨A,h,sz,(connected_iff_no_split h).mp ?_⟩
+  rw [m]
+  exact isConnected_singleton
+
+end Mrowka
 section MadConstructions
 open MADTheory Invariants
 

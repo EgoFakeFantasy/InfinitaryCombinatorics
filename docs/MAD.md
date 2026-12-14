@@ -351,6 +351,10 @@ Boolean 覆盖不必是逐点覆盖；每一层漏掉的点单独证为至多可
 
 [PsiRemainder](../InfinitaryCombinatorics/MAD/PsiRemainder.lean) 证明 [Hrušák–García Ferreira 引理 5.4](https://matmor.unam.mx/~michael/reprints_files/ordering_MAD_families.pdf#page=14)，采用 Stone–Čech 单位映射的像在紧化中的实际补集。紧化中的闭开集与余部相交，当且仅当其在自然数上的迹为正。余部的每个相对闭开集都来自一个双侧分割集，对应的包含关系恰为模生成理想包含。余部连通，当且仅当每个双侧分割集都有一侧属于生成理想，等价地，族的两侧中至少一侧有限。这不把连通性当作单点余部。
 
+### Mrówka 的单点余部定理
+
+[FiniteGrouping](../InfinitaryCombinatorics/MAD/FiniteGrouping.lean) 证明以有限纤维分块取并保持 MAD。[BranchMatching](../InfinitaryCombinatorics/MAD/BranchMatching.lean) 对所有成对的不可数分支命中集同时匹配。由此 [Mrowka](../InfinitaryCombinatorics/MAD/Mrowka.lean) 在 ZFC 中构造势为 𝔠 且真实 Stone–Čech 余部恰为单点的 MAD 族（[Hrušák，定义 9、定理 16](https://www.matmor.unam.mx/~michael/preprints_files/rpgt-hrusak.pdf#page=16)）。这里一次处理两侧迹：余部点的任意邻域均命中不可数多条分支，两点的不交闭邻域将迫使同一行的极限同时落于两侧。既不以连通替代单点，也不预设 CH。
+
 ### 非空闭集的 Vietoris 超空间
 
 - [Vietoris](../InfinitaryCombinatorics/MAD/Vietoris.lean) → [PsiBlocks](../InfinitaryCombinatorics/MAD/PsiBlocks.lean) → [VietorisTrace](../InfinitaryCombinatorics/MAD/VietorisTrace.lean) → [VietorisDiagonal](../InfinitaryCombinatorics/MAD/VietorisDiagonal.lean)。`Exp X` 采用 mathlib 幂集 Vietoris 拓扑诱导的子空间拓扑，对象为全部非空闭集，不限紧集。`Pseudocompact` 要求每个连续实函数有界。
@@ -728,6 +732,10 @@ The proof follows [Schrittesser, §§2–3](https://arxiv.org/pdf/1703.01806#pag
 ### Connected Stone–Čech remainders
 
 [PsiRemainder](../InfinitaryCombinatorics/MAD/PsiRemainder.lean) proves [Hrušák–García Ferreira, Lemma 5.4](https://matmor.unam.mx/~michael/reprints_files/ordering_MAD_families.pdf#page=14) for the actual complement of the Stone–Čech unit image. A lifted clopen meets the remainder exactly when its natural trace is positive. The remainder is connected exactly when every partitioner has a small side, equivalently when the corresponding side on the family is finite. More generally, every relative clopen of the remainder lifts to an ambient clopen, and the inclusion relation between relative clopens is precisely containment of their partitioners modulo the ideal. Connectedness alone is not used to infer a one-point remainder.
+
+### Mrówka's one-point remainder theorem
+
+[FiniteGrouping](../InfinitaryCombinatorics/MAD/FiniteGrouping.lean) preserves MAD under any partition into finite blocks. [BranchMatching](../InfinitaryCombinatorics/MAD/BranchMatching.lean) matches all pairs of uncountable Borel branch hit sets at once. [Mrowka](../InfinitaryCombinatorics/MAD/Mrowka.lean) constructs a MAD family of size 𝔠 with singleton Stone–Čech remainder in ZFC ([Hrušák, Definition 9 and Theorem 16](https://www.matmor.unam.mx/~michael/preprints_files/rpgt-hrusak.pdf#page=16)). This version of the proof treats the two traces simultaneously. Every neighbourhood of a remainder point hits uncountably many branches. Two neighbourhoods with disjoint closures would trap the limit of a matched row in both closures. No CH and no inference from connectedness alone.
 
 ### Vietoris hyperspaces of nonempty closed sets
 

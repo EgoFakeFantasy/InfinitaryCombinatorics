@@ -1,6 +1,12 @@
-✔ [2867/3262] Built InfinitaryCombinatorics.MAD.PsiRemainder (12s)
-✔ [3270/3408] Built InfinitaryCombinatorics (38s)
-ℹ [3297/3408] Replayed Formalizations.A1.Check
+✔ [2830/2984] Built InfinitaryCombinatorics.MAD.FiniteGrouping (15s)
+✔ [2850/2984] Built InfinitaryCombinatorics.MAD.WeakBookkeeping (16s)
+✔ [2864/2984] Built InfinitaryCombinatorics.MAD.WeakTight (15s)
+✔ [2883/2987] Built InfinitaryCombinatorics.MAD.KatetovDiagonal (12s)
+✔ [2936/3270] Built InfinitaryCombinatorics.MAD.NoKatetovTop (14s)
+✔ [3070/3270] Built InfinitaryCombinatorics.MAD.BranchMatching (15s)
+✔ [3081/3318] Built InfinitaryCombinatorics.MAD.Mrowka (14s)
+✔ [3300/3380] Built InfinitaryCombinatorics (26s)
+ℹ [3313/3380] Replayed Formalizations.A1.Check
 info: Formalizations/A1/Check.lean:91:0: 'InfinitaryCombinatorics.Formalizations.A1.cantorPair_closedForm' depends on axioms: [propext, Quot.sound]
 info: Formalizations/A1/Check.lean:92:0: 'InfinitaryCombinatorics.Formalizations.A1.countable_convex_partition' depends on axioms: [propext,
  Classical.choice,
@@ -21,4 +27,5 @@ info: Formalizations/A1/Check.lean:97:0: 'InfinitaryCombinatorics.Formalizations
 info: Formalizations/A1/Check.lean:98:0: 'InfinitaryCombinatorics.Formalizations.A1.KA_implies_KAomegaOne' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-Build completed successfully (3408 jobs).
+✔ [3410/3411] Built Formalizations (24s)
+Build completed successfully (3411 jobs).
