@@ -45,6 +45,16 @@ For each real X in the final extension, there is a strict prefix and a name over
 
 [CohenCheck](CohenCheck.lean) exercises the direct route with the upstream Cohen names. [CohenCheck](CohenCheck.lean) 用上游 Cohen 名称验证直接接入路径。
 
+## Intermediate models · 中间模型
+
+[Intermediate](Intermediate.lean) uses YesMetaZFC's `stage_extension_l` for the identity graph of a row inclusion. For any linked rows and final generic, `prefix_model` embeds the earlier ZFC extension into the later one with transitive image. The map is uniquely determined by its action on names. For nested prefixes, `PrefixMap.factor` produces a commuting injection between their extensions. These facts require no properness.
+
+[Intermediate](Intermediate.lean) 将阶段包含的恒等图传给上游 `stage_extension_l`。给定相连的两阶段及后一阶段的泛型，`prefix_model` 将前段 ZFC 扩张嵌入后段，像是传递的。名称解释唯一确定该映射。对嵌套的两个前段，`PrefixMap.factor` 构造二者扩张间的单射，证明直接嵌入与经中间阶段嵌入相同。这些结论不要求 proper 性。
+
+With the reading theorem above, `Reads.union_of_prefixes` identifies the final reals with the union of the images of the strict prefixes' reals. Here a real is a subset of the model's own ω. The equality concerns membership in the images of the embeddings between models.
+
+结合上面的读取定理，`Reads.union_of_prefixes` 证明终扩张的实数恰好是所有严格前段扩张的实数之像的并。实数指相应模型内部 ω 的子集，各前段通过上述嵌入在终扩张中比较。
+
 ## Verification · 验证
 
 Run `bash verify.sh` here. Set `YESMETA_ROOT` to an existing checkout at the pinned revision to reuse its compiled modules. CI shares the checkout and cache with the Suslin project. [Audit](Audit.lean) checks the transitive axiom dependencies of local declarations.
