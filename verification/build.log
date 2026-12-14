@@ -1,49 +1,7 @@
-✔ [2879/2971] Built InfinitaryCombinatorics.PCF.CompleteProjection (1.9s)
-✔ [2890/2971] Built InfinitaryCombinatorics.PCF.FreeSpectrum (1.6s)
-✔ [2895/2971] Built InfinitaryCombinatorics.PCF.SizeReduction (1.6s)
-✔ [2902/2971] Built InfinitaryCombinatorics.PCF.FinitePcfRows (1.8s)
-✔ [2906/2971] Built InfinitaryCombinatorics.PCF.GammaReduction (9.3s)
-✔ [2909/2971] Built InfinitaryCombinatorics.PCF.GammaFiniteRange (2.2s)
-✔ [2910/2971] Built InfinitaryCombinatorics.PCF.GammaRows (2.0s)
-✔ [2911/2971] Built InfinitaryCombinatorics.PCF.SingularArithmetic (1.6s)
-✔ [2913/2971] Built InfinitaryCombinatorics.PCF.StrictCoverFinite (1.8s)
-✔ [2914/2971] Built InfinitaryCombinatorics.PCF.BoundedRepresentation (1.8s)
-✔ [2915/2971] Built InfinitaryCombinatorics.PCF.GammaUpgrade (1.6s)
-✔ [2917/2971] Built InfinitaryCombinatorics.PCF.StrongSpectrum (1.4s)
-✔ [2918/2971] Built InfinitaryCombinatorics.PCF.GammaUnion (1.8s)
-✔ [2919/2971] Built InfinitaryCombinatorics.PCF.PpClubDichotomy (2.0s)
-✔ [2920/2971] Built InfinitaryCombinatorics.PCF.RegularInterval (15s)
-✔ [2921/2971] Built InfinitaryCombinatorics.PCF.ClubRepresentation (32s)
-✔ [2923/2971] Built InfinitaryCombinatorics.PCF.StrongGenerators (12s)
-✔ [2925/2971] Built InfinitaryCombinatorics.PCF.SparseSuccessorCuts (26s)
-✔ [2926/2971] Built InfinitaryCombinatorics.PCF.NormalSpectrum (2.1s)
-✔ [2927/2971] Built InfinitaryCombinatorics.PCF.StationaryCovers (2.1s)
-✔ [2928/2971] Built InfinitaryCombinatorics.PCF.ContinuousResponses (1.6s)
-✔ [2929/2971] Built InfinitaryCombinatorics.PCF.Localization (1.8s)
-✔ [2934/2974] Built InfinitaryCombinatorics.PCF.DoubleCutSupport (1.0s)
-✔ [2935/2974] Built InfinitaryCombinatorics.PCF.NormalCofinality (1.9s)
-✔ [2937/2974] Built InfinitaryCombinatorics.PCF.LadderBounds (9.3s)
-✔ [2941/2974] Built InfinitaryCombinatorics.PCF.SmallIntervalPP (1.7s)
-✔ [2943/2974] Built InfinitaryCombinatorics.PCF.NormalPseudopowers (1.3s)
-✔ [2944/2974] Built InfinitaryCombinatorics.PCF.IntervalSize (1.0s)
-✔ [2948/2974] Built InfinitaryCombinatorics.PCF.AlephSpectrum (2.1s)
-✔ [2952/2974] Built InfinitaryCombinatorics.PCF.DiagonalSpectrum (5.5s)
-✔ [2954/2974] Built InfinitaryCombinatorics.PCF.AlephIndex (1.9s)
-✔ [2956/2974] Built InfinitaryCombinatorics.PCF.NormalCovPP (1.8s)
-✔ [2957/2974] Built InfinitaryCombinatorics.PCF.StrictRevisedPowers (1.6s)
-✔ [2960/2974] Built InfinitaryCombinatorics.PCF.AlephCover (1.8s)
-✔ [2962/2974] Built InfinitaryCombinatorics.PCF.NormalArithmetic (1.4s)
-✔ [2963/2974] Built InfinitaryCombinatorics.PCF.ProductCompletion (1.5s)
-✔ [2964/2974] Built InfinitaryCombinatorics.PCF.UniformRows (1.4s)
-✔ [2965/2974] Built InfinitaryCombinatorics.PCF.FourthSuccessor (1.5s)
-✔ [2966/2974] Built InfinitaryCombinatorics.PCF.FixedReduction (1.6s)
-✔ [2967/2974] Built InfinitaryCombinatorics.PCF.SparseDomination (1.4s)
-✔ [2968/2985] Built InfinitaryCombinatorics.PCF.CountableDomination (1.6s)
-✔ [2969/2985] Built InfinitaryCombinatorics.PCF.FixedUniversality (1.5s)
-✔ [2971/3017] Built InfinitaryCombinatorics.PCF.SparseObstructions (1.7s)
-✔ [2973/3017] Built InfinitaryCombinatorics.PCF (1.6s)
-✔ [2980/3018] Built InfinitaryCombinatorics (2.2s)
-ℹ [3003/3101] Replayed Formalizations.A1.Check
+✔ [2928/2972] Built InfinitaryCombinatorics.PCF.BoundedPcfCuts (7.3s)
+✔ [2972/3018] Built InfinitaryCombinatorics.PCF (2.7s)
+✔ [2974/3062] Built InfinitaryCombinatorics (8.3s)
+ℹ [3001/3062] Replayed Formalizations.A1.Check
 info: Formalizations/A1/Check.lean:91:0: 'InfinitaryCombinatorics.Formalizations.A1.cantorPair_closedForm' depends on axioms: [propext, Quot.sound]
 info: Formalizations/A1/Check.lean:92:0: 'InfinitaryCombinatorics.Formalizations.A1.countable_convex_partition' depends on axioms: [propext,
  Classical.choice,
@@ -64,4 +22,4 @@ info: Formalizations/A1/Check.lean:97:0: 'InfinitaryCombinatorics.Formalizations
 info: Formalizations/A1/Check.lean:98:0: 'InfinitaryCombinatorics.Formalizations.A1.KA_implies_KAomegaOne' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-Build completed successfully (3112 jobs).
+Build completed successfully (3113 jobs).

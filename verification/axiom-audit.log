@@ -423,6 +423,7 @@ InfinitaryCombinatorics.Formalizations.A2.optionOrdinal_injective: [propext, Cla
 PcfProject.exists_stationary_of_stationary_iUnion_of_small: [propext, Classical.choice, Quot.sound]
 InfinitaryCombinatorics.Formalizations.Roitman.le_h: [propext, Classical.choice, Quot.sound]
 InfinitaryCombinatorics.PCF.GammaRows.small: [propext, Classical.choice, Quot.sound]
+InfinitaryCombinatorics.PCF.BoundedPcfCuts.le_pp: [propext, Classical.choice, Quot.sound]
 InfinitaryCombinatorics.PCF.imageCofinal_empty_iff: [propext, Classical.choice, Quot.sound]
 InfinitaryCombinatorics.PCF.ApproachabilitySmall.eq_1: [propext, Classical.choice, Quot.sound]
 InfinitaryCombinatorics.PairColoring.recolor._proof_1: []
@@ -765,6 +766,7 @@ PcfProject.nonstationary_iff_not_stationary: [propext, Classical.choice, Quot.so
 InfinitaryCombinatorics.Forcing.Centered.linked._simp_1_3: [propext, Quot.sound]
 InfinitaryCombinatorics.PCF.linked_of_revised: [propext, Classical.choice, Quot.sound]
 InfinitaryCombinatorics.TBE.PsiSpace.compact_hull: [propext, Classical.choice, Quot.sound]
+InfinitaryCombinatorics.PCF.gammaClosedBeyond_iff_minimal: [propext, Classical.choice, Quot.sound]
 InfinitaryCombinatorics.PCF.OrdinalProduct.UniformLadder.cofinal: [propext, Classical.choice, Quot.sound]
 InfinitaryCombinatorics.PCF.ccc_colour: [propext, Classical.choice, Quot.sound]
 _private.InfinitaryCombinatorics.Invariants.Category.0.InfinitaryCombinatorics.Invariants.Cichon.escape._proof_1_4: [propext,
@@ -2577,6 +2579,7 @@ InfinitaryCombinatorics.PCF.progressive_fundamental: [propext, Classical.choice,
 InfinitaryCombinatorics.PCF.StrictCoverBound.shrink_limit: [propext, Classical.choice, Quot.sound]
 InfinitaryCombinatorics.splitBranch_infinite: [propext, Classical.choice, Quot.sound]
 InfinitaryCombinatorics.Formalizations.Roitman.Bookkeeping.ord_le_ord._simp_1: [propext, Classical.choice, Quot.sound]
+InfinitaryCombinatorics.PCF.gammaClosedBeyond_iff_pp: [propext, Classical.choice, Quot.sound]
 InfinitaryCombinatorics.Formalizations.Roitman.IsAlmostDisjointnessNumber_unique: [propext,
  Classical.choice,
  Quot.sound]
@@ -2934,6 +2937,7 @@ InfinitaryCombinatorics.Formalizations.R0.growingSelector_mem: [propext, Classic
 InfinitaryCombinatorics.PCF.OrdinalProduct.Good.stationary_uniform: [propext, Classical.choice, Quot.sound]
 InfinitaryCombinatorics.Formalizations.FIMAD.CHConstruction.build.eq_1: [propext, Classical.choice, Quot.sound]
 InfinitaryCombinatorics.Palomar.Tools.succ_le_two_power: [propext, Classical.choice, Quot.sound]
+InfinitaryCombinatorics.PCF.BoundedPcfCuts.represent: [propext, Classical.choice, Quot.sound]
 InfinitaryCombinatorics.Palomar.Tools.initialSegOfLe_compose: [propext, Classical.choice, Quot.sound]
 InfinitaryCombinatorics.Formalizations.R0.remainder_iff_completion: [propext, Classical.choice, Quot.sound]
 InfinitaryCombinatorics.PCF.maximum_possible: [propext, Classical.choice, Quot.sound]
@@ -2950,6 +2954,7 @@ InfinitaryCombinatorics.PCF.Generates.replace: [propext, Classical.choice, Quot.
 InfinitaryCombinatorics.PCF.sumIdeal_complete: [propext, Classical.choice, Quot.sound]
 InfinitaryCombinatorics.Formalizations.FIMAD.Internal.Syntax.satisfies_RetainedFormula: [propext, Quot.sound]
 InfinitaryCombinatorics.DisjointType.swap._proof_2: []
+InfinitaryCombinatorics.PCF.Possible.initial_support: [propext, Classical.choice, Quot.sound]
 InfinitaryCombinatorics.PCF.DiagonalCover.of_mem: [propext, Classical.choice, Quot.sound]
 InfinitaryCombinatorics.Formalizations.FIMAD.CheckedZFC.foundation._proof_1: [propext, Quot.sound]
 InfinitaryCombinatorics.PCF.StrictExactBound.base: [propext, Classical.choice, Quot.sound]
@@ -4690,4 +4695,4 @@ InfinitaryCombinatorics.Forcing.Cohen.partition: [propext, Classical.choice, Quo
 InfinitaryCombinatorics.PCF.club_in_succ_generator: [propext, Classical.choice, Quot.sound]
 InfinitaryCombinatorics.Formalizations.A2.delta_maximal._proof_1_3: [propext, Quot.sound]
 InfinitaryCombinatorics.Formalizations.R0.regularCode_injective._proof_1_1: [propext, Quot.sound]
-Kernel audit passed: 5816 declarations, 4260 theorem constants; axioms: [propext, Classical.choice, Quot.sound]
+Kernel audit passed: 5822 declarations, 4265 theorem constants; axioms: [propext, Classical.choice, Quot.sound]

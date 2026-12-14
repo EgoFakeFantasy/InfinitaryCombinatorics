@@ -1974,6 +1974,16 @@ example {I X R : Type w} {a : I → Cardinal.{w}} {S : R → Set I}
   (h.upper_iff hr hR ha U).mpr hu
 end FinitePcfRowsExample
 
+section BoundedPcfCutsExample
+open PCF PcfProject
+universe w
+example {I : Type w} {a : I → Cardinal.{w}} {μ τ : Cardinal.{w}}
+    (h : BoundedPcfCuts a μ) (hm : μ.IsSingular) (hr : ∀ i, (a i).IsRegular)
+    (hp : ∀ i, #I < a i) (hb : ∀ i, a i < μ) (ht : Possible a τ) :
+    τ ≤ pseudopower μ :=
+  h.le_pp hm hr hp hb ht
+end BoundedPcfCutsExample
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w

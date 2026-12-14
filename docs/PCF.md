@@ -1180,6 +1180,12 @@ cof([μ]^{≤θ}, ⊆)≤L。这里不将逐个小支撑的谱界误充为全体
 
 更强的 `FinitePcfRows.transfer` 允许事后选取任意支集 T。对每个 i∈T，只要在某片 Sᵣ∋i 的有限行中保留所有 ≥ aᵢ 的标签，就能将 T 上每个可能共尾度向上转移到所保留的标签中。底层 `simultaneous_projection_on` 与 `simultaneous_size_reduction_on` 允许在同一次选择以后再指定支集、目标以及外层理想的完备度；原来的全域接口仍保留。
 
+### 有界子乘积与普通 pp
+
+`BoundedPcfCuts.lean` 区别两类局部闭性条件，供 [Gitik–Schindler–Shelah，定理 2.6](https://shelah.logic.at/files/199386/805.pdf#page=9) 使用。`gammaClosedBeyond_iff_minimal` 对正则 θ、σ 与 θ≤ξ<μ，证明 Γ(θ,σ) 在 ξ 以上的闭性只须检查各候选奇异 η 的最小允许支集宽度 cf η（严格参数取 (cf η)⁺）。取 σ=ℵ₀ 得普通 pp 判准 `gammaClosedBeyond_iff_pp`。证明取第一个越界点，不预设更低区间的最终闭性。
+
+`BoundedPcfCuts.le_pp` 则只要求当前渐进乘积的所有有界子乘积在奇异 μ 严格以下。即使指标数大于 cf μ，该乘积的全部谱仍 ≤ pp(μ)。若最大谱 ≥ μ，先用大小缩减保留至多 cf μ 个标签。任一由有界标签承载的见证经 `Possible.initial_support` 和谱复合会回到同一有界子乘积，引出矛盾；所以得到的超滤包含每条尾段。
+
 ## 尾序尺度
 
 [ScalePoints](../InfinitaryCombinatorics/PCF/ScalePoints.lean) 在同一 universe 内分开尺度长度 X、坐标 I 和正规基数族 a。这里的比较是最终逐点严格小于。尺度要求每个截面都被某项最终严格支配。通常取 I 为奇异基数 κ 的共尾度，X 为 κ⁺。定理逐一列出对这些参数用到的条件。
