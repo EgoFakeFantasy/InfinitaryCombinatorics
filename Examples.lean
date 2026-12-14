@@ -3211,6 +3211,25 @@ example {X : Set (ℕ → Bool)} (h : QSet X) :
   ⟨Branch.ad X,Branch.normal_of_gdelta h.2⟩
 
 end PsiQSets
+section MadLuzin
+open MADTheory
+
+example : ∃ A : Set (Set ℕ), #A = ℵ₁ ∧ InseparableAD A ∧ ¬ AntiLuzin A := by
+  obtain ⟨A,e,h⟩ := Luzin.exists_inseparable
+  exact ⟨A,e,h,h.not_anti⟩
+
+end MadLuzin
+
+section PsiLuzin
+open TBE TBE.PsiSpace MADTheory
+
+example {A : Set (Set ℕ)} {f : Luzin.Index → Set ℕ}
+    (hf : Luzin.Star f) (sub : range f ⊆ A) : ¬ NormalSpace (PsiSpace A) :=
+  not_normal_of_inseparable sub hf.sequence.inseparable
+
+example (X : Set (ℕ → Bool)) : AntiLuzin (Branch.family X) := Branch.antiLuzin X
+
+end PsiLuzin
 section MadConstructions
 open MADTheory Invariants
 

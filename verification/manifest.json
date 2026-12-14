@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-12-14T11:56:17.2738868Z",
+  "checked_at_utc": "2026-12-14T16:11:09.2153055Z",
   "lean_toolchain": "leanprover/lean4:v4.30.0",
   "mathlib_revision": "c5ea00351c28e24afc9f0f84379aa41082b1188f",
   "build": "passed",
@@ -7,9 +7,9 @@
   "unfolded_R0_statements": "passed",
   "formalization_statements": "passed",
   "axiom_audit": "passed",
-  "declarations": 8745,
-  "theorem_constants": 6375,
-  "library_modules": 668,
+  "declarations": 8770,
+  "theorem_constants": 6392,
+  "library_modules": 670,
   "permitted_axioms": [
     "propext",
     "Classical.choice",
@@ -19,11 +19,11 @@
   "whitespace_scan": "passed",
   "module_coverage": "passed",
   "base_import_isolation": "passed",
-  "base_modules": 591,
+  "base_modules": 593,
   "R0_snapshot_hashes": "unchanged",
   "source_hashes": [
     {
-      "sha256": "37a6ac9732b424bb94300d8cb9a4b2a49e423df06ec919d21455124df70460f8",
+      "sha256": "e1cf4607b0e256d40d04e940ac57c90d26ba76569f1db8ec4d91123775a4dd32",
       "path": "Audit.lean"
     },
     {
@@ -31,7 +31,7 @@
       "path": "CheckFormalizations.lean"
     },
     {
-      "sha256": "44e01abeee20fe2c710617bbd6d8a7c9fac0dc1b5aba683cf6eb688eb5398853",
+      "sha256": "f0a3174c6a98807a50e25da4fbd70024312d5b611cceb01f70648a0e1b35247c",
       "path": "Examples.lean"
     },
     {
@@ -163,7 +163,7 @@
       "path": "Formalizations/Roitman/NonFI.lean"
     },
     {
-      "sha256": "5bd977f7b6f4d0e4e6671d8add937da9c5fa62a0dbcd24c69a1ff2201368e1ba",
+      "sha256": "2fcc3a3645dd5c3d0f3b15d3bf135d62836a9a2e04757ee23e259e16c871fc0c",
       "path": "InfinitaryCombinatorics.lean"
     },
     {
@@ -1395,6 +1395,10 @@
       "path": "InfinitaryCombinatorics/MAD/KatetovRestriction.lean"
     },
     {
+      "sha256": "37f227a0b3af9a1ef33ecbf75c2dc2e885adbf2d60294e33e4862b49f8f73a98",
+      "path": "InfinitaryCombinatorics/MAD/Luzin.lean"
+    },
+    {
       "sha256": "5a1c16ebb6141bd67f574d758772914556adf20a5b65646dcf70f60f31bfeea7",
       "path": "InfinitaryCombinatorics/MAD/Modulo.lean"
     },
@@ -1477,6 +1481,10 @@
     {
       "sha256": "ec74d33e8a20ed018ddb33ffeec9e062e9f5e5644797e77d1560842fc0f43959",
       "path": "InfinitaryCombinatorics/MAD/PsiForcingAxiom.lean"
+    },
+    {
+      "sha256": "aa5dc6d8b6b632041bbdd85fea92b11f1f5cdb26e21d0a69cd099a205b6c3508",
+      "path": "InfinitaryCombinatorics/MAD/PsiLuzin.lean"
     },
     {
       "sha256": "3dbf7112e19dc14650df36b8689577c212196839a844d240fb2f2fe520ab1123",
