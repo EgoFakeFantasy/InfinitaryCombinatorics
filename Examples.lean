@@ -316,6 +316,30 @@ example {I : Type} {A : Set (Set ℕ)} (ha : R0.AlmostDisjoint A) (h : SS A)
 
 end SSConsumers
 
+section MadHurewiczTests
+open SetIdeal MADTheory
+
+example {A : Set (Set ℕ)} (ha : R0.AlmostDisjoint A) (h : SS A) :
+    MAD A ∧ HurewiczCodes (generatedIdeal A) ∧ MengerCodes (generatedIdeal A) :=
+  ⟨h.mad ha, h.hurewiczCodes ha,
+    (mengerCodes_iff (J := generatedIdeal A) (ideal_proper_of_infinite_ad ha)).mpr
+      (h.finHurewicz ha.2).canjar⟩
+
+example {A : Set (Set ℕ)} (ha : ADFamily A) (h : SS A) (X : ℕ → Set (Set ℕ))
+    (hx : ∀ n, FinPositive (generatedIdeal A) (X n)) :
+    ∃ t : ℕ → ℕ → Set ℕ, (∀ i n, t i n ∈ X n) ∧
+      ∀ b, InIdeal A b → ∃ i k, ∀ n ≥ k, Disjoint (t i n) b :=
+  ss_columns h ha hx
+
+example {A : Set (Set ℕ)} (ha : R0.AlmostDisjoint A) (h : SS A)
+    (U : ℕ → Set (Set (ℕ → Bool)))
+    (hu : ∀ n, (∀ W ∈ U n, IsOpen W) ∧ (generatedIdeal A).codes ⊆ ⋃₀ (U n)) :
+    ∃ V : ℕ → Set (Set (ℕ → Bool)), (∀ n, (V n).Finite ∧ V n ⊆ U n) ∧
+      ∀ x ∈ (generatedIdeal A).codes, ∃ k, ∀ n ≥ k, x ∈ ⋃₀ (V n) :=
+  hurewiczCodes_iff_eventually.mp (h.hurewiczCodes ha) U hu
+
+end MadHurewiczTests
+
 section MadConstructions
 open MADTheory Invariants
 

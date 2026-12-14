@@ -25,6 +25,12 @@
 - `MAD/ShelahSteprans`：`SetIdeal.FinPositive` 要求对每个小集有一整块与之不交。`ShelahSteprans.select_nat` 的有限打包给出 `simultaneous`，即对任意可数多行，**同一**小集逐行包含无穷多块。经单点块与 `ss_iff_generated` 得到 `SS.tight`、`SS.mad`（还需无穷 AD）。
 - `Forcing/RandomMad`：`Random.finite_cut` → `hitTests_positive` → `simultaneous_small`。对任意有限测度、非零布尔条件及可数多正集名字，找同一旧小集，在原条件下与各名字交无穷；不要求独立性。`mad_below_of_ss` 排除任何条件下的新正交无穷集，`ground_mad_of_ss` 同时给出 AD 与极大性。`Cohen.preserves_ss_mad` 复用 tight 保持。均不声明新模型中的最小基数。
 
+### Shelah–Steprāns 性与理想的开覆盖
+
+`MAD/SSHurewicz` 形式化 [Brendle–Guzmán–Hrušák–Raghavan](https://arxiv.org/pdf/2206.14936#page=9) 定义 21 的两种有限选择与命题 22。由彼此不交的有限子族给出列选择；对每个理想小集，存在固定一列最终避开它。第 n 行只需取前 n+1 列。
+
+`MAD/IdealCovers` 在 Cantor 空间的实际理想编码上处理任意环境开覆盖。`SetIdeal.selectCodes_iff` 把一次有限选择按指定行集的覆盖性质化为有限块选择。对真理想，这分别给出 Menger 与 Hurewicz 的充要条件；后者等价于每一点最终被每行覆盖。`SS.hurewiczCodes` 将结论用于无穷几乎不交族。覆盖论证参考 [Chodounský–Repovš–Zdomskyy](https://arxiv.org/pdf/1401.2283#page=3) 的紧性方法，采用理想而非对偶滤子的记法。此处不以组合定义代替力迫结论。
+
 ### 函数、谱与拓扑
 
 - [van Douwen 族](../InfinitaryCombinatorics/MAD/VanDouwen.lean) 在无额外基数假设下构造大小为 𝔠 的两两最终不同函数族。用未使用的函数作为储备，每步处理一个无穷定义域上的部分函数。[Graphs](../InfinitaryCombinatorics/MAD/Graphs.lean) 给出真正的子类型定义域表述，并证明加入竖列后函数图像构成 MAD 当且仅当原族满足 van Douwen 条件。
@@ -53,6 +59,12 @@ For 𝔰 ≤ 𝔞, use a sequence of 𝔰 positive splitters. Each old member ru
 - [Brendle–Guzmán–Hrušák–Raghavan](https://arxiv.org/pdf/2206.14936), Definition 7, Proposition 12, Lemma 17 and the SS → Random and Cohen cases of Proposition 30(3). Not the Sacks case or the fin×fin-like hypothesis.
 - `MAD/ShelahSteprans`: `SetIdeal.FinPositive` requires one **whole** block disjoint from any given small set. Finite packing in `ShelahSteprans.select_nat` gives `simultaneous`: one small set contains infinitely many blocks from each of countably many rows. Singletons and `ss_iff_generated` give `SS.tight` and `SS.mad` for infinite AD families.
 - `Forcing/RandomMad`: `Random.finite_cut` → `hitTests_positive` → `simultaneous_small`. For any finite measure and countable list of positive names below a nonzero Boolean condition, one ground small set meets every name infinitely often **below that same condition**. No independence needed. `mad_below_of_ss` rules out a new infinite orthogonal set locally and `ground_mad_of_ss` supplies AD and maximality. `Cohen.preserves_ss_mad` uses the existing tight preservation. No minimality in the extension is asserted.
+
+### Shelah–Steprāns families and open covers of ideals
+
+`MAD/SSHurewicz` proves Definition 21's selection criteria and Proposition 22 of [Brendle–Guzmán–Hrušák–Raghavan](https://arxiv.org/pdf/2206.14936#page=9). Disjoint finite supports give columns: for each ideal member one fixed column eventually misses it. Only the first n+1 columns are needed in row n.
+
+`MAD/IdealCovers` uses arbitrary ambient open covers of the actual Cantor subspace of ideal codes. `SetIdeal.selectCodes_iff` tests one finite selection along prescribed sets of rows. For proper ideals this gives Menger and Hurewicz equivalences; the latter also has the eventual pointwise formulation. `SS.hurewiczCodes` applies it to infinite AD families. The compactness argument adapts [Chodounský–Repovš–Zdomskyy](https://arxiv.org/pdf/1401.2283#page=3) in the ideal rather than dual filter convention. These statements do not identify a selection predicate with a forcing conclusion by definition.
 
 ### Functions, spectrum and topology
 

@@ -1,11 +1,4 @@
-✔ [2828/2859] Built InfinitaryCombinatorics.Forcing.OrderProjection (1.6s)
-✔ [2838/2862] Built InfinitaryCombinatorics.Forcing.RelativeBasis (2.2s)
-✔ [2842/2961] Built InfinitaryCombinatorics.Forcing.RandomMad (2.7s)
-✔ [2845/2961] Built InfinitaryCombinatorics.Forcing.ProductProjection (1.0s)
-✔ [2855/2961] Built InfinitaryCombinatorics.Forcing.ProductReading (1.8s)
-✔ [2882/2961] Built InfinitaryCombinatorics.Forcing.RelativeLimit (1.9s)
-✔ [2902/2986] Built InfinitaryCombinatorics.Forcing.CohenRelative (2.0s)
-ℹ [2988/3102] Replayed Formalizations.A1.Check
+ℹ [3002/3104] Replayed Formalizations.A1.Check
 info: Formalizations/A1/Check.lean:91:0: 'InfinitaryCombinatorics.Formalizations.A1.cantorPair_closedForm' depends on axioms: [propext, Quot.sound]
 info: Formalizations/A1/Check.lean:92:0: 'InfinitaryCombinatorics.Formalizations.A1.countable_convex_partition' depends on axioms: [propext,
  Classical.choice,
@@ -26,6 +19,7 @@ info: Formalizations/A1/Check.lean:97:0: 'InfinitaryCombinatorics.Formalizations
 info: Formalizations/A1/Check.lean:98:0: 'InfinitaryCombinatorics.Formalizations.A1.KA_implies_KAomegaOne' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-✔ [3100/3102] Built InfinitaryCombinatorics.Forcing.RelativeIteration (2.0s)
-✔ [3101/3102] Built InfinitaryCombinatorics (1.9s)
-Build completed successfully (3102 jobs).
+✔ [3101/3104] Built InfinitaryCombinatorics.MAD.SSHurewicz (1.9s)
+✔ [3102/3104] Built InfinitaryCombinatorics.MAD.IdealCovers (2.4s)
+✔ [3103/3104] Built InfinitaryCombinatorics (2.8s)
+Build completed successfully (3104 jobs).
