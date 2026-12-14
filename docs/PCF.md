@@ -868,6 +868,22 @@ Theorem 7.1。设 |I| < min a，A = range a 为正则区间；
 为得到严格的基数界，再利用谱中实际存在最大元，将整个谱注入长度严格小于 ord(κ⁺⁴) 的初段。
 不设 CH、SSH、幂集上界或 |pcf(A)| < min A。
 
+### 四次后继的基数算术应用
+
+`FourthSuccessor` 形式化 Abraham–Magidor, [Cardinal Arithmetic](https://www.winterschool.eu/files/3-Cardinal_Arithmetic.pdf#page=68),
+Theorems 7.2–7.3。以下 κ⁺⁴ 的下标均指其初始序数。
+
+* `full_aleph_interval` 取 (κ,ℵ_δ) 中的**所有**正则基数；并非只取后继基数。
+  `fixedSets_fourth` 对奇异 |X| = ℵ_δ、ℵ₀ ≤ κ、|δ| ≤ κ < |X|，
+  给出 cof([X]^κ,⊆) < ℵ_(κ⁺⁴)，其中集合大小恰为 κ。
+  `aleph_fourth_cof` 即 κ = |δ| 的原式，不含连续统大小假设。
+* `power_fourth_iff`：对任何 ℵ₀ ≤ θ ≤ κ，|X|^θ < ℵ_(κ⁺⁴) 当且仅当 κ^θ < ℵ_(κ⁺⁴)。
+  `aleph_fourth_power` 由极限 δ 及 |δ|^cf(δ) < ℵ_δ 直接推出 (ℵ_δ)^cf(δ) < ℵ_(|δ|⁺⁴)；
+  `aleph_fourth_strong_limit` 给非不动点奇异强极限的幂集版本。
+* `aleph_omega_fourth_cof` 无条件给 cof([ℵ_ω]^ω,⊆) < ℵ_(ω₄)；
+  `aleph_omega_fourth_power_iff` 给 (ℵ_ω)^ω < ℵ_(ω₄) 当且仅当 2^ω < ℵ_(ω₄)。
+  不把前者与含有连续统项的后者混同。
+
 ## 尾序尺度
 
 [ScalePoints](../InfinitaryCombinatorics/PCF/ScalePoints.lean) 在同一 universe 内分开尺度长度 X、坐标 I 和正规基数族 a。这里的比较是最终逐点严格小于。尺度要求每个截面都被某项最终严格支配。通常取 I 为奇异基数 κ 的共尾度，X 为 κ⁺。定理逐一列出对这些参数用到的条件。

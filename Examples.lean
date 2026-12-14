@@ -1461,6 +1461,19 @@ example {I : Type w} {a : I → Cardinal.{w}} (hi : #I = ℵ₀)
 
 end IntervalSizeExample
 
+section FourthSuccessorExample
+open PCF
+universe w
+
+example (h : (2 : Cardinal.{w}) ^ ℵ₀ < ℵ_ Ordinal.omega0) :
+    (ℵ_ Ordinal.omega0.{w}) ^ ℵ₀ < ℵ_ (Ordinal.omega (4 : Ordinal.{w})) := by
+  have h' := aleph_omega_fourth_cof.{w}
+  rw [fixedSets_cof_eq_power (le_refl ℵ₀) (by simp) (by simpa only [Point,mk_ord_toType] using h),
+    Point,mk_ord_toType] at h'
+  exact h'
+
+end FourthSuccessorExample
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w
