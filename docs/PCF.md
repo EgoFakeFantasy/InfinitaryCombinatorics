@@ -727,6 +727,10 @@ F : 𝒫(κ) × κ → κ，都有一条 p 满足 F(p ↾ s 的值域, p(s)) < p
 `ApproachIdeal` 按 [Shelah, Sh:420, Definition 1.1 与 Observation 1.2](https://shelah.logic.at/files/198290/420.pdf#page=3) 处理每层少于 κ 个子集、点下序型严格小于该点的共尾列。`SmallLevels.fill` 使 club 上的供应扩展到所需的全部奇异极限点；`SmallLevels.single` 先按原行的序型作共尾抽稀，再统一编码，得到单列、最小序型的定义。
 `shelahSmall_iff` 在任意不可数正则 κ 上保留另一个必要条件：集合内的正则点必须非驻。`shelahSmall_succ_iff` 说明在无限基数的后继这个条件自动成立。`stationary_shelahSmall` 把驻集构造直接送入上述原定义。
 
+### 以破纪录的前缀编码构造相干行
+
+`RecordPrefixes` 给 [Shelah, Sh:420, Claim 1.3(1)](https://shelah.logic.at/files/198290/420.pdf#page=3) 的后继点部分提供一种直接构造。先将清单中的每个有界集编码到严格高于它的后继点，且编码只依赖于该集合，而不依赖它在清单上出现的位置。沿共尾列保留前缀编码首次超过此前所有值的那些点：`PrefixCode.records_cut` 说明当前记录值就能确定此前的整行。`successorRows_of_list` 一次构造所有相干行，并在同一 club 上为原清单的每个可逼近点保留共尾性和最小序型。这里的行尚未取闭包，不要求在聚点处也相干。
+
 ## 尾序尺度
 
 [ScalePoints](../InfinitaryCombinatorics/PCF/ScalePoints.lean) 在同一 universe 内分开尺度长度 X、坐标 I 和正规基数族 a。这里的比较是最终逐点严格小于。尺度要求每个截面都被某项最终严格支配。通常取 I 为奇异基数 κ 的共尾度，X 为 κ⁺。定理逐一列出对这些参数用到的条件。

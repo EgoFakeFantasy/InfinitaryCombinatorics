@@ -1144,6 +1144,22 @@ example (hc : χ.IsRegular) (hk : κ.IsRegular) (hl : Order.succ χ < κ) :
 
 end ApproachIdealExample
 
+section RecordPrefixesExample
+open PCF
+universe w
+variable {κ : Cardinal.{w}}
+
+example (hk : κ.IsRegular) (hu : ℵ₀ < κ)
+    {L : Point κ → Set (Point κ)} (hL : ∀ i, BddAbove (L i)) :
+    ∃ R, SuccessorRows R ∧ ∃ D, IsClub D ∧ ∀ z ∈ D, Approachable L z →
+      ∀ y < z, ∃ x ∈ R z, y < x ∧ R x = R z ∩ Iio x := by
+  obtain ⟨R,hr,D,hd,h⟩ := successorRows_of_list hk hu hL
+  refine ⟨R,hr,D,hd,fun z hz ha y hy => ?_⟩
+  obtain ⟨x,hx,hlt,_⟩ := (h z hz ha).1.2 y hy
+  exact ⟨x,hx,hlt,(hr.2 z x hx).2⟩
+
+end RecordPrefixesExample
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w
