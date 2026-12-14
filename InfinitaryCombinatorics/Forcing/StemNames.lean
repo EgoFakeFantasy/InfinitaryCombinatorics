@@ -1,5 +1,5 @@
 import InfinitaryCombinatorics.Forcing.Stem
-import InfinitaryCombinatorics.Forcing.Reading
+import InfinitaryCombinatorics.Forcing.PrefixNames
 import InfinitaryCombinatorics.Forcing.TailValue
 
 /-! Reading the union of the generic stems as a total Baire name.
@@ -18,33 +18,16 @@ theorem decides {p : Poset R} {n : ℕ} (hn : n < len p) :
     cone p ≤ generic R n (digit p n hn) :=
   le_iSup_of_le p (le_iSup_of_le hn (le_iSup_of_le rfl le_rfl))
 
-theorem read {p : Poset R} {n a : ℕ} (h : cone p ⊓ generic R n a ≠ ⊥) :
-    ∃ q ≤ p, ∃ hn : n < len q, digit q n hn = a := by
-  unfold generic at h
-  obtain ⟨t,h⟩ := positive_inf_join h
-  obtain ⟨ht,h⟩ := positive_inf_join h
-  obtain ⟨e,h⟩ := positive_inf_join h
-  obtain ⟨q,qp,qt⟩ := cone_compat.mp h
-  exact ⟨q,qp,ht.trans_le qt.1,(qt.2.2.1 _ ht _).trans e⟩
+theorem stable : PrefixNames.EndExtends (D := fun _ => ℕ) (len (R := R)) digit := by
+  intro p q l
+  exact ⟨l.1,l.2.2.1⟩
 
-theorem Free.partition (free : Free R) : PartitionName (generic R) := by
-  constructor
-  · intro n
-    apply top_unique
-    apply Heyting.Regular.coe_le_coe.mp
-    intro p _
-    apply cone_le.mp
-    refine cone_le_iSup_iff.mpr (fun q _ => ?_)
-    obtain ⟨t,l,ht⟩ := free.lengthen q n
-    exact ⟨t,l,_,decides ht⟩
-  intro n a b ne
-  by_contra pos
-  unfold generic at pos
-  obtain ⟨p,pos⟩ := positive_inf_join pos
-  obtain ⟨hp,pos⟩ := positive_inf_join pos
-  obtain ⟨e,pos⟩ := positive_inf_join pos
-  obtain ⟨q,qp,hq,f⟩ := read (p := p) (a := a) (n := n) (ne_of_eq_of_ne (inf_comm _ _) pos)
-  exact ne (f.symm.trans ((qp.2.2.1 _ hp hq).trans e))
+theorem read {p : Poset R} {n a : ℕ} (h : cone p ⊓ generic R n a ≠ ⊥) :
+    ∃ q ≤ p, ∃ hn : n < len q, digit q n hn = a :=
+  PrefixNames.read (len (R := R)) digit stable h
+
+theorem Free.partition (free : Free R) : PartitionName (generic R) :=
+  PrefixNames.partition (len (R := R)) digit stable free.lengthen
 
 theorem forces_req {p : Poset R} {f : ℕ → ℕ} (hf : f ∈ req p) {n : ℕ}
     (l : len p ≤ n) (b : ℕ) (bad : ¬ R (f n) b) : cone p ≤ (generic R n b)ᶜ := by

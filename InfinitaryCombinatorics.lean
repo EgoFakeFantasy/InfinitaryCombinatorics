@@ -12,6 +12,7 @@ import InfinitaryCombinatorics.MAD.Abundance
 import InfinitaryCombinatorics.MAD.Psi
 import InfinitaryCombinatorics.Forcing.Closed
 import InfinitaryCombinatorics.Forcing.CohenLocalization
+import InfinitaryCombinatorics.Forcing.CenteredCapture
 import InfinitaryCombinatorics.Forcing.CohenSeparation
 import InfinitaryCombinatorics.Forcing.Iteration
 import InfinitaryCombinatorics.Forcing.EDPreservation
