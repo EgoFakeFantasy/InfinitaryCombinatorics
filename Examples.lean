@@ -837,6 +837,21 @@ example {I : Type*} {J : PcfProject.Ideal I} {ζ : Ordinal} {θ : Cardinal}
 
 end StationaryExactExample
 
+section StrongStarExample
+open PCF PCF.OrdinalProduct
+universe w
+
+example {I : Type w} {J : PcfProject.Ideal I} {θ κ : Cardinal.{w}}
+    {f : PCF.Point κ → I → Ordinal.{w}} (hf : OrdinalProduct.Increasing J f)
+    (ht : θ.IsRegular) (hl : κ.IsRegular) (hi : #I < θ) (h : θ ≤ κ)
+    (hg : Order.succ #I < κ) :
+    (Star J f θ ↔ BoundingProjection J f θ) ∧
+    (BoundingProjection J f θ ↔ ∃ g, ExactUpper J f g ∧ J.Eventually fun i => θ ≤ (g i).cof) := by
+  have hc : Order.cof (PCF.Point κ) = κ := (Ordinal.cof_toType _).trans hl.cof_ord
+  exact star_iff_bounding_projection hf ht hi (h.trans_eq hc.symm) (hg.trans_eq hc.symm)
+
+end StrongStarExample
+
 section SimultaneousReduction
 open PCF PcfProject
 universe w₁₅

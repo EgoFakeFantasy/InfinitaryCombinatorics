@@ -80,7 +80,8 @@ private theorem small_range {Y : Type u} (d : Y → Ordinal.{u}) (h : #Y < κ) :
   rw [Cardinal.lift_id'.{u,u+1}] at hm
   exact hm.trans_lt (lift_lt.mpr h)
 
-private theorem small_insert (hk : ℵ₀ ≤ κ) {S : Set Ordinal.{u}}
+/-- Adjoining a ceiling preserves the strict grid-size bound. -/
+theorem small_insert (hk : ℵ₀ ≤ κ) {S : Set Ordinal.{u}}
     (hs : #S < lift.{u+1} κ) (a : Ordinal.{u}) :
     #(insert a S : Set Ordinal.{u}) < lift.{u+1} κ := by
   have hi : ℵ₀ ≤ lift.{u+1} κ := by

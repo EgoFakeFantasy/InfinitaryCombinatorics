@@ -296,6 +296,20 @@ Eisworth《The Pseudopower Dichotomy》定理 3.3.1：`EventuallyGammaClosed.upg
 再接 `Projects.good`。这里无需假定 ζ 正则；有限坐标另由
 `Increasing.good_finite` 逐一处理非小单点，包含 θ = ℵ₀ 的边界。
 
+### 强增、任意共尾子列与投影
+
+[Abraham–Magidor, *Cardinal Arithmetic*, §2](https://www.winterschool.eu/files/3-Cardinal_Arithmetic.pdf#page=14)。
+`OrdinalProduct.StronglyIncreasing` 依 Definition 2.4 为每行选一个固定小集，
+一对行只排掉这两行的小集；`FreeEarlier` 是只能排后行的更强版本（2.5）。
+`strong_iff_exact` 和 `strong_iff_interleaved` 处理 2.6 的三个等价条件：
+长度为正则 θ > |I| 时，存在同长度强增子列、存在模理想几乎处处共尾度
+等于 θ 的精确上界、与逐点递增列共尾交错。这里不要求 θ > |I|⁺。
+`BoundingProjection` 按 2.10 仅要求坐标上确界模 J 严格控制各行；
+`projects_iff_sup` 证明它与处处严格控制、原全定义网格等价。
+`Star.boundingProjection` 是 2.12。对全列共尾度 λ > |I|⁺ 及正则 |I| < θ ≤ λ，
+`star_iff_bounding_projection` 给出 2.15：每个共尾集可抽取序型 θ 的强增列、
+模理想投影性质、存在模理想几乎处处共尾度至少 θ 的精确上界，三者等价。
+
 ## cov–pp 定理
 
 令 λ = |X|。`covSize X κ θ σ` 表示 cov(λ,κ⁺,θ⁺,σ)。覆盖族成员大小至多 κ，每个大小至多 θ 的目标集都包含于少于 σ 个成员的并。对于 ℵ₀ < σ ≤ θ ≤ κ < λ 且 σ 正则，[CovPP](../InfinitaryCombinatorics/PCF/CovPP.lean) 的 `cov_pp` 证明
