@@ -58,8 +58,9 @@ theorem refine_trans {B : M.Domain} (a : Refines_d M L K) (b : Refines_d M K B) 
     obtain_dep ⟨t, P, tp, tv, qp⟩ := a.2 v Q vq
     exact ⟨t, P, tp, go tv vz, go rq qp⟩
 
-theorem run_exists (hw : M.IsOmega ω) (pos : Poset_d pairs ω A T S)
-    (closed : Closed (M := M) A S N) (inj : M.IsSetInjectionFromTo pairs J N ω)
+theorem run_of_choices (hw : M.IsOmega ω) (pos : Poset_d pairs ω A T S)
+    (pickLabel : ∀ i, M.mem i ω → ∀ L, Front_d pairs ω A N L →
+      ∀ w, BranchAt_d pairs ω L w → ∃ y, Choose_d pairs ω A T N J i L w y)
     (hp : M.mem p A) (pn : M.mem p N) :
     ∃ X H, Run pairs ω A T N J X H p := by
   obtain_dep ⟨W, prod⟩ := ZF.exists_cartesianProduct zf pairs S A
@@ -104,8 +105,9 @@ theorem run_exists (hw : M.IsOmega ω) (pos : Poset_d pairs ω A T S)
     readₛ advance_sat_l pairs Z.1 (((ρ.push i).push L).push K)
       (.bound 6) (.bound 5) (.bound 4) (.bound 3) (.bound 2) (.bound 1) .newest
   obtain_dep ⟨H, fn, initial, steps⟩ := ZFC.indexed_choice_l pairs Z φ ρ hw base (by
-    intro i L _ hl
-    obtain_dep ⟨K, sub, good, step⟩ := advance Z hw pos closed inj ((valid L).mp hl).2 i prod
+    intro i L hi hl
+    obtain_dep ⟨K, sub, good, step⟩ := advance_of_choices Z hw pos ((valid L).mp hl).2 i
+      (pickLabel i hi L ((valid L).mp hl).2) prod
     exact ⟨K, (valid K).mpr ⟨sub, good⟩, (read i L K).mpr step⟩)
   have step i j L K ij il jk := (read i L K).mp (steps i j L K ij il jk)
   let χ : BinarySchema 0 := { code := closedₛ refines_m (.bound 1) .newest }
@@ -117,6 +119,13 @@ theorem run_exists (hw : M.IsOmega ω) (pos : Poset_d pairs ω A T S)
   exact ⟨X, H, fn, fun _ L il => ((valid L).mp (fn.output_mem_of_pairMember il)).2,
     fun e he => ⟨L₀, t, initial e he, start⟩, step,
     fun i j L K ij il jk => (rel L K).mp (chain i j L K ij il jk)⟩
+
+theorem run_exists (hw : M.IsOmega ω) (pos : Poset_d pairs ω A T S)
+    (closed : Closed (M := M) A S N) (inj : M.IsSetInjectionFromTo pairs J N ω)
+    (hp : M.mem p A) (pn : M.mem p N) :
+    ∃ X H, Run pairs ω A T N J X H p := by
+  exact run_of_choices Z hw pos
+    (fun i _ _ front _ branch => branch_choice Z hw pos closed inj front i branch) hp pn
 
 end Miller
 

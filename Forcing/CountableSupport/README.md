@@ -200,3 +200,13 @@ Under CH, `Mathias.omega_two_reaping` gives 𝔟 = 𝔰 = 𝔡 = 𝔯 = 𝔠 = �
 [MillerLimits](MillerLimits.lean) specializes this to countable-support iterations of proper orders at any length of uncountable ground cofinality. By `omega_tests_iff`, preservation is equivalent to preservation at every cut α + ω below the length. Under CH at length ω₂, `Miller.values_of_omega_tests` gives 𝔟 = 𝔰 = 𝔯 = ℵ₁ and 𝔡 = 𝔠 = ℵ₂ **assuming** these tests for the old reals and old infinite subsets of ω. Preservation at the countable-cofinality cuts remains to be proved.
 
 [MillerLimits](MillerLimits.lean) 适用于地模型中长度共尾数不可数的 proper 可数支撑迭代。`omega_tests_iff` 证明保持性等价于每个严格前段 α + ω 上的保持性。CH 地模型上长度 ω₂ 的 `Miller.values_of_omega_tests` **以旧实数和旧无限子集在这些前段通过检验为条件**，给出 𝔟 = 𝔰 = 𝔯 = ℵ₁ 与 𝔡 = 𝔠 = ℵ₂。可数共尾阶段的保持仍需证明。
+
+## Old splitters after one Miller step / 单步 Miller 后的旧分裂族
+
+[MillerTasks](MillerTasks.lean) reuses the fronts of the properness proof for local requirements. [MillerOptions](MillerOptions.lean) closes a countable collection of conditions under cones and positive decisions above any given bound. One ground real splits all the resulting sets of possible points. [MillerSplit](MillerSplit.lean) fuses decisions of both colours. [MillerSplitter](MillerSplitter.lean) applies atomic truth to an arbitrary name in the extension.
+
+[MillerTasks](MillerTasks.lean) 将 proper 性证明的前沿用于局部要求。[MillerOptions](MillerOptions.lean) 使可数条件族对取锥和任意界以上的正向决定封闭。一个地模型实数同时分裂由此得到的所有可能取值集。[MillerSplit](MillerSplit.lean) 融合两种颜色的决定。[MillerSplitter](MillerSplitter.lean) 将原子真值定理用于扩张中的任意名称。
+
+`Miller.old_splitters` proves that the ground power set of ω splits every infinite subset of ω in a single Miller extension, without CH. Under ground CH, `Miller.omega_one_split` gives 𝔰 = ℵ₁ in this extension. Preservation of a particular older family across further steps requires a separate argument.
+
+`Miller.old_splitters` 证明单步 Miller 扩张中每个无限自然数集都被地模型中的某个集合分裂，无需 CH。地模型满足 CH 时，`Miller.omega_one_split` 给出该扩张中的 𝔰 = ℵ₁。继续迭代时需要单独证明指定的更早分裂族得到保持。
