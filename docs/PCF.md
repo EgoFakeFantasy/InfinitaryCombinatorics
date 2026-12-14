@@ -912,6 +912,22 @@ Theorems 7.2–7.3。以下 κ⁺⁴ 的下标均指其初始序数。
 有限指标情形单独在非小单点上比较。此处截取的是两两不同数，不是
 原理想下的真共尾度，也不要求截取后的每个序数都是极限序数。
 
+### 可变预算的正集盒覆盖
+
+`ProductBoxes` 给出 Abraham–Magidor《Cardinal Arithmetic》8.14–8.18。
+设 σ 正则，|I| < σ ≤ θ < |X|，对每个 r < σ 有 r^|I| < σ。
+若 T_J(A) = |X| 且每个因子 Aᵢ 都有大小至多 |Aᵢ| 的 θ 块覆盖
+（每个大小 ≤ θ 的目标只用 < σ 块），则 `product_boxes`
+为 X 上同样的目标给出块大小至多 θ^|I| 的覆盖。每次先固定目标，
+再用 σ 的正则性统一此次的局部预算；不要求一个全局 r < σ。
+这里 J 只需是真理想，不要求可数完备；各因子不需要正则。
+
+在 θ^|I| = θ 时，`covSize_of_disagreement` 证明
+cov(|X|, θ⁺, θ⁺, σ) = |X|，对应原书的 |X|⟨σ,θ⟩；
+`cover_iff_exact_size` 把目标和块都改写为大小恰为 θ。
+若还有 2^θ ≤ |X|，`exact_of_disagreement` 才进一步给出精确并。
+原 `box_cover` 与 `CoverBound.trim` 现在是通用预算版的推论，旧签名不变。
+
 ## 尾序尺度
 
 [ScalePoints](../InfinitaryCombinatorics/PCF/ScalePoints.lean) 在同一 universe 内分开尺度长度 X、坐标 I 和正规基数族 a。这里的比较是最终逐点严格小于。尺度要求每个截面都被某项最终严格支配。通常取 I 为奇异基数 κ 的共尾度，X 为 κ⁺。定理逐一列出对这些参数用到的条件。

@@ -1504,6 +1504,24 @@ example {I : Type w} {a : I → Cardinal.{w}} {J : Ideal I} {τ L σ : Cardinal.
 
 end DisagreementCutExample
 
+section ProductBoxesExample
+open PCF PcfProject
+universe w
+
+example {I X : Type w} {A : I → Type w} {J : Ideal I} {σ θ : Cardinal.{w}}
+    (hj : J.IsProper) (hs : σ.IsRegular) (hi : #I < σ) (ht : σ ≤ θ)
+    (hpow : ∀ r < σ, r ^ #I < σ) (hθ : θ ^ #I = θ) (hl : θ < #X)
+    (he : disagreementNumber J A = #X)
+    (hc : ∀ i, covSize (A i) θ θ σ = #(A i)) :
+    ∃ P : Set (Set X), #P ≤ #X ∧ (∀ C ∈ P, #C = θ) ∧
+      ∀ S : Set X, #S = θ → ∃ F ⊆ P, #F < σ ∧ S ⊆ ⋃₀ F := by
+  apply (cover_iff_exact_size (hs.aleph0_le.trans ht) hl.le).mp
+  have h := product_boxes hj hs hi ht hpow hl he (fun i =>
+    CoverBound.enlarge (covSize_spec le_rfl (one_lt_aleph0.trans_le hs.aleph0_le)).1 (hc i).le)
+  rwa [hθ] at h
+
+end ProductBoxesExample
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w

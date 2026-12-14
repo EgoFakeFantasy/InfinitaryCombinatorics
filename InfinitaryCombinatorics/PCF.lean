@@ -61,6 +61,7 @@ import InfinitaryCombinatorics.PCF.IntervalSize
 import InfinitaryCombinatorics.PCF.FourthSuccessor
 import InfinitaryCombinatorics.PCF.SeparatedProducts
 import InfinitaryCombinatorics.PCF.DisagreementCut
+import InfinitaryCombinatorics.PCF.ProductBoxes
 import InfinitaryCombinatorics.PCF.GammaInaccessibility
 import InfinitaryCombinatorics.PCF.StrictCovPP
 import InfinitaryCombinatorics.PCF.StrictCoverSpectrum

@@ -193,6 +193,18 @@ theorem disagreementNumber_finite_cut {A : I → Type u} (hj : J.IsProper)
   exact J.subset_small (complete_aleph0 J hi B hh)
     (fun i h => mem_iUnion.mpr ⟨i,rfl,h⟩)
 
+/-- Realize arbitrary factors as initial segments of one larger product. -/
+theorem coordinate_segments (A : I → Type u) :
+    ∃ r : I → Cardinal.{u}, ∃ g : Section r, ∀ i, #(Iio (g i)) = #(A i) := by
+  let r (i) := Order.succ #(A i)
+  have ho (i) : (#(A i)).ord < Ordinal.type (α := Point (r i)) (· < ·) :=
+    (ord_lt_ord.mpr (Order.lt_succ _)).trans_eq (Ordinal.type_toType _).symm
+  let g : Section r := fun i => Ordinal.enum (· < ·) ⟨_,ho i⟩
+  have hg (i) : #(Iio (g i)) = #(A i) := by
+    exact (Ordinal.card_typein (α := (r i).ord.ToType) (r := LT.lt) (g i)).symm.trans
+      ((congrArg Ordinal.card (Ordinal.typein_enum (α := (r i).ord.ToType) LT.lt (ho i))).trans (card_ord _))
+  exact ⟨r,g,hg⟩
+
 /-- A prescribed value between the power-set threshold and T is the
 exact disagreement number on nonempty initial cardinals, coordinatewise
 no larger than the given factors. No regularity of the value is used. -/
@@ -209,13 +221,7 @@ theorem exists_disagreement_cut {A : I → Type u} (hj : J.IsProper)
   rcases lt_or_ge #I ℵ₀ with hi|hi
   · exact ⟨_,fun i => ⟨lt_min hp (ha i),min_le_right _ _⟩,
       disagreementNumber_finite_cut hj hi ha hp hl⟩
-  let r (i) := Order.succ #(A i)
-  have ho (i) : (#(A i)).ord < Ordinal.type (α := Point (r i)) (· < ·) :=
-    (ord_lt_ord.mpr (Order.lt_succ _)).trans_eq (Ordinal.type_toType _).symm
-  let g : Section r := fun i => Ordinal.enum (· < ·) ⟨_,ho i⟩
-  have hg (i) : #(Iio (g i)) = #(A i) := by
-    exact (Ordinal.card_typein (α := (r i).ord.ToType) (r := LT.lt) (g i)).symm.trans
-      ((congrArg Ordinal.card (Ordinal.typein_enum (α := (r i).ord.ToType) LT.lt (ho i))).trans (card_ord _))
+  obtain ⟨r,g,hg⟩ := coordinate_segments A
   have hn (i) := nonempty_coe_sort.mp (mk_ne_zero_iff.mp ((ha i).trans_eq (hg i).symm).ne')
   obtain ⟨b,hb,he⟩ := cut_segments hj hc hu hi hn hL
     (hl.trans_eq (disagreementNumber_congr hj (fun i => (hg i).symm)))
