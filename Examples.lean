@@ -316,6 +316,30 @@ example {I : Type} {A : Set (Set ℕ)} (ha : R0.AlmostDisjoint A) (h : SS A)
 
 end SSConsumers
 
+section SSExtensionConsumers
+open SetIdeal MADTheory Invariants Forcing MeasureTheory
+
+example {A F : Set (Set ℕ)} (small : #A < pseudoIntersectionNumber)
+    (h : FinPositive (generatedIdeal A) F) :
+    ∃ Y ⊆ F, Y.Infinite ∧ (⋃₀ Y).Infinite ∧ (⋃₀ Y) ∈ Orthogonal A :=
+  ss_escape small h
+
+example {A : Set (Set ℕ)} (h : pseudoIntersectionNumber = 𝔠)
+    (ha : R0.AlmostDisjoint A) (hc : #A < 𝔠) :
+    ∃ D, A ⊆ D ∧ #D = 𝔠 ∧ CompletelySeparable D ∧ SS D ∧ Tight D := by
+  obtain ⟨D,sub,mad,card,sep,ss,_⟩ := ss_extension h ha hc
+  exact ⟨D,sub,card,sep,ss,ss.tight mad.1⟩
+
+example {X : Type} [MeasurableSpace X] (μ : Measure X) [IsFiniteMeasure μ]
+    {A : Set (Set ℕ)} (h : pseudoIntersectionNumber = 𝔠)
+    (ha : R0.AlmostDisjoint A) (hc : #A < 𝔠) :
+    ∃ D, A ⊆ D ∧ MAD D ∧ ∀ v : ℕ → Completion (Forcing.Random.Poset μ),
+      InfiniteName v → (⨅ a : D, finiteOn v a.val) = ⊥ := by
+  obtain ⟨D,sub,mad,_,_,ss,_⟩ := ss_extension h ha hc
+  exact ⟨D,sub,mad,fun _ hv => Forcing.Random.preserves_mad ss hv⟩
+
+end SSExtensionConsumers
+
 section MadKatetovConsumers
 open SetIdeal PcfProject.Ideal MADTheory
 

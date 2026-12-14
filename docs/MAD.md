@@ -25,6 +25,10 @@
 - `MAD/ShelahSteprans`：`SetIdeal.FinPositive` 要求对每个小集有一整块与之不交。`ShelahSteprans.select_nat` 的有限打包给出 `simultaneous`，即对任意可数多行，**同一**小集逐行包含无穷多块。经单点块与 `ss_iff_generated` 得到 `SS.tight`、`SS.mad`（还需无穷 AD）。
 - `Forcing/RandomMad`：`Random.finite_cut` → `hitTests_positive` → `simultaneous_small`。对任意有限测度、非零布尔条件及可数多正集名字，找同一旧小集，在原条件下与各名字交无穷；不要求独立性。`mad_below_of_ss` 排除任何条件下的新正交无穷集，`ground_mad_of_ss` 同时给出 AD 与极大性。`Cohen.preserves_ss_mad` 复用 tight 保持。均不声明新模型中的最小基数。
 
+### 从指定的 AD 族扩张到 Shelah–Steprāns MAD
+
+`MAD/ShelahStepransExtension.lean`：[Brendle–Guzmán–Hrušák–Raghavan 命题 45](https://arxiv.org/pdf/2206.14936#page=15)。`ss_escape` 把有限集提升的正族无重复枚举；避开每个旧成员的块指标构成中心族，故 < 𝔭 个约束时可选无穷多个不同块，其整并与所有旧成员几乎不交。`ss_extension` 在 𝔭=𝔠 下扩张任意大小 < 𝔠 的无限 AD 族。每个正块族都有一个实际成员包含其中无穷多块且不超出其并，故同一 MAD 完全可分、大小为 𝔠。例子直接接入 Random 保持；不据此声称 raving。
+
 ### MAD 理想在 Katětov 序中的位置
 
 - `MAD/FiniteSquare`：[Kwela，命题 2.5(b)、2.6 的 Fin² 项](https://mat.ug.edu.pl/~akwela/papers/Unboring_ideals.pdf#page=5)。Fin² 是只有有限多个无穷截面的集合组成的理想。对可数底集上的真理想 J，Fin² ≤K J、Fin² ≤KB J、Fin² ⊑ J 和 J 不是弱 P 理想等价。`CopyBelow I J` 用双射把 I 的小集拉回为 J 的小集，不要求反方向。[Brendle 等，引理 9、10](https://arxiv.org/pdf/2206.14936#page=4)：Fin² 是 SS，SS 沿 ≤K 向上传递。
@@ -111,6 +115,10 @@ For proper ideals containing Fin, raving implies both Shelah–Steprāns and str
 `MAD/StrongTightBounds` and `MAD/StrongTightExtension` treat [BGHR](https://arxiv.org/pdf/2206.14936#page=13), Proposition 39, Lemma 46 and Proposition 47. A strongly tight MAD has size at least 𝔡: use last traces for finite unions of parents and remove both finite errors and infinite-trace exceptions by late tests. For the extension step first thin the rows with finite multiplicity. Below 𝔟 each old member has finitely many exceptional rows and the remaining last intersection points are simultaneously bounded modulo finite. Choosing above that bound and the row index gives an infinite orthogonal selector.
 
 Thus under 𝔟 = 𝔠 every infinite AD seed of size < 𝔠 extends to a continuum-sized strongly tight, completely separable MAD. Each strong test has an actual family member as witness inside the union of the rows. The stated 𝔭 threshold and 𝔭 = 𝔠 application follow via 𝔭 ≤ 𝔱 ≤ 𝔥 ≤ 𝔟. This is not an existence claim for raving families.
+
+### Extending a prescribed family to a Shelah–Steprāns MAD
+
+`MAD/ShelahStepransExtension.lean`: [Brendle–Guzmán–Hrušák–Raghavan, Proposition 45](https://arxiv.org/pdf/2206.14936#page=15). In `ss_escape` enumerate a positive family in the finite-set lift without repetitions. The sets of indices avoiding each old member are centered, so below 𝔭 one can select infinitely many distinct blocks whose entire union is orthogonal to every old member. Under 𝔭=𝔠, `ss_extension` extends any infinite AD family of size < 𝔠. For each positive family an actual member contains infinitely many input blocks and lies in their union, yielding complete separability and size 𝔠 for this same MAD. The examples feed it to Random preservation. No raving conclusion is asserted.
 
 ### Functions, spectrum and topology
 
