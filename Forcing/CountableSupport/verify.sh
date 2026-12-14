@@ -19,7 +19,7 @@ trap 'rm -f "$out"/*.olean "$out"/*.olean.* "$out"/*.ir; rmdir "$out"' EXIT
 export LEAN_PATH="$lib:$out"
 for module in SupportBound NamedStep RealTrace Reading CountableSupport CohenCheck \
     CanonicalNames DefinableFactor Presentation DefinableCohen Mathias Miller Intermediate LabelledClub MathiasSteps MathiasProper \
-    MillerCone MillerFront MillerRun MillerFusion MillerProper; do
+    MillerCone MillerFront MillerRun MillerFusion MillerProper RealTables FamilyReading; do
   lean -o "$out/$module.olean" "$module.lean"
 done
 lean Audit.lean

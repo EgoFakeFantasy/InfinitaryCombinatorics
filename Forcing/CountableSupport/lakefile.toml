@@ -6,7 +6,8 @@ name = "CountableSupport"
 roots = ["SupportBound", "NamedStep", "RealTrace", "Reading", "CountableSupport", "CohenCheck",
   "CanonicalNames", "DefinableFactor", "Presentation", "DefinableCohen", "Mathias", "Miller", "Intermediate",
   "LabelledClub", "MathiasSteps", "MathiasProper",
-  "MillerCone", "MillerFront", "MillerRun", "MillerFusion", "MillerProper"]
+  "MillerCone", "MillerFront", "MillerRun", "MillerFusion", "MillerProper",
+  "RealTables", "FamilyReading"]
 
 [[require]]
 name = "YesMetaZFC"

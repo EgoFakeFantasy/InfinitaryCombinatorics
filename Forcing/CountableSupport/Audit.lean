@@ -2,12 +2,15 @@ import CohenCheck
 import DefinableCohen
 import MillerProper
 import MathiasProper
-import Intermediate
+import FamilyReading
 import Lean
 
 open InfinitaryCombinatorics.CountableSupport
 #print axioms rules
 #print axioms read_reals
+#print axioms read_subsets
+#print axioms stage_formula
+#print axioms read_families
 #print axioms iterate
 #print axioms extension
 #print axioms cohen_reading

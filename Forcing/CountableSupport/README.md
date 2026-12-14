@@ -64,6 +64,16 @@ With the reading theorem above, `Reads.union_of_prefixes` identifies the final r
 
 结合上面的读取定理，`Reads.union_of_prefixes` 证明终扩张的实数恰好是所有严格前段扩张的实数之像的并。实数指相应模型内部 ω 的子集，各前段通过上述嵌入在终扩张中比较。
 
+## Small families · 小实数族
+
+[FamilyReading](FamilyReading.lean) proves `read_families` for any countable ground set W. Taking W = ω covers sets of naturals and W = ω × ω covers function graphs. At an ordinal γ of uncountable **ground** cofinality, any internal family of subsets of W of size below the **final** cofinality of γ has all its members in one strict prefix extension. The family as a set can still be new.
+
+[RealTables](RealTables.lean) proves an internal test for membership in a prefix. A ground table on W × P paired with the restricted generic recovers exactly the subsets represented by prefix names. The final model chooses one stage per member using this test and bounds the range by cofinality. No chain condition enters this argument.
+
+[FamilyReading](FamilyReading.lean) 的 `read_families` 适用于任意地模型可数集 W，包括自然数集和自然数对集。设 γ 在**地模型**中的共尾数不可数。若终扩张中一个 W 的子集族的大小小于 γ 在**终扩张**中的共尾数，则存在一个严格前段，其扩张包含该族的每个成员。整个族本身仍可能是新的。
+
+[RealTables](RealTables.lean) 给出前段归属的内部判据。地模型中 W × P 上的表与受限泛型配合，恰好读出前段名称表示的子集。终模型据此为每个成员选取一个阶段，再由共尾数给出共同上界。此论证无需链条件。
+
 ## Verification · 验证
 
 Run `bash verify.sh` here. Set `YESMETA_ROOT` to an existing checkout at the pinned revision to reuse its compiled modules. CI shares the checkout and cache with the Suslin project. [Audit](Audit.lean) checks the transitive axiom dependencies of local declarations.
