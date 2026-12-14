@@ -1962,6 +1962,18 @@ example (ssh : ShelahStrong.{w}) :
   exact ⟨κ,k,D,hκ,he,hs,hw,hc⟩
 end DoubleCutSupportExample
 
+section FinitePcfRowsExample
+open PCF PcfProject
+universe w
+example {I X R : Type w} {a : I → Cardinal.{w}} {S : R → Set I}
+    {b : X → Cardinal.{w}} {L : R → Set X} {τ : Cardinal.{w}}
+    (h : FinitePcfRows a S b L) (hr : ∀ i, (a i).IsRegular)
+    (hR : ℵ₀ ≤ #R) (ha : ∀ i, #R < a i) (U : Set R)
+    (hu : ∀ ν, Possible (fun x : (⋃ r ∈ U, L r) => b x.val) ν → ν ≤ τ) :
+    ∀ θ, OnSupport a (⋃ r ∈ U, S r) θ → θ ≤ τ :=
+  (h.upper_iff hr hR ha U).mpr hu
+end FinitePcfRowsExample
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w
