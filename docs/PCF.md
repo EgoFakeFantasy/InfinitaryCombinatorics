@@ -212,6 +212,17 @@ Eisworth《The Pseudopower Dichotomy》定理 3.3.1：`EventuallyGammaClosed.upg
   但阶梯严格增长以及共尾度等式要求每个坐标都满足。`ExactUpper.mono`、
   `ExactUpper.unique` 处理局部化及唯一性；`UniformLadder.obstructions` 区分上界本身失效和某级阶梯逃逸。
 
+### 可数片上的精确上界拼接
+
+[ExactGluing](../InfinitaryCombinatorics/PCF/ExactGluing.lean) 对应
+[Lambie-Hanson 引理 7.1](https://arxiv.org/pdf/1311.5522#page=19)。
+`OrdinalProduct.glue_exact`：θ 不可数正则，θ < 𝔟 或 𝔡 < θ，原列在并集上模有限严格递增；
+若每片有共尾度逐点为 θ 的精确上界，则有并集的子集 B，几乎包含每一片，且在 B 上仍有这样的精确上界。
+不要求并集是整个 ℕ，甚至无需各片递增。用片间交集上的唯一性拼合，再用同一张对角表同时处理双向交错。
+
+`glue_exact_iff_diagonal`、`diagonal_obstructions` 不预设 θ 与 𝔟、𝔡 的次序。
+固定候选上界若在所有对角集上失效，则有一种障碍在每个对角集上成立，见证行可以随对角集而变。
+
 ## cov–pp 定理
 
 令 λ = |X|。`covSize X κ θ σ` 表示 cov(λ,κ⁺,θ⁺,σ)。覆盖族成员大小至多 κ，每个大小至多 θ 的目标集都包含于少于 σ 个成员的并。对于 ℵ₀ < σ ≤ θ ≤ κ < λ 且 σ 正则，[CovPP](../InfinitaryCombinatorics/PCF/CovPP.lean) 的 `cov_pp` 证明

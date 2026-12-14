@@ -32,4 +32,5 @@ import InfinitaryCombinatorics.PCF.StrictCoverFinite
 import InfinitaryCombinatorics.PCF.SingularScales
 import InfinitaryCombinatorics.PCF.BoundedRepresentation
 import InfinitaryCombinatorics.PCF.LocalExact
+import InfinitaryCombinatorics.PCF.ExactGluing
 import InfinitaryCombinatorics.PCF.RevisedPower

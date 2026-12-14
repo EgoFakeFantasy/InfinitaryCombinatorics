@@ -741,6 +741,25 @@ example (F : TailScale a X) (β : X) [Nonempty (Iio β)] [NoMaxOrder (Iio β)]
     (fun {_ _} h => F.increasing h) hi
 end LocalExactExample
 
+section ExactGluingExample
+open PCF PCF.OrdinalProduct Invariants
+
+example {θ : Cardinal.{0}} (hr : θ.IsRegular) (hω : ℵ₀ < θ)
+    (hb : θ < boundingNumber ∨ dominatingNumber < θ)
+    (A : ℕ → Set ℕ) (ha : ∀ n, (A n).Infinite)
+    (r : Point θ → ℕ → Ordinal.{0})
+    (h : OrdinalProduct.Increasing (onSet (⋃ n, A n)) r)
+    (he : ∀ n, ∃ g, UniformExact (A n) r g θ) :
+    ∃ B : Set ℕ, B.Infinite ∧ B ⊆ ⋃ n, A n ∧ (∀ n, (A n \ B).Finite) ∧
+      ∃ g, UniformExact B r g θ := by
+  obtain ⟨B,hB,hA,hg⟩ := glue_exact hr hω hb h he
+  refine ⟨B,fun hm => ha 0 ?_,hB,hA,hg⟩
+  exact ((hA 0).union hm).subset fun i hi => by
+    by_cases h : i ∈ B
+    · exact Or.inr h
+    exact Or.inl ⟨hi,h⟩
+end ExactGluingExample
+
 section SimultaneousReduction
 open PCF PcfProject
 universe w₁₅
