@@ -3211,6 +3211,15 @@ example {X : Set (ℕ → Bool)} (h : QSet X) :
   ⟨Branch.ad X,Branch.normal_of_gdelta h.2⟩
 
 end PsiQSets
+section PsiRemainder
+open TBE.PsiSpace MADTheory
+
+example {A : Set (Set ℕ)} (h : MAD A) (c : IsConnected (remainder A))
+    (B : Set A) (D : Set ℕ) (p : Partitions B D) (pos : ¬ InIdeal A D) :
+    InIdeal A Dᶜ :=
+  ((no_partitioner_iff_connected h).mp c B D p).resolve_left pos
+
+end PsiRemainder
 section MadConstructions
 open MADTheory Invariants
 
