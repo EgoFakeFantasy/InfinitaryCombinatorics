@@ -346,6 +346,39 @@ example {A B : Set (Set ℕ)} (ha : SS A) (hb : R0.AlmostDisjoint B)
 
 end MadKatetovConsumers
 
+section MadStrongKatetovConsumers
+open SetIdeal MADTheory
+variable {A B : Set (Set ℕ)} {s : Set ℕ}
+
+example (ha : MAD A) (hb : MAD B) (hc : #A < #B) :
+    ¬ Katetov (generatedIdeal A) (generatedIdeal B) :=
+  fun h => hc.not_ge (mad_card_of_katetov ha hb.1.2 h)
+
+example (ha : WeaklyTight A) (hb : MAD B)
+    (h : Katetov (generatedIdeal A) (generatedIdeal B)) :
+    WeaklyTight B ∧ StrongKatetov (generatedIdeal A) (generatedIdeal B) :=
+  ⟨ha.of_katetov hb.1 h,(ha.strong_iff_katetov hb.1.2).mpr h⟩
+
+example (ha : MAD A) (hs : s ∈ dual (generatedIdeal A)) :
+    MAD (traceFamily A s) ∧ Katetov (generatedIdeal (traceFamily A s)) (generatedIdeal A) :=
+  ⟨traceFamily_mad ha (dual_positive ha.1 hs),(traceFamily_dual ha.1 hs).2.katetov⟩
+
+example (hb : MAD B) (hs : ¬ InIdeal B s)
+    (h : Katetov (generatedIdeal A) (generatedIdeal B)) :
+    ∃ t ⊆ s, ¬ InIdeal B t ∧
+      KatetovBlass (generatedIdeal A) (generatedIdeal (traceFamily B t)) :=
+  kb_trace (fun i => inIdeal_of_finite A (finite_singleton i)) hb h hs
+
+example (ha : WeaklyTight A) (hb : MAD B) (hs : ¬ InIdeal B s)
+    (h : Katetov (generatedIdeal A) (generatedIdeal B)) :
+    ∃ t ⊆ s, ¬ InIdeal B t ∧ ∃ u, ¬ InIdeal A u ∧ ∃ e : t ≃ ↥u,
+      ∀ r : Set t, InIdeal (traceFamily B t) r ↔ InIdeal (traceFamily A u) (e '' r) := by
+  obtain ⟨f,hf⟩ := h
+  obtain ⟨t,ht,hp,hq,e,_,he⟩ := ha.equiv_trace hb hf hs
+  exact ⟨t,ht,hp,_,hq,e,he⟩
+
+end MadStrongKatetovConsumers
+
 section MadConstructions
 open MADTheory Invariants
 

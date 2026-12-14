@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-12-14T02:52:14.4395451Z",
+  "checked_at_utc": "2026-12-14T03:10:49.7305654Z",
   "lean_toolchain": "leanprover/lean4:v4.30.0",
   "mathlib_revision": "c5ea00351c28e24afc9f0f84379aa41082b1188f",
   "build": "passed",
@@ -7,9 +7,9 @@
   "unfolded_R0_statements": "passed",
   "formalization_statements": "passed",
   "axiom_audit": "passed",
-  "declarations": 5058,
-  "theorem_constants": 3664,
-  "library_modules": 367,
+  "declarations": 5096,
+  "theorem_constants": 3698,
+  "library_modules": 369,
   "permitted_axioms": [
     "propext",
     "Classical.choice",
@@ -19,11 +19,11 @@
   "whitespace_scan": "passed",
   "module_coverage": "passed",
   "base_import_isolation": "passed",
-  "base_modules": 290,
+  "base_modules": 292,
   "R0_snapshot_hashes": "unchanged",
   "source_hashes": [
     {
-      "sha256": "a341e7041c3ca13c88146b94c97237c51f75b459c740dd8f7311110651b8217a",
+      "sha256": "0954ebbea26f485b1f8911556ea7ec56dc4ceea1fa9f7e66efbedf373d4d2580",
       "path": "Audit.lean"
     },
     {
@@ -31,7 +31,7 @@
       "path": "CheckFormalizations.lean"
     },
     {
-      "sha256": "dcf2fad8e2670e8ca715f16033b20dd2baf2ba1040c163e0a08e382016cc7e47",
+      "sha256": "391238a63cb7b5e0c5977024f95b67e5661e9f95e40829c7b409d9c5f771e8b5",
       "path": "Examples.lean"
     },
     {
@@ -163,7 +163,7 @@
       "path": "Formalizations/Roitman/NonFI.lean"
     },
     {
-      "sha256": "8ba602c85c61bcd956d920a043ed2aae9d5d83b56835226da21915f9a43d09b5",
+      "sha256": "0919dcda50a8105e680ea91624e209eea95ca208d39c85256f0f0ce1bfd5841b",
       "path": "InfinitaryCombinatorics.lean"
     },
     {
@@ -863,6 +863,10 @@
       "path": "InfinitaryCombinatorics/MAD/Katetov.lean"
     },
     {
+      "sha256": "d25e12e9101dfa682f827b55278c6d5edf0c75fa1419bdc9a45e32552b7c2ebd",
+      "path": "InfinitaryCombinatorics/MAD/KatetovRestriction.lean"
+    },
+    {
       "sha256": "5a1c16ebb6141bd67f574d758772914556adf20a5b65646dcf70f60f31bfeea7",
       "path": "InfinitaryCombinatorics/MAD/Modulo.lean"
     },
@@ -905,6 +909,10 @@
     {
       "sha256": "8e68f34c7484364c4e232d62262fbfc4c3552d7cef7adc3b13e1e0c9c69968df",
       "path": "InfinitaryCombinatorics/MAD/Square.lean"
+    },
+    {
+      "sha256": "5ca99a1776d027451a333f47b4c64380b1df62b6a0941864347916543f95ca81",
+      "path": "InfinitaryCombinatorics/MAD/StrongKatetov.lean"
     },
     {
       "sha256": "b4bea91b0b1949466816329a7e09f0be18550a3c7c8fd8efbe08a83bb5a861a0",
