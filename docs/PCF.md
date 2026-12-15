@@ -1509,6 +1509,13 @@ cof([μ]^{≤θ}, ⊆)≤L。这里不将逐个小支撑的谱界误充为全体
 - [SpectralFirstTrace](../InfinitaryCombinatorics/PCF/SpectralFirstTrace.lean) 与 [SpectralPrefixBound](../InfinitaryCombinatorics/PCF/SpectralPrefixBound.lean)：`FirstTrace a μ ν` 指 ν > μ 在所有小于 μ 的因子上出现，但在任何小于 μ 的有界前段均不出现。若对每个下方有原因子无界逼近的 μ，这样的 ν 至多有 μ 个，则得到全谱嵌套。
 - [SpectralLoadCriterion](../InfinitaryCombinatorics/PCF/SpectralLoadCriterion.lean) 给出**存在轻负载辅助族**的等价判据，未声称该条件对嵌套本身必要。[SpectralTraceJump](../InfinitaryCombinatorics/PCF/SpectralTraceJump.lean) 的 `spectral_trace_jump` 证明：嵌套若失败，则在某个奇异 ℵ 不动点 μ 上，首次出现的不同外标签严格多于 μ 个，且 ppΓ(μ, |I|⁺, ω) ≥ ℵ_{ord(μ)+ord(μ⁺)}。这里限制的是宽支撑伪幂，不是普通 pp；尚未排除这种情形。
 
+## 全谱嵌套：相对孤立秩和分层传递
+
+- 记 Fμ 为在原坐标的严格 μ 前缀上首次出现的一批真实秩（`FirstTrace`）。其中一个秩属于 Aμ，当且仅当它在某个实际支撑上出现，而该支撑没有 Fμ 的其他成员（[`FirstAtom`](../InfinitaryCombinatorics/PCF/SpectralAtomCut.lean)）。不要求这个支撑是生成元，更不要求此秩与数值较小的其他批次分离。
+- 对任意一族要求 Λ，[相对孤立秩](../InfinitaryCombinatorics/PCF/SpectralAtoms.lean)可以在[每个实际支撑上](../InfinitaryCombinatorics/PCF/SpectralAtomReturn.lean)回收 Λ 中的秩。同一谱中的旧秩若已备有部分传递表，且每个新秩的每处出现都伴随一个与之关联的旧秩，并且每个旧秩 θ 关联的新秩数小于 θ，则[原坐标上的一次测试](../InfinitaryCombinatorics/PCF/SpectralRelayTests.lean)给出[新一层](../InfinitaryCombinatorics/PCF/SpectralLabelRelay.lean)。这不把不同分块上的超滤比较直接拼接成全积比较。
+- [充分条件](../InfinitaryCombinatorics/PCF/SpectralRelayFrontier.lean)：每个 |Fμ| > μ 的严格聚点上，要求 |Aμ| ≤ μ；若 Aμ 还在更高的奇异 ℵ 不动点 χ 下方共尾，则要求 |Fμ| ≤ χ。可同时处理任意多个这样的聚点，结论使用同一族生成元，内外指标都遍历完整原谱。
+- [联合障碍](../InfinitaryCombinatorics/PCF/SpectralRelayJump.lean)：只给定原积的正则性与渐进性，若全谱嵌套失败，存在一个 |Fμ| > μ 的聚点，或 |Aμ| > μ，或 Aμ 本身组成一个宽度 ≤ μ 的渐进积，在严格更高的奇异 ℵ 不动点 χ 上有超过 χ 个**同一批**秩，它们在原积首次出现于 μ，在此第二积首次出现于 χ。此归约不排除这两个分支，未得无条件全谱嵌套。
+
 ## 全谱嵌套：有限分配与共同支撑
 
 - 每个标签可在有限多个测试中免计。先把这些测试换成不分裂的生成元，再把该标签的生成元[限制](../InfinitaryCombinatorics/PCF/SpectralFiniteClipping.lean)到所有实际支撑它的指定测试内。于是各测试的[外部过载](../InfinitaryCombinatorics/PCF/SpectralTestCredits.lean)不计入这些行。[有限分配准则](../InfinitaryCombinatorics/PCF/SpectralFiniteCredits.lean)保留正则点处分离与共同轻负载清单，不要求单个测试免计的标签有限。

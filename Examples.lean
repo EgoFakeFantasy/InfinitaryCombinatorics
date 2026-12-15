@@ -2741,6 +2741,23 @@ example (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i)
     SmallOn b #I D ν :=
   (smallOn_iff_meets_generators hr hp hi hb hn D).mpr hit
 
+/-- This compares actual ranks on each restriction, not merely
+the rows at indices which occur as raw factors. -/
+example (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i)
+    (width : ∀ μ, WideTrace a μ → #{ν // FirstAtom a μ ν} ≤ lift.{w+1} μ)
+    (barrier : ∀ μ, WideTrace a μ → ∀ χ ∈ FixedFrontier a, μ < χ →
+      (∀ ρ < χ, ∃ ν, FirstAtom a μ ν ∧ ρ < ν ∧ ν < χ) →
+      #{ν // FirstTrace a μ ν} ≤ lift.{w+1} χ) :
+    ∃ C, SpectralSystem a (fun x : {ν // Possible a ν} => x.val) C :=
+  spectral_of_atom_frontiers hr hp width barrier
+
+/-- No finite-frontier, rank-separation or second-product size
+assumption is made in the necessary condition. -/
+example (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i)
+    (bad : ¬HasSpectralSystem a) :
+    ∃ μ, WideTrace a μ ∧ (lift.{w+1} μ < #{ν // FirstAtom a μ ν} ∨ JointTraceJump a μ) :=
+  spectral_joint_jump hr hp (fun h => bad h.2)
+
 end SpectralIncidenceExample
 
 section SpectralPastingExample
