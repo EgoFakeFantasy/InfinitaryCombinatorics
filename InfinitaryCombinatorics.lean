@@ -122,6 +122,8 @@ import InfinitaryCombinatorics.MAD.AnalyticCover
 import InfinitaryCombinatorics.MAD.FinIntersectionExtension
 import InfinitaryCombinatorics.MAD.PseudocompactExtension
 import InfinitaryCombinatorics.MAD.Modulo
+import InfinitaryCombinatorics.Forcing.PartitionMADWeak
+import InfinitaryCombinatorics.Forcing.PartitionMADCohen
 import InfinitaryCombinatorics.MAD.TransversalBlocker
 import InfinitaryCombinatorics.MAD.DirectedPartition
 import InfinitaryCombinatorics.Forcing.PartitionMAD

@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-12-15T08:25:32.9838330Z",
+  "checked_at_utc": "2026-12-15T08:27:32.5249074Z",
   "lean_toolchain": "leanprover/lean4:v4.30.0",
   "mathlib_revision": "c5ea00351c28e24afc9f0f84379aa41082b1188f",
   "build": "passed",
@@ -7,9 +7,9 @@
   "unfolded_R0_statements": "passed",
   "formalization_statements": "passed",
   "axiom_audit": "passed",
-  "declarations": 8874,
-  "theorem_constants": 6445,
-  "library_modules": 673,
+  "declarations": 8914,
+  "theorem_constants": 6474,
+  "library_modules": 675,
   "permitted_axioms": [
     "propext",
     "Classical.choice",
@@ -19,11 +19,11 @@
   "whitespace_scan": "passed",
   "module_coverage": "passed",
   "base_import_isolation": "passed",
-  "base_modules": 596,
+  "base_modules": 598,
   "R0_snapshot_hashes": "unchanged",
   "source_hashes": [
     {
-      "sha256": "4e97e90c1b59bcd9ea5d01d208e9ebdec5bb38e586efaf5f5366493df70e246a",
+      "sha256": "95e19e46244705e662f0b686fdccf87afbec99c3e874d85f5bac9bd17fbf3f9f",
       "path": "Audit.lean"
     },
     {
@@ -31,7 +31,7 @@
       "path": "CheckFormalizations.lean"
     },
     {
-      "sha256": "656b3e941389ef08f1c9e780365a3d824b56794e01356e727712d372e76c7f6f",
+      "sha256": "ba60e4634b661dc0e3d6e015eb5c6846e3ae513d69f79cd9ebb6a5ecad951d5f",
       "path": "Examples.lean"
     },
     {
@@ -163,7 +163,7 @@
       "path": "Formalizations/Roitman/NonFI.lean"
     },
     {
-      "sha256": "56e23509b3ab5f7749a9d4869752f56ed2aafa1da74af4f31bf6f90e32429cbc",
+      "sha256": "43a53a2acd823d7bcd9136853734450f10c754b35c871f0f7458187304de0f04",
       "path": "InfinitaryCombinatorics.lean"
     },
     {
@@ -727,6 +727,10 @@
       "path": "InfinitaryCombinatorics/Forcing/PartitionMADAtom.lean"
     },
     {
+      "sha256": "a74edf4af487e1e3a32b058182691b3d09fd8b86be62207812447875cdd49e74",
+      "path": "InfinitaryCombinatorics/Forcing/PartitionMADCohen.lean"
+    },
+    {
       "sha256": "5780f1e45a17bebd6b9c9c122deaec10003f4e3b8285e04989a7e58b3f3f02af",
       "path": "InfinitaryCombinatorics/Forcing/PartitionMADDiagonal.lean"
     },
@@ -737,6 +741,10 @@
     {
       "sha256": "e595f46930a2d5de8f6824659e9bab9e37a6478fd0e55ff06ba1cc751f32eff4",
       "path": "InfinitaryCombinatorics/Forcing/PartitionMADPromise.lean"
+    },
+    {
+      "sha256": "8553f57032e89ef6380b4d2a6ea8af3f91da3b7d69440bac86aba56fe6660537",
+      "path": "InfinitaryCombinatorics/Forcing/PartitionMADWeak.lean"
     },
     {
       "sha256": "c7d61a432cc5c61ee19bcb46fb09f97b3fe780d3fbd2357416f5d35e51e4f773",

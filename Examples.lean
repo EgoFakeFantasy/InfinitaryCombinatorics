@@ -4093,3 +4093,24 @@ example (J : IdealTable) (p : Condition) (h : Valid J p) (hc : CanjarAt J p) :
   exact ⟨q,qp,_,u,_,inf,sub⟩
 
 end InfinitaryCombinatorics
+
+namespace InfinitaryCombinatorics
+open Set Cardinal
+open scoped Forcing
+open Forcing.PartitionMAD
+example (p : Condition) (hp : p.family.Infinite) : ¬ WeakAt p univ :=
+  not_weak hp (valid_small hp).proper
+
+end InfinitaryCombinatorics
+
+namespace InfinitaryCombinatorics
+open Set Cardinal
+open scoped Forcing
+open Forcing.PartitionMAD
+example : ∃ p : Condition, GenericMADBelow p ∧
+    inExtension (Forcing.cone p) ≤ ⨆ w : ℕ → CohenExtension, Forcing.infiniteValue w ⊓
+      ⨅ b, (inExtension (small b))ᶜ ⊔ Forcing.finiteOn w b := by
+  obtain ⟨p,hp,h⟩ := exists_seed
+  exact ⟨p,h,cohen_destruction hp⟩
+
+end InfinitaryCombinatorics
