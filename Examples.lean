@@ -2505,6 +2505,37 @@ example {I : Type w} [LinearOrder I] {k : I → Cardinal.{w}}
 
 end PacketCriterionExample
 
+section StationaryRowEscapesExample
+open PCF PcfProject
+universe w
+
+/-- Disjoint windows can be chosen *simultaneously* for all cuts
+in the stationary set, even though the ultrafilters depend on both
+the cut and the window. -/
+example {μ δ : Cardinal.{w}} {k : Point δ → Cardinal.{w}}
+    (hf : FiniteRowClub k μ)
+    (hm : μ.IsSingular) (hd : δ.IsRegular) (hu : ℵ₀ < δ)
+    (hk : ∀ i, δ < k i) (hb : ∀ i, k i < μ)
+    (hg : StrictMono k) (hc : ContinuousBelow k)
+    (he : ∀ ξ < μ, ∃ i, ξ < k i)
+    (hw : ∀ i, pseudopower (omegaStep (k i)) = Order.succ (omegaStep (k i)))
+    {D : Set (Point δ)} (hD : IsClub D)
+    (hn : ¬ OmegaOneClub k μ) :
+    ∃ C ⊆ D, IsClub C ∧ ∃ S ⊆ C, PcfProject.Stationary S ∧
+      ∃ b : ℕ → ℕ, StrictMono b ∧
+        ∀ i ∈ S, ∀ t : ℕ, ∃ m ∈ Ico (b t) (b (t+1)), RowEscape k C i m := by
+  obtain ⟨C,hc',hC,_,R,hR,N,S,hs,hS,h⟩ :=
+    hf.stationary_windows_of_failure hm hd hu hk hb hg hc he hw hD hn
+  let b : ℕ → ℕ := Nat.rec N (fun _ z => R z + 1)
+  have hmono : StrictMono b := strictMono_nat_of_lt_succ (fun n =>
+    Nat.lt_succ_of_le (hR (b n)))
+  refine ⟨C,hc',hC,S,hs,hS,b,hmono,?_⟩
+  intro i hi t
+  obtain ⟨m,hm',hm''⟩ := (h i hi).2.2.2.2 (b t) (hmono.monotone (Nat.zero_le t))
+  exact ⟨m,⟨hm'.1,Nat.lt_succ_of_le hm'.2⟩,hm''⟩
+
+end StationaryRowEscapesExample
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w
