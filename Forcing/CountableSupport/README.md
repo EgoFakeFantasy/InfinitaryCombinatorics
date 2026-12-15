@@ -202,6 +202,14 @@ Under CH, `Mathias.omega_two_reaping` gives 𝔟 = 𝔰 = 𝔡 = 𝔯 = 𝔠 = �
 
 For the classical comparison, see Fischer–Mejía, [*Splitting, bounding, and almost disjointness can be quite different*, §1, p. 1](https://arxiv.org/pdf/1508.01068#page=1), citing Blass. The internal proofs and the application to the existing long Mathias iteration are given here; this is not their distinct template-iteration theorem.
 
+### Checked MADs throughout a Miller iteration · Miller 迭代中原 MAD 的保持
+
+* [MadPositive](MadPositive.lean) defines `Mad.OneHit_d`: for every internal list of sets positive for the generated ideal, **one member of the family** meets every row infinitely. A row is positive iff it escapes every internal finite list of old members arbitrarily far out. The convention in [Guzmán-González et al., *Generic existence of MAD families*, Definition 3.3](https://www.matmor.unam.mx/~oguzman/GenericMAD.pdf#page=7) asks only for a member of the **ideal**. The preservation hypothesis here is stronger in form, not a claim about all tight families in that convention.
+* [MadTightCH](MadTightCH.lean) selects a family before forcing. Each countable history can be avoided while meeting every row of one candidate relation that remains positive. The recursion is internal. [MadTraceOptions](MadTraceOptions.lean) puts the countable range of the positive decision table into the hull. [MadRequests](MadRequests.lean) first obtains a hit in the selected member X, then excludes X to obtain a hit outside it. This allows [MadTrace](MadTrace.lean) to reuse the two-sided requests and actual trace induction without changing any proper forcing infrastructure.
+* [MillerMadPreservation](MillerMadPreservation.lean) derives the CH construction and the **CH-free**, every-row preservation statement separately in Project ZFC. `Values.miller_preserves_mad` accepts any indicated generic and its check map. [MillerMadValues](MillerMadValues.lean) gives **𝔟 = 𝔰 = 𝔯 = 𝔞 = ℵ₁ < 𝔡 = 𝔠 = ℵ₂**, with a diagonalizing witness of minimum size, forced at the ground ω₂ row under CH. `Values.miller_mad_consistency` proves consistency in the Project calculus via its CH ground and the actual quotient. The method uses the repository's Miller trace argument, not a claim about arbitrary proper iterations or Miller partition forcing.
+
+这里的正集须在任意尾段逃出任意内部有限个成员的并。命中整列正集的是原族中的同一个成员，而非任意理想元素。先由 CH 在地模型内部构造该族，保持定理本身不需 CH。沿原可数支撑 Miller 迭代，任意行的每个有效条件都强迫原族仍是满足这一命中性质的 MAD，允许扩张中出现新的正集列。地模型满足 CH 时，在其 ω₂ 行用同一检查映射得到上述全部数值与极小见证。这里的模型无外部良基或 ω 标准性前提，结论不是一般适当力迫迭代定理。
+
 ## Small families / 小基数族
 
 [CountableBounds](CountableBounds.lean) diagonalizes over internal countable families. An injection assigns slots to the members, so empty families and unused slots need no special enumeration. For splitting, the argument uses the same thinning and diagonal reservoir as classical Mathias forcing. [Reaping](Reaping.lean) turns any reaping family into an unbounded family of at most its size.

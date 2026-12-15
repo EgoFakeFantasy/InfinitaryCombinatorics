@@ -40,6 +40,7 @@ import TracePreservation
 import TraceSuccessor
 import MillerOmegaTwoExact
 import MathiasMadForced
+import MillerMadValues
 import Lean
 
 open InfinitaryCombinatorics.CountableSupport
@@ -149,6 +150,30 @@ open InfinitaryCombinatorics.CountableSupport
 #print axioms Values.mathias_mad_consistency
 #print axioms Values.read_mathias_history
 #print axioms Values.derives_mathiasMadForced
+#print axioms Mad.finite_cut
+#print axioms Mad.escape_tail
+#print axioms Mad.maximal_of_one_hit
+#print axioms Mad.diagonal
+#print axioms Mad.choose_history
+#print axioms Mad.meets_swap
+#print axioms Mad.one_hit_of_ch
+#print axioms Mad.OneHit_d.indexed
+#print axioms Mad.avoid_one
+#print axioms Mad.sections
+#print axioms Mad.select_member
+#print axioms Mad.mad_requests
+#print axioms Mad.trace_realization
+#print axioms Mad.one_hit_of_trace
+#print axioms Miller.one_hit_all
+#print axioms Miller.mad_all
+#print axioms Values.derives_diagonalMadCH
+#print axioms Values.derives_millerKeepsMad
+#print axioms Values.miller_preserves_mad
+#print axioms Values.miller_mad_generic
+#print axioms Values.miller_mad_over
+#print axioms Values.miller_mad_model
+#print axioms Values.miller_mad_consistency
+#print axioms Values.derives_millerMadForced
 #print axioms split_iff
 #print axioms reflect_survival
 #print axioms preserved_prefix
