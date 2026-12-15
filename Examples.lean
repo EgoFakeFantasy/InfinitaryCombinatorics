@@ -2670,6 +2670,48 @@ example {μ θ : Cardinal.{w}} {k : Point (Order.succ θ) → Cardinal.{w}}
 
 end RowGapLocationExample
 
+section UnsplitCutsExample
+open PCF PcfProject
+universe w
+variable {J : Type w} {d : J → Cardinal.{w}} {S : Set J} {ρ : Cardinal.{w}}
+
+/-- Peel a given representative *inside* it. The smaller support
+does not merely contain its coordinate labels; it contains each
+spectral fibre it meets, for every choice of the witnessing ultra. -/
+example (hr : ∀ j, (d j).IsRegular) (hp : ∀ j, #J < d j)
+    (hg : Generates d ρ S) :
+    ∃ T ⊆ S, Generates d ρ T ∧ pcfClosure d T = T ∧
+      ∀ τ, OnSupport d T τ → ¬ OnSupport d Tᶜ τ := by
+  obtain ⟨T,⟨ht,hg'⟩,hu⟩ := hg.unsplit_subset hr hp
+  exact ⟨T,ht,hg',hu.closed hr,hu⟩
+
+end UnsplitCutsExample
+
+section SpectralKernelExample
+open PCF PcfProject
+universe w
+variable {J : Type w} {d : J → Cardinal.{w}}
+
+/-- Use all spectral labels. A failed choice produces one diagonal
+witness, not an arbitrary family of pairwise failures. -/
+example (hr : ∀ j, (d j).IsRegular) (hp : ∀ j, #J < d j)
+    (hn : ¬ ∃ C, SpectralSystem d (fun x : {ν // Possible d ν} => x.val) C) :
+    ∃ B : {ν // Possible d ν} → Set J,
+      (∀ x, Generates d x.val (B x) ∧ UnsplitSpectrum d (B x)) ∧
+      ∃ y, SpectralLeak d (fun x : {ν // Possible d ν} => x.val) B y := by
+  classical
+  let X := {ν // Possible d ν}
+  let b := fun x : X => x.val
+  choose A hA using fun x : X => progressive_generator hr hp x.property
+  choose B hB using fun x => (hA x).unsplit_subset hr hp
+  refine ⟨B,fun x => ⟨(hB x).1.2,(hB x).2⟩,?_⟩
+  have hmain := spectralSystem_iff_no_leak (b := b) hr hp Subtype.val_injective
+    (fun τ => ⟨fun h => ⟨⟨τ,h⟩,rfl⟩,by rintro ⟨x,rfl⟩; exact x.property⟩)
+  by_contra! h
+  exact hn (hmain.mpr ⟨B,fun x => (hB x).1.2,fun x => (hB x).2,h⟩)
+
+end SpectralKernelExample
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w

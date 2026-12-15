@@ -40,6 +40,8 @@ import TracePreservation
 import TraceSuccessor
 import MillerOmegaTwoExact
 import MathiasMadForced
+import MillerMadValues
+import MadSharedTheory
 import Lean
 
 open InfinitaryCombinatorics.CountableSupport
@@ -149,6 +151,46 @@ open InfinitaryCombinatorics.CountableSupport
 #print axioms Values.mathias_mad_consistency
 #print axioms Values.read_mathias_history
 #print axioms Values.derives_mathiasMadForced
+#print axioms Mad.finite_cut
+#print axioms Mad.escape_tail
+#print axioms Mad.maximal_of_one_hit
+#print axioms Mad.diagonal
+#print axioms Mad.choose_history
+#print axioms Mad.meets_swap
+#print axioms Mad.one_hit_of_ch
+#print axioms Mad.OneHit_d.indexed
+#print axioms Mad.avoid_one
+#print axioms Mad.sections
+#print axioms Mad.select_member
+#print axioms Mad.mad_requests
+#print axioms Mad.trace_realization
+#print axioms Mad.one_hit_of_trace
+#print axioms Miller.one_hit_all
+#print axioms Miller.mad_all
+#print axioms Values.derives_diagonalMadCH
+#print axioms Values.derives_millerKeepsMad
+#print axioms Values.miller_preserves_mad
+#print axioms Values.miller_mad_generic
+#print axioms Values.miller_mad_over
+#print axioms Values.miller_mad_model
+#print axioms Values.miller_mad_consistency
+#print axioms Values.derives_millerMadForced
+#print axioms Mad.common_budget
+#print axioms Mad.positive_over_small
+#print axioms Mad.member_small
+#print axioms Mad.tight_of_one_hit
+#print axioms Mad.ideal_diagonalization
+#print axioms Mad.small_checked
+#print axioms Mad.tight_and_maximal
+#print axioms Values.derives_millerKeepsOneHit
+#print axioms Values.miller_preserves_one_hit
+#print axioms Miller.tight_mad_all
+#print axioms Values.derives_millerKeepsTightMad
+#print axioms Values.miller_small_tight
+#print axioms Values.mathias_no_small_tight
+#print axioms Values.tight_dc_models
+#print axioms Values.tight_dc_consistency
+#print axioms Values.tight_dc_independence
 #print axioms split_iff
 #print axioms reflect_survival
 #print axioms preserved_prefix
