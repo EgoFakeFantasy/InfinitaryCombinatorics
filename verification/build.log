@@ -1,4 +1,4 @@
-ℹ [3670/3984] Replayed Formalizations.A1.Check
+ℹ [3682/4005] Replayed Formalizations.A1.Check
 info: Formalizations/A1/Check.lean:91:0: 'InfinitaryCombinatorics.Formalizations.A1.cantorPair_closedForm' depends on axioms: [propext, Quot.sound]
 info: Formalizations/A1/Check.lean:92:0: 'InfinitaryCombinatorics.Formalizations.A1.countable_convex_partition' depends on axioms: [propext,
  Classical.choice,
@@ -19,18 +19,18 @@ info: Formalizations/A1/Check.lean:97:0: 'InfinitaryCombinatorics.Formalizations
 info: Formalizations/A1/Check.lean:98:0: 'InfinitaryCombinatorics.Formalizations.A1.KA_implies_KAomegaOne' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-✔ [4012/4026] Built InfinitaryCombinatorics.PCF.AnchorLawSpace (1.7s)
-✔ [4013/4026] Built InfinitaryCombinatorics.PCF.SaturatedSiteLaw (1.5s)
-✔ [4014/4026] Built InfinitaryCombinatorics.PCF.AnchorTransition (1.5s)
-✔ [4015/4026] Built InfinitaryCombinatorics.PCF.AnchoredWalk (1.4s)
-✔ [4016/4026] Built InfinitaryCombinatorics.PCF.EmissionSchedule (1.5s)
-✔ [4017/4026] Built InfinitaryCombinatorics.PCF.SaturatedEmission (1.3s)
-✔ [4018/4026] Built InfinitaryCombinatorics.PCF.EmissionTerminalLaw (1.4s)
-✔ [4019/4026] Built InfinitaryCombinatorics.PCF.DependentRowPreservation (1.3s)
-✔ [4020/4026] Built InfinitaryCombinatorics.PCF.SiteScheduleWitness (1.4s)
-✔ [4021/4026] Built InfinitaryCombinatorics.PCF.StationarySiteSchedules (1.5s)
-✔ [4022/4026] Built InfinitaryCombinatorics.PCF.UncappedSiteSchedules (1.6s)
-✔ [4023/4026] Built InfinitaryCombinatorics.PCF.PersistentFloorSchedules (1.4s)
-✔ [4024/4026] Built InfinitaryCombinatorics.PCF (1.2s)
-✔ [4025/4026] Built InfinitaryCombinatorics (2.6s)
-Build completed successfully (4026 jobs).
+✔ [4024/4038] Built InfinitaryCombinatorics.PCF.FiniteLowScreen (1.9s)
+✔ [4025/4038] Built InfinitaryCombinatorics.PCF.ScreenDecoder (1.7s)
+✔ [4026/4038] Built InfinitaryCombinatorics.PCF.FirstScreenExit (1.8s)
+✔ [4027/4038] Built InfinitaryCombinatorics.PCF.EmissionExitCode (1.9s)
+✔ [4028/4038] Built InfinitaryCombinatorics.PCF.ScheduleDecoding (1.4s)
+✔ [4029/4038] Built InfinitaryCombinatorics.PCF.GraphHitTransport (1.5s)
+✔ [4030/4038] Built InfinitaryCombinatorics.PCF.FixedFloorGraph (1.4s)
+✔ [4031/4038] Built InfinitaryCombinatorics.PCF.ScreenGraphOrbit (1.4s)
+✔ [4032/4038] Built InfinitaryCombinatorics.PCF.EscapeMenu (1.6s)
+✔ [4033/4038] Built InfinitaryCombinatorics.PCF.CofinalGraphMenu (1.5s)
+✔ [4034/4038] Built InfinitaryCombinatorics.PCF.OrbitGraphLabels (1.6s)
+✔ [4035/4038] Built InfinitaryCombinatorics.PCF.MenuGeneratorUnion (1.5s)
+✔ [4036/4038] Built InfinitaryCombinatorics.PCF (1.2s)
+✔ [4037/4038] Built InfinitaryCombinatorics (2.5s)
+Build completed successfully (4038 jobs).
