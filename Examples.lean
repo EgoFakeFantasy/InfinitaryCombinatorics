@@ -3339,6 +3339,42 @@ example (h : UniformAtlas k μ B R T i τ) :
 
 end CountablePanelLiftExample
 
+section GuardedTerminalLiftExample
+open PCF PcfProject
+universe w
+variable {δ τ : Cardinal.{w}} {k : Point δ → Cardinal.{w}}
+  {B : Cardinal.{w} → Set (Point δ × ℕ)} {R : Set (Point δ)} {i l : Point δ}
+  {q : ℕ → ℕ} {G : ℕ → Set (Point δ)} {Z : Set ℕ}
+
+/-- One outer lift works for every simultaneous choice of the guarded entries. -/
+example (h : GuardedEdge k B R i τ q G l Z)
+    (hk : ∀ j, ℵ₀ ≤ k j) (hp : ∀ j, #(Point δ) < k j)
+    {J : PcfProject.Ideal ℕ} (hd : J.IsUltrafilterDual) (he : J.Eventually Z)
+    (htail : ∀ m, J.Eventually fun n => m ≤ n) :
+    ∃ H : PcfProject.Ideal (Point δ × ℕ),
+      (∀ S : Set ℕ, H.Eventually (packetIndex G S) ↔ J.Eventually S) ∧
+      ∀ W, GuardedReadout k B R i q G W →
+        AtTail (horizontalRow k 0) R i τ ∧
+        HasTrueCofinality (frame (horizontalRow k 0) (H.fubini W)) (length τ) := by
+  obtain ⟨H,_,hs,_,_,_,hw⟩ := h.lift hk hp hd he htail
+  refine ⟨H,hs,fun W hW => ?_⟩
+  obtain ⟨hl,hv⟩ := hw W hW
+  exact ⟨⟨_,hl,hv⟩,hv⟩
+
+/-- No single inner law is required to have maximal terminal value. -/
+example (h : GuardedEdge k B R i τ q G l Z)
+    {H : PcfProject.Ideal (Point δ × ℕ)} (hu : H.IsUltrafilterDual)
+    (hs : H.Eventually (packetIndex G univ))
+    (hv : HasTrueCofinality (frame (rowArray k) H) (length τ)) :
+    ∃ c : Point δ × ℕ → Cardinal.{w},
+      (∀ x, AtTail (horizontalRow k 0) R i (c x) ∧ c x ≤ τ) ∧
+      HasTrueCofinality (frame c H) (length τ) := by
+  obtain ⟨W,hW⟩ := h.witnesses
+  obtain ⟨c,hc,hf⟩ := h.test W hW
+  exact ⟨c,fun x => ⟨⟨_,hW.law x,(hc x).1⟩,(hc x).2.1⟩,(hf H hu hs hv).2.2⟩
+
+end GuardedTerminalLiftExample
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w

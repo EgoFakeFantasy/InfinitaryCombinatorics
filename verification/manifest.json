@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-12-15T20:51:23.7590771Z",
+  "checked_at_utc": "2026-12-15T20:59:31.5231685Z",
   "lean_toolchain": "leanprover/lean4:v4.30.0",
   "mathlib_revision": "c5ea00351c28e24afc9f0f84379aa41082b1188f",
   "build": "passed",
@@ -7,9 +7,9 @@
   "unfolded_R0_statements": "passed",
   "formalization_statements": "passed",
   "axiom_audit": "passed",
-  "declarations": 12768,
-  "theorem_constants": 9161,
-  "library_modules": 1173,
+  "declarations": 12813,
+  "theorem_constants": 9187,
+  "library_modules": 1183,
   "permitted_axioms": [
     "propext",
     "Classical.choice",
@@ -19,11 +19,11 @@
   "whitespace_scan": "passed",
   "module_coverage": "passed",
   "base_import_isolation": "passed",
-  "base_modules": 1094,
+  "base_modules": 1104,
   "R0_snapshot_hashes": "unchanged",
   "source_hashes": [
     {
-      "sha256": "df53e2758c5e41b4f29cb9e3f22ef0cd591ed6a85777f218745945b376d69a50",
+      "sha256": "e603459c5367a2886736d499cbc08f087ad9406ed8e9b693eec78e6550f9fbce",
       "path": "Audit.lean"
     },
     {
@@ -31,7 +31,7 @@
       "path": "CheckFormalizations.lean"
     },
     {
-      "sha256": "bd1ecf3a3803da1bf96b7503b87a289a9bb07c3fe792febf9756c29fce40b8a7",
+      "sha256": "e5eb40fddd24eb3f7b9aebbcf0b83b4a8d078edb3b3ee5d03f5d81ab07b5e2f0",
       "path": "Examples.lean"
     },
     {
@@ -2639,7 +2639,7 @@
       "path": "InfinitaryCombinatorics/Partitions/Sparse.lean"
     },
     {
-      "sha256": "0509a297b022ea8e307e319d867c3326cb97b320669966554ccf34bdd20116c4",
+      "sha256": "d79f4b3d736cfff0777e3894b789891b83401bb7b842a83a5a53fc80ae134de3",
       "path": "InfinitaryCombinatorics/PCF.lean"
     },
     {
@@ -3269,6 +3269,46 @@
     {
       "sha256": "de1998d810fb1dabcc42a1969005d2bd99b8046939736f514295025e6a33086c",
       "path": "InfinitaryCombinatorics/PCF/GraphSum.lean"
+    },
+    {
+      "sha256": "bd325b9bed9eebb0e6f500f8b6afca3b930740bf0e3b1785b4b7bc64e8dc7906",
+      "path": "InfinitaryCombinatorics/PCF/GuardedCompression.lean"
+    },
+    {
+      "sha256": "58d1d6d38a650b0deaaa44b8c60fe47feda1babed637d7cb48a2e6fb42c08f45",
+      "path": "InfinitaryCombinatorics/PCF/GuardedEdge.lean"
+    },
+    {
+      "sha256": "af335853269e7bbd5a0e899b08b6f5284603c2fb4f9f6cff2817f0d3076ef4d7",
+      "path": "InfinitaryCombinatorics/PCF/GuardedFubini.lean"
+    },
+    {
+      "sha256": "a54f491b4891a1d589487a61feb1b90e722dd6f0000cfbb2303db18a84f1d736",
+      "path": "InfinitaryCombinatorics/PCF/GuardedMatrix.lean"
+    },
+    {
+      "sha256": "a9a0231d2ec70c8edb3d8f70d223d4301dffb6ec226de4b6faf9b3de5a9fe382",
+      "path": "InfinitaryCombinatorics/PCF/GuardedProfile.lean"
+    },
+    {
+      "sha256": "d82623d045018beed6a54429d57db6986209d22be98a3ad9a27ebd11e8e4aedb",
+      "path": "InfinitaryCombinatorics/PCF/GuardedReceiver.lean"
+    },
+    {
+      "sha256": "9773f2396aabfc2ee51ff051af5c20b249e55a5532bda00c76feb822c05f4166",
+      "path": "InfinitaryCombinatorics/PCF/GuardedRowCover.lean"
+    },
+    {
+      "sha256": "0e76ad1b1ff4935c387e94a88468bc53981456854845ef29a5038dcbebcfcc6c",
+      "path": "InfinitaryCombinatorics/PCF/GuardedRowLabels.lean"
+    },
+    {
+      "sha256": "d4f81ff6cb96f185953ce0970dde34e5d3ac4c6e41efb92e2db147f8f09a7362",
+      "path": "InfinitaryCombinatorics/PCF/GuardedTerminalLift.lean"
+    },
+    {
+      "sha256": "c78dae9fada192096c7a1e86c936d833c580cd7bac5bd29d1c8c034fdae5521a",
+      "path": "InfinitaryCombinatorics/PCF/GuardedWitnesses.lean"
     },
     {
       "sha256": "93332ce0f5f879b783469fd3932ed796f0166e76a6d7988f6c666a23c8eb4b5b",

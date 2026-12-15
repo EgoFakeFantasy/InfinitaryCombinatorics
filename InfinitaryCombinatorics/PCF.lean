@@ -370,6 +370,16 @@ import InfinitaryCombinatorics.PCF.PanelMapProjection
 import InfinitaryCombinatorics.PCF.PanelCountableCut
 import InfinitaryCombinatorics.PCF.AtlasProjection
 import InfinitaryCombinatorics.PCF.CountablePanelLift
+import InfinitaryCombinatorics.PCF.GuardedRowLabels
+import InfinitaryCombinatorics.PCF.GuardedRowCover
+import InfinitaryCombinatorics.PCF.GuardedMatrix
+import InfinitaryCombinatorics.PCF.GuardedCompression
+import InfinitaryCombinatorics.PCF.GuardedReceiver
+import InfinitaryCombinatorics.PCF.GuardedWitnesses
+import InfinitaryCombinatorics.PCF.GuardedFubini
+import InfinitaryCombinatorics.PCF.GuardedProfile
+import InfinitaryCombinatorics.PCF.GuardedEdge
+import InfinitaryCombinatorics.PCF.GuardedTerminalLift
 import InfinitaryCombinatorics.PCF.GammaInaccessibility
 import InfinitaryCombinatorics.PCF.StrictCovPP
 import InfinitaryCombinatorics.PCF.StrictCoverSpectrum
