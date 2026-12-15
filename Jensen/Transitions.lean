@@ -2,6 +2,7 @@ import Thinning
 
 /-! Ordinal maps obtained from nested Σ₁ hulls of a J level. All domains,
 collapses and transition graphs are sets of the original model. -/
+noncomputable section
 namespace InfinitaryCombinatorics.Jensen.Transitions
 open YesMetaZFC YesMetaZFC.SetTheory YesMetaZFC.SetTheory.InnerModel
 open YesMetaZFC.SetTheory.Definitional.Project
@@ -65,10 +66,10 @@ theorem transition (h : M.Models ZF) (hf : Mc_iso_d X B F) (ht : M.TransitiveSet
     (hg : Mc_iso_d Y C G) (hxy : M.MemberSubset X Y)
     (hβ : Rd_entry_d α β F) (hγ : Rd_entry_d α γ G) :
     ∃ p, MapOn β γ F G p := by
-  let φ : BinarySchema 2 := {body := link_m (.bound 2) (.bound 3) (.bound 1) .newest}
+  let φ : BinarySchema 2 := {code := closedₛ link_m (.bound 2) (.bound 3) (.bound 1) .newest}
   let ρ : Env M 2 := ⟨Fin.cases F (fun _ => G),fun _ => F⟩
   have sat (x y) : φ.denote ρ x y ↔ Link F G x y := by
-    simp only [φ,BinarySchema.denote,link_sat h.1]
+    simp only [φ,BinarySchema.read_open,link_sat h.1]
     rfl
   obtain ⟨p,hp,he⟩ := ZF.exists_setFunctionFromTo_of_denote h (kp_pair_l (ZF.modelsKP h))
     φ ρ (source := β) (target := γ)
@@ -157,7 +158,7 @@ theorem iso_sat (he : Extensional M) {n} (ρ : Env M n) (X B F : Term n) :
     Formula.satisfies_forallMem_iff,Formula.satisfies_exists_iff,Formula.satisfies_iff_iff,
     Formula.satisfies_mem_iff,rd_entry0_sat_l he,Definitional.Term.eval_weaken,
     Definitional.Term.eval_newest]
-  exact ⟨fun ⟨hf,hi,ho,hm⟩ => ⟨hf,hi,ho,hm⟩,
+  exact ⟨fun ⟨hf,hi,ho,hm⟩ => ⟨⟨hf,ho,hm⟩,hi⟩,
     fun h => ⟨h.function,h.injective,h.onto,h.member⟩⟩
 
 def map_m {n} (b c F G p : Term n) : Formula 1 n :=
@@ -222,7 +223,7 @@ theorem transition_models (h : M.Models ZF) : M.SatisfiesSentence transitionSent
     p,hp,increasing hf hg hp⟩
 
 theorem transition_derives : Derives ZF transitionSentence :=
-  FiniteTruth.ProjectBridge.derives_of_models .extensionality fun _ => transition_models
+  of_models .extensionality fun _ => transition_models
 
 theorem transition_in_L_derives : Derives ZF (Thinning.inL transitionSentence) :=
   Thinning.relativize _ fun _ => transition_models

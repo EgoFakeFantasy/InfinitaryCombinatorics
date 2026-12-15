@@ -58,3 +58,9 @@ jobs:
         env:
           YESMETA_ROOT: ${{ github.workspace }}/Principles/Suslin/.lake/packages/YesMetaZFC
         run: bash verify.sh
+      - name: Build Jensen dependencies from the same checkout
+        working-directory: Principles/Suslin/.lake/packages/YesMetaZFC
+        run: lake build YesMetaZFC.SetTheory.InnerModel.GCH.Model YesMetaZFC.Model.SetTheory.ProjectCompleteness
+      - name: Check the Jensen derivations and their axiom dependencies
+        shell: pwsh
+        run: ./Jensen/verify.ps1 -YesMetaPath Principles/Suslin/.lake/packages/YesMetaZFC

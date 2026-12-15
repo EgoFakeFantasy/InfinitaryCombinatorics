@@ -5,6 +5,7 @@ Zeman, Characterization of square in core models, §3, Lemma 3.6.
 Work in an arbitrary structure. B is the preliminary closed set and the
 internal relation H(y,ξ) codes containment of the ξ-hull in the range at y.
 A point is retained when the least omitted index sets a strict record. -/
+noncomputable section
 namespace InfinitaryCombinatorics.Jensen.Thinning
 open YesMetaZFC YesMetaZFC.SetTheory YesMetaZFC.SetTheory.InnerModel
 open YesMetaZFC.SetTheory.Definitional.Project
@@ -31,7 +32,7 @@ theorem label_sat (he : Extensional M) {d} (ρ : Env M d) (k h a i : Term d) :
   rfl
 
 def recordSchema : UnarySchema 3 where
-  body := .existsE (.conj (label_m (.bound 2) (.bound 4) (.bound 1) .newest)
+  code := closedₛ .existsE (.conj (label_m (.bound 2) (.bound 4) (.bound 1) .newest)
     (Formula.forallMem (.bound 1) (.imp (.mem .newest (.bound 4))
       (Formula.existsMem (.bound 1) (.neg (rd_entry0_m (.bound 1) .newest (.bound 6)))))))
 
@@ -41,7 +42,7 @@ theorem records (h : M.Models ZF) (κ B H : M.Domain) :
   obtain ⟨C,hC⟩ := ZF.separation_exists_d h recordSchema ρ B
   refine ⟨C,fun a => ?_⟩
   rw [hC]
-  simp only [recordSchema, Formula.satisfies_exists_iff,Formula.satisfies_conj_iff,
+  simp only [recordSchema, UnarySchema.read_open, Formula.satisfies_exists_iff,Formula.satisfies_conj_iff,
     label_sat h.1, Formula.satisfies_forallMem_iff,Formula.satisfies_imp_iff,
     Formula.satisfies_existsMem_iff,Formula.satisfies_neg_iff,rd_entry0_sat_l h.1,
     Formula.satisfies_mem_iff]
@@ -58,12 +59,12 @@ structure Row (κ τ B H : M.Domain) : Prop where
 
 theorem least_missing (h : M.Models ZF) (r : Row κ τ B H) (ha : M.mem a B) :
     ∃ i, Label κ H a i := by
-  let φ : UnarySchema 2 := {body := .neg (rd_entry0_m (.bound 1) .newest (.bound 2))}
+  let φ : UnarySchema 2 := {code := closedₛ .neg (rd_entry0_m (.bound 1) .newest (.bound 2))}
   let ρ : Env M 2 := ⟨Fin.cases a (fun _ => H),fun _ => a⟩
   obtain ⟨s,hs⟩ := ZF.separation_exists_d h φ ρ κ
   have he (x) : M.mem x s ↔ M.mem x κ ∧ ¬ Rd_entry_d a x H := by
     rw [hs]
-    simp only [φ,Formula.satisfies_neg_iff,rd_entry0_sat_l h.1]
+    simp only [φ,UnarySchema.read_open,Formula.satisfies_neg_iff,rd_entry0_sat_l h.1]
     rfl
   obtain ⟨t,ht⟩ := r.omitted a ha
   obtain ⟨i,hi,hm⟩ := KP.mem_minimal_exists_d (ZF.modelsKP h) ⟨t,(he t).mpr ht⟩
@@ -88,12 +89,12 @@ theorem Label.lt_of_entry (h : M.Models ZF) (hk : M.IsOrdinal κ)
 
 theorem first_capture (h : M.Models ZF) (r : Row κ τ B H) (hi : M.mem i κ) :
     ∃ a, M.mem a B ∧ Rd_entry_d a i H ∧ ∀ b, M.mem b B → M.mem b a → ¬ Rd_entry_d b i H := by
-  let φ : UnarySchema 2 := {body := rd_entry0_m .newest (.bound 1) (.bound 2)}
+  let φ : UnarySchema 2 := {code := closedₛ rd_entry0_m .newest (.bound 1) (.bound 2)}
   let ρ : Env M 2 := ⟨Fin.cases i (fun _ => H),fun _ => i⟩
   obtain ⟨s,hs⟩ := ZF.separation_exists_d h φ ρ B
   have he (x) : M.mem x s ↔ M.mem x B ∧ Rd_entry_d x i H := by
     rw [hs]
-    simp only [φ,rd_entry0_sat_l h.1]
+    simp only [φ,UnarySchema.read_open,rd_entry0_sat_l h.1]
     rfl
   obtain ⟨t,ht⟩ := r.covered i hi
   obtain ⟨a,ha,hm⟩ := KP.mem_minimal_exists_d (ZF.modelsKP h) ⟨t,(he t).mpr ht⟩
@@ -156,10 +157,10 @@ def Short (κ C : M.Domain) : Prop :=
 
 theorem record_short (h : M.Models ZF) (r : Row κ τ B H) {C : M.Domain}
     (hc : ∀ a, M.mem a C ↔ M.mem a B ∧ Record κ B H a) : Short κ C := by
-  let φ : BinarySchema 2 := {body := label_m (.bound 2) (.bound 3) (.bound 1) .newest}
+  let φ : BinarySchema 2 := {code := closedₛ label_m (.bound 2) (.bound 3) (.bound 1) .newest}
   let ρ : Env M 2 := ⟨Fin.cases κ (fun _ => H),fun _ => κ⟩
   have sat (x y) : φ.denote ρ x y ↔ Label κ H x y := by
-    simp only [φ,BinarySchema.denote,label_sat h.1]
+    simp only [φ,BinarySchema.read_open,label_sat h.1]
     rfl
   obtain ⟨f,hf,hg⟩ := ZF.exists_setFunctionFromTo_of_denote h (kp_pair_l (ZF.modelsKP h))
     φ ρ (source := C) (target := κ)
@@ -297,7 +298,7 @@ theorem thinning_models (h : M.Models ZF) : M.SatisfiesSentence thinningSentence
   exact ⟨c,record_closed h hr hc,record_short h hr hc,hc⟩
 
 theorem thinning_derives : Derives ZF thinningSentence :=
-  FiniteTruth.ProjectBridge.derives_of_models .extensionality fun _ => thinning_models
+  of_models .extensionality fun _ => thinning_models
 
 /-- Transfer a closed ZF proof to the constructible submodel. -/
 def inL (s : Sentence) : Sentence :=
@@ -305,7 +306,7 @@ def inL (s : Sentence) : Sentence :=
 
 theorem relativize (s : Sentence) (hs : ∀ N : Structure.{0}, N.Models ZF → N.SatisfiesSentence s) :
     Derives ZF (inL s) := by
-  apply FiniteTruth.ProjectBridge.derives_of_models .extensionality
+  apply of_models .extensionality
   intro M hZF
   let hM := ZF.models_kpi_l hZF
   let N := l_model_l hM

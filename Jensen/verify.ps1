@@ -4,7 +4,7 @@ $icPreviousLeanPath = $env:LEAN_PATH
 if ($YesMetaPath) { $YesMetaPath = (Resolve-Path -LiteralPath $YesMetaPath).Path }
 Push-Location -LiteralPath $PSScriptRoot
 try {
-  $icPin = '269c978a279e123ff328a7a5b0c684a798335567'
+  $icPin = '7b7a99ed15fc877936e71d97396066f94c7c4fea'
   if ($YesMetaPath) {
     $icRoot = (Resolve-Path -LiteralPath $YesMetaPath).Path
     if ((git -C $icRoot rev-parse HEAD) -ne $icPin) { throw 'Unexpected YesMetaZFC revision' }
@@ -32,10 +32,10 @@ try {
   }
   $icResult = $LASTEXITCODE
   $icAudit
-  if ($icResult -ne 0 -or -not ($icAudit -match 'Checked 111 Jensen theorems and 8 external closure propositions')) {
+  if ($icResult -ne 0 -or -not ($icAudit -match 'Checked 112 Jensen theorems with standard axioms only')) {
     throw 'Jensen audit failed'
   }
-  $icFiles = @('Audit.lean','Jensen.lean','Thinning.lean','Transitions.lean','System.lean','CollapseLevels.lean','Width.lean','lakefile.toml','lean-toolchain','verify.ps1')
+  $icFiles = @('Audit.lean','Jensen.lean','Thinning.lean','Transitions.lean','System.lean','CollapseLevels.lean','Width.lean','lakefile.toml','lake-manifest.json','lean-toolchain','verify.ps1')
   [ordered]@{
     revision = $icPin
     checked_at_utc = [DateTime]::UtcNow.ToString('o')

@@ -4,12 +4,12 @@ import System
 import CollapseLevels
 import Lean
 
-/-! Validate each external syntactic closure calculation anew by a
-kernel-checked reflexivity proof of its exact proposition. Do not
-silently accept any additional assumption in the dependency graph. -/
+/-! Check the entire dependency graph of each listed theorem, including
+the extensionality proof used at every completeness call. -/
 open Lean Elab Command in
 run_elab do
   let roots := #[
+    `InfinitaryCombinatorics.Jensen.of_models,
     `InfinitaryCombinatorics.Jensen.Width.wrap_sat,
     `InfinitaryCombinatorics.Jensen.Width.singleton_rows,
     `InfinitaryCombinatorics.Jensen.Width.weak_of_square,
@@ -121,26 +121,8 @@ run_elab do
     `InfinitaryCombinatorics.Jensen.diamond_relativized,
     `InfinitaryCombinatorics.Jensen.diamond_derives,
     `InfinitaryCombinatorics.Jensen.diamond_in_L_derives]
-  let mut seen : Array Name := #[]
-  let expected := #["choice", "emptySet", "extensionality", "foundation",
-    "infinity", "pairing", "powerSet", "union"]
   for root in roots do
     for ax in ← collectAxioms root do
-      if #[`propext, `Classical.choice, `Quot.sound].contains ax || seen.contains ax then
-        continue
-      let some key := expected.find? (fun k =>
-        ax.toString == "YesMetaZFC.SetTheory.Axioms." ++ k ++ "._native.native_decide.ax_1")
-        | throwError "Unexpected dependency {ax}"
-      let info ← getConstInfo ax
-      let nm := Name.str `InfinitaryCombinatorics.Jensen.Closure key
-      let proof := mkApp2 (mkConst ``Eq.refl [.succ .zero]) (mkConst ``Bool) (mkConst ``Bool.true)
-      addDecl (.thmDecl { name := nm, levelParams := List.nil, type := info.type, value := proof })
-      let deps ← collectAxioms nm
-      for dep in deps do
-        unless #[`propext, `Classical.choice, `Quot.sound].contains dep do
-          throwError "Unexpected dependency {dep} in the replacement proof for {ax}"
-      logInfo m!"Kernel replayed the closure proposition of {ax}"
-      seen := seen.push ax
-  unless seen.size == expected.size do
-    throwError "Unexpected upstream closure set"
-  logInfo m!"Checked {roots.size} Jensen theorems and {seen.size} external closure propositions"
+      unless #[`propext, `Classical.choice, `Quot.sound].contains ax do
+        throwError "Unexpected dependency {ax} in {root}"
+  logInfo m!"Checked {roots.size} Jensen theorems with standard axioms only"
