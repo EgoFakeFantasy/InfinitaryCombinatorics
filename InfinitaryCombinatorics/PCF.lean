@@ -429,6 +429,17 @@ import InfinitaryCombinatorics.PCF.AddressLawGuard
 import InfinitaryCombinatorics.PCF.CleanAddressValue
 import InfinitaryCombinatorics.PCF.CleanPanelOrders
 import InfinitaryCombinatorics.PCF.NarrowPanelTrace
+import InfinitaryCombinatorics.PCF.HeightTraceOrder
+import InfinitaryCombinatorics.PCF.AnchorValueBound
+import InfinitaryCombinatorics.PCF.AnchorValueEscape
+import InfinitaryCombinatorics.PCF.PersistentLowTest
+import InfinitaryCombinatorics.PCF.StablePanelBlock
+import InfinitaryCombinatorics.PCF.LowHeightMinimum
+import InfinitaryCombinatorics.PCF.OrderedLowLaw
+import InfinitaryCombinatorics.PCF.RisingPanelRecursion
+import InfinitaryCombinatorics.PCF.DiagonalHeightTrace
+import InfinitaryCombinatorics.PCF.RisingTraceWidths
+import InfinitaryCombinatorics.PCF.InnerOrderAlternative
 import InfinitaryCombinatorics.PCF.GammaInaccessibility
 import InfinitaryCombinatorics.PCF.StrictCovPP
 import InfinitaryCombinatorics.PCF.StrictCoverSpectrum

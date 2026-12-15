@@ -3496,6 +3496,27 @@ example (h : CommonCleanTrace k B R i τ F Z W a) :
 
 end NarrowPanelExample
 
+section InnerOrderExample
+open PCF PcfProject
+universe w
+variable {δ τ ν : Cardinal.{w}} {k : Point δ → Cardinal.{w}}
+  {Z Y : Set ℕ} {W : PcfProject.Ideal (Point δ)}
+  {a : ULift.{w} ℕ → Cardinal.{w}}
+  {s : Point δ → ULift.{w} ℕ → Cardinal.{w}}
+  {x : ℕ → Point δ} {q : ℕ → Cardinal.{w}}
+
+/-- The stable alternative fixes the value even on further traces. -/
+example (h : StableInner k τ Z W a) (hy : Y ⊆ Z) (ht : HeightHit a Y ν) :
+    ν = τ := h.rigid hy ht
+
+/-- The rising alternative forces eventual finite injectivity on the same trace. -/
+example (hr : ∀ j n, (s j n).IsRegular) (hm : StrictMono q)
+    (h : ∀ n, SpectralTrace (s (x n)) (heightFr Y) (q n) (q n)) :
+    ∃ d, ∀ m ≥ d, m ∈ Y → Function.Injective (fun p : Fin 4 => s (x p.val) ⟨m⟩) :=
+  height_trace_injective hr hm h 4
+
+end InnerOrderExample
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w
