@@ -359,6 +359,12 @@ Boolean 覆盖不必是逐点覆盖；每一层漏掉的点单独证为至多可
 - [GreedyTrace](../InfinitaryCombinatorics/MAD/GreedyTrace.lean) + [BlockExtension](../InfinitaryCombinatorics/MAD/BlockExtension.lean) → [PseudocompactExtension](../InfinitaryCombinatorics/MAD/PseudocompactExtension.lean)：[Corral–Rodrigues，定理 5](https://arxiv.org/pdf/2309.03405v2#page=4)。`pseudocompact_of_ap_eq_c` 仅由 𝔞𝔭 = 𝔠 得到大小 𝔠 的 MAD，其 Ψ 空间的 Vietoris 超空间伪紧；`pseudocompact_extension_of_ap_eq_c` 还保留预先指定的任意大小小于 𝔠 的无限 AD 种子。
 - 这里不再要求 𝔰 = 𝔠，也不声称得到有限相交性。递归对每个 (块列, 候选上邻域) 和旧有限子族统一处理理想正的余集，所以可在递归后按新成员的加入次序贪心选择迹。每列的超滤可不同。若上邻域失效，每个已接受的有限测试对应的余集均为正；该阶段选出的新成员因此必须被接受，却在上邻域外有无穷多点，矛盾。
 
+### PsiStarThresholds
+
+[PsiStars](../InfinitaryCombinatorics/MAD/PsiStars.lean) → [PsiStrongStars](../InfinitaryCombinatorics/MAD/PsiStrongStars.lean) → [PsiStarRows](../InfinitaryCombinatorics/MAD/PsiStarRows.lean) → [PsiFiniteRows](../InfinitaryCombinatorics/MAD/PsiFiniteRows.lean) → [PsiRowNumbers](../InfinitaryCombinatorics/MAD/PsiRowNumbers.lean) → [PsiStarObstructions](../InfinitaryCombinatorics/MAD/PsiStarObstructions.lean) → [PsiStarThresholds](../InfinitaryCombinatorics/MAD/PsiStarThresholds.lean)
+
+对实际 Ψ 空间的一般开覆盖，分别给出选点和选有限开集族的 star-Menger、star-Hurewicz 判据。强版本的阈值为 𝔡、𝔟；若 cof([A]^ℵ₀) ≤ |A|，通常版本有相应阈值。计算有限行表的逐点共尾数与无穷命中数，复用已有 PCF 覆盖引理。不要求极大性，不对其余奇异基数作无条件推广。
+
 ## English
 
 Import `InfinitaryCombinatorics` and open `InfinitaryCombinatorics.MADTheory`. See [Examples](../Examples.lean). MAD families are infinite here. A positive set lies outside the generated ideal I(A). Complete separability requires literal containment of a member.
@@ -727,6 +733,12 @@ The proof follows [Schrittesser, §§2–3](https://arxiv.org/pdf/1703.01806#pag
 
 - [GreedyTrace](../InfinitaryCombinatorics/MAD/GreedyTrace.lean) + [BlockExtension](../InfinitaryCombinatorics/MAD/BlockExtension.lean) → [PseudocompactExtension](../InfinitaryCombinatorics/MAD/PseudocompactExtension.lean): [Corral–Rodrigues, Theorem 5](https://arxiv.org/pdf/2309.03405v2#page=4). `pseudocompact_of_ap_eq_c` gives a MAD of size 𝔠 with pseudocompact Vietoris hyperspace. The formal proof also preserves a prescribed infinite AD seed of size < 𝔠 (`pseudocompact_extension_of_ap_eq_c`).
 - We do **not** assume 𝔰 = 𝔠 or conclude fin-intersection. We handle every positive finite request for each pair (block sequence, proposed upper test). Thus one occurrence of a pair suffices, and `greedy_ultrafilter` can select traces in order after the recursion. A failed upper test leaves a positive remainder for every finite set of earlier accepted traces. This forces acceptance of the new member, which nevertheless has infinitely many points outside the test. The free ultrafilter can depend on the block sequence. This is not the assertion that a single ultrafilter works for all of them.
+
+### Prove the star-Menger and star-Hurewicz tests for Isbell–Mrówka spaces
+
+[PsiStars](../InfinitaryCombinatorics/MAD/PsiStars.lean) → [PsiStrongStars](../InfinitaryCombinatorics/MAD/PsiStrongStars.lean) → [PsiStarRows](../InfinitaryCombinatorics/MAD/PsiStarRows.lean) → [PsiFiniteRows](../InfinitaryCombinatorics/MAD/PsiFiniteRows.lean) → [PsiRowNumbers](../InfinitaryCombinatorics/MAD/PsiRowNumbers.lean) → [PsiStarObstructions](../InfinitaryCombinatorics/MAD/PsiStarObstructions.lean) → [PsiStarThresholds](../InfinitaryCombinatorics/MAD/PsiStarThresholds.lean)
+
+[Tsaban, §§1–2](https://arxiv.org/pdf/1405.7208#page=2), including Bonanzinga–Matveev's strong tests. Quantify over arbitrary open covers of the actual Ψ-space. Point selections characterize |A| < 𝔡 and |A| < 𝔟. Ordinary finite subfamilies give exact finite-row tests. For infinite X, pointwise cofinality of Fin(X)^ω is max(𝔡, cof([X]^ℵ₀)), and catching every table on infinitely many coordinates has minimum max(𝔟, cof([X]^ℵ₀)). Reuse the PCF covering API. When cof([A]^ℵ₀) ≤ |A|, the two ordinary thresholds agree with the corresponding strong ones. Include the continuum obstruction, finite-index alephs, the 𝔟 = 𝔠 corollary, and the ℵ₁ = 𝔟 < 𝔡 separation example. No assumption of maximality and no unconditional size characterization for the remaining singular cases.
 
 ## 参考文献 · References
 

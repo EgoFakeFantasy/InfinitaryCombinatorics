@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-12-14T09:52:08.4431168Z",
+  "checked_at_utc": "2026-12-15T08:53:16.4992990Z",
   "lean_toolchain": "leanprover/lean4:v4.30.0",
   "mathlib_revision": "c5ea00351c28e24afc9f0f84379aa41082b1188f",
   "build": "passed",
@@ -7,9 +7,9 @@
   "unfolded_R0_statements": "passed",
   "formalization_statements": "passed",
   "axiom_audit": "passed",
-  "declarations": 8698,
-  "theorem_constants": 6338,
-  "library_modules": 666,
+  "declarations": 8783,
+  "theorem_constants": 6387,
+  "library_modules": 673,
   "permitted_axioms": [
     "propext",
     "Classical.choice",
@@ -19,11 +19,11 @@
   "whitespace_scan": "passed",
   "module_coverage": "passed",
   "base_import_isolation": "passed",
-  "base_modules": 589,
+  "base_modules": 596,
   "R0_snapshot_hashes": "unchanged",
   "source_hashes": [
     {
-      "sha256": "2db7f7eed4f5445137a2523fa2841070c8bedfa73751909e1964293f4e7b8377",
+      "sha256": "d4bd6ca041b3b3f4319ed284222f119c20daea7ad8f6f70b3b842de012331819",
       "path": "Audit.lean"
     },
     {
@@ -31,7 +31,7 @@
       "path": "CheckFormalizations.lean"
     },
     {
-      "sha256": "b05302896c84aec590310991ff8d235a31f731e456553951c3e811feb96c1e30",
+      "sha256": "7743ed923cc21a7573e5dae2ff7554d3af4d9398d44f4b5d98f588d4236819d7",
       "path": "Examples.lean"
     },
     {
@@ -163,7 +163,7 @@
       "path": "Formalizations/Roitman/NonFI.lean"
     },
     {
-      "sha256": "7be4b93099db31c15c470c77060347771cd8df2910b224d63ea36a714729457b",
+      "sha256": "49d9f2e3af49828d30c67e9bf461dcfc4cd5dcaffb1a0919bf9a349a8ae2ff93",
       "path": "InfinitaryCombinatorics.lean"
     },
     {
@@ -1475,8 +1475,36 @@
       "path": "InfinitaryCombinatorics/MAD/PsiBlocks.lean"
     },
     {
+      "sha256": "b6cd05278ec6b93538de10ff9a8d665dbf4c55008388508eedbb6c1d50e31b99",
+      "path": "InfinitaryCombinatorics/MAD/PsiFiniteRows.lean"
+    },
+    {
       "sha256": "ec74d33e8a20ed018ddb33ffeec9e062e9f5e5644797e77d1560842fc0f43959",
       "path": "InfinitaryCombinatorics/MAD/PsiForcingAxiom.lean"
+    },
+    {
+      "sha256": "e774dc1e838342cc1084532045014cfa4645c0b205de5a1a7a6d9c2115012495",
+      "path": "InfinitaryCombinatorics/MAD/PsiRowNumbers.lean"
+    },
+    {
+      "sha256": "06022bbbe8930419ccfbaeaceefee35e40b003d221ec50cd89386988ec8d1914",
+      "path": "InfinitaryCombinatorics/MAD/PsiStarObstructions.lean"
+    },
+    {
+      "sha256": "f1704e45b0f869e12d9552eebc3b07c350ff07ba50c32eb85b547b99e02ea040",
+      "path": "InfinitaryCombinatorics/MAD/PsiStarRows.lean"
+    },
+    {
+      "sha256": "77fa4cc865a047e745849c53748fd1438273880c2023779c314ac9fb31333a84",
+      "path": "InfinitaryCombinatorics/MAD/PsiStars.lean"
+    },
+    {
+      "sha256": "7e5b18b6a5e45ab324c9b1ee25e73313911f3d2600290ad58c3d5996ee7ade4e",
+      "path": "InfinitaryCombinatorics/MAD/PsiStarThresholds.lean"
+    },
+    {
+      "sha256": "b239a35926be545771c1a393dec071bef9c018b87bc95cf5d5edb09f83792e66",
+      "path": "InfinitaryCombinatorics/MAD/PsiStrongStars.lean"
     },
     {
       "sha256": "ccb89145c7814ff7be361e4e80136303a162843b6807239e134a75c10ab1c255",
