@@ -233,6 +233,16 @@ import InfinitaryCombinatorics.PCF.RowRectangle
 import InfinitaryCombinatorics.PCF.RectangularTransfer
 import InfinitaryCombinatorics.PCF.UniformRectangles
 import InfinitaryCombinatorics.PCF.AdjacentClub
+import InfinitaryCombinatorics.PCF.HeightSlab
+import InfinitaryCombinatorics.PCF.SlabLaw
+import InfinitaryCombinatorics.PCF.SlabAscent
+import InfinitaryCombinatorics.PCF.SlabCapture
+import InfinitaryCombinatorics.PCF.SlabWidth
+import InfinitaryCombinatorics.PCF.SlabCut
+import InfinitaryCombinatorics.PCF.SlabPseudopower
+import InfinitaryCombinatorics.PCF.RawSlab
+import InfinitaryCombinatorics.PCF.SlabGap
+import InfinitaryCombinatorics.PCF.SlabClub
 import InfinitaryCombinatorics.PCF.GammaInaccessibility
 import InfinitaryCombinatorics.PCF.StrictCovPP
 import InfinitaryCombinatorics.PCF.StrictCoverSpectrum
