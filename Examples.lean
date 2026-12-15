@@ -2423,6 +2423,29 @@ example {I : Type w} [LinearOrder I] [WellFoundedLT I]
 
 end GeneratorCutTransferExample
 
+section OmegaLimitClubExample
+open PCF PcfProject
+universe w
+
+/-- It already suffices that the original pp's have a bounded
+finite jump on club many cuts, even a different one at each cut. -/
+example {μ δ : Cardinal.{w}} {k : Point δ → Cardinal.{w}}
+    (hf : FiniteRowClub k μ)
+    (hm : μ.IsSingular) (hd : δ.IsRegular) (hu : ℵ₀ < δ)
+    (hk : ∀ i, δ < k i) (hb : ∀ i, k i < μ)
+    (hg : StrictMono k) (hc : ContinuousBelow k)
+    (he : ∀ ξ < μ, ∃ i, ξ < k i)
+    (hw : ∀ i, pseudopower (omegaStep (k i)) = Order.succ (omegaStep (k i)))
+    {D : Set (Point δ)} (hD : IsClub D)
+    (hcut : ∀ i ∈ D, Order.IsSuccLimit i → ∃ n, pseudopower (k i) ≤ finStep (k i) n) :
+    OmegaOneClub k μ := by
+  refine hf.omega_of_pp_cuts hm hd hu hk hb hg hc he hw hD ?_
+  intro i hi hl
+  obtain ⟨n,hn⟩ := hcut i hi hl
+  exact hn.trans ((finStep_lt_omegaStep _ n).le.trans (Order.le_succ _))
+
+end OmegaLimitClubExample
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w

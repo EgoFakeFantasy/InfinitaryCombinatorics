@@ -1391,6 +1391,26 @@ cof([μ]^{≤θ}, ⊆)≤L。这里不将逐个小支撑的谱界误充为全体
 这是 [Gitik–Schindler–Shelah Sh:805, §2](https://shelah.logic.at/files/199386/805.pdf#page=11)
 的一个充分条件；局部 pp 上界是明确前提，不作为原文全局假设的自动推论。
 
+### 由全局有限行到 ω+1：驻集障碍和带截点上界的 club 定理
+
+目标是 [Gitik–Schindler–Shelah Sh:805 定理 2.7](https://shelah.logic.at/files/199386/805.pdf#page=11)。
+μ 奇异且不可数共尾，δ=cf μ，kᵢ 在 μ 下严格递增、连续、共尾且大于 δ。
+每个正有限 n 只假定有 club Cₙ，使 Cₙ 上第 n 行的谱中低于 μ 的值都属于第 n 行原序列。
+标签索引不必在 Cₙ 中。另假设每个 kᵢ 的 ω 次后继上的 pp 最小。
+
+[OmegaRowBound](../InfinitaryCombinatorics/PCF/OmegaRowBound.lean) 和
+[OmegaRowSelection](../InfinitaryCombinatorics/PCF/OmegaRowSelection.lean)
+把所有行放进同一套生成元。在任意给定 club 内选驻集 E，使竖向生成元的有限截点一致。
+对 E 的每个严格聚点 i，若低于 μ 的标签在 ω+1 行对应生成元共尾命中该截点，
+则此标签至少为 kᵢ 的 ω+1 次后继。`FiniteRowClub.stationary_lower` 不要求下方截点满足任何 pp 上界，
+也不把全局行谱包含改读为每个初段模有界理想的 tcf。
+
+[OmegaLimitClub](../InfinitaryCombinatorics/PCF/OmegaLimitClub.lean)
+的 `FiniteRowClub.stationary_large_of_failure` 表明：若 ω+1 行的 club 结论失败，
+则非零极限 i 中有驻集多个满足 pp(kᵢ)≥kᵢ 的 ω+2 次后继。
+`FiniteRowClub.omega_of_pp_cuts` 在额外的 club 截点界 pp(kᵢ)≤kᵢ 的 ω+1 次后继下给出所需全局包含。
+这是显式附加在 **kᵢ 本身** 的条件，未宣称其从 ω 次后继的假设自动推出，也未宣称无条件完成定理 2.7。
+
 ## 尾序尺度
 
 [ScalePoints](../InfinitaryCombinatorics/PCF/ScalePoints.lean) 在同一 universe 内分开尺度长度 X、坐标 I 和正规基数族 a。这里的比较是最终逐点严格小于。尺度要求每个截面都被某项最终严格支配。通常取 I 为奇异基数 κ 的共尾度，X 为 κ⁺。定理逐一列出对这些参数用到的条件。
