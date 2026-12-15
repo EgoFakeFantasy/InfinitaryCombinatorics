@@ -409,6 +409,16 @@ import InfinitaryCombinatorics.PCF.FloorSystemSeparation
 import InfinitaryCombinatorics.PCF.FloorWidthLaw
 import InfinitaryCombinatorics.PCF.RowWidthAlternative
 import InfinitaryCombinatorics.PCF.UniformFloorEscape
+import InfinitaryCombinatorics.PCF.FreeHeightArray
+import InfinitaryCombinatorics.PCF.HeightColumnLaw
+import InfinitaryCombinatorics.PCF.ColumnPanelRead
+import InfinitaryCombinatorics.PCF.ColumnPanelScreen
+import InfinitaryCombinatorics.PCF.AnchoredTranspose
+import InfinitaryCombinatorics.PCF.SwappedProfile
+import InfinitaryCombinatorics.PCF.NarrowHeightLaw
+import InfinitaryCombinatorics.PCF.CommonHeightLimit
+import InfinitaryCombinatorics.PCF.TerminalTransposeLaw
+import InfinitaryCombinatorics.PCF.PanelFubiniExchange
 import InfinitaryCombinatorics.PCF.GammaInaccessibility
 import InfinitaryCombinatorics.PCF.StrictCovPP
 import InfinitaryCombinatorics.PCF.StrictCoverSpectrum

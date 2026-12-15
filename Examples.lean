@@ -3451,6 +3451,30 @@ example (h : EscapeLine k B R i τ α V g x a)
 
 end UniformFloorEscapeExample
 
+section PanelExchangeExample
+open PCF PcfProject
+universe w
+variable {δ τ : Cardinal.{w}} {k : Point δ → Cardinal.{w}}
+  {U : PcfProject.Ideal (Point δ)} {V : Point δ → PcfProject.Ideal (Point δ)}
+  {b c : Point δ → Cardinal.{w}} {s : Point δ → ULift.{w} ℕ → Cardinal.{w}}
+  {J : Point δ → PcfProject.Ideal (ULift.{w} ℕ)} {L : PcfProject.Ideal (ULift.{w} ℕ)}
+
+/-- Exchange the last two laws, keeping the same outside law and true value. -/
+example (h : JointOrders k U τ V b s J c) {ν : Cardinal.{w}}
+    (ht : HasTrueCofinality
+      (frame (rowArray k) (U.fubini fun j => sitesOutside (V j) (J j))) (length ν)) :
+    HasTrueCofinality
+      (frame (rowArray k) (U.fubini fun j => heightsOutside (V j) (J j))) (length ν) :=
+  unique_tcf _ h.before ht ▸ h.after
+
+/-- On selected narrow rows a genuine terminal law also realizes the height profile. -/
+example (i : Point δ) (h : SameInnerOrder k τ (V i) L (s i))
+    {ν : Cardinal.{w}} (ht : HasTrueCofinality (frame (s i) L) (length ν)) :
+    HasTrueCofinality (frame (horizontalRow k 0) (V i)) (length ν) :=
+  unique_tcf _ h.2.1 ht ▸ h.1
+
+end PanelExchangeExample
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w

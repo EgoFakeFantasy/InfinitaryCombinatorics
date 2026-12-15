@@ -1,4 +1,4 @@
-ℹ [3682/3925] Replayed Formalizations.A1.Check
+ℹ [3842/3966] Replayed Formalizations.A1.Check
 info: Formalizations/A1/Check.lean:91:0: 'InfinitaryCombinatorics.Formalizations.A1.cantorPair_closedForm' depends on axioms: [propext, Quot.sound]
 info: Formalizations/A1/Check.lean:92:0: 'InfinitaryCombinatorics.Formalizations.A1.countable_convex_partition' depends on axioms: [propext,
  Classical.choice,
@@ -19,15 +19,16 @@ info: Formalizations/A1/Check.lean:97:0: 'InfinitaryCombinatorics.Formalizations
 info: Formalizations/A1/Check.lean:98:0: 'InfinitaryCombinatorics.Formalizations.A1.KA_implies_KAomegaOne' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-✔ [3945/3956] Built InfinitaryCombinatorics.PCF.AnchoredFloorScreen (1.8s)
-✔ [3946/3956] Built InfinitaryCombinatorics.PCF.SlabEscapeProfile (1.3s)
-✔ [3947/3956] Built InfinitaryCombinatorics.PCF.SlabEscapeWitness (1.5s)
-✔ [3948/3956] Built InfinitaryCombinatorics.PCF.SeparatedFloorLaw (1.3s)
-✔ [3949/3956] Built InfinitaryCombinatorics.PCF.RisingFloorSystems (1.4s)
-✔ [3950/3956] Built InfinitaryCombinatorics.PCF.FloorSystemSeparation (1.6s)
-✔ [3951/3956] Built InfinitaryCombinatorics.PCF.FloorWidthLaw (1.4s)
-✔ [3952/3956] Built InfinitaryCombinatorics.PCF.RowWidthAlternative (1.4s)
-✔ [3953/3956] Built InfinitaryCombinatorics.PCF.UniformFloorEscape (1.3s)
-✔ [3954/3956] Built InfinitaryCombinatorics.PCF (1.1s)
-✔ [3955/3956] Built InfinitaryCombinatorics (2.8s)
-Build completed successfully (3956 jobs).
+✔ [3954/3966] Built InfinitaryCombinatorics.PCF.FreeHeightArray (1.7s)
+✔ [3955/3966] Built InfinitaryCombinatorics.PCF.HeightColumnLaw (1.4s)
+✔ [3956/3966] Built InfinitaryCombinatorics.PCF.ColumnPanelRead (1.5s)
+✔ [3957/3966] Built InfinitaryCombinatorics.PCF.ColumnPanelScreen (1.3s)
+✔ [3958/3966] Built InfinitaryCombinatorics.PCF.AnchoredTranspose (1.4s)
+✔ [3959/3966] Built InfinitaryCombinatorics.PCF.SwappedProfile (1.6s)
+✔ [3960/3966] Built InfinitaryCombinatorics.PCF.NarrowHeightLaw (1.4s)
+✔ [3961/3966] Built InfinitaryCombinatorics.PCF.CommonHeightLimit (1.4s)
+✔ [3962/3966] Built InfinitaryCombinatorics.PCF.TerminalTransposeLaw (1.3s)
+✔ [3963/3966] Built InfinitaryCombinatorics.PCF.PanelFubiniExchange (1.5s)
+✔ [3964/3966] Built InfinitaryCombinatorics.PCF (1.2s)
+✔ [3965/3966] Built InfinitaryCombinatorics (2.4s)
+Build completed successfully (3966 jobs).
