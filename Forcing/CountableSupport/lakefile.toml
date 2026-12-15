@@ -26,7 +26,11 @@ roots = ["SupportBound", "NamedStep", "RealTrace", "Reading", "CountableSupport"
   "ContinuationWindows", "ContinuationStep", "ContinuationTail",
   "HullChoice", "HullMaximum", "HullWitness", "HullRaw", "HullTables",
   "HullFit", "HullContext", "HullSchemas", "HullWindows", "HullDecode",
-  "HullAdvance", "HullFinite", "HullPreparation", "UniformMoves"]
+  "HullAdvance", "HullFinite", "HullPreparation", "UniformMoves",
+  "InitialMaster", "UniformStart", "RequestAcceptance", "RequestFusion",
+  "RequestRecursion", "RequestDensity", "RequestGraph", "RequestObstruction",
+  "SplitRequests", "SplitSerial", "BaseRequests", "BaseSerial",
+  "MillerSerialValues"]
 
 [[require]]
 name = "YesMetaZFC"
