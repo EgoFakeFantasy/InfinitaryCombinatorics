@@ -3863,6 +3863,12 @@ private def requiredNames8 : Array Lean.Name := #[
     `InfinitaryCombinatorics.Formalizations.R0.triangleValue_ne_of_bit]
 
 private def requiredNames9 : Array Lean.Name := #[
+    `InfinitaryCombinatorics.Forcing.Boolean.represented,
+    `InfinitaryCombinatorics.Forcing.Boolean.graph_value,
+    `InfinitaryCombinatorics.Forcing.Boolean.zfc_top,
+    `InfinitaryCombinatorics.Forcing.Boolean.zfc_sound,
+    `InfinitaryCombinatorics.Forcing.Boolean.Point.models_zfc,
+    `InfinitaryCombinatorics.Forcing.Boolean.zfc_consistent_insert,
     `InfinitaryCombinatorics.Forcing.Boolean.subst_value,
     `InfinitaryCombinatorics.Forcing.Boolean.cover_value,
     `InfinitaryCombinatorics.Forcing.Boolean.maximum,

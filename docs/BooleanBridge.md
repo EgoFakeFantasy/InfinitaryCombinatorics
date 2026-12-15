@@ -70,4 +70,35 @@ Names ─┬─ Formula ─ Substitution ─┬─ Mixing ─ Point ─ Quotient
 再用 `Random.ccc`、`ChainCondition.good_ground` 和 `Good.noCover` 排除覆盖。
 上支利用混合引理取得存在量词的见证，并在商结构中复用原推导核的可靠性。
 两支在 `Application` 汇合。这里的量词遍历整个名字层级，候选集和响应族由赋值指定。
-`consistent_insert` 已处理任意给定理论的逐公理赋顶前提。此模块尚未验证 ZFC 全部公理赋顶。
+`consistent_insert` 已处理任意给定理论的逐公理赋顶前提。以下模块将它实例化到 ZFC。
+
+## ZFC and the two name presentations / ZFC 与两种名字表示
+
+```text
+Mathlib CompleteBooleanAlgebra B + YesMetaZFC.Model.Boolean.Maximum
+    → Graph → Transfer → ZFC ← Soundness
+                           ↑
+                 YesMetaZFC.Model.Boolean.ZFC
+```
+
+1. `algebra B` implements the upstream order and Boolean operations on B.
+   `tree_eq` compares the two well-founded recursions on every node.
+   `represented` uses upstream `root_sum` to obtain a graph for each tree
+   up to equality of value ⊤.
+2. `graph_value` compares every formula, including open formulas.
+   The two representations need not have the same indexing types.
+   Substitution along `represented` proves both quantified cases.
+3. `zfc_top` transfers upstream `project_zfc`, including its original
+   separation, collection and choice proofs. `zfc_sound` handles any
+   Project derivation from ZFC. `Point.models_zfc` applies to the very
+   same quotient used in the random forcing example in `Examples.lean`.
+4. `zfc_consistent_insert` has parameters `{B : Type u}`,
+   `[CompleteBooleanAlgebra B]`, `{s : Project.Sentence}` and
+   `sentence B s ≠ ⊥`. Its conclusion is
+   `Project.Consistent (YesMetaZFC.SetTheory.Theory.insert s ZFC)`.
+   The positive condition suffices by `consistent_below`.
+
+上游小图和本库递归树使用同一个 B。每棵树都有布尔等值为顶的图表示，
+故可在全称和存在量词下换表示。由此直接复用上游的逐公理证明。
+一致性结论在 Lean 宿主中取得，使用的公理为 `propext`、`Classical.choice`
+与 `Quot.sound`。它不提供对象 ZFC 内部的自证一致性推导。
