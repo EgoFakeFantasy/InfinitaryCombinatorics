@@ -1509,6 +1509,13 @@ cof([μ]^{≤θ}, ⊆)≤L。这里不将逐个小支撑的谱界误充为全体
 - [SpectralFirstTrace](../InfinitaryCombinatorics/PCF/SpectralFirstTrace.lean) 与 [SpectralPrefixBound](../InfinitaryCombinatorics/PCF/SpectralPrefixBound.lean)：`FirstTrace a μ ν` 指 ν > μ 在所有小于 μ 的因子上出现，但在任何小于 μ 的有界前段均不出现。若对每个下方有原因子无界逼近的 μ，这样的 ν 至多有 μ 个，则得到全谱嵌套。
 - [SpectralLoadCriterion](../InfinitaryCombinatorics/PCF/SpectralLoadCriterion.lean) 给出**存在轻负载辅助族**的等价判据，未声称该条件对嵌套本身必要。[SpectralTraceJump](../InfinitaryCombinatorics/PCF/SpectralTraceJump.lean) 的 `spectral_trace_jump` 证明：嵌套若失败，则在某个奇异 ℵ 不动点 μ 上，首次出现的不同外标签严格多于 μ 个，且 ppΓ(μ, |I|⁺, ω) ≥ ℵ_{ord(μ)+ord(μ⁺)}。这里限制的是宽支撑伪幂，不是普通 pp；尚未排除这种情形。
 
+## 全谱嵌套：逐测试的外部过载
+
+- [SpectralRanks](../InfinitaryCombinatorics/PCF/SpectralRanks.lean) 中的 `SeparatedRanks` 要求每个正则基数 θ 以下的标签在 θ 内有界。这排除了弱不可达点的下方积聚，未限制总标签数。[SpectralRankReaders](../InfinitaryCombinatorics/PCF/SpectralRankReaders.lean) 分别对每个标签自己的理想给出同时读码及对角界。
+- 选择两族生成元 G 和 W。对测试 Wν，只计入其谱中、且 G 行经过原坐标 i 的标签。当数目达到 aᵢ 且 i 不在 Wν 时，才把 i 计为[过载](../InfinitaryCombinatorics/PCF/SpectralColumnExcess.lean)。若这些坐标在 J≤ν 中，[逐测试估计](../InfinitaryCombinatorics/PCF/SpectralRankTests.lean) 和 [`SeparatedRanks.system_of_excess`](../InfinitaryCombinatorics/PCF/SpectralRankSystem.lean) 给出同一套全谱嵌套生成元。
+- [SpectralLocalLoad](../InfinitaryCombinatorics/PCF/SpectralLocalLoad.lean) 与 [SpectralLabelCover](../InfinitaryCombinatorics/PCF/SpectralLabelCover.lean) 允许从每个测试中扣除一份共同的轻负载清单。若 μ 以下各有界原坐标段的谱均低于 μ，可[加入](../InfinitaryCombinatorics/PCF/SpectralPaidRows.lean) 至多 μ 个高标签。此时只需对每个非最大高标签找到[剩余宽度](../InfinitaryCombinatorics/PCF/SpectralResidualWidth.lean) 小于 μ 的测试。
+- [SpectralCondensation](../InfinitaryCombinatorics/PCF/SpectralCondensation.lean) 在同一分离及初段条件、μ 以下首次标签清单逐段有界时，给出失败所需的非最大凝聚标签数量或其生成元的宽度下界。尚未排除一般情形。
+
 ## 全谱嵌套的传递、拼接与共同反例
 
 这里要求一套生成元同时满足：只要标签 η 是 Bν **上某个超滤乘积的真共尾数**，就有 Bη ⊆ Bν。不要求 η 是 Bν 上的原坐标值。

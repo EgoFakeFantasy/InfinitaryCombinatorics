@@ -2712,6 +2712,17 @@ example (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i)
   obtain ⟨μ,hl,_,_,_,jump⟩ := spectral_trace_jump hr hp h
   exact (bound μ hl).not_ge jump
 
+/-- Only excessive load outside a test is charged. The test table
+and the generator table can be unrelated. -/
+example (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i)
+    (sep : SeparatedRanks b) (inj : Function.Injective b)
+    (all : ∀ ν, Possible a ν → ν ∈ range b)
+    (G W : X → Set I) (g : ∀ x, Generates a (b x) (G x))
+    (w : ∀ x, Generates a (b x) (W x))
+    (ok : ∀ x, (belowIdeal a (Order.succ (b x))).Small (spectralExcess a b G (W x))) :
+    ∃ C, SpectralSystem a (fun x : {ν // Possible a ν} => x.val) C :=
+  sep.system_of_excess hr hp inj all g w ok
+
 end SpectralIncidenceExample
 
 section SpectralPastingExample
