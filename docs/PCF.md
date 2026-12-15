@@ -1642,6 +1642,15 @@ cof([μ]^{≤θ}, ⊆)≤L。这里不将逐个小支撑的谱界误充为全体
 - `StableTerminal.representable`、`TerminalAlternative.near`：最终切点 q 上的 κ_q 严格超过每个更早的 κⱼ^{+ω}，以 cf κ_q 个坐标给出 τ 的普通 Γ 表示，故 κ_q<τ≤pp(κ_q)。若 τ 被从 κᵢ 开始有限次迭代 μ↦μ^{+ω} 之一所界，则实际保留原切点 i 和 U 大的支撑；否则后位情形要求 κ_q 超过所有这些迭代。
 - `FiniteRowClub.stationary_forward_of_failure`：保留原共同正有限行 club、驻集多个源切点及前一节的完整有限带二分；每个切点的实际律都满足上述替代结论。
 
+## Sh:805 2.7：不可数共尾切点的 ω² 界
+
+[Gitik–Schindler–Shelah，Theorem 2.7](https://shelah.logic.at/files/199386/805.pdf#page=10) 的无条件局部估计。以下不等于原全局 club 结论。记 α₀=κᵢ，αₘ₊₁=αₘ^{+ω}，则 `omegaSquareStep` 为各 αₘ 的上确界，即 κᵢ^{+ω²}。
+
+- `CutLaw.omegaSquare_lt`：设 i 是共同正有限行迹 C 的不可数共尾切点，κᵢ 奇异。任取 C∩i 上包含所有尾段的超滤 U。若其终行真值 τ<μ 不属于全局终行标签，则 κᵢ^{+ω²}<τ。不要求 τ 最小或 U 可数完备。Examples 直接从反面给出此范围内的终行谱包含。
+- `HeightTrap.pure_block_exit`、`pure_iterate_exit`：给定任意有限个相邻 ω-块。对每个有候选地址的块，利用该地址处的 pp 等式，把块中所有基址的充分高纯行同时放入该块的终端生成元；遇到大于 τ 的终标则改用有限后继深度。用同一 U 逐站排除各块，阈值允许随站变化。
+- `CutLaw.pure_escape_window`：对任意给定 m，可取共尾子集 X⊆C∩i 和统一阈值 d，使得对所有 n≥d 及 X 上任一尾超滤，正有限行的真值都严格小于原 τ，且来自某个 κₜ≥αₘ 的真实 n 行地址。取样只依赖不可数共尾性；不声称 X 属于 U，亦不声称改换后的终行真值不变。
+- `FiniteRowClub.stationary_square_of_failure`：保留前一节的驻集源、实际尾律与最小非法值。若 τ≤κᵢ^{+ω²}，则 cf(i)=ω，且 `CutLaw.small_value` 保证在原 U 的大集上已有 τ 的模有界真尺度；若 cf(i)>ω，则有全部上述窗口。未排除可数共尾或 ω² 以上的非法终值。
+
 ## 尾序尺度
 
 [ScalePoints](../InfinitaryCombinatorics/PCF/ScalePoints.lean) 在同一 universe 内分开尺度长度 X、坐标 I 和正规基数族 a。这里的比较是最终逐点严格小于。尺度要求每个截面都被某项最终严格支配。通常取 I 为奇异基数 κ 的共尾度，X 为 κ⁺。定理逐一列出对这些参数用到的条件。
