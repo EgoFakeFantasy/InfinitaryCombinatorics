@@ -354,3 +354,13 @@ Under ground CH and at the ground second uncountable cardinal, [MillerReapingVal
 [MillerAllBases](MillerAllBases.lean) 的 `Miller.pbase_all` 对外部可数的 ZFC 地模型和可数支撑 Miller 迭代的任意内部阶段证明 P 点基的保持。[AllGenerics](AllGenerics.lean) 在地模型中对最大条件的力迫判断归纳，覆盖每个严格前缀的**所有**泛型。[BasePreservation](BasePreservation.lean) 选取从稳定阶段之后开始的共尾序列。[BaseThread](BaseThread.lean) 在内部递归中固定同一个地模型集合 X。[BaseCommit](BaseCommit.lean) 把新前缀拼入终端条件，保留已有决定和后续请求的可实现性。
 
 在地模型满足 CH、迭代长度取地模型的 ℵ₂ 时，[MillerReapingValues](MillerReapingValues.lean) 在内部泛型扩张中证明 **𝔟 = 𝔯 = ℵ₁，𝔡 = 𝔠 = ℵ₂**，同时识别两个 Hartogs 后继。该计算不依赖分裂保持。𝔰 的取值仍需单独证明。
+
+### Dense requests on a countable trace / 可数迹上的稠密请求
+
+[TraceRequests](TraceRequests.lean) considers requests in an outer countable elementary submodel W, dense on the conditions in N. Both N and its elements belong to W. [TraceProject](TraceProject.lean) proves that after restricting each request to N, projection to a prefix preserves this density. [TraceSchedule](TraceSchedule.lean) schedules the requests internally.
+
+[TraceLimit](TraceLimit.lean) starts at the given left endpoint and fuses at sup(N ∩ γ), which can be strictly below γ. The comparison with the original quotient name uses YesMetaZFC’s `row_pr_total_l`. [TraceInduction](TraceInduction.lean) extends the adjacent-step property to arbitrary internal intervals. [TracePreservation](TracePreservation.lean) reduces ω-splitting preservation for a specified ground family to **adjacent** trace preservation. Its hypothesis `TraceSuccessors` still requires an application to the actual forcing at successors.
+
+[TraceRequests](TraceRequests.lean) 处理外层可数初等子模型 W 中的请求，只要求它们在 N 中的条件上稠密。N 本身及其元素都属于 W。[TraceProject](TraceProject.lean) 证明先将请求限制到 N 再投影到前缀仍保持这种稠密性。[TraceSchedule](TraceSchedule.lean) 在模型内枚举这些请求。
+
+[TraceLimit](TraceLimit.lean) 从指定左端点出发，在可能严格小于 γ 的 sup(N ∩ γ) 处融合，利用 YesMetaZFC 的 `row_pr_total_l` 与原商名称比较。[TraceInduction](TraceInduction.lean) 把相邻阶段的性质传递到任意内部区间。[TracePreservation](TracePreservation.lean) 将指定地模型族的 ω-分裂保持归约到**相邻后继步**的迹保持。应用时仍需对具体后继力迫证明 `TraceSuccessors`。

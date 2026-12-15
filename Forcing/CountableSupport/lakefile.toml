@@ -37,7 +37,11 @@ roots = ["SupportBound", "NamedStep", "RealTrace", "Reading", "CountableSupport"
   "SplitStart", "SplitThread", "SplitPreservation",
   "BaseSplice", "BaseLive", "BaseCommit", "BaseInvariant",
   "BaseRefine", "BaseAdvance", "BaseStart", "BaseThread",
-  "BasePreservation", "AllGenerics", "MillerAllBases", "MillerReapingValues"]
+  "BasePreservation", "AllGenerics", "MillerAllBases", "MillerReapingValues",
+  "TraceRequests", "TraceSeed", "TraceProject", "TraceCut",
+  "TraceSchedule", "TraceState", "TraceThread", "TraceLimit",
+  "TraceCompose", "TraceInduction", "TraceZero", "TraceSplitting",
+  "TracePreservation"]
 
 [[require]]
 name = "YesMetaZFC"

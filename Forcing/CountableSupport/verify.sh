@@ -67,7 +67,11 @@ for module in SupportBound NamedStep RealTrace Reading CountableSupport CohenChe
     SplitStart SplitThread SplitPreservation \
     BaseSplice BaseLive BaseCommit BaseInvariant \
     BaseRefine BaseAdvance BaseStart BaseThread \
-    BasePreservation AllGenerics MillerAllBases MillerReapingValues; do
+    BasePreservation AllGenerics MillerAllBases MillerReapingValues \
+    TraceRequests TraceSeed TraceProject TraceCut \
+    TraceSchedule TraceState TraceThread TraceLimit \
+    TraceCompose TraceInduction TraceZero TraceSplitting \
+    TracePreservation; do
   lean -o "$out/$module.olean" "$module.lean"
 done
 lean Audit.lean
