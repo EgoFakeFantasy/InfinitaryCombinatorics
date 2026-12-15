@@ -2622,6 +2622,54 @@ example {μ : Cardinal.{w}} {k : Point (Order.succ ℵ₀) → Cardinal.{w}}
 
 end RowGapThresholdExample
 
+section PrescribedPpSegmentsExample
+open PCF PcfProject
+universe w
+
+/-- A single cutoff handles arbitrary admissible intermediate
+singulars, not only entries in the given cofinal sequence. -/
+example {L θ δ σ : Cardinal.{w}} {k : Point δ → Cardinal.{w}}
+    (h : EventuallyGammaClosed L θ σ)
+    (hm : L.IsSingular) (hd : δ.IsRegular) (hu : ℵ₀ < δ)
+    (hr : θ.IsRegular) (ht : θ < L)
+    (hg : StrictMono k) (hc : ContinuousBelow k)
+    (hb : ∀ i, k i < L) (he : ∀ η < L, ∃ i, η < k i) :
+    ∃ ξ < L, θ ≤ ξ ∧ ∃ C : Set (Point δ), IsClub C ∧ ∀ i ∈ C, ∀ η,
+      ξ < η → η < k i → η.IsSingular → σ ≤ η.ord.cof → η.ord.cof < θ →
+      ppGammaStrict η θ σ < k i := by
+  obtain ⟨ξ,hξ,ht',C,hC,ha⟩ :=
+    (eventuallyGammaClosed_iff_prescribed_club hm hd hu hr ht hg hc hb he).mp h
+  exact ⟨ξ,hξ,ht',C,hC,fun i hi => (ha i hi).2.2.2⟩
+
+end PrescribedPpSegmentsExample
+
+section RowGapLocationExample
+open PCF PcfProject
+universe w
+
+/-- A stationary set of low cuts already forces the internal
+alternative, and we can test arbitrarily high individual rows. -/
+example {μ θ : Cardinal.{w}} {k : Point (Order.succ θ) → Cardinal.{w}}
+    (hf : FiniteRowClub k μ)
+    (hm : μ.IsSingular) (hθ : ℵ₀ ≤ θ) (hk : ∀ i, Order.succ θ < k i)
+    (hb : ∀ i, k i < μ) (hg : StrictMono k) (hc : ContinuousBelow k)
+    (he : ∀ ξ < μ, ∃ i, ξ < k i)
+    (hw : ∀ i, pseudopower (omegaStep (k i)) = Order.succ (omegaStep (k i)))
+    (hlow : PcfProject.Stationary {i | ppAt (k i) θ < μ})
+    (hn : ¬ OmegaOneClub k μ) (b : ℕ) :
+    ∃ C : Set (Point (Order.succ θ)), IsClub C ∧ ∃ i ∈ C, ∃ m ≥ b, ∃ t,
+      i < t ∧ t ∉ C ∧ (∀ j ∈ C, i < j → t < j) ∧
+        RowCutTcf k C i m (finStep (k t) (m+1)) := by
+  rcases hf.high_or_internal hm hθ hk hb hg hc he hw hn with ⟨D,hD,h⟩ | h
+  · obtain ⟨i,hi,hD'⟩ := stationary_meets_club hlow hD
+    exact ((h i hD').2.2.not_gt hi).elim
+  obtain ⟨C,_,hC,_,R,_,N,S,hsub,hS,hs⟩ := h _ IsClub.univ
+  obtain ⟨i,hi,hi'⟩ := stationary_meets_club hS hC
+  obtain ⟨m,hmb,t,hit,hnt,hb',_,_,hr⟩ := (hs i hi).2.2.2.2 (max N b) (le_max_left _ _)
+  exact ⟨C,hC,i,hi',m,(le_max_right _ _).trans hmb.1,t,hit,hnt,hb',hr⟩
+
+end RowGapLocationExample
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w
