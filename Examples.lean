@@ -3743,6 +3743,62 @@ example (h : R0.splittingNumber ≤ boundingNumber) :
 
 end NoKatetovTopConsumers
 
+example {F : Set (ℕ → ℕ)} (h : MADTheory.TightED F) :
+    MADTheory.VanDouwen F ∧ ¬ MeasureTheory.AnalyticSet F :=
+  ⟨h.stronglyMADED.vanDouwen, h.stronglyMADED.not_analytic⟩
+
+example {F : Set (ℕ → ℕ)} (h : MADTheory.TightED F) {ι : Type} [Countable ι]
+    (v : ι → Set (ℕ × ℕ)) (hyp : ∀ i, MADTheory.EDTrees.TailEscapes F (v i)) :
+    ∃ g ∈ F, ∀ i N, ∃ n ≥ N, (n, g n) ∈ v i :=
+  h.stronglyMADED.relations v hyp
+
+example (ma : MADTheory.EDMartin.SigmaCenteredMA) :
+    ∃ D : Set (ℕ → ℕ), #D = 𝔠 ∧ MADTheory.TightED D ∧ Invariants.MaximalED D := by
+  obtain ⟨D,_,size,h⟩ := MADTheory.tightED_of_martin (F := ∅) ma
+    (by simp) (by simpa using (aleph0_pos.trans aleph0_lt_continuum :
+      (0 : Cardinal.{0}) < 𝔠))
+  exact ⟨D,size,h,h.maximal⟩
+section CohenED
+open MADTheory Forcing Forcing.EDNames
+
+-- A literal countable binary Cohen preorder.
+private abbrev BinaryCondition :=
+  (OrderDual {s : Finset (ℕ × Bool) //
+    ∀ n b c, (n,b) ∈ s → (n,c) ∈ s → b = c})
+
+example {F : Set (ℕ → ℕ)} (h : StronglyMADED F)
+    (w : ℕ → ℕ → ℕ → Completion BinaryCondition) (hw : ∀ i, PartitionName (w i))
+    {p : Completion BinaryCondition} (pos : ∀ i, Positive F p (w i)) :
+    ∃ g ∈ F, ∀ i, p ≤ agree (w i) g := by
+  haveI : Countable BinaryCondition := by
+    have hi : Function.Injective (fun r : BinaryCondition => (OrderDual.ofDual r).val) :=
+      fun _ _ e => congrArg OrderDual.toDual (Subtype.ext e)
+    exact hi.countable
+  exact (EDNames.countable_tables BinaryCondition).preserves_strong cone_dense h w hw pos
+
+example {I : Type} {F : Set (ℕ → ℕ)} (h : StronglyMADED F)
+    {v : ℕ → ℕ → Completion (Cohen.Poset I)} (hv : PartitionName v) :
+    (⨅ f : F, tailValue different (checkName _ f.val) v) = ⊥ :=
+  Cohen.preserves_maximal_ed h hv
+end CohenED
+
+section AddED
+open Forcing Forcing.EDNames MADTheory
+
+example {κ : Type} {F : Set (ℕ → ℕ)} (h : TightED F)
+    {v : ℕ → ℕ → Completion (Cohen.Bits (κ × ℕ))} (hv : PartitionName v) :
+    (⨅ f : F, tailValue different (checkName _ f.val) v) = ⊥ :=
+  Cohen.binary_tables.preserves_maximal cone_dense h.stronglyMADED hv
+end AddED
+section AnalyticED
+open Forcing Forcing.EDNames Invariants MADTheory
+
+example : ∃ F : Set (ℕ → ℕ), IsClosed F ∧ MaximalED F ∧ #F = 𝔠 ∧
+    ∃ w : ℕ → ℕ → Sacks.Algebra, PartitionName w ∧
+      ∀ g ∈ F, tailValue different (checkName Sacks.Algebra g) w = ⊤ := by
+  obtain ⟨F, hc, hm, size⟩ := exists_closed_maximalED
+  exact ⟨F, hc, hm, size, analytic_destroyed_sacks hm hc.measurableSet.analyticSet⟩
+end AnalyticED
 section MadConstructions
 open MADTheory Invariants
 

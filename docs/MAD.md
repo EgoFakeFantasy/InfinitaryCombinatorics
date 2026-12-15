@@ -329,6 +329,26 @@ Boolean 覆盖不必是逐点覆盖；每一层漏掉的点单独证为至多可
 - `KatetovDiagonal` 直接处理全函数。若旧小集尚不能击败 f，删去任意有限多个 B 成员后，余集的像必为旧理想正集。在一个无限正交子集上取截面，以 B 的极大性得到未删成员，其像仍正。因此有无穷多个这样的成员。列构造加进一个新成员，命中其中无穷多行各无穷次；原像有无穷多无穷迹，不能 B-小。
 - `NoKatetovTop` 复用弱 tight 的标记递归。至多 𝔠 个指定目标与所有函数配对后仍可一同安排。这里不假设所有函数单射，也没有形式化定理 27 的一般偏序假设或 𝔟 < 𝔰 的情形。
 
+### 函数族的树紧性
+
+- [EDTree](../InfinitaryCombinatorics/MAD/EDTree.lean) 按 [Fischer–Switzer，定义 2.1–2.2 与命题 2.3](https://arxiv.org/pdf/2104.11291#page=5) 定义树紧的最终不同族：同一旧函数在每棵正的无叶树上，从任一节点都能严格延长并在新坐标上命中。证明它等价于 Raghavan 的强 MAD 函数族，特别地蕴含极大。这里并不把“树理想”当作对并封闭的理想。
+- 等价的关系测试需要避开有限个函数图和有限多列。先在树上向下移动到指定长度，才能从“除有限多个点对外不被覆盖”推出新坐标命中。对图加列的普通集合族，推出理想意义的 tight，不主张该推论反向成立。
+- [EDTreeMartin](../InfinitaryCombinatorics/MAD/EDTreeMartin.lean) 给出[定理 2.4](https://arxiv.org/pdf/2104.11291#page=6) 的原量词：在 MA(σ-中心) 或 CH 下，每个势小于连续统的最终不同族都能扩张为势为连续统的树紧族。实际证明只需 𝔟 = 𝔠，复用已有的强 MAD 扩张。这里仅用对偶 Mathias–Příkrý 偏序证明 MA(σ-中心) ⇒ 𝔭 = 𝔠，不用 Bell 逆向或新力迫模型。
+
+### Cohen 力迫与强 MAD 函数族
+
+- [CohenED](../InfinitaryCombinatorics/Forcing/CohenED.lean) 给出 [Raghavan 推论 37](https://dilip-raghavan.github.io/Papers/svmadfund.pdf#page=19) 在 [定义 26](https://dilip-raghavan.github.io/Papers/svmadfund.pdf#page=13) 意义下的布尔值版本。每个原条件下，任意可数列被迫避开每个旧有限图并的函数名，都有**同一个旧函数**被迫与之逐一无穷相等。另证没有与所有旧函数最终不同的新函数。
+- 关键是每个名字在稠密基上只有可数种可能值表。这同时适用于可数偏序（包括 Fn(ω,2)）和任意坐标集的 Fn(I,ω)。不声称初等子模型保持性、所有 ccc 力迫或可数支撑迭代。
+
+- [EDAgreement](../InfinitaryCombinatorics/Forcing/EDAgreement.lean) 计算无穷命中与最终不同的互补布尔值。[CohenEDTrees](../InfinitaryCombinatorics/Forcing/CohenEDTrees.lean) 将任意正树名投到地模可能树，并双向核对旧树上的正性和稠密对角化。没有把正树名限制成旧树。
+- [BinaryCohenED](../InfinitaryCombinatorics/Forcing/BinaryCohenED.lean) 以模二满投影接到取值 0 或 1 的全部有限偏函数。因此 [Fischer–Switzer，定理 3.1](https://arxiv.org/pdf/2104.11291#page=7) 对任意 κ 的 Add(ω,κ) 在布尔值层成立，树的可数列共用同一个旧函数，条件不必加强。
+
+### 添加实数对解析极大最终不同族的影响
+
+- [EDCantor](../InfinitaryCombinatorics/MAD/EDCantor.lean) 在 Baire 空间的任意不可数解析集中构造 Cantor 空间的连续单射；对任意 Polish 参数化按**像**分裂，不预设参数化单射。[AnalyticED](../InfinitaryCombinatorics/Forcing/AnalyticED.lean) 给出 [Fischer–Switzer，定理 3.3 与 3.4(1)](https://arxiv.org/pdf/2104.11291#page=8) 的布尔值证明。
+- 任意完备布尔代数中，若条件 p 迫使一个二进实数名异于所有旧实数，则对每个含不可数解析子集（尤其非空完美子集）的旧最终不同族，有一个函数名在**同一 p** 下与其每个旧成员最终不同。尤其每个解析极大最终不同族都失去极大性。这是原旧族，不是把它的定义在扩张中重新解释。对解析极大族也给出 Baire 实数名版本，并把闭的极大族接到 Sacks 分支。
+- 若某个旧成员被迫与连续读取的函数无穷次相等，读取的单射性和最终不同性会将输入确定为同一个旧实数。没有假定可数递降列有非零下界，也不涉及大基数或定理 3.4(2)。
+
 ### 函数、谱与拓扑
 
 - [van Douwen 族](../InfinitaryCombinatorics/MAD/VanDouwen.lean) 在无额外基数假设下构造大小为 𝔠 的两两最终不同函数族。用未使用的函数作为储备，每步处理一个无穷定义域上的部分函数。[Graphs](../InfinitaryCombinatorics/MAD/Graphs.lean) 给出真正的子类型定义域表述，并证明加入竖列后函数图像构成 MAD 当且仅当原族满足 van Douwen 条件。
@@ -698,6 +718,26 @@ The proof follows [Schrittesser, §§2–3](https://arxiv.org/pdf/1703.01806#pag
 
 - `KatetovDiagonal` deals directly with total maps. If the old small sets do not yet refute f, the image after deleting any finite union of B-members must be positive. Choose a section over an infinite orthogonal subset of this image and apply maximality of B. This gives an unremoved B-member with positive image, hence infinitely many such rows. The column argument adds one generator hitting infinitely many of those rows infinitely often. Its preimage has infinitely many infinite traces and cannot be B-small.
 - `NoKatetovTop` uses weak tightness bookkeeping: a list of at most 𝔠 target families paired with all maps still fits the schedule. No injectivity restriction on the maps, no general forcing hypothesis of Theorem 27 and no conclusion for 𝔟 < 𝔰.
+
+### Tree tightness for families of functions
+
+- [EDTree](../InfinitaryCombinatorics/MAD/EDTree.lean) uses [Fischer–Switzer, Definitions 2.1–2.2 and Proposition 2.3](https://arxiv.org/pdf/2104.11291#page=5): one old function densely diagonalizes all the positive pruned trees, matching at a **new** coordinate above every node. It proves equivalence with Raghavan's strong MAD property for functions, in particular maximality. No closure under unions is assumed for the “tree ideal”.
+- The equivalent test by countably many relations excludes finite unions of graphs **and columns**. Descend in each tree before using the finite exceptional set of pairs; a large supply of values at just one coordinate would not suffice. The associated graph-plus-columns family is tight in the ordinary set-ideal sense; no converse to that last implication is claimed.
+- [EDTreeMartin](../InfinitaryCombinatorics/MAD/EDTreeMartin.lean) gives the full conclusion of [Theorem 2.4](https://arxiv.org/pdf/2104.11291#page=6) under MA(σ-centered) or CH. Every ED seed of size less than the continuum extends to a tree-tight ED family of size continuum. The proof only needs 𝔟 = 𝔠 via the existing strong MAD extension. The directed-set Martin principle implies 𝔭 = 𝔠 using the dual Mathias–Příkrý order; we use neither Bell's converse nor a generic-extension construction.
+
+### Cohen preservation for strongly MAD families of functions
+
+- [CohenED](../InfinitaryCombinatorics/Forcing/CohenED.lean) proves the Boolean form of [Raghavan, Corollary 37](https://dilip-raghavan.github.io/Papers/svmadfund.pdf#page=19) in the sense of [Definition 26](https://dilip-raghavan.github.io/Papers/svmadfund.pdf#page=13). Below the original nonzero condition, a sequence of names forced to escape each old finite union of graphs admits **one ground function** forced to agree infinitely often with each name. No function name can be forced eventually different from every old member either.
+- The proof uses countably many distinct tables of possible values per name on a dense basis. It works for countable preorders (including Fn(ω,2)) and Fn(I,ω) with arbitrary index set I. No elementary-submodel preservation, general ccc, or countable support iteration theorem is asserted.
+
+- [EDAgreement](../InfinitaryCombinatorics/Forcing/EDAgreement.lean) computes the complementary Boolean values for infinite agreement and eventual difference. [CohenEDTrees](../InfinitaryCombinatorics/Forcing/CohenEDTrees.lean) reflects arbitrary positive tree names to ground possibility trees and verifies both positivity and dense diagonalization in both directions on check names. No name is required to be an old tree.
+- [BinaryCohenED](../InfinitaryCombinatorics/Forcing/BinaryCohenED.lean) transfers countability of the tables along the surjective reduction modulo two. This yields [Fischer–Switzer, Theorem 3.1](https://arxiv.org/pdf/2104.11291#page=7) in Boolean values for literal Add(ω,κ), all finite partial functions from κ × ω to {0,1}. The same old function densely diagonalizes every tree in the sequence without strengthening the original condition.
+
+### Adding a real destroys old analytic maximal ED families
+
+- [EDCantor](../InfinitaryCombinatorics/MAD/EDCantor.lean) embeds Cantor space continuously and injectively into any uncountable analytic subset of Baire space. Its binary splitting separates **images** of the original Polish parametrization, which need not be injective. [AnalyticED](../InfinitaryCombinatorics/Forcing/AnalyticED.lean) proves the Boolean form of [Fischer–Switzer, Theorems 3.3 and 3.4(1)](https://arxiv.org/pdf/2104.11291#page=8).
+- For any complete Boolean algebra and any condition p forcing a binary name to differ from all old reals, every old ED family containing an uncountable analytic subset or a nonempty perfect subset admits one name forced by **that same p** to be eventually different from all its old members. Thus every analytic maximal ED family loses maximality. This tests the old family, not its reinterpretation in the extension. There is also a Baire-name version for analytic maximal families and a concrete Sacks-branch test on a closed maximal family.
+- Infinite agreement with one old member determines a unique old input to the continuous injection. The proof never takes a countable descent to have a nonzero lower bound and makes no large-cardinal claim from Theorem 3.4(2).
 
 ### Functions, spectrum and topology
 
