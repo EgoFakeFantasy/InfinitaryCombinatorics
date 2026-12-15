@@ -376,6 +376,20 @@ Boolean 覆盖不必是逐点覆盖；每一层漏掉的点单独证为至多可
 - [SpectrumLimits](../InfinitaryCombinatorics/MAD/SpectrumLimits.lean) 在已有的 `spectrum_refine` 与 `spectrum_countable_sup` 之上证明 [Shelah–Spinas §0, pp. 1–2](https://arxiv.org/pdf/1402.5616#page=1) 记载的 Hechler 必要条件：若 κ 奇异且 sup(Sp ∩ κ) = κ，则 κ ∈ Sp。索引为 κ 的初始序数中的共尾集；不假设 cf κ 可数，也不要求 cf κ 自身在谱中。
 - 对任意给定的 MAD 族 A 和每个 a ∈ A 上指定的谱值 k(a)，构造**同一个** MAD 族 M，使每个 a 都在 I(M) 的正侧，且 M 的真实限制在子类型 a 上是大小恰好 k(a) 的 MAD。不同旧块的交只有有限大，因此不会给该迹族增添成员。这里不主张谱的力迫实现定理，也不把可数共尾度的孤立谱点排除在外。
 
+#### 既有细化在同一布尔条件下是否保持极大
+
+- [MadRefinement](../InfinitaryCombinatorics/Forcing/MadRefinement.lean)
+  是 [Extension](../InfinitaryCombinatorics/MAD/Extension.lean) 的
+  `refinement_orthogonal` 的布尔值版本。给定条件 p、旧族 A 及载体 s，
+  `PreservesOn p A s` 要求任一名字与 s 的无限交在 p 下由与 A 成员的无限交上确界覆盖。
+  对全空间、顶条件，证明它等价于现有的 `InfiniteName` / `finiteOn` 形式。
+- 当父族是 AD，子族成员分别包含在各自的父成员里时，细化保持极大性当且仅当
+  旧父族保持极大性，且每个子族都在自己的父载体上保持极大性。这里的条件 p
+  始终相同。有限局部极大族自动满足子条件；任意单射下的重新编号保持布尔值。
+- 这是一个名字逐项的细化判据，不是
+  [Shelah–Spinas 定理 4.1](https://shelah.logic.at/files/95614/1038.pdf#page=8)
+  的谱实现强迫，不声称迭代保持或扩张中的基数保持。
+
 ### 函数、谱与拓扑
 
 - [van Douwen 族](../InfinitaryCombinatorics/MAD/VanDouwen.lean) 在无额外基数假设下构造大小为 𝔠 的两两最终不同函数族。用未使用的函数作为储备，每步处理一个无穷定义域上的部分函数。[Graphs](../InfinitaryCombinatorics/MAD/Graphs.lean) 给出真正的子类型定义域表述，并证明加入竖列后函数图像构成 MAD 当且仅当原族满足 van Douwen 条件。
@@ -792,6 +806,24 @@ The proof follows [Schrittesser, §§2–3](https://arxiv.org/pdf/1703.01806#pag
 
 - [SpectrumLimits](../InfinitaryCombinatorics/MAD/SpectrumLimits.lean) adds Hechler’s singular-limit condition, as stated by [Shelah and Spinas, §0](https://arxiv.org/pdf/1402.5616#page=1), to `spectrum_refine` and `spectrum_countable_sup`: a singular κ with sup(Sp ∩ κ) = κ belongs to Sp. The index set is a cofinal subset of the initial ordinal. Its size need not itself be realized.
 - Given a MAD family A and a prescribed spectrum value k(a) on each row, a single MAD family M makes every such a positive for I(M), with a MAD trace of exactly k(a) on the subtype a. Rows from other blocks add no infinite traces. This is not a forcing realization theorem, and it does not exclude isolated spectrum points of countable cofinality.
+
+#### Preservation of an old refinement below one condition
+
+- [MadRefinement](../InfinitaryCombinatorics/Forcing/MadRefinement.lean)
+  is the Boolean analogue of `refinement_orthogonal` in
+  [Extension](../InfinitaryCombinatorics/MAD/Extension.lean).
+  For condition p, family A and carrier s, `PreservesOn p A s` compares
+  each name’s infinite hits on s below p with the join of its infinite hits
+  on members of A. At the top and on the whole space this is equivalent to
+  the existing `InfiniteName` / `finiteOn` criterion.
+- For an AD skeleton and old subfamilies supported on its members,
+  preservation of the refinement is equivalent to preservation of the
+  skeleton and each fibre on its own carrier, all below the same p.
+  Finite local maximal families pass automatically. Arbitrary injections
+  transport the tests without changing their Boolean values.
+- This name-by-name criterion does not assert iteration preservation or
+  cardinal preservation and is not the exact forcing construction in
+  [Shelah–Spinas, Theorem 4.1](https://shelah.logic.at/files/95614/1038.pdf#page=8).
 
 ### Functions, spectrum and topology
 

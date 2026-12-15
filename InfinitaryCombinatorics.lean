@@ -62,6 +62,7 @@ import InfinitaryCombinatorics.Forcing.MadMillerED
 import InfinitaryCombinatorics.MAD.EDCategory
 import InfinitaryCombinatorics.MAD.Saturation
 import InfinitaryCombinatorics.MAD.SpectrumLimits
+import InfinitaryCombinatorics.Forcing.MadRefinement
 import InfinitaryCombinatorics.Forcing.CohenMad
 import InfinitaryCombinatorics.Forcing.CohenPrediction
 import InfinitaryCombinatorics.Forcing.CohenRelative
