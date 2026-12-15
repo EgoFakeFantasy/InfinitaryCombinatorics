@@ -361,6 +361,11 @@ Boolean 覆盖不必是逐点覆盖；每一层漏掉的点单独证为至多可
 
 - [EDCells](../InfinitaryCombinatorics/Forcing/EDCells.lean) 和 [EDTreeFusion](../InfinitaryCombinatorics/Forcing/EDTreeFusion.lean) 给出共同判据，并证明单步 Sacks 和 Miller 力迫还保持**树紧性**。节点可能不在树中，故对每个节点用“不在树中或存在新的命中”作为测试，并对所有树和节点取下确界。这里证明 [Fischer–Switzer，第 4 节末](https://arxiv.org/pdf/2104.11291#page=11)及[定理 6.1](https://arxiv.org/pdf/2104.11291#page=13) 的单步后果，不是初等子模型意义的强保持。
 
+### 函数的无穷相等与第一范畴覆盖数
+
+- [EDCategory](../InfinitaryCombinatorics/MAD/EDCategory.lean) 证明 [Raghavan 定理 18、20](https://dilip-raghavan.github.io/Papers/svmadfund.pdf#page=11)：以真实 Cantor 空间的第一范畴理想为准，|ι| < cov(𝓜) 当且仅当任意 ι 族全函数有一个同时无穷命中的函数；换成无限定义域的部分函数，或每行恰有 2ⁿ 个候选值的宽障栅，结论不变。有限包挑选和移动窗口分块参见 [Bartoszyński §4](https://arxiv.org/pdf/math/9910015#page=14)。
+- 关系系统里相应的是 `Relational.dominating ED`，不是极大 ED 族的最小势 `edNumber`。障栅如果只要求宽度上界，空行就足以破坏无穷命中结论。
+
 ### 函数、谱与拓扑
 
 - [van Douwen 族](../InfinitaryCombinatorics/MAD/VanDouwen.lean) 在无额外基数假设下构造大小为 𝔠 的两两最终不同函数族。用未使用的函数作为储备，每步处理一个无穷定义域上的部分函数。[Graphs](../InfinitaryCombinatorics/MAD/Graphs.lean) 给出真正的子类型定义域表述，并证明加入竖列后函数图像构成 MAD 当且仅当原族满足 van Douwen 条件。
@@ -762,6 +767,11 @@ The proof follows [Schrittesser, §§2–3](https://arxiv.org/pdf/1703.01806#pag
 - The same old function hits all countably many positive names on a strengthening; maximality follows. Different strengthenings may use different functions. No general diagonal-fusion, elementary-submodel, or iteration result is asserted.
 
 - [EDCells](../InfinitaryCombinatorics/Forcing/EDCells.lean) and [EDTreeFusion](../InfinitaryCombinatorics/Forcing/EDTreeFusion.lean) provide a common criterion and prove that single Sacks and Miller steps also preserve **tree tightness**. Since a node may be absent, use “absent or a new match” before taking the meet over all trees and nodes. These are single-step consequences of [Fischer–Switzer, end of Section 4](https://arxiv.org/pdf/2104.11291#page=11) and [Theorem 6.1](https://arxiv.org/pdf/2104.11291#page=13), not strong preservation in the elementary-submodel sense.
+
+### Infinite agreement and category
+
+- [EDCategory](../InfinitaryCombinatorics/MAD/EDCategory.lean) proves [Raghavan, Theorems 18 and 20](https://dilip-raghavan.github.io/Papers/svmadfund.pdf#page=11) for the actual meagre ideal on Cantor space. An arbitrary ι-indexed family can be met infinitely often by a single function exactly when |ι| < cov(𝓜), equivalently for total functions, partial functions with infinite domains, or wide slaloms of width **exactly** 2ⁿ. For finite packets and interval selection see [Bartoszyński, §4](https://arxiv.org/pdf/math/9910015#page=14).
+- This identifies `Relational.dominating ED`, not the least size `edNumber` of a maximal ED family. A mere upper bound on widths would allow empty rows.
 
 ### Functions, spectrum and topology
 

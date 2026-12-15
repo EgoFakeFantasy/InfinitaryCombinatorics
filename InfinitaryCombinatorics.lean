@@ -59,6 +59,7 @@ import InfinitaryCombinatorics.Forcing.BinaryCohenED
 import InfinitaryCombinatorics.Forcing.AnalyticED
 import InfinitaryCombinatorics.Forcing.SacksED
 import InfinitaryCombinatorics.Forcing.MadMillerED
+import InfinitaryCombinatorics.MAD.EDCategory
 import InfinitaryCombinatorics.Forcing.CohenMad
 import InfinitaryCombinatorics.Forcing.CohenPrediction
 import InfinitaryCombinatorics.Forcing.CohenRelative
