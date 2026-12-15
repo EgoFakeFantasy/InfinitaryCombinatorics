@@ -5475,3 +5475,41 @@ example (hd : Invariants.dominatingNumber = ℵ₁) :
   obtain ⟨S,hS⟩ := exists_tail hd
   exact ⟨S,hS,fun _ a h => (MadMathias.Tail.ideal_preserves a h hS).2⟩
 end InfinitaryCombinatorics
+
+namespace InfinitaryCombinatorics
+open Set Cardinal
+open Forcing SetIdeal
+example {B : Type} [CompleteBooleanAlgebra B] {p : B} {I J : SetIdeal ℕ}
+    (ai : Admissible I) (aj : Admissible J) (hij : Katetov I J)
+    (h : MadMiller.Destroys J p) : MadMiller.Destroys I p :=
+  (IdealEscape.destroyed_iff ai).mp
+    (((IdealEscape.destroyed_iff aj).mpr h).of_katetov hij)
+end InfinitaryCombinatorics
+
+namespace InfinitaryCombinatorics
+open Set Cardinal
+open Forcing MADTheory
+example {A : Set (Set ℕ)} (ha : MAD A) :
+    ∃ w : ℕ → Completion Hechler.Poset, InfiniteName w ∧
+      (⨅ a : A, finiteOn w a.val) = ⊤ := by
+  obtain ⟨w,h,m⟩ := IdealEscape.hechler ha.1
+  exact ⟨w,infiniteValue_iff.mp (top_unique h),top_unique
+    (le_iInf fun a : A => m _ (inIdeal_of_mem a.property))⟩
+end InfinitaryCombinatorics
+
+namespace InfinitaryCombinatorics
+open Set Cardinal
+open Forcing SetIdeal
+example : ¬ WeakPIdeal MadLaver.trace :=
+  fun h => h.not_finiteSquare MadLaver.square_below
+end InfinitaryCombinatorics
+
+namespace InfinitaryCombinatorics
+open Set Cardinal
+open Forcing IdealEscape
+example {B : Type} [CompleteBooleanAlgebra B] {p : B}
+    (d : Destroyed MadLaver.trace p) {A : Set (Set ℕ)} (ha : MAD A) :
+    MadMiller.Destroys (generatedIdeal A) p := by
+  obtain ⟨v,hv⟩ := square_iff.mp ((MadLaver.trace_iff_square p).1.mp d)
+  exact hv.ad ha.1
+end InfinitaryCombinatorics
