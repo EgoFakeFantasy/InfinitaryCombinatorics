@@ -3878,6 +3878,26 @@ example {A : Set (Set ℕ)} (ha : MAD A) (k : A → Cardinal.{0}) (hk : ∀ a, k
   spectrum_local ha k hk
 
 end MadSpectrumLimits
+section MadCommonLower
+open MADTheory SetIdeal
+
+example {ι : Type} {B : ι → Set (Set ℕ)} (ht : #ι ≤ 𝔠) (hb : ∀ i, MAD (B i)) :
+    ∃ U : Set (Set ℕ), MAD U ∧ #U = 𝔠 ∧ ∀ i, Katetov (generatedIdeal U) (generatedIdeal (B i)) := by
+  obtain ⟨U,h,e,p⟩ := mad_common_lower B ht hb
+  exact ⟨U,h,e,fun i => (p i).2.katetov⟩
+
+end MadCommonLower
+
+section MadDescent
+open MADTheory SetIdeal
+
+example {A : Set (Set ℕ)} (ha : MAD A) :
+    ∃ B : Set (Set ℕ), MAD B ∧ Katetov (generatedIdeal B) (generatedIdeal A) ∧
+      ¬ Katetov (generatedIdeal A) (generatedIdeal B) := by
+  obtain ⟨B,h,_,r,g⟩ := mad_strict_refinement ha
+  exact ⟨B,h,⟨id,r.identity ha⟩,g.2⟩
+
+end MadDescent
 
 open Forcing MADTheory in
 example {B : Type} [CompleteBooleanAlgebra B] {A : Set (Set ℕ)}
@@ -3895,6 +3915,59 @@ example {A : Set (Set ℕ)} {P : Set ℕ → Set (Set ℕ)} (h : MAD A)
     CohenIndestructible (refinement A P) ↔ CohenIndestructible A := by
   simp only [CohenIndestructible,refinement_mad h hp,h,true_and,← preservesOn_top_iff]
   exact preservesOn_finite_refinement h.1.2 hp hf
+section MadRefinement
+open MADTheory SetIdeal
+
+example {A : Set (Set ℕ)} (ha : MAD A) :
+    ∃ E : Set (Set (Set ℕ)), #E = 𝔠 ∧ E.Pairwise KatetovIncomparable ∧
+      ∀ U ∈ E, MAD U ∧ Katetov (generatedIdeal U) (generatedIdeal A) := by
+  obtain ⟨E,e,p,h⟩ := katetov_antichain_below ha
+  exact ⟨E,e,p,fun U m => ⟨(h U m).1,(h U m).2.2.2⟩⟩
+
+end MadRefinement
+
+section KatetovCardinals
+open MADTheory MADTheory.KatetovCones
+
+example {A : Set (Set ℕ)} (ha : MAD A) :
+    #(above A) = 2 ^ #A ∧ #(below A) = 2 ^ 𝔠 :=
+  ⟨(upper_and_equivalence_size ha).2,below_size ha⟩
+
+end KatetovCardinals
+
+section MadKatetovIncomparable
+open MADTheory Invariants
+
+example {A : Set (Set ℕ)} (h : boundingNumber = 𝔠) (ha : MAD A) :
+    ∃ B, MAD B ∧ KatetovIncomparable B A := incomparable_of_b_eq_c h ha
+
+end MadKatetovIncomparable
+
+section MadAntichain
+open MADTheory Invariants
+
+example (h : R0.splittingNumber ≤ boundingNumber) :
+    ∃ E : Set (Set (Set ℕ)), #E = Order.succ 𝔠 ∧ E.Pairwise KatetovIncomparable ∧
+      ∀ A ∈ E, MAD A ∧ #A = 𝔠 := katetov_antichain_of_s_le_b h
+
+end MadAntichain
+section MadStarOrder
+open MADTheory SetIdeal
+
+example {A B : Set (Set ℕ)} (t : KatetovStar A B) (h : ⋃₀ A = Set.univ) :
+    Katetov (generatedIdeal A) (generatedIdeal B) :=
+  t.katetov h
+
+end MadStarOrder
+
+section PsiTopOrder
+open TBE.PsiSpace MADTheory SetIdeal
+
+example {A B : Set (Set ℕ)} (ha : MAD A) (hb : MAD B)
+    (h : PsiBelow A B) : Katetov (generatedIdeal A) (generatedIdeal B) :=
+  h.katetov ha hb
+
+end PsiTopOrder
 section MadConstructions
 open MADTheory Invariants
 
