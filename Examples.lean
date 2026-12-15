@@ -4067,3 +4067,37 @@ example {P Q : Type} [Preorder P] [Preorder Q] {π : Q → P} (proj : IsProjecti
   proper.of_embedding proj.injective
 
 end ProperProjectionConsumers
+
+namespace InfinitaryCombinatorics
+open Set Cardinal
+open TBE.PsiSpace MADTheory Forcing TopologicalSpace
+example {A : Set (Set ℕ)} (ha : MAD A) (small : #A < 𝔠) :
+    IsTopologicalBasis {s : Set (remainder A) | IsClopen s} :=
+  (sacks_zero_dimensional ha (fun _ => Sacks.preserves_small ha small)).2
+
+example {A : Set (Set ℕ)} (h : Tight A)
+    (no : ∀ (B : Set A) (D : Set ℕ), Partitions B D → B.Finite ∨ (Bᶜ : Set A).Finite) :
+    ∃ x : PsiBeta A, remainder A = {x} :=
+  (sacks_one_point_iff h.weaklyTight.mad (fun _ => Sacks.preserves_mad h)).mpr no
+end InfinitaryCombinatorics
+
+namespace InfinitaryCombinatorics
+open Set Cardinal
+example {A : Set (Set ℕ)} {Y : Type} (q : A → Y)
+    (h : MADTheory.Grouping.Binary q) : IsClosedMap (MADTheory.Grouping.project q) :=
+  MADTheory.Grouping.project_closed q h.finite
+end InfinitaryCombinatorics
+
+namespace InfinitaryCombinatorics
+open Set Cardinal
+open TBE TBE.PsiSpace MADTheory Invariants TopologicalSpace
+example {A : Set (Set ℕ)} (h : MAD A) :
+    ∃ B, MAD B ∧ BinaryImage A B ∧ IsTopologicalBasis {s : Set (remainder B) | IsClopen s} := by
+  obtain ⟨B,hb,i,_,k,_⟩ := exists_binary_image h
+  exact ⟨B,hb,i,k⟩
+
+example {A : Set (Set ℕ)} (h : MAD A) (e : almostDisjointnessNumber = 𝔠) :
+    ∃ B, Mrowka B ∧ ∀ s, InIdeal B s ↔ InIdeal A s := by
+  obtain ⟨B,hb,k⟩ := exists_mrowka_image h e
+  exact ⟨B,hb,k.1⟩
+end InfinitaryCombinatorics

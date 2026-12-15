@@ -372,6 +372,12 @@ Boolean 覆盖不必是逐点覆盖；每一层漏掉的点单独证为至多可
 - [GreedyTrace](../InfinitaryCombinatorics/MAD/GreedyTrace.lean) + [BlockExtension](../InfinitaryCombinatorics/MAD/BlockExtension.lean) → [PseudocompactExtension](../InfinitaryCombinatorics/MAD/PseudocompactExtension.lean)：[Corral–Rodrigues，定理 5](https://arxiv.org/pdf/2309.03405v2#page=4)。`pseudocompact_of_ap_eq_c` 仅由 𝔞𝔭 = 𝔠 得到大小 𝔠 的 MAD，其 Ψ 空间的 Vietoris 超空间伪紧；`pseudocompact_extension_of_ap_eq_c` 还保留预先指定的任意大小小于 𝔠 的无限 AD 种子。
 - 这里不再要求 𝔰 = 𝔠，也不声称得到有限相交性。递归对每个 (块列, 候选上邻域) 和旧有限子族统一处理理想正的余集，所以可在递归后按新成员的加入次序贪心选择迹。每列的超滤可不同。若上邻域失效，每个已接受的有限测试对应的余集均为正；该阶段选出的新成员因此必须被接受，却在上邻域外有无穷多点，矛盾。
 
+### PsiBinaryQuotient
+
+[SacksWindow](../InfinitaryCombinatorics/MAD/SacksWindow.lean) → [PsiZeroDimensional](../InfinitaryCombinatorics/MAD/PsiZeroDimensional.lean) → [PsiGrouping](../InfinitaryCombinatorics/MAD/PsiGrouping.lean) → [RowMatching](../InfinitaryCombinatorics/MAD/RowMatching.lean) → [PsiHeavyWindows](../InfinitaryCombinatorics/MAD/PsiHeavyWindows.lean) → [PsiBinaryQuotient](../InfinitaryCombinatorics/MAD/PsiBinaryQuotient.lean)
+
+局部化 Sacks 迹，从紧化中的非空预完美子集得到 Sacks 毁灭。故 Sacks 保持蕴含 βΨ 及实际余部有闭开基。对任意 MAD 进一步构造固定自然数、纤维至多两个的闭连续满射，保持生成理想，目标紧化及余部有闭开基；在宽分割子条件下（包括 𝔞 = 𝔠）余部只有一点。
+
 ## English
 
 Import `InfinitaryCombinatorics` and open `InfinitaryCombinatorics.MADTheory`. See [Examples](../Examples.lean). MAD families are infinite here. A positive set lies outside the generated ideal I(A). Complete separability requires literal containment of a member.
@@ -753,6 +759,14 @@ The proof follows [Schrittesser, §§2–3](https://arxiv.org/pdf/1703.01806#pag
 
 - [GreedyTrace](../InfinitaryCombinatorics/MAD/GreedyTrace.lean) + [BlockExtension](../InfinitaryCombinatorics/MAD/BlockExtension.lean) → [PseudocompactExtension](../InfinitaryCombinatorics/MAD/PseudocompactExtension.lean): [Corral–Rodrigues, Theorem 5](https://arxiv.org/pdf/2309.03405v2#page=4). `pseudocompact_of_ap_eq_c` gives a MAD of size 𝔠 with pseudocompact Vietoris hyperspace. The formal proof also preserves a prescribed infinite AD seed of size < 𝔠 (`pseudocompact_extension_of_ap_eq_c`).
 - We do **not** assume 𝔰 = 𝔠 or conclude fin-intersection. We handle every positive finite request for each pair (block sequence, proposed upper test). Thus one occurrence of a pair suffices, and `greedy_ultrafilter` can select traces in order after the recursion. A failed upper test leaves a positive remainder for every finite set of earlier accepted traces. This forces acceptance of the new member, which nevertheless has infinitely many points outside the test. The free ultrafilter can depend on the block sequence. This is not the assertion that a single ultrafilter works for all of them.
+
+### Localize the Sacks trace and construct binary quotients of arbitrary MAD spaces
+
+[SacksWindow](../InfinitaryCombinatorics/MAD/SacksWindow.lean) → [PsiZeroDimensional](../InfinitaryCombinatorics/MAD/PsiZeroDimensional.lean) → [PsiGrouping](../InfinitaryCombinatorics/MAD/PsiGrouping.lean) → [RowMatching](../InfinitaryCombinatorics/MAD/RowMatching.lean) → [PsiHeavyWindows](../InfinitaryCombinatorics/MAD/PsiHeavyWindows.lean) → [PsiBinaryQuotient](../InfinitaryCombinatorics/MAD/PsiBinaryQuotient.lean)
+
+[Hrušák–García Ferreira, JSL 68 (2003), pp. 1349–50, Corollary 5.6](https://matmor.unam.mx/~michael/reprints_files/ordering_MAD_families.pdf#page=15). Direct topological proof. Split open sets meeting a nonempty preperfect subset of the compactification; choose labels from the dense natural points. Branches visiting a small set infinitely often inject into that set's countable compact hull. This gives a Katětov reduction to the Sacks trace, hence destruction by any top-valued fresh binary name. Thus Sacks preservation rules out such subsets; both βΨ and its actual remainder have clopen bases. Lemma 5.4 now detects a singleton remainder. No equivalence with Sacks preservation, no claim about iterations, no change to the normality or remainder files.
+
+The same tree lemma, restricted to a prescribed open set, also proves Lemma 5.7, Corollaries 5.8 and 5.11(2) and Theorem 5.10. Start with **any** MAD family A, not just the particular example of #287. Pair rows across every two tests with continuum many old traces. The natural map is a closed continuous surjection, fixing ℕ and having fibres of size at most two. Both families generate the very same ideal. A preperfect subset of the new compactification would yield two disjoint neighbourhood closures; in each window the localized reduction and the cardinal lower bound for a Sacks-destructible restriction give continuum many old rows. One pair now puts a single new row in both closures. Thus both spaces have clopen bases. Under the original wide-partitioner condition (in particular 𝔞 = 𝔠), the same quotient has a singleton remainder. We use the existing finite grouping, actual remainder, and Mrówka predicate of #287, and the existing transport of a MAD on a positive set back to ℕ. No changes to the preceding modules.
 
 ## 参考文献 · References
 

@@ -125,6 +125,12 @@ import InfinitaryCombinatorics.MAD.AnalyticCover
 import InfinitaryCombinatorics.MAD.FinIntersectionExtension
 import InfinitaryCombinatorics.MAD.PseudocompactExtension
 import InfinitaryCombinatorics.MAD.Modulo
+import InfinitaryCombinatorics.MAD.SacksWindow
+import InfinitaryCombinatorics.MAD.PsiZeroDimensional
+import InfinitaryCombinatorics.MAD.PsiGrouping
+import InfinitaryCombinatorics.MAD.RowMatching
+import InfinitaryCombinatorics.MAD.PsiHeavyWindows
+import InfinitaryCombinatorics.MAD.PsiBinaryQuotient
 import InfinitaryCombinatorics.Partitions.Ramsey
 import InfinitaryCombinatorics.Partitions.Normal
 import InfinitaryCombinatorics.Partitions.Bounds
