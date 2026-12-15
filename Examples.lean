@@ -3475,6 +3475,27 @@ example (i : Point δ) (h : SameInnerOrder k τ (V i) L (s i))
 
 end PanelExchangeExample
 
+section NarrowPanelExample
+open PCF PcfProject
+universe w
+variable {δ τ : Cardinal.{w}} {k : Point δ → Cardinal.{w}}
+  {B : Cardinal.{w} → Set (Point δ × ℕ)} {R : Set (Point δ)} {i : Point δ}
+  {F : Set Cardinal.{w}} {Z : Set ℕ} {W : PcfProject.Ideal (Point δ)}
+  {a : ULift.{w} ℕ → Cardinal.{w}}
+
+/-- The whole surviving band, not only an ultrafilter product. -/
+example (h : PurifiedBand k B R i τ F Z)
+    (hk : ∀ j, ℵ₀ ≤ k j) (hp : ∀ j, #(Point δ) < k j)
+    (hB : JechSystem (rowArray k) B) (ha : SurvivesBand k B R i τ F a) :
+    HasTrueCofinality (frame (rowArray k) (bandIdeal k B R i τ F Z)) (length τ) :=
+  (h.trace hk hp hB (ha.proper h.cofinal)).2 rfl
+
+/-- The height set was selected before taking individual inner laws. -/
+example (h : CommonCleanTrace k B R i τ F Z W a) :
+    HasTrueCofinality (frame a (heightFr Z)) (length τ) := h.2.2.1.2 rfl
+
+end NarrowPanelExample
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w
