@@ -2971,6 +2971,31 @@ example (h : FiniteRowTranspose k U τ) {Z : Set I} (hz : Z.Finite) :
 
 end BadHeightExample
 
+section AdjacentJumpExample
+open PCF PcfProject
+universe w
+variable {I : Type w} [LinearOrder I] {k : I → Cardinal.{w}} {E : Set I} {τ : Cardinal.{w}}
+
+/-- One genuine adjacent change, with every standard shift of the
+same graph also carrying a true cofinality on that very ladder. -/
+example (h : FrechetJump k E τ) :
+    ∃ (e : ℕ → I) (g : I → ℕ) (ν ρ : Cardinal.{w}), StrictMono e ∧
+      (∀ m, e m ∈ E) ∧ ν ≠ ρ ∧
+      let K := (PcfProject.Ideal.finiteSet ℕ).pushforward e
+      HeightDiverges K g ∧
+      HasTrueCofinality (frame (pairedRow k g) K) (length ν) ∧
+      HasTrueCofinality (frame (pairedRow k (fun i => g i+1)) K) (length ρ) ∧
+      ∀ n : ℕ, ∃ σ : Cardinal.{w}, HasTrueCofinality
+        (frame (pairedRow k (fun i => g i+n)) K) (length σ) := by
+  obtain ⟨U,g,hu,_,he⟩ := h
+  obtain ⟨e,ν,ρ,b,hm,hE,hd,_,hν,hρ,hj,hb,_⟩ := he E hu.sites (fun n i => g i+n)
+  refine ⟨e,g,ν,ρ,hm,fun m => (hE m).1,?_,hd,hν,hρ,fun n => ⟨b n,hb n⟩⟩
+  rcases hj with ⟨_,hl⟩|⟨hl,rfl⟩
+  · exact hl.ne
+  exact hl.ne'
+
+end AdjacentJumpExample
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w
