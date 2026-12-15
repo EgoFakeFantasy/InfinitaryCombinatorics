@@ -3810,6 +3810,33 @@ example (h : PeakReadings k μ G H p i τ x)
 
 end OriginalMeshExamples
 
+section PeakColourExamples
+open PCF PcfProject
+universe w
+variable {δ μ ν : Cardinal.{w}} {k : Point δ → Cardinal.{w}}
+  {G : Cardinal.{w} → Set (Point δ × ℕ)} {t : Point δ}
+  {H C : Set (Point δ)} {p : ℕ → ℕ} {n : ℕ}
+
+example (h : PeakGeneratorGrid k μ G H p)
+    (hm : μ.IsSingular) (hd : δ.IsRegular) (hu : ℵ₀ < δ)
+    (hk : ∀ j, δ < k j) (hb : ∀ j, k j < μ)
+    (hg : StrictMono k) (hc : ContinuousBelow k)
+    (hr : ∀ m, ∀ ν < μ, OnSupport (pairedRow k (fun _ => m)) C ν →
+      ν ∈ range (pairedRow k (fun _ => m))) :
+    ∃ t, PeakSeparation k G C H p t :=
+  h.separate hm hd hu hk hb hg hc hr
+
+example (hs : PeakSeparation k G C H p t)
+    (h : PeakGeneratorGrid k μ G H p)
+    (hd : δ.IsRegular) (hk : ∀ j, ℵ₀ ≤ k j) (hp : ∀ j, #(Point δ) < k j)
+    (hw : ∀ j, pseudopower (omegaStep (k j)) = Order.succ (omegaStep (k j)))
+    (hg : StrictMono k) (hv : ν < μ)
+    (ho : OnSupport (pairedRow k (fun _ => p n)) H ν) :
+    ¬ OnSupport (rowArray k) {q | q.1 ∈ C ∧ t < q.1 ∧ (q.2 = 0 ∨ p n+1 < q.2)} ν :=
+  hs.mixed h hd hk hp hw hg hv ho
+
+end PeakColourExamples
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w
