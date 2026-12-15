@@ -36,6 +36,7 @@ import UniformStart
 import MillerSerialValues
 import SplitPreservation
 import MillerReapingValues
+import TracePreservation
 import Lean
 
 open InfinitaryCombinatorics.CountableSupport
@@ -302,6 +303,30 @@ open InfinitaryCombinatorics.CountableSupport
 #print axioms Miller.checked_all_induction
 #print axioms Miller.pbase_all
 #print axioms Miller.reaping_values
+#print axioms RowQuotient.thread_hits
+#print axioms RowQuotient.serial_thread
+#print axioms RowQuotient.split_of_hits
+#print axioms RowQuotient.trace_generic
+#print axioms RowQuotient.trace_of_generics
+#print axioms RowQuotient.refine_seed
+#print axioms RowQuotient.refine_prefix
+#print axioms RowQuotient.ordinary_master
+#print axioms RowQuotient.project_trace
+#print axioms RowQuotient.trace_quotient
+#print axioms RowQuotient.trace_cut
+#print axioms RowQuotient.trace_schedule
+#print axioms RowQuotient.advance_trace_state
+#print axioms RowQuotient.trace_thread
+#print axioms RowQuotient.trace_limit
+#print axioms RowQuotient.trace_id
+#print axioms RowQuotient.trace_comp
+#print axioms RowQuotient.trace_induction
+#print axioms RowQuotient.trace_zero
+#print axioms RowQuotient.first_trace
+#print axioms RowQuotient.trace_options
+#print axioms RowQuotient.trace_split_graph
+#print axioms RowQuotient.trace_split_hits
+#print axioms RowQuotient.split_of_trace
 #print axioms prefix_model
 #print axioms PrefixMap.factor
 #print axioms Reads.union_of_prefixes
