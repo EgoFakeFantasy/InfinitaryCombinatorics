@@ -34,7 +34,7 @@ try {
   }
   $icLibraryFiles = @('InfinitaryCombinatorics.lean', 'Formalizations.lean') +
     @(Get-IcLibrarySources)
-  $icFiles = $icLibraryFiles + @('Examples.lean',$icR0Check,'CheckFormalizations.lean','Audit.lean')
+  $icFiles = $icLibraryFiles + @('Examples.lean','CheckBoolean.lean',$icR0Check,'CheckFormalizations.lean','Audit.lean')
   $icForbidden = '\b(sorry|admit|sorryAx|native_decide|unsafe)\b|(?m)^\s*(axiom|constant)\s'
   foreach ($icFile in $icFiles) {
     $icText = Get-Content -LiteralPath $icFile -Raw -Encoding utf8
@@ -79,6 +79,7 @@ try {
       }
       $icBaseCount = $icSeen.Count
       $icBaseChecked = $true
+      $icQueue.Enqueue('InfinitaryCombinatorics.Forcing.Boolean')
       $icQueue.Enqueue('Formalizations')
     }
     $icModule = $icQueue.Dequeue()
@@ -122,6 +123,8 @@ try {
   if (-not (Select-String -LiteralPath 'verification/examples.log' -Pattern 'Base import isolation passed' -Quiet)) {
     throw 'Base import isolation check missing'
   }
+  & lake env lean CheckBoolean.lean 2>&1 | Tee-Object -FilePath 'verification/boolean.log'
+  if ($LASTEXITCODE -ne 0) { throw 'Boolean bridge examples failed' }
   & lake env lean $icR0Check 2>&1 | Tee-Object -FilePath 'verification/r0-statements.log'
   if ($LASTEXITCODE -ne 0) { throw 'Unfolded R0 statements failed' }
   & lake env lean CheckFormalizations.lean 2>&1 | Tee-Object -FilePath 'verification/formalizations-statements.log'
@@ -152,6 +155,7 @@ try {
     mathlib_revision = ($icManifest.packages | Where-Object name -eq 'mathlib').rev
     build = 'passed'
     consumer_examples = 'passed'
+    boolean_examples = 'passed'
     unfolded_R0_statements = 'passed'
     formalization_statements = 'passed'
     axiom_audit = 'passed'
