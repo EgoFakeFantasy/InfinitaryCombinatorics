@@ -1513,6 +1513,13 @@ cof([μ]^{≤θ}, ⊆)≤L。这里不将逐个小支撑的谱界误充为全体
 - [SpectralPairIdeal](../InfinitaryCombinatorics/PCF/SpectralPairIdeal.lean)、[SpectralPairCuts](../InfinitaryCombinatorics/PCF/SpectralPairCuts.lean)、[SpectralReturns](../InfinitaryCombinatorics/PCF/SpectralReturns.lean) 与 [SpectralPairLimit](../InfinitaryCombinatorics/PCF/SpectralPairLimit.lean)：`spectralPairIdeal.obstruction` 处理同层枚举（可有重复）。若失败，可取原域与标签域乘积上的**同一只**超滤 Z。令 τ 为第一投影上的真共尾数，则 Z 几乎处处有 aᵢ < bₓ < τ。对任意 Z 正关系 R，满足 bₓ ∈ pcf({aᵢ : (i,x) ∈ R}) 的不同标签至少有 μ 个；其中严格小于 τ 的标签可抽出至多原指标数那么多个，仍然以 τ 为一个可能共尾数。
 - 上述结论未排除奇异 ℵ 不动点处的共同反例，不是无条件全谱嵌套定理。
 
+## 全谱嵌套的自适应测试与分批对角化
+
+- [SpectralRequests](../InfinitaryCombinatorics/PCF/SpectralRequests.lean) 和 [SpectralTests](../InfinitaryCombinatorics/PCF/SpectralTests.lean)：`spectral_tests_on_tail` 在 ℵ₁、指标数与测试数均不超过 κ，且每个因子严格大于 κ⁺ 时，对预先指定的任意一批测试支集，选出**全部内标签**的生成元，同时保持各测试支集的所有谱上界。每次只请求比较失败部分和测试交集的有限谱覆盖；运行结束后，对每个标签取曾覆盖它的最小请求标签，才使用 [CompleteProjection](../InfinitaryCombinatorics/PCF/CompleteProjection.lean) 的共同投影。这不是任意多外测试的无条件版本。
+- [SpectralDiagonal](../InfinitaryCombinatorics/PCF/SpectralDiagonal.lean) 和 [SpectralDiagonalLimit](../InfinitaryCombinatorics/PCF/SpectralDiagonalLimit.lean) 给出可数个外测试的直接对角化。[SpectralTestPasting](../InfinitaryCombinatorics/PCF/SpectralTestPasting.lean)、[SpectralTables](../InfinitaryCombinatorics/PCF/SpectralTables.lean) 与 [SpectralBatches](../InfinitaryCombinatorics/PCF/SpectralBatches.lean) 把单个外测试换成整批：将上一条的表与已有 `jech_tests_set` 的内标签表配对，在各行只取有限次交。早期行由传递性控制，往后的行已经响应这一批外测试。没有假定阈值理想可数完备。
+- [SpectralMinimalCut](../InfinitaryCombinatorics/PCF/SpectralMinimalCut.lean)、[SpectralSingular](../InfinitaryCombinatorics/PCF/SpectralSingular.lean)：若 μ 为可数共尾度奇异基数，指标数小于 μ，所有严格低于 μ 的因子前段分别有全谱系统，那么只要 μ 以上（含 μ）的实际谱势至多 μ，就可拼成一套全谱系统。反过来，全谱嵌套首次失败在可数共尾度切点 μ 时，存在同一超滤与它的真共尾数 τ，使**每一个**超滤正集在 [μ,τ] 上的实际谱势都严格超过 μ；特别地 τ ≥ ℵ_{ord(μ)+ord(μ⁺)}。
+- [SpectralShortJump](../InfinitaryCombinatorics/PCF/SpectralShortJump.lean)：上面的 τ 是宽度受原指标数限制的见证，不能直接当作普通 pp 的下界。经 [PpWidthStability](../InfinitaryCombinatorics/PCF/PpWidthStability.lean) 的短跳宽度稳定，首次失败切点若共尾度可数，普通 pp(μ) 也至少为 ℵ_{ord(μ)+ω₁}。因此可数指标乘积只需在因子实际逼近的奇异 ℵ 不动点检验普通 pp 的这一严格上界。`spectral_jump_of_failure` 仍保留不可数共尾度或大跳分支。
+
 ## 全谱嵌套的交核与对角障碍
 
 - `PCF/UnsplitSpectrum.lean`、`UnsplitGenerators.lean`：任意非空族支集的谱有公共标签时，有最大公共标签。支集与其补集的最大公共标签可用来逐步缩小一个生成元，直至两侧谱不交；也可逐步扩大并保留已测试的**原**内生成元。原理是 Abraham–Magidor《Cardinal Arithmetic》§6 所用的小支集局部化和生成元比较，未假定整个谱 progressive。

@@ -2719,6 +2719,37 @@ example [Infinite I] (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i)
 
 end SpectralPastingExample
 
+section SpectralBatchesExample
+open PCF PcfProject
+universe w
+variable {I D : Type w} {a : I → Cardinal.{w}} {κ μ : Cardinal.{w}}
+
+/-- All inner labels, arbitrary repetitions, and the given test list. -/
+example (hr : ∀ i, (a i).IsRegular) (hw : ℵ₁ ≤ κ)
+    (hi : #I ≤ κ) (ha : ∀ i, Order.succ κ < a i) (hd : #D ≤ κ)
+    (T : D → Set I) (b : Set I → Cardinal.{w}) (hb : ∀ l, Possible a (b l)) :
+    ∃ B : Set I → Set I, (∀ l, Generates a (b l) (B l)) ∧
+      ∀ d τ, (belowIdeal a τ).Small (T d) →
+        (belowIdeal a τ).Small (spectralExpansion a b B (T d)) :=
+  spectral_tests_on_tail hr hw hi ha hd T b hb
+
+/-- Only the upper portion of the actual spectrum has a size bound. -/
+example (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i)
+    (hm : μ.IsSingular) (hcf : μ.ord.cof = ℵ₀) (hi : #I < μ)
+    (hs : ∀ ν < μ, HasSpectralSystem (fun i : {i // a i < ν} => a i.val))
+    (hc : #{τ // Possible a τ ∧ μ ≤ τ} ≤ Cardinal.lift.{w+1} μ) :
+    ∃ C, SpectralSystem a (fun x : {ν // Possible a ν} => x.val) C :=
+  HasSpectralSystem.of_singular_boundary hr hp hm hcf hi hs hc
+
+/-- Countable products: no global pseudopower hypothesis. -/
+example [Countable I] (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i)
+    (h : ∀ θ, FactorLimit a θ → θ.IsSingular → ℵ_ θ.ord = θ →
+      pseudopower θ < ℵ_ (θ.ord + (Order.succ ℵ₀).ord)) :
+    HasSpectralSystem a :=
+  spectral_of_local_short_jump hr hp h
+
+end SpectralBatchesExample
+
 section SpectralKernelExample
 open PCF PcfProject
 universe w

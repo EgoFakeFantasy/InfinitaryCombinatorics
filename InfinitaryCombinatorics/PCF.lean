@@ -162,6 +162,16 @@ import InfinitaryCombinatorics.PCF.SpectralPairIdeal
 import InfinitaryCombinatorics.PCF.SpectralPairCuts
 import InfinitaryCombinatorics.PCF.SpectralReturns
 import InfinitaryCombinatorics.PCF.SpectralPairLimit
+import InfinitaryCombinatorics.PCF.SpectralDiagonal
+import InfinitaryCombinatorics.PCF.SpectralDiagonalLimit
+import InfinitaryCombinatorics.PCF.SpectralMinimalCut
+import InfinitaryCombinatorics.PCF.SpectralRequests
+import InfinitaryCombinatorics.PCF.SpectralTests
+import InfinitaryCombinatorics.PCF.SpectralTestPasting
+import InfinitaryCombinatorics.PCF.SpectralTables
+import InfinitaryCombinatorics.PCF.SpectralBatches
+import InfinitaryCombinatorics.PCF.SpectralSingular
+import InfinitaryCombinatorics.PCF.SpectralShortJump
 import InfinitaryCombinatorics.PCF.SpectralEscape
 import InfinitaryCombinatorics.PCF.GammaInaccessibility
 import InfinitaryCombinatorics.PCF.StrictCovPP
