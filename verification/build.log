@@ -1,4 +1,4 @@
-ℹ [3790/4047] Replayed Formalizations.A1.Check
+ℹ [3869/4055] Replayed Formalizations.A1.Check
 info: Formalizations/A1/Check.lean:91:0: 'InfinitaryCombinatorics.Formalizations.A1.cantorPair_closedForm' depends on axioms: [propext, Quot.sound]
 info: Formalizations/A1/Check.lean:92:0: 'InfinitaryCombinatorics.Formalizations.A1.countable_convex_partition' depends on axioms: [propext,
  Classical.choice,
@@ -19,15 +19,14 @@ info: Formalizations/A1/Check.lean:97:0: 'InfinitaryCombinatorics.Formalizations
 info: Formalizations/A1/Check.lean:98:0: 'InfinitaryCombinatorics.Formalizations.A1.KA_implies_KAomegaOne' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-✔ [4036/4047] Built InfinitaryCombinatorics.PCF.ScreenIndex (1.9s)
-✔ [4037/4047] Built InfinitaryCombinatorics.PCF.ScreenSupportBound (1.7s)
-✔ [4038/4047] Built InfinitaryCombinatorics.PCF.StableScreenProduct (1.5s)
-✔ [4039/4047] Built InfinitaryCombinatorics.PCF.DecodedLabelLaw (1.5s)
-✔ [4040/4047] Built InfinitaryCombinatorics.PCF.GeneratorConeExit (1.4s)
-✔ [4041/4047] Built InfinitaryCombinatorics.PCF.ScheduledSum (1.4s)
-✔ [4042/4047] Built InfinitaryCombinatorics.PCF.ReturnedHeightFamily (1.6s)
-✔ [4043/4047] Built InfinitaryCombinatorics.PCF.ReturnSpectrum (1.5s)
-✔ [4044/4047] Built InfinitaryCombinatorics.PCF.StationaryGraphSums (1.5s)
-✔ [4045/4047] Built InfinitaryCombinatorics.PCF (1.1s)
-✔ [4046/4047] Built InfinitaryCombinatorics (2.5s)
-Build completed successfully (4047 jobs).
+✔ [4045/4055] Built InfinitaryCombinatorics.PCF.SizedJointLimit (1.6s)
+✔ [4046/4055] Built InfinitaryCombinatorics.PCF.JointLabelProduct (1.3s)
+✔ [4047/4055] Built InfinitaryCombinatorics.PCF.SimultaneousScreenLaw (1.5s)
+✔ [4048/4055] Built InfinitaryCombinatorics.PCF.JointScreenCone (1.5s)
+✔ [4049/4055] Built InfinitaryCombinatorics.PCF.JointScreenFamily (1.5s)
+✔ [4050/4055] Built InfinitaryCombinatorics.PCF.WidthScreenSums (1.5s)
+✔ [4051/4055] Built InfinitaryCombinatorics.PCF.JointChoiceScreen (1.3s)
+✔ [4052/4055] Built InfinitaryCombinatorics.PCF.StationaryJointScreens (1.5s)
+✔ [4053/4055] Built InfinitaryCombinatorics.PCF (1.2s)
+✔ [4054/4055] Built InfinitaryCombinatorics (2.3s)
+Build completed successfully (4055 jobs).

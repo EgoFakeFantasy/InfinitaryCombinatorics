@@ -3664,6 +3664,40 @@ example (h : ReturnedHeightFamily k μ B Y i U V τ F H G v L)
 
 end SmallScreenProductExamples
 
+section CommonScreenExamples
+open PCF PcfProject
+universe w
+variable {δ μ τ : Cardinal.{w}} {k : Point δ → Cardinal.{w}}
+  {B : Cardinal.{w} → Set (Point δ × ℕ)} {i : Point δ}
+  {Y : ℕ → Set (Point δ)} {U : PcfProject.Ideal (Point δ)}
+  {V : Point δ → PcfProject.Ideal (Point δ)}
+  {X Λ : Type w} {G : X → Finset Cardinal.{w}} {L : PcfProject.Ideal X}
+  {v : Λ → X → Cardinal.{w}} {F : Finset Cardinal.{w}}
+  {p : Λ → Finset Cardinal.{w} → Finset Cardinal.{w}}
+  {H : Λ → Finset Cardinal.{w} → ℕ}
+
+/-- The two programs need not keep the same actual screens,
+but their values are both tested with precisely L. -/
+example (h : JointScreenFamily k μ B Y i U V τ F p H G v L) (j l : Λ) :
+    HasTrueCofinality (frame (v j) L) (length τ) ∧
+    HasTrueCofinality (frame (v l) L) (length τ) :=
+  ⟨(h.run j).outer,(h.run l).outer⟩
+
+/-- Simultaneously realize every fixed finite floor increment. -/
+example (h : SiteScheduleWitness k μ B Y i τ U V) {d : ℕ}
+    (hy : TracePlateau k μ B (Y 0) d)
+    (hu : ℵ₀ < δ) (hk : ∀ j, ℵ₀ ≤ k j) (hp : ∀ j, #(Point δ) < k j)
+    (hw : ∀ j, pseudopower (omegaStep (k j)) = Order.succ (omegaStep (k j)))
+    (hb : JechSystem (rowArray k) B) (hf : ∀ γ ∈ F, γ < τ) :
+    ∃ (Z : Type w) (D : PcfProject.Ideal Z) (q : ULift.{w} ℕ → Z → Cardinal.{w}),
+      D.IsUltrafilterDual ∧ ∀ n, HasTrueCofinality (frame (q n) D) (length τ) := by
+  have hs : #(ULift.{w} ℕ) ≤ max ℵ₀ #(Iio i) := by simp
+  obtain ⟨Z,_,q,D,ha⟩ := h.common_screens (p := fun _ => id)
+    (H₁ := fun n : ULift.{w} ℕ => fun _ => d+n.down)
+    hy hu hk hp hw hb hf hs (fun _ => ScreenProgram.constant_row (Nat.le_add_right _ _))
+  exact ⟨Z,D,q,ha.ultra,fun n => (ha.run n).outer⟩
+end CommonScreenExamples
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w
