@@ -369,6 +369,14 @@ import InfinitaryCombinatorics.PCF.FixedPeakRow
 import InfinitaryCombinatorics.PCF.CommonPeakRows
 import InfinitaryCombinatorics.PCF.TerminalSelfSites
 import InfinitaryCombinatorics.PCF.CanonicalSelfRows
+import InfinitaryCombinatorics.PCF.PeakGeneratorGrid
+import InfinitaryCombinatorics.PCF.PeakGeneratorCovers
+import InfinitaryCombinatorics.PCF.ExternalPeakReadings
+import InfinitaryCombinatorics.PCF.PeakRowEnvelope
+import InfinitaryCombinatorics.PCF.PeakHeightLimit
+import InfinitaryCombinatorics.PCF.PeakFrechetRectangle
+import InfinitaryCombinatorics.PCF.PeakReceiverLocation
+import InfinitaryCombinatorics.PCF.FixedRowRectangle
 import InfinitaryCombinatorics.PCF.ClubDefectSquare
 import InfinitaryCombinatorics.PCF.TerminalPanel
 import InfinitaryCombinatorics.PCF.TerminalFlatten

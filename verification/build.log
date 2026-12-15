@@ -1,4 +1,4 @@
-ℹ [3813/4083] Replayed Formalizations.A1.Check
+ℹ [3713/4091] Replayed Formalizations.A1.Check
 info: Formalizations/A1/Check.lean:91:0: 'InfinitaryCombinatorics.Formalizations.A1.cantorPair_closedForm' depends on axioms: [propext, Quot.sound]
 info: Formalizations/A1/Check.lean:92:0: 'InfinitaryCombinatorics.Formalizations.A1.countable_convex_partition' depends on axioms: [propext,
  Classical.choice,
@@ -19,15 +19,14 @@ info: Formalizations/A1/Check.lean:97:0: 'InfinitaryCombinatorics.Formalizations
 info: Formalizations/A1/Check.lean:98:0: 'InfinitaryCombinatorics.Formalizations.A1.KA_implies_KAomegaOne' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-✔ [3925/4083] Built InfinitaryCombinatorics.PCF.TailRowLevel (1.9s)
-✔ [3927/4083] Built InfinitaryCombinatorics.PCF.FiniteTailCeiling (1.4s)
-✔ [3929/4083] Built InfinitaryCombinatorics.PCF.TailLawSubstitution (1.4s)
-✔ [3931/4083] Built InfinitaryCombinatorics.PCF.StationaryRowBound (1.3s)
-✔ [3933/4083] Built InfinitaryCombinatorics.PCF.RecurrentHeight (1.5s)
-✔ [3935/4083] Built InfinitaryCombinatorics.PCF.FixedPeakRow (1.4s)
-✔ [3937/4083] Built InfinitaryCombinatorics.PCF.CommonPeakRows (1.4s)
-✔ [3939/4083] Built InfinitaryCombinatorics.PCF.TerminalSelfSites (1.3s)
-✔ [3941/4083] Built InfinitaryCombinatorics.PCF.CanonicalSelfRows (1.4s)
-✔ [4081/4083] Built InfinitaryCombinatorics.PCF (1.1s)
-✔ [4082/4083] Built InfinitaryCombinatorics (2.2s)
-Build completed successfully (4083 jobs).
+✔ [3999/4091] Built InfinitaryCombinatorics.PCF.PeakGeneratorGrid (1.7s)
+✔ [4001/4091] Built InfinitaryCombinatorics.PCF.PeakGeneratorCovers (1.4s)
+✔ [4003/4091] Built InfinitaryCombinatorics.PCF.ExternalPeakReadings (1.4s)
+✔ [4005/4091] Built InfinitaryCombinatorics.PCF.PeakRowEnvelope (1.4s)
+✔ [4007/4091] Built InfinitaryCombinatorics.PCF.PeakHeightLimit (1.4s)
+✔ [4009/4091] Built InfinitaryCombinatorics.PCF.PeakFrechetRectangle (1.4s)
+✔ [4011/4091] Built InfinitaryCombinatorics.PCF.PeakReceiverLocation (1.4s)
+✔ [4013/4091] Built InfinitaryCombinatorics.PCF.FixedRowRectangle (1.3s)
+✔ [4089/4091] Built InfinitaryCombinatorics.PCF (1.2s)
+✔ [4090/4091] Built InfinitaryCombinatorics (2.2s)
+Build completed successfully (4091 jobs).
