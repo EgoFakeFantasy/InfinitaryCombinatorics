@@ -3181,6 +3181,31 @@ example (h : DominantTrace k μ B E R) (hU : CutLaw R i U) (hV : CutLaw R i V)
 
 end OmissionExample
 
+section CoherentJumpExample
+open PCF PcfProject
+universe w
+variable {δ μ τ ν : Cardinal.{w}} {k : Point δ → Cardinal.{w}}
+  {E T A H : Set (Point δ)} {i ε : Point δ} {S : ℕ → Set (Point δ)} {p q : ℕ → ℕ}
+
+/-- The two tail ideals need not agree: making a second club
+restriction cannot change the prefix maximum. -/
+example (ha : CoherentAt k μ E T S p q ε A i τ)
+    (hb : CoherentAt k μ E T S p q ε H i ν) : τ = ν := by
+  obtain ⟨_,_,_,ht,_,_⟩ := ha
+  obtain ⟨_,_,_,hv,_,_⟩ := hb
+  exact ht.unique hv
+
+/-- All the finite windows here use this one extension of the nested ideal. -/
+example (ha : CoherentAt k μ E T S p q ε A i τ)
+    (hlt : τ < μ) (hn : τ ∉ range (horizontalRow k 0)) :
+    ∃ U, CutLaw (T ∩ A) i U ∧ ∀ a, WindowExits k U i p q τ a := by
+  obtain ⟨_,_,hp,_,_,hx⟩ := ha
+  obtain ⟨U,hu,hl⟩ := exists_ultrafilterDual_ideal_extending _ hp
+  obtain ⟨hU,_,_,he⟩ := hx U hu hl
+  exact ⟨U,hU,(he hlt hn).2⟩
+
+end CoherentJumpExample
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w

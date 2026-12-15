@@ -313,6 +313,17 @@ import InfinitaryCombinatorics.PCF.DominatingPrefix
 import InfinitaryCombinatorics.PCF.TerminalFission
 import InfinitaryCombinatorics.PCF.SeparatedTops
 import InfinitaryCombinatorics.PCF.OmissionClub
+import InfinitaryCombinatorics.PCF.FrequentRowTests
+import InfinitaryCombinatorics.PCF.StationaryPacketChain
+import InfinitaryCombinatorics.PCF.PacketTailIdeal
+import InfinitaryCombinatorics.PCF.PacketLawTransfer
+import InfinitaryCombinatorics.PCF.SkewPacketExit
+import InfinitaryCombinatorics.PCF.PacketLawRead
+import InfinitaryCombinatorics.PCF.UniformJumpWindows
+import InfinitaryCombinatorics.PCF.PacketLimitCuts
+import InfinitaryCombinatorics.PCF.CoherentJumps
+import InfinitaryCombinatorics.PCF.PacketClubSystem
+import InfinitaryCombinatorics.PCF.CoherentJumpClub
 import InfinitaryCombinatorics.PCF.GammaInaccessibility
 import InfinitaryCombinatorics.PCF.StrictCovPP
 import InfinitaryCombinatorics.PCF.StrictCoverSpectrum

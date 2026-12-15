@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-12-15T19:20:37.5327425Z",
+  "checked_at_utc": "2026-12-15T20:17:55.8098000Z",
   "lean_toolchain": "leanprover/lean4:v4.30.0",
   "mathlib_revision": "c5ea00351c28e24afc9f0f84379aa41082b1188f",
   "build": "passed",
@@ -7,9 +7,9 @@
   "unfolded_R0_statements": "passed",
   "formalization_statements": "passed",
   "axiom_audit": "passed",
-  "declarations": 12541,
-  "theorem_constants": 9016,
-  "library_modules": 1116,
+  "declarations": 12579,
+  "theorem_constants": 9042,
+  "library_modules": 1127,
   "permitted_axioms": [
     "propext",
     "Classical.choice",
@@ -19,11 +19,11 @@
   "whitespace_scan": "passed",
   "module_coverage": "passed",
   "base_import_isolation": "passed",
-  "base_modules": 1037,
+  "base_modules": 1048,
   "R0_snapshot_hashes": "unchanged",
   "source_hashes": [
     {
-      "sha256": "531a047e00670518c1864b1951ed2622246d5363f495eb95eed421c7fa4653df",
+      "sha256": "4087558391878fbaede326ea767767c29634805823636cae479758c6daef0cdb",
       "path": "Audit.lean"
     },
     {
@@ -31,7 +31,7 @@
       "path": "CheckFormalizations.lean"
     },
     {
-      "sha256": "77dcd7df27aeb914cf21d1a4472ac0a3d086c76e89c220667726185c02c11586",
+      "sha256": "59d55fab23f9b7968654cb8fb098deef108ddc8e8896ef5206f8153cb20024e7",
       "path": "Examples.lean"
     },
     {
@@ -2639,7 +2639,7 @@
       "path": "InfinitaryCombinatorics/Partitions/Sparse.lean"
     },
     {
-      "sha256": "859c63a1e4e563e60663efd857b45f832f801f0e733bd6a259536e510b9db67d",
+      "sha256": "7b72b4cd08b59e62b9123de808febad5fa0e8ed395c1f36bea7acf49012b204f",
       "path": "InfinitaryCombinatorics/PCF.lean"
     },
     {
@@ -2793,6 +2793,14 @@
     {
       "sha256": "7194ae9cbde0df7d4890a18d114a2cd57e05c58f55e9ba611d13e127cdae028e",
       "path": "InfinitaryCombinatorics/PCF/CoherentApproach.lean"
+    },
+    {
+      "sha256": "b8fbc6c0ce2b8d8cf04ed45bf88380a8ce944a88436ccda2058c26c4bb298ccb",
+      "path": "InfinitaryCombinatorics/PCF/CoherentJumpClub.lean"
+    },
+    {
+      "sha256": "f5f706b63c2208994342bc8334f92f9aaf7207af23d53f3bb23555938eb7d21d",
+      "path": "InfinitaryCombinatorics/PCF/CoherentJumps.lean"
     },
     {
       "sha256": "a0437cc67dbf96bd944c00b38053a4fdd4cc85a9326e14fd6aa5063fc5697fb4",
@@ -3069,6 +3077,10 @@
     {
       "sha256": "730e3a7f1ee7bc886937c27ab3a952c014a1f14c8a89af2e48ad309c212f1f17",
       "path": "InfinitaryCombinatorics/PCF/FreeSpectrum.lean"
+    },
+    {
+      "sha256": "5c6ef19ccf89dd0f77bd326e73a08b9842c6ad97d92b191bc0fb87eec5dd5a0b",
+      "path": "InfinitaryCombinatorics/PCF/FrequentRowTests.lean"
     },
     {
       "sha256": "3cac9e289365645275d0787b74ad02682e505e550e50afa6e5cb7911d9839c78",
@@ -3455,6 +3467,10 @@
       "path": "InfinitaryCombinatorics/PCF/PacketClub.lean"
     },
     {
+      "sha256": "5efa360663fdb831cd17d92ea835c2a0c54fc90c4251565c0988ff994feeff28",
+      "path": "InfinitaryCombinatorics/PCF/PacketClubSystem.lean"
+    },
+    {
       "sha256": "8b48447555fac3486a69901049e755919f15af8a1a04e1277c46dde69def4acd",
       "path": "InfinitaryCombinatorics/PCF/PacketCriterion.lean"
     },
@@ -3487,8 +3503,20 @@
       "path": "InfinitaryCombinatorics/PCF/PacketInterchange.lean"
     },
     {
+      "sha256": "6fa659b0b7045879f28db97e87ae0b5513d51efa4dbbf125830cc26e84086f27",
+      "path": "InfinitaryCombinatorics/PCF/PacketLawRead.lean"
+    },
+    {
+      "sha256": "5a655ab6c2d0ea604e7968201c6a70216e03d34c1081bd975cf0d035657a5386",
+      "path": "InfinitaryCombinatorics/PCF/PacketLawTransfer.lean"
+    },
+    {
       "sha256": "3def4bb18997e06f97a71dc8e4bf3d62a8fa8a6fcd1fa489801bfe39dc5bd427",
       "path": "InfinitaryCombinatorics/PCF/PacketLift.lean"
+    },
+    {
+      "sha256": "ffc45ab3cafa832575549fb91909470c1c740962f6020a4c95b52b2cd5e543c8",
+      "path": "InfinitaryCombinatorics/PCF/PacketLimitCuts.lean"
     },
     {
       "sha256": "156a436d37ed3582f061d2f907f36081f59a4bc1c834d9bc042cedccceede969",
@@ -3505,6 +3533,10 @@
     {
       "sha256": "18654b865697a63ce780856a80c9a40c3211d4da0e71cedf8ac89d11fcab13f1",
       "path": "InfinitaryCombinatorics/PCF/PacketSiteClub.lean"
+    },
+    {
+      "sha256": "5edb3edfd07be49be6c4cc891f939943872c8e6c2d616560cc9710a72283bdbc",
+      "path": "InfinitaryCombinatorics/PCF/PacketTailIdeal.lean"
     },
     {
       "sha256": "7abffa12f8d689374a2686ebaf6cd1c596bed9a1ccb479ab1d1a79365a5179be",
@@ -3795,6 +3827,10 @@
       "path": "InfinitaryCombinatorics/PCF/SizeReduction.lean"
     },
     {
+      "sha256": "aafd392b9bfe18a5938ee9e12367d5a8f2a87ef89381a578dd67ab883f8fa411",
+      "path": "InfinitaryCombinatorics/PCF/SkewPacketExit.lean"
+    },
+    {
       "sha256": "cd696400ad05974d836b151c83d104d2e928b6af2fb6ce165831aedde1f358f1",
       "path": "InfinitaryCombinatorics/PCF/SlabAscent.lean"
     },
@@ -3925,6 +3961,10 @@
     {
       "sha256": "f6df11095a6e167a02b79bd8010c3d0415e4766552ad61e3fedd0d85ffdab30e",
       "path": "InfinitaryCombinatorics/PCF/StationaryIdeal.lean"
+    },
+    {
+      "sha256": "b40172d001876d1a249889a43124510053bf3164f6aa74114bd1de3d80598419",
+      "path": "InfinitaryCombinatorics/PCF/StationaryPacketChain.lean"
     },
     {
       "sha256": "13a88bf9d6af38fab0a28c69c5acee15d0528ef396a1080626e77d994460f4fc",
@@ -4121,6 +4161,10 @@
     {
       "sha256": "cd13982e08eecb8b5a3a8eca251c5756e17e4cc9e5ca4fa9747bef881ebcd02f",
       "path": "InfinitaryCombinatorics/PCF/UniformGraphTrace.lean"
+    },
+    {
+      "sha256": "4f153a12aff83bd2ca8de1b9f265e076022cb173d1252d6c541d7b7a7f90115d",
+      "path": "InfinitaryCombinatorics/PCF/UniformJumpWindows.lean"
     },
     {
       "sha256": "cfbc17a68cc129b87bc8ed9f0d9460e87712f974674414bb886f73c64ba71e9d",
