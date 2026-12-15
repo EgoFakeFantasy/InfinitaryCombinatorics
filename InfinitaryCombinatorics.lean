@@ -122,6 +122,11 @@ import InfinitaryCombinatorics.MAD.AnalyticCover
 import InfinitaryCombinatorics.MAD.FinIntersectionExtension
 import InfinitaryCombinatorics.MAD.PseudocompactExtension
 import InfinitaryCombinatorics.MAD.Modulo
+import InfinitaryCombinatorics.MAD.DyadicDensity
+import InfinitaryCombinatorics.MAD.DyadicTransversal
+import InfinitaryCombinatorics.MAD.DyadicSelection
+import InfinitaryCombinatorics.MAD.DyadicPacking
+import InfinitaryCombinatorics.MAD.DyadicCH
 import InfinitaryCombinatorics.MAD.BlockDensity
 import InfinitaryCombinatorics.MAD.BlockDensityThinning
 import InfinitaryCombinatorics.MAD.BlockSampler

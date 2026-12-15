@@ -4050,3 +4050,15 @@ example {A : Set (Set ℕ)} (h : MAD A) :
   exact ⟨E,s,c,k.katetov⟩
 
 end InfinitaryCombinatorics
+
+namespace InfinitaryCombinatorics
+open Set Cardinal
+open MADTheory SetIdeal
+
+-- One and the same MAD, not a disjunction of two examples.
+example (ch : (𝔠 : Cardinal.{0}) = ℵ₁) :
+    ∃ D, MAD D ∧ (∀ a ∈ D, densityZero.Small a) ∧ OmegaBlockSS D ∧
+      Tight D ∧ ¬ FinHurewicz (generatedIdeal D) ∧ ¬ SS D := by
+  obtain ⟨D,hm,s,o,t,c,f⟩ := Dyadic.noncanjar_ch ch
+  exact ⟨D,hm,s,o,t,fun h => c h.canjar,f⟩
+end InfinitaryCombinatorics
