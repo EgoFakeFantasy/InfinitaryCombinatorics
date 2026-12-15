@@ -55,7 +55,9 @@ theorem split_index_bound (d : ℕ → SIndex) : ∃ i, ∀ n, d n < i := by
   apply ht n (v n) a ⟨i,he',congrArg Subtype.val hi⟩
   have he := h (n+1)
   constructor
-  · exact (h1.diff he).mono fun _ hx => ⟨not_not.mp (fun h' => hx.2 ⟨hx.1.1,h'⟩),hx.1.2⟩
-  · exact (h2.diff he).mono fun _ hx => ⟨not_not.mp (fun h' => hx.2 ⟨hx.1.1,h'⟩),hx.1.2⟩
+  · apply (h1.diff he).mono
+    exact fun _ hx => ⟨not_not.mp (fun h' => hx.2 ⟨hx.1.1,h'⟩),hx.1.2⟩
+  · apply (h2.diff he).mono
+    exact fun _ hx => ⟨not_not.mp (fun h' => hx.2 ⟨hx.1.1,h'⟩),hx.1.2⟩
 
 end InfinitaryCombinatorics.MADTheory

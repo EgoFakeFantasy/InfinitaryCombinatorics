@@ -42,9 +42,13 @@ theorem positive_of_omega {S} (h : OmegaSplitting S) : PositiveSplitters S := by
   refine ⟨t,ht,fun hj => hin ((ideal_traces_finite ha hj).subset ?_),
     fun hj => hin ((ideal_traces_finite ha hj).subset ?_)⟩
   · rintro _ ⟨n,rfl⟩
-    exact ⟨(e n).property.1,(he n).1.mono fun _ h' => ⟨⟨h'.1.1,h'.2⟩,h'.1.2⟩⟩
+    refine ⟨(e n).property.1,?_⟩
+    apply (he n).1.mono
+    exact fun _ h' => ⟨⟨h'.1.1,h'.2⟩,h'.1.2⟩
   · rintro _ ⟨n,rfl⟩
-    exact ⟨(e n).property.1,(he n).2.mono fun _ h' => ⟨⟨h'.1.1,h'.2⟩,h'.1.2⟩⟩
+    refine ⟨(e n).property.1,?_⟩
+    apply (he n).2.mono
+    exact fun _ h' => ⟨⟨h'.1.1,h'.2⟩,h'.1.2⟩
 
 theorem positive_of_small {S} (h : R0.Splitting S) (hc : #S < boundingNumber) :
     PositiveSplitters S := by
@@ -80,8 +84,10 @@ theorem positive_of_small {S} (h : R0.Splitting S) (hc : #S < boundingNumber) :
   let u : S := ⟨t,ht⟩
   have hit : (range x ∩ Y u).Infinite := by
     rcases hside u with eq | eq <;> rw [eq]
-    · exact he.1.mono fun _ hx => ⟨hx.1,hx' hx.1,hx.2⟩
-    · exact he.2.mono fun _ hx => ⟨hx.1,hx' hx.1,hx.2⟩
+    · apply he.1.mono
+      exact fun _ hx => ⟨hx.1,hx' hx.1,hx.2⟩
+    · apply he.2.mono
+      exact fun _ hx => ⟨hx.1,hx' hx.1,hx.2⟩
   obtain ⟨N,hN⟩ := hg u
   let f (n : ℕ) := (e n).val
   have hin : Function.Injective f := Subtype.val_injective.comp e.injective

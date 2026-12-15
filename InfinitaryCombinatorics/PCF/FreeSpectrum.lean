@@ -48,9 +48,9 @@ theorem spectrum_thinning_high (hr : ∀ i, (a i).IsRegular) (hp : ∀ x, Possib
       choose p hD using fun i : T => mem_iUnion.mp i.property
       let S := range p
       obtain ⟨x,hx'⟩ := hn S (mk_range_le.trans (mk_set_le _))
-      have hpos : ¬ (U x).Small (D x) := by
+      have hpos : ¬ (U x).Small (· ∈ (D x)) := by
         have h := (U x).eventually_and (hRank (v 0).1 x) (hf x (hv 0 x))
-        exact fun hs => (hu' x).not_small_and_compl_small (D x)
+        exact fun hs => (hu' x).not_small_and_compl_small (· ∈ (D x))
           ⟨hs,(U x).eventually_mono h (fun _ h' => h'.1.trans h'.2)⟩
       have hp' := (possible_restrict_iff hr (D x)).mpr ⟨U x,hu' x,hpos,ht x⟩
       let d (i : D x) : T := ⟨i.val,mem_iUnion.mpr ⟨x,i.property⟩⟩

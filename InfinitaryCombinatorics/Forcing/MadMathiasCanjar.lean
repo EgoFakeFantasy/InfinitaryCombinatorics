@@ -29,7 +29,7 @@ theorem later_block {Y : ℕ → Set (Set ℕ)}
   have fin := hz.biUnion fun s hs => (hu.1 s (by
     obtain ⟨n,_,hn⟩ := mem_iUnion₂.mp hs
     exact mem_iUnion.mpr ⟨n,hn⟩)).1
-  obtain ⟨s,hs,ds⟩ := hu.2 _ (hb.union (inIdeal_of_finite A fin))
+  obtain ⟨s,hs,ds⟩ := hu.2 (b ∪ ⋃ i ∈ Z, i) (hb.union (inIdeal_of_finite A fin))
   obtain ⟨i,hi⟩ := (hu.1 s hs).2
   obtain ⟨n,hn⟩ := mem_iUnion.mp hs
   refine ⟨n,le_of_not_gt fun lt => ?_,s,hn,ds.mono_right subset_union_left⟩

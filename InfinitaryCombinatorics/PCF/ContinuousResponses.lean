@@ -72,7 +72,7 @@ theorem cardinal_club_image (hk : κ.IsRegular) {c : Point κ → Cardinal.{u}}
     have he : j ∈ StrictLimitPoints (univ : Set (Point κ)) := by
       refine ⟨not_isMin_iff.mp hj.not_isMin,?_⟩
       intro i hi
-      obtain ⟨t,ht,hit⟩ := hj.lt_iff_exists_lt.mp hi
+      obtain ⟨t,hit,ht⟩ := hj.lt_iff_exists_lt.mp hi
       exact ⟨t,mem_univ _,hit,ht⟩
     rw [hc j he]
     exact ciSup_le' fun i => hz (mem_image_of_mem _ i.property)

@@ -60,8 +60,8 @@ theorem filter_blocks (F : Filter ℕ) (S : Set (Set ℕ)) :
   constructor
   · rintro ⟨shape,hit⟩
     refine ⟨shape,fun u hu => ?_⟩
-    have neg : (ofFilter F).Small uᶜ := show uᶜᶜ ∈ F from by rwa [compl_compl]
-    obtain ⟨s,ms,hd⟩ := hit _ neg
+    have neg : (ofFilter F).Small (· ∉ u) := show uᶜᶜ ∈ F from by rwa [compl_compl]
+    obtain ⟨s,ms,hd⟩ := hit uᶜ neg
     exact ⟨s,ms,fun _ hi => Classical.byContradiction (disjoint_left.mp hd hi)⟩
   rintro ⟨shape,hit⟩
   refine ⟨shape,fun u hu => ?_⟩

@@ -81,7 +81,7 @@ theorem cutReading_with_maxima [Nonempty X] (hr : ∀ i, (a i).IsRegular)
       OnSupport a S (b (p S)) ∧ (∀ ν, OnSupport a S ν → ν ≤ b (p S)) := by
   classical
   obtain ⟨B,hB⟩ := closed_generators_for hr hp b
-  let J (x) := (belowIdeal a (b x)).localize (B x)
+  let J (x) := (belowIdeal a (b x)).localize (· ∈ (B x))
   have sc (x) : Nonempty (PointwiseStrictScale (frame a (J x)) (length (b x))) :=
     (carries_iff hr hp (hb x).1 _).mpr (hB x).1.small
   let s (x) := Classical.choice (sc x)
@@ -97,12 +97,12 @@ theorem cutReading_with_maxima [Nonempty X] (hr : ∀ i, (a i).IsRegular)
   let d (x) : Point (b x) → Section a := (s x).seq
   refine ⟨p,d,⟨rank,?_⟩,hpeak⟩
   intro S hS v t ht T hT
-  have hc : (belowIdeal a (Order.succ (b (p S)))).Small S :=
+  have hc : (belowIdeal a (Order.succ (b (p S)))).Small (· ∈ S) :=
     (below_iff_onSupport hr).mpr fun _ hw => Order.lt_succ_iff.mpr ((hpeak S hS).2 _ hw)
   have he : (J (p S)).Eventually fun i => v i < d (p S) t i :=
     (J (p S)).eventually_mono ((J (p S)).eventually_and (hRank v (p S)) ((s (p S)).increasing ht))
       fun i h => (show v i ≤ d (p S) (rank v (p S)) i from h.1).trans_lt (lt_of_le_not_ge h.2.1 h.2.2)
-  have hsm : (belowIdeal a (b (p S))).Small T := by
+  have hsm : (belowIdeal a (b (p S))).Small (· ∈ T) := by
     apply (belowIdeal a _).subset_small ((belowIdeal a _).union_small
       (((hB (p S)).1 S).mp hc) he)
     intro i hi
@@ -302,7 +302,7 @@ theorem LocalCutReading.adaptive (hc : LocalCutReading a b p d δ)
     ⟨∅,by simp,fun i h => (hn ⟨i,h⟩).elim⟩
   have readAll (ν : Cardinal.{u}) : ∀ S ∈ A, #S < δ → weight S = ν → read S := by
     induction ν using Cardinal.lt_wf.induction with
-    | h ν ih =>
+    | ind ν ih =>
       rintro S hS hsmall rfl
       by_cases hn : S.Nonempty
       · let x := p S

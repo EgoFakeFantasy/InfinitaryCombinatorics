@@ -78,7 +78,7 @@ theorem GammaRepresentable.of_product (hm : μ.IsSingular) (hθ : θ ≤ μ) (hi
     (ht : τ.IsRegular) (h : HasTrueCofinality (frame a J) (length τ)) :
     GammaRepresentable μ θ σ τ := by
   let S := {i | #I < a i}
-  have hs : J.Eventually S := he _ (hi.trans_le hθ)
+  have hs : J.Eventually (· ∈ S) := he _ (hi.trans_le hθ)
   let K := J.restrictAlong (Subtype.val : S → I)
   obtain ⟨hk,htcf⟩ := restrict_tcf hr hj ht h hs
   let f (i : S) : Point μ := Ordinal.ToType.mk ⟨(a i.val).ord,ord_lt_ord.mpr (hb _)⟩

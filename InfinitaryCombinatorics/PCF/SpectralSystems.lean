@@ -83,7 +83,7 @@ theorem spectral_of_finite_initial (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I
   let Y := {x | #L < k x}
   let c (i : T) := a i.val
   let d (x : Y) := k x.val
-  have hs (x : Y) : (belowIdeal a (d x)).Small Tᶜ := by
+  have hs (x : Y) : (belowIdeal a (d x)).Small (· ∈ Tᶜ) := by
     apply (belowIdeal a _).subset_small
       (finite_values_small hr hp hl (fun _ hν => hν.2.trans_lt x.property))
     exact fun _ hi => ⟨mem_range_self _,le_of_not_gt hi⟩

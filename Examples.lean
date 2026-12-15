@@ -4939,8 +4939,8 @@ example {I : Type} (big : ℵ₁ ≤ #I) (pow : #I ^ ℵ₀ = #I) :
   ⟨Random.Product.ultra big pow,Random.Product.independence big pow⟩
 
 example (F : Set (Set ℕ)) :
-    (UltraBase (B := Prop) F ↔ Invariants.UltrafilterBase F) ∧
-    (Independent.MaxIndependent (B := Prop) F ↔ Maximal PaperLib.IsIndependentFamily F) :=
+    (UltraBase (B := Prop) (propFamily F) ↔ Invariants.UltrafilterBase F) ∧
+    (Independent.MaxIndependent (B := Prop) (propFamily F) ↔ Maximal PaperLib.IsIndependentFamily F) :=
   ⟨prop_ultra F,Independent.prop_max F⟩
 
 end LargeFamilyConsumers

@@ -56,7 +56,7 @@ def side (P : Set Pair) (B E : Set (Set ℕ)) :=
 
 theorem side_countable (cp : P.Countable) (cb : B.Countable) (E : Set (Set ℕ)) :
     (side P B E).Countable :=
-  cb.union (((cells_countable cp).mono (fun _ m => m.1)).image _)
+  cb.union (by apply Set.Countable.image; apply (cells_countable cp).mono; exact fun _ m => m.1)
 
 theorem across_sides (ad : ADFamily A) (g : Good A P) (part : A = B ∪ E)
     (dis : Disjoint B E) : Across (side P B E) (side P E B) := by
@@ -72,8 +72,8 @@ theorem across_sides (ad : ADFamily A) (g : Good A P) (part : A = B ∪ E)
     rintro c ⟨hm,hi⟩
     rw [part] at hm
     rcases hm with m|m
-    · exact Or.inr ⟨m,hi.mono fun _ hx => ⟨hx.1.2,hx.2⟩⟩
-    exact Or.inl ⟨m,hi.mono fun _ hx => ⟨hx.1.1,hx.2⟩⟩
+    · exact Or.inr ⟨m,by apply hi.mono; exact fun _ hx => ⟨hx.1.2,hx.2⟩⟩
+    exact Or.inl ⟨m,by apply hi.mono; exact fun _ hx => ⟨hx.1.1,hx.2⟩⟩
   have small := g _ (cs.inter ct) fin
   apply not_infinite.mp
   intro hi
@@ -93,8 +93,8 @@ theorem test_orthogonal (h : Repaired A P C) :
   rintro b (⟨m,n⟩|⟨s,⟨cs,fs⟩,rfl⟩)
   · exact not_infinite.mp fun hi => n ⟨m,hi⟩
   have sub : traces A (C ∩ s) ⊆ traces (traces A C) s :=
-    fun _ hx => ⟨⟨hx.1,hx.2.mono fun _ hy => ⟨hy.1.1,hy.2⟩⟩,
-      hx.2.mono fun _ hy => ⟨hy.1.2,hy.2⟩⟩
+    fun _ hx => ⟨⟨hx.1,by apply hx.2.mono; exact fun _ hy => ⟨hy.1.1,hy.2⟩⟩,
+      by apply hx.2.mono; exact fun _ hy => ⟨hy.1.2,hy.2⟩⟩
   apply (residual_finite (h _ cs (fs.subset sub))).subset
   exact fun _ hx => ⟨⟨hx.1,hx.2.1⟩,fun ⟨a,m,b⟩ => hx.2.2 ⟨a,sub m,b⟩⟩
 

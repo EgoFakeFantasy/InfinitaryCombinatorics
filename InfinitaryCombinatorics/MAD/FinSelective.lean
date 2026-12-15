@@ -151,7 +151,7 @@ theorem FinSelective.sparse (hs : J.FinSelective) (hj : J.Admissible)
   choose p lo sep sub using fun n => (mem n).2.2
   obtain ⟨a,m,inj,dist⟩ := SparsePackets.choose_separated mono up p sep
   have ai : (range a).Infinite := infinite_range_of_injective inj
-  let g := Nat.nth (range a)
+  let g := Nat.nth (range a).Mem
   have hr : range g = range a := Nat.range_nth_of_infinite ai
   have hm : StrictMono g := Nat.nth_strictMono ai
   have ge (i) : g i ∈ range a := by rw [← hr]; exact mem_range_self _

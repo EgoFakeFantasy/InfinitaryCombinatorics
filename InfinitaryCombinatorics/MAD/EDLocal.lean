@@ -89,7 +89,7 @@ theorem trivial_trace_iff_graph_nowhereMAD (h : F.Pairwise ED) :
     · let H := graph '' {g ∈ F | (X ∩ graph g).Infinite}
       have inf := avoid_graphs_iff.mp (show AvoidsGraphs F X from pos)
         H (he.image _) (image_mono (fun _ m => m.1))
-      refine ⟨_,fun _ z => z.1,inf,?_⟩
+      refine ⟨X \ ⋃ a ∈ H, a,sdiff_subset,inf,?_⟩
       rintro _ ⟨g,hg,rfl⟩
       by_cases m : (X ∩ graph g).Infinite
       · have mem : graph g ∈ H := mem_image_of_mem _ ⟨hg,m⟩
@@ -102,8 +102,8 @@ theorem trivial_trace_iff_graph_nowhereMAD (h : F.Pairwise ED) :
     obtain ⟨Y,hy,hi,miss⟩ := no
     have small : (Y ∩ graph k).Finite := by simpa using miss k hk
     have ht : (Y \ graph k).Infinite :=
-      (hi.diff small).mono fun _ hz => ⟨hz.1,fun m => hz.2 ⟨hz.1,m⟩⟩
-    refine ⟨_,fun _ hz => (sub (hy hz.1)).resolve_right hz.2,ht,?_⟩
+      by apply (hi.diff small).mono; exact fun _ hz => ⟨hz.1,fun m => hz.2 ⟨hz.1,m⟩⟩
+    refine ⟨Y \ graph k,fun _ hz => (sub (hy hz.1)).resolve_right hz.2,ht,?_⟩
     rintro _ ⟨g,hg,rfl⟩
     exact (show (Y ∩ graph g).Finite by simpa using miss g hg).subset
       fun _ z => ⟨z.1.1,z.2⟩

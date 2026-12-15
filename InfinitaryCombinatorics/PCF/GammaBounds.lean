@@ -40,7 +40,7 @@ theorem gamma_cofinal_iff (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i)
     (hs : σ.IsRegular) (hμ : ℵ₀ ≤ μ) (θ : Cardinal.{u}) :
     (∃ D : Set (Section a), #D ≤ μ ∧ GammaCofinal a θ σ D) ↔
     ∀ (J : Ideal I) (S : Set I) (ν : Cardinal.{u}), J.IsProper →
-      SetIdeal.CompleteBelow J σ → #S ≤ θ → J.Eventually S → ν.IsRegular →
+      SetIdeal.CompleteBelow J σ → #S ≤ θ → J.Eventually (· ∈ S) → ν.IsRegular →
       HasTrueCofinality (frame a J) (length ν) → ν ≤ μ := by
   classical
   constructor
@@ -50,12 +50,12 @@ theorem gamma_cofinal_iff (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i)
     choose p hp' using fun d : D => s.cofinal d.val
     obtain ⟨z,hz⟩ := strict_bound hν (hD.trans_lt hlt) p
     let g : Section a := s.seq z
-    have small (d : D) : J.Small {i | g i ≤ d.val i} := by
+    have small (d : D) : J.Small (fun i => g i ≤ d.val i) := by
       have ev := (frame a J).eventuallyLe_eventuallyPointwiseLt_trans
         (hp' d) (s.increasing (hz d))
       exact J.subset_small ev fun _ h' hle => hle.2 h'
     obtain ⟨F,hf,hc'⟩ := h g S hS
-    have bad : J.Small S := by
+    have bad : J.Small (· ∈ S) := by
       apply J.subset_small (hc hf (fun d : F => {i | g i ≤ d.val.val i})
         (fun d => small d.val))
       intro i hi

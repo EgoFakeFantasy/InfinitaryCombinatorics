@@ -230,7 +230,7 @@ theorem allocation :
   obtain ⟨f,hf,hm⟩ := representatives (L := fun p =>
       {b ∈ B (j p.1) | (s p.1 ∩ b).Infinite}) m (fun p => hj p.1)
   refine ⟨B,j,f,hb,hf,fun X hx z => ?_⟩
-  simpa only [s,if_pos hx] using hm (X,z)
+  simpa only [s,if_pos hx] using! hm (X,z)
 
 /-- A filter meeting the color requirements picks distinct levels.
 Thus FA at the continuum entails full distributivity below it. -/

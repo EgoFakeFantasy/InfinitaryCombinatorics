@@ -29,7 +29,7 @@ crossing sets; no infinite descending sequence of least bases is needed. -/
 theorem finite_least_crossings (μ κ σ θ : Cardinal.{u}) :
     {η | ∃ ρ < θ, IsLeast (gammaCrossings μ κ ρ σ) η}.Finite := by
   induction θ using Cardinal.lt_wf.induction with
-  | h θ ih =>
+  | ind θ ih =>
     let S := {η | ∃ ρ < θ, IsLeast (gammaCrossings μ κ ρ σ) η}
     rcases S.eq_empty_or_nonempty with he | hn
     · change S.Finite

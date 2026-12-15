@@ -77,7 +77,7 @@ theorem ImageCoverBound.product_le (h : ImageCoverBound A X κ σ M)
 
 /-- Restriction to a positive set generally needs a new map.
 Outside the positive set send the old map to one chosen point. -/
-theorem ExtendsImage.restrict (h : ExtendsImage A J) {S : Set I} (hS : ¬ J.Small S) :
+theorem ExtendsImage.restrict (h : ExtendsImage A J) {S : Set I} (hS : ¬ J.Small (· ∈ S)) :
     ExtendsImage A (J.restrictAlong (Subtype.val : S → I)) := by
   classical
   obtain ⟨p,hp⟩ := h

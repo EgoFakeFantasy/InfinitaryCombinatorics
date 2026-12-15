@@ -73,7 +73,8 @@ def stop (ha : ADFamily A) (hx : ¬ InIdeal A X) : SIndex :=
 
 theorem stop_positive (hx : ¬ InIdeal A X) :
     PosSplit A X (cut σ H (address σ H A X) (stop σ H ha hx)) :=
-  wellFounded_lt.min_mem _ (cut_exists σ H _ ha hx)
+  wellFounded_lt.min_mem {i | PosSplit A X (cut σ H (address σ H A X) i)}
+    (cut_exists σ H _ ha hx)
 
 theorem early_small (hx : ¬ InIdeal A X) {i} (l : i < stop σ H ha hx) :
     InIdeal A (X \ address σ H A X i) := by

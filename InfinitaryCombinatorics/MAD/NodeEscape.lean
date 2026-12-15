@@ -22,13 +22,13 @@ theorem node_escape {D : Set (Set ℕ)} (hd : D.Countable)
     have sub : traces A E ⊆ ⋃ n, C n := by
       rintro a ⟨ham,hi⟩
       have meet (n) : (Q n ∩ a).Infinite :=
-        (hi.diff (he' n)).mono (fun _ h => ⟨not_not.mp (fun h' => h.2 ⟨h.1.1,h'⟩),h.1.2⟩)
+        by apply (hi.diff (he' n)).mono; exact (fun _ h => ⟨not_not.mp (fun h' => h.2 ⟨h.1.1,h'⟩),h.1.2⟩)
       by_contra h
       apply hfree a ham
       intro n
       have hi' := meet (n+1)
       rw [eq] at hi'
-      exact ⟨hi'.mono fun _ he => ⟨he.2,he.1.2⟩,
+      exact ⟨by apply hi'.mono; exact fun _ he => ⟨he.2,he.1.2⟩,
         fun h' => h (mem_iUnion.mpr ⟨n,⟨ham,meet n⟩,h'⟩)⟩
     apply (mk_le_mk_of_subset sub).trans_lt
     have hlt : #(Iio z) < R0.splittingNumber := lt_ord.mp (Ordinal.typein_lt_self _)
@@ -41,7 +41,8 @@ theorem node_escape {D : Set (Set ℕ)} (hd : D.Countable)
   have hi' : t.Infinite := by
     have h := hq 0
     rw [h0] at h
-    exact (hi.diff h).mono fun _ hx => ⟨hx.1,not_not.mp (fun h' => hx.2 ⟨hx.1,h'⟩)⟩
+    apply (hi.diff h).mono
+    exact fun _ hx => ⟨hx.1,not_not.mp (fun h' => hx.2 ⟨hx.1,h'⟩)⟩
   have ht : t ∈ Orthogonal A := fun a ham => (ho a ham).subset
     (fun _ h => ⟨h.1.1,h.2⟩)
   have htq (n) : AlmostSubset t (Q n) := (almostSubset_of_subset inter_subset_left).trans (hq n)
@@ -62,7 +63,7 @@ theorem node_escape {D : Set (Set ℕ)} (hd : D.Countable)
       exact (hh hdir).elim
     · obtain ⟨v,hv⟩ := small_side (hmin n i h)
       apply False.elim
-      have hf := orthogonal_generated_iff.mpr ht _ hv
+      have hf := orthogonal_generated_iff.mpr ht (Q n ∩ side (X i) v) hv
       apply (split_sides _ _).mp hsp v
       apply ((htq n).union hf).subset
       intro x he
@@ -78,7 +79,7 @@ theorem node_escape {D : Set (Set ℕ)} (hd : D.Countable)
     revert ne
     cases v <;> cases f n <;> simp
   rw [heq,side_flip] at hv'
-  exact ⟨((ha.1 _ ham).diff hv').mono (fun _ h => ⟨h.1,not_not.mp
+  exact ⟨by apply ((ha.1 _ ham).diff hv').mono; exact (fun _ h => ⟨h.1,not_not.mp
     (fun h' => h.2 ⟨h.1,h'⟩)⟩),fun h => by
       have hh := (split_sides _ _).mp h (!(f n))
       rw [side_flip] at hh

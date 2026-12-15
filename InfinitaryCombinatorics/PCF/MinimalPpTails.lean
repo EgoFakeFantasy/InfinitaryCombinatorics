@@ -46,10 +46,10 @@ be bounded in μ. A single large set suffices for both bounds. -/
 theorem tcf_of_minimal_pp_on (hm : μ.IsSingular)
     (hμ : pseudopower μ = Order.succ μ) (hr : ∀ i, (a i).IsRegular)
     (hj : J.IsProper) (he : ∀ ξ < μ, J.Eventually fun i => ξ < a i)
-    (hs : #S < μ) (ha : ∀ i ∈ S, a i < μ) (hl : J.Eventually S) :
+    (hs : #S < μ) (ha : ∀ i ∈ S, a i < μ) (hl : J.Eventually (· ∈ S)) :
     HasTrueCofinality (frame a J) (length (Order.succ μ)) := by
   let T := {i | i ∈ S ∧ #S < a i}
-  have ht : J.Eventually T := J.eventually_and hl (he _ hs)
+  have ht : J.Eventually (· ∈ T) := J.eventually_and hl (he _ hs)
   have hk : (J.restrictAlong (Subtype.val : T → I)).IsProper := by
     intro hn
     exact hj (J.subset_small (J.union_small hn ht) fun i _ =>
@@ -120,17 +120,17 @@ theorem support_family_of_minimal_pp (hm : μ.IsSingular)
     (hs : #S < μ) (ha : ∀ i ∈ S, a i < μ) :
     ∃ d : Point (Order.succ μ) → Section a, ∀ v : Section a,
       ∃ x, ∃ ξ < μ, ∀ i ∈ S, ξ < a i → v i ≤ d x i := by
-  let K := (boundedTags a hm.pos).localize S
+  let K := (boundedTags a hm.pos).localize (· ∈ S)
   by_cases hk : K.IsProper
   · have he (ξ) (hξ : ξ < μ) : K.Eventually fun i => ξ < a i :=
       ⟨ξ,hξ,fun _ hi => le_of_not_gt hi.1⟩
-    have hl : K.Eventually S := ⟨0,hm.pos,fun _ hi => (hi.1 hi.2).elim⟩
+    have hl : K.Eventually (· ∈ S) := ⟨0,hm.pos,fun _ hi => (hi.1 hi.2).elim⟩
     obtain ⟨s⟩ := (tcf_of_minimal_pp_on hm hμ hr hk he hs ha hl).hasScaleWitness
     refine ⟨s.seq,fun v => ?_⟩
     obtain ⟨x,ξ,hξ,hb⟩ := s.cofinal v
     exact ⟨x,ξ,hξ,fun i hi hgt => le_of_not_gt fun h =>
       hgt.not_ge (hb i ⟨h.not_ge,hi⟩)⟩
-  have hb : (boundedTags a hm.pos).Small S :=
+  have hb : (boundedTags a hm.pos).Small (· ∈ S) :=
     not_not.mp (fun h => hk ((Ideal.localize_isProper_iff _ _).mpr h))
   obtain ⟨ξ,hξ,hb⟩ := hb
   exact ⟨fun _ i => Ordinal.ToType.mk ⟨0,(hr i).ord_pos⟩,fun _ =>

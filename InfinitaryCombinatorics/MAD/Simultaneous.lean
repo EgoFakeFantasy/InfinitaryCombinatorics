@@ -78,7 +78,7 @@ theorem simultaneous_escape_lt_ap (ha : ADFamily A) (hc : #A < almostDisjointSep
   · apply not_infinite.mp
     intro hin
     obtain ⟨i,he⟩ := (hD a (Or.inl h)).1
-      (hin.mono (fun _ h' => ⟨h'.2,h'.1.1⟩))
+      (by apply hin.mono; exact fun _ h' => ⟨h'.2,h'.1.1⟩)
     exact dis i (he.symm ▸ h)
   · have hit := (hD (Y i) (Or.inr (mem_range_self i))).2 (mem_range_self i)
     apply hit.mono

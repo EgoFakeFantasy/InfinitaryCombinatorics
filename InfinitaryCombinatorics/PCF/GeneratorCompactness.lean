@@ -28,7 +28,7 @@ theorem completeOn_iUnion_iff (hr : ∀ i, (a i).IsRegular)
       (fun i _ => Classical.em (i ∈ ⋃ y, T y))
     intro y
     by_contra hp
-    have hk := (J.localize_isProper_iff (T y)).mpr hp
+    have hk := (J.localize_isProper_iff (· ∈ (T y))).mpr hp
     obtain ⟨s⟩ := strict_scale_of_tcf hr hc ht
     exact hn y ⟨ht,_,hk,complete_localize hσ (T y),
       J.subset_small J.empty_small (fun _ h => h.1 h.2),
@@ -64,7 +64,7 @@ The labels need only list the complete spectrum on S. -/
 theorem completion_cover_iff (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i)
     (hs : σ.IsRegular) (hb : ∀ x, Generates a (b x) (B x))
     (hk : ∀ ν, CompleteOn a S σ ν → ν ∈ range b) :
-    (completion (belowIdeal a τ) hs).Small S ↔
+    (completion (belowIdeal a τ) hs).Small (· ∈ S) ↔
       ∃ C : Set X, #C < σ ∧ (∀ x ∈ C, b x < τ) ∧ S ⊆ ⋃ x ∈ C, B x := by
   constructor
   · intro h

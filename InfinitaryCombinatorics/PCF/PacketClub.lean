@@ -65,7 +65,7 @@ theorem highPackets_club (hd : δ.IsRegular) (hu : ℵ₀ < δ)
   choose α hα using fun n => exists_gt (ε n)
   let Z (n) := StrictLimitPoints (E n) ∩ Ici (α n)
   have hz (n) : IsClub (Z n) := (strictLimitPoints_isClub hcf
-    (stationary_isCofinal (he' n))).inter hcf (isClub_Ici _)
+    (stationary_isCofinal (he' n))).inter hcf (PcfProject.isClub_Ici _)
   refine ⟨C ∩ ⋂ n, Z n,inter_subset_left,hC.inter hcf (IsClub.iInter hcf hω hz),?_⟩
   intro i hi j hj hji
   have ha (t) := (hu.trans (hk t)).le

@@ -97,7 +97,7 @@ theorem separated_of_not_ss (hj : Admissible J) (hn : ¬ ShelahSteprans J) :
         (show _ ⊆ Iic n from hn')⟩
   · intro x hx hsmall
     obtain ⟨n,hc⟩ := mem_iUnion.mp hx
-    obtain ⟨s,hs,hd⟩ := hF.2 _ (J.union_small hsmall (hj.finite_small (finite_Iic n)))
+    obtain ⟨s,hs,hd⟩ := hF.2 ({i | x i ≠ true} ∪ Iic n) (J.union_small hsmall (hj.finite_small (finite_Iic n)))
     have sub := hc s hs (fun i hi => by_contra fun h' =>
       Set.disjoint_left.mp hd hi (Or.inl h'))
     obtain ⟨i,hi⟩ := (hF.1 s hs).2

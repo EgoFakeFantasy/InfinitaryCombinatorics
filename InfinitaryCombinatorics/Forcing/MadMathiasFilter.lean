@@ -21,7 +21,7 @@ theorem generated_small {J : SetIdeal ℕ}
   classical
   apply PcfProject.Ideal.ext
   intro s
-  change InIdeal (smallFamily J) {i | s i} ↔ J.Small (· ∈ s)
+  change InIdeal (smallFamily J) {i | s i} ↔ J.Small s
   refine ⟨?_,fun h => inIdeal_of_mem h⟩
   rintro ⟨F,hf,sub,he⟩
   have hs : J.Small (· ∈ (⋃ a ∈ F, a : Set ℕ)) := by

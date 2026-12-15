@@ -29,7 +29,7 @@ theorem complete_succ_of_singular (hs : σ.IsSingular) {J : Ideal I}
   obtain ⟨S,hS,hcov⟩ := small_cover_cof
     (show #(univ : Set X) = σ from mk_univ.trans h) hs.aleph0_le
   let g x := ⋃ y : S x, f y.val
-  have hg (x) : J.Small (g x) := hc (hS x) _ (fun y => hf y.val)
+  have hg (x) : J.Small (· ∈ (g x)) := hc (hS x) _ (fun y => hf y.val)
   apply J.subset_small (hc ((mk_ord_toType _).trans_lt hs.cof_ord_lt) g hg)
   intro i hi
   obtain ⟨y,hy⟩ := mem_iUnion.mp hi
