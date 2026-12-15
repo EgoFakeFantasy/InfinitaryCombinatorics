@@ -4022,3 +4022,26 @@ example {P Q : Type} [Preorder P] [Preorder Q] {π : Q → P} (proj : IsProjecti
   proper.of_embedding proj.injective
 
 end ProperProjectionConsumers
+
+namespace InfinitaryCombinatorics
+open Set Cardinal
+
+-- Undeterminacy on an AD ideal forces maximality, not just AD.
+example {A : Set (Set ℕ)} (ha : R0.AlmostDisjoint A)
+    (hu : ¬ SetIdeal.Laflamme.Determined (generatedIdeal A)) :
+    MAD A := by
+  exact ((MADTheory.game_undetermined_iff_ss ha).mp hu).mad ha
+end InfinitaryCombinatorics
+
+namespace InfinitaryCombinatorics
+open Set Cardinal
+
+-- A Borel ideal is SS exactly when it contains an isomorphic
+-- copy of the Fubini square, not merely a Katětov reduction.
+example {J : SetIdeal ℕ} (hj : SetIdeal.Admissible J)
+    (hb : MeasurableSet (SetIdeal.codes J)) :
+    SetIdeal.ShelahSteprans J ↔ SetIdeal.CopyBelow SetIdeal.finiteSquare J := by
+  rw [SetIdeal.Laflamme.borel_ss_iff hj hb]
+  exact ⟨fun h => SetIdeal.finiteSquare_copy_of_not_weakP hj.1
+    (fun hw => hw.not_finiteSquare h),fun h => h.kb.katetov⟩
+end InfinitaryCombinatorics
