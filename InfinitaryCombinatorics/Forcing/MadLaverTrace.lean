@@ -77,7 +77,7 @@ def trace : SetIdeal (List ℕ) where
   union_small := by
     rintro W U ⟨g,hg⟩ ⟨f,hf⟩
     refine ⟨g ⊔ f,fun x hx => ?_⟩
-    by_cases h : Often W x
+    by_cases h : Often {t | W t} x
     · exact guessed_mono le_sup_left (hg h)
     unfold Often at h
     push Not at h

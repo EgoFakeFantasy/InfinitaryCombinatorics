@@ -157,7 +157,7 @@ theorem ShelahSaturated.rectify (ha : ShelahSaturated A) (R : Set (Set ℕ)) (hr
   let D (i : I) := {a ∈ A | AlmostSubset a i.val} \ R
   have big (i : I) : #I ≤ #(D i) := by
     have upper : #I ≤ 𝔠 := by
-      simpa only [mk_set, mk_nat, two_power_aleph0] using
+      simpa only [mk_set, mk_nat, two_power_aleph0] using!
         mk_set_le {x : Set ℕ | ¬ InIdeal A x}
     refine upper.trans (le_of_not_gt fun bad => ?_)
     have inc : {a ∈ A | AlmostSubset a i.val} ⊆ D i ∪ R := by

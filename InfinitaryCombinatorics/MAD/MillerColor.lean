@@ -30,13 +30,13 @@ theorem Captures.union {H K : List ℕ → ℕ}
   exact hi.elim (fun t => (hm i ((le_max_left _ _).trans l) t).trans (le_max_left _ _))
     (fun t => (hn i ((le_max_right _ _).trans l) t).trans (le_max_right _ _))
 
-theorem Thin.small (h : p.Thin a) : p.Small (· ∈ a) := by
+theorem Thin.small (h : p.Thin a) : p.Small a := by
   choose H b using fun s => (h s).bddAbove
   exact ⟨H,fun _ => ⟨0,fun _ _ m => b _ m⟩⟩
 
 /-- The intrinsic split values may be used in place of their address
 indices, since both cuts have finite preimages. -/
-theorem small_iff_values : p.Small (· ∈ a) ↔ ∃ H : List ℕ → ℕ,
+theorem small_iff_values : p.Small a ↔ ∃ H : List ℕ → ℕ,
     ∀ x, ∃ N : ℕ, ∀ n ≥ N, p.labels x n ∈ a → p.labels x n ≤ H (path x n) := by
   constructor
   · rintro ⟨h,l⟩

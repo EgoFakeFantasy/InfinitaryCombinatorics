@@ -39,7 +39,7 @@ theorem FinPositive.late {Y : ℕ → Set ℕ} (h : J.FinPositive (range Y))
     ∃ i > k, Disjoint (Y i) b := by
   have fin : (⋃ i ∈ Iic k, Y i).Finite :=
     (finite_Iic k).biUnion fun i _ => (h.1 _ (mem_range_self i)).1
-  obtain ⟨_,⟨i,rfl⟩,hd⟩ := h.2 _ (J.union_small hb (hj.finite_small fin))
+  obtain ⟨_,⟨i,rfl⟩,hd⟩ := h.2 (b ∪ ⋃ i ∈ Iic k, Y i) (J.union_small hb (hj.finite_small fin))
   refine ⟨i,lt_of_not_ge fun l => ?_,hd.mono_right subset_union_left⟩
   obtain ⟨a,ha⟩ := (h.1 _ (mem_range_self i)).2
   exact disjoint_left.mp hd ha (.inr (mem_iUnion₂.mpr ⟨i,l,ha⟩))

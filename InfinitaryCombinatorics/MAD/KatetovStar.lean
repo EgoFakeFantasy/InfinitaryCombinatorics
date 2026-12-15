@@ -51,7 +51,7 @@ theorem KatetovStar.katetov (h : KatetovStar A B) (cover : ⋃₀ A = Set.univ) 
   obtain ⟨f,hf⟩ := h
   have mem (a) (ha : a ∈ A) : InIdeal B (f ⁻¹' a) := by
     obtain ⟨b,hb,t⟩ := hf a ha
-    exact ⟨{b},finite_singleton b,singleton_subset_iff.mpr hb,by simpa using t⟩
+    exact ⟨{b},finite_singleton b,singleton_subset_iff.mpr hb,by simpa using! t⟩
   refine ⟨f,katetovMap_generated_iff.mpr ⟨fun n => ?_,mem⟩⟩
   obtain ⟨a,ha,m⟩ := mem_sUnion.mp (cover.symm ▸ mem_univ n : n ∈ ⋃₀ A)
   exact (mem a ha).mono (preimage_mono (singleton_subset_iff.mpr m))
@@ -67,10 +67,10 @@ theorem InjectiveStar.katetov : InjectiveStar A B →
     Katetov (generatedIdeal A) (generatedIdeal B) := by
   rintro ⟨f,hf,g⟩
   refine ⟨f,katetovMap_generated_iff.mpr ⟨fun n => inIdeal_of_finite _
-    ((finite_singleton n).preimage hf.injOn),?_⟩⟩
+    (show (f ⁻¹' {n}).Finite from (finite_singleton n).preimage hf.injOn),?_⟩⟩
   intro a ha
   obtain ⟨b,hb,t⟩ := g a ha
-  exact ⟨{b},finite_singleton b,singleton_subset_iff.mpr hb,by simpa using t⟩
+  exact ⟨{b},finite_singleton b,singleton_subset_iff.mpr hb,by simpa using! t⟩
 
 /-- Complete the union by a finite edit of the representatives.
 Both comparison maps are identity. -/
