@@ -3785,6 +3785,31 @@ example (h : PeakReadings k μ G H p i τ x)
   h.height hk hp hw hf
 end OriginalPeakProductExamples
 
+section OriginalMeshExamples
+open PCF PcfProject
+universe w
+variable {δ μ τ : Cardinal.{w}} {k : Point δ → Cardinal.{w}}
+  {G : Cardinal.{w} → Set (Point δ × ℕ)} {i : Point δ}
+  {H X : Set (Point δ)} {p : ℕ → ℕ} {x : ℕ → Point δ}
+  {z : Point δ → ℕ → Point δ × ℕ}
+
+example (h : PeakReadings k μ G H p i τ x)
+    (hk : ∀ j, ℵ₀ ≤ k j) (hp : ∀ j, #(Point δ) < k j)
+    (hw : ∀ j, pseudopower (omegaStep (k j)) = Order.succ (omegaStep (k j)))
+    (hz : PeakMesh k G H p z) (hX : i ∈ StrictLimitPoints X) :
+    HasTrueCofinality (frame (fun q : Point δ × ℕ => rowArray k (z q.1 q.2))
+      (rowRectangle (cutWindow (X ∩ Iio i) i hX.1))) (length τ) :=
+  h.mesh_rectangle hk hp hw hz hX
+
+example (h : PeakReadings k μ G H p i τ x)
+    (hk : ∀ j, ℵ₀ ≤ k j) (hp : ∀ j, #(Point δ) < k j)
+    (hz : PeakMesh k G H p z) (hX : i ∈ StrictLimitPoints X) (n : ℕ) :
+    HasTrueCofinality (frame (fun j => rowArray k (z j n))
+      (cutWindow (X ∩ Iio i) i hX.1)) (length (finStep (k (x n)) (p n+1))) :=
+  h.mesh_column hk hp hz hX n
+
+end OriginalMeshExamples
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w
