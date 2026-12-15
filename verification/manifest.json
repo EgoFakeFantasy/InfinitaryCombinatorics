@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-12-15T09:07:06.2044587Z",
+  "checked_at_utc": "2026-12-15T09:40:30.1557628Z",
   "lean_toolchain": "leanprover/lean4:v4.30.0",
   "mathlib_revision": "c5ea00351c28e24afc9f0f84379aa41082b1188f",
   "build": "passed",
@@ -7,9 +7,9 @@
   "unfolded_R0_statements": "passed",
   "formalization_statements": "passed",
   "axiom_audit": "passed",
-  "declarations": 8722,
-  "theorem_constants": 6356,
-  "library_modules": 670,
+  "declarations": 8733,
+  "theorem_constants": 6366,
+  "library_modules": 672,
   "permitted_axioms": [
     "propext",
     "Classical.choice",
@@ -19,11 +19,11 @@
   "whitespace_scan": "passed",
   "module_coverage": "passed",
   "base_import_isolation": "passed",
-  "base_modules": 593,
+  "base_modules": 595,
   "R0_snapshot_hashes": "unchanged",
   "source_hashes": [
     {
-      "sha256": "71f597213d93a352d665e6f88c6eae42a16f102ca8bd5148ce7bdb9227ca2285",
+      "sha256": "776bcb36c50e811c015f66b8d709e18d0b6ccd6351c9728f4c0fdade40ea123f",
       "path": "Audit.lean"
     },
     {
@@ -31,7 +31,7 @@
       "path": "CheckFormalizations.lean"
     },
     {
-      "sha256": "1e838bfd891e45111fdb337891e458dcb9729851ac0da9a2ad2e879b99d89db7",
+      "sha256": "6d26f60b095de0361efe3cb3f4123e68317044cb1fc9a7d3aac09771c42167b6",
       "path": "Examples.lean"
     },
     {
@@ -163,7 +163,7 @@
       "path": "Formalizations/Roitman/NonFI.lean"
     },
     {
-      "sha256": "8014de66859823847e582010c8794c4178d9c8e9d16bad803d051a0af6f44eb6",
+      "sha256": "db57513f5dfde4fa8f2643fc7f4b6d26e116de36569bc10ce444d93e01af0ac0",
       "path": "InfinitaryCombinatorics.lean"
     },
     {
@@ -967,6 +967,10 @@
       "path": "InfinitaryCombinatorics/Forcing/SacksReal.lean"
     },
     {
+      "sha256": "140c71d1e51a131f8f059ca5c3b7dd9b07b11981f60c68970a1b40f0437301d8",
+      "path": "InfinitaryCombinatorics/Forcing/SacksTraceEscape.lean"
+    },
+    {
       "sha256": "29be5c1f771e430586162b25f4bda715068ed42f0f5e2cd4f9b8dd9600e406e6",
       "path": "InfinitaryCombinatorics/Forcing/SacksValues.lean"
     },
@@ -1101,6 +1105,10 @@
     {
       "sha256": "cfe587787e41ffbfb7c61920e32995e013429bf701626f77ebe087fdafe4fae3",
       "path": "InfinitaryCombinatorics/Forcing/TailValue.lean"
+    },
+    {
+      "sha256": "eae9924728815cb3ffb03f04711430ec48997f37f7f3f3b39ae2bb7c1f8662c5",
+      "path": "InfinitaryCombinatorics/Forcing/TallIdealEscape.lean"
     },
     {
       "sha256": "dbd5f18d7dea49dd1670c8ec437e3290f5852f1b3bfdbe4b0c66c6b5266cd9cd",

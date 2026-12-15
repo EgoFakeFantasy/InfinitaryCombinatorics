@@ -4043,3 +4043,12 @@ example {A : Set (Set ℕ)} (ha : MAD A) :
   exact ⟨w,infiniteValue_iff.mp (top_unique h),top_unique
     (le_iInf fun a : A => m _ (inIdeal_of_mem a.property))⟩
 end InfinitaryCombinatorics
+
+namespace InfinitaryCombinatorics
+open Set Cardinal
+example {B : Type} [CompleteBooleanAlgebra B] {p : B} {J : SetIdeal ℕ}
+    (adm : SetIdeal.Admissible J) (tall : SetIdeal.Tall J)
+    (hd : Forcing.MadMiller.Destroys J p) :
+    Forcing.IdealEscape.Destroyed Forcing.Sacks.trace p :=
+  Forcing.Sacks.trace_of_tall adm tall ((Forcing.IdealEscape.destroyed_iff adm).mpr hd)
+end InfinitaryCombinatorics

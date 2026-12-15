@@ -365,6 +365,12 @@ Boolean 覆盖不必是逐点覆盖；每一层漏掉的点单独证为至多可
 
 在同一布尔条件下，毁掉 Fin² 与添加支配实数等价。经 Katětov 约化，Hechler 力迫与任意无限储备的经典 Mathias 力迫都给出与每个指定地模无限 AD 族正交的无限集。对偶滤子版本在所有非零条件下保住 Fin² 当且仅当理想的 Cantor 编码具有 Menger 性质；否则每个地模 MAD 都在顶条件下被毁。不把任意 MAD 的可毁性反推为支配实数，也不另建 Laver 力迫。
 
+### SacksTraceEscape
+
+[TallIdealEscape](../InfinitaryCombinatorics/Forcing/TallIdealEscape.lean) → [SacksTraceEscape](../InfinitaryCombinatorics/Forcing/SacksTraceEscape.lean)
+
+Chodounský–Guzmán 定理 6(1)、命题 20：在同一布尔条件下，破坏 Sacks 迹当且仅当添新二进实。任意非空可数基上含全部有限集的真高理想被破坏都需要新实：若成员位是旧实，旧无限集合会含旧无限小子集。高性不能删去。用无穷次访问而非闭包证明 Sacks 迹高，再以单射重编码复用现有读名。对生成理想可 Katětov 约化到 Sacks 迹的原 MAD 给出同一条件下的精确判据。区别于具体 Sacks 代数能破坏哪些理想的分类；不涉及迭代。
+
 ## English
 
 Import `InfinitaryCombinatorics` and open `InfinitaryCombinatorics.MADTheory`. See [Examples](../Examples.lean). MAD families are infinite here. A positive set lies outside the generated ideal I(A). Complete separability requires literal containment of a member.
@@ -739,6 +745,12 @@ The proof follows [Schrittesser, §§2–3](https://arxiv.org/pdf/1703.01806#pag
 [IdealEscape](../InfinitaryCombinatorics/Forcing/IdealEscape.lean) → [DominatingGraph](../InfinitaryCombinatorics/Forcing/DominatingGraph.lean) → [FiniteSquareEscape](../InfinitaryCombinatorics/Forcing/FiniteSquareEscape.lean) → [MadDominating](../InfinitaryCombinatorics/Forcing/MadDominating.lean)
 
 [Chodounský–Guzmán, Theorem 6(3) (Fin² step), Lemma 8(2), Proposition 33](https://www.matmor.unam.mx/~oguzman/MAD%20survey.pdf#page=8); [Brendle–Yatabe, p. 288](https://www.matmor.unam.mx/~michael/preprints_files/brendle_yatabe.pdf#page=18); the domination step in [Brendle–Guzmán–Hrušák–Raghavan, Proposition 30](https://arxiv.org/pdf/2206.14936#page=11). At any fixed Boolean value, destruction of the Fubini square is equivalent to adding a dominating real there. Recover the existing destruction predicate on ℕ and descend along Katětov maps. A dominating name gives a destruction name for each ground infinite AD family. Apply the existing Hechler and unrestricted Mathias names. For a proper dual-filter Mathias order, no nonzero condition destroys Fin² iff the ideal codes are Menger; in the other case every ground MAD is destroyed at the top. This does not construct Laver forcing or assert that every MAD destruction adds a dominating real.
+
+### Characterize destruction of the Sacks trace by a fresh real on the same condition
+
+[TallIdealEscape](../InfinitaryCombinatorics/Forcing/TallIdealEscape.lean) → [SacksTraceEscape](../InfinitaryCombinatorics/Forcing/SacksTraceEscape.lean)
+
+[Chodounský–Guzmán, Theorem 6(1), Proposition 20](https://www.matmor.unam.mx/~oguzman/MAD%20survey.pdf#page=8). Prove below the same Boolean condition that destroying the Sacks trace is equivalent to adding a new binary real. Destruction of any admissible tall ideal on a nonempty countable carrier requires a fresh real: if the membership bits were old, the old infinite set they code would contain an infinite old small subset. Tallness matters here. Use infinite visits, not closure, to show that the Sacks trace is tall. Injective recoding reuses the old report names. Deduce the exact local test for any ground MAD whose ideal is Katětov below that trace. This is distinct from the classification of which ideals the concrete Sacks algebra destroys and asserts no iteration result.
 
 ## 参考文献 · References
 
