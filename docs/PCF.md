@@ -1509,6 +1509,13 @@ cof([μ]^{≤θ}, ⊆)≤L。这里不将逐个小支撑的谱界误充为全体
 - [SpectralFirstTrace](../InfinitaryCombinatorics/PCF/SpectralFirstTrace.lean) 与 [SpectralPrefixBound](../InfinitaryCombinatorics/PCF/SpectralPrefixBound.lean)：`FirstTrace a μ ν` 指 ν > μ 在所有小于 μ 的因子上出现，但在任何小于 μ 的有界前段均不出现。若对每个下方有原因子无界逼近的 μ，这样的 ν 至多有 μ 个，则得到全谱嵌套。
 - [SpectralLoadCriterion](../InfinitaryCombinatorics/PCF/SpectralLoadCriterion.lean) 给出**存在轻负载辅助族**的等价判据，未声称该条件对嵌套本身必要。[SpectralTraceJump](../InfinitaryCombinatorics/PCF/SpectralTraceJump.lean) 的 `spectral_trace_jump` 证明：嵌套若失败，则在某个奇异 ℵ 不动点 μ 上，首次出现的不同外标签严格多于 μ 个，且 ppΓ(μ, |I|⁺, ω) ≥ ℵ_{ord(μ)+ord(μ⁺)}。这里限制的是宽支撑伪幂，不是普通 pp；尚未排除这种情形。
 
+## 全谱嵌套：有限分配与共同支撑
+
+- 每个标签可在有限多个测试中免计。先把这些测试换成不分裂的生成元，再把该标签的生成元[限制](../InfinitaryCombinatorics/PCF/SpectralFiniteClipping.lean)到所有实际支撑它的指定测试内。于是各测试的[外部过载](../InfinitaryCombinatorics/PCF/SpectralTestCredits.lean)不计入这些行。[有限分配准则](../InfinitaryCombinatorics/PCF/SpectralFiniteCredits.lean)保留正则点处分离与共同轻负载清单，不要求单个测试免计的标签有限。
+- [上谱准则](../InfinitaryCombinatorics/PCF/SpectralUpperCredits.lean)假设 μ 以下每个有界原坐标段的谱低于 μ，且 ≤μ 的标签有轻负载清单。再扣除固定的至多 μ 个高标签后，若某个非最大高秩的每个生成元仍含至少 μ 个高标签，称它有[剩余需求](../InfinitaryCombinatorics/PCF/SpectralCreditDemand.lean)。对无限 μ，若至多 μ 个秩有需求，且可为它们各选一行，使每一行与其他行的剩余上谱交集大小有统一的 <μ 界，则[不交分配](../InfinitaryCombinatorics/PCF/SpectralDisjointCredits.lean)给出[全谱嵌套](../InfinitaryCombinatorics/PCF/SpectralSparseLinks.lean)。界可依行而变，μ 可奇异。
+- 若在相同分离、低段及初段条件下嵌套失败，允许任意预选各需求行和逐标签自然数 n(x)。[优先分配](../InfinitaryCombinatorics/PCF/SpectralPriority.lean)与[重复出现引理](../InfinitaryCombinatorics/PCF/SpectralRecurrence.lean)给出同一个有需求的秩 ν。在无限指标域上，[共同支撑](../InfinitaryCombinatorics/PCF/SpectralCommonContact.lean)与[联合结论](../InfinitaryCombinatorics/PCF/SpectralContactLimit.lean)再给出首投影真共尾度为 ν 的配对超滤。对其任一正关系和任一 ν 生成元 T，至少 μ 个不同 x（μ < x < ν）在相应竖截面内由同一个见证同时命中 T、预选的 ν 行、以及至少 n(x) 个位于 x 与 ν 之间的不同需求行。各 x 的见证可不同。
+- [命中准则](../InfinitaryCombinatorics/PCF/SpectralHitting.lean)刻画任一真实标签族的小支撑返回，无需该族自身渐进。[接触理想](../InfinitaryCombinatorics/PCF/SpectralContacts.lean)和[返回定理](../InfinitaryCombinatorics/PCF/SpectralContactReturns.lean)还保证上述每次限制后，至多原坐标域大小的子族实际返回 ν。一般强式未由这些条件结论推出。
+
 ## 全谱嵌套：逐测试的外部过载
 
 - [SpectralRanks](../InfinitaryCombinatorics/PCF/SpectralRanks.lean) 中的 `SeparatedRanks` 要求每个正则基数 θ 以下的标签在 θ 内有界。这排除了弱不可达点的下方积聚，未限制总标签数。[SpectralRankReaders](../InfinitaryCombinatorics/PCF/SpectralRankReaders.lean) 分别对每个标签自己的理想给出同时读码及对角界。
