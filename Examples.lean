@@ -2903,6 +2903,30 @@ example (h : SpectralTrace a K (horizontalFloor μ ρ b) b) (hb : μ ≤ b)
 
 end FrechetLadderExample
 
+section PacketGateExample
+open PCF PcfProject
+universe w
+variable {I : Type w} {k : I → Cardinal.{w}} {B : Cardinal.{w} → Set (I × ℕ)}
+  {F : ℕ → Set I} {p : I → ℕ → I} {T : Set I} {τ : Cardinal.{w}}
+  {W : PcfProject.Ideal (I × ℕ)}
+
+/-- Preserve the readout of each fixed finite row, with no upper
+bound on its label, and independently keep one large set per row. -/
+example (h : GateRealization k B F p T τ W) (hk : ℵ₀ ≤ #T)
+    (Z : ℕ → Set (I × ℕ)) (hz : ∀ n, W.Eventually (Z n)) :
+    ∃ (g : I → ℕ) (V : PcfProject.Ideal I), SinglePacketGraph k F p V (fun _ => univ) τ g ∧
+      (∀ n, V.Eventually fun i => (i,g i) ∈ Z n) ∧
+      ∀ n (ρ : Cardinal.{w}),
+        HasTrueCofinality (frame (fun z => finStep (k z.1) (n+1)) W) (length ρ) ↔
+          HasTrueCofinality (frame (fun i => finStep (k i) (n+1)) V) (length ρ) := by
+  obtain ⟨_,_,_,_,_,h⟩ := h
+  have hc : #(ULift.{w} ℕ) ≤ #T := by simpa [mk_nat] using hk
+  obtain ⟨g,V,hg,_⟩ := h _ hc (fun n => Z n.down) (fun _ => hz _)
+    (fun n z => (z.1,n.down+1))
+  exact ⟨g,V,hg.packet,fun n => hg.keep ⟨n⟩,fun n => hg.readout ⟨n⟩⟩
+
+end PacketGateExample
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w

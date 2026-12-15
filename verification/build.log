@@ -1,7 +1,10 @@
-✔ [2965/3599] Built InfinitaryCombinatorics.PCF.IncreasingTrace (1.3s)
-✔ [3482/3606] Built InfinitaryCombinatorics.PCF.FrechetSpectrum (1.1s)
-✔ [3509/3606] Built InfinitaryCombinatorics.PCF.FrechetSynchronization (1.2s)
-ℹ [3623/3666] Replayed Formalizations.A1.Check
+✔ [3509/3616] Built InfinitaryCombinatorics.PCF.GeneratorLaw (1.3s)
+✔ [3513/3616] Built InfinitaryCombinatorics.PCF.UniformGraphTrace (1.2s)
+✔ [3532/3616] Built InfinitaryCombinatorics.PCF.JointLocalization (1.2s)
+✔ [3548/3616] Built InfinitaryCombinatorics.PCF.JointGraphTraces (1.3s)
+✔ [3560/3616] Built InfinitaryCombinatorics.PCF.GraphLawCompression (1.5s)
+✔ [3597/3670] Built InfinitaryCombinatorics.PCF.GraphReadout (1.2s)
+ℹ [3621/3670] Replayed Formalizations.A1.Check
 info: Formalizations/A1/Check.lean:91:0: 'InfinitaryCombinatorics.Formalizations.A1.cantorPair_closedForm' depends on axioms: [propext, Quot.sound]
 info: Formalizations/A1/Check.lean:92:0: 'InfinitaryCombinatorics.Formalizations.A1.countable_convex_partition' depends on axioms: [propext,
  Classical.choice,
@@ -22,10 +25,10 @@ info: Formalizations/A1/Check.lean:97:0: 'InfinitaryCombinatorics.Formalizations
 info: Formalizations/A1/Check.lean:98:0: 'InfinitaryCombinatorics.Formalizations.A1.KA_implies_KAomegaOne' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-✔ [3653/3666] Built InfinitaryCombinatorics.PCF.BoundedRowLabels (1.4s)
-✔ [3657/3666] Built InfinitaryCombinatorics.PCF.HorizontalLadder (1.7s)
-✔ [3660/3666] Built InfinitaryCombinatorics.PCF.FrechetPacketLift (1.5s)
-✔ [3662/3666] Built InfinitaryCombinatorics.PCF.FrechetPacketClub (1.4s)
-✔ [3663/3670] Built InfinitaryCombinatorics.PCF (1.7s)
-✔ [3664/3683] Built InfinitaryCombinatorics (1.8s)
-Build completed successfully (3744 jobs).
+✔ [3643/3676] Built InfinitaryCombinatorics.PCF.PacketReadouts (1.6s)
+✔ [3648/3676] Built InfinitaryCombinatorics.PCF.PacketBlockGate (1.9s)
+✔ [3659/3676] Built InfinitaryCombinatorics.PCF.PacketGateReadout (1.5s)
+✔ [3670/3676] Built InfinitaryCombinatorics.PCF.PacketGateClub (1.5s)
+✔ [3673/3676] Built InfinitaryCombinatorics.PCF (1.2s)
+✔ [3675/3754] Built InfinitaryCombinatorics (2.4s)
+Build completed successfully (3754 jobs).
