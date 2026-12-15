@@ -4022,3 +4022,36 @@ example {P Q : Type} [Preorder P] [Preorder Q] {π : Q → P} (proj : IsProjecti
   proper.of_embedding proj.injective
 
 end ProperProjectionConsumers
+
+namespace InfinitaryCombinatorics
+open Set Cardinal
+example (y : Forcing.Sacks.Space) : Continuous (Forcing.Sacks.cube y) :=
+  Forcing.Sacks.cube_continuous y
+
+end InfinitaryCombinatorics
+
+namespace InfinitaryCombinatorics
+open Set Cardinal
+example {W : Set (List Bool)} (h : Forcing.Sacks.trace.Small W) :
+    IsMeagre (⋂ m, closure (Forcing.Sacks.tailVisits W m)) :=
+  Forcing.Sacks.trace_bad_small h
+
+end InfinitaryCombinatorics
+
+namespace InfinitaryCombinatorics
+open Set Cardinal
+example {g : Forcing.Sacks.Space → Forcing.Sacks.Space} (i : Function.Injective g) :
+    SetIdeal.Positive Forcing.Sacks.trace (Forcing.Sacks.nodes g) :=
+  Forcing.Sacks.nodes_positive i
+
+end InfinitaryCombinatorics
+
+namespace InfinitaryCombinatorics
+open Set Cardinal
+open scoped Forcing in
+example (h : SetIdeal.covering Invariants.Cichon.category = 𝔠) :
+    ∃ D, MAD D ∧ ∀ (v : ℕ → Forcing.Sacks.Algebra) (p : Forcing.Sacks.Algebra),
+      p ≤ Forcing.infiniteValue v → (∀ a ∈ D, p ≤ Forcing.finiteOn v a) → p = ⊥ :=
+  Forcing.Sacks.mad_of_cov_category h
+
+end InfinitaryCombinatorics

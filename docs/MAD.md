@@ -359,6 +359,12 @@ Boolean 覆盖不必是逐点覆盖；每一层漏掉的点单独证为至多可
 - [GreedyTrace](../InfinitaryCombinatorics/MAD/GreedyTrace.lean) + [BlockExtension](../InfinitaryCombinatorics/MAD/BlockExtension.lean) → [PseudocompactExtension](../InfinitaryCombinatorics/MAD/PseudocompactExtension.lean)：[Corral–Rodrigues，定理 5](https://arxiv.org/pdf/2309.03405v2#page=4)。`pseudocompact_of_ap_eq_c` 仅由 𝔞𝔭 = 𝔠 得到大小 𝔠 的 MAD，其 Ψ 空间的 Vietoris 超空间伪紧；`pseudocompact_extension_of_ap_eq_c` 还保留预先指定的任意大小小于 𝔠 的无限 AD 种子。
 - 这里不再要求 𝔰 = 𝔠，也不声称得到有限相交性。递归对每个 (块列, 候选上邻域) 和旧有限子族统一处理理想正的余集，所以可在递归后按新成员的加入次序贪心选择迹。每列的超滤可不同。若上邻域失效，每个已接受的有限测试对应的余集均为正；该阶段选出的新成员因此必须被接受，却在上邻域外有无穷多点，矛盾。
 
+### SacksMadExtension
+
+[SacksCantorGuard](../InfinitaryCombinatorics/Forcing/SacksCantorGuard.lean) → [SacksPerfectAvoidance](../InfinitaryCombinatorics/Forcing/SacksPerfectAvoidance.lean) → [SacksTraceEscape](../InfinitaryCombinatorics/Forcing/SacksTraceEscape.lean) → [SacksMadExtension](../InfinitaryCombinatorics/Forcing/SacksMadExtension.lean)
+
+在 cov(𝓜) = 𝔠 下，将大小小于 𝔠 的任意无限 AD 族扩为单次 Sacks 不可毁灭的 MAD。逐个二叉树标记处理，若无旧成员有正拉回，则利用 Cantor 空间中少于 cov(𝓜) 个例外集同时避开全部旧成员。不要求 𝔞 = 𝔠，也不声称输出规模或迭代保持。
+
 ## English
 
 Import `InfinitaryCombinatorics` and open `InfinitaryCombinatorics.MADTheory`. See [Examples](../Examples.lean). MAD families are infinite here. A positive set lies outside the generated ideal I(A). Complete separability requires literal containment of a member.
@@ -727,6 +733,12 @@ The proof follows [Schrittesser, §§2–3](https://arxiv.org/pdf/1703.01806#pag
 
 - [GreedyTrace](../InfinitaryCombinatorics/MAD/GreedyTrace.lean) + [BlockExtension](../InfinitaryCombinatorics/MAD/BlockExtension.lean) → [PseudocompactExtension](../InfinitaryCombinatorics/MAD/PseudocompactExtension.lean): [Corral–Rodrigues, Theorem 5](https://arxiv.org/pdf/2309.03405v2#page=4). `pseudocompact_of_ap_eq_c` gives a MAD of size 𝔠 with pseudocompact Vietoris hyperspace. The formal proof also preserves a prescribed infinite AD seed of size < 𝔠 (`pseudocompact_extension_of_ap_eq_c`).
 - We do **not** assume 𝔰 = 𝔠 or conclude fin-intersection. We handle every positive finite request for each pair (block sequence, proposed upper test). Thus one occurrence of a pair suffices, and `greedy_ultrafilter` can select traces in order after the recursion. A failed upper test leaves a positive remainder for every finite set of earlier accepted traces. This forces acceptance of the new member, which nevertheless has infinitely many points outside the test. The free ultrafilter can depend on the block sequence. This is not the assertion that a single ultrafilter works for all of them.
+
+### Extend small AD families to Sacks-indestructible MADs under cov(𝓜) = 𝔠
+
+[SacksCantorGuard](../InfinitaryCombinatorics/Forcing/SacksCantorGuard.lean) → [SacksPerfectAvoidance](../InfinitaryCombinatorics/Forcing/SacksPerfectAvoidance.lean) → [SacksTraceEscape](../InfinitaryCombinatorics/Forcing/SacksTraceEscape.lean) → [SacksMadExtension](../InfinitaryCombinatorics/Forcing/SacksMadExtension.lean)
+
+[Brendle–Yatabe, Theorem 3.4.1](https://www.matmor.unam.mx/~michael/preprints_files/brendle_yatabe.pdf#page=19). Under cov(𝓜) = 𝔠, extend any infinite AD family of size below 𝔠, without assuming 𝔞 = 𝔠. Given a binary-tree injection, reuse a member with a positive pullback if available. Otherwise use uniform tail avoidance on a Cantor cube for fewer than cov(𝓜) old members. The result is orthogonal to every old member simultaneously and has positive pullback. Handling all labels yields maximality and preservation under every Boolean condition for a single Sacks forcing. No assertion on the size of the extension or on iterated forcing.
 
 ## 参考文献 · References
 
