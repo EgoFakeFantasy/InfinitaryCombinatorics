@@ -3863,6 +3863,20 @@ private def requiredNames8 : Array Lean.Name := #[
     `InfinitaryCombinatorics.Formalizations.R0.triangleValue_ne_of_bit]
 
 private def requiredNames9 : Array Lean.Name := #[
+    `InfinitaryCombinatorics.PCF.CountableTailOn,
+    `InfinitaryCombinatorics.PCF.labelBands,
+    `InfinitaryCombinatorics.PCF.CountableTailOn.mono,
+    `InfinitaryCombinatorics.PCF.CountableTailOn.bad,
+    `InfinitaryCombinatorics.PCF.CountableTailOn.univ_iff,
+    `InfinitaryCombinatorics.PCF.ShelahStrong.pointwise_domination_family,
+    `InfinitaryCombinatorics.PCF.ShelahStrong.countable_tail_bands,
+    `InfinitaryCombinatorics.PCF.ShelahStrong.high_tail_bands,
+    `InfinitaryCombinatorics.PCF.ShelahStrong.splice_high_tail_bands,
+    `InfinitaryCombinatorics.PCF.ShelahStrong.fixed_point_covers,
+    `InfinitaryCombinatorics.PCF.ShelahStrong.fixed_point_single_block,
+    `InfinitaryCombinatorics.PCF.ShelahStrong.fixed_point_strict_cov_eq,
+    `InfinitaryCombinatorics.PCF.ShelahStrong.ssh_single_block,
+    `InfinitaryCombinatorics.PCF.ShelahStrong.ssh_inclusion_cof,
     `InfinitaryCombinatorics.PCF.UnsplitSpectrum,
     `InfinitaryCombinatorics.PCF.common_spectral_maximum,
     `InfinitaryCombinatorics.PCF.split_spectral_maximum,
