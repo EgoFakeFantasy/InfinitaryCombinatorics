@@ -122,6 +122,11 @@ import InfinitaryCombinatorics.MAD.AnalyticCover
 import InfinitaryCombinatorics.MAD.FinIntersectionExtension
 import InfinitaryCombinatorics.MAD.PseudocompactExtension
 import InfinitaryCombinatorics.MAD.Modulo
+import InfinitaryCombinatorics.MAD.DiamondPrediction
+import InfinitaryCombinatorics.MAD.DiamondWindow
+import InfinitaryCombinatorics.MAD.DiamondCoding
+import InfinitaryCombinatorics.MAD.DiamondSequence
+import InfinitaryCombinatorics.MAD.DiamondFamilies
 import InfinitaryCombinatorics.Partitions.Ramsey
 import InfinitaryCombinatorics.Partitions.Normal
 import InfinitaryCombinatorics.Partitions.Bounds
