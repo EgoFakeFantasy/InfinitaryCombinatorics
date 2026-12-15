@@ -209,6 +209,11 @@ import InfinitaryCombinatorics.MAD.DiamondWindow
 import InfinitaryCombinatorics.MAD.DiamondCoding
 import InfinitaryCombinatorics.MAD.DiamondSequence
 import InfinitaryCombinatorics.MAD.DiamondFamilies
+import InfinitaryCombinatorics.Forcing.CohenTrace
+import InfinitaryCombinatorics.Forcing.CohenLabels
+import InfinitaryCombinatorics.Forcing.CohenTraceTest
+import InfinitaryCombinatorics.MAD.SparseOn
+import InfinitaryCombinatorics.Forcing.CohenSquare
 import InfinitaryCombinatorics.Partitions.Ramsey
 import InfinitaryCombinatorics.Partitions.Normal
 import InfinitaryCombinatorics.Partitions.Bounds

@@ -794,6 +794,18 @@ Boolean 覆盖不必是逐点覆盖；每一层漏掉的点单独证为至多可
 
 从二元初段上的 Borel 参数化菱形原理出发，把可数无限 AD 族扩成大小 ℵ₁ 的 MAD。♦(𝔟) 给几乎强可分且 SS 的扩张，♦(𝔡) 给 raving 且 SS 的扩张。驻集成功的预测不读取当前猜测。不假设 CH，不构造满足相应菱形原理的模型。
 
+### CohenSquare
+
+[SparseOn](../InfinitaryCombinatorics/MAD/SparseOn.lean) → [CohenSquare](../InfinitaryCombinatorics/Forcing/CohenSquare.lean)
+
+用可数行族定义 Borel 弱 P 障碍，给出 fin×fin-like 理想以及它的 Borel 限制版的 Cohen 保持。只须命中某一行在该族中的每个细化，不要求同时命中所有行。适用于任意地模指标集上的 Cohen 乘积；不涉及迭代。
+
+### CohenTraceTest
+
+[MadMillerCohen](../InfinitaryCombinatorics/Forcing/MadMillerCohen.lean) → [CohenTrace](../InfinitaryCombinatorics/Forcing/CohenTrace.lean) → [CohenLabels](../InfinitaryCombinatorics/Forcing/CohenLabels.lean) → [CohenTraceTest](../InfinitaryCombinatorics/Forcing/CohenTraceTest.lean)
+
+单个 Cohen 实数的不可毁灭性等价于每个非贫迹的局部拉回判据、相应单射版与全树的 Katětov 障碍，也等价于任意指标 Cohen 乘积的保持。迹按每条分支无穷多次访问的集合定义。已有 Miller 到 Cohen 的转移保留原声明，将证明分解为可直接重用的避开锥引理。
+
 ## English
 
 Import `InfinitaryCombinatorics` and open `InfinitaryCombinatorics.MADTheory`. See [Examples](../Examples.lean). MAD families are infinite here. A positive set lies outside the generated ideal I(A). Complete separability requires literal containment of a member.
@@ -1659,6 +1671,18 @@ Use the front construction for the positive-reservoir order, not the dual filter
 [DiamondPrediction](../InfinitaryCombinatorics/MAD/DiamondPrediction.lean) → [DiamondWindow](../InfinitaryCombinatorics/MAD/DiamondWindow.lean) → [DiamondCoding](../InfinitaryCombinatorics/MAD/DiamondCoding.lean) → [DiamondSequence](../InfinitaryCombinatorics/MAD/DiamondSequence.lean) → [DiamondFamilies](../InfinitaryCombinatorics/MAD/DiamondFamilies.lean)
 
 [Brendle–Guzmán–Hrušák–Raghavan, §4.4 and Theorem 44](https://arxiv.org/pdf/2206.14936#page=14). Start from the Borel principles on literal binary initial segments of ω₁ with stationary success sets. Transfer countably many bits per past stage by a club argument; the predictor cannot read the current guess. A single Borel window construction gives an extension of any countable infinite AD family to a MAD of cardinality ℵ₁. Under ♦(𝔟) it is almost strongly separable and Shelah–Steprāns. Under ♦(𝔡) it is raving and Shelah–Steprāns. No CH assumption, model of either principle or forcing consistency theorem is added. Under ♦(𝔟) and failure of CH, consumer checks show that the very same non-completely-separable witness survives random, Miller and Sacks forcing separately.
+
+### Prove Cohen preservation of fin×fin-like ideals by a local dense-hit test
+
+[SparseOn](../InfinitaryCombinatorics/MAD/SparseOn.lean) → [CohenSquare](../InfinitaryCombinatorics/Forcing/CohenSquare.lean)
+
+[Brendle–Guzmán–Hrušák–Raghavan, Proposition 30(3), Cohen part](https://arxiv.org/pdf/2206.14936#page=11). For each nonempty countable collection of infinite rows, the sets that miss a refinement of every row modulo finite intersections form a Borel weak P-ideal. Its obstruction produces a single old small set and one row such that every refinement **in the collection** still hits the set infinitely. This is a local conclusion, not a simultaneous hit of every row. For an arbitrary product of Cohen forcings, use the countable possible-point family of each name and strengthen below the given condition. No nonzero Boolean condition can force an infinite set orthogonal to the ground family. Already the Borel-only test suffices. No general trace-ideal forcing or iterated preservation is asserted.
+
+### Characterize Cohen indestructibility by the meagre trace on binary strings
+
+[MadMillerCohen](../InfinitaryCombinatorics/Forcing/MadMillerCohen.lean) → [CohenTrace](../InfinitaryCombinatorics/Forcing/CohenTrace.lean) → [CohenLabels](../InfinitaryCombinatorics/Forcing/CohenLabels.lean) → [CohenTraceTest](../InfinitaryCombinatorics/Forcing/CohenTraceTest.lean)
+
+[Hrušák and Kurilić, as stated in Brendle–Yatabe, Theorem 2.4.8(i–v)](https://www.matmor.unam.mx/~michael/preprints_files/brendle_yatabe.pdf#page=15). Use the actual meagre trace of the infinite-visit Gδ. Prove the unrestricted and injective tests on **each trace-positive subdomain**, the full-tree injection test, and nonreducibility in the Katětov order. A failed countable dense-hit test yields a growing injective labelling and a top-valued destruction name. Conversely pass to a good cone, then strengthen the original Boolean condition. The Cohen test is equivalent to preservation by every ground-set-indexed Cohen product. The old Miller transfer theorem keeps its statement: the local proof is factored through a reusable avoidance lemma. No iteration or claim about other forcings.
 
 ## 参考文献 · References
 

@@ -115,7 +115,9 @@ theorem transfer_infinite (grow : ∀ s, s.length ≤ k s) : InfiniteName (trans
   exact ⟨_,sq,k s,le_iSup_of_le (ms.trans (grow s))
     (le_iSup_of_le s (le_iSup_of_le rfl le_rfl))⟩
 
-theorem transfer_finite (h : Sparse k a) : finiteOn (transfer k) a = ⊤ := by
+/-- The Cohen transfer needs only a dense collection of avoiding cones. -/
+theorem transfer_finite_of_avoids (h : ∀ s, ∃ t, s <:+ t ∧ ∀ u, t <:+ u → k u ∉ a) :
+    finiteOn (transfer k) a = ⊤ := by
   apply top_unique
   apply Heyting.Regular.coe_le_coe.mp
   intro p _
@@ -123,7 +125,7 @@ theorem transfer_finite (h : Sparse k a) : finiteOn (transfer k) a = ⊤ := by
   refine cone_le_iSup_iff.mpr ?_
   intro q _
   obtain ⟨s,sq,_⟩ := stem_dense q 0
-  obtain ⟨t,st,avoid⟩ := h.avoids s
+  obtain ⟨t,st,avoid⟩ := h s
   obtain ⟨b,hb⟩ := (finite_range (fun j : Fin (t.length + 1) => k (t.drop j.val))).bddAbove
   refine ⟨_,(stem_mono st).trans sq,b + 1,le_iInf fun n =>
     le_iInf fun hn => le_iInf fun ha => le_compl_iff_disjoint_right.mpr (disjoint_iff.mpr ?_)⟩
@@ -137,6 +139,9 @@ theorem transfer_finite (h : Sparse k a) : finiteOn (transfer k) a = ⊤ := by
     apply hb
     exact ⟨⟨t.length - u.length,by omega⟩,congrArg k (List.suffix_iff_eq_drop.mp l).symm⟩
   exact Nat.not_succ_le_self b (hn.trans bound)
+
+theorem transfer_finite (h : Sparse k a) : finiteOn (transfer k) a = ⊤ :=
+  transfer_finite_of_avoids h.avoids
 
 /-- From a local Miller witness, a single globally infinite Cohen name
 avoids every member of the same ground family at Boolean value one.

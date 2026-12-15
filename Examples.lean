@@ -5357,3 +5357,48 @@ example (h : DiamondD) :
     ∃ D, MAD D ∧ #D = ℵ₁ ∧ SetIdeal.Raving (generatedIdeal D) ∧ SS D := raving_mad h
 
 end InfinitaryCombinatorics
+
+namespace InfinitaryCombinatorics
+open Set Cardinal
+example {J : SetIdeal ℕ} (h : SetIdeal.FiniteSquareLike J) : SetIdeal.DenseHit J :=
+  h.denseHit
+
+end InfinitaryCombinatorics
+
+namespace InfinitaryCombinatorics
+open Set Cardinal
+open Forcing in
+example {A : Set (Set ℕ)} (h : SetIdeal.FiniteSquareLike (generatedIdeal A))
+    (I : Type) {v : ℕ → Completion (Cohen.Poset I)} (hv : InfiniteName v) :
+    (⨅ a : A, finiteOn v a.val) = ⊥ :=
+  (Cohen.resistant_of_finiteSquareLike h I).family hv
+
+end InfinitaryCombinatorics
+
+namespace InfinitaryCombinatorics
+open Set Cardinal
+open Forcing in
+example (W : Set (List Bool)) :
+    Cohen.trace.Small W ↔ IsMeagre (Sacks.visits W) :=
+  Cohen.trace_small
+
+end InfinitaryCombinatorics
+
+namespace InfinitaryCombinatorics
+open Set Cardinal
+open Forcing in
+example {J : SetIdeal ℕ} (h : ¬ SetIdeal.DenseHit J) :
+    ∃ v : ℕ → Completion (Cohen.Poset ℕ), InfiniteName v ∧
+      ∀ a : Set ℕ, J.Small a → finiteOn v a = ⊤ := by
+  obtain ⟨_,_,g,s⟩ := Cohen.labels_of_not_denseHit h
+  exact Cohen.destroy_of_labels g s
+
+end InfinitaryCombinatorics
+
+namespace InfinitaryCombinatorics
+open Set Cardinal
+example {A : Set (Set ℕ)} (h : MAD A) :
+    MADTheory.CohenIndestructible A ↔ ¬ SetIdeal.Katetov (generatedIdeal A) Forcing.Cohen.trace :=
+  Forcing.Cohen.indestructible_iff_no_trace h
+
+end InfinitaryCombinatorics
