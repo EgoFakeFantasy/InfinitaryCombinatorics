@@ -877,6 +877,12 @@ Chodounský–Guzmán 定义 5、定理 6(3)：在同一布尔条件下，毁掉
 
 局部化 Sacks 迹，从紧化中的非空预完美子集得到 Sacks 毁灭。故 Sacks 保持蕴含 βΨ 及实际余部有闭开基。对任意 MAD 进一步构造固定自然数、纤维至多两个的闭连续满射，保持生成理想，目标紧化及余部有闭开基；在宽分割子条件下（包括 𝔞 = 𝔠）余部只有一点。
 
+### MillerTraceEscape
+
+[MillerTraceSamples](../InfinitaryCombinatorics/Forcing/MillerTraceSamples.lean) → [MillerCutoffs](../InfinitaryCombinatorics/Forcing/MillerCutoffs.lean) → [MillerChildBounds](../InfinitaryCombinatorics/Forcing/MillerChildBounds.lean) → [MillerTraceUnbounded](../InfinitaryCombinatorics/Forcing/MillerTraceUnbounded.lean) → [MillerTraceEscape](../InfinitaryCombinatorics/Forcing/MillerTraceEscape.lean)
+
+Chodounský–Guzmán 定理 6(2)、命题 12 与推论 13（Hrušák–Zapletal）：对任意完备布尔代数及同一布尔值，破坏有界集理想 Kσ 的无限次访问迹，当且仅当添加不受任何地模函数最终支配的实。每个锥同时登记“若有则取一个命中延伸”和“若有则取后继界”；对地模有限分支树上每个节点的全部后继，即使落在树外，所取有限样本的并仍属迹理想。以一次加强取得后继界，再由第二类检验把所有可能命中限制在原树。反向复用已有读名与避迹引理。附有界代数保持性及自然数基上的 Katětov 约化应用。不同于对具体 Miller 代数能破坏哪些理想的分类；不另建力迫或迭代。
+
 ## English
 
 Import `InfinitaryCombinatorics` and open `InfinitaryCombinatorics.MADTheory`. See [Examples](../Examples.lean). MAD families are infinite here. A positive set lies outside the generated ideal I(A). Complete separability requires literal containment of a member.
@@ -1827,6 +1833,12 @@ Use the front construction for the positive-reservoir order, not the dual filter
 [Hrušák–García Ferreira, JSL 68 (2003), pp. 1349–50, Corollary 5.6](https://matmor.unam.mx/~michael/reprints_files/ordering_MAD_families.pdf#page=15). Direct topological proof. Split open sets meeting a nonempty preperfect subset of the compactification; choose labels from the dense natural points. Branches visiting a small set infinitely often inject into that set's countable compact hull. This gives a Katětov reduction to the Sacks trace, hence destruction by any top-valued fresh binary name. Thus Sacks preservation rules out such subsets; both βΨ and its actual remainder have clopen bases. Lemma 5.4 now detects a singleton remainder. No equivalence with Sacks preservation, no claim about iterations, no change to the normality or remainder files.
 
 The same tree lemma, restricted to a prescribed open set, also proves Lemma 5.7, Corollaries 5.8 and 5.11(2) and Theorem 5.10. Start with **any** MAD family A, not just the particular example of #287. Pair rows across every two tests with continuum many old traces. The natural map is a closed continuous surjection, fixing ℕ and having fibres of size at most two. Both families generate the very same ideal. A preperfect subset of the new compactification would yield two disjoint neighbourhood closures; in each window the localized reduction and the cardinal lower bound for a Sacks-destructible restriction give continuum many old rows. One pair now puts a single new row in both closures. Thus both spaces have clopen bases. Under the original wide-partitioner condition (in particular 𝔞 = 𝔠), the same quotient has a singleton remainder. We use the existing finite grouping, actual remainder, and Mrówka predicate of #287, and the existing transport of a MAD on a positive set back to ℕ. No changes to the preceding modules.
+
+### Characterize destruction of the Miller trace by local unbounded names
+
+[MillerTraceSamples](../InfinitaryCombinatorics/Forcing/MillerTraceSamples.lean) → [MillerCutoffs](../InfinitaryCombinatorics/Forcing/MillerCutoffs.lean) → [MillerChildBounds](../InfinitaryCombinatorics/Forcing/MillerChildBounds.lean) → [MillerTraceUnbounded](../InfinitaryCombinatorics/Forcing/MillerTraceUnbounded.lean) → [MillerTraceEscape](../InfinitaryCombinatorics/Forcing/MillerTraceEscape.lean)
+
+[Chodounský–Guzmán, Theorem 6(2), Proposition 12 and Corollary 13 (Hrušák–Zapletal)](https://www.matmor.unam.mx/~oguzman/MAD%20survey.pdf#page=7). For every complete Boolean algebra and every fixed Boolean value, destruction of the infinite-visit Kσ trace is equivalent to adding a real escaping all ground eventual bounds there. Read the same two tests at every cone: one occupied extension if any; a child cutoff if one exists. Finite samples at every child of a finitely branching ground tree are trace-small even when the children are outside the tree. They force a cutoff after one refinement; the second test then confines every remaining occupied node to the ground tree. Conversely reuse the existing word and trace-avoidance lemmas. Includes bounding preservation and the original destruction interface on ℕ for Katětov reductions. This is not the previous classification of arbitrary ideals by their destruction in a specific Miller algebra; no new forcing construction or iteration.
 
 ## 参考文献 · References
 

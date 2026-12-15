@@ -5695,3 +5695,11 @@ example {A : Set (Set ℕ)} (h : MAD A) (e : almostDisjointnessNumber = 𝔠) :
   obtain ⟨B,hb,k⟩ := exists_mrowka_image h e
   exact ⟨B,hb,k.1⟩
 end InfinitaryCombinatorics
+
+namespace InfinitaryCombinatorics
+open Set Cardinal
+example {B : Type} [CompleteBooleanAlgebra B]
+    (h : Forcing.OmegaBounding B) {p : B} (hp : p ≠ ⊥) :
+    ¬ Forcing.IdealEscape.Destroyed Forcing.MadMiller.trace p :=
+  Forcing.MadMiller.bounding_preserves_trace h hp
+end InfinitaryCombinatorics
