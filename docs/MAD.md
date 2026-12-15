@@ -366,6 +366,11 @@ Boolean 覆盖不必是逐点覆盖；每一层漏掉的点单独证为至多可
 - [EDCategory](../InfinitaryCombinatorics/MAD/EDCategory.lean) 证明 [Raghavan 定理 18、20](https://dilip-raghavan.github.io/Papers/svmadfund.pdf#page=11)：以真实 Cantor 空间的第一范畴理想为准，|ι| < cov(𝓜) 当且仅当任意 ι 族全函数有一个同时无穷命中的函数；换成无限定义域的部分函数，或每行恰有 2ⁿ 个候选值的宽障栅，结论不变。有限包挑选和移动窗口分块参见 [Bartoszyński §4](https://arxiv.org/pdf/math/9910015#page=14)。
 - 关系系统里相应的是 `Relational.dominating ED`，不是极大 ED 族的最小势 `edNumber`。障栅如果只要求宽度上界，空行就足以破坏无穷命中结论。
 
+### 饱和与代表元
+
+- [Saturation](../InfinitaryCombinatorics/MAD/Saturation.lean) 对应 [Shelah，Sh:935 定义 0.3(4)](https://arxiv.org/pdf/0904.0816#page=2)。`ShelahSaturated` 要求每个正集模有限包含一个成员，等价于模有限包含连续统多个成员。证明在给定正集内抽出连续统多个两两几乎不交的正集：第 k 列只在前 k+1 个迹中各取一点。
+- 库的 `CompletelySeparable` 要求真正包含。在每个成员上作任意有限修改保持原理想及模有限饱和，但给所有成员添加同一点会破坏真正包含。`ShelahSaturated.rectify` 同时挑选代表元使真正包含成立，还可原封保留指定的、大小严格小于连续统的子族，无需连续统正则。两种**存在命题**等价，未假设无条件存在。
+
 ### 函数、谱与拓扑
 
 - [van Douwen 族](../InfinitaryCombinatorics/MAD/VanDouwen.lean) 在无额外基数假设下构造大小为 𝔠 的两两最终不同函数族。用未使用的函数作为储备，每步处理一个无穷定义域上的部分函数。[Graphs](../InfinitaryCombinatorics/MAD/Graphs.lean) 给出真正的子类型定义域表述，并证明加入竖列后函数图像构成 MAD 当且仅当原族满足 van Douwen 条件。
@@ -772,6 +777,11 @@ The proof follows [Schrittesser, §§2–3](https://arxiv.org/pdf/1703.01806#pag
 
 - [EDCategory](../InfinitaryCombinatorics/MAD/EDCategory.lean) proves [Raghavan, Theorems 18 and 20](https://dilip-raghavan.github.io/Papers/svmadfund.pdf#page=11) for the actual meagre ideal on Cantor space. An arbitrary ι-indexed family can be met infinitely often by a single function exactly when |ι| < cov(𝓜), equivalently for total functions, partial functions with infinite domains, or wide slaloms of width **exactly** 2ⁿ. For finite packets and interval selection see [Bartoszyński, §4](https://arxiv.org/pdf/math/9910015#page=14).
 - This identifies `Relational.dominating ED`, not the least size `edNumber` of a maximal ED family. A mere upper bound on widths would allow empty rows.
+
+### Saturation and representatives
+
+- [Saturation](../InfinitaryCombinatorics/MAD/Saturation.lean) formalizes [Shelah, Sh:935, Definition 0.3(4)](https://arxiv.org/pdf/0904.0816#page=2). For `ShelahSaturated`, each positive set almost contains a member, equivalently continuum many. Inside any positive set of a MAD ideal we produce a continuum-sized antichain of positive sets modulo finite: column k takes one fresh point from each of the first k+1 traces.
+- Here `CompletelySeparable` means literal containment. Arbitrary finite changes to each member preserve the ideal and saturation; adding a common point defeats literal containment. Conversely, `ShelahSaturated.rectify` simultaneously chooses representatives giving literal containment while fixing any prescribed subfamily smaller than the continuum, without assuming regularity. Thus the two **existence statements** are equivalent; no unconditional existence is claimed.
 
 ### Functions, spectrum and topology
 

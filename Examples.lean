@@ -3853,6 +3853,18 @@ example {ι : Type} (h : #ι = covering category) :
   push Not at bad
   exact bad
 end EDCategoryBound
+example (h : R0.splittingNumber ≤ MADTheory.almostDisjointnessNumber) :
+    ∃ M, MADTheory.ShelahSaturated M ∧ ¬ MADTheory.CompletelySeparable M := by
+  obtain ⟨A, hA, _⟩ := MADTheory.completely_separable_of_s_le_a h
+  exact ⟨_, hA.shelahSaturated.insert_common 0⟩
+
+example {A : Set (Set ℕ)} (ha : MADTheory.ShelahSaturated A) (ht : MADTheory.Tight A)
+    (R : Set (Set ℕ)) (hr : #R < 𝔠) :
+    ∃ M, A ∩ R ⊆ M ∧ MADTheory.CompletelySeparable M ∧ MADTheory.Tight M := by
+  obtain ⟨f, _, keep, eq, cs⟩ := ha.rectify R hr
+  refine ⟨range f, fun a h => ⟨⟨a, h.1⟩, keep ⟨a, h.1⟩ h.2⟩, cs, cs.1, fun s hs => ?_⟩
+  obtain ⟨b, mem, hit⟩ := ht.2 s (fun n => mt (eq _).mpr (hs n))
+  exact ⟨b, (eq _).mpr mem, hit⟩
 section MadConstructions
 open MADTheory Invariants
 
