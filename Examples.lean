@@ -4022,3 +4022,11 @@ example {P Q : Type} [Preorder P] [Preorder Q] {π : Q → P} (proj : IsProjecti
   proper.of_embedding proj.injective
 
 end ProperProjectionConsumers
+
+namespace InfinitaryCombinatorics
+open Set Cardinal
+example {A : Set (Set ℕ)} {W : Set (List Bool)} (pos : SetIdeal.Positive Forcing.Sacks.trace W) :
+    SetIdeal.KatetovBlass (generatedIdeal A) (Forcing.Sacks.trace.localize W) ↔
+      SetIdeal.KatetovBlass (generatedIdeal A) Forcing.Sacks.trace :=
+  Forcing.Sacks.uniform_kb_iff pos
+end InfinitaryCombinatorics
