@@ -3563,6 +3563,30 @@ example (h : DeepAnchorBound k μ B Y i j m n ν) (hl : m ≤ l)
 
 end FloorSaturationExamples
 
+section UniversalKernelExamples
+open PCF PcfProject
+universe w
+variable {δ μ τ ν : Cardinal.{w}} {k : Point δ → Cardinal.{w}}
+  {B : Cardinal.{w} → Set (Point δ × ℕ)} {i j : Point δ}
+  {Y : ℕ → Set (Point δ)} {U : PcfProject.Ideal (Point δ)}
+  {V : Point δ → PcfProject.Ideal (Point δ)} {n a d m : ℕ} {g : ℕ → Point δ}
+
+/-- A single kernel retains all below-cutoff readings through any finite
+number of steps; its incoming saturated law can be chosen afterwards. -/
+example (h : StationaryKernelWitness k μ B Y i V)
+    (hu : SaturatedPanelLaw k μ B Y i τ U)
+    (hl : ν < μ) (hr : HasTrueCofinality (frame (pairedRow k (fun _ => n)) U) (length ν)) :
+    ReadsRowValue k n ν (panelOrbit V U m) V :=
+  (h.universal U τ hu).exact_read m n ν hl hr
+
+/-- Every fixed row survives at every finite iteration. -/
+example (hv : KernelOrbit k μ B Y i τ U V)
+    (h : FloorProfileWitness k μ B Y d i τ U a g) (hn : a ≤ n) :
+    ReadsRowValue k n (finStep (k (g n)) (n+1)) (panelOrbit V U m) V :=
+  hv.exact_read m n _ ((h.strict n hn).trans h.defect.below) (h.read n hn)
+
+end UniversalKernelExamples
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w

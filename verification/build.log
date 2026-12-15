@@ -1,4 +1,4 @@
-ℹ [3693/4002] Replayed Formalizations.A1.Check
+ℹ [3673/3967] Replayed Formalizations.A1.Check
 info: Formalizations/A1/Check.lean:91:0: 'InfinitaryCombinatorics.Formalizations.A1.cantorPair_closedForm' depends on axioms: [propext, Quot.sound]
 info: Formalizations/A1/Check.lean:92:0: 'InfinitaryCombinatorics.Formalizations.A1.countable_convex_partition' depends on axioms: [propext,
  Classical.choice,
@@ -19,15 +19,15 @@ info: Formalizations/A1/Check.lean:97:0: 'InfinitaryCombinatorics.Formalizations
 info: Formalizations/A1/Check.lean:98:0: 'InfinitaryCombinatorics.Formalizations.A1.KA_implies_KAomegaOne' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-✔ [3994/4005] Built InfinitaryCombinatorics.PCF.FloorPanelCarrier (1.8s)
-✔ [3995/4005] Built InfinitaryCombinatorics.PCF.FloorPanelStack (1.5s)
-✔ [3996/4005] Built InfinitaryCombinatorics.PCF.UniformAnchorLaw (1.5s)
-✔ [3997/4005] Built InfinitaryCombinatorics.PCF.SiteValueBound (1.3s)
-✔ [3998/4005] Built InfinitaryCombinatorics.PCF.RecoveredRowValue (1.4s)
-✔ [3999/4005] Built InfinitaryCombinatorics.PCF.FinitePanelScreen (1.5s)
-✔ [4000/4005] Built InfinitaryCombinatorics.PCF.RowRecoverySchedule (1.4s)
-✔ [4001/4005] Built InfinitaryCombinatorics.PCF.FloorProfileWitness (1.4s)
-✔ [4002/4005] Built InfinitaryCombinatorics.PCF.PersistentFloorSaturation (1.3s)
-✔ [4003/4005] Built InfinitaryCombinatorics.PCF (1.1s)
-✔ [4004/4005] Built InfinitaryCombinatorics (1.9s)
-Build completed successfully (4005 jobs).
+✔ [4003/4014] Built InfinitaryCombinatorics.PCF.ReflectingSiteLaw (2.6s)
+✔ [4004/4014] Built InfinitaryCombinatorics.PCF.DeepAnchorChoice (1.8s)
+✔ [4005/4014] Built InfinitaryCombinatorics.PCF.UniversalAnchorKernel (1.6s)
+✔ [4006/4014] Built InfinitaryCombinatorics.PCF.KernelLimitLaw (2.0s)
+✔ [4007/4014] Built InfinitaryCombinatorics.PCF.KernelTerminalValue (1.5s)
+✔ [4008/4014] Built InfinitaryCombinatorics.PCF.KernelRejectedTests (1.5s)
+✔ [4009/4014] Built InfinitaryCombinatorics.PCF.KernelFixedRows (2.4s)
+✔ [4010/4014] Built InfinitaryCombinatorics.PCF.PanelIteration (1.8s)
+✔ [4011/4014] Built InfinitaryCombinatorics.PCF.StationaryPanelKernel (1.9s)
+✔ [4012/4014] Built InfinitaryCombinatorics.PCF (1.6s)
+✔ [4013/4014] Built InfinitaryCombinatorics (2.6s)
+Build completed successfully (4014 jobs).
