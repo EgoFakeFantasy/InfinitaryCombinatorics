@@ -270,6 +270,10 @@ import InfinitaryCombinatorics.MAD.PsiBinaryQuotient
 import InfinitaryCombinatorics.MAD.VisitTrace
 import InfinitaryCombinatorics.MAD.TraceReductions
 import InfinitaryCombinatorics.MAD.SacksTraceUniform
+import InfinitaryCombinatorics.MAD.MdTrials
+import InfinitaryCombinatorics.MAD.MdBookkeeping
+import InfinitaryCombinatorics.MAD.MdGround
+import InfinitaryCombinatorics.Forcing.MdIteration
 import InfinitaryCombinatorics.Partitions.Ramsey
 import InfinitaryCombinatorics.Partitions.Normal
 import InfinitaryCombinatorics.Partitions.Bounds
