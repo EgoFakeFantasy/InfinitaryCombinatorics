@@ -1,0 +1,11 @@
+License scope for InfinitaryCombinatorics
+
+The project's original Lean source files in the main library
+(`InfinitaryCombinatorics.lean` and `InfinitaryCombinatorics/**/*.lean`)
+are licensed under the Apache License, Version 2.0, provided in LICENSE.
+
+Existing file-level and directory-level license terms and attribution notices
+remain in effect. This license grant does not relicense third-party or ported
+material, dependencies, papers, or paper artifacts; those are governed by
+their respective terms. Files outside the stated scope are not licensed by
+this notice.
