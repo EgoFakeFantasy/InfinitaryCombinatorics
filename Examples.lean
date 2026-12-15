@@ -3719,6 +3719,30 @@ example (h : RecurrentPrefixTower k μ G E Q T V b)
   ⟨h.sharp i hi hn,h.interleaved i hi j hj hlt,h.nested j hj i hi hlt.le⟩
 end RecurrentTerminalPrefixExamples
 
+section ExactTowerSpectrumExamples
+open PCF PcfProject
+universe w
+variable {δ μ τ : Cardinal.{w}} {k b : Point δ → Cardinal.{w}}
+  {G : Cardinal.{w} → Set (Point δ × ℕ)} {i : Point δ}
+  {E Q T S : Set (Point δ)} {V : Point δ → PcfProject.Ideal (Point δ)}
+  {g : Point δ → Point δ} {U : PcfProject.Ideal (Point δ)}
+
+example (h : RecurrentPrefixTower k μ G E Q T V b)
+    (hk : ∀ j, ℵ₀ ≤ k j) (hp : ∀ j, #(Point δ) < k j)
+    (hG : JechSystem (rowArray k) G) (hq : Q ⊆ E)
+    (hg : Monotone k) (he : ∀ ξ < μ, ∃ j, ξ < k j)
+    (hS : S ⊆ T) (hl : τ < μ) (ht : OnSupport b S τ) :
+    τ ∈ b '' (S ∪ StrictLimitPoints S) :=
+  (h.spectrum hk hp hG hq hg he hS hl).mp ht
+
+example (h : RecurrentPrefixTower k μ G E Q T V b)
+    (hk : ∀ j, ℵ₀ ≤ k j) (hp : ∀ j, #(Point δ) < k j)
+    (hG : JechSystem (rowArray k) G) (hq : Q ⊆ E)
+    (p : TowerAddresses k b T S g) (hc : CutLaw (g '' S) i U) :
+    HasTrueCofinality (frame (horizontalRow k 0) U) (length (b i)) :=
+  p.terminal h hk hp hG hq hc
+end ExactTowerSpectrumExamples
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w

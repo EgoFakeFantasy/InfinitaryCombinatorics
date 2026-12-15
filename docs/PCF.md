@@ -1892,6 +1892,14 @@ sized_joint_localization 复用 finite_joint_localization，在有限子集上�
 
 最终在 club T 上得到同一 b 和同一套实际生成元，b(i) 是原终行前缀最大值，k(i)<b(i)<k(j)（i<j 都在 T）。缺标点驻且 b(i)>k(i)^{+ω²}。对每个 S′⊆T 及其任一严格极限点 i，b 在 S′∩i 的有界理想上有真共尾度 b(i)。这是辅助的前缀最大值行，不是原第 n 行的 Fréchet 等式。
 
+### Sh:805 §2.7：前缀塔的精确谱与原终行地址
+
+[原文](https://shelah.logic.at/files/199386/805.pdf#page=10) 的终行 club 结论仍未证明。这里消费 RecurrentPrefixTower 分支，不假定原有限行有逐切点的真共尾度。对每个 S⊆T，RecurrentPrefixTower.spectrum 逐值给出 pcf(b[S])∩μ = b[S ∪ acc(S)]。resolve_law 更在输入的同一超滤上判定：取 b(i) 当且仅当该律在 i 主或本身是 S 在 i 的尾律。
+
+RecurrentPrefixTower.address_alternative 给出两个方向。其一存在子 club A，其上各 b(i) 超过相应的 ω² 迭代，而 pcf(b[A])∩μ 与原终标值域不交。其二在驻集 S 上有原终行地址 g(j)，满足 Θ(g(j))=b(j)。它们可以选为恒等，或全在右侧间隙内，后一种的像与 T 不交，不能把它当作驻集。
+
+TowerAddresses.spectrum 和 bounded 表明：任取此 S 的子集，在其原终行地址的像上仍有精确谱等式，且每个累积切点都在原地址上给出模有界理想的真尺度。故在任一共尾子集的像上都驻多次得到真实缺标。这里保全部原地址尾超滤，不能推广成 T 的所有原终行尾律。
+
 ## 尾序尺度
 
 [ScalePoints](../InfinitaryCombinatorics/PCF/ScalePoints.lean) 在同一 universe 内分开尺度长度 X、坐标 I 和正规基数族 a。这里的比较是最终逐点严格小于。尺度要求每个截面都被某项最终严格支配。通常取 I 为奇异基数 κ 的共尾度，X 为 κ⁺。定理逐一列出对这些参数用到的条件。

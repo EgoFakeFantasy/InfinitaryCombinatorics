@@ -353,6 +353,13 @@ import InfinitaryCombinatorics.PCF.RelayStationarity
 import InfinitaryCombinatorics.PCF.SecondReceiverPass
 import InfinitaryCombinatorics.PCF.ReflectedPrefixPass
 import InfinitaryCombinatorics.PCF.RepeatedCutDichotomy
+import InfinitaryCombinatorics.PCF.TowerSupportCut
+import InfinitaryCombinatorics.PCF.TowerSpectrum
+import InfinitaryCombinatorics.PCF.TowerLegalSites
+import InfinitaryCombinatorics.PCF.TowerAddress
+import InfinitaryCombinatorics.PCF.TowerTransport
+import InfinitaryCombinatorics.PCF.UpperTowerLaws
+import InfinitaryCombinatorics.PCF.PrefixSpectrumClosure
 import InfinitaryCombinatorics.PCF.ClubDefectSquare
 import InfinitaryCombinatorics.PCF.TerminalPanel
 import InfinitaryCombinatorics.PCF.TerminalFlatten
