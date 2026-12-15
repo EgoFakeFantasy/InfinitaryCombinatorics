@@ -167,6 +167,16 @@ import InfinitaryCombinatorics.PCF.GammaInaccessibility
 import InfinitaryCombinatorics.PCF.StrictCovPP
 import InfinitaryCombinatorics.PCF.StrictCoverSpectrum
 import InfinitaryCombinatorics.PCF.ContinuousCuts
+import InfinitaryCombinatorics.PCF.SpectralLocalRead
+import InfinitaryCombinatorics.PCF.SpectralIncidence
+import InfinitaryCombinatorics.PCF.SpectralReadTable
+import InfinitaryCombinatorics.PCF.SpectralLocalTransfer
+import InfinitaryCombinatorics.PCF.SpectralLightSystem
+import InfinitaryCombinatorics.PCF.SpectralBuckets
+import InfinitaryCombinatorics.PCF.SpectralFirstTrace
+import InfinitaryCombinatorics.PCF.SpectralPrefixBound
+import InfinitaryCombinatorics.PCF.SpectralLoadCriterion
+import InfinitaryCombinatorics.PCF.SpectralTraceJump
 import InfinitaryCombinatorics.PCF.AdaptiveLadders
 import InfinitaryCombinatorics.PCF.CompleteProjection
 import InfinitaryCombinatorics.PCF.SizeReduction
