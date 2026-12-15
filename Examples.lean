@@ -2817,6 +2817,28 @@ example (hf : FiniteRowClub b μ) (hk : ∀ i, (Order.succ (ℵ₀ : Cardinal.{w
 
 end GraphHeightPacketExample
 
+section PacketGraphsExample
+open PCF PcfProject
+universe w
+variable {I X : Type w} {k : I → Cardinal.{w}} {τ : Cardinal.{w}}
+  {F : ℕ → Set I} {p : I → ℕ → I} {U : PcfProject.Ideal I}
+  {H : I → Set ℕ} {g : I → ℕ} {f : X → I → ℕ}
+  {V : PcfProject.Ideal X} {b : X → Cardinal.{w}}
+
+/-- Read the iterated product in its original two domains.
+A bounded number of heights is not asserted. -/
+example (hs : PacketGraphSum k F p U H g τ f V b)
+    (hk : ∀ i, ℵ₀ ≤ k i) (hp : ∀ i, #I < k i)
+    (hu : U.IsUltrafilterDual) (he : HasHeightEscape U) :
+    ∃ G : I → ℕ, (∀ x, U.Eventually fun i => f x i ∈ Icc (g i) (G i)) ∧
+      (∀ x, HasTrueCofinality (frame (fun i => finStep (k (p i (f x i))) (f x i + 1)) U)
+        (length (b x))) ∧ HasTrueCofinality (frame b V) (length τ) := by
+  obtain ⟨G,hG⟩ := he.bound hs.small f
+  exact ⟨G,fun x => U.eventually_mono (hG x) (fun i hi => ⟨(hs.entry x).1 i,hi⟩),
+    hs.graph_product hk hp hu,hs.outer⟩
+
+end PacketGraphsExample
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w

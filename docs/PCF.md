@@ -1540,6 +1540,15 @@ cof([μ]^{≤θ}, ⊆)≤L。这里不将逐个小支撑的谱界误充为全体
 - `PacketSelector`、`SelectorEscape`：在指定 D 下，存在使替代下标仅依赖高度的耦合，当且仅当存在有限个函数 q: ℕ → I，使对每个 D 大集 S，U 几乎所有 i 都有无界多个 n∈S 同时满足替代标签小于 χ 且 p(i,n)=q(n)（q 可在这些函数中变化）。若不成立，任意有限列表在某个 D 大集上被 U 几乎所有 i 最终避开（限于截点下方）。没有把逐层有限误用为一致有界。
 - `CountableCoupling`、`GraphPacket`：若允许每个无界 S⊆R 自选含 S 的 D，连原下标 i 都可由 n 单值读出，当且仅当 U 含可数集。此时原下标 r(n) 将 D 精确推回 U，替代下标为 p(r(n),n)。`Examples.lean` 在序列长度 ω₁ 时由 t 的初段可数直接得到这个结论，不增加有限包宽度假设。
 
+## Sh:805 2.7：同一个水平超滤上的可数多图与有限窗
+
+对照 [Gitik–Schindler–Shelah，Theorem 2.7](https://shelah.logic.at/files/199386/805.pdf#page=10)。
+`FiniteRowClub.graph_sums_of_failure` 从原正有限行假设及 ω+1 结论的失败推出进一步限制；它不是无条件原定理的证明。
+
+- `GraphLocalization`：同一个小支撑上的有向超滤族正好命中上生成元，并在定向尾部依次避开每个低生成元，则小规模的 Fubini 和已经能实现目标真共尾度。用 `smallOn_maximum`，对尾部得到的最大值再取最小，依赖的是共同支撑的大小，不要求所有超滤的标签构成渐进族。
+- `GraphSum`、`PacketGraphSum`：在已选的水平超滤 U 上，给每站任意共尾高度集及逐站下界，存在可数多幅高度图 fₓ。每幅图在同一个 U 上给替代行的真实共尾度 bₓ；可数指标集上的一个外层超滤 V 给 tcf(∏ bₓ/V)=τ。这里 τ 是同一坏标，U 可以预先指定，水平集本身不必可数。没有声称任一单图的值就是 τ。
+- `PacketGraphWindow`、`PacketGraphClub`：能给所有图一个共同的逐站有限上界 G（对每幅图，U 几乎处处 fₓ(i)≤G(i)），当且仅当存在模 U 趋于无穷的自然数函数。序列长为 ω₁ 时自动成立。界可随站移动，图量词放在 U 外；不把它误读成全体站共用一个自然数上界，也不交换两层超滤。
+
 ## 尾序尺度
 
 [ScalePoints](../InfinitaryCombinatorics/PCF/ScalePoints.lean) 在同一 universe 内分开尺度长度 X、坐标 I 和正规基数族 a。这里的比较是最终逐点严格小于。尺度要求每个截面都被某项最终严格支配。通常取 I 为奇异基数 κ 的共尾度，X 为 κ⁺。定理逐一列出对这些参数用到的条件。
