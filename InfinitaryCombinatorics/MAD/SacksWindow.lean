@@ -82,8 +82,8 @@ private theorem unique_path
     (hx : ∀ n, z ∈ closure (T (PiNat.res x n))) (hy : ∀ n, z ∈ closure (T (PiNat.res y n))) :
     x = y := by
   funext n
-  induction n using Nat.strong_induction_on with
-  | h n ih =>
+  induction n using Nat.strongRecOn with
+  | ind n ih =>
     have eq : PiNat.res x n = PiNat.res y n := PiNat.res_eq_res.mpr fun _ lt => ih _ lt
     have a := hx (n+1)
     rw [PiNat.res_succ,eq] at a

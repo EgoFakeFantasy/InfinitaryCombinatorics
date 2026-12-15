@@ -112,9 +112,9 @@ theorem large_inter (hu : U.IsUltrafilterDual)
     (hfin : ∀ s : Set ℕ, s.Finite → U.Small (· ∈ s))
     {s t : Set ℕ} (hs : U.Positive s) (ht : U.Positive t) :
     (s ∩ t).Infinite := by
-  have us : s ∈ U.dual := (hu.small_or_compl_small s).resolve_left hs
-  have ut : t ∈ U.dual := (hu.small_or_compl_small t).resolve_left ht
-  exact fun hf => hu.not_small_and_compl_small (s ∩ t : Set ℕ)
+  have us : s ∈ U.dual := (hu.small_or_compl_small (· ∈ s)).resolve_left hs
+  have ut : t ∈ U.dual := (hu.small_or_compl_small (· ∈ t)).resolve_left ht
+  exact fun hf => hu.not_small_and_compl_small (· ∈ s ∩ t)
     ⟨hfin _ hf, Filter.inter_mem us ut⟩
 
 /-- If every open piece has large support, arbitrarily large common
@@ -194,10 +194,11 @@ theorem escape (hu : U.IsUltrafilterDual) (hfin : ∀ s : Set ℕ, s.Finite → 
     intro E hE hf _
     have h : (⋂ e ∈ E, e) ∈ U.dual :=
       (Filter.biInter_mem hf).mpr fun e he => hu' _ (hE he)
-    exact fun he => hu.not_small_and_compl_small (⋂ e ∈ E, e : Set ℕ) ⟨hfin _ he,h⟩
+    exact fun he => hu.not_small_and_compl_small (· ∈ ⋂ e ∈ E, e) ⟨hfin _ he,h⟩
   obtain ⟨p,hi,hp⟩ := Invariants.countable_centered_pseudo hd hcent
   refine ⟨p ∩ s,inter_subset_right,?_,?_⟩
-  · exact (hi.diff (hp s (mem_insert _ _))).mono fun x hx =>
+  · apply (hi.diff (hp s (mem_insert _ _))).mono
+    exact fun x hx =>
       ⟨hx.1,Classical.byContradiction (fun h => hx.2 ⟨hx.1,h⟩)⟩
   · intro c hm
     have hh := hp cᶜ (mem_insert_of_mem s (mem_image_of_mem _ hm))

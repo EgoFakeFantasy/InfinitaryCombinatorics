@@ -86,6 +86,6 @@ theorem restrict_maximal (ha : MAD A) (s : Set X) : MaximalOn (restrictFamily A 
   · intro t hts ht
     obtain ⟨a,hm,hi⟩ := ha.2 t ht
     exact ⟨s ∩ a, ⟨hi.mono (inter_subset_inter_left _ hts), a, hm, rfl⟩,
-      hi.mono (fun _ hx => ⟨hx.1, hts hx.1, hx.2⟩)⟩
+      (by apply hi.mono; exact fun _ hx => ⟨hx.1, hts hx.1, hx.2⟩)⟩
 
 end InfinitaryCombinatorics.MADTheory

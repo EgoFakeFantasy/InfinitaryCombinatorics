@@ -18,16 +18,16 @@ variable {κ : Cardinal.{u}} {D : Type u} {J : Ideal (Point κ)}
 /-- The normal ideals used for diagonal PCF contain all nonstationary
 sets. Properness is kept separate. -/
 def IsNormalIdeal (J : Ideal (Point κ)) : Prop :=
-  SetIdeal.Normal J ∧ ∀ S : Set (Point κ), Nonstationary S → J.Small S
+  SetIdeal.Normal J ∧ ∀ S : Set (Point κ), Nonstationary S → J.Small (· ∈ S)
 
 theorem IsNormalIdeal.localize (h : IsNormalIdeal J) (S : Set (Point κ)) :
-    IsNormalIdeal (J.localize S) := by
+    IsNormalIdeal (J.localize (· ∈ S)) := by
   constructor
   · intro f hf
     apply J.subset_small (h.1 (fun i => f i ∩ S) hf)
     rintro z ⟨⟨i,hi,hz⟩,hs⟩
     exact ⟨i,hi,hz,hs⟩
-  · exact fun B hb => J.le_localize S _ (h.2 B hb)
+  · exact fun B hb => J.le_localize (· ∈ S) _ (h.2 B hb)
 
 theorem IsNormalIdeal.eventually_diag (h : IsNormalIdeal J)
     {P : Point κ → Point κ → Prop} (hp : ∀ i, J.Eventually (P i)) :
@@ -43,7 +43,7 @@ def DiagonalCover (S : Set (Point κ)) (F : D → Set (Point κ)) : Prop :=
   ∃ q : Point κ → D, Nonstationary {z | z ∈ S ∧ ¬ ∃ i < z, z ∈ F (q i)}
 
 theorem DiagonalCover.small (h : DiagonalCover S F) (hn : IsNormalIdeal J)
-    (hf : ∀ i, J.Small (F i)) : J.Small S := by
+    (hf : ∀ i, J.Small (· ∈ F i)) : J.Small (· ∈ S) := by
   obtain ⟨q,hq⟩ := h
   apply J.subset_small (J.union_small (hn.2 _ hq) (hn.1 (F ∘ q) fun i => hf _))
   intro z hz
@@ -60,7 +60,7 @@ theorem DiagonalCover.of_ns [Nonempty D] (h : Nonstationary S) : DiagonalCover S
 theorem point_ns_bounded (hk : κ.IsRegular) (i : Point κ) : Nonstationary (Iic i) := by
   letI := Cardinal.noMaxOrder hk.aleph0_le
   obtain ⟨j,hj⟩ := exists_gt i
-  exact ⟨Ici j,isClub_Ici _,fun _ h h' => hj.not_ge (h.trans h')⟩
+  exact ⟨Ici j,PcfProject.isClub_Ici _,fun _ h h' => hj.not_ge (h.trans h')⟩
 
 theorem IsNormalIdeal.complete (h : IsNormalIdeal J) (hk : κ.IsRegular) (hu : ℵ₀ < κ) :
     SetIdeal.CompleteBelow J κ := by
@@ -68,7 +68,7 @@ theorem IsNormalIdeal.complete (h : IsNormalIdeal J) (hk : κ.IsRegular) (hu : �
   intro X hx f hf
   obtain ⟨e⟩ := (show Nonempty (X ↪ Point κ) from hx.le.trans_eq (mk_ord_toType _).symm)
   let F (i : Point κ) := Function.extend e f (fun _ => ∅) i
-  have hF (i : Point κ) : J.Small (F i) := by
+  have hF (i : Point κ) : J.Small (· ∈ F i) := by
     by_cases hi : ∃ x, e x = i
     · obtain ⟨x,rfl⟩ := hi
       unfold F
@@ -168,7 +168,7 @@ theorem diagonalHull_normal [Nonempty D] : IsNormalIdeal (diagonalHull hk hu F) 
   ⟨fun f hf => DiagonalCover.diagonal hk hu f hf,fun _ h => DiagonalCover.of_ns h⟩
 
 theorem diagonalHull_le [Nonempty D] (hj : IsNormalIdeal J) :
-    Ideal.Le (diagonalHull hk hu F) J ↔ ∀ i, J.Small (F i) := by
+    Ideal.Le (diagonalHull hk hu F) J ↔ ∀ i, J.Small (· ∈ F i) := by
   constructor
   · exact fun h i => h _ (DiagonalCover.of_mem hk i)
   · exact fun h _ hs => DiagonalCover.small hs hj h
@@ -178,7 +178,7 @@ include hk hu in
 every proper normal ideal. The test includes the empty family. -/
 theorem diagonalCover_iff_normal :
     DiagonalCover univ F ↔ ∀ J : Ideal (Point κ), J.IsProper → IsNormalIdeal J →
-      ∃ d, ¬ J.Small (F d) := by
+      ∃ d, ¬ J.Small (· ∈ F d) := by
   classical
   constructor
   · intro h J hj hn
@@ -195,18 +195,18 @@ end Regular
 
 /-- Normal closure of an ideal as in Eisworth, Definition 4.4. -/
 noncomputable def normalHull (hk : κ.IsRegular) (hu : ℵ₀ < κ) (J : Ideal (Point κ)) : Ideal (Point κ) :=
-  letI : Nonempty {s : Set (Point κ) // J.Small s} := ⟨⟨∅,J.empty_small⟩⟩
-  diagonalHull hk hu (Subtype.val : {s : Set (Point κ) // J.Small s} → Set (Point κ))
+  letI : Nonempty {s : Set (Point κ) // J.Small (· ∈ s)} := ⟨⟨∅,J.empty_small⟩⟩
+  diagonalHull hk hu (Subtype.val : {s : Set (Point κ) // J.Small (· ∈ s)} → Set (Point κ))
 
 theorem normalHull_normal (hk : κ.IsRegular) (hu : ℵ₀ < κ) (J : Ideal (Point κ)) :
     IsNormalIdeal (normalHull hk hu J) := by
-  letI : Nonempty {s : Set (Point κ) // J.Small s} := ⟨⟨∅,J.empty_small⟩⟩
+  letI : Nonempty {s : Set (Point κ) // J.Small (· ∈ s)} := ⟨⟨∅,J.empty_small⟩⟩
   unfold normalHull
   exact diagonalHull_normal hk hu
 
 theorem normalHull_le (hk : κ.IsRegular) (hu : ℵ₀ < κ) {K : Ideal (Point κ)}
     (hn : IsNormalIdeal K) : Ideal.Le (normalHull hk hu J) K ↔ Ideal.Le J K := by
-  letI : Nonempty {s : Set (Point κ) // J.Small s} := ⟨⟨∅,J.empty_small⟩⟩
+  letI : Nonempty {s : Set (Point κ) // J.Small (· ∈ s)} := ⟨⟨∅,J.empty_small⟩⟩
   unfold normalHull
   rw [diagonalHull_le hk hu hn]
   exact ⟨fun h s hs => h ⟨{i | s i},hs⟩,fun h s => h _ s.property⟩
@@ -226,7 +226,7 @@ theorem diagonalCofinal_iff_normal (hk : κ.IsRegular) (hu : ℵ₀ < κ)
     DiagonalCofinal a d ↔ ∀ J : Ideal (Point κ), J.IsProper → IsNormalIdeal J →
       ∀ g : Section a, ∃ x, ¬ (frame a J).eventuallyLe (d x) g := by
   have he (J : Ideal (Point κ)) (g : Section a) (x : D) :
-      (frame a J).eventuallyLe (d x) g ↔ J.Small {i | g i < d x i} := by
+      (frame a J).eventuallyLe (d x) g ↔ J.Small (fun i => g i < d x i) := by
     change J.Small (fun i => ¬ d x i ≤ g i) ↔ _
     simp only [not_le]
     rfl

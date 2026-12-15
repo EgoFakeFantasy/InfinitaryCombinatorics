@@ -37,11 +37,11 @@ lemma binaryParts_maximalOn (a D : Set X) :
   · intro Y hYa hY
     by_cases h0 : (Y ∩ D).Infinite
     · refine ⟨a ∩ D, ⟨h0.mono (inter_subset_inter_left _ hYa), Or.inl rfl⟩, ?_⟩
-      exact h0.mono (fun _ hx => ⟨hx.1, hYa hx.1, hx.2⟩)
+      exact (by apply h0.mono; exact fun _ hx => ⟨hx.1, hYa hx.1, hx.2⟩)
     · have h1 : (Y \ D).Infinite := by
         simpa [diff_inter] using hY.diff (not_infinite.mp h0)
       refine ⟨a \ D, ⟨h1.mono (diff_subset_diff_left hYa), Or.inr rfl⟩, ?_⟩
-      exact h1.mono (fun _ hx => ⟨hx.1, hYa hx.1, hx.2⟩)
+      exact (by apply h1.mono; exact fun _ hx => ⟨hx.1, hYa hx.1, hx.2⟩)
 
 lemma binary_refinement_mad {M : Set (Set X)} (hM : MAD M) (D : Set X → Set X) :
     MAD (refinement M (fun a => binaryParts a (D a))) ∧

@@ -64,14 +64,20 @@ theorem mem_edTrace_iff (h : F.Pairwise ED) :
   constructor
   · intro hm Y hy hi
     obtain ⟨_,⟨_,g,hg,rfl⟩,hh⟩ := hm.2.2 Y hy hi
-    exact ⟨g,hg,hh.mono fun _ hz => ⟨hz.1,hz.2.2⟩⟩
+    refine ⟨g,hg,?_⟩
+    apply hh.mono
+    exact fun _ hz => ⟨hz.1,hz.2.2⟩
   intro he
   refine ⟨graphSlices_ad h f,?_,?_⟩
   · rintro _ ⟨_,g,_,rfl⟩
     exact inter_subset_left
   intro Y hy hi
   obtain ⟨g,hg,hh⟩ := he Y hy hi
-  exact ⟨graph f ∩ graph g,⟨hh.mono (fun _ z => ⟨hy z.1,z.2⟩),g,hg,rfl⟩,hh.mono fun _ hz => ⟨hz.1,hy hz.1,hz.2⟩⟩
+  refine ⟨graph f ∩ graph g,⟨?_,g,hg,rfl⟩,?_⟩
+  · apply hh.mono
+    exact fun _ z => ⟨hy z.1,z.2⟩
+  · apply hh.mono
+    exact fun _ hz => ⟨hz.1,hy hz.1,hz.2⟩
 
 theorem mem_edTrace_iff_agreement (h : F.Pairwise ED) :
     f ∈ edTrace F ↔ ∀ s : Set ℕ, s.Infinite → ∃ g ∈ F, {n ∈ s | f n = g n}.Infinite := by
@@ -104,7 +110,9 @@ theorem vanDouwen_of_trace_hits (h : F.Pairwise ED) {T : Set (ℕ → ℕ)}
   refine ⟨h,fun s hs f => ?_⟩
   obtain ⟨g,hg,hi⟩ := hit s hs f
   obtain ⟨k,hk,he⟩ := (mem_edTrace_iff_agreement h).mp (sub hg) _ hi
-  exact ⟨k,hk,he.mono fun _ hz => ⟨hz.1.1,hz.1.2.trans hz.2⟩⟩
+  refine ⟨k,hk,?_⟩
+  apply he.mono
+  exact fun _ hz => ⟨hz.1.1,hz.1.2.trans hz.2⟩
 
 theorem vanDouwen_iff_full_trace (h : F.Pairwise ED) :
     VanDouwen F ↔ edTrace F = univ := by

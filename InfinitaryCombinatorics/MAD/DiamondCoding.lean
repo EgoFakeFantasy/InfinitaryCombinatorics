@@ -67,7 +67,7 @@ theorem measurable_cost {u : Z → History} {X : Z → Table}
   have hc (k n : ℕ) : MeasurableSet {z | Can (u z) (X z) k n} := someTest (hf k n)
   have hn (k n : ℕ) : MeasurableSet {z | Need (u z) (X z) k n} :=
     (hc k n).inter ((constantTest (n = k)).union (hc (k+1) n).compl)
-  refine measurable_pi_lambda _ fun k => measurable_first
+  refine Measurable.of_eval fun k => measurable_first
     (p := fun z => Pay (u z) (X z) k) fun m => ?_
   exact allTest fun n => (hn k n).compl.union (someTest fun s =>
     (hf k n s).inter (constantTest (∀ x ∈ s, x ≤ m)))

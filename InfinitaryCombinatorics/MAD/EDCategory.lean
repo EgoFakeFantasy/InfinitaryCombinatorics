@@ -222,7 +222,9 @@ theorem partialMatches_iff : PartialMatches ι ↔ #ι < covering category := by
   refine ⟨fun h => matches_iff.mp ?_,fun lt => (matches_of_lt lt).partialMatches⟩
   intro u
   obtain ⟨v,hv⟩ := h (fun _ => univ) (fun _ => infinite_univ) u
-  exact ⟨v,fun i => (hv i).mono fun _ h => h.2⟩
+  refine ⟨v,fun i => ?_⟩
+  apply (hv i).mono
+  exact fun _ h => h.2
 
 /-- This uses domination for the relation ED, **not** the least size
 of a maximal eventually different family. -/

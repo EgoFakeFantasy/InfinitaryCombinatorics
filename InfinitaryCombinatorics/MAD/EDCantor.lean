@@ -128,8 +128,8 @@ theorem analytic_injection {F : Set Seq} (an : AnalyticSet F) (big : ¬ F.Counta
   refine ⟨f ∘ branch, hf.comp cont, ?_, range_comp_subset_range _ _⟩
   intro b c eq
   funext n
-  induction n using Nat.strong_induction_on with
-  | h n ih =>
+  induction n using Nat.strongRecOn with
+  | ind n ih =>
     have he := same b c n ih
     have hb : branch b ∈ region (nextNode (path b n) (b n)) := through b (n+1)
     have hc : branch c ∈ region (nextNode (path b n) (c n)) := he.symm ▸

@@ -92,7 +92,7 @@ noncomputable def readPast (e : Tag ↪ Index) (i : Index) (b : Iio i → Bool)
   if h : e (includeTag i t) < i then b ⟨_,h⟩ else false
 
 theorem measurable_readPast (e : Tag ↪ Index) (i : Index) : Measurable (readPast e i) := by
-  refine measurable_pi_lambda _ fun t => ?_
+  refine Measurable.of_eval fun t => ?_
   by_cases h : e (includeTag i t) < i
   · simpa only [readPast,dif_pos h] using
       (measurable_pi_apply (⟨_,h⟩ : Iio i) : Measurable (fun b : Iio i → Bool => b ⟨_,h⟩))

@@ -37,7 +37,7 @@ theorem read_predictor {p : PredictorCode (Algebra I)} (hp : PredictorName p) :
     (h (e t)).trans (congrArg v (Function.leftInverse_invFun inj t))
   refine ⟨e,f,m,fun n => eq (.inl n),fun n s a => eq (.inr ⟨n,s,a⟩),?_,supp⟩
   have active : Measurable (fun x n => f x (e (.inl n))) :=
-    measurable_pi_lambda _ fun _ => (measurable_pi_apply _).comp m
+    Measurable.of_eval fun _ => (measurable_pi_apply _).comp m
   have inf := reading_infinite hp.1 active (fun n => eq (.inl n))
   have meas (t : Query) : MeasurableSet {x | f x (e t) = true} :=
     ((measurable_pi_apply _).comp m) (measurableSet_singleton true)

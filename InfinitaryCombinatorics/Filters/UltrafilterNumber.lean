@@ -13,7 +13,7 @@ noncomputable def ultrafilterNumber := minimumSize UltrafilterBase
 theorem UltrafilterBase.unreaped {A} (h : UltrafilterBase A) : Unreaped A := by
   obtain ⟨J,hj,hu,ha,hb⟩ := h
   refine ⟨fun a hm => hj.free a (ha a hm),fun s => ?_⟩
-  rcases hu.eventually_or_eventually_not s with h|h
+  rcases hu.eventually_or_eventually_not (· ∈ s) with h|h
   · obtain ⟨a,hm,hs⟩ := hb s h
     exact ⟨a,hm,fun he => he.2 (almostSubset_of_subset hs)⟩
   · obtain ⟨a,hm,hs⟩ := hb sᶜ h

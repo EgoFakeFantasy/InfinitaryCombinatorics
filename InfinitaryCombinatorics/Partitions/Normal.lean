@@ -48,6 +48,6 @@ theorem normal_pairPartition (hu : J.IsUltrafilterDual) (hc : CompleteBelow J #X
   intro c
   obtain ⟨s,hm,k,he⟩ := normal_homogeneous hu hc hn hk c
   refine ⟨s,k,le_antisymm (mk_set_le _) (le_of_not_gt ?_),he⟩
-  exact fun h => hu.not_small_and_compl_small s ⟨hs s h,hm⟩
+  exact fun h => hu.not_small_and_compl_small (· ∈ s) ⟨hs s h,hm⟩
 
 end InfinitaryCombinatorics.SetIdeal

@@ -42,13 +42,13 @@ def trace : SetIdeal (List ℕ) where
   union_small := by
     rintro W U ⟨b,hb⟩ ⟨c,hc⟩
     refine ⟨fun n => max (b n) (c n),fun x hx => ?_⟩
-    by_cases h : Often W x
+    by_cases h : Often {w | W w} x
     · obtain ⟨N,hN⟩ := hb x h
       exact ⟨N,fun n l => (hN n l).trans (le_max_left _ _)⟩
     unfold Often at h
     push Not at h
     obtain ⟨M,hM⟩ := h
-    have hu : Often U x := by
+    have hu : Often {w | U w} x := by
       intro m
       obtain ⟨n,l,hn⟩ := hx (max m M)
       exact ⟨n,(le_max_left _ _).trans l,Or.resolve_left hn (hM n ((le_max_right _ _).trans l))⟩

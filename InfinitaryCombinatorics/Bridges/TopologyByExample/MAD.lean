@@ -391,7 +391,7 @@ theorem positive_iff {A : Set (Set ℕ)} (ha : MAD A) (s : Set ℕ) :
   constructor
   · rintro hp ⟨F,hf,hfa,hm⟩
     have h := hp.infinite_sdiff_sUnion (ad_iff.mpr ha.1.2) hf hfa
-    exact h (by simpa only [sUnion_eq_biUnion] using hm)
+    exact h (by simpa only [sUnion_eq_biUnion] using! hm)
   · intro hn
     by_contra hp
     apply hn
@@ -410,6 +410,7 @@ theorem slicing {A : Set (Set ℕ)} (ha : MAD A) :
       {a ∈ A | L a = n ∧ (a ∩ S).Infinite}.Infinite := by
   obtain ⟨Y,hY,L,hL⟩ := exists_slicing (TBE.mad_iff.mp ha).2 ha.1.1
   refine ⟨Y,(positive_iff ha Y).mp hY,L,fun n S hs hp => ?_⟩
-  exact (hL n S hs ((positive_iff ha S).mpr hp)).mono fun _ h => ⟨h.1.1,h.1.2,h.2⟩
+  apply (hL n S hs ((positive_iff ha S).mpr hp)).mono
+  exact fun _ h => ⟨h.1.1,h.1.2,h.2⟩
 
 end InfinitaryCombinatorics.MADTheory
