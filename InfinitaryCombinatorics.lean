@@ -171,6 +171,11 @@ import InfinitaryCombinatorics.MAD.LaflammeAD
 import InfinitaryCombinatorics.MAD.LaflammeBlocks
 import InfinitaryCombinatorics.MAD.LaflammeFusion
 import InfinitaryCombinatorics.MAD.AnalyticSquare
+import InfinitaryCombinatorics.MAD.ConvLabels
+import InfinitaryCombinatorics.MAD.ConvTrace
+import InfinitaryCombinatorics.MAD.Conv
+import InfinitaryCombinatorics.MAD.ConvRows
+import InfinitaryCombinatorics.MAD.ConvEscape
 import InfinitaryCombinatorics.MAD.ResidualLayout
 import InfinitaryCombinatorics.MAD.ResidualPackets
 import InfinitaryCombinatorics.MAD.ResidualSampler

@@ -5134,6 +5134,20 @@ end InfinitaryCombinatorics
 
 namespace InfinitaryCombinatorics
 open Set Cardinal
+open MADTheory SetIdeal
+
+-- Every such family is a counterexample to the corresponding finite-to-one reduction.
+example {A : Set (Set ℕ)} (ha : R0.AlmostDisjoint A) (hc : #A < 𝔠) :
+    ∃ M : Set (Set ℕ), A ⊆ M ∧ MAD M ∧ ¬ KatetovBlass (generatedIdeal M) Conv.ideal := by
+  obtain ⟨M,h,hm,hn⟩ := Conv.extension ha hc
+  exact ⟨M,h,hm,fun r => hn r.katetov⟩
+
+example : ∃ M : Set (Set ℕ), MAD M ∧ ¬ Katetov (generatedIdeal M) Conv.ideal :=
+  Conv.exists_mad
+end InfinitaryCombinatorics
+
+namespace InfinitaryCombinatorics
+open Set Cardinal
 open MADTheory SetIdeal Invariants.Cichon
 example {A : Set (Set ℕ)} (ha : MAD A) (hc : #A < covering category) :
     BlockSS A ↔ SS A := (blockSS_agree ha.1.1 hc).1
@@ -5180,4 +5194,20 @@ example (ch : (𝔠 : Cardinal.{0}) = ℵ₁) :
       Tight D ∧ ¬ FinHurewicz (generatedIdeal D) ∧ ¬ SS D := by
   obtain ⟨D,hm,s,o,t,c,f⟩ := Dyadic.noncanjar_ch ch
   exact ⟨D,hm,s,o,t,fun h => c h.canjar,f⟩
+end InfinitaryCombinatorics
+
+namespace InfinitaryCombinatorics
+open Set Cardinal
+open Forcing SetIdeal MADTheory
+open scoped Forcing
+
+example (J : SetIdeal Conv.Point) (h : Katetov J Conv.ideal) :
+    Katetov J Sacks.trace := h.trans Conv.toTrace
+
+example {A : Set (Set ℕ)} (ha : MAD A) (h : Katetov (generatedIdeal A) Conv.ideal) :
+    ∃ v : ℕ → Sacks.Algebra, InfiniteName v ∧
+      (⨅ a : A, finiteOn v a.val) ≠ ⊥ := by
+  by_contra! bad
+  exact Conv.of_sacks ha bad h
+
 end InfinitaryCombinatorics
