@@ -3166,6 +3166,21 @@ example (h : LinkedReceivers k D P r f i U τ) (hl : horizontalRow k 0 i < τ)
 
 end CoincidenceExample
 
+section OmissionExample
+open PCF PcfProject
+universe w
+variable {δ μ τ ν : Cardinal.{w}} {k : Point δ → Cardinal.{w}}
+  {E R : Set (Point δ)} {i : Point δ} {U V : PcfProject.Ideal (Point δ)}
+  {B : Cardinal.{w} → Set (Point δ × ℕ)}
+
+/-- Every missing value at the same cut is identical, even when
+the ultrafilters have different supports on the inner club. -/
+example (h : DominantTrace k μ B E R) (hU : CutLaw R i U) (hV : CutLaw R i V)
+    (ht : TerminalDefect k μ U τ) (hn : TerminalDefect k μ V ν) : τ = ν :=
+  (h i U τ hU ht).2.1.unique (h i V ν hV hn).2.1
+
+end OmissionExample
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w

@@ -1,4 +1,4 @@
-ℹ [3672/3809] Replayed Formalizations.A1.Check
+ℹ [3665/3813] Replayed Formalizations.A1.Check
 info: Formalizations/A1/Check.lean:91:0: 'InfinitaryCombinatorics.Formalizations.A1.cantorPair_closedForm' depends on axioms: [propext, Quot.sound]
 info: Formalizations/A1/Check.lean:92:0: 'InfinitaryCombinatorics.Formalizations.A1.countable_convex_partition' depends on axioms: [propext,
  Classical.choice,
@@ -19,15 +19,15 @@ info: Formalizations/A1/Check.lean:97:0: 'InfinitaryCombinatorics.Formalizations
 info: Formalizations/A1/Check.lean:98:0: 'InfinitaryCombinatorics.Formalizations.A1.KA_implies_KAomegaOne' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-✔ [3840/3851] Built InfinitaryCombinatorics.PCF.CrossRowPacket (1.6s)
-✔ [3841/3851] Built InfinitaryCombinatorics.PCF.TerraceTrace (1.5s)
-✔ [3842/3851] Built InfinitaryCombinatorics.PCF.RisingTest (1.3s)
-✔ [3843/3851] Built InfinitaryCombinatorics.PCF.PlateauComparison (1.3s)
-✔ [3844/3851] Built InfinitaryCombinatorics.PCF.PlateauSubstitution (1.4s)
-✔ [3845/3851] Built InfinitaryCombinatorics.PCF.ReceiverClub (1.4s)
-✔ [3846/3851] Built InfinitaryCombinatorics.PCF.ActualReceivers (1.3s)
-✔ [3847/3851] Built InfinitaryCombinatorics.PCF.ReceiverData (1.6s)
-✔ [3848/3851] Built InfinitaryCombinatorics.PCF.CoincidenceClub (1.4s)
-✔ [3849/3851] Built InfinitaryCombinatorics.PCF (1.4s)
-✔ [3850/3851] Built InfinitaryCombinatorics (2.1s)
-Build completed successfully (3851 jobs).
+✔ [3849/3860] Built InfinitaryCombinatorics.PCF.TerminalOmission (1.6s)
+✔ [3850/3860] Built InfinitaryCombinatorics.PCF.PersistentOmissions (1.2s)
+✔ [3851/3860] Built InfinitaryCombinatorics.PCF.OmissionNormality (1.3s)
+✔ [3852/3860] Built InfinitaryCombinatorics.PCF.MarkedTerrace (1.3s)
+✔ [3853/3860] Built InfinitaryCombinatorics.PCF.NestedReceivers (1.3s)
+✔ [3854/3860] Built InfinitaryCombinatorics.PCF.DominatingPrefix (1.3s)
+✔ [3855/3860] Built InfinitaryCombinatorics.PCF.TerminalFission (1.4s)
+✔ [3856/3860] Built InfinitaryCombinatorics.PCF.SeparatedTops (1.3s)
+✔ [3857/3860] Built InfinitaryCombinatorics.PCF.OmissionClub (1.3s)
+✔ [3858/3860] Built InfinitaryCombinatorics.PCF (1.1s)
+✔ [3859/3860] Built InfinitaryCombinatorics (1.9s)
+Build completed successfully (3860 jobs).
