@@ -3015,6 +3015,28 @@ example (h : RawSlabAlternative k e B τ) (hδ : δ = Order.succ ℵ₀)
 
 end SlabExample
 
+section TerminalCutExample
+open PCF PcfProject
+universe w
+variable {δ μ τ : Cardinal.{w}} {k : Point δ → Cardinal.{w}}
+  {C : Set (Point δ)} {i : Point δ} {U : PcfProject.Ideal (Point δ)}
+
+/-- With only an upper estimate available, a cut of uncountable
+cofinality already reads the exact terminal value. -/
+example (h : CutLaw C i U) (hm : μ.IsSingular) (hu : ℵ₀ < δ)
+    (hk : ∀ j, δ < k j) (hb : ∀ j, k j < μ)
+    (hc : ContinuousBelow k) (hg : StrictMono k)
+    (hx : i ∈ StrictLimitPoints C) (hi : Order.cof (Iio i) ≠ ℵ₀)
+    (hw : ∀ j, pseudopower (omegaStep (k j)) = Order.succ (omegaStep (k j)))
+    (hr : ∀ n : ℕ, ∀ ρ < μ, OnSupport (fun j => finStep (k j) (n+1)) C ρ →
+      ρ ∈ Set.range (fun j => finStep (k j) (n+1)))
+    (ht : HasTrueCofinality (frame (horizontalRow k 0) U) (length τ))
+    (hle : τ ≤ Order.succ (omegaStep (k i))) :
+    τ = Order.succ (omegaStep (k i)) :=
+  hle.antisymm (h.lower_terminal_of_uncountable hm hu hk hb hc hg hx hi hw hr ht)
+
+end TerminalCutExample
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w
