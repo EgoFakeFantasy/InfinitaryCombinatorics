@@ -4043,3 +4043,20 @@ example {A : Set (Set ℕ)} (ha : MAD A) :
   exact ⟨w,infiniteValue_iff.mp (top_unique h),top_unique
     (le_iInf fun a : A => m _ (inIdeal_of_mem a.property))⟩
 end InfinitaryCombinatorics
+
+namespace InfinitaryCombinatorics
+open Set Cardinal
+open Forcing SetIdeal
+example : ¬ WeakPIdeal MadLaver.trace :=
+  fun h => h.not_finiteSquare MadLaver.square_below
+end InfinitaryCombinatorics
+
+namespace InfinitaryCombinatorics
+open Set Cardinal
+open Forcing IdealEscape
+example {B : Type} [CompleteBooleanAlgebra B] {p : B}
+    (d : Destroyed MadLaver.trace p) {A : Set (Set ℕ)} (ha : MAD A) :
+    MadMiller.Destroys (generatedIdeal A) p := by
+  obtain ⟨v,hv⟩ := square_iff.mp ((MadLaver.trace_iff_square p).1.mp d)
+  exact hv.ad ha.1
+end InfinitaryCombinatorics

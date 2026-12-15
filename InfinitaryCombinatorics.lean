@@ -122,6 +122,9 @@ import InfinitaryCombinatorics.MAD.AnalyticCover
 import InfinitaryCombinatorics.MAD.FinIntersectionExtension
 import InfinitaryCombinatorics.MAD.PseudocompactExtension
 import InfinitaryCombinatorics.MAD.Modulo
+import InfinitaryCombinatorics.Forcing.MadLaverTrace
+import InfinitaryCombinatorics.Forcing.MadLaverReading
+import InfinitaryCombinatorics.Forcing.MadLaverEscape
 import InfinitaryCombinatorics.Forcing.IdealEscape
 import InfinitaryCombinatorics.Forcing.DominatingGraph
 import InfinitaryCombinatorics.Forcing.FiniteSquareEscape
