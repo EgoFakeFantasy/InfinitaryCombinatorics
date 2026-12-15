@@ -1,5 +1,5 @@
 import InfinitaryCombinatorics.Forcing.Boolean.Substitution
-import InfinitaryCombinatorics.Forcing.Projection
+import InfinitaryCombinatorics.Forcing.Refinement
 
 /-! Mixing and the maximum principle. Refinement takes place on the
 small range of the predicate, even when its domain is the full hierarchy. -/

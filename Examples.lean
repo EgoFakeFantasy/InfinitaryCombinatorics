@@ -4,6 +4,9 @@ import Lean
 /-! Consumer checks: these statements deliberately spell out the intended public semantics. -/
 open Set Cardinal InfinitaryCombinatorics
 
+example {X : Type*} (J : SetIdeal X) (s : Set X) :
+    (∃ᶠ x in J.dual, x ∈ s) ↔ J.Positive s := J.frequently_dual
+
 open Forcing Forcing.Boolean Invariants.Relational MeasureTheory in
 example {Ω X Y I J : Type} [MeasurableSpace Ω] (μ : Measure Ω)
     [IsFiniteMeasure μ] [NeZero μ] (U : Point (Completion (Forcing.Random.Poset μ)))

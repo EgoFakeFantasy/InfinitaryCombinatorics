@@ -1,3 +1,4 @@
+import InfinitaryCombinatorics.Filters.Classes
 import InfinitaryCombinatorics.Filters.Duality
 import InfinitaryCombinatorics.MAD.Extension
 
@@ -7,28 +8,6 @@ namespace InfinitaryCombinatorics
 open Set
 universe u
 variable {X : Type u}
-
-namespace SetIdeal
-def Tall (J : SetIdeal X) : Prop :=
-  ∀ s : Set X, s.Infinite → ∃ t ⊆ s, t.Infinite ∧ J.Small (· ∈ t)
-
-def Frechet (J : SetIdeal X) : Prop :=
-  ∀ s, Positive J s → ∃ t ⊆ s, t.Infinite ∧ ∀ a : Set X, J.Small (· ∈ a) → (t ∩ a).Finite
-
-def AlmostIncluded (J : SetIdeal X) (a b : Set X) : Prop := J.Small (· ∈ a \ b)
-
-theorem AlmostIncluded.trans {J : SetIdeal X} {a b c : Set X}
-    (hab : AlmostIncluded J a b) (hbc : AlmostIncluded J b c) : AlmostIncluded J a c := by
-  apply J.subset_small (J.union_small hab hbc)
-  intro x hx
-  by_cases hb : x ∈ b
-  · exact Or.inr ⟨hb, hx.2⟩
-  · exact Or.inl ⟨hx.1, hb⟩
-
-theorem finite_almostIncluded (a b : Set X) :
-    AlmostIncluded (PcfProject.Ideal.finiteSet X) a b ↔ AlmostSubset a b := Iff.rfl
-
-end SetIdeal
 
 def generatedIdeal (A : Set (Set X)) : SetIdeal X where
   Small p := InIdeal A {x | p x}

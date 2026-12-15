@@ -40,6 +40,33 @@ its cardinal arithmetic stay in the original universe.
 `Random.bounding` 的有限截断估计与 `Random.values` 的划分名字取值也有各自的量词范围。
 统一工具链、文件分层与 Filter 记号单独验收，不计入元数学证明。
 
+## Minimal imports / 最小导入
+
+Arrows show the direction from prerequisites to their users. The branches
+join at their existing public imports. Declaration names stay unchanged.
+
+```text
+PCF.IdealProduct → Filters.Extension ┬→ Filters.Basic ───────────┐
+                                    └→ PCF.StationaryIdeal ────┴→ Filters.Duality
+Filters.Basic → Filters.Classes ┬→ Filters.Constructions ─┐
+                                ├→ Filters.Points ────────┼→ Filters.Operations
+                                └→ MAD.Ideal ─────────────┘
+Forcing.Refinement ─┬→ Forcing.Projection
+                    └→ Forcing.Boolean.Mixing
+```
+
+* `Filters.Basic` gives the dual filter, `∀ᶠ` and `∃ᶠ` without stationary
+  theory. `Filters.Duality` also exports completeness and normality.
+* `Filters.Constructions` gives orthogonality and sums. The comparison
+  with MAD orthogonality lives at the public `Filters.Operations` entry.
+* `Forcing.Refinement` takes only Mathlib. The maximum principle uses this
+  lemma without importing projection to subalgebras or relational systems.
+
+按需选择最小入口。只用理想和滤子的互译时，导入 `Filters.Basic`。
+使用 `SetIdeal.eventually_dual` 读最终成立，用 `SetIdeal.frequently_dual`
+读正集。集合交给谓词型理想时写作 `J.Small (· ∈ s)`。
+布尔覆盖的互斥细化独立于子代数投影。旧入口继续导出相同的声明。
+
 ## Reading order / 阅读顺序
 
 All paths below are relative to [Forcing/Boolean](../InfinitaryCombinatorics/Forcing/Boolean).

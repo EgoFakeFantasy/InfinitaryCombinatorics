@@ -1,3 +1,4 @@
+import InfinitaryCombinatorics.Filters.Classes
 import InfinitaryCombinatorics.Filters.Blass
 import InfinitaryCombinatorics.Invariants.Groupwise
 import InfinitaryCombinatorics.Partitions.Ramsey
@@ -9,24 +10,6 @@ namespace InfinitaryCombinatorics.SetIdeal
 open Set Invariants
 universe u
 variable {X : Type u}
-
-def PIdeal (J : SetIdeal X) :=
-  ∀ s : ℕ → Set X, (∀ i, J.Small (· ∈ s i)) → ∃ a : Set X, J.Small (· ∈ a) ∧ ∀ i, AlmostSubset (s i) a
-
-def PFilter (F : Filter X) :=
-  ∀ s : ℕ → Set X, (∀ i, s i ∈ F) → ∃ a ∈ F, ∀ i, AlmostSubset a (s i)
-
-theorem pIdeal_iff (J : SetIdeal X) : PIdeal J ↔ PFilter (dual J) := by
-  constructor
-  · intro h s hs
-    obtain ⟨a,ha,he⟩ := h (fun i => (s i)ᶜ) (fun i => hs i)
-    refine ⟨aᶜ,by rwa [mem_dual,compl_compl],fun i => ?_⟩
-    exact (he i).subset fun _ hx => ⟨hx.2,hx.1⟩
-  · intro h s hs
-    obtain ⟨a,ha,he⟩ := h (fun i => (s i)ᶜ) (fun i => by
-      rw [mem_dual,compl_compl]; exact hs i)
-    refine ⟨aᶜ,ha,fun i => ?_⟩
-    exact (he i).subset fun _ hx => ⟨not_not.mp hx.2,fun h => h hx.1⟩
 
 def QFilter (F : Filter ℕ) :=
   ∀ f : ℕ → ℕ, FiniteToOne f → ∃ a ∈ F, InjOn f a
