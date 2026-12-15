@@ -431,6 +431,16 @@ Boolean 覆盖不必是逐点覆盖；每一层漏掉的点单独证为至多可
 - `simultaneous_of_lt_novak` 对少于 n(ω*) 行的开集序列给出一个共同的 p。`continuum_FA_iff`、`all_simultaneous_iff`、`all_p_psi_iff`、`all_p_exp_iff`、`all_hyperspaces_iff` 分别把 FA𝔠、每个 MAD 的 (𝔠,ω*) 性质、某 p 下的两个版本、每个 MAD 的超空间伪紧致性同 𝔠 < n(ω*) 等价起来。p 可依赖于 MAD；不能把“每个”替换成“存在”。
 - 反向的 `encode_dense` 把任意连续统多条稠密要求编码成一个大小为 𝔠 的 MAD 和一列不交有限块。支撑这列极限的每个 p 本身都满足全部要求，所以只测试大小恰为 𝔠 的 MAD 也足够（`large_hyperspaces_iff`）。这里不建立基树等价项，不推出无条件存在性。
 
+### 正规 Ψ 空间、双侧分离与 Q 集
+
+- [PsiNormal](../InfinitaryCombinatorics/MAD/PsiNormal.lean) 证明 [Hernández-Hernández–Hrušák 命题 2.1](https://www.matmor.unam.mx/~michael/reprints_files/Q-sets_and_normality.pdf#page=3)：Ψ(A) 正规等价于每个子族可由双侧模有限的分划集分离，且任意两不交闭集可用开闭集分离。这里要求选中侧几乎包含，不能只要求无穷交。无限 AD 情形给出 Jones 界 2^|A| = 𝔠（[Hrušák §3.2](https://www.matmor.unam.mx/~michael/preprints_files/rpgt-hrusak.pdf#page=7)）。从任意正集中的可数无穷条迹分离出一个正子集，可证正规性蕴含 nowhere MAD；特别地，MAD 的 Ψ 空间不正规。
+- [PsiQSet](../InfinitaryCombinatorics/MAD/PsiQSet.lean) 证明同文命题 2.2、定理 1.1(a) ↔ (b)。对每个不可数 κ，存在大小 κ 的 AD 族使其 Ψ 空间正规，等价于 Cantor 空间中存在大小 κ 的 Q 集。Q 集按不可数、**自身子空间中每个子集都是 Gδ** 定义。任意正规族可取其 Bool 特征函数编码；反向构造使用每个实数的全部有限前缀。只对这类前缀族给出逐族等价，不把任意编码为 Q 集的族都判为正规，也未调用 Moore 空间猜想的一致性结果。
+
+### Luzin 族与不可分离障碍
+
+- [Luzin](../InfinitaryCombinatorics/MAD/Luzin.lean) 依据 [Hrušák §3.1，定理 2、定义 2](https://www.matmor.unam.mx/~michael/preprints_files/rpgt-hrusak.pdf#page=6)，从任意可数无穷 AD 种子开始作 ω₁ 递归。新加入的族按原序满足 Luzin* 的**交集基数**条件，故也满足 Luzin 的**交集有界**条件；任意两个不可数子族都不能分离。这是 ZFC 构造，不用 CH。
+- [PsiLuzin](../InfinitaryCombinatorics/MAD/PsiLuzin.lean) 证明含有任何不可分离子族的 Ψ 空间都不正规，给出大小 ℵ₁ 的实例。每个正规 AD 族都是 anti-Luzin；有限前缀族即使不假设 Q 集，也能用一个二进位把每个不可数子族分出两个可分离的不可数子族。不主张 anti-Luzin 蕴含正规性。
+
 ### 非空闭集的 Vietoris 超空间
 
 - [Vietoris](../InfinitaryCombinatorics/MAD/Vietoris.lean) → [PsiBlocks](../InfinitaryCombinatorics/MAD/PsiBlocks.lean) → [VietorisTrace](../InfinitaryCombinatorics/MAD/VietorisTrace.lean) → [VietorisDiagonal](../InfinitaryCombinatorics/MAD/VietorisDiagonal.lean)。`Exp X` 采用 mathlib 幂集 Vietoris 拓扑诱导的子空间拓扑，对象为全部非空闭集，不限紧集。`Pseudocompact` 要求每个连续实函数有界。
@@ -892,6 +902,16 @@ The proof follows [Schrittesser, §§2–3](https://arxiv.org/pdf/1703.01806#pag
 - [UltraPseudo](../InfinitaryCombinatorics/MAD/UltraPseudo.lean) → [OmegaStar](../InfinitaryCombinatorics/MAD/OmegaStar.lean) → [PsiUltra](../InfinitaryCombinatorics/MAD/PsiUltra.lean) (+ `VietorisTrace`) → [PsiForcingAxiom](../InfinitaryCombinatorics/MAD/PsiForcingAxiom.lean) (+ `Extension`).
 - [Corral–Rodrigues, arXiv:2309.03405v2, Prop. 13, Cor. 14, Prop. 15, Cor. 16 (1)–(6)](https://arxiv.org/pdf/2309.03405v2#page=13). `Exp.pPseudo_iff` uses the **same fixed** free ultrafilter in both directions for all T₁ spaces, with sequences of nonempty opens, not arbitrary point sequences. `simultaneous_exp_iff` permits an arbitrary pool of ultrafilters. `rowTest_dense` → `rowTest_limit` → `simultaneous_of_lt_novak` handles all arrays with fewer than n(ω*) rows. For continuum many rows see `all_simultaneous_iff`, `all_p_psi_iff`, `all_p_exp_iff`: the witness may depend on the MAD family.
 - [Guzmán–Hrušák–Rodrigues–Todorčević–Tomita, arXiv:2004.08760v1, Thm. 2.4 (a), (b), (d)](https://arxiv.org/pdf/2004.08760v1#page=4). `modFinFA_iff_lt_novak` uses the actual ultrafilter topology, an attained open-dense minimum, and filters on the almost-inclusion preorder meeting arbitrary dense sets. `continuum_FA_iff` and `all_hyperspaces_iff` give the continuum equivalences. For the converse, `binary_selectors` + `ModFinDense.maximal` → `path_readback` → `encode_dense` forces *each* ultrafilter supporting a limit of one block sequence to meet all coded requirements. Testing just MAD families of size continuum suffices (`large_hyperspaces_iff`). This direct route omits the base-tree assertion. These are universal equivalences, not an unconditional existence claim.
+
+### Normal family spaces, partitioners and Q-sets
+
+- [PsiNormal](../InfinitaryCombinatorics/MAD/PsiNormal.lean) proves [Hernández-Hernández and Hrušák, Proposition 2.1](https://www.matmor.unam.mx/~michael/reprints_files/Q-sets_and_normality.pdf#page=3): Ψ(A) is normal exactly when every subfamily has a partitioner, and disjoint closed sets then have a clopen separator. The selected side must be almost contained, not merely hit infinitely often. Infinite AD families satisfy the Jones identity 2^|A| = 𝔠 under normality ([Hrušák §3.2](https://www.matmor.unam.mx/~michael/preprints_files/rpgt-hrusak.pdf#page=7)). Isolating countably many infinite traces in an arbitrary positive set yields normal ⇒ nowhere MAD, in particular non-normality for MAD spaces.
+- [PsiQSet](../InfinitaryCombinatorics/MAD/PsiQSet.lean) proves Proposition 2.2 and Theorem 1.1(a) ↔ (b) of the first reference. At each uncountable κ, a normal family space from κ rows exists iff a Cantor Q-set of size κ exists. A Q-set is uncountable and **every subset in its subspace topology** is Gδ. Use Bool characteristic functions in one direction and finite-prefix families in the other. The fixed-family equivalence is for the prefix coding only. The Moore-space consistency questions are not treated.
+
+### Luzin families and the obstruction to separation
+
+- [Luzin](../InfinitaryCombinatorics/MAD/Luzin.lean) gives the ω₁ recursion in [Hrušák §3.1, Theorem 2 and Definition 2](https://www.matmor.unam.mx/~michael/preprints_files/rpgt-hrusak.pdf#page=6), starting from any countably infinite AD seed. The new rows satisfy the stronger Luzin* **cardinality** test and hence the Luzin **bounded intersection** test. No two uncountable subfamilies can be separated. The proof is in ZFC, without CH.
+- [PsiLuzin](../InfinitaryCombinatorics/MAD/PsiLuzin.lean) shows that even containing an inseparable subfamily precludes normality and gives an example of size ℵ₁. Normal AD families are anti-Luzin. Prefix families are anti-Luzin without assuming a Q-set: one bit splits any uncountable set of branches into two uncountable pieces with a separator. No converse to normal ⇒ anti-Luzin is asserted.
 
 ### Vietoris hyperspaces of nonempty closed sets
 
