@@ -390,6 +390,16 @@ import InfinitaryCombinatorics.PCF.CrossSectionRead
 import InfinitaryCombinatorics.PCF.CrossSectionProfile
 import InfinitaryCombinatorics.PCF.FixedFloorEdge
 import InfinitaryCombinatorics.PCF.TerminalFloorDichotomy
+import InfinitaryCombinatorics.PCF.FloorImageRead
+import InfinitaryCombinatorics.PCF.FloorImageCap
+import InfinitaryCombinatorics.PCF.MaximumFloorCut
+import InfinitaryCombinatorics.PCF.HeightAddressLaw
+import InfinitaryCombinatorics.PCF.HeightAddressCut
+import InfinitaryCombinatorics.PCF.DoubleFloorReceiver
+import InfinitaryCombinatorics.PCF.MaximumTransfer
+import InfinitaryCombinatorics.PCF.MaximumFloorEdge
+import InfinitaryCombinatorics.PCF.GuardedReceiverBounds
+import InfinitaryCombinatorics.PCF.RightmostFloorLift
 import InfinitaryCombinatorics.PCF.GammaInaccessibility
 import InfinitaryCombinatorics.PCF.StrictCovPP
 import InfinitaryCombinatorics.PCF.StrictCoverSpectrum

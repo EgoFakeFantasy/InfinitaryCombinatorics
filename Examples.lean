@@ -3398,6 +3398,35 @@ example (h : AllSlabsLow k B R i τ)
 
 end TerminalFloorDichotomyExample
 
+section RightmostFloorLiftExample
+open PCF PcfProject
+universe w
+variable {δ μ τ : Cardinal.{w}} {k : Point δ → Cardinal.{w}}
+  {B : Cardinal.{w} → Set (Point δ × ℕ)} {R : Set (Point δ)}
+  {i l α β : Point δ} {G : ℕ → Set (Point δ)} {q : ℕ → ℕ} {Z : Set ℕ}
+
+/-- One cap for all bounded-floor terminal images, not merely some chosen countable rows. -/
+example (h : LastFloorCut k μ B R i τ β) :
+    AtTail (horizontalRow k 0) (floorImage k B R i) β τ ∧
+    ¬ OnSupport (horizontalRow k 0) (floorImage k B R i ∩ Ici β) τ :=
+  ⟨h.attained,h.full.inactive⟩
+
+/-- A prescribed free height law forces a receiver below this cap. -/
+example (h : BoundedGuardedEdge k μ B R i τ β q G l Z)
+    (hg : StrictMono k) (hk : ∀ j, ℵ₀ ≤ k j) (hp : ∀ j, #(Point δ) < k j)
+    {J : PcfProject.Ideal ℕ} (hd : J.IsUltrafilterDual) (he : J.Eventually Z)
+    (ht : ∀ m, J.Eventually fun n => m ≤ n) :
+    l ≤ β ∧ (l = β ∨ omegaSquareStep (k l) ≤ k β) := by
+  obtain ⟨_,_,_,_,_,_,hv⟩ := h.joint_lift hk hp hd he ht
+  obtain ⟨W,hW⟩ := h.witnesses
+  obtain ⟨_,_,_,a,_,ha⟩ := hv W hW
+  refine ⟨ha.bounds.1.trans ha.bounds.2.1,?_⟩
+  rcases ha.left with rfl|h₁
+  · exact ha.right
+  exact Or.inr (h₁.trans (hg.monotone ha.bounds.2.1))
+
+end RightmostFloorLiftExample
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w
