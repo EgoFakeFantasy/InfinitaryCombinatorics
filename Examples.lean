@@ -3037,6 +3037,22 @@ example (h : CutLaw C i U) (hm : μ.IsSingular) (hu : ℵ₀ < δ)
 
 end TerminalCutExample
 
+section ForwardTerminalExample
+open PCF PcfProject
+universe w
+variable {δ τ : Cardinal.{w}} {k : Point δ → Cardinal.{w}}
+  {C : Set (Point δ)} {i : Point δ} {U : PcfProject.Ideal (Point δ)}
+
+/-- A bounded number of ω-blocks is enough to keep the same cut and
+an original-law-large set of sites. This includes upward escapes
+which are still below the second ω-limit. -/
+example (h : TerminalAlternative k C i U τ) (hle : τ ≤ omegaStep (omegaStep (k i))) :
+    ∃ Y ⊆ C, U.Eventually Y ∧ StableTerminal k Y i τ ∧ τ ≤ pseudopower (k i) := by
+  obtain ⟨Y,hY,he,ht⟩ := h.near (n := 2) hle
+  exact ⟨Y,hY,he,ht.1,ht.2.2.2.2⟩
+
+end ForwardTerminalExample
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w
