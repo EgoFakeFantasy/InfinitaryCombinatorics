@@ -4045,3 +4045,26 @@ example {J : SetIdeal ℕ} (hj : SetIdeal.Admissible J)
   exact ⟨fun h => SetIdeal.finiteSquare_copy_of_not_weakP hj.1
     (fun hw => hw.not_finiteSquare h),fun h => h.kb.katetov⟩
 end InfinitaryCombinatorics
+
+namespace InfinitaryCombinatorics
+open Set Cardinal
+open SetIdeal MADTheory Forcing
+
+-- Specializing the weaker trace hypothesis to every AD-generated target.
+example {J : SetIdeal ℕ} (hj : Admissible J) (ht : Tall J)
+    {A : Set (Set ℕ)} (ha : R0.AlmostDisjoint A) (bad : ¬ Katetov J (generatedIdeal A)) :
+    Nonempty (PMadIn.Condition J) ∧ PMadIn.GenericMAD J ∧
+      ∀ v : ℕ → ℕ → PMadIn.Algebra J, PartitionName v →
+        PMadIn.fails (generatedIdeal A) v = ⊤ := by
+  obtain ⟨p,_⟩ := PMadIn.seed (A := ∅) hj ht ⟨by simp,by simp⟩ (by simp [SmallFamily]) countable_empty
+  exact ⟨⟨p⟩,PMadIn.generic_mad ht,fun _ hv =>
+    PMadIn.every_name (generated_admissible ha) (generated_allTracesWeakP ha.2) bad hv⟩
+
+-- Ground-universe conclusion for a prescribed seed, including finite seeds.
+example (ch : (𝔠 : Cardinal.{0}) = ℵ₁) {I J : SetIdeal ℕ}
+    (hj : Admissible J) (ht : Tall J) (hi : Admissible I)
+    (h : NowhereSS I) (bad : ¬ Katetov J I) {A : Set (Set ℕ)}
+    (ha : ADFamily A) (hs : SmallFamily J A) (hc : A.Countable) :
+    ∃ D, A ⊆ D ∧ MAD D ∧ SmallFamily J D ∧ ¬ Katetov (generatedIdeal D) I :=
+  PMadIn.extend_ch ch hj ht hi h bad ha hs hc
+end InfinitaryCombinatorics

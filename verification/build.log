@@ -1,45 +1,10 @@
-✔ [2969/3270] Built InfinitaryCombinatorics.MAD.LaflammeGame (1.6s)
-✔ [3012/3270] Built InfinitaryCombinatorics.MAD.LaflammeSelection (2.1s)
-✔ [3040/3270] Built InfinitaryCombinatorics.MAD.LaflammeAD (1.4s)
-✔ [3056/3270] Built InfinitaryCombinatorics.MAD.LaflammeBlocks (1.4s)
-✔ [3072/3270] Built InfinitaryCombinatorics.MAD.LaflammeFusion (1.5s)
-✔ [3158/3270] Built InfinitaryCombinatorics.MAD.AnalyticSquare (1.6s)
-✔ [3163/3270] Built InfinitaryCombinatorics.PCF.ClosedSmooth (1.6s)
-✔ [3171/3270] Built InfinitaryCombinatorics.PCF.CharacteristicCover (1.9s)
-✔ [3174/3270] Built InfinitaryCombinatorics.PCF.SpectralSystems (1.4s)
-✔ [3182/3270] Built InfinitaryCombinatorics.PCF.CoveringHulls (1.4s)
-✔ [3187/3273] Built InfinitaryCombinatorics.PCF.GeneratorCompactness (1.3s)
-✔ [3208/3273] Built InfinitaryCombinatorics.PCF.StrongGenerators (1.5s)
-✔ [3210/3273] Built InfinitaryCombinatorics.PCF.SmallIntervalCover (1.4s)
-✔ [3216/3273] Built InfinitaryCombinatorics.PCF.StationaryCovers (1.5s)
-✔ [3219/3273] Built InfinitaryCombinatorics.PCF.Localization (1.4s)
-✔ [3220/3273] Built InfinitaryCombinatorics.PCF.BlockCalculus (1.2s)
-✔ [3224/3273] Built InfinitaryCombinatorics.PCF.SubsetPowers (1.2s)
-✔ [3231/3273] Built InfinitaryCombinatorics.PCF.ProductBoxes (1.2s)
-✔ [3232/3273] Built InfinitaryCombinatorics.PCF.AdaptiveHulls (1.3s)
-✔ [3235/3273] Built InfinitaryCombinatorics.PCF.SmallIntervalPP (1.1s)
-✔ [3239/3273] Built InfinitaryCombinatorics.PCF.SingularProductBoxes (1.2s)
-✔ [3240/3273] Built InfinitaryCombinatorics.PCF.LocalHullComparison (1.3s)
-✔ [3243/3273] Built InfinitaryCombinatorics.PCF.AlephSpectrum (1.4s)
-✔ [3246/3273] Built InfinitaryCombinatorics.PCF.ExactRevisedEndpoint (1.2s)
-✔ [3247/3273] Built InfinitaryCombinatorics.PCF.GammaCovProduct (1.4s)
-✔ [3248/3273] Built InfinitaryCombinatorics.PCF.SparseCuts (1.4s)
-✔ [3251/3284] Built InfinitaryCombinatorics.PCF.AlephIndex (1.2s)
-✔ [3254/3284] Built InfinitaryCombinatorics.PCF.StrictRevisedPowers (1.4s)
-✔ [3255/3284] Built InfinitaryCombinatorics.PCF.StrictCovWindow (1.2s)
-✔ [3256/3284] Built InfinitaryCombinatorics.PCF.SparseReading (1.3s)
-✔ [3258/3316] Built InfinitaryCombinatorics.PCF.AlephCover (1.4s)
-✔ [3262/3316] Built InfinitaryCombinatorics.PCF.ProductCompletion (1.2s)
-✔ [3263/3316] Built InfinitaryCombinatorics.PCF.UniformRows (1.2s)
-✔ [3264/3316] Built InfinitaryCombinatorics.PCF.FourthSuccessor (1.2s)
-✔ [3266/3316] Built InfinitaryCombinatorics.PCF.FixedReduction (1.2s)
-✔ [3273/3317] Built InfinitaryCombinatorics.PCF.SparseDomination (1.4s)
-✔ [3281/3318] Built InfinitaryCombinatorics.PCF.CountableDomination (1.2s)
-✔ [3287/3321] Built InfinitaryCombinatorics.PCF.FixedUniversality (1.2s)
-✔ [3293/3323] Built InfinitaryCombinatorics.PCF.SparseObstructions (1.5s)
-✔ [3298/3327] Built InfinitaryCombinatorics.PCF (1.4s)
-✔ [3303/3380] Built InfinitaryCombinatorics (2.5s)
-ℹ [3314/3380] Replayed Formalizations.A1.Check
+✔ [3030/3275] Built InfinitaryCombinatorics.MAD.NowhereSS (1.3s)
+✔ [3083/3275] Built InfinitaryCombinatorics.Forcing.PMadIn (2.3s)
+✔ [3096/3275] Built InfinitaryCombinatorics.Forcing.PMadInNames (2.2s)
+✔ [3104/3275] Built InfinitaryCombinatorics.Forcing.PMadInAvoidance (1.7s)
+✔ [3129/3275] Built InfinitaryCombinatorics.Forcing.PMadInCH (1.0s)
+✔ [3308/3373] Built InfinitaryCombinatorics (2.1s)
+ℹ [3319/3373] Replayed Formalizations.A1.Check
 info: Formalizations/A1/Check.lean:91:0: 'InfinitaryCombinatorics.Formalizations.A1.cantorPair_closedForm' depends on axioms: [propext, Quot.sound]
 info: Formalizations/A1/Check.lean:92:0: 'InfinitaryCombinatorics.Formalizations.A1.countable_convex_partition' depends on axioms: [propext,
  Classical.choice,
@@ -60,4 +25,4 @@ info: Formalizations/A1/Check.lean:97:0: 'InfinitaryCombinatorics.Formalizations
 info: Formalizations/A1/Check.lean:98:0: 'InfinitaryCombinatorics.Formalizations.A1.KA_implies_KAomegaOne' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-Build completed successfully (3411 jobs).
+Build completed successfully (3416 jobs).

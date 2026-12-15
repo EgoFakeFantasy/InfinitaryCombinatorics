@@ -365,6 +365,12 @@ Boolean 覆盖不必是逐点覆盖；每一层漏掉的点单独证为至多可
 
 固定任意含有限集的真理想。I 有胜策当且仅当不是弱 P 理想，也等价于 Fin² ≤ₖ J；II 有胜策当且仅当不是 Shelah–Steprāns 理想。后者亦等价于理想与对偶滤子可用 Fσ 集分开，以及对偶的 ω-对角化判据。允许完整历史，Markov 性为推论。对正集编码为解析集的理想，直接作有限块融合，得到 SS 当且仅当 Fin² ≤ₖ J，包括每个 Borel 理想；SS 的无限 AD 族所生成的理想不可能是余解析集。注意 Laflamme 原定理 2.16 的否定号：弱 P 性对应 **I 无胜策**。
 
+### PMadInCH
+
+[NowhereSS](../InfinitaryCombinatorics/MAD/NowhereSS.lean) → [PMadIn](../InfinitaryCombinatorics/Forcing/PMadIn.lean) → [PMadInNames](../InfinitaryCombinatorics/Forcing/PMadInNames.lean) → [PMadInAvoidance](../InfinitaryCombinatorics/Forcing/PMadInAvoidance.lean) → [PMadInCH](../InfinitaryCombinatorics/Forcing/PMadInCH.lean)
+
+[Brendle、Guzmán、Hrušák 与 Raghavan，第 4.2 节定义 31、引理 32 与推论 33](https://arxiv.org/pdf/2206.14936#page=12)。将局部化检验还原为正集内的有限块。在同一候选映射失败的正迹上用 Laflamme 的可数伪交定理抽取正交逃逸集；只需要所有正迹均为弱 P。对高理想 J，限制已有 P-MAD 为 J 内的可数无限族，若 J 真且含有限集，有限初始族也可延伸。生成理想的布尔值保留任意有限误差，排除所有函数名，不只排除旧函数。另在 CH 下保留给定种子、同时避开至多连续统多个指定目标。没有迭代或相容强度结论。
+
 ## English
 
 Import `InfinitaryCombinatorics` and open `InfinitaryCombinatorics.MADTheory`. See [Examples](../Examples.lean). MAD families are infinite here. A positive set lies outside the generated ideal I(A). Complete separability requires literal containment of a member.
@@ -741,6 +747,12 @@ The proof follows [Schrittesser, §§2–3](https://arxiv.org/pdf/1703.01806#pag
 [Laflamme, Theorem 2.16](https://arxiv.org/pdf/math/9501209#page=6); [Brendle–Guzmán–Hrušák–Raghavan, Propositions 11–12 and Corollary 13](https://arxiv.org/pdf/2206.14936#page=5). I wins iff the ideal is **not** weak P iff Fin² ≤ₖ J. II wins iff J is not SS iff the ideal admits an Fσ separator from its dual iff the dual is ω-diagonalizable by universal sets. Strategies have full information; a Markov strategy for II is a conclusion, not an assumption. The signs in Proposition 11(1) are fixed by the payoff and Laflamme’s original theorem: the increasing branch for every tree of dual sets (b), as well as the positive pseudointersection (c), characterize *no* winning strategy for I. Both directions are proved explicitly. For an infinite AD family the game is undetermined iff the family is SS, forcing maximality.
 
 [BGHR, Theorem 14](https://arxiv.org/pdf/2206.14936#page=6) for **every** proper Borel ideal containing finite sets. Only analyticity of the positive codes is needed. Consequently every infinite SS AD family generates a non-coanalytic ideal. Specialize [A. W. Miller’s Hechler/Laver dichotomy, Theorem 8](https://arxiv.org/pdf/1204.5198#page=4) directly to finite blocks. At round n, fuse strategies for all subblocks of the current finite union and the first n+1 plans. Countably many demands provide one small set for all prefixes. Forbidding a single coordinate then uses continuity in the Baire parameter to cover an actual positive set. No imported determinacy assumption.
+
+### Avoid nowhere Shelah–Steprāns targets by MADs inside a fixed tall ideal
+
+[NowhereSS](../InfinitaryCombinatorics/MAD/NowhereSS.lean) → [PMadIn](../InfinitaryCombinatorics/Forcing/PMadIn.lean) → [PMadInNames](../InfinitaryCombinatorics/Forcing/PMadInNames.lean) → [PMadInAvoidance](../InfinitaryCombinatorics/Forcing/PMadInAvoidance.lean) → [PMadInCH](../InfinitaryCombinatorics/Forcing/PMadInCH.lean)
+
+[Brendle–Guzmán–Hrušák–Raghavan, §4.2, Definition 31, Lemma 32 and Corollary 33](https://arxiv.org/pdf/2206.14936#page=12). Identify the localized test with tests using just the finite blocks inside that trace. A positive trace where the very same map fails supplies the escaping set via Laflamme’s countable pseudointersection lemma; in fact weak P on every positive trace suffices. For J tall use the suborder of P-MAD consisting of countably infinite families contained in J. If J is proper and contains Fin, even the empty seed extends to such a condition. The generic MAD union has variable Boolean membership. Every partition name for a map from ω to ω is blocked on a positive subdomain; the ideal value allows finite errors. Independently, under CH, diagonalize inside J over up to continuum many prescribed targets and retain an old countable AD seed. The map in I(A) ≤ₖ I has domain the base of I. No iteration or outer consistency computation.
 
 ## 参考文献 · References
 
