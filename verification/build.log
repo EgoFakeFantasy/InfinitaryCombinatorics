@@ -1,4 +1,4 @@
-ℹ [3653/3819] Replayed Formalizations.A1.Check
+ℹ [3778/3889] Replayed Formalizations.A1.Check
 info: Formalizations/A1/Check.lean:91:0: 'InfinitaryCombinatorics.Formalizations.A1.cantorPair_closedForm' depends on axioms: [propext, Quot.sound]
 info: Formalizations/A1/Check.lean:92:0: 'InfinitaryCombinatorics.Formalizations.A1.countable_convex_partition' depends on axioms: [propext,
  Classical.choice,
@@ -19,16 +19,14 @@ info: Formalizations/A1/Check.lean:97:0: 'InfinitaryCombinatorics.Formalizations
 info: Formalizations/A1/Check.lean:98:0: 'InfinitaryCombinatorics.Formalizations.A1.KA_implies_KAomegaOne' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-✔ [3869/3881] Built InfinitaryCombinatorics.PCF.PureTailSites (1.7s)
-✔ [3870/3881] Built InfinitaryCombinatorics.PCF.TrueRowCover (1.5s)
-✔ [3871/3881] Built InfinitaryCombinatorics.PCF.PureCoverReflection (1.2s)
-✔ [3872/3881] Built InfinitaryCombinatorics.PCF.UniformPureReflection (1.3s)
-✔ [3873/3881] Built InfinitaryCombinatorics.PCF.ReflectedRowClub (1.2s)
-✔ [3874/3881] Built InfinitaryCombinatorics.PCF.ReflectedTerminalCover (1.4s)
-✔ [3875/3881] Built InfinitaryCombinatorics.PCF.TailJumpForcing (1.3s)
-✔ [3876/3881] Built InfinitaryCombinatorics.PCF.PureAnchorEscape (1.4s)
-✔ [3877/3881] Built InfinitaryCombinatorics.PCF.StationaryFullRows (1.3s)
-✔ [3878/3881] Built InfinitaryCombinatorics.PCF.FullRowTransfer (1.2s)
-✔ [3879/3881] Built InfinitaryCombinatorics.PCF (1.1s)
-✔ [3880/3881] Built InfinitaryCombinatorics (1.5s)
-Build completed successfully (3881 jobs).
+✔ [3879/3889] Built InfinitaryCombinatorics.PCF.AnchoredThresholdClub (1.7s)
+✔ [3880/3889] Built InfinitaryCombinatorics.PCF.ReflectedBlockIndex (1.6s)
+✔ [3881/3889] Built InfinitaryCombinatorics.PCF.AnchoredEscapeTail (1.5s)
+✔ [3882/3889] Built InfinitaryCombinatorics.PCF.UncappedLateRows (1.4s)
+✔ [3883/3889] Built InfinitaryCombinatorics.PCF.LateRowArrays (1.4s)
+✔ [3884/3889] Built InfinitaryCombinatorics.PCF.PrefixSquareBound (1.4s)
+✔ [3885/3889] Built InfinitaryCombinatorics.PCF.RefinedPrefixTrace (1.5s)
+✔ [3886/3889] Built InfinitaryCombinatorics.PCF.ClubDefectSquare (1.4s)
+✔ [3887/3889] Built InfinitaryCombinatorics.PCF (1.2s)
+✔ [3888/3889] Built InfinitaryCombinatorics (1.7s)
+Build completed successfully (3889 jobs).
