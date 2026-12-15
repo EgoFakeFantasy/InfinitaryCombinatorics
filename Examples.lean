@@ -2839,6 +2839,27 @@ example (hs : PacketGraphSum k F p U H g τ f V b)
 
 end PacketGraphsExample
 
+section SinglePacketExample
+open PCF PcfProject
+universe w
+variable {I : Type w} {k : I → Cardinal.{w}} {τ : Cardinal.{w}}
+  {C : Set I} {B : Cardinal.{w} → Set (I × ℕ)}
+  {F : ℕ → Set I} {p : I → ℕ → I} {W : PcfProject.Ideal I}
+  {H : I → Set ℕ} {g : I → ℕ}
+
+/-- The varying-row cofinality and its replacement live on the same
+ultrafilter; no bounded set of heights is large. -/
+example (hs : SinglePacketGraph k F p W H τ g)
+    (hm : FinitePacketMap k C τ B F p)
+    (hk : ∀ i, ℵ₀ ≤ k i) (hp : ∀ i, #I < k i) (m : ℕ) :
+    (W.Eventually fun i => g i ∈ H i ∧ m ≤ g i) ∧
+      HasTrueCofinality (frame (fun i => finStep (k i) (g i + 1)) W) (length τ) ∧
+      HasTrueCofinality (frame (fun i => finStep (k (p i (g i))) (g i + 1)) W) (length τ) :=
+  ⟨W.eventually_mono (W.eventually_and hs.entry (hs.diverges hm hk hp m))
+    (fun _ hi => ⟨hi.1.1,hi.2⟩),hs.source,hs.replacement⟩
+
+end SinglePacketExample
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w
