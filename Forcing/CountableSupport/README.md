@@ -334,3 +334,13 @@ Under ground CH, `Miller.prefix_values` proves 𝔟 = 𝔰 = 𝔯 = 𝔡 = 𝔠 
 [RequestRecursion](RequestRecursion.lean) 从可定义的不变量、初态和单步延续性出发，在模型内使用带指标的选择定理。[RequestFusion](RequestFusion.lean) 对每个请求的后继指标调用 YesMetaZFC 的 `row_pr_fuse_l` 与 `row_pr_total_l`。[RequestAcceptance](RequestAcceptance.lean) 证明终端泛型满足每一项请求，请求集本身无需稠密。[RequestObstruction](RequestObstruction.lean) 在外部可数的地模型上将反例转移到通过融合条件的泛型。
 
 [SplitSerial](SplitSerial.lean) 对所有行及界使用同一个分裂集。[BaseSerial](BaseSerial.lean) 处理稳定后的两种颜色。[MillerSerialValues](MillerSerialValues.lean) 是**条件性结论**。尚需为 [SplitRequests](SplitRequests.lean) 与 [BaseRequests](BaseRequests.lean) 的具体任务构造可定义且逐步可延续的状态系统。统一的局部见证还需转化为满足 proper 迭代转移条件的名称，分裂集还需在这些转移之前选定并贯穿始终。
+
+### Splitting over lifted hulls / 提升子模型中的分裂性
+
+[SplitPreservation](SplitPreservation.lean) proves a countable-cofinality limit theorem for externally countable grounds. Its hypothesis `SplitPrefixes` asks for master extensions that preserve a given splitter of the infinite reals in the lifted hull, on intervals **strictly below** the limit. It allows a countable set of parameters to be specified before the hull and the splitter. Proving this interval property for the Miller iteration remains a separate obligation.
+
+[UniformSplit](UniformSplit.lean) chooses a single old splitter. [SplitOptions](SplitOptions.lean) and [SplitColours](SplitColours.lean) put unbounded sets of possible positions in the lifted hull and recover active witnesses in the ground hull. [SplitAdvance](SplitAdvance.lean) chooses the second colour below the first witness. [QuotientSelection](QuotientSelection.lean) uses the maximum principle for a request outside the hull. [QuotientStep](QuotientStep.lean) projects the chosen name. [SplitMaster](SplitMaster.lean) internalizes preservation using the canonical hull name. [SplitStart](SplitStart.lean) starts the recursion at the first cut, and [SplitThread](SplitThread.lean) constructs the invariant required by request fusion.
+
+[SplitPreservation](SplitPreservation.lean) 证明外部可数地模型上的可数共尾极限保持判据。前提 `SplitPrefixes` 要求在端点**严格低于极限**的区间上，主加强能保持给定集合对提升子模型中所有无限实数的分裂性。可在选择子模型和分裂集之前指定可数个参数。Miller 迭代满足这项区间性质仍待证明。
+
+[UniformSplit](UniformSplit.lean) 选出统一的旧分裂集。[SplitOptions](SplitOptions.lean) 与 [SplitColours](SplitColours.lean) 将可选位置的无界集放入提升子模型，再在原子模型中取得商条件见证。[SplitAdvance](SplitAdvance.lean) 在第一种颜色的见证之下选第二种颜色。[QuotientSelection](QuotientSelection.lean) 对子模型外的请求使用最大值原理。[QuotientStep](QuotientStep.lean) 投影所选名称。[SplitMaster](SplitMaster.lean) 利用提升子模型的标准名称将保持性质内部化。[SplitStart](SplitStart.lean) 在第一个阶段建立初态，[SplitThread](SplitThread.lean) 构造请求融合所用的递归不变量。

@@ -17,7 +17,7 @@ open YesMetaZFC.SetTheory.Internal
 
 variable {ω A b δ F T γ D V H : M.Domain}
 
-private theorem add_four (hw : M.IsOmega ω) {E} (size : M.CardinalLessOrEqual pairs E ω)
+theorem add_four (hw : M.IsOmega ω) {E} (size : M.CardinalLessOrEqual pairs E ω)
     (a b c d : M.Domain) :
     ∃ Y, M.CardinalLessOrEqual pairs Y ω ∧ ∀ N, M.MemberSubset Y N →
       M.MemberSubset E N ∧ M.mem a N ∧ M.mem b N ∧ M.mem c N ∧ M.mem d N := by

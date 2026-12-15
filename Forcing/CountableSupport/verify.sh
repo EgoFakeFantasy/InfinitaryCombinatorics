@@ -60,7 +60,11 @@ for module in SupportBound NamedStep RealTrace Reading CountableSupport CohenChe
     InitialMaster UniformStart RequestAcceptance RequestFusion \
     RequestRecursion RequestDensity RequestGraph RequestObstruction \
     SplitRequests SplitSerial BaseRequests BaseSerial \
-    MillerSerialValues; do
+    MillerSerialValues \
+    SplitHull SplitSelectors SplitOptions SplitColours \
+    SplitAdvance UniformSplit QuotientSelection QuotientStep \
+    SplitMaster SplitInvariant SplitInterval SplitZero \
+    SplitStart SplitThread SplitPreservation; do
   lean -o "$out/$module.olean" "$module.lean"
 done
 lean Audit.lean
