@@ -1558,6 +1558,17 @@ cof([μ]^{≤θ}, ⊆)≤L。这里不将逐个小支撑的谱界误充为全体
 - `SingleGraphLimit`：在 U 大集合的最小基数 θ 上，同时沿 U 大集收缩及任意逐站高度下界增大来逼近目标。利用共同站域×自然数的大小仍为 θ，`smallOn_of_generator_limit` 把所需处方压到至多 θ 个。拼接后是一幅单值高度图。
 - `GraphGeneratorTransfer`、`SinglePacketGraph`、`SingleGraphClub`：对每个原水平见证 U、每个预定 U 大集合 Z 和 U 几乎处处共尾的任意高度约束 Hᵢ，有一个仍使 Z 大的水平超滤 W 和一幅图 g。ω+1 行、有限变行 g(i)+1 及其有限包替代行在同一 W 上的真共尾度均为原坏标 τ，且 g(i) 模 W 趋于无穷。W 可依赖 Z 和 H。这里不声称能固定 W=U，也不把变行改成固定正整数行。
 
+## Sh:805 2.7：按预先指定的任意可数站序号逐个严格递增
+
+对照 [Gitik–Schindler–Shelah，Theorem 2.7](https://shelah.logic.at/files/199386/805.pdf#page=10)。下面是对假想反例的进一步限制，尚未排除该反例。
+
+- `strict_height_barrier` 先从各序号上的共尾允许集确定下界；只要稀疏指定值高于本序号的下界而严格低于下一个指定序号，就能在所有空档内插，得到逐个满足允许集要求的严格递增函数。
+- `strict_height_refinement` 对可数多张图各在无穷多站保留指定值，同时插值。`strict_graph_limit` 将之用于稳定谱块，保证同一个极限标签，不另取较小的混合坏标。
+- `FinitePacketMap.strict_graph`：原超滤有可数支撑时，支撑的单射序号可任意预定，包括 ω 梯的原枚举逆。每个序号有独立共尾的高度菜单；最终整条自然数高度序列严格递增，每个序号都满足菜单。可重选水平超滤，但三列在重选后的同一超滤下都给原标签。
+- `FiniteRowClub.strict_graph_of_failure`：当序列长为 ω₁ 时，给出的同一坏标有一份预先确定的可数载体，对所有原水平见证都大。不要求预定支撑本身是 ω 梯，也没把给定单个超滤上的真实共尾度提升到模有限。
+- `SinglePacketGraph.inverse`：若高度在大支撑上单射，推向自然数得到自由超滤，并有从高度回读原站的映射，两者在相应大集上互逆。这不是要求高度超过每个逐站函数的联合律。
+- `FinitePacketMap.ladder_graph`：给定任何一一枚举 e 且原超滤集中于其值域时，能在枚举上直接输出自由超滤 D，三者的站超滤严格取 e 的 D 推前。
+
 ## 尾序尺度
 
 [ScalePoints](../InfinitaryCombinatorics/PCF/ScalePoints.lean) 在同一 universe 内分开尺度长度 X、坐标 I 和正规基数族 a。这里的比较是最终逐点严格小于。尺度要求每个截面都被某项最终严格支配。通常取 I 为奇异基数 κ 的共尾度，X 为 κ⁺。定理逐一列出对这些参数用到的条件。
