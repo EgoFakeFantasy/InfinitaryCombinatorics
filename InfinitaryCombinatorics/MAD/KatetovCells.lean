@@ -42,7 +42,8 @@ theorem secure (ha : MAD A) (V : ι → Cell A) (f : ℕ → ℕ)
   · obtain ⟨i,rfl⟩ := h
     obtain ⟨s,hs,hit⟩ := (V i).maximal.2.2 _ inter_subset_right hb'
     refine ⟨(V i).row,s,fun _ H _ => H i s hs,lift s ?_⟩
-    exact hit.mono fun _ m => ⟨m.1.1,m.2⟩
+    apply hit.mono
+    exact fun _ m => ⟨m.1.1,m.2⟩
   push Not at h
   exact ⟨b,b,fun _ _ ok => ok hb h,lift b hb'⟩
 

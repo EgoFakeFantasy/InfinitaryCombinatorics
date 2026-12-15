@@ -17,7 +17,7 @@ only test ultrafilters above the bounded ideal and carried by a
 support of size strictly below δ. -/
 def SparseUniversal (a : I → Cardinal.{u}) (δ μ : Cardinal.{u}) (d : K → Section a) : Prop :=
   ∀ U : Ideal I, U.IsUltrafilterDual → (∀ ξ < μ, U.Eventually fun i => ξ < a i) →
-    (∃ S : Set I, #S < δ ∧ U.Eventually S) → (frame a U).IsCofinalFamily d
+    (∃ S : Set I, #S < δ ∧ U.Eventually (· ∈ S)) → (frame a U).IsCofinalFamily d
 
 /-- Exact finite subcover test, including supports bounded in the labels. -/
 theorem sparseUniversal_iff (hμ : 0 < μ) :
@@ -40,7 +40,7 @@ theorem sparseUniversal_iff (hμ : 0 < μ) :
     obtain ⟨U,hu,hle,hnc⟩ := exists_ultrafilterDual_ideal_extending_family J P hf
     have ht (ξ) (hξ : ξ < μ) : U.Eventually fun i => ξ < a i :=
       hle _ ⟨_,⟨ξ,hξ,fun _ hi => le_of_not_gt hi⟩,fun _ hi => Or.inl hi⟩
-    have hs : U.Eventually S :=
+    have hs : U.Eventually (· ∈ S) :=
       hle _ ⟨_,(boundedTags a hμ).empty_small,fun _ hi => Or.inr hi⟩
     obtain ⟨k,hk⟩ := h U hu ht ⟨S,hS,hs⟩ v
     exact (hu.small_iff_not_eventually _).mp (hnc k) hk
@@ -88,7 +88,7 @@ on a small support. The ambient product need not be progressive. -/
 theorem ShelahStrong.sparse_tcf_iff (h : ShelahStrong.{u}) (hm : μ.IsSingular)
     (hr : ∀ i, (a i).IsRegular) (ha : ∀ i, a i < μ) {U : Ideal I}
     (hu : U.IsUltrafilterDual) {S : Set I}
-    (hs : #S < μ) (hp : ∀ i ∈ S, #S < a i) (he : U.Eventually S) :
+    (hs : #S < μ) (hp : ∀ i ∈ S, #S < a i) (he : U.Eventually (· ∈ S)) :
     HasTrueCofinality (frame a U) (length (Order.succ μ)) ↔
       ∀ ξ < μ, U.Eventually fun i => ξ < a i := by
   have ht := isRegular_succ hm.aleph0_le
@@ -96,7 +96,7 @@ theorem ShelahStrong.sparse_tcf_iff (h : ShelahStrong.{u}) (hm : μ.IsSingular)
   · intro htcf ξ hξ
     by_contra hn
     let T := {i | i ∈ S ∧ ¬ ξ < a i}
-    have hT : U.Eventually T :=
+    have hT : U.Eventually (· ∈ T) :=
       U.eventually_and he ((hu.eventually_or_eventually_not _).resolve_left hn)
     obtain ⟨hk,hk'⟩ := restrict_tcf hr hu.isProper ht htcf hT
     have hle := h.possible_le_succ (fun i : T => hr i.val)
@@ -123,7 +123,7 @@ theorem ShelahStrong.sparseUniversal_iff (h : ShelahStrong.{u}) (hm : μ.IsSingu
     (hr : ∀ i, (a i).IsRegular) (ha : ∀ i, a i < μ)
     (hl : ∀ i, δ ≤ a i) (hd : δ ≤ μ) :
     SparseUniversal a δ μ d ↔ ∀ U : Ideal I, U.IsUltrafilterDual →
-      (∃ S : Set I, #S < δ ∧ U.Eventually S) →
+      (∃ S : Set I, #S < δ ∧ U.Eventually (· ∈ S)) →
       HasTrueCofinality (frame a U) (length (Order.succ μ)) →
       (frame a U).IsCofinalFamily d := by
   constructor

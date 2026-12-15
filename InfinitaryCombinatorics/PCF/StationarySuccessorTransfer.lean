@@ -68,15 +68,15 @@ theorem tcf_disagreement (ha : ∀ i, (a i).IsRegular) (hb : ∀ i, (b i).IsRegu
     (g : HasTrueCofinality (frame b J) (length ν)) :
     J.Eventually fun i => a i ≠ b i := by
   let T : Set I := {i | a i = b i}
-  have hT : J.Small T := by
+  have hT : J.Small (· ∈ T) := by
     by_contra hn
-    have hj := (J.localize_isProper_iff T).mpr hn
+    have hj := (J.localize_isProper_iff (· ∈ T)).mpr hn
     obtain ⟨s⟩ := strict_scale_of_tcf ha h ht
     obtain ⟨v⟩ := strict_scale_of_tcf hb g hl
-    have he : (J.localize T).Eventually fun i => a i = b i :=
+    have he : (J.localize (· ∈ T)).Eventually fun i => a i = b i :=
       J.subset_small J.empty_small fun _ hi => hi.1 hi.2
-    have h₁ := tcf_of_scale a ht ((s.withLargerIdeal _ (J.le_localize T)).toScale hj)
-    have h₂ := tcf_of_scale b hl ((v.withLargerIdeal _ (J.le_localize T)).toScale hj)
+    have h₁ := tcf_of_scale a ht ((s.withLargerIdeal _ (J.le_localize (· ∈ T))).toScale hj)
+    have h₂ := tcf_of_scale b hl ((v.withLargerIdeal _ (J.le_localize (· ∈ T))).toScale hj)
     exact hne (unique_tcf b (tcf_of_eventual_eq ha hb hj ht he h₁) h₂)
   exact J.subset_small hT fun _ hi => Classical.byContradiction hi
 
@@ -96,7 +96,7 @@ theorem IsNormalIdeal.above_cut (hn : IsNormalIdeal K)
   have hL := strictLimitPoints_isClub hcf (show IsCofinal (univ : Set (Point δ)) from
     fun i => ⟨i,mem_univ _,le_rfl⟩)
   have hlim : K.Eventually fun i => Order.IsSuccLimit i :=
-    hn.2 _ ⟨_,hL,fun _ hi h => h (isSuccLimit_of_mem_strictLimitPoints_univ hi)⟩
+    hn.2 {i | ¬ Order.IsSuccLimit i} ⟨_,hL,fun _ hi h => h (isSuccLimit_of_mem_strictLimitPoints_univ hi)⟩
   have hg := hn.eventually_diag (P := fun j i => k j < d i) (fun j => he _ (hk j))
   refine K.eventually_mono (K.eventually_and (K.eventually_and hlim hg) (he _ hl)) ?_
   rintro i ⟨⟨hi,hs⟩,hh⟩

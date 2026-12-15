@@ -84,7 +84,7 @@ theorem tag_follows (H : Set Tag) (hx : ¬ InIdeal A X)
     rw [address_at σ H A X j]
     exact pick_cases _ _ _
   · have s := early_small σ H ha hx l
-    have e := orthogonal_generated_iff.mpr o _ s
+    have e := orthogonal_generated_iff.mpr o (X \ address σ H A X j) s
     exact e.subset fun _ h => ⟨h.1,sub h.1,h.2⟩
 
 end InfinitaryCombinatorics.MADTheory.ShelahPlate

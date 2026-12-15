@@ -142,7 +142,7 @@ theorem high_continuous_aleph (hd : δ.IsRegular) :
       refine ⟨⟨_,hb hj⟩,fun z hz => ?_⟩
       let t : Point δ := Ordinal.ToType.mk ⟨z,hz.trans (Ordinal.ToType.mk.symm i).property⟩
       have ht : b t = z := by simp only [b,t,OrderIso.symm_apply_apply]
-      obtain ⟨l,hli,htl⟩ := hi.lt_iff_exists_lt.mp (hb.lt_iff_lt.mp (ht.trans_lt hz))
+      obtain ⟨l,htl,hli⟩ := hi.lt_iff_exists_lt.mp (hb.lt_iff_lt.mp (ht.trans_lt hz))
       exact ⟨_,trivial,ht.symm.trans_lt (hb htl),hb hli⟩
     obtain ⟨z,hz,hz'⟩ := (hn.lt_iff_exists_lt hi').mp hξ
     let j : Point δ := Ordinal.ToType.mk ⟨z,hz.trans (Ordinal.ToType.mk.symm i).property⟩

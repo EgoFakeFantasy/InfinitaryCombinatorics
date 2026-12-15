@@ -105,7 +105,7 @@ theorem revised_diamond_plus (hm : μ.IsStrongLimit) (hu : ℵ₀ < μ) (hl : μ
   obtain ⟨t,ht⟩ := large_segments L
   refine ⟨σ,hσ,hs,b.plus_of_density
     (cof_ord_toType_ne_aleph0_of_isRegular_of_aleph0_lt hk hr)
-    (smallInitialSegments_ord_toType_of_isRegular hk) (isClub_Ici t) ?_ ?_⟩
+    (smallInitialSegments_ord_toType_of_isRegular hk) (PcfProject.isClub_Ici t) ?_ ?_⟩
   · have hlt := hm.isSuccLimit.succ_lt hσ
     refine (cofinalityPoints_stationary (isRegular_succ hs.le) hk
       (hlt.trans_le (hl.trans (Order.le_succ _)))).mono ?_

@@ -21,7 +21,7 @@ theorem box_cover_of_budget (hl : ℵ₀ ≤ #X) (hi : 2 ^ #I ≤ #X)
     (hpow : ∀ t : I → Cardinal.{u}, (∀ i, t i < ρ) →
       ∃ r, (∀ i, t i ≤ r) ∧ (r + 1) ^ #I < σ)
     (hs : Sparse J g #X) {d : X → Section a} (hd : Diverse J g d)
-    (T : Set I) (ht : J.Eventually T)
+    (T : Set I) (ht : J.Eventually (· ∈ T))
     (hcov : ∀ i ∈ T, ∃ τ ≤ ρ, CoverBound (Iio (g i)) κ κ τ #(Iio (g i))) :
     CoverBound X (κ ^ #I) κ σ #X := by
   classical
@@ -36,7 +36,7 @@ theorem box_cover_of_budget (hl : ℵ₀ ≤ #X) (hi : 2 ^ #I ≤ #X)
       exact ⟨F,hF.trans_le hτ,fun x hx _ => hh _ (mem_image_of_mem _ hx)⟩
     · exact ⟨fun _ => ∅,by simp,fun _ _ => ⟨∅,by simpa using hr,fun _ _ he => (h he).elim⟩⟩
   choose P hp he using codes
-  let A := {s : Set I | ¬ J.Small s}
+  let A := {s : Set I | ¬ J.Small (· ∈ s)}
   have ha : #A ≤ 2 ^ #I := (mk_set_le _).trans_eq mk_set
   let box (e : Section a) (s : A) := {x | ∀ i ∈ s.val, d x i ∈ P i (e i)}
   have size (e : Section a) (s : A) : #(box e s) ≤ κ ^ #I := by
@@ -84,7 +84,7 @@ theorem box_cover_of_budget (hl : ℵ₀ ≤ #X) (hi : 2 ^ #I ≤ #X)
   choose v hv using pick
   let u : U := ⟨v,J.eventually_mono hg (fun i h => (hv i h).1)⟩
   let W := {i | e u i = val v i ∧ good i}
-  have hw : ¬ J.Small W := by
+  have hw : ¬ J.Small (· ∈ W) := by
     intro h
     apply em u
     apply J.subset_small (J.union_small h hg)
@@ -100,7 +100,7 @@ theorem box_cover_of_budget (hl : ℵ₀ ≤ #X) (hi : 2 ^ #I ≤ #X)
 theorem box_cover (hm : μ.IsStrongLimit) (hi : #I < μ) (hl : μ ≤ #X)
     (hk : ℵ₀ ≤ κ) (hσ : max ℵ₀ (max ((ρ + 1) ^ #I) (2 ^ #I)) < σ)
     (hs : Sparse J g #X) {d : X → Section a} (hd : Diverse J g d)
-    (T : Set I) (ht : J.Eventually T)
+    (T : Set I) (ht : J.Eventually (· ∈ T))
     (hcov : ∀ i ∈ T, ∃ τ ≤ ρ, CoverBound (Iio (g i)) κ κ τ #(Iio (g i))) :
     CoverBound X (κ ^ #I) κ σ #X := by
   have hp := (le_max_right _ _).trans_lt hσ

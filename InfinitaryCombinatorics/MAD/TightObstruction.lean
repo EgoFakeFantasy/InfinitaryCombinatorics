@@ -178,11 +178,11 @@ theorem tight_obstruction_rows :
   obtain ⟨M,hm,he⟩ := spectrum_max.1
   obtain ⟨u⟩ := (Cardinal.le_def F M).mp
     (hb.le.trans ((bounding_le_dominating.trans dominating_le_continuum).trans he.ge))
-  let d (f : F) := Nat.nth (u f).val
+  let d (f : F) := Nat.nth (u f).val.Mem
   have hi (f : F) : (u f).val.Infinite := hm.1.2.1 _ (u f).property
-  have hs (f : F) : StrictMono (d f) := Nat.nth_strictMono (p := (u f).val) (hi f)
+  have hs (f : F) : StrictMono (d f) := Nat.nth_strictMono (p := (· ∈ (u f).val)) (hi f)
   have hr (f : F) : range (d f) = (u f).val :=
-    Nat.range_nth_of_infinite (p := (u f).val) (hi f)
+    Nat.range_nth_of_infinite (p := (· ∈ (u f).val)) (hi f)
   have ha (f g : F) (e : f ≠ g) : (range (d f) ∩ range (d g)).Finite := by
     rw [hr,hr]
     exact hm.1.2.2 _ (u f).property _ (u g).property

@@ -84,7 +84,7 @@ theorem extension (ha : R0.AlmostDisjoint A) (hc : #A < 𝔠) :
       exact ⟨b,ad_insert_orthogonal hb.2 hi ho,
         fun _ h g => hp (g _ (inIdeal_of_mem (h (mem_insert _ _))))⟩
     obtain ⟨b,hb'⟩ := hb.1.nonempty
-    exact ⟨b,by simpa [insert_eq_of_mem hb'] using hb.2,
+    exact ⟨b,by simpa [insert_eq_of_mem hb'] using! hb.2,
       fun _ h g => hf fun s hsi => g _ (ideal_grow ((subset_insert b B).trans h) hsi)⟩
   obtain ⟨M,hsub,hM,hq⟩ := run_ad ht P ha hc hs
   have hn : ¬ Katetov (generatedIdeal M) ideal := fun ⟨f,hf⟩ => hq f hf

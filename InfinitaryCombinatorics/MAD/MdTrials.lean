@@ -23,7 +23,7 @@ private theorem choose_block (ha : R0.AlmostDisjoint A) (F : Set (Set ℕ))
       (FinPositive (generatedIdeal A) F → s ∈ F) := by
   have small := hb.union (inIdeal_of_finite A (finite_Iic n))
   by_cases pos : FinPositive (generatedIdeal A) F
-  · obtain ⟨s,hs,avoid⟩ := pos.2 _ small
+  · obtain ⟨s,hs,avoid⟩ := pos.2 (B ∪ Iic n) small
     exact ⟨s,(pos.1 s hs).1,(pos.1 s hs).2,avoid,fun _ => hs⟩
   obtain ⟨m,_,out⟩ := not_subset.mp (show ¬ Set.univ ⊆ B ∪ Iic n from fun l =>
     ideal_proper_of_infinite_ad ha (small.mono l))

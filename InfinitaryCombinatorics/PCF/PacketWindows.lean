@@ -38,7 +38,7 @@ theorem packet_window (hd : δ.IsRegular) (hu : ℵ₀ < δ)
   · obtain ⟨E,he,hE,ε,r,hp⟩ := stationary_rowPacket hd hu hs n (k := k) (B := B)
       (C := C) (fun _ hi => hi.2)
     obtain ⟨α,hα⟩ := exists_gt ε
-    have hD := (strictLimitPoints_isClub hcf (stationary_isCofinal hE)).inter hcf (isClub_Ici α)
+    have hD := (strictLimitPoints_isClub hcf (stationary_isCofinal hE)).inter hcf (PcfProject.isClub_Ici α)
     refine ⟨_,hD,max n r,le_max_left _ _,fun i hi _ ht hf j hj hc hji => ?_⟩
     have hr (m) (hm : n ≤ m) (hm' : m ≤ r) : ∃ β < i, ∀ t ∈ C, β < t → t < i →
         (t,m+1) ∈ B (Order.succ (omegaStep (k i))) := by

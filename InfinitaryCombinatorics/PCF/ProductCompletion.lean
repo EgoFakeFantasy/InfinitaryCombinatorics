@@ -123,7 +123,7 @@ theorem jointCofinality_iUnion {Y : Type u} (hr : ∀ i, (a i).IsRegular)
 exactly the true cofinalities from σ-complete ideals. -/
 theorem completion_small_iff_spectrum (hr : ∀ i, (a i).IsRegular)
     (hp : ∀ i, #I < a i) (hs : σ.IsRegular) :
-    (completion (belowIdeal a L) hs).Small S ↔ ∀ τ, CompleteOn a S σ τ → τ < L := by
+    (completion (belowIdeal a L) hs).Small (· ∈ S) ↔ ∀ τ, CompleteOn a S σ τ → τ < L := by
   constructor
   · rintro h τ ⟨ht,J,hj,hc,he,hτ⟩
     exact lt_of_not_ge fun hl => (below_completion_iff hr hp hs S).mpr
@@ -137,7 +137,7 @@ theorem completion_small_iff_spectrum (hr : ∀ i, (a i).IsRegular)
 automatic; the product convention gives joint cofinality zero. -/
 theorem completion_small_iff_joint_lt (hr : ∀ i, (a i).IsRegular)
     (hp : ∀ i, #I < a i) (hs : σ.IsRegular) (hl : σ ≤ L.ord.cof) :
-    (completion (belowIdeal a L) hs).Small S ↔
+    (completion (belowIdeal a L) hs).Small (· ∈ S) ↔
       jointCofinality (fun i : S => a i.val) σ < L := by
   rw [completion_small_iff_spectrum hr hp hs]
   constructor
@@ -149,7 +149,7 @@ theorem completion_small_iff_joint_lt (hr : ∀ i, (a i).IsRegular)
 /-- Abraham–Magidor 8.7. No cofinality side condition on L. -/
 theorem completion_small_iff_joint_le (hr : ∀ i, (a i).IsRegular)
     (hp : ∀ i, #I < a i) (hs : σ.IsRegular) :
-    (completion (belowIdeal a (Order.succ L)) hs).Small S ↔
+    (completion (belowIdeal a (Order.succ L)) hs).Small (· ∈ S) ↔
       jointCofinality (fun i : S => a i.val) σ ≤ L := by
   rw [completion_small_iff_spectrum hr hp hs,jointCofinality_restrict_le_iff hr hp hs]
   simp only [Order.lt_succ_iff]

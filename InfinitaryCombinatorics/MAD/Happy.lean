@@ -157,7 +157,7 @@ predicate. The ultrafilter assumption is essential to this translation. -/
 theorem happy_iff_selective (hj : J.Admissible) (hu : J.IsUltrafilterDual) :
     J.Happy ↔ Selective J.dual := by
   have pos (s : Set ℕ) : J.Positive s ↔ s ∈ J.dual :=
-    ⟨(hu.small_or_compl_small s).resolve_left,fun h he => hu.not_small_and_compl_small s ⟨he,h⟩⟩
+    ⟨(hu.small_or_compl_small (· ∈ s)).resolve_left,fun h he => hu.not_small_and_compl_small (· ∈ s) ⟨he,h⟩⟩
   constructor
   · intro hh
     apply RamseyFilter.selective
@@ -217,14 +217,16 @@ theorem positive_gaps (ha : ADFamily A) (hs : ¬ InIdeal A s) (g : ℕ → ℕ) 
       (Subtype.val_injective.comp e.injective))
     apply (ideal_traces_finite ha ht).subset
     rintro _ ⟨i,rfl⟩
-    exact ⟨(e i).property.1,(hi i).mono fun _ hm => ⟨hm.1,hm.2.2⟩⟩
+    refine ⟨(e i).property.1,?_⟩
+    apply (hi i).mono
+    exact fun _ hm => ⟨hm.1,hm.2.2⟩
   · let b := s \ ⋃ a ∈ traces A s, a
     have hi : b.Infinite := fun hf => hs ⟨_,not_infinite.mp h,fun _ hm => hm.1,hf⟩
     have ho : b ∈ Orthogonal A := by
       intro a ham
       apply not_infinite.mp
       intro hinf
-      have hm : a ∈ traces A s := ⟨ham,hinf.mono fun _ hx => ⟨hx.1.1,hx.2⟩⟩
+      have hm : a ∈ traces A s := ⟨ham,by apply hinf.mono; exact fun _ hx => ⟨hx.1.1,hx.2⟩⟩
       obtain ⟨i,hb,h'⟩ := hinf.nonempty
       exact hb.2 (mem_iUnion₂.mpr ⟨a,hm,h'⟩)
     obtain ⟨f,hf,hb,hg⟩ := thin_gaps hi g
@@ -258,7 +260,7 @@ theorem mathias_mad (ha : MAD A) :
   refine ⟨hp,(mad_iff_tall ha.1).mp ha,?_,generated_happy ha.1⟩
   obtain ⟨t,_,ht,hc⟩ := positive_of_omega omegaSplitting_univ _ ha.1.2 univ hp
   intro hu
-  rcases hu.small_or_compl_small t with h | h
+  rcases hu.small_or_compl_small (· ∈ t) with h | h
   · exact ht ((show InIdeal A t from h).mono inter_subset_right)
   · exact hc ((show InIdeal A tᶜ from h).mono (fun _ hx => hx.2))
 

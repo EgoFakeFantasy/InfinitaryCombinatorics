@@ -19,7 +19,7 @@ abbrev outerSquare : SetIdeal (ℕ × ℕ × ℕ) :=
 /-- Every column is small in its own finite square, and all but
 finitely many columns are actually finite. -/
 def wtIdeal : SetIdeal (ℕ × ℕ × ℕ) where
-  Small S := (∀ n, finiteSquare.Small (fun t => S (n,t))) ∧ outerSquare.Small (· ∈ S)
+  Small S := (∀ n, finiteSquare.Small (fun t => S (n,t))) ∧ outerSquare.Small S
   empty_small := ⟨fun _ => finiteSquare.empty_small, outerSquare.empty_small⟩
   subset_small h sub := ⟨fun n => finiteSquare.subset_small (h.1 n) (fun t => sub (n,t)),
     outerSquare.subset_small h.2 sub⟩

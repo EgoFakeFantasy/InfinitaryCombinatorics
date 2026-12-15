@@ -34,7 +34,7 @@ theorem ContinuousCut.equalizer (ht : τ.IsRegular) (hu : ℵ₀ < τ)
   choose k hk using step
   have hd := diagonalClubHypothesis_of_small_initial_segments hn
     (smallInitialSegments_ord_toType_of_isRegular ht) (fun s => Ici (k s))
-    (fun _ => isClub_Ici _)
+    (fun _ => PcfProject.isClub_Ici _)
   have hl := strictLimitPoints_isClub hn (show IsCofinal (univ : Set (Point τ)) from
     fun s => ⟨s,mem_univ _,le_rfl⟩)
   refine ⟨_,hd.inter hn hl,fun t h => ?_⟩

@@ -33,7 +33,7 @@ theorem normalWitness (hr : ∀ i, (b i).IsRegular) (hp : ∀ i, κ < b i)
       HasTrueCofinality (frame b U) (length τ) := by
   obtain ⟨T,ν,_,ht,hν,_,⟨s⟩⟩ := local_pcf hr (fun i => (mk_ord_toType _).trans_lt (hp i))
     (S := univ) (J := J) hj
-  have ht' := (J.localize_isProper_iff T).mpr ht
+  have ht' := (J.localize_isProper_iff (· ∈ T)).mpr ht
   obtain ⟨U,hU,hl⟩ := exists_ultrafilterDual_ideal_extending _ ht'
   exact ⟨ν,⟨hν,_,ht',hn.localize T,tcf_of_scale b hν (s.toScale ht')⟩,
     U,hU,Ideal.le_trans (J.le_localize _) hl,tcf_of_scale b hν

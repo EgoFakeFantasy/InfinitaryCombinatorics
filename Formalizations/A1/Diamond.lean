@@ -42,7 +42,7 @@ theorem exists_ladder_in_set (β : LimitBelow omegaOne) (s : Set Point)
             cofinal := ?_ }, ?_⟩
   · intro γ hγ
     obtain ⟨n, hn⟩ := he ⟨γ, hγ⟩
-    exact ⟨n, by simpa only [hn] using hea n⟩
+    exact ⟨n, by simpa only [hn] using! hea n⟩
   · intro n
     cases n with
     | zero => exact hmem _

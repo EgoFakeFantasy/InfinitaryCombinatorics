@@ -19,16 +19,16 @@ variable {I X : Type u} {a : I → Cardinal.{u}} {b : X → Cardinal.{u}}
 product if the discarded coordinates are small at the lower threshold. -/
 theorem Generates.extend_support (hr : ∀ i, (a i).IsRegular)
     (hp : ∀ i, #I < a i) {B : Set S}
-    (h : Generates (fun i : S => a i.val) τ B) (hs : (belowIdeal a τ).Small Sᶜ) :
+    (h : Generates (fun i : S => a i.val) τ B) (hs : (belowIdeal a τ).Small (· ∈ Sᶜ)) :
     Generates a τ (Subtype.val '' B) := by
   let p : S → I := Subtype.val
   have eq (ν : Cardinal.{u}) := below_image_iff (τ := ν) (b := a) p hr (fun i => (mk_set_le S).trans_lt (hp i.val))
-  have hsmall : (belowIdeal a (Order.succ τ)).Small (p '' B) :=
+  have hsmall : (belowIdeal a (Order.succ τ)).Small (· ∈ (p '' B)) :=
     (eq _ B).mpr h.small
   intro T
   constructor
   · intro ht
-    have h₁ : (belowIdeal (a ∘ p) (Order.succ τ)).Small (p ⁻¹' T) :=
+    have h₁ : (belowIdeal (a ∘ p) (Order.succ τ)).Small (· ∈ (p ⁻¹' T)) :=
       (eq _ _).mp ((belowIdeal a _).subset_small ht (image_preimage_subset _ _))
     have h₂ := (eq _ (p ⁻¹' T \ B)).mpr ((h _).mp h₁)
     apply (belowIdeal a τ).subset_small ((belowIdeal a τ).union_small h₂ hs)
@@ -45,7 +45,7 @@ theorem Generates.extend_support (hr : ∀ i, (a i).IsRegular)
 if the original family has many copies of each label. -/
 theorem finite_values_small (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i)
     {F : Set Cardinal.{u}} (hf : F.Finite) (hl : ∀ ν ∈ F, ν < τ) :
-    (belowIdeal a τ).Small (a ⁻¹' F) := by
+    (belowIdeal a τ).Small (· ∈ (a ⁻¹' F)) := by
   induction F,hf using Set.Finite.induction_on with
   | empty => exact (belowIdeal a _).empty_small
   | @insert ν F _ _ ih =>
@@ -71,11 +71,11 @@ theorem initial_generator (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i)
 /-- Restriction to a co-large part preserves a specified spectral
 label as long as the discarded part is small at that very label. -/
 theorem Possible.on_compl_small (h : Possible a τ)
-    (hr : ∀ i, (a i).IsRegular) (hs : (belowIdeal a τ).Small Sᶜ) :
+    (hr : ∀ i, (a i).IsRegular) (hs : (belowIdeal a τ).Small (· ∈ Sᶜ)) :
     Possible (fun i : S => a i.val) τ := by
   obtain ⟨_,U,hu,ht⟩ := h
   exact (possible_restrict_iff hr _).mpr ⟨U,hu,
-    fun h' => hu.not_small_and_compl_small S
+    fun h' => hu.not_small_and_compl_small (· ∈ S)
       ⟨h',positive_threshold a hu ht le_rfl _ hs⟩,ht⟩
 
 /-- The upper and lower systems are built on disjoint supports.
@@ -90,10 +90,10 @@ theorem smooth_of_finite_initial (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I <
   let Y := {x | #X < b x}
   let c (i : T) := a i.val
   let d (x : Y) := b x.val
-  have hs (x : Y) : (belowIdeal a (d x)).Small Tᶜ := by
+  have hs (x : Y) : (belowIdeal a (d x)).Small (· ∈ Tᶜ) := by
     apply (belowIdeal a _).subset_small
       (finite_values_small hr hp hl (fun _ hν => hν.2.trans_lt x.property))
-    exact fun _ hi => ⟨mem_range_self _,le_of_not_gt hi⟩
+    exact fun _ hi => ⟨mem_range_self _,Set.mem_Iic.mpr (le_of_not_gt hi)⟩
   have hc (x : Y) : Possible c (d x) :=
     (hb x.val).on_compl_small hr (hs x)
   obtain ⟨C,hg,he,hm⟩ := smooth_generators_for (fun i : T => hr i.val)

@@ -36,7 +36,7 @@ theorem GammaRep.escape (ht : GammaRep ν θ σ τ) (hl : ν ≤ #X)
   choose p he using fun C => s.cofinal (b C)
   obtain ⟨t,hb'⟩ := strict_bound hτ hp p
   let g (i : I) := e i (s.seq t i)
-  have small (C : Set X) (hC : C ∈ P) : J.Small {i | g i ∈ C} := by
+  have small (C : Set X) (hC : C ∈ P) : J.Small (fun i => g i ∈ C) := by
     let c : P := ⟨C,hC⟩
     have hle := (frame a J).eventuallyLe_trans (he c) (s.eventuallyLe_of_lt (hb' c))
     exact J.subset_small (J.eventually_and (htail #C (hsize C hC)) hle) fun i hi h =>

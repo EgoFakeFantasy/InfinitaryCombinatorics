@@ -35,9 +35,9 @@ def prefixUnion {X Y : Type u} [LinearOrder X] (B : Y → Set I) (H : Set X)
 theorem stabilizes {J : Ideal I} (hχ : χ.IsRegular) (hσ : σ.IsRegular)
     (hτ : τ.IsRegular) (hθ : θ.IsRegular) (hi : #I + 1 < χ)
     (hcs : χ < σ) (hst : σ < τ) (hs : τ < θ)
-    (B : Point θ → Set I) (hm : ∀ x y, x ≤ y → J.Small (B x \ B y : Set I))
-    (hL : ∀ δ, J.Small {i | (∃ x ∈ ladder τ δ, i ∈ B x) ∧ i ∉ B δ}) :
-    ∃ α, ∀ β, J.Small (B β \ B α : Set I) := by
+    (B : Point θ → Set I) (hm : ∀ x y, x ≤ y → J.Small (· ∈ (B x \ B y : Set I)))
+    (hL : ∀ δ, J.Small (fun i => (∃ x ∈ ladder τ δ, i ∈ B x) ∧ i ∉ B δ)) :
+    ∃ α, ∀ β, J.Small (· ∈ (B β \ B α : Set I)) := by
   classical
   letI := point_nonempty hθ
   letI := point_nonempty hτ
@@ -46,9 +46,9 @@ theorem stabilizes {J : Ideal I} (hχ : χ.IsRegular) (hσ : σ.IsRegular)
   obtain ⟨H, hH⟩ := large_club_guess hχ hσ hτ hcs hst
   let X := Point τ
   let Y := Point θ
-  have witness (G : Set I) : ∃ a, (∃ b, J.Small (G \ B b : Set I)) →
-      J.Small (G \ B a : Set I) := by
-    by_cases h : ∃ b, J.Small (G \ B b : Set I)
+  have witness (G : Set I) : ∃ a, (∃ b, J.Small (· ∈ (G \ B b : Set I))) →
+      J.Small (· ∈ (G \ B a : Set I)) := by
+    by_cases h : ∃ b, J.Small (· ∈ (G \ B b : Set I))
     · exact ⟨h.choose,fun _ => h.choose_spec⟩
     · exact ⟨Classical.choice (point_nonempty hθ),fun he => (h he).elim⟩
   choose pick hp using witness
@@ -76,7 +76,7 @@ theorem stabilizes {J : Ideal I} (hχ : χ.IsRegular) (hσ : σ.IsRegular)
     (fun i => (spec i).2.1)
   obtain ⟨k,hk,hsub⟩ := hH C hc
   let G (i : H k) := cut i.val (fun j _ => z j) k
-  have hg (i : H k) : J.Small (G i \ B (pick (G i)) : Set I) := by
+  have hg (i : H k) : J.Small (· ∈ G i \ B (pick (G i))) := by
     apply hp
     refine ⟨δ,J.subset_small (hL δ) ?_⟩
     rintro x ⟨⟨j,hj,hji,hx⟩,hnx⟩

@@ -1,5 +1,10 @@
 # Boolean values and Project sentences / 布尔值与对象句子
 
+Import `InfinitaryCombinatorics.Forcing.Boolean` for Project semantics.
+The shallow umbrella remains independent of YesMetaZFC. Both entries build by default.
+对象语言桥接由独立入口导入。浅层总入口不引入 YesMetaZFC。可运行示例见
+[CheckBoolean.lean](../CheckBoolean.lean)。
+
 ## Scope / 范围
 
 The ground parameters are an external `B : Type u` with
@@ -118,7 +123,7 @@ Mathlib CompleteBooleanAlgebra B + YesMetaZFC.Model.Boolean.Maximum
 3. `zfc_top` transfers upstream `project_zfc`, including its original
    separation, collection and choice proofs. `zfc_sound` handles any
    Project derivation from ZFC. `Point.models_zfc` applies to the very
-   same quotient used in the random forcing example in `Examples.lean`.
+   same quotient used in the random forcing example in `CheckBoolean.lean`.
 4. `zfc_consistent_insert` has parameters `{B : Type u}`,
    `[CompleteBooleanAlgebra B]`, `{s : Project.Sentence}` and
    `sentence B s ≠ ⊥`. Its conclusion is
@@ -129,3 +134,17 @@ Mathlib CompleteBooleanAlgebra B + YesMetaZFC.Model.Boolean.Maximum
 故可在全称和存在量词下换表示。由此直接复用上游的逐公理证明。
 一致性结论在 Lean 宿主中取得，使用的公理为 `propext`、`Classical.choice`
 与 `Quot.sound`。它不提供对象 ZFC 内部的自证一致性推导。
+
+## Restriction to a positive condition / 限制到正条件
+
+`Boolean.Reweight` transports formulas along any surjective complete lattice
+homomorphism between external complete Boolean algebras in the same universe.
+Lift each weight of a name and recurse on its children to obtain surjectivity
+on names. This justifies both unbounded quantifiers, including the quantifier
+in the expansion of the subset atom.
+
+`Boolean.Below` 实现相对代数。用 `open scoped InfinitaryCombinatorics.Forcing.Boolean.Below`
+启用 `Set.Iic b` 的布尔代数实例。映射 `x ↦ b ⊓ x` 保持任意上确界和下确界，
+其中空下确界变成 b。由 `Below.top_iff`，句子在相对代数中赋顶恰当且仅当原值大于等于 b。
+取 b 为目标闭句的非零值，`Below.realize` 同时给出非平凡性和加入该闭句后逐公理赋顶。
+`zfc_consistent_insert` 的语法一致性证明可直接使用原代数上的可靠性。

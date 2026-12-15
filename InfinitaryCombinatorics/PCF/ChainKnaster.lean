@@ -84,7 +84,8 @@ theorem chain_linked_on [BooleanAlgebra B]
     LinkedOn X μ := by
   let Y := {x : B // x ∈ X ∧ x ≠ ⊥}
   let p : Y → {x : B // x ≠ ⊥} := fun x => ⟨x.val,x.property.2⟩
-  have hY : #Y ≤ #X := mk_le_mk_of_subset (fun _ h => h.1)
+  have hY : #Y ≤ #X :=
+    mk_le_mk_of_subset (show {x ∈ X | x ≠ ⊥} ⊆ X from fun _ h => h.1)
   let f := cone ∘ p
   obtain ⟨c,hc⟩ := linked_with_chain (positive_completion_cc hcc) hk ht hu hm hp
     (S := range f) (mk_range_le.trans (hY.trans hx))

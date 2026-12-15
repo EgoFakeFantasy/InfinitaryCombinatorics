@@ -40,8 +40,9 @@ theorem Exact.decomposition
     intro α
     refine J.subset_small (hExact.1 α) fun i hi hgood => hi.1 ?_
     have he : (p i : WithTop (Point (A i))) = f i := by
-      unfold p
-      rw [dif_pos hi.2, WithTop.coe_untop]
+      have e : p i = (f i).untop hi.2 := dif_pos hi.2
+      exact (congrArg (fun x : Point (A i) => (x : WithTop (Point (A i)))) e).trans
+        (WithTop.coe_untop _ _)
     have hlt : (show Point (A i) from d α i) < p i := by
       apply WithTop.coe_lt_coe.mp
       rw [he]
@@ -53,13 +54,18 @@ theorem Exact.decomposition
     have hg : Below J g f := by
       refine J.eventually_mono (hExact.1 i0) fun i hi => ?_
       by_cases hx : X i
-      · simpa only [g, if_pos hx] using hi
+      · have e : g i = d i0 i := if_pos hx
+        rw [e]
+        exact hi
       · have he : f i = ⊤ := not_not.mp hx
         rw [he]
         exact WithTop.coe_lt_top _
     obtain ⟨α, hα⟩ := hExact.2 g hg
     refine ⟨α, J.subset_small hα fun i hi hle => hi.1 ?_⟩
-    simpa only [frame, g, if_neg hi.2] using hle
+    have e : g i = h i := if_neg hi.2
+    change g i ≤ d α i at hle
+    rw [e] at hle
+    exact hle
   by_cases hXSmall : J.Small X
   · right
     left
@@ -160,7 +166,7 @@ theorem pointwiseStrictDominatingSequence_of_directedBelow
   letI : LinearOrder L.Level := by
     change LinearOrder theta.ord.ToType
     infer_instance
-  letI : WellFoundedLT L.Level := ⟨L.isWellOrder.wf⟩
+  letI : WellFoundedLT L.Level := inferInstanceAs (WellFoundedLT theta.ord.ToType)
   have hStep : forall (alpha : L.Level)
       (previous : forall beta, beta < alpha -> ProductElement F),
       exists q : ProductElement F,
@@ -536,7 +542,7 @@ theorem trichotomy_of_exactUpperBounds_of_absorbingFamily
         have hRaw :=
           ReducedProductFrame.PointwiseStrictDirectedBelow.withLargerIdeal
             hDirected (J.localize Y) hJY
-        simpa only [ReducedProductFrame.withIdeal, frame] using hRaw
+        simpa only [ReducedProductFrame.withIdeal, frame] using! hRaw
       have hExactY := hExactLocalized Y hYProper
       rcases pointwiseStrictDirectedBelow_succ_or_scale_or_localizedScale
           hThetaRegular hDirectedY hExactY with hSuccY | hScaleY | hNested
@@ -554,7 +560,7 @@ theorem trichotomy_of_exactUpperBounds_of_absorbingFamily
               have hRaw :=
                 (frame A J).eventuallyPointwiseLt_withLargerIdeal
                   (J.localize X) hJX (s.increasing hab)
-              simpa only [ReducedProductFrame.withIdeal, frame] using hRaw
+              simpa only [ReducedProductFrame.withIdeal, frame] using! hRaw
             cofinal := hCofinalX }⟩
       · obtain ⟨tY⟩ := hScaleY
         exact False.elim

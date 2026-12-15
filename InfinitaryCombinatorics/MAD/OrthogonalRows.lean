@@ -46,11 +46,11 @@ theorem obstruction {κ : Cardinal} (hb : boundingNumber ≤ κ) (hc : κ ≤ �
   obtain ⟨F,hf,hF⟩ := unbounded_size hb hc
   obtain ⟨M,hm,he⟩ := spectrum_max.1
   obtain ⟨u⟩ := (Cardinal.le_def F M).mp (hF.le.trans (hc.trans he.ge))
-  let d (f : F) := Nat.nth (u f).val
+  let d (f : F) := Nat.nth (u f).val.Mem
   have hi (f : F) : (u f).val.Infinite := hm.1.2.1 _ (u f).property
-  have hs (f : F) : StrictMono (d f) := Nat.nth_strictMono (p := (u f).val) (hi f)
+  have hs (f : F) : StrictMono (d f) := Nat.nth_strictMono (p := (· ∈ (u f).val)) (hi f)
   have hr (f : F) : range (d f) = (u f).val :=
-    Nat.range_nth_of_infinite (p := (u f).val) (hi f)
+    Nat.range_nth_of_infinite (p := (· ∈ (u f).val)) (hi f)
   have ha (f g : F) (e : f ≠ g) : (range (d f) ∩ range (d g)).Finite := by
     rw [hr,hr]
     exact hm.1.2.2 _ (u f).property _ (u g).property
@@ -86,11 +86,11 @@ rows. The range is precisely their union, not merely an infinite subgrid. -/
 theorem embed_rows {C : ℕ → Set ℕ} (hi : ∀ n, (C n).Infinite)
     (hd : Pairwise (fun i j => Disjoint (C i) (C j))) :
     ∃ e : ℕ ↪ ℕ, ∀ n, e '' row n = C n := by
-  let v (n : ℕ) := Nat.nth (C (Nat.unpair n).1) (Nat.unpair n).2
-  have he (i k : ℕ) : v (Nat.pair i k) = Nat.nth (C i) k := by
+  let v (n : ℕ) := Nat.nth (C (Nat.unpair n).1).Mem (Nat.unpair n).2
+  have he (i k : ℕ) : v (Nat.pair i k) = Nat.nth (C i).Mem k := by
     simp only [v,Nat.unpair_pair]
-  have hm (i k : ℕ) : Nat.nth (C i) k ∈ C i :=
-    Nat.nth_mem_of_infinite (p := C i) (hi i) _
+  have hm (i k : ℕ) : Nat.nth (C i).Mem k ∈ C i :=
+    Nat.nth_mem_of_infinite (p := (· ∈ C i)) (hi i) _
   have inj : Function.Injective v := by
     intro n m
     rw [← Nat.pair_unpair n,← Nat.pair_unpair m,he,he]
@@ -100,10 +100,10 @@ theorem embed_rows {C : ℕ → Set ℕ} (hi : ∀ n, (C n).Infinite)
       exact Set.disjoint_left.mp (hd hn) (hm _ _) (h.symm ▸ hm _ _)
     rw [h'] at h
     exact Nat.pair_eq_pair.mpr ⟨h',
-      (Nat.nth_strictMono (p := C (Nat.unpair m).1) (hi _)).injective h⟩
+      (Nat.nth_strictMono (p := (· ∈ C (Nat.unpair m).1)) (hi _)).injective h⟩
   refine ⟨⟨v,inj⟩,fun n => ?_⟩
   change v '' (range (Nat.pair n)) = C n
-  have h : range (Nat.nth (C n)) = C n := Nat.range_nth_of_infinite (p := C n) (hi n)
+  have h : range (Nat.nth (C n).Mem) = C n := Nat.range_nth_of_infinite (p := (· ∈ C n)) (hi n)
   rw [← h]
   ext x
   exact ⟨by

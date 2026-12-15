@@ -63,7 +63,8 @@ theorem constant_null {S : Set ℕ} (h : S.Infinite) (b : Bool) :
     exact hx k (sub hk)
   unfold law
   rw [Measure.infinitePi_pi coin (fun _ _ => measurableSet_singleton _),Finset.prod_map]
-  simp [e,fair,card]
+  change (∏ i ∈ F, coin (Nat.pair 0 i) {b}) ≤ _
+  simp [fair,card]
 
 theorem hits {S : Set ℕ} (h : S.Infinite) (b : Bool) :
     infiniteValue (fun n => checkSubset Algebra S n ⊓ value law (bit b n)) = ⊤ := by

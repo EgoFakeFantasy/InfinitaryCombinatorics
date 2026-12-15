@@ -99,7 +99,7 @@ theorem weakP_iff (hj : Admissible J) :
       ∃ c, Positive J c ∧ ∀ n, (c \ u n).Finite := by
   constructor
   · intro hw u hu
-    obtain ⟨c,hc,h⟩ := pseudointersection hj hw (fun n => ⟨_,hu n⟩)
+    obtain ⟨c,hc,h⟩ := pseudointersection hj hw (fun n => ⟨(u n)ᶜ,hu n⟩)
     exact ⟨c,hc,fun n => h n⟩
   · intro h r hr
     obtain ⟨c,hc,hc'⟩ := h (fun n => {x | r x = n}ᶜ) (fun n =>
@@ -190,7 +190,7 @@ private def code : List (Finset ℕ) → List ℕ
 theorem branch_of_no_first (hn : ¬ FirstWins J) : PositiveBranch J := by
   classical
   intro F hF
-  let g : List (Finset ℕ) → Move J := fun t => ⟨_,hF (code t)⟩
+  let g : List (Finset ℕ) → Move J := fun t => ⟨(F (code t))ᶜ,hF (code t)⟩
   have play : ∃ y : ℕ → Finset ℕ,
       (∀ n, Disjoint (y n : Set ℕ) (g (past y n)).val) ∧
       Positive J (⋃ n, (y n : Set ℕ)) := by

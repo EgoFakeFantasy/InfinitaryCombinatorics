@@ -94,13 +94,13 @@ theorem pp_probe (hm : μ.IsSingular) (hd : δ < μ) :
       (gammaRepresentable_succ_target_iff hm (Order.le_succ μ)).mpr he
     let S := {x | δ < b x}
     let p : S → X := Subtype.val
-    have hp : J.Eventually S := hτ δ hd
+    have hp : J.Eventually (· ∈ S) := hτ δ hd
     obtain ⟨hk,hw⟩ := restrict_tcf hr hj ht hc hp
     refine ⟨S,b ∘ p,(mk_set_le S).trans (Order.lt_succ_iff.mp hX),
       fun i => hr (p i),fun i => i.property,fun i => hb (p i),?_⟩
     intro _ ξ hξ
     let K := J.restrictAlong p
-    have hs : K.Eventually {i | ξ < b (p i) ∧ b (p i) < μ} := by
+    have hs : K.Eventually (fun i => ξ < b (p i) ∧ b (p i) < μ) := by
       apply J.subset_small (hτ ξ hξ)
       rintro _ ⟨i,rfl,hn⟩ hl
       exact hn ⟨hl,hb _⟩

@@ -229,7 +229,6 @@ theorem diagonalCofinal_iff_normal (hk : κ.IsRegular) (hu : ℵ₀ < κ)
       (frame a J).eventuallyLe (d x) g ↔ J.Small (fun i => g i < d x i) := by
     change J.Small (fun i => ¬ d x i ≤ g i) ↔ _
     simp only [not_le]
-    rfl
   constructor
   · intro h J hj hn g
     obtain ⟨x,hx⟩ := (diagonalCover_iff_normal hk hu).mp (h g) J hj hn

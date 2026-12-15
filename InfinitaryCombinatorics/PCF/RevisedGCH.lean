@@ -56,10 +56,10 @@ private theorem covers_of_large_rep {ν θ τ : Cardinal.{u}}
   choose t ht using fun i => ih (Iio (g i)) ((initial_small _).trans ((hv' i).trans_le hv))
   obtain ⟨ρ,hρ,hs'⟩ := uniform_sparse hu hi hc hcof hg t (fun i => (ht i).1)
   let T := {i | t i ≤ ρ}
-  let K := J.localize T
-  have hK : K.Eventually T := J.subset_small J.empty_small (fun _ h => (h.1 h.2).elim)
+  let K := J.localize (· ∈ T)
+  have hK : K.Eventually (· ∈ T) := J.subset_small J.empty_small (fun _ h => (h.1 h.2).elim)
   have hd' : Diverse K g d :=
-    ⟨fun x => J.le_localize T _ (hd.1 x),fun x y h => J.le_localize T _ (hd.2 x y h)⟩
+    ⟨fun x => J.le_localize (· ∈ T) _ (hd.1 x),fun x y h => J.le_localize (· ∈ T) _ (hd.2 x y h)⟩
   let b := max ℵ₀ (max ((ρ + 1) ^ #I) (2 ^ #I))
   have hb : b < μ := max_lt hu (max_lt (power_lt_limit hm
     (add_one_lt_of_lt hm.aleph0_le hρ) hi) (hm.isStrongPrelimit hi))
@@ -80,7 +80,7 @@ theorem uniform_covers (hm : μ.IsStrongLimit) (hu : ℵ₀ < μ) (X : Type u) :
   classical
   suffices ∀ L : Cardinal.{u}, ∀ Y : Type u, #Y = L → UniformCovers μ Y from this _ X rfl
   intro L
-  refine Cardinal.lt_wf.induction (C := fun L => ∀ Y : Type u, #Y = L → UniformCovers μ Y) L ?_
+  refine Cardinal.lt_wf.induction (motive := fun L => ∀ Y : Type u, #Y = L → UniformCovers μ Y) L ?_
   rintro _ ih Y rfl
   rcases lt_or_ge #Y μ with hx | hx
   · exact small_covers hm hu hx

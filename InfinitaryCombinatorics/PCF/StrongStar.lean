@@ -159,7 +159,7 @@ theorem strong_of_sandwich [WellFoundedLT X] [NoMaxOrder X]
     StronglyIncreasing J f := by
   have hn (x : X) : (Ioi x).Nonempty := exists_gt x
   let s (x : X) := wellFounded_lt.min (Ioi x) (hn x)
-  have hs (x : X) : x < s x := wellFounded_lt.min_mem _ _
+  have hs (x : X) : x < s x := wellFounded_lt.min_mem (Ioi x) (hn x)
   exact (pointwise_strong h).sandwich s (fun {x y} hxy =>
     wellFounded_lt.min_le (show y ∈ Ioi x from hxy)) hl
     (fun x => J.eventually_mono (hu (hs x)) fun _ p => p.le)

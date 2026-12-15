@@ -80,10 +80,10 @@ theorem mark_spec (f : Index → Set ℕ) (j : Index) :
     (((initial j).mono Iio_subset_Iic_self).image f |>.image _)).choose_spec
   exact ⟨h.1,fun b hb => h.2 _ (mem_image_of_mem _ hb)⟩
 
-def bill (f : Index → Set ℕ) (j : Index) (F : Set (Set ℕ)) : Set ℕ :=
+noncomputable def bill (f : Index → Set ℕ) (j : Index) (F : Set (Set ℕ)) : Set ℕ :=
   blockUnion (q.test j) (rows (q.test j) (q.mark f j) F)
 
-def requests (f : Index → Set ℕ) (i : Index) : Set (Set ℕ) :=
+noncomputable def requests (f : Index → Set ℕ) (i : Index) : Set (Set ℕ) :=
   (⋃ j ∈ Iic i, range (q.target j)) ∪
     ⋃ j ∈ Iic i, q.bill f j '' {F | F.Finite ∧ F ⊆ f '' Iio i}
 

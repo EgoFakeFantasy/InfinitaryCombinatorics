@@ -138,7 +138,9 @@ theorem finiteSquare_copy_of_not_weakP [Countable Y] (hj : J.IsProper)
   obtain ⟨c,hc⟩ := Countable.exists_injective_nat Y
   let f (x : Y) := (r x,c x)
   have hi : Function.Injective f := fun _ _ e => hc (congrArg Prod.snd e)
-  have hs : {x | r x = n}.Infinite := hn.mono fun _ he => he.2
+  have hs : {x | r x = n}.Infinite := by
+    apply hn.mono
+    exact fun _ he => he.2
   refine KatetovMap.copyBelow ?_ hi (hr n) hs
   intro a ha
   let D := {i | {m | (i,m) ∈ a}.Infinite}

@@ -117,7 +117,8 @@ private theorem isOpen_step_above (hf : Continuous f) (e : ℕ → ℕ → ℕ) 
   have ho : IsOpen {q : (ℕ → Bool) × X | e i j ∈ output f q.2} :=
     (isOpen_discrete ({true} : Set Bool)).preimage
       (((continuous_apply _).comp hf).comp continuous_snd)
-  exact ⟨_,fun q hq => ⟨_,⟨⟨i,j,hq.1,rfl⟩,hq.2⟩,hkm⟩,isOpen_step.inter ho,hn,hm⟩
+  refine ⟨_,?_,isOpen_step.inter ho,hn,hm⟩
+  exact fun q hq => ⟨_,⟨⟨i,j,hq.1,rfl⟩,hq.2⟩,hkm⟩
 
 /-- The test may be restricted to any open subset of the Polish parameter
 space. This is the coordinate-free version of the subtree tests in §3. -/

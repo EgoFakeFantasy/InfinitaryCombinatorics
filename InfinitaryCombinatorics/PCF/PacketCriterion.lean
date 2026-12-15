@@ -24,7 +24,7 @@ theorem RowPacket.no_escape (h : RowPacket k B C i n ε r) (he : ε < i)
   let p (j : I) := (j,n+1)
   let f (j : I) := finStep (k j) (n+1)
   let T (m : ℕ) := p ⁻¹' B (finStep (k i) (m+1))
-  have hsmall (m) : U.Small (T m) := by
+  have hsmall (m) : U.Small (· ∈ (T m)) := by
     by_contra hn
     have hon : OnSupport f (T m) ν := ⟨U,hu,hn,ht⟩
     have hg : Generates f (finStep (k i) (m+1)) (T m) :=

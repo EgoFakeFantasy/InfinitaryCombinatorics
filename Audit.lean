@@ -1,4 +1,5 @@
 import InfinitaryCombinatorics
+import InfinitaryCombinatorics.Forcing.Boolean
 import Formalizations
 import Lean
 
@@ -3869,6 +3870,10 @@ private def requiredNames9 : Array Lean.Name := #[
     `InfinitaryCombinatorics.Forcing.Boolean.zfc_top,
     `InfinitaryCombinatorics.Forcing.Boolean.zfc_sound,
     `InfinitaryCombinatorics.Forcing.Boolean.Point.models_zfc,
+    `InfinitaryCombinatorics.Forcing.Boolean.reweight_value,
+    `InfinitaryCombinatorics.Forcing.Boolean.reweight_sentence,
+    `InfinitaryCombinatorics.Forcing.Boolean.Below.top_iff,
+    `InfinitaryCombinatorics.Forcing.Boolean.Below.realize,
     `InfinitaryCombinatorics.Forcing.Boolean.zfc_consistent_insert,
     `InfinitaryCombinatorics.Forcing.Boolean.subst_value,
     `InfinitaryCombinatorics.Forcing.Boolean.cover_value,

@@ -55,7 +55,7 @@ theorem graphCode_image (e : ℕ × ℕ ≃ ℕ) :
     constructor
     · exact fun h => ⟨e.symm n,h,e.apply_symm_apply n⟩
     rintro ⟨p,hp,rfl⟩
-    simpa only [Equiv.symm_apply_apply] using hp
+    simpa only [Equiv.symm_apply_apply] using! hp
   ext z
   constructor
   · rintro ⟨f,hf,rfl⟩

@@ -9,10 +9,10 @@ universe u
 variable {I : Type u} {a : I → Cardinal.{u}} {θ μ : Cardinal.{u}}
 
 def Jump (a : I → Cardinal.{u}) (S : Set I) (θ : Cardinal.{u}) : Prop :=
-  ¬ (belowIdeal a θ).Small S ∧ (belowIdeal a (Order.succ θ)).Small S
+  ¬ (belowIdeal a θ).Small (· ∈ S) ∧ (belowIdeal a (Order.succ θ)).Small (· ∈ S)
 
 theorem Jump.le {S : Set I} (h : Jump a S θ) (k : Jump a S μ) : θ ≤ μ :=
-  le_of_not_gt fun hlt => h.1 (below_mono a (Order.succ_le_of_lt hlt) S k.2)
+  le_of_not_gt fun hlt => h.1 (below_mono a (Order.succ_le_of_lt hlt) S.Mem k.2)
 
 theorem Jump.unique {S : Set I} (h : Jump a S θ) (k : Jump a S μ) : θ = μ :=
   le_antisymm (h.le k) (k.le h)
@@ -43,7 +43,7 @@ of generators on precisely that domain. -/
 theorem spectrum_enumeration :
     ∃ (k : Set I → Cardinal.{u}) (b : Set I → Set I),
       (∀ θ, Possible a θ ↔ θ ∈ range k) ∧
-      ∀ S, Generates a (k S) (b S) ∧ ¬ (belowIdeal a (k S)).Small (b S) := by
+      ∀ S, Generates a (k S) (b S) ∧ ¬ (belowIdeal a (k S)).Small (· ∈ b S) := by
   classical
   let i := Classical.choice (inferInstance : Nonempty I)
   let k := fun S => if h : ∃ θ, Jump a S θ then Classical.choose h else a i

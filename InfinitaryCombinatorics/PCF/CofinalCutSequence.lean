@@ -66,7 +66,7 @@ theorem cofinal_cut_sequence (hL : L.IsSingular) (hr : ρ < L)
     have hei : i ∈ StrictLimitPoints (univ : Set (Point L.ord.cof)) := by
       refine ⟨not_isMin_iff.mp hi.not_isMin,?_⟩
       intro j hj
-      obtain ⟨t,ht,hjt⟩ := hi.lt_iff_exists_lt.mp hj
+      obtain ⟨t,hjt,ht⟩ := hi.lt_iff_exists_lt.mp hj
       exact ⟨t,trivial,hjt,ht⟩
     rw [show c i = d i from if_pos hi,hcont _ hei] at hξ
     by_contra! h

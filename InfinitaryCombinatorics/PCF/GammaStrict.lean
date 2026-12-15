@@ -69,7 +69,7 @@ theorem possible_restrict_iff (hr : ∀ i, (a i).IsRegular) (S : Set I) :
     obtain rfl := unique_tcf _ (tcf_of_scale _ hρ ((t.withLargerIdeal U hl).toScale hu.isProper)) ht
     exact ⟨_,hV,fun hn => hu.isProper (U.subset_small hn fun i _ => i.property),h⟩
   · rintro ⟨U,hu,hn,ht⟩
-    have he := (hu.small_or_compl_small S).resolve_left hn
+    have he := (hu.small_or_compl_small (· ∈ S)).resolve_left hn
     have hv := hu.restrictAlong (Subtype.val : S → I) Subtype.val_injective
       (U.eventually_mono he fun i hi => ⟨⟨i,hi⟩,rfl⟩)
     obtain ⟨ρ,hρ,h⟩ := ultra_tcf_indexed hr hu
@@ -83,7 +83,7 @@ on *every* generator at τ. -/
 theorem Generates.eventually_of_tcf {S : Set I} (hg : Generates a τ S)
     (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i)
     (ht : τ.IsRegular) (h : HasTrueCofinality (frame a J) (length τ)) :
-    J.Eventually S := by
+    J.Eventually (· ∈ S) := by
   by_contra hn
   obtain ⟨U,hu,hl,he⟩ := (SetIdeal.positive_iff_ultra J Sᶜ).mp hn
   obtain ⟨s⟩ := strict_scale_of_tcf hr h ht
@@ -115,7 +115,7 @@ noncomputable def ppGammaStrict (μ θ σ : Cardinal.{u}) : Cardinal.{u} :=
 /-- Restriction to a large set preserves both properness and the same true cofinality. -/
 theorem restrict_tcf (hr : ∀ i, (a i).IsRegular) (hj : J.IsProper)
     (ht : τ.IsRegular) (h : HasTrueCofinality (frame a J) (length τ))
-    {S : Set I} (he : J.Eventually S) :
+    {S : Set I} (he : J.Eventually (· ∈ S)) :
     (J.restrictAlong (Subtype.val : S → I)).IsProper ∧
     HasTrueCofinality (frame (fun i : S => a i.val)
       (J.restrictAlong (Subtype.val : S → I))) (length τ) := by
@@ -140,7 +140,7 @@ private theorem restrict_tails (h : ∀ ρ < μ, J.Eventually fun i => ρ < a i)
 replaced by an ultrafilter. -/
 theorem exists_maximal_support (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i)
     (hj : J.IsProper) (ht : τ.IsRegular) (h : HasTrueCofinality (frame a J) (length τ)) :
-    ∃ S : Set I, J.Eventually S ∧ Generates a τ S ∧
+    ∃ S : Set I, J.Eventually (· ∈ S) ∧ Generates a τ S ∧
       IsGreatest {ν | Possible (fun i : S => a i.val) ν} τ := by
   obtain ⟨S,hS⟩ := progressive_generator hr hp (possible_of_tcf hr hj ht h)
   have he := hS.eventually_of_tcf hr hp ht h
@@ -151,7 +151,7 @@ theorem GammaRep.representable (h : GammaRep μ ρ σ τ) (hm : μ.IsSingular)
     (hρ : ρ < θ) (hμ : ρ < μ) : GammaRepresentable μ θ σ τ := by
   obtain ⟨ht,I,a,J,hi,hin,hr,hb,hj,hc,he,h⟩ := h
   let T := {i | #I < a i}
-  have hT : J.Eventually T := he _ (hi.trans_lt hμ)
+  have hT : J.Eventually (· ∈ T) := he _ (hi.trans_lt hμ)
   let b (i : T) := a i.val
   have hr' : ∀ i, (b i).IsRegular := fun i => hr i.val
   have hp : ∀ i, #T < b i := fun i => (mk_subtype_le _).trans_lt i.property

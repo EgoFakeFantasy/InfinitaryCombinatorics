@@ -68,7 +68,7 @@ theorem ImageCofinal.lower (h : ImageCofinal A a σ D)
   obtain ⟨t,ht'⟩ := strict_bound hτ hlt b
   obtain ⟨F,hF,hx⟩ := h J hj hc he (s.seq t)
   let g : Section a := s.seq t
-  have small (d : D) : J.Small {i | g i < d.val i} := by
+  have small (d : D) : J.Small (fun i => g i < d.val i) := by
     have hle := (frame a J).eventuallyLe_trans (hb d) (s.eventuallyLe_of_lt (ht' d))
     exact J.subset_small hle fun _ hi h' => hi.not_ge h'
   apply hj
@@ -94,9 +94,9 @@ theorem imageCofinal_iff (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i)
   · have hM : ℵ₀ ≤ M := by
       obtain ⟨J,hj,hc,p,he⟩ := hall
       obtain ⟨T,ν,_,hT,hν,_,⟨s⟩⟩ := local_pcf hr hp (S := univ) (J := J) hj
-      have ht := (J.localize_isProper_iff T).mpr hT
+      have ht := (J.localize_isProper_iff (· ∈ T)).mpr hT
       exact hν.aleph0_le.trans (hb _ ⟨hν,_,ht,complete_localize hc T,
-        ⟨p,fun _ hh => J.le_localize T _ (he _ hh)⟩,tcf_of_scale a hν (s.toScale ht)⟩)
+        ⟨p,fun _ hh => J.le_localize (· ∈ T) _ (he _ hh)⟩,tcf_of_scale a hν (s.toScale ht)⟩)
     obtain ⟨D,hD,hco⟩ := bounded_universal hr hp hM
     refine ⟨D,hD,fun J _ hc he g => ?_⟩
     let p (d : D) (i : I) := g i < d.val i
@@ -111,10 +111,10 @@ theorem imageCofinal_iff (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i)
       intro i hi
       exact by_contra fun hn => hi fun ht' => (hn ht').elim
     obtain ⟨T,ν,_,hT,hν,_,⟨s⟩⟩ := local_pcf hr hp (S := univ) (J := K) hk
-    have ht := (K.localize_isProper_iff T).mpr hT
+    have ht := (K.localize_isProper_iff (· ∈ T)).mpr hT
     obtain ⟨q,hq⟩ := he
     have hm := hb _ ⟨hν,_,ht,complete_localize (residual_complete hc hs p) T,
-      ⟨q,fun _ hh => K.le_localize T _ (hle _ (hq _ hh))⟩,tcf_of_scale a hν (s.toScale ht)⟩
+      ⟨q,fun _ hh => K.le_localize (· ∈ T) _ (hle _ (hq _ hh))⟩,tcf_of_scale a hν (s.toScale ht)⟩
     obtain ⟨U,hu,hl⟩ := exists_ultrafilterDual_ideal_extending _ ht
     have hU := tcf_of_scale a hν ((s.withLargerIdeal U hl).toScale hu.isProper)
     have ex (i : I) : ∃ x : Point (a i), g i < x := by
@@ -123,7 +123,7 @@ theorem imageCofinal_iff (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i)
     choose w hw using ex
     obtain ⟨d,hd⟩ := hco U hu ν hm hU w
     apply hu.not_small_and_compl_small (p d)
-    refine ⟨hl _ (K.le_localize T _ ?_),U.eventually_mono hd (fun i hi => (hw i).trans_le hi)⟩
+    refine ⟨hl _ (K.le_localize (· ∈ T) _ ?_),U.eventually_mono hd (fun i hi => (hw i).trans_le hi)⟩
     exact ⟨{d},(mk_singleton _).trans_lt (one_lt_aleph0.trans_le hs.aleph0_le),
       J.eventually_of_forall fun _ hi => ⟨d,mem_singleton _,hi⟩⟩
   refine ⟨∅,by simp,fun J hj hc he => ?_⟩

@@ -115,7 +115,7 @@ private theorem forbidden_small {s : Finset ℕ} {R : Set (Finset ℕ)}
     (hr : Rejects J R s (after x s)) :
     J.Small (· ∈ {i ∈ after x s | Accepts R (insert i s) (after x (insert i s))}) := by
   by_contra hp
-  apply hr _ (fun _ h => h.1) hp
+  apply hr {i ∈ after x s | Accepts R (insert i s) (after x (insert i s))} (fun _ h => h.1) hp
   intro z hz hinf
   let i := sInf z
   have hi : i ∈ z := Nat.sInf_mem hinf.nonempty

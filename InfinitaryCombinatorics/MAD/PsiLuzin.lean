@@ -96,8 +96,8 @@ theorem antiLuzin (X : Set Real) : AntiLuzin (family X) := by
   have ns : ¬ S.Countable := fun c => u (by rw [← image_preimage_eq_of_subset hr]; exact c.image _)
   obtain ⟨n,p,q⟩ := split_bit ns
   let D := {m | ∃ x : Real, x n = false ∧ ∃ k > n, code x k = m}
-  refine ⟨_,image_subset_iff.mpr (fun _ m => m.1),unc p,
-    _,image_subset_iff.mpr (fun _ m => m.1),unc q,D,?_,?_⟩
+  refine ⟨row '' {x ∈ S | x n = false},image_subset_iff.mpr (fun _ m => m.1),unc p,
+    row '' {x ∈ S | x n = true},image_subset_iff.mpr (fun _ m => m.1),unc q,D,?_,?_⟩
   · rintro _ ⟨x,⟨_,hx⟩,rfl⟩
     apply ((finite_le_nat n).image (code x)).subset
     rintro _ ⟨⟨k,rfl⟩,hk⟩

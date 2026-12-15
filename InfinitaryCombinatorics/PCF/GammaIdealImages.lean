@@ -18,7 +18,7 @@ variable {I Y : Type u} {a : I → Cardinal.{u}} {J : Ideal I}
 
 /-- Small support is exactly extension of an image of the least ideal. -/
 theorem extendsImage_empty_iff (hj : J.IsProper) :
-    ExtendsImage (Ideal.emptyOnly Y) J ↔ ∃ S : Set I, #S ≤ #Y ∧ J.Eventually S := by
+    ExtendsImage (Ideal.emptyOnly Y) J ↔ ∃ S : Set I, #S ≤ #Y ∧ J.Eventually (· ∈ S) := by
   constructor
   · rintro ⟨p,hp⟩
     exact ⟨range p,mk_range_le,hp _ (fun y h => h (mem_range_self y))⟩
@@ -82,10 +82,10 @@ theorem imageCofinal_empty_iff (hr : ∀ i, (a i).IsRegular) (hs : 0 < σ) :
   constructor
   · intro h g S hS
     by_cases hn : S.Nonempty
-    · let K := (Ideal.emptyOnly I).localize S
+    · let K := (Ideal.emptyOnly I).localize S.Mem
       have hk : K.IsProper := (Ideal.localize_isProper_iff _ _).mpr
         fun he => he hn.choose hn.choose_spec
-      have hv : K.Eventually S := fun _ h => h.1 h.2
+      have hv : K.Eventually (· ∈ S) := fun _ h => h.1 h.2
       obtain ⟨F,hF,hf⟩ := h K hk (complete_localize (complete_emptyOnly I σ) S)
         ((extendsImage_empty_iff hk).mpr ⟨S,hS,hv⟩) g
       refine ⟨F,hF,fun i hi => ?_⟩

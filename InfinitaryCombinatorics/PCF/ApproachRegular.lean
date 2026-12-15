@@ -132,7 +132,8 @@ theorem approachable_below_regular (hm : μ.IsRegular) (hu : ℵ₀ < μ) :
     simp only [mk_prod,Cardinal.lift_id,Point,mk_ord_toType,mul_eq_self hm.aleph0_le,le_refl]
   obtain ⟨A,hA,D,hD,he⟩ := early_rows hm.aleph0_le hj
     (fun y j => rowTrace (B y j.1) (P j.2))
-    (fun y j => (mk_le_mk_of_subset (fun _ hx => hx.1)).trans_lt (hB y j.1).2)
+    (fun y j => (mk_le_mk_of_subset (show rowTrace (B y j.1) (P j.2) ⊆ B y j.1 from
+      fun _ hx => hx.1)).trans_lt (hB y j.1).2)
   refine ⟨A,hA,D,hD,fun z hz hl hc => ?_⟩
   obtain ⟨C,hC,h'⟩ := h z hc
   obtain ⟨i,hi⟩ := PcfProject.isClub_nonempty hC

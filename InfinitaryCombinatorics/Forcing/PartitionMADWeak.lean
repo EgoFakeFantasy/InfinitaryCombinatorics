@@ -68,12 +68,12 @@ theorem grow_rows (h : ¬ InIdeal p.family X) :
     ((le_aleph0_iff_set_countable.mpr p.count).trans_lt
       (aleph0_lt_boundingNumber.trans_le boundingNumber_le_almostDisjointnessNumber))
   obtain ⟨a,sa,ha,tr⟩ := simple_rows hb p.parts p.countParts
-  let u := Nat.nth a
-  have hu : Function.Injective u := (Nat.nth_strictMono (p := a) ha).injective
+  let u := Nat.nth a.Mem
+  have hu : Function.Injective u := (Nat.nth_strictMono (p := a.Mem) ha).injective
   let A (i : ℕ) := range fun j => u (Nat.pair i j)
   have sub (i) : A i ⊆ a := by
     rintro _ ⟨j,rfl⟩
-    exact Nat.nth_mem_of_infinite (p := a) ha _
+    exact Nat.nth_mem_of_infinite (p := a.Mem) ha _
   have inf (i) : (A i).Infinite := infinite_range_of_injective
     (fun _ _ e => (Nat.pair_eq_pair.mp (hu e)).2)
   have dis : Pairwise fun i j => Disjoint (A i) (A j) := by
