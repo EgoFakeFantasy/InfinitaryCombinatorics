@@ -64,7 +64,10 @@ for module in SupportBound NamedStep RealTrace Reading CountableSupport CohenChe
     SplitHull SplitSelectors SplitOptions SplitColours \
     SplitAdvance UniformSplit QuotientSelection QuotientStep \
     SplitMaster SplitInvariant SplitInterval SplitZero \
-    SplitStart SplitThread SplitPreservation; do
+    SplitStart SplitThread SplitPreservation \
+    BaseSplice BaseLive BaseCommit BaseInvariant \
+    BaseRefine BaseAdvance BaseStart BaseThread \
+    BasePreservation AllGenerics MillerAllBases MillerReapingValues; do
   lean -o "$out/$module.olean" "$module.lean"
 done
 lean Audit.lean

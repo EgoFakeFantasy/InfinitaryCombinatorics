@@ -229,9 +229,9 @@ Under CH, `Mathias.omega_two_reaping` gives 𝔟 = 𝔰 = 𝔡 = 𝔯 = 𝔠 = �
 
 [UnboundedLimit](UnboundedLimit.lean) 证明旧函数间最终支配关系的绝对性。在地模型共尾性不可数的极限，地模型族保持无界当且仅当它在共尾多个较早阶段保持无界。[MillerCuts](MillerCuts.lean) 将检验归约到 α + ω 形式的截段。
 
-Under ground CH, `Miller.prefix_values` proves 𝔟 = 𝔰 = 𝔯 = 𝔡 = 𝔠 = ℵ₁ at **every** stage β < ω₂, including countable-cofinality limits. It computes witnesses in each prefix from properness and the dense basis. At ω₂ we have 𝔡 = 𝔠 = ℵ₂. The argument for small 𝔟, 𝔰 and 𝔯 there still needs witnesses that survive across stages.
+Under ground CH, `Miller.prefix_values` proves 𝔟 = 𝔰 = 𝔯 = 𝔡 = 𝔠 = ℵ₁ at **every** stage β < ω₂, including countable-cofinality limits. It computes witnesses in each prefix from properness and the dense basis. At ω₂ we have 𝔡 = 𝔠 = ℵ₂. For 𝔟 and 𝔯 at ω₂ see [MillerReapingValues](MillerReapingValues.lean) below.
 
-地模型满足 CH 时，`Miller.prefix_values` 证明**每个** β < ω₂ 的阶段都有 𝔟 = 𝔰 = 𝔯 = 𝔡 = 𝔠 = ℵ₁，包括共尾性可数的极限。证明通过 proper 性与稠密基，在各截段内分别取得见证。在 ω₂ 处已知 𝔡 = 𝔠 = ℵ₂。要在该处得到小的 𝔟、𝔰、𝔯，仍需证明见证族能跨阶段保持。
+地模型满足 CH 时，`Miller.prefix_values` 证明**每个** β < ω₂ 的阶段都有 𝔟 = 𝔰 = 𝔯 = 𝔡 = 𝔠 = ℵ₁，包括共尾性可数的极限。证明通过 proper 性与稠密基，在各截段内分别取得见证。在 ω₂ 处已知 𝔡 = 𝔠 = ℵ₂。ω₂ 处 𝔟 与 𝔯 的计算见下文 [MillerReapingValues](MillerReapingValues.lean)。
 
 ## Simultaneous splitting / 同时分裂
 
@@ -257,9 +257,9 @@ Under ground CH, `Miller.prefix_values` proves 𝔟 = 𝔰 = 𝔯 = 𝔡 = 𝔠 
 
 ## A ground P-point under CH / CH 下的地模型 P 点
 
-[CountableTower](CountableTower.lean) constructs an infinite pseudointersection for a countable chain modulo finite. [CHTower](CHTower.lean) uses YesMetaZFC’s internal recursion to decide an enumeration of all reals along ω₁. [CHPPoint](CHPPoint.lean) bounds the indices of every countable subfamily by regularity. The upward closure modulo finite gives the required base. [PPointSentence](PPointSentence.lean) proves the membership-language implication `Values.derives_chBase` in Project ZFC. This supplies the initial base for Miller preservation. Preservation at limits of countable cofinality remains open in this development.
+[CountableTower](CountableTower.lean) constructs an infinite pseudointersection for a countable chain modulo finite. [CHTower](CHTower.lean) uses YesMetaZFC’s internal recursion to decide an enumeration of all reals along ω₁. [CHPPoint](CHPPoint.lean) bounds the indices of every countable subfamily by regularity. The upward closure modulo finite gives the required base. [PPointSentence](PPointSentence.lean) proves the membership-language implication `Values.derives_chBase` in Project ZFC. This supplies the initial base for Miller preservation. See [MillerAllBases](MillerAllBases.lean) for preservation at arbitrary length.
 
-[CountableTower](CountableTower.lean) 为模有限可数链构造无限伪交。[CHTower](CHTower.lean) 用 YesMetaZFC 的内部递归沿 ω₁ 依次判定枚举中的每个实数。[CHPPoint](CHPPoint.lean) 用正则性给出每个可数子族的指标上界，再取模有限向上闭包得到所需的基。[PPointSentence](PPointSentence.lean) 在 Project ZFC 中证明了成员关系语言的蕴涵 `Values.derives_chBase`。这给出了 Miller 保持证明的初始基。可数共尾极限处的保持仍待证明。
+[CountableTower](CountableTower.lean) 为模有限可数链构造无限伪交。[CHTower](CHTower.lean) 用 YesMetaZFC 的内部递归沿 ω₁ 依次判定枚举中的每个实数。[CHPPoint](CHPPoint.lean) 用正则性给出每个可数子族的指标上界，再取模有限向上闭包得到所需的基。[PPointSentence](PPointSentence.lean) 在 Project ZFC 中证明了成员关系语言的蕴涵 `Values.derives_chBase`。这给出了 Miller 保持证明的初始基。任意长度的保持见 [MillerAllBases](MillerAllBases.lean)。
 
 ## Internal induction over prefixes / 前缀的内部归纳
 
@@ -295,7 +295,7 @@ Under ground CH, `Miller.prefix_values` proves 𝔟 = 𝔰 = 𝔯 = 𝔡 = 𝔠 
 
 [QuotientDenial](QuotientDenial.lean) expresses failure of one colour with a formula using the canonical generic name. [QuotientStability](QuotientStability.lean) uses the truth lemma and splicing to localize failure. The strengthening, initial cut and colour in `stabilize` precede the quantifiers over later cuts, generics preserving the base and stronger active conditions.
 
-[QuotientCandidates](QuotientCandidates.lean) uses YesMetaZFC’s internal finite powerset theorem to refine continuation sets simultaneously for every attainable positive request at each length. [QuotientAdvance](QuotientAdvance.lean) uses a diagonal member to choose a candidate deciding its initial segment past a prescribed index. For any stronger condition the remaining tail request suffices in the next quotient. The application to a master thread still needs a continuation relation from the next row, a suitable sequence in N[G], and fusion.
+[QuotientCandidates](QuotientCandidates.lean) uses YesMetaZFC’s internal finite powerset theorem to refine continuation sets simultaneously for every attainable positive request at each length. [QuotientAdvance](QuotientAdvance.lean) uses a diagonal member to choose a candidate deciding its initial segment past a prescribed index. For any stronger condition the remaining tail request suffices in the next quotient. The application to a master thread is in [BaseThread](BaseThread.lean).
 
 [QuotientDenial](QuotientDenial.lean) 用典范泛型名称写出一种颜色失败的公式。[QuotientStability](QuotientStability.lean) 用真值引理和拼接将失败固定在某个条件上。`stabilize` 先选定加强条件、起始阶段和颜色，再量化后续阶段、保持原基的泛型以及更强的商条件。
 
@@ -327,13 +327,13 @@ Under ground CH, `Miller.prefix_values` proves 𝔟 = 𝔰 = 𝔯 = 𝔡 = 𝔠 
 
 [RequestRecursion](RequestRecursion.lean) applies internal indexed choice to a definable invariant with an initial state and a successor operation. [RequestFusion](RequestFusion.lean) uses YesMetaZFC’s `row_pr_fuse_l` and `row_pr_total_l` at the successor of each request index. [RequestAcceptance](RequestAcceptance.lean) proves that the terminal generic meets each request. The request sets themselves need not be dense. [RequestObstruction](RequestObstruction.lean) transfers a counterexample to a generic through the fused condition over an externally countable ground.
 
-[SplitSerial](SplitSerial.lean) uses a single splitter across all scheduled rows and thresholds. [BaseSerial](BaseSerial.lean) handles both orientations of a stabilized decision table. [MillerSerialValues](MillerSerialValues.lean) is **conditional**. The two remaining premises require definable serial systems for the specific tasks in [SplitRequests](SplitRequests.lean) and [BaseRequests](BaseRequests.lean). The uniform local moves still have to be converted to names satisfying the proper iteration transition. The splitter must also be chosen and preserved through those transitions.
+[SplitSerial](SplitSerial.lean) uses a single splitter across all scheduled rows and thresholds. [BaseSerial](BaseSerial.lean) handles both orientations of a stabilized decision table. [MillerSerialValues](MillerSerialValues.lean) is **conditional**. The two premises require definable serial systems for the specific tasks in [SplitRequests](SplitRequests.lean) and [BaseRequests](BaseRequests.lean). The following sections discharge the base premise and reduce the splitting premise to an interval property.
 
 [UniformStart](UniformStart.lean) 在统一选择所用的同一个初等子模型中取得初始主条件和商力迫的标准名称。通过该主条件且保持原基的任意前缀泛型，都能实现所选 X 的每个有限请求。
 
 [RequestRecursion](RequestRecursion.lean) 从可定义的不变量、初态和单步延续性出发，在模型内使用带指标的选择定理。[RequestFusion](RequestFusion.lean) 对每个请求的后继指标调用 YesMetaZFC 的 `row_pr_fuse_l` 与 `row_pr_total_l`。[RequestAcceptance](RequestAcceptance.lean) 证明终端泛型满足每一项请求，请求集本身无需稠密。[RequestObstruction](RequestObstruction.lean) 在外部可数的地模型上将反例转移到通过融合条件的泛型。
 
-[SplitSerial](SplitSerial.lean) 对所有行及界使用同一个分裂集。[BaseSerial](BaseSerial.lean) 处理稳定后的两种颜色。[MillerSerialValues](MillerSerialValues.lean) 是**条件性结论**。尚需为 [SplitRequests](SplitRequests.lean) 与 [BaseRequests](BaseRequests.lean) 的具体任务构造可定义且逐步可延续的状态系统。统一的局部见证还需转化为满足 proper 迭代转移条件的名称，分裂集还需在这些转移之前选定并贯穿始终。
+[SplitSerial](SplitSerial.lean) 对所有行及界使用同一个分裂集。[BaseSerial](BaseSerial.lean) 处理稳定后的两种颜色。[MillerSerialValues](MillerSerialValues.lean) 是**条件性结论**。它要求为 [SplitRequests](SplitRequests.lean) 与 [BaseRequests](BaseRequests.lean) 的具体任务构造可定义且逐步可延续的状态系统。下文消除了基的前提，并把分裂前提归约到区间保持。
 
 ### Splitting over lifted hulls / 提升子模型中的分裂性
 
@@ -344,3 +344,13 @@ Under ground CH, `Miller.prefix_values` proves 𝔟 = 𝔰 = 𝔯 = 𝔡 = 𝔠 
 [SplitPreservation](SplitPreservation.lean) 证明外部可数地模型上的可数共尾极限保持判据。前提 `SplitPrefixes` 要求在端点**严格低于极限**的区间上，主加强能保持给定集合对提升子模型中所有无限实数的分裂性。可在选择子模型和分裂集之前指定可数个参数。Miller 迭代满足这项区间性质仍待证明。
 
 [UniformSplit](UniformSplit.lean) 选出统一的旧分裂集。[SplitOptions](SplitOptions.lean) 与 [SplitColours](SplitColours.lean) 将可选位置的无界集放入提升子模型，再在原子模型中取得商条件见证。[SplitAdvance](SplitAdvance.lean) 在第一种颜色的见证之下选第二种颜色。[QuotientSelection](QuotientSelection.lean) 对子模型外的请求使用最大值原理。[QuotientStep](QuotientStep.lean) 投影所选名称。[SplitMaster](SplitMaster.lean) 利用提升子模型的标准名称将保持性质内部化。[SplitStart](SplitStart.lean) 在第一个阶段建立初态，[SplitThread](SplitThread.lean) 构造请求融合所用的递归不变量。
+
+### P-point preservation and the long Miller model / P 点保持与长 Miller 模型
+
+[MillerAllBases](MillerAllBases.lean) proves `Miller.pbase_all` for an externally countable ZFC ground and every internal row of the countable-support Miller iteration. [AllGenerics](AllGenerics.lean) performs induction on the forcing decision at the greatest condition. This supplies the preservation hypothesis for **every** generic of each strict prefix. [BasePreservation](BasePreservation.lean) chooses a cofinal sequence starting above the stabilization cut. [BaseThread](BaseThread.lean) keeps one ground X through the internal recursion. [BaseCommit](BaseCommit.lean) splices the new prefix into the terminal condition, keeping earlier decisions and the possibility of future ones.
+
+Under ground CH and at the ground second uncountable cardinal, [MillerReapingValues](MillerReapingValues.lean) proves **b = r = ℵ₁ and d = c = ℵ₂** in the extension. This calculation uses no splitting hypothesis. It is a theorem about the internal generic extension, with both Hartogs successors identified. The value of s requires a separate argument.
+
+[MillerAllBases](MillerAllBases.lean) 的 `Miller.pbase_all` 对外部可数的 ZFC 地模型和可数支撑 Miller 迭代的任意内部阶段证明 P 点基的保持。[AllGenerics](AllGenerics.lean) 在地模型中对最大条件的力迫判断归纳，覆盖每个严格前缀的**所有**泛型。[BasePreservation](BasePreservation.lean) 选取从稳定阶段之后开始的共尾序列。[BaseThread](BaseThread.lean) 在内部递归中固定同一个地模型集合 X。[BaseCommit](BaseCommit.lean) 把新前缀拼入终端条件，保留已有决定和后续请求的可实现性。
+
+在地模型满足 CH、迭代长度取地模型的 ℵ₂ 时，[MillerReapingValues](MillerReapingValues.lean) 在内部泛型扩张中证明 **𝔟 = 𝔯 = ℵ₁，𝔡 = 𝔠 = ℵ₂**，同时识别两个 Hartogs 后继。该计算不依赖分裂保持。𝔰 的取值仍需单独证明。

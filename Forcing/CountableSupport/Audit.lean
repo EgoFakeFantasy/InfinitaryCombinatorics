@@ -35,6 +35,7 @@ import UniformMoves
 import UniformStart
 import MillerSerialValues
 import SplitPreservation
+import MillerReapingValues
 import Lean
 
 open InfinitaryCombinatorics.CountableSupport
@@ -285,6 +286,22 @@ open InfinitaryCombinatorics.CountableSupport
 #print axioms RowQuotient.split_serial
 #print axioms RowQuotient.split_steps_of_intervals
 #print axioms RowQuotient.omega_split_of_intervals
+#print axioms small_br
+#print axioms RowQuotient.splice_seed
+#print axioms RowQuotient.possible_splice
+#print axioms RowQuotient.live_of_generics
+#print axioms RowQuotient.possible_of_live
+#print axioms RowQuotient.commit_move
+#print axioms RowQuotient.base_invariant_law
+#print axioms RowQuotient.move_subset
+#print axioms RowQuotient.commit_request
+#print axioms RowQuotient.advance_base_state
+#print axioms RowQuotient.base_start
+#print axioms RowQuotient.base_serial
+#print axioms RowQuotient.base_steps
+#print axioms Miller.checked_all_induction
+#print axioms Miller.pbase_all
+#print axioms Miller.reaping_values
 #print axioms prefix_model
 #print axioms PrefixMap.factor
 #print axioms Reads.union_of_prefixes
