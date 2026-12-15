@@ -1549,6 +1549,15 @@ cof([μ]^{≤θ}, ⊆)≤L。这里不将逐个小支撑的谱界误充为全体
 - `GraphSum`、`PacketGraphSum`：在已选的水平超滤 U 上，给每站任意共尾高度集及逐站下界，存在可数多幅高度图 fₓ。每幅图在同一个 U 上给替代行的真实共尾度 bₓ；可数指标集上的一个外层超滤 V 给 tcf(∏ bₓ/V)=τ。这里 τ 是同一坏标，U 可以预先指定，水平集本身不必可数。没有声称任一单图的值就是 τ。
 - `PacketGraphWindow`、`PacketGraphClub`：能给所有图一个共同的逐站有限上界 G（对每幅图，U 几乎处处 fₓ(i)≤G(i)），当且仅当存在模 U 趋于无穷的自然数函数。序列长为 ω₁ 时自动成立。界可随站移动，图量词放在 U 外；不把它误读成全体站共用一个自然数上界，也不交换两层超滤。
 
+## Sh:805 2.7：任意预定水平邻域内的一幅同谱高度图
+
+对照 [Gitik–Schindler–Shelah，Theorem 2.7](https://shelah.logic.at/files/199386/805.pdf#page=10)。
+`FiniteRowClub.single_graph_of_failure` 是原正有限行前件加上 ω+1 结论失败的必要后果，并非对该失败的排除。
+
+- `FullGraphRefinement`、`FullGraphSpectrum`：在每个大小至少为 θ 的候选域上，先极小化全大小子域的最大谱，得到在每个全大小子域上仍实现的标签。至多 θ 个处方各保留 θ 多站，可同时改成互不相交的域；用 θ×θ=θ 的逐点递归，不假设 θ 正则。
+- `SingleGraphLimit`：在 U 大集合的最小基数 θ 上，同时沿 U 大集收缩及任意逐站高度下界增大来逼近目标。利用共同站域×自然数的大小仍为 θ，`smallOn_of_generator_limit` 把所需处方压到至多 θ 个。拼接后是一幅单值高度图。
+- `GraphGeneratorTransfer`、`SinglePacketGraph`、`SingleGraphClub`：对每个原水平见证 U、每个预定 U 大集合 Z 和 U 几乎处处共尾的任意高度约束 Hᵢ，有一个仍使 Z 大的水平超滤 W 和一幅图 g。ω+1 行、有限变行 g(i)+1 及其有限包替代行在同一 W 上的真共尾度均为原坏标 τ，且 g(i) 模 W 趋于无穷。W 可依赖 Z 和 H。这里不声称能固定 W=U，也不把变行改成固定正整数行。
+
 ## 尾序尺度
 
 [ScalePoints](../InfinitaryCombinatorics/PCF/ScalePoints.lean) 在同一 universe 内分开尺度长度 X、坐标 I 和正规基数族 a。这里的比较是最终逐点严格小于。尺度要求每个截面都被某项最终严格支配。通常取 I 为奇异基数 κ 的共尾度，X 为 κ⁺。定理逐一列出对这些参数用到的条件。

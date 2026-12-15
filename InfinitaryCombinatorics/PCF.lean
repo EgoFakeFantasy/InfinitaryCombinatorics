@@ -178,6 +178,12 @@ import InfinitaryCombinatorics.PCF.GraphSum
 import InfinitaryCombinatorics.PCF.PacketGraphSum
 import InfinitaryCombinatorics.PCF.PacketGraphWindow
 import InfinitaryCombinatorics.PCF.PacketGraphClub
+import InfinitaryCombinatorics.PCF.FullGraphRefinement
+import InfinitaryCombinatorics.PCF.FullGraphSpectrum
+import InfinitaryCombinatorics.PCF.SingleGraphLimit
+import InfinitaryCombinatorics.PCF.GraphGeneratorTransfer
+import InfinitaryCombinatorics.PCF.SinglePacketGraph
+import InfinitaryCombinatorics.PCF.SingleGraphClub
 import InfinitaryCombinatorics.PCF.GammaInaccessibility
 import InfinitaryCombinatorics.PCF.StrictCovPP
 import InfinitaryCombinatorics.PCF.StrictCoverSpectrum
