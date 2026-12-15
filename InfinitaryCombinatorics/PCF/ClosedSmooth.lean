@@ -112,15 +112,18 @@ theorem tight_club_envelope (hr : ∀ i, (a i).IsRegular) (hd : δ.IsRegular)
   rw [← eq]
   exact hc s i
 
-/-- For each pair of stages, a possible request is attached *before*
-forming the chain. There is a chain with a simultaneous least bound
-whose coordinates are read on the actual strict comparison sets of
-two stages, and whose cut clears that pair's request. -/
-theorem simultaneous_read (hr : ∀ i, (a i).IsRegular) (hd : δ.IsRegular)
+/-- Two earlier sections may specify a unary operation. For the two
+stages witnessing the readout, the continuous history is eventually
+closed under that operation at the cut. The operation is fixed as
+a function of the pair before the history is built. -/
+theorem simultaneous_read_with_history (hr : ∀ i, (a i).IsRegular) (hd : δ.IsRegular)
     (hu : ℵ₀ < δ) (hi : #I < δ) (hp : ∀ i, δ < a i)
     (s : ∀ j, PointwiseStrictScale (frame a (J j)) (length (a j))) :
-    ∃ e : ∀ j, Point (a j) → Section a, ∀ seed : Section a → Section a → Section a,
-      ∃ v w c : Section a, (∀ i, seed v w i < c i) ∧
+    ∃ e : ∀ j, Point (a j) → Section a, ∀ op : Section a → Section a → Section a → Section a,
+      ∃ v w c : Section a,
+        (∃ r : Point δ → Section a,
+          (∀ i, ContinuousCut (fun t => r t i) (c i)) ∧
+          ∃ t₀, ∀ t ≥ t₀, ∀ i, op v w (r t) i < c i) ∧
         (∀ j, LeastAt s j (c j) c) ∧
         (∀ j, (J j).Eventually fun i => v i < (s j).seq (w j) i) ∧
         ∀ j i, v i < (s j).seq (w j) i → e j (c j) i = c i := by
@@ -128,13 +131,15 @@ theorem simultaneous_read (hr : ∀ i, (a i).IsRegular) (hd : δ.IsRegular)
   letI := Cardinal.noMaxOrder hd.aleph0_le
   let row (j : I) : Point (a j) → Section a := (s j).seq
   choose e he using fun j => tight_club_envelope hr hd hu hi hp (row j)
-  refine ⟨e,fun seed => ?_⟩
+  refine ⟨e,fun op => ?_⟩
   choose rn hrank using fun v : Section a => fun j => (s j).cofinal v
   let rank : Section a → Section a := rn
   choose b hb using fun v : Section a => section_bound hr (fun i => hi.trans (hp i))
     (fun j => (s j).seq (v j))
-  choose d hd' using fun (t : Point δ) (z : Iio t → Section a) v =>
-    section_bound hr (fun i => (initial_small t).trans (hp i)) (fun y => seed (z y) v)
+  choose g hg using fun (t : Point δ) (z : Iio t → Section a) v w =>
+    section_bound hr (fun i => (initial_small t).trans (hp i)) (fun y => op (z y) v w)
+  choose d hd' using fun (t : Point δ) (z : Iio t → Section a) w =>
+    section_bound hr (fun i => (initial_small t).trans (hp i)) (fun y => g t z (z y) w)
   let F (t : Point δ) (z : Iio t → Section a) (v : Section a) (i : I) : Point (a i) :=
     max (rank v i) (max (b v i) (d t z v i))
   obtain ⟨r,c,hc,hstep⟩ := continuous_history hr hd hp F
@@ -167,9 +172,14 @@ theorem simultaneous_read (hr : ∀ i, (a i).IsRegular) (hd : δ.IsRegular)
   obtain ⟨u,hut⟩ := exists_gt t
   obtain ⟨z,hz,huz⟩ := hclub.isCofinal u
   have htz := hut.trans_le huz
-  refine ⟨r t,r z,c,fun i => ?_,least,fun j => ?_,fun j i h => ?_⟩
-  · exact (hd' z (fun x => r x.val) (r z) ⟨t,htz⟩ i).trans
-      ((le_max_right _ _).trans_lt ((le_max_right _ _).trans_lt (above z i)))
+  refine ⟨r t,r z,c,?_,least,fun j => ?_,fun j i h => ?_⟩
+  · obtain ⟨q,hq⟩ := exists_gt z
+    refine ⟨r,hc,q,fun y hy i => ?_⟩
+    have hzy := hq.trans_le hy
+    let a₀ : Iio y → Section a := fun x => r x.val
+    exact ((hg y a₀ (r z) (r y) ⟨t,htz.trans hzy⟩ i).trans
+      (hd' y a₀ (r y) ⟨z,hzy⟩ i)).trans
+        ((le_max_right _ _).trans_lt ((le_max_right _ _).trans_lt (above y i)))
   · have hrz : rank (r t) j < r z j := (le_max_left _ _).trans_lt (hstep t z htz j)
     apply (J j).eventually_mono
       ((J j).eventually_and (hrank (r t) j) ((s j).increasing hrz))
@@ -177,6 +187,23 @@ theorem simultaneous_read (hr : ∀ i, (a i).IsRegular) (hd : δ.IsRegular)
       (lt_of_le_not_ge h.2.1 h.2.2)
   · refine le_antisymm ((he j _ _ (hc j)).2 c (below j) i) (le_of_not_gt fun hn => ?_)
     exact (hcatch j t (ht j).le i hn).not_ge (h.trans (hlt j z (mem_iInter.mp hz j) i)).le
+
+/-- For each pair of stages, a possible request is attached *before*
+forming the chain. There is a chain with a simultaneous least bound
+whose coordinates are read on the actual strict comparison sets of
+two stages, and whose cut clears that pair's request. -/
+theorem simultaneous_read (hr : ∀ i, (a i).IsRegular) (hd : δ.IsRegular)
+    (hu : ℵ₀ < δ) (hi : #I < δ) (hp : ∀ i, δ < a i)
+    (s : ∀ j, PointwiseStrictScale (frame a (J j)) (length (a j))) :
+    ∃ e : ∀ j, Point (a j) → Section a, ∀ seed : Section a → Section a → Section a,
+      ∃ v w c : Section a, (∀ i, seed v w i < c i) ∧
+        (∀ j, LeastAt s j (c j) c) ∧
+        (∀ j, (J j).Eventually fun i => v i < (s j).seq (w j) i) ∧
+        ∀ j i, v i < (s j).seq (w j) i → e j (c j) i = c i := by
+  obtain ⟨e,he⟩ := simultaneous_read_with_history hr hd hu hi hp s
+  refine ⟨e,fun seed => ?_⟩
+  obtain ⟨v,w,c,⟨_,_,t,ht⟩,h⟩ := he (fun v w _ => seed v w)
+  exact ⟨v,w,c,ht t le_rfl,h⟩
 
 /-- Simultaneously closed and smooth generators above any uncountable
 regular cut strictly separating the index size from the factors. -/

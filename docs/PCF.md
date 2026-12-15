@@ -1198,6 +1198,305 @@ cof([μ]^{≤θ}, ⊆)≤L。这里不将逐个小支撑的谱界误充为全体
 
 `stationary_high_rows` 在驻集的非零极限截点上同时固定有限高行的宽度和所有低标签的共同早期界。低标签在奇异截点严格以下，因为标签正则；宽度可以为零。只需各个单行有限，其长度不必先有统一上界。
 
+### 大伪幂点的非驻性
+
+`ExceptionalPseudopowers.lean` 中 `gitik_schindler_shelah_2_6` 证明 [Gitik–Schindler–Shelah，定理 2.6](https://shelah.logic.at/files/199386/805.pdf#page=9)。设 κ 奇异，δ=cf κ>ω，κᵢ>δ 严增连续且共尾，并且低于 κ 而高于某个 ξ₀ 的奇异 η 均满足 pp(η)<κ。若 S⊆δ 上处处 pp(κᵢ)>κᵢ⁺，并且对每个 i∈S∩acc(S) 及每个定义在**整个** S∩i 上、取正则值 κⱼ<λⱼ≤pp(κⱼ) 的选择函数，集合 {λⱼ:j∈S∩i} 的最大可能共尾度均为 κᵢ⁺，则 S 非驻。集合版允许选其值域的任意无重复枚举，不将重复坐标当成独立的谱假设。
+
+加强版 `exceptional_pp_nonstationary` 只检查 cf η≤δ 的较低奇异点，且只需选择函数的谱上界，不要求取到。证明同时选择高伪幂探针，截去固定界以下的坐标，在 club 上为同一乘积取得 pp 界，再按驻集退压后的等宽有限行，把某一截点的双后继见证转移到早期选择函数中，违背后继上界。论证不使用内模型假设，也没有为任意连续列预设全局生成元系统。
+
+### 正规乘积上的有限后继转移
+
+`StationarySuccessorTransfer.lean` 证明 [Gitik–Schindler–Shelah，定理 2.8](https://shelah.logic.at/files/199386/805.pdf#page=12) 所用的正规谱上界。设 δ 是不可数正则基数，δ<μ，μ 奇异，kᵢ<μ 在非零极限指标处从下连续，dᵢ<μ 正则、模 δ 上包含所有非驻集的真正规理想 K 趋于 μ。若模 K 有 dᵢ≤kᵢ⁺ⁿ，则同一商乘积的真共尾度至多 μ⁺ⁿ。n=0 时条件不可能同时满足。
+
+`IsNormalIdeal.above_cut` 用正规对角化跨过给定连续切点；`tcf_disagreement` 在同一理想上由两个不同真共尾度推出两行在几乎处处不同。于是 `IsNormalIdeal.tcf_le_finStep` 每步插入较低的真共尾度，严格降低相应行的后继高度。不假设纤维外的坐标大小界，不要求伪幂界。
+
+### 驻集上的有限后继命中
+
+`FiniteNormalCover.lean` 由 `least_cofinality_extension` 给出任意真理想之上所见最小超滤共尾度的一次局部化表示。对不可数正则 δ<奇异 μ，在正规谱上界的条件下，若每个正则因子大于 δ，则任一驻集限制上的普通谱均命中 (μ,μ⁺ⁿ]。相应地，在更大的 progressive 乘积中，覆盖这 n 个标签的同一组生成元至少逐点覆盖一条 club 上的因子。这是 [Gitik–Schindler–Shelah，定理 2.8](https://shelah.logic.at/files/199386/805.pdf#page=12) 所需的普通谱步骤，不把超滤假作正规。
+
+### 在同一乘积中放入全部有限后继探针
+
+`FiniteSuccessorProbes.lean` 在 μ 奇异、δ=cf μ 且 μ⁺ⁿ≤pp(μ) 时，用至多 δ 个坐标同时容纳所有全局标签 μ⁺ʲ、所有局部行 max(δ,kᵢ)⁺ʲ（1≤j≤n），以及每个全局标签在 μ 以下任一尾段的真实谱见证。前缀的截断是为了保住 progressive 条件。这里采用 [Gitik–Schindler–Shelah，定理 2.8](https://shelah.logic.at/files/199386/805.pdf#page=12) 的加点思路，但显式加入表示：只有孤立的全局标签本身不能充当下方共尾的见证。
+
+### 生成元差层
+
+`GeneratorBands.lean` 对有限严格递增谱标签，取当前生成元扣去所有更早的生成元。这些差层两两不交，但不要求原生成元互不相交。每个支持当前标签的集合都命中当前差层；由同一组生成元的光滑性与闭性，差层在原坐标内仍闭。标签是 μ 的前 n 个后继时，差层的任意子集在 μ 以上至多有当前标签。参见 [Gitik–Schindler–Shelah，定理 2.8](https://shelah.logic.at/files/199386/805.pdf#page=12)。
+
+### 同一条 club 上对齐全部后继层
+
+`SimultaneousCuts.lean` 把 [Gitik–Schindler–Shelah，定理 2.8](https://shelah.logic.at/files/199386/805.pdf#page=12) 的有限匹配写成三角排列。每个局部后继行在 club 上落入不高于本层的某个全局生成元。同时，每个全局差层在 club 上从下共尾于相应奇异切点，因此由该处 pp 的上界和闭性，捕获至少一个局部后继标签。不交性给单射，三角性迫使有限排列逐点不动。全程只需下方参与切点的 pp **上界**。
+
+### 奇异基数前有限个后继上的精确单点谱
+
+`FiniteTransfer.lean` 的 `gitik_schindler_shelah_2_8` 证明 [Gitik–Schindler–Shelah，定理 2.8](https://shelah.logic.at/files/199386/805.pdf#page=12)：设 μ 奇异、δ=cf μ>ω，kᵢ 严增连续且在 μ 中共尾。若对某个有限 n≥1 有 pp(μ)=μ⁺ⁿ 且每个 i 上 pp(kᵢ)=kᵢ⁺ⁿ，则有**同一条 club C⊆δ**，对所有 1≤j≤n 同时满足 pcf({kᵢ⁺ʲ:i∈C})∖μ={μ⁺ʲ}。
+
+`finite_successor_club` 只需 μ⁺ⁿ≤pp(μ) 和 δ<kᵢ 的奇异点处 pp(kᵢ)≤kᵢ⁺ⁿ。对 C 的任意共尾子集 D，结论照样成立，并且每一行均严格递增，确实枚举无重复值域。判别上界用同一乘积的差层；证明取到则从共尾于 μ 的**实际行**重新抽出见证，不假设原坐标集合已对 PCF 闭。
+
+### 两个历史参数选出的附加生成元
+
+`simultaneous_read_with_history` 保持两阶段读出不变，但允许这两点确定一个操作，要求同一连续历史在末端对其封闭。
+旧的 `simultaneous_read` 仍保留原签名。对额外谱标签 τ，`cut_extension_request` 为每个 τ-读数选一个匹配的截口，再对这 τ 个代表模 J<τ⁺ 取界。实际截口与被选代表的一致集是闭生成元，而且包含其中每个原坐标所决定的所有坐标。
+`all_cut_extensions_request` 只选一个假想的失败标签作为请求，不把整个 pcf(a) 当成小指标族。
+参见 [Jech，定理 9.5](https://personal.science.psu.edu/txj1/preprints/singular.pdf#page=17) 的原坐标隶属版本。
+
+### 整套标签共用相同的原坐标生成元
+
+`JechSystem` 对所有同宇宙基数取生成元，谱外取空；每个支集闭，且 i ∈ B(τ) 推出 B(aᵢ) ⊆ B(τ)，不要求 τ 是原坐标。
+`jech_above` 当指标大小与最小因子之间有一个不可数正则切点时构造整套见证。候选阶段的每一对只需针对一个假想失败标签提出请求，
+从而不要求 pcf(a) 渐进。这里按 [Jech，定理 9.5](https://personal.science.psu.edu/txj1/preprints/singular.pdf#page=17) 的原坐标隶属关系要求传递性，
+不将任意外部标签属于 pcf(B(τ)) 的情形混进来。
+
+### 任意渐进乘积上全标签的闭且传递生成元
+
+`jech_9_5` 证明 [Jech，《Singular cardinals and the PCF theory》定理 9.5](https://personal.science.psu.edu/txj1/preprints/singular.pdf#page=17) 的原坐标隶属版本。
+仅要求每个正则因子大于原指标集的势，可有重复。整套 B 按所有基数给出，在谱外为空，每个 B(τ) 都是闭生成元，且 i ∈ B(τ) ⇔ B(aᵢ) ⊆ B(τ)。
+不再需要对外部标签族的大小或低值的个数加假设；`full_closed_smooth` 允许选好 B 之后再传入任意标签族。
+本定理不等同于把任意外部 σ ∈ pcf(B(τ)) 都提升成 B(σ) ⊆ B(τ) 的 `SpectralSystem`。
+
+### 小内层标签同时检验全部外层生成元
+
+`jech_tests_finite_initial` 选出全标签的同一套闭且传递生成元。预定标签 bₓ 若在 B(τ) 的谱中，就有 B(bₓ) ⊆ B(τ)，对**所有** τ 同时成立，τ 不必是预定标签。
+要求不超过预定清单大小的因子值仅有限个，允许清单大小等于最小因子。`jech_tests_set` 只数不同标签，允许上一层的基数集合。
+这是 [Abraham–Magidor §6](https://www.winterschool.eu/files/3-Cardinal_Arithmetic.pdf#page=60) 的扩张方法与 [Jech 定理 9.5](https://personal.science.psu.edu/txj1/preprints/singular.pdf#page=17) 原隶属版本的应用，不把整个谱假定为渐进。
+
+### 支撑上的完备谱与外部生成元的局部交紧致性
+
+`local_generator_compactness` 在 S 的 σ 完备谱有一份可用的小清单时，**先**选出环境全谱的闭传递系统。之后每个约束可独立选任意少于 σ 个环境生成元作并，不限于那份清单。在 S 上，全部约束之交已经由少于 σ 个约束决定。
+`TestsLabels.trace` 将每个约束的迹还原为清单中的生成元之小并；`TestsLabels.compact_on` 复用限制乘积上的原交紧致性，交的迹仍有这一形式。
+σ 正则，且只限制不超过清单大小的因子值为有限种。例子在 σ = ℵ₀ 上从任意环境标签约束抽出有限多项。参见 [Abraham–Magidor §6](https://www.winterschool.eu/files/3-Cardinal_Arithmetic.pdf#page=60) 与 [Eisworth §2](https://arxiv.org/pdf/2101.12687#page=7)。
+
+### ω 次后继和闭生成元
+
+`omegaStep κ` 是 κ 的所有有限次后继的上确界。对 κ ≥ ℵ₀，它是可数共尾的奇异基数。
+`omegaStep_support`：若此极限上的 pp 取最小值，则任意无界的有限高度子列都保留整个后继标签。
+`SmoothOn.omegaStep_iff` 将 ω+1 标签属于给定闭生成元刻画为任意高的有限标签在其中出现；
+光滑性再给出尾段包含。对应 Gitik–Schindler–Shelah（Sh:805）2.7 的单列步骤，不包含从各列合成 club 的部分。
+
+### 早先行的谱与全局标签
+
+`OnSupport.first_cut` 在任意支撑上对低于终点的谱值找第一个可能实现它的截点。
+若该值不是坐标值，这个截点是支撑的严格聚点，原谱值由严格初段实现且不低于截点基数。
+`OnSupport.in_range_of_cuts` 只检查这些高于截点的值，便得到全局标签包含。
+这是 Gitik–Schindler–Shelah（Sh:805）§2 中局部到全局的方向；不反过来假设全局包含已经控制了每个初段。
+
+### 只知道一个奇异基数上的 pp 值时
+
+[MinimalPpTails](../InfinitaryCombinatorics/PCF/MinimalPpTails.lean)
+把全局 SSH 的乘积结论局部化。对指定奇异基数 μ，
+`minimal_pp_iff_all_tails` 证明 pp(μ)=μ⁺ 当且仅当每个大小小于 μ、由 μ 以下正则基数组成且模原真理想趋于 μ 的乘积，其真共尾数都是 μ⁺。
+`tcf_of_minimal_pp_on` 甚至只要求在一个理想对偶的大集上满足大小与因子上界。
+不假定较小奇异基数处的 pp 值；有界子乘积的谱仍可能需要另行分析。
+
+`gammaRepresentable_iff_of_minimal_pp` 给出所有 θ≤μ 的完整严格 Γ 谱：
+当 σ≤cf μ<θ 时恰为单点 {μ⁺}，否则为空。这给出
+[Shelah, Sh:E12, Note 6.12](https://shelah.logic.at/files/155919/E12.pdf#page=20)
+中宽度稳定现象的最小 pp 情形，不声称一般的幂次门槛。
+`support_family_of_minimal_pp` 为每个指定小支撑产生原乘积中的 μ⁺ 个截面，
+用于 [Sh:430, Claim 1.1](https://shelah.logic.at/files/95843/430.pdf#page=3)
+的局部支配步骤。此处各支撑的族尚可不同，也不把它当成覆盖数上界。
+
+### 支撑由尺度自身决定的局部支配
+
+[RowHulls](../InfinitaryCombinatorics/PCF/RowHulls.lean) 的 `rowHull`
+是包含种子、对一个二元表和给定行集闭合的最小集合，沿行集和种子的递增并连续。
+[FeedbackScale](../InfinitaryCombinatorics/PCF/FeedbackScale.lean)
+证明：μ 奇异且 pp(μ)=μ⁺ 时，任意 μ 以下正则因子的乘积都有一条模低标签严格递增的 μ⁺ 序列，
+可同时处理 μ⁺ 批、每批至多 μ 个小支撑。支撑可以依赖最终序列的有界初段，
+每批的初段界可以不同。对每个这样的实际支撑与每个截面，充分晚的每一行在支撑上
+按某个低标签截点严格支配它；截点仍可随行而变。
+`rowHull_scale` 把它应用于由序列自身生成的闭包，供
+[Shelah, Sh:430, Claim 1.1](https://shelah.logic.at/files/95843/430.pdf#page=3)
+的两闭包比较使用。未要求整个坐标域大小小于 μ，也不声称在整个大乘积上共尾。
+
+### 可逼近阶梯上的双闭包比较
+
+[RowCut](../InfinitaryCombinatorics/PCF/RowCut.lean) 的
+`common_rowCut` 从横向共尾数严格大于 cf μ 的多行局部截点中，
+找出一个小于 μ 的纵向共同截点；这里实用 ℵ₀<cf μ。
+[RowComparison](../InfinitaryCombinatorics/PCF/RowComparison.lean)
+的 `PrefixComparison.subset` 将共用正则锚点处的局部交错提升成完整左闭包包含于右闭包。
+[RowCapture](../InfinitaryCombinatorics/PCF/RowCapture.lean)
+的 `prefix_comparison_rows` 再从 pp(μ)=μ⁺ 构造满足此局部条件的**同一**行族。
+给定 θ<μ 和每个编码大小至多 θ 的表列，先选行再给任意大小至多 θ 的测试集；
+测试集决定一个 club，对 club 上每条有此表列编码的阶梯都作比较。
+这是 [Sh:430, Claim 1.1](https://shelah.logic.at/files/95843/430.pdf#page=3)
+中相应步骤的浅嵌入版本，不要求传递模型、幂集大小界或 μ 以下全局 SSH。
+
+### Sh:430, Claim 1.1：局部最小 pp 与单块覆盖
+
+[SingleBlockPp](../InfinitaryCombinatorics/PCF/SingleBlockPp.lean)
+给出 [Shelah, *Further cardinal arithmetic*, Claim 1.1, pp. 63–65](https://shelah.logic.at/files/95843/430.pdf#page=3)
+及其逆命题。对每个 μ 奇异、κ=cf μ>ℵ₀，
+
+`minimal_pp_iff_single_cover`：pp(μ)=μ⁺ 当且仅当 cov(μ, μ, κ⁺, 2)=μ⁺。
+
+这里第四个参数 **2** 指每次至多一块，块的大小是严格小于 μ；没有改成可数或有限块覆盖。
+通过在 θ⁺ 共尾数处应用驻集可逼近性（κ≤θ<μ），
+`all_single_blocks_of_minimal_pp` 构造同时包含每个大小严格小于 μ 的集合的 μ⁺ 块族。
+于是 `strictCov_of_minimal_pp` 覆盖所有 κ<τ≤μ、1<σ≤κ 的 cov(μ, μ, τ, σ)。
+这里只需 μ 一点的 pp 值；不处理 κ=ℵ₀，亦不宣称在 pp(μ)>μ⁺ 时得到一般等式。
+
+### 在同一生成元系统中反射小支撑上的尾共尾数
+
+[TailWitnesses](../InfinitaryCombinatorics/PCF/TailWitnesses.lean) 和
+[SpectrumSamples](../InfinitaryCombinatorics/PCF/SpectrumSamples.lean)
+记录见证某个真共尾数的同一理想：它在给定支撑上集中，含所有标签有界的初段，且为 σ 完备。
+每个标签选一份大小至多 θ 的见证，对其并取一次小覆盖。
+`generator_tail_of_representatives` 通过同一套具有内部标签测试的生成元，将这次覆盖提升到全域某个尾部。
+
+对奇异 μ 和正则 σ，若 σ≤cf μ≤θ<μ，且 Γ(θ⁺,σ) 表示谱可列在 θ 个位置，
+则 `gamma_iff_of_short_spectrum` 将每个更宽的 Γ 表示命题还原到该谱。
+包括可能取到的正则极限端点，表中可有重复或多余标签。
+无需 cov(θ,σ,σ,2)≤θ，也不要求整个 pcf 谱渐进。
+这是 [Shelah, Sh:E12, Note 6.12](https://shelah.logic.at/files/155919/E12.pdf#page=20)
+中改变宽度的生成元步骤，两个谱使用同一 σ。
+
+### Sh:E12, Note 6.12：普通 pp 的宽度稳定门槛
+
+[PpWidthStability](../InfinitaryCombinatorics/PCF/PpWidthStability.lean)
+证明 [Shelah, Sh:E12, Note 6.12，第一个蕴含](https://shelah.logic.at/files/155919/E12.pdf#page=20)。
+设 μ=ℵ_α 奇异、cf μ≤θ≤κ<μ。若 pp_θ(μ)<ℵ_{α+θ⁺}，
+则 `represented_iff_of_short_jump` 给出宽度上界 κ 和 θ 的每个表示命题等价；
+`ppAt_eq_of_short_jump` 得 pp_κ(μ)=pp_θ(μ)。
+这里 θ、κ 是可取等的定义域大小上界，θ⁺ 以初始序数加到 α 后，
+没有额外的强极限、正则宽度或小奇异基数假设。
+
+`gamma_iff_of_short_jump` 及 `ppGammaStrict_eq_of_short_jump` 还提供固定正则
+σ≤cf μ 时的同完备度 Γ 谱与上确界版本，亦不需额外的覆盖假设。
+这里没有把右侧换成无完备度限制的普通 pp，不宣称印文第二项的混合等式。
+
+### 完备度正规化：保留同一理想及其表示
+
+[CompletenessCut](../InfinitaryCombinatorics/PCF/CompletenessCut.lean)
+处理有限或奇异的完备度参数。若 σ 奇异，`complete_succ_of_singular` 将 σ 项并分成 cf σ 多个较短的并，
+所以同一理想对少于 σ 项的并封闭就等价于对少于 σ⁺ 项的并封闭。
+`completenessCut` 给出不小于 σ 的最小无穷正则基数，
+`complete_cut_iff`、`gammaRepresentable_cut_iff` 和 `gammaRep_cut_iff` 分别保证底层理想合同、严格表示谱、含端点的表示谱不变。
+由此在 `gamma_iff_of_short_jump_any` 中不要求 σ 正则。
+这是 [Sh:E12, Note 6.12](https://shelah.logic.at/files/155919/E12.pdf#page=20)
+同完备度 Γ 比较的参数处理，并未改变两边的完备度要求。
+
+### 生成元的共尾命中与截点传递
+
+[CofinalGenerators](../InfinitaryCombinatorics/PCF/CofinalGenerators.lean)
+在任意含 μ 以下共尾子列的支撑上，同时找到一个可能共尾数 ν（μ<ν≤pp(μ)）
+及仍在原支撑上共尾命中的 ν 生成元。若每个这样的标签都至少为 τ，
+而 pp(μ)≤τ，则 τ 在原支撑上出现，且 τ 生成元包含其 μ 下方的一个尾段。
+
+[GeneratorCutTransfer](../InfinitaryCombinatorics/PCF/GeneratorCutTransfer.lean)
+将这一判据用于全局谱。非坐标标签在首个支撑截点上的生成元必共尾命中；
+若在 S 的每个严格聚点 i，所有低于总终点且共尾命中的生成元标签都 ≥aᵢ，
+并且 pp(kᵢ)≤aᵢ，则 S 连同其严格聚点在总终点以下只产生原 a 序列中的标签。
+这里只需单个生成元系统，支撑可不闭，且不控制有界前段的整个谱。
+这是 [Gitik–Schindler–Shelah Sh:805, §2](https://shelah.logic.at/files/199386/805.pdf#page=11)
+的一个充分条件；局部 pp 上界是明确前提，不作为原文全局假设的自动推论。
+
+### 由全局有限行到 ω+1：驻集障碍和带截点上界的 club 定理
+
+目标是 [Gitik–Schindler–Shelah Sh:805 定理 2.7](https://shelah.logic.at/files/199386/805.pdf#page=11)。
+μ 奇异且不可数共尾，δ=cf μ，kᵢ 在 μ 下严格递增、连续、共尾且大于 δ。
+每个正有限 n 只假定有 club Cₙ，使 Cₙ 上第 n 行的谱中低于 μ 的值都属于第 n 行原序列。
+标签索引不必在 Cₙ 中。另假设每个 kᵢ 的 ω 次后继上的 pp 最小。
+
+[OmegaRowBound](../InfinitaryCombinatorics/PCF/OmegaRowBound.lean) 和
+[OmegaRowSelection](../InfinitaryCombinatorics/PCF/OmegaRowSelection.lean)
+把所有行放进同一套生成元。在任意给定 club 内选驻集 E，使竖向生成元的有限截点一致。
+对 E 的每个严格聚点 i，若低于 μ 的标签在 ω+1 行对应生成元共尾命中该截点，
+则此标签至少为 kᵢ 的 ω+1 次后继。`FiniteRowClub.stationary_lower` 不要求下方截点满足任何 pp 上界，
+也不把全局行谱包含改读为每个初段模有界理想的 tcf。
+
+[OmegaLimitClub](../InfinitaryCombinatorics/PCF/OmegaLimitClub.lean)
+的 `FiniteRowClub.stationary_large_of_failure` 表明：若 ω+1 行的 club 结论失败，
+则非零极限 i 中有驻集多个满足 pp(kᵢ)≥kᵢ 的 ω+2 次后继。
+`FiniteRowClub.omega_of_pp_cuts` 在额外的 club 截点界 pp(kᵢ)≤kᵢ 的 ω+1 次后继下给出所需全局包含。
+这是显式附加在 **kᵢ 本身** 的条件，未宣称其从 ω 次后继的假设自动推出，也未宣称无条件完成定理 2.7。
+
+### 有限行上的生成元包
+
+对应 Gitik–Schindler–Shelah [Sh:805，定理 2.7](https://shelah.logic.at/files/199386/805.pdf#page=11)
+的前段，独立应用 Shelah [Sh:E12，注 6.12](https://shelah.logic.at/files/155919/E12.pdf#page=20)
+的谱压缩。设第 n 行的坐标为 κⱼ 的第 n+1 个后继，κᵢ 为非零极限切点的奇异基数。
+
+- `regular_two_block_list` 列举开区间 (κ, κ^(+ω+ω)) 的全部正则标签；
+  `TailWitness.le_pp_of_two_blocks` 在 pp(κ) 严小于右端时，把任一宽度 < κ 的实际尾见证压到普通 pp(κ) 以内。无需 cf κ = ω。
+- `finite_level_of_row` 不要求标签来自原指标 i。若它在第 n 行全域值域内、
+  严格大于 κᵢ 且严格小于 (κᵢ^(+ω))^(+n+1)，则它是 κᵢ 的一个有限后继，高度至少 n+1。
+- `rowPacket_of_labels` 在同一数组生成元系中给出有限高度上界 r 与截点 ε < i：
+  ε < j < i 的相关第 n 行坐标分别落在 κᵢ 的某个第 m+1 个后继的生成元中，n ≤ m ≤ r。
+  m 可以随 j 变化；不要求一个固定生成元接住整段。
+- `rowPacket_of_pp` 由全局第 n 行谱纳入与 pp(κᵢ) < (κᵢ^(+ω))^(+n+1) 导出此包。
+  若 pp(κᵢ) < κᵢ^(+ω+ω)，例子在同一切点给出所有充分高的行的包。
+  本段没有假定也没有推出每个前缀模有界理想下的固定真共尾度，不是无附加条件的定理 2.7。
+
+### 第二个 ω 极限：从有限包到 ω+1 行
+
+对照 Gitik–Schindler–Shelah [Sh:805，定理 2.7](https://shelah.logic.at/files/199386/805.pdf#page=11)。
+前提中每一正有限行仅要求有一条 club，使行上小于 μ 的谱包含于该行全域值域；
+另假定每个 κᵢ^(+ω) 的 pp 取最小值。
+
+- `HighPackets.rows` 和 `RowPacket.reflect`：每个充分高的有限行在切点的 ω+1
+  生成元内含尾段。若中间切点的目标高度具有统一有限界，可以把有限多条尾段的截点一并越过。
+  这一点也适用于共尾度 ω 的终点，不需要交可数多个尾段。
+- `stationary_rowPacket` 对单行分别压低截点、固定目标高度界。
+  `highPackets_club` 只交这些驻集的极限点 club，得到较晚的 ω+1 生成元包含所有较早 ω+1 坐标。
+- `CofinalGeneratorBound.transfer_of_upper` 用实际初段谱上界取代整个 pp 上界；
+  `FiniteRowClub.omega_of_highPackets` 由此容许上下界使用不同的生成元系。
+- `FiniteRowClub.omega_of_two_blocks` 把下层切点的附加 pp 条件放宽到
+  club 多个极限 i 上 pp(κᵢ) < κᵢ^(+ω+ω)；第二段允许任意有限跳跃，无统一有限界要求。
+- `FiniteRowClub.stationary_two_blocks_of_failure` 在**不加下层 pp 界**时证明：
+  若 ω+1 行目标失败，必有驻集多的奇异切点满足 pp(κᵢ) ≥ κᵢ^(+ω+ω)。
+  这把原来的 ω+2 障碍加强到第二个 ω 极限；尚未排除所有这样的切点，因此并非无条件定理 2.7。
+
+### 有限行生成元包的超滤判据
+
+对照 [Gitik–Schindler–Shelah，Sh:805 定理 2.7](https://shelah.logic.at/files/199386/805.pdf#page=11)。第 n 行仍取 n+1 个后继。
+`RowCutTcf` 要求一个超滤同时包含 C 在 i 处的严格前缀和该前缀的全部尾段，并在此行实现真共尾度 ν。
+`rowCutTcf_of_tail` 把子迹上已有的真共尾度先换成超滤，再推前到原指标集，不改变 ν。
+
+`RowEscape` 要求 ν ≥ (κᵢ^(+ω))^(+n+1)。
+在 μ 以下的全局行值域条件下，`RowEscape.gap` 将见证分成两类：ν ≥ μ⁺，
+或 ν 确是该行某个较晚坐标的值且该坐标的基数 ≥ κᵢ^(+ω)。
+`RowPacket.no_escape` 不加全局谱条件即排除逃逸；`rowPacket_iff_no_escape`
+在全局行值域条件及常规切点假设下证明反向。因此是否存在有限包是该行真共尾度谱的性质，
+不依赖于选定的生成元系。本段不把全局行值域条件当作某个前缀模有界理想的固定真共尾度。
+
+### 在同一驻集上同步抽取有限行逃逸
+
+对照 Gitik–Schindler–Shelah [Sh:805, Theorem 2.7](https://shelah.logic.at/files/199386/805.pdf#page=11) 的正有限行至 ω+1 行问题。这里不增加下层 pp 上界，也不把行谱的全局包含替换成某个指定的模有界真共尾度。记 Gᵢ = κᵢ^(+ω+1)。
+
+* `FiniteRowClub.stationary_excess`：若 ω+1 行的目标 club 不存在，则在任意先给定的 club D 上，有驻集多个极限切点 i 满足 G 在 D∩i 上的谱含大于 Gᵢ 的项。
+* `packet_window`、`packet_windows`：对选定的生成元系统先在每个高度 n 分别压低截点并固定包高上界，取各自驻集的极限点 club 的交（不是驻集的交）。有限窗口上都存在包，足以把更早的第 n 行传入切点的生成元。由超额可知，每个足够晚的窗口中都必有失败的行。
+* `FiniteRowClub.stationary_windows_of_failure`：每个给定 D 内可取同一子 club C、同一驻集 S⊆C、同一函数 R 和起点 N。对所有 i∈S 都有 pp(κᵢ)≥κᵢ^(+ω+ω)、C 上的前缀超额，且对每个 n≥N 都有 m∈[n,R(n)] 出现 `RowEscape`。各超滤可以不同。消费例子递归选取共同的两两不交窗口。
+
+这是失败所需的同步障碍，不是无条件排除此障碍或证明文献中完整的 2.7。
+
+### 连续列上的伪幂两择
+
+`continuous_pp_alternatives` 对应 [Shelah, Sh:E12, 6.13](https://shelah.logic.at/files/155919/E12.pdf#page=20)（不是同页后面的 Note 6.13）。设 L 奇异且 cf L>ω，θ<L 任意。存在严格递增、连续、共尾于 L 的列 c（长度 cf L），每项超过 max(θ, cf L)，使下列至少一项成立：
+
+1. 任意 i<j，若 cᵢ<η<cⱼ 且 cf η≤θ，则 pp_θ(η)<cⱼ。不限于相邻两项；共尾度检验已保证 η 奇异。
+2. 每一项 cᵢ 都是奇异基数，且 pp_{θ+cf(i)}(cᵢ)≥L。这里用指标本身的共尾度，不是统一加上 cf L。θ=cf L 时，例子中直接得到全列同宽度的结论。
+
+`GammaClosedBeyond.bounded` 通过最小越界点与逆单调性同时控制任意有界区间，不要求区间基数小于 cf L。`GammaClosedBeyond.cofinal` 利用不可数共尾度迭代 ω 步，在同一固定下阈值之上取得任意高的闭端点。另一支把越界点选在各孤立阶段；`ContinuousBelow.cof_le_at` 支付极限指标的实际宽度；`ppAt_limit_lower` 对 L 以下的正则目标分别应用无孔性与连续性，不要求 L 被任何一项表示。
+
+### 固定共尾列上的闭性判据与逐共尾度传播
+
+`PrescribedPpCuts`、`PpStrata` 将 [Sh:E12, 6.13](https://shelah.logic.at/files/155919/E12.pdf#page=20) 的方法用于**给定**的严格递增连续列 k，长度为不可数正则 δ，极限为奇异 L。不改变 k 的任一项。对任意 ω ≤ θ < L，`not_closed_iff_club_pp` 证明 Γ(θ⁺,ω) 最终闭性失败当且仅当在一个 club 上，各截点都是奇异极限且 pp_{θ + cf(kᵢ)}(kᵢ) ≥ L。正向在同一列上取越界类的累积点，反向只需该 club 上一个足够晚的可数共尾点。
+
+当 θ 还正则且 θ < δ 时，`not_closed_iff_cofinal_pp` 和 `cofinal_pp_iff_club_above` 把这件事等价地改为：共尾多个 cf(i) = θ 的极限指标满足**普通** pp(kᵢ) ≥ L；又等价于存在一个 club，对其中所有 cf(i) ≥ θ 的指标同时有此普通界。θ = ω 时这给出整个 club。这里不是把普通 pp 按宽度无条件放大，也不把这一推论归作原文的逐字结论。
+
+### 普通伪幂越界的统一共尾度阈值
+
+`OrdinaryCutoff`、`DiagonalPpCutoff` 是 [Sh:E12, 6.13](https://shelah.logic.at/files/155919/E12.pdf#page=20) 方法的进一步推论，并非原文逐字声明。设 L 奇异，δ = cf L > ω。`PpCutoff L δ ρ` 取使 Γ(θ⁺,ω) 最终闭性失败的最小正则 θ < δ；若不存在就取 δ。`ppCutoff_exists` 与 `PpCutoff.unique` 不使用列的选择。
+
+对任意给定的连续严格递增共尾列 k，`PpCutoff.classification` 给出同一个 club，在其上同时判定普通 pp(kᵢ) ≥ L 当且仅当 cf(i) ≥ ρ。仅在 ρ = δ 且指标自身是正则初始序数时不作判定。较低共尾度的逐层终段可以对角相交，但不能直接交 δ 个 club；指标恰是正则初始序数时，它的共尾度没有更早的编码。`PpCutoff.classification_succ` 对后继长度取消全部例外。消费例取 δ = ω₁，在一个 club 上或者处处达到 L，或者处处低于 L；不是把 L 换成 kᵢ⁺ 的极小伪幂判定。
+
+### 有限行到 ω+1：利用原列的实际空隙
+
+`RowCutWidth`、`RowGapThreshold` 继续处理 [Sh:805，定理 2.7](https://shelah.logic.at/files/199386/805.pdf#page=11) 的全局行条件。`RowCutTcf.representable` 只把原超滤限制到它自己的大集 C ∩ i，保留该行的真共尾数，付出包含端点的宽度 |C ∩ i|，不擅自压成 cf(i)。
+
+`FiniteRowClub.stationary_gap_of_failure` 证明：若 ω+1 行结论失败，则有一个驻集，其各截点 i 既有 pp(kᵢ) ≥ kᵢ^{+ω+ω}，又有 pp_{|i|}(kᵢ) ≥ kₜ^{+ω}，其中 t 是**原列**第一个 kₜ ≥ kᵢ^{+ω} 的指标。每个足够晚的窗口在某行 m 上给出真超滤逃逸，故其标签至少 kₜ^{+(m+1)}，逐次取界，不要求同一超滤支持所有行。`FiniteRowClub.omega_of_gap` 在一个 club 上排除这两个条件同时成立即可。长度 ω₁ 的消费例把第二个宽度也降为普通 pp。仍不是无条件的定理 2.7。
+
 ## 尾序尺度
 
 [ScalePoints](../InfinitaryCombinatorics/PCF/ScalePoints.lean) 在同一 universe 内分开尺度长度 X、坐标 I 和正规基数族 a。这里的比较是最终逐点严格小于。尺度要求每个截面都被某项最终严格支配。通常取 I 为奇异基数 κ 的共尾度，X 为 κ⁺。定理逐一列出对这些参数用到的条件。

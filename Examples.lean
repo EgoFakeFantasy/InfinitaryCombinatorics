@@ -2065,6 +2065,563 @@ example {X R : Type w} {τ : Cardinal.{w}} {b : X → Cardinal.{w}}
   h.finite_profiles hr f hf hp hw
 end FiniteSelectorsExample
 
+section ExceptionalPseudopowersExample
+open PCF PcfProject
+universe w
+example {κ : Cardinal.{w}} (hκ : κ.IsSingular) (hu : ℵ₀ < κ.ord.cof)
+    {k : Point κ.ord.cof → Cardinal.{w}} {S : Set (Point κ.ord.cof)}
+    (hg : StrictMono k) (h : ContinuousBelow k) (hk : ∀ i, κ.ord.cof < k i)
+    (hb : ∀ i, k i < κ) (ht : ∀ η < κ, ∃ i, η < k i)
+    {ξ : Cardinal.{w}} (hξ : ξ < κ)
+    (hpp : ∀ η, ξ < η → η < κ → η.IsSingular → pseudopower η < κ)
+    (hbig : ∀ i ∈ S, Order.succ (k i) < pseudopower (k i))
+    (hsel : ∀ i ∈ S ∩ StrictLimitPoints S, SelectorPcfBound k S i) :
+    ¬ PcfProject.Stationary S :=
+  exceptional_pp_nonstationary hκ hu hg h hk hb ht hξ (fun η he hm hn _ => hpp η he hm hn)
+    hbig hsel
+end ExceptionalPseudopowersExample
+
+section StationarySuccessorTransferExample
+open PCF PcfProject
+universe w
+example {δ μ τ : Cardinal.{w}} {K : Ideal (Point δ)} {d k : Point δ → Cardinal.{w}}
+    (hd : δ.IsRegular) (hu : ℵ₀ < δ) (hl : δ < μ)
+    (hm : μ.IsSingular) (hk : ∀ i, k i < μ) (hc : ContinuousBelow k)
+    (hr : ∀ i, (d i).IsRegular) (hb : ∀ i, d i < μ)
+    (hj : K.IsProper) (hn : IsNormalIdeal K)
+    (he : ∀ ρ < μ, K.Eventually fun i => ρ < d i)
+    (hw : ∀ i, d i ≤ Order.succ (Order.succ (k i)))
+    (ht : τ.IsRegular) (h : HasTrueCofinality (frame d K) (length τ)) :
+    τ ≤ Order.succ (Order.succ μ) := by
+  simpa only [finStep_succ, finStep_zero] using
+    hn.tcf_le_finStep (n := 2) hd hu hl hm hk hc hr hb hj he
+      (K.eventually_of_forall (by simpa only [finStep_succ, finStep_zero] using hw)) ht h
+end StationarySuccessorTransferExample
+
+section FiniteNormalCoverExample
+open PCF PcfProject
+universe w
+example {δ μ : Cardinal.{w}} {S : Set (Point δ)} {d k : Point δ → Cardinal.{w}}
+    (hd : δ.IsRegular) (hu : ℵ₀ < δ) (hl : δ < μ)
+    (hm : μ.IsSingular) (hk : ∀ i, k i < μ) (hc : ContinuousBelow k)
+    (hr : ∀ i, (d i).IsRegular) (hp : ∀ i, δ < d i) (hb : ∀ i, d i < μ)
+    (he : ∀ ρ < μ, (pointNS hd hu).Eventually fun i => ρ < d i)
+    (hw : ∀ i, d i ≤ Order.succ (k i)) (hs : PcfProject.Stationary S) :
+    OnSupport d S (Order.succ μ) := by
+  have hw' : (pointNS hd hu).Eventually fun i => d i ≤ finStep (k i) 1 :=
+    (pointNS hd hu).eventually_of_forall (by simpa only [finStep_succ,finStep_zero] using hw)
+  obtain ⟨j,h⟩ := stationary_finStep_hit hd hu hl hm hk hc hr hp hb he hw' hs
+  have hj : j.val = 0 := by omega
+  simpa only [hj,finStep_succ,finStep_zero] using h
+end FiniteNormalCoverExample
+
+section FiniteSuccessorProbesExample
+open PCF PcfProject
+universe w
+example {μ δ : Cardinal.{w}} (hm : μ.IsSingular) (hδ : δ = μ.ord.cof)
+    (k : Point δ → Cardinal.{w}) (hp : Order.succ (Order.succ μ) ≤ pseudopower μ) :
+    ∃ (I : Type w) (a : I → Cardinal.{w}) (g : Fin 2 → I) (r : Fin 2 → Point δ → I),
+      SuccessorProbes a μ k g r :=
+  finite_successor_probes hm hδ k (by simpa only [finStep_succ,finStep_zero] using hp)
+end FiniteSuccessorProbesExample
+
+section GeneratorBandsExample
+open PCF PcfProject
+universe w
+example {I : Type w} {a : I → Cardinal.{w}} {B : I → Set I} {S : Set I}
+    {n : ℕ} {g : Fin n → I} (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i)
+    (h : SmoothOn a a B) (hg : StrictMono (a ∘ g))
+    {j : Fin n} (hw : OnSupport a S (a (g j))) :
+    ∃ i ∈ S, ∀ l < j, i ∉ B (g l) := by
+  obtain ⟨i,hi,hb⟩ := hw.meets_band hr hp h hg
+  exact ⟨i,hi,hb.2⟩
+end GeneratorBandsExample
+
+section SimultaneousCutsExample
+open PCF PcfProject
+universe w
+example {δ μ : Cardinal.{w}} {k : Point δ → Cardinal.{w}}
+    (hd : δ.IsRegular) (hu : ℵ₀ < δ) (hg : StrictMono k) (hc : ContinuousBelow k)
+    (hb : ∀ i, k i < μ) (ht : ∀ ξ < μ, ∃ i, ξ < k i)
+    {S : Set (Point δ)} (hs : IsCofinal S) :
+    ∃ C : Set (Point δ), IsClub C ∧ ∀ i ∈ C, ∀ ξ < k i, ∃ z ∈ S, ξ < k z ∧ k z < k i := by
+  apply continuous_club_hits hd hu hg hc hb ht
+  intro ξ hξ
+  obtain ⟨i,hi⟩ := ht _ hξ
+  obtain ⟨j,hj,hl⟩ := hs i
+  exact ⟨j,hj,hi.trans_le (hg.monotone hl),hb _⟩
+end SimultaneousCutsExample
+
+section FiniteTransferExample
+open PCF PcfProject
+universe w
+example {μ : Cardinal.{w}} (hm : μ.IsSingular) (hu : ℵ₀ < μ.ord.cof)
+    {k : Point μ.ord.cof → Cardinal.{w}} (hg : StrictMono k) (hc : ContinuousBelow k)
+    (hb : ∀ i, k i < μ) (ht : ∀ ξ < μ, ∃ i, ξ < k i)
+    (hp : finStep μ 2 ≤ pseudopower μ)
+    (hpp : ∀ i, pseudopower (k i) ≤ finStep (k i) 2) :
+    ∃ C : Set (Point μ.ord.cof), IsClub C ∧
+      {τ | μ ≤ τ ∧ Possible (fun i : C => finStep (k i.val) 2) τ} = {finStep μ 2} := by
+  obtain ⟨C,hC,h⟩ := finite_successor_club hm hu hg hc hb ht hp (fun i _ _ => hpp i)
+  exact ⟨C,hC,(h C (Set.Subset.refl _) hC.isCofinal (1 : Fin 2)).2⟩
+end FiniteTransferExample
+
+section GeneratorRequestsExample
+open PCF PcfProject
+universe w
+example {I : Type w} {a : I → Cardinal.{w}} {τ : Cardinal.{w}}
+    {V : Set (Section a)} (h : CutExtension V τ)
+    {i j : I} (hij : i ∈ determined V j) (hj : a j = τ)
+    (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i) :
+    a i ≤ τ := by
+  obtain ⟨T,hT,_,ht⟩ := h
+  exact hT.le hr (ht j (hT.fiber hr hp hj) hij)
+end GeneratorRequestsExample
+
+section FullGeneratorSystemExample
+open PCF PcfProject
+universe w
+example {I X : Type w} {a : I → Cardinal.{w}} {δ : Cardinal.{w}} (b : X → Cardinal.{w})
+    (hr : ∀ i, (a i).IsRegular) (hd : δ.IsRegular) (hu : ℵ₀ < δ)
+    (hi : #I < δ) (ha : ∀ i, δ < a i) :
+    ∃ B, SmoothOn a b B ∧ ∀ x, pcfClosure a (B x) = B x := by
+  obtain ⟨B,h⟩ := jech_above hr hd hu hi ha
+  exact ⟨_,h.smooth b,fun x => h.closed (b x)⟩
+end FullGeneratorSystemExample
+
+section JechGeneratorsExample
+open PCF PcfProject
+universe w
+example {I : Type w} {a : I → Cardinal.{w}}
+    (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i) :
+    ∃ B : Cardinal.{w} → Set I, (∀ τ, Generates a τ (B τ)) ∧
+      (∀ τ, pcfClosure a (B τ) = B τ) ∧
+      ∀ τ, ∀ i ∈ B τ, B (a i) ⊆ B τ := by
+  obtain ⟨B,hB⟩ := jech_9_5 hr hp
+  exact ⟨_,hB.generates,hB.closed,hB.transitive⟩
+end JechGeneratorsExample
+
+section InnerLabelsExample
+open PCF PcfProject
+universe w
+example {I L : Type w} {a : I → Cardinal.{w}} {b : L → Cardinal.{w}}
+    (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i)
+    (hl : (Set.range a ∩ Set.Iic #L).Finite) (hb : ∀ x, Possible a (b x)) :
+    ∃ B, JechSystem a B ∧ ∀ τ x, OnSupport a (B τ) (b x) → B (b x) ⊆ B τ :=
+  jech_tests_finite_initial hr hp hl hb
+end InnerLabelsExample
+
+section LocalGeneratorCompactnessExample
+open PCF PcfProject
+universe w
+example {I L : Type w} {a : I → Cardinal.{w}} {k : L → Cardinal.{w}}
+    (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i) (S : Set I)
+    (hl : (Set.range a ∩ Set.Iic #L).Finite) (hb : ∀ x, Possible a (k x))
+    (hk : ∀ ν, OnSupport a S ν → ν ∈ Set.range k) :
+    ∃ B, JechSystem a B ∧ ∀ (Y : Type w) (c : Y → Cardinal.{w}),
+      ∃ F : Set Y, F.Finite ∧ S ∩ (⋂ y ∈ F, B (c y)) = S ∩ (⋂ y, B (c y)) := by
+  obtain ⟨B,hB,h⟩ := local_generator_compactness hr hp isRegular_aleph0 S hl hb
+    (fun _ hh => hk _ (hh.onSupport hr))
+  refine ⟨_,hB,fun Y c => ?_⟩
+  obtain ⟨F,hF,e⟩ := h Y (B ∘ c) (fun y => OuterUnion.single isRegular_aleph0 B (c y))
+  exact ⟨F,Set.finite_coe_iff.mp (mk_lt_aleph0_iff.mp hF),e⟩
+end LocalGeneratorCompactnessExample
+
+section OmegaSuccessorsExample
+
+open PCF
+universe u
+variable {κ : Cardinal.{u}}
+
+/-- Thin the finite-successor tower arbitrarily while retaining
+  the full pseudopower value at its limit. -/
+example (hk : ℵ₀ ≤ κ)
+    (he : pseudopower (omegaStep κ) = Order.succ (omegaStep κ))
+    {S : Set (ULift.{u} ℕ)} (hs : ∀ n : ℕ, ∃ m ≥ n, ULift.up m ∈ S) :
+    OnSupport (fun i : ULift.{u} ℕ => finStep κ (i.down+1)) S
+      (Order.succ (omegaStep κ)) :=
+  omegaStep_support (r := ULift.up) hk (fun i => finStep_regular hk i.down) he
+    (fun _ => rfl) hs
+
+end OmegaSuccessorsExample
+
+section FirstSupportCutExample
+open PCF PcfProject
+universe w
+example {δ μ τ : Cardinal.{w}} {k a : Point δ → Cardinal.{w}}
+    {S : Set (Point δ)} (hr : ∀ i, (a i).IsRegular)
+    (hg : StrictMono k) (hc : ContinuousBelow k) (hm : ∀ i, k i ≤ a i)
+    (he : ∀ ξ < μ, ∃ i, ξ < k i)
+    (hw : OnSupport a S τ) (ht : τ < μ) (hn : τ ∉ Set.range a) :
+    ∃ i ∈ StrictLimitPoints S, k i ≤ τ ∧ OnSupport a (S ∩ Set.Iio i) τ := by
+  rcases hw.first_cut ht hr hm hg.monotone hc he with ⟨i,_,hi⟩ | h
+  · exact (hn ⟨i,hi⟩).elim
+  exact ⟨h.choose,h.choose_spec.1,h.choose_spec.2.1,h.choose_spec.2.2.1⟩
+end FirstSupportCutExample
+
+section MinimalPpTailsExample
+open PCF PcfProject
+universe w
+
+/-- The two extreme completeness cutoffs and the largest strict
+width have the same value already under a single pp computation. -/
+example {μ : Cardinal.{w}} (hm : μ.IsSingular) (hμ : pseudopower μ = Order.succ μ) :
+    ppGammaStrict μ μ ℵ₀ = ppGammaStrict μ μ μ.ord.cof := by
+  have h := (isRegular_cof (isSuccLimit_ord hm.aleph0_le)).aleph0_le
+  exact (ppGammaStrict_of_minimal_pp hm hμ le_rfl h hm.cof_ord_lt).trans
+    (ppGammaStrict_of_minimal_pp hm hμ le_rfl le_rfl hm.cof_ord_lt).symm
+
+/-- In particular the original ideal need not be an ultrafilter dual. -/
+example {I : Type w} {a : I → Cardinal.{w}} {μ : Cardinal.{w}}
+    (hm : μ.IsSingular) (hμ : pseudopower μ = Order.succ μ)
+    (hr : ∀ i, (a i).IsRegular) (ha : ∀ i, a i < μ) (hi : #I < μ)
+    (hu : ∀ ξ < μ, ∃ i, ξ < a i) :
+    HasTrueCofinality (frame a (boundedTags a hm.pos)) (length (Order.succ μ)) := by
+  refine tcf_of_minimal_pp hm hμ hi hr ha ?_
+    (fun ξ hξ => ⟨ξ,hξ,fun _ h => le_of_not_gt h⟩)
+  rintro ⟨ξ,hξ,hb⟩
+  obtain ⟨i,h⟩ := hu ξ hξ
+  exact h.not_ge (hb i trivial)
+
+end MinimalPpTailsExample
+
+section FeedbackScaleExample
+open PCF PcfProject
+universe w
+
+/-- The support is allowed to depend on the output itself. In this
+example it uses one specified row rather than a fixed set of points. -/
+example {I : Type w} {μ : Cardinal.{w}} {a : I → Cardinal.{w}}
+    (hm : μ.IsSingular) (hμ : pseudopower μ = Order.succ μ)
+    (hr : ∀ i, (a i).IsRegular) (ha : ∀ i, a i < μ)
+    (U : Section a → Set I) (hu : ∀ v, #(U v) < μ) :
+    ∃ f : Point (Order.succ μ) → Section a, ∀ t (v : Section a),
+      ∃ r : Point (Order.succ μ), ∀ x > r, ∃ ξ < μ,
+        ∀ i ∈ U (f t), ξ < a i → v i < f x i := by
+  letI := Cardinal.noMaxOrder (isRegular_succ hm.aleph0_le).aleph0_le
+  have hs : #(PUnit.{w+1}) ≤ μ := by
+    simpa using (one_lt_aleph0.le.trans hm.aleph0_le)
+  obtain ⟨f,_,hf⟩ := feedback_scale hm hμ hr ha hs
+    (fun f t _ => U (f t)) (fun f t _ => hu (f t)) (by
+      intro t
+      obtain ⟨u,htu⟩ := exists_gt t
+      exact ⟨u,fun _ _ h _ => congrArg U (h htu)⟩)
+  exact ⟨f,fun t => hf t PUnit.unit⟩
+
+end FeedbackScaleExample
+
+section RowCaptureExample
+open PCF PcfProject
+universe w
+
+/-- Once the prefix comparison holds, even all row terms over an
+arbitrary seed S are captured by one initial segment. -/
+example {μ : Cardinal.{w}} (hm : μ.IsSingular) (hu : ℵ₀ < μ.ord.cof)
+    {c : Point μ.ord.cof → Cardinal.{w}} (hg : Monotone c)
+    (hc : Factors c μ) (hb : ∀ j, μ.ord.cof < c j)
+    {h : Point μ → Point μ → Point μ} (hh : CofinalTable h)
+    {C S : Set (Point μ)} (hC : IsCofinal C)
+    {F : Point (Order.succ μ) → Point μ → Point μ}
+    {D : Set (Point (Order.succ μ))} {δ : Point (Order.succ μ)}
+    (hd : D ⊆ Iio δ) (hl : δ ∈ StrictLimitPoints D)
+    (hδ : μ.ord.cof < Order.cof (Iio δ))
+    (hp : PrefixComparison h F D δ S C μ.ord.cof c) :
+    ∃ ρ < μ, S ⊆ rowHull h F D (rowSeed C ρ) := by
+  obtain ⟨i,hi⟩ := hp.subset hm hu hg hc hb hh hC hd hl hδ
+  exact ⟨_,rowCut_lt hc i,fun _ hx => hi (subset_rowHull _ _ _ _ (Or.inr hx))⟩
+
+end RowCaptureExample
+
+section SingleBlockPpExample
+open PCF PcfProject
+universe w
+
+/-- Sh:430, Claim 1.1, in the printed direction. -/
+example {μ : Cardinal.{w}} (hm : μ.IsSingular) (hu : ℵ₀ < μ.ord.cof)
+    (hμ : pseudopower μ = Order.succ μ) :
+    strictCov (Point μ) μ (Order.succ μ.ord.cof) 2 = Order.succ μ :=
+  (minimal_pp_iff_single_cover hm hu).mp hμ
+
+/-- The maximal strict width is available with the same bound. -/
+example {X : Type w} {μ : Cardinal.{w}} (hX : #X = μ) (hm : μ.IsSingular)
+    (hu : ℵ₀ < μ.ord.cof) (hμ : pseudopower μ = Order.succ μ) :
+    strictCov X μ μ 2 = Order.succ μ :=
+  strictCov_of_minimal_pp hX hm hu hμ hm.cof_ord_lt le_rfl one_lt_two
+    ((show (2 : Cardinal.{w}) ≤ ℵ₀ by simp).trans hu.le)
+
+end SingleBlockPpExample
+
+section SpectrumSamplesExample
+open PCF PcfProject
+universe w
+
+/-- Even when the ambient product itself cannot be thinned in place,
+its cofinality can be recovered on a smaller support elsewhere. -/
+example {μ σ θ τ : Cardinal.{w}} {l : Point θ → Cardinal.{w}}
+    (hm : μ.IsSingular) (hs : σ.IsRegular)
+    (hσ : σ ≤ μ.ord.cof) (hθ : μ.ord.cof ≤ θ) (ht : θ < μ)
+    (hl : ∀ ν, GammaRepresentable μ (Order.succ θ) σ ν → ν ∈ range l)
+    (h : GammaRepresentable μ μ σ τ) : GammaRep μ θ σ τ :=
+  (gammaRepresentable_succ_iff hm ht).mp
+    ((gamma_iff_of_short_spectrum hm hs hσ hθ ht ht hl).mp h)
+
+end SpectrumSamplesExample
+
+section PpWidthStabilityExample
+open PCF PcfProject
+universe w
+
+/-- When pp itself has a short jump over μ, it is already the
+ordinary pseudopower using any larger domain bound below μ. -/
+example {μ κ : Cardinal.{w}} {α : Ordinal.{w}}
+    (hm : μ.IsSingular) (ha : ℵ_ α = μ)
+    (hk : μ.ord.cof ≤ κ) (hκ : κ < μ)
+    (hj : pseudopower μ < ℵ_ (α + (Order.succ μ.ord.cof).ord)) :
+    ppAt μ κ = pseudopower μ :=
+  ppAt_eq_of_short_jump hm ha le_rfl hk hκ hj
+
+end PpWidthStabilityExample
+
+section CompletenessCutExample
+open PCF PcfProject
+universe w
+
+/-- An application also to a possibly singular completeness cutoff. -/
+example {μ σ θ κ : Cardinal.{w}} {α : Ordinal.{w}}
+    (hm : μ.IsSingular) (ha : ℵ_ α = μ)
+    (hσ : σ ≤ μ.ord.cof) (hθ : μ.ord.cof ≤ θ)
+    (ht : θ < μ) (hw : θ < κ)
+    (hj : ppGammaStrict μ (Order.succ θ) σ < ℵ_ (α + (Order.succ θ).ord)) :
+    ppGammaStrict μ κ σ = ppGammaStrict μ (Order.succ θ) σ := by
+  simp only [ppGammaStrict,gamma_iff_of_short_jump_any hm ha hσ hθ ht hw hj]
+
+end CompletenessCutExample
+
+section GeneratorCutTransferExample
+open PCF PcfProject
+universe w
+
+/-- From witnesses on the limit points, recover the original
+spectrum inclusion for every subset of them. -/
+example {I : Type w} [LinearOrder I] [WellFoundedLT I]
+    {a k : I → Cardinal.{w}} {μ : Cardinal.{w}} {S : Set I}
+    {B : Cardinal.{w} → Set I}
+    (h : CofinalGeneratorBound a k B S μ)
+    (hr : ∀ j, (a j).IsRegular) (hp : ∀ j, #I < a j)
+    (hB : ∀ ν, Generates a ν (B ν))
+    (hm : ∀ j, k j ≤ a j) (hg : Monotone k)
+    (hc : ContinuousBelow k) (he : ∀ ξ < μ, ∃ i, ξ < k i)
+    (hl : ∀ i ∈ StrictLimitPoints S, (k i).IsSingular)
+    (ha : ∀ i ∈ StrictLimitPoints S, a i < μ)
+    (hb : ∀ i ∈ StrictLimitPoints S, ∀ j ∈ S, j < i → a j < k i)
+    (hu : ∀ i ∈ StrictLimitPoints S, pseudopower (k i) ≤ a i)
+    {T : Set I} (ht : T ⊆ StrictLimitPoints S)
+    {τ : Cardinal.{w}} (hτ : τ < μ) (hw : OnSupport a T τ) :
+    τ ∈ range a :=
+  h.transfer hr hp hB hm hg hc he hl ha hb hu τ hτ
+    (hw.mono (ht.trans subset_union_right))
+
+end GeneratorCutTransferExample
+
+section OmegaLimitClubExample
+open PCF PcfProject
+universe w
+
+/-- It already suffices that the original pp's have a bounded
+finite jump on club many cuts, even a different one at each cut. -/
+example {μ δ : Cardinal.{w}} {k : Point δ → Cardinal.{w}}
+    (hf : FiniteRowClub k μ)
+    (hm : μ.IsSingular) (hd : δ.IsRegular) (hu : ℵ₀ < δ)
+    (hk : ∀ i, δ < k i) (hb : ∀ i, k i < μ)
+    (hg : StrictMono k) (hc : ContinuousBelow k)
+    (he : ∀ ξ < μ, ∃ i, ξ < k i)
+    (hw : ∀ i, pseudopower (omegaStep (k i)) = Order.succ (omegaStep (k i)))
+    {D : Set (Point δ)} (hD : IsClub D)
+    (hcut : ∀ i ∈ D, Order.IsSuccLimit i → ∃ n, pseudopower (k i) ≤ finStep (k i) n) :
+    OmegaOneClub k μ := by
+  refine hf.omega_of_pp_cuts hm hd hu hk hb hg hc he hw hD ?_
+  intro i hi hl
+  obtain ⟨n,hn⟩ := hcut i hi hl
+  exact hn.trans ((finStep_lt_omegaStep _ n).le.trans (Order.le_succ _))
+
+end OmegaLimitClubExample
+
+section FinitePacketExample
+open PCF PcfProject
+universe w
+
+/-- The ceiling can be at a different finite height at every cut;
+only sufficiently high rows are being asserted here. -/
+example {I : Type w} [LinearOrder I] {μ : Cardinal.{w}}
+    {k : I → Cardinal.{w}} {i : I} {B : Cardinal.{w} → Set (I × ℕ)}
+    {C : Set I} (hk : ∀ j, ℵ₀ ≤ k j) (hp : ∀ j, #I < k j)
+    (hg : StrictMono k) (hc : ContinuousBelow k) (hB : JechSystem (rowArray k) B)
+    (hi : Order.IsSuccLimit i) (hs : (k i).IsSingular)
+    (hm : μ.IsSingular) (hb : omegaStep (k i) < μ)
+    (hw : pseudopower (k i) < omegaStep (omegaStep (k i)))
+    (hrow : ∀ n : ℕ, ∀ τ < μ, OnSupport (fun j => finStep (k j) (n+1)) C τ →
+      τ ∈ range (fun j => finStep (k j) (n+1))) :
+    ∃ N : ℕ, ∀ n ≥ N, ∃ ε < i, ∃ r, RowPacket k B C i n ε r := by
+  obtain ⟨N,hN⟩ := below_omegaStep hw
+  exact ⟨N,fun n hn => rowPacket_of_pp hk hp hg hc hB hi hs hm hb
+    (hN.trans_le ((finStep_strictMono _).monotone (Nat.succ_le_succ hn))) (hrow n)⟩
+
+end FinitePacketExample
+
+section TwoBlockClubExample
+open PCF PcfProject
+universe w
+
+/-- It already suffices that the original pp's have a finite
+additional jump beyond the first ω-limit on club many cuts, even a different one at each cut. -/
+example {μ δ : Cardinal.{w}} {k : Point δ → Cardinal.{w}}
+    (hf : FiniteRowClub k μ)
+    (hm : μ.IsSingular) (hd : δ.IsRegular) (hu : ℵ₀ < δ)
+    (hk : ∀ i, δ < k i) (hb : ∀ i, k i < μ)
+    (hg : StrictMono k) (hc : ContinuousBelow k)
+    (he : ∀ ξ < μ, ∃ i, ξ < k i)
+    (hw : ∀ i, pseudopower (omegaStep (k i)) = Order.succ (omegaStep (k i)))
+    {D : Set (Point δ)} (hD : IsClub D)
+    (hcut : ∀ i ∈ D, Order.IsSuccLimit i → ∃ n, pseudopower (k i) ≤ finStep (omegaStep (k i)) n) :
+    OmegaOneClub k μ := by
+  refine hf.omega_of_two_blocks hm hd hu hk hb hg hc he hw hD ?_
+  intro i hi hl
+  obtain ⟨n,hn⟩ := hcut i hi hl
+  exact hn.trans_lt (finStep_lt_omegaStep _ n)
+
+end TwoBlockClubExample
+
+section PacketCriterionExample
+open PCF PcfProject
+universe w
+
+/-- A jump at an arbitrary cut cannot be cured by changing the
+generator construction before treating that row. -/
+example {I : Type w} [LinearOrder I] {k : I → Cardinal.{w}}
+    {C : Set I} {i : I} {n : ℕ}
+    (hk : ∀ j, ℵ₀ ≤ k j) (hp : ∀ j, #I < k j) (h : RowEscape k C i n) :
+    ∀ B, JechSystem (rowArray k) B → ∀ ε < i, ∀ r, ¬ RowPacket k B C i n ε r :=
+  fun _ hB _ hε _ hR => hR.no_escape hε hk hp hB h
+
+end PacketCriterionExample
+
+section StationaryRowEscapesExample
+open PCF PcfProject
+universe w
+
+/-- Disjoint windows can be chosen *simultaneously* for all cuts
+in the stationary set, even though the ultrafilters depend on both
+the cut and the window. -/
+example {μ δ : Cardinal.{w}} {k : Point δ → Cardinal.{w}}
+    (hf : FiniteRowClub k μ)
+    (hm : μ.IsSingular) (hd : δ.IsRegular) (hu : ℵ₀ < δ)
+    (hk : ∀ i, δ < k i) (hb : ∀ i, k i < μ)
+    (hg : StrictMono k) (hc : ContinuousBelow k)
+    (he : ∀ ξ < μ, ∃ i, ξ < k i)
+    (hw : ∀ i, pseudopower (omegaStep (k i)) = Order.succ (omegaStep (k i)))
+    {D : Set (Point δ)} (hD : IsClub D)
+    (hn : ¬ OmegaOneClub k μ) :
+    ∃ C ⊆ D, IsClub C ∧ ∃ S ⊆ C, PcfProject.Stationary S ∧
+      ∃ b : ℕ → ℕ, StrictMono b ∧
+        ∀ i ∈ S, ∀ t : ℕ, ∃ m ∈ Ico (b t) (b (t+1)), RowEscape k C i m := by
+  obtain ⟨C,hc',hC,_,R,hR,N,S,hs,hS,h⟩ :=
+    hf.stationary_windows_of_failure hm hd hu hk hb hg hc he hw hD hn
+  let b : ℕ → ℕ := Nat.rec N (fun _ z => R z + 1)
+  have hmono : StrictMono b := strictMono_nat_of_lt_succ (fun n =>
+    Nat.lt_succ_of_le (hR (b n)))
+  refine ⟨C,hc',hC,S,hs,hS,b,hmono,?_⟩
+  intro i hi t
+  obtain ⟨m,hm',hm''⟩ := (h i hi).2.2.2.2 (b t) (hmono.monotone (Nat.zero_le t))
+  exact ⟨m,⟨hm'.1,Nat.lt_succ_of_le hm'.2⟩,hm''⟩
+
+end StationaryRowEscapesExample
+
+section CutPseudopowersExample
+open PCF PcfProject
+universe w
+
+/-- At width cf L, the large alternative has constant width at all
+cuts, not just on a cofinal set of successor indices. -/
+example {L : Cardinal.{w}} (hm : L.IsSingular) (hu : ℵ₀ < L.ord.cof)
+    (h : ¬ EventuallyGammaClosed L (Order.succ L.ord.cof) ℵ₀) :
+    ∃ c : Point L.ord.cof → Cardinal.{w}, StrictMono c ∧ ContinuousBelow c ∧
+      (∀ i, c i < L) ∧ (∀ ξ < L, ∃ i, ξ < c i) ∧
+      ∀ i, (c i).IsSingular ∧ L ≤ ppAt (c i) L.ord.cof := by
+  obtain ⟨c,hg,hc,hb,he,hp⟩ := large_pp_sequence hm hu hu.le hm.cof_ord_lt h
+  refine ⟨c,hg,hc,fun i => (hb i).2,he,fun i => ?_⟩
+  have hw := (Order.cof_le_cardinalMk _).trans (initial_small i).le
+  simpa only [add_eq_max hu.le,max_eq_left hw] using hp i
+
+end CutPseudopowersExample
+
+section PpStrataExample
+open PCF PcfProject
+universe w
+
+/-- Countable-cofinality crossings on a cofinal subset are already
+enough to get ordinary crossings on a club of the original indices. -/
+example {L δ : Cardinal.{w}} {k : Point δ → Cardinal.{w}}
+    (hm : L.IsSingular) (hd : δ.IsRegular) (hu : ℵ₀ < δ)
+    (hg : StrictMono k) (hc : ContinuousBelow k)
+    (hb : ∀ i, k i < L) (he : ∀ ξ < L, ∃ i, ξ < k i)
+    (h : IsCofinal {i | Order.IsSuccLimit i ∧ (k i).IsSingular ∧
+      Order.cof (Iio i) = ℵ₀ ∧ L ≤ pseudopower (k i)}) :
+    ∃ C : Set (Point δ), IsClub C ∧ ∀ i ∈ C, L ≤ pseudopower (k i) := by
+  obtain ⟨C,hC,hp⟩ := (cofinal_pp_iff_club_above hm hd hg hc hb he isRegular_aleph0 hu).mp h
+  refine ⟨C,hC,fun i hi => ?_⟩
+  obtain ⟨hs,hsi,hg'⟩ := hp i hi
+  exact hg' ((isRegular_cof (isSuccLimit_ord hsi.aleph0_le)).aleph0_le.trans_eq
+    (hc.cof_eq_at hg hs))
+
+end PpStrataExample
+
+section DiagonalPpCutoffExample
+open PCF PcfProject
+universe w
+
+/-- For cofinality ω₁ the classification gives an unconditional
+club dichotomy, with a common bound L rather than a moving successor. -/
+example {L : Cardinal.{w}} {k : Point (Order.succ ℵ₀) → Cardinal.{w}}
+    (hm : L.IsSingular) (hg : StrictMono k) (hc : ContinuousBelow k)
+    (hb : ∀ i, k i < L) (he : ∀ ξ < L, ∃ i, ξ < k i) :
+    ∃ C, IsClub C ∧ ((∀ i ∈ C, L ≤ pseudopower (k i)) ∨
+      ∀ i ∈ C, pseudopower (k i) < L) := by
+  obtain ⟨ρ,hr⟩ := ppCutoff_exists L (isRegular_succ (le_refl ℵ₀))
+  obtain ⟨C,hC,h⟩ := PpCutoff.classification_succ le_rfl hr hm hg hc hb he
+  refine ⟨C,hC,?_⟩
+  by_cases hp : ρ ≤ ℵ₀
+  · left
+    intro i hi
+    obtain ⟨hl,hs,hiff⟩ := h i hi
+    exact hiff.mpr (hp.trans
+      ((isRegular_cof (isSuccLimit_ord hs.aleph0_le)).aleph0_le.trans_eq (hc.cof_eq_at hg hl)))
+  right
+  intro i hi
+  exact lt_of_not_ge fun hh => hp (((h i hi).2.2.mp hh).trans
+    ((Order.cof_le_cardinalMk _).trans (Order.lt_succ_iff.mp (initial_small i))))
+
+end DiagonalPpCutoffExample
+
+section RowGapThresholdExample
+open PCF PcfProject
+universe w
+
+/-- At ω₁ the gap hypothesis uses ordinary pp. There is no need
+to widen the products at countable limit cuts. -/
+example {μ : Cardinal.{w}} {k : Point (Order.succ ℵ₀) → Cardinal.{w}}
+    (hf : FiniteRowClub k μ) (hm : μ.IsSingular)
+    (hk : ∀ i, Order.succ ℵ₀ < k i) (hb : ∀ i, k i < μ)
+    (hg : StrictMono k) (hc : ContinuousBelow k)
+    (he : ∀ ξ < μ, ∃ i, ξ < k i)
+    (hw : ∀ i, pseudopower (omegaStep (k i)) = Order.succ (omegaStep (k i)))
+    {D : Set (Point (Order.succ ℵ₀))} (hD : IsClub D)
+    (hgap : ∀ i ∈ D, Order.IsSuccLimit i →
+      ∀ t, omegaStep (k i) ≤ k t → pseudopower (k i) < omegaStep (k t)) :
+    OmegaOneClub k μ := by
+  exact hf.omega_of_alephOne_gap hm hk hb hg hc he hw hD hgap
+
+end RowGapThresholdExample
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w
