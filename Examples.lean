@@ -2744,6 +2744,46 @@ example (hf : FiniteRowClub b μ) (hd : η.IsRegular) (hu : ℵ₀ < η)
 
 end PersistentPacketExample
 
+section UniformTailPacketExample
+open PCF PcfProject
+universe w
+variable {η μ : Cardinal.{w}} {b : Point η → Cardinal.{w}}
+
+/-- For every original horizontal witness the coordinate map induces
+a preassigned proper ideal of the same true cofinality and limit,
+on every cofinal subset of one chosen sequence of heights. -/
+example (hf : FiniteRowClub b μ) (hd : η.IsRegular) (hu : ℵ₀ < η)
+    (hk : ∀ i, η < b i) (hg : StrictMono b) (hc : ContinuousBelow b)
+    (he : ∀ ξ < μ, ∃ i, ξ < b i)
+    (hw : ∀ i, pseudopower (omegaStep (b i)) = Order.succ (omegaStep (b i)))
+    (hbad : ¬ OmegaOneClub b μ) (D : Set (Point η)) (hD : IsClub D) :
+    ∃ E ⊆ D, IsClub E ∧ ∃ τ < μ,
+      OnSupport (fun i => Order.succ (omegaStep (b i))) E τ ∧
+      τ ∉ range (fun i => Order.succ (omegaStep (b i))) ∧
+      ∃ (F : ℕ → Set (Point η)) (p : Point η → ℕ → Point η),
+        (∀ n, (F n).Finite) ∧ ∀ U : PcfProject.Ideal (Point η), U.IsUltrafilterDual →
+        U.Eventually E →
+        HasTrueCofinality (frame (fun i => Order.succ (omegaStep (b i))) U) (length τ) →
+          ∃ (R : Set ℕ) (t : Point η), IsCofinal R ∧ Order.cof (Iio t) = ℵ₀ ∧
+            U.Eventually (Iio t) ∧ ∀ S ⊆ R, IsCofinal S →
+              let H := fun i => {n ∈ S | rowArray b (packetCoord p i n) < b t}
+              let J := rowTailIdeal U (packetCoord p) H
+              J.IsProper ∧ J.Eventually (packetIndex F univ) ∧
+                J.Eventually (fun x => rowArray b x < b t) ∧
+                (∀ ξ < b t, J.Eventually fun x => ξ < rowArray b x) ∧
+                HasTrueCofinality (frame (rowArray b) J) (length τ) := by
+  obtain ⟨E,hE,hc',τ,ht,hactual,hmiss,B,F,p,hB,hp,h⟩ :=
+    hf.prescribed_packet_of_failure hd hu hk hg hc he hw hbad hD
+  refine ⟨E,hE,hc',τ,ht,hactual,hmiss,F,p,hp.finite,fun U hU hC hτ => ?_⟩
+  obtain ⟨R,t,hR,hcut,_,hcf,_,_,_,hl,_⟩ := h U hU hC hτ
+  refine ⟨R,t,hR.1,hcf,hl,fun S hS hs => ?_⟩
+  obtain ⟨hj,hb,hl'⟩ := hcut.limit hU.1 hS hs
+  obtain ⟨_,hj',_,hτ'⟩ := hp.tcf (fun i => (hu.trans (hk i)).le)
+    (fun i => (mk_ord_toType η).trans_lt (hk i)) hw hB hU hC hτ (hcut.1.2 S hS hs)
+  exact ⟨hj,hj',hb,hl',hτ'⟩
+
+end UniformTailPacketExample
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w
