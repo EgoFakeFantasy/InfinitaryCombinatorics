@@ -122,6 +122,8 @@ import InfinitaryCombinatorics.MAD.AnalyticCover
 import InfinitaryCombinatorics.MAD.FinIntersectionExtension
 import InfinitaryCombinatorics.MAD.PseudocompactExtension
 import InfinitaryCombinatorics.MAD.Modulo
+import InfinitaryCombinatorics.MAD.ConvLabels
+import InfinitaryCombinatorics.MAD.ConvTrace
 import InfinitaryCombinatorics.MAD.Conv
 import InfinitaryCombinatorics.MAD.ConvRows
 import InfinitaryCombinatorics.MAD.ConvEscape

@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-12-15T07:56:06.4738259Z",
+  "checked_at_utc": "2026-12-15T08:19:02.6776211Z",
   "lean_toolchain": "leanprover/lean4:v4.30.0",
   "mathlib_revision": "c5ea00351c28e24afc9f0f84379aa41082b1188f",
   "build": "passed",
@@ -7,9 +7,9 @@
   "unfolded_R0_statements": "passed",
   "formalization_statements": "passed",
   "axiom_audit": "passed",
-  "declarations": 8721,
-  "theorem_constants": 6354,
-  "library_modules": 669,
+  "declarations": 8738,
+  "theorem_constants": 6370,
+  "library_modules": 671,
   "permitted_axioms": [
     "propext",
     "Classical.choice",
@@ -19,11 +19,11 @@
   "whitespace_scan": "passed",
   "module_coverage": "passed",
   "base_import_isolation": "passed",
-  "base_modules": 592,
+  "base_modules": 594,
   "R0_snapshot_hashes": "unchanged",
   "source_hashes": [
     {
-      "sha256": "f9247f7f761473b42f480edeb9ca4495c56fc36e9ac07b7f2a03e3ef3e27d35d",
+      "sha256": "1df71bac338681136be7599e8146611c9c7159d8885a85bd65d75a4e8fe1c5b5",
       "path": "Audit.lean"
     },
     {
@@ -31,7 +31,7 @@
       "path": "CheckFormalizations.lean"
     },
     {
-      "sha256": "e23dfaa7726ae1b2345216e09de7295287395e33237091f04e2bdeef323f0c11",
+      "sha256": "4e9d6fd986a2f2682511ea76a90cf8f5acd3c98f2bec4eb79adf33404dd6f6f2",
       "path": "Examples.lean"
     },
     {
@@ -163,7 +163,7 @@
       "path": "Formalizations/Roitman/NonFI.lean"
     },
     {
-      "sha256": "aca6261308c4bf61eab0fb96c088081a855b2cadcabe7bb5a0c3043207ff9395",
+      "sha256": "b3f20127b7d1cbbc6690108717de92b35fd9f6f85c07941c83873ede8f8fbb55",
       "path": "InfinitaryCombinatorics.lean"
     },
     {
@@ -1303,8 +1303,16 @@
       "path": "InfinitaryCombinatorics/MAD/ConvEscape.lean"
     },
     {
+      "sha256": "a691703a0e6c4cfa4bcafdf68370f63d7f256f2780af6911b8ab109420d0533e",
+      "path": "InfinitaryCombinatorics/MAD/ConvLabels.lean"
+    },
+    {
       "sha256": "83e8dc3d3c9bbdcb411825ede0383f1882c932657f0c570a74aabfdd8e96ea33",
       "path": "InfinitaryCombinatorics/MAD/ConvRows.lean"
+    },
+    {
+      "sha256": "fb1511a9bcabbd141875ab79a5242fb4aeda49f360cc35df220e53df60ca1b11",
+      "path": "InfinitaryCombinatorics/MAD/ConvTrace.lean"
     },
     {
       "sha256": "de4d3cd2787cdc3f44f38ac100d4a1c093d6e37151bda67a027f294430cee3bc",

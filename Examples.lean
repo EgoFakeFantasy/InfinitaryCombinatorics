@@ -4036,3 +4036,19 @@ example {A : Set (Set ℕ)} (ha : R0.AlmostDisjoint A) (hc : #A < 𝔠) :
 example : ∃ M : Set (Set ℕ), MAD M ∧ ¬ Katetov (generatedIdeal M) Conv.ideal :=
   Conv.exists_mad
 end InfinitaryCombinatorics
+
+namespace InfinitaryCombinatorics
+open Set Cardinal
+open Forcing SetIdeal MADTheory
+open scoped Forcing
+
+example (J : SetIdeal Conv.Point) (h : Katetov J Conv.ideal) :
+    Katetov J Sacks.trace := h.trans Conv.toTrace
+
+example {A : Set (Set ℕ)} (ha : MAD A) (h : Katetov (generatedIdeal A) Conv.ideal) :
+    ∃ v : ℕ → Sacks.Algebra, InfiniteName v ∧
+      (⨅ a : A, finiteOn v a.val) ≠ ⊥ := by
+  by_contra! bad
+  exact Conv.of_sacks ha bad h
+
+end InfinitaryCombinatorics
