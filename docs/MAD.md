@@ -782,6 +782,12 @@ Boolean 覆盖不必是逐点覆盖；每一层漏掉的点单独证为至多可
 
 延续同一个分割泛 MAD，精确读出带有限余项的生成理想，证明每一正限制上都非弱紧。通过不交正行树和 Cohen 名字转移，在原偏序与单个 Cohen 实数的乘积中得到毁灭。结论限于这一特定构造。
 
+### MadMathiasSummable
+
+[SummableRows](../InfinitaryCombinatorics/MAD/SummableRows.lean) → [MadMathiasRows](../InfinitaryCombinatorics/Forcing/MadMathiasRows.lean) → [MadMathiasSummable](../InfinitaryCombinatorics/Forcing/MadMathiasSummable.lean)
+
+对真正且高的两个可求和理想构造相继不交有限纤维，在相应限制上给出 Rudin–Blass 归约。由行标记投影得到 Mathias 布尔完备化双向完全嵌入。对固定旧理想，分别转移非零条件及顶元上的毁灭。不主张两种力迫同构。
+
 ## English
 
 Import `InfinitaryCombinatorics` and open `InfinitaryCombinatorics.MADTheory`. See [Examples](../Examples.lean). MAD families are infinite here. A positive set lies outside the generated ideal I(A). Complete separability requires literal containment of a member.
@@ -1635,6 +1641,12 @@ Use the front construction for the positive-reservoir order, not the dual filter
 [PartitionMADWeak](../InfinitaryCombinatorics/Forcing/PartitionMADWeak.lean) → [PartitionMADCohen](../InfinitaryCombinatorics/Forcing/PartitionMADCohen.lean)
 
 [Brendle–Guzmán–Hrušák–Raghavan, Proposition 82](https://arxiv.org/pdf/2206.14936#page=28). Identify the generated Boolean ideal exactly, with finite remainders, and prove that its weak tightness fails below every positive restriction. Build one tree of disjoint bad positive rows by fusion. Reuse the existing Cohen name transfer to obtain, below every condition with an infinite seed, destruction in the product of the original order with a single Cohen forcing. The Boolean existential permits different witnesses on different first-coordinate pieces. Not an assertion that every generic MAD or every MAD failing weak tightness is Cohen-destructible.
+
+### Project summable Mathias orders and transfer MAD destruction between their Boolean completions
+
+[SummableRows](../InfinitaryCombinatorics/MAD/SummableRows.lean) → [MadMathiasRows](../InfinitaryCombinatorics/Forcing/MadMathiasRows.lean) → [MadMathiasSummable](../InfinitaryCombinatorics/Forcing/MadMathiasSummable.lean)
+
+[Chodounský–Guzmán–Hrušák, Lemma 7 and Theorem 8](https://arxiv.org/pdf/1501.02400#page=6). Build successive nonempty disjoint finite fibres with a summable error budget, leaving a positive complement. This gives exact Rudin–Blass reduction to the restriction. Project the dual-filter Mathias orders by reading row labels; prove density, monotonicity, lifting and the exact image of the Boolean generic set. Two proper tall summable ideals give complete embeddings in both directions. For every fixed ground ideal (in particular that of the same old MAD), transfer destruction at nonzero conditions and at the top separately. No identification of the two forcing notions up to isomorphism (Question 9) and no iteration result.
 
 ## 参考文献 · References
 

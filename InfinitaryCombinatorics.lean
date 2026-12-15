@@ -201,6 +201,9 @@ import InfinitaryCombinatorics.Forcing.PartitionMADIdeal
 import InfinitaryCombinatorics.Forcing.PartitionMADPromise
 import InfinitaryCombinatorics.Forcing.PartitionMADAtom
 import InfinitaryCombinatorics.Forcing.PartitionMADDiagonal
+import InfinitaryCombinatorics.MAD.SummableRows
+import InfinitaryCombinatorics.Forcing.MadMathiasRows
+import InfinitaryCombinatorics.Forcing.MadMathiasSummable
 import InfinitaryCombinatorics.Partitions.Ramsey
 import InfinitaryCombinatorics.Partitions.Normal
 import InfinitaryCombinatorics.Partitions.Bounds

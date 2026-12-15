@@ -5303,3 +5303,18 @@ example : ∃ p : Condition, GenericMADBelow p ∧
   exact ⟨p,h,cohen_destruction hp⟩
 
 end InfinitaryCombinatorics
+
+namespace InfinitaryCombinatorics
+open Set Cardinal
+open SetIdeal Forcing Forcing.MadMathias
+open scoped NNReal
+
+example {u v : ℕ → ℝ≥0}
+    (pu : (summableIdeal u).IsProper) (tu : Tall (summableIdeal u))
+    (pv : (summableIdeal v).IsProper) (tv : Tall (summableIdeal v))
+    (A : Set (Set ℕ)) :
+    MadMiller.Destroys (generatedIdeal A) (⊤ : SeriesAlgebra u) ↔
+      MadMiller.Destroys (generatedIdeal A) (⊤ : SeriesAlgebra v) :=
+  series_mad_top pu tu pv tv _
+
+end InfinitaryCombinatorics
