@@ -22,7 +22,7 @@ theorem refine_cover (v : X → B) (total : (⨆ x, v x) = ⊤) :
   · apply top_unique
     refine total.ge.trans (iSup_le fun x => ?_)
     induction x using WellOrderingRel.isWellOrder.wf.induction with
-    | h x ih =>
+    | ind x ih =>
       have l : previous x ≤ ⨆ y, w y := iSup_le fun y => iSup_le fun lt => ih y lt
       exact (sup_inf_inf_compl (x := v x) (y := previous x)).symm.le.trans
         (sup_le (inf_le_right.trans l) (le_iSup w x))

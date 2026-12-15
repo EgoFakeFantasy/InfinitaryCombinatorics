@@ -47,7 +47,7 @@ private theorem sound_ad (hb : ADFamily B) (S : Set CIndex)
       ADFamily (insert (f j).carrier (family B (f '' Iio j))) := by
     have wf : WellFounded ((· < ·) : CIndex → CIndex → Prop) := wellFounded_lt
     induction j using wf.induction with
-    | h j ih =>
+    | ind j ih =>
       apply ad_insert_orthogonal _ (prev j h).inf (prev j h).orth
       rw [e]
       apply ad_past _ hb
@@ -120,7 +120,7 @@ theorem scheme_extension (σ : Scheme) (hb : R0.AlmostDisjoint B) (hc : B.Counta
   have prev (i) : Next σ B (f '' Iio i) (q i) (f i) := by
     have wf : WellFounded ((· < ·) : CIndex → CIndex → Prop) := wellFounded_lt
     induction i using wf.induction with
-    | h i ih =>
+    | ind i ih =>
       let g := before i (fun j _ => f j)
       have eq : f i = (pick i g).choose := WellFounded.fix_eq _ _ _
       have hist : g '' Iio i = f '' Iio i := by

@@ -115,7 +115,7 @@ theorem simultaneous_size_reduction_on [Nonempty I]
   have tree (ν : Cardinal.{u}) : ∀ n, ∀ T ∈ rem (pastPairs v n),
       (belowIdeal a ν).Small (· ∈ T) → ∃ V, P T V := by
     induction ν using Cardinal.lt_wf.induction with
-    | h ν ih =>
+    | ind ν ih =>
       intro n T hT ht'
       let Z (x : D T) := T ∩ bad (v n) x.val
       have next (x : D T) : ∃ V, P (Z x) V := by

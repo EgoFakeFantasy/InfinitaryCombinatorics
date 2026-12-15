@@ -18,7 +18,7 @@ theorem uniform_sparse (hu : ℵ₀ < μ) (hi : #I < μ) (hc : SetIdeal.Complete
   have hr (x) : r x < μ := lt_ord.mp (Ordinal.ToType.mk.symm x).property
   have le (i x) (h : p i ≤ x) : t i ≤ r x := by
     apply ord_le.mp
-    simpa only [p,OrderIso.symm_apply_apply] using Ordinal.ToType.mk.symm.monotone h
+    simpa only [p,OrderIso.symm_apply_apply] using! Ordinal.ToType.mk.symm.monotone h
   rcases hcof with h | h
   · obtain ⟨S,hS,he⟩ := Order.exists_cof_eq (Point μ)
     have hsize : #S < σ := he.trans_lt ((Ordinal.cof_toType _).trans_lt h)

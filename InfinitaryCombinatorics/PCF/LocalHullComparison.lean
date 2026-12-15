@@ -89,7 +89,7 @@ theorem CofinalTable.compare {h : Point μ → Point μ → Point μ} (hh : Cofi
   intro y
   induction y using (show WellFounded ((· < ·) : Point μ → Point μ → Prop)
     from wellFounded_lt).induction with
-  | h y ih =>
+  | ind y ih =>
     intro hy x hx hxy
     suffices ∃ z ∈ M ∩ N, x ≤ z ∧ z < y by
       obtain ⟨z,hz,hxz,hzy⟩ := this

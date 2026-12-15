@@ -47,7 +47,7 @@ theorem row_completion {K : Ideal X} {L : R → Set X} (hκ : κ.IsRegular)
   have no_cover (ν : Cardinal.{u}) : ν < υ → ∀ F : Set Z, #F = ν →
       ∀ U : Set R, κ ≤ #U → ¬∀ x ∈ rowUnion L U, ∃ y ∈ F, x ∈ y.val := by
     induction ν using Cardinal.lt_wf.induction with
-    | h ν ih =>
+    | ind ν ih =>
       intro hv F hF U hU h
       rcases lt_or_ge ν ρ with hl | hl
       · exact hn U hU ⟨F,hF.trans_lt hl,h⟩

@@ -139,14 +139,14 @@ theorem decide_infinite {v : ℕ → Algebra} (hv : cone p ≤ infiniteValue v) 
 old partitions. -/
 theorem simple_rows {X : Set ℕ} (hi : X.Infinite) (K : Set RowPartition.Part) (ck : K.Countable) :
     ∃ Y ⊆ X, Y.Infinite ∧ ∀ D ∈ K, FiniteRowTrace D.row Y := by
-  let x := Nat.nth X
-  have mx : StrictMono x := Nat.nth_strictMono (p := X) hi
+  let x := Nat.nth X.Mem
+  have mx : StrictMono x := Nat.nth_strictMono (p := X.Mem) hi
   choose f hf using fun (D : RowPartition.Part) i => D.cover (x i)
   obtain ⟨w,hw,can⟩ := canon_all _ (ck.image f)
   let g := x ∘ w
   refine ⟨range g,?_,infinite_range_of_injective (mx.injective.comp hw.injective),?_⟩
   · rintro _ ⟨i,rfl⟩
-    exact Nat.nth_mem_of_infinite (p := X) hi _
+    exact Nat.nth_mem_of_infinite (p := X.Mem) hi _
   intro D hd
   obtain ⟨k,hk⟩ := can _ (mem_image_of_mem _ hd)
   rcases hk with ⟨j,hj⟩ | inj

@@ -38,7 +38,7 @@ theorem countable_cover (hx : ℵ₀ < #X) (hf : FixedPointCovers #X) :
     this _ X rfl hx hf
   intro μ
   induction μ using Cardinal.lt_wf.induction with
-  | h μ ih =>
+  | ind μ ih =>
     intro Y he hy hfix
     have below {Z : Type u} (hl : ℵ₀ < #Z) (hu : #Z < #Y) :
         CoverBound Z ℵ₀ ℵ₀ 2 #Y :=

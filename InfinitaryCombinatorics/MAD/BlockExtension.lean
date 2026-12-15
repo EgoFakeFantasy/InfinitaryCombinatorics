@@ -13,7 +13,7 @@ abbrev Selector := FinSequence ℕ → Set (Set ℕ) → Set ℕ
 variable {A D : Set (Set ℕ)} {f : CIndex → Set ℕ}
 
 /-- Old members just before a stage, including all of the seed. -/
-def before (A : Set (Set ℕ)) (f : CIndex → Set ℕ) (i : CIndex) :=
+noncomputable def before (A : Set (Set ℕ)) (f : CIndex → Set ℕ) (i : CIndex) :=
   A ∪ f '' Iio i
 
 /-- Indices in the chosen thinning that simultaneously see every member of F. -/

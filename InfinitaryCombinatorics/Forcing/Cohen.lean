@@ -85,7 +85,7 @@ theorem knaster (I : Type u) : Knaster (Poset I) := by
     intro p hp
     exact subset_iUnion (fun g => {q ∈ T | f q = g}) (f p) (show p ∈ {q ∈ T | f q = f p} from ⟨hp,rfl⟩)
   obtain ⟨g,hg⟩ := fiber
-  refine ⟨_,fun p hp => ta hp.1,hg,?_⟩
+  refine ⟨{p ∈ T | f p = g},fun p hp => ta hp.1,hg,?_⟩
   intro p hp q hq ne
   apply compatible
   intro i a b ha hb

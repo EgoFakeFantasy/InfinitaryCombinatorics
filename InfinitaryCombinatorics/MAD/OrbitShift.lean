@@ -64,7 +64,7 @@ theorem Free.insert_fast (hs : Free S) (hb : Bounds G S) (hf : Fast G f)
     (ht : Thin G (range f)) : Free (insert f S) := by
   intro w
   induction w using WellFounded.induction (measure List.length).wf with
-  | h w ih =>
+  | ind w ih =>
     intro hw hr p hp
     rcases classify hb hf ht hs hw hr hp with ho | ⟨u,v,r,rfl,hu,he,hv⟩ | hd
     · exact hs ho hr hp

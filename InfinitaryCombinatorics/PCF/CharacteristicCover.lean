@@ -302,7 +302,7 @@ theorem LocalCutReading.adaptive (hc : LocalCutReading a b p d δ)
     ⟨∅,by simp,fun i h => (hn ⟨i,h⟩).elim⟩
   have readAll (ν : Cardinal.{u}) : ∀ S ∈ A, #S < δ → weight S = ν → read S := by
     induction ν using Cardinal.lt_wf.induction with
-    | h ν ih =>
+    | ind ν ih =>
       rintro S hS hsmall rfl
       by_cases hn : S.Nonempty
       · let x := p S

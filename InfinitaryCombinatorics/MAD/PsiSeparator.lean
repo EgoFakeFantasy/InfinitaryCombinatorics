@@ -56,7 +56,7 @@ def side (P : Set Pair) (B E : Set (Set ℕ)) :=
 
 theorem side_countable (cp : P.Countable) (cb : B.Countable) (E : Set (Set ℕ)) :
     (side P B E).Countable :=
-  cb.union (((cells_countable cp).mono (fun _ m => m.1)).image _)
+  cb.union (by apply Set.Countable.image; apply (cells_countable cp).mono; exact fun _ m => m.1)
 
 theorem across_sides (ad : ADFamily A) (g : Good A P) (part : A = B ∪ E)
     (dis : Disjoint B E) : Across (side P B E) (side P E B) := by

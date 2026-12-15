@@ -63,7 +63,7 @@ theorem node_escape {D : Set (Set ℕ)} (hd : D.Countable)
       exact (hh hdir).elim
     · obtain ⟨v,hv⟩ := small_side (hmin n i h)
       apply False.elim
-      have hf := orthogonal_generated_iff.mpr ht _ hv
+      have hf := orthogonal_generated_iff.mpr ht (Q n ∩ side (X i) v) hv
       apply (split_sides _ _).mp hsp v
       apply ((htq n).union hf).subset
       intro x he

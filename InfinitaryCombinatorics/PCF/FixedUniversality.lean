@@ -49,7 +49,7 @@ theorem fixed_uniform_iff :
   unfold FixedPointCovers
   intro μ
   induction μ using Cardinal.lt_wf.induction with
-  | h μ ih =>
+  | ind μ ih =>
     intro hμ hm hf hfix
     have hs : μ.IsSingular := ⟨hm.le,(hf.trans_lt hm).ne⟩
     have hω := Order.le_succ (ℵ₀ : Cardinal.{u})
