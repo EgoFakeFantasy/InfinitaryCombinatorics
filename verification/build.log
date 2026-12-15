@@ -1,4 +1,4 @@
-ℹ [3652/3739] Replayed Formalizations.A1.Check
+ℹ [3686/3784] Replayed Formalizations.A1.Check
 info: Formalizations/A1/Check.lean:91:0: 'InfinitaryCombinatorics.Formalizations.A1.cantorPair_closedForm' depends on axioms: [propext, Quot.sound]
 info: Formalizations/A1/Check.lean:92:0: 'InfinitaryCombinatorics.Formalizations.A1.countable_convex_partition' depends on axioms: [propext,
  Classical.choice,
@@ -19,17 +19,18 @@ info: Formalizations/A1/Check.lean:97:0: 'InfinitaryCombinatorics.Formalizations
 info: Formalizations/A1/Check.lean:98:0: 'InfinitaryCombinatorics.Formalizations.A1.KA_implies_KAomegaOne' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-✔ [3750/3770] Built InfinitaryCombinatorics.PCF.TerminalCutLaw (1.6s)
-✔ [3753/3770] Built InfinitaryCombinatorics.PCF.FiniteBandTest (1.4s)
-✔ [3756/3770] Built InfinitaryCombinatorics.PCF.CutWindow (1.4s)
-✔ [3758/3770] Built InfinitaryCombinatorics.PCF.UpperBarrier (1.3s)
-✔ [3760/3770] Built InfinitaryCombinatorics.PCF.CutHeightLaw (1.3s)
-✔ [3761/3771] Built InfinitaryCombinatorics.PCF.BarrierLadder (1.3s)
-✔ [3762/3772] Built InfinitaryCombinatorics.PCF.BarrierValues (1.4s)
-✔ [3764/3772] Built InfinitaryCombinatorics.PCF.BarrierTurn (1.3s)
-✔ [3766/3784] Built InfinitaryCombinatorics.PCF.BarrierTrace (1.4s)
-✔ [3767/3784] Built InfinitaryCombinatorics.PCF.TerminalStair (1.4s)
-✔ [3769/3790] Built InfinitaryCombinatorics.PCF.TerminalStairClub (1.7s)
-✔ [3771/3790] Built InfinitaryCombinatorics.PCF (1.1s)
-✔ [3775/3801] Built InfinitaryCombinatorics (2.3s)
-Build completed successfully (3801 jobs).
+✔ [3769/3796] Built InfinitaryCombinatorics.PCF.TailImage (1.7s)
+✔ [3770/3796] Built InfinitaryCombinatorics.PCF.ForwardPrune (1.3s)
+✔ [3772/3802] Built InfinitaryCombinatorics.PCF.TailKernel (1.3s)
+✔ [3774/3802] Built InfinitaryCombinatorics.PCF.RightmostCut (1.4s)
+✔ [3777/3804] Built InfinitaryCombinatorics.PCF.StableTerminal (1.6s)
+✔ [3780/3807] Built InfinitaryCombinatorics.PCF.ForwardValue (1.4s)
+✔ [3785/3813] Built InfinitaryCombinatorics.PCF.ForwardLift (1.3s)
+✔ [3789/3813] Built InfinitaryCombinatorics.PCF.TerminalForward (1.3s)
+✔ [3793/3813] Built InfinitaryCombinatorics.PCF.TerminalGap (1.4s)
+✔ [3796/3813] Built InfinitaryCombinatorics.PCF.TerminalRealization (1.3s)
+✔ [3798/3813] Built InfinitaryCombinatorics.PCF.TerminalAlternative (1.5s)
+✔ [3800/3813] Built InfinitaryCombinatorics.PCF.ForwardClub (1.4s)
+✔ [3802/3813] Built InfinitaryCombinatorics.PCF (1.1s)
+✔ [3804/3813] Built InfinitaryCombinatorics (2.1s)
+Build completed successfully (3813 jobs).
