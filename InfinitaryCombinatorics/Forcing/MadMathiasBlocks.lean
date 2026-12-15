@@ -36,7 +36,7 @@ def endpoints (X : ℕ → Set (Set ℕ)) (b : Set ℕ) (n : ℕ) :=
 
 theorem find_block (hx : ∀ i, FinPositive (generatedIdeal A) (X i))
     (hb : InIdeal A b) (n : ℕ) : (endpoints X b n).Nonempty := by
-  obtain ⟨s,hs,ds⟩ := (hx n).2 _ (hb.union (inIdeal_of_finite _ (finite_Iio n)))
+  obtain ⟨s,hs,ds⟩ := (hx n).2 (b ∪ Iio n) (hb.union (inIdeal_of_finite _ (finite_Iio n)))
   obtain ⟨m,hm⟩ := ((hx n).1 s hs).1.bddAbove
   exact ⟨m,s,hs,fun _ h => ⟨le_of_not_gt fun e =>
     Set.disjoint_left.mp ds h (Or.inr e),hm h⟩,ds.mono_right subset_union_left⟩

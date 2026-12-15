@@ -137,7 +137,7 @@ lemma predGraph_local {A : Set ℕ} (hA : A.Infinite) :
       obtain ⟨p,hp,hi⟩ := hLm (Y \ predGraph A)
         (fun x hx => ⟨hYA x hx.1,hx.2⟩) hZ
         (fun m => (hfin m).subset (fun _ hx => ⟨hx.1.1,hx.2⟩))
-      exact ⟨p,Or.inr hp,hi.mono (fun _ hx => ⟨hx.1.1,hx.2⟩)⟩
+      exact ⟨p,Or.inr hp,(by apply hi.mono; exact fun _ hx => ⟨hx.1.1,hx.2⟩)⟩
 
 /-- Ordinary maximal completion of all predecessor graphs, with exact size control. -/
 theorem predecessor_completion {H : Set (Set ℕ)} (hH : MAD H)
@@ -178,7 +178,7 @@ theorem predecessor_completion {H : Set (Set ℕ)} (hH : MAD H)
         exact Set.Infinite.of_image Prod.fst (hi.mono hs)
       obtain ⟨p,hp,hpi⟩ := hPm ⟨A,hA⟩ Z (fun _ hx => hx.2) hZi
         (fun m => (hf m).subset (fun _ hx => ⟨hx.1.1,hx.2⟩))
-      exact ⟨p,Or.inr (mem_iUnion.mpr ⟨⟨A,hA⟩,hp⟩),hpi.mono (fun _ hx => ⟨hx.1.1,hx.2⟩)⟩
+      exact ⟨p,Or.inr (mem_iUnion.mpr ⟨⟨A,hA⟩,hp⟩),(by apply hpi.mono; exact fun _ hx => ⟨hx.1.1,hx.2⟩)⟩
     · have : ∃ m, (Y ∩ predColumn m).Infinite := by
         simpa only [CellFinite, not_forall, Set.not_finite] using hf
       obtain ⟨m,hm⟩ := this
@@ -332,8 +332,8 @@ theorem predecessor_completion_triangle {H : Set (Set ℕ)} (hH : MAD H)
     ?_,hGM,?_⟩
   · intro Y hYW hY
     obtain ⟨a,ha,hYa⟩ := hK.2 Y hY
-    have hai : (a ∩ predTriangle).Infinite := hYa.mono (fun _ hx => ⟨hx.2,hYW hx.1⟩)
-    exact ⟨a ∩ predTriangle,⟨hai,a,ha,rfl⟩,hYa.mono (fun _ hx => ⟨hx.1,hx.2,hYW hx.1⟩)⟩
+    have hai : (a ∩ predTriangle).Infinite := (by apply hYa.mono; exact fun _ hx => ⟨hx.2,hYW hx.1⟩)
+    exact ⟨a ∩ predTriangle,⟨hai,a,ha,rfl⟩,(by apply hYa.mono; exact fun _ hx => ⟨hx.1,hx.2,hYW hx.1⟩)⟩
   · apply le_antisymm ((restriction_card_le K predTriangle).trans_eq hKc)
     calc
       almostDisjointnessNumber = #H := hHc.symm
