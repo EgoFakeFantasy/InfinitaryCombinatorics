@@ -4,6 +4,15 @@ import Lean
 /-! Consumer checks: these statements deliberately spell out the intended public semantics. -/
 open Set Cardinal InfinitaryCombinatorics
 
+open scoped InfinitaryCombinatorics.Forcing.Boolean.Below in
+open Forcing.Boolean YesMetaZFC.SetTheory.Definitional.Project in
+example {B : Type*} [CompleteBooleanAlgebra B] {s : Sentence} (h : sentence B s ≠ ⊥) :
+    Consistent (YesMetaZFC.SetTheory.Theory.insert s YesMetaZFC.SetTheory.ZFC) ∧
+    Nontrivial (Set.Iic (sentence B s)) ∧
+    ∀ t, YesMetaZFC.SetTheory.Theory.insert s YesMetaZFC.SetTheory.ZFC t →
+      sentence (Set.Iic (sentence B s)) t = ⊤ :=
+  ⟨zfc_consistent_insert h, Below.realize h⟩
+
 open Forcing Forcing.Boolean Invariants.Relational MeasureTheory in
 example {Ω X Y I J : Type} [MeasurableSpace Ω] (μ : Measure Ω)
     [IsFiniteMeasure μ] [NeZero μ] (U : Point (Completion (Forcing.Random.Poset μ)))
