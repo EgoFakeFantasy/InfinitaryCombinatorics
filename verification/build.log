@@ -1,4 +1,4 @@
-ℹ [3847/3976] Replayed Formalizations.A1.Check
+ℹ [3703/3987] Replayed Formalizations.A1.Check
 info: Formalizations/A1/Check.lean:91:0: 'InfinitaryCombinatorics.Formalizations.A1.cantorPair_closedForm' depends on axioms: [propext, Quot.sound]
 info: Formalizations/A1/Check.lean:92:0: 'InfinitaryCombinatorics.Formalizations.A1.countable_convex_partition' depends on axioms: [propext,
  Classical.choice,
@@ -19,16 +19,17 @@ info: Formalizations/A1/Check.lean:97:0: 'InfinitaryCombinatorics.Formalizations
 info: Formalizations/A1/Check.lean:98:0: 'InfinitaryCombinatorics.Formalizations.A1.KA_implies_KAomegaOne' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-✔ [3964/3976] Built InfinitaryCombinatorics.PCF.CleanAddressLayer (1.8s)
-✔ [3965/3976] Built InfinitaryCombinatorics.PCF.LayerCounting (1.4s)
-✔ [3966/3976] Built InfinitaryCombinatorics.PCF.AddressHeightThin (1.4s)
-✔ [3967/3976] Built InfinitaryCombinatorics.PCF.PurifiedHeightBand (1.2s)
-✔ [3968/3976] Built InfinitaryCombinatorics.PCF.AvoidedLowBand (1.4s)
-✔ [3969/3976] Built InfinitaryCombinatorics.PCF.SurvivingAnchor (1.4s)
-✔ [3970/3976] Built InfinitaryCombinatorics.PCF.AddressLawGuard (1.3s)
-✔ [3971/3976] Built InfinitaryCombinatorics.PCF.CleanAddressValue (1.4s)
-✔ [3972/3976] Built InfinitaryCombinatorics.PCF.CleanPanelOrders (1.5s)
-✔ [3973/3976] Built InfinitaryCombinatorics.PCF.NarrowPanelTrace (1.4s)
-✔ [3974/3976] Built InfinitaryCombinatorics.PCF (1.1s)
-✔ [3975/3976] Built InfinitaryCombinatorics (2.5s)
-Build completed successfully (3976 jobs).
+✔ [3974/3987] Built InfinitaryCombinatorics.PCF.HeightTraceOrder (1.7s)
+✔ [3975/3987] Built InfinitaryCombinatorics.PCF.AnchorValueBound (1.5s)
+✔ [3976/3987] Built InfinitaryCombinatorics.PCF.AnchorValueEscape (1.4s)
+✔ [3977/3987] Built InfinitaryCombinatorics.PCF.PersistentLowTest (1.4s)
+✔ [3978/3987] Built InfinitaryCombinatorics.PCF.StablePanelBlock (1.4s)
+✔ [3979/3987] Built InfinitaryCombinatorics.PCF.LowHeightMinimum (1.4s)
+✔ [3980/3987] Built InfinitaryCombinatorics.PCF.OrderedLowLaw (1.4s)
+✔ [3981/3987] Built InfinitaryCombinatorics.PCF.RisingPanelRecursion (1.4s)
+✔ [3982/3987] Built InfinitaryCombinatorics.PCF.DiagonalHeightTrace (1.3s)
+✔ [3983/3987] Built InfinitaryCombinatorics.PCF.RisingTraceWidths (1.4s)
+✔ [3984/3987] Built InfinitaryCombinatorics.PCF.InnerOrderAlternative (1.4s)
+✔ [3985/3987] Built InfinitaryCombinatorics.PCF (1.1s)
+✔ [3986/3987] Built InfinitaryCombinatorics (2.7s)
+Build completed successfully (3987 jobs).
