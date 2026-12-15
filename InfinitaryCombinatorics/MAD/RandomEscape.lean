@@ -29,7 +29,7 @@ variable {A : Set (Set ℕ)} {E : Events}
 
 theorem trimmed {ε : ℝ≥0∞} (pos : ε ≠ 0)
     (size : #A < additivity nullIdeal)
-    (old : ∀ a ∈ A, (misses E).Small a) :
+    (old : ∀ a ∈ A, (misses E).Small (· ∈ a)) :
     ∃ O : Set (ℕ → Bool), IsOpen O ∧ law O < ε ∧
       ∀ a ∈ A, ∃ m : ℕ, Hits.eventUnion E (a \ Iio m) ⊆ O := by
   obtain ⟨δ,hd,tot⟩ := ENNReal.exists_pos_sum_of_countable (one_ne_zero : (1:ℝ≥0∞) ≠ 0) ℕ
@@ -50,9 +50,9 @@ theorem trimmed {ε : ℝ≥0∞} (pos : ε ≠ 0)
 
 theorem escape (meas : ∀ i, MeasurableSet (E i)) (p : (misses E).IsProper)
     (size : #A < additivity nullIdeal)
-    (old : ∀ a ∈ A, (misses E).Small a) (f : ℕ → List ℕ) :
+    (old : ∀ a ∈ A, (misses E).Small (· ∈ a)) (f : ℕ → List ℕ) :
     ∃ b : Set ℕ, b.Infinite ∧ b ∈ Orthogonal A ∧
-      Positive (misses E) b ∧ MadMiller.trace.Small (f '' b) := by
+      Positive (misses E) b ∧ MadMiller.trace.Small (· ∈ f '' b) := by
   have nz : law (Hits.recur E Set.univ) ≠ 0 :=
     fun e => p ((Hits.exh_iff law meas _).mpr e)
   obtain ⟨O,ho,lo,tail⟩ := trimmed nz size old

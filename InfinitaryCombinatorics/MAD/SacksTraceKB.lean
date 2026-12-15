@@ -39,7 +39,7 @@ theorem visits_perfect (pos : Positive trace W) :
   exact ⟨⟨K,h,nk⟩,s.trans l⟩
 
 private theorem fresh_cell {q : Poset} (sub : q.val ⊆ visits W) (f : W → ℕ)
-    (small : ∀ m : ℕ, trace.Small (Subtype.val '' (f ⁻¹' Iic m : Set W)))
+    (small : ∀ m : ℕ, trace.Small (· ∈ (Subtype.val '' (f ⁻¹' Iic m : Set W))))
     (u : Cell q) (n m : ℕ) :
     ∃ t : W × Cell q, m < f t.1 ∧ n ≤ t.1.val.length ∧ t.2.cond ≤ u.cond ∧
       t.2.cond.val ⊆ patch t.1.val := by
@@ -68,9 +68,9 @@ private theorem fresh_cell {q : Poset} (sub : q.val ⊆ visits W) (f : W → ℕ
 /-- A single thinning works for all small preimages: it strictly
 separates the labels and embeds the branch space in the limsup. -/
 theorem thin_trace (pos : Positive trace W) (f : W → ℕ)
-    (small : ∀ m : ℕ, trace.Small (Subtype.val '' (f ⁻¹' Iic m : Set W))) :
+    (small : ∀ m : ℕ, trace.Small (· ∈ (Subtype.val '' (f ⁻¹' Iic m : Set W)))) :
     ∃ t : List Bool → W, Function.Injective (f ∘ t) ∧ ∀ U : Set W,
-      trace.Small (Subtype.val '' U) → trace.Small (t ⁻¹' U) := by
+      trace.Small (· ∈ Subtype.val '' U) → trace.Small (· ∈ t ⁻¹' U) := by
   classical
   obtain ⟨q,sub⟩ := visits_perfect pos
   obtain ⟨root⟩ := Cell.inhabited q
@@ -154,16 +154,16 @@ theorem thin_trace (pos : Positive trace W) (f : W → ℕ)
 /-- The positive domain is a true subtype. A reduction on just one
 positive domain suffices to recover a globally injective reduction. -/
 theorem injective_of_domain (hj : Admissible J) (pos : Positive trace W)
-    (f : W → ℕ) (hf : ∀ a : Set ℕ, J.Small a →
-      trace.Small (Subtype.val '' (f ⁻¹' a : Set W))) :
+    (f : W → ℕ) (hf : ∀ a : Set ℕ, J.Small (· ∈ a) →
+      trace.Small (· ∈ (Subtype.val '' (f ⁻¹' a : Set W)))) :
     ∃ g : List Bool → ℕ, Function.Injective g ∧
-      ∀ a : Set ℕ, J.Small a → trace.Small (g ⁻¹' a) := by
+      ∀ a : Set ℕ, J.Small (· ∈ a) → trace.Small (· ∈ g ⁻¹' a) := by
   obtain ⟨t,hi,ht⟩ := thin_trace pos f (fun m => hf _ (hj.finite_small (finite_le_nat m)))
   exact ⟨f ∘ t,hi,fun a ha => ht _ (hf a ha)⟩
 
 theorem trace_iff_domain (hj : Admissible J) (hW : Positive trace W) :
-    Katetov J trace ↔ ∃ f : W → ℕ, ∀ a : Set ℕ, J.Small a →
-      trace.Small (Subtype.val '' (f ⁻¹' a : Set W)) := by
+    Katetov J trace ↔ ∃ f : W → ℕ, ∀ a : Set ℕ, J.Small (· ∈ a) →
+      trace.Small (· ∈ (Subtype.val '' (f ⁻¹' a : Set W))) := by
   constructor
   · rintro ⟨f,hf⟩
     refine ⟨fun w => f w.val,fun a ha => trace.subset_small (hf a ha) ?_⟩
@@ -175,7 +175,7 @@ theorem trace_iff_domain (hj : Admissible J) (hW : Positive trace W) :
 
 theorem trace_iff_injective (hj : Admissible J) :
     Katetov J trace ↔ ∃ f : List Bool → ℕ, Function.Injective f ∧
-      ∀ a : Set ℕ, J.Small a → trace.Small (f ⁻¹' a) := by
+      ∀ a : Set ℕ, J.Small (· ∈ a) → trace.Small (· ∈ f ⁻¹' a) := by
   constructor
   · intro h
     obtain ⟨f,hf⟩ := (trace_iff_domain hj trace_admissible.1).mp h
@@ -190,7 +190,7 @@ theorem trace_iff_katetovBlass (hj : Admissible J) :
 
 theorem trace_iff_injective_domain (hj : Admissible J) (hW : Positive trace W) :
     Katetov J trace ↔ ∃ f : W → ℕ, Function.Injective f ∧
-      ∀ a : Set ℕ, J.Small a → trace.Small (Subtype.val '' (f ⁻¹' a : Set W)) := by
+      ∀ a : Set ℕ, J.Small (· ∈ a) → trace.Small (· ∈ (Subtype.val '' (f ⁻¹' a : Set W))) := by
   constructor
   · intro h
     obtain ⟨f,inj,hf⟩ := (trace_iff_injective hj).mp h
@@ -204,7 +204,7 @@ theorem trace_iff_injective_domain (hj : Admissible J) (hW : Positive trace W) :
 every labeling on that subdomain, and a positive set of hits. -/
 theorem no_trace_iff_positive (hj : Admissible J) :
     ¬ Katetov J trace ↔ ∀ W : Set (List Bool), Positive trace W → ∀ f : W → ℕ,
-      ∃ a : Set ℕ, J.Small a ∧ Positive trace (Subtype.val '' (f ⁻¹' a : Set W)) := by
+      ∃ a : Set ℕ, J.Small (· ∈ a) ∧ Positive trace (Subtype.val '' (f ⁻¹' a : Set W)) := by
   constructor
   · intro h W hW f
     by_contra! miss
@@ -217,7 +217,7 @@ theorem no_trace_iff_positive (hj : Admissible J) :
 theorem no_trace_iff_positive_injective (hj : Admissible J) :
     ¬ Katetov J trace ↔ ∀ W : Set (List Bool), Positive trace W → ∀ f : W → ℕ,
       Function.Injective f →
-      ∃ a : Set ℕ, J.Small a ∧ Positive trace (Subtype.val '' (f ⁻¹' a : Set W)) := by
+      ∃ a : Set ℕ, J.Small (· ∈ a) ∧ Positive trace (Subtype.val '' (f ⁻¹' a : Set W)) := by
   refine ⟨fun h W hW f _ => (no_trace_iff_positive hj).mp h W hW f, ?_⟩
   intro h red
   obtain ⟨f,hi,hf⟩ := (trace_iff_injective_domain hj trace_admissible.1).mp red
@@ -226,7 +226,7 @@ theorem no_trace_iff_positive_injective (hj : Admissible J) :
 
 theorem no_trace_iff_injective (hj : Admissible J) :
     ¬ Katetov J trace ↔ ∀ f : List Bool → ℕ, Function.Injective f →
-      ∃ a : Set ℕ, J.Small a ∧ Positive trace (f ⁻¹' a) := by
+      ∃ a : Set ℕ, J.Small (· ∈ a) ∧ Positive trace (f ⁻¹' a) := by
   constructor
   · intro h f _
     by_contra! miss

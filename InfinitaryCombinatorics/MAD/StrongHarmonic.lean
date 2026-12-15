@@ -19,7 +19,7 @@ theorem strong_harmonic_extension {A : Set (Set ℕ)}
     (small : SmallFamily ideal A) :
     ∃ D, A ⊆ D ∧ MAD D ∧ #D = 𝔠 ∧ CompletelySeparable D ∧ StrongMembers D ∧
       StronglyTight (generatedIdeal D) ∧
-      (∀ s : Set ℕ, InIdeal D s → ideal.Small s) ∧
+      (∀ s : Set ℕ, InIdeal D s → ideal.Small (· ∈ s)) ∧
       InfiniteName name ∧ (⨅ a : D, finiteOn name a.val) = ⊤ := by
   obtain ⟨D,sub,mem,mad,size,cs,strong,hit⟩ := strong_extension_inside
     Random.Harmonic.tall (summable_pIdeal _) h ha hc small
@@ -31,11 +31,11 @@ theorem strong_harmonic_extension {A : Set (Set ℕ)}
 exhibiting an admissible Fσ ideal containing the entire generated ideal. -/
 theorem strong_random_ch (ch : (𝔠 : Cardinal.{0}) = ℵ₁) :
     ∃ D : Set (Set ℕ), MAD D ∧ StronglyTight (generatedIdeal D) ∧
-      (∀ a ∈ D, ideal.Small a) ∧ InfiniteName name ∧
+      (∀ a ∈ D, ideal.Small (· ∈ a)) ∧ InfiniteName name ∧
       (⨅ a : D, finiteOn name a.val) = ⊤ ∧
       ∃ J : SetIdeal ℕ, Admissible J ∧
         (∃ F : ℕ → Set (ℕ → Bool), (∀ n, IsClosed (F n)) ∧ codes J = ⋃ n, F n) ∧
-        ∀ s : Set ℕ, InIdeal D s → J.Small s := by
+        ∀ s : Set ℕ, InIdeal D s → J.Small (· ∈ s) := by
   have bc : boundingNumber = 𝔠 :=
     le_antisymm (bounding_le_dominating.trans dominating_le_continuum)
       (ch.le.trans (aleph_one_le_iff.mpr aleph0_lt_boundingNumber))

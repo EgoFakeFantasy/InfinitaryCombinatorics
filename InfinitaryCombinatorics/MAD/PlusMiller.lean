@@ -78,7 +78,7 @@ private theorem thin (hS : Regular A S) (inside : ∀ s, g s ∈ S) (hg : Separa
     exact ⟨p.1.subset (List.mem_cons_self ..),p.2.1,(Nat.succ_le_succ (grows hu s)).trans p.2.2⟩
 
 private theorem shallow {W : Set (List ℕ)} {n : ℕ}
-    (h : ∀ s ∈ W, s.length ≤ n) : trace.Small W := by
+    (h : ∀ s ∈ W, s.length ≤ n) : trace.Small (· ∈ W) := by
   refine ⟨fun _ => 0,fun x hh => ?_⟩
   obtain ⟨i,l,m⟩ := hh (n+1)
   have g := h _ m

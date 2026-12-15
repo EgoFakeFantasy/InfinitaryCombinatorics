@@ -166,11 +166,11 @@ noncomputable def typeSeq (k : ℕ) : DisjointType (nk k) where
     · left
       refine ⟨⟨i, hi⟩, ?_⟩
       apply Fin.ext
-      simpa using hpi
+      simpa using! hpi
     · right
       refine ⟨⟨j, hj⟩, ?_⟩
       apply Fin.ext
-      simpa using hpj
+      simpa using! hpj
 
 theorem typeSeq_left_apply (k : ℕ) (i : Fin (nk k)) :
     ((typeSeq k).left i).val = leftPos k i.val := rfl

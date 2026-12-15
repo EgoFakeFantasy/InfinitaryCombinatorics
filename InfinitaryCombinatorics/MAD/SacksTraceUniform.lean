@@ -14,7 +14,7 @@ namespace InfinitaryCombinatorics.Forcing.Sacks
 open Set SetIdeal
 
 def countableBranches : SetIdeal Space where
-  Small s := Set.Countable s
+  Small s := Set.Countable {x | s x}
   empty_small := countable_empty
   subset_small := by
     intro s t hs ht

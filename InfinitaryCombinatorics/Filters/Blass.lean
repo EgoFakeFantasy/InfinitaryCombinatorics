@@ -22,7 +22,7 @@ theorem FiniteToOne.comp {f : Y → X} {g : Z → Y} (hf : FiniteToOne f)
     (hg : FiniteToOne g) : FiniteToOne (f ∘ g) := fun _ hs => hg _ (hf _ hs)
 
 def KatetovBlass (J : SetIdeal X) (K : SetIdeal Y) :=
-  ∃ f : Y → X, FiniteToOne f ∧ ∀ s : Set X, J.Small s → K.Small (f ⁻¹' s : Set Y)
+  ∃ f : Y → X, FiniteToOne f ∧ ∀ s : Set X, J.Small (· ∈ s) → K.Small (· ∈ (f ⁻¹' s : Set Y))
 
 def RudinBlass (J : SetIdeal X) (K : SetIdeal Y) :=
   ∃ f : Y → X, FiniteToOne f ∧ K.pushforward f = J

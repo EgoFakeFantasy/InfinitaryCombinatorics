@@ -23,7 +23,7 @@ variable {B X Y : Type} [CompleteBooleanAlgebra B] {p : B}
 /-- Every old small set is avoided at some point, and hit only finitely
 often. Quantifiers for both assertions range over refinements of p. -/
 def Witness (I : SetIdeal X) (p : B) (w : X → B) : Prop :=
-  ∀ a : Set X, I.Small a →
+  ∀ a : Set X, I.Small (· ∈ a) →
     (∀ q ≤ p, q ≠ ⊥ → ∃ x ∉ a, q ⊓ w x ≠ ⊥) ∧
     (∀ q ≤ p, q ≠ ⊥ → ∃ r ≤ q, r ≠ ⊥ ∧ ∃ u : Set X, u.Finite ∧
       ∀ x ∈ a, x ∉ u → r ⊓ w x = ⊥)
@@ -62,7 +62,7 @@ theorem le_of_dense {b : B}
 
 theorem witness_iff {K : SetIdeal ℕ} (adm : Admissible K) (v : ℕ → B) :
     Witness K p v ↔ p ≤ infiniteValue v ∧
-      ∀ a : Set ℕ, K.Small a → p ≤ finiteOn v a := by
+      ∀ a : Set ℕ, K.Small (· ∈ a) → p ≤ finiteOn v a := by
   constructor
   · intro h
     refine ⟨le_iInf fun k => le_of_dense fun q qp pos => ?_,fun a ha =>

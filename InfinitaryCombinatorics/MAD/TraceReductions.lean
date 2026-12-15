@@ -66,7 +66,7 @@ theorem Schedule.finiteToOne [TopologicalSpace Y] [DiscreteTopology Y] [Finite Y
 
 /-- A prefix-reading map suffices, without choosing a topology. -/
 theorem reduce [Nonempty Y] (hc : Reads F) (hit : ∀ x, F x ∈ visits W)
-    (map : ∀ a : Set (ℕ → X), I.Small a → J.Small (F ⁻¹' a : Set (ℕ → Y))) :
+    (map : ∀ a : Set (ℕ → X), I.Small (· ∈ a) → J.Small (· ∈ (F ⁻¹' a : Set (ℕ → Y)))) :
     Katetov ((ideal I).localize W) (ideal J) := by
   obtain ⟨_,_,hw⟩ := hit Classical.ofNonempty 0
   obtain ⟨f,hf⟩ := schedule F (Set.nonempty_of_mem hw)
@@ -75,7 +75,7 @@ theorem reduce [Nonempty Y] (hc : Reads F) (hit : ∀ x, F x ∈ visits W)
 
 theorem reduce_finite [TopologicalSpace Y] [DiscreteTopology Y] [Finite Y] [Nonempty Y]
     (hc : Reads F) (hit : ∀ x, F x ∈ visits W)
-    (map : ∀ a : Set (ℕ → X), I.Small a → J.Small (F ⁻¹' a : Set (ℕ → Y))) :
+    (map : ∀ a : Set (ℕ → X), I.Small (· ∈ a) → J.Small (· ∈ (F ⁻¹' a : Set (ℕ → Y)))) :
     KatetovBlass ((ideal I).localize W) (ideal J) := by
   obtain ⟨_,_,hw⟩ := hit Classical.ofNonempty 0
   obtain ⟨f,hf⟩ := schedule F (Set.nonempty_of_mem hw)
@@ -85,7 +85,7 @@ theorem reduce_finite [TopologicalSpace Y] [DiscreteTopology Y] [Finite Y] [None
 /-- Meza-Alcántara's continuous Katětov reduction theorem. -/
 theorem continuous_katetov [TopologicalSpace X] [DiscreteTopology X]
     [TopologicalSpace Y] [DiscreteTopology Y] [Nonempty Y] (hc : Continuous F)
-    (map : ∀ a : Set (ℕ → X), I.Small a → J.Small (F ⁻¹' a : Set (ℕ → Y))) :
+    (map : ∀ a : Set (ℕ → X), I.Small (· ∈ a) → J.Small (· ∈ (F ⁻¹' a : Set (ℕ → Y)))) :
     Katetov (ideal I) (ideal J) := by
   obtain ⟨f,hf⟩ := schedule F (univ_nonempty : (univ : Set (List X)).Nonempty)
   have hit (x) : F x ∈ visits univ := fun n => ⟨n,le_rfl,mem_univ _⟩

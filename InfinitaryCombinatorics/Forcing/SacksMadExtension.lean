@@ -55,7 +55,7 @@ theorem extension_of_cov_category (cov : covering category = 𝔠)
     have inj : Function.Injective f := by
       by_contra h
       exact ok (fun i => (h i).elim)
-    have old : ∀ a ∈ B, trace.Small (f ⁻¹' a) :=
+    have old : ∀ a ∈ B, trace.Small (· ∈ f ⁻¹' a) :=
       fun a m => of_not_not fun bad => ok (fun _ => ⟨a,m,bad⟩)
     obtain ⟨b,hi,ho,pos⟩ := trace_escape hb.1.nonempty (hs.trans_eq cov.symm) inj old
     exact ⟨b,ad_insert_orthogonal hb.2 hi ho,fun _ h _ => ⟨b,h (mem_insert _ _),pos⟩⟩

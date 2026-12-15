@@ -9,11 +9,11 @@ common size and localize their codes. -/
 namespace InfinitaryCombinatorics.Invariants.Cichon
 open Set Cardinal SetIdeal
 
-abbrev NullSet := {A : Set Real₂ // nullIdeal.Small A}
+abbrev NullSet := {A : Set Real₂ // nullIdeal.Small (· ∈ A)}
 
 theorem category_reduction :
     ∃ enc : NullSet → Pattern → ℕ → ℕ, ∃ B : NullSet → NullSet → Set Real₂,
-      (∀ a b, category.Small (B a b)) ∧ ∀ a b p f, strikes f ⊆ a.val →
+      (∀ a b, category.Small (· ∈ B a b)) ∧ ∀ a b p f, strikes f ⊆ a.val →
         strikes (enc a p) ⊆ b.val → avoid p f ⊆ B a b := by
   obtain ⟨w,hw⟩ := null_localization
   choose S hs hcatch using fun a : NullSet => hw a.val a.property

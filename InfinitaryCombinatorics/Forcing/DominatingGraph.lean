@@ -32,7 +32,7 @@ private theorem prefix_bound (h : PartitionName v) (k : ℕ) (q : B) (nz : q ≠
     exact bot_unique ((inf_le_inf_right _ inf_le_left).trans_eq
       (miss n lt m (fun e => hnm (mem_insert_of_mem _ e))))
 
-theorem bound_rows {a : Set (ℕ × ℕ)} (ha : finiteSquare.Small a) :
+theorem bound_rows {a : Set (ℕ × ℕ)} (ha : finiteSquare.Small (· ∈ a)) :
     ∃ f : ℕ → ℕ, ∃ k, ∀ n ≥ k, ∀ m, (n,m) ∈ a → m < f n := by
   obtain ⟨k,hk⟩ := ((finiteSquare_small _).mp ha).bddAbove
   have h (n : ℕ) : ∃ t : ℕ, k + 1 ≤ n → ∀ m, (n,m) ∈ a → m < t := by

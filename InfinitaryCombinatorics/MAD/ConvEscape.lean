@@ -17,7 +17,7 @@ variable {A : Set (Set ℕ)}
 /-- A simultaneous positive escape for fewer than continuum many old small
 sets, even if they do not form an almost disjoint family. -/
 theorem simultaneous {ι : Type} (hι : #ι < 𝔠) (S : ι → Set Point)
-    (hS : ∀ i, ideal.Small (S i)) :
+    (hS : ∀ i, ideal.Small (· ∈ S i)) :
     ∃ D : Set Point, Positive ideal D ∧ ∀ i, (D ∩ S i).Finite := by
   classical
   choose K hk hs using fun i => sparse_of_small (hS i)

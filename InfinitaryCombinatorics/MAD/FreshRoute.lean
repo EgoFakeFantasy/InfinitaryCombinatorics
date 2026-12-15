@@ -60,7 +60,7 @@ theorem fresh_route (J : SetIdeal ℕ) (hs : Positive J s)
     (split : ∀ u, Positive J u → ∃ i, ∀ v, Positive J (u ∩ side (X i) v))
     (hc : #L < 𝔠) :
     ∃ (w : Word) (Q : ℕ → Set ℕ), Q 0 = s ∧ Antitone Q ∧ (∀ n, Positive J (Q n)) ∧
-      (∀ i < w.stop, ∃ n, J.Small (Q n \ side (X i) (w.bit i) : Set ℕ)) ∧ Fresh L w := by
+      (∀ i < w.stop, ∃ n, J.Small (· ∈ (Q n \ side (X i) (w.bit i) : Set ℕ))) ∧ Fresh L w := by
   classical
   let Y := {u : Set ℕ // Positive J u}
   let good (u : Y) (i : SIndex) := ∀ v, Positive J (u.val ∩ side (X i) v)
@@ -100,7 +100,7 @@ theorem fresh_route (J : SetIdeal ℕ) (hs : Positive J s)
   obtain ⟨b,hb,least⟩ := wellFounded_lt.has_min {i | ∀ n, d f n < i} ⟨z,hz⟩
   change ∀ n, d f n < b at hb
   have choice (i : SIndex) : ∃ v, (b ≤ i → v = false) ∧
-      (i < b → ∃ n, J.Small (Q f n \ side (X i) v : Set ℕ)) := by
+      (i < b → ∃ n, J.Small (· ∈ (Q f n \ side (X i) v : Set ℕ))) := by
     rcases lt_or_ge i b with hi | hi
     · have he : ∃ n, i ≤ d f n := by
         by_contra! hn

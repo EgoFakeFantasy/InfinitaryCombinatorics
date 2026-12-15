@@ -55,7 +55,7 @@ theorem tall_iff_not_kb_fin (hi : Admissible I) : Tall I ↔ ¬ KatetovBlass I (
     by_contra hn
     exact h (kb_fin_of_not_tall hn)⟩
 
-theorem kb_localize (I : SetIdeal ℕ) (s : Set ℕ) : KatetovBlass I (I.localize s) :=
+theorem kb_localize (I : SetIdeal ℕ) (s : Set ℕ) : KatetovBlass I (I.localize (· ∈ s)) :=
   ⟨id,fun _ h => h,fun _ ha => I.subset_small ha (fun _ hx => hx.1)⟩
 
 end SetIdeal
@@ -77,7 +77,7 @@ theorem mad_iff_not_kb_fin (ha : R0.AlmostDisjoint A) :
 /-- Even on an arbitrary positive restriction, Fin² cannot reduce to an
 AD ideal. We use the existing positive pseudointersection theorem. -/
 theorem generated_weakP_local (ha : ADFamily A) (hs : ¬ InIdeal A s) :
-    WeakPIdeal ((generatedIdeal A).localize s) := by
+    WeakPIdeal ((generatedIdeal A).localize (· ∈ s)) := by
   intro r hr
   let Q (n : ℕ) := s \ r ⁻¹' Iic n
   have hq : Antitone Q := fun _ _ h => diff_subset_diff_right
@@ -149,20 +149,20 @@ theorem mad_sandwich (ha : MAD A) :
 ideal: include the singleton tests when the family need not cover ω. -/
 theorem katetovMap_generated_iff {Y : Type} {I : SetIdeal Y} {f : Y → ℕ} :
     KatetovMap (generatedIdeal A) I f ↔
-      (∀ n, I.Small {y | f y = n}) ∧ ∀ a ∈ A, I.Small (f ⁻¹' a : Set Y) := by
+      (∀ n, I.Small (· ∈ {y | f y = n})) ∧ ∀ a ∈ A, I.Small (· ∈ (f ⁻¹' a : Set Y)) := by
   refine ⟨fun h => ⟨fun n => h _ (inIdeal_of_finite _ (finite_singleton n)),
     fun _ ha => h _ (inIdeal_of_mem ha)⟩,?_⟩
   rintro ⟨hr,ha⟩ b ⟨F,hF,hsub,hcov⟩
   let U := ⋃ a ∈ F, a
-  have hu : I.Small (f ⁻¹' U : Set Y) := by
+  have hu : I.Small (· ∈ (f ⁻¹' U : Set Y)) := by
     unfold U
     clear hcov
     induction F, hF using Set.Finite.induction_on with
-    | empty => simpa using (show I.Small (∅ : Set Y) from I.empty_small)
+    | empty => simpa using (show I.Small (· ∈ (∅ : Set Y)) from I.empty_small)
     | @insert a F _ _ ih =>
       rw [biUnion_insert,preimage_union]
       exact I.union_small (ha a (hsub (mem_insert _ _))) (ih ((subset_insert _ _).trans hsub))
-  have hd : I.Small (f ⁻¹' (b \ U) : Set Y) := small_finite_fibers hr hcov
+  have hd : I.Small (· ∈ (f ⁻¹' (b \ U) : Set Y)) := small_finite_fibers hr hcov
   exact I.subset_small (I.union_small hu hd) fun y hy =>
     or_iff_not_imp_left.mpr fun hn => ⟨hy,hn⟩
 

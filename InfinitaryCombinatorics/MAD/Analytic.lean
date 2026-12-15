@@ -60,7 +60,7 @@ variable {U : SetIdeal ℕ} {X : Type*} [TopologicalSpace X]
 
 /-- A countable family of small envelopes. Here containment is literal. -/
 def Enveloped (U : SetIdeal ℕ) (f : X → Set ℕ) (V : Set X) : Prop :=
-  ∃ C : Set (Set ℕ), C.Countable ∧ (∀ c ∈ C, U.Small c) ∧
+  ∃ C : Set (Set ℕ), C.Countable ∧ (∀ c ∈ C, U.Small (· ∈ c)) ∧
     ∀ x ∈ V, ∃ c ∈ C, f x ⊆ c
 
 /-- Delete the union of all open parts with countable envelopes. Every
@@ -79,7 +79,7 @@ theorem closed_core [SecondCountableTopology X] (U : SetIdeal ℕ) (f : X → Se
   choose C hc hs he using ex
   let B := ⋃ V ∈ D, C V
   have hb : B.Countable := hD.biUnion fun V _ => hc V
-  have hsmall (b) (h : b ∈ B) : U.Small b := by
+  have hsmall (b) (h : b ∈ B) : U.Small (· ∈ b) := by
     obtain ⟨V,_,hv⟩ := mem_iUnion₂.mp h
     exact hs V b hv
   have henv (x) (h : x ∈ G) : ∃ b ∈ B, f x ⊆ b := by
@@ -109,7 +109,7 @@ theorem closed_core [SecondCountableTopology X] (U : SetIdeal ℕ) (f : X → Se
 
 /-- Two positive supports for a free ultrafilter meet arbitrarily high. -/
 theorem large_inter (hu : U.IsUltrafilterDual)
-    (hfin : ∀ s : Set ℕ, s.Finite → U.Small s)
+    (hfin : ∀ s : Set ℕ, s.Finite → U.Small (· ∈ s))
     {s t : Set ℕ} (hs : U.Positive s) (ht : U.Positive t) :
     (s ∩ t).Infinite := by
   have us : s ∈ U.dual := (hu.small_or_compl_small s).resolve_left hs
@@ -120,7 +120,7 @@ theorem large_inter (hu : U.IsUltrafilterDual)
 /-- If every open piece has large support, arbitrarily large common
 coordinates are dense open conditions on pairs of parameters. -/
 theorem dense_infinite_inter [PolishSpace X] (hu : U.IsUltrafilterDual)
-    (hfin : ∀ s : Set ℕ, s.Finite → U.Small s) (f : X → Set ℕ)
+    (hfin : ∀ s : Set ℕ, s.Finite → U.Small (· ∈ s)) (f : X → Set ℕ)
     (ho : ∀ n, IsOpen {x | n ∈ f x})
     (hp : ∀ V : Set X, IsOpen V → V.Nonempty → U.Positive (⋃ x ∈ V, f x)) :
     Dense {p : X × X | (f p.1 ∩ f p.2).Infinite} := by
@@ -146,9 +146,9 @@ theorem dense_infinite_inter [PolishSpace X] (hu : U.IsUltrafilterDual)
 /-- The Polish-parameter form of the countable envelope argument.
 Every two distinct values of the parametrization have finite overlap. -/
 theorem polish_enveloped [PolishSpace X] (hu : U.IsUltrafilterDual)
-    (hfin : ∀ s : Set ℕ, s.Finite → U.Small s)
+    (hfin : ∀ s : Set ℕ, s.Finite → U.Small (· ∈ s))
     (f : X → ℕ → Bool) (hf : Continuous f)
-    (hs : ∀ x, U.Small {n | f x n = true})
+    (hs : ∀ x, U.Small (· ∈ {n | f x n = true}))
     (had : ∀ x y, f x ≠ f y → {n | f x n = true ∧ f y n = true}.Finite) :
     Enveloped U (fun x => {n | f x n = true}) univ := by
   let g (x : X) := {n | f x n = true}
@@ -178,9 +178,9 @@ theorem polish_enveloped [PolishSpace X] (hu : U.IsUltrafilterDual)
 
 /-- Any countable family of small sets can be avoided modulo finite inside
 one prescribed large set. This uses only the countable centered case of 𝔭. -/
-theorem escape (hu : U.IsUltrafilterDual) (hfin : ∀ s : Set ℕ, s.Finite → U.Small s)
+theorem escape (hu : U.IsUltrafilterDual) (hfin : ∀ s : Set ℕ, s.Finite → U.Small (· ∈ s))
     {s : Set ℕ} (hs : s ∈ U.dual) {C : Set (Set ℕ)}
-    (hc : C.Countable) (hsmall : ∀ c ∈ C, U.Small c) :
+    (hc : C.Countable) (hsmall : ∀ c ∈ C, U.Small (· ∈ c)) :
     ∃ t ⊆ s, t.Infinite ∧ t ∈ Orthogonal C := by
   let D := insert s ((fun c : Set ℕ => cᶜ) '' C)
   have hd : D.Countable := (hc.image _).insert s
@@ -210,7 +210,7 @@ small envelopes covering the given analytic AD family, member by member.
 Smallness here is in the ultrafilter dual, not in the original ideal. -/
 theorem analytic_countable_envelopes (ha : ADFamily A) (h : AnalyticSet (adCodes A))
     {U : SetIdeal ℕ} (hu : U.IsUltrafilterDual) (he : PcfProject.Ideal.Le (generatedIdeal A) U) :
-    ∃ C : Set (Set ℕ), C.Countable ∧ (∀ c ∈ C, U.Small c) ∧
+    ∃ C : Set (Set ℕ), C.Countable ∧ (∀ c ∈ C, U.Small (· ∈ c)) ∧
       ∀ a ∈ A, ∃ c ∈ C, a ⊆ c := by
   classical
   obtain ⟨X,_,_,f,hf,hr⟩ := analyticSet_iff_exists_polishSpace_range.mp h

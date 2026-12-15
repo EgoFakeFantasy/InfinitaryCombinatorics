@@ -100,7 +100,7 @@ theorem decide_avoiding (h : FSigma J) (hj : J.IsProper) (D : ℕ → Set ℕ)
       ∀ i, (s \ D i).Finite ∨ (s ∩ D i).Finite := by
   classical
   obtain ⟨K,hk,hjk⟩ := PcfProject.exists_ultrafilterDual_ideal_extending J hj
-  let V (i) := if K.Small (D i) then (D i)ᶜ else D i
+  let V (i) := if K.Small (· ∈ D i) then (D i)ᶜ else D i
   have hv (i) : V i ∈ dual K := by
     unfold V
     split

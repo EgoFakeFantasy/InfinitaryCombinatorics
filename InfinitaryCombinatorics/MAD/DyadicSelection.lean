@@ -135,7 +135,7 @@ private theorem answer (E : Set ℕ) (h : ∀ k, Y k ⊆ full k) (n : ℕ) :
 
 theorem block_selections (hs : SmallFamily densityZero A) (hc : A.Countable)
     (h : ∀ k, (Y k).Finite ∧ Y k ⊆ full k) :
-    ∃ B, densityZero.Small B ∧ B ∈ Orthogonal A ∧
+    ∃ B, densityZero.Small (· ∈ B) ∧ B ∈ Orthogonal A ∧
       ∀ k, ∀ s ∈ Y k, (s ∩ B).Nonempty := by
   obtain ⟨E,he,inc⟩ := envelope hs hc
   choose u sub count ok using answer E (Y := Y) (fun k => (h k).2)

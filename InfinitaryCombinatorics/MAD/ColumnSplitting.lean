@@ -42,7 +42,7 @@ def rowIdeal (R : ℕ → Set ℕ) : SetIdeal ℕ where
 /-- A common tail cutoff for fewer than 𝔟 row-small sets. Only the eventual
 threshold, not the cutoff function, depends on the individual test. -/
 theorem simultaneous_trim {U : Set (Set ℕ)} {R : ℕ → Set ℕ}
-    (hc : #U < boundingNumber) (hh : ∀ t ∈ U, (rowIdeal R).Small t) :
+    (hc : #U < boundingNumber) (hh : ∀ t ∈ U, (rowIdeal R).Small (· ∈ t)) :
     ∃ g : ℕ → ℕ, ∀ t ∈ U, ∃ N, ∀ n ≥ N, ∀ x ∈ R n ∩ t, x ≤ g n := by
   classical
   have cut (t : U) (n : ℕ) : ∃ m, (R n ∩ t.val).Finite →
@@ -67,7 +67,7 @@ theorem columnSplitting_of_small {S} (h : R0.Splitting S) (hc : #S < boundingNum
   classical
   intro R hR
   by_contra hn
-  have bad (t : S) : ∃ v, (rowIdeal R).Small (side t.val v) := by
+  have bad (t : S) : ∃ v, (rowIdeal R).Small (· ∈ side t.val v) := by
     by_contra! he
     exact hn ⟨_,t.property,he⟩
   choose v hv using bad

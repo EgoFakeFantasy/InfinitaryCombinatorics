@@ -21,7 +21,7 @@ namespace InfinitaryCombinatorics.SetIdeal.Laflamme
 open Set
 variable {J : SetIdeal ℕ}
 
-abbrev Move (J : SetIdeal ℕ) := {a : Set ℕ // J.Small a}
+abbrev Move (J : SetIdeal ℕ) := {a : Set ℕ // J.Small (· ∈ a)}
 
 /-- The history of the first `n` moves, in reverse chronological order. -/
 def past {X : Type} (x : ℕ → X) : ℕ → List X
@@ -35,7 +35,7 @@ theorem past_length {X : Type} (x : ℕ → X) (n : ℕ) :
 def FirstWins (J : SetIdeal ℕ) : Prop :=
   ∃ f : List (Finset ℕ) → Move J, ∀ y : ℕ → Finset ℕ,
     (∀ n, Disjoint (y n : Set ℕ) (f (past y n)).val) →
-      J.Small (⋃ n, (y n : Set ℕ))
+      J.Small (· ∈ (⋃ n, (y n : Set ℕ)))
 
 /-- The response is legal for every move at every history. -/
 def SecondWins (J : SetIdeal ℕ) : Prop :=
@@ -51,7 +51,7 @@ theorem first_of_not_weakP (hn : ¬ WeakPIdeal J) : FirstWins J := by
   unfold WeakPIdeal at hn
   push Not at hn
   obtain ⟨r,hr,hbad⟩ := hn
-  have hU (n : ℕ) : J.Small {x | r x ≤ n} := by
+  have hU (n : ℕ) : J.Small (· ∈ {x | r x ≤ n}) := by
     induction n with
     | zero => simpa using hr 0
     | succ n ih =>
@@ -95,7 +95,7 @@ theorem pseudointersection {ι : Type} [Countable ι] [Nonempty ι]
 
 /-- The dual weak P-filter definition in Theorem 2.16(1). -/
 theorem weakP_iff (hj : Admissible J) :
-    WeakPIdeal J ↔ ∀ u : ℕ → Set ℕ, (∀ n, J.Small (u n)ᶜ) →
+    WeakPIdeal J ↔ ∀ u : ℕ → Set ℕ, (∀ n, J.Small (· ∈ u n)ᶜ) →
       ∃ c, Positive J c ∧ ∀ n, (c \ u n).Finite := by
   constructor
   · intro hw u hu
@@ -176,7 +176,7 @@ theorem first_iff_finiteSquare (hj : Admissible J) :
 As for (c), this is the *absence* of a winning strategy for I.
 Finite prefixes are written in reverse order, as in the game. -/
 def PositiveBranch (J : SetIdeal ℕ) : Prop :=
-  ∀ F : List ℕ → Set ℕ, (∀ t, J.Small (F t)ᶜ) →
+  ∀ F : List ℕ → Set ℕ, (∀ t, J.Small (· ∈ F t)ᶜ) →
     ∃ f : ℕ → ℕ, StrictMono f ∧ Positive J (⋃ n, F (past f n) ∩ Iio (f n))
 
 private def bound (s : Finset ℕ) (t : List ℕ) : ℕ :=
@@ -218,8 +218,8 @@ theorem weakP_of_branch (hj : Admissible J) (h : PositiveBranch J) : WeakPIdeal 
   apply (weakP_iff hj).mpr
   intro u hu
   let F (t : List ℕ) := ⋂ i ≤ t.length, u i
-  have small (t) : J.Small (F t)ᶜ := by
-    have aux (n : ℕ) : J.Small (⋂ i ≤ n, u i)ᶜ := by
+  have small (t) : J.Small (· ∈ F t)ᶜ := by
+    have aux (n : ℕ) : J.Small (· ∈ (⋂ i ≤ n, u i))ᶜ := by
       induction n with
       | zero =>
         apply J.subset_small (hu 0)

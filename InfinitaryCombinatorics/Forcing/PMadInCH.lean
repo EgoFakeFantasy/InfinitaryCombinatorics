@@ -21,10 +21,10 @@ def Test {ι : Type} (T : ι → SetIdeal ℕ) :
 theorem respond {ι : Type} (T : ι → SetIdeal ℕ) (ht : Tall J)
     (good : ∀ i, Admissible (T i) ∧ AllTracesWeakP (T i) ∧ ¬ Katetov J (T i))
     (p : Condition J) (t : Set ℕ ⊕ (ι × (ℕ → ℕ))) :
-    ∃ b, J.Small b ∧ ADFamily (insert b p.val.fam) ∧
+    ∃ b, J.Small (· ∈ b) ∧ ADFamily (insert b p.val.fam) ∧
       ∀ D, insert b p.val.fam ⊆ D → Test T t D := by
   have skip (done : ∀ D, p.val.fam ⊆ D → Test T t D) :
-      ∃ b, J.Small b ∧ ADFamily (insert b p.val.fam) ∧
+      ∃ b, J.Small (· ∈ b) ∧ ADFamily (insert b p.val.fam) ∧
         ∀ D, insert b p.val.fam ⊆ D → Test T t D := by
     obtain ⟨b,m⟩ := p.val.ad.1.nonempty
     refine ⟨b,p.property _ m,?_⟩
@@ -64,7 +64,7 @@ theorem list_ch {ι : Type} (T : ι → SetIdeal ℕ) (size : #ι ≤ 𝔠)
       aleph0_power_aleph0,add_eq_max aleph0_le_continuum]
     exact max_le le_rfl ((mul_le_mul_left size _).trans_eq
       ((mul_eq_max aleph0_le_continuum aleph0_le_continuum).trans (max_self _)))
-  let R (a _ : Set ℕ) := J.Small a
+  let R (a _ : Set ℕ) := J.Small (· ∈ a)
   have goodFam (B : Set (Set ℕ)) (inf : B.Infinite) (pair : B.Pairwise R) :
       SmallFamily J B := by
     intro a m

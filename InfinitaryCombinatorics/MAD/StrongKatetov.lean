@@ -21,7 +21,7 @@ namespace SetIdeal
 variable {X Y Z : Type} {I : SetIdeal X} {J : SetIdeal Y} {K : SetIdeal Z}
 
 def StrongKatetovMap (I : SetIdeal X) (J : SetIdeal Y) (f : Y → X) : Prop :=
-  KatetovMap I J f ∧ ∀ s : Set Y, J.Small s → I.Small (f '' s : Set X)
+  KatetovMap I J f ∧ ∀ s : Set Y, J.Small (· ∈ s) → I.Small (· ∈ (f '' s : Set X))
 
 def StrongKatetov (I : SetIdeal X) (J : SetIdeal Y) : Prop :=
   ∃ f : Y → X, StrongKatetovMap I J f

@@ -20,10 +20,10 @@ open MADTheory
 variable {A : Set (Set ℕ)}
 
 def guard (f : ℕ → List ℕ) (a _ : Set ℕ) : Prop :=
-  MadMiller.trace.Small (f '' a)
+  MadMiller.trace.Small (· ∈ f '' a)
 
 theorem guarded {f : ℕ → List ℕ} (ha : A.Infinite) (g : A.Pairwise (guard f)) :
-    ∀ a ∈ A, MadMiller.trace.Small (f '' a) := by
+    ∀ a ∈ A, MadMiller.trace.Small (· ∈ f '' a) := by
   intro a am
   obtain ⟨b,bm,diff⟩ := (ha.diff (finite_singleton a)).nonempty
   exact g am bm (Ne.symm (show b ≠ a from diff))
@@ -31,9 +31,9 @@ theorem guarded {f : ℕ → List ℕ} (ha : A.Infinite) (g : A.Pairwise (guard 
 /-- Extend any small infinite seed which already respects the chosen assignment. -/
 theorem construct (add : additivity nullIdeal = 𝔠) (f : ℕ → List ℕ)
     (ha : R0.AlmostDisjoint A) (small : #A < 𝔠)
-    (seed : ∀ a ∈ A, MadMiller.trace.Small (f '' a)) :
+    (seed : ∀ a ∈ A, MadMiller.trace.Small (· ∈ f '' a)) :
     ∃ D, A ⊆ D ∧ MAD D ∧ catches D ∧
-      ∀ a ∈ D, MadMiller.trace.Small (f '' a) := by
+      ∀ a ∈ D, MadMiller.trace.Small (· ∈ f '' a) := by
   classical
   haveI : Nonempty Task := ⟨fun _ => ⟨∅,MeasurableSet.empty⟩⟩
   let P (t : Task) (D : Set (Set ℕ)) :=
@@ -50,7 +50,7 @@ theorem construct (add : additivity nullIdeal = 𝔠) (f : ℕ → List ℕ)
     let E : Events := fun i => (t i).val
     have proper : (misses E).IsProper := Classical.byContradiction
       fun bad => done (fun good => (bad good).elim)
-    have old (a) (am : a ∈ B) : (misses E).Small a :=
+    have old (a) (am : a ∈ B) : (misses E).Small (· ∈ a) :=
       Classical.byContradiction fun bad => done (fun _ => ⟨a,am,bad⟩)
     obtain ⟨b,hi,orth,hit,ok⟩ := escape (fun i => (t i).property) proper
       (hc.trans_eq add.symm) old f

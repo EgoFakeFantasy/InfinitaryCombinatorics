@@ -18,7 +18,7 @@ variable {J : SetIdeal ℕ}
 def Gaunt (I : SetIdeal ℕ) : Prop := I.Admissible ∧ AnalyticSet (codes I)
 
 def MeetsTallGaunt (J : SetIdeal ℕ) : Prop :=
-  ∀ I : SetIdeal ℕ, I.Tall → I.Gaunt → ∃ a ∈ J.dual, I.Small a
+  ∀ I : SetIdeal ℕ, I.Tall → I.Gaunt → ∃ a ∈ J.dual, I.Small (· ∈ a)
 
 def AnalyticRamsey (J : SetIdeal ℕ) : Prop :=
   ∀ A : Set (Set ℕ), AnalyticSet (adCodes A) → J.CompletelyRamsey A
@@ -29,7 +29,7 @@ theorem Happy.analyticRamsey (hh : J.Happy) : J.AnalyticRamsey :=
 theorem AnalyticRamsey.meets (hr : J.AnalyticRamsey) (hj : J.Admissible)
     (hu : J.IsUltrafilterDual) : J.MeetsTallGaunt := by
   intro I ht hg
-  obtain ⟨a,_,hp,hd⟩ := hr {s | I.Small s} hg.2 ∅ univ hj.1
+  obtain ⟨a,_,hp,hd⟩ := hr {s | I.Small (· ∈ s)} hg.2 ∅ univ hj.1
   have ha := hp.infinite hj
   refine ⟨a,(hu.small_or_compl_small _).resolve_left hp,?_⟩
   rcases hd with h|h
@@ -75,12 +75,12 @@ analytic ideal lying *inside* J. This also proves properness. -/
 theorem homogeneous_obstruction (hj : J.Admissible) (hu : J.IsUltrafilterDual)
     {c : PairColoring ℕ Bool} (bad : ¬ ∃ s ∈ J.dual, ∃ k, c.Monochromatic s k) :
     let I := generatedIdeal (homogeneousSets c)
-    I.Tall ∧ I.Gaunt ∧ ∀ a : Set ℕ, I.Small a → J.Small a := by
+    I.Tall ∧ I.Gaunt ∧ ∀ a : Set ℕ, I.Small (· ∈ a) → J.Small (· ∈ a) := by
   let I := generatedIdeal (homogeneousSets c)
   have sub : KatetovMap I J id := by
     refine katetovMap_generated_iff.mpr ⟨fun n => hj.2 n,?_⟩
     intro a ha
-    change J.Small a
+    change J.Small (· ∈ a)
     exact (hu.small_or_compl_small a).resolve_right fun h => bad ⟨a,h,ha⟩
   have hp : I.Admissible :=
     ⟨fun h => hj.1 (sub univ h),fun i => inIdeal_of_finite _ (finite_singleton i)⟩

@@ -22,14 +22,14 @@ variable {J : SetIdeal X}
 /-- Positive sets of the finite-set lift: the *whole* finite set avoids b. -/
 def FinPositive (J : SetIdeal X) (F : Set (Set X)) : Prop :=
   (∀ s ∈ F, s.Finite ∧ s.Nonempty) ∧
-    ∀ b : Set X, J.Small b → ∃ s ∈ F, Disjoint s b
+    ∀ b : Set X, J.Small (· ∈ b) → ∃ s ∈ F, Disjoint s b
 
 /-- Definition 7 in the equivalent containment form. -/
 def ShelahSteprans (J : SetIdeal X) : Prop :=
-  ∀ F, FinPositive J F → ∃ b : Set X, J.Small b ∧ {s ∈ F | s ⊆ b}.Infinite
+  ∀ F, FinPositive J F → ∃ b : Set X, J.Small (· ∈ b) ∧ {s ∈ F | s ⊆ b}.Infinite
 
 theorem shelahSteprans_iff_union : ShelahSteprans J ↔
-    ∀ F, FinPositive J F → ∃ Y ⊆ F, Y.Infinite ∧ J.Small (⋃₀ Y) := by
+    ∀ F, FinPositive J F → ∃ Y ⊆ F, Y.Infinite ∧ J.Small (· ∈ ⋃₀ Y) := by
   constructor
   · intro h F hf
     obtain ⟨b,hb,hi⟩ := h F hf
@@ -41,7 +41,7 @@ theorem shelahSteprans_iff_union : ShelahSteprans J ↔
 
 /-- Even when not made part of the ideal structure, all finite sets are small. -/
 theorem ShelahSteprans.small_finite (h : ShelahSteprans J) {s : Set X} (hs : s.Finite) :
-    J.Small s := by
+    J.Small (· ∈ s) := by
   induction s, hs using Set.Finite.induction_on with
   | empty => exact J.empty_small
   | @insert i a _ _ ih =>
@@ -56,7 +56,7 @@ theorem ShelahSteprans.small_finite (h : ShelahSteprans J) {s : Set X} (hs : s.F
     obtain ⟨_,_,hi⟩ := h _ hp
     exact hi ((finite_singleton _).subset (sep_subset _ _))
 
-theorem FinPositive.avoid (h : FinPositive J A) {b : Set X} (hb : J.Small b) :
+theorem FinPositive.avoid (h : FinPositive J A) {b : Set X} (hb : J.Small (· ∈ b)) :
     FinPositive J {s ∈ A | Disjoint s b} := by
   refine ⟨fun _ hs => h.1 _ hs.1, fun t ht => ?_⟩
   obtain ⟨s,hs,hd⟩ := h.2 _ (J.union_small hb ht)
@@ -68,10 +68,10 @@ variable [Countable X]
 be possible with the *same* ideal member. -/
 theorem ShelahSteprans.select_nat (h : ShelahSteprans J) (F : ℕ → Set (Set X))
     (hf : ∀ n, FinPositive J (F n)) :
-    ∃ b : Set X, J.Small b ∧ ∀ n, ∃ s ∈ F n, s ⊆ b := by
+    ∃ b : Set X, J.Small (· ∈ b) ∧ ∀ n, ∃ s ∈ F n, s ⊆ b := by
   classical
   by_contra hn
-  have miss (b : Set X) (hb : J.Small b) :
+  have miss (b : Set X) (hb : J.Small (· ∈ b)) :
       ∃ n, ∀ s ∈ F n, ¬ s ⊆ b := by
     by_contra! he
     exact hn ⟨b,hb,he⟩
@@ -120,7 +120,7 @@ theorem ShelahSteprans.select_nat (h : ShelahSteprans J) (F : ℕ → Set (Set X
 /-- Countable selection, including the empty index type. -/
 theorem ShelahSteprans.select {ι : Type*} [Countable ι] (h : ShelahSteprans J)
     (F : ι → Set (Set X)) (hf : ∀ i, FinPositive J (F i)) :
-    ∃ b : Set X, J.Small b ∧ ∀ i, ∃ s ∈ F i, s ⊆ b := by
+    ∃ b : Set X, J.Small (· ∈ b) ∧ ∀ i, ∃ s ∈ F i, s ⊆ b := by
   rcases isEmpty_or_nonempty ι with hι | hι
   · exact ⟨∅,J.empty_small,fun i => isEmptyElim i⟩
   obtain ⟨f,hs⟩ := exists_surjective_nat ι
@@ -132,7 +132,7 @@ theorem ShelahSteprans.select {ι : Type*} [Countable ι] (h : ShelahSteprans J)
 /-- Lemma 17. Each row contributes infinitely many distinct finite subsets. -/
 theorem ShelahSteprans.simultaneous {ι : Type*} [Countable ι] (h : ShelahSteprans J)
     (F : ι → Set (Set X)) (hf : ∀ i, FinPositive J (F i)) :
-    ∃ b : Set X, J.Small b ∧ ∀ i, {s ∈ F i | s ⊆ b}.Infinite := by
+    ∃ b : Set X, J.Small (· ∈ b) ∧ ∀ i, {s ∈ F i | s ⊆ b}.Infinite := by
   obtain ⟨e,he⟩ := Countable.exists_injective_nat X
   let L (m : ℕ) := e ⁻¹' Iic m
   have hl (m : ℕ) : (L m).Finite := (finite_le_nat m).preimage he.injOn
@@ -147,7 +147,7 @@ theorem ShelahSteprans.simultaneous {ι : Type*} [Countable ι] (h : ShelahStepr
 
 theorem shelahSteprans_iff_simultaneous : ShelahSteprans J ↔
     ∀ F : ℕ → Set (Set X), (∀ n, FinPositive J (F n)) →
-      ∃ b : Set X, J.Small b ∧ ∀ n, {s ∈ F n | s ⊆ b}.Infinite := by
+      ∃ b : Set X, J.Small (· ∈ b) ∧ ∀ n, {s ∈ F n | s ⊆ b}.Infinite := by
   refine ⟨fun h => fun _ hf => h.simultaneous _ hf,fun h F hf => ?_⟩
   obtain ⟨b,hb,hh⟩ := h (fun _ => F) (fun _ => hf)
   exact ⟨b,hb,hh 0⟩
@@ -156,7 +156,7 @@ theorem shelahSteprans_iff_simultaneous : ShelahSteprans J ↔
 the infinite-intersection form of tightness. -/
 theorem ShelahSteprans.infinite_hits {ι : Type*} [Countable ι] (h : ShelahSteprans J)
     (s : ι → Set X) (hs : ∀ i, Positive J (s i)) :
-    ∃ b : Set X, J.Small b ∧ ∀ i, (s i ∩ b).Infinite := by
+    ∃ b : Set X, J.Small (· ∈ b) ∧ ∀ i, (s i ∩ b).Infinite := by
   let F (i : ι) := (fun x : X => ({x} : Set X)) '' s i
   have hp (i : ι) : FinPositive J (F i) := by
     constructor

@@ -52,7 +52,7 @@ theorem prop_ultra (F : Set (Set ℕ)) : UltraBase (B := Prop) F ↔ Ultrafilter
       obtain ⟨a,ha,l|l⟩ := choose s
       · exact Or.inr ⟨a,ha,fun _ hx h => h (l hx)⟩
       exact Or.inl ⟨a,ha,l⟩
-    have single (n : ℕ) : (ofFilter D).Small ({n} : Set ℕ) := by
+    have single (n : ℕ) : (ofFilter D).Small (· ∈ ({n} : Set ℕ)) := by
       obtain ⟨a,ha,l|l⟩ := choose {n}
       · exact ((prop_infinite.mp (inf a ha)) ((finite_singleton n).subset l)).elim
       exact ⟨a,ha,l⟩

@@ -37,7 +37,7 @@ sufficiently late row. The threshold may depend on the small set. -/
 theorem finHurewicz_iff :
     FinHurewicz J ↔ ∀ X : ℕ → Set (Set ℕ), (∀ n, FinPositive J (X n)) →
       ∃ Y : ℕ → Set (Set ℕ), (∀ n, (Y n).Finite ∧ Y n ⊆ X n) ∧
-        ∀ b : Set ℕ, J.Small b → ∃ k : ℕ, ∀ n ≥ k, ∃ s ∈ Y n, Disjoint s b := by
+        ∀ b : Set ℕ, J.Small (· ∈ b) → ∃ k : ℕ, ∀ n ≥ k, ∃ s ∈ Y n, Disjoint s b := by
   constructor
   · intro h X hx
     obtain ⟨Y,hy,hD⟩ := h X hx

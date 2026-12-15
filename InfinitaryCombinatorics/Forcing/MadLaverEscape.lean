@@ -14,7 +14,7 @@ variable {B : Type} [CompleteBooleanAlgebra B] {p : B} {v : ℕ → ℕ → B}
 
 theorem finite_exceptions (h : Dominates p v)
     (inj : Function.Injective e) (large : ∀ s : List ℕ, s.length ≤ e s)
-    {W : Set (List ℕ)} (hw : trace.Small W)
+    {W : Set (List ℕ)} (hw : trace.Small (· ∈ W))
     (q : B) (qp : q ≤ p) (pos : q ≠ ⊥) :
     ∃ r ≤ q, r ≠ ⊥ ∧ ∃ u : Set (List ℕ), u.Finite ∧
       ∀ s ∈ W, s ∉ u → r ⊓ cell v e s = ⊥ := by

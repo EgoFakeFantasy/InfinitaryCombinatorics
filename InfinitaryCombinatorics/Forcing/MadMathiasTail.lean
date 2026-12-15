@@ -82,7 +82,7 @@ theorem ideal_preserves {J : SetIdeal ℕ} (adm : Admissible J) (h : HurewiczCod
     Preserves (smallFamily J) S := by
   have e : generatedIdeal (smallFamily J) = J := generated_small (fun _ f => adm.finite_small f)
   refine ⟨ccc _ _,preserves ?_ ?_ hs⟩
-  · change ¬ (generatedIdeal (smallFamily J)).Small (univ : Set ℕ)
+  · change ¬ (generatedIdeal (smallFamily J)).Small (· ∈ (univ : Set ℕ))
     rw [e]
     exact adm.1
   rw [e]

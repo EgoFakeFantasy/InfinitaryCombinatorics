@@ -82,7 +82,7 @@ theorem positive_of_marked {g : List ℕ → List ℕ} (hg : Separated g)
 The marks need not themselves form a tree or be selected injectively. -/
 theorem trace_pull {g t : List ℕ → List ℕ} (hg : Separated g)
     (ht : ∀ s, t s <:+ g s) (len : ∀ s, s.length ≤ (t s).length)
-    (sm : trace.Small W) : trace.Small (t ⁻¹' W) := by
+    (sm : trace.Small (· ∈ W)) : trace.Small (· ∈ t ⁻¹' W) := by
   by_contra pos
   obtain ⟨f,hf,hm⟩ := marked_of_positive pos
   refine positive_of_marked (hg.comp hf) (W := W) (fun s => ?_) sm
@@ -92,8 +92,8 @@ theorem trace_pull {g t : List ℕ → List ℕ} (hg : Separated g)
 /-- Passing to any positive domain does not weaken this Katětov test.
 The functions on the right really have domain W, not all strings. -/
 theorem trace_iff_domain (hW : Positive trace W) :
-    Katetov J trace ↔ ∃ f : W → ℕ, ∀ a : Set ℕ, J.Small a →
-      trace.Small (Subtype.val '' (f ⁻¹' a : Set W)) := by
+    Katetov J trace ↔ ∃ f : W → ℕ, ∀ a : Set ℕ, J.Small (· ∈ a) →
+      trace.Small (· ∈ (Subtype.val '' (f ⁻¹' a : Set W))) := by
   constructor
   · rintro ⟨f,hf⟩
     refine ⟨fun w => f w.val,fun a ha => trace.subset_small (hf a ha) ?_⟩
@@ -107,7 +107,7 @@ theorem trace_iff_domain (hW : Positive trace W) :
   exact fun s h => ⟨⟨t s,mem s⟩,h,rfl⟩
 
 private theorem large_extension {k : List ℕ → ℕ} (hj : Admissible J)
-    (hk : ∀ a : Set ℕ, J.Small a → trace.Small (k ⁻¹' a)) (s : List ℕ) (n : ℕ) :
+    (hk : ∀ a : Set ℕ, J.Small (· ∈ a) → trace.Small (· ∈ k ⁻¹' a)) (s : List ℕ) (n : ℕ) :
     ∃ t, s <:+ t ∧ n < k t := by
   by_contra! h
   have sep : Separated (fun u => u ++ s) :=
@@ -124,7 +124,7 @@ private def stem (p : List ℕ → List ℕ) : List ℕ → List ℕ
 embedding. Assign an address only after its parent and use a larger
 label than all previously chosen labels. -/
 theorem thin_injective {k : List ℕ → ℕ} (hj : Admissible J)
-    (hk : ∀ a : Set ℕ, J.Small a → trace.Small (k ⁻¹' a)) :
+    (hk : ∀ a : Set ℕ, J.Small (· ∈ a) → trace.Small (· ∈ k ⁻¹' a)) :
     ∃ e, Separated e ∧ Function.Injective (k ∘ e) := by
   classical
   let rank : List ℕ → ℕ := Encodable.encode
@@ -164,7 +164,7 @@ theorem thin_injective {k : List ℕ → ℕ} (hj : Admissible J)
 
 theorem trace_iff_injective (hj : Admissible J) :
     Katetov J trace ↔ ∃ f : List ℕ → ℕ, Function.Injective f ∧
-      ∀ a : Set ℕ, J.Small a → trace.Small (f ⁻¹' a) := by
+      ∀ a : Set ℕ, J.Small (· ∈ a) → trace.Small (· ∈ f ⁻¹' a) := by
   constructor
   · rintro ⟨k,hk⟩
     obtain ⟨e,he,inj⟩ := thin_injective hj hk
@@ -185,7 +185,7 @@ theorem trace_iff_katetovBlass (hj : Admissible J) :
 
 theorem trace_iff_injective_domain (hj : Admissible J) (hW : Positive trace W) :
     Katetov J trace ↔ ∃ f : W → ℕ, Function.Injective f ∧
-      ∀ a : Set ℕ, J.Small a → trace.Small (Subtype.val '' (f ⁻¹' a : Set W)) := by
+      ∀ a : Set ℕ, J.Small (· ∈ a) → trace.Small (· ∈ (Subtype.val '' (f ⁻¹' a : Set W))) := by
   constructor
   · intro h
     obtain ⟨f,inj,hf⟩ := (trace_iff_injective hj).mp h
@@ -199,7 +199,7 @@ theorem trace_iff_injective_domain (hj : Admissible J) (hW : Positive trace W) :
 every labeling on that subdomain, and a positive set of hits. -/
 theorem no_trace_iff_positive :
     ¬ Katetov J trace ↔ ∀ W : Set (List ℕ), Positive trace W → ∀ f : W → ℕ,
-      ∃ a : Set ℕ, J.Small a ∧ Positive trace (Subtype.val '' (f ⁻¹' a : Set W)) := by
+      ∃ a : Set ℕ, J.Small (· ∈ a) ∧ Positive trace (Subtype.val '' (f ⁻¹' a : Set W)) := by
   constructor
   · intro h W hW f
     by_contra! miss
@@ -212,7 +212,7 @@ theorem no_trace_iff_positive :
 theorem no_trace_iff_positive_injective (hj : Admissible J) :
     ¬ Katetov J trace ↔ ∀ W : Set (List ℕ), Positive trace W → ∀ f : W → ℕ,
       Function.Injective f →
-      ∃ a : Set ℕ, J.Small a ∧ Positive trace (Subtype.val '' (f ⁻¹' a : Set W)) := by
+      ∃ a : Set ℕ, J.Small (· ∈ a) ∧ Positive trace (Subtype.val '' (f ⁻¹' a : Set W)) := by
   refine ⟨fun h W hW f _ => no_trace_iff_positive.mp h W hW f, ?_⟩
   intro h red
   obtain ⟨f,hi,hf⟩ := (trace_iff_injective_domain hj trace_admissible.1).mp red
@@ -221,7 +221,7 @@ theorem no_trace_iff_positive_injective (hj : Admissible J) :
 
 theorem no_trace_iff_injective (hj : Admissible J) :
     ¬ Katetov J trace ↔ ∀ f : List ℕ → ℕ, Function.Injective f →
-      ∃ a : Set ℕ, J.Small a ∧ Positive trace (f ⁻¹' a) := by
+      ∃ a : Set ℕ, J.Small (· ∈ a) ∧ Positive trace (f ⁻¹' a) := by
   constructor
   · intro h f _
     by_contra! miss

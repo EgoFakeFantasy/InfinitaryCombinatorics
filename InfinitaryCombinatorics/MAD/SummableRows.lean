@@ -19,7 +19,7 @@ structure SuccessiveRB (I J : SetIdeal ℕ) where
   fin : ∀ i, (row i).Finite
   live : ∀ i, (row i).Nonempty
   sep : ∀ ⦃i j⦄, i < j → ∀ a ∈ row i, ∀ b ∈ row j, a < b
-  test : ∀ X : Set ℕ, I.Small X ↔ J.Small (⋃ i ∈ X, row i : Set ℕ)
+  test : ∀ X : Set ℕ, I.Small (· ∈ X) ↔ J.Small (· ∈ (⋃ i ∈ X, row i : Set ℕ))
 
 namespace SuccessiveRB
 variable {I J : SetIdeal ℕ} (d : SuccessiveRB I J)
@@ -55,7 +55,7 @@ theorem rb : RudinBlass I (J.localize (⋃ i, d.row i : Set ℕ)) := by
     intro h
     obtain ⟨i,a,b⟩ := mem_iUnion₂.mp h
     exact ⟨(label k i b).symm ▸ (show X i from a),mem_iUnion.mpr ⟨i,b⟩⟩
-  change J.Small {k | X (f k) ∧ k ∈ ⋃ i, d.row i} ↔ I.Small X
+  change J.Small (· ∈ {k | X (f k) ∧ k ∈ ⋃ i, d.row i}) ↔ I.Small X
   rw [eq]
   exact (d.test _).symm
 
@@ -70,11 +70,11 @@ variable {v : ℕ → ℝ≥0}
 private theorem block_gt (pv : (summableIdeal v).IsProper) (n : ℕ) (b : ℝ≥0) :
     ∃ r, (b : ℝ≥0∞) < weight v (Ici n ∩ Iio r) := by
   by_contra! h
-  have k : (summableIdeal v).Small (Ici n) := by
+  have k : (summableIdeal v).Small (· ∈ Ici n) := by
     change weight v (Ici n) ≠ ∞
     rw [(weight_submeasure v).lsc_iff.mp (weight_lsc v)]
     exact ne_of_lt ((iSup_le h).trans_lt ENNReal.coe_lt_top)
-  have z : (summableIdeal v).Small (Iio n) :=
+  have z : (summableIdeal v).Small (· ∈ Iio n) :=
     (weight_submeasure v).exh_fin ((weight_submeasure v).finite_exh (finite_lt_nat n))
   exact pv ((summableIdeal v).subset_small ((summableIdeal v).union_small k z)
     fun i _ => le_or_gt n i)

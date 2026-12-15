@@ -22,7 +22,7 @@ theorem square_step (hu : U.IsUltrafilterDual) (free : Admissible U)
     (hi : Admissible I) (an : AnalyticSet (codes I)) (weak : WeakPIdeal I)
     (ha : R0.AlmostDisjoint A) (small : A.Countable) (thin : ThinRows U A) :
     ∃ z : Set ℕ, ADFamily (insert z A) ∧ ThinRows U (insert z A) ∧ Positive I z := by
-  by_cases h : ∀ a ∈ A, I.Small a
+  by_cases h : ∀ a ∈ A, I.Small (· ∈ a)
   · obtain ⟨z,p,s,orth⟩ := weak.escape_with_support hi an hu free axis small ha.1.nonempty h
     exact ⟨z,ad_insert_orthogonal ha.2 (p.infinite hi) orth,thin.insert s,p⟩
   push Not at h
@@ -38,7 +38,7 @@ theorem square_extension_ch (ch : (𝔠 : Cardinal.{0}) = ℵ₁) (hu : U.IsUltr
   haveI : Nonempty T := ⟨⟨wtNat,wtNat_analytic⟩⟩
   let P (t : T) (D : Set (Set ℕ)) :=
     Admissible t.val → WeakPIdeal t.val → ∃ z ∈ D, Positive t.val z
-  let R := fun a (_ : Set ℕ) => U.Small (axis '' a)
+  let R := fun a (_ : Set ℕ) => U.Small (· ∈ axis '' a)
   have step (t : T) (B : Set (Set ℕ)) (hb : R0.AlmostDisjoint B)
       (hr : B.Pairwise R) (size : #B < 𝔠) :
       ∃ z, (ADFamily (insert z B) ∧ (insert z B).Pairwise R) ∧
@@ -68,7 +68,7 @@ theorem square_not_tight_grid (ch : (𝔠 : Cardinal.{0}) = ℵ₁) (hu : U.IsUl
     (free : Admissible U) :
     ∃ D, range cell ⊆ D ∧ MAD D ∧ FiniteSquareLike (generatedIdeal D) ∧
       WeaklyTight D ∧ ¬ Tight D ∧ (∀ n, ¬ InIdeal D (row n)) ∧
-      (∀ b, InIdeal D b → U.Small (axis '' b)) ∧ ∀ b, InIdeal D b → ∃ n, Disjoint (row n) b := by
+      (∀ b, InIdeal D b → U.Small (· ∈ axis '' b)) ∧ ∀ b, InIdeal D b → ∃ n, Disjoint (row n) b := by
   obtain ⟨D,sub,hd,thin,h⟩ := square_extension_ch ch hu free cells_ad
     (countable_range cell) (cells_thin free)
   have w := h.weaklyTight hd

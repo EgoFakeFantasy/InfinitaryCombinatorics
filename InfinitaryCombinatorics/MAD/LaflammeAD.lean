@@ -69,7 +69,7 @@ theorem no_closed_union_of_ss (h : SS A) (ha : R0.AlmostDisjoint A)
   intro he
   apply (ss_iff_no_separator ha).mp h
   refine ⟨C,hc,he.subset,fun x hx hs => ?_⟩
-  have hx' : (generatedIdeal A).Small {i | x i = true} := he.symm.subset hx
+  have hx' : (generatedIdeal A).Small (· ∈ {i | x i = true}) := he.symm.subset hx
   apply (generated_admissible ha).1
   exact (generatedIdeal A).subset_small ((generatedIdeal A).union_small hx' hs)
     (fun i _ => em (x i = true))

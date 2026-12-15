@@ -30,7 +30,7 @@ theorem Positive.after (h : J.Positive x) (hj : J.Admissible) (s : Finset ℕ) :
   exact le_of_not_gt fun hlt => hn ⟨hm,fun i hi =>
     lt_of_le_of_lt (Finset.le_sup (f := id) hi) hlt⟩
 
-theorem Positive.minus (h : J.Positive x) (hy : J.Small y) : J.Positive (x \ y) := by
+theorem Positive.minus (h : J.Positive x) (hy : J.Small (· ∈ y)) : J.Positive (x \ y) := by
   intro hx
   exact h (J.subset_small (J.union_small hx hy) fun i hi =>
     or_iff_not_imp_right.mpr fun hn => ⟨hi,hn⟩)
@@ -113,7 +113,7 @@ private theorem decide_dense (J : SetIdeal ℕ) (R : Set (Finset ℕ)) (s : Fins
 
 private theorem forbidden_small {s : Finset ℕ} {R : Set (Finset ℕ)}
     (hr : Rejects J R s (after x s)) :
-    J.Small {i ∈ after x s | Accepts R (insert i s) (after x (insert i s))} := by
+    J.Small (· ∈ {i ∈ after x s | Accepts R (insert i s) (after x (insert i s))}) := by
   by_contra hp
   apply hr _ (fun _ h => h.1) hp
   intro z hz hinf

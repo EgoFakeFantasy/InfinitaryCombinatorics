@@ -43,7 +43,7 @@ theorem normal_homogeneous (hu : J.IsUltrafilterDual) (hc : CompleteBelow J κ)
   · exact (c.symm _ _).trans (he y x hy hx h)
 
 theorem normal_pairPartition (hu : J.IsUltrafilterDual) (hc : CompleteBelow J #X)
-    (hn : Normal J) (hs : ∀ s : Set X, #s < #X → J.Small s) (hk : #K < #X) :
+    (hn : Normal J) (hs : ∀ s : Set X, #s < #X → J.Small (· ∈ s)) (hk : #K < #X) :
     PairPartition X K #X := by
   intro c
   obtain ⟨s,hm,k,he⟩ := normal_homogeneous hu hc hn hk c

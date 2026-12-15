@@ -20,7 +20,7 @@ variable {X Y : Type} {I : SetIdeal X} {J : SetIdeal Y}
 many rows, with infinite intersections on those rows. -/
 def WeakTightIdeal (I : SetIdeal X) : Prop :=
   ∀ S : ℕ → Set X, (∀ n, Positive I (S n)) →
-    ∃ b : Set X, I.Small b ∧ {n | (S n ∩ b).Infinite}.Infinite
+    ∃ b : Set X, I.Small (· ∈ b) ∧ {n | (S n ∩ b).Infinite}.Infinite
 
 theorem WeakTightIdeal.of_katetov (h : WeakTightIdeal I) (hk : Katetov I J) :
     WeakTightIdeal J := by

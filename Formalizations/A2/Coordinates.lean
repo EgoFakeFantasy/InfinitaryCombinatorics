@@ -74,7 +74,8 @@ noncomputable def extendOmega {κ : Ordinal.{u}} (_hκ : Ordinal.omega0 < κ)
 @[simp] theorem extendOmega_nat {κ : Ordinal.{u}} (hκ : Ordinal.omega0 < κ)
     (s : BinarySeq) (b : Bool) (n : ℕ) :
     extendOmega hκ s b (natCoord hκ.le n) = s n := by
-  simp only [extendOmega, natCoord, Ordinal.natCast_lt_omega0, dif_pos]
+  unfold extendOmega
+  rw [dif_pos (show (natCoord hκ.le n).val < Ordinal.omega0 from Ordinal.natCast_lt_omega0 n)]
   change s (finiteIndex (natCoord (le_refl Ordinal.omega0.{u}) n)) = s n
   rw [finiteIndex_natCoord]
 

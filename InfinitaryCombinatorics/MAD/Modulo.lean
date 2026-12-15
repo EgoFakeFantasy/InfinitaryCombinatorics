@@ -8,7 +8,7 @@ universe u
 variable {X : Type u} {J : SetIdeal X} {A : Set (Set X)}
 
 def ADMod (J : SetIdeal X) (A : Set (Set X)) : Prop :=
-  (∀ a ∈ A, Positive J a) ∧ ∀ a ∈ A, ∀ b ∈ A, a ≠ b → J.Small (a ∩ b : Set X)
+  (∀ a ∈ A, Positive J a) ∧ ∀ a ∈ A, ∀ b ∈ A, a ≠ b → J.Small (· ∈ (a ∩ b : Set X))
 
 def MaximalMod (J : SetIdeal X) (A : Set (Set X)) : Prop :=
   ADMod J A ∧ ∀ s, Positive J s → ∃ a ∈ A, Positive J (s ∩ a)
@@ -21,7 +21,7 @@ theorem mad_iff_maximalMod (A : Set (Set X)) :
   ⟨fun h => ⟨h.1.1, h.1.2, h.2⟩, fun h => ⟨⟨h.1, h.2.1⟩, h.2.2⟩⟩
 
 theorem ADMod.insert {s : Set X} (h : ADMod J A) (hs : Positive J s)
-    (ho : ∀ a ∈ A, J.Small (s ∩ a : Set X)) : ADMod J (insert s A) := by
+    (ho : ∀ a ∈ A, J.Small (· ∈ (s ∩ a : Set X))) : ADMod J (insert s A) := by
   constructor
   · intro a hm
     rcases mem_insert_iff.mp hm with rfl | ha
@@ -47,7 +47,7 @@ theorem maximalMod_iff (ha : ADMod J A) :
   · intro h
     refine ⟨ha, fun s hs => ?_⟩
     by_contra he
-    have ho (a) (hm : a ∈ A) : J.Small (s ∩ a : Set X) :=
+    have ho (a) (hm : a ∈ A) : J.Small (· ∈ (s ∩ a : Set X)) :=
       Classical.byContradiction fun hn => he ⟨a,hm,hn⟩
     have hm : s ∈ A := h _ (ha.insert hs ho) (subset_insert s A) ▸ mem_insert s A
     exact hs (by simpa using ho s hm)

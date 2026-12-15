@@ -91,7 +91,7 @@ private theorem select (h : BlockSeq b) (E : Set ℕ) (m n : ℕ) :
 /-- The exceptional rows can be handled without avoiding E. -/
 theorem transversal (hs : SmallFamily densityZero A) (hc : A.Countable)
     (h : BlockSeq b) (m : ℕ) :
-    ∃ B, densityZero.Small B ∧ B ∈ Orthogonal A ∧
+    ∃ B, densityZero.Small (· ∈ B) ∧ B ∈ Orthogonal A ∧
       ∀ i, (∃ n, i ∈ touches b m n) → (b i ∩ B).Nonempty := by
   obtain ⟨E,he,inc⟩ := envelope hs hc
   choose u sub size' ok hit using select h E m

@@ -62,7 +62,7 @@ theorem not_second_of_ss (hj : J.IsProper) (hs : ShelahSteprans J) :
 /-- Separation in the actual Cantor topology. -/
 def Separated (J : SetIdeal ℕ) : Prop :=
   ∃ C : ℕ → Set (ℕ → Bool), (∀ n, IsClosed (C n)) ∧ codes J ⊆ ⋃ n, C n ∧
-    ∀ x ∈ ⋃ n, C n, ¬ J.Small {i | x i ≠ true}
+    ∀ x ∈ ⋃ n, C n, ¬ J.Small (· ∈ {i | x i ≠ true})
 
 /-- A counterexample on finite blocks directly gives the separator.
 Require that every block contained in x be included in a bounded prefix. -/
@@ -137,7 +137,7 @@ theorem markov_of_separated (hs : Separated J) :
   let y (i : ℕ) := decide (i ∈ B)
   have eq : {i | y i = true} = B := by ext; simp [y]
   have hm : y ∈ codes J := by
-    change J.Small {i | y i = true}
+    change J.Small (· ∈ {i | y i = true})
     rwa [eq]
   obtain ⟨n,hn⟩ := mem_iUnion.mp (hsub hm)
   apply hg' n (x n) y hn

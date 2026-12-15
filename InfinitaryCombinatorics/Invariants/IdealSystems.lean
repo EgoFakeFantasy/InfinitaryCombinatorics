@@ -8,7 +8,7 @@ open Set Cardinal Invariants Invariants.Relational
 universe u
 variable {X : Type u} (J : SetIdeal X)
 
-abbrev Members := {s : Set X // J.Small s}
+abbrev Members := {s : Set X // J.Small (· ∈ s)}
 def membership (x : X) (a : Members J) := x ∈ a.val
 def inclusion (a b : Members J) := a.val ⊆ b.val
 
@@ -48,7 +48,7 @@ theorem unbounded_inclusion (D : Set (Members J)) :
     Relational.Unbounded (inclusion J) D ↔ AddWitness J (Subtype.val '' D) := by
   constructor
   · intro h
-    refine ⟨forall_mem_image.mpr (fun a _ => a.property),fun hs => h ⟨⟨_,hs⟩,?_⟩⟩
+    refine ⟨forall_mem_image.mpr (fun a _ => a.property),fun hs => h ⟨⟨⋃₀ (Subtype.val '' D),hs⟩,?_⟩⟩
     exact fun _ ha => subset_sUnion_of_mem (mem_image_of_mem _ ha)
   · rintro h ⟨a,ha⟩
     apply h.2

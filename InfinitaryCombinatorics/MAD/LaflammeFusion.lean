@@ -55,7 +55,7 @@ private theorem blocked (hj : J.IsProper) (hn : ¬ Next J f t b) :
 
 /-- Simultaneous finite unions, also for nonempty or empty subhistories. -/
 private theorem addMoves {ι : Type} (u : Finset ι) (g : ι → Move J) :
-    J.Small (⋃ i ∈ u, (g i).val) := by
+    J.Small (· ∈ (⋃ i ∈ u, (g i).val)) := by
   classical
   induction u using Finset.induction_on with
   | empty => simpa using J.empty_small

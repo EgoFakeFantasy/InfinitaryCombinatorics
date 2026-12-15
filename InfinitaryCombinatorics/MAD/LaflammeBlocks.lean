@@ -19,7 +19,7 @@ def Demand (J : SetIdeal ℕ) (P : Set ℕ → Prop) : Prop :=
     ∀ b, (∀ n, ∃ s ∈ F n, s ⊆ b) → P b
 
 theorem Demand.realize (h : Demand J P) (hs : ShelahSteprans J) :
-    ∃ b, J.Small b ∧ P b := by
+    ∃ b, J.Small (· ∈ b) ∧ P b := by
   obtain ⟨F,hF,h⟩ := h
   obtain ⟨b,hb,h'⟩ := hs.select_nat F hF
   exact ⟨b,hb,h _ h'⟩

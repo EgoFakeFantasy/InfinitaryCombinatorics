@@ -59,7 +59,7 @@ theorem upper {k : ℕ} {s : Set ℕ} (h : Spaced k s) (above : ∀ i ∈ s, k �
 
 /-- The spacing test need hold only on a suitable tail for each k. -/
 theorem zero {s : Set ℕ} (h : ∀ k, ∃ m : ℕ, k ≤ m ∧ Spaced k (s \ Iio m)) :
-    densityZero.Small s := by
+    densityZero.Small (· ∈ s) := by
   intro ε pos
   obtain ⟨k,l⟩ := eventually_atTop.mp
     ((tendsto_order.mp ENNReal.tendsto_inv_nat_nhds_zero).2 _ pos)
@@ -72,7 +72,7 @@ theorem diagonal (Good : ℕ → Set ℕ → Prop)
     (step : ∀ k : ℕ, 0 < k → ∀ m : ℕ, ∃ s : Set ℕ, s.Finite ∧ Spaced k s ∧
       (∀ x ∈ s, m ≤ x) ∧ Good k s) :
     ∃ s : ℕ → Set ℕ, (∀ n, (s n).Finite ∧ Good (n+1) (s n)) ∧
-      densityZero.Small (⋃ n, s n) := by
+      densityZero.Small (· ∈ (⋃ n, s n)) := by
   choose p fin space above ok using fun (n m : ℕ) => step _ n.succ_pos m
   choose b bound using fun (n m : ℕ) => (fin n m).bddAbove
   let a := Nat.rec (motive := fun _ => ℕ) 0 (fun n m => max m (b n m) + (n+1))

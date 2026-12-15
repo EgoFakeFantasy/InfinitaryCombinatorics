@@ -10,12 +10,12 @@ variable {X : Type u}
 
 namespace SetIdeal
 def Tall (J : SetIdeal X) : Prop :=
-  ∀ s : Set X, s.Infinite → ∃ t ⊆ s, t.Infinite ∧ J.Small t
+  ∀ s : Set X, s.Infinite → ∃ t ⊆ s, t.Infinite ∧ J.Small (· ∈ t)
 
 def Frechet (J : SetIdeal X) : Prop :=
-  ∀ s, Positive J s → ∃ t ⊆ s, t.Infinite ∧ ∀ a : Set X, J.Small a → (t ∩ a).Finite
+  ∀ s, Positive J s → ∃ t ⊆ s, t.Infinite ∧ ∀ a : Set X, J.Small (· ∈ a) → (t ∩ a).Finite
 
-def AlmostIncluded (J : SetIdeal X) (a b : Set X) : Prop := J.Small (a \ b : Set X)
+def AlmostIncluded (J : SetIdeal X) (a b : Set X) : Prop := J.Small (· ∈ a \ b)
 
 theorem AlmostIncluded.trans {J : SetIdeal X} {a b c : Set X}
     (hab : AlmostIncluded J a b) (hbc : AlmostIncluded J b c) : AlmostIncluded J a c := by
@@ -40,7 +40,7 @@ namespace MADTheory
 variable {A : Set (Set X)} {s t : Set X}
 
 theorem orthogonal_generated_iff :
-    (∀ a : Set X, (generatedIdeal A).Small a → (t ∩ a).Finite) ↔ t ∈ Orthogonal A := by
+    (∀ a : Set X, (generatedIdeal A).Small (· ∈ a) → (t ∩ a).Finite) ↔ t ∈ Orthogonal A := by
   constructor
   · exact fun h a ha => h a (inIdeal_of_mem ha)
   · rintro ht a ⟨F, hf, hsub, hcov⟩
@@ -84,7 +84,8 @@ theorem add_outside_small (ha : ADFamily A) (ht : t.Infinite)
     (t \ s).Infinite ∧ t \ s ∉ A ∧ ADFamily (insert (t \ s) A) := by
   have hi : (t \ s).Infinite := by
     have hf := orthogonal_generated_iff.mpr ho s hs
-    exact (ht.diff hf).mono fun _ h => ⟨h.1, fun h' => h.2 ⟨h.1, h'⟩⟩
+    apply (ht.diff hf).mono
+    exact fun _ h => ⟨h.1, fun h' => h.2 ⟨h.1, h'⟩⟩
   have h : t \ s ∈ Orthogonal A := fun a ham =>
     (ho a ham).subset (fun _ hx => ⟨hx.1.1, hx.2⟩)
   exact ⟨hi, fun hm => hi (by simpa using h _ hm), ad_insert_orthogonal ha hi h⟩

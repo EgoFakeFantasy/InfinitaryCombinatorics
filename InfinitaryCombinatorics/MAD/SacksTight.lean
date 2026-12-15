@@ -62,10 +62,10 @@ theorem Cell.realize {q : Poset} (d : ℕ → Algebra)
 simultaneously be hit infinitely by one ground ideal member. -/
 theorem hits_below {I : SetIdeal ℕ}
     (tight : ∀ s : ℕ → Set ℕ, (∀ i, SetIdeal.Positive I (s i)) →
-      ∃ b : Set ℕ, I.Small b ∧ ∀ i, (s i ∩ b).Infinite)
+      ∃ b : Set ℕ, I.Small (· ∈ b) ∧ ∀ i, (s i ∩ b).Infinite)
     (v : ℕ → ℕ → Algebra) {p : Algebra} (pos : p ≠ ⊥)
-    (hv : ∀ j, ∀ s : Set ℕ, I.Small s → p ≤ meetValue (v j) sᶜ) :
-    ∃ r : Poset, cone r ≤ p ∧ ∃ b : Set ℕ, I.Small b ∧ ∀ j, cone r ≤ meetValue (v j) b := by
+    (hv : ∀ j, ∀ s : Set ℕ, I.Small (· ∈ s) → p ≤ meetValue (v j) sᶜ) :
+    ∃ r : Poset, cone r ≤ p ∧ ∃ b : Set ℕ, I.Small (· ∈ b) ∧ ∀ j, cone r ≤ meetValue (v j) b := by
   obtain ⟨_,⟨P,rfl⟩,lp⟩ := cone_dense.2 _ pos
   obtain ⟨q,hq,read⟩ := cell_reading P (fun n => v (Nat.unpair n).1 (Nat.unpair n).2)
   have co : cone q ≤ p := (cone_mono hq).trans lp
@@ -108,11 +108,11 @@ theorem hits_below {I : SetIdeal ℕ}
 is inside the join, so it can vary between incompatible conditions. -/
 theorem hits_value {I : SetIdeal ℕ}
     (tight : ∀ s : ℕ → Set ℕ, (∀ i, SetIdeal.Positive I (s i)) →
-      ∃ b : Set ℕ, I.Small b ∧ ∀ i, (s i ∩ b).Infinite)
+      ∃ b : Set ℕ, I.Small (· ∈ b) ∧ ∀ i, (s i ∩ b).Infinite)
     (v : ℕ → ℕ → Algebra) {p : Algebra}
-    (hv : ∀ j, ∀ s : Set ℕ, I.Small s → p ≤ meetValue (v j) sᶜ) :
-    p ≤ ⨆ b : Set ℕ, ⨆ _ : I.Small b, ⨅ j, meetValue (v j) b := by
-  let z := ⨆ b : Set ℕ, ⨆ _ : I.Small b, ⨅ j, meetValue (v j) b
+    (hv : ∀ j, ∀ s : Set ℕ, I.Small (· ∈ s) → p ≤ meetValue (v j) sᶜ) :
+    p ≤ ⨆ b : Set ℕ, ⨆ _ : I.Small (· ∈ b), ⨅ j, meetValue (v j) b := by
+  let z := ⨆ b : Set ℕ, ⨆ _ : I.Small (· ∈ b), ⨅ j, meetValue (v j) b
   refine (le_compl_iff_disjoint_right.mpr
     (disjoint_iff.mpr (show p ⊓ zᶜ = ⊥ from ?_))).trans_eq (compl_compl _)
   by_contra ne
@@ -125,11 +125,11 @@ theorem hits_value {I : SetIdeal ℕ}
 orthogonal to every member of the old ideal. -/
 theorem no_orthogonal {I : SetIdeal ℕ}
     (tight : ∀ s : ℕ → Set ℕ, (∀ i, SetIdeal.Positive I (s i)) →
-      ∃ b : Set ℕ, I.Small b ∧ ∀ i, (s i ∩ b).Infinite)
+      ∃ b : Set ℕ, I.Small (· ∈ b) ∧ ∀ i, (s i ∩ b).Infinite)
     {v : ℕ → Algebra} {p : Algebra} (hv : p ≤ infiniteValue v)
-    (ho : ∀ b : Set ℕ, I.Small b → p ≤ finiteOn v b) : p = ⊥ := by
+    (ho : ∀ b : Set ℕ, I.Small (· ∈ b) → p ≤ finiteOn v b) : p = ⊥ := by
   by_contra hp
-  have pos (b : Set ℕ) (hb : I.Small b) : p ≤ meetValue v bᶜ := by
+  have pos (b : Set ℕ) (hb : I.Small (· ∈ b)) : p ≤ meetValue v bᶜ := by
     have miss := ho b hb
     rw [finiteOn_eq] at miss
     have e : meetValue v b ⊔ meetValue v bᶜ = infiniteValue v := by

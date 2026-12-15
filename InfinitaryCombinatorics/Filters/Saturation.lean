@@ -30,27 +30,27 @@ theorem classOf_surjective : Function.Surjective (classOf J) := by
   exact Germ.inductionOn x fun f => ⟨{i | f i},rfl⟩
 
 theorem classOf_le (s t : Set X) :
-    classOf J s ≤ classOf J t ↔ J.Small (s \ t : Set X) := by
+    classOf J s ≤ classOf J t ↔ J.Small (· ∈ (s \ t : Set X)) := by
   change J.Small (fun x => ¬ (x ∈ s → x ∈ t)) ↔ _
   exact iff_of_eq (congrArg J.Small (funext fun _ => propext Classical.not_imp))
 
 theorem classOf_eq (s t : Set X) :
-    classOf J s = classOf J t ↔ J.Small (s \ t : Set X) ∧ J.Small (t \ s : Set X) := by
+    classOf J s = classOf J t ↔ J.Small (· ∈ (s \ t : Set X)) ∧ J.Small (· ∈ (t \ s : Set X)) := by
   rw [le_antisymm_iff,classOf_le,classOf_le]
 
 theorem classOf_bot (s : Set X) :
-    classOf J s = ⊥ ↔ J.Small s := by
+    classOf J s = ⊥ ↔ J.Small (· ∈ s) := by
   rw [← le_bot_iff]
   change classOf J s ≤ classOf J ∅ ↔ _
   rw [classOf_le,diff_empty]
 
 theorem classOf_disjoint (s t : Set X) :
-    Disjoint (classOf J s) (classOf J t) ↔ J.Small (s ∩ t : Set X) := by
+    Disjoint (classOf J s) (classOf J t) ↔ J.Small (· ∈ (s ∩ t : Set X)) := by
   rw [disjoint_iff]
-  exact classOf_bot J _
+  exact classOf_bot J (s ∩ t)
 
 def AntichainMod (f : ι → Set X) :=
-  (∀ i, Positive J (f i)) ∧ ∀ i j, i ≠ j → J.Small (f i ∩ f j : Set X)
+  (∀ i, Positive J (f i)) ∧ ∀ i j, i ≠ j → J.Small (· ∈ (f i ∩ f j : Set X))
 
 def Saturated (κ : Cardinal.{u}) :=
   ∀ ⦃ι : Type u⦄ (f : ι → Set X), AntichainMod J f → #ι < κ
@@ -79,10 +79,10 @@ theorem Saturated.mono {μ : Cardinal.{u}} (h : Saturated J κ) (l : κ ≤ μ) 
     Saturated J μ := fun _ g e => (h g e).trans_le l
 
 theorem Saturated.localize (h : Saturated J κ) (s : Set X) :
-    Saturated (J.localize s) κ := by
+    Saturated (J.localize (· ∈ s)) κ := by
   intro ι g hg
   refine h (fun i => g i ∩ s) ⟨hg.1,fun i j e => ?_⟩
-  exact J.subset_small (show J.Small ((g i ∩ g j) ∩ s : Set X) from hg.2 i j e)
+  exact J.subset_small (show J.Small (· ∈ ((g i ∩ g j) ∩ s : Set X)) from hg.2 i j e)
     (fun _ a => ⟨⟨a.1.1,a.2.1⟩,a.1.2⟩)
 
 theorem saturated_succ_power (J : SetIdeal X) : Saturated J (Order.succ (2 ^ #X)) := by
@@ -96,7 +96,7 @@ theorem AntichainMod.disjointify [LinearOrder ι] (h : AntichainMod J f)
     ∃ g : ι → Set X, (∀ i, g i ⊆ f i ∧ Positive J (g i) ∧ classOf J (g i) = classOf J (f i)) ∧
       ∀ i j, i ≠ j → Disjoint (g i) (g j) := by
   let d (i : ι) := ⋃ j : Iio i, f i ∩ f j.val
-  have hs (i) : J.Small (d i) :=
+  have hs (i) : J.Small (· ∈ d i) :=
     hc (hi i) (fun j : Iio i => f i ∩ f j.val) fun j => h.2 _ _ (ne_of_gt j.property)
   let g (i : ι) := f i \ d i
   have he (i) : classOf J (g i) = classOf J (f i) := by

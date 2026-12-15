@@ -20,7 +20,7 @@ variable {X Y : Type} {I : SetIdeal X} {J : SetIdeal Y}
 /-- Write the direction of the actual map explicitly: the domain is the
 carrier of the right-hand ideal in I ≤K J. -/
 def KatetovMap (I : SetIdeal X) (J : SetIdeal Y) (f : Y → X) : Prop :=
-  ∀ s : Set X, I.Small s → J.Small (f ⁻¹' s : Set Y)
+  ∀ s : Set X, I.Small (· ∈ s) → J.Small (· ∈ (f ⁻¹' s : Set Y))
 
 theorem katetovMap_iff_image {f : Y → X} : KatetovMap I J f ↔
     ∀ a : Set Y, Positive J a → Positive I (f '' a) := by
@@ -40,7 +40,7 @@ theorem CopyBelow.kb (h : CopyBelow I J) : KatetovBlass I J := by
 /-- An injective reduction can be made bijective by changing it only on
 one infinite small set. -/
 theorem KatetovMap.copyBelow [Countable X] {f : Y → X} (h : KatetovMap I J f)
-    (hi : Function.Injective f) {s : Set Y} (hs : J.Small s) (hin : s.Infinite) :
+    (hi : Function.Injective f) {s : Set Y} (hs : J.Small (· ∈ s)) (hin : s.Infinite) :
     CopyBelow I J := by
   obtain ⟨c,hc⟩ := Countable.exists_injective_nat X
   let e := hin.natEmbedding s
@@ -77,17 +77,17 @@ theorem ShelahSteprans.of_katetov (h : ShelahSteprans I) (hr : Katetov I J) :
 
 /-- Indexed partitions may have finite or empty pieces. -/
 def WeakPIdeal (J : SetIdeal Y) : Prop :=
-  ∀ r : Y → ℕ, (∀ n, J.Small {y | r y = n}) →
+  ∀ r : Y → ℕ, (∀ n, J.Small (· ∈ {y | r y = n})) →
     ∃ b : Set Y, Positive J b ∧ ∀ n, {y ∈ b | r y = n}.Finite
 
 /-- The Fubini square, not the ideal of sets with all sections finite. -/
 abbrev finiteSquare : SetIdeal (ℕ × ℕ) := product (finiteSet ℕ) (finiteSet ℕ)
 
 theorem finiteSquare_small (s : Set (ℕ × ℕ)) :
-    finiteSquare.Small s ↔ {n | {m | (n,m) ∈ s}.Infinite}.Finite := Iff.rfl
+    finiteSquare.Small (· ∈ s) ↔ {n | {m | (n,m) ∈ s}.Infinite}.Finite := Iff.rfl
 
 theorem finiteSquare_rows {s : Set ℕ} (hs : s.Finite) :
-    finiteSquare.Small {p : ℕ × ℕ | p.1 ∈ s} := by
+    finiteSquare.Small (· ∈ {p : ℕ × ℕ | p.1 ∈ s}) := by
   apply (finiteSquare_small _).mpr
   exact hs.subset fun i hi => by
     by_contra hm
@@ -120,8 +120,8 @@ theorem WeakPIdeal.not_finiteSquare (h : WeakPIdeal J) : ¬ Katetov finiteSquare
   rintro j ⟨x,hx,h⟩
   exact ⟨x,⟨hx,congrArg Prod.fst h⟩,congrArg Prod.snd h⟩
 
-theorem small_finite_fibers {r : Y → ℕ} (hr : ∀ i, J.Small {x | r x = i})
-    {u : Set ℕ} (hu : u.Finite) : J.Small (r ⁻¹' u : Set Y) := by
+theorem small_finite_fibers {r : Y → ℕ} (hr : ∀ i, J.Small (· ∈ {x | r x = i}))
+    {u : Set ℕ} (hu : u.Finite) : J.Small (· ∈ (r ⁻¹' u : Set Y)) := by
   induction u, hu using Set.Finite.induction_on with
   | empty => exact J.empty_small
   | @insert i u _ _ ih =>
@@ -144,7 +144,7 @@ theorem finiteSquare_copy_of_not_weakP [Countable Y] (hj : J.IsProper)
   let D := {i | {m | (i,m) ∈ a}.Infinite}
   have hd : D.Finite := (finiteSquare_small _).mp ha
   let b := (f ⁻¹' a) \ (r ⁻¹' D)
-  have hb : J.Small b := by
+  have hb : J.Small (· ∈ b) := by
     by_contra h
     obtain ⟨i,hi'⟩ := hbad b h
     have hn : i ∉ D := by

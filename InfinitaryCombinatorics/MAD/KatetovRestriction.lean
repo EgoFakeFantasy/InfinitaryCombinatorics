@@ -211,7 +211,7 @@ theorem mathias_constant_or_injective (hb : MAD B) (hs : ¬ InIdeal B s) (f : �
 
 /-- No tightness is needed for the ordinary reduction. Here it suffices
 that the ideal on the left contains singletons. -/
-theorem injective_katetov_trace {I : SetIdeal ℕ} (hi : ∀ i, I.Small ({i} : Set ℕ))
+theorem injective_katetov_trace {I : SetIdeal ℕ} (hi : ∀ i, I.Small (· ∈ ({i} : Set ℕ)))
     (hb : MAD B) (hf : KatetovMap I (generatedIdeal B) f) (hs : ¬ InIdeal B s) :
     ∃ t ⊆ s, ¬ InIdeal B t ∧ Function.Injective (f ∘ (Subtype.val : t → ℕ)) ∧
       KatetovMap I (generatedIdeal (traceFamily B t)) (f ∘ Subtype.val) := by
@@ -220,7 +220,7 @@ theorem injective_katetov_trace {I : SetIdeal ℕ} (hi : ∀ i, I.Small ({i} : S
   exact ⟨t,ht,hp,fun x y h => Subtype.ext (hinj x.property y.property h),
     fun _ h => (traceFamily_map B t).1 _ (hf _ h)⟩
 
-theorem kb_trace {I : SetIdeal ℕ} (hi : ∀ i, I.Small ({i} : Set ℕ)) (hb : MAD B)
+theorem kb_trace {I : SetIdeal ℕ} (hi : ∀ i, I.Small (· ∈ ({i} : Set ℕ))) (hb : MAD B)
     (hk : Katetov I (generatedIdeal B)) (hs : ¬ InIdeal B s) :
     ∃ t ⊆ s, ¬ InIdeal B t ∧ KatetovBlass I (generatedIdeal (traceFamily B t)) := by
   obtain ⟨f,hf⟩ := hk

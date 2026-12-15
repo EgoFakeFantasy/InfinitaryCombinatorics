@@ -111,7 +111,7 @@ theorem Grid.comp (h : Grid b) {f : ℕ → ℕ} (m : StrictMono f) : Grid (b �
 /-- Proposition 69 in subsequence form. -/
 theorem common_sparse_subsequence (ha : ADFamily A) (h : Grid b) :
     ∃ f : ℕ → ℕ, ∃ m : StrictMono f, ∃ E ⊆ A, E.Countable ∧
-      ∀ a ∈ A \ E, (ideal (b ∘ f) (h.comp m)).Small a := by
+      ∀ a ∈ A \ E, (ideal (b ∘ f) (h.comp m)).Small (· ∈ a) := by
   obtain ⟨J,m,E,s,c,hE⟩ := thin_all ha h
   let f := Nat.nth J
   have u : StrictMono f := Nat.nth_strictMono (p := J) m

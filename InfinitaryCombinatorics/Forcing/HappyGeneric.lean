@@ -94,7 +94,7 @@ theorem generic_infinite (hj : J.Admissible) :
   exact le_iSup_of_le n (le_iSup_of_le l
     ((le_inside.mp (le_rfl : inside x q.val.stem q.val.pool ≤ _)).1 _ m))
 
-theorem generic_avoids (hj : J.Admissible) {a : Set ℕ} (ha : J.Small a) :
+theorem generic_avoids (hj : J.Admissible) {a : Set ℕ} (ha : J.Small (· ∈ a)) :
     genericValue J x ≤ finiteOn x a := by
   let D := {q : Condition J | Disjoint q.val.pool a}
   have hd : DenseInOrder D := by
@@ -116,7 +116,7 @@ theorem generic_avoids (hj : J.Admissible) {a : Set ℕ} (ha : J.Small a) :
 theorem points_infinite (hj : J.Admissible) : infiniteValue (points J) = ⊤ :=
   top_unique ((points_generic J).ge.trans (generic_infinite hj))
 
-theorem points_avoid (hj : J.Admissible) {a : Set ℕ} (ha : J.Small a) :
+theorem points_avoid (hj : J.Admissible) {a : Set ℕ} (ha : J.Small (· ∈ a)) :
     finiteOn (points J) a = ⊤ :=
   top_unique ((points_generic J).ge.trans (generic_avoids hj ha))
 

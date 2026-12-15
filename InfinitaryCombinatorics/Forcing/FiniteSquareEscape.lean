@@ -48,7 +48,7 @@ theorem Witness.dominates (h : Witness finiteSquare p w) :
   refine ⟨v,part,fun f => ?_⟩
   rw [leStar_ground f part]
   let a := {x : ℕ × ℕ | ∃ j ≤ x.1, x.2 < f j}
-  have small : finiteSquare.Small a := by
+  have small : finiteSquare.Small (· ∈ a) := by
     refine (finiteSquare_small _).mpr (finite_empty.subset fun i hi => hi ?_)
     apply ((finite_le_nat i).biUnion fun j _ => finite_lt_nat (f j)).subset
     rintro m ⟨j,hj,hm⟩

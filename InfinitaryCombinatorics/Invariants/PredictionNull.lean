@@ -45,10 +45,10 @@ private theorem step_bound (n : ℕ) (s : Set Real₂)
 
 theorem measurable_code :
     ∃ code : Real₂ → ℕ → ℕ, Measurable code ∧
-      ∀ p : Predictor, nullIdeal.Small {x | Predicts (code x) p} := by
+      ∀ p : Predictor, nullIdeal.Small (· ∈ {x | Predicts (code x) p}) := by
   choose e inj using fun m => Countable.exists_injective_nat (Fin m → Bool)
   let code (x : Real₂) (n : ℕ) := e _ (readBits ((n+1)*(n+1)) x)
-  have small (p : Predictor) : nullIdeal.Small {x | Predicts (code x) p} := by
+  have small (p : Predictor) : nullIdeal.Small (· ∈ {x | Predicts (code x) p}) := by
     let A (k : ℕ) := {x : Real₂ | ∀ n ≥ k, n ∈ p.1.val →
       p.2 n (fun i => code x i) = code x n}
     have fixed (k : ℕ) : law (A k) = 0 := by

@@ -47,7 +47,7 @@ private theorem tree_bound (b : List ℕ → ℕ) :
   exact (hx (n+1) (x n) (path x n) (List.suffix_refl _)).trans
     (hg n (mem_image_of_mem b ⟨hx n,path_length x n⟩))
 
-theorem boundedNodes_small (b : List ℕ → ℕ) : trace.Small (boundedNodes b) := by
+theorem boundedNodes_small (b : List ℕ → ℕ) : trace.Small (· ∈ boundedNodes b) := by
   obtain ⟨g,hg⟩ := tree_bound b
   refine ⟨g,fun x hx => hg x fun n => ?_⟩
   obtain ⟨m,le,hm⟩ := hx n
@@ -59,7 +59,7 @@ def childSamples (b : List ℕ → ℕ) (K : List ℕ → Set (List ℕ)) : Set 
   {s | ∃ t ∈ boundedNodes b, ∃ i : ℕ, i :: t <:+ s ∧ s ∈ K (i :: t)}
 
 theorem childSamples_small (b : List ℕ → ℕ) {K : List ℕ → Set (List ℕ)}
-    (fin : ∀ s, (K s).Finite) : trace.Small (childSamples b K) := by
+    (fin : ∀ s, (K s).Finite) : trace.Small (· ∈ childSamples b K) := by
   obtain ⟨g,hg⟩ := tree_bound b
   refine ⟨g,fun x hx => hg x fun n => ?_⟩
   obtain ⟨k,hk⟩ := (((finite_le_nat n).biUnion (fun j _ => fin (path x j))).image

@@ -34,7 +34,7 @@ theorem successTail_meas (m : Measurable code) (e : Query → ℕ) (k : ℕ) :
       ((((first (.inl n)).inter (MeasurableSet.iInter fun j : Fin n.val => second j (s j))).inter
         (second n a)).inter (first (.inr ⟨n,s,a⟩)).compl).compl
 
-theorem successTail_null (small : ∀ p, nullIdeal.Small {x | Predicts (code x) p})
+theorem successTail_null (small : ∀ p, nullIdeal.Small (· ∈ {x | Predicts (code x) p}))
     {e : Query → ℕ} {y : Bits} (coh : Coherent e y) (k : ℕ) :
     law (Prod.mk y ⁻¹' successTail code e k) = 0 := by
   classical

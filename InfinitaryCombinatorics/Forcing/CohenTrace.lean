@@ -133,7 +133,7 @@ theorem visits_meagre_iff : IsMeagre (visits W) ↔ Avoiding W := by
 
 /-- This is tr(M), not the trace of the countable or null ideal. -/
 def trace : SetIdeal (List Bool) where
-  Small W := IsMeagre (visits W)
+  Small W := IsMeagre (visits {w | W w})
   empty_small := Avoiding.meagre (fun s => ⟨s,List.suffix_refl _,fun _ _ h => h⟩)
   subset_small := by
     intro U V h l
@@ -149,9 +149,9 @@ def trace : SetIdeal (List Bool) where
     obtain ⟨u,m,b⟩ := visits_meagre_iff.mp k t
     exact ⟨u,l.trans m,fun v nv e => e.elim (a v (m.trans nv)) (b v nv)⟩
 
-theorem trace_small : trace.Small W ↔ IsMeagre (visits W) := Iff.rfl
+theorem trace_small : trace.Small (· ∈ W) ↔ IsMeagre (visits W) := Iff.rfl
 
-theorem trace_avoiding : trace.Small W ↔ Avoiding W :=
+theorem trace_avoiding : trace.Small (· ∈ W) ↔ Avoiding W :=
   visits_meagre_iff
 
 theorem trace_admissible : Admissible trace := by

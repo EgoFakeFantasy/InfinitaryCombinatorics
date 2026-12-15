@@ -99,7 +99,7 @@ open SetIdeal
 /-- Def. 26(4). The predicate also makes sense before imposing MAD. -/
 def Laflamme (A : Set (Set ℕ)) : Prop :=
   ¬ ∃ J : SetIdeal ℕ, Admissible J ∧ FSigma J ∧
-    ∀ s : Set ℕ, InIdeal A s → J.Small s
+    ∀ s : Set ℕ, InIdeal A s → J.Small (· ∈ s)
 
 theorem laflamme_iff {A : Set (Set ℕ)} :
     Laflamme A ↔ ∀ J : SetIdeal ℕ, Admissible J → FSigma J → ¬ SmallFamily J A := by

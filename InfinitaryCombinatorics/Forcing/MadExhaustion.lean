@@ -61,7 +61,7 @@ theorem measurable_recur (s : Set ℕ) : MeasurableSet (recur E s) :=
   MeasurableSet.iInter fun _ => measurable_union meas _
 
 theorem exh_iff [IsFiniteMeasure μ] (s : Set ℕ) :
-    (is_submeasure μ E).exh.Small s ↔ μ (recur E s) = 0 := by
+    (is_submeasure μ E).exh.Small (· ∈ s) ↔ μ (recur E s) = 0 := by
   have anti : Antitone (fun n : ℕ => eventUnion E (s \ Iio n)) :=
     fun _ _ l => monotone E fun _ e => ⟨e.1,fun t => e.2 (lt_of_lt_of_le t l)⟩
   rw [recur,anti.measure_iInter (fun _ => (measurable_union meas _).nullMeasurableSet)

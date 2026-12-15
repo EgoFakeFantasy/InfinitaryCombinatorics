@@ -131,7 +131,7 @@ private theorem lift_avoiding {W : Set (List Bool)} (h : Avoiding W) :
 theorem destroy_of_labels {k : List Bool → ℕ} (grow : ∀ s, s.length ≤ k s)
     (small : KatetovMap J trace k) :
     ∃ v : ℕ → Completion (Poset ℕ), InfiniteName v ∧
-      ∀ a : Set ℕ, J.Small a → finiteOn v a = ⊤ := by
+      ∀ a : Set ℕ, J.Small (· ∈ a) → finiteOn v a = ⊤ := by
   let g := fun s : List ℕ => k (s.map digit)
   have length (s : List ℕ) : s.length ≤ g s := by simpa only [List.length_map] using grow (s.map digit)
   exact ⟨MadMiller.transfer g,MadMiller.transfer_infinite length,

@@ -212,7 +212,7 @@ example :
 
 example (ha : Function.Injective a) (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, 2 ^ #I < a i)
     {θ : Cardinal.{w}} (ht : PCF.Possible a θ) :
-    ∃ b : Set I, PCF.Generates a θ b ∧ ¬ (PCF.belowIdeal a θ).Small b ∧
+    ∃ b : Set I, PCF.Generates a θ b ∧ ¬ (PCF.belowIdeal a θ).Small (· ∈ b) ∧
       PcfProject.HasTrueCofinality (PCF.frame a ((PCF.belowIdeal a θ).localize b))
         (PCF.length θ) := PCF.generator_scale ha hr hp ht
 
@@ -251,8 +251,8 @@ example : additivity category = min boundingNumber (covering category) := add_ca
 example : cofinality category = max dominatingNumber (uniformity category) := cof_category_eq
 example : additivity nullIdeal ≤ additivity category ∧ cofinality category ≤ cofinality nullIdeal :=
   ⟨add_null_le_add_category,cof_category_le_cof_null⟩
-example (s : Set (ℕ → Bool)) : category.Small s ↔ IsMeagre s := Iff.rfl
-example (s : Set (ℕ → Bool)) : nullIdeal.Small s ↔ law s = 0 := Iff.rfl
+example (s : Set (ℕ → Bool)) : category.Small (· ∈ s) ↔ IsMeagre s := Iff.rfl
+example (s : Set (ℕ → Bool)) : nullIdeal.Small (· ∈ s) ↔ law s = 0 := Iff.rfl
 example {X I : Type v} [LinearOrder X] [WellFoundedLT X] [Nonempty X] [NoMaxOrder X]
     [LinearOrder I] {a : I → Cardinal.{v}} {θ : Cardinal.{v}} (F : PCF.TailScale a X)
     (ha : PCF.Factors a κ) (hx : κ ≤ #X) (hr : θ.IsRegular) (hi : #I < θ)
@@ -283,8 +283,8 @@ universe p
 variable {I : Type p} {a : I → Cardinal.{p}} {κ θ : Cardinal.{p}}
 
 example (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i) (ht : Possible a θ) :
-    ∃ S : Set I, ∀ T : Set I, (belowIdeal a (Order.succ θ)).Small T ↔
-      (belowIdeal a θ).Small (T \ S : Set I) :=
+    ∃ S : Set I, ∀ T : Set I, (belowIdeal a (Order.succ θ)).Small (· ∈ T) ↔
+      (belowIdeal a θ).Small (· ∈ (T \ S : Set I)) :=
   progressive_generator hr hp ht
 
 example (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i) :
@@ -373,8 +373,8 @@ universe r
 variable {I X : Type r} {a : I → Cardinal.{r}} {μ σ θ κ L : Cardinal.{r}}
 
 example (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i)
-    {J : PcfProject.Ideal I} {S : Set I} (hn : ¬ J.Small S) :
-    ∃ T : Set I, T ⊆ S ∧ ¬ J.Small T ∧ ∃ ν : Cardinal.{r}, ν.IsRegular ∧
+    {J : PcfProject.Ideal I} {S : Set I} (hn : ¬ J.Small (· ∈ S)) :
+    ∃ T : Set I, T ⊆ S ∧ ¬ J.Small (· ∈ T) ∧ ∃ ν : Cardinal.{r}, ν.IsRegular ∧
       PcfProject.HasTrueCofinality (frame a (J.localize T)) (PCF.length ν) := by
   obtain ⟨T,ν,ht,hpos,hν,_,⟨s⟩⟩ := local_pcf hr hp hn
   exact ⟨T,ht,hpos,ν,hν,tcf_of_scale a hν
@@ -515,7 +515,7 @@ example (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #X < a i)
 example (hg : Generates a τ B) (hr : ∀ i, (a i).IsRegular)
     (hp : ∀ i, #I < a i) (hs : σ.IsRegular) :
     CompletePossible (fun i : S => a i.val) σ τ ↔
-      ¬ (completion (belowIdeal a τ) hs).Small (S ∩ B : Set I) :=
+      ¬ (completion (belowIdeal a τ) hs).Small (· ∈ (S ∩ B : Set I)) :=
   (completePossible_restrict_iff hr S).trans (hg.completeOn_iff hr hp hs)
 end CompleteSpectra
 
@@ -1426,7 +1426,7 @@ universe w
 example {I : Type w} {a : I → Cardinal.{w}} {κ : Cardinal.{w}}
     (hk : ℵ₀ ≤ κ) (hi : #I ≤ κ) (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, κ < a i)
     (b : Point (Order.succ κ) → Cardinal.{w}) (hb : ∀ x, Possible a (b x)) :
-    ¬ ∀ x, (belowIdeal b (b x)).Small (Iio x) := by
+    ¬ ∀ x, (belowIdeal b (b x)).Small (· ∈ (Iio x)) := by
   obtain ⟨x,ν,hν,h⟩ := spectrum_no_long_free hk hi hr hp hb
   exact fun he => hν.not_gt ((below_iff_onSupport (fun y => (hb y).1)).mp (he x) ν h)
 
@@ -1632,7 +1632,7 @@ universe w
 
 example {I : Type w} {a : I → Cardinal.{w}} {S : Set I} {L σ : Cardinal.{w}}
     (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i) (hs : σ.IsRegular)
-    (h : (completion (belowIdeal a (Order.succ L)) hs).Small S) :
+    (h : (completion (belowIdeal a (Order.succ L)) hs).Small (· ∈ S)) :
     ∃ D : Set (Section (fun i : S => a i.val)), #D ≤ L ∧
       JointlyCofinal (fun i : S => a i.val) σ D := by
   obtain ⟨D,hD,hd⟩ := (jointCofinality_spec (fun i : S => hr i.val)
@@ -1853,7 +1853,7 @@ example {κ τ : Cardinal.{w}} (hk : κ.IsRegular) (hu : ℵ₀ < κ)
     (a : Point κ → Cardinal.{w}) (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, κ < a i)
     (ht : Possible a τ) :
     ∃ S : Set (Point κ), Generates a τ S ∧
-      (NormalPossible a τ ↔ ¬ (normalHull hk hu (belowIdeal a τ)).Small S) := by
+      (NormalPossible a τ ↔ ¬ (normalHull hk hu (belowIdeal a τ)).Small (· ∈ S)) := by
   obtain ⟨S,h⟩ := progressive_generator hr (fun i => (mk_ord_toType _).trans_lt (hp i)) ht
   exact ⟨S,h,h.normalPossible_iff hk hu hr hp⟩
 end NormalSpectrumExample
@@ -2845,7 +2845,7 @@ open Forcing MeasureTheory
 
 example {X : Type*} [Countable X] (J : SetIdeal X) (h : J.ShelahSteprans)
     (F : ℕ → Set (Set X)) (hf : ∀ n, J.FinPositive (F n)) :
-    ∃ b, J.Small b ∧ ∀ n, {s ∈ F n | s ⊆ b}.Infinite :=
+    ∃ b, J.Small (· ∈ b) ∧ ∀ n, {s ∈ F n | s ⊆ b}.Infinite :=
   h.simultaneous F hf
 
 example {A : Set (Set ℕ)} (ha : R0.AlmostDisjoint A) (h : AlmostStronglySeparable A) :
@@ -2914,7 +2914,7 @@ example {A : Set (Set ℕ)} (ha : ADFamily A) {s : Set ℕ} (hs : ¬ InIdeal A s
   (generated_weakP_local ha hs).not_finiteSquare
 
 example {J : SetIdeal ℕ} (hj : J.Admissible) (ht : J.Tall) :
-    ∃ A, MAD A ∧ ∀ s, InIdeal A s → J.Small s := by
+    ∃ A, MAD A ∧ ∀ s, InIdeal A s → J.Small (· ∈ s) := by
   obtain ⟨A,_,h,hk⟩ := small_mad_extension (A := ∅) hj ht ⟨by simp,by simp⟩ (by simp [SmallFamily])
   exact ⟨A,h,hk⟩
 
@@ -3143,7 +3143,7 @@ example {I J : SetIdeal ℕ} (hj : Admissible J) (h : Raving I) (hk : Katetov I 
 
 example {I J : SetIdeal ℕ} (h : StronglyTight I) (hk : KatetovBlass I J)
     (hj : Admissible J) (X : ℕ → Set ℕ) (hx : ∀ n, Positive J (X n)) :
-    ∃ b : Set ℕ, J.Small b ∧ ∀ n, (X n ∩ b).Infinite :=
+    ∃ b : Set ℕ, J.Small (· ∈ b) ∧ ∀ n, (X n ∩ b).Infinite :=
   ((h.of_kb hk).tight hj).infinite_hits hj hx
 
 example {A : Set (Set ℕ)} (ha : R0.AlmostDisjoint A) (h : Raving (generatedIdeal A)) :
@@ -3153,7 +3153,7 @@ example {A : Set (Set ℕ)} (ha : R0.AlmostDisjoint A) (h : Raving (generatedIde
 
 example {I : SetIdeal ℕ} (hi : Admissible I) (h : Raving I)
     (X : ℕ → Set (Set ℕ)) (hx : UniversalGamma I X) (hne : ∀ n, (X n).Nonempty) :
-    ∃ b : Set ℕ, I.Small b ∧ ∀ n, ∃ s ∈ X n, s ⊆ b := (raving_iff hi).mp h X hx hne
+    ∃ b : Set ℕ, I.Small (· ∈ b) ∧ ∀ n, ∃ s ∈ X n, s ⊆ b := (raving_iff hi).mp h X hx hne
 
 end StrongTightTests
 

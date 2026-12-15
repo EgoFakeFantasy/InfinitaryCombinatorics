@@ -46,7 +46,7 @@ theorem Witness.fresh {I : SetIdeal X} (adm : Admissible I) (tall : Tall I)
       exact l
   have inf : A.Infinite := by
     intro fin
-    have fs (D : Set X) (hf : D.Finite) : I.Small D := by
+    have fs (D : Set X) (hf : D.Finite) : I.Small (· ∈ D) := by
       induction D, hf using Set.Finite.induction_on with
       | empty => exact I.empty_small
       | @insert a s _ _ ih =>

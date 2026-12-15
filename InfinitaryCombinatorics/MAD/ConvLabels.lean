@@ -95,7 +95,7 @@ theorem toTrace : Katetov ideal Sacks.trace := by
 The transport through ℕ affects neither list lengths nor the ideal conv. -/
 theorem injection :
     ∃ g : List Bool → Point, Function.Injective g ∧
-      ∀ s : Set Point, ideal.Small s → Sacks.trace.Small (g ⁻¹' s) := by
+      ∀ s : Set Point, ideal.Small (· ∈ s) → Sacks.trace.Small (· ∈ g ⁻¹' s) := by
   classical
   haveI : Infinite Point := by
     refine ⟨fun hf => ?_⟩

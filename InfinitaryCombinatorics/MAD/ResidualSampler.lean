@@ -103,7 +103,7 @@ theorem packet_map (h : Stable A) {f : ℕ → ℕ}
 theorem map_extension (h : Stable A) (hc : A.Countable) (ha : ADFamily A)
     {f : ℕ → ℕ} (k : KatetovMap (generatedIdeal A) densityZero f) :
     ∃ z, z.Infinite ∧ z ∈ Orthogonal A ∧ ADFamily (insert z A) ∧
-      Stable (insert z A) ∧ ¬ densityZero.Small (f ⁻¹' z : Set ℕ) := by
+      Stable (insert z A) ∧ ¬ densityZero.Small (· ∈ (f ⁻¹' z : Set ℕ)) := by
   obtain ⟨z,l,u,t,p,_⟩ := fuse h hc
     (fun n s => ∃ N > n, N ≤ 3 * prefixCount (f ⁻¹' s) N) (packet_map h k)
   refine ⟨z,l,u,ad_insert_orthogonal ha l u,t,fun e => ?_⟩

@@ -19,7 +19,7 @@ variable {I : Type} {J : SetIdeal ℕ} {A : Set (Set ℕ)}
 from every old small set. -/
 def Resistant (J : SetIdeal ℕ) (I : Type) : Prop :=
   ∀ (v : ℕ → Completion (Poset I)) (p : Completion (Poset I)), p ≤ infiniteValue v →
-    (∀ a : Set ℕ, J.Small a → p ≤ finiteOn v a) → p = ⊥
+    (∀ a : Set ℕ, J.Small (· ∈ a) → p ≤ finiteOn v a) → p = ⊥
 
 theorem possible_infinite_below {v : ℕ → Completion (Poset I)} {p : Completion (Poset I)}
     (nz : p ≠ ⊥) (inf : p ≤ infiniteValue v) : (possiblePoints v p).Infinite := by

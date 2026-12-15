@@ -19,7 +19,7 @@ theorem DiamondOn.saturation_iff (hd : DiamondOn S) (hc : Order.cof X ≠ ℵ₀
       constructor
       · intro A
         have p := (Stationary.positive_iff hc _).mpr (hp A).2
-        exact fun l => p (J.subset_small (show J.Small (F A ∩ T : Set X) from l)
+        exact fun l => p (J.subset_small (show J.Small (· ∈ (F A ∩ T : Set X)) from l)
           (fun _ hx => ⟨hx,hst ((hp A).1 hx)⟩))
       · intro A B hn
         obtain ⟨y,hy⟩ := hb A B hn

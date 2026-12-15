@@ -50,7 +50,7 @@ theorem codes_image_map (h : AnalyticSet (codes I)) (f : ℕ → ℕ) :
 
 def NoPEnvelope (J : SetIdeal ℕ) : Prop :=
   ∀ I : SetIdeal ℕ, Admissible I → AnalyticSet (codes I) → PIdeal I →
-    ¬ ∀ s : Set ℕ, J.Small s → I.Small s
+    ¬ ∀ s : Set ℕ, J.Small (· ∈ s) → I.Small (· ∈ s)
 
 theorem noPEnvelope_iff_katetov (hj : Admissible J) :
     NoPEnvelope J ↔ ∀ I : SetIdeal ℕ, Admissible I → AnalyticSet (codes I) →
@@ -77,7 +77,7 @@ theorem FiniteSquareLike.noPEnvelope (h : FiniteSquareLike J) : NoPEnvelope J :=
 
 theorem finiteSquareLike_iff_extensions (hj : Admissible J) :
     FiniteSquareLike J ↔ ∀ I : SetIdeal ℕ, Admissible I → AnalyticSet (codes I) →
-      (∀ s : Set ℕ, J.Small s → I.Small s) → Katetov finiteSquare I := by
+      (∀ s : Set ℕ, J.Small (· ∈ s) → I.Small (· ∈ s)) → Katetov finiteSquare I := by
   constructor
   · intro h I hi a l
     by_contra k

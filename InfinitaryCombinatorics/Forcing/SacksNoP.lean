@@ -63,7 +63,7 @@ variable {J : SetIdeal ℕ}
 
 theorem random_destroyer (hj : Admissible J) (red : Katetov J trace) :
     ∃ w : ℕ → TestAlgebra, ⊤ ≤ infiniteValue w ∧
-      ∀ a : Set ℕ, J.Small a → ⊤ ≤ finiteOn w a := by
+      ∀ a : Set ℕ, J.Small (· ∈ a) → ⊤ ≤ finiteOn w a := by
   obtain ⟨f,fi,e⟩ := (trace_iff_injective hj).mp red
   let E := ReadTrace.patchAt f
   have m (i) : MeasurableSet (E i) := (ReadTrace.open_patch f i).measurableSet
@@ -88,9 +88,9 @@ theorem random_destroyer (hj : Admissible J) (red : Katetov J trace) :
 /-- It suffices to preserve J for the canonical probability in the null API. -/
 theorem of_random (hj : Admissible J)
     (h : ∀ w : ℕ → TestAlgebra, ⊤ ≤ infiniteValue w →
-      (∀ a : Set ℕ, J.Small a → ⊤ ≤ finiteOn w a) → (⊤ : TestAlgebra) = ⊥)
+      (∀ a : Set ℕ, J.Small (· ∈ a) → ⊤ ≤ finiteOn w a) → (⊤ : TestAlgebra) = ⊥)
     {p : Algebra} {v : ℕ → Algebra} (inf : p ≤ infiniteValue v)
-    (miss : ∀ a : Set ℕ, J.Small a → p ≤ finiteOn v a) : p = ⊥ := by
+    (miss : ∀ a : Set ℕ, J.Small (· ∈ a) → p ≤ finiteOn v a) : p = ⊥ := by
   by_contra nz
   obtain ⟨w,l,g⟩ := random_destroyer hj (trace_reduction nz inf miss)
   exact null_proper ((Random.value_bot MeasurableSet.univ).mp
@@ -99,11 +99,11 @@ theorem of_random (hj : Admissible J)
 variable {p : Algebra} {v : ℕ → Algebra}
 
 theorem noP_orthogonal_bot (hj : Admissible J) (n : NoPEnvelope J)
-    (inf : p ≤ infiniteValue v) (miss : ∀ a : Set ℕ, J.Small a → p ≤ finiteOn v a) :
+    (inf : p ≤ infiniteValue v) (miss : ∀ a : Set ℕ, J.Small (· ∈ a) → p ≤ finiteOn v a) :
     p = ⊥ := of_random hj (fun _ i m => Random.noP_orthogonal_bot n i m) inf miss
 
 theorem square_no_orthogonal (hj : Admissible J) (n : BorelSquareLike J)
-    (inf : p ≤ infiniteValue v) (miss : ∀ a : Set ℕ, J.Small a → p ≤ finiteOn v a) :
+    (inf : p ≤ infiniteValue v) (miss : ∀ a : Set ℕ, J.Small (· ∈ a) → p ≤ finiteOn v a) :
     p = ⊥ := of_random hj (fun _ i m => Random.square_no_orthogonal n i m) inf miss
 
 theorem preserves_noP_mad {A : Set (Set ℕ)} (ha : R0.AlmostDisjoint A)

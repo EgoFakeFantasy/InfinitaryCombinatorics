@@ -50,7 +50,7 @@ theorem closed (J : SetIdeal ℕ) : CountablyClosed (Condition J) := by
   exact ⟨⟨⟨D,ad,countable_iUnion (fun i => (f i).val.count)⟩,small⟩,
     fun n => subset_iUnion (fun i => (f i).val.fam) n⟩
 
-theorem add (p : Condition J) {b : Set ℕ} (hb : J.Small b)
+theorem add (p : Condition J) {b : Set ℕ} (hb : J.Small (· ∈ b))
     (inf : b.Infinite) (ho : b ∈ Orthogonal p.val.fam) :
     ∃ q ≤ p, b ∈ q.val.fam := by
   have good : SmallFamily J (insert b p.val.fam) := by
@@ -60,7 +60,7 @@ theorem add (p : Condition J) {b : Set ℕ} (hb : J.Small b)
   let ad := ad_insert_orthogonal p.val.ad.2 inf ho
   exact ⟨⟨PMad.add _ _ ad,good⟩,PMad.add_le _ _ ad,mem_insert _ _⟩
 
-theorem add_small (p : Condition J) {b : Set ℕ} (hb : J.Small b)
+theorem add_small (p : Condition J) {b : Set ℕ} (hb : J.Small (· ∈ b))
     (ho : b ∈ Orthogonal p.val.fam) :
     ∃ q ≤ p, InIdeal q.val.fam b := by
   rcases b.finite_or_infinite with h|h

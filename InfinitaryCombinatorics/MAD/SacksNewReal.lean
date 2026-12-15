@@ -89,7 +89,7 @@ theorem ground_branch (hv : PartitionName v) (pos : p ≠ ⊥) (new : Fresh v p)
 /-- A fresh real avoids unbounded scores along any countable trace. -/
 theorem trace_avoidance (hv : PartitionName v)
     (new : Fresh v p) {W : Set (List Bool)}
-    (hW : trace.Small W) (score : List Bool → ℕ) :
+    (hW : trace.Small (· ∈ W)) (score : List Bool → ℕ) :
     p ⊓ (⨅ n, ⨆ s ∈ W, ⨆ _ : n ≤ score s, word v s) = ⊥ := by
   by_contra nz
   obtain ⟨x,out,hit⟩ := ground_branch hv nz (fun z => inf_le_left.trans (new z))
@@ -112,7 +112,7 @@ variable {k : List Bool → ℕ}
 
 theorem reports_finite (hv : PartitionName v)
     (new : Fresh v p)
-    {a : Set ℕ} (ha : trace.Small (k ⁻¹' a : Set (List Bool))) :
+    {a : Set ℕ} (ha : trace.Small (· ∈ (k ⁻¹' a : Set (List Bool)))) :
     p ≤ finiteOn (reports v k) a := by
   rw [finiteOn_eq,le_compl_iff_disjoint_right,disjoint_iff]
   refine bot_unique ((inf_le_inf_left p ?_).trans_eq (trace_avoidance hv new ha k))
@@ -126,7 +126,7 @@ theorem reports_finite (hv : PartitionName v)
 
 theorem reports_infinite (hv : PartitionName v)
     (new : Fresh v p)
-    (hk : ∀ m, trace.Small (k ⁻¹' Iio m : Set (List Bool))) :
+    (hk : ∀ m, trace.Small (· ∈ (k ⁻¹' Iio m : Set (List Bool)))) :
     p ≤ infiniteValue (reports v k) := by
   refine le_iInf fun m => ?_
   let b := ⨆ i ≥ m, reports v k i
@@ -149,7 +149,7 @@ theorem reports_infinite (hv : PartitionName v)
 /-- A local Boolean witness for destruction, with the same name for
 all small ground sets of the ideal. -/
 def Destroys (J : SetIdeal ℕ) (p : B) : Prop :=
-  ∃ w : ℕ → B, p ≤ infiniteValue w ∧ ∀ a : Set ℕ, J.Small a → p ≤ finiteOn w a
+  ∃ w : ℕ → B, p ≤ infiniteValue w ∧ ∀ a : Set ℕ, J.Small (· ∈ a) → p ≤ finiteOn w a
 
 /-- Quantify over nontrivial complete Boolean algebras carrying a
 binary partition name distinct from every ground branch. -/

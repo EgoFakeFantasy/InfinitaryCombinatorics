@@ -24,14 +24,14 @@ noncomputable def readsBlock (z : ℕ → B) (n : ℕ) (s : Set ℕ) : B :=
 /-- The pseudointersection and positive-block clauses of the
 Mathias-like hypothesis, in the same Boolean algebra. -/
 def MathiasLike (J : SetIdeal ℕ) (z : ℕ → B) : Prop :=
-  (∀ b : Set ℕ, J.Small b → finiteOn z b = ⊤) ∧
+  (∀ b : Set ℕ, J.Small (· ∈ b) → finiteOn z b = ⊤) ∧
     ∀ S, J.FinPositive S → ∀ n, (⨆ s ∈ S, readsBlock z n s) = ⊤
 
 /-- Definition 3 requires only one witness per lifted positive set.
 Discarding the finitely many points below any cut gives all tails, also
 for a Boolean name rather than a set of ground-model naturals. -/
 theorem MathiasLike.iff_once (hj : J.Admissible) :
-    MathiasLike J z ↔ (∀ b : Set ℕ, J.Small b → finiteOn z b = ⊤) ∧
+    MathiasLike J z ↔ (∀ b : Set ℕ, J.Small (· ∈ b) → finiteOn z b = ⊤) ∧
       ∀ S, J.FinPositive S → (⨆ s ∈ S, ⨅ i ∈ s, z i) = ⊤ := by
   constructor
   · rintro ⟨small,hit⟩
@@ -142,7 +142,7 @@ theorem bad_guess {e : ℕ → ℕ → Set ℕ} {v : ℕ → ℕ → B}
     (read : ∀ n i, v n i ≤ readsBlock z n (e n i)) (g : ℕ → ℕ)
     (bad : ¬ J.FinPositive (range fun n => e n (g n))) :
     tailValue different (checkName B g) v = ⊤ := by
-  have fail : ¬ ∀ b : Set ℕ, J.Small b → ∃ n, Disjoint (e n (g n)) b := by
+  have fail : ¬ ∀ b : Set ℕ, J.Small (· ∈ b) → ∃ n, Disjoint (e n (g n)) b := by
     intro choose
     apply bad
     constructor

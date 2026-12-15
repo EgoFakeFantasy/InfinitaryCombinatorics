@@ -18,7 +18,7 @@ variable {I : SetIdeal ℕ}
 
 theorem WeakTightIdeal.tall (h : WeakTightIdeal I) : Tall I := by
   intro s hs
-  by_cases e : I.Small s
+  by_cases e : I.Small (· ∈ s)
   · exact ⟨s,subset_rfl,hs,e⟩
   obtain ⟨b,hb,inf⟩ := h (fun _ => s) (fun _ => e)
   obtain ⟨_,hit⟩ := inf.nonempty
@@ -39,12 +39,12 @@ theorem infinite_in_row {Y : Set ℕ} {f : ℕ → ℕ}
 images move between different values of the map. -/
 theorem Tall.finite_collapses (ht : Tall I) (adm : Admissible I) {f : ℕ → ℕ} {Y : ℕ → Set ℕ}
     (hi : ∀ n, (Y n).Infinite)
-    (hit : ∀ b : Set ℕ, I.Small b → {n | (Y n ∩ f ⁻¹' b).Infinite}.Finite) :
+    (hit : ∀ b : Set ℕ, I.Small (· ∈ b) → {n | (Y n ∩ f ⁻¹' b).Infinite}.Finite) :
     {n | (f '' Y n).Finite}.Finite := by
   classical
   let E := {n | (f '' Y n).Finite}
   choose! i hi' using fun n (hn : n ∈ E) => infinite_in_row (hi n) hn
-  have inside (b : Set ℕ) (hb : I.Small b) : {n ∈ E | i n ∈ b}.Finite := by
+  have inside (b : Set ℕ) (hb : I.Small (· ∈ b)) : {n ∈ E | i n ∈ b}.Finite := by
     apply (hit _ hb).subset
     rintro n ⟨hn,mem⟩
     have inf : (Y n ∩ f ⁻¹' {i n}).Infinite := hi' n hn
@@ -79,7 +79,7 @@ theorem strongly_tight_of_katetov (hi : Admissible I) (h : StronglyTight I)
   intro X hx
   obtain ⟨Y,row,test⟩ := thin_strong_test hb hx
   let E := {n | (f '' Y n).Finite}
-  have hit (a : Set ℕ) (ha : I.Small a) :
+  have hit (a : Set ℕ) (ha : I.Small (· ∈ a)) :
       {n | (Y n ∩ f ⁻¹' a).Infinite}.Finite := test _ (hf _ ha)
   have fin : E.Finite :=
     ((h.tight hi).weak hi).tall.finite_collapses hi (fun n => (row n).2) hit

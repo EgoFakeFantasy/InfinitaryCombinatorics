@@ -12,7 +12,7 @@ namespace InfinitaryCombinatorics.Forcing.Sacks
 
 open Set SetIdeal Cardinal Invariants Invariants.Cichon MADTheory
 
-theorem trace_of_finite {W : Set (List Bool)} (fin : W.Finite) : trace.Small W := by
+theorem trace_of_finite {W : Set (List Bool)} (fin : W.Finite) : trace.Small (· ∈ W) := by
   obtain ⟨N,hN⟩ := (fin.image List.length).bddAbove
   refine trace_small.mpr (countable_empty.mono fun x hx => ?_)
   obtain ⟨n,r,m⟩ := hx (N + 1)
@@ -51,7 +51,7 @@ theorem nodes_finite_of_tail {g : Space → Space} {W : Set (List Bool)} {N : �
 
 theorem trace_escape {A : Set (Set ℕ)} (an : A.Nonempty) (size : #A < covering category)
     {f : List Bool → ℕ} (inj : Function.Injective f)
-    (small : ∀ a ∈ A, trace.Small (f ⁻¹' a)) :
+    (small : ∀ a ∈ A, trace.Small (· ∈ f ⁻¹' a)) :
     ∃ b : Set ℕ, b.Infinite ∧ b ∈ Orthogonal A ∧ Positive trace (f ⁻¹' b) := by
   letI : Nonempty A := an.to_subtype
   obtain ⟨g,hg,_,cut⟩ := perfect_tail_avoidance (fun a : A => f ⁻¹' a.val)

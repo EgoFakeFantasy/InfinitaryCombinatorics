@@ -15,7 +15,7 @@ variable {B : Type} [CompleteBooleanAlgebra B] {p : B}
 
 private theorem truncate_word {v : ℕ → ℕ → B} (hv : PartitionName v)
     (ub : ∀ g, p ≤ (leStar v (checkName B g))ᶜ) {W : Set (List ℕ)}
-    (hW : trace.Small W) (score : List ℕ → ℕ) {q : B}
+    (hW : trace.Small (· ∈ W)) (score : List ℕ → ℕ) {q : B}
     (qp : q ≤ p) (pos : q ≠ ⊥) :
     ∃ r ≤ q, r ≠ ⊥ ∧ ∃ k, ∀ s ∈ W, k ≤ score s → r ⊓ word v s = ⊥ := by
   have l := le_compl_iff_disjoint_right.mpr (disjoint_iff.mpr (trace_avoidance hv ub hW score))

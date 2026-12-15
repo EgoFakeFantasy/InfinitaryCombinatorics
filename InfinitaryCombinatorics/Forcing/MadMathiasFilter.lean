@@ -13,18 +13,18 @@ cover statements. This recovers the filter formulations of Theorems
 namespace InfinitaryCombinatorics.Forcing.MadMathias
 open Set SetIdeal
 
-def smallFamily (J : SetIdeal ℕ) : Set (Set ℕ) := {a | J.Small a}
+def smallFamily (J : SetIdeal ℕ) : Set (Set ℕ) := {a | J.Small (· ∈ a)}
 
 theorem generated_small {J : SetIdeal ℕ}
-    (fin : ∀ a : Set ℕ, a.Finite → J.Small a) :
+    (fin : ∀ a : Set ℕ, a.Finite → J.Small (· ∈ a)) :
     generatedIdeal (smallFamily J) = J := by
   classical
   apply PcfProject.Ideal.ext
   intro s
-  change InIdeal (smallFamily J) {i | s i} ↔ J.Small s
+  change InIdeal (smallFamily J) {i | s i} ↔ J.Small (· ∈ s)
   refine ⟨?_,fun h => inIdeal_of_mem h⟩
   rintro ⟨F,hf,sub,he⟩
-  have hs : J.Small (⋃ a ∈ F, a : Set ℕ) := by
+  have hs : J.Small (· ∈ (⋃ a ∈ F, a : Set ℕ)) := by
     have hh := (J.finset_small_iff hf.toFinset (fun a i => i ∈ a)).mpr
       (fun a ha => sub (hf.mem_toFinset.mp ha))
     exact J.subset_small hh fun i hi => by
@@ -49,7 +49,7 @@ theorem generated_filter (free : F ≤ Filter.cofinite) :
 
 theorem reservoir_iff (free : F ≤ Filter.cofinite) (s : Set ℕ) :
     InIdeal (generators F) (univ \ s) ↔ s ∈ F := by
-  change (generatedIdeal (generators F)).Small (univ \ s : Set ℕ) ↔ _
+  change (generatedIdeal (generators F)).Small (· ∈ (univ \ s : Set ℕ)) ↔ _
   rw [generated_filter free]
   change ((univ \ s)ᶜ : Set ℕ) ∈ F ↔ _
   rw [show (univ \ s)ᶜ = s from by ext i; simp]

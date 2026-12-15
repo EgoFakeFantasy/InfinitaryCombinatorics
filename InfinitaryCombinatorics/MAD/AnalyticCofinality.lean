@@ -44,7 +44,7 @@ theorem finSelective_of_small_basis {E : Set (Set ℕ)} (hb : J.Basis E)
     exact absurd ((show x (Nat.pair n j) = true from b.1).symm.trans
       (mem_iInter₂.mp a.2 j (Finset.mem_range.mpr l))) (by decide)
   let D (b : E) := ⋃ n, ⋃ k : {k // Disjoint (u n k) b.val}, mark n k.val
-  have small (b : E) : category.Small (D b)ᶜ := by
+  have small (b : E) : category.Small (· ∈ D b)ᶜ := by
     have o : IsOpen (D b) := isOpen_iUnion fun _ => isOpen_iUnion fun _ => op _ _
     have d : Dense (D b) := by
       apply dense_iff_inter_open.mpr

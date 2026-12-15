@@ -62,7 +62,7 @@ theorem PositiveTrees.countable_of_analytic (h : J.PositiveTrees) (an : Analytic
   classical
   have nonempty : J.codes.Nonempty := by
     refine ⟨fun _ => false,?_⟩
-    change J.Small {_i : ℕ | false = true}
+    change J.Small (· ∈ {_i : ℕ | false = true})
     simpa using J.empty_small
   rw [AnalyticSet] at an
   obtain ⟨f,hf,e⟩ := an.resolve_left nonempty.ne_empty
@@ -80,7 +80,7 @@ theorem PositiveTrees.countable_of_analytic (h : J.PositiveTrees) (an : Analytic
   let b (n : ℕ) := decide (n ∈ a)
   have code : {n | b n = true} = a := by ext n; simp [b]
   have m : b ∈ J.codes := by
-    change J.Small {n | b n = true}
+    change J.Small (· ∈ {n | b n = true})
     rwa [code]
   obtain ⟨x,hx⟩ := show b ∈ range f from e.symm ▸ m
   obtain ⟨d,hd,le⟩ := cof x (by simp [empty])

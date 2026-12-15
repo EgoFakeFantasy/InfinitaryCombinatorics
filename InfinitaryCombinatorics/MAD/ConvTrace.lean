@@ -39,7 +39,7 @@ theorem fanSmall (u : ℕ → ℕ → List Bool) (z : ℕ → Space) (y : Space)
     (hr : ∀ j, Tendsto (extWord ∘ u j) atTop (𝓝 (z j)))
     (h : Tendsto z atTop (𝓝 y))
     (hnear : ∀ j k, extWord (u j k) ∈ PiNat.cylinder (z j) j) :
-    Sacks.trace.Small (⋃ j, range (u j)) := by
+    Sacks.trace.Small (· ∈ (⋃ j, range (u j))) := by
   apply trace_small.mpr
   refine ((countable_range z).insert y).mono ?_
   intro x hx
@@ -64,7 +64,7 @@ theorem fanSmall (u : ℕ → ℕ → List Bool) (z : ℕ → Space) (y : Space)
 theorem thinFan (f : ℕ → ℕ → List Bool) :
     ∃ b : ℕ → ℕ, StrictMono b ∧ ∃ g : ℕ → ℕ → ℕ,
       (∀ n, Tendsto (g n) atTop atTop) ∧
-      Sacks.trace.Small (⋃ n, range (fun k => f (b n) (g n k))) := by
+      Sacks.trace.Small (· ∈ (⋃ n, range (fun k => f (b n) (g n k)))) := by
   choose z r m t using fun j => CompactSpace.tendsto_subseq (extWord ∘ f j)
   obtain ⟨y,b,mb,tb⟩ := CompactSpace.tendsto_subseq z
   have near (n : ℕ) : ∃ d : ℕ, ∀ k ≥ d,
@@ -81,7 +81,7 @@ theorem thinFan (f : ℕ → ℕ → List Bool) :
     (fun n k => hd n _ (Nat.le_add_right _ k))
 
 theorem trace_escape (f : Point → List Bool) :
-    ∃ s : Set (List Bool), Sacks.trace.Small s ∧ ¬ ideal.Small (f ⁻¹' s) := by
+    ∃ s : Set (List Bool), Sacks.trace.Small (· ∈ s) ∧ ¬ ideal.Small (· ∈ f ⁻¹' s) := by
   have ne : Nonempty (ℕ ↪ Ioo (0 : ℝ) 1) := by
     change #ℕ ≤ #(Ioo (0 : ℝ) 1)
     rw [mk_nat,mk_Ioo_real zero_lt_one]

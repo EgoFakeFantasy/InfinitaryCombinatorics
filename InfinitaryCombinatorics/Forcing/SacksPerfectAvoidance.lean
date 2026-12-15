@@ -23,7 +23,7 @@ theorem tailVisits_open (W : Set (List Bool)) (m : ℕ) : IsOpen (tailVisits W m
   rw [PiNat.cylinder_eq_res] at hy
   exact ⟨n,l,(show PiNat.res y n = PiNat.res x n from hy).symm ▸ h⟩
 
-theorem trace_bad_small {W : Set (List Bool)} (small : trace.Small W) :
+theorem trace_bad_small {W : Set (List Bool)} (small : trace.Small (· ∈ W)) :
     IsMeagre (⋂ m, closure (tailVisits W m)) := by
   letI : Countable (visits W) := (trace_small.mp small).to_subtype
   have meagre : IsMeagre (visits W) := by
@@ -64,7 +64,7 @@ theorem uniform_tail {K : Set Space} (compact : IsCompact K) (W : Set (List Bool
 /-- A single continuous injection and a possibly different cutoff
 for each old set. No regularity of the continuum is required. -/
 theorem perfect_tail_avoidance {ι : Type} [Nonempty ι] (W : ι → Set (List Bool))
-    (small : ∀ i, trace.Small (W i)) (size : #ι < covering category) :
+    (small : ∀ i, trace.Small (· ∈ W i)) (size : #ι < covering category) :
     ∃ g : Space → Space, Function.Injective g ∧ Continuous g ∧
       ∀ i, ∃ N : ℕ, ∀ x : Space, ∀ n ≥ N, PiNat.res (g x) n ∉ W i := by
   obtain ⟨y,inj,out⟩ := cube_outside (fun i => ⋂ m, closure (tailVisits (W i) m))

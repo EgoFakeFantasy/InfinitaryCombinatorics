@@ -80,7 +80,7 @@ theorem prefix_bound (m n : ℕ) :
   exact mul_le_mul' (Nat.cast_le.mpr h) le_rfl
 
 theorem densityZero_iff (s : Set ℕ) :
-    densityZero.Small s ↔ Tendsto (ratio s) atTop (𝓝 0) := by
+    densityZero.Small (· ∈ s) ↔ Tendsto (ratio s) atTop (𝓝 0) := by
   classical
   constructor
   · intro h

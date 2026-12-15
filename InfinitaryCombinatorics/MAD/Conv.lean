@@ -58,7 +58,7 @@ theorem sparseAt_row {u : ℕ → Point} (hu : Tendsto (val ∘ u) atTop (𝓝 y
   exact ⟨i,lt_of_not_ge fun hn => disjoint_left.1 hd hi (hN i hn),rfl⟩
 
 /-- Every element of conv has only finitely many accumulation points. -/
-theorem sparse_of_small (hs : ideal.Small s) :
+theorem sparse_of_small (hs : ideal.Small (· ∈ s)) :
     ∃ F : Set ℝ, F.Finite ∧ ∀ x ∉ F, SparseAt s x := by
   classical
   obtain ⟨D,hD,hsub,hfin⟩ := (show InIdeal rows s from hs)

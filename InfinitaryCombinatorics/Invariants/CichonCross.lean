@@ -14,10 +14,10 @@ def selectColumn (y : Real₂) (n : ℕ) : ℕ :=
 def sectionN (y : Real₂) := (⋃ n, dry n) ∪ strikes (selectColumn y)
 def sectionM (x : Real₂) := {y | x ∉ sectionN y}
 
-theorem sectionN_small (y) : nullIdeal.Small (sectionN y) :=
+theorem sectionN_small (y) : nullIdeal.Small (· ∈ sectionN y) :=
   nullIdeal.union_small (measure_iUnion_null (μ := law) dry_small) (strikes_small _)
 
-theorem sectionM_small (x) : category.Small (sectionM x) := by
+theorem sectionM_small (x) : category.Small (· ∈ sectionM x) := by
   by_cases h : ∀ n, ∃ k, x (Nat.pair n k) = true
   · choose k hk using h
     let p : Pattern := fun n i => decide (i = n + k n)

@@ -19,7 +19,7 @@ def Ready (A : Set (Set ℕ)) (X : ℕ → ℕ → Set ℕ) :=
 
 theorem blocker (hs : SmallFamily densityZero A) (hc : A.Countable)
     (seq : ∀ i, BlockSeq (X i)) (e : ¬ Ready A X) :
-    ∃ i C B, InIdeal A C ∧ densityZero.Small B ∧ B ∈ Orthogonal A ∧
+    ∃ i C B, InIdeal A C ∧ densityZero.Small (· ∈ B) ∧ B ∈ Orthogonal A ∧
       ∀ j, ¬ Disjoint (X i j) (C ∪ B) := by
   unfold Ready at e
   push Not at e
@@ -31,7 +31,7 @@ theorem blocker (hs : SmallFamily densityZero A) (hc : A.Countable)
 
 /-- Every chosen block gets its own interval of dyadic rows. -/
 theorem pack (hc : A.Countable) (seq : ∀ i, BlockSeq (X i)) (rdy : Ready A X) :
-    ∃ B, densityZero.Small B ∧ B ∈ Orthogonal A ∧ ∀ i, {j | X i j ⊆ B}.Infinite := by
+    ∃ B, densityZero.Small (· ∈ B) ∧ B ∈ Orthogonal A ∧ ∀ i, {j | X i j ⊆ B}.Infinite := by
   classical
   obtain ⟨B,mono,sm,cof⟩ := countable_parents hc
   obtain ⟨e,onto⟩ := exists_surjective_nat (ℕ × ℕ)
@@ -74,7 +74,7 @@ theorem pack (hc : A.Countable) (seq : ∀ i, BlockSeq (X i)) (rdy : Ready A X) 
     · exact (b.not_ge ((inc.monotone h).trans l)).elim
     · exact mem_keep.mpr ⟨m,h ▸ q⟩
     exact (v.not_ge ((inc.monotone h).trans a)).elim
-  have zero : densityZero.Small z := by
+  have zero : densityZero.Small (· ∈ z) := by
     apply (cutoff z).mpr
     intro m
     apply (finite_lt_nat (cut m)).subset

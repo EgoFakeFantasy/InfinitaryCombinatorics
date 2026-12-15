@@ -18,7 +18,7 @@ variable {A : Set (Set ℕ)} {I : SetIdeal ℕ} {X : ℕ → Set ℕ}
 thinning relative to the current AD family. -/
 theorem small_strong_test (tall : Tall I) (pi : PIdeal I) (ha : ADFamily A)
     (hx : StrongTest (generatedIdeal A) X) :
-    ∃ B : Set ℕ, I.Small B ∧ StrongTest (generatedIdeal A) (fun n => X n ∩ B) := by
+    ∃ B : Set ℕ, I.Small (· ∈ B) ∧ StrongTest (generatedIdeal A) (fun n => X n ∩ B) := by
   obtain ⟨Y,sub,thin⟩ := thin_strong_test ha hx
   choose Z hz hi hj using fun n => tall _ (sub n).2
   obtain ⟨B,hB,h⟩ := pi Z hj
@@ -37,7 +37,7 @@ theorem small_strong_test (tall : Tall I) (pi : PIdeal I) (ha : ADFamily A)
 /-- Stronger than the summable, countable-instance row lemma. -/
 theorem strong_escape_inside (tall : Tall I) (pi : PIdeal I) (ha : ADFamily A)
     (hc : #A < boundingNumber) (hx : StrongTest (generatedIdeal A) X) :
-    ∃ b ⊆ (⋃ n, X n), I.Small b ∧ b.Infinite ∧ b ∈ Orthogonal A ∧
+    ∃ b ⊆ (⋃ n, X n), I.Small (· ∈ b) ∧ b.Infinite ∧ b ∈ Orthogonal A ∧
       ∀ n, (X n ∩ b).Nonempty := by
   obtain ⟨B,hb,hx'⟩ := small_strong_test tall pi ha hx
   obtain ⟨b,sub,inf,o,hit⟩ := strong_escape ha hc hx'
@@ -54,12 +54,12 @@ theorem strong_extension_requests {T : Type} (tc : #T ≤ 𝔠)
     (h : boundingNumber = 𝔠) (ha : R0.AlmostDisjoint A) (hc : #A < 𝔠)
     (small : SmallFamily I A)
     (pay : ∀ t : T, ∀ B : Set (Set ℕ), R0.AlmostDisjoint B → SmallFamily I B → #B < 𝔠 →
-      ∃ b : Set ℕ, ADFamily (insert b B) ∧ I.Small b ∧ ∀ D, insert b B ⊆ D → Q t D) :
+      ∃ b : Set ℕ, ADFamily (insert b B) ∧ I.Small (· ∈ b) ∧ ∀ D, insert b B ⊆ D → Q t D) :
     ∃ D, A ⊆ D ∧ SmallFamily I D ∧ MAD D ∧ #D = 𝔠 ∧ CompletelySeparable D ∧
       StronglyTight (generatedIdeal D) ∧ StrongMembers D ∧ ∀ t, Q t D := by
   have ht : #(ℕ → Set ℕ) ≤ 𝔠 := by
     simp only [mk_arrow,lift_id,mk_set,mk_nat,two_power_aleph0,continuum_power_aleph0,le_refl]
-  let R := fun (a _ : Set ℕ) => I.Small a
+  let R := fun (a _ : Set ℕ) => I.Small (· ∈ a)
   have sm {D : Set (Set ℕ)} (inf : D.Infinite) (pairs : D.Pairwise R) : SmallFamily I D := by
     intro a mem
     obtain ⟨b,hb,n⟩ := (inf.diff (finite_singleton a)).nonempty

@@ -79,7 +79,7 @@ theorem ratios_iff (u v : ℕ → ℕ) (hv : ∀ᶠ n in atTop, 0 < v n) :
       exact (mul_le_mul' le_rfl (ENNReal.mul_inv_le_one _)).trans_eq (mul_one _)
 
 theorem density_cutoff (a : Set ℕ) :
-    densityZero.Small a ↔ ∀ d : ℕ, {i | i ≤ d * prefixCount a i}.Finite :=
+    densityZero.Small (· ∈ a) ↔ ∀ d : ℕ, {i | i ≤ d * prefixCount a i}.Finite :=
   (densityZero_iff a).trans (ratios_iff (prefixCount a) id (eventually_gt_atTop 0))
 
 theorem keep_union (s : Finset ℕ) (a c : Set ℕ) :
@@ -120,12 +120,12 @@ def ideal (b : ℕ → Finset ℕ) (h : Grid b) : SetIdeal ℕ where
     omega
 
 theorem ideal_iff (h : Grid b) (a : Set ℕ) :
-    (ideal b h).Small a ↔ Tendsto (fun i =>
+    (ideal b h).Small (· ∈ a) ↔ Tendsto (fun i =>
       ((keep (b i) a).card : ℝ≥0∞) * ((b i).card : ℝ≥0∞)⁻¹) atTop (𝓝 0) :=
   (ratios_iff _ _ (Eventually.of_forall h.pos)).symm
 
 theorem finite_small (h : Grid b) {c : Set ℕ} (e : c.Finite) :
-    (ideal b h).Small c := by
+    (ideal b h).Small (· ∈ c) := by
   intro d
   apply (BlockSeq.touch h e).subset
   intro i m

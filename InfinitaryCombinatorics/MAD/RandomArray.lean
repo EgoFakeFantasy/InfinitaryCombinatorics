@@ -59,7 +59,7 @@ coordinate or on countably many old sets. -/
 theorem trials_null {ι : Type} (small : #ι < additivity nullIdeal)
     {G : ι → Set Trials} (h : ∀ i, trialLaw (G i) = 0) :
     trialLaw (⋃ i, G i) = 0 := by
-  have low (i : ι) : nullIdeal.Small (trialMap ⁻¹' G i) := by
+  have low (i : ι) : nullIdeal.Small (· ∈ trialMap ⁻¹' G i) := by
     have x := h i
     rw [← trials_preserved.map_eq,trialMap.map_apply] at x
     exact x

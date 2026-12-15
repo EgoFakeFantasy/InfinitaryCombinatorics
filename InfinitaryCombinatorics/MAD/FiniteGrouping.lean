@@ -63,6 +63,6 @@ theorem mad (ha : MAD A) : MAD (family q) := by
   intro s hs
   obtain ⟨a,h,i⟩ := ha.2 _ hs
   exact ⟨_,mem_image_of_mem _ (mem_range_self (f := q) ⟨a,h⟩),
-    i.mono (fun _ u => ⟨u.1,row_subset q ⟨a,h⟩ u.2⟩)⟩
+    by apply i.mono; exact fun _ u => ⟨u.1,row_subset q ⟨a,h⟩ u.2⟩⟩
 
 end InfinitaryCombinatorics.MADTheory.Grouping

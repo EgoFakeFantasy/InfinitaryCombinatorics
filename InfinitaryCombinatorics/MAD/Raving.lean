@@ -22,15 +22,15 @@ variable {I J : SetIdeal ℕ} {X : ℕ → Set (Set ℕ)}
 which can depend on b, some block avoids b. -/
 def UniversalGamma (I : SetIdeal ℕ) (X : ℕ → Set (Set ℕ)) : Prop :=
   (∀ n, ∀ s ∈ X n, s.Finite) ∧
-    ∀ b : Set ℕ, I.Small b → {n | ¬ ∃ s ∈ X n, Disjoint s b}.Finite
+    ∀ b : Set ℕ, I.Small (· ∈ b) → {n | ¬ ∃ s ∈ X n, Disjoint s b}.Finite
 
 def Raving (I : SetIdeal ℕ) : Prop :=
   ∀ X, UniversalGamma I X →
-    ∃ b : Set ℕ, I.Small b ∧ {n | ¬ ∃ s ∈ X n, s ⊆ b}.Finite
+    ∃ b : Set ℕ, I.Small (· ∈ b) ∧ {n | ¬ ∃ s ∈ X n, s ⊆ b}.Finite
 
 theorem Raving.select (h : Raving I) (hi : Admissible I) (hx : UniversalGamma I X)
     (hne : ∀ n, (X n).Nonempty) :
-    ∃ b : Set ℕ, I.Small b ∧ ∀ n, ∃ s ∈ X n, s ⊆ b := by
+    ∃ b : Set ℕ, I.Small (· ∈ b) ∧ ∀ n, ∃ s ∈ X n, s ⊆ b := by
   obtain ⟨b,hb,bad⟩ := h X hx
   choose t ht using hne
   let F := {n | ¬ ∃ s ∈ X n, s ⊆ b}
@@ -43,7 +43,7 @@ theorem Raving.select (h : Raving I) (hi : Admissible I) (hx : UniversalGamma I 
 
 theorem raving_iff (hi : Admissible I) :
     Raving I ↔ ∀ X, UniversalGamma I X → (∀ n, (X n).Nonempty) →
-      ∃ b : Set ℕ, I.Small b ∧ ∀ n, ∃ s ∈ X n, s ⊆ b := by
+      ∃ b : Set ℕ, I.Small (· ∈ b) ∧ ∀ n, ∃ s ∈ X n, s ⊆ b := by
   classical
   refine ⟨fun h _ hx ne => h.select hi hx ne,fun sel X hx => ?_⟩
   let Y (n : ℕ) := if (X n).Nonempty then X n else {∅}

@@ -16,7 +16,7 @@ def visits (W : Set (List Bool)) : Set Space :=
   {x | ∀ m : ℕ, ∃ n ≥ m, PiNat.res x n ∈ W}
 
 def trace : SetIdeal (List Bool) where
-  Small W := (visits W).Countable
+  Small W := (visits {w | W w}).Countable
   empty_small := by
     refine countable_empty.mono fun x hx => ?_
     obtain ⟨_,_,h⟩ := hx 0
@@ -40,7 +40,7 @@ def trace : SetIdeal (List Bool) where
     exact ⟨n,(le_max_left _ _).trans r,Or.resolve_left hn (hM n ((le_max_right _ _).trans r))⟩
 
 theorem trace_small {W : Set (List Bool)} :
-    trace.Small W ↔ (visits W).Countable := Iff.rfl
+    trace.Small (· ∈ W) ↔ (visits W).Countable := Iff.rfl
 
 theorem trace_admissible : Admissible trace := by
   constructor
@@ -180,7 +180,7 @@ theorem recurrent_uncountable (inf : cone q ≤ infiniteValue v)
     h (mem_iUnion.mpr ⟨n,hx,nh⟩)⟩
 
 theorem trace_reduction {J : SetIdeal ℕ} {p : Algebra} (pos : p ≠ ⊥)
-    (inf : p ≤ infiniteValue v) (miss : ∀ a : Set ℕ, J.Small a → p ≤ finiteOn v a) :
+    (inf : p ≤ infiniteValue v) (miss : ∀ a : Set ℕ, J.Small (· ∈ a) → p ≤ finiteOn v a) :
     Katetov J trace := by
   obtain ⟨_,⟨P,rfl⟩,lp⟩ := cone_dense.2 _ pos
   obtain ⟨q,hq,read⟩ := cell_reading P v

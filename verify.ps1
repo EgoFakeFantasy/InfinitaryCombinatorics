@@ -92,10 +92,12 @@ try {
     # Reverse only the documented import and elaboration changes. The original
     # hashes remain independent of the current source hashes in the build report.
     if ($icSource.path -eq ($icSnapshotRoot + 'R0/Basic.lean') -or
+        $icSource.path -eq 'Papers/Formalizations/R0/SnapshotMain.lean' -or
         $icSource.path -eq ($icSnapshotRoot + 'R0/SplittingNumber.lean')) {
       $icText = [Text.Encoding]::UTF8.GetString([IO.File]::ReadAllBytes((Resolve-Path $icSource.path)))
       $icText = $icText.Replace('import Mathlib.Basic.Denumerable', 'import Mathlib.Logic.Denumerable')
       $icText = $icText.Replace('show j \ s ⊆ i \ s from fun _ hx', 'fun _ hx')
+      $icText = $icText.Replace("apply hsp.2.mono`n    exact fun _ hx => hx.2", 'exact hsp.2.mono (fun _ hx => hx.2)')
       $icHash = [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData([Text.Encoding]::UTF8.GetBytes($icText)))
     }
     if ($icHash -ne $icSource.sha256) { throw "Bundled R0 changed: $($icSource.path)" }
@@ -146,7 +148,7 @@ try {
     module_coverage = 'passed'
     base_import_isolation = 'passed'
     base_modules = $icBaseCount
-    R0_snapshot_hashes = 'verified after reversing two compatibility edits'
+    R0_snapshot_hashes = 'verified after reversing documented compatibility edits'
     source_hashes = @($icFiles | Sort-Object | ForEach-Object {
       @{path=$_; sha256=(Get-FileHash -LiteralPath $_ -Algorithm SHA256).Hash.ToLowerInvariant()}
     })

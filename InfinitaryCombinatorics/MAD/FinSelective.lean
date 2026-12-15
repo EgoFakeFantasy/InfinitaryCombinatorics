@@ -35,7 +35,7 @@ theorem FinSelective.canjar (hs : J.FinSelective) : J.FinCanjar := by
   rwa [iUnion_singleton_eq_range]
 
 theorem FinPositive.late {Y : ℕ → Set ℕ} (h : J.FinPositive (range Y))
-    (hj : J.Admissible) {b : Set ℕ} (hb : J.Small b) (k : ℕ) :
+    (hj : J.Admissible) {b : Set ℕ} (hb : J.Small (· ∈ b)) (k : ℕ) :
     ∃ i > k, Disjoint (Y i) b := by
   have fin : (⋃ i ∈ Iic k, Y i).Finite :=
     (finite_Iic k).biUnion fun i _ => (h.1 _ (mem_range_self i)).1

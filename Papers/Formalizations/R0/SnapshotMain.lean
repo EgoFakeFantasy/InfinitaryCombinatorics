@@ -23,7 +23,8 @@ theorem exists_minimal_regular_splitting :
     intro i hi
     obtain ⟨s, hs, hsp⟩ := hS i hi
     refine ⟨s, ⟨hs, hsp.1.mono inter_subset_right, ?_⟩, hsp⟩
-    exact hsp.2.mono (fun _ hx => hx.2)
+    apply hsp.2.mono
+    exact fun _ hx => hx.2
   refine ⟨T, hT, le_antisymm ?_ (splittingNumber_le hT), ?_⟩
   · calc
       #T ≤ #S := Cardinal.mk_le_mk_of_subset (fun _ hs => hs.1)

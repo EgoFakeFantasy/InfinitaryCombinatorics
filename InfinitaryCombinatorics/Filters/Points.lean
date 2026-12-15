@@ -11,7 +11,7 @@ universe u
 variable {X : Type u}
 
 def PIdeal (J : SetIdeal X) :=
-  ∀ s : ℕ → Set X, (∀ i, J.Small (s i)) → ∃ a : Set X, J.Small a ∧ ∀ i, AlmostSubset (s i) a
+  ∀ s : ℕ → Set X, (∀ i, J.Small (· ∈ s i)) → ∃ a : Set X, J.Small (· ∈ a) ∧ ∀ i, AlmostSubset (s i) a
 
 def PFilter (F : Filter X) :=
   ∀ s : ℕ → Set X, (∀ i, s i ∈ F) → ∃ a ∈ F, ∀ i, AlmostSubset a (s i)
@@ -88,7 +88,7 @@ theorem selective_of_pq (hu : J.IsUltrafilterDual) (hp : PFilter (dual J))
   · obtain ⟨n,hn⟩ := h
     exact ⟨_,hn,Or.inl ⟨n,fun i hi => hi⟩⟩
   have he (n : ℕ) : (f ⁻¹' {n})ᶜ ∈ dual J :=
-    (hu.eventually_or_eventually_not (f ⁻¹' {n} : Set ℕ)).resolve_left (fun e => h ⟨n,e⟩)
+    (hu.eventually_or_eventually_not (· ∈ (f ⁻¹' {n} : Set ℕ))).resolve_left (fun e => h ⟨n,e⟩)
   obtain ⟨a,ha,hs⟩ := hp _ he
   let g (i : ℕ) := if i ∈ a then f i else i
   have hg : FiniteToOne g := by
@@ -107,7 +107,7 @@ theorem selective_of_pq (hu : J.IsUltrafilterDual) (hp : PFilter (dual J))
   intro i e j d k
   exact hi e.2 d.2 (by simpa only [g,if_pos e.1,if_pos d.1] using k)
 
-theorem Admissible.finite_small (h : Admissible J) {a : Set ℕ} (ha : a.Finite) : J.Small a := by
+theorem Admissible.finite_small (h : Admissible J) {a : Set ℕ} (ha : a.Finite) : J.Small (· ∈ a) := by
   induction a, ha using Set.Finite.induction_on with
   | empty => exact J.empty_small
   | @insert i a _ _ ih =>

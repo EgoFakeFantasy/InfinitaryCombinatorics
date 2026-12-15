@@ -20,7 +20,7 @@ def visits (W : Set (List X)) : Set (ℕ → X) :=
   {x | ∀ m : ℕ, ∃ n ≥ m, PiNat.res x n ∈ W}
 
 def ideal (I : SetIdeal (ℕ → X)) : SetIdeal (List X) where
-  Small W := I.Small (visits W)
+  Small W := I.Small (· ∈ visits {w | W w})
   empty_small := by
     apply I.subset_small I.empty_small
     intro x hx

@@ -94,7 +94,7 @@ unbounded name. Scores can be lengths or labels, and repeated labels
 are allowed. The threshold may depend on the Boolean condition. -/
 theorem trace_avoidance (hv : PartitionName v)
     (ub : ∀ g, p ≤ (leStar v (checkName B g))ᶜ) {W : Set (List ℕ)}
-    (hW : trace.Small W) (score : List ℕ → ℕ) :
+    (hW : trace.Small (· ∈ W)) (score : List ℕ → ℕ) :
     p ⊓ (⨅ n, ⨆ s ∈ W, ⨆ _ : n ≤ score s, word v s) = ⊥ := by
   obtain ⟨g,hg⟩ := trace_small.mp hW
   by_contra nz
@@ -119,7 +119,7 @@ variable {k : List ℕ → ℕ}
 
 theorem reports_finite (hv : PartitionName v)
     (ub : ∀ g, p ≤ (leStar v (checkName B g))ᶜ)
-    {a : Set ℕ} (ha : trace.Small (k ⁻¹' a : Set (List ℕ))) :
+    {a : Set ℕ} (ha : trace.Small (· ∈ (k ⁻¹' a : Set (List ℕ)))) :
     p ≤ finiteOn (reports v k) a := by
   rw [finiteOn_eq,le_compl_iff_disjoint_right,disjoint_iff]
   refine bot_unique ((inf_le_inf_left p ?_).trans_eq (trace_avoidance hv ub ha k))
@@ -133,7 +133,7 @@ theorem reports_finite (hv : PartitionName v)
 
 theorem reports_infinite (hv : PartitionName v)
     (ub : ∀ g, p ≤ (leStar v (checkName B g))ᶜ)
-    (hk : ∀ m, trace.Small (k ⁻¹' Iio m : Set (List ℕ))) :
+    (hk : ∀ m, trace.Small (· ∈ (k ⁻¹' Iio m : Set (List ℕ)))) :
     p ≤ infiniteValue (reports v k) := by
   refine le_iInf fun m => ?_
   let b := ⨆ i ≥ m, reports v k i
@@ -156,7 +156,7 @@ theorem reports_infinite (hv : PartitionName v)
 /-- A local Boolean witness for destruction, with the same name for
 all small ground sets of the ideal. -/
 def Destroys (J : SetIdeal ℕ) (p : B) : Prop :=
-  ∃ w : ℕ → B, p ≤ infiniteValue w ∧ ∀ a : Set ℕ, J.Small a → p ≤ finiteOn w a
+  ∃ w : ℕ → B, p ≤ infiniteValue w ∧ ∀ a : Set ℕ, J.Small (· ∈ a) → p ≤ finiteOn w a
 
 /-- The universal implication in the destruction criterion, expressed
 for nontrivial complete Boolean algebras. All names are ordinary
