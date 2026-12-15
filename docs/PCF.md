@@ -1308,6 +1308,20 @@ cof([μ]^{≤θ}, ⊆)≤L。这里不将逐个小支撑的谱界误充为全体
 [Shelah, Sh:430, Claim 1.1](https://shelah.logic.at/files/95843/430.pdf#page=3)
 的两闭包比较使用。未要求整个坐标域大小小于 μ，也不声称在整个大乘积上共尾。
 
+### 可逼近阶梯上的双闭包比较
+
+[RowCut](../InfinitaryCombinatorics/PCF/RowCut.lean) 的
+`common_rowCut` 从横向共尾数严格大于 cf μ 的多行局部截点中，
+找出一个小于 μ 的纵向共同截点；这里实用 ℵ₀<cf μ。
+[RowComparison](../InfinitaryCombinatorics/PCF/RowComparison.lean)
+的 `PrefixComparison.subset` 将共用正则锚点处的局部交错提升成完整左闭包包含于右闭包。
+[RowCapture](../InfinitaryCombinatorics/PCF/RowCapture.lean)
+的 `prefix_comparison_rows` 再从 pp(μ)=μ⁺ 构造满足此局部条件的**同一**行族。
+给定 θ<μ 和每个编码大小至多 θ 的表列，先选行再给任意大小至多 θ 的测试集；
+测试集决定一个 club，对 club 上每条有此表列编码的阶梯都作比较。
+这是 [Sh:430, Claim 1.1](https://shelah.logic.at/files/95843/430.pdf#page=3)
+中相应步骤的浅嵌入版本，不要求传递模型、幂集大小界或 μ 以下全局 SSH。
+
 ## 尾序尺度
 
 [ScalePoints](../InfinitaryCombinatorics/PCF/ScalePoints.lean) 在同一 universe 内分开尺度长度 X、坐标 I 和正规基数族 a。这里的比较是最终逐点严格小于。尺度要求每个截面都被某项最终严格支配。通常取 I 为奇异基数 κ 的共尾度，X 为 κ⁺。定理逐一列出对这些参数用到的条件。

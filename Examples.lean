@@ -2310,6 +2310,28 @@ example {I : Type w} {μ : Cardinal.{w}} {a : I → Cardinal.{w}}
 
 end FeedbackScaleExample
 
+section RowCaptureExample
+open PCF PcfProject
+universe w
+
+/-- Once the prefix comparison holds, even all row terms over an
+arbitrary seed S are captured by one initial segment. -/
+example {μ : Cardinal.{w}} (hm : μ.IsSingular) (hu : ℵ₀ < μ.ord.cof)
+    {c : Point μ.ord.cof → Cardinal.{w}} (hg : Monotone c)
+    (hc : Factors c μ) (hb : ∀ j, μ.ord.cof < c j)
+    {h : Point μ → Point μ → Point μ} (hh : CofinalTable h)
+    {C S : Set (Point μ)} (hC : IsCofinal C)
+    {F : Point (Order.succ μ) → Point μ → Point μ}
+    {D : Set (Point (Order.succ μ))} {δ : Point (Order.succ μ)}
+    (hd : D ⊆ Iio δ) (hl : δ ∈ StrictLimitPoints D)
+    (hδ : μ.ord.cof < Order.cof (Iio δ))
+    (hp : PrefixComparison h F D δ S C μ.ord.cof c) :
+    ∃ ρ < μ, S ⊆ rowHull h F D (rowSeed C ρ) := by
+  obtain ⟨i,hi⟩ := hp.subset hm hu hg hc hb hh hC hd hl hδ
+  exact ⟨_,rowCut_lt hc i,fun _ hx => hi (subset_rowHull _ _ _ _ (Or.inr hx))⟩
+
+end RowCaptureExample
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w
