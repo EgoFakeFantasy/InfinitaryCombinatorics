@@ -2259,6 +2259,32 @@ example {δ μ τ : Cardinal.{w}} {k a : Point δ → Cardinal.{w}}
   exact ⟨h.choose,h.choose_spec.1,h.choose_spec.2.1,h.choose_spec.2.2.1⟩
 end FirstSupportCutExample
 
+section MinimalPpTailsExample
+open PCF PcfProject
+universe w
+
+/-- The two extreme completeness cutoffs and the largest strict
+width have the same value already under a single pp computation. -/
+example {μ : Cardinal.{w}} (hm : μ.IsSingular) (hμ : pseudopower μ = Order.succ μ) :
+    ppGammaStrict μ μ ℵ₀ = ppGammaStrict μ μ μ.ord.cof := by
+  have h := (isRegular_cof (isSuccLimit_ord hm.aleph0_le)).aleph0_le
+  exact (ppGammaStrict_of_minimal_pp hm hμ le_rfl h hm.cof_ord_lt).trans
+    (ppGammaStrict_of_minimal_pp hm hμ le_rfl le_rfl hm.cof_ord_lt).symm
+
+/-- In particular the original ideal need not be an ultrafilter dual. -/
+example {I : Type w} {a : I → Cardinal.{w}} {μ : Cardinal.{w}}
+    (hm : μ.IsSingular) (hμ : pseudopower μ = Order.succ μ)
+    (hr : ∀ i, (a i).IsRegular) (ha : ∀ i, a i < μ) (hi : #I < μ)
+    (hu : ∀ ξ < μ, ∃ i, ξ < a i) :
+    HasTrueCofinality (frame a (boundedTags a hm.pos)) (length (Order.succ μ)) := by
+  refine tcf_of_minimal_pp hm hμ hi hr ha ?_
+    (fun ξ hξ => ⟨ξ,hξ,fun _ h => le_of_not_gt h⟩)
+  rintro ⟨ξ,hξ,hb⟩
+  obtain ⟨i,h⟩ := hu ξ hξ
+  exact h.not_ge (hb i trivial)
+
+end MinimalPpTailsExample
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w

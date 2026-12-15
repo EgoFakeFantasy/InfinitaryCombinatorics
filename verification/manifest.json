@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-12-14T21:18:41.8964771Z",
+  "checked_at_utc": "2026-12-15T07:49:05.0726083Z",
   "lean_toolchain": "leanprover/lean4:v4.30.0",
   "mathlib_revision": "c5ea00351c28e24afc9f0f84379aa41082b1188f",
   "build": "passed",
@@ -7,9 +7,9 @@
   "unfolded_R0_statements": "passed",
   "formalization_statements": "passed",
   "axiom_audit": "passed",
-  "declarations": 8799,
-  "theorem_constants": 6417,
-  "library_modules": 680,
+  "declarations": 8806,
+  "theorem_constants": 6424,
+  "library_modules": 681,
   "permitted_axioms": [
     "propext",
     "Classical.choice",
@@ -19,11 +19,11 @@
   "whitespace_scan": "passed",
   "module_coverage": "passed",
   "base_import_isolation": "passed",
-  "base_modules": 603,
+  "base_modules": 604,
   "R0_snapshot_hashes": "unchanged",
   "source_hashes": [
     {
-      "sha256": "3196ee54da5c1cb486304f20faa1bc70f3f5fcfd017ec2fc633277d3cc834f06",
+      "sha256": "04682a633ee520df71d25bacedfdb1f2a474aa15fa886f7c7889b4346462b0c3",
       "path": "Audit.lean"
     },
     {
@@ -31,7 +31,7 @@
       "path": "CheckFormalizations.lean"
     },
     {
-      "sha256": "513cb350a185b41431901508462ec0f5cf216c1b5449b73f1b03c32316ba8104",
+      "sha256": "5a4f9bff9df6600b3c1aad05fcfe1423ff86d3053ef7e70d0b13557f34689d06",
       "path": "Examples.lean"
     },
     {
@@ -1699,7 +1699,7 @@
       "path": "InfinitaryCombinatorics/Partitions/Sparse.lean"
     },
     {
-      "sha256": "5c751f6bbc60ff9346ef379611789bcc2ee533776b7dbb11cc14fb9e1859423f",
+      "sha256": "c7a42ccbfa6a02bffd4e91231db17d3f1c034e3f52dd1223c8bffb77e88ea285",
       "path": "InfinitaryCombinatorics/PCF.lean"
     },
     {
@@ -2105,6 +2105,10 @@
     {
       "sha256": "64ba2677ac7e06af9a87789708400f8c8e2613373574d754f2567902e50656e7",
       "path": "InfinitaryCombinatorics/PCF/Matching.lean"
+    },
+    {
+      "sha256": "5c553030da26458c4a5e37638d89a5a1af513d22a4510c48df99388679f62e42",
+      "path": "InfinitaryCombinatorics/PCF/MinimalPpTails.lean"
     },
     {
       "sha256": "8405701a4e42a2bff3f1f70d4bb00300b9d5eda30490a7e5398683bf666ec34f",

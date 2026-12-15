@@ -1279,6 +1279,22 @@ cof([μ]^{≤θ}, ⊆)≤L。这里不将逐个小支撑的谱界误充为全体
 `OnSupport.in_range_of_cuts` 只检查这些高于截点的值，便得到全局标签包含。
 这是 Gitik–Schindler–Shelah（Sh:805）§2 中局部到全局的方向；不反过来假设全局包含已经控制了每个初段。
 
+### 只知道一个奇异基数上的 pp 值时
+
+[MinimalPpTails](../InfinitaryCombinatorics/PCF/MinimalPpTails.lean)
+把全局 SSH 的乘积结论局部化。对指定奇异基数 μ，
+`minimal_pp_iff_all_tails` 证明 pp(μ)=μ⁺ 当且仅当每个大小小于 μ、由 μ 以下正则基数组成且模原真理想趋于 μ 的乘积，其真共尾数都是 μ⁺。
+`tcf_of_minimal_pp_on` 甚至只要求在一个理想对偶的大集上满足大小与因子上界。
+不假定较小奇异基数处的 pp 值；有界子乘积的谱仍可能需要另行分析。
+
+`gammaRepresentable_iff_of_minimal_pp` 给出所有 θ≤μ 的完整严格 Γ 谱：
+当 σ≤cf μ<θ 时恰为单点 {μ⁺}，否则为空。这给出
+[Shelah, Sh:E12, Note 6.12](https://shelah.logic.at/files/155919/E12.pdf#page=20)
+中宽度稳定现象的最小 pp 情形，不声称一般的幂次门槛。
+`support_family_of_minimal_pp` 为每个指定小支撑产生原乘积中的 μ⁺ 个截面，
+用于 [Sh:430, Claim 1.1](https://shelah.logic.at/files/95843/430.pdf#page=3)
+的局部支配步骤。此处各支撑的族尚可不同，也不把它当成覆盖数上界。
+
 ## 尾序尺度
 
 [ScalePoints](../InfinitaryCombinatorics/PCF/ScalePoints.lean) 在同一 universe 内分开尺度长度 X、坐标 I 和正规基数族 a。这里的比较是最终逐点严格小于。尺度要求每个截面都被某项最终严格支配。通常取 I 为奇异基数 κ 的共尾度，X 为 κ⁺。定理逐一列出对这些参数用到的条件。
