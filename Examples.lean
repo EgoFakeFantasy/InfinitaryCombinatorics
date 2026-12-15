@@ -2712,6 +2712,38 @@ example (hr : ∀ j, (d j).IsRegular) (hp : ∀ j, #J < d j)
 
 end SpectralKernelExample
 
+section PersistentPacketExample
+open PCF PcfProject
+universe w
+variable {η μ : Cardinal.{w}} {b : Point η → Cardinal.{w}}
+
+/-- The same missing label realizes every free choice on the selected
+levels. In particular, we do not choose a single selector of the
+finite packets and tacitly claim that it has the required tcf. -/
+example (hf : FiniteRowClub b μ) (hd : η.IsRegular) (hu : ℵ₀ < η)
+    (hk : ∀ i, η < b i) (hg : StrictMono b) (hc : ContinuousBelow b)
+    (he : ∀ ξ < μ, ∃ i, ξ < b i)
+    (hw : ∀ i, pseudopower (omegaStep (b i)) = Order.succ (omegaStep (b i)))
+    (hbad : ¬ OmegaOneClub b μ) (D : Set (Point η)) (hD : IsClub D) :
+    ∃ E ⊆ D, IsClub E ∧ ∃ τ < μ,
+      OnSupport (fun i => Order.succ (omegaStep (b i))) E τ ∧
+      τ ∉ range (fun i => Order.succ (omegaStep (b i))) ∧
+      ∃ (F : ℕ → Set (Point η)) (R : Set ℕ) (t : Point η),
+        (∀ n, (F n).Finite) ∧ IsCofinal R ∧ Order.cof (Iio t) = ℵ₀ ∧
+        ∀ V : PcfProject.Ideal ℕ, V.IsUltrafilterDual → V.Eventually R →
+          (∀ m, V.Eventually fun n => m ≤ n) →
+          ∃ U : PcfProject.Ideal (Point η × ℕ), U.IsUltrafilterDual ∧
+            (∀ S : Set ℕ, U.Eventually (packetIndex F S) ↔ V.Eventually S) ∧
+            U.Eventually (fun p => rowArray b p < b t) ∧
+            (∀ ξ < b t, U.Eventually (fun p => ξ < rowArray b p)) ∧
+            HasTrueCofinality (frame (rowArray b) U) (length τ) := by
+  obtain ⟨E,hE,hc',τ,ht,hactual,hmiss,F,R,t,hF,hR,_,hco,_⟩ :=
+    hf.countable_packet_of_failure hd hu hk hg hc he hw hbad hD
+  exact ⟨E,hE,hc',τ,ht,hactual,hmiss,F,R,t,hF.1,hR.1,hco,fun _ =>
+    hR.lift_ultra hF (fun i => (hu.trans (hk i)).le) (fun i => (mk_ord_toType η).trans_lt (hk i))⟩
+
+end PersistentPacketExample
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w
