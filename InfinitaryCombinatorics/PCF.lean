@@ -419,6 +419,16 @@ import InfinitaryCombinatorics.PCF.NarrowHeightLaw
 import InfinitaryCombinatorics.PCF.CommonHeightLimit
 import InfinitaryCombinatorics.PCF.TerminalTransposeLaw
 import InfinitaryCombinatorics.PCF.PanelFubiniExchange
+import InfinitaryCombinatorics.PCF.CleanAddressLayer
+import InfinitaryCombinatorics.PCF.LayerCounting
+import InfinitaryCombinatorics.PCF.AddressHeightThin
+import InfinitaryCombinatorics.PCF.PurifiedHeightBand
+import InfinitaryCombinatorics.PCF.AvoidedLowBand
+import InfinitaryCombinatorics.PCF.SurvivingAnchor
+import InfinitaryCombinatorics.PCF.AddressLawGuard
+import InfinitaryCombinatorics.PCF.CleanAddressValue
+import InfinitaryCombinatorics.PCF.CleanPanelOrders
+import InfinitaryCombinatorics.PCF.NarrowPanelTrace
 import InfinitaryCombinatorics.PCF.GammaInaccessibility
 import InfinitaryCombinatorics.PCF.StrictCovPP
 import InfinitaryCombinatorics.PCF.StrictCoverSpectrum
