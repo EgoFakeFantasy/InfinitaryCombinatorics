@@ -217,6 +217,12 @@ import InfinitaryCombinatorics.PCF.HeightCountableGap
 import InfinitaryCombinatorics.PCF.HeightSiteCone
 import InfinitaryCombinatorics.PCF.PrescribedLaw
 import InfinitaryCombinatorics.PCF.PrescribedLawClub
+import InfinitaryCombinatorics.PCF.HeightCutOrder
+import InfinitaryCombinatorics.PCF.HeightCutBounds
+import InfinitaryCombinatorics.PCF.MissingCofinal
+import InfinitaryCombinatorics.PCF.HeightTranspose
+import InfinitaryCombinatorics.PCF.RawHeightSwitch
+import InfinitaryCombinatorics.PCF.BoundaryClub
 import InfinitaryCombinatorics.PCF.GammaInaccessibility
 import InfinitaryCombinatorics.PCF.StrictCovPP
 import InfinitaryCombinatorics.PCF.StrictCoverSpectrum

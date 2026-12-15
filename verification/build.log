@@ -1,7 +1,4 @@
-✔ [3612/3677] Built InfinitaryCombinatorics.PCF.HeightCofinality (1.7s)
-✔ [3619/3680] Built InfinitaryCombinatorics.PCF.RisingHeights (1.5s)
-✔ [3627/3680] Built InfinitaryCombinatorics.PCF.HeightCone (1.4s)
-ℹ [3630/3680] Replayed Formalizations.A1.Check
+ℹ [3630/3691] Replayed Formalizations.A1.Check
 info: Formalizations/A1/Check.lean:91:0: 'InfinitaryCombinatorics.Formalizations.A1.cantorPair_closedForm' depends on axioms: [propext, Quot.sound]
 info: Formalizations/A1/Check.lean:92:0: 'InfinitaryCombinatorics.Formalizations.A1.countable_convex_partition' depends on axioms: [propext,
  Classical.choice,
@@ -22,13 +19,12 @@ info: Formalizations/A1/Check.lean:97:0: 'InfinitaryCombinatorics.Formalizations
 info: Formalizations/A1/Check.lean:98:0: 'InfinitaryCombinatorics.Formalizations.A1.KA_implies_KAomegaOne' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-✔ [3635/3680] Built InfinitaryCombinatorics.PCF.HeightDichotomy (1.4s)
-✔ [3640/3680] Built InfinitaryCombinatorics.PCF.TailCapture (1.6s)
-✔ [3656/3686] Built InfinitaryCombinatorics.PCF.HeightLimit (1.4s)
-✔ [3673/3686] Built InfinitaryCombinatorics.PCF.HeightCountableGap (1.4s)
-✔ [3677/3686] Built InfinitaryCombinatorics.PCF.HeightSiteCone (1.3s)
-✔ [3680/3686] Built InfinitaryCombinatorics.PCF.PrescribedLaw (1.4s)
-✔ [3682/3686] Built InfinitaryCombinatorics.PCF.PrescribedLawClub (1.4s)
-✔ [3683/3686] Built InfinitaryCombinatorics.PCF (1.3s)
-✔ [3685/3764] Built InfinitaryCombinatorics (2.1s)
-Build completed successfully (3764 jobs).
+✔ [3683/3696] Built InfinitaryCombinatorics.PCF.HeightCutOrder (1.9s)
+✔ [3685/3699] Built InfinitaryCombinatorics.PCF.HeightCutBounds (1.4s)
+✔ [3687/3708] Built InfinitaryCombinatorics.PCF.MissingCofinal (1.4s)
+✔ [3690/3708] Built InfinitaryCombinatorics.PCF.HeightTranspose (1.5s)
+✔ [3694/3712] Built InfinitaryCombinatorics.PCF.RawHeightSwitch (1.4s)
+✔ [3696/3712] Built InfinitaryCombinatorics.PCF.BoundaryClub (1.5s)
+✔ [3700/3712] Built InfinitaryCombinatorics.PCF (1.3s)
+✔ [3703/3727] Built InfinitaryCombinatorics (2.3s)
+Build completed successfully (3770 jobs).

@@ -2948,6 +2948,29 @@ example (H : I → Set ℕ) (hH : ∀ i, IsCofinal (H i)) (l : I → ℕ)
 
 end PrescribedHeightExample
 
+section BadHeightExample
+open PCF PcfProject
+universe w
+variable {I : Type w} {k : I → Cardinal.{w}} {U : PcfProject.Ideal I} {τ : Cardinal.{w}}
+
+/-- Whatever finite set of sites is prescribed, all sufficiently
+high genuine row labels have to come from outside its ω-blocks. -/
+example (h : FiniteRowTranspose k U τ) {Z : Set I} (hz : Z.Finite) :
+    ∃ m : ℕ, ∀ n ≥ m, ∃ j, (∀ i ∈ Z, omegaStep (k j) ≠ omegaStep (k i)) ∧
+      HasTrueCofinality (frame (fun i => finStep (k i) (n+1)) U)
+        (length (finStep (k j) (n+1))) := by
+  obtain ⟨b,hb,⟨m,hm⟩,_,he⟩ := h
+  choose d hd using he
+  obtain ⟨v,hv⟩ := (hz.image d).bddAbove
+  refine ⟨max m v,fun n hn => ?_⟩
+  obtain ⟨j,hj⟩ := (hm n ((le_max_left _ _).trans hn)).2
+  refine ⟨j,fun i hi => hd i n ((hv (Set.mem_image_of_mem d hi)).trans
+    ((le_max_right _ _).trans hn)) j hj,?_⟩
+  rw [hj]
+  exact hb n
+
+end BadHeightExample
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w
