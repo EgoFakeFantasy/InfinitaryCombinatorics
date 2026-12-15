@@ -1491,6 +1491,12 @@ cof([μ]^{≤θ}, ⊆)≤L。这里不将逐个小支撑的谱界误充为全体
 
 对任意给定的连续严格递增共尾列 k，`PpCutoff.classification` 给出同一个 club，在其上同时判定普通 pp(kᵢ) ≥ L 当且仅当 cf(i) ≥ ρ。仅在 ρ = δ 且指标自身是正则初始序数时不作判定。较低共尾度的逐层终段可以对角相交，但不能直接交 δ 个 club；指标恰是正则初始序数时，它的共尾度没有更早的编码。`PpCutoff.classification_succ` 对后继长度取消全部例外。消费例取 δ = ω₁，在一个 club 上或者处处达到 L，或者处处低于 L；不是把 L 换成 kᵢ⁺ 的极小伪幂判定。
 
+### 有限行到 ω+1：利用原列的实际空隙
+
+`RowCutWidth`、`RowGapThreshold` 继续处理 [Sh:805，定理 2.7](https://shelah.logic.at/files/199386/805.pdf#page=11) 的全局行条件。`RowCutTcf.representable` 只把原超滤限制到它自己的大集 C ∩ i，保留该行的真共尾数，付出包含端点的宽度 |C ∩ i|，不擅自压成 cf(i)。
+
+`FiniteRowClub.stationary_gap_of_failure` 证明：若 ω+1 行结论失败，则有一个驻集，其各截点 i 既有 pp(kᵢ) ≥ kᵢ^{+ω+ω}，又有 pp_{|i|}(kᵢ) ≥ kₜ^{+ω}，其中 t 是**原列**第一个 kₜ ≥ kᵢ^{+ω} 的指标。每个足够晚的窗口在某行 m 上给出真超滤逃逸，故其标签至少 kₜ^{+(m+1)}，逐次取界，不要求同一超滤支持所有行。`FiniteRowClub.omega_of_gap` 在一个 club 上排除这两个条件同时成立即可。长度 ω₁ 的消费例把第二个宽度也降为普通 pp。仍不是无条件的定理 2.7。
+
 ## 尾序尺度
 
 [ScalePoints](../InfinitaryCombinatorics/PCF/ScalePoints.lean) 在同一 universe 内分开尺度长度 X、坐标 I 和正规基数族 a。这里的比较是最终逐点严格小于。尺度要求每个截面都被某项最终严格支配。通常取 I 为奇异基数 κ 的共尾度，X 为 κ⁺。定理逐一列出对这些参数用到的条件。

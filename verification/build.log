@@ -1,6 +1,4 @@
-✔ [3296/3358] Built InfinitaryCombinatorics.PCF.OrdinaryCutoff (1.5s)
-✔ [3312/3369] Built InfinitaryCombinatorics.PCF.DiagonalPpCutoff (1.5s)
-ℹ [3331/3369] Replayed Formalizations.A1.Check
+ℹ [3331/3371] Replayed Formalizations.A1.Check
 info: Formalizations/A1/Check.lean:91:0: 'InfinitaryCombinatorics.Formalizations.A1.cantorPair_closedForm' depends on axioms: [propext, Quot.sound]
 info: Formalizations/A1/Check.lean:92:0: 'InfinitaryCombinatorics.Formalizations.A1.countable_convex_partition' depends on axioms: [propext,
  Classical.choice,
@@ -21,6 +19,8 @@ info: Formalizations/A1/Check.lean:97:0: 'InfinitaryCombinatorics.Formalizations
 info: Formalizations/A1/Check.lean:98:0: 'InfinitaryCombinatorics.Formalizations.A1.KA_implies_KAomegaOne' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-✔ [3348/3369] Built InfinitaryCombinatorics.PCF (2.0s)
-✔ [3351/3447] Built InfinitaryCombinatorics (2.5s)
-Build completed successfully (3453 jobs).
+✔ [3348/3371] Built InfinitaryCombinatorics.PCF.RowCutWidth (3.0s)
+✔ [3351/3371] Built InfinitaryCombinatorics.PCF.RowGapThreshold (1.2s)
+✔ [3356/3371] Built InfinitaryCombinatorics.PCF (1.7s)
+✔ [3359/3377] Built InfinitaryCombinatorics (2.4s)
+Build completed successfully (3455 jobs).

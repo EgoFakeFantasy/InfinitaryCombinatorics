@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-12-15T09:27:02.9888124Z",
+  "checked_at_utc": "2026-12-15T09:32:03.9340809Z",
   "lean_toolchain": "leanprover/lean4:v4.30.0",
   "mathlib_revision": "c5ea00351c28e24afc9f0f84379aa41082b1188f",
   "build": "passed",
@@ -7,9 +7,9 @@
   "unfolded_R0_statements": "passed",
   "formalization_statements": "passed",
   "axiom_audit": "passed",
-  "declarations": 8935,
-  "theorem_constants": 6533,
-  "library_modules": 714,
+  "declarations": 8940,
+  "theorem_constants": 6538,
+  "library_modules": 716,
   "permitted_axioms": [
     "propext",
     "Classical.choice",
@@ -19,11 +19,11 @@
   "whitespace_scan": "passed",
   "module_coverage": "passed",
   "base_import_isolation": "passed",
-  "base_modules": 637,
+  "base_modules": 639,
   "R0_snapshot_hashes": "unchanged",
   "source_hashes": [
     {
-      "sha256": "5eaf5ea42e7a0abcd11759787ebbb9aa68e37add8a5a6dd2d791a8d0bd25f465",
+      "sha256": "cd737c64f24bde82fe1fc61893de42f07b4576b86280d87efb21631a0628b310",
       "path": "Audit.lean"
     },
     {
@@ -31,7 +31,7 @@
       "path": "CheckFormalizations.lean"
     },
     {
-      "sha256": "1ce158d1943d776711610cfea9b2a2cd9fea23fe29c4c524e9053b3ed6c6f9cb",
+      "sha256": "2145fbd2e9b4728035b9471405b7b071e23da943d8f5bc1b313ef26b47660110",
       "path": "Examples.lean"
     },
     {
@@ -1699,7 +1699,7 @@
       "path": "InfinitaryCombinatorics/Partitions/Sparse.lean"
     },
     {
-      "sha256": "c509631f758bbce55232f1973614c6af8e8c721f34dfb06b89249a3b0355f54e",
+      "sha256": "66988344d07fd3279d84cd87ae14563b3f477aab32654ce97f875b38b90536f0",
       "path": "InfinitaryCombinatorics/PCF.lean"
     },
     {
@@ -2329,6 +2329,14 @@
     {
       "sha256": "0dddb110aa55929b7b28eeeb682142fde43dc63e5a80fe1373755cf9c891ef0f",
       "path": "InfinitaryCombinatorics/PCF/RowCut.lean"
+    },
+    {
+      "sha256": "18a7d87f0d35d074e27af2ea32a2478361729c0eb99792616c1c28b50e7b27c2",
+      "path": "InfinitaryCombinatorics/PCF/RowCutWidth.lean"
+    },
+    {
+      "sha256": "971b03082e7f025f183d5c41439009d737bdad9bfef1e4094da4d20987a5f5ea",
+      "path": "InfinitaryCombinatorics/PCF/RowGapThreshold.lean"
     },
     {
       "sha256": "48ba525e7f584b6f6f8d2afc94becb8ff849ce9aa0d71ffe454abcc36a68b6ad",

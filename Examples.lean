@@ -2602,6 +2602,26 @@ example {L : Cardinal.{w}} {k : Point (Order.succ ℵ₀) → Cardinal.{w}}
 
 end DiagonalPpCutoffExample
 
+section RowGapThresholdExample
+open PCF PcfProject
+universe w
+
+/-- At ω₁ the gap hypothesis uses ordinary pp. There is no need
+to widen the products at countable limit cuts. -/
+example {μ : Cardinal.{w}} {k : Point (Order.succ ℵ₀) → Cardinal.{w}}
+    (hf : FiniteRowClub k μ) (hm : μ.IsSingular)
+    (hk : ∀ i, Order.succ ℵ₀ < k i) (hb : ∀ i, k i < μ)
+    (hg : StrictMono k) (hc : ContinuousBelow k)
+    (he : ∀ ξ < μ, ∃ i, ξ < k i)
+    (hw : ∀ i, pseudopower (omegaStep (k i)) = Order.succ (omegaStep (k i)))
+    {D : Set (Point (Order.succ ℵ₀))} (hD : IsClub D)
+    (hgap : ∀ i ∈ D, Order.IsSuccLimit i →
+      ∀ t, omegaStep (k i) ≤ k t → pseudopower (k i) < omegaStep (k t)) :
+    OmegaOneClub k μ := by
+  exact hf.omega_of_alephOne_gap hm hk hb hg hc he hw hD hgap
+
+end RowGapThresholdExample
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w

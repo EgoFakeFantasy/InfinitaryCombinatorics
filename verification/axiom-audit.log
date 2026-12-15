@@ -679,6 +679,7 @@ InfinitaryCombinatorics.Forcing.completionBoolean._proof_6: [propext, Classical.
 InfinitaryCombinatorics.Invariants.Cichon.miss_decay: [propext, Classical.choice, Quot.sound]
 InfinitaryCombinatorics.Forcing.cone_compat: [propext, Classical.choice, Quot.sound]
 PcfProject.Ideal.le_trans: []
+InfinitaryCombinatorics.PCF.FiniteRowClub.stationary_gap_of_failure: [propext, Classical.choice, Quot.sound]
 InfinitaryCombinatorics.Forcing.ProperOnClub.tail_ch: [propext, Classical.choice, Quot.sound]
 InfinitaryCombinatorics.MADTheory.CohenGrid.Spanning.System.miss: [propext, Classical.choice, Quot.sound]
 InfinitaryCombinatorics.MADTheory.block_split._proof_1_2: [propext, Quot.sound]
@@ -1663,6 +1664,7 @@ InfinitaryCombinatorics.MorassDiagram.strict: [propext]
 InfinitaryCombinatorics.MADTheory.analytic_cover_escape: [propext, Classical.choice, Quot.sound]
 InfinitaryCombinatorics.aleph_one_le_splittingNumber: [propext, Classical.choice, Quot.sound]
 InfinitaryCombinatorics.OpenPLimit.of_selection: [propext, Quot.sound]
+InfinitaryCombinatorics.PCF.FiniteRowClub.omega_of_gap: [propext, Classical.choice, Quot.sound]
 InfinitaryCombinatorics.Invariants.small_not_dominating: [propext, Classical.choice, Quot.sound]
 InfinitaryCombinatorics.PaperLib.isIndependentFamily_iff: [propext, Quot.sound]
 InfinitaryCombinatorics.Forcing.Sacks.no_trace_iff_injective: [propext, Classical.choice, Quot.sound]
@@ -3850,6 +3852,7 @@ InfinitaryCombinatorics.Formalizations.A2.canonicalColoring_no_five_on_copy: [pr
 _private.InfinitaryCombinatorics.Forcing.MadMillerRead.0.InfinitaryCombinatorics.Forcing.MadMiller.next: [propext,
  Classical.choice,
  Quot.sound]
+InfinitaryCombinatorics.PCF.RowEscape.lower_across_gap: [propext, Classical.choice, Quot.sound]
 InfinitaryCombinatorics.Formalizations.A2.natCoord.congr_simp: [propext, Classical.choice, Quot.sound]
 _private.InfinitaryCombinatorics.Forcing.SlalomTransfer.0.InfinitaryCombinatorics.Forcing.SlalomBlocks.one.eq_1: [propext,
  Quot.sound]
@@ -5026,6 +5029,7 @@ InfinitaryCombinatorics.PCF.TailScale.everywhereVeryGood_of_square: [propext, Cl
 InfinitaryCombinatorics.PCF.CutReading.ample: [propext, Classical.choice, Quot.sound]
 InfinitaryCombinatorics.MADTheory.exists_equiv_almostMatching: [propext, Classical.choice, Quot.sound]
 InfinitaryCombinatorics.TBE.PsiSpace.compact_trace._simp_1_3: [propext, Quot.sound]
+InfinitaryCombinatorics.PCF.RowCutTcf.representable: [propext, Classical.choice, Quot.sound]
 InfinitaryCombinatorics.PCF.pp_le_strictCov: [propext, Classical.choice, Quot.sound]
 InfinitaryCombinatorics.MADTheory.positive_of_omega: [propext, Classical.choice, Quot.sound]
 InfinitaryCombinatorics.PCF.ContinuousBelow.cof_le: [propext, Classical.choice, Quot.sound]
@@ -5926,6 +5930,7 @@ _private.InfinitaryCombinatorics.MAD.Galvin.0.InfinitaryCombinatorics.SetIdeal.f
 InfinitaryCombinatorics.SimultaneousReflection.mono: [propext, Classical.choice, Quot.sound]
 InfinitaryCombinatorics.MADTheory.rowIdeal._proof_2: [propext, Classical.choice, Quot.sound]
 InfinitaryCombinatorics.MorassDiagram.mixed: [propext]
+InfinitaryCombinatorics.PCF.FiniteRowClub.omega_of_alephOne_gap: [propext, Classical.choice, Quot.sound]
 InfinitaryCombinatorics.PCF.ppGammaStrict_inverse_mono: [propext, Classical.choice, Quot.sound]
 _private.InfinitaryCombinatorics.MAD.Silver.0.InfinitaryCombinatorics.SetIdeal.cylinder_ramsey: [propext,
  Classical.choice,
@@ -7268,4 +7273,4 @@ InfinitaryCombinatorics.MADTheory.avoid_graphs_iff: []
 InfinitaryCombinatorics.PCF.club_in_succ_generator: [propext, Classical.choice, Quot.sound]
 InfinitaryCombinatorics.Formalizations.A2.delta_maximal._proof_1_3: [propext, Quot.sound]
 InfinitaryCombinatorics.Formalizations.R0.regularCode_injective._proof_1_1: [propext, Quot.sound]
-Kernel audit passed: 8935 declarations, 6533 theorem constants; axioms: [propext, Quot.sound, Classical.choice]
+Kernel audit passed: 8940 declarations, 6538 theorem constants; axioms: [propext, Quot.sound, Classical.choice]
