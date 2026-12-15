@@ -4031,3 +4031,28 @@ example {P Q : Type} [Preorder P] [Preorder Q] {π : Q → P} (proj : IsProjecti
   proper.of_embedding proj.injective
 
 end ProperProjectionConsumers
+
+namespace InfinitaryCombinatorics
+open Set Cardinal
+example {I : SetIdeal ℕ} (hi : SetIdeal.Admissible I) (w : SetIdeal.WeakPIdeal I)
+    (e : ℕ → Set ℕ) (h : ∀ i, I.Small (e i)) :
+    ∃ y, SetIdeal.Positive I y ∧ ∀ i, (y ∩ e i).Finite :=
+  w.escape_countable hi e h
+
+end InfinitaryCombinatorics
+
+namespace InfinitaryCombinatorics
+open Set Cardinal
+example : R0.AlmostDisjoint (range MADTheory.TightGrid.cell) :=
+  MADTheory.TightGrid.cells_ad
+
+end InfinitaryCombinatorics
+
+namespace InfinitaryCombinatorics
+open Set Cardinal
+example (ch : (𝔠 : Cardinal.{0}) = ℵ₁) :
+    ∃ D : Set (Set ℕ), MAD D ∧ SetIdeal.FiniteSquareLike (generatedIdeal D) ∧
+      ¬ MADTheory.Tight D :=
+  MADTheory.TightGrid.square_not_tight_ch ch
+
+end InfinitaryCombinatorics
