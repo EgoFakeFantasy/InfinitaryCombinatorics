@@ -5703,3 +5703,12 @@ example {B : Type} [CompleteBooleanAlgebra B]
     ¬ Forcing.IdealEscape.Destroyed Forcing.MadMiller.trace p :=
   Forcing.MadMiller.bounding_preserves_trace h hp
 end InfinitaryCombinatorics
+
+namespace InfinitaryCombinatorics
+open Set Cardinal
+example {B : Type} [CompleteBooleanAlgebra B] {p : B} {J : SetIdeal ℕ}
+    (adm : SetIdeal.Admissible J) (tall : SetIdeal.Tall J)
+    (hd : Forcing.MadMiller.Destroys J p) :
+    Forcing.IdealEscape.Destroyed Forcing.Sacks.trace p :=
+  Forcing.Sacks.trace_of_tall adm tall ((Forcing.IdealEscape.destroyed_iff adm).mpr hd)
+end InfinitaryCombinatorics

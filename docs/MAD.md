@@ -883,6 +883,12 @@ Chodounský–Guzmán 定义 5、定理 6(3)：在同一布尔条件下，毁掉
 
 Chodounský–Guzmán 定理 6(2)、命题 12 与推论 13（Hrušák–Zapletal）：对任意完备布尔代数及同一布尔值，破坏有界集理想 Kσ 的无限次访问迹，当且仅当添加不受任何地模函数最终支配的实。每个锥同时登记“若有则取一个命中延伸”和“若有则取后继界”；对地模有限分支树上每个节点的全部后继，即使落在树外，所取有限样本的并仍属迹理想。以一次加强取得后继界，再由第二类检验把所有可能命中限制在原树。反向复用已有读名与避迹引理。附有界代数保持性及自然数基上的 Katětov 约化应用。不同于对具体 Miller 代数能破坏哪些理想的分类；不另建力迫或迭代。
 
+### SacksNewReal
+
+[TallIdealEscape](../InfinitaryCombinatorics/Forcing/TallIdealEscape.lean) → [SacksNewReal](../InfinitaryCombinatorics/Forcing/SacksNewReal.lean)
+
+Chodounský–Guzmán 定理 6(1)、命题 20：在同一布尔条件下，破坏 Sacks 迹当且仅当添新二进实。任意非空可数基上含全部有限集的真高理想被破坏都需要新实：若成员位是旧实，旧无限集合会含旧无限小子集。高性不能删去。用无穷次访问而非闭包证明 Sacks 迹高，再以单射重编码复用现有读名。对生成理想可 Katětov 约化到 Sacks 迹的原 MAD 给出同一条件下的精确判据。区别于具体 Sacks 代数能破坏哪些理想的分类；不涉及迭代。
+
 ## English
 
 Import `InfinitaryCombinatorics` and open `InfinitaryCombinatorics.MADTheory`. See [Examples](../Examples.lean). MAD families are infinite here. A positive set lies outside the generated ideal I(A). Complete separability requires literal containment of a member.
@@ -1839,6 +1845,12 @@ The same tree lemma, restricted to a prescribed open set, also proves Lemma 5.7,
 [MillerTraceSamples](../InfinitaryCombinatorics/Forcing/MillerTraceSamples.lean) → [MillerCutoffs](../InfinitaryCombinatorics/Forcing/MillerCutoffs.lean) → [MillerChildBounds](../InfinitaryCombinatorics/Forcing/MillerChildBounds.lean) → [MillerTraceUnbounded](../InfinitaryCombinatorics/Forcing/MillerTraceUnbounded.lean) → [MillerTraceEscape](../InfinitaryCombinatorics/Forcing/MillerTraceEscape.lean)
 
 [Chodounský–Guzmán, Theorem 6(2), Proposition 12 and Corollary 13 (Hrušák–Zapletal)](https://www.matmor.unam.mx/~oguzman/MAD%20survey.pdf#page=7). For every complete Boolean algebra and every fixed Boolean value, destruction of the infinite-visit Kσ trace is equivalent to adding a real escaping all ground eventual bounds there. Read the same two tests at every cone: one occupied extension if any; a child cutoff if one exists. Finite samples at every child of a finitely branching ground tree are trace-small even when the children are outside the tree. They force a cutoff after one refinement; the second test then confines every remaining occupied node to the ground tree. Conversely reuse the existing word and trace-avoidance lemmas. Includes bounding preservation and the original destruction interface on ℕ for Katětov reductions. This is not the previous classification of arbitrary ideals by their destruction in a specific Miller algebra; no new forcing construction or iteration.
+
+### Characterize destruction of the Sacks trace by a fresh real on the same condition
+
+[TallIdealEscape](../InfinitaryCombinatorics/Forcing/TallIdealEscape.lean) → [SacksNewReal](../InfinitaryCombinatorics/Forcing/SacksNewReal.lean)
+
+[Chodounský–Guzmán, Theorem 6(1), Proposition 20](https://www.matmor.unam.mx/~oguzman/MAD%20survey.pdf#page=8). Prove below the same Boolean condition that destroying the Sacks trace is equivalent to adding a new binary real. Destruction of any admissible tall ideal on a nonempty countable carrier requires a fresh real: if the membership bits were old, the old infinite set they code would contain an infinite old small subset. Tallness matters here. Use infinite visits, not closure, to show that the Sacks trace is tall. Injective recoding reuses the old report names. Deduce the exact local test for any ground MAD whose ideal is Katětov below that trace. This is distinct from the classification of which ideals the concrete Sacks algebra destroys and asserts no iteration result.
 
 ## 参考文献 · References
 
