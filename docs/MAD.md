@@ -788,6 +788,12 @@ Boolean 覆盖不必是逐点覆盖；每一层漏掉的点单独证为至多可
 
 对真正且高的两个可求和理想构造相继不交有限纤维，在相应限制上给出 Rudin–Blass 归约。由行标记投影得到 Mathias 布尔完备化双向完全嵌入。对固定旧理想，分别转移非零条件及顶元上的毁灭。不主张两种力迫同构。
 
+### DiamondFamilies
+
+[DiamondPrediction](../InfinitaryCombinatorics/MAD/DiamondPrediction.lean) → [DiamondWindow](../InfinitaryCombinatorics/MAD/DiamondWindow.lean) → [DiamondCoding](../InfinitaryCombinatorics/MAD/DiamondCoding.lean) → [DiamondSequence](../InfinitaryCombinatorics/MAD/DiamondSequence.lean) → [DiamondFamilies](../InfinitaryCombinatorics/MAD/DiamondFamilies.lean)
+
+从二元初段上的 Borel 参数化菱形原理出发，把可数无限 AD 族扩成大小 ℵ₁ 的 MAD。♦(𝔟) 给几乎强可分且 SS 的扩张，♦(𝔡) 给 raving 且 SS 的扩张。驻集成功的预测不读取当前猜测。不假设 CH，不构造满足相应菱形原理的模型。
+
 ## English
 
 Import `InfinitaryCombinatorics` and open `InfinitaryCombinatorics.MADTheory`. See [Examples](../Examples.lean). MAD families are infinite here. A positive set lies outside the generated ideal I(A). Complete separability requires literal containment of a member.
@@ -1647,6 +1653,12 @@ Use the front construction for the positive-reservoir order, not the dual filter
 [SummableRows](../InfinitaryCombinatorics/MAD/SummableRows.lean) → [MadMathiasRows](../InfinitaryCombinatorics/Forcing/MadMathiasRows.lean) → [MadMathiasSummable](../InfinitaryCombinatorics/Forcing/MadMathiasSummable.lean)
 
 [Chodounský–Guzmán–Hrušák, Lemma 7 and Theorem 8](https://arxiv.org/pdf/1501.02400#page=6). Build successive nonempty disjoint finite fibres with a summable error budget, leaving a positive complement. This gives exact Rudin–Blass reduction to the restriction. Project the dual-filter Mathias orders by reading row labels; prove density, monotonicity, lifting and the exact image of the Boolean generic set. Two proper tall summable ideals give complete embeddings in both directions. For every fixed ground ideal (in particular that of the same old MAD), transfer destruction at nonzero conditions and at the top separately. No identification of the two forcing notions up to isomorphism (Question 9) and no iteration result.
+
+### Build Shelah–Steprāns and raving MAD families from parametrized diamonds
+
+[DiamondPrediction](../InfinitaryCombinatorics/MAD/DiamondPrediction.lean) → [DiamondWindow](../InfinitaryCombinatorics/MAD/DiamondWindow.lean) → [DiamondCoding](../InfinitaryCombinatorics/MAD/DiamondCoding.lean) → [DiamondSequence](../InfinitaryCombinatorics/MAD/DiamondSequence.lean) → [DiamondFamilies](../InfinitaryCombinatorics/MAD/DiamondFamilies.lean)
+
+[Brendle–Guzmán–Hrušák–Raghavan, §4.4 and Theorem 44](https://arxiv.org/pdf/2206.14936#page=14). Start from the Borel principles on literal binary initial segments of ω₁ with stationary success sets. Transfer countably many bits per past stage by a club argument; the predictor cannot read the current guess. A single Borel window construction gives an extension of any countable infinite AD family to a MAD of cardinality ℵ₁. Under ♦(𝔟) it is almost strongly separable and Shelah–Steprāns. Under ♦(𝔡) it is raving and Shelah–Steprāns. No CH assumption, model of either principle or forcing consistency theorem is added. Under ♦(𝔟) and failure of CH, consumer checks show that the very same non-completely-separable witness survives random, Miller and Sacks forcing separately.
 
 ## 参考文献 · References
 

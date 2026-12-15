@@ -5318,3 +5318,42 @@ example {u v : ℕ → ℝ≥0}
   series_mad_top pu tu pv tv _
 
 end InfinitaryCombinatorics
+
+namespace InfinitaryCombinatorics
+open Set Cardinal
+open MADTheory.Parametrized in
+example (h : DiamondD) : DiamondB := diamondB_of_diamondD h
+
+end InfinitaryCombinatorics
+
+namespace InfinitaryCombinatorics
+open Set Cardinal
+open MADTheory.Parametrized in
+example (u : History) (g : Seq) : Window u g ∈ MADTheory.Orthogonal (range u) :=
+  window_orthogonal g
+
+end InfinitaryCombinatorics
+
+namespace InfinitaryCombinatorics
+open Set Cardinal
+open MADTheory.Parametrized in
+example {A : Set (Set ℕ)} {i : MADTheory.Parametrized.Index} (d : Listing A i) :
+    Measurable (readCost d) := measurable_readCost d
+
+end InfinitaryCombinatorics
+
+namespace InfinitaryCombinatorics
+open Set Cardinal
+open MADTheory.Parametrized in
+example {D : Set (Set ℕ)} (h : Prepared Often D) : AlmostStronglySeparable D :=
+  h.often
+
+end InfinitaryCombinatorics
+
+namespace InfinitaryCombinatorics
+open Set Cardinal
+open MADTheory.Parametrized in
+example (h : DiamondD) :
+    ∃ D, MAD D ∧ #D = ℵ₁ ∧ SetIdeal.Raving (generatedIdeal D) ∧ SS D := raving_mad h
+
+end InfinitaryCombinatorics

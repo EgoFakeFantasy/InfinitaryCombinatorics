@@ -204,6 +204,11 @@ import InfinitaryCombinatorics.Forcing.PartitionMADDiagonal
 import InfinitaryCombinatorics.MAD.SummableRows
 import InfinitaryCombinatorics.Forcing.MadMathiasRows
 import InfinitaryCombinatorics.Forcing.MadMathiasSummable
+import InfinitaryCombinatorics.MAD.DiamondPrediction
+import InfinitaryCombinatorics.MAD.DiamondWindow
+import InfinitaryCombinatorics.MAD.DiamondCoding
+import InfinitaryCombinatorics.MAD.DiamondSequence
+import InfinitaryCombinatorics.MAD.DiamondFamilies
 import InfinitaryCombinatorics.Partitions.Ramsey
 import InfinitaryCombinatorics.Partitions.Normal
 import InfinitaryCombinatorics.Partitions.Bounds
