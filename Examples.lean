@@ -3587,6 +3587,31 @@ example (hv : KernelOrbit k μ B Y i τ U V)
 
 end UniversalKernelExamples
 
+section SiteScheduleExamples
+open PCF PcfProject
+universe w
+variable {δ μ τ : Cardinal.{w}} {k : Point δ → Cardinal.{w}}
+  {B : Cardinal.{w} → Set (Point δ × ℕ)} {i j : Point δ}
+  {Y : ℕ → Set (Point δ)} {U : PcfProject.Ideal (Point δ)}
+  {V : Point δ → PcfProject.Ideal (Point δ)}
+  {J : Point δ → ℕ → Point δ → PcfProject.Ideal (Point δ)} {M : Point δ → ℕ}
+
+/-- The durations and kernels both depend on the emitting site. -/
+example (h : SiteScheduleWitness k μ B Y i τ U V)
+    (hk : ∀ j m, UniversalAnchorKernel μ B Y i (J j m)) :
+    TerminalDefect k μ (U.fubini (scheduledReturn V J M)) τ :=
+  h.returned J hk M
+
+/-- On one conull set, even the sequence of kernels can be chosen later. -/
+example (h : SiteScheduleWitness k μ B Y i τ U V) :
+    U.Eventually fun j => ∀ H : ℕ → Point δ → PcfProject.Ideal (Point δ),
+      (∀ m, UniversalAnchorKernel μ B Y i (H m)) → ∀ m, ∀ n : ℕ, ∀ γ < μ,
+      ((anchorWalk H (V j) m).Eventually fun t => (t,n) ∈ B γ) ↔
+        ((V j).Eventually fun t => (t,n) ∈ B γ) :=
+  U.eventually_mono h.emission.emit fun _ hj _ hh m n _ hγ => hj.walk_hits hh m n hγ
+
+end SiteScheduleExamples
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w
