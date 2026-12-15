@@ -190,6 +190,13 @@ import InfinitaryCombinatorics.PCF.StrictGraphLimit
 import InfinitaryCombinatorics.PCF.StrictPacketGraph
 import InfinitaryCombinatorics.PCF.StrictHeightPullback
 import InfinitaryCombinatorics.PCF.StrictGraphClub
+import InfinitaryCombinatorics.PCF.IncreasingTrace
+import InfinitaryCombinatorics.PCF.FrechetSpectrum
+import InfinitaryCombinatorics.PCF.FrechetSynchronization
+import InfinitaryCombinatorics.PCF.BoundedRowLabels
+import InfinitaryCombinatorics.PCF.HorizontalLadder
+import InfinitaryCombinatorics.PCF.FrechetPacketLift
+import InfinitaryCombinatorics.PCF.FrechetPacketClub
 import InfinitaryCombinatorics.PCF.GammaInaccessibility
 import InfinitaryCombinatorics.PCF.StrictCovPP
 import InfinitaryCombinatorics.PCF.StrictCoverSpectrum

@@ -2883,6 +2883,26 @@ example (h : FinitePacketMap k C τ B F p)
 
 end StrictPacketExample
 
+section FrechetLadderExample
+open PCF PcfProject
+universe w
+variable {I : Type w} {a : I → Cardinal.{w}} {K V : PcfProject.Ideal I}
+  {μ ρ b ν : Cardinal.{w}}
+
+/-- A controlled row gives a scale already on the ladder ideal. -/
+example (h : SpectralTrace a K (horizontalFloor μ ρ b) b) (hb : b < μ) :
+    HasTrueCofinality (frame a K) (length b) :=
+  h.2 (if_pos hb)
+
+/-- An uncontrolled row cannot move below the chosen floor on
+any ultrafilter extending that same ladder ideal. -/
+example (h : SpectralTrace a K (horizontalFloor μ ρ b) b) (hb : μ ≤ b)
+    (hv : V.IsUltrafilterDual) (hl : K.Le V)
+    (ht : HasTrueCofinality (frame a V) (length ν)) : ρ ≤ ν ∧ ν ≤ b := by
+  simpa only [horizontalFloor,if_neg hb.not_gt] using h.1 V hv hl ν ht
+
+end FrechetLadderExample
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w
