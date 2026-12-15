@@ -806,6 +806,12 @@ Boolean 覆盖不必是逐点覆盖；每一层漏掉的点单独证为至多可
 
 单个 Cohen 实数的不可毁灭性等价于每个非贫迹的局部拉回判据、相应单射版与全树的 Katětov 障碍，也等价于任意指标 Cohen 乘积的保持。迹按每条分支无穷多次访问的集合定义。已有 Miller 到 Cohen 的转移保留原声明，将证明分解为可直接重用的避开锥引理。
 
+### SacksMadExtension
+
+[SacksCantorGuard](../InfinitaryCombinatorics/Forcing/SacksCantorGuard.lean) → [SacksPerfectAvoidance](../InfinitaryCombinatorics/Forcing/SacksPerfectAvoidance.lean) → [SacksTraceEscape](../InfinitaryCombinatorics/Forcing/SacksTraceEscape.lean) → [SacksMadExtension](../InfinitaryCombinatorics/Forcing/SacksMadExtension.lean)
+
+在 cov(𝓜) = 𝔠 下，将大小小于 𝔠 的任意无限 AD 族扩为单次 Sacks 不可毁灭的 MAD。逐个二叉树标记处理，若无旧成员有正拉回，则利用 Cantor 空间中少于 cov(𝓜) 个例外集同时避开全部旧成员。不要求 𝔞 = 𝔠，也不声称输出规模或迭代保持。
+
 ## English
 
 Import `InfinitaryCombinatorics` and open `InfinitaryCombinatorics.MADTheory`. See [Examples](../Examples.lean). MAD families are infinite here. A positive set lies outside the generated ideal I(A). Complete separability requires literal containment of a member.
@@ -1683,6 +1689,12 @@ Use the front construction for the positive-reservoir order, not the dual filter
 [MadMillerCohen](../InfinitaryCombinatorics/Forcing/MadMillerCohen.lean) → [CohenTrace](../InfinitaryCombinatorics/Forcing/CohenTrace.lean) → [CohenLabels](../InfinitaryCombinatorics/Forcing/CohenLabels.lean) → [CohenTraceTest](../InfinitaryCombinatorics/Forcing/CohenTraceTest.lean)
 
 [Hrušák and Kurilić, as stated in Brendle–Yatabe, Theorem 2.4.8(i–v)](https://www.matmor.unam.mx/~michael/preprints_files/brendle_yatabe.pdf#page=15). Use the actual meagre trace of the infinite-visit Gδ. Prove the unrestricted and injective tests on **each trace-positive subdomain**, the full-tree injection test, and nonreducibility in the Katětov order. A failed countable dense-hit test yields a growing injective labelling and a top-valued destruction name. Conversely pass to a good cone, then strengthen the original Boolean condition. The Cohen test is equivalent to preservation by every ground-set-indexed Cohen product. The old Miller transfer theorem keeps its statement: the local proof is factored through a reusable avoidance lemma. No iteration or claim about other forcings.
+
+### Extend small AD families to Sacks-indestructible MADs under cov(𝓜) = 𝔠
+
+[SacksCantorGuard](../InfinitaryCombinatorics/Forcing/SacksCantorGuard.lean) → [SacksPerfectAvoidance](../InfinitaryCombinatorics/Forcing/SacksPerfectAvoidance.lean) → [SacksTraceEscape](../InfinitaryCombinatorics/Forcing/SacksTraceEscape.lean) → [SacksMadExtension](../InfinitaryCombinatorics/Forcing/SacksMadExtension.lean)
+
+[Brendle–Yatabe, Theorem 3.4.1](https://www.matmor.unam.mx/~michael/preprints_files/brendle_yatabe.pdf#page=19). Under cov(𝓜) = 𝔠, extend any infinite AD family of size below 𝔠, without assuming 𝔞 = 𝔠. Given a binary-tree injection, reuse a member with a positive pullback if available. Otherwise use uniform tail avoidance on a Cantor cube for fewer than cov(𝓜) old members. The result is orthogonal to every old member simultaneously and has positive pullback. Handling all labels yields maximality and preservation under every Boolean condition for a single Sacks forcing. No assertion on the size of the extension or on iterated forcing.
 
 ## 参考文献 · References
 
