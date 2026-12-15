@@ -2996,6 +2996,25 @@ example (h : FrechetJump k E τ) :
 
 end AdjacentJumpExample
 
+section SlabExample
+open PCF PcfProject
+universe w
+variable {δ μ τ : Cardinal.{w}} {k : Point δ → Cardinal.{w}}
+  {e : ℕ → Point δ} {B : Cardinal.{w} → Set (Point δ × ℕ)}
+
+/-- A small *mixed-only* spectrum gives a true scale on a whole
+slab, not just on one choice of a graph through it. -/
+example (h : RawSlabAlternative k e B τ) (hδ : δ = Order.succ ℵ₀)
+    (hg : StrictMono k) (he : ∀ ξ < μ, ∃ i, ξ < k i) (ht : τ < μ)
+    (hs : #(mixedGridValues k e τ) < lift.{w+1} Invariants.boundingNumber) :
+    ∃ d, HasTrueCofinality (frame (rowArray k)
+      (heightSlab ((PcfProject.Ideal.finiteSet ℕ).pushforward e) (fun i n => (i,n+1)) d))
+        (length τ) := by
+  by_contra hn
+  exact hs.not_ge (h.mixed hδ hg he ht hn)
+
+end SlabExample
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w

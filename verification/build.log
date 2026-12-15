@@ -1,4 +1,4 @@
-ℹ [3640/3702] Replayed Formalizations.A1.Check
+ℹ [3665/3743] Replayed Formalizations.A1.Check
 info: Formalizations/A1/Check.lean:91:0: 'InfinitaryCombinatorics.Formalizations.A1.cantorPair_closedForm' depends on axioms: [propext, Quot.sound]
 info: Formalizations/A1/Check.lean:92:0: 'InfinitaryCombinatorics.Formalizations.A1.countable_convex_partition' depends on axioms: [propext,
  Classical.choice,
@@ -19,16 +19,16 @@ info: Formalizations/A1/Check.lean:97:0: 'InfinitaryCombinatorics.Formalizations
 info: Formalizations/A1/Check.lean:98:0: 'InfinitaryCombinatorics.Formalizations.A1.KA_implies_KAomegaOne' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-✔ [3698/3722] Built InfinitaryCombinatorics.PCF.LawThinning (1.6s)
-✔ [3702/3722] Built InfinitaryCombinatorics.PCF.FrechetMinima (1.4s)
-✔ [3705/3722] Built InfinitaryCombinatorics.PCF.MinimaAnchor (1.6s)
-✔ [3707/3722] Built InfinitaryCombinatorics.PCF.AdjacentEnvelope (1.5s)
-✔ [3709/3722] Built InfinitaryCombinatorics.PCF.SiteLawJump (1.5s)
-✔ [3711/3729] Built InfinitaryCombinatorics.PCF.AdjacentLadder (1.4s)
-✔ [3713/3729] Built InfinitaryCombinatorics.PCF.RowRectangle (1.4s)
-✔ [3716/3730] Built InfinitaryCombinatorics.PCF.RectangularTransfer (1.3s)
-✔ [3719/3733] Built InfinitaryCombinatorics.PCF.UniformRectangles (1.4s)
-✔ [3722/3737] Built InfinitaryCombinatorics.PCF.AdjacentClub (1.5s)
-✔ [3724/3737] Built InfinitaryCombinatorics.PCF (1.3s)
-✔ [3727/3771] Built InfinitaryCombinatorics (2.2s)
-Build completed successfully (3780 jobs).
+✔ [3724/3747] Built InfinitaryCombinatorics.PCF.HeightSlab (1.5s)
+✔ [3726/3747] Built InfinitaryCombinatorics.PCF.SlabLaw (1.5s)
+✔ [3729/3747] Built InfinitaryCombinatorics.PCF.SlabAscent (1.4s)
+✔ [3732/3748] Built InfinitaryCombinatorics.PCF.SlabCapture (1.4s)
+✔ [3734/3748] Built InfinitaryCombinatorics.PCF.SlabWidth (1.6s)
+✔ [3737/3748] Built InfinitaryCombinatorics.PCF.SlabCut (1.3s)
+✔ [3739/3749] Built InfinitaryCombinatorics.PCF.SlabPseudopower (1.3s)
+✔ [3741/3749] Built InfinitaryCombinatorics.PCF.RawSlab (1.4s)
+✔ [3744/3749] Built InfinitaryCombinatorics.PCF.SlabGap (1.4s)
+✔ [3745/3755] Built InfinitaryCombinatorics.PCF.SlabClub (1.3s)
+✔ [3746/3757] Built InfinitaryCombinatorics.PCF (1.1s)
+✔ [3749/3790] Built InfinitaryCombinatorics (2.2s)
+Build completed successfully (3790 jobs).

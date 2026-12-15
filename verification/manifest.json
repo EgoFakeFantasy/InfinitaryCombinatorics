@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-12-15T17:05:13.1419302Z",
+  "checked_at_utc": "2026-12-15T17:32:40.2430554Z",
   "lean_toolchain": "leanprover/lean4:v4.30.0",
   "mathlib_revision": "c5ea00351c28e24afc9f0f84379aa41082b1188f",
   "build": "passed",
@@ -7,9 +7,9 @@
   "unfolded_R0_statements": "passed",
   "formalization_statements": "passed",
   "axiom_audit": "passed",
-  "declarations": 12186,
-  "theorem_constants": 8777,
-  "library_modules": 1036,
+  "declarations": 12248,
+  "theorem_constants": 8818,
+  "library_modules": 1046,
   "permitted_axioms": [
     "propext",
     "Classical.choice",
@@ -19,11 +19,11 @@
   "whitespace_scan": "passed",
   "module_coverage": "passed",
   "base_import_isolation": "passed",
-  "base_modules": 957,
+  "base_modules": 967,
   "R0_snapshot_hashes": "unchanged",
   "source_hashes": [
     {
-      "sha256": "53f874b8ea8801fe1720706a38af5cbaaece7e931bb9bdfda94b9aac7d49ae93",
+      "sha256": "a09db1a4b1059849bcaa98622d7e0981ad64d2fe94e94297cc34f5c1551d2579",
       "path": "Audit.lean"
     },
     {
@@ -31,7 +31,7 @@
       "path": "CheckFormalizations.lean"
     },
     {
-      "sha256": "50e71cbf42d67bf469d4bb33dd37d9c74c26af6679a3b255d65b51414fde2b6f",
+      "sha256": "22d531e7710709fbd4952c737965be7e72271abbd60441401a512f902b4ddae1",
       "path": "Examples.lean"
     },
     {
@@ -2639,7 +2639,7 @@
       "path": "InfinitaryCombinatorics/Partitions/Sparse.lean"
     },
     {
-      "sha256": "807876ea671386f0b733384dc740225ba4980a06b1fbbe6cd57ed354a875ba2d",
+      "sha256": "6a1116b6e955d0a8fea81097369d2fc9ea5aceabb329e5f24d835c56767989cf",
       "path": "InfinitaryCombinatorics/PCF.lean"
     },
     {
@@ -3155,6 +3155,10 @@
       "path": "InfinitaryCombinatorics/PCF/HeightSiteCone.lean"
     },
     {
+      "sha256": "db13a465064d08e640f4f90fdd3af4b4400307f952eae3984ab5fe991de284ef",
+      "path": "InfinitaryCombinatorics/PCF/HeightSlab.lean"
+    },
+    {
       "sha256": "01cca8e86a71620c166aeb42a4b45d789e5f12254b70a8ff48308a9d59e52e85",
       "path": "InfinitaryCombinatorics/PCF/HeightTranspose.lean"
     },
@@ -3463,6 +3467,10 @@
       "path": "InfinitaryCombinatorics/PCF/RawHeightSwitch.lean"
     },
     {
+      "sha256": "e19ee12da6c82cdee19069c4f16ec9e2270204d58f85cac735475cdffaa57c1f",
+      "path": "InfinitaryCombinatorics/PCF/RawSlab.lean"
+    },
+    {
       "sha256": "f27d6c0955ed36e517e386ef7e90a86a1549f4b53e5c8a2509a5d627ca58e874",
       "path": "InfinitaryCombinatorics/PCF/RecordPrefixes.lean"
     },
@@ -3609,6 +3617,38 @@
     {
       "sha256": "547939935d30198126f2ddd9b9d53ea8f1e63934f85a1244ff33f9ba8344fb07",
       "path": "InfinitaryCombinatorics/PCF/SizeReduction.lean"
+    },
+    {
+      "sha256": "cd696400ad05974d836b151c83d104d2e928b6af2fb6ce165831aedde1f358f1",
+      "path": "InfinitaryCombinatorics/PCF/SlabAscent.lean"
+    },
+    {
+      "sha256": "38537fffe3c2b7e83b14073b5c2ea5bbb9eceed2255b0ea555c44927d86b56b8",
+      "path": "InfinitaryCombinatorics/PCF/SlabCapture.lean"
+    },
+    {
+      "sha256": "9309784876c5cd6ff66c08386deadb0023378f43d2e37bf51a8de58bab2cbe19",
+      "path": "InfinitaryCombinatorics/PCF/SlabClub.lean"
+    },
+    {
+      "sha256": "47b058993add4dddb8f7f93149b3bfc8b5f3d124f2383f2b77f4e7260512c3cc",
+      "path": "InfinitaryCombinatorics/PCF/SlabCut.lean"
+    },
+    {
+      "sha256": "15b7cd126925fdd18c2a3ed286bd9224b47ac8ae6bdf1e7a53133a975426725d",
+      "path": "InfinitaryCombinatorics/PCF/SlabGap.lean"
+    },
+    {
+      "sha256": "5d71e7e27c5178b790fe340fe68e396672e83c6d5fed123f1bba0cbae0192ad9",
+      "path": "InfinitaryCombinatorics/PCF/SlabLaw.lean"
+    },
+    {
+      "sha256": "5d46c450de9ad728896fbd1e838906116641b351c12fd0e4c2e0fab49987207c",
+      "path": "InfinitaryCombinatorics/PCF/SlabPseudopower.lean"
+    },
+    {
+      "sha256": "680db2d8c17b7b5c5b6e88a78fe1a08ad98e98dc65218614a8c997e6f2642a6c",
+      "path": "InfinitaryCombinatorics/PCF/SlabWidth.lean"
     },
     {
       "sha256": "03c488508291d005c4923d9b42a201f2095b2d29b2bac2580c8aee0a63d38e8a",
