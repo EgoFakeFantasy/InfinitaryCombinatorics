@@ -3639,6 +3639,31 @@ example (h : ScreenGraphMenu k μ B Y i U V τ F d) :
 
 end DecodedScreenExamples
 
+section SmallScreenProductExamples
+open PCF PcfProject
+universe w
+variable {δ μ τ : Cardinal.{w}} {k : Point δ → Cardinal.{w}}
+  {B : Cardinal.{w} → Set (Point δ × ℕ)} {i : Point δ}
+  {Y : ℕ → Set (Point δ)} {U : PcfProject.Ideal (Point δ)}
+  {V : Point δ → PcfProject.Ideal (Point δ)}
+  {X : Type w} {G : X → Finset Cardinal.{w}} {L : PcfProject.Ideal X}
+  {v : X → Cardinal.{w}} {F : Finset Cardinal.{w}} {H : Finset Cardinal.{w} → ℕ}
+
+/-- The outer sum is strictly shorter than the ambient cofinality. -/
+example (h : ReturnedHeightFamily k μ B Y i U V τ F H G v L) (hu : ℵ₀ < δ) :
+    #X < δ ∧ HasTrueCofinality (frame v L) (length τ) := ⟨h.size_lt hu,h.outer⟩
+
+/-- Walks need not be uniform in the screen index. -/
+example (h : ReturnedHeightFamily k μ B Y i U V τ F H G v L)
+    (J : X → Point δ → ℕ → Point δ → PcfProject.Ideal (Point δ))
+    (hj : ∀ x j m, UniversalAnchorKernel μ B Y i (J x j m))
+    (M : X → Point δ → ℕ) :
+    HasTrueCofinality (frame (rowArray k)
+      (scheduledScreenSum B U V G (H ∘ G) L J M)) (length τ) :=
+  h.returned J hj M
+
+end SmallScreenProductExamples
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w
