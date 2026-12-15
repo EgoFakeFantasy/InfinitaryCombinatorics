@@ -91,7 +91,7 @@ theorem PIdeal.directSum_closed (hj : PIdeal J) (hk : PIdeal K) :
   intro s hs
   obtain ⟨a,ha,he⟩ := hj (fun i => Sum.inl ⁻¹' s i) (fun i => (hs i).1)
   obtain ⟨b,hb,hd⟩ := hk (fun i => Sum.inr ⁻¹' s i) (fun i => (hs i).2)
-  let d : Set (X ⊕ Y) := Sum.elim a b
+  let d : Set (X ⊕ Y) := {z | Sum.elim (· ∈ a) (· ∈ b) z}
   refine ⟨d,⟨ha,hb⟩,fun i => ?_⟩
   apply (((he i).image (Sum.inl : X → X ⊕ Y)).union ((hd i).image Sum.inr)).subset
   rintro (x|y) e
