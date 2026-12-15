@@ -4107,6 +4107,9 @@ example (ch : (𝔠 : Cardinal.{0}) = ℵ₁) :
       Forcing.MadBounding.Survives Forcing.Sacks.Algebra A ∧
       Forcing.MadBounding.Survives Forcing.Random.Algebra A :=
   Forcing.MadBounding.sacks_random_ch ch
+example {J : SetIdeal ℕ} (h : J.FSigma) (p : J.Admissible) :
+    ¬ SetIdeal.Katetov SetIdeal.densityZero J :=
+  h.not_densityZero p
 section MadConstructions
 open MADTheory Invariants
 

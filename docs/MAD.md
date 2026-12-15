@@ -577,6 +577,13 @@ Boolean 覆盖不必是逐点覆盖；每一层漏掉的点单独证为至多可
 - [Luzin](../InfinitaryCombinatorics/MAD/Luzin.lean) 依据 [Hrušák §3.1，定理 2、定义 2](https://www.matmor.unam.mx/~michael/preprints_files/rpgt-hrusak.pdf#page=6)，从任意可数无穷 AD 种子开始作 ω₁ 递归。新加入的族按原序满足 Luzin* 的**交集基数**条件，故也满足 Luzin 的**交集有界**条件；任意两个不可数子族都不能分离。这是 ZFC 构造，不用 CH。
 - [PsiLuzin](../InfinitaryCombinatorics/MAD/PsiLuzin.lean) 证明含有任何不可分离子族的 Ψ 空间都不正规，给出大小 ℵ₁ 的实例。每个正规 AD 族都是 anti-Luzin；有限前缀族即使不假设 Q 集，也能用一个二进位把每个不可数子族分出两个可分离的不可数子族。不主张 anti-Luzin 蕴含正规性。
 
+### 密度零族对 Fσ 理想的延拓
+
+[Brendle–Guzmán–Hrušák–Raghavan，推论 52](https://arxiv.org/pdf/2206.14936#page=17)。
+`SetIdeal.SparsePackets.zero` 从尾部间距控制前缀比，`diagonal` 允许逐步取任意大有限包。
+`SetIdeal.FSigma.sparse_image` 同时决定全部剩余类的逆像，并模有限避开给定可数族的逆像。
+`not_densityZero` 排除 Katětov 约化；`density_extension` 在密度零理想内对给定映射延拓原有可数 AD 族。若单点纤维为正，则小集见证可以有限。不要求 CH 或单射。
+
 ### 非空闭集的 Vietoris 超空间
 
 - [Vietoris](../InfinitaryCombinatorics/MAD/Vietoris.lean) → [PsiBlocks](../InfinitaryCombinatorics/MAD/PsiBlocks.lean) → [VietorisTrace](../InfinitaryCombinatorics/MAD/VietorisTrace.lean) → [VietorisDiagonal](../InfinitaryCombinatorics/MAD/VietorisDiagonal.lean)。`Exp X` 采用 mathlib 幂集 Vietoris 拓扑诱导的子空间拓扑，对象为全部非空闭集，不限紧集。`Pseudocompact` 要求每个连续实函数有界。
@@ -1220,6 +1227,13 @@ The proof follows [Schrittesser, §§2–3](https://arxiv.org/pdf/1703.01806#pag
 
 - [Luzin](../InfinitaryCombinatorics/MAD/Luzin.lean) gives the ω₁ recursion in [Hrušák §3.1, Theorem 2 and Definition 2](https://www.matmor.unam.mx/~michael/preprints_files/rpgt-hrusak.pdf#page=6), starting from any countably infinite AD seed. The new rows satisfy the stronger Luzin* **cardinality** test and hence the Luzin **bounded intersection** test. No two uncountable subfamilies can be separated. The proof is in ZFC, without CH.
 - [PsiLuzin](../InfinitaryCombinatorics/MAD/PsiLuzin.lean) shows that even containing an inseparable subfamily precludes normality and gives an example of size ℵ₁. Normal AD families are anti-Luzin. Prefix families are anti-Luzin without assuming a Q-set: one bit splits any uncountable set of branches into two uncountable pieces with a separator. No converse to normal ⇒ anti-Luzin is asserted.
+
+### Density-zero extensions against Fσ ideals
+
+[Brendle–Guzmán–Hrušák–Raghavan, Corollary 52](https://arxiv.org/pdf/2206.14936#page=17).
+`SetIdeal.SparsePackets.zero` bounds the prefix ratios by eventual spacings, and `diagonal` allows an arbitrary finite packet at each stage.
+`SetIdeal.FSigma.sparse_image` decides every residue class on inverse images. The same countable diagonal avoids all earlier inverse images.
+`not_densityZero` excludes the Katětov reduction; `density_extension` extends the given countable AD family in the density-zero ideal against the given test. If a fibre is positive, the small-set witness may be finite. No CH or injectivity is assumed.
 
 ### Vietoris hyperspaces of nonempty closed sets
 
