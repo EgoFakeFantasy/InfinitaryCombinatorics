@@ -690,6 +690,15 @@ Boolean 覆盖不必是逐点覆盖；每一层漏掉的点单独证为至多可
 
 [Brendle–Yatabe 定理 2.4.9](https://www.matmor.unam.mx/~michael/preprints_files/brendle_yatabe.pdf#page=16)。`Forcing.Random.iff_rows` 与 `iff_finite_rows` 使用二叉树上的零测集迹理想，刻画加入一个随机实数后（采用库中边缘概率不必相同的无原子乘积测度 `Invariants.Cichon.law`）的不可毁性。两式都遍历每个正定义域，一式检验所有到 ℕ 的映射，另一式仅检验有限对一映射。有限前缀逼近的误差可求和，故一个零测例外集就控制全部旧的无限命中检验，不假设事件独立。
 
+### 同一个 MAD 对随机与 Miller 的不同行为
+
+[Brendle–Yatabe，定理 3.6.1 与引理 3.6.2](https://www.matmor.unam.mx/~michael/preprints_files/brendle_yatabe.pdf#page=25)。
+[主定理](../InfinitaryCombinatorics/MAD/RandomVersusMiller.lean)：在 add(𝓝) = 𝔠 下，同一大小为 𝔠 的 MAD 在单次随机力迫下保留极大性，单次 Miller 力迫有非零布尔部分使它不再极大。
+
+- [独立副本](../InfinitaryCombinatorics/MAD/RandomArray.lean) 保留原测度的每个硬币参数。[共同开集](../InfinitaryCombinatorics/MAD/RandomPools.lean) 通过正测度支撑上的 Baire 定理，把小于 add(𝓝) 个要求各自的一项收入同一个小开集。
+- [坐标二分](../InfinitaryCombinatorics/MAD/MillerEscape.lean) 和[有界像](../InfinitaryCombinatorics/MAD/MillerBoundedImage.lean) 适用于任意下半连续次测度的穷尽理想以及任意标号，保留正性且像在 Miller 迹中。[删去开集](../InfinitaryCombinatorics/MAD/RandomEscape.lean) 后，在支撑上得到与每个旧成员交有限的正集。
+- [事件要求](../InfinitaryCombinatorics/MAD/RandomRequirements.lean) 直接枚举该概率空间的可测事件序列；[递归](../InfinitaryCombinatorics/MAD/RandomMillerRecursion.lean) 保持同一 Miller 标号。使用库中既定的随机布尔完备化，不换成公平乘积，也不涉及迭代保持。
+
 ### 非空闭集的 Vietoris 超空间
 
 - [Vietoris](../InfinitaryCombinatorics/MAD/Vietoris.lean) → [PsiBlocks](../InfinitaryCombinatorics/MAD/PsiBlocks.lean) → [VietorisTrace](../InfinitaryCombinatorics/MAD/VietorisTrace.lean) → [VietorisDiagonal](../InfinitaryCombinatorics/MAD/VietorisDiagonal.lean)。`Exp X` 采用 mathlib 幂集 Vietoris 拓扑诱导的子空间拓扑，对象为全部非空闭集，不限紧集。`Pseudocompact` 要求每个连续实函数有界。
@@ -1466,6 +1475,15 @@ Use the front construction for the positive-reservoir order, not the dual filter
 ### Random indestructibility via the null trace
 
 [Brendle–Yatabe, Theorem 2.4.9](https://www.matmor.unam.mx/~michael/preprints_files/brendle_yatabe.pdf#page=16). `Forcing.Random.iff_rows` and `iff_finite_rows` characterize indestructibility by a single random real (the atomless product `Invariants.Cichon.law`, with varying marginals), using the trace of the null ideal on the binary tree. Quantify over every positive domain. In one form all maps to ℕ are tested, in the other only finite-to-one maps. The proof builds finite prefix approximations with summable errors. One null exceptional set works simultaneously for all old tests of recurrence; no independence is needed.
+
+### One family preserved by random forcing but destroyed by Miller forcing
+
+[Brendle–Yatabe, Theorem 3.6.1 and Lemma 3.6.2](https://www.matmor.unam.mx/~michael/preprints_files/brendle_yatabe.pdf#page=25).
+[The separation](../InfinitaryCombinatorics/MAD/RandomVersusMiller.lean) under add(𝓝) = 𝔠 is for one MAD of size 𝔠. It survives one random real, whereas a nonzero Miller condition destroys its maximality.
+
+- [Independent copies](../InfinitaryCombinatorics/MAD/RandomArray.lean) preserve every original coin parameter. A [Baire argument](../InfinitaryCombinatorics/MAD/RandomPools.lean) on a support of positive measure puts one event from each of fewer than add(𝓝) summable sequences of open sets inside a common small open set.
+- The [coordinate dichotomy](../InfinitaryCombinatorics/MAD/MillerEscape.lean) and [bounded image lemma](../InfinitaryCombinatorics/MAD/MillerBoundedImage.lean) apply to all lower semicontinuous exhaustive ideals and arbitrary node labels. [Removing the open set](../InfinitaryCombinatorics/MAD/RandomEscape.lean) leaves positive support on which intersections with the old members are genuinely finite.
+- [Measurable event requirements](../InfinitaryCombinatorics/MAD/RandomRequirements.lean) give ordinary maximality as well as random preservation. The [recursion](../InfinitaryCombinatorics/MAD/RandomMillerRecursion.lean) uses one fixed Miller labeling. The proof works directly with the library’s random algebra, not a substituted fair product or a forcing iteration.
 
 ### Vietoris hyperspaces of nonempty closed sets
 
