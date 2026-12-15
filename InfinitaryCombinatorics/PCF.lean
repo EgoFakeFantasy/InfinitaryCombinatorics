@@ -243,6 +243,17 @@ import InfinitaryCombinatorics.PCF.SlabPseudopower
 import InfinitaryCombinatorics.PCF.RawSlab
 import InfinitaryCombinatorics.PCF.SlabGap
 import InfinitaryCombinatorics.PCF.SlabClub
+import InfinitaryCombinatorics.PCF.TerminalCutLaw
+import InfinitaryCombinatorics.PCF.FiniteBandTest
+import InfinitaryCombinatorics.PCF.CutWindow
+import InfinitaryCombinatorics.PCF.UpperBarrier
+import InfinitaryCombinatorics.PCF.CutHeightLaw
+import InfinitaryCombinatorics.PCF.BarrierLadder
+import InfinitaryCombinatorics.PCF.BarrierValues
+import InfinitaryCombinatorics.PCF.BarrierTurn
+import InfinitaryCombinatorics.PCF.BarrierTrace
+import InfinitaryCombinatorics.PCF.TerminalStair
+import InfinitaryCombinatorics.PCF.TerminalStairClub
 import InfinitaryCombinatorics.PCF.GammaInaccessibility
 import InfinitaryCombinatorics.PCF.StrictCovPP
 import InfinitaryCombinatorics.PCF.StrictCoverSpectrum

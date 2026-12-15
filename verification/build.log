@@ -1,4 +1,4 @@
-ℹ [3665/3743] Replayed Formalizations.A1.Check
+ℹ [3652/3739] Replayed Formalizations.A1.Check
 info: Formalizations/A1/Check.lean:91:0: 'InfinitaryCombinatorics.Formalizations.A1.cantorPair_closedForm' depends on axioms: [propext, Quot.sound]
 info: Formalizations/A1/Check.lean:92:0: 'InfinitaryCombinatorics.Formalizations.A1.countable_convex_partition' depends on axioms: [propext,
  Classical.choice,
@@ -19,16 +19,17 @@ info: Formalizations/A1/Check.lean:97:0: 'InfinitaryCombinatorics.Formalizations
 info: Formalizations/A1/Check.lean:98:0: 'InfinitaryCombinatorics.Formalizations.A1.KA_implies_KAomegaOne' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-✔ [3724/3747] Built InfinitaryCombinatorics.PCF.HeightSlab (1.5s)
-✔ [3726/3747] Built InfinitaryCombinatorics.PCF.SlabLaw (1.5s)
-✔ [3729/3747] Built InfinitaryCombinatorics.PCF.SlabAscent (1.4s)
-✔ [3732/3748] Built InfinitaryCombinatorics.PCF.SlabCapture (1.4s)
-✔ [3734/3748] Built InfinitaryCombinatorics.PCF.SlabWidth (1.6s)
-✔ [3737/3748] Built InfinitaryCombinatorics.PCF.SlabCut (1.3s)
-✔ [3739/3749] Built InfinitaryCombinatorics.PCF.SlabPseudopower (1.3s)
-✔ [3741/3749] Built InfinitaryCombinatorics.PCF.RawSlab (1.4s)
-✔ [3744/3749] Built InfinitaryCombinatorics.PCF.SlabGap (1.4s)
-✔ [3745/3755] Built InfinitaryCombinatorics.PCF.SlabClub (1.3s)
-✔ [3746/3757] Built InfinitaryCombinatorics.PCF (1.1s)
-✔ [3749/3790] Built InfinitaryCombinatorics (2.2s)
-Build completed successfully (3790 jobs).
+✔ [3750/3770] Built InfinitaryCombinatorics.PCF.TerminalCutLaw (1.6s)
+✔ [3753/3770] Built InfinitaryCombinatorics.PCF.FiniteBandTest (1.4s)
+✔ [3756/3770] Built InfinitaryCombinatorics.PCF.CutWindow (1.4s)
+✔ [3758/3770] Built InfinitaryCombinatorics.PCF.UpperBarrier (1.3s)
+✔ [3760/3770] Built InfinitaryCombinatorics.PCF.CutHeightLaw (1.3s)
+✔ [3761/3771] Built InfinitaryCombinatorics.PCF.BarrierLadder (1.3s)
+✔ [3762/3772] Built InfinitaryCombinatorics.PCF.BarrierValues (1.4s)
+✔ [3764/3772] Built InfinitaryCombinatorics.PCF.BarrierTurn (1.3s)
+✔ [3766/3784] Built InfinitaryCombinatorics.PCF.BarrierTrace (1.4s)
+✔ [3767/3784] Built InfinitaryCombinatorics.PCF.TerminalStair (1.4s)
+✔ [3769/3790] Built InfinitaryCombinatorics.PCF.TerminalStairClub (1.7s)
+✔ [3771/3790] Built InfinitaryCombinatorics.PCF (1.1s)
+✔ [3775/3801] Built InfinitaryCombinatorics (2.3s)
+Build completed successfully (3801 jobs).
