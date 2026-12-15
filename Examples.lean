@@ -2860,6 +2860,29 @@ example (hs : SinglePacketGraph k F p W H τ g)
 
 end SinglePacketExample
 
+section StrictPacketExample
+open PCF PcfProject
+universe w
+variable {I : Type w} {k : I → Cardinal.{w}} {τ : Cardinal.{w}}
+  {C : Set I} {B : Cardinal.{w} → Set (I × ℕ)}
+  {F : ℕ → Set I} {p : I → ℕ → I} {U : PcfProject.Ideal I}
+
+/-- Prescribe heights bigger than any given lower barrier on every
+rank, and keep all products over a single selected ultrafilter. -/
+example (h : FinitePacketMap k C τ B F p)
+    (hk : ∀ i, ℵ₀ ≤ k i) (hp : ∀ i, #I < k i)
+    (hw : ∀ i, pseudopower (omegaStep (k i)) = Order.succ (omegaStep (k i)))
+    (hB : JechSystem (rowArray k) B) (hu : U.IsUltrafilterDual) (hc : U.Eventually C)
+    (ht : HasTrueCofinality (frame (fun i => Order.succ (omegaStep (k i))) U) (length τ))
+    (hn : τ ∉ range (fun i => Order.succ (omegaStep (k i))))
+    {Z : Set I} (hz : U.Eventually Z) (d : I → ℕ) (hd : Set.InjOn d Z) (f : ℕ → ℕ) :
+    ∃ (g : ℕ → ℕ) (W : PcfProject.Ideal I), StrictMono g ∧ (∀ n, f n < g n) ∧
+      W.Eventually (C ∩ Z : Set I) ∧ SinglePacketGraph k F p W (fun i => Ioi (f (d i))) τ (g ∘ d) :=
+  h.strict_graph hk hp hw hB hu hc ht hn hz d hd (fun n => Ioi (f n))
+    (fun n m => ⟨max (f n+1) m,Nat.lt_of_succ_le (le_max_left (f n+1) m),le_max_right _ _⟩)
+
+end StrictPacketExample
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w

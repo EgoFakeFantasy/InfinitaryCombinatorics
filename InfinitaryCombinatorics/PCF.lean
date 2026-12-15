@@ -184,6 +184,12 @@ import InfinitaryCombinatorics.PCF.SingleGraphLimit
 import InfinitaryCombinatorics.PCF.GraphGeneratorTransfer
 import InfinitaryCombinatorics.PCF.SinglePacketGraph
 import InfinitaryCombinatorics.PCF.SingleGraphClub
+import InfinitaryCombinatorics.PCF.StrictHeightPad
+import InfinitaryCombinatorics.PCF.StrictHeightRefinement
+import InfinitaryCombinatorics.PCF.StrictGraphLimit
+import InfinitaryCombinatorics.PCF.StrictPacketGraph
+import InfinitaryCombinatorics.PCF.StrictHeightPullback
+import InfinitaryCombinatorics.PCF.StrictGraphClub
 import InfinitaryCombinatorics.PCF.GammaInaccessibility
 import InfinitaryCombinatorics.PCF.StrictCovPP
 import InfinitaryCombinatorics.PCF.StrictCoverSpectrum
