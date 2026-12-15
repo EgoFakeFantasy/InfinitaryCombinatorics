@@ -377,6 +377,14 @@ import InfinitaryCombinatorics.PCF.PeakHeightLimit
 import InfinitaryCombinatorics.PCF.PeakFrechetRectangle
 import InfinitaryCombinatorics.PCF.PeakReceiverLocation
 import InfinitaryCombinatorics.PCF.FixedRowRectangle
+import InfinitaryCombinatorics.PCF.PeakOrderBands
+import InfinitaryCombinatorics.PCF.PeakCutInterpolation
+import InfinitaryCombinatorics.PCF.PeakBandCoface
+import InfinitaryCombinatorics.PCF.PeakBandSandwich
+import InfinitaryCombinatorics.PCF.UniformPeakAvoidance
+import InfinitaryCombinatorics.PCF.PeakMeshReadout
+import InfinitaryCombinatorics.PCF.PeakMeshHorizontal
+import InfinitaryCombinatorics.PCF.PeakMeshExtension
 import InfinitaryCombinatorics.PCF.ClubDefectSquare
 import InfinitaryCombinatorics.PCF.TerminalPanel
 import InfinitaryCombinatorics.PCF.TerminalFlatten
