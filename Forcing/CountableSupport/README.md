@@ -5,6 +5,15 @@ The model may have nonstandard natural numbers. The iteration, cofinalities, nam
 
 [入口模块](CountableSupport.lean) 在任意 ZFC 模型中直接使用 YesMetaZFC 的内部力迫。允许模型具有非标准自然数。迭代、共尾数、名称及可数覆盖均在对应模型内部解释。
 
+## Miller results · Miller 结果
+
+| Theorem · 定理 | Scope and conclusion · 范围与结论 |
+| --- | --- |
+| [`Values.miller_preserves_splitting`](MillerArbitraryGround.lean) | Every internal length, no CH. Each ground ω-splitting family remains ω-splitting. 任意内部长度，无需 CH，保持每个地模型 ω-分裂族。 |
+| [`Miller.omega_two_exact`](MillerOmegaTwoExact.lean) | CH ground, countable support, length ω₂. **𝔟 = 𝔰 = 𝔯 = ℵ₁ < 𝔡 = 𝔠 = ℵ₂**. 地模型满足 CH，迭代长度为地模型的 ω₂。两侧均有上下界。 |
+| [`Values.derives_millerSplittingForced` and `Values.derives_millerValuesForced`](MillerDerivations.lean) | ZFC derives both forcing assertions in the membership language. 在成员关系语言中，ZFC 可推导上述两个力迫断言。 |
+| [`Values.miller_values_consistent`](MillerSentence.lean) | A model of ZFC with the joint values. 构造满足联合取值句的 ZFC 模型并得到一致性。 |
+
 ## Using the theorems · 使用方法
 
 * [NamedStep](NamedStep.lean) takes a formula for the names of a factor's carrier, order and top. Prove existence, uniqueness of the three codes, and the forced preorder, top and properness assertions. The theorem `rules` constructs the two rule proofs required by YesMetaZFC. It uses `row_system_successor_l` for the actual two-step order.
@@ -265,11 +274,11 @@ Under ground CH, `Miller.prefix_values` proves 𝔟 = 𝔰 = 𝔯 = 𝔡 = 𝔠 
 
 [CheckedTable](CheckedTable.lean) uses YesMetaZFC’s forcing translation and truth lemma for a fixed two-parameter formula. [CheckedInduction](CheckedInduction.lean) reads the ground table of forcing decisions against the final generic. Separation in the final extension then supports ordinal induction over all earlier rows, including externally ill-founded systems. [CheckedZero](CheckedZero.lean) applies the upstream trivial-forcing isomorphism at zero.
 
-[CheckedIteration](CheckedIteration.lean) proves preservation of the original ω-splitting family and P-point base at every internally finite Miller cut without CH. For arbitrary lengths, the induction discharges zero, successor and all limits where countable subsets are bounded. [MillerIterationValues](MillerIterationValues.lean) combines this with CH at the ground and the long-model cardinal calculation. **Conditional** `Miller.values_of_countable_steps` still needs two proofs at limits of cofinality ω below ω₂. One old splitter must handle every row of each new sequence, and a member of the old base must decide each new real. Both steps may assume preservation at every strict prefix of the given generic.
+[CheckedIteration](CheckedIteration.lean) proves preservation of the original ω-splitting family and P-point base at every internally finite Miller cut without CH. For arbitrary lengths, the induction discharges zero, successor and all limits where countable subsets are bounded. [MillerIterationValues](MillerIterationValues.lean) combines this with CH at the ground and the long-model cardinal calculation. The conditional criterion `Miller.values_of_countable_steps` isolates two obligations at limits of cofinality ω below ω₂. One old splitter must handle every row of each new sequence, and a member of the old base must decide each new real. Both steps may assume preservation at every strict prefix of the given generic.
 
 [CheckedTable](CheckedTable.lean) 对固定的双参数公式复用 YesMetaZFC 的力迫翻译和真值引理。[CheckedInduction](CheckedInduction.lean) 用最终泛型滤子读取地模型里的力迫判定表，在最终扩张中通过分离实现对较早阶段的序数归纳，允许迭代在外部看来非良基。[CheckedZero](CheckedZero.lean) 在零阶段调用上游平凡力迫同构。
 
-[CheckedIteration](CheckedIteration.lean) 在不假定 CH 的条件下证明，任意内部有限长的 Miller 前缀保持原来的 ω-分裂族和 P 点基。一般长度的归纳已处理零、后继及所有可数子集有界的极限。[MillerIterationValues](MillerIterationValues.lean) 将其与地模型 CH 和长迭代基数计算结合。**条件性结论** `Miller.values_of_countable_steps` 仍需证明 ω₂ 以下共尾性为 ω 的极限处的两项性质。每个新序列的所有行都要由同一个旧分裂集分裂，每个新实数都要被旧基的一个成员判定。两项都可使用给定泛型的每个严格前缀上的保持性。
+[CheckedIteration](CheckedIteration.lean) 在不假定 CH 的条件下证明，任意内部有限长的 Miller 前缀保持原来的 ω-分裂族和 P 点基。一般长度的归纳已处理零、后继及所有可数子集有界的极限。[MillerIterationValues](MillerIterationValues.lean) 将其与地模型 CH 和长迭代基数计算结合。条件判据 `Miller.values_of_countable_steps` 将问题归约到 ω₂ 以下共尾性为 ω 的极限处的两项性质。每个新序列的所有行都要由同一个旧分裂集分裂，每个新实数都要被旧基的一个成员判定。两项都可使用给定泛型的每个严格前缀上的保持性。
 
 ## P-point diagonalization at master conditions / 主条件下的 P 点对角化
 
@@ -315,11 +324,11 @@ Under ground CH, `Miller.prefix_values` proves 𝔟 = 𝔰 = 𝔯 = 𝔡 = 𝔠 
 
 [UniformMoves](UniformMoves.lean) fixes N and X before the pair of cuts, master condition and generic. The ground model is externally countable. On a stable tail, start with a condition in N below the chosen strengthening, and assume every finite request for X is realizable in the earlier quotient. If the original base survives there, the two output conditions belong to N. The terminal condition decides the requested initial segment. Every next generic containing the second condition in which the base survives retains finite realizability for X.
 
-[HullTables](HullTables.lean) chooses the continuation tables in the ground. [HullWitness](HullWitness.lean) uses YesMetaZFC’s maximum principle. [HullAdvance](HullAdvance.lean) uses it twice, first for a diagonal witness and then for an answer to a bounded request. [HullFinite](HullFinite.lean) includes every internally bounded subset, even for nonstandard ω. [HullDecode](HullDecode.lean) applies the ground trace to the pair of conditions. A full limit proof must also initialize and recursively construct a coherent thread and fuse it. The ω-splitting argument is separate.
+[HullTables](HullTables.lean) chooses the continuation tables in the ground. [HullWitness](HullWitness.lean) uses YesMetaZFC’s maximum principle. [HullAdvance](HullAdvance.lean) uses it twice, first for a diagonal witness and then for an answer to a bounded request. [HullFinite](HullFinite.lean) includes every internally bounded subset, even for nonstandard ω. [HullDecode](HullDecode.lean) applies the ground trace to the pair of conditions. The initialization, recursion and fusion are developed below, with a separate argument for ω-splitting.
 
 [UniformMoves](UniformMoves.lean) 在选择两个阶段、主条件和泛型之前固定 N 和 X，地模型要求外部可数。在已稳定的尾段，取 N 中位于指定加强条件之下的条件，假定 X 的每个有限请求在较早的商力迫中都可实现。若该阶段仍保持原基，得到的两个条件均属于 N。终端条件决定要求的初段。下一阶段中包含第二个条件且保持原基的任意泛型，仍使 X 的有限请求可实现。
 
-[HullTables](HullTables.lean) 在地模型中统一选择延续表。[HullWitness](HullWitness.lean) 使用 YesMetaZFC 的最大值原理。[HullAdvance](HullAdvance.lean) 先选对角见证，再选有界请求的答案。[HullFinite](HullFinite.lean) 包括所有内部有界子集，允许非标准 ω。[HullDecode](HullDecode.lean) 用地模型迹定理处理条件对。完整极限证明还需初始化、递归构造相容序列并融合。ω-splitting 另需保持证明。
+[HullTables](HullTables.lean) 在地模型中统一选择延续表。[HullWitness](HullWitness.lean) 使用 YesMetaZFC 的最大值原理。[HullAdvance](HullAdvance.lean) 先选对角见证，再选有界请求的答案。[HullFinite](HullFinite.lean) 包括所有内部有界子集，允许非标准 ω。[HullDecode](HullDecode.lean) 用地模型迹定理处理条件对。下文给出初始化、递归和融合证明，并单独处理 ω-分裂保持。
 
 ### Request fusion at countable cofinality / 可数共尾极限处的融合
 
@@ -337,11 +346,11 @@ Under ground CH, `Miller.prefix_values` proves 𝔟 = 𝔰 = 𝔯 = 𝔡 = 𝔠 
 
 ### Splitting over lifted hulls / 提升子模型中的分裂性
 
-[SplitPreservation](SplitPreservation.lean) proves a countable-cofinality limit theorem for externally countable grounds. Its hypothesis `SplitPrefixes` asks for master extensions that preserve a given splitter of the infinite reals in the lifted hull, on intervals **strictly below** the limit. It allows a countable set of parameters to be specified before the hull and the splitter. Proving this interval property for the Miller iteration remains a separate obligation.
+[SplitPreservation](SplitPreservation.lean) proves a countable-cofinality limit theorem for externally countable grounds. Its hypothesis `SplitPrefixes` asks for master extensions that preserve a given splitter of the infinite reals in the lifted hull, on intervals **strictly below** the limit. It allows a countable set of parameters to be specified before the hull and the splitter. The proof in [MillerTrace](MillerTrace.lean) instead uses dense requests on the trace, avoiding this stronger hypothesis.
 
 [UniformSplit](UniformSplit.lean) chooses a single old splitter. [SplitOptions](SplitOptions.lean) and [SplitColours](SplitColours.lean) put unbounded sets of possible positions in the lifted hull and recover active witnesses in the ground hull. [SplitAdvance](SplitAdvance.lean) chooses the second colour below the first witness. [QuotientSelection](QuotientSelection.lean) uses the maximum principle for a request outside the hull. [QuotientStep](QuotientStep.lean) projects the chosen name. [SplitMaster](SplitMaster.lean) internalizes preservation using the canonical hull name. [SplitStart](SplitStart.lean) starts the recursion at the first cut, and [SplitThread](SplitThread.lean) constructs the invariant required by request fusion.
 
-[SplitPreservation](SplitPreservation.lean) 证明外部可数地模型上的可数共尾极限保持判据。前提 `SplitPrefixes` 要求在端点**严格低于极限**的区间上，主加强能保持给定集合对提升子模型中所有无限实数的分裂性。可在选择子模型和分裂集之前指定可数个参数。Miller 迭代满足这项区间性质仍待证明。
+[SplitPreservation](SplitPreservation.lean) 证明外部可数地模型上的可数共尾极限保持判据。前提 `SplitPrefixes` 要求在端点**严格低于极限**的区间上，主加强能保持给定集合对提升子模型中所有无限实数的分裂性。可在选择子模型和分裂集之前指定可数个参数。[MillerTrace](MillerTrace.lean) 通过迹上的稠密请求证明保持性，无需该较强前提。
 
 [UniformSplit](UniformSplit.lean) 选出统一的旧分裂集。[SplitOptions](SplitOptions.lean) 与 [SplitColours](SplitColours.lean) 将可选位置的无界集放入提升子模型，再在原子模型中取得商条件见证。[SplitAdvance](SplitAdvance.lean) 在第一种颜色的见证之下选第二种颜色。[QuotientSelection](QuotientSelection.lean) 对子模型外的请求使用最大值原理。[QuotientStep](QuotientStep.lean) 投影所选名称。[SplitMaster](SplitMaster.lean) 利用提升子模型的标准名称将保持性质内部化。[SplitStart](SplitStart.lean) 在第一个阶段建立初态，[SplitThread](SplitThread.lean) 构造请求融合所用的递归不变量。
 
@@ -349,21 +358,21 @@ Under ground CH, `Miller.prefix_values` proves 𝔟 = 𝔰 = 𝔯 = 𝔡 = 𝔠 
 
 [MillerAllBases](MillerAllBases.lean) proves `Miller.pbase_all` for an externally countable ZFC ground and every internal row of the countable-support Miller iteration. [AllGenerics](AllGenerics.lean) performs induction on the forcing decision at the greatest condition. This supplies the preservation hypothesis for **every** generic of each strict prefix. [BasePreservation](BasePreservation.lean) chooses a cofinal sequence starting above the stabilization cut. [BaseThread](BaseThread.lean) keeps one ground X through the internal recursion. [BaseCommit](BaseCommit.lean) splices the new prefix into the terminal condition, keeping earlier decisions and the possibility of future ones.
 
-Under ground CH and at the ground second uncountable cardinal, [MillerReapingValues](MillerReapingValues.lean) proves **b = r = ℵ₁ and d = c = ℵ₂** in the extension. This calculation uses no splitting hypothesis. It is a theorem about the internal generic extension, with both Hartogs successors identified. The value of s requires a separate argument.
+Under ground CH and at the ground second uncountable cardinal, [MillerReapingValues](MillerReapingValues.lean) proves **b = r = ℵ₁ and d = c = ℵ₂** in the extension. This calculation uses no splitting hypothesis. It is a theorem about the internal generic extension, with both Hartogs successors identified. The splitting argument below completes the calculation.
 
 [MillerAllBases](MillerAllBases.lean) 的 `Miller.pbase_all` 对外部可数的 ZFC 地模型和可数支撑 Miller 迭代的任意内部阶段证明 P 点基的保持。[AllGenerics](AllGenerics.lean) 在地模型中对最大条件的力迫判断归纳，覆盖每个严格前缀的**所有**泛型。[BasePreservation](BasePreservation.lean) 选取从稳定阶段之后开始的共尾序列。[BaseThread](BaseThread.lean) 在内部递归中固定同一个地模型集合 X。[BaseCommit](BaseCommit.lean) 把新前缀拼入终端条件，保留已有决定和后续请求的可实现性。
 
-在地模型满足 CH、迭代长度取地模型的 ℵ₂ 时，[MillerReapingValues](MillerReapingValues.lean) 在内部泛型扩张中证明 **𝔟 = 𝔯 = ℵ₁，𝔡 = 𝔠 = ℵ₂**，同时识别两个 Hartogs 后继。该计算不依赖分裂保持。𝔰 的取值仍需单独证明。
+在地模型满足 CH、迭代长度取地模型的 ℵ₂ 时，[MillerReapingValues](MillerReapingValues.lean) 在内部泛型扩张中证明 **𝔟 = 𝔯 = ℵ₁，𝔡 = 𝔠 = ℵ₂**，同时识别两个 Hartogs 后继。该计算不依赖分裂保持。下文通过 ω-分裂保持补齐 𝔰 的取值。
 
 ### Dense requests on a countable trace / 可数迹上的稠密请求
 
 [TraceRequests](TraceRequests.lean) considers requests in an outer countable elementary submodel W, dense on the conditions in N. Both N and its elements belong to W. [TraceProject](TraceProject.lean) proves that after restricting each request to N, projection to a prefix preserves this density. [TraceSchedule](TraceSchedule.lean) schedules the requests internally.
 
-[TraceLimit](TraceLimit.lean) starts at the given left endpoint and fuses at sup(N ∩ γ), which can be strictly below γ. The comparison with the original quotient name uses YesMetaZFC’s `row_pr_total_l`. [TraceInduction](TraceInduction.lean) extends the adjacent-step property to arbitrary internal intervals. [TracePreservation](TracePreservation.lean) reduces ω-splitting preservation for a specified ground family to **adjacent** trace preservation. Its hypothesis `TraceSuccessors` still requires an application to the actual forcing at successors.
+[TraceLimit](TraceLimit.lean) starts at the given left endpoint and fuses at sup(N ∩ γ), which can be strictly below γ. The comparison with the original quotient name uses YesMetaZFC’s `row_pr_total_l`. [TraceInduction](TraceInduction.lean) extends the adjacent-step property to arbitrary internal intervals. [TracePreservation](TracePreservation.lean) reduces ω-splitting preservation for a specified ground family to **adjacent** trace preservation. The variant `split_of_lifted_trace` passes the actual prepared lift to the successor proof.
 
 [TraceRequests](TraceRequests.lean) 处理外层可数初等子模型 W 中的请求，只要求它们在 N 中的条件上稠密。N 本身及其元素都属于 W。[TraceProject](TraceProject.lean) 证明先将请求限制到 N 再投影到前缀仍保持这种稠密性。[TraceSchedule](TraceSchedule.lean) 在模型内枚举这些请求。
 
-[TraceLimit](TraceLimit.lean) 从指定左端点出发，在可能严格小于 γ 的 sup(N ∩ γ) 处融合，利用 YesMetaZFC 的 `row_pr_total_l` 与原商名称比较。[TraceInduction](TraceInduction.lean) 把相邻阶段的性质传递到任意内部区间。[TracePreservation](TracePreservation.lean) 将指定地模型族的 ω-分裂保持归约到**相邻后继步**的迹保持。应用时仍需对具体后继力迫证明 `TraceSuccessors`。
+[TraceLimit](TraceLimit.lean) 从指定左端点出发，在可能严格小于 γ 的 sup(N ∩ γ) 处融合，利用 YesMetaZFC 的 `row_pr_total_l` 与原商名称比较。[TraceInduction](TraceInduction.lean) 把相邻阶段的性质传递到任意内部区间。[TracePreservation](TracePreservation.lean) 将指定地模型族的 ω-分裂保持归约到**相邻后继步**的迹保持。其中 `split_of_lifted_trace` 将准备阶段给出的提升传给后继步。
 
 
 ### Miller successor fusion / Miller 后继步融合
@@ -371,3 +380,14 @@ Under ground CH and at the ground second uncountable cardinal, [MillerReapingVal
 [TraceSuccessor](TraceSuccessor.lean) proves `miller_trace_successor` for the actual two-step representation of a Miller successor, assuming the indicated parameters belong to the hull and using YesMetaZFC’s lift. [TraceNames](TraceNames.lean) evaluates a single name for the projected requests. [TraceDenseStep](TraceDenseStep.lean) shows that these are dense on the lifted hull. [TraceGuideFusion](TraceGuideFusion.lean) narrows trees inside that hull before meeting each request. [TraceBack](TraceBack.lean) uses the two-step common extension to recover compatibility in the ground iteration. The prefix stays fixed even for a mixed quotient name.
 
 [TraceSuccessor](TraceSuccessor.lean) 对实际 Miller 后继步的二步表示证明了 `miller_trace_successor`，使用指定参数属于子模型的条件及 YesMetaZFC 的提升定理。[TraceNames](TraceNames.lean) 用一个名称读出所有投影请求。[TraceDenseStep](TraceDenseStep.lean) 证明请求在提升后的子模型中稠密。[TraceGuideFusion](TraceGuideFusion.lean) 在子模型内先收窄树再满足各项请求。[TraceBack](TraceBack.lean) 用二步力迫的共同加强证明原迭代中的相容性。即使商条件由混合名称给出，前缀仍完全不变。
+
+
+### Arbitrary-length Miller preservation and exact values / 任意长度的 Miller 保持与精确取值
+
+[MillerTraceData](MillerTraceData.lean) selects one table of actual two-step presentations. [MillerTraceSeed](MillerTraceSeed.lean) puts that table and the check name of ω into the hull before the splitter is chosen. [MillerTrace](MillerTrace.lean) then proves preservation for every internal length over an externally countable ground, including zero and limits of countable cofinality. For each new sequence of infinite subsets of ω, one member of the original family splits all rows. CH enters [MillerFullValues](MillerFullValues.lean) to bound the size of the checked ground power set of ω. The lower bound for 𝔰 uses the countable unsplitting theorem.
+
+[MillerTraceData](MillerTraceData.lean) 统一选取实际二步表示。[MillerTraceSeed](MillerTraceSeed.lean) 在选取分裂集之前，先把表示表与 ω 的检查名称放入初等子模型。[MillerTrace](MillerTrace.lean) 对外部可数的地模型证明任意内部长度的保持，包括零阶段与可数共尾极限。对每个新出现的无限子集序列，原族中有同一个集合分裂全部行。[MillerFullValues](MillerFullValues.lean) 用 CH 控制地模型 ω 的幂集在扩张中的检查像大小。𝔰 的下界来自可数族不能成为分裂族的定理。
+
+[MillerSentence](MillerSentence.lean) constructs a model and proves `Consistent (withSentence millerValues)`. [MillerForcingSentence](MillerForcingSentence.lean) expresses the two forcing assertions with YesMetaZFC’s internal countable-support history. [MillerDerivations](MillerDerivations.lean) reflects closed ground sentences to countable models and applies completeness. [MillerArbitraryGround](MillerArbitraryGround.lean) uses soundness and forcing truth to remove external countability. [MillerOmegaTwoExact](MillerOmegaTwoExact.lean) identifies both Hartogs successors under the same check map.
+
+[MillerSentence](MillerSentence.lean) 构造模型并证明联合取值句与 ZFC 相容。[MillerForcingSentence](MillerForcingSentence.lean) 用 YesMetaZFC 的内部可数支撑迭代历史表达两条力迫断言。[MillerDerivations](MillerDerivations.lean) 将地模型中的闭句反射到可数模型，再应用完备性。[MillerArbitraryGround](MillerArbitraryGround.lean) 通过可靠性和力迫真值定理去掉外部可数性。[MillerOmegaTwoExact](MillerOmegaTwoExact.lean) 用同一个检查映射识别两个 Hartogs 后继。
