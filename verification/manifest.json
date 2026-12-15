@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-12-15T08:44:35.7680363Z",
+  "checked_at_utc": "2026-12-15T08:56:13.4568289Z",
   "lean_toolchain": "leanprover/lean4:v4.30.0",
   "mathlib_revision": "c5ea00351c28e24afc9f0f84379aa41082b1188f",
   "build": "passed",
@@ -7,9 +7,9 @@
   "unfolded_R0_statements": "passed",
   "formalization_statements": "passed",
   "axiom_audit": "passed",
-  "declarations": 8898,
-  "theorem_constants": 6502,
-  "library_modules": 702,
+  "declarations": 8906,
+  "theorem_constants": 6507,
+  "library_modules": 704,
   "permitted_axioms": [
     "propext",
     "Classical.choice",
@@ -19,11 +19,11 @@
   "whitespace_scan": "passed",
   "module_coverage": "passed",
   "base_import_isolation": "passed",
-  "base_modules": 625,
+  "base_modules": 627,
   "R0_snapshot_hashes": "unchanged",
   "source_hashes": [
     {
-      "sha256": "19c06e39c2a99ef37674c07b7542b663fead3a73439058910f374a1e3f78897a",
+      "sha256": "1a799b73e1a1cf4aa480c8f8da2a5ce5e5d5dca288625b305b07d7a73cbafdb9",
       "path": "Audit.lean"
     },
     {
@@ -31,7 +31,7 @@
       "path": "CheckFormalizations.lean"
     },
     {
-      "sha256": "8a9405965ce8c5a927558dc27a77cbbc49441caa203b4fa823af747295574d80",
+      "sha256": "2a65b5b10a15e506a0b65a5cffb6ae174f2f7899b2b1a506c348504107b2fe0c",
       "path": "Examples.lean"
     },
     {
@@ -1699,7 +1699,7 @@
       "path": "InfinitaryCombinatorics/Partitions/Sparse.lean"
     },
     {
-      "sha256": "46a8d240d4893dbe1360f53deb2f94c21993a7d36f6b5a36c7d79dbac3f8ae93",
+      "sha256": "bc5d1d2af05a3b8e8d7b00c4c95c671778befea9b81bff8d19cdc96e6bb5ef0d",
       "path": "InfinitaryCombinatorics/PCF.lean"
     },
     {
@@ -1921,6 +1921,10 @@
     {
       "sha256": "6b7aa9b5d02e51580a79db5141b0b5971a48c65d5594449fc5718f615020ed9f",
       "path": "InfinitaryCombinatorics/PCF/FiniteRowPackets.lean"
+    },
+    {
+      "sha256": "98a325d70e656587d8b23c3c914ca9a46c4854e262a0b7c27d837abf30075d04",
+      "path": "InfinitaryCombinatorics/PCF/FiniteRowUltras.lean"
     },
     {
       "sha256": "96490b26218ac3e7bcd9732fe7c64c8de72e70dfcf7fdc8ea34b42487dd29f8e",
@@ -2185,6 +2189,10 @@
     {
       "sha256": "040587f927ceeae172f54b4c70124c896c6b2a2596c5074fd83f8dc4fb9b27fa",
       "path": "InfinitaryCombinatorics/PCF/PacketClub.lean"
+    },
+    {
+      "sha256": "8b48447555fac3486a69901049e755919f15af8a1a04e1277c46dde69def4acd",
+      "path": "InfinitaryCombinatorics/PCF/PacketCriterion.lean"
     },
     {
       "sha256": "cfe3025e7544db607a446b05a8145ab5858fdcb7566f5845391d2dc6376d8904",

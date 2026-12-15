@@ -134,6 +134,8 @@ import InfinitaryCombinatorics.PCF.PacketReflection
 import InfinitaryCombinatorics.PCF.PacketClub
 import InfinitaryCombinatorics.PCF.UpperCutTransfer
 import InfinitaryCombinatorics.PCF.TwoBlockClub
+import InfinitaryCombinatorics.PCF.FiniteRowUltras
+import InfinitaryCombinatorics.PCF.PacketCriterion
 import InfinitaryCombinatorics.PCF.GammaInaccessibility
 import InfinitaryCombinatorics.PCF.StrictCovPP
 import InfinitaryCombinatorics.PCF.StrictCoverSpectrum

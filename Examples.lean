@@ -2491,6 +2491,20 @@ example {μ δ : Cardinal.{w}} {k : Point δ → Cardinal.{w}}
 
 end TwoBlockClubExample
 
+section PacketCriterionExample
+open PCF PcfProject
+universe w
+
+/-- A jump at an arbitrary cut cannot be cured by changing the
+generator construction before treating that row. -/
+example {I : Type w} [LinearOrder I] {k : I → Cardinal.{w}}
+    {C : Set I} {i : I} {n : ℕ}
+    (hk : ∀ j, ℵ₀ ≤ k j) (hp : ∀ j, #I < k j) (h : RowEscape k C i n) :
+    ∀ B, JechSystem (rowArray k) B → ∀ ε < i, ∀ r, ¬ RowPacket k B C i n ε r :=
+  fun _ hB _ hε _ hR => hR.no_escape hε hk hp hB h
+
+end PacketCriterionExample
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w
