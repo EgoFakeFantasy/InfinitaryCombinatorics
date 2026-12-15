@@ -173,6 +173,11 @@ import InfinitaryCombinatorics.PCF.SelectorEscape
 import InfinitaryCombinatorics.PCF.CountableCoupling
 import InfinitaryCombinatorics.PCF.GraphPacket
 import InfinitaryCombinatorics.PCF.CoupledPacketClub
+import InfinitaryCombinatorics.PCF.GraphLocalization
+import InfinitaryCombinatorics.PCF.GraphSum
+import InfinitaryCombinatorics.PCF.PacketGraphSum
+import InfinitaryCombinatorics.PCF.PacketGraphWindow
+import InfinitaryCombinatorics.PCF.PacketGraphClub
 import InfinitaryCombinatorics.PCF.GammaInaccessibility
 import InfinitaryCombinatorics.PCF.StrictCovPP
 import InfinitaryCombinatorics.PCF.StrictCoverSpectrum
