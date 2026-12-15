@@ -59,7 +59,7 @@ theorem ShelahSteprans.small_finite (h : ShelahSteprans J) {s : Set X} (hs : s.F
 theorem FinPositive.avoid (h : FinPositive J A) {b : Set X} (hb : J.Small (· ∈ b)) :
     FinPositive J {s ∈ A | Disjoint s b} := by
   refine ⟨fun _ hs => h.1 _ hs.1, fun t ht => ?_⟩
-  obtain ⟨s,hs,hd⟩ := h.2 _ (J.union_small hb ht)
+  obtain ⟨s,hs,hd⟩ := h.2 (b ∪ t) (J.union_small hb ht)
   exact ⟨s,⟨hs,hd.mono_right subset_union_left⟩,hd.mono_right subset_union_right⟩
 
 variable [Countable X]

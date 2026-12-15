@@ -30,7 +30,7 @@ theorem unique {k i j} (a : k ∈ d.row i) (b : k ∈ d.row j) : i = j := by
   · exact e
   exact (lt_irrefl _ (d.sep l _ b _ a)).elim
 
-theorem rb : RudinBlass I (J.localize (⋃ i, d.row i : Set ℕ)) := by
+theorem rb : RudinBlass I (J.localize (· ∈ ⋃ i, d.row i)) := by
   classical
   let f (k : ℕ) := if h : k ∈ ⋃ i, d.row i then (mem_iUnion.mp h).choose else k
   have label (k i) (m : k ∈ d.row i) : f k = i := by

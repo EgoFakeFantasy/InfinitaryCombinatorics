@@ -45,7 +45,7 @@ theorem full_support {Z : Set Trials} (hz : trialLaw Z = 0) :
   have eq : ν (V ∩ ν.support) = ν V := by
     apply measure_congr
     filter_upwards [Measure.support_mem_ae (μ := ν)] with z hz
-    exact propext ⟨fun h => h.1,fun h => ⟨h,hz⟩⟩
+    exact ⟨fun h => h.1,fun h => ⟨h,hz⟩⟩
   rw [← eq] at hvpos
   refine hvpos.trans_le (le_trans (Measure.restrict_le_self _)
     (measure_mono ?_))

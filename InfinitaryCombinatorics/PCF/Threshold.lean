@@ -29,7 +29,7 @@ theorem cofBelow_iff {J : Ideal I} {μ : Cardinal.{u}}
 /-- J below κ: every ultrafilter concentrating on the set has reduced-product
 cofinality strictly below κ. -/
 def belowIdeal (κ : Cardinal.{u}) : Ideal I where
-  Small s := ∀ J : Ideal I, J.IsUltrafilterDual → ¬ J.Small s → CofBelow a J κ
+  Small s := ∀ J : Ideal I, J.IsUltrafilterDual → ¬ J.Small (· ∈ s) → CofBelow a J κ
   empty_small := fun J _ hn => (hn J.empty_small).elim
   subset_small h hsub J hu hn := h J hu (fun hs => hn (J.subset_small hs hsub))
   union_small := by
@@ -57,7 +57,7 @@ theorem threshold_proper {κ μ : Cardinal.{u}} (hμ : Possible a μ) (h : κ �
 
 theorem finite_threshold [Finite I] (ha : ∀ i, (a i).IsRegular)
     (κ : Cardinal.{u}) (s : Set I) :
-    (belowIdeal a κ).Small s ↔ ∀ i ∈ s, a i < κ := by
+    (belowIdeal a κ).Small (· ∈ s) ↔ ∀ i ∈ s, a i < κ := by
   classical
   constructor
   · intro hs i hi
@@ -75,7 +75,7 @@ theorem finite_threshold [Finite I] (ha : ∀ i, (a i).IsRegular)
 
 /-- A generator modulo J below κ describes the entire next ideal. -/
 def Generates (κ : Cardinal.{u}) (b : Set I) : Prop :=
-  ∀ s : Set I, (belowIdeal a (Order.succ κ)).Small s ↔ (belowIdeal a κ).Small (s \ b : Set I)
+  ∀ s : Set I, (belowIdeal a (Order.succ κ)).Small (· ∈ s) ↔ (belowIdeal a κ).Small (· ∈ s \ b)
 
 theorem finite_generator [Finite I] (ha : ∀ i, (a i).IsRegular) (κ : Cardinal.{u}) :
     Generates a κ {i | a i = κ} := by

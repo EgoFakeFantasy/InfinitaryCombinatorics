@@ -36,7 +36,7 @@ def ideal (I : SetIdeal (ℕ → X)) : SetIdeal (List X) where
     intro A B ha hb
     apply I.subset_small (I.union_small ha hb)
     intro x hx
-    by_cases e : x ∈ visits A
+    by_cases e : x ∈ visits {a | A a}
     · exact Or.inl e
     change ¬ ∀ m : ℕ, ∃ n ≥ m, A (PiNat.res x n) at e
     push Not at e
