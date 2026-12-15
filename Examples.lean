@@ -2687,6 +2687,33 @@ example (hr : ∀ j, (d j).IsRegular) (hp : ∀ j, #J < d j)
 
 end UnsplitCutsExample
 
+section SpectralIncidenceExample
+open PCF PcfProject
+universe w
+variable {I X : Type w} {a : I → Cardinal.{w}} {b : X → Cardinal.{w}}
+
+/-- The local bound is on an auxiliary family, not on the size of the
+spectrum or on the nested family returned by the theorem. -/
+example (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i)
+    (G : X → Set I) (gen : ∀ x, Generates a (b x) (G x))
+    (all : ∀ ν, Possible a ν → ν ∈ range b)
+    (sparse : ∀ i, #{x // i ∈ G x} < a i) :
+    ∃ C, SpectralSystem a (fun x : {ν // Possible a ν} => x.val) C :=
+  LightIncidence.system sparse hr hp all gen
+
+/-- Test the cut at each singular limit separately, including limits
+of uncountable cofinality. -/
+example (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i)
+    (bound : ∀ μ, FactorLimit a μ →
+      ppGammaStrict μ (Order.succ #I) ℵ₀ < ℵ_ (μ.ord + (Order.succ μ).ord)) :
+    ∃ C, SpectralSystem a (fun x : {ν // Possible a ν} => x.val) C := by
+  change HasSpectralSystem a
+  by_contra h
+  obtain ⟨μ,hl,_,_,_,jump⟩ := spectral_trace_jump hr hp h
+  exact (bound μ hl).not_ge jump
+
+end SpectralIncidenceExample
+
 section SpectralPastingExample
 open PCF PcfProject
 universe w

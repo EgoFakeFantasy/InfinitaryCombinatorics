@@ -1503,6 +1503,12 @@ cof([μ]^{≤θ}, ⊆)≤L。这里不将逐个小支撑的谱界误充为全体
 
 `RowGapLocation` 的 `FiniteRowClub.high_or_internal` 将此结论接到 [Sh:805，定理 2.7](https://shelah.logic.at/files/199386/805.pdf#page=11) 的剩余障碍。若共尾列长为 θ⁺（允许 θ 奇异），且 ω+1 行失败，则或有一个 club 上 pp_θ(kᵢ) ≥ μ，或在任意指定 club 内都可再取一个 club C，具有以下两项性质。第一，i<j 同属 C 时有 pp_θ(kᵢ)<kⱼ。第二，在 C 的某驻集上，先前每个足够高的有限窗口中都有一行 m，使 C∩i 上的一个终端超滤确切读到 kₜ^{+(m+1)}，其中 kₜ≥kᵢ^{+ω}，但 t 严格夹在 i 和**下一个 C 点**之间。这定位了全局值域内的遗漏指标，没有把它消去。两处 pp_θ 的支撑大小均为 ≤θ，而非 <θ。
 
+## 全谱嵌套的局部负载判据
+
+- [SpectralIncidence](../InfinitaryCombinatorics/PCF/SpectralIncidence.lean) 与 [SpectralLightSystem](../InfinitaryCombinatorics/PCF/SpectralLightSystem.lean)：对正则渐进因子族，先给全谱选一套辅助生成元 G。若对每个 i，含 i 的行数都严格小于 aᵢ，则可重新选出全谱嵌套系统。不要求整个谱小于最小因子，也不要求输出系统本身符合行数限制。证明在各自的支集上局部读出同一截面，再用同时界排除真共尾数下降。
+- [SpectralFirstTrace](../InfinitaryCombinatorics/PCF/SpectralFirstTrace.lean) 与 [SpectralPrefixBound](../InfinitaryCombinatorics/PCF/SpectralPrefixBound.lean)：`FirstTrace a μ ν` 指 ν > μ 在所有小于 μ 的因子上出现，但在任何小于 μ 的有界前段均不出现。若对每个下方有原因子无界逼近的 μ，这样的 ν 至多有 μ 个，则得到全谱嵌套。
+- [SpectralLoadCriterion](../InfinitaryCombinatorics/PCF/SpectralLoadCriterion.lean) 给出**存在轻负载辅助族**的等价判据，未声称该条件对嵌套本身必要。[SpectralTraceJump](../InfinitaryCombinatorics/PCF/SpectralTraceJump.lean) 的 `spectral_trace_jump` 证明：嵌套若失败，则在某个奇异 ℵ 不动点 μ 上，首次出现的不同外标签严格多于 μ 个，且 ppΓ(μ, |I|⁺, ω) ≥ ℵ_{ord(μ)+ord(μ⁺)}。这里限制的是宽支撑伪幂，不是普通 pp；尚未排除这种情形。
+
 ## 全谱嵌套的传递、拼接与共同反例
 
 这里要求一套生成元同时满足：只要标签 η 是 Bν **上某个超滤乘积的真共尾数**，就有 Bη ⊆ Bν。不要求 η 是 Bν 上的原坐标值。
