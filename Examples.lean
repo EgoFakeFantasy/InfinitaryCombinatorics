@@ -3762,6 +3762,29 @@ example (h : CommonPeakRows k S A d p) (hi : i ∈ A) (n : ℕ) (hx : X ⊆ A)
   h.bounded i hi n X hx hl
 end CommonPeakExamples
 
+section OriginalPeakProductExamples
+open PCF PcfProject
+universe w
+variable {δ μ τ : Cardinal.{w}} {k : Point δ → Cardinal.{w}}
+  {G : Cardinal.{w} → Set (Point δ × ℕ)} {i : Point δ}
+  {H A : Set (Point δ)} {p : ℕ → ℕ} {x : ℕ → Point δ}
+  {L : PcfProject.Ideal (ULift.{w} ℕ)}
+
+example (h : PeakReadings k μ G H p i τ x)
+    (hk : ∀ j, ℵ₀ ≤ k j) (hp : ∀ j, #(Point δ) < k j)
+    (n : ℕ) (hs : A ⊆ H) (ha : i ∈ StrictLimitPoints A) :
+    HasTrueCofinality (frame (pairedRow k (fun _ => p n)) (cutWindow (A ∩ Iio i) i ha.1))
+      (length (finStep (k (x n)) (p n+1))) :=
+  h.bounded hk hp n hs ha
+
+example (h : PeakReadings k μ G H p i τ x)
+    (hk : ∀ j, ℵ₀ ≤ k j) (hp : ∀ j, #(Point δ) < k j)
+    (hw : ∀ j, pseudopower (omegaStep (k j)) = Order.succ (omegaStep (k j)))
+    (hf : FreeHeights L) :
+    HasTrueCofinality (frame (peakValues k p x) L) (length τ) :=
+  h.height hk hp hw hf
+end OriginalPeakProductExamples
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w
