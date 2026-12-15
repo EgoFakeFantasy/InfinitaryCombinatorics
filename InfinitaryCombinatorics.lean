@@ -84,6 +84,8 @@ import InfinitaryCombinatorics.MAD.StationaryTraces
 import InfinitaryCombinatorics.Forcing.MadCohenTraces
 import InfinitaryCombinatorics.MAD.ShelahMeeting
 import InfinitaryCombinatorics.MAD.BelowFirstLimit
+import InfinitaryCombinatorics.Forcing.HappyCriterion
+import InfinitaryCombinatorics.Forcing.HappyRapid
 import InfinitaryCombinatorics.Forcing.CohenMad
 import InfinitaryCombinatorics.Forcing.CohenPrediction
 import InfinitaryCombinatorics.Forcing.CohenRelative

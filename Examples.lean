@@ -4146,6 +4146,44 @@ example (l : R0.splittingNumber < ℵ_ ω) {B : Set (Set ℕ)}
     (hb : R0.AlmostDisjoint B) (hc : B.Countable) :
     ∃ A, B ⊆ A ∧ CompletelySeparable A ∧ MAD A ∧ #A = 𝔠 :=
   extension_below_aleph_omega l hb hc
+section PositiveReservoirs
+open Forcing Forcing.HappyMathias MADTheory
+
+example {A : Set (Set ℕ)} (h : MAD A) :
+    InfiniteName (points (generatedIdeal A)) ∧
+      ∀ a ∈ A, finiteOn (points (generatedIdeal A)) a = ⊤ :=
+  ⟨infiniteValue_iff.mp (positive_mad h).1,(positive_mad h).2.1⟩
+
+example {J : SetIdeal ℕ} (hj : J.Admissible) (hu : J.IsUltrafilterDual)
+    (hs : SetIdeal.Selective J.dual) {B : Type} [CompleteBooleanAlgebra B] (x : ℕ → B)
+    (hi : InfiniteName x) (hm : ∀ a, J.Small a → finiteOn x a = ⊤) :
+    genericValue J x = ⊤ :=
+  top_unique (of_pseudointersection ((SetIdeal.happy_iff_selective hj hu).mpr hs)
+    hu (infiniteValue_iff.mpr hi).ge (fun a ha => (hm a ha).ge))
+
+end PositiveReservoirs
+section PositiveMaster
+open Forcing MADTheory
+
+example {A : Set (Set ℕ)} (h : MAD A) :
+    CCC (MadMathias.Poset A univ) ∧
+    ProperOnClub (HappyMathias.Condition (generatedIdeal A)) ∧
+      ¬ CCC (HappyMathias.Condition (generatedIdeal A)) :=
+  ⟨(MadMathias.sigmaCentered A univ).sigmaLinked.knaster.ccc,
+    HappyMathias.proper_not_ccc h.1⟩
+
+end PositiveMaster
+
+section HappyRapid
+open Forcing Forcing.HappyMathias MADTheory
+
+example {A : Set (Set ℕ)} (h : MAD A) {B : Type} [CompleteBooleanAlgebra B]
+    (x y : ℕ → B) {b : B} (g : b ≤ genericValue (generatedIdeal A) y)
+    (i : b ≤ infiniteValue x) (s : b ≤ subsetValue x y) :
+    ∃ v : ℕ → ℕ → B, PartitionName v ∧ ∀ f, b ≤ leStar (checkName B f) v :=
+  (rapid_subsets (generated_happy h.1) g i s).2
+
+end HappyRapid
 section MadConstructions
 open MADTheory Invariants
 
