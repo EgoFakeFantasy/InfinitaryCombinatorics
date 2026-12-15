@@ -3310,6 +3310,35 @@ example (h : TailPacketsAt k μ B R i U τ) :
 
 end TerminalTailPacketExample
 
+section CountablePanelLiftExample
+open PCF PcfProject
+universe w
+variable {δ μ τ : Cardinal.{w}} {k : Point δ → Cardinal.{w}}
+  {B : Cardinal.{w} → Set (Point δ × ℕ)} {T R : Set (Point δ)} {i : Point δ}
+
+/-- A single countable list, one map selected before all source laws. -/
+example (h : UniformAtlas k μ B R T i τ) :
+    ∃ Y : Set (Point δ), Y.Countable ∧ ∃ g, (∀ j ∈ T ∩ Iio i, g j ∈ Y) ∧
+      ∀ U, CutLaw T i U → TerminalDefect k μ U τ → CountableProjection k μ i U τ g := by
+  obtain ⟨F,hF,_,ha⟩ := h
+  obtain ⟨a,hw⟩ := hF.select
+  obtain ⟨g,hg,_⟩ := hw a (fun _ _ => le_rfl)
+  exact ⟨_,hF.countable,g,fun _ hj => (hg _ hj).1,ha g hg⟩
+
+/-- Any legal post-threshold floor schedule still admits simultaneous projections. -/
+example (h : UniformAtlas k μ B R T i τ) :
+    ∃ F : ℕ → Set (Point δ), (∀ d, (F d).Finite) ∧ ∃ a : Point δ → ℕ,
+      ∀ r : Point δ → ℕ, (∀ j ∈ T ∩ Iio i, a j ≤ r j) →
+        ∃ g, (∀ j ∈ T ∩ Iio i, g j ∈ F (r j)) ∧
+          ∀ U, CutLaw T i U → TerminalDefect k μ U τ → CountableProjection k μ i U τ g := by
+  obtain ⟨F,hF,_,ha⟩ := h
+  obtain ⟨a,hw⟩ := hF.select
+  refine ⟨F,fun d => (hF.cover d).finite,a,fun r hr => ?_⟩
+  obtain ⟨g,hg,hg'⟩ := hw r hr
+  exact ⟨g,hg',ha g hg⟩
+
+end CountablePanelLiftExample
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w

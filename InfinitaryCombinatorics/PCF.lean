@@ -360,6 +360,16 @@ import InfinitaryCombinatorics.PCF.TailPacketSites
 import InfinitaryCombinatorics.PCF.TailPacketSupport
 import InfinitaryCombinatorics.PCF.TailPacketReceiver
 import InfinitaryCombinatorics.PCF.TerminalTailPacket
+import InfinitaryCombinatorics.PCF.TerminalFloor
+import InfinitaryCombinatorics.PCF.FloorCompact
+import InfinitaryCombinatorics.PCF.FiniteFloorLabels
+import InfinitaryCombinatorics.PCF.FloorAtlas
+import InfinitaryCombinatorics.PCF.CountablePanelMap
+import InfinitaryCombinatorics.PCF.PanelMapLaw
+import InfinitaryCombinatorics.PCF.PanelMapProjection
+import InfinitaryCombinatorics.PCF.PanelCountableCut
+import InfinitaryCombinatorics.PCF.AtlasProjection
+import InfinitaryCombinatorics.PCF.CountablePanelLift
 import InfinitaryCombinatorics.PCF.GammaInaccessibility
 import InfinitaryCombinatorics.PCF.StrictCovPP
 import InfinitaryCombinatorics.PCF.StrictCoverSpectrum
