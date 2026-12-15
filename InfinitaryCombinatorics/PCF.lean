@@ -360,6 +360,15 @@ import InfinitaryCombinatorics.PCF.TowerAddress
 import InfinitaryCombinatorics.PCF.TowerTransport
 import InfinitaryCombinatorics.PCF.UpperTowerLaws
 import InfinitaryCombinatorics.PCF.PrefixSpectrumClosure
+import InfinitaryCombinatorics.PCF.TailRowLevel
+import InfinitaryCombinatorics.PCF.FiniteTailCeiling
+import InfinitaryCombinatorics.PCF.TailLawSubstitution
+import InfinitaryCombinatorics.PCF.StationaryRowBound
+import InfinitaryCombinatorics.PCF.RecurrentHeight
+import InfinitaryCombinatorics.PCF.FixedPeakRow
+import InfinitaryCombinatorics.PCF.CommonPeakRows
+import InfinitaryCombinatorics.PCF.TerminalSelfSites
+import InfinitaryCombinatorics.PCF.CanonicalSelfRows
 import InfinitaryCombinatorics.PCF.ClubDefectSquare
 import InfinitaryCombinatorics.PCF.TerminalPanel
 import InfinitaryCombinatorics.PCF.TerminalFlatten

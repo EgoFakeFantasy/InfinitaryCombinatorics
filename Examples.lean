@@ -3743,6 +3743,25 @@ example (h : RecurrentPrefixTower k μ G E Q T V b)
   p.terminal h hk hp hG hq hc
 end ExactTowerSpectrumExamples
 
+section CommonPeakExamples
+open PCF PcfProject
+universe w
+variable {δ : Cardinal.{w}} {k : Point δ → Cardinal.{w}}
+  {S A X : Set (Point δ)} {i : Point δ}
+  {d : ℕ} {p : ℕ → ℕ} {U : PcfProject.Ideal (Point δ)}
+
+example (h : CommonPeakRows k S A d p) (hi : i ∈ A) (n : ℕ) (hu : CutLaw A i U) :
+    HasTrueCofinality (frame (pairedRow k (fun _ => p n)) U)
+      (length (finStep (k i) (p n + 1))) :=
+  h.fixed i hi n U hu
+
+example (h : CommonPeakRows k S A d p) (hi : i ∈ A) (n : ℕ) (hx : X ⊆ A)
+    (hl : i ∈ StrictLimitPoints X) :
+    HasTrueCofinality (frame (pairedRow k (fun _ => p n)) (cutWindow (X ∩ Iio i) i hl.1))
+      (length (finStep (k i) (p n + 1))) :=
+  h.bounded i hi n X hx hl
+end CommonPeakExamples
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w
