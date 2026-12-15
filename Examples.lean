@@ -4043,3 +4043,11 @@ example {A : Set (Set ℕ)} (ha : MAD A) :
   exact ⟨w,infiniteValue_iff.mp (top_unique h),top_unique
     (le_iInf fun a : A => m _ (inIdeal_of_mem a.property))⟩
 end InfinitaryCombinatorics
+
+namespace InfinitaryCombinatorics
+open Set Cardinal
+example {B : Type} [CompleteBooleanAlgebra B]
+    (h : Forcing.OmegaBounding B) {p : B} (hp : p ≠ ⊥) :
+    ¬ Forcing.IdealEscape.Destroyed Forcing.MadMiller.trace p :=
+  Forcing.MadMiller.bounding_preserves_trace h hp
+end InfinitaryCombinatorics

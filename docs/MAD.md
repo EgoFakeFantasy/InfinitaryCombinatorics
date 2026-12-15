@@ -365,6 +365,12 @@ Boolean 覆盖不必是逐点覆盖；每一层漏掉的点单独证为至多可
 
 在同一布尔条件下，毁掉 Fin² 与添加支配实数等价。经 Katětov 约化，Hechler 力迫与任意无限储备的经典 Mathias 力迫都给出与每个指定地模无限 AD 族正交的无限集。对偶滤子版本在所有非零条件下保住 Fin² 当且仅当理想的 Cantor 编码具有 Menger 性质；否则每个地模 MAD 都在顶条件下被毁。不把任意 MAD 的可毁性反推为支配实数，也不另建 Laver 力迫。
 
+### MillerTraceEscape
+
+[MillerTraceSamples](../InfinitaryCombinatorics/Forcing/MillerTraceSamples.lean) → [MillerCutoffs](../InfinitaryCombinatorics/Forcing/MillerCutoffs.lean) → [MillerChildBounds](../InfinitaryCombinatorics/Forcing/MillerChildBounds.lean) → [MillerTraceUnbounded](../InfinitaryCombinatorics/Forcing/MillerTraceUnbounded.lean) → [MillerTraceEscape](../InfinitaryCombinatorics/Forcing/MillerTraceEscape.lean)
+
+Chodounský–Guzmán 定理 6(2)、命题 12 与推论 13（Hrušák–Zapletal）：对任意完备布尔代数及同一布尔值，破坏有界集理想 Kσ 的无限次访问迹，当且仅当添加不受任何地模函数最终支配的实。每个锥同时登记“若有则取一个命中延伸”和“若有则取后继界”；对地模有限分支树上每个节点的全部后继，即使落在树外，所取有限样本的并仍属迹理想。以一次加强取得后继界，再由第二类检验把所有可能命中限制在原树。反向复用已有读名与避迹引理。附有界代数保持性及自然数基上的 Katětov 约化应用。不同于对具体 Miller 代数能破坏哪些理想的分类；不另建力迫或迭代。
+
 ## English
 
 Import `InfinitaryCombinatorics` and open `InfinitaryCombinatorics.MADTheory`. See [Examples](../Examples.lean). MAD families are infinite here. A positive set lies outside the generated ideal I(A). Complete separability requires literal containment of a member.
@@ -739,6 +745,12 @@ The proof follows [Schrittesser, §§2–3](https://arxiv.org/pdf/1703.01806#pag
 [IdealEscape](../InfinitaryCombinatorics/Forcing/IdealEscape.lean) → [DominatingGraph](../InfinitaryCombinatorics/Forcing/DominatingGraph.lean) → [FiniteSquareEscape](../InfinitaryCombinatorics/Forcing/FiniteSquareEscape.lean) → [MadDominating](../InfinitaryCombinatorics/Forcing/MadDominating.lean)
 
 [Chodounský–Guzmán, Theorem 6(3) (Fin² step), Lemma 8(2), Proposition 33](https://www.matmor.unam.mx/~oguzman/MAD%20survey.pdf#page=8); [Brendle–Yatabe, p. 288](https://www.matmor.unam.mx/~michael/preprints_files/brendle_yatabe.pdf#page=18); the domination step in [Brendle–Guzmán–Hrušák–Raghavan, Proposition 30](https://arxiv.org/pdf/2206.14936#page=11). At any fixed Boolean value, destruction of the Fubini square is equivalent to adding a dominating real there. Recover the existing destruction predicate on ℕ and descend along Katětov maps. A dominating name gives a destruction name for each ground infinite AD family. Apply the existing Hechler and unrestricted Mathias names. For a proper dual-filter Mathias order, no nonzero condition destroys Fin² iff the ideal codes are Menger; in the other case every ground MAD is destroyed at the top. This does not construct Laver forcing or assert that every MAD destruction adds a dominating real.
+
+### Characterize destruction of the Miller trace by local unbounded names
+
+[MillerTraceSamples](../InfinitaryCombinatorics/Forcing/MillerTraceSamples.lean) → [MillerCutoffs](../InfinitaryCombinatorics/Forcing/MillerCutoffs.lean) → [MillerChildBounds](../InfinitaryCombinatorics/Forcing/MillerChildBounds.lean) → [MillerTraceUnbounded](../InfinitaryCombinatorics/Forcing/MillerTraceUnbounded.lean) → [MillerTraceEscape](../InfinitaryCombinatorics/Forcing/MillerTraceEscape.lean)
+
+[Chodounský–Guzmán, Theorem 6(2), Proposition 12 and Corollary 13 (Hrušák–Zapletal)](https://www.matmor.unam.mx/~oguzman/MAD%20survey.pdf#page=7). For every complete Boolean algebra and every fixed Boolean value, destruction of the infinite-visit Kσ trace is equivalent to adding a real escaping all ground eventual bounds there. Read the same two tests at every cone: one occupied extension if any; a child cutoff if one exists. Finite samples at every child of a finitely branching ground tree are trace-small even when the children are outside the tree. They force a cutoff after one refinement; the second test then confines every remaining occupied node to the ground tree. Conversely reuse the existing word and trace-avoidance lemmas. Includes bounding preservation and the original destruction interface on ℕ for Katětov reductions. This is not the previous classification of arbitrary ideals by their destruction in a specific Miller algebra; no new forcing construction or iteration.
 
 ## 参考文献 · References
 
