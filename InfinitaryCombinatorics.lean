@@ -122,6 +122,9 @@ import InfinitaryCombinatorics.MAD.AnalyticCover
 import InfinitaryCombinatorics.MAD.FinIntersectionExtension
 import InfinitaryCombinatorics.MAD.PseudocompactExtension
 import InfinitaryCombinatorics.MAD.Modulo
+import InfinitaryCombinatorics.Forcing.CohenTrace
+import InfinitaryCombinatorics.Forcing.CohenLabels
+import InfinitaryCombinatorics.Forcing.CohenTraceTest
 import InfinitaryCombinatorics.MAD.SparseOn
 import InfinitaryCombinatorics.Forcing.CohenSquare
 import InfinitaryCombinatorics.Partitions.Ramsey
