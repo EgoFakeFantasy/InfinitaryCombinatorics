@@ -3283,6 +3283,33 @@ example (h : PanelAt k μ B R i U τ)
 
 end TerminalPanelExample
 
+section TerminalTailPacketExample
+open PCF PcfProject
+universe w
+variable {δ μ τ : Cardinal.{w}} {k : Point δ → Cardinal.{w}}
+  {R : Set (Point δ)} {i : Point δ} {B : Cardinal.{w} → Set (Point δ × ℕ)}
+  {U : Ideal (Point δ)}
+
+example (h : TailPacketsAt k μ B R i U τ) :
+    ∃ l, i < l ∧ Order.cof (Iio l) = ℵ₀ ∧ omegaSquareStep (k i) ≤ k l ∧
+      k l < τ ∧ τ ≤ pseudopower (k l) := by
+  obtain ⟨_,_,_,l,_,hr,_⟩ := h
+  exact ⟨l,hr.later,hr.cofinality,hr.bounds⟩
+
+/-- An actual source-tail witness, not just membership in a spectrum. -/
+example (h : TailPacketsAt k μ B R i U τ) :
+    ∃ l, i < l ∧ ∀ ξ < k l, ∀ m : ℕ, ∃ n ≥ m, ∃ j < l, ξ < k j ∧
+      ∃ W, CutLaw R i W ∧ HasTrueCofinality (frame (pairedRow k (fun _ => n)) W)
+        (PCF.length (finStep (k j) (n+1))) := by
+  obtain ⟨_,hg,_,l,_,hr,_⟩ := h
+  refine ⟨l,hr.later,fun ξ hξ m => ?_⟩
+  obtain ⟨a,ha⟩ := hr.true_hits hg _ hξ
+  obtain ⟨n,hn,hle⟩ := hr.persistent.1 (max a m)
+  obtain ⟨j,hj,hk,_,hv⟩ := ha n hn (max_le_iff.mp hle).1
+  exact ⟨n,(max_le_iff.mp hle).2,j,hj,hk,hv⟩
+
+end TerminalTailPacketExample
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w

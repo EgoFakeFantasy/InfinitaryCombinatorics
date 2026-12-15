@@ -351,6 +351,15 @@ import InfinitaryCombinatorics.PCF.TerminalProjection
 import InfinitaryCombinatorics.PCF.ForwardProjection
 import InfinitaryCombinatorics.PCF.PanelAdvance
 import InfinitaryCombinatorics.PCF.DominantTerminalPanel
+import InfinitaryCombinatorics.PCF.TailAddressCover
+import InfinitaryCombinatorics.PCF.TailAddressWindow
+import InfinitaryCombinatorics.PCF.TailPacketChoice
+import InfinitaryCombinatorics.PCF.TailPacketAssembly
+import InfinitaryCombinatorics.PCF.TailPanelGrowth
+import InfinitaryCombinatorics.PCF.TailPacketSites
+import InfinitaryCombinatorics.PCF.TailPacketSupport
+import InfinitaryCombinatorics.PCF.TailPacketReceiver
+import InfinitaryCombinatorics.PCF.TerminalTailPacket
 import InfinitaryCombinatorics.PCF.GammaInaccessibility
 import InfinitaryCombinatorics.PCF.StrictCovPP
 import InfinitaryCombinatorics.PCF.StrictCoverSpectrum
