@@ -5820,3 +5820,17 @@ example (ch : (𝔠 : Cardinal.{0}) = ℵ₁) :
   obtain ⟨_,_,_,_,C,joint⟩ := ed_aleph_two_mad ch
   exact ⟨C,joint.2.1,joint.1.2.2,joint.2.2.2.2.2.1⟩
 end InfinitaryCombinatorics
+
+namespace InfinitaryCombinatorics.PCF
+open Cardinal
+universe u
+example (h : ShelahStrong.{u}) {μ : Cardinal.{u}} (hm : ℵ₀ < μ)
+    (hc : μ.ord.cof = ℵ₀) (hf : ℵ_ μ.ord = μ) :
+    StrictCoverBound (Point μ) μ (Order.succ ℵ₀) 2 (Order.succ μ) :=
+  h.fixed_point_single_block hm hc hf
+
+example (h : ShelahStrong.{u}) {Y : Type u} {κ : Cardinal.{u}}
+    (hκ : ℵ₀ ≤ κ) (hY : κ < #Y) :
+    CoverBound Y κ κ 2 (Order.succ #Y) :=
+  h.ssh_single_block hκ hY
+end InfinitaryCombinatorics.PCF
