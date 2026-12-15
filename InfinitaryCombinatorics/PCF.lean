@@ -148,6 +148,8 @@ import InfinitaryCombinatorics.PCF.OrdinaryCutoff
 import InfinitaryCombinatorics.PCF.DiagonalPpCutoff
 import InfinitaryCombinatorics.PCF.RowCutWidth
 import InfinitaryCombinatorics.PCF.RowGapThreshold
+import InfinitaryCombinatorics.PCF.PrescribedPpSegments
+import InfinitaryCombinatorics.PCF.RowGapLocation
 import InfinitaryCombinatorics.PCF.GammaInaccessibility
 import InfinitaryCombinatorics.PCF.StrictCovPP
 import InfinitaryCombinatorics.PCF.StrictCoverSpectrum
