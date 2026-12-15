@@ -1,4 +1,12 @@
-ℹ [3598/3652] Replayed Formalizations.A1.Check
+✔ [3542/3582] Built InfinitaryCombinatorics.PCF.SpectralRequests (1.3s)
+✔ [3554/3625] Built InfinitaryCombinatorics.PCF.SpectralTests (1.2s)
+✔ [3565/3627] Built InfinitaryCombinatorics.PCF.SpectralTestPasting (1.2s)
+✔ [3586/3631] Built InfinitaryCombinatorics.PCF.SpectralDiagonal (1.3s)
+✔ [3594/3633] Built InfinitaryCombinatorics.PCF.SpectralDiagonalLimit (1.3s)
+✔ [3599/3633] Built InfinitaryCombinatorics.PCF.SpectralTables (1.3s)
+✔ [3602/3636] Built InfinitaryCombinatorics.PCF.SpectralMinimalCut (1.2s)
+✔ [3608/3636] Built InfinitaryCombinatorics.PCF.SpectralBatches (1.2s)
+ℹ [3611/3636] Replayed Formalizations.A1.Check
 info: Formalizations/A1/Check.lean:91:0: 'InfinitaryCombinatorics.Formalizations.A1.cantorPair_closedForm' depends on axioms: [propext, Quot.sound]
 info: Formalizations/A1/Check.lean:92:0: 'InfinitaryCombinatorics.Formalizations.A1.countable_convex_partition' depends on axioms: [propext,
  Classical.choice,
@@ -19,4 +27,8 @@ info: Formalizations/A1/Check.lean:97:0: 'InfinitaryCombinatorics.Formalizations
 info: Formalizations/A1/Check.lean:98:0: 'InfinitaryCombinatorics.Formalizations.A1.KA_implies_KAomegaOne' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-Build completed successfully (3710 jobs).
+✔ [3613/3636] Built InfinitaryCombinatorics.PCF.SpectralSingular (1.3s)
+✔ [3616/3636] Built InfinitaryCombinatorics.PCF.SpectralShortJump (1.2s)
+✔ [3621/3636] Built InfinitaryCombinatorics.PCF (1.4s)
+✔ [3624/3658] Built InfinitaryCombinatorics (2.0s)
+Build completed successfully (3720 jobs).
