@@ -115,9 +115,9 @@ theorem thin_positive_blocks (ha : A.Infinite) (hc : #A < covering category)
     obtain ⟨N,h⟩ := f.bddAbove
     obtain ⟨n,l,m⟩ := freq ∅ (N+1)
     exact (Nat.not_succ_le_self _) (l.trans (h (show n ∈ W from ⟨∅,m⟩)))
-  let u := Nat.nth W
-  have ur : range u = W := Nat.range_nth_of_infinite (p := W) wi
-  have us : StrictMono u := Nat.nth_strictMono (p := W) wi
+  let u := Nat.nth W.Mem
+  have ur : range u = W := Nat.range_nth_of_infinite (p := (· ∈ W)) wi
+  have us : StrictMono u := Nat.nth_strictMono (p := (· ∈ W)) wi
   have mem (i) : ∃ a, markers x (u i) (k a (u i)) :=
     show u i ∈ W from ur ▸ mem_range_self i
   choose a h using mem

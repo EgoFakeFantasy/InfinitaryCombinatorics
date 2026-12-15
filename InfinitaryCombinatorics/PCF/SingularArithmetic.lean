@@ -29,7 +29,7 @@ theorem GammaRepresentable.reduce_of_smaller
     (hprev : ∀ ν < μ, ν.IsSingular → ν.ord.cof < θ → pseudopower ν = Order.succ ν) :
     GammaRepresentable μ (Order.succ μ.ord.cof) ℵ₀ τ := by
   induction μ using Cardinal.lt_wf.induction generalizing θ σ τ with
-  | h μ ih =>
+  | ind μ ih =>
     obtain ⟨ρ,hρ,hw⟩ := h.to_gammaRep
     have hm := h.1
     have hl := hρ.trans_le ht

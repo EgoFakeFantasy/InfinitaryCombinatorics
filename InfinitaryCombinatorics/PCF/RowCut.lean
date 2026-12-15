@@ -27,7 +27,7 @@ theorem club_closed_below (hk : κ.IsRegular) (hu : ℵ₀ < κ) (f : Point κ �
   have hc := diagonalClubHypothesis_of_small_initial_segments
     (cof_ord_toType_ne_aleph0_of_isRegular_of_aleph0_lt hk hu)
     (smallInitialSegments_ord_toType_of_isRegular hk)
-    (fun i => Ici (g i)) (fun _ => isClub_Ici _)
+    (fun i => Ici (g i)) (fun _ => PcfProject.isClub_Ici _)
   exact ⟨_,hc,fun δ hd i hi => (hg i).trans_le (hd i hi)⟩
 
 /-- The cut is indexed by cf μ, not by the power set of a row. -/

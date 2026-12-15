@@ -14,7 +14,7 @@ theorem union_size {f : X → Set Y} (hk : ℵ₀ ≤ κ) (hx : #X ≤ κ) (hf :
     ((sum_const' _ _).trans_le ((mul_le_mul' hx le_rfl).trans_eq (mul_eq_self hk)))
 
 theorem complete_localize (hc : SetIdeal.CompleteBelow J σ) (S : Set I) :
-    SetIdeal.CompleteBelow (J.localize S) σ := by
+    SetIdeal.CompleteBelow (J.localize (· ∈ S)) σ := by
   intro X hx f hf
   apply J.subset_small (hc hx (fun x => f x ∩ S) hf)
   intro i hi
@@ -57,14 +57,14 @@ theorem covered_single (hs : σ.IsRegular) (p : Y → I → Prop) (y : Y) :
 /-- Local PCF theorem. Choose the least maximum of a positive support.
 Every lower set is small for J, so the threshold scale survives in J. -/
 theorem local_pcf (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i)
-    {S : Set I} (hn : ¬ J.Small S) :
-    ∃ (T : Set I) (μ : Cardinal.{u}), T ⊆ S ∧ ¬ J.Small T ∧ μ.IsRegular ∧
-      Ideal.Le (belowIdeal a μ) (J.localize T) ∧
-      Nonempty (PointwiseStrictScale (frame a (J.localize T)) (length μ)) := by
+    {S : Set I} (hn : ¬ J.Small (· ∈ S)) :
+    ∃ (T : Set I) (μ : Cardinal.{u}), T ⊆ S ∧ ¬ J.Small (· ∈ T) ∧ μ.IsRegular ∧
+      Ideal.Le (belowIdeal a μ) (J.localize (· ∈ T)) ∧
+      Nonempty (PointwiseStrictScale (frame a (J.localize (· ∈ T))) (length μ)) := by
   classical
-  let P := {ν : Cardinal.{u} | ∃ T : Set I, T ⊆ S ∧ ¬ J.Small T ∧
+  let P := {ν : Cardinal.{u} | ∃ T : Set I, T ⊆ S ∧ ¬ J.Small (· ∈ T) ∧
     OnSupport a T ν ∧ ∀ ρ, OnSupport a T ρ → ρ ≤ ν}
-  have aux (T : Set I) (ht : T ⊆ S) (h : ¬ J.Small T) :
+  have aux (T : Set I) (ht : T ⊆ S) (h : ¬ J.Small (· ∈ T)) :
       ∃ ν ∈ P, OnSupport a T ν := by
     have he : T.Nonempty := by
       by_contra e
@@ -73,7 +73,7 @@ theorem local_pcf (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i)
     exact ⟨ν,⟨T,ht,h,hν,hm⟩,hν⟩
   obtain ⟨ν,hν,_⟩ := aux S (Subset.rfl) hn
   obtain ⟨μ,⟨T,ht,hpos,hμ,hmax⟩,hmin⟩ := Cardinal.lt_wf.has_min P ⟨ν,hν⟩
-  have hl : Ideal.Le (belowIdeal a μ) (J.localize T) := by
+  have hl : Ideal.Le (belowIdeal a μ) (J.localize (· ∈ T)) := by
     intro A hA
     by_contra h
     obtain ⟨ρ,hρ,U,hu,hnU,hU⟩ := aux {i | A i ∧ i ∈ T} (fun _ hi => ht hi.2) h
@@ -82,7 +82,7 @@ theorem local_pcf (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i)
   obtain ⟨U,hu,_,hU⟩ := hμ
   obtain ⟨ρ,hm,he⟩ := ultra_tcf_indexed hr hu
   have hreg : μ.IsRegular := (unique_tcf a he hU) ▸ hm
-  have hs : (belowIdeal a (Order.succ μ)).Small T := by
+  have hs : (belowIdeal a (Order.succ μ)).Small (· ∈ T) := by
     intro V hv hnV
     obtain ⟨δ,_,hd⟩ := ultra_tcf_indexed hr hv
     exact (cofBelow_iff a hd _).mpr (Order.lt_succ_iff.mpr (hmax δ ⟨V,hv,hnV,hd⟩))
@@ -92,7 +92,7 @@ theorem local_pcf (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i)
 
 /-- σ-completion of the threshold filtration. -/
 def completion (J : Ideal I) (hs : σ.IsRegular) : Ideal I :=
-  coveredIdeal hs (fun S : {S : Set I // J.Small S} => fun i => i ∈ S.val)
+  coveredIdeal hs (fun S : {S : Set I // J.Small (· ∈ S)} => fun i => i ∈ S.val)
 
 theorem completion_le (hs : σ.IsRegular) {K : Ideal I} (hc : SetIdeal.CompleteBelow K σ)
     (hl : Ideal.Le J K) : Ideal.Le (completion J hs) K := by
@@ -104,23 +104,23 @@ theorem completion_le (hs : σ.IsRegular) {K : Ideal I} (hc : SetIdeal.CompleteB
 
 theorem below_completion_iff (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i)
     (hs : σ.IsRegular) (S : Set I) :
-    ¬ (completion (belowIdeal a θ) hs).Small S ↔
+    ¬ (completion (belowIdeal a θ) hs).Small (· ∈ S) ↔
     ∃ (K : Ideal I) (μ : Cardinal.{u}), K.IsProper ∧ SetIdeal.CompleteBelow K σ ∧
-      K.Eventually S ∧ θ ≤ μ ∧ μ.IsRegular ∧
+      K.Eventually (· ∈ S) ∧ θ ≤ μ ∧ μ.IsRegular ∧
       Nonempty (PointwiseStrictScale (frame a K) (length μ)) := by
   constructor
   · intro hn
     let L := completion (belowIdeal a θ) hs
     obtain ⟨T,μ,ht,hpos,hμ,hl,⟨s⟩⟩ := local_pcf hr hp hn
-    have hk : (L.localize T).IsProper := (L.localize_isProper_iff _).mpr hpos
+    have hk : (L.localize (· ∈ T)).IsProper := (L.localize_isProper_iff _).mpr hpos
     refine ⟨_,μ,hk,complete_localize (covered_complete hs _) T,
       L.subset_small L.empty_small (fun i hi => hi.1 (ht hi.2)),?_,hμ,⟨s⟩⟩
     obtain ⟨U,hu,hle⟩ := exists_ultrafilterDual_ideal_extending _ hk
     have hU := tcf_of_scale a hμ ((s.withLargerIdeal U hle).toScale hu.isProper)
     have hd : (frame a U).PointwiseStrictDirectedBelow θ :=
       (progressive_directed hr hp θ).withLargerIdeal _ (fun A hA =>
-        hle _ (L.le_localize T _ (covered_single hs
-          (fun S : {S : Set I // (belowIdeal a θ).Small S} => fun i => i ∈ S.val)
+        hle _ (L.le_localize (· ∈ T) _ (covered_single hs
+          (fun S : {S : Set I // (belowIdeal a θ).Small (· ∈ S)} => fun i => i ∈ S.val)
           ⟨{i | A i},hA⟩)))
     apply le_of_not_gt
     intro hlt
@@ -136,7 +136,7 @@ theorem below_completion_iff (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i
       exact ⟨s.seq b,fun x => (frame a K).eventuallyLe_eventuallyPointwiseLt_trans
         (hp' x) (s.increasing (hb x))⟩
     have hh := completion_le hs hc (J := belowIdeal a θ)
-      (fun A hA => hl A (below_mono a hle A hA)) S h
+      (fun A hA => hl A (below_mono a hle A hA)) S.Mem h
     exact hk (K.subset_small (K.union_small hh he) fun i _ => Classical.em (i ∈ S))
 
 end InfinitaryCombinatorics.PCF

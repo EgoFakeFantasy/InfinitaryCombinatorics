@@ -150,8 +150,8 @@ ideal: include the singleton tests when the family need not cover ω. -/
 theorem katetovMap_generated_iff {Y : Type} {I : SetIdeal Y} {f : Y → ℕ} :
     KatetovMap (generatedIdeal A) I f ↔
       (∀ n, I.Small (· ∈ {y | f y = n})) ∧ ∀ a ∈ A, I.Small (· ∈ (f ⁻¹' a : Set Y)) := by
-  refine ⟨fun h => ⟨fun n => h _ (inIdeal_of_finite _ (finite_singleton n)),
-    fun _ ha => h _ (inIdeal_of_mem ha)⟩,?_⟩
+  refine ⟨fun h => ⟨fun n => h {n} (inIdeal_of_finite _ (finite_singleton n)),
+    fun a ha => h a (inIdeal_of_mem ha)⟩,?_⟩
   rintro ⟨hr,ha⟩ b ⟨F,hF,hsub,hcov⟩
   let U := ⋃ a ∈ F, a
   have hu : I.Small (· ∈ (f ⁻¹' U : Set Y)) := by
@@ -210,7 +210,7 @@ theorem small_mad_extension {I : SetIdeal ℕ} (hi : Admissible I) (ht : Tall I)
   have hu : InIdeal B (⋃₀ B) := ⟨B,hb,Subset.rfl,by rw [sUnion_eq_biUnion]; exact .refl _⟩
   have hc : (⋃₀ B)ᶜ.Infinite := by
     intro hf
-    exact hi.1 (I.subset_small (I.union_small (he _ hu) (hi.finite_small hf))
+    exact hi.1 (I.subset_small (I.union_small (he (⋃₀ B) hu) (hi.finite_small hf))
       (fun x _ => em (x ∈ ⋃₀ B)))
   obtain ⟨b,hb',hi'⟩ := hmeet _ hc
   exact hi' (finite_empty.subset (fun _ hm => hm.1 ⟨b,hb',hm.2⟩))

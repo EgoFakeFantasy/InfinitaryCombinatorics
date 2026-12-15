@@ -56,7 +56,7 @@ theorem PpCutoff.club_above (h : PpCutoff L δ ρ)
     obtain ⟨t,ht⟩ := he δ (hδ.symm.trans_lt hm.cof_ord_lt)
     have hE := strictLimitPoints_isClub hn (show IsCofinal (univ : Set (Point δ)) from
       fun i => ⟨i,mem_univ _,le_rfl⟩)
-    refine ⟨_,hE.inter hn (isClub_Ici t),fun i hi => ?_⟩
+    refine ⟨_,hE.inter hn (PcfProject.isClub_Ici t),fun i hi => ?_⟩
     have hl := isSuccLimit_of_mem_strictLimitPoints_univ hi.1
     exact ⟨hl,hc.singular hg hl hu (ht.trans_le (hg.monotone hi.2)),fun hh =>
       ((initial_small i).not_ge (hh.trans (Order.cof_le_cardinalMk _))).elim⟩

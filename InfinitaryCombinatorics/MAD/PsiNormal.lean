@@ -19,9 +19,10 @@ def Partitions (B : Set A) (D : Set ℕ) : Prop :=
   (∀ a ∈ B, (a.val \ D).Finite) ∧ ∀ a ∉ B, (a.val ∩ D).Finite
 
 /-- The only possible clopen lift of a partitioner on the natural points. -/
-def region (B : Set A) (D : Set ℕ) : Set (PsiSpace A)
-  | nat n => n ∈ D
-  | point a => a ∈ B
+def region (B : Set A) (D : Set ℕ) : Set (PsiSpace A) :=
+  {x | match x with
+    | nat n => n ∈ D
+    | point a => a ∈ B}
 
 theorem region_clopen_iff : IsClopen (region B D) ↔ Partitions B D := by
   constructor
@@ -43,8 +44,9 @@ theorem Partitions.traces (ha : ADFamily A) (h : Partitions B D) :
     by_contra hn
     exact hi ((h.2 _ hn).subset fun _ hx => ⟨hx.2,hx.1⟩)
   · rintro ⟨a,hm,rfl⟩
-    exact ⟨a.property,((ha.1 _ a.property).diff (h.1 a hm)).mono
-      (fun _ hx => ⟨Classical.byContradiction fun hn => hx.2 ⟨hx.1,hn⟩,hx.1⟩)⟩
+    refine ⟨a.property,?_⟩
+    apply ((ha.1 _ a.property).diff (h.1 a hm)).mono
+    exact fun _ hx => ⟨Classical.byContradiction fun hn => hx.2 ⟨hx.1,hn⟩,hx.1⟩
 
 /-- A separator on the nonisolated points can be corrected on isolated
 points to separate any two given closed sets, still by a clopen set. -/

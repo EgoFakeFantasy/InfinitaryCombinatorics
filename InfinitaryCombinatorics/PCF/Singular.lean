@@ -31,7 +31,7 @@ theorem singular_factors (hk : κ.IsSingular) :
     refine ⟨⟨y,hy⟩, fun j hj => ?_⟩
     have ho : μ.ord ≤ o j := by
       have h := Ordinal.ToType.mk.symm.monotone (hxy.trans (show y ≤ j.val from hj))
-      simpa only [x, OrderIso.symm_apply_apply] using h
+      simpa only [x, OrderIso.symm_apply_apply] using! h
     exact ((ord_le.mp ho).trans (le_max_right _ _)).trans_lt (Order.lt_succ (m j))
 
 variable {I : Type u} [LinearOrder I] {a : I → Cardinal.{u}}

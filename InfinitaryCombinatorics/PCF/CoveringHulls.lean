@@ -180,7 +180,7 @@ theorem hull_comparison {M N : Set (Point μ)} {f g : Point μ → Point μ → 
   suffices ∀ ν : Cardinal.{u}, ∀ z ∈ M, #(Iio z) = ν → z ∈ N from this _ x hx rfl
   intro ν
   induction ν using Cardinal.lt_wf.induction with
-  | h ν ih =>
+  | ind ν ih =>
     rintro z hz rfl
     rcases lt_or_ge #(Iio z) δ with hlt | hle
     · exact hb z hlt

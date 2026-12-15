@@ -77,7 +77,7 @@ theorem CutBook.closed_club [WellFoundedLT X] [NoMaxOrder X] (b : CutBook X)
       ∀ x ∈ C, ∀ y < x, b.tag y A < x ∧ b.tag y C < x := by
   choose up hup using fun x : X => exists_gt x
   let R (y : X) (B : Set X) := Ici (up (max (b.tag y A) (b.tag y B)))
-  obtain ⟨C,hC,he⟩ := self_diagonal_club hn hi hd R (fun _ _ => isClub_Ici _)
+  obtain ⟨C,hC,he⟩ := self_diagonal_club hn hi hd R (fun _ _ => PcfProject.isClub_Ici _)
   refine ⟨C,hC,he.subset.trans inter_subset_left,fun x hx y hy => ?_⟩
   have h : up (max (b.tag y A) (b.tag y (C ∩ Iio y))) ≤ x := (he.subset hx).2 y hy
   rw [b.local_tag] at h

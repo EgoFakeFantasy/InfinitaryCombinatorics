@@ -62,7 +62,7 @@ theorem universal_family (hθ : θ.IsRegular) (hs : Order.succ #I < θ) :
       ((s (c x)).eventuallyLe_of_lt (hb x))
     by_contra! h
     exact (hu (c x)).isProper.not_eventually_of_forall_not
-      (fun i w => (h i (lt_of_not_ge w.1.2)).not_ge w.2) ((U (c x)).eventually_and lo hi)
+      (fun i w => h i (lt_of_not_ge w.1.2) w.2) ((U (c x)).eventually_and lo hi)
   choose p hlo hhi using hit
   have ne (x y : X) (h : x < y) : p x ≠ p y := by
     intro he
@@ -83,7 +83,7 @@ theorem universal_sequence (h : Possible a θ) :
     rcases (Order.succ_le_of_lt hg).eq_or_lt with he | hs
     · obtain ⟨d⟩ := diagonal_support hr h.1 hg (belowIdeal a θ)
       refine ⟨d.seq, fun U hu ht => ?_⟩
-      have hn : ¬ U.Small {j | a j = θ} := by
+      have hn : ¬ U.Small (fun j => a j = θ) := by
         intro hsmall
         obtain ⟨s⟩ := ht.hasScaleWitness
         obtain ⟨g, hg'⟩ := bound_off_fiber hr hp he (mk_length_level θ) hsmall s.seq

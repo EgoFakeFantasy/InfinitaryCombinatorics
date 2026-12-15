@@ -69,7 +69,7 @@ theorem possible_of_possible (hr : ∀ i, (a i).IsRegular) (hs : ∀ i, #B < a i
 
 /-- PCF of a support, computed on the original product. -/
 def OnSupport (a : I → Cardinal.{u}) (S : Set I) (θ : Cardinal.{u}) : Prop :=
-  ∃ U : Ideal I, U.IsUltrafilterDual ∧ ¬ U.Small S ∧
+  ∃ U : Ideal I, U.IsUltrafilterDual ∧ ¬ U.Small (· ∈ S) ∧
     HasTrueCofinality (frame a U) (length θ)
 
 def pcfClosure (a : I → Cardinal.{u}) (S : Set I) : Set I :=
@@ -94,7 +94,7 @@ theorem onSupport_closure : OnSupport a (pcfClosure a S) θ ↔ OnSupport a S θ
   refine ⟨?_, fun h => h.mono (subset_pcfClosure hr S)⟩
   rintro ⟨U, hu, hn, ht⟩
   have step (i : I) : ∃ D : Ideal I, D.IsUltrafilterDual ∧
-      HasTrueCofinality (frame a D) (length (a i)) ∧ (i ∈ pcfClosure a S → ¬ D.Small S) := by
+      HasTrueCofinality (frame a D) (length (a i)) ∧ (i ∈ pcfClosure a S → ¬ D.Small (· ∈ S)) := by
     by_cases h : i ∈ pcfClosure a S
     · obtain ⟨D, hd, hS, hD⟩ := h
       exact ⟨D, hd, hD, fun _ => hS⟩
@@ -108,7 +108,7 @@ theorem pcfClosure_idem (S : Set I) : pcfClosure a (pcfClosure a S) = pcfClosure
   Set.ext fun _ => onSupport_closure hr hp
 
 theorem small_closure :
-    (belowIdeal a θ).Small (pcfClosure a S) ↔ (belowIdeal a θ).Small S := by
+    (belowIdeal a θ).Small (· ∈ (pcfClosure a S)) ↔ (belowIdeal a θ).Small (· ∈ S) := by
   refine ⟨fun h => (belowIdeal a θ).subset_small h (subset_pcfClosure hr S), ?_⟩
   intro h U hu hn
   obtain ⟨μ, _, ht⟩ := ultra_tcf_indexed hr hu
@@ -116,7 +116,7 @@ theorem small_closure :
   exact (cofBelow_iff a ht _).mpr ((cofBelow_iff a htV _).mp (h V hv hnV))
 
 theorem closed_generator (h : Generates a θ S) : Generates a θ (pcfClosure a S) := by
-  have hs : (belowIdeal a (Order.succ θ)).Small (pcfClosure a S) := by
+  have hs : (belowIdeal a (Order.succ θ)).Small (· ∈ (pcfClosure a S)) := by
     apply (small_closure hr hp).mpr
     apply (h S).mpr
     rw [diff_self]

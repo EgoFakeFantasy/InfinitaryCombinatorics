@@ -144,7 +144,7 @@ theorem WeaklyTight.finite_positive_images (ha : WeaklyTight A) (hb : ADFamily B
   obtain ⟨a,hm,hh⟩ := ha.2 (fun k => f '' b k) (fun k => (e k).property.2)
   apply hh (((ideal_traces_finite hb (hf a hm)).preimage inj.injOn).subset ?_)
   intro k hk
-  exact ⟨(e k).property.1,by rw [inter_comm]; exact pull_hit hk⟩
+  exact ⟨(e k).property.1,by rw [inter_comm]; exact pull_hit (f := f) (a := a) (b := b k) hk⟩
 
 /-- Repair a witness on the union of a finite exceptional subfamily.
 The modified function agrees with the old one off that union. -/

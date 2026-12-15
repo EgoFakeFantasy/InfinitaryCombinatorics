@@ -121,7 +121,7 @@ theorem PositiveReader.bound_of_finite (h : PositiveReader J F) (hi : #I < ℵ�
   choose g hg using step
   obtain ⟨f,hf⟩ := h g
   let D (i : I) := {j | j = i ∧ g i = f.val i}
-  have hd (i) : J.Small (D i) := by
+  have hd (i) : J.Small (· ∈ (D i)) := by
     rcases hg i with hs|hs
     · exact J.subset_small hs fun _ hx => hx.1
     · exact J.subset_small J.empty_small fun _ hx => hs f hx.2

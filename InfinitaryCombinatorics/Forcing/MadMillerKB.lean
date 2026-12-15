@@ -205,7 +205,7 @@ theorem no_trace_iff_positive :
     by_contra! miss
     exact h ((trace_iff_domain hW).mpr ⟨f,fun a ha => of_not_not (miss a ha)⟩)
   intro h red
-  obtain ⟨f,hf⟩ := (trace_iff_domain (J := J) trace_admissible.1).mp red
+  obtain ⟨f,hf⟩ := (trace_iff_domain (W := univ) (J := J) trace_admissible.1).mp red
   obtain ⟨a,ha,pos⟩ := h univ trace_admissible.1 f
   exact pos (hf a ha)
 
@@ -215,7 +215,7 @@ theorem no_trace_iff_positive_injective (hj : Admissible J) :
       ∃ a : Set ℕ, J.Small (· ∈ a) ∧ Positive trace (Subtype.val '' (f ⁻¹' a : Set W)) := by
   refine ⟨fun h W hW f _ => no_trace_iff_positive.mp h W hW f, ?_⟩
   intro h red
-  obtain ⟨f,hi,hf⟩ := (trace_iff_injective_domain hj trace_admissible.1).mp red
+  obtain ⟨f,hi,hf⟩ := (trace_iff_injective_domain (W := univ) hj trace_admissible.1).mp red
   obtain ⟨a,ha,pos⟩ := h univ trace_admissible.1 f hi
   exact pos (hf a ha)
 

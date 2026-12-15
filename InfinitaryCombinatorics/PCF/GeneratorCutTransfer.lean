@@ -48,9 +48,9 @@ theorem OnSupport.cofinal_generator (h : OnSupport a (S ∩ Iio i) τ)
   intro ξ hξ
   obtain ⟨j,hj,hk⟩ := hc _ hl _ hξ
   obtain ⟨U,hU,hs,ht⟩ := h
-  have he : U.Eventually (B τ) := (hU.small_or_compl_small _).resolve_left
+  have he : U.Eventually (· ∈ (B τ)) := (hU.small_or_compl_small _).resolve_left
     (ultra_generator hr hp (hB τ) hU ht)
-  have hs' : U.Small (S ∩ Iic j : Set I) := by
+  have hs' : U.Small (· ∈ (S ∩ Iic j : Set I)) := by
     by_contra hn
     exact hmin j hj ⟨U,hU,hn,ht⟩
   by_contra hn

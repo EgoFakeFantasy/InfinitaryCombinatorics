@@ -62,7 +62,7 @@ theorem ContinuousBelow.club_accumulation (hc : ContinuousBelow k)
   choose b hl hs hp using fun i => hP (k i) (hb i)
   choose f hf using fun i => he _ (hl i)
   have hD := diagonalClubHypothesis_of_small_initial_segments hn
-    (smallInitialSegments_ord_toType_of_isRegular hd) (fun i => Ici (f i)) (fun _ => isClub_Ici _)
+    (smallInitialSegments_ord_toType_of_isRegular hd) (fun i => Ici (f i)) (fun _ => PcfProject.isClub_Ici _)
   have hL := strictLimitPoints_isClub hn (show IsCofinal (univ : Set (Point δ)) from
     fun i => ⟨i,mem_univ _,le_rfl⟩)
   refine ⟨_,hD.inter hn hL,fun i hi => ?_⟩
@@ -99,7 +99,7 @@ theorem not_closed_iff_club_pp (hm : L.IsSingular) (hd : δ.IsRegular) (hu : ℵ
     obtain ⟨C,hC,h⟩ := hc.club_accumulation hd hu hg hb he hP
     have hδ := (cof_ord_of_cardinal_sequence hg hb he).trans ((Ordinal.cof_toType _).trans hd.cof_ord)
     obtain ⟨z,hz⟩ := he _ (max_lt ht (hδ.symm.trans_lt hm.cof_ord_lt))
-    refine ⟨_,hC.inter hn (isClub_Ici z),fun i hi => ?_⟩
+    refine ⟨_,hC.inter hn (PcfProject.isClub_Ici z),fun i hi => ?_⟩
     have hi' := (h i hi.1).1
     obtain ⟨hlo,hbig⟩ := max_lt_iff.mp (hz.trans_le (hg.monotone hi.2))
     have hsing := hc.singular hg hi' hu hbig
@@ -113,7 +113,7 @@ theorem not_closed_iff_club_pp (hm : L.IsSingular) (hd : δ.IsRegular) (hu : ℵ
       max_lt hθη ((le_max_right _ _).trans_lt hξη),hp.trans (ppAt_mono hs hco (le_max_left _ _))⟩
   rintro ⟨C,hC,h⟩ ⟨ξ,hξ,hcl⟩
   obtain ⟨z,hz⟩ := he _ (max_lt ht hξ)
-  have hD := hC.inter hn (isClub_Ici z)
+  have hD := hC.inter hn (PcfProject.isClub_Ici z)
   obtain ⟨i,hi,hlim⟩ := club_cof_point isRegular_aleph0 hd hu hD
   have hm' := strictLimitPoints_subset_of_dirSupClosed hD.dirSupClosed hlim
   obtain ⟨hs,hsing,hp⟩ := h i hm'.1

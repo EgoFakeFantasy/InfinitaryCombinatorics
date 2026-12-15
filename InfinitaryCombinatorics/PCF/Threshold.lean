@@ -29,7 +29,7 @@ theorem cofBelow_iff {J : Ideal I} {μ : Cardinal.{u}}
 /-- J below κ: every ultrafilter concentrating on the set has reduced-product
 cofinality strictly below κ. -/
 def belowIdeal (κ : Cardinal.{u}) : Ideal I where
-  Small s := ∀ J : Ideal I, J.IsUltrafilterDual → ¬ J.Small (· ∈ s) → CofBelow a J κ
+  Small s := ∀ J : Ideal I, J.IsUltrafilterDual → ¬ J.Small s → CofBelow a J κ
   empty_small := fun J _ hn => (hn J.empty_small).elim
   subset_small h hsub J hu hn := h J hu (fun hs => hn (J.subset_small hs hsub))
   union_small := by

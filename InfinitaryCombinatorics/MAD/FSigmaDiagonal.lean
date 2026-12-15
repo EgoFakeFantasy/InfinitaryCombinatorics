@@ -61,7 +61,7 @@ theorem card_le : #{J : SetIdeal ℕ | FSigma J} ≤ 𝔠 := by
     apply Subtype.ext
     apply PcfProject.Ideal.ext
     intro s
-    have h : Positive I.val s ↔ Positive J.val s := by
+    have h : Positive I.val {n | s n} ↔ Positive J.val {n | s n} := by
       rw [hF,hF,e]
     exact not_iff_not.mp h
   refine (mk_le_of_injective hi).trans ?_

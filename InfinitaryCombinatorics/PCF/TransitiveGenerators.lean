@@ -10,8 +10,8 @@ universe u
 variable {I : Type u} {a : I → Cardinal.{u}} {θ : Cardinal.{u}} {S T : Set I}
 
 theorem Generates.replace (h : Generates a θ S)
-    (hd : (belowIdeal a θ).Small (S \ T : Set I))
-    (ht : (belowIdeal a (Order.succ θ)).Small T) : Generates a θ T := by
+    (hd : (belowIdeal a θ).Small (· ∈ (S \ T : Set I)))
+    (ht : (belowIdeal a (Order.succ θ)).Small (· ∈ T)) : Generates a θ T := by
   intro X
   constructor
   · intro hx
@@ -46,7 +46,7 @@ theorem transitive_generators (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a 
     let τ := Order.succ #I
     have hτ : τ.IsRegular := isRegular_succ (aleph0_le_mk I)
     obtain ⟨A,hA⟩ := closed_generators_for hr hp a
-    let J (j : I) := (belowIdeal a (a j)).localize (A j)
+    let J (j : I) := (belowIdeal a (a j)).localize (· ∈ (A j))
     have sc (j) : Nonempty (PointwiseStrictScale (frame a (J j)) (length (a j))) :=
       (carries_iff hr hp (hr j) _).mpr (hA j).1.small
     let s (j) := Classical.choice (sc j)
@@ -69,7 +69,7 @@ theorem transitive_generators (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a 
     obtain ⟨seed,hseed⟩ := section_bound hr hp v
     obtain ⟨c,hc,agree⟩ := hf seed
     let R (j : I) := {i | τ < a i ∧ ∃ p, path j (c j) p i = c i}
-    have small (j) : (K j).Small (R j) := by
+    have small (j) : (K j).Small (· ∈ (R j)) := by
       apply (K j).subset_small (hv j (c j))
       rintro i ⟨hi,p,he⟩ hw
       have lt := (hb j (c j) p i).trans_le hw.1

@@ -18,7 +18,7 @@ in some row, all but finitely many blocks meet the given dual member.
 The exceptional family consists of blocks, not points. -/
 def Diagonal (J : SetIdeal ℕ) : Prop :=
   ∃ F : ℕ → Set (Set ℕ), (∀ n, FinPositive J (F n)) ∧
-    ∀ u : Set ℕ, J.Small uᶜ → ∃ n, {s ∈ F n | Disjoint s u}.Finite
+    ∀ u : Set ℕ, J.Small (· ∉ u) → ∃ n, {s ∈ F n | Disjoint s u}.Finite
 
 theorem diagonal_iff_not_ss :
     Diagonal J ↔ ¬ ShelahSteprans J := by
@@ -33,7 +33,7 @@ theorem diagonal_iff_not_ss :
     unfold ShelahSteprans at hn
     push Not at hn
     obtain ⟨X,hX,h⟩ := hn
-    exact ⟨fun _ => X,fun _ => hX,fun u hu => ⟨0,(h _ hu).subset fun s hs =>
+    exact ⟨fun _ => X,fun _ => hX,fun u hu => ⟨0,(h uᶜ hu).subset fun s hs =>
       ⟨hs.1,fun _ hx => Set.disjoint_left.mp hs.2 hx⟩⟩⟩
 
 theorem second_iff_diagonal (hj : Admissible J) :

@@ -34,7 +34,7 @@ theorem GammaClosedBeyond.prescribed_club (h : GammaClosedBeyond L θ σ ξ)
   have hP := h.cofinal hm.isSuccLimit (hu.trans_eq heq.symm) hr ht
   obtain ⟨C,hC,hacc⟩ := hc.club_accumulation hd hu hg hb he hP
   obtain ⟨z,hz⟩ := he _ (max_lt h.1 (heq.symm.trans_lt hm.cof_ord_lt))
-  refine ⟨_,hC.inter hn (isClub_Ici z),fun i hi => ?_⟩
+  refine ⟨_,hC.inter hn (PcfProject.isClub_Ici z),fun i hi => ?_⟩
   obtain ⟨hl,ha⟩ := hacc i hi.1
   obtain ⟨hxi,hδ⟩ := max_lt_iff.mp (hz.trans_le (hg.monotone hi.2))
   exact ⟨hl,hc.singular hg hl hu hδ,gammaClosedBeyond_of_limit hxi ha⟩

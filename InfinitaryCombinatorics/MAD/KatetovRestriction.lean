@@ -31,7 +31,8 @@ theorem traceFamily_iff {b : Set s} :
 theorem traceFamily_map (A : Set (Set ℕ)) (s : Set ℕ) :
     StrongKatetovMap (generatedIdeal A) (generatedIdeal (traceFamily A s)) Subtype.val := by
   refine ⟨katetovMap_generated_iff.mpr ⟨fun n => inIdeal_of_finite _
-    ((finite_singleton n).preimage Subtype.val_injective.injOn),?_⟩,?_⟩
+    (show ((Subtype.val : s → ℕ) ⁻¹' {n}).Finite from
+      (finite_singleton n).preimage Subtype.val_injective.injOn),?_⟩,?_⟩
   · intro a ha
     by_cases hf : ((Subtype.val : s → ℕ) ⁻¹' a).Finite
     · exact inIdeal_of_finite _ hf
@@ -44,7 +45,7 @@ theorem traceFamily_map (A : Set (Set ℕ)) (s : Set ℕ) :
 theorem traceFamily_ideal {t : Set s} :
     InIdeal (traceFamily A s) t ↔ InIdeal A (Subtype.val '' t) :=
   ⟨fun h => (traceFamily_map A s).2 t h,fun h =>
-    InIdeal.mono ((traceFamily_map A s).1 _ h) (fun _ hx => mem_image_of_mem _ hx)⟩
+    InIdeal.mono ((traceFamily_map A s).1 (Subtype.val '' t) h) (fun _ hx => mem_image_of_mem _ hx)⟩
 
 theorem traceFamily_ad (ha : ADFamily A) (s : Set ℕ) : ADFamily (traceFamily A s) := by
   refine ⟨fun _ h => h.1,?_⟩
@@ -258,6 +259,6 @@ theorem WeaklyTight.equiv_trace (ha : WeaklyTight A) (hb : MAD B)
   rw [traceFamily_ideal (A := A),image_image]
   change _ ↔ InIdeal A ((f ∘ Subtype.val) '' r)
   exact ⟨hg.2 r,fun h =>
-    InIdeal.mono (hg.1 _ h) (fun _ hx => mem_image_of_mem _ hx)⟩
+    InIdeal.mono (hg.1 ((f ∘ Subtype.val) '' r) h) (fun _ hx => mem_image_of_mem _ hx)⟩
 
 end InfinitaryCombinatorics.MADTheory

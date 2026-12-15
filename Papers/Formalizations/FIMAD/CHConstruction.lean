@@ -26,7 +26,7 @@ noncomputable def registeredWitness (x : ι) (p : Set.Iio x → FIStage)
     (I : Set ℕ) (γ : ι) : Set ℕ :=
   if h : γ < x then (p ⟨γ, h⟩).witness else I
 
-def requirements (C : ι → R0.FinSequence ℕ) (X : ι → Set ℕ)
+noncomputable def requirements (C : ι → R0.FinSequence ℕ) (X : ι → Set ℕ)
     (B : Set (Set ℕ)) (x : ι) (p : Set.Iio x → FIStage) (I : Set ℕ) : Set (Set ℕ) :=
   insert (X x) (⋃ γ ∈ Set.Iic x, ⋃ F ∈ {F : Set (Set ℕ) | F.Finite ∧ F ⊆ oldFamily B x p},
     {blocksOver (C γ) (tracePattern (C γ) (registeredWitness x p I γ) F)})

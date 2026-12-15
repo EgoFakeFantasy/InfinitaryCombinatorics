@@ -91,7 +91,7 @@ theorem stem_bound (proper : ¬ InIdeal A univ)
   obtain ⟨Y,hy,havoid⟩ := finHurewicz_iff.mp h _ (increments_positive proper hv t)
   choose g hg using fun n => row_bound (hy n).1 (hy n).2
   refine ⟨g,fun p hp => ?_⟩
-  obtain ⟨k,hk⟩ := havoid _ p.small
+  obtain ⟨k,hk⟩ := havoid (univ \ p.pool) p.small
   exact ⟨k,fun n hn => hg n p hp (hk n hn)⟩
 
 /-- The same ground function works for every possible old lower bound,

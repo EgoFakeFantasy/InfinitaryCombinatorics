@@ -47,7 +47,7 @@ theorem continuous_club_hits (hd : δ.IsRegular) (hu : ℵ₀ < δ)
   choose z hz hl using fun i => hs _ (hb i)
   choose f hf using fun i => ht _ (hl i).2
   have hD := diagonalClubHypothesis_of_small_initial_segments hcf
-    (smallInitialSegments_ord_toType_of_isRegular hd) (fun i => Ici (f i)) (fun _ => isClub_Ici _)
+    (smallInitialSegments_ord_toType_of_isRegular hd) (fun i => Ici (f i)) (fun _ => PcfProject.isClub_Ici _)
   have hL := strictLimitPoints_isClub hcf (show IsCofinal (univ : Set (Point δ)) from
     fun i => ⟨i,trivial,le_rfl⟩)
   refine ⟨_,hD.inter hcf hL,fun i hi ξ hξ => ?_⟩
@@ -72,13 +72,13 @@ theorem SuccessorProbes.high_rows (p : SuccessorProbes a μ k g r)
   · intro ξ hξ
     obtain ⟨i,hi⟩ := ht ξ hξ
     apply (pointNS_normal hd hu).2
-    refine ⟨_,isClub_Ici i,fun z hz hn => hn ?_⟩
+    refine ⟨_,PcfProject.isClub_Ici i,fun z hz hn => hn ?_⟩
     dsimp only
     rw [p.row]
     exact (hi.trans_le ((hg.monotone hz).trans (le_max_right _ _))).trans (lt_finStep_succ _ _)
   · obtain ⟨i,hi⟩ := ht δ hl
     apply (pointNS_normal hd hu).2
-    refine ⟨_,isClub_Ici i,fun z hz hn => hn ?_⟩
+    refine ⟨_,PcfProject.isClub_Ici i,fun z hz hn => hn ?_⟩
     dsimp only
     rw [p.row,max_eq_right (hi.trans_le (hg.monotone hz)).le]
   intro l
@@ -158,7 +158,7 @@ theorem SuccessorProbes.aligned_club (p : SuccessorProbes a μ k g r)
   obtain ⟨C,hC,hrow⟩ := p.high_rows hd hu hl hm hg hc hb ht h
   obtain ⟨D,hD,hband⟩ := finite_club_all hd hu
     (fun j => continuous_club_hits hd hu hg hc hb ht (hhit j))
-  refine ⟨_,((hC.inter hcf hD).inter hcf hL).inter hcf (isClub_Ici i₀),fun i hi => ?_⟩
+  refine ⟨_,((hC.inter hcf hD).inter hcf hL).inter hcf (PcfProject.isClub_Ici i₀),fun i hi => ?_⟩
   have hh := hi₀.trans_le (hg.monotone hi.2)
   have hs' := hc.singular hg (isSuccLimit_of_mem_strictLimitPoints_univ hi.1.2) hu hh
   exact ⟨hh,hs',p.band_alignment h hcl hh hs' (hpp i hh hs') (hrow i hi.1.1.1) (hband i hi.1.1.2)⟩

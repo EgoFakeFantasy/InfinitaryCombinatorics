@@ -47,7 +47,7 @@ theorem projects_of_ladder {f : Point θ → I → Ordinal.{u}}
       simp only [A,mk_prod,Cardinal.lift_id,Point,mk_ord_toType]
       exact (mul_le_mul' hi le_rfl).trans_eq (mul_eq_self hk)
     exact Order.lt_succ_iff.mpr ((add_le_add_left h 1).trans_eq (add_one_eq hk))
-  have mono (x y) (h : x ≤ y) : K.Small (B x \ B y : Set A) := by
+  have mono (x y) (h : x ≤ y) : K.Small (· ∈ (B x \ B y : Set A)) := by
     rcases h.eq_or_lt with rfl | h
     · rw [diff_self]
       exact K.empty_small

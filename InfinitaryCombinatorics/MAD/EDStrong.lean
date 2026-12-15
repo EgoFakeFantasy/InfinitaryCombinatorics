@@ -108,7 +108,7 @@ theorem ed_simultaneous_extension (ha : F.Pairwise ED) (hb : #F < boundingNumber
         intro hf
         exact ((ed_iff_graph_inter (f := g) (g := g)).mpr (hf.subset inter_subset_left)).ne rfl
       exact inf.mono (fun _ h => ⟨Or.inr h,h⟩)
-    | succ i => exact (hits i).mono (fun _ h => ⟨Or.inl h.1,h.2⟩)
+    | succ i => apply (hits i).mono; exact (fun _ h => ⟨Or.inl h.1,h.2⟩)
   obtain ⟨f,sub,hf⟩ := splice_active_graphs v act
   refine ⟨f,fun k hk => ed_iff_graph_inter.mpr ?_,fun i h => hf (i+1) ?_⟩
   · apply ((hX _ (mem_image_of_mem _ hk)).union (ed_iff_graph_inter.mp (hg _ hk))).subset
@@ -137,7 +137,7 @@ theorem EDClosed.past {P : Set (ℕ → ℕ) → Prop} (hp : EDClosed P)
     P (F ∪ f '' S) := by
   refine hp _ (fun H sub fin => ?_)
   have e : ∃ t ⊆ f '' S, t.Finite ∧ H \ F = t :=
-    ⟨_,fun _ hx => (sub hx.1).resolve_left hx.2,fin.diff,rfl⟩
+    ⟨H \ F,fun _ hx => (sub hx.1).resolve_left hx.2,fin.diff,rfl⟩
   obtain ⟨t,ts,tf,he⟩ := exists_subset_image_finite_and.mp e
   rcases t.eq_empty_or_nonempty with rfl | ht
   · simp only [image_empty] at he
@@ -207,7 +207,7 @@ theorem ed_schedule {T : Type} [Nonempty T] (ht : #T ≤ 𝔠)
 
 theorem pairwiseED_insert (ha : F.Pairwise ED) (h : ∀ g ∈ F, ED f g) :
     (insert f F).Pairwise ED := by
-  exact ha.insert_of_notMem (fun hx => (h _ hx).ne rfl) fun g hg => ⟨h _ hg,(h _ hg).symm⟩
+  exact ha.insert_of_notMem fun g hg => ⟨h _ hg,(h _ hg).symm⟩
 
 /-- Theorem 15 with a prescribed, possibly empty, initial ED family. -/
 theorem stronglyMADED_extension (h : boundingNumber = 𝔠)

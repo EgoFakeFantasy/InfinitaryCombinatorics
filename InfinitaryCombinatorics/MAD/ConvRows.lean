@@ -20,7 +20,7 @@ private theorem edge_gt (x : ℝ) (n : ℕ) : x < edge x n := by
     (Nat.cast_nonneg n) zero_lt_one))
 
 private theorem edge_tendsto (x : ℝ) : Tendsto (edge x) atTop (𝓝 x) := by
-  simpa only [edge,add_zero] using
+  simpa only [edge,add_zero] using!
     (tendsto_const_nhds (x := x)).add
       (tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ))
 

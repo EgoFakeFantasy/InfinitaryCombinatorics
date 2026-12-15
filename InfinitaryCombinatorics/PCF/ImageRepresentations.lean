@@ -41,7 +41,7 @@ theorem ImagePossible.extract (h : ImagePossible A a σ τ)
   obtain ⟨hτ,J,hj,hc,he,htcf⟩ := h
   obtain ⟨s⟩ := strict_scale_of_tcf hr htcf hτ
   obtain ⟨p,hp⟩ := he
-  have he' : J.Eventually (range p) :=
+  have he' : J.Eventually (· ∈ (range p)) :=
     hp _ (A.eventually_of_forall fun y => mem_range_self y)
   obtain ⟨ν,hν,hv,T,hT,hpos,ha,he''⟩ := extract_gamma_support hr hin hmin hle hj he' ht hτ s
   let K := J.restrictAlong (Subtype.val : T → I)
@@ -71,8 +71,8 @@ theorem ImageRep.mem_spectrum (h : ImageRep A ν σ τ) (ht : #Y ≤ κ)
     (hk : κ < ν) (hl : ν ≤ L) : τ ∈ ImageSpectrum A L κ σ := by
   obtain ⟨hτ,I,a,J,hi,hin,hr,_,ha,hj,hc,he,htail,htcf⟩ := h
   let T := {i | κ < a i}
-  have hv : J.Eventually T := htail κ hk
-  have hp : ¬ J.Small T := fun h => hj (J.subset_small (J.union_small h hv)
+  have hv : J.Eventually (· ∈ T) := htail κ hk
+  have hp : ¬ J.Small (· ∈ T) := fun h => hj (J.subset_small (J.union_small h hv)
     fun i _ => or_iff_not_imp_left.mpr id)
   obtain ⟨hm,hf⟩ := restrict_tcf hr hj hτ htcf hv
   exact ⟨T,fun i => a i.val,(mk_set_le T).trans (hi.trans ht),hin.comp Subtype.val_injective,

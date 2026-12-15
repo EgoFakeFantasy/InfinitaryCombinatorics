@@ -67,7 +67,7 @@ theorem Schedule.finiteToOne [TopologicalSpace Y] [DiscreteTopology Y] [Finite Y
 /-- A prefix-reading map suffices, without choosing a topology. -/
 theorem reduce [Nonempty Y] (hc : Reads F) (hit : ∀ x, F x ∈ visits W)
     (map : ∀ a : Set (ℕ → X), I.Small (· ∈ a) → J.Small (· ∈ (F ⁻¹' a : Set (ℕ → Y)))) :
-    Katetov ((ideal I).localize W) (ideal J) := by
+    Katetov ((ideal I).localize (· ∈ W)) (ideal J) := by
   obtain ⟨_,_,hw⟩ := hit Classical.ofNonempty 0
   obtain ⟨f,hf⟩ := schedule F (Set.nonempty_of_mem hw)
   exact ⟨f,fun a ha => J.subset_small (map (visits (a ∩ W)) ha)
@@ -76,7 +76,7 @@ theorem reduce [Nonempty Y] (hc : Reads F) (hit : ∀ x, F x ∈ visits W)
 theorem reduce_finite [TopologicalSpace Y] [DiscreteTopology Y] [Finite Y] [Nonempty Y]
     (hc : Reads F) (hit : ∀ x, F x ∈ visits W)
     (map : ∀ a : Set (ℕ → X), I.Small (· ∈ a) → J.Small (· ∈ (F ⁻¹' a : Set (ℕ → Y)))) :
-    KatetovBlass ((ideal I).localize W) (ideal J) := by
+    KatetovBlass ((ideal I).localize (· ∈ W)) (ideal J) := by
   obtain ⟨_,_,hw⟩ := hit Classical.ofNonempty 0
   obtain ⟨f,hf⟩ := schedule F (Set.nonempty_of_mem hw)
   exact ⟨f,hf.finiteToOne hc hit,fun a ha => J.subset_small (map (visits (a ∩ W)) ha)
@@ -95,12 +95,12 @@ theorem continuous_katetov [TopologicalSpace X] [DiscreteTopology X]
   rwa [inter_univ] at h
 
 theorem full_visits [Nonempty X] (I : SetIdeal (ℕ → X)) (hit : ∀ x, x ∈ visits W) :
-    Katetov ((ideal I).localize W) (ideal I) :=
+    Katetov ((ideal I).localize (· ∈ W)) (ideal I) :=
   reduce (F := id) (fun _ k => ⟨k,fun _ h => h⟩) hit (fun _ h => h)
 
 theorem full_visits_finite [TopologicalSpace X] [DiscreteTopology X] [Finite X] [Nonempty X]
     (I : SetIdeal (ℕ → X)) (hit : ∀ x, x ∈ visits W) :
-    KatetovBlass ((ideal I).localize W) (ideal I) :=
+    KatetovBlass ((ideal I).localize (· ∈ W)) (ideal I) :=
   reduce_finite (F := id) (fun _ k => ⟨k,fun _ h => h⟩) hit (fun _ h => h)
 
 end InfinitaryCombinatorics.SetIdeal.VisitTrace

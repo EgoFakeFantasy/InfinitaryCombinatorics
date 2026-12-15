@@ -99,7 +99,9 @@ theorem positive_rows (ha : ADFamily A) (hx : ¬ InIdeal A X) :
     apply inf
     refine (ideal_traces_finite ha small).subset ?_
     rintro _ ⟨n,rfl⟩
-    exact ⟨(e n).property.1,(hit n).mono fun x f => ⟨f.2,f.1.2⟩⟩
+    refine ⟨(e n).property.1,?_⟩
+    apply (hit n).mono
+    exact fun x f => ⟨f.2,f.1.2⟩
   obtain ⟨b,hb,inf,o⟩ := escape_of_small_traces ha hx
     ((le_aleph0_iff_set_countable.mpr (not_infinite.mp h).countable).trans_lt
       (aleph0_lt_boundingNumber.trans_le boundingNumber_le_almostDisjointnessNumber))

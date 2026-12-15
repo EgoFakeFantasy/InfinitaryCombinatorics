@@ -29,7 +29,7 @@ def CutExtension (V : Set (Section a)) (τ : Cardinal.{u}) : Prop :=
 
 /-- An agreement set of two simultaneous least cuts is closed. -/
 theorem agreement_closed (hr : ∀ i, (a i).IsRegular)
-    (hJ : ∀ i T, OnSupport a T (a i) → ¬ (J i).Small T)
+    (hJ : ∀ i T, OnSupport a T (a i) → ¬ (J i).Small (· ∈ T))
     (hx : ∀ j, LeastAt s j (x j) x) (hy : ∀ j, LeastAt s j (y j) y) :
     pcfClosure a {i | x i = y i} = {i | x i = y i} := by
   refine Subset.antisymm ?_ (subset_pcfClosure hr _)
@@ -41,7 +41,7 @@ is one. The single bound on these representatives makes their
 agreement with the actual cut small at the successor threshold. -/
 theorem cut_extension_request (hr : ∀ i, (a i).IsRegular)
     (hd : δ.IsRegular) (hi : #I < δ) (hp : ∀ i, δ < a i)
-    (hJ : ∀ i T, OnSupport a T (a i) → ¬ (J i).Small T)
+    (hJ : ∀ i T, OnSupport a T (a i) → ¬ (J i).Small (· ∈ T))
     (hv : ∀ c ∈ V, ∀ i, LeastAt s i (c i) c)
     (hτ : Possible a τ) :
     ∃ G : Section a → Section a, ∀ (r : Point δ → Section a) (c : Section a),
@@ -52,7 +52,7 @@ theorem cut_extension_request (hr : ∀ i, (a i).IsRegular)
   have hprog (i) := hi.trans (hp i)
   obtain ⟨i,h⟩ := hτ.lower hr
   obtain ⟨A,hA⟩ := progressive_generator hr hprog hτ
-  let K := (belowIdeal a τ).localize A
+  let K := (belowIdeal a τ).localize (· ∈ A)
   obtain ⟨sc⟩ : Nonempty (PointwiseStrictScale (frame a K) (length τ)) :=
     (carries_iff hr hprog hτ.1 _).mpr hA.small
   obtain ⟨e,F,he⟩ := read_continuous_cut hd hi hτ.1 ((hp i).trans_le h) sc
@@ -84,7 +84,7 @@ possible label. If the conclusion is false, choose one failed label
 before building the history and request closure only for that label. -/
 theorem all_cut_extensions_request (hr : ∀ i, (a i).IsRegular)
     (hd : δ.IsRegular) (hi : #I < δ) (hp : ∀ i, δ < a i)
-    (hJ : ∀ i T, OnSupport a T (a i) → ¬ (J i).Small T)
+    (hJ : ∀ i T, OnSupport a T (a i) → ¬ (J i).Small (· ∈ T))
     (hv : ∀ c ∈ V, ∀ i, LeastAt s i (c i) c) :
     ∃ G : Section a → Section a, ∀ (r : Point δ → Section a) (c : Section a),
       (∀ i, ContinuousCut (fun t => r t i) (c i)) →

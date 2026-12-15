@@ -33,7 +33,7 @@ theorem AnalyticRamsey.meets (hr : J.AnalyticRamsey) (hj : J.Admissible)
   have ha := hp.infinite hj
   refine ⟨a,(hu.small_or_compl_small _).resolve_left hp,?_⟩
   rcases hd with h|h
-  · simpa using (show I.Small (((↑(∅ : Finset ℕ) : Set ℕ) ∪ a) : Set ℕ) from h a Subset.rfl ha)
+  · simpa using (show I.Small (· ∈ ((↑(∅ : Finset ℕ) : Set ℕ) ∪ a)) from h a Subset.rfl ha)
   obtain ⟨t,sub,hi,sm⟩ := ht a ha
   exact (h t sub hi (by simpa using sm)).elim
 
@@ -81,7 +81,7 @@ theorem homogeneous_obstruction (hj : J.Admissible) (hu : J.IsUltrafilterDual)
     refine katetovMap_generated_iff.mpr ⟨fun n => hj.2 n,?_⟩
     intro a ha
     change J.Small (· ∈ a)
-    exact (hu.small_or_compl_small a).resolve_right fun h => bad ⟨a,h,ha⟩
+    exact (hu.small_or_compl_small a.Mem).resolve_right fun h => bad ⟨a,h,ha⟩
   have hp : I.Admissible :=
     ⟨fun h => hj.1 (sub univ h),fun i => inIdeal_of_finite _ (finite_singleton i)⟩
   refine ⟨homogeneous_tall c,⟨hp,analytic_generated ?_⟩,sub⟩
@@ -96,7 +96,7 @@ theorem MeetsTallGaunt.ramsey (h : J.MeetsTallGaunt) (hj : J.Admissible)
   by_contra bad
   obtain ⟨ht,hg,sub⟩ := homogeneous_obstruction hj hu (c := c) bad
   obtain ⟨a,ha,sm⟩ := h _ ht hg
-  exact hu.not_small_and_compl_small a ⟨sub a sm,ha⟩
+  exact hu.not_small_and_compl_small a.Mem ⟨sub a sm,ha⟩
 
 theorem happy_iff_meets_tall_gaunt (hj : J.Admissible) (hu : J.IsUltrafilterDual) :
     J.Happy ↔ J.MeetsTallGaunt := by

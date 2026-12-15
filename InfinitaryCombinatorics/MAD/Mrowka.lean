@@ -142,7 +142,8 @@ theorem match_extension (ha : MAD A) (full : family univ ⊆ A) :
   obtain ⟨x,l,y,u,e⟩ := paired _ _ hs ht
   have ky : row y ⊆ Grouping.block q (f x) := by rw [e]; exact (factor y).1
   exact ⟨_,mem_image_of_mem _ (factor x).2,
-    (show (s ∩ row x).Infinite from l).mono (fun _ w => ⟨w.1,(factor x).1 w.2⟩),(show (t ∩ row y).Infinite from u).mono (fun _ w => ⟨w.1,ky w.2⟩)⟩
+    by apply (show (s ∩ row x).Infinite from l).mono; exact (fun _ w => ⟨w.1,(factor x).1 w.2⟩),
+    by apply (show (t ∩ row y).Infinite from u).mono; exact (fun _ w => ⟨w.1,ky w.2⟩)⟩
 
 end Branch
 

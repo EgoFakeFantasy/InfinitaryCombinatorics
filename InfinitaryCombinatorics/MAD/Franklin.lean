@@ -274,7 +274,7 @@ theorem mad_order_two (hm : MAD A) :
 /-- A point of the a.d.-subspace other than infinity remains isolated. -/
 private theorem ad_isolated (n : ℕ) :
     IsOpen ({N n} : Set (OnePoint (PsiSpace A))) := by
-  simpa only [image_singleton] using
+  simpa only [image_singleton] using!
     OnePoint.isOpenEmbedding_coe.isOpenMap _ (isOpen_singleton_nat (𝒜 := A) n)
 
 /-- In contrast to the whole compactum, sequentiality of the one-point

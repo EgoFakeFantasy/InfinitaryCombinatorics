@@ -52,7 +52,7 @@ theorem descending (h : PairSeparators A) {J : SetIdeal ℕ}
     by_cases e : U.Small (· ∈ D i)
     · apply hia (i+1)
       apply (show (a \ D i).Finite from hi).subset
-      exact fun k hk => ⟨hk.2,by simpa only [V,if_pos e] using hk.1 i (Nat.lt_succ_self _)⟩
+      exact fun k hk => ⟨hk.2,by simpa only [V,if_pos e] using! hk.1 i (Nat.lt_succ_self _)⟩
     · apply hib (i+1)
       apply hf.subset
       exact fun k hk => ⟨hk.2,by simpa only [V,if_neg e] using hk.1 i (Nat.lt_succ_self _)⟩
@@ -68,7 +68,7 @@ theorem descending (h : PairSeparators A) {J : SetIdeal ℕ}
     exact ⟨hk.1,fun m h => hk.2 m (h.trans_le l)⟩
   · intro n ht
     have hbc : bᶜ ∈ U.dual := by rw [mem_dual,compl_compl]; exact hl _ hb
-    exact hu.not_small_and_compl_small (T n)
+    exact hu.not_small_and_compl_small (· ∈ T n)
       ⟨hl _ ht,Filter.inter_mem (Filter.inter_mem hm hbc) (hw n)⟩
   · intro a ha
     by_contra hn

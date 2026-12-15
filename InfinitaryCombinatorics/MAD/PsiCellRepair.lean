@@ -27,7 +27,7 @@ theorem System.fixOne (h : System A P) (s : Set ℕ) :
       exact ⟨_,ok.1,fun _ m => m.1,by rw [← sUnion_eq_biUnion]; exact fin⟩
     obtain ⟨a,hit,new,H⟩ := h.meet hi (residual_orthogonal _ _)
     exact ⟨_,subset_insert _ _,H,fun _ => Or.inr ⟨a,⟨mem_insert _ _,
-      hit.mono fun _ m => ⟨m.1.1,m.2⟩⟩,new⟩⟩
+      by apply hit.mono; exact fun _ m => ⟨m.1.1,m.2⟩⟩,new⟩⟩
   exact ⟨A,Subset.rfl,h,fun fin => Or.inl (by_contra fun bad => ok ⟨fin,bad⟩)⟩
 
 theorem System.union_chain {u : ℕ → Set (Set ℕ)} (h : ∀ n, System (u n) P)

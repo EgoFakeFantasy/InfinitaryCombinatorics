@@ -34,9 +34,9 @@ theorem normal_presentation {Y : Type} [TopologicalSpace Y] (ha : ADFamily A)
     ext y
     constructor
     · intro hy
-      have inf : ((p y).val ∩ D).Infinite :=
-        ((ha.1 _ (p y).property).diff (hd.1 _ (mem_image_of_mem p hy))).mono
-          (fun _ h => ⟨h.1,Classical.byContradiction fun e => h.2 ⟨h.1,e⟩⟩)
+      have inf : ((p y).val ∩ D).Infinite := by
+        apply ((ha.1 _ (p y).property).diff (hd.1 _ (mem_image_of_mem p hy))).mono
+        exact (fun _ h => ⟨h.1,Classical.byContradiction fun e => h.2 ⟨h.1,e⟩⟩)
       refine mem_iInter.mpr fun m => ?_
       obtain ⟨n,h,l⟩ := inf.exists_notMem_finite (finite_lt_nat m)
       exact ⟨n,h.2,not_lt.mp l,h.1⟩
@@ -70,7 +70,7 @@ theorem normal_codes (ha : ADFamily A) (hn : NormalSpace (PsiSpace A))
   apply normal_presentation ha hn (rowEquiv A) (rowEquiv A).injective _ U
   intro n
   exact (isOpen_discrete ({true} : Set Bool)).preimage
-    ((continuous_apply n).comp (continuous_subtype_val (p := adCodes A)))
+    ((continuous_apply n).comp (continuous_subtype_val (p := (adCodes A).Mem)))
 
 theorem normal_qSet (ha : ADFamily A) (hn : NormalSpace (PsiSpace A))
     (hu : ¬ A.Countable) : QSet (adCodes A) := by

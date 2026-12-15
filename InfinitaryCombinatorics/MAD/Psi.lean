@@ -86,7 +86,9 @@ theorem tight_iff_compact (ha : R0.AlmostDisjoint A) : Tight A ↔
   · intro ht u hu
     obtain ⟨b,hb,h⟩ := ht.2 u hu
     obtain ⟨K,hk,he⟩ := compact_hull hb
-    exact ⟨K,hk,fun n => (h n).mono fun _ hx => ⟨hx.1,he (mem_image_of_mem _ hx.2)⟩⟩
+    refine ⟨K,hk,fun n => ?_⟩
+    apply (h n).mono
+    exact fun _ hx => ⟨hx.1,he (mem_image_of_mem _ hx.2)⟩
   · intro h
     refine ⟨ha,fun u hu => ?_⟩
     obtain ⟨K,hk,he⟩ := h u hu

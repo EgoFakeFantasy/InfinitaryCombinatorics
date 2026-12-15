@@ -111,7 +111,7 @@ theorem spectrum_bounded (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i)
 At a singular cutoff use `threshold_eq_bounded` instead. -/
 theorem threshold_at_regular (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i)
     (ht : τ.IsRegular) (S : Set I) :
-    (belowIdeal a (Order.succ τ)).Small S ↔ ∀ i ∈ S, a i ≤ τ := by
+    (belowIdeal a (Order.succ τ)).Small (· ∈ S) ↔ ∀ i ∈ S, a i ≤ τ := by
   rw [below_iff_onSupport hr]
   refine ⟨fun hf i hi => Order.lt_succ_iff.mp
     (hf _ (subset_pcfClosure hr S hi)),fun hs ν hn => ?_⟩

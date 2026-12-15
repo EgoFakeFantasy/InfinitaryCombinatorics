@@ -87,8 +87,8 @@ theorem TestsLabels.unsplit_superset (ht : TestsLabels a B b)
   · exact (belowIdeal a _).union_small hS.small
       (below_mono a (Order.succ_le_succ hl.le) _ (hg ν).small)
   · rintro x ⟨U,hu,hn,hc'⟩
-    by_cases hu' : U.Small S
-    · have hbn : ¬ U.Small (B ν) := fun h => hn (U.union_small hu' h)
+    by_cases hu' : U.Small (· ∈ S)
+    · have hbn : ¬ U.Small (· ∈ (B ν)) := fun h => hn (U.union_small hu' h)
       exact (ht ν x ⟨U,hu,hbn,hc'⟩).trans subset_union_right
     exact (hb x ⟨U,hu,hu',hc'⟩).trans subset_union_left
   intro ρ h hl' hc'
