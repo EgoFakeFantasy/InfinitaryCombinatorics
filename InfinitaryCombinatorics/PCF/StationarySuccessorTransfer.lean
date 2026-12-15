@@ -96,7 +96,7 @@ theorem IsNormalIdeal.above_cut (hn : IsNormalIdeal K)
   have hL := strictLimitPoints_isClub hcf (show IsCofinal (univ : Set (Point δ)) from
     fun i => ⟨i,mem_univ _,le_rfl⟩)
   have hlim : K.Eventually fun i => Order.IsSuccLimit i :=
-    hn.2 _ ⟨_,hL,fun _ hi h => h (isSuccLimit_of_mem_strictLimitPoints_univ hi)⟩
+    hn.2 {i | ¬ Order.IsSuccLimit i} ⟨_,hL,fun _ hi h => h (isSuccLimit_of_mem_strictLimitPoints_univ hi)⟩
   have hg := hn.eventually_diag (P := fun j i => k j < d i) (fun j => he _ (hk j))
   refine K.eventually_mono (K.eventually_and (K.eventually_and hlim hg) (he _ hl)) ?_
   rintro i ⟨⟨hi,hs⟩,hh⟩

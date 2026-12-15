@@ -11,6 +11,7 @@ defaultTargets = ["InfinitaryCombinatorics", "Formalizations"]
 
 [[lean_lib]]
 name = "InfinitaryCombinatorics"
+globs = ["InfinitaryCombinatorics", "InfinitaryCombinatorics.Forcing.Boolean"]
 
 [[lean_lib]]
 name = "R0"

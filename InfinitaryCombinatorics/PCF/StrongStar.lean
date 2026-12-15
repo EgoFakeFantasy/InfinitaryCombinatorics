@@ -17,7 +17,7 @@ variable {I X : Type u} [LinearOrder X] {J : Ideal I} {θ : Cardinal.{u}}
 
 /-- Each row has its own exceptional set, paid once for all pairs. -/
 def StronglyIncreasing (J : Ideal I) (f : X → I → Ordinal.{u}) : Prop :=
-  ∃ Z : X → I → Prop, (∀ x, J.Small (· ∈ (Z x))) ∧
+  ∃ Z : X → I → Prop, (∀ x, J.Small (Z x)) ∧
     ∀ ⦃x y⦄, x < y → ∀ i, ¬ Z x i → ¬ Z y i → f x i < f y i
 
 /-- Pay only for the later row, not both rows. -/
@@ -66,7 +66,7 @@ theorem StronglyIncreasing.sandwich (h : StronglyIncreasing J d)
   exact (ho h' _ hx.2.1 hy.1).le
 
 /-- Coordinates omitted by a final segment of rows form a small set. -/
-theorem cofinal_columns {Z : X → I → Prop} (hz : ∀ x, J.Small (· ∈ (Z x)))
+theorem cofinal_columns {Z : X → I → Prop} (hz : ∀ x, J.Small (Z x))
     (hi : #I < Order.cof X) [Nonempty X] :
     J.Eventually fun i => IsCofinal {x | ¬ Z x i} := by
   classical
@@ -159,7 +159,7 @@ theorem strong_of_sandwich [WellFoundedLT X] [NoMaxOrder X]
     StronglyIncreasing J f := by
   have hn (x : X) : (Ioi x).Nonempty := exists_gt x
   let s (x : X) := wellFounded_lt.min (Ioi x) (hn x)
-  have hs (x : X) : x < s x := wellFounded_lt.min_mem _ _
+  have hs (x : X) : x < s x := wellFounded_lt.min_mem (Ioi x) (hn x)
   exact (pointwise_strong h).sandwich s (fun {x y} hxy =>
     wellFounded_lt.min_le (show y ∈ Ioi x from hxy)) hl
     (fun x => J.eventually_mono (hu (hs x)) fun _ p => p.le)

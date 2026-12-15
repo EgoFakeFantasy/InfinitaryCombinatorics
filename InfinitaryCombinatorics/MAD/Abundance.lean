@@ -18,9 +18,9 @@ theorem CompletelySeparable.many (h : CompletelySeparable A) (hs : ¬ InIdeal A 
   have had (n m) (ne : n ≠ m) : (a n ∩ a m).Finite :=
     h.1.2.2 _ (ha n) _ (ha m) (inj.ne ne)
   let u (n) := (a n ∩ s) ∩ partitionPart a n
-  have hi (n) : (u n).Infinite :=
-    ((e n).property.2.diff (partitionPart_almostEqual a had n).2).mono
-      (fun _ hx => ⟨hx.1,not_not.mp fun he => hx.2 ⟨hx.1.1,he⟩⟩)
+  have hi (n) : (u n).Infinite := by
+    apply ((e n).property.2.diff (partitionPart_almostEqual a had n).2).mono
+    exact (fun _ hx => ⟨hx.1,not_not.mp fun he => hx.2 ⟨hx.1.1,he⟩⟩)
   choose x hx using fun n => (hi n).nonempty
   let v (n) := u n \ {x n}
   let piece (t : Set ℕ) := ⋃ n ∈ t, v n

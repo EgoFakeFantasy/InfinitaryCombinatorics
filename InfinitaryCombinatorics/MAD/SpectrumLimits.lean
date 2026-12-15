@@ -107,7 +107,7 @@ theorem spectrum_singular (hk : κ.IsSingular)
     obtain ⟨y,hy,hxy⟩ := hs x
     have ho : μ.ord ≤ o ⟨y,hy⟩ := by
       have h := Ordinal.ToType.mk.symm.monotone hxy
-      simpa only [x,OrderIso.symm_apply_apply] using h
+      simpa only [x,OrderIso.symm_apply_apply] using! h
     exact ⟨⟨y,hy⟩,(ord_le.mp ho).trans_lt (hlt _)⟩
   obtain ⟨ν,hn,hi,hν⟩ := hl _ hk.cof_ord_lt
   obtain ⟨i,_⟩ := hx _ hν

@@ -1,5 +1,10 @@
 # Boolean values and Project sentences / 布尔值与对象句子
 
+Import `InfinitaryCombinatorics.Forcing.Boolean` for Project semantics.
+The shallow umbrella remains independent of YesMetaZFC. Both entries build by default.
+对象语言桥接由独立入口导入。浅层总入口不引入 YesMetaZFC。可运行示例见
+[CheckBoolean.lean](../CheckBoolean.lean)。
+
 ## Scope / 范围
 
 The ground parameters are an external `B : Type u` with
@@ -91,7 +96,7 @@ Mathlib CompleteBooleanAlgebra B + YesMetaZFC.Model.Boolean.Maximum
 3. `zfc_top` transfers upstream `project_zfc`, including its original
    separation, collection and choice proofs. `zfc_sound` handles any
    Project derivation from ZFC. `Point.models_zfc` applies to the very
-   same quotient used in the random forcing example in `Examples.lean`.
+   same quotient used in the random forcing example in `CheckBoolean.lean`.
 4. `zfc_consistent_insert` has parameters `{B : Type u}`,
    `[CompleteBooleanAlgebra B]`, `{s : Project.Sentence}` and
    `sentence B s ≠ ⊥`. Its conclusion is

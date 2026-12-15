@@ -62,8 +62,9 @@ theorem unsplit (X : Set ℕ) : splits generic (checkSubset Algebra X) = ⊥ := 
     exact cone_pos q (bot_unique ((le_inf le_rfl
       ((cone_mono l).trans (le.trans inf_le_right))).trans_eq m))
   have fin : (p.pool ∩ X).Finite := not_not.mp large
-  have inf : (p.pool \ X).Infinite := (p.inf.diff fin).mono
-    fun n hn => ⟨hn.1,fun x => hn.2 ⟨hn.1,x⟩⟩
+  have inf : (p.pool \ X).Infinite := by
+    apply (p.inf.diff fin).mono
+    exact fun n hn => ⟨hn.1,fun x => hn.2 ⟨hn.1,x⟩⟩
   obtain ⟨q,l,e⟩ := thin diff_subset inf
   have m := misses q (checkSubset Algebra X) (by
     rw [e]

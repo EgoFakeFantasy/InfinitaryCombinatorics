@@ -104,7 +104,7 @@ theorem summand_map (ha : ADFamily A) (hp : ∀ a ∈ A, MaximalOn (P a) a)
     (hr : range e = a) (eq : P a = Set.image e '' B) :
     StrongKatetovMap (generatedIdeal (refinement A P)) (generatedIdeal B) e := by
   refine ⟨katetovMap_generated_iff.mpr ⟨fun n => inIdeal_of_finite _
-    ((finite_singleton n).preimage he.injOn),?_⟩,?_⟩
+    (show (e ⁻¹' {n}).Finite from (finite_singleton n).preimage he.injOn),?_⟩,?_⟩
   · intro t ht
     obtain ⟨u,hu,hm⟩ := mem_refinement.mp ht
     by_cases h : u = a
