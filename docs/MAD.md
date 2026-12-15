@@ -359,6 +359,12 @@ Boolean 覆盖不必是逐点覆盖；每一层漏掉的点单独证为至多可
 - [GreedyTrace](../InfinitaryCombinatorics/MAD/GreedyTrace.lean) + [BlockExtension](../InfinitaryCombinatorics/MAD/BlockExtension.lean) → [PseudocompactExtension](../InfinitaryCombinatorics/MAD/PseudocompactExtension.lean)：[Corral–Rodrigues，定理 5](https://arxiv.org/pdf/2309.03405v2#page=4)。`pseudocompact_of_ap_eq_c` 仅由 𝔞𝔭 = 𝔠 得到大小 𝔠 的 MAD，其 Ψ 空间的 Vietoris 超空间伪紧；`pseudocompact_extension_of_ap_eq_c` 还保留预先指定的任意大小小于 𝔠 的无限 AD 种子。
 - 这里不再要求 𝔰 = 𝔠，也不声称得到有限相交性。递归对每个 (块列, 候选上邻域) 和旧有限子族统一处理理想正的余集，所以可在递归后按新成员的加入次序贪心选择迹。每列的超滤可不同。若上邻域失效，每个已接受的有限测试对应的余集均为正；该阶段选出的新成员因此必须被接受，却在上邻域外有无穷多点，矛盾。
 
+### MadMathiasTail
+
+[TailBlocks](../InfinitaryCombinatorics/MAD/TailBlocks.lean) → [DisjointBlockNames](../InfinitaryCombinatorics/Forcing/DisjointBlockNames.lean) → [MadMathiasTail](../InfinitaryCombinatorics/Forcing/MadMathiasTail.lean)
+
+复现 BGHR 定义 55、命题 56。先用 𝔡 = ℵ₁ 构造 ω₁ 长的尾分块分裂族。保持部分不需要这个基数假设：任给这样的族，与含 Fin 的真 Hurewicz 理想，使用其对偶滤子 Mathias–Prikry 序。对任意布尔条件所迫的无限两两不交有限集族，构造一个地模截点，所有更晚指标在整个原条件上同时无限次整块包含和整块避开。对 Shelah–Steprāns MAD，保持这一分裂性和破坏其自身极大性发生在同一偏序上。无迭代或模型存在性断言。
+
 ## English
 
 Import `InfinitaryCombinatorics` and open `InfinitaryCombinatorics.MADTheory`. See [Examples](../Examples.lean). MAD families are infinite here. A positive set lies outside the generated ideal I(A). Complete separability requires literal containment of a member.
@@ -727,6 +733,12 @@ The proof follows [Schrittesser, §§2–3](https://arxiv.org/pdf/1703.01806#pag
 
 - [GreedyTrace](../InfinitaryCombinatorics/MAD/GreedyTrace.lean) + [BlockExtension](../InfinitaryCombinatorics/MAD/BlockExtension.lean) → [PseudocompactExtension](../InfinitaryCombinatorics/MAD/PseudocompactExtension.lean): [Corral–Rodrigues, Theorem 5](https://arxiv.org/pdf/2309.03405v2#page=4). `pseudocompact_of_ap_eq_c` gives a MAD of size 𝔠 with pseudocompact Vietoris hyperspace. The formal proof also preserves a prescribed infinite AD seed of size < 𝔠 (`pseudocompact_extension_of_ap_eq_c`).
 - We do **not** assume 𝔰 = 𝔠 or conclude fin-intersection. We handle every positive finite request for each pair (block sequence, proposed upper test). Thus one occurrence of a pair suffices, and `greedy_ultrafilter` can select traces in order after the recursion. A failed upper test leaves a positive remainder for every finite set of earlier accepted traces. This forces acceptance of the new member, which nevertheless has infinitely many points outside the test. The free ultrafilter can depend on the block sequence. This is not the assertion that a single ultrafilter works for all of them.
+
+### Preserve tail block-splitting under Hurewicz Mathias forcing
+
+[TailBlocks](../InfinitaryCombinatorics/MAD/TailBlocks.lean) → [DisjointBlockNames](../InfinitaryCombinatorics/Forcing/DisjointBlockNames.lean) → [MadMathiasTail](../InfinitaryCombinatorics/Forcing/MadMathiasTail.lean)
+
+[Brendle–Guzmán–Hrušák–Raghavan, Definition 55 and Proposition 56](https://arxiv.org/pdf/2206.14936#page=18). Construct an ω₁-indexed tail block-splitting family when 𝔡 = ℵ₁. Without this cardinal hypothesis, every given tail block-splitting family survives the Mathias–Prikry order for any proper ideal containing Fin whose Cantor codes are Hurewicz. Names range over arbitrary families of finite subsets, not just interval partitions. Below any Boolean value forcing infinite pairwise disjointness, a single ground ordinal works on the whole cone for every later splitter, with both full containment and avoidance infinitely often. Specialize to the same order that destroys its own Shelah–Steprāns MAD. No general iteration theorem or consistency claim.
 
 ## 参考文献 · References
 

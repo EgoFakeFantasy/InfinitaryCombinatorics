@@ -4022,3 +4022,20 @@ example {P Q : Type} [Preorder P] [Preorder Q] {π : Q → P} (proj : IsProjecti
   proper.of_embedding proj.injective
 
 end ProperProjectionConsumers
+
+namespace InfinitaryCombinatorics
+open Set Cardinal
+open MADTheory.TailBlocks
+example (hd : Invariants.dominatingNumber = ℵ₁) :
+    ∃ S : Index → Set ℕ, Tail S := exists_tail hd
+end InfinitaryCombinatorics
+
+namespace InfinitaryCombinatorics
+open Set Cardinal
+open SetIdeal Forcing MADTheory.TailBlocks
+example (hd : Invariants.dominatingNumber = ℵ₁) :
+    ∃ S : Index → Set ℕ, Tail S ∧ ∀ J : SetIdeal ℕ, Admissible J → HurewiczCodes J →
+      MadMathias.Tail.Preserves (MadMathias.smallFamily J) S := by
+  obtain ⟨S,hS⟩ := exists_tail hd
+  exact ⟨S,hS,fun _ a h => (MadMathias.Tail.ideal_preserves a h hS).2⟩
+end InfinitaryCombinatorics
