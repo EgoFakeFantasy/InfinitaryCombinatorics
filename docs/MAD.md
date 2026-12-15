@@ -359,6 +359,12 @@ Boolean 覆盖不必是逐点覆盖；每一层漏掉的点单独证为至多可
 - [GreedyTrace](../InfinitaryCombinatorics/MAD/GreedyTrace.lean) + [BlockExtension](../InfinitaryCombinatorics/MAD/BlockExtension.lean) → [PseudocompactExtension](../InfinitaryCombinatorics/MAD/PseudocompactExtension.lean)：[Corral–Rodrigues，定理 5](https://arxiv.org/pdf/2309.03405v2#page=4)。`pseudocompact_of_ap_eq_c` 仅由 𝔞𝔭 = 𝔠 得到大小 𝔠 的 MAD，其 Ψ 空间的 Vietoris 超空间伪紧；`pseudocompact_extension_of_ap_eq_c` 还保留预先指定的任意大小小于 𝔠 的无限 AD 种子。
 - 这里不再要求 𝔰 = 𝔠，也不声称得到有限相交性。递归对每个 (块列, 候选上邻域) 和旧有限子族统一处理理想正的余集，所以可在递归后按新成员的加入次序贪心选择迹。每列的超滤可不同。若上邻域失效，每个已接受的有限测试对应的余集均为正；该阶段选出的新成员因此必须被接受，却在上邻域外有无穷多点，矛盾。
 
+### MadDominating
+
+[IdealEscape](../InfinitaryCombinatorics/Forcing/IdealEscape.lean) → [DominatingGraph](../InfinitaryCombinatorics/Forcing/DominatingGraph.lean) → [FiniteSquareEscape](../InfinitaryCombinatorics/Forcing/FiniteSquareEscape.lean) → [MadDominating](../InfinitaryCombinatorics/Forcing/MadDominating.lean)
+
+在同一布尔条件下，毁掉 Fin² 与添加支配实数等价。经 Katětov 约化，Hechler 力迫与任意无限储备的经典 Mathias 力迫都给出与每个指定地模无限 AD 族正交的无限集。对偶滤子版本在所有非零条件下保住 Fin² 当且仅当理想的 Cantor 编码具有 Menger 性质；否则每个地模 MAD 都在顶条件下被毁。不把任意 MAD 的可毁性反推为支配实数，也不另建 Laver 力迫。
+
 ## English
 
 Import `InfinitaryCombinatorics` and open `InfinitaryCombinatorics.MADTheory`. See [Examples](../Examples.lean). MAD families are infinite here. A positive set lies outside the generated ideal I(A). Complete separability requires literal containment of a member.
@@ -727,6 +733,12 @@ The proof follows [Schrittesser, §§2–3](https://arxiv.org/pdf/1703.01806#pag
 
 - [GreedyTrace](../InfinitaryCombinatorics/MAD/GreedyTrace.lean) + [BlockExtension](../InfinitaryCombinatorics/MAD/BlockExtension.lean) → [PseudocompactExtension](../InfinitaryCombinatorics/MAD/PseudocompactExtension.lean): [Corral–Rodrigues, Theorem 5](https://arxiv.org/pdf/2309.03405v2#page=4). `pseudocompact_of_ap_eq_c` gives a MAD of size 𝔠 with pseudocompact Vietoris hyperspace. The formal proof also preserves a prescribed infinite AD seed of size < 𝔠 (`pseudocompact_extension_of_ap_eq_c`).
 - We do **not** assume 𝔰 = 𝔠 or conclude fin-intersection. We handle every positive finite request for each pair (block sequence, proposed upper test). Thus one occurrence of a pair suffices, and `greedy_ultrafilter` can select traces in order after the recursion. A failed upper test leaves a positive remainder for every finite set of earlier accepted traces. This forces acceptance of the new member, which nevertheless has infinitely many points outside the test. The free ultrafilter can depend on the block sequence. This is not the assertion that a single ultrafilter works for all of them.
+
+### Characterize destruction of Fin² by domination and apply it to ground MADs
+
+[IdealEscape](../InfinitaryCombinatorics/Forcing/IdealEscape.lean) → [DominatingGraph](../InfinitaryCombinatorics/Forcing/DominatingGraph.lean) → [FiniteSquareEscape](../InfinitaryCombinatorics/Forcing/FiniteSquareEscape.lean) → [MadDominating](../InfinitaryCombinatorics/Forcing/MadDominating.lean)
+
+[Chodounský–Guzmán, Theorem 6(3) (Fin² step), Lemma 8(2), Proposition 33](https://www.matmor.unam.mx/~oguzman/MAD%20survey.pdf#page=8); [Brendle–Yatabe, p. 288](https://www.matmor.unam.mx/~michael/preprints_files/brendle_yatabe.pdf#page=18); the domination step in [Brendle–Guzmán–Hrušák–Raghavan, Proposition 30](https://arxiv.org/pdf/2206.14936#page=11). At any fixed Boolean value, destruction of the Fubini square is equivalent to adding a dominating real there. Recover the existing destruction predicate on ℕ and descend along Katětov maps. A dominating name gives a destruction name for each ground infinite AD family. Apply the existing Hechler and unrestricted Mathias names. For a proper dual-filter Mathias order, no nonzero condition destroys Fin² iff the ideal codes are Menger; in the other case every ground MAD is destroyed at the top. This does not construct Laver forcing or assert that every MAD destruction adds a dominating real.
 
 ## 参考文献 · References
 

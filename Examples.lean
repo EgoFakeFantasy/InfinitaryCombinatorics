@@ -4022,3 +4022,24 @@ example {P Q : Type} [Preorder P] [Preorder Q] {π : Q → P} (proj : IsProjecti
   proper.of_embedding proj.injective
 
 end ProperProjectionConsumers
+
+namespace InfinitaryCombinatorics
+open Set Cardinal
+open Forcing SetIdeal
+example {B : Type} [CompleteBooleanAlgebra B] {p : B} {I J : SetIdeal ℕ}
+    (ai : Admissible I) (aj : Admissible J) (hij : Katetov I J)
+    (h : MadMiller.Destroys J p) : MadMiller.Destroys I p :=
+  (IdealEscape.destroyed_iff ai).mp
+    (((IdealEscape.destroyed_iff aj).mpr h).of_katetov hij)
+end InfinitaryCombinatorics
+
+namespace InfinitaryCombinatorics
+open Set Cardinal
+open Forcing MADTheory
+example {A : Set (Set ℕ)} (ha : MAD A) :
+    ∃ w : ℕ → Completion Hechler.Poset, InfiniteName w ∧
+      (⨅ a : A, finiteOn w a.val) = ⊤ := by
+  obtain ⟨w,h,m⟩ := IdealEscape.hechler ha.1
+  exact ⟨w,infiniteValue_iff.mp (top_unique h),top_unique
+    (le_iInf fun a : A => m _ (inIdeal_of_mem a.property))⟩
+end InfinitaryCombinatorics
