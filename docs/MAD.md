@@ -857,6 +857,12 @@ Chodounský–Guzmán 定义 5、定理 6(3)：在同一布尔条件下，毁掉
 
 对编码为解析集的真自由滤子，Mathias–Prikry 不添最终不同实数当且仅当可数生成；此时给出实际布尔完备化与 Cohen 完备化的序同构。另证不可数生成的相应理想有 cov(𝓜) 共尾数下界。不可数生成时同一个名字可同时破坏所有旧 MED 族。
 
+### PsiAlmostNormal
+
+[PsiCells](../InfinitaryCombinatorics/MAD/PsiCells.lean) → [PsiSeparator](../InfinitaryCombinatorics/MAD/PsiSeparator.lean) → [PsiCompatible](../InfinitaryCombinatorics/MAD/PsiCompatible.lean) → [PsiCellUnion](../InfinitaryCombinatorics/MAD/PsiCellUnion.lean) → [PsiCellRepair](../InfinitaryCombinatorics/MAD/PsiCellRepair.lean) → [PsiCellFamily](../InfinitaryCombinatorics/MAD/PsiCellFamily.lean) → [PsiAlmostNormal](../InfinitaryCombinatorics/MAD/PsiAlmostNormal.lean)
+
+在 CH 下，把任意可数无限 AD 族扩为 Ψ 空间几乎正规但不正规的 MAD。沿相容分割子的有限单元递归，先修补既有单元，再取包含新测试集的分割子。在实际拓扑中用不交开集分离正则闭集与不交闭集。复用原正规性判据，不修改 Q 集文件。
+
 ## English
 
 Import `InfinitaryCombinatorics` and open `InfinitaryCombinatorics.MADTheory`. See [Examples](../Examples.lean). MAD families are infinite here. A positive set lies outside the generated ideal I(A). Complete separability requires literal containment of a member.
@@ -1785,6 +1791,12 @@ Use the front construction for the positive-reservoir order, not the dual filter
 [AnalyticCodingTree](../InfinitaryCombinatorics/MAD/AnalyticCodingTree.lean) → [AnalyticPositiveTrees](../InfinitaryCombinatorics/MAD/AnalyticPositiveTrees.lean) → [AnalyticCofinality](../InfinitaryCombinatorics/MAD/AnalyticCofinality.lean) → [MadMathiasAnalytic](../InfinitaryCombinatorics/Forcing/MadMathiasAnalytic.lean) → [MadMathiasCohen](../InfinitaryCombinatorics/Forcing/MadMathiasCohen.lean)
 
 [CGH, Proposition 21 and Corollaries 22–23](https://arxiv.org/pdf/1501.02400#page=9). Use the closed core of a Baire parametrization to obtain the original positive-tree criterion for analytic ideals. The Cantor codes in the filter statement are positive codes; they are related to ideal codes by the continuous flip. For any proper free filter with analytic codes, adding no eventually different real is equivalent to countable generation; in this case we construct an order isomorphism of the actual Boolean completion with that of finite partial maps ℕ ⇀ ℕ. This proves more than countable density. A separate ground-universe selection argument yields cov(ℳ) ≤ cof(J) for analytic admissible ideals not countably generated. Includes the published Borel specializations, without forcing iterations or an appeal to determinacy. On the non-countably generated side the very same Boolean algebra also has one partition name eventually different from all old functions, simultaneously destroying all old MED families.
+
+### Extend countable AD families to almost-normal non-normal MAD families under CH
+
+[PsiCells](../InfinitaryCombinatorics/MAD/PsiCells.lean) → [PsiSeparator](../InfinitaryCombinatorics/MAD/PsiSeparator.lean) → [PsiCompatible](../InfinitaryCombinatorics/MAD/PsiCompatible.lean) → [PsiCellUnion](../InfinitaryCombinatorics/MAD/PsiCellUnion.lean) → [PsiCellRepair](../InfinitaryCombinatorics/MAD/PsiCellRepair.lean) → [PsiCellFamily](../InfinitaryCombinatorics/MAD/PsiCellFamily.lean) → [PsiAlmostNormal](../InfinitaryCombinatorics/MAD/PsiAlmostNormal.lean)
+
+[Corral Rojas–Rodrigues–Ronchim, Theorem E, §7](https://arxiv.org/pdf/2611.11025#page=19); [Proposition 2.5](https://arxiv.org/pdf/2611.11025#page=5). Use the repaired argument of Lemmas 7.3–7.8 and Proposition 7.9. Maintain finite cells of countably many compatible partitioners. Repair all old cells before adjoining a separator that **contains** the new test. Under CH this extends each countably infinite AD seed to a MAD. Use the actual Ψ topology: separate each regular closed set from an arbitrary disjoint closed set by disjoint open sets. Non-normality is proved for this same MAD via the previous normality criterion. No edit to the dependency’s normality or Q-set modules, and no claim about the opposite consistency direction.
 
 ## 参考文献 · References
 
