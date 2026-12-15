@@ -105,7 +105,7 @@ theorem strongly_tight_of_katetov (hi : Admissible I) (h : StronglyTight I)
   obtain ⟨a,ha,meets⟩ := h Z hz
   choose x mem using fun n => (row n).2.nonempty
   have low : InIdeal B (f ⁻¹' a) := hf _ ha
-  refine ⟨_,low.union (inIdeal_of_finite B (fin.image x)),fun n => ?_⟩
+  refine ⟨(f ⁻¹' a) ∪ x '' E,low.union (inIdeal_of_finite B (fin.image x)),fun n => ?_⟩
   by_cases e : n ∈ E
   · exact ⟨x n,(row n).1 (mem n),Or.inr (mem_image_of_mem _ e)⟩
   have good : (f '' Y n ∩ a).Nonempty := by simpa [Z,e] using meets n

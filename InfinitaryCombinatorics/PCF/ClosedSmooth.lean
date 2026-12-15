@@ -281,7 +281,7 @@ theorem closed_smooth_generators (hr : ∀ i, (a i).IsRegular)
       apply Generates.extend_support hr hp (hC.generates ⟨j,hj⟩)
       exact (belowIdeal a _).subset_small
         (finite_values_small hr hp hl (fun _ h => h.2.trans_lt hj))
-        (fun _ h => ⟨mem_range_self _,le_of_not_gt h⟩)
+        (fun _ h => ⟨mem_range_self _,Set.mem_Iic.mpr (le_of_not_gt h)⟩)
     · rename_i hj
       exact initial_generator hr hp (hl.subset
         (inter_subset_inter_right _ (Iic_subset_Iic.mpr (le_of_not_gt hj))))

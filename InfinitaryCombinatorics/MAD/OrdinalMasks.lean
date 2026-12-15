@@ -38,7 +38,7 @@ theorem increasing_sample {V : Set SIndex} (h : V.Infinite) :
   exact ⟨fun n => (f n).val,fun _ _ l => f.map_rel_iff.mpr l,
     range_subset_iff.mpr fun j => (f j).property⟩
 
-private def sectionAt (W : Set SIndex) : Option W → Set SIndex
+private noncomputable def sectionAt (W : Set SIndex) : Option W → Set SIndex
   | none => W
   | some i => W ∩ Iio i.val
 
@@ -59,7 +59,7 @@ private def mask (V : Set SIndex) (c : SIndex → ℕ) (f : ℕ → ℕ) : Set S
 
 private theorem coded_finite {V : Set SIndex} {c : SIndex → ℕ} (h : InjOn c V)
     (n : ℕ) : {x ∈ V | c x ≤ n}.Finite := by
-  apply Finite.of_finite_image _ (h.mono (fun _ t => t.1))
+  apply Finite.of_finite_image _ (h.mono (show {x ∈ V | c x ≤ n} ⊆ V from fun _ t => t.1))
   exact (finite_Iic n).subset (image_subset_iff.mpr fun _ r => r.2)
 
 private theorem mask_thin {V : Set SIndex} {c : SIndex → ℕ} (h : InjOn c V)

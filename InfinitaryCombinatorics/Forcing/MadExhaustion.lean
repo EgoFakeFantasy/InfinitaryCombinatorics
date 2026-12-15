@@ -87,8 +87,6 @@ theorem value_recur {p : Completion (Poset μ)} {v : ℕ → Completion (Poset �
     refine iSup_congr fun i => ?_
     by_cases k : n ≤ i <;> by_cases l : i ∈ s <;>
       simp [ve,k,l,checkSubset,not_lt,bot]
-    · exact congrArg (fun x => p ⊓ x) (inf_top_eq (v i)).symm
-    exact (inf_bot_eq p).symm.trans (congrArg (fun x => p ⊓ x) (inf_bot_eq (v i)).symm)
   rw [recur,Product.value_iInter (fun _ => measurable_union meas _)]
   simp_rw [eq]
   change (⨅ n : ℕ, p ⊓ ⨆ i ≥ n, (v ⊓ checkSubset _ s) i) =

@@ -157,7 +157,7 @@ theorem knaster (ord : o.le = Ext F A) : Knaster (Stage o) := by
       subset_iUnion (fun g => {q ∈ T | f q = g}) (f p) (show p ∈ {q ∈ T | f q = f p} from ⟨hp,rfl⟩)
     exact aleph0_lt_aleph_one.not_ge (ht.symm.le.trans (le_aleph0_iff_set_countable.mpr sm))
   obtain ⟨g,hg⟩ := ex
-  refine ⟨_,fun _ h => sub h.1,hg,?_⟩
+  refine ⟨{p ∈ T | f p = g},fun _ h => sub h.1,hg,?_⟩
   intro p hp q hq ne
   apply compatible ord
   intro i a b
