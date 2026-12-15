@@ -274,6 +274,12 @@ import InfinitaryCombinatorics.PCF.PureEscapeWindow
 import InfinitaryCombinatorics.PCF.OmegaSquareCut
 import InfinitaryCombinatorics.PCF.OmegaSquareNear
 import InfinitaryCombinatorics.PCF.OmegaSquareClub
+import InfinitaryCombinatorics.PCF.SquareBlocks
+import InfinitaryCombinatorics.PCF.TransposeExit
+import InfinitaryCombinatorics.PCF.EdgeLimit
+import InfinitaryCombinatorics.PCF.UnnamedHeightEdge
+import InfinitaryCombinatorics.PCF.SameLawEdge
+import InfinitaryCombinatorics.PCF.EdgeClub
 import InfinitaryCombinatorics.PCF.GammaInaccessibility
 import InfinitaryCombinatorics.PCF.StrictCovPP
 import InfinitaryCombinatorics.PCF.StrictCoverSpectrum

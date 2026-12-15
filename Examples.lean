@@ -3077,6 +3077,34 @@ example (h : CutLaw C i U)
 
 end OmegaSquareExample
 
+section SameEdgeExample
+open PCF PcfProject
+universe w
+variable {δ μ τ : Cardinal.{w}} {k : Point δ → Cardinal.{w}}
+  {C : Set (Point δ)} {i : Point δ} {U : PcfProject.Ideal (Point δ)}
+
+/-- Every extension above the missing height, including its immediate
+successor, reads the original terminal value under the same law. -/
+example (h : CutLaw C i U)
+    (hk : ∀ j, ℵ₀ ≤ k j) (hp : ∀ j, #(Point δ) < k j)
+    (hc : ContinuousBelow k) (hg : StrictMono k)
+    (hx : i ∈ StrictLimitPoints C) (hs : (k i).IsSingular)
+    (hw : ∀ j, pseudopower (omegaStep (k j)) = Order.succ (omegaStep (k j)))
+    (hr : ∀ n : ℕ, ∀ ρ < μ, OnSupport (fun j => finStep (k j) (n+1)) C ρ →
+      ρ ∈ Set.range (fun j => finStep (k j) (n+1)))
+    (hlt : τ < μ)
+    (ht : HasTrueCofinality (frame (horizontalRow k 0) U) (length τ))
+    (hn : τ ∉ Set.range (horizontalRow k 0))
+    (hm : τ ≤ omegaStep (omegaStep (k i))) :
+    ∃ g, HeightDiverges U g ∧
+      ¬ HasTrueCofinality (frame (pairedRow k g) U) (length τ) ∧
+      HasTrueCofinality (frame (pairedRow k (fun j => g j + 1)) U) (length τ) := by
+  obtain ⟨g,hd,ν,_,hn',hv,hf⟩ := h.last_of_double hk hp hc hg hx hs hw hr hlt ht hn hm
+  exact ⟨g,hd,fun hh => hn' (unique_tcf _ hv hh),
+    hf _ (U.eventually_of_forall fun _ => Nat.lt_succ_self _)⟩
+
+end SameEdgeExample
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w
