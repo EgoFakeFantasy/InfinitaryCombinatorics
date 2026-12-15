@@ -359,6 +359,12 @@ Boolean 覆盖不必是逐点覆盖；每一层漏掉的点单独证为至多可
 - [GreedyTrace](../InfinitaryCombinatorics/MAD/GreedyTrace.lean) + [BlockExtension](../InfinitaryCombinatorics/MAD/BlockExtension.lean) → [PseudocompactExtension](../InfinitaryCombinatorics/MAD/PseudocompactExtension.lean)：[Corral–Rodrigues，定理 5](https://arxiv.org/pdf/2309.03405v2#page=4)。`pseudocompact_of_ap_eq_c` 仅由 𝔞𝔭 = 𝔠 得到大小 𝔠 的 MAD，其 Ψ 空间的 Vietoris 超空间伪紧；`pseudocompact_extension_of_ap_eq_c` 还保留预先指定的任意大小小于 𝔠 的无限 AD 种子。
 - 这里不再要求 𝔰 = 𝔠，也不声称得到有限相交性。递归对每个 (块列, 候选上邻域) 和旧有限子族统一处理理想正的余集，所以可在递归后按新成员的加入次序贪心选择迹。每列的超滤可不同。若上邻域失效，每个已接受的有限测试对应的余集均为正；该阶段选出的新成员因此必须被接受，却在上邻域外有无穷多点，矛盾。
 
+### MadMathiasSummable
+
+[SummableRows](../InfinitaryCombinatorics/MAD/SummableRows.lean) → [MadMathiasRows](../InfinitaryCombinatorics/Forcing/MadMathiasRows.lean) → [MadMathiasSummable](../InfinitaryCombinatorics/Forcing/MadMathiasSummable.lean)
+
+对真正且高的两个可求和理想构造相继不交有限纤维，在相应限制上给出 Rudin–Blass 归约。由行标记投影得到 Mathias 布尔完备化双向完全嵌入。对固定旧理想，分别转移非零条件及顶元上的毁灭。不主张两种力迫同构。
+
 ## English
 
 Import `InfinitaryCombinatorics` and open `InfinitaryCombinatorics.MADTheory`. See [Examples](../Examples.lean). MAD families are infinite here. A positive set lies outside the generated ideal I(A). Complete separability requires literal containment of a member.
@@ -727,6 +733,12 @@ The proof follows [Schrittesser, §§2–3](https://arxiv.org/pdf/1703.01806#pag
 
 - [GreedyTrace](../InfinitaryCombinatorics/MAD/GreedyTrace.lean) + [BlockExtension](../InfinitaryCombinatorics/MAD/BlockExtension.lean) → [PseudocompactExtension](../InfinitaryCombinatorics/MAD/PseudocompactExtension.lean): [Corral–Rodrigues, Theorem 5](https://arxiv.org/pdf/2309.03405v2#page=4). `pseudocompact_of_ap_eq_c` gives a MAD of size 𝔠 with pseudocompact Vietoris hyperspace. The formal proof also preserves a prescribed infinite AD seed of size < 𝔠 (`pseudocompact_extension_of_ap_eq_c`).
 - We do **not** assume 𝔰 = 𝔠 or conclude fin-intersection. We handle every positive finite request for each pair (block sequence, proposed upper test). Thus one occurrence of a pair suffices, and `greedy_ultrafilter` can select traces in order after the recursion. A failed upper test leaves a positive remainder for every finite set of earlier accepted traces. This forces acceptance of the new member, which nevertheless has infinitely many points outside the test. The free ultrafilter can depend on the block sequence. This is not the assertion that a single ultrafilter works for all of them.
+
+### Project summable Mathias orders and transfer MAD destruction between their Boolean completions
+
+[SummableRows](../InfinitaryCombinatorics/MAD/SummableRows.lean) → [MadMathiasRows](../InfinitaryCombinatorics/Forcing/MadMathiasRows.lean) → [MadMathiasSummable](../InfinitaryCombinatorics/Forcing/MadMathiasSummable.lean)
+
+[Chodounský–Guzmán–Hrušák, Lemma 7 and Theorem 8](https://arxiv.org/pdf/1501.02400#page=6). Build successive nonempty disjoint finite fibres with a summable error budget, leaving a positive complement. This gives exact Rudin–Blass reduction to the restriction. Project the dual-filter Mathias orders by reading row labels; prove density, monotonicity, lifting and the exact image of the Boolean generic set. Two proper tall summable ideals give complete embeddings in both directions. For every fixed ground ideal (in particular that of the same old MAD), transfer destruction at nonzero conditions and at the top separately. No identification of the two forcing notions up to isomorphism (Question 9) and no iteration result.
 
 ## 参考文献 · References
 

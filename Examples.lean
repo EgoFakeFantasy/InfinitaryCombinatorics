@@ -4022,3 +4022,18 @@ example {P Q : Type} [Preorder P] [Preorder Q] {π : Q → P} (proj : IsProjecti
   proper.of_embedding proj.injective
 
 end ProperProjectionConsumers
+
+namespace InfinitaryCombinatorics
+open Set Cardinal
+open SetIdeal Forcing Forcing.MadMathias
+open scoped NNReal
+
+example {u v : ℕ → ℝ≥0}
+    (pu : (summableIdeal u).IsProper) (tu : Tall (summableIdeal u))
+    (pv : (summableIdeal v).IsProper) (tv : Tall (summableIdeal v))
+    (A : Set (Set ℕ)) :
+    MadMiller.Destroys (generatedIdeal A) (⊤ : SeriesAlgebra u) ↔
+      MadMiller.Destroys (generatedIdeal A) (⊤ : SeriesAlgebra v) :=
+  series_mad_top pu tu pv tv _
+
+end InfinitaryCombinatorics
