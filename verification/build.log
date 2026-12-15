@@ -1,4 +1,4 @@
-ℹ [3664/4017] Replayed Formalizations.A1.Check
+ℹ [3676/4041] Replayed Formalizations.A1.Check
 info: Formalizations/A1/Check.lean:91:0: 'InfinitaryCombinatorics.Formalizations.A1.cantorPair_closedForm' depends on axioms: [propext, Quot.sound]
 info: Formalizations/A1/Check.lean:92:0: 'InfinitaryCombinatorics.Formalizations.A1.countable_convex_partition' depends on axioms: [propext,
  Classical.choice,
@@ -19,18 +19,13 @@ info: Formalizations/A1/Check.lean:97:0: 'InfinitaryCombinatorics.Formalizations
 info: Formalizations/A1/Check.lean:98:0: 'InfinitaryCombinatorics.Formalizations.A1.KA_implies_KAomegaOne' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-✔ [3887/4067] Built InfinitaryCombinatorics.PCF.DominantCutLabels (1.7s)
-✔ [3889/4067] Built InfinitaryCombinatorics.PCF.MarkedPrefixCoordinates (1.4s)
-✔ [3891/4067] Built InfinitaryCombinatorics.PCF.TailPrefixTests (1.6s)
-✔ [3893/4067] Built InfinitaryCombinatorics.PCF.CoherentCutSystem (1.5s)
-✔ [3895/4067] Built InfinitaryCombinatorics.PCF.RereadTerminalLabels (1.6s)
-✔ [3897/4067] Built InfinitaryCombinatorics.PCF.PrefixCutProduct (1.4s)
-✔ [3899/4067] Built InfinitaryCombinatorics.PCF.TwoPassTrace (1.4s)
-✔ [3901/4067] Built InfinitaryCombinatorics.PCF.StationaryPrefixTower (1.6s)
-✔ [3903/4067] Built InfinitaryCombinatorics.PCF.RelayStationarity (1.4s)
-✔ [3905/4067] Built InfinitaryCombinatorics.PCF.SecondReceiverPass (1.4s)
-✔ [3907/4067] Built InfinitaryCombinatorics.PCF.ReflectedPrefixPass (1.4s)
-✔ [3909/4067] Built InfinitaryCombinatorics.PCF.RepeatedCutDichotomy (1.5s)
-✔ [4065/4067] Built InfinitaryCombinatorics.PCF (1.2s)
-✔ [4066/4067] Built InfinitaryCombinatorics (2.6s)
-Build completed successfully (4067 jobs).
+✔ [3911/4074] Built InfinitaryCombinatorics.PCF.TowerSupportCut (1.7s)
+✔ [3913/4074] Built InfinitaryCombinatorics.PCF.TowerSpectrum (1.5s)
+✔ [3915/4074] Built InfinitaryCombinatorics.PCF.TowerLegalSites (1.5s)
+✔ [3917/4074] Built InfinitaryCombinatorics.PCF.TowerAddress (1.3s)
+✔ [3919/4074] Built InfinitaryCombinatorics.PCF.TowerTransport (1.3s)
+✔ [3921/4074] Built InfinitaryCombinatorics.PCF.UpperTowerLaws (1.4s)
+✔ [3923/4074] Built InfinitaryCombinatorics.PCF.PrefixSpectrumClosure (1.4s)
+✔ [4072/4074] Built InfinitaryCombinatorics.PCF (1.3s)
+✔ [4073/4074] Built InfinitaryCombinatorics (2.4s)
+Build completed successfully (4074 jobs).
