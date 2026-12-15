@@ -1,4 +1,4 @@
-ℹ [3617/3853] Replayed Formalizations.A1.Check
+ℹ [3694/3941] Replayed Formalizations.A1.Check
 info: Formalizations/A1/Check.lean:91:0: 'InfinitaryCombinatorics.Formalizations.A1.cantorPair_closedForm' depends on axioms: [propext, Quot.sound]
 info: Formalizations/A1/Check.lean:92:0: 'InfinitaryCombinatorics.Formalizations.A1.countable_convex_partition' depends on axioms: [propext,
  Classical.choice,
@@ -19,16 +19,16 @@ info: Formalizations/A1/Check.lean:97:0: 'InfinitaryCombinatorics.Formalizations
 info: Formalizations/A1/Check.lean:98:0: 'InfinitaryCombinatorics.Formalizations.A1.KA_implies_KAomegaOne' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-✔ [3925/3937] Built InfinitaryCombinatorics.PCF.FloorReadoutLeak (3.3s)
-✔ [3926/3937] Built InfinitaryCombinatorics.PCF.FloorReadoutAvoid (2.2s)
-✔ [3927/3937] Built InfinitaryCombinatorics.PCF.FloorReadoutSlab (1.7s)
-✔ [3928/3937] Built InfinitaryCombinatorics.PCF.FloorReflection (1.6s)
-✔ [3929/3937] Built InfinitaryCombinatorics.PCF.FloorReflectionClub (1.4s)
-✔ [3930/3937] Built InfinitaryCombinatorics.PCF.FixedFloorMargins (1.5s)
-✔ [3931/3937] Built InfinitaryCombinatorics.PCF.CrossSectionRead (1.4s)
-✔ [3932/3937] Built InfinitaryCombinatorics.PCF.CrossSectionProfile (1.3s)
-✔ [3933/3937] Built InfinitaryCombinatorics.PCF.FixedFloorEdge (1.3s)
-✔ [3934/3937] Built InfinitaryCombinatorics.PCF.TerminalFloorDichotomy (1.6s)
-✔ [3935/3937] Built InfinitaryCombinatorics.PCF (1.1s)
-✔ [3936/3937] Built InfinitaryCombinatorics (3.9s)
-Build completed successfully (3937 jobs).
+✔ [3935/3947] Built InfinitaryCombinatorics.PCF.FloorImageRead (1.7s)
+✔ [3936/3947] Built InfinitaryCombinatorics.PCF.FloorImageCap (1.5s)
+✔ [3937/3947] Built InfinitaryCombinatorics.PCF.MaximumFloorCut (1.4s)
+✔ [3938/3947] Built InfinitaryCombinatorics.PCF.HeightAddressLaw (1.5s)
+✔ [3939/3947] Built InfinitaryCombinatorics.PCF.HeightAddressCut (1.4s)
+✔ [3940/3947] Built InfinitaryCombinatorics.PCF.DoubleFloorReceiver (1.4s)
+✔ [3941/3947] Built InfinitaryCombinatorics.PCF.MaximumTransfer (1.3s)
+✔ [3942/3947] Built InfinitaryCombinatorics.PCF.MaximumFloorEdge (1.4s)
+✔ [3943/3947] Built InfinitaryCombinatorics.PCF.GuardedReceiverBounds (1.5s)
+✔ [3944/3947] Built InfinitaryCombinatorics.PCF.RightmostFloorLift (1.4s)
+✔ [3945/3947] Built InfinitaryCombinatorics.PCF (1.2s)
+✔ [3946/3947] Built InfinitaryCombinatorics (2.8s)
+Build completed successfully (3947 jobs).
