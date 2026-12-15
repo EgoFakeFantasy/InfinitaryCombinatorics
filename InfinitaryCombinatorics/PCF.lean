@@ -130,6 +130,10 @@ import InfinitaryCombinatorics.PCF.OmegaRowSelection
 import InfinitaryCombinatorics.PCF.OmegaLimitClub
 import InfinitaryCombinatorics.PCF.TwoBlockWidth
 import InfinitaryCombinatorics.PCF.FiniteRowPackets
+import InfinitaryCombinatorics.PCF.PacketReflection
+import InfinitaryCombinatorics.PCF.PacketClub
+import InfinitaryCombinatorics.PCF.UpperCutTransfer
+import InfinitaryCombinatorics.PCF.TwoBlockClub
 import InfinitaryCombinatorics.PCF.GammaInaccessibility
 import InfinitaryCombinatorics.PCF.StrictCovPP
 import InfinitaryCombinatorics.PCF.StrictCoverSpectrum

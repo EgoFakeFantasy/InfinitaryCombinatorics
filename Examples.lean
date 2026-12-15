@@ -2468,6 +2468,29 @@ example {I : Type w} [LinearOrder I] {μ : Cardinal.{w}}
 
 end FinitePacketExample
 
+section TwoBlockClubExample
+open PCF PcfProject
+universe w
+
+/-- It already suffices that the original pp's have a finite
+additional jump beyond the first ω-limit on club many cuts, even a different one at each cut. -/
+example {μ δ : Cardinal.{w}} {k : Point δ → Cardinal.{w}}
+    (hf : FiniteRowClub k μ)
+    (hm : μ.IsSingular) (hd : δ.IsRegular) (hu : ℵ₀ < δ)
+    (hk : ∀ i, δ < k i) (hb : ∀ i, k i < μ)
+    (hg : StrictMono k) (hc : ContinuousBelow k)
+    (he : ∀ ξ < μ, ∃ i, ξ < k i)
+    (hw : ∀ i, pseudopower (omegaStep (k i)) = Order.succ (omegaStep (k i)))
+    {D : Set (Point δ)} (hD : IsClub D)
+    (hcut : ∀ i ∈ D, Order.IsSuccLimit i → ∃ n, pseudopower (k i) ≤ finStep (omegaStep (k i)) n) :
+    OmegaOneClub k μ := by
+  refine hf.omega_of_two_blocks hm hd hu hk hb hg hc he hw hD ?_
+  intro i hi hl
+  obtain ⟨n,hn⟩ := hcut i hi hl
+  exact hn.trans_lt (finStep_lt_omegaStep _ n)
+
+end TwoBlockClubExample
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w

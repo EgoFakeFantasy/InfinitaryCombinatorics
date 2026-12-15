@@ -1428,6 +1428,25 @@ cof([μ]^{≤θ}, ⊆)≤L。这里不将逐个小支撑的谱界误充为全体
   若 pp(κᵢ) < κᵢ^(+ω+ω)，例子在同一切点给出所有充分高的行的包。
   本段没有假定也没有推出每个前缀模有界理想下的固定真共尾度，不是无附加条件的定理 2.7。
 
+### 第二个 ω 极限：从有限包到 ω+1 行
+
+对照 Gitik–Schindler–Shelah [Sh:805，定理 2.7](https://shelah.logic.at/files/199386/805.pdf#page=11)。
+前提中每一正有限行仅要求有一条 club，使行上小于 μ 的谱包含于该行全域值域；
+另假定每个 κᵢ^(+ω) 的 pp 取最小值。
+
+- `HighPackets.rows` 和 `RowPacket.reflect`：每个充分高的有限行在切点的 ω+1
+  生成元内含尾段。若中间切点的目标高度具有统一有限界，可以把有限多条尾段的截点一并越过。
+  这一点也适用于共尾度 ω 的终点，不需要交可数多个尾段。
+- `stationary_rowPacket` 对单行分别压低截点、固定目标高度界。
+  `highPackets_club` 只交这些驻集的极限点 club，得到较晚的 ω+1 生成元包含所有较早 ω+1 坐标。
+- `CofinalGeneratorBound.transfer_of_upper` 用实际初段谱上界取代整个 pp 上界；
+  `FiniteRowClub.omega_of_highPackets` 由此容许上下界使用不同的生成元系。
+- `FiniteRowClub.omega_of_two_blocks` 把下层切点的附加 pp 条件放宽到
+  club 多个极限 i 上 pp(κᵢ) < κᵢ^(+ω+ω)；第二段允许任意有限跳跃，无统一有限界要求。
+- `FiniteRowClub.stationary_two_blocks_of_failure` 在**不加下层 pp 界**时证明：
+  若 ω+1 行目标失败，必有驻集多的奇异切点满足 pp(κᵢ) ≥ κᵢ^(+ω+ω)。
+  这把原来的 ω+2 障碍加强到第二个 ω 极限；尚未排除所有这样的切点，因此并非无条件定理 2.7。
+
 ## 尾序尺度
 
 [ScalePoints](../InfinitaryCombinatorics/PCF/ScalePoints.lean) 在同一 universe 内分开尺度长度 X、坐标 I 和正规基数族 a。这里的比较是最终逐点严格小于。尺度要求每个截面都被某项最终严格支配。通常取 I 为奇异基数 κ 的共尾度，X 为 κ⁺。定理逐一列出对这些参数用到的条件。
