@@ -3427,6 +3427,30 @@ example (h : BoundedGuardedEdge k μ B R i τ β q G l Z)
 
 end RightmostFloorLiftExample
 
+section UniformFloorEscapeExample
+open PCF PcfProject
+universe w
+variable {δ τ : Cardinal.{w}} {k : Point δ → Cardinal.{w}}
+  {B : Cardinal.{w} → Set (Point δ × ℕ)} {R : Set (Point δ)} {i α : Point δ}
+  {V : Point δ → PcfProject.Ideal (Point δ)} {g : Point δ → Point δ}
+  {x : ℕ → Point δ} {a : ℕ → ℕ}
+
+/-- Even the entire earlier mixed slab omits this one law's late pure values. -/
+example (h : EscapeLine k B R i τ α V g x a) (m : ℕ) :
+    ∃ p, ∀ n ≥ p, ∃ ν, AtTail (pairedRow k (fun _ => n)) R i ν ∧
+      ¬ OnSupport (rowArray k) (addressSlab k B R i (a m)) ν := by
+  obtain ⟨p,hp⟩ := (h.step m).rows
+  refine ⟨p,fun n hn => ?_⟩
+  obtain ⟨_,_,_,hv,he⟩ := hp n hn
+  exact ⟨_,⟨_,(h.step m).law.enlarge (fun _ hx => hx.1),hv⟩,he⟩
+
+/-- Any larger source trace still admits no bounded width along cofinally many heights. -/
+example (h : EscapeLine k B R i τ α V g x a)
+    (hk : ∀ j, ℵ₀ ≤ k j) (E : Set (Point δ)) (he : R ⊆ E) :
+    ¬ ThinPureRows k E i (k α) := h.not_thin hk he le_rfl
+
+end UniformFloorEscapeExample
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w

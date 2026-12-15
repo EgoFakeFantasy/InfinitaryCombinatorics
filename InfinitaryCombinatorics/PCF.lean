@@ -400,6 +400,15 @@ import InfinitaryCombinatorics.PCF.MaximumTransfer
 import InfinitaryCombinatorics.PCF.MaximumFloorEdge
 import InfinitaryCombinatorics.PCF.GuardedReceiverBounds
 import InfinitaryCombinatorics.PCF.RightmostFloorLift
+import InfinitaryCombinatorics.PCF.AnchoredFloorScreen
+import InfinitaryCombinatorics.PCF.SlabEscapeProfile
+import InfinitaryCombinatorics.PCF.SlabEscapeWitness
+import InfinitaryCombinatorics.PCF.SeparatedFloorLaw
+import InfinitaryCombinatorics.PCF.RisingFloorSystems
+import InfinitaryCombinatorics.PCF.FloorSystemSeparation
+import InfinitaryCombinatorics.PCF.FloorWidthLaw
+import InfinitaryCombinatorics.PCF.RowWidthAlternative
+import InfinitaryCombinatorics.PCF.UniformFloorEscape
 import InfinitaryCombinatorics.PCF.GammaInaccessibility
 import InfinitaryCombinatorics.PCF.StrictCovPP
 import InfinitaryCombinatorics.PCF.StrictCoverSpectrum
