@@ -5,10 +5,8 @@ import Lean
 /-! Axiom audit: checks that every project declaration depends only on `propext`, `Classical.choice`
 and `Quot.sound`, and that the paper-facing theorems are present. -/
 
-open Lean Elab Command in
-run_elab do
-  let env ← getEnv
-  let required : Array Name := #[
+-- Keep each literal small enough for Lean’s code generator. Every name is checked below.
+private def requiredNames1 : Array Lean.Name := #[
     `InfinitaryCombinatorics.Reflects.not_jensenSquare,
     `InfinitaryCombinatorics.PCF.TailScale.good_of_approachability,
     `InfinitaryCombinatorics.PCF.TailScale.stationary_bad_of_transfer,
@@ -488,7 +486,9 @@ run_elab do
     `InfinitaryCombinatorics.Forcing.MadMathias.image_possible,
     `InfinitaryCombinatorics.Forcing.MadMathias.image_id,
     `InfinitaryCombinatorics.Forcing.MadMathias.image_finite,
-    `InfinitaryCombinatorics.Forcing.MadMathias.image_frequent,
+    `InfinitaryCombinatorics.Forcing.MadMathias.image_frequent]
+
+private def requiredNames2 : Array Lean.Name := #[
     `InfinitaryCombinatorics.Forcing.MadMathias.image_finite_iff,
     `InfinitaryCombinatorics.Forcing.MadMathias.image_meets_iff,
     `InfinitaryCombinatorics.Forcing.MadMathias.image_infinite_iff,
@@ -968,7 +968,9 @@ run_elab do
     `InfinitaryCombinatorics.MADTheory.Simon.exists_partitioned_mad,
     `InfinitaryCombinatorics.TBE.PsiSpace.Franklin.range_orthogonal,
     `InfinitaryCombinatorics.TBE.PsiSpace.Franklin.mem_closure_diagonal,
-    `InfinitaryCombinatorics.TBE.PsiSpace.Franklin.not_mem_seqClosure_diagonal,
+    `InfinitaryCombinatorics.TBE.PsiSpace.Franklin.not_mem_seqClosure_diagonal]
+
+private def requiredNames3 : Array Lean.Name := #[
     `InfinitaryCombinatorics.TBE.PsiSpace.Franklin.product_not_frechet,
     `InfinitaryCombinatorics.TBE.PsiSpace.Franklin.sum_square,
     `InfinitaryCombinatorics.TBE.PsiSpace.Franklin.exists_compact_frechet_square,
@@ -1448,7 +1450,9 @@ run_elab do
     `InfinitaryCombinatorics.Forcing.HappyMathias.Front.thin,
     `InfinitaryCombinatorics.Forcing.HappyMathias.Void,
     `InfinitaryCombinatorics.Forcing.HappyMathias.front_or_void,
-    `InfinitaryCombinatorics.Forcing.HappyMathias.Void.excludes,
+    `InfinitaryCombinatorics.Forcing.HappyMathias.Void.excludes]
+
+private def requiredNames4 : Array Lean.Name := #[
     `InfinitaryCombinatorics.Forcing.HappyMathias.dense_front,
     `InfinitaryCombinatorics.Forcing.HappyMathias.Front.predense,
     `InfinitaryCombinatorics.Forcing.HappyMathias.pure_decision,
@@ -1928,7 +1932,9 @@ run_elab do
     `InfinitaryCombinatorics.MADTheory.BlockDensity.edge_inc,
     `InfinitaryCombinatorics.MADTheory.BlockDensity.slot_range,
     `InfinitaryCombinatorics.MADTheory.BlockDensity.slot_eq,
-    `InfinitaryCombinatorics.MADTheory.BlockDensity.sample_eq,
+    `InfinitaryCombinatorics.MADTheory.BlockDensity.sample_eq]
+
+private def requiredNames5 : Array Lean.Name := #[
     `InfinitaryCombinatorics.MADTheory.BlockDensity.sample_mem,
     `InfinitaryCombinatorics.MADTheory.BlockDensity.pick_tail,
     `InfinitaryCombinatorics.MADTheory.BlockDensity.sample_finiteToOne,
@@ -2408,7 +2414,9 @@ run_elab do
     `InfinitaryCombinatorics.Forcing.MadMiller.miller_trace_iff,
     `InfinitaryCombinatorics.Forcing.MadMiller.bounding_preserves_trace,
     `InfinitaryCombinatorics.Forcing.MadMiller.destroy_reduced,
-    `InfinitaryCombinatorics.Forcing.IdealEscape.bits_name,
+    `InfinitaryCombinatorics.Forcing.IdealEscape.bits_name]
+
+private def requiredNames6 : Array Lean.Name := #[
     `InfinitaryCombinatorics.Forcing.IdealEscape.Witness.fresh,
     `InfinitaryCombinatorics.Forcing.IdealEscape.Destroyed.fresh,
     `InfinitaryCombinatorics.Forcing.IdealEscape.recode,
@@ -2888,7 +2896,9 @@ run_elab do
     `InfinitaryCombinatorics.PCF.closeRow_type,
     `InfinitaryCombinatorics.PCF.SuccessorRows.close,
     `InfinitaryCombinatorics.PCF.IsApproachSystem.read_cut,
-    `InfinitaryCombinatorics.PCF.shelahSmall_iff_system,
+    `InfinitaryCombinatorics.PCF.shelahSmall_iff_system]
+
+private def requiredNames7 : Array Lean.Name := #[
     `InfinitaryCombinatorics.PCF.shelahIdeal,
     `InfinitaryCombinatorics.PCF.shelahSmall_of_ns,
     `InfinitaryCombinatorics.PCF.shelahSmall_diagonal,
@@ -3368,7 +3378,9 @@ run_elab do
     `InfinitaryCombinatorics.PCF.finStep_zero,
     `InfinitaryCombinatorics.PCF.finStep_succ,
     `InfinitaryCombinatorics.PCF.finStep_strictMono,
-    `InfinitaryCombinatorics.PCF.le_finStep,
+    `InfinitaryCombinatorics.PCF.le_finStep]
+
+private def requiredNames8 : Array Lean.Name := #[
     `InfinitaryCombinatorics.PCF.lt_finStep_succ,
     `InfinitaryCombinatorics.PCF.finStep_regular,
     `InfinitaryCombinatorics.PCF.finStep_lt,
@@ -3848,7 +3860,9 @@ run_elab do
     `InfinitaryCombinatorics.Formalizations.A1.le_cantorPair_left,
     `InfinitaryCombinatorics.Formalizations.A1.typeSeq_depth,
     `InfinitaryCombinatorics.Formalizations.A1.typeSeq_order,
-    `InfinitaryCombinatorics.Formalizations.A1.typeSeqW_boundedDepth,
+    `InfinitaryCombinatorics.Formalizations.A1.typeSeqW_boundedDepth]
+
+private def requiredNames9 : Array Lean.Name := #[
     `InfinitaryCombinatorics.Formalizations.A1.cantorPair_closedForm,
     `InfinitaryCombinatorics.Formalizations.A1.countable_initialSegment,
     `InfinitaryCombinatorics.Formalizations.A1.countable_convex_partition,
@@ -3879,6 +3893,20 @@ run_elab do
     `InfinitaryCombinatorics.Formalizations.A2.normalizedPullback_regressive,
     `InfinitaryCombinatorics.Formalizations.A2.normalizedPullback_at_zero,
     `InfinitaryCombinatorics.Formalizations.A2.normalizedPullback_on_zero_cone]
+
+open Lean Elab Command in
+run_elab do
+  let env ← getEnv
+  let required : Array Name :=
+    requiredNames1 ++
+    requiredNames2 ++
+    requiredNames3 ++
+    requiredNames4 ++
+    requiredNames5 ++
+    requiredNames6 ++
+    requiredNames7 ++
+    requiredNames8 ++
+    requiredNames9
   for name in required do
     unless env.contains name do
       throwError "Required declaration missing: {name}"
