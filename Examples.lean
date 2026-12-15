@@ -2723,6 +2723,24 @@ example (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i)
     ∃ C, SpectralSystem a (fun x : {ν // Possible a ν} => x.val) C :=
   sep.system_of_excess hr hp inj all g w ok
 
+/-- The tests may ignore different labels. Each label is ignored on
+only finitely many tests, apart from the common light book. -/
+example (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i)
+    (sep : ∀ θ, θ.IsRegular → ∃ ρ < θ, ∀ ν, Possible a ν → ν < θ → ν ≤ ρ)
+    (Λ : Set Cardinal.{w}) (book : LightBook a Λ)
+    (D : Cardinal.{w} → Set Cardinal.{w}) (finite : FiniteCredits D)
+    (pay : ∀ ν, Possible a ν → AffordableTest a (Λ ∪ D ν) ν) :
+    ∃ C, SpectralSystem a (fun x : {ν // Possible a ν} => x.val) C :=
+  book.system_of_credits hr hp sep D finite pay
+
+/-- No progressivity on the second product is assumed. -/
+example (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i)
+    (hi : ℵ₀ ≤ #I) (hb : ∀ x, Possible a (b x))
+    {ν : Cardinal.{w}} (hn : Possible a ν) (D : Set X)
+    (hit : ∀ T, Generates a ν T → ∃ x ∈ D, OnSupport a T (b x)) :
+    SmallOn b #I D ν :=
+  (smallOn_iff_meets_generators hr hp hi hb hn D).mpr hit
+
 end SpectralIncidenceExample
 
 section SpectralPastingExample
