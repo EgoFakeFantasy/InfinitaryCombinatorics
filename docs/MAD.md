@@ -818,6 +818,12 @@ Boolean 覆盖不必是逐点覆盖；每一层漏掉的点单独证为至多可
 
 对实际 Ψ 空间的一般开覆盖，分别给出选点和选有限开集族的 star-Menger、star-Hurewicz 判据。强版本的阈值为 𝔡、𝔟；若 cof([A]^ℵ₀) ≤ |A|，通常版本有相应阈值。计算有限行表的逐点共尾数与无穷命中数，复用已有 PCF 覆盖引理。不要求极大性，不对其余奇异基数作无条件推广。
 
+### MadMathiasTail
+
+[TailBlocks](../InfinitaryCombinatorics/MAD/TailBlocks.lean) → [DisjointBlockNames](../InfinitaryCombinatorics/Forcing/DisjointBlockNames.lean) → [MadMathiasTail](../InfinitaryCombinatorics/Forcing/MadMathiasTail.lean)
+
+复现 BGHR 定义 55、命题 56。先用 𝔡 = ℵ₁ 构造 ω₁ 长的尾分块分裂族。保持部分不需要这个基数假设：任给这样的族，与含 Fin 的真 Hurewicz 理想，使用其对偶滤子 Mathias–Prikry 序。对任意布尔条件所迫的无限两两不交有限集族，构造一个地模截点，所有更晚指标在整个原条件上同时无限次整块包含和整块避开。对 Shelah–Steprāns MAD，保持这一分裂性和破坏其自身极大性发生在同一偏序上。无迭代或模型存在性断言。
+
 ## English
 
 Import `InfinitaryCombinatorics` and open `InfinitaryCombinatorics.MADTheory`. See [Examples](../Examples.lean). MAD families are infinite here. A positive set lies outside the generated ideal I(A). Complete separability requires literal containment of a member.
@@ -1707,6 +1713,12 @@ Use the front construction for the positive-reservoir order, not the dual filter
 [PsiStars](../InfinitaryCombinatorics/MAD/PsiStars.lean) → [PsiStrongStars](../InfinitaryCombinatorics/MAD/PsiStrongStars.lean) → [PsiStarRows](../InfinitaryCombinatorics/MAD/PsiStarRows.lean) → [PsiFiniteRows](../InfinitaryCombinatorics/MAD/PsiFiniteRows.lean) → [PsiRowNumbers](../InfinitaryCombinatorics/MAD/PsiRowNumbers.lean) → [PsiStarObstructions](../InfinitaryCombinatorics/MAD/PsiStarObstructions.lean) → [PsiStarThresholds](../InfinitaryCombinatorics/MAD/PsiStarThresholds.lean)
 
 [Tsaban, §§1–2](https://arxiv.org/pdf/1405.7208#page=2), including Bonanzinga–Matveev's strong tests. Quantify over arbitrary open covers of the actual Ψ-space. Point selections characterize |A| < 𝔡 and |A| < 𝔟. Ordinary finite subfamilies give exact finite-row tests. For infinite X, pointwise cofinality of Fin(X)^ω is max(𝔡, cof([X]^ℵ₀)), and catching every table on infinitely many coordinates has minimum max(𝔟, cof([X]^ℵ₀)). Reuse the PCF covering API. When cof([A]^ℵ₀) ≤ |A|, the two ordinary thresholds agree with the corresponding strong ones. Include the continuum obstruction, finite-index alephs, the 𝔟 = 𝔠 corollary, and the ℵ₁ = 𝔟 < 𝔡 separation example. No assumption of maximality and no unconditional size characterization for the remaining singular cases.
+
+### Preserve tail block-splitting under Hurewicz Mathias forcing
+
+[TailBlocks](../InfinitaryCombinatorics/MAD/TailBlocks.lean) → [DisjointBlockNames](../InfinitaryCombinatorics/Forcing/DisjointBlockNames.lean) → [MadMathiasTail](../InfinitaryCombinatorics/Forcing/MadMathiasTail.lean)
+
+[Brendle–Guzmán–Hrušák–Raghavan, Definition 55 and Proposition 56](https://arxiv.org/pdf/2206.14936#page=18). Construct an ω₁-indexed tail block-splitting family when 𝔡 = ℵ₁. Without this cardinal hypothesis, every given tail block-splitting family survives the Mathias–Prikry order for any proper ideal containing Fin whose Cantor codes are Hurewicz. Names range over arbitrary families of finite subsets, not just interval partitions. Below any Boolean value forcing infinite pairwise disjointness, a single ground ordinal works on the whole cone for every later splitter, with both full containment and avoidance infinitely often. Specialize to the same order that destroys its own Shelah–Steprāns MAD. No general iteration theorem or consistency claim.
 
 ## 参考文献 · References
 
