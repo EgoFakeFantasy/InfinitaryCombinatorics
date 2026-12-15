@@ -1322,6 +1322,20 @@ cof([μ]^{≤θ}, ⊆)≤L。这里不将逐个小支撑的谱界误充为全体
 这是 [Sh:430, Claim 1.1](https://shelah.logic.at/files/95843/430.pdf#page=3)
 中相应步骤的浅嵌入版本，不要求传递模型、幂集大小界或 μ 以下全局 SSH。
 
+### Sh:430, Claim 1.1：局部最小 pp 与单块覆盖
+
+[SingleBlockPp](../InfinitaryCombinatorics/PCF/SingleBlockPp.lean)
+给出 [Shelah, *Further cardinal arithmetic*, Claim 1.1, pp. 63–65](https://shelah.logic.at/files/95843/430.pdf#page=3)
+及其逆命题。对每个 μ 奇异、κ=cf μ>ℵ₀，
+
+`minimal_pp_iff_single_cover`：pp(μ)=μ⁺ 当且仅当 cov(μ, μ, κ⁺, 2)=μ⁺。
+
+这里第四个参数 **2** 指每次至多一块，块的大小是严格小于 μ；没有改成可数或有限块覆盖。
+通过在 θ⁺ 共尾数处应用驻集可逼近性（κ≤θ<μ），
+`all_single_blocks_of_minimal_pp` 构造同时包含每个大小严格小于 μ 的集合的 μ⁺ 块族。
+于是 `strictCov_of_minimal_pp` 覆盖所有 κ<τ≤μ、1<σ≤κ 的 cov(μ, μ, τ, σ)。
+这里只需 μ 一点的 pp 值；不处理 κ=ℵ₀，亦不宣称在 pp(μ)>μ⁺ 时得到一般等式。
+
 ## 尾序尺度
 
 [ScalePoints](../InfinitaryCombinatorics/PCF/ScalePoints.lean) 在同一 universe 内分开尺度长度 X、坐标 I 和正规基数族 a。这里的比较是最终逐点严格小于。尺度要求每个截面都被某项最终严格支配。通常取 I 为奇异基数 κ 的共尾度，X 为 κ⁺。定理逐一列出对这些参数用到的条件。

@@ -2332,6 +2332,25 @@ example {μ : Cardinal.{w}} (hm : μ.IsSingular) (hu : ℵ₀ < μ.ord.cof)
 
 end RowCaptureExample
 
+section SingleBlockPpExample
+open PCF PcfProject
+universe w
+
+/-- Sh:430, Claim 1.1, in the printed direction. -/
+example {μ : Cardinal.{w}} (hm : μ.IsSingular) (hu : ℵ₀ < μ.ord.cof)
+    (hμ : pseudopower μ = Order.succ μ) :
+    strictCov (Point μ) μ (Order.succ μ.ord.cof) 2 = Order.succ μ :=
+  (minimal_pp_iff_single_cover hm hu).mp hμ
+
+/-- The maximal strict width is available with the same bound. -/
+example {X : Type w} {μ : Cardinal.{w}} (hX : #X = μ) (hm : μ.IsSingular)
+    (hu : ℵ₀ < μ.ord.cof) (hμ : pseudopower μ = Order.succ μ) :
+    strictCov X μ μ 2 = Order.succ μ :=
+  strictCov_of_minimal_pp hX hm hu hμ hm.cof_ord_lt le_rfl one_lt_two
+    ((show (2 : Cardinal.{w}) ≤ ℵ₀ by simp).trans hu.le)
+
+end SingleBlockPpExample
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w
