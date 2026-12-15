@@ -80,6 +80,8 @@ import InfinitaryCombinatorics.Forcing.MadBranchExamples
 import InfinitaryCombinatorics.Forcing.MadBoundingPair
 import InfinitaryCombinatorics.MAD.DensityLaflamme
 import InfinitaryCombinatorics.MAD.PsiUltraExtension
+import InfinitaryCombinatorics.MAD.StationaryTraces
+import InfinitaryCombinatorics.Forcing.MadCohenTraces
 import InfinitaryCombinatorics.Forcing.CohenMad
 import InfinitaryCombinatorics.Forcing.CohenPrediction
 import InfinitaryCombinatorics.Forcing.CohenRelative

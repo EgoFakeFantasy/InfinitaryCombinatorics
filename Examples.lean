@@ -4120,6 +4120,16 @@ example {p : FreeUltra} {A : Set (Set ℕ)} (hr : (𝔠 : Cardinal.{0}).IsRegula
     (hb : p.ChainBase 𝔠) (ha : R0.AlmostDisjoint A) (hc : #A < 𝔠) :
     ∃ B, A ⊆ B ∧ MAD B ∧ Pseudocompact (Exp (PsiSpace B)) :=
   PsiSpace.hyperspace_extension_of_internal (p.simple_iff.mpr ⟨hr,hb⟩) ha hc
+open MADTheory.TraceTest in
+example (ch : (𝔠 : Cardinal.{0}) = ℵ₁) :
+    ∃ A : Set (Set ℕ), MAD A ∧ MemberTight A ∧ ¬ R0.FinIntersecting A := by
+  obtain ⟨f,_,hm,ht,_,hk,_⟩ := tight_clubs_ch ch
+  exact ⟨_,hm,ht,by simpa only [image_univ] using hk univ IsClub.univ⟩
+open Forcing Forcing.MadCohenTraces in
+example {A : Set (Set ℕ)} {C : FinSequence ℕ} (hf : MADTheory.TraceTest.Full C A)
+    (v : ℕ → Completion (Cohen.Poset (ℕ × ℕ))) :
+    infiniteValue v ⊓ centeredValue C A v = ⊥ :=
+  cohen hf v
 section MadConstructions
 open MADTheory Invariants
 
