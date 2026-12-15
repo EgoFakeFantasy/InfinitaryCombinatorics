@@ -3,6 +3,26 @@ $icOriginalLocation = Get-Location
 try {
   Set-Location -LiteralPath $PSScriptRoot
   New-Item -ItemType Directory -Path 'verification' -Force | Out-Null
+  # All four Lake roots must agree before the expensive build starts.
+  $icToolchain = (Get-Content lean-toolchain -Raw).Trim()
+  $icManifest = Get-Content lake-manifest.json -Raw | ConvertFrom-Json
+  $icYesMeta = $icManifest.packages | Where-Object name -eq 'YesMetaZFC'
+  $icMathlib = $icManifest.packages | Where-Object name -eq 'mathlib'
+  if ($icToolchain -ne "leanprover/lean4:$($icMathlib.inputRev)") { throw 'Mathlib toolchain mismatch' }
+  $icLockFiles = @()
+  foreach ($icProject in @('.', 'Jensen', 'Forcing/CountableSupport', 'Principles/Suslin')) {
+    $icLockFiles += @('lean-toolchain','lakefile.toml','lake-manifest.json') |
+      ForEach-Object { if ($icProject -eq '.') { $_ } else { "$icProject/$_" } }
+    $icLocked = Get-Content "$icProject/lake-manifest.json" -Raw | ConvertFrom-Json
+    $icDependency = @($icLocked.packages | Where-Object name -eq 'YesMetaZFC')
+    $icConfig = Get-Content "$icProject/lakefile.toml" -Raw
+    if ((Get-Content "$icProject/lean-toolchain" -Raw).Trim() -ne $icToolchain -or
+        $icDependency.Count -ne 1 -or $icDependency[0].rev -ne $icYesMeta.rev -or
+        $icDependency[0].url -ne $icYesMeta.url -or
+        -not $icConfig.Contains($icYesMeta.rev) -or -not $icConfig.Contains($icYesMeta.url)) {
+      throw "Inconsistent toolchain or YesMetaZFC pin in $icProject"
+    }
+  }
   $icPaperRoot = 'Papers/'
   $icSnapshotRoot = $icPaperRoot + 'Formalizations/R0/Snapshot/'
   $icRoots = @('InfinitaryCombinatorics', 'Formalizations', $icPaperRoot)
@@ -23,6 +43,7 @@ try {
       throw "Whitespace or merge marker in $icFile"
     }
   }
+  $icFiles += $icLockFiles
   $icInitialHashes = @{}
   foreach ($icFile in $icFiles) {
     $icInitialHashes[$icFile] = (Get-FileHash -LiteralPath $icFile -Algorithm SHA256).Hash
@@ -68,6 +89,15 @@ try {
   $icSnapshot = Get-Content -LiteralPath 'docs/r0-source-hashes.json' -Raw | ConvertFrom-Json
   foreach ($icSource in $icSnapshot) {
     $icHash = (Get-FileHash -LiteralPath $icSource.path -Algorithm SHA256).Hash.ToLowerInvariant()
+    # Reverse only the documented import and elaboration changes. The original
+    # hashes remain independent of the current source hashes in the build report.
+    if ($icSource.path -eq ($icSnapshotRoot + 'R0/Basic.lean') -or
+        $icSource.path -eq ($icSnapshotRoot + 'R0/SplittingNumber.lean')) {
+      $icText = [Text.Encoding]::UTF8.GetString([IO.File]::ReadAllBytes((Resolve-Path $icSource.path)))
+      $icText = $icText.Replace('import Mathlib.Basic.Denumerable', 'import Mathlib.Logic.Denumerable')
+      $icText = $icText.Replace('show j \ s ⊆ i \ s from fun _ hx', 'fun _ hx')
+      $icHash = [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData([Text.Encoding]::UTF8.GetBytes($icText)))
+    }
     if ($icHash -ne $icSource.sha256) { throw "Bundled R0 changed: $($icSource.path)" }
   }
   & lake build 2>&1 | Tee-Object -FilePath 'verification/build.log'
@@ -99,6 +129,7 @@ try {
   if ($icFinalLibraryCount -ne $icLibraryFiles.Count) { throw 'Module set changed during verification' }
   $icReport = [ordered]@{
     checked_at_utc = [DateTime]::UtcNow.ToString('o')
+    yesmeta_revision = $icYesMeta.rev
     lean_toolchain = (Get-Content -LiteralPath 'lean-toolchain' -Raw).Trim()
     mathlib_revision = ($icManifest.packages | Where-Object name -eq 'mathlib').rev
     build = 'passed'
@@ -115,7 +146,7 @@ try {
     module_coverage = 'passed'
     base_import_isolation = 'passed'
     base_modules = $icBaseCount
-    R0_snapshot_hashes = 'unchanged'
+    R0_snapshot_hashes = 'verified after reversing two compatibility edits'
     source_hashes = @($icFiles | Sort-Object | ForEach-Object {
       @{path=$_; sha256=(Get-FileHash -LiteralPath $_ -Algorithm SHA256).Hash.ToLowerInvariant()}
     })

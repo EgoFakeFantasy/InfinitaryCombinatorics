@@ -7,7 +7,7 @@ open Set Cardinal
 lemma Splits.of_subset {s i j : Set ℕ} (h : Splits s j) (hji : j ⊆ i) :
     Splits s i := by
   exact ⟨h.1.mono (inter_subset_inter_left _ hji),
-    h.2.mono (fun _ hx => ⟨hji hx.1, hx.2⟩)⟩
+    h.2.mono (show j \ s ⊆ i \ s from fun _ hx => ⟨hji hx.1, hx.2⟩)⟩
 
 lemma finite_family_unsplit (F : Set (Set ℕ)) (hF : F.Finite) :
     ∀ i : Set ℕ, i.Infinite → ∃ j ⊆ i, j.Infinite ∧ ∀ s ∈ F, ¬ Splits s j := by

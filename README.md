@@ -33,7 +33,7 @@ A Lean 4 and mathlib library for infinitary combinatorics and combinatorial set 
 
 ## 使用
 
-Lean `4.30.0`，mathlib `v4.30.0`；精确依赖见 `lean-toolchain` 与 `lake-manifest.json`。
+Lean `4.36.0`，mathlib `v4.36.0`；精确依赖见 `lean-toolchain` 与 `lake-manifest.json`。
 
 公开仓库：[EgoFakeFantasy/InfinitaryCombinatorics](https://github.com/EgoFakeFantasy/InfinitaryCombinatorics)。克隆后安装 `lean-toolchain` 指定的工具链，再运行 `lake exe cache get` 与 `lake build`。
 

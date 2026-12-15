@@ -258,7 +258,7 @@ example (hCH : (2 : Cardinal.{0}) ^ Cardinal.aleph0 = Cardinal.aleph 1) :
 -- This is the actual first-order sentence, with a proved membership semantics.
 example {M : YesMetaZFC.SetTheory.Structure}
     (hExt : YesMetaZFC.SetTheory.Extensional M)
-    (env : YesMetaZFC.Logic.FirstOrder.Env (Internal.FirstOrderBridge.toFirstOrder M)) :
+    (env : YesMetaZFC.Logic.FirstOrder.Env (Internal.FirstOrderBridge.toFirstOrder M) [] []) :
     YesMetaZFC.Logic.FirstOrder.Formula.satisfies env ModelInterface.existenceSentence ↔
       ∃ w A, Internal.Omega M.mem w ∧ Internal.MAD M.mem w A ∧ Internal.FI M.mem w A :=
   Internal.FirstOrderBridge.satisfies_fimad_sentence hExt env

@@ -1,7 +1,7 @@
 import Mathlib.SetTheory.Cardinal.Basic
 import Mathlib.Data.Set.Finite.Lattice
 import Mathlib.Data.Finset.Powerset
-import Mathlib.Logic.Denumerable
+import Mathlib.Basic.Denumerable
 import Mathlib.Tactic.Push
 import Lean.Elab.Tactic.Omega
 

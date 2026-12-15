@@ -44,6 +44,7 @@ theorem monochromatic_pullback (c : PairColoring V K) (e : W ↪ V) (s : Set W) 
 def colorGraph (c : PairColoring V K) (k : K) : SimpleGraph V where
   Adj x y := x ≠ y ∧ c.color x y = k
   symm := by
+    constructor
     intro x y h
     exact ⟨h.1.symm, (c.symm y x).trans h.2⟩
   loopless := ⟨fun x h => h.1 rfl⟩

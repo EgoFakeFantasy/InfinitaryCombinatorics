@@ -16,7 +16,7 @@ The [indexed PCF library](docs/PCF.md) proves the maximum and pointwise cofinali
 
 ## Getting started
 
-Clone [EgoFakeFantasy/InfinitaryCombinatorics](https://github.com/EgoFakeFantasy/InfinitaryCombinatorics). Install Lean 4.30.0 as specified in `lean-toolchain`. The manifest pins mathlib v4.30.0 and its dependencies. Run `lake update` for a fresh setup, then `lake exe cache get` and `lake build`.
+Clone [EgoFakeFantasy/InfinitaryCombinatorics](https://github.com/EgoFakeFantasy/InfinitaryCombinatorics). Install Lean 4.36.0 as specified in `lean-toolchain`. The manifest pins mathlib v4.36.0 and its dependencies. Run `lake update` for a fresh setup, then `lake exe cache get` and `lake build`.
 
 ```lean
 import InfinitaryCombinatorics
