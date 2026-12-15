@@ -2441,6 +2441,13 @@ private def requiredNames6 : Array Lean.Name := #[
     `InfinitaryCombinatorics.Forcing.Sacks.trace_as_visits,
     `InfinitaryCombinatorics.Forcing.Sacks.uniform_kb,
     `InfinitaryCombinatorics.Forcing.Sacks.uniform_kb_iff,
+    `InfinitaryCombinatorics.MADTheory.MdSeed.simultaneous,
+    `InfinitaryCombinatorics.MADTheory.MdSeed.tail_blocks,
+    `InfinitaryCombinatorics.MADTheory.MdSeed.extend,
+    `InfinitaryCombinatorics.MADTheory.MdSeed.extend_CH,
+    `InfinitaryCombinatorics.Forcing.StemIteration.ground_for_all_ed,
+    `InfinitaryCombinatorics.Forcing.StemIteration.ed_values_with_mad,
+    `InfinitaryCombinatorics.Forcing.StemIteration.ed_aleph_two_mad,
     `InfinitaryCombinatorics.MADTheory.spectrum_refine,
     `InfinitaryCombinatorics.MADTheory.spectrum_countable_sup,
     `InfinitaryCombinatorics.MADTheory.spectrum_max,
@@ -2889,16 +2896,16 @@ private def requiredNames6 : Array Lean.Name := #[
     `InfinitaryCombinatorics.PCF.row_type_lower,
     `InfinitaryCombinatorics.PCF.successorRows_of_list,
     `InfinitaryCombinatorics.PCF.closeRow,
-    `InfinitaryCombinatorics.PCF.IsApproachSystem,
+    `InfinitaryCombinatorics.PCF.IsApproachSystem]
+
+private def requiredNames7 : Array Lean.Name := #[
     `InfinitaryCombinatorics.PCF.closeRow_limit,
     `InfinitaryCombinatorics.PCF.closeRow_cut,
     `InfinitaryCombinatorics.PCF.limit_cut_le,
     `InfinitaryCombinatorics.PCF.closeRow_type,
     `InfinitaryCombinatorics.PCF.SuccessorRows.close,
     `InfinitaryCombinatorics.PCF.IsApproachSystem.read_cut,
-    `InfinitaryCombinatorics.PCF.shelahSmall_iff_system]
-
-private def requiredNames7 : Array Lean.Name := #[
+    `InfinitaryCombinatorics.PCF.shelahSmall_iff_system,
     `InfinitaryCombinatorics.PCF.shelahIdeal,
     `InfinitaryCombinatorics.PCF.shelahSmall_of_ns,
     `InfinitaryCombinatorics.PCF.shelahSmall_diagonal,
@@ -3371,16 +3378,16 @@ private def requiredNames7 : Array Lean.Name := #[
     `InfinitaryCombinatorics.PCF.finite_selector_bound,
     `InfinitaryCombinatorics.PCF.stationary_high_rows,
     `InfinitaryCombinatorics.PCF.SelectorPcfBound,
-    `InfinitaryCombinatorics.PCF.selector_obstruction,
+    `InfinitaryCombinatorics.PCF.selector_obstruction]
+
+private def requiredNames8 : Array Lean.Name := #[
     `InfinitaryCombinatorics.PCF.exceptional_pp_nonstationary,
     `InfinitaryCombinatorics.PCF.gitik_schindler_shelah_2_6,
     `InfinitaryCombinatorics.PCF.finStep,
     `InfinitaryCombinatorics.PCF.finStep_zero,
     `InfinitaryCombinatorics.PCF.finStep_succ,
     `InfinitaryCombinatorics.PCF.finStep_strictMono,
-    `InfinitaryCombinatorics.PCF.le_finStep]
-
-private def requiredNames8 : Array Lean.Name := #[
+    `InfinitaryCombinatorics.PCF.le_finStep,
     `InfinitaryCombinatorics.PCF.lt_finStep_succ,
     `InfinitaryCombinatorics.PCF.finStep_regular,
     `InfinitaryCombinatorics.PCF.finStep_lt,
@@ -3853,16 +3860,16 @@ private def requiredNames8 : Array Lean.Name := #[
     `InfinitaryCombinatorics.Formalizations.R0.no_trace_splitting_of_pairwise_finite,
     `InfinitaryCombinatorics.Formalizations.R0.singleton_blocks_obstruction,
     `InfinitaryCombinatorics.Formalizations.R0.triangle_counterexample,
-    `InfinitaryCombinatorics.Formalizations.R0.triangleValue_ne_of_bit,
+    `InfinitaryCombinatorics.Formalizations.R0.triangleValue_ne_of_bit]
+
+private def requiredNames9 : Array Lean.Name := #[
     `InfinitaryCombinatorics.Formalizations.A1.cantorPair_unpair,
     `InfinitaryCombinatorics.Formalizations.A1.cantorFst_pair,
     `InfinitaryCombinatorics.Formalizations.A1.cantorSnd_pair,
     `InfinitaryCombinatorics.Formalizations.A1.le_cantorPair_left,
     `InfinitaryCombinatorics.Formalizations.A1.typeSeq_depth,
     `InfinitaryCombinatorics.Formalizations.A1.typeSeq_order,
-    `InfinitaryCombinatorics.Formalizations.A1.typeSeqW_boundedDepth]
-
-private def requiredNames9 : Array Lean.Name := #[
+    `InfinitaryCombinatorics.Formalizations.A1.typeSeqW_boundedDepth,
     `InfinitaryCombinatorics.Formalizations.A1.cantorPair_closedForm,
     `InfinitaryCombinatorics.Formalizations.A1.countable_initialSegment,
     `InfinitaryCombinatorics.Formalizations.A1.countable_convex_partition,

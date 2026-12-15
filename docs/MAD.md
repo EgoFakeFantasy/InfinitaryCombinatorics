@@ -895,6 +895,12 @@ Chodounský–Guzmán 定理 6(1)、命题 20：在同一布尔条件下，破�
 
 Chodounský–Guzmán 引理 16、命题 18（Meza-Alcántara）及命题 19 的 Sacks 部分：利用每个输入前缀能证实的最长目标前缀，沿连续映射把无限次访问迹拉回；映射的值只需在指定目标中无限次访问。有限输入字母表下，紧致性保证输出长度一致逃逸，因而给出有限对一约化。将连续单射嵌入 Sacks 正域真实的不可数 Borel 上极限，得到对任意正限制同时适用的 Katětov–Blass 齐一性，不经额外自然数理想。没有把有限对一断言延伸到 Baire 空间。
 
+### MdIteration
+
+[MdTrials](../InfinitaryCombinatorics/MAD/MdTrials.lean) → [MdBookkeeping](../InfinitaryCombinatorics/MAD/MdBookkeeping.lean) → [MdGround](../InfinitaryCombinatorics/MAD/MdGround.lean) → [MdIteration](../InfinitaryCombinatorics/Forcing/MdIteration.lean)
+
+补齐原 Presentation.small_a 所需的地模族。𝔭 = 𝔠 下把任意小于连续统的无限 AD 种子扩为大小 𝔠 的 strong Md MAD；给每个区间余块加左端点标签，使一个响应化为一族可编排的有限块。CH 下先选定同一个扩张，再对完整有限支撑 ED 迭代的每个表示证明保强测试及极大性。原 ed_coordinate_values 的所有取值和 𝔞 = ℵ₁ 在同一个完备代数同时成立，特别取长度 ℵ₂ 不需另加基数算术假设。沿用 Brendle–Cardona–Mejía 定义 3.13、引理 3.14 与定理 3.16，地模构造改造 BGHR 命题 45 的有限块法，而非把它说成原文命题或引理 3.15。此处仍是全迭代的布尔值，不是对象语言相对一致性。
+
 ## English
 
 Import `InfinitaryCombinatorics` and open `InfinitaryCombinatorics.MADTheory`. See [Examples](../Examples.lean). MAD families are infinite here. A positive set lies outside the generated ideal I(A). Complete separability requires literal containment of a member.
@@ -1863,6 +1869,12 @@ The same tree lemma, restricted to a prescribed open set, also proves Lemma 5.7,
 [VisitTrace](../InfinitaryCombinatorics/MAD/VisitTrace.lean) → [TraceReductions](../InfinitaryCombinatorics/MAD/TraceReductions.lean) → [SacksTraceUniform](../InfinitaryCombinatorics/MAD/SacksTraceUniform.lean)
 
 [Chodounský–Guzmán, Lemma 16, Proposition 18 (Meza-Alcántara), Sacks part of Proposition 19](https://www.matmor.unam.mx/~oguzman/MAD%20survey.pdf#page=8). A prefix-readable map transfers infinite visits through a target set visited infinitely often along every output path. Pick the longest certified output length at each finite input, not the raw input length. For finite input alphabets compactness makes those lengths escape uniformly, giving finite-to-one reductions. Apply to a continuous injection into the actual uncountable Borel limsup of a Sacks-positive domain. The result is a direct uniform map witnessing the KB reduction of every positive localization to the Sacks trace; no auxiliary admissible target ideal is required. No finite-to-one assertion on Baire space.
+
+### Supply strong Md families for full finite-support iterations and the joint small MAD value
+
+[MdTrials](../InfinitaryCombinatorics/MAD/MdTrials.lean) → [MdBookkeeping](../InfinitaryCombinatorics/MAD/MdBookkeeping.lean) → [MdGround](../InfinitaryCombinatorics/MAD/MdGround.lean) → [MdIteration](../InfinitaryCombinatorics/Forcing/MdIteration.lean)
+
+[Brendle–Cardona–Mejía, Def. 3.13, Lemma 3.14, Thm. 3.16](https://arxiv.org/pdf/1809.05004#page=16); [Brendle–Guzmán–Hrušák–Raghavan, Prop. 45](https://arxiv.org/pdf/2206.14936#page=15) for the finite-block method. We supply the old `Presentation.small_a` hypothesis by a direct variant, not by invoking the forcing of Lemma 3.15. Under 𝔭 = 𝔠 extend any prescribed infinite AD seed of size < 𝔠 to a strong Md MAD of size 𝔠. Schedule families of finite sets rather than the potentially much larger collection of response functions: tagging a remainder interval at its left endpoint gives a positive block family, accepted arbitrarily far by all but < 𝔠 members. Under CH, choose one such extension before quantifying over full finite-support ED presentations. Every such presentation preserves its strong tests and maximality. On the very same completion as all `ed_coordinate_values`, this gives 𝔞 = ℵ₁ for every regular uncountable κ with κ^ℵ₀ = κ, including κ = ℵ₂ under CH alone. Statements are Boolean values for the full iteration, not a syntactic relative-consistency proof.
 
 ## 参考文献 · References
 
