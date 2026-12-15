@@ -122,6 +122,7 @@ import InfinitaryCombinatorics.PCF.SingleBlockPp
 import InfinitaryCombinatorics.PCF.TailWitnesses
 import InfinitaryCombinatorics.PCF.SpectrumSamples
 import InfinitaryCombinatorics.PCF.PpWidthStability
+import InfinitaryCombinatorics.PCF.CompletenessCut
 import InfinitaryCombinatorics.PCF.GammaInaccessibility
 import InfinitaryCombinatorics.PCF.StrictCovPP
 import InfinitaryCombinatorics.PCF.StrictCoverSpectrum

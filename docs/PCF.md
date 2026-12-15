@@ -1365,6 +1365,17 @@ cof([μ]^{≤θ}, ⊆)≤L。这里不将逐个小支撑的谱界误充为全体
 σ≤cf μ 时的同完备度 Γ 谱与上确界版本，亦不需额外的覆盖假设。
 这里没有把右侧换成无完备度限制的普通 pp，不宣称印文第二项的混合等式。
 
+### 完备度正规化：保留同一理想及其表示
+
+[CompletenessCut](../InfinitaryCombinatorics/PCF/CompletenessCut.lean)
+处理有限或奇异的完备度参数。若 σ 奇异，`complete_succ_of_singular` 将 σ 项并分成 cf σ 多个较短的并，
+所以同一理想对少于 σ 项的并封闭就等价于对少于 σ⁺ 项的并封闭。
+`completenessCut` 给出不小于 σ 的最小无穷正则基数，
+`complete_cut_iff`、`gammaRepresentable_cut_iff` 和 `gammaRep_cut_iff` 分别保证底层理想合同、严格表示谱、含端点的表示谱不变。
+由此在 `gamma_iff_of_short_jump_any` 中不要求 σ 正则。
+这是 [Sh:E12, Note 6.12](https://shelah.logic.at/files/155919/E12.pdf#page=20)
+同完备度 Γ 比较的参数处理，并未改变两边的完备度要求。
+
 ## 尾序尺度
 
 [ScalePoints](../InfinitaryCombinatorics/PCF/ScalePoints.lean) 在同一 universe 内分开尺度长度 X、坐标 I 和正规基数族 a。这里的比较是最终逐点严格小于。尺度要求每个截面都被某项最终严格支配。通常取 I 为奇异基数 κ 的共尾度，X 为 κ⁺。定理逐一列出对这些参数用到的条件。

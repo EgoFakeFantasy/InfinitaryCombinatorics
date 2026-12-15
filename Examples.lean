@@ -2382,6 +2382,21 @@ example {μ κ : Cardinal.{w}} {α : Ordinal.{w}}
 
 end PpWidthStabilityExample
 
+section CompletenessCutExample
+open PCF PcfProject
+universe w
+
+/-- An application also to a possibly singular completeness cutoff. -/
+example {μ σ θ κ : Cardinal.{w}} {α : Ordinal.{w}}
+    (hm : μ.IsSingular) (ha : ℵ_ α = μ)
+    (hσ : σ ≤ μ.ord.cof) (hθ : μ.ord.cof ≤ θ)
+    (ht : θ < μ) (hw : θ < κ)
+    (hj : ppGammaStrict μ (Order.succ θ) σ < ℵ_ (α + (Order.succ θ).ord)) :
+    ppGammaStrict μ κ σ = ppGammaStrict μ (Order.succ θ) σ := by
+  simp only [ppGammaStrict,gamma_iff_of_short_jump_any hm ha hσ hθ ht hw hj]
+
+end CompletenessCutExample
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w
