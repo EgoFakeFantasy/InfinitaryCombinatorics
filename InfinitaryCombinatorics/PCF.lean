@@ -113,6 +113,8 @@ import InfinitaryCombinatorics.PCF.LocalGeneratorCompactness
 import InfinitaryCombinatorics.PCF.OmegaSuccessors
 import InfinitaryCombinatorics.PCF.FirstSupportCut
 import InfinitaryCombinatorics.PCF.MinimalPpTails
+import InfinitaryCombinatorics.PCF.RowHulls
+import InfinitaryCombinatorics.PCF.FeedbackScale
 import InfinitaryCombinatorics.PCF.GammaInaccessibility
 import InfinitaryCombinatorics.PCF.StrictCovPP
 import InfinitaryCombinatorics.PCF.StrictCoverSpectrum

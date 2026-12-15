@@ -1295,6 +1295,19 @@ cof([μ]^{≤θ}, ⊆)≤L。这里不将逐个小支撑的谱界误充为全体
 用于 [Sh:430, Claim 1.1](https://shelah.logic.at/files/95843/430.pdf#page=3)
 的局部支配步骤。此处各支撑的族尚可不同，也不把它当成覆盖数上界。
 
+### 支撑由尺度自身决定的局部支配
+
+[RowHulls](../InfinitaryCombinatorics/PCF/RowHulls.lean) 的 `rowHull`
+是包含种子、对一个二元表和给定行集闭合的最小集合，沿行集和种子的递增并连续。
+[FeedbackScale](../InfinitaryCombinatorics/PCF/FeedbackScale.lean)
+证明：μ 奇异且 pp(μ)=μ⁺ 时，任意 μ 以下正则因子的乘积都有一条模低标签严格递增的 μ⁺ 序列，
+可同时处理 μ⁺ 批、每批至多 μ 个小支撑。支撑可以依赖最终序列的有界初段，
+每批的初段界可以不同。对每个这样的实际支撑与每个截面，充分晚的每一行在支撑上
+按某个低标签截点严格支配它；截点仍可随行而变。
+`rowHull_scale` 把它应用于由序列自身生成的闭包，供
+[Shelah, Sh:430, Claim 1.1](https://shelah.logic.at/files/95843/430.pdf#page=3)
+的两闭包比较使用。未要求整个坐标域大小小于 μ，也不声称在整个大乘积上共尾。
+
 ## 尾序尺度
 
 [ScalePoints](../InfinitaryCombinatorics/PCF/ScalePoints.lean) 在同一 universe 内分开尺度长度 X、坐标 I 和正规基数族 a。这里的比较是最终逐点严格小于。尺度要求每个截面都被某项最终严格支配。通常取 I 为奇异基数 κ 的共尾度，X 为 κ⁺。定理逐一列出对这些参数用到的条件。

@@ -2285,6 +2285,31 @@ example {I : Type w} {a : I → Cardinal.{w}} {μ : Cardinal.{w}}
 
 end MinimalPpTailsExample
 
+section FeedbackScaleExample
+open PCF PcfProject
+universe w
+
+/-- The support is allowed to depend on the output itself. In this
+example it uses one specified row rather than a fixed set of points. -/
+example {I : Type w} {μ : Cardinal.{w}} {a : I → Cardinal.{w}}
+    (hm : μ.IsSingular) (hμ : pseudopower μ = Order.succ μ)
+    (hr : ∀ i, (a i).IsRegular) (ha : ∀ i, a i < μ)
+    (U : Section a → Set I) (hu : ∀ v, #(U v) < μ) :
+    ∃ f : Point (Order.succ μ) → Section a, ∀ t (v : Section a),
+      ∃ r : Point (Order.succ μ), ∀ x > r, ∃ ξ < μ,
+        ∀ i ∈ U (f t), ξ < a i → v i < f x i := by
+  letI := Cardinal.noMaxOrder (isRegular_succ hm.aleph0_le).aleph0_le
+  have hs : #(PUnit.{w+1}) ≤ μ := by
+    simpa using (one_lt_aleph0.le.trans hm.aleph0_le)
+  obtain ⟨f,_,hf⟩ := feedback_scale hm hμ hr ha hs
+    (fun f t _ => U (f t)) (fun f t _ => hu (f t)) (by
+      intro t
+      obtain ⟨u,htu⟩ := exists_gt t
+      exact ⟨u,fun _ _ h _ => congrArg U (h htu)⟩)
+  exact ⟨f,fun t => hf t PUnit.unit⟩
+
+end FeedbackScaleExample
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w
