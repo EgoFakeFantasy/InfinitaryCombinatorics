@@ -171,6 +171,17 @@ import InfinitaryCombinatorics.MAD.LaflammeAD
 import InfinitaryCombinatorics.MAD.LaflammeBlocks
 import InfinitaryCombinatorics.MAD.LaflammeFusion
 import InfinitaryCombinatorics.MAD.AnalyticSquare
+import InfinitaryCombinatorics.MAD.ResidualLayout
+import InfinitaryCombinatorics.MAD.ResidualPackets
+import InfinitaryCombinatorics.MAD.ResidualSampler
+import InfinitaryCombinatorics.MAD.DensityMAD
+import InfinitaryCombinatorics.MAD.BlockDensity
+import InfinitaryCombinatorics.MAD.BlockDensityThinning
+import InfinitaryCombinatorics.MAD.BlockSampler
+import InfinitaryCombinatorics.MAD.NearDensityZero
+import InfinitaryCombinatorics.MAD.BlockSS
+import InfinitaryCombinatorics.MAD.BlockSSCategory
+import InfinitaryCombinatorics.MAD.BlockSSWidth
 import InfinitaryCombinatorics.Partitions.Ramsey
 import InfinitaryCombinatorics.Partitions.Normal
 import InfinitaryCombinatorics.Partitions.Bounds

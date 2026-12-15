@@ -5131,3 +5131,41 @@ example (ch : (𝔠 : Cardinal.{0}) = ℵ₁) {I J : SetIdeal ℕ}
     ∃ D, A ⊆ D ∧ MAD D ∧ SmallFamily J D ∧ ¬ Katetov (generatedIdeal D) I :=
   PMadIn.extend_ch ch hj ht hi h bad ha hs hc
 end InfinitaryCombinatorics
+
+namespace InfinitaryCombinatorics
+open Set Cardinal
+open MADTheory SetIdeal Invariants.Cichon
+example {A : Set (Set ℕ)} (ha : MAD A) (hc : #A < covering category) :
+    BlockSS A ↔ SS A := (blockSS_agree ha.1.1 hc).1
+
+end InfinitaryCombinatorics
+
+namespace InfinitaryCombinatorics
+open Set Cardinal
+open MADTheory
+example {A : Set (Set ℕ)} {b : ℕ → Set ℕ} (ha : MAD A) (hb : BlockSeq b)
+    (h : ∀ W : Set ℕ, W.Infinite → ¬ InIdeal A (⋃ i ∈ W, b i)) (n : ℕ) :
+    {i | (b i).ncard ≤ n}.Finite :=
+  (noCapture_iff.mpr h).width ha hb n
+
+end InfinitaryCombinatorics
+
+namespace InfinitaryCombinatorics
+open Set Cardinal
+open SetIdeal MADTheory.BlockDensity
+example {A : Set (Set ℕ)} (h : MAD A) :
+    ∃ E ⊆ A, E.Countable ∧ Katetov (generatedIdeal (A \ E)) densityZero := by
+  obtain ⟨E,s,c,k⟩ := near_density h
+  exact ⟨E,s,c,k.katetov⟩
+
+end InfinitaryCombinatorics
+
+namespace InfinitaryCombinatorics
+open Set Cardinal
+open MADTheory SetIdeal
+example (ch : (𝔠 : Cardinal.{0}) = ℵ₁) :
+    ∃ A : Set (Set ℕ), MAD A ∧ ¬ SS A ∧ ¬ Katetov (generatedIdeal A) densityZero := by
+  obtain ⟨A,m,b,k,_⟩ := Residual.density_mad_ch ch
+  exact ⟨A,m,fun e => b (omegaBlockSS_of_ss e).block,k⟩
+
+end InfinitaryCombinatorics

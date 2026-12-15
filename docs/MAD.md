@@ -734,6 +734,24 @@ Boolean 覆盖不必是逐点覆盖；每一层漏掉的点单独证为至多可
 
 [Brendle、Guzmán、Hrušák 与 Raghavan，第 4.2 节定义 31、引理 32 与推论 33](https://arxiv.org/pdf/2206.14936#page=12)。将局部化检验还原为正集内的有限块。在同一候选映射失败的正迹上用 Laflamme 的可数伪交定理抽取正交逃逸集；只需要所有正迹均为弱 P。对高理想 J，限制已有 P-MAD 为 J 内的可数无限族，若 J 真且含有限集，有限初始族也可延伸。生成理想的布尔值保留任意有限误差，排除所有函数名，不只排除旧函数。另在 CH 下保留给定种子、同时避开至多连续统多个指定目标。没有迭代或相容强度结论。
 
+### BlockSSWidth
+
+[BlockSS](../InfinitaryCombinatorics/MAD/BlockSS.lean) → [BlockSSCategory](../InfinitaryCombinatorics/MAD/BlockSSCategory.lean) → [BlockSSWidth](../InfinitaryCombinatorics/MAD/BlockSSWidth.lean)
+
+定义单列与可数列的相继非空有限块 SS 判据。可数版须由同一小集见证。若无限 AD 族大小小于 cov(𝓜)，用一次范畴选取把正有限集族变成正块列，故两种判据均等价于 SS。另证 MAD 反例的宽度必趋向无穷。
+
+### NearDensityZero
+
+[BlockDensity](../InfinitaryCombinatorics/MAD/BlockDensity.lean) → [BlockDensityThinning](../InfinitaryCombinatorics/MAD/BlockDensityThinning.lean) → [BlockSampler](../InfinitaryCombinatorics/MAD/BlockSampler.lean) → [NearDensityZero](../InfinitaryCombinatorics/MAD/NearDensityZero.lean)
+
+由区块密度提取渐近密度零的有限对一归约。对每个截断值 d，至多 d 个 AD 成员可在无穷多行同时具有相应密度。对角细化后删除至多可数多个例外，**剩余族**生成的理想 Katětov–Blass 低于密度零理想。不主张原族也有此性质。
+
+### DensityMAD
+
+[ResidualLayout](../InfinitaryCombinatorics/MAD/ResidualLayout.lean) → [ResidualPackets](../InfinitaryCombinatorics/MAD/ResidualPackets.lean) → [ResidualSampler](../InfinitaryCombinatorics/MAD/ResidualSampler.lean) → [DensityMAD](../InfinitaryCombinatorics/MAD/DensityMAD.lean)
+
+在 CH 下，按长度为 1, 2, 3, … 的相继区间保留未触及的行和增长的剩余宽度。逐个击败向密度零理想的 Katětov 映射，得到同时不满足单列块 SS 判据的 MAD。由近似归约知此例的可数例外不能全数省掉。
+
 ## English
 
 Import `InfinitaryCombinatorics` and open `InfinitaryCombinatorics.MADTheory`. See [Examples](../Examples.lean). MAD families are infinite here. A positive set lies outside the generated ideal I(A). Complete separability requires literal containment of a member.
@@ -1539,6 +1557,24 @@ Use the front construction for the positive-reservoir order, not the dual filter
 [NowhereSS](../InfinitaryCombinatorics/MAD/NowhereSS.lean) → [PMadIn](../InfinitaryCombinatorics/Forcing/PMadIn.lean) → [PMadInNames](../InfinitaryCombinatorics/Forcing/PMadInNames.lean) → [PMadInAvoidance](../InfinitaryCombinatorics/Forcing/PMadInAvoidance.lean) → [PMadInCH](../InfinitaryCombinatorics/Forcing/PMadInCH.lean)
 
 [Brendle–Guzmán–Hrušák–Raghavan, §4.2, Definition 31, Lemma 32 and Corollary 33](https://arxiv.org/pdf/2206.14936#page=12). Identify the localized test with tests using just the finite blocks inside that trace. A positive trace where the very same map fails supplies the escaping set via Laflamme’s countable pseudointersection lemma; in fact weak P on every positive trace suffices. For J tall use the suborder of P-MAD consisting of countably infinite families contained in J. If J is proper and contains Fin, even the empty seed extends to such a condition. The generic MAD union has variable Boolean membership. Every partition name for a map from ω to ω is blocked on a positive subdomain; the ideal value allows finite errors. Independently, under CH, diagonalize inside J over up to continuum many prescribed targets and retain an old countable AD seed. The map in I(A) ≤ₖ I has domain the base of I. No iteration or outer consistency computation.
+
+### Compare successive-block Shelah–Steprāns tests below cov(ℳ)
+
+[BlockSS](../InfinitaryCombinatorics/MAD/BlockSS.lean) → [BlockSSCategory](../InfinitaryCombinatorics/MAD/BlockSSCategory.lean) → [BlockSSWidth](../InfinitaryCombinatorics/MAD/BlockSSWidth.lean)
+
+[Brendle–Guzmán–Hrušák–Raghavan, Definition 60, Lemmas 61 and 67](https://arxiv.org/pdf/2206.14936#page=20). Use genuinely successive finite nonempty rows, with one small set for all tests in the countable version. Thin any positive finite family to a positive block sequence using one Cantor real and fewer than cov(ℳ) meagre exceptions, one per mod-finite basis set. Thus the two tests and SS agree for infinite families below this bound. By a separate MAD argument, every infinite bounded-width subarray admits infinitely many rows captured by one small set, so counterexamples escape each finite width. No Cohen-model assertion or general equivalence is claimed.
+
+### Construct a finite-to-one reduction from thinned block density to asymptotic density
+
+[BlockDensity](../InfinitaryCombinatorics/MAD/BlockDensity.lean) → [BlockDensityThinning](../InfinitaryCombinatorics/MAD/BlockDensityThinning.lean) → [BlockSampler](../InfinitaryCombinatorics/MAD/BlockSampler.lean) → [NearDensityZero](../InfinitaryCombinatorics/MAD/NearDensityZero.lean)
+
+[Brendle–Guzmán–Hrušák–Raghavan, Definition 68, Proposition 69 and Lemma 70](https://arxiv.org/pdf/2206.14936#page=22). Identify integer cutoffs with the precise limit of block densities. At cutoff d, at most d old AD members can remain simultaneously heavy along infinitely many indices. Thin to a maximal such finite set and diagonalize over d; only countably many exceptions remain. A separate explicit finite-to-one sampler repeats or skips rows until each new row fits a linear budget. Its prefix estimates give a Katětov–Blass reduction to the ordinary density-zero ideal. In the combined theorem the generated ideal of **the remaining family after removing countably many exceptions**, not necessarily that of the whole family, is KB-below density zero. No CH construction or forcing extension is asserted.
+
+### Construct a density-obstructing MAD failing the single block test under CH
+
+[ResidualLayout](../InfinitaryCombinatorics/MAD/ResidualLayout.lean) → [ResidualPackets](../InfinitaryCombinatorics/MAD/ResidualPackets.lean) → [ResidualSampler](../InfinitaryCombinatorics/MAD/ResidualSampler.lean) → [DensityMAD](../InfinitaryCombinatorics/MAD/DensityMAD.lean)
+
+[Brendle–Guzmán–Hrušák–Raghavan, Lemmas 71–72 and Theorem 73](https://arxiv.org/pdf/2206.14936#page=23). On the successive intervals of lengths 1,2,3,… keep untouched rows and growing residual widths for every old small set. Prove both the orthogonal-subset and reduction-breaking extension lemmas. Use a two-colouring of the old residual rows and actual prefix densities to defeat a given map. Diagonalizing under CH gives one MAD whose ideal is **not** Katětov-below density zero and which fails even the single block Shelah–Steprāns test. Applied to that same family the preceding near-reduction has a nonempty countable set of exceptions. Neither a ZFC existence claim nor a minimality statement about the exception set is made.
 
 ## 参考文献 · References
 
