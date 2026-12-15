@@ -102,8 +102,8 @@ theorem pseudocompact_of_paid (ha : ADFamily (A ∪ range f)) (hq : Function.Sur
       intro F sub hf hit
       have ht : (blockUnion C (rows C Set.univ (f '' F)) ∩ f i).Infinite :=
         by apply (meet F sub hf hit).mono; exact (fun _ h => ⟨h.1.1,h.2⟩)
-      exact (infinite_trace_iff.mpr ht).mono
-        (fun _ h => ⟨h.2,fun _ hj => h.1.2 _ (mem_image_of_mem _ hj)⟩)
+      apply (infinite_trace_iff.mpr ht).mono
+      exact (fun _ h => ⟨h.2,fun _ hj => h.1.2 _ (mem_image_of_mem _ hj)⟩)
     have small := passes _ (Or.inr (mem_range_self i)) accepts
     exact meet ∅ (empty_subset _) finite_empty (by simp)
       (small.subset (fun _ h => ⟨h.2,h.1.2⟩))

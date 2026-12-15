@@ -113,7 +113,7 @@ theorem Raving.shelahSteprans (h : Raving I) (hi : Admissible I) : ShelahStepran
   have hx : UniversalGamma I X := ⟨fun n s hs => ((pos n).1 s hs).1,
     fun b hb => finite_empty.subset (fun n bad => (bad ((pos n).2 b hb)).elim)⟩
   obtain ⟨b,hb,hit⟩ := h.select hi hx (fun n => by
-    obtain ⟨s,hs,_⟩ := (pos n).2 _ I.empty_small
+    obtain ⟨s,hs,_⟩ := (pos n).2 ∅ I.empty_small
     exact ⟨s,hs⟩)
   refine ⟨b,hb,fun fin => ?_⟩
   have fu := fin.sUnion (fun s hs => (hf.1 s hs.1).1)

@@ -80,7 +80,7 @@ theorem analytic_alternatingRows (ha : AnalyticSet (codes I)) (y : Set ℕ) (r :
       F ⁻¹' codes I := by
     ext x
     change I.Small (· ∈ alternatingRows y r {i | x i = true}) ↔ I.Small (fun k => F x k = true)
-    have same : (alternatingRows y r {i | x i = true} : ℕ → Prop) = fun k => F x k = true := by
+    have same : (fun k => k ∈ alternatingRows y r {i | x i = true}) = fun k => F x k = true := by
       funext k
       change (k ∈ y ∧ phase (readBits {i | x i = true}) (r k) = true) = (F x k = true)
       rw [e]

@@ -87,7 +87,7 @@ theorem not_bounding (grow : Grows h) : ¬ OmegaBounding (Algebra h) := by
 
 theorem size (h : ℕ → ℕ) : #(Poset h) ≤ 𝔠 := by
   have pref : #(Prefix h) ≤ ℵ₀ := mk_le_aleph0_iff.mpr inferInstance
-  have bound : #(Poset h) ≤ #(Prefix h × Finset (ℕ → ℕ)) := mk_set_le _
+  have bound : #(Poset h) ≤ #(Prefix h × Finset (ℕ → ℕ)) := mk_subtype_le _
   rw [mk_prod,lift_id,lift_id,mk_finset_of_infinite,mk_arrow,lift_id,mk_nat,
     aleph0_power_aleph0] at bound
   exact bound.trans ((mul_le_mul_left pref 𝔠).trans_eq aleph0_mul_continuum)

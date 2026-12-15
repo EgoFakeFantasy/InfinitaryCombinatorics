@@ -95,7 +95,7 @@ theorem katetovUniform_iff : KatetovUniform A ↔
   refine ⟨ha,fun s hs => ?_⟩
   obtain ⟨f,hi,hf⟩ := h s hs
   let g : ℕ → s := fun n => ⟨f n,hi (mem_range_self n)⟩
-  exact ⟨g,fun t ht => InIdeal.mono (hf _ (traceFamily_ideal.mp ht))
+  exact ⟨g,fun t ht => InIdeal.mono (hf (Subtype.val '' t) (traceFamily_ideal.mp ht))
     (fun n hn => mem_image_of_mem (Subtype.val : s → ℕ) (show g n ∈ t from hn))⟩
 
 /-- It suffices to check the point fibres and the original generators.
@@ -106,7 +106,7 @@ theorem uniform_of_generator_maps (ha : MAD A)
   refine katetovUniform_iff.mpr ⟨ha,fun s hs => ?_⟩
   obtain ⟨f,hf,inj,hp⟩ := h _ hs
   exact ⟨f,hf,katetovMap_generated_iff.mpr ⟨fun i => inIdeal_of_finite _
-    ((finite_singleton i).preimage inj.injOn),hp⟩⟩
+    (show (f ⁻¹' {i}).Finite from (finite_singleton i).preimage inj.injOn),hp⟩⟩
 
 /-- A reduction out of a weakly tight ideal yields a reverse reduction
 on a positive restriction, using the original witness on a thinner set. -/

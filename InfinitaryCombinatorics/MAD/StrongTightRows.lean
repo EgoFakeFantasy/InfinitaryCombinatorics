@@ -57,7 +57,7 @@ theorem finite_use_iff {α : Type} {S : ℕ → Set α} (h : ∀ n, (S n).Nonemp
   refine ⟨f,fun n => sub n (hf n),(finiteToOne_iff _).mpr fun a => ?_⟩
   let F := {b ∈ U | c b ≤ c a}
   have fin : F.Finite := by
-    apply Set.Finite.of_finite_image (f := c) _ (inj.mono (fun _ h => h.1))
+    apply Set.Finite.of_finite_image (f := c) _ (inj.mono (show F ⊆ U from fun _ h => h.1))
     apply (finite_Iic (c a)).subset
     rintro _ ⟨b,hb,rfl⟩
     exact hb.2
@@ -108,7 +108,7 @@ theorem finite_use_tags (hx : StrongTest (generatedIdeal A) X) :
       ⟨_,hF.inter_of_left _,inter_subset_right,AlmostSubset.refl _⟩
     have inj : Function.Injective (fun n : ℕ => ({n} : Set ℕ)) :=
       by intro i j e;simpa using e
-    apply ((hF.preimage inj.injOn).union (hx.2 _ small)).subset
+    apply ((hF.preimage inj.injOn).union (hx.2 (⋃ a ∈ F ∩ A, a) small)).subset
     intro n sub
     by_cases e : (leftover A (X n)).Infinite
     · exact Or.inl (sub (by simp [tags,e]))
@@ -166,8 +166,9 @@ theorem strongly_tight_iff (ha : MAD A) :
     apply h B
     refine ⟨hi,fun b hb => (fin _ (ideal_traces_finite ha.1.2 hb)).subset ?_⟩
     intro n hn
-    have inf : (B n ∩ b).Infinite :=
-      ((hi n).diff (show (B n \ b).Finite from hn)).mono (fun x hx =>
+    have inf : (B n ∩ b).Infinite := by
+      apply ((hi n).diff (show (B n \ b).Finite from hn)).mono
+      exact (fun x hx =>
         ⟨hx.1,by_contra fun he => hx.2 ⟨hx.1,he⟩⟩)
     exact ⟨hf n,by apply inf.mono; exact (fun x hx => ⟨hx.2,sub n hx.1⟩)⟩
   intro h S hs

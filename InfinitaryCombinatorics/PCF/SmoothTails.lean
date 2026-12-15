@@ -93,7 +93,7 @@ theorem smooth_of_finite_initial (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I <
   have hs (x : Y) : (belowIdeal a (d x)).Small (· ∈ Tᶜ) := by
     apply (belowIdeal a _).subset_small
       (finite_values_small hr hp hl (fun _ hν => hν.2.trans_lt x.property))
-    exact fun _ hi => ⟨mem_range_self _,le_of_not_gt hi⟩
+    exact fun _ hi => ⟨mem_range_self _,Set.mem_Iic.mpr (le_of_not_gt hi)⟩
   have hc (x : Y) : Possible c (d x) :=
     (hb x.val).on_compl_small hr (hs x)
   obtain ⟨C,hg,he,hm⟩ := smooth_generators_for (fun i : T => hr i.val)
