@@ -128,6 +128,8 @@ import InfinitaryCombinatorics.PCF.GeneratorCutTransfer
 import InfinitaryCombinatorics.PCF.OmegaRowBound
 import InfinitaryCombinatorics.PCF.OmegaRowSelection
 import InfinitaryCombinatorics.PCF.OmegaLimitClub
+import InfinitaryCombinatorics.PCF.TwoBlockWidth
+import InfinitaryCombinatorics.PCF.FiniteRowPackets
 import InfinitaryCombinatorics.PCF.GammaInaccessibility
 import InfinitaryCombinatorics.PCF.StrictCovPP
 import InfinitaryCombinatorics.PCF.StrictCoverSpectrum

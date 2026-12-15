@@ -2446,6 +2446,28 @@ example {μ δ : Cardinal.{w}} {k : Point δ → Cardinal.{w}}
 
 end OmegaLimitClubExample
 
+section FinitePacketExample
+open PCF PcfProject
+universe w
+
+/-- The ceiling can be at a different finite height at every cut;
+only sufficiently high rows are being asserted here. -/
+example {I : Type w} [LinearOrder I] {μ : Cardinal.{w}}
+    {k : I → Cardinal.{w}} {i : I} {B : Cardinal.{w} → Set (I × ℕ)}
+    {C : Set I} (hk : ∀ j, ℵ₀ ≤ k j) (hp : ∀ j, #I < k j)
+    (hg : StrictMono k) (hc : ContinuousBelow k) (hB : JechSystem (rowArray k) B)
+    (hi : Order.IsSuccLimit i) (hs : (k i).IsSingular)
+    (hm : μ.IsSingular) (hb : omegaStep (k i) < μ)
+    (hw : pseudopower (k i) < omegaStep (omegaStep (k i)))
+    (hrow : ∀ n : ℕ, ∀ τ < μ, OnSupport (fun j => finStep (k j) (n+1)) C τ →
+      τ ∈ range (fun j => finStep (k j) (n+1))) :
+    ∃ N : ℕ, ∀ n ≥ N, ∃ ε < i, ∃ r, RowPacket k B C i n ε r := by
+  obtain ⟨N,hN⟩ := below_omegaStep hw
+  exact ⟨N,fun n hn => rowPacket_of_pp hk hp hg hc hB hi hs hm hb
+    (hN.trans_le ((finStep_strictMono _).monotone (Nat.succ_le_succ hn))) (hrow n)⟩
+
+end FinitePacketExample
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w
