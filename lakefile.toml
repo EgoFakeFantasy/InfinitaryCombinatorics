@@ -1,5 +1,12 @@
 name = "infinitaryCombinatorics"
 version = "0.5.0"
+description = "A Lean 4 and mathlib library for infinitary combinatorics: PCF theory, MAD families, cardinal invariants, partition calculus, ultrafilters, and trees."
+keywords = ["lean4", "mathlib", "set-theory", "infinitary-combinatorics", "pcf-theory", "cardinal-invariants", "almost-disjoint-families", "cichon-diagram", "ultrafilters", "partition-calculus", "forcing"]
+homepage = "https://github.com/EgoFakeFantasy/InfinitaryCombinatorics"
+license = "Apache-2.0"
+licenseFiles = ["LICENSE", "NOTICE"]
+readmeFile = "README.md"
+reservoir = true
 defaultTargets = ["InfinitaryCombinatorics", "Formalizations"]
 
 [[lean_lib]]

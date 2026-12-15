@@ -15,7 +15,7 @@ foreach ($icSource in (Get-ChildItem -LiteralPath (Join-Path $PSScriptRoot 'Infi
   if (-not $icChecked.Contains($icRelative)) { throw "New unaudited module: $icRelative" }
 }
 $icPaths = @($icReport.source_hashes.path) + @(
-  'README.md','README.en.md','docs/SquareCichon.md','AGENTS.md','.gitignore','.gitattributes','lean-toolchain','lakefile.toml','lake-manifest.json',
+  'LICENSE','NOTICE','README.md','README.en.md','docs/SquareCichon.md','AGENTS.md','.gitignore','.gitattributes','lean-toolchain','lakefile.toml','lake-manifest.json',
   'verify.ps1','package.ps1','verification/manifest.json','verification/build.log',
   'verification/examples.log','verification/r0-statements.log','verification/axiom-audit.log',
   'verification/formalizations-statements.log','verification/fimad-release.json',

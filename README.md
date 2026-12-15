@@ -2,6 +2,10 @@
 
 [中文](README.md) | [English](README.en.md)
 
+A Lean 4 and mathlib library for infinitary combinatorics and combinatorial set theory. The main library covers PCF theory and pseudopowers, MAD families, cardinal invariants and Cichoń’s diagram (Cichon), ultrafilters and Katětov–Blass (Katetov–Blass) reductions, partition calculus, stationary sets and trees. Separate subprojects cover countable-support forcing with YesMetaZFC, Suslin’s hypothesis, and Jensen’s constructible hierarchy.
+
+[LICENSE](LICENSE) 中的 Apache-2.0 仅适用于本库原创 Lean 主库源码；现有授权及署名不变，详见 [NOTICE](NOTICE)。
+
 公共库以 Lean 4 和 mathlib 表述无穷组合。只用基础设施时，运行 `lake build InfinitaryCombinatorics`。公共入口与论文入口分别验证。
 
 | 方向 | 建议从这里读起 | 可以直接使用的结论 |
