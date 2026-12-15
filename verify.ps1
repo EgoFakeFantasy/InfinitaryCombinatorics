@@ -43,6 +43,12 @@ try {
       throw "Whitespace or merge marker in $icFile"
     }
   }
+  # The three object-language projects are flat Lake roots. Include their
+  # entry points and audits without descending into package caches.
+  foreach ($icProject in @('Jensen', 'Forcing/CountableSupport', 'Principles/Suslin')) {
+    $icFiles += @(Get-ChildItem -LiteralPath $icProject -File -Filter '*.lean' |
+      ForEach-Object { "$icProject/$($_.Name)" })
+  }
   $icFiles += $icLockFiles
   $icInitialHashes = @{}
   foreach ($icFile in $icFiles) {
@@ -104,6 +110,13 @@ try {
   }
   & lake build 2>&1 | Tee-Object -FilePath 'verification/build.log'
   if ($LASTEXITCODE -ne 0) { throw 'Library build failed' }
+  foreach ($icPackage in @($icMathlib, $icYesMeta)) {
+    $icPackageDir = Join-Path $icManifest.packagesDir $icPackage.name
+    $icActual = git -C $icPackageDir rev-parse HEAD
+    if ($LASTEXITCODE -ne 0 -or $icActual -ne $icPackage.rev) {
+      throw "Resolved revision mismatch for $($icPackage.name)"
+    }
+  }
   & lake env lean Examples.lean 2>&1 | Tee-Object -FilePath 'verification/examples.log'
   if ($LASTEXITCODE -ne 0) { throw 'Consumer examples failed' }
   if (-not (Select-String -LiteralPath 'verification/examples.log' -Pattern 'Base import isolation passed' -Quiet)) {
@@ -131,6 +144,9 @@ try {
   if ($icFinalLibraryCount -ne $icLibraryFiles.Count) { throw 'Module set changed during verification' }
   $icReport = [ordered]@{
     checked_at_utc = [DateTime]::UtcNow.ToString('o')
+    workflow_revision = $env:GITHUB_SHA
+    lean_version = (& lean --version)
+    lake_version = (& lake --version)
     yesmeta_revision = $icYesMeta.rev
     lean_toolchain = (Get-Content -LiteralPath 'lean-toolchain' -Raw).Trim()
     mathlib_revision = ($icManifest.packages | Where-Object name -eq 'mathlib').rev
