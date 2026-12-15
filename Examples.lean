@@ -2065,6 +2065,611 @@ example {X R : Type w} {τ : Cardinal.{w}} {b : X → Cardinal.{w}}
   h.finite_profiles hr f hf hp hw
 end FiniteSelectorsExample
 
+section ExceptionalPseudopowersExample
+open PCF PcfProject
+universe w
+example {κ : Cardinal.{w}} (hκ : κ.IsSingular) (hu : ℵ₀ < κ.ord.cof)
+    {k : Point κ.ord.cof → Cardinal.{w}} {S : Set (Point κ.ord.cof)}
+    (hg : StrictMono k) (h : ContinuousBelow k) (hk : ∀ i, κ.ord.cof < k i)
+    (hb : ∀ i, k i < κ) (ht : ∀ η < κ, ∃ i, η < k i)
+    {ξ : Cardinal.{w}} (hξ : ξ < κ)
+    (hpp : ∀ η, ξ < η → η < κ → η.IsSingular → pseudopower η < κ)
+    (hbig : ∀ i ∈ S, Order.succ (k i) < pseudopower (k i))
+    (hsel : ∀ i ∈ S ∩ StrictLimitPoints S, SelectorPcfBound k S i) :
+    ¬ PcfProject.Stationary S :=
+  exceptional_pp_nonstationary hκ hu hg h hk hb ht hξ (fun η he hm hn _ => hpp η he hm hn)
+    hbig hsel
+end ExceptionalPseudopowersExample
+
+section StationarySuccessorTransferExample
+open PCF PcfProject
+universe w
+example {δ μ τ : Cardinal.{w}} {K : Ideal (Point δ)} {d k : Point δ → Cardinal.{w}}
+    (hd : δ.IsRegular) (hu : ℵ₀ < δ) (hl : δ < μ)
+    (hm : μ.IsSingular) (hk : ∀ i, k i < μ) (hc : ContinuousBelow k)
+    (hr : ∀ i, (d i).IsRegular) (hb : ∀ i, d i < μ)
+    (hj : K.IsProper) (hn : IsNormalIdeal K)
+    (he : ∀ ρ < μ, K.Eventually fun i => ρ < d i)
+    (hw : ∀ i, d i ≤ Order.succ (Order.succ (k i)))
+    (ht : τ.IsRegular) (h : HasTrueCofinality (frame d K) (length τ)) :
+    τ ≤ Order.succ (Order.succ μ) := by
+  simpa only [finStep_succ, finStep_zero] using
+    hn.tcf_le_finStep (n := 2) hd hu hl hm hk hc hr hb hj he
+      (K.eventually_of_forall (by simpa only [finStep_succ, finStep_zero] using hw)) ht h
+end StationarySuccessorTransferExample
+
+section FiniteNormalCoverExample
+open PCF PcfProject
+universe w
+example {δ μ : Cardinal.{w}} {S : Set (Point δ)} {d k : Point δ → Cardinal.{w}}
+    (hd : δ.IsRegular) (hu : ℵ₀ < δ) (hl : δ < μ)
+    (hm : μ.IsSingular) (hk : ∀ i, k i < μ) (hc : ContinuousBelow k)
+    (hr : ∀ i, (d i).IsRegular) (hp : ∀ i, δ < d i) (hb : ∀ i, d i < μ)
+    (he : ∀ ρ < μ, (pointNS hd hu).Eventually fun i => ρ < d i)
+    (hw : ∀ i, d i ≤ Order.succ (k i)) (hs : PcfProject.Stationary S) :
+    OnSupport d S (Order.succ μ) := by
+  have hw' : (pointNS hd hu).Eventually fun i => d i ≤ finStep (k i) 1 :=
+    (pointNS hd hu).eventually_of_forall (by simpa only [finStep_succ,finStep_zero] using hw)
+  obtain ⟨j,h⟩ := stationary_finStep_hit hd hu hl hm hk hc hr hp hb he hw' hs
+  have hj : j.val = 0 := by omega
+  simpa only [hj,finStep_succ,finStep_zero] using h
+end FiniteNormalCoverExample
+
+section FiniteSuccessorProbesExample
+open PCF PcfProject
+universe w
+example {μ δ : Cardinal.{w}} (hm : μ.IsSingular) (hδ : δ = μ.ord.cof)
+    (k : Point δ → Cardinal.{w}) (hp : Order.succ (Order.succ μ) ≤ pseudopower μ) :
+    ∃ (I : Type w) (a : I → Cardinal.{w}) (g : Fin 2 → I) (r : Fin 2 → Point δ → I),
+      SuccessorProbes a μ k g r :=
+  finite_successor_probes hm hδ k (by simpa only [finStep_succ,finStep_zero] using hp)
+end FiniteSuccessorProbesExample
+
+section GeneratorBandsExample
+open PCF PcfProject
+universe w
+example {I : Type w} {a : I → Cardinal.{w}} {B : I → Set I} {S : Set I}
+    {n : ℕ} {g : Fin n → I} (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i)
+    (h : SmoothOn a a B) (hg : StrictMono (a ∘ g))
+    {j : Fin n} (hw : OnSupport a S (a (g j))) :
+    ∃ i ∈ S, ∀ l < j, i ∉ B (g l) := by
+  obtain ⟨i,hi,hb⟩ := hw.meets_band hr hp h hg
+  exact ⟨i,hi,hb.2⟩
+end GeneratorBandsExample
+
+section SimultaneousCutsExample
+open PCF PcfProject
+universe w
+example {δ μ : Cardinal.{w}} {k : Point δ → Cardinal.{w}}
+    (hd : δ.IsRegular) (hu : ℵ₀ < δ) (hg : StrictMono k) (hc : ContinuousBelow k)
+    (hb : ∀ i, k i < μ) (ht : ∀ ξ < μ, ∃ i, ξ < k i)
+    {S : Set (Point δ)} (hs : IsCofinal S) :
+    ∃ C : Set (Point δ), IsClub C ∧ ∀ i ∈ C, ∀ ξ < k i, ∃ z ∈ S, ξ < k z ∧ k z < k i := by
+  apply continuous_club_hits hd hu hg hc hb ht
+  intro ξ hξ
+  obtain ⟨i,hi⟩ := ht _ hξ
+  obtain ⟨j,hj,hl⟩ := hs i
+  exact ⟨j,hj,hi.trans_le (hg.monotone hl),hb _⟩
+end SimultaneousCutsExample
+
+section FiniteTransferExample
+open PCF PcfProject
+universe w
+example {μ : Cardinal.{w}} (hm : μ.IsSingular) (hu : ℵ₀ < μ.ord.cof)
+    {k : Point μ.ord.cof → Cardinal.{w}} (hg : StrictMono k) (hc : ContinuousBelow k)
+    (hb : ∀ i, k i < μ) (ht : ∀ ξ < μ, ∃ i, ξ < k i)
+    (hp : finStep μ 2 ≤ pseudopower μ)
+    (hpp : ∀ i, pseudopower (k i) ≤ finStep (k i) 2) :
+    ∃ C : Set (Point μ.ord.cof), IsClub C ∧
+      {τ | μ ≤ τ ∧ Possible (fun i : C => finStep (k i.val) 2) τ} = {finStep μ 2} := by
+  obtain ⟨C,hC,h⟩ := finite_successor_club hm hu hg hc hb ht hp (fun i _ _ => hpp i)
+  exact ⟨C,hC,(h C (Set.Subset.refl _) hC.isCofinal (1 : Fin 2)).2⟩
+end FiniteTransferExample
+
+section GeneratorRequestsExample
+open PCF PcfProject
+universe w
+example {I : Type w} {a : I → Cardinal.{w}} {τ : Cardinal.{w}}
+    {V : Set (Section a)} (h : CutExtension V τ)
+    {i j : I} (hij : i ∈ determined V j) (hj : a j = τ)
+    (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i) :
+    a i ≤ τ := by
+  obtain ⟨T,hT,_,ht⟩ := h
+  exact hT.le hr (ht j (hT.fiber hr hp hj) hij)
+end GeneratorRequestsExample
+
+section FullGeneratorSystemExample
+open PCF PcfProject
+universe w
+example {I X : Type w} {a : I → Cardinal.{w}} {δ : Cardinal.{w}} (b : X → Cardinal.{w})
+    (hr : ∀ i, (a i).IsRegular) (hd : δ.IsRegular) (hu : ℵ₀ < δ)
+    (hi : #I < δ) (ha : ∀ i, δ < a i) :
+    ∃ B, SmoothOn a b B ∧ ∀ x, pcfClosure a (B x) = B x := by
+  obtain ⟨B,h⟩ := jech_above hr hd hu hi ha
+  exact ⟨_,h.smooth b,fun x => h.closed (b x)⟩
+end FullGeneratorSystemExample
+
+section JechGeneratorsExample
+open PCF PcfProject
+universe w
+example {I : Type w} {a : I → Cardinal.{w}}
+    (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i) :
+    ∃ B : Cardinal.{w} → Set I, (∀ τ, Generates a τ (B τ)) ∧
+      (∀ τ, pcfClosure a (B τ) = B τ) ∧
+      ∀ τ, ∀ i ∈ B τ, B (a i) ⊆ B τ := by
+  obtain ⟨B,hB⟩ := jech_9_5 hr hp
+  exact ⟨_,hB.generates,hB.closed,hB.transitive⟩
+end JechGeneratorsExample
+
+section InnerLabelsExample
+open PCF PcfProject
+universe w
+example {I L : Type w} {a : I → Cardinal.{w}} {b : L → Cardinal.{w}}
+    (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i)
+    (hl : (Set.range a ∩ Set.Iic #L).Finite) (hb : ∀ x, Possible a (b x)) :
+    ∃ B, JechSystem a B ∧ ∀ τ x, OnSupport a (B τ) (b x) → B (b x) ⊆ B τ :=
+  jech_tests_finite_initial hr hp hl hb
+end InnerLabelsExample
+
+section LocalGeneratorCompactnessExample
+open PCF PcfProject
+universe w
+example {I L : Type w} {a : I → Cardinal.{w}} {k : L → Cardinal.{w}}
+    (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i) (S : Set I)
+    (hl : (Set.range a ∩ Set.Iic #L).Finite) (hb : ∀ x, Possible a (k x))
+    (hk : ∀ ν, OnSupport a S ν → ν ∈ Set.range k) :
+    ∃ B, JechSystem a B ∧ ∀ (Y : Type w) (c : Y → Cardinal.{w}),
+      ∃ F : Set Y, F.Finite ∧ S ∩ (⋂ y ∈ F, B (c y)) = S ∩ (⋂ y, B (c y)) := by
+  obtain ⟨B,hB,h⟩ := local_generator_compactness hr hp isRegular_aleph0 S hl hb
+    (fun _ hh => hk _ (hh.onSupport hr))
+  refine ⟨_,hB,fun Y c => ?_⟩
+  obtain ⟨F,hF,e⟩ := h Y (B ∘ c) (fun y => OuterUnion.single isRegular_aleph0 B (c y))
+  exact ⟨F,Set.finite_coe_iff.mp (mk_lt_aleph0_iff.mp hF),e⟩
+end LocalGeneratorCompactnessExample
+
+section OmegaSuccessorsExample
+
+open PCF
+universe u
+variable {κ : Cardinal.{u}}
+
+/-- Thin the finite-successor tower arbitrarily while retaining
+  the full pseudopower value at its limit. -/
+example (hk : ℵ₀ ≤ κ)
+    (he : pseudopower (omegaStep κ) = Order.succ (omegaStep κ))
+    {S : Set (ULift.{u} ℕ)} (hs : ∀ n : ℕ, ∃ m ≥ n, ULift.up m ∈ S) :
+    OnSupport (fun i : ULift.{u} ℕ => finStep κ (i.down+1)) S
+      (Order.succ (omegaStep κ)) :=
+  omegaStep_support (r := ULift.up) hk (fun i => finStep_regular hk i.down) he
+    (fun _ => rfl) hs
+
+end OmegaSuccessorsExample
+
+section FirstSupportCutExample
+open PCF PcfProject
+universe w
+example {δ μ τ : Cardinal.{w}} {k a : Point δ → Cardinal.{w}}
+    {S : Set (Point δ)} (hr : ∀ i, (a i).IsRegular)
+    (hg : StrictMono k) (hc : ContinuousBelow k) (hm : ∀ i, k i ≤ a i)
+    (he : ∀ ξ < μ, ∃ i, ξ < k i)
+    (hw : OnSupport a S τ) (ht : τ < μ) (hn : τ ∉ Set.range a) :
+    ∃ i ∈ StrictLimitPoints S, k i ≤ τ ∧ OnSupport a (S ∩ Set.Iio i) τ := by
+  rcases hw.first_cut ht hr hm hg.monotone hc he with ⟨i,_,hi⟩ | h
+  · exact (hn ⟨i,hi⟩).elim
+  exact ⟨h.choose,h.choose_spec.1,h.choose_spec.2.1,h.choose_spec.2.2.1⟩
+end FirstSupportCutExample
+
+section MinimalPpTailsExample
+open PCF PcfProject
+universe w
+
+/-- The two extreme completeness cutoffs and the largest strict
+width have the same value already under a single pp computation. -/
+example {μ : Cardinal.{w}} (hm : μ.IsSingular) (hμ : pseudopower μ = Order.succ μ) :
+    ppGammaStrict μ μ ℵ₀ = ppGammaStrict μ μ μ.ord.cof := by
+  have h := (isRegular_cof (isSuccLimit_ord hm.aleph0_le)).aleph0_le
+  exact (ppGammaStrict_of_minimal_pp hm hμ le_rfl h hm.cof_ord_lt).trans
+    (ppGammaStrict_of_minimal_pp hm hμ le_rfl le_rfl hm.cof_ord_lt).symm
+
+/-- In particular the original ideal need not be an ultrafilter dual. -/
+example {I : Type w} {a : I → Cardinal.{w}} {μ : Cardinal.{w}}
+    (hm : μ.IsSingular) (hμ : pseudopower μ = Order.succ μ)
+    (hr : ∀ i, (a i).IsRegular) (ha : ∀ i, a i < μ) (hi : #I < μ)
+    (hu : ∀ ξ < μ, ∃ i, ξ < a i) :
+    HasTrueCofinality (frame a (boundedTags a hm.pos)) (length (Order.succ μ)) := by
+  refine tcf_of_minimal_pp hm hμ hi hr ha ?_
+    (fun ξ hξ => ⟨ξ,hξ,fun _ h => le_of_not_gt h⟩)
+  rintro ⟨ξ,hξ,hb⟩
+  obtain ⟨i,h⟩ := hu ξ hξ
+  exact h.not_ge (hb i trivial)
+
+end MinimalPpTailsExample
+
+section FeedbackScaleExample
+open PCF PcfProject
+universe w
+
+/-- The support is allowed to depend on the output itself. In this
+example it uses one specified row rather than a fixed set of points. -/
+example {I : Type w} {μ : Cardinal.{w}} {a : I → Cardinal.{w}}
+    (hm : μ.IsSingular) (hμ : pseudopower μ = Order.succ μ)
+    (hr : ∀ i, (a i).IsRegular) (ha : ∀ i, a i < μ)
+    (U : Section a → Set I) (hu : ∀ v, #(U v) < μ) :
+    ∃ f : Point (Order.succ μ) → Section a, ∀ t (v : Section a),
+      ∃ r : Point (Order.succ μ), ∀ x > r, ∃ ξ < μ,
+        ∀ i ∈ U (f t), ξ < a i → v i < f x i := by
+  letI := Cardinal.noMaxOrder (isRegular_succ hm.aleph0_le).aleph0_le
+  have hs : #(PUnit.{w+1}) ≤ μ := by
+    simpa using (one_lt_aleph0.le.trans hm.aleph0_le)
+  obtain ⟨f,_,hf⟩ := feedback_scale hm hμ hr ha hs
+    (fun f t _ => U (f t)) (fun f t _ => hu (f t)) (by
+      intro t
+      obtain ⟨u,htu⟩ := exists_gt t
+      exact ⟨u,fun _ _ h _ => congrArg U (h htu)⟩)
+  exact ⟨f,fun t => hf t PUnit.unit⟩
+
+end FeedbackScaleExample
+
+section RowCaptureExample
+open PCF PcfProject
+universe w
+
+/-- Once the prefix comparison holds, even all row terms over an
+arbitrary seed S are captured by one initial segment. -/
+example {μ : Cardinal.{w}} (hm : μ.IsSingular) (hu : ℵ₀ < μ.ord.cof)
+    {c : Point μ.ord.cof → Cardinal.{w}} (hg : Monotone c)
+    (hc : Factors c μ) (hb : ∀ j, μ.ord.cof < c j)
+    {h : Point μ → Point μ → Point μ} (hh : CofinalTable h)
+    {C S : Set (Point μ)} (hC : IsCofinal C)
+    {F : Point (Order.succ μ) → Point μ → Point μ}
+    {D : Set (Point (Order.succ μ))} {δ : Point (Order.succ μ)}
+    (hd : D ⊆ Iio δ) (hl : δ ∈ StrictLimitPoints D)
+    (hδ : μ.ord.cof < Order.cof (Iio δ))
+    (hp : PrefixComparison h F D δ S C μ.ord.cof c) :
+    ∃ ρ < μ, S ⊆ rowHull h F D (rowSeed C ρ) := by
+  obtain ⟨i,hi⟩ := hp.subset hm hu hg hc hb hh hC hd hl hδ
+  exact ⟨_,rowCut_lt hc i,fun _ hx => hi (subset_rowHull _ _ _ _ (Or.inr hx))⟩
+
+end RowCaptureExample
+
+section SingleBlockPpExample
+open PCF PcfProject
+universe w
+
+/-- Sh:430, Claim 1.1, in the printed direction. -/
+example {μ : Cardinal.{w}} (hm : μ.IsSingular) (hu : ℵ₀ < μ.ord.cof)
+    (hμ : pseudopower μ = Order.succ μ) :
+    strictCov (Point μ) μ (Order.succ μ.ord.cof) 2 = Order.succ μ :=
+  (minimal_pp_iff_single_cover hm hu).mp hμ
+
+/-- The maximal strict width is available with the same bound. -/
+example {X : Type w} {μ : Cardinal.{w}} (hX : #X = μ) (hm : μ.IsSingular)
+    (hu : ℵ₀ < μ.ord.cof) (hμ : pseudopower μ = Order.succ μ) :
+    strictCov X μ μ 2 = Order.succ μ :=
+  strictCov_of_minimal_pp hX hm hu hμ hm.cof_ord_lt le_rfl one_lt_two
+    ((show (2 : Cardinal.{w}) ≤ ℵ₀ by simp).trans hu.le)
+
+end SingleBlockPpExample
+
+section SpectrumSamplesExample
+open PCF PcfProject
+universe w
+
+/-- Even when the ambient product itself cannot be thinned in place,
+its cofinality can be recovered on a smaller support elsewhere. -/
+example {μ σ θ τ : Cardinal.{w}} {l : Point θ → Cardinal.{w}}
+    (hm : μ.IsSingular) (hs : σ.IsRegular)
+    (hσ : σ ≤ μ.ord.cof) (hθ : μ.ord.cof ≤ θ) (ht : θ < μ)
+    (hl : ∀ ν, GammaRepresentable μ (Order.succ θ) σ ν → ν ∈ range l)
+    (h : GammaRepresentable μ μ σ τ) : GammaRep μ θ σ τ :=
+  (gammaRepresentable_succ_iff hm ht).mp
+    ((gamma_iff_of_short_spectrum hm hs hσ hθ ht ht hl).mp h)
+
+end SpectrumSamplesExample
+
+section PpWidthStabilityExample
+open PCF PcfProject
+universe w
+
+/-- When pp itself has a short jump over μ, it is already the
+ordinary pseudopower using any larger domain bound below μ. -/
+example {μ κ : Cardinal.{w}} {α : Ordinal.{w}}
+    (hm : μ.IsSingular) (ha : ℵ_ α = μ)
+    (hk : μ.ord.cof ≤ κ) (hκ : κ < μ)
+    (hj : pseudopower μ < ℵ_ (α + (Order.succ μ.ord.cof).ord)) :
+    ppAt μ κ = pseudopower μ :=
+  ppAt_eq_of_short_jump hm ha le_rfl hk hκ hj
+
+end PpWidthStabilityExample
+
+section CompletenessCutExample
+open PCF PcfProject
+universe w
+
+/-- An application also to a possibly singular completeness cutoff. -/
+example {μ σ θ κ : Cardinal.{w}} {α : Ordinal.{w}}
+    (hm : μ.IsSingular) (ha : ℵ_ α = μ)
+    (hσ : σ ≤ μ.ord.cof) (hθ : μ.ord.cof ≤ θ)
+    (ht : θ < μ) (hw : θ < κ)
+    (hj : ppGammaStrict μ (Order.succ θ) σ < ℵ_ (α + (Order.succ θ).ord)) :
+    ppGammaStrict μ κ σ = ppGammaStrict μ (Order.succ θ) σ := by
+  simp only [ppGammaStrict,gamma_iff_of_short_jump_any hm ha hσ hθ ht hw hj]
+
+end CompletenessCutExample
+
+section GeneratorCutTransferExample
+open PCF PcfProject
+universe w
+
+/-- From witnesses on the limit points, recover the original
+spectrum inclusion for every subset of them. -/
+example {I : Type w} [LinearOrder I] [WellFoundedLT I]
+    {a k : I → Cardinal.{w}} {μ : Cardinal.{w}} {S : Set I}
+    {B : Cardinal.{w} → Set I}
+    (h : CofinalGeneratorBound a k B S μ)
+    (hr : ∀ j, (a j).IsRegular) (hp : ∀ j, #I < a j)
+    (hB : ∀ ν, Generates a ν (B ν))
+    (hm : ∀ j, k j ≤ a j) (hg : Monotone k)
+    (hc : ContinuousBelow k) (he : ∀ ξ < μ, ∃ i, ξ < k i)
+    (hl : ∀ i ∈ StrictLimitPoints S, (k i).IsSingular)
+    (ha : ∀ i ∈ StrictLimitPoints S, a i < μ)
+    (hb : ∀ i ∈ StrictLimitPoints S, ∀ j ∈ S, j < i → a j < k i)
+    (hu : ∀ i ∈ StrictLimitPoints S, pseudopower (k i) ≤ a i)
+    {T : Set I} (ht : T ⊆ StrictLimitPoints S)
+    {τ : Cardinal.{w}} (hτ : τ < μ) (hw : OnSupport a T τ) :
+    τ ∈ range a :=
+  h.transfer hr hp hB hm hg hc he hl ha hb hu τ hτ
+    (hw.mono (ht.trans subset_union_right))
+
+end GeneratorCutTransferExample
+
+section OmegaLimitClubExample
+open PCF PcfProject
+universe w
+
+/-- It already suffices that the original pp's have a bounded
+finite jump on club many cuts, even a different one at each cut. -/
+example {μ δ : Cardinal.{w}} {k : Point δ → Cardinal.{w}}
+    (hf : FiniteRowClub k μ)
+    (hm : μ.IsSingular) (hd : δ.IsRegular) (hu : ℵ₀ < δ)
+    (hk : ∀ i, δ < k i) (hb : ∀ i, k i < μ)
+    (hg : StrictMono k) (hc : ContinuousBelow k)
+    (he : ∀ ξ < μ, ∃ i, ξ < k i)
+    (hw : ∀ i, pseudopower (omegaStep (k i)) = Order.succ (omegaStep (k i)))
+    {D : Set (Point δ)} (hD : IsClub D)
+    (hcut : ∀ i ∈ D, Order.IsSuccLimit i → ∃ n, pseudopower (k i) ≤ finStep (k i) n) :
+    OmegaOneClub k μ := by
+  refine hf.omega_of_pp_cuts hm hd hu hk hb hg hc he hw hD ?_
+  intro i hi hl
+  obtain ⟨n,hn⟩ := hcut i hi hl
+  exact hn.trans ((finStep_lt_omegaStep _ n).le.trans (Order.le_succ _))
+
+end OmegaLimitClubExample
+
+section FinitePacketExample
+open PCF PcfProject
+universe w
+
+/-- The ceiling can be at a different finite height at every cut;
+only sufficiently high rows are being asserted here. -/
+example {I : Type w} [LinearOrder I] {μ : Cardinal.{w}}
+    {k : I → Cardinal.{w}} {i : I} {B : Cardinal.{w} → Set (I × ℕ)}
+    {C : Set I} (hk : ∀ j, ℵ₀ ≤ k j) (hp : ∀ j, #I < k j)
+    (hg : StrictMono k) (hc : ContinuousBelow k) (hB : JechSystem (rowArray k) B)
+    (hi : Order.IsSuccLimit i) (hs : (k i).IsSingular)
+    (hm : μ.IsSingular) (hb : omegaStep (k i) < μ)
+    (hw : pseudopower (k i) < omegaStep (omegaStep (k i)))
+    (hrow : ∀ n : ℕ, ∀ τ < μ, OnSupport (fun j => finStep (k j) (n+1)) C τ →
+      τ ∈ range (fun j => finStep (k j) (n+1))) :
+    ∃ N : ℕ, ∀ n ≥ N, ∃ ε < i, ∃ r, RowPacket k B C i n ε r := by
+  obtain ⟨N,hN⟩ := below_omegaStep hw
+  exact ⟨N,fun n hn => rowPacket_of_pp hk hp hg hc hB hi hs hm hb
+    (hN.trans_le ((finStep_strictMono _).monotone (Nat.succ_le_succ hn))) (hrow n)⟩
+
+end FinitePacketExample
+
+section TwoBlockClubExample
+open PCF PcfProject
+universe w
+
+/-- It already suffices that the original pp's have a finite
+additional jump beyond the first ω-limit on club many cuts, even a different one at each cut. -/
+example {μ δ : Cardinal.{w}} {k : Point δ → Cardinal.{w}}
+    (hf : FiniteRowClub k μ)
+    (hm : μ.IsSingular) (hd : δ.IsRegular) (hu : ℵ₀ < δ)
+    (hk : ∀ i, δ < k i) (hb : ∀ i, k i < μ)
+    (hg : StrictMono k) (hc : ContinuousBelow k)
+    (he : ∀ ξ < μ, ∃ i, ξ < k i)
+    (hw : ∀ i, pseudopower (omegaStep (k i)) = Order.succ (omegaStep (k i)))
+    {D : Set (Point δ)} (hD : IsClub D)
+    (hcut : ∀ i ∈ D, Order.IsSuccLimit i → ∃ n, pseudopower (k i) ≤ finStep (omegaStep (k i)) n) :
+    OmegaOneClub k μ := by
+  refine hf.omega_of_two_blocks hm hd hu hk hb hg hc he hw hD ?_
+  intro i hi hl
+  obtain ⟨n,hn⟩ := hcut i hi hl
+  exact hn.trans_lt (finStep_lt_omegaStep _ n)
+
+end TwoBlockClubExample
+
+section PacketCriterionExample
+open PCF PcfProject
+universe w
+
+/-- A jump at an arbitrary cut cannot be cured by changing the
+generator construction before treating that row. -/
+example {I : Type w} [LinearOrder I] {k : I → Cardinal.{w}}
+    {C : Set I} {i : I} {n : ℕ}
+    (hk : ∀ j, ℵ₀ ≤ k j) (hp : ∀ j, #I < k j) (h : RowEscape k C i n) :
+    ∀ B, JechSystem (rowArray k) B → ∀ ε < i, ∀ r, ¬ RowPacket k B C i n ε r :=
+  fun _ hB _ hε _ hR => hR.no_escape hε hk hp hB h
+
+end PacketCriterionExample
+
+section StationaryRowEscapesExample
+open PCF PcfProject
+universe w
+
+/-- Disjoint windows can be chosen *simultaneously* for all cuts
+in the stationary set, even though the ultrafilters depend on both
+the cut and the window. -/
+example {μ δ : Cardinal.{w}} {k : Point δ → Cardinal.{w}}
+    (hf : FiniteRowClub k μ)
+    (hm : μ.IsSingular) (hd : δ.IsRegular) (hu : ℵ₀ < δ)
+    (hk : ∀ i, δ < k i) (hb : ∀ i, k i < μ)
+    (hg : StrictMono k) (hc : ContinuousBelow k)
+    (he : ∀ ξ < μ, ∃ i, ξ < k i)
+    (hw : ∀ i, pseudopower (omegaStep (k i)) = Order.succ (omegaStep (k i)))
+    {D : Set (Point δ)} (hD : IsClub D)
+    (hn : ¬ OmegaOneClub k μ) :
+    ∃ C ⊆ D, IsClub C ∧ ∃ S ⊆ C, PcfProject.Stationary S ∧
+      ∃ b : ℕ → ℕ, StrictMono b ∧
+        ∀ i ∈ S, ∀ t : ℕ, ∃ m ∈ Ico (b t) (b (t+1)), RowEscape k C i m := by
+  obtain ⟨C,hc',hC,_,R,hR,N,S,hs,hS,h⟩ :=
+    hf.stationary_windows_of_failure hm hd hu hk hb hg hc he hw hD hn
+  let b : ℕ → ℕ := Nat.rec N (fun _ z => R z + 1)
+  have hmono : StrictMono b := strictMono_nat_of_lt_succ (fun n =>
+    Nat.lt_succ_of_le (hR (b n)))
+  refine ⟨C,hc',hC,S,hs,hS,b,hmono,?_⟩
+  intro i hi t
+  obtain ⟨m,hm',hm''⟩ := (h i hi).2.2.2.2 (b t) (hmono.monotone (Nat.zero_le t))
+  exact ⟨m,⟨hm'.1,Nat.lt_succ_of_le hm'.2⟩,hm''⟩
+
+end StationaryRowEscapesExample
+
+section CutPseudopowersExample
+open PCF PcfProject
+universe w
+
+/-- At width cf L, the large alternative has constant width at all
+cuts, not just on a cofinal set of successor indices. -/
+example {L : Cardinal.{w}} (hm : L.IsSingular) (hu : ℵ₀ < L.ord.cof)
+    (h : ¬ EventuallyGammaClosed L (Order.succ L.ord.cof) ℵ₀) :
+    ∃ c : Point L.ord.cof → Cardinal.{w}, StrictMono c ∧ ContinuousBelow c ∧
+      (∀ i, c i < L) ∧ (∀ ξ < L, ∃ i, ξ < c i) ∧
+      ∀ i, (c i).IsSingular ∧ L ≤ ppAt (c i) L.ord.cof := by
+  obtain ⟨c,hg,hc,hb,he,hp⟩ := large_pp_sequence hm hu hu.le hm.cof_ord_lt h
+  refine ⟨c,hg,hc,fun i => (hb i).2,he,fun i => ?_⟩
+  have hw := (Order.cof_le_cardinalMk _).trans (initial_small i).le
+  simpa only [add_eq_max hu.le,max_eq_left hw] using hp i
+
+end CutPseudopowersExample
+
+section PpStrataExample
+open PCF PcfProject
+universe w
+
+/-- Countable-cofinality crossings on a cofinal subset are already
+enough to get ordinary crossings on a club of the original indices. -/
+example {L δ : Cardinal.{w}} {k : Point δ → Cardinal.{w}}
+    (hm : L.IsSingular) (hd : δ.IsRegular) (hu : ℵ₀ < δ)
+    (hg : StrictMono k) (hc : ContinuousBelow k)
+    (hb : ∀ i, k i < L) (he : ∀ ξ < L, ∃ i, ξ < k i)
+    (h : IsCofinal {i | Order.IsSuccLimit i ∧ (k i).IsSingular ∧
+      Order.cof (Iio i) = ℵ₀ ∧ L ≤ pseudopower (k i)}) :
+    ∃ C : Set (Point δ), IsClub C ∧ ∀ i ∈ C, L ≤ pseudopower (k i) := by
+  obtain ⟨C,hC,hp⟩ := (cofinal_pp_iff_club_above hm hd hg hc hb he isRegular_aleph0 hu).mp h
+  refine ⟨C,hC,fun i hi => ?_⟩
+  obtain ⟨hs,hsi,hg'⟩ := hp i hi
+  exact hg' ((isRegular_cof (isSuccLimit_ord hsi.aleph0_le)).aleph0_le.trans_eq
+    (hc.cof_eq_at hg hs))
+
+end PpStrataExample
+
+section DiagonalPpCutoffExample
+open PCF PcfProject
+universe w
+
+/-- For cofinality ω₁ the classification gives an unconditional
+club dichotomy, with a common bound L rather than a moving successor. -/
+example {L : Cardinal.{w}} {k : Point (Order.succ ℵ₀) → Cardinal.{w}}
+    (hm : L.IsSingular) (hg : StrictMono k) (hc : ContinuousBelow k)
+    (hb : ∀ i, k i < L) (he : ∀ ξ < L, ∃ i, ξ < k i) :
+    ∃ C, IsClub C ∧ ((∀ i ∈ C, L ≤ pseudopower (k i)) ∨
+      ∀ i ∈ C, pseudopower (k i) < L) := by
+  obtain ⟨ρ,hr⟩ := ppCutoff_exists L (isRegular_succ (le_refl ℵ₀))
+  obtain ⟨C,hC,h⟩ := PpCutoff.classification_succ le_rfl hr hm hg hc hb he
+  refine ⟨C,hC,?_⟩
+  by_cases hp : ρ ≤ ℵ₀
+  · left
+    intro i hi
+    obtain ⟨hl,hs,hiff⟩ := h i hi
+    exact hiff.mpr (hp.trans
+      ((isRegular_cof (isSuccLimit_ord hs.aleph0_le)).aleph0_le.trans_eq (hc.cof_eq_at hg hl)))
+  right
+  intro i hi
+  exact lt_of_not_ge fun hh => hp (((h i hi).2.2.mp hh).trans
+    ((Order.cof_le_cardinalMk _).trans (Order.lt_succ_iff.mp (initial_small i))))
+
+end DiagonalPpCutoffExample
+
+section RowGapThresholdExample
+open PCF PcfProject
+universe w
+
+/-- At ω₁ the gap hypothesis uses ordinary pp. There is no need
+to widen the products at countable limit cuts. -/
+example {μ : Cardinal.{w}} {k : Point (Order.succ ℵ₀) → Cardinal.{w}}
+    (hf : FiniteRowClub k μ) (hm : μ.IsSingular)
+    (hk : ∀ i, Order.succ ℵ₀ < k i) (hb : ∀ i, k i < μ)
+    (hg : StrictMono k) (hc : ContinuousBelow k)
+    (he : ∀ ξ < μ, ∃ i, ξ < k i)
+    (hw : ∀ i, pseudopower (omegaStep (k i)) = Order.succ (omegaStep (k i)))
+    {D : Set (Point (Order.succ ℵ₀))} (hD : IsClub D)
+    (hgap : ∀ i ∈ D, Order.IsSuccLimit i →
+      ∀ t, omegaStep (k i) ≤ k t → pseudopower (k i) < omegaStep (k t)) :
+    OmegaOneClub k μ := by
+  exact hf.omega_of_alephOne_gap hm hk hb hg hc he hw hD hgap
+
+end RowGapThresholdExample
+
+section PrescribedPpSegmentsExample
+open PCF PcfProject
+universe w
+
+/-- A single cutoff handles arbitrary admissible intermediate
+singulars, not only entries in the given cofinal sequence. -/
+example {L θ δ σ : Cardinal.{w}} {k : Point δ → Cardinal.{w}}
+    (h : EventuallyGammaClosed L θ σ)
+    (hm : L.IsSingular) (hd : δ.IsRegular) (hu : ℵ₀ < δ)
+    (hr : θ.IsRegular) (ht : θ < L)
+    (hg : StrictMono k) (hc : ContinuousBelow k)
+    (hb : ∀ i, k i < L) (he : ∀ η < L, ∃ i, η < k i) :
+    ∃ ξ < L, θ ≤ ξ ∧ ∃ C : Set (Point δ), IsClub C ∧ ∀ i ∈ C, ∀ η,
+      ξ < η → η < k i → η.IsSingular → σ ≤ η.ord.cof → η.ord.cof < θ →
+      ppGammaStrict η θ σ < k i := by
+  obtain ⟨ξ,hξ,ht',C,hC,ha⟩ :=
+    (eventuallyGammaClosed_iff_prescribed_club hm hd hu hr ht hg hc hb he).mp h
+  exact ⟨ξ,hξ,ht',C,hC,fun i hi => (ha i hi).2.2.2⟩
+
+end PrescribedPpSegmentsExample
+
+section RowGapLocationExample
+open PCF PcfProject
+universe w
+
+/-- A stationary set of low cuts already forces the internal
+alternative, and we can test arbitrarily high individual rows. -/
+example {μ θ : Cardinal.{w}} {k : Point (Order.succ θ) → Cardinal.{w}}
+    (hf : FiniteRowClub k μ)
+    (hm : μ.IsSingular) (hθ : ℵ₀ ≤ θ) (hk : ∀ i, Order.succ θ < k i)
+    (hb : ∀ i, k i < μ) (hg : StrictMono k) (hc : ContinuousBelow k)
+    (he : ∀ ξ < μ, ∃ i, ξ < k i)
+    (hw : ∀ i, pseudopower (omegaStep (k i)) = Order.succ (omegaStep (k i)))
+    (hlow : PcfProject.Stationary {i | ppAt (k i) θ < μ})
+    (hn : ¬ OmegaOneClub k μ) (b : ℕ) :
+    ∃ C : Set (Point (Order.succ θ)), IsClub C ∧ ∃ i ∈ C, ∃ m ≥ b, ∃ t,
+      i < t ∧ t ∉ C ∧ (∀ j ∈ C, i < j → t < j) ∧
+        RowCutTcf k C i m (finStep (k t) (m+1)) := by
+  rcases hf.high_or_internal hm hθ hk hb hg hc he hw hn with ⟨D,hD,h⟩ | h
+  · obtain ⟨i,hi,hD'⟩ := stationary_meets_club hlow hD
+    exact ((h i hD').2.2.not_gt hi).elim
+  obtain ⟨C,_,hC,_,R,_,N,S,hsub,hS,hs⟩ := h _ IsClub.univ
+  obtain ⟨i,hi,hi'⟩ := stationary_meets_club hS hC
+  obtain ⟨m,hmb,t,hit,hnt,hb',_,_,hr⟩ := (hs i hi).2.2.2.2 (max N b) (le_max_left _ _)
+  exact ⟨C,hC,i,hi',m,(le_max_right _ _).trans hmb.1,t,hit,hnt,hb',hr⟩
+
+end RowGapLocationExample
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w
@@ -3186,6 +3791,567 @@ example (h : R0.splittingNumber ≤ boundingNumber) :
 
 end NoKatetovTopConsumers
 
+example {F : Set (ℕ → ℕ)} (h : MADTheory.TightED F) :
+    MADTheory.VanDouwen F ∧ ¬ MeasureTheory.AnalyticSet F :=
+  ⟨h.stronglyMADED.vanDouwen, h.stronglyMADED.not_analytic⟩
+
+example {F : Set (ℕ → ℕ)} (h : MADTheory.TightED F) {ι : Type} [Countable ι]
+    (v : ι → Set (ℕ × ℕ)) (hyp : ∀ i, MADTheory.EDTrees.TailEscapes F (v i)) :
+    ∃ g ∈ F, ∀ i N, ∃ n ≥ N, (n, g n) ∈ v i :=
+  h.stronglyMADED.relations v hyp
+
+example (ma : MADTheory.EDMartin.SigmaCenteredMA) :
+    ∃ D : Set (ℕ → ℕ), #D = 𝔠 ∧ MADTheory.TightED D ∧ Invariants.MaximalED D := by
+  obtain ⟨D,_,size,h⟩ := MADTheory.tightED_of_martin (F := ∅) ma
+    (by simp) (by simpa using (aleph0_pos.trans aleph0_lt_continuum :
+      (0 : Cardinal.{0}) < 𝔠))
+  exact ⟨D,size,h,h.maximal⟩
+section CohenED
+open MADTheory Forcing Forcing.EDNames
+
+-- A literal countable binary Cohen preorder.
+private abbrev BinaryCondition :=
+  (OrderDual {s : Finset (ℕ × Bool) //
+    ∀ n b c, (n,b) ∈ s → (n,c) ∈ s → b = c})
+
+example {F : Set (ℕ → ℕ)} (h : StronglyMADED F)
+    (w : ℕ → ℕ → ℕ → Completion BinaryCondition) (hw : ∀ i, PartitionName (w i))
+    {p : Completion BinaryCondition} (pos : ∀ i, Positive F p (w i)) :
+    ∃ g ∈ F, ∀ i, p ≤ agree (w i) g := by
+  haveI : Countable BinaryCondition := by
+    have hi : Function.Injective (fun r : BinaryCondition => (OrderDual.ofDual r).val) :=
+      fun _ _ e => congrArg OrderDual.toDual (Subtype.ext e)
+    exact hi.countable
+  exact (EDNames.countable_tables BinaryCondition).preserves_strong cone_dense h w hw pos
+
+example {I : Type} {F : Set (ℕ → ℕ)} (h : StronglyMADED F)
+    {v : ℕ → ℕ → Completion (Cohen.Poset I)} (hv : PartitionName v) :
+    (⨅ f : F, tailValue different (checkName _ f.val) v) = ⊥ :=
+  Cohen.preserves_maximal_ed h hv
+end CohenED
+
+section AddED
+open Forcing Forcing.EDNames MADTheory
+
+example {κ : Type} {F : Set (ℕ → ℕ)} (h : TightED F)
+    {v : ℕ → ℕ → Completion (Cohen.Bits (κ × ℕ))} (hv : PartitionName v) :
+    (⨅ f : F, tailValue different (checkName _ f.val) v) = ⊥ :=
+  Cohen.binary_tables.preserves_maximal cone_dense h.stronglyMADED hv
+end AddED
+section AnalyticED
+open Forcing Forcing.EDNames Invariants MADTheory
+
+example : ∃ F : Set (ℕ → ℕ), IsClosed F ∧ MaximalED F ∧ #F = 𝔠 ∧
+    ∃ w : ℕ → ℕ → Sacks.Algebra, PartitionName w ∧
+      ∀ g ∈ F, tailValue different (checkName Sacks.Algebra g) w = ⊤ := by
+  obtain ⟨F, hc, hm, size⟩ := exists_closed_maximalED
+  exact ⟨F, hc, hm, size, analytic_destroyed_sacks hm hc.measurableSet.analyticSet⟩
+end AnalyticED
+section SacksED
+open MADTheory Forcing Forcing.EDNames
+
+example {F : Set (ℕ → ℕ)} (h : StronglyMADED F)
+    (w : ℕ → ℕ → ℕ → Sacks.Algebra) (hw : ∀ i, PartitionName (w i))
+    (p : Sacks.Algebra) (pos : ∀ i, Positive F p (w i)) :
+    p ≤ ⨆ g ∈ F, ⨅ i, agree (w i) g :=
+  Sacks.preserves_strong_ed h w hw p pos
+end SacksED
+
+section SacksEDTrees
+open Forcing Forcing.EDNames MADTheory
+example {F : Set (ℕ → ℕ)} (h : TightED F)
+    (w : ℕ → List ℕ → Sacks.Algebra) (p : Sacks.Algebra) (pos : ∀ i, PositiveTree F p (w i)) :
+    p ≤ ⨆ g ∈ F, ⨅ i, diagValue g (w i) :=
+  Sacks.preserves_tight_ed h w p pos
+end SacksEDTrees
+
+section MadMillerED
+open MADTheory Forcing Forcing.EDNames
+
+example {F : Set (ℕ → ℕ)} (h : StronglyMADED F)
+    (w : ℕ → ℕ → ℕ → MadMiller.Algebra) (hw : ∀ i, PartitionName (w i))
+    (p : MadMiller.Algebra) (pos : ∀ i, Positive F p (w i)) :
+    p ≤ ⨆ g ∈ F, ⨅ i, agree (w i) g :=
+  MadMiller.preserves_strong_ed h w hw p pos
+end MadMillerED
+
+section MadMillerEDTrees
+open Forcing Forcing.EDNames MADTheory
+example {F : Set (ℕ → ℕ)} (h : TightED F)
+    (w : ℕ → List ℕ → MadMiller.Algebra) (p : MadMiller.Algebra) (pos : ∀ i, PositiveTree F p (w i)) :
+    p ≤ ⨆ g ∈ F, ⨅ i, diagValue g (w i) :=
+  MadMiller.preserves_tight_ed h w p pos
+end MadMillerEDTrees
+section EDCategoryBound
+open MADTheory MADTheory.EDCategory Invariants Invariants.Cichon
+open Invariants.Localization SetIdeal
+
+example {ι : Type} (h : #ι < covering category)
+    (s : ι → Set ℕ) (hs : ∀ i, (s i).Infinite) (u : ι → ℕ → ℕ) :
+    ∃ g : ℕ → ℕ, ∀ i, {n ∈ s i | u i n = g n}.Infinite :=
+  partialMatches_iff.mpr h s hs u
+
+example {ι : Type} (h : #ι < Relational.dominating ED)
+    (S : ι → Wide) : ∃ g, ∀ i, Hits g (S i).val :=
+  wide_iff.mpr (h.trans_eq dominating_ED) S
+
+example {ι : Type} (h : #ι = covering category) :
+    ∃ S : ι → Wide, ∀ g, ∃ i, Avoid (S i).val g := by
+  have bad := mt (wide_iff (ι := ι)).mp (not_lt.mpr h.ge)
+  push Not at bad
+  exact bad
+end EDCategoryBound
+section EDDestruction
+open Invariants Forcing Forcing.EDDestruction
+
+example {I : Type} [Nonempty I] :
+    ∃ v : ℕ → ℕ → Random.Product.Algebra I, PartitionName v ∧
+      ∀ F, MaximalED F → misses v F = ⊤ :=
+  random.simultaneous
+
+example (v : ℕ → ℕ → Mathias.Algebra)
+    (h : ∀ F, MaximalED F → #F = edNumber → misses v F = ⊤) :
+    allOld v = ⊤ := by
+  rw [allOld_minimum]
+  exact top_unique (le_iInf fun F => le_iInf fun hF => le_iInf fun e => (h F hF e).ge)
+end EDDestruction
+example (h : R0.splittingNumber ≤ MADTheory.almostDisjointnessNumber) :
+    ∃ M, MADTheory.ShelahSaturated M ∧ ¬ MADTheory.CompletelySeparable M := by
+  obtain ⟨A, hA, _⟩ := MADTheory.completely_separable_of_s_le_a h
+  exact ⟨_, hA.shelahSaturated.insert_common 0⟩
+
+example {A : Set (Set ℕ)} (ha : MADTheory.ShelahSaturated A) (ht : MADTheory.Tight A)
+    (R : Set (Set ℕ)) (hr : #R < 𝔠) :
+    ∃ M, A ∩ R ⊆ M ∧ MADTheory.CompletelySeparable M ∧ MADTheory.Tight M := by
+  obtain ⟨f, _, keep, eq, cs⟩ := ha.rectify R hr
+  refine ⟨range f, fun a h => ⟨⟨a, h.1⟩, keep ⟨a, h.1⟩ h.2⟩, cs, cs.1, fun s hs => ?_⟩
+  obtain ⟨b, mem, hit⟩ := ht.2 s (fun n => mt (eq _).mpr (hs n))
+  exact ⟨b, (eq _).mpr mem, hit⟩
+example {B : Set (Set (Set ℕ))} (ha : ADFamily (⋃₀ B))
+    (hc : ∀ D ∈ B, MADTheory.IsAnalyticFamily D) (hb : #B < Invariants.distributivityNumber) :
+    FrechetUrysohnSpace (OnePoint (TBE.PsiSpace (⋃₀ B))) ∧
+      SequentialSpace (TBE.PsiSpace.Franklin.adSpace (⋃₀ B)) := by
+  have h := MADTheory.nowhereMAD_of_analytic_cover ha hc hb
+  exact ⟨(TBE.PsiSpace.Franklin.frechet_iff_nowhereMAD ha).mpr h,
+    (TBE.PsiSpace.Franklin.adSpace_sequential_iff_nowhereMAD ha).mpr h⟩
+
+example {A : Set (Set ℕ)} (hm : MAD A) :
+    SequentialSpace (OnePoint (TBE.PsiSpace A)) ∧
+      ¬ SequentialSpace (TBE.PsiSpace.Franklin.adSpace A) :=
+  ⟨TBE.PsiSpace.Franklin.sequential hm.1.2,fun h => nowhereMAD_not_MAD hm.1
+    ((TBE.PsiSpace.Franklin.adSpace_sequential_iff_nowhereMAD hm.1.2).mp h) hm⟩
+
+example {A : Set (Set ℕ)} (hm : MAD A) {s : Set ℕ} (hs : ¬ InIdeal A s) :
+    ∃ t ⊆ s, ∃ D E : Set (Set t), Disjoint D E ∧ MAD (D ∪ E) ∧
+      NowhereMAD D ∧ NowhereMAD E := by
+  obtain ⟨t,ht,_,hm',D,E,hd,he,hD,hE⟩ := MADTheory.Simon.partitionable_restriction hm hs
+  exact ⟨t,ht,D,E,hd,he.symm ▸ hm',hD,hE⟩
+
+example : ∃ A B : Set (Set ℕ), Disjoint A B ∧ MAD (A ∪ B) ∧
+    FrechetUrysohnSpace (OnePoint (TBE.PsiSpace A)) ∧
+    FrechetUrysohnSpace (OnePoint (TBE.PsiSpace B)) ∧
+    ¬ FrechetUrysohnSpace (OnePoint (TBE.PsiSpace A) × OnePoint (TBE.PsiSpace B)) := by
+  obtain ⟨A,B,hd,hm,hA,hB⟩ := MADTheory.Simon.exists_partitioned_mad
+  exact ⟨A,B,hd,hm,(TBE.PsiSpace.Franklin.frechet_iff_nowhereMAD hA.1).mpr hA,
+    (TBE.PsiSpace.Franklin.frechet_iff_nowhereMAD hB.1).mpr hB,
+    TBE.PsiSpace.Franklin.product_not_frechet hm⟩
+section MadSpectrumLimits
+open MADTheory
+
+example {κ : Cardinal.{0}} (h : κ.IsSingular)
+    (hl : sSup (madCardinals ∩ Iio κ) = κ) : κ ∈ madCardinals :=
+  spectrum_singular_limit h hl
+
+example {A : Set (Set ℕ)} (ha : MAD A) (k : A → Cardinal.{0}) (hk : ∀ a, k a ∈ madCardinals) :
+    ∃ M, MAD M ∧ ∀ a : A, ¬ InIdeal M a.val ∧ MAD (traceFamily M a.val) ∧
+      #(traceFamily M a.val) = k a :=
+  spectrum_local ha k hk
+
+end MadSpectrumLimits
+section PsiNormality
+open TBE TBE.PsiSpace
+
+example {A : Set (Set ℕ)} (hm : MAD A) : ¬ NormalSpace (PsiSpace A) :=
+  not_normal_of_mad hm
+
+example {A : Set (Set ℕ)} (ha : R0.AlmostDisjoint A)
+    (h : NormalSpace (PsiSpace A)) : (2 : Cardinal) ^ #A = 𝔠 ∧ NowhereMAD A :=
+  ⟨normal_power ha h,normal_nowhereMAD ha.2 h⟩
+
+end PsiNormality
+
+section PsiQSets
+open TBE TBE.PsiSpace
+
+example {κ : Cardinal.{0}} (hk : ℵ₀ < κ) :
+    (∃ A, ADFamily A ∧ NormalSpace (PsiSpace A) ∧ #A = κ) ↔
+      ∃ X, QSet X ∧ #X = κ :=
+  normal_iff_qSet_card hk
+
+example {X : Set (ℕ → Bool)} (h : QSet X) :
+    ADFamily (Branch.family X) ∧ NormalSpace (PsiSpace (Branch.family X)) :=
+  ⟨Branch.ad X,Branch.normal_of_gdelta h.2⟩
+
+end PsiQSets
+section MadCommonLower
+open MADTheory SetIdeal
+
+example {ι : Type} {B : ι → Set (Set ℕ)} (ht : #ι ≤ 𝔠) (hb : ∀ i, MAD (B i)) :
+    ∃ U : Set (Set ℕ), MAD U ∧ #U = 𝔠 ∧ ∀ i, Katetov (generatedIdeal U) (generatedIdeal (B i)) := by
+  obtain ⟨U,h,e,p⟩ := mad_common_lower B ht hb
+  exact ⟨U,h,e,fun i => (p i).2.katetov⟩
+
+end MadCommonLower
+
+section MadDescent
+open MADTheory SetIdeal
+
+example {A : Set (Set ℕ)} (ha : MAD A) :
+    ∃ B : Set (Set ℕ), MAD B ∧ Katetov (generatedIdeal B) (generatedIdeal A) ∧
+      ¬ Katetov (generatedIdeal A) (generatedIdeal B) := by
+  obtain ⟨B,h,_,r,g⟩ := mad_strict_refinement ha
+  exact ⟨B,h,⟨id,r.identity ha⟩,g.2⟩
+
+end MadDescent
+
+open Forcing MADTheory in
+example {B : Type} [CompleteBooleanAlgebra B] {A : Set (Set ℕ)}
+    {P : Set ℕ → Set (Set ℕ)} (h : MAD A) (hp : ∀ a ∈ A, MaximalOn (P a) a) :
+    (∀ v : ℕ → B, InfiniteName v →
+      (⨅ a : refinement A P, finiteOn v a.val) = ⊥) ↔
+      (∀ v : ℕ → B, InfiniteName v → (⨅ a : A, finiteOn v a.val) = ⊥) ∧
+        ∀ a ∈ A, PreservesOn (⊤ : B) (P a) a := by
+  rw [← preservesOn_top_iff,preservesOn_refinement_iff h.1.2
+    (fun a ha => (hp a ha).2.1),preservesOn_top_iff]
+
+open Forcing MADTheory in
+example {A : Set (Set ℕ)} {P : Set ℕ → Set (Set ℕ)} (h : MAD A)
+    (hp : ∀ a ∈ A, MaximalOn (P a) a) (hf : ∀ a ∈ A, (P a).Finite) :
+    CohenIndestructible (refinement A P) ↔ CohenIndestructible A := by
+  simp only [CohenIndestructible,refinement_mad h hp,h,true_and,← preservesOn_top_iff]
+  exact preservesOn_finite_refinement h.1.2 hp hf
+example {A : Set (Set ℕ)} (h : MADTheory.Tight A)
+    {T : Set (List ℕ)} (ht : MADTheory.PositiveBranching A T) :
+    ∃ x : ℕ → ℕ, (∀ n, Forcing.MadMiller.path x n ∈ T) ∧ ¬ InIdeal A (range x) :=
+  (MADTheory.PlusRamsey.of_tight h).2 _ ht
+
+example (h : MADTheory.almostDisjointnessNumber < Invariants.dominatingNumber) :
+    ∃ A : Set (Set ℕ), MAD A ∧ MADTheory.PlusRamsey A := by
+  obtain ⟨A,hA,_,h⟩ := MADTheory.PlusRamsey.exists_of_a_lt_d h
+  exact ⟨A,hA,h⟩
+
+
+example : ∃ X : MADTheory.SIndex → Set ℕ,
+    MADTheory.PositiveSplitters (range X) ∧ MADTheory.PlusRamsey.TreeSplitting (range X) :=
+  MADTheory.PlusRamsey.joint_tree_splitters
+
+example {p : MADTheory.PlusRamsey.Chart} {U : Set (Set ℕ)}
+    (hp : p.Rising) (hs : #U < Invariants.dominatingNumber)
+    (h : ∀ a ∈ U, p.Thin a) :
+    ∃ q : MADTheory.PlusRamsey.Chart, q.Refines p ∧ ∀ y, q.Through y →
+      ¬ InIdeal U (range y) :=
+  MADTheory.PlusRamsey.Chart.avoid hp hs (fun a ha => (h a ha).small)
+
+example {A : Set (Set ℕ)} {T : Set (List ℕ)} (cs : MADTheory.CompletelySeparable A)
+    (pr : MADTheory.PlusRamsey A) (h : MADTheory.PositiveBranching A T) :
+    ∃ x : ℕ → ℕ, (∀ n, Forcing.MadMiller.path x n ∈ T) ∧ #{a ∈ A | a ⊆ range x} = 𝔠 :=
+  MADTheory.PlusRamsey.continuum_branch cs pr h
+example : SetIdeal.Tall SetIdeal.dyadicWidth ∧ SetIdeal.FSigma SetIdeal.dyadicWidth :=
+  ⟨SetIdeal.dyadic_tall, SetIdeal.dyadic_fsigma⟩
+example : SetIdeal.Tall Forcing.Sacks.trace := Forcing.Sacks.tall_trace
+example : SetIdeal.Tall SetIdeal.wtIdeal := SetIdeal.tall_wt
+section MadRefinement
+open MADTheory SetIdeal
+
+example {A : Set (Set ℕ)} (ha : MAD A) :
+    ∃ E : Set (Set (Set ℕ)), #E = 𝔠 ∧ E.Pairwise KatetovIncomparable ∧
+      ∀ U ∈ E, MAD U ∧ Katetov (generatedIdeal U) (generatedIdeal A) := by
+  obtain ⟨E,e,p,h⟩ := katetov_antichain_below ha
+  exact ⟨E,e,p,fun U m => ⟨(h U m).1,(h U m).2.2.2⟩⟩
+
+end MadRefinement
+
+section KatetovCardinals
+open MADTheory MADTheory.KatetovCones
+
+example {A : Set (Set ℕ)} (ha : MAD A) :
+    #(above A) = 2 ^ #A ∧ #(below A) = 2 ^ 𝔠 :=
+  ⟨(upper_and_equivalence_size ha).2,below_size ha⟩
+
+end KatetovCardinals
+
+section MadKatetovIncomparable
+open MADTheory Invariants
+
+example {A : Set (Set ℕ)} (h : boundingNumber = 𝔠) (ha : MAD A) :
+    ∃ B, MAD B ∧ KatetovIncomparable B A := incomparable_of_b_eq_c h ha
+
+end MadKatetovIncomparable
+
+section MadAntichain
+open MADTheory Invariants
+
+example (h : R0.splittingNumber ≤ boundingNumber) :
+    ∃ E : Set (Set (Set ℕ)), #E = Order.succ 𝔠 ∧ E.Pairwise KatetovIncomparable ∧
+      ∀ A ∈ E, MAD A ∧ #A = 𝔠 := katetov_antichain_of_s_le_b h
+
+end MadAntichain
+section MadStarOrder
+open MADTheory SetIdeal
+
+example {A B : Set (Set ℕ)} (t : KatetovStar A B) (h : ⋃₀ A = Set.univ) :
+    Katetov (generatedIdeal A) (generatedIdeal B) :=
+  t.katetov h
+
+end MadStarOrder
+
+section PsiTopOrder
+open TBE.PsiSpace MADTheory SetIdeal
+
+example {A B : Set (Set ℕ)} (ha : MAD A) (hb : MAD B)
+    (h : PsiBelow A B) : Katetov (generatedIdeal A) (generatedIdeal B) :=
+  h.katetov ha hb
+
+end PsiTopOrder
+section PsiRemainder
+open TBE.PsiSpace MADTheory
+
+example {A : Set (Set ℕ)} (h : MAD A) (c : IsConnected (remainder A))
+    (B : Set A) (D : Set ℕ) (p : Partitions B D) (pos : ¬ InIdeal A D) :
+    InIdeal A Dᶜ :=
+  ((no_partitioner_iff_connected h).mp c B D p).resolve_left pos
+
+end PsiRemainder
+section MadLuzin
+open MADTheory
+
+example : ∃ A : Set (Set ℕ), #A = ℵ₁ ∧ InseparableAD A ∧ ¬ AntiLuzin A := by
+  obtain ⟨A,e,h⟩ := Luzin.exists_inseparable
+  exact ⟨A,e,h,h.not_anti⟩
+
+end MadLuzin
+
+section PsiLuzin
+open TBE TBE.PsiSpace MADTheory
+
+example {A : Set (Set ℕ)} {f : Luzin.Index → Set ℕ}
+    (hf : Luzin.Star f) (sub : range f ⊆ A) : ¬ NormalSpace (PsiSpace A) :=
+  not_normal_of_inseparable sub hf.sequence.inseparable
+
+example (X : Set (ℕ → Bool)) : AntiLuzin (Branch.family X) := Branch.antiLuzin X
+
+end PsiLuzin
+
+open MADTheory.BranchFans in
+example {A : Set (Set ℕ)} (ha : ADFamily A) (hs : seed ⊆ A) (hb : branches ⊆ A) :
+    ¬ MADTheory.PlusRamsey A := not_ramsey ha hs hb
+
+
+open MADTheory in
+example (h : (𝔠 : Cardinal.{0}) = ℵ₁) :
+    ∃ A : Set (Set ℕ), MAD A ∧ ¬ PlusRamsey A ∧
+      (∀ J : SetIdeal ℕ, SetIdeal.Admissible J → SetIdeal.FSigma J → ¬ SetIdeal.SmallFamily J A) := by
+  obtain ⟨A,ha,hl,hn⟩ := laflamme_not_plus_ramsey_ch h
+  exact ⟨A,ha,hn,laflamme_iff.mp hl⟩
+
+
+open MADTheory in
+example {A : Set (Set ℕ)} (hp : PairSeparators A) (ha : ADFamily A) :
+    NowhereMAD A := hp.nowhere ha
+
+
+open MADTheory in
+example (h : (𝔠 : Cardinal.{0}) = ℵ₁) :
+    ∃ A : Set (Set ℕ), WeaklyTight A ∧ ¬ PlusRamsey A := by
+  obtain ⟨A,_,hw,hn⟩ := weakly_tight_not_plus_ramsey_ch h
+  exact ⟨A,hw,hn⟩
+open Forcing in
+example :
+    ∃ A, MAD A ∧ #A = 𝔠 ∧ ¬ MADTheory.PlusRamsey A ∧
+      ∀ (B : Type) [CompleteBooleanAlgebra B] (p : B),
+        Sacks.Destroys (generatedIdeal A) p ↔ BranchCodes.AddsReal p :=
+  BranchCodes.zfc
+
+open MADTheory Forcing in
+example (ch : (𝔠 : Cardinal.{0}) = ℵ₁) :
+    ∃ A, MAD A ∧ ¬ MADTheory.PlusRamsey A ∧
+      Forcing.MadBounding.Survives Forcing.Sacks.Algebra A ∧
+      Forcing.MadBounding.Survives Forcing.Random.Algebra A :=
+  Forcing.MadBounding.sacks_random_ch ch
+example {J : SetIdeal ℕ} (h : J.FSigma) (p : J.Admissible) :
+    ¬ SetIdeal.Katetov SetIdeal.densityZero J :=
+  h.not_densityZero p
+section Mrowka
+open TBE.PsiSpace MADTheory
+
+example : ∃ A, MAD A ∧ #A = 𝔠 ∧
+    ∀ (S : Set A) (D : Set ℕ), Partitions S D → S.Finite ∨ (Sᶜ : Set A).Finite := by
+  obtain ⟨A,⟨h,⟨x,m⟩⟩,sz⟩ := exists_mrowka
+  refine ⟨A,h,sz,(connected_iff_no_split h).mp ?_⟩
+  rw [m]
+  exact isConnected_singleton
+
+end Mrowka
+open TBE in
+example {p : FreeUltra} {A : Set (Set ℕ)} (ham : MAD A) (hs : #A < p.pseudoNumber) :
+    PPseudocompact p (PsiSpace A) :=
+  Exp.pPseudo_iff.mp (PsiSpace.pPseudo_of_lt_internal ham hs)
+
+open TBE in
+example {p : FreeUltra} {A : Set (Set ℕ)} (hr : (𝔠 : Cardinal.{0}).IsRegular)
+    (hb : p.ChainBase 𝔠) (ha : R0.AlmostDisjoint A) (hc : #A < 𝔠) :
+    ∃ B, A ⊆ B ∧ MAD B ∧ Pseudocompact (Exp (PsiSpace B)) :=
+  PsiSpace.hyperspace_extension_of_internal (p.simple_iff.mpr ⟨hr,hb⟩) ha hc
+open MADTheory.TraceTest in
+example (ch : (𝔠 : Cardinal.{0}) = ℵ₁) :
+    ∃ A : Set (Set ℕ), MAD A ∧ MemberTight A ∧ ¬ R0.FinIntersecting A := by
+  obtain ⟨f,_,hm,ht,_,hk,_⟩ := tight_clubs_ch ch
+  exact ⟨_,hm,ht,by simpa only [image_univ] using hk univ IsClub.univ⟩
+open Forcing Forcing.MadCohenTraces in
+example {A : Set (Set ℕ)} {C : FinSequence ℕ} (hf : MADTheory.TraceTest.Full C A)
+    (v : ℕ → Completion (Cohen.Poset (ℕ × ℕ))) :
+    infiniteValue v ⊓ centeredValue C A v = ⊥ :=
+  cohen hf v
+open MADTheory MADTheory.ShelahPlate Invariants in
+example (a : almostDisjointnessNumber < R0.splittingNumber)
+    (p : HasP) : ∃ A, CompletelySeparable A ∧ MAD A ∧ #A = 𝔠 :=
+  shelah_theorem30 a p
+
+open MADTheory MADTheory.ShelahPlate Invariants in
+example (p : almostDisjointnessNumber < R0.splittingNumber → HasP)
+    {B : Set (Set ℕ)} (hb : R0.AlmostDisjoint B) (hc : B.Countable) :
+    ∃ A, B ⊆ A ∧ CompletelySeparable A ∧ MAD A ∧ #A = 𝔠 :=
+  complete_under_P p hb hc
+open MADTheory MADTheory.ShelahPlate Invariants in
+open scoped Ordinal in
+example (l : R0.splittingNumber < ℵ_ ω) {B : Set (Set ℕ)}
+    (hb : R0.AlmostDisjoint B) (hc : B.Countable) :
+    ∃ A, B ⊆ A ∧ CompletelySeparable A ∧ MAD A ∧ #A = 𝔠 :=
+  extension_below_aleph_omega l hb hc
+section PositiveReservoirs
+open Forcing Forcing.HappyMathias MADTheory
+
+example {A : Set (Set ℕ)} (h : MAD A) :
+    InfiniteName (points (generatedIdeal A)) ∧
+      ∀ a ∈ A, finiteOn (points (generatedIdeal A)) a = ⊤ :=
+  ⟨infiniteValue_iff.mp (positive_mad h).1,(positive_mad h).2.1⟩
+
+example {J : SetIdeal ℕ} (hj : J.Admissible) (hu : J.IsUltrafilterDual)
+    (hs : SetIdeal.Selective J.dual) {B : Type} [CompleteBooleanAlgebra B] (x : ℕ → B)
+    (hi : InfiniteName x) (hm : ∀ a, J.Small a → finiteOn x a = ⊤) :
+    genericValue J x = ⊤ :=
+  top_unique (of_pseudointersection ((SetIdeal.happy_iff_selective hj hu).mpr hs)
+    hu (infiniteValue_iff.mpr hi).ge (fun a ha => (hm a ha).ge))
+
+end PositiveReservoirs
+section PositiveMaster
+open Forcing MADTheory
+
+example {A : Set (Set ℕ)} (h : MAD A) :
+    CCC (MadMathias.Poset A univ) ∧
+    ProperOnClub (HappyMathias.Condition (generatedIdeal A)) ∧
+      ¬ CCC (HappyMathias.Condition (generatedIdeal A)) :=
+  ⟨(MadMathias.sigmaCentered A univ).sigmaLinked.knaster.ccc,
+    HappyMathias.proper_not_ccc h.1⟩
+
+end PositiveMaster
+
+section HappyRapid
+open Forcing Forcing.HappyMathias MADTheory
+
+example {A : Set (Set ℕ)} (h : MAD A) {B : Type} [CompleteBooleanAlgebra B]
+    (x y : ℕ → B) {b : B} (g : b ≤ genericValue (generatedIdeal A) y)
+    (i : b ≤ infiniteValue x) (s : b ≤ subsetValue x y) :
+    ∃ v : ℕ → ℕ → B, PartitionName v ∧ ∀ f, b ≤ leStar (checkName B f) v :=
+  (rapid_subsets (generated_happy h.1) g i s).2
+
+end HappyRapid
+section RamseyTests
+open Forcing Forcing.HappyMathias
+
+example {J : SetIdeal ℕ} (hj : J.Admissible) (hu : J.IsUltrafilterDual) :
+    J.MeetsTallGaunt ↔ ∀ (x y : ℕ → Completion (Condition J)),
+      genericValue J x ⊓ infiniteValue y ⊓ subsetValue y x ≤ genericValue J y :=
+  (SetIdeal.happy_iff_meets_tall_gaunt hj hu).symm.trans (happy_iff_hereditary hj hu)
+
+example {A : Set (Set ℕ)} (ha : MeasureTheory.AnalyticSet (MADTheory.adCodes A)) :
+    MeasureTheory.AnalyticSet (SetIdeal.codes (generatedIdeal A)) :=
+  MADTheory.analytic_generated ha
+
+end RamseyTests
+section AnalyticPEnvelope
+open SetIdeal MeasureTheory
+
+example {J : SetIdeal ℕ} (hj : Admissible J) (h : FiniteSquareLike J)
+    (I : SetIdeal ℕ) (hi : Admissible I) (a : AnalyticSet (codes I)) (p : PIdeal I) :
+    ¬ KatetovBlass J I :=
+  (noPEnvelope_iff_katetovBlass hj).mp h.noPEnvelope I hi a p
+
+end AnalyticPEnvelope
+section SquareRandomSacks
+open SetIdeal MADTheory Forcing
+
+example {A : Set (Set ℕ)} (ha : MAD A) (n : NoPEnvelope (generatedIdeal A))
+    (v : ℕ → Sacks.Algebra) (hv : ⊤ ≤ infiniteValue v) :
+    (⨅ a : A, finiteOn v a.val) = ⊥ :=
+  Sacks.preserves_noP_mad ha.1 n (le_top.trans hv) (fun a m => iInf_le _ (⟨a,m⟩ : A))
+
+example {X : Type} [MeasurableSpace X] (μ : MeasureTheory.Measure X)
+    [MeasureTheory.IsFiniteMeasure μ] {A : Set (Set ℕ)}
+    (h : FiniteSquareLike (generatedIdeal A))
+    (v : ℕ → Completion (Random.Poset μ)) (hv : ⊤ ≤ infiniteValue v) :
+    (⨅ a : A, finiteOn v a.val) = ⊥ :=
+  Random.square_preserves_mad h (le_top.trans hv) (fun a m => iInf_le _ (⟨a,m⟩ : A))
+
+end SquareRandomSacks
+section MadRandomTrace
+open SetIdeal MADTheory Forcing
+
+example {A : Set (Set ℕ)} (ad : R0.AlmostDisjoint A)
+    (h : NoPEnvelope (generatedIdeal A))
+    (W : Set (List Bool)) (big : Positive Random.trace W) (f : W → ℕ) :
+    ∃ a : Set ℕ, InIdeal A a ∧ Positive Random.trace (Subtype.val '' (f ⁻¹' a)) :=
+  Random.hit_test (J := generatedIdeal A) (fun _ _ i m =>
+    Random.noP_orthogonal_bot h i m) (generated_admissible ad) W big f
+end MadRandomTrace
+
+open InfinitaryCombinatorics Forcing Cardinal in
+example (add : SetIdeal.additivity Invariants.Cichon.nullIdeal = 𝔠) :
+    ∃ A : Set (Set ℕ), MAD A ∧ #A = 𝔠 ∧
+      (∀ v : ℕ → Forcing.Random.Algebra, Forcing.InfiniteName v →
+        (⨅ a : A, Forcing.finiteOn v a.val) = ⊥) ∧
+      ∃ w : ℕ → Forcing.MadMiller.Algebra, Forcing.InfiniteName w ∧
+        (⨅ a : A, Forcing.finiteOn w a.val) ≠ ⊥ := by
+  obtain ⟨A,h,sz,keep,lose⟩ := Forcing.Random.MillerSeparation.separation add
+  exact ⟨A,h,sz,fun v hv => keep v _ (le_top.trans (Forcing.infiniteValue_iff.mpr hv).ge)
+    (fun a ha => iInf_le _ (⟨a,ha⟩ : A)),lose⟩
+open Forcing MADTheory in
+example (ch : (𝔠 : Cardinal.{0}) = ℵ₁) :
+    ∃ A : Set (Set ℕ), MAD A ∧ SetIdeal.StronglyTight (generatedIdeal A) ∧
+      ∃ x : ℕ → Random.Algebra, InfiniteName x ∧ (⨅ a : A, finiteOn x a.val) = ⊤ := by
+  obtain ⟨A,mad,strong,_,inf,avoid,_⟩ := strong_random_ch ch
+  exact ⟨A,mad,strong,Random.Harmonic.name,inf,avoid⟩
+namespace CheckMadMathiasEDTrees
+
+section MathiasED
+open Forcing Forcing.MadMathias Forcing.EDDestruction SetIdeal
+
+example {F : Filter ℕ} [F.NeBot] (hf : F ≤ Filter.cofinite)
+    (h : (ofFilter F).FinRamsey) :
+    GroundGuess (generators F) ∧ NoDominating (generators F) := by
+  have tests := filter_ed_tests hf
+  have no := tests.2.1.mpr h
+  exact ⟨tests.2.2.mp no,no.noDominating (proper_filter hf)⟩
+
+example {A : Set (Set ℕ)}
+    (bad : ¬ (generatedIdeal A).FinSelective) :
+    ∃ v : ℕ → ℕ → Completion (Poset A Set.univ), PartitionName v ∧ allOld v = ⊤ :=
+  (value_like A).adds_ed bad
+
+end MathiasED
+
+end CheckMadMathiasEDTrees
+
 section MadConstructions
 open MADTheory Invariants
 
@@ -4022,3 +5188,583 @@ example {P Q : Type} [Preorder P] [Preorder Q] {π : Q → P} (proj : IsProjecti
   proper.of_embedding proj.injective
 
 end ProperProjectionConsumers
+
+namespace InfinitaryCombinatorics
+open Set Cardinal
+
+-- Undeterminacy on an AD ideal forces maximality, not just AD.
+example {A : Set (Set ℕ)} (ha : R0.AlmostDisjoint A)
+    (hu : ¬ SetIdeal.Laflamme.Determined (generatedIdeal A)) :
+    MAD A := by
+  exact ((MADTheory.game_undetermined_iff_ss ha).mp hu).mad ha
+end InfinitaryCombinatorics
+
+namespace InfinitaryCombinatorics
+open Set Cardinal
+
+-- A Borel ideal is SS exactly when it contains an isomorphic
+-- copy of the Fubini square, not merely a Katětov reduction.
+example {J : SetIdeal ℕ} (hj : SetIdeal.Admissible J)
+    (hb : MeasurableSet (SetIdeal.codes J)) :
+    SetIdeal.ShelahSteprans J ↔ SetIdeal.CopyBelow SetIdeal.finiteSquare J := by
+  rw [SetIdeal.Laflamme.borel_ss_iff hj hb]
+  exact ⟨fun h => SetIdeal.finiteSquare_copy_of_not_weakP hj.1
+    (fun hw => hw.not_finiteSquare h),fun h => h.kb.katetov⟩
+end InfinitaryCombinatorics
+
+namespace InfinitaryCombinatorics
+open Set Cardinal
+open SetIdeal MADTheory Forcing
+
+-- Specializing the weaker trace hypothesis to every AD-generated target.
+example {J : SetIdeal ℕ} (hj : Admissible J) (ht : Tall J)
+    {A : Set (Set ℕ)} (ha : R0.AlmostDisjoint A) (bad : ¬ Katetov J (generatedIdeal A)) :
+    Nonempty (PMadIn.Condition J) ∧ PMadIn.GenericMAD J ∧
+      ∀ v : ℕ → ℕ → PMadIn.Algebra J, PartitionName v →
+        PMadIn.fails (generatedIdeal A) v = ⊤ := by
+  obtain ⟨p,_⟩ := PMadIn.seed (A := ∅) hj ht ⟨by simp,by simp⟩ (by simp [SmallFamily]) countable_empty
+  exact ⟨⟨p⟩,PMadIn.generic_mad ht,fun _ hv =>
+    PMadIn.every_name (generated_admissible ha) (generated_allTracesWeakP ha.2) bad hv⟩
+
+-- Ground-universe conclusion for a prescribed seed, including finite seeds.
+example (ch : (𝔠 : Cardinal.{0}) = ℵ₁) {I J : SetIdeal ℕ}
+    (hj : Admissible J) (ht : Tall J) (hi : Admissible I)
+    (h : NowhereSS I) (bad : ¬ Katetov J I) {A : Set (Set ℕ)}
+    (ha : ADFamily A) (hs : SmallFamily J A) (hc : A.Countable) :
+    ∃ D, A ⊆ D ∧ MAD D ∧ SmallFamily J D ∧ ¬ Katetov (generatedIdeal D) I :=
+  PMadIn.extend_ch ch hj ht hi h bad ha hs hc
+end InfinitaryCombinatorics
+
+namespace InfinitaryCombinatorics
+open Set Cardinal
+open MADTheory SetIdeal
+
+-- Every such family is a counterexample to the corresponding finite-to-one reduction.
+example {A : Set (Set ℕ)} (ha : R0.AlmostDisjoint A) (hc : #A < 𝔠) :
+    ∃ M : Set (Set ℕ), A ⊆ M ∧ MAD M ∧ ¬ KatetovBlass (generatedIdeal M) Conv.ideal := by
+  obtain ⟨M,h,hm,hn⟩ := Conv.extension ha hc
+  exact ⟨M,h,hm,fun r => hn r.katetov⟩
+
+example : ∃ M : Set (Set ℕ), MAD M ∧ ¬ Katetov (generatedIdeal M) Conv.ideal :=
+  Conv.exists_mad
+end InfinitaryCombinatorics
+
+namespace InfinitaryCombinatorics
+open Set Cardinal
+open MADTheory SetIdeal Invariants.Cichon
+example {A : Set (Set ℕ)} (ha : MAD A) (hc : #A < covering category) :
+    BlockSS A ↔ SS A := (blockSS_agree ha.1.1 hc).1
+
+end InfinitaryCombinatorics
+
+namespace InfinitaryCombinatorics
+open Set Cardinal
+open MADTheory
+example {A : Set (Set ℕ)} {b : ℕ → Set ℕ} (ha : MAD A) (hb : BlockSeq b)
+    (h : ∀ W : Set ℕ, W.Infinite → ¬ InIdeal A (⋃ i ∈ W, b i)) (n : ℕ) :
+    {i | (b i).ncard ≤ n}.Finite :=
+  (noCapture_iff.mpr h).width ha hb n
+
+end InfinitaryCombinatorics
+
+namespace InfinitaryCombinatorics
+open Set Cardinal
+open SetIdeal MADTheory.BlockDensity
+example {A : Set (Set ℕ)} (h : MAD A) :
+    ∃ E ⊆ A, E.Countable ∧ Katetov (generatedIdeal (A \ E)) densityZero := by
+  obtain ⟨E,s,c,k⟩ := near_density h
+  exact ⟨E,s,c,k.katetov⟩
+
+end InfinitaryCombinatorics
+
+namespace InfinitaryCombinatorics
+open Set Cardinal
+open MADTheory SetIdeal
+example (ch : (𝔠 : Cardinal.{0}) = ℵ₁) :
+    ∃ A : Set (Set ℕ), MAD A ∧ ¬ SS A ∧ ¬ Katetov (generatedIdeal A) densityZero := by
+  obtain ⟨A,m,b,k,_⟩ := Residual.density_mad_ch ch
+  exact ⟨A,m,fun e => b (omegaBlockSS_of_ss e).block,k⟩
+
+end InfinitaryCombinatorics
+
+namespace InfinitaryCombinatorics
+open Set Cardinal
+open MADTheory SetIdeal
+
+-- One and the same MAD, not a disjunction of two examples.
+example (ch : (𝔠 : Cardinal.{0}) = ℵ₁) :
+    ∃ D, MAD D ∧ (∀ a ∈ D, densityZero.Small a) ∧ OmegaBlockSS D ∧
+      Tight D ∧ ¬ FinHurewicz (generatedIdeal D) ∧ ¬ SS D := by
+  obtain ⟨D,hm,s,o,t,c,f⟩ := Dyadic.noncanjar_ch ch
+  exact ⟨D,hm,s,o,t,fun h => c h.canjar,f⟩
+end InfinitaryCombinatorics
+
+namespace InfinitaryCombinatorics
+open Set Cardinal
+open Forcing SetIdeal MADTheory
+open scoped Forcing
+
+example (J : SetIdeal Conv.Point) (h : Katetov J Conv.ideal) :
+    Katetov J Sacks.trace := h.trans Conv.toTrace
+
+example {A : Set (Set ℕ)} (ha : MAD A) (h : Katetov (generatedIdeal A) Conv.ideal) :
+    ∃ v : ℕ → Sacks.Algebra, InfiniteName v ∧
+      (⨅ a : A, finiteOn v a.val) ≠ ⊥ := by
+  by_contra! bad
+  exact Conv.of_sacks ha bad h
+
+end InfinitaryCombinatorics
+
+namespace InfinitaryCombinatorics
+open Set Cardinal
+example (C D : MADTheory.RowPartition.Part) (h : MADTheory.RowPartition.Arrow C D) :
+    MADTheory.RowPartition.Light C D ∧ MADTheory.RowPartition.Light D C :=
+  ⟨h.light,h.reverse_light⟩
+
+end InfinitaryCombinatorics
+
+namespace InfinitaryCombinatorics
+open Set Cardinal
+open scoped Forcing
+example (v : ℕ → Forcing.PartitionMAD.Algebra) :
+    Forcing.infiniteValue v ≤ ⨆ a,
+      Forcing.PartitionMAD.member a ⊓ Forcing.meetValue v a :=
+  Forcing.PartitionMAD.maximal v
+
+end InfinitaryCombinatorics
+
+namespace InfinitaryCombinatorics
+open Set Cardinal
+open scoped Forcing
+open Forcing.PartitionMAD
+example (p : Condition) (J : IdealTable) (h : Valid J p) (hc : CanjarAt J p) :
+    ∃ q ≤ p, ∃ Y : Set ℕ, Y.Infinite ∧ Y ∈ MADTheory.Orthogonal p.family := by
+  obtain ⟨q,hq,Y,_,pos,ho,_⟩ := (hc.pPositive h).thin h le_rfl h.proper
+  exact ⟨q,hq,Y,h.infinite hq pos,ho⟩
+
+end InfinitaryCombinatorics
+
+namespace InfinitaryCombinatorics
+open Set Cardinal
+open scoped Forcing
+open Forcing.PartitionMAD
+example (p : Condition) (J : IdealTable) (h : Valid J p) (hc : CanjarAt J p)
+    (X : ℕ → Set ℕ) (hx : ∀ i, Pos J p (X i)) :
+    ¬ Pairwise (fun i j => Disjoint (X i) (X j)) := hc.no_rows h le_rfl hx
+
+end InfinitaryCombinatorics
+
+namespace InfinitaryCombinatorics
+open Set Cardinal
+open scoped Forcing
+open Forcing.PartitionMAD
+example (p : Condition) (J : IdealTable) (h : Valid J p) (hc : CanjarAt J p) :
+    ∃ q ≤ p, ∃ Y, Atom J q Y := by
+  obtain ⟨q,hq,Y,_,_,a⟩ := hc.atom h le_rfl h.proper
+  exact ⟨q,hq,Y,a⟩
+
+open scoped Forcing
+open Forcing.PartitionMAD
+example : ∃ p : Condition, GenericMADBelow p ∧
+    ∀ q ≤ p, ∀ J, Valid J q → ¬ HurewiczAt J q := by
+  obtain ⟨p,hp,_⟩ := exists_seed
+  exact ⟨p,generic_no_hurewicz hp⟩
+
+end InfinitaryCombinatorics
+
+namespace InfinitaryCombinatorics
+open Set Cardinal
+open scoped Forcing
+open Forcing.PartitionMAD
+example (J : IdealTable) (p : Condition) (h : Valid J p) (hc : CanjarAt J p) :
+    ∃ q ≤ p, ∃ U : IdealTable, Forcing.PartitionMAD.FreeUltra U q ∧
+      ∃ v : ℕ → Forcing.Completion (Fiber J p),
+        (projects h).embed (Forcing.cone q) ≤ Forcing.infiniteValue v ∧
+        ∀ b : Set ℕ, (projects h).embed (Forcing.cone q ⊓ U b) ≤ Forcing.finiteOn v bᶜ := by
+  obtain ⟨q,qp,_,_,_,_,u,_,inf,sub⟩ := hc.diagonal h le_rfl h.proper
+  exact ⟨q,qp,_,u,_,inf,sub⟩
+
+end InfinitaryCombinatorics
+
+namespace InfinitaryCombinatorics
+open Set Cardinal
+open scoped Forcing
+open Forcing.PartitionMAD
+example (p : Condition) (hp : p.family.Infinite) : ¬ WeakAt p univ :=
+  not_weak hp (valid_small hp).proper
+
+end InfinitaryCombinatorics
+
+namespace InfinitaryCombinatorics
+open Set Cardinal
+open scoped Forcing
+open Forcing.PartitionMAD
+example : ∃ p : Condition, GenericMADBelow p ∧
+    inExtension (Forcing.cone p) ≤ ⨆ w : ℕ → CohenExtension, Forcing.infiniteValue w ⊓
+      ⨅ b, (inExtension (small b))ᶜ ⊔ Forcing.finiteOn w b := by
+  obtain ⟨p,hp,h⟩ := exists_seed
+  exact ⟨p,h,cohen_destruction hp⟩
+
+end InfinitaryCombinatorics
+
+namespace InfinitaryCombinatorics
+open Set Cardinal
+open SetIdeal Forcing Forcing.MadMathias
+open scoped NNReal
+
+example {u v : ℕ → ℝ≥0}
+    (pu : (summableIdeal u).IsProper) (tu : Tall (summableIdeal u))
+    (pv : (summableIdeal v).IsProper) (tv : Tall (summableIdeal v))
+    (A : Set (Set ℕ)) :
+    MadMiller.Destroys (generatedIdeal A) (⊤ : SeriesAlgebra u) ↔
+      MadMiller.Destroys (generatedIdeal A) (⊤ : SeriesAlgebra v) :=
+  series_mad_top pu tu pv tv _
+
+end InfinitaryCombinatorics
+
+namespace InfinitaryCombinatorics
+open Set Cardinal
+open MADTheory.Parametrized in
+example (h : DiamondD) : DiamondB := diamondB_of_diamondD h
+
+end InfinitaryCombinatorics
+
+namespace InfinitaryCombinatorics
+open Set Cardinal
+open MADTheory.Parametrized in
+example (u : History) (g : Seq) : Window u g ∈ MADTheory.Orthogonal (range u) :=
+  window_orthogonal g
+
+end InfinitaryCombinatorics
+
+namespace InfinitaryCombinatorics
+open Set Cardinal
+open MADTheory.Parametrized in
+example {A : Set (Set ℕ)} {i : MADTheory.Parametrized.Index} (d : Listing A i) :
+    Measurable (readCost d) := measurable_readCost d
+
+end InfinitaryCombinatorics
+
+namespace InfinitaryCombinatorics
+open Set Cardinal
+open MADTheory.Parametrized in
+example {D : Set (Set ℕ)} (h : Prepared Often D) : AlmostStronglySeparable D :=
+  h.often
+
+end InfinitaryCombinatorics
+
+namespace InfinitaryCombinatorics
+open Set Cardinal
+open MADTheory.Parametrized in
+example (h : DiamondD) :
+    ∃ D, MAD D ∧ #D = ℵ₁ ∧ SetIdeal.Raving (generatedIdeal D) ∧ SS D := raving_mad h
+
+end InfinitaryCombinatorics
+
+namespace InfinitaryCombinatorics
+open Set Cardinal
+example {J : SetIdeal ℕ} (h : SetIdeal.FiniteSquareLike J) : SetIdeal.DenseHit J :=
+  h.denseHit
+
+end InfinitaryCombinatorics
+
+namespace InfinitaryCombinatorics
+open Set Cardinal
+open Forcing in
+example {A : Set (Set ℕ)} (h : SetIdeal.FiniteSquareLike (generatedIdeal A))
+    (I : Type) {v : ℕ → Completion (Cohen.Poset I)} (hv : InfiniteName v) :
+    (⨅ a : A, finiteOn v a.val) = ⊥ :=
+  (Cohen.resistant_of_finiteSquareLike h I).family hv
+
+end InfinitaryCombinatorics
+
+namespace InfinitaryCombinatorics
+open Set Cardinal
+open Forcing in
+example (W : Set (List Bool)) :
+    Cohen.trace.Small W ↔ IsMeagre (Sacks.visits W) :=
+  Cohen.trace_small
+
+end InfinitaryCombinatorics
+
+namespace InfinitaryCombinatorics
+open Set Cardinal
+open Forcing in
+example {J : SetIdeal ℕ} (h : ¬ SetIdeal.DenseHit J) :
+    ∃ v : ℕ → Completion (Cohen.Poset ℕ), InfiniteName v ∧
+      ∀ a : Set ℕ, J.Small a → finiteOn v a = ⊤ := by
+  obtain ⟨_,_,g,s⟩ := Cohen.labels_of_not_denseHit h
+  exact Cohen.destroy_of_labels g s
+
+end InfinitaryCombinatorics
+
+namespace InfinitaryCombinatorics
+open Set Cardinal
+example {A : Set (Set ℕ)} (h : MAD A) :
+    MADTheory.CohenIndestructible A ↔ ¬ SetIdeal.Katetov (generatedIdeal A) Forcing.Cohen.trace :=
+  Forcing.Cohen.indestructible_iff_no_trace h
+
+end InfinitaryCombinatorics
+
+namespace InfinitaryCombinatorics
+open Set Cardinal
+example (y : Forcing.Sacks.Space) : Continuous (Forcing.Sacks.cube y) :=
+  Forcing.Sacks.cube_continuous y
+
+end InfinitaryCombinatorics
+
+namespace InfinitaryCombinatorics
+open Set Cardinal
+example {W : Set (List Bool)} (h : Forcing.Sacks.trace.Small W) :
+    IsMeagre (⋂ m, closure (Forcing.Sacks.tailVisits W m)) :=
+  Forcing.Sacks.trace_bad_small h
+
+end InfinitaryCombinatorics
+
+namespace InfinitaryCombinatorics
+open Set Cardinal
+example {g : Forcing.Sacks.Space → Forcing.Sacks.Space} (i : Function.Injective g) :
+    SetIdeal.Positive Forcing.Sacks.trace (Forcing.Sacks.nodes g) :=
+  Forcing.Sacks.nodes_positive i
+
+end InfinitaryCombinatorics
+
+namespace InfinitaryCombinatorics
+open Set Cardinal
+open scoped Forcing in
+example (h : SetIdeal.covering Invariants.Cichon.category = 𝔠) :
+    ∃ D, MAD D ∧ ∀ (v : ℕ → Forcing.Sacks.Algebra) (p : Forcing.Sacks.Algebra),
+      p ≤ Forcing.infiniteValue v → (∀ a ∈ D, p ≤ Forcing.finiteOn v a) → p = ⊥ :=
+  Forcing.Sacks.mad_of_cov_category h
+
+end InfinitaryCombinatorics
+
+namespace InfinitaryCombinatorics
+open Set Cardinal
+open TBE.PsiSpace.Stars Invariants
+
+example {A : Set (Set ℕ)} (ha : ADFamily A) :
+    Strong .menger (TBE.PsiSpace A) ↔ #A < dominatingNumber :=
+  strong_star_menger_iff ha
+
+example {A : Set (Set ℕ)} (ha : ADFamily A) (h : supportCof A ≤ #A) :
+    Ordinary .hurewicz (TBE.PsiSpace A) ↔ #A < boundingNumber :=
+  ordinary_iff_of_support ha h
+
+example (X : Type) [Infinite X] :
+    Order.cof (ℕ → Finset X) = max dominatingNumber (Order.cof (PCF.FixedSets X ℵ₀)) :=
+  table_cof X
+
+example (h : boundingNumber = ℵ₁) (lt : ℵ₁ < dominatingNumber) :
+    ∃ A, R0.AlmostDisjoint A ∧ #A = ℵ₁ ∧ Strong .menger (TBE.PsiSpace A) ∧
+      ¬ Ordinary .hurewicz (TBE.PsiSpace A) :=
+  strong_menger_not_star_hurewicz h lt
+
+end InfinitaryCombinatorics
+
+namespace InfinitaryCombinatorics
+open Set Cardinal
+open MADTheory.TailBlocks
+example (hd : Invariants.dominatingNumber = ℵ₁) :
+    ∃ S : Index → Set ℕ, Tail S := exists_tail hd
+end InfinitaryCombinatorics
+
+namespace InfinitaryCombinatorics
+open Set Cardinal
+open SetIdeal Forcing MADTheory.TailBlocks
+example (hd : Invariants.dominatingNumber = ℵ₁) :
+    ∃ S : Index → Set ℕ, Tail S ∧ ∀ J : SetIdeal ℕ, Admissible J → HurewiczCodes J →
+      MadMathias.Tail.Preserves (MadMathias.smallFamily J) S := by
+  obtain ⟨S,hS⟩ := exists_tail hd
+  exact ⟨S,hS,fun _ a h => (MadMathias.Tail.ideal_preserves a h hS).2⟩
+end InfinitaryCombinatorics
+
+namespace InfinitaryCombinatorics
+open Set Cardinal
+open Forcing SetIdeal
+example {B : Type} [CompleteBooleanAlgebra B] {p : B} {I J : SetIdeal ℕ}
+    (ai : Admissible I) (aj : Admissible J) (hij : Katetov I J)
+    (h : MadMiller.Destroys J p) : MadMiller.Destroys I p :=
+  (IdealEscape.destroyed_iff ai).mp
+    (((IdealEscape.destroyed_iff aj).mpr h).of_katetov hij)
+end InfinitaryCombinatorics
+
+namespace InfinitaryCombinatorics
+open Set Cardinal
+open Forcing MADTheory
+example {A : Set (Set ℕ)} (ha : MAD A) :
+    ∃ w : ℕ → Completion Hechler.Poset, InfiniteName w ∧
+      (⨅ a : A, finiteOn w a.val) = ⊤ := by
+  obtain ⟨w,h,m⟩ := IdealEscape.hechler ha.1
+  exact ⟨w,infiniteValue_iff.mp (top_unique h),top_unique
+    (le_iInf fun a : A => m _ (inIdeal_of_mem a.property))⟩
+end InfinitaryCombinatorics
+
+namespace InfinitaryCombinatorics
+open Set Cardinal
+open Forcing SetIdeal
+example : ¬ WeakPIdeal MadLaver.trace :=
+  fun h => h.not_finiteSquare MadLaver.square_below
+end InfinitaryCombinatorics
+
+namespace InfinitaryCombinatorics
+open Set Cardinal
+open Forcing IdealEscape
+example {B : Type} [CompleteBooleanAlgebra B] {p : B}
+    (d : Destroyed MadLaver.trace p) {A : Set (Set ℕ)} (ha : MAD A) :
+    MadMiller.Destroys (generatedIdeal A) p := by
+  obtain ⟨v,hv⟩ := square_iff.mp ((MadLaver.trace_iff_square p).1.mp d)
+  exact hv.ad ha.1
+end InfinitaryCombinatorics
+
+namespace InfinitaryCombinatorics
+open Set Cardinal
+example {I : SetIdeal ℕ} (hi : SetIdeal.Admissible I) (w : SetIdeal.WeakPIdeal I)
+    (e : ℕ → Set ℕ) (h : ∀ i, I.Small (e i)) :
+    ∃ y, SetIdeal.Positive I y ∧ ∀ i, (y ∩ e i).Finite :=
+  w.escape_countable hi e h
+
+end InfinitaryCombinatorics
+
+namespace InfinitaryCombinatorics
+open Set Cardinal
+example : R0.AlmostDisjoint (range MADTheory.TightGrid.cell) :=
+  MADTheory.TightGrid.cells_ad
+
+end InfinitaryCombinatorics
+
+namespace InfinitaryCombinatorics
+open Set Cardinal
+example (ch : (𝔠 : Cardinal.{0}) = ℵ₁) :
+    ∃ D : Set (Set ℕ), MAD D ∧ SetIdeal.FiniteSquareLike (generatedIdeal D) ∧
+      ¬ MADTheory.Tight D :=
+  MADTheory.TightGrid.square_not_tight_ch ch
+
+end InfinitaryCombinatorics
+
+namespace InfinitaryCombinatorics
+open Set Cardinal
+open SetIdeal
+example {J : SetIdeal ℕ} (h : J.FinRamsey) : J.PositiveTrees := h.positiveTrees
+
+end InfinitaryCombinatorics
+
+namespace InfinitaryCombinatorics
+open Set Cardinal
+open SetIdeal
+example {J : SetIdeal ℕ} (hj : J.Admissible) (an : MeasureTheory.AnalyticSet J.codes)
+    (h : J.PositiveTrees) : J.FinSelective :=
+  (analytic_finSelective_iff hj an).mpr (h.countable_of_analytic an)
+
+end InfinitaryCombinatorics
+
+namespace InfinitaryCombinatorics
+open Set Cardinal
+open SetIdeal Invariants.Cichon
+example {J : SetIdeal ℕ} (hj : J.Admissible) (an : MeasurableSet J.codes)
+    (h : ¬ J.dual.IsCountablyGenerated) : covering category ≤ cofinality J :=
+  borel_cov_le_cof hj an h
+
+end InfinitaryCombinatorics
+
+namespace InfinitaryCombinatorics
+open Set Cardinal
+open Forcing.MadMathias
+
+example {F : Filter ℕ} [F.NeBot] (free : F ≤ Filter.cofinite)
+    (b : MeasurableSet (filterCodes F)) (h : NoED (generators F)) :
+    ∃ D : Set (Poset (generators F) univ), D.Countable ∧ ∀ p, ∃ q ∈ D, q ≤ p :=
+  (borel_noED_iff_dense free b).mp h
+
+end InfinitaryCombinatorics
+
+namespace InfinitaryCombinatorics
+open Set Cardinal
+open Forcing Forcing.MadMathias
+
+example {F : Filter ℕ} [F.NeBot] (free : F ≤ Filter.cofinite)
+    (b : MeasurableSet (filterCodes F)) (h : NoED (generators F)) :
+    Nonempty (Completion (Poset (generators F) univ) ≃o Completion (Cohen.Poset ℕ)) :=
+  cohen_of_borel_noED free b h
+
+end InfinitaryCombinatorics
+
+namespace InfinitaryCombinatorics
+open Set Cardinal
+example {A : Set (Set ℕ)} {P : Set MADTheory.PsiRepair.Pair}
+    (h : MADTheory.PsiRepair.System A P) (C : Set ℕ) :
+    ∃ B D, A ⊆ B ∧ C ⊆ D ∧ MADTheory.PsiRepair.System B (insert (C,D) P) :=
+  h.extend C
+
+end InfinitaryCombinatorics
+
+namespace InfinitaryCombinatorics
+open Set Cardinal
+example (ch : (𝔠 : Cardinal.{0}) = ℵ₁) (A : Set (Set ℕ)) (ha : R0.AlmostDisjoint A) (hc : A.Countable) :
+    ∃ B, A ⊆ B ∧ MAD B ∧ TBE.PsiSpace.AlmostNormal B ∧ ¬ NormalSpace (TBE.PsiSpace B) :=
+  TBE.PsiSpace.almostNormal_extension_ch ch ha hc
+
+example (ch : (𝔠 : Cardinal.{0}) = ℵ₁) :
+    ∃ A, MAD A ∧ TBE.PsiSpace.AlmostNormal A ∧ ¬ NormalSpace (TBE.PsiSpace A) :=
+  TBE.PsiSpace.exists_almostNormal_mad_ch ch
+
+end InfinitaryCombinatorics
+
+namespace InfinitaryCombinatorics
+open Set Cardinal
+open TBE.PsiSpace MADTheory Forcing TopologicalSpace
+example {A : Set (Set ℕ)} (ha : MAD A) (small : #A < 𝔠) :
+    IsTopologicalBasis {s : Set (remainder A) | IsClopen s} :=
+  (sacks_zero_dimensional ha (fun _ => Sacks.preserves_small ha small)).2
+
+example {A : Set (Set ℕ)} (h : Tight A)
+    (no : ∀ (B : Set A) (D : Set ℕ), Partitions B D → B.Finite ∨ (Bᶜ : Set A).Finite) :
+    ∃ x : PsiBeta A, remainder A = {x} :=
+  (sacks_one_point_iff h.weaklyTight.mad (fun _ => Sacks.preserves_mad h)).mpr no
+end InfinitaryCombinatorics
+
+namespace InfinitaryCombinatorics
+open Set Cardinal
+example {A : Set (Set ℕ)} {Y : Type} (q : A → Y)
+    (h : MADTheory.Grouping.Binary q) : IsClosedMap (MADTheory.Grouping.project q) :=
+  MADTheory.Grouping.project_closed q h.finite
+end InfinitaryCombinatorics
+
+namespace InfinitaryCombinatorics
+open Set Cardinal
+open TBE TBE.PsiSpace MADTheory Invariants TopologicalSpace
+example {A : Set (Set ℕ)} (h : MAD A) :
+    ∃ B, MAD B ∧ BinaryImage A B ∧ IsTopologicalBasis {s : Set (remainder B) | IsClopen s} := by
+  obtain ⟨B,hb,i,_,k,_⟩ := exists_binary_image h
+  exact ⟨B,hb,i,k⟩
+
+example {A : Set (Set ℕ)} (h : MAD A) (e : almostDisjointnessNumber = 𝔠) :
+    ∃ B, Mrowka B ∧ ∀ s, InIdeal B s ↔ InIdeal A s := by
+  obtain ⟨B,hb,k⟩ := exists_mrowka_image h e
+  exact ⟨B,hb,k.1⟩
+end InfinitaryCombinatorics
+
+namespace InfinitaryCombinatorics
+open Set Cardinal
+example {B : Type} [CompleteBooleanAlgebra B]
+    (h : Forcing.OmegaBounding B) {p : B} (hp : p ≠ ⊥) :
+    ¬ Forcing.IdealEscape.Destroyed Forcing.MadMiller.trace p :=
+  Forcing.MadMiller.bounding_preserves_trace h hp
+end InfinitaryCombinatorics
+
+namespace InfinitaryCombinatorics
+open Set Cardinal
+example {B : Type} [CompleteBooleanAlgebra B] {p : B} {J : SetIdeal ℕ}
+    (adm : SetIdeal.Admissible J) (tall : SetIdeal.Tall J)
+    (hd : Forcing.MadMiller.Destroys J p) :
+    Forcing.IdealEscape.Destroyed Forcing.Sacks.trace p :=
+  Forcing.Sacks.trace_of_tall adm tall ((Forcing.IdealEscape.destroyed_iff adm).mpr hd)
+end InfinitaryCombinatorics
+
+namespace InfinitaryCombinatorics
+open Set Cardinal
+example {A : Set (Set ℕ)} {W : Set (List Bool)} (pos : SetIdeal.Positive Forcing.Sacks.trace W) :
+    SetIdeal.KatetovBlass (generatedIdeal A) (Forcing.Sacks.trace.localize W) ↔
+      SetIdeal.KatetovBlass (generatedIdeal A) Forcing.Sacks.trace :=
+  Forcing.Sacks.uniform_kb_iff pos
+end InfinitaryCombinatorics
