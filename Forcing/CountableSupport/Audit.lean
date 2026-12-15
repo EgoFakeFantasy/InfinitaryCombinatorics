@@ -37,6 +37,7 @@ import MillerSerialValues
 import SplitPreservation
 import MillerReapingValues
 import TracePreservation
+import TraceSuccessor
 import Lean
 
 open InfinitaryCombinatorics.CountableSupport
@@ -327,6 +328,11 @@ open InfinitaryCombinatorics.CountableSupport
 #print axioms RowQuotient.trace_split_graph
 #print axioms RowQuotient.trace_split_hits
 #print axioms RowQuotient.split_of_trace
+#print axioms RowQuotient.trace_guide
+#print axioms RowQuotient.trace_dense_step
+#print axioms RowQuotient.force_trace_guide
+#print axioms RowQuotient.trace_back
+#print axioms RowQuotient.miller_trace_successor
 #print axioms prefix_model
 #print axioms PrefixMap.factor
 #print axioms Reads.union_of_prefixes

@@ -41,7 +41,10 @@ roots = ["SupportBound", "NamedStep", "RealTrace", "Reading", "CountableSupport"
   "TraceRequests", "TraceSeed", "TraceProject", "TraceCut",
   "TraceSchedule", "TraceState", "TraceThread", "TraceLimit",
   "TraceCompose", "TraceInduction", "TraceZero", "TraceSplitting",
-  "TracePreservation"]
+  "TracePreservation",
+  "TraceGuide", "TraceGuideFusion", "TraceLabels", "TraceNames",
+  "TraceRow", "TraceDenseStep", "TraceExtension", "TraceForce",
+  "TraceCommon", "TraceBack", "TraceSuccessor"]
 
 [[require]]
 name = "YesMetaZFC"
