@@ -3206,6 +3206,29 @@ example (ha : CoherentAt k μ E T S p q ε A i τ)
 
 end CoherentJumpExample
 
+section ReflectedRowExample
+open PCF PcfProject
+universe w
+variable {δ μ τ : Cardinal.{w}} {k : Point δ → Cardinal.{w}}
+  {C : Set (Point δ)} {i j : Point δ} {d : ℕ} {B : Cardinal.{w} → Set (Point δ × ℕ)}
+  {U : Ideal (Point δ)}
+
+/-- A single law also witnesses all separate late-row exits. -/
+example (hk : ∀ j, ℵ₀ ≤ k j) (hl : CutLaw C i U)
+    (h : FullRowsOn k U i d τ) : FullRowExit k C i d :=
+  h.escapes hk hl
+
+/-- Any represented terminal label below μ captures this anchor. -/
+example (ha : RowAnchor μ B j U)
+    (hk : ∀ j, ℵ₀ ≤ k j) (hp : ∀ j, #(Point δ) < k j)
+    (hw : ∀ j, pseudopower (omegaStep (k j)) = Order.succ (omegaStep (k j)))
+    (hB : JechSystem (rowArray k) B) (hC : TracePlateau k μ B C d)
+    (hu : CutLaw C i U) (hl : τ < μ)
+    (ht : HasTrueCofinality (frame (horizontalRow k 0) U) (length τ)) : (j,0) ∈ B τ :=
+  ha.terminal hk hw hB hC hu hl (terminal_generator_large hk hp hB hu.ultra ht)
+
+end ReflectedRowExample
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w
