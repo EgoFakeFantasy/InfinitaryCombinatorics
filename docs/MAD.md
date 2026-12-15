@@ -418,6 +418,112 @@ Boolean 覆盖不必是逐点覆盖；每一层漏掉的点单独证为至多可
   [Shelah–Spinas 定理 4.1](https://shelah.logic.at/files/95614/1038.pdf#page=8)
   的谱实现强迫，不声称迭代保持或扩张中的基数保持。
 
+### 正分枝树与 ⁺-Ramsey
+
+- [PlusTree](../InfinitaryCombinatorics/MAD/PlusTree.lean) 对照
+  [Guzmán 定义 1(4)、引理 11](https://arxiv.org/pdf/1810.08763#page=6)。
+  `PlusRamsey` 要求任意 I(A)⁺ 分枝树有一条分支的**值域**仍为正；
+  不假设分支递增，也不把它换成所有无限子集上的 Ramsey 齐同性。对子树的不同结点，
+  取互不相同的旧成员，再取两两不交的无限直接后继集；对每个旧理想小集，
+  充分深的每一行与它只有有限交。
+- [PlusMiller](../InfinitaryCombinatorics/MAD/PlusMiller.lean) 对照该文命题 12 和
+  推论 13。由单次 Miller 保持极大性，经既有的迹理想判据，在行树上反复选出
+  新成员和保证无限交的子树。融合保留此前全部命中要求，所得值域与无穷多个不同
+  旧成员无限交。于是 tight MAD 和大小小于 𝔡 的 MAD 均为 ⁺-Ramsey；
+  𝔞 < 𝔡 时可取大小恰为 𝔞 的见证。没有在此断言逆命题或一般存在性。
+
+#### Miller 树的分裂与同时避开
+
+- [MillerChart](../InfinitaryCombinatorics/MAD/MillerChart.lean) 用所有有限地址标记
+  树的分裂点，保存两次分裂之间的实际首个方向。子图由复合给出；根长严格增长的
+  相容图列有同一条实分支。这里没有改变一般力迫框架。
+- [MillerColor](../InfinitaryCombinatorics/MAD/MillerColor.lean) 对照
+  [Guzmán 推论 18](https://arxiv.org/pdf/1810.08763#page=9) 的分裂点表述。
+  保留某一色的子图存在，当且仅当不存在对所有分支最终控制该色命中的逐点界。
+  直接在可数地址树上剪枝，而不调用开博弈决定性。界可以在局部方向编号和实际值间转换。
+- [MillerSplitting](../InfinitaryCombinatorics/MAD/MillerSplitting.lean) 证明
+  定义 19、命题 20 的图版本：两色可在不同子图实现，最小分裂族大小等于 𝔰。
+  同一列也可分裂 AD 正集。
+- [MillerAvoid](../InfinitaryCombinatorics/MAD/MillerAvoid.lean) 在引理 21–22
+  与断言 24 所用处，改用可数个有限分枝扇形的最终界。在分裂值不小于地址长度时，
+  同时避开少于 𝔡 个逐点界控制的测试：所有分支的值域都不属于这些测试生成的理想。
+  这里不要求这些测试本身几乎不交。
+
+#### Guzmán 的 ⁺-Ramsey MAD 定理
+
+- [PlusCut](../InfinitaryCombinatorics/MAD/PlusCut.lean) 和
+  [PlusTrace](../InfinitaryCombinatorics/MAD/PlusTrace.lean) 处理
+  [原文定理 23、断言 24](https://arxiv.org/pdf/1810.08763#page=11) 中的首次分裂。
+  逐层记入较短相容标签的批次和被舍弃的反边。每批可有可数多个标签；
+  不能假定整行都沿一个标签。先对角化避开所有冲突侧，再对无限子集使用标签条件。
+- [PlusRoute](../InfinitaryCombinatorics/MAD/PlusRoute.lean) 中每个旧标签
+  至多读出一条二进制流。选择新流，融合成同一条分支。若值域被旧族模有限覆盖，
+  所需的有限多笔费用在某个有限阶段已经全部计入，与下一次避开矛盾。
+- [PlusExtension](../InfinitaryCombinatorics/MAD/PlusExtension.lean) 只枚举树。
+  在分支值域里一次添加可数无限个成员（批内共用一个新标签）。
+  正集上的全树也给出字面包含，因此大 𝔞 情形同时有完全可分性。
+- [Formalizations/Classics/Guzman](../Formalizations/Classics/Guzman.lean) 调用现有的 𝔰 ≤ 𝔡。
+  `plus_ramsey_mad` 在 ZFC 中给出 ⁺-Ramsey MAD；𝔞 < 𝔰 时由小 MAD 的
+  Miller 保持性得到。`extend_countable` 另假设 𝔰 ≤ 𝔞，此时可保留任一可数无限
+  AD 种子，同一家族具有完全可分性、大小为 𝔠，每棵正分枝树有一条值域包含 𝔠 个
+  完整成员的分支。**不**断言 ZFC 无条件下的完全可分性或大小为 𝔠。
+- [WeakBookkeeping](../InfinitaryCombinatorics/MAD/WeakBookkeeping.lean) 的
+  `run_inside` 在每一步保持所指定的成员集合，旧 `run` 的接口不变。
+  [推论 25](https://arxiv.org/pdf/1810.08763#page=14) 的 `in_tall_ideal`
+  仍以 𝔰 ≤ 𝔞 为前提：对给定的高理想，从其中取可数种子并在添加成员前再细化，
+  最终同一个完全可分 ⁺-Ramsey MAD 的每个成员都属于该理想。
+
+#### 同一个 ⁺-Ramsey MAD 的三重分离
+
+- [Laflamme](../InfinitaryCombinatorics/MAD/Laflamme.lean) 按
+  [Guzmán 定义 26](https://arxiv.org/pdf/1810.08763#page=14) 在 Cantor 空间使用
+  可数个闭集的并；每个扩张理想必须包含有限集且保持真性。
+  在每个区间 [n, 2n] 上取点数有统一有限界，得到一个高的 Fσ 理想。
+- [PlusObstruction](../InfinitaryCombinatorics/MAD/PlusObstruction.lean)
+  运用二元 Ramsey 定理从任一无限字集取出至多有一条反复命中分支的无限子集，
+  证明 Sacks 迹理想是高的。把它与 WT 理想搬至相同的 ℕ，再与上述 Fσ 理想交。
+- [推论 27](../Formalizations/Classics/PlusObstruction.lean) 保持假设 𝔰 ≤ 𝔞。
+  同一个完全可分、大小 𝔠 的 ⁺-Ramsey MAD 族不弱紧、不是 Laflamme，
+  而且在 Sacks 中有全布尔值的破坏名字。任何加入新二进制序列的完全布尔代数
+  （按库的全值名字定义）也破坏该族；不是在声称不加实数的强迫也有这种性质。
+
+#### CH 下不具有 ⁺-Ramsey 性的两个分离例
+
+- [Guzmán，命题 31、34](https://arxiv.org/pdf/1810.08763#page=16)。
+  [BranchFans](../InfinitaryCombinatorics/MAD/BranchFans.lean) 沿用最新项在前的
+  地址编码。每个后继集都容纳可数无穷多个旧成员，所以在 AD 扩张中仍是正集；
+  每条路径的值域却包含在一个固定的分支成员里。分支全族有连续统多个成员，
+  不把它算入 CH 递归时的可数阶段。只对初始片与所有分支作极大扩张时，
+  已在 ZFC 得到一个大小为连续统的非 ⁺-Ramsey MAD。
+- [FSigmaDiagonal](../InfinitaryCombinatorics/MAD/FSigmaDiagonal.lean) 直接在
+  Cantor 空间上对闭片作有限子覆盖，编码所有 Fσ 理想，并同时决定可数个锥、
+  避开可数个小集。由此得到的正集至多与一个分支有无限交，删掉那一支仍为正集。
+  [LaflammeBranch](../InfinitaryCombinatorics/MAD/LaflammeBranch.lean) 用这个选择
+  排除每一个可能包含生成理想的真 Fσ 理想，得到不是 ⁺-Ramsey 的 Laflamme MAD。
+- [PairSeparators](../InfinitaryCombinatorics/MAD/PairSeparators.lean) 中的假设是
+  用可数个集合分离每一有序对，只要求负责该对的集合在指定的一边几乎包含、
+  另一边交有限。在记录“仅有限多行仍为正”的理想上作决定，每次至多留一个例外；
+  可同时从无穷多条正行各取无穷多点，并与旧族所有成员交有限。
+  [WeakTightBranch](../InfinitaryCombinatorics/MAD/WeakTightBranch.lean) 将它用于
+  弱紧但不是 ⁺-Ramsey 的 MAD。这里只需要与每条分支正交，不把这条选择引理说成
+  原文引理 33 的反链结论。两项存在定理都用 CH，不断言见证相同。
+
+#### 含 Cantor 子族的 MAD 恰由添实破坏
+
+- [Brendle–Yatabe，第 2 页](https://www.matmor.unam.mx/~michael/preprints_files/brendle_yatabe.pdf#page=2)
+  给出二叉树分支的例子；这里再用其[定理 2.4.5](https://www.matmor.unam.mx/~michael/preprints_files/brendle_yatabe.pdf#page=14)
+  及已核的 Sacks 接口。[MadBranchCodes](../InfinitaryCombinatorics/Forcing/MadBranchCodes.lean)
+  只要从 Cantor 空间到旧 AD 的单射逐坐标的成员判定是开集，就能给每个柱标号：
+  每个小集的逆像只被有限多条分支无穷次访问。对完整树的分支例还得到
+  Katětov–Blass 约化；更换标号后只保留原迹理想的可数界。
+- [MadBranchDestruction](../InfinitaryCombinatorics/Forcing/MadBranchDestruction.lean)
+  对含不可数 Borel 子族的 MAD 及全分支例，在同一非零条件下把一个无限正交名字的
+  存在性与一个不同于全部旧实数的二进名字的存在性等同。从破坏推出添实只用
+  原族极大性。特别得到 ZFC 的连续统大小且非 ⁺-Ramsey 的 MAD，被单次 Sacks 破坏。
+  [MadBranchExamples](../InfinitaryCombinatorics/Forcing/MadBranchExamples.lean)
+  将此结论应用于 [Guzmán，命题 31、34](https://arxiv.org/pdf/1810.08763#page=16)
+  的两个 CH 见证，不断言所有非 ⁺-Ramsey、Laflamme 或弱紧 MAD 都会这样。
+
 ### 函数、谱与拓扑
 
 - [van Douwen 族](../InfinitaryCombinatorics/MAD/VanDouwen.lean) 在无额外基数假设下构造大小为 𝔠 的两两最终不同函数族。用未使用的函数作为储备，每步处理一个无穷定义域上的部分函数。[Graphs](../InfinitaryCombinatorics/MAD/Graphs.lean) 给出真正的子类型定义域表述，并证明加入竖列后函数图像构成 MAD 当且仅当原族满足 van Douwen 条件。
@@ -430,6 +536,13 @@ Boolean 覆盖不必是逐点覆盖；每一层漏掉的点单独证为至多可
 - `Exp.pPseudo_iff`：固定同一自由超滤 p，对任意 T₁ 空间在 X 与 Exp X 之间双向转移开集序列的 p-伪紧致性。并不要求每个点序列都有 p-极限。ω* 用 mathlib 超滤拓扑的子空间，`novakOmegaStar` 以开稠集空交定义并证明最小值达到。`modFinFA_iff_lt_novak` 的稠集不必向下闭，滤子是按模有限包含的原偏序滤子。
 - `simultaneous_of_lt_novak` 对少于 n(ω*) 行的开集序列给出一个共同的 p。`continuum_FA_iff`、`all_simultaneous_iff`、`all_p_psi_iff`、`all_p_exp_iff`、`all_hyperspaces_iff` 分别把 FA𝔠、每个 MAD 的 (𝔠,ω*) 性质、某 p 下的两个版本、每个 MAD 的超空间伪紧致性同 𝔠 < n(ω*) 等价起来。p 可依赖于 MAD；不能把“每个”替换成“存在”。
 - 反向的 `encode_dense` 把任意连续统多条稠密要求编码成一个大小为 𝔠 的 MAD 和一列不交有限块。支撑这列极限的每个 p 本身都满足全部要求，所以只测试大小恰为 𝔠 的 MAD 也足够（`large_hyperspaces_iff`）。这里不建立基树等价项，不推出无条件存在性。
+
+### Franklin 紧空间与 Simon 反例
+
+- [Franklin](../InfinitaryCombinatorics/MAD/Franklin.lean) 在实际的一点紧化 F(A) = Ψ(A) ∪ {∞} 上证明 [Hrušák §10.1，命题 14](https://www.matmor.unam.mx/~michael/preprints_files/rpgt-hrusak.pdf#page=28)：F(A) 是 Fréchet–Urysohn 空间当且仅当 A 是 nowhere MAD。对每个子集，两次序列闭包等于闭包。一次不足当且仅当 A 不是 nowhere MAD。若 A 极大，每个理想正的自然数集都见证这个差别。
+- [Corral–Hrušák §2](https://www.matmor.unam.mx/~michael/preprints_files/FrechetAD.pdf#page=4) 中的 a.d.-子空间是 **ω ∪ {∞}**，仅在此子空间上，序列性本身就等价于 nowhere MAD。因而“少于 𝔥 个解析块覆盖”的定理给出两空间的正例。
+- [Simon](../InfinitaryCombinatorics/MAD/Simon.lean) 证明 [Simon 1980，第 751–753 页](https://dml.cz/handle/10338.dmlcz/106040) 的定理与末尾附注（另见 Hrušák 定理 46）。给任一 MAD 与任一理想正集，找到更小的正集，使它上面的无限迹能分成两个 nowhere MAD 族。先在原族用某个坐标染色，取迹后保留该颜色，不要求此坐标仍在限制集内。结论保留真实子类型，再经双射搬回 ω；**不**宣称原 MAD 本身一定可分割。
+- [FranklinSquare](../InfinitaryCombinatorics/MAD/FranklinSquare.lean) 对任意并成 MAD 的两族证明其紧化乘积不满足 Fréchet–Urysohn（Hrušák 命题 15）。对角自然点的闭包包含 (∞,∞)，但没有对角序列收敛到它。将 Simon 反例的两紧化取拓扑和，得到一个紧 Hausdorff Fréchet–Urysohn 空间，其平方不是 Fréchet–Urysohn。无 CH 假设。
 
 ### 正规 Ψ 空间、双侧分离与 Q 集
 
@@ -891,6 +1004,142 @@ The proof follows [Schrittesser, §§2–3](https://arxiv.org/pdf/1703.01806#pag
   cardinal preservation and is not the exact forcing construction in
   [Shelah–Spinas, Theorem 4.1](https://shelah.logic.at/files/95614/1038.pdf#page=8).
 
+### Positive branching and the ⁺-Ramsey property
+
+- [PlusTree](../InfinitaryCombinatorics/MAD/PlusTree.lean) follows
+  [Guzmán, Definition 1(4) and Lemma 11](https://arxiv.org/pdf/1810.08763#page=6).
+  On every I(A)⁺-branching tree, `PlusRamsey` asks for a branch with positive
+  **range**. This is neither homogeneity on all infinite subsets nor a test
+  restricted to increasing branches. Refine to disjoint infinite immediate
+  successor sets inside different old members. For each old small set, all
+  sufficiently deep rows meet it only finitely.
+- [PlusMiller](../InfinitaryCombinatorics/MAD/PlusMiller.lean) proves Proposition
+  12 and Corollary 13 of the same paper. Use the existing Miller trace test
+  for one-step indestructibility. Each thinning makes a new member frequent,
+  preserving every earlier promise. The limit branch hits infinitely many
+  distinct old members infinitely often. In particular every tight MAD and
+  every MAD of size below 𝔡 is ⁺-Ramsey, with a witness of size 𝔞 when
+  𝔞 < 𝔡. These results alone assert neither a converse nor general existence.
+
+#### Splitting and simultaneous avoidance on Miller trees
+
+- [MillerChart](../InfinitaryCombinatorics/MAD/MillerChart.lean) indexes
+  splitting nodes by finite addresses, recording the actual first direction
+  between successive splits. Refinements compose. A sequence of nested charts
+  with strictly growing stems has a single real through them all.
+- [MillerColor](../InfinitaryCombinatorics/MAD/MillerColor.lean) gives the
+  split-coordinate form of [Guzmán, Corollary 18](https://arxiv.org/pdf/1810.08763#page=9).
+  A monochromatic subchart exists exactly when hits of that colour cannot be
+  eventually bounded node by node on all branches. Pruning the countable tree
+  replaces the game argument; convert local indices to actual values and back.
+- [MillerSplitting](../InfinitaryCombinatorics/MAD/MillerSplitting.lean)
+  gives the chart version of Definition 19 and Proposition 20. The two colours
+  may be realized on separate subcharts. The minimum family size is 𝔰, and
+  one sequence also splits positive sets for AD ideals.
+- [MillerAvoid](../InfinitaryCombinatorics/MAD/MillerAvoid.lean) replaces
+  the threshold step of Lemmas 21–22 and Claim 24 by eventual bounds on
+  countably many finitely branching fans. On a chart with split values at
+  least the address length, thin once so that **every** branch has range
+  outside the ideal generated by any given family of fewer than 𝔡
+  node-bounded tests. Those tests need not be almost disjoint.
+
+#### Guzmán’s ⁺-Ramsey MAD theorem
+
+- [PlusCut](../InfinitaryCombinatorics/MAD/PlusCut.lean) and
+  [PlusTrace](../InfinitaryCombinatorics/MAD/PlusTrace.lean) implement
+  the first-split bookkeeping in [Theorem 23 and Claim 24](https://arxiv.org/pdf/1810.08763#page=11).
+  Charge batches with shorter compatible keys and the discarded sides.
+  A batch can have countably many keys; its whole row need not follow
+  any one of them. Diagonalize past all mismatches before using a key on
+  a remaining infinite subset.
+- [PlusRoute](../InfinitaryCombinatorics/MAD/PlusRoute.lean): each old
+  label reads at most one stream of binary choices. Fuse along a new stream.
+  Any finite ideal cover of the resulting range would be accounted for by
+  one finite stage, contradicting avoidance at its next refinement.
+- [PlusExtension](../InfinitaryCombinatorics/MAD/PlusExtension.lean) schedules
+  trees alone. Add a countably infinite batch inside one branch range,
+  sharing a fresh key within that batch. Full trees on positive sets recover
+  literal containment, hence complete separability in the large-𝔞 case.
+- [Formalizations/Classics/Guzman](../Formalizations/Classics/Guzman.lean) applies the existing
+  𝔰 ≤ 𝔡 theorem. In ZFC, `plus_ramsey_mad` gives a ⁺-Ramsey MAD family;
+  when 𝔞 < 𝔰 use Miller preservation of a small witness. Under 𝔰 ≤ 𝔞,
+  `extend_countable` retains any countably infinite AD seed in a completely
+  separable ⁺-Ramsey MAD family of size 𝔠. Every positive-branching tree has
+  a branch whose range contains 𝔠 whole members. Neither complete separability
+  nor size 𝔠 is asserted unconditionally.
+- [WeakBookkeeping](../InfinitaryCombinatorics/MAD/WeakBookkeeping.lean)
+  now has `run_inside`, preserving a prescribed pool at every stage; the
+  `run` interface is unchanged. For [Corollary 25](https://arxiv.org/pdf/1810.08763#page=14),
+  `in_tall_ideal` still assumes 𝔰 ≤ 𝔞. Choose the seed inside the given
+  tall ideal and refine before insertion to keep every member of the same
+  completely separable ⁺-Ramsey MAD family in the ideal.
+
+#### Three separations witnessed by one ⁺-Ramsey family
+
+- [Laflamme](../InfinitaryCombinatorics/MAD/Laflamme.lean) uses a countable
+  union of actual Cantor closed sets in [Guzmán’s Definition 26](https://arxiv.org/pdf/1810.08763#page=14).
+  An extending ideal must contain Fin and be proper. Uniform finite bounds
+  on occupancy of [n, 2n] give one tall Fσ ideal.
+- [PlusObstruction](../InfinitaryCombinatorics/MAD/PlusObstruction.lean)
+  applies Ramsey for pairs to thin any infinite set of binary words to one
+  with at most one recurrent branch. This proves tallness of the Sacks
+  trace. Transport it and WT onto the same integers and intersect them
+  with the Fσ ideal.
+- [Corollary 27](../Formalizations/Classics/PlusObstruction.lean) assumes 𝔰 ≤ 𝔞.
+  One completely separable ⁺-Ramsey MAD family of size 𝔠 is neither weakly
+  tight nor Laflamme and admits a full Boolean destruction name for Sacks.
+  The same family is destroyed by every complete Boolean algebra carrying
+  a forced-new binary sequence, not by assertion for no-new-reals forcings.
+
+#### Two counterexamples to ⁺-Ramsey under CH
+
+- [Guzmán, Propositions 31 and 34](https://arxiv.org/pdf/1810.08763#page=16).
+  [BranchFans](../InfinitaryCombinatorics/MAD/BranchFans.lean) codes each
+  successor fan by countably many disjoint old members. This keeps it
+  positive through every AD extension, but each path range lies on an
+  old branch. The entire continuum-sized branch family is kept out of
+  the countable stage and tested for orthogonality throughout. Maximal
+  extension of the seed together with all branches already gives a
+  continuum-sized MAD which is not ⁺-Ramsey in ZFC.
+- [FSigmaDiagonal](../InfinitaryCombinatorics/MAD/FSigmaDiagonal.lean)
+  uses compact closed slices of the actual Cantor space. Finite blockers
+  code all Fσ ideals. Decide the countably many cones and avoid
+  countably many prescribed small sets while staying positive. At most
+  one ray can have infinite trace, and that ray can be removed.
+  [LaflammeBranch](../InfinitaryCombinatorics/MAD/LaflammeBranch.lean)
+  uses this to exclude every proper Fσ superideal, yielding a Laflamme
+  MAD which is not ⁺-Ramsey.
+- [PairSeparators](../InfinitaryCombinatorics/MAD/PairSeparators.lean)
+  asks only that each ordered pair be separated by one test on a
+  countable list. Make decisions in the ideal of sets leaving only
+  finitely many positive rows, removing at most one exceptional member.
+  This hits infinitely many rows infinitely often by one orthogonal set.
+  [WeakTightBranch](../InfinitaryCombinatorics/MAD/WeakTightBranch.lean)
+  uses the selection to obtain a weakly tight MAD which is not ⁺-Ramsey.
+  Orthogonality to branches suffices; the selection lemma is not stated
+  as the antichain conclusion of Lemma 33. Both existence results use CH;
+  the witnesses need not coincide.
+
+#### MAD families with a Cantor subfamily detect the addition of a real
+
+- Start with [Brendle–Yatabe's example, p. 2](https://www.matmor.unam.mx/~michael/preprints_files/brendle_yatabe.pdf#page=2)
+  and the existing Sacks API for [Theorem 2.4.5](https://www.matmor.unam.mx/~michael/preprints_files/brendle_yatabe.pdf#page=14).
+  [MadBranchCodes](../InfinitaryCombinatorics/Forcing/MadBranchCodes.lean)
+  needs only an injection from Cantor space into the AD family whose
+  coordinate membership tests are open. Its cylinder labels give **finite**
+  visiting sets for the preimages of all small sets. For the full branch
+  example a Katětov–Blass map also follows, retaining only the countable
+  trace bound when changing labels.
+- [MadBranchDestruction](../InfinitaryCombinatorics/Forcing/MadBranchDestruction.lean)
+  equates an infinite orthogonal name with a new binary real below the
+  same positive condition for a MAD containing an uncountable Borel
+  subfamily or all old branches. Destruction implies a new real for
+  *any* MAD. Apply this to the ZFC continuum-sized non-⁺-Ramsey example,
+  in particular for Sacks forcing. [MadBranchExamples](../InfinitaryCombinatorics/Forcing/MadBranchExamples.lean)
+  gives the two CH instances from [Guzmán, Propositions 31 and 34](https://arxiv.org/pdf/1810.08763#page=16).
+  No general implication from failure of ⁺-Ramsey, the Laflamme property
+  or weak tightness alone is asserted.
+
 ### Functions, spectrum and topology
 
 - [VanDouwen](../InfinitaryCombinatorics/MAD/VanDouwen.lean) spends one reserve function per task to construct a continuum-sized eventually different family meeting every infinite partial function infinitely often, without cardinal hypotheses. [Graphs](../InfinitaryCombinatorics/MAD/Graphs.lean) gives the subtype-domain version and the characterization by maximality of the graphs together with all vertical columns.
@@ -902,6 +1151,13 @@ The proof follows [Schrittesser, §§2–3](https://arxiv.org/pdf/1703.01806#pag
 - [UltraPseudo](../InfinitaryCombinatorics/MAD/UltraPseudo.lean) → [OmegaStar](../InfinitaryCombinatorics/MAD/OmegaStar.lean) → [PsiUltra](../InfinitaryCombinatorics/MAD/PsiUltra.lean) (+ `VietorisTrace`) → [PsiForcingAxiom](../InfinitaryCombinatorics/MAD/PsiForcingAxiom.lean) (+ `Extension`).
 - [Corral–Rodrigues, arXiv:2309.03405v2, Prop. 13, Cor. 14, Prop. 15, Cor. 16 (1)–(6)](https://arxiv.org/pdf/2309.03405v2#page=13). `Exp.pPseudo_iff` uses the **same fixed** free ultrafilter in both directions for all T₁ spaces, with sequences of nonempty opens, not arbitrary point sequences. `simultaneous_exp_iff` permits an arbitrary pool of ultrafilters. `rowTest_dense` → `rowTest_limit` → `simultaneous_of_lt_novak` handles all arrays with fewer than n(ω*) rows. For continuum many rows see `all_simultaneous_iff`, `all_p_psi_iff`, `all_p_exp_iff`: the witness may depend on the MAD family.
 - [Guzmán–Hrušák–Rodrigues–Todorčević–Tomita, arXiv:2004.08760v1, Thm. 2.4 (a), (b), (d)](https://arxiv.org/pdf/2004.08760v1#page=4). `modFinFA_iff_lt_novak` uses the actual ultrafilter topology, an attained open-dense minimum, and filters on the almost-inclusion preorder meeting arbitrary dense sets. `continuum_FA_iff` and `all_hyperspaces_iff` give the continuum equivalences. For the converse, `binary_selectors` + `ModFinDense.maximal` → `path_readback` → `encode_dense` forces *each* ultrafilter supporting a limit of one block sequence to meet all coded requirements. Testing just MAD families of size continuum suffices (`large_hyperspaces_iff`). This direct route omits the base-tree assertion. These are universal equivalences, not an unconditional existence claim.
+
+### Franklin compacta and Simon's counterexample
+
+- [Franklin](../InfinitaryCombinatorics/MAD/Franklin.lean) proves [Hrušák §10.1, Proposition 14](https://www.matmor.unam.mx/~michael/preprints_files/rpgt-hrusak.pdf#page=28) on the actual one-point compactification F(A) of Ψ(A). F(A) is Fréchet–Urysohn iff A is nowhere MAD. Two applications of sequential closure give closure on every subset; one fails somewhere iff A is not nowhere MAD. For MAD families every ideal-positive natural trace witnesses the failure.
+- The a.d.-space of [Corral–Hrušák §2](https://www.matmor.unam.mx/~michael/preprints_files/FrechetAD.pdf#page=4) is **ω ∪ {∞}**. On this subspace even sequentiality is equivalent to nowhere MAD. Both spaces are Fréchet–Urysohn for AD families covered by fewer than 𝔥 analytic blocks.
+- [Simon](../InfinitaryCombinatorics/MAD/Simon.lean) proves [Simon (1980), pp. 751–753](https://dml.cz/handle/10338.dmlcz/106040), theorem and closing remark (also Hrušák, Theorem 46). Below every positive set of a MAD ideal, some positive restriction can be partitioned into two nowhere MAD families. The bit colors original members; that coordinate need not survive restriction. Prove the result on the true trace carrier before transporting it to ω. Not every whole MAD family is asserted partitionable.
+- [FranklinSquare](../InfinitaryCombinatorics/MAD/FranklinSquare.lean) proves the obstruction for the product whenever the union is MAD (Hrušák, Proposition 15). The closure of the natural diagonal contains (∞,∞) but no sequence from that diagonal converges to it. The topological sum of Simon's two compacta gives a compact Hausdorff Fréchet–Urysohn space whose square is not Fréchet–Urysohn. No CH is used.
 
 ### Normal family spaces, partitioners and Q-sets
 

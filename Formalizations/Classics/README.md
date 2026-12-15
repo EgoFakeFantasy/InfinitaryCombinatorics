@@ -8,6 +8,8 @@
 
 | 定理 | 数学内容 | 证明 |
 |---|---|---|
+| [Guzman.plus_ramsey_mad](Guzman.lean) | [Guzmán 定理 23](https://arxiv.org/pdf/1810.08763#page=11)：存在 ⁺-Ramsey MAD 族 | 𝔞 < 𝔰 时用 𝔞 < 𝔡 与 Miller 保持。𝔰 ≤ 𝔞 时沿正分枝树递归，另得完全可分与势 𝔠；推论 25 可限定在指定高理想中。 |
+| [Guzman.simultaneous_separation](PlusObstruction.lean) | [Guzmán 推论 27](https://arxiv.org/pdf/1810.08763#page=14)：在 𝔰 ≤ 𝔞 下同一 ⁺-Ramsey MAD 族非弱紧、非 Laflamme 且被 Sacks 力迫破坏 | 同时落入三个高理想的交。 |
 | [Psi.mad_iff_pseudocompact](Psi.lean) | 对无限 AD 族，MAD 等价于 Ψ 空间的伪紧性 | 每个非空开集选一个自然数。值域有限时取无限重复点，否则用极大性得到聚点。反向用正交无限集的孤立单点列。 |
 | [bounding_le_reaping](Intervals.lean) | 𝔟 ≤ 𝔯 | 用共同最终上界产生交替区间，分裂族中每个无限集。 |
 | [omegaSplitting_le_dominating](Intervals.lean) | 𝔰 ≤ 𝔰ω ≤ 𝔡 | 先对可数多个取下一点函数做对角控制，然后从支配族取一个函数。 |
@@ -24,6 +26,8 @@
 
 Import `Formalizations` and open `InfinitaryCombinatorics.Formalizations.Classics`. [Statement checks](../../CheckFormalizations.lean) run with the main library.
 
+- [Guzman.plus_ramsey_mad](Guzman.lean). [Guzmán, Theorem 23](https://arxiv.org/pdf/1810.08763#page=11): a ⁺-Ramsey MAD exists in ZFC. If 𝔞 < 𝔰, use Miller preservation below 𝔡. Under 𝔰 ≤ 𝔞, the tree recursion also gives complete separability, size 𝔠 and the tall-ideal variant (Corollary 25).
+- [Guzman.simultaneous_separation](PlusObstruction.lean). [Guzmán, Corollary 27](https://arxiv.org/pdf/1810.08763#page=14): under 𝔰 ≤ 𝔞 a single ⁺-Ramsey MAD fails weak tightness, Laflamme and Sacks preservation. Intersect three tall obstruction ideals.
 - [Ψ spaces](Psi.lean). For an infinite AD family, maximality is equivalent to pseudocompactness in the open-set sequence formulation. A cluster point has every neighbourhood meeting infinitely many terms. Choose one natural number from each open set and use either repetition or maximality. Conversely, an infinite orthogonal set supplies a sequence of isolated singletons without a cluster point. The proof uses the sum ℕ ⊕ A and compares its open sets with the bridge via `tbe_open_iff`. `mad_iff_open_cluster` transfers the criterion to the topological space instance. The general equivalence with boundedness of real-valued continuous functions is outside this file.
 - [Intervals](Intervals.lean). Alternating intervals of a common eventual bound give 𝔟 ≤ 𝔯. Diagonal bounds for the next-point functions give 𝔰 ≤ 𝔰ω ≤ 𝔡.
 - [Cofinality](Cofinality.lean). Bounding cofinal pieces yields regularity of 𝔟. Choosing one escaping function for each small piece of a dominating family gives 𝔟 ≤ cf(𝔡).
