@@ -699,6 +699,12 @@ Boolean 覆盖不必是逐点覆盖；每一层漏掉的点单独证为至多可
 - [坐标二分](../InfinitaryCombinatorics/MAD/MillerEscape.lean) 和[有界像](../InfinitaryCombinatorics/MAD/MillerBoundedImage.lean) 适用于任意下半连续次测度的穷尽理想以及任意标号，保留正性且像在 Miller 迹中。[删去开集](../InfinitaryCombinatorics/MAD/RandomEscape.lean) 后，在支撑上得到与每个旧成员交有限的正集。
 - [事件要求](../InfinitaryCombinatorics/MAD/RandomRequirements.lean) 直接枚举该概率空间的可测事件序列；[递归](../InfinitaryCombinatorics/MAD/RandomMillerRecursion.lean) 保持同一 Miller 标号。使用库中既定的随机布尔完备化，不换成公平乘积，也不涉及迭代保持。
 
+### 高 P 理想内的强紧族和随机力迫反例
+
+[Brendle–Guzmán–Hrušák–Raghavan， 引理 49 与命题 50](https://arxiv.org/pdf/2206.14936#page=16)。
+`MADTheory.strong_extension_inside` 在 𝔟 = 𝔠 下保留给定高 P 理想中大小小于 𝔠 的无限 AD 族，在同一理想中扩张为强紧且完全可分的 MAD 族。先用强检验的稀疏化引理再取 P 上界，不能逐行任意稀疏化。
+`Forcing.Random.Harmonic.name` 从库中已有概率律的公平行读取二进前缀。在第 n 个倍增区间中选中 k 的概率不超过 2/(k+1)，故对每个原有调和可和集分别应用第一 Borel–Cantelli 引理。`MADTheory.strong_random_ch` 给出原命题的 CH 特例，包含顶真值破坏与真 Fσ 理想包络，不含迭代结论。
+
 ### 非空闭集的 Vietoris 超空间
 
 - [Vietoris](../InfinitaryCombinatorics/MAD/Vietoris.lean) → [PsiBlocks](../InfinitaryCombinatorics/MAD/PsiBlocks.lean) → [VietorisTrace](../InfinitaryCombinatorics/MAD/VietorisTrace.lean) → [VietorisDiagonal](../InfinitaryCombinatorics/MAD/VietorisDiagonal.lean)。`Exp X` 采用 mathlib 幂集 Vietoris 拓扑诱导的子空间拓扑，对象为全部非空闭集，不限紧集。`Pseudocompact` 要求每个连续实函数有界。
@@ -1484,6 +1490,12 @@ Use the front construction for the positive-reservoir order, not the dual filter
 - [Independent copies](../InfinitaryCombinatorics/MAD/RandomArray.lean) preserve every original coin parameter. A [Baire argument](../InfinitaryCombinatorics/MAD/RandomPools.lean) on a support of positive measure puts one event from each of fewer than add(𝓝) summable sequences of open sets inside a common small open set.
 - The [coordinate dichotomy](../InfinitaryCombinatorics/MAD/MillerEscape.lean) and [bounded image lemma](../InfinitaryCombinatorics/MAD/MillerBoundedImage.lean) apply to all lower semicontinuous exhaustive ideals and arbitrary node labels. [Removing the open set](../InfinitaryCombinatorics/MAD/RandomEscape.lean) leaves positive support on which intersections with the old members are genuinely finite.
 - [Measurable event requirements](../InfinitaryCombinatorics/MAD/RandomRequirements.lean) give ordinary maximality as well as random preservation. The [recursion](../InfinitaryCombinatorics/MAD/RandomMillerRecursion.lean) uses one fixed Miller labeling. The proof works directly with the library’s random algebra, not a substituted fair product or a forcing iteration.
+
+### Strong tightness inside tall P-ideals
+
+[Brendle–Guzmán–Hrušák–Raghavan, Lemma 49 and Proposition 50](https://arxiv.org/pdf/2206.14936#page=16).
+`MADTheory.strong_extension_inside` uses 𝔟 = 𝔠 and preserves any given infinite AD seed of size below 𝔠 inside a tall P-ideal. It yields strong tightness and complete separability of the same family. Thin the test rows first; arbitrary individual thinnings need not be strong tests.
+`Forcing.Random.Harmonic.name` uses the fair row of the library law. For k in the nth dyadic interval its membership probability is at most 2/(k+1). First Borel–Cantelli then applies to each old harmonically summable set. `MADTheory.strong_random_ch` exhibits the CH instance, including destruction with Boolean value top and a proper Fσ envelope. No iteration conclusion.
 
 ### Vietoris hyperspaces of nonempty closed sets
 

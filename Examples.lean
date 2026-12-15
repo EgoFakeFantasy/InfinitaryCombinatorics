@@ -4243,6 +4243,12 @@ example (add : SetIdeal.additivity Invariants.Cichon.nullIdeal = 𝔠) :
   obtain ⟨A,h,sz,keep,lose⟩ := Forcing.Random.MillerSeparation.separation add
   exact ⟨A,h,sz,fun v hv => keep v _ (le_top.trans (Forcing.infiniteValue_iff.mpr hv).ge)
     (fun a ha => iInf_le _ (⟨a,ha⟩ : A)),lose⟩
+open Forcing MADTheory in
+example (ch : (𝔠 : Cardinal.{0}) = ℵ₁) :
+    ∃ A : Set (Set ℕ), MAD A ∧ SetIdeal.StronglyTight (generatedIdeal A) ∧
+      ∃ x : ℕ → Random.Algebra, InfiniteName x ∧ (⨅ a : A, finiteOn x a.val) = ⊤ := by
+  obtain ⟨A,mad,strong,_,inf,avoid,_⟩ := strong_random_ch ch
+  exact ⟨A,mad,strong,Random.Harmonic.name,inf,avoid⟩
 section MadConstructions
 open MADTheory Invariants
 
