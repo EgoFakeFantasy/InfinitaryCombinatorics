@@ -1,6 +1,7 @@
-✔ [3551/3599] Built InfinitaryCombinatorics.PCF.StrictHeightRefinement (6.0s)
-✔ [3587/3653] Built InfinitaryCombinatorics.PCF.StrictGraphLimit (4.7s)
-ℹ [3611/3653] Replayed Formalizations.A1.Check
+✔ [2965/3599] Built InfinitaryCombinatorics.PCF.IncreasingTrace (1.3s)
+✔ [3482/3606] Built InfinitaryCombinatorics.PCF.FrechetSpectrum (1.1s)
+✔ [3509/3606] Built InfinitaryCombinatorics.PCF.FrechetSynchronization (1.2s)
+ℹ [3623/3666] Replayed Formalizations.A1.Check
 info: Formalizations/A1/Check.lean:91:0: 'InfinitaryCombinatorics.Formalizations.A1.cantorPair_closedForm' depends on axioms: [propext, Quot.sound]
 info: Formalizations/A1/Check.lean:92:0: 'InfinitaryCombinatorics.Formalizations.A1.countable_convex_partition' depends on axioms: [propext,
  Classical.choice,
@@ -21,9 +22,10 @@ info: Formalizations/A1/Check.lean:97:0: 'InfinitaryCombinatorics.Formalizations
 info: Formalizations/A1/Check.lean:98:0: 'InfinitaryCombinatorics.Formalizations.A1.KA_implies_KAomegaOne' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-✔ [3632/3659] Built InfinitaryCombinatorics.PCF.StrictPacketGraph (19s)
-✔ [3636/3659] Built InfinitaryCombinatorics.PCF.StrictHeightPullback (18s)
-✔ [3645/3659] Built InfinitaryCombinatorics.PCF.StrictGraphClub (21s)
-✔ [3653/3659] Built InfinitaryCombinatorics.PCF (21s)
-✔ [3657/3737] Built InfinitaryCombinatorics (58s)
-Build completed successfully (3737 jobs).
+✔ [3653/3666] Built InfinitaryCombinatorics.PCF.BoundedRowLabels (1.4s)
+✔ [3657/3666] Built InfinitaryCombinatorics.PCF.HorizontalLadder (1.7s)
+✔ [3660/3666] Built InfinitaryCombinatorics.PCF.FrechetPacketLift (1.5s)
+✔ [3662/3666] Built InfinitaryCombinatorics.PCF.FrechetPacketClub (1.4s)
+✔ [3663/3670] Built InfinitaryCombinatorics.PCF (1.7s)
+✔ [3664/3683] Built InfinitaryCombinatorics (1.8s)
+Build completed successfully (3744 jobs).
