@@ -100,7 +100,7 @@ theorem value_like (A : Set (Set ℕ)) :
   intro p _
   apply cone_le.mp
   refine cone_le_iSup_iff.mpr fun q _ => ?_
-  obtain ⟨s,ms,d⟩ := hs.2 _ (InIdeal.union q.small (inIdeal_of_finite A (finite_Iio n)))
+  obtain ⟨s,ms,d⟩ := hs.2 ((univ \ q.pool) ∪ Iio n) (InIdeal.union q.small (inIdeal_of_finite A (finite_Iio n)))
   have sub : s ⊆ q.pool := fun m hm => Classical.byContradiction fun bad =>
     disjoint_left.mp d hm (.inl ⟨mem_univ _,bad⟩)
   obtain ⟨r,l,mr⟩ := extend_by q (hs.1 _ ms).1 sub

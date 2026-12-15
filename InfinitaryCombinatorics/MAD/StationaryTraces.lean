@@ -57,7 +57,7 @@ theorem tight_of_paid (h : ∀ i, q.Paid C f i (f i)) : MemberTight (range f) :=
   have hI : Infinite Index := infinite_iff.mpr
     (aleph0_lt_aleph_one.le.trans (mk_ord_toType _).ge)
   refine ⟨⟨infinite_range_of_injective (injective_of_paid h),?_⟩,fun X hx => ?_⟩
-  · simpa only [image_univ] using (paid_ad (S := univ) (fun j _ => h j))
+  · simpa only [image_univ] using! (paid_ad (S := univ) (fun j _ => h j))
   obtain ⟨j,rfl⟩ := q.targets X
   obtain ⟨i,hi,hji⟩ := q.frequent ∅ (Ici j) (PcfProject.isClub_Ici j)
   refine ⟨f i,mem_range_self _,fun n => (h i).meets hi _ ?_ ?_⟩

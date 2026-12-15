@@ -16,6 +16,7 @@ open Cardinal Set PcfProject
 universe u
 variable {L τ ρ : Cardinal.{u}}
 
+set_option maxHeartbeats 800000 in
 /-- Each prefix of each ladder carried by the same club has its full
 spectrum below the next cardinal in the continuous sequence. No order
 type, closedness or guessing property of the ladders is assumed here. -/

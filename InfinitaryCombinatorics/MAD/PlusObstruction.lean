@@ -122,7 +122,7 @@ theorem Tall.pushEquiv {X Y : Type} {I : SetIdeal X} (h : Tall I) (e : X ≃ Y) 
     exact hs ((hf.image e).subset (fun y hy => ⟨e.symm y,by simpa using hy, e.apply_symm_apply _⟩))
   obtain ⟨t,ht,ht',he⟩ := h _ hi
   refine ⟨e '' t,image_subset_iff.mpr ht,ht'.image e.injective.injOn,?_⟩
-  change I.Small (e ⁻¹' (e '' t) : Set X)
+  change I.Small (· ∈ (e ⁻¹' (e '' t) : Set X))
   rwa [preimage_image_eq _ e.injective]
 
 end SetIdeal

@@ -86,7 +86,7 @@ theorem split_below (d : DenseBasis P) (hc : (possiblePoints v '' P).Countable)
     obtain ⟨n,he⟩ := (show possiblePoints v b ∈ range f by
       rw [← hf]; exact mem_image_of_mem _ ⟨hb,hp'⟩)
     exact he ▸ hs n
-  exact ⟨S,(hs 0).1.mono inter_subset_right,(hs 0).2.mono (fun _ h => h.2),
+  exact ⟨S,(hs 0).1.mono inter_subset_right,by apply (hs 0).2.mono; exact fun _ h => h.2,
     meet_below d (fun b hb he => (hit b hb he).1),
     meet_below d (fun b hb he => (hit b hb he).2)⟩
 
