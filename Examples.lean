@@ -2687,6 +2687,38 @@ example (hr : ∀ j, (d j).IsRegular) (hp : ∀ j, #J < d j)
 
 end UnsplitCutsExample
 
+section SpectralPastingExample
+open PCF PcfProject
+universe w
+variable {I X : Type w} {a : I → Cardinal.{w}} {b : X → Cardinal.{w}}
+
+/-- Nest on the *whole* spectrum. No separation of the two pieces
+or their spectra is needed. -/
+example (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i)
+    (S T : Set I) (hc : S ∪ T = Set.univ)
+    (hs : ∀ μ, FactorLimit (fun i : S => a i.val) μ → ℵ_ μ.ord ≠ μ)
+    (ht : HasSpectralSystem (fun i : T => a i.val)) :
+    ∃ C, SpectralSystem a (fun x : {ν // Possible a ν} => x.val) C :=
+  HasSpectralSystem.of_cover (S := S) (T := T) hr hp
+    (fun i => show i ∈ S ∪ T by rw [hc]; exact mem_univ i)
+    (spectral_of_no_fixed_limit (fun i => hr i.val)
+      (fun i => (mk_set_le S).trans_lt (hp i.val)) hs) ht
+
+/-- Every positive subrelation of the same obstruction still has
+a small list of strictly lower labels returning the same τ. -/
+example [Infinite I] (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i)
+    (hb : ∀ x, Possible a (b x)) (hf : ∀ τ, Possible a τ → τ ∈ range b)
+    (hn : ¬ ∃ C, SpectralSystem a b C) :
+    ∃ (Z : Ideal (I × X)) (τ : Cardinal.{w}), Z.IsUltrafilterDual ∧
+      HasTrueCofinality (frame a (Z.pushforward Prod.fst)) (length τ) ∧
+      ∀ R : Set (I × X), ¬ Z.Small R →
+        SmallOn b #I {x | b x < τ ∧ OnSupport a {i | (i,x) ∈ R} (b x)} τ := by
+  obtain ⟨Z,_,τ,hu,_,hc,_,_,_,_,hR⟩ :=
+    spectralPairIdeal.obstruction hr hp hb hf hn
+  exact ⟨Z,τ,hu,hc,fun R h => (hR R h).2⟩
+
+end SpectralPastingExample
+
 section SpectralKernelExample
 open PCF PcfProject
 universe w

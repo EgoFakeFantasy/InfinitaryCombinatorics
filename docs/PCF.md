@@ -1503,6 +1503,16 @@ cof([μ]^{≤θ}, ⊆)≤L。这里不将逐个小支撑的谱界误充为全体
 
 `RowGapLocation` 的 `FiniteRowClub.high_or_internal` 将此结论接到 [Sh:805，定理 2.7](https://shelah.logic.at/files/199386/805.pdf#page=11) 的剩余障碍。若共尾列长为 θ⁺（允许 θ 奇异），且 ω+1 行失败，则或有一个 club 上 pp_θ(kᵢ) ≥ μ，或在任意指定 club 内都可再取一个 club C，具有以下两项性质。第一，i<j 同属 C 时有 pp_θ(kᵢ)<kⱼ。第二，在 C 的某驻集上，先前每个足够高的有限窗口中都有一行 m，使 C∩i 上的一个终端超滤确切读到 kₜ^{+(m+1)}，其中 kₜ≥kᵢ^{+ω}，但 t 严格夹在 i 和**下一个 C 点**之间。这定位了全局值域内的遗漏指标，没有把它消去。两处 pp_θ 的支撑大小均为 ≤θ，而非 <θ。
 
+## 全谱嵌套的传递、拼接与共同反例
+
+这里要求一套生成元同时满足：只要标签 η 是 Bν **上某个超滤乘积的真共尾数**，就有 Bη ⊆ Bν。不要求 η 是 Bν 上的原坐标值。
+
+- [SpectralHull](../InfinitaryCombinatorics/PCF/SpectralHull.lean) 与 [SpectralTransfer](../InfinitaryCombinatorics/PCF/SpectralTransfer.lean)：`spectralSystem_iff_transfer` 给出等价判据。可先选未必嵌套的生成元 B；对任一原域上的超滤 U 和任意标签指派 p，若 U 几乎处处 i ∈ B(p(i))，改用所指派的标签作因子不能降低真共尾数。只比较同一个 U 下的两个乘积，无须把全谱当作渐进乘积。反向证明取最小稳定闭包，并以基数归纳证明它不提高任何支集的谱上界。
+- [SpectralPasting](../InfinitaryCombinatorics/PCF/SpectralPasting.lean) 与 [SpectralIdeal](../InfinitaryCombinatorics/PCF/SpectralIdeal.lean)：`HasSpectralSystem.of_cover` 将两块原域上各自存在的全谱系统拼为一套。两块可相交，谱也可任意重合；不是把同名行直接取并就断言嵌套。
+- [SpectralFixedPoint](../InfinitaryCombinatorics/PCF/SpectralFixedPoint.lean)：`spectral_of_no_fixed_limit` 证明，原因子没有 ℵ 不动点作为下方无界的极限时，存在全谱嵌套系统。若失败，可取一只原域超滤，在它的每个正支集上仍然失败，而且这些支集的谱势都至少达到同一个奇异 ℵ 不动点 μ。
+- [SpectralPairIdeal](../InfinitaryCombinatorics/PCF/SpectralPairIdeal.lean)、[SpectralPairCuts](../InfinitaryCombinatorics/PCF/SpectralPairCuts.lean)、[SpectralReturns](../InfinitaryCombinatorics/PCF/SpectralReturns.lean) 与 [SpectralPairLimit](../InfinitaryCombinatorics/PCF/SpectralPairLimit.lean)：`spectralPairIdeal.obstruction` 处理同层枚举（可有重复）。若失败，可取原域与标签域乘积上的**同一只**超滤 Z。令 τ 为第一投影上的真共尾数，则 Z 几乎处处有 aᵢ < bₓ < τ。对任意 Z 正关系 R，满足 bₓ ∈ pcf({aᵢ : (i,x) ∈ R}) 的不同标签至少有 μ 个；其中严格小于 τ 的标签可抽出至多原指标数那么多个，仍然以 τ 为一个可能共尾数。
+- 上述结论未排除奇异 ℵ 不动点处的共同反例，不是无条件全谱嵌套定理。
+
 ## 全谱嵌套的交核与对角障碍
 
 - `PCF/UnsplitSpectrum.lean`、`UnsplitGenerators.lean`：任意非空族支集的谱有公共标签时，有最大公共标签。支集与其补集的最大公共标签可用来逐步缩小一个生成元，直至两侧谱不交；也可逐步扩大并保留已测试的**原**内生成元。原理是 Abraham–Magidor《Cardinal Arithmetic》§6 所用的小支集局部化和生成元比较，未假定整个谱 progressive。
