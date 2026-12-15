@@ -320,3 +320,17 @@ Under ground CH, `Miller.prefix_values` proves 𝔟 = 𝔰 = 𝔯 = 𝔡 = 𝔠 
 [UniformMoves](UniformMoves.lean) 在选择两个阶段、主条件和泛型之前固定 N 和 X，地模型要求外部可数。在已稳定的尾段，取 N 中位于指定加强条件之下的条件，假定 X 的每个有限请求在较早的商力迫中都可实现。若该阶段仍保持原基，得到的两个条件均属于 N。终端条件决定要求的初段。下一阶段中包含第二个条件且保持原基的任意泛型，仍使 X 的有限请求可实现。
 
 [HullTables](HullTables.lean) 在地模型中统一选择延续表。[HullWitness](HullWitness.lean) 使用 YesMetaZFC 的最大值原理。[HullAdvance](HullAdvance.lean) 先选对角见证，再选有界请求的答案。[HullFinite](HullFinite.lean) 包括所有内部有界子集，允许非标准 ω。[HullDecode](HullDecode.lean) 用地模型迹定理处理条件对。完整极限证明还需初始化、递归构造相容序列并融合。ω-splitting 另需保持证明。
+
+### Request fusion at countable cofinality / 可数共尾极限处的融合
+
+[UniformStart](UniformStart.lean) chooses the initial master and checked quotient name in the same hull as the uniform moves. The possible finite decisions for the chosen X are available in each prefix generic through that master in which the original base survives.
+
+[RequestRecursion](RequestRecursion.lean) applies internal indexed choice to a definable invariant with an initial state and a successor operation. [RequestFusion](RequestFusion.lean) uses YesMetaZFC’s `row_pr_fuse_l` and `row_pr_total_l` at the successor of each request index. [RequestAcceptance](RequestAcceptance.lean) proves that the terminal generic meets each request. The request sets themselves need not be dense. [RequestObstruction](RequestObstruction.lean) transfers a counterexample to a generic through the fused condition over an externally countable ground.
+
+[SplitSerial](SplitSerial.lean) uses a single splitter across all scheduled rows and thresholds. [BaseSerial](BaseSerial.lean) handles both orientations of a stabilized decision table. [MillerSerialValues](MillerSerialValues.lean) is **conditional**. The two remaining premises require definable serial systems for the specific tasks in [SplitRequests](SplitRequests.lean) and [BaseRequests](BaseRequests.lean). The uniform local moves still have to be converted to names satisfying the proper iteration transition. The splitter must also be chosen and preserved through those transitions.
+
+[UniformStart](UniformStart.lean) 在统一选择所用的同一个初等子模型中取得初始主条件和商力迫的标准名称。通过该主条件且保持原基的任意前缀泛型，都能实现所选 X 的每个有限请求。
+
+[RequestRecursion](RequestRecursion.lean) 从可定义的不变量、初态和单步延续性出发，在模型内使用带指标的选择定理。[RequestFusion](RequestFusion.lean) 对每个请求的后继指标调用 YesMetaZFC 的 `row_pr_fuse_l` 与 `row_pr_total_l`。[RequestAcceptance](RequestAcceptance.lean) 证明终端泛型满足每一项请求，请求集本身无需稠密。[RequestObstruction](RequestObstruction.lean) 在外部可数的地模型上将反例转移到通过融合条件的泛型。
+
+[SplitSerial](SplitSerial.lean) 对所有行及界使用同一个分裂集。[BaseSerial](BaseSerial.lean) 处理稳定后的两种颜色。[MillerSerialValues](MillerSerialValues.lean) 是**条件性结论**。尚需为 [SplitRequests](SplitRequests.lean) 与 [BaseRequests](BaseRequests.lean) 的具体任务构造可定义且逐步可延续的状态系统。统一的局部见证还需转化为满足 proper 迭代转移条件的名称，分裂集还需在这些转移之前选定并贯穿始终。

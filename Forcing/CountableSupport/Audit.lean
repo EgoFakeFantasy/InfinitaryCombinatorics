@@ -32,6 +32,8 @@ import PPointMaster
 import QuotientSides
 import QuotientAdvance
 import UniformMoves
+import UniformStart
+import MillerSerialValues
 import Lean
 
 open InfinitaryCombinatorics.CountableSupport
@@ -249,6 +251,21 @@ open InfinitaryCombinatorics.CountableSupport
 #print axioms RowQuotient.finite_requests
 #print axioms RowQuotient.prepare_hull
 #print axioms RowQuotient.uniform_moves
+#print axioms RowQuotient.start_below
+#print axioms RowQuotient.master_below
+#print axioms RowQuotient.uniform_start
+#print axioms RowQuotient.meets_request
+#print axioms RowQuotient.fuse_requests
+#print axioms RowQuotient.fuse_serial
+#print axioms RowQuotient.dense_requests
+#print axioms RowQuotient.request_graph
+#print axioms RowQuotient.generic_requests
+#print axioms RowQuotient.force_obstruction
+#print axioms RowQuotient.row_options_below
+#print axioms RowQuotient.split_of_serial
+#print axioms RowQuotient.realize_bits
+#print axioms RowQuotient.decisions_of_serial
+#print axioms Miller.values_of_serial_steps
 #print axioms prefix_model
 #print axioms PrefixMap.factor
 #print axioms Reads.union_of_prefixes
