@@ -371,6 +371,12 @@ Boolean 覆盖不必是逐点覆盖；每一层漏掉的点单独证为至多可
 
 由区块密度提取渐近密度零的有限对一归约。对每个截断值 d，至多 d 个 AD 成员可在无穷多行同时具有相应密度。对角细化后删除至多可数多个例外，**剩余族**生成的理想 Katětov–Blass 低于密度零理想。不主张原族也有此性质。
 
+### DensityMAD
+
+[ResidualLayout](../InfinitaryCombinatorics/MAD/ResidualLayout.lean) → [ResidualPackets](../InfinitaryCombinatorics/MAD/ResidualPackets.lean) → [ResidualSampler](../InfinitaryCombinatorics/MAD/ResidualSampler.lean) → [DensityMAD](../InfinitaryCombinatorics/MAD/DensityMAD.lean)
+
+在 CH 下，按长度为 1, 2, 3, … 的相继区间保留未触及的行和增长的剩余宽度。逐个击败向密度零理想的 Katětov 映射，得到同时不满足单列块 SS 判据的 MAD。由近似归约知此例的可数例外不能全数省掉。
+
 ## English
 
 Import `InfinitaryCombinatorics` and open `InfinitaryCombinatorics.MADTheory`. See [Examples](../Examples.lean). MAD families are infinite here. A positive set lies outside the generated ideal I(A). Complete separability requires literal containment of a member.
@@ -751,6 +757,12 @@ The proof follows [Schrittesser, §§2–3](https://arxiv.org/pdf/1703.01806#pag
 [BlockDensity](../InfinitaryCombinatorics/MAD/BlockDensity.lean) → [BlockDensityThinning](../InfinitaryCombinatorics/MAD/BlockDensityThinning.lean) → [BlockSampler](../InfinitaryCombinatorics/MAD/BlockSampler.lean) → [NearDensityZero](../InfinitaryCombinatorics/MAD/NearDensityZero.lean)
 
 [Brendle–Guzmán–Hrušák–Raghavan, Definition 68, Proposition 69 and Lemma 70](https://arxiv.org/pdf/2206.14936#page=22). Identify integer cutoffs with the precise limit of block densities. At cutoff d, at most d old AD members can remain simultaneously heavy along infinitely many indices. Thin to a maximal such finite set and diagonalize over d; only countably many exceptions remain. A separate explicit finite-to-one sampler repeats or skips rows until each new row fits a linear budget. Its prefix estimates give a Katětov–Blass reduction to the ordinary density-zero ideal. In the combined theorem the generated ideal of **the remaining family after removing countably many exceptions**, not necessarily that of the whole family, is KB-below density zero. No CH construction or forcing extension is asserted.
+
+### Construct a density-obstructing MAD failing the single block test under CH
+
+[ResidualLayout](../InfinitaryCombinatorics/MAD/ResidualLayout.lean) → [ResidualPackets](../InfinitaryCombinatorics/MAD/ResidualPackets.lean) → [ResidualSampler](../InfinitaryCombinatorics/MAD/ResidualSampler.lean) → [DensityMAD](../InfinitaryCombinatorics/MAD/DensityMAD.lean)
+
+[Brendle–Guzmán–Hrušák–Raghavan, Lemmas 71–72 and Theorem 73](https://arxiv.org/pdf/2206.14936#page=23). On the successive intervals of lengths 1,2,3,… keep untouched rows and growing residual widths for every old small set. Prove both the orthogonal-subset and reduction-breaking extension lemmas. Use a two-colouring of the old residual rows and actual prefix densities to defeat a given map. Diagonalizing under CH gives one MAD whose ideal is **not** Katětov-below density zero and which fails even the single block Shelah–Steprāns test. Applied to that same family the preceding near-reduction has a nonempty countable set of exceptions. Neither a ZFC existence claim nor a minimality statement about the exception set is made.
 
 ## 参考文献 · References
 

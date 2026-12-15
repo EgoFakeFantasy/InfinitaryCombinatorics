@@ -4050,3 +4050,13 @@ example {A : Set (Set ℕ)} (h : MAD A) :
   exact ⟨E,s,c,k.katetov⟩
 
 end InfinitaryCombinatorics
+
+namespace InfinitaryCombinatorics
+open Set Cardinal
+open MADTheory SetIdeal
+example (ch : (𝔠 : Cardinal.{0}) = ℵ₁) :
+    ∃ A : Set (Set ℕ), MAD A ∧ ¬ SS A ∧ ¬ Katetov (generatedIdeal A) densityZero := by
+  obtain ⟨A,m,b,k,_⟩ := Residual.density_mad_ch ch
+  exact ⟨A,m,fun e => b (omegaBlockSS_of_ss e).block,k⟩
+
+end InfinitaryCombinatorics
