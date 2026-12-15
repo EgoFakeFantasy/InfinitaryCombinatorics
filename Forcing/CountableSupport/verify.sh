@@ -74,7 +74,10 @@ for module in SupportBound NamedStep RealTrace Reading CountableSupport CohenChe
     TracePreservation \
     TraceGuide TraceGuideFusion TraceLabels TraceNames \
     TraceRow TraceDenseStep TraceExtension TraceForce \
-    TraceCommon TraceBack TraceSuccessor; do
+    TraceCommon TraceBack TraceSuccessor \
+    MillerTraceData MillerTraceSeed MillerTrace MillerFullValues \
+    MillerSentence MillerForcingSentence MillerDerivations MillerArbitraryGround \
+    MillerOmegaTwoExact; do
   lean -o "$out/$module.olean" "$module.lean"
 done
 lean Audit.lean

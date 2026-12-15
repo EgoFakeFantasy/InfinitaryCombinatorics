@@ -44,7 +44,10 @@ roots = ["SupportBound", "NamedStep", "RealTrace", "Reading", "CountableSupport"
   "TracePreservation",
   "TraceGuide", "TraceGuideFusion", "TraceLabels", "TraceNames",
   "TraceRow", "TraceDenseStep", "TraceExtension", "TraceForce",
-  "TraceCommon", "TraceBack", "TraceSuccessor"]
+  "TraceCommon", "TraceBack", "TraceSuccessor",
+  "MillerTraceData", "MillerTraceSeed", "MillerTrace", "MillerFullValues",
+  "MillerSentence", "MillerForcingSentence", "MillerDerivations", "MillerArbitraryGround",
+  "MillerOmegaTwoExact"]
 
 [[require]]
 name = "YesMetaZFC"

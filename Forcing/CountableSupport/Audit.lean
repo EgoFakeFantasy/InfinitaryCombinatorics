@@ -38,6 +38,7 @@ import SplitPreservation
 import MillerReapingValues
 import TracePreservation
 import TraceSuccessor
+import MillerOmegaTwoExact
 import Lean
 
 open InfinitaryCombinatorics.CountableSupport
@@ -333,6 +334,18 @@ open InfinitaryCombinatorics.CountableSupport
 #print axioms RowQuotient.force_trace_guide
 #print axioms RowQuotient.trace_back
 #print axioms RowQuotient.miller_trace_successor
+#print axioms RowQuotient.uniform_split_lift
+#print axioms RowQuotient.split_of_lifted_trace
+#print axioms RowQuotient.miller_trace_seed
+#print axioms Miller.omega_split_all
+#print axioms Miller.exact_values
+#print axioms Values.miller_values_model
+#print axioms Values.miller_values_consistent
+#print axioms Values.derives_millerSplittingForced
+#print axioms Values.derives_millerValuesForced
+#print axioms Values.miller_preserves_splitting
+#print axioms Values.miller_values
+#print axioms Miller.omega_two_exact
 #print axioms prefix_model
 #print axioms PrefixMap.factor
 #print axioms Reads.union_of_prefixes

@@ -294,6 +294,10 @@ Under CH, [both Baire and slalom values](../InfinitaryCombinatorics/Forcing/Smal
 
 [长迭代](../Forcing/CountableSupport/LongIterations.lean) 通过[内部归纳和反射](../Forcing/CountableSupport/Density.lean) 消去稠密度假设。在 CH 地模型上取长度 ω₂ 的可数支撑迭代，对任意相应的泛型扩张，Miller 给出 𝔡 = 𝔠 = ℵ₂，经典 Mathias 给出 𝔟 = 𝔡 = 𝔰 = 𝔠 = ℵ₂。
 
+**Miller with countable support.** [`Miller.omega_two_exact`](../Forcing/CountableSupport/MillerOmegaTwoExact.lean) gives **𝔟 = 𝔰 = 𝔯 = ℵ₁ < 𝔡 = 𝔠 = ℵ₂** in every such Miller extension. [Preservation of each ground ω-splitting family](../Forcing/CountableSupport/MillerArbitraryGround.lean) holds at arbitrary internal lengths without CH. [Object derivations](../Forcing/CountableSupport/MillerDerivations.lean) prove the forcing assertions in ZFC. The [model and consistency theorem](../Forcing/CountableSupport/MillerSentence.lean) concern the joint values themselves.
+
+**Miller 可数支撑迭代。** [`Miller.omega_two_exact`](../Forcing/CountableSupport/MillerOmegaTwoExact.lean) 在上述每个 Miller 扩张中给出 **𝔟 = 𝔰 = 𝔯 = ℵ₁ < 𝔡 = 𝔠 = ℵ₂**。[地模型 ω-分裂族的保持](../Forcing/CountableSupport/MillerArbitraryGround.lean) 对任意内部长度成立，无需 CH。[对象层推导](../Forcing/CountableSupport/MillerDerivations.lean) 在 ZFC 中证明相应的力迫断言，[模型与一致性定理](../Forcing/CountableSupport/MillerSentence.lean) 则针对联合取值句本身。
+
 [Model witnesses](../Forcing/CountableSupport/LongModels.lean) and [object sentences](../Forcing/CountableSupport/ValueSentences.lean) yield Project consistency and independence of the two complete value statements. Each includes 𝔠 = ℵ₂, so CH supplies both countermodels.
 
 [模型见证](../Forcing/CountableSupport/LongModels.lean) 与[对象句子](../Forcing/CountableSupport/ValueSentences.lean) 给出两个完整取值陈述在 Project 中的一致性及独立性。两句都包含 𝔠 = ℵ₂，故 CH 模型可同时作为反例。
@@ -476,6 +480,6 @@ For any ground width h tending to infinity, [conditions](../InfinitaryCombinator
 
 1. Boolean name estimates → a verified interpretation in the chosen extension semantics → value tables with matching lower and upper bounds. 布尔值估计在指定模型接口下需要解释定理。
 2. Relate the Boolean comparison to forcing names for general quotient posets. Countable support preservation requires separate fusion or properness arguments. 仍需接通一般商偏序名称的解释，并另证可数支撑保持。
-3. Sacks iterations and additional preservation results for small invariants in the Miller model remain separate problems. Sacks 迭代及 Miller 模型中小不变量的保持仍需单独证明。
+3. Sacks iterations require a separate preservation proof. Sacks 迭代仍需单独证明保持性。
 4. Multi-dimensional iterations and simultaneous separation require coherent embeddings and support control. Cichoń’s maximum has additional route-specific hypotheses. 多维迭代、同步分离和现代论文的完整压力测试仍待开展。
 5. The reverse tower comparison is reserved for a separate cofinality spectrum development. 𝔭 = 𝔱 的逆向证明与 CSP 留到最后。

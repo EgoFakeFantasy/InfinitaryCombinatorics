@@ -33,7 +33,7 @@ def SplitMoves (ω b F T γ D V H p J N X : M.Domain) : Prop :=
 /-- One splitter for all member rows, all active conditions and all
 requests. At the chosen prefix the splitter must still split the
 infinite reals of the lifted hull. -/
-theorem uniform_split_moves {n} {φ : BinarySchema (n+4)} {ρ : Env M n}
+theorem uniform_split_lift {n} {φ : BinarySchema (n+4)} {ρ : Env M n}
     (hw : M.IsOmega ω) (fam : OmegaSplit_d M ω A)
     (rule : Row_rule_d pairs true ω φ ρ) (pr : Row_pr_rule_d pairs φ ρ)
     (it : Row_iteration_d pairs true ω b φ ρ δ F T)
@@ -45,7 +45,7 @@ theorem uniform_split_moves {n} {φ : BinarySchema (n+4)} {ρ : Env M n}
       M.mem ω N ∧ M.mem F N ∧ M.mem T N ∧ M.mem b N ∧ M.mem p N ∧
       (∀ β, M.mem β N → Row_pil_stage_d pairs F T b N β) ∧
       M.mem X A ∧ (∀ Y, M.mem Y N → InfiniteReal_d M ω Y → Split_d M ω Y X) ∧
-      SplitMoves Z ω b F T γ D V H p J N X := by
+      ∃ w v, Hlift_d M ω δ F T b χ I N w v ∧ SplitMoves Z ω b F T γ D V H p J N X := by
   obtain_dep ⟨t, L, graph, dt⟩ := check_exists_l M Z.1 (check_ind_l M zf) (check_ops_l M zf) b D
   obtain_dep ⟨E₁, s₁, h₁⟩ := add_four Z hw small ω F T D
   obtain_dep ⟨E₂, s₂, h₂⟩ := add_four Z hw s₁ V H p L
@@ -67,7 +67,7 @@ theorem uniform_split_moves {n} {φ : BinarySchema (n+4)} {ρ : Env M n}
   have en := (h₁ N s).1
   have dn := (h₁ N s).2.2.2.2
   obtain_dep ⟨X, xa, splits⟩ := split_hull Z hw fam hull.2.2.2.2.1
-  refine ⟨χ, I, N, X, hull, en, wn, fn, tn, bn, pn, pil, xa, splits, ?_⟩
+  refine ⟨χ, I, N, X, hull, en, wn, fn, tn, bn, pn, pil, xa, splits, w, v, lift, ?_⟩
   intro α B R ha an hb hr m master U gen gm kept q active qn qp k
   have sys := it.1
   have row := sys.stages α B R hb hr
@@ -85,6 +85,24 @@ theorem uniform_split_moves {n} {φ : BinarySchema (n+4)} {ρ : Env M n}
     ⟨(trans_entry_l tr tp hr).2, hull_lookup Z hull sys.relations.2.1 tn an hr⟩
     ⟨wp, wn⟩ ⟨dp, dn⟩ ⟨vp, vn⟩ ⟨hp', hn⟩ ⟨dn, L, t, ln, graph, dt⟩
     rich hp bits active qn qp sch k
+
+theorem uniform_split_moves {n} {φ : BinarySchema (n+4)} {ρ : Env M n}
+    (hw : M.IsOmega ω) (fam : OmegaSplit_d M ω A)
+    (rule : Row_rule_d pairs true ω φ ρ) (pr : Row_pr_rule_d pairs φ ρ)
+    (it : Row_iteration_d pairs true ω b φ ρ δ F T)
+    (hd : Entry_d M γ D F) (hv : Entry_d M γ V T)
+    (bits : Bits M W D V H K) (hp : M.mem p D)
+    (rich : RichRows M ω D V H p) (sch : Miller.Schedule M ω J)
+    {E} (small : M.CardinalLessOrEqual pairs E ω) :
+    ∃ χ I N X, Hsub_d pairs ω χ I N ∧ M.MemberSubset E N ∧
+      M.mem ω N ∧ M.mem F N ∧ M.mem T N ∧ M.mem b N ∧ M.mem p N ∧
+      (∀ β, M.mem β N → Row_pil_stage_d pairs F T b N β) ∧
+      M.mem X A ∧ (∀ Y, M.mem Y N → InfiniteReal_d M ω Y → Split_d M ω Y X) ∧
+      SplitMoves Z ω b F T γ D V H p J N X := by
+  obtain_dep ⟨χ, I, N, X, hull, inc, wn, fn, tn, bn, pn, pil, xa, splits, _, _, _, moves⟩ :=
+    uniform_split_lift Z hw fam rule pr it hd hv bits hp rich sch small
+  exact ⟨χ, I, N, X, hull, inc, wn, fn, tn, bn, pn, pil, xa, splits, moves⟩
+
 end RowQuotient
 
 end InfinitaryCombinatorics.CountableSupport
