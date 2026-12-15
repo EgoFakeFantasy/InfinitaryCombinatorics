@@ -1,0 +1,73 @@
+# Boolean values and Project sentences / 布尔值与对象句子
+
+## Scope / 范围
+
+The ground parameters are an external `B : Type u` with
+`[CompleteBooleanAlgebra B]` and external small index types in `Type u`.
+The hierarchy of all hereditarily small names lives one universe higher.
+Only the hierarchy needs this increase. Values, supports, `GoodAt` and
+its cardinal arithmetic stay in the original universe.
+
+在宿主层上构造 V^(B)。不能把模型内完备性当成对任意外部子族的完备性。
+`Forcing/CountableSupport/MillerDerivations.lean` 中的可数基模型、
+`enum : Nat → M.Domain` 和泛型滤子协议是独立的证明路线。
+内部基数与宿主基数之间没有默认等号。
+
+## Acceptance criteria / 逐项验收
+
+1. Interpret membership, extensional equality, substitution, arbitrary joins
+   and meets for the actual YesMetaZFC syntax. Verify the logical rules
+   of the kernel or transport its existing soundness theorem by a proved
+   truth lemma. Include the expansion of the subset atom.
+2. Check each constructor of `ZF.Axiom` at top, including separation for
+   every unary schema and **collection** for every binary schema with
+   all parameters. Also check the choice-set sentence of `ZFC.Axiom`.
+   Replacement alone does not discharge collection.
+3. For every `T : Project.Theory` and `φ : Project.Sentence`, let
+   `Tφ := fun ψ => ψ = φ ∨ T ψ`. From top values for all T-axioms and
+   a nonzero value b for φ, prove `Project.Consistent Tφ`, definitionally
+   `¬ Logic.FirstOrder.Derives (Project.fo_theory Tφ) [] .falsum`.
+   Soundness below b suffices. For an interval interpretation verify that
+   restriction preserves the required operations before changing algebras.
+   This is a metatheorem in the host with its universe and choice principles.
+4. Compare a shallow estimate on the **same B** with the value of an explicit
+   Project formula under its assignment. A formula with parameters gives
+   no closed consistency claim by itself. A family indexed in the host
+   does not enumerate all internally small families without a separate proof.
+
+以上是验收要求。首个应用取外部指标族，核对“每个候选都被某个响应命中”的公式值。
+`ChainCondition.good_ground` 只处理地模型响应的划分名字。
+`Random.bounding` 的有限截断估计与 `Random.values` 的划分名字取值也有各自的量词范围。
+统一工具链、文件分层与 Filter 记号单独验收，不计入元数学证明。
+
+## Reading order / 阅读顺序
+
+All paths below are relative to [Forcing/Boolean](../InfinitaryCombinatorics/Forcing/Boolean).
+Arrows go from prerequisites to consumers.
+
+```text
+Names ─┬─ Formula ─ Substitution ─┬─ Mixing ─ Point ─ Quotient ─ Truth ─ Soundness ─┐
+       │    │                    │                                                 │
+       └─ Ground ─ Cover ────────┴─ Preservation ───────────────────────────────────┴─ Application
+```
+
+* Start with `Name.eqv`, `Name.mem` and `value`. `subst_le` handles agreement below
+  a condition. `Ground` supplies distinct ground labels. `Cover` evaluates
+  the two-parameter coverage formula without invoking any forcing theorem.
+* `Mixing` uses `Forcing.refine_cover` on the range of a predicate in B.
+  The maximum principle supplies a single witness for each existential.
+  A point need only respect finite Boolean operations. `Point.truth`
+  then transports satisfaction along the quotient, including the subset atom.
+* `sound` applies `FirstOrderSemantics.sound_l` in every point quotient
+  above the condition. `consistent_insert` uses the upstream
+  `Theory.insert φ T` (with equality as its first disjunct).
+* `Point.random_not_satisfies_cover` combines both paths. Under a nonzero
+  finite measure, a strongly unbounded family at ℵ₁ and a strictly smaller
+  family of partition names for ground responses, every point quotient
+  falsifies coverage for the displayed parameters.
+
+按图从左向右读。下支把响应命中的候选编码成带权集，先算出覆盖公式的布尔值，
+再用 `Random.ccc`、`ChainCondition.good_ground` 和 `Good.noCover` 排除覆盖。
+上支利用混合引理取得存在量词的见证，并在商结构中复用原推导核的可靠性。
+两支在 `Application` 汇合。这里的量词遍历整个名字层级，候选集和响应族由赋值指定。
+`consistent_insert` 已处理任意给定理论的逐公理赋顶前提。此模块尚未验证 ZFC 全部公理赋顶。
