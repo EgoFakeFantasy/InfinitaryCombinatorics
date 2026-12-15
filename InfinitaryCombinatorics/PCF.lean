@@ -385,6 +385,13 @@ import InfinitaryCombinatorics.PCF.UniformPeakAvoidance
 import InfinitaryCombinatorics.PCF.PeakMeshReadout
 import InfinitaryCombinatorics.PCF.PeakMeshHorizontal
 import InfinitaryCombinatorics.PCF.PeakMeshExtension
+import InfinitaryCombinatorics.PCF.PeakGridSeparation
+import InfinitaryCombinatorics.PCF.PeakTailGuard
+import InfinitaryCombinatorics.PCF.UniformPeakSeparation
+import InfinitaryCombinatorics.PCF.PeakBandSeparation
+import InfinitaryCombinatorics.PCF.PeakOrthogonalSlices
+import InfinitaryCombinatorics.PCF.PeakTerminalSeparation
+import InfinitaryCombinatorics.PCF.PeakSpectrumColours
 import InfinitaryCombinatorics.PCF.ClubDefectSquare
 import InfinitaryCombinatorics.PCF.TerminalPanel
 import InfinitaryCombinatorics.PCF.TerminalFlatten
