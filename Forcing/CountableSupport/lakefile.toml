@@ -34,7 +34,10 @@ roots = ["SupportBound", "NamedStep", "RealTrace", "Reading", "CountableSupport"
   "SplitHull", "SplitSelectors", "SplitOptions", "SplitColours",
   "SplitAdvance", "UniformSplit", "QuotientSelection", "QuotientStep",
   "SplitMaster", "SplitInvariant", "SplitInterval", "SplitZero",
-  "SplitStart", "SplitThread", "SplitPreservation"]
+  "SplitStart", "SplitThread", "SplitPreservation",
+  "BaseSplice", "BaseLive", "BaseCommit", "BaseInvariant",
+  "BaseRefine", "BaseAdvance", "BaseStart", "BaseThread",
+  "BasePreservation", "AllGenerics", "MillerAllBases", "MillerReapingValues"]
 
 [[require]]
 name = "YesMetaZFC"

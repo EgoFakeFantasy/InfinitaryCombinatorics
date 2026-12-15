@@ -114,6 +114,19 @@ theorem countable_unsplit (hw : M.IsOmega w) {B} (size : M.CardinalLessOrEqual p
 
 end Mathias
 
+/-- A small reaping family alone settles both minima. -/
+theorem small_br (hw : M.IsOmega w) (one : M.IsHartogsNumber pairs k w)
+    {R} (sizeR : M.CardinalLessOrEqual pairs R k) (reap : ReapingFamily M w R) :
+    LeastSize pairs k (UnboundedFamily pairs w) ∧ LeastSize pairs k (ReapingFamily M w) := by
+  have lower := countable_bounds Z hw one
+  have card := one.isCardinal zf pairs
+  refine ⟨⟨card, unbounded_of_reaping Z hw one.1 sizeR reap, ?_⟩,
+    ⟨card, ⟨R, sizeR, reap⟩, fun _ lt _ size => reaping_lower Z hw one.1 lower lt size⟩⟩
+  · intro μ lt A size unb
+    obtain_dep ⟨g, hg, bound⟩ := lower μ A lt size unb.1
+    obtain_dep ⟨f, hf, no⟩ := unb.2 g hg
+    exact no (Strict_d.le (bound f hf))
+
 /-- Simultaneous small values from two families. Neither witness needs to
 be an ultrafilter or a well-ordering of the final continuum. -/
 theorem small_bsr (hw : M.IsOmega w) (one : M.IsHartogsNumber pairs k w)
@@ -121,17 +134,10 @@ theorem small_bsr (hw : M.IsOmega w) (one : M.IsHartogsNumber pairs k w)
     (sizeR : M.CardinalLessOrEqual pairs R k) (reap : ReapingFamily M w R) :
     LeastSize pairs k (UnboundedFamily pairs w) ∧
     LeastSize pairs k (SplittingFamily M w) ∧ LeastSize pairs k (ReapingFamily M w) := by
-  have lower := countable_bounds Z hw one
-  have card := one.isCardinal zf pairs
-  refine ⟨⟨card, unbounded_of_reaping Z hw one.1 sizeR reap, ?_⟩,
-    ⟨card, ⟨S, sizeS, split⟩, ?_⟩,
-    ⟨card, ⟨R, sizeR, reap⟩, fun _ lt _ size => reaping_lower Z hw one.1 lower lt size⟩⟩
-  · intro μ lt A size unb
-    obtain_dep ⟨g, hg, bound⟩ := lower μ A lt size unb.1
-    obtain_dep ⟨f, hf, no⟩ := unb.2 g hg
-    exact no (Strict_d.le (bound f hf))
-  · rintro μ lt A ⟨f, hf⟩
-    obtain_dep ⟨g, hg⟩ := (one.2 μ (one.1.mem lt)).mp lt
-    exact (Mathias.countable_unsplit Z hw (ZF.exists_compositionInjection zf pairs hf hg)).not_splitting
+  obtain ⟨ub, rp⟩ := small_br Z hw one sizeR reap
+  refine ⟨ub, ⟨one.isCardinal zf pairs, ⟨S, sizeS, split⟩, ?_⟩, rp⟩
+  rintro μ lt A ⟨f, hf⟩
+  obtain_dep ⟨g, hg⟩ := (one.2 μ (one.1.mem lt)).mp lt
+  exact (Mathias.countable_unsplit Z hw (ZF.exists_compositionInjection zf pairs hf hg)).not_splitting
 
 end InfinitaryCombinatorics.CountableSupport
