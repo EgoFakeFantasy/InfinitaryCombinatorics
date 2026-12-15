@@ -3853,6 +3853,20 @@ example {ι : Type} (h : #ι = covering category) :
   push Not at bad
   exact bad
 end EDCategoryBound
+section EDDestruction
+open Invariants Forcing Forcing.EDDestruction
+
+example {I : Type} [Nonempty I] :
+    ∃ v : ℕ → ℕ → Random.Product.Algebra I, PartitionName v ∧
+      ∀ F, MaximalED F → misses v F = ⊤ :=
+  random.simultaneous
+
+example (v : ℕ → ℕ → Mathias.Algebra)
+    (h : ∀ F, MaximalED F → #F = edNumber → misses v F = ⊤) :
+    allOld v = ⊤ := by
+  rw [allOld_minimum]
+  exact top_unique (le_iInf fun F => le_iInf fun hF => le_iInf fun e => (h F hF e).ge)
+end EDDestruction
 example (h : R0.splittingNumber ≤ MADTheory.almostDisjointnessNumber) :
     ∃ M, MADTheory.ShelahSaturated M ∧ ¬ MADTheory.CompletelySeparable M := by
   obtain ⟨A, hA, _⟩ := MADTheory.completely_separable_of_s_le_a h
@@ -4249,6 +4263,27 @@ example (ch : (𝔠 : Cardinal.{0}) = ℵ₁) :
       ∃ x : ℕ → Random.Algebra, InfiniteName x ∧ (⨅ a : A, finiteOn x a.val) = ⊤ := by
   obtain ⟨A,mad,strong,_,inf,avoid,_⟩ := strong_random_ch ch
   exact ⟨A,mad,strong,Random.Harmonic.name,inf,avoid⟩
+namespace CheckMadMathiasEDTrees
+
+section MathiasED
+open Forcing Forcing.MadMathias Forcing.EDDestruction SetIdeal
+
+example {F : Filter ℕ} [F.NeBot] (hf : F ≤ Filter.cofinite)
+    (h : (ofFilter F).FinRamsey) :
+    GroundGuess (generators F) ∧ NoDominating (generators F) := by
+  have tests := filter_ed_tests hf
+  have no := tests.2.1.mpr h
+  exact ⟨tests.2.2.mp no,no.noDominating (proper_filter hf)⟩
+
+example {A : Set (Set ℕ)}
+    (bad : ¬ (generatedIdeal A).FinSelective) :
+    ∃ v : ℕ → ℕ → Completion (Poset A Set.univ), PartitionName v ∧ allOld v = ⊤ :=
+  (value_like A).adds_ed bad
+
+end MathiasED
+
+end CheckMadMathiasEDTrees
+
 section MadConstructions
 open MADTheory Invariants
 
@@ -5536,5 +5571,52 @@ example (ch : (𝔠 : Cardinal.{0}) = ℵ₁) :
     ∃ D : Set (Set ℕ), MAD D ∧ SetIdeal.FiniteSquareLike (generatedIdeal D) ∧
       ¬ MADTheory.Tight D :=
   MADTheory.TightGrid.square_not_tight_ch ch
+
+end InfinitaryCombinatorics
+
+namespace InfinitaryCombinatorics
+open Set Cardinal
+open SetIdeal
+example {J : SetIdeal ℕ} (h : J.FinRamsey) : J.PositiveTrees := h.positiveTrees
+
+end InfinitaryCombinatorics
+
+namespace InfinitaryCombinatorics
+open Set Cardinal
+open SetIdeal
+example {J : SetIdeal ℕ} (hj : J.Admissible) (an : MeasureTheory.AnalyticSet J.codes)
+    (h : J.PositiveTrees) : J.FinSelective :=
+  (analytic_finSelective_iff hj an).mpr (h.countable_of_analytic an)
+
+end InfinitaryCombinatorics
+
+namespace InfinitaryCombinatorics
+open Set Cardinal
+open SetIdeal Invariants.Cichon
+example {J : SetIdeal ℕ} (hj : J.Admissible) (an : MeasurableSet J.codes)
+    (h : ¬ J.dual.IsCountablyGenerated) : covering category ≤ cofinality J :=
+  borel_cov_le_cof hj an h
+
+end InfinitaryCombinatorics
+
+namespace InfinitaryCombinatorics
+open Set Cardinal
+open Forcing.MadMathias
+
+example {F : Filter ℕ} [F.NeBot] (free : F ≤ Filter.cofinite)
+    (b : MeasurableSet (filterCodes F)) (h : NoED (generators F)) :
+    ∃ D : Set (Poset (generators F) univ), D.Countable ∧ ∀ p, ∃ q ∈ D, q ≤ p :=
+  (borel_noED_iff_dense free b).mp h
+
+end InfinitaryCombinatorics
+
+namespace InfinitaryCombinatorics
+open Set Cardinal
+open Forcing Forcing.MadMathias
+
+example {F : Filter ℕ} [F.NeBot] (free : F ≤ Filter.cofinite)
+    (b : MeasurableSet (filterCodes F)) (h : NoED (generators F)) :
+    Nonempty (Completion (Poset (generators F) univ) ≃o Completion (Cohen.Poset ℕ)) :=
+  cohen_of_borel_noED free b h
 
 end InfinitaryCombinatorics

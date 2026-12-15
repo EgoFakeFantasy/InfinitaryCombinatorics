@@ -60,6 +60,7 @@ import InfinitaryCombinatorics.Forcing.AnalyticED
 import InfinitaryCombinatorics.Forcing.SacksED
 import InfinitaryCombinatorics.Forcing.MadMillerED
 import InfinitaryCombinatorics.MAD.EDCategory
+import InfinitaryCombinatorics.Forcing.EDDestruction
 import InfinitaryCombinatorics.MAD.Saturation
 import InfinitaryCombinatorics.MAD.FranklinSquare
 import InfinitaryCombinatorics.MAD.SpectrumLimits
@@ -92,6 +93,7 @@ import InfinitaryCombinatorics.Forcing.SacksNoP
 import InfinitaryCombinatorics.Forcing.RandomTrace
 import InfinitaryCombinatorics.MAD.RandomVersusMiller
 import InfinitaryCombinatorics.MAD.StrongHarmonic
+import InfinitaryCombinatorics.Forcing.MadMathiasEDTrees
 import InfinitaryCombinatorics.Forcing.CohenMad
 import InfinitaryCombinatorics.Forcing.CohenPrediction
 import InfinitaryCombinatorics.Forcing.CohenRelative
@@ -238,6 +240,11 @@ import InfinitaryCombinatorics.Forcing.MadDominating
 import InfinitaryCombinatorics.MAD.AnalyticRows
 import InfinitaryCombinatorics.MAD.TightGrid
 import InfinitaryCombinatorics.MAD.SquareNotTight
+import InfinitaryCombinatorics.MAD.AnalyticCodingTree
+import InfinitaryCombinatorics.MAD.AnalyticPositiveTrees
+import InfinitaryCombinatorics.MAD.AnalyticCofinality
+import InfinitaryCombinatorics.Forcing.MadMathiasAnalytic
+import InfinitaryCombinatorics.Forcing.MadMathiasCohen
 import InfinitaryCombinatorics.Partitions.Ramsey
 import InfinitaryCombinatorics.Partitions.Normal
 import InfinitaryCombinatorics.Partitions.Bounds

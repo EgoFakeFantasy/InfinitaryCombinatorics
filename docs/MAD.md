@@ -436,6 +436,11 @@ Boolean 覆盖不必是逐点覆盖；每一层漏掉的点单独证为至多可
 - [EDCategory](../InfinitaryCombinatorics/MAD/EDCategory.lean) 证明 [Raghavan 定理 18、20](https://dilip-raghavan.github.io/Papers/svmadfund.pdf#page=11)：以真实 Cantor 空间的第一范畴理想为准，|ι| < cov(𝓜) 当且仅当任意 ι 族全函数有一个同时无穷命中的函数；换成无限定义域的部分函数，或每行恰有 2ⁿ 个候选值的宽障栅，结论不变。有限包挑选和移动窗口分块参见 [Bartoszyński §4](https://arxiv.org/pdf/math/9910015#page=14)。
 - 关系系统里相应的是 `Relational.dominating ED`，不是极大 ED 族的最小势 `edNumber`。障栅如果只要求宽度上界，空行就足以破坏无穷命中结论。
 
+### 极大 ED 族的统一破坏
+
+- [EDDestruction](../InfinitaryCombinatorics/Forcing/EDDestruction.lean) 将 [Raghavan §5，第 14 页](https://dilip-raghavan.github.io/Papers/svmadfund.pdf#page=14) 的共同障碍写成布尔值等式。一个固定名字与所有旧函数最终不同，等价于它对任一固定可实现大小的**全部**旧极大 ED 族均如此。可只测最小大小 edNumber；证明是对整族逐坐标换位。每族各取不同的名字不包含在这个等价中。
+- 非空指标的随机乘积、经典 Mathias 力迫、Hechler 以及标准最终不同力迫都给出顶元上的同一个名字，统一破坏所有旧极大 ED 族。经典 Mathias 用任意无穷储备，不等同于固定滤子上的 Mathias–Prikry。这里讨论函数图像，不是对 ω 上一般 MAD 族的否定。
+
 ### 饱和与代表元
 
 - [Saturation](../InfinitaryCombinatorics/MAD/Saturation.lean) 对应 [Shelah，Sh:935 定义 0.3(4)](https://arxiv.org/pdf/0904.0816#page=2)。`ShelahSaturated` 要求每个正集模有限包含一个成员，等价于模有限包含连续统多个成员。证明在给定正集内抽出连续统多个两两几乎不交的正集：第 k 列只在前 k+1 个迹中各取一点。
@@ -705,6 +710,10 @@ Boolean 覆盖不必是逐点覆盖；每一层漏掉的点单独证为至多可
 `MADTheory.strong_extension_inside` 在 𝔟 = 𝔠 下保留给定高 P 理想中大小小于 𝔠 的无限 AD 族，在同一理想中扩张为强紧且完全可分的 MAD 族。先用强检验的稀疏化引理再取 P 上界，不能逐行任意稀疏化。
 `Forcing.Random.Harmonic.name` 从库中已有概率律的公平行读取二进前缀。在第 n 个倍增区间中选中 k 的概率不超过 2/(k+1)，故对每个原有调和可和集分别应用第一 Borel–Cantelli 引理。`MADTheory.strong_random_ch` 给出原命题的 CH 特例，包含顶真值破坏与真 Fσ 理想包络，不含迭代结论。
 
+### Mathias–Prikry 力迫与最终相异实数
+
+[Chodounský–Guzmán–Hrušák 定理 19–20](https://arxiv.org/pdf/1501.02400#page=8)。对每个恰当自由滤子，不添加最终相异实数等价于有限集提升的 [⁺-选择性](../InfinitaryCombinatorics/MAD/FinSelective.lean)，也等价于提升的 [⁺-Ramsey 性](../InfinitaryCombinatorics/MAD/FinRamsey.lean)。要求所选块构成的族本身为正，并非只要其并为正。每个名字可用[一个地模实数](../InfinitaryCombinatorics/Forcing/MadMathiasGuess.lean) 在顶真值上无限次猜中；[失败时](../InfinitaryCombinatorics/Forcing/MadMathiasED.lean) 得到顶真值破坏名。定理 20 的[布尔名形式](../InfinitaryCombinatorics/Forcing/MadMathiasEDTrees.lean) 也导出原滤子的 ⁺-Ramsey 性，没有假造一对传递模型。
+
 ### 非空闭集的 Vietoris 超空间
 
 - [Vietoris](../InfinitaryCombinatorics/MAD/Vietoris.lean) → [PsiBlocks](../InfinitaryCombinatorics/MAD/PsiBlocks.lean) → [VietorisTrace](../InfinitaryCombinatorics/MAD/VietorisTrace.lean) → [VietorisDiagonal](../InfinitaryCombinatorics/MAD/VietorisDiagonal.lean)。`Exp X` 采用 mathlib 幂集 Vietoris 拓扑诱导的子空间拓扑，对象为全部非空闭集，不限紧集。`Pseudocompact` 要求每个连续实函数有界。
@@ -841,6 +850,12 @@ Chodounský–Guzmán 定义 5、定理 6(3)：在同一布尔条件下，毁掉
 [AnalyticRows](../InfinitaryCombinatorics/MAD/AnalyticRows.lean) → [TightGrid](../InfinitaryCombinatorics/MAD/TightGrid.lean) → [SquareNotTight](../InfinitaryCombinatorics/MAD/SquareNotTight.lean)
 
 在 CH 下，从任意自由超滤给出的行支撑限制出发，构造同一个对所有解析理想满足 fin×fin-like 判据、弱紧却不紧的 MAD 族。保存每一行的正性；生成理想的每个成员都完全遗漏某一行。不声称所得族具有定义性。
+
+### MadMathiasCohen
+
+[AnalyticCodingTree](../InfinitaryCombinatorics/MAD/AnalyticCodingTree.lean) → [AnalyticPositiveTrees](../InfinitaryCombinatorics/MAD/AnalyticPositiveTrees.lean) → [AnalyticCofinality](../InfinitaryCombinatorics/MAD/AnalyticCofinality.lean) → [MadMathiasAnalytic](../InfinitaryCombinatorics/Forcing/MadMathiasAnalytic.lean) → [MadMathiasCohen](../InfinitaryCombinatorics/Forcing/MadMathiasCohen.lean)
+
+对编码为解析集的真自由滤子，Mathias–Prikry 不添最终不同实数当且仅当可数生成；此时给出实际布尔完备化与 Cohen 完备化的序同构。另证不可数生成的相应理想有 cov(𝓜) 共尾数下界。不可数生成时同一个名字可同时破坏所有旧 MED 族。
 
 ## English
 
@@ -1300,6 +1315,11 @@ The proof follows [Schrittesser, §§2–3](https://arxiv.org/pdf/1703.01806#pag
 - [EDCategory](../InfinitaryCombinatorics/MAD/EDCategory.lean) proves [Raghavan, Theorems 18 and 20](https://dilip-raghavan.github.io/Papers/svmadfund.pdf#page=11) for the actual meagre ideal on Cantor space. An arbitrary ι-indexed family can be met infinitely often by a single function exactly when |ι| < cov(𝓜), equivalently for total functions, partial functions with infinite domains, or wide slaloms of width **exactly** 2ⁿ. For finite packets and interval selection see [Bartoszyński, §4](https://arxiv.org/pdf/math/9910015#page=14).
 - This identifies `Relational.dominating ED`, not the least size `edNumber` of a maximal ED family. A mere upper bound on widths would allow empty rows.
 
+### Uniform destruction of maximal ED families
+
+- [EDDestruction](../InfinitaryCombinatorics/Forcing/EDDestruction.lean) gives a Boolean version of the common obstruction in [Raghavan §5, p. 14](https://dilip-raghavan.github.io/Papers/svmadfund.pdf#page=14). For a fixed name, eventual difference from all old functions is equivalent to missing **every** old maximal ED family of any one realized size. It suffices to test the minimum size edNumber by applying coordinatewise transpositions to a whole family. The equivalence does not allow a different name for each family.
+- Nonempty random products, classical Mathias, Hechler and standard eventually different forcing each have a single top-condition witness destroying all old maximal ED families. Classical Mathias allows arbitrary infinite reservoirs, unlike Mathias–Prikry over a fixed filter. These conclusions concern graphs of functions, not arbitrary MAD families on the naturals.
+
 ### Saturation and representatives
 
 - [Saturation](../InfinitaryCombinatorics/MAD/Saturation.lean) formalizes [Shelah, Sh:935, Definition 0.3(4)](https://arxiv.org/pdf/0904.0816#page=2). For `ShelahSaturated`, each positive set almost contains a member, equivalently continuum many. Inside any positive set of a MAD ideal we produce a continuum-sized antichain of positive sets modulo finite: column k takes one fresh point from each of the first k+1 traces.
@@ -1617,6 +1637,10 @@ Use the front construction for the positive-reservoir order, not the dual filter
 `MADTheory.strong_extension_inside` uses 𝔟 = 𝔠 and preserves any given infinite AD seed of size below 𝔠 inside a tall P-ideal. It yields strong tightness and complete separability of the same family. Thin the test rows first; arbitrary individual thinnings need not be strong tests.
 `Forcing.Random.Harmonic.name` uses the fair row of the library law. For k in the nth dyadic interval its membership probability is at most 2/(k+1). First Borel–Cantelli then applies to each old harmonically summable set. `MADTheory.strong_random_ch` exhibits the CH instance, including destruction with Boolean value top and a proper Fσ envelope. No iteration conclusion.
 
+### Mathias–Prikry forcing and eventually different reals
+
+[Chodounský–Guzmán–Hrušák, Theorems 19–20](https://arxiv.org/pdf/1501.02400#page=8). For every proper free filter, adding no eventually different real is equivalent to [⁺-selectivity](../InfinitaryCombinatorics/MAD/FinSelective.lean) and to the [⁺-Ramsey property](../InfinitaryCombinatorics/MAD/FinRamsey.lean) of the finite-block lift. The family of selected blocks itself must be positive, not merely its union. A [single old real](../InfinitaryCombinatorics/Forcing/MadMathiasGuess.lean) guesses each given name infinitely often at full Boolean value; failure yields a [top-valued destruction name](../InfinitaryCombinatorics/Forcing/MadMathiasED.lean). The [Boolean-name form of Theorem 20](../InfinitaryCombinatorics/Forcing/MadMathiasEDTrees.lean) also recovers the ⁺-Ramsey conclusion for the original filter, without constructing a pair of transitive models.
+
 ### Vietoris hyperspaces of nonempty closed sets
 
 - [Vietoris](../InfinitaryCombinatorics/MAD/Vietoris.lean) → [PsiBlocks](../InfinitaryCombinatorics/MAD/PsiBlocks.lean) → [VietorisTrace](../InfinitaryCombinatorics/MAD/VietorisTrace.lean) → [VietorisDiagonal](../InfinitaryCombinatorics/MAD/VietorisDiagonal.lean). `Exp X` inherits mathlib's Vietoris topology on the powerset and contains **all nonempty closed sets**, not only compact sets. `Pseudocompact` means that every continuous real-valued function is bounded.
@@ -1755,6 +1779,12 @@ Use the front construction for the positive-reservoir order, not the dual filter
 [AnalyticRows](../InfinitaryCombinatorics/MAD/AnalyticRows.lean) → [TightGrid](../InfinitaryCombinatorics/MAD/TightGrid.lean) → [SquareNotTight](../InfinitaryCombinatorics/MAD/SquareNotTight.lean)
 
 [Brendle–Guzmán–Hrušák–Raghavan, comment after Lemma 24 and Proposition 51](https://arxiv.org/pdf/2206.14936#page=17). The same MAD under CH is fin×fin-like against **all analytic ideals**, weakly tight, and not tight. Keep a grid of positive rows and any prescribed free ultrafilter on row indices. Even the entire row projection of each generated ideal member lies in the dual ideal, so it misses some row altogether. The prescribed support restriction survives the recursion: in an admissible analytic weak P-ideal take a countable escape, then use the two alternating phases on a Ramsey set. The anti-tightness witness and the analytic enumeration use the same family. The construction does not assert definability of the output. A consumer excludes SS and analytic P-ideal envelopes together.
+
+### Identify the Boolean Cohen completion of analytic Mathias filters adding no ED real
+
+[AnalyticCodingTree](../InfinitaryCombinatorics/MAD/AnalyticCodingTree.lean) → [AnalyticPositiveTrees](../InfinitaryCombinatorics/MAD/AnalyticPositiveTrees.lean) → [AnalyticCofinality](../InfinitaryCombinatorics/MAD/AnalyticCofinality.lean) → [MadMathiasAnalytic](../InfinitaryCombinatorics/Forcing/MadMathiasAnalytic.lean) → [MadMathiasCohen](../InfinitaryCombinatorics/Forcing/MadMathiasCohen.lean)
+
+[CGH, Proposition 21 and Corollaries 22–23](https://arxiv.org/pdf/1501.02400#page=9). Use the closed core of a Baire parametrization to obtain the original positive-tree criterion for analytic ideals. The Cantor codes in the filter statement are positive codes; they are related to ideal codes by the continuous flip. For any proper free filter with analytic codes, adding no eventually different real is equivalent to countable generation; in this case we construct an order isomorphism of the actual Boolean completion with that of finite partial maps ℕ ⇀ ℕ. This proves more than countable density. A separate ground-universe selection argument yields cov(ℳ) ≤ cof(J) for analytic admissible ideals not countably generated. Includes the published Borel specializations, without forcing iterations or an appeal to determinacy. On the non-countably generated side the very same Boolean algebra also has one partition name eventually different from all old functions, simultaneously destroying all old MED families.
 
 ## 参考文献 · References
 
