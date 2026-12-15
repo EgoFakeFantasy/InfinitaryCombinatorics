@@ -770,6 +770,18 @@ Boolean 覆盖不必是逐点覆盖；每一层漏掉的点单独证为至多可
 
 [BGHR §4.3 定义 41 后的比较](https://arxiv.org/pdf/2206.14936#page=14)。把收敛有理数列生成的理想 `conv` 单射归约到 Sacks 的无穷次命中迹；任给反向候选映射，取有互异极限的有理数列，先逐行再逐行号取子列，使二进制标签只有可数条无限命中分支，而其原像不在 `conv` 中。由此同一个单次 Sacks 保持的 MAD 是 conv-MAD。这里不声称反向蕴含或强迫迭代。
 
+### PartitionMADDiagonal
+
+[TransversalBlocker](../InfinitaryCombinatorics/MAD/TransversalBlocker.lean) → [DirectedPartition](../InfinitaryCombinatorics/MAD/DirectedPartition.lean) → [PartitionMAD](../InfinitaryCombinatorics/Forcing/PartitionMAD.lean) → [PartitionMADIdeal](../InfinitaryCombinatorics/Forcing/PartitionMADIdeal.lean) → [PartitionMADPromise](../InfinitaryCombinatorics/Forcing/PartitionMADPromise.lean) → [PartitionMADAtom](../InfinitaryCombinatorics/Forcing/PartitionMADAtom.lean) → [PartitionMADDiagonal](../InfinitaryCombinatorics/Forcing/PartitionMADDiagonal.lean)
+
+给出带两类承诺的可数闭分割偏序。在含可数无限 AD 种子的锥上，泛并为 MAD。用可变布尔理想表而非固定旧理想：任一包含该族的 Canjar 理想名没有可数不交正集列；每个正集可局部加强到其正原子。复用相对 Mathias 阶段，同一原子上的超滤被第二步泛集对角化，并排除 Hurewicz 扩张。这是偏序上的局部布尔值结论，而非地模无条件存在性。
+
+### PartitionMADCohen
+
+[PartitionMADWeak](../InfinitaryCombinatorics/Forcing/PartitionMADWeak.lean) → [PartitionMADCohen](../InfinitaryCombinatorics/Forcing/PartitionMADCohen.lean)
+
+延续同一个分割泛 MAD，精确读出带有限余项的生成理想，证明每一正限制上都非弱紧。通过不交正行树和 Cohen 名字转移，在原偏序与单个 Cohen 实数的乘积中得到毁灭。结论限于这一特定构造。
+
 ## English
 
 Import `InfinitaryCombinatorics` and open `InfinitaryCombinatorics.MADTheory`. See [Examples](../Examples.lean). MAD families are infinite here. A positive set lies outside the generated ideal I(A). Complete separability requires literal containment of a member.
@@ -1611,6 +1623,18 @@ Use the front construction for the positive-reservoir order, not the dual filter
 [ConvLabels](../InfinitaryCombinatorics/MAD/ConvLabels.lean) → [ConvTrace](../InfinitaryCombinatorics/MAD/ConvTrace.lean)
 
 [Brendle–Guzmán–Hrušák–Raghavan, §4.3 following Definition 41](https://arxiv.org/pdf/2206.14936#page=14). Embed Cantor space continuously into a proper closed subinterval. Assign rational labels whose values along every branch tend to its image. Only the finite exceptional limits and the countably many rational values can occur on a branch visiting a small set infinitely often. The existing Sacks injectivization turns this into an injective, hence Katětov–Blass, reduction. Conversely, for **every** proposed reverse map, thin rational rows at distinct limits. Thin the rows once more so their labels near the row limits approximate a common branch. Infinite visitors are confined to those countably many limits, whereas the preimage is conv-positive. This gives strictness and the same-family consequence for one Sacks forcing. No converse, generic-MAD construction or iteration is claimed.
+
+### Construct the partition-generic MAD obstruction to Hurewicz extensions
+
+[TransversalBlocker](../InfinitaryCombinatorics/MAD/TransversalBlocker.lean) → [DirectedPartition](../InfinitaryCombinatorics/MAD/DirectedPartition.lean) → [PartitionMAD](../InfinitaryCombinatorics/Forcing/PartitionMAD.lean) → [PartitionMADIdeal](../InfinitaryCombinatorics/Forcing/PartitionMADIdeal.lean) → [PartitionMADPromise](../InfinitaryCombinatorics/Forcing/PartitionMADPromise.lean) → [PartitionMADAtom](../InfinitaryCombinatorics/Forcing/PartitionMADAtom.lean) → [PartitionMADDiagonal](../InfinitaryCombinatorics/Forcing/PartitionMADDiagonal.lean)
+
+[Brendle–Guzmán–Hrušák–Raghavan §6, Definitions 75–76, Lemmas 77–79, Proposition 80, Theorem 81](https://arxiv.org/pdf/2206.14936#page=25). Formalize the countably closed order with both kinds of promises. The generic union is AD and maximal against all subset names. Infinitude, required for a MAD in this library, holds on any cone containing a prescribed countably infinite AD seed; the larger order also admits finite covers. Use an arbitrary Boolean ideal table, not a fixed old ideal. Every Canjar ideal name extending this family admits no countable disjoint sequence of positives. Below every positive X one can strengthen to a condition with a positive atom Y ⊆ X. Its dual trace U(b)=J(Y∖b) is a free ultrafilter; reuse RelativeMathias.Stage and show the same trace of the second generic real diagonalizes this U. Hurewicz is excluded directly via positive disjoint rows. These are local Boolean conclusions; no unconditional ground-universe existence, consistency strength, or general forcing implementation is claimed. Cohen destruction is separate.
+
+### Destroy the same partition-generic MAD by one Cohen real
+
+[PartitionMADWeak](../InfinitaryCombinatorics/Forcing/PartitionMADWeak.lean) → [PartitionMADCohen](../InfinitaryCombinatorics/Forcing/PartitionMADCohen.lean)
+
+[Brendle–Guzmán–Hrušák–Raghavan, Proposition 82](https://arxiv.org/pdf/2206.14936#page=28). Identify the generated Boolean ideal exactly, with finite remainders, and prove that its weak tightness fails below every positive restriction. Build one tree of disjoint bad positive rows by fusion. Reuse the existing Cohen name transfer to obtain, below every condition with an infinite seed, destruction in the product of the original order with a single Cohen forcing. The Boolean existential permits different witnesses on different first-coordinate pieces. Not an assertion that every generic MAD or every MAD failing weak tightness is Cohen-destructible.
 
 ## 参考文献 · References
 
