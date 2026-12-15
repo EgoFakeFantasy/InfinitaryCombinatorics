@@ -3375,6 +3375,29 @@ example (h : GuardedEdge k B R i τ q G l Z)
 
 end GuardedTerminalLiftExample
 
+section TerminalFloorDichotomyExample
+open PCF PcfProject
+universe w
+variable {δ μ τ : Cardinal.{w}} {k : Point δ → Cardinal.{w}}
+  {B : Cardinal.{w} → Set (Point δ × ℕ)} {R : Set (Point δ)} {i : Point δ}
+  {d : ℕ} {G : ℕ → Set (Point δ)}
+
+/-- The fixed floor carries a mixed value strictly above every late pure section. -/
+example (h : FixedFloorEdge k μ B R d) (hR : IsClub R) :
+    ∃ i ∈ R, ∃ τ < μ, OnSupport (rowArray k) (addressSlab k B R i d) τ ∧
+      ∃ a ≥ d, ∃ W : Point δ × ℕ → PcfProject.Ideal (Point δ), StrictSections k W τ a := by
+  obtain ⟨j,hj,_,σ,_,ht,hs,_,_,_,he,a,ha,hv⟩ := h R Subset.rfl hR
+  obtain ⟨W,hW⟩ := he.witnesses
+  exact ⟨j,hj,σ,ht.below,hs,a,ha,W,hv W hW⟩
+
+/-- The other branch allows deleting all late addresses with any bounded-floor alternative. -/
+example (h : AllSlabsLow k B R i τ)
+    (hp : FiniteRowPacket k (R ∩ Iio i) τ G) (S : Set ℕ) (hs : IsCofinal S) :
+    ∀ d, OnSupport (rowArray k) (packetIndex G S \ addressSlab k B R i d) τ :=
+  h.delete (hp.2.2.2 _ hs)
+
+end TerminalFloorDichotomyExample
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w
