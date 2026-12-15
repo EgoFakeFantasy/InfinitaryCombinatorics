@@ -1516,6 +1516,13 @@ cof([μ]^{≤θ}, ⊆)≤L。这里不将逐个小支撑的谱界误充为全体
 - [充分条件](../InfinitaryCombinatorics/PCF/SpectralRelayFrontier.lean)：每个 |Fμ| > μ 的严格聚点上，要求 |Aμ| ≤ μ；若 Aμ 还在更高的奇异 ℵ 不动点 χ 下方共尾，则要求 |Fμ| ≤ χ。可同时处理任意多个这样的聚点，结论使用同一族生成元，内外指标都遍历完整原谱。
 - [联合障碍](../InfinitaryCombinatorics/PCF/SpectralRelayJump.lean)：只给定原积的正则性与渐进性，若全谱嵌套失败，存在一个 |Fμ| > μ 的聚点，或 |Aμ| > μ，或 Aμ 本身组成一个宽度 ≤ μ 的渐进积，在严格更高的奇异 ℵ 不动点 χ 上有超过 χ 个**同一批**秩，它们在原积首次出现于 μ，在此第二积首次出现于 χ。此归约不排除这两个分支，未得无条件全谱嵌套。
 
+## 全谱嵌套：严格降秩路径与闭核
+
+- [下降关系](../InfinitaryCombinatorics/PCF/SpectralRoute.lean)要求：在标签 ν 的每个实际支撑上，要么能直接找到值为 ν 的坐标，要么有一条通向较小标签的边，终点也出现在同一支撑上。只对**直接**入边计数。[选边](../InfinitaryCombinatorics/PCF/SpectralRouteHistory.lean)后，用[第一次离开测试的边](../InfinitaryCombinatorics/PCF/SpectralRouteSplit.lean)做[阈值归纳](../InfinitaryCombinatorics/PCF/SpectralRouteBudget.lean)，同时控制所有有限路径，不要求路径长度有共同的自然数上界或理想可数完备。
+- [RemoteLevel a χ ν](../InfinitaryCombinatorics/PCF/SpectralRemote.lean)：ν 在某个不含值为 ν 的坐标的支撑上出现，且是该支撑上唯一严格大于 χ 的谱值。χ 对满足此要求的**所有支撑**取最小，不是首现的数值前缀。若完整原谱在每个正则基数下方均不共尾，且每个实际谱由下共尾逼近的奇异 ℵ 不动点 χ 上这样的 ν 至多 χ 个，就有[同一全谱嵌套族](../InfinitaryCombinatorics/PCF/SpectralRemoteSystem.lean)。不限制这些 χ 的个数。[失败时的宽度与伪幂跳跃](../InfinitaryCombinatorics/PCF/SpectralRemoteJump.lean)在同一个 χ 上。
+- [TraceCore](../InfinitaryCombinatorics/PCF/SpectralTraceCore.lean) 用同一 δ 表示整个首现批次 Fμ。δ 为奇异基数，cf δ ≤ |I| < δ ≤ μ，满足 `EventuallyGammaClosed δ (Order.succ #I) ℵ₀`，每个首现秩均有 Γ(δ,(cf δ)⁺,cf δ) 表示。[若嵌套失败](../InfinitaryCombinatorics/PCF/SpectralCoreJump.lean)，有一个原坐标由下共尾逼近的奇异 ℵ 不动点 μ，满足 |Fμ| > μ；且对每个 ξ < μ，存在 ξ < δ ≤ μ 的这样的闭核，δ 也是 ℵ 不动点，ppΓ(δ,(cf δ)⁺,cf δ) ≥ ℵ_{ord μ + ord(μ⁺)}。δ 可以等于 μ。
+- [两个独立的充分条件](../InfinitaryCombinatorics/PCF/SpectralCofinalSystem.lean)：对每个上述类型的原坐标聚点 μ，在某个尾段 ξ < δ ≤ μ 内，检验所有满足上述大小、共尾度和最终闭性要求的奇异 ℵ 不动点 δ。其一，要求此窄宽度、共尾度完备的 ppΓ 严格低于上述跳跃界；其二，对每个大于 μ 的正则极限基数 θ 只要求其低于 θ（ξ 可依赖 θ），另需前述 RemoteLevel 计数界。第二条按[首现批次反映](../InfinitaryCombinatorics/PCF/SpectralCoreSeparation.lean)得到分离。两条都只推出有条件的全谱结论，未移除所有额外假设。
+
 ## 全谱嵌套：有限分配与共同支撑
 
 - 每个标签可在有限多个测试中免计。先把这些测试换成不分裂的生成元，再把该标签的生成元[限制](../InfinitaryCombinatorics/PCF/SpectralFiniteClipping.lean)到所有实际支撑它的指定测试内。于是各测试的[外部过载](../InfinitaryCombinatorics/PCF/SpectralTestCredits.lean)不计入这些行。[有限分配准则](../InfinitaryCombinatorics/PCF/SpectralFiniteCredits.lean)保留正则点处分离与共同轻负载清单，不要求单个测试免计的标签有限。

@@ -2758,6 +2758,35 @@ example (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i)
     ∃ μ, WideTrace a μ ∧ (lift.{w+1} μ < #{ν // FirstAtom a μ ν} ∨ JointTraceJump a μ) :=
   spectral_joint_jump hr hp (fun h => bad h.2)
 
+/-- The incidence count is on least isolation levels, not on all
+labels at or above a given cardinal. -/
+example (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i)
+    (sep : RankBound {ν | Possible a ν})
+    (width : ∀ μ ∈ FixedFrontier a, #{ν // RemoteLevel a μ ν} ≤ lift.{w+1} μ) :
+    ∃ C, SpectralSystem a (fun x : {ν // Possible a ν} => x.val) C :=
+  spectral_of_remote_levels hr hp sep width
+
+/-- The smaller closed base δ may vary with ξ; it represents the
+whole first cohort at μ with the same completeness cf δ. -/
+example (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i)
+    (bad : ¬HasSpectralSystem a) :
+    ∃ μ, FactorLimit a μ ∧ μ.IsSingular ∧ ℵ_ μ.ord = μ ∧
+      lift.{w+1} μ < #{ν // FirstTrace a μ ν} ∧
+      ∀ ξ < μ, ∃ δ, ξ < δ ∧ TraceCore a μ δ ∧ ℵ_ δ.ord = δ ∧
+        ℵ_ (μ.ord + (Order.succ μ).ord) ≤
+          ppGammaStrict δ (Order.succ δ.ord.cof) δ.ord.cof :=
+  spectral_core_jump hr hp bad
+
+/-- This separate sufficient criterion assumes no global rank bound. -/
+example (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i)
+    (small : ∀ μ, FactorLimit a μ → ℵ_ μ.ord = μ →
+      ∃ ξ < μ, ∀ δ, ξ < δ → δ ≤ μ → δ.IsSingular → ℵ_ δ.ord = δ →
+        #I < δ → δ.ord.cof ≤ #I → EventuallyGammaClosed δ (Order.succ #I) ℵ₀ →
+          ppGammaStrict δ (Order.succ δ.ord.cof) δ.ord.cof <
+            ℵ_ (μ.ord + (Order.succ μ).ord)) :
+    ∃ C, SpectralSystem a (fun x : {ν // Possible a ν} => x.val) C :=
+  spectral_of_closed_cores hr hp small
+
 end SpectralIncidenceExample
 
 section SpectralPastingExample
