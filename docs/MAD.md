@@ -524,6 +524,29 @@ Boolean 覆盖不必是逐点覆盖；每一层漏掉的点单独证为至多可
   将此结论应用于 [Guzmán，命题 31、34](https://arxiv.org/pdf/1810.08763#page=16)
   的两个 CH 见证，不断言所有非 ⁺-Ramsey、Laflamme 或弱紧 MAD 都会这样。
 
+#### 受界力迫下同一 MAD 的保持与 ⁺-Ramsey 分离
+
+- [Guzmán，命题 36 及引理 35 的构造](https://arxiv.org/pdf/1810.08763#page=19)。
+  [MadBounding](../InfinitaryCombinatorics/Forcing/MadBounding.lean) 从
+  ω^ω-受界性推出同一加强条件下的有限块捕捉。要求每个旧成员包含与其无限相交的
+  整条路径，不要求它是树。[MadBoundingFans](../InfinitaryCombinatorics/Forcing/MadBoundingFans.lean)
+  处理有终端活节点的名字，以及能任意深地靠近旧成员的名字。
+- [MadBoundingTree](../InfinitaryCombinatorics/Forcing/MadBoundingTree.lean)
+  同时控制所有节点的后继界与每个旧成员的截断高度，构造地模中可能活跃的有限分支核。
+  [MadBoundingCapture](../InfinitaryCombinatorics/Forcing/MadBoundingCapture.lean)
+  从中得到一个新成员，它与可数阶段的族正交，仍满足路径不变量，且可与指定名字无限交。
+  这是命题 36 所需的加强条件版本，不声称每一步都原样产生引理 35 的树。
+- [MadBoundingFamily](../InfinitaryCombinatorics/Forcing/MadBoundingFamily.lean)
+  用 proper 性为名字找局部读法，不把完备代数的大小当作原偏序的大小。
+  CH 下对任意非空、至多连续统多项的清单，每项为大小至多连续统的非空 proper、
+  ω^ω-受界偏序，同一个不具有 ⁺-Ramsey 性的 MAD 在每项单独作用后仍极大。
+  [MadBoundingCriterion](../InfinitaryCombinatorics/Forcing/MadBoundingCriterion.lean)
+  再用 Guzmán 命题 12 与既有 Miller 迹判据推出逆向：任一非 ⁺-Ramsey MAD
+  在某个完备布尔代数下仍极大，就能推出这个代数 ω^ω-受界。此方向不需要 CH
+  或 proper 性。上述带前提的单项与清单形式因此都是等价。
+  [MadBoundingPair](../InfinitaryCombinatorics/Forcing/MadBoundingPair.lean)
+  对真实 Sacks 及随机实数偏序取得同一见证，不推断二者的乘积或迭代。
+
 ### 函数、谱与拓扑
 
 - [van Douwen 族](../InfinitaryCombinatorics/MAD/VanDouwen.lean) 在无额外基数假设下构造大小为 𝔠 的两两最终不同函数族。用未使用的函数作为储备，每步处理一个无穷定义域上的部分函数。[Graphs](../InfinitaryCombinatorics/MAD/Graphs.lean) 给出真正的子类型定义域表述，并证明加入竖列后函数图像构成 MAD 当且仅当原族满足 van Douwen 条件。
@@ -1139,6 +1162,35 @@ The proof follows [Schrittesser, §§2–3](https://arxiv.org/pdf/1703.01806#pag
   gives the two CH instances from [Guzmán, Propositions 31 and 34](https://arxiv.org/pdf/1810.08763#page=16).
   No general implication from failure of ⁺-Ramsey, the Laflamme property
   or weak tightness alone is asserted.
+
+#### Bounding forcings and failure of ⁺-Ramsey
+
+- [Guzmán, Proposition 36 and the construction of Lemma 35](https://arxiv.org/pdf/1810.08763#page=19).
+  [MadBounding](../InfinitaryCombinatorics/Forcing/MadBounding.lean)
+  captures countably many hits by finite blocks below a common strengthening.
+  Every old member must contain each ray it meets infinitely; it need not
+  be a tree. [MadBoundingFans](../InfinitaryCombinatorics/Forcing/MadBoundingFans.lean)
+  handles a terminal live node or recurrence arbitrarily far along an old member.
+- [MadBoundingTree](../InfinitaryCombinatorics/Forcing/MadBoundingTree.lean)
+  bounds children for all addresses and cutoffs for all old members,
+  producing a finitely branching ground core of possible live addresses.
+  [MadBoundingCapture](../InfinitaryCombinatorics/Forcing/MadBoundingCapture.lean)
+  gives one new orthogonal member satisfying the ray invariant and
+  meeting the specified name infinitely on a positive condition. This
+  supplies Proposition 36 without asserting the exact tree output of Lemma 35.
+- [MadBoundingFamily](../InfinitaryCombinatorics/Forcing/MadBoundingFamily.lean)
+  uses properness to count local readings, not all names in the completion.
+  Under CH, one MAD which is not ⁺-Ramsey survives every individual test
+  on any nonempty list of at most continuum many nonempty proper
+  ω^ω-bounding orders of size at most continuum.
+  [MadBoundingCriterion](../InfinitaryCombinatorics/Forcing/MadBoundingCriterion.lean)
+  adds the converse via Guzmán's Proposition 12 and the existing Miller
+  trace test. Survival of any non-⁺-Ramsey MAD entails bounding without
+  CH or properness. Under the given hypotheses both the single-order
+  and the simultaneous versions are therefore equivalences.
+  [MadBoundingPair](../InfinitaryCombinatorics/Forcing/MadBoundingPair.lean)
+  applies this to Sacks and random forcing with the same witness,
+  not to their product or iteration.
 
 ### Functions, spectrum and topology
 

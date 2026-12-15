@@ -4100,6 +4100,13 @@ example :
       ∀ (B : Type) [CompleteBooleanAlgebra B] (p : B),
         Sacks.Destroys (generatedIdeal A) p ↔ BranchCodes.AddsReal p :=
   BranchCodes.zfc
+
+open MADTheory Forcing in
+example (ch : (𝔠 : Cardinal.{0}) = ℵ₁) :
+    ∃ A, MAD A ∧ ¬ MADTheory.PlusRamsey A ∧
+      Forcing.MadBounding.Survives Forcing.Sacks.Algebra A ∧
+      Forcing.MadBounding.Survives Forcing.Random.Algebra A :=
+  Forcing.MadBounding.sacks_random_ch ch
 section MadConstructions
 open MADTheory Invariants
 
