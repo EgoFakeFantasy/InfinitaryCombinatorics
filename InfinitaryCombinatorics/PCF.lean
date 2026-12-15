@@ -342,6 +342,15 @@ import InfinitaryCombinatorics.PCF.LateRowArrays
 import InfinitaryCombinatorics.PCF.PrefixSquareBound
 import InfinitaryCombinatorics.PCF.RefinedPrefixTrace
 import InfinitaryCombinatorics.PCF.ClubDefectSquare
+import InfinitaryCombinatorics.PCF.TerminalPanel
+import InfinitaryCombinatorics.PCF.TerminalFlatten
+import InfinitaryCombinatorics.PCF.PanelProfile
+import InfinitaryCombinatorics.PCF.PanelExits
+import InfinitaryCombinatorics.PCF.PanelBranch
+import InfinitaryCombinatorics.PCF.TerminalProjection
+import InfinitaryCombinatorics.PCF.ForwardProjection
+import InfinitaryCombinatorics.PCF.PanelAdvance
+import InfinitaryCombinatorics.PCF.DominantTerminalPanel
 import InfinitaryCombinatorics.PCF.GammaInaccessibility
 import InfinitaryCombinatorics.PCF.StrictCovPP
 import InfinitaryCombinatorics.PCF.StrictCoverSpectrum
