@@ -2575,6 +2575,33 @@ example {L δ : Cardinal.{w}} {k : Point δ → Cardinal.{w}}
 
 end PpStrataExample
 
+section DiagonalPpCutoffExample
+open PCF PcfProject
+universe w
+
+/-- For cofinality ω₁ the classification gives an unconditional
+club dichotomy, with a common bound L rather than a moving successor. -/
+example {L : Cardinal.{w}} {k : Point (Order.succ ℵ₀) → Cardinal.{w}}
+    (hm : L.IsSingular) (hg : StrictMono k) (hc : ContinuousBelow k)
+    (hb : ∀ i, k i < L) (he : ∀ ξ < L, ∃ i, ξ < k i) :
+    ∃ C, IsClub C ∧ ((∀ i ∈ C, L ≤ pseudopower (k i)) ∨
+      ∀ i ∈ C, pseudopower (k i) < L) := by
+  obtain ⟨ρ,hr⟩ := ppCutoff_exists L (isRegular_succ (le_refl ℵ₀))
+  obtain ⟨C,hC,h⟩ := PpCutoff.classification_succ le_rfl hr hm hg hc hb he
+  refine ⟨C,hC,?_⟩
+  by_cases hp : ρ ≤ ℵ₀
+  · left
+    intro i hi
+    obtain ⟨hl,hs,hiff⟩ := h i hi
+    exact hiff.mpr (hp.trans
+      ((isRegular_cof (isSuccLimit_ord hs.aleph0_le)).aleph0_le.trans_eq (hc.cof_eq_at hg hl)))
+  right
+  intro i hi
+  exact lt_of_not_ge fun hh => hp (((h i hi).2.2.mp hh).trans
+    ((Order.cof_le_cardinalMk _).trans (Order.lt_succ_iff.mp (initial_small i))))
+
+end DiagonalPpCutoffExample
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w

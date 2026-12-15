@@ -1485,6 +1485,12 @@ cof([μ]^{≤θ}, ⊆)≤L。这里不将逐个小支撑的谱界误充为全体
 
 当 θ 还正则且 θ < δ 时，`not_closed_iff_cofinal_pp` 和 `cofinal_pp_iff_club_above` 把这件事等价地改为：共尾多个 cf(i) = θ 的极限指标满足**普通** pp(kᵢ) ≥ L；又等价于存在一个 club，对其中所有 cf(i) ≥ θ 的指标同时有此普通界。θ = ω 时这给出整个 club。这里不是把普通 pp 按宽度无条件放大，也不把这一推论归作原文的逐字结论。
 
+### 普通伪幂越界的统一共尾度阈值
+
+`OrdinaryCutoff`、`DiagonalPpCutoff` 是 [Sh:E12, 6.13](https://shelah.logic.at/files/155919/E12.pdf#page=20) 方法的进一步推论，并非原文逐字声明。设 L 奇异，δ = cf L > ω。`PpCutoff L δ ρ` 取使 Γ(θ⁺,ω) 最终闭性失败的最小正则 θ < δ；若不存在就取 δ。`ppCutoff_exists` 与 `PpCutoff.unique` 不使用列的选择。
+
+对任意给定的连续严格递增共尾列 k，`PpCutoff.classification` 给出同一个 club，在其上同时判定普通 pp(kᵢ) ≥ L 当且仅当 cf(i) ≥ ρ。仅在 ρ = δ 且指标自身是正则初始序数时不作判定。较低共尾度的逐层终段可以对角相交，但不能直接交 δ 个 club；指标恰是正则初始序数时，它的共尾度没有更早的编码。`PpCutoff.classification_succ` 对后继长度取消全部例外。消费例取 δ = ω₁，在一个 club 上或者处处达到 L，或者处处低于 L；不是把 L 换成 kᵢ⁺ 的极小伪幂判定。
+
 ## 尾序尺度
 
 [ScalePoints](../InfinitaryCombinatorics/PCF/ScalePoints.lean) 在同一 universe 内分开尺度长度 X、坐标 I 和正规基数族 a。这里的比较是最终逐点严格小于。尺度要求每个截面都被某项最终严格支配。通常取 I 为奇异基数 κ 的共尾度，X 为 κ⁺。定理逐一列出对这些参数用到的条件。
