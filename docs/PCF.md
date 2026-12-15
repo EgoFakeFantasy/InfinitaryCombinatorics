@@ -1479,6 +1479,12 @@ cof([μ]^{≤θ}, ⊆)≤L。这里不将逐个小支撑的谱界误充为全体
 
 `GammaClosedBeyond.bounded` 通过最小越界点与逆单调性同时控制任意有界区间，不要求区间基数小于 cf L。`GammaClosedBeyond.cofinal` 利用不可数共尾度迭代 ω 步，在同一固定下阈值之上取得任意高的闭端点。另一支把越界点选在各孤立阶段；`ContinuousBelow.cof_le_at` 支付极限指标的实际宽度；`ppAt_limit_lower` 对 L 以下的正则目标分别应用无孔性与连续性，不要求 L 被任何一项表示。
 
+### 固定共尾列上的闭性判据与逐共尾度传播
+
+`PrescribedPpCuts`、`PpStrata` 将 [Sh:E12, 6.13](https://shelah.logic.at/files/155919/E12.pdf#page=20) 的方法用于**给定**的严格递增连续列 k，长度为不可数正则 δ，极限为奇异 L。不改变 k 的任一项。对任意 ω ≤ θ < L，`not_closed_iff_club_pp` 证明 Γ(θ⁺,ω) 最终闭性失败当且仅当在一个 club 上，各截点都是奇异极限且 pp_{θ + cf(kᵢ)}(kᵢ) ≥ L。正向在同一列上取越界类的累积点，反向只需该 club 上一个足够晚的可数共尾点。
+
+当 θ 还正则且 θ < δ 时，`not_closed_iff_cofinal_pp` 和 `cofinal_pp_iff_club_above` 把这件事等价地改为：共尾多个 cf(i) = θ 的极限指标满足**普通** pp(kᵢ) ≥ L；又等价于存在一个 club，对其中所有 cf(i) ≥ θ 的指标同时有此普通界。θ = ω 时这给出整个 club。这里不是把普通 pp 按宽度无条件放大，也不把这一推论归作原文的逐字结论。
+
 ## 尾序尺度
 
 [ScalePoints](../InfinitaryCombinatorics/PCF/ScalePoints.lean) 在同一 universe 内分开尺度长度 X、坐标 I 和正规基数族 a。这里的比较是最终逐点严格小于。尺度要求每个截面都被某项最终严格支配。通常取 I 为奇异基数 κ 的共尾度，X 为 κ⁺。定理逐一列出对这些参数用到的条件。

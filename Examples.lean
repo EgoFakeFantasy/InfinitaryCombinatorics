@@ -2554,6 +2554,27 @@ example {L : Cardinal.{w}} (hm : L.IsSingular) (hu : ℵ₀ < L.ord.cof)
 
 end CutPseudopowersExample
 
+section PpStrataExample
+open PCF PcfProject
+universe w
+
+/-- Countable-cofinality crossings on a cofinal subset are already
+enough to get ordinary crossings on a club of the original indices. -/
+example {L δ : Cardinal.{w}} {k : Point δ → Cardinal.{w}}
+    (hm : L.IsSingular) (hd : δ.IsRegular) (hu : ℵ₀ < δ)
+    (hg : StrictMono k) (hc : ContinuousBelow k)
+    (hb : ∀ i, k i < L) (he : ∀ ξ < L, ∃ i, ξ < k i)
+    (h : IsCofinal {i | Order.IsSuccLimit i ∧ (k i).IsSingular ∧
+      Order.cof (Iio i) = ℵ₀ ∧ L ≤ pseudopower (k i)}) :
+    ∃ C : Set (Point δ), IsClub C ∧ ∀ i ∈ C, L ≤ pseudopower (k i) := by
+  obtain ⟨C,hC,hp⟩ := (cofinal_pp_iff_club_above hm hd hg hc hb he isRegular_aleph0 hu).mp h
+  refine ⟨C,hC,fun i hi => ?_⟩
+  obtain ⟨hs,hsi,hg'⟩ := hp i hi
+  exact hg' ((isRegular_cof (isSuccLimit_ord hsi.aleph0_le)).aleph0_le.trans_eq
+    (hc.cof_eq_at hg hs))
+
+end PpStrataExample
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w

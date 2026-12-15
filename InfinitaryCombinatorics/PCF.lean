@@ -142,6 +142,8 @@ import InfinitaryCombinatorics.PCF.StationaryRowEscapes
 import InfinitaryCombinatorics.PCF.CofinalCutSequence
 import InfinitaryCombinatorics.PCF.ClosedSegments
 import InfinitaryCombinatorics.PCF.CutPseudopowers
+import InfinitaryCombinatorics.PCF.PrescribedPpCuts
+import InfinitaryCombinatorics.PCF.PpStrata
 import InfinitaryCombinatorics.PCF.GammaInaccessibility
 import InfinitaryCombinatorics.PCF.StrictCovPP
 import InfinitaryCombinatorics.PCF.StrictCoverSpectrum

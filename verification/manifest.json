@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-12-15T09:13:54.3665810Z",
+  "checked_at_utc": "2026-12-15T09:23:44.7409751Z",
   "lean_toolchain": "leanprover/lean4:v4.30.0",
   "mathlib_revision": "c5ea00351c28e24afc9f0f84379aa41082b1188f",
   "build": "passed",
@@ -7,9 +7,9 @@
   "unfolded_R0_statements": "passed",
   "formalization_statements": "passed",
   "axiom_audit": "passed",
-  "declarations": 8922,
-  "theorem_constants": 6521,
-  "library_modules": 710,
+  "declarations": 8928,
+  "theorem_constants": 6527,
+  "library_modules": 712,
   "permitted_axioms": [
     "propext",
     "Classical.choice",
@@ -19,11 +19,11 @@
   "whitespace_scan": "passed",
   "module_coverage": "passed",
   "base_import_isolation": "passed",
-  "base_modules": 633,
+  "base_modules": 635,
   "R0_snapshot_hashes": "unchanged",
   "source_hashes": [
     {
-      "sha256": "05b591392356e72a4bb083a4de3c25b5b5b88ef41a0e98a938bafdcefce28509",
+      "sha256": "dab2f75065c53dd8239ccd960fceeadbdd3a201a1d12933da920f6bc974cd879",
       "path": "Audit.lean"
     },
     {
@@ -31,7 +31,7 @@
       "path": "CheckFormalizations.lean"
     },
     {
-      "sha256": "ea38cf533ed0b919d58f2c2a5ecb9e37d05f517ed44b94dd2c7878f8153408e1",
+      "sha256": "4678a7c0ca781b2bb5125c9e959839bc283a1e9450f87f0781bb609a621fbed9",
       "path": "Examples.lean"
     },
     {
@@ -1699,7 +1699,7 @@
       "path": "InfinitaryCombinatorics/Partitions/Sparse.lean"
     },
     {
-      "sha256": "36aff7954c253feb860ad56912270855cec432297582a6cb300cd4a75a3e499e",
+      "sha256": "f7ee9d60297fdc45979831a77c8ee992e188e02cb3bef6a7feb4d381ac2db580",
       "path": "InfinitaryCombinatorics/PCF.lean"
     },
     {
@@ -2235,8 +2235,16 @@
       "path": "InfinitaryCombinatorics/PCF/PpGeneratorTails.lean"
     },
     {
+      "sha256": "195d4f0e21f5c51c53b9e86e01ce9276a67adcd4b56ec22ddc160cc4562a2d88",
+      "path": "InfinitaryCombinatorics/PCF/PpStrata.lean"
+    },
+    {
       "sha256": "d0e5520de4aad2ba404732fbb1ea26b120cfc162e21c9597060999897a632918",
       "path": "InfinitaryCombinatorics/PCF/PpWidthStability.lean"
+    },
+    {
+      "sha256": "67a8c72519d5ac145a197a02c963f05ac9483b704e87fe0abb14e822fe8e02ff",
+      "path": "InfinitaryCombinatorics/PCF/PrescribedPpCuts.lean"
     },
     {
       "sha256": "a137b7136fe897a453e8e7b747b61ba3bc60ec7554fdc8e6469b645581af59f1",
