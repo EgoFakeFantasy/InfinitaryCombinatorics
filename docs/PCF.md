@@ -1876,6 +1876,12 @@ PersistentFloor.schedules 在持续固定层也构造同一数据。SiteSchedule
 
 ScreenIndex 以原阵列的子集为索引，不扩张 universe。沿生成元并的包含锥避开每个低标；共同承载集限制于 i 以前的正行。由 smallOn_of_generator_limit、SmallOn.fubini 取得同一小外律 L，v 沿 L 的真共尾度就是 τ。ReturnedHeightFamily.returned 保证每个图分别再按站选有限步数、按站按步换合法核后，以同一个 L 展平的原阵列仍有真值 τ。这里没有断言 L 延拓每个包含锥，也没有把外乘积压成一张图或一条定行，更没有证明 2.7 全称结论。
 
+### Sh:805 §2.7：共同小外律，同步重选至多一个切点宽度的图族
+
+[原文](https://shelah.logic.at/files/199386/805.pdf#page=10) 的主导前缀、持续固定层分支。PersistentFloor.joint_screens 在驻集多切点 i 选定源律和起始内律。写 κ=max(ℵ₀,|i|)。给定初屏和至多 κ 套规则，每套可扩大有限低标屏所覆盖的生成元并、再依扩大后的屏选择起始行。在选择其中任一规则之前，已经有至多 κ 张共同基础屏和同一个外超滤对偶 L。每套规则自己的实图标签沿 L 读到同一个缺标 τ，独立选择逐图逐站逐步调度展平后仍然如此。
+
+sized_joint_localization 复用 finite_joint_localization，在有限子集上取延尾超滤并合成小外律，不要求 κ 正则。JointScreenFamily.switch 还允许在 L 大集上按外指标自适应切换任一有限菜单。不能由此声称任意无限菜单的逐项切换亦可，也没有把一次外乘积换成原定行或签收整个 2.7。
+
 ## 尾序尺度
 
 [ScalePoints](../InfinitaryCombinatorics/PCF/ScalePoints.lean) 在同一 universe 内分开尺度长度 X、坐标 I 和正规基数族 a。这里的比较是最终逐点严格小于。尺度要求每个截面都被某项最终严格支配。通常取 I 为奇异基数 κ 的共尾度，X 为 κ⁺。定理逐一列出对这些参数用到的条件。
