@@ -165,6 +165,14 @@ import InfinitaryCombinatorics.PCF.PacketInterchange
 import InfinitaryCombinatorics.PCF.UniformPacketCut
 import InfinitaryCombinatorics.PCF.PacketFusion
 import InfinitaryCombinatorics.PCF.PacketSiteClub
+import InfinitaryCombinatorics.PCF.SlalomCoupling
+import InfinitaryCombinatorics.PCF.CoupledCofinalities
+import InfinitaryCombinatorics.PCF.CoupledPacketCut
+import InfinitaryCombinatorics.PCF.PacketSelector
+import InfinitaryCombinatorics.PCF.SelectorEscape
+import InfinitaryCombinatorics.PCF.CountableCoupling
+import InfinitaryCombinatorics.PCF.GraphPacket
+import InfinitaryCombinatorics.PCF.CoupledPacketClub
 import InfinitaryCombinatorics.PCF.GammaInaccessibility
 import InfinitaryCombinatorics.PCF.StrictCovPP
 import InfinitaryCombinatorics.PCF.StrictCoverSpectrum

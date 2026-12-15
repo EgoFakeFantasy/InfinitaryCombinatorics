@@ -2784,6 +2784,39 @@ example (hf : FiniteRowClub b μ) (hd : η.IsRegular) (hu : ℵ₀ < η)
 
 end UniformTailPacketExample
 
+section GraphHeightPacketExample
+open PCF PcfProject
+universe w
+variable {μ : Cardinal.{w}} {b : Point (Order.succ (ℵ₀ : Cardinal.{w})) → Cardinal.{w}}
+
+/-- When the base sequence has length ω₁, every actual witness
+has a deterministic site assignment inside each cofinal thinning. -/
+example (hf : FiniteRowClub b μ) (hk : ∀ i, (Order.succ (ℵ₀ : Cardinal.{w})) < b i)
+    (hg : StrictMono b) (hc : ContinuousBelow b)
+    (he : ∀ ξ < μ, ∃ i, ξ < b i)
+    (hw : ∀ i, pseudopower (omegaStep (b i)) = Order.succ (omegaStep (b i)))
+    (hbad : ¬ OmegaOneClub b μ) (A : Set (Point (Order.succ (ℵ₀ : Cardinal.{w})))) (hA : IsClub A) :
+    ∃ E ⊆ A, IsClub E ∧ ∃ τ < μ,
+      OnSupport (fun i => Order.succ (omegaStep (b i))) E τ ∧
+      τ ∉ range (fun i => Order.succ (omegaStep (b i))) ∧
+      ∃ (F : ℕ → Set (Point (Order.succ (ℵ₀ : Cardinal.{w})))) (p : Point (Order.succ (ℵ₀ : Cardinal.{w})) → ℕ → Point (Order.succ (ℵ₀ : Cardinal.{w}))),
+        (∀ n, (F n).Finite) ∧ ∀ U : PcfProject.Ideal (Point (Order.succ (ℵ₀ : Cardinal.{w}))), U.IsUltrafilterDual →
+        U.Eventually E →
+        HasTrueCofinality (frame (fun i => Order.succ (omegaStep (b i))) U) (length τ) →
+          ∃ (R : Set ℕ) (t : Point (Order.succ (ℵ₀ : Cardinal.{w}))), IsCofinal R ∧ Order.cof (Iio t) = ℵ₀ ∧
+            ∀ S ⊆ R, IsCofinal S → ∃ (D : PcfProject.Ideal ℕ) (r : ℕ → Point (Order.succ (ℵ₀ : Cardinal.{w}))),
+              D.Eventually S ∧ GraphPacket b F p U D (b t) τ r := by
+  obtain ⟨E,hE,he',τ,ht,hactual,hmiss,_,F,p,_,hm,h⟩ :=
+    hf.coupling_of_failure (isRegular_succ le_rfl) (Order.lt_succ _) hk hg hc he hw hbad hA
+  refine ⟨E,hE,he',τ,ht,hactual,hmiss,F,p,hm.finite,fun U hU hC hτ => ?_⟩
+  obtain ⟨R,t,hcut,_,hcf,_,_,_,hl,_,hgraph⟩ := h U hU hC hτ
+  refine ⟨R,t,hcut.1.1,hcf,hgraph.mp ⟨Iio t,?_,hl⟩⟩
+  apply le_aleph0_iff_set_countable.mp
+  exact Order.lt_succ_iff.mp ((mk_Iio_lt t (by rw [mk_ord_toType,Ordinal.type_toType])).trans_eq
+    (mk_ord_toType (Order.succ (ℵ₀ : Cardinal.{w}))))
+
+end GraphHeightPacketExample
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w
