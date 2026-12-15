@@ -5760,3 +5760,11 @@ example {B : Type} [CompleteBooleanAlgebra B] {p : B} {J : SetIdeal ℕ}
     Forcing.IdealEscape.Destroyed Forcing.Sacks.trace p :=
   Forcing.Sacks.trace_of_tall adm tall ((Forcing.IdealEscape.destroyed_iff adm).mpr hd)
 end InfinitaryCombinatorics
+
+namespace InfinitaryCombinatorics
+open Set Cardinal
+example {A : Set (Set ℕ)} {W : Set (List Bool)} (pos : SetIdeal.Positive Forcing.Sacks.trace W) :
+    SetIdeal.KatetovBlass (generatedIdeal A) (Forcing.Sacks.trace.localize W) ↔
+      SetIdeal.KatetovBlass (generatedIdeal A) Forcing.Sacks.trace :=
+  Forcing.Sacks.uniform_kb_iff pos
+end InfinitaryCombinatorics

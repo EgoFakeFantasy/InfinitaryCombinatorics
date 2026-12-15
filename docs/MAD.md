@@ -889,6 +889,12 @@ Chodounský–Guzmán 定理 6(2)、命题 12 与推论 13（Hrušák–Zapletal
 
 Chodounský–Guzmán 定理 6(1)、命题 20：在同一布尔条件下，破坏 Sacks 迹当且仅当添新二进实。任意非空可数基上含全部有限集的真高理想被破坏都需要新实：若成员位是旧实，旧无限集合会含旧无限小子集。高性不能删去。用无穷次访问而非闭包证明 Sacks 迹高，再以单射重编码复用现有读名。对生成理想可 Katětov 约化到 Sacks 迹的原 MAD 给出同一条件下的精确判据。区别于具体 Sacks 代数能破坏哪些理想的分类；不涉及迭代。
 
+### SacksTraceUniform
+
+[VisitTrace](../InfinitaryCombinatorics/MAD/VisitTrace.lean) → [TraceReductions](../InfinitaryCombinatorics/MAD/TraceReductions.lean) → [SacksTraceUniform](../InfinitaryCombinatorics/MAD/SacksTraceUniform.lean)
+
+Chodounský–Guzmán 引理 16、命题 18（Meza-Alcántara）及命题 19 的 Sacks 部分：利用每个输入前缀能证实的最长目标前缀，沿连续映射把无限次访问迹拉回；映射的值只需在指定目标中无限次访问。有限输入字母表下，紧致性保证输出长度一致逃逸，因而给出有限对一约化。将连续单射嵌入 Sacks 正域真实的不可数 Borel 上极限，得到对任意正限制同时适用的 Katětov–Blass 齐一性，不经额外自然数理想。没有把有限对一断言延伸到 Baire 空间。
+
 ## English
 
 Import `InfinitaryCombinatorics` and open `InfinitaryCombinatorics.MADTheory`. See [Examples](../Examples.lean). MAD families are infinite here. A positive set lies outside the generated ideal I(A). Complete separability requires literal containment of a member.
@@ -1851,6 +1857,12 @@ The same tree lemma, restricted to a prescribed open set, also proves Lemma 5.7,
 [TallIdealEscape](../InfinitaryCombinatorics/Forcing/TallIdealEscape.lean) → [SacksNewReal](../InfinitaryCombinatorics/Forcing/SacksNewReal.lean)
 
 [Chodounský–Guzmán, Theorem 6(1), Proposition 20](https://www.matmor.unam.mx/~oguzman/MAD%20survey.pdf#page=8). Prove below the same Boolean condition that destroying the Sacks trace is equivalent to adding a new binary real. Destruction of any admissible tall ideal on a nonempty countable carrier requires a fresh real: if the membership bits were old, the old infinite set they code would contain an infinite old small subset. Tallness matters here. Use infinite visits, not closure, to show that the Sacks trace is tall. Injective recoding reuses the old report names. Deduce the exact local test for any ground MAD whose ideal is Katětov below that trace. This is distinct from the classification of which ideals the concrete Sacks algebra destroys and asserts no iteration result.
+
+### Lift continuous Katětov maps to traces and prove Sacks KB uniformity
+
+[VisitTrace](../InfinitaryCombinatorics/MAD/VisitTrace.lean) → [TraceReductions](../InfinitaryCombinatorics/MAD/TraceReductions.lean) → [SacksTraceUniform](../InfinitaryCombinatorics/MAD/SacksTraceUniform.lean)
+
+[Chodounský–Guzmán, Lemma 16, Proposition 18 (Meza-Alcántara), Sacks part of Proposition 19](https://www.matmor.unam.mx/~oguzman/MAD%20survey.pdf#page=8). A prefix-readable map transfers infinite visits through a target set visited infinitely often along every output path. Pick the longest certified output length at each finite input, not the raw input length. For finite input alphabets compactness makes those lengths escape uniformly, giving finite-to-one reductions. Apply to a continuous injection into the actual uncountable Borel limsup of a Sacks-positive domain. The result is a direct uniform map witnessing the KB reduction of every positive localization to the Sacks trace; no auxiliary admissible target ideal is required. No finite-to-one assertion on Baire space.
 
 ## 参考文献 · References
 

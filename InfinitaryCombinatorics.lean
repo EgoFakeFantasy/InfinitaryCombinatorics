@@ -267,6 +267,9 @@ import InfinitaryCombinatorics.MAD.PsiGrouping
 import InfinitaryCombinatorics.MAD.RowMatching
 import InfinitaryCombinatorics.MAD.PsiHeavyWindows
 import InfinitaryCombinatorics.MAD.PsiBinaryQuotient
+import InfinitaryCombinatorics.MAD.VisitTrace
+import InfinitaryCombinatorics.MAD.TraceReductions
+import InfinitaryCombinatorics.MAD.SacksTraceUniform
 import InfinitaryCombinatorics.Partitions.Ramsey
 import InfinitaryCombinatorics.Partitions.Normal
 import InfinitaryCombinatorics.Partitions.Bounds
