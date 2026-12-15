@@ -3229,6 +3229,32 @@ example (ha : RowAnchor μ B j U)
 
 end ReflectedRowExample
 
+section SharpTerminalExample
+open PCF PcfProject
+universe w
+variable {δ μ τ : Cardinal.{w}} {k : Point δ → Cardinal.{w}}
+  {R T : Set (Point δ)} {i : Point δ} {B : Cardinal.{w} → Set (Point δ × ℕ)}
+  {U V : Ideal (Point δ)}
+
+/-- A short terminal value on the refined trace cannot be missing. -/
+example (h : SharpDefects k μ B R T) (hu : CutLaw T i U)
+    (ht : HasTrueCofinality (frame (horizontalRow k 0) U) (PCF.length τ))
+    (hl : τ < μ) (hs : τ ≤ omegaSquareStep (k i)) :
+    τ ∈ range (horizontalRow k 0) := by
+  by_contra hn
+  exact hs.not_gt (h _ _ _ hu ⟨hl,hn,ht⟩).1
+
+example (h : SharpDefects k μ B R T) (hu : CutLaw T i U)
+    (ht : TerminalDefect k μ U τ) (m : ℕ) :
+    ∃ V, CutLaw R i V ∧ BlockRowsBelow k i τ m V := by
+  by_contra hn
+  apply hu.ultra.1.not_eventually_false
+  apply U.eventually_mono ((h _ _ _ hu ht).2 m)
+  rintro _ ⟨W,hw,_,hx⟩
+  exact hn ⟨W,hw,hx⟩
+
+end SharpTerminalExample
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w
