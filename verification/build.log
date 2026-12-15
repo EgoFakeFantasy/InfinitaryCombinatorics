@@ -1,10 +1,16 @@
-✔ [3164/3270] Built InfinitaryCombinatorics.MAD.FinSelective (75s)
-✔ [3176/3270] Built InfinitaryCombinatorics.MAD.FinRamsey (110s)
-✔ [3187/3273] Built InfinitaryCombinatorics.Forcing.MadMathiasGuess (88s)
-✔ [3196/3273] Built InfinitaryCombinatorics.Forcing.MadMathiasED (72s)
-✔ [3208/3323] Built InfinitaryCombinatorics.Forcing.MadMathiasEDTrees (107s)
-✔ [3299/3380] Built InfinitaryCombinatorics (107s)
-ℹ [3313/3380] Replayed Formalizations.A1.Check
+✔ [3148/3275] Built InfinitaryCombinatorics.Forcing.EDDestruction (5.7s)
+✔ [3164/3275] Built InfinitaryCombinatorics.MAD.FinSelective (2.0s)
+✔ [3176/3275] Built InfinitaryCombinatorics.MAD.FinRamsey (2.1s)
+✔ [3187/3278] Built InfinitaryCombinatorics.Forcing.MadMathiasGuess (2.1s)
+✔ [3196/3278] Built InfinitaryCombinatorics.Forcing.MadMathiasED (2.2s)
+✔ [3208/3278] Built InfinitaryCombinatorics.Forcing.MadMathiasEDTrees (1.0s)
+✔ [3231/3278] Built InfinitaryCombinatorics.MAD.AnalyticCodingTree (2.2s)
+✔ [3240/3278] Built InfinitaryCombinatorics.MAD.AnalyticPositiveTrees (2.4s)
+✔ [3248/3278] Built InfinitaryCombinatorics.MAD.AnalyticCofinality (2.6s)
+✔ [3257/3278] Built InfinitaryCombinatorics.Forcing.MadMathiasAnalytic (2.6s)
+✔ [3270/3289] Built InfinitaryCombinatorics.Forcing.MadMathiasCohen (2.4s)
+✔ [3304/3389] Built InfinitaryCombinatorics (2.2s)
+ℹ [3318/3389] Replayed Formalizations.A1.Check
 info: Formalizations/A1/Check.lean:91:0: 'InfinitaryCombinatorics.Formalizations.A1.cantorPair_closedForm' depends on axioms: [propext, Quot.sound]
 info: Formalizations/A1/Check.lean:92:0: 'InfinitaryCombinatorics.Formalizations.A1.countable_convex_partition' depends on axioms: [propext,
  Classical.choice,
@@ -25,4 +31,4 @@ info: Formalizations/A1/Check.lean:97:0: 'InfinitaryCombinatorics.Formalizations
 info: Formalizations/A1/Check.lean:98:0: 'InfinitaryCombinatorics.Formalizations.A1.KA_implies_KAomegaOne' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-Build completed successfully (3411 jobs).
+Build completed successfully (3416 jobs).

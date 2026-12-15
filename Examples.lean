@@ -4057,3 +4057,50 @@ example {P Q : Type} [Preorder P] [Preorder Q] {π : Q → P} (proj : IsProjecti
   proper.of_embedding proj.injective
 
 end ProperProjectionConsumers
+
+namespace InfinitaryCombinatorics
+open Set Cardinal
+open SetIdeal
+example {J : SetIdeal ℕ} (h : J.FinRamsey) : J.PositiveTrees := h.positiveTrees
+
+end InfinitaryCombinatorics
+
+namespace InfinitaryCombinatorics
+open Set Cardinal
+open SetIdeal
+example {J : SetIdeal ℕ} (hj : J.Admissible) (an : MeasureTheory.AnalyticSet J.codes)
+    (h : J.PositiveTrees) : J.FinSelective :=
+  (analytic_finSelective_iff hj an).mpr (h.countable_of_analytic an)
+
+end InfinitaryCombinatorics
+
+namespace InfinitaryCombinatorics
+open Set Cardinal
+open SetIdeal Invariants.Cichon
+example {J : SetIdeal ℕ} (hj : J.Admissible) (an : MeasurableSet J.codes)
+    (h : ¬ J.dual.IsCountablyGenerated) : covering category ≤ cofinality J :=
+  borel_cov_le_cof hj an h
+
+end InfinitaryCombinatorics
+
+namespace InfinitaryCombinatorics
+open Set Cardinal
+open Forcing.MadMathias
+
+example {F : Filter ℕ} [F.NeBot] (free : F ≤ Filter.cofinite)
+    (b : MeasurableSet (filterCodes F)) (h : NoED (generators F)) :
+    ∃ D : Set (Poset (generators F) univ), D.Countable ∧ ∀ p, ∃ q ∈ D, q ≤ p :=
+  (borel_noED_iff_dense free b).mp h
+
+end InfinitaryCombinatorics
+
+namespace InfinitaryCombinatorics
+open Set Cardinal
+open Forcing Forcing.MadMathias
+
+example {F : Filter ℕ} [F.NeBot] (free : F ≤ Filter.cofinite)
+    (b : MeasurableSet (filterCodes F)) (h : NoED (generators F)) :
+    Nonempty (Completion (Poset (generators F) univ) ≃o Completion (Cohen.Poset ℕ)) :=
+  cohen_of_borel_noED free b h
+
+end InfinitaryCombinatorics

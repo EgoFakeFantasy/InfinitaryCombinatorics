@@ -368,6 +368,12 @@ Boolean 覆盖不必是逐点覆盖；每一层漏掉的点单独证为至多可
 - [GreedyTrace](../InfinitaryCombinatorics/MAD/GreedyTrace.lean) + [BlockExtension](../InfinitaryCombinatorics/MAD/BlockExtension.lean) → [PseudocompactExtension](../InfinitaryCombinatorics/MAD/PseudocompactExtension.lean)：[Corral–Rodrigues，定理 5](https://arxiv.org/pdf/2309.03405v2#page=4)。`pseudocompact_of_ap_eq_c` 仅由 𝔞𝔭 = 𝔠 得到大小 𝔠 的 MAD，其 Ψ 空间的 Vietoris 超空间伪紧；`pseudocompact_extension_of_ap_eq_c` 还保留预先指定的任意大小小于 𝔠 的无限 AD 种子。
 - 这里不再要求 𝔰 = 𝔠，也不声称得到有限相交性。递归对每个 (块列, 候选上邻域) 和旧有限子族统一处理理想正的余集，所以可在递归后按新成员的加入次序贪心选择迹。每列的超滤可不同。若上邻域失效，每个已接受的有限测试对应的余集均为正；该阶段选出的新成员因此必须被接受，却在上邻域外有无穷多点，矛盾。
 
+### MadMathiasCohen
+
+[AnalyticCodingTree](../InfinitaryCombinatorics/MAD/AnalyticCodingTree.lean) → [AnalyticPositiveTrees](../InfinitaryCombinatorics/MAD/AnalyticPositiveTrees.lean) → [AnalyticCofinality](../InfinitaryCombinatorics/MAD/AnalyticCofinality.lean) → [MadMathiasAnalytic](../InfinitaryCombinatorics/Forcing/MadMathiasAnalytic.lean) → [MadMathiasCohen](../InfinitaryCombinatorics/Forcing/MadMathiasCohen.lean)
+
+对编码为解析集的真自由滤子，Mathias–Prikry 不添最终不同实数当且仅当可数生成；此时给出实际布尔完备化与 Cohen 完备化的序同构。另证不可数生成的相应理想有 cov(𝓜) 共尾数下界。不可数生成时同一个名字可同时破坏所有旧 MED 族。
+
 ## English
 
 Import `InfinitaryCombinatorics` and open `InfinitaryCombinatorics.MADTheory`. See [Examples](../Examples.lean). MAD families are infinite here. A positive set lies outside the generated ideal I(A). Complete separability requires literal containment of a member.
@@ -745,6 +751,12 @@ The proof follows [Schrittesser, §§2–3](https://arxiv.org/pdf/1703.01806#pag
 
 - [GreedyTrace](../InfinitaryCombinatorics/MAD/GreedyTrace.lean) + [BlockExtension](../InfinitaryCombinatorics/MAD/BlockExtension.lean) → [PseudocompactExtension](../InfinitaryCombinatorics/MAD/PseudocompactExtension.lean): [Corral–Rodrigues, Theorem 5](https://arxiv.org/pdf/2309.03405v2#page=4). `pseudocompact_of_ap_eq_c` gives a MAD of size 𝔠 with pseudocompact Vietoris hyperspace. The formal proof also preserves a prescribed infinite AD seed of size < 𝔠 (`pseudocompact_extension_of_ap_eq_c`).
 - We do **not** assume 𝔰 = 𝔠 or conclude fin-intersection. We handle every positive finite request for each pair (block sequence, proposed upper test). Thus one occurrence of a pair suffices, and `greedy_ultrafilter` can select traces in order after the recursion. A failed upper test leaves a positive remainder for every finite set of earlier accepted traces. This forces acceptance of the new member, which nevertheless has infinitely many points outside the test. The free ultrafilter can depend on the block sequence. This is not the assertion that a single ultrafilter works for all of them.
+
+### Identify the Boolean Cohen completion of analytic Mathias filters adding no ED real
+
+[AnalyticCodingTree](../InfinitaryCombinatorics/MAD/AnalyticCodingTree.lean) → [AnalyticPositiveTrees](../InfinitaryCombinatorics/MAD/AnalyticPositiveTrees.lean) → [AnalyticCofinality](../InfinitaryCombinatorics/MAD/AnalyticCofinality.lean) → [MadMathiasAnalytic](../InfinitaryCombinatorics/Forcing/MadMathiasAnalytic.lean) → [MadMathiasCohen](../InfinitaryCombinatorics/Forcing/MadMathiasCohen.lean)
+
+[CGH, Proposition 21 and Corollaries 22–23](https://arxiv.org/pdf/1501.02400#page=9). Use the closed core of a Baire parametrization to obtain the original positive-tree criterion for analytic ideals. The Cantor codes in the filter statement are positive codes; they are related to ideal codes by the continuous flip. For any proper free filter with analytic codes, adding no eventually different real is equivalent to countable generation; in this case we construct an order isomorphism of the actual Boolean completion with that of finite partial maps ℕ ⇀ ℕ. This proves more than countable density. A separate ground-universe selection argument yields cov(ℳ) ≤ cof(J) for analytic admissible ideals not countably generated. Includes the published Borel specializations, without forcing iterations or an appeal to determinacy. On the non-countably generated side the very same Boolean algebra also has one partition name eventually different from all old functions, simultaneously destroying all old MED families.
 
 ## 参考文献 · References
 
