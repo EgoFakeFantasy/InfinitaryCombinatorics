@@ -34,6 +34,7 @@ import QuotientAdvance
 import UniformMoves
 import UniformStart
 import MillerSerialValues
+import SplitPreservation
 import Lean
 
 open InfinitaryCombinatorics.CountableSupport
@@ -266,6 +267,24 @@ open InfinitaryCombinatorics.CountableSupport
 #print axioms RowQuotient.realize_bits
 #print axioms RowQuotient.decisions_of_serial
 #print axioms Miller.values_of_serial_steps
+#print axioms RowQuotient.split_hull
+#print axioms RowQuotient.rich_active
+#print axioms RowQuotient.choices_infinite
+#print axioms RowQuotient.hull_colours
+#print axioms RowQuotient.split_advance
+#print axioms RowQuotient.uniform_split_moves
+#print axioms RowQuotient.read_quotient
+#print axioms RowQuotient.select_move_name
+#print axioms RowQuotient.advance_quotient
+#print axioms RowQuotient.split_master_iff
+#print axioms RowQuotient.split_state_iff
+#print axioms RowQuotient.advance_split_state
+#print axioms RowQuotient.split_zero
+#print axioms RowQuotient.first_split_master
+#print axioms RowQuotient.split_start
+#print axioms RowQuotient.split_serial
+#print axioms RowQuotient.split_steps_of_intervals
+#print axioms RowQuotient.omega_split_of_intervals
 #print axioms prefix_model
 #print axioms PrefixMap.factor
 #print axioms Reads.union_of_prefixes
