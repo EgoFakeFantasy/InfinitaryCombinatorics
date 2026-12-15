@@ -26,7 +26,7 @@ theorem onSupport_top_iff (hr : ∀ i, (a i).IsRegular)
     OnSupport a S τ ↔ ¬ (belowIdeal a τ).Small (· ∈ S) := by
   constructor
   · rintro ⟨U,hu,hn,ht⟩ hs
-    exact hn (positive_threshold a hu ht le_rfl S hs)
+    exact hn (positive_threshold a hu ht le_rfl S.Mem hs)
   intro hs
   by_contra hn
   apply hs

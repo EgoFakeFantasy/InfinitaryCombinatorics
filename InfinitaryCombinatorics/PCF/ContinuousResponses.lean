@@ -84,7 +84,7 @@ theorem cardinal_club_image (hk : κ.IsRegular) {c : Point κ → Cardinal.{u}}
     apply (isNormal_ord.comp hn).mem_lowerBounds_upperBounds_of_isSuccLimit hj
     rintro _ ⟨i,hi,rfl⟩
     have h := Ordinal.ToType.mk.symm.monotone (hz (mem_image_of_mem f hi))
-    simpa only [f,OrderIso.symm_apply_apply,Function.comp_apply] using h
+    simpa only [f,OrderIso.symm_apply_apply,Function.comp_apply] using! h
   apply isClub_image_of_isNormal_of_isCofinal hf _ hC
   intro z
   obtain ⟨i,hi⟩ := hu _ (lt_ord.mp (show (Ordinal.ToType.mk.symm z).val < μ.ord from (Ordinal.ToType.mk.symm z).property))

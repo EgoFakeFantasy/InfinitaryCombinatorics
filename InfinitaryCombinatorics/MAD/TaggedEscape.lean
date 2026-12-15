@@ -129,7 +129,7 @@ theorem tagged_escape (st : Stage D M) (hx : PositiveSplitters (range X))
   have follow : Follows X w b := by
     intro i hi'
     let j : Iio w.stop := ⟨i,hi'⟩
-    have h := orthogonal_generated_iff.mpr ho _
+    have h := orthogonal_generated_iff.mpr ho (E \ side (X i) (w.bit i))
       (show InIdeal B (E \ side (X i) (w.bit i)) from
         ⟨F j,hf j,(subset_iUnion F j).trans subset_union_right,hc j⟩)
     exact h.subset fun _ hv => ⟨hv.1,hb hv.1,hv.2⟩

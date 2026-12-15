@@ -54,7 +54,6 @@ theorem hitTests_positive (v : ℕ → Completion (Poset μ)) (hp : p ≠ ⊥)
     intro h
     apply hj'
     simp [checkSubset,h]
-    exact bot_unique (inf_le_right.trans inf_le_right)
   -- Pad by pᶜ so that the full sequence covers the top element.
   let u (i : ℕ) := pᶜ ⊔ if k ≤ i ∧ i ∉ b then v i else ⊥
   have ht : (⨆ i, u i) = ⊤ := by
@@ -63,9 +62,7 @@ theorem hitTests_positive (v : ℕ → Completion (Poset μ)) (hp : p ≠ ⊥)
     refine iSup_le fun i => iSup_le fun hi => le_iSup_of_le i ?_
     by_cases he : i ∈ b
     · simp [checkSubset,he]
-      exact inf_le_right.trans bot_le
     · simp [checkSubset,he,u,hi]
-      exact inf_le_left.trans le_sup_right
   obtain ⟨m,E,hE,he,hcut⟩ := finite_cut u ht hε
   let s := {i : ℕ | i ≤ max m j ∧ k ≤ i ∧ i ∉ b}
   refine ⟨s,⟨(finite_le_nat _).subset (fun _ h => h.1),⟨j,le_max_right _ _,kj,hjb⟩,
@@ -97,7 +94,6 @@ theorem meetValue_of_hitTests {v : ℕ → Completion (Poset μ)} {b : Set ℕ}
   have bound : (⨆ i ∈ s, v i) ≤ d := by
     refine iSup_le fun i => iSup_le fun hi => le_iSup_of_le i (le_iSup_of_le (hk i hi) ?_)
     simp [checkSubset,hb hi]
-    exact le_inf le_rfl le_top
   have le : cone q ≤ value μ E := by
     refine (le_compl_iff_disjoint_right.mpr (disjoint_iff.mpr ?_)).trans_eq (compl_compl _)
     rw [← value_compl hE]

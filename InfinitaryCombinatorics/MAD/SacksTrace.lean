@@ -30,7 +30,7 @@ def trace : SetIdeal (List Bool) where
   union_small := by
     intro W U h l
     refine (h.union l).mono fun x hx => ?_
-    by_cases a : x ∈ visits W
+    by_cases a : x ∈ visits {t | W t}
     · exact Or.inl a
     change ¬ ∀ m : ℕ, ∃ n ≥ m, W (PiNat.res x n) at a
     push Not at a

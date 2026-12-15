@@ -24,7 +24,7 @@ theorem OnSupport.split (h : OnSupport a S τ) (T : Set I) :
     OnSupport a (S ∩ T) τ ∨ OnSupport a (S \ T) τ := by
   classical
   obtain ⟨U,hu,hs,ht⟩ := h
-  by_cases hx : U.Small ((S ∩ T) : Set I)
+  by_cases hx : U.Small (· ∈ (S ∩ T : Set I))
   · right
     exact ⟨U,hu,fun hy => hs (U.subset_small (U.union_small hx hy)
       fun i hi => if h : i ∈ T then Or.inl ⟨hi,h⟩ else Or.inr ⟨hi,h⟩),ht⟩
