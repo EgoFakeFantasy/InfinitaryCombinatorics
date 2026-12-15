@@ -235,6 +235,9 @@ import InfinitaryCombinatorics.Forcing.IdealEscape
 import InfinitaryCombinatorics.Forcing.DominatingGraph
 import InfinitaryCombinatorics.Forcing.FiniteSquareEscape
 import InfinitaryCombinatorics.Forcing.MadDominating
+import InfinitaryCombinatorics.MAD.AnalyticRows
+import InfinitaryCombinatorics.MAD.TightGrid
+import InfinitaryCombinatorics.MAD.SquareNotTight
 import InfinitaryCombinatorics.Partitions.Ramsey
 import InfinitaryCombinatorics.Partitions.Normal
 import InfinitaryCombinatorics.Partitions.Bounds
