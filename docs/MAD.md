@@ -659,6 +659,10 @@ Boolean 覆盖不必是逐点覆盖；每一层漏掉的点单独证为至多可
 - [PsiNormal](../InfinitaryCombinatorics/MAD/PsiNormal.lean) 证明 [Hernández-Hernández–Hrušák 命题 2.1](https://www.matmor.unam.mx/~michael/reprints_files/Q-sets_and_normality.pdf#page=3)：Ψ(A) 正规等价于每个子族可由双侧模有限的分划集分离，且任意两不交闭集可用开闭集分离。这里要求选中侧几乎包含，不能只要求无穷交。无限 AD 情形给出 Jones 界 2^|A| = 𝔠（[Hrušák §3.2](https://www.matmor.unam.mx/~michael/preprints_files/rpgt-hrusak.pdf#page=7)）。从任意正集中的可数无穷条迹分离出一个正子集，可证正规性蕴含 nowhere MAD；特别地，MAD 的 Ψ 空间不正规。
 - [PsiQSet](../InfinitaryCombinatorics/MAD/PsiQSet.lean) 证明同文命题 2.2、定理 1.1(a) ↔ (b)。对每个不可数 κ，存在大小 κ 的 AD 族使其 Ψ 空间正规，等价于 Cantor 空间中存在大小 κ 的 Q 集。Q 集按不可数、**自身子空间中每个子集都是 Gδ** 定义。任意正规族可取其 Bool 特征函数编码；反向构造使用每个实数的全部有限前缀。只对这类前缀族给出逐族等价，不把任意编码为 Q 集的族都判为正规，也未调用 Moore 空间猜想的一致性结果。
 
+### Stone–Čech 余部的连通性
+
+[PsiRemainder](../InfinitaryCombinatorics/MAD/PsiRemainder.lean) 证明 [Hrušák–García Ferreira 引理 5.4](https://matmor.unam.mx/~michael/reprints_files/ordering_MAD_families.pdf#page=14)，采用 Stone–Čech 单位映射的像在紧化中的实际补集。紧化中的闭开集与余部相交，当且仅当其在自然数上的迹为正。余部的每个相对闭开集都来自一个双侧分割集，对应的包含关系恰为模生成理想包含。余部连通，当且仅当每个双侧分割集都有一侧属于生成理想，等价地，族的两侧中至少一侧有限。这不把连通性当作单点余部。
+
 ### Luzin 族与不可分离障碍
 
 - [Luzin](../InfinitaryCombinatorics/MAD/Luzin.lean) 依据 [Hrušák §3.1，定理 2、定义 2](https://www.matmor.unam.mx/~michael/preprints_files/rpgt-hrusak.pdf#page=6)，从任意可数无穷 AD 种子开始作 ω₁ 递归。新加入的族按原序满足 Luzin* 的**交集基数**条件，故也满足 Luzin 的**交集有界**条件；任意两个不可数子族都不能分离。这是 ZFC 构造，不用 CH。
@@ -670,6 +674,10 @@ Boolean 覆盖不必是逐点覆盖；每一层漏掉的点单独证为至多可
 `SetIdeal.SparsePackets.zero` 从尾部间距控制前缀比，`diagonal` 允许逐步取任意大有限包。
 `SetIdeal.FSigma.sparse_image` 同时决定全部剩余类的逆像，并模有限避开给定可数族的逆像。
 `not_densityZero` 排除 Katětov 约化；`density_extension` 在密度零理想内对给定映射延拓原有可数 AD 族。若单点纤维为正，则小集见证可以有限。不要求 CH 或单射。
+
+### Mrówka 的单点余部定理
+
+[FiniteGrouping](../InfinitaryCombinatorics/MAD/FiniteGrouping.lean) 证明以有限纤维分块取并保持 MAD。[BranchMatching](../InfinitaryCombinatorics/MAD/BranchMatching.lean) 对所有成对的不可数分支命中集同时匹配。由此 [Mrowka](../InfinitaryCombinatorics/MAD/Mrowka.lean) 在 ZFC 中构造势为 𝔠 且真实 Stone–Čech 余部恰为单点的 MAD 族（[Hrušák，定义 9、定理 16](https://www.matmor.unam.mx/~michael/preprints_files/rpgt-hrusak.pdf#page=16)）。这里一次处理两侧迹：余部点的任意邻域均命中不可数多条分支，两点的不交闭邻域将迫使同一行的极限同时落于两侧。既不以连通替代单点，也不预设 CH。
 
 ### 快乐族：纯决定、遗传泛性与超滤伪交判据
 
@@ -862,6 +870,12 @@ Chodounský–Guzmán 定义 5、定理 6(3)：在同一布尔条件下，毁掉
 [PsiCells](../InfinitaryCombinatorics/MAD/PsiCells.lean) → [PsiSeparator](../InfinitaryCombinatorics/MAD/PsiSeparator.lean) → [PsiCompatible](../InfinitaryCombinatorics/MAD/PsiCompatible.lean) → [PsiCellUnion](../InfinitaryCombinatorics/MAD/PsiCellUnion.lean) → [PsiCellRepair](../InfinitaryCombinatorics/MAD/PsiCellRepair.lean) → [PsiCellFamily](../InfinitaryCombinatorics/MAD/PsiCellFamily.lean) → [PsiAlmostNormal](../InfinitaryCombinatorics/MAD/PsiAlmostNormal.lean)
 
 在 CH 下，把任意可数无限 AD 族扩为 Ψ 空间几乎正规但不正规的 MAD。沿相容分割子的有限单元递归，先修补既有单元，再取包含新测试集的分割子。在实际拓扑中用不交开集分离正则闭集与不交闭集。复用原正规性判据，不修改 Q 集文件。
+
+### PsiBinaryQuotient
+
+[SacksWindow](../InfinitaryCombinatorics/MAD/SacksWindow.lean) → [PsiZeroDimensional](../InfinitaryCombinatorics/MAD/PsiZeroDimensional.lean) → [PsiGrouping](../InfinitaryCombinatorics/MAD/PsiGrouping.lean) → [RowMatching](../InfinitaryCombinatorics/MAD/RowMatching.lean) → [PsiHeavyWindows](../InfinitaryCombinatorics/MAD/PsiHeavyWindows.lean) → [PsiBinaryQuotient](../InfinitaryCombinatorics/MAD/PsiBinaryQuotient.lean)
+
+局部化 Sacks 迹，从紧化中的非空预完美子集得到 Sacks 毁灭。故 Sacks 保持蕴含 βΨ 及实际余部有闭开基。对任意 MAD 进一步构造固定自然数、纤维至多两个的闭连续满射，保持生成理想，目标紧化及余部有闭开基；在宽分割子条件下（包括 𝔞 = 𝔠）余部只有一点。
 
 ## English
 
@@ -1592,6 +1606,10 @@ The proof follows [Schrittesser, §§2–3](https://arxiv.org/pdf/1703.01806#pag
 - [PsiNormal](../InfinitaryCombinatorics/MAD/PsiNormal.lean) proves [Hernández-Hernández and Hrušák, Proposition 2.1](https://www.matmor.unam.mx/~michael/reprints_files/Q-sets_and_normality.pdf#page=3): Ψ(A) is normal exactly when every subfamily has a partitioner, and disjoint closed sets then have a clopen separator. The selected side must be almost contained, not merely hit infinitely often. Infinite AD families satisfy the Jones identity 2^|A| = 𝔠 under normality ([Hrušák §3.2](https://www.matmor.unam.mx/~michael/preprints_files/rpgt-hrusak.pdf#page=7)). Isolating countably many infinite traces in an arbitrary positive set yields normal ⇒ nowhere MAD, in particular non-normality for MAD spaces.
 - [PsiQSet](../InfinitaryCombinatorics/MAD/PsiQSet.lean) proves Proposition 2.2 and Theorem 1.1(a) ↔ (b) of the first reference. At each uncountable κ, a normal family space from κ rows exists iff a Cantor Q-set of size κ exists. A Q-set is uncountable and **every subset in its subspace topology** is Gδ. Use Bool characteristic functions in one direction and finite-prefix families in the other. The fixed-family equivalence is for the prefix coding only. The Moore-space consistency questions are not treated.
 
+### Connected Stone–Čech remainders
+
+[PsiRemainder](../InfinitaryCombinatorics/MAD/PsiRemainder.lean) proves [Hrušák–García Ferreira, Lemma 5.4](https://matmor.unam.mx/~michael/reprints_files/ordering_MAD_families.pdf#page=14) for the actual complement of the Stone–Čech unit image. A lifted clopen meets the remainder exactly when its natural trace is positive. The remainder is connected exactly when every partitioner has a small side, equivalently when the corresponding side on the family is finite. More generally, every relative clopen of the remainder lifts to an ambient clopen, and the inclusion relation between relative clopens is precisely containment of their partitioners modulo the ideal. Connectedness alone is not used to infer a one-point remainder.
+
 ### Luzin families and the obstruction to separation
 
 - [Luzin](../InfinitaryCombinatorics/MAD/Luzin.lean) gives the ω₁ recursion in [Hrušák §3.1, Theorem 2 and Definition 2](https://www.matmor.unam.mx/~michael/preprints_files/rpgt-hrusak.pdf#page=6), starting from any countably infinite AD seed. The new rows satisfy the stronger Luzin* **cardinality** test and hence the Luzin **bounded intersection** test. No two uncountable subfamilies can be separated. The proof is in ZFC, without CH.
@@ -1603,6 +1621,10 @@ The proof follows [Schrittesser, §§2–3](https://arxiv.org/pdf/1703.01806#pag
 `SetIdeal.SparsePackets.zero` bounds the prefix ratios by eventual spacings, and `diagonal` allows an arbitrary finite packet at each stage.
 `SetIdeal.FSigma.sparse_image` decides every residue class on inverse images. The same countable diagonal avoids all earlier inverse images.
 `not_densityZero` excludes the Katětov reduction; `density_extension` extends the given countable AD family in the density-zero ideal against the given test. If a fibre is positive, the small-set witness may be finite. No CH or injectivity is assumed.
+
+### Mrówka's one-point remainder theorem
+
+[FiniteGrouping](../InfinitaryCombinatorics/MAD/FiniteGrouping.lean) preserves MAD under any partition into finite blocks. [BranchMatching](../InfinitaryCombinatorics/MAD/BranchMatching.lean) matches all pairs of uncountable Borel branch hit sets at once. [Mrowka](../InfinitaryCombinatorics/MAD/Mrowka.lean) constructs a MAD family of size 𝔠 with singleton Stone–Čech remainder in ZFC ([Hrušák, Definition 9 and Theorem 16](https://www.matmor.unam.mx/~michael/preprints_files/rpgt-hrusak.pdf#page=16)). This version of the proof treats the two traces simultaneously. Every neighbourhood of a remainder point hits uncountably many branches. Two neighbourhoods with disjoint closures would trap the limit of a matched row in both closures. No CH and no inference from connectedness alone.
 
 ### Happy families and Mathias names
 
@@ -1797,6 +1819,14 @@ Use the front construction for the positive-reservoir order, not the dual filter
 [PsiCells](../InfinitaryCombinatorics/MAD/PsiCells.lean) → [PsiSeparator](../InfinitaryCombinatorics/MAD/PsiSeparator.lean) → [PsiCompatible](../InfinitaryCombinatorics/MAD/PsiCompatible.lean) → [PsiCellUnion](../InfinitaryCombinatorics/MAD/PsiCellUnion.lean) → [PsiCellRepair](../InfinitaryCombinatorics/MAD/PsiCellRepair.lean) → [PsiCellFamily](../InfinitaryCombinatorics/MAD/PsiCellFamily.lean) → [PsiAlmostNormal](../InfinitaryCombinatorics/MAD/PsiAlmostNormal.lean)
 
 [Corral Rojas–Rodrigues–Ronchim, Theorem E, §7](https://arxiv.org/pdf/2611.11025#page=19); [Proposition 2.5](https://arxiv.org/pdf/2611.11025#page=5). Use the repaired argument of Lemmas 7.3–7.8 and Proposition 7.9. Maintain finite cells of countably many compatible partitioners. Repair all old cells before adjoining a separator that **contains** the new test. Under CH this extends each countably infinite AD seed to a MAD. Use the actual Ψ topology: separate each regular closed set from an arbitrary disjoint closed set by disjoint open sets. Non-normality is proved for this same MAD via the previous normality criterion. No edit to the dependency’s normality or Q-set modules, and no claim about the opposite consistency direction.
+
+### Localize the Sacks trace and construct binary quotients of arbitrary MAD spaces
+
+[SacksWindow](../InfinitaryCombinatorics/MAD/SacksWindow.lean) → [PsiZeroDimensional](../InfinitaryCombinatorics/MAD/PsiZeroDimensional.lean) → [PsiGrouping](../InfinitaryCombinatorics/MAD/PsiGrouping.lean) → [RowMatching](../InfinitaryCombinatorics/MAD/RowMatching.lean) → [PsiHeavyWindows](../InfinitaryCombinatorics/MAD/PsiHeavyWindows.lean) → [PsiBinaryQuotient](../InfinitaryCombinatorics/MAD/PsiBinaryQuotient.lean)
+
+[Hrušák–García Ferreira, JSL 68 (2003), pp. 1349–50, Corollary 5.6](https://matmor.unam.mx/~michael/reprints_files/ordering_MAD_families.pdf#page=15). Direct topological proof. Split open sets meeting a nonempty preperfect subset of the compactification; choose labels from the dense natural points. Branches visiting a small set infinitely often inject into that set's countable compact hull. This gives a Katětov reduction to the Sacks trace, hence destruction by any top-valued fresh binary name. Thus Sacks preservation rules out such subsets; both βΨ and its actual remainder have clopen bases. Lemma 5.4 now detects a singleton remainder. No equivalence with Sacks preservation, no claim about iterations, no change to the normality or remainder files.
+
+The same tree lemma, restricted to a prescribed open set, also proves Lemma 5.7, Corollaries 5.8 and 5.11(2) and Theorem 5.10. Start with **any** MAD family A, not just the particular example of #287. Pair rows across every two tests with continuum many old traces. The natural map is a closed continuous surjection, fixing ℕ and having fibres of size at most two. Both families generate the very same ideal. A preperfect subset of the new compactification would yield two disjoint neighbourhood closures; in each window the localized reduction and the cardinal lower bound for a Sacks-destructible restriction give continuum many old rows. One pair now puts a single new row in both closures. Thus both spaces have clopen bases. Under the original wide-partitioner condition (in particular 𝔞 = 𝔠), the same quotient has a singleton remainder. We use the existing finite grouping, actual remainder, and Mrówka predicate of #287, and the existing transport of a MAD on a positive set back to ℕ. No changes to the preceding modules.
 
 ## 参考文献 · References
 

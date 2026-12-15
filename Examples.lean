@@ -4065,6 +4065,15 @@ example {A B : Set (Set ℕ)} (ha : MAD A) (hb : MAD B)
   h.katetov ha hb
 
 end PsiTopOrder
+section PsiRemainder
+open TBE.PsiSpace MADTheory
+
+example {A : Set (Set ℕ)} (h : MAD A) (c : IsConnected (remainder A))
+    (B : Set A) (D : Set ℕ) (p : Partitions B D) (pos : ¬ InIdeal A D) :
+    InIdeal A Dᶜ :=
+  ((no_partitioner_iff_connected h).mp c B D p).resolve_left pos
+
+end PsiRemainder
 section MadLuzin
 open MADTheory
 
@@ -4124,6 +4133,17 @@ example (ch : (𝔠 : Cardinal.{0}) = ℵ₁) :
 example {J : SetIdeal ℕ} (h : J.FSigma) (p : J.Admissible) :
     ¬ SetIdeal.Katetov SetIdeal.densityZero J :=
   h.not_densityZero p
+section Mrowka
+open TBE.PsiSpace MADTheory
+
+example : ∃ A, MAD A ∧ #A = 𝔠 ∧
+    ∀ (S : Set A) (D : Set ℕ), Partitions S D → S.Finite ∨ (Sᶜ : Set A).Finite := by
+  obtain ⟨A,⟨h,⟨x,m⟩⟩,sz⟩ := exists_mrowka
+  refine ⟨A,h,sz,(connected_iff_no_split h).mp ?_⟩
+  rw [m]
+  exact isConnected_singleton
+
+end Mrowka
 open TBE in
 example {p : FreeUltra} {A : Set (Set ℕ)} (ham : MAD A) (hs : #A < p.pseudoNumber) :
     PPseudocompact p (PsiSpace A) :=
@@ -5640,4 +5660,38 @@ example (ch : (𝔠 : Cardinal.{0}) = ℵ₁) :
     ∃ A, MAD A ∧ TBE.PsiSpace.AlmostNormal A ∧ ¬ NormalSpace (TBE.PsiSpace A) :=
   TBE.PsiSpace.exists_almostNormal_mad_ch ch
 
+end InfinitaryCombinatorics
+
+namespace InfinitaryCombinatorics
+open Set Cardinal
+open TBE.PsiSpace MADTheory Forcing TopologicalSpace
+example {A : Set (Set ℕ)} (ha : MAD A) (small : #A < 𝔠) :
+    IsTopologicalBasis {s : Set (remainder A) | IsClopen s} :=
+  (sacks_zero_dimensional ha (fun _ => Sacks.preserves_small ha small)).2
+
+example {A : Set (Set ℕ)} (h : Tight A)
+    (no : ∀ (B : Set A) (D : Set ℕ), Partitions B D → B.Finite ∨ (Bᶜ : Set A).Finite) :
+    ∃ x : PsiBeta A, remainder A = {x} :=
+  (sacks_one_point_iff h.weaklyTight.mad (fun _ => Sacks.preserves_mad h)).mpr no
+end InfinitaryCombinatorics
+
+namespace InfinitaryCombinatorics
+open Set Cardinal
+example {A : Set (Set ℕ)} {Y : Type} (q : A → Y)
+    (h : MADTheory.Grouping.Binary q) : IsClosedMap (MADTheory.Grouping.project q) :=
+  MADTheory.Grouping.project_closed q h.finite
+end InfinitaryCombinatorics
+
+namespace InfinitaryCombinatorics
+open Set Cardinal
+open TBE TBE.PsiSpace MADTheory Invariants TopologicalSpace
+example {A : Set (Set ℕ)} (h : MAD A) :
+    ∃ B, MAD B ∧ BinaryImage A B ∧ IsTopologicalBasis {s : Set (remainder B) | IsClopen s} := by
+  obtain ⟨B,hb,i,_,k,_⟩ := exists_binary_image h
+  exact ⟨B,hb,i,k⟩
+
+example {A : Set (Set ℕ)} (h : MAD A) (e : almostDisjointnessNumber = 𝔠) :
+    ∃ B, Mrowka B ∧ ∀ s, InIdeal B s ↔ InIdeal A s := by
+  obtain ⟨B,hb,k⟩ := exists_mrowka_image h e
+  exact ⟨B,hb,k.1⟩
 end InfinitaryCombinatorics
