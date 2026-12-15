@@ -3053,6 +3053,30 @@ example (h : TerminalAlternative k C i U τ) (hle : τ ≤ omegaStep (omegaStep 
 
 end ForwardTerminalExample
 
+section OmegaSquareExample
+open PCF PcfProject
+universe w
+variable {δ μ τ : Cardinal.{w}} {k : Point δ → Cardinal.{w}}
+  {C : Set (Point δ)} {i : Point δ} {U : PcfProject.Ideal (Point δ)}
+
+/-- Local completeness below the ω² cap at an uncountably cofinal
+cut. Neither least failure nor a preassigned Fréchet trace occurs. -/
+example (h : CutLaw C i U)
+    (hk : ∀ j, ℵ₀ ≤ k j) (hp : ∀ j, #(Point δ) < k j)
+    (hc : ContinuousBelow k) (hg : StrictMono k)
+    (hx : i ∈ StrictLimitPoints C) (hs : (k i).IsSingular)
+    (hw : ∀ j, pseudopower (omegaStep (k j)) = Order.succ (omegaStep (k j)))
+    (hr : ∀ n : ℕ, ∀ ρ < μ, OnSupport (fun j => finStep (k j) (n+1)) C ρ →
+      ρ ∈ Set.range (fun j => finStep (k j) (n+1)))
+    (hcf : Order.cof (Iio i) ≠ ℵ₀) (hlt : τ < μ)
+    (ht : HasTrueCofinality (frame (horizontalRow k 0) U) (length τ))
+    (hle : τ ≤ omegaSquareStep (k i)) :
+    τ ∈ Set.range (horizontalRow k 0) := by
+  by_contra hn
+  exact hle.not_gt (h.omegaSquare_lt hk hp hc hg hx hs hw hr hcf hlt ht hn)
+
+end OmegaSquareExample
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w

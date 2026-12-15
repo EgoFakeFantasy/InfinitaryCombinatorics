@@ -266,6 +266,14 @@ import InfinitaryCombinatorics.PCF.TerminalGap
 import InfinitaryCombinatorics.PCF.TerminalRealization
 import InfinitaryCombinatorics.PCF.TerminalAlternative
 import InfinitaryCombinatorics.PCF.ForwardClub
+import InfinitaryCombinatorics.PCF.CutBoundedTests
+import InfinitaryCombinatorics.PCF.PureBlockExit
+import InfinitaryCombinatorics.PCF.PureBlockIterate
+import InfinitaryCombinatorics.PCF.PureBlockRead
+import InfinitaryCombinatorics.PCF.PureEscapeWindow
+import InfinitaryCombinatorics.PCF.OmegaSquareCut
+import InfinitaryCombinatorics.PCF.OmegaSquareNear
+import InfinitaryCombinatorics.PCF.OmegaSquareClub
 import InfinitaryCombinatorics.PCF.GammaInaccessibility
 import InfinitaryCombinatorics.PCF.StrictCovPP
 import InfinitaryCombinatorics.PCF.StrictCoverSpectrum
