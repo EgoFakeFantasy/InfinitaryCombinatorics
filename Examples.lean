@@ -4047,3 +4047,24 @@ example {P Q : Type} [Preorder P] [Preorder Q] {π : Q → P} (proj : IsProjecti
   proper.of_embedding proj.injective
 
 end ProperProjectionConsumers
+
+namespace InfinitaryCombinatorics
+open Set Cardinal
+example {A : Set (Set ℕ)} {P : Set MADTheory.PsiRepair.Pair}
+    (h : MADTheory.PsiRepair.System A P) (C : Set ℕ) :
+    ∃ B D, A ⊆ B ∧ C ⊆ D ∧ MADTheory.PsiRepair.System B (insert (C,D) P) :=
+  h.extend C
+
+end InfinitaryCombinatorics
+
+namespace InfinitaryCombinatorics
+open Set Cardinal
+example (ch : (𝔠 : Cardinal.{0}) = ℵ₁) (A : Set (Set ℕ)) (ha : R0.AlmostDisjoint A) (hc : A.Countable) :
+    ∃ B, A ⊆ B ∧ MAD B ∧ TBE.PsiSpace.AlmostNormal B ∧ ¬ NormalSpace (TBE.PsiSpace B) :=
+  TBE.PsiSpace.almostNormal_extension_ch ch ha hc
+
+example (ch : (𝔠 : Cardinal.{0}) = ℵ₁) :
+    ∃ A, MAD A ∧ TBE.PsiSpace.AlmostNormal A ∧ ¬ NormalSpace (TBE.PsiSpace A) :=
+  TBE.PsiSpace.exists_almostNormal_mad_ch ch
+
+end InfinitaryCombinatorics
