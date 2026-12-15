@@ -289,6 +289,12 @@ import InfinitaryCombinatorics.PCF.ScreenWindow
 import InfinitaryCombinatorics.PCF.WindowLast
 import InfinitaryCombinatorics.PCF.SlabThreshold
 import InfinitaryCombinatorics.PCF.DoubleEdgeClub
+import InfinitaryCombinatorics.PCF.TracePlateau
+import InfinitaryCombinatorics.PCF.TraceReflection
+import InfinitaryCombinatorics.PCF.TraceTransfer
+import InfinitaryCombinatorics.PCF.TraceEscapes
+import InfinitaryCombinatorics.PCF.TraceLimit
+import InfinitaryCombinatorics.PCF.StationaryTailClub
 import InfinitaryCombinatorics.PCF.GammaInaccessibility
 import InfinitaryCombinatorics.PCF.StrictCovPP
 import InfinitaryCombinatorics.PCF.StrictCoverSpectrum

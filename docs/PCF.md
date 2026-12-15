@@ -1671,6 +1671,15 @@ cof([μ]^{≤θ}, ⊆)≤L。这里不将逐个小支撑的谱界误充为全体
 - `JechSystem.double_screen`：χ 到 τ 间的低标筛选能同时实现，因为第一块的充分高后继均受 χ^{+ω+1} 的同一生成元控制，剩下只需有限交。`heightSlab.tcf_of_graphs` 用生成元及其补集的图测试回收完整尺度，不假设任意乘积超滤集中在图上。
 - `MaximalEdgeAt.support_le`、`edge_le` 交换两支撑即得 X、g 模有界唯一；`FiniteRowClub.stationary_slab_edge_of_failure` 把结论接回驻集多的源切点。没有证明该局部分支不可能，也没有给出原定理所需的全局 club。
 
+## Sh:805 2.7：任意驻集源上的终行双块跳升
+
+[Gitik–Schindler–Shelah，Theorem 2.7](https://shelah.logic.at/files/199386/805.pdf#page=10) 的正有限行假设保持原有的全局值域，纵向 pp 等式仍只在 κⱼ^{+ω}。若终行 club 结论失败：
+
+- `FiniteRowClub.stationary_terminal_jumps`：任给驻集 C，驻集多 i∈acc(C) 上有一个包含 C∩i 及 i 下每一尾段的超滤，**原终行** κⱼ^{+ω+1} 沿此律的真共尾度严格超过 κᵢ^{+ω·2}。这既不是普通 pp 的估计，也不只是在前缀某个有界部分上的见证。
+- `FiniteRowClub.stationary_jump_systems`：先选驻集 E⊆C 及固定 d。对 E 的**每个驻集**子迹 T，都有驻集多 i∈acc(T) 满足：每 n 可选 m≥max(d,n)，在同一 T∩i 上选尾律 Aₙ，使 κⱼ^{+(m+1)} 沿 Aₙ 的真值至少为 (κᵢ^{+ω})^{+(m+1)}。允许 m 与 Aₙ 随 n 变。每个延伸 `(Ideal.finiteSet ℕ).fubini A` 的超滤对偶都保留 T 及全部尾段，且原终行真值均严格越过双块。
+- `TracePlateau.transfer` 用中间驻集的极限点反射有限窗，而非取驻集的可数交；同一行生成元的统一纵向阈值把逃逸提升为对所有低终标生成元的最终回避。故 `FiniteRowClub.omega_of_stationary_tail_bound` 只需在一个驻集源上、在 club 多切点测试全部终行尾律，无须控制有界子迹或 κᵢ 本身的 pp。
+- 接收点未必属于源驻集；跳升值未必低于 μ 或为非法标签，未得原定理无条件结论。
+
 ## 尾序尺度
 
 [ScalePoints](../InfinitaryCombinatorics/PCF/ScalePoints.lean) 在同一 universe 内分开尺度长度 X、坐标 I 和正规基数族 a。这里的比较是最终逐点严格小于。尺度要求每个截面都被某项最终严格支配。通常取 I 为奇异基数 κ 的共尾度，X 为 κ⁺。定理逐一列出对这些参数用到的条件。

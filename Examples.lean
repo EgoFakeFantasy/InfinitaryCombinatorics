@@ -3127,6 +3127,24 @@ example {X : Set (Point δ)} {g : Point δ → ℕ} (h : UniformEdgeAt k X i g �
 
 end UniformSlabExample
 
+section StationaryJumpExample
+open PCF PcfProject
+universe w
+variable {δ μ : Cardinal.{w}} {k : Point δ → Cardinal.{w}}
+  {C : Set (Point δ)} {i : Point δ} {d : ℕ}
+
+/-- Even one sufficiently large tail counterexample entails a real
+prefix excess; the converse would not follow from the definition. -/
+example (hs : ℵ₀ ≤ k i) (h : TailJumpSystem k C i d) : OmegaPrefixExcess k C i := by
+  obtain ⟨A,ha,hA⟩ := h
+  obtain ⟨U,hu,hl⟩ := exists_ultrafilterDual_ideal_extending _ ha.proper
+  obtain ⟨hc,τ,ht,hv⟩ := hA U hu hl
+  have hlt := (omegaStep_singular (hs.trans (lt_omegaStep _).le)).isSuccLimit.succ_lt
+    (lt_omegaStep (omegaStep (k i)))
+  exact ⟨τ,hlt.trans ht,U,hu,fun hn => (hu.small_iff_not_eventually _).mp hn hc.sites,hv⟩
+
+end StationaryJumpExample
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w
