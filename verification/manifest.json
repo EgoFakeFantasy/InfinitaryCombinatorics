@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-12-14T09:52:08.4431168Z",
+  "checked_at_utc": "2026-12-15T08:00:05.5372171Z",
   "lean_toolchain": "leanprover/lean4:v4.30.0",
   "mathlib_revision": "c5ea00351c28e24afc9f0f84379aa41082b1188f",
   "build": "passed",
@@ -7,9 +7,9 @@
   "unfolded_R0_statements": "passed",
   "formalization_statements": "passed",
   "axiom_audit": "passed",
-  "declarations": 8698,
-  "theorem_constants": 6338,
-  "library_modules": 666,
+  "declarations": 8729,
+  "theorem_constants": 6358,
+  "library_modules": 669,
   "permitted_axioms": [
     "propext",
     "Classical.choice",
@@ -19,11 +19,11 @@
   "whitespace_scan": "passed",
   "module_coverage": "passed",
   "base_import_isolation": "passed",
-  "base_modules": 589,
+  "base_modules": 592,
   "R0_snapshot_hashes": "unchanged",
   "source_hashes": [
     {
-      "sha256": "2db7f7eed4f5445137a2523fa2841070c8bedfa73751909e1964293f4e7b8377",
+      "sha256": "c50c53043d75ea1a98e68faa0a503a9bdb523c942cd38b3013f1da079a724f6e",
       "path": "Audit.lean"
     },
     {
@@ -31,7 +31,7 @@
       "path": "CheckFormalizations.lean"
     },
     {
-      "sha256": "b05302896c84aec590310991ff8d235a31f731e456553951c3e811feb96c1e30",
+      "sha256": "ddcf54338ee9d9b33db961e855f98a520b483116bb9cd58df59563cf8486f274",
       "path": "Examples.lean"
     },
     {
@@ -163,7 +163,7 @@
       "path": "Formalizations/Roitman/NonFI.lean"
     },
     {
-      "sha256": "7be4b93099db31c15c470c77060347771cd8df2910b224d63ea36a714729457b",
+      "sha256": "2daccc5e110abad7cfcbdce15a13984040dedc7a633d2c55a476983a69094c42",
       "path": "InfinitaryCombinatorics.lean"
     },
     {
@@ -1261,6 +1261,18 @@
     {
       "sha256": "ad5ebecf2fbccd1a1afa9aac393eb709b3ab62b36d2d6ce314acdc5b2601e2db",
       "path": "InfinitaryCombinatorics/MAD/BlockSplitting.lean"
+    },
+    {
+      "sha256": "cbd015785066f5f717edf343ee16cc602a922ab82feb6d44ad61cc0877fb0226",
+      "path": "InfinitaryCombinatorics/MAD/BlockSS.lean"
+    },
+    {
+      "sha256": "b0d40c5c51c5ba4b2d8c46326372e4bb163b31a80b962afe05197264e355f9e5",
+      "path": "InfinitaryCombinatorics/MAD/BlockSSCategory.lean"
+    },
+    {
+      "sha256": "3677ad872c870ed65c6d2a5658ed4b25ccb7c69e726af21e5d7f6f459b6433b0",
+      "path": "InfinitaryCombinatorics/MAD/BlockSSWidth.lean"
     },
     {
       "sha256": "bba73533b3150892196b7bb005a83228d5f1c8a19a6ccc4c20162150a49ebad8",

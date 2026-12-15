@@ -122,6 +122,9 @@ import InfinitaryCombinatorics.MAD.AnalyticCover
 import InfinitaryCombinatorics.MAD.FinIntersectionExtension
 import InfinitaryCombinatorics.MAD.PseudocompactExtension
 import InfinitaryCombinatorics.MAD.Modulo
+import InfinitaryCombinatorics.MAD.BlockSS
+import InfinitaryCombinatorics.MAD.BlockSSCategory
+import InfinitaryCombinatorics.MAD.BlockSSWidth
 import InfinitaryCombinatorics.Partitions.Ramsey
 import InfinitaryCombinatorics.Partitions.Normal
 import InfinitaryCombinatorics.Partitions.Bounds

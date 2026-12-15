@@ -4022,3 +4022,21 @@ example {P Q : Type} [Preorder P] [Preorder Q] {π : Q → P} (proj : IsProjecti
   proper.of_embedding proj.injective
 
 end ProperProjectionConsumers
+
+namespace InfinitaryCombinatorics
+open Set Cardinal
+open MADTheory SetIdeal Invariants.Cichon
+example {A : Set (Set ℕ)} (ha : MAD A) (hc : #A < covering category) :
+    BlockSS A ↔ SS A := (blockSS_agree ha.1.1 hc).1
+
+end InfinitaryCombinatorics
+
+namespace InfinitaryCombinatorics
+open Set Cardinal
+open MADTheory
+example {A : Set (Set ℕ)} {b : ℕ → Set ℕ} (ha : MAD A) (hb : BlockSeq b)
+    (h : ∀ W : Set ℕ, W.Infinite → ¬ InIdeal A (⋃ i ∈ W, b i)) (n : ℕ) :
+    {i | (b i).ncard ≤ n}.Finite :=
+  (noCapture_iff.mpr h).width ha hb n
+
+end InfinitaryCombinatorics
