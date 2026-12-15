@@ -4184,6 +4184,19 @@ example {A : Set (Set ℕ)} (h : MAD A) {B : Type} [CompleteBooleanAlgebra B]
   (rapid_subsets (generated_happy h.1) g i s).2
 
 end HappyRapid
+section RamseyTests
+open Forcing Forcing.HappyMathias
+
+example {J : SetIdeal ℕ} (hj : J.Admissible) (hu : J.IsUltrafilterDual) :
+    J.MeetsTallGaunt ↔ ∀ (x y : ℕ → Completion (Condition J)),
+      genericValue J x ⊓ infiniteValue y ⊓ subsetValue y x ≤ genericValue J y :=
+  (SetIdeal.happy_iff_meets_tall_gaunt hj hu).symm.trans (happy_iff_hereditary hj hu)
+
+example {A : Set (Set ℕ)} (ha : MeasureTheory.AnalyticSet (MADTheory.adCodes A)) :
+    MeasureTheory.AnalyticSet (SetIdeal.codes (generatedIdeal A)) :=
+  MADTheory.analytic_generated ha
+
+end RamseyTests
 section MadConstructions
 open MADTheory Invariants
 
