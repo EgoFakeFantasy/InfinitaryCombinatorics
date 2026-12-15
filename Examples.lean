@@ -3698,6 +3698,27 @@ example (h : SiteScheduleWitness k μ B Y i τ U V) {d : ℕ}
   exact ⟨Z,D,q,ha.ultra,fun n => (ha.run n).outer⟩
 end CommonScreenExamples
 
+section RecurrentTerminalPrefixExamples
+open PCF PcfProject
+universe w
+variable {δ μ : Cardinal.{w}} {k b : Point δ → Cardinal.{w}}
+  {G : Cardinal.{w} → Set (Point δ × ℕ)} {i j : Point δ}
+  {E Q T S : Set (Point δ)} {V : Point δ → PcfProject.Ideal (Point δ)}
+
+/-- The very same readings work on a chosen cofinal subfamily. -/
+example (h : RecurrentPrefixTower k μ G E Q T V b) (hs : S ⊆ T)
+    (hi : i ∈ StrictLimitPoints S) :
+    HasTrueCofinality (frame b (cutWindow (S ∩ Iio i) i hi.1)) (length (b i)) :=
+  h.restrict hs hi
+
+/-- Missing labels at different cuts are interleaved with the original bases,
+not merely listed in a second auxiliary spectrum. -/
+example (h : RecurrentPrefixTower k μ G E Q T V b)
+    (hi : i ∈ T) (hj : j ∈ T) (hlt : i < j) (hn : b i ∉ range (horizontalRow k 0)) :
+    omegaSquareStep (k i) < b i ∧ b i < k j ∧ G (b i) ⊆ G (b j) :=
+  ⟨h.sharp i hi hn,h.interleaved i hi j hj hlt,h.nested j hj i hi hlt.le⟩
+end RecurrentTerminalPrefixExamples
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w
