@@ -207,6 +207,16 @@ import InfinitaryCombinatorics.PCF.PacketReadouts
 import InfinitaryCombinatorics.PCF.PacketBlockGate
 import InfinitaryCombinatorics.PCF.PacketGateReadout
 import InfinitaryCombinatorics.PCF.PacketGateClub
+import InfinitaryCombinatorics.PCF.HeightCofinality
+import InfinitaryCombinatorics.PCF.RisingHeights
+import InfinitaryCombinatorics.PCF.HeightCone
+import InfinitaryCombinatorics.PCF.HeightDichotomy
+import InfinitaryCombinatorics.PCF.TailCapture
+import InfinitaryCombinatorics.PCF.HeightLimit
+import InfinitaryCombinatorics.PCF.HeightCountableGap
+import InfinitaryCombinatorics.PCF.HeightSiteCone
+import InfinitaryCombinatorics.PCF.PrescribedLaw
+import InfinitaryCombinatorics.PCF.PrescribedLawClub
 import InfinitaryCombinatorics.PCF.GammaInaccessibility
 import InfinitaryCombinatorics.PCF.StrictCovPP
 import InfinitaryCombinatorics.PCF.StrictCoverSpectrum

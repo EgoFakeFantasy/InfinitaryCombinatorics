@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-12-15T15:37:25.6347159Z",
+  "checked_at_utc": "2026-12-15T16:16:33.1413211Z",
   "lean_toolchain": "leanprover/lean4:v4.30.0",
   "mathlib_revision": "c5ea00351c28e24afc9f0f84379aa41082b1188f",
   "build": "passed",
@@ -7,9 +7,9 @@
   "unfolded_R0_statements": "passed",
   "formalization_statements": "passed",
   "axiom_audit": "passed",
-  "declarations": 12046,
-  "theorem_constants": 8691,
-  "library_modules": 1010,
+  "declarations": 12096,
+  "theorem_constants": 8720,
+  "library_modules": 1020,
   "permitted_axioms": [
     "propext",
     "Classical.choice",
@@ -19,11 +19,11 @@
   "whitespace_scan": "passed",
   "module_coverage": "passed",
   "base_import_isolation": "passed",
-  "base_modules": 931,
+  "base_modules": 941,
   "R0_snapshot_hashes": "unchanged",
   "source_hashes": [
     {
-      "sha256": "ec778aa9a29623a1e11deac6f3cb147c9806b21c41e2bbce4238cfb8b1d82985",
+      "sha256": "64fbfcf485a7eaf5b824e9071bbf75a14297ecb842c023a0b201f4ebfde27190",
       "path": "Audit.lean"
     },
     {
@@ -31,7 +31,7 @@
       "path": "CheckFormalizations.lean"
     },
     {
-      "sha256": "fb1ccfb01d33327d673cbd87a36e535ef29dab3fba719962d2fcd27b272696ca",
+      "sha256": "e2d511f7433c8de661a57c0d22d4729ba1b9b01e0717f6e06f78bb5ffaddfc55",
       "path": "Examples.lean"
     },
     {
@@ -2639,7 +2639,7 @@
       "path": "InfinitaryCombinatorics/Partitions/Sparse.lean"
     },
     {
-      "sha256": "5998bedc71f611ba8b33932370e368d9ac79783a75ad02f5f27edf7643a2a3e0",
+      "sha256": "03c689ba5e7057b3441dc2df1e8d9a3f70b85056804459f30c93c2b867e1a8fd",
       "path": "InfinitaryCombinatorics/PCF.lean"
     },
     {
@@ -3103,6 +3103,30 @@
       "path": "InfinitaryCombinatorics/PCF/GraphSum.lean"
     },
     {
+      "sha256": "93332ce0f5f879b783469fd3932ed796f0166e76a6d7988f6c666a23c8eb4b5b",
+      "path": "InfinitaryCombinatorics/PCF/HeightCofinality.lean"
+    },
+    {
+      "sha256": "7bb3ec6f92d30c452d92720c120ddaf8be7ba34f1c1edf13b27a2292f04cc030",
+      "path": "InfinitaryCombinatorics/PCF/HeightCone.lean"
+    },
+    {
+      "sha256": "5936fd2143c2e92bb1fa508d2bf66e177349647d5ac2036e1310a3af50b1f86d",
+      "path": "InfinitaryCombinatorics/PCF/HeightCountableGap.lean"
+    },
+    {
+      "sha256": "691afaea7da043a8dee3e1e6eebabc636bdc08aaf02a97202762e602f913ceae",
+      "path": "InfinitaryCombinatorics/PCF/HeightDichotomy.lean"
+    },
+    {
+      "sha256": "29b6519a102a503bdf5667161ee1aa475ba426ea7174b327f781849ba9623078",
+      "path": "InfinitaryCombinatorics/PCF/HeightLimit.lean"
+    },
+    {
+      "sha256": "e9beb2f690c689a5c146166599054380648a95bf2de6379eb870614e863e191a",
+      "path": "InfinitaryCombinatorics/PCF/HeightSiteCone.lean"
+    },
+    {
       "sha256": "1af8d676c03856df64c1d0f13ad1bc993bc82484251d7417a6ff422aaed9666f",
       "path": "InfinitaryCombinatorics/PCF/HistoryBound.lean"
     },
@@ -3347,6 +3371,14 @@
       "path": "InfinitaryCombinatorics/PCF/PpWidthStability.lean"
     },
     {
+      "sha256": "df032858f29a04d0bab01ff1a4ac6a16e02821d0840fcb806f2a15c105a9eff6",
+      "path": "InfinitaryCombinatorics/PCF/PrescribedLaw.lean"
+    },
+    {
+      "sha256": "8a283d5f0ca8c18c35d28cf7dab999b3128c9344c21c2beb9d1fe243e050e9f1",
+      "path": "InfinitaryCombinatorics/PCF/PrescribedLawClub.lean"
+    },
+    {
       "sha256": "67a8c72519d5ac145a197a02c963f05ac9483b704e87fe0abb14e822fe8e02ff",
       "path": "InfinitaryCombinatorics/PCF/PrescribedPpCuts.lean"
     },
@@ -3417,6 +3449,10 @@
     {
       "sha256": "a62193eb142e4d36eab6b28a189a735a8d533afcb446efb3d44ad490cd5a57b4",
       "path": "InfinitaryCombinatorics/PCF/RevisedPower.lean"
+    },
+    {
+      "sha256": "915d274d3c30fe0c59b4b896377fe952aff1982b9f65e3564dd69876bce2d417",
+      "path": "InfinitaryCombinatorics/PCF/RisingHeights.lean"
     },
     {
       "sha256": "f22be4e9666effdb60118d2de2e968cf68a7e64880150edeae9e354796fac60f",
@@ -3665,6 +3701,10 @@
     {
       "sha256": "488d647dd0fa52d01499feb5cab98558d093e6a6865f964caa02ab74622345b3",
       "path": "InfinitaryCombinatorics/PCF/SubsetPowers.lean"
+    },
+    {
+      "sha256": "5754cee01a7c1071f056f640c5b9782c756bd0d4976989e14f080bf36856eba5",
+      "path": "InfinitaryCombinatorics/PCF/TailCapture.lean"
     },
     {
       "sha256": "d29636e7244145fd9050881d6a279c9de8bcb5ee479d06442c0dcfa6d6956030",

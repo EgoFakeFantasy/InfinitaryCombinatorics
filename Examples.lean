@@ -2927,6 +2927,27 @@ example (h : GateRealization k B F p T τ W) (hk : ℵ₀ ≤ #T)
 
 end PacketGateExample
 
+section PrescribedHeightExample
+open PCF PcfProject
+universe w
+variable {I : Type w} {k : I → Cardinal.{w}} {F : ℕ → Set I} {p : I → ℕ → I}
+  {U : PcfProject.Ideal I} {τ : Cardinal.{w}}
+
+/-- Even the menu and site-dependent lower bound can be prescribed
+in the success branch; the two true values still use the old law. -/
+example (H : I → Set ℕ) (hH : ∀ i, IsCofinal (H i)) (l : I → ℕ)
+    (h : HeightCone U (fun g => ∀ i, g i ∈ H i) (JointHeightValue k F p U τ)) :
+    ∃ g : I → ℕ, (∀ i, g i ∈ H i ∧ l i < g i) ∧
+      HasTrueCofinality (frame (fun i => finStep (k i) (g i+1)) U) (length τ) ∧
+      HasTrueCofinality (frame (fun i => finStep (k (p i (g i))) (g i+1)) U) (length τ) := by
+  obtain ⟨d,hd⟩ := h
+  choose g hg hb using fun i => hH i (max (d i) (l i) + 1)
+  exact ⟨g,fun i => ⟨hg i,lt_of_le_of_lt (le_max_right _ _) (Nat.lt_of_succ_le (hb i))⟩,
+    (hd g hg (U.eventually_of_forall fun i =>
+      lt_of_le_of_lt (le_max_left _ _) (Nat.lt_of_succ_le (hb i)))).2⟩
+
+end PrescribedHeightExample
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w
