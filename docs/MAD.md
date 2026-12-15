@@ -371,6 +371,11 @@ Boolean 覆盖不必是逐点覆盖；每一层漏掉的点单独证为至多可
 - [Saturation](../InfinitaryCombinatorics/MAD/Saturation.lean) 对应 [Shelah，Sh:935 定义 0.3(4)](https://arxiv.org/pdf/0904.0816#page=2)。`ShelahSaturated` 要求每个正集模有限包含一个成员，等价于模有限包含连续统多个成员。证明在给定正集内抽出连续统多个两两几乎不交的正集：第 k 列只在前 k+1 个迹中各取一点。
 - 库的 `CompletelySeparable` 要求真正包含。在每个成员上作任意有限修改保持原理想及模有限饱和，但给所有成员添加同一点会破坏真正包含。`ShelahSaturated.rectify` 同时挑选代表元使真正包含成立，还可原封保留指定的、大小严格小于连续统的子族，无需连续统正则。两种**存在命题**等价，未假设无条件存在。
 
+### 奇异极限与同一族中的局部谱
+
+- [SpectrumLimits](../InfinitaryCombinatorics/MAD/SpectrumLimits.lean) 在已有的 `spectrum_refine` 与 `spectrum_countable_sup` 之上证明 [Shelah–Spinas §0, pp. 1–2](https://arxiv.org/pdf/1402.5616#page=1) 记载的 Hechler 必要条件：若 κ 奇异且 sup(Sp ∩ κ) = κ，则 κ ∈ Sp。索引为 κ 的初始序数中的共尾集；不假设 cf κ 可数，也不要求 cf κ 自身在谱中。
+- 对任意给定的 MAD 族 A 和每个 a ∈ A 上指定的谱值 k(a)，构造**同一个** MAD 族 M，使每个 a 都在 I(M) 的正侧，且 M 的真实限制在子类型 a 上是大小恰好 k(a) 的 MAD。不同旧块的交只有有限大，因此不会给该迹族增添成员。这里不主张谱的力迫实现定理，也不把可数共尾度的孤立谱点排除在外。
+
 ### 函数、谱与拓扑
 
 - [van Douwen 族](../InfinitaryCombinatorics/MAD/VanDouwen.lean) 在无额外基数假设下构造大小为 𝔠 的两两最终不同函数族。用未使用的函数作为储备，每步处理一个无穷定义域上的部分函数。[Graphs](../InfinitaryCombinatorics/MAD/Graphs.lean) 给出真正的子类型定义域表述，并证明加入竖列后函数图像构成 MAD 当且仅当原族满足 van Douwen 条件。
@@ -782,6 +787,11 @@ The proof follows [Schrittesser, §§2–3](https://arxiv.org/pdf/1703.01806#pag
 
 - [Saturation](../InfinitaryCombinatorics/MAD/Saturation.lean) formalizes [Shelah, Sh:935, Definition 0.3(4)](https://arxiv.org/pdf/0904.0816#page=2). For `ShelahSaturated`, each positive set almost contains a member, equivalently continuum many. Inside any positive set of a MAD ideal we produce a continuum-sized antichain of positive sets modulo finite: column k takes one fresh point from each of the first k+1 traces.
 - Here `CompletelySeparable` means literal containment. Arbitrary finite changes to each member preserve the ideal and saturation; adding a common point defeats literal containment. Conversely, `ShelahSaturated.rectify` simultaneously chooses representatives giving literal containment while fixing any prescribed subfamily smaller than the continuum, without assuming regularity. Thus the two **existence statements** are equivalent; no unconditional existence is claimed.
+
+### Singular limits and simultaneous local spectra
+
+- [SpectrumLimits](../InfinitaryCombinatorics/MAD/SpectrumLimits.lean) adds Hechler’s singular-limit condition, as stated by [Shelah and Spinas, §0](https://arxiv.org/pdf/1402.5616#page=1), to `spectrum_refine` and `spectrum_countable_sup`: a singular κ with sup(Sp ∩ κ) = κ belongs to Sp. The index set is a cofinal subset of the initial ordinal. Its size need not itself be realized.
+- Given a MAD family A and a prescribed spectrum value k(a) on each row, a single MAD family M makes every such a positive for I(M), with a MAD trace of exactly k(a) on the subtype a. Rows from other blocks add no infinite traces. This is not a forcing realization theorem, and it does not exclude isolated spectrum points of countable cofinality.
 
 ### Functions, spectrum and topology
 

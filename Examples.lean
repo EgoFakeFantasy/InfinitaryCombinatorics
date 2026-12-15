@@ -3865,6 +3865,19 @@ example {A : Set (Set ℕ)} (ha : MADTheory.ShelahSaturated A) (ht : MADTheory.T
   refine ⟨range f, fun a h => ⟨⟨a, h.1⟩, keep ⟨a, h.1⟩ h.2⟩, cs, cs.1, fun s hs => ?_⟩
   obtain ⟨b, mem, hit⟩ := ht.2 s (fun n => mt (eq _).mpr (hs n))
   exact ⟨b, (eq _).mpr mem, hit⟩
+section MadSpectrumLimits
+open MADTheory
+
+example {κ : Cardinal.{0}} (h : κ.IsSingular)
+    (hl : sSup (madCardinals ∩ Iio κ) = κ) : κ ∈ madCardinals :=
+  spectrum_singular_limit h hl
+
+example {A : Set (Set ℕ)} (ha : MAD A) (k : A → Cardinal.{0}) (hk : ∀ a, k a ∈ madCardinals) :
+    ∃ M, MAD M ∧ ∀ a : A, ¬ InIdeal M a.val ∧ MAD (traceFamily M a.val) ∧
+      #(traceFamily M a.val) = k a :=
+  spectrum_local ha k hk
+
+end MadSpectrumLimits
 section MadConstructions
 open MADTheory Invariants
 
