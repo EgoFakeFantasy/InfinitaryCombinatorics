@@ -5435,3 +5435,26 @@ example (h : SetIdeal.covering Invariants.Cichon.category = 𝔠) :
   Forcing.Sacks.mad_of_cov_category h
 
 end InfinitaryCombinatorics
+
+namespace InfinitaryCombinatorics
+open Set Cardinal
+open TBE.PsiSpace.Stars Invariants
+
+example {A : Set (Set ℕ)} (ha : ADFamily A) :
+    Strong .menger (TBE.PsiSpace A) ↔ #A < dominatingNumber :=
+  strong_star_menger_iff ha
+
+example {A : Set (Set ℕ)} (ha : ADFamily A) (h : supportCof A ≤ #A) :
+    Ordinary .hurewicz (TBE.PsiSpace A) ↔ #A < boundingNumber :=
+  ordinary_iff_of_support ha h
+
+example (X : Type) [Infinite X] :
+    Order.cof (ℕ → Finset X) = max dominatingNumber (Order.cof (PCF.FixedSets X ℵ₀)) :=
+  table_cof X
+
+example (h : boundingNumber = ℵ₁) (lt : ℵ₁ < dominatingNumber) :
+    ∃ A, R0.AlmostDisjoint A ∧ #A = ℵ₁ ∧ Strong .menger (TBE.PsiSpace A) ∧
+      ¬ Ordinary .hurewicz (TBE.PsiSpace A) :=
+  strong_menger_not_star_hurewicz h lt
+
+end InfinitaryCombinatorics

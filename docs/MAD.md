@@ -812,6 +812,12 @@ Boolean 覆盖不必是逐点覆盖；每一层漏掉的点单独证为至多可
 
 在 cov(𝓜) = 𝔠 下，将大小小于 𝔠 的任意无限 AD 族扩为单次 Sacks 不可毁灭的 MAD。逐个二叉树标记处理，若无旧成员有正拉回，则利用 Cantor 空间中少于 cov(𝓜) 个例外集同时避开全部旧成员。不要求 𝔞 = 𝔠，也不声称输出规模或迭代保持。
 
+### PsiStarThresholds
+
+[PsiStars](../InfinitaryCombinatorics/MAD/PsiStars.lean) → [PsiStrongStars](../InfinitaryCombinatorics/MAD/PsiStrongStars.lean) → [PsiStarRows](../InfinitaryCombinatorics/MAD/PsiStarRows.lean) → [PsiFiniteRows](../InfinitaryCombinatorics/MAD/PsiFiniteRows.lean) → [PsiRowNumbers](../InfinitaryCombinatorics/MAD/PsiRowNumbers.lean) → [PsiStarObstructions](../InfinitaryCombinatorics/MAD/PsiStarObstructions.lean) → [PsiStarThresholds](../InfinitaryCombinatorics/MAD/PsiStarThresholds.lean)
+
+对实际 Ψ 空间的一般开覆盖，分别给出选点和选有限开集族的 star-Menger、star-Hurewicz 判据。强版本的阈值为 𝔡、𝔟；若 cof([A]^ℵ₀) ≤ |A|，通常版本有相应阈值。计算有限行表的逐点共尾数与无穷命中数，复用已有 PCF 覆盖引理。不要求极大性，不对其余奇异基数作无条件推广。
+
 ## English
 
 Import `InfinitaryCombinatorics` and open `InfinitaryCombinatorics.MADTheory`. See [Examples](../Examples.lean). MAD families are infinite here. A positive set lies outside the generated ideal I(A). Complete separability requires literal containment of a member.
@@ -1695,6 +1701,12 @@ Use the front construction for the positive-reservoir order, not the dual filter
 [SacksCantorGuard](../InfinitaryCombinatorics/Forcing/SacksCantorGuard.lean) → [SacksPerfectAvoidance](../InfinitaryCombinatorics/Forcing/SacksPerfectAvoidance.lean) → [SacksTraceEscape](../InfinitaryCombinatorics/Forcing/SacksTraceEscape.lean) → [SacksMadExtension](../InfinitaryCombinatorics/Forcing/SacksMadExtension.lean)
 
 [Brendle–Yatabe, Theorem 3.4.1](https://www.matmor.unam.mx/~michael/preprints_files/brendle_yatabe.pdf#page=19). Under cov(𝓜) = 𝔠, extend any infinite AD family of size below 𝔠, without assuming 𝔞 = 𝔠. Given a binary-tree injection, reuse a member with a positive pullback if available. Otherwise use uniform tail avoidance on a Cantor cube for fewer than cov(𝓜) old members. The result is orthogonal to every old member simultaneously and has positive pullback. Handling all labels yields maximality and preservation under every Boolean condition for a single Sacks forcing. No assertion on the size of the extension or on iterated forcing.
+
+### Prove the star-Menger and star-Hurewicz tests for Isbell–Mrówka spaces
+
+[PsiStars](../InfinitaryCombinatorics/MAD/PsiStars.lean) → [PsiStrongStars](../InfinitaryCombinatorics/MAD/PsiStrongStars.lean) → [PsiStarRows](../InfinitaryCombinatorics/MAD/PsiStarRows.lean) → [PsiFiniteRows](../InfinitaryCombinatorics/MAD/PsiFiniteRows.lean) → [PsiRowNumbers](../InfinitaryCombinatorics/MAD/PsiRowNumbers.lean) → [PsiStarObstructions](../InfinitaryCombinatorics/MAD/PsiStarObstructions.lean) → [PsiStarThresholds](../InfinitaryCombinatorics/MAD/PsiStarThresholds.lean)
+
+[Tsaban, §§1–2](https://arxiv.org/pdf/1405.7208#page=2), including Bonanzinga–Matveev's strong tests. Quantify over arbitrary open covers of the actual Ψ-space. Point selections characterize |A| < 𝔡 and |A| < 𝔟. Ordinary finite subfamilies give exact finite-row tests. For infinite X, pointwise cofinality of Fin(X)^ω is max(𝔡, cof([X]^ℵ₀)), and catching every table on infinitely many coordinates has minimum max(𝔟, cof([X]^ℵ₀)). Reuse the PCF covering API. When cof([A]^ℵ₀) ≤ |A|, the two ordinary thresholds agree with the corresponding strong ones. Include the continuum obstruction, finite-index alephs, the 𝔟 = 𝔠 corollary, and the ℵ₁ = 𝔟 < 𝔡 separation example. No assumption of maximality and no unconditional size characterization for the remaining singular cases.
 
 ## 参考文献 · References
 

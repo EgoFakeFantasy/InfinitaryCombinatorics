@@ -218,6 +218,13 @@ import InfinitaryCombinatorics.Forcing.SacksCantorGuard
 import InfinitaryCombinatorics.Forcing.SacksPerfectAvoidance
 import InfinitaryCombinatorics.Forcing.SacksTraceEscape
 import InfinitaryCombinatorics.Forcing.SacksMadExtension
+import InfinitaryCombinatorics.MAD.PsiStars
+import InfinitaryCombinatorics.MAD.PsiStrongStars
+import InfinitaryCombinatorics.MAD.PsiStarRows
+import InfinitaryCombinatorics.MAD.PsiFiniteRows
+import InfinitaryCombinatorics.MAD.PsiRowNumbers
+import InfinitaryCombinatorics.MAD.PsiStarObstructions
+import InfinitaryCombinatorics.MAD.PsiStarThresholds
 import InfinitaryCombinatorics.Partitions.Ramsey
 import InfinitaryCombinatorics.Partitions.Normal
 import InfinitaryCombinatorics.Partitions.Bounds
