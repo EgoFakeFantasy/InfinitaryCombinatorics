@@ -1351,6 +1351,20 @@ cof([μ]^{≤θ}, ⊆)≤L。这里不将逐个小支撑的谱界误充为全体
 这是 [Shelah, Sh:E12, Note 6.12](https://shelah.logic.at/files/155919/E12.pdf#page=20)
 中改变宽度的生成元步骤，两个谱使用同一 σ。
 
+### Sh:E12, Note 6.12：普通 pp 的宽度稳定门槛
+
+[PpWidthStability](../InfinitaryCombinatorics/PCF/PpWidthStability.lean)
+证明 [Shelah, Sh:E12, Note 6.12，第一个蕴含](https://shelah.logic.at/files/155919/E12.pdf#page=20)。
+设 μ=ℵ_α 奇异、cf μ≤θ≤κ<μ。若 pp_θ(μ)<ℵ_{α+θ⁺}，
+则 `represented_iff_of_short_jump` 给出宽度上界 κ 和 θ 的每个表示命题等价；
+`ppAt_eq_of_short_jump` 得 pp_κ(μ)=pp_θ(μ)。
+这里 θ、κ 是可取等的定义域大小上界，θ⁺ 以初始序数加到 α 后，
+没有额外的强极限、正则宽度或小奇异基数假设。
+
+`gamma_iff_of_short_jump` 及 `ppGammaStrict_eq_of_short_jump` 还提供固定正则
+σ≤cf μ 时的同完备度 Γ 谱与上确界版本，亦不需额外的覆盖假设。
+这里没有把右侧换成无完备度限制的普通 pp，不宣称印文第二项的混合等式。
+
 ## 尾序尺度
 
 [ScalePoints](../InfinitaryCombinatorics/PCF/ScalePoints.lean) 在同一 universe 内分开尺度长度 X、坐标 I 和正规基数族 a。这里的比较是最终逐点严格小于。尺度要求每个截面都被某项最终严格支配。通常取 I 为奇异基数 κ 的共尾度，X 为 κ⁺。定理逐一列出对这些参数用到的条件。

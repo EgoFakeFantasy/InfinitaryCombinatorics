@@ -2367,6 +2367,21 @@ example {μ σ θ τ : Cardinal.{w}} {l : Point θ → Cardinal.{w}}
 
 end SpectrumSamplesExample
 
+section PpWidthStabilityExample
+open PCF PcfProject
+universe w
+
+/-- When pp itself has a short jump over μ, it is already the
+ordinary pseudopower using any larger domain bound below μ. -/
+example {μ κ : Cardinal.{w}} {α : Ordinal.{w}}
+    (hm : μ.IsSingular) (ha : ℵ_ α = μ)
+    (hk : μ.ord.cof ≤ κ) (hκ : κ < μ)
+    (hj : pseudopower μ < ℵ_ (α + (Order.succ μ.ord.cof).ord)) :
+    ppAt μ κ = pseudopower μ :=
+  ppAt_eq_of_short_jump hm ha le_rfl hk hκ hj
+
+end PpWidthStabilityExample
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w
