@@ -1336,6 +1336,21 @@ cof([μ]^{≤θ}, ⊆)≤L。这里不将逐个小支撑的谱界误充为全体
 于是 `strictCov_of_minimal_pp` 覆盖所有 κ<τ≤μ、1<σ≤κ 的 cov(μ, μ, τ, σ)。
 这里只需 μ 一点的 pp 值；不处理 κ=ℵ₀，亦不宣称在 pp(μ)>μ⁺ 时得到一般等式。
 
+### 在同一生成元系统中反射小支撑上的尾共尾数
+
+[TailWitnesses](../InfinitaryCombinatorics/PCF/TailWitnesses.lean) 和
+[SpectrumSamples](../InfinitaryCombinatorics/PCF/SpectrumSamples.lean)
+记录见证某个真共尾数的同一理想：它在给定支撑上集中，含所有标签有界的初段，且为 σ 完备。
+每个标签选一份大小至多 θ 的见证，对其并取一次小覆盖。
+`generator_tail_of_representatives` 通过同一套具有内部标签测试的生成元，将这次覆盖提升到全域某个尾部。
+
+对奇异 μ 和正则 σ，若 σ≤cf μ≤θ<μ，且 Γ(θ⁺,σ) 表示谱可列在 θ 个位置，
+则 `gamma_iff_of_short_spectrum` 将每个更宽的 Γ 表示命题还原到该谱。
+包括可能取到的正则极限端点，表中可有重复或多余标签。
+无需 cov(θ,σ,σ,2)≤θ，也不要求整个 pcf 谱渐进。
+这是 [Shelah, Sh:E12, Note 6.12](https://shelah.logic.at/files/155919/E12.pdf#page=20)
+中改变宽度的生成元步骤，两个谱使用同一 σ。
+
 ## 尾序尺度
 
 [ScalePoints](../InfinitaryCombinatorics/PCF/ScalePoints.lean) 在同一 universe 内分开尺度长度 X、坐标 I 和正规基数族 a。这里的比较是最终逐点严格小于。尺度要求每个截面都被某项最终严格支配。通常取 I 为奇异基数 κ 的共尾度，X 为 κ⁺。定理逐一列出对这些参数用到的条件。

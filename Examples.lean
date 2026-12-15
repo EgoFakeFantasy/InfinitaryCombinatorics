@@ -2351,6 +2351,22 @@ example {X : Type w} {μ : Cardinal.{w}} (hX : #X = μ) (hm : μ.IsSingular)
 
 end SingleBlockPpExample
 
+section SpectrumSamplesExample
+open PCF PcfProject
+universe w
+
+/-- Even when the ambient product itself cannot be thinned in place,
+its cofinality can be recovered on a smaller support elsewhere. -/
+example {μ σ θ τ : Cardinal.{w}} {l : Point θ → Cardinal.{w}}
+    (hm : μ.IsSingular) (hs : σ.IsRegular)
+    (hσ : σ ≤ μ.ord.cof) (hθ : μ.ord.cof ≤ θ) (ht : θ < μ)
+    (hl : ∀ ν, GammaRepresentable μ (Order.succ θ) σ ν → ν ∈ range l)
+    (h : GammaRepresentable μ μ σ τ) : GammaRep μ θ σ τ :=
+  (gammaRepresentable_succ_iff hm ht).mp
+    ((gamma_iff_of_short_spectrum hm hs hσ hθ ht ht hl).mp h)
+
+end SpectrumSamplesExample
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w

@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-12-15T08:01:52.5018792Z",
+  "checked_at_utc": "2026-12-15T08:09:23.9538208Z",
   "lean_toolchain": "leanprover/lean4:v4.30.0",
   "mathlib_revision": "c5ea00351c28e24afc9f0f84379aa41082b1188f",
   "build": "passed",
@@ -7,9 +7,9 @@
   "unfolded_R0_statements": "passed",
   "formalization_statements": "passed",
   "axiom_audit": "passed",
-  "declarations": 8838,
-  "theorem_constants": 6452,
-  "library_modules": 687,
+  "declarations": 8846,
+  "theorem_constants": 6459,
+  "library_modules": 689,
   "permitted_axioms": [
     "propext",
     "Classical.choice",
@@ -19,11 +19,11 @@
   "whitespace_scan": "passed",
   "module_coverage": "passed",
   "base_import_isolation": "passed",
-  "base_modules": 610,
+  "base_modules": 612,
   "R0_snapshot_hashes": "unchanged",
   "source_hashes": [
     {
-      "sha256": "d833881274102b7a21347df3cf5165b1eab22859c5100f14cb9a4179004811c7",
+      "sha256": "312861015db7fd8f13f7e91ae54314f00056ef3ae85afb4b0526476d3db0c296",
       "path": "Audit.lean"
     },
     {
@@ -31,7 +31,7 @@
       "path": "CheckFormalizations.lean"
     },
     {
-      "sha256": "58f67f2d595fb5236057c4c0bd414cbc8e3fc3976ffdebf2d2d3ea783410c963",
+      "sha256": "892356dd9db67c554522293d5adf14602ebccb8cc8dec3ac19d71f12be522070",
       "path": "Examples.lean"
     },
     {
@@ -1699,7 +1699,7 @@
       "path": "InfinitaryCombinatorics/Partitions/Sparse.lean"
     },
     {
-      "sha256": "8c6d3453d83cb943488b46f7ad8a22c1cbc2c257445c7e83c5b5c9a1feaf1738",
+      "sha256": "b1d87998252fdbb233e4a23e96ba57103d7fee8f7e2a6a1cc12bd999ec9dd47f",
       "path": "InfinitaryCombinatorics/PCF.lean"
     },
     {
@@ -2343,6 +2343,10 @@
       "path": "InfinitaryCombinatorics/PCF/Spectrum.lean"
     },
     {
+      "sha256": "bdcf6f716d5f29377b99736fb7eb0d488dbe4a2efd459095deaa0aaf727f31e6",
+      "path": "InfinitaryCombinatorics/PCF/SpectrumSamples.lean"
+    },
+    {
       "sha256": "3912cbc7e6b43e4d694815646ac50bc1ec2d7de397c5bb1ec68f265c670300a7",
       "path": "InfinitaryCombinatorics/PCF/SquareScale.lean"
     },
@@ -2405,6 +2409,10 @@
     {
       "sha256": "488d647dd0fa52d01499feb5cab98558d093e6a6865f964caa02ab74622345b3",
       "path": "InfinitaryCombinatorics/PCF/SubsetPowers.lean"
+    },
+    {
+      "sha256": "d29636e7244145fd9050881d6a279c9de8bcb5ee479d06442c0dcfa6d6956030",
+      "path": "InfinitaryCombinatorics/PCF/TailWitnesses.lean"
     },
     {
       "sha256": "49a71b0abeb9acbe200825afa660407e35ed2fdda83787e7a29f541f3ebd80f2",
