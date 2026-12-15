@@ -5852,3 +5852,22 @@ example (ch : (𝔠 : Cardinal.{0}) = ℵ₁) :
   obtain ⟨_,_,_,_,C,joint⟩ := ed_aleph_two_mad ch
   exact ⟨C,joint.2.1,joint.1.2.2,joint.2.2.2.2.2.1⟩
 end InfinitaryCombinatorics
+
+namespace InfinitaryCombinatorics
+open Cardinal Set PCF
+section PartitionEscapeExample
+universe u v
+variable {I : Type u} {J : Type v} {a : I → Cardinal.{u}} {μ : Cardinal.{u}}
+
+/-- At the singular limit only the true cofinalities of witnesses
+escaping the whole partition need a bound. -/
+example (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i)
+    (p : I → J) (hm : μ.IsSingular) (hbelow : ∀ i, a i < μ)
+    (hcut : ∀ ξ < μ, ∃ F : Finset J, ∀ i, a i ≤ ξ → p i ∈ F)
+    (hs : ∀ j, HasSpectralSystem (fun i : {i // p i = j} => a i.val))
+    (hpp : ppGammaStrict μ (Order.succ #I) ℵ₀ ≤ Order.succ μ) :
+    ∃ B, SpectralSystem a (fun x : {ν // Possible a ν} => x.val) B :=
+  HasSpectralSystem.of_local_tail_pp hr hp p hm hbelow hcut hs hpp
+
+end PartitionEscapeExample
+end InfinitaryCombinatorics

@@ -3968,6 +3968,15 @@ private def requiredNames9 : Array Lean.Name := #[
     `InfinitaryCombinatorics.Formalizations.A2.normalizedPullback_at_zero,
     `InfinitaryCombinatorics.Formalizations.A2.normalizedPullback_on_zero_cone]
 
+private def partitionEscapeNames : Array Lean.Name :=
+  #[`InfinitaryCombinatorics.PCF.EscapingPossible,
+    `InfinitaryCombinatorics.PCF.escapingPossible_iff_outside_finite,
+    `InfinitaryCombinatorics.PCF.HasSpectralSystem.of_unique_escape,
+    `InfinitaryCombinatorics.PCF.EscapingPossible.push_support,
+    `InfinitaryCombinatorics.PCF.HasSpectralSystem.of_finite_escape,
+    `InfinitaryCombinatorics.PCF.EscapingPossible.gamma_of_bounded_blocks,
+    `InfinitaryCombinatorics.PCF.HasSpectralSystem.of_local_tail_pp]
+
 open Lean Elab Command in
 run_elab do
   let env ← getEnv
@@ -3980,7 +3989,8 @@ run_elab do
     requiredNames6 ++
     requiredNames7 ++
     requiredNames8 ++
-    requiredNames9
+    requiredNames9 ++
+    partitionEscapeNames
   for name in required do
     unless env.contains name do
       throwError "Required declaration missing: {name}"

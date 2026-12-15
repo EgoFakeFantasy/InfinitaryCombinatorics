@@ -156,6 +156,7 @@ import InfinitaryCombinatorics.PCF.SpectralKernel
 import InfinitaryCombinatorics.PCF.SpectralHull
 import InfinitaryCombinatorics.PCF.SpectralTransfer
 import InfinitaryCombinatorics.PCF.SpectralPasting
+import InfinitaryCombinatorics.PCF.SpectralEscapePasting
 import InfinitaryCombinatorics.PCF.SpectralIdeal
 import InfinitaryCombinatorics.PCF.SpectralFixedPoint
 import InfinitaryCombinatorics.PCF.SpectralPairIdeal
