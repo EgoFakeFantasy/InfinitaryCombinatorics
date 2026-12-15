@@ -2,6 +2,8 @@
 
 [中文](README.md) | [English](README.en.md)
 
+The [Apache-2.0 license](LICENSE) covers the project’s original Lean sources in the main library only. Existing terms and attribution are unchanged; see [NOTICE](NOTICE).
+
 This Lean 4 and mathlib library provides reusable definitions and theorems for almost disjoint families, splitting, colorings, disjoint types and ordinal ladders.
 
 The [square and cardinal characteristics guide](docs/SquareCichon.md) covers approachability and the special Aronszajn tree from weak square, the ladder construction for MAD families, scale points on well orders, very good scales from square and local GCH, and the generating inequalities and two equalities of Cichoń’s diagram. The [Jensen](Jensen/README.md) and [Suslin independence](Principles/Suslin/README.md) subprojects check object-language proofs separately against YesMetaZFC. The [countable-support project](Forcing/CountableSupport/README.md) uses its internal model semantics for proper iterations and reading reals.
