@@ -4022,3 +4022,17 @@ example {P Q : Type} [Preorder P] [Preorder Q] {π : Q → P} (proj : IsProjecti
   proper.of_embedding proj.injective
 
 end ProperProjectionConsumers
+
+namespace InfinitaryCombinatorics
+open Set Cardinal
+open MADTheory SetIdeal
+
+-- Every such family is a counterexample to the corresponding finite-to-one reduction.
+example {A : Set (Set ℕ)} (ha : R0.AlmostDisjoint A) (hc : #A < 𝔠) :
+    ∃ M : Set (Set ℕ), A ⊆ M ∧ MAD M ∧ ¬ KatetovBlass (generatedIdeal M) Conv.ideal := by
+  obtain ⟨M,h,hm,hn⟩ := Conv.extension ha hc
+  exact ⟨M,h,hm,fun r => hn r.katetov⟩
+
+example : ∃ M : Set (Set ℕ), MAD M ∧ ¬ Katetov (generatedIdeal M) Conv.ideal :=
+  Conv.exists_mad
+end InfinitaryCombinatorics
