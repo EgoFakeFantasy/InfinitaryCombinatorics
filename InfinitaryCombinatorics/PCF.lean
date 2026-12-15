@@ -150,6 +150,10 @@ import InfinitaryCombinatorics.PCF.RowCutWidth
 import InfinitaryCombinatorics.PCF.RowGapThreshold
 import InfinitaryCombinatorics.PCF.PrescribedPpSegments
 import InfinitaryCombinatorics.PCF.RowGapLocation
+import InfinitaryCombinatorics.PCF.UnsplitSpectrum
+import InfinitaryCombinatorics.PCF.UnsplitGenerators
+import InfinitaryCombinatorics.PCF.SpectralKernel
+import InfinitaryCombinatorics.PCF.SpectralEscape
 import InfinitaryCombinatorics.PCF.GammaInaccessibility
 import InfinitaryCombinatorics.PCF.StrictCovPP
 import InfinitaryCombinatorics.PCF.StrictCoverSpectrum
