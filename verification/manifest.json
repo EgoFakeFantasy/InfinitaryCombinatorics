@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-12-14T09:52:08.4431168Z",
+  "checked_at_utc": "2026-12-15T08:37:47.6794882Z",
   "lean_toolchain": "leanprover/lean4:v4.30.0",
   "mathlib_revision": "c5ea00351c28e24afc9f0f84379aa41082b1188f",
   "build": "passed",
@@ -7,9 +7,9 @@
   "unfolded_R0_statements": "passed",
   "formalization_statements": "passed",
   "axiom_audit": "passed",
-  "declarations": 8698,
-  "theorem_constants": 6338,
-  "library_modules": 666,
+  "declarations": 8715,
+  "theorem_constants": 6352,
+  "library_modules": 668,
   "permitted_axioms": [
     "propext",
     "Classical.choice",
@@ -19,11 +19,11 @@
   "whitespace_scan": "passed",
   "module_coverage": "passed",
   "base_import_isolation": "passed",
-  "base_modules": 589,
+  "base_modules": 591,
   "R0_snapshot_hashes": "unchanged",
   "source_hashes": [
     {
-      "sha256": "2db7f7eed4f5445137a2523fa2841070c8bedfa73751909e1964293f4e7b8377",
+      "sha256": "1f337f92e07a5bc9aacd05fba95d67872990c96cdef5273096f5cdb73aa0f21a",
       "path": "Audit.lean"
     },
     {
@@ -31,7 +31,7 @@
       "path": "CheckFormalizations.lean"
     },
     {
-      "sha256": "b05302896c84aec590310991ff8d235a31f731e456553951c3e811feb96c1e30",
+      "sha256": "e620f0064e918cbb202593cad8903fc8db76a08f33fe0b1e81317c2ed265c9e5",
       "path": "Examples.lean"
     },
     {
@@ -163,7 +163,7 @@
       "path": "Formalizations/Roitman/NonFI.lean"
     },
     {
-      "sha256": "7be4b93099db31c15c470c77060347771cd8df2910b224d63ea36a714729457b",
+      "sha256": "9f834db873315b10ef36d912c40d0ac5d9e43b0423c5a36d98911f648c564ee0",
       "path": "InfinitaryCombinatorics.lean"
     },
     {
@@ -393,6 +393,10 @@
     {
       "sha256": "ed255afecef8e42be06032223ff630b4e0ae49af03c8460bc32509a2cc955507",
       "path": "InfinitaryCombinatorics/Forcing/CohenSplitting.lean"
+    },
+    {
+      "sha256": "0335707f63581d03ec96f1f1e01609c782e1b4b7207a99524d0edc484db90bdc",
+      "path": "InfinitaryCombinatorics/Forcing/CohenSquare.lean"
     },
     {
       "sha256": "51bf52f6987cf0a60b64e1fd6f08e6a5083f10a3172396620c2a9a5cdf1bce7c",
@@ -1537,6 +1541,10 @@
     {
       "sha256": "7fe06cd176cb88a163ebd743a47241e4d78c3996eb364a25085735cd908c0733",
       "path": "InfinitaryCombinatorics/MAD/Souslin.lean"
+    },
+    {
+      "sha256": "5842512c2baf7aa7917990d9ee8eea42f4cefa01c78d207341a0ae9c6c2f0e25",
+      "path": "InfinitaryCombinatorics/MAD/SparseOn.lean"
     },
     {
       "sha256": "23b6f043bac80e148d20e76eae6ff5cd5759aa7ad42c6b693f3a7eacd31b9afe",

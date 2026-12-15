@@ -4022,3 +4022,20 @@ example {P Q : Type} [Preorder P] [Preorder Q] {π : Q → P} (proj : IsProjecti
   proper.of_embedding proj.injective
 
 end ProperProjectionConsumers
+
+namespace InfinitaryCombinatorics
+open Set Cardinal
+example {J : SetIdeal ℕ} (h : SetIdeal.FiniteSquareLike J) : SetIdeal.DenseHit J :=
+  h.denseHit
+
+end InfinitaryCombinatorics
+
+namespace InfinitaryCombinatorics
+open Set Cardinal
+open Forcing in
+example {A : Set (Set ℕ)} (h : SetIdeal.FiniteSquareLike (generatedIdeal A))
+    (I : Type) {v : ℕ → Completion (Cohen.Poset I)} (hv : InfiniteName v) :
+    (⨅ a : A, finiteOn v a.val) = ⊥ :=
+  (Cohen.resistant_of_finiteSquareLike h I).family hv
+
+end InfinitaryCombinatorics
