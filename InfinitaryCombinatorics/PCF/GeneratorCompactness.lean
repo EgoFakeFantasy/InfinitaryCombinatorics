@@ -122,7 +122,7 @@ theorem generatorUnion_compact_on (S : Set I) {T : Y → Set I}
     exact hgood ⟨x,hx⟩ i hi' (fun y hy => hit y (mem_iUnion.mpr ⟨⟨x,hx⟩,hy⟩))
   have step (ν : Cardinal.{u}) : ∀ x, b x = ν → enough (B x) := by
     induction ν using (wellFounded_lt : WellFounded (α := Cardinal.{u}) (· < ·)).induction with
-    | ind ν ih =>
+    | h ν ih =>
       rintro x rfl
       by_cases hall : ∀ y, B x ⊆ T y
       · exact ⟨∅,by simpa using hs.pos,fun i hi _ y => hall y hi⟩

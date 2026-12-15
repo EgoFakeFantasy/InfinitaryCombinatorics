@@ -173,7 +173,7 @@ theorem progressive_tcf_of_tails (hm : μ.IsSingular) (hr : ∀ i, (a i).IsRegul
     (he : ∀ ξ < μ, J.Eventually fun i => ξ < a i) :
     HasTrueCofinality (frame a J) (length (Order.succ μ)) := by
   have ht := isRegular_succ hm.aleph0_le
-  have hb : (belowIdeal a (Order.succ (Order.succ μ))).Small (· ∈ univ) := by
+  have hb : (belowIdeal a (Order.succ (Order.succ μ))).Small (· ∈ Set.univ) := by
     intro U hU _
     obtain ⟨ν,hν,hc⟩ := ultra_tcf_indexed hr hU
     exact (cofBelow_iff a hc _).mpr (Order.lt_succ_iff.mpr

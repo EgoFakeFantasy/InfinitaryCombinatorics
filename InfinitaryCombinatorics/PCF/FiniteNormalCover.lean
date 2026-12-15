@@ -41,7 +41,7 @@ theorem least_cofinality_extension (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I
       (hx V hv fun hs => (hv.small_iff_not_eventually X).mp hs he))
   obtain ⟨B,hB⟩ := progressive_generator hr hp (show Possible a ν from ⟨hν,U,hu,ht⟩)
   have hK := (J.localize_isProper_iff (· ∈ B)).mpr
-    (fun hs => ultra_generator hr hp hB hu ht (hju B hs))
+    (fun hs => ultra_generator hr hp hB hu ht (hju B.Mem hs))
   have he : (J.localize (· ∈ B)).Eventually (· ∈ B) := J.subset_small J.empty_small fun _ h => h.1 h.2
   exact ⟨ν,hν,hle,⟨U,hu,hju,ht⟩,B,hB,hK,
     (hB.tcf_of_eventually hr hp hK (Ideal.le_trans hle (J.le_localize _)) he).2⟩
@@ -71,12 +71,12 @@ theorem stationary_finStep_hit (hd : δ.IsRegular) (hu : ℵ₀ < δ) (hl : δ <
   have hhigh : μ < ν := by
     by_contra! hno
     have hlo := below_le_of_tails hm hr he
-    have hsmall := below_mono d (Order.succ_le_succ hno) B hB.small
+    have hsmall := below_mono d (Order.succ_le_succ hno) B.Mem hB.small
     exact hB' ((pointNS hd hu).subset_small (hlo _ hsmall) fun i h' => h'.1.2)
   obtain ⟨j,rfl⟩ := mem_finStep_interval hhigh hbound
   have heS : K.Eventually (· ∈ S) := (pointNS hd hu).subset_small
     (pointNS hd hu).empty_small fun _ h' => h'.1 h'.2
-  exact ⟨j,U,hU,(fun h' => (hU.small_iff_not_eventually S).mp h' (hku _ heS)),h⟩
+  exact ⟨j,U,hU,(fun h' => (hU.small_iff_not_eventually S.Mem).mp h' (hku _ heS)),h⟩
 
 /-- One club lies inside a prescribed collection of generators
 covering the finite window. We allow a map into a larger ambient

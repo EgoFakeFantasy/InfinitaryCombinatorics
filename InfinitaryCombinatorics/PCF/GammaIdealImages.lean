@@ -82,7 +82,7 @@ theorem imageCofinal_empty_iff (hr : ∀ i, (a i).IsRegular) (hs : 0 < σ) :
   constructor
   · intro h g S hS
     by_cases hn : S.Nonempty
-    · let K := (Ideal.emptyOnly I).localize S
+    · let K := (Ideal.emptyOnly I).localize S.Mem
       have hk : K.IsProper := (Ideal.localize_isProper_iff _ _).mpr
         fun he => he hn.choose hn.choose_spec
       have hv : K.Eventually (· ∈ S) := fun _ h => h.1 h.2

@@ -95,7 +95,7 @@ theorem address_mono (hx : ¬ InIdeal A X) (hy : ¬ InIdeal A Y) (sub : AlmostSu
       ¬ PosSplit A Y (cut σ H (address σ H A Y) i) := by
     have wf : WellFounded ((· < ·) : SIndex → SIndex → Prop) := wellFounded_lt
     induction i using wf.induction with
-    | ind i ih =>
+    | h i ih =>
       have e := same_cut σ H (D := address σ H A Y) (E := address σ H A X)
         (i := i) fun j u => (ih j u (u.trans l)).1
       have s := transfer sub (early_small σ H ha hx l)

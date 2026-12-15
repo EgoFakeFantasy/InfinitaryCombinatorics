@@ -49,13 +49,13 @@ theorem Generates.tcf_of_eventually {I : Type u} {b : I → Cardinal.{u}}
   obtain ⟨U,hU,hl⟩ := exists_ultrafilterDual_ideal_extending _ hj
   obtain ⟨ν,hν,hu⟩ := ultra_tcf_indexed hr hU
   have hpos : ¬ U.Small (· ∈ B) := fun hn =>
-    (hU.small_iff_not_eventually B).mp hn (hl _ he)
+    (hU.small_iff_not_eventually B.Mem).mp hn (hl _ he)
   have hub := Order.lt_succ_iff.mp ((cofBelow_iff b hu _).mp (h.small U hU hpos))
   have hge : τ ≤ ν := by
     by_contra! ht
     obtain ⟨E,hE⟩ := progressive_generator hr hp (show Possible b ν from ⟨hν,U,hU,hu⟩)
-    have hsmall := below_mono b (Order.succ_le_of_lt ht) E hE.small
-    exact ultra_generator hr hp hE hU hu (hl E (hle E hsmall))
+    have hsmall := below_mono b (Order.succ_le_of_lt ht) E.Mem hE.small
+    exact ultra_generator hr hp hE hU hu (hl E.Mem (hle E.Mem hsmall))
   obtain rfl := le_antisymm hub hge
   obtain ⟨s⟩ := (carries_iff hr hp hν B).mpr h.small
   exact ⟨hν,tcf_of_scale b hν ((s.withLargerIdeal K (localize_le hle he)).toScale hj)⟩
