@@ -1661,6 +1661,16 @@ cof([μ]^{≤θ}, ⊆)≤L。这里不将逐个小支撑的谱界误充为全体
 
 以上是失败的必要条件，未消去最后缺失高度、未命名中间极限或 ω² 以上的可能性，并非原定理的全局 club 结论。
 
+## Sh:805 2.7：同一最大支撑、同一阈值与完整尾区尺度
+
+仍在 [Gitik–Schindler–Shelah，Theorem 2.7](https://shelah.logic.at/files/199386/805.pdf#page=10) 的共同正有限行迹 C 上。记 χ=κᵢ，i 为极限切点，χ 奇异。若 C∩i 上某个尾超滤在终行读到全局标签以外的 τ<μ 且 τ≤χ^{+ω·2}，则：
+
+- `CutLaw.maximal_edge`：存在一块共尾支撑 X⊆C∩i 和一个高度函数 g，使 C∩i 上每个尾超滤 V 的终行真值为 τ 当且仅当 X∈V。只用一个坏律启动，不要求 τ 为最小非法值；选择支撑和 g 在量化全部 V 之前。
+- `UniformEdgeAt`：X 上的终行模有界理想有 τ 尺度。同一 g 模有界趋于无穷；X 上每个尾超滤在 g 处的有限行变高乘积都读到某个 ν>χ、ν≠τ（不要求 ν 唯一或小于 τ），任何严格高于 g 的图均读 τ。
+- `UniformEdgeAt.slab_iff`：任取截断 d。对全部站 j∈X 与高度 n≥d(j) 上的实际因子 κⱼ^{+(n+1)}，把只碰有界多站的集合视为小集。这个完整乘积有真共尾度 τ，当且仅当模有界有 g(j)<d(j)。Examples 检查常值截断永远不够。这里每一站要求整个尾区，不是只在某个图上或只对 Fubini 极限。
+- `JechSystem.double_screen`：χ 到 τ 间的低标筛选能同时实现，因为第一块的充分高后继均受 χ^{+ω+1} 的同一生成元控制，剩下只需有限交。`heightSlab.tcf_of_graphs` 用生成元及其补集的图测试回收完整尺度，不假设任意乘积超滤集中在图上。
+- `MaximalEdgeAt.support_le`、`edge_le` 交换两支撑即得 X、g 模有界唯一；`FiniteRowClub.stationary_slab_edge_of_failure` 把结论接回驻集多的源切点。没有证明该局部分支不可能，也没有给出原定理所需的全局 club。
+
 ## 尾序尺度
 
 [ScalePoints](../InfinitaryCombinatorics/PCF/ScalePoints.lean) 在同一 universe 内分开尺度长度 X、坐标 I 和正规基数族 a。这里的比较是最终逐点严格小于。尺度要求每个截面都被某项最终严格支配。通常取 I 为奇异基数 κ 的共尾度，X 为 κ⁺。定理逐一列出对这些参数用到的条件。

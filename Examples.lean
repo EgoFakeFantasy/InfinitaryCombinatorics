@@ -3105,6 +3105,28 @@ example (h : CutLaw C i U)
 
 end SameEdgeExample
 
+section UniformSlabExample
+open PCF PcfProject
+universe w
+variable {δ μ τ : Cardinal.{w}} {k : Point δ → Cardinal.{w}}
+  {C : Set (Point δ)} {i : Point δ} {U : PcfProject.Ideal (Point δ)}
+
+/-- A constant cutoff never suffices on this same support. -/
+example {X : Set (Point δ)} {g : Point δ → ℕ} (h : UniformEdgeAt k X i g τ)
+    (hk : ∀ j, ℵ₀ ≤ k j) (hp : ∀ j, #(Point δ) < k j)
+    (hτ : τ.IsRegular) {hi : ∃ j, j < i} (m : ℕ) :
+    ¬ HasTrueCofinality (frame (rowArray k)
+      (heightSlab (cutWindow X i hi) (fun j n => (j,n+1)) (fun _ => m))) (length τ) := by
+  intro ht
+  have he := (h.slab_iff hk hp hτ _).mp ht
+  obtain ⟨hst,_,hd,_,_⟩ := h
+  let K := cutWindow X i hi
+  have hK : K.IsProper := strict_cut_proper hst.2.1
+  exact hK.not_eventually_false
+    (K.eventually_mono (K.eventually_and he (hd m)) fun _ hj => hj.1.not_ge hj.2.le)
+
+end UniformSlabExample
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w

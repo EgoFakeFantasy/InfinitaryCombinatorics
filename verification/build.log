@@ -1,4 +1,4 @@
-ℹ [3695/3821] Replayed Formalizations.A1.Check
+ℹ [3713/3836] Replayed Formalizations.A1.Check
 info: Formalizations/A1/Check.lean:91:0: 'InfinitaryCombinatorics.Formalizations.A1.cantorPair_closedForm' depends on axioms: [propext, Quot.sound]
 info: Formalizations/A1/Check.lean:92:0: 'InfinitaryCombinatorics.Formalizations.A1.countable_convex_partition' depends on axioms: [propext,
  Classical.choice,
@@ -19,12 +19,15 @@ info: Formalizations/A1/Check.lean:97:0: 'InfinitaryCombinatorics.Formalizations
 info: Formalizations/A1/Check.lean:98:0: 'InfinitaryCombinatorics.Formalizations.A1.KA_implies_KAomegaOne' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-✔ [3815/3827] Built InfinitaryCombinatorics.PCF.SquareBlocks (1.6s)
-✔ [3817/3827] Built InfinitaryCombinatorics.PCF.EdgeLimit (1.4s)
-✔ [3818/3827] Built InfinitaryCombinatorics.PCF.TransposeExit (1.3s)
-✔ [3820/3827] Built InfinitaryCombinatorics.PCF.UnnamedHeightEdge (1.4s)
-✔ [3823/3827] Built InfinitaryCombinatorics.PCF.SameLawEdge (1.4s)
-✔ [3824/3827] Built InfinitaryCombinatorics.PCF.EdgeClub (1.4s)
-✔ [3825/3827] Built InfinitaryCombinatorics.PCF (1.3s)
-✔ [3826/3827] Built InfinitaryCombinatorics (2.2s)
-Build completed successfully (3827 jobs).
+✔ [3825/3836] Built InfinitaryCombinatorics.PCF.GraphSlab (1.5s)
+✔ [3826/3836] Built InfinitaryCombinatorics.PCF.SlabScreens (1.5s)
+✔ [3827/3836] Built InfinitaryCombinatorics.PCF.FiniteBlockScreens (1.4s)
+✔ [3828/3836] Built InfinitaryCombinatorics.PCF.CutScreen (1.3s)
+✔ [3829/3836] Built InfinitaryCombinatorics.PCF.ScreenLaw (1.3s)
+✔ [3830/3836] Built InfinitaryCombinatorics.PCF.ScreenWindow (1.4s)
+✔ [3831/3836] Built InfinitaryCombinatorics.PCF.WindowLast (1.3s)
+✔ [3832/3836] Built InfinitaryCombinatorics.PCF.SlabThreshold (1.3s)
+✔ [3833/3836] Built InfinitaryCombinatorics.PCF.DoubleEdgeClub (1.3s)
+✔ [3834/3836] Built InfinitaryCombinatorics.PCF (1.1s)
+✔ [3835/3836] Built InfinitaryCombinatorics (1.0s)
+Build completed successfully (3836 jobs).
