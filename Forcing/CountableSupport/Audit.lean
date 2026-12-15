@@ -41,6 +41,7 @@ import TraceSuccessor
 import MillerOmegaTwoExact
 import MathiasMadForced
 import MillerMadValues
+import MadSharedTheory
 import Lean
 
 open InfinitaryCombinatorics.CountableSupport
@@ -174,6 +175,22 @@ open InfinitaryCombinatorics.CountableSupport
 #print axioms Values.miller_mad_model
 #print axioms Values.miller_mad_consistency
 #print axioms Values.derives_millerMadForced
+#print axioms Mad.common_budget
+#print axioms Mad.positive_over_small
+#print axioms Mad.member_small
+#print axioms Mad.tight_of_one_hit
+#print axioms Mad.ideal_diagonalization
+#print axioms Mad.small_checked
+#print axioms Mad.tight_and_maximal
+#print axioms Values.derives_millerKeepsOneHit
+#print axioms Values.miller_preserves_one_hit
+#print axioms Miller.tight_mad_all
+#print axioms Values.derives_millerKeepsTightMad
+#print axioms Values.miller_small_tight
+#print axioms Values.mathias_no_small_tight
+#print axioms Values.tight_dc_models
+#print axioms Values.tight_dc_consistency
+#print axioms Values.tight_dc_independence
 #print axioms split_iff
 #print axioms reflect_survival
 #print axioms preserved_prefix

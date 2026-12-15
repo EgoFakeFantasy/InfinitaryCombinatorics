@@ -210,6 +210,15 @@ For the classical comparison, see Fischer–Mejía, [*Splitting, bounding, and a
 
 这里的正集须在任意尾段逃出任意内部有限个成员的并。命中整列正集的是原族中的同一个成员，而非任意理想元素。先由 CH 在地模型内部构造该族，保持定理本身不需 CH。沿原可数支撑 Miller 迭代，任意行的每个有效条件都强迫原族仍是满足这一命中性质的 MAD，允许扩张中出现新的正集列。地模型满足 CH 时，在其 ω₂ 行用同一检查映射得到上述全部数值与极小见证。这里的模型无外部良基或 ω 标准性前提，结论不是一般适当力迫迭代定理。
 
+### Ideal-tight MADs and a common consistency base · 理想型 tight MAD 与共同理论
+
+* [MadIdealRows](MadIdealRows.lean) follows [Guzmán-González et al., *Generic existence of MAD families*, Definition 3.3](https://www.matmor.unam.mx/~oguzman/GenericMAD.pdf#page=7). Given any sequence of positive sets, a **single member of the generated ideal** must meet them all infinitely often. This does not require one member of the almost disjoint family. All finite supports and bounded errors are internal.
+* [MadIdealTrace](MadIdealTrace.lean) applies `OneHit` to the old ideal itself, not to the family generating it. In the extension the checked old ideal is a collection of small sets; it need not be the full new ideal. Gathering the finite supports by internal induction shows that a new row positive for the checked MAD is positive for this collection. This step also handles nonstandard finite subfamilies.
+* [MillerTightMad](MillerTightMad.lean) transfers `OneHit` through the existing Miller trace theorem for arbitrary collections. [MillerTightMadForced](MillerTightMadForced.lean) derives `Values.derives_millerKeepsTightMad` in Project ZFC at every row and every valid condition of any countable-support Miller iteration, without CH. `Miller.tight_mad_all` works with the supplied generic and check map on any ground and chooses a witness from the checked **old** ideal even for new positive rows. This is not a general theorem on all proper iterations, nor a claim about arbitrary prescribed elementary-submodel master conditions.
+* [MadSharedTheory](MadSharedTheory.lean) combines the independent long Miller and Mathias constructions over the same **theory**, not inside one extension. In the Project proof system `Values.tight_dc_consistency` and `Values.tight_dc_independence` give consistency of each choice and non-derivability of either choice over **ZFC + 𝔡 = 𝔠 = ℵ₂** for the existence of an infinite tight MAD of size at most ℵ₁. The negative direction uses 𝔞 = ℵ₂, not merely destruction of checked families. The metatheory uses the existing upstream CH model construction.
+
+这里 tight 的见证是生成理想中的同一个集合，而不要求是 MAD 族的成员。把旧理想本身代入 Miller 迹定理，逐个搬运旧小集；并不把旧理想的检查名等同于扩张中的整个理想。对内部有限族归纳后，即使正集列是新的，也可用一个旧理想成员同时无限命中。这样得到无 CH、任意长度和任意行的实际可数支撑 Miller 迭代保持。两条长迭代另给出对共同理论 ZFC + 𝔡 = 𝔠 = ℵ₂ 的独立性：大小不超过 ℵ₁ 的无限 tight MAD 可有可无。反面来自对所有 MAD 的下界，不只是旧族失效。
+
 ## Small families / 小基数族
 
 [CountableBounds](CountableBounds.lean) diagonalizes over internal countable families. An injection assigns slots to the members, so empty families and unused slots need no special enumeration. For splitting, the argument uses the same thinning and diagonal reservoir as classical Mathias forcing. [Reaping](Reaping.lean) turns any reaping family into an unbounded family of at most its size.
