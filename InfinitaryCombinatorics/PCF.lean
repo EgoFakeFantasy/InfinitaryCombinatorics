@@ -159,6 +159,12 @@ import InfinitaryCombinatorics.PCF.FiniteRowTrace
 import InfinitaryCombinatorics.PCF.CountableRowGap
 import InfinitaryCombinatorics.PCF.PacketLift
 import InfinitaryCombinatorics.PCF.CountableRowClub
+import InfinitaryCombinatorics.PCF.RowTailTransfer
+import InfinitaryCombinatorics.PCF.FinitePacketMap
+import InfinitaryCombinatorics.PCF.PacketInterchange
+import InfinitaryCombinatorics.PCF.UniformPacketCut
+import InfinitaryCombinatorics.PCF.PacketFusion
+import InfinitaryCombinatorics.PCF.PacketSiteClub
 import InfinitaryCombinatorics.PCF.GammaInaccessibility
 import InfinitaryCombinatorics.PCF.StrictCovPP
 import InfinitaryCombinatorics.PCF.StrictCoverSpectrum

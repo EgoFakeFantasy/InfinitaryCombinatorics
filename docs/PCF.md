@@ -1521,6 +1521,16 @@ cof([μ]^{≤θ}, ⊆)≤L。这里不将逐个小支撑的谱界误充为全体
 
 这是对反例的必要条件，还没有排除这些可数包，亦未宣称 2.7 的无条件结论已证。
 
+## Sh:805 2.7：对指定水平超滤同步压缩的截点
+
+参见 [Gitik–Schindler–Shelah, Theorem 2.7, pp.10–11](https://shelah.logic.at/files/199386/805.pdf#page=10)。
+下列是为原问题推导的必要条件，不是原文的逐句翻译。仍采用 `FiniteRowClub` 的正有限行，未使用某个初段模有界理想的指定真共尾度。
+
+- `RowTailTransfer`、`FinitePacketMap`：给定一个俱乐部上的 ω+1 行标 τ，**先于**任何见证该行标的水平超滤 U 选择有限包 Fₙ 与替换映射 p(i,n)；高行的替代标签来自原第 n 行，并严格低于 τ。对每个这样的 U，各点 i 可独立保留共尾的高度集 Hᵢ（只需 U 几乎处处共尾）。将每点的相对 Fréchet 理想推到替代坐标后再按 U 求和，所得指定真理想本身的商积有真共尾度 τ。
+- `PacketInterchange`：也可以在各点任给不同自由超滤；各自求替代坐标的超积真共尾度，再模原 U 取积，所得仍为 τ。没有交换 Fubini 两个量词的顺序。
+- `UniformPacketCut`、`PacketFusion`：固定 U 后得到同一无界高度集 R 和同一截点 χ。在 R 上，对每个下界 ξ<χ，U 几乎处处最终越过 ξ；对每个无界 S⊆R，U 几乎处处在 S 上无穷次回到 χ 以下。不可把“对每个 S”移至 U 量词内部。
+- `PacketSiteClub` 的 `FiniteRowClub.prescribed_packet_of_failure` 在 ω+1 结论失败时给出原序列的真实截点 χ=k(t)，其中 cf(t)=ω、χ<τ≤pp(χ)。原 U 集中于 t 之前，上述两个性质可以直接改写为替代基数下标 p(i,n) 对原下标序 t 的逼近。这并未排除这样的截点。
+
 ## 尾序尺度
 
 [ScalePoints](../InfinitaryCombinatorics/PCF/ScalePoints.lean) 在同一 universe 内分开尺度长度 X、坐标 I 和正规基数族 a。这里的比较是最终逐点严格小于。尺度要求每个截面都被某项最终严格支配。通常取 I 为奇异基数 κ 的共尾度，X 为 κ⁺。定理逐一列出对这些参数用到的条件。
