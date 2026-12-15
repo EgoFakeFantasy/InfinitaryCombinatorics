@@ -53,7 +53,10 @@ for module in SupportBound NamedStep RealTrace Reading CountableSupport CohenChe
     RowQuotient QuotientBits QuotientTransfer QuotientApproximation QuotientSides \
     QuotientDenial QuotientStability QuotientCandidates QuotientAdvance \
     QuotientGeneric ContinuationTruth ContinuationTable ContinuationRelation \
-    ContinuationWindows ContinuationStep ContinuationTail; do
+    ContinuationWindows ContinuationStep ContinuationTail \
+    HullChoice HullMaximum HullWitness HullRaw HullTables \
+    HullFit HullContext HullSchemas HullWindows HullDecode \
+    HullAdvance HullFinite HullPreparation UniformMoves; do
   lean -o "$out/$module.olean" "$module.lean"
 done
 lean Audit.lean
