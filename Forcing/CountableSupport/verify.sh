@@ -71,7 +71,10 @@ for module in SupportBound NamedStep RealTrace Reading CountableSupport CohenChe
     TraceRequests TraceSeed TraceProject TraceCut \
     TraceSchedule TraceState TraceThread TraceLimit \
     TraceCompose TraceInduction TraceZero TraceSplitting \
-    TracePreservation; do
+    TracePreservation \
+    TraceGuide TraceGuideFusion TraceLabels TraceNames \
+    TraceRow TraceDenseStep TraceExtension TraceForce \
+    TraceCommon TraceBack TraceSuccessor; do
   lean -o "$out/$module.olean" "$module.lean"
 done
 lean Audit.lean

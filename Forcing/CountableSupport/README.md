@@ -364,3 +364,10 @@ Under ground CH and at the ground second uncountable cardinal, [MillerReapingVal
 [TraceRequests](TraceRequests.lean) 处理外层可数初等子模型 W 中的请求，只要求它们在 N 中的条件上稠密。N 本身及其元素都属于 W。[TraceProject](TraceProject.lean) 证明先将请求限制到 N 再投影到前缀仍保持这种稠密性。[TraceSchedule](TraceSchedule.lean) 在模型内枚举这些请求。
 
 [TraceLimit](TraceLimit.lean) 从指定左端点出发，在可能严格小于 γ 的 sup(N ∩ γ) 处融合，利用 YesMetaZFC 的 `row_pr_total_l` 与原商名称比较。[TraceInduction](TraceInduction.lean) 把相邻阶段的性质传递到任意内部区间。[TracePreservation](TracePreservation.lean) 将指定地模型族的 ω-分裂保持归约到**相邻后继步**的迹保持。应用时仍需对具体后继力迫证明 `TraceSuccessors`。
+
+
+### Miller successor fusion / Miller 后继步融合
+
+[TraceSuccessor](TraceSuccessor.lean) proves `miller_trace_successor` for the actual two-step representation of a Miller successor, assuming the indicated parameters belong to the hull and using YesMetaZFC’s lift. [TraceNames](TraceNames.lean) evaluates a single name for the projected requests. [TraceDenseStep](TraceDenseStep.lean) shows that these are dense on the lifted hull. [TraceGuideFusion](TraceGuideFusion.lean) narrows trees inside that hull before meeting each request. [TraceBack](TraceBack.lean) uses the two-step common extension to recover compatibility in the ground iteration. The prefix stays fixed even for a mixed quotient name.
+
+[TraceSuccessor](TraceSuccessor.lean) 对实际 Miller 后继步的二步表示证明了 `miller_trace_successor`，使用指定参数属于子模型的条件及 YesMetaZFC 的提升定理。[TraceNames](TraceNames.lean) 用一个名称读出所有投影请求。[TraceDenseStep](TraceDenseStep.lean) 证明请求在提升后的子模型中稠密。[TraceGuideFusion](TraceGuideFusion.lean) 在子模型内先收窄树再满足各项请求。[TraceBack](TraceBack.lean) 用二步力迫的共同加强证明原迭代中的相容性。即使商条件由混合名称给出，前缀仍完全不变。
