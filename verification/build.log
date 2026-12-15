@@ -1,4 +1,4 @@
-ℹ [3869/4055] Replayed Formalizations.A1.Check
+ℹ [3664/4017] Replayed Formalizations.A1.Check
 info: Formalizations/A1/Check.lean:91:0: 'InfinitaryCombinatorics.Formalizations.A1.cantorPair_closedForm' depends on axioms: [propext, Quot.sound]
 info: Formalizations/A1/Check.lean:92:0: 'InfinitaryCombinatorics.Formalizations.A1.countable_convex_partition' depends on axioms: [propext,
  Classical.choice,
@@ -19,14 +19,18 @@ info: Formalizations/A1/Check.lean:97:0: 'InfinitaryCombinatorics.Formalizations
 info: Formalizations/A1/Check.lean:98:0: 'InfinitaryCombinatorics.Formalizations.A1.KA_implies_KAomegaOne' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-✔ [4045/4055] Built InfinitaryCombinatorics.PCF.SizedJointLimit (1.6s)
-✔ [4046/4055] Built InfinitaryCombinatorics.PCF.JointLabelProduct (1.3s)
-✔ [4047/4055] Built InfinitaryCombinatorics.PCF.SimultaneousScreenLaw (1.5s)
-✔ [4048/4055] Built InfinitaryCombinatorics.PCF.JointScreenCone (1.5s)
-✔ [4049/4055] Built InfinitaryCombinatorics.PCF.JointScreenFamily (1.5s)
-✔ [4050/4055] Built InfinitaryCombinatorics.PCF.WidthScreenSums (1.5s)
-✔ [4051/4055] Built InfinitaryCombinatorics.PCF.JointChoiceScreen (1.3s)
-✔ [4052/4055] Built InfinitaryCombinatorics.PCF.StationaryJointScreens (1.5s)
-✔ [4053/4055] Built InfinitaryCombinatorics.PCF (1.2s)
-✔ [4054/4055] Built InfinitaryCombinatorics (2.3s)
-Build completed successfully (4055 jobs).
+✔ [3887/4067] Built InfinitaryCombinatorics.PCF.DominantCutLabels (1.7s)
+✔ [3889/4067] Built InfinitaryCombinatorics.PCF.MarkedPrefixCoordinates (1.4s)
+✔ [3891/4067] Built InfinitaryCombinatorics.PCF.TailPrefixTests (1.6s)
+✔ [3893/4067] Built InfinitaryCombinatorics.PCF.CoherentCutSystem (1.5s)
+✔ [3895/4067] Built InfinitaryCombinatorics.PCF.RereadTerminalLabels (1.6s)
+✔ [3897/4067] Built InfinitaryCombinatorics.PCF.PrefixCutProduct (1.4s)
+✔ [3899/4067] Built InfinitaryCombinatorics.PCF.TwoPassTrace (1.4s)
+✔ [3901/4067] Built InfinitaryCombinatorics.PCF.StationaryPrefixTower (1.6s)
+✔ [3903/4067] Built InfinitaryCombinatorics.PCF.RelayStationarity (1.4s)
+✔ [3905/4067] Built InfinitaryCombinatorics.PCF.SecondReceiverPass (1.4s)
+✔ [3907/4067] Built InfinitaryCombinatorics.PCF.ReflectedPrefixPass (1.4s)
+✔ [3909/4067] Built InfinitaryCombinatorics.PCF.RepeatedCutDichotomy (1.5s)
+✔ [4065/4067] Built InfinitaryCombinatorics.PCF (1.2s)
+✔ [4066/4067] Built InfinitaryCombinatorics (2.6s)
+Build completed successfully (4067 jobs).
