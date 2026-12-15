@@ -39,6 +39,7 @@ import MillerReapingValues
 import TracePreservation
 import TraceSuccessor
 import MillerOmegaTwoExact
+import MathiasMadForced
 import Lean
 
 open InfinitaryCombinatorics.CountableSupport
@@ -137,6 +138,17 @@ open InfinitaryCombinatorics.CountableSupport
 #print axioms Mathias.omega_two_reaping
 #print axioms Values.mathias_reaping_model
 #print axioms Values.reaping_consistency
+#print axioms Mad.unbounded_of_mad
+#print axioms Mad.exists_mad
+#print axioms Values.read_mad_least
+#print axioms Values.derives_madSandwich
+#print axioms Values.mad_least_of_unbounded
+#print axioms Values.old_mad_loses
+#print axioms Values.mathias_mad_generic
+#print axioms Values.mathias_mad_model
+#print axioms Values.mathias_mad_consistency
+#print axioms Values.read_mathias_history
+#print axioms Values.derives_mathiasMadForced
 #print axioms split_iff
 #print axioms reflect_survival
 #print axioms preserved_prefix

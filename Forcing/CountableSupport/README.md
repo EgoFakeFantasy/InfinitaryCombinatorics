@@ -190,6 +190,18 @@ Under CH, `Mathias.omega_two_reaping` gives 𝔟 = 𝔰 = 𝔡 = 𝔯 = 𝔠 = �
 
 在 CH 下，`Mathias.omega_two_reaping` 对长度 ω₂ 给出 𝔟 = 𝔰 = 𝔡 = 𝔯 = 𝔠 = ℵ₂。[ReapingSentence](ReapingSentence.lean) 中的 `Values.reaping_consistency` 证明 ZFC 加上这一联合取值句子的句法一致性。
 
+### The MAD number in the Mathias extension · Mathias 扩张中的 MAD 数
+
+[MadLower](MadLower.lean) and [MadUpper](MadUpper.lean) work entirely in the model. `MadFamily_d` requires an injection of its ω into the family, so finite maximal partitions do not count. An infinite intersection means an unbounded intersection in that ω. For 𝔟 ≤ 𝔞, an internal sequence of distinct members gives a family of overlap bounds of no larger size. A common eventual bound would yield an infinite range almost disjoint from every member. For existence, the internal maximal-antichain recursion is applied only to the mutually disjoint infinite rows and the infinite sets almost disjoint from every row. This forces all rows into the result.
+
+[MadLower](MadLower.lean) 和 [MadUpper](MadUpper.lean) 只用模型内部的集合。`MadFamily_d` 要求内部 ω 可单射到族中，排除有限极大分划；无限交指交集在该 ω 中无界。先从互异成员序列构造交点界函数族，若存在共同最终上界，则可选出与原族每个成员几乎不交的无限值域。上界证明把内部极大反链递归限制在成对不交的无限行及与每一行几乎不交的无限集上，保证所有行都入选。
+
+[MathiasMad](MathiasMad.lean) proves `Values.derives_madSandwich` in the Project proof system and adds 𝔞 to the same model as `mathias_reaping_model`. The sentence in `Values.mathias_mad_consistency` asserts **𝔟 = 𝔰 = 𝔡 = 𝔯 = 𝔞 = 𝔠 = ℵ₂**, with one ω, one pair of Hartogs numbers and one power set. [MathiasMadForced](MathiasMadForced.lean) derives in ZFC that, under ground CH, every condition at the ground ω₂ row of the countable-support Mathias iteration forces these values and an infinite orthogonal set for **each** checked old MAD. The escape can depend on the old family. This is not a preservation theorem for Miller forcing or an identification of a Boolean valuation with syntactic consistency.
+
+[MathiasMad](MathiasMad.lean) 在 Project 证明系统中给出 `Values.derives_madSandwich`，并在 `mathias_reaping_model` 的同一模型中添入 𝔞。`Values.mathias_mad_consistency` 的联合句共用同一个 ω、两个 Hartogs 数和同一个幂集，断言 **𝔟 = 𝔰 = 𝔡 = 𝔯 = 𝔞 = 𝔠 = ℵ₂**。[MathiasMadForced](MathiasMadForced.lean) 在 ZFC 内推导：若地模型满足 CH，则可数支撑 Mathias 迭代在地模 ω₂ 阶的每个条件都强制以上取值，也对每个给定的地模 MAD 族强制存在一个与其成员几乎不交的无限集。见证可依赖于该族。这里不声称 Miller 保持，也没有把布尔赋值当成句法一致性。
+
+For the classical comparison, see Fischer–Mejía, [*Splitting, bounding, and almost disjointness can be quite different*, §1, p. 1](https://arxiv.org/pdf/1508.01068#page=1), citing Blass. The internal proofs and the application to the existing long Mathias iteration are given here; this is not their distinct template-iteration theorem.
+
 ## Small families / 小基数族
 
 [CountableBounds](CountableBounds.lean) diagonalizes over internal countable families. An injection assigns slots to the members, so empty families and unused slots need no special enumeration. For splitting, the argument uses the same thinning and diagonal reservoir as classical Mathias forcing. [Reaping](Reaping.lean) turns any reaping family into an unbounded family of at most its size.
