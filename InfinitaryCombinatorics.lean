@@ -160,6 +160,17 @@ import InfinitaryCombinatorics.MAD.AnalyticCover
 import InfinitaryCombinatorics.MAD.FinIntersectionExtension
 import InfinitaryCombinatorics.MAD.PseudocompactExtension
 import InfinitaryCombinatorics.MAD.Modulo
+import InfinitaryCombinatorics.MAD.NowhereSS
+import InfinitaryCombinatorics.Forcing.PMadIn
+import InfinitaryCombinatorics.Forcing.PMadInNames
+import InfinitaryCombinatorics.Forcing.PMadInAvoidance
+import InfinitaryCombinatorics.Forcing.PMadInCH
+import InfinitaryCombinatorics.MAD.LaflammeGame
+import InfinitaryCombinatorics.MAD.LaflammeSelection
+import InfinitaryCombinatorics.MAD.LaflammeAD
+import InfinitaryCombinatorics.MAD.LaflammeBlocks
+import InfinitaryCombinatorics.MAD.LaflammeFusion
+import InfinitaryCombinatorics.MAD.AnalyticSquare
 import InfinitaryCombinatorics.Partitions.Ramsey
 import InfinitaryCombinatorics.Partitions.Normal
 import InfinitaryCombinatorics.Partitions.Bounds

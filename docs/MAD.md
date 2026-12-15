@@ -722,6 +722,18 @@ Boolean 覆盖不必是逐点覆盖；每一层漏掉的点单独证为至多可
 - [GreedyTrace](../InfinitaryCombinatorics/MAD/GreedyTrace.lean) + [BlockExtension](../InfinitaryCombinatorics/MAD/BlockExtension.lean) → [PseudocompactExtension](../InfinitaryCombinatorics/MAD/PseudocompactExtension.lean)：[Corral–Rodrigues，定理 5](https://arxiv.org/pdf/2309.03405v2#page=4)。`pseudocompact_of_ap_eq_c` 仅由 𝔞𝔭 = 𝔠 得到大小 𝔠 的 MAD，其 Ψ 空间的 Vietoris 超空间伪紧；`pseudocompact_extension_of_ap_eq_c` 还保留预先指定的任意大小小于 𝔠 的无限 AD 种子。
 - 这里不再要求 𝔰 = 𝔠，也不声称得到有限相交性。递归对每个 (块列, 候选上邻域) 和旧有限子族统一处理理想正的余集，所以可在递归后按新成员的加入次序贪心选择迹。每列的超滤可不同。若上邻域失效，每个已接受的有限测试对应的余集均为正；该阶段选出的新成员因此必须被接受，却在上邻域外有无穷多点，矛盾。
 
+### AnalyticSquare
+
+[LaflammeGame](../InfinitaryCombinatorics/MAD/LaflammeGame.lean) → [LaflammeSelection](../InfinitaryCombinatorics/MAD/LaflammeSelection.lean) → [LaflammeAD](../InfinitaryCombinatorics/MAD/LaflammeAD.lean) → [LaflammeBlocks](../InfinitaryCombinatorics/MAD/LaflammeBlocks.lean) → [LaflammeFusion](../InfinitaryCombinatorics/MAD/LaflammeFusion.lean) → [AnalyticSquare](../InfinitaryCombinatorics/MAD/AnalyticSquare.lean)
+
+固定任意含有限集的真理想。I 有胜策当且仅当不是弱 P 理想，也等价于 Fin² ≤ₖ J；II 有胜策当且仅当不是 Shelah–Steprāns 理想。后者亦等价于理想与对偶滤子可用 Fσ 集分开，以及对偶的 ω-对角化判据。允许完整历史，Markov 性为推论。对正集编码为解析集的理想，直接作有限块融合，得到 SS 当且仅当 Fin² ≤ₖ J，包括每个 Borel 理想；SS 的无限 AD 族所生成的理想不可能是余解析集。注意 Laflamme 原定理 2.16 的否定号：弱 P 性对应 **I 无胜策**。
+
+### PMadInCH
+
+[NowhereSS](../InfinitaryCombinatorics/MAD/NowhereSS.lean) → [PMadIn](../InfinitaryCombinatorics/Forcing/PMadIn.lean) → [PMadInNames](../InfinitaryCombinatorics/Forcing/PMadInNames.lean) → [PMadInAvoidance](../InfinitaryCombinatorics/Forcing/PMadInAvoidance.lean) → [PMadInCH](../InfinitaryCombinatorics/Forcing/PMadInCH.lean)
+
+[Brendle、Guzmán、Hrušák 与 Raghavan，第 4.2 节定义 31、引理 32 与推论 33](https://arxiv.org/pdf/2206.14936#page=12)。将局部化检验还原为正集内的有限块。在同一候选映射失败的正迹上用 Laflamme 的可数伪交定理抽取正交逃逸集；只需要所有正迹均为弱 P。对高理想 J，限制已有 P-MAD 为 J 内的可数无限族，若 J 真且含有限集，有限初始族也可延伸。生成理想的布尔值保留任意有限误差，排除所有函数名，不只排除旧函数。另在 CH 下保留给定种子、同时避开至多连续统多个指定目标。没有迭代或相容强度结论。
+
 ## English
 
 Import `InfinitaryCombinatorics` and open `InfinitaryCombinatorics.MADTheory`. See [Examples](../Examples.lean). MAD families are infinite here. A positive set lies outside the generated ideal I(A). Complete separability requires literal containment of a member.
@@ -1513,6 +1525,20 @@ Use the front construction for the positive-reservoir order, not the dual filter
 
 - [GreedyTrace](../InfinitaryCombinatorics/MAD/GreedyTrace.lean) + [BlockExtension](../InfinitaryCombinatorics/MAD/BlockExtension.lean) → [PseudocompactExtension](../InfinitaryCombinatorics/MAD/PseudocompactExtension.lean): [Corral–Rodrigues, Theorem 5](https://arxiv.org/pdf/2309.03405v2#page=4). `pseudocompact_of_ap_eq_c` gives a MAD of size 𝔠 with pseudocompact Vietoris hyperspace. The formal proof also preserves a prescribed infinite AD seed of size < 𝔠 (`pseudocompact_extension_of_ap_eq_c`).
 - We do **not** assume 𝔰 = 𝔠 or conclude fin-intersection. We handle every positive finite request for each pair (block sequence, proposed upper test). Thus one occurrence of a pair suffices, and `greedy_ultrafilter` can select traces in order after the recursion. A failed upper test leaves a positive remainder for every finite set of earlier accepted traces. This forces acceptance of the new member, which nevertheless has infinitely many points outside the test. The free ultrafilter can depend on the block sequence. This is not the assertion that a single ultrafilter works for all of them.
+
+### Prove the Shelah–Steprāns test for all Borel ideals via Laflamme’s game
+
+[LaflammeGame](../InfinitaryCombinatorics/MAD/LaflammeGame.lean) → [LaflammeSelection](../InfinitaryCombinatorics/MAD/LaflammeSelection.lean) → [LaflammeAD](../InfinitaryCombinatorics/MAD/LaflammeAD.lean) → [LaflammeBlocks](../InfinitaryCombinatorics/MAD/LaflammeBlocks.lean) → [LaflammeFusion](../InfinitaryCombinatorics/MAD/LaflammeFusion.lean) → [AnalyticSquare](../InfinitaryCombinatorics/MAD/AnalyticSquare.lean)
+
+[Laflamme, Theorem 2.16](https://arxiv.org/pdf/math/9501209#page=6); [Brendle–Guzmán–Hrušák–Raghavan, Propositions 11–12 and Corollary 13](https://arxiv.org/pdf/2206.14936#page=5). I wins iff the ideal is **not** weak P iff Fin² ≤ₖ J. II wins iff J is not SS iff the ideal admits an Fσ separator from its dual iff the dual is ω-diagonalizable by universal sets. Strategies have full information; a Markov strategy for II is a conclusion, not an assumption. The signs in Proposition 11(1) are fixed by the payoff and Laflamme’s original theorem: the increasing branch for every tree of dual sets (b), as well as the positive pseudointersection (c), characterize *no* winning strategy for I. Both directions are proved explicitly. For an infinite AD family the game is undetermined iff the family is SS, forcing maximality.
+
+[BGHR, Theorem 14](https://arxiv.org/pdf/2206.14936#page=6) for **every** proper Borel ideal containing finite sets. Only analyticity of the positive codes is needed. Consequently every infinite SS AD family generates a non-coanalytic ideal. Specialize [A. W. Miller’s Hechler/Laver dichotomy, Theorem 8](https://arxiv.org/pdf/1204.5198#page=4) directly to finite blocks. At round n, fuse strategies for all subblocks of the current finite union and the first n+1 plans. Countably many demands provide one small set for all prefixes. Forbidding a single coordinate then uses continuity in the Baire parameter to cover an actual positive set. No imported determinacy assumption.
+
+### Avoid nowhere Shelah–Steprāns targets by MADs inside a fixed tall ideal
+
+[NowhereSS](../InfinitaryCombinatorics/MAD/NowhereSS.lean) → [PMadIn](../InfinitaryCombinatorics/Forcing/PMadIn.lean) → [PMadInNames](../InfinitaryCombinatorics/Forcing/PMadInNames.lean) → [PMadInAvoidance](../InfinitaryCombinatorics/Forcing/PMadInAvoidance.lean) → [PMadInCH](../InfinitaryCombinatorics/Forcing/PMadInCH.lean)
+
+[Brendle–Guzmán–Hrušák–Raghavan, §4.2, Definition 31, Lemma 32 and Corollary 33](https://arxiv.org/pdf/2206.14936#page=12). Identify the localized test with tests using just the finite blocks inside that trace. A positive trace where the very same map fails supplies the escaping set via Laflamme’s countable pseudointersection lemma; in fact weak P on every positive trace suffices. For J tall use the suborder of P-MAD consisting of countably infinite families contained in J. If J is proper and contains Fin, even the empty seed extends to such a condition. The generic MAD union has variable Boolean membership. Every partition name for a map from ω to ω is blocked on a positive subdomain; the ideal value allows finite errors. Independently, under CH, diagonalize inside J over up to continuum many prescribed targets and retain an old countable AD seed. The map in I(A) ≤ₖ I has domain the base of I. No iteration or outer consistency computation.
 
 ## 参考文献 · References
 
