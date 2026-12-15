@@ -1680,6 +1680,15 @@ cof([μ]^{≤θ}, ⊆)≤L。这里不将逐个小支撑的谱界误充为全体
 - `TracePlateau.transfer` 用中间驻集的极限点反射有限窗，而非取驻集的可数交；同一行生成元的统一纵向阈值把逃逸提升为对所有低终标生成元的最终回避。故 `FiniteRowClub.omega_of_stationary_tail_bound` 只需在一个驻集源上、在 club 多切点测试全部终行尾律，无须控制有界子迹或 κᵢ 本身的 pp。
 - 接收点未必属于源驻集；跳升值未必低于 μ 或为非法标签，未得原定理无条件结论。
 
+## Sh:805 2.7：把双块跳升与同一个非法值联系起来
+
+[Gitik–Schindler–Shelah，Theorem 2.7](https://shelah.logic.at/files/199386/805.pdf#page=10)。记 Θⱼ=κⱼ^{+ω+1}。任给起始 club，`FiniteRowClub.receiver_data` 先在其中固定共同迹 C、子 club D、同一行生成元系统 B、递增的驻集列 Pₙ（并为 C）、各层统一纵向阈值 r(n)，以及放大指标 f(n)≥n。之后才对 D 上的切点 i、含全尾段的 U 和终行真值 τ 量化。无需假设 τ 为最小非法值。
+
+- `ReceiverTests.same_cut`：若 Θᵢ<τ，则对每个充分大的 n，**同一个 i** 都有 P_{f(n)} 上的 `TailJumpSystem`。因而若 τ≤κᵢ^{+ω·2}，同切点还有一个严格更大的终行真值。两个超滤所用子迹可不同，但均在同一个 C 内。
+- `ReceiverTests.lower_sites`：若 τ<Θᵢ，则**每个固定 n**，原 U 几乎处处的 j∈D∩i 不在 P_{f(n)}，且 P_{f(n)} 在 j 的所有尾律终值均严格超过 Θⱼ，并有整套双块高跳律。此处不是对 n 的可数交，也不把 j 换成 i。若 U 大集上可实现 Θⱼ，沿原 U 做 Fubini 和就会在固定阈值层上读回过低的 τ。
+- `cross_packet_reflection`：中间切点不必属于首个源层；先在源层 Pₙ 上测试有限包，再在更大层 P_{f(n)} 里吸收驻集多中间点。只交可数个 club，不交驻集。由此 `FiniteRowClub.stationary_linked_receivers` 在假设原结论失败时，保留驻集多个源切点、各自子 club 上的最小非法值、同一个 U 以及双块分支原有的最大末高度支撑。
+- 双块高值并不自动小于 μ，也未被证明非法；该模块没有消去两个分支。
+
 ## 尾序尺度
 
 [ScalePoints](../InfinitaryCombinatorics/PCF/ScalePoints.lean) 在同一 universe 内分开尺度长度 X、坐标 I 和正规基数族 a。这里的比较是最终逐点严格小于。尺度要求每个截面都被某项最终严格支配。通常取 I 为奇异基数 κ 的共尾度，X 为 κ⁺。定理逐一列出对这些参数用到的条件。

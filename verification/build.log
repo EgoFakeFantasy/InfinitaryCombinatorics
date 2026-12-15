@@ -1,4 +1,4 @@
-ℹ [3670/3799] Replayed Formalizations.A1.Check
+ℹ [3672/3809] Replayed Formalizations.A1.Check
 info: Formalizations/A1/Check.lean:91:0: 'InfinitaryCombinatorics.Formalizations.A1.cantorPair_closedForm' depends on axioms: [propext, Quot.sound]
 info: Formalizations/A1/Check.lean:92:0: 'InfinitaryCombinatorics.Formalizations.A1.countable_convex_partition' depends on axioms: [propext,
  Classical.choice,
@@ -19,12 +19,15 @@ info: Formalizations/A1/Check.lean:97:0: 'InfinitaryCombinatorics.Formalizations
 info: Formalizations/A1/Check.lean:98:0: 'InfinitaryCombinatorics.Formalizations.A1.KA_implies_KAomegaOne' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-✔ [3834/3842] Built InfinitaryCombinatorics.PCF.TracePlateau (1.6s)
-✔ [3835/3842] Built InfinitaryCombinatorics.PCF.TraceReflection (1.5s)
-✔ [3836/3842] Built InfinitaryCombinatorics.PCF.TraceTransfer (1.3s)
-✔ [3837/3842] Built InfinitaryCombinatorics.PCF.TraceEscapes (1.4s)
-✔ [3838/3842] Built InfinitaryCombinatorics.PCF.TraceLimit (1.3s)
-✔ [3839/3842] Built InfinitaryCombinatorics.PCF.StationaryTailClub (1.3s)
-✔ [3840/3842] Built InfinitaryCombinatorics.PCF (1.3s)
-✔ [3841/3842] Built InfinitaryCombinatorics (2.2s)
-Build completed successfully (3842 jobs).
+✔ [3840/3851] Built InfinitaryCombinatorics.PCF.CrossRowPacket (1.6s)
+✔ [3841/3851] Built InfinitaryCombinatorics.PCF.TerraceTrace (1.5s)
+✔ [3842/3851] Built InfinitaryCombinatorics.PCF.RisingTest (1.3s)
+✔ [3843/3851] Built InfinitaryCombinatorics.PCF.PlateauComparison (1.3s)
+✔ [3844/3851] Built InfinitaryCombinatorics.PCF.PlateauSubstitution (1.4s)
+✔ [3845/3851] Built InfinitaryCombinatorics.PCF.ReceiverClub (1.4s)
+✔ [3846/3851] Built InfinitaryCombinatorics.PCF.ActualReceivers (1.3s)
+✔ [3847/3851] Built InfinitaryCombinatorics.PCF.ReceiverData (1.6s)
+✔ [3848/3851] Built InfinitaryCombinatorics.PCF.CoincidenceClub (1.4s)
+✔ [3849/3851] Built InfinitaryCombinatorics.PCF (1.4s)
+✔ [3850/3851] Built InfinitaryCombinatorics (2.1s)
+Build completed successfully (3851 jobs).

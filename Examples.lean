@@ -3145,6 +3145,27 @@ example (hs : ℵ₀ ≤ k i) (h : TailJumpSystem k C i d) : OmegaPrefixExcess k
 
 end StationaryJumpExample
 
+section CoincidenceExample
+open PCF PcfProject
+universe w
+variable {δ τ : Cardinal.{w}} {k : Point δ → Cardinal.{w}}
+  {D : Set (Point δ)} {i : Point δ} {U : PcfProject.Ideal (Point δ)}
+  {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ}
+
+/-- The upper two-block case has another, distinct true value at
+the very same cut. No upper bound on the second value is used. -/
+example (h : LinkedReceivers k D P r f i U τ) (hl : horizontalRow k 0 i < τ)
+    (hb : τ ≤ omegaStep (omegaStep (k i))) :
+    ∃ d V, CutLaw (P (f d)) i V ∧ ∃ ρ > τ,
+      HasTrueCofinality (frame (horizontalRow k 0) V) (length ρ) := by
+  obtain ⟨d,hd⟩ := h.1 hl
+  obtain ⟨A,ha,hA⟩ := hd d le_rfl
+  obtain ⟨V,hv,he⟩ := exists_ultrafilterDual_ideal_extending _ ha.proper
+  obtain ⟨hc,ρ,hρ,ht⟩ := hA V hv he
+  exact ⟨d,V,hc,ρ,hb.trans_lt hρ,ht⟩
+
+end CoincidenceExample
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w
