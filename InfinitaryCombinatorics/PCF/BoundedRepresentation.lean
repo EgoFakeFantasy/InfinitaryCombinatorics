@@ -23,7 +23,7 @@ variable {I X R Y : Type u} {a : I → Cardinal.{u}} {b : X → Cardinal.{u}}
 maximum on this very support. -/
 theorem onSupport_top_iff (hr : ∀ i, (a i).IsRegular)
     (hm : ∀ ν, Possible a ν → ν ≤ τ) (S : Set I) :
-    OnSupport a S τ ↔ ¬ (belowIdeal a τ).Small S := by
+    OnSupport a S τ ↔ ¬ (belowIdeal a τ).Small (· ∈ S) := by
   constructor
   · rintro ⟨U,hu,hn,ht⟩ hs
     exact hn (positive_threshold a hu ht le_rfl S hs)
@@ -48,15 +48,15 @@ theorem onSupport_image_iff (g : I → X) (hr : ∀ x, (b x).IsRegular)
 positive for every large subset, not just the first selected one. -/
 theorem finite_positive_column (J : Ideal X) (hR : κ ≤ #R)
     (hY : #Y < ℵ₀) (d : Y → R → X)
-    (h : ∀ U : Set R, κ ≤ #U → ¬ J.Small (⋃ y, d y '' U : Set X)) :
+    (h : ∀ U : Set R, κ ≤ #U → ¬ J.Small (· ∈ (⋃ y, d y '' U : Set X))) :
     ∃ (y : Y) (U : Set R), κ ≤ #U ∧
-      ∀ V : Set R, V ⊆ U → κ ≤ #V → ¬ J.Small (d y '' V : Set X) := by
+      ∀ V : Set R, V ⊆ U → κ ≤ #V → ¬ J.Small (· ∈ (d y '' V : Set X)) := by
   classical
   letI := mk_lt_aleph0_iff.mp hY
   letI := Fintype.ofFinite Y
   by_contra! hn
   have shrink (s : Finset Y) : ∃ U : Set R, κ ≤ #U ∧
-      ∀ y ∈ s, J.Small (d y '' U : Set X) := by
+      ∀ y ∈ s, J.Small (· ∈ (d y '' U : Set X)) := by
     induction s using Finset.induction_on with
     | empty => exact ⟨univ,hR.trans_eq mk_univ.symm,by simp⟩
     | @insert y s _ ih =>
@@ -92,7 +92,7 @@ theorem GammaRows.column {L : R → Set X} {w : Cardinal.{u}}
     exact mem_iUnion.mpr ⟨y,r,hr,congrArg Subtype.val hy⟩
   have top := onSupport_top_iff h.regular (τ := τ) (fun _ hp => h.top.2 hp)
   have hf (U : Set R) (hu : μ.ord.cof ≤ #U) :
-      ¬ (belowIdeal b τ).Small (⋃ y, d y '' U : Set X) := by
+      ¬ (belowIdeal b τ).Small (· ∈ (⋃ y, d y '' U : Set X)) := by
     rw [eq U]
     exact (top _).mp ((completeOn_aleph0_iff h.regular).mp (h.full U hu))
   obtain ⟨y,U,hu,hy⟩ := finite_positive_column _ h.rows.ge

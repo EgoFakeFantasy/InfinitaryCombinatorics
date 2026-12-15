@@ -47,11 +47,11 @@ theorem CompletePossible.coordinate_or_limit (h : CompletePossible a σ τ)
     τ ∈ range a ∨ ∃ μ, FactorLimit a μ ∧ GammaRepresentable μ (Order.succ #I) σ τ := by
   obtain ⟨ht,J,hj,hσ,htcf⟩ := h
   obtain ⟨s⟩ := strict_scale_of_tcf hr htcf ht
-  let D := {ν : Cardinal.{u} | ¬ J.Small {i | a i ≤ ν}}
+  let D := {ν : Cardinal.{u} | ¬ J.Small (fun i => a i ≤ ν)}
   obtain ⟨L,hL⟩ := Cardinal.bddAbove_of_small (s := range a)
   have hb : L ∈ D := fun h => hj (J.subset_small h fun i _ => hL (mem_range_self i))
   obtain ⟨μ,hn,hmin⟩ := Cardinal.lt_wf.has_min D ⟨L,hb⟩
-  have on_pos (S : Set I) (hp : ¬ J.Small S) :
+  have on_pos (S : Set I) (hp : ¬ J.Small (· ∈ S)) :
       (J.restrictAlong (Subtype.val : S → I)).IsProper ∧
       HasTrueCofinality (frame (fun i : S => a i.val)
         (J.restrictAlong (Subtype.val : S → I))) (length τ) := by
@@ -60,14 +60,14 @@ theorem CompletePossible.coordinate_or_limit (h : CompletePossible a σ τ)
     obtain ⟨t⟩ := strict_restrict hr s S
     exact ⟨hk,tcf_of_scale _ ht (t.toScale hk)⟩
   let F := {i | a i = μ}
-  by_cases hf : J.Small F
+  by_cases hf : J.Small (· ∈ F)
   · right
     let T := {i | a i < μ}
-    have ht' : ¬ J.Small T := by
+    have ht' : ¬ J.Small (· ∈ T) := by
       intro hx
       exact hn (J.subset_small (J.union_small hx hf) fun i hi =>
         lt_or_eq_of_le (show a i ≤ μ from hi))
-    have hb' (ξ) (hξ : ξ < μ) : J.Small {i | a i ≤ ξ} :=
+    have hb' (ξ) (hξ : ξ < μ) : J.Small (fun i => a i ≤ ξ) :=
       Classical.byContradiction fun h => hmin ξ h hξ
     have hl : FactorLimit a μ := by
       constructor
@@ -123,7 +123,7 @@ theorem below_le_of_tails (hm : μ.IsSingular) (hr : ∀ i, (a i).IsRegular)
 /-- Restricting to a large domain reflects true cofinality as well as
 preserving it. The original ideal is recovered by pushforward. -/
 theorem tcf_iff_restrict (hr : ∀ i, (a i).IsRegular) (hj : J.IsProper)
-    (ht : τ.IsRegular) {S : Set I} (he : J.Eventually S) :
+    (ht : τ.IsRegular) {S : Set I} (he : J.Eventually (· ∈ S)) :
     HasTrueCofinality (frame a J) (length τ) ↔
       HasTrueCofinality (frame (fun i : S => a i.val)
         (J.restrictAlong (Subtype.val : S → I))) (length τ) := by
@@ -173,7 +173,7 @@ theorem progressive_tcf_of_tails (hm : μ.IsSingular) (hr : ∀ i, (a i).IsRegul
     (he : ∀ ξ < μ, J.Eventually fun i => ξ < a i) :
     HasTrueCofinality (frame a J) (length (Order.succ μ)) := by
   have ht := isRegular_succ hm.aleph0_le
-  have hb : (belowIdeal a (Order.succ (Order.succ μ))).Small univ := by
+  have hb : (belowIdeal a (Order.succ (Order.succ μ))).Small (· ∈ univ) := by
     intro U hU _
     obtain ⟨ν,hν,hc⟩ := ultra_tcf_indexed hr hU
     exact (cofBelow_iff a hc _).mpr (Order.lt_succ_iff.mpr
@@ -189,7 +189,7 @@ theorem tcf_of_tails (hm : μ.IsSingular) (hi : #I < μ) (hr : ∀ i, (a i).IsRe
     (hu : ∀ i, a i < μ) (hj : J.IsProper) (he : ∀ ξ < μ, J.Eventually fun i => ξ < a i) :
     HasTrueCofinality (frame a J) (length (Order.succ μ)) := by
   let S := {i | #I < a i}
-  have hs : J.Eventually S := he _ hi
+  have hs : J.Eventually (· ∈ S) := he _ hi
   have hk : (J.restrictAlong (Subtype.val : S → I)).IsProper := by
     intro hn
     exact hj (J.subset_small (J.union_small hn hs) fun i _ =>

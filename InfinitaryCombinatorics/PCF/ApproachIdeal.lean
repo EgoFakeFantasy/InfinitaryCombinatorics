@@ -125,7 +125,7 @@ theorem SmallLevels.pack (hk : κ.IsRegular) (hu : ℵ₀ < κ)
   have diag := diagonalClubHypothesis_of_small_initial_segments hn
     (smallInitialSegments_ord_toType_of_isRegular hk)
   have hd := diag (fun t => DiagonalInter fun i => Ici (b t i))
-    (fun _ => diag _ (fun _ => isClub_Ici _))
+    (fun _ => diag _ (fun _ => PcfProject.isClub_Ici _))
   refine ⟨A,fun _ => hb _ _ _,_,hd,fun z hz t ht i hi U hU => ?_⟩
   let u : P t := ⟨U,hU⟩
   refine ⟨_,(hbound t i u).trans_le (hz t ht i hi),?_⟩
@@ -218,7 +218,7 @@ theorem stationary_shelahSmall (hc : χ.IsRegular) (hk : κ.IsRegular)
   obtain ⟨y,hy⟩ := Ordinal.typein_surj _ hlt
   letI := Cardinal.noMaxOrder hk.aleph0_le
   obtain ⟨t,ht⟩ := exists_gt y
-  refine ⟨Ici t,isClub_Ici _,fun z hz hq => ?_⟩
+  refine ⟨Ici t,PcfProject.isClub_Ici _,fun z hz hq => ?_⟩
   have heq : typein (α := Point κ) (· < ·) z = χ.ord :=
     hq.2.symm.trans (congrArg Cardinal.ord (h z hq.1))
   exact (ht.trans_le hz).ne (typein_injective (α := Point κ) (· < ·) (hy.trans heq.symm))
@@ -236,7 +236,7 @@ theorem shelahSmall_succ_iff {μ : Cardinal.{u}} (hm : ℵ₀ ≤ μ)
   obtain ⟨y,hy⟩ := Ordinal.typein_surj _ hlt
   letI := Cardinal.noMaxOrder hr.aleph0_le
   obtain ⟨t,ht⟩ := exists_gt y
-  refine ⟨Ici t,isClub_Ici _,fun z hz hq => ?_⟩
+  refine ⟨Ici t,PcfProject.isClub_Ici _,fun z hz hq => ?_⟩
   have heq : typein (α := Point (Order.succ μ)) (· < ·) z ≤ μ.ord :=
     hq.2.ge.trans (Cardinal.ord_le_ord.mpr
       ((Order.cof_le_cardinalMk _).trans (Order.lt_succ_iff.mp (initial_small z))))

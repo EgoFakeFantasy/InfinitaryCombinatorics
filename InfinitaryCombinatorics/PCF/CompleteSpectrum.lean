@@ -108,7 +108,7 @@ theorem CompletePossible.compose (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #X <
 tests each possible cofinality on the intersection with its generator. -/
 theorem Generates.completeOn_iff (h : Generates a τ B) (hr : ∀ i, (a i).IsRegular)
     (hp : ∀ i, #I < a i) (hs : σ.IsRegular) :
-    CompleteOn a S σ τ ↔ ¬ (completion (belowIdeal a τ) hs).Small (S ∩ B : Set I) := by
+    CompleteOn a S σ τ ↔ ¬ (completion (belowIdeal a τ) hs).Small (· ∈ (S ∩ B : Set I)) := by
   rw [below_completion_iff hr hp hs]
   constructor
   · rintro ⟨ht,J,hj,hc,he,htcf⟩

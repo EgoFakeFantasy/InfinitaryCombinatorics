@@ -65,7 +65,7 @@ theorem GammaRep.cof_bounds (h : GammaRep ν θ σ τ) :
   obtain ⟨_,I,a,J,hi,_,_,ha,hj,hc,ht,_⟩ := h
   let p (i : I) : Point ν := Ordinal.ToType.mk ⟨(a i).ord,ord_lt_ord.mpr (ha i)⟩
   have he : ν.ord.cof = Order.cof (Point ν) := (Ordinal.cof_toType _).symm
-  have small (x : Point ν) : J.Small {i | p i ≤ x} := by
+  have small (x : Point ν) : J.Small (fun i => p i ≤ x) := by
     let o := (Ordinal.ToType.mk.symm x).val
     apply J.subset_small (ht o.card (lt_ord.mp (Ordinal.ToType.mk.symm x).property))
     intro i h
@@ -96,12 +96,12 @@ theorem extract_gamma_support (hr : ∀ i, (a i).IsRegular) (hin : Function.Inje
     {S : Set I} (he : J.Eventually S)
     (ht : L < τ) (hτ : τ.IsRegular) (s : PointwiseStrictScale (frame a J) (length τ)) :
     ∃ ν, κ < ν ∧ ν ≤ L ∧ ∃ T : Set I, T ⊆ S ∧ ¬ J.Small T ∧
-      (∀ i ∈ T, a i < ν) ∧ (∀ ρ < ν, J.Small {i | a i ≤ ρ}) := by
+      (∀ i ∈ T, a i < ν) ∧ (∀ ρ < ν, J.Small (fun i => a i ≤ ρ)) := by
   classical
-  have fiber (ρ) : J.Small {i | a i = ρ} := by
+  have fiber (ρ) : J.Small (fun i => a i = ρ) := by
     by_contra hn
     obtain ⟨U,hu,hl,hU⟩ := (SetIdeal.positive_iff_ultra J {i | a i = ρ}).mp hn
-    have pos : ¬ U.Small {i | a i = ρ} :=
+    have pos : ¬ U.Small (fun i => a i = ρ) :=
       fun h => hu.not_small_and_compl_small _ ⟨h,hU⟩
     have ex : ∃ i, a i = ρ := by
       by_contra! h
@@ -114,7 +114,7 @@ theorem extract_gamma_support (hr : ∀ i, (a i).IsRegular) (hin : Function.Inje
     have hu' := tcf_of_scale a hτ ((s.withLargerIdeal U hl).toScale hu.isProper)
     rw [eq] at hu'
     exact ht.not_ge ((unique_tcf a hu' (principal_tcf a hr i)).trans_le (hle i))
-  let P := {ρ : Cardinal.{u} | ¬ J.Small {i | a i ≤ ρ}}
+  let P := {ρ : Cardinal.{u} | ¬ J.Small (fun i => a i ≤ ρ)}
   have hL : L ∈ P := fun h => hj (J.subset_small h fun i _ => hle i)
   obtain ⟨ν,hn,hm⟩ := Cardinal.lt_wf.has_min P ⟨L,hL⟩
   let T := {i | i ∈ S ∧ a i < ν}

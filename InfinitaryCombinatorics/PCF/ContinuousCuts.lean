@@ -163,7 +163,7 @@ theorem diagonal_envelope {b : X → Cardinal.{u}}
   have hu' := hco.trans_ne hu.ne'
   have hC (s) : IsClub (C s) :=
     IsClub.iInter hu' (by simpa only [lift_id,hco] using hA s)
-      (fun x => IsClub.inter hu' (hD x.val) (isClub_Ici _))
+      (fun x => IsClub.inter hu' (hD x.val) (PcfProject.isClub_Ici _))
   have hdiag := diagonalClubHypothesis_of_small_initial_segments hu'
     (smallInitialSegments_ord_toType_of_isRegular hd) C hC
   refine ⟨_,hdiag,?_⟩

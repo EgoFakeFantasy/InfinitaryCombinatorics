@@ -50,7 +50,7 @@ theorem gamma_cofinal_iff (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i)
     choose p hp' using fun d : D => s.cofinal d.val
     obtain ⟨z,hz⟩ := strict_bound hν (hD.trans_lt hlt) p
     let g : Section a := s.seq z
-    have small (d : D) : J.Small {i | g i ≤ d.val i} := by
+    have small (d : D) : J.Small (fun i => g i ≤ d.val i) := by
       have ev := (frame a J).eventuallyLe_eventuallyPointwiseLt_trans
         (hp' d) (s.increasing (hz d))
       exact J.subset_small ev fun _ h' hle => hle.2 h'

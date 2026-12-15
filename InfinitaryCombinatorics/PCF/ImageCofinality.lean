@@ -68,7 +68,7 @@ theorem ImageCofinal.lower (h : ImageCofinal A a σ D)
   obtain ⟨t,ht'⟩ := strict_bound hτ hlt b
   obtain ⟨F,hF,hx⟩ := h J hj hc he (s.seq t)
   let g : Section a := s.seq t
-  have small (d : D) : J.Small {i | g i < d.val i} := by
+  have small (d : D) : J.Small (fun i => g i < d.val i) := by
     have hle := (frame a J).eventuallyLe_trans (hb d) (s.eventuallyLe_of_lt (ht' d))
     exact J.subset_small hle fun _ hi h' => hi.not_ge h'
   apply hj

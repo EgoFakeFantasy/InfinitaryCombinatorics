@@ -100,7 +100,7 @@ theorem pp_probe (hm : μ.IsSingular) (hd : δ < μ) :
       fun i => hr (p i),fun i => i.property,fun i => hb (p i),?_⟩
     intro _ ξ hξ
     let K := J.restrictAlong p
-    have hs : K.Eventually {i | ξ < b (p i) ∧ b (p i) < μ} := by
+    have hs : K.Eventually (fun i => ξ < b (p i) ∧ b (p i) < μ) := by
       apply J.subset_small (hτ ξ hξ)
       rintro _ ⟨i,rfl,hn⟩ hl
       exact hn ⟨hl,hb _⟩

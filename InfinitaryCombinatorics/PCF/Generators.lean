@@ -79,7 +79,7 @@ include hr hp
 
 theorem directed_indexed (κ : Cardinal.{u}) :
     (frame a (belowIdeal a κ)).PointwiseStrictDirectedBelow κ := by
-  refine Cardinal.lt_wf.induction (C := fun μ =>
+  refine Cardinal.lt_wf.induction (motive := fun μ =>
     (frame a (belowIdeal a μ)).PointwiseStrictDirectedBelow μ) κ ?_
   intro μ ih T ht d
   by_cases h : ∀ i, #T < a i

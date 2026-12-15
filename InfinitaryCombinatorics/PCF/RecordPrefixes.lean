@@ -177,7 +177,7 @@ theorem successorRows_of_list (hk : κ.IsRegular) (hu : ℵ₀ < κ)
   have diag := diagonalClubHypothesis_of_small_initial_segments hn
     (smallInitialSegments_ord_toType_of_isRegular hk)
   choose up hup using fun t : Point κ => exists_gt (q.tag (L t))
-  refine ⟨R,hr,_,diag (fun t => Ici (up t)) (fun _ => isClub_Ici _),fun z hz h => ?_⟩
+  refine ⟨R,hr,_,diag (fun t => Ici (up t)) (fun _ => PcfProject.isClub_Ici _),fun z hz h => ?_⟩
   have hns : ¬ ∃ v, v ⋖ z := by
     rintro ⟨v,hv⟩
     obtain ⟨_,_,hy,hyz⟩ := (hlim z h).2 _ hv.1

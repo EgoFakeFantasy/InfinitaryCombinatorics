@@ -17,7 +17,7 @@ variable {S T : Set ℕ} {A : ℕ → Set ℕ} {σ τ : ℕ → ℕ} {θ : Cardi
   {X : Type} {f : X → ℕ → Ordinal.{0}} {g : ℕ → Ordinal.{0}}
 
 /-- Comparison on `S` modulo finite subsets. -/
-def onSet (S : Set ℕ) : Ideal ℕ := (Ideal.finiteSet ℕ).localize S
+def onSet (S : Set ℕ) : Ideal ℕ := (Ideal.finiteSet ℕ).localize (· ∈ S)
 
 theorem onSet_eventually_iff {P : ℕ → Prop} :
     (onSet S).Eventually P ↔ ∃ k, ∀ i ≥ k, i ∈ S → P i := by

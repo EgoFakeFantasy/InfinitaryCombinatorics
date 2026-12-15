@@ -35,7 +35,7 @@ theorem not_closed_iff_cofinal_pp (hm : L.IsSingular) (hd : δ.IsRegular)
   · intro h
     obtain ⟨C,hC,hp⟩ := (not_closed_iff_club_pp hm hd hu hg hc hb he hr.aleph0_le ht).mp h
     intro z
-    have hD := hC.inter hn (isClub_Ici z)
+    have hD := hC.inter hn (PcfProject.isClub_Ici z)
     obtain ⟨i,hi,hlim⟩ := club_cof_point hr hd hl hD
     have hm' := strictLimitPoints_subset_of_dirSupClosed hD.dirSupClosed hlim
     obtain ⟨hs,hsing,hb'⟩ := hp i hm'.1
@@ -82,7 +82,7 @@ theorem cofinal_pp_iff_club_above (hm : L.IsSingular) (hd : δ.IsRegular)
     rw [add_eq_max hr.aleph0_le,max_eq_right (hi'.trans_eq (hc.cof_eq_at hg hs).symm)] at hb'
     exact hb'
   rintro ⟨C,hC,h⟩ z
-  have hD := hC.inter hn (isClub_Ici z)
+  have hD := hC.inter hn (PcfProject.isClub_Ici z)
   obtain ⟨i,hi,hlim⟩ := club_cof_point hr hd hl hD
   have hm' := strictLimitPoints_subset_of_dirSupClosed hD.dirSupClosed hlim
   obtain ⟨hs,hsing,hp⟩ := h i hm'.1

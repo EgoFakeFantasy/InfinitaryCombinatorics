@@ -22,7 +22,7 @@ theorem Generates.separate_on (hb : Generates a μ B) (hc : Generates a τ C)
     (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i) (ht : τ.IsRegular)
     (hl : μ < τ) (hs : OnSupport a S τ) : ∃ i ∈ S, i ∈ C ∧ i ∉ B := by
   obtain ⟨U,hu,hn,h⟩ := hs
-  have hs : U.Small B := by
+  have hs : U.Small (· ∈ B) := by
     by_contra hk
     exact hl.not_ge (Order.lt_succ_iff.mp ((cofBelow_iff a h _).mp (hb.small U hu hk)))
   have he := hc.eventually_of_tcf hr hp ht h

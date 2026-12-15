@@ -40,8 +40,9 @@ theorem Exact.decomposition
     intro α
     refine J.subset_small (hExact.1 α) fun i hi hgood => hi.1 ?_
     have he : (p i : WithTop (Point (A i))) = f i := by
-      unfold p
-      rw [dif_pos (show f i ≠ ⊤ from hi.2), WithTop.coe_untop]
+      have e : p i = (f i).untop hi.2 := dif_pos hi.2
+      exact (congrArg (fun x : Point (A i) => (x : WithTop (Point (A i)))) e).trans
+        (WithTop.coe_untop _ _)
     have hlt : (show Point (A i) from d α i) < p i := by
       apply WithTop.coe_lt_coe.mp
       rw [he]
@@ -53,10 +54,9 @@ theorem Exact.decomposition
     have hg : Below J g f := by
       refine J.eventually_mono (hExact.1 i0) fun i hi => ?_
       by_cases hx : X i
-      · unfold g
-        split
-        · exact hi
-        · contradiction
+      · have e : g i = d i0 i := if_pos hx
+        rw [e]
+        exact hi
       · have he : f i = ⊤ := not_not.mp hx
         rw [he]
         exact WithTop.coe_lt_top _

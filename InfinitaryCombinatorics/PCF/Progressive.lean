@@ -92,7 +92,7 @@ variable (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i)
 include hr hp
 
 theorem bound_off_fiber {T : Type u} (he : Order.succ #I = θ) (hcard : #T = θ)
-    (hsmall : J.Small {j | a j = θ}) (d : T → Section a) :
+    (hsmall : J.Small (fun j => a j = θ)) (d : T → Section a) :
     ∃ g, ∀ t, (frame a J).eventuallyPointwiseLt (d t) g := by
   have step (j : I) : ∃ z : Point (a j), a j ≠ θ → ∀ t, (d t j : Point (a j)) < z := by
     rcases (he.symm.le.trans (Order.succ_le_of_lt (hp j))).eq_or_lt with hj | hj
@@ -105,7 +105,7 @@ theorem bound_off_fiber {T : Type u} (he : Order.succ #I = θ) (hcard : #T = θ)
 
 theorem progressive_directed (κ : Cardinal.{u}) :
     (frame a (belowIdeal a κ)).PointwiseStrictDirectedBelow κ := by
-  refine Cardinal.lt_wf.induction (C := fun μ =>
+  refine Cardinal.lt_wf.induction (motive := fun μ =>
     (frame a (belowIdeal a μ)).PointwiseStrictDirectedBelow μ) κ ?_
   intro μ ih T ht d
   change T → Section a at d

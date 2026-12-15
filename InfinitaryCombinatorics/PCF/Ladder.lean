@@ -80,7 +80,7 @@ theorem ladder_club (hτ : τ.IsRegular) (hu : ℵ₀ < τ)
   have hn : Order.cof (Point τ) ≠ ℵ₀ := (hu.trans_eq ((cof_toType _).trans hτ.cof_ord).symm).ne'
   choose p hp using fun j => exists_gt (k j)
   have hd := diagonalClubHypothesis_of_small_initial_segments hn
-    (smallInitialSegments_ord_toType_of_isRegular hτ) (fun j => Ici (p j)) (fun _ => isClub_Ici _)
+    (smallInitialSegments_ord_toType_of_isRegular hτ) (fun j => Ici (p j)) (fun _ => PcfProject.isClub_Ici _)
   have hl := strictLimitPoints_isClub hn
     (show IsCofinal (univ : Set (Point τ)) from fun x => ⟨x,mem_univ _,le_rfl⟩)
   refine ⟨δ,_,hd.inter hn hl,fun i hi => ?_⟩

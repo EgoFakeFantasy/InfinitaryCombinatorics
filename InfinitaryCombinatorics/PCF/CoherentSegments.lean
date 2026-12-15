@@ -62,10 +62,10 @@ theorem chartSegment_club (hm : μ.IsRegular) (hu : ℵ₀ < μ)
   choose k hk using step
   have hd := diagonalClubHypothesis_of_small_initial_segments hn
     (smallInitialSegments_ord_toType_of_isRegular hm) (fun s => Ici (k s))
-    (fun _ => isClub_Ici _)
+    (fun _ => PcfProject.isClub_Ici _)
   have hl := strictLimitPoints_isClub hn (show IsCofinal (univ : Set (Point μ)) from
     fun s => ⟨s,mem_univ _,le_rfl⟩)
-  refine ⟨_,(hd.inter hn hl).inter hn (isClub_Ici b),fun i hi =>
+  refine ⟨_,(hd.inter hn hl).inter hn (PcfProject.isClub_Ici b),fun i hi =>
     ⟨fun x hx => ⟨hU hx,(hb ⟨x,hx⟩).trans_le hi.2⟩,fun y hy => ?_⟩⟩
   have hi' := isSuccLimit_of_mem_strictLimitPoints_univ hi.1.2
   ext x

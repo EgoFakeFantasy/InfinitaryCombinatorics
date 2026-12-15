@@ -44,7 +44,7 @@ theorem generator_cover_of_local_labels (hm : μ.IsSingular) (hs : σ.IsRegular)
     right
     simpa only [d,Function.comp_apply,Function.leftInverse_invFun e.injective r] using
       (le_of_not_gt hi).trans (hr' r le_rfl).le
-  have hind : K.Small S := by
+  have hind : K.Small (· ∈ S) := by
     by_contra hn
     obtain ⟨ν,hν,hpos⟩ := tailWitness_of_positive hr hp (covered_complete hs p) htail hn
     obtain ⟨x,rfl⟩ := hl S hS _ hν
