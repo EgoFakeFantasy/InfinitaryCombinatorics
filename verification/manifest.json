@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-12-15T08:00:05.5372171Z",
+  "checked_at_utc": "2026-12-15T08:05:52.6551323Z",
   "lean_toolchain": "leanprover/lean4:v4.30.0",
   "mathlib_revision": "c5ea00351c28e24afc9f0f84379aa41082b1188f",
   "build": "passed",
@@ -7,9 +7,9 @@
   "unfolded_R0_statements": "passed",
   "formalization_statements": "passed",
   "axiom_audit": "passed",
-  "declarations": 8729,
-  "theorem_constants": 6358,
-  "library_modules": 669,
+  "declarations": 8807,
+  "theorem_constants": 6414,
+  "library_modules": 673,
   "permitted_axioms": [
     "propext",
     "Classical.choice",
@@ -19,11 +19,11 @@
   "whitespace_scan": "passed",
   "module_coverage": "passed",
   "base_import_isolation": "passed",
-  "base_modules": 592,
+  "base_modules": 596,
   "R0_snapshot_hashes": "unchanged",
   "source_hashes": [
     {
-      "sha256": "c50c53043d75ea1a98e68faa0a503a9bdb523c942cd38b3013f1da079a724f6e",
+      "sha256": "20454590d28b23f95691c0765a919265a7b3f9d489f088960a1a94a81ccd4e03",
       "path": "Audit.lean"
     },
     {
@@ -31,7 +31,7 @@
       "path": "CheckFormalizations.lean"
     },
     {
-      "sha256": "ddcf54338ee9d9b33db961e855f98a520b483116bb9cd58df59563cf8486f274",
+      "sha256": "52830d8cfdcd145f81fd513abcc1dd10c56b71a155950a7e41c8f7a33301c157",
       "path": "Examples.lean"
     },
     {
@@ -163,7 +163,7 @@
       "path": "Formalizations/Roitman/NonFI.lean"
     },
     {
-      "sha256": "2daccc5e110abad7cfcbdce15a13984040dedc7a633d2c55a476983a69094c42",
+      "sha256": "3a9e572795d2c855d006e8ffb2666bab78a2c7aa54dfbd773c88191ea88d1fbe",
       "path": "InfinitaryCombinatorics.lean"
     },
     {
@@ -1255,8 +1255,20 @@
       "path": "InfinitaryCombinatorics/MAD/BaseTreeWidth.lean"
     },
     {
+      "sha256": "e781a4b9a3b98676c3f190f61066bab4f83eda2f32c3b9fd3173140eae261d29",
+      "path": "InfinitaryCombinatorics/MAD/BlockDensity.lean"
+    },
+    {
+      "sha256": "6c12e2655f338350f944fd78418af8a4d6f65ac78c32cf0d6fa5d5208b24b84c",
+      "path": "InfinitaryCombinatorics/MAD/BlockDensityThinning.lean"
+    },
+    {
       "sha256": "94b0640d31d7171cb2a021d5b7e67d368e833fd808b225367f59d08a9af6e6ff",
       "path": "InfinitaryCombinatorics/MAD/BlockExtension.lean"
+    },
+    {
+      "sha256": "a063013dd6e76a2a88e15cb82efbe6d67c451bf9e565d6cf9cbb15eadfc51145",
+      "path": "InfinitaryCombinatorics/MAD/BlockSampler.lean"
     },
     {
       "sha256": "ad5ebecf2fbccd1a1afa9aac393eb709b3ab62b36d2d6ce314acdc5b2601e2db",
@@ -1409,6 +1421,10 @@
     {
       "sha256": "5a1c16ebb6141bd67f574d758772914556adf20a5b65646dcf70f60f31bfeea7",
       "path": "InfinitaryCombinatorics/MAD/Modulo.lean"
+    },
+    {
+      "sha256": "1e70e0abbb19cd7e6de2a5d877415a8382463d4c1fea72e9b8b78a8871fe8e55",
+      "path": "InfinitaryCombinatorics/MAD/NearDensityZero.lean"
     },
     {
       "sha256": "d0b7ca6c7c019d2eecbc54ce67fbadf135654cb0295cb8c27d4f1d7381bffafd",

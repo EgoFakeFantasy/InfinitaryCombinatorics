@@ -365,6 +365,12 @@ Boolean 覆盖不必是逐点覆盖；每一层漏掉的点单独证为至多可
 
 定义单列与可数列的相继非空有限块 SS 判据。可数版须由同一小集见证。若无限 AD 族大小小于 cov(𝓜)，用一次范畴选取把正有限集族变成正块列，故两种判据均等价于 SS。另证 MAD 反例的宽度必趋向无穷。
 
+### NearDensityZero
+
+[BlockDensity](../InfinitaryCombinatorics/MAD/BlockDensity.lean) → [BlockDensityThinning](../InfinitaryCombinatorics/MAD/BlockDensityThinning.lean) → [BlockSampler](../InfinitaryCombinatorics/MAD/BlockSampler.lean) → [NearDensityZero](../InfinitaryCombinatorics/MAD/NearDensityZero.lean)
+
+由区块密度提取渐近密度零的有限对一归约。对每个截断值 d，至多 d 个 AD 成员可在无穷多行同时具有相应密度。对角细化后删除至多可数多个例外，**剩余族**生成的理想 Katětov–Blass 低于密度零理想。不主张原族也有此性质。
+
 ## English
 
 Import `InfinitaryCombinatorics` and open `InfinitaryCombinatorics.MADTheory`. See [Examples](../Examples.lean). MAD families are infinite here. A positive set lies outside the generated ideal I(A). Complete separability requires literal containment of a member.
@@ -739,6 +745,12 @@ The proof follows [Schrittesser, §§2–3](https://arxiv.org/pdf/1703.01806#pag
 [BlockSS](../InfinitaryCombinatorics/MAD/BlockSS.lean) → [BlockSSCategory](../InfinitaryCombinatorics/MAD/BlockSSCategory.lean) → [BlockSSWidth](../InfinitaryCombinatorics/MAD/BlockSSWidth.lean)
 
 [Brendle–Guzmán–Hrušák–Raghavan, Definition 60, Lemmas 61 and 67](https://arxiv.org/pdf/2206.14936#page=20). Use genuinely successive finite nonempty rows, with one small set for all tests in the countable version. Thin any positive finite family to a positive block sequence using one Cantor real and fewer than cov(ℳ) meagre exceptions, one per mod-finite basis set. Thus the two tests and SS agree for infinite families below this bound. By a separate MAD argument, every infinite bounded-width subarray admits infinitely many rows captured by one small set, so counterexamples escape each finite width. No Cohen-model assertion or general equivalence is claimed.
+
+### Construct a finite-to-one reduction from thinned block density to asymptotic density
+
+[BlockDensity](../InfinitaryCombinatorics/MAD/BlockDensity.lean) → [BlockDensityThinning](../InfinitaryCombinatorics/MAD/BlockDensityThinning.lean) → [BlockSampler](../InfinitaryCombinatorics/MAD/BlockSampler.lean) → [NearDensityZero](../InfinitaryCombinatorics/MAD/NearDensityZero.lean)
+
+[Brendle–Guzmán–Hrušák–Raghavan, Definition 68, Proposition 69 and Lemma 70](https://arxiv.org/pdf/2206.14936#page=22). Identify integer cutoffs with the precise limit of block densities. At cutoff d, at most d old AD members can remain simultaneously heavy along infinitely many indices. Thin to a maximal such finite set and diagonalize over d; only countably many exceptions remain. A separate explicit finite-to-one sampler repeats or skips rows until each new row fits a linear budget. Its prefix estimates give a Katětov–Blass reduction to the ordinary density-zero ideal. In the combined theorem the generated ideal of **the remaining family after removing countably many exceptions**, not necessarily that of the whole family, is KB-below density zero. No CH construction or forcing extension is asserted.
 
 ## 参考文献 · References
 

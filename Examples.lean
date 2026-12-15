@@ -4040,3 +4040,13 @@ example {A : Set (Set ℕ)} {b : ℕ → Set ℕ} (ha : MAD A) (hb : BlockSeq b)
   (noCapture_iff.mpr h).width ha hb n
 
 end InfinitaryCombinatorics
+
+namespace InfinitaryCombinatorics
+open Set Cardinal
+open SetIdeal MADTheory.BlockDensity
+example {A : Set (Set ℕ)} (h : MAD A) :
+    ∃ E ⊆ A, E.Countable ∧ Katetov (generatedIdeal (A \ E)) densityZero := by
+  obtain ⟨E,s,c,k⟩ := near_density h
+  exact ⟨E,s,c,k.katetov⟩
+
+end InfinitaryCombinatorics
