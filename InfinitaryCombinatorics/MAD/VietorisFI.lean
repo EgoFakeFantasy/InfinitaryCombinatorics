@@ -111,7 +111,7 @@ theorem upper_of_recurrent (hm : MAD A) {P : Set ℕ}
     exact not_not.mp fun he => disjoint_left.mp hd hx ⟨mem_iUnion₂.mpr ⟨n,hi,hx⟩,he⟩
   obtain ⟨a,ha,hi⟩ := hm.2 _ ho
   have ht : (⟨a,ha⟩ : A) ∈ recurrent A C I :=
-    infinite_trace_iff.mpr (hi.mono fun _ h' => ⟨h'.1.1,h'.2⟩)
+    infinite_trace_iff.mpr (by apply hi.mono; exact fun _ h' => ⟨h'.1.1,h'.2⟩)
   exact hi ((hP _ ht).subset fun _ h' => ⟨h'.2,h'.1.2⟩)
 
 /-- Proposition 10 with a prescribed witness to fin-intersection: this
