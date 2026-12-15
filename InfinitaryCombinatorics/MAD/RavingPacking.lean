@@ -32,7 +32,7 @@ theorem gamma_pack (hc : A.Countable) (ha : A.Nonempty)
   have small (i) : InIdeal A (C i) :=
     ⟨_, (finite_Iic i).image e, he.symm ▸ image_subset_range _ _, AlmostSubset.refl _⟩
   have bound (i) : ∃ m, ∀ n, m < n → ∃ s ∈ X n, Disjoint s (C i) := by
-    obtain ⟨m,hm⟩ := (hx.2 _ (small i)).bddAbove
+    obtain ⟨m,hm⟩ := (hx.2 (C i) (small i)).bddAbove
     exact ⟨m,fun _ hn => by_contra fun bad => hn.not_ge (hm bad)⟩
   choose m hm using bound
   let k (n : ℕ) := Nat.findGreatest (fun i => m i < n) n

@@ -178,8 +178,8 @@ theorem trace_iff_injective (hj : Admissible J) :
       ∀ a : Set ℕ, J.Small (· ∈ a) → trace.Small (· ∈ f ⁻¹' a) := by
   constructor
   · intro h
-    obtain ⟨f,hf⟩ := (trace_iff_domain hj trace_admissible.1).mp h
-    exact injective_of_domain hj trace_admissible.1 f hf
+    obtain ⟨f,hf⟩ := (trace_iff_domain (W := univ) hj trace_admissible.1).mp h
+    exact injective_of_domain (W := univ) hj trace_admissible.1 f hf
   exact fun ⟨f,_,hf⟩ => ⟨f,hf⟩
 
 theorem trace_iff_katetovBlass (hj : Admissible J) :
@@ -210,7 +210,7 @@ theorem no_trace_iff_positive (hj : Admissible J) :
     by_contra! miss
     exact h ((trace_iff_domain hj hW).mpr ⟨f,fun a ha => of_not_not (miss a ha)⟩)
   intro h red
-  obtain ⟨f,hf⟩ := (trace_iff_domain (J := J) hj trace_admissible.1).mp red
+  obtain ⟨f,hf⟩ := (trace_iff_domain (J := J) (W := univ) hj trace_admissible.1).mp red
   obtain ⟨a,ha,pos⟩ := h univ trace_admissible.1 f
   exact pos (hf a ha)
 
@@ -220,7 +220,7 @@ theorem no_trace_iff_positive_injective (hj : Admissible J) :
       ∃ a : Set ℕ, J.Small (· ∈ a) ∧ Positive trace (Subtype.val '' (f ⁻¹' a : Set W)) := by
   refine ⟨fun h W hW f _ => (no_trace_iff_positive hj).mp h W hW f, ?_⟩
   intro h red
-  obtain ⟨f,hi,hf⟩ := (trace_iff_injective_domain hj trace_admissible.1).mp red
+  obtain ⟨f,hi,hf⟩ := (trace_iff_injective_domain (W := univ) hj trace_admissible.1).mp red
   obtain ⟨a,ha,pos⟩ := h univ trace_admissible.1 f hi
   exact pos (hf a ha)
 

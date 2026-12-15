@@ -25,14 +25,14 @@ theorem cof_ord_of_cardinal_sequence {X : Type u} [LinearOrder X] {c : X → Car
   have hs : StrictMono w := by
     intro x y hxy
     rw [← Ordinal.ToType.mk.symm.lt_iff_lt]
-    simpa only [w,OrderIso.symm_apply_apply] using ord_lt_ord.mpr (hg hxy)
+    simpa only [w,OrderIso.symm_apply_apply] using! ord_lt_ord.mpr (hg hxy)
   have hw : IsCofinal (range w) := by
     intro y
     obtain ⟨x,hx⟩ := he _ (lt_ord.mp (show (Ordinal.ToType.mk.symm y).val < L.ord from
       (Ordinal.ToType.mk.symm y).property))
     refine ⟨w x,mem_range_self x,le_of_lt ?_⟩
     rw [← Ordinal.ToType.mk.symm.lt_iff_lt]
-    simpa only [w,OrderIso.symm_apply_apply] using lt_ord.mpr hx
+    simpa only [w,OrderIso.symm_apply_apply] using! lt_ord.mpr hx
   exact (Ordinal.cof_toType _).symm.trans (Order.cof_congr_of_strictMono hs hw).symm
 
 /-- At nonzero limit indices both cofinalities agree, not merely

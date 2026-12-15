@@ -59,7 +59,7 @@ theorem many_at_remainder (ha : MAD A) (row : ∀ a ∈ A, ∃ w, Branch.row w �
     have ne : stoneCechUnit (point p) ∈ U := cl (point_in_lift_closure
       (a := p) (U := V) a.property.2)
     have e : (a.val \ t).Finite := (hu.preimage continuous_stoneCechUnit) p ne
-    exact ⟨w,((Branch.infinite w).diff e).mono (fun _ z =>
+    exact ⟨w,by apply ((Branch.infinite w).diff e).mono; exact (fun _ z =>
       ⟨not_not.mp (fun v => z.2 ⟨l z.1,v⟩),z.1⟩),l⟩
   choose g hg bg using f
   have inj : Function.Injective g := by

@@ -19,13 +19,13 @@ noncomputable def enc : List ℕ ≃ ℕ := Denumerable.eqv (List ℕ)
 def cone (s : List ℕ) : Set ℕ := {i | s <:+ enc.symm i}
 
 /-- All finite initial segments, including the empty one. -/
-def ray (x : ℕ → ℕ) := range (fun n => enc (path x n))
+noncomputable def ray (x : ℕ → ℕ) := range (fun n => enc (path x n))
 
-def branches := range ray
+noncomputable def branches := range ray
 
-def fan (s : List ℕ) (k : ℕ) := range (fun n => enc (Nat.pair k n :: s))
+noncomputable def fan (s : List ℕ) (k : ℕ) := range (fun n => enc (Nat.pair k n :: s))
 
-def seed := range (fun z : List ℕ × ℕ => fan z.1 z.2)
+noncomputable def seed := range (fun z : List ℕ × ℕ => fan z.1 z.2)
 
 theorem ray_infinite (x : ℕ → ℕ) : (ray x).Infinite := by
   apply infinite_range_of_injective
@@ -206,7 +206,7 @@ theorem ray_injective : Function.Injective ray := by
 theorem size_eq {A : Set (Set ℕ)} (hb : branches ⊆ A) : #A = 𝔠 := by
   have h : #(ℕ → ℕ) = 𝔠 := by simp only [mk_arrow,mk_nat,lift_id,aleph0_power_aleph0]
   have k : #branches = #(ℕ → ℕ) := by
-    simpa only [lift_id] using mk_range_eq_of_injective ray_injective
+    simpa only [lift_id] using! mk_range_eq_of_injective ray_injective
   refine le_antisymm ?_ ((k.trans h).ge.trans (mk_le_mk_of_subset hb))
   exact (mk_set_le _).trans_eq (by simp only [mk_set,mk_nat,two_power_aleph0])
 

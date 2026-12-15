@@ -69,7 +69,7 @@ theorem can_iff {k n : ℕ} :
 theorem finite_demands (h : range u ⊆ A)
     (good : UniversalGamma (generatedIdeal A) (blockRows X)) (k : ℕ) :
     {n | Need u X k n}.Finite := by
-  apply ((good.2 _ (ban_small h (k+1))).insert k).subset
+  apply ((good.2 (ban u (k+1)) (ban_small h (k+1))).insert k).subset
   rintro n ⟨_,rfl | bad⟩
   · exact mem_insert _ _
   · exact mem_insert_of_mem _ fun ok => bad (can_iff.mpr ok)
@@ -102,7 +102,7 @@ theorem pack_eventually {g : Seq} (h : range u ⊆ A)
     (enough : Eventually (cost u X) g) :
     {n | ¬ ∃ s ∈ blockRows X n, s ⊆ Window u g}.Finite := by
   obtain ⟨m,hm⟩ := enough
-  apply ((finite_Iio m).union (good.2 _ (ban_small h m))).subset
+  apply ((finite_Iio m).union (good.2 (ban u m) (ban_small h m))).subset
   intro n bad
   by_contra outside
   have le : m ≤ n := le_of_not_gt fun lt => outside (Or.inl lt)
@@ -128,7 +128,7 @@ theorem pack_often {F : Set (Set ℕ)} {g : Seq} (h : range u ⊆ A)
   intro fin
   obtain ⟨m,hm⟩ := (fin.sUnion fun _ hm => (good.1 _ hm.1).1).bddAbove
   obtain ⟨k,l,hi⟩ := enough m
-  have can : Can u X k k := can_iff.mpr (by rw [same]; exact good.2 _ (ban_small h k))
+  have can : Can u X k k := can_iff.mpr (by rw [same]; exact good.2 (ban u k) (ban_small h k))
   obtain ⟨s,⟨mem,free⟩,b⟩ := (pay_cost h rows k k).resolve_left
     (not_not.mpr (show Need u X k k from ⟨can,Or.inl rfl⟩))
   have sf : (s : Set ℕ) ∈ F := (same k) ▸ (show (s : Set ℕ) ∈ blockRows X k from

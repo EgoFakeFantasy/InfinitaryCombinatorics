@@ -158,7 +158,8 @@ theorem SmallLevels.single (hk : κ.IsRegular) (hu : ℵ₀ < κ)
       exact ⟨⟨v,hv⟩,hyv⟩⟩
     exact Order.aleph0_le_cof
   obtain ⟨hc',ho'⟩ := rowTrace_cofinal e hS hc hco (he i) (ho i)
-  refine ⟨_,fun _ hx => hS hx.1,hc',ho',fun y hy => ?_⟩
+  refine ⟨_,?_,hc',ho',fun y hy => ?_⟩
+  · exact fun _ hx => hS hx.1
   obtain ⟨t,ht',hmem⟩ := hs y hy
   rw [← rowTrace_cut]
   exact h z hz t ht' i hi' _ hmem
