@@ -345,6 +345,48 @@ Boolean 覆盖不必是逐点覆盖；每一层漏掉的点单独证为至多可
 
 `ClosedWitness.of_borel` 先给 Borel 集建立闭关系，每个非空纤维恰含一个见证。可数并用首次成功的指标保证唯一。随后借用 [Schrittesser §4，Lemma 4.1](https://arxiv.org/pdf/1703.01806#page=6) 的奇偶编码思路：偶数位保留原函数以保证极大性，奇数位编码函数与见证的成对前缀。连续左逆证明编码像闭；不同函数的有限分歧前缀排除后续奇数位相等。此处不主张逐级计算有效 Borel 复杂度。
 
+#### Shelah 的 P(𝔟,𝔰) 方法
+
+- [Guzmán，定义 28 与定理 30](https://www.matmor.unam.mx/~oguzman/complsep.pdf#page=18)。
+  [ShelahMeeting](../InfinitaryCombinatorics/MAD/ShelahMeeting.lean) 的
+  `HasP` 使用序型为 𝔟 的集合和序型为 ω 的表；命中的行必须在目标上确界之前。
+  `shelah_theorem30` 在 𝔞 < 𝔰 和 P(𝔟,𝔰) 下给出大小为 𝔠 的完全可分 MAD。
+  `shelah_extension` 实际只用 𝔟 < 𝔰 和该表，可保留任意指定的可数无穷 AD 族；
+  每个正集都**包含**一个完整成员，不仅仅是模有限包含。
+- [ColumnTests](../InfinitaryCombinatorics/MAD/ColumnTests.lean)
+  先对互不交列统一给出 𝔟 个测试；其所用列各有一个旧成员几乎落入该列，
+  且与目标无限相交。[SplitterSeats](../InfinitaryCombinatorics/MAD/SplitterSeats.lean)
+  逐测试保证排程距离的基数小于 𝔟，不要求同一行的所有测试共用一个短界。
+  [MovingTests](../InfinitaryCombinatorics/MAD/MovingTests.lean) 区分首次偏离与原地结束；
+  [PositiveAddress](../InfinitaryCombinatorics/MAD/PositiveAddress.lean)、
+  [FreshAddress](../InfinitaryCombinatorics/MAD/FreshAddress.lean)
+  从正对角集读出没有旧延伸的地址。
+- [FirstExit](../InfinitaryCombinatorics/MAD/FirstExit.lean) 和
+  [ScheduledEscape](../InfinitaryCombinatorics/MAD/ScheduledEscape.lean)
+  证明若首次离开的坐标太多，某个先行测试就已经使目标正分裂。
+  [ShelahTower](../InfinitaryCombinatorics/MAD/ShelahTower.lean)
+  在极限步保留旧标签的所有先行测试。不假设 𝔰 或 𝔠 正则；
+  𝔰 ≤ 𝔞 的一支调用库中原有的另一构造，未断言 ZFC 总能提供 P(𝔟,𝔰)。
+
+#### 第一个奇异极限以下的完全可分扩张
+
+- [Guzmán，引理 24、26、推论 27 与命题 29](https://www.matmor.unam.mx/~oguzman/complsep.pdf#page=16)。
+  [OrdinalMasks](../InfinitaryCombinatorics/MAD/OrdinalMasks.lean)
+  用 𝔟 个函数组成的无界族，在可数良序上用序型 ω 的表无限命中每个无限子集。
+  [FiniteAlephMasks](../InfinitaryCombinatorics/MAD/FiniteAlephMasks.lean)
+  把这一构造推广到不小于 𝔟 的所有有限下标阿列夫。
+- [AlephPlanks](../InfinitaryCombinatorics/MAD/AlephPlanks.lean)
+  将后继基数的初始序数按前驱基数等长分段。若没有一段含待测集的 𝔟 个点，
+  则能在无限初样本和更靠后的一个点之间找到一整段。
+  [ParallelRows](../InfinitaryCombinatorics/MAD/ParallelRows.lean)
+  把初样本的会面表安排在这一段，用不同的槽位同时容纳段内局部表。
+  [RealizeRows](../InfinitaryCombinatorics/MAD/RealizeRows.lean)
+  化为每个下标仅一张表，保证命中严格早于待测集的上确界。
+  这里只形式化命题 29 在 𝔟 < 𝔰 < ℵ_ω 所需的初始序数特例，不称任意序数版。
+- [BelowFirstLimit](../InfinitaryCombinatorics/MAD/BelowFirstLimit.lean)：
+  `extension_below_first_limit_successor` 在 𝔰 < ℵ_{ω+1} 时把任意可数无限 AD
+  种子扩张为大小 𝔠 的完全可分 MAD。分裂指标的可数有界性排除 𝔰 = ℵ_ω。
+  无需限制 𝔠；并未无条件处理 𝔰 = ℵ_{ω+1}。
 ### 𝔰 ≤ 𝔟 时的完全可分弱紧族
 
 - [Mildenberger–Raghavan–Steprāns，定理 6](https://arxiv.org/pdf/1204.1810#page=3)。`MAD/ColumnSplitting` 的 `ColumnSplitting.bound` 与 `exists_minimum_columnSplitting` 合给 𝔰_{ω,ω} = 𝔰：两侧各无穷命中无穷多行，两批行无需相同。不同于逐行都要分裂的 `OmegaSplitting`。在 𝔰 < 𝔟 时用公共截尾函数；在 𝔟 ≤ 𝔰 时复用已有逐行分裂界。
@@ -997,6 +1039,59 @@ The proof follows [Schrittesser, §§2–3](https://arxiv.org/pdf/1703.01806#pag
 
 `ClosedWitness.of_borel` represents a Borel set by a closed relation with exactly one witness in every nonempty fibre. Countable unions use the least successful index. Following the parity coding idea in [Schrittesser §4, Lemma 4.1](https://arxiv.org/pdf/1703.01806#page=6), even coordinates preserve maximality and odd ones encode both prefixes. A continuous left inverse proves closedness of the image; any differing digit rules out all sufficiently late odd agreements. This direct topological proof does not assert the source's effective rank reductions.
 
+#### Shelah's P(𝔟,𝔰) method
+
+- [Guzmán, Definition 28 and Theorem 30](https://www.matmor.unam.mx/~oguzman/complsep.pdf#page=18).
+  [ShelahMeeting](../InfinitaryCombinatorics/MAD/ShelahMeeting.lean)
+  states `HasP` with genuine ordinal types 𝔟 and ω and requires a hit strictly
+  below the supremum. `shelah_theorem30` gives a completely separable MAD of
+  size 𝔠 under 𝔞 < 𝔰 and P(𝔟,𝔰). The extension proof only needs 𝔟 < 𝔰
+  and those tables. It retains any prescribed countably infinite AD family;
+  every positive set **contains** an entire member.
+- [ColumnTests](../InfinitaryCombinatorics/MAD/ColumnTests.lean)
+  supplies 𝔟 tests for disjoint columns. The relevant old members are
+  almost contained in their columns and meet the target infinitely.
+  [SplitterSeats](../InfinitaryCombinatorics/MAD/SplitterSeats.lean)
+  puts each test at individual distance of cardinality < 𝔟, without a
+  common short bound for all tests on one row.
+  [MovingTests](../InfinitaryCombinatorics/MAD/MovingTests.lean)
+  handles both divergence and a tag ending at a prefix.
+  [PositiveAddress](../InfinitaryCombinatorics/MAD/PositiveAddress.lean)
+  and [FreshAddress](../InfinitaryCombinatorics/MAD/FreshAddress.lean)
+  read a fresh address directly from a positive diagonal.
+- [FirstExit](../InfinitaryCombinatorics/MAD/FirstExit.lean) and
+  [ScheduledEscape](../InfinitaryCombinatorics/MAD/ScheduledEscape.lean)
+  turn too many distinct exit levels into a premature positive split.
+  [ShelahTower](../InfinitaryCombinatorics/MAD/ShelahTower.lean)
+  preserves all earlier tests of old tags at limit stages. No regularity
+  of 𝔰 or 𝔠 is assumed. The complementary 𝔰 ≤ 𝔞 case uses the separate
+  construction already in the library. No unconditional P(𝔟,𝔰) is claimed.
+
+#### Completely separable extensions below the first singular limit
+
+- [Guzmán, Lemmas 24, 26, Corollary 27 and Proposition 29](https://www.matmor.unam.mx/~oguzman/complsep.pdf#page=16).
+  [OrdinalMasks](../InfinitaryCombinatorics/MAD/OrdinalMasks.lean)
+  uses an unbounded family of 𝔟 functions to hit every infinite subset
+  of a countable well-order by a table of order type ω.
+  [FiniteAlephMasks](../InfinitaryCombinatorics/MAD/FiniteAlephMasks.lean)
+  lifts those tables to every finite-index aleph at least 𝔟.
+- [AlephPlanks](../InfinitaryCombinatorics/MAD/AlephPlanks.lean)
+  decomposes a successor initial order into consecutive intervals of
+  predecessor length. If no interval contains 𝔟 points of a given test
+  set, one spare interval lies between an infinite initial sample and a
+  later point. [ParallelRows](../InfinitaryCombinatorics/MAD/ParallelRows.lean)
+  uses that interval to store the tables needed for the sample; local
+  tables for the other case run in separate lanes.
+  [RealizeRows](../InfinitaryCombinatorics/MAD/RealizeRows.lean)
+  turns this into one table per index with a strictly early witness.
+  This proves the initial-cardinal instance of Proposition 29 needed
+  for 𝔟 < 𝔰 < ℵ_ω, not its arbitrary-ordinal formulation.
+- [BelowFirstLimit](../InfinitaryCombinatorics/MAD/BelowFirstLimit.lean):
+  `extension_below_first_limit_successor` extends every countably
+  infinite AD seed to a completely separable MAD of size 𝔠 under
+  𝔰 < ℵ_{ω+1}. The endpoint 𝔰 = ℵ_ω is impossible by the countable
+  boundedness lemma for splitting. No bound on 𝔠 is needed; nothing
+  here addresses 𝔰 = ℵ_{ω+1} without additional hypotheses.
 ### Completely separable weakly tight families when 𝔰 ≤ 𝔟
 
 - [Mildenberger–Raghavan–Steprāns, Theorem 6](https://arxiv.org/pdf/1204.1810#page=3). In `MAD/ColumnSplitting`, `ColumnSplitting.bound` and `exists_minimum_columnSplitting` give 𝔰_{ω,ω} = 𝔰. Each side has infinite intersection with infinitely many rows; the two sets of rows need not coincide. This differs from `OmegaSplitting`, which splits every row. Use a common cutoff if 𝔰 < 𝔟 and the existing simultaneous splitting bound if 𝔟 ≤ 𝔰.
