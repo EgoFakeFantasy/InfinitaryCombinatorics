@@ -44,11 +44,11 @@ that very ideal, not merely for a further extension. -/
 theorem Generates.tcf_of_eventually {I : Type u} {b : I → Cardinal.{u}}
     {K : Ideal I} {B : Set I} (h : Generates b τ B)
     (hr : ∀ i, (b i).IsRegular) (hp : ∀ i, #I < b i)
-    (hj : K.IsProper) (hle : Ideal.Le (belowIdeal b τ) K) (he : K.Eventually B) :
+    (hj : K.IsProper) (hle : Ideal.Le (belowIdeal b τ) K) (he : K.Eventually (· ∈ B)) :
     τ.IsRegular ∧ HasTrueCofinality (frame b K) (length τ) := by
   obtain ⟨U,hU,hl⟩ := exists_ultrafilterDual_ideal_extending _ hj
   obtain ⟨ν,hν,hu⟩ := ultra_tcf_indexed hr hU
-  have hpos : ¬ U.Small B := fun hn =>
+  have hpos : ¬ U.Small (· ∈ B) := fun hn =>
     (hU.small_iff_not_eventually B).mp hn (hl _ he)
   have hub := Order.lt_succ_iff.mp ((cofBelow_iff b hu _).mp (h.small U hU hpos))
   have hge : τ ≤ ν := by
@@ -64,7 +64,7 @@ theorem Generates.tcf_iff {I : Type u} {b : I → Cardinal.{u}}
     {K : Ideal I} {B : Set I} (h : Generates b τ B)
     (hr : ∀ i, (b i).IsRegular) (hp : ∀ i, #I < b i) (hj : K.IsProper) :
     τ.IsRegular ∧ HasTrueCofinality (frame b K) (length τ) ↔
-      Ideal.Le (belowIdeal b τ) K ∧ K.Eventually B :=
+      Ideal.Le (belowIdeal b τ) K ∧ K.Eventually (· ∈ B) :=
   ⟨fun ht => ⟨below_le_of_tcf hr ht.1 ht.2,h.eventually_of_tcf hr hp ht.1 ht.2⟩,
    fun he => h.tcf_of_eventually hr hp hj he.1 he.2⟩
 
@@ -73,7 +73,7 @@ sequence, nor a separate assumption that τ is possible. -/
 theorem Generates.normalPossible_iff (h : Generates a τ S)
     (hk : κ.IsRegular) (hu : ℵ₀ < κ)
     (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, κ < a i) :
-    NormalPossible a τ ↔ ¬ (normalHull hk hu (belowIdeal a τ)).Small S := by
+    NormalPossible a τ ↔ ¬ (normalHull hk hu (belowIdeal a τ)).Small (· ∈ S) := by
   have hp' (i) : #(Point κ) < a i := (mk_ord_toType _).trans_lt (hp i)
   constructor
   · rintro ⟨ht,J,hj,hn,htcf⟩ hs
@@ -82,10 +82,10 @@ theorem Generates.normalPossible_iff (h : Generates a τ S)
     exact hj (J.subset_small (J.union_small hS he) fun i _ => or_iff_not_imp_left.mpr id)
   · intro hs
     let K := normalHull hk hu (belowIdeal a τ)
-    have hj := (K.localize_isProper_iff S).mpr hs
-    have he : (K.localize S).Eventually S := K.subset_small K.empty_small fun _ h => h.1 h.2
+    have hj := (K.localize_isProper_iff (· ∈ S)).mpr hs
+    have he : (K.localize (· ∈ S)).Eventually (· ∈ S) := K.subset_small K.empty_small fun _ h => h.1 h.2
     obtain ⟨hτ,ht⟩ := h.tcf_of_eventually hr hp' hj
-      (Ideal.le_trans (le_normalHull hk hu _) (K.le_localize S)) he
+      (Ideal.le_trans (le_normalHull hk hu _) (K.le_localize (· ∈ S))) he
     exact ⟨hτ,_,hj,(normalHull_normal hk hu _).localize S,ht⟩
 
 /-- The generator test for a chosen generating sequence. Its indices
@@ -93,7 +93,7 @@ are ordinary possible cofinalities, not just the normal ones. -/
 theorem normalPossible_iff_generators (hk : κ.IsRegular) (hu : ℵ₀ < κ)
     (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, κ < a i)
     {B : ∀ ν, Possible a ν → Set (Point κ)} (hB : ∀ ν h, Generates a ν (B ν h)) :
-    NormalPossible a τ ↔ ∃ h : Possible a τ, ¬ (normalHull hk hu (belowIdeal a τ)).Small (B τ h) := by
+    NormalPossible a τ ↔ ∃ h : Possible a τ, ¬ (normalHull hk hu (belowIdeal a τ)).Small (· ∈ (B τ h)) := by
   constructor
   · intro h
     have he := (h.complete hk hu).possible hr

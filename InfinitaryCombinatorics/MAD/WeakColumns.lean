@@ -42,7 +42,7 @@ theorem refine_rows (R : ℕ → Set ℕ) (hi : ∀ n, (R n).Infinite)
   by_contra! hge
   have hmn : m ≤ n := by omega
   have hkn := hr (show (R (k n) ∩ (Q m \ T)).Infinite from
-    hin'.mono fun _ h => ⟨h.1.1,hq hmn h.1.2,h.2⟩)
+    by apply hin'.mono; exact fun _ h => ⟨h.1.1,hq hmn h.1.2,h.2⟩)
   have := hle n
   omega
 

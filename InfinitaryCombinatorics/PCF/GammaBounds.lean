@@ -40,7 +40,7 @@ theorem gamma_cofinal_iff (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i)
     (hs : σ.IsRegular) (hμ : ℵ₀ ≤ μ) (θ : Cardinal.{u}) :
     (∃ D : Set (Section a), #D ≤ μ ∧ GammaCofinal a θ σ D) ↔
     ∀ (J : Ideal I) (S : Set I) (ν : Cardinal.{u}), J.IsProper →
-      SetIdeal.CompleteBelow J σ → #S ≤ θ → J.Eventually S → ν.IsRegular →
+      SetIdeal.CompleteBelow J σ → #S ≤ θ → J.Eventually (· ∈ S) → ν.IsRegular →
       HasTrueCofinality (frame a J) (length ν) → ν ≤ μ := by
   classical
   constructor
@@ -55,7 +55,7 @@ theorem gamma_cofinal_iff (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i)
         (hp' d) (s.increasing (hz d))
       exact J.subset_small ev fun _ h' hle => hle.2 h'
     obtain ⟨F,hf,hc'⟩ := h g S hS
-    have bad : J.Small S := by
+    have bad : J.Small (· ∈ S) := by
       apply J.subset_small (hc hf (fun d : F => {i | g i ≤ d.val.val i})
         (fun d => small d.val))
       intro i hi

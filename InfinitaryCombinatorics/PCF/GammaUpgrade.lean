@@ -40,10 +40,10 @@ theorem row_completion {K : Ideal X} {L : R → Set X} (hκ : κ.IsRegular)
     (hs : ℵ₀ ≤ σ) (hle : σ ≤ ρ) (hr : ρ.IsRegular) (hu : υ.IsRegular)
     (hc : ∀ η, ρ ≤ η → η < υ → strictCov (Point η) η σ 2 < κ)
     (hw : ∀ r, #(L r) < σ)
-    (hn : ∀ U : Set R, κ ≤ #U → ¬(completion K hr).Small (rowUnion L U)) :
-    ∀ U : Set R, κ ≤ #U → ¬(completion K hu).Small (rowUnion L U) := by
+    (hn : ∀ U : Set R, κ ≤ #U → ¬(completion K hr).Small (· ∈ (rowUnion L U))) :
+    ∀ U : Set R, κ ≤ #U → ¬(completion K hu).Small (· ∈ (rowUnion L U)) := by
   classical
-  let Z := {A : Set X // K.Small A}
+  let Z := {A : Set X // K.Small (· ∈ A)}
   have no_cover (ν : Cardinal.{u}) : ν < υ → ∀ F : Set Z, #F = ν →
       ∀ U : Set R, κ ≤ #U → ¬∀ x ∈ rowUnion L U, ∃ y ∈ F, x ∈ y.val := by
     induction ν using Cardinal.lt_wf.induction with
@@ -89,7 +89,7 @@ theorem GammaRows.upgrade {b : X → Cardinal.{u}} {L : R → Set X}
     GammaRepresentable μ (Order.succ μ.ord.cof) υ τ := by
   have hp (x) := h.size.trans_lt (hi.trans (h.high x))
   have hn (U : Set R) (hU : μ.ord.cof ≤ #U) :
-      ¬(completion (belowIdeal b τ) hr).Small (rowUnion L U) := by
+      ¬(completion (belowIdeal b τ) hr).Small (· ∈ (rowUnion L U)) := by
     obtain ⟨ht,J,hj,hJ,he,htcf⟩ := h.full U hU
     exact (below_completion_iff h.regular hp hr _).mpr
       ⟨J,τ,hj,hJ,he,le_rfl,ht,strict_scale_of_tcf h.regular htcf ht⟩
@@ -101,14 +101,14 @@ theorem GammaRows.upgrade {b : X → Cardinal.{u}} {L : R → Set X}
   have he (ξ) (hξ : ξ < μ) : K.Eventually (fun x => ξ < b x) := by
     by_contra hn'
     let A := {x | ¬ξ < b x}
-    have hj := (K.localize_isProper_iff A).mpr hn'
+    have hj := (K.localize_isProper_iff (· ∈ A)).mpr hn'
     have hc' : SetIdeal.CompleteBelow K σ :=
       fun _ hl' => hK (hl'.trans_le (hle.trans hrυ))
     apply hτ.not_ge
     exact (h.bounded A ⟨ξ,hξ,fun _ ha => le_of_not_gt ha⟩ _
       ⟨hν,_,hj,complete_localize hc' A,
         K.subset_small K.empty_small (fun _ hf => hf.1 hf.2),
-        tcf_of_scale _ hν ((s.withLargerIdeal _ (K.le_localize A)).toScale hj)⟩).le
+        tcf_of_scale _ hν ((s.withLargerIdeal _ (K.le_localize (· ∈ A))).toScale hj)⟩).le
   exact ⟨hm,hτ,hν,X,b,K,Order.lt_succ_iff.mpr h.size,h.inj,h.regular,hp,h.low,hk,hK,
     he,htcf,h.top⟩
 

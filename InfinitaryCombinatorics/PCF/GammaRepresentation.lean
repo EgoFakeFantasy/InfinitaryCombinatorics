@@ -58,7 +58,10 @@ theorem strict_restrict (hr : ∀ i, (a i).IsRegular)
     obtain ⟨x,hx⟩ := s.cofinal f
     refine ⟨x,J.subset_small hx ?_⟩
     rintro _ ⟨i,rfl,hi⟩
-    simpa only [f,dif_pos i.property] using hi
+    have he : f i.val = g i := dif_pos i.property
+    change ¬ (frame a J).le i.val (f i.val) _
+    rw [he]
+    exact hi
 
 theorem GammaRep.cof_bounds (h : GammaRep ν θ σ τ) :
     σ ≤ ν.ord.cof ∧ ν.ord.cof ≤ θ := by
@@ -71,7 +74,7 @@ theorem GammaRep.cof_bounds (h : GammaRep ν θ σ τ) :
     intro i h
     have hle : (a i).ord ≤ o := by
       have hw := Ordinal.ToType.mk.symm.monotone (show p i ≤ x from h)
-      simpa only [p,OrderIso.symm_apply_apply] using hw
+      simpa only [p,OrderIso.symm_apply_apply] using! hw
     exact (ord_le.mp hle).not_gt
   rw [he]
   constructor
@@ -93,9 +96,9 @@ theorem GammaRep.cof_bounds (h : GammaRep ν θ σ τ) :
 least cardinal with a positive initial segment and remove its last fibre. -/
 theorem extract_gamma_support (hr : ∀ i, (a i).IsRegular) (hin : Function.Injective a)
     (hmin : ∀ i, κ < a i) (hle : ∀ i, a i ≤ L) (hj : J.IsProper)
-    {S : Set I} (he : J.Eventually S)
+    {S : Set I} (he : J.Eventually (· ∈ S))
     (ht : L < τ) (hτ : τ.IsRegular) (s : PointwiseStrictScale (frame a J) (length τ)) :
-    ∃ ν, κ < ν ∧ ν ≤ L ∧ ∃ T : Set I, T ⊆ S ∧ ¬ J.Small T ∧
+    ∃ ν, κ < ν ∧ ν ≤ L ∧ ∃ T : Set I, T ⊆ S ∧ ¬ J.Small (· ∈ T) ∧
       (∀ i ∈ T, a i < ν) ∧ (∀ ρ < ν, J.Small (fun i => a i ≤ ρ)) := by
   classical
   have fiber (ρ) : J.Small (fun i => a i = ρ) := by
@@ -118,7 +121,7 @@ theorem extract_gamma_support (hr : ∀ i, (a i).IsRegular) (hin : Function.Inje
   have hL : L ∈ P := fun h => hj (J.subset_small h fun i _ => hle i)
   obtain ⟨ν,hn,hm⟩ := Cardinal.lt_wf.has_min P ⟨L,hL⟩
   let T := {i | i ∈ S ∧ a i < ν}
-  have hpos : ¬ J.Small T := by
+  have hpos : ¬ J.Small (· ∈ T) := by
     intro h
     apply hn
     apply J.subset_small (J.union_small (J.union_small h he) (fiber ν))
@@ -136,7 +139,7 @@ theorem extract_gamma_support (hr : ∀ i, (a i).IsRegular) (hin : Function.Inje
 specific support and the original ideal. -/
 theorem extract_gamma (hr : ∀ i, (a i).IsRegular) (hin : Function.Injective a)
     (hmin : ∀ i, κ < a i) (hle : ∀ i, a i ≤ L) (hj : J.IsProper)
-    (hc : SetIdeal.CompleteBelow J σ) {S : Set I} (hs : #S ≤ θ) (he : J.Eventually S)
+    (hc : SetIdeal.CompleteBelow J σ) {S : Set I} (hs : #S ≤ θ) (he : J.Eventually (· ∈ S))
     (ht : L < τ) (hτ : τ.IsRegular) (s : PointwiseStrictScale (frame a J) (length τ)) :
     ∃ ν, κ < ν ∧ ν ≤ L ∧ GammaRep ν θ σ τ := by
   obtain ⟨ν,hk,hv,T,hT,hpos,ha,he'⟩ := extract_gamma_support hr hin hmin hle hj he ht hτ s

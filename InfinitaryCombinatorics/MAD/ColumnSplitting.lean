@@ -131,6 +131,7 @@ theorem ColumnSplitting.refine {S} (h : ColumnSplitting S) (R : ℕ → Set ℕ)
   refine ⟨t,ht,fun v => ?_⟩
   apply ((hs v).image hk.injOn).mono
   rintro _ ⟨n,hn,rfl⟩
-  exact hn.mono fun _ hx => ⟨hx.1.1,hx.1.2,hx.2⟩
+  apply hn.mono
+  exact fun _ hx => ⟨hx.1.1,hx.1.2,hx.2⟩
 
 end InfinitaryCombinatorics.MADTheory

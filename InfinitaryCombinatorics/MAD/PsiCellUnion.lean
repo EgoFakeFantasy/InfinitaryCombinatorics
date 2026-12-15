@@ -61,7 +61,7 @@ theorem System.targets_positive (h : System A P) (hu : (u : Filter ℕ) ≤ atTo
   have hit : (p.1 ∩ a).Infinite := by
     intro fin
     exact ha (((h.tracks.2 a ma _ pm).2 fin).subset fun _ m => ⟨m.1.2,m.2⟩)
-  have le := decided h.tracks ma ms.1 (ha.mono fun _ m => ⟨m.1.1,m.2⟩)
+  have le := decided h.tracks ma ms.1 (by apply ha.mono; exact fun _ m => ⟨m.1.1,m.2⟩)
   refine ⟨ma,(hit.diff le).mono ?_⟩
   exact fun _ b => ⟨⟨b.1.1,by_contra fun n => b.2 ⟨b.1.2,n⟩⟩,b.1.2⟩
 

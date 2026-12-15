@@ -80,23 +80,23 @@ theorem NormalPossible.extract (h : NormalPossible a τ)
     extract_gamma_support hr' hin (fun _ => hp _) (fun _ => hl _) (hj.pushforward p)
       (S := univ) ((J.pushforward p).eventually_of_forall fun _ => trivial) hlt ht s
   let S := p ⁻¹' T
-  have hs : ¬ J.Small S := hT
-  have hv : (J.localize S).IsProper := (J.localize_isProper_iff S).mpr hs
+  have hs : ¬ J.Small (· ∈ S) := hT
+  have hv : (J.localize (· ∈ S)).IsProper := (J.localize_isProper_iff (· ∈ S)).mpr hs
   obtain ⟨i₀,hi₀⟩ : S.Nonempty := nonempty_iff_ne_empty.mpr fun he =>
     hs (he.symm ▸ J.empty_small)
   let q (i : Point κ) := if i ∈ S then i else i₀
   have hq (i) : q i ∈ S := by unfold q; split <;> assumption
   obtain ⟨s₀⟩ := strict_scale_of_tcf hr htcf ht
-  have hu := tcf_of_scale a ht ((s₀.withLargerIdeal _ (J.le_localize S)).toScale hv)
-  have he' : (J.localize S).Eventually fun i => a i = a (q i) := by
+  have hu := tcf_of_scale a ht ((s₀.withLargerIdeal _ (J.le_localize (· ∈ S))).toScale hv)
+  have he' : (J.localize (· ∈ S)).Eventually fun i => a i = a (q i) := by
     apply J.subset_small J.empty_small
     intro i hi
     exact hi.1 (by simp [q, show i ∈ S from hi.2])
-  refine ⟨ν,hν,hL,ht,a ∘ q,J.localize S,fun i => hr _,fun i => hp _,
+  refine ⟨ν,hν,hL,ht,a ∘ q,J.localize (· ∈ S),fun i => hr _,fun i => hp _,
     fun i => (heq _).trans_lt (hb _ (hq i)),hv,hn.localize S,?_,
     tcf_of_eventual_eq hr (fun i => hr (q i)) hv ht he' hu⟩
   intro ρ hρ
-  apply J.subset_small (show J.Small (p ⁻¹' {j | b j ≤ ρ}) from he ρ hρ)
+  apply J.subset_small (show J.Small (· ∈ (p ⁻¹' {j | b j ≤ ρ})) from he ρ hρ)
   intro i hi
   have hle : a (q i) ≤ ρ := le_of_not_gt hi.1
   exact (heq i).symm.trans_le (by simpa [q, show i ∈ S from hi.2] using hle)

@@ -24,7 +24,7 @@ def CompletePossible (a : I → Cardinal.{u}) (σ τ : Cardinal.{u}) : Prop :=
 /-- Membership witnessed by an ideal concentrating on S. -/
 def CompleteOn (a : I → Cardinal.{u}) (S : Set I) (σ τ : Cardinal.{u}) : Prop :=
   τ.IsRegular ∧ ∃ J : Ideal I, J.IsProper ∧ SetIdeal.CompleteBelow J σ ∧
-    J.Eventually S ∧ HasTrueCofinality (frame a J) (length τ)
+    J.Eventually (· ∈ S) ∧ HasTrueCofinality (frame a J) (length τ)
 
 theorem CompletePossible.possible (h : CompletePossible a σ τ) (hr : ∀ i, (a i).IsRegular) :
     Possible a τ := by
@@ -134,18 +134,18 @@ theorem complete_cover (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i)
   let Y := {x | CompleteOn a S σ (b x)}
   let p (y : Y) (i : I) := i ∈ B y.val
   let J := coveredIdeal hs p
-  have hS : J.Small S := by
+  have hS : J.Small (· ∈ S) := by
     by_contra hn
     obtain ⟨T,τ,ht,hpos,hτ,_,⟨s⟩⟩ := local_pcf hr hp hn
-    let K := J.localize T
-    have hK : K.IsProper := (J.localize_isProper_iff T).mpr hpos
+    let K := J.localize (· ∈ T)
+    have hK : K.IsProper := (J.localize_isProper_iff (· ∈ T)).mpr hpos
     have htcf := tcf_of_scale _ hτ (s.toScale hK)
-    have he : K.Eventually S := J.subset_small J.empty_small (fun _ h => h.1 (ht h.2))
+    have he : K.Eventually (· ∈ S) := J.subset_small J.empty_small (fun _ h => h.1 (ht h.2))
     have hw : CompleteOn a S σ τ :=
       ⟨hτ,K,hK,complete_localize (covered_complete _ _) _,he,htcf⟩
     obtain ⟨x,rfl⟩ := hk τ hw
     have hgen := (hb x).eventually_of_tcf hr hp hτ htcf
-    have hsmall : K.Small (B x) := J.le_localize _ _ (covered_single hs p ⟨x,hw⟩)
+    have hsmall : K.Small (· ∈ (B x)) := J.le_localize _ _ (covered_single hs p ⟨x,hw⟩)
     exact hK (K.subset_small (K.union_small hsmall hgen) fun i _ => Classical.em (i ∈ B x))
   obtain ⟨C,hc,he⟩ := hS
   refine ⟨Subtype.val '' C,mk_image_le.trans_lt hc,?_,?_⟩
@@ -162,7 +162,7 @@ theorem CompleteOn.le_of_cover (h : CompleteOn a S σ τ)
     (hb : ∀ x, Generates a (b x) (B x)) {C : Set X} (hc : #C < σ)
     (hS : S ⊆ ⋃ x ∈ C, B x) : ∃ x ∈ C, τ ≤ b x := by
   obtain ⟨ht,J,hj,hc',he,h⟩ := h
-  have pos : ∃ x ∈ C, ¬ J.Small (B x) := by
+  have pos : ∃ x ∈ C, ¬ J.Small (· ∈ (B x)) := by
     by_contra! hn
     have hlt := hc' hc (fun x : C => B x.val) (fun x => hn _ x.property)
     apply hj
@@ -173,7 +173,7 @@ theorem CompleteOn.le_of_cover (h : CompleteOn a S σ τ)
     exact mem_iUnion.mpr ⟨⟨x,hx⟩,hi'⟩
   obtain ⟨x,hx,hn⟩ := pos
   obtain ⟨U,hu,hl,hU⟩ := (SetIdeal.positive_iff_ultra J (B x)).mp hn
-  have hu' : ¬ U.Small (B x) := fun h => hu.not_small_and_compl_small _ ⟨h,hU⟩
+  have hu' : ¬ U.Small (· ∈ (B x)) := fun h => hu.not_small_and_compl_small _ ⟨h,hU⟩
   obtain ⟨s⟩ := strict_scale_of_tcf hr h ht
   have h' := tcf_of_scale _ ht ((s.withLargerIdeal _ hl).toScale hu.isProper)
   exact ⟨x,hx,Order.lt_succ_iff.mp ((cofBelow_iff a h' _).mp ((hb x).small U hu hu'))⟩

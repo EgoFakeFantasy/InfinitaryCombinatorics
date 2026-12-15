@@ -21,7 +21,7 @@ variable {I : Type u} {a : I → Cardinal.{u}} {J : Ideal I}
 containing all the bounded initial pieces of the labels below μ. -/
 def TailWitness (a : I → Cardinal.{u}) (S : Set I) (μ σ ν : Cardinal.{u}) : Prop :=
   ν.IsRegular ∧ ∃ J : Ideal I, J.IsProper ∧ SetIdeal.CompleteBelow J σ ∧
-    J.Eventually S ∧ (∀ ξ < μ, J.Eventually fun i => ξ < a i) ∧
+    J.Eventually (· ∈ S) ∧ (∀ ξ < μ, J.Eventually fun i => ξ < a i) ∧
     HasTrueCofinality (frame a J) (length ν)
 
 theorem TailWitness.completeOn (h : TailWitness a S μ σ ν)
@@ -49,17 +49,17 @@ theorem TailWitness.representable (h : TailWitness a S μ σ ν)
 at it is positive for the original ideal. -/
 theorem tailWitness_of_positive (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i)
     (hc : SetIdeal.CompleteBelow J σ) (ht : ∀ ξ < μ, J.Eventually fun i => ξ < a i)
-    (hn : ¬ J.Small S) :
-    ∃ ν, TailWitness a S μ σ ν ∧ ∀ B, Generates a ν B → ¬ J.Small B := by
+    (hn : ¬ J.Small (· ∈ S)) :
+    ∃ ν, TailWitness a S μ σ ν ∧ ∀ B, Generates a ν B → ¬ J.Small (· ∈ B) := by
   obtain ⟨R,ν,hR,hpos,hν,_,⟨v⟩⟩ := local_pcf hr hp hn
-  have hj := (J.localize_isProper_iff R).mpr hpos
+  have hj := (J.localize_isProper_iff (· ∈ R)).mpr hpos
   have hscale := tcf_of_scale a hν (v.toScale hj)
   refine ⟨ν,⟨hν,_,hj,complete_localize hc R,
     J.subset_small J.empty_small (fun _ h => h.1 (hR h.2)),
-    fun ξ hξ => J.le_localize R _ (ht ξ hξ),hscale⟩,fun B hg hb => ?_⟩
+    fun ξ hξ => J.le_localize (· ∈ R) _ (ht ξ hξ),hscale⟩,fun B hg hb => ?_⟩
   have hev := hg.eventually_of_tcf hr hp hν hscale
-  exact hj ((J.localize R).subset_small ((J.localize R).union_small
-    (J.le_localize R _ hb) hev) (fun i _ => or_iff_not_imp_right.mpr not_not.mp))
+  exact hj ((J.localize (· ∈ R)).subset_small ((J.localize (· ∈ R)).union_small
+    (J.le_localize (· ∈ R) _ hb) hev) (fun i _ => or_iff_not_imp_right.mpr not_not.mp))
 
 /-- Any unbounded set of coordinates sees a label on a support of
 size at most cf μ, with ideals of every required completeness up to cf μ. -/
@@ -70,7 +70,7 @@ theorem tailWitness_of_cofinal (hm : μ.IsSingular)
   obtain ⟨R,c,hR,hf,_⟩ := singular_factors hm
   choose p hmem hhigh using fun r => hs _ (hf.below r)
   let K := boundedTags a hm.pos
-  have hn : ¬ K.Small (range p) := by
+  have hn : ¬ K.Small (· ∈ (range p)) := by
     rintro ⟨ξ,hξ,hb⟩
     obtain ⟨r,h⟩ := hf.tend _ hξ
     exact ((h r le_rfl).trans (hhigh r)).not_ge (hb (p r) (mem_range_self r))

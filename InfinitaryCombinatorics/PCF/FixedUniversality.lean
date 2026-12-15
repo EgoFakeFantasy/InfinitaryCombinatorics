@@ -21,7 +21,7 @@ def FixedPointUniform (M : Cardinal.{u}) : Prop :=
     ∀ (I : Type u) (a : I → Cardinal.{u}), #I ≤ μ → (∀ i, (a i).IsRegular) →
       (∀ i, ℵ₀ < a i) → (∀ i, a i < μ) →
       ∃ d : Point (Order.succ μ) → Section a, ∀ U : Ideal I, U.IsUltrafilterDual →
-        (∃ S : Set I, #S ≤ ℵ₀ ∧ U.Eventually S) →
+        (∃ S : Set I, #S ≤ ℵ₀ ∧ U.Eventually (· ∈ S)) →
         HasTrueCofinality (frame a U) (length (Order.succ μ)) → (frame a U).IsCofinalFamily d
 
 namespace ShelahStrong

@@ -71,12 +71,12 @@ theorem chartSegment_club (hm : μ.IsRegular) (hu : ℵ₀ < μ)
   ext x
   constructor
   · intro hx
-    obtain ⟨t,ht,hm⟩ := hi'.lt_iff_exists_lt.mp (max_lt hy.2 hx.2)
+    obtain ⟨t,hm,ht⟩ := hi'.lt_iff_exists_lt.mp (max_lt hy.2 hx.2)
     have h' := (hk t y ⟨hy.1,(le_max_left _ _).trans_lt hm⟩).1 x
       ⟨hx.1,(le_max_right _ _).trans_lt hm⟩
     exact ⟨⟨hx.1.trans hy.1,h'.trans_le (hi.1.1 t ht)⟩,hx.1⟩
   · rintro ⟨hx,hl⟩
-    obtain ⟨t,ht,hm⟩ := hi'.lt_iff_exists_lt.mp (max_lt hy.2 hx.2)
+    obtain ⟨t,hm,ht⟩ := hi'.lt_iff_exists_lt.mp (max_lt hy.2 hx.2)
     have h' := (hk t y ⟨hy.1,(le_max_left _ _).trans_lt hm⟩).2 x
       ⟨hx.1,(le_max_right _ _).trans_lt hm⟩
     exact ⟨hl,h'.trans_le (hi.1.1 t ht)⟩

@@ -60,7 +60,7 @@ theorem gamma_alternative (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i)
     (hs : σ.IsRegular) (hμ : ℵ₀ ≤ μ) (θ : Cardinal.{u}) :
     (∃ D : Set (Section a), #D ≤ μ ∧ GammaCofinal a θ σ D) ∨
     ∃ (J : Ideal I) (S : Set I) (ν : Cardinal.{u}), J.IsProper ∧
-      SetIdeal.CompleteBelow J σ ∧ #S ≤ θ ∧ J.Eventually S ∧ μ < ν ∧ ν.IsRegular ∧
+      SetIdeal.CompleteBelow J σ ∧ #S ≤ θ ∧ J.Eventually (· ∈ S) ∧ μ < ν ∧ ν.IsRegular ∧
       Nonempty (PointwiseStrictScale (frame a J) (length ν)) := by
   classical
   obtain ⟨D,hD,hco⟩ := bounded_universal hr hp hμ
@@ -71,13 +71,13 @@ theorem gamma_alternative (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i)
   obtain ⟨g,S,hS,hbad⟩ := h
   let p (d : D) (i : I) := g i ≤ d.val i
   let K := coveredIdeal hs p
-  have hn : ¬ K.Small S := by
+  have hn : ¬ K.Small (· ∈ S) := by
     rintro ⟨F,hF,h⟩
     obtain ⟨i,hi,hx⟩ := hbad F hF
     obtain ⟨d,hd,hle⟩ := h i hi
     exact (hx d hd).not_ge hle
   obtain ⟨T,ν,ht,hpos,hν,_,⟨s⟩⟩ := local_pcf hr hp hn
-  have hj := (K.localize_isProper_iff T).mpr hpos
+  have hj := (K.localize_isProper_iff (· ∈ T)).mpr hpos
   refine Or.inr ⟨_,S,ν,hj,complete_localize (covered_complete hs p) T,hS,
     K.subset_small K.empty_small (fun _ h => h.1 (ht h.2)),?_,hν,⟨s⟩⟩
   by_contra! hle
@@ -85,6 +85,6 @@ theorem gamma_alternative (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i)
   have hU := tcf_of_scale a hν ((s.withLargerIdeal U hl).toScale hu.isProper)
   obtain ⟨d,hd⟩ := hco U hu ν hle hU g
   exact hu.not_small_and_compl_small (p d)
-    ⟨hl _ (K.le_localize T _ (covered_single hs p d)),hd⟩
+    ⟨hl _ (K.le_localize (· ∈ T) _ (covered_single hs p d)),hd⟩
 
 end InfinitaryCombinatorics.PCF

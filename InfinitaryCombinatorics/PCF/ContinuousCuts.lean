@@ -89,7 +89,7 @@ theorem continuous_history (hr : ∀ i, (a i).IsRegular) (hd : δ.IsRegular)
     intro t ht z hz
     apply (spec t i).2
     intro s
-    obtain ⟨u,hut,hsu⟩ := ht.lt_iff_exists_lt.mp s.property
+    obtain ⟨u,hsu,hut⟩ := ht.lt_iff_exists_lt.mp s.property
     exact ((spec u i).1 ⟨s.val,hsu⟩).trans_le (hz (mem_image_of_mem _ hut))
   choose c hc using fun i => continuous_cut_exists hd (hr i) (hp i) (hn i)
   exact ⟨r,c,hc,fun t u h i => (le_max_right _ _).trans_lt ((spec u i).1 ⟨t,h⟩)⟩
@@ -219,9 +219,10 @@ theorem read_continuous_cut {J : Ideal I} {τ : Cardinal.{u}}
       exact fun i h => le_of_not_gt fun hn =>
         (ht' u (le_max_left _ _) i hn).not_ge ((show r u i ≤ f (rank (r u)) i from h.1).trans h.2.le)
   have he : L z (e z) := by
-    unfold e
-    rw [dif_pos (show ∃ v, L z v from ⟨c,hcut⟩)]
-    exact Classical.choose_spec _
+    have hex : ∃ v, L z v := ⟨c,hcut⟩
+    have eq : e z = hex.choose := dif_pos hex
+    rw [eq]
+    exact hex.choose_spec
   exact ⟨z,J.eventually_mono (J.eventually_and (he.2 c hcut.1) (hcut.2 _ he.1))
     fun _ h => le_antisymm h.1 h.2⟩
 

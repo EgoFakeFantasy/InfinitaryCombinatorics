@@ -83,7 +83,7 @@ theorem leftover_orthogonal {s : Set ℕ} : leftover A s ∈ Orthogonal A := by
   intro a ha
   by_contra hi
   change (leftover A s ∩ a).Infinite at hi
-  have tr : a ∈ traces A s := ⟨ha,hi.mono (fun _ h => ⟨h.1.1,h.2⟩)⟩
+  have tr : a ∈ traces A s := ⟨ha,by apply hi.mono; exact (fun _ h => ⟨h.1.1,h.2⟩)⟩
   obtain ⟨x,hx,hxa⟩ := hi.nonempty
   exact hx.2 (mem_iUnion₂.mpr ⟨a,tr,hxa⟩)
 
@@ -152,7 +152,7 @@ theorem thin_strong_test (ha : ADFamily A) (hx : StrongTest (generatedIdeal A) X
     exact (bad ((orthogonal_generated_iff.mpr leftover_orthogonal) b hb)).elim
   have tr : f n ∈ traces A (X n) := by simpa [tags,e] using hf n
   have hit' : ((X n ∩ f n) ∩ b).Infinite := by simpa [Y,e] using hit
-  exact ⟨tr.1,hit'.mono (fun _ h => ⟨h.2,h.1.2⟩)⟩
+  exact ⟨tr.1,by apply hit'.mono; exact (fun _ h => ⟨h.2,h.1.2⟩)⟩
 
 /-- Lemma 19, retaining inclusions rather than almost inclusions.
 The finite-use condition refers to parent MAD members. -/
@@ -169,7 +169,7 @@ theorem strongly_tight_iff (ha : MAD A) :
     have inf : (B n ∩ b).Infinite :=
       ((hi n).diff (show (B n \ b).Finite from hn)).mono (fun x hx =>
         ⟨hx.1,by_contra fun he => hx.2 ⟨hx.1,he⟩⟩)
-    exact ⟨hf n,inf.mono (fun x hx => ⟨hx.2,sub n hx.1⟩)⟩
+    exact ⟨hf n,by apply inf.mono; exact (fun x hx => ⟨hx.2,sub n hx.1⟩)⟩
   intro h S hs
   obtain ⟨f,hf,fin⟩ := finite_use_tags hs
   have ht (n) : f n ∈ traces A (S n) := by
