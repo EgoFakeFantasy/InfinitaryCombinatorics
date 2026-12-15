@@ -4022,3 +4022,74 @@ example {P Q : Type} [Preorder P] [Preorder Q] {π : Q → P} (proj : IsProjecti
   proper.of_embedding proj.injective
 
 end ProperProjectionConsumers
+
+namespace InfinitaryCombinatorics
+open Set Cardinal
+example (C D : MADTheory.RowPartition.Part) (h : MADTheory.RowPartition.Arrow C D) :
+    MADTheory.RowPartition.Light C D ∧ MADTheory.RowPartition.Light D C :=
+  ⟨h.light,h.reverse_light⟩
+
+end InfinitaryCombinatorics
+
+namespace InfinitaryCombinatorics
+open Set Cardinal
+open scoped Forcing
+example (v : ℕ → Forcing.PartitionMAD.Algebra) :
+    Forcing.infiniteValue v ≤ ⨆ a,
+      Forcing.PartitionMAD.member a ⊓ Forcing.meetValue v a :=
+  Forcing.PartitionMAD.maximal v
+
+end InfinitaryCombinatorics
+
+namespace InfinitaryCombinatorics
+open Set Cardinal
+open scoped Forcing
+open Forcing.PartitionMAD
+example (p : Condition) (J : IdealTable) (h : Valid J p) (hc : CanjarAt J p) :
+    ∃ q ≤ p, ∃ Y : Set ℕ, Y.Infinite ∧ Y ∈ MADTheory.Orthogonal p.family := by
+  obtain ⟨q,hq,Y,_,pos,ho,_⟩ := (hc.pPositive h).thin h le_rfl h.proper
+  exact ⟨q,hq,Y,h.infinite hq pos,ho⟩
+
+end InfinitaryCombinatorics
+
+namespace InfinitaryCombinatorics
+open Set Cardinal
+open scoped Forcing
+open Forcing.PartitionMAD
+example (p : Condition) (J : IdealTable) (h : Valid J p) (hc : CanjarAt J p)
+    (X : ℕ → Set ℕ) (hx : ∀ i, Pos J p (X i)) :
+    ¬ Pairwise (fun i j => Disjoint (X i) (X j)) := hc.no_rows h le_rfl hx
+
+end InfinitaryCombinatorics
+
+namespace InfinitaryCombinatorics
+open Set Cardinal
+open scoped Forcing
+open Forcing.PartitionMAD
+example (p : Condition) (J : IdealTable) (h : Valid J p) (hc : CanjarAt J p) :
+    ∃ q ≤ p, ∃ Y, Atom J q Y := by
+  obtain ⟨q,hq,Y,_,_,a⟩ := hc.atom h le_rfl h.proper
+  exact ⟨q,hq,Y,a⟩
+
+open scoped Forcing
+open Forcing.PartitionMAD
+example : ∃ p : Condition, GenericMADBelow p ∧
+    ∀ q ≤ p, ∀ J, Valid J q → ¬ HurewiczAt J q := by
+  obtain ⟨p,hp,_⟩ := exists_seed
+  exact ⟨p,generic_no_hurewicz hp⟩
+
+end InfinitaryCombinatorics
+
+namespace InfinitaryCombinatorics
+open Set Cardinal
+open scoped Forcing
+open Forcing.PartitionMAD
+example (J : IdealTable) (p : Condition) (h : Valid J p) (hc : CanjarAt J p) :
+    ∃ q ≤ p, ∃ U : IdealTable, Forcing.PartitionMAD.FreeUltra U q ∧
+      ∃ v : ℕ → Forcing.Completion (Fiber J p),
+        (projects h).embed (Forcing.cone q) ≤ Forcing.infiniteValue v ∧
+        ∀ b : Set ℕ, (projects h).embed (Forcing.cone q ⊓ U b) ≤ Forcing.finiteOn v bᶜ := by
+  obtain ⟨q,qp,_,_,_,_,u,_,inf,sub⟩ := hc.diagonal h le_rfl h.proper
+  exact ⟨q,qp,_,u,_,inf,sub⟩
+
+end InfinitaryCombinatorics

@@ -359,6 +359,12 @@ Boolean 覆盖不必是逐点覆盖；每一层漏掉的点单独证为至多可
 - [GreedyTrace](../InfinitaryCombinatorics/MAD/GreedyTrace.lean) + [BlockExtension](../InfinitaryCombinatorics/MAD/BlockExtension.lean) → [PseudocompactExtension](../InfinitaryCombinatorics/MAD/PseudocompactExtension.lean)：[Corral–Rodrigues，定理 5](https://arxiv.org/pdf/2309.03405v2#page=4)。`pseudocompact_of_ap_eq_c` 仅由 𝔞𝔭 = 𝔠 得到大小 𝔠 的 MAD，其 Ψ 空间的 Vietoris 超空间伪紧；`pseudocompact_extension_of_ap_eq_c` 还保留预先指定的任意大小小于 𝔠 的无限 AD 种子。
 - 这里不再要求 𝔰 = 𝔠，也不声称得到有限相交性。递归对每个 (块列, 候选上邻域) 和旧有限子族统一处理理想正的余集，所以可在递归后按新成员的加入次序贪心选择迹。每列的超滤可不同。若上邻域失效，每个已接受的有限测试对应的余集均为正；该阶段选出的新成员因此必须被接受，却在上邻域外有无穷多点，矛盾。
 
+### PartitionMADDiagonal
+
+[TransversalBlocker](../InfinitaryCombinatorics/MAD/TransversalBlocker.lean) → [DirectedPartition](../InfinitaryCombinatorics/MAD/DirectedPartition.lean) → [PartitionMAD](../InfinitaryCombinatorics/Forcing/PartitionMAD.lean) → [PartitionMADIdeal](../InfinitaryCombinatorics/Forcing/PartitionMADIdeal.lean) → [PartitionMADPromise](../InfinitaryCombinatorics/Forcing/PartitionMADPromise.lean) → [PartitionMADAtom](../InfinitaryCombinatorics/Forcing/PartitionMADAtom.lean) → [PartitionMADDiagonal](../InfinitaryCombinatorics/Forcing/PartitionMADDiagonal.lean)
+
+给出带两类承诺的可数闭分割偏序。在含可数无限 AD 种子的锥上，泛并为 MAD。用可变布尔理想表而非固定旧理想：任一包含该族的 Canjar 理想名没有可数不交正集列；每个正集可局部加强到其正原子。复用相对 Mathias 阶段，同一原子上的超滤被第二步泛集对角化，并排除 Hurewicz 扩张。这是偏序上的局部布尔值结论，而非地模无条件存在性。
+
 ## English
 
 Import `InfinitaryCombinatorics` and open `InfinitaryCombinatorics.MADTheory`. See [Examples](../Examples.lean). MAD families are infinite here. A positive set lies outside the generated ideal I(A). Complete separability requires literal containment of a member.
@@ -727,6 +733,12 @@ The proof follows [Schrittesser, §§2–3](https://arxiv.org/pdf/1703.01806#pag
 
 - [GreedyTrace](../InfinitaryCombinatorics/MAD/GreedyTrace.lean) + [BlockExtension](../InfinitaryCombinatorics/MAD/BlockExtension.lean) → [PseudocompactExtension](../InfinitaryCombinatorics/MAD/PseudocompactExtension.lean): [Corral–Rodrigues, Theorem 5](https://arxiv.org/pdf/2309.03405v2#page=4). `pseudocompact_of_ap_eq_c` gives a MAD of size 𝔠 with pseudocompact Vietoris hyperspace. The formal proof also preserves a prescribed infinite AD seed of size < 𝔠 (`pseudocompact_extension_of_ap_eq_c`).
 - We do **not** assume 𝔰 = 𝔠 or conclude fin-intersection. We handle every positive finite request for each pair (block sequence, proposed upper test). Thus one occurrence of a pair suffices, and `greedy_ultrafilter` can select traces in order after the recursion. A failed upper test leaves a positive remainder for every finite set of earlier accepted traces. This forces acceptance of the new member, which nevertheless has infinitely many points outside the test. The free ultrafilter can depend on the block sequence. This is not the assertion that a single ultrafilter works for all of them.
+
+### Construct the partition-generic MAD obstruction to Hurewicz extensions
+
+[TransversalBlocker](../InfinitaryCombinatorics/MAD/TransversalBlocker.lean) → [DirectedPartition](../InfinitaryCombinatorics/MAD/DirectedPartition.lean) → [PartitionMAD](../InfinitaryCombinatorics/Forcing/PartitionMAD.lean) → [PartitionMADIdeal](../InfinitaryCombinatorics/Forcing/PartitionMADIdeal.lean) → [PartitionMADPromise](../InfinitaryCombinatorics/Forcing/PartitionMADPromise.lean) → [PartitionMADAtom](../InfinitaryCombinatorics/Forcing/PartitionMADAtom.lean) → [PartitionMADDiagonal](../InfinitaryCombinatorics/Forcing/PartitionMADDiagonal.lean)
+
+[Brendle–Guzmán–Hrušák–Raghavan §6, Definitions 75–76, Lemmas 77–79, Proposition 80, Theorem 81](https://arxiv.org/pdf/2206.14936#page=25). Formalize the countably closed order with both kinds of promises. The generic union is AD and maximal against all subset names. Infinitude, required for a MAD in this library, holds on any cone containing a prescribed countably infinite AD seed; the larger order also admits finite covers. Use an arbitrary Boolean ideal table, not a fixed old ideal. Every Canjar ideal name extending this family admits no countable disjoint sequence of positives. Below every positive X one can strengthen to a condition with a positive atom Y ⊆ X. Its dual trace U(b)=J(Y∖b) is a free ultrafilter; reuse RelativeMathias.Stage and show the same trace of the second generic real diagonalizes this U. Hurewicz is excluded directly via positive disjoint rows. These are local Boolean conclusions; no unconditional ground-universe existence, consistency strength, or general forcing implementation is claimed. Cohen destruction is separate.
 
 ## 参考文献 · References
 

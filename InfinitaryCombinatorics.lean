@@ -122,6 +122,13 @@ import InfinitaryCombinatorics.MAD.AnalyticCover
 import InfinitaryCombinatorics.MAD.FinIntersectionExtension
 import InfinitaryCombinatorics.MAD.PseudocompactExtension
 import InfinitaryCombinatorics.MAD.Modulo
+import InfinitaryCombinatorics.MAD.TransversalBlocker
+import InfinitaryCombinatorics.MAD.DirectedPartition
+import InfinitaryCombinatorics.Forcing.PartitionMAD
+import InfinitaryCombinatorics.Forcing.PartitionMADIdeal
+import InfinitaryCombinatorics.Forcing.PartitionMADPromise
+import InfinitaryCombinatorics.Forcing.PartitionMADAtom
+import InfinitaryCombinatorics.Forcing.PartitionMADDiagonal
 import InfinitaryCombinatorics.Partitions.Ramsey
 import InfinitaryCombinatorics.Partitions.Normal
 import InfinitaryCombinatorics.Partitions.Bounds
