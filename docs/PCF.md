@@ -1870,6 +1870,12 @@ PersistentFloor.schedules 在持续固定层也构造同一数据。SiteSchedule
 
 这里最后一条说的是生成元并的谱，不直接断言 τ∈pcf(X)，也未断言某一幅图就有值 τ。没有闭合 2.7。
 
+### Sh:805 §2.7：解码图值组成的短真乘积，逐图调度仍保同一外律
+
+[原文](https://shelah.logic.at/files/199386/805.pdf#page=10) 的主导前缀、持续固定层分支。PersistentFloor.graph_sums 先在驻集多切点 i 上固定源律 U、内律 V 及缺标 τ。任给有限低标屏 F 和依屏而定的起始行 H（逐项不低于固定层），可取至多 max(ℵ₀, |i|) 张有限低标屏 Gₓ，其生成元并均覆盖 F 的生成元并。每个落点按自身的 Gₓ 首次逃逸行取值，真实图谱标签 vₓ ≤ τ 且 vₓ 不在 F 中。
+
+ScreenIndex 以原阵列的子集为索引，不扩张 universe。沿生成元并的包含锥避开每个低标；共同承载集限制于 i 以前的正行。由 smallOn_of_generator_limit、SmallOn.fubini 取得同一小外律 L，v 沿 L 的真共尾度就是 τ。ReturnedHeightFamily.returned 保证每个图分别再按站选有限步数、按站按步换合法核后，以同一个 L 展平的原阵列仍有真值 τ。这里没有断言 L 延拓每个包含锥，也没有把外乘积压成一张图或一条定行，更没有证明 2.7 全称结论。
+
 ## 尾序尺度
 
 [ScalePoints](../InfinitaryCombinatorics/PCF/ScalePoints.lean) 在同一 universe 内分开尺度长度 X、坐标 I 和正规基数族 a。这里的比较是最终逐点严格小于。尺度要求每个截面都被某项最终严格支配。通常取 I 为奇异基数 κ 的共尾度，X 为 κ⁺。定理逐一列出对这些参数用到的条件。

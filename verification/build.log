@@ -1,4 +1,4 @@
-ℹ [3682/4005] Replayed Formalizations.A1.Check
+ℹ [3790/4047] Replayed Formalizations.A1.Check
 info: Formalizations/A1/Check.lean:91:0: 'InfinitaryCombinatorics.Formalizations.A1.cantorPair_closedForm' depends on axioms: [propext, Quot.sound]
 info: Formalizations/A1/Check.lean:92:0: 'InfinitaryCombinatorics.Formalizations.A1.countable_convex_partition' depends on axioms: [propext,
  Classical.choice,
@@ -19,18 +19,15 @@ info: Formalizations/A1/Check.lean:97:0: 'InfinitaryCombinatorics.Formalizations
 info: Formalizations/A1/Check.lean:98:0: 'InfinitaryCombinatorics.Formalizations.A1.KA_implies_KAomegaOne' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-✔ [4024/4038] Built InfinitaryCombinatorics.PCF.FiniteLowScreen (1.9s)
-✔ [4025/4038] Built InfinitaryCombinatorics.PCF.ScreenDecoder (1.7s)
-✔ [4026/4038] Built InfinitaryCombinatorics.PCF.FirstScreenExit (1.8s)
-✔ [4027/4038] Built InfinitaryCombinatorics.PCF.EmissionExitCode (1.9s)
-✔ [4028/4038] Built InfinitaryCombinatorics.PCF.ScheduleDecoding (1.4s)
-✔ [4029/4038] Built InfinitaryCombinatorics.PCF.GraphHitTransport (1.5s)
-✔ [4030/4038] Built InfinitaryCombinatorics.PCF.FixedFloorGraph (1.4s)
-✔ [4031/4038] Built InfinitaryCombinatorics.PCF.ScreenGraphOrbit (1.4s)
-✔ [4032/4038] Built InfinitaryCombinatorics.PCF.EscapeMenu (1.6s)
-✔ [4033/4038] Built InfinitaryCombinatorics.PCF.CofinalGraphMenu (1.5s)
-✔ [4034/4038] Built InfinitaryCombinatorics.PCF.OrbitGraphLabels (1.6s)
-✔ [4035/4038] Built InfinitaryCombinatorics.PCF.MenuGeneratorUnion (1.5s)
-✔ [4036/4038] Built InfinitaryCombinatorics.PCF (1.2s)
-✔ [4037/4038] Built InfinitaryCombinatorics (2.5s)
-Build completed successfully (4038 jobs).
+✔ [4036/4047] Built InfinitaryCombinatorics.PCF.ScreenIndex (1.9s)
+✔ [4037/4047] Built InfinitaryCombinatorics.PCF.ScreenSupportBound (1.7s)
+✔ [4038/4047] Built InfinitaryCombinatorics.PCF.StableScreenProduct (1.5s)
+✔ [4039/4047] Built InfinitaryCombinatorics.PCF.DecodedLabelLaw (1.5s)
+✔ [4040/4047] Built InfinitaryCombinatorics.PCF.GeneratorConeExit (1.4s)
+✔ [4041/4047] Built InfinitaryCombinatorics.PCF.ScheduledSum (1.4s)
+✔ [4042/4047] Built InfinitaryCombinatorics.PCF.ReturnedHeightFamily (1.6s)
+✔ [4043/4047] Built InfinitaryCombinatorics.PCF.ReturnSpectrum (1.5s)
+✔ [4044/4047] Built InfinitaryCombinatorics.PCF.StationaryGraphSums (1.5s)
+✔ [4045/4047] Built InfinitaryCombinatorics.PCF (1.1s)
+✔ [4046/4047] Built InfinitaryCombinatorics (2.5s)
+Build completed successfully (4047 jobs).
