@@ -223,6 +223,16 @@ import InfinitaryCombinatorics.PCF.MissingCofinal
 import InfinitaryCombinatorics.PCF.HeightTranspose
 import InfinitaryCombinatorics.PCF.RawHeightSwitch
 import InfinitaryCombinatorics.PCF.BoundaryClub
+import InfinitaryCombinatorics.PCF.LawThinning
+import InfinitaryCombinatorics.PCF.FrechetMinima
+import InfinitaryCombinatorics.PCF.MinimaAnchor
+import InfinitaryCombinatorics.PCF.AdjacentEnvelope
+import InfinitaryCombinatorics.PCF.SiteLawJump
+import InfinitaryCombinatorics.PCF.AdjacentLadder
+import InfinitaryCombinatorics.PCF.RowRectangle
+import InfinitaryCombinatorics.PCF.RectangularTransfer
+import InfinitaryCombinatorics.PCF.UniformRectangles
+import InfinitaryCombinatorics.PCF.AdjacentClub
 import InfinitaryCombinatorics.PCF.GammaInaccessibility
 import InfinitaryCombinatorics.PCF.StrictCovPP
 import InfinitaryCombinatorics.PCF.StrictCoverSpectrum
