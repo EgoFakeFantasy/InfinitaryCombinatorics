@@ -3543,6 +3543,26 @@ example (h : StablePanelLaw k μ B Y i τ U) (l : ℕ) :
 
 end StablePanelExamples
 
+section FloorSaturationExamples
+open PCF PcfProject
+universe w
+variable {δ μ τ ν : Cardinal.{w}} {k : Point δ → Cardinal.{w}}
+  {B : Cardinal.{w} → Set (Point δ × ℕ)} {i j : Point δ}
+  {Y : ℕ → Set (Point δ)} {U W : PcfProject.Ideal (Point δ)}
+  {n a d l m : ℕ} {g : ℕ → Point δ}
+
+/-- On this one law, the original positive finite row reads a genuine lower label. -/
+example (h : FloorProfileWitness k μ B Y d i τ U a g) (hn : a ≤ n) :
+    ∃ ρ < τ, HasTrueCofinality (frame (pairedRow k (fun _ => n)) U) (length ρ) :=
+  ⟨_,h.strict n hn,h.read n hn⟩
+
+/-- The bound applies to any anchored law at a deeper level. -/
+example (h : DeepAnchorBound k μ B Y i j m n ν) (hl : m ≤ l)
+    (hw : CutLaw (Y l) i W) (ha : RowAnchor μ B j W) :
+    W.Eventually fun t => (t,n+1) ∈ B ν := (h l hl W hw ha).1
+
+end FloorSaturationExamples
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w

@@ -449,6 +449,15 @@ import InfinitaryCombinatorics.PCF.ProfileSaturation
 import InfinitaryCombinatorics.PCF.RigidPanelValue
 import InfinitaryCombinatorics.PCF.StablePanelLaw
 import InfinitaryCombinatorics.PCF.StationaryPanelWitness
+import InfinitaryCombinatorics.PCF.FloorPanelCarrier
+import InfinitaryCombinatorics.PCF.FloorPanelStack
+import InfinitaryCombinatorics.PCF.UniformAnchorLaw
+import InfinitaryCombinatorics.PCF.SiteValueBound
+import InfinitaryCombinatorics.PCF.RecoveredRowValue
+import InfinitaryCombinatorics.PCF.FinitePanelScreen
+import InfinitaryCombinatorics.PCF.RowRecoverySchedule
+import InfinitaryCombinatorics.PCF.FloorProfileWitness
+import InfinitaryCombinatorics.PCF.PersistentFloorSaturation
 import InfinitaryCombinatorics.PCF.GammaInaccessibility
 import InfinitaryCombinatorics.PCF.StrictCovPP
 import InfinitaryCombinatorics.PCF.StrictCoverSpectrum
