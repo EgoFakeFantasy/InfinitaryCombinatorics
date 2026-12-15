@@ -280,6 +280,15 @@ import InfinitaryCombinatorics.PCF.EdgeLimit
 import InfinitaryCombinatorics.PCF.UnnamedHeightEdge
 import InfinitaryCombinatorics.PCF.SameLawEdge
 import InfinitaryCombinatorics.PCF.EdgeClub
+import InfinitaryCombinatorics.PCF.GraphSlab
+import InfinitaryCombinatorics.PCF.SlabScreens
+import InfinitaryCombinatorics.PCF.FiniteBlockScreens
+import InfinitaryCombinatorics.PCF.CutScreen
+import InfinitaryCombinatorics.PCF.ScreenLaw
+import InfinitaryCombinatorics.PCF.ScreenWindow
+import InfinitaryCombinatorics.PCF.WindowLast
+import InfinitaryCombinatorics.PCF.SlabThreshold
+import InfinitaryCombinatorics.PCF.DoubleEdgeClub
 import InfinitaryCombinatorics.PCF.GammaInaccessibility
 import InfinitaryCombinatorics.PCF.StrictCovPP
 import InfinitaryCombinatorics.PCF.StrictCoverSpectrum
