@@ -3612,6 +3612,33 @@ example (h : SiteScheduleWitness k μ B Y i τ U V) :
 
 end SiteScheduleExamples
 
+section DecodedScreenExamples
+open PCF PcfProject
+universe w
+variable {δ μ τ : Cardinal.{w}} {k : Point δ → Cardinal.{w}}
+  {B : Cardinal.{w} → Set (Point δ × ℕ)} {i : Point δ}
+  {Y : ℕ → Set (Point δ)} {U : PcfProject.Ideal (Point δ)}
+  {V : Point δ → PcfProject.Ideal (Point δ)}
+  {J : Point δ → ℕ → Point δ → PcfProject.Ideal (Point δ)} {M : Point δ → ℕ}
+  {F : Finset Cardinal.{w}} {d : ℕ}
+
+/-- One and the same genuine graph value before and after a site schedule. -/
+example (h : ScreenGraphMenu k μ B Y i U V τ F d)
+    (hk : ∀ j m, UniversalAnchorKernel μ B Y i (J j m)) :
+    ∃ ν ≤ τ, ν ∉ F ∧
+      HasTrueCofinality (frame (pairedRow k (screenHeight B F d)) (U.fubini V)) (length ν) ∧
+      HasTrueCofinality (frame (pairedRow k (screenHeight B F d))
+        (U.fubini (scheduledReturn V J M))) (length ν) := by
+  obtain ⟨ν,hl,hn,hv⟩ := h.avoid
+  exact ⟨ν,hl,hn,hv.initial,hv.stable J hk M⟩
+
+/-- The successor recoding is still read at the receiving site. -/
+example (h : ScreenGraphMenu k μ B Y i U V τ F d) :
+    ∃ ν ≤ τ, ScheduledGraphValue k μ B Y i U V (Nat.succ ∘ screenHeight B F d) ν :=
+  h.recode Nat.succ (fun _ hn => Nat.le.step hn)
+
+end DecodedScreenExamples
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w
