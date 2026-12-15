@@ -275,11 +275,11 @@ Under ground CH, `Miller.prefix_values` proves 𝔟 = 𝔰 = 𝔯 = 𝔡 = 𝔠 
 
 [Blass and Shelah, §4](https://backend.production.deepblue-documents.lib.umich.edu/server/api/core/bitstreams/fd30bfb0-3b47-4ffe-b9a0-efe39ae4eff1/content#page=16) use the diagonal property of Lemmas 4.4 and 4.6. [PPointDiagonal](PPointDiagonal.lean) proves that some base member Y satisfies Y ∖ n ⊆ Xₙ for unboundedly many n. The tail includes n. [PPointLevels](PPointLevels.lean) allows finitely many requests at each level. [PPointReflection](PPointReflection.lean) reflects the bounded assertion in the membership structure of H(χ).
 
-[PPointLift](PPointLift.lean) and [PPointMaster](PPointMaster.lean) reuse the YesMetaZFC proper iteration lemma, the elementary lift and ground trace. The ground choice of N and X precedes the choice of row, master, generic and list in N[G]. This applies to rows in N where the original base still generates a P-point. Choosing the successive quotient conditions and fusing them at countable cofinality still require proof.
+[PPointLift](PPointLift.lean) and [PPointMaster](PPointMaster.lean) reuse the YesMetaZFC proper iteration lemma, the elementary lift and ground trace. The ground choice of N and X precedes the choice of row, master, generic and list in N[G]. This applies to rows in N where the original base still generates a P-point. The uniform transition below uses this choice of N and X.
 
 [Blass 与 Shelah 第 4 节](https://backend.production.deepblue-documents.lib.umich.edu/server/api/core/bitstreams/fd30bfb0-3b47-4ffe-b9a0-efe39ae4eff1/content#page=16) 使用引理 4.4 和 4.6 中的对角化性质。[PPointDiagonal](PPointDiagonal.lean) 证明存在基成员 Y，使得对无界多个 n 有 Y ∖ n ⊆ Xₙ，其中尾段包含 n。[PPointLevels](PPointLevels.lean) 允许每一层有有限多个要求。[PPointReflection](PPointReflection.lean) 在 H(χ) 的成员关系结构中反射该有界断言。
 
-[PPointLift](PPointLift.lean) 和 [PPointMaster](PPointMaster.lean) 复用 YesMetaZFC 的 proper 迭代引理、初等提升和地模型回拉。在地模型中先选定 N 和 X，之后才选阶段、主条件、泛型以及 N[G] 内的序列。它适用于 N 中仍保持原 P 点基的阶段。可数共尾极限处逐步选取商力迫条件并完成融合的证明仍待完成。
+[PPointLift](PPointLift.lean) 和 [PPointMaster](PPointMaster.lean) 复用 YesMetaZFC 的 proper 迭代引理、初等提升和地模型回拉。在地模型中先选定 N 和 X，之后才选阶段、主条件、泛型以及 N[G] 内的序列。它适用于 N 中仍保持原 P 点基的阶段。下文的统一选择定理使用这里的 N 和 X。
 
 ## Decisions in the quotient / 商力迫中的判定
 
@@ -305,8 +305,18 @@ Under ground CH, `Miller.prefix_values` proves 𝔟 = 𝔰 = 𝔯 = 𝔡 = 𝔠 
 
 [QuotientGeneric](QuotientGeneric.lean) applies YesMetaZFC’s `generic_countable_l` to active conditions over an **externally countable** ground model. Internal ω may be nonstandard. [ContinuationTruth](ContinuationTruth.lean) and [ContinuationTable](ContinuationTable.lean) encode the request at the next cut by the forcing truth lemma. The request is conditional on the original base surviving at that cut. [ContinuationRelation](ContinuationRelation.lean) finds an active condition committing to the request. [ContinuationWindows](ContinuationWindows.lean) constructs the sequence in the earlier extension.
 
-[ContinuationStep](ContinuationStep.lean) proves the transition for a given diagonal member and separately constructs one for a prescribed pair of cuts. In [ContinuationTail](ContinuationTail.lean), `moves_on_tail` fixes one strengthening, cut and colour before the two later rows are chosen. The base member can depend on these rows and the earlier generic. It works for every requested length. This does not yet produce one member for an entire cofinal sequence. The remaining steps include selecting in N[G] and fusing the master conditions.
+[ContinuationStep](ContinuationStep.lean) proves the transition for a given diagonal member and separately constructs one for a prescribed pair of cuts. In [ContinuationTail](ContinuationTail.lean), `moves_on_tail` fixes one strengthening, cut and colour before the two later rows are chosen. The base member can depend on these rows and the earlier generic. It works for every requested length.
 
 [QuotientGeneric](QuotientGeneric.lean) 在**外部可数**的地模型上对商条件使用 YesMetaZFC 的 `generic_countable_l`，允许内部 ω 非标准。[ContinuationTruth](ContinuationTruth.lean) 和 [ContinuationTable](ContinuationTable.lean) 用力迫真值引理记录下一阶段的要求，该要求以原基在该阶段仍被保持为前提。[ContinuationRelation](ContinuationRelation.lean) 找到确保该要求的商条件。[ContinuationWindows](ContinuationWindows.lean) 在较早的前缀扩张中构造所需序列。
 
-[ContinuationStep](ContinuationStep.lean) 证明了给定对角化成员时的延续步骤，也能为指定的一对阶段构造该成员。[ContinuationTail](ContinuationTail.lean) 的 `moves_on_tail` 在给定后续两阶段之前固定加强条件、起始阶段和颜色。基成员可以依赖这两个阶段和较早的泛型，对任意要求长度均有效。要为整条共尾序列固定同一个成员，仍需在 N[G] 中选取见证并融合主条件。
+[ContinuationStep](ContinuationStep.lean) 证明了给定对角化成员时的延续步骤，也能为指定的一对阶段构造该成员。[ContinuationTail](ContinuationTail.lean) 的 `moves_on_tail` 在给定后续两阶段之前固定加强条件、起始阶段和颜色。基成员可以依赖这两个阶段和较早的泛型，对任意要求长度均有效。
+
+### Uniform selection in the lifted hull / 提升子模型中的统一选择
+
+[UniformMoves](UniformMoves.lean) fixes N and X before the pair of cuts, master condition and generic. The ground model is externally countable. On a stable tail, start with a condition in N below the chosen strengthening, and assume every finite request for X is realizable in the earlier quotient. If the original base survives there, the two output conditions belong to N. The terminal condition decides the requested initial segment. Every next generic containing the second condition in which the base survives retains finite realizability for X.
+
+[HullTables](HullTables.lean) chooses the continuation tables in the ground. [HullWitness](HullWitness.lean) uses YesMetaZFC’s maximum principle. [HullAdvance](HullAdvance.lean) uses it twice, first for a diagonal witness and then for an answer to a bounded request. [HullFinite](HullFinite.lean) includes every internally bounded subset, even for nonstandard ω. [HullDecode](HullDecode.lean) applies the ground trace to the pair of conditions. A full limit proof must also initialize and recursively construct a coherent thread and fuse it. The ω-splitting argument is separate.
+
+[UniformMoves](UniformMoves.lean) 在选择两个阶段、主条件和泛型之前固定 N 和 X，地模型要求外部可数。在已稳定的尾段，取 N 中位于指定加强条件之下的条件，假定 X 的每个有限请求在较早的商力迫中都可实现。若该阶段仍保持原基，得到的两个条件均属于 N。终端条件决定要求的初段。下一阶段中包含第二个条件且保持原基的任意泛型，仍使 X 的有限请求可实现。
+
+[HullTables](HullTables.lean) 在地模型中统一选择延续表。[HullWitness](HullWitness.lean) 使用 YesMetaZFC 的最大值原理。[HullAdvance](HullAdvance.lean) 先选对角见证，再选有界请求的答案。[HullFinite](HullFinite.lean) 包括所有内部有界子集，允许非标准 ω。[HullDecode](HullDecode.lean) 用地模型迹定理处理条件对。完整极限证明还需初始化、递归构造相容序列并融合。ω-splitting 另需保持证明。
