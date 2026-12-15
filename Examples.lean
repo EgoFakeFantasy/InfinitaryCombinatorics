@@ -4022,3 +4022,13 @@ example {P Q : Type} [Preorder P] [Preorder Q] {π : Q → P} (proj : IsProjecti
   proper.of_embedding proj.injective
 
 end ProperProjectionConsumers
+
+namespace InfinitaryCombinatorics
+open Set Cardinal
+open Forcing Forcing.StemIteration
+example (ch : (𝔠 : Cardinal.{0}) = ℵ₁) :
+    ∃ C : Presentation (Order.succ (ℵ₁ : Cardinal.{0})).ord.ToType (· ≠ ·),
+      C.ContinuumValue ∧ MADValue C.Algebra ℵ₁ ∧ SharedValues C.Algebra (Order.succ ℵ₁) := by
+  obtain ⟨_,_,_,_,C,joint⟩ := ed_aleph_two_mad ch
+  exact ⟨C,joint.2.1,joint.1.2.2,joint.2.2.2.2.2.1⟩
+end InfinitaryCombinatorics

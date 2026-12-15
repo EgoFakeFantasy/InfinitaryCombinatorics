@@ -359,6 +359,12 @@ Boolean 覆盖不必是逐点覆盖；每一层漏掉的点单独证为至多可
 - [GreedyTrace](../InfinitaryCombinatorics/MAD/GreedyTrace.lean) + [BlockExtension](../InfinitaryCombinatorics/MAD/BlockExtension.lean) → [PseudocompactExtension](../InfinitaryCombinatorics/MAD/PseudocompactExtension.lean)：[Corral–Rodrigues，定理 5](https://arxiv.org/pdf/2309.03405v2#page=4)。`pseudocompact_of_ap_eq_c` 仅由 𝔞𝔭 = 𝔠 得到大小 𝔠 的 MAD，其 Ψ 空间的 Vietoris 超空间伪紧；`pseudocompact_extension_of_ap_eq_c` 还保留预先指定的任意大小小于 𝔠 的无限 AD 种子。
 - 这里不再要求 𝔰 = 𝔠，也不声称得到有限相交性。递归对每个 (块列, 候选上邻域) 和旧有限子族统一处理理想正的余集，所以可在递归后按新成员的加入次序贪心选择迹。每列的超滤可不同。若上邻域失效，每个已接受的有限测试对应的余集均为正；该阶段选出的新成员因此必须被接受，却在上邻域外有无穷多点，矛盾。
 
+### MdIteration
+
+[MdTrials](../InfinitaryCombinatorics/MAD/MdTrials.lean) → [MdBookkeeping](../InfinitaryCombinatorics/MAD/MdBookkeeping.lean) → [MdGround](../InfinitaryCombinatorics/MAD/MdGround.lean) → [MdIteration](../InfinitaryCombinatorics/Forcing/MdIteration.lean)
+
+补齐原 Presentation.small_a 所需的地模族。𝔭 = 𝔠 下把任意小于连续统的无限 AD 种子扩为大小 𝔠 的 strong Md MAD；给每个区间余块加左端点标签，使一个响应化为一族可编排的有限块。CH 下先选定同一个扩张，再对完整有限支撑 ED 迭代的每个表示证明保强测试及极大性。原 ed_coordinate_values 的所有取值和 𝔞 = ℵ₁ 在同一个完备代数同时成立，特别取长度 ℵ₂ 不需另加基数算术假设。沿用 Brendle–Cardona–Mejía 定义 3.13、引理 3.14 与定理 3.16，地模构造改造 BGHR 命题 45 的有限块法，而非把它说成原文命题或引理 3.15。此处仍是全迭代的布尔值，不是对象语言相对一致性。
+
 ## English
 
 Import `InfinitaryCombinatorics` and open `InfinitaryCombinatorics.MADTheory`. See [Examples](../Examples.lean). MAD families are infinite here. A positive set lies outside the generated ideal I(A). Complete separability requires literal containment of a member.
@@ -727,6 +733,12 @@ The proof follows [Schrittesser, §§2–3](https://arxiv.org/pdf/1703.01806#pag
 
 - [GreedyTrace](../InfinitaryCombinatorics/MAD/GreedyTrace.lean) + [BlockExtension](../InfinitaryCombinatorics/MAD/BlockExtension.lean) → [PseudocompactExtension](../InfinitaryCombinatorics/MAD/PseudocompactExtension.lean): [Corral–Rodrigues, Theorem 5](https://arxiv.org/pdf/2309.03405v2#page=4). `pseudocompact_of_ap_eq_c` gives a MAD of size 𝔠 with pseudocompact Vietoris hyperspace. The formal proof also preserves a prescribed infinite AD seed of size < 𝔠 (`pseudocompact_extension_of_ap_eq_c`).
 - We do **not** assume 𝔰 = 𝔠 or conclude fin-intersection. We handle every positive finite request for each pair (block sequence, proposed upper test). Thus one occurrence of a pair suffices, and `greedy_ultrafilter` can select traces in order after the recursion. A failed upper test leaves a positive remainder for every finite set of earlier accepted traces. This forces acceptance of the new member, which nevertheless has infinitely many points outside the test. The free ultrafilter can depend on the block sequence. This is not the assertion that a single ultrafilter works for all of them.
+
+### Supply strong Md families for full finite-support iterations and the joint small MAD value
+
+[MdTrials](../InfinitaryCombinatorics/MAD/MdTrials.lean) → [MdBookkeeping](../InfinitaryCombinatorics/MAD/MdBookkeeping.lean) → [MdGround](../InfinitaryCombinatorics/MAD/MdGround.lean) → [MdIteration](../InfinitaryCombinatorics/Forcing/MdIteration.lean)
+
+[Brendle–Cardona–Mejía, Def. 3.13, Lemma 3.14, Thm. 3.16](https://arxiv.org/pdf/1809.05004#page=16); [Brendle–Guzmán–Hrušák–Raghavan, Prop. 45](https://arxiv.org/pdf/2206.14936#page=15) for the finite-block method. We supply the old `Presentation.small_a` hypothesis by a direct variant, not by invoking the forcing of Lemma 3.15. Under 𝔭 = 𝔠 extend any prescribed infinite AD seed of size < 𝔠 to a strong Md MAD of size 𝔠. Schedule families of finite sets rather than the potentially much larger collection of response functions: tagging a remainder interval at its left endpoint gives a positive block family, accepted arbitrarily far by all but < 𝔠 members. Under CH, choose one such extension before quantifying over full finite-support ED presentations. Every such presentation preserves its strong tests and maximality. On the very same completion as all `ed_coordinate_values`, this gives 𝔞 = ℵ₁ for every regular uncountable κ with κ^ℵ₀ = κ, including κ = ℵ₂ under CH alone. Statements are Boolean values for the full iteration, not a syntactic relative-consistency proof.
 
 ## 参考文献 · References
 
