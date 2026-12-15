@@ -3517,6 +3517,32 @@ example (hr : ∀ j n, (s j n).IsRegular) (hm : StrictMono q)
 
 end InnerOrderExample
 
+section StablePanelExamples
+open PCF PcfProject
+universe w
+variable {δ μ τ ρ : Cardinal.{w}} {k : Point δ → Cardinal.{w}}
+  {B : Cardinal.{w} → Set (Point δ × ℕ)} {i : Point δ}
+  {Y : ℕ → Set (Point δ)} {U W : PcfProject.Ideal (Point δ)} {n : ℕ}
+
+/-- The very same row value below the cutoff, not just its cap. -/
+example (h : SameCappedValue k μ n U W) (hr : ρ < μ)
+    (ht : HasTrueCofinality (frame (pairedRow k (fun _ => n)) U) (length ρ))
+    (hk : ∀ i, ℵ₀ ≤ k i) (hw : W.IsUltrafilterDual) :
+    HasTrueCofinality (frame (pairedRow k (fun _ => n)) W) (length ρ) := by
+  obtain ⟨ν,_,hv⟩ := ultra_tcf_indexed (a := pairedRow k (fun _ => n))
+    (fun i => rowArray_regular hk (i,n+1)) hw
+  have he := h ρ ν ht hv
+  rw [min_eq_right hr.le] at he
+  have hl : ν ≤ μ := le_of_not_gt fun hu =>
+    hr.ne (he.trans (min_eq_left hu.le))
+  exact (he.trans (min_eq_right hl)).symm ▸ hv
+
+/-- Deep panels exist before choosing a test. -/
+example (h : StablePanelLaw k μ B Y i τ U) (l : ℕ) :
+    ∃ V b, ExactPanel k μ B (Y l) i U τ V b := h.panels l
+
+end StablePanelExamples
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w

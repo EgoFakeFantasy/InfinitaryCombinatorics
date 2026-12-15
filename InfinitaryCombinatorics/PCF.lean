@@ -440,6 +440,15 @@ import InfinitaryCombinatorics.PCF.RisingPanelRecursion
 import InfinitaryCombinatorics.PCF.DiagonalHeightTrace
 import InfinitaryCombinatorics.PCF.RisingTraceWidths
 import InfinitaryCombinatorics.PCF.InnerOrderAlternative
+import InfinitaryCombinatorics.PCF.LawCluster
+import InfinitaryCombinatorics.PCF.LawProfileChoice
+import InfinitaryCombinatorics.PCF.DefectLawClosure
+import InfinitaryCombinatorics.PCF.PureRowTest
+import InfinitaryCombinatorics.PCF.LimitPanelLaw
+import InfinitaryCombinatorics.PCF.ProfileSaturation
+import InfinitaryCombinatorics.PCF.RigidPanelValue
+import InfinitaryCombinatorics.PCF.StablePanelLaw
+import InfinitaryCombinatorics.PCF.StationaryPanelWitness
 import InfinitaryCombinatorics.PCF.GammaInaccessibility
 import InfinitaryCombinatorics.PCF.StrictCovPP
 import InfinitaryCombinatorics.PCF.StrictCoverSpectrum
