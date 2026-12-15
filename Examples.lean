@@ -3255,6 +3255,34 @@ example (h : SharpDefects k μ B R T) (hu : CutLaw T i U)
 
 end SharpTerminalExample
 
+section TerminalPanelExample
+open PCF PcfProject
+universe w
+variable {δ μ τ : Cardinal.{w}} {k : Point δ → Cardinal.{w}}
+  {R : Set (Point δ)} {i : Point δ} {B : Cardinal.{w} → Set (Point δ × ℕ)}
+  {U : Ideal (Point δ)} {V : Point δ → Ideal (Point δ)} {b : Point δ → Cardinal.{w}}
+
+example (h : ExactPanel k μ B R i U τ V b)
+    (hu : U.IsUltrafilterDual) :
+    CutLaw R i (U.fubini V) ∧
+    HasTrueCofinality (frame (horizontalRow k 0) (U.fubini V)) (PCF.length τ) :=
+  ⟨h.join hu,h.joint_value⟩
+
+/-- If no later cut with the prescribed bound exists, the original
+value occurs on almost all inner laws of one fixed family. -/
+example (h : PanelAt k μ B R i U τ)
+    (hn : ∀ l, i < l → omegaSquareStep (k i) ≤ k l → τ ≤ k l) :
+    ∃ W : Point δ → Ideal (Point δ), ∀ m : ℕ,
+      U.Eventually fun j => HasTrueCofinality (frame (horizontalRow k 0) (W j)) (PCF.length τ) ∧
+        BlockRowsBelow k i τ m (W j) := by
+  obtain ⟨W,c,hx,he⟩ := h
+  refine ⟨W,?_⟩
+  rcases he with he|⟨_,l,hp⟩
+  · exact hx.constant_rows he
+  exact False.elim (hp.bounds.2.not_ge (hn l hp.later hp.bounds.1))
+
+end TerminalPanelExample
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w
