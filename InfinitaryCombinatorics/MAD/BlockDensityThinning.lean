@@ -113,10 +113,10 @@ theorem common_sparse_subsequence (ha : ADFamily A) (h : Grid b) :
     ∃ f : ℕ → ℕ, ∃ m : StrictMono f, ∃ E ⊆ A, E.Countable ∧
       ∀ a ∈ A \ E, (ideal (b ∘ f) (h.comp m)).Small (· ∈ a) := by
   obtain ⟨J,m,E,s,c,hE⟩ := thin_all ha h
-  let f := Nat.nth J
-  have u : StrictMono f := Nat.nth_strictMono (p := J) m
+  let f := Nat.nth J.Mem
+  have u : StrictMono f := Nat.nth_strictMono (p := (· ∈ J)) m
   refine ⟨f,u,E,s,c,fun a ma d => ?_⟩
   exact ((hE a ma d).preimage u.injective.injOn).subset fun i p =>
-    ⟨Nat.nth_mem_of_infinite (p := J) m i,p⟩
+    ⟨Nat.nth_mem_of_infinite (p := (· ∈ J)) m i,p⟩
 
 end InfinitaryCombinatorics.MADTheory.BlockDensity

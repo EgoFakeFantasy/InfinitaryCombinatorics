@@ -74,7 +74,7 @@ theorem Good.positive_seed (hg : Good S A) (hs : #S < boundingNumber)
   obtain ⟨f,ht,_,hf,hh⟩ := thin_rows G (fun n => X n ∩ s) hi
   have hsub : range f ⊆ s := hf.trans (iUnion_subset fun _ => inter_subset_right)
   refine ⟨range f,hf.trans (iUnion_mono fun _ => inter_subset_left),
-    fun i => (hh i).mono (fun _ h => ⟨h.1.1,h.2⟩),
+    fun i => by apply (hh i).mono; exact fun _ h => ⟨h.1.1,h.2⟩,
     hg.insert_seed hb (infinite_range_of_injective f.injective) ht ?_⟩
   exact fun a hm => (ho a hm).subset fun _ h => ⟨hsub h.1,h.2⟩
 

@@ -74,7 +74,7 @@ theorem uniform_nonFinIntersecting_mad_tree :
     obtain ⟨s, hs⟩ := exists_splitter hI
     refine ⟨branch s, ⟨s, rfl⟩, ?_⟩
     have hs' : S (branch s) = s := Function.leftInverse_invFun branch_injective s
-    simpa [trace_branch, hs', inter_assoc, diff_eq] using hs
+    simpa [trace_branch, hs', inter_assoc, diff_eq] using! hs
   obtain ⟨K, hK, hKM, hnot⟩ := trace_splitting_replacement hM hBM treeBlocks S hTS
   exact ⟨K, hK, hKM.trans hcard, hnot⟩
 
