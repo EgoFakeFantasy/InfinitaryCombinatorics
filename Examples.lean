@@ -2536,6 +2536,24 @@ example {μ δ : Cardinal.{w}} {k : Point δ → Cardinal.{w}}
 
 end StationaryRowEscapesExample
 
+section CutPseudopowersExample
+open PCF PcfProject
+universe w
+
+/-- At width cf L, the large alternative has constant width at all
+cuts, not just on a cofinal set of successor indices. -/
+example {L : Cardinal.{w}} (hm : L.IsSingular) (hu : ℵ₀ < L.ord.cof)
+    (h : ¬ EventuallyGammaClosed L (Order.succ L.ord.cof) ℵ₀) :
+    ∃ c : Point L.ord.cof → Cardinal.{w}, StrictMono c ∧ ContinuousBelow c ∧
+      (∀ i, c i < L) ∧ (∀ ξ < L, ∃ i, ξ < c i) ∧
+      ∀ i, (c i).IsSingular ∧ L ≤ ppAt (c i) L.ord.cof := by
+  obtain ⟨c,hg,hc,hb,he,hp⟩ := large_pp_sequence hm hu hu.le hm.cof_ord_lt h
+  refine ⟨c,hg,hc,fun i => (hb i).2,he,fun i => ?_⟩
+  have hw := (Order.cof_le_cardinalMk _).trans (initial_small i).le
+  simpa only [add_eq_max hu.le,max_eq_left hw] using hp i
+
+end CutPseudopowersExample
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w

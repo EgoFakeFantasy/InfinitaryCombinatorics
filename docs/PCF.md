@@ -1470,6 +1470,15 @@ cof([μ]^{≤θ}, ⊆)≤L。这里不将逐个小支撑的谱界误充为全体
 
 这是失败所需的同步障碍，不是无条件排除此障碍或证明文献中完整的 2.7。
 
+### 连续列上的伪幂两择
+
+`continuous_pp_alternatives` 对应 [Shelah, Sh:E12, 6.13](https://shelah.logic.at/files/155919/E12.pdf#page=20)（不是同页后面的 Note 6.13）。设 L 奇异且 cf L>ω，θ<L 任意。存在严格递增、连续、共尾于 L 的列 c（长度 cf L），每项超过 max(θ, cf L)，使下列至少一项成立：
+
+1. 任意 i<j，若 cᵢ<η<cⱼ 且 cf η≤θ，则 pp_θ(η)<cⱼ。不限于相邻两项；共尾度检验已保证 η 奇异。
+2. 每一项 cᵢ 都是奇异基数，且 pp_{θ+cf(i)}(cᵢ)≥L。这里用指标本身的共尾度，不是统一加上 cf L。θ=cf L 时，例子中直接得到全列同宽度的结论。
+
+`GammaClosedBeyond.bounded` 通过最小越界点与逆单调性同时控制任意有界区间，不要求区间基数小于 cf L。`GammaClosedBeyond.cofinal` 利用不可数共尾度迭代 ω 步，在同一固定下阈值之上取得任意高的闭端点。另一支把越界点选在各孤立阶段；`ContinuousBelow.cof_le_at` 支付极限指标的实际宽度；`ppAt_limit_lower` 对 L 以下的正则目标分别应用无孔性与连续性，不要求 L 被任何一项表示。
+
 ## 尾序尺度
 
 [ScalePoints](../InfinitaryCombinatorics/PCF/ScalePoints.lean) 在同一 universe 内分开尺度长度 X、坐标 I 和正规基数族 a。这里的比较是最终逐点严格小于。尺度要求每个截面都被某项最终严格支配。通常取 I 为奇异基数 κ 的共尾度，X 为 κ⁺。定理逐一列出对这些参数用到的条件。

@@ -139,6 +139,9 @@ import InfinitaryCombinatorics.PCF.PacketCriterion
 import InfinitaryCombinatorics.PCF.OmegaPrefixExcess
 import InfinitaryCombinatorics.PCF.PacketWindows
 import InfinitaryCombinatorics.PCF.StationaryRowEscapes
+import InfinitaryCombinatorics.PCF.CofinalCutSequence
+import InfinitaryCombinatorics.PCF.ClosedSegments
+import InfinitaryCombinatorics.PCF.CutPseudopowers
 import InfinitaryCombinatorics.PCF.GammaInaccessibility
 import InfinitaryCombinatorics.PCF.StrictCovPP
 import InfinitaryCombinatorics.PCF.StrictCoverSpectrum
