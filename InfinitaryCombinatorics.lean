@@ -175,6 +175,11 @@ import InfinitaryCombinatorics.MAD.ResidualLayout
 import InfinitaryCombinatorics.MAD.ResidualPackets
 import InfinitaryCombinatorics.MAD.ResidualSampler
 import InfinitaryCombinatorics.MAD.DensityMAD
+import InfinitaryCombinatorics.MAD.DyadicDensity
+import InfinitaryCombinatorics.MAD.DyadicTransversal
+import InfinitaryCombinatorics.MAD.DyadicSelection
+import InfinitaryCombinatorics.MAD.DyadicPacking
+import InfinitaryCombinatorics.MAD.DyadicCH
 import InfinitaryCombinatorics.MAD.BlockDensity
 import InfinitaryCombinatorics.MAD.BlockDensityThinning
 import InfinitaryCombinatorics.MAD.BlockSampler

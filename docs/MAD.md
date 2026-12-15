@@ -752,6 +752,12 @@ Boolean 覆盖不必是逐点覆盖；每一层漏掉的点单独证为至多可
 
 在 CH 下，按长度为 1, 2, 3, … 的相继区间保留未触及的行和增长的剩余宽度。逐个击败向密度零理想的 Katětov 映射，得到同时不满足单列块 SS 判据的 MAD。由近似归约知此例的可数例外不能全数省掉。
 
+### DyadicCH
+
+[DyadicDensity](../InfinitaryCombinatorics/MAD/DyadicDensity.lean) → [DyadicTransversal](../InfinitaryCombinatorics/MAD/DyadicTransversal.lean) → [DyadicSelection](../InfinitaryCombinatorics/MAD/DyadicSelection.lean) → [DyadicPacking](../InfinitaryCombinatorics/MAD/DyadicPacking.lean) → [DyadicCH](../InfinitaryCombinatorics/MAD/DyadicCH.lean)
+
+在 CH 下，把渐近密度零理想中的任意可数无限 AD 族扩为同一个满足可数列相继块 SS 判据、紧、非 Canjar 且非 SS 的 MAD。由二进区间与所有初段的密度比较、重块的稀疏横截集、近满块选择的整数补偿与单次打包证明。只作定理 66(2)，不将此视为泛扩张中的结论。
+
 ## English
 
 Import `InfinitaryCombinatorics` and open `InfinitaryCombinatorics.MADTheory`. See [Examples](../Examples.lean). MAD families are infinite here. A positive set lies outside the generated ideal I(A). Complete separability requires literal containment of a member.
@@ -1575,6 +1581,12 @@ Use the front construction for the positive-reservoir order, not the dual filter
 [ResidualLayout](../InfinitaryCombinatorics/MAD/ResidualLayout.lean) → [ResidualPackets](../InfinitaryCombinatorics/MAD/ResidualPackets.lean) → [ResidualSampler](../InfinitaryCombinatorics/MAD/ResidualSampler.lean) → [DensityMAD](../InfinitaryCombinatorics/MAD/DensityMAD.lean)
 
 [Brendle–Guzmán–Hrušák–Raghavan, Lemmas 71–72 and Theorem 73](https://arxiv.org/pdf/2206.14936#page=23). On the successive intervals of lengths 1,2,3,… keep untouched rows and growing residual widths for every old small set. Prove both the orthogonal-subset and reduction-breaking extension lemmas. Use a two-colouring of the old residual rows and actual prefix densities to defeat a given map. Diagonalizing under CH gives one MAD whose ideal is **not** Katětov-below density zero and which fails even the single block Shelah–Steprāns test. Applied to that same family the preceding near-reduction has a nonempty countable set of exceptions. Neither a ZFC existence claim nor a minimality statement about the exception set is made.
+
+### Separate countable block selection from Canjar and Shelah–Steprāns under CH
+
+[DyadicDensity](../InfinitaryCombinatorics/MAD/DyadicDensity.lean) → [DyadicTransversal](../InfinitaryCombinatorics/MAD/DyadicTransversal.lean) → [DyadicSelection](../InfinitaryCombinatorics/MAD/DyadicSelection.lean) → [DyadicPacking](../InfinitaryCombinatorics/MAD/DyadicPacking.lean) → [DyadicCH](../InfinitaryCombinatorics/MAD/DyadicCH.lean)
+
+[Brendle–Guzmán–Hrušák–Raghavan, §5, Lemmas 63, 65 and the selection step of Lemma 64, Theorem 66(2)](https://arxiv.org/pdf/2206.14936#page=20). Work with the ordinary ideal of asymptotic density zero. At dyadic row n, remove one common pseudounion of old members where possible. A sparse transversal hits all heavy blocks. For finite Canjar selections take one more point than the largest missing complement, including at row zero. Either a permanent blocker is available or a single orthogonal density-zero set contains infinitely many entries of **each** sequence. Under CH this extends any prescribed countably infinite AD seed in that ideal to a tight MAD satisfying the countable block test but neither Canjar nor Shelah–Steprāns. This is the ground construction, not the forcing statement of part (1).
 
 ## 参考文献 · References
 
