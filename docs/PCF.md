@@ -1376,6 +1376,21 @@ cof([μ]^{≤θ}, ⊆)≤L。这里不将逐个小支撑的谱界误充为全体
 这是 [Sh:E12, Note 6.12](https://shelah.logic.at/files/155919/E12.pdf#page=20)
 同完备度 Γ 比较的参数处理，并未改变两边的完备度要求。
 
+### 生成元的共尾命中与截点传递
+
+[CofinalGenerators](../InfinitaryCombinatorics/PCF/CofinalGenerators.lean)
+在任意含 μ 以下共尾子列的支撑上，同时找到一个可能共尾数 ν（μ<ν≤pp(μ)）
+及仍在原支撑上共尾命中的 ν 生成元。若每个这样的标签都至少为 τ，
+而 pp(μ)≤τ，则 τ 在原支撑上出现，且 τ 生成元包含其 μ 下方的一个尾段。
+
+[GeneratorCutTransfer](../InfinitaryCombinatorics/PCF/GeneratorCutTransfer.lean)
+将这一判据用于全局谱。非坐标标签在首个支撑截点上的生成元必共尾命中；
+若在 S 的每个严格聚点 i，所有低于总终点且共尾命中的生成元标签都 ≥aᵢ，
+并且 pp(kᵢ)≤aᵢ，则 S 连同其严格聚点在总终点以下只产生原 a 序列中的标签。
+这里只需单个生成元系统，支撑可不闭，且不控制有界前段的整个谱。
+这是 [Gitik–Schindler–Shelah Sh:805, §2](https://shelah.logic.at/files/199386/805.pdf#page=11)
+的一个充分条件；局部 pp 上界是明确前提，不作为原文全局假设的自动推论。
+
 ## 尾序尺度
 
 [ScalePoints](../InfinitaryCombinatorics/PCF/ScalePoints.lean) 在同一 universe 内分开尺度长度 X、坐标 I 和正规基数族 a。这里的比较是最终逐点严格小于。尺度要求每个截面都被某项最终严格支配。通常取 I 为奇异基数 κ 的共尾度，X 为 κ⁺。定理逐一列出对这些参数用到的条件。

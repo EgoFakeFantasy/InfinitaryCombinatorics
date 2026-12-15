@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-12-15T08:17:40.5144090Z",
+  "checked_at_utc": "2026-12-15T08:26:27.5915965Z",
   "lean_toolchain": "leanprover/lean4:v4.30.0",
   "mathlib_revision": "c5ea00351c28e24afc9f0f84379aa41082b1188f",
   "build": "passed",
@@ -7,9 +7,9 @@
   "unfolded_R0_statements": "passed",
   "formalization_statements": "passed",
   "axiom_audit": "passed",
-  "declarations": 8864,
-  "theorem_constants": 6476,
-  "library_modules": 691,
+  "declarations": 8873,
+  "theorem_constants": 6483,
+  "library_modules": 693,
   "permitted_axioms": [
     "propext",
     "Classical.choice",
@@ -19,11 +19,11 @@
   "whitespace_scan": "passed",
   "module_coverage": "passed",
   "base_import_isolation": "passed",
-  "base_modules": 614,
+  "base_modules": 616,
   "R0_snapshot_hashes": "unchanged",
   "source_hashes": [
     {
-      "sha256": "346d54b0194befc4be314fc543000650dce9b35ca59f21e4de50dc86a155202a",
+      "sha256": "8a76b19e59630335b97d303781b8b014ed50eff15e1747d0b8c92666f4fb9313",
       "path": "Audit.lean"
     },
     {
@@ -31,7 +31,7 @@
       "path": "CheckFormalizations.lean"
     },
     {
-      "sha256": "e54dffaf787b88a205e630b80656740b50157d12652d7e7fc118b31d4beaa2e7",
+      "sha256": "ba38a80dcc92d586dad63b17f2e05b71fe773580170e5c88eac9ceb83914c9e2",
       "path": "Examples.lean"
     },
     {
@@ -1699,7 +1699,7 @@
       "path": "InfinitaryCombinatorics/Partitions/Sparse.lean"
     },
     {
-      "sha256": "50d3bbaf2c927e55aae58cc9fdc7be8e65214c4bf7e15b8c44c8808608ef2cbb",
+      "sha256": "60606c45b10c1833102e19ad1fe698c7013601d0d583133cb60278c66959e16b",
       "path": "InfinitaryCombinatorics/PCF.lean"
     },
     {
@@ -1797,6 +1797,10 @@
     {
       "sha256": "26630a8e743ecd07d20a0690dc4577f5a19c7ad141a4a22c99a920d5f6c30cd3",
       "path": "InfinitaryCombinatorics/PCF/ClubRepresentation.lean"
+    },
+    {
+      "sha256": "005aa2da94b82325bf4ac704a46e6e04c5841aa10b0cdc2e6c791f4bdffa2c24",
+      "path": "InfinitaryCombinatorics/PCF/CofinalGenerators.lean"
     },
     {
       "sha256": "7194ae9cbde0df7d4890a18d114a2cd57e05c58f55e9ba611d13e127cdae028e",
@@ -2021,6 +2025,10 @@
     {
       "sha256": "f1bd25cc0f197ca697195a06fff095907f1e8ca7a31d79f732437de7ac0d463e",
       "path": "InfinitaryCombinatorics/PCF/GeneratorCompactness.lean"
+    },
+    {
+      "sha256": "b2377ae8821b0fd387cd802f6d79b1d1bdfe1701b80a5b12f675c8e6944608df",
+      "path": "InfinitaryCombinatorics/PCF/GeneratorCutTransfer.lean"
     },
     {
       "sha256": "5f0bb2b0357ab5c96786d648c29dcaa104d692a8800ab6474c7deb4b6f32e6a5",

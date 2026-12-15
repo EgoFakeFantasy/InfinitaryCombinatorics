@@ -123,6 +123,8 @@ import InfinitaryCombinatorics.PCF.TailWitnesses
 import InfinitaryCombinatorics.PCF.SpectrumSamples
 import InfinitaryCombinatorics.PCF.PpWidthStability
 import InfinitaryCombinatorics.PCF.CompletenessCut
+import InfinitaryCombinatorics.PCF.CofinalGenerators
+import InfinitaryCombinatorics.PCF.GeneratorCutTransfer
 import InfinitaryCombinatorics.PCF.GammaInaccessibility
 import InfinitaryCombinatorics.PCF.StrictCovPP
 import InfinitaryCombinatorics.PCF.StrictCoverSpectrum

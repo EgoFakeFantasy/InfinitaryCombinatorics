@@ -2397,6 +2397,32 @@ example {μ σ θ κ : Cardinal.{w}} {α : Ordinal.{w}}
 
 end CompletenessCutExample
 
+section GeneratorCutTransferExample
+open PCF PcfProject
+universe w
+
+/-- From witnesses on the limit points, recover the original
+spectrum inclusion for every subset of them. -/
+example {I : Type w} [LinearOrder I] [WellFoundedLT I]
+    {a k : I → Cardinal.{w}} {μ : Cardinal.{w}} {S : Set I}
+    {B : Cardinal.{w} → Set I}
+    (h : CofinalGeneratorBound a k B S μ)
+    (hr : ∀ j, (a j).IsRegular) (hp : ∀ j, #I < a j)
+    (hB : ∀ ν, Generates a ν (B ν))
+    (hm : ∀ j, k j ≤ a j) (hg : Monotone k)
+    (hc : ContinuousBelow k) (he : ∀ ξ < μ, ∃ i, ξ < k i)
+    (hl : ∀ i ∈ StrictLimitPoints S, (k i).IsSingular)
+    (ha : ∀ i ∈ StrictLimitPoints S, a i < μ)
+    (hb : ∀ i ∈ StrictLimitPoints S, ∀ j ∈ S, j < i → a j < k i)
+    (hu : ∀ i ∈ StrictLimitPoints S, pseudopower (k i) ≤ a i)
+    {T : Set I} (ht : T ⊆ StrictLimitPoints S)
+    {τ : Cardinal.{w}} (hτ : τ < μ) (hw : OnSupport a T τ) :
+    τ ∈ range a :=
+  h.transfer hr hp hB hm hg hc he hl ha hb hu τ hτ
+    (hw.mono (ht.trans subset_union_right))
+
+end GeneratorCutTransferExample
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w
