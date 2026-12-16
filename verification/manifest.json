@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-12-16T09:29:41.0229755Z",
+  "checked_at_utc": "2026-12-16T09:58:35.0831511Z",
   "lean_toolchain": "leanprover/lean4:v4.30.0",
   "mathlib_revision": "c5ea00351c28e24afc9f0f84379aa41082b1188f",
   "build": "passed",
@@ -7,9 +7,9 @@
   "unfolded_R0_statements": "passed",
   "formalization_statements": "passed",
   "axiom_audit": "passed",
-  "declarations": 15448,
-  "theorem_constants": 10879,
-  "library_modules": 1802,
+  "declarations": 15556,
+  "theorem_constants": 10948,
+  "library_modules": 1829,
   "permitted_axioms": [
     "propext",
     "Classical.choice",
@@ -19,11 +19,11 @@
   "whitespace_scan": "passed",
   "module_coverage": "passed",
   "base_import_isolation": "passed",
-  "base_modules": 1723,
+  "base_modules": 1750,
   "R0_snapshot_hashes": "unchanged",
   "source_hashes": [
     {
-      "sha256": "9ecd15a457517a596cdbdc953cb1242176067ee294abc4699056df14ced0e275",
+      "sha256": "1db54f0afe08df90238abc1d683435f216fe3fa7cf8d805c236d823f5d514a75",
       "path": "Audit.lean"
     },
     {
@@ -31,7 +31,7 @@
       "path": "CheckFormalizations.lean"
     },
     {
-      "sha256": "38215e3b5bbab5174f295eb059d9a104096e53d87bc2fde4a2818dd55f4bf887",
+      "sha256": "b86d02743b9d8d039413b75d525f6415dd6d5e0b0dad79bfcadec20462769198",
       "path": "Examples.lean"
     },
     {
@@ -2639,7 +2639,7 @@
       "path": "InfinitaryCombinatorics/Partitions/Sparse.lean"
     },
     {
-      "sha256": "55f726ad3022d71f0a86ae2c645efbf18ca8170ee461c82a83d8db5e30fe8531",
+      "sha256": "07e36a149e6a2bac2ee27055cbb9a478938dcc4641c56b74210f55d23b85d178",
       "path": "InfinitaryCombinatorics/PCF.lean"
     },
     {
@@ -2871,16 +2871,124 @@
       "path": "InfinitaryCombinatorics/PCF/Closure.lean"
     },
     {
+      "sha256": "2498fb144298f558315689903b45248a7127c4d2982124433d3277b418697190",
+      "path": "InfinitaryCombinatorics/PCF/ClubAnchorRefinement.lean"
+    },
+    {
+      "sha256": "87ec4aeba4369e1007a0f520902b33779b153f1970ff7fc7a26c4d0f4d490fed",
+      "path": "InfinitaryCombinatorics/PCF/ClubCommonSource.lean"
+    },
+    {
+      "sha256": "88271b97e4f1c3a503bd34a81995530eef8b3621790e342938abeda2aff12175",
+      "path": "InfinitaryCombinatorics/PCF/ClubContact.lean"
+    },
+    {
       "sha256": "dd5a3f858342996e3c2513ae3521b5ab6e201283fd090a78bc22ded10440c395",
       "path": "InfinitaryCombinatorics/PCF/ClubDefectSquare.lean"
+    },
+    {
+      "sha256": "2ab08b0f7c5e6216a037fdf6947387d855312c91f1a6be492622ace4cd6d79ab",
+      "path": "InfinitaryCombinatorics/PCF/ClubEscapeChoice.lean"
+    },
+    {
+      "sha256": "52e8be51f2cd440a71b0b1273614f33e2df4eaeede5d1b5755a366b8490c8459",
+      "path": "InfinitaryCombinatorics/PCF/ClubEscapePressure.lean"
+    },
+    {
+      "sha256": "9ecc94c74944bcb9d76495421012e73880f2aa42d8f05c1e5d26c3d53850034a",
+      "path": "InfinitaryCombinatorics/PCF/ClubEvacuation.lean"
+    },
+    {
+      "sha256": "8ccdf003ccf1254c2df9b0babfe6de533d25d24499ac2b3e32f12ed4eecfed71",
+      "path": "InfinitaryCombinatorics/PCF/ClubFiniteScores.lean"
     },
     {
       "sha256": "c680f77dc12aea13767e0b4cfaf3eb9d4d4dc3081d9dba54e3be7159fdd6b278",
       "path": "InfinitaryCombinatorics/PCF/ClubGuess.lean"
     },
     {
+      "sha256": "c0528f20905a208658dfd050a6f655907bc28bf75b2c30659fb74943f4d4cb70",
+      "path": "InfinitaryCombinatorics/PCF/ClubHeightBound.lean"
+    },
+    {
+      "sha256": "908e983fd0e205ef8d76c169c36e660bf53e84d45d659f95eb0b398e20fdbb76",
+      "path": "InfinitaryCombinatorics/PCF/ClubJointBound.lean"
+    },
+    {
+      "sha256": "af8ab0dc5af95bd38c8494dca26145fab40086d5ff56d35d0b038b2b16491e49",
+      "path": "InfinitaryCombinatorics/PCF/ClubLawMaximum.lean"
+    },
+    {
+      "sha256": "29120a3f8a9564c19dc46dd9c66bf08d3abe067ab6417163a2b9c5b86f517025",
+      "path": "InfinitaryCombinatorics/PCF/ClubMarginal.lean"
+    },
+    {
+      "sha256": "d39ae445b83d2dc6bc4d2b5c435ba696cea26c0b6d32d5ce12f5f508435d096b",
+      "path": "InfinitaryCombinatorics/PCF/ClubNormalCut.lean"
+    },
+    {
+      "sha256": "bcae5e87e4cba947bc817310b482c869226f4da90fc2f3793a188f7705250a08",
+      "path": "InfinitaryCombinatorics/PCF/ClubPeakMap.lean"
+    },
+    {
+      "sha256": "82bc6a32a39594a24e38e435150548153729ded0527edd0f80f264509d9465c2",
+      "path": "InfinitaryCombinatorics/PCF/ClubPressure.lean"
+    },
+    {
+      "sha256": "370a2498ca3cef7e0e1817a73648d28dbbd446f422f821667a86ae267c6e4dee",
+      "path": "InfinitaryCombinatorics/PCF/ClubPressureIdeal.lean"
+    },
+    {
+      "sha256": "5791adaacaca9bcc70e37cb645fb081a1c8633b7171b082988fbdc6ec8e0bf0d",
+      "path": "InfinitaryCombinatorics/PCF/ClubReading.lean"
+    },
+    {
       "sha256": "26630a8e743ecd07d20a0690dc4577f5a19c7ad141a4a22c99a920d5f6c30cd3",
       "path": "InfinitaryCombinatorics/PCF/ClubRepresentation.lean"
+    },
+    {
+      "sha256": "e16dd8bf2f2084c735367ccfe6fd2fe2421905d01995703fc9ad135f9d597981",
+      "path": "InfinitaryCombinatorics/PCF/ClubScoreLaw.lean"
+    },
+    {
+      "sha256": "005fdd1825910199b6d54fc1f724446e721ec0ad6ddb69bbea6ff1c88e983e72",
+      "path": "InfinitaryCombinatorics/PCF/ClubScoreTransfer.lean"
+    },
+    {
+      "sha256": "862d8972e48e859dcdac5621fb68f9a0a13d53bda9cc7a521a7ed904ea255019",
+      "path": "InfinitaryCombinatorics/PCF/ClubSelection.lean"
+    },
+    {
+      "sha256": "8c854fa718520dba2efe07fff583a395135870b84544a0e07822e8aa8cdabe05",
+      "path": "InfinitaryCombinatorics/PCF/ClubSourceRead.lean"
+    },
+    {
+      "sha256": "c92b5f792f27cb4d9e15a2b2802dcead1e69145dfe78134b596fa65e3adc0c29",
+      "path": "InfinitaryCombinatorics/PCF/ClubStabilize.lean"
+    },
+    {
+      "sha256": "88cbaf23362068b3c77223b1d4bb2f8ea026fb7621df7a1a16909d477d488562",
+      "path": "InfinitaryCombinatorics/PCF/ClubStageBound.lean"
+    },
+    {
+      "sha256": "4be071a31d5fa84ac360ee3ee0aed8ec2e6459519801356eefaafa9fb650cb04",
+      "path": "InfinitaryCombinatorics/PCF/ClubStageExact.lean"
+    },
+    {
+      "sha256": "1bdd1ea28f178262ae330a9408ff22ff4a32ab4d5a42ea46264100f85b7524ae",
+      "path": "InfinitaryCombinatorics/PCF/ClubStageMarginal.lean"
+    },
+    {
+      "sha256": "59b27d0724194d786c75d66c01324f742e1cbe8c149c63204a328ba54a65f680",
+      "path": "InfinitaryCombinatorics/PCF/ClubStress.lean"
+    },
+    {
+      "sha256": "3f2aa8995abaae9b6d85156910e7d16396b5224ac8cdefd941a41c5886b8a31a",
+      "path": "InfinitaryCombinatorics/PCF/ClubStressUnion.lean"
+    },
+    {
+      "sha256": "927d227194dbf8293793bd1680753056c8436a2a24ac700e36be26dfdd20931a",
+      "path": "InfinitaryCombinatorics/PCF/ClubTrueLift.lean"
     },
     {
       "sha256": "206334f10ab4ef9b965c08de46ef754f54b5449555cb4b2de365454a49e570ce",

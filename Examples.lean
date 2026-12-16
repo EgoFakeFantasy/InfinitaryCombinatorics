@@ -5018,6 +5018,36 @@ example (w₀ : WholeMenu k i a g r e x q Y Z u V t F N)
 
 end MenuGlobalExamples
 
+section ClubScoreLawExamples
+open PCF PcfProject Set Cardinal
+universe w
+variable {δ μ : Cardinal.{w}} {k : Point δ → Cardinal.{w}}
+  {G : Cardinal.{w} → Set (Point δ × ℕ)} {C E : Set (Point δ)}
+  {s : ℕ → Point δ → Cardinal.{w}} {P : Point δ → Set (PcfProject.Ideal (Point δ))}
+  {W : ℕ → Point δ → Set (PcfProject.Ideal (Point δ))}
+
+example (w₀ : ClubScoreTower k E P s W) (h : CutRowData k μ G C)
+    (hd : δ.IsRegular) (n : ℕ) :
+    IsNormalIdeal (pressureIdeal (W n) hd h.uncountable) :=
+  (w₀.pressure n).normal hd h.uncountable
+
+example (w₀ : ClubScoreTower k E P s W) (h : CutRowData k μ G C)
+    (hd : δ.IsRegular) (hm : μ.IsSingular) (he : ∀ ξ < μ, ∃ i, ξ < k i) :
+    HasTrueCofinality (frame (s 1) (pressureIdeal (W 2) hd h.uncountable))
+      (length (Order.succ μ)) :=
+  w₀.first_true h hd hm he
+
+example (w₀ : ClubScoreTower k E P s W) (h : CutRowData k μ G C)
+    (hd : δ.IsRegular) (U : PcfProject.Ideal (Point δ)) (hU : U.IsUltrafilterDual)
+    (he : (w₀.join hd h.uncountable).Le U) :
+    ∃ V : PcfProject.Ideal (Point δ), V.IsUltrafilterDual ∧ V.Eventually E ∧
+      (∀ D : Set (Point δ), IsClub D → V.Eventually D) ∧
+      ∀ n (τ : Cardinal.{w}), HasTrueCofinality (frame (s n) U) (length τ) ↔
+        HasTrueCofinality (frame (horizontalRow k n) V) (length τ) :=
+  w₀.same h hd hU he
+
+end ClubScoreLawExamples
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w
