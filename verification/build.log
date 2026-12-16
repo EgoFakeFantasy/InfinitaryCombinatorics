@@ -1,4 +1,4 @@
-ℹ [3796/4427] Replayed Formalizations.A1.Check
+ℹ [3663/4384] Replayed Formalizations.A1.Check
 info: Formalizations/A1/Check.lean:91:0: 'InfinitaryCombinatorics.Formalizations.A1.cantorPair_closedForm' depends on axioms: [propext, Quot.sound]
 info: Formalizations/A1/Check.lean:92:0: 'InfinitaryCombinatorics.Formalizations.A1.countable_convex_partition' depends on axioms: [propext,
  Classical.choice,
@@ -19,12 +19,14 @@ info: Formalizations/A1/Check.lean:97:0: 'InfinitaryCombinatorics.Formalizations
 info: Formalizations/A1/Check.lean:98:0: 'InfinitaryCombinatorics.Formalizations.A1.KA_implies_KAomegaOne' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-✔ [4419/4427] Built InfinitaryCombinatorics.PCF.EarlyFlatOmission (2.6s)
-✔ [4420/4427] Built InfinitaryCombinatorics.PCF.SplitEarlierRow (1.9s)
-✔ [4421/4427] Built InfinitaryCombinatorics.PCF.SplitEarlierRead (1.5s)
-✔ [4422/4427] Built InfinitaryCombinatorics.PCF.SplitRowReversal (1.7s)
-✔ [4423/4427] Built InfinitaryCombinatorics.PCF.ProfileReversal (1.0s)
-✔ [4424/4427] Built InfinitaryCombinatorics.PCF.SplitLowOrShift (1.9s)
-✔ [4425/4427] Built InfinitaryCombinatorics.PCF (1.4s)
-✔ [4426/4427] Built InfinitaryCombinatorics (4.0s)
-Build completed successfully (4427 jobs).
+✔ [4425/4435] Built InfinitaryCombinatorics.PCF.MarginRecurrence (1.9s)
+✔ [4426/4435] Built InfinitaryCombinatorics.PCF.MarginPairs (1.5s)
+✔ [4427/4435] Built InfinitaryCombinatorics.PCF.MarginPullback (1.6s)
+✔ [4428/4435] Built InfinitaryCombinatorics.PCF.MarginComparison (1.4s)
+✔ [4429/4435] Built InfinitaryCombinatorics.PCF.MarginSamples (1.6s)
+✔ [4430/4435] Built InfinitaryCombinatorics.PCF.MarginGrid (1.5s)
+✔ [4431/4435] Built InfinitaryCombinatorics.PCF.MarginReflection (1.6s)
+✔ [4432/4435] Built InfinitaryCombinatorics.PCF.RecurrentMargins (1.4s)
+✔ [4433/4435] Built InfinitaryCombinatorics.PCF (1.3s)
+✔ [4434/4435] Built InfinitaryCombinatorics (3.3s)
+Build completed successfully (4435 jobs).

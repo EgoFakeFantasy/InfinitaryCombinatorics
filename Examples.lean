@@ -4773,6 +4773,25 @@ example (p : EarlierRowAlias k K x B a n r d c i A) :
 
 end SplitLowOrShiftExamples
 
+section RecurrentMarginsExamples
+open PCF PcfProject Set Cardinal
+universe w
+variable {δ τ : Cardinal.{w}} {i : Point δ} {T : Set (Point δ)}
+  {e : ℕ → Point δ} {x : Point δ → ℕ → Point δ}
+  {A B : Point δ → ℕ → Cardinal.{w}} {K : PcfProject.Ideal (Point δ)}
+
+example (h : MarginInput T A B x) (hd : δ.IsRegular) (hu : ℵ₀ < δ)
+    (ht : PcfProject.Stationary T) :
+    PcfProject.Stationary {i ∈ T | ∃ e, ReturnedMargins T B i e} :=
+  h.stationary hd hu ht
+
+example (h : ReturnedMargins T B i e) (hk : K.IsUltrafilterDual)
+    (he : ((PcfProject.Ideal.finiteSet ℕ).pushforward e).Le K)
+    (ht : HasTrueCofinality (frame (fun j => B j 0) K) (length τ)) : B i 0 ≤ τ :=
+  h.lower K hk he 0 τ ht
+
+end RecurrentMarginsExamples
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w
