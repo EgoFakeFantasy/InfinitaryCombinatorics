@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-12-16T01:59:49.3293984Z",
+  "checked_at_utc": "2026-12-16T02:13:11.6701731Z",
   "lean_toolchain": "leanprover/lean4:v4.30.0",
   "mathlib_revision": "c5ea00351c28e24afc9f0f84379aa41082b1188f",
   "build": "passed",
@@ -7,9 +7,9 @@
   "unfolded_R0_statements": "passed",
   "formalization_statements": "passed",
   "axiom_audit": "passed",
-  "declarations": 14011,
-  "theorem_constants": 9929,
-  "library_modules": 1468,
+  "declarations": 14031,
+  "theorem_constants": 9945,
+  "library_modules": 1477,
   "permitted_axioms": [
     "propext",
     "Classical.choice",
@@ -19,11 +19,11 @@
   "whitespace_scan": "passed",
   "module_coverage": "passed",
   "base_import_isolation": "passed",
-  "base_modules": 1389,
+  "base_modules": 1398,
   "R0_snapshot_hashes": "unchanged",
   "source_hashes": [
     {
-      "sha256": "3af8fac586dd58aaa43e9e1de4292d05023af88950b36c777bfd48d51c998c34",
+      "sha256": "4ed52f7b5e2bb04269490001b6fe106078034467660f96f21f1fcaf51fb6d1aa",
       "path": "Audit.lean"
     },
     {
@@ -31,7 +31,7 @@
       "path": "CheckFormalizations.lean"
     },
     {
-      "sha256": "7fac869a11a5133765a2a33cd0d2f6376260a56324d127933972f786d3793585",
+      "sha256": "77ee1edad77ff29f594f34ae748a78e1400bce802b1b58d4b5b21d90aab0b2e2",
       "path": "Examples.lean"
     },
     {
@@ -2639,7 +2639,7 @@
       "path": "InfinitaryCombinatorics/Partitions/Sparse.lean"
     },
     {
-      "sha256": "ba731314048cabc97618679fa65f15bef121adb323263093872f2b4a94af220c",
+      "sha256": "107efe0c35fc45b643adad952c50260de6bd8dc0688d8c40b1335f367b4a873d",
       "path": "InfinitaryCombinatorics/PCF.lean"
     },
     {
@@ -4655,6 +4655,18 @@
       "path": "InfinitaryCombinatorics/PCF/ReflectedRowClub.lean"
     },
     {
+      "sha256": "4dc5aca0eb739155a96459784cdad3a87660c0e8f66e34b690bf9e6ab6eef530",
+      "path": "InfinitaryCombinatorics/PCF/ReflectedSquareFinite.lean"
+    },
+    {
+      "sha256": "96ba37c2c43b3b99b85efc3b01f82fa5ca29cf6475dbdbb6ad04b26854099d61",
+      "path": "InfinitaryCombinatorics/PCF/ReflectedSquareMenu.lean"
+    },
+    {
+      "sha256": "856232bee8d41eab96870e35a30db4f24ea92d3b45dfd8e8976deff2af93bb58",
+      "path": "InfinitaryCombinatorics/PCF/ReflectedSquareNormal.lean"
+    },
+    {
       "sha256": "a6aa3200aa368f1bdf0cdeef09ecf0fa304f56d35c1d25140278779329f7b4a1",
       "path": "InfinitaryCombinatorics/PCF/ReflectedTerminalCover.lean"
     },
@@ -5043,8 +5055,20 @@
       "path": "InfinitaryCombinatorics/PCF/SquareBlocks.lean"
     },
     {
+      "sha256": "b9e982b7eb1ba31a546e991c3e7108bf528ec3bc1476e97626ce7b3f75cb9047",
+      "path": "InfinitaryCombinatorics/PCF/SquareLabelCode.lean"
+    },
+    {
+      "sha256": "69886f9ebf92b12df7a4f5b9db8ee2b686ebd1ef3513115c9504b59c030314c7",
+      "path": "InfinitaryCombinatorics/PCF/SquareSampleArray.lean"
+    },
+    {
       "sha256": "3912cbc7e6b43e4d694815646ac50bc1ec2d7de397c5bb1ec68f265c670300a7",
       "path": "InfinitaryCombinatorics/PCF/SquareScale.lean"
+    },
+    {
+      "sha256": "a5737163e8460186e5efeeeda3b7f1ce0991d31e15558a335848f8830327ea70",
+      "path": "InfinitaryCombinatorics/PCF/SquareTailCover.lean"
     },
     {
       "sha256": "d0b4580ebce1a75b8019e09f2df4ebab0f0203da296ca0be6a1a4b5abdf110f3",
@@ -5353,6 +5377,18 @@
     {
       "sha256": "ce8ba5ceead670fc71a8908ef8328b5588b7f124acc3df65f8ec997727e49a49",
       "path": "InfinitaryCombinatorics/PCF/TerminalSelfSites.lean"
+    },
+    {
+      "sha256": "3fca456c6afc3310a0a415dcbea56b5838abef7d4fc68fcfd11041577ff7aeda",
+      "path": "InfinitaryCombinatorics/PCF/TerminalSquareCountable.lean"
+    },
+    {
+      "sha256": "d0d29c439cdc90344c423600e0297cd966e11a08ec36eca2046fa9158a6ac705",
+      "path": "InfinitaryCombinatorics/PCF/TerminalSquareLocal.lean"
+    },
+    {
+      "sha256": "b42db85f132a8f90fa033b5f92d7720a0854fd94841d4b301e4bd49b765ee5bc",
+      "path": "InfinitaryCombinatorics/PCF/TerminalSquareSurvival.lean"
     },
     {
       "sha256": "a20d87e719f94bac31d4d49d5832be97cd215385819b44dfd8eaa0bd59b0578b",

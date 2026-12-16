@@ -1,4 +1,4 @@
-ℹ [3654/4150] Replayed Formalizations.A1.Check
+ℹ [3679/4180] Replayed Formalizations.A1.Check
 info: Formalizations/A1/Check.lean:91:0: 'InfinitaryCombinatorics.Formalizations.A1.cantorPair_closedForm' depends on axioms: [propext, Quot.sound]
 info: Formalizations/A1/Check.lean:92:0: 'InfinitaryCombinatorics.Formalizations.A1.countable_convex_partition' depends on axioms: [propext,
  Classical.choice,
@@ -19,15 +19,15 @@ info: Formalizations/A1/Check.lean:97:0: 'InfinitaryCombinatorics.Formalizations
 info: Formalizations/A1/Check.lean:98:0: 'InfinitaryCombinatorics.Formalizations.A1.KA_implies_KAomegaOne' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-✔ [4201/4212] Built InfinitaryCombinatorics.PCF.StationRowLadder (1.8s)
-✔ [4202/4212] Built InfinitaryCombinatorics.PCF.PrescribedStation (1.5s)
-✔ [4203/4212] Built InfinitaryCombinatorics.PCF.StationReadingCap (1.5s)
-✔ [4204/4212] Built InfinitaryCombinatorics.PCF.StationWideSpectrum (1.6s)
-✔ [4205/4212] Built InfinitaryCombinatorics.PCF.StationRowDichotomy (1.4s)
-✔ [4206/4212] Built InfinitaryCombinatorics.PCF.TowerLocalAddresses (1.7s)
-✔ [4207/4212] Built InfinitaryCombinatorics.PCF.StationaryWidth (1.5s)
-✔ [4208/4212] Built InfinitaryCombinatorics.PCF.CountableTowerLadders (1.4s)
-✔ [4209/4212] Built InfinitaryCombinatorics.PCF.TrueStationLaw (1.4s)
-✔ [4210/4212] Built InfinitaryCombinatorics.PCF (1.3s)
-✔ [4211/4212] Built InfinitaryCombinatorics (2.2s)
-Build completed successfully (4212 jobs).
+✔ [4210/4221] Built InfinitaryCombinatorics.PCF.SquareLabelCode (1.7s)
+✔ [4211/4221] Built InfinitaryCombinatorics.PCF.SquareSampleArray (1.6s)
+✔ [4212/4221] Built InfinitaryCombinatorics.PCF.SquareTailCover (1.4s)
+✔ [4213/4221] Built InfinitaryCombinatorics.PCF.ReflectedSquareMenu (1.5s)
+✔ [4214/4221] Built InfinitaryCombinatorics.PCF.ReflectedSquareNormal (1.4s)
+✔ [4215/4221] Built InfinitaryCombinatorics.PCF.ReflectedSquareFinite (1.4s)
+✔ [4216/4221] Built InfinitaryCombinatorics.PCF.TerminalSquareLocal (1.6s)
+✔ [4217/4221] Built InfinitaryCombinatorics.PCF.TerminalSquareCountable (1.4s)
+✔ [4218/4221] Built InfinitaryCombinatorics.PCF.TerminalSquareSurvival (1.5s)
+✔ [4219/4221] Built InfinitaryCombinatorics.PCF (1.3s)
+✔ [4220/4221] Built InfinitaryCombinatorics (1.0s)
+Build completed successfully (4221 jobs).
