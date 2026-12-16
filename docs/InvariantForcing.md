@@ -483,3 +483,13 @@ For any ground width h tending to infinity, [conditions](../InfinitaryCombinator
 3. Sacks iterations require a separate preservation proof. Sacks 迭代仍需单独证明保持性。
 4. Multi-dimensional iterations and simultaneous separation require coherent embeddings and support control. Cichoń’s maximum has additional route-specific hypotheses. 多维迭代、同步分离和现代论文的完整压力测试仍待开展。
 5. The reverse tower comparison is reserved for a separate cofinality spectrum development. 𝔭 = 𝔱 的逆向证明与 CSP 留到最后。
+
+## Laver and localization / Laver 与定位力迫
+
+Read [trees](../InfinitaryCombinatorics/Forcing/Laver.lean) → [pure refinement](../InfinitaryCombinatorics/Forcing/LaverDecision.lean) → [fusion](../InfinitaryCombinatorics/Forcing/LaverFusion.lean).
+Finite decisions give the [Laver property](../InfinitaryCombinatorics/Forcing/LaverReading.lean).
+Countable predense refinements give [properness](../InfinitaryCombinatorics/Forcing/LaverValues.lean).
+The [generic branch](../InfinitaryCombinatorics/Forcing/LaverReal.lean) dominates every ground function.
+
+[定位力迫](../InfinitaryCombinatorics/Forcing/LocalizerValues.lean) 允许任意趋于无穷的宽度。用新行最大值的余数构造有界名字，证明每个指定宽度的 Laver 性质均失败。
+两种单步力迫的 invariants_ch 均在地模型 CH 下给出 𝔟、𝔡、𝔯、𝔰、ω-分裂数、𝔞、𝔲、𝔦 及最终不同、定位、反定位关系的两端取值 ℵ₁。宽度条件见 BaireSlalomValues。连续统的覆盖与保持见 ProperOnClub.continuum，分别代入 Laver.properOnClub 和定位力迫的 ccc 推论。
