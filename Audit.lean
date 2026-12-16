@@ -4338,6 +4338,72 @@ private def requiredNames13 : Array Lean.Name := #[
     `InfinitaryCombinatorics.PCF.TerminalColumnPair.cross_ne,
     `InfinitaryCombinatorics.PCF.TerminalColumnPair.disjoint]
 
+private def requiredNames14 : Array Lean.Name := #[
+    `InfinitaryCombinatorics.PCF.eventually_below_finStep,
+    `InfinitaryCombinatorics.PCF.floorSites,
+    `InfinitaryCombinatorics.PCF.first_floor_hit,
+    `InfinitaryCombinatorics.PCF.FloorMatrix,
+    `InfinitaryCombinatorics.PCF.FloorReading,
+    `InfinitaryCombinatorics.PCF.FloorPass,
+    `InfinitaryCombinatorics.PCF.FloorVisit,
+    `InfinitaryCombinatorics.PCF.FloorVisit.reject_low,
+    `InfinitaryCombinatorics.PCF.FloorVisit.enters_terminal,
+    `InfinitaryCombinatorics.PCF.FloorVisit.reject_below,
+    `InfinitaryCombinatorics.PCF.FloorVisit.min_floor,
+    `InfinitaryCombinatorics.PCF.FloorVisit.actual_fixed,
+    `InfinitaryCombinatorics.PCF.FloorVisit.actual_divergent,
+    `InfinitaryCombinatorics.PCF.FloorVisit.read_iff,
+    `InfinitaryCombinatorics.PCF.ClubReading.sum,
+    `InfinitaryCombinatorics.PCF.inner_le_sum_reading,
+    `InfinitaryCombinatorics.PCF.site_sequence,
+    `InfinitaryCombinatorics.PCF.rowColors,
+    `InfinitaryCombinatorics.PCF.rowColors.mono,
+    `InfinitaryCombinatorics.PCF.rowColors.mod_club,
+    `InfinitaryCombinatorics.PCF.rowColors.exists_minimum,
+    `InfinitaryCombinatorics.PCF.CutColorEdge.escape,
+    `InfinitaryCombinatorics.PCF.HasSecondCutDifference,
+    `InfinitaryCombinatorics.PCF.FiniteRowClub.second_difference,
+    `InfinitaryCombinatorics.PCF.LateCutKernel,
+    `InfinitaryCombinatorics.PCF.lateFront.kernel,
+    `InfinitaryCombinatorics.PCF.LateCutKernel.sum,
+    `InfinitaryCombinatorics.PCF.CutRowData.short_unbounded,
+    `InfinitaryCombinatorics.PCF.ActualAddressTable,
+    `InfinitaryCombinatorics.PCF.LateCutKernel.table,
+    `InfinitaryCombinatorics.PCF.ClosedAddresses,
+    `InfinitaryCombinatorics.PCF.closedAddresses_club,
+    `InfinitaryCombinatorics.PCF.LateCutKernel.address_gap,
+    `InfinitaryCombinatorics.PCF.ClubReading.compose,
+    `InfinitaryCombinatorics.PCF.ClubReading.recover,
+    `InfinitaryCombinatorics.PCF.ActualAddressTable.used,
+    `InfinitaryCombinatorics.PCF.DelayedReading,
+    `InfinitaryCombinatorics.PCF.LateCutKernel.reverse,
+    `InfinitaryCombinatorics.PCF.ReversalSystem,
+    `InfinitaryCombinatorics.PCF.ReversalSystem.witness,
+    `InfinitaryCombinatorics.PCF.FiniteRowClub.reversal_alternatives,
+    `InfinitaryCombinatorics.PCF.CutRowData.array_small,
+    `InfinitaryCombinatorics.PCF.CutRowData.floor_of_read,
+    `InfinitaryCombinatorics.PCF.CutRowData.row_floor_matrix,
+    `InfinitaryCombinatorics.PCF.CutLaw.packet_budget,
+    `InfinitaryCombinatorics.PCF.CutLaw.base_trace,
+    `InfinitaryCombinatorics.PCF.DoubleRejection,
+    `InfinitaryCombinatorics.PCF.DelayedReading.centre,
+    `InfinitaryCombinatorics.PCF.CutRowData.double_bound,
+    `InfinitaryCombinatorics.PCF.ReversalCell,
+    `InfinitaryCombinatorics.PCF.DelayedReading.cell,
+    `InfinitaryCombinatorics.PCF.LateCutKernel.selector,
+    `InfinitaryCombinatorics.PCF.ReversalPacket,
+    `InfinitaryCombinatorics.PCF.LateCutKernel.packet,
+    `InfinitaryCombinatorics.PCF.movingRow,
+    `InfinitaryCombinatorics.PCF.ReverseReadings,
+    `InfinitaryCombinatorics.PCF.ReversalPacket.left_base,
+    `InfinitaryCombinatorics.PCF.ReversalPacket.mixed,
+    `InfinitaryCombinatorics.PCF.ReversalPacket.escape,
+    `InfinitaryCombinatorics.PCF.OriginalFork,
+    `InfinitaryCombinatorics.PCF.ReversalPacket.fork,
+    `InfinitaryCombinatorics.PCF.ForkSites,
+    `InfinitaryCombinatorics.PCF.ReversalSystem.forks,
+    `InfinitaryCombinatorics.PCF.FiniteRowClub.fork_alternatives]
+
 open Lean Elab Command in
 run_elab do
   let env ← getEnv
@@ -4354,7 +4420,8 @@ run_elab do
     requiredNames10 ++
     requiredNames11 ++
     requiredNames12 ++
-    requiredNames13
+    requiredNames13 ++
+    requiredNames14
   for name in required do
     unless env.contains name do
       throwError "Required declaration missing: {name}"

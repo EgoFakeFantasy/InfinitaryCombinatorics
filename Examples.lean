@@ -5985,3 +5985,37 @@ example (z : TerminalColumnPair k μ G E T D d b p q)
 
 end ColumnGapUsage
 end InfinitaryCombinatorics
+
+namespace InfinitaryCombinatorics
+section ReversalUsage
+open PCF PcfProject Set Cardinal
+universe w
+
+variable {δ μ : Cardinal.{w}} {k : Point δ → Cardinal.{w}}
+
+example (hf : FiniteRowClub k μ)
+    (hm : μ.IsSingular) (hd : δ.IsRegular) (hu : ℵ₀ < δ)
+    (hk : ∀ i, δ < k i) (hb : ∀ i, k i < μ)
+    (hg : StrictMono k) (hc : ContinuousBelow k)
+    (he : ∀ ξ < μ, ∃ i, ξ < k i)
+    (hw : ∀ i, pseudopower (omegaStep (k i)) = Order.succ (omegaStep (k i)))
+    (hbad : ¬ OmegaOneClub k μ) :
+    CutSelfReturn (allLateCuts k) hd hu ∨
+      ∃ C E G d T D a W s, CutRowData k μ G C ∧ TracePlateau k μ G E d ∧
+        ReversalSystem k μ E T D a W s :=
+  hf.reversal_alternatives hm hd hu hk hb hg hc he hw hbad
+
+example (hf : FiniteRowClub k μ)
+    (hm : μ.IsSingular) (hd : δ.IsRegular) (hu : ℵ₀ < δ)
+    (hk : ∀ i, δ < k i) (hb : ∀ i, k i < μ)
+    (hg : StrictMono k) (hc : ContinuousBelow k)
+    (he : ∀ ξ < μ, ∃ i, ξ < k i)
+    (hw : ∀ i, pseudopower (omegaStep (k i)) = Order.succ (omegaStep (k i)))
+    (hbad : ¬ OmegaOneClub k μ) :
+    CutSelfReturn (allLateCuts k) hd hu ∨
+      ∃ E T, PcfProject.Stationary E ∧ PcfProject.Stationary T ∧
+        ∀ S ⊆ T, PcfProject.Stationary S → PcfProject.Stationary (ForkSites k E S) :=
+  hf.fork_alternatives hm hd hu hk hb hg hc he hw hbad
+
+end ReversalUsage
+end InfinitaryCombinatorics
