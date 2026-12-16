@@ -522,6 +522,12 @@ import InfinitaryCombinatorics.PCF.CountableFullRows
 import InfinitaryCombinatorics.PCF.StrictBlockLadder
 import InfinitaryCombinatorics.PCF.StrictBlockRise
 import InfinitaryCombinatorics.PCF.StrictBlockTransfer
+import InfinitaryCombinatorics.PCF.FirstGapLadder
+import InfinitaryCombinatorics.PCF.FirstGapStationary
+import InfinitaryCombinatorics.PCF.EndpointRows
+import InfinitaryCombinatorics.PCF.FirstGapProducts
+import InfinitaryCombinatorics.PCF.FirstGapOrders
+import InfinitaryCombinatorics.PCF.OrdinaryGapTransfer
 import InfinitaryCombinatorics.PCF.ClubDefectSquare
 import InfinitaryCombinatorics.PCF.TerminalPanel
 import InfinitaryCombinatorics.PCF.TerminalFlatten

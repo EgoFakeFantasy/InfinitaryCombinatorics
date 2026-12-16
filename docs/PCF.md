@@ -2023,6 +2023,12 @@ TowerAddresses.spectrum 和 bounded 表明：任取此 S 的子集，在其原�
 
 `FiniteRowClub.stationary_strict_pp` 因而把普通 pp 必要下界从大于等于改为严格大于，并把切点限制在可数共尾度。`FiniteRowClub.omega_of_countable_two_block_cap` 给出含等号的 club 上界充分条件。只需对 club 内可数共尾度的奇异切点设限；这个上界不是原假设，不据此宣称无条件转移。
 
+### Sh:805 定理 2.7：原列首个可用地址与两种真迭代积
+
+`FiniteRowClub.stationary_first_gap` 仍允许预先指定任意驻集 S 作为梯的来源。令 t 是原列中第一个 κₜ ≥ κᵢ^{+ω} 的位置。若终行转移失败，在驻集多个 cf(i)=cf(κᵢ)=ω 的切点上，同一原梯的充分晚正行读数都至少是 κₜ 的相应有限后继，终行真值至少是 Θₜ=κₜ^{+ω+1}。`FiniteRowClub.omega_of_ordinary_gap` 因而只用普通 pp，且允许 pp(κᵢ)=κₜ^{+ω}，不要求这些初段可数或总长度为 ω₁。
+
+`FirstGapLadder.two_orders`：若该梯的终行真值恰好是 Θₜ（例如普通 pp 只允许再多一个后继），去掉首槽后所有正行地址都指向同一个 ω 块。先沿梯再按高度取真共尾数、先按高度再沿梯取真共尾数，结果均为 Θₜ。两边的内理想可分别取不同的满足尾条件的真理想，高度表可重复、重排但须在相应滤子上趋于无穷。分别证明两个积的真值，不断言理想相等、任意图上同值或已得原无条件转移。
+
 ## 尾序尺度
 
 [ScalePoints](../InfinitaryCombinatorics/PCF/ScalePoints.lean) 在同一 universe 内分开尺度长度 X、坐标 I 和正规基数族 a。这里的比较是最终逐点严格小于。尺度要求每个截面都被某项最终严格支配。通常取 I 为奇异基数 κ 的共尾度，X 为 κ⁺。定理逐一列出对这些参数用到的条件。
