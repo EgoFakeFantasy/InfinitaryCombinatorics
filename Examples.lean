@@ -4870,6 +4870,29 @@ example (hn : HasTrueCofinality (frame (horizontalRow k n) J) (length ν))
 
 end OrderedAnchorExamples
 
+section StationaryRelayExamples
+open PCF PcfProject Set Cardinal
+universe w
+variable {δ μ : Cardinal.{w}} {k : Point δ → Cardinal.{w}}
+  {G : Cardinal.{w} → Set (Point δ × ℕ)} {T : Set (Point δ)}
+  {i t : Point δ} {a R : ℕ} {V : Point δ → PcfProject.Ideal (Point δ)}
+  {L : ℕ → Point δ → Cardinal.{w}} {y : Point δ → Point δ}
+  {g : ℕ → Point δ → Point δ} {e f : ℕ → Point δ}
+  {c b z : ℕ → Cardinal.{w}}
+  (p : InterleavedReturn k μ G T i t a R V L y g e f c b z)
+
+include p in
+example (n : ℕ) : finStep (k t) (a+n+1) ≤ z (a+n+1) :=
+  p.late n
+
+include p in
+example (n : ℕ) (hz : z (n+1) < μ) :
+    StrictMono (g n ∘ f) ∧ HasTrueCofinality (frame (horizontalRow k (n+1))
+      ((PcfProject.Ideal.finiteSet ℕ).pushforward (g n ∘ f))) (length (z (n+1))) :=
+  ⟨(p.shifted_cut n).1,(p.displaced n hz).1⟩
+
+end StationaryRelayExamples
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w
