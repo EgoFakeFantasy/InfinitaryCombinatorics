@@ -1,4 +1,4 @@
-ℹ [3794/4305] Replayed Formalizations.A1.Check
+ℹ [3668/4269] Replayed Formalizations.A1.Check
 info: Formalizations/A1/Check.lean:91:0: 'InfinitaryCombinatorics.Formalizations.A1.cantorPair_closedForm' depends on axioms: [propext, Quot.sound]
 info: Formalizations/A1/Check.lean:92:0: 'InfinitaryCombinatorics.Formalizations.A1.countable_convex_partition' depends on axioms: [propext,
  Classical.choice,
@@ -19,17 +19,13 @@ info: Formalizations/A1/Check.lean:97:0: 'InfinitaryCombinatorics.Formalizations
 info: Formalizations/A1/Check.lean:98:0: 'InfinitaryCombinatorics.Formalizations.A1.KA_implies_KAomegaOne' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-✔ [4292/4305] Built InfinitaryCombinatorics.PCF.DirectedHeightCut (1.7s)
-✔ [4293/4305] Built InfinitaryCombinatorics.PCF.HeightCutRepresentation (1.5s)
-✔ [4294/4305] Built InfinitaryCombinatorics.PCF.AddressHorizon (1.6s)
-✔ [4295/4305] Built InfinitaryCombinatorics.PCF.ReentryLaw (1.7s)
-✔ [4296/4305] Built InfinitaryCombinatorics.PCF.HeightLawCases (1.8s)
-✔ [4297/4305] Built InfinitaryCombinatorics.PCF.DecodedHeightLaw (1.6s)
-✔ [4298/4305] Built InfinitaryCombinatorics.PCF.FiniteHeightPalette (1.6s)
-✔ [4299/4305] Built InfinitaryCombinatorics.PCF.HeightMonochrome (2.2s)
-✔ [4300/4305] Built InfinitaryCombinatorics.PCF.PaletteSeparation (1.5s)
-✔ [4301/4305] Built InfinitaryCombinatorics.PCF.PaletteCrossings (1.4s)
-✔ [4302/4305] Built InfinitaryCombinatorics.PCF.HeightPaletteTransfer (1.4s)
-✔ [4303/4305] Built InfinitaryCombinatorics.PCF (1.2s)
-✔ [4304/4305] Built InfinitaryCombinatorics (1.8s)
-Build completed successfully (4305 jobs).
+✔ [4303/4312] Built InfinitaryCombinatorics.PCF.FirstBlockScreen (1.6s)
+✔ [4304/4312] Built InfinitaryCombinatorics.PCF.FirstBlockLadder (1.6s)
+✔ [4305/4312] Built InfinitaryCombinatorics.PCF.FirstBlockFloor (1.4s)
+✔ [4306/4312] Built InfinitaryCombinatorics.PCF.FirstBlockEUB (1.5s)
+✔ [4307/4312] Built InfinitaryCombinatorics.PCF.FirstBlockProfile (1.4s)
+✔ [4308/4312] Built InfinitaryCombinatorics.PCF.FirstBlockCuts (1.5s)
+✔ [4309/4312] Built InfinitaryCombinatorics.PCF.FirstBlockTransfer (1.6s)
+✔ [4310/4312] Built InfinitaryCombinatorics.PCF (1.3s)
+✔ [4311/4312] Built InfinitaryCombinatorics (2.1s)
+Build completed successfully (4312 jobs).

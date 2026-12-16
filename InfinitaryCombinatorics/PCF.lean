@@ -591,6 +591,13 @@ import InfinitaryCombinatorics.PCF.HeightMonochrome
 import InfinitaryCombinatorics.PCF.PaletteSeparation
 import InfinitaryCombinatorics.PCF.PaletteCrossings
 import InfinitaryCombinatorics.PCF.HeightPaletteTransfer
+import InfinitaryCombinatorics.PCF.FirstBlockScreen
+import InfinitaryCombinatorics.PCF.FirstBlockLadder
+import InfinitaryCombinatorics.PCF.FirstBlockFloor
+import InfinitaryCombinatorics.PCF.FirstBlockEUB
+import InfinitaryCombinatorics.PCF.FirstBlockProfile
+import InfinitaryCombinatorics.PCF.FirstBlockCuts
+import InfinitaryCombinatorics.PCF.FirstBlockTransfer
 import InfinitaryCombinatorics.PCF.ClubDefectSquare
 import InfinitaryCombinatorics.PCF.TerminalPanel
 import InfinitaryCombinatorics.PCF.TerminalFlatten
