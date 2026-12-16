@@ -3864,6 +3864,34 @@ example (h : PeakGeneratorGrid k μ G H p)
 
 end SameLawPeakExamples
 
+section PeakBoundaryExamples
+open PCF PcfProject
+universe w
+variable {δ μ τ : Cardinal.{w}} {k : Point δ → Cardinal.{w}}
+  {G : Cardinal.{w} → Set (Point δ × ℕ)}
+  {H C : Set (Point δ)} {p : ℕ → ℕ} {R : Set (Point δ × ℕ)}
+  {t : Point δ}
+
+example (h : PeakGeneratorGrid k μ G H p)
+    (hk : ∀ j, ℵ₀ ≤ k j) (hp : ∀ j, #(Point δ) < k j)
+    (hw : ∀ j, pseudopower (omegaStep (k j)) = Order.succ (omegaStep (k j)))
+    (hr : ∀ q ∈ R, q.1 ∈ H) :
+    (∀ a, OnSupport (peakTable k p) (peakTail R a) τ) ↔
+      ∀ a, OnSupport (horizontalRow k 0) (peakProjection R a) τ :=
+  h.boundary hk hp hw hr
+
+example (hs : PeakSeparation k G C H p t)
+    (h : PeakGeneratorGrid k μ G H p)
+    (hd : δ.IsRegular) (hk : ∀ j, ℵ₀ ≤ k j) (hp : ∀ j, #(Point δ) < k j)
+    (hw : ∀ j, pseudopower (omegaStep (k j)) = Order.succ (omegaStep (k j)))
+    (hg : StrictMono k) (hv : τ < μ)
+    (hr : ∀ q ∈ R, q.1 ∈ H ∩ (C ∩ Ioi t)) :
+    (∀ a, OnSupport (peakTable k p) (peakTail R a) τ) ↔
+      OnSupport (peakTable k p) R τ ∧ OnSupport (horizontalRow k 0) (C ∩ Ioi t) τ :=
+  hs.boundary_iff h hd hk hp hw hg hv hr
+
+end PeakBoundaryExamples
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w

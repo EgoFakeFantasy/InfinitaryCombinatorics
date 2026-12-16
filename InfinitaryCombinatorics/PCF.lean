@@ -400,6 +400,14 @@ import InfinitaryCombinatorics.PCF.PeakMarginalLaw
 import InfinitaryCombinatorics.PCF.PeakGraphLift
 import InfinitaryCombinatorics.PCF.PeakMixedSpectra
 import InfinitaryCombinatorics.PCF.PeakJointLaw
+import InfinitaryCombinatorics.PCF.PeakReadoutLimits
+import InfinitaryCombinatorics.PCF.PeakProjectionCompact
+import InfinitaryCombinatorics.PCF.PeakBoundarySupport
+import InfinitaryCombinatorics.PCF.PeakBoundaryLift
+import InfinitaryCombinatorics.PCF.PeakFixedColour
+import InfinitaryCombinatorics.PCF.PeakJointColour
+import InfinitaryCombinatorics.PCF.PeakVerticalSpectrum
+import InfinitaryCombinatorics.PCF.PeakLimitIdentity
 import InfinitaryCombinatorics.PCF.ClubDefectSquare
 import InfinitaryCombinatorics.PCF.TerminalPanel
 import InfinitaryCombinatorics.PCF.TerminalFlatten

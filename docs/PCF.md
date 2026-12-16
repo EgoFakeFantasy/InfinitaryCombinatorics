@@ -1935,6 +1935,13 @@ TowerAddresses.spectrum 和 bounded 表明：任取此 S 的子集，在其原�
 - `PeakGeneratorGrid.mixed_spectrum`、`rectangle_spectrum`：任意子关系的谱分解为各固定峰行在实际截面上的谱，以及同一终行律看见所有高度尾投影的部分。对高度共尾的矩形，后一项恰是原站子集的完整终行谱。
 - 仍限嵌套峰值网格；没有从原始前件无条件推出 2.7。
 
+### Sh:805 §2.7：峰值边界谱与真理想刚性
+
+- `JechSystem.readout_fubini`：用逐个生成元的判别在不更换内积定义域的情况下取同值的 Fubini 极限，不要求外指标集小于 τ。`readout_compact` 把递减支撑分别给出的同值律合成同一律。
+- 对任意峰网格子关系 R，`PeakGeneratorGrid.boundary` 给出：删去任意有界高度后仍在每个尾谱中的标签，恰好是原终行在各尾投影上的谱的交。这里先删高度再投影，不要求单个站自身高度无界。
+- 取既有分离界之后的共同原站，`PeakSeparation.readout_iff` 对任意合格真理想及 τ < μ 给出充要条件。若原律有读数，或者数值色 p(n) 在此律下最终恒定，或者高度发散；两种情况都由同一边缘律读出。`divergent_iff`、`boundary_iff` 用整个原站尾上的终行谱判定后一种情形。
+- 未证明任意给定有限行都在嵌套峰网格中；这不是原 2.7 的无条件证明。
+
 ## 尾序尺度
 
 [ScalePoints](../InfinitaryCombinatorics/PCF/ScalePoints.lean) 在同一 universe 内分开尺度长度 X、坐标 I 和正规基数族 a。这里的比较是最终逐点严格小于。尺度要求每个截面都被某项最终严格支配。通常取 I 为奇异基数 κ 的共尾度，X 为 κ⁺。定理逐一列出对这些参数用到的条件。
