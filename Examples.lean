@@ -3934,6 +3934,33 @@ example (h : ObservedEnvelope k μ G E S H d i τ p x)
 
 end ObserverEnvelopeExamples
 
+section PersistentObserverExamples
+open PCF PcfProject
+universe w
+variable {δ μ τ ν : Cardinal.{w}} {k : Point δ → Cardinal.{w}}
+  {G : Cardinal.{w} → Set (Point δ × ℕ)} {E S H Y M : Set (Point δ)}
+  {d n m : ℕ} {i t : Point δ} {U : PcfProject.Ideal (Point δ)}
+
+example (h : ObserverAtlas k μ G E S H d)
+    (hd : δ.IsRegular) (hu : ℵ₀ < δ)
+    (hk : ∀ j, ℵ₀ ≤ k j) (hp : ∀ j, #(Point δ) < k j)
+    (hg : StrictMono k) (hc : ContinuousBelow k)
+    (hn : d < n) (hm : m ∈ observedHeights k G E S n)
+    (hy : Y ⊆ observerCell k G E S H n m) (hY : IsCofinal Y) :
+    ObservedPeak k S Y n m :=
+  h.persistent hd hu hk hp hg hc hn hm hy hY
+
+example (h : ObserverCut k μ G E S H d t i τ)
+    (hk : ∀ j, ℵ₀ ≤ k j) (hp : ∀ j, #(Point δ) < k j)
+    (hn : d < n) (hm : m ∈ observedHeights k G E S n)
+    (hM : ∀ l ∈ M, GatesBelow k G H l) (hi : i ∈ M)
+    (hU : CutLaw (H ∩ M) i U)
+    (ht : HasTrueCofinality (frame (pairedRow k (fun _ => m)) U) (length ν)) :
+    CellMaximum k (observerCell k G E S H n m) n i ν :=
+  h.cell_maximum hk hp hn hm hM hi hU ht
+
+end PersistentObserverExamples
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w
