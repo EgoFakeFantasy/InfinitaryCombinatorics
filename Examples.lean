@@ -3892,6 +3892,28 @@ example (hs : PeakSeparation k G C H p t)
 
 end PeakBoundaryExamples
 
+section ObservedColumnExamples
+open PCF PcfProject
+universe w
+variable {δ μ : Cardinal.{w}} {k : Point δ → Cardinal.{w}}
+  {G : Cardinal.{w} → Set (Point δ × ℕ)} {S X L : Set (Point δ)} {d n : ℕ}
+
+example (h : ObservedColumn k μ G S X d n)
+    (hd : δ.IsRegular) (hu : ℵ₀ < δ)
+    (hk : ∀ j, ℵ₀ ≤ k j) (hp : ∀ j, #(Point δ) < k j)
+    (hg : StrictMono k) (hc : ContinuousBelow k) (hx : IsCofinal X) :
+    ∃ D, ObservedSchedule k S X D n :=
+  h.schedule hd hu hk hp hg hc hx
+
+example (h : ObservedColumn k μ G S X d n)
+    (hd : δ.IsRegular) (hu : ℵ₀ < δ)
+    (hk : ∀ j, ℵ₀ ≤ k j) (hp : ∀ j, #(Point δ) < k j)
+    (hg : StrictMono k) (hc : ContinuousBelow k) (he : IsClub L) :
+    ∃ t, ∀ j ∈ X, t < j → CapturedByPeak k G (S ∩ L) (observedPalette k S X n) n j :=
+  h.capture hd hu hk hp hg hc he
+
+end ObservedColumnExamples
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w
