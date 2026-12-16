@@ -639,6 +639,13 @@ import InfinitaryCombinatorics.PCF.PairedProjection
 import InfinitaryCombinatorics.PCF.PairedTcf
 import InfinitaryCombinatorics.PCF.ReaderSpectrum
 import InfinitaryCombinatorics.PCF.UniversalReaders
+import InfinitaryCombinatorics.PCF.CutNormalizer
+import InfinitaryCombinatorics.PCF.CutReps
+import InfinitaryCombinatorics.PCF.NormalizedSweep
+import InfinitaryCombinatorics.PCF.NormalizedAssembly
+import InfinitaryCombinatorics.PCF.OwnerThreshold
+import InfinitaryCombinatorics.PCF.ClipReadout
+import InfinitaryCombinatorics.PCF.AllSlotReaders
 import InfinitaryCombinatorics.PCF.ClubDefectSquare
 import InfinitaryCombinatorics.PCF.TerminalPanel
 import InfinitaryCombinatorics.PCF.TerminalFlatten
