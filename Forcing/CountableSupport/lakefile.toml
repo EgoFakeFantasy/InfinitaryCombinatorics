@@ -50,7 +50,8 @@ roots = ["SupportBound", "NamedStep", "RealTrace", "Reading", "CountableSupport"
   "MillerOmegaTwoExact",
   "MadLower", "MadUpper", "MathiasMad", "MathiasMadForced",
   "MadPositive", "MadDiagonal", "MadChoice", "MadTightCH", "MadIndexed", "MadTraceOptions", "MadRequests", "MadTrace", "MadPreservation", "MillerMad", "MillerMadPreservation", "MillerMadValues",
-  "MadIdealRows", "MadIdealTrace", "MillerTightMad", "MillerTightMadForced", "MadSharedTheory"]
+  "MadIdealRows", "MadIdealTrace", "MillerTightMad", "MillerTightMadForced", "MadSharedTheory",
+  "MadDominatingImage", "MathiasMadPrefix", "MathiasMadNames", "MathiasMadAny", "MadNamedMinimum", "MadCommonGround"]
 
 [[require]]
 name = "YesMetaZFC"

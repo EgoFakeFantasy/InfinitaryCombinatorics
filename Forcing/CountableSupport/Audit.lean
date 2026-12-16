@@ -40,6 +40,7 @@ import TracePreservation
 import TraceSuccessor
 import MillerOmegaTwoExact
 import MathiasMadForced
+import MadCommonGround
 import MillerMadValues
 import MadSharedTheory
 import Lean
@@ -151,6 +152,17 @@ open InfinitaryCombinatorics.CountableSupport
 #print axioms Values.mathias_mad_consistency
 #print axioms Values.read_mathias_history
 #print axioms Values.derives_mathiasMadForced
+#print axioms Mad.overlap_graph
+#print axioms Mad.escaping_range
+#print axioms Mad.image_overlap
+#print axioms Mad.loses_of_dominating
+#print axioms Mathias.dominates_after
+#print axioms Mathias.destroys_prefix_mad
+#print axioms Values.derives_mathiasBreaksPrefix
+#print axioms Values.derives_mathiasBreaksOld
+#print axioms Values.chosen_cap
+#print axioms Values.forced_minimum
+#print axioms Values.derives_commonMad
 #print axioms Mad.finite_cut
 #print axioms Mad.escape_tail
 #print axioms Mad.maximal_of_one_hit
