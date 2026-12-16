@@ -5167,6 +5167,34 @@ example (h : CutRowData k μ G C) (hd : δ.IsRegular)
 
 end TopReturnAlternativesExamples
 
+section CutColorReturnExamples
+open PCF PcfProject Set Cardinal
+universe w
+variable {δ μ : Cardinal.{w}} {k : Point δ → Cardinal.{w}}
+  {G : Cardinal.{w} → Set (Point δ × ℕ)} {C E : Set (Point δ)}
+  {P : Point δ → Set (PcfProject.Ideal (Point δ))}
+  {J V : PcfProject.Ideal (Point δ)} {d a : ℕ}
+
+example (h : CutRowData k μ G C) (q : TracePlateau k μ G E d)
+    (hd : δ.IsRegular) (ha : d ≤ a) (hp : 0 < a) (T : Set (Point δ)) :
+    clubSites (HighContact k E a) T = panelGap k E a T :=
+  h.contact_gap q hd ha hp T
+
+example (h : CutRowData k μ G C) (q : TracePlateau k μ G E d)
+    (hd : δ.IsRegular) (ha : d ≤ a) (hp : 0 < a)
+    (w : ClubPressure E (HighContact k E a))
+    (hj : J.IsUltrafilterDual) (hv : V.IsUltrafilterDual) :
+    (∃ K : PcfProject.Ideal (CutFiber (HighContact k E a)), K.IsUltrafilterDual ∧
+      K.pushforward CutFiber.site = J ∧ K.fubini CutFiber.law = V) ↔
+      ∀ T : Set (Point δ), V.Eventually T → J.Eventually (panelGap k E a T) :=
+  h.joint_gap_ultra_iff q hd ha hp w hj hv
+
+example (h : ∀ x : CutFiber P, x.law.IsUltrafilterDual)
+    (hd : δ.IsRegular) (hu : ℵ₀ < δ) :
+    CutSelfReturn P hd hu ↔ CutColorEdge P := cutSelfReturn_iff h hd hu
+
+end CutColorReturnExamples
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w
