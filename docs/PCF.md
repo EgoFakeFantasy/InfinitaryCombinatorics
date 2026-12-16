@@ -2058,6 +2058,12 @@ TowerAddresses.spectrum 和 bounded 表明：任取此 S 的子集，在其原�
 - `switchedRows.descend` 允许每行独立挑选反例超滤。固定自由外律时，这些选择都保留原 c(n+1)，故真合成值不变。由此对任意 ρ<σ，充分晚的每行在原梯最终避开 Gρ；同时无界多高度在原梯最终进入 Gσ。
 - `ThresholdStage` 因而对任意预给延拓真理想 K 给出双壁、整矩形真尺度、或单壁；`ThresholdResponse` 保留任一预给 U 上的实际相邻跳跃。不再假设固定地址、块稳定、σ<μ 或窄间隙。仍未排除跳跃或证明原 ω+1 club。引文：[Sh:805, 2.7](https://shelah.logic.at/files/199386/805.pdf#page=10)；复用 #450、`heightFr` 与 `fubini_tcf`。
 
+### Sh:805 2.7：共同阈值在原地址的回返
+
+- `FiniteRowClub.stationary_arrival` 保留 #451 原梯与任意站理想上的三分，并给出无界高度集 Z。任意无界 Y⊆Z 保留模有限真读 σ 和逐项上界。若 Y 上有无界多个实值小于 μ，必有单一 ω 块内回返，或原序列更晚的可数共尾切点 q 回返；否则 Y 上最终 μ<c(n+1)≤σ。后一项没有被默认排掉。
+- `ReceiverReentry` 在第二项给 ω²(k_t)≤k_q<σ≤pp(k_q)，有真实可数表示，原固定行地址在 q 以下共尾。q 是原站而非指定 club 的点。若 σ≤ω²(k_t)，则在整个 Z 尾部都回到同一个 ω 块，σ 正是该块的终标，不要求地址相同。
+- 引文：[Sh:805, 2.7](https://shelah.logic.at/files/199386/805.pdf#page=10)；使用 `SmallOn.countable_limit`、原严格单调连续序列及逐站垂直 pp。未证明整个高度轴稳定，未给 σ=c(0)，也未证明 ω+1 club。
+
 ## 尾序尺度
 
 [ScalePoints](../InfinitaryCombinatorics/PCF/ScalePoints.lean) 在同一 universe 内分开尺度长度 X、坐标 I 和正规基数族 a。这里的比较是最终逐点严格小于。尺度要求每个截面都被某项最终严格支配。通常取 I 为奇异基数 κ 的共尾度，X 为 κ⁺。定理逐一列出对这些参数用到的条件。
