@@ -544,6 +544,15 @@ import InfinitaryCombinatorics.PCF.ScaleCutOmission
 import InfinitaryCombinatorics.PCF.GapAnchor
 import InfinitaryCombinatorics.PCF.GapCutOmission
 import InfinitaryCombinatorics.PCF.FirstGapRigidity
+import InfinitaryCombinatorics.PCF.SlopeIdeal
+import InfinitaryCombinatorics.PCF.SlopeGraph
+import InfinitaryCombinatorics.PCF.SlopeSite
+import InfinitaryCombinatorics.PCF.SlopeEscape
+import InfinitaryCombinatorics.PCF.SlopeFrontier
+import InfinitaryCombinatorics.PCF.SlopeBasis
+import InfinitaryCombinatorics.PCF.SlopeSeparation
+import InfinitaryCombinatorics.PCF.GapSlopes
+import InfinitaryCombinatorics.PCF.SlopeTransfer
 import InfinitaryCombinatorics.PCF.ClubDefectSquare
 import InfinitaryCombinatorics.PCF.TerminalPanel
 import InfinitaryCombinatorics.PCF.TerminalFlatten
