@@ -1,4 +1,4 @@
-ℹ [3665/4417] Replayed Formalizations.A1.Check
+ℹ [3665/4418] Replayed Formalizations.A1.Check
 info: Formalizations/A1/Check.lean:91:0: 'InfinitaryCombinatorics.Formalizations.A1.cantorPair_closedForm' depends on axioms: [propext, Quot.sound]
 info: Formalizations/A1/Check.lean:92:0: 'InfinitaryCombinatorics.Formalizations.A1.countable_convex_partition' depends on axioms: [propext,
  Classical.choice,
@@ -19,13 +19,14 @@ info: Formalizations/A1/Check.lean:97:0: 'InfinitaryCombinatorics.Formalizations
 info: Formalizations/A1/Check.lean:98:0: 'InfinitaryCombinatorics.Formalizations.A1.KA_implies_KAomegaOne' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-✔ [4451/4460] Built InfinitaryCombinatorics.PCF.SplitOwnerExtension (1.8s)
-✔ [4452/4460] Built InfinitaryCombinatorics.PCF.StrictOwnerGaps (1.6s)
-✔ [4453/4460] Built InfinitaryCombinatorics.PCF.OrderedGapLaw (1.5s)
-✔ [4454/4460] Built InfinitaryCombinatorics.PCF.GapGeneratorOrder (1.5s)
-✔ [4455/4460] Built InfinitaryCombinatorics.PCF.GapOwnerTransfer (1.5s)
-✔ [4456/4460] Built InfinitaryCombinatorics.PCF.OwnerHeightRead (1.7s)
-✔ [4457/4460] Built InfinitaryCombinatorics.PCF.OrderedAnchor (1.5s)
-✔ [4458/4460] Built InfinitaryCombinatorics.PCF (1.3s)
-✔ [4459/4460] Built InfinitaryCombinatorics (4.3s)
-Build completed successfully (4460 jobs).
+✔ [4458/4468] Built InfinitaryCombinatorics.PCF.GapReadings (2.1s)
+✔ [4459/4468] Built InfinitaryCombinatorics.PCF.RelayAddresses (2.5s)
+✔ [4460/4468] Built InfinitaryCombinatorics.PCF.ClosedGapOwners (1.7s)
+✔ [4461/4468] Built InfinitaryCombinatorics.PCF.RelayProducts (1.7s)
+✔ [4462/4468] Built InfinitaryCombinatorics.PCF.InterleavedSites (1.5s)
+✔ [4463/4468] Built InfinitaryCombinatorics.PCF.InterleavedReadings (1.4s)
+✔ [4464/4468] Built InfinitaryCombinatorics.PCF.InterleavedReturn (1.8s)
+✔ [4465/4468] Built InfinitaryCombinatorics.PCF.StationaryRelay (1.5s)
+✔ [4466/4468] Built InfinitaryCombinatorics.PCF (1.3s)
+✔ [4467/4468] Built InfinitaryCombinatorics (5.4s)
+Build completed successfully (4468 jobs).
