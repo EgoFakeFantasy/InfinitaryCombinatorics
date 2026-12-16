@@ -44,7 +44,7 @@ theorem basis_countable_iff :
 /-- Select one block avoiding each member of a countable basis. -/
 theorem finSelective_of_countable (h : J.dual.IsCountablyGenerated) : J.FinSelective := by
   obtain ⟨E,ct,hb⟩ := basis_countable_iff.mp h
-  obtain ⟨b,m,_⟩ := hb.2 _ J.empty_small
+  obtain ⟨b,m,_⟩ := hb.2 ∅ J.empty_small
   obtain ⟨u,e⟩ := ct.exists_eq_range ⟨b,m⟩
   intro X hx
   choose t ht hd using fun i => (hx i).2 (u i) (hb.1 _ (e.symm ▸ mem_range_self i))

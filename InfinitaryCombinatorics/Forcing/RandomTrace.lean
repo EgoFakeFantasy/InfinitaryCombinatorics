@@ -29,7 +29,7 @@ def trace : SetIdeal Word where
     intro W U h l
     apply measure_mono_null _ (measure_union_null h l)
     intro x hx
-    by_cases a : x ∈ Sacks.visits W
+    by_cases a : x ∈ Sacks.visits {t | W t}
     · exact Or.inl a
     change ¬ ∀ m : ℕ, ∃ n ≥ m, W (PiNat.res x n) at a
     push Not at a

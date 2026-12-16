@@ -118,7 +118,7 @@ theorem ss_step (h : pseudoIntersectionNumber = 𝔠) (X : ℕ → Set ℕ)
         inf.mono fun _ hm => ⟨sub hm,subset_sUnion_of_mem hm⟩⟩⟩
   obtain ⟨b,mem⟩ := hb.1.nonempty
   refine ⟨b,by rw [insert_eq_of_mem mem];exact hb.2,fun _ ext test => ?_⟩
-  exact (old ⟨test.1, fun _ hs => test.2 _ (ideal_grow ((subset_insert _ _).trans ext) hs)⟩).elim
+  exact (old ⟨test.1, fun b hs => test.2 b (ideal_grow ((subset_insert _ _).trans ext) hs)⟩).elim
 
 /-- Proposition 45 for infinite AD families, with prescribed initial
 family, size and complete separability of the same output. -/

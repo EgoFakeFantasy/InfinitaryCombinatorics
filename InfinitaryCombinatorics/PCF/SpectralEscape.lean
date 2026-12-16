@@ -87,13 +87,13 @@ theorem SpectralLeak.two_cuts (h : SpectralLeak a b B y)
       ∀ T, Generates a τ T → U.Eventually fun i => OnSupport a T (b (q i)) := by
   classical
   obtain ⟨U,q,hu,ht,hq,he⟩ := h
-  have sm (x : I) : U.Small (B (q x))ᶜ := by
+  have sm (x : I) : U.Small (· ∉ B (q x)) := by
     by_contra hn
     exact hs _ _ (hq x).2 ⟨U,hu,hn,ht⟩
   have hf (ρ) : U.Small (fun i => a i = ρ) := by
     by_contra hn
     have hv : ρ = b y := by
-      obtain ⟨hk,hc⟩ := restrict_tcf hr hu.isProper (hw y).1 ht
+      obtain ⟨hk,hc⟩ := restrict_tcf hr hu.isProper (hw y).1 ht (S := {i | a i = ρ})
         ((hu.small_or_compl_small _).resolve_left hn)
       let F := {i | a i = ρ}
       have hf : F.Nonempty := by

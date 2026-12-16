@@ -60,7 +60,7 @@ theorem tree_of_small (h : R0.Splitting S) (sm : #S < boundingNumber) :
   classical
   intro p
   by_contra! fail
-  have ex (a : S) : ∃ v, p.Small (· ∈ side a.val v) := by
+  have ex (a : S) : ∃ v, p.Small (side a.val v) := by
     obtain ⟨v,hv⟩ := fail a.val a.property
     exact ⟨v,Chart.not_can_iff.mp hv⟩
   choose v hv using ex
