@@ -2124,6 +2124,12 @@ TowerAddresses.spectrum 和 bounded 表明：任取此 S 的子集，在其原�
 
 `stationCylinder` 不限制高度，等价于原第一投影条件。对超滤分有限外站宽与逃离一切外站界两类；前者提升固定真尺度，后者用 #461 读逃逸门上的真低积、逐生成元用原 pp 读高积。再以每个延拓上的进展性回传非超真理想。没有假定 P 可分解；不在第一投影守卫以外断言任何同秩，更不声称已闭无条件 2.7。
 
+### Sh:805 2.7：保留原第一投影守卫，逐阈值比较理想并移送整套生成元
+
+`LowCutAssembly.joint_thresholds` 给所有 τ 上的 J<τ(高) ∨ Cylinder(W) = J<τ(低) ∨ Cylinder(W)，W 为原 K 与内梯律的压平。`cylinder_guard_small` 把任一小集的例外落实成一片 W-小站集，整列槽位一同去掉。对任何合格超滤，只用它自己大集上的进展性；用进展替代表的生成元与相等域相交，回到对全部超滤测试的原绝对阈值。`guarded_threshold_eq_iff` 还给出反向刻画。
+
+`LowCutAssembly.joint_system` 实际选出高表 Jech 生成元，同时生成低表的全部带守卫阈值。若另有独立绝对生成元，`joint_generators` 使两者对称差在去掉同一个小站集后落入两张表的原低理想。这里不能丢掉守卫，不声称所有阈值共用一个小站集，也未证明无条件 2.7。
+
 ## 尾序尺度
 
 [ScalePoints](../InfinitaryCombinatorics/PCF/ScalePoints.lean) 在同一 universe 内分开尺度长度 X、坐标 I 和正规基数族 a。这里的比较是最终逐点严格小于。尺度要求每个截面都被某项最终严格支配。通常取 I 为奇异基数 κ 的共尾度，X 为 κ⁺。定理逐一列出对这些参数用到的条件。
