@@ -365,7 +365,8 @@ theorem MarginInput.stationary (h : MarginInput T A B x) (hd : δ.IsRegular)
   letI := point_nonempty hd
   letI := Cardinal.noMaxOrder hd.aleph0_le
   obtain ⟨D,hD,hc⟩ := h.recurrent hd hu
-  exact PcfProject.stationary_mono (fun i hi => ⟨hi.1,hc i hi⟩)
+  refine PcfProject.stationary_mono ?_
     (stationary_inter_isClub (cof_ord_toType_ne_aleph0_of_isRegular_of_aleph0_lt hd hu) ht hD)
+  exact fun i hi => ⟨hi.1,hc i hi⟩
 
 end InfinitaryCombinatorics.PCF

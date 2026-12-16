@@ -90,7 +90,8 @@ theorem SeparatedRanks.read_progressive (sep : SeparatedRanks b)
     refine ⟨p,?_⟩
     have low := below_mono a (Order.succ_le_of_lt (show δ < b x from h)) _
       (first_fiber hr hp hd rfl).small
-    have eq := (below_image_iff j hr ps _).mpr k
+    have eq := (below_image_iff (τ := d ⟨x,h⟩) j hr ps
+      {i | e ⟨x,h⟩ p i ≠ c i ∧ i ∈ f ⟨x,h⟩}).mpr k
     apply (belowIdeal a _).subset_small ((belowIdeal a _).union_small low eq)
     rintro i ⟨bad,hit⟩
     by_cases m : i ∈ S

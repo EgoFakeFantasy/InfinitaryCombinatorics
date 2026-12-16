@@ -348,9 +348,9 @@ theorem TerminalColumnPair.actual_disjoint (z : TerminalColumnPair k μ G E T D 
   obtain ⟨_,x⟩ := z.left_read
   obtain ⟨_,y⟩ := z.right_read
   exact z.disjoint h he hl
-    (((x.actual_spectrum z.left h (fun _ hj => ⟨hj.1,(z.limits hj.2).1⟩)).mp ht).mono
+    (((x.actual_spectrum (S := E ∩ D) z.left h (fun _ hj => ⟨hj.1,(z.limits hj.2).1⟩)).mp ht).mono
       inter_subset_right)
-    (((y.actual_spectrum z.right h (fun _ hj => ⟨hj.1,(z.limits hj.2).2⟩)).mp hu).mono
+    (((y.actual_spectrum (S := T ∩ D) z.right h (fun _ hj => ⟨hj.1,(z.limits hj.2).2⟩)).mp hu).mono
       inter_subset_right)
 
 end InfinitaryCombinatorics.PCF

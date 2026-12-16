@@ -209,7 +209,7 @@ theorem RectangleFloor.le_receiver (q : RectangleFloor k K ρ (c 0))
     exact q.proper.not_eventually_false
       (K.eventually_mono (K.eventually_and hn (hb' (b+n) (by omega)))
         fun _ hh => hh.1 _ (by omega : n < b+n+1) hh.2)
-  obtain ⟨W,hw,hl,hh⟩ := (SetIdeal.positive_iff_ultra _ _).mp hn
+  obtain ⟨W,hw,hl,hh⟩ := (SetIdeal.positive_iff_ultra (rowRectangle K) (G (horizontalRow k 0 t))).mp hn
   obtain ⟨ξ,_,ht⟩ := ultra_tcf_indexed (rowArray_regular h.aleph) hw
   exact (q.minimum.2 (show ξ ∈ rectangleValues k K from ⟨W,hw,hl,ht⟩)).trans
     (h.system.tcf_le_of_mem hw ht hh)

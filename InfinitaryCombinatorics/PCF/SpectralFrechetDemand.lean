@@ -67,7 +67,8 @@ theorem FrechetOrigin.demand (h : FrechetOrigin a μ ν)
   obtain ⟨ρ,l,p⟩ := exit F fun i hi => by
     simp only [F,dif_pos hi]
     exact ⟨us _,seen _⟩
-  obtain ⟨i,⟨m,t⟩,rfl⟩ := frechet_axis_raw hr reg tc (fun _ q => q.1) p l.ne
+  obtain ⟨i,⟨m,t⟩,rfl⟩ := frechet_axis_raw
+    (S := {i ∈ range f | OnSupport a (F i) ρ}) hr reg tc (fun _ q => q.1) p l.ne
   simp only [F,dif_pos m] at t
   exact off ⟨i,m⟩ t
 

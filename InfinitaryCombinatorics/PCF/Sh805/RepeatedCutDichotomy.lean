@@ -619,7 +619,8 @@ theorem FiniteRowClub.reflected_tower (hf : FiniteRowClub k μ)
     have hw' := hb'.active j (ha hj)
     exact hw'.cut.lower hc hg hj' (hc.singular hg hj' hu (hk j))
       (fun l => rowArray_regular h0 (l,0)) (base_lt_horizontalRow k 0) hw'.value
-  · exact stationary_mono (fun _ hj => ⟨hj.2,hj.1.2⟩) (stationary_inter_isClub hcf hst hT)
+  · refine stationary_mono ?_ (stationary_inter_isClub hcf hst hT)
+    exact fun _ hj => ⟨hj.2,hj.1.2⟩
   intro j hj hn
   have hw' := hb'.active j (ha hj)
   exact (hsharp j _ _ hw'.cut ⟨hw'.below,hn,hw'.value⟩).1

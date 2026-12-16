@@ -439,8 +439,9 @@ theorem RecurrentPrefixTower.peak_rectangle (h : RecurrentPrefixTower k μ G E Q
   let H := S ∩ L ∩ F
   have hHA : H ⊆ A := inter_subset_left.trans (hl.sub.trans hS)
   refine ⟨H,hHA,p,hF,?_,?_⟩
-  · exact stationary_mono (fun _ hj => ⟨hj.2,hj.1.2⟩) (stationary_inter_isClub hcf h.missed
+  · refine stationary_mono ?_ (stationary_inter_isClub hcf h.missed
       (strictLimitPoints_isClub hcf (stationary_isCofinal hF.stationary)))
+    exact fun _ hj => ⟨hj.2,hj.1.2⟩
   intro i hi
   have hi' := strictLimitPoints_subset_of_dirSupClosed h.club.dirSupClosed
     (strictLimitPoints_mono (hHA.trans ha.sub) hi)

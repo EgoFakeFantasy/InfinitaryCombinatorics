@@ -189,8 +189,8 @@ theorem FiniteRowClub.square_local_failure (hf : FiniteRowClub k μ)
   have h : CutRowData k μ B C := ⟨hm,hu,hk,hb,hg,hc,hw,hpure,hB⟩
   obtain ⟨E,hED,_,_,hs⟩ := hf.countable_square_alternative hm hd hu hk hb hg hc he hw hbad hD
   rcases hs with hs|hs
-  · exact False.elim (hlo (stationary_mono (fun _ h' =>
-      SquareTall.monotone h'.1 (hED.trans hDC)) hs))
+  · refine False.elim (hlo (stationary_mono ?_ hs))
+    exact fun _ h' => SquareTall.monotone h'.1 (hED.trans hDC)
   obtain ⟨A,hA,ha⟩ := (not_stationary_iff_exists_club_avoids _).mp hlo
   apply PcfProject.stationary_mono _ (stationary_inter_isClub
     (cof_ord_toType_ne_aleph0_of_isRegular_of_aleph0_lt hd hu) hs hA)

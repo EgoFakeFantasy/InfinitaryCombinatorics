@@ -244,7 +244,8 @@ theorem SelfRowCap.lift_height (h : SelfRowCap k μ G S d)
   obtain ⟨U,hU⟩ := prefix_cut_exists hl
   obtain ⟨τ,_,ht⟩ := ultra_tcf_indexed (a := pairedRow k (fun _ => m))
     (fun j => finStep_regular (hk j) m) hU.ultra
-  obtain ⟨r,hr,_,hv⟩ := h.propagate hk hp hg hc hi hn hm (fun _ hj => hj.1)
+  obtain ⟨r,hr,_,hv⟩ := h.propagate (A := {j ∈ S | TailRowLevel k S j n m})
+    hk hp hg hc hi hn hm (fun _ hj => hj.1)
     (fun _ hj => hj.2) hU ht
   exact ⟨r,hr,hv⟩
 

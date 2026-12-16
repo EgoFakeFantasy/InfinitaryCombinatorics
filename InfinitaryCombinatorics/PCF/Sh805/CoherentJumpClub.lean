@@ -605,7 +605,8 @@ theorem StationaryPackets.club_system (h : StationaryPackets k B E S p q ε)
       (hu'.trans_le hi.2.1) hχ hμ hx
   refine ⟨D,inter_subset_left,hD,hv,?_⟩
   have hstat : PcfProject.Stationary (E ∩ Ioi ε) :=
-    stationary_mono (fun _ hj => ⟨h.sub 0 hj.1,hu'.trans_le hj.2⟩)
+    stationary_mono (show S 0 ∩ Ici u ⊆ E ∩ Ioi ε from
+      fun _ hj => ⟨h.sub 0 hj.1,hu'.trans_le hj.2⟩)
       (stationary_inter_isClub hcf (h.stationary 0) (PcfProject.isClub_Ici u))
   refine stationary_mono ?_ (stationary_inter_isClub hcf
     (hf.stationary_terminal_jumps hm hd hu hk hb hg hc he hw hstat hbad) hD)

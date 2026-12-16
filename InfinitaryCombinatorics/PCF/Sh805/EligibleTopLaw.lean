@@ -85,7 +85,8 @@ theorem ObserverAtlas.cell_saturation (h : ObserverAtlas k μ G E S H d)
   constructor
   · intro hy
     exact h.lift_support hd hu hk hp hn hm
-      (h.persistent hd hu hk hp hg hc hn hm (fun _ hj => hj.1) hy) (fun _ hj => hj.2)
+      (h.persistent (Y := {j ∈ observerCell k G E S H n m | (j,n+1) ∈ G ν})
+        hd hu hk hp hg hc hn hm (fun _ hj => hj.1) hy) (fun _ hj => hj.2)
   intro he t
   obtain ⟨j,hj,ht⟩ := h.cell_cofinal hd hu hk hp hn hm t
   obtain ⟨l,hl,_,hgate⟩ := hj.2.1

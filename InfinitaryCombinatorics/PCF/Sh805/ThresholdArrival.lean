@@ -79,7 +79,7 @@ theorem ReachableHeights.small (r : ReachableHeights c σ Z)
     obtain ⟨n,⟨hn,hl'⟩,hm⟩ := hl (max m b)
     exact ⟨n,⟨hn,lt_min hl' ((r.cap n hn).lt_of_ne (hb n (le_of_max_le_right hm) hl'))⟩,
       le_of_max_le_left hm⟩
-  have hr := r.restrict p h (fun _ hn => hn.1) hc
+  have hr := r.restrict (Y := T) p h (fun _ hn => hn.1) hc
   obtain ⟨D,hd,he⟩ := exists_ultrafilterDual_ideal_extending _ (heightFr_proper.{u} hc)
   obtain ⟨ν,_,ht⟩ := ultra_tcf_indexed (p.late_regular h) hd
   have heq : ν = σ := HeightHit.eq_of_trace ⟨D,hd,he,ht⟩ hr.spectrum
