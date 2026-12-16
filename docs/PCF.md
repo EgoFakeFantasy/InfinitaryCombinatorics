@@ -2273,6 +2273,25 @@ TowerAddresses.spectrum 和 bounded 表明：任取此 S 的子集，在其原�
 
 文献：[Gitik–Schindler–Shelah, Sh:805, Theorem 2.7](https://shelah.logic.at/files/199386/805.pdf#page=10)。
 
+### Sh:805 2.7：全局有限回返与无有限回返时的真共尾度
+
+沿 `ClubReservoir` 的原驻集 E、原光滑闭生成元 G，写 Θμ=μ 的第 ω+1 个后继。
+`CutRowData.cofinal_graph_test` 对同一共尾真滤律 V 给出有限回返的充要条件：
+终行真值为 μ 的第 r+1 个后继，当且仅当每个给定的逐站下界都允许一张高于它的正有限行图在 V 上真读同值。
+证明用一个正帽和全部较低有限后继的负帽；不能把逐站下界随意换成常数。
+
+`FiniteRowClub.top_return_alternatives` 在原失败假设下抽取可数共尾站上的驻集 E。若 NS|E 某超滤延拓把终行读入有限后继带，
+就在某个驻子集上实现同一有限标签，且所有充分高的正有限行与终行同时满足这组帽测试。
+这里只选驻子集，并不宣称它属于原超滤。
+否则 `AboveGlobalOmega.terminal_hat` 用正规高度上界逐个排除驻反例块，得 NS|E 几乎处处进入 Θμ 帽。
+于是终行在 NS|E 上真读 Θμ；`AboveGlobalOmega.exact_spectrum` 对任意依赖整对（切点，内律）的高度选择，
+把整个地址谱精确算为实际固定高度命中的有限码，外加且仅当码无界时的 Θμ。
+
+后一分支中，一次选取可数个不交驻块、原站图、整对高度表和提升超滤列，使任一延拓余有限律的真滤律下，
+终行、原站图、实际地址投影、所选有限码列都真读 Θμ（`SlotRealization.simultaneous`）。
+未预设 pp(μ 的第 ω 个后继) 最小。以上只控制全局顶带，未排除 μ 以下原终行的非法标签。
+来源：[Sh:805，Theorem 2.7](https://shelah.logic.at/files/199386/805.pdf#page=10) 的原问题；这里是必要条件分析，不是无条件定理。
+
 ## 尾序尺度
 
 [ScalePoints](../InfinitaryCombinatorics/PCF/ScalePoints.lean) 在同一 universe 内分开尺度长度 X、坐标 I 和正规基数族 a。这里的比较是最终逐点严格小于。尺度要求每个截面都被某项最终严格支配。通常取 I 为奇异基数 κ 的共尾度，X 为 κ⁺。定理逐一列出对这些参数用到的条件。

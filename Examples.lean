@@ -5132,6 +5132,41 @@ example (q : AddressTable k μ D p) (hD : IsClub D) (w : ClubReservoir E P)
 
 end AddressLawSpectrumExamples
 
+section TopReturnAlternativesExamples
+open PCF PcfProject Set Cardinal
+universe w
+variable {δ μ τ : Cardinal.{w}} {k : Point δ → Cardinal.{w}}
+  {G : Cardinal.{w} → Set (Point δ × ℕ)} {C E D : Set (Point δ)}
+  {P : Point δ → Set (PcfProject.Ideal (Point δ))}
+  {p : CutFiber P → ℕ → AddressBook δ} {d : ℕ}
+
+example (h : CutRowData k μ G C) (V : PcfProject.Ideal (Point δ))
+    (hv : V.IsProper) (hc : ∀ ξ < μ, V.Eventually fun j => ξ < k j) (r : ℕ) :
+    HasTrueCofinality (frame (horizontalRow k 0) V) (length (finStep μ (r+1))) ↔
+      ∀ b : Point δ → ℕ, ∃ g : Point δ → ℕ, (V.Eventually fun j => b j ≤ g j) ∧
+        HasTrueCofinality (frame (pairedRow k g) V) (length (finStep μ (r+1))) :=
+  h.cofinal_graph_test hv hc r
+
+example (h : CutRowData k μ G C) (hd : δ.IsRegular)
+    (hc : ∀ ξ < μ, ∃ i, ξ < k i) (q : TracePlateau k μ G E d)
+    (p₀ : AboveGlobalOmega k μ E hd h.uncountable) :
+    HasTrueCofinality (frame (horizontalRow k 0) ((pointNS hd h.uncountable).localize E))
+      (length (Order.succ (omegaStep μ))) :=
+  p₀.total h hc q (global_trace_proper hd h.uncountable q.stationary) (fun _ hx => hx)
+
+example (h : CutRowData k μ G C) (hd : δ.IsRegular)
+    (hc : ∀ ξ < μ, ∃ i, ξ < k i) (q : TracePlateau k μ G E d)
+    (p₀ : AboveGlobalOmega k μ E hd h.uncountable) (w : ClubReservoir E P)
+    (t : AddressTable k μ D p) (hD : IsClub D) (m : CutFiber P → ℕ) :
+    let K₀ := cutFiberIdeal P hd h.uncountable
+    let A := hitHeights k μ K₀ m
+    τ ∈ ReadingSet (addressValue k μ) (K₀.pushforward fun x => p x (m x)) ↔
+      (∃ r ∈ A, topHeight μ r = τ) ∨
+      (τ = Order.succ (omegaStep μ) ∧ ∀ n : ℕ, ∃ r ∈ A, n ≤ r.down) :=
+  p₀.exact_spectrum h hc w q t hD m τ
+
+end TopReturnAlternativesExamples
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w
