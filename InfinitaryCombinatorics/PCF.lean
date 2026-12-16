@@ -700,6 +700,13 @@ import InfinitaryCombinatorics.PCF.CutSpineLength
 import InfinitaryCombinatorics.PCF.CutSpineAmbient
 import InfinitaryCombinatorics.PCF.CutSpineLanding
 import InfinitaryCombinatorics.PCF.ThreeScaleCuts
+import InfinitaryCombinatorics.PCF.CutLengthFloor
+import InfinitaryCombinatorics.PCF.CutProfileValue
+import InfinitaryCombinatorics.PCF.CutTrueProfile
+import InfinitaryCombinatorics.PCF.SplitLengthLimit
+import InfinitaryCombinatorics.PCF.SplitCutReadings
+import InfinitaryCombinatorics.PCF.SplitProfileLaws
+import InfinitaryCombinatorics.PCF.SplitTrueProfiles
 import InfinitaryCombinatorics.PCF.ClubDefectSquare
 import InfinitaryCombinatorics.PCF.TerminalPanel
 import InfinitaryCombinatorics.PCF.TerminalFlatten
