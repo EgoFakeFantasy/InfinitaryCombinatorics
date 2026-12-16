@@ -4269,6 +4269,30 @@ example (z : GapCutOmission k i t a e c) {U : PcfProject.Ideal (Point δ)}
   exact ⟨n,hn,r,hr,p.original⟩
 end FirstGapRigidityExamples
 
+section SlopeTransferExamples
+open PCF PcfProject Set Cardinal
+universe w
+variable {δ μ τ χ : Cardinal.{w}} {k : Point δ → Cardinal.{w}}
+  {i t : Point δ} {C S : Set (Point δ)} {U : PcfProject.Ideal (Point δ)}
+  {G : Cardinal.{w} → Set (Point δ × ℕ)} {a : ℕ}
+  {e : ℕ → Point δ} {c : ℕ → Cardinal.{w}}
+
+example (p : FirstGapLadder k μ S i t a e c) (h : CutRowData k μ G C)
+    (he : c 0 = horizontalRow k 0 t) (hb : horizontalRow k 0 t < μ)
+    (ht : k t ≤ omegaSquareStep (k i)) :
+    SeparatedSlopes k e a (c 0) (c 0) :=
+  p.endpoint_slopes h he hb ht
+
+example (p : FirstGapLadder k μ S i t a e c) (h : CutRowData k μ G C)
+    (z : SeparatedSlopes k e a τ χ)
+    (hu : U.IsUltrafilterDual) (hl : ((PcfProject.Ideal.finiteSet ℕ).pushforward e).Le U) :
+    ∃ D : ℕ → ℕ, StrictMono D ∧ ∀ g : Point δ → ℕ, HeightDiverges U g →
+      (U.Eventually fun j => D (g j) ≤ Function.invFun e j) →
+      HasTrueCofinality (frame (fun j => finStep (k j) (a+g j+1)) U) (length χ) := by
+  obtain ⟨D,hD,_,hf⟩ := z.graphs h p.increasing.injective
+  exact ⟨D,hD,fun g => (hf U hu hl g).2⟩
+end SlopeTransferExamples
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w
