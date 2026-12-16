@@ -445,6 +445,15 @@ import InfinitaryCombinatorics.PCF.ObserverTopAlternatives
 import InfinitaryCombinatorics.PCF.ObserverTailIdeal
 import InfinitaryCombinatorics.PCF.ObserverCommonProduct
 import InfinitaryCombinatorics.PCF.EligibleTopLaw
+import InfinitaryCombinatorics.PCF.NormalHeight
+import InfinitaryCombinatorics.PCF.NormalHeightLimit
+import InfinitaryCombinatorics.PCF.NormalBlocks
+import InfinitaryCombinatorics.PCF.StationaryHeight
+import InfinitaryCombinatorics.PCF.NormalInitialPath
+import InfinitaryCombinatorics.PCF.StationaryPath
+import InfinitaryCombinatorics.PCF.TowerTraceProduct
+import InfinitaryCombinatorics.PCF.TowerHeightBound
+import InfinitaryCombinatorics.PCF.TowerNonreflection
 import InfinitaryCombinatorics.PCF.ClubDefectSquare
 import InfinitaryCombinatorics.PCF.TerminalPanel
 import InfinitaryCombinatorics.PCF.TerminalFlatten
