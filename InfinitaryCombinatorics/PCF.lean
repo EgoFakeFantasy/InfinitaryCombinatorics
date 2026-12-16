@@ -646,6 +646,11 @@ import InfinitaryCombinatorics.PCF.NormalizedAssembly
 import InfinitaryCombinatorics.PCF.OwnerThreshold
 import InfinitaryCombinatorics.PCF.ClipReadout
 import InfinitaryCombinatorics.PCF.AllSlotReaders
+import InfinitaryCombinatorics.PCF.MixedCutTests
+import InfinitaryCombinatorics.PCF.MixedCappedTcf
+import InfinitaryCombinatorics.PCF.RaisedCutTable
+import InfinitaryCombinatorics.PCF.MixedCutSweep
+import InfinitaryCombinatorics.PCF.MixedLowCuts
 import InfinitaryCombinatorics.PCF.ClubDefectSquare
 import InfinitaryCombinatorics.PCF.TerminalPanel
 import InfinitaryCombinatorics.PCF.TerminalFlatten

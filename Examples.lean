@@ -4556,6 +4556,27 @@ example (z : LowCutAssembly k S i R e x v H q)
 
 end AllSlotReadersExamples
 
+section MixedLowCutsExamples
+open PCF PcfProject Set Cardinal
+universe w
+variable {δ μ : Cardinal.{w}} {k : Point δ → Cardinal.{w}}
+  {i : Point δ} {e : ℕ → Point δ} {S C : Set (Point δ)} {R : ℕ}
+  {G : Cardinal.{w} → Set (Point δ × ℕ)}
+  {y : ℕ → Point δ → Cardinal.{w}} {A : Point δ → ℕ}
+
+example (s : LowCutLayer k S i R e y A)
+    (hr : CutRowData k μ G C) {P : PcfProject.Ideal (Point δ × ℕ)} (hp : P.IsProper)
+    (he : ((PcfProject.Ideal.finiteSet ℕ).pushforward e).Le (P.pushforward Prod.fst))
+    (hw : HeightDiverges P Prod.snd) :
+    HasTrueCofinality (frame (fun z => clipCut y A z.2 z.1) P)
+      (length (horizontalRow k 0 i)) := by
+  refine s.mixed_read hr ?_ hp he hw
+  have hδ : #(Point δ) = δ := mk_ord_toType _
+  simp only [mk_prod,mk_nat,lift_uzero,lift_aleph0,hδ]
+  exact (mul_le_mul' le_rfl hr.uncountable.le).trans_eq (mul_eq_self hr.uncountable.le)
+
+end MixedLowCutsExamples
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w
