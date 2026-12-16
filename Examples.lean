@@ -5837,3 +5837,19 @@ example (h : ShelahStrong.{u}) {Y : Type u} {κ : Cardinal.{u}}
     CoverBound Y κ κ 2 (Order.succ #Y) :=
   h.ssh_single_block hκ hY
 end InfinitaryCombinatorics.PCF
+
+namespace InfinitaryCombinatorics.Forcing
+open Cardinal
+
+example : LaverProperty Laver.Algebra ∧ ¬ OmegaBounding Laver.Algebra :=
+  ⟨Laver.laver,Laver.not_bounding⟩
+
+example (ch : (𝔠 : Cardinal.{0}) = ℵ₁) :
+    BaireSlalomValues Laver.Algebra ℵ₁ ∧ SplittingValues Laver.Algebra ℵ₁ ∧
+    FamilyValues Laver.Algebra ℵ₁ := Laver.invariants_ch ch
+
+example {h : ℕ → ℕ} (grow : Localizer.Grows h) (ch : (𝔠 : Cardinal.{0}) = ℵ₁) :
+    ¬ LaverProperty (Localizer.Algebra h) ∧ FamilyValues (Localizer.Algebra h) ℵ₁ :=
+  ⟨Localizer.not_laver grow,(Localizer.invariants_ch grow ch).2.2⟩
+
+end InfinitaryCombinatorics.Forcing
