@@ -211,3 +211,9 @@ import InfinitaryCombinatorics.PCF.Sh805.ColumnFloors
 import InfinitaryCombinatorics.PCF.Sh805.ColumnMenus
 import InfinitaryCombinatorics.PCF.Sh805.MenuGaps
 import InfinitaryCombinatorics.PCF.Sh805.ColumnSpectra
+import InfinitaryCombinatorics.PCF.Sh805.RowFloors
+import InfinitaryCombinatorics.PCF.Sh805.ColourTests
+import InfinitaryCombinatorics.PCF.Sh805.AddressTables
+import InfinitaryCombinatorics.PCF.Sh805.AddressReversal
+import InfinitaryCombinatorics.PCF.Sh805.ReversalPackets
+import InfinitaryCombinatorics.PCF.Sh805.ReversalForks

@@ -1546,6 +1546,12 @@ cof([μ]^{≤θ}, ⊆)≤L。这里不将逐个小支撑的谱界误充为全体
 
 在后一分支，`TerminalColumnPair.strong` 允许在两侧各指定一个驻子迹及任意下界 N；进一步缩取两侧驻子迹后，可以取同一阈值 a ≥ N，得到对应的混合谱间隙与 `MenuApart`。这里的菜单包括终行和阈值后的所有正有限行，分离只断言 μ **以下**互不重叠。`TerminalColumnPair.disjoint` 还排除了共同 club 上两个实际列谱在 μ 以下的交点。这些分离结论本身不排除该分支。
 
+### 固定地址与同律反序
+
+在 `Sh805.AddressTables` 中，先固定每站的真实内律和所有行的实际读数地址，再对这张表取闭包 club。`DelayedReading` 比较同一尾律下原行的直接读数与沿实际地址推迟后的读数；组合律仅指所给定的 Fubini 和。
+
+`FiniteRowClub.fork_alternatives` 在终行结论失败下给出两种可能：实际切点律的边缘自返，或存在驻集 E、T，使每个驻子迹 S ⊆ T 都在驻集多个切点带有 `OriginalFork`。后一情形中，每个见证内部共用同一 U 和同一发散高度，且三个站点按 U 几乎处处严格递增；左右移动行都读到终值，中央行读数严格高于双 ω 阈值。逐点大小关系不是这些真共尾度的单调性证明，故这里没有排除该情形。
+
 ## 来源
 
 Exact 的树码大小估计、Trichotomy 的有向性论证和 Transfer 中的共尾序嵌入论证改编自上述固定版本的 CanonicalProduct、PcfGeneratorConstruction 和 PcfNoHoles。此处递归值、闭坐标、剖面、谱表示和理想归纳均使用本库的固定指标接口。
