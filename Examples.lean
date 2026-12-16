@@ -5864,3 +5864,38 @@ example (hf : FiniteRowClub k μ)
 
 end TerminalRowUsage
 end InfinitaryCombinatorics
+
+namespace InfinitaryCombinatorics
+section HighContactUsage
+open PCF PcfProject Set Cardinal
+universe w
+
+variable {δ μ : Cardinal.{w}} {k : Point δ → Cardinal.{w}}
+  {C S T : Set (Point δ)} {G : Cardinal.{w} → Set (Point δ × ℕ)}
+  {d a : ℕ}
+
+example (p : TracePlateau k μ G S d) (h : CutRowData k μ G C)
+    (hc : IsClub C) (hd : δ.IsRegular) (hf : FiniteRowClub k μ)
+    (he : ∀ ξ < μ, ∃ i, ξ < k i) (hbad : ¬ OmegaOneClub k μ) :
+    ∃ b ≥ d, PcfProject.Stationary {i | Order.cof (Iio i) = ℵ₀ ∧
+      ∃ U, CutLaw S i U ∧ ∃ τ, FullRowsOn k U i b τ} :=
+  p.countable_full_rows h hc hd hf he hbad
+
+example (v : ClubReservoir S (HighContact k S a)) (ht : T ⊆ S)
+    (hs : PcfProject.Stationary T) :
+    PcfProject.Stationary {i | ∃ U, U ∈ HighContact k S a i ∧ U.Eventually (· ∈ T)} :=
+  v.full T ht hs
+
+example (hf : FiniteRowClub k μ)
+    (hm : μ.IsSingular) (hd : δ.IsRegular) (hu : ℵ₀ < δ)
+    (hk : ∀ i, δ < k i) (hb : ∀ i, k i < μ)
+    (hg : StrictMono k) (hc : ContinuousBelow k)
+    (he : ∀ ξ < μ, ∃ i, ξ < k i)
+    (hw : ∀ i, pseudopower (omegaStep (k i)) = Order.succ (omegaStep (k i)))
+    (hbad : ¬ OmegaOneClub k μ) (hS : PcfProject.Stationary S) :
+    ∃ D E B c b, E ⊆ S ∧ CutRowData k μ B D ∧ TracePlateau k μ B E c ∧
+      c ≤ b ∧ ClubReservoir E (HighContact k E b) :=
+  hf.reservoir hm hd hu hk hb hg hc he hw hbad hS
+
+end HighContactUsage
+end InfinitaryCombinatorics

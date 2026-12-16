@@ -186,3 +186,11 @@ import InfinitaryCombinatorics.PCF.Sh805.RowLaws
 import InfinitaryCombinatorics.PCF.Sh805.TerminalJumps
 import InfinitaryCombinatorics.PCF.Sh805.RowAnchors
 import InfinitaryCombinatorics.PCF.Sh805.LateRows
+import InfinitaryCombinatorics.PCF.Sh805.LawThinning
+import InfinitaryCombinatorics.PCF.Sh805.CutWindows
+import InfinitaryCombinatorics.PCF.Sh805.NormalBounds
+import InfinitaryCombinatorics.PCF.Sh805.LocalRows
+import InfinitaryCombinatorics.PCF.Sh805.CountableRows
+import InfinitaryCombinatorics.PCF.Sh805.Receivers
+import InfinitaryCombinatorics.PCF.Sh805.MissingAnchors
+import InfinitaryCombinatorics.PCF.Sh805.Reservoirs
