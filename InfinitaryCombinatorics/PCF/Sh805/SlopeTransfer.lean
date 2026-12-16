@@ -82,7 +82,7 @@ theorem slopeIdeal.station_graph (hi : Function.Injective e)
     (hg : U.Eventually fun j => D (g j) ≤ Function.invFun e j) :
     (slopeIdeal e (fastStations e a) D).Le (heightLaw U (fastHeights a) g) := by
   intro T ht
-  obtain ⟨b,hb⟩ := (slopeIdeal.small hi).mp ht
+  obtain ⟨b,hb⟩ := (slopeIdeal.small (T := setOf T) hi).mp ht
   have hj : U.Eventually fun j => e (Function.invFun e j) = j :=
     he _ ((Ideal.finiteSet ℕ).eventually_of_forall fun x =>
       congrArg e (Function.leftInverse_invFun hi x))

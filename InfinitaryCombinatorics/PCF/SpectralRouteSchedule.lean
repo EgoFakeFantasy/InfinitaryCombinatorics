@@ -35,7 +35,8 @@ theorem RouteLimits.through (h : RouteLimits b d) (sep : SeparatedRanks b)
     obtain ⟨J,c,small,cof,_⟩ := singular_factors ht
     have head := ih #J (small.trans_lt ht.cof_ord_lt)
     have middle : RouteCuts b d {y | #J < d y ∧ d y < θ} := by
-      apply RouteCuts.batch reg (fun j => ih (c j) (cof.below j)) _ (fun _ t => t.1)
+      apply RouteCuts.batch (A := {y | #J < d y ∧ d y < θ}) reg
+        (fun j => ih (c j) (cof.below j)) _ (fun _ t => t.1)
       intro y hy
       obtain ⟨j,up⟩ := cof.tend _ hy.2
       exact mem_iUnion.mpr ⟨j,(up j le_rfl).le⟩

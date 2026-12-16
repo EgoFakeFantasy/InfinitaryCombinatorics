@@ -150,7 +150,7 @@ theorem site_jump_of_failure (hk : ∀ i, ℵ₀ ≤ k i) (hp : ∀ i, #I < k i)
   rcases lt_or_gt_of_ne hne' with hl|hl
   · obtain ⟨g,hg,hz⟩ := divergent_last_fibre (D := fun i n => (i,n+1) ∈ B ν)
       (htrap.avoid ν hl) (pairedRow_generator hk hp hB hu.ultra ht) hd
-    refine ⟨U,g,_,hu,hz,hg,?_⟩
+    refine ⟨U,g,{i | (i,g i+1) ∈ B ν ∧ ∀ n > g i, (i,n+1) ∉ B ν},hu,hz,hg,?_⟩
     intro V hv hvz hvg ρ hr
     have hb := pairedRow_le_of_generator hk hp hB hv.ultra hr
       (V.eventually_mono hvz fun _ hi => hi.1)
@@ -169,7 +169,7 @@ theorem site_jump_of_failure (hk : ∀ i, ℵ₀ ≤ k i) (hp : ∀ i, #I < k i)
     (U.eventually_mono htrap.enter fun i hi => by
       obtain ⟨m,hm⟩ := hi
       exact ⟨m,fun n hn' hc => hc (hm n hn')⟩) hn hd
-  refine ⟨U,g,_,hu,hz,hg,?_⟩
+  refine ⟨U,g,{i | (i,g i+1) ∉ B τ ∧ ∀ n > g i, ¬ (i,n+1) ∉ B τ},hu,hz,hg,?_⟩
   intro V hv hvz hvg ρ hr
   have hne'' := pairedRow_ne_of_avoid hk hp hB hv.ultra hr
     (V.eventually_mono hvz fun _ hi => hi.1)
@@ -237,7 +237,7 @@ theorem frechet_jump_of_failure [LinearOrder I] [WellFoundedLT I]
   have hp' (i) := (hp i).trans ((lt_omegaStep _).trans (Order.lt_succ _))
   have har (n i) : (a n i).IsRegular := rowArray_regular hk (i,W n i+1)
   have hap (n i) : #I < a n i := (hp i).trans (lt_finStep_succ _ (W n i))
-  obtain ⟨e,b,hm,hz',hd,ht,hb,hv⟩ := anchored_frechet_minima hr hp' hu.ultra
+  obtain ⟨e,b,hm,hz',hd,ht,hb,hv⟩ := anchored_frechet_minima (Z := Y ∩ Z) hr hp' hu.ultra
     hu.sites (U.eventually_and hy hz) hu.terminal hc hg har hap
   let K := (Ideal.finiteSet ℕ).pushforward e
   have he : K.Eventually (· ∈ E) := (Ideal.finiteSet ℕ).eventually_of_forall fun n => (hz' n).1

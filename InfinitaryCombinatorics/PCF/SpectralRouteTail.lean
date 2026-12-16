@@ -55,7 +55,8 @@ theorem SpectralRoute.table (h : SpectralRoute a b (fun y x => x ∈ C y))
     obtain ⟨x,rfl⟩ := all _ (possible_of_progressive hr hp
       (fun i : S => possible_coordinate a hr i.val) hs p)
     exact ⟨⟨x,p⟩,rfl⟩
-  obtain ⟨R,rr,paid⟩ := (h.pull hr S hs).control (fun i => hr _) (isRegular_succ hi)
+  obtain ⟨R,rr,paid⟩ := (h.pull hr S hs).control
+    (C := fun y : Y => Subtype.val ⁻¹' C y.val) (fun i => hr _) (isRegular_succ hi)
     ((mk_set_le S).trans_lt (Order.lt_succ _)) (fun i => i.property)
     (fun x : Y => x.property) full (inj.comp Subtype.val_injective)
     (fun θ ht => by

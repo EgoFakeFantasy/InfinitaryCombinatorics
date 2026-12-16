@@ -60,7 +60,7 @@ theorem light_book_of_first_parts (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I 
   rintro (_|j)
   · choose G hg using fun i => progressive_generator hr hp (possible_coordinate a hr i)
     exact ⟨I,a,G,Subset.rfl,hg,fun i => (mk_subtype_le (fun x => i ∈ G x)).trans_lt (hp i)⟩
-  apply LightBook.first_part (μ := f j) hr hp (fun _ h => h.2.2)
+  apply LightBook.first_part (Λ := F (some j)) (μ := f j) hr hp (fun _ h => h.2.2)
   by_cases h : FactorLimit a (f j)
   · exact (mk_le_mk_of_subset (show F (some j) ⊆
       {ν | ν ∈ Λ ∧ FirstTrace a (f j) ν} from fun _ p => p.2)).trans (width _ h)

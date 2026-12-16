@@ -111,7 +111,7 @@ theorem gateSignal.recover (hr : ∀ t, (a t).IsRegular) (hp : ∀ t, #A < a t)
   refine ⟨hz,?_⟩
   have he : (U.fubini fun y => gateSignal V Z i (e y)) =
       (U.fubini fun y => V (e y)) := by
-    rw [← gateSignal.restrict_sum U (fun y => V (e y)) i hz]
+    rw [← gateSignal.restrict_sum (Z := e ⁻¹' Z) U (fun y => V (e y)) i hz]
     rfl
   exact he ▸ ht
 

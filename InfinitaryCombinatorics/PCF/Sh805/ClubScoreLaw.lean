@@ -71,7 +71,7 @@ theorem GlobalScoreLaw.upper (v : GlobalScoreLaw k E V f) (h : CutRowData k μ G
   have ha (j) : δ < A j := (hl j).trans (lt_finStep_succ _ _)
   have ht (ξ) (hξ : ξ < μ) : (pointNS hd h.uncountable).Eventually fun i => ξ < A i := by
     obtain ⟨i,hi⟩ := he _ hξ
-    apply (pointNS_normal hd h.uncountable).2
+    apply (pointNS_normal hd h.uncountable).2 {i | ¬ ξ < A i}
     exact ⟨_,PcfProject.isClub_Ici i,fun j hj hn =>
       hn ((hi.trans_le (h.strict.monotone hj)).trans (lt_finStep_succ _ _))⟩
   obtain ⟨D,hD,hq⟩ := finStep_club_cover (n := n+1) (W := Q) hd h.uncountable hlt hm
@@ -120,7 +120,7 @@ theorem GlobalScoreLaw.above (v : GlobalScoreLaw k E V f) (h : CutRowData k μ G
   obtain ⟨j,hj⟩ := he _ hn
   have hs : OnSupport (horizontalRow k n) (Ici j) (f n) :=
     ⟨V,v.ultra,fun hh => (v.ultra.small_iff_not_eventually _).mp hh
-      (v.clubs _ (PcfProject.isClub_Ici j)),v.actual n⟩
+      (v.clubs (Ici j) (PcfProject.isClub_Ici j)),v.actual n⟩
   obtain ⟨l,hl,hle⟩ := hs.lower hr
   have hx : k l < horizontalRow k n l := by
     cases n with

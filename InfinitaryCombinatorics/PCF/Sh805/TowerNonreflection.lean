@@ -61,7 +61,7 @@ theorem RecurrentPrefixTower.reflected_law (h : RecurrentPrefixTower k μ G E Q 
     obtain ⟨j,hj,hj'⟩ := hc i hlim _ hρ
     obtain ⟨t,ht'⟩ := hw.cofinal _ hj
     exact ⟨t,fun u hu' => hj'.trans (hg (ht'.trans_le (hw.normal.strictMono.monotone hu')))⟩
-  obtain ⟨W,hW,hwS,hle,ν,hν,hbν,hval⟩ := hF.stationary hr hi (hlt.trans (hp i))
+  obtain ⟨W,hW,hwS,hle,ν,hν,hbν,hval⟩ := hF.stationary (S := w ⁻¹' S) hr hi (hlt.trans (hp i))
     (hc.singular hg hlim hu (hk i)) (fun t => hg (hw.lt t)) (hw.pull_base hg hc)
     he (b := fun t => b (w t)) (fun t => (hb _).1) (fun t => hlt.trans (hb _).2)
     (fun t ht' => ⟨h.over _ (hs ht'),h.interleaved _ (hs ht') _ ht (hw.lt t),hcap _ ht'⟩)
@@ -71,7 +71,7 @@ theorem RecurrentPrefixTower.reflected_law (h : RecurrentPrefixTower k μ G E Q 
   · intro j hj
     obtain ⟨t,ht'⟩ := hw.cofinal j hj
     have hh : (pointNS hr hi).Eventually fun u => t ≤ u :=
-      (pointNS_normal hr hi).2 _ ⟨_,PcfProject.isClub_Ici t,fun _ hle' hn => hn hle'⟩
+      (pointNS_normal hr hi).2 {u | ¬ t ≤ u} ⟨_,PcfProject.isClub_Ici t,fun _ hle' hn => hn hle'⟩
     exact W.eventually_mono (hle _ hh)
       (fun _ h' => ht'.trans_le (hw.normal.strictMono.monotone h'))
   exact tcf_pushforward_of_small_fibres w (fun _ => rfl) (fun j => (hb j).1)

@@ -172,7 +172,7 @@ theorem DominantTrace.floors (h : DominantTrace k μ B E R)
   intro d
   apply compact_terminal_cover hk hp hB hi
   intro ν hv
-  have hh := h.on_cut hr ht hlt (hv.mono inter_subset_left)
+  have hh := h.on_cut hr ht hlt (hv.mono (show terminalFloor k B R d ⊆ R from fun _ h => h.1))
   have hne : ν ≠ τ := by
     intro he
     exact hn ⟨d,he ▸ hv⟩
@@ -271,7 +271,7 @@ theorem FloorAtlas.true_value (h : FloorAtlas k B R T i τ F) (ht : j ∈ ⋃ n,
     horizontalRow k 0 j < τ ∧ AtTail (horizontalRow k 0) R i (horizontalRow k 0 j) := by
   obtain ⟨d,hd⟩ := mem_iUnion.mp ht
   obtain ⟨hl,ha⟩ := (h.cover d).label _ hd
-  exact ⟨hl,ha.mono inter_subset_left⟩
+  exact ⟨hl,ha.mono (show terminalFloor k B R d ⊆ R from fun _ h => h.1)⟩
 
 end InfinitaryCombinatorics.PCF
 
