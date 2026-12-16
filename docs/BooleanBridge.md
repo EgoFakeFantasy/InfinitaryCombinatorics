@@ -148,3 +148,23 @@ in the expansion of the subset atom.
 其中空下确界变成 b。由 `Below.top_iff`，句子在相对代数中赋顶恰当且仅当原值大于等于 b。
 取 b 为目标闭句的非零值，`Below.realize` 同时给出非平凡性和加入该闭句后逐公理赋顶。
 `zfc_consistent_insert` 的语法一致性证明可直接使用原代数上的可靠性。
+
+## Eventual domination / 最终支配
+
+`Boolean.Eventually` codes the pair (n,a) by a ground tag. Slot 0
+lists all tails of the pair space. Slot 1 is the graph of v. Slot 2
+contains (n,a) exactly when w(n) < a.
+The formula asks whether some tail misses the intersection. The lemmas
+`exists_family` and `forall_family` reduce its unrestricted quantifiers
+by substitution. Thus `Eventually.formula_value` computes precisely
+`leStar v w`, even before imposing the partition laws.
+
+```text
+Cover + Truth + BaireNames → Boolean.Eventually
+RandomBounding + ZFC + Boolean.Eventually → Boolean.RandomBound
+```
+
+`random_ground_bound` 接受每个坐标分别给出划分的名字 v。它先用
+`Random.bounding` 和 `OmegaBounding.global_bound` 取得同一个地模型函数 g，
+再对每个点商证明 ZFC 和上述公式。公式的第 0、1、2 个槽位依次给出所有尾部、
+v 的图和 g 上方的严格区域。结论没有把点商内的自然数或基数认作宿主对象。

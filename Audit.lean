@@ -3881,6 +3881,8 @@ private def requiredNames9 : Array Lean.Name := #[
     `InfinitaryCombinatorics.Forcing.Boolean.Point.truth,
     `InfinitaryCombinatorics.Forcing.Boolean.sound,
     `InfinitaryCombinatorics.Forcing.Boolean.consistent_insert,
+    `InfinitaryCombinatorics.Forcing.Boolean.Eventually.formula_value,
+    `InfinitaryCombinatorics.Forcing.Boolean.random_ground_bound,
     `InfinitaryCombinatorics.Forcing.Boolean.random_no_cover,
     `InfinitaryCombinatorics.Forcing.Boolean.Point.random_not_satisfies_cover,
     `InfinitaryCombinatorics.PCF.UnsplitSpectrum,
