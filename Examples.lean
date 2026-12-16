@@ -4958,6 +4958,39 @@ example {u : Point δ → ℕ} {r : ℕ → ℕ} {g : ℕ → Point δ → Ordin
 
 end ProfileAllLandingExamples
 
+section OwnerAllSpectraExamples
+open PCF PcfProject Set Cardinal
+universe w
+variable {δ μ : Cardinal.{w}} {k : Point δ → Cardinal.{w}}
+  {G : Cardinal.{w} → Set (Point δ × ℕ)} {C E T X Y Z : Set (Point δ)}
+  {i j : Point δ} {m n a R : ℕ} {e : ℕ → Point δ} {x : Point δ → ℕ → Point δ}
+  {q : Point δ → Point δ} {L : ℕ → Point δ → Cardinal.{w}} {b c : ℕ → Cardinal.{w}}
+  {z : ℕ × ℕ → Prop} {d : ℕ → ProfileRequest k e x L c a R}
+  {g : ℕ → Point δ → Ordinal.{w}} {η : ℕ → Point δ → Cardinal.{w}} {h u t : Point δ → ℕ}
+
+example (w₀ : SharedCutWitness k G E T X Y i a R e x q L b c z)
+    (hc : CutRowData k μ G C) (hi : Order.IsSuccLimit i)
+    (d : ℕ → ProfileRequest k e x L c a R) :
+    ∃ g Z h η u, ProfileRectangle k i Y Z e x q h (fun m => (d m).rank) g ∧
+      OwnerBands i d g η Z q h u := by
+  obtain ⟨g,Z,h,η,u,_,hv,hw⟩ := w₀.owner_spectra hc hi d
+  exact ⟨g,Z,h,η,u,hv,hw⟩
+
+example (ht : OwnerTest d g η Z q m n j) :
+    η m j ≠ L n j ∧ ∀ l ∈ ownerPacket Z q j, η m j ≠ horizontalRow k n l :=
+  ht.not_original
+
+example (w₀ : SharedCutWitness k G E T X Y i a R e x q L b c z)
+    (v : ProfileRectangle k i Y Z e x q h (fun m => (d m).rank) g)
+    (ha : OwnerBands i d g η Z q h u)
+    (J : PcfProject.Ideal (Point δ)) (hj : J.IsProper)
+    (he : ((PcfProject.Ideal.finiteSet ℕ).pushforward e).Le J)
+    (ht : J.Eventually fun j => t j ≤ u j) (hs : HeightDiverges J (fun j => (d (t j)).rank)) :
+    HasTrueCofinality (frame (fun j => η (t j) j) J) (length (Order.succ (omegaStep (k i)))) :=
+  (ha.read w₀ v hj he ht).mpr (.inr ⟨hs,rfl⟩)
+
+end OwnerAllSpectraExamples
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w
