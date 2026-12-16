@@ -4603,6 +4603,31 @@ example (z : LowCutAssembly k S i R e x v H q) (hr : CutRowData k μ G C)
 
 end JointCutReadersExamples
 
+section RelativeCutGeneratorsExamples
+open PCF PcfProject Set Cardinal
+universe w
+variable {δ μ τ : Cardinal.{w}} {k : Point δ → Cardinal.{w}}
+  {i : Point δ} {e : ℕ → Point δ} {S C : Set (Point δ)} {R : ℕ}
+  {G : Cardinal.{w} → Set (Point δ × ℕ)}
+  {x : Point δ → ℕ → Point δ} {q : Point δ → Point δ}
+  {v : Point δ → ℕ → Point δ → Cardinal.{w}} {H : Point δ → Point δ → ℕ}
+  {K : PcfProject.Ideal (Point δ)} {P : PcfProject.Ideal (Point δ × ℕ)}
+
+example (z : LowCutAssembly k S i R e x v H q) (hr : CutRowData k μ G C)
+    (hk : K.IsProper) (he : ((PcfProject.Ideal.finiteSet ℕ).pushforward e).Le K) :
+    guardedIdeal (stationCylinder (K.fubini (innerCutLaw x)))
+        (belowIdeal (fun p => widthAssigned k R (pairOwner q p)) τ) =
+    guardedIdeal (stationCylinder (K.fubini (innerCutLaw x)))
+        (belowIdeal (jointLow v H q) τ) :=
+  z.joint_thresholds hr hk he τ
+
+example {X : Type w} {J : PcfProject.Ideal X} {a : X × ℕ → Cardinal.{w}}
+    {Y : Set (X × ℕ)} (h : (guardedIdeal (stationCylinder J) (belowIdeal a τ)).Small Y) :
+    ∃ E : Set X, J.Small E ∧ (belowIdeal a τ).Small fun p => p ∈ Y ∧ p.1 ∉ E :=
+  cylinder_guard_small.mp h
+
+end RelativeCutGeneratorsExamples
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w
