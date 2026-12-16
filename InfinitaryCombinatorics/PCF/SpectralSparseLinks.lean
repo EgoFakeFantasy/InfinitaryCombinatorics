@@ -39,7 +39,8 @@ theorem spectral_of_sparse_links (hμ : ℵ₀ ≤ μ)
   by_contra bad
   obtain ⟨ν,h,large⟩ := spectral_credit_demand hr hp sep hpre old bad P pay C finite
   apply (cost ν h).not_ge
-  exact (large _ (hW _ h)).trans (mk_le_mk_of_subset (fun _ t =>
-    ⟨⟨t.1,fun e => t.2 (Or.inl e)⟩,fun e => t.2 (Or.inr e)⟩))
+  have sub : upperTrace a μ (W ν) \ (P ∪ C ν) ⊆ A ν \ C ν := fun _ t =>
+    ⟨⟨t.1,fun e => t.2 (Or.inl e)⟩,fun e => t.2 (Or.inr e)⟩
+  exact (large _ (hW _ h)).trans (mk_le_mk_of_subset sub)
 
 end InfinitaryCombinatorics.PCF

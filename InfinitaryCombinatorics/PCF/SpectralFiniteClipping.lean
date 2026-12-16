@@ -27,8 +27,8 @@ theorem Generates.finite_clip {Y : Type*} {A : Set I} (ha : Generates a ν A)
     obtain ⟨B,sub,hB,part⟩ := ih (fun z hz => whole z (mem_insert_of_mem _ hz))
       (fun z hz => test z (mem_insert_of_mem _ hz))
     refine ⟨B ∩ T y,inter_subset_left.trans sub,?_,?_⟩
-    · apply generator_of_ultra hr hp
-        ((belowIdeal a _).subset_small hB.small inter_subset_left)
+    · refine generator_of_ultra (S := B ∩ T y) hr hp ?_ ?_
+      · exact (belowIdeal a _).subset_small hB.small (fun i (h : i ∈ B ∩ T y) => h.1)
       intro U hu hν hs
       have drop : U.Small (· ∈ (T y))ᶜ := by
         by_contra hn

@@ -70,8 +70,9 @@ theorem spectralPairIdeal.slice_size (hr : ∀ i, (a i).IsRegular)
     rintro _ ⟨⟨i,rfl⟩,h⟩
     change a i.val ≤ ξ at h
     exact (show ξ < a i.val from i.property).not_ge h
-  have hs := spectralPairIdeal.rectangle (b := b) (D := D) hr hp hb hS
-    ((mk_le_mk_of_subset (fun _ h => h.1)).trans hl.ge)
+  have sub : {ν | ν ∈ b '' D ∧ OnSupport a S ν} ⊆ b '' D := fun _ h => h.1
+  have hs := spectralPairIdeal.rectangle (b := b) (S := S) (D := D) hr hp hb hS
+    ((mk_le_mk_of_subset sub).trans hl.ge)
   exact (hz.small_iff_not_eventually _).mp (he _ hs) (Z.eventually_and (ht ξ hξ) hd)
 
 /-- A single ultrafilter on pairs, shared by both size and return

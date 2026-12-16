@@ -46,10 +46,10 @@ theorem remote_scale {J : Ideal X}
   have low : Ideal.Le (belowIdeal b ν) J := by
     intro T sm
     apply below_le_of_tails hm reg tails T
-    apply (below_iff_onSupport reg).mpr
+    apply (below_iff_onSupport (S := setOf T) reg).mpr
     intro θ hit
     exact Order.lt_succ_iff.mpr ((step (setOf T) θ hit).resolve_left
-      ((below_iff_onSupport reg).mp sm _ hit).ne)
+      ((below_iff_onSupport (S := setOf T) reg).mp sm _ hit).ne)
   exact (g.tcf_of_eventually reg prog proper low (J.eventually_of_forall fun _ => trivial)).2
 
 /-- The level is witnessed already at ordinary width with the

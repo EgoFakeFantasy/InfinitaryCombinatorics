@@ -36,6 +36,7 @@ theorem spectral_credit_demand
   push Not at h
   obtain ⟨ν,hn,high,top,many⟩ := h
   exact ⟨ν,⟨hn,high,top,fun S hs => (many S hs).trans
-    (mk_le_mk_of_subset (fun _ p => ⟨p.1,fun h => p.2 (Or.inl h)⟩))⟩,many⟩
+    (mk_le_mk_of_subset (show upperTrace a μ S \ (P ∪ D ν) ⊆ upperTrace a μ S \ P from
+      fun _ p => ⟨p.1,fun h => p.2 (Or.inl h)⟩))⟩,many⟩
 
 end InfinitaryCombinatorics.PCF

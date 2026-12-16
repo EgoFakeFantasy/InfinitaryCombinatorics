@@ -57,6 +57,8 @@ theorem Generates.agreement_subtest (hr : ∀ i, (a i).IsRegular)
   obtain ⟨U,⟨sub,gen⟩,ok⟩ := gw.unsplit_subset hr hp
   refine ⟨U,fun _ hi => (sub hi).1,gen,fun ν ho V hv => ?_⟩
   by_contra hn
-  exact ok _ ho (((support_test hr hp hv).mpr hn).mono fun i ne hi => ne (sub hi).2)
+  have off : OnSupport a {i | e i ≠ c i} ν :=
+    (support_test hr hp (T := {i | e i ≠ c i}) hv).mpr hn
+  exact ok _ ho (off.mono fun i (ne : e i ≠ c i) hi => ne (sub hi).2)
 
 end InfinitaryCombinatorics.PCF

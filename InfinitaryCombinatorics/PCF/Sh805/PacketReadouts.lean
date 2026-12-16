@@ -299,7 +299,7 @@ theorem joint_graph_traces (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #A < a i)
         ((hw.pushforward _).small_iff_not_eventually _).mpr fun h =>
           hν.not_ge (hB.tcf_le_of_mem (hw.pushforward _) (hc j hj) h)
       exact W.subset_small ht' fun _ h => not_not.mp h
-    refine ⟨⟨_,hh⟩,fun x hx => ?_⟩
+    refine ⟨⟨{z | d j z ∉ B ν},hh⟩,fun x hx => ?_⟩
     exact (U x).subset_small (htu x) fun i hi hq => hx i hq hi
   obtain ⟨Y,f,D,hY,hD,_,htf⟩ := finite_joint_localization hne hd hk (fun j _ => hA j)
     hr ht hp hB (fun j _ => hv j) (fun j _ => ha j) htop hlo l₀

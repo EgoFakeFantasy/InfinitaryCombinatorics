@@ -64,8 +64,8 @@ theorem lift_spectral_tail (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i)
   intro ν hv
   obtain ⟨T,hT⟩ := progressive_generator hr hp hv
   obtain ⟨i,li⟩ := hv.lower hr
-  have low : (belowIdeal a (Order.succ ν)).Small (· ∈ S)ᶜ := by
-    apply (below_iff_onSupport hr).mpr
+  have low : (belowIdeal a (Order.succ ν)).Small (· ∈ Sᶜ) := by
+    apply (below_iff_onSupport (S := Sᶜ) hr).mpr
     intro θ h
     obtain ⟨j,p,_⟩ := h.lower hr
     obtain ⟨U,hu,hc⟩ := ((possible_restrict_iff hr _).mpr h).2
