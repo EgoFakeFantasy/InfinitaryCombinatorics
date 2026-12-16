@@ -131,8 +131,11 @@ theorem SplitScales.outer (w : SplitScales J D E π s)
   have he : J.Eventually fun i => sectionOrd u i = d i := by
     apply J.eventually_mono hd
     intro i hi
-    unfold sectionOrd at hi
-    simp only [sectionOrd,u,dif_pos hi,OrderIso.symm_apply_apply]
+    change (Ordinal.ToType.mk.symm (u i)).val = d i
+    dsimp only [u]
+    split
+    · rw [OrderIso.symm_apply_apply]
+    · contradiction
   have hu : LtMod J (sectionOrd u) (sectionOrd z) :=
     J.eventually_mono (J.eventually_and he hd) fun _ h => h.1.trans_lt h.2
   obtain ⟨y,hy⟩ := h.2 _ ((w.boundary_test hz u).mpr hu)
