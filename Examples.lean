@@ -3961,6 +3961,35 @@ example (h : ObserverCut k μ G E S H d t i τ)
 
 end PersistentObserverExamples
 
+section EligibleTopExamples
+open PCF PcfProject
+universe w
+variable {δ μ τ ν : Cardinal.{w}} {k : Point δ → Cardinal.{w}}
+  {G : Cardinal.{w} → Set (Point δ × ℕ)} {E S H : Set (Point δ)}
+  {d n m : ℕ} {I : Type w} {K : PcfProject.Ideal I} {e : I → Point δ} {v : I → ℕ}
+
+example (h : ObserverAtlas k μ G E S H d)
+    (hd : δ.IsRegular) (hu : ℵ₀ < δ)
+    (hk : ∀ j, ℵ₀ ≤ k j) (hp : ∀ j, #(Point δ) < k j)
+    (hg : StrictMono k) (hc : ContinuousBelow k)
+    (hn : d < n) (hm : m ∈ observedHeights k G E S n)
+    (hy : IsCofinal {j ∈ observerCell k G E S H n m | (j,n+1) ∈ G ν}) :
+    ∀ j ∈ observerCell k G E S H n m, (j,n+1) ∈ G ν :=
+  h.cell_total hd hu hk hp hg hc hn hm hy
+
+example (h : ObserverAtlas k μ G E S H d)
+    (hd : δ.IsRegular) (hu : ℵ₀ < δ)
+    (hk : ∀ j, ℵ₀ ≤ k j) (hp : ∀ j, #(Point δ) < k j)
+    (hg : StrictMono k) (hc : ContinuousBelow k)
+    (hw : ∀ j, pseudopower (omegaStep (k j)) = Order.succ (omegaStep (k j)))
+    (ht : ObserverValue G H τ) (hs : ∀ y, #I < rowArray k y)
+    (hK : K.IsProper) (he : K.Eventually fun t => e t ∈ terminalFloor k G E (v t))
+    (hco : ∀ j, K.Eventually fun t => j < e t) (hv : HeightDiverges K v) :
+    HasTrueCofinality (frame (fun t => finStep (k (e t)) (v t+1)) K) (length τ) :=
+  h.top_raw hd hu hk hp hg hc hw ht hs hK he hco hv
+
+end EligibleTopExamples
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w

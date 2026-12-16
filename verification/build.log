@@ -1,4 +1,4 @@
-ℹ [3823/4149] Replayed Formalizations.A1.Check
+ℹ [3633/4081] Replayed Formalizations.A1.Check
 info: Formalizations/A1/Check.lean:91:0: 'InfinitaryCombinatorics.Formalizations.A1.cantorPair_closedForm' depends on axioms: [propext, Quot.sound]
 info: Formalizations/A1/Check.lean:92:0: 'InfinitaryCombinatorics.Formalizations.A1.countable_convex_partition' depends on axioms: [propext,
  Classical.choice,
@@ -19,15 +19,16 @@ info: Formalizations/A1/Check.lean:97:0: 'InfinitaryCombinatorics.Formalizations
 info: Formalizations/A1/Check.lean:98:0: 'InfinitaryCombinatorics.Formalizations.A1.KA_implies_KAomegaOne' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-✔ [4113/4149] Built InfinitaryCombinatorics.PCF.FirstObserverColour (2.2s)
-✔ [4115/4149] Built InfinitaryCombinatorics.PCF.ObserverCells (1.5s)
-✔ [4117/4149] Built InfinitaryCombinatorics.PCF.ObserverGateClub (1.7s)
-✔ [4119/4149] Built InfinitaryCombinatorics.PCF.ObserverCellLift (1.5s)
-✔ [4121/4149] Built InfinitaryCombinatorics.PCF.ObserverCellCeiling (1.4s)
-✔ [4123/4149] Built InfinitaryCombinatorics.PCF.ObserverCellMaximum (1.5s)
-✔ [4125/4149] Built InfinitaryCombinatorics.PCF.ObserverCellPersistence (1.5s)
-✔ [4127/4149] Built InfinitaryCombinatorics.PCF.ObserverCellCut (1.6s)
-✔ [4129/4149] Built InfinitaryCombinatorics.PCF.PersistentObserverPartition (1.5s)
-✔ [4147/4149] Built InfinitaryCombinatorics.PCF (1.3s)
-✔ [4148/4149] Built InfinitaryCombinatorics (2.5s)
-Build completed successfully (4149 jobs).
+✔ [4131/4159] Built InfinitaryCombinatorics.PCF.ObserverLiftSupport (2.2s)
+✔ [4133/4159] Built InfinitaryCombinatorics.PCF.ObserverCellSaturation (1.5s)
+✔ [4135/4159] Built InfinitaryCombinatorics.PCF.ObserverCofinalColumns (1.4s)
+✔ [4137/4159] Built InfinitaryCombinatorics.PCF.ObserverTailBound (1.5s)
+✔ [4139/4159] Built InfinitaryCombinatorics.PCF.ObserverTailThreshold (1.4s)
+✔ [4141/4159] Built InfinitaryCombinatorics.PCF.ObserverTerminalFace (1.5s)
+✔ [4143/4159] Built InfinitaryCombinatorics.PCF.ObserverTopAlternatives (1.4s)
+✔ [4145/4159] Built InfinitaryCombinatorics.PCF.ObserverTailIdeal (1.4s)
+✔ [4147/4159] Built InfinitaryCombinatorics.PCF.ObserverCommonProduct (1.4s)
+✔ [4149/4159] Built InfinitaryCombinatorics.PCF.EligibleTopLaw (1.4s)
+✔ [4157/4159] Built InfinitaryCombinatorics.PCF (1.3s)
+✔ [4158/4159] Built InfinitaryCombinatorics (2.5s)
+Build completed successfully (4159 jobs).
