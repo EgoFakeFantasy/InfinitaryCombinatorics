@@ -2046,6 +2046,12 @@ TowerAddresses.spectrum 和 bounded 表明：任取此 S 的子集，在其原�
 - 只要晚行的真实地址均在 t 的 ω 块（可换地址），就有此双带或一侧 `SlopeFrontier`：一个共尾度在 𝔟 到 𝔡 间、对正向 ω² 迭代封闭的极限 χ。任一门槛以上有共尾逼近 χ 的真实逃逸图谱，并有逼近 χ 的可数共尾奇异数 ν，真表示该侧目标且 ν 不等于任何原站的 ω 步。
 - 接收站在来源 ω² 窗内且 c 0 = Θ t 时两带都真读该值，不再假设低谱可数。不覆盖中带，不推出原定理。依赖 `FirstGapRigidity`、`RawSlab`；文献 [Sh:805, 2.7](https://shelah.logic.at/files/199386/805.pdf#page=10)，此为形式化中的推论，不是原文的额外假设。
 
+### Sh:805 2.7：在逐个预给原律上定位相邻跳跃
+
+- `FiniteRowClub.stationary_wall_transfer` 保留原失败合同、原驻集及同一梯。在任意延拓该梯的真理想 K 上取整矩形真实谱最小值 ρ。若 ρ<Θ_t，取所有能在某统一起点后命中 Gρ 的站 R，不随意稀疏化。在 K 局部化至 R 上首次及末次命中的高度都发散，这两个原图都有真 ρ 尺度；两侧任何逃逸图在每个延拓超滤上都严格更高且不超过 c 0。
+- 接收块稳定（包括端点或锚点）时，`WallAlternative` 另两支是 c 0=ρ=Θ_t 时全矩形真尺度，或 ρ=Θ_t<c 0 时原 K 上末次命中真 Θ_t 且所有严格更高图读取更大值。`WallAlternative.adjacent` 专门化至预给超滤 U，同一个 U 上读相邻各值；不要求主值相异的两个壁本身不同。
+- 复用 `SlopeTransfer`、`RowRectangle` 和 `AdjacentEnvelope`。文献 [Sh:805, Theorem 2.7](https://shelah.logic.at/files/199386/805.pdf#page=10)。未解决非锚定、相邻跳跃的排除或原结论。
+
 ## 尾序尺度
 
 [ScalePoints](../InfinitaryCombinatorics/PCF/ScalePoints.lean) 在同一 universe 内分开尺度长度 X、坐标 I 和正规基数族 a。这里的比较是最终逐点严格小于。尺度要求每个截面都被某项最终严格支配。通常取 I 为奇异基数 κ 的共尾度，X 为 κ⁺。定理逐一列出对这些参数用到的条件。

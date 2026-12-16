@@ -553,6 +553,15 @@ import InfinitaryCombinatorics.PCF.SlopeBasis
 import InfinitaryCombinatorics.PCF.SlopeSeparation
 import InfinitaryCombinatorics.PCF.GapSlopes
 import InfinitaryCombinatorics.PCF.SlopeTransfer
+import InfinitaryCombinatorics.PCF.RectangleFloor
+import InfinitaryCombinatorics.PCF.FloorGraphLaw
+import InfinitaryCombinatorics.PCF.FloorFibre
+import InfinitaryCombinatorics.PCF.FloorEntry
+import InfinitaryCombinatorics.PCF.FloorWall
+import InfinitaryCombinatorics.PCF.FirstDipWall
+import InfinitaryCombinatorics.PCF.LastFloorWall
+import InfinitaryCombinatorics.PCF.WallAlternative
+import InfinitaryCombinatorics.PCF.WallTransfer
 import InfinitaryCombinatorics.PCF.ClubDefectSquare
 import InfinitaryCombinatorics.PCF.TerminalPanel
 import InfinitaryCombinatorics.PCF.TerminalFlatten

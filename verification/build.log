@@ -1,4 +1,4 @@
-ℹ [3665/4216] Replayed Formalizations.A1.Check
+ℹ [3668/4229] Replayed Formalizations.A1.Check
 info: Formalizations/A1/Check.lean:91:0: 'InfinitaryCombinatorics.Formalizations.A1.cantorPair_closedForm' depends on axioms: [propext, Quot.sound]
 info: Formalizations/A1/Check.lean:92:0: 'InfinitaryCombinatorics.Formalizations.A1.countable_convex_partition' depends on axioms: [propext,
  Classical.choice,
@@ -19,15 +19,15 @@ info: Formalizations/A1/Check.lean:97:0: 'InfinitaryCombinatorics.Formalizations
 info: Formalizations/A1/Check.lean:98:0: 'InfinitaryCombinatorics.Formalizations.A1.KA_implies_KAomegaOne' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-✔ [4256/4267] Built InfinitaryCombinatorics.PCF.SlopeIdeal (2.6s)
-✔ [4257/4267] Built InfinitaryCombinatorics.PCF.SlopeGraph (2.1s)
-✔ [4258/4267] Built InfinitaryCombinatorics.PCF.SlopeSite (1.7s)
-✔ [4259/4267] Built InfinitaryCombinatorics.PCF.SlopeEscape (2.1s)
-✔ [4260/4267] Built InfinitaryCombinatorics.PCF.SlopeFrontier (1.9s)
-✔ [4261/4267] Built InfinitaryCombinatorics.PCF.SlopeBasis (2.3s)
-✔ [4262/4267] Built InfinitaryCombinatorics.PCF.SlopeSeparation (1.9s)
-✔ [4263/4267] Built InfinitaryCombinatorics.PCF.GapSlopes (1.9s)
-✔ [4264/4267] Built InfinitaryCombinatorics.PCF.SlopeTransfer (1.9s)
-✔ [4265/4267] Built InfinitaryCombinatorics.PCF (1.5s)
-✔ [4266/4267] Built InfinitaryCombinatorics (2.1s)
-Build completed successfully (4267 jobs).
+✔ [4265/4276] Built InfinitaryCombinatorics.PCF.RectangleFloor (1.9s)
+✔ [4266/4276] Built InfinitaryCombinatorics.PCF.FloorGraphLaw (1.8s)
+✔ [4267/4276] Built InfinitaryCombinatorics.PCF.FloorFibre (1.7s)
+✔ [4268/4276] Built InfinitaryCombinatorics.PCF.FloorEntry (1.6s)
+✔ [4269/4276] Built InfinitaryCombinatorics.PCF.FloorWall (1.7s)
+✔ [4270/4276] Built InfinitaryCombinatorics.PCF.FirstDipWall (1.8s)
+✔ [4271/4276] Built InfinitaryCombinatorics.PCF.LastFloorWall (1.6s)
+✔ [4272/4276] Built InfinitaryCombinatorics.PCF.WallAlternative (1.8s)
+✔ [4273/4276] Built InfinitaryCombinatorics.PCF.WallTransfer (1.6s)
+✔ [4274/4276] Built InfinitaryCombinatorics.PCF (1.4s)
+✔ [4275/4276] Built InfinitaryCombinatorics (1.9s)
+Build completed successfully (4276 jobs).

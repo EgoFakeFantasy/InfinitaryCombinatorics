@@ -4293,6 +4293,24 @@ example (p : FirstGapLadder k μ S i t a e c) (h : CutRowData k μ G C)
   exact ⟨D,hD,fun g => (hf U hu hl g).2⟩
 end SlopeTransferExamples
 
+section WallTransferExamples
+open PCF PcfProject Set Cardinal
+universe w
+variable {δ τ : Cardinal.{w}} {k : Point δ → Cardinal.{w}}
+  {i t : Point δ} {K U : PcfProject.Ideal (Point δ)}
+
+example (z : WallAlternative k i t U τ) (hu : U.IsUltrafilterDual) :
+    AdjacentWalls k i t U τ := z.adjacent hu
+
+example (z : WallAlternative k i t K (horizontalRow k 0 t))
+    (hne : ∀ ρ, k i < ρ → ρ < horizontalRow k 0 t →
+      ¬ FloorDip k K ρ (horizontalRow k 0 t)) :
+    HasTrueCofinality (frame (rowArray k) (rowRectangle K)) (length (horizontalRow k 0 t)) := by
+  rcases z.endpoint with h|⟨ρ,hρ,hρ',hh⟩
+  · exact h
+  exact (hne ρ hρ hρ' hh).elim
+end WallTransferExamples
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w
