@@ -218,8 +218,9 @@ private theorem fullLabel_high {x : Point μ} (hx : ℵ₁ < Order.cof (Iio x)) 
         apply Subtype.ext
         have hy : y.val < o := y.property
         have ho : o < μ.ord := (e x).property
-        exact congrArg Subtype.val (e.apply_symm_apply
-          (⟨y.val, hy.trans ho⟩ : Iio μ.ord))
+        let j : Iio μ.ord := ⟨y.val, hy.trans ho⟩
+        change (e (e.symm j)).val = j.val
+        rw [e.apply_symm_apply]
       map_rel_iff' := by
         intro y z
         exact e.le_iff_le }
