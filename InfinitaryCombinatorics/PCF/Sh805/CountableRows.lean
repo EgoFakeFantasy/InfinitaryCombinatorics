@@ -314,8 +314,8 @@ theorem TracePlateau.countable_full_rows (p : TracePlateau k μ G T d)
     have hh : horizontalRow k 0 i < τ :=
       (finStep_lt_omegaStep (omegaStep (k i)) 1).trans ht.2.1
     obtain ⟨D,f⟩ := h.local_club hu
-    obtain ⟨X,hX,_,m,w⟩ := h.raw_stripe hu hW ht.1 hh
-      (W.eventually_of_forall (fun _ => trivial))
+    obtain ⟨X,hX,_,m,w⟩ := h.raw_stripe (Y := Set.univ) hu hW ht.1 hh
+      (W.eventually_of_forall (fun j => Set.mem_univ j))
     obtain ⟨j,hj,hD,hx,hE⟩ := countable_stations_reflect hu _
       (f.club.inter hu.ne' ((w.local_acc hu).inter hu.ne' (initial_club_at_accumulation hAC hi)))
     have hj' : StripeStation C i D j.val := Or.inr ⟨hE.2,j.property,hD⟩

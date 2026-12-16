@@ -48,7 +48,8 @@ theorem CutLaw.bound_fibre (h : CutLaw C i U) (hi : ∃ t, t < i)
     exact ⟨0,fun hj => (hm hj).elim⟩
   choose g hg using hsel
   obtain ⟨m,hm⟩ := cofinal_bounded_test hz (fun _ hj => hj.1.2) hcf g
-  exact ⟨_,fun _ hj => hj.1.1,hm,m,fun n hn j hj => hg j hj.1 n (hj.2.trans hn)⟩
+  exact ⟨{j ∈ Z | g j ≤ m},fun _ hj => hj.1.1,hm,m,
+    fun n hn j hj => hg j hj.1 n (hj.2.trans hn)⟩
 
 end CutBoundedTests
 
