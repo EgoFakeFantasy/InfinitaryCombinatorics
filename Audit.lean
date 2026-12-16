@@ -4136,6 +4136,81 @@ private def requiredNames11 : Array Lean.Name := #[
     `InfinitaryCombinatorics.PCF.TracePlateau.reservoir,
     `InfinitaryCombinatorics.PCF.FiniteRowClub.reservoir]
 
+private def requiredNames12 : Array Lean.Name := #[
+    `InfinitaryCombinatorics.PCF.omegaStep_monotone,
+    `InfinitaryCombinatorics.PCF.omegaSquareStep,
+    `InfinitaryCombinatorics.PCF.le_iterate_omegaStep,
+    `InfinitaryCombinatorics.PCF.regular_below_square,
+    `InfinitaryCombinatorics.PCF.StationRowLadder,
+    `InfinitaryCombinatorics.PCF.StationRowLadder.read,
+    `InfinitaryCombinatorics.PCF.CutLaw.prescribed_station,
+    `InfinitaryCombinatorics.PCF.CutLaw.station_cap,
+    `InfinitaryCombinatorics.PCF.squareCode,
+    `InfinitaryCombinatorics.PCF.squareCode_of_regular,
+    `InfinitaryCombinatorics.PCF.CutLaw.gap_of_above,
+    `InfinitaryCombinatorics.PCF.CutRowData.below_at_gap,
+    `InfinitaryCombinatorics.PCF.StationRowLadder.represented,
+    `InfinitaryCombinatorics.PCF.StationRowLadder.regular_over,
+    `InfinitaryCombinatorics.PCF.SquareReadings,
+    `InfinitaryCombinatorics.PCF.CutLaw.square_rows,
+    `InfinitaryCombinatorics.PCF.CutLaw.square_representations,
+    `InfinitaryCombinatorics.PCF.aboveSlot,
+    `InfinitaryCombinatorics.PCF.StrictBlockLadder,
+    `InfinitaryCombinatorics.PCF.StrictBlockLadder.monotone,
+    `InfinitaryCombinatorics.PCF.FullRowsOn.strict_ladder,
+    `InfinitaryCombinatorics.PCF.FiniteRowClub.stationary_strict_ladders,
+    `InfinitaryCombinatorics.PCF.RowScale,
+    `InfinitaryCombinatorics.PCF.row_scale_exists,
+    `InfinitaryCombinatorics.PCF.SplitOrder,
+    `InfinitaryCombinatorics.PCF.split_order_skip,
+    `InfinitaryCombinatorics.PCF.SplitOrder.tcf,
+    `InfinitaryCombinatorics.PCF.SplitLaw,
+    `InfinitaryCombinatorics.PCF.SplitLaw.proper_flat,
+    `InfinitaryCombinatorics.PCF.SplitLaw.order,
+    `InfinitaryCombinatorics.PCF.low_cut_owner,
+    `InfinitaryCombinatorics.PCF.innerCutLaw,
+    `InfinitaryCombinatorics.PCF.thin_return_ladder,
+    `InfinitaryCombinatorics.PCF.FullReturnProducts,
+    `InfinitaryCombinatorics.PCF.horizontalRow_extension,
+    `InfinitaryCombinatorics.PCF.shared_cut_selection,
+    `InfinitaryCombinatorics.PCF.CutLaw.eventually_off_finite,
+    `InfinitaryCombinatorics.PCF.shared_cut_support,
+    `InfinitaryCombinatorics.PCF.SharedCutFamily,
+    `InfinitaryCombinatorics.PCF.TracePlateau.shared_family,
+    `InfinitaryCombinatorics.PCF.signed_row_ladder,
+    `InfinitaryCombinatorics.PCF.StationRowLadder.all_size,
+    `InfinitaryCombinatorics.PCF.leaf_length_table,
+    `InfinitaryCombinatorics.PCF.DoubleRowSource,
+    `InfinitaryCombinatorics.PCF.DoubleRowSource.split,
+    `InfinitaryCombinatorics.PCF.DoubleRowSource.products,
+    `InfinitaryCombinatorics.PCF.DoubleRowSource.leaf_tail,
+    `InfinitaryCombinatorics.PCF.double_row_choices,
+    `InfinitaryCombinatorics.PCF.SharedCutSpine,
+    `InfinitaryCombinatorics.PCF.SharedCutFamily.spine,
+    `InfinitaryCombinatorics.PCF.signedCell,
+    `InfinitaryCombinatorics.PCF.DoubleRowSource.signed_cell,
+    `InfinitaryCombinatorics.PCF.SignedTailLeaves,
+    `InfinitaryCombinatorics.PCF.DoubleRowSource.trim,
+    `InfinitaryCombinatorics.PCF.firstHatTest,
+    `InfinitaryCombinatorics.PCF.OmitsFirstBlock,
+    `InfinitaryCombinatorics.PCF.SignedTailLeaves.bound_row,
+    `InfinitaryCombinatorics.PCF.SignedTailLeaves.omit,
+    `InfinitaryCombinatorics.PCF.all_tail_to_frechet,
+    `InfinitaryCombinatorics.PCF.SharedCutWitness,
+    `InfinitaryCombinatorics.PCF.SharedCutWitness.high,
+    `InfinitaryCombinatorics.PCF.SharedHighLeaves,
+    `InfinitaryCombinatorics.PCF.SharedCutFamily.stationary_leaves,
+    `InfinitaryCombinatorics.PCF.StrictBlockLadder.without_first,
+    `InfinitaryCombinatorics.PCF.StrictBlockLadder.all_range,
+    `InfinitaryCombinatorics.PCF.StrictBlockLadder.avoids,
+    `InfinitaryCombinatorics.PCF.priorHatTest,
+    `InfinitaryCombinatorics.PCF.StrictBlockLadder.prior_pool,
+    `InfinitaryCombinatorics.PCF.StrictBlockLadder.outer_pool,
+    `InfinitaryCombinatorics.PCF.SharedOuterLeaves,
+    `InfinitaryCombinatorics.PCF.StrictBlockLadder.outer_leaves,
+    `InfinitaryCombinatorics.PCF.TracePlateau.outer_stationary,
+    `InfinitaryCombinatorics.PCF.FiniteRowClub.stationary_double_alternatives]
+
 open Lean Elab Command in
 run_elab do
   let env ← getEnv
@@ -4150,7 +4225,8 @@ run_elab do
     requiredNames8 ++
     requiredNames9 ++
     requiredNames10 ++
-    requiredNames11
+    requiredNames11 ++
+    requiredNames12
   for name in required do
     unless env.contains name do
       throwError "Required declaration missing: {name}"
