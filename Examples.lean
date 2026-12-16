@@ -4929,6 +4929,35 @@ example {X Y : Set (Point δ)} {R : ℕ} {e : ℕ → Point δ}
 
 end SharedCutFlatteningExamples
 
+section ProfileAllLandingExamples
+open PCF PcfProject Set Cardinal
+universe w
+variable {δ μ : Cardinal.{w}} {k : Point δ → Cardinal.{w}}
+  {G : Cardinal.{w} → Set (Point δ × ℕ)} {C E T X Y Z : Set (Point δ)}
+  {i : Point δ} {a R : ℕ} {e : ℕ → Point δ} {x : Point δ → ℕ → Point δ}
+  {q : Point δ → Point δ} {L : ℕ → Point δ → Cardinal.{w}} {b c : ℕ → Cardinal.{w}}
+  {z : ℕ × ℕ → Prop}
+
+example (w₀ : SharedCutWitness k G E T X Y i a R e x q L b c z)
+    (h : CutRowData k μ G C) (hi : Order.IsSuccLimit i)
+    (d : ℕ → ProfileRequest k e x L c a R) :
+    ∃ g, (∀ m, (d m).Hit i q (g m)) ∧
+      ∃ Z u, ProfileRectangle k i Y Z e x q u (fun m => (d m).rank) g := by
+  obtain ⟨g,hg,_,hz⟩ := w₀.profile_rectangle h hi d
+  exact ⟨g,hg,hz⟩
+
+example {u : Point δ → ℕ} {r : ℕ → ℕ} {g : ℕ → Point δ → Ordinal.{w}}
+    (v : ProfileRectangle k i Y Z e x q u r g)
+    {I : Type w} (hI : #I ≤ δ) (K : PcfProject.Ideal I) (hp : K.IsProper)
+    (l : I → Point δ) (t : I → ℕ) (hz : K.Eventually fun y => l y ∈ Z)
+    (hf : ∀ j < i, K.Eventually fun y => j < l y)
+    (ht : K.Eventually fun y => t y ≤ u (q (l y))) (hr : HeightDiverges K (r ∘ t)) :
+    HasTrueCofinality (frame (fun y => endpointCofs (g (t y)) (l y)) K)
+      (length (Order.succ (omegaStep (k i)))) :=
+  ((v.read hI K hp l t hz hf ht).classify _).mpr (.inr ⟨hr,rfl⟩)
+
+end ProfileAllLandingExamples
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w
