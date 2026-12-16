@@ -282,7 +282,7 @@ theorem FiniteRowClub.reservoir (hf : FiniteRowClub k μ)
   have h := L.cutRowData hm hu hk hb hg hc hw
   obtain ⟨E,hE,d,q⟩ := hf.trace_plateau hd hu hk hg hc hw h.system hS
   obtain ⟨a,ha,hs⟩ := q.stock h L.ambient hd hf he hbad
-  exact ⟨C,_,G,d,a,fun _ h' => hE h'.1,h,q.restrict hs (fun _ h' => h'.1),ha,
+  exact ⟨C,anchorStock k μ G E a,G,d,a,fun _ h' => hE h'.1,h,q.restrict hs (fun _ h' => h'.1),ha,
     q.reservoir h hd ha hs⟩
 
 end ClubReservoirSupply
