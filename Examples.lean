@@ -3914,6 +3914,26 @@ example (h : ObservedColumn k μ G S X d n)
 
 end ObservedColumnExamples
 
+section ObserverEnvelopeExamples
+open PCF PcfProject
+universe w
+variable {δ μ τ : Cardinal.{w}} {k : Point δ → Cardinal.{w}}
+  {G : Cardinal.{w} → Set (Point δ × ℕ)} {E S H : Set (Point δ)}
+  {d : ℕ} {i t : Point δ} {p : ℕ → ℕ} {x : ℕ → Point δ}
+
+example (h : ObserverCut k μ G E S H d t i τ)
+    (hu : ℵ₀ < δ) (hk : ∀ j, δ < k j) (hg : StrictMono k) (hc : ContinuousBelow k) :
+    ∃ p x, ObservedEnvelope k μ G E S H d i τ p x :=
+  h.envelope hu hk hg hc
+
+example (h : ObservedEnvelope k μ G E S H d i τ p x)
+    (r : ℕ) (ν : Cardinal.{w})
+    (hv : OnSupport (pairedRow k (fun _ => d+r+1)) (terminalFloor k G E (d+r+1) ∩ Iio i) ν) :
+    ν ≤ finStep (k (x r)) (p r+1) :=
+  (h.maximum r).maximum ν hv
+
+end ObserverEnvelopeExamples
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w
