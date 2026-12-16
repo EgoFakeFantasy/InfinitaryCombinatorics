@@ -580,6 +580,17 @@ import InfinitaryCombinatorics.PCF.ReceiverArrival
 import InfinitaryCombinatorics.PCF.ReceiverRigidity
 import InfinitaryCombinatorics.PCF.ReceiverBound
 import InfinitaryCombinatorics.PCF.ThresholdArrival
+import InfinitaryCombinatorics.PCF.DirectedHeightCut
+import InfinitaryCombinatorics.PCF.HeightCutRepresentation
+import InfinitaryCombinatorics.PCF.AddressHorizon
+import InfinitaryCombinatorics.PCF.ReentryLaw
+import InfinitaryCombinatorics.PCF.HeightLawCases
+import InfinitaryCombinatorics.PCF.DecodedHeightLaw
+import InfinitaryCombinatorics.PCF.FiniteHeightPalette
+import InfinitaryCombinatorics.PCF.HeightMonochrome
+import InfinitaryCombinatorics.PCF.PaletteSeparation
+import InfinitaryCombinatorics.PCF.PaletteCrossings
+import InfinitaryCombinatorics.PCF.HeightPaletteTransfer
 import InfinitaryCombinatorics.PCF.ClubDefectSquare
 import InfinitaryCombinatorics.PCF.TerminalPanel
 import InfinitaryCombinatorics.PCF.TerminalFlatten

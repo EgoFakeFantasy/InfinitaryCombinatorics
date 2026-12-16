@@ -2064,6 +2064,12 @@ TowerAddresses.spectrum 和 bounded 表明：任取此 S 的子集，在其原�
 - `ReceiverReentry` 在第二项给 ω²(k_t)≤k_q<σ≤pp(k_q)，有真实可数表示，原固定行地址在 q 以下共尾。q 是原站而非指定 club 的点。若 σ≤ω²(k_t)，则在整个 Z 尾部都回到同一个 ω 块，σ 正是该块的终标，不要求地址相同。
 - 引文：[Sh:805, 2.7](https://shelah.logic.at/files/199386/805.pdf#page=10)；使用 `SmallOn.countable_limit`、原严格单调连续序列及逐站垂直 pp。未证明整个高度轴稳定，未给 σ=c(0)，也未证明 ω+1 club。
 
+### Sh:805 2.7：全高度自由律与固定相邻行
+
+- `FirstGapLadder.law_cases` 对原高度轴上每个指定自由律 L 与真读 ν，给出 L 上的同块终值、同 L 真实接收切点，或 L 上 μ<c(n+1)≤ν。第二项中 κ_q 是 L 本身相应的极限，原地址在 L 上趋于 q，且 ω²(κ_t)≤κ_q<ν≤pp(κ_q)；没有把 L 换成任取的子梯。
+- `FiniteRowClub.stationary_palette` 保留所有原前件。当无后两障碍，特别是原梯终值 c(0)≤ω²(κ_t) 时，经超滤紧性，全高度轴的真横读恰为有限多个反复出现的终标。每个同色无界子集都有其真实模有限尺度。若高度尾并非全是最小终标 σ，则有无界多个固定相邻行跨 σ 上跳，也有无界多个跨 σ 下跳。两侧均为同一梯上实际行的读数。
+- 与 #452 的 σ≤ω²(κ_t) 仅约束 σ 的见证高度集不同，此处较强的 c(0) 界约束的是全部高度；不排除高值、跨块回返或相邻反跳，尚非原 [Sh:805, Theorem 2.7](https://shelah.logic.at/files/199386/805.pdf#page=10) 全证。
+
 ## 尾序尺度
 
 [ScalePoints](../InfinitaryCombinatorics/PCF/ScalePoints.lean) 在同一 universe 内分开尺度长度 X、坐标 I 和正规基数族 a。这里的比较是最终逐点严格小于。尺度要求每个截面都被某项最终严格支配。通常取 I 为奇异基数 κ 的共尾度，X 为 κ⁺。定理逐一列出对这些参数用到的条件。
