@@ -25,7 +25,7 @@ variable {I : Type u} {a : I → Cardinal.{u}} {δ κ : Cardinal.{u}}
 
 /-- Agreement on any positive part recovers the index of the cut. -/
 theorem LeastAt.eq_of_agree (hc : LeastAt s j x c) (hd : LeastAt s j y d)
-    (hS : ¬(J j).Small S) (he : ∀ i ∈ S, c i = d i) : x = y := by
+    (hS : ¬(J j).Small (· ∈ S)) (he : ∀ i ∈ S, c i = d i) : x = y := by
   have one {x y : Point (a j)} {c d : Section a}
       (hc : LeastAt s j x c) (hd : LeastAt s j y d)
       (he : ∀ i ∈ S, c i = d i) (h : x < y) : False := by
@@ -47,7 +47,7 @@ theorem determined_trans {V : Set (Section a)} {i j : I} (h : i ∈ determined V
   fun _ hk c hc d hd he => hk c hc d hd (h c hc d hd he)
 
 theorem determined_closed (hr : ∀ i, (a i).IsRegular)
-    (hJ : ∀ i S, OnSupport a S (a i) → ¬(J i).Small S)
+    (hJ : ∀ i S, OnSupport a S (a i) → ¬(J i).Small (· ∈ S))
     {V : Set (Section a)} (hv : ∀ c ∈ V, ∀ i, LeastAt s i (c i) c)
     (j : I) : pcfClosure a (determined V j) = determined V j := by
   refine Subset.antisymm ?_ (subset_pcfClosure hr _)
@@ -60,7 +60,7 @@ seed forces all the determination sets to be small in the successor ideals. -/
 theorem determined_bound (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i)
     (V : Set (Section a)) :
     ∃ seed : Section a, ∀ c ∈ V, (∀ i, seed i < c i) →
-      ∀ j, (belowIdeal a (Order.succ (a j))).Small (determined V j) := by
+      ∀ j, (belowIdeal a (Order.succ (a j))).Small (· ∈ (determined V j)) := by
   classical
   let empty : Section a := fun i => Classical.choice (point_nonempty (hr i))
   let g (j : I) (z : Point (a j)) :=
@@ -213,7 +213,7 @@ theorem closed_smooth_above (hr : ∀ i, (a i).IsRegular)
   classical
   have hp (i : I) : #I < a i := hi.trans (ha i)
   obtain ⟨A,hA⟩ := closed_generators_for hr hp a
-  let J (j : I) := (belowIdeal a (a j)).localize (A j)
+  let J (j : I) := (belowIdeal a (a j)).localize (· ∈ (A j))
   have sc (j) : Nonempty (PointwiseStrictScale (frame a (J j)) (length (a j))) :=
     (carries_iff hr hp (hr j) _).mpr (hA j).1.small
   let s (j) := Classical.choice (sc j)
@@ -231,7 +231,7 @@ theorem closed_smooth_above (hr : ∀ i, (a i).IsRegular)
     refine ⟨fun hh => h.2 ?_,h.1⟩
     intro x hx y hy eq
     rw [← hx.2 j i hh,← hy.2 j i hh,eq]
-  have pos (j S) : OnSupport a S (a j) → ¬(J j).Small S :=
+  have pos (j S) : OnSupport a S (a j) → ¬(J j).Small (· ∈ S) :=
     (support_test hr hp (hA j).1).mp
   exact ⟨_,SmoothOn.of_transitive hr hp gen (fun _ _ h => determined_trans h),
     determined_closed hr pos (V := V v w) (s := s) (fun _ h => h.1)⟩
@@ -281,7 +281,7 @@ theorem closed_smooth_generators (hr : ∀ i, (a i).IsRegular)
       apply Generates.extend_support hr hp (hC.generates ⟨j,hj⟩)
       exact (belowIdeal a _).subset_small
         (finite_values_small hr hp hl (fun _ h => h.2.trans_lt hj))
-        (fun _ h => ⟨mem_range_self _,le_of_not_gt h⟩)
+        (fun _ h => ⟨mem_range_self _,Set.mem_Iic.mpr (le_of_not_gt h)⟩)
     · rename_i hj
       exact initial_generator hr hp (hl.subset
         (inter_subset_inter_right _ (Iic_subset_Iic.mpr (le_of_not_gt hj))))

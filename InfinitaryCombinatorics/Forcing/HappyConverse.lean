@@ -86,7 +86,7 @@ theorem selective_of_hereditary (hj : J.Admissible) (hu : J.IsUltrafilterDual)
     (h : ∀ y, b ⊓ infiniteValue y ⊓ subsetValue y x ≤ genericValue J y) :
     Selective J.dual := by
   intro f
-  by_cases hf : ∀ n, J.Small {i | f i = n}
+  by_cases hf : ∀ n, J.Small (· ∈ {i | f i = n})
   · have gx : b ≤ genericValue J x :=
       (le_inf (le_inf le_rfl hi) (le_subsetValue.mpr (fun _ => inf_le_right))).trans (h x)
     have gy : b ≤ genericValue J (lastHits x f) :=

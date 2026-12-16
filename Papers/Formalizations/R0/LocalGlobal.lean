@@ -53,9 +53,9 @@ lemma restrict_remainder {F H : Set (Set X)} (hH : Remainder F univ H) (U : Set 
   · intro Y hYU hY ho
     obtain ⟨a, ha, hi⟩ := hH.2.2.2 Y (subset_univ _) hY
       ((orthogonal_restriction hYU).mp ho)
-    have hai : (a ∩ U).Infinite := hi.mono (fun _ hx => ⟨hx.2, hYU hx.1⟩)
+    have hai : (a ∩ U).Infinite := (by apply hi.mono; exact fun _ hx => ⟨hx.2, hYU hx.1⟩)
     exact ⟨a ∩ U, ⟨hai, a, ha, rfl⟩,
-      hi.mono (fun _ hx => ⟨hx.1, hx.2, hYU hx.1⟩)⟩
+      (by apply hi.mono; exact fun _ hx => ⟨hx.1, hx.2, hYU hx.1⟩)⟩
 
 /-- The lower local bound includes finite and empty local restriction families. -/
 theorem extensionCost_restriction_le (F : Set (Set X)) (U : Set X) :
@@ -88,7 +88,7 @@ lemma assemble_remainders {F N : Set (Set X)} (hN : MAD N)
       (orthogonal_restriction inter_subset_right).mpr (orthogonal_mono_set ho inter_subset_left)
     obtain ⟨p, hp, hip⟩ := (hH ⟨n, hn⟩).2.2.2 (Y ∩ n) inter_subset_right hi hYo
     exact ⟨p, mem_iUnion.mpr ⟨⟨n, hn⟩, hp⟩,
-      hip.mono (fun _ hx => ⟨hx.1.1, hx.2⟩)⟩
+      (by apply hip.mono; exact fun _ hx => ⟨hx.1.1, hx.2⟩)⟩
 
 /-- Paper Theorem 6.2, both inequalities with the actual attained cost. -/
 theorem local_to_global_extension_bounds (F : Set (Set X)) {N : Set (Set X)} (hN : MAD N) :

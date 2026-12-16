@@ -120,7 +120,7 @@ theorem pPseudo_extension (hp : p.pseudoNumber = 𝔠)
       ∃ b, ADFamily (insert b B) ∧ ∀ D, insert b B ⊆ D → Settled p g D := by
     by_cases hs : Settled p g B
     · obtain ⟨b,hb'⟩ := hb.1.nonempty
-      exact ⟨b,by simpa only [insert_eq_of_mem hb'] using hb.2,
+      exact ⟨b,by simpa only [insert_eq_of_mem hb'] using! hb.2,
         fun _ he => hs.mono ((subset_insert _ _).trans he)⟩
     obtain ⟨b,hb',hi,ho⟩ := disjoint_image_of_unsettled (h.trans_eq hp.symm) hs
     refine ⟨g '' b,ad_insert_orthogonal hb.2 hi ho,fun D hD => Or.inr

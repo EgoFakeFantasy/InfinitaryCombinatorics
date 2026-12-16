@@ -39,7 +39,7 @@ theorem escape_of_small_traces (ha : ADFamily A) (hs : ¬ InIdeal A s)
     apply not_infinite.mp
     intro hi
     obtain ⟨a,ham,he⟩ := sat _ diff_subset hi
-    have ht : a ∈ traces A s := ⟨ham,he.mono (fun _ h => ⟨h.1.1,h.2⟩)⟩
+    have ht : a ∈ traces A s := ⟨ham,by apply he.mono; exact fun _ h => ⟨h.1.1,h.2⟩⟩
     obtain ⟨x,hx⟩ := he.nonempty
     exact hx.1.2 (mem_iUnion₂.mpr ⟨a,ht,hx.2⟩)
   let f (a : Set ℕ) : Set s := Subtype.val ⁻¹' a

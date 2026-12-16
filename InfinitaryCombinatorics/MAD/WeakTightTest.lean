@@ -20,7 +20,7 @@ variable {X Y : Type} {I : SetIdeal X} {J : SetIdeal Y}
 many rows, with infinite intersections on those rows. -/
 def WeakTightIdeal (I : SetIdeal X) : Prop :=
   ∀ S : ℕ → Set X, (∀ n, Positive I (S n)) →
-    ∃ b : Set X, I.Small b ∧ {n | (S n ∩ b).Infinite}.Infinite
+    ∃ b : Set X, I.Small (· ∈ b) ∧ {n | (S n ∩ b).Infinite}.Infinite
 
 theorem WeakTightIdeal.of_katetov (h : WeakTightIdeal I) (hk : Katetov I J) :
     WeakTightIdeal J := by
@@ -71,14 +71,14 @@ theorem wt_rows (ha : ADFamily A) {s : Set ℕ} (hs : ¬ InIdeal A s) :
       fun b hb => ?_⟩
     apply ((ideal_traces_finite ha hb).preimage inj.injOn).subset
     intro i hi
-    exact ⟨(f i).property.1,hi.mono (fun _ h => ⟨h.2,h.1.2⟩)⟩
+    exact ⟨(f i).property.1,by apply hi.mono; exact (fun _ h => ⟨h.2,h.1.2⟩)⟩
   let t := s \ ⋃ a ∈ traces A s, a
   have ht : t.Infinite := fun fin => hs ⟨_,not_infinite.mp inf,fun _ h => h.1,fin⟩
   have ho : t ∈ Orthogonal A := by
     intro a ha'
     apply not_infinite.mp
     intro hit
-    have mem : a ∈ traces A s := ⟨ha',hit.mono (fun _ h => ⟨h.1.1,h.2⟩)⟩
+    have mem : a ∈ traces A s := ⟨ha',by apply hit.mono; exact (fun _ h => ⟨h.1.1,h.2⟩)⟩
     obtain ⟨i,hi⟩ := hit.nonempty
     exact hi.1.2 (mem_iUnion₂.mpr ⟨a,mem,hi.2⟩)
   exact ⟨fun _ => t,fun _ => ⟨diff_subset,ht⟩,fun b hb =>

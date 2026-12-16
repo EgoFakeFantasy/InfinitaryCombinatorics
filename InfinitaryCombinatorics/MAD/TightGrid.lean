@@ -34,7 +34,7 @@ theorem cells_ad : R0.AlmostDisjoint (range cell) := by
     exact fun _ h => (ne (congrArg cell (cell_unique h.1 h.2))).elim
 
 def ThinRows (U : SetIdeal ℕ) (A : Set (Set ℕ)) : Prop :=
-  ∀ a ∈ A, U.Small (axis '' a)
+  ∀ a ∈ A, U.Small (· ∈ axis '' a)
 
 theorem cells_thin (free : Admissible U) : ThinRows U (range cell) := by
   rintro _ ⟨p,rfl⟩
@@ -42,7 +42,7 @@ theorem cells_thin (free : Admissible U) : ThinRows U (range cell) := by
   rintro _ ⟨k,h,rfl⟩
   exact axis_of_mem (cell_row p h)
 
-theorem ThinRows.insert (h : ThinRows U A) (small : U.Small (axis '' a)) :
+theorem ThinRows.insert (h : ThinRows U A) (small : U.Small (· ∈ axis '' a)) :
     ThinRows U (insert a A) := by
   rintro s hs
   rcases mem_insert_iff.mp hs with rfl | m
@@ -50,9 +50,9 @@ theorem ThinRows.insert (h : ThinRows U A) (small : U.Small (axis '' a)) :
   exact h s m
 
 theorem ThinRows.ideal (h : ThinRows U A) (free : Admissible U) (ha : InIdeal A a) :
-    U.Small (axis '' a) := by
+    U.Small (· ∈ axis '' a) := by
   obtain ⟨F,hF,sub,err⟩ := ha
-  have all : U.Small (axis '' (⋃ b ∈ F, b)) := by
+  have all : U.Small (· ∈ (axis '' (⋃ b ∈ F, b))) := by
     clear err
     induction F,hF using Set.Finite.induction_on with
     | empty => simpa using U.empty_small
@@ -81,7 +81,7 @@ theorem ThinRows.not_tight (h : ThinRows U A) (free : Admissible U)
   exact disjoint_left.mp miss x y
 
 theorem thin_iff_pairwise (inf : A.Infinite) :
-    ThinRows U A ↔ A.Pairwise (fun a _ => U.Small (axis '' a)) := by
+    ThinRows U A ↔ A.Pairwise (fun a _ => U.Small (· ∈ axis '' a)) := by
   refine ⟨fun h a ha _ _ _ => h a ha,fun h a ha => ?_⟩
   obtain ⟨b,hb,ne⟩ := (inf.diff (finite_singleton a)).nonempty
   exact h ha hb fun e => ne e.symm

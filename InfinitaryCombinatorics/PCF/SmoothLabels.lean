@@ -47,7 +47,7 @@ theorem onSupport_image_local (g : I → X) (hr : ∀ x, (b x).IsRegular)
   exact completeOn_image_iff g hr S hp
 
 theorem below_iff_onSupport (hr : ∀ i, (a i).IsRegular) :
-    (belowIdeal a τ).Small S ↔ ∀ ν, OnSupport a S ν → ν < τ := by
+    (belowIdeal a τ).Small (· ∈ S) ↔ ∀ ν, OnSupport a S ν → ν < τ := by
   constructor
   · rintro h ν ⟨U,hu,hn,ht⟩
     exact (cofBelow_iff a ht τ).mp (h U hu hn)
@@ -57,7 +57,7 @@ theorem below_iff_onSupport (hr : ∀ i, (a i).IsRegular) :
 
 theorem below_image_iff (g : I → X) (hr : ∀ x, (b x).IsRegular)
     (hp : ∀ i, #I < b (g i)) (S : Set I) :
-    (belowIdeal b τ).Small (g '' S) ↔ (belowIdeal (b ∘ g) τ).Small S := by
+    (belowIdeal b τ).Small (· ∈ (g '' S)) ↔ (belowIdeal (b ∘ g) τ).Small (· ∈ S) := by
   rw [below_iff_onSupport hr,below_iff_onSupport (a := b ∘ g) (fun i => hr (g i))]
   simp only [onSupport_image_local g hr S (fun i _ => (mk_set_le S).trans_lt (hp i))]
 

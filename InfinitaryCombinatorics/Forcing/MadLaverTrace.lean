@@ -64,7 +64,7 @@ theorem guessed_mono {g h : Test} (le : g ≤ h) : guessed g ⊆ guessed h := by
   exact ⟨m,hm,lt.trans_le (le _)⟩
 
 def trace : SetIdeal (List ℕ) where
-  Small W := ∃ g, {x | Often W x} ⊆ guessed g
+  Small W := ∃ g, {x | Often {w | W w} x} ⊆ guessed g
   empty_small := by
     refine ⟨0,fun _ h => ?_⟩
     obtain ⟨_,_,h'⟩ := h 0
@@ -77,7 +77,7 @@ def trace : SetIdeal (List ℕ) where
   union_small := by
     rintro W U ⟨g,hg⟩ ⟨f,hf⟩
     refine ⟨g ⊔ f,fun x hx => ?_⟩
-    by_cases h : Often W x
+    by_cases h : Often {t | W t} x
     · exact guessed_mono le_sup_left (hg h)
     unfold Often at h
     push Not at h
@@ -87,7 +87,7 @@ def trace : SetIdeal (List ℕ) where
     exact ⟨m,(le_max_left _ _).trans hm,e.resolve_left (hN m ((le_max_right _ _).trans hm))⟩
 
 theorem trace_iff (W : Set (List ℕ)) :
-    trace.Small W ↔ ∃ u : ℕ → Test, {x | Often W x} ⊆ ⋃ i, guessed (u i) :=
+    trace.Small (· ∈ W) ↔ ∃ u : ℕ → Test, {x | Often W x} ⊆ ⋃ i, guessed (u i) :=
   one_test _
 
 theorem trace_admissible : Admissible trace := by

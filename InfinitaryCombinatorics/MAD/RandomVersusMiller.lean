@@ -23,7 +23,7 @@ open MADTheory
 
 theorem short_seed (e : ℕ ≃ List ℕ) :
     ∃ A, R0.AlmostDisjoint A ∧ #A < 𝔠 ∧
-      ∀ a ∈ A, MadMiller.trace.Small (e '' a) := by
+      ∀ a ∈ A, MadMiller.trace.Small (· ∈ e '' a) := by
   let r (n : ℕ) := range fun k : ℕ => e.symm [n,k]
   have inj : Function.Injective r := by
     intro i j eq
@@ -49,12 +49,12 @@ theorem short_seed (e : ℕ ≃ List ℕ) :
     omega
 
 theorem destroyed {A : Set (Set ℕ)} (e : ℕ ≃ List ℕ) (h : MAD A)
-    (g : ∀ a ∈ A, MadMiller.trace.Small (e '' a)) :
+    (g : ∀ a ∈ A, MadMiller.trace.Small (· ∈ e '' a)) :
     ∃ w : ℕ → MadMiller.Algebra, InfiniteName w ∧
       (⨅ a : A, finiteOn w a.val) ≠ ⊥ := by
   have red : Katetov (generatedIdeal A) MadMiller.trace := by
     refine ⟨e.symm,katetovMap_generated_iff.mpr ⟨fun i => ?_,fun a ha => ?_⟩⟩
-    · change MadMiller.trace.Small (e.symm ⁻¹' {i})
+    · change MadMiller.trace.Small (· ∈ e.symm ⁻¹' {i})
       rw [← e.image_eq_preimage_symm,image_singleton]
       exact MadMiller.trace_admissible.2 _
     · rw [← e.image_eq_preimage_symm]

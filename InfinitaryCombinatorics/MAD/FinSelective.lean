@@ -35,11 +35,11 @@ theorem FinSelective.canjar (hs : J.FinSelective) : J.FinCanjar := by
   rwa [iUnion_singleton_eq_range]
 
 theorem FinPositive.late {Y : ℕ → Set ℕ} (h : J.FinPositive (range Y))
-    (hj : J.Admissible) {b : Set ℕ} (hb : J.Small b) (k : ℕ) :
+    (hj : J.Admissible) {b : Set ℕ} (hb : J.Small (· ∈ b)) (k : ℕ) :
     ∃ i > k, Disjoint (Y i) b := by
   have fin : (⋃ i ∈ Iic k, Y i).Finite :=
     (finite_Iic k).biUnion fun i _ => (h.1 _ (mem_range_self i)).1
-  obtain ⟨_,⟨i,rfl⟩,hd⟩ := h.2 _ (J.union_small hb (hj.finite_small fin))
+  obtain ⟨_,⟨i,rfl⟩,hd⟩ := h.2 (b ∪ ⋃ i ∈ Iic k, Y i) (J.union_small hb (hj.finite_small fin))
   refine ⟨i,lt_of_not_ge fun l => ?_,hd.mono_right subset_union_left⟩
   obtain ⟨a,ha⟩ := (h.1 _ (mem_range_self i)).2
   exact disjoint_left.mp hd ha (.inr (mem_iUnion₂.mpr ⟨i,l,ha⟩))
@@ -151,7 +151,7 @@ theorem FinSelective.sparse (hs : J.FinSelective) (hj : J.Admissible)
   choose p lo sep sub using fun n => (mem n).2.2
   obtain ⟨a,m,inj,dist⟩ := SparsePackets.choose_separated mono up p sep
   have ai : (range a).Infinite := infinite_range_of_injective inj
-  let g := Nat.nth (range a)
+  let g := Nat.nth (range a).Mem
   have hr : range g = range a := Nat.range_nth_of_infinite ai
   have hm : StrictMono g := Nat.nth_strictMono ai
   have ge (i) : g i ∈ range a := by rw [← hr]; exact mem_range_self _

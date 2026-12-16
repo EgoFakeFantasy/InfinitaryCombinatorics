@@ -112,7 +112,7 @@ Conditions are nonempty perfect subsets of Cantor space ordered by inclusion. [E
 
 ## Extension and consistency index · 扩张与一致性索引
 
-The [Suslin project](../Principles/Suslin/README.md) pins YesMetaZFC 7b7a99e under Lean 4.36. The main Mathlib library and the bundled FI MAD paper use a different pin under Lean 4.30. Links in this table point to the precise implementations. The upstream results are dependencies available at their own pin.
+The [Suslin project](../Principles/Suslin/README.md) pins YesMetaZFC 7b7a99e under Lean 4.36. The main Mathlib library, FI MAD, Jensen and CountableSupport use the same pin. Links in this table point to the precise implementations. The upstream results are dependencies available at their own pin.
 Suslin 子项目和主库使用不同工具链。下表按版本区分上游证书、已接入的推导和待计算的扩张不变量。
 
 | Result or API · 结果或接口 | Assumptions and conclusion · 前提与结论 |

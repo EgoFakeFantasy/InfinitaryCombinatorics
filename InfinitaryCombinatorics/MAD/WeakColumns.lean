@@ -13,7 +13,7 @@ theorem refine_rows (R : ℕ → Set ℕ) (hi : ∀ n, (R n).Infinite)
     (hx : ColumnSplitting (range X)) (hc : #M < 𝔠) :
     ∃ (w : Word) (k : ℕ → ℕ) (U : ℕ → Set ℕ), Fresh (labels M) w ∧
       (range k).Infinite ∧ (∀ n, U n ⊆ R (k n)) ∧ (∀ n, (U n).Infinite) ∧
-      ∀ i < w.stop, (rowIdeal U).Small (side (X i) (w.bit i))ᶜ := by
+      ∀ i < w.stop, (rowIdeal U).Small (· ∈ side (X i) (w.bit i))ᶜ := by
   have hu : Positive (rowIdeal R) univ := by
     apply (infinite_univ (α := ℕ)).mono
     intro n _
@@ -42,7 +42,7 @@ theorem refine_rows (R : ℕ → Set ℕ) (hi : ∀ n, (R n).Infinite)
   by_contra! hge
   have hmn : m ≤ n := by omega
   have hkn := hr (show (R (k n) ∩ (Q m \ T)).Infinite from
-    hin'.mono fun _ h => ⟨h.1.1,hq hmn h.1.2,h.2⟩)
+    by apply hin'.mono; exact fun _ h => ⟨h.1.1,hq hmn h.1.2,h.2⟩)
   have := hle n
   omega
 
@@ -51,7 +51,7 @@ meeting each selected row finitely these tails also enforce the master label. -/
 theorem trim_rows (st : Stage D M) (hsb : R0.splittingNumber ≤ boundingNumber)
     (hw : Fresh (labels M) w) {U : ℕ → Set ℕ}
     (hi : ∀ n, (U n).Infinite) (ho : ∀ n, U n ∈ Orthogonal (family D M))
-    (hh : ∀ i < w.stop, (rowIdeal U).Small (side (X i) (w.bit i))ᶜ) :
+    (hh : ∀ i < w.stop, (rowIdeal U).Small (· ∈ side (X i) (w.bit i))ᶜ) :
     ∃ V : ℕ → Set ℕ, (∀ n, V n ⊆ U n) ∧ (∀ n, (V n).Infinite) ∧
       (⋃ n, V n) ∈ Orthogonal (family D M) ∧
       ∀ y ⊆ ⋃ n, V n, (∀ n, (y ∩ V n).Finite) → Follows X w y := by
@@ -61,7 +61,7 @@ theorem trim_rows (st : Stage D M) (hsb : R0.splittingNumber ≤ boundingNumber)
   have hE : #E < boundingNumber := ((mk_union_le _ _).trans_lt
     (add_lt_of_lt aleph0_lt_splittingNumber.le (short_lt st hw)
       (mk_range_le.trans_lt hlt))).trans_le hsb
-  have small : ∀ a ∈ E, (rowIdeal U).Small a := by
+  have small : ∀ a ∈ E, (rowIdeal U).Small (· ∈ a) := by
     rintro a (ha | ⟨i,rfl⟩)
     · exact finite_empty.subset fun n h => (h (ho n a (short_sub ha))).elim
     · exact hh _ i.property

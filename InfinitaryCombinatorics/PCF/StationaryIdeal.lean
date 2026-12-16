@@ -99,7 +99,7 @@ theorem nonstationaryIdeal_isProper
     (nonstationaryIdeal alpha hCof).IsProper := by
   intro hSmall
   have hNonstationary : Nonstationary (Set.univ : Set alpha) := by
-    simpa only [Set.setOf_true] using hSmall
+    simpa only [Set.setOf_true] using (nonstationaryIdeal_small_iff hCof _).mp hSmall
   exact (nonstationary_iff_not_stationary Set.univ).mp hNonstationary
     (univ_stationary hCof)
 

@@ -43,8 +43,7 @@ theorem prefixCode_exists (hk : κ.IsRegular) {A : Point κ → Set (Point κ)}
   have hm : StrictMono e := fun {_ i} h => (note i).1 _ h
   refine ⟨fun B => e (Function.invFun A B),fun x => A (Function.invFun e x),
     fun B h => ?_,fun B h => ?_,fun _ _ => (note _).2.2⟩
-  · dsimp only
-    rw [Function.leftInverse_invFun hm.injective]
+  · rw [Function.leftInverse_invFun hm.injective]
     exact Function.invFun_eq h
   · have hb := (note (Function.invFun A B)).2.1
     rw [Function.invFun_eq h] at hb
@@ -177,7 +176,7 @@ theorem successorRows_of_list (hk : κ.IsRegular) (hu : ℵ₀ < κ)
   have diag := diagonalClubHypothesis_of_small_initial_segments hn
     (smallInitialSegments_ord_toType_of_isRegular hk)
   choose up hup using fun t : Point κ => exists_gt (q.tag (L t))
-  refine ⟨R,hr,_,diag (fun t => Ici (up t)) (fun _ => isClub_Ici _),fun z hz h => ?_⟩
+  refine ⟨R,hr,_,diag (fun t => Ici (up t)) (fun _ => PcfProject.isClub_Ici _),fun z hz h => ?_⟩
   have hns : ¬ ∃ v, v ⋖ z := by
     rintro ⟨v,hv⟩
     obtain ⟨_,_,hy,hyz⟩ := (hlim z h).2 _ hv.1

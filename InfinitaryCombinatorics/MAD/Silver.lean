@@ -132,7 +132,7 @@ theorem Happy.analytic_frechet (hh : J.Happy)
     (h : AnalyticSet (codes J) ∨ AnalyticSet (codes J)ᶜ) : J.Frechet := by
   apply frechet_of_ramsey hh.1
   rcases h with ha | ha
-  · exact (hh.analytic_ramsey (E := {s | J.Small s}) ha).compl
+  · exact (hh.analytic_ramsey (E := {s | J.Small (· ∈ s)}) ha).compl
   · exact hh.analytic_ramsey ha
 
 theorem Happy.analytic_not_tall (hh : J.Happy)

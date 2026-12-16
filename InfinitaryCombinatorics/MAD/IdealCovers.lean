@@ -60,7 +60,7 @@ def Pack (U : Set (Set (ℕ → Bool))) (s : Set ℕ) :=
 /-- Compactness is applied to the whole Cantor space. For a small b,
 add the open coordinate terms for points outside b to the given cover.
 The finitely many extra terms chosen form the required block. -/
-theorem pack_positive (proper : ¬ J.Small (univ : Set ℕ)) (ho : ∀ V ∈ U, IsOpen V)
+theorem pack_positive (proper : ¬ J.Small (· ∈ (univ : Set ℕ))) (ho : ∀ V ∈ U, IsOpen V)
     (cover : J.codes ⊆ ⋃₀ U) : FinPositive J {s | Pack U s} := by
   refine ⟨fun s hs => ⟨hs.1,hs.2.1⟩,fun b hb => ?_⟩
   let W := U ∪ bit '' bᶜ
@@ -123,7 +123,7 @@ def MengerCodes (J : SetIdeal ℕ) : Prop := SelectCodes J {univ}
 
 variable {J : SetIdeal ℕ}
 
-theorem selectCodes_iff (proper : ¬ J.Small (univ : Set ℕ)) (T : Set (Set ℕ)) :
+theorem selectCodes_iff (proper : ¬ J.Small (· ∈ (univ : Set ℕ))) (T : Set (Set ℕ)) :
     J.SelectCodes T ↔ ∀ X : ℕ → Set (Set ℕ), (∀ n, J.FinPositive (X n)) →
       ∃ Y : ℕ → Set (Set ℕ), (∀ n, (Y n).Finite ∧ Y n ⊆ X n) ∧
         ∀ D ∈ T, J.FinPositive (⋃ n ∈ D, Y n) := by
@@ -147,7 +147,7 @@ theorem selectCodes_iff (proper : ¬ J.Small (univ : Set ℕ)) (T : Set (Set ℕ
       exact (hx n).1 _ hn.1
     intro b hb
     obtain ⟨x,hx⟩ := realize b
-    have mem : x ∈ J.codes := show J.Small (supp x) from hx.symm ▸ hb
+    have mem : x ∈ J.codes := show J.Small (· ∈ supp x) from hx.symm ▸ hb
     obtain ⟨n,hn,W,hw,hxW⟩ := mem_iUnion₂.mp (hd D hD mem)
     obtain ⟨s,hs,rfl⟩ := (hv n).2 hw
     exact ⟨s,mem_iUnion₂.mpr ⟨n,hn,hs,hw⟩,hx ▸ (show Disjoint s (supp x) from hxW)⟩
@@ -165,11 +165,11 @@ theorem selectCodes_iff (proper : ¬ J.Small (univ : Set ℕ)) (T : Set (Set ℕ
   obtain ⟨W,hw,hx⟩ := cov n ⟨s,hs⟩ hx
   exact mem_iUnion₂.mpr ⟨n,hn,W,mem_iUnion.mpr ⟨⟨s,hs⟩,hw⟩,hx⟩
 
-theorem hurewiczCodes_iff (proper : ¬ J.Small (univ : Set ℕ)) :
+theorem hurewiczCodes_iff (proper : ¬ J.Small (· ∈ (univ : Set ℕ))) :
     J.HurewiczCodes ↔ J.FinHurewicz :=
   selectCodes_iff proper _
 
-theorem mengerCodes_iff (proper : ¬ J.Small (univ : Set ℕ)) :
+theorem mengerCodes_iff (proper : ¬ J.Small (· ∈ (univ : Set ℕ))) :
     J.MengerCodes ↔ J.FinCanjar := by
   unfold MengerCodes
   rw [selectCodes_iff proper]

@@ -705,7 +705,7 @@ theorem diagonalCofinalHypothesis_of_small_initial_segments
       | inl hTop =>
           letI : OrderTop alpha := hTop
           intro a
-          have hTopDiag : DiagonalInter C (Top.top : alpha) := by
+          have hTopDiag : (Top.top : alpha) ∈ DiagonalInter C := by
             intro beta _hbeta
             exact (hClub beta).isCofinal.top_mem
           exact Exists.intro (Top.top : alpha) (And.intro hTopDiag le_top)
@@ -720,7 +720,7 @@ theorem diagonalCofinalHypothesis_of_small_initial_segments
           let next (x : alpha) : alpha :=
             Classical.choose ((hInterClub x).isCofinal x)
           have hnext_mem (x : alpha) :
-              Set.iInter (fun beta : Set.Iic x => C beta.1) (next x) :=
+              next x ∈ Set.iInter (fun beta : Set.Iic x => C beta.1) :=
             (Classical.choose_spec ((hInterClub x).isCofinal x)).left
           have hnext_ge (x : alpha) : x <= next x :=
             (Classical.choose_spec ((hInterClub x).isCofinal x)).right
@@ -734,7 +734,7 @@ theorem diagonalCofinalHypothesis_of_small_initial_segments
           have hg_mono : Monotone g :=
             monotone_nat_of_le_succ hg_le_succ
           have hg_succ_mem (n : Nat) {beta : alpha}
-              (hbeta : beta <= g n) : C beta (g (n + 1)) := by
+              (hbeta : beta <= g n) : g (n + 1) ∈ C beta := by
             rw [hg_succ]
             exact Set.mem_iInter.mp (hnext_mem (g n))
               (Subtype.mk beta hbeta)
@@ -745,8 +745,8 @@ theorem diagonalCofinalHypothesis_of_small_initial_segments
               ((Order.aleph0_le_cof.lt_of_ne' hcof).trans_le' (by
                 simpa using Cardinal.mk_range_le_lift (f := g)))
           let b : alpha := sSup (Set.range g)
-          have hbDiag : DiagonalInter C b := by
-            change (forall beta, beta < b -> C beta b)
+          have hbDiag : b ∈ DiagonalInter C := by
+            change (forall beta, beta < b -> b ∈ C beta)
             intro beta hbeta
             change beta < sSup (Set.range g) at hbeta
             have hExists :=
@@ -773,7 +773,7 @@ theorem diagonalCofinalHypothesis_of_small_initial_segments
                     have htailMono : Monotone tail := by
                       intro i j hij
                       exact hg_mono (Nat.add_le_add_left hij (n + 1))
-                    have htailUpper : upperBounds (Set.range tail) b := by
+                    have htailUpper : b ∈ upperBounds (Set.range tail) := by
                       intro z hz
                       cases Set.mem_range.mp hz with
                       | intro k hk =>
@@ -782,7 +782,7 @@ theorem diagonalCofinalHypothesis_of_small_initial_segments
                             le_csSup hgBdd
                               (Set.mem_range_self (n + 1 + k))
                     have htailLeast :
-                        lowerBounds (upperBounds (Set.range tail)) b := by
+                        b ∈ lowerBounds (upperBounds (Set.range tail)) := by
                       intro c hc
                       change sSup (Set.range g) <= c
                       apply csSup_le (Set.range_nonempty g)
@@ -980,7 +980,7 @@ theorem exists_stationary_eqOn_const_of_small_codomain
     (hS : Stationary S) :
     exists b : beta, exists T : Set alpha,
       T <= S /\ Stationary T /\ Set.EqOn f (fun _ => b) T := by
-  let fiber : beta -> Set alpha := fun b => {a | S a /\ f a = b}
+  let fiber : beta -> Set alpha := fun b => {a | a ∈ S /\ f a = b}
   have hUnion : Set.iUnion fiber = S := by
     ext a
     simp only [Set.mem_iUnion]

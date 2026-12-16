@@ -31,7 +31,7 @@ theorem GammaRepresentable.cofinal_probe
   refine ⟨T,b,hsize,hr,fun t => hsize.symm.trans_lt (hp t),hb,fun ξ hξ => ?_⟩
   obtain ⟨U,hu,hU⟩ := exists_ultrafilterDual_ideal_extending _ hj
   obtain ⟨s⟩ := strict_scale_of_tcf hr hc ht
-  have he' : U.Eventually {t | ξ < b t ∧ b t < μ} :=
+  have he' : U.Eventually (fun t => ξ < b t ∧ b t < μ) :=
     hU _ (J.eventually_mono (he ξ hξ) fun t h => ⟨h,hb t⟩)
   exact ⟨U,hu,fun h => (hu.small_iff_not_eventually _).mp h he',
     tcf_of_scale _ ht ((s.withLargerIdeal _ hU).toScale hu.isProper)⟩

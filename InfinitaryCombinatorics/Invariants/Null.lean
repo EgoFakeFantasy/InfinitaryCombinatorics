@@ -25,7 +25,7 @@ def law : Measure (ℕ → Bool) := Measure.infinitePi coin
 instance : IsProbabilityMeasure law := by unfold law; infer_instance
 
 def nullIdeal : SetIdeal (ℕ → Bool) where
-  Small s := law s = 0
+  Small s := law {x | s x} = 0
   empty_small := measure_empty
   subset_small h h' := measure_mono_null h' h
   union_small h h' := measure_union_null h h'
@@ -51,7 +51,7 @@ theorem trial (n k : ℕ) :
 def strikes (f : ℕ → ℕ) : Set (ℕ → Bool) :=
   {x | ∃ᶠ n in atTop, x (Nat.pair n (f n)) = true}
 
-theorem strikes_small (f) : nullIdeal.Small (strikes f) := by
+theorem strikes_small (f) : nullIdeal.Small (· ∈ strikes f) := by
   apply measure_setOf_frequently_eq_zero (μ := law)
   simp_rw [trial]
   rw [ENNReal.tsum_geometric_add_one]
@@ -73,14 +73,15 @@ theorem row_bound {s : Set (ℕ → Bool)} (n : ℕ) (F : Finset ℕ)
     exact h x hx k hk
   · unfold law
     rw [Measure.infinitePi_pi coin (fun _ _ => measurableSet_singleton _),Finset.prod_map]
-    simp [e,row_probability,miss]
+    change (∏ k ∈ F, coin (Nat.pair n k) {false}) ≤ _
+    simp [row_probability,miss]
 
 def dry (n : ℕ) : Set (ℕ → Bool) := {x | ∀ k, x (Nat.pair n k) = false}
 
-theorem dry_small (n) : nullIdeal.Small (dry n) := by
+theorem dry_small (n) : nullIdeal.Small (· ∈ dry n) := by
   apply nonpos_iff_eq_zero.mp
   exact ge_of_tendsto' (miss_decay n) fun m => by
-    simpa only [Finset.card_range] using
+    simpa only [Finset.card_range] using!
       row_bound (s := dry n) n (Finset.range m) (fun _ hx k _ => hx k)
 
 theorem null_admissible : Admissible nullIdeal := by

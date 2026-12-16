@@ -44,7 +44,7 @@ theorem positive_generator_images
     exact hg i (mem_iUnion₂.mpr ⟨b,hn,hx⟩)
   have small : InIdeal A (f '' b) := Classical.byContradiction fun hn => nd ⟨hm,hn⟩
   apply hit.image inj'
-  apply (orthogonal_generated_iff.mpr ho _ small).subset
+  apply (orthogonal_generated_iff.mpr ho (f '' b) small).subset
   rintro _ ⟨_,⟨⟨i,rfl⟩,hi⟩,rfl⟩
   exact ⟨(he i).symm ▸ i.property,mem_image_of_mem _ hi⟩
 

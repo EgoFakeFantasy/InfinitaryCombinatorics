@@ -23,7 +23,7 @@ theorem cof_null_le_continuum : cofinality nullIdeal ≤ 𝔠 := by
   classical
   obtain ⟨U,_,hb⟩ := open_sequence
   let decode (a : ℕ → Set ℕ) := ⋂ n, ⋃ i ∈ a n, U i
-  let B := {s | s ∈ range decode ∧ nullIdeal.Small s}
+  let B := {s | s ∈ range decode ∧ nullIdeal.Small (· ∈ s)}
   have hB : Basis nullIdeal B := by
     refine ⟨fun _ h => h.2,?_⟩
     intro s hs

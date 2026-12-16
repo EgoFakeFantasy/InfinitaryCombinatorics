@@ -20,7 +20,7 @@ variable {I : Type u} [LinearOrder I] {μ ν : Cardinal.{u}} {k : I → Cardinal
 terminal interval below i, with a prescribed finite-row tcf. -/
 def RowCutTcf (k : I → Cardinal.{u}) (C : Set I) (i : I) (n : ℕ)
     (ν : Cardinal.{u}) : Prop :=
-  ν.IsRegular ∧ ∃ U : Ideal I, U.IsUltrafilterDual ∧ U.Eventually (C ∩ Iio i : Set I) ∧
+  ν.IsRegular ∧ ∃ U : Ideal I, U.IsUltrafilterDual ∧ U.Eventually (· ∈ (C ∩ Iio i : Set I)) ∧
     (∀ j < i, U.Eventually (fun t => j < t)) ∧
     HasTrueCofinality (frame (fun j => finStep (k j) (n+1)) U) (length ν)
 
@@ -52,7 +52,7 @@ theorem rowCutTcf_of_tail (hk : ∀ j, ℵ₀ ≤ k j) (hp : ∀ j, #I < k j)
 theorem RowCutTcf.onSupport (h : RowCutTcf k C i n ν) :
     OnSupport (fun j => finStep (k j) (n+1)) C ν := by
   obtain ⟨_,U,hu,hc,_,ht⟩ := h
-  exact ⟨U,hu,fun hs => hu.not_small_and_compl_small C
+  exact ⟨U,hu,fun hs => hu.not_small_and_compl_small (· ∈ C)
     ⟨hs,U.eventually_mono hc (fun _ h => h.1)⟩,ht⟩
 
 /-- A genuine jump at a cut is witnessed by just one ultrafilter

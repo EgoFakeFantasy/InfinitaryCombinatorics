@@ -49,7 +49,7 @@ private theorem tables (m : ℕ) : ∃ enc : Pattern → ℕ, ∃ dec : ℕ → 
 
 theorem pack_patterns (g w : ℕ → ℕ) :
     ∃ enc : Pattern → ℕ → ℕ, ∀ S : ℕ → Finset ℕ, (∀ n, (S n).card ≤ w n) →
-      ∃ B : Set Real₂, category.Small B ∧ ∀ p f, EventuallyLE f g →
+      ∃ B : Set Real₂, category.Small (· ∈ B) ∧ ∀ p f, EventuallyLE f g →
         (∃ N, ∀ n ≥ N, enc p n ∈ S n) → avoid p f ⊆ B := by
   let m (n) := stop g n (w n)
   choose e d hd using fun n => tables (m n)

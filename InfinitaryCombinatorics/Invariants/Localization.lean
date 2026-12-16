@@ -13,7 +13,7 @@ open scoped ENNReal
 def Caught (f : ℕ → ℕ) (S : ℕ → Finset ℕ) : Prop :=
   ∃ N, ∀ n ≥ N, f n ∈ S n
 
-private theorem support_away {A : Set (ℕ → Bool)} (ha : nullIdeal.Small A) :
+private theorem support_away {A : Set (ℕ → Bool)} (ha : nullIdeal.Small (· ∈ A)) :
     ∃ K : Set (ℕ → Bool), IsClosed K ∧ K.Nonempty ∧ K ⊆ Aᶜ ∧
       ∀ U, IsOpen U → ∀ x ∈ K, x ∈ U → 0 < law (U ∩ K) := by
   obtain ⟨V,hv,ho,hm⟩ := A.exists_isOpen_lt_of_lt (μ := law) 1 (by
@@ -76,7 +76,7 @@ private theorem few_missed (n w : ℕ) (hw : ∀ m ≥ w, miss n ^ m < (2⁻¹ :
   · exact ⟨∅,by simp,fun h => (hs h).elim⟩
 
 theorem null_localization :
-    ∃ width : ℕ → ℕ, ∀ A : Set (ℕ → Bool), nullIdeal.Small A →
+    ∃ width : ℕ → ℕ, ∀ A : Set (ℕ → Bool), nullIdeal.Small (· ∈ A) →
       ∃ S : ℕ → Finset ℕ, (∀ n, (S n).card ≤ width n) ∧
         ∀ f, strikes f ⊆ A → Caught f S := by
   have size (n : ℕ) := eventually_atTop.mp ((miss_decay n).eventually

@@ -19,7 +19,7 @@ variable {I : Type}
 variable {code : Bits → ℕ → ℕ}
 
 theorem predicts_null {p : PredictorCode (Algebra I)}
-    (m : Measurable code) (small : ∀ p, nullIdeal.Small {x | Predicts (code x) p})
+    (m : Measurable code) (small : ∀ p, nullIdeal.Small (· ∈ {x | Predicts (code x) p}))
     (hp : PredictorName p) :
     {i | predictsValue (realName i code) p ≠ ⊥}.Countable := by
   obtain ⟨e,f,mf,active,answer,coh,S,c,ind⟩ := read_predictor hp

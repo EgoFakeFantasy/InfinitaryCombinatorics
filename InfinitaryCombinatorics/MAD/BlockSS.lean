@@ -98,9 +98,9 @@ theorem OmegaBlockSS.tight (h : OmegaBlockSS A) (ha : R0.AlmostDisjoint A) :
   refine ⟨ha,?_⟩
   intro X hx
   have hi (i) : (X i).Infinite := fun fin => hx i (inIdeal_of_finite _ fin)
-  let f i := Nat.nth (X i)
-  have m (i) : StrictMono (f i) := Nat.nth_strictMono (p := X i) (hi i)
-  have r (i) : range (f i) = X i := Nat.range_nth_of_infinite (p := X i) (hi i)
+  let f i := Nat.nth (X i).Mem
+  have m (i) : StrictMono (f i) := Nat.nth_strictMono (p := (· ∈ X i)) (hi i)
+  have r (i) : range (f i) = X i := Nat.range_nth_of_infinite (p := (· ∈ X i)) (hi i)
   let B (i j : ℕ) : Set ℕ := {f i j}
   have seq (i) : BlockSeq (B i) := by
     refine ⟨fun _ => finite_singleton _,fun _ => singleton_nonempty _,?_⟩

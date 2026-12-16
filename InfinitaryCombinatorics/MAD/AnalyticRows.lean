@@ -21,11 +21,11 @@ variable {I U : SetIdeal ℕ} {A : Set (Set ℕ)} {y : Set ℕ}
 /-- A countable list of small sets can be avoided modulo finite by
 a positive set, by assigning each point to its first owner. -/
 theorem WeakPIdeal.escape_countable (h : WeakPIdeal I) (hi : Admissible I)
-    (e : ℕ → Set ℕ) (he : ∀ i, I.Small (e i)) :
+    (e : ℕ → Set ℕ) (he : ∀ i, I.Small (· ∈ e i)) :
     ∃ y, Positive I y ∧ ∀ i, (y ∩ e i).Finite := by
   classical
   let r (k : ℕ) := if p : ∃ i, k ∈ e i then Nat.find p else k
-  have hr (n) : I.Small {k | r k = n} := by
+  have hr (n) : I.Small (· ∈ {k | r k = n}) := by
     refine I.subset_small (I.union_small (he n) (hi.2 n)) ?_
     intro k hk
     change r k = n at hk
@@ -61,7 +61,7 @@ def alternatingRows (y : Set ℕ) (r : ℕ → ℕ) (t : Set ℕ) : Set ℕ :=
   {k ∈ y | phase (readBits t) (r k) = true}
 
 theorem analytic_alternatingRows (ha : AnalyticSet (codes I)) (y : Set ℕ) (r : ℕ → ℕ) :
-    AnalyticSet {x : ℕ → Bool | I.Small (alternatingRows y r {i | x i = true})} := by
+    AnalyticSet {x : ℕ → Bool | I.Small (· ∈ alternatingRows y r {i | x i = true})} := by
   letI : MetricSpace (ℕ → Bool) := TopologicalSpace.metrizableSpaceMetric (ℕ → Bool)
   letI : CompleteSpace (ℕ → Bool) := completeSpace_iff_isComplete_univ.mpr isCompact_univ.isComplete
   letI : PolishSpace (ℕ → Bool) := by constructor
@@ -76,11 +76,11 @@ theorem analytic_alternatingRows (ha : AnalyticSet (codes I)) (y : Set ℕ) (r :
   have e (x : ℕ → Bool) : readBits {j | x j = true} = x := by
     funext i
     simp [readBits]
-  have eq : {x : ℕ → Bool | I.Small (alternatingRows y r {i | x i = true})} =
+  have eq : {x : ℕ → Bool | I.Small (· ∈ alternatingRows y r {i | x i = true})} =
       F ⁻¹' codes I := by
     ext x
-    change I.Small (alternatingRows y r {i | x i = true}) ↔ I.Small (fun k => F x k = true)
-    have same : (alternatingRows y r {i | x i = true} : ℕ → Prop) = fun k => F x k = true := by
+    change I.Small (· ∈ alternatingRows y r {i | x i = true}) ↔ I.Small (fun k => F x k = true)
+    have same : (fun k => k ∈ alternatingRows y r {i | x i = true}) = fun k => F x k = true := by
       funext k
       change (k ∈ y ∧ phase (readBits {i | x i = true}) (r k) = true) = (F x k = true)
       rw [e]
@@ -114,24 +114,24 @@ private theorem phase_flip {t : Set ℕ} {m n : ℕ} (hm : m ∈ t) (h : m < n) 
 positivity, including when one fibre is already positive. -/
 theorem analytic_small_image (ha : AnalyticSet (codes I)) (hy : Positive I y)
     (hu : U.IsUltrafilterDual) (free : Admissible U) (r : ℕ → ℕ) :
-    ∃ z ⊆ y, Positive I z ∧ U.Small (r '' z) := by
+    ∃ z ⊆ y, Positive I z ∧ U.Small (· ∈ r '' z) := by
   classical
   by_contra bad
-  have transfer (z : Set ℕ) (sub : z ⊆ y) (small : U.Small (r '' z)) : I.Small z := by
+  have transfer (z : Set ℕ) (sub : z ⊆ y) (small : U.Small (· ∈ r '' z)) : I.Small (· ∈ z) := by
     by_contra p
     exact bad ⟨z,sub,p,small⟩
-  let E := {t : Set ℕ | I.Small (alternatingRows y r t)}
+  let E := {t : Set ℕ | I.Small (· ∈ alternatingRows y r t)}
   obtain ⟨t,_,ht,hom⟩ := silver (E := E) (analytic_alternatingRows ha y r)
     (infinite_univ (α := ℕ))
   obtain ⟨m,hm⟩ := ht.nonempty
   let t' := t \ {m}
   let a := alternatingRows y r t
   let b := alternatingRows y r t'
-  have equiv : I.Small a ↔ I.Small b := by
+  have equiv : I.Small (· ∈ a) ↔ I.Small (· ∈ b) := by
     rcases hom with p|p
     · exact iff_of_true (p _ Subset.rfl ht) (p t' diff_subset (ht.diff (finite_singleton _)))
     exact iff_of_false (p _ Subset.rfl ht) (p t' diff_subset (ht.diff (finite_singleton _)))
-  have both : I.Small a ∧ I.Small b := by
+  have both : I.Small (· ∈ a) ∧ I.Small (· ∈ b) := by
     rcases hu.small_or_compl_small (fun i => phase (readBits t) i = true) with l|l
     · have h := transfer a (fun _ h => h.1) (U.subset_small l (by
         rintro _ ⟨_,h,rfl⟩
@@ -163,8 +163,8 @@ theorem analytic_small_image (ha : AnalyticSet (codes I)) (hy : Positive I y)
 
 theorem WeakPIdeal.escape_with_support (h : WeakPIdeal I) (hi : Admissible I)
     (ha : AnalyticSet (codes I)) (hu : U.IsUltrafilterDual) (free : Admissible U)
-    (r : ℕ → ℕ) (hc : A.Countable) (ne : A.Nonempty) (small : ∀ a ∈ A, I.Small a) :
-    ∃ z : Set ℕ, Positive I z ∧ U.Small (r '' z) ∧ ∀ a ∈ A, (z ∩ a).Finite := by
+    (r : ℕ → ℕ) (hc : A.Countable) (ne : A.Nonempty) (small : ∀ a ∈ A, I.Small (· ∈ a)) :
+    ∃ z : Set ℕ, Positive I z ∧ U.Small (· ∈ r '' z) ∧ ∀ a ∈ A, (z ∩ a).Finite := by
   obtain ⟨e,he⟩ := hc.exists_eq_range ne
   obtain ⟨y,hy,orth⟩ := h.escape_countable hi e
     (fun i => small _ (by rw [he]; exact mem_range_self i))

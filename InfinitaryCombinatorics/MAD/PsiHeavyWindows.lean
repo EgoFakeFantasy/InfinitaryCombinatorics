@@ -31,7 +31,7 @@ theorem heavy_window (ha : MAD A) (hb : ADFamily B) (same : ∀ s, InIdeal B s �
   let f' : List Bool → s := fun i => ⟨f i,inS i⟩
   have rel : SetIdeal.Katetov (generatedIdeal (traceFamily A s)) Sacks.trace := by
     refine ⟨f',fun t ht => Sacks.trace.subset_small
-      (red _ (traceFamily_ideal.mp ht)) ?_⟩
+      (red (Subtype.val '' t) (traceFamily_ideal.mp ht)) ?_⟩
     exact fun i m => mem_image_of_mem Subtype.val (show f' i ∈ t from m)
   have hi : s.Infinite := fun h => pos (inIdeal_of_finite A h)
   obtain ⟨g,hg⟩ := Function.Embedding.schroeder_bernstein

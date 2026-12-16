@@ -78,12 +78,12 @@ theorem decided (h : Compatible A P) (ha : a ∈ A) (hs : Cell P s)
   induction hs with
   | all => exact almostSubset_of_subset (subset_univ _)
   | @yes s _ p m ih =>
-    refine (ih (hi.mono fun _ hx => ⟨hx.1.1,hx.2⟩)).inter ?_
+    refine (ih (by apply hi.mono; exact fun _ hx => ⟨hx.1.1,hx.2⟩)).inter ?_
     apply (h.2 a ha p m).1
     intro f
     exact hi ((h.2 a ha p m).2 f |>.subset fun _ hx => ⟨hx.1.2,hx.2⟩)
   | @no s _ p m ih =>
-    refine (ih (hi.mono fun _ hx => ⟨hx.1.1,hx.2⟩)).inter ?_
+    refine (ih (by apply hi.mono; exact fun _ hx => ⟨hx.1.1,hx.2⟩)).inter ?_
     have small : (p.1 ∩ a).Finite := by
       by_contra bad
       exact hi (((h.2 a ha p m).1 bad).subset fun _ hx => ⟨hx.2,hx.1.2⟩)

@@ -63,7 +63,7 @@ theorem Valid.minus (h : Valid J p) (l : q ≤ p) (hx : Pos J q X)
 /-- Only sets already forced small. As the cone shrinks this ideal can
 grow; its positives are not in general forced positive. -/
 def known (h : Valid J p) (l : q ≤ p) : SetIdeal ℕ where
-  Small a := cone q ≤ J a
+  Small a := cone q ≤ J {x | a x}
   empty_small := (cone_mono l).trans (h.finite _ finite_empty)
   subset_small s sub := (le_inf (cone_mono l) s).trans (h.down _ _ (fun i => sub i))
   union_small s t := (le_inf (cone_mono l) (le_inf s t)).trans (h.union _ _)

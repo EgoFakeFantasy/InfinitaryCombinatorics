@@ -80,33 +80,33 @@ def exh : SetIdeal ℕ where
     exact hx.1.elim (fun e => Or.inl ⟨e,fun l => hx.2 (Nat.lt_of_lt_of_le l (le_max_left m n))⟩)
       (fun e => Or.inr ⟨e,fun l => hx.2 (Nat.lt_of_lt_of_le l (le_max_right m n))⟩)
 
-theorem finite_exh {s : Set ℕ} (hs : s.Finite) : h.exh.Small s := by
+theorem finite_exh {s : Set ℕ} (hs : s.Finite) : h.exh.Small (· ∈ s) := by
   intro ε he
   obtain ⟨n,hn⟩ := hs.bddAbove
   have sub : s ⊆ Iio (n+1) := fun _ e => Nat.lt_succ_of_le (hn e)
   exact ⟨n+1,by change φ (s \ Iio (n+1)) ≤ ε; rw [diff_eq_empty.mpr sub,h.empty]; exact he.le⟩
 
-theorem exh_fin {s : Set ℕ} (hs : h.exh.Small s) : h.fin.Small s := by
+theorem exh_fin {s : Set ℕ} (hs : h.exh.Small (· ∈ s)) : h.fin.Small (· ∈ s) := by
   obtain ⟨n,hn⟩ := hs 1 zero_lt_one
-  have fi : h.fin.Small (Iio n : Set ℕ) := by
-    have hall (t : Set ℕ) (ht : t.Finite) : h.fin.Small t := by
+  have fi : h.fin.Small (· ∈ (Iio n : Set ℕ)) := by
+    have hall (t : Set ℕ) (ht : t.Finite) : h.fin.Small (· ∈ t) := by
       induction t, ht using Set.Finite.induction_on with
       | empty => exact h.fin.empty_small
       | @insert i t _ _ ih =>
         rw [← singleton_union]
         exact h.fin.union_small (h.singleton i) ih
     exact hall _ (finite_lt_nat n)
-  have tail : h.fin.Small (s \ Iio n : Set ℕ) := ne_top_of_le_ne_top ENNReal.one_ne_top hn
+  have tail : h.fin.Small (· ∈ (s \ Iio n : Set ℕ)) := ne_top_of_le_ne_top ENNReal.one_ne_top hn
   exact h.fin.subset_small (h.fin.union_small fi tail) (fun x hx =>
     (em (x < n)).elim Or.inl (fun l => Or.inr ⟨hx,l⟩))
 
-theorem sum_exh (hl : LowerSC φ) (s : ℕ → Set ℕ) (hs : ∀ i, h.exh.Small (s i))
-    (hf : (∑' i, φ (s i)) ≠ ∞) : h.exh.Small (⋃ i, s i : Set ℕ) := by
+theorem sum_exh (hl : LowerSC φ) (s : ℕ → Set ℕ) (hs : ∀ i, h.exh.Small (· ∈ s i))
+    (hf : (∑' i, φ (s i)) ≠ ∞) : h.exh.Small (· ∈ (⋃ i, s i : Set ℕ)) := by
   intro ε he
   have hp := ENNReal.half_pos he.ne'
   obtain ⟨n,hn⟩ := ((tendsto_order.mp
     (ENNReal.tendsto_sum_nat_add (fun i => φ (s i)) hf)).2 _ hp).exists
-  have head (n : ℕ) : h.exh.Small (⋃ i ∈ Finset.range n, s i : Set ℕ) := by
+  have head (n : ℕ) : h.exh.Small (· ∈ (⋃ i ∈ Finset.range n, s i : Set ℕ)) := by
     induction n with
     | zero =>
       rw [show (⋃ i ∈ Finset.range 0, s i) = ∅ by simp]
@@ -130,7 +130,7 @@ theorem pIdeal_exh (hl : LowerSC φ) : PIdeal h.exh := by
   obtain ⟨w,hw,hf⟩ := ENNReal.exists_pos_sum_of_countable (one_ne_zero : (1 : ℝ≥0∞) ≠ 0) ℕ
   choose n hn using fun i => hs i (w i) (ENNReal.coe_pos.mpr (hw i))
   let t (i : ℕ) := s i \ Iio (n i)
-  have ht (i) : h.exh.Small (t i) := h.exh.subset_small (hs i) (fun _ e => e.1)
+  have ht (i) : h.exh.Small (· ∈ t i) := h.exh.subset_small (hs i) (fun _ e => e.1)
   have hl' : (∑' i, φ (t i)) ≠ ∞ :=
     ((ENNReal.tsum_le_tsum hn).trans_lt (hf.trans ENNReal.one_lt_top)).ne
   refine ⟨_,h.sum_exh hl t ht hl',fun i => ?_⟩

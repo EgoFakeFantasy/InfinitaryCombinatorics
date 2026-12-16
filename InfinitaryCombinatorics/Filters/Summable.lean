@@ -62,7 +62,7 @@ theorem weight_lsc : LowerSC (weight w) := by
 def summableIdeal := (weight_submeasure w).fin
 
 theorem summable_small (s : Set ℕ) :
-    (summableIdeal w).Small s ↔ (∑' i, s.indicator (fun n => (w n : ℝ≥0∞)) i) ≠ ∞ := Iff.rfl
+    (summableIdeal w).Small (· ∈ s) ↔ (∑' i, s.indicator (fun n => (w n : ℝ≥0∞)) i) ≠ ∞ := Iff.rfl
 
 theorem summable_proper :
     (summableIdeal w).IsProper ↔ ∑' i, (w i : ℝ≥0∞) = ∞ := by

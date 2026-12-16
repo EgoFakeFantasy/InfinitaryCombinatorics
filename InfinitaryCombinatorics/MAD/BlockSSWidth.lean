@@ -45,7 +45,9 @@ private theorem capture_aux (ha : MAD A) (n : ℕ)
         exact ⟨Finset.filter_subset _ _,fun e => (Finset.mem_filter.mp (e k)).2 l⟩
       exact Nat.le_of_lt_succ ((Finset.card_lt_card ss).trans_le (bound i m.1))
     obtain ⟨c,m,e⟩ := ih t J hj small
-    refine ⟨c ∪ a,m.union (inIdeal_of_mem ma),e.mono fun i l => ⟨l.1.1,?_⟩⟩
+    refine ⟨c ∪ a,m.union (inIdeal_of_mem ma),?_⟩
+    apply e.mono
+    refine fun i l => ⟨l.1.1,?_⟩
     intro x k
     exact or_iff_not_imp_right.mpr fun p => l.2 (Finset.mem_filter.mpr ⟨k,p⟩)
 

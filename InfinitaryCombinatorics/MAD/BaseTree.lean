@@ -98,8 +98,8 @@ theorem routing :
   have qb : q b = X := congrArg Prod.fst (Function.leftInverse_invFun hf (X,∅))
   obtain ⟨hb',hi⟩ := hm X hx ∅
   obtain ⟨y,hy,hxy⟩ := (maximalOn_univ_iff.mp (ht (j X))).2 _ hi
-  have h1 : (y ∩ b).Infinite := hxy.mono fun _ e => ⟨e.2,e.1.2⟩
-  have h2 : (y ∩ X).Infinite := hxy.mono fun _ e => ⟨e.2,e.1.1⟩
+  have h1 : (y ∩ b).Infinite := by apply hxy.mono; exact fun _ e => ⟨e.2,e.1.2⟩
+  have h2 : (y ∩ X).Infinite := by apply hxy.mono; exact fun _ e => ⟨e.2,e.1.1⟩
   have hy' : y ∈ decision (q b) := (at_cell (hb _) (hs _) hb' hy h1).2
   rw [qb] at hy'
   exact ⟨y,mem_iUnion.mpr ⟨_,hy⟩,not_infinite.mp (fun h => hy'.2 ⟨h2,h⟩)⟩

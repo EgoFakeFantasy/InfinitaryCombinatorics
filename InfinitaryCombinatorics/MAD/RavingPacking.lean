@@ -32,7 +32,7 @@ theorem gamma_pack (hc : A.Countable) (ha : A.Nonempty)
   have small (i) : InIdeal A (C i) :=
     ⟨_, (finite_Iic i).image e, he.symm ▸ image_subset_range _ _, AlmostSubset.refl _⟩
   have bound (i) : ∃ m, ∀ n, m < n → ∃ s ∈ X n, Disjoint s (C i) := by
-    obtain ⟨m,hm⟩ := (hx.2 _ (small i)).bddAbove
+    obtain ⟨m,hm⟩ := (hx.2 (C i) (small i)).bddAbove
     exact ⟨m,fun _ hn => by_contra fun bad => hn.not_ge (hm bad)⟩
   choose m hm using bound
   let k (n : ℕ) := Nat.findGreatest (fun i => m i < n) n
@@ -67,7 +67,7 @@ theorem gamma_pack (hc : A.Countable) (ha : A.Nonempty)
 
 theorem gamma_mono (sub : A ⊆ B) (hx : UniversalGamma (generatedIdeal B) X) :
     UniversalGamma (generatedIdeal A) X :=
-  ⟨hx.1,fun _ hb => hx.2 _ (ideal_grow sub hb)⟩
+  ⟨hx.1,fun b hb => hx.2 b (ideal_grow sub hb)⟩
 
 /-- A packed response is either finite (already small) or an actual
 member. In both cases it lies inside the union of the input rows. -/

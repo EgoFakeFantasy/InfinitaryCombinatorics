@@ -24,14 +24,14 @@ noncomputable def readsBlock (z : ℕ → B) (n : ℕ) (s : Set ℕ) : B :=
 /-- The pseudointersection and positive-block clauses of the
 Mathias-like hypothesis, in the same Boolean algebra. -/
 def MathiasLike (J : SetIdeal ℕ) (z : ℕ → B) : Prop :=
-  (∀ b : Set ℕ, J.Small b → finiteOn z b = ⊤) ∧
+  (∀ b : Set ℕ, J.Small (· ∈ b) → finiteOn z b = ⊤) ∧
     ∀ S, J.FinPositive S → ∀ n, (⨆ s ∈ S, readsBlock z n s) = ⊤
 
 /-- Definition 3 requires only one witness per lifted positive set.
 Discarding the finitely many points below any cut gives all tails, also
 for a Boolean name rather than a set of ground-model naturals. -/
 theorem MathiasLike.iff_once (hj : J.Admissible) :
-    MathiasLike J z ↔ (∀ b : Set ℕ, J.Small b → finiteOn z b = ⊤) ∧
+    MathiasLike J z ↔ (∀ b : Set ℕ, J.Small (· ∈ b) → finiteOn z b = ⊤) ∧
       ∀ S, J.FinPositive S → (⨆ s ∈ S, ⨅ i ∈ s, z i) = ⊤ := by
   constructor
   · rintro ⟨small,hit⟩
@@ -60,8 +60,8 @@ theorem filter_blocks (F : Filter ℕ) (S : Set (Set ℕ)) :
   constructor
   · rintro ⟨shape,hit⟩
     refine ⟨shape,fun u hu => ?_⟩
-    have neg : (ofFilter F).Small uᶜ := show uᶜᶜ ∈ F from by rwa [compl_compl]
-    obtain ⟨s,ms,hd⟩ := hit _ neg
+    have neg : (ofFilter F).Small (· ∉ u) := show uᶜᶜ ∈ F from by rwa [compl_compl]
+    obtain ⟨s,ms,hd⟩ := hit uᶜ neg
     exact ⟨s,ms,fun _ hi => Classical.byContradiction (disjoint_left.mp hd hi)⟩
   rintro ⟨shape,hit⟩
   refine ⟨shape,fun u hu => ?_⟩
@@ -100,7 +100,7 @@ theorem value_like (A : Set (Set ℕ)) :
   intro p _
   apply cone_le.mp
   refine cone_le_iSup_iff.mpr fun q _ => ?_
-  obtain ⟨s,ms,d⟩ := hs.2 _ (InIdeal.union q.small (inIdeal_of_finite A (finite_Iio n)))
+  obtain ⟨s,ms,d⟩ := hs.2 ((univ \ q.pool) ∪ Iio n) (InIdeal.union q.small (inIdeal_of_finite A (finite_Iio n)))
   have sub : s ⊆ q.pool := fun m hm => Classical.byContradiction fun bad =>
     disjoint_left.mp d hm (.inl ⟨mem_univ _,bad⟩)
   obtain ⟨r,l,mr⟩ := extend_by q (hs.1 _ ms).1 sub
@@ -142,7 +142,7 @@ theorem bad_guess {e : ℕ → ℕ → Set ℕ} {v : ℕ → ℕ → B}
     (read : ∀ n i, v n i ≤ readsBlock z n (e n i)) (g : ℕ → ℕ)
     (bad : ¬ J.FinPositive (range fun n => e n (g n))) :
     tailValue different (checkName B g) v = ⊤ := by
-  have fail : ¬ ∀ b : Set ℕ, J.Small b → ∃ n, Disjoint (e n (g n)) b := by
+  have fail : ¬ ∀ b : Set ℕ, J.Small (· ∈ b) → ∃ n, Disjoint (e n (g n)) b := by
     intro choose
     apply bad
     constructor

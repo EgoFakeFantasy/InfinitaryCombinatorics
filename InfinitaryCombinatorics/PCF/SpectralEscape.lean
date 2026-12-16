@@ -23,18 +23,18 @@ the same true cofinality produces a representation there. -/
 theorem singular_cut_of_light_fibres (hr : ∀ i, (a i).IsRegular)
     (hp : ∀ i, #I < a i) (hu : U.IsUltrafilterDual)
     (ht : τ.IsRegular) (hc : HasTrueCofinality (frame a U) (length τ))
-    (hf : ∀ ρ, U.Small {i | a i = ρ}) :
-    ∃ μ, U.Eventually {i | a i < μ} ∧ (∀ ρ < μ, U.Eventually {i | ρ < a i}) ∧
+    (hf : ∀ ρ, U.Small (fun i => a i = ρ)) :
+    ∃ μ, U.Eventually (fun i => a i < μ) ∧ (∀ ρ < μ, U.Eventually (fun i => ρ < a i)) ∧
       GammaRepresentable μ (Order.succ #I) ℵ₀ τ := by
-  let D := {ν : Cardinal.{u} | ¬ U.Small {i | a i ≤ ν}}
+  let D := {ν : Cardinal.{u} | ¬ U.Small (fun i => a i ≤ ν)}
   obtain ⟨L,hL⟩ := Cardinal.bddAbove_of_small (s := range a)
   have hb : L ∈ D := fun h =>
     hu.isProper (U.subset_small h fun i _ => hL (mem_range_self i))
   obtain ⟨μ,hn,hmin⟩ := Cardinal.lt_wf.has_min D ⟨L,hb⟩
   let T := {i | a i < μ}
-  have ht' : ¬ U.Small T := fun hx => hn
+  have ht' : ¬ U.Small (· ∈ T) := fun hx => hn
     (U.subset_small (U.union_small hx (hf μ)) fun i hi => lt_or_eq_of_le (show a i ≤ μ from hi))
-  have hb' (ξ) (hξ : ξ < μ) : U.Small {i | a i ≤ ξ} :=
+  have hb' (ξ) (hξ : ξ < μ) : U.Small (fun i => a i ≤ ξ) :=
     Classical.byContradiction fun h => hmin ξ h hξ
   have hl : FactorLimit a μ := by
     constructor
@@ -44,7 +44,7 @@ theorem singular_cut_of_light_fibres (hr : ∀ i, (a i).IsRegular)
     intro ξ hξ
     by_contra! h
     exact ht' (U.subset_small (hb' ξ hξ) fun i hi => le_of_not_gt fun hlt => (h i hlt).not_gt hi)
-  have hT : U.Eventually T := (hu.small_or_compl_small T).resolve_left ht'
+  have hT : U.Eventually (· ∈ T) := (hu.small_or_compl_small (· ∈ T)).resolve_left ht'
   obtain ⟨hk,hc'⟩ := restrict_tcf hr hu.isProper ht hc hT
   refine ⟨μ,hT,fun ξ hξ => U.subset_small (hb' ξ hξ) (fun _ h => le_of_not_gt h),
     GammaRepresentable.of_product (hl.singular hr hp)
@@ -79,21 +79,21 @@ theorem SpectralLeak.two_cuts (h : SpectralLeak a b B y)
       HasTrueCofinality (frame a U) (length (b y)) ∧
       (∀ i, b y < b (q i) ∧ OnSupport a (B (q i)) (b y)) ∧
       (U.Eventually fun i => i ∉ B (q i)) ∧ χ < b y ∧ b y < ν ∧ ν < τ ∧
-      U.Eventually {i | a i < χ} ∧ (∀ ρ < χ, U.Eventually {i | ρ < a i}) ∧
-      U.Eventually {i | b (q i) < ν} ∧ (∀ ρ < ν, U.Eventually {i | ρ < b (q i)}) ∧
+      U.Eventually (fun i => a i < χ) ∧ (∀ ρ < χ, U.Eventually (fun i => ρ < a i)) ∧
+      U.Eventually (fun i => b (q i) < ν) ∧ (∀ ρ < ν, U.Eventually (fun i => ρ < b (q i))) ∧
       GammaRepresentable χ (Order.succ #I) ℵ₀ (b y) ∧
       GammaRepresentable ν (Order.succ #I) ℵ₀ τ ∧ Possible a τ ∧
       HasTrueCofinality (frame (b ∘ q) U) (length τ) ∧
       ∀ T, Generates a τ T → U.Eventually fun i => OnSupport a T (b (q i)) := by
   classical
   obtain ⟨U,q,hu,ht,hq,he⟩ := h
-  have sm (x : I) : U.Small (B (q x))ᶜ := by
+  have sm (x : I) : U.Small (· ∉ B (q x)) := by
     by_contra hn
     exact hs _ _ (hq x).2 ⟨U,hu,hn,ht⟩
-  have hf (ρ) : U.Small {i | a i = ρ} := by
+  have hf (ρ) : U.Small (fun i => a i = ρ) := by
     by_contra hn
     have hv : ρ = b y := by
-      obtain ⟨hk,hc⟩ := restrict_tcf hr hu.isProper (hw y).1 ht
+      obtain ⟨hk,hc⟩ := restrict_tcf hr hu.isProper (hw y).1 ht (S := {i | a i = ρ})
         ((hu.small_or_compl_small _).resolve_left hn)
       let F := {i | a i = ρ}
       have hf : F.Nonempty := by
@@ -110,7 +110,7 @@ theorem SpectralLeak.two_cuts (h : SpectralLeak a b B y)
     intro i hi hni
     exact hni ((hs _).closed hr |>.subset (show OnSupport a (B (q i)) (a i) by
       rw [show a i = ρ from hi,hv]; exact (hq i).2))
-  have hqf (ρ) : U.Small {i | b (q i) = ρ} := by
+  have hqf (ρ) : U.Small (fun i => b (q i) = ρ) := by
     by_cases hn : ∃ x, b (q x) = ρ
     · obtain ⟨x,hx⟩ := hn
       apply U.subset_small (U.union_small he (sm x))

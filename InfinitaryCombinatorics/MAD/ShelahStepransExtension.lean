@@ -20,7 +20,7 @@ variable {A B F : Set (Set ℕ)}
 theorem finPositive_infinite (h : FinPositive (generatedIdeal A) F) :
     F.Infinite := by
   intro hf
-  obtain ⟨s,hs,hd⟩ := h.2 _ (inIdeal_of_finite A (hf.sUnion fun _ hm => (h.1 _ hm).1))
+  obtain ⟨s,hs,hd⟩ := h.2 (⋃₀ F) (inIdeal_of_finite A (hf.sUnion fun _ hm => (h.1 _ hm).1))
   obtain ⟨x,hx⟩ := (h.1 s hs).2
   exact disjoint_left.mp hd hx (subset_sUnion_of_mem hs hx)
 
@@ -50,7 +50,7 @@ theorem ss_centered (e : ℕ → Set ℕ) (h : FinPositive (generatedIdeal A) (r
   let b := ⋃ a ∈ T, a
   have hb : InIdeal A b := ⟨T,ht,hT,AlmostSubset.refl _⟩
   intro small
-  apply finPositive_infinite (h.avoid hb)
+  apply finPositive_infinite (h.avoid (b := b) hb)
   apply (small.image e).subset
   rintro _ ⟨⟨n,rfl⟩,hd⟩
   refine ⟨n,mem_iInter₂.mpr ?_,rfl⟩
@@ -118,7 +118,7 @@ theorem ss_step (h : pseudoIntersectionNumber = 𝔠) (X : ℕ → Set ℕ)
         inf.mono fun _ hm => ⟨sub hm,subset_sUnion_of_mem hm⟩⟩⟩
   obtain ⟨b,mem⟩ := hb.1.nonempty
   refine ⟨b,by rw [insert_eq_of_mem mem];exact hb.2,fun _ ext test => ?_⟩
-  exact (old ⟨test.1, fun _ hs => test.2 _ (ideal_grow ((subset_insert _ _).trans ext) hs)⟩).elim
+  exact (old ⟨test.1, fun b hs => test.2 b (ideal_grow ((subset_insert _ _).trans ext) hs)⟩).elim
 
 /-- Proposition 45 for infinite AD families, with prescribed initial
 family, size and complete separability of the same output. -/

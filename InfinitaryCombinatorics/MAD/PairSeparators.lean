@@ -29,13 +29,13 @@ namespace PairSeparators
 at most one member by successive binary decisions. Remove the single
 exceptional member at the start. -/
 theorem descending (h : PairSeparators A) {J : SetIdeal ℕ}
-    (hj : ∀ a ∈ A, J.Small a) (hs : SetIdeal.Positive J s) :
+    (hj : ∀ a ∈ A, J.Small (· ∈ a)) (hs : SetIdeal.Positive J s) :
     ∃ T : ℕ → Set ℕ, Antitone T ∧ (∀ n, T n ⊆ s) ∧
       (∀ n, SetIdeal.Positive J (T n)) ∧ ∀ a ∈ A, ∃ n, (T n ∩ a).Finite := by
   classical
   obtain ⟨D,hd⟩ := h
   obtain ⟨U,hu,hl,hm⟩ := (positive_iff_ultra J s).mp hs
-  let V (n) := if U.Small (D n) then (D n)ᶜ else D n
+  let V (n) := if U.Small (· ∈ D n) then (D n)ᶜ else D n
   have hv (n) : V n ∈ U.dual := by
     unfold V
     split
@@ -49,14 +49,14 @@ theorem descending (h : PairSeparators A) {J : SetIdeal ℕ}
       (hia : ∀ n, (W n ∩ a).Infinite) (hib : ∀ n, (W n ∩ b).Infinite) : a = b := by
     by_contra ne
     obtain ⟨i,hi,hf⟩ := hd a ha b hb ne
-    by_cases e : U.Small (D i)
+    by_cases e : U.Small (· ∈ D i)
     · apply hia (i+1)
       apply (show (a \ D i).Finite from hi).subset
-      exact fun k hk => ⟨hk.2,by simpa only [V,if_pos e] using hk.1 i (Nat.lt_succ_self _)⟩
+      exact fun k hk => ⟨hk.2,by simpa only [V,if_pos e] using! hk.1 i (Nat.lt_succ_self _)⟩
     · apply hib (i+1)
       apply hf.subset
       exact fun k hk => ⟨hk.2,by simpa only [V,if_neg e] using hk.1 i (Nat.lt_succ_self _)⟩
-  obtain ⟨b,hb,hcut⟩ : ∃ b : Set ℕ, J.Small b ∧
+  obtain ⟨b,hb,hcut⟩ : ∃ b : Set ℕ, J.Small (· ∈ b) ∧
       ∀ a ∈ A, (∀ n, (W n ∩ a).Infinite) → a = b := by
     by_cases e : ∃ b ∈ A, ∀ n, (W n ∩ b).Infinite
     · obtain ⟨b,hb,hin⟩ := e
@@ -68,7 +68,7 @@ theorem descending (h : PairSeparators A) {J : SetIdeal ℕ}
     exact ⟨hk.1,fun m h => hk.2 m (h.trans_le l)⟩
   · intro n ht
     have hbc : bᶜ ∈ U.dual := by rw [mem_dual,compl_compl]; exact hl _ hb
-    exact hu.not_small_and_compl_small (T n)
+    exact hu.not_small_and_compl_small (· ∈ T n)
       ⟨hl _ ht,Filter.inter_mem (Filter.inter_mem hm hbc) (hw n)⟩
   · intro a ha
     by_contra hn
@@ -127,7 +127,7 @@ theorem hits (h : PairSeparators A) (Y : ℕ → Set ℕ) (hy : ∀ n, ¬ InIdea
     intro hf
     apply infinite_univ (α := ℕ)
     exact hf.subset fun n _ e => hy n (e.mono (fun _ hx => ⟨hx,trivial⟩))
-  have hj (a) (ha : a ∈ A) : (rowIdeal A Y).Small a :=
+  have hj (a) (ha : a ∈ A) : (rowIdeal A Y).Small (· ∈ a) :=
     finite_empty.subset fun _ hn => hn ((inIdeal_of_mem ha).mono inter_subset_right)
   obtain ⟨T,hm,_,hp,ha⟩ := h.descending hj hs
   have pick (i : ℕ) : ∃ n > i, ∃ b, b ⊆ Y n ∩ T i ∧ b.Infinite ∧ b ∈ Orthogonal A := by

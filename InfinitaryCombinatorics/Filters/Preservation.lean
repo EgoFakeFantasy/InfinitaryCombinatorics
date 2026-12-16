@@ -76,7 +76,7 @@ theorem product_not_pIdeal {A B : SetIdeal ℕ} (ha : Admissible A) (hb : Admiss
     ¬ PIdeal (product A B) := by
   intro hp
   let row (i : ℕ) := {p : ℕ × ℕ | p.1 = i}
-  have small (i) : (product A B).Small (row i) := by
+  have small (i) : (product A B).Small (· ∈ row i) := by
     rw [product_small]
     apply A.subset_small (ha.2 i)
     intro x hx

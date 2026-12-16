@@ -67,7 +67,7 @@ theorem read (v : ℕ → Algebra I) :
   let f (x : Sample I) (n : ℕ) := if x ∈ a n then true else false
   have measurable_f (m : MeasurableSpace (Sample I)) (hm : ∀ n, MeasurableSet[m] (a n)) :
       Measurable[m] f :=
-    measurable_pi_lambda _ fun n => Measurable.ite (p := fun x => x ∈ a n)
+    Measurable.of_eval fun n => Measurable.ite (p := fun x => x ∈ a n)
       (hm n) measurable_const measurable_const
   refine ⟨f,measurable_f _ ma,fun n => ?_,⋃ n, S n,countable_iUnion c,fun i hi =>
     fresh_indep (measurable_f _ fun n => off n i (fun e => hi (mem_iUnion.mpr ⟨n,e⟩)))⟩

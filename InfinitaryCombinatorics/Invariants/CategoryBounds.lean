@@ -107,7 +107,7 @@ theorem d_le_cof_category : dominatingNumber ≤ cofinality category := by
 
 def gaps (g : ℕ → ℕ) := avoid (fun _ _ => false) g ∪ avoid (fun _ _ => true) id
 
-theorem gaps_small (g) : category.Small (gaps g) :=
+theorem gaps_small (g) : category.Small (· ∈ gaps g) :=
   category.union_small (avoid_small _ _) (avoid_small _ _)
 
 theorem gaps_code (x : Real₂) : ∃ f, ∀ g, EventuallyLE f g → x ∈ gaps g := by

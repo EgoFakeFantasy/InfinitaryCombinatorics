@@ -46,7 +46,7 @@ theorem read_away {f : ℕ → List ℕ} {b : Set ℕ} {x : ℕ → ℕ}
 
 theorem bounded_image {φ : Set ℕ → ℝ≥0∞} (h : IsSubmeasure φ) (sc : LowerSC φ)
     {s : Set ℕ} (pos : Positive h.exh s) (f : ℕ → List ℕ) :
-    ∃ b ⊆ s, Positive h.exh b ∧ trace.Small (f '' b) := by
+    ∃ b ⊆ s, Positive h.exh b ∧ trace.Small (· ∈ f '' b) := by
   obtain ⟨b,sub,p,disj⟩ := coordinate_dichotomy h sc pos (fun k i => entry k (f i))
   refine ⟨b,sub,p,?_⟩
   rcases disj with ⟨k,escape⟩ | ⟨a,bounds⟩

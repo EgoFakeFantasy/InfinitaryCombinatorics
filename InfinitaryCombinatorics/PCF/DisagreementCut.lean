@@ -31,7 +31,7 @@ theorem history_bound_power (hi : ℵ₀ ≤ #I) (f : Y → Section a)
     · exact ⟨Classical.arbitrary I,fun h => (ht h).elim⟩
   choose k hk using coord
   let c : PairColoring (Point #Y) I :=
-    ⟨fun x y => k (min x y) (max x y),fun x y => by dsimp only; rw [min_comm,max_comm]⟩
+    ⟨fun x y => k (min x y) (max x y),fun x y => by rw [min_comm,max_comm]⟩
   obtain ⟨H,i,hH,hc⟩ := PairPartition.erdosRado hi le_rfl (hh.trans_eq (mk_ord_toType _).symm) c
   obtain ⟨q,hq,hm⟩ := ladder_in_set ((hi.trans (Order.lt_succ _).le).trans_eq hH.symm)
   letI := point_nonempty isRegular_aleph0.{u}
@@ -186,7 +186,7 @@ theorem disagreementNumber_finite_cut {A : I → Type u} (hj : J.IsProper)
     (le_disagreementNumber hj (fun x i => e i x) ?_)
   intro x y hxy
   let B (i : I) := {j | j = i ∧ e i x = e i y}
-  have hh (i) : J.Small (B i) := by
+  have hh (i) : J.Small (· ∈ B i) := by
     rcases he i with h|h
     · exact J.subset_small h (fun _ hx => hx.1)
     · exact J.subset_small J.empty_small (fun _ hx => hxy (h hx.2))

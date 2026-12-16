@@ -25,7 +25,7 @@ theorem exists_avoiding_gap (C : LadderSystem) (D : Set Point) (hD : IsCofinal D
     apply hempty
     refine ⟨x, hx, hlow, ?_⟩
     change x.val < (C β).seq (3 * (m + 1))
-    simpa only [Nat.mul_add, Nat.mul_one] using hhigh
+    simpa only [Nat.mul_add, Nat.mul_one] using! hhigh
   have hg := two_gaps (localNumbering D hD)
     (ladderPoint_strictMono C β (show 3 * m < 3 * m + 1 by omega))
     (ladderPoint_strictMono C β (show 3 * m + 1 < 3 * m + 2 by omega))
@@ -71,8 +71,8 @@ theorem antiColoring_of_empty_intervals (C : LadderSystem) (D : Set Point)
     have ha := (decode α k hα).1
     have hq : q β = q α := (decode β k hβ).2.symm.trans (decode α k hα).2
     apply hjgap α (ladderPoint C β 0)
-    · simpa only [Ladder.initialSegment, ha] using horder.1
-    · simpa only [Ladder.initialSegment, ha] using horder.2.1
+    · simpa only [Ladder.initialSegment, ha] using! horder.1
+    · simpa only [Ladder.initialSegment, ha] using! horder.2.1
     · exact hq
   refine ⟨f, ?_⟩
   intro α β k hα hβ hreal

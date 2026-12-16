@@ -10,7 +10,7 @@ abbrev Real₂ := ℕ → Bool
 abbrev Pattern := ℕ → Real₂
 
 def category : SetIdeal Real₂ where
-  Small := IsMeagre
+  Small s := IsMeagre {x | s x}
   empty_small := IsMeagre.empty
   subset_small h h' := IsMeagre.mono h' h
   union_small h h' := IsMeagre.union h h'
@@ -26,7 +26,7 @@ theorem cylinder_inside {s : Set Real₂} {x : Real₂} (ho : IsOpen s) (hx : x 
     (PiNat.isTopologicalBasis_cylinders (fun _ => Bool)).exists_subset_of_mem_open hx ho
   exact ⟨n,fun _ hz => hs (fun i hi => (hz i hi).trans (hy i hi))⟩
 
-theorem avoid_small (p : Pattern) (f : ℕ → ℕ) : category.Small (avoid p f) := by
+theorem avoid_small (p : Pattern) (f : ℕ → ℕ) : category.Small (· ∈ avoid p f) := by
   let U (N : ℕ) := {x : Real₂ | ∃ n ≥ N, Hit x (p n) n (f n)}
   have hu (N) : IsOpen (U N) := by
     apply isOpen_iff_forall_mem_open.mpr
@@ -84,7 +84,7 @@ private theorem escape (n : ℕ) {ι : Type} (a : ι → Set Real₂)
       rw [hh i hi (by omega),hw i (by omega)]
       exact dif_neg hi.not_gt
 
-theorem category_basis {s : Set Real₂} (hs : category.Small s) :
+theorem category_basis {s : Set Real₂} (hs : category.Small (· ∈ s)) :
     ∃ p f, s ⊆ avoid p f := by
   classical
   obtain ⟨A,ha,hc,hsub⟩ := isMeagre_iff_countable_union_isNowhereDense.mp hs

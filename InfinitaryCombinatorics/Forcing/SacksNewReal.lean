@@ -31,7 +31,7 @@ theorem recode_admissible {I : SetIdeal X} (adm : Admissible I) {j : X → ℕ}
     (hj : Function.Injective j) : Admissible (I.pushforward j) :=
   ⟨adm.1.pushforward j,by
     intro n
-    change I.Small (j ⁻¹' ({n} : Set ℕ))
+    change I.Small (· ∈ (j ⁻¹' ({n} : Set ℕ)))
     by_cases h : ∃ x, j x = n
     · obtain ⟨x,rfl⟩ := h
       exact I.subset_small (adm.2 x) fun _ e => hj e
@@ -46,7 +46,7 @@ variable {B : Type} [CompleteBooleanAlgebra B] {p : B}
 
 theorem trace_tall : Tall trace := by
   intro s hs
-  by_cases h : trace.Small s
+  by_cases h : trace.Small (· ∈ s)
   · exact ⟨s,Subset.rfl,hs,h⟩
   obtain ⟨x,hx⟩ : (visits s).Nonempty :=
     Set.nonempty_iff_ne_empty.mpr (fun e => h (trace_small.mpr (by rw [e]; exact countable_empty)))

@@ -143,7 +143,7 @@ theorem infinite : InfiniteName name := by
   have bot : value law ∅ = ⊥ := (value_bot MeasurableSet.empty).mpr measure_empty
   by_cases hk : k ≤ i <;> simp [hk,name,bot]
 
-theorem avoid {s : Set ℕ} (h : ideal.Small s) : finiteOn name s = ⊤ := by
+theorem avoid {s : Set ℕ} (h : ideal.Small (· ∈ s)) : finiteOn name s = ⊤ := by
   refine finiteOn_of_sum measurable (ne_top_of_le_ne_top
     (b := 2 * ∑' i, s.indicator (fun n => (mass n : ℝ≥0∞)) i) ?_ ?_)
   · exact ENNReal.mul_ne_top (by norm_num : (2 : ℝ≥0∞) ≠ ∞)

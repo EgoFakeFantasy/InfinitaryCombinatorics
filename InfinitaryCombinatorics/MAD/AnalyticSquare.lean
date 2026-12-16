@@ -43,7 +43,7 @@ private theorem start (hj : Admissible J) (hp : WeakPIdeal J)
     have eq : {i | z i = true} = X := by ext; simp [z]
     have hx : z ∈ range f := by
       rw [hr]
-      change ¬ J.Small {i | z i = true}
+      change ¬ J.Small (· ∈ {i | z i = true})
       rwa [eq]
     obtain ⟨w,hw⟩ := hx
     refine ⟨w,rfl,?_⟩

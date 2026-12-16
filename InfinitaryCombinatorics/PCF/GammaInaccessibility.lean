@@ -145,14 +145,14 @@ theorem GammaInaccessibleBeyond.tails (h : GammaInaccessibleBeyond μ θ σ ξ)
   intro ρ hρ
   by_contra hn
   let S := {i | ¬ρ < a i}
-  have hk : (J.localize S).IsProper := (J.localize_isProper_iff S).mpr hn
+  have hk : (J.localize (· ∈ S)).IsProper := (J.localize_isProper_iff (· ∈ S)).mpr hn
   obtain ⟨s⟩ := strict_scale_of_tcf hr htcf ht
   apply hu.not_gt
   apply h.completeOn_lt hl hi hr (S := S) (fun i _ => hmin i)
     ⟨ρ,hρ,fun _ h => le_of_not_gt h⟩
   exact ⟨ht,_,hk,complete_localize hc S,
     J.subset_small J.empty_small (fun _ he => he.1 he.2),
-    tcf_of_scale _ ht ((s.withLargerIdeal _ (J.le_localize S)).toScale hk)⟩
+    tcf_of_scale _ ht ((s.withLargerIdeal _ (J.le_localize (· ∈ S))).toScale hk)⟩
 
 /-- A high complete cofinality on a small profile above the cutoff is
 representable at μ. No explicit tail condition on the witness is needed. -/

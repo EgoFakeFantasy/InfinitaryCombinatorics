@@ -44,7 +44,7 @@ theorem basis_countable_iff :
 /-- Select one block avoiding each member of a countable basis. -/
 theorem finSelective_of_countable (h : J.dual.IsCountablyGenerated) : J.FinSelective := by
   obtain ⟨E,ct,hb⟩ := basis_countable_iff.mp h
-  obtain ⟨b,m,_⟩ := hb.2 _ J.empty_small
+  obtain ⟨b,m,_⟩ := hb.2 ∅ J.empty_small
   obtain ⟨u,e⟩ := ct.exists_eq_range ⟨b,m⟩
   intro X hx
   choose t ht hd using fun i => (hx i).2 (u i) (hb.1 _ (e.symm ▸ mem_range_self i))
@@ -62,7 +62,7 @@ theorem PositiveTrees.countable_of_analytic (h : J.PositiveTrees) (an : Analytic
   classical
   have nonempty : J.codes.Nonempty := by
     refine ⟨fun _ => false,?_⟩
-    change J.Small {_i : ℕ | false = true}
+    change J.Small (· ∈ {_i : ℕ | false = true})
     simpa using J.empty_small
   rw [AnalyticSet] at an
   obtain ⟨f,hf,e⟩ := an.resolve_left nonempty.ne_empty
@@ -80,7 +80,7 @@ theorem PositiveTrees.countable_of_analytic (h : J.PositiveTrees) (an : Analytic
   let b (n : ℕ) := decide (n ∈ a)
   have code : {n | b n = true} = a := by ext n; simp [b]
   have m : b ∈ J.codes := by
-    change J.Small {n | b n = true}
+    change J.Small (· ∈ {n | b n = true})
     rwa [code]
   obtain ⟨x,hx⟩ := show b ∈ range f from e.symm ▸ m
   obtain ⟨d,hd,le⟩ := cof x (by simp [empty])

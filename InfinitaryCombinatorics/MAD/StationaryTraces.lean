@@ -34,7 +34,7 @@ theorem Full.not_fi (h : Full C A) : ¬ R0.FinIntersecting A := by
   intro I hi
   obtain ⟨s,_,t⟩ := R0.splitting_univ I hi
   obtain ⟨a,ha,he⟩ := h s (t.1.mono inter_subset_right)
-  obtain ⟨b,hb,hf⟩ := h sᶜ (t.2.mono (fun _ hx => hx.2))
+  obtain ⟨b,hb,hf⟩ := h sᶜ (by apply t.2.mono; exact (fun _ hx => hx.2))
   refine ⟨a,ha,b,hb,?_⟩
   rw [he,hf]
   exact ⟨t.1,t.2,disjoint_left.mpr fun _ x y => y.2 x.2⟩
@@ -57,7 +57,7 @@ theorem tight_of_paid (h : ∀ i, q.Paid C f i (f i)) : MemberTight (range f) :=
   have hI : Infinite Index := infinite_iff.mpr
     (aleph0_lt_aleph_one.le.trans (mk_ord_toType _).ge)
   refine ⟨⟨infinite_range_of_injective (injective_of_paid h),?_⟩,fun X hx => ?_⟩
-  · simpa only [image_univ] using (paid_ad (S := univ) (fun j _ => h j))
+  · simpa only [image_univ] using! (paid_ad (S := univ) (fun j _ => h j))
   obtain ⟨j,rfl⟩ := q.targets X
   obtain ⟨i,hi,hji⟩ := q.frequent ∅ (Ici j) (PcfProject.isClub_Ici j)
   refine ⟨f i,mem_range_self _,fun n => (h i).meets hi _ ?_ ?_⟩
@@ -94,7 +94,8 @@ theorem rows_of_paid (h : ∀ i, q.Paid C f i (f i)) (j : Index)
       · have cut := (q.mark_spec f j).2 (f i) (mem_image_of_mem _ lt)
         have fin : (q.mark f j \ R0.trace (q.test j) (f i)).Finite :=
           not_infinite.mp fun hi => cut ⟨hits i (Finset.mem_insert_self _ _),hi⟩
-        exact (inf.diff fin).mono fun _ hx => ⟨hx.1,
+        apply (inf.diff fin).mono
+        exact fun _ hx => ⟨hx.1,
           by_contradiction fun hn => hx.2 ⟨hx.1.1,hn⟩⟩
       have hg : G ⊆ f '' Iio i := image_mono (fun x hx => prev x hx)
       have hr : blockUnion (q.test j) I ∈ q.requests f i := Or.inr

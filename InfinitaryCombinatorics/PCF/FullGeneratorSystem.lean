@@ -71,8 +71,8 @@ theorem jech_above (hr : ∀ i, (a i).IsRegular)
   classical
   have hp (i : I) : #I < a i := hi.trans (ha i)
   obtain ⟨A,hA⟩ := closed_generators_for hr hp a
-  let J (j : I) := (belowIdeal a (a j)).localize (A j)
-  have pos (j S) : OnSupport a S (a j) → ¬ (J j).Small S :=
+  let J (j : I) := (belowIdeal a (a j)).localize (· ∈ (A j))
+  have pos (j S) : OnSupport a S (a j) → ¬ (J j).Small (· ∈ S) :=
     (support_test hr hp (hA j).1).mp
   have sc (j) : Nonempty (PointwiseStrictScale (frame a (J j)) (length (a j))) :=
     (carries_iff hr hp (hr j) _).mpr (hA j).1.small

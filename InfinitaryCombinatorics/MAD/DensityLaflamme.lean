@@ -21,8 +21,8 @@ namespace FSigma
 /-- One simultaneous positive set. The image can be finite if a
 singleton already refutes the proposed reduction. -/
 theorem sparse_image (h : FSigma J) (hj : Admissible J) (f : ℕ → ℕ)
-    (hc : A.Countable) (hs : ∀ a ∈ A, J.Small (f ⁻¹' a : Set ℕ)) :
-    ∃ b : Set ℕ, densityZero.Small b ∧ b ∈ Orthogonal A ∧ Positive J (f ⁻¹' b) := by
+    (hc : A.Countable) (hs : ∀ a ∈ A, J.Small (· ∈ (f ⁻¹' a : Set ℕ))) :
+    ∃ b : Set ℕ, densityZero.Small (· ∈ b) ∧ b ∈ Orthogonal A ∧ Positive J (f ⁻¹' b) := by
   classical
   choose P sp cov using fun n => SparsePackets.rows (Nat.succ_pos n)
   let R (n i : ℕ) := P n ⟨i % (n+1),Nat.mod_lt _ n.succ_pos⟩
@@ -74,7 +74,7 @@ theorem density_extension (h : FSigma J) (hj : Admissible J) (f : ℕ → ℕ)
     (ha : ADFamily A) (hc : A.Countable) (hs : SmallFamily densityZero A) :
     ∃ B, A ⊆ B ∧ B.Countable ∧ ADFamily B ∧ SmallFamily densityZero B ∧
       ∃ b : Set ℕ, InIdeal B b ∧ Positive J (f ⁻¹' b) := by
-  by_cases old : ∀ a ∈ A, J.Small (f ⁻¹' a : Set ℕ)
+  by_cases old : ∀ a ∈ A, J.Small (· ∈ (f ⁻¹' a : Set ℕ))
   · obtain ⟨b,small,ortho,pos⟩ := h.sparse_image hj f hc old
     by_cases fin : b.Finite
     · exact ⟨A,Subset.rfl,hc,ha,hs,b,inIdeal_of_finite _ fin,pos⟩

@@ -30,14 +30,14 @@ theorem resistant_iff_products : Resistant J ℕ ↔ ∀ I : Type, Resistant J I
 On a good cone every further cone carries infinitely many labels.
 For each old small set, each such cone has a subcone missing it. -/
 theorem not_denseHit_of_domain (hj : Admissible J) (pos : Positive trace W)
-    (f : W → ℕ) (hf : ∀ a : Set ℕ, J.Small a →
-      trace.Small (Subtype.val '' (f ⁻¹' a : Set W))) : ¬ DenseHit J := by
+    (f : W → ℕ) (hf : ∀ a : Set ℕ, J.Small (· ∈ a) →
+      trace.Small (· ∈ (Subtype.val '' (f ⁻¹' a : Set W)))) : ¬ DenseHit J := by
   obtain ⟨s,live⟩ := positive_cone pos
   let Y (t : List Bool) := {n : ℕ | ∃ u : W, t <:+ u.val ∧ f u = n}
   have sub {t r} (l : t <:+ r) : Y r ⊆ Y t := by
     rintro n ⟨u,h,e⟩
     exact ⟨u,l.trans h,e⟩
-  have avoid (a : Set ℕ) (ha : J.Small a) (t : List Bool) :
+  have avoid (a : Set ℕ) (ha : J.Small (· ∈ a)) (t : List Bool) :
       ∃ r, t <:+ r ∧ Disjoint (Y r) a := by
     obtain ⟨r,l,hr⟩ := trace_avoiding.mp (hf a ha) t
     refine ⟨r,l,disjoint_left.mpr ?_⟩
@@ -59,8 +59,8 @@ theorem not_denseHit_of_domain (hj : Admissible J) (pos : Positive trace W)
     (finite_empty.subset fun _ hn => disjoint_left.mp dis hn.1 hn.2)
 
 theorem trace_iff_domain (hj : Admissible J) (hW : Positive trace W) :
-    Katetov J trace ↔ ∃ f : W → ℕ, ∀ a : Set ℕ, J.Small a →
-      trace.Small (Subtype.val '' (f ⁻¹' a : Set W)) := by
+    Katetov J trace ↔ ∃ f : W → ℕ, ∀ a : Set ℕ, J.Small (· ∈ a) →
+      trace.Small (· ∈ (Subtype.val '' (f ⁻¹' a : Set W))) := by
   constructor
   · rintro ⟨f,hf⟩
     refine ⟨fun w => f w.val,fun a ha => trace.subset_small (hf a ha) ?_⟩
@@ -75,8 +75,8 @@ theorem resistant_iff_no_trace (hj : Admissible J) :
   rw [resistant_iff_denseHit]
   constructor
   · intro h red
-    obtain ⟨f,hf⟩ := (trace_iff_domain hj trace_admissible.1).mp red
-    exact not_denseHit_of_domain hj trace_admissible.1 f hf h
+    obtain ⟨f,hf⟩ := (trace_iff_domain (W := univ) hj trace_admissible.1).mp red
+    exact not_denseHit_of_domain (W := univ) hj trace_admissible.1 f hf h
   intro h
   by_contra bad
   obtain ⟨g,_,_,hg⟩ := labels_of_not_denseHit bad
@@ -96,7 +96,7 @@ theorem trace_iff_katetovBlass (hj : Admissible J) :
 
 theorem trace_iff_injective_domain (hj : Admissible J) (hW : Positive trace W) :
     Katetov J trace ↔ ∃ f : W → ℕ, Function.Injective f ∧
-      ∀ a : Set ℕ, J.Small a → trace.Small (Subtype.val '' (f ⁻¹' a : Set W)) := by
+      ∀ a : Set ℕ, J.Small (· ∈ a) → trace.Small (· ∈ (Subtype.val '' (f ⁻¹' a : Set W))) := by
   constructor
   · intro h
     obtain ⟨f,inj,_,hf⟩ := (trace_iff_injective hj).mp h
@@ -108,32 +108,32 @@ theorem trace_iff_injective_domain (hj : Admissible J) (hW : Positive trace W) :
 
 theorem resistant_iff_positive (hj : Admissible J) :
     Resistant J ℕ ↔ ∀ W : Set (List Bool), Positive trace W → ∀ f : W → ℕ,
-      ∃ a : Set ℕ, J.Small a ∧ Positive trace (Subtype.val '' (f ⁻¹' a : Set W)) := by
+      ∃ a : Set ℕ, J.Small (· ∈ a) ∧ Positive trace (Subtype.val '' (f ⁻¹' a : Set W)) := by
   rw [resistant_iff_no_trace hj]
   constructor
   · intro h W hW f
     by_contra! miss
     exact h ((trace_iff_domain hj hW).mpr ⟨f,fun a ha => of_not_not (miss a ha)⟩)
   intro h red
-  obtain ⟨f,hf⟩ := (trace_iff_domain (J := J) hj trace_admissible.1).mp red
+  obtain ⟨f,hf⟩ := (trace_iff_domain (J := J) (W := univ) hj trace_admissible.1).mp red
   obtain ⟨a,ha,pos⟩ := h univ trace_admissible.1 f
   exact pos (hf a ha)
 
 theorem resistant_iff_positive_injective (hj : Admissible J) :
     Resistant J ℕ ↔ ∀ W : Set (List Bool), Positive trace W → ∀ f : W → ℕ,
       Function.Injective f →
-      ∃ a : Set ℕ, J.Small a ∧ Positive trace (Subtype.val '' (f ⁻¹' a : Set W)) := by
+      ∃ a : Set ℕ, J.Small (· ∈ a) ∧ Positive trace (Subtype.val '' (f ⁻¹' a : Set W)) := by
   refine ⟨fun h W hW f _ => (resistant_iff_positive hj).mp h W hW f, ?_⟩
   intro h
   apply (resistant_iff_no_trace hj).mpr
   intro red
-  obtain ⟨f,hi,hf⟩ := (trace_iff_injective_domain hj trace_admissible.1).mp red
+  obtain ⟨f,hi,hf⟩ := (trace_iff_injective_domain (W := univ) hj trace_admissible.1).mp red
   obtain ⟨a,ha,pos⟩ := h univ trace_admissible.1 f hi
   exact pos (hf a ha)
 
 theorem resistant_iff_injective (hj : Admissible J) :
     Resistant J ℕ ↔ ∀ f : List Bool → ℕ, Function.Injective f →
-      ∃ a : Set ℕ, J.Small a ∧ Positive trace (f ⁻¹' a) := by
+      ∃ a : Set ℕ, J.Small (· ∈ a) ∧ Positive trace (f ⁻¹' a) := by
   rw [resistant_iff_no_trace hj]
   constructor
   · intro h f _

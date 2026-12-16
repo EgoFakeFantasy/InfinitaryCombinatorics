@@ -142,8 +142,8 @@ private theorem prefix_add (h : Grid b) (s : Set ℕ) {D N : ℕ}
     rw [e]
     exact a.trans ((Nat.add_le_add ih (small i hi)).trans_eq (Nat.add_assoc _ _ _))
 
-theorem sample_zero (h : Grid b) {s : Set ℕ} (e : (ideal b h).Small s) :
-    densityZero.Small (sample b ⁻¹' s : Set ℕ) := by
+theorem sample_zero (h : Grid b) {s : Set ℕ} (e : (ideal b h).Small (· ∈ s)) :
+    densityZero.Small (· ∈ (sample b ⁻¹' s : Set ℕ)) := by
   apply (density_cutoff _).mpr
   intro d
   let D := 3*d

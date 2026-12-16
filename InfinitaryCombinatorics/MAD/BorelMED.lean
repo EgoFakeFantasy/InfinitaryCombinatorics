@@ -83,6 +83,7 @@ theorem measurable_step (n m : ℕ) : MeasurableSet {f : Seq | step f n m} := by
   exact h (Set.to_countable T).measurableSet
 
 theorem measurable_tips (n : ℕ) : MeasurableSet {f : Seq | n ∈ tips f} := by
+  change MeasurableSet ({f : Seq | n ∈ slots f} ∩ {f : Seq | ∃ m ∈ slots f, step f n m}ᶜ)
   apply (measurable_slots n).inter
   apply MeasurableSet.compl
   change MeasurableSet {f : Seq | ∃ m ∈ slots f, step f n m}
@@ -107,7 +108,7 @@ theorem measurable_tangled : MeasurableSet {f : Seq | (tips f).Infinite} := by
     MeasurableSet.iUnion fun _ => measurable_tips _
 
 theorem measurable_modify : Measurable modify := by
-  refine measurable_pi_lambda _ fun n => ?_
+  refine Measurable.of_eval fun n => ?_
   exact Measurable.ite (measurable_tangled.inter (measurable_tips n))
     (measurable_pi_apply n) (continuous_code n).measurable
 

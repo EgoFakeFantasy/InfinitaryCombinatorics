@@ -185,7 +185,7 @@ private def tupleForward (n : ℕ) (x y : Tuple (n + 3)) : Prop :=
 
 private def tupleBlue (n : ℕ) : SimpleGraph (Tuple (n + 3)) where
   Adj x y := tupleForward n x y ∨ tupleForward n y x
-  symm := fun _ _ h => h.symm
+  symm := ⟨fun _ _ h => h.symm⟩
   loopless := ⟨by
     intro x h
     rcases h with h | h <;> simp only [tupleForward] at h <;> omega⟩

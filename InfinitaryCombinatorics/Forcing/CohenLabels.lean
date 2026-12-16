@@ -24,11 +24,11 @@ theorem schedule_rows {R : Set (Set ℕ)} (ne : R.Nonempty) (hc : R.Countable) :
   classical
   obtain ⟨e,he⟩ := hc.exists_eq_range ne
   let next (s : List Bool) := e (Nat.unpair s.length).1
-  let row := List.rec (motive := fun _ : List Bool => Set ℕ) (e 0)
+  let row : List Bool → Set ℕ := List.rec (motive := fun _ : List Bool => Set ℕ) (e 0)
     (fun i s r => if i then r else if next s ⊆ r then next s else r)
   have wait (s : List Bool) : row (true :: s) = row s := rfl
   have take (s : List Bool) :
-      row (false :: s) = if next s ⊆ row s then next s else row s := rfl
+      row (false :: s) = @ite (Set ℕ) (next s ⊆ row s) (Classical.propDecidable _) (next s) (row s) := rfl
   have mono (s : List Bool) (i : Bool) : row (i :: s) ⊆ row s := by
     cases i
     · rw [take]
@@ -85,8 +85,8 @@ theorem fresh_labels (row : List Bool → Set ℕ) (inf : ∀ s, (row s).Infinit
     cases n with
     | zero => exact ⟨(le_max_left _ _).trans (next 0 0).le,mem 0 0⟩
     | succ i => exact ⟨(le_max_left _ _).trans (next _ (g i)).le,mem _ (g i)⟩
-  exact ⟨g ∘ e,mono.injective.comp he,fun s => by simpa only [back] using (step (e s)).1,
-    fun s => by simpa only [back] using (step (e s)).2⟩
+  exact ⟨g ∘ e,mono.injective.comp he,fun s => by simpa only [back] using! (step (e s)).1,
+    fun s => by simpa only [back] using! (step (e s)).2⟩
 
 /-- Failure produces a *single* growing injection witnessing the
 Katětov reduction, with domain the entire tree. -/
@@ -131,7 +131,7 @@ private theorem lift_avoiding {W : Set (List Bool)} (h : Avoiding W) :
 theorem destroy_of_labels {k : List Bool → ℕ} (grow : ∀ s, s.length ≤ k s)
     (small : KatetovMap J trace k) :
     ∃ v : ℕ → Completion (Poset ℕ), InfiniteName v ∧
-      ∀ a : Set ℕ, J.Small a → finiteOn v a = ⊤ := by
+      ∀ a : Set ℕ, J.Small (· ∈ a) → finiteOn v a = ⊤ := by
   let g := fun s : List ℕ => k (s.map digit)
   have length (s : List ℕ) : s.length ≤ g s := by simpa only [List.length_map] using grow (s.map digit)
   exact ⟨MadMiller.transfer g,MadMiller.transfer_infinite length,

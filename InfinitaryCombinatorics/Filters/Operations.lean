@@ -10,17 +10,17 @@ variable {X Y Z : Type u}
 variable (J : SetIdeal X) (K : SetIdeal Y)
 
 def orthogonal : SetIdeal X where
-  Small s := ∀ a : Set X, J.Small a → ({x | s x} ∩ a).Finite
+  Small s := ∀ a : Set X, J.Small (· ∈ a) → ({x | s x} ∩ a).Finite
   empty_small := fun _ _ => finite_empty.subset (fun _ h => h.1)
   subset_small hs h := fun a ha => (hs a ha).subset fun x e => ⟨h x e.1,e.2⟩
   union_small hs ht := fun a ha => ((hs a ha).union (ht a ha)).subset fun _ e =>
     e.1.elim (fun h => Or.inl ⟨h,e.2⟩) (fun h => Or.inr ⟨h,e.2⟩)
 
 theorem orthogonal_small (s : Set X) :
-    (orthogonal J).Small s ↔ s ∈ MADTheory.Orthogonal {a : Set X | J.Small a} := Iff.rfl
+    (orthogonal J).Small (· ∈ s) ↔ s ∈ MADTheory.Orthogonal {a : Set X | J.Small (· ∈ a)} := Iff.rfl
 
 theorem tall_iff_orthogonal : Tall J ↔
-    ∀ s : Set X, (orthogonal J).Small s → s.Finite := by
+    ∀ s : Set X, (orthogonal J).Small (· ∈ s) → s.Finite := by
   constructor
   · intro h s hs
     by_contra hi
@@ -46,7 +46,7 @@ theorem frechet_iff_double : Frechet J ↔ orthogonal (orthogonal J) = J := by
     · intro hs a ha
       exact (ha _ hs).subset fun _ e => ⟨e.2,e.1⟩
   · intro h s hp
-    have hn : ¬ (orthogonal (orthogonal J)).Small s := by rw [h]; exact hp
+    have hn : ¬ (orthogonal (orthogonal J)).Small (· ∈ s) := by rw [h]; exact hp
     by_contra he
     apply hn
     intro a ha
@@ -54,14 +54,14 @@ theorem frechet_iff_double : Frechet J ↔ orthogonal (orthogonal J) = J := by
     exact he ⟨s ∩ a,inter_subset_left,hi,fun b hb =>
       (ha b hb).subset fun _ e => ⟨e.1.2,e.2⟩⟩
 
-def NowhereTall := ∀ s : Set X, Positive J s → ¬ Tall (J.localize s)
+def NowhereTall := ∀ s : Set X, Positive J s → ¬ Tall (J.localize (· ∈ s))
 
 theorem frechet_iff_nowhere : Frechet J ↔ NowhereTall J := by
   constructor
   · intro h s hp ht
     obtain ⟨t,hsub,hi,ho⟩ := h s hp
     obtain ⟨a,ha,hai,hj⟩ := ht t hi
-    have he : J.Small a := J.subset_small hj (fun _ hx => ⟨hx,hsub (ha hx)⟩)
+    have he : J.Small (· ∈ a) := J.subset_small hj (fun _ hx => ⟨hx,hsub (ha hx)⟩)
     exact hai ((ho a he).subset fun _ e => ⟨ha e,e⟩)
   · intro h s hp
     have hn := h s hp
@@ -91,7 +91,7 @@ theorem PIdeal.directSum_closed (hj : PIdeal J) (hk : PIdeal K) :
   intro s hs
   obtain ⟨a,ha,he⟩ := hj (fun i => Sum.inl ⁻¹' s i) (fun i => (hs i).1)
   obtain ⟨b,hb,hd⟩ := hk (fun i => Sum.inr ⁻¹' s i) (fun i => (hs i).2)
-  let d : Set (X ⊕ Y) := Sum.elim a b
+  let d : Set (X ⊕ Y) := {z | Sum.elim (· ∈ a) (· ∈ b) z}
   refine ⟨d,⟨ha,hb⟩,fun i => ?_⟩
   apply (((he i).image (Sum.inl : X → X ⊕ Y)).union ((hd i).image Sum.inr)).subset
   rintro (x|y) e
@@ -102,7 +102,7 @@ def fubiniSum (D : X → SetIdeal Y) : SetIdeal (X × Y) :=
   J.fubini (fun x => (D x).pushforward (Prod.mk x))
 
 theorem fubiniSum_small (D : X → SetIdeal Y) (s : Set (X × Y)) :
-    (fubiniSum J D).Small s ↔ J.Small {x | Positive (D x) {y | (x,y) ∈ s}} := Iff.rfl
+    (fubiniSum J D).Small (· ∈ s) ↔ J.Small (· ∈ {x | Positive (D x) {y | (x,y) ∈ s}}) := Iff.rfl
 
 theorem fubiniSum_const : fubiniSum J (fun _ => K) = product J K := rfl
 

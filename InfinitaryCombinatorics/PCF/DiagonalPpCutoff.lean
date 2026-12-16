@@ -41,7 +41,7 @@ theorem PpCutoff.club_below (h : PpCutoff L δ ρ)
     exact ⟨j,fun _ _ a b => (hh ⟨a,b⟩).elim⟩
   choose f hf using step
   have hD := diagonalClubHypothesis_of_small_initial_segments hn
-    (smallInitialSegments_ord_toType_of_isRegular hd) (fun j => Ici (f j)) (fun _ => isClub_Ici _)
+    (smallInitialSegments_ord_toType_of_isRegular hd) (fun j => Ici (f j)) (fun _ => PcfProject.isClub_Ici _)
   have large : ∃ t : Point δ, ∀ i ≥ t, ρ < δ → ρ.ord < typeLT (Iio i) := by
     by_cases hl : ρ < δ
     · have hb' : ρ.ord < typeLT (Point δ) := by
@@ -52,7 +52,7 @@ theorem PpCutoff.club_below (h : PpCutoff L δ ρ)
       exact ⟨t,fun _ hi _ => hy.symm.trans_lt ((typein_lt_typein _).mpr (ht.trans_le hi))⟩
     exact ⟨Classical.arbitrary _,fun _ _ hx => (hl hx).elim⟩
   obtain ⟨t,ht⟩ := large
-  refine ⟨_,hD.inter hn (isClub_Ici t),fun i hi hi' hs hp hlo => ?_⟩
+  refine ⟨_,hD.inter hn (PcfProject.isClub_Ici t),fun i hi hi' hs hp hlo => ?_⟩
   have hle : (Order.cof (Iio i)).ord ≤ typeLT (Iio i) := by
     rw [Cardinal.ord_le,Ordinal.card_type]
     exact Order.cof_le_cardinalMk _
@@ -116,7 +116,7 @@ theorem PpCutoff.classification_succ {σ : Cardinal.{u}} (hs : ℵ₀ ≤ σ)
     exact Cardinal.ord_lt_ord.mpr (Order.lt_succ _)
   obtain ⟨y,hy⟩ := Ordinal.typein_surj _ hlt
   obtain ⟨t,ht⟩ := exists_gt y
-  refine ⟨_,hC.inter hn (isClub_Ici t),fun i hi => ?_⟩
+  refine ⟨_,hC.inter hn (PcfProject.isClub_Ici t),fun i hi => ?_⟩
   obtain ⟨hl,hs',hh⟩ := hp i hi.1
   refine ⟨hl,hs',hh fun _ heq => ?_⟩
   have hb' : typein (α := Point (Order.succ σ)) (· < ·) i ≤ σ.ord :=

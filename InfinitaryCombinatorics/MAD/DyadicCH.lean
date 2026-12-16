@@ -30,9 +30,9 @@ def ask : ((ℕ → ℕ → Set ℕ) ⊕ (ℕ → Set (Finset ℕ))) → Set (Se
 /-- Both a finite response and an infinite orthogonal response are usable. -/
 theorem answer_task (hs : SmallFamily densityZero A)
     (hc : A.Countable) (t : (ℕ → ℕ → Set ℕ) ⊕ (ℕ → Set (Finset ℕ))) :
-    ∃ B : Set ℕ, densityZero.Small B ∧ B ∈ Orthogonal A ∧
+    ∃ B : Set ℕ, densityZero.Small (· ∈ B) ∧ B ∈ Orthogonal A ∧
       ∀ D, A ⊆ D → InIdeal D B → ask t D := by
-  have null : densityZero.Small (∅ : Set ℕ) ∧ (∅ : Set ℕ) ∈ Orthogonal A :=
+  have null : densityZero.Small (· ∈ (∅ : Set ℕ)) ∧ (∅ : Set ℕ) ∈ Orthogonal A :=
     ⟨densityZero.empty_small,fun _ _ => by simp⟩
   rcases t with X|Y
   · by_cases seq : ∀ i, BlockSeq (X i)
@@ -41,7 +41,7 @@ theorem answer_task (hs : SmallFamily densityZero A)
         exact ⟨B,s,o,fun _ _ sm _ _ => ⟨_,sm,hit⟩⟩
       obtain ⟨i,C,B,t,s,o,bad⟩ := blocker hs hc seq ready
       refine ⟨B,s,o,fun D h sm _ ok => ?_⟩
-      obtain ⟨_,⟨j,rfl⟩,dis⟩ := (ok i).2 _ ((ideal_grow h t).union sm)
+      obtain ⟨_,⟨j,rfl⟩,dis⟩ := (ok i).2 (C ∪ B) ((ideal_grow h t).union sm)
       exact (bad j dis).elim
     exact ⟨∅,null.1,null.2,fun _ _ _ seq' => (seq seq').elim⟩
   by_cases valid : ∀ k, (blockRows Y k).Finite ∧ blockRows Y k ⊆ full k
@@ -54,7 +54,7 @@ theorem answer_task (hs : SmallFamily densityZero A)
   exact ⟨∅,null.1,null.2,fun _ _ _ v => (valid v).elim⟩
 
 private theorem of_pairs (live : A.Infinite)
-    (h : A.Pairwise (fun a _ => densityZero.Small a)) : SmallFamily densityZero A := by
+    (h : A.Pairwise (fun a _ => densityZero.Small (· ∈ a))) : SmallFamily densityZero A := by
   intro a m
   by_contra e
   exact live ((finite_singleton a).subset fun b u =>
@@ -65,7 +65,7 @@ theorem extend (ch : (𝔠 : Cardinal.{0}) = ℵ₁)
     ∃ D, A ⊆ D ∧ MAD D ∧ SmallFamily densityZero D ∧ OmegaBlockSS D ∧
       Tight D ∧ ¬ FinCanjar (generatedIdeal D) ∧ ¬ SS D := by
   let T := (ℕ → ℕ → Set ℕ) ⊕ (ℕ → Set (Finset ℕ))
-  let R (a _ : Set ℕ) := densityZero.Small a
+  let R (a _ : Set ℕ) := densityZero.Small (· ∈ a)
   have ht : #T ≤ 𝔠 := by
     simp only [T,mk_sum,lift_id,mk_arrow,mk_set,mk_finset_of_infinite,mk_nat,
       two_power_aleph0,continuum_power_aleph0]

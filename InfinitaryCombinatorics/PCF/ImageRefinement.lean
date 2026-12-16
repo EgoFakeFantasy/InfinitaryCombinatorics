@@ -21,16 +21,16 @@ theorem ImageCofinal.select (h : ImageCofinal A a σ D) (hc : SetIdeal.CompleteB
     ∃ F : Set D, #F < σ ∧ A.Eventually fun y =>
       ∀ h : y ∈ Z, ∃ d ∈ F, v ⟨y,h⟩ ≤ d.val (p ⟨y,h⟩) := by
   classical
-  by_cases hZ : A.Small Z
+  by_cases hZ : A.Small (· ∈ Z)
   · exact ⟨∅,by simpa using hs,A.subset_small hZ fun y hy =>
       Classical.byContradiction fun hn => hy fun hz => (hn hz).elim⟩
   obtain ⟨y,hy⟩ : Z.Nonempty := by
     by_contra hn
     exact hZ (A.subset_small A.empty_small fun x hx => hn ⟨x,hx⟩)
   let q (x : Y) := if he : x ∈ Z then p ⟨x,he⟩ else p ⟨y,hy⟩
-  let J := (A.localize Z).pushforward q
-  have hj : J.IsProper := ((A.localize_isProper_iff Z).mpr hZ).pushforward q
-  have he : ExtendsImage A J := ⟨q,fun _ he => A.le_localize Z _ he⟩
+  let J := (A.localize (· ∈ Z)).pushforward q
+  have hj : J.IsProper := ((A.localize_isProper_iff (· ∈ Z)).mpr hZ).pushforward q
+  have he : ExtendsImage A J := ⟨q,fun _ he => A.le_localize (· ∈ Z) _ he⟩
   have bound (k : I) : ∃ b : Point (a k), ∀ (i : Z) (hi : p i = k), (hi ▸ v i) < b := by
     let e : {i : Z // p i = k} → Point (a k) := fun i => i.2 ▸ v i.1
     obtain ⟨b,hb⟩ := strict_bound (hr k)

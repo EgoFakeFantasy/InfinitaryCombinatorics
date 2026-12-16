@@ -10,16 +10,16 @@ variable {X : Type u} [LinearOrder X] [WellFoundedLT X] [NoMaxOrder X] {S : Set 
 
 theorem DiamondOn.saturation_iff (hd : DiamondOn S) (hc : Order.cof X ≠ ℵ₀)
     (T : Set X) (hst : S ⊆ T) (κ : Cardinal.{u}) :
-    Saturated ((PcfProject.nonstationaryIdeal X hc).localize T) κ ↔ 2 ^ #X < κ := by
+    Saturated ((PcfProject.nonstationaryIdeal X hc).localize (· ∈ T)) κ ↔ 2 ^ #X < κ := by
   let J := PcfProject.nonstationaryIdeal X hc
   constructor
   · intro h
     obtain ⟨F,_,hp,hb⟩ := hd.stationary_antichain
-    have e : AntichainMod (J.localize T) F := by
+    have e : AntichainMod (J.localize (· ∈ T)) F := by
       constructor
       · intro A
         have p := (Stationary.positive_iff hc _).mpr (hp A).2
-        exact fun l => p (J.subset_small (show J.Small (F A ∩ T : Set X) from l)
+        exact fun l => p (J.subset_small (show J.Small (· ∈ (F A ∩ T : Set X)) from l)
           (fun _ hx => ⟨hx,hst ((hp A).1 hx)⟩))
       · intro A B hn
         obtain ⟨y,hy⟩ := hb A B hn
@@ -32,7 +32,7 @@ theorem DiamondOn.saturation_iff (hd : DiamondOn S) (hc : Order.cof X ≠ ℵ₀
 theorem DiamondOn.ns_saturation_iff (hd : DiamondOn S) (hc : Order.cof X ≠ ℵ₀)
     (κ : Cardinal.{u}) :
     Saturated (PcfProject.nonstationaryIdeal X hc) κ ↔ 2 ^ #X < κ := by
-  have e : (PcfProject.nonstationaryIdeal X hc).localize univ =
+  have e : (PcfProject.nonstationaryIdeal X hc).localize (fun _ => True) =
       PcfProject.nonstationaryIdeal X hc := by
     apply PcfProject.Ideal.ext
     intro s

@@ -25,8 +25,8 @@ theorem ultra_front (hh : J.Happy) (hu : J.IsUltrafilterDual) (hd : DenseInOrder
     ∃ y, J.Positive y ∧ ∀ s : Finset ℕ, ∀ hs : s.Nonempty,
       s.max' hs ∈ y → Front D s (after y s) := by
   have hm (t : Set ℕ) : J.Positive t ↔ t ∈ J.dual :=
-    ⟨(hu.small_or_compl_small t).resolve_left,
-      fun h he => hu.not_small_and_compl_small t ⟨he,h⟩⟩
+    ⟨(hu.small_or_compl_small t.Mem).resolve_left,
+      fun h he => hu.not_small_and_compl_small t.Mem ⟨he,h⟩⟩
   choose V _hV hp hf using fun s => dense_front hh hd s (show J.Positive univ from hh.1.1)
   have base : J.PositiveBase V := by
     intro T
@@ -39,14 +39,14 @@ theorem ultra_front (hh : J.Happy) (hu : J.IsUltrafilterDual) (hd : DenseInOrder
 /-- Theorem 2.0: infinitude and almost membership in every old
 ultrafilter element are sufficient. Both may be local to b. -/
 theorem of_pseudointersection (hh : J.Happy) (hu : J.IsUltrafilterDual)
-    (hi : b ≤ infiniteValue x) (finite : ∀ a, J.Small a → b ≤ finiteOn x a) :
+    (hi : b ≤ infiniteValue x) (finite : ∀ a, J.Small (· ∈ a) → b ≤ finiteOn x a) :
     b ≤ genericValue J x := by
   classical
   refine le_genericValue.mpr fun D hd => ?_
   obtain ⟨y,hy,H⟩ := ultra_front hh hu hd
   apply refine_le
   intro c hc cb
-  have l := cb.trans (finite (yᶜ) ((hu.small_or_compl_small y).resolve_left hy))
+  have l := cb.trans (finite (yᶜ) ((hu.small_or_compl_small y.Mem).resolve_left hy))
   have l' : c ⊓ finiteOn x (yᶜ) ≠ ⊥ := fun f => hc ((inf_eq_left.mpr l).symm.trans f)
   unfold finiteOn at l'
   obtain ⟨k,hk⟩ := positive_inf_join l'
@@ -87,7 +87,7 @@ theorem of_pseudointersection (hh : J.Happy) (hu : J.IsUltrafilterDual)
       (fun yi => miss ⟨yi,fun j hj => lt_of_le_of_lt (sm j hj) high⟩))
 
 theorem generic_iff (hh : J.Happy) (hu : J.IsUltrafilterDual) :
-    b ≤ genericValue J x ↔ b ≤ infiniteValue x ∧ ∀ a, J.Small a → b ≤ finiteOn x a :=
+    b ≤ genericValue J x ↔ b ≤ infiniteValue x ∧ ∀ a, J.Small (· ∈ a) → b ≤ finiteOn x a :=
   ⟨fun g => ⟨g.trans (generic_infinite hh.1),fun _ m => g.trans (generic_avoids hh.1 m)⟩,
     fun h => of_pseudointersection hh hu h.1 h.2⟩
 

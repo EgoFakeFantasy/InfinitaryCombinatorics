@@ -27,7 +27,7 @@ def wtIdeal : SetIdeal (ℕ × ℕ × ℕ) where
     outerSquare.union_small h.2 k.2⟩
 
 theorem wt_small (s : Set (ℕ × ℕ × ℕ)) :
-    wtIdeal.Small s ↔
+    wtIdeal.Small (· ∈ s) ↔
       (∀ n : ℕ, {i | {j | (n,i,j) ∈ s}.Infinite}.Finite) ∧
       {n | {t | (n,t) ∈ s}.Infinite}.Finite := Iff.rfl
 
@@ -39,7 +39,7 @@ theorem wt_column_positive (n : ℕ) : Positive wtIdeal (wtColumn n) := by
   exact infinite_univ (α := ℕ) (hf.subset (fun _ _ => infinite_univ.mono
     (fun _ _ => rfl)))
 
-theorem wt_finite {s : Set (ℕ × ℕ × ℕ)} (h : s.Finite) : wtIdeal.Small s := by
+theorem wt_finite {s : Set (ℕ × ℕ × ℕ)} (h : s.Finite) : wtIdeal.Small (· ∈ s) := by
   refine (wt_small _).mpr ⟨fun n => finite_empty.subset ?_,finite_empty.subset ?_⟩
   · intro i hi
     exact hi ((h.image (fun p => p.2.2)).subset fun j hj => ⟨(n,i,j),hj,rfl⟩)
@@ -50,7 +50,7 @@ theorem wt_admissible : Admissible wtIdeal :=
   ⟨fun h => wt_column_positive 0 (wtIdeal.subset_small h (fun _ _ => trivial)),
     fun x => wt_finite (finite_singleton x)⟩
 
-theorem wt_horizontal_small : wtIdeal.Small {p : ℕ × ℕ × ℕ | p.1 = 0 ∧ p.2.1 = 0} := by
+theorem wt_horizontal_small : wtIdeal.Small (· ∈ {p : ℕ × ℕ × ℕ | p.1 = 0 ∧ p.2.1 = 0}) := by
   refine (wt_small _).mpr ⟨fun n => (finite_singleton 0).subset ?_,
     (finite_singleton 0).subset ?_⟩
   · intro i hi

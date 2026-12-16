@@ -17,11 +17,11 @@ variable {X : Type} [MeasurableSpace X] {μ : Measure X} [IsFiniteMeasure μ]
   {p : Completion (Poset μ)} {v : ℕ → Completion (Poset μ)} {J : SetIdeal ℕ}
 
 theorem hits_events (nonzero : p ≠ ⊥) (inf : p ≤ infiniteValue v)
-    (miss : ∀ a : Set ℕ, J.Small a → p ≤ finiteOn v a) :
+    (miss : ∀ a : Set ℕ, J.Small (· ∈ a) → p ≤ finiteOn v a) :
     ∃ E : ℕ → Set X, (∀ i, MeasurableSet (E i)) ∧ Admissible (Hits.is_submeasure μ E).exh ∧
-      ∀ a : Set ℕ, J.Small a → (Hits.is_submeasure μ E).exh.Small a := by
+      ∀ a : Set ℕ, J.Small (· ∈ a) → (Hits.is_submeasure μ E).exh.Small (· ∈ a) := by
   choose E m ve using fun i => representative (p ⊓ v i)
-  have eq (s : Set ℕ) : (Hits.is_submeasure μ E).exh.Small s ↔ p ⊓ meetValue v s = ⊥ := by
+  have eq (s : Set ℕ) : (Hits.is_submeasure μ E).exh.Small (· ∈ s) ↔ p ⊓ meetValue v s = ⊥ := by
     rw [Hits.exh_iff μ m,← value_bot (Hits.measurable_recur m _),Hits.value_recur μ m ve]
   refine ⟨E,m,⟨?_,fun i =>
     (Hits.is_submeasure μ E).finite_exh (finite_singleton i)⟩,?_⟩
@@ -40,21 +40,21 @@ theorem hits_events (nonzero : p ≠ ⊥) (inf : p ≤ infiniteValue v)
   exact (eq a).mpr (bot_unique ((inf_le_inf_right _ l).trans compl_inf_eq_bot.le))
 
 theorem hits_extension (nonzero : p ≠ ⊥) (inf : p ≤ infiniteValue v)
-    (miss : ∀ a : Set ℕ, J.Small a → p ≤ finiteOn v a) :
+    (miss : ∀ a : Set ℕ, J.Small (· ∈ a) → p ≤ finiteOn v a) :
     ∃ φ : Set ℕ → ℝ≥0∞, ∃ h : IsSubmeasure φ, LowerSC φ ∧ Admissible h.exh ∧
-      ∀ a : Set ℕ, J.Small a → h.exh.Small a := by
+      ∀ a : Set ℕ, J.Small (· ∈ a) → h.exh.Small (· ∈ a) := by
   obtain ⟨E,_,a,h⟩ := hits_events nonzero inf miss
   exact ⟨_,Hits.is_submeasure μ E,Hits.lower_sc μ E,a,h⟩
 
 theorem noP_orthogonal_bot (n : NoPEnvelope J) (inf : p ≤ infiniteValue v)
-    (miss : ∀ a : Set ℕ, J.Small a → p ≤ finiteOn v a) : p = ⊥ := by
+    (miss : ∀ a : Set ℕ, J.Small (· ∈ a) → p ≤ finiteOn v a) : p = ⊥ := by
   by_contra nz
   obtain ⟨_,h,l,a,e⟩ := hits_extension nz inf miss
   exact n _ a (h.exh_analytic_pIdeal l).1 (h.pIdeal_exh l) e
 
 /-- Even the Borel-only variant of the finite-square test suffices. -/
 theorem square_no_orthogonal (n : BorelSquareLike J) (inf : p ≤ infiniteValue v)
-    (miss : ∀ a : Set ℕ, J.Small a → p ≤ finiteOn v a) : p = ⊥ := by
+    (miss : ∀ a : Set ℕ, J.Small (· ∈ a) → p ≤ finiteOn v a) : p = ⊥ := by
   by_contra nz
   obtain ⟨_,h,l,a,e⟩ := hits_extension nz inf miss
   exact n _ a (h.exh_borel l) ((h.pIdeal_exh l).weakP a.1).not_finiteSquare ⟨id,e⟩

@@ -13,7 +13,7 @@ open Set SetIdeal MeasureTheory Invariants.Cichon MADTheory
 open Prefix
 
 def trace : SetIdeal Word where
-  Small W := law (Sacks.visits W) = 0
+  Small W := law (Sacks.visits {w | W w}) = 0
   empty_small := by
     apply measure_mono_null _ (measure_empty (μ := law))
     intro x hx
@@ -29,7 +29,7 @@ def trace : SetIdeal Word where
     intro W U h l
     apply measure_mono_null _ (measure_union_null h l)
     intro x hx
-    by_cases a : x ∈ Sacks.visits W
+    by_cases a : x ∈ Sacks.visits {t | W t}
     · exact Or.inl a
     change ¬ ∀ m : ℕ, ∃ n ≥ m, W (PiNat.res x n) at a
     push Not at a
@@ -38,7 +38,7 @@ def trace : SetIdeal Word where
     obtain ⟨n,r,hn⟩ := hx (max m M)
     exact ⟨n,(le_max_left _ _).trans r,Or.resolve_left hn (hM n ((le_max_right _ _).trans r))⟩
 
-theorem trace_small {W : Set Word} : trace.Small W ↔ law (Sacks.visits W) = 0 := Iff.rfl
+theorem trace_small {W : Set Word} : trace.Small (· ∈ W) ↔ law (Sacks.visits W) = 0 := Iff.rfl
 
 theorem trace_admissible : Admissible trace := by
   constructor
@@ -106,7 +106,7 @@ abbrev Single := Completion (Poset law)
 
 def Indestructible (J : SetIdeal ℕ) : Prop :=
   ∀ p : Single, ∀ v : ℕ → Single, p ≤ infiniteValue v →
-    (∀ a : Set ℕ, J.Small a → p ≤ finiteOn v a) → p = ⊥
+    (∀ a : Set ℕ, J.Small (· ∈ a) → p ≤ finiteOn v a) → p = ⊥
 
 variable {J : SetIdeal ℕ}
 
@@ -119,9 +119,9 @@ theorem universal_hit (v : ℕ → Single) : meetValue v univ = infiniteValue v 
 
 theorem hit_test (h : Indestructible J) (hj : Admissible J)
     (W : Set Word) (pos : Positive trace W) (f : W → ℕ) :
-    ∃ a : Set ℕ, J.Small a ∧ Positive trace (Subtype.val '' (f ⁻¹' a)) := by
+    ∃ a : Set ℕ, J.Small (· ∈ a) ∧ Positive trace (Subtype.val '' (f ⁻¹' a)) := by
   by_contra! bad
-  have small (s) (m : J.Small s) : law (Sacks.visits (Subtype.val '' (f ⁻¹' s))) = 0 :=
+  have small (s) (m : J.Small (· ∈ s)) : law (Sacks.visits (Subtype.val '' (f ⁻¹' s))) = 0 :=
     trace_small.mp (not_not.mp (bad s m))
   let E := Read.patch f
   have m (i) : MeasurableSet (E i) := (Read.open_patch _ _).measurableSet
@@ -141,13 +141,13 @@ theorem hit_test (h : Indestructible J) (hj : Admissible J)
     (measure_union_null z (measure_iUnion_null fun i => small _ (hj.2 i)))))
 
 theorem of_finite_rows (h : ∀ W : Set Word, Positive trace W → ∀ f : W → ℕ,
-    FiniteToOne f → ∃ a : Set ℕ, J.Small a ∧ Positive trace (Subtype.val '' (f ⁻¹' a))) :
+    FiniteToOne f → ∃ a : Set ℕ, J.Small (· ∈ a) ∧ Positive trace (Subtype.val '' (f ⁻¹' a))) :
     Indestructible J := by
   intro p v inf miss
   by_contra nz
   choose E m ve using fun i => representative (p ⊓ v i)
   obtain ⟨W,f,fin,t⟩ := presentation m
-  have eq (s : Set ℕ) : trace.Small (Subtype.val '' (f ⁻¹' s)) ↔
+  have eq (s : Set ℕ) : trace.Small (· ∈ Subtype.val '' (f ⁻¹' s)) ↔
       p ⊓ meetValue v s = ⊥ := by
     rw [trace_small,t,← value_bot (Hits.measurable_recur m _),Hits.value_recur law m ve]
   have pos : Positive trace W := by
@@ -162,12 +162,12 @@ theorem of_finite_rows (h : ∀ W : Set Word, Positive trace W → ∀ f : W →
 
 theorem iff_rows (hj : Admissible J) : Indestructible J ↔
     ∀ W : Set Word, Positive trace W → ∀ f : W → ℕ,
-    ∃ a : Set ℕ, J.Small a ∧ Positive trace (Subtype.val '' (f ⁻¹' a)) :=
+    ∃ a : Set ℕ, J.Small (· ∈ a) ∧ Positive trace (Subtype.val '' (f ⁻¹' a)) :=
   ⟨fun h => hit_test h hj,fun h => of_finite_rows fun W p f _ => h W p f⟩
 
 theorem iff_finite_rows (hj : Admissible J) : Indestructible J ↔
     ∀ W : Set Word, Positive trace W → ∀ f : W → ℕ, FiniteToOne f →
-    ∃ a : Set ℕ, J.Small a ∧ Positive trace (Subtype.val '' (f ⁻¹' a)) :=
+    ∃ a : Set ℕ, J.Small (· ∈ a) ∧ Positive trace (Subtype.val '' (f ⁻¹' a)) :=
   ⟨fun h W p f _ => hit_test h hj W p f, of_finite_rows⟩
 
 theorem mad_iff {A : Set (Set ℕ)} :

@@ -64,8 +64,10 @@ theorem decision_dense (s : Set ℕ) : DenseOpen (decision s) := by
   refine ⟨fun _ h => h.1,?_,?_⟩
   · intro x hx y hy h
     refine ⟨hy,fun hs => hx.2 ⟨?_,?_⟩⟩
-    · exact ((hs.1.diff h).mono fun _ e => ⟨by by_contra hn; exact e.2 ⟨e.1.1,hn⟩,e.1.2⟩)
-    · exact ((hs.2.diff h).mono fun _ e => ⟨by by_contra hn; exact e.2 ⟨e.1.1,hn⟩,e.1.2⟩)
+    · apply (hs.1.sdiff h).mono
+      exact fun _ e => ⟨by by_contra hn; exact e.2 ⟨e.1.1,hn⟩,e.1.2⟩
+    · apply (hs.2.sdiff h).mono
+      exact fun _ e => ⟨by by_contra hn; exact e.2 ⟨e.1.1,hn⟩,e.1.2⟩
   · intro x hx
     by_cases h : (x ∩ s).Infinite
     · exact ⟨x ∩ s,⟨h,fun hs => hs.2 (almostSubset_of_subset inter_subset_right)⟩,inter_subset_left⟩

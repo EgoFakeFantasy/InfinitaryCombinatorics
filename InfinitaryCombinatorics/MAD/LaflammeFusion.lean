@@ -55,7 +55,7 @@ private theorem blocked (hj : J.IsProper) (hn : ¬ Next J f t b) :
 
 /-- Simultaneous finite unions, also for nonempty or empty subhistories. -/
 private theorem addMoves {ι : Type} (u : Finset ι) (g : ι → Move J) :
-    J.Small (⋃ i ∈ u, (g i).val) := by
+    J.Small (· ∈ (⋃ i ∈ u, (g i).val)) := by
   classical
   induction u using Finset.induction_on with
   | empty => simpa using J.empty_small
@@ -93,8 +93,9 @@ theorem Rich.next (h : Rich J f t b) (hj : J.IsProper) : Next J f t b := by
     (Finset.range (n+1)) ×ˢ c.powerset
   let entry (n : ℕ) (c : Finset ℕ) (p : ℕ × Finset ℕ) :=
     g p.1 p.2 (n-p.1) c
-  let H : Plan J := fun n c => ⟨_,J.union_small (stop c).property (addMoves (rows n c)
-    (entry n c))⟩
+  let H : Plan J := fun n c =>
+    ⟨(stop c).val ∪ (⋃ i ∈ rows n c, (entry n c i).val),
+      J.union_small (stop c).property (addMoves (rows n c) (entry n c))⟩
   obtain ⟨a,⟨h₀,mono,hdis⟩,y,hy,hsub⟩ := h H
   have bad (n : ℕ) : ¬ Next J f t (a n) := by
     induction n with

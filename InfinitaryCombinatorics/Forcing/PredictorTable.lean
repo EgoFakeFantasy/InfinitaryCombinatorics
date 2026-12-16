@@ -18,8 +18,8 @@ theorem priority (u : ℕ → B) {x : ℕ → ℕ → B} (hx : PartitionName x) 
   let out (a : ℕ) := (⨆ i, u i)ᶜ ⊔ ⨆ i, first i ⊓ x i a
   have total : (⨆ a, out a) = ⊤ := by
     have sub (i : ℕ) : u i ≤ ⨆ a, out a := by
-      induction i using Nat.strong_induction_on with
-      | h i ih =>
+      induction i using Nat.strongRecOn with
+      | ind i ih =>
         have l : (⨆ j < i, u j) ≤ ⨆ a, out a :=
           iSup_le fun j => iSup_le fun hj => ih j hj
         have r : first i ≤ ⨆ a, out a := by

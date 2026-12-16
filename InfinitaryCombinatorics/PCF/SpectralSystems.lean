@@ -83,10 +83,10 @@ theorem spectral_of_finite_initial (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I
   let Y := {x | #L < k x}
   let c (i : T) := a i.val
   let d (x : Y) := k x.val
-  have hs (x : Y) : (belowIdeal a (d x)).Small Tᶜ := by
+  have hs (x : Y) : (belowIdeal a (d x)).Small (· ∈ Tᶜ) := by
     apply (belowIdeal a _).subset_small
       (finite_values_small hr hp hl (fun _ hν => hν.2.trans_lt x.property))
-    exact fun _ hi => ⟨mem_range_self _,le_of_not_gt hi⟩
+    exact fun _ hi => ⟨mem_range_self _,Set.mem_Iic.mpr (le_of_not_gt hi)⟩
   have hc (x : Y) : Possible c (d x) :=
     (hk x.val).on_compl_small hr (hs x)
   obtain ⟨C,hg⟩ := spectral_small (fun i : T => hr i.val)
@@ -175,7 +175,7 @@ theorem SpectralSystem.eventually_iInter (h : SpectralSystem a b B)
     (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i) {J : Ideal I} {y : X}
     (hy : (b y).IsRegular) (hc : HasTrueCofinality (frame a J) (length (b y)))
     (r : Y → X) (hf : ∀ t, OnSupport a (B (r t)) (b y)) :
-    J.Eventually (⋂ t, B (r t) : Set I) :=
+    J.Eventually (· ∈ (⋂ t, B (r t) : Set I)) :=
   J.eventually_mono ((h.generates y).eventually_of_tcf hr hp hy hc)
     (fun _ hi => mem_iInter.mpr fun t => h.nested _ _ (hf t) hi)
 

@@ -34,7 +34,7 @@ theorem dominates : Dominates Predicts univ :=
 
 def bits (x : Real₂) (n : ℕ) : ℕ := (x n).toNat
 
-theorem meagre (p : Predictor) : category.Small {x | Predicts (bits x) p} := by
+theorem meagre (p : Predictor) : category.Small (· ∈ {x | Predicts (bits x) p}) := by
   let U (k : ℕ) := {x : Real₂ | ∃ n ≥ k, n ∈ p.1.val ∧
     p.2 n (fun i => bits x i) ≠ bits x n}
   have op (k) : IsOpen (U k) := by

@@ -57,7 +57,7 @@ theorem centered_retainedTraces_iff {X : Type u} (A : Set (Set X))
     intro t ht
     have htEq : t = I ∩ R0.trace C (a ⟨t, ht⟩) := hta ⟨t, ht⟩
     rw [htEq]
-    exact ⟨hn.1, mem_iInter₂.mp hn.2 _ (mem_range_self ⟨t, ht⟩)⟩
+    exact ⟨hn.1, mem_iInter₂.mp hn.2 _ (mem_range_self (f := a) ⟨t, ht⟩)⟩
 
 theorem finIntersecting_iff_memberwise {X : Type u} (A : Set (Set X)) :
     R0.FinIntersecting A ↔ MemberwiseFI A := by

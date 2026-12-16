@@ -95,7 +95,7 @@ theorem maximal (ht : Tall J) (v : ℕ → Algebra J) :
 
 structure GenericMAD (J : SetIdeal ℕ) : Prop where
   infinite : (⨆ A : {A : Set (Set ℕ) // A.Infinite}, ⨅ a ∈ A.val, member J a) = ⊤
-  allowed : ∀ a, member J a ≠ ⊥ → a.Infinite ∧ J.Small a
+  allowed : ∀ a, member J a ≠ ⊥ → a.Infinite ∧ J.Small (· ∈ a)
   ad : ∀ a b, a ≠ b → member J a ⊓ member J b ≠ ⊥ → (a ∩ b).Finite
   hits : ∀ v : ℕ → Algebra J, infiniteValue v ≤ ⨆ a, member J a ⊓ meetValue v a
 

@@ -61,7 +61,7 @@ theorem measurable_recur (s : Set ℕ) : MeasurableSet (recur E s) :=
   MeasurableSet.iInter fun _ => measurable_union meas _
 
 theorem exh_iff [IsFiniteMeasure μ] (s : Set ℕ) :
-    (is_submeasure μ E).exh.Small s ↔ μ (recur E s) = 0 := by
+    (is_submeasure μ E).exh.Small (· ∈ s) ↔ μ (recur E s) = 0 := by
   have anti : Antitone (fun n : ℕ => eventUnion E (s \ Iio n)) :=
     fun _ _ l => monotone E fun _ e => ⟨e.1,fun t => e.2 (lt_of_lt_of_le t l)⟩
   rw [recur,anti.measure_iInter (fun _ => (measurable_union meas _).nullMeasurableSet)
@@ -87,8 +87,6 @@ theorem value_recur {p : Completion (Poset μ)} {v : ℕ → Completion (Poset �
     refine iSup_congr fun i => ?_
     by_cases k : n ≤ i <;> by_cases l : i ∈ s <;>
       simp [ve,k,l,checkSubset,not_lt,bot]
-    · exact congrArg (fun x => p ⊓ x) (inf_top_eq (v i)).symm
-    exact (inf_bot_eq p).symm.trans (congrArg (fun x => p ⊓ x) (inf_bot_eq (v i)).symm)
   rw [recur,Product.value_iInter (fun _ => measurable_union meas _)]
   simp_rw [eq]
   change (⨅ n : ℕ, p ⊓ ⨆ i ≥ n, (v ⊓ checkSubset _ s) i) =

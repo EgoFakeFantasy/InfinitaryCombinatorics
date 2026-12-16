@@ -58,7 +58,7 @@ theorem generic_unsplit (hj : J.Admissible) (a : Set ℕ) :
   apply generic_thin hj (d := fun v => Disjoint v a ∨ Disjoint v aᶜ)
   · intro u hu
     let t : Set ℕ := u
-    by_cases m : J.Small ((t ∩ a) : Set ℕ)
+    by_cases m : J.Small (· ∈ ((t ∩ a) : Set ℕ))
     · refine ⟨t \ (t ∩ a),diff_subset,hu.minus m,Or.inl ?_⟩
       exact disjoint_left.mpr fun _ h l => h.2 ⟨h.1,l⟩
     exact ⟨_,inter_subset_left,m,Or.inr (disjoint_left.mpr fun _ h l => l h.2)⟩

@@ -93,15 +93,15 @@ theorem canon_all (F : Set (ℕ → ℕ)) (cf : F.Countable) :
   let Q (n : ℕ) := (v n).val
   have hQ : Antitone Q := antitone_nat_of_succ_le fun n => sub n (v n)
   obtain ⟨b,hi,hb⟩ := diagonal_infinite hQ (fun n => (v n).property)
-  let w := Nat.nth b
-  have hw : StrictMono w := Nat.nth_strictMono (p := b) hi
+  let w := Nat.nth b.Mem
+  have hw : StrictMono w := Nat.nth_strictMono (p := (· ∈ b)) hi
   refine ⟨w,hw,fun g hg => ?_⟩
   obtain ⟨n,rfl⟩ := show g ∈ range f from eq ▸ mem_insert_of_mem _ hg
   obtain ⟨k,hk⟩ := (show (b \ Q (n+1)).Finite from hb (n+1)).bddAbove
   have mem (i : ℕ) (le : k+1 ≤ i) : w i ∈ Q (n+1) := by
     by_contra h
     exact Nat.not_succ_le_self k ((le.trans (hw.id_le i)).trans
-      (hk ⟨Nat.nth_mem_of_infinite (p := b) hi i,h⟩))
+      (hk ⟨Nat.nth_mem_of_infinite (p := (· ∈ b)) hi i,h⟩))
   refine ⟨k+1,?_⟩
   rcases ok n (v n) with ⟨j,hj⟩ | inj
   · exact Or.inl ⟨j,fun i hi => hj _ (mem i hi)⟩

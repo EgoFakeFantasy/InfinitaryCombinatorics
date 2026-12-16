@@ -203,7 +203,7 @@ private theorem expand_dense (hh : J.Happy) (hp : Prepared J C a x)
       · obtain ⟨t,ht,he⟩ := child_exists hp hl (hz.trans inter_subset_right) hq
         exact (hb _ ht he).elim
       · exact fun _ _ hu _ => hg _ hu
-    · have hs : J.Small ((y ∩ after x s) : Set ℕ) := not_not.mp h
+    · have hs : J.Small (· ∈ ((y ∩ after x s) : Set ℕ)) := not_not.mp h
       refine ⟨_,diff_subset,hy.minus hs,fun _ w hw hw' hf => ?_⟩
       obtain ⟨n,hn⟩ := hf.nonempty
       exact ((hw hn).2 ⟨(hw hn).1,hw' hn⟩).elim

@@ -355,7 +355,7 @@ theorem Good.projects (hg : Good J f κ) : Projects J f κ := by
   let T (i : I) := S i ∩ Iio (h i)
   let g (i : I) := sSup (T i)
   have hg' (i) : g i < h i := by
-    apply Ordinal.sSup_lt_of_lt_cof _ (fun _ h => h.2)
+    refine Ordinal.sSup_lt_of_lt_cof (s := T i) ?_ (fun _ h => h.2)
     rw [← Ordinal.lift_cof]
     exact (mk_le_mk_of_subset inter_subset_left).trans_lt
       ((hs i).trans_le (lift_le.mpr (hc i)))

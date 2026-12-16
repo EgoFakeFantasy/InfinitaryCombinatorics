@@ -96,15 +96,15 @@ theorem mad_of_stable (ha : ADFamily A) (h : Stable A)
     (k : ¬ Katetov (generatedIdeal A) densityZero) : MAD A := by
   have hit (x : Set ℕ) (e : x.Infinite) : ∃ a ∈ A, (x ∩ a).Infinite := by
     by_contra no
-    let f := Nat.nth x
-    have inj := (Nat.nth_strictMono (p := x) e).injective
+    let f := Nat.nth x.Mem
+    have inj := (Nat.nth_strictMono (p := (· ∈ x)) e).injective
     have orth : x ∈ Orthogonal A := fun a m => not_infinite.mp (fun i => no ⟨a,m,i⟩)
     apply k
     refine ⟨f,?_⟩
     intro t m
     have fin := orthogonal_generated_iff.mpr orth t m
     apply upperRatio_submeasure.finite_exh
-    exact (fin.preimage inj.injOn).subset fun i v => ⟨Nat.nth_mem_of_infinite (p := x) e i,v⟩
+    exact (fin.preimage inj.injOn).subset fun i v => ⟨Nat.nth_mem_of_infinite (p := (· ∈ x)) e i,v⟩
   refine ⟨⟨?_,ha⟩,hit⟩
   intro fin
   have inf : (Set.univ \ ⋃₀ A).Infinite := by

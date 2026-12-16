@@ -35,9 +35,9 @@ theorem cut_obstruction (hr : ∀ i, (a i).IsRegular) (ht : CompletePossible a �
   let K := J.pushforward p
   have hd' (x : S) : (d x).IsRegular := hb _
   have hp (x : S) : #S < d x := hs.trans (hX _)
-  have hk : ¬ K.Small (univ : Set S) := hj.pushforward p
+  have hk : ¬ K.Small (· ∈ (univ : Set S)) := hj.pushforward p
   obtain ⟨T,ν,_,hT,hν,_,⟨s⟩⟩ := local_pcf hd' hp hk
-  have ht' := (K.localize_isProper_iff T).mpr hT
+  have ht' := (K.localize_isProper_iff (· ∈ T)).mpr hT
   have hv : CompletePossible d σ ν := ⟨hν,_,ht',complete_localize
     (complete_pushforward hc p) T,tcf_of_scale d hν (s.toScale ht')⟩
   obtain ⟨x,hx⟩ := (hv.possible hd').lower hd'

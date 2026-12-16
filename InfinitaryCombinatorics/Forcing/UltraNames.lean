@@ -45,7 +45,7 @@ theorem DirectedInfinite.close (h : DirectedInfinite F) (good : ∀ a ∈ F, Inf
 
 theorem extend_directedInfinite (h : DirectedInfinite F) :
     ∃ A, F ⊆ A ∧ Maximal DirectedInfinite A := by
-  apply zorn_subset_nonempty _ _ _ h
+  apply zorn_subset_nonempty {A | DirectedInfinite A} _ F h
   intro c sub chain ne
   refine ⟨⋃₀ c,?_,fun _ ha => subset_sUnion_of_mem ha⟩
   obtain ⟨a,ha⟩ := ne

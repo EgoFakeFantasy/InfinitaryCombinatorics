@@ -8,7 +8,7 @@ universe u
 variable {X Y Z : Type u} {J : SetIdeal X} {K : SetIdeal Y} {L : SetIdeal Z}
 
 def Katetov (J : SetIdeal X) (K : SetIdeal Y) : Prop :=
-  ∃ f : Y → X, ∀ s : Set X, J.Small s → K.Small (f ⁻¹' s : Set Y)
+  ∃ f : Y → X, ∀ s : Set X, J.Small (· ∈ s) → K.Small (· ∈ (f ⁻¹' s : Set Y))
 
 def RudinKeisler (J : SetIdeal X) (K : SetIdeal Y) : Prop :=
   ∃ f : Y → X, K.pushforward f = J

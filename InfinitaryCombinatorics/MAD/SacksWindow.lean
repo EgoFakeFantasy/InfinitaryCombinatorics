@@ -82,8 +82,8 @@ private theorem unique_path
     (hx : ∀ n, z ∈ closure (T (PiNat.res x n))) (hy : ∀ n, z ∈ closure (T (PiNat.res y n))) :
     x = y := by
   funext n
-  induction n using Nat.strong_induction_on with
-  | h n ih =>
+  induction n using Nat.strongRecOn with
+  | ind n ih =>
     have eq : PiNat.res x n = PiNat.res y n := PiNat.res_eq_res.mpr fun _ lt => ih _ lt
     have a := hx (n+1)
     rw [PiNat.res_succ,eq] at a
@@ -93,7 +93,7 @@ private theorem unique_path
 /-- The visits to each small set inject into its own countable
 closure. The tree and labels are chosen once for the entire ideal. -/
 theorem reduction_on {J : SetIdeal ℕ} (dense : DenseRange u)
-    (small : ∀ a : Set ℕ, J.Small a → (closure (u '' a)).Countable)
+    (small : ∀ a : Set ℕ, J.Small (· ∈ a) → (closure (u '' a)).Countable)
     (h : Preperfect K) {O : Set X} (ho : IsOpen O) (ne : (O ∩ K).Nonempty) :
     ∃ a : List Bool → ℕ, (∀ s, u (a s) ∈ O) ∧ KatetovMap J trace a := by
   classical
@@ -123,7 +123,7 @@ theorem reduction_on {J : SetIdeal ℕ} (dense : DenseRange u)
 
 /-- Without an open-window restriction this is an ordinary reduction. -/
 theorem reduction {J : SetIdeal ℕ} (dense : DenseRange u)
-    (small : ∀ a : Set ℕ, J.Small a → (closure (u '' a)).Countable)
+    (small : ∀ a : Set ℕ, J.Small (· ∈ a) → (closure (u '' a)).Countable)
     (h : Preperfect K) (ne : K.Nonempty) :
     Katetov J trace := by
   obtain ⟨a,_,ha⟩ := reduction_on dense small h isOpen_univ (by simpa using ne)

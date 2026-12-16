@@ -14,7 +14,7 @@ namespace InfinitaryCombinatorics.Forcing.Sacks
 open Set SetIdeal
 
 def countableBranches : SetIdeal Space where
-  Small s := Set.Countable s
+  Small s := Set.Countable {x | s x}
   empty_small := countable_empty
   subset_small := by
     intro s t hs ht
@@ -28,7 +28,7 @@ theorem trace_as_visits : trace = VisitTrace.ideal countableBranches := rfl
 /-- In particular, this is a map on the full word space, simultaneously
 handling all small preimages on a prescribed positive target. -/
 theorem uniform_kb {W : Set (List Bool)} (pos : Positive trace W) :
-    KatetovBlass (trace.localize W) trace := by
+    KatetovBlass (trace.localize W.Mem) trace := by
   obtain ⟨f,sub,hf,inj⟩ := perfect_injection (visits_measurable W) pos
   rw [trace_as_visits]
   exact VisitTrace.reduce_finite (VisitTrace.reads_of_continuous hf)
@@ -36,7 +36,7 @@ theorem uniform_kb {W : Set (List Bool)} (pos : Positive trace W) :
 
 theorem uniform_kb_iff {X : Type} {I : SetIdeal X} {W : Set (List Bool)}
     (pos : Positive trace W) :
-    KatetovBlass I (trace.localize W) ↔ KatetovBlass I trace := by
+    KatetovBlass I (trace.localize W.Mem) ↔ KatetovBlass I trace := by
   refine ⟨fun h => h.trans (uniform_kb pos),fun h => h.trans ?_⟩
   exact ⟨id,fun _ e => e,fun _ e => trace.subset_small e (fun _ q => q.1)⟩
 

@@ -336,7 +336,7 @@ theorem firstDiff_sharpBranch_omega {a b b' : Bool} (hb : b ≠ b') :
   · simpa [sharpBranch, omegaCoord] using hb
   · intro γ hγ
     have hγω : γ.val ≠ Ordinal.omega0.{u} := by
-      exact ne_of_lt (by simpa [omegaCoord] using hγ)
+      exact ne_of_lt (by simpa [omegaCoord] using! hγ)
     simp [sharpBranch, hγω]
 
 /-- 不同的 `a`：首差恰为 `1`（坐标 `0` 上两者都是 `false`）。 -/
@@ -347,7 +347,7 @@ theorem firstDiff_sharpBranch_one {a a' b b' : Bool} (ha : a ≠ a') :
   · simpa [sharpBranch, omegaCoord, coord1, one_ne_omega0'] using ha
   · intro γ hγ
     have hγ1 : γ.val < (1 : Ordinal.{u}) := by
-      simpa only [coord1] using hγ
+      simpa only [coord1] using! hγ
     have hγω : γ.val ≠ Ordinal.omega0.{u} := by
       intro hc
       rw [hc] at hγ1
@@ -391,13 +391,15 @@ theorem fourEmbedding_delta (i j : Fin 4) (hij : i ≠ j) :
     have hFD0 : FirstDifference (sharpBranch p.1 p.2) (sharpBranch p.1 q.2) omegaCoord :=
       firstDiff_sharpBranch_omega hb
     have hFD : FirstDifference (fourEmbedding i) (fourEmbedding j) omegaCoord := by
-      simpa [fourEmbedding, p, q, ha] using hFD0
+      change FirstDifference (sharpBranch p.1 p.2) (sharpBranch q.1 q.2) omegaCoord
+      rw [← ha]
+      exact hFD0
     exact FirstDifference.unique (delta_spec (fourEmbedding i) (fourEmbedding j) hxy) hFD
   · left
     have hFD0 : FirstDifference (sharpBranch p.1 p.2) (sharpBranch q.1 q.2) coord1 :=
       firstDiff_sharpBranch_one ha
     have hFD : FirstDifference (fourEmbedding i) (fourEmbedding j) coord1 := by
-      simpa [fourEmbedding, p, q] using hFD0
+      simpa [fourEmbedding, p, q] using! hFD0
     exact FirstDifference.unique (delta_spec (fourEmbedding i) (fourEmbedding j) hxy) hFD
 
 /-- Every edge of the explicit four-point witness has colour zero. -/

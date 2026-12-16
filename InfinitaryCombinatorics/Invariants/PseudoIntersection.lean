@@ -41,8 +41,8 @@ theorem pseudo_of_splitting {S : Set (Set ℕ)} (hs : R0.Splitting S) :
   classical
   obtain ⟨J, hu, hfin⟩ := PcfProject.exists_ultrafilterDual_ideal_extending
     (PcfProject.Ideal.finiteSet ℕ) PcfProject.Ideal.finiteSet_isProper
-  have orient (s : Set ℕ) : ∃ t : Set ℕ, J.Eventually t ∧ (t = s ∨ t = sᶜ) := by
-    rcases hu.eventually_or_eventually_not s with h | h
+  have orient (s : Set ℕ) : ∃ t : Set ℕ, J.Eventually (· ∈ t) ∧ (t = s ∨ t = sᶜ) := by
+    rcases hu.eventually_or_eventually_not (· ∈ s) with h | h
     · exact ⟨s,h,Or.inl rfl⟩
     · exact ⟨sᶜ,h,Or.inr rfl⟩
   choose f hf ho using orient

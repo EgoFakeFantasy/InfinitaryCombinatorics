@@ -41,10 +41,10 @@ theorem profile_agrees_on_club (hk : κ.IsRegular) (hu : ℵ₀ < κ) (hl : κ <
   choose f hf using fun i => hd (c i) (hc i)
   obtain ⟨i₀,hi₀⟩ := hd κ hl
   have hD := diagonalClubHypothesis_of_small_initial_segments hn
-    (smallInitialSegments_ord_toType_of_isRegular hk) (fun i => Ici (f i)) (fun _ => isClub_Ici _)
+    (smallInitialSegments_ord_toType_of_isRegular hk) (fun i => Ici (f i)) (fun _ => PcfProject.isClub_Ici _)
   have hL := strictLimitPoints_isClub hn (show IsCofinal (univ : Set (Point κ)) from
     fun i => ⟨i,mem_univ _,le_rfl⟩)
-  refine ⟨_,(hD.inter hn hL).inter hn (isClub_Ici i₀),fun j hj => ?_⟩
+  refine ⟨_,(hD.inter hn hL).inter hn (PcfProject.isClub_Ici i₀),fun j hj => ?_⟩
   have hs : #(Iio j) < (d j).ord.cof := (initial_small j).trans
     ((hi₀ j hj.2).trans_eq (hr j).cof_ord.symm)
   have hlt : (⨆ i : Iio j, c i.val) < d j :=
@@ -85,17 +85,17 @@ theorem club_in_succ_generator (hm : μ.IsSingular) (hk : κ.IsRegular) (hu : �
   obtain ⟨C,hC,hEq⟩ := profile_agrees_on_club hk hu hl
     (fun i => (Order.lt_succ _).trans (ha.below i)) hcont hr hle
     (fun ρ hρ => tail_eventually_iff.mp (he ρ hρ))
-  let K := J.localize C
+  let K := J.localize (· ∈ C)
   have hK : K.IsProper := by
-    apply (J.localize_isProper_iff C).mpr
+    apply (J.localize_isProper_iff (· ∈ C)).mpr
     intro hsmall
     have hn : J.Eventually fun i => i ∉ C := J.subset_small hsmall fun _ h' => not_not.mp h'
     obtain ⟨i,hi'⟩ := tail_eventually_iff.mp hn
     obtain ⟨j,hj',hij⟩ := hC.isCofinal i
     exact hi' j hij hj'
-  have hKC : K.Eventually C := J.subset_small J.empty_small fun _ h' => h'.1 h'.2
+  have hKC : K.Eventually (· ∈ C) := J.subset_small J.empty_small fun _ h' => h'.1 h'.2
   obtain ⟨s⟩ := strict_scale_of_tcf hr h ht
-  have hw := tcf_of_scale d ht ((s.withLargerIdeal K (J.le_localize C)).toScale hK)
+  have hw := tcf_of_scale d ht ((s.withLargerIdeal K (J.le_localize (· ∈ C))).toScale hK)
   have ha' := tcf_of_eventual_eq hr ha.regular hK ht (K.eventually_mono hKC hEq) hw
   have high (i) := hsize.trans_lt (hs i)
   obtain ⟨B,hB⟩ := progressive_generator ha.regular high (possible_of_tcf ha.regular hK ht ha')
@@ -104,7 +104,7 @@ theorem club_in_succ_generator (hm : μ.IsSingular) (hk : κ.IsRegular) (hu : �
     J.subset_small heB fun _ h' => And.comm.mp (Classical.not_imp.mp h')
   obtain ⟨i,hi'⟩ := tail_eventually_iff.mp he'
   have hn : Order.cof (Point κ) ≠ ℵ₀ := ((Ordinal.cof_toType _).trans hk.cof_ord).trans_ne hu.ne'
-  exact ⟨B,_,hB,hC.inter hn (isClub_Ici i),fun j h' => hi' j h'.2 h'.1⟩
+  exact ⟨B,_,hB,hC.inter hn (PcfProject.isClub_Ici i),fun j h' => hi' j h'.2 h'.1⟩
 
 /-- Representation theorem, with the same club for the maximum,
 the true cofinality modulo J<μ, and the ordinary tail scale. -/

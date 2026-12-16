@@ -212,8 +212,8 @@ example :
 
 example (ha : Function.Injective a) (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, 2 ^ #I < a i)
     {θ : Cardinal.{w}} (ht : PCF.Possible a θ) :
-    ∃ b : Set I, PCF.Generates a θ b ∧ ¬ (PCF.belowIdeal a θ).Small b ∧
-      PcfProject.HasTrueCofinality (PCF.frame a ((PCF.belowIdeal a θ).localize b))
+    ∃ b : Set I, PCF.Generates a θ b ∧ ¬ (PCF.belowIdeal a θ).Small (· ∈ b) ∧
+      PcfProject.HasTrueCofinality (PCF.frame a ((PCF.belowIdeal a θ).localize (· ∈ b)))
         (PCF.length θ) := PCF.generator_scale ha hr hp ht
 
 example (ha : Function.Injective a) (hr : ∀ i, (a i).IsRegular) (hmin : ∀ i, #I < a i)
@@ -251,8 +251,8 @@ example : additivity category = min boundingNumber (covering category) := add_ca
 example : cofinality category = max dominatingNumber (uniformity category) := cof_category_eq
 example : additivity nullIdeal ≤ additivity category ∧ cofinality category ≤ cofinality nullIdeal :=
   ⟨add_null_le_add_category,cof_category_le_cof_null⟩
-example (s : Set (ℕ → Bool)) : category.Small s ↔ IsMeagre s := Iff.rfl
-example (s : Set (ℕ → Bool)) : nullIdeal.Small s ↔ law s = 0 := Iff.rfl
+example (s : Set (ℕ → Bool)) : category.Small (· ∈ s) ↔ IsMeagre s := Iff.rfl
+example (s : Set (ℕ → Bool)) : nullIdeal.Small (· ∈ s) ↔ law s = 0 := Iff.rfl
 example {X I : Type v} [LinearOrder X] [WellFoundedLT X] [Nonempty X] [NoMaxOrder X]
     [LinearOrder I] {a : I → Cardinal.{v}} {θ : Cardinal.{v}} (F : PCF.TailScale a X)
     (ha : PCF.Factors a κ) (hx : κ ≤ #X) (hr : θ.IsRegular) (hi : #I < θ)
@@ -283,8 +283,8 @@ universe p
 variable {I : Type p} {a : I → Cardinal.{p}} {κ θ : Cardinal.{p}}
 
 example (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i) (ht : Possible a θ) :
-    ∃ S : Set I, ∀ T : Set I, (belowIdeal a (Order.succ θ)).Small T ↔
-      (belowIdeal a θ).Small (T \ S : Set I) :=
+    ∃ S : Set I, ∀ T : Set I, (belowIdeal a (Order.succ θ)).Small (· ∈ T) ↔
+      (belowIdeal a θ).Small (· ∈ (T \ S : Set I)) :=
   progressive_generator hr hp ht
 
 example (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i) :
@@ -373,12 +373,12 @@ universe r
 variable {I X : Type r} {a : I → Cardinal.{r}} {μ σ θ κ L : Cardinal.{r}}
 
 example (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i)
-    {J : PcfProject.Ideal I} {S : Set I} (hn : ¬ J.Small S) :
-    ∃ T : Set I, T ⊆ S ∧ ¬ J.Small T ∧ ∃ ν : Cardinal.{r}, ν.IsRegular ∧
-      PcfProject.HasTrueCofinality (frame a (J.localize T)) (PCF.length ν) := by
+    {J : PcfProject.Ideal I} {S : Set I} (hn : ¬ J.Small (· ∈ S)) :
+    ∃ T : Set I, T ⊆ S ∧ ¬ J.Small (· ∈ T) ∧ ∃ ν : Cardinal.{r}, ν.IsRegular ∧
+      PcfProject.HasTrueCofinality (frame a (J.localize (· ∈ T))) (PCF.length ν) := by
   obtain ⟨T,ν,ht,hpos,hν,_,⟨s⟩⟩ := local_pcf hr hp hn
   exact ⟨T,ht,hpos,ν,hν,tcf_of_scale a hν
-    (s.toScale ((J.localize_isProper_iff T).mpr hpos))⟩
+    (s.toScale ((J.localize_isProper_iff T.Mem).mpr hpos))⟩
 
 example (hs : σ.IsRegular) (hu : ℵ₀ < σ) (hst : σ ≤ θ)
     (ht : θ ≤ κ) (hl : κ < #X) :
@@ -508,14 +508,14 @@ variable {I X : Type w₇} {a : I → Cardinal.{w₇}} {b : X → Cardinal.{w₇
 example (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #X < a i)
     (hb : ∀ x, CompletePossible (fun i : S => a i.val) σ (b x))
     (h : CompletePossible b σ τ) :
-    ∃ J : Ideal I, J.IsProper ∧ SetIdeal.CompleteBelow J σ ∧ J.Eventually S ∧
+    ∃ J : Ideal I, J.IsProper ∧ SetIdeal.CompleteBelow J σ ∧ J.Eventually (· ∈ S) ∧
       HasTrueCofinality (frame a J) (length τ) :=
   (CompleteOn.compose hr hp (fun x => (completePossible_restrict_iff hr S).mp (hb x)) h).2
 
 example (hg : Generates a τ B) (hr : ∀ i, (a i).IsRegular)
     (hp : ∀ i, #I < a i) (hs : σ.IsRegular) :
     CompletePossible (fun i : S => a i.val) σ τ ↔
-      ¬ (completion (belowIdeal a τ) hs).Small (S ∩ B : Set I) :=
+      ¬ (completion (belowIdeal a τ) hs).Small (· ∈ (S ∩ B : Set I)) :=
   (completePossible_restrict_iff hr S).trans (hg.completeOn_iff hr hp hs)
 end CompleteSpectra
 
@@ -1426,7 +1426,7 @@ universe w
 example {I : Type w} {a : I → Cardinal.{w}} {κ : Cardinal.{w}}
     (hk : ℵ₀ ≤ κ) (hi : #I ≤ κ) (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, κ < a i)
     (b : Point (Order.succ κ) → Cardinal.{w}) (hb : ∀ x, Possible a (b x)) :
-    ¬ ∀ x, (belowIdeal b (b x)).Small (Iio x) := by
+    ¬ ∀ x, (belowIdeal b (b x)).Small (· ∈ (Iio x)) := by
   obtain ⟨x,ν,hν,h⟩ := spectrum_no_long_free hk hi hr hp hb
   exact fun he => hν.not_gt ((below_iff_onSupport (fun y => (hb y).1)).mp (he x) ν h)
 
@@ -1517,7 +1517,7 @@ example {I : Type w} {a : I → Cardinal.{w}} (hi : #I = ℵ₀)
     #{ν // Possible a ν} < lift.{w+1} (ℵ_ (4 : Ordinal.{w})) := by
   have h := ha.spectrum_size_lt hr (fun i => hi.trans_lt (hp i))
   rw [hi] at h
-  simpa only [← aleph_zero, succ_aleph] using h
+  simpa only [← aleph_zero, succ_aleph] using! h
 
 end IntervalSizeExample
 
@@ -1632,7 +1632,7 @@ universe w
 
 example {I : Type w} {a : I → Cardinal.{w}} {S : Set I} {L σ : Cardinal.{w}}
     (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i) (hs : σ.IsRegular)
-    (h : (completion (belowIdeal a (Order.succ L)) hs).Small S) :
+    (h : (completion (belowIdeal a (Order.succ L)) hs).Small (· ∈ S)) :
     ∃ D : Set (Section (fun i : S => a i.val)), #D ≤ L ∧
       JointlyCofinal (fun i : S => a i.val) σ D := by
   obtain ⟨D,hD,hd⟩ := (jointCofinality_spec (fun i : S => hr i.val)
@@ -1757,7 +1757,7 @@ example {I : Type w} {a : I → Cardinal.{w}} {μ δ : Cardinal.{w}}
     (hr : ∀ i, (a i).IsRegular) (ha : ∀ i, a i < μ)
     (hp : #P ≤ Order.succ μ) (hs : ∀ S ∈ P, #S < μ)
     (hh : ∀ U : Ideal I, U.IsUltrafilterDual → (∀ ξ < μ, U.Eventually fun i => ξ < a i) →
-      (∃ S : Set I, #S < δ ∧ U.Eventually S) → ∃ T ∈ P, U.Eventually T) :
+      (∃ S : Set I, #S < δ ∧ U.Eventually (· ∈ S)) → ∃ T ∈ P, U.Eventually (· ∈ T)) :
     ∃ d : Point (Order.succ μ) → Section a, SparseUniversal a δ μ d := by
   obtain ⟨d,_,hd⟩ := ssh.uniform_catalogue hm hr ha hp hs
   exact ⟨d,fun U hu ht he => hd U ht (hh U hu ht he)⟩
@@ -1853,7 +1853,7 @@ example {κ τ : Cardinal.{w}} (hk : κ.IsRegular) (hu : ℵ₀ < κ)
     (a : Point κ → Cardinal.{w}) (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, κ < a i)
     (ht : Possible a τ) :
     ∃ S : Set (Point κ), Generates a τ S ∧
-      (NormalPossible a τ ↔ ¬ (normalHull hk hu (belowIdeal a τ)).Small S) := by
+      (NormalPossible a τ ↔ ¬ (normalHull hk hu (belowIdeal a τ)).Small (· ∈ S)) := by
   obtain ⟨S,h⟩ := progressive_generator hr (fun i => (mk_ord_toType _).trans_lt (hp i)) ht
   exact ⟨S,h,h.normalPossible_iff hk hu hr hp⟩
 end NormalSpectrumExample
@@ -2845,7 +2845,7 @@ open Forcing MeasureTheory
 
 example {X : Type*} [Countable X] (J : SetIdeal X) (h : J.ShelahSteprans)
     (F : ℕ → Set (Set X)) (hf : ∀ n, J.FinPositive (F n)) :
-    ∃ b, J.Small b ∧ ∀ n, {s ∈ F n | s ⊆ b}.Infinite :=
+    ∃ b, J.Small (· ∈ b) ∧ ∀ n, {s ∈ F n | s ⊆ b}.Infinite :=
   h.simultaneous F hf
 
 example {A : Set (Set ℕ)} (ha : R0.AlmostDisjoint A) (h : AlmostStronglySeparable A) :
@@ -2910,11 +2910,11 @@ example {A : Set (Set ℕ)} (ha : MAD A) :
     (mad_sandwich ha).2.2.1.kb,(mad_sandwich ha).2.2.2⟩
 
 example {A : Set (Set ℕ)} (ha : ADFamily A) {s : Set ℕ} (hs : ¬ InIdeal A s) :
-    ¬ Katetov finiteSquare ((generatedIdeal A).localize s) :=
+    ¬ Katetov finiteSquare ((generatedIdeal A).localize (· ∈ s)) :=
   (generated_weakP_local ha hs).not_finiteSquare
 
 example {J : SetIdeal ℕ} (hj : J.Admissible) (ht : J.Tall) :
-    ∃ A, MAD A ∧ ∀ s, InIdeal A s → J.Small s := by
+    ∃ A, MAD A ∧ ∀ s, InIdeal A s → J.Small (· ∈ s) := by
   obtain ⟨A,_,h,hk⟩ := small_mad_extension (A := ∅) hj ht ⟨by simp,by simp⟩ (by simp [SmallFamily])
   exact ⟨A,h,hk⟩
 
@@ -3092,7 +3092,7 @@ example {κ : Cardinal} (hc : κ ≤ 𝔠) :
         ∀ C : ℕ → Set ℕ, (∀ n, C n ∈ Orthogonal A) → (∀ n, (C n).Infinite) →
           Pairwise (fun i j => Disjoint (C i) (C j)) →
           ∃ s ∈ Orthogonal A, ∀ n, (C n ∩ s).Nonempty :=
-  (orthogonal_rows_tfae hc).out 0 5
+  (orthogonal_rows_tfae hc).out 1 6
 
 example (h : boundingNumber < 𝔠) :
     ∃ A : Set (Set ℕ), R0.AlmostDisjoint A ∧ #A < 𝔠 ∧
@@ -3143,7 +3143,7 @@ example {I J : SetIdeal ℕ} (hj : Admissible J) (h : Raving I) (hk : Katetov I 
 
 example {I J : SetIdeal ℕ} (h : StronglyTight I) (hk : KatetovBlass I J)
     (hj : Admissible J) (X : ℕ → Set ℕ) (hx : ∀ n, Positive J (X n)) :
-    ∃ b : Set ℕ, J.Small b ∧ ∀ n, (X n ∩ b).Infinite :=
+    ∃ b : Set ℕ, J.Small (· ∈ b) ∧ ∀ n, (X n ∩ b).Infinite :=
   ((h.of_kb hk).tight hj).infinite_hits hj hx
 
 example {A : Set (Set ℕ)} (ha : R0.AlmostDisjoint A) (h : Raving (generatedIdeal A)) :
@@ -3153,7 +3153,7 @@ example {A : Set (Set ℕ)} (ha : R0.AlmostDisjoint A) (h : Raving (generatedIde
 
 example {I : SetIdeal ℕ} (hi : Admissible I) (h : Raving I)
     (X : ℕ → Set (Set ℕ)) (hx : UniversalGamma I X) (hne : ∀ n, (X n).Nonempty) :
-    ∃ b : Set ℕ, I.Small b ∧ ∀ n, ∃ s ∈ X n, s ⊆ b := (raving_iff hi).mp h X hx hne
+    ∃ b : Set ℕ, I.Small (· ∈ b) ∧ ∀ n, ∃ s ∈ X n, s ⊆ b := (raving_iff hi).mp h X hx hne
 
 end StrongTightTests
 
@@ -3573,13 +3573,13 @@ open Invariants Forcing SetIdeal
 
 example {J : SetIdeal ℕ} (hj : Admissible J)
     {b : MadMiller.Algebra} {v : ℕ → MadMiller.Algebra} (hb : b ≠ ⊥)
-    (hi : b ≤ infiniteValue v) (hm : ∀ a : Set ℕ, J.Small a → b ≤ finiteOn v a) :
+    (hi : b ≤ infiniteValue v) (hm : ∀ a : Set ℕ, J.Small (· ∈ a) → b ≤ finiteOn v a) :
     KatetovBlass J MadMiller.trace :=
   (MadMiller.trace_iff_katetovBlass hj).mp (MadMiller.trace_reduction hb hi hm)
 
 example {A : Set (Set ℕ)} (ha : MAD A) (small : #A < dominatingNumber)
     {W : Set (List ℕ)} (hW : Positive MadMiller.trace W) (f : W → ℕ) :
-    ∃ a : Set ℕ, (generatedIdeal A).Small a ∧
+    ∃ a : Set ℕ, (generatedIdeal A).Small (· ∈ a) ∧
       Positive MadMiller.trace (Subtype.val '' (f ⁻¹' a : Set W)) :=
   MadMiller.no_trace_iff_positive.mp
     (fun h => small.not_ge (MadMiller.dominating_le_of_reduction ha h)) W hW f
@@ -3663,13 +3663,13 @@ open Invariants Forcing SetIdeal
 
 example {J : SetIdeal ℕ} (hj : Admissible J)
     {b : Sacks.Algebra} {v : ℕ → Sacks.Algebra} (hb : b ≠ ⊥)
-    (hi : b ≤ infiniteValue v) (hm : ∀ a : Set ℕ, J.Small a → b ≤ finiteOn v a) :
+    (hi : b ≤ infiniteValue v) (hm : ∀ a : Set ℕ, J.Small (· ∈ a) → b ≤ finiteOn v a) :
     KatetovBlass J Sacks.trace :=
   (Sacks.trace_iff_katetovBlass hj).mp (Sacks.trace_reduction hb hi hm)
 
 example {A : Set (Set ℕ)} (ha : MAD A) (small : #A < 𝔠)
     {W : Set (List Bool)} (hW : Positive Sacks.trace W) (f : W → ℕ) :
-    ∃ a : Set ℕ, (generatedIdeal A).Small a ∧
+    ∃ a : Set ℕ, (generatedIdeal A).Small (· ∈ a) ∧
       Positive Sacks.trace (Subtype.val '' (f ⁻¹' a : Set W)) :=
   (Sacks.no_trace_iff_positive (J := generatedIdeal A)
     ⟨ideal_proper_of_infinite_ad ha.1,fun _ => inIdeal_of_finite _ (finite_singleton _)⟩).mp
@@ -4280,7 +4280,7 @@ example {A : Set (Set ℕ)} (h : MAD A) :
 
 example {J : SetIdeal ℕ} (hj : J.Admissible) (hu : J.IsUltrafilterDual)
     (hs : SetIdeal.Selective J.dual) {B : Type} [CompleteBooleanAlgebra B] (x : ℕ → B)
-    (hi : InfiniteName x) (hm : ∀ a, J.Small a → finiteOn x a = ⊤) :
+    (hi : InfiniteName x) (hm : ∀ a : Set ℕ, J.Small (· ∈ a) → finiteOn x a = ⊤) :
     genericValue J x = ⊤ :=
   top_unique (of_pseudointersection ((SetIdeal.happy_iff_selective hj hu).mpr hs)
     hu (infiniteValue_iff.mpr hi).ge (fun a ha => (hm a ha).ge))
@@ -4608,7 +4608,7 @@ open SetIdeal
 universe uSat
 
 example {X : Type uSat} (J : SetIdeal X) (s t : Set X) :
-    classOf J s = classOf J t ↔ J.Small (s \ t : Set X) ∧ J.Small (t \ s : Set X) :=
+    classOf J s = classOf J t ↔ J.Small (· ∈ (s \ t : Set X)) ∧ J.Small (· ∈ (t \ s : Set X)) :=
   classOf_eq J s t
 
 example {X : Type uSat} (J : SetIdeal X) (s : Set X) :
@@ -4619,7 +4619,7 @@ example {X : Type uSat} (J : SetIdeal X) (s : Set X) :
 
 example {X : Type uSat} [LinearOrder X] [WellFoundedLT X] [NoMaxOrder X]
     (hc : Order.cof X ≠ ℵ₀) {S : Set X} (hd : DiamondOn S) :
-    ¬ SetIdeal.Saturated ((PcfProject.nonstationaryIdeal X hc).localize S) (2 ^ #X) :=
+    ¬ SetIdeal.Saturated ((PcfProject.nonstationaryIdeal X hc).localize (· ∈ S)) (2 ^ #X) :=
   fun h => (lt_irrefl _) ((hd.saturation_iff hc S Subset.rfl _).mp h)
 
 end SaturationConsumers
@@ -4930,8 +4930,8 @@ example {I : Type} (big : ℵ₁ ≤ #I) (pow : #I ^ ℵ₀ = #I) :
   ⟨Random.Product.ultra big pow,Random.Product.independence big pow⟩
 
 example (F : Set (Set ℕ)) :
-    (UltraBase (B := Prop) F ↔ Invariants.UltrafilterBase F) ∧
-    (Independent.MaxIndependent (B := Prop) F ↔ Maximal PaperLib.IsIndependentFamily F) :=
+    (UltraBase (B := Prop) (propFamily F) ↔ Invariants.UltrafilterBase F) ∧
+    (Independent.MaxIndependent (B := Prop) (propFamily F) ↔ Maximal PaperLib.IsIndependentFamily F) :=
   ⟨prop_ultra F,Independent.prop_max F⟩
 
 end LargeFamilyConsumers
@@ -5335,7 +5335,7 @@ open MADTheory SetIdeal
 
 -- One and the same MAD, not a disjunction of two examples.
 example (ch : (𝔠 : Cardinal.{0}) = ℵ₁) :
-    ∃ D, MAD D ∧ (∀ a ∈ D, densityZero.Small a) ∧ OmegaBlockSS D ∧
+    ∃ D, MAD D ∧ (∀ a ∈ D, densityZero.Small (· ∈ a)) ∧ OmegaBlockSS D ∧
       Tight D ∧ ¬ FinHurewicz (generatedIdeal D) ∧ ¬ SS D := by
   obtain ⟨D,hm,s,o,t,c,f⟩ := Dyadic.noncanjar_ch ch
   exact ⟨D,hm,s,o,t,fun h => c h.canjar,f⟩
@@ -5524,7 +5524,7 @@ namespace InfinitaryCombinatorics
 open Set Cardinal
 open Forcing in
 example (W : Set (List Bool)) :
-    Cohen.trace.Small W ↔ IsMeagre (Sacks.visits W) :=
+    Cohen.trace.Small (· ∈ W) ↔ IsMeagre (Sacks.visits W) :=
   Cohen.trace_small
 
 end InfinitaryCombinatorics
@@ -5534,7 +5534,7 @@ open Set Cardinal
 open Forcing in
 example {J : SetIdeal ℕ} (h : ¬ SetIdeal.DenseHit J) :
     ∃ v : ℕ → Completion (Cohen.Poset ℕ), InfiniteName v ∧
-      ∀ a : Set ℕ, J.Small a → finiteOn v a = ⊤ := by
+      ∀ a : Set ℕ, J.Small (· ∈ a) → finiteOn v a = ⊤ := by
   obtain ⟨_,_,g,s⟩ := Cohen.labels_of_not_denseHit h
   exact Cohen.destroy_of_labels g s
 
@@ -5557,7 +5557,7 @@ end InfinitaryCombinatorics
 
 namespace InfinitaryCombinatorics
 open Set Cardinal
-example {W : Set (List Bool)} (h : Forcing.Sacks.trace.Small W) :
+example {W : Set (List Bool)} (h : Forcing.Sacks.trace.Small (· ∈ W)) :
     IsMeagre (⋂ m, closure (Forcing.Sacks.tailVisits W m)) :=
   Forcing.Sacks.trace_bad_small h
 
@@ -5662,7 +5662,7 @@ end InfinitaryCombinatorics
 namespace InfinitaryCombinatorics
 open Set Cardinal
 example {I : SetIdeal ℕ} (hi : SetIdeal.Admissible I) (w : SetIdeal.WeakPIdeal I)
-    (e : ℕ → Set ℕ) (h : ∀ i, I.Small (e i)) :
+    (e : ℕ → Set ℕ) (h : ∀ i, I.Small (· ∈ e i)) :
     ∃ y, SetIdeal.Positive I y ∧ ∀ i, (y ∩ e i).Finite :=
   w.escape_countable hi e h
 
@@ -5806,7 +5806,7 @@ end InfinitaryCombinatorics
 namespace InfinitaryCombinatorics
 open Set Cardinal
 example {A : Set (Set ℕ)} {W : Set (List Bool)} (pos : SetIdeal.Positive Forcing.Sacks.trace W) :
-    SetIdeal.KatetovBlass (generatedIdeal A) (Forcing.Sacks.trace.localize W) ↔
+    SetIdeal.KatetovBlass (generatedIdeal A) (Forcing.Sacks.trace.localize (· ∈ W)) ↔
       SetIdeal.KatetovBlass (generatedIdeal A) Forcing.Sacks.trace :=
   Forcing.Sacks.uniform_kb_iff pos
 end InfinitaryCombinatorics

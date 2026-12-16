@@ -8,12 +8,12 @@ open Set Cardinal Invariants
 universe u
 variable {X : Type u} (J : SetIdeal X)
 
-def Admissible : Prop := J.IsProper ∧ ∀ x : X, J.Small ({x} : Set X)
-def SmallFamily (A : Set (Set X)) : Prop := ∀ a ∈ A, J.Small a
+def Admissible : Prop := J.IsProper ∧ ∀ x : X, J.Small (· ∈ ({x} : Set X))
+def SmallFamily (A : Set (Set X)) : Prop := ∀ a ∈ A, J.Small (· ∈ a)
 def AddWitness (A : Set (Set X)) : Prop := SmallFamily J A ∧ Positive J (⋃₀ A)
 def Cover (A : Set (Set X)) : Prop := SmallFamily J A ∧ ⋃₀ A = Set.univ
 def Basis (A : Set (Set X)) : Prop :=
-  SmallFamily J A ∧ ∀ s : Set X, J.Small s → ∃ a ∈ A, s ⊆ a
+  SmallFamily J A ∧ ∀ s : Set X, J.Small (· ∈ s) → ∃ a ∈ A, s ⊆ a
 
 noncomputable def additivity := minimumSize (AddWitness J)
 noncomputable def covering := minimumSize (Cover J)
@@ -31,7 +31,7 @@ theorem Cover.addWitness {A : Set (Set X)} (ha : Cover J A) (hj : J.IsProper) :
     AddWitness J A := ⟨ha.1, ha.2.symm ▸ (show Positive J Set.univ from hj)⟩
 
 theorem minimum_basis (J : SetIdeal X) : ∃ A, Basis J A ∧ #A = cofinality J :=
-  minimumSize_attained ⟨{s | J.Small s}, fun _ h => h, fun s hs => ⟨s,hs,Subset.rfl⟩⟩
+  minimumSize_attained ⟨{s | J.Small (· ∈ s)}, fun _ h => h, fun s hs => ⟨s,hs,Subset.rfl⟩⟩
 
 theorem minimum_cover (hj : Admissible J) : ∃ A, Cover J A ∧ #A = covering J := by
   obtain ⟨A,ha,_⟩ := minimum_basis J

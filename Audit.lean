@@ -3942,8 +3942,8 @@ run_elab do
     unless env.contains name do
       throwError "Required declaration missing: {name}"
   let permitted : Array Name := #[`propext, `Classical.choice, `Quot.sound]
-  let mut declarations := 0
-  let mut theorems := 0
+  let mut declarations : Nat := 0
+  let mut theorems : Nat := 0
   let mut used : Array Name := #[]
   for (name, info) in env.constants.toList do
     -- Also include private declarations and generated structure eliminators.

@@ -53,7 +53,7 @@ from below. If the cutoff is small then the intersection is empty. -/
 theorem spectrum_bounded_of_card (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i)
     (hc : #{ν // Possible a ν} ≤ #(range a)) (ht : τ.IsRegular) :
     sSup {ν | Possible a ν ∧ ν < τ} < τ := by
-  apply sSup_lt_of_lt_cof_ord _ (fun _ h => h.2)
+  refine sSup_lt_of_lt_cof_ord (s := {ν | Possible a ν ∧ ν < τ}) ?_ (fun _ h => h.2)
   rw [ht.lift.cof_ord]
   by_cases h : #I < τ
   · have he := mk_range_le_lift (f := a)
@@ -76,6 +76,7 @@ include h
 /-- Claim 6.2(1), (A) to (B), with no injectivity requirement. -/
 theorem spectrum_card (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i) :
     #{ν // Possible a ν} = #(range a) := by
+  change #({ν | Possible a ν} : Set _) = #(range a)
   refine le_antisymm ?_ (mk_le_mk_of_subset ?_)
   · by_cases hf : (range a).Finite
     · apply mk_le_mk_of_subset
@@ -97,6 +98,7 @@ theorem spectrum_card (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i) :
 
 theorem complete_card (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i)
     (σ : Cardinal.{u}) : #{ν // CompletePossible a σ ν} = #(range a) := by
+  change #({ν | CompletePossible a σ ν} : Set _) = #(range a)
   refine le_antisymm ((mk_le_mk_of_subset (show {ν | CompletePossible a σ ν} ⊆
       {ν | Possible a ν} from fun ν hn => CompletePossible.possible hn hr)).trans_eq
     (h.spectrum_card hr hp)) (mk_le_mk_of_subset ?_)
@@ -111,7 +113,7 @@ theorem spectrum_bounded (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i)
 At a singular cutoff use `threshold_eq_bounded` instead. -/
 theorem threshold_at_regular (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i)
     (ht : τ.IsRegular) (S : Set I) :
-    (belowIdeal a (Order.succ τ)).Small S ↔ ∀ i ∈ S, a i ≤ τ := by
+    (belowIdeal a (Order.succ τ)).Small (· ∈ S) ↔ ∀ i ∈ S, a i ≤ τ := by
   rw [below_iff_onSupport hr]
   refine ⟨fun hf i hi => Order.lt_succ_iff.mp
     (hf _ (subset_pcfClosure hr S hi)),fun hs ν hn => ?_⟩

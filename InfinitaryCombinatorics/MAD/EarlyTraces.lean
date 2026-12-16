@@ -36,7 +36,8 @@ theorem unsplit_loss {a t : Set ℕ} {v : Bool}
   intro hp
   have other : (a ∩ side t (!v)).Infinite := by
     rw [side_flip]
-    exact (hi.diff he).mono (fun _ hx => ⟨hx.1.2,fun h' => hx.2 ⟨⟨hx.1.1,h'⟩,hx.1.2⟩⟩)
+    apply (hi.diff he).mono
+    exact (fun _ hx => ⟨hx.1.2,fun h' => hx.2 ⟨⟨hx.1.1,h'⟩,hx.1.2⟩⟩)
   apply h
   apply (split_sides _ _).mpr
   intro w

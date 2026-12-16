@@ -20,8 +20,8 @@ lemma AlmostEqual.trans {a b c : Set X} (h : AlmostEqual a b) (k : AlmostEqual b
 lemma AlmostEqual.preimage {Y : Type} {a b : Set Y} (h : AlmostEqual a b)
     {f : X → Y} (hf : Function.Injective f) : AlmostEqual (f ⁻¹' a) (f ⁻¹' b) := by
   constructor
-  · simpa only [preimage_diff] using (show (a \ b).Finite from h.1).preimage (f := f) hf.injOn
-  · simpa only [preimage_diff] using (show (b \ a).Finite from h.2).preimage (f := f) hf.injOn
+  · simpa only [preimage_sdiff] using! (show (a \ b).Finite from h.1).preimage (f := f) hf.injOn
+  · simpa only [preimage_sdiff] using! (show (b \ a).Finite from h.2).preimage (f := f) hf.injOn
 
 lemma AlmostEqual.infinite_iff {a b : Set X} (h : AlmostEqual a b) : a.Infinite ↔ b.Infinite :=
   ⟨h.1.infinite, h.2.infinite⟩

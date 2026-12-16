@@ -135,9 +135,9 @@ theorem extension (sd : R0.splittingNumber ≤ dominatingNumber)
 theorem in_tall_ideal (sd : R0.splittingNumber ≤ dominatingNumber)
     (sa : R0.splittingNumber ≤ almostDisjointnessNumber)
     {I : SetIdeal ℕ} (hi : I.Tall) :
-    ∃ A : Set (Set ℕ), (∀ a ∈ A, I.Small a) ∧ MAD A ∧ #A = 𝔠 ∧
+    ∃ A : Set (Set ℕ), (∀ a ∈ A, I.Small (· ∈ a)) ∧ MAD A ∧ #A = 𝔠 ∧
       CompletelySeparable A ∧ PlusRamsey A := by
-  let pool := {a : Set ℕ | I.Small a}
+  let pool := {a : Set ℕ | I.Small (· ∈ a)}
   have hr : Reservoir pool := by
     intro s hs
     obtain ⟨z,l,inf,small⟩ := hi _ hs

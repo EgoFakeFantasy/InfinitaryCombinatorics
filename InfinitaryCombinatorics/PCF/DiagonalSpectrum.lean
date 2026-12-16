@@ -26,7 +26,7 @@ the same fixed set and recover the original strict diagonal indices. -/
 theorem diagonalCoverBound_iff (hk : κ.IsRegular) (hu : ℵ₀ < κ) (hx : κ ≤ #X) :
     DiagonalCoverBound X κ M ↔ ∃ P : Set (Set X), #P ≤ M ∧ (∀ C ∈ P, #C ≤ κ) ∧
       ∀ (g : Point κ → X) (J : Ideal (Point κ)), J.IsProper → IsNormalIdeal J →
-        ∃ C ∈ P, ¬ J.Small (g ⁻¹' C) := by
+        ∃ C ∈ P, ¬ J.Small (· ∈ (g ⁻¹' C)) := by
   constructor
   · rintro ⟨P,hp,hc,hg⟩
     refine ⟨P,hp,fun _ h => (hc _ h).le,?_⟩

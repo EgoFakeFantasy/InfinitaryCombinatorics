@@ -29,7 +29,7 @@ def Often (W : Set (List ℕ)) (x : ℕ → ℕ) : Prop :=
   ∀ m : ℕ, ∃ n ≥ m, path x n ∈ W
 
 def trace : SetIdeal (List ℕ) where
-  Small W := ∃ b, ∀ x, Often W x → EventuallyLE x b
+  Small W := ∃ b, ∀ x, Often {w | W w} x → EventuallyLE x b
   empty_small := by
     refine ⟨fun _ => 0,fun x hx => ?_⟩
     obtain ⟨_,_,hh⟩ := hx 0
@@ -42,13 +42,13 @@ def trace : SetIdeal (List ℕ) where
   union_small := by
     rintro W U ⟨b,hb⟩ ⟨c,hc⟩
     refine ⟨fun n => max (b n) (c n),fun x hx => ?_⟩
-    by_cases h : Often W x
+    by_cases h : Often {w | W w} x
     · obtain ⟨N,hN⟩ := hb x h
       exact ⟨N,fun n l => (hN n l).trans (le_max_left _ _)⟩
     unfold Often at h
     push Not at h
     obtain ⟨M,hM⟩ := h
-    have hu : Often U x := by
+    have hu : Often {w | U w} x := by
       intro m
       obtain ⟨n,l,hn⟩ := hx (max m M)
       exact ⟨n,(le_max_left _ _).trans l,Or.resolve_left hn (hM n ((le_max_right _ _).trans l))⟩
@@ -56,12 +56,12 @@ def trace : SetIdeal (List ℕ) where
     exact ⟨N,fun n l => (hN n l).trans (le_max_right _ _)⟩
 
 theorem trace_small {W : Set (List ℕ)} :
-    trace.Small W ↔ ∃ b, ∀ x, Often W x → EventuallyLE x b := Iff.rfl
+    trace.Small (· ∈ W) ↔ ∃ b, ∀ x, Often W x → EventuallyLE x b := Iff.rfl
 
 /-- Brendle–Yatabe, Definition 2.1.3(2): the same initial-segment
 test, using a countable cover by pointwise bounded boxes. -/
 theorem trace_small_iff_boxes (W : Set (List ℕ)) :
-    trace.Small W ↔ ∃ C : Set (ℕ → ℕ), C.Countable ∧
+    trace.Small (· ∈ W) ↔ ∃ C : Set (ℕ → ℕ), C.Countable ∧
       ∀ x, Often W x → ∃ b ∈ C, x ≤ b := by
   constructor
   · rintro ⟨b,hb⟩
@@ -210,13 +210,13 @@ theorem marked_of_positive (h : Positive trace W) :
   exact ⟨v,r,(grow s).trans l.length_le,hw⟩
 
 theorem Sparse.trace_small_preimage {k : List ℕ → ℕ} {a : Set ℕ} (h : Sparse k a) :
-    trace.Small (k ⁻¹' a : Set (List ℕ)) := by
+    trace.Small (· ∈ (k ⁻¹' a : Set (List ℕ))) := by
   by_contra h'
   obtain ⟨g,hg,marks⟩ := marked_of_positive h'
   exact h g hg marks
 
 theorem trace_reduction {J : SetIdeal ℕ} {b : Algebra} {v : ℕ → Algebra}
-    (pos : b ≠ ⊥) (inf : b ≤ infiniteValue v) (miss : ∀ a : Set ℕ, J.Small a → b ≤ finiteOn v a) :
+    (pos : b ≠ ⊥) (inf : b ≤ infiniteValue v) (miss : ∀ a : Set ℕ, J.Small (· ∈ a) → b ≤ finiteOn v a) :
     Katetov J trace := by
   obtain ⟨_,⟨p,rfl⟩,l⟩ := cone_dense.2 _ pos
   obtain ⟨R⟩ := reading (l.trans inf)

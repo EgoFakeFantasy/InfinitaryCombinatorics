@@ -51,7 +51,7 @@ private theorem block_step (a : Set ℕ) (i : ℕ) :
   · exact Or.inr (mem_keep.mpr ⟨Finset.mem_Ico.mpr ⟨ht,lo⟩,hx⟩)
 
 theorem cutoff (a : Set ℕ) :
-    densityZero.Small a ↔ ∀ d : ℕ, {n | 2^n ≤ d * (keep (cell n) a).card}.Finite := by
+    densityZero.Small (· ∈ a) ↔ ∀ d : ℕ, {n | 2^n ≤ d * (keep (cell n) a).card}.Finite := by
   rw [density_cutoff]
   constructor
   · intro h d
@@ -121,12 +121,12 @@ theorem admissible : Admissible densityZero := by
 variable {A : Set (Set ℕ)}
 
 theorem old (hs : SmallFamily densityZero A) {C : Set ℕ} (sm : InIdeal A C) :
-    densityZero.Small C :=
+    densityZero.Small (· ∈ C) :=
   generated_below_of_small admissible hs C sm
 
 /-- One pseudounion for all old members, also controlling finite errors. -/
 theorem envelope (hs : SmallFamily densityZero A) (hc : A.Countable) :
-    ∃ E, densityZero.Small E ∧ ∀ a ∈ A, (a \ E).Finite := by
+    ∃ E, densityZero.Small (· ∈ E) ∧ ∀ a ∈ A, (a \ E).Finite := by
   obtain ⟨B,_,hb,h⟩ := countable_parents hc
   obtain ⟨E,he,inc⟩ := densityZero_pIdeal B fun j => old hs (hb j)
   refine ⟨E,he,fun a ha => ?_⟩
@@ -139,7 +139,7 @@ theorem patch {u : ℕ → Finset ℕ} {E : Set ℕ} (sub : ∀ n, u n ⊆ cell 
     (small : ∀ d : ℕ, {n | 2^n ≤ d * (u n).card}.Finite)
     (inc : ∀ a ∈ A, (a \ E).Finite)
     (bad : {n | ((u n : Set ℕ) ∩ E).Nonempty}.Finite) :
-    densityZero.Small (⋃ n, (u n : Set ℕ)) ∧ (⋃ n, (u n : Set ℕ)) ∈ Orthogonal A := by
+    densityZero.Small (· ∈ (⋃ n, (u n : Set ℕ))) ∧ (⋃ n, (u n : Set ℕ)) ∈ Orthogonal A := by
   constructor
   · apply (cutoff _).mpr
     intro d

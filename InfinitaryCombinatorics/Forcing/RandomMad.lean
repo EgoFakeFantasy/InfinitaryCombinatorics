@@ -41,7 +41,7 @@ variable [IsFiniteMeasure μ]
 /-- Having infinitely many points outside each old small set makes
 every tail test positive for the finite-set lift of J. -/
 theorem hitTests_positive (v : ℕ → Completion (Poset μ)) (hp : p ≠ ⊥)
-    (hv : ∀ b : Set ℕ, J.Small b → p ≤ meetValue v bᶜ)
+    (hv : ∀ b : Set ℕ, J.Small (· ∈ b) → p ≤ meetValue v bᶜ)
     (k : ℕ) {ε : ℝ≥0∞} (hε : 0 < ε) : J.FinPositive (hitTests p v k ε) := by
   classical
   refine ⟨fun _ hs => ⟨hs.1,hs.2.1⟩,fun b hb => ?_⟩
@@ -54,7 +54,6 @@ theorem hitTests_positive (v : ℕ → Completion (Poset μ)) (hp : p ≠ ⊥)
     intro h
     apply hj'
     simp [checkSubset,h]
-    exact bot_unique (inf_le_right.trans inf_le_right)
   -- Pad by pᶜ so that the full sequence covers the top element.
   let u (i : ℕ) := pᶜ ⊔ if k ≤ i ∧ i ∉ b then v i else ⊥
   have ht : (⨆ i, u i) = ⊤ := by
@@ -63,9 +62,7 @@ theorem hitTests_positive (v : ℕ → Completion (Poset μ)) (hp : p ≠ ⊥)
     refine iSup_le fun i => iSup_le fun hi => le_iSup_of_le i ?_
     by_cases he : i ∈ b
     · simp [checkSubset,he]
-      exact inf_le_right.trans bot_le
     · simp [checkSubset,he,u,hi]
-      exact inf_le_left.trans le_sup_right
   obtain ⟨m,E,hE,he,hcut⟩ := finite_cut u ht hε
   let s := {i : ℕ | i ≤ max m j ∧ k ≤ i ∧ i ∉ b}
   refine ⟨s,⟨(finite_le_nat _).subset (fun _ h => h.1),⟨j,le_max_right _ _,kj,hjb⟩,
@@ -97,7 +94,6 @@ theorem meetValue_of_hitTests {v : ℕ → Completion (Poset μ)} {b : Set ℕ}
   have bound : (⨆ i ∈ s, v i) ≤ d := by
     refine iSup_le fun i => iSup_le fun hi => le_iSup_of_le i (le_iSup_of_le (hk i hi) ?_)
     simp [checkSubset,hb hi]
-    exact le_inf le_rfl le_top
   have le : cone q ≤ value μ E := by
     refine (le_compl_iff_disjoint_right.mpr (disjoint_iff.mpr ?_)).trans_eq (compl_compl _)
     rw [← value_compl hE]
@@ -113,8 +109,8 @@ theorem meetValue_of_hitTests {v : ℕ → Completion (Poset μ)} {b : Set ℕ}
 condition is not strengthened; the conclusion is not merely positive probability. -/
 theorem simultaneous_small {ι : Type*} [Countable ι] (h : J.ShelahSteprans)
     (v : ι → ℕ → Completion (Poset μ)) (hp : p ≠ ⊥)
-    (hv : ∀ i, ∀ b : Set ℕ, J.Small b → p ≤ meetValue (v i) bᶜ) :
-    ∃ b : Set ℕ, J.Small b ∧ ∀ i, p ≤ meetValue (v i) b := by
+    (hv : ∀ i, ∀ b : Set ℕ, J.Small (· ∈ b) → p ≤ meetValue (v i) bᶜ) :
+    ∃ b : Set ℕ, J.Small (· ∈ b) ∧ ∀ i, p ≤ meetValue (v i) b := by
   let F (a : ι × ℕ × ℕ) := hitTests p (v a.1) a.2.1 (2⁻¹ ^ a.2.2)
   have hf (a : ι × ℕ × ℕ) : J.FinPositive (F a) :=
     hitTests_positive _ hp (hv a.1) _ (ENNReal.pow_pos (ENNReal.inv_pos.mpr (by simp)) _)
@@ -124,10 +120,10 @@ theorem simultaneous_small {ι : Type*} [Countable ι] (h : J.ShelahSteprans)
 /-- No nonzero condition can force an infinite set orthogonal to every old
 small set. This is the ideal version and does not require a MAD presentation. -/
 theorem no_orthogonal (h : J.ShelahSteprans) {v : ℕ → Completion (Poset μ)}
-    (hv : p ≤ infiniteValue v) (ho : ∀ b : Set ℕ, J.Small b → p ≤ finiteOn v b) :
+    (hv : p ≤ infiniteValue v) (ho : ∀ b : Set ℕ, J.Small (· ∈ b) → p ≤ finiteOn v b) :
     p = ⊥ := by
   by_contra hp
-  have pos (b : Set ℕ) (hb : J.Small b) : p ≤ meetValue v bᶜ := by
+  have pos (b : Set ℕ) (hb : J.Small (· ∈ b)) : p ≤ meetValue v bᶜ := by
     have miss := ho b hb
     rw [finiteOn_eq] at miss
     have e : meetValue v b ⊔ meetValue v bᶜ = infiniteValue v := by

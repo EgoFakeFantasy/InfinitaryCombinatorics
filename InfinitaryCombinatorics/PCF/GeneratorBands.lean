@@ -33,8 +33,8 @@ theorem OnSupport.meets_band (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i
     ∃ i ∈ S, i ∈ generatorBand B g j := by
   classical
   obtain ⟨U,hu,hs,ht⟩ := hw
-  have he : U.Eventually S := hu.small_or_compl_small S |>.resolve_left hs
-  have hb : U.Eventually (B (g j)) := (hu.small_or_compl_small _).resolve_left
+  have he : U.Eventually (· ∈ S) := hu.small_or_compl_small (· ∈ S) |>.resolve_left hs
+  have hb : U.Eventually (· ∈ B (g j)) := (hu.small_or_compl_small _).resolve_left
     (ultra_generator hr hp (h.generates _) hu ht)
   by_contra! hn
   let L := Finset.univ.filter (fun l => l < j)

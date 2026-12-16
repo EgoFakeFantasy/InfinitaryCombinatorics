@@ -44,7 +44,7 @@ theorem linked_with_chain [CompleteBooleanAlgebra B] {κ : Cardinal.{u}}
     this _ S rfl hs
   intro L
   induction L using Cardinal.lt_wf.induction with
-  | h L ih =>
+  | ind L ih =>
     intro Y hY hl
     rcases le_or_gt L μ with hle | hgt
     · exact linked_small hm (hY.trans_le hle)

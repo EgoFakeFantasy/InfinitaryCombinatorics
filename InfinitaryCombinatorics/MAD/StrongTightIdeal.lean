@@ -21,16 +21,16 @@ variable {I J : SetIdeal ℕ}
 /-- The one-point form of tightness for positive tests. -/
 def TightIdeal (I : SetIdeal ℕ) : Prop :=
   ∀ X : ℕ → Set ℕ, (∀ n, Positive I (X n)) →
-    ∃ b : Set ℕ, I.Small b ∧ ∀ n, (X n ∩ b).Nonempty
+    ∃ b : Set ℕ, I.Small (· ∈ b) ∧ ∀ n, (X n ∩ b).Nonempty
 
 /-- Rows are infinite, but need not be positive. An old small set can
 almost contain only finitely many rows, counted with multiplicity. -/
 def StrongTest (I : SetIdeal ℕ) (X : ℕ → Set ℕ) : Prop :=
   (∀ n, (X n).Infinite) ∧
-    ∀ b : Set ℕ, I.Small b → {n | AlmostSubset (X n) b}.Finite
+    ∀ b : Set ℕ, I.Small (· ∈ b) → {n | AlmostSubset (X n) b}.Finite
 
 def StronglyTight (I : SetIdeal ℕ) : Prop :=
-  ∀ X, StrongTest I X → ∃ b : Set ℕ, I.Small b ∧ ∀ n, (X n ∩ b).Nonempty
+  ∀ X, StrongTest I X → ∃ b : Set ℕ, I.Small (· ∈ b) ∧ ∀ n, (X n ∩ b).Nonempty
 
 theorem StrongTest.of_positive (hi : Admissible I) {X : ℕ → Set ℕ}
     (h : ∀ n, Positive I (X n)) : StrongTest I X := by
@@ -49,7 +49,7 @@ theorem StronglyTight.tight (h : StronglyTight I) (hi : Admissible I) : TightIde
 assumed valid for the stronger test with possibly small rows. -/
 theorem TightIdeal.infinite_hits (h : TightIdeal I) (hi : Admissible I)
     {X : ℕ → Set ℕ} (hx : ∀ n, Positive I (X n)) :
-    ∃ b : Set ℕ, I.Small b ∧ ∀ n, (X n ∩ b).Infinite := by
+    ∃ b : Set ℕ, I.Small (· ∈ b) ∧ ∀ n, (X n ∩ b).Infinite := by
   let Y (m : ℕ) := X (Nat.unpair m).1 \ Iic (Nat.unpair m).2
   have hy (m : ℕ) : Positive I (Y m) := by
     intro sm

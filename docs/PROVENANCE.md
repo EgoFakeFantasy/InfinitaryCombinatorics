@@ -2,7 +2,9 @@
 
 - 基础库模块由 Codex 编写与整合；`CountableSplitting.lean` 由 WorkBuddy 协作完成，Codex 复核并纳入统一构建与公理审计。相关可数 FI 与基数界推论位于 `Characteristics.lean`。
 - 各具体形式化项目的数学来源、作者说明、主定理和证明导航保存在[应用索引](../Formalizations/README.md)指向的各项目目录。R0 与 FI MAD 的材料归入[同一论文目录](../Papers/README.md)。
-- Mathlib 使用 `v4.30.0`，commit `c5ea00351c28e24afc9f0f84379aa41082b1188f`。Mathlib 和 YesMetaZFC 由 Lake 管理，源码包不包含它们的工作副本。
+- Mathlib 使用 `v4.36.0`，commit `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`。Mathlib 和 YesMetaZFC 由 Lake 管理，源码包不包含它们的工作副本。
+
+迁移至 Lean 4.36 时，R0 快照的 Basic 仅更新 Denumerable 导入路径，SplittingNumber 在原有集合差包含证明中显式给出类型。SnapshotMain 将同一子集证明分成两步。验证脚本还原这三处后核对原始哈希，另对实际参与构建的源码记录哈希。0.3 的依赖说明为历史记录。
 
 按 `lean-toolchain` 和 `lake-manifest.json` 安装锁定依赖，运行 `./verify.ps1` 可复现构建、陈述检查及公理审计。检查时间和源文件哈希保存在 `verification/manifest.json`。
 

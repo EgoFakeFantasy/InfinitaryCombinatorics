@@ -45,17 +45,17 @@ private theorem residuals_spec (S : R → Set I) (D : Set I → Set X)
 
 private theorem projection_rows (hr : ∀ i, (a i).IsRegular)
     (hp : ∀ x, Possible a (b x)) (B : X → Set I)
-    (ht : ∀ x, HasTrueCofinality (frame a ((belowIdeal a (b x)).localize (B x)))
+    (ht : ∀ x, HasTrueCofinality (frame a ((belowIdeal a (b x)).localize (· ∈ (B x))))
       (length (b x))) :
     ∃ (rank : Section a → Section b) (f : ∀ x, Point (b x) → Section a),
       ∀ v : Section a × Section b, ∀ x, rank v.1 x < v.2 x →
-        (belowIdeal a (b x)).Small {i | ¬ v.1 i < f x (v.2 x) i ∧ i ∈ B x} := by
+        (belowIdeal a (b x)).Small (fun i => ¬ v.1 i < f x (v.2 x) i ∧ i ∈ B x) := by
   classical
   let s := fun x => (strict_scale_of_tcf hr (ht x) (hp x).1).some
   choose rank h using fun (v : Section a) x => (s x).cofinal v
   refine ⟨rank,fun x => (s x).seq,?_⟩
   intro v x hx
-  let K := (belowIdeal a (b x)).localize (B x)
+  let K := (belowIdeal a (b x)).localize (· ∈ (B x))
   have he := (frame a K).eventuallyLe_eventuallyPointwiseLt_trans (h v.1 x)
     ((s x).increasing hx)
   exact K.eventually_mono he fun _ hi => lt_of_not_ge hi.2
@@ -64,7 +64,7 @@ private theorem projection_rows (hr : ∀ i, (a i).IsRegular)
 threshold; no regularity assumption on the completeness parameter. -/
 theorem CompleteOn.lt_of_small {T : Set I} {ν : Cardinal.{u}}
     (h : CompleteOn a T σ τ) (hr : ∀ i, (a i).IsRegular)
-    (hs : (belowIdeal a ν).Small T) : τ < ν := by
+    (hs : (belowIdeal a ν).Small (· ∈ T)) : τ < ν := by
   have hv := (completePossible_restrict_iff hr T).mpr h
   obtain ⟨U,hU,hn,htcf⟩ := (possible_restrict_iff hr T).mp (hv.possible (fun _ => hr _))
   exact (cofBelow_iff a htcf _).mp (hs U hU hn)
@@ -113,9 +113,9 @@ theorem simultaneous_size_reduction_on [Nonempty I]
   -- The branching is <σ, and the labels strictly decrease down a branch.
   -- Well-founded induction also gives *finite* rows when σ is countable.
   have tree (ν : Cardinal.{u}) : ∀ n, ∀ T ∈ rem (pastPairs v n),
-      (belowIdeal a ν).Small T → ∃ V, P T V := by
+      (belowIdeal a ν).Small (· ∈ T) → ∃ V, P T V := by
     induction ν using Cardinal.lt_wf.induction with
-    | h ν ih =>
+    | ind ν ih =>
       intro n T hT ht'
       let Z (x : D T) := T ∩ bad (v n) x.val
       have next (x : D T) : ∃ V, P (Z x) V := by
@@ -233,7 +233,7 @@ private theorem reduction_labels (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I <
     refine J.subset_small (hjσ hlt S ?_) fun i _ => mem_iUnion.mpr (hc i)
     intro r
     by_contra hn
-    have hk := (J.localize_isProper_iff (S r)).mpr hn
+    have hk := (J.localize_isProper_iff (· ∈ (S r))).mpr hn
     obtain ⟨s⟩ := strict_scale_of_tcf hr hJ hτ
     exact hex r ⟨hτ,_,hk,complete_localize hjσ (S r),
       J.subset_small J.empty_small (fun _ h' => h'.1 h'.2),
@@ -243,7 +243,7 @@ private theorem reduction_labels (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I <
   have hd : δ.IsRegular := isRegular_succ hu.le
   have hi : #I < δ := Order.lt_succ _
   let T := {i | δ < a i}
-  have he : J.Eventually T := by
+  have he : J.Eventually (· ∈ T) := by
     have hle := below_le_of_directed (directed_of_tcf hr hτ hJ le_rfl)
     apply J.subset_small (hle _ (low_labels hr hp τ))
     intro i hi'

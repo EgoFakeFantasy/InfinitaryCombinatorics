@@ -32,7 +32,7 @@ def sparseOn (R : Set (Set ℕ)) : SetIdeal ℕ where
     · exact .inr ⟨hi,q⟩
 
 theorem sparseOn_small (R : Set (Set ℕ)) (a : Set ℕ) :
-    (sparseOn R).Small a ↔ ∀ x ∈ R, ∃ y ∈ R, y ⊆ x ∧ (y ∩ a).Finite := Iff.rfl
+    (sparseOn R).Small (· ∈ a) ↔ ∀ x ∈ R, ∃ y ∈ R, y ⊆ x ∧ (y ∩ a).Finite := Iff.rfl
 
 theorem sparseOn_admissible (ne : R.Nonempty) (inf : ∀ x ∈ R, x.Infinite) :
     Admissible (sparseOn R) := by
@@ -97,7 +97,7 @@ theorem sparseOn_weakP (ne : R.Nonempty) (hc : R.Countable)
 /-- Only refinements of one chosen row must be hit. -/
 def DenseHit (J : SetIdeal ℕ) : Prop :=
   ∀ R : Set (Set ℕ), R.Nonempty → R.Countable → (∀ x ∈ R, x.Infinite) →
-    ∃ a : Set ℕ, J.Small a ∧ ∃ x ∈ R, ∀ y ∈ R, y ⊆ x → (y ∩ a).Infinite
+    ∃ a : Set ℕ, J.Small (· ∈ a) ∧ ∃ x ∈ R, ∀ y ∈ R, y ⊆ x → (y ∩ a).Infinite
 
 theorem BorelSquareLike.denseHit (h : BorelSquareLike J) : DenseHit J := by
   intro R ne hc inf

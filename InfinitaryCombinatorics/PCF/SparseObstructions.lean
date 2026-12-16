@@ -22,7 +22,7 @@ concentrating there and seeing the labels approach μ. -/
 theorem uniform_on_support (hm : μ.IsSingular) (hr : ∀ i, (a i).IsRegular)
     (ha : ∀ i, a i < μ) {S : Set I} (hs : #S < μ) :
     ∃ d : Point (Order.succ μ) → Section a, ∀ J : Ideal I,
-      (∀ ξ < μ, J.Eventually fun i => ξ < a i) → J.Eventually S →
+      (∀ ξ < μ, J.Eventually fun i => ξ < a i) → J.Eventually (· ∈ S) →
       (frame a J).IsCofinalFamily d := by
   classical
   let b (i : S) := a i.val
@@ -42,7 +42,7 @@ theorem uniform_on_support (hm : μ.IsSingular) (hr : ∀ i, (a i).IsRegular)
     rintro i ⟨hi,hl⟩
     change v i ≤ d x i
     change i ∈ S at hi
-    rw [show d x i = s.seq x (⟨i,hi⟩ : S) by unfold d; rw [dif_pos hi]]
+    rw [show d x i = s.seq x (⟨i,hi⟩ : S) by exact dif_pos hi]
     exact le_of_not_gt fun h' => hl.not_ge (hb ⟨i,hi⟩ h'.not_ge)
   have hh : L.Small (fun _ => True) := not_not.mp hp
   obtain ⟨ξ,hξ,hb⟩ := hh
@@ -57,7 +57,7 @@ theorem uniform_catalogue (hm : μ.IsSingular) (hr : ∀ i, (a i).IsRegular)
     ∃ d : Point (Order.succ μ) → Section a,
       (∀ s t, s < t → ∃ ξ < μ, ∀ i, ξ < a i → d s i < d t i) ∧
       ∀ J : Ideal I, (∀ ξ < μ, J.Eventually fun i => ξ < a i) →
-        (∃ S ∈ P, J.Eventually S) → (frame a J).IsCofinalFamily d := by
+        (∃ S ∈ P, J.Eventually (· ∈ S)) → (frame a J).IsCofinalFamily d := by
   classical
   let X := Point (Order.succ μ)
   have hx : #X = Order.succ μ := mk_ord_toType _
@@ -95,7 +95,7 @@ theorem sparse_escape (hm : μ.IsSingular) (hr : ∀ i, (a i).IsRegular)
     {D : Set (Section a)} (hD : #D ≤ Order.succ μ)
     (hn : ¬ ∃ d : Point (Order.succ μ) → Section a, SparseUniversal a δ μ d) :
     ∃ U : Ideal I, U.IsUltrafilterDual ∧ (∀ ξ < μ, U.Eventually fun i => ξ < a i) ∧
-      (∃ S : Set I, #S < δ ∧ U.Eventually S) ∧ (∀ S ∈ P, U.Small S) ∧
+      (∃ S : Set I, #S < δ ∧ U.Eventually (· ∈ S)) ∧ (∀ S ∈ P, U.Small (· ∈ S)) ∧
       ∃ g : Section a, ∀ f ∈ D, U.Eventually fun i => f i < g i := by
   classical
   obtain ⟨d,_,hd⟩ := h.uniform_catalogue hm hr ha hp hs

@@ -71,13 +71,13 @@ theorem spectralLeak_of_not_generator (hr : ∀ i, (a i).IsRegular)
     (spectralKernel_sub (b := b) self)
   have hn := fun h => generator_of_ultra hr hp hs h
   have hn' : ¬ ∀ U : Ideal I, U.IsUltrafilterDual →
-      HasTrueCofinality (frame a U) (length (b y)) → ¬ U.Small (spectralKernel a b B y) :=
+      HasTrueCofinality (frame a U) (length (b y)) → ¬ U.Small (· ∈ (spectralKernel a b B y)) :=
     fun e => h (hn e)
   push Not at hn'
   obtain ⟨U,hu,ht,hsm⟩ := hn'
   let W := B y \ spectralKernel a b B y
-  have he : U.Eventually W := U.eventually_and
-    ((hu.small_or_compl_small (B y)).resolve_left (ultra_generator hr hp (hg y) hu ht))
+  have he : U.Eventually (· ∈ W) := U.eventually_and
+    ((hu.small_or_compl_small (· ∈ (B y))).resolve_left (ultra_generator hr hp (hg y) hu ht))
     (U.subset_small hsm fun _ hi => not_not.mp hi)
   have ex (i) (hi : i ∈ W) :
       ∃ x, b y < b x ∧ OnSupport a (B x) (b y) ∧ i ∉ B x := by
