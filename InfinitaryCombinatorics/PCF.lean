@@ -528,6 +528,13 @@ import InfinitaryCombinatorics.PCF.EndpointRows
 import InfinitaryCombinatorics.PCF.FirstGapProducts
 import InfinitaryCombinatorics.PCF.FirstGapOrders
 import InfinitaryCombinatorics.PCF.OrdinaryGapTransfer
+import InfinitaryCombinatorics.PCF.CrossThin
+import InfinitaryCombinatorics.PCF.GapRectangle
+import InfinitaryCombinatorics.PCF.GapScreen
+import InfinitaryCombinatorics.PCF.GapAxisLimits
+import InfinitaryCombinatorics.PCF.GapAxisThinning
+import InfinitaryCombinatorics.PCF.GapMeshReadings
+import InfinitaryCombinatorics.PCF.GapMeshTransfer
 import InfinitaryCombinatorics.PCF.ClubDefectSquare
 import InfinitaryCombinatorics.PCF.TerminalPanel
 import InfinitaryCombinatorics.PCF.TerminalFlatten

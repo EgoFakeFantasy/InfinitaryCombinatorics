@@ -4231,6 +4231,24 @@ example (p : FirstGapLadder k μ S i t a e c) (hk : ∀ j, ℵ₀ ≤ k j)
     (fun _ => hj) (fun _ _ x => x) (fun _ => hf) (fun _ => hfr)
 end OrdinaryGapTransferExamples
 
+section GapMeshTransferExamples
+open PCF PcfProject Set Cardinal
+universe w
+variable {δ μ : Cardinal.{w}} {k : Point δ → Cardinal.{w}} {S : Set (Point δ)}
+  {i t : Point δ} {a : ℕ} {e : ℕ → Point δ} {c : ℕ → Cardinal.{w}}
+
+example (p : FirstGapLadder k μ S i t a e c) (z : GapMeshTransfer k i t a e (c 0))
+    (hc : pseudopower (k i) ≤ horizontalRow k 0 t)
+    (hl : omegaStep (k t) ≤ omegaSquareStep (k i)) :
+    ∃ M N, ThickAxis M ∧ ThickAxis N ∧ (gapRectangle e a M N).IsProper ∧
+      HasTrueCofinality (frame (rowArray k) (gapRectangle e a M N))
+        (PCF.length (horizontalRow k 0 t)) := by
+  obtain ⟨M,N,hM,hN,_,hs⟩ := z (fun _ => 0)
+  have ht := p.tight hc
+  have h := hs ht fun _ _ hg hh => (hg.not_ge (hh.le.trans hl)).elim
+  exact ⟨M,N,hM,hN,gapRectangle.proper _ _ hM hN,ht ▸ h⟩
+end GapMeshTransferExamples
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w
