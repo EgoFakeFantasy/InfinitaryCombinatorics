@@ -176,7 +176,8 @@ theorem strict_graph_limit (hr : ∀ i, (a i).IsRegular)
   let S := {i | ∃ x, i ∈ F x ∧ g (d i) = w x i}
   let Y := (fun i => r i (g (d i))) '' S
   have ho (x) : OnSupport a Y (c x) := by
-    apply ((htc x).2 _ (fun _ h => h.1) (hk.le.trans (hbig x))).mono
+    apply ((htc x).2 {i ∈ F x | g (d i) = w x i} (fun _ h => h.1)
+      (hk.le.trans (hbig x))).mono
     rintro _ ⟨i,h,rfl⟩
     exact ⟨i,⟨x,h⟩,congrArg (r i) h.2⟩
   choose V hv he hs using ho
@@ -233,7 +234,7 @@ theorem FinitePacketMap.strict_graph (h : FinitePacketMap k C τ B F p)
     (hu.small_or_compl_small _).resolve_left (ultra_generator
       (a := rowArray k ∘ z) (fun i => hr (z i)) (fun i => hi _)
       ((hB.generates _).comap z hr fun i => hi _) hu ht)
-  obtain ⟨T,hT,hlarge,hkT,hmin⟩ := least_infinite_support
+  obtain ⟨T,hT,hlarge,hkT,hmin⟩ := least_infinite_support (C := C ∩ Z)
     (fun i => hr (z i)) hu (U.eventually_and hc hz) ht hn
   let R (i : I) (n : ℕ) : Prop := p i n ∈ F n ∧ z i ∈ B τ ∧
     r i n ∈ B (rowArray k (z i)) ∧ packetCoord p i n ∈ B τ ∧

@@ -59,7 +59,7 @@ theorem spectral_joint_jump
   intro χ lim
   by_contra! large
   have steps : WideTrace b χ := ⟨lim,large.trans_le
-    (mk_le_mk_of_subset (fun _ t => t.2))⟩
+    (mk_subtype_mono (fun _ t => t.2))⟩
   obtain ⟨x,_,lt⟩ := lim.2 _ lim.1
   exact (hn μ w).2 ⟨χ,X,b,(full x).trace.1.trans lt,steps.frontier ok prog,size,
     inj,eq,steps,fun ν => possible_of_progressive hr hp ok prog,large⟩

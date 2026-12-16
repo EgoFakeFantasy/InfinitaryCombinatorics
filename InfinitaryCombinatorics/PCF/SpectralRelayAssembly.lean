@@ -38,7 +38,7 @@ theorem relay_of_first_relays
     exact ⟨θ,⟨μ,h,s⟩,⟨⟨μ,h⟩,s,birth,p⟩,old⟩
   rintro θ ⟨μ,h,p⟩
   let z : W := ⟨μ,h⟩
-  refine (mk_le_mk_of_subset ?_).trans_lt (cost z θ p)
+  refine (mk_subtype_mono ?_).trans_lt (cost z θ p)
   rintro ν ⟨_,w,atom,birth,e⟩
   have eq : w = z := Subtype.ext (atom.trace.unique p.trace)
   subst w
@@ -54,11 +54,11 @@ theorem wideAtoms.light (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i)
   intro μ h
   by_cases p : WideTrace a μ
   · apply le_trans _ (width μ p)
-    apply mk_le_mk_of_subset
+    apply mk_subtype_mono
     rintro ν ⟨⟨χ,_,atom⟩,trace⟩
     exact atom.trace.unique trace ▸ atom
   apply le_trans _ (le_of_not_gt (show ¬ lift.{u+1} μ < #{ν // FirstTrace a μ ν}
     from fun e => p ⟨h,e⟩))
-  exact mk_le_mk_of_subset (fun _ t => t.2)
+  exact mk_subtype_mono (fun _ t => t.2)
 
 end InfinitaryCombinatorics.PCF

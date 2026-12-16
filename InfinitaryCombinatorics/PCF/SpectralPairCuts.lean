@@ -21,7 +21,7 @@ theorem spectralPairIdeal.strict (hr : ∀ i, (a i).IsRegular)
     (ht : HasTrueCofinality (frame a (Z.pushforward Prod.fst)) (length τ)) :
     Z.Eventually fun z => a z.1 < b z.2 ∧ b z.2 < τ := by
   have h₁ : (spectralPairIdeal a b).Small (fun z => b z.2 < a z.1) := by
-    apply spectralPairIdeal.vertical
+    apply spectralPairIdeal.vertical (R := {z : I × X | b z.2 < a z.1})
     intro x hx
     obtain ⟨i,hi⟩ := ((possible_restrict_iff hr _).mpr hx).lower (fun i => hr i.val)
     exact (show b x < a i.val from i.property).not_ge hi

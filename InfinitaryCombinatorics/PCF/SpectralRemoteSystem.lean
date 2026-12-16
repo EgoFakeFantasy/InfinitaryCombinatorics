@@ -55,6 +55,6 @@ theorem spectral_of_upper_tail_atoms
     (width : ∀ μ ∈ FixedFrontier a, #{ν // SpectralAtom a (Ioi μ) ν} ≤ lift.{u+1} μ) :
     HasSpectralSystem a :=
   spectral_of_remote_levels hr hp sep fun μ ht =>
-    (mk_le_mk_of_subset (fun _ h => h.1.atom)).trans (width μ ht)
+    (mk_subtype_mono (fun _ h => h.1.atom)).trans (width μ ht)
 
 end InfinitaryCombinatorics.PCF

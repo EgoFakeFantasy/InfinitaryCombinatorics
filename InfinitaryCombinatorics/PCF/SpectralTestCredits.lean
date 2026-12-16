@@ -25,7 +25,7 @@ theorem spectralExcess.discount (hr : ∀ i, (a i).IsRegular)
   classical
   let B (x : X) := if OnSupport a S (b x) then G x \ S else ∅
   have cap (i : I) : #{x // b x ∈ Λ ∪ P ∧ i ∈ B x} < a i := by
-    refine lt_of_le_of_lt (mk_le_mk_of_subset (fun x h => ?_)) (low i)
+    refine lt_of_le_of_lt (mk_subtype_mono (fun x h => ?_)) (low i)
     change b x ∈ Λ ∪ P ∧ i ∈ B x at h
     unfold B at h
     split at h

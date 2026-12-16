@@ -29,25 +29,25 @@ localizing its threshold ideal to one of its generators. -/
 theorem escapingPossible_iff_outside_finite (hr : ∀ i, (a i).IsRegular)
     (hp : ∀ i, #I < a i) (P : J → Set I) :
     EscapingPossible a P ν ↔
-      ∀ F : Finset J, OnSupport a {i | ¬ finitePredicateUnion P F i} ν := by
+      ∀ F : Finset J, OnSupport a {i | ¬ finitePredicateUnion (fun j i => i ∈ P j) F i} ν := by
   classical
   constructor
   · rintro ⟨U,hu,hP,ht⟩ F
-    refine ⟨U,hu,fun hn => hu.not_small_and_compl_small (finitePredicateUnion P F) ⟨?_,hn⟩,ht⟩
-    exact (U.finset_small_iff F P).mpr (fun j _ => hP j)
+    refine ⟨U,hu,fun hn => hu.not_small_and_compl_small (finitePredicateUnion (fun j i => i ∈ P j) F) ⟨?_,hn⟩,ht⟩
+    exact (U.finset_small_iff F (fun j i => i ∈ P j)).mpr (fun j _ => hP j)
   intro h
   obtain ⟨U,hu,_,ht⟩ := h ∅
   obtain ⟨κ,hκ,htt⟩ := ultra_tcf_indexed hr hu
   obtain rfl := unique_tcf _ ht htt
   obtain ⟨G,hG⟩ := progressive_generator hr hp (show Possible a ν from ⟨hκ,U,hu,ht⟩)
   let K := (belowIdeal a ν).localize (· ∈ G)
-  have proper (F : Finset J) : (K.extendBy (finitePredicateUnion P F)).IsProper := by
+  have proper (F : Finset J) : (K.extendBy (finitePredicateUnion (fun j i => i ∈ P j) F)).IsProper := by
     obtain ⟨V,hv,hnot,hc⟩ := h F
     have hg := (hv.small_or_compl_small (· ∈ G)).resolve_left (ultra_generator hr hp hG hv hc)
     have hl : Ideal.Le K V := localize_le (fun S hs => positive_threshold a hv hc le_rfl S hs) hg
     apply (K.extendBy_isProper_iff_not_eventually _).mpr
     exact fun he => hnot (hl _ he)
-  obtain ⟨V,hv,hle,hP⟩ := exists_ultrafilterDual_ideal_extending_family K P proper
+  obtain ⟨V,hv,hle,hP⟩ := exists_ultrafilterDual_ideal_extending_family K (fun j i => i ∈ P j) proper
   have ev : V.Eventually (· ∈ G) := hle _ ((belowIdeal a ν).subset_small
     (belowIdeal a ν).empty_small (fun _ hi => hi.1 hi.2))
   exact ⟨V,hv,hP,(hG.tcf_of_eventually hr hp hv.isProper
@@ -64,7 +64,7 @@ private theorem finite_cover_of_not_escaping (hr : ∀ i, (a i).IsRegular)
   refine ⟨F,fun U hu ht => ?_⟩
   by_contra! hn
   exact hF ⟨U,hu,fun hs => hu.not_small_and_compl_small _ ⟨
-    (U.finset_small_iff F P).mpr hn,hs⟩,ht⟩
+    (U.finset_small_iff F (fun j i => i ∈ P j)).mpr hn,hs⟩,ht⟩
 
 /-- The local systems may have any amount of spectral overlap. If an
 escaping cofinality is unique, the two products compared over an
@@ -107,7 +107,7 @@ theorem HasSpectralSystem.of_unique_escape (hr : ∀ i, (a i).IsRegular)
   let B (x : X) : Set I := {i | ∃ j ∈ F x, i ∈ L j x}
   let D (x : X) : Set I := if E x then G x else ∅
   have row (x : X) (hx : ¬ E x) : Generates a (b x) (B x) := by
-    apply generator_of_ultra hr hp ((belowIdeal a _).finset_small_iff (F x) (fun j i => i ∈ L j x) |>.mpr
+    apply generator_of_ultra (S := B x) hr hp ((belowIdeal a _).finset_small_iff (F x) (fun j i => i ∈ L j x) |>.mpr
       (fun j _ => (belowIdeal a _).subset_small (hc j _) (fun _ hi => (loc j x hi).1)))
     intro U hu ht
     obtain ⟨j,hj,hP⟩ := covers x hx U hu ht
@@ -139,8 +139,8 @@ theorem HasSpectralSystem.of_unique_escape (hr : ∀ i, (a i).IsRegular)
     suffices hg : EscapingPossible a P ρ from (he _ _ ⟨U,hu,hh,ht⟩ hg).le
     apply (escapingPossible_iff_outside_finite hr hp P).mpr
     intro s
-    let T : Set I := {i | ¬ finitePredicateUnion P s i}
-    have hsT : U.Eventually (· ∈ T) := U.subset_small ((U.finset_small_iff s P).mpr
+    let T : Set I := {i | ¬ finitePredicateUnion (fun j i => i ∈ P j) s i}
+    have hsT : U.Eventually (· ∈ T) := U.subset_small ((U.finset_small_iff s (fun j i => i ∈ P j)).mpr
       (fun j _ => hh j)) (fun _ h => not_not.mp h)
     have step (i : I) : ∃ V : Ideal I, V.IsUltrafilterDual ∧
         HasTrueCofinality (frame a V) (length (b (q i))) ∧

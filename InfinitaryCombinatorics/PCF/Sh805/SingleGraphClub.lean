@@ -127,7 +127,7 @@ theorem paste_graph_spectrum {T : Set I} {F : X → Set I} {w : X → I → ℕ}
   let S := {i | ∃ x, i ∈ F x ∧ g i = w x i}
   let Y := (fun i => r i (g i)) '' S
   have ho (x) : OnSupport a Y (b x) := by
-    apply ((hd x).2 _ (fun _ hi => hi.1) (hg x)).mono
+    apply ((hd x).2 {i ∈ F x | g i = w x i} (fun _ hi => hi.1) (hg x)).mono
     rintro _ ⟨i,hi,rfl⟩
     exact ⟨i,⟨x,hi⟩,congrArg (r i) hi.2⟩
   choose V hv he hs using ho
@@ -404,7 +404,7 @@ theorem FinitePacketMap.single_graph (h : FinitePacketMap k C τ B F p)
     (hu.small_or_compl_small _).resolve_left (ultra_generator
       (a := rowArray k ∘ z) (fun i => hr (z i)) (fun i => hi _)
       ((hB.generates _).comap z hr fun i => hi _) hu ht)
-  obtain ⟨T,hT,hlarge,hkT,hmin⟩ := least_infinite_support
+  obtain ⟨T,hT,hlarge,hkT,hmin⟩ := least_infinite_support (C := C ∩ Z)
     (fun i => hr (z i)) hu (U.eventually_and hc hz) ht hn
   let J (i) := {n ∈ H i | p i n ∈ F n ∧ z i ∈ B τ ∧
     r i n ∈ B (rowArray k (z i)) ∧ packetCoord p i n ∈ B τ ∧

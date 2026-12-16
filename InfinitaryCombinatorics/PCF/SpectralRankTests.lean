@@ -36,7 +36,8 @@ theorem SeparatedRanks.tests (sep : SeparatedRanks d)
   let B (x) := {i ∈ G x | g i < R x c i}
   refine ⟨B,?_,fun y => ?_⟩
   · intro x
-    apply (hg x).replace _ ((belowIdeal a _).subset_small (hg x).small (fun _ h => h.1))
+    refine (hg x).replace (T := B x) ?_
+      ((belowIdeal a _).subset_small (hg x).small (fun i (h : i ∈ B x) => h.1))
     apply (belowIdeal a _).subset_small (eq x c)
     intro i h
     exact ⟨fun he => h.2 ⟨h.1,(high i).trans_eq he.symm⟩,h.1⟩

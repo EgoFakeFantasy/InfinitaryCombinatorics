@@ -70,7 +70,8 @@ theorem HasSpectralSystem.of_singular_boundary (hr : ∀ i, (a i).IsRegular)
     obtain ⟨i,h⟩ := hb.tend _ hν
     obtain ⟨n,rfl⟩ := onto i
     exact ⟨n,(h _ le_rfl).trans_le (le_max_right _ _)⟩
-  obtain ⟨D,hd,cover⟩ := spectral_batches_of_size hc κ hl cof
+  obtain ⟨D,hd,cover⟩ := spectral_batches_of_size
+    (E := {τ | Possible a τ ∧ μ ≤ τ}) hc κ hl cof
   let γ (n) := Order.succ (Order.succ (κ n))
   have bound (n) : γ n < μ := hm.isSuccLimit.succ_lt (hm.isSuccLimit.succ_lt (hl n))
   refine spectral_of_batches (μ := μ) hr hp (fun n => {i | a i < γ n})
@@ -110,7 +111,7 @@ theorem spectralIdeal_large_above (hr : ∀ i, (a i).IsRegular)
     have good : HasSpectralSystem (fun i : {i // a i < ξ} => a i.val) := hs _ hξ
     exact good.comap (fun i => hr i.val) (fun i : B => ⟨i.val.val,i.property⟩)
       (fun i => ((mk_set_le B).trans (mk_set_le W)).trans_lt (hp i.val.val))
-  apply le_trans (mk_le_mk_of_subset ?_) h
+  apply le_trans (mk_subtype_mono ?_) h
   rintro ν ⟨hν,hle⟩
   have hv := (possible_restrict_iff hr W).mp hν
   exact ⟨hv.mono inter_subset_left,hle,
@@ -131,7 +132,7 @@ theorem spectralIdeal_jump (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i)
   have le := mk_range_le_lift (f := l)
   rw [lift_id'.{u,u+1},show #(Point μ) = μ from mk_ord_toType _] at le
   apply many.not_ge
-  apply le_trans (mk_le_mk_of_subset ?_) le
+  apply le_trans (mk_subtype_mono (q := fun ν => ν ∈ range l) ?_) le
   exact fun ν hν => hlist ν (ha.le.trans hν.2.1) hν.2.2
 
 end InfinitaryCombinatorics.PCF

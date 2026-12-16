@@ -159,7 +159,7 @@ theorem FiniteRowClub.boundary_of_failure (hf : FiniteRowClub c μ)
   obtain ⟨τ,⟨ht,hactual,hn⟩,hmin⟩ := wellFounded_lt.has_min T hx
   refine ⟨D,inter_subset_left,hD,τ,ht,hactual,hn,fun ν hν hs =>
     Classical.byContradiction fun he => hmin ν ⟨hν.trans ht,hs,he⟩ hν,?_⟩
-  exact fun _ hU he htcf => bad_height_boundary (fun i => (hu.trans (hk i)).le)
+  exact fun _ hU he htcf => bad_height_boundary (E := D) (fun i => (hu.trans (hk i)).le)
     (fun i => (mk_ord_toType _).trans_lt (hk i)) hw
     (fun n ν hl hs => hrow n ν hl (hs.mono (fun _ hi => mem_iInter.mp hi.2 n)))
     hU he ht hn htcf

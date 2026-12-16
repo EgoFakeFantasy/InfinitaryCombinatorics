@@ -21,7 +21,7 @@ theorem JointTraceJump.obstruction (h : JointTraceJump a μ) :
     ∃ χ ∈ FixedFrontier a, μ < χ ∧ lift.{u+1} χ < #{ν // FirstTrace a μ ν} ∧
       ∀ ρ < χ, ∃ ν, FirstAtom a μ ν ∧ ρ < ν ∧ ν < χ := by
   obtain ⟨χ,X,b,lt,p,_,_,eq,w,_,big⟩ := h
-  refine ⟨χ,p,lt,big.trans_le (mk_le_mk_of_subset (fun _ t => t.1)),?_⟩
+  refine ⟨χ,p,lt,big.trans_le (mk_subtype_mono (fun _ t => t.1)),?_⟩
   intro ρ lo
   obtain ⟨x,l,r⟩ := w.1.2 ρ lo
   exact ⟨_,eq.subset (mem_range_self x),l,r⟩
