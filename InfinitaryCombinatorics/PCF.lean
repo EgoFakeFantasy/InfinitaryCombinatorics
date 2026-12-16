@@ -201,3 +201,13 @@ import InfinitaryCombinatorics.PCF.Sh805.CommonCuts
 import InfinitaryCombinatorics.PCF.Sh805.DoubleRows
 import InfinitaryCombinatorics.PCF.Sh805.TrimmedLeaves
 import InfinitaryCombinatorics.PCF.Sh805.SharedCuts
+import InfinitaryCombinatorics.PCF.Sh805.HatWindows
+import InfinitaryCombinatorics.PCF.Sh805.FinitePanels
+import InfinitaryCombinatorics.PCF.Sh805.PrefixReadings
+import InfinitaryCombinatorics.PCF.Sh805.CutFibres
+import InfinitaryCombinatorics.PCF.Sh805.NestedColumns
+import InfinitaryCombinatorics.PCF.Sh805.PairedColumns
+import InfinitaryCombinatorics.PCF.Sh805.ColumnFloors
+import InfinitaryCombinatorics.PCF.Sh805.ColumnMenus
+import InfinitaryCombinatorics.PCF.Sh805.MenuGaps
+import InfinitaryCombinatorics.PCF.Sh805.ColumnSpectra
