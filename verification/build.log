@@ -1,4 +1,4 @@
-ℹ [3656/4515] Replayed Formalizations.A1.Check
+ℹ [3670/4552] Replayed Formalizations.A1.Check
 info: Formalizations/A1/Check.lean:91:0: 'InfinitaryCombinatorics.Formalizations.A1.cantorPair_closedForm' depends on axioms: [propext, Quot.sound]
 info: Formalizations/A1/Check.lean:92:0: 'InfinitaryCombinatorics.Formalizations.A1.countable_convex_partition' depends on axioms: [propext,
  Classical.choice,
@@ -19,33 +19,27 @@ info: Formalizations/A1/Check.lean:97:0: 'InfinitaryCombinatorics.Formalizations
 info: Formalizations/A1/Check.lean:98:0: 'InfinitaryCombinatorics.Formalizations.A1.KA_implies_KAomegaOne' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-✔ [4544/4573] Built InfinitaryCombinatorics.PCF.ClubReading (2.2s)
-✔ [4545/4573] Built InfinitaryCombinatorics.PCF.ClubLawMaximum (1.5s)
-✔ [4546/4573] Built InfinitaryCombinatorics.PCF.ClubPressure (1.7s)
-✔ [4547/4573] Built InfinitaryCombinatorics.PCF.ClubPeakMap (1.6s)
-✔ [4548/4573] Built InfinitaryCombinatorics.PCF.ClubStabilize (1.5s)
-✔ [4549/4573] Built InfinitaryCombinatorics.PCF.ClubSelection (1.5s)
-✔ [4550/4573] Built InfinitaryCombinatorics.PCF.ClubStress (1.4s)
-✔ [4551/4573] Built InfinitaryCombinatorics.PCF.ClubPressureIdeal (1.5s)
-✔ [4552/4573] Built InfinitaryCombinatorics.PCF.ClubNormalCut (1.4s)
-✔ [4553/4573] Built InfinitaryCombinatorics.PCF.ClubContact (1.4s)
-✔ [4554/4573] Built InfinitaryCombinatorics.PCF.ClubAnchorRefinement (1.6s)
-✔ [4555/4573] Built InfinitaryCombinatorics.PCF.ClubEscapePressure (1.4s)
-✔ [4556/4573] Built InfinitaryCombinatorics.PCF.ClubEscapeChoice (1.5s)
-✔ [4557/4573] Built InfinitaryCombinatorics.PCF.ClubEvacuation (1.4s)
-✔ [4558/4573] Built InfinitaryCombinatorics.PCF.ClubFiniteScores (1.6s)
-✔ [4559/4573] Built InfinitaryCombinatorics.PCF.ClubStressUnion (1.4s)
-✔ [4560/4573] Built InfinitaryCombinatorics.PCF.ClubTrueLift (1.7s)
-✔ [4561/4573] Built InfinitaryCombinatorics.PCF.ClubMarginal (1.6s)
-✔ [4562/4573] Built InfinitaryCombinatorics.PCF.ClubScoreTransfer (1.7s)
-✔ [4563/4573] Built InfinitaryCombinatorics.PCF.ClubCommonSource (1.5s)
-✔ [4564/4573] Built InfinitaryCombinatorics.PCF.ClubHeightBound (1.6s)
-✔ [4565/4573] Built InfinitaryCombinatorics.PCF.ClubSourceRead (1.5s)
-✔ [4566/4573] Built InfinitaryCombinatorics.PCF.ClubJointBound (1.6s)
-✔ [4567/4573] Built InfinitaryCombinatorics.PCF.ClubStageMarginal (1.6s)
-✔ [4568/4573] Built InfinitaryCombinatorics.PCF.ClubStageExact (1.6s)
-✔ [4569/4573] Built InfinitaryCombinatorics.PCF.ClubStageBound (1.6s)
-✔ [4570/4573] Built InfinitaryCombinatorics.PCF.ClubScoreLaw (1.6s)
-✔ [4571/4573] Built InfinitaryCombinatorics.PCF (1.3s)
-✔ [4572/4573] Built InfinitaryCombinatorics (11s)
-Build completed successfully (4573 jobs).
+✔ [4571/4594] Built InfinitaryCombinatorics.PCF.AnchorStock (2.1s)
+✔ [4572/4594] Built InfinitaryCombinatorics.PCF.AnchorStationaryStock (1.7s)
+✔ [4573/4594] Built InfinitaryCombinatorics.PCF.AnchorStockTrace (1.5s)
+✔ [4574/4594] Built InfinitaryCombinatorics.PCF.ClubReservoir (1.6s)
+✔ [4575/4594] Built InfinitaryCombinatorics.PCF.ClubReservoirSupply (1.6s)
+✔ [4576/4594] Built InfinitaryCombinatorics.PCF.FubiniDemand (1.4s)
+✔ [4577/4594] Built InfinitaryCombinatorics.PCF.FubiniLift (1.5s)
+✔ [4578/4594] Built InfinitaryCombinatorics.PCF.CutFiber (1.7s)
+✔ [4579/4594] Built InfinitaryCombinatorics.PCF.CutFiberIdeal (1.7s)
+✔ [4580/4594] Built InfinitaryCombinatorics.PCF.CutFiberLaw (1.6s)
+✔ [4581/4594] Built InfinitaryCombinatorics.PCF.CutFiberLift (1.5s)
+✔ [4582/4594] Built InfinitaryCombinatorics.PCF.CutFiberTriangle (1.5s)
+✔ [4583/4594] Built InfinitaryCombinatorics.PCF.ClubTriangle (1.9s)
+✔ [4584/4594] Built InfinitaryCombinatorics.PCF.FiberTriangleLift (1.7s)
+✔ [4585/4594] Built InfinitaryCombinatorics.PCF.TriangleTests (1.5s)
+✔ [4586/4594] Built InfinitaryCombinatorics.PCF.TriangleExclusion (1.6s)
+✔ [4587/4594] Built InfinitaryCombinatorics.PCF.FubiniDemandExact (1.6s)
+✔ [4588/4594] Built InfinitaryCombinatorics.PCF.ProperFiberLift (1.0s)
+✔ [4589/4594] Built InfinitaryCombinatorics.PCF.TriangleRead (1.8s)
+✔ [4590/4594] Built InfinitaryCombinatorics.PCF.MovingTriangle (2.2s)
+✔ [4591/4594] Built InfinitaryCombinatorics.PCF.MovingTriangleSupply (2.2s)
+✔ [4592/4594] Built InfinitaryCombinatorics.PCF (1.7s)
+✔ [4593/4594] Built InfinitaryCombinatorics (11s)
+Build completed successfully (4594 jobs).
