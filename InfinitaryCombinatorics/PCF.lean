@@ -454,6 +454,16 @@ import InfinitaryCombinatorics.PCF.StationaryPath
 import InfinitaryCombinatorics.PCF.TowerTraceProduct
 import InfinitaryCombinatorics.PCF.TowerHeightBound
 import InfinitaryCombinatorics.PCF.TowerNonreflection
+import InfinitaryCombinatorics.PCF.NormalReflectedRow
+import InfinitaryCombinatorics.PCF.LocalRowInputs
+import InfinitaryCombinatorics.PCF.LocalRowBounds
+import InfinitaryCombinatorics.PCF.LocalRowWitness
+import InfinitaryCombinatorics.PCF.LocalRowClub
+import InfinitaryCombinatorics.PCF.FrozenCutRead
+import InfinitaryCombinatorics.PCF.FrozenCutIncidence
+import InfinitaryCombinatorics.PCF.FrozenCutLaw
+import InfinitaryCombinatorics.PCF.FrozenTowerLaw
+import InfinitaryCombinatorics.PCF.TerminalLawSplit
 import InfinitaryCombinatorics.PCF.ClubDefectSquare
 import InfinitaryCombinatorics.PCF.TerminalPanel
 import InfinitaryCombinatorics.PCF.TerminalFlatten

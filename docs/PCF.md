@@ -1980,6 +1980,12 @@ TowerAddresses.spectrum 和 bounded 表明：任取此 S 的子集，在其原�
 的漏标障碍分析，不是该定理的无条件证明；不处理 cf(i)=ω，不保证该局部 club
 上的每个高位标签也漏标（例如移位的合法地址）。
 
+### Sh:805 §2.7：不可数共尾切口的整列冻结与同一外律分离
+
+* `CutRowData.local_club` 在给定的共同行支撑与原生成元上给出一个切口内 club。正有限行和终行均在该 club 上读原切口值；不要求全前缀成立，不把各行驻集当作可数可交。
+* `FrozenTrace.synchronize` 每个生成元只需一个尾界即同时读所有行。`FrozenTrace.transport` 因而可以任选逐点行号，在同一 proper ideal 上冻结底坐标，精确保留真共尾度的双向命题；指标大小必须满足所列进展性。
+* `RecurrentPrefixTower.terminal_law_split` 针对真实漏标且塔迹反射的不可数共尾切口。每个该迹外律均读低终值，而与原接力表作 Fubini 后读同一漏标，由低终生成元严格分离。两种读数不属于同一成品超滤，未排除可数共尾切口、接力塔或证明无条件 2.7。
+
 ## 尾序尺度
 
 [ScalePoints](../InfinitaryCombinatorics/PCF/ScalePoints.lean) 在同一 universe 内分开尺度长度 X、坐标 I 和正规基数族 a。这里的比较是最终逐点严格小于。尺度要求每个截面都被某项最终严格支配。通常取 I 为奇异基数 κ 的共尾度，X 为 κ⁺。定理逐一列出对这些参数用到的条件。

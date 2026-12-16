@@ -1,4 +1,4 @@
-ℹ [3759/4168] Replayed Formalizations.A1.Check
+ℹ [3652/4104] Replayed Formalizations.A1.Check
 info: Formalizations/A1/Check.lean:91:0: 'InfinitaryCombinatorics.Formalizations.A1.cantorPair_closedForm' depends on axioms: [propext, Quot.sound]
 info: Formalizations/A1/Check.lean:92:0: 'InfinitaryCombinatorics.Formalizations.A1.countable_convex_partition' depends on axioms: [propext,
  Classical.choice,
@@ -19,15 +19,16 @@ info: Formalizations/A1/Check.lean:97:0: 'InfinitaryCombinatorics.Formalizations
 info: Formalizations/A1/Check.lean:98:0: 'InfinitaryCombinatorics.Formalizations.A1.KA_implies_KAomegaOne' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-✔ [4151/4168] Built InfinitaryCombinatorics.PCF.NormalHeight (1.9s)
-✔ [4153/4168] Built InfinitaryCombinatorics.PCF.NormalHeightLimit (1.5s)
-✔ [4155/4168] Built InfinitaryCombinatorics.PCF.NormalBlocks (1.3s)
-✔ [4157/4168] Built InfinitaryCombinatorics.PCF.StationaryHeight (1.3s)
-✔ [4159/4168] Built InfinitaryCombinatorics.PCF.NormalInitialPath (1.4s)
-✔ [4161/4168] Built InfinitaryCombinatorics.PCF.StationaryPath (1.7s)
-✔ [4163/4168] Built InfinitaryCombinatorics.PCF.TowerTraceProduct (1.6s)
-✔ [4164/4168] Built InfinitaryCombinatorics.PCF.TowerHeightBound (1.4s)
-✔ [4165/4168] Built InfinitaryCombinatorics.PCF.TowerNonreflection (1.6s)
-✔ [4166/4168] Built InfinitaryCombinatorics.PCF (1.3s)
-✔ [4167/4168] Built InfinitaryCombinatorics (2.5s)
-Build completed successfully (4168 jobs).
+✔ [4166/4178] Built InfinitaryCombinatorics.PCF.NormalReflectedRow (1.8s)
+✔ [4167/4178] Built InfinitaryCombinatorics.PCF.LocalRowInputs (1.6s)
+✔ [4168/4178] Built InfinitaryCombinatorics.PCF.LocalRowBounds (1.4s)
+✔ [4169/4178] Built InfinitaryCombinatorics.PCF.LocalRowWitness (1.5s)
+✔ [4170/4178] Built InfinitaryCombinatorics.PCF.LocalRowClub (1.5s)
+✔ [4171/4178] Built InfinitaryCombinatorics.PCF.FrozenCutRead (1.5s)
+✔ [4172/4178] Built InfinitaryCombinatorics.PCF.FrozenCutIncidence (1.5s)
+✔ [4173/4178] Built InfinitaryCombinatorics.PCF.FrozenCutLaw (1.5s)
+✔ [4174/4178] Built InfinitaryCombinatorics.PCF.FrozenTowerLaw (1.6s)
+✔ [4175/4178] Built InfinitaryCombinatorics.PCF.TerminalLawSplit (1.6s)
+✔ [4176/4178] Built InfinitaryCombinatorics.PCF (1.2s)
+✔ [4177/4178] Built InfinitaryCombinatorics (2.4s)
+Build completed successfully (4178 jobs).

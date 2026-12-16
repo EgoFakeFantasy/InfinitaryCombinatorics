@@ -4014,6 +4014,32 @@ example (h : RecurrentPrefixTower k μ G E Q T V b)
 
 end TowerNonreflectionExamples
 
+section TerminalLawSplitExamples
+open PCF PcfProject
+universe w
+variable {δ μ τ : Cardinal.{w}} {k b : Point δ → Cardinal.{w}}
+  {i : Point δ} {E Q T C : Set (Point δ)}
+  {V : Point δ → PcfProject.Ideal (Point δ)} {G : Cardinal.{w} → Set (Point δ × ℕ)}
+
+example {D : Set (Iio i)} (p : FrozenTrace k G C i D) (h : CutRowData k μ G C)
+    {U : PcfProject.Ideal (Point δ)} (hU : CutLaw (cutSlice C i D) i U) (v : Point δ → ℕ) :
+    HasTrueCofinality (frame (fun j => horizontalRow k (v j) j) U) (length τ) ↔
+      HasTrueCofinality (frame (fun j => horizontalRow k (v j) i) U) (length τ) :=
+  p.transport h (PeakReadings.point_size h.aleph h.size) hU.ultra.1 (e := id)
+    (U.eventually_mono hU.sites fun _ hj => hj.1) hU.finalSeg v τ
+
+example (q : RecurrentPrefixTower k μ G E Q T V b)
+    (h : CutRowData k μ G C) (hq : Q ⊆ E) (hs : T ⊆ C)
+    (hi : ℵ₀ < Order.cof (Iio i)) (ht : ReflectsAt T i)
+    (hm : b i ∉ range (horizontalRow k 0)) :
+    ∃ U, CutLaw T i U ∧ TerminalLawPair k b G Q i V U := by
+  obtain ⟨D,_,href,hsplit⟩ := q.terminal_law_split h hq hs hi ht hm
+  obtain ⟨U,hU⟩ := prefix_cut_exists (initial_acc (one_lt_aleph0.trans hi)
+    (stationary_isCofinal href))
+  exact ⟨U,hU.enlarge inter_subset_left,hsplit _ hU⟩
+
+end TerminalLawSplitExamples
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w
