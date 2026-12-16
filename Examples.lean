@@ -6572,3 +6572,19 @@ example (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i)
 
 end PartitionEscapeExample
 end InfinitaryCombinatorics
+
+namespace InfinitaryCombinatorics.Forcing
+open Cardinal
+
+example : LaverProperty Laver.Algebra ∧ ¬ OmegaBounding Laver.Algebra :=
+  ⟨Laver.laver,Laver.not_bounding⟩
+
+example (ch : (𝔠 : Cardinal.{0}) = ℵ₁) :
+    BaireSlalomValues Laver.Algebra ℵ₁ ∧ SplittingValues Laver.Algebra ℵ₁ ∧
+    FamilyValues Laver.Algebra ℵ₁ := Laver.invariants_ch ch
+
+example {h : ℕ → ℕ} (grow : Localizer.Grows h) (ch : (𝔠 : Cardinal.{0}) = ℵ₁) :
+    ¬ LaverProperty (Localizer.Algebra h) ∧ FamilyValues (Localizer.Algebra h) ℵ₁ :=
+  ⟨Localizer.not_laver grow,(Localizer.invariants_ch grow ch).2.2⟩
+
+end InfinitaryCombinatorics.Forcing
