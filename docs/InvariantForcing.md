@@ -504,3 +504,6 @@ Laver 树经纯加细与融合给出 Laver 性质和 proper 性，泛型枝支�
 
 These Boolean calculations require `LongLimit` (injective nested stage maps with dense union, uncountable cofinality and the chain condition at that cofinality) and commuting maps from the corresponding successor algebras. For 𝔠 = |I| also assume CH, proper stages of size at most the ground continuum and regular |I| = cf(I).
 上述布尔值计算要求阶段映射单射、像递增且并稠密、共尾性不可数、极限满足相应链条件，并给出后继代数到极限的交换映射。连续统结论另需 CH、各阶段 proper 且大小不超过地模型连续统、指标大小正则且等于其共尾数。具体支撑迭代须另行验证这些条件。
+
+[Order projections](../InfinitaryCombinatorics/Forcing/ProjectedSupport.lean) give a second entry point. The [ω₂ applications](../InfinitaryCombinatorics/Forcing/AlephTwoValues.lean) derive the limit hypotheses from commuting truncations, countable support bounds and small stages under CH. They require projections onto the two-step orders and proper earlier stages for Laver or ccc earlier stages for localization.
+也可从偏序投影出发。ω₂ 应用由相容的截断映射、可数支撑界和 CH 下的小阶段推出极限条件。还需投影到两步偏序，Laver 情形要求前阶段 proper，定位情形要求前阶段 ccc。

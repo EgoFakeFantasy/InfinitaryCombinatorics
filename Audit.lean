@@ -3864,6 +3864,11 @@ private def requiredNames8 : Array Lean.Name := #[
     `InfinitaryCombinatorics.Formalizations.R0.triangleValue_ne_of_bit]
 
 private def requiredNames9 : Array Lean.Name := #[
+    `InfinitaryCombinatorics.Forcing.IsProjection.supported,
+    `InfinitaryCombinatorics.Forcing.IsProjection.factor,
+    `InfinitaryCombinatorics.Forcing.LongLimit.of_truncations,
+    `InfinitaryCombinatorics.Forcing.LongLimit.laver_two,
+    `InfinitaryCombinatorics.Forcing.LongLimit.localizer_two,
     `InfinitaryCombinatorics.Forcing.PrefixNames.relative_tail,
     `InfinitaryCombinatorics.Forcing.RelativeLaver.projection,
     `InfinitaryCombinatorics.Forcing.RelativeLaver.partition,
