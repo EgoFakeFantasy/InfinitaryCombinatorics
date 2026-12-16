@@ -1523,6 +1523,12 @@ cof([μ]^{≤θ}, ⊆)≤L。这里不将逐个小支撑的谱界误充为全体
 - [TraceCore](../InfinitaryCombinatorics/PCF/SpectralTraceCore.lean) 用同一 δ 表示整个首现批次 Fμ。δ 为奇异基数，cf δ ≤ |I| < δ ≤ μ，满足 `EventuallyGammaClosed δ (Order.succ #I) ℵ₀`，每个首现秩均有 Γ(δ,(cf δ)⁺,cf δ) 表示。[若嵌套失败](../InfinitaryCombinatorics/PCF/SpectralCoreJump.lean)，有一个原坐标由下共尾逼近的奇异 ℵ 不动点 μ，满足 |Fμ| > μ；且对每个 ξ < μ，存在 ξ < δ ≤ μ 的这样的闭核，δ 也是 ℵ 不动点，ppΓ(δ,(cf δ)⁺,cf δ) ≥ ℵ_{ord μ + ord(μ⁺)}。δ 可以等于 μ。
 - [两个独立的充分条件](../InfinitaryCombinatorics/PCF/SpectralCofinalSystem.lean)：对每个上述类型的原坐标聚点 μ，在某个尾段 ξ < δ ≤ μ 内，检验所有满足上述大小、共尾度和最终闭性要求的奇异 ℵ 不动点 δ。其一，要求此窄宽度、共尾度完备的 ppΓ 严格低于上述跳跃界；其二，对每个大于 μ 的正则极限基数 θ 只要求其低于 θ（ξ 可依赖 θ），另需前述 RemoteLevel 计数界。第二条按[首现批次反映](../InfinitaryCombinatorics/PCF/SpectralCoreSeparation.lean)得到分离。两条都只推出有条件的全谱结论，未移除所有额外假设。
 
+## 全谱嵌套：原坐标上的首次 Fréchet 秩
+
+- 对进展的正则族 `a : I → Cardinal`，[DiagonalExit](../InfinitaryCombinatorics/PCF/SpectralDiagonalExit.lean) 允许支撑 S 上每个坐标 i 使用各自的未分裂测试 Fᵢ。若每个 Fᵢ 都看到 ν，就要求某个 ρ < ν 在集合 {i ∈ S | Fᵢ 看到 ρ} 上实际出现。[FlexibleTrail](../InfinitaryCombinatorics/PCF/SpectralFlexibleTrail.lean) 对这样的支撑逐测试选择下一条降秩边，保留同一终点。
+- [FrechetOrigin a χ ν](../InfinitaryCombinatorics/PCF/SpectralFrechetOrigin.lean) 要求从**原坐标**选出严格递增且共尾于奇异 χ 的正则数列，模有限理想的真共尾数恰为正则 ν > χ。首次是对同一 ν 取最小的 χ，不是改用其他因子，也不是只在某个自由超滤下取值。[对角需求与首次表示的等价](../InfinitaryCombinatorics/PCF/SpectralFrechetFirst.lean) 使用 `RankBound {θ | Possible a θ}`，即每个正则基数下方的原谱有严格上界。
+- 在该分离假设下，若不存在同一族全谱嵌套生成元，则存在一个由原谱从下共尾逼近的奇异 ℵ 不动点 χ，满足 cf χ = ω、χ < |I|^ℵ₀，且在 χ 首次表示的**不同真秩**多于 χ 个。因此在每个这样的 χ 上，首次真秩数 ≤ χ 就足够；如果这些前沿都不低于 |I|^ℵ₀，[无需另加秩数界](../InfinitaryCombinatorics/PCF/SpectralTraceObstruction.lean)。这里未消去分离假设，也未无条件证明剩余前沿上的秩数界。
+
 ## 全谱嵌套：有限分配与共同支撑
 
 - 每个标签可在有限多个测试中免计。先把这些测试换成不分裂的生成元，再把该标签的生成元[限制](../InfinitaryCombinatorics/PCF/SpectralFiniteClipping.lean)到所有实际支撑它的指定测试内。于是各测试的[外部过载](../InfinitaryCombinatorics/PCF/SpectralTestCredits.lean)不计入这些行。[有限分配准则](../InfinitaryCombinatorics/PCF/SpectralFiniteCredits.lean)保留正则点处分离与共同轻负载清单，不要求单个测试免计的标签有限。

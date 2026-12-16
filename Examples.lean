@@ -2787,6 +2787,28 @@ example (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i)
     ∃ C, SpectralSystem a (fun x : {ν // Possible a ν} => x.val) C :=
   spectral_of_closed_cores hr hp small
 
+/-- Count first origins, not the number of possible axes realizing a rank. -/
+example {μ ν : Cardinal.{w}} (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i)
+    (sep : RankBound {θ | Possible a θ}) :
+    DemandLevel a μ ν ↔ FirstFrechetOrigin a μ ν :=
+  demandLevel_iff_first_origin hr hp sep
+
+/-- Only the countable-cofinality frontiers below the countable power
+require a separate width hypothesis. -/
+example (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i)
+    (sep : RankBound {θ | Possible a θ})
+    (width : ∀ μ ∈ FixedFrontier a, μ.ord.cof = ℵ₀ → μ < #I ^ ℵ₀ →
+      #{ν // FirstFrechetOrigin a μ ν} ≤ lift.{w+1} μ) :
+    ∃ C, SpectralSystem a (fun x : {ν // Possible a ν} => x.val) C :=
+  spectral_of_first_origins hr hp sep width
+
+/-- If there are no such frontiers, no first-origin counts are needed. -/
+example (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i)
+    (sep : RankBound {θ | Possible a θ})
+    (bound : ∀ μ ∈ FixedFrontier a, μ.ord.cof = ℵ₀ → #I ^ ℵ₀ ≤ μ) :
+    ∃ C, SpectralSystem a (fun x : {ν // Possible a ν} => x.val) C :=
+  spectral_of_countable_power hr hp sep bound
+
 end SpectralIncidenceExample
 
 section SpectralPastingExample
