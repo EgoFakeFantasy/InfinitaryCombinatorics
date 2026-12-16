@@ -5106,6 +5106,32 @@ example (t : ScheduledLift k V H F B e D z s)
 
 end SmallCoupledCutsExamples
 
+section AddressLawSpectrumExamples
+open PCF PcfProject Set Cardinal
+universe w
+variable {δ μ τ : Cardinal.{w}} {k : Point δ → Cardinal.{w}}
+  {G : Cardinal.{w} → Set (Point δ × ℕ)} {C E D : Set (Point δ)}
+  {P : Point δ → Set (PcfProject.Ideal (Point δ))}
+  {p : CutFiber P → ℕ → AddressBook δ}
+
+example (q : AddressTable k μ D p) (hD : IsClub D) (w : ClubReservoir E P)
+    (h : CutRowData k μ G C) (hd : δ.IsRegular) (m : ℕ) :
+    ReadingSet (addressValue k μ)
+      ((cutFiberIdeal P hd h.uncountable).pushforward fun x => p x m) =
+      ReadingSet (horizontalRow k (m+1)) ((pointNS hd h.uncountable).localize E) :=
+  q.source hD w h hd m
+
+example (q : AddressTable k μ D p) (hD : IsClub D) (w : ClubReservoir E P)
+    (h : CutRowData k μ G C) (hd : δ.IsRegular) (hc : ∀ ξ < μ, ∃ i, ξ < k i)
+    (m : CutFiber P → ℕ) :
+    let K₀ := cutFiberIdeal P hd h.uncountable
+    let L := K₀.pushforward fun x => p x (m x)
+    HasTrueCofinality (frame (addressValue k μ) L) (length τ) ↔
+      ∀ r ∈ hitHeights k μ K₀ m, topHeight μ r = τ :=
+  (q.mixed hD w h hd hc m τ).2
+
+end AddressLawSpectrumExamples
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w
