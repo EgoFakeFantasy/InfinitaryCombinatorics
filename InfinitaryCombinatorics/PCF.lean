@@ -713,6 +713,14 @@ import InfinitaryCombinatorics.PCF.SplitEarlierRead
 import InfinitaryCombinatorics.PCF.SplitRowReversal
 import InfinitaryCombinatorics.PCF.ProfileReversal
 import InfinitaryCombinatorics.PCF.SplitLowOrShift
+import InfinitaryCombinatorics.PCF.SlotMarginInput
+import InfinitaryCombinatorics.PCF.ReturnedCutSpine
+import InfinitaryCombinatorics.PCF.ChooseReturnSpine
+import InfinitaryCombinatorics.PCF.ReturnTrueSlots
+import InfinitaryCombinatorics.PCF.ReturnRowLength
+import InfinitaryCombinatorics.PCF.ReturnBlockClean
+import InfinitaryCombinatorics.PCF.ReturnStationaryCuts
+import InfinitaryCombinatorics.PCF.AllHighReturn
 import InfinitaryCombinatorics.PCF.MarginRecurrence
 import InfinitaryCombinatorics.PCF.MarginPairs
 import InfinitaryCombinatorics.PCF.MarginPullback

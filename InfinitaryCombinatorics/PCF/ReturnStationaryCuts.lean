@@ -1,0 +1,57 @@
+import InfinitaryCombinatorics.PCF.ReturnBlockClean
+
+/-!
+# Every late row and all sufficiently late first-block cut cofinalities
+-/
+
+namespace InfinitaryCombinatorics.PCF
+open Cardinal Set PcfProject
+universe u
+
+variable {δ μ τ ν ρ σ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
+  {i t : Point δ} {C S : Set (Point δ)} {K U : Ideal (Point δ)}
+  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a d : ℕ}
+  {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}} {L : Ideal (ULift.{u} ℕ)}
+  {V : ULift.{u} ℕ → Ideal (Point δ)}
+  {f : ℕ → Point δ} {b : ℕ → Cardinal.{u}} {m n R : ℕ}
+  {x : Point δ → ℕ → Point δ} {q : Point δ → Point δ}
+  {v : Point δ → ℕ → Point δ → Cardinal.{u}} {H : Point δ → Point δ → ℕ}
+  {h : Point δ → ℕ}
+  {M : Point δ → ℕ}
+  {g : Point δ → ℕ}
+  {P : Ideal (Point δ × ℕ)}
+  {y : ℕ → Point δ → Cardinal.{u}} {A : Point δ → ℕ}
+  {V' : Ideal (Point δ × ℕ)}
+  {Z : Point δ → ℕ → Point δ → Ordinal.{u}}
+  {D : Point δ → Cardinal.{u}} {B : Point δ → ℕ → Cardinal.{u}}
+  {R' : ℕ} {T : Set (Point δ)}
+  {s : ∀ j, Point (D j) → Section (fun l => finStep (k l) (a+n+1))}
+  {Y : Point τ → Section D}
+  {F : Point τ → Section (fun l => finStep (k l) (a+n+1))}
+  {α : Point τ} {z : Section D} {g' : Point δ → Ordinal.{u}} {r l : ℕ}
+
+/-- There is no dependence of the threshold on the choice of row,
+scales or endpoint. There is no restriction r < a+n. -/
+theorem ReturnedCutSpine.stationary_clean (w : ReturnedCutSpine k μ S T i t a R e x q B b)
+    (h : CutRowData k μ G C) (hi : Order.IsSuccLimit i)
+    (hk : K.IsUltrafilterDual) (he : ((Ideal.finiteSet ℕ).pushforward e).Le K) :
+    ∃ R', ∀ r ≥ R', ∀ n D τ, SplitRowLength k i a n e x q B K D τ →
+      ∀ (s : ∀ j, Point (D j) → Section (fun l => finStep (k l) (a+n+1)))
+        (Y : Point τ → Section D) (F : Point τ → Section (fun l => finStep (k l) (a+n+1))),
+      (∀ j ∈ range e, RowScale (innerCutLaw x j) (s j)) →
+      RowScale K Y → RowScale (K.fubini (innerCutLaw x)) F →
+      PcfProject.Stationary {α : Point τ | ∃ (g : Point δ → Ordinal.{u}) (z : Section D),
+        SplitCutReadings K (innerCutLaw x) s Y F α z g (k i) (finStep (k i) (r+1)) ∧
+        SplitBoundary K (innerCutLaw x) s z g ∧
+        ScaleCut (K.fubini (innerCutLaw x)) (flattenScale q s Y) α g ∧
+        (K.fubini (innerCutLaw x)).Eventually fun l => (g l).cof < k l} := by
+  obtain ⟨R',ho⟩ := early_flat_omission k i (K.fubini (innerCutLaw x)) a
+  refine ⟨R',?_⟩
+  intro r hr n D τ p s Y F hs hY hF
+  have hl := (finStep_lt_omegaStep (k i) (r+1)).trans (w.floor hk he p).2
+  refine PcfProject.stationary_mono ?_ (w.profiled_landing h hi he p hs hY hF
+    (finStep_regular (h.aleph i) r) (lt_finStep_succ _ _) hl)
+  rintro α ⟨_,g,z,hc,hb,hf⟩
+  exact ⟨g,z,hc,hb,hf,w.clean h.aleph hk he ho hr hs hc⟩
+
+end InfinitaryCombinatorics.PCF

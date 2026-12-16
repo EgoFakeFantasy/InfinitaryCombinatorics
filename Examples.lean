@@ -4792,6 +4792,30 @@ example (h : ReturnedMargins T B i e) (hk : K.IsUltrafilterDual)
 
 end RecurrentMarginsExamples
 
+section AllHighReturnExamples
+open PCF PcfProject Set Cardinal
+universe w
+variable {δ μ τ : Cardinal.{w}} {k : Point δ → Cardinal.{w}}
+  {i t : Point δ} {e : ℕ → Point δ} {S T : Set (Point δ)} {a n R : ℕ}
+  {x : Point δ → ℕ → Point δ} {q : Point δ → Point δ}
+  {K : PcfProject.Ideal (Point δ)} {D : Point δ → Cardinal.{w}}
+  {B : Point δ → ℕ → Cardinal.{w}} {b : ℕ → Cardinal.{w}}
+  (p : ReturnedCutSpine k μ S T i t a R e x q B b)
+  (hk : K.IsUltrafilterDual)
+  (he : ((PcfProject.Ideal.finiteSet ℕ).pushforward e).Le K)
+
+include p hk he in
+example (h : SplitRowLength k i a n e x q B K D τ) : omegaStep (k i) < τ :=
+  (p.floor hk he h).2
+
+include p hk he in
+example : ∃ ξ, omegaStep (omegaStep (k i)) < ξ ∧
+    HasTrueCofinality (frame (horizontalRow k 0) (K.fubini (innerCutLaw x))) (length ξ) := by
+  obtain ⟨ξ,hξ,_,_,ht⟩ := p.terminal hk he
+  exact ⟨ξ,hξ,ht⟩
+
+end AllHighReturnExamples
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w
