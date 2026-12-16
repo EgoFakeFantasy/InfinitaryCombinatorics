@@ -1552,6 +1552,14 @@ cof([μ]^{≤θ}, ⊆)≤L。这里不将逐个小支撑的谱界误充为全体
 
 `FiniteRowClub.fork_alternatives` 在终行结论失败下给出两种可能：实际切点律的边缘自返，或存在驻集 E、T，使每个驻子迹 S ⊆ T 都在驻集多个切点带有 `OriginalFork`。后一情形中，每个见证内部共用同一 U 和同一发散高度，且三个站点按 U 几乎处处严格递增；左右移动行都读到终值，中央行读数严格高于双 ω 阈值。逐点大小关系不是这些真共尾度的单调性证明，故这里没有排除该情形。
 
+### 共同切点的低剖面与整支撑真谱
+
+`Sh805.ProfileRectangles` 沿用 `SharedCutWitness` 的同一外梯、内梯与所属站映射。每个 `ProfileRequest` 给出晚行、晚秩、内外及扁平三个尺度和允许的切点 club。各请求可独立给定，秩可重复。`SharedCutWitness.profile_rectangle` 选出实际命中点及低剖面，并统一一个随所属站增长的预算。
+
+`SharedCutWitness.owner_spectra` 在此基础上同时选出所属站的实际读数。对延拓外梯律的真理想 J，若选择器 t 在 J 几乎处处不超过所属站预算 u，`OwnerBands.read` 才把所选读数之积的真共尾度等价到同一 J 上的 `FloorReading`；没有把任意律当成 Fubini 和。
+
+`SharedCutWitness.whole_menu` 在切点已确定后给出共同载体、保留叶及预算。对任意请求子集 M，在 κᵢ 以上，`WholeMenu.profiles` 将对应低剖面并的谱精确写成各请求的 `finStep (k i) (r m + 1)`，外加当且仅当 M 中的秩无界才出现的 Θᵢ。`WholeMenu.global_disjoint` 说明这些值都不在所保留原行菜单的谱中。这里比较的是预算内整支撑，不限见证的尾律；并非所有原行或未裁剪终行的谱分离，亦不排除 Sh:805 定理 2.7 的余下分支。
+
 ## 来源
 
 Exact 的树码大小估计、Trichotomy 的有向性论证和 Transfer 中的共尾序嵌入论证改编自上述固定版本的 CanonicalProduct、PcfGeneratorConstruction 和 PcfNoHoles。此处递归值、闭坐标、剖面、谱表示和理想归纳均使用本库的固定指标接口。

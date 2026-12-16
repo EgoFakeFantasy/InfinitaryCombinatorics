@@ -6019,3 +6019,60 @@ example (hf : FiniteRowClub k μ)
 
 end ReversalUsage
 end InfinitaryCombinatorics
+
+namespace InfinitaryCombinatorics.PCF
+section OwnerMenuUsage
+open PcfProject Set Cardinal
+universe w
+
+variable {δ μ τ : Cardinal.{w}} {k : Point δ → Cardinal.{w}}
+  {C E T X Y Z V : Set (Point δ)} {J : PcfProject.Ideal (Point δ)}
+  {G : Cardinal.{w} → Set (Point δ × ℕ)} {a R N : ℕ}
+  {i : Point δ} {e : ℕ → Point δ} {x : Point δ → ℕ → Point δ}
+  {q : Point δ → Point δ} {b c : ℕ → Cardinal.{w}}
+  {L : ℕ → Point δ → Cardinal.{w}} {z : ℕ × ℕ → Prop}
+  {r : ℕ → ℕ} {h t u : Point δ → ℕ} {g : ℕ → Point δ → Ordinal.{w}}
+  {d : ℕ → ProfileRequest k e x L c a R} {M : Set ℕ}
+  {η : ℕ → Point δ → Cardinal.{w}}
+  {F : Cardinal.{w} → Set ((Point δ × ℕ) ⊕ (Point δ × ℕ))}
+
+example (w : SharedCutWitness k G E T X Y i a R e x q L b c z)
+    (h : CutRowData k μ G C) (hi : Order.IsSuccLimit i)
+    (d : ℕ → ProfileRequest k e x L c a R) :
+    ∃ g, (∀ m, (d m).Hit i q (g m)) ∧
+      FloorProfiles k i (((Ideal.finiteSet ℕ).pushforward e).fubini (innerCutLaw x))
+        (fun m => (d m).rank) g ∧
+      ∃ Z u, ProfileRectangle k i Y Z e x q u (fun m => (d m).rank) g :=
+  w.profile_rectangle h hi d
+
+example (w : OwnerBands i d g η Z q h u)
+    (hw : SharedCutWitness k G E T X Y i a R e x q L b c z)
+    (v : ProfileRectangle k i Y Z e x q h (fun m => (d m).rank) g)
+    (hj : J.IsProper) (he : ((Ideal.finiteSet ℕ).pushforward e).Le J)
+    (ht : J.Eventually fun j => t j ≤ u j) :
+    HasTrueCofinality (frame (fun j => η (t j) j) J) (length τ) ↔
+      FloorReading (k i) J (fun j => (d (t j)).rank) τ :=
+  w.read hw v hj he ht
+
+example (w : SharedCutWitness k G E T X Y i a R e x q L b c z)
+    (h₀ : CutRowData k μ G C) (hi : Order.IsSuccLimit i)
+    (d : ℕ → ProfileRequest k e x L c a R) :
+    ∃ g Z H η u V t F N, (∀ m, (d m).Hit i q (g m)) ∧
+      ProfileRectangle k i Y Z e x q H (fun m => (d m).rank) g ∧
+      OwnerBands i d g η Z q H u ∧
+      WholeMenu k i a g (fun m => (d m).rank) e x q Y Z u V t F N :=
+  w.whole_menu h₀ hi d
+
+example (w : WholeMenu k i a g r e x q Y Z u V t F N) (M : Set ℕ) (hχ : k i < τ) :
+    OnSupport (menuData k g) (menuSupport (menuPacket V q t) M) τ ↔
+      (∃ m ∈ M, τ = finStep (k i) (r m+1)) ∨
+      (τ = Order.succ (omegaStep (k i)) ∧ ∀ n, ∃ m ∈ M, n < r m) :=
+  w.profiles M hχ
+
+example (w : WholeMenu k i a g r e x q Y Z u V t F N)
+    (hχ : k i < τ) (ht : OnSupport (menuData k g) (menuSupport (menuPacket V q t) M) τ) :
+    ¬OnSupport (menuData k g) (menuOriginals V q t a) τ :=
+  w.global_disjoint hχ ht
+
+end OwnerMenuUsage
+end InfinitaryCombinatorics.PCF
