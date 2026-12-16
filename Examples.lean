@@ -4069,6 +4069,36 @@ example (q : RecurrentPrefixTower k μ G E Q T V b)
 
 end StationaryGapLawsExamples
 
+section RawFamilyEscapeExamples
+open PCF PcfProject Set
+universe w
+variable {δ μ : Cardinal.{w}} {k b : Point δ → Cardinal.{w}}
+  {i j : Point δ} {E Q T S C X : Set (Point δ)} {g : Point δ → Point δ}
+  {V : Point δ → PcfProject.Ideal (Point δ)} {G : Cardinal.{w} → Set (Point δ × ℕ)}
+  {U : PcfProject.Ideal (Point δ)} {n d : ℕ} {D : Set (Iio i)}
+
+example (p : RawCutStripe k G i X d)
+    (q : RecurrentPrefixTower k μ G E Q T V b) (h : CutRowData k μ G C)
+    (f : FrozenTrace k G C i D) (hX : X ⊆ E) (hj : j ∈ cutSlice C i D) (ht : j ∈ T)
+    (hU : CutLaw X j U) :
+    ∃ ν, horizontalRow k 0 j < ν ∧ ν ≤ b j ∧
+      HasTrueCofinality (frame (horizontalRow k 0) U) (length ν) := by
+  obtain ⟨ν,_,hl,hu,hv⟩ := p.select q h f hX (Or.inr hj) ht hU
+    (v := fun _ => 0) (fun _ _ => Or.inl rfl)
+  exact ⟨ν,hl,hu,hv⟩
+
+example (p : RawCutStripe k G i X d)
+    (q : RecurrentPrefixTower k μ G E Q T V b) (h : CutRowData k μ G C)
+    (f : FrozenTrace k G C i D) (hX : X ⊆ E) (hc : X ⊆ C)
+    (a : GapAddresses k b T S g) (hs : j ∈ S) (hj : j ∈ cutSlice C i D)
+    (hU : CutLaw X j U) (hd : d ≤ n) (hn : 0 < n) :
+    ∃ t, j < t ∧ omegaStep (k j) ≤ k t ∧
+      HasTrueCofinality (frame (pairedRow k (fun _ => n)) U) (length (finStep (k t) (n+1))) := by
+  obtain ⟨t,hj',hm,_,_,_,hv⟩ := p.gap_row q h f hX hc a hs hj hU hd hn
+  exact ⟨t,hj',hm,hv⟩
+
+end RawFamilyEscapeExamples
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w
