@@ -4173,6 +4173,21 @@ example (hd : δ.IsRegular) (hu : ℵ₀ < δ) (hk : ∀ j, δ < k j)
   stationary_countable_square hd hu hk hg hc hC hs
 end TerminalSquareSurvivalExamples
 
+section CountableTerminalCertificatesExamples
+open PCF PcfProject Set Cardinal
+universe w
+variable {δ μ τ : Cardinal.{w}} {k : Point δ → Cardinal.{w}}
+    {C : Set (Point δ)} {i : Point δ}
+example (h : TerminalSquareCertificate k C i τ) :
+    AtTail (horizontalRow k 0) C i τ ∧ τ ≤ pseudopower (k i) :=
+  ⟨h.atTail,h.2.2.1⟩
+
+example (h : SquareCompanion k μ C i τ) :
+    τ ∉ range (horizontalRow k 0) ∧ τ < pseudopower (k i) := by
+  obtain ⟨_,hm,_,_,_,_,p⟩ := h
+  exact ⟨hm,p.higher.trans_le (p.width 0).2⟩
+end CountableTerminalCertificatesExamples
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w

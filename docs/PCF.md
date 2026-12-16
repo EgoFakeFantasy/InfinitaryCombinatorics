@@ -2011,6 +2011,12 @@ TowerAddresses.spectrum 和 bounded 表明：任取此 S 的子集，在其原�
 
 `FiniteRowClub.countable_square_alternative`：若原结论失败，在任意给定 club 内有一个满足原正有限行要求的 club C。在可数共尾度的驻集多个站上，或有真实高读数，或有实际非法读数且所有原终行尾律都不超过上述高度。第一支不保证非法；第二支不保证高。这不是原定理的无条件证明。
 
+### 可数共尾度：原梯与普通 pp 的同站证书
+
+`CutLaw.square_representations` 对同一尾律上预指定的可数批变高产品同时取一条原 Fréchet 梯。ω² 界内的真读数全部精确保留；更高者仍严格超界且不超过原读数。在本站有严格因子间隙时，每项都给出以 cf(κᵢ) 为宽的实际 `Represented`，而非宽至整个初段。适用的高终值和非法终值自行强制该间隙。
+
+`FiniteRowClub.countable_terminal_certificates`（Sh:805 定理 2.7 障碍）：原失败时在任意给定 club 内取一个满足有限行要求的 C。或驻集多可数共尾度的站上有 ω² 界以上的真实终行梯，因而普通 pp 严格超界；或驻集多这样的站有一对原梯，第一条真读到非法 τ，第二条同时把终行和所有充分晚的正有限行读得严格高于 τ，且各行不超过第二条的终值。两梯同站但非同律；第一种情形高值可以合法，尚未排除任一情形。
+
 ## 尾序尺度
 
 [ScalePoints](../InfinitaryCombinatorics/PCF/ScalePoints.lean) 在同一 universe 内分开尺度长度 X、坐标 I 和正规基数族 a。这里的比较是最终逐点严格小于。尺度要求每个截面都被某项最终严格支配。通常取 I 为奇异基数 κ 的共尾度，X 为 κ⁺。定理逐一列出对这些参数用到的条件。
