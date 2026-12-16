@@ -1,4 +1,4 @@
-ℹ [3651/4286] Replayed Formalizations.A1.Check
+ℹ [3673/4324] Replayed Formalizations.A1.Check
 info: Formalizations/A1/Check.lean:91:0: 'InfinitaryCombinatorics.Formalizations.A1.cantorPair_closedForm' depends on axioms: [propext, Quot.sound]
 info: Formalizations/A1/Check.lean:92:0: 'InfinitaryCombinatorics.Formalizations.A1.countable_convex_partition' depends on axioms: [propext,
  Classical.choice,
@@ -19,13 +19,11 @@ info: Formalizations/A1/Check.lean:97:0: 'InfinitaryCombinatorics.Formalizations
 info: Formalizations/A1/Check.lean:98:0: 'InfinitaryCombinatorics.Formalizations.A1.KA_implies_KAomegaOne' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-✔ [4351/4360] Built InfinitaryCombinatorics.PCF.CutNormalizer (2.1s)
-✔ [4352/4360] Built InfinitaryCombinatorics.PCF.CutReps (1.5s)
-✔ [4353/4360] Built InfinitaryCombinatorics.PCF.NormalizedSweep (1.7s)
-✔ [4354/4360] Built InfinitaryCombinatorics.PCF.NormalizedAssembly (1.8s)
-✔ [4355/4360] Built InfinitaryCombinatorics.PCF.OwnerThreshold (2.0s)
-✔ [4356/4360] Built InfinitaryCombinatorics.PCF.ClipReadout (1.8s)
-✔ [4357/4360] Built InfinitaryCombinatorics.PCF.AllSlotReaders (1.6s)
-✔ [4358/4360] Built InfinitaryCombinatorics.PCF (1.5s)
-✔ [4359/4360] Built InfinitaryCombinatorics (2.2s)
-Build completed successfully (4360 jobs).
+✔ [4358/4365] Built InfinitaryCombinatorics.PCF.MixedCutTests (1.8s)
+✔ [4359/4365] Built InfinitaryCombinatorics.PCF.MixedCappedTcf (1.4s)
+✔ [4360/4365] Built InfinitaryCombinatorics.PCF.RaisedCutTable (1.8s)
+✔ [4361/4365] Built InfinitaryCombinatorics.PCF.MixedCutSweep (1.6s)
+✔ [4362/4365] Built InfinitaryCombinatorics.PCF.MixedLowCuts (1.4s)
+✔ [4363/4365] Built InfinitaryCombinatorics.PCF (1.3s)
+✔ [4364/4365] Built InfinitaryCombinatorics (2.9s)
+Build completed successfully (4365 jobs).
