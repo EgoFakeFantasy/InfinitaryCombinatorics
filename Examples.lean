@@ -4393,6 +4393,25 @@ example (w : SimultaneousFirstBlock k μ S i t a R e c b)
 
 end FirstBlockTransferExamples
 
+section LowCutTransferExamples
+open PCF PcfProject Set Cardinal
+universe w
+variable {δ : Cardinal.{w}} {k : Point δ → Cardinal.{w}}
+  {i : Point δ} {K : PcfProject.Ideal (Point δ)}
+  {e : ℕ → Point δ} {v : ℕ → Point δ → Cardinal.{w}} {H : Point δ → ℕ}
+
+example (p : LowCutSweep k i e v H) :
+    HasTrueCofinality (frame (fun j => v (H j) j) ((PcfProject.Ideal.finiteSet ℕ).pushforward e))
+      (length (horizontalRow k 0 i)) := p.on_ladder
+
+example (p : LowCutSweep k i e v H)
+    (hj : K.IsProper) (he : ((PcfProject.Ideal.finiteSet ℕ).pushforward e).Le K)
+    (g : Point δ → ℕ) (hg : HeightDiverges K g) (hl : K.Eventually fun j => g j ≤ H j) :
+    HasTrueCofinality (frame (fun j => v (g j) j) K) (length (horizontalRow k 0 i)) :=
+  (p.2 K hj he g hg hl).2
+
+end LowCutTransferExamples
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w
