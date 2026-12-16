@@ -20,3 +20,13 @@ example {Ω X Y I J : Type} [MeasurableSpace Ω] (μ : Measure Ω)
     ¬ YesMetaZFC.SetTheory.Definitional.Project.Formula.satisfies
       (U.env (coverArgs fun j i => event (w j) (R (f i)))) cover :=
   ⟨U.models_zfc, U.random_not_satisfies_cover μ hf small hw⟩
+
+open Forcing Forcing.Boolean MeasureTheory in
+example {Ω : Type} [MeasurableSpace Ω] (μ : Measure Ω)
+    [IsFiniteMeasure μ] [NeZero μ]
+    {v : ℕ → ℕ → Completion (Forcing.Random.Poset μ)} (hv : PartitionName v) :
+    ∃ g : ℕ → ℕ, ∀ U : Point (Completion (Forcing.Random.Poset μ)),
+      U.model.Models YesMetaZFC.SetTheory.ZFC ∧
+      YesMetaZFC.SetTheory.Definitional.Project.Formula.satisfies
+        (U.env (Eventually.params v (checkName _ g))) Eventually.formula :=
+  random_ground_bound μ hv
