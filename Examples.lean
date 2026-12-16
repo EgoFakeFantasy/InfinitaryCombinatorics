@@ -4657,6 +4657,37 @@ example (z : OrderedCutAssembly k S i R e x Z H q s F) (h : CutRowData k μ G C)
 
 end OrderedLowCutsExamples
 
+section OrderedIntervalScaleExamples
+open PCF PcfProject Set Cardinal
+universe w
+
+example {I : Type w} {J : PcfProject.Ideal I} {A : I → Cardinal.{w}} {τ : Cardinal.{w}}
+    {F : Section A} {g : I → Ordinal.{w}} (hj : J.IsProper)
+    (hr : ∀ i, (g i).cof.IsRegular)
+    (hw : J.Eventually fun i => sectionOrd F i < g i ∧ g i < (A i).ord) :
+    IntervalScale J F g τ ↔
+      HasTrueCofinality (frame (fun i => (g i).cof) J) (length τ) :=
+  intervalScale_iff hj hr hw
+
+example {δ μ τ : Cardinal.{w}} {k : Point δ → Cardinal.{w}}
+    {i : Point δ} {e : ℕ → Point δ} {S C : Set (Point δ)} {R n : ℕ}
+    {G : Cardinal.{w} → Set (Point δ × ℕ)}
+    {x : Point δ → ℕ → Point δ} {q : Point δ → Point δ}
+    {Z : Point δ → ℕ → Point δ → Ordinal.{w}} {H : Point δ → Point δ → ℕ}
+    {K : PcfProject.Ideal (Point δ)} {P : PcfProject.Ideal (Point δ × ℕ)}
+    {D : Point δ → Cardinal.{w}}
+    {s : ∀ j, Point (D j) → Section (fun l => finStep (k l) (n+1))}
+    {F : Section (fun l => finStep (k l) (n+1))}
+    (z : OrderedCutAssembly k S i R e x Z H q s F) (h : CutRowData k μ G C)
+    (hk : K.IsProper) (he : ((PcfProject.Ideal.finiteSet ℕ).pushforward e).Le K)
+    (hp : P.IsProper) (hl : (K.fubini (innerCutLaw x)).Le (P.pushforward Prod.fst)) :
+    HasTrueCofinality (frame (fun p => widthAssigned k R (pairOwner q p)) P) (length τ) ↔
+      IntervalScale (A := fun p : Point δ × ℕ => finStep (k p.1) (n+1)) P
+        (fun p => F p.1) (jointCutOrdinal Z H q) τ :=
+  z.interval_iff h hk he hp hl
+
+end OrderedIntervalScaleExamples
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w
