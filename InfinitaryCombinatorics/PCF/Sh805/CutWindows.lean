@@ -62,7 +62,7 @@ theorem aboveFiniteBand.eventually_iff (hr : ∀ x, (a x).IsRegular) (hp : ∀ x
     intro hm
     have he := ih (((finStep_strictMono _) (Nat.lt_succ_self m)).trans hm)
     have hn : U.Eventually fun i => i ∉ B (finStep χ (m+1)) :=
-      (hu.eventually_or_eventually_not (B (finStep χ (m+1)))).resolve_left
+      (hu.eventually_or_eventually_not (· ∈ B (finStep χ (m+1)))).resolve_left
         fun h => hm.not_ge (hB.tcf_le_of_mem hu ht h)
     apply U.eventually_mono (U.eventually_and he hn)
     intro i hi n h
