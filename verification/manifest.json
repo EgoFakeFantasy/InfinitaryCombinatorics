@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-12-16T01:21:07.8674865Z",
+  "checked_at_utc": "2026-12-16T01:37:17.8620357Z",
   "lean_toolchain": "leanprover/lean4:v4.30.0",
   "mathlib_revision": "c5ea00351c28e24afc9f0f84379aa41082b1188f",
   "build": "passed",
@@ -7,9 +7,9 @@
   "unfolded_R0_statements": "passed",
   "formalization_statements": "passed",
   "axiom_audit": "passed",
-  "declarations": 13915,
-  "theorem_constants": 9874,
-  "library_modules": 1442,
+  "declarations": 13948,
+  "theorem_constants": 9894,
+  "library_modules": 1451,
   "permitted_axioms": [
     "propext",
     "Classical.choice",
@@ -19,11 +19,11 @@
   "whitespace_scan": "passed",
   "module_coverage": "passed",
   "base_import_isolation": "passed",
-  "base_modules": 1363,
+  "base_modules": 1372,
   "R0_snapshot_hashes": "unchanged",
   "source_hashes": [
     {
-      "sha256": "e02833776fd3e69cd44bdde46f84557c5933c6a8b295d7e20f658ff4c7ccd0ef",
+      "sha256": "3ac576977354b9bd9479112042e30a42c7ace4488aa3de5cd82edeb38f2fee95",
       "path": "Audit.lean"
     },
     {
@@ -31,7 +31,7 @@
       "path": "CheckFormalizations.lean"
     },
     {
-      "sha256": "bb845c946ba800158fe049b1d64300ba56519710f9d7d71bc914c3053636044b",
+      "sha256": "abb3636415e95163ffb6502a12ecc0fba71aefcd29dc8e93578c434781269f0d",
       "path": "Examples.lean"
     },
     {
@@ -2639,7 +2639,7 @@
       "path": "InfinitaryCombinatorics/Partitions/Sparse.lean"
     },
     {
-      "sha256": "119ebd0f682f7b4baa49ff7fa9d9ac5bfce4d9f1c862c101e63235a683e91050",
+      "sha256": "8a163c75e2efc79f25eba87b3cb126ec1cd44654c8dab334b01212a568fb88da",
       "path": "InfinitaryCombinatorics/PCF.lean"
     },
     {
@@ -3005,6 +3005,10 @@
     {
       "sha256": "c7a489cb905954256266bb1f54e4b236a426947f960978d172fb58b6d8d88068",
       "path": "InfinitaryCombinatorics/PCF/CutPseudopowers.lean"
+    },
+    {
+      "sha256": "b0d6f3b41a6fc8f0d2b897d1b3e1843e945fbcff6f8e682781c3f1b664783185",
+      "path": "InfinitaryCombinatorics/PCF/CutRowFiniteTest.lean"
     },
     {
       "sha256": "f115502dcddf3c269c84e594470b03afed5c7610b30e755976b77d5576a1d17f",
@@ -4525,6 +4529,38 @@
     {
       "sha256": "f3d96620133b9069183fa81d6fc6f01bd20dac0d78be82964230a0c9cefcff8d",
       "path": "InfinitaryCombinatorics/PCF/RankedLinks.lean"
+    },
+    {
+      "sha256": "25cb8aa82dbea87ff4fcd74c759d396ff4a9663fb5e876aaeffc644e3d67e0f3",
+      "path": "InfinitaryCombinatorics/PCF/RawArrayFloor.lean"
+    },
+    {
+      "sha256": "4ac011f8704720619dad1153ff0be8ac0f3480676eb55e7056e22815432a8196",
+      "path": "InfinitaryCombinatorics/PCF/RawCutAccumulation.lean"
+    },
+    {
+      "sha256": "107a9a5555664d1c0bb09cde34bd4272e20478d6cc2d2e68179442cdeb66d7cb",
+      "path": "InfinitaryCombinatorics/PCF/RawCutBounds.lean"
+    },
+    {
+      "sha256": "f0616c0e318e3956f42a9428e0b2660fdd8ae808d2caa7287e23e18363990efe",
+      "path": "InfinitaryCombinatorics/PCF/RawCutLaw.lean"
+    },
+    {
+      "sha256": "4448d04c5007e34ae90213ec341a613110fd9469560b441678699c048e49b9c4",
+      "path": "InfinitaryCombinatorics/PCF/RawCutSource.lean"
+    },
+    {
+      "sha256": "6399f5579fa7a3143d86f4813416991838e30d9eccbd66653ff5409504394cd3",
+      "path": "InfinitaryCombinatorics/PCF/RawCutStripe.lean"
+    },
+    {
+      "sha256": "3ece8a22a6c52017edb9d05908f2014fca996ba9ef313079e044a5da9610cde2",
+      "path": "InfinitaryCombinatorics/PCF/RawFamilyEscape.lean"
+    },
+    {
+      "sha256": "ca97aff362580b761a35e5cb403be616444864083c890cc9de0f4ccb458e9df0",
+      "path": "InfinitaryCombinatorics/PCF/RawGapRows.lean"
     },
     {
       "sha256": "cceb94019e8a055a1786cddcbfa39533983aea894c688465644d357d6598faaa",
