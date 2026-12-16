@@ -4844,6 +4844,32 @@ example (hr : R' ≤ r) :
 
 end CommonFrechetReturnExamples
 
+section OrderedAnchorExamples
+open PCF PcfProject Set Cardinal
+universe w
+variable {δ μ ν τ : Cardinal.{w}} {k : Point δ → Cardinal.{w}}
+  {C E : Set (Point δ)} {d n : ℕ}
+  {G : Cardinal.{w} → Set (Point δ × ℕ)}
+  {J U : PcfProject.Ideal (Point δ)} {q y : Point δ → Point δ}
+  {V : Point δ → PcfProject.Ideal (Point δ)}
+  (p : OrderedGap k μ G C E d y q V) (hj : J.IsProper) (he : J.Eventually E)
+  (hu : U.IsProper) (hl : (J.fubini V).Le U)
+  (ha : ∀ j, ℵ₀ ≤ k j) (hp : ∀ j, #(Point δ) < k j)
+  (hw : ∀ i, pseudopower (omegaStep (k i)) = Order.succ (omegaStep (k i)))
+  (hG : JechSystem (rowArray k) G)
+
+include p hj he hl in
+example : U = (U.pushforward q).fubini V :=
+  (p.refine hj he hl).2
+
+include p hj he hu hl ha hp hw hG in
+example (hn : HasTrueCofinality (frame (horizontalRow k n) J) (length ν))
+    (ht : HasTrueCofinality (frame (horizontalRow k n) U) (length τ)) :
+    min ν μ ≤ τ :=
+  (p.ordered (r := fun _ => n) ha hp hw hG hj he hu hl hn).2.1 τ ht
+
+end OrderedAnchorExamples
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w

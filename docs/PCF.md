@@ -2181,6 +2181,11 @@ TowerAddresses.spectrum 和 bounded 表明：任取此 S 的子集，在其原�
 `FiniteRowClub.stationary_locked` 保留回返梯 e 与原内梯 x，在 e 内取严格增子梯 f。对全部水平行（0 为终行，其余为正有限行），同时固定两组真余终度：直接在 f 上的 d、在 f 的 Fréchet 律与各 xⱼ 的 Fréchet 律合成的 W 上的 c。先用 `simultaneous_frechet_minima` 同步所有原行与内长度，再通过实际分裂映射还原 W。没有假设较低谱可数，没有互换乘积。c₀ 严格超过 κᵢ^{+(ω+ω)}，所有晚正行 c_{a+n+1} 严格超过 κᵢ^{+ω}。d 与 c 不混同。
 `FullReturnProducts.extension` 让任一延 W 的真理想（proper ideal） U 在原行读 c、在实际地址推前读 d；不要求 U 自身可分解。`LockedReadings.low` 对这些 U 的任一原正行实尺度上的真实切点给出低余终度界。`ReturnedCutSpine.locked_length`、`.locked_landing` 进一步对任一延 f 的 proper 外理想（包括 Fréchet 本身）及任意三套实尺度给出共同着陆和读数。门槛 R′ 在驻集多站上统一，先于站、行、延拓及尺度选择。子梯通过重选真值实现，不许要求它是预指定超滤的大集。尚未由原假设排除此驻集，未证无条件 2.7。
 
+### Sh:805 2.7：同一生成元族下的向右区间与原投影比较
+
+`FiniteRowClub.stationary_gap_relay` 在任意给定驻集 S 及原行表的任意完整 Jech 生成元族 G 上选 C⊆S 及驻集 E⊆C。每个 j∈E 的右邻 yⱼ 决定开区间 (j,yⱼ)；区间内由 C 支撑的真实尾超滤 Vⱼ 同时向 j 反射所有 μ 以下生成元的各正有限行测试，终行用原逐点 pp 和闭性。区间互不交，原地址投影 q 固定。取任意集中于 E 的外真理想 J，`SplitLaw.ultra_refinement` 给其合成理想的任一延伸 U 的精确分解 U=(q∗U)⊗V。这里只因内层都是真超滤才有分解，不能套给旧的双 Fréchet 律。
+`OrderedGap.pointwise` 中原行高度 r、被测生成元标签都可依赖 j；0 是终行。若所选行在 J 上真读 ν，则 `OrderedGap.ordered` 给任意 proper 延伸 U 在投影上同读 ν，且新站仍用 r(qℓ) 的任一真值 τ≥min(ν,μ)。若 ν≤μ，同读 ν 等价于新站命中 Gν 这一项，所有低标签均已排除。不覆盖在同一右区间中任意发散的高度，也没有给旧的任意双梯反向不等式或证明无条件 2.7。
+
 ## 尾序尺度
 
 [ScalePoints](../InfinitaryCombinatorics/PCF/ScalePoints.lean) 在同一 universe 内分开尺度长度 X、坐标 I 和正规基数族 a。这里的比较是最终逐点严格小于。尺度要求每个截面都被某项最终严格支配。通常取 I 为奇异基数 κ 的共尾度，X 为 κ⁺。定理逐一列出对这些参数用到的条件。
