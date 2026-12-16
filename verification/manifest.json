@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-12-16T07:29:42.2260840Z",
+  "checked_at_utc": "2026-12-16T07:48:21.2078836Z",
   "lean_toolchain": "leanprover/lean4:v4.30.0",
   "mathlib_revision": "c5ea00351c28e24afc9f0f84379aa41082b1188f",
   "build": "passed",
@@ -7,9 +7,9 @@
   "unfolded_R0_statements": "passed",
   "formalization_statements": "passed",
   "axiom_audit": "passed",
-  "declarations": 14989,
-  "theorem_constants": 10602,
-  "library_modules": 1709,
+  "declarations": 15016,
+  "theorem_constants": 10623,
+  "library_modules": 1716,
   "permitted_axioms": [
     "propext",
     "Classical.choice",
@@ -19,11 +19,11 @@
   "whitespace_scan": "passed",
   "module_coverage": "passed",
   "base_import_isolation": "passed",
-  "base_modules": 1630,
+  "base_modules": 1637,
   "R0_snapshot_hashes": "unchanged",
   "source_hashes": [
     {
-      "sha256": "b65ce6dcbaa8eae581926f29054cd8026b5a56ca19f303f53f21eb714d0dc79b",
+      "sha256": "567aab19d58bb587b21ed242156a96efb398d27c0bacecf03d7baef59cbbdaef",
       "path": "Audit.lean"
     },
     {
@@ -31,7 +31,7 @@
       "path": "CheckFormalizations.lean"
     },
     {
-      "sha256": "46d750db6e2a5ec83655673887f8113d7c8440596b3f212087606ab930094e84",
+      "sha256": "094275b9a17f4b7dd3d00493d7fb2f5e880fecbdd44b87d0463a60322dc384d6",
       "path": "Examples.lean"
     },
     {
@@ -2639,7 +2639,7 @@
       "path": "InfinitaryCombinatorics/Partitions/Sparse.lean"
     },
     {
-      "sha256": "351967698f2332abddcd935cb2511132edcff3f8fb6e2ec48b84def6b3eb5a99",
+      "sha256": "8206851aad92408cc7e10caf3aae7bdbce0a35b15ccd1292cc5ec7707a191e98",
       "path": "InfinitaryCombinatorics/PCF.lean"
     },
     {
@@ -3723,12 +3723,20 @@
       "path": "InfinitaryCombinatorics/PCF/GapCutTests.lean"
     },
     {
+      "sha256": "a1d4245f8af17ada471d61c01db1143e79a9162f03c6f74642186620ea9957a0",
+      "path": "InfinitaryCombinatorics/PCF/GapGeneratorOrder.lean"
+    },
+    {
       "sha256": "da62aaeb58f784c89062d295c7e803f658987f032b316f79df18c771976e8c31",
       "path": "InfinitaryCombinatorics/PCF/GapMeshReadings.lean"
     },
     {
       "sha256": "2e5fd6e7309efbf8f6ddc09e2544557ae52ff16d0b890639a673a3d2472e2f6a",
       "path": "InfinitaryCombinatorics/PCF/GapMeshTransfer.lean"
+    },
+    {
+      "sha256": "12d63b5aee75719ca441ea66fead83eb8097df5b0e4a9528ef3a6cb9724eab45",
+      "path": "InfinitaryCombinatorics/PCF/GapOwnerTransfer.lean"
     },
     {
       "sha256": "9e8e5b4c16abecf3ef0284e0134e6ea214c5cfebe6ce75bdef336936dc89cfad",
@@ -4603,6 +4611,10 @@
       "path": "InfinitaryCombinatorics/PCF/OrbitGraphLabels.lean"
     },
     {
+      "sha256": "5e1dbbe45643028017faeb7b2fa5044fbf2ab6cf45112ab706849531368bcefc",
+      "path": "InfinitaryCombinatorics/PCF/OrderedAnchor.lean"
+    },
+    {
       "sha256": "b9506742133e9580495787ab25cb9ac25704313d74055b7dae891230bc74dbb1",
       "path": "InfinitaryCombinatorics/PCF/OrderedCutAssembly.lean"
     },
@@ -4617,6 +4629,10 @@
     {
       "sha256": "4fd587d6cb696499d051dc50603e9289ee373b13d86f855fe8dc5b65bd09d1e1",
       "path": "InfinitaryCombinatorics/PCF/OrderedCutSpine.lean"
+    },
+    {
+      "sha256": "3132d5d3657a6e04164957e4225dd3f522a9fe68712c481fb44b053cb581cfd1",
+      "path": "InfinitaryCombinatorics/PCF/OrderedGapLaw.lean"
     },
     {
       "sha256": "3ab52fe273b508e8277dafccce9926aeb9fb303d9e41f821becc7fafaec005e8",
@@ -4669,6 +4685,10 @@
     {
       "sha256": "df0520714461f2d035569bbc8c54a922dcfa959ebc4f9d492da746196abfeed0",
       "path": "InfinitaryCombinatorics/PCF/OwnerColour.lean"
+    },
+    {
+      "sha256": "2cb602074c19ff49bff6e42e8f9238e3961ba0d8c4746cee924efa472a42ab85",
+      "path": "InfinitaryCombinatorics/PCF/OwnerHeightRead.lean"
     },
     {
       "sha256": "fed160326d6c7fca8a075c9d83ba8ff38ff3e8d7fcbe471179b7959e556a50a1",
@@ -5823,6 +5843,10 @@
       "path": "InfinitaryCombinatorics/PCF/SplitOuterCut.lean"
     },
     {
+      "sha256": "5c439b30eff313ebef3c3087d3452d760c99af361171a06132aca1318682672f",
+      "path": "InfinitaryCombinatorics/PCF/SplitOwnerExtension.lean"
+    },
+    {
       "sha256": "256e7cb11812a88df9ca121a1ae2df6d0e40f927684203500ddb5ff537407bf6",
       "path": "InfinitaryCombinatorics/PCF/SplitProfileLaws.lean"
     },
@@ -6057,6 +6081,10 @@
     {
       "sha256": "dd95309071e854b3983098bbfc190e703c406c30690f99e668f48157db21999c",
       "path": "InfinitaryCombinatorics/PCF/StrictHeightRefinement.lean"
+    },
+    {
+      "sha256": "d2a6f8be41980f05bf4fc61f05e747550366ecbbd0eda636746e0fe45e6348e9",
+      "path": "InfinitaryCombinatorics/PCF/StrictOwnerGaps.lean"
     },
     {
       "sha256": "c2844eeaa82d6d85b010a502780dce437198c608194da5226b9f80bdd426721a",
