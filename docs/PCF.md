@@ -1524,6 +1524,12 @@ cof([μ]^{≤θ}, ⊆)≤L。这里不将逐个小支撑的谱界误充为全体
 - `Sh805.RowAnchors` 把各正有限行的生成元测试传到同一个较早站点。`Sh805.LateRows` 的 `FiniteRowClub.stationary_full_rows` 证明：若终行的 club 结论失败，则给定任意驻集 C，存在统一的 a；对驻集多个 C 的极限点 i，存在一个 `CutLaw C i U`。同一 U 的终行真共尾度 τ 大于 Ωᵢ^(+ω)，且对每个 n ≥ a，第 n+1 行的真共尾度 ν 都满足 Ωᵢ^(+(n+1)) ≤ ν ≤ τ。U 和 τ 可依赖 i，ν 也可依赖 n。
 - `FiniteRowClub.omega_of_recurrent_short_rows` 给出充分条件：若某驻集 C 和某 club D 上，对 C 在 D 中的每个极限点、每个这样的 U，有任意晚的有限行严格低于相应下界，则得到终行结论。**这里没有无条件排除上述共同上跳。**
 
+### 可数共尾切点与驻集子迹
+
+`Sh805.CountableRows` 把上述必要障碍下推到可数共尾切点。反射时取局部 club 与共尾条带的极限点相交，不假设一列驻集的交仍驻。这里的 `TracePlateau.countable_full_rows` 保留了同一个切点上所有晚行共用的尾超滤子，但不要求它就是较高切点的原超滤子。
+
+`Sh805.Reservoirs` 的 `FiniteRowClub.reservoir` 给出更强的重用方式：若终行结论失败，则每个给定驻集 S 都包含一个驻子集 E，存在**同一**阈值 a，使对任意驻子集 T ⊆ E，驻集多个可数共尾切点 i 上有一个 `HighContact k E a i` 中的真尾律 U，且 T 在 U 中为大。不同 T 所得的驻集、U、上跳值均可不同。该结论未排除上跳。
+
 ## 来源
 
 Exact 的树码大小估计、Trichotomy 的有向性论证和 Transfer 中的共尾序嵌入论证改编自上述固定版本的 CanonicalProduct、PcfGeneratorConstruction 和 PcfNoHoles。此处递归值、闭坐标、剖面、谱表示和理想归纳均使用本库的固定指标接口。
