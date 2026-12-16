@@ -5078,6 +5078,34 @@ example (w₀ : MovingTriangle k G E a V L)
 
 end MovingTriangleSupplyExamples
 
+section SmallCoupledCutsExamples
+open PCF PcfProject Set Cardinal
+universe w
+variable {δ μ τ : Cardinal.{w}} {k : Point δ → Cardinal.{w}}
+  {G : Cardinal.{w} → Set (Point δ × ℕ)} {C E : Set (Point δ)}
+  {V : PcfProject.Ideal (Point δ)} {a d : ℕ} {J Y : Type w} {D : PcfProject.Ideal Y}
+  {H : J → Point δ → ℕ} {F B : J → Set (Point δ)}
+  {z : J → Y → Cardinal.{w}} {s : ℕ → Y → Cardinal.{w}}
+  {e : Y → CutFiber (HighContact k E a)}
+
+example (t : ScheduledLift k V H F B e D z s) (m : ℕ) :
+    HasTrueCofinality (frame (s m) D) (length τ) ↔
+      HasTrueCofinality (frame (horizontalRow k m) V) (length τ) :=
+  (t.fixed m).score τ
+
+example (t : ScheduledLift k V H F B e D z s) (y : Y) (m : ℕ) (hm : a ≤ m) :
+    finStep (omegaStep (k (e y).site)) (m+1) ≤ s (m+1) y ∧ s (m+1) y ≤ s 0 y :=
+  (t.high y).2.2.2 m hm
+
+example (t : ScheduledLift k V H F B e D z s)
+    (h : CutRowData k μ G C) (m : Y → ℕ)
+    (ht : HasTrueCofinality (frame (fun y => s (m y) y) D) (length τ)) :
+    HasTrueCofinality (frame (rowArray k)
+      (D.fubini fun y => (e y).law.pushforward (fun j => (j,m y)))) (length τ) :=
+  (t.reselect h m).mp ht
+
+end SmallCoupledCutsExamples
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w
