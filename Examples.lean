@@ -5221,6 +5221,40 @@ example (v : ReversalPacket k G E T W s i U m r f B z)
 
 end ReversalForkAlternativesExamples
 
+section TerminalColumnStrongExamples
+open PCF PcfProject Set Cardinal
+universe w
+variable {δ μ τ : Cardinal.{w}} {k p q : Point δ → Cardinal.{w}}
+  {G : Cardinal.{w} → Set (Point δ × ℕ)} {C E T D S H : Set (Point δ)}
+  {U : PcfProject.Ideal (Point δ)} {a d b : ℕ} {i j : Point δ}
+
+example (h : CutRowData k μ G C) (w : NestedTrace k μ G E d)
+    (u : CutLaw E i U) (ht : HasTrueCofinality (frame (horizontalRow k 0) U) (length τ)) :
+    PrefixTop k E i τ := w.maximum h u ht
+
+example (h : CutRowData k μ G C) (z : TerminalColumnPair k μ G E T D d b p q)
+    (he : ∀ ξ < μ, ∃ i, ξ < k i) (hl : τ < μ) (ht : OnSupport p D τ) :
+    ¬ OnSupport q D τ := z.disjoint h he hl ht
+
+example (h : CutRowData k μ G C) (z : TerminalColumnPair k μ G E T D d b p q)
+    (hi : i ∈ T ∩ D) (hj : FirstBlockExit k i j) :
+    horizontalRow k 0 j ≤ pseudopower (k i) :=
+  ((z.exact h hi).2.2.2 j hj).trans (z.exact h hi).2.2.1.2.2.1
+
+example (h : CutRowData k μ G C) (z : TerminalColumnPair k μ G E T D d b p q)
+    (hd : δ.IsRegular) (he : ∀ ξ < μ, ∃ i, ξ < k i)
+    (hs : S ⊆ E) (hS : PcfProject.Stationary S)
+    (ht : H ⊆ T) (hH : PcfProject.Stationary H) :
+    ∃ A ⊆ S, ∃ B ⊆ H, PcfProject.Stationary A ∧ PcfProject.Stationary B ∧
+      ∃ n ≥ a, MenuApart k A B n n μ ∧
+        (∀ i ∈ T ∩ D, ∀ U, CutLaw A i U → FullRowsOn k U i n (p i)) ∧
+        (∀ i ∈ E ∩ D, ∀ U, CutLaw B i U → FullRowsOn k U i n (q i)) := by
+  obtain ⟨A,hA,B,hB,ha,hb,n,hn,_,_,_,v,u,_,_,hh⟩ := z.strong h hd he hs hS ht hH a
+  exact ⟨A,hA.trans inter_subset_left,B,hB.trans inter_subset_left,ha,hb,
+    n,hn,hh,v.full,u.full⟩
+
+end TerminalColumnStrongExamples
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w
