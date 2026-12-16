@@ -1,4 +1,4 @@
-ℹ [3614/4235] Replayed Formalizations.A1.Check
+ℹ [3642/4251] Replayed Formalizations.A1.Check
 info: Formalizations/A1/Check.lean:91:0: 'InfinitaryCombinatorics.Formalizations.A1.cantorPair_closedForm' depends on axioms: [propext, Quot.sound]
 info: Formalizations/A1/Check.lean:92:0: 'InfinitaryCombinatorics.Formalizations.A1.countable_convex_partition' depends on axioms: [propext,
  Classical.choice,
@@ -19,13 +19,16 @@ info: Formalizations/A1/Check.lean:97:0: 'InfinitaryCombinatorics.Formalizations
 info: Formalizations/A1/Check.lean:98:0: 'InfinitaryCombinatorics.Formalizations.A1.KA_implies_KAomegaOne' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-✔ [4310/4319] Built InfinitaryCombinatorics.PCF.LowCutRows (2.1s)
-✔ [4311/4319] Built InfinitaryCombinatorics.PCF.LowCutAtlas (1.6s)
-✔ [4312/4319] Built InfinitaryCombinatorics.PCF.LowCutScreens (1.4s)
-✔ [4313/4319] Built InfinitaryCombinatorics.PCF.LowCutCeiling (1.5s)
-✔ [4314/4319] Built InfinitaryCombinatorics.PCF.LowCutSweep (1.4s)
-✔ [4315/4319] Built InfinitaryCombinatorics.PCF.LowCutRead (1.5s)
-✔ [4316/4319] Built InfinitaryCombinatorics.PCF.LowCutTransfer (1.4s)
-✔ [4317/4319] Built InfinitaryCombinatorics.PCF (1.3s)
-✔ [4318/4319] Built InfinitaryCombinatorics (1.0s)
-Build completed successfully (4319 jobs).
+✔ [4317/4329] Built InfinitaryCombinatorics.PCF.SplitOrder (1.8s)
+✔ [4318/4329] Built InfinitaryCombinatorics.PCF.SplitReflection (1.4s)
+✔ [4319/4329] Built InfinitaryCombinatorics.PCF.SplitLaw (1.5s)
+✔ [4320/4329] Built InfinitaryCombinatorics.PCF.SplitScale (1.5s)
+✔ [4321/4329] Built InfinitaryCombinatorics.PCF.LowCutOwner (1.5s)
+✔ [4322/4329] Built InfinitaryCombinatorics.PCF.LowCutLayer (1.7s)
+✔ [4323/4329] Built InfinitaryCombinatorics.PCF.LowCutAssembly (1.6s)
+✔ [4324/4329] Built InfinitaryCombinatorics.PCF.LowCutSubstitution (1.9s)
+✔ [4325/4329] Built InfinitaryCombinatorics.PCF.LowCutTransport (1.6s)
+✔ [4326/4329] Built InfinitaryCombinatorics.PCF.LowCutOuter (1.7s)
+✔ [4327/4329] Built InfinitaryCombinatorics.PCF (1.5s)
+✔ [4328/4329] Built InfinitaryCombinatorics (2.6s)
+Build completed successfully (4329 jobs).

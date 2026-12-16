@@ -4412,6 +4412,34 @@ example (p : LowCutSweep k i e v H)
 
 end LowCutTransferExamples
 
+section LowCutOuterExamples
+open PCF PcfProject Set Cardinal
+universe w
+variable {δ μ τ : Cardinal.{w}} {k : Point δ → Cardinal.{w}}
+  {i t : Point δ} {K : PcfProject.Ideal (Point δ)}
+  {e : ℕ → Point δ} {c : ℕ → Cardinal.{w}} {S T : Set (Point δ)} {a R : ℕ}
+  {x : Point δ → ℕ → Point δ} {q : Point δ → Point δ}
+  {v : Point δ → ℕ → Point δ → Cardinal.{w}} {H : Point δ → Point δ → ℕ}
+
+example (z : LowCutAssembly k S i R e x v H q)
+    (hj : K.IsProper) (he : ((PcfProject.Ideal.finiteSet ℕ).pushforward e).Le K) :
+    (K.fubini (innerCutLaw x)).pushforward q = K := (z.split hj he).project
+
+example (z : LowCutAssembly k S i R e x v H q) (p : FirstGapLadder k μ T i t a e c)
+    (hk : ∀ j, ℵ₀ ≤ k j) (hj : K.IsProper)
+    (he : ((PcfProject.Ideal.finiteSet ℕ).pushforward e).Le K) :
+    HasTrueCofinality (frame (cutSubstitute v H q (fun _ => 0)) (K.fubini (innerCutLaw x)))
+      (length (c 0)) := (z.actual p hk hj he).1
+
+example (z : LowCutAssembly k S i R e x v H q)
+    (hk : ∀ j, ℵ₀ ≤ k j) (hj : K.IsProper)
+    (he : ((PcfProject.Ideal.finiteSet ℕ).pushforward e).Le K) (h : Point δ → ℕ) :
+    HasTrueCofinality (frame (fun j => horizontalRow k (aboveSlot R (h j) j) j) K) (length τ) ↔
+    HasTrueCofinality (frame (cutSubstitute v H q h) (K.fubini (innerCutLaw x))) (length τ) :=
+  z.transport hk hj he h τ
+
+end LowCutOuterExamples
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w

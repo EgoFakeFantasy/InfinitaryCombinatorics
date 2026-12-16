@@ -605,6 +605,16 @@ import InfinitaryCombinatorics.PCF.LowCutCeiling
 import InfinitaryCombinatorics.PCF.LowCutSweep
 import InfinitaryCombinatorics.PCF.LowCutRead
 import InfinitaryCombinatorics.PCF.LowCutTransfer
+import InfinitaryCombinatorics.PCF.SplitOrder
+import InfinitaryCombinatorics.PCF.SplitReflection
+import InfinitaryCombinatorics.PCF.SplitLaw
+import InfinitaryCombinatorics.PCF.SplitScale
+import InfinitaryCombinatorics.PCF.LowCutOwner
+import InfinitaryCombinatorics.PCF.LowCutLayer
+import InfinitaryCombinatorics.PCF.LowCutAssembly
+import InfinitaryCombinatorics.PCF.LowCutSubstitution
+import InfinitaryCombinatorics.PCF.LowCutTransport
+import InfinitaryCombinatorics.PCF.LowCutOuter
 import InfinitaryCombinatorics.PCF.ClubDefectSquare
 import InfinitaryCombinatorics.PCF.TerminalPanel
 import InfinitaryCombinatorics.PCF.TerminalFlatten
