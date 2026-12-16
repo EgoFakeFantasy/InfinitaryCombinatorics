@@ -1,4 +1,4 @@
-ℹ [3731/4236] Replayed Formalizations.A1.Check
+ℹ [3674/4200] Replayed Formalizations.A1.Check
 info: Formalizations/A1/Check.lean:91:0: 'InfinitaryCombinatorics.Formalizations.A1.cantorPair_closedForm' depends on axioms: [propext, Quot.sound]
 info: Formalizations/A1/Check.lean:92:0: 'InfinitaryCombinatorics.Formalizations.A1.countable_convex_partition' depends on axioms: [propext,
  Classical.choice,
@@ -19,11 +19,12 @@ info: Formalizations/A1/Check.lean:97:0: 'InfinitaryCombinatorics.Formalizations
 info: Formalizations/A1/Check.lean:98:0: 'InfinitaryCombinatorics.Formalizations.A1.KA_implies_KAomegaOne' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-✔ [4229/4236] Built InfinitaryCombinatorics.PCF.StripeFullJump (1.6s)
-✔ [4230/4236] Built InfinitaryCombinatorics.PCF.CountableFullRows (1.6s)
-✔ [4231/4236] Built InfinitaryCombinatorics.PCF.StrictBlockLadder (1.4s)
-✔ [4232/4236] Built InfinitaryCombinatorics.PCF.StrictBlockRise (1.5s)
-✔ [4233/4236] Built InfinitaryCombinatorics.PCF.StrictBlockTransfer (1.5s)
-✔ [4234/4236] Built InfinitaryCombinatorics.PCF (1.2s)
-✔ [4235/4236] Built InfinitaryCombinatorics (1.9s)
-Build completed successfully (4236 jobs).
+✔ [4234/4242] Built InfinitaryCombinatorics.PCF.FirstGapLadder (1.0s)
+✔ [4235/4242] Built InfinitaryCombinatorics.PCF.FirstGapStationary (1.6s)
+✔ [4236/4242] Built InfinitaryCombinatorics.PCF.EndpointRows (1.0s)
+✔ [4237/4242] Built InfinitaryCombinatorics.PCF.FirstGapProducts (1.9s)
+✔ [4238/4242] Built InfinitaryCombinatorics.PCF.FirstGapOrders (3.1s)
+✔ [4239/4242] Built InfinitaryCombinatorics.PCF.OrdinaryGapTransfer (1.8s)
+✔ [4240/4242] Built InfinitaryCombinatorics.PCF (1.7s)
+✔ [4241/4242] Built InfinitaryCombinatorics (3.9s)
+Build completed successfully (4242 jobs).

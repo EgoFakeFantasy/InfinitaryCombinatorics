@@ -4201,6 +4201,36 @@ example (p : StrictBlockLadder k S i a e c) :
     omegaStep (omegaStep (k i)) < pseudopower (k i) := p.strict_pp
 end StrictBlockTransferExamples
 
+section OrdinaryGapTransferExamples
+open PCF PcfProject Set Cardinal
+universe w
+variable {δ μ : Cardinal.{w}} {k : Point δ → Cardinal.{w}} {S : Set (Point δ)}
+  {i t : Point δ} {a : ℕ} {e : ℕ → Point δ} {c : ℕ → Cardinal.{w}}
+
+example (p : FirstGapLadder k μ S i t a e c) :
+    omegaStep (k t) < pseudopower (k i) := p.strict_gap
+
+example (p : FirstGapLadder k μ S i t a e c) (hk : ∀ j, ℵ₀ ≤ k j)
+    (hg : StrictMono k) (ht : horizontalRow k 0 t < μ)
+    (hw : ∀ j, pseudopower (omegaStep (k j)) = Order.succ (omegaStep (k j)))
+    (hc : pseudopower (k i) ≤ horizontalRow k 0 t) :
+    HasTrueCofinality (frame
+      (fun z : Σ _ : ULift.{w} ℕ, Point δ => finStep (k z.2) (a+z.1.down+2))
+      (sumIdeal (heightFr univ) (fun _ => (PcfProject.Ideal.finiteSet ℕ).pushforward e)))
+      (PCF.length (c 0)) ∧
+    HasTrueCofinality (frame
+      (fun z : Σ _ : Point δ, ULift.{w} ℕ => finStep (k z.1) (a+z.2.down+2))
+      (sumIdeal ((PcfProject.Ideal.finiteSet ℕ).pushforward e) (fun _ => heightFr univ)))
+      (PCF.length (c 0)) := by
+  have hf : (heightFr.{w} univ).IsProper := heightFr_proper fun n => ⟨n,trivial,le_rfl⟩
+  have hj : ((PcfProject.Ideal.finiteSet ℕ).pushforward e).IsProper :=
+    PcfProject.Ideal.finiteSet_isProper.pushforward _
+  have hfr (n : ℕ) : (heightFr.{w} univ).Eventually fun x => n ≤ x.down :=
+    ⟨n,fun m hm _ hx => hx hm⟩
+  exact p.two_orders hk hg ht hw (p.tight hc) (by simp) hf hfr hj (fun _ x => x)
+    (fun _ => hj) (fun _ _ x => x) (fun _ => hf) (fun _ => hfr)
+end OrdinaryGapTransferExamples
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w
