@@ -1949,6 +1949,10 @@ TowerAddresses.spectrum 和 bounded 表明：任取此 S 的子集，在其原�
 - `RecurrentPrefixTower.observer_family`：在同一观察 club 上逐晚行同步有限响应。`simultaneous_observed_capture`：即使再将观察站限于任意 club，也有站界 t 同时管所有晚行，之后每个符合原门槛的站的第 n 行都进入某个更晚观察站的有限响应生成元。否则未被捕获的站本身给出一个新的共尾见证，矛盾。
 - 未声称源站本身都为自址，或外部切点上的全部律均为峰值。原 2.7 仍未证。
 
+### Sh:805 2.7：原准入前缀的真最大谱
+
+在自址驻集分支，`RecurrentPrefixTower.observer_envelopes` 给同一观察集与同一串有限色表。对 club 上的每个塔切点，逐行按真实响应的**基数值**而非行号取最大。原准入集是 E 的 `terminalFloor`，不改为观察集。任一在整个准入前缀实现的高标签连同其生成元，都被某个表中响应吸收；反向由尾律合成实现最大值，且该值属于原输入行的全局值域。所得最大值列在任意共尾高度子集上模有限给该切点的塔值。选择器允许依赖切点；不称原行的所有尾律取得同一值，不称原 2.7 已证。
+
 ## 尾序尺度
 
 [ScalePoints](../InfinitaryCombinatorics/PCF/ScalePoints.lean) 在同一 universe 内分开尺度长度 X、坐标 I 和正规基数族 a。这里的比较是最终逐点严格小于。尺度要求每个截面都被某项最终严格支配。通常取 I 为奇异基数 κ 的共尾度，X 为 κ⁺。定理逐一列出对这些参数用到的条件。
