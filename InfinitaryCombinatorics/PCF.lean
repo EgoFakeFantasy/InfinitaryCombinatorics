@@ -535,6 +535,15 @@ import InfinitaryCombinatorics.PCF.GapAxisLimits
 import InfinitaryCombinatorics.PCF.GapAxisThinning
 import InfinitaryCombinatorics.PCF.GapMeshReadings
 import InfinitaryCombinatorics.PCF.GapMeshTransfer
+import InfinitaryCombinatorics.PCF.PrefixTranslation
+import InfinitaryCombinatorics.PCF.ScaleCut
+import InfinitaryCombinatorics.PCF.ScaleCutLadders
+import InfinitaryCombinatorics.PCF.ScaleCutStationary
+import InfinitaryCombinatorics.PCF.ScaleCutSlot
+import InfinitaryCombinatorics.PCF.ScaleCutOmission
+import InfinitaryCombinatorics.PCF.GapAnchor
+import InfinitaryCombinatorics.PCF.GapCutOmission
+import InfinitaryCombinatorics.PCF.FirstGapRigidity
 import InfinitaryCombinatorics.PCF.ClubDefectSquare
 import InfinitaryCombinatorics.PCF.TerminalPanel
 import InfinitaryCombinatorics.PCF.TerminalFlatten
