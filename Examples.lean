@@ -4710,6 +4710,28 @@ example [Nonempty (Iio α)] (w : SplitScales J D E π s) (p : RowScale J f)
 
 end SplitExactLandingExamples
 
+section ThreeScaleCutsExamples
+open PCF PcfProject Set Cardinal
+universe w
+variable {δ μ τ : Cardinal.{w}} {k : Point δ → Cardinal.{w}}
+  {i : Point δ} {e : ℕ → Point δ} {S C : Set (Point δ)} {a n R : ℕ}
+  {G : Cardinal.{w} → Set (Point δ × ℕ)}
+  {x : Point δ → ℕ → Point δ} {q : Point δ → Point δ}
+  {K : PcfProject.Ideal (Point δ)} {D : Point δ → Cardinal.{w}}
+  {B : Point δ → ℕ → Cardinal.{w}}
+
+example (w : OrderedCutSpine k μ (S ∩ C) i a R e x q B)
+    (h : CutRowData k μ G C) (n : ℕ) (hk : K.IsUltrafilterDual)
+    (he : ((PcfProject.Ideal.finiteSet ℕ).pushforward e).Le K) :
+    ∃ D τ, SplitRowLength k i a n e x q B K D τ :=
+  w.lengths h inter_subset_right n hk he
+
+example (p : SplitRowLength k i a n e x q B K D τ)
+    (m : ℕ) (hm : m < a+n) : finStep (k i) (m+1) < τ :=
+  p.nu_lt m hm
+
+end ThreeScaleCutsExamples
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w

@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-12-16T06:38:27.0495338Z",
+  "checked_at_utc": "2026-12-16T06:44:42.4510860Z",
   "lean_toolchain": "leanprover/lean4:v4.30.0",
   "mathlib_revision": "c5ea00351c28e24afc9f0f84379aa41082b1188f",
   "build": "passed",
@@ -7,9 +7,9 @@
   "unfolded_R0_statements": "passed",
   "formalization_statements": "passed",
   "axiom_audit": "passed",
-  "declarations": 14798,
-  "theorem_constants": 10480,
-  "library_modules": 1662,
+  "declarations": 14825,
+  "theorem_constants": 10501,
+  "library_modules": 1670,
   "permitted_axioms": [
     "propext",
     "Classical.choice",
@@ -19,11 +19,11 @@
   "whitespace_scan": "passed",
   "module_coverage": "passed",
   "base_import_isolation": "passed",
-  "base_modules": 1583,
+  "base_modules": 1591,
   "R0_snapshot_hashes": "unchanged",
   "source_hashes": [
     {
-      "sha256": "bf358e4741d07da96ec978422a118b8d17fc8cabc354cd0d6fd09aa70671a5ac",
+      "sha256": "f3a683fb50e1ed1495cb6861b307ce753ff997ef3549477cef65db8a92e19c95",
       "path": "Audit.lean"
     },
     {
@@ -31,7 +31,7 @@
       "path": "CheckFormalizations.lean"
     },
     {
-      "sha256": "9d6ca78e3f19bdb6aeca1c86466b2e6a9e61d5a9ff23a382e08be517ba4062c9",
+      "sha256": "31c67f016ea83d1b176a78364abca7d1ebf7c4278f5e1efae7f3f24c522e802d",
       "path": "Examples.lean"
     },
     {
@@ -2639,7 +2639,7 @@
       "path": "InfinitaryCombinatorics/Partitions/Sparse.lean"
     },
     {
-      "sha256": "18f4f18ba0b752b46405ee28667575b1965c60f664d997cdffe0b93ba992f585",
+      "sha256": "370101736fe61e94d172f6677026c2df6d1f51fabb16b8ab3bb0314b192feca9",
       "path": "InfinitaryCombinatorics/PCF.lean"
     },
     {
@@ -3069,6 +3069,26 @@
     {
       "sha256": "f115502dcddf3c269c84e594470b03afed5c7610b30e755976b77d5576a1d17f",
       "path": "InfinitaryCombinatorics/PCF/CutScreen.lean"
+    },
+    {
+      "sha256": "68d8b28170268c3b26be28927edf8395fa20040904b14e6d33792336e799efc5",
+      "path": "InfinitaryCombinatorics/PCF/CutSpineAmbient.lean"
+    },
+    {
+      "sha256": "cd97df3deb65527e3684ab11fb2a145558cd8d7d666003ad5c218daeda5c23b4",
+      "path": "InfinitaryCombinatorics/PCF/CutSpineLanding.lean"
+    },
+    {
+      "sha256": "c3b7004900de467006c2fff5200f64182390c1b33ac9ed43662bb27e6bd729d6",
+      "path": "InfinitaryCombinatorics/PCF/CutSpineLaw.lean"
+    },
+    {
+      "sha256": "48a30d9b6bfa246411d3eda7fc338f24318d81f7bf8f0dac2584e137ac09f52c",
+      "path": "InfinitaryCombinatorics/PCF/CutSpineLength.lean"
+    },
+    {
+      "sha256": "bb9d3fd387aeb4441763a3c0870ab5b19764845b750449a2d058188a0606d3f4",
+      "path": "InfinitaryCombinatorics/PCF/CutSpineSchedule.lean"
     },
     {
       "sha256": "f56c2f7e4af39bf8c2b2441dcd483a13ffb4accdae679d945631ef730254ad5b",
@@ -5319,6 +5339,10 @@
       "path": "InfinitaryCombinatorics/PCF/ScaleCut.lean"
     },
     {
+      "sha256": "01c939e79aa28ecffb84632d39157c30690b745931dd7ec8e035177277a9c8f1",
+      "path": "InfinitaryCombinatorics/PCF/ScaleCutAgreement.lean"
+    },
+    {
       "sha256": "a5db3b943710c1cba8a64411f9457c847c45b5dfa72ec1cf6d3960be94aac0fd",
       "path": "InfinitaryCombinatorics/PCF/ScaleCutLadders.lean"
     },
@@ -5621,6 +5645,10 @@
     {
       "sha256": "493ce0a4372c31bde6f2dd90c110c67f35ff21297c8d5da70a8ef35e4eff15f8",
       "path": "InfinitaryCombinatorics/PCF/SplitCellLift.lean"
+    },
+    {
+      "sha256": "07bbf07c9fffa36c8935dafb3b99dfaa3cf68403d61362d88dfb91dea53453c1",
+      "path": "InfinitaryCombinatorics/PCF/SplitCommonLanding.lean"
     },
     {
       "sha256": "3a4aeaf1aaec525b89cad62a77cd99e17ff2b849403af5f2d5971052b54b8736",
@@ -6073,6 +6101,10 @@
     {
       "sha256": "969707b52461b5981b6abf37b085f8f862380ff6c1260fdb27c853239ca6131e",
       "path": "InfinitaryCombinatorics/PCF/TerraceTrace.lean"
+    },
+    {
+      "sha256": "89106462b12bfe14aa6ca713ac9dbaec78747355739492f48de2943c24164231",
+      "path": "InfinitaryCombinatorics/PCF/ThreeScaleCuts.lean"
     },
     {
       "sha256": "bcf24a8066b6b2356196247cb0e29bce2ac64ad03b670797707da19c628f8492",
