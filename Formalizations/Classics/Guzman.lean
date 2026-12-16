@@ -23,7 +23,7 @@ theorem extend_countable {D : Set (Set ℕ)}
 
 theorem in_tall_ideal (sa : _root_.R0.splittingNumber ≤ almostDisjointnessNumber)
     {I : SetIdeal ℕ} (hi : I.Tall) :
-    ∃ A : Set (Set ℕ), (∀ a ∈ A, I.Small a) ∧ MAD A ∧ #A = 𝔠 ∧
+    ∃ A : Set (Set ℕ), (∀ a ∈ A, I.Small (· ∈ a)) ∧ MAD A ∧ #A = 𝔠 ∧
       CompletelySeparable A ∧ PlusRamsey A :=
   PlusRamsey.in_tall_ideal Classics.splitting_le_dominating sa hi
 
