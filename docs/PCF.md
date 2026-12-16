@@ -1530,6 +1530,14 @@ cof([μ]^{≤θ}, ⊆)≤L。这里不将逐个小支撑的谱界误充为全体
 
 `Sh805.Reservoirs` 的 `FiniteRowClub.reservoir` 给出更强的重用方式：若终行结论失败，则每个给定驻集 S 都包含一个驻子集 E，存在**同一**阈值 a，使对任意驻子集 T ⊆ E，驻集多个可数共尾切点 i 上有一个 `HighContact k E a i` 中的真尾律 U，且 T 在 U 中为大。不同 T 所得的驻集、U、上跳值均可不同。该结论未排除上跳。
 
+### 共同切点和压平后的尾律
+
+`Sh805.CommonCuts` 的 `SharedCutFamily k E H a` 对每个非空可数 T ⊆ H 选**一个**可数 X ⊆ E，使 T ⊆ acc(X)，且对每个 i ∈ T 和 X 在 i 处的每个尾律 U，均有某个 τ 满足 `FullRowsOn k U i a τ`。这不要求一个 X 对所有 T 同时有效，也未固定一个跨切点、跨超滤子的 τ。
+
+`Sh805.TrimmedLeaves` 中 `OmitsFirstBlock k Y i R` 的量词是：每个 Y 在 i 处的尾律、每个正有限行 m+1、每个 r ≥ R，都不读到 κᵢ 的第 r+1 个后继。这里 Y 是按实际测试选出的子集，不是整个早先的 X。
+
+`FiniteRowClub.stationary_double_alternatives` 在原终行结论失败下给出两项驻集结论，共用 E 及其生成元系统，但**不**把两项的驻集、梯、阈值或共尾度认作同一对象。第二项保留所指定的外律及 Fubini 组合，不声称任意尾律都能分解。
+
 ## 来源
 
 Exact 的树码大小估计、Trichotomy 的有向性论证和 Transfer 中的共尾序嵌入论证改编自上述固定版本的 CanonicalProduct、PcfGeneratorConstruction 和 PcfNoHoles。此处递归值、闭坐标、剖面、谱表示和理想归纳均使用本库的固定指标接口。

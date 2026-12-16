@@ -5899,3 +5899,40 @@ example (hf : FiniteRowClub k μ)
 
 end HighContactUsage
 end InfinitaryCombinatorics
+
+namespace InfinitaryCombinatorics
+section SharedCutUsage
+open PCF PcfProject Set Cardinal
+universe w
+
+variable {δ μ : Cardinal.{w}} {k : Point δ → Cardinal.{w}}
+  {E H T Y : Set (Point δ)} {i : Point δ} {a R : ℕ}
+
+example (h : SharedCutFamily k E H a) (ht : T ⊆ H) (hne : T.Nonempty) (hc : T.Countable) :
+    ∃ X ⊆ E, X.Countable ∧ T ⊆ StrictLimitPoints X ∧
+      ∀ j ∈ T, ∀ U, CutLaw X j U → ∃ τ, FullRowsOn k U j a τ :=
+  h T ht hne hc
+
+example (h : OmitsFirstBlock k Y i R) (U : PcfProject.Ideal (Point δ))
+    (hu : CutLaw Y i U) (m r : ℕ) (hr : R ≤ r) :
+    ¬ HasTrueCofinality (frame (horizontalRow k (m+1)) U) (length (finStep (k i) (r+1))) :=
+  h U hu m r hr
+
+example (hf : FiniteRowClub k μ)
+    (hm : μ.IsSingular) (hd : δ.IsRegular) (hu : ℵ₀ < δ)
+    (hk : ∀ i, δ < k i) (hb : ∀ i, k i < μ)
+    (hg : StrictMono k) (hc : ContinuousBelow k)
+    (he : ∀ ξ < μ, ∃ i, ξ < k i)
+    (hw : ∀ i, pseudopower (omegaStep (k i)) = Order.succ (omegaStep (k i)))
+    (hbad : ¬ OmegaOneClub k μ) :
+    ∃ C E G, CutRowData k μ G C ∧ PcfProject.Stationary E ∧
+      (∀ i ∈ E, (k i).IsSingular ∧ Order.cof (Iio i) = ℵ₀) ∧
+      (∃ a H R, PcfProject.Stationary H ∧ SharedCutFamily k E H a ∧
+         PcfProject.Stationary {i ∈ H ∩ StrictLimitPoints H |
+           Order.cof (Iio i) = ℵ₀ ∧ SharedHighLeaves k G E H i a R}) ∧
+      (∃ a R, PcfProject.Stationary {i ∈ StrictLimitPoints E |
+        Order.cof (Iio i) = ℵ₀ ∧ SharedOuterLeaves k G E i a R}) :=
+  hf.stationary_double_alternatives hm hd hu hk hb hg hc he hw hbad
+
+end SharedCutUsage
+end InfinitaryCombinatorics
