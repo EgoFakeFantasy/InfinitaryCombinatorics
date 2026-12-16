@@ -106,7 +106,7 @@ theorem RecurrentPrefixTower.observer_atlas (h : RecurrentPrefixTower k μ G E Q
     exact ha'.at_value hk' hp ho.system hU.ultra
       ((hc' n hn).2.2.fixed m hm i hi.1 U hU)
       ((finStep_lt_omegaStep _ _).trans ((Order.lt_succ _).trans (ho.below _ hi.1.1)))
-  simpa only [inter_assoc] using
+  simpa only [inter_assoc,observedHeights] using
     simultaneous_observed_capture hd hu hk' hp hg hc ho hcol (hL.inter hcf hF)
 
 end InfinitaryCombinatorics.PCF

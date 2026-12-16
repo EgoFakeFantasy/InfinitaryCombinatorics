@@ -222,8 +222,10 @@ theorem PeakGeneratorGrid.divergent_graph (h : PeakGeneratorGrid k μ G H p)
     (hd : HeightDiverges U f) :
     HasTrueCofinality (frame (pairedRow k (p ∘ f)) U) (length τ) ↔
       HasTrueCofinality (frame (horizontalRow k 0) U) (length τ) := by
-  simpa only [Ideal.pushforward_id] using
-    h.marginal (e := fun t => t) (τ := τ) hk hp hw (PeakReadings.point_size hk hp) hu he hd
+  have ht := h.marginal (e := fun t => t) (τ := τ) hk hp hw
+    (PeakReadings.point_size hk hp) hu he hd
+  rw [Ideal.pushforward_id] at ht
+  exact ht
 
 /-- The support need not contain a graph divergent modulo U. Use a joint
 law above the uniform rectangular tail and recover the exact marginal. -/

@@ -90,7 +90,8 @@ theorem slopeIdeal.station_graph (hi : Function.Injective e)
     apply U.eventually_mono (U.eventually_and hj (U.eventually_and (hs b) hg))
     rintro j ⟨hj,hb',hh⟩
     have h := hb (g j) hb'.le (Function.invFun e j) hh
-    simpa only [fastStations,Function.leftInverse_invFun hi (g j),hj,fastHeights] using h
+    simp only [fastStations,Function.leftInverse_invFun hi (g j),hj] at h
+    exact h
   exact U.subset_small hn fun _ hx hh => hh hx
 
 theorem slopeIdeal.read {ρ : Cardinal.{u}} (h : CutRowData k μ G C)

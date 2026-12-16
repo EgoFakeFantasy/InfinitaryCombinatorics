@@ -110,10 +110,11 @@ theorem FrozenTrace.transport (p : FrozenTrace k G C i D) (h : CutRowData k μ G
     obtain ⟨t,ht,hm⟩ := p.synchronize h ν
     exact K.eventually_mono (K.eventually_and he (hco t ht)) fun l hl =>
       hm _ hl.1 hl.2 (v l)
-  simpa only [Ideal.pushforward_id] using
-    h.system.readout_transport (τ := τ) (rowArray_regular h.aleph)
-      (rowArray_progressive h.aleph h.size) hI hI hK (fun l => l) (fun l => (e l,v l))
-      (fun l => (i,v l)) heq
+  have ht := h.system.readout_transport (τ := τ) (rowArray_regular h.aleph)
+    (rowArray_progressive h.aleph h.size) hI hI hK (fun l => l) (fun l => (e l,v l))
+    (fun l => (i,v l)) heq
+  rw [Ideal.pushforward_id] at ht
+  exact ht
 
 end InfinitaryCombinatorics.PCF
 

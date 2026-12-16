@@ -152,7 +152,8 @@ theorem ClubReservoir.law (w : ClubReservoir E P) (hd : δ.IsRegular)
     intro hs
     have hs' : PcfProject.Stationary ({j | S j ∧ j ∈ E} ∩ D) :=
       stationary_inter_isClub hco hs hD
-    obtain ⟨i,⟨U,hU,he⟩,hi⟩ := w.full _ (fun _ h' => h'.1.2) hs' D hD
+    obtain ⟨i,⟨U,hU,he⟩,hi⟩ := w.full ({j | S j ∧ j ∈ E} ∩ D)
+      (fun _ h' => h'.1.2) hs' D hD
     have hd' := U.eventually_mono he fun _ hj => hj.2
     have ht := U.eventually_mono he fun _ hj => hj.1.1
     exact h ⟨(i,U),hU⟩ ⟨hi,hd'⟩
