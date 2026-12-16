@@ -1,4 +1,4 @@
-ℹ [3659/4471] Replayed Formalizations.A1.Check
+ℹ [3670/4504] Replayed Formalizations.A1.Check
 info: Formalizations/A1/Check.lean:91:0: 'InfinitaryCombinatorics.Formalizations.A1.cantorPair_closedForm' depends on axioms: [propext, Quot.sound]
 info: Formalizations/A1/Check.lean:92:0: 'InfinitaryCombinatorics.Formalizations.A1.countable_convex_partition' depends on axioms: [propext,
  Classical.choice,
@@ -19,21 +19,23 @@ info: Formalizations/A1/Check.lean:97:0: 'InfinitaryCombinatorics.Formalizations
 info: Formalizations/A1/Check.lean:98:0: 'InfinitaryCombinatorics.Formalizations.A1.KA_implies_KAomegaOne' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-✔ [4512/4529] Built InfinitaryCombinatorics.PCF.OwnerSpectrum (1.9s)
-✔ [4513/4529] Built InfinitaryCombinatorics.PCF.OwnerSum (1.6s)
-✔ [4514/4529] Built InfinitaryCombinatorics.PCF.OwnerLeafTail (1.8s)
-✔ [4515/4529] Built InfinitaryCombinatorics.PCF.OwnerVary (1.6s)
-✔ [4516/4529] Built InfinitaryCombinatorics.PCF.OwnerProduct (1.5s)
-✔ [4517/4529] Built InfinitaryCombinatorics.PCF.OwnerRaw (1.4s)
-✔ [4518/4529] Built InfinitaryCombinatorics.PCF.OwnerTwin (1.8s)
-✔ [4519/4529] Built InfinitaryCombinatorics.PCF.OwnerSeparated (1.6s)
-✔ [4520/4529] Built InfinitaryCombinatorics.PCF.OwnerColumns (1.5s)
-✔ [4521/4529] Built InfinitaryCombinatorics.PCF.OwnerEndpoint (1.4s)
-✔ [4522/4529] Built InfinitaryCombinatorics.PCF.OwnerSamples (1.9s)
-✔ [4523/4529] Built InfinitaryCombinatorics.PCF.OwnerBands (1.7s)
-✔ [4524/4529] Built InfinitaryCombinatorics.PCF.OwnerGrow (1.5s)
-✔ [4525/4529] Built InfinitaryCombinatorics.PCF.OwnerFrontier (1.5s)
-✔ [4526/4529] Built InfinitaryCombinatorics.PCF.OwnerAllSpectra (1.4s)
-✔ [4527/4529] Built InfinitaryCombinatorics.PCF (1.4s)
-✔ [4528/4529] Built InfinitaryCombinatorics (8.4s)
-Build completed successfully (4529 jobs).
+✔ [4527/4546] Built InfinitaryCombinatorics.PCF.MenuCover (1.8s)
+✔ [4528/4546] Built InfinitaryCombinatorics.PCF.MenuLaw (1.5s)
+✔ [4529/4546] Built InfinitaryCombinatorics.PCF.MenuSlice (1.5s)
+✔ [4530/4546] Built InfinitaryCombinatorics.PCF.MenuMaximum (1.5s)
+✔ [4531/4546] Built InfinitaryCombinatorics.PCF.MenuSpectrum (1.5s)
+✔ [4532/4546] Built InfinitaryCombinatorics.PCF.MenuGap (1.3s)
+✔ [4533/4546] Built InfinitaryCombinatorics.PCF.MenuCarrier (1.7s)
+✔ [4534/4546] Built InfinitaryCombinatorics.PCF.MenuAssembly (1.6s)
+✔ [4535/4546] Built InfinitaryCombinatorics.PCF.MenuColumn (1.5s)
+✔ [4536/4546] Built InfinitaryCombinatorics.PCF.MenuOriginal (1.5s)
+✔ [4537/4546] Built InfinitaryCombinatorics.PCF.MenuCells (1.6s)
+✔ [4538/4546] Built InfinitaryCombinatorics.PCF.MenuBudget (1.5s)
+✔ [4539/4546] Built InfinitaryCombinatorics.PCF.MenuActual (1.5s)
+✔ [4540/4546] Built InfinitaryCombinatorics.PCF.MenuRealize (1.6s)
+✔ [4541/4546] Built InfinitaryCombinatorics.PCF.MenuDomain (1.5s)
+✔ [4542/4546] Built InfinitaryCombinatorics.PCF.MenuConclusion (1.8s)
+✔ [4543/4546] Built InfinitaryCombinatorics.PCF.MenuGlobal (1.7s)
+✔ [4544/4546] Built InfinitaryCombinatorics.PCF (1.3s)
+✔ [4545/4546] Built InfinitaryCombinatorics (9.3s)
+Build completed successfully (4546 jobs).
