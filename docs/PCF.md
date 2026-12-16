@@ -1538,6 +1538,14 @@ cof([μ]^{≤θ}, ⊆)≤L。这里不将逐个小支撑的谱界误充为全体
 
 `FiniteRowClub.stationary_double_alternatives` 在原终行结论失败下给出两项驻集结论，共用 E 及其生成元系统，但**不**把两项的驻集、梯、阈值或共尾度认作同一对象。第二项保留所指定的外律及 Fubini 组合，不声称任意尾律都能分解。
 
+### 有限窗与两列的真实谱分离
+
+`FiniteRowClub.omega_of_panel_cover` 是有额外前提的充分条件。它要求存在驻源 S 和 club D，使 D 中每个共尾度为 ω 的 S 极限点 i，对每个正起点 a，都有一段有限窗 [a,b] 和对应上帽；S 在 i 下的某个尾段中，每个站点至少有一行落入该帽，所选行可随站点变化。这里没有从原假设推出这样的覆盖。
+
+`FiniteRowClub.pair_alternatives` 证明，原终行结论若失败，则或者 `CutSelfReturn` 成立，或者存在 `TerminalColumnPair`。前者比较实际切点律的推前与其内层和，并不假定任意给定超滤子都是不动点。
+
+在后一分支，`TerminalColumnPair.strong` 允许在两侧各指定一个驻子迹及任意下界 N；进一步缩取两侧驻子迹后，可以取同一阈值 a ≥ N，得到对应的混合谱间隙与 `MenuApart`。这里的菜单包括终行和阈值后的所有正有限行，分离只断言 μ **以下**互不重叠。`TerminalColumnPair.disjoint` 还排除了共同 club 上两个实际列谱在 μ 以下的交点。这些分离结论本身不排除该分支。
+
 ## 来源
 
 Exact 的树码大小估计、Trichotomy 的有向性论证和 Transfer 中的共尾序嵌入论证改编自上述固定版本的 CanonicalProduct、PcfGeneratorConstruction 和 PcfNoHoles。此处递归值、闭坐标、剖面、谱表示和理想归纳均使用本库的固定指标接口。

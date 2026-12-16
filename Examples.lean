@@ -5936,3 +5936,52 @@ example (hf : FiniteRowClub k μ)
 
 end SharedCutUsage
 end InfinitaryCombinatorics
+
+namespace InfinitaryCombinatorics
+section ColumnGapUsage
+open PCF PcfProject Set Cardinal
+universe w
+
+variable {δ μ τ : Cardinal.{w}} {k p q : Point δ → Cardinal.{w}}
+  {C E T D S H : Set (Point δ)} {d b : ℕ} {G : Cardinal.{w} → Set (Point δ × ℕ)}
+
+example (hf : FiniteRowClub k μ)
+    (hm : μ.IsSingular) (hd : δ.IsRegular) (hu : ℵ₀ < δ)
+    (hk : ∀ i, δ < k i) (hb : ∀ i, k i < μ)
+    (hg : StrictMono k) (hc : ContinuousBelow k)
+    (he : ∀ ξ < μ, ∃ i, ξ < k i)
+    (hw : ∀ i, pseudopower (omegaStep (k i)) = Order.succ (omegaStep (k i)))
+    (hS : PcfProject.Stationary S) (hD : IsClub D)
+    (hcov : ∀ i ∈ D, Order.cof (Iio i) = ℵ₀ → i ∈ StrictLimitPoints S →
+      ∀ a, 0 < a → PanelCover k S i a) :
+    OmegaOneClub k μ :=
+  hf.omega_of_panel_cover hm hd hu hk hb hg hc he hw hS hD hcov
+
+example (hf : FiniteRowClub k μ)
+    (hm : μ.IsSingular) (hd : δ.IsRegular) (hu : ℵ₀ < δ)
+    (hk : ∀ i, δ < k i) (hb : ∀ i, k i < μ)
+    (hg : StrictMono k) (hc : ContinuousBelow k)
+    (he : ∀ ξ < μ, ∃ i, ξ < k i)
+    (hw : ∀ i, pseudopower (omegaStep (k i)) = Order.succ (omegaStep (k i)))
+    (hbad : ¬ OmegaOneClub k μ) :
+    CutSelfReturn (allLateCuts k) hd hu ∨
+      ∃ C G E T D d b p q, CutRowData k μ G C ∧ TerminalColumnPair k μ G E T D d b p q :=
+  hf.pair_alternatives hm hd hu hk hb hg hc he hw hbad
+
+example (z : TerminalColumnPair k μ G E T D d b p q)
+    (h : CutRowData k μ G C) (hd : δ.IsRegular) (he : ∀ ξ < μ, ∃ i, ξ < k i)
+    (hs : S ⊆ E) (hS : PcfProject.Stationary S)
+    (ht : H ⊆ T) (hH : PcfProject.Stationary H) (N : ℕ) :
+    ∃ A ⊆ S ∩ D, ∃ B ⊆ H ∩ D, PcfProject.Stationary A ∧ PcfProject.Stationary B ∧
+      ∃ a ≥ N, 0 < a ∧ d ≤ a ∧ b ≤ a ∧
+        ColumnGap k G A T D a p ∧ ColumnGap k G B E D a q ∧
+        MenuApart k A T a b μ ∧ MenuApart k B E a d μ ∧ MenuApart k A B a a μ :=
+  z.strong h hd he hs hS ht hH N
+
+example (z : TerminalColumnPair k μ G E T D d b p q)
+    (h : CutRowData k μ G C) (he : ∀ ξ < μ, ∃ i, ξ < k i) (hl : τ < μ)
+    (ht : OnSupport p D τ) : ¬ OnSupport q D τ :=
+  z.disjoint h he hl ht
+
+end ColumnGapUsage
+end InfinitaryCombinatorics
