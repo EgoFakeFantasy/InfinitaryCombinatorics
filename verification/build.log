@@ -1,4 +1,4 @@
-ℹ [3670/4504] Replayed Formalizations.A1.Check
+ℹ [3656/4515] Replayed Formalizations.A1.Check
 info: Formalizations/A1/Check.lean:91:0: 'InfinitaryCombinatorics.Formalizations.A1.cantorPair_closedForm' depends on axioms: [propext, Quot.sound]
 info: Formalizations/A1/Check.lean:92:0: 'InfinitaryCombinatorics.Formalizations.A1.countable_convex_partition' depends on axioms: [propext,
  Classical.choice,
@@ -19,23 +19,33 @@ info: Formalizations/A1/Check.lean:97:0: 'InfinitaryCombinatorics.Formalizations
 info: Formalizations/A1/Check.lean:98:0: 'InfinitaryCombinatorics.Formalizations.A1.KA_implies_KAomegaOne' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-✔ [4527/4546] Built InfinitaryCombinatorics.PCF.MenuCover (1.8s)
-✔ [4528/4546] Built InfinitaryCombinatorics.PCF.MenuLaw (1.5s)
-✔ [4529/4546] Built InfinitaryCombinatorics.PCF.MenuSlice (1.5s)
-✔ [4530/4546] Built InfinitaryCombinatorics.PCF.MenuMaximum (1.5s)
-✔ [4531/4546] Built InfinitaryCombinatorics.PCF.MenuSpectrum (1.5s)
-✔ [4532/4546] Built InfinitaryCombinatorics.PCF.MenuGap (1.3s)
-✔ [4533/4546] Built InfinitaryCombinatorics.PCF.MenuCarrier (1.7s)
-✔ [4534/4546] Built InfinitaryCombinatorics.PCF.MenuAssembly (1.6s)
-✔ [4535/4546] Built InfinitaryCombinatorics.PCF.MenuColumn (1.5s)
-✔ [4536/4546] Built InfinitaryCombinatorics.PCF.MenuOriginal (1.5s)
-✔ [4537/4546] Built InfinitaryCombinatorics.PCF.MenuCells (1.6s)
-✔ [4538/4546] Built InfinitaryCombinatorics.PCF.MenuBudget (1.5s)
-✔ [4539/4546] Built InfinitaryCombinatorics.PCF.MenuActual (1.5s)
-✔ [4540/4546] Built InfinitaryCombinatorics.PCF.MenuRealize (1.6s)
-✔ [4541/4546] Built InfinitaryCombinatorics.PCF.MenuDomain (1.5s)
-✔ [4542/4546] Built InfinitaryCombinatorics.PCF.MenuConclusion (1.8s)
-✔ [4543/4546] Built InfinitaryCombinatorics.PCF.MenuGlobal (1.7s)
-✔ [4544/4546] Built InfinitaryCombinatorics.PCF (1.3s)
-✔ [4545/4546] Built InfinitaryCombinatorics (9.3s)
-Build completed successfully (4546 jobs).
+✔ [4544/4573] Built InfinitaryCombinatorics.PCF.ClubReading (2.2s)
+✔ [4545/4573] Built InfinitaryCombinatorics.PCF.ClubLawMaximum (1.5s)
+✔ [4546/4573] Built InfinitaryCombinatorics.PCF.ClubPressure (1.7s)
+✔ [4547/4573] Built InfinitaryCombinatorics.PCF.ClubPeakMap (1.6s)
+✔ [4548/4573] Built InfinitaryCombinatorics.PCF.ClubStabilize (1.5s)
+✔ [4549/4573] Built InfinitaryCombinatorics.PCF.ClubSelection (1.5s)
+✔ [4550/4573] Built InfinitaryCombinatorics.PCF.ClubStress (1.4s)
+✔ [4551/4573] Built InfinitaryCombinatorics.PCF.ClubPressureIdeal (1.5s)
+✔ [4552/4573] Built InfinitaryCombinatorics.PCF.ClubNormalCut (1.4s)
+✔ [4553/4573] Built InfinitaryCombinatorics.PCF.ClubContact (1.4s)
+✔ [4554/4573] Built InfinitaryCombinatorics.PCF.ClubAnchorRefinement (1.6s)
+✔ [4555/4573] Built InfinitaryCombinatorics.PCF.ClubEscapePressure (1.4s)
+✔ [4556/4573] Built InfinitaryCombinatorics.PCF.ClubEscapeChoice (1.5s)
+✔ [4557/4573] Built InfinitaryCombinatorics.PCF.ClubEvacuation (1.4s)
+✔ [4558/4573] Built InfinitaryCombinatorics.PCF.ClubFiniteScores (1.6s)
+✔ [4559/4573] Built InfinitaryCombinatorics.PCF.ClubStressUnion (1.4s)
+✔ [4560/4573] Built InfinitaryCombinatorics.PCF.ClubTrueLift (1.7s)
+✔ [4561/4573] Built InfinitaryCombinatorics.PCF.ClubMarginal (1.6s)
+✔ [4562/4573] Built InfinitaryCombinatorics.PCF.ClubScoreTransfer (1.7s)
+✔ [4563/4573] Built InfinitaryCombinatorics.PCF.ClubCommonSource (1.5s)
+✔ [4564/4573] Built InfinitaryCombinatorics.PCF.ClubHeightBound (1.6s)
+✔ [4565/4573] Built InfinitaryCombinatorics.PCF.ClubSourceRead (1.5s)
+✔ [4566/4573] Built InfinitaryCombinatorics.PCF.ClubJointBound (1.6s)
+✔ [4567/4573] Built InfinitaryCombinatorics.PCF.ClubStageMarginal (1.6s)
+✔ [4568/4573] Built InfinitaryCombinatorics.PCF.ClubStageExact (1.6s)
+✔ [4569/4573] Built InfinitaryCombinatorics.PCF.ClubStageBound (1.6s)
+✔ [4570/4573] Built InfinitaryCombinatorics.PCF.ClubScoreLaw (1.6s)
+✔ [4571/4573] Built InfinitaryCombinatorics.PCF (1.3s)
+✔ [4572/4573] Built InfinitaryCombinatorics (11s)
+Build completed successfully (4573 jobs).
