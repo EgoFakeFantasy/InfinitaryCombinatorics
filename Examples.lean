@@ -4328,6 +4328,28 @@ example (z : ThresholdStage k i U σ τ) (hu : U.IsUltrafilterDual) (hi : k i < 
     ThresholdResponse k i U σ τ := z.response hu hi
 end ThresholdTransferExamples
 
+section ThresholdArrivalExamples
+open PCF PcfProject Set Cardinal
+universe w
+variable {δ μ σ τ : Cardinal.{w}} {k : Point δ → Cardinal.{w}}
+  {i t : Point δ} {K U : PcfProject.Ideal (Point δ)}
+  {e : ℕ → Point δ} {c : ℕ → Cardinal.{w}} {C S : Set (Point δ)}
+  {G : Cardinal.{w} → Set (Point δ × ℕ)} {a d : ℕ}
+
+example {Z : Set ℕ} (r : ReachableHeights c σ Z) (p : FirstGapLadder k μ S i t a e c)
+    (h : CutRowData k μ G C) (hd : δ.IsRegular) (he : ∀ ξ < μ, ∃ j, ξ < k j)
+    (hσ : σ ≤ omegaSquareStep (k t)) : ∃ s ≥ t, σ = horizontalRow k 0 s :=
+  (r.square p h hd he hσ).receiver r.cofinal
+
+example {Z : Set ℕ} (r : ReachableHeights c σ Z) (p : FirstGapLadder k μ S i t a e c)
+    (h : CutRowData k μ G C) (hd : δ.IsRegular) (he : ∀ ξ < μ, ∃ j, ξ < k j)
+    (hσ : σ ≤ μ) (hn : ¬ PersistentLanding k t a c σ Z) :
+    ∃ q > t, Order.cof (Iio q) = ℵ₀ ∧ omegaSquareStep (k t) ≤ k q ∧
+      k q < σ ∧ σ ≤ pseudopower (k q) := by
+  obtain ⟨q,hq⟩ := (r.rigidity p h hd he hσ).resolve_left hn
+  exact ⟨q,hq.later,hq.countable,hq.jump,hq.accumulation.smaller,hq.accumulation.bound⟩
+end ThresholdArrivalExamples
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w

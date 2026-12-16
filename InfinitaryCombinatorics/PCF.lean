@@ -571,6 +571,15 @@ import InfinitaryCombinatorics.PCF.ThresholdDip
 import InfinitaryCombinatorics.PCF.ThresholdStage
 import InfinitaryCombinatorics.PCF.ThresholdResponse
 import InfinitaryCombinatorics.PCF.ThresholdTransfer
+import InfinitaryCombinatorics.PCF.ReachableHeights
+import InfinitaryCombinatorics.PCF.ReachableSupport
+import InfinitaryCombinatorics.PCF.ReceiverAccumulation
+import InfinitaryCombinatorics.PCF.ReceiverBlock
+import InfinitaryCombinatorics.PCF.ReceiverReentry
+import InfinitaryCombinatorics.PCF.ReceiverArrival
+import InfinitaryCombinatorics.PCF.ReceiverRigidity
+import InfinitaryCombinatorics.PCF.ReceiverBound
+import InfinitaryCombinatorics.PCF.ThresholdArrival
 import InfinitaryCombinatorics.PCF.ClubDefectSquare
 import InfinitaryCombinatorics.PCF.TerminalPanel
 import InfinitaryCombinatorics.PCF.TerminalFlatten
