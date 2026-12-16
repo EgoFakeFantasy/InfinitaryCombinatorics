@@ -683,6 +683,15 @@ import InfinitaryCombinatorics.PCF.JointIntervals
 import InfinitaryCombinatorics.PCF.InnerCutStack
 import InfinitaryCombinatorics.PCF.OuterCutStack
 import InfinitaryCombinatorics.PCF.OrderedIntervalScale
+import InfinitaryCombinatorics.PCF.ScaleBoundary
+import InfinitaryCombinatorics.PCF.SplitCellLift
+import InfinitaryCombinatorics.PCF.SplitScales
+import InfinitaryCombinatorics.PCF.SplitBoundary
+import InfinitaryCombinatorics.PCF.SplitOuterCut
+import InfinitaryCombinatorics.PCF.SplitInnerCuts
+import InfinitaryCombinatorics.PCF.SplitExactAssembly
+import InfinitaryCombinatorics.PCF.SplitExactCuts
+import InfinitaryCombinatorics.PCF.SplitExactLanding
 import InfinitaryCombinatorics.PCF.ClubDefectSquare
 import InfinitaryCombinatorics.PCF.TerminalPanel
 import InfinitaryCombinatorics.PCF.TerminalFlatten
