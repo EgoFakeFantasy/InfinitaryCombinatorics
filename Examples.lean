@@ -4628,6 +4628,35 @@ example {X : Type w} {J : PcfProject.Ideal X} {a : X × ℕ → Cardinal.{w}}
 
 end RelativeCutGeneratorsExamples
 
+section OrderedLowCutsExamples
+open PCF PcfProject Set Cardinal
+universe w
+variable {δ μ τ : Cardinal.{w}} {k : Point δ → Cardinal.{w}}
+  {i : Point δ} {e : ℕ → Point δ} {S C : Set (Point δ)} {R n : ℕ}
+  {G : Cardinal.{w} → Set (Point δ × ℕ)}
+  {x : Point δ → ℕ → Point δ} {q : Point δ → Point δ}
+  {Z : Point δ → ℕ → Point δ → Ordinal.{w}} {H : Point δ → Point δ → ℕ}
+  {K : PcfProject.Ideal (Point δ)} {P : PcfProject.Ideal (Point δ × ℕ)}
+  {D : Point δ → Cardinal.{w}}
+  {s : ∀ j, Point (D j) → Section (fun l => finStep (k l) (n+1))}
+  {F : Section (fun l => finStep (k l) (n+1))}
+
+example (z : OrderedCutAssembly k S i R e x Z H q s F)
+    (he : ((PcfProject.Ideal.finiteSet ℕ).pushforward e).Le K) :
+    (K.fubini (innerCutLaw x)).Eventually fun l => ∀ r : ℕ,
+      sectionOrd F l < jointCutOrdinal Z H q (l,r) ∧
+      jointCutOrdinal Z H q (l,r) < (finStep (k l) (n+1)).ord :=
+  z.band he
+
+example (z : OrderedCutAssembly k S i R e x Z H q s F) (h : CutRowData k μ G C)
+    (hk : K.IsProper) (he : ((PcfProject.Ideal.finiteSet ℕ).pushforward e).Le K)
+    (hp : P.IsProper) (hl : (K.fubini (innerCutLaw x)).Le (P.pushforward Prod.fst)) :
+    HasTrueCofinality (frame (fun p => widthAssigned k R (pairOwner q p)) P) (length τ) ↔
+    HasTrueCofinality (frame (fun p => (jointCutOrdinal Z H q p).cof) P) (length τ) :=
+  z.read h hk he hp hl
+
+end OrderedLowCutsExamples
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w
