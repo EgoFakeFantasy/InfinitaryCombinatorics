@@ -2176,6 +2176,11 @@ TowerAddresses.spectrum 和 bounded 表明：任取此 S 的子集，在其原�
 `ReturnedCutSpine.terminal` 给 W 的原终行真值 Ξ>κᵢ^{+(ω+ω)}；`.floor` 给每个晚正行 n 的真值至少 κₜ^{+(a+n+1)}>κᵢ^{+ω}，t 是原序列过 κᵢ^{+ω} 的第一个位置。这是由同一外积在内长度上的读数给出，不假定 K 在原终行直接读高。
 `.stationary_clean` 在 K 固定后只选一次 R′，对所有 r≥R′、所有 n（含 0，不限 r<a+n）和任意给定三套尺度，在余终度 κᵢ^{+(r+1)} 的驻集多切点同时保留真实三读数、合成边界，且 W 几乎处处内精确上界的余终度严格小于当地底基数。有限早行用真值唯一性一次避开，后行用上述实下界逐行排除。同律反序不能仅凭因子大小排除；这不是无条件 2.7。
 
+### Sh:805 2.7：先锁全行双 Fréchet 真值，再选律与三尺度
+
+`FiniteRowClub.stationary_locked` 保留回返梯 e 与原内梯 x，在 e 内取严格增子梯 f。对全部水平行（0 为终行，其余为正有限行），同时固定两组真余终度：直接在 f 上的 d、在 f 的 Fréchet 律与各 xⱼ 的 Fréchet 律合成的 W 上的 c。先用 `simultaneous_frechet_minima` 同步所有原行与内长度，再通过实际分裂映射还原 W。没有假设较低谱可数，没有互换乘积。c₀ 严格超过 κᵢ^{+(ω+ω)}，所有晚正行 c_{a+n+1} 严格超过 κᵢ^{+ω}。d 与 c 不混同。
+`FullReturnProducts.extension` 让任一延 W 的真理想（proper ideal） U 在原行读 c、在实际地址推前读 d；不要求 U 自身可分解。`LockedReadings.low` 对这些 U 的任一原正行实尺度上的真实切点给出低余终度界。`ReturnedCutSpine.locked_length`、`.locked_landing` 进一步对任一延 f 的 proper 外理想（包括 Fréchet 本身）及任意三套实尺度给出共同着陆和读数。门槛 R′ 在驻集多站上统一，先于站、行、延拓及尺度选择。子梯通过重选真值实现，不许要求它是预指定超滤的大集。尚未由原假设排除此驻集，未证无条件 2.7。
+
 ## 尾序尺度
 
 [ScalePoints](../InfinitaryCombinatorics/PCF/ScalePoints.lean) 在同一 universe 内分开尺度长度 X、坐标 I 和正规基数族 a。这里的比较是最终逐点严格小于。尺度要求每个截面都被某项最终严格支配。通常取 I 为奇异基数 κ 的共尾度，X 为 κ⁺。定理逐一列出对这些参数用到的条件。

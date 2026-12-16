@@ -4816,6 +4816,34 @@ example : ∃ ξ, omegaStep (omegaStep (k i)) < ξ ∧
 
 end AllHighReturnExamples
 
+section CommonFrechetReturnExamples
+open PCF PcfProject Set Cardinal
+universe w
+variable {δ μ : Cardinal.{w}} {k : Point δ → Cardinal.{w}}
+  {i t : Point δ} {e f : ℕ → Point δ} {S T : Set (Point δ)} {a n R r R' : ℕ}
+  {x : Point δ → ℕ → Point δ} {q : Point δ → Point δ}
+  {U : PcfProject.Ideal (Point δ)}
+  {B : Point δ → ℕ → Cardinal.{w}} {b c d : ℕ → Cardinal.{w}}
+  (p : ReturnedCutSpine k μ S T i t a R e x q B b)
+  (z : LockedReadings k i t a R' e f x c d)
+  (ha : ∀ j, ℵ₀ ≤ k j)
+  (hu : U.IsProper)
+  (he : (((PcfProject.Ideal.finiteSet ℕ).pushforward f).fubini (innerCutLaw x)).Le U)
+
+include p z ha hu he in
+example : HasTrueCofinality (frame (horizontalRow k 0) U) (length (c 0)) ∧
+    HasTrueCofinality (frame (horizontalRow k 0) (U.pushforward q)) (length (d 0)) :=
+  z.extension ha (p.split (PcfProject.Ideal.finiteSet_isProper.pushforward f) z.refinement)
+    hu he 0
+
+include z ha hu he in
+example (hr : R' ≤ r) :
+    ¬HasTrueCofinality (frame (horizontalRow k (n+1)) U)
+      (length (finStep (k i) (r+1))) :=
+  z.forbid ha hr hu he n
+
+end CommonFrechetReturnExamples
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w
