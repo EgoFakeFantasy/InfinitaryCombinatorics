@@ -1,4 +1,4 @@
-ℹ [3673/4575] Replayed Formalizations.A1.Check
+ℹ [3701/4641] Replayed Formalizations.A1.Check
 info: Formalizations/A1/Check.lean:91:0: 'InfinitaryCombinatorics.Formalizations.A1.cantorPair_closedForm' depends on axioms: [propext, Quot.sound]
 info: Formalizations/A1/Check.lean:92:0: 'InfinitaryCombinatorics.Formalizations.A1.countable_convex_partition' depends on axioms: [propext,
  Classical.choice,
@@ -19,28 +19,31 @@ info: Formalizations/A1/Check.lean:97:0: 'InfinitaryCombinatorics.Formalizations
 info: Formalizations/A1/Check.lean:98:0: 'InfinitaryCombinatorics.Formalizations.A1.KA_implies_KAomegaOne' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-✔ [4592/4616] Built InfinitaryCombinatorics.PCF.SignalSwitch (1.8s)
-✔ [4593/4616] Built InfinitaryCombinatorics.PCF.SignalTests (1.6s)
-✔ [4594/4616] Built InfinitaryCombinatorics.PCF.LowSignalRecovery (1.6s)
-✔ [4595/4616] Built InfinitaryCombinatorics.PCF.JointPositive (1.5s)
-✔ [4596/4616] Built InfinitaryCombinatorics.PCF.JointSignals (1.6s)
-✔ [4597/4616] Built InfinitaryCombinatorics.PCF.ReadoutMarker (1.5s)
-✔ [4598/4616] Built InfinitaryCombinatorics.PCF.JointLawSample (1.5s)
-✔ [4599/4616] Built InfinitaryCombinatorics.PCF.LawSection (1.4s)
-✔ [4600/4616] Built InfinitaryCombinatorics.PCF.SectionLift (1.4s)
-✔ [4601/4616] Built InfinitaryCombinatorics.PCF.SectionProduct (1.7s)
-✔ [4602/4616] Built InfinitaryCombinatorics.PCF.FixedMarginalSample (1.5s)
-✔ [4603/4616] Built InfinitaryCombinatorics.PCF.MovingReadout (1.6s)
-✔ [4604/4616] Built InfinitaryCombinatorics.PCF.PrescribedClubRead (1.4s)
-✔ [4605/4616] Built InfinitaryCombinatorics.PCF.CoupledSchedule (1.5s)
-✔ [4606/4616] Built InfinitaryCombinatorics.PCF.CoupledLabels (1.5s)
-✔ [4607/4616] Built InfinitaryCombinatorics.PCF.CoupledRead (1.4s)
-✔ [4608/4616] Built InfinitaryCombinatorics.PCF.CoupledRegion (1.7s)
-✔ [4609/4616] Built InfinitaryCombinatorics.PCF.ScheduledLift (1.5s)
-✔ [4610/4616] Built InfinitaryCombinatorics.PCF.ScheduleSupply (1.5s)
-✔ [4611/4616] Built InfinitaryCombinatorics.PCF.ContactScores (1.3s)
-✔ [4612/4616] Built InfinitaryCombinatorics.PCF.RescheduledScores (1.6s)
-✔ [4613/4616] Built InfinitaryCombinatorics.PCF.SmallCoupledCuts (1.4s)
-✔ [4614/4616] Built InfinitaryCombinatorics.PCF (1.4s)
-✔ [4615/4616] Built InfinitaryCombinatorics (14s)
-Build completed successfully (4616 jobs).
+✔ [4614/4641] Built InfinitaryCombinatorics.PCF.LabelQuotient (1.7s)
+✔ [4615/4641] Built InfinitaryCombinatorics.PCF.QuotientSection (1.8s)
+✔ [4616/4641] Built InfinitaryCombinatorics.PCF.QuotientUltra (1.6s)
+✔ [4617/4641] Built InfinitaryCombinatorics.PCF.ProjectionExtension (1.6s)
+✔ [4618/4641] Built InfinitaryCombinatorics.PCF.QuotientTruth (1.6s)
+✔ [4619/4641] Built InfinitaryCombinatorics.PCF.QuotientRange (1.4s)
+✔ [4620/4641] Built InfinitaryCombinatorics.PCF.InnerUpperTransfer (1.6s)
+✔ [4621/4641] Built InfinitaryCombinatorics.PCF.SourceBand (1.6s)
+✔ [4622/4641] Built InfinitaryCombinatorics.PCF.AddressBook (1.5s)
+✔ [4623/4641] Built InfinitaryCombinatorics.PCF.ActiveAddress (1.6s)
+✔ [4624/4641] Built InfinitaryCombinatorics.PCF.FiberCountable (1.5s)
+✔ [4625/4641] Built InfinitaryCombinatorics.PCF.FiberAddressTable (1.6s)
+✔ [4626/4641] Built InfinitaryCombinatorics.PCF.LateAddresses (1.4s)
+✔ [4627/4641] Built InfinitaryCombinatorics.PCF.FixedAddressQuotient (1.5s)
+✔ [4628/4641] Built InfinitaryCombinatorics.PCF.MovingAddressQuotient (1.6s)
+✔ [4629/4641] Built InfinitaryCombinatorics.PCF.FullSupportProjection (1.6s)
+✔ [4630/4641] Built InfinitaryCombinatorics.PCF.SumLawCongruence (1.5s)
+✔ [4631/4641] Built InfinitaryCombinatorics.PCF.HeightLawFamily (1.5s)
+✔ [4632/4641] Built InfinitaryCombinatorics.PCF.HeightLawReadout (1.6s)
+✔ [4633/4641] Built InfinitaryCombinatorics.PCF.TopHeightCodes (1.5s)
+✔ [4634/4641] Built InfinitaryCombinatorics.PCF.MixedHeightSpectrum (1.5s)
+✔ [4635/4641] Built InfinitaryCombinatorics.PCF.MixedHeightTop (1.5s)
+✔ [4636/4641] Built InfinitaryCombinatorics.PCF.MixedHeightTruth (1.5s)
+✔ [4637/4641] Built InfinitaryCombinatorics.PCF.MixedHeightEscape (1.4s)
+✔ [4638/4641] Built InfinitaryCombinatorics.PCF.AddressLawSpectrum (1.5s)
+✔ [4639/4641] Built InfinitaryCombinatorics.PCF (1.3s)
+✔ [4640/4641] Built InfinitaryCombinatorics (16s)
+Build completed successfully (4641 jobs).
