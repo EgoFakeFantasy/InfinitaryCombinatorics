@@ -2148,6 +2148,12 @@ TowerAddresses.spectrum 和 bounded 表明：任取此 S 的子集，在其原�
 
 `stationary_landing` 仅在给定复合尺度上应用一次驻集截点定理，就给外内同时命中的驻多实际截点。既不相交两个驻集，也不另造尺度初段。仅对给定的实际 Fubini 律，不把任一延拓当作 Fubini；没有断言外端点的共尾度已是指定原行。并非 2.7 全证。
 
+### Sh:805 2.7：原行三条给定尺度上的共同驻截点
+
+`FiniteRowClub.stationary_three_scales` 在取内外梯以前先交原有限行 club。固定内外梯、归属 q 后，对任意晚行 a+n 以及任意延外梯的超滤 K，`OrderedCutSpine.lengths` 给内梯同一行的真实长度 Dⱼ、其上外积与原压平积 W 的共同长度 τ。W 本身只需真理想；为调用有限行合法性，另取延 W 的超滤，逐项验证原支撑与所有尾条件，从而 τ≥κᵢ^{+(a+n+1)}。该延拓不替代 W。
+
+`SplitRowLength.scales` 供三方尺度。`OrderedCutSpine.landing` 对任意独立给定的内尺度、外尺度及同 W 的原行尺度，在每个 κᵢ<ν<τ 的正规 ν 处给驻多共同截点 α。另给的原行尺度与压平复合尺度在同一 α 取同一精确上界 g；投回原外尺度的真实截点 z，且 K 几乎处处在内尺度第 zⱼ 处仍为 g。只相交一次驻集和一个初段互共尾 club。各 ν 的驻集无需相交；未把 zⱼ 的共尾度预签为特定行，并非原 2.7 全证。
+
 ## 尾序尺度
 
 [ScalePoints](../InfinitaryCombinatorics/PCF/ScalePoints.lean) 在同一 universe 内分开尺度长度 X、坐标 I 和正规基数族 a。这里的比较是最终逐点严格小于。尺度要求每个截面都被某项最终严格支配。通常取 I 为奇异基数 κ 的共尾度，X 为 κ⁺。定理逐一列出对这些参数用到的条件。
