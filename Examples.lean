@@ -5195,6 +5195,32 @@ example (h : ∀ x : CutFiber P, x.law.IsUltrafilterDual)
 
 end CutColorReturnExamples
 
+section ReversalForkAlternativesExamples
+open PCF PcfProject Set Cardinal
+universe w
+variable {δ μ τ : Cardinal.{w}} {k : Point δ → Cardinal.{w}}
+  {G : Cardinal.{w} → Set (Point δ × ℕ)} {C E T D S : Set (Point δ)}
+  {W : Point δ → PcfProject.Ideal (Point δ)} {U : PcfProject.Ideal (Point δ)}
+  {s : ℕ → Point δ → Point δ} {a : ℕ} {i : Point δ}
+  {m r : ℕ → ℕ} {f : ℕ → Cardinal.{w}} {B : Point δ → ℕ} {z : Point δ → Point δ}
+
+example (h : CutRowData k μ G C) (v : ReversalSystem k μ E T D a W s)
+    (hS : S ⊆ T) (hs : PcfProject.Stationary S) :
+    PcfProject.Stationary (ForkSites k E S) := v.forks h hS hs
+
+example (v : ReversalPacket k G E T W s i U m r f B z)
+    (h : CutRowData k μ G C) {A : Type w} {J : PcfProject.Ideal A} (hA : #A ≤ δ)
+    (hp : J.IsProper) {o : A → Point δ} {y : A → ℕ}
+    (hs : U.Le (J.pushforward o)) (hb : J.Eventually fun x => y x < B (o x)) :
+    ReverseReadings k i J (z ∘ o) o (fun x => s (m (y x)) (o x)) (m ∘ y) (r ∘ y) :=
+  v.mixed h hA hp hs hb
+
+example (v : ReversalPacket k G E T W s i U m r f B z)
+    (h : CutRowData k μ G C) : ∃ t g τ, OriginalFork k E T i U z t g τ :=
+  v.fork h
+
+end ReversalForkAlternativesExamples
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w
