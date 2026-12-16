@@ -517,6 +517,11 @@ import InfinitaryCombinatorics.PCF.SquareAboveLadder
 import InfinitaryCombinatorics.PCF.SquareCompanion
 import InfinitaryCombinatorics.PCF.SquareLocalFailure
 import InfinitaryCombinatorics.PCF.CountableTerminalCertificates
+import InfinitaryCombinatorics.PCF.StripeFullJump
+import InfinitaryCombinatorics.PCF.CountableFullRows
+import InfinitaryCombinatorics.PCF.StrictBlockLadder
+import InfinitaryCombinatorics.PCF.StrictBlockRise
+import InfinitaryCombinatorics.PCF.StrictBlockTransfer
 import InfinitaryCombinatorics.PCF.ClubDefectSquare
 import InfinitaryCombinatorics.PCF.TerminalPanel
 import InfinitaryCombinatorics.PCF.TerminalFlatten

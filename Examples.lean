@@ -4188,6 +4188,19 @@ example (h : SquareCompanion k μ C i τ) :
   exact ⟨hm,p.higher.trans_le (p.width 0).2⟩
 end CountableTerminalCertificatesExamples
 
+section StrictBlockTransferExamples
+open PCF PcfProject Set Cardinal
+universe w
+variable {δ : Cardinal.{w}} {k : Point δ → Cardinal.{w}} {S : Set (Point δ)}
+  {i : Point δ} {a : ℕ} {e : ℕ → Point δ} {c : ℕ → Cardinal.{w}}
+
+example (p : StrictBlockLadder k S i a e c) :
+    FullRowsOn k ((PcfProject.Ideal.finiteSet ℕ).pushforward e) i a (c 0) := p.full
+
+example (p : StrictBlockLadder k S i a e c) :
+    omegaStep (omegaStep (k i)) < pseudopower (k i) := p.strict_pp
+end StrictBlockTransferExamples
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w

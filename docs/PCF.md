@@ -2017,6 +2017,12 @@ TowerAddresses.spectrum 和 bounded 表明：任取此 S 的子集，在其原�
 
 `FiniteRowClub.countable_terminal_certificates`（Sh:805 定理 2.7 障碍）：原失败时在任意给定 club 内取一个满足有限行要求的 C。或驻集多可数共尾度的站上有 ω² 界以上的真实终行梯，因而普通 pp 严格超界；或驻集多这样的站有一对原梯，第一条真读到非法 τ，第二条同时把终行和所有充分晚的正有限行读得严格高于 τ，且各行不超过第二条的终值。两梯同站但非同律；第一种情形高值可以合法，尚未排除任一情形。
 
+### Sh:805 定理 2.7：可数共尾度的严格双块障碍
+
+`FiniteRowClub.stationary_strict_ladders`：在原有限行与逐站 pp 假设下，若终行转移失败，对任意给定驻集 S 都有一个统一起始高度，驻集多个可数共尾度切点 i 各有一条位于 S∩i 的严格递增共尾原梯。终行在这条梯的余有限滤子上真读到严格高于 κᵢ^{+(ω+ω)} 的值，所有充分晚的正有限行（高度 n+1）在同一梯上真读到至少 κᵢ^{+(ω+n+1)} 且不高于该终值。所有读数均由普通 cf(κᵢ) 宽度实现。高值不一定是非法值。
+
+`FiniteRowClub.stationary_strict_pp` 因而把普通 pp 必要下界从大于等于改为严格大于，并把切点限制在可数共尾度。`FiniteRowClub.omega_of_countable_two_block_cap` 给出含等号的 club 上界充分条件。只需对 club 内可数共尾度的奇异切点设限；这个上界不是原假设，不据此宣称无条件转移。
+
 ## 尾序尺度
 
 [ScalePoints](../InfinitaryCombinatorics/PCF/ScalePoints.lean) 在同一 universe 内分开尺度长度 X、坐标 I 和正规基数族 a。这里的比较是最终逐点严格小于。尺度要求每个截面都被某项最终严格支配。通常取 I 为奇异基数 κ 的共尾度，X 为 κ⁺。定理逐一列出对这些参数用到的条件。
