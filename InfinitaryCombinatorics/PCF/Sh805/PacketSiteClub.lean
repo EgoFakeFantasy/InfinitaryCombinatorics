@@ -462,7 +462,8 @@ theorem FinitePacketMap.uniform (h : FinitePacketMap k C τ B F p)
     exact ⟨x.val,⟨x.property,hl⟩,hx⟩
   obtain ⟨x,hx,_⟩ := ha 0 hR.2.1
   letI : Nonempty A := ⟨⟨x,hx⟩⟩
-  have hct : A.Countable := (packetIndex_countable h.finite R).mono inter_subset_left
+  have hct : A.Countable := (packetIndex_countable h.finite R).mono
+    (show A ⊆ packetIndex F R from fun _ h => h.1)
   letI := hct.to_subtype
   obtain ⟨e,he⟩ := exists_surjective_nat A
   let P (l : ℕ) (T : Set ℕ) := U.Eventually fun i => ∃ m : ℕ, ∀ n ≥ m, n ∈ T →

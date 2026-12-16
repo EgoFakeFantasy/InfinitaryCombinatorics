@@ -61,8 +61,8 @@ theorem ordinary_book (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i) :
     let l (i : Point μ) := if h : ∃ x, e x = i then h.choose.val else 0
     refine ⟨l,fun ν hν => ⟨e ⟨ν,hν⟩,?_⟩⟩
     have h₀ : ∃ t, e t = e ⟨ν,hν⟩ := ⟨_,rfl⟩
-    unfold l
-    rw [dif_pos h₀,e.injective h₀.choose_spec]
+    have he₀ : l (e ⟨ν,hν⟩) = h₀.choose.val := dif_pos h₀
+    rw [he₀,e.injective h₀.choose_spec]
   obtain ⟨X,b,G,hit,gen,light⟩ := FirstTrace.book hr hp list
   exact ⟨X,b,G,fun _ h => hit ⟨h.1,h.2.2⟩,gen,light⟩
 

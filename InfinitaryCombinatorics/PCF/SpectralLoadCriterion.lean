@@ -43,8 +43,8 @@ theorem LightBook.prefix (book : LightBook a {ν | Possible a ν})
     exact pos (U.subset_small ev fun i w hi => hx (mem_iUnion.mpr ⟨i,hi,w⟩))
   refine ⟨e ⟨x,px⟩,?_⟩
   have h₀ : ∃ t, e t = e ⟨x,px⟩ := ⟨_,rfl⟩
-  unfold f
-  rw [dif_pos h₀,e.injective h₀.choose_spec]
+  have he₀ : f (e ⟨x,px⟩) = b h₀.choose.val := dif_pos h₀
+  rw [he₀,e.injective h₀.choose_spec]
 
 /-- At the actual factor limits, initial width at most μ and first
 occurrence width at most μ are both equivalent to a light book. -/

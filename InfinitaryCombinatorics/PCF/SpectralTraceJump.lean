@@ -92,8 +92,8 @@ theorem spectral_trace_jump (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i)
     obtain ⟨ν,hν,miss⟩ := loss f
     have h₀ : ∃ t, e t = e ⟨ν,hν⟩ := ⟨_,rfl⟩
     refine miss ⟨e ⟨ν,hν⟩,?_⟩
-    unfold f
-    rw [dif_pos h₀,e.injective h₀.choose_spec]
+    have he₀ : f (e ⟨ν,hν⟩) = h₀.choose.val := dif_pos h₀
+    rw [he₀,e.injective h₀.choose_spec]
   have hs := hl.singular hr hp
   have hf := first_trace_fixed hr hp hl big.le
   refine ⟨μ,hl,hs,hf,big,?_⟩

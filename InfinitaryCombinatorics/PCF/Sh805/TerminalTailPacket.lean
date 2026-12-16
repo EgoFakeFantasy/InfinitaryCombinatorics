@@ -48,7 +48,8 @@ theorem tail_address_cover (hk : ∀ j, ℵ₀ ≤ k j) (hp : ∀ j, #(Point δ)
         rw [Ideal.extendBy_isProper_iff_not_eventually]
         exact fun h => hn ⟨A,h⟩
     obtain ⟨W,hw,hle,hsm⟩ := exists_ultrafilterDual_ideal_extending_family J Q hA
-    obtain ⟨hl,hx⟩ := cutWindow.law hw hle (C := R) inter_subset_left
+    obtain ⟨hl,hx⟩ := cutWindow.law hw hle (C := R)
+      (show X ⊆ R ∩ Iio i from fun _ h => h.1)
     have he : W.Eventually fun t => (t,n+1) ∈ B τ := W.eventually_mono hx fun _ hy => hy.2
     obtain ⟨ν,_,hν⟩ := ultra_tcf_indexed
       (a := pairedRow k (fun _ => n)) (fun j => rowArray_regular hk (j,n+1)) hw

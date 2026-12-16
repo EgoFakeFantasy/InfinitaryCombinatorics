@@ -98,8 +98,8 @@ theorem strict_owner_gaps (hd : δ.IsRegular) (hs : PcfProject.Stationary E) :
   intro j hj l hjl hly
   refine ⟨?_,fun hl => hly.not_ge (hmin j l hl hjl)⟩
   have h : ∃ j, P l j := ⟨j,hj,hjl,hly⟩
-  unfold q
-  rw [dif_pos h]
+  have hq₀ : q l = h.choose := dif_pos h
+  rw [hq₀]
   obtain ⟨he,hl,hu⟩ := h.choose_spec
   exact le_antisymm
     (le_of_not_gt fun hj' => hly.not_ge ((hmin j _ he hj').trans hl.le))

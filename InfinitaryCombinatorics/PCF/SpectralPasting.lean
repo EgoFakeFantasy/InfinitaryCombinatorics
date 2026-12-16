@@ -38,9 +38,9 @@ theorem HasSpectralSystem.extend_rows (hr : ∀ i, (a i).IsRegular)
     ∃ C : Cardinal.{u} → Set I,
       (∀ ν, (belowIdeal a (Order.succ ν)).Small (· ∈ (C ν))) ∧
       (∀ ν W, (belowIdeal a (Order.succ ν)).Small W →
-        (belowIdeal a ν).Small (· ∈ ((W ∩ S) \ C ν : Set I))) ∧
+        (belowIdeal a ν).Small (· ∈ ((setOf W ∩ S) \ C ν : Set I))) ∧
       ∀ τ W, (belowIdeal a τ).Small W →
-        (belowIdeal a τ).Small (· ∈ {i | ∃ ν, OnSupport a W ν ∧ i ∈ C ν}) := by
+        (belowIdeal a τ).Small (· ∈ {i | ∃ ν, OnSupport a (setOf W) ν ∧ i ∈ C ν}) := by
   classical
   let d (i : S) := a i.val
   let p : S → I := Subtype.val
@@ -66,7 +66,7 @@ theorem HasSpectralSystem.extend_rows (hr : ∀ i, (a i).IsRegular)
   intro τ W hw
   have hx := hB.transfer (fun i => hr i.val) (fun i => pp i.val)
     (fun x => x.property) (fun ν h => ⟨⟨ν,h⟩,rfl⟩)
-  have small := (eq τ _).mpr (hx.cross_small (fun i => hr i.val) hr pp hw)
+  have small := (eq τ _).mpr (hx.cross_small (T := setOf W) (fun i => hr i.val) hr pp hw)
   refine (belowIdeal a _).subset_small small ?_
   rintro i ⟨ν,hν,j,hj,rfl⟩
   by_cases h : Possible d ν

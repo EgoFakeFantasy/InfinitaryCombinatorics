@@ -29,7 +29,11 @@ theorem read_local_cut {J : Ideal I} {τ : Cardinal.{u}}
     ∀ y : Point τ, y < z → J.Eventually fun i => f y i < v i
   let L (z : Point τ) (v : Section a) :=
     U z v ∧ ∀ w, U z w → J.Eventually fun i => v i ≤ w i
-  let e (z : Point τ) := if h : ∃ v, L z v then h.choose else (s.seq z : Section a)
+  have pick (z : Point τ) : ∃ v, (∃ w, L z w) → L z v := by
+    by_cases hz : ∃ w, L z w
+    · exact ⟨hz.choose,fun _ => hz.choose_spec⟩
+    exact ⟨s.seq z,fun h => (hz h).elim⟩
+  choose e he' using pick
   choose rnk hRank using fun v : Section a => s.cofinal v
   let rank : Section a → Point τ := rnk
   refine ⟨e,fun v => s.seq (rank v),?_⟩
@@ -55,13 +59,7 @@ theorem read_local_cut {J : Ideal I} {τ : Cardinal.{u}}
         (hv _ (hz t)))
       exact fun i h => le_of_not_gt fun hn =>
         (ht' t le_rfl i hn).not_ge ((show r t i ≤ f (rank (r t)) i from h.1).trans h.2.le)
-  have he : L z (e z) := by
-    unfold e
-    split
-    · rename_i h
-      exact h.choose_spec
-    · rename_i h
-      exact (h ⟨c,hcut⟩).elim
+  have he : L z (e z) := he' z ⟨c,hcut⟩
   exact ⟨z,J.eventually_mono (J.eventually_and (he.2 c hcut.1) (hcut.2 _ he.1))
     fun _ h => le_antisymm h.1 h.2⟩
 

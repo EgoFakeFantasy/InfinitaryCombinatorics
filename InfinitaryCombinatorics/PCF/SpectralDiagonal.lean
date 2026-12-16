@@ -24,8 +24,9 @@ def spectralDiagonal (a : I → Cardinal.{u}) (b : X → Cardinal.{u})
 theorem spectralDiagonal_generates (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i)
     (hg : ∀ x, Generates a (b x) (B (m x) x)) (ht : ∀ n, UnsplitSpectrum a (T n))
     (x : X) : Generates a (b x) (spectralDiagonal a b B T m x) := by
-  apply generator_of_ultra hr hp
-    ((belowIdeal a _).subset_small (hg x).small (fun _ h => h.1))
+  refine generator_of_ultra (S := spectralDiagonal a b B T m x) hr hp ?_ ?_
+  · exact (belowIdeal a _).subset_small (hg x).small
+      (fun i (h : i ∈ spectralDiagonal a b B T m x) => h.1)
   intro U hu hc
   have bad : U.Small (fun i => ∃ n ∈ Finset.range (m x + 1),
       OnSupport a (T n) (b x) ∧ i ∉ T n) := by

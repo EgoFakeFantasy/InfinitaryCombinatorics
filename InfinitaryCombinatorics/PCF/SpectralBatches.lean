@@ -51,7 +51,8 @@ theorem spectral_of_batches (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i)
   let C (x : X) := {i | i ∈ B (m x) x ∧ ∀ n ≤ m x, i ∈ A n (b x)}
   have hg (x : X) : Generates a (b x) (C x) := by
     have g : Generates a (b x) (B (m x) x) := Nat.find_spec (hit x)
-    apply generator_of_ultra hr hp ((belowIdeal a _).subset_small g.small (fun _ h => h.1))
+    refine generator_of_ultra (S := C x) hr hp ?_ ?_
+    · exact (belowIdeal a _).subset_small g.small (fun i (h : i ∈ C x) => h.1)
     intro U hu hτ small
     have bad := (U.finset_small_iff (Finset.range (m x + 1))
       (fun n i => i ∉ A n (b x))).mpr (fun n _ =>

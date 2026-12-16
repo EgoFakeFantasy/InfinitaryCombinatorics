@@ -249,8 +249,8 @@ theorem SlotMenu.schedule (u : SlotMenu G μ E a)
     exact le_rfl
   intro x b hb
   have hx : ∃ c, R x c := ⟨b,hb⟩
-  unfold s
-  rw [dif_pos hx,h x _ b hx.choose_spec hb]
+  have hs₀ : s x = u.row hx.choose := dif_pos hx
+  rw [hs₀,h x _ b hx.choose_spec hb]
 
 theorem SlotMenu.aligned (u : SlotMenu G μ E a) (w : ClubReservoir E P) :
     ∃ (f : Point δ → ℕ) (m : CutFiber P → ℕ), (∀ j, a ≤ f j) ∧ (∀ x, a ≤ m x) ∧
