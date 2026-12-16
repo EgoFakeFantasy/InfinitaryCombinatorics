@@ -4991,6 +4991,33 @@ example (w₀ : SharedCutWitness k G E T X Y i a R e x q L b c z)
 
 end OwnerAllSpectraExamples
 
+section MenuGlobalExamples
+open PCF PcfProject Set Cardinal
+universe w
+variable {δ μ : Cardinal.{w}} {k : Point δ → Cardinal.{w}}
+  {G : Cardinal.{w} → Set (Point δ × ℕ)} {C E T X Y Z : Set (Point δ)}
+  {i j : Point δ} {m n a R : ℕ} {e : ℕ → Point δ} {x : Point δ → ℕ → Point δ}
+  {q : Point δ → Point δ} {L : ℕ → Point δ → Cardinal.{w}} {b c : ℕ → Cardinal.{w}}
+  {z : ℕ × ℕ → Prop} {d : ℕ → ProfileRequest k e x L c a R}
+  {g : ℕ → Point δ → Ordinal.{w}} {η : ℕ → Point δ → Cardinal.{w}} {h u t : Point δ → ℕ}
+
+variable {r : ℕ → ℕ} {V : Set (Point δ)} {τ : Cardinal.{w}} {M : Set ℕ}
+  {F : Cardinal.{w} → Set ((Point δ × ℕ) ⊕ (Point δ × ℕ))} {N : ℕ}
+
+example (w₀ : WholeMenu k i a g r e x q Y Z u V t F N)
+    (hm : ∀ n, ∃ m ∈ M, n < r m) :
+    OnSupport (menuData k g) (menuSupport (menuPacket V q t) M)
+      (Order.succ (omegaStep (k i))) :=
+  w₀.unbounded hm
+
+example (w₀ : WholeMenu k i a g r e x q Y Z u V t F N)
+    (hχ : k i < τ)
+    (hp : OnSupport (menuData k g) (menuSupport (menuPacket V q t) M) τ) :
+    ¬OnSupport (menuData k g) (menuOriginals V q t a) τ :=
+  w₀.global_disjoint hχ hp
+
+end MenuGlobalExamples
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w
