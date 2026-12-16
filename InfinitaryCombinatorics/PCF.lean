@@ -615,6 +615,13 @@ import InfinitaryCombinatorics.PCF.LowCutAssembly
 import InfinitaryCombinatorics.PCF.LowCutSubstitution
 import InfinitaryCombinatorics.PCF.LowCutTransport
 import InfinitaryCombinatorics.PCF.LowCutOuter
+import InfinitaryCombinatorics.PCF.WidthTests
+import InfinitaryCombinatorics.PCF.WidthOrder
+import InfinitaryCombinatorics.PCF.WidthCofinal
+import InfinitaryCombinatorics.PCF.WidthTcf
+import InfinitaryCombinatorics.PCF.UnitFibre
+import InfinitaryCombinatorics.PCF.WidthAssignment
+import InfinitaryCombinatorics.PCF.WidthReadout
 import InfinitaryCombinatorics.PCF.ClubDefectSquare
 import InfinitaryCombinatorics.PCF.TerminalPanel
 import InfinitaryCombinatorics.PCF.TerminalFlatten

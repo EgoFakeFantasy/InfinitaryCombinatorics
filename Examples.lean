@@ -4440,6 +4440,33 @@ example (z : LowCutAssembly k S i R e x v H q)
 
 end LowCutOuterExamples
 
+section WidthReadoutExamples
+open PCF PcfProject Set Cardinal
+universe w
+variable {δ μ τ : Cardinal.{w}} {k : Point δ → Cardinal.{w}}
+  {i : Point δ} {K U : PcfProject.Ideal (Point δ)}
+  {e : ℕ → Point δ} {S C : Set (Point δ)} {R : ℕ}
+  {G : Cardinal.{w} → Set (Point δ × ℕ)} {M h : Point δ → ℕ}
+  {x : Point δ → ℕ → Point δ} {q : Point δ → Point δ}
+  {v : Point δ → ℕ → Point δ → Cardinal.{w}} {H : Point δ → Point δ → ℕ}
+
+example (z : LowCutAssembly k S i R e x v H q)
+    (hr : CutRowData k μ G C) (hj : K.IsProper)
+    (he : ((PcfProject.Ideal.finiteSet ℕ).pushforward e).Le K)
+    (hu : U.IsProper) (hle : (K.fubini (innerCutLaw x)).Le U)
+    (hm : U.Eventually fun l => h l ≤ M (q l)) :
+    HasTrueCofinality (frame (fun l => widthAssigned k R (q l,h l)) U) (length τ) ↔
+      HasTrueCofinality (frame (widthProfile v H q h) U) (length τ) :=
+  z.same_law_iff hr hj he hu hle hm
+
+example (z : LowCutAssembly k S i R e x v H q)
+    (hg : StrictMono k) (he : ((PcfProject.Ideal.finiteSet ℕ).pushforward e).Le K)
+    (hle : (K.fubini (innerCutLaw x)).Le U) :
+    U.Eventually fun l => widthProfile v H q h l < k l ∧ k l < k (q l) ∧
+      k (q l) < widthAssigned k R (q l,h l) := z.separated hg he hle h
+
+end WidthReadoutExamples
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w
