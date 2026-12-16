@@ -9,6 +9,7 @@
 | 接口 | 意义与范围 |
 |---|---|
 | [Arrow κ μ θ](../InfinitaryCombinatorics/Partitions/Calculus.lean) | κ → (μ)²_θ。参数顺序固定为底集大小、目标大小、颜色数。`PairPartition V K μ` 保留给定底集和色集，要求对称，只检查相异点。 |
+| [BracketArrow κ μ θ](../InfinitaryCombinatorics/Partitions/Bracket.lean) | κ → [μ]²_θ。在恰有 μ 个点的子集上至少遗漏一种颜色。否定等价于存在一个 `AllColors` 染色。相异点、[递增对与二元有限集](../InfinitaryCombinatorics/Partitions/BracketPairs.lean)、[Sym2 与二色情形](../InfinitaryCombinatorics/Partitions/BracketExamples.lean) 可互译。 |
 | [FiniteArrow V K n μ](../InfinitaryCombinatorics/Partitions/ErdosRado.lean) | 在有限子集上着色，只读大小为 n 的项。`finiteArrow_two_iff` 与对染色互译，颜色类型非空。 |
 | [CardinalPartition κ σ ρ targets](../InfinitaryCombinatorics/Partitions/Classical.lean) | σ 可以是无限基数。颜色 a 对应目标 targets a。定义要求 ρ ≠ 0，且 1 ≤ σ ≤ targets a ≤ κ。等目标有限指数情形由 `cardinalPartition_iff_finiteArrow` 连接。 |
 | [MixedArrow α β γ k](../InfinitaryCombinatorics/Partitions/Classical.lean) | 第 0 色要求序型 β，其余 k 色只要求基数 γ。通过 `PairColoring.sym2Equiv` 转换无序对，再以 `mixedArrow_one_iff` 转到互补图。 |
@@ -31,6 +32,8 @@ Import `InfinitaryCombinatorics`. The table above links each interface to its de
 - Erdős–Dushnik–Miller includes singular cardinals. The proofs of sharpness use first differences for 2^κ ↛ (κ⁺)²₂ and separating coordinates for 2^κ ↛ (3)²_κ. The order colouring rules out a full monochromatic square on any infinite cardinal.
 - Specker gives the positive relation for ω² against a triangle and the negative relation for each ωⁿ with finite n ≥ 3. Shelah’s theorem for problem 1219 retains both strict growth assumptions and the strict lower bound on the first power. This last result uses universe zero.
 - The uncountable delta-system lemma works on indexed finite supports. The regular-cardinal free-set theorem yields colour avoidance for uniformly small neighbourhoods.
+
+[Square brackets](../InfinitaryCombinatorics/Partitions/Bracket.lean) use the same parameter order. A witness to the negation hits all colours on every set of the target size. [Pair inputs](../InfinitaryCombinatorics/Partitions/BracketPairs.lean) include increasing pairs and two-element finite sets. [Applications](../InfinitaryCombinatorics/Partitions/BracketExamples.lean) cover Sym2, the two-colour Sierpiński obstruction and the countable-colour positive relation under CH. Diagonal entries never count.
 
 ## Sources
 

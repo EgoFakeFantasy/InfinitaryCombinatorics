@@ -1,4 +1,5 @@
 import InfinitaryCombinatorics.Principles.SquareTree
+import InfinitaryCombinatorics.Principles.WalkRows
 
 /-! Minimal walks. The word for a walk records the positions of its steps.
 To determine all words ending at or below i, record instead the finite list
@@ -21,19 +22,18 @@ noncomputable section
 
 def cuts (i : X) := {s | ∃ z, i < z ∧ s = W.C z ∩ Iio i}
 
-def step {i z : X} (h : i < z) : X :=
-  wellFounded_lt.min (W.C z ∩ Ici i) (by
-    obtain ⟨t,ht,h'⟩ := W.cofinal h
-    exact ⟨t,ht,h'⟩)
+def rows : WalkRows X := ⟨W.C,W.below,W.cofinal⟩
+
+def step {i z : X} (h : i < z) : X := W.rows.step h
 
 theorem step_mem {i z : X} (h : i < z) : W.step h ∈ W.C z ∩ Ici i :=
-  wellFounded_lt.min_mem _ _
+  W.rows.step_mem h
 
 theorem step_lt {i z : X} (h : i < z) : W.step h < z :=
-  W.below z (W.step_mem h).1
+  W.rows.step_lt h
 
 theorem step_le {i z t : X} (h : i < z) (ht : t ∈ W.C z) (hi : i ≤ t) : W.step h ≤ t :=
-  wellFounded_lt.min_le (s := W.C z ∩ Ici i) ⟨ht,hi⟩
+  W.rows.step_le h ht hi
 
 def pos {i z : X} (h : i < z) : W.C z := ⟨W.step h,(W.step_mem h).1⟩
 
