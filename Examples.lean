@@ -4370,6 +4370,29 @@ example (z : RowThreshold k t c σ) (p : FirstGapLadder k μ S i t a e c)
   (((z.decode_square p h hd he hTop).palette p h).least_or_cross p h z |>.resolve_left hn).2
 end HeightPaletteTransferExamples
 
+section FirstBlockTransferExamples
+open PCF PcfProject Set Cardinal
+universe w
+variable {δ μ : Cardinal.{w}} {k : Point δ → Cardinal.{w}}
+  {i t : Point δ} {K : PcfProject.Ideal (Point δ)}
+  {e : ℕ → Point δ} {b c : ℕ → Cardinal.{w}} {S : Set (Point δ)}
+  {a R : ℕ}
+
+example (w : SimultaneousFirstBlock k μ S i t a R e c b) (n : ℕ) :
+    FirstBlockCuts k i ((PcfProject.Ideal.finiteSet ℕ).pushforward e)
+      (a+n) (c (n+1)) (finStep (k i) (R+1)) :=
+  w.cuts _ (PcfProject.Ideal.finiteSet_isProper.pushforward e) (fun _ h => h) n R le_rfl
+
+example (w : SimultaneousFirstBlock k μ S i t a R e c b)
+    (hj : K.IsProper) (he : ((PcfProject.Ideal.finiteSet ℕ).pushforward e).Le K)
+    (n r : ℕ) (hr : R ≤ r)
+    (s : Point (c (n+1)) → Section (fun j => finStep (k j) (a+n+1)))
+    (p : RowScale K s) (z : Point (c (n+1))) (hz : Order.cof (Iio z) = finStep (k i) (r+1))
+    g (hg : ScaleCut K s z g) : K.Eventually fun j => (g j).cof < k j :=
+  (w.cuts K hj he n r hr).all_low s p z hz g hg
+
+end FirstBlockTransferExamples
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w
