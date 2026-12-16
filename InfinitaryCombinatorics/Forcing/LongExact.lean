@@ -31,19 +31,27 @@ variable (h : LongLimit e) (reg : Order.cof I = #I)
 
 include h reg proper size ch
 
+/-- A matching lower bound on the dominating number supplies the
+distinct reals. The upper bound uses local representatives. -/
+theorem continuum_of_dominating (regular : (#I).IsRegular)
+    (d : DominatingValue PartitionName PartitionName (leStar (B := B)) #I) :
+    LongContinuumValue B #I := by
+  have big := aleph_one_le_iff.mpr (h.unc.trans_eq reg)
+  have r : (Order.cof I).IsRegular := reg.symm ▸ regular
+  exact ⟨fun _ lt v hv => h.no_countable_enum r proper v hv lt,
+    fun _ _ l lt _ hv => h.cc.noCollapse r (reg.le.trans l) lt hv,
+    d.distinct,h.continuum_upper reg proper size (ch.le.trans big)⟩
+
 theorem unbounded_steps (regular : (#I).IsRegular)
     (fresh : ∀ i, ∃ v : ℕ → ℕ → B, PartitionName v ∧
       ∀ w, PartitionName w → leStar v (liftName (e i) w) = ⊥) :
     DominatingValue PartitionName PartitionName (leStar (B := B)) #I ∧
     LongContinuumValue B #I := by
   have big := aleph_one_le_iff.mpr (h.unc.trans_eq reg)
-  have r : (Order.cof I).IsRegular := reg.symm ▸ regular
   have d := h.dominating reg (fun i => by
     obtain ⟨F,s,ok,dom⟩ := ((proper i).baire_slalom_ch (size i) ch).1.2.1
     exact ⟨F,s.trans big,ok,dom⟩) fresh
-  exact ⟨d,fun _ lt v hv => h.no_countable_enum r proper v hv lt,
-    fun _ _ l lt _ hv => h.cc.noCollapse r (reg.le.trans l) lt hv,
-    d.distinct,h.continuum_upper reg proper size (ch.le.trans big)⟩
+  exact ⟨d,h.continuum_of_dominating reg proper size ch regular d⟩
 
 theorem dominating_steps (regular : (#I).IsRegular)
     (dom : ∀ i, ∃ v : ℕ → ℕ → B, PartitionName v ∧

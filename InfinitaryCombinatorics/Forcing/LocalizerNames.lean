@@ -52,22 +52,28 @@ theorem captures (grow : Grows h) (f : ℕ → ℕ) :
 def highest (h : ℕ → ℕ) (n : ℕ) (t : NatSlot h n) := t.val.sup id
 noncomputable def real (h : ℕ → ℕ) := mapName (highest h) (generic h)
 
-theorem dominates (grow : Grows h) (f : ℕ → ℕ) :
-    PartitionName (real h) ∧ leStar (checkName _ f) (real h) = ⊤ := by
-  refine ⟨(partition grow).map _,top_unique ((captures grow f).ge.trans ?_)⟩
+theorem leStar_of_caught {B : Type} [CompleteBooleanAlgebra B]
+    {v : ∀ n, NatSlot h n → B} (hv : PartitionName v) {x : ℕ → ℕ → B}
+    (hit : tailValue (caught h) x v = ⊤) :
+    leStar x (mapName (E := fun _ => ℕ) (highest h) v) = ⊤ := by
+  refine top_unique (hit.ge.trans ?_)
   refine iSup_mono fun k => iInf_mono fun n => iInf_mono fun hn =>
     le_iInf fun a => le_iInf fun b => le_iInf fun bad => ?_
   apply le_compl_iff_disjoint_right.mpr
   apply disjoint_iff.mpr
   by_contra nz
-  obtain ⟨s,pos⟩ := (partition grow).possible nz n
-  have e := event_of_compatible (T := fun t => highest h n t = b) (partition grow) pos
+  obtain ⟨s,pos⟩ := hv.possible nz n
+  have e := event_of_compatible (T := fun t => highest h n t = b) hv pos
     (inf_le_right.trans inf_le_right)
   have miss : ¬ caught h n a s := fun ha => bad
     ((Finset.le_sup (f := id) ha).trans_eq e)
   exact pos (bot_unique ((le_inf (le_inf (inf_le_left.trans (inf_le_right.trans inf_le_left))
     inf_le_right) (inf_le_left.trans (inf_le_left.trans ((iInf_le _ a).trans
       ((iInf_le _ s).trans (iInf_le _ miss)))))).trans inf_compl_eq_bot.le))
+
+theorem dominates (grow : Grows h) (f : ℕ → ℕ) :
+    PartitionName (real h) ∧ leStar (checkName _ f) (real h) = ⊤ := by
+  exact ⟨(partition grow).map _,leStar_of_caught (partition grow) (captures grow f)⟩
 
 theorem not_sigmaFrechet (grow : Grows h) : ¬ SigmaFrechetLinked (Poset h) := by
   intro link

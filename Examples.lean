@@ -6587,4 +6587,21 @@ example {h : ℕ → ℕ} (grow : Localizer.Grows h) (ch : (𝔠 : Cardinal.{0})
     ¬ LaverProperty (Localizer.Algebra h) ∧ FamilyValues (Localizer.Algebra h) ℵ₁ :=
   ⟨Localizer.not_laver grow,(Localizer.invariants_ch grow ch).2.2⟩
 
+variable {P : Type} [Preorder P] {w : ℕ → ℕ}
+
+example (grow : Localizer.Grows w) (cc : CCC P) :
+    ProperOnClub (RelativeLocalizer.Stage P w) :=
+  (RelativeLocalizer.ccc grow cc).properOnClub
+
+example (v : ℕ → ℕ → Completion P) (hv : PartitionName v) :
+    leStar (liftName RelativeLaver.projection.embed v) (RelativeLaver.real (P := P)) = ⊤ :=
+  RelativeLaver.dominates v hv
+
+example {B I : Type} [CompleteBooleanAlgebra B] [LinearOrder I]
+    {Q : I → Type} [∀ i, Preorder (Q i)]
+    {e : ∀ i, CompleteLatticeHom (Completion (Q i)) B}
+    (limit : LongLimit e) (grow : Localizer.Grows w) (step : LongLimit.LocalizerSteps e w) :
+    TailPair B (caught w) (Order.cof I) (Order.cof I) :=
+  (limit.localizer grow step).1
+
 end InfinitaryCombinatorics.Forcing
