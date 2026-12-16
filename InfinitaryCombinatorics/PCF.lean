@@ -713,6 +713,14 @@ import InfinitaryCombinatorics.PCF.SplitEarlierRead
 import InfinitaryCombinatorics.PCF.SplitRowReversal
 import InfinitaryCombinatorics.PCF.ProfileReversal
 import InfinitaryCombinatorics.PCF.SplitLowOrShift
+import InfinitaryCombinatorics.PCF.MarginRecurrence
+import InfinitaryCombinatorics.PCF.MarginPairs
+import InfinitaryCombinatorics.PCF.MarginPullback
+import InfinitaryCombinatorics.PCF.MarginComparison
+import InfinitaryCombinatorics.PCF.MarginSamples
+import InfinitaryCombinatorics.PCF.MarginGrid
+import InfinitaryCombinatorics.PCF.MarginReflection
+import InfinitaryCombinatorics.PCF.RecurrentMargins
 import InfinitaryCombinatorics.PCF.ClubDefectSquare
 import InfinitaryCombinatorics.PCF.TerminalPanel
 import InfinitaryCombinatorics.PCF.TerminalFlatten
