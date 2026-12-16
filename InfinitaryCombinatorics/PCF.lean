@@ -217,3 +217,12 @@ import InfinitaryCombinatorics.PCF.Sh805.AddressTables
 import InfinitaryCombinatorics.PCF.Sh805.AddressReversal
 import InfinitaryCombinatorics.PCF.Sh805.ReversalPackets
 import InfinitaryCombinatorics.PCF.Sh805.ReversalForks
+import InfinitaryCombinatorics.PCF.Sh805.ScaleCuts
+import InfinitaryCombinatorics.PCF.Sh805.SplitLandings
+import InfinitaryCombinatorics.PCF.Sh805.CutProfiles
+import InfinitaryCombinatorics.PCF.Sh805.ProfileRectangles
+import InfinitaryCombinatorics.PCF.Sh805.OwnerLaws
+import InfinitaryCombinatorics.PCF.Sh805.OwnerEndpoints
+import InfinitaryCombinatorics.PCF.Sh805.OwnerBands
+import InfinitaryCombinatorics.PCF.Sh805.ProfileMenus
+import InfinitaryCombinatorics.PCF.Sh805.WholeSpectra
