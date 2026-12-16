@@ -141,7 +141,8 @@ theorem TailScale.positive_bad_of_transfer (hr : θ.IsRegular) (hi : #I < θ) (h
   have hb := F.stationary_bad_of_transfer (fun i => (ha.below i).le)
     ((Order.le_succ _).trans_eq (mk_ord_toType _).symm) hr hi (ht.trans_lt hc) h
   change ¬ ShelahSmall {z | Order.cof (Iio z) = θ ∧ BadAt F.seq z}
-  rw [F.shelahSmall_iff_ns_on_bad hm ha (fun _ e => e.2),
+  rw [F.shelahSmall_iff_ns_on_bad hm ha
+    (S := {z | Order.cof (Iio z) = θ ∧ BadAt F.seq z}) (fun _ e => e.2),
     PcfProject.nonstationary_iff_not_stationary,not_not]
   exact hb
 

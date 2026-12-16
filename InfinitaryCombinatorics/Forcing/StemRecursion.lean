@@ -31,7 +31,7 @@ theorem table (ord : o.le = Ext F A) (big : ℵ₀ ≤ #I) (pow : #I ^ ℵ₀ = 
   classical
   haveI : Nonempty (Reals o) :=
     ⟨⟨_,check_partition (B := Completion (Stage o)) (fun _ : ℕ => (0 : ℕ))⟩⟩
-  have le : #(Reals o) ≤ #I := (mk_set_le _).trans (name_count ord big pow)
+  have le : #(Reals o) ≤ #I := (mk_subtype_le _).trans (name_count ord big pow)
   obtain ⟨d⟩ := (show Nonempty (Reals o ↪ I) from le)
   let e := Function.invFun d
   exact ⟨fun p j n a => cone (cond o p) ≤ event ((e j).val n) (fun b => R b a),

@@ -67,7 +67,7 @@ theorem gamma_pack (hc : A.Countable) (ha : A.Nonempty)
 
 theorem gamma_mono (sub : A ⊆ B) (hx : UniversalGamma (generatedIdeal B) X) :
     UniversalGamma (generatedIdeal A) X :=
-  ⟨hx.1,fun _ hb => hx.2 _ (ideal_grow sub hb)⟩
+  ⟨hx.1,fun b hb => hx.2 b (ideal_grow sub hb)⟩
 
 /-- A packed response is either finite (already small) or an actual
 member. In both cases it lies inside the union of the input rows. -/

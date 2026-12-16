@@ -104,7 +104,7 @@ theorem aleph_omega_fourth_cof :
       ℵ_ (Ordinal.omega (4 : Ordinal.{u})) := by
   have h := aleph_fourth_cof isSingular_aleph_omega0.{u} (by simp)
   simpa only [Ordinal.card_omega0,Function.iterate_succ_apply',Function.iterate_zero_apply,
-    ← aleph_zero, succ_aleph,ord_aleph] using h
+    ← aleph_zero, succ_aleph,ord_aleph] using! h
 
 /-- The countable power is below the critical aleph exactly when
 the continuum is. No small-continuum hypothesis is needed for the iff. -/
@@ -116,6 +116,6 @@ theorem aleph_omega_fourth_power_iff :
     (le_refl ℵ₀) le_rfl (by simp) (by simp)
   rw [← he,power_self_eq (le_refl ℵ₀)] at h
   simpa only [Function.iterate_succ_apply',Function.iterate_zero_apply,
-    ← aleph_zero, succ_aleph,ord_aleph] using h
+    ← aleph_zero, succ_aleph,ord_aleph] using! h
 
 end InfinitaryCombinatorics.PCF

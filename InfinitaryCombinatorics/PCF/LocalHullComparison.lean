@@ -21,10 +21,18 @@ noncomputable def cofAnchor (y : Point μ) : Point μ :=
         rw [mk_univ]
         exact initial_small y))⟩
 
+/-- Both ordinal coordinates embed the same initial segment into the ordinals. -/
+private theorem point_typein (y : Point μ) :
+    Ordinal.typein (α := Point μ) (· < ·) y = (Ordinal.ToType.mk.symm y).val := by
+  let e := PrincipalSeg.relIsoTrans (Ordinal.ToType.mk (o := μ.ord)).symm.toRelIsoLT
+    (PrincipalSeg.ofElement (· < ·) μ.ord)
+  exact congrArg (fun f : @PrincipalSeg (Point μ) Ordinal.{u} (· < ·) (· < ·) => f y)
+    (Subsingleton.elim (Ordinal.typein (· < ·)) e)
+
 theorem predecessor_size (y : Point μ) : #(Iio y) =
     (Ordinal.ToType.mk.symm y).val.card := by
-  rw [← Ordinal.card_type ((· < ·) : Iio y → Iio y → Prop),Ordinal.type_Iio_lt]
-  rfl
+  rw [← Ordinal.card_type ((· < ·) : Iio y → Iio y → Prop),Ordinal.type_Iio_lt,
+    point_typein]
 
 theorem cofAnchor_card (y : Point μ) :
     #(Iio (cofAnchor y)) = Order.cof (Iio y) := by
@@ -139,7 +147,7 @@ theorem cofAnchor_key {κ : Cardinal.{u}} (hk : κ.IsRegular) (hκ : κ < μ) :
   let y : Point μ := Ordinal.ToType.mk ⟨κ.ord,ord_lt_ord.mpr hκ⟩
   have hy : (Ordinal.ToType.mk.symm y).val = κ.ord := by simp [y]
   have hco : Order.cof (Iio y) = κ := by
-    rw [← Ordinal.cof_type,Ordinal.type_Iio_lt]
+    rw [← Ordinal.cof_type,Ordinal.type_Iio_lt,point_typein]
     exact (congrArg Ordinal.cof hy).trans hk.cof_ord
   refine ⟨y,⟨?_,by rw [predecessor_size,hy,card_ord]⟩,?_⟩
   · apply Ordinal.ToType.mk.symm.injective

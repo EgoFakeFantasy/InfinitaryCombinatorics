@@ -116,7 +116,7 @@ theorem smallOn_isGreatest (hk : ℵ₀ ≤ κ) (hi : #I ≤ κ) (hr : ∀ i, (a
     (show Possible b ρ from ⟨((possible_restrict_iff hreg T).mpr htop.onSupport).1,U,hu,ht⟩)
   have hrest : OnSupport b (T \ B) τ := by
     obtain ⟨V,hv,hn,hv'⟩ := hτ'
-    have hs := positive_threshold b hv hv' (Order.succ_le_of_lt hρτ) B hB.small
+    have hs := positive_threshold b hv hv' (Order.succ_le_of_lt hρτ) B.Mem hB.small
     refine ⟨V,hv,fun h => hn (V.subset_small (V.union_small hs h) ?_),hv'⟩
     intro i hi'
     exact or_iff_not_imp_left.mpr fun h' => ⟨hi',h'⟩

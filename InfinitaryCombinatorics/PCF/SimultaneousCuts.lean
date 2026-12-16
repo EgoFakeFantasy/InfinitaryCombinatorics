@@ -71,15 +71,13 @@ theorem SuccessorProbes.high_rows (p : SuccessorProbes a μ k g r)
     exact finStep_lt (max_lt hl (hb i)) hm _
   · intro ξ hξ
     obtain ⟨i,hi⟩ := ht ξ hξ
-    apply (pointNS_normal hd hu).2
+    apply (pointNS_normal hd hu).2 {z | ¬ ξ < a (r j z)}
     refine ⟨_,PcfProject.isClub_Ici i,fun z hz hn => hn ?_⟩
-    dsimp only
     rw [p.row]
     exact (hi.trans_le ((hg.monotone hz).trans (le_max_right _ _))).trans (lt_finStep_succ _ _)
   · obtain ⟨i,hi⟩ := ht δ hl
-    apply (pointNS_normal hd hu).2
+    apply (pointNS_normal hd hu).2 {z | ¬ a (r j z) ≤ finStep (k z) (j.val + 1)}
     refine ⟨_,PcfProject.isClub_Ici i,fun z hz hn => hn ?_⟩
-    dsimp only
     rw [p.row,max_eq_right (hi.trans_le (hg.monotone hz)).le]
   intro l
   let m : Fin n := ⟨l.val,by omega⟩

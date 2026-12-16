@@ -43,8 +43,7 @@ theorem prefixCode_exists (hk : κ.IsRegular) {A : Point κ → Set (Point κ)}
   have hm : StrictMono e := fun {_ i} h => (note i).1 _ h
   refine ⟨fun B => e (Function.invFun A B),fun x => A (Function.invFun e x),
     fun B h => ?_,fun B h => ?_,fun _ _ => (note _).2.2⟩
-  · dsimp only
-    rw [Function.leftInverse_invFun hm.injective]
+  · rw [Function.leftInverse_invFun hm.injective]
     exact Function.invFun_eq h
   · have hb := (note (Function.invFun A B)).2.1
     rw [Function.invFun_eq h] at hb
