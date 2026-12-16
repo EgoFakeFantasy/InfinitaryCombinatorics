@@ -197,11 +197,33 @@ private theorem fullLabel_exists (hf : ℵ_ μ.ord = μ) {κ : Cardinal.{u}}
 
 private theorem fullLabel_high {x : Point μ} (hx : ℵ₁ < Order.cof (Iio x)) :
     Order.IsSuccLimit (fullLabel x) ∧ ℵ₁ < (fullLabel x).ord.cof := by
-  rw [Order.cof_Iio] at hx
+  let e := (Ordinal.ToType.mk (o := μ.ord)).symm
+  let o : Ordinal.{u} := (e x).val
+  let ei : Iio x ≃o Iio o :=
+    { toFun := fun y => ⟨(e y.val).val, e.strictMono y.property⟩
+      invFun := fun y => ⟨e.symm ⟨y.val, y.property.trans (e x).property⟩,
+        e.symm.strictMono (show (⟨y.val, y.property.trans (e x).property⟩ : Iio μ.ord) < e x from
+          y.property)⟩
+      left_inv := by
+        intro y
+        apply Subtype.ext
+        exact e.symm_apply_apply y.val
+      right_inv := by
+        intro y
+        apply Subtype.ext
+        exact congrArg Subtype.val (e.apply_symm_apply
+          (⟨y.val, y.property.trans (e x).property⟩ : Iio μ.ord))
+      map_rel_iff' := by
+        intro y z
+        exact e.le_iff_le }
+  have hx' : ℵ₁ < o.cof := by
+    rw [← Ordinal.cof_toType, ← (ei.trans (Ordinal.ToType.mk (o := o))).cof_congr]
+    exact hx
+  change ℵ₁ < (Ordinal.ToType.mk.symm x).val.cof at hx'
   have hl : Order.IsSuccLimit (Ordinal.ToType.mk.symm x).val :=
-    Ordinal.one_lt_cof_iff.mp ((one_lt_aleph0.trans aleph0_lt_aleph_one).trans hx)
+    Ordinal.one_lt_cof_iff.mp ((one_lt_aleph0.trans aleph0_lt_aleph_one).trans hx')
   refine ⟨isNormal_aleph.map_isSuccLimit hl,?_⟩
-  simpa only [fullLabel,ord_aleph,Ordinal.cof_omega hl] using hx
+  simpa only [fullLabel,ord_aleph,Ordinal.cof_omega hl] using hx'
 
 /-- The original fixed-point cover. There is no auxiliary square,
 power-set, or inner-model hypothesis. -/
@@ -209,8 +231,8 @@ theorem ShelahStrong.fixed_point_covers (h : ShelahStrong.{u}) (M : Cardinal.{u}
     FixedPointCovers M := by
   classical
   intro μ
-  induction μ using Cardinal.lt_wf.induction with
-  | h μ ih =>
+  refine Cardinal.lt_wf.induction μ ?_
+  · intro μ ih
     intro hμ hm hc hf
     have hs : μ.IsSingular := ⟨hm.le,(hc.trans_lt hm).ne⟩
     have hω : Order.succ (ℵ₀ : Cardinal.{u}) = ℵ₁ := succ_aleph0
