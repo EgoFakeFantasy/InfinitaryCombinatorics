@@ -4350,6 +4350,26 @@ example {Z : Set ℕ} (r : ReachableHeights c σ Z) (p : FirstGapLadder k μ S i
   exact ⟨q,hq.later,hq.countable,hq.jump,hq.accumulation.smaller,hq.accumulation.bound⟩
 end ThresholdArrivalExamples
 
+section HeightPaletteTransferExamples
+open PCF PcfProject Set Cardinal
+universe w
+variable {δ μ σ τ : Cardinal.{w}} {k : Point δ → Cardinal.{w}}
+  {i t : Point δ} {K U : PcfProject.Ideal (Point δ)}
+  {e : ℕ → Point δ} {c : ℕ → Cardinal.{w}} {C S : Set (Point δ)}
+  {G : Cardinal.{w} → Set (Point δ × ℕ)} {a d : ℕ}
+
+example (z : RowThreshold k t c σ) (p : FirstGapLadder k μ S i t a e c)
+    (h : CutRowData k μ G C) (hd : δ.IsRegular) (he : ∀ ξ < μ, ∃ j, ξ < k j)
+    (hTop : c 0 ≤ omegaSquareStep (k t)) : (lateValues c).Finite :=
+  (z.decode_square p h hd he hTop).finite p h
+
+example (z : RowThreshold k t c σ) (p : FirstGapLadder k μ S i t a e c)
+    (h : CutRowData k μ G C) (hd : δ.IsRegular) (he : ∀ ξ < μ, ∃ j, ξ < k j)
+    (hTop : c 0 ≤ omegaSquareStep (k t)) (hn : ¬ PersistentLanding k t a c σ univ) :
+    IsCofinal {n | σ < c (n+1) ∧ c (n+2) < σ} :=
+  (((z.decode_square p h hd he hTop).palette p h).least_or_cross p h z |>.resolve_left hn).2
+end HeightPaletteTransferExamples
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w
