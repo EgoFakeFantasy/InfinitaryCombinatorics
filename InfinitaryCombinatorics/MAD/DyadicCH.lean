@@ -41,7 +41,7 @@ theorem answer_task (hs : SmallFamily densityZero A)
         exact ⟨B,s,o,fun _ _ sm _ _ => ⟨_,sm,hit⟩⟩
       obtain ⟨i,C,B,t,s,o,bad⟩ := blocker hs hc seq ready
       refine ⟨B,s,o,fun D h sm _ ok => ?_⟩
-      obtain ⟨_,⟨j,rfl⟩,dis⟩ := (ok i).2 _ ((ideal_grow h t).union sm)
+      obtain ⟨_,⟨j,rfl⟩,dis⟩ := (ok i).2 (C ∪ B) ((ideal_grow h t).union sm)
       exact (bad j dis).elim
     exact ⟨∅,null.1,null.2,fun _ _ _ seq' => (seq seq').elim⟩
   by_cases valid : ∀ k, (blockRows Y k).Finite ∧ blockRows Y k ⊆ full k
