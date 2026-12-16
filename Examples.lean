@@ -5048,6 +5048,36 @@ example (w₀ : ClubScoreTower k E P s W) (h : CutRowData k μ G C)
 
 end ClubScoreLawExamples
 
+section MovingTriangleSupplyExamples
+open PCF PcfProject Set Cardinal
+universe w
+variable {δ μ τ : Cardinal.{w}} {k b : Point δ → Cardinal.{w}}
+  {G : Cardinal.{w} → Set (Point δ × ℕ)} {C E : Set (Point δ)}
+  {V : PcfProject.Ideal (Point δ)} {a : ℕ}
+  {L : PcfProject.Ideal (Point δ × Point δ)}
+
+example (w₀ : ClubReservoir E (HighContact k E a))
+    (h : CutRowData k μ G C) (hd : δ.IsRegular) :
+    (clubTriangle (HighContact k E a) hd h.uncountable).pushforward Prod.snd =
+      (pointNS hd h.uncountable).localize E :=
+  (w₀.projections hd h.uncountable).2
+
+example (w₀ : ClubReservoir E (HighContact k E a))
+    (h : CutRowData k μ G C) (hd : δ.IsRegular)
+    (hv : V.IsUltrafilterDual) (he : ((pointNS hd h.uncountable).localize E).Le V) :
+    ∃ K : PcfProject.Ideal (Point δ × Point δ), K.IsUltrafilterDual ∧
+      MovingTriangle k G E a V K ∧
+        (pressureIdeal (HighContact k E a) hd h.uncountable).Le (K.pushforward Prod.fst) :=
+  w₀.moving_ultra h hd hv he
+
+example (w₀ : MovingTriangle k G E a V L)
+    (hu : ℵ₀ < δ) (hb : ClubReading b) :
+    HasTrueCofinality (frame (b ∘ Prod.snd) L) (length τ) ↔
+      HasTrueCofinality (frame b V) (length τ) :=
+  w₀.preserves hu hb
+
+end MovingTriangleSupplyExamples
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w
