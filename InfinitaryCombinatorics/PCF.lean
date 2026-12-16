@@ -392,6 +392,14 @@ import InfinitaryCombinatorics.PCF.PeakBandSeparation
 import InfinitaryCombinatorics.PCF.PeakOrthogonalSlices
 import InfinitaryCombinatorics.PCF.PeakTerminalSeparation
 import InfinitaryCombinatorics.PCF.PeakSpectrumColours
+import InfinitaryCombinatorics.PCF.PeakReflection
+import InfinitaryCombinatorics.PCF.PeakUniformTrace
+import InfinitaryCombinatorics.PCF.GeneratorReadoutTest
+import InfinitaryCombinatorics.PCF.GeneratorReadoutTransport
+import InfinitaryCombinatorics.PCF.PeakMarginalLaw
+import InfinitaryCombinatorics.PCF.PeakGraphLift
+import InfinitaryCombinatorics.PCF.PeakMixedSpectra
+import InfinitaryCombinatorics.PCF.PeakJointLaw
 import InfinitaryCombinatorics.PCF.ClubDefectSquare
 import InfinitaryCombinatorics.PCF.TerminalPanel
 import InfinitaryCombinatorics.PCF.TerminalFlatten

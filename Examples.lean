@@ -3837,6 +3837,33 @@ example (hs : PeakSeparation k G C H p t)
 
 end PeakColourExamples
 
+section SameLawPeakExamples
+open PCF PcfProject
+universe w
+variable {δ μ τ : Cardinal.{w}} {k : Point δ → Cardinal.{w}}
+  {G : Cardinal.{w} → Set (Point δ × ℕ)}
+  {H X : Set (Point δ)} {p : ℕ → ℕ} {Z : Set ℕ}
+  {U : PcfProject.Ideal (Point δ)} {f : Point δ → ℕ}
+
+example (h : PeakGeneratorGrid k μ G H p)
+    (hk : ∀ j, ℵ₀ ≤ k j) (hp : ∀ j, #(Point δ) < k j)
+    (hw : ∀ j, pseudopower (omegaStep (k j)) = Order.succ (omegaStep (k j)))
+    (hu : U.IsProper) (he : U.Eventually H) (hd : HeightDiverges U f) :
+    HasTrueCofinality (frame (pairedRow k (p ∘ f)) U) (length τ) ↔
+      HasTrueCofinality (frame (horizontalRow k 0) U) (length τ) :=
+  h.divergent_graph hk hp hw hu he hd
+
+example (h : PeakGeneratorGrid k μ G H p)
+    (hk : ∀ j, ℵ₀ ≤ k j) (hp : ∀ j, #(Point δ) < k j)
+    (hw : ∀ j, pseudopower (omegaStep (k j)) = Order.succ (omegaStep (k j)))
+    (hX : X ⊆ H) (hZ : IsCofinal Z) :
+    OnSupport (peakTable k p) (X ×ˢ Z) τ ↔
+      (∃ n ∈ Z, OnSupport (pairedRow k (fun _ => p n)) X τ) ∨
+        OnSupport (horizontalRow k 0) X τ :=
+  h.rectangle_spectrum hk hp hw hX hZ
+
+end SameLawPeakExamples
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w

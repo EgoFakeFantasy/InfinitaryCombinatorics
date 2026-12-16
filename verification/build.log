@@ -1,4 +1,4 @@
-ℹ [3672/4065] Replayed Formalizations.A1.Check
+ℹ [3695/4114] Replayed Formalizations.A1.Check
 info: Formalizations/A1/Check.lean:91:0: 'InfinitaryCombinatorics.Formalizations.A1.cantorPair_closedForm' depends on axioms: [propext, Quot.sound]
 info: Formalizations/A1/Check.lean:92:0: 'InfinitaryCombinatorics.Formalizations.A1.countable_convex_partition' depends on axioms: [propext,
  Classical.choice,
@@ -19,13 +19,14 @@ info: Formalizations/A1/Check.lean:97:0: 'InfinitaryCombinatorics.Formalizations
 info: Formalizations/A1/Check.lean:98:0: 'InfinitaryCombinatorics.Formalizations.A1.KA_implies_KAomegaOne' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-✔ [4031/4106] Built InfinitaryCombinatorics.PCF.PeakGridSeparation (2.4s)
-✔ [4033/4106] Built InfinitaryCombinatorics.PCF.PeakTailGuard (1.7s)
-✔ [4035/4106] Built InfinitaryCombinatorics.PCF.UniformPeakSeparation (1.4s)
-✔ [4037/4106] Built InfinitaryCombinatorics.PCF.PeakBandSeparation (1.4s)
-✔ [4039/4106] Built InfinitaryCombinatorics.PCF.PeakOrthogonalSlices (1.3s)
-✔ [4041/4106] Built InfinitaryCombinatorics.PCF.PeakTerminalSeparation (1.4s)
-✔ [4043/4106] Built InfinitaryCombinatorics.PCF.PeakSpectrumColours (1.4s)
-✔ [4104/4106] Built InfinitaryCombinatorics.PCF (1.2s)
-✔ [4105/4106] Built InfinitaryCombinatorics (2.4s)
-Build completed successfully (4106 jobs).
+✔ [4045/4114] Built InfinitaryCombinatorics.PCF.PeakReflection (2.1s)
+✔ [4047/4114] Built InfinitaryCombinatorics.PCF.PeakUniformTrace (1.8s)
+✔ [4049/4114] Built InfinitaryCombinatorics.PCF.GeneratorReadoutTest (1.9s)
+✔ [4051/4114] Built InfinitaryCombinatorics.PCF.GeneratorReadoutTransport (1.6s)
+✔ [4053/4114] Built InfinitaryCombinatorics.PCF.PeakMarginalLaw (1.5s)
+✔ [4055/4114] Built InfinitaryCombinatorics.PCF.PeakGraphLift (1.7s)
+✔ [4057/4114] Built InfinitaryCombinatorics.PCF.PeakMixedSpectra (1.9s)
+✔ [4059/4114] Built InfinitaryCombinatorics.PCF.PeakJointLaw (1.6s)
+✔ [4112/4114] Built InfinitaryCombinatorics.PCF (1.2s)
+✔ [4113/4114] Built InfinitaryCombinatorics (2.5s)
+Build completed successfully (4114 jobs).
