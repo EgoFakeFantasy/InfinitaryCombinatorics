@@ -201,9 +201,14 @@ private theorem fullLabel_high {x : Point μ} (hx : ℵ₁ < Order.cof (Iio x)) 
   let o : Ordinal.{u} := (e x).val
   let ei : Iio x ≃o Iio o :=
     { toFun := fun y => ⟨(e y.val).val, e.strictMono y.property⟩
-      invFun := fun y => ⟨e.symm ⟨y.val, y.property.trans (e x).property⟩,
-        e.symm.strictMono (show (⟨y.val, y.property.trans (e x).property⟩ : Iio μ.ord) < e x from
-          y.property)⟩
+      invFun := fun y => by
+        have hy : y.val < o := y.property
+        have ho : o < μ.ord := (e x).property
+        let j : Iio μ.ord := ⟨y.val, hy.trans ho⟩
+        have hj : j < e x := hy
+        refine ⟨e.symm j, ?_⟩
+        change e.symm j < x
+        simpa only [e.symm_apply_apply] using e.symm.strictMono hj
       left_inv := by
         intro y
         apply Subtype.ext
@@ -211,8 +216,10 @@ private theorem fullLabel_high {x : Point μ} (hx : ℵ₁ < Order.cof (Iio x)) 
       right_inv := by
         intro y
         apply Subtype.ext
+        have hy : y.val < o := y.property
+        have ho : o < μ.ord := (e x).property
         exact congrArg Subtype.val (e.apply_symm_apply
-          (⟨y.val, y.property.trans (e x).property⟩ : Iio μ.ord))
+          (⟨y.val, hy.trans ho⟩ : Iio μ.ord))
       map_rel_iff' := by
         intro y z
         exact e.le_iff_le }
@@ -231,8 +238,8 @@ theorem ShelahStrong.fixed_point_covers (h : ShelahStrong.{u}) (M : Cardinal.{u}
     FixedPointCovers M := by
   classical
   intro μ
-  refine Cardinal.lt_wf.induction μ ?_
-  · intro μ ih
+  induction μ using Cardinal.lt_wf.induction with
+  | ind μ ih =>
     intro hμ hm hc hf
     have hs : μ.IsSingular := ⟨hm.le,(hc.trans_lt hm).ne⟩
     have hω : Order.succ (ℵ₀ : Cardinal.{u}) = ℵ₁ := succ_aleph0
