@@ -4099,6 +4099,33 @@ example (p : RawCutStripe k G i X d)
 
 end RawFamilyEscapeExamples
 
+section CommonRawLawsExamples
+open PCF PcfProject Set
+universe w
+variable {δ μ : Cardinal.{w}} {k b : Point δ → Cardinal.{w}}
+  {i j : Point δ} {E Q T C Y : Set (Point δ)}
+  {V : Point δ → PcfProject.Ideal (Point δ)} {G : Cardinal.{w} → Set (Point δ × ℕ)}
+  {U : PcfProject.Ideal (Point δ)} {z : Point δ → ℕ} {P : Finset Cardinal.{w}}
+
+example (p : FullCarrierAt k b T Y z P i V) (hu : CutLaw T i U) :
+    HasTrueCofinality (frame (horizontalRow k 0) (V i)) (length (b i)) ∧
+      HasTrueCofinality (frame (horizontalRow k 0) (U.fubini V)) (length (b i)) ∧
+      ∃ ν, horizontalRow k 0 i < ν ∧ ν ≤ b i ∧ ν ∉ P ∧
+        HasTrueCofinality (frame (fun l => horizontalRow k (z l+1) l) (U.fubini V)) (length ν) := by
+  obtain ⟨ν,_,hl,hu',hn,ht⟩ := (p.2 _ hu).select (fun l => z l+1)
+    (fun _ _ => Or.inr (Nat.lt_succ_self _))
+  exact ⟨p.1.terminal,(p.2 _ hu).terminal,ν,hl,hu',hn,ht⟩
+
+example (q : RecurrentPrefixTower k μ G E Q T V b) (h : CutRowData k μ G C)
+    (hq : Q ⊆ E) (hi : i ∈ T) (hh : horizontalRow k 0 i < b i) :
+    ∃ Y z P, FullCarrierAt k b T Y z P i V ∧
+      ∃ x < i, ∀ j ∈ T, x < j → CutLaw Y j (V j) := by
+  obtain ⟨P,x,Y,z,_,_,hx,_,hp,ha,_⟩ := q.common_raw_laws h hq hi hh
+    (R := ∅) (by simp)
+  exact ⟨Y,z,P,hp,x,hx,fun _ hj => ha _ (q.active hj)⟩
+
+end CommonRawLawsExamples
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w
