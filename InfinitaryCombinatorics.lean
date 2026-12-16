@@ -1,5 +1,11 @@
 import InfinitaryCombinatorics.Principles.CountableSquare
 import InfinitaryCombinatorics.Principles.WalkTraces
+import InfinitaryCombinatorics.Principles.WalkSplice
+import InfinitaryCombinatorics.Principles.WalkRho
+import InfinitaryCombinatorics.Principles.CoherentWalk
+import InfinitaryCombinatorics.Principles.WalkOscillation
+import InfinitaryCombinatorics.Principles.WalkRecovery
+import InfinitaryCombinatorics.Principles.WalkStationary
 import InfinitaryCombinatorics.Principles.SpecialTree
 import InfinitaryCombinatorics.Principles.TreeStructure
 import InfinitaryCombinatorics.Principles.Normalization
@@ -290,6 +296,9 @@ import InfinitaryCombinatorics.MAD.MdBookkeeping
 import InfinitaryCombinatorics.MAD.MdGround
 import InfinitaryCombinatorics.Forcing.MdIteration
 import InfinitaryCombinatorics.Partitions.BracketExamples
+import InfinitaryCombinatorics.Partitions.WalkColoring
+import InfinitaryCombinatorics.Partitions.WalkSlices
+import InfinitaryCombinatorics.Partitions.OscillationColors
 import InfinitaryCombinatorics.Partitions.Ramsey
 import InfinitaryCombinatorics.Partitions.Normal
 import InfinitaryCombinatorics.Partitions.Bounds
