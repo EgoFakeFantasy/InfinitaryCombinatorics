@@ -1942,6 +1942,13 @@ TowerAddresses.spectrum 和 bounded 表明：任取此 S 的子集，在其原�
 - 取既有分离界之后的共同原站，`PeakSeparation.readout_iff` 对任意合格真理想及 τ < μ 给出充要条件。若原律有读数，或者数值色 p(n) 在此律下最终恒定，或者高度发散；两种情况都由同一边缘律读出。`divergent_iff`、`boundary_iff` 用整个原站尾上的终行谱判定后一种情形。
 - 未证明任意给定有限行都在嵌套峰网格中；这不是原 2.7 的无条件证明。
 
+### Sh:805 §2.7：分开观察站与有限行输入
+
+- `ObservedColumn` 将自址驻集 S 与第 n 行输入 X 分离。X 不必是驻集，不要求其点都有自址；每个观察站的终生成元须罩住它以前的 X 的第 n 行。`RecurrentPrefixTower.observed` 在已有自址分支以原 E 的整个 `terminalFloor k G E n` 实付这一条件。
+- `ObservedColumn.peak`、`fixed`：X 的每个共尾子集在 S 的某个 club 限制上有实际达到的统一最大响应高度 m；m 行在同批观察站上有正确的所有尾律。`palette` 把所有共尾子集可能产生的这些 m 一起界成有限集。只对每个 m 选一个见证，不求所有子集的 club 的交。
+- `RecurrentPrefixTower.observer_family`：在同一观察 club 上逐晚行同步有限响应。`simultaneous_observed_capture`：即使再将观察站限于任意 club，也有站界 t 同时管所有晚行，之后每个符合原门槛的站的第 n 行都进入某个更晚观察站的有限响应生成元。否则未被捕获的站本身给出一个新的共尾见证，矛盾。
+- 未声称源站本身都为自址，或外部切点上的全部律均为峰值。原 2.7 仍未证。
+
 ## 尾序尺度
 
 [ScalePoints](../InfinitaryCombinatorics/PCF/ScalePoints.lean) 在同一 universe 内分开尺度长度 X、坐标 I 和正规基数族 a。这里的比较是最终逐点严格小于。尺度要求每个截面都被某项最终严格支配。通常取 I 为奇异基数 κ 的共尾度，X 为 κ⁺。定理逐一列出对这些参数用到的条件。

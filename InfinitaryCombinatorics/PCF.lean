@@ -408,6 +408,15 @@ import InfinitaryCombinatorics.PCF.PeakFixedColour
 import InfinitaryCombinatorics.PCF.PeakJointColour
 import InfinitaryCombinatorics.PCF.PeakVerticalSpectrum
 import InfinitaryCombinatorics.PCF.PeakLimitIdentity
+import InfinitaryCombinatorics.PCF.ObservedColumn
+import InfinitaryCombinatorics.PCF.ObservedColumnBounds
+import InfinitaryCombinatorics.PCF.ObservedPeak
+import InfinitaryCombinatorics.PCF.ObservedPeakLaw
+import InfinitaryCombinatorics.PCF.ObservedPeakPalette
+import InfinitaryCombinatorics.PCF.ObservedPeakSchedule
+import InfinitaryCombinatorics.PCF.ObservedColumnCapture
+import InfinitaryCombinatorics.PCF.ObservedColumnSource
+import InfinitaryCombinatorics.PCF.ObservedRowsCapture
 import InfinitaryCombinatorics.PCF.ClubDefectSquare
 import InfinitaryCombinatorics.PCF.TerminalPanel
 import InfinitaryCombinatorics.PCF.TerminalFlatten
