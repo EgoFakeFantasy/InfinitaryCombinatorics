@@ -4688,6 +4688,28 @@ example {δ μ τ : Cardinal.{w}} {k : Point δ → Cardinal.{w}}
 
 end OrderedIntervalScaleExamples
 
+section SplitExactLandingExamples
+open PCF PcfProject Set Cardinal
+universe w
+variable {I X : Type w} {J : PcfProject.Ideal I} {D : I → PcfProject.Ideal X}
+  {E : Set I} {π : X → I} {a : I → Cardinal.{w}} {b : X → Cardinal.{w}}
+  {s : ∀ i, Point (a i) → Section b} {τ : Cardinal.{w}}
+  {f : Point τ → Section a} {α : Point τ} {z : Section a} {g : X → Ordinal.{w}}
+
+example [Nonempty (Iio α)] (w : SplitScales J D E π s) (p : RowScale J f) :
+    ScaleCut (J.fubini D) (flattenScale π s f) α g ↔
+    ∃ z : Section a, ScaleCut J f α (sectionOrd z) ∧
+      J.Eventually fun i => ScaleCut (D i) (s i) (z i) g :=
+  w.cut_iff p
+
+example [Nonempty (Iio α)] (w : SplitScales J D E π s) (p : RowScale J f)
+    (ho : ScaleCut J f α (sectionOrd z)) :
+    ScaleCut (J.fubini D) (flattenScale π s f) α g ↔
+      J.Eventually fun i => ScaleCut (D i) (s i) (z i) g :=
+  w.prescribed p ho
+
+end SplitExactLandingExamples
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w
