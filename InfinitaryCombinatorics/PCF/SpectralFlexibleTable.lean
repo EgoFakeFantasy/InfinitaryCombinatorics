@@ -34,7 +34,8 @@ theorem RouteControl.flexible_small (h : RouteControl a b R)
     obtain ⟨T,H,ht,us,hex,step⟩ := h μ hμ
     have hs' : (belowIdeal a (Order.succ μ)).Small (· ∈ S) :=
       (below_iff_onSupport hr).mpr fun ν hv => Order.lt_succ_iff.mpr (hmax ν hv)
-    have hrest := ih μ hlt ((ht _).mp ((belowIdeal a _).union_small hs' hex))
+    have hrest := ih μ hlt ((ht (S ∪ setOf H)).mp
+      ((belowIdeal a _).union_small hs' hex))
     exact (belowIdeal a _).subset_small
       ((belowIdeal a _).union_small
         (below_mono a (Order.succ_le_iff.mpr hlt) _ ht.small)

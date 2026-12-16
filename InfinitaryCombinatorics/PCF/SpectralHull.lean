@@ -89,7 +89,8 @@ theorem SpectralExpansionBound.hull_small (h : SpectralExpansionBound a b B)
     obtain ⟨T,ht,hex⟩ := h μ hμ
     have hs' : (belowIdeal a (Order.succ μ)).Small (· ∈ S) :=
       (below_iff_onSupport hr).mpr fun ν hv => Order.lt_succ_iff.mpr (hmax ν hv)
-    have hrest := ih μ hlt ((ht _).mp ((belowIdeal a _).union_small hs' hex))
+    have hrest := ih μ hlt ((ht (S ∪ spectralExpansion a b B T)).mp
+      ((belowIdeal a _).union_small hs' hex))
     exact (belowIdeal a _).subset_small
       ((belowIdeal a _).union_small
         (below_mono a (Order.succ_le_iff.mpr hlt) _ ht.small)

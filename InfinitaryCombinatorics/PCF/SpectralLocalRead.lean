@@ -57,8 +57,11 @@ theorem read_local_cut {J : Ideal I} {τ : Cardinal.{u}}
         (ht' t le_rfl i hn).not_ge ((show r t i ≤ f (rank (r t)) i from h.1).trans h.2.le)
   have he : L z (e z) := by
     unfold e
-    rw [dif_pos (show ∃ v, L z v from ⟨c,hcut⟩)]
-    exact Classical.choose_spec _
+    split
+    · rename_i h
+      exact h.choose_spec
+    · rename_i h
+      exact (h ⟨c,hcut⟩).elim
   exact ⟨z,J.eventually_mono (J.eventually_and (he.2 c hcut.1) (hcut.2 _ he.1))
     fun _ h => le_antisymm h.1 h.2⟩
 

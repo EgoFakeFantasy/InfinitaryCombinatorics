@@ -42,7 +42,8 @@ theorem GuardedLabels.exists_cover (hk : ∀ j, ℵ₀ ≤ k j) (hp : ∀ j, #(P
     (R := terminalFloor k B R (q n)) (n := n)
     (fun ν hν ho => hr n ν hν (ho.mono fun _ hx => hx.1))
   obtain ⟨a,ha⟩ := bounded_finStep_height τ
-  refine ⟨fun n => {s ∈ Y n | a ≤ n},fun n => (hf n).subset inter_subset_left,?_,
+  refine ⟨fun n => {s ∈ Y n | a ≤ n},
+    fun n => (hf n).subset (show {s ∈ Y n | a ≤ n} ⊆ Y n from fun _ h => h.1),?_,
     a,fun n hn W hW he => ?_⟩
   · intro n t ht'
     obtain ⟨hm,hv⟩ := hl n t ht'.1

@@ -34,8 +34,8 @@ theorem sparse_cofinal_rows (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i)
   let G (x : X) := {i ∈ A x | (γ x).card < a i ∧ v x i < g i}
   refine ⟨G,?_,?_⟩
   · intro x
-    apply generator_of_ultra hr hp
-      ((belowIdeal a _).subset_small (hA x).small fun _ h => h.1)
+    refine generator_of_ultra (S := G x) hr hp ?_ ?_
+    · exact (belowIdeal a _).subset_small (hA x).small (fun i (h : i ∈ G x) => h.1)
     intro U hu ht
     have p := ultra_generator hr hp (hA x) hu ht
     have bad : U.Small (· ∈ {i | a i ≤ (γ x).card}) :=

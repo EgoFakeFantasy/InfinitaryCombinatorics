@@ -198,7 +198,7 @@ theorem finiteRowPacket_of_support [Nonempty I]
   choose P hf hb hc using fun n => rowTrace_cover hk hp hB ht n (hrow n)
   obtain ⟨r,hgt⟩ := bounded_finStep_height τ
   let F (n : ℕ) := {j ∈ P n | r ≤ n}
-  refine ⟨F,fun n => (hf n).subset inter_subset_left,?_,?_,?_⟩
+  refine ⟨F,fun n => (hf n).subset (show F n ⊆ P n from fun _ h => h.1),?_,?_,?_⟩
   · intro n j hj
     obtain ⟨hm,hp'⟩ := hb n j hj.1
     have hs' : OnSupport (rowArray k) (B τ) (finStep (k j) (n+1)) :=
@@ -550,7 +550,8 @@ theorem PersistentPacket.location [LinearOrder I] [WellFoundedLT I]
     intro m
     by_contra hno
     exact hn ⟨m,fun n hn' hmn => Classical.byContradiction fun hb => hno ⟨n,⟨hn',hb⟩,hmn⟩⟩
-  obtain ⟨n,hn,j,hj,hξj,hb⟩ := h.base_hits hf hk hp hw hbad inter_subset_left hco ξ hξ
+  obtain ⟨n,hn,j,hj,hξj,hb⟩ := h.base_hits hf hk hp hw hbad
+    (show S ⊆ R from fun _ h => h.1) hco ξ hξ
   exact hn.2 ⟨j,hj,hξj,hg.lt_iff_lt.mp (((lt_omegaStep _).trans hb).trans_le ht')⟩
 
 variable {δ : Cardinal.{u}} {b : Point δ → Cardinal.{u}}
@@ -587,8 +588,8 @@ theorem FiniteRowClub.countable_packet_of_failure (hf : FiniteRowClub b μ)
   obtain ⟨τ,ht,hs,hb⟩ := hn
   have h0 (i) := (hu.trans (hk i)).le
   have hp' (i) := (mk_ord_toType δ).trans_lt (hk i)
-  obtain ⟨F,hF⟩ := finiteRowPacket_of_support h0 hp' hw
-    (fun n ν hν ho => hrow n ν hν (ho.mono fun _ hi => mem_iInter.mp hi.2 n)) ht hs
+  obtain ⟨F,hF⟩ := finiteRowPacket_of_support (C := E) h0 hp' hw
+    (fun n ν hν ho => hrow n ν hν (ho.mono fun j (hi : j ∈ E) => mem_iInter.mp hi.2 n)) ht hs
   obtain ⟨R,χ,hR⟩ := hF.persistent h0
   obtain ⟨t,ht',rfl,hfinal⟩ := hR.location hF h0 hp' hg hc he hw ht hb
   have hrep := hR.representable hF h0 hp'

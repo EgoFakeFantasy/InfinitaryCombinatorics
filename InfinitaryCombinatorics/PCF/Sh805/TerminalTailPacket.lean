@@ -121,7 +121,8 @@ theorem tailWindow_exists (hk : ∀ j, ℵ₀ ≤ k j) (hp : ∀ j, #(Point δ) 
     ∃ G, TailWindow k B R i τ G := by
   choose Y hf hl hc using fun n => tail_address_cover hk hp hB ht hi (hr n)
   obtain ⟨a,ha⟩ := bounded_finStep_height τ
-  refine ⟨fun n => {s ∈ Y n | a ≤ n},fun n => (hf n).subset inter_subset_left,?_,
+  refine ⟨fun n => {s ∈ Y n | a ≤ n},
+    fun n => (hf n).subset (show {s ∈ Y n | a ≤ n} ⊆ Y n from fun _ h => h.1),?_,
     a,fun n hn W hW he => ?_⟩
   · intro n t ht'
     obtain ⟨hm,hv⟩ := hl n t ht'.1

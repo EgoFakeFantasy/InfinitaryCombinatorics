@@ -134,7 +134,8 @@ theorem finitePacketMap_exists [Nonempty I] (hk : ∀ i, ℵ₀ ≤ k i) (hp : �
     exact ⟨i,fun hi hmem => (h ⟨hi,hmem⟩).elim⟩
   choose p hq using ex
   obtain ⟨s,hs⟩ := bounded_finStep_height τ
-  refine ⟨fun n => {j ∈ F n | s ≤ n},p,fun n => (hf n).subset inter_subset_left,?_,
+  refine ⟨fun n => {j ∈ F n | s ≤ n},p,
+    fun n => (hf n).subset (show {j ∈ F n | s ≤ n} ⊆ F n from fun _ h => h.1),?_,
     fun i hi hmem => ?_⟩
   · intro n j hj
     have hm := (hl n j hj.1).1
