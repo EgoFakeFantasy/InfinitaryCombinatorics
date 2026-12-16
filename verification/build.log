@@ -1,4 +1,4 @@
-ℹ [3711/4203] Replayed Formalizations.A1.Check
+ℹ [3654/4150] Replayed Formalizations.A1.Check
 info: Formalizations/A1/Check.lean:91:0: 'InfinitaryCombinatorics.Formalizations.A1.cantorPair_closedForm' depends on axioms: [propext, Quot.sound]
 info: Formalizations/A1/Check.lean:92:0: 'InfinitaryCombinatorics.Formalizations.A1.countable_convex_partition' depends on axioms: [propext,
  Classical.choice,
@@ -19,14 +19,15 @@ info: Formalizations/A1/Check.lean:97:0: 'InfinitaryCombinatorics.Formalizations
 info: Formalizations/A1/Check.lean:98:0: 'InfinitaryCombinatorics.Formalizations.A1.KA_implies_KAomegaOne' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-✔ [4193/4203] Built InfinitaryCombinatorics.PCF.RawRowCarrier (1.9s)
-✔ [4194/4203] Built InfinitaryCombinatorics.PCF.CommonRowTest (1.6s)
-✔ [4195/4203] Built InfinitaryCombinatorics.PCF.LaterRelayLaw (1.5s)
-✔ [4196/4203] Built InfinitaryCombinatorics.PCF.CofinalRawLaw (1.8s)
-✔ [4197/4203] Built InfinitaryCombinatorics.PCF.RawCarrierLimit (1.6s)
-✔ [4198/4203] Built InfinitaryCombinatorics.PCF.FullCarrierLaw (1.7s)
-✔ [4199/4203] Built InfinitaryCombinatorics.PCF.CompositeRowLaw (1.6s)
-✔ [4200/4203] Built InfinitaryCombinatorics.PCF.CommonRawLaws (1.6s)
-✔ [4201/4203] Built InfinitaryCombinatorics.PCF (1.6s)
-✔ [4202/4203] Built InfinitaryCombinatorics (2.4s)
-Build completed successfully (4203 jobs).
+✔ [4201/4212] Built InfinitaryCombinatorics.PCF.StationRowLadder (1.8s)
+✔ [4202/4212] Built InfinitaryCombinatorics.PCF.PrescribedStation (1.5s)
+✔ [4203/4212] Built InfinitaryCombinatorics.PCF.StationReadingCap (1.5s)
+✔ [4204/4212] Built InfinitaryCombinatorics.PCF.StationWideSpectrum (1.6s)
+✔ [4205/4212] Built InfinitaryCombinatorics.PCF.StationRowDichotomy (1.4s)
+✔ [4206/4212] Built InfinitaryCombinatorics.PCF.TowerLocalAddresses (1.7s)
+✔ [4207/4212] Built InfinitaryCombinatorics.PCF.StationaryWidth (1.5s)
+✔ [4208/4212] Built InfinitaryCombinatorics.PCF.CountableTowerLadders (1.4s)
+✔ [4209/4212] Built InfinitaryCombinatorics.PCF.TrueStationLaw (1.4s)
+✔ [4210/4212] Built InfinitaryCombinatorics.PCF (1.3s)
+✔ [4211/4212] Built InfinitaryCombinatorics (2.2s)
+Build completed successfully (4212 jobs).

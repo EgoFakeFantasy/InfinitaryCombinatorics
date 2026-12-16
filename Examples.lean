@@ -4126,6 +4126,35 @@ example (q : RecurrentPrefixTower k μ G E Q T V b) (h : CutRowData k μ G C)
 
 end CommonRawLawsExamples
 
+section TrueStationLawExamples
+open PCF PcfProject Set Cardinal
+universe w
+variable {δ μ : Cardinal.{w}} {k b : Point δ → Cardinal.{w}}
+  {i : Point δ} {E Q T C : Set (Point δ)}
+  {V : Point δ → PcfProject.Ideal (Point δ)} {G : Cardinal.{w} → Set (Point δ × ℕ)}
+  {M : ℕ → Point δ → Prop} {β : ℕ → Cardinal.{w}}
+
+example (q : RecurrentPrefixTower k μ G E Q T V b)
+    (h : CutRowData k μ G C) (hd : DominantTrace k μ G E Q)
+    (hi : i ∈ T) (hc : Q ⊆ C) (hw : Order.cof (Iio i) = ℵ₀)
+    (hM : ∀ n, (V i).Eventually (M n))
+    (ht : ∀ n, HasTrueCofinality (frame (horizontalRow k n) (V i)) (length (β n)))
+    (hδ : δ = Order.succ ℵ₀) (he : ∀ ξ < μ, ∃ t, ξ < k t) :
+    ∃ e c, StationRowLadder k Q i M (fun n _ => n) e c ∧
+      c ≤ β ∧ ∀ n, β n < μ → c n = β n := by
+  have a := q.table.active _ (q.active hi)
+  have hb := unique_tcf _ (ht 0) a.value
+  exact q.omega_one_ladder (s := id) (v := fun n _ => n) h hd hi hc Subset.rfl
+    (fun _ _ => rfl) hb a.cut hw hM ht hδ he
+
+example (p : StationAgreement k μ Q i M (fun n _ => n) β id) (hb : β 0 < μ) :
+    ∃ e c, StationRowLadder k Q i M (fun n _ => n) e c ∧
+      HasTrueCofinality (frame (horizontalRow k 0)
+        ((PcfProject.Ideal.finiteSet ℕ).pushforward e)) (length (β 0)) :=
+  p.terminal (fun _ => rfl) hb
+
+end TrueStationLawExamples
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w
