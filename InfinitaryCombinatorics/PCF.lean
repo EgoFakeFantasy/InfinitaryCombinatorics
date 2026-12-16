@@ -498,6 +498,15 @@ import InfinitaryCombinatorics.PCF.TowerLocalAddresses
 import InfinitaryCombinatorics.PCF.StationaryWidth
 import InfinitaryCombinatorics.PCF.CountableTowerLadders
 import InfinitaryCombinatorics.PCF.TrueStationLaw
+import InfinitaryCombinatorics.PCF.SquareLabelCode
+import InfinitaryCombinatorics.PCF.SquareSampleArray
+import InfinitaryCombinatorics.PCF.SquareTailCover
+import InfinitaryCombinatorics.PCF.ReflectedSquareMenu
+import InfinitaryCombinatorics.PCF.ReflectedSquareNormal
+import InfinitaryCombinatorics.PCF.ReflectedSquareFinite
+import InfinitaryCombinatorics.PCF.TerminalSquareLocal
+import InfinitaryCombinatorics.PCF.TerminalSquareCountable
+import InfinitaryCombinatorics.PCF.TerminalSquareSurvival
 import InfinitaryCombinatorics.PCF.ClubDefectSquare
 import InfinitaryCombinatorics.PCF.TerminalPanel
 import InfinitaryCombinatorics.PCF.TerminalFlatten

@@ -4155,6 +4155,24 @@ example (p : StationAgreement k μ Q i M (fun n _ => n) β id) (hb : β 0 < μ) 
 
 end TrueStationLawExamples
 
+section TerminalSquareSurvivalExamples
+open PCF PcfProject Set Cardinal
+universe w
+variable {δ : Cardinal.{w}} {k : Point δ → Cardinal.{w}}
+    {C : Set (Point δ)} {i : Point δ}
+example (h : SquareTall k C i) (hu : ℵ₀ < δ) (hk : ∀ j, δ < k j)
+    (hg : StrictMono k) (hc : ContinuousBelow k) (hi : ℵ₀ < Order.cof (Iio i)) :
+    ∃ D : Set (Iio i), IsClub D ∧
+      ∀ j ∈ D, j.val ∈ StrictLimitPoints C → SquareTall k C j.val :=
+  h.local_club hu hk hg hc hi
+
+example (hd : δ.IsRegular) (hu : ℵ₀ < δ) (hk : ∀ j, δ < k j)
+    (hg : StrictMono k) (hc : ContinuousBelow k) (hC : IsClub C)
+    (hs : PcfProject.Stationary {i | SquareTall k C i}) :
+    PcfProject.Stationary {i | SquareTall k C i ∧ Order.cof (Iio i) = ℵ₀} :=
+  stationary_countable_square hd hu hk hg hc hC hs
+end TerminalSquareSurvivalExamples
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w
