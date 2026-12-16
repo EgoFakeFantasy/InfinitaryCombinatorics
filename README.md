@@ -8,6 +8,8 @@ A Lean 4 and mathlib library for infinitary combinatorics and combinatorial set 
 
 公共库以 Lean 4 和 mathlib 表述无穷组合。只用基础设施时，运行 `lake build InfinitaryCombinatorics`。公共入口与论文入口分别验证。
 
+[布尔值桥](docs/BooleanBridge.md) 将外部完备布尔代数上的随机力迫保持估计接到 YesMetaZFC 的公式语义，并验证对象 ZFC 的逐公理赋顶与推导可靠性。
+
 | 方向 | 建议从这里读起 | 可以直接使用的结论 |
 |---|---|---|
 | 滤子与理想 | [对偶](InfinitaryCombinatorics/Filters/Duality.lean)、[归约](InfinitaryCombinatorics/Filters/Reductions.lean) | 理想与 mathlib 滤子互逆，正集的超滤子刻画，局部化、Fubini 积、Katětov 和 Rudin–Keisler 归约 |

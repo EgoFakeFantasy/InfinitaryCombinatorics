@@ -10,6 +10,8 @@ The [square and cardinal characteristics guide](docs/SquareCichon.md) covers app
 
 The [indexed PCF library](docs/PCF.md) proves the maximum and pointwise cofinality theorems for progressive products, provides closed generators for the spectrum and transitive generators on the original coordinates, and develops singular cardinal arithmetic and pseudopowers. It also proves local PCF for arbitrary ideals, the cov–pp theorem for uncountable regular σ, and Shelah’s revised GCH.
 
+The [Boolean bridge](docs/BooleanBridge.md) transfers a random forcing preservation estimate to Project satisfaction, verifies top values for every ZFC axiom and transports derivation soundness.
+
 ## Formalizations
 
 [Formalizations/](Formalizations/README.md) lists applications with sources, proofs and verification instructions. `lake build` builds both layers. Library users can import just `InfinitaryCombinatorics`. `CheckFormalizations.lean` checks the expanded application statements, which also enter the common axiom audit.
