@@ -2052,6 +2052,12 @@ TowerAddresses.spectrum 和 bounded 表明：任取此 S 的子集，在其原�
 - 接收块稳定（包括端点或锚点）时，`WallAlternative` 另两支是 c 0=ρ=Θ_t 时全矩形真尺度，或 ρ=Θ_t<c 0 时原 K 上末次命中真 Θ_t 且所有严格更高图读取更大值。`WallAlternative.adjacent` 专门化至预给超滤 U，同一个 U 上读相邻各值；不要求主值相异的两个壁本身不同。
 - 复用 `SlopeTransfer`、`RowRectangle` 和 `AdjacentEnvelope`。文献 [Sh:805, Theorem 2.7](https://shelah.logic.at/files/199386/805.pdf#page=10)。未解决非锚定、相邻跳跃的排除或原结论。
 
+### Sh:805 2.7：不假设锚点的共同横向阈值
+
+- `FiniteRowClub.stationary_threshold` 从原失败输入、任一驻集取同一梯。在选择站理想 K **之前**定 σ 为各真实固定行值 c(n+1) 的自由高度超滤积最小真值，Θ_t≤σ≤c 0，且某无界高度集上模有限真读 σ。若晚行同接收块则 σ=Θ_t，反向不作假设。
+- `switchedRows.descend` 允许每行独立挑选反例超滤。固定自由外律时，这些选择都保留原 c(n+1)，故真合成值不变。由此对任意 ρ<σ，充分晚的每行在原梯最终避开 Gρ；同时无界多高度在原梯最终进入 Gσ。
+- `ThresholdStage` 因而对任意预给延拓真理想 K 给出双壁、整矩形真尺度、或单壁；`ThresholdResponse` 保留任一预给 U 上的实际相邻跳跃。不再假设固定地址、块稳定、σ<μ 或窄间隙。仍未排除跳跃或证明原 ω+1 club。引文：[Sh:805, 2.7](https://shelah.logic.at/files/199386/805.pdf#page=10)；复用 #450、`heightFr` 与 `fubini_tcf`。
+
 ## 尾序尺度
 
 [ScalePoints](../InfinitaryCombinatorics/PCF/ScalePoints.lean) 在同一 universe 内分开尺度长度 X、坐标 I 和正规基数族 a。这里的比较是最终逐点严格小于。尺度要求每个截面都被某项最终严格支配。通常取 I 为奇异基数 κ 的共尾度，X 为 κ⁺。定理逐一列出对这些参数用到的条件。

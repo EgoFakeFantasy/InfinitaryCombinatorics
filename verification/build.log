@@ -1,4 +1,4 @@
-ℹ [3668/4229] Replayed Formalizations.A1.Check
+ℹ [3983/4285] Replayed Formalizations.A1.Check
 info: Formalizations/A1/Check.lean:91:0: 'InfinitaryCombinatorics.Formalizations.A1.cantorPair_closedForm' depends on axioms: [propext, Quot.sound]
 info: Formalizations/A1/Check.lean:92:0: 'InfinitaryCombinatorics.Formalizations.A1.countable_convex_partition' depends on axioms: [propext,
  Classical.choice,
@@ -19,15 +19,15 @@ info: Formalizations/A1/Check.lean:97:0: 'InfinitaryCombinatorics.Formalizations
 info: Formalizations/A1/Check.lean:98:0: 'InfinitaryCombinatorics.Formalizations.A1.KA_implies_KAomegaOne' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-✔ [4265/4276] Built InfinitaryCombinatorics.PCF.RectangleFloor (1.9s)
-✔ [4266/4276] Built InfinitaryCombinatorics.PCF.FloorGraphLaw (1.8s)
-✔ [4267/4276] Built InfinitaryCombinatorics.PCF.FloorFibre (1.7s)
-✔ [4268/4276] Built InfinitaryCombinatorics.PCF.FloorEntry (1.6s)
-✔ [4269/4276] Built InfinitaryCombinatorics.PCF.FloorWall (1.7s)
-✔ [4270/4276] Built InfinitaryCombinatorics.PCF.FirstDipWall (1.8s)
-✔ [4271/4276] Built InfinitaryCombinatorics.PCF.LastFloorWall (1.6s)
-✔ [4272/4276] Built InfinitaryCombinatorics.PCF.WallAlternative (1.8s)
-✔ [4273/4276] Built InfinitaryCombinatorics.PCF.WallTransfer (1.6s)
-✔ [4274/4276] Built InfinitaryCombinatorics.PCF (1.4s)
-✔ [4275/4276] Built InfinitaryCombinatorics (1.9s)
-Build completed successfully (4276 jobs).
+✔ [4274/4285] Built InfinitaryCombinatorics.PCF.SwitchedRows (1.9s)
+✔ [4275/4285] Built InfinitaryCombinatorics.PCF.RowThreshold (1.6s)
+✔ [4276/4285] Built InfinitaryCombinatorics.PCF.ThresholdBound (1.8s)
+✔ [4277/4285] Built InfinitaryCombinatorics.PCF.ThresholdScreen (1.7s)
+✔ [4278/4285] Built InfinitaryCombinatorics.PCF.ThresholdScale (1.5s)
+✔ [4279/4285] Built InfinitaryCombinatorics.PCF.ThresholdDip (1.6s)
+✔ [4280/4285] Built InfinitaryCombinatorics.PCF.ThresholdStage (1.4s)
+✔ [4281/4285] Built InfinitaryCombinatorics.PCF.ThresholdResponse (1.6s)
+✔ [4282/4285] Built InfinitaryCombinatorics.PCF.ThresholdTransfer (1.6s)
+✔ [4283/4285] Built InfinitaryCombinatorics.PCF (1.4s)
+✔ [4284/4285] Built InfinitaryCombinatorics (1.0s)
+Build completed successfully (4285 jobs).

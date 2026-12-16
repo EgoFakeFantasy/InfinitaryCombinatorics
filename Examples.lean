@@ -4311,6 +4311,23 @@ example (z : WallAlternative k i t K (horizontalRow k 0 t))
   exact (hne ρ hρ hρ' hh).elim
 end WallTransferExamples
 
+section ThresholdTransferExamples
+open PCF PcfProject Set Cardinal
+universe w
+variable {δ μ σ τ : Cardinal.{w}} {k : Point δ → Cardinal.{w}}
+  {i t : Point δ} {K U : PcfProject.Ideal (Point δ)}
+  {e : ℕ → Point δ} {c : ℕ → Cardinal.{w}} {C S : Set (Point δ)}
+  {G : Cardinal.{w} → Set (Point δ × ℕ)} {a d : ℕ}
+
+example (z : RowThreshold k t c σ) (p : FirstGapLadder k μ S i t a e c)
+    (h : CutRowData k μ G C) (hs : TracePlateau k μ G S d)
+    (hj : K.IsProper) (he : ((PcfProject.Ideal.finiteSet ℕ).pushforward e).Le K) :
+    ThresholdStage k i K σ (c 0) := z.stage p h hs hj he
+
+example (z : ThresholdStage k i U σ τ) (hu : U.IsUltrafilterDual) (hi : k i < σ) :
+    ThresholdResponse k i U σ τ := z.response hu hi
+end ThresholdTransferExamples
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w
