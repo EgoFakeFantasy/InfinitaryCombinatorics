@@ -70,7 +70,7 @@ theorem readout_tcf_iff {U : Ideal I} (r : I → A)
       HasTrueCofinality (frame (a ∘ r) U) (length ν) := by
   obtain ⟨τ,hτ,ht⟩ := ultra_tcf_indexed (fun i => hr (r i)) hu
   have he := tcf_pushforward_of_small_fibres r (fun _ => rfl) hr
-    (fun i => (mk_set_le _).trans_lt (hp i)) hu.1 hτ ht
+    (fun i => (mk_subtype_le (fun j => r j = i)).trans_lt (hp i)) hu.1 hτ ht
   exact ⟨fun h => unique_tcf _ he h ▸ ht,fun h => unique_tcf _ ht h ▸ he⟩
 
 end GraphReadout
