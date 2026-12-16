@@ -74,6 +74,7 @@ import InfinitaryCombinatorics.PCF.UniformRows
 import InfinitaryCombinatorics.PCF.SparseDomination
 import InfinitaryCombinatorics.PCF.CountableDomination
 import InfinitaryCombinatorics.PCF.FixedUniversality
+import InfinitaryCombinatorics.PCF.FixedPointCovering
 import InfinitaryCombinatorics.PCF.SparseObstructions
 import InfinitaryCombinatorics.PCF.ImageCofinality
 import InfinitaryCombinatorics.PCF.ImageCovering
