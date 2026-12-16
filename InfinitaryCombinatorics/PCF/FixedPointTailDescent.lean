@@ -85,8 +85,8 @@ private theorem high_cardinal_ladder (hk : Order.IsSuccLimit k) (hu : ℵ₁ < k
     have hu' : ℵ₁ < ξ := (seq s).property.1.trans_le (hn s hs)
     have hg' : good t (fun s _ => seq s) ξ := by
       refine ⟨⟨hu',hξ.trans (seq t).property.2⟩,fun s => ?_⟩
-      obtain ⟨r,hrt,hsr⟩ := ht.lt_iff_exists_lt.mp s.property
-      exact (grow _ _ hsr).trans_le (hn _ hrt)
+      obtain ⟨r,hr⟩ := ht.lt_iff_nonempty_Ioo.mp s.property
+      exact (grow _ _ hr.1).trans_le (hn _ hr.2)
     exact hξ.not_ge ((spec t).2 _ hg')
   · intro ξ hξ
     obtain ⟨t,ht⟩ := hgc _ hξ
