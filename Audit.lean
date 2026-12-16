@@ -1,4 +1,5 @@
 import InfinitaryCombinatorics
+import InfinitaryCombinatorics.Forcing.Boolean
 import Formalizations
 import Lean
 
@@ -3863,6 +3864,14 @@ private def requiredNames8 : Array Lean.Name := #[
     `InfinitaryCombinatorics.Formalizations.R0.triangleValue_ne_of_bit]
 
 private def requiredNames9 : Array Lean.Name := #[
+    `InfinitaryCombinatorics.Forcing.Boolean.subst_value,
+    `InfinitaryCombinatorics.Forcing.Boolean.cover_value,
+    `InfinitaryCombinatorics.Forcing.Boolean.maximum,
+    `InfinitaryCombinatorics.Forcing.Boolean.Point.truth,
+    `InfinitaryCombinatorics.Forcing.Boolean.sound,
+    `InfinitaryCombinatorics.Forcing.Boolean.consistent_insert,
+    `InfinitaryCombinatorics.Forcing.Boolean.random_no_cover,
+    `InfinitaryCombinatorics.Forcing.Boolean.Point.random_not_satisfies_cover,
     `InfinitaryCombinatorics.PCF.UnsplitSpectrum,
     `InfinitaryCombinatorics.PCF.common_spectral_maximum,
     `InfinitaryCombinatorics.PCF.split_spectral_maximum,
