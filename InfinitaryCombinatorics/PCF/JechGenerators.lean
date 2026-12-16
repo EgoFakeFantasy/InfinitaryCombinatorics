@@ -43,7 +43,7 @@ theorem jech_extend_tail (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i)
       apply Generates.extend_support hr hp (hB.generates τ)
       exact (belowIdeal a _).subset_small
         (finite_values_small hr hp hl (fun _ hx => hx.2.trans_lt h))
-        (fun _ hx => ⟨mem_range_self _,le_of_not_gt hx⟩)
+        (fun _ hx => ⟨mem_range_self _,Set.mem_Iic.mpr (le_of_not_gt hx)⟩)
     rw [emp _ hτ]
     intro S
     rw [no_jump_indexed hr hτ,diff_empty]

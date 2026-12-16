@@ -57,7 +57,7 @@ theorem jech_tests_finite_initial (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I 
     apply (hb x.val).on_compl_small hr
     apply (belowIdeal a _).subset_small
       (finite_values_small hr hp hl (fun _ hν => hν.2.trans_lt x.property))
-    exact fun _ hi => ⟨mem_range_self _,le_of_not_gt hi⟩
+    exact fun _ hi => ⟨mem_range_self _,Set.mem_Iic.mpr (le_of_not_gt hi)⟩
   obtain ⟨G,hG,ht⟩ := jech_tests_small (fun i : T => hr i.val)
     (fun i => (mk_set_le T).trans_lt (hp i.val))
     (fun i => (mk_set_le Y).trans_lt i.property) hc

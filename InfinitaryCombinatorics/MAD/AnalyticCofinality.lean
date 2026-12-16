@@ -24,7 +24,7 @@ theorem finSelective_of_small_basis {E : Set (Set ℕ)} (hb : J.Basis E)
     have h : t.Finite := ((hx n).1 t m).1
     exact ⟨h.toFinset,h.coe_toFinset⟩
   have ex (n : ℕ) : (X n).Nonempty := by
-    obtain ⟨t,m,_⟩ := (hx n).2 _ J.empty_small
+    obtain ⟨t,m,_⟩ := (hx n).2 ∅ J.empty_small
     exact ⟨t,m⟩
   choose u hu using fun n => (cnt n).exists_eq_range (ex n)
   let mark (n k : ℕ) : Set Real₂ :=

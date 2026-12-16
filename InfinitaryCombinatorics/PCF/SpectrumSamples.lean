@@ -148,7 +148,7 @@ theorem gamma_iff_of_short_spectrum (hm : μ.IsSingular) (hs : σ.IsRegular)
   obtain ⟨ξ,hξ,F,hF,hcover⟩ :=
     generator_tail_of_representatives hm hs hσ hθ hr hp hB htest hlabel hw'
   have hle := below_le_of_directed (directed_of_tcf hr hreg hJ le_rfl)
-  have hsmall (x : F) : J.Small (B (k x.val)) :=
+  have hsmall (x : F) : J.Small (· ∈ B (k x.val)) :=
     hle _ (below_mono a (Order.succ_le_iff.mpr (hlow x.val)) _ (hB.generates _).small)
   apply hj
   apply J.subset_small (J.union_small (hcomp hF (fun x : F => B (k x.val)) hsmall) (he ξ hξ))

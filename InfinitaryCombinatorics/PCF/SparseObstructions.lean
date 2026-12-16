@@ -42,7 +42,7 @@ theorem uniform_on_support (hm : μ.IsSingular) (hr : ∀ i, (a i).IsRegular)
     rintro i ⟨hi,hl⟩
     change v i ≤ d x i
     change i ∈ S at hi
-    rw [show d x i = s.seq x (⟨i,hi⟩ : S) by unfold d; rw [dif_pos hi]]
+    rw [show d x i = s.seq x (⟨i,hi⟩ : S) by exact dif_pos hi]
     exact le_of_not_gt fun h' => hl.not_ge (hb ⟨i,hi⟩ h'.not_ge)
   have hh : L.Small (fun _ => True) := not_not.mp hp
   obtain ⟨ξ,hξ,hb⟩ := hh

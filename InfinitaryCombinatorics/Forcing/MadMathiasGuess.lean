@@ -53,7 +53,7 @@ theorem ground_guess_of_selection (proper : ¬ InIdeal A univ)
   by_contra hn
   obtain ⟨_,⟨p,rfl⟩,le⟩ := cone_dense.2 _ hn
   obtain ⟨i,he⟩ := sur p.stem
-  obtain ⟨k,km,dis⟩ := (pt i).late hj p.small m
+  obtain ⟨k,km,dis⟩ := (pt i).late hj (b := univ \ p.pool) p.small m
   have comp : Compatible (q i k) p := by
     apply compatible_increment
     · rw [← he]

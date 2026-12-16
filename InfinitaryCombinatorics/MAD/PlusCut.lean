@@ -17,7 +17,7 @@ variable {X : SIndex → Set ℕ} {D : Set (Set ℕ)} {M : Set (Batch X)}
 theorem Refines.small (h : Refines q p) (k : Small p a) : Small q a :=
   not_can_iff.mp (fun hc => not_can_iff.mpr k (h.can hc))
 
-theorem side_can (p : Chart) (a : Set ℕ) (v : Bool) (h : p.Small (· ∈ side a (!v))) :
+theorem side_can (p : Chart) (a : Set ℕ) (v : Bool) (h : p.Small (side a (!v))) :
     p.Can (side a v) := by
   by_contra hn
   have b := (not_can_iff.mp hn).union h
@@ -42,7 +42,7 @@ theorem has_cut (hx : TreeSplitting (range X)) (p : Chart) : ∃ w, Cut X p w :=
   obtain ⟨_,⟨i,rfl⟩,hi⟩ := hx p
   obtain ⟨j,hj,hn⟩ := wellFounded_lt.has_min {j | good j} ⟨i,hi⟩
   have pick (i : SIndex) : ∃ b : Bool, (j ≤ i → b = false) ∧
-      (i < j → p.Small (· ∈ side (X i) (!b))) := by
+      (i < j → p.Small (side (X i) (!b))) := by
     rcases lt_or_ge i j with h|h
     · have bad : ¬ good i := fun k => hn i k h
       obtain ⟨v,hv⟩ := not_forall.mp bad

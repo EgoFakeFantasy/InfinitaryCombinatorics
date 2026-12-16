@@ -378,7 +378,7 @@ example (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i)
       PcfProject.HasTrueCofinality (frame a (J.localize (· ∈ T))) (PCF.length ν) := by
   obtain ⟨T,ν,ht,hpos,hν,_,⟨s⟩⟩ := local_pcf hr hp hn
   exact ⟨T,ht,hpos,ν,hν,tcf_of_scale a hν
-    (s.toScale ((J.localize_isProper_iff T).mpr hpos))⟩
+    (s.toScale ((J.localize_isProper_iff T.Mem).mpr hpos))⟩
 
 example (hs : σ.IsRegular) (hu : ℵ₀ < σ) (hst : σ ≤ θ)
     (ht : θ ≤ κ) (hl : κ < #X) :
@@ -1517,7 +1517,7 @@ example {I : Type w} {a : I → Cardinal.{w}} (hi : #I = ℵ₀)
     #{ν // Possible a ν} < lift.{w+1} (ℵ_ (4 : Ordinal.{w})) := by
   have h := ha.spectrum_size_lt hr (fun i => hi.trans_lt (hp i))
   rw [hi] at h
-  simpa only [← aleph_zero, succ_aleph] using h
+  simpa only [← aleph_zero, succ_aleph] using! h
 
 end IntervalSizeExample
 

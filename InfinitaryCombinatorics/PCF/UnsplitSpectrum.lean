@@ -109,7 +109,7 @@ theorem Generates.split_above (hg : Generates a τ T)
   obtain ⟨hl,U,hu,hn,ht⟩ := h
   refine ⟨hl.mono diff_subset,U,hu,fun h' => hn ?_,ht⟩
   apply U.subset_small (U.union_small h'
-    (positive_threshold a hu ht (Order.succ_le_of_lt hlt) T hg.small))
+    (positive_threshold a hu ht (Order.succ_le_of_lt hlt) T.Mem hg.small))
   exact fun _ hi => or_iff_not_imp_right.mpr fun hnT hS => hi ⟨hS,hnT⟩
 
 end InfinitaryCombinatorics.PCF

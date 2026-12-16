@@ -75,8 +75,8 @@ theorem resistant_iff_no_trace (hj : Admissible J) :
   rw [resistant_iff_denseHit]
   constructor
   · intro h red
-    obtain ⟨f,hf⟩ := (trace_iff_domain hj trace_admissible.1).mp red
-    exact not_denseHit_of_domain hj trace_admissible.1 f hf h
+    obtain ⟨f,hf⟩ := (trace_iff_domain (W := univ) hj trace_admissible.1).mp red
+    exact not_denseHit_of_domain (W := univ) hj trace_admissible.1 f hf h
   intro h
   by_contra bad
   obtain ⟨g,_,_,hg⟩ := labels_of_not_denseHit bad
@@ -115,7 +115,7 @@ theorem resistant_iff_positive (hj : Admissible J) :
     by_contra! miss
     exact h ((trace_iff_domain hj hW).mpr ⟨f,fun a ha => of_not_not (miss a ha)⟩)
   intro h red
-  obtain ⟨f,hf⟩ := (trace_iff_domain (J := J) hj trace_admissible.1).mp red
+  obtain ⟨f,hf⟩ := (trace_iff_domain (J := J) (W := univ) hj trace_admissible.1).mp red
   obtain ⟨a,ha,pos⟩ := h univ trace_admissible.1 f
   exact pos (hf a ha)
 
@@ -127,7 +127,7 @@ theorem resistant_iff_positive_injective (hj : Admissible J) :
   intro h
   apply (resistant_iff_no_trace hj).mpr
   intro red
-  obtain ⟨f,hi,hf⟩ := (trace_iff_injective_domain hj trace_admissible.1).mp red
+  obtain ⟨f,hi,hf⟩ := (trace_iff_injective_domain (W := univ) hj trace_admissible.1).mp red
   obtain ⟨a,ha,pos⟩ := h univ trace_admissible.1 f hi
   exact pos (hf a ha)
 
