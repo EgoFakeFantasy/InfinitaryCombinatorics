@@ -4249,6 +4249,26 @@ example (p : FirstGapLadder k μ S i t a e c) (z : GapMeshTransfer k i t a e (c 
   exact ⟨M,N,hM,hN,gapRectangle.proper _ _ hM hN,ht ▸ h⟩
 end GapMeshTransferExamples
 
+section FirstGapRigidityExamples
+open PCF PcfProject Set Cardinal
+universe w
+variable {δ : Cardinal.{w}} {k : Point δ → Cardinal.{w}}
+  {i t : Point δ} {a : ℕ} {e : ℕ → Point δ} {c : ℕ → Cardinal.{w}}
+
+example (z : GapCutOmission k i t a e c) {U : PcfProject.Ideal (Point δ)}
+    (hu : U.IsUltrafilterDual) (he : ((PcfProject.Ideal.finiteSet ℕ).pushforward e).Le U)
+    (R : ℕ) :
+    ∃ n ≥ R, ∃ r ≥ R,
+      ∀ s : Point (c (n+1)) → Section (fun j => finStep (k j) (a+n+1)),
+        RowScale ((PcfProject.Ideal.finiteSet ℕ).pushforward e) s →
+        PcfProject.Stationary {β : Point (c (n+1)) | Order.cof (Iio β) = finStep (k t) (r+1) ∧
+          ∃ g, ScaleCut ((PcfProject.Ideal.finiteSet ℕ).pushforward e) s β g ∧
+            (∀ ρ < k i, ((PcfProject.Ideal.finiteSet ℕ).pushforward e).Eventually
+              fun j => ρ < (g j).cof) ∧ U.Eventually fun j => (g j).cof < k j} := by
+  obtain ⟨n,hn,r,hr,p⟩ := z U hu he R
+  exact ⟨n,hn,r,hr,p.original⟩
+end FirstGapRigidityExamples
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w
