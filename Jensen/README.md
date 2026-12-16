@@ -4,7 +4,7 @@
 
 ## 中文
 
-独立项目固定 [YesMetaZFC 269c978](https://github.com/EgoFakeFantasy/YesMetaZFC/tree/269c978a279e123ff328a7a5b0c684a798335567) 和 Lean 4.33.1。主库与论文项目沿用 4.30.0。两个构建分开执行。
+独立项目固定 [YesMetaZFC 7b7a99e](https://github.com/lanxinge/YesMetaZFC/tree/7b7a99ed15fc877936e71d97396066f94c7c4fea) 和 Lean 4.36.0。与 Suslin 和 CountableSupport 共用同一上游版本。
 
 ### 结果
 
@@ -17,7 +17,7 @@
 | `diamond_derives` | `Derives ZFL diamondSentence`，其中 ZFL 为 ZF 加 V=L |
 | `diamond_in_L_derives` | `Derives ZF diamondInL`，其中 `diamondInL` 由上游的 `l_rel_m` 对完整闭句相对化得到 |
 
-两条推导使用原库 [ProjectCompleteness](https://github.com/EgoFakeFantasy/YesMetaZFC/blob/269c978a279e123ff328a7a5b0c684a798335567/YesMetaZFC/SetTheory/InnerModel/FiniteTruth/Foundation/ProjectCompleteness.lean) 将任意结构上的结论送回 Hilbert 推导核。模型证明对任意 universe 成立，调用完备性时实例化在 0。相对化使用 `l_rel_sat_l`，其中原子部分由传递性保证。没有引入外部标准自然数、真实良基性或可传递模型假设。
+两条推导使用原库 [ProjectCompleteness](https://github.com/lanxinge/YesMetaZFC/blob/7b7a99ed15fc877936e71d97396066f94c7c4fea/YesMetaZFC/Model/SetTheory/ProjectCompleteness.lean) 将任意结构上的结论送回 Hilbert 推导核。模型证明对任意 universe 成立，调用完备性时实例化在 0。相对化使用 `l_rel_sat_l`，其中原子部分由传递性保证。没有引入外部标准自然数、真实良基性或可传递模型假设。
 
 ### 阅读顺序
 
@@ -68,13 +68,13 @@ transition_derives 与 transition_in_L_derives 在 ZF 中分别证明转移图�
 
 本目录运行 `./verify.ps1`，或使用已构建的固定版本运行 `./verify.ps1 -YesMetaPath <上游目录>`。本次采用第二种方式。[记录](verification.json) 给出实际源码和核验报告。
 
-[Audit.lean](Audit.lean) 检查 111 条定理，其中包括钻石、坍塌层、抽稀、系统组装、宽度、单列选择和转移图的十三条闭句推导。上游的八个固定公理闭合性计算在原依赖图中仍有原生计算常量。审计对每个精确命题另用 Eq.refl 构造独立证明并由内核核验，未改写上游证明项。新增未列明的依赖会中断验收。
+[Audit.lean](Audit.lean) 检查 112 条定理，其中包括钻石、坍塌层、抽稀、系统组装、宽度、单列选择和转移图的十三条闭句推导。审计直接检查每条定理的传递依赖，只接受 propext、Classical.choice、Quot.sound。新增未列明的依赖会中断验收。
 
 ## English
 
 **Jensen condensation, diamond and thinning square sequences**
 
-This project uses Lean 4.33.1 and [YesMetaZFC 269c978](https://github.com/EgoFakeFantasy/YesMetaZFC/tree/269c978a279e123ff328a7a5b0c684a798335567). It builds independently of the Lean 4.30.0 library.
+This project uses Lean 4.36.0 and [YesMetaZFC 7b7a99e](https://github.com/lanxinge/YesMetaZFC/tree/7b7a99ed15fc877936e71d97396066f94c7c4fea). Suslin and CountableSupport share this pin.
 
 [Jensen](Jensen.lean) expresses diamond in the membership language. The model supplies ω, its Hartogs number κ, the power set of κ and a set function D on κ. For every internal subset x of κ and club c, some δ in c satisfies D(δ) = x ∩ δ. Clubs are strictly unbounded and closed at nonzero limit points. The semantic bridges are `diamond_sat` and `diamondSeq_sat`.
 
@@ -82,4 +82,4 @@ The construction captures two parameters, forms a Σ₁ hull, collapses it at δ
 
 [CollapseLevels](CollapseLevels.lean) tracks injections into κ below its successor. [Thinning](Thinning.lean) and [System](System.lean) turn prepared rows into a short coherent system. The canonical rows and countable-cofinality completion are still required to derive square in L. [Width](Width.lean) gives weak square from square and selects a sequence with narrow limit traces. The selected sequence need not be coherent. [Transitions](Transitions.lean) constructs ordinal maps between nested hull collapses. The full simplified morass remains a separate goal.
 
-Run `./verify.ps1` here, optionally passing `-YesMetaPath` for the pinned build. [Audit](Audit.lean) covers 111 theorems and 13 closed derivations. Eight upstream closure computations have independent kernel checks using reflexivity. The [verification record](verification.json) identifies the checked files and dependencies.
+Run `./verify.ps1` here, optionally passing `-YesMetaPath` for the pinned build. [Audit](Audit.lean) covers 112 theorems and 13 closed derivations. All transitive dependencies are checked against the standard Lean axiom list without exceptions for compiled computations. The [verification record](verification.json) identifies the checked files and dependencies.

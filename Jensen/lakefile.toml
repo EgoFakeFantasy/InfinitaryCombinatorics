@@ -22,5 +22,5 @@ name = "Width"
 
 [[require]]
 name = "YesMetaZFC"
-git = "https://github.com/EgoFakeFantasy/YesMetaZFC.git"
-rev = "269c978a279e123ff328a7a5b0c684a798335567"
+git = "https://github.com/lanxinge/YesMetaZFC.git"
+rev = "7b7a99ed15fc877936e71d97396066f94c7c4fea"

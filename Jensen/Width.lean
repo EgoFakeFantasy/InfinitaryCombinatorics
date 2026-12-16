@@ -3,6 +3,7 @@ import Transitions
 
 /-! Square at an arbitrary internal infinite cardinal. All rows, families,
 width witnesses and choice functions belong to the structure. -/
+noncomputable section
 namespace InfinitaryCombinatorics.Jensen.Width
 open YesMetaZFC YesMetaZFC.SetTheory YesMetaZFC.SetTheory.InnerModel
 open YesMetaZFC.SetTheory.Definitional.Project
@@ -38,10 +39,10 @@ theorem wrap_sat (he : Extensional M) {n} (ρ : Env M n) (F t A : Term n) :
 theorem singleton_rows (h : M.Models ZF) (hf : Fn0_d S W F) :
     ∃ Q G, M.IsPowerSetOf Q W ∧ Fn0_d S Q G ∧
       ∀ t A, Rd_entry_d t A G → ∀ C, M.mem C A ↔ Rd_entry_d t C F := by
-  let φ : BinarySchema 1 := {body := wrap_m (.bound 2) (.bound 1) .newest}
+  let φ : BinarySchema 1 := {code := closedₛ wrap_m (.bound 2) (.bound 1) .newest}
   let ρ : Env M 1 := ⟨fun _ => F,fun _ => F⟩
   have sat (t A) : φ.denote ρ t A ↔ ∃ C, Rd_entry_d t C F ∧ M.IsSingletonOf A C := by
-    simp only [φ,BinarySchema.denote,wrap_sat h.1]
+    simp only [φ,BinarySchema.read_open,wrap_sat h.1]
     rfl
   obtain ⟨Q,hq⟩ := ZF.exists_powerSet h W
   obtain ⟨G,hg,he⟩ := ZF.exists_setFunctionFromTo_of_denote h (kp_pair_l (ZF.modelsKP h))
@@ -172,7 +173,7 @@ theorem implication_models (h : M.Models ZF) : M.SatisfiesSentence implication :
   exact ⟨S,hs,weak_of_square h ⟨x,hx⟩ hf⟩
 
 theorem implication_derives : Derives ZF implication :=
-  FiniteTruth.ProjectBridge.derives_of_models .extensionality fun _ => implication_models
+  of_models .extensionality fun _ => implication_models
 
 theorem implication_in_L_derives : Derives ZF (inL implication) :=
   relativize _ fun _ => implication_models
@@ -190,10 +191,10 @@ theorem select_column (hz : M.Models ZFC)
     ∃ F, Thin (ZFC.models_zf_l hz) κ θ S F := by
   let h := ZFC.models_zf_l hz
   obtain ⟨P,Q,hp,hq,hg,hr⟩ := hg
-  let φ : BinarySchema 1 := {body := .existsE <| .conj (rd_entry0_m (.bound 2) .newest (.bound 3)) (.mem (.bound 1) .newest)}
+  let φ : BinarySchema 1 := {code := closedₛ .existsE <| .conj (rd_entry0_m (.bound 2) .newest (.bound 3)) (.mem (.bound 1) .newest)}
   let ρ : Env M 1 := ⟨fun _ => G,fun _ => G⟩
   have sat (t C) : φ.denote ρ t C ↔ ∃ A, Rd_entry_d t A G ∧ M.mem C A := by
-    simp only [φ,BinarySchema.denote,Formula.satisfies_exists_iff,Formula.satisfies_conj_iff,
+    simp only [φ,BinarySchema.read_open,Formula.satisfies_exists_iff,Formula.satisfies_conj_iff,
       rd_entry0_sat_l h.1,Formula.satisfies_mem_iff]
     rfl
   obtain ⟨F,hf,he⟩ := ZFC.uniformize_formula_l (kp_pair_l (ZF.modelsKP h)) hz φ ρ
@@ -257,7 +258,7 @@ theorem selection_models (hz : M.Models ZFC) : M.SatisfiesSentence selection := 
   exact ⟨S,hs,select_column hz hg⟩
 
 theorem selection_in_L_derives : Derives ZF (inL selection) := by
-  apply FiniteTruth.ProjectBridge.derives_of_models .extensionality
+  apply of_models .extensionality
   intro M hz
   let hM := ZF.models_kpi_l hz
   let N := l_model_l hM

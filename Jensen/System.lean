@@ -3,6 +3,7 @@ import Thinning
 /-! Uniform thinning over an internal index set. The input consists of
 two graphs, for preliminary clubs and their containment relations. The
 output is one internal function into the power set of the ambient ordinal. -/
+noncomputable section
 namespace InfinitaryCombinatorics.Jensen.System
 open YesMetaZFC YesMetaZFC.SetTheory YesMetaZFC.SetTheory.InnerModel
 open YesMetaZFC.SetTheory.Definitional.Project
@@ -60,10 +61,10 @@ theorem assemble (h : M.Models ZF) (hp : Prepared κ θ S A H) :
     ∃ F, ShortSystem κ θ S F ∧ ∀ t C, Rd_entry_d t C F → AtRow κ A H t C := by
   obtain ⟨ho,hs,P,Q,ha,hh,hr⟩ := hp
   obtain ⟨W,hw⟩ := ZF.exists_powerSet h θ
-  let φ : BinarySchema 3 := {body := atRow_m (.bound 2) (.bound 3) (.bound 4) (.bound 1) .newest}
+  let φ : BinarySchema 3 := {code := closedₛ atRow_m (.bound 2) (.bound 3) (.bound 4) (.bound 1) .newest}
   let ρ : Env M 3 := ⟨Fin.cases κ (Fin.cases A (fun _ => H)),fun _ => κ⟩
   have sat (t C) : φ.denote ρ t C ↔ AtRow κ A H t C := by
-    simp only [φ,BinarySchema.denote,atRow_sat h.1]
+    simp only [φ,BinarySchema.read_open,atRow_sat h.1]
     rfl
   obtain ⟨F,hf,hg⟩ := ZF.exists_setFunctionFromTo_of_denote h (kp_pair_l (ZF.modelsKP h))
     φ ρ (source := S) (target := W)
@@ -215,7 +216,7 @@ theorem assembly_models (h : M.Models ZF) : M.SatisfiesSentence assemblySentence
   exact ⟨F,hf⟩
 
 theorem assembly_derives : Derives ZF assemblySentence :=
-  FiniteTruth.ProjectBridge.derives_of_models .extensionality fun _ => assembly_models
+  of_models .extensionality fun _ => assembly_models
 
 theorem assembly_in_L_derives : Derives ZF (inL assemblySentence) :=
   relativize _ fun _ => assembly_models
@@ -251,22 +252,26 @@ theorem generated_iff (Γ : Delta0UnarySchema 3 → Prop)
     Fin.cases hy (Fin.cases hi (fun _ => hp))
   have tr (φ : Delta0UnarySchema 3) :
       (∃ w, φ.toUnarySchema.denote η w) ↔ ∃ w, φ.toUnarySchema.denote ζ w := by
-    have hm := hf.formula_l _ _ (.existsE φ.body)
-      (by simpa only [Definitional.Formula.FreeClosed] using φ.freeClosed) ρ ζ he
+    have hm := hf.formula_l _ _ (.existsE φ.code.erase)
+      (by simpa only [Definitional.Formula.FreeClosed] using (Definitional.ClosedFormula.closed φ.code)) ρ ζ he
     exact (s.witness _ _ φ ρ η (fun _ => rfl)).symm.trans
-      ((Formula.satisfies_exists_iff ρ φ.body).symm.trans
-        (hm.trans (Formula.satisfies_exists_iff ζ φ.body)))
+      (by
+        simp only [UnarySchema.denote_iff]
+        exact (Formula.satisfies_exists_iff ρ φ.code.erase).symm.trans
+          (hm.trans (Formula.satisfies_exists_iff ζ φ.code.erase)))
   have up (φ : Delta0UnarySchema 3) (w : (rt_model_l U s.target_nonempty_l).Domain) :
       φ.toUnarySchema.denote η w ↔ φ.toUnarySchema.denote
-        (⟨Fin.cases y (Fin.cases i (fun _ => p)),fun _ => p⟩ : Env M 3) w.val :=
-    (rt_model_delta_l hu _ φ.delta0 (η.push w)).trans
-      (Formula.closed_env_l _ φ.freeClosed (funext
+        (⟨Fin.cases y (Fin.cases i (fun _ => p)),fun _ => p⟩ : Env M 3) w.val := by
+    simp only [UnarySchema.denote_iff]
+    exact (rt_model_delta_l hu _ φ.delta0 (η.push w)).trans
+      (Formula.closed_env_l _ (Definitional.ClosedFormula.closed φ.code) (funext
         (Fin.cases rfl (Fin.cases rfl (Fin.cases rfl (fun _ => rfl))))))
   have down (φ : Delta0UnarySchema 3) (w : (rt_model_l V (hf.nonempty_l s.nonempty)).Domain) :
       φ.toUnarySchema.denote ζ w ↔ φ.toUnarySchema.denote
-        (⟨Fin.cases z (Fin.cases j (fun _ => q)),fun _ => q⟩ : Env M 3) w.val :=
-    (rt_model_delta_l hv _ φ.delta0 (ζ.push w)).trans
-      (Formula.closed_env_l _ φ.freeClosed (funext
+        (⟨Fin.cases z (Fin.cases j (fun _ => q)),fun _ => q⟩ : Env M 3) w.val := by
+    simp only [UnarySchema.denote_iff]
+    exact (rt_model_delta_l hv _ φ.delta0 (ζ.push w)).trans
+      (Formula.closed_env_l _ (Definitional.ClosedFormula.closed φ.code) (funext
         (Fin.cases rfl (Fin.cases rfl (Fin.cases rfl (fun _ => rfl))))))
   constructor
   · rintro ⟨_,φ,hφ,w,hw,hw'⟩

@@ -1,14 +1,25 @@
 import YesMetaZFC.SetTheory.InnerModel.GCH.Model
-import YesMetaZFC.SetTheory.InnerModel.FiniteTruth.Foundation.ProjectCompleteness
+import YesMetaZFC.Model.SetTheory.ProjectCompleteness
 
 /-! Simultaneous condensation of two subsets, intended for a guess
 target and a club. All size comparisons are internal injections.
 Uses the hull argument of YesMetaZFC InnerModel/GCH/Bounds. -/
+noncomputable section
 namespace InfinitaryCombinatorics.Jensen
 open YesMetaZFC YesMetaZFC.SetTheory YesMetaZFC.SetTheory.InnerModel
 open YesMetaZFC.SetTheory.Definitional.Project
 universe u
 variable {M : Structure.{u}}
+
+/-- Completeness needs a derivation of extensionality. Both ZF and ZFL
+include it as a theory sentence, independently of the model argument. -/
+theorem of_models {T : Definitional.Project.Theory} {s : Sentence} (ext : T Axioms.extensionality)
+    (h : SemanticallyEntails.{0} T s) : Derives T s := by
+  apply FirstOrderSemantics.complete_l _ h
+  have proof := Logic.FirstOrder.Derives.theory_axiom
+    (free := []) (Γ := []) (T := fo_theory T)
+    (show fo_theory T (fo_sentence Axioms.extensionality) from ⟨_, ext, rfl⟩)
+  simpa [Logic.FirstOrder.Formula.fromSentence, Logic.FirstOrder.Renaming.emptyFree] using! proof
 
 theorem pair_condensation (hZFC : M.Models ZFC) {ω κ θ x c : M.Domain}
     (hω : M.IsOmega ω)
@@ -71,15 +82,16 @@ theorem hull_delta {X U : M.Domain} (s : S1_sub_d X U)
     (he : ∀ i, (ρ.bound i).val = (η.bound i).val)
     (h : Formula.satisfies ρ φ) : Formula.satisfies η φ := by
   let ψ : Delta0UnarySchema n := {
-    body := φ.rename Fin.succ
-    freeClosed := (Definitional.Formula.freeClosed_rename _ _).mpr hc
-    delta0 := hd.rename_l _ }
+    code := closedₛ[(Definitional.Formula.freeClosed_rename _ _).mpr hc] φ.rename Fin.succ
+    delta0 := deltaₛ hd.rename_l _ }
   obtain ⟨z⟩ := s.nonempty
   have hx : ∃ y, ψ.toUnarySchema.denote ρ y := by
+    simp only [ψ, UnarySchema.read_open]
     refine ⟨z, (Formula.satisfies_rename (ρ.push z) Fin.succ φ).mpr ?_⟩
     exact (Formula.closed_env_l _ hc (show ρ.bound =
       (Env.reindex (ρ.push z) Fin.succ).bound from funext fun _ => rfl)).mp h
   obtain ⟨w, hw⟩ := (s.witness _ _ ψ ρ η he).mp hx
+  simp only [ψ, UnarySchema.read_open] at hw
   exact (Formula.closed_env_l _ hc (show (Env.reindex (η.push w) Fin.succ).bound =
     η.bound from funext fun _ => rfl)).mp ((Formula.satisfies_rename _ Fin.succ φ).mp hw)
 
@@ -87,7 +99,7 @@ theorem hull_delta {X U : M.Domain} (s : S1_sub_d X U)
 theorem hull_pick {X U a b : M.Domain} (s : S1_sub_d X U) (hu : M.TransitiveSet U)
     (ha : M.mem a X) (hb : M.mem b X) (φ : Delta0UnarySchema 2) (R : M.Domain → Prop)
     (sat : ∀ ρ : Env M 3, ρ.bound 1 = a → ρ.bound 2 = b →
-      (Formula.satisfies ρ φ.body ↔ R (ρ.bound 0)))
+      (Formula.satisfies ρ φ.code.erase ↔ R (ρ.bound 0)))
     (h : ∃ y, M.mem y U ∧ R y) : ∃ y, M.mem y X ∧ R y := by
   let ρ : Env (rt_model_l X s.nonempty) 2 :=
     ⟨Fin.cases ⟨a, ha⟩ (fun _ => ⟨b, hb⟩), fun _ => ⟨a, ha⟩⟩
@@ -99,11 +111,12 @@ theorem hull_pick {X U a b : M.Domain} (s : S1_sub_d X U) (hu : M.TransitiveSet 
   obtain ⟨y, hy, hr⟩ := h
   have hy' : ∃ w, φ.toUnarySchema.denote η w := by
     let w : (rt_model_l U s.target_nonempty_l).Domain := ⟨y, hy⟩
-    refine ⟨w, (rt_model_delta_l hu _ φ.delta0 (η.push w)).mpr ?_⟩
+    refine ⟨w, (UnarySchema.denote_iff _ _ _).mpr ((rt_model_delta_l hu _ φ.delta0 (η.push w)).mpr ?_)⟩
     exact (sat _ rfl rfl).mpr hr
   obtain ⟨w, hw⟩ := (s.witness _ _ φ ρ η he).mpr hy'
+  rw [UnarySchema.denote_iff] at hw
   let z : (rt_model_l U s.target_nonempty_l).Domain := ⟨w.val, s.subset _ w.property⟩
-  have ht := hull_delta s φ.delta0 φ.freeClosed (ρ.push w) (η.push z) (Fin.cases rfl he) hw
+  have ht := hull_delta s φ.delta0 (Definitional.ClosedFormula.closed φ.code) (ρ.push w) (η.push z) (Fin.cases rfl he) hw
   exact ⟨w.val, w.property, (sat _ rfl rfl).mp ((rt_model_delta_l hu _ φ.delta0 _).mp ht)⟩
 
 def inj_m {n} (A B F : Term n) : Formula 1 n :=
@@ -115,14 +128,14 @@ def inj_m {n} (A B F : Term n) : Formula 1 n :=
 derive_free_closed inj_m
 
 def injectionQuery : Delta0UnarySchema 2 where
-  body := inj_m (.bound 1) (.bound 2) .newest
-  delta0 := .conj (fn0_delta_l ..) (.forallMem _ (.forallMem _ (.forallMem _
+  code := closedₛ inj_m (.bound 1) (.bound 2) .newest
+  delta0 := deltaₛ .conj (fn0_delta_l ..) (.forallMem _ (.forallMem _ (.forallMem _
     (.imp (rd_entry0_delta_l ..) (.imp (rd_entry0_delta_l ..) (.atom _ _ _))))))
 
 theorem injection_sat (hKP : M.Models KP) (ρ : Env M 3) :
-    Formula.satisfies ρ injectionQuery.body ↔
+    Formula.satisfies ρ injectionQuery.code.erase ↔
       M.IsSetInjectionFromTo (kp_pair_l hKP) (ρ.bound 0) (ρ.bound 1) (ρ.bound 2) := by
-  simp only [injectionQuery, inj_m, Formula.satisfies_conj_iff, fn0_sat_l hKP.1,
+  simp only [injectionQuery, Definitional.ClosedFormula.erase_of_open, inj_m, Formula.satisfies_conj_iff, fn0_sat_l hKP.1,
     Formula.satisfies_forallMem_iff, Formula.satisfies_imp_iff, rd_entry0_sat_l hKP.1,
     Formula.satisfies_extensionalEq_iff_eq hKP.1, Definitional.Term.eval_weaken,
     Definitional.Term.eval_newest]
@@ -152,12 +165,15 @@ theorem collapse_injections (hKP : M.Models KP) (s : S1_sub_d X U)
     ⟨Fin.cases ⟨δ, (hf.function.bound_l hk).2⟩ (fun _ => ⟨ω, (hf.function.bound_l hw).2⟩),
       fun _ => ⟨δ, (hf.function.bound_l hk).2⟩⟩
   have he : ∀ i, Rd_entry_d (ρ.bound i).val (ζ.bound i).val F := Fin.cases hk (fun _ => hw)
-  have hm := hf.formula_l _ _ (.existsE φ.body)
-    (by simpa only [Definitional.Formula.FreeClosed] using φ.freeClosed) ρ ζ he
+  have hm := hf.formula_l _ _ (.existsE φ.code.erase)
+    (by simpa only [Definitional.Formula.FreeClosed] using (Definitional.ClosedFormula.closed φ.code)) ρ ζ he
   have ht : (∃ j, φ.toUnarySchema.denote η j) ↔ ∃ j, φ.toUnarySchema.denote ζ j :=
     (s.witness _ _ φ ρ η (fun _ => rfl)).symm.trans
-      ((Formula.satisfies_exists_iff ρ φ.body).symm.trans
-        (hm.trans (Formula.satisfies_exists_iff ζ φ.body)))
+      (by
+        simp only [UnarySchema.denote_iff]
+        exact (Formula.satisfies_exists_iff ρ φ.code.erase).symm.trans
+          (hm.trans (Formula.satisfies_exists_iff ζ φ.code.erase)))
+  simp only [UnarySchema.denote_iff] at ht
   constructor
   · rintro ⟨j, hj, hi⟩
     obtain ⟨w, hw⟩ := ht.mp ⟨⟨j, hj⟩,
@@ -171,8 +187,8 @@ theorem collapse_injections (hKP : M.Models KP) (s : S1_sub_d X U)
       ((rt_model_delta_l hu _ φ.delta0 (η.push w)).mp hw)⟩
 
 def inverseQuery : Delta0UnarySchema 2 where
-  body := rd_entry0_m .newest (.bound 1) (.bound 2)
-  delta0 := rd_entry0_delta_l ..
+  code := closedₛ rd_entry0_m .newest (.bound 1) (.bound 2)
+  delta0 := deltaₛ rd_entry0_delta_l ..
 
 /-- Every member of a countable ordinal in the hull is already in the
 hull. The image of each member is an internal natural, even in a
@@ -188,7 +204,7 @@ theorem hull_downward (hKP : M.Models KP) (s : S1_sub_d X U)
   intro x hx
   obtain ⟨n, hn, he⟩ := hi.1.2.2 x hx
   have sat (ρ : Env M 3) (h₁ : ρ.bound 1 = n) (h₂ : ρ.bound 2 = j) :
-      Formula.satisfies ρ inverseQuery.body ↔ Rd_entry_d (ρ.bound 0) n j := by
+      Formula.satisfies ρ inverseQuery.code.erase ↔ Rd_entry_d (ρ.bound 0) n j := by
     rw [← h₁, ← h₂]
     exact rd_entry0_sat_l hKP.1 ρ .newest (.bound 1) (.bound 2)
   obtain ⟨y, hy, hey⟩ := hull_pick s hu (hwX n hn) hj inverseQuery (fun y => Rd_entry_d y n j)
@@ -225,8 +241,8 @@ def ClubIn (c κ : M.Domain) : Prop :=
   ∀ δ, M.mem δ κ → (∃ z, M.mem z δ) → CofinalIn c δ → M.mem δ c
 
 def AboveQuery : Delta0UnarySchema 2 where
-  body := .conj (.mem (.bound 1) .newest) (.mem .newest (.bound 2))
-  delta0 := .conj (.mem ..) (.mem ..)
+  code := closedₛ .conj (.mem (.bound 1) .newest) (.mem .newest (.bound 2))
+  delta0 := deltaₛ .conj (.mem ..) (.mem ..)
 
 theorem hull_cofinal (s : S1_sub_d X U) (hu : M.TransitiveSet U)
     (hδ : ∀ z, M.mem z δ ↔ M.mem z κ ∧ M.mem z X)
@@ -422,7 +438,7 @@ theorem countable_level (hZFC : M.Models ZFC) (all : ∀ x : M.Domain, L_d x)
     (collapse_injections hKP s tr (jh_value_transitive_l hM hb.2) hf hde hwe).mp ⟨i, hv 2, hi⟩⟩
 
 def numberingSchema : BinarySchema 1 where
-  body := .existsE (.existsE (.conj
+  code := closedₛ .existsE (.existsE (.conj
     (.conj (KP.ord0_m (.bound 1)) (jh_value_m (.bound 1) .newest))
     (.conj (Formula.isInjectionFromTo kpair_convention_l (.bound 2) .newest (.bound 4))
       (Formula.existsMem .newest
@@ -442,7 +458,7 @@ theorem numberings (hZFC : M.Models ZFC) (all : ∀ x : M.Domain, L_d x)
   obtain ⟨K, hK⟩ := ZF.exists_powerSet hZF P
   let ρ : Env M 1 := ⟨fun _ => ω, fun _ => ω⟩
   have sat δ j : numberingSchema.denote ρ δ j ↔ Numbering hZF ω δ j := by
-    simp only [BinarySchema.denote, numberingSchema, Formula.satisfies_exists_iff,
+    simp only [BinarySchema.read_open, numberingSchema, Formula.satisfies_exists_iff,
       Formula.satisfies_conj_iff, KP.ord0_sat_l hKP, jh_value_sat_l,
       Formula.satisfies_isInjectionFromTo_iff I hZF.1, Formula.satisfies_existsMem_iff]
     rfl
@@ -515,7 +531,7 @@ def Guesses (E G n x c : M.Domain) : Prop :=
 
 def badSchema : BinarySchema 3 where
   -- Parameters E,G,κ. The output p is the pair of a target x and a club c.
-  body := .existsE (.existsE (.conj (kpair0_m (.bound 2) (.bound 1) .newest)
+  code := closedₛ .existsE (.existsE (.conj (kpair0_m (.bound 2) (.bound 1) .newest)
     (.conj (Formula.subset (.bound 1) (.bound 6))
     (.conj (club_m .newest (.bound 6))
       (.neg (Formula.existsMem .newest (Formula.forallMem .newest
@@ -531,7 +547,7 @@ theorem bad_family (hZFC : M.Models ZFC) {E G : M.Domain}
   let ρ : Env M 3 := ⟨Fin.cases E (Fin.cases G (fun _ => κ)), fun _ => κ⟩
   have sat n p : badSchema.denote ρ n p ↔ ∃ x c, KPair_d M p x c ∧
       M.MemberSubset x κ ∧ ClubIn c κ ∧ ¬ Guesses E G n x c := by
-    simp only [BinarySchema.denote, badSchema, Formula.satisfies_exists_iff,
+    simp only [BinarySchema.read_open, badSchema, Formula.satisfies_exists_iff,
       Formula.satisfies_conj_iff, kpair0_sat_l hZF.1, Formula.satisfies_subset_iff,
       club_sat, Formula.satisfies_neg_iff, Formula.satisfies_existsMem_iff,
       Formula.satisfies_forallMem_iff, Formula.satisfies_iff_iff,
@@ -556,7 +572,7 @@ def Coded (E R ω γ : M.Domain) : Prop :=
 
 def codeSchema : UnarySchema 3 where
   -- In the matrix the last six binders are n,p,x,c,β,q.
-  body := .existsE (.existsE (.existsE (.existsE (.existsE (.existsE
+  code := closedₛ .existsE (.existsE (.existsE (.existsE (.existsE (.existsE
     (.conj (.mem (.bound 5) (.bound 9))
     (.conj (rd_entry0_m (.bound 5) (.bound 4) (.bound 8))
     (.conj (kpair0_m (.bound 4) (.bound 3) (.bound 2))
@@ -570,14 +586,14 @@ theorem code_targets (hZF : M.Models ZF) (E R ω κ : M.Domain) :
   obtain ⟨x, hx⟩ := ZF.separation_exists_d hZF codeSchema ρ κ
   refine ⟨x, fun z hz => ((hx z).mp hz).1, fun γ hγ => ?_⟩
   rw [hx, and_iff_right hγ]
-  simp only [codeSchema, Formula.satisfies_exists_iff, Formula.satisfies_conj_iff,
+  simp only [codeSchema, UnarySchema.read_open, Formula.satisfies_exists_iff, Formula.satisfies_conj_iff,
     Formula.satisfies_mem_iff, rd_entry0_sat_l hZF.1, kpair0_sat_l hZF.1]
   rfl
 
 
 def outputQuery : Delta0UnarySchema 2 where
-  body := rd_entry0_m (.bound 1) .newest (.bound 2)
-  delta0 := rd_entry0_delta_l ..
+  code := closedₛ rd_entry0_m (.bound 1) .newest (.bound 2)
+  delta0 := deltaₛ rd_entry0_delta_l ..
 
 theorem hull_output (hE : Extensional M) (s : S1_sub_d X U) (hu : M.TransitiveSet U)
     {R a b : M.Domain} (hr : M.mem R X) (ha : M.mem a X)
@@ -591,8 +607,8 @@ theorem hull_output (hE : Extensional M) (s : S1_sub_d X U) (hu : M.TransitiveSe
   exact uniq t hv ▸ ht
 
 def pairQuery : Delta0UnarySchema 2 where
-  body := kpair0_m .newest (.bound 1) (.bound 2)
-  delta0 := kpair0_delta_l ..
+  code := closedₛ kpair0_m .newest (.bound 1) (.bound 2)
+  delta0 := deltaₛ kpair0_delta_l ..
 
 theorem hull_pair (hE : Extensional M) (s : S1_sub_d X U) (hu : M.TransitiveSet U)
     {q a b : M.Domain} (ha : M.mem a X) (hb : M.mem b X)
@@ -605,9 +621,9 @@ theorem hull_pair (hE : Extensional M) (s : S1_sub_d X U) (hu : M.TransitiveSet 
   exact kpair_unique_l M hE hv he ▸ hp
 
 def rightQuery : Delta0UnarySchema 2 where
-  body := Formula.existsMem (.bound 1) (Formula.existsMem .newest
+  code := closedₛ Formula.existsMem (.bound 1) (Formula.existsMem .newest
     (kpair0_m (.bound 3) .newest (.bound 2)))
-  delta0 := .existsMem _ (.existsMem _ (kpair0_delta_l ..))
+  delta0 := deltaₛ .existsMem _ (.existsMem _ (kpair0_delta_l ..))
 
 theorem hull_right (hE : Extensional M) (s : S1_sub_d X U) (hu : M.TransitiveSet U)
     {p a b : M.Domain} (hp : M.mem p X) (he : KPair_d M p a b) : M.mem b X := by
@@ -618,7 +634,7 @@ theorem hull_right (hE : Extensional M) (s : S1_sub_d X U) (hu : M.TransitiveSet
     (by
       intro ρ h₁ _
       rw [← h₁]
-      simp only [rightQuery, Formula.satisfies_existsMem_iff, kpair0_sat_l hE]
+      simp only [rightQuery, Definitional.ClosedFormula.erase_of_open, Formula.satisfies_existsMem_iff, kpair0_sat_l hE]
       rfl)
     ⟨b, hu v (hu p (s.subset _ hp) v hv) b hb, u, hu', a, ha, he⟩
   exact (kpair_injective_l M hz he).2 ▸ hy
@@ -701,7 +717,7 @@ def Row (E G n δ y : M.Domain) : Prop :=
   ∀ β, M.mem β y ↔ M.mem β δ ∧ Bit E G n δ β
 
 def rowSchema : BinarySchema 3 where
-  body := .forallE (.iff (.mem .newest (.bound 1)) (.conj (.mem .newest (.bound 2))
+  code := closedₛ .forallE (.iff (.mem .newest (.bound 1)) (.conj (.mem .newest (.bound 2))
     (bit_m (.bound 3) (.bound 4) (.bound 5) (.bound 2) .newest)))
 
 def DiamondSeq (κ P D : M.Domain) : Prop :=
@@ -719,18 +735,19 @@ theorem diamond_sequence (hZFC : M.Models ZFC) (all : ∀ x : M.Domain, L_d x)
   obtain ⟨E, G, n, _, h⟩ := good_column hZFC all hω hκ
   let ρ : Env M 3 := ⟨Fin.cases E (Fin.cases G (fun _ => n)), fun _ => n⟩
   have sat δ y : rowSchema.denote ρ δ y ↔ Row E G n δ y := by
-    simp only [rowSchema, BinarySchema.denote, Formula.satisfies_forall_iff,
+    simp only [rowSchema, BinarySchema.read_open, Formula.satisfies_forall_iff,
       Formula.satisfies_iff_iff, Formula.satisfies_conj_iff, Formula.satisfies_mem_iff,
       bit_sat hZF.1]
     rfl
   obtain ⟨D, hd, hr⟩ := ZFC.uniformize_formula_l I hZFC rowSchema ρ (X := κ) (Y := P) (by
     intro δ hδ
-    let φ : UnarySchema 4 := { body := bit_m (.bound 2) (.bound 3) (.bound 4) (.bound 1) .newest }
+    let φ : UnarySchema 4 := { code := closedₛ bit_m (.bound 2) (.bound 3) (.bound 4) (.bound 1) .newest }
     obtain ⟨y, hy⟩ := ZF.separation_exists_d hZF φ (ρ.push δ) δ
     refine ⟨y, (hP y).mpr (fun β hβ => hκ.1.transitive _ hδ _ ((hy β).mp hβ).1),
       (sat δ y).mpr fun β => ?_⟩
+    simp only [φ, UnarySchema.read_open] at hy
     exact (hy β).trans (and_congr_right fun _ =>
-      bit_sat hZF.1 _ (.bound 2) (.bound 3) (.bound 4) (.bound 1) .newest))
+      bit_sat hZF.1 ((ρ.push δ).push β) (.bound 2) (.bound 3) (.bound 4) (.bound 1) .newest))
   have row δ y (he : Rd_entry_d δ y D) := (sat δ y).mp (hr δ y he)
   refine ⟨D, fn0_of_function_l (ZF.modelsKP hZF) hd,
     fun δ y he β hβ => ((row δ y he β).mp hβ).1, fun x c hx hc => ?_⟩
@@ -813,9 +830,9 @@ theorem diamond_relativized (hZF : M.Models ZF) : M.SatisfiesSentence diamondInL
     (funext fun i => Fin.elim0 i)).mp tr
 
 theorem diamond_derives : Derives ZFL diamondSentence :=
-  FiniteTruth.ProjectBridge.derives_of_models (.zf .extensionality) fun _ => diamond_zfl
+  of_models (.zf .extensionality) fun _ => diamond_zfl
 
 theorem diamond_in_L_derives : Derives ZF diamondInL :=
-  FiniteTruth.ProjectBridge.derives_of_models .extensionality fun _ => diamond_relativized
+  of_models .extensionality fun _ => diamond_relativized
 
 end InfinitaryCombinatorics.Jensen

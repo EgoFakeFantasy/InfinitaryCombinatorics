@@ -3,6 +3,7 @@ import Thinning
 /-! Locate the last level without an injection from δ to κ, simultaneously
 for every δ below the Hartogs number of κ. The hierarchy equation supplies
 a predecessor without any external well-foundedness assumption. -/
+noncomputable section
 namespace InfinitaryCombinatorics.Jensen.CollapseLevels
 open YesMetaZFC YesMetaZFC.SetTheory YesMetaZFC.SetTheory.InnerModel
 open YesMetaZFC.SetTheory.Definitional.Project
@@ -87,12 +88,12 @@ theorem cut_of_fit (h : M.Models ZF) (ht : M.IsOrdinal θ)
     ∃ a, M.mem a θ ∧ Cut h κ δ a := by
   let hKP := ZF.modelsKP h
   let hM := ZF.models_kpi_l h
-  let φ : UnarySchema 2 := {body := fits_m (.bound 1) (.bound 2) .newest}
+  let φ : UnarySchema 2 := {code := closedₛ fits_m (.bound 1) (.bound 2) .newest}
   let ρ : Env M 2 := ⟨Fin.cases κ (fun _ => δ),fun _ => κ⟩
   obtain ⟨D,hd⟩ := ZF.separation_exists_d h φ ρ θ
   have eq (b) : M.mem b D ↔ M.mem b θ ∧ Fits h κ δ b := by
     rw [hd]
-    simp only [φ,fits_sat h]
+    simp only [φ,UnarySchema.read_open,fits_sat h]
     rfl
   obtain ⟨t,hw⟩ := hw
   obtain ⟨b,hb,hmin⟩ := KP.mem_minimal_exists_d hKP ⟨t,(eq t).mpr hw⟩
@@ -126,10 +127,10 @@ theorem levels (hZFC : M.Models ZFC) (all : ∀ x : M.Domain, L_d x)
     Levels (ZFC.models_zf_l hZFC) κ θ := by
   let h := ZFC.models_zf_l hZFC
   let φ : BinarySchema 2 :=
-    {body := .conj (.mem .newest (.bound 3)) (cut_m (.bound 2) (.bound 1) .newest)}
+    {code := closedₛ .conj (.mem .newest (.bound 3)) (cut_m (.bound 2) (.bound 1) .newest)}
   let ρ : Env M 2 := ⟨Fin.cases κ (fun _ => θ),fun _ => κ⟩
   have sat (d a) : φ.denote ρ d a ↔ M.mem a θ ∧ Cut h κ d a := by
-    simp only [φ,BinarySchema.denote,Formula.satisfies_conj_iff,Formula.satisfies_mem_iff,
+    simp only [φ,BinarySchema.read_open,Formula.satisfies_conj_iff,Formula.satisfies_mem_iff,
       cut_sat h]
     rfl
   obtain ⟨F,hf,hg⟩ := ZF.exists_setFunctionFromTo_of_denote h (kp_pair_l (ZF.modelsKP h))
@@ -161,7 +162,7 @@ theorem closure_club (hZFC : M.Models ZFC) (all : ∀ x : M.Domain, L_d x)
   let I := kp_pair_l hKP
   let hM := ZF.models_kpi_l hZF
   let φ : UnarySchema 2 := {
-    body := .conj (.mem (.bound 1) .newest)
+    code := closedₛ .conj (.mem (.bound 1) .newest)
       (Formula.forallMem .newest (Formula.existsMem (.bound 1)
         (rd_entry0_m (.bound 1) .newest (.bound 4)))) }
   let ρ : Env M 2 := ⟨Fin.cases κ (fun _ => F),fun _ => κ⟩
@@ -169,7 +170,7 @@ theorem closure_club (hZFC : M.Models ZFC) (all : ∀ x : M.Domain, L_d x)
   have spec (d) : M.mem d C ↔ M.mem d θ ∧ M.mem κ d ∧
       ∀ i, M.mem i d → ∃ j, M.mem j d ∧ Rd_entry_d i j F := by
     rw [hC]
-    simp only [φ,Formula.satisfies_conj_iff,Formula.satisfies_mem_iff,
+    simp only [φ,UnarySchema.read_open,Formula.satisfies_conj_iff,Formula.satisfies_mem_iff,
       Formula.satisfies_forallMem_iff,Formula.satisfies_existsMem_iff,rd_entry0_sat_l hZF.1]
     rfl
   refine ⟨C,⟨fun d hd => ((spec d).mp hd).1,?_,?_⟩,fun d hd => ((spec d).mp hd).2⟩
@@ -299,10 +300,10 @@ theorem club_levels (hZFC : M.Models ZFC) (all : ∀ x : M.Domain, L_d x)
   let hM := ZF.models_kpi_l h
   let I := kp_pair_l hKP
   obtain ⟨F,hf,hcut⟩ := levels hZFC all hw hk ht
-  let φ : BinarySchema 1 := {body := step_m (.bound 2) (.bound 1) .newest}
+  let φ : BinarySchema 1 := {code := closedₛ step_m (.bound 2) (.bound 1) .newest}
   let ρ : Env M 1 := ⟨fun _ => κ,fun _ => κ⟩
   have sat (b t) : φ.denote ρ b t ↔ Step h κ b t := by
-    simp only [φ,BinarySchema.denote,step_sat h]
+    simp only [φ,BinarySchema.read_open,step_sat h]
     rfl
   obtain ⟨G,hg,hsg⟩ := ZFC.uniformize_formula_l I hZFC φ ρ (X := θ) (Y := θ) (by
     intro b hb
@@ -498,10 +499,10 @@ theorem collapse_zfl (h : M.Models ZFL) : M.SatisfiesSentence collapseSentence :
   exact ⟨levels hc hall hw hk ht,club_levels hc hall hw hk ht,atCut_sat hz _ _⟩
 
 theorem collapse_derives : Derives ZFL collapseSentence :=
-  FiniteTruth.ProjectBridge.derives_of_models (.zf .extensionality) fun _ => collapse_zfl
+  of_models (.zf .extensionality) fun _ => collapse_zfl
 
 theorem collapse_in_L_derives : Derives ZF (Thinning.inL collapseSentence) := by
-  apply FiniteTruth.ProjectBridge.derives_of_models .extensionality
+  apply of_models .extensionality
   intro M hz
   let hM := ZF.models_kpi_l hz
   let N := l_model_l hM
