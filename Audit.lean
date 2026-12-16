@@ -3947,6 +3947,61 @@ private def requiredNames9 : Array Lean.Name := #[
     `InfinitaryCombinatorics.Formalizations.A2.normalizedPullback_at_zero,
     `InfinitaryCombinatorics.Formalizations.A2.normalizedPullback_on_zero_cone]
 
+private def requiredNames10 : Array Lean.Name := #[
+    `InfinitaryCombinatorics.PCF.horizontalRow,
+    `InfinitaryCombinatorics.PCF.base_lt_horizontalRow,
+    `InfinitaryCombinatorics.PCF.JechSystem.tcf_le_of_mem,
+    `InfinitaryCombinatorics.PCF.heightLaw,
+    `InfinitaryCombinatorics.PCF.readout_tcf_iff,
+    `InfinitaryCombinatorics.PCF.raw_height_iff,
+    `InfinitaryCombinatorics.PCF.pairedRow,
+    `InfinitaryCombinatorics.PCF.pairedRow_generator,
+    `InfinitaryCombinatorics.PCF.pairedRow_le_of_generator,
+    `InfinitaryCombinatorics.PCF.CutLaw,
+    `InfinitaryCombinatorics.PCF.CutLaw.lower,
+    `InfinitaryCombinatorics.PCF.cutWindow,
+    `InfinitaryCombinatorics.PCF.cutWindow.law,
+    `InfinitaryCombinatorics.PCF.strict_cut_proper,
+    `InfinitaryCombinatorics.PCF.CutLaw.accumulates,
+    `InfinitaryCombinatorics.PCF.TracePlateau,
+    `InfinitaryCombinatorics.PCF.FiniteRowClub.trace_plateau,
+    `InfinitaryCombinatorics.PCF.TracePlateau.restrict,
+    `InfinitaryCombinatorics.PCF.stationary_packet_reflection,
+    `InfinitaryCombinatorics.PCF.TracePlateau.transfer,
+    `InfinitaryCombinatorics.PCF.TracePlateau.stationary_escapes,
+    `InfinitaryCombinatorics.PCF.EscapingLaws,
+    `InfinitaryCombinatorics.PCF.escapingLaws_of_escapes,
+    `InfinitaryCombinatorics.PCF.EscapingLaws.proper,
+    `InfinitaryCombinatorics.PCF.EscapingLaws.limit_law,
+    `InfinitaryCombinatorics.PCF.TracePlateau.avoid,
+    `InfinitaryCombinatorics.PCF.TracePlateau.terminal_limit,
+    `InfinitaryCombinatorics.PCF.TailJumpSystem,
+    `InfinitaryCombinatorics.PCF.FiniteRowClub.stationary_jump_systems,
+    `InfinitaryCombinatorics.PCF.FiniteRowClub.stationary_terminal_jumps,
+    `InfinitaryCombinatorics.PCF.FiniteRowClub.omega_of_stationary_tail_bound,
+    `InfinitaryCombinatorics.PCF.TracePlateau.pure_le_terminal,
+    `InfinitaryCombinatorics.PCF.terminal_le_of_mem,
+    `InfinitaryCombinatorics.PCF.CutLaw.enlarge,
+    `InfinitaryCombinatorics.PCF.CutLaw.strict_limit,
+    `InfinitaryCombinatorics.PCF.TrueRowsAt,
+    `InfinitaryCombinatorics.PCF.true_rows_on_tail,
+    `InfinitaryCombinatorics.PCF.RowAnchor,
+    `InfinitaryCombinatorics.PCF.TrueRowsBelow,
+    `InfinitaryCombinatorics.PCF.stationary_true_rows,
+    `InfinitaryCombinatorics.PCF.club_true_rows,
+    `InfinitaryCombinatorics.PCF.row_cover_reflect,
+    `InfinitaryCombinatorics.PCF.TrueRowsBelow.anchor,
+    `InfinitaryCombinatorics.PCF.row_anchor_club,
+    `InfinitaryCombinatorics.PCF.RowAnchor.at_value,
+    `InfinitaryCombinatorics.PCF.missing_pure_tail,
+    `InfinitaryCombinatorics.PCF.RowAnchor.jump,
+    `InfinitaryCombinatorics.PCF.FullRowsOn,
+    `InfinitaryCombinatorics.PCF.RowAnchor.all_late,
+    `InfinitaryCombinatorics.PCF.missing_anchor_of_jump,
+    `InfinitaryCombinatorics.PCF.TracePlateau.stationary_full_rows,
+    `InfinitaryCombinatorics.PCF.FiniteRowClub.stationary_full_rows,
+    `InfinitaryCombinatorics.PCF.FiniteRowClub.omega_of_recurrent_short_rows]
+
 open Lean Elab Command in
 run_elab do
   let env ← getEnv
@@ -3959,7 +4014,8 @@ run_elab do
     requiredNames6 ++
     requiredNames7 ++
     requiredNames8 ++
-    requiredNames9
+    requiredNames9 ++
+    requiredNames10
   for name in required do
     unless env.contains name do
       throwError "Required declaration missing: {name}"

@@ -182,3 +182,7 @@ import InfinitaryCombinatorics.PCF.EscapingLadders
 import InfinitaryCombinatorics.PCF.StationaryExact
 import InfinitaryCombinatorics.PCF.StrongStar
 import InfinitaryCombinatorics.PCF.RevisedPower
+import InfinitaryCombinatorics.PCF.Sh805.RowLaws
+import InfinitaryCombinatorics.PCF.Sh805.TerminalJumps
+import InfinitaryCombinatorics.PCF.Sh805.RowAnchors
+import InfinitaryCombinatorics.PCF.Sh805.LateRows
