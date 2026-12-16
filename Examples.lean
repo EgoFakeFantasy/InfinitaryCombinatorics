@@ -4751,6 +4751,28 @@ example (h : SplitCutReadings J D s f p α z g χ ν)
 
 end SplitTrueProfilesExamples
 
+section SplitLowOrShiftExamples
+open PCF PcfProject Set Cardinal
+universe w
+variable {δ : Cardinal.{w}} {k : Point δ → Cardinal.{w}}
+  {i : Point δ} {a n r d : ℕ} {c : ℕ → Cardinal.{w}}
+  {x : Point δ → ℕ → Point δ} {K : PcfProject.Ideal (Point δ)}
+  {B : Point δ → ℕ → Cardinal.{w}} {A : Point δ → Cardinal.{w}}
+
+example (p : EarlierRowAlias k K x B a n r d c i A) :
+    (K.Eventually fun j => horizontalRow k 0 j < A j) ∧
+    finStep (k i) (r+1) < c 0 :=
+  ⟨p.reversal.large,(p.reversal.reverse 0).2.2⟩
+
+example (p : EarlierRowAlias k K x B a n r d c i A) :
+    ∃ m < n, a+m ≤ r ∧ HasTrueCofinality
+      (frame (fun l => finStep (k l) (a+m+1)) (K.fubini (innerCutLaw x)))
+      (length (finStep (k i) (r+1))) := by
+  obtain ⟨m,_,hm,hb,_,ht⟩ := p.shift
+  exact ⟨m,hm,hb,ht⟩
+
+end SplitLowOrShiftExamples
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w

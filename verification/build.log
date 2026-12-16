@@ -1,4 +1,4 @@
-ℹ [3679/4390] Replayed Formalizations.A1.Check
+ℹ [3796/4427] Replayed Formalizations.A1.Check
 info: Formalizations/A1/Check.lean:91:0: 'InfinitaryCombinatorics.Formalizations.A1.cantorPair_closedForm' depends on axioms: [propext, Quot.sound]
 info: Formalizations/A1/Check.lean:92:0: 'InfinitaryCombinatorics.Formalizations.A1.countable_convex_partition' depends on axioms: [propext,
  Classical.choice,
@@ -19,13 +19,12 @@ info: Formalizations/A1/Check.lean:97:0: 'InfinitaryCombinatorics.Formalizations
 info: Formalizations/A1/Check.lean:98:0: 'InfinitaryCombinatorics.Formalizations.A1.KA_implies_KAomegaOne' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-✔ [4412/4421] Built InfinitaryCombinatorics.PCF.CutLengthFloor (1.9s)
-✔ [4413/4421] Built InfinitaryCombinatorics.PCF.CutProfileValue (1.5s)
-✔ [4414/4421] Built InfinitaryCombinatorics.PCF.CutTrueProfile (1.7s)
-✔ [4415/4421] Built InfinitaryCombinatorics.PCF.SplitLengthLimit (1.6s)
-✔ [4416/4421] Built InfinitaryCombinatorics.PCF.SplitCutReadings (1.7s)
-✔ [4417/4421] Built InfinitaryCombinatorics.PCF.SplitProfileLaws (1.5s)
-✔ [4418/4421] Built InfinitaryCombinatorics.PCF.SplitTrueProfiles (1.5s)
-✔ [4419/4421] Built InfinitaryCombinatorics.PCF (1.4s)
-✔ [4420/4421] Built InfinitaryCombinatorics (3.1s)
-Build completed successfully (4421 jobs).
+✔ [4419/4427] Built InfinitaryCombinatorics.PCF.EarlyFlatOmission (2.6s)
+✔ [4420/4427] Built InfinitaryCombinatorics.PCF.SplitEarlierRow (1.9s)
+✔ [4421/4427] Built InfinitaryCombinatorics.PCF.SplitEarlierRead (1.5s)
+✔ [4422/4427] Built InfinitaryCombinatorics.PCF.SplitRowReversal (1.7s)
+✔ [4423/4427] Built InfinitaryCombinatorics.PCF.ProfileReversal (1.0s)
+✔ [4424/4427] Built InfinitaryCombinatorics.PCF.SplitLowOrShift (1.9s)
+✔ [4425/4427] Built InfinitaryCombinatorics.PCF (1.4s)
+✔ [4426/4427] Built InfinitaryCombinatorics (4.0s)
+Build completed successfully (4427 jobs).

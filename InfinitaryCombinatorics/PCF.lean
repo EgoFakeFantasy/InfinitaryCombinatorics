@@ -707,6 +707,12 @@ import InfinitaryCombinatorics.PCF.SplitLengthLimit
 import InfinitaryCombinatorics.PCF.SplitCutReadings
 import InfinitaryCombinatorics.PCF.SplitProfileLaws
 import InfinitaryCombinatorics.PCF.SplitTrueProfiles
+import InfinitaryCombinatorics.PCF.EarlyFlatOmission
+import InfinitaryCombinatorics.PCF.SplitEarlierRow
+import InfinitaryCombinatorics.PCF.SplitEarlierRead
+import InfinitaryCombinatorics.PCF.SplitRowReversal
+import InfinitaryCombinatorics.PCF.ProfileReversal
+import InfinitaryCombinatorics.PCF.SplitLowOrShift
 import InfinitaryCombinatorics.PCF.ClubDefectSquare
 import InfinitaryCombinatorics.PCF.TerminalPanel
 import InfinitaryCombinatorics.PCF.TerminalFlatten
