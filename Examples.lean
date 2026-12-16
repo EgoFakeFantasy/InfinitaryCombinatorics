@@ -3095,7 +3095,7 @@ example {κ : Cardinal} (hc : κ ≤ 𝔠) :
         ∀ C : ℕ → Set ℕ, (∀ n, C n ∈ Orthogonal A) → (∀ n, (C n).Infinite) →
           Pairwise (fun i j => Disjoint (C i) (C j)) →
           ∃ s ∈ Orthogonal A, ∀ n, (C n ∩ s).Nonempty :=
-  (orthogonal_rows_tfae hc).out 0 5
+  (orthogonal_rows_tfae hc).out 1 6
 
 example (h : boundingNumber < 𝔠) :
     ∃ A : Set (Set ℕ), R0.AlmostDisjoint A ∧ #A < 𝔠 ∧
