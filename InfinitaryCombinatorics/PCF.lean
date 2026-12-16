@@ -154,6 +154,15 @@ import InfinitaryCombinatorics.PCF.RowGapLocation
 import InfinitaryCombinatorics.PCF.UnsplitSpectrum
 import InfinitaryCombinatorics.PCF.UnsplitGenerators
 import InfinitaryCombinatorics.PCF.SpectralKernel
+import InfinitaryCombinatorics.PCF.SpectralHull
+import InfinitaryCombinatorics.PCF.SpectralTransfer
+import InfinitaryCombinatorics.PCF.SpectralPasting
+import InfinitaryCombinatorics.PCF.SpectralIdeal
+import InfinitaryCombinatorics.PCF.SpectralFixedPoint
+import InfinitaryCombinatorics.PCF.SpectralPairIdeal
+import InfinitaryCombinatorics.PCF.SpectralPairCuts
+import InfinitaryCombinatorics.PCF.SpectralReturns
+import InfinitaryCombinatorics.PCF.SpectralPairLimit
 import InfinitaryCombinatorics.PCF.SpectralEscape
 import InfinitaryCombinatorics.PCF.GammaInaccessibility
 import InfinitaryCombinatorics.PCF.StrictCovPP
