@@ -450,7 +450,7 @@ theorem SlotRealization.plain (q : SlotRealization u₀ hd hu f m W)
     (w.trace_sites hd hu (q.base s) h hc) (u₀.rank s.down)).mpr
   refine V.eventually_mono (q.trace s) ?_
   intro j hj
-  dsimp only
+  change LabelScreen G μ (finStep μ (u₀.rank s.down+1)) (j,f j+1)
   rw [q.graph _ _ hj]
   exact u₀.screen s.down j hj
 
