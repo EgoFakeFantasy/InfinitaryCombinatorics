@@ -1,4 +1,4 @@
-ℹ [3660/4173] Replayed Formalizations.A1.Check
+ℹ [3731/4236] Replayed Formalizations.A1.Check
 info: Formalizations/A1/Check.lean:91:0: 'InfinitaryCombinatorics.Formalizations.A1.cantorPair_closedForm' depends on axioms: [propext, Quot.sound]
 info: Formalizations/A1/Check.lean:92:0: 'InfinitaryCombinatorics.Formalizations.A1.countable_convex_partition' depends on axioms: [propext,
  Classical.choice,
@@ -19,16 +19,11 @@ info: Formalizations/A1/Check.lean:97:0: 'InfinitaryCombinatorics.Formalizations
 info: Formalizations/A1/Check.lean:98:0: 'InfinitaryCombinatorics.Formalizations.A1.KA_implies_KAomegaOne' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-✔ [4219/4231] Built InfinitaryCombinatorics.PCF.CutProductGap (1.7s)
-✔ [4220/4231] Built InfinitaryCombinatorics.PCF.LadderOrdinaryValue (1.6s)
-✔ [4221/4231] Built InfinitaryCombinatorics.PCF.SquareReadings (1.6s)
-✔ [4222/4231] Built InfinitaryCombinatorics.PCF.SquareLawLadder (1.4s)
-✔ [4223/4231] Built InfinitaryCombinatorics.PCF.TerminalSquareCertificate (1.5s)
-✔ [4224/4231] Built InfinitaryCombinatorics.PCF.SquareTerminalCases (1.5s)
-✔ [4225/4231] Built InfinitaryCombinatorics.PCF.SquareAboveLadder (1.6s)
-✔ [4226/4231] Built InfinitaryCombinatorics.PCF.SquareCompanion (1.5s)
-✔ [4227/4231] Built InfinitaryCombinatorics.PCF.SquareLocalFailure (1.5s)
-✔ [4228/4231] Built InfinitaryCombinatorics.PCF.CountableTerminalCertificates (1.5s)
-✔ [4229/4231] Built InfinitaryCombinatorics.PCF (1.3s)
-✔ [4230/4231] Built InfinitaryCombinatorics (2.2s)
-Build completed successfully (4231 jobs).
+✔ [4229/4236] Built InfinitaryCombinatorics.PCF.StripeFullJump (1.6s)
+✔ [4230/4236] Built InfinitaryCombinatorics.PCF.CountableFullRows (1.6s)
+✔ [4231/4236] Built InfinitaryCombinatorics.PCF.StrictBlockLadder (1.4s)
+✔ [4232/4236] Built InfinitaryCombinatorics.PCF.StrictBlockRise (1.5s)
+✔ [4233/4236] Built InfinitaryCombinatorics.PCF.StrictBlockTransfer (1.5s)
+✔ [4234/4236] Built InfinitaryCombinatorics.PCF (1.2s)
+✔ [4235/4236] Built InfinitaryCombinatorics (1.9s)
+Build completed successfully (4236 jobs).
