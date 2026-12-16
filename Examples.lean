@@ -4577,6 +4577,32 @@ example (s : LowCutLayer k S i R e y A)
 
 end MixedLowCutsExamples
 
+section JointCutReadersExamples
+open PCF PcfProject Set Cardinal
+universe w
+variable {δ μ τ : Cardinal.{w}} {k : Point δ → Cardinal.{w}}
+  {i : Point δ} {e : ℕ → Point δ} {S C : Set (Point δ)} {R : ℕ}
+  {G : Cardinal.{w} → Set (Point δ × ℕ)}
+  {x : Point δ → ℕ → Point δ} {q : Point δ → Point δ}
+  {v : Point δ → ℕ → Point δ → Cardinal.{w}} {H : Point δ → Point δ → ℕ}
+  {K : PcfProject.Ideal (Point δ)} {P : PcfProject.Ideal (Point δ × ℕ)}
+
+example (z : LowCutAssembly k S i R e x v H q) (hr : CutRowData k μ G C)
+    (hk : K.IsProper) (he : ((PcfProject.Ideal.finiteSet ℕ).pushforward e).Le K)
+    (hp : P.IsProper) (hl : (stationCylinder (K.fubini (innerCutLaw x))).Le P) :
+    HasTrueCofinality (frame (fun p => widthAssigned k R (q p.1,p.2)) P) (length τ) ↔
+    HasTrueCofinality (frame (jointLow v H q) P) (length τ) :=
+  z.joint_iff hr hk he hp (stationCylinder_le.mp hl)
+
+example (z : LowCutAssembly k S i R e x v H q) (hr : CutRowData k μ G C)
+    (hk : K.IsProper) (he : ((PcfProject.Ideal.finiteSet ℕ).pushforward e).Le K)
+    (hp : P.IsProper) (hl : (K.fubini (innerCutLaw x)).Le (P.pushforward Prod.fst)) :
+    HasTrueCofinality (frame (widthAssigned k R) (P.pushforward (pairOwner q))) (length τ) ↔
+    HasTrueCofinality (frame (jointLow v H q) P) (length τ) :=
+  z.joint_projected hr hk he hp hl
+
+end JointCutReadersExamples
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w
