@@ -139,7 +139,7 @@ theorem CutRowData.local_club (h : CutRowData k μ G C) (hi : ℵ₀ < Order.cof
     let Y := {j ∈ C | (j,n) ∉ G (horizontalRow k n i)}
     have hn : ¬ ReflectsAt Y i := by
       intro href
-      obtain ⟨U,hU,ht⟩ := h.realize hi (fun _ hj => hj.1) href n
+      obtain ⟨U,hU,ht⟩ := h.realize (S := Y) hi (fun _ hj => hj.1) href n
       have he := ((h.system.readout_iff (rowArray_regular h.aleph)
         (rowArray_progressive h.aleph h.size) (PeakReadings.point_size h.aleph h.size)
         hU.ultra.1 (fun j => (j,n))).mp ht).1

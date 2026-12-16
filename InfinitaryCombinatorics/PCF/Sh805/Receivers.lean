@@ -241,7 +241,7 @@ theorem AboveTrace.not_captured (h : AboveTrace k E i)
     obtain ⟨j,hj,hjt,hji⟩ := hx.2 t ht
     exact ⟨j,⟨hj,hji⟩,hjt,hji⟩
   obtain ⟨V,hv,hl⟩ := exists_ultrafilterDual_ideal_extending _ (strict_cut_proper hx')
-  obtain ⟨hcut,he⟩ := cutWindow.law (C := E) hv hl (fun _ hj => ⟨hj.1.1,hj.2⟩)
+  obtain ⟨hcut,he⟩ := cutWindow.law (X := X) (C := E) hv hl (fun _ hj => ⟨hj.1.1,hj.2⟩)
   obtain ⟨ν,_,ht⟩ := ultra_tcf_indexed (a := horizontalRow k 0)
     (fun j => rowArray_regular hk (j,0)) hv
   exact (h V hcut ν ht).not_ge (terminal_le_of_mem hk hp hB hv ht
