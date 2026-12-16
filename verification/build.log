@@ -1,4 +1,4 @@
-ℹ [3652/4104] Replayed Formalizations.A1.Check
+ℹ [3730/4186] Replayed Formalizations.A1.Check
 info: Formalizations/A1/Check.lean:91:0: 'InfinitaryCombinatorics.Formalizations.A1.cantorPair_closedForm' depends on axioms: [propext, Quot.sound]
 info: Formalizations/A1/Check.lean:92:0: 'InfinitaryCombinatorics.Formalizations.A1.countable_convex_partition' depends on axioms: [propext,
  Classical.choice,
@@ -19,16 +19,14 @@ info: Formalizations/A1/Check.lean:97:0: 'InfinitaryCombinatorics.Formalizations
 info: Formalizations/A1/Check.lean:98:0: 'InfinitaryCombinatorics.Formalizations.A1.KA_implies_KAomegaOne' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-✔ [4166/4178] Built InfinitaryCombinatorics.PCF.NormalReflectedRow (1.8s)
-✔ [4167/4178] Built InfinitaryCombinatorics.PCF.LocalRowInputs (1.6s)
-✔ [4168/4178] Built InfinitaryCombinatorics.PCF.LocalRowBounds (1.4s)
-✔ [4169/4178] Built InfinitaryCombinatorics.PCF.LocalRowWitness (1.5s)
-✔ [4170/4178] Built InfinitaryCombinatorics.PCF.LocalRowClub (1.5s)
-✔ [4171/4178] Built InfinitaryCombinatorics.PCF.FrozenCutRead (1.5s)
-✔ [4172/4178] Built InfinitaryCombinatorics.PCF.FrozenCutIncidence (1.5s)
-✔ [4173/4178] Built InfinitaryCombinatorics.PCF.FrozenCutLaw (1.5s)
-✔ [4174/4178] Built InfinitaryCombinatorics.PCF.FrozenTowerLaw (1.6s)
-✔ [4175/4178] Built InfinitaryCombinatorics.PCF.TerminalLawSplit (1.6s)
-✔ [4176/4178] Built InfinitaryCombinatorics.PCF (1.2s)
-✔ [4177/4178] Built InfinitaryCombinatorics (2.4s)
-Build completed successfully (4178 jobs).
+✔ [4176/4186] Built InfinitaryCombinatorics.PCF.InitialClubRestriction (1.7s)
+✔ [4177/4186] Built InfinitaryCombinatorics.PCF.LocalCofinalSites (1.4s)
+✔ [4178/4186] Built InfinitaryCombinatorics.PCF.HighTowerSites (1.6s)
+✔ [4179/4186] Built InfinitaryCombinatorics.PCF.GapAddressSites (1.7s)
+✔ [4180/4186] Built InfinitaryCombinatorics.PCF.GapTerminalLaw (1.6s)
+✔ [4181/4186] Built InfinitaryCombinatorics.PCF.GapCutTests (1.6s)
+✔ [4182/4186] Built InfinitaryCombinatorics.PCF.GapAddressSplit (1.6s)
+✔ [4183/4186] Built InfinitaryCombinatorics.PCF.StationaryGapLaws (1.5s)
+✔ [4184/4186] Built InfinitaryCombinatorics.PCF (1.3s)
+✔ [4185/4186] Built InfinitaryCombinatorics (2.2s)
+Build completed successfully (4186 jobs).

@@ -1986,6 +1986,11 @@ TowerAddresses.spectrum 和 bounded 表明：任取此 S 的子集，在其原�
 * `FrozenTrace.synchronize` 每个生成元只需一个尾界即同时读所有行。`FrozenTrace.transport` 因而可以任选逐点行号，在同一 proper ideal 上冻结底坐标，精确保留真共尾度的双向命题；指标大小必须满足所列进展性。
 * `RecurrentPrefixTower.terminal_law_split` 针对真实漏标且塔迹反射的不可数共尾切口。每个该迹外律均读低终值，而与原接力表作 Fubini 后读同一漏标，由低终生成元严格分离。两种读数不属于同一成品超滤，未排除可数共尾切口、接力塔或证明无条件 2.7。
 
+### Sh:805 §2.7：真实漏标的可数共尾分支与全局地址分支
+
+* `RecurrentPrefixTower.stationary_gap_laws` 在同一塔上分出：要么可数共尾的真实漏标站已驻，要么存在固定的驻集 S（可数共尾且塔值越过自身 ω² 界）和严格递增地址 g，Θ(g j) = b j，j < g j，像与塔 club T 不交。
+* 第二支有驻多真正漏标的不可数共尾切点 i。每个这样的 i 都有局部 club D，其所有可数共尾站都在同一个 S 内；在 S 限制到该迹上，任一外律 U 自身读 Θᵢ，推到 g 后和用原接力表拼合后均读同一个漏标 bᵢ。没有把高但合法的 S 冒充为漏标站，也没有消去该分支或证明无条件 2.7。
+
 ## 尾序尺度
 
 [ScalePoints](../InfinitaryCombinatorics/PCF/ScalePoints.lean) 在同一 universe 内分开尺度长度 X、坐标 I 和正规基数族 a。这里的比较是最终逐点严格小于。尺度要求每个截面都被某项最终严格支配。通常取 I 为奇异基数 κ 的共尾度，X 为 κ⁺。定理逐一列出对这些参数用到的条件。

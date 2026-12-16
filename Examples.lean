@@ -4040,6 +4040,35 @@ example (q : RecurrentPrefixTower k μ G E Q T V b)
 
 end TerminalLawSplitExamples
 
+section StationaryGapLawsExamples
+open PCF PcfProject
+universe w
+variable {δ μ : Cardinal.{w}} {k b : Point δ → Cardinal.{w}}
+  {i : Point δ} {E Q T S C : Set (Point δ)} {g : Point δ → Point δ}
+  {V : Point δ → PcfProject.Ideal (Point δ)} {G : Cardinal.{w} → Set (Point δ × ℕ)}
+
+example (hx : SplitAtGap k b G C Q T S g V i) :
+    ∃ U : PcfProject.Ideal (Point δ), CutLaw S i U ∧
+      HasTrueCofinality (frame (horizontalRow k 0) U) (length (horizontalRow k 0 i)) ∧
+      HasTrueCofinality (frame (horizontalRow k 0) (U.pushforward g)) (length (b i)) ∧
+      HasTrueCofinality (frame (horizontalRow k 0) (U.fubini V)) (length (b i)) := by
+  obtain ⟨_,_,hi,_,_,href,hpair⟩ := hx
+  obtain ⟨U,hU⟩ := prefix_cut_exists (initial_acc (one_lt_aleph0.trans hi)
+    (stationary_isCofinal href))
+  have p := hpair _ hU
+  exact ⟨U,hU.enlarge inter_subset_left,p.pure 0,p.same,p.lifted⟩
+
+example (q : RecurrentPrefixTower k μ G E Q T V b)
+    (h : CutRowData k μ G C) (hd : δ.IsRegular) (hq : Q ⊆ E) (ht : T ⊆ C)
+    (hn : ¬ PcfProject.Stationary {i ∈ T | Order.cof (Iio i) = ℵ₀ ∧
+      b i ∉ range (horizontalRow k 0)}) :
+    ∃ S g, PcfProject.Stationary S ∧ StrictMonoOn g S ∧ Disjoint (g '' S) T ∧
+      PcfProject.Stationary {i | SplitAtGap k b G C Q T S g V i} := by
+  obtain ⟨S,g,hS,p,hg,hh⟩ := (q.stationary_gap_laws h hd hq ht).resolve_left hn
+  exact ⟨S,g,hS,p.toTowerAddresses.strict,hg,hh⟩
+
+end StationaryGapLawsExamples
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w
