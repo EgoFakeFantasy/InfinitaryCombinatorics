@@ -1961,6 +1961,25 @@ TowerAddresses.spectrum 和 bounded 表明：任取此 S 的子集，在其原�
 
 `ObserverAtlas.cell_saturation`：任意生成元共尾命中一格，等价于它包含该色全部观察点，并迫使它包含原格所有点。若漏掉一个观察终值，则在所有充分高的列上同时有一个有界的站截断，此处使用整个指标的不可数共尾度。`ObserverAtlas.eligible_top` 在原自址观察分支给出同一 τ>μ：E 的终行模有界集及每个合格的站共尾、高度发散的真理想（保留进展性和原准入条件）都给 τ。这不是对共尾度 ω 的局部切点的推断，也没有消去其低于 μ 的漏标。
 
+### Sh:805 2.7：漏标塔的局部不反射
+
+在 `RecurrentPrefixTower` 已有的分支上，取任一非零极限切点 i，
+要求 cf(i)>ω，取 T 中实际驻反射到 i 的子集 S。对任意由恒等映射、
+后继和可数逐点上确界构成的高度 F，S 上 bⱼ≤F(κⱼ) 蕴含 bᵢ≤F(κᵢ)。
+这是 `RecurrentPrefixTower.reflected_bound`，不要求重新选择塔或其内部律。
+
+- `NormalHeight`：沿正规理想下降同一剖面；在上确界处只局部化到一张正片，
+  不把驻集当成可数可交。特别可取 F(χ)=χ^{+ω²}。
+- `normal_path_to_cut` 在真实 Iio(i) 上构造连续共尾参数。
+  `reflected_law` 选择低值律并将它送回原指标；`restrict` 保证其值恰为 bᵢ。
+- `missed_reflection`：每个这样的漏标点，其下有一个局部 club，
+  其中每个塔站的原前缀最大值均严格高于本站的 ω² 阶。
+  这同时排除所有自址 bⱼ=Θⱼ，不仅仅是预先选定的一组观察站。
+
+这是对 Gitik–Schindler–Shelah [Sh:805 定理 2.7](https://shelah.logic.at/files/199386/805.pdf#page=10)
+的漏标障碍分析，不是该定理的无条件证明；不处理 cf(i)=ω，不保证该局部 club
+上的每个高位标签也漏标（例如移位的合法地址）。
+
 ## 尾序尺度
 
 [ScalePoints](../InfinitaryCombinatorics/PCF/ScalePoints.lean) 在同一 universe 内分开尺度长度 X、坐标 I 和正规基数族 a。这里的比较是最终逐点严格小于。尺度要求每个截面都被某项最终严格支配。通常取 I 为奇异基数 κ 的共尾度，X 为 κ⁺。定理逐一列出对这些参数用到的条件。

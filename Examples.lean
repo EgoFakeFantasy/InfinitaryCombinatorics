@@ -3990,6 +3990,30 @@ example (h : ObserverAtlas k μ G E S H d)
 
 end EligibleTopExamples
 
+section TowerNonreflectionExamples
+open PCF PcfProject
+universe w
+variable {δ μ : Cardinal.{w}} {k b : Point δ → Cardinal.{w}}
+  {G : Cardinal.{w} → Set (Point δ × ℕ)} {E Q T S : Set (Point δ)}
+  {i : Point δ} {V : Point δ → PcfProject.Ideal (Point δ)}
+
+example (h : RecurrentPrefixTower k μ G E Q T V b)
+    (hu : ℵ₀ < δ) (hp : ∀ j, #(Point δ) < k j)
+    (hg : StrictMono k) (hc : ContinuousBelow k)
+    (hi : ℵ₀ < Order.cof (Iio i)) (hs : S ⊆ T) (href : ReflectsAt S i)
+    (hcap : ∀ j ∈ S, b j ≤ horizontalRow k 0 j) : b i ≤ horizontalRow k 0 i :=
+  h.reflected_bound NormalHeight.base.block.succ hu hp hg hc hi hs href hcap
+
+example (h : RecurrentPrefixTower k μ G E Q T V b)
+    (hu : ℵ₀ < δ) (hp : ∀ j, #(Point δ) < k j)
+    (hg : StrictMono k) (hc : ContinuousBelow k)
+    (hi : ℵ₀ < Order.cof (Iio i)) (ht : i ∈ T) (hm : b i ∉ range (horizontalRow k 0)) :
+    ∃ D : Set (Iio i), IsClub D ∧ ∀ j ∈ D, j.val ∈ T →
+      omegaSquareStep (k j.val) < b j.val ∧ horizontalRow k 0 j.val < b j.val :=
+  h.missed_reflection hu hp hg hc hi ht hm
+
+end TowerNonreflectionExamples
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w
