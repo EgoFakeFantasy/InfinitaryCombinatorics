@@ -1,4 +1,4 @@
-ℹ [3682/4412] Replayed Formalizations.A1.Check
+ℹ [3685/4422] Replayed Formalizations.A1.Check
 info: Formalizations/A1/Check.lean:91:0: 'InfinitaryCombinatorics.Formalizations.A1.cantorPair_closedForm' depends on axioms: [propext, Quot.sound]
 info: Formalizations/A1/Check.lean:92:0: 'InfinitaryCombinatorics.Formalizations.A1.countable_convex_partition' depends on axioms: [propext,
  Classical.choice,
@@ -19,14 +19,16 @@ info: Formalizations/A1/Check.lean:97:0: 'InfinitaryCombinatorics.Formalizations
 info: Formalizations/A1/Check.lean:98:0: 'InfinitaryCombinatorics.Formalizations.A1.KA_implies_KAomegaOne' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-✔ [4433/4443] Built InfinitaryCombinatorics.PCF.SlotMarginInput (2.4s)
-✔ [4434/4443] Built InfinitaryCombinatorics.PCF.ReturnedCutSpine (2.2s)
-✔ [4435/4443] Built InfinitaryCombinatorics.PCF.ChooseReturnSpine (1.9s)
-✔ [4436/4443] Built InfinitaryCombinatorics.PCF.ReturnTrueSlots (2.2s)
-✔ [4437/4443] Built InfinitaryCombinatorics.PCF.ReturnRowLength (1.8s)
-✔ [4438/4443] Built InfinitaryCombinatorics.PCF.ReturnBlockClean (1.0s)
-✔ [4439/4443] Built InfinitaryCombinatorics.PCF.ReturnStationaryCuts (2.5s)
-✔ [4440/4443] Built InfinitaryCombinatorics.PCF.AllHighReturn (1.9s)
-✔ [4441/4443] Built InfinitaryCombinatorics.PCF (1.6s)
-✔ [4442/4443] Built InfinitaryCombinatorics (6.8s)
-Build completed successfully (4443 jobs).
+✔ [4441/4453] Built InfinitaryCombinatorics.PCF.LawOnSubladder (1.9s)
+✔ [4442/4453] Built InfinitaryCombinatorics.PCF.AllInnerLengths (1.5s)
+✔ [4443/4453] Built InfinitaryCombinatorics.PCF.FullReturnProducts (1.8s)
+✔ [4444/4453] Built InfinitaryCombinatorics.PCF.LockedReturn (1.6s)
+✔ [4445/4453] Built InfinitaryCombinatorics.PCF.LockedReadings (1.8s)
+✔ [4446/4453] Built InfinitaryCombinatorics.PCF.LockFlattened (1.7s)
+✔ [4447/4453] Built InfinitaryCombinatorics.PCF.LockedOmissions (1.6s)
+✔ [4448/4453] Built InfinitaryCombinatorics.PCF.LockedEndpoint (1.7s)
+✔ [4449/4453] Built InfinitaryCombinatorics.PCF.LockedLanding (1.7s)
+✔ [4450/4453] Built InfinitaryCombinatorics.PCF.CommonFrechetReturn (1.6s)
+✔ [4451/4453] Built InfinitaryCombinatorics.PCF (1.4s)
+✔ [4452/4453] Built InfinitaryCombinatorics (2.9s)
+Build completed successfully (4453 jobs).
