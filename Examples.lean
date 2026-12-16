@@ -4893,6 +4893,42 @@ example (n : ℕ) (hz : z (n+1) < μ) :
 
 end StationaryRelayExamples
 
+section SharedCutFlatteningExamples
+open PCF PcfProject Set Cardinal
+universe w
+variable {δ μ : Cardinal.{w}} {k : Point δ → Cardinal.{w}}
+  {G : Cardinal.{w} → Set (Point δ × ℕ)} {C E H T : Set (Point δ)}
+  {i : Point δ} {m n a : ℕ}
+
+example (h : CutRowData k μ G C) (hm : m < n+1) :
+    i ∉ StrictLimitPoints {j ∈ C | (j,n+1) ∈ G (finStep (k i) m)} :=
+  h.no_cofinal_earlier_row hm
+
+example (z : SharedCutFamily k E H a) (ht : T ⊆ H) (hn : T.Nonempty)
+    (hs : T.Countable) :
+    ∃ X ⊆ E, X.Countable ∧ T ⊆ StrictLimitPoints X ∧
+      ∀ i ∈ T, ∀ U, CutLaw X i U → ∃ τ, FullRowsOn k U i a τ :=
+  z T ht hn hs
+
+example {X Y : Set (Point δ)} {R : ℕ} {e : ℕ → Point δ}
+    {x : Point δ → ℕ → Point δ} {q : Point δ → Point δ}
+    {L : ℕ → Point δ → Cardinal.{w}} {b c : ℕ → Cardinal.{w}} {z : ℕ × ℕ → Prop}
+    (p : SharedCutWitness k G E T X Y i a R e x q L b c z)
+    {U : PcfProject.Ideal (Point δ)} (h : CutLaw Y i U) {r : ℕ} (hr : R ≤ r) :
+    ¬ HasTrueCofinality (frame (horizontalRow k (m+1)) U) (length (finStep (k i) (r+1))) :=
+  p.omitted U h m r hr
+
+example {X Y : Set (Point δ)} {R : ℕ} {e : ℕ → Point δ}
+    {x : Point δ → ℕ → Point δ} {q : Point δ → Point δ}
+    {L : ℕ → Point δ → Cardinal.{w}} {b c : ℕ → Cardinal.{w}} {z : ℕ × ℕ → Prop}
+    (p : SharedCutWitness k G E T X Y i a R e x q L b c z)
+    {J : PcfProject.Ideal (Point δ)}
+    (hl : (((PcfProject.Ideal.finiteSet ℕ).pushforward e).fubini (innerCutLaw x)).Le J) :
+    J.Eventually Y :=
+  (p.retained hl).1
+
+end SharedCutFlatteningExamples
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w

@@ -2191,6 +2191,20 @@ TowerAddresses.spectrum 和 bounded 表明：任取此 S 的子集，在其原�
 若原结论失败，对任意原生成元族 G 与任意驻集 S，`FiniteRowClub.stationary_relay` 先固定共同的右邻区间、内尾超滤 Vⱼ、全行真实内值表 L、正行地址表 g，再选驻集多可数共尾切点 i 上的首隙梯 e。一次缩到子梯 f，在同一 Fréchet 律上读全表；对应的合成立即给原行全表真值 z。与旧终值及每一正行比较保留 min(旧值,μ) 下界，尤其终行仍至少 Θₜ、晚正行仍至少 κₜ^{+(a+n+1)}。
 `InterleavedReturn.shifted_cut` 给 fₘ < y(fₘ) ≤ gₙ(fₘ) < fₘ₊₁，同切点严格增共尾。若 zₙ₊₁ < μ，则 `.displaced` 给原第 n+1 行在这条交错梯上本身模有限真读 zₙ₊₁，且余有限站中间值就是 L；G 的该值生成元命中旧站，该中间地址又在 G 的 zₙ₊₁ 生成元。未把中间地址认成原驻集成员，未声称各高度共用同一位移或 z<μ 总成立；特别不把它等同于无条件 2.7。
 
+### Sh:805 2.7：同一批切点的公共可数支撑
+
+按 Fantasy 的共同切点稿 §§2、4–5。第 n+1 行若有共尾部分落在严格低于 κᵢ 的第 n+1 个后继的帽中，延尾超滤的实际读数同时需达到这个后继并被该帽压住。这里的下界来自全局行谱，既不要求整前缀有模有界的真值，也不假定读数的地址唯一。见 `CutRowData.no_cofinal_low_hat`。§3 的充分上界已由 `FiniteRowClub.omega_of_recurrent_short_rows` 的更一般版本覆盖。
+
+`FiniteRowClub.shared_cut_family` 在原结论失败下对每个给定驻集 S 先取驻 E ⊆ S、统一高度 a、驻多可数共尾切点 H。由 `TracePlateau.shared_anchor` 的同一早站及 `SharedCutAnchor.cross` 的跨目标测试，对 **任意非空至多可数 T ⊆ H** 同取一个可数 X ⊆ E，使 T ⊆ acc X。对每个 i ∈ T 及 X 在 i 的 **所有** 尾超滤 U，终行真值 τ > κᵢ^{+(ω+ω)}，每个 n ≥ a 的第 n+1 行读数在 [Ωᵢ^{+(n+1)}, τ] 中。每个固定目的帽、固定晚行在整个 X 上仅有限命中。各律不要求有相同真值；没有把 X 提升到整个驻集，也没有得到原定理的无条件结论。
+
+再看 `FiniteRowClub.stationary_double_alternatives`。在同一个 E 和同一个生成元系中有以下**两种不同的选择**，各有驻多的顶部切点与统一的两个自然数阈值，并不要求两套梯或两组驻集相同：
+1. `SharedHighLeaves`：先选外层站的可数集，再对这些站和顶部一道调用公共 X。全部中间站内梯以及顶部压平梯的原固定晚行、终行都高。外层原行也有真值，但不保证高。
+2. `SharedOuterLeaves`：外层原行和压平行均在顶部高，不保证中间站高。先取严格外梯 fᵢ。相邻点 fₛ < fₛ₊₁ 依 `row_anchor_club` 测试，每次只用有限交；外梯严格晚行最终避开顶点终帽，故公共支撑上每一固定晚行随顶部尾滤子避开该帽。
+
+两种选择均给出同样的 `SharedCutWitness`。先在各内梯上稳定可数真假测试，再在外梯稳定这些符号，最后每层仅删有限前缀留 Y。每个测试在整个 Y 趋向顶部时最终决定。故 `OmitsFirstBlock` 排除所有 Y 上趋向顶点 i 的尾超滤、每条正有限原行读取任意 r ≥ R 的 κᵢ^{+(r+1)}，不要求该律来自某一预选 Fubini 和。 `SharedCutWitness.retained` 同时保留已有压平律和每个扩张。 `OmitsFirstBlock.low_profile`、`SharedCutWitness.low` 的结论在原适当律上；`SharedCutWitness.landing` 对预给的真实尺度保持同一截点、外律和各内梯 Fréchet 律。低坐标剖面不是终行，也未证明低剖面与原终行同谱。
+
+本组以 #475 已锁定的 Lean 4.30 为基线；未在 4.36 版主干重验。
+
 ## 尾序尺度
 
 [ScalePoints](../InfinitaryCombinatorics/PCF/ScalePoints.lean) 在同一 universe 内分开尺度长度 X、坐标 I 和正规基数族 a。这里的比较是最终逐点严格小于。尺度要求每个截面都被某项最终严格支配。通常取 I 为奇异基数 κ 的共尾度，X 为 κ⁺。定理逐一列出对这些参数用到的条件。
