@@ -5823,3 +5823,44 @@ example (ch : (𝔠 : Cardinal.{0}) = ℵ₁) :
   obtain ⟨_,_,_,_,C,joint⟩ := ed_aleph_two_mad ch
   exact ⟨C,joint.2.1,joint.1.2.2,joint.2.2.2.2.2.1⟩
 end InfinitaryCombinatorics
+
+namespace InfinitaryCombinatorics
+section TerminalRowUsage
+open PCF PcfProject Set Cardinal
+universe w
+
+variable {δ μ τ : Cardinal.{w}} {k : Point δ → Cardinal.{w}}
+  {C D : Set (Point δ)} {i : Point δ} {U : PcfProject.Ideal (Point δ)}
+  {a n : ℕ}
+
+example (v : FullRowsOn k U i a τ) (hn : a ≤ n) :
+    ∃ ν ≤ τ, HasTrueCofinality (frame (pairedRow k (fun _ => n)) U) (length ν) ∧
+      finStep (omegaStep (k i)) (n + 1) ≤ ν :=
+  v.2.2 n hn
+
+example (hf : FiniteRowClub k μ)
+    (hm : μ.IsSingular) (hd : δ.IsRegular) (hu : ℵ₀ < δ)
+    (hk : ∀ i, δ < k i) (hb : ∀ i, k i < μ)
+    (hg : StrictMono k) (hc : ContinuousBelow k)
+    (he : ∀ ξ < μ, ∃ i, ξ < k i)
+    (hw : ∀ i, pseudopower (omegaStep (k i)) = Order.succ (omegaStep (k i)))
+    (hbad : ¬ OmegaOneClub k μ) (hC : PcfProject.Stationary C) :
+    ∃ b, PcfProject.Stationary {t ∈ StrictLimitPoints C |
+      ∃ V, CutLaw C t V ∧ ∃ ρ, FullRowsOn k V t b ρ} :=
+  hf.stationary_full_rows hm hd hu hk hb hg hc he hw hbad hC
+
+example (hf : FiniteRowClub k μ)
+    (hm : μ.IsSingular) (hd : δ.IsRegular) (hu : ℵ₀ < δ)
+    (hk : ∀ i, δ < k i) (hb : ∀ i, k i < μ)
+    (hg : StrictMono k) (hc : ContinuousBelow k)
+    (he : ∀ ξ < μ, ∃ i, ξ < k i)
+    (hw : ∀ i, pseudopower (omegaStep (k i)) = Order.succ (omegaStep (k i)))
+    (hC : PcfProject.Stationary C) (hD : IsClub D)
+    (hshort : ∀ i ∈ D, i ∈ StrictLimitPoints C → ∀ V, CutLaw C i V →
+      ∀ b : ℕ, ∃ m ≥ b, ∃ ν,
+        HasTrueCofinality (frame (pairedRow k (fun _ => m)) V) (length ν) ∧
+          ν < finStep (omegaStep (k i)) (m + 1)) : OmegaOneClub k μ :=
+  hf.omega_of_recurrent_short_rows hm hd hu hk hb hg hc he hw hC hD hshort
+
+end TerminalRowUsage
+end InfinitaryCombinatorics
