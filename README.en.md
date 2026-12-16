@@ -8,17 +8,17 @@ This Lean 4 and mathlib library provides reusable definitions and theorems for a
 
 The [square and cardinal characteristics guide](docs/SquareCichon.md) covers approachability and the special Aronszajn tree from weak square, the ladder construction for MAD families, scale points on well orders, very good scales from square and local GCH, and the generating inequalities and two equalities of Cichoń’s diagram. The [Jensen](Jensen/README.md) and [Suslin independence](Principles/Suslin/README.md) subprojects check object-language proofs separately against YesMetaZFC. The [countable-support project](Forcing/CountableSupport/README.md) uses its internal model semantics for proper iterations and reading reals.
 
-The [indexed PCF library](docs/PCF.md) proves the maximum and pointwise cofinality theorems for progressive products, provides closed generators for the spectrum and transitive generators on the original coordinates, and develops singular cardinal arithmetic and pseudopowers. It also proves local PCF for arbitrary ideals, the cov–pp theorem for uncountable regular σ, and Shelah’s revised GCH.
+The [indexed PCF library](docs/PCF.en.md) proves the maximum and pointwise cofinality theorems for progressive products, provides closed generators for the spectrum and transitive generators on the original coordinates, and develops singular cardinal arithmetic and pseudopowers. It also proves local PCF for arbitrary ideals, the cov–pp theorem for uncountable regular σ, and Shelah’s revised GCH.
 
 The [Boolean bridge](docs/BooleanBridge.md) transfers a random forcing preservation estimate to Project satisfaction, verifies top values for every ZFC axiom and transports derivation soundness.
 
 ## Formalizations
 
-[Formalizations/](Formalizations/README.md) lists applications with sources, proofs and verification instructions. `lake build` builds both layers. Library users can import just `InfinitaryCombinatorics`. `CheckFormalizations.lean` checks the expanded application statements, which also enter the common axiom audit.
+[Formalizations/](Formalizations/README.md) lists applications with sources, proofs and verification instructions. `lake build` builds both layers. Library users can import just `InfinitaryCombinatorics` or a smaller module. Import isolation is not build isolation: the root Lake target also builds the Boolean bridge, and the root package declares a YesMetaZFC dependency. `CheckFormalizations.lean` checks the expanded application statements, which also enter the common axiom audit.
 
 ## Getting started
 
-Clone [EgoFakeFantasy/InfinitaryCombinatorics](https://github.com/EgoFakeFantasy/InfinitaryCombinatorics). Install Lean 4.36.0 as specified in `lean-toolchain`. The manifest pins mathlib v4.36.0 and its dependencies. Run `lake update` for a fresh setup, then `lake exe cache get` and `lake build`.
+Clone [EgoFakeFantasy/InfinitaryCombinatorics](https://github.com/EgoFakeFantasy/InfinitaryCombinatorics). Install Lean 4.36.0 as specified in `lean-toolchain`. The manifest pins mathlib v4.36.0 and its dependencies. Use the checked-in lockfile for reproducibility; run `lake exe cache get` and `lake build`. The cache command retrieves Mathlib build artifacts, not a prebuilt release of this library.
 
 ```lean
 import InfinitaryCombinatorics
@@ -42,7 +42,7 @@ lake env lean CheckFormalizations.lean
 lake env lean Audit.lean
 ```
 
-On Windows, `./verify.ps1` checks the build, examples, main statements, axioms, proof gaps and module coverage. Reports in `verification/` include source hashes. `./package.ps1` packages verified sources with unchanged hashes, rejects unaudited modules and checks every archive entry.
+Run `./verify.sh` on Linux/macOS or `./verify.ps1` from PowerShell on Windows. Both require PowerShell 7 and run the same build, examples, statement and axiom checks, source scan and module-coverage audit. `./package.ps1` packages verified sources with unchanged hashes, rejects unaudited modules and checks every archive entry.
 
 ## Modules under `InfinitaryCombinatorics/`
 
@@ -68,4 +68,4 @@ On Windows, `./verify.ps1` checks the build, examples, main statements, axioms, 
 
 ## Verification
 
-The audit permits only `propext`, `Classical.choice` and `Quot.sound` across all declarations. The [manifest](verification/manifest.json) gives coverage, counts, timestamps, source hashes and logs. See the [semantic review](docs/SEMANTIC_REVIEW.md) for hypotheses, the [roadmap](docs/ROADMAP.md) for entry points, [Examples.lean](Examples.lean) for compiled examples and [Formalizations/](Formalizations/README.md) for applications.
+The audit permits only `propext`, `Classical.choice` and `Quot.sound` across all declarations. See [verification evidence](verification/README.md) for the current checkout or a specific CI commit. The checked-in 4.30 manifest is a historical snapshot, not a report for current main. See the [semantic review](docs/SEMANTIC_REVIEW.md) for hypotheses, the [roadmap](docs/ROADMAP.md) for entry points, [Examples.lean](Examples.lean) for compiled examples and [Formalizations/](Formalizations/README.md) for applications.
