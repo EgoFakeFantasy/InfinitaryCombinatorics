@@ -15,25 +15,10 @@ theorem WeakSquare.walkSystem (h : WeakSquare κ) (hk : ℵ₀ ≤ κ) :
   classical
   obtain ⟨C,hC,_,hw⟩ := (weakSquare_iff_cuts hk).mp h
   let X := (Order.succ κ).ord.ToType
-  let P (z : X) := {y | y < z ∧ ∀ t < z, t ≤ y}
+  let P : X → Set X := ClubSequence.predecessors
   let D (z : X) := if z ∈ PcfProject.StrictLimitPoints univ then C z else P z
-  refine ⟨⟨D,?_,?_,?_,?_⟩⟩
-  · intro z
-    unfold D
-    split
-    · exact (hC _ ‹_›).1.1
-    · exact fun _ ht => ht.1
-  · intro i z hiz
-    by_cases hz : z ∈ PcfProject.StrictLimitPoints univ
-    · obtain ⟨t,ht,hi,_⟩ := (hC z hz).1.2.1.2 i hiz
-      exact ⟨t,by simpa [D,hz] using ht,hi.le⟩
-    · have hn : ¬ ∀ a < z, ∃ b, a < b ∧ b < z := fun he => hz ⟨⟨i,hiz⟩,fun a ha => by
-        obtain ⟨b,hb,hb'⟩ := he a ha
-        exact ⟨b,mem_univ _,hb,hb'⟩⟩
-      push Not at hn
-      obtain ⟨a,ha,hm⟩ := hn
-      have hp : a ∈ P z := ⟨ha,fun t ht => le_of_not_gt fun h' => ht.not_ge (hm t h')⟩
-      exact ⟨a,by simpa [D,hz] using hp,hp.2 i hiz⟩
+  let R := ClubSequence.ofLimits C (fun z hz => (hC z hz).1)
+  refine ⟨⟨D,R.below,R.cofinal,?_,?_⟩⟩
   · intro z
     by_cases hz : z ∈ PcfProject.StrictLimitPoints univ
     · rw [show D z = C z from if_pos hz]

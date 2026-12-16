@@ -1,4 +1,5 @@
 import InfinitaryCombinatorics.Principles.CountableSquare
+import InfinitaryCombinatorics.Principles.WalkTraces
 import InfinitaryCombinatorics.Principles.SpecialTree
 import InfinitaryCombinatorics.Principles.TreeStructure
 import InfinitaryCombinatorics.Principles.Normalization
@@ -288,6 +289,7 @@ import InfinitaryCombinatorics.MAD.MdTrials
 import InfinitaryCombinatorics.MAD.MdBookkeeping
 import InfinitaryCombinatorics.MAD.MdGround
 import InfinitaryCombinatorics.Forcing.MdIteration
+import InfinitaryCombinatorics.Partitions.BracketExamples
 import InfinitaryCombinatorics.Partitions.Ramsey
 import InfinitaryCombinatorics.Partitions.Normal
 import InfinitaryCombinatorics.Partitions.Bounds

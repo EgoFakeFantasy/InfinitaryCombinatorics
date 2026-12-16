@@ -43,3 +43,12 @@ For infinite regular κ and λ with κ⁺ < λ, let S be any stationary subset o
 设 κ、λ 为无限正则基数，κ⁺ < λ，S 为 λ 中共尾度等于 κ 的点组成的任一驻子集。在每个 δ ∈ S 取 δ 内序型为 κ 的 club Cδ。对每个 λ 的 club E，满足 Cδ ⊆ E 的 δ 构成驻集。证明将已有 PCF 下降论证推广到指定驻集，然后取最小序型的共尾子集并在 δ 内闭包。直接后继 λ = κ⁺ 的情形需要另作处理。
 
 [Inamdar & Rinot, A club guessing toolbox I](https://www.cambridge.org/core/journals/bulletin-of-symbolic-logic/article/club-guessing-toolbox-i/CD84F40098D0B3A2BD43560A4067751A).
+
+## Minimal walks · 最小行走
+
+1. [WalkRows and ClubSequence](../InfinitaryCombinatorics/Principles/WalkRows.lean) use cofinal rows below their indices. Club sequences have closed cofinal limit rows and singleton successor rows. [Ordinal ladders](../InfinitaryCombinatorics/Principles/LadderWalks.lean) reuse `CSequence κ` on `κ.ToType`. 共尾行已足够定义最小步。一般 club 序列在极限层取闭共尾集，后继层取前驱单点集。原有 ω-阶梯通过 `CSequence.toClubSequence` 接入。
+2. [MinimalWalk](../InfinitaryCombinatorics/Principles/MinimalWalk.lean) gives the unique decreasing path from z to i for i ≤ z. `walk i z` includes both endpoints and `upper i z` omits i. 两种列表均按下降次序记录。起讫相同时完整路径是单点，上迹为空。反向区间的两个列表均为空。
+3. [LowerTrace](../InfinitaryCombinatorics/Principles/LowerTrace.lean) records the supremum of each cut in `fullLower`. The reduced list `lower` keeps strict record highs, following [Moore, §2](https://pi.math.cornell.edu/~justin/Ftp/Lspace.pdf#page=4) on finite nonempty cuts. 空截段取底点，有限非空截段取最大值，一般截段取上确界。对非最小的目标点，下迹包含目标点当且仅当沿途某行在该点聚积。
+4. [WalkTraces](../InfinitaryCombinatorics/Principles/WalkTraces.lean) connects the same path to the word and tape used in the special-tree construction. It also gives an example attaining the target at a limit cut. 新旧行走共用同一个最小步。特殊树使用的字长等于上迹长度，记录的截段与上迹逐项对应。
+
+[Consumer examples](../Examples.lean) include colouring pairs by the length of the upper trace. [使用示例](../Examples.lean)包括以上迹长度着色及有限截段下迹的严格上界。

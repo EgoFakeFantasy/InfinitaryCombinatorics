@@ -6605,3 +6605,37 @@ example {B I : Type} [CompleteBooleanAlgebra B] [LinearOrder I]
   (limit.localizer grow step).1
 
 end InfinitaryCombinatorics.Forcing
+
+namespace InfinitaryCombinatorics
+open Set Cardinal
+
+-- Pair-colour inputs and the positive direction under CH.
+example {X : Type} [LinearOrder X] [WellFoundedLT X] (D : ClubSequence X)
+    (ch : Cardinal.continuum.{0} = ℵ₁) (size : Order.succ ℵ₁ ≤ #X) :
+    ∃ s : Set X, ¬ s.Countable ∧ ∃ n : ℕ,
+      ∀ i ∈ s, ∀ z ∈ s, i < z → (D.upper i z).length ≠ n := by
+  let c := PairColoring.ofLT (fun i z : X => fun _ => (D.upper i z).length) 0
+  obtain ⟨s,h,k,m⟩ := pairBracket_iff_uncountable.mp (pairBracket_of_ch ch size) c
+  refine ⟨s,h,k,fun i hi z hz l => ?_⟩
+  simpa [c,PairColoring.ofLT,l] using PairColoring.omits_iff.mp m i hi z hz l.ne
+
+-- Only distinct pairs matter, even for constant colourings.
+example (c : PairColoring ℕ ℕ) (k : ℕ) : c.Omits {0} k := by
+  simp [PairColoring.omits_iff]
+
+-- A successor walk uses the predecessor even with a smaller target.
+example (D : ClubSequence ℕ) : D.walk 1 3 = [3,2,1] := by
+  have pred (a : ℕ) : D.C (a+1) = {a} :=
+    D.successor ⟨Nat.lt_succ_self _,fun _ l r => by omega⟩
+  have first : D.step (show 1 < (3 : ℕ) by decide) = 2 := by
+    have m := (D.toWalkRows.step_mem (show 1 < (3 : ℕ) by decide)).1
+    rw [pred 2] at m
+    exact m
+  rw [D.toWalkRows.walk_cons (show 1 < (3 : ℕ) by decide),first,
+    (D.toWalkRows.one_step (show 1 < (2 : ℕ) by decide)).mpr (by rw [pred 1]; exact mem_singleton _)]
+
+example {κ : Ordinal} (C : CSequence κ) {i z x : κ.ToType}
+    (hi : ∃ a, a < i) (m : x ∈ C.toClubSequence.lower i z) : x < i :=
+  C.toClubSequence.toWalkRows.lower_lt_of_finiteCuts C.finiteCuts hi m
+
+end InfinitaryCombinatorics
