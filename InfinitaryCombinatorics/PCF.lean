@@ -676,6 +676,13 @@ import InfinitaryCombinatorics.PCF.OrderedCutSpine
 import InfinitaryCombinatorics.PCF.OrderedCutAssembly
 import InfinitaryCombinatorics.PCF.OrderedCutOrdinals
 import InfinitaryCombinatorics.PCF.OrderedLowCuts
+import InfinitaryCombinatorics.PCF.SectionTail
+import InfinitaryCombinatorics.PCF.OrdinalTarget
+import InfinitaryCombinatorics.PCF.IntervalLanding
+import InfinitaryCombinatorics.PCF.JointIntervals
+import InfinitaryCombinatorics.PCF.InnerCutStack
+import InfinitaryCombinatorics.PCF.OuterCutStack
+import InfinitaryCombinatorics.PCF.OrderedIntervalScale
 import InfinitaryCombinatorics.PCF.ClubDefectSquare
 import InfinitaryCombinatorics.PCF.TerminalPanel
 import InfinitaryCombinatorics.PCF.TerminalFlatten
