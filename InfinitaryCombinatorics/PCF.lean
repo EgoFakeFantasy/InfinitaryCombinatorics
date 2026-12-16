@@ -622,6 +622,13 @@ import InfinitaryCombinatorics.PCF.WidthTcf
 import InfinitaryCombinatorics.PCF.UnitFibre
 import InfinitaryCombinatorics.PCF.WidthAssignment
 import InfinitaryCombinatorics.PCF.WidthReadout
+import InfinitaryCombinatorics.PCF.EscapeGate
+import InfinitaryCombinatorics.PCF.EscapeProduct
+import InfinitaryCombinatorics.PCF.EscapeSplit
+import InfinitaryCombinatorics.PCF.EscapeCut
+import InfinitaryCombinatorics.PCF.EscapeRows
+import InfinitaryCombinatorics.PCF.EscapeValue
+import InfinitaryCombinatorics.PCF.EscapingOwners
 import InfinitaryCombinatorics.PCF.ClubDefectSquare
 import InfinitaryCombinatorics.PCF.TerminalPanel
 import InfinitaryCombinatorics.PCF.TerminalFlatten

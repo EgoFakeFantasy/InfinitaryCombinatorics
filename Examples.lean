@@ -4467,6 +4467,37 @@ example (z : LowCutAssembly k S i R e x v H q)
 
 end WidthReadoutExamples
 
+section EscapingOwnersExamples
+open PCF PcfProject Set Cardinal
+universe w
+variable {δ μ τ : Cardinal.{w}} {k : Point δ → Cardinal.{w}}
+  {i : Point δ} {K U : PcfProject.Ideal (Point δ)}
+  {e : ℕ → Point δ} {S C : Set (Point δ)} {R : ℕ}
+  {G : Cardinal.{w} → Set (Point δ × ℕ)} {M h : Point δ → ℕ}
+  {x : Point δ → ℕ → Point δ} {q : Point δ → Point δ}
+  {v : Point δ → ℕ → Point δ → Cardinal.{w}} {H : Point δ → Point δ → ℕ}
+
+example (z : LowCutAssembly k S i R e x v H q)
+    (hr : CutRowData k μ G C) (hj : K.IsProper)
+    (he : ((PcfProject.Ideal.finiteSet ℕ).pushforward e).Le K)
+    (hu : U.IsUltrafilterDual) (hle : (K.fubini (innerCutLaw x)).Le U)
+    (hz : U.Eventually fun l => h l ≤ H (q l) l + 1) :
+    HasTrueCofinality (frame (fun l => widthAssigned k R (q l,h l)) U) (length τ) ↔
+      HasTrueCofinality (frame (widthProfile v H q h) U) (length τ) :=
+  z.capped_iff hr hj he hu hle hz
+
+example (z : LowCutAssembly k S i R e x v H q)
+    (hr : CutRowData k μ G C) (hj : K.IsProper)
+    (he : ((PcfProject.Ideal.finiteSet ℕ).pushforward e).Le K)
+    (hu : U.IsProper) (hle : (K.fubini (innerCutLaw x)).Le U)
+    (hz : U.Eventually fun l => h l ≤ H (q l) l)
+    (hg : ∀ B : Point δ → ℕ, U.Eventually fun l => B (q l) < h l) :
+    HasTrueCofinality (frame (horizontalRow k 0) (U.pushforward q)) (length τ) ↔
+      HasTrueCofinality (frame (fun l => v (q l) (h l) l) U) (length τ) :=
+  z.escape_low hr.aleph hj he hu hle hz hg
+
+end EscapingOwnersExamples
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w
