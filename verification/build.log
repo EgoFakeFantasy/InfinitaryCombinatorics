@@ -1,4 +1,4 @@
-ℹ [3696/4325] Replayed Formalizations.A1.Check
+ℹ [3637/4265] Replayed Formalizations.A1.Check
 info: Formalizations/A1/Check.lean:91:0: 'InfinitaryCombinatorics.Formalizations.A1.cantorPair_closedForm' depends on axioms: [propext, Quot.sound]
 info: Formalizations/A1/Check.lean:92:0: 'InfinitaryCombinatorics.Formalizations.A1.countable_convex_partition' depends on axioms: [propext,
  Classical.choice,
@@ -19,13 +19,13 @@ info: Formalizations/A1/Check.lean:97:0: 'InfinitaryCombinatorics.Formalizations
 info: Formalizations/A1/Check.lean:98:0: 'InfinitaryCombinatorics.Formalizations.A1.KA_implies_KAomegaOne' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-✔ [4327/4336] Built InfinitaryCombinatorics.PCF.WidthTests (4.1s)
-✔ [4328/4336] Built InfinitaryCombinatorics.PCF.WidthOrder (2.5s)
-✔ [4329/4336] Built InfinitaryCombinatorics.PCF.WidthCofinal (1.5s)
-✔ [4330/4336] Built InfinitaryCombinatorics.PCF.WidthTcf (1.7s)
-✔ [4331/4336] Built InfinitaryCombinatorics.PCF.UnitFibre (1.7s)
-✔ [4332/4336] Built InfinitaryCombinatorics.PCF.WidthAssignment (1.7s)
-✔ [4333/4336] Built InfinitaryCombinatorics.PCF.WidthReadout (1.6s)
-✔ [4334/4336] Built InfinitaryCombinatorics.PCF (1.3s)
-✔ [4335/4336] Built InfinitaryCombinatorics (2.2s)
-Build completed successfully (4336 jobs).
+✔ [4334/4343] Built InfinitaryCombinatorics.PCF.EscapeGate (1.7s)
+✔ [4335/4343] Built InfinitaryCombinatorics.PCF.EscapeProduct (1.5s)
+✔ [4336/4343] Built InfinitaryCombinatorics.PCF.EscapeSplit (1.5s)
+✔ [4337/4343] Built InfinitaryCombinatorics.PCF.EscapeCut (1.5s)
+✔ [4338/4343] Built InfinitaryCombinatorics.PCF.EscapeRows (1.5s)
+✔ [4339/4343] Built InfinitaryCombinatorics.PCF.EscapeValue (1.4s)
+✔ [4340/4343] Built InfinitaryCombinatorics.PCF.EscapingOwners (1.7s)
+✔ [4341/4343] Built InfinitaryCombinatorics.PCF (1.3s)
+✔ [4342/4343] Built InfinitaryCombinatorics (2.0s)
+Build completed successfully (4343 jobs).
