@@ -1,4 +1,4 @@
-ℹ [3614/4613] Replayed Formalizations.A1.Check
+ℹ [3678/4689] Replayed Formalizations.A1.Check
 info: Formalizations/A1/Check.lean:91:0: 'InfinitaryCombinatorics.Formalizations.A1.cantorPair_closedForm' depends on axioms: [propext, Quot.sound]
 info: Formalizations/A1/Check.lean:92:0: 'InfinitaryCombinatorics.Formalizations.A1.countable_convex_partition' depends on axioms: [propext,
  Classical.choice,
@@ -19,27 +19,31 @@ info: Formalizations/A1/Check.lean:97:0: 'InfinitaryCombinatorics.Formalizations
 info: Formalizations/A1/Check.lean:98:0: 'InfinitaryCombinatorics.Formalizations.A1.KA_implies_KAomegaOne' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-✔ [4674/4697] Built InfinitaryCombinatorics.PCF.CutHatUnion (1.0s)
-✔ [4675/4697] Built InfinitaryCombinatorics.PCF.CutHatLevel (1.9s)
-✔ [4676/4697] Built InfinitaryCombinatorics.PCF.CutHatDuality (1.5s)
-✔ [4677/4697] Built InfinitaryCombinatorics.PCF.CutHatContact (1.6s)
-✔ [4678/4697] Built InfinitaryCombinatorics.PCF.CutPanelTail (1.6s)
-✔ [4679/4697] Built InfinitaryCombinatorics.PCF.CutPanelFilter (1.6s)
-✔ [4680/4697] Built InfinitaryCombinatorics.PCF.TerminalPanelTest (1.5s)
-✔ [4681/4697] Built InfinitaryCombinatorics.PCF.CompletePanelSites (1.8s)
-✔ [4682/4697] Built InfinitaryCombinatorics.PCF.CutSiteCylinder (1.7s)
-✔ [4683/4697] Built InfinitaryCombinatorics.PCF.CutJointGate (1.7s)
-✔ [4684/4697] Built InfinitaryCombinatorics.PCF.CutJointExact (1.8s)
-✔ [4685/4697] Built InfinitaryCombinatorics.PCF.CutJointClub (1.5s)
-✔ [4686/4697] Built InfinitaryCombinatorics.PCF.PanelCoupling (1.6s)
-✔ [4687/4697] Built InfinitaryCombinatorics.PCF.CutContactSupply (1.6s)
-✔ [4688/4697] Built InfinitaryCombinatorics.PCF.CutPanelCap (1.7s)
-✔ [4689/4697] Built InfinitaryCombinatorics.PCF.CutPanelFailure (1.5s)
-✔ [4690/4697] Built InfinitaryCombinatorics.PCF.PanelGap (1.6s)
-✔ [4691/4697] Built InfinitaryCombinatorics.PCF.PanelMarginalTest (1.8s)
-✔ [4692/4697] Built InfinitaryCombinatorics.PCF.CutColorEdge (1.5s)
-✔ [4693/4697] Built InfinitaryCombinatorics.PCF.CutColorTest (1.5s)
-✔ [4694/4697] Built InfinitaryCombinatorics.PCF.CutColorReturn (1.6s)
-✔ [4695/4697] Built InfinitaryCombinatorics.PCF (1.5s)
-✔ [4696/4697] Built InfinitaryCombinatorics (20s)
-Build completed successfully (4697 jobs).
+✔ [4695/4722] Built InfinitaryCombinatorics.PCF.RowColorRanks (1.9s)
+✔ [4696/4722] Built InfinitaryCombinatorics.PCF.CutColorFailure (1.9s)
+✔ [4697/4722] Built InfinitaryCombinatorics.PCF.LateCutFront (1.9s)
+✔ [4698/4722] Built InfinitaryCombinatorics.PCF.SecondCutDifference (1.8s)
+✔ [4699/4722] Built InfinitaryCombinatorics.PCF.LateCutKernel (1.6s)
+✔ [4700/4722] Built InfinitaryCombinatorics.PCF.LateCutFlatten (1.4s)
+✔ [4701/4722] Built InfinitaryCombinatorics.PCF.OriginalAddressTable (1.8s)
+✔ [4702/4722] Built InfinitaryCombinatorics.PCF.OriginalAddressClosure (1.7s)
+✔ [4703/4722] Built InfinitaryCombinatorics.PCF.FixedAddressPullback (1.4s)
+✔ [4704/4722] Built InfinitaryCombinatorics.PCF.DelayedReading (1.5s)
+✔ [4705/4722] Built InfinitaryCombinatorics.PCF.DelayedReadingTransfer (1.6s)
+✔ [4706/4722] Built InfinitaryCombinatorics.PCF.ReversalSystem (1.7s)
+✔ [4707/4722] Built InfinitaryCombinatorics.PCF.ReversalAlternatives (1.6s)
+✔ [4708/4722] Built InfinitaryCombinatorics.PCF.ReversePass (1.5s)
+✔ [4709/4722] Built InfinitaryCombinatorics.PCF.ReverseGate (1.5s)
+✔ [4710/4722] Built InfinitaryCombinatorics.PCF.DoubleRejection (1.6s)
+✔ [4711/4722] Built InfinitaryCombinatorics.PCF.DoubleRejectionBound (1.5s)
+✔ [4712/4722] Built InfinitaryCombinatorics.PCF.ReversalCell (1.5s)
+✔ [4713/4722] Built InfinitaryCombinatorics.PCF.ReverseSelector (1.5s)
+✔ [4714/4722] Built InfinitaryCombinatorics.PCF.ReversalPacket (1.9s)
+✔ [4715/4722] Built InfinitaryCombinatorics.PCF.ReverseReadings (1.8s)
+✔ [4716/4722] Built InfinitaryCombinatorics.PCF.ReverseReadout (1.8s)
+✔ [4717/4722] Built InfinitaryCombinatorics.PCF.ReverseEscape (1.6s)
+✔ [4718/4722] Built InfinitaryCombinatorics.PCF.OriginalFork (1.7s)
+✔ [4719/4722] Built InfinitaryCombinatorics.PCF.ReversalForkAlternatives (1.6s)
+✔ [4720/4722] Built InfinitaryCombinatorics.PCF (1.4s)
+✔ [4721/4722] Built InfinitaryCombinatorics (24s)
+Build completed successfully (4722 jobs).
