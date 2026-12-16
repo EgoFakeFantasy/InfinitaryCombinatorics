@@ -155,6 +155,11 @@ import InfinitaryCombinatorics.PCF.UnsplitSpectrum
 import InfinitaryCombinatorics.PCF.UnsplitGenerators
 import InfinitaryCombinatorics.PCF.SpectralKernel
 import InfinitaryCombinatorics.PCF.SpectralEscape
+import InfinitaryCombinatorics.PCF.GeneratorCompression
+import InfinitaryCombinatorics.PCF.FiniteRowTrace
+import InfinitaryCombinatorics.PCF.CountableRowGap
+import InfinitaryCombinatorics.PCF.PacketLift
+import InfinitaryCombinatorics.PCF.CountableRowClub
 import InfinitaryCombinatorics.PCF.GammaInaccessibility
 import InfinitaryCombinatorics.PCF.StrictCovPP
 import InfinitaryCombinatorics.PCF.StrictCoverSpectrum
