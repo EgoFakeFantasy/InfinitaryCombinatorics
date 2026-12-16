@@ -160,7 +160,8 @@ theorem ObservedColumn.lift_response (h : ObservedColumn k μ G S X d n)
   obtain ⟨U,hU⟩ := prefix_cut_exists hl
   obtain ⟨τ,_,ht⟩ := ultra_tcf_indexed (a := pairedRow k (fun _ => m))
     (fun j => finStep_regular (hk j) m) hU.ultra
-  obtain ⟨r,hr,_,hv⟩ := h.substitute hk hp hg hc hi hm (fun _ hj => hj.1)
+  obtain ⟨r,hr,_,hv⟩ := h.substitute (A := {j ∈ S | TailRowLevel k X j n m})
+    hk hp hg hc hi hm (fun _ hj => hj.1)
     (fun _ hj => hj.2) hU ht
   exact ⟨r,hr,hv⟩
 

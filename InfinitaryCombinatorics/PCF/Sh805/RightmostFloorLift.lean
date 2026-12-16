@@ -20,9 +20,13 @@ variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
   {H : Ideal (Point δ × ℕ)} {W : Point δ × ℕ → Ideal (Point δ)} {c : Point δ × ℕ → Cardinal.{u}}
   {L' : Set (Point δ × ℕ)} {b' : Point δ × ℕ → Cardinal.{u}} {N : ℕ}
   {y' : Point δ × ℕ → Point δ} {α β ρ : Point δ}
+noncomputable section
+
 def floorImage (k : Point δ → Cardinal.{u}) (B : Cardinal.{u} → Set (Point δ × ℕ))
     (R : Set (Point δ)) (i : Point δ) : Set (Point δ) :=
   ⋃ d : ℕ, tailImage (horizontalRow k 0) (terminalFloor k B R d) i
+
+end
 
 theorem FloorAtlas.sub_image (h : FloorAtlas k B R T i τ F) :
     (⋃ d, F d) ⊆ floorImage k B R i := by

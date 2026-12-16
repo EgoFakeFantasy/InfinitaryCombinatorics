@@ -192,7 +192,7 @@ theorem joint_signal_lift (hk : ℵ₀ ≤ κ) (hj : #J ≤ κ) (ha : #A ≤ κ)
     exact ht j
   obtain ⟨Y,e,U,hY,hU,h⟩ := JointPositive.compress (F := W) hk hj ha hr hp hB hD
     (fun j => gateSignal.ultra (hu j) _ _)
-    (fun j => gateSignal.positive (hi j) (fun _ hx => hx.2)) hw
+    (fun j => gateSignal.positive (Z := Z j) (V := F j) (hi j) (fun _ hx => hx.2)) hw
   refine ⟨Y,e,U,hY,hU,fun j => ?_⟩
   obtain ⟨hz,hh⟩ := gateSignal.recover (e := e) (Z := Z j) hr hprog hB (hu j) hU (hl j) (h j)
   exact ⟨U.eventually_mono hz fun _ hy => hy.1,hh⟩

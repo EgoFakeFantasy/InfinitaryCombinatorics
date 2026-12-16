@@ -117,7 +117,8 @@ theorem RecurrentPrefixTower.reflects_above (h : RecurrentPrefixTower k μ G E Q
     (hi : ℵ₀ < Order.cof (Iio i)) (hover : F (k i) < b i) :
     ∃ D : Set (Iio i), IsClub D ∧ ∀ j ∈ D, j.val ∈ T → F (k j.val) < b j.val := by
   have no : ¬ ReflectsAt {j ∈ T | b j ≤ F (k j)} i := fun hr =>
-    hover.not_ge (h.reflected_bound hF hu hp hg hc hi (fun _ h' => h'.1) hr (fun _ h' => h'.2))
+    hover.not_ge (h.reflected_bound (S := {j ∈ T | b j ≤ F (k j)})
+      hF hu hp hg hc hi (fun _ h' => h'.1) hr (fun _ h' => h'.2))
   obtain ⟨D,hD,hnot⟩ := (not_stationary_iff_exists_club_avoids _).mp no
   exact ⟨D,hD,fun j hj ht => lt_of_not_ge fun hl => hnot j hj ⟨ht,hl⟩⟩
 

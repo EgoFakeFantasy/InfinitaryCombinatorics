@@ -112,7 +112,7 @@ theorem FrozenTrace.transport (p : FrozenTrace k G C i D) (h : CutRowData k μ G
       hm _ hl.1 hl.2 (v l)
   simpa only [Ideal.pushforward_id] using
     h.system.readout_transport (τ := τ) (rowArray_regular h.aleph)
-      (rowArray_progressive h.aleph h.size) hI hI hK id (fun l => (e l,v l))
+      (rowArray_progressive h.aleph h.size) hI hI hK (fun l => l) (fun l => (e l,v l))
       (fun l => (i,v l)) heq
 
 end InfinitaryCombinatorics.PCF

@@ -481,7 +481,7 @@ theorem height_separation {a' : ULift.{u} ℕ → Cardinal.{u}}
     exact ⟨m,⟨hY,he⟩,hm⟩
   obtain ⟨L,hL,hl⟩ := exists_ultrafilterDual_ideal_extending _ (heightFr_proper.{u} hw)
   have hy : (heightFr Y).Le L :=
-    fun _ h' => hl _ (heightFr_le_of_tail ⟨0,fun _ _ h => h.1⟩ _ h')
+    fun _ h' => hl _ (heightFr_le_of_tail (Y := W) (Z := Y) ⟨0,fun _ _ h => h.1⟩ _ h')
   obtain ⟨ρ,hρ,hv⟩ := ultra_tcf_indexed hr hL
   have he : L.Eventually fun m => a m = a' m := hl _ ⟨0,fun _ _ h h' => h' h.2⟩
   have hv' := tcf_of_eventual_eq hr hr' hL.1 hρ he hv
