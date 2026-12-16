@@ -4732,6 +4732,25 @@ example (p : SplitRowLength k i a n e x q B K D τ)
 
 end ThreeScaleCutsExamples
 
+section SplitTrueProfilesExamples
+open PCF PcfProject Set Cardinal
+universe w
+variable {I X : Type w} {J : PcfProject.Ideal I} {D : I → PcfProject.Ideal X}
+  {a : I → Cardinal.{w}} {b : X → Cardinal.{w}} {τ ν χ : Cardinal.{w}}
+  {s : ∀ i, Point (a i) → Section b} {f : Point τ → Section a}
+  {p : Point τ → Section b} {α : Point τ} {z : Section a} {g : X → Ordinal.{w}}
+
+example (h : SplitCutReadings J D s f p α z g χ ν)
+    (hj : J.IsProper) : HasTrueCofinality (frame (endpointCofs (sectionOrd z)) J) (length ν) :=
+  (h.outer J hj (fun _ ht => ht)).2
+
+example (h : SplitCutReadings J D s f p α z g χ ν)
+    {V : PcfProject.Ideal X} (hv : V.IsProper) (he : (J.fubini D).Le V) :
+    ScaleCut V p α g ∧ HasTrueCofinality (frame (endpointCofs g) V) (length ν) :=
+  h.ambient V hv he
+
+end SplitTrueProfilesExamples
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w

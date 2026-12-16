@@ -2154,6 +2154,12 @@ TowerAddresses.spectrum 和 bounded 表明：任取此 S 的子集，在其原�
 
 `SplitRowLength.scales` 供三方尺度。`OrderedCutSpine.landing` 对任意独立给定的内尺度、外尺度及同 W 的原行尺度，在每个 κᵢ<ν<τ 的正规 ν 处给驻多共同截点 α。另给的原行尺度与压平复合尺度在同一 α 取同一精确上界 g；投回原外尺度的真实截点 z，且 K 几乎处处在内尺度第 zⱼ 处仍为 g。只相交一次驻集和一个初段互共尾 club。各 ν 的驻集无需相交；未把 zⱼ 的共尾度预签为特定行，并非原 2.7 全证。
 
+### Sh:805 2.7：共同真截点的同址共尾度
+
+`ScaleCut.cof_above` 从给定精确上界的逐点共尾度下界反推实际截点的共尾度下界。反证时只在各坐标界住给定共尾子列中当处严格落在端点以下的项，不把逐项例外并成一个小集。
+`OrderedCutSpine.profiled_landing` 使用三套给定尺度的同一截点。压平端点 g 与外截点 z 的真实共尾度都沿相应原律趋过 κᵢ 的每个下界，并且真读同一 ν；对外几乎每个 j，同一个 g 在内尺度的 zⱼ 处精确，其共尾度积真读 cf(zⱼ)。`endpointCofs` 只在有限共尾度处用 ℵ₀；不改 g、z 与尺度。`SplitCutReadings.extensions` 允许外与压平理想分别任意真扩张，无需压平扩张可分解。`SplitCutReadings.order` 在原两积上另得共尾比较。
+未断言 cf(zⱼ) 属于原固定纯行；未证明无条件 2.7。
+
 ## 尾序尺度
 
 [ScalePoints](../InfinitaryCombinatorics/PCF/ScalePoints.lean) 在同一 universe 内分开尺度长度 X、坐标 I 和正规基数族 a。这里的比较是最终逐点严格小于。尺度要求每个截面都被某项最终严格支配。通常取 I 为奇异基数 κ 的共尾度，X 为 κ⁺。定理逐一列出对这些参数用到的条件。
