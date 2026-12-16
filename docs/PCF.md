@@ -1928,6 +1928,13 @@ TowerAddresses.spectrum 和 bounded 表明：任取此 S 的子集，在其原�
 
 主结论 PeakSeparation.mixed：任一峰值纯行 f_{p(n)}(H) 的低于 μ 的谱，与所有晚站的终行和全部更高有限坐标在一起产生的谱不相交。先用原合法地址及闭性把整个低标签生成元装进单个较后峰帽；终行一项另用点上 pp 假设。因而不同峰值在不同外部切点读出的值也不同（较高峰值的切点在 t 后）。这里不声称不同谱值按高度单调，不排除高行向低行的反向吸收，仍未推出原定理。
 
+### Sh:805 §2.7：原峰值网格与同一边缘律的双向等价
+
+- `PeakGeneratorGrid.uniform_trace`：任给一枚生成元，取它遗漏终行的首个保留站。由此在某一高度以后的所有保留站上，峰值行和终行是否属于该生成元完全相同。阈值可以依赖生成元。
+- `JechSystem.readout_iff`、`readout_transport`、`PeakGeneratorGrid.marginal`：对发散高度的任一合格真理想，峰值读数具有真共尾度 τ 当且仅当原终行在同一投影理想上具有真共尾度 τ。不换超滤、不假定已有读数，也不限 τ 在 μ 以下。
+- `PeakGeneratorGrid.mixed_spectrum`、`rectangle_spectrum`：任意子关系的谱分解为各固定峰行在实际截面上的谱，以及同一终行律看见所有高度尾投影的部分。对高度共尾的矩形，后一项恰是原站子集的完整终行谱。
+- 仍限嵌套峰值网格；没有从原始前件无条件推出 2.7。
+
 ## 尾序尺度
 
 [ScalePoints](../InfinitaryCombinatorics/PCF/ScalePoints.lean) 在同一 universe 内分开尺度长度 X、坐标 I 和正规基数族 a。这里的比较是最终逐点严格小于。尺度要求每个截面都被某项最终严格支配。通常取 I 为奇异基数 κ 的共尾度，X 为 κ⁺。定理逐一列出对这些参数用到的条件。
