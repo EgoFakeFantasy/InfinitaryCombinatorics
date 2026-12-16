@@ -1,4 +1,4 @@
-ℹ [3665/4418] Replayed Formalizations.A1.Check
+ℹ [3672/4456] Replayed Formalizations.A1.Check
 info: Formalizations/A1/Check.lean:91:0: 'InfinitaryCombinatorics.Formalizations.A1.cantorPair_closedForm' depends on axioms: [propext, Quot.sound]
 info: Formalizations/A1/Check.lean:92:0: 'InfinitaryCombinatorics.Formalizations.A1.countable_convex_partition' depends on axioms: [propext,
  Classical.choice,
@@ -19,14 +19,31 @@ info: Formalizations/A1/Check.lean:97:0: 'InfinitaryCombinatorics.Formalizations
 info: Formalizations/A1/Check.lean:98:0: 'InfinitaryCombinatorics.Formalizations.A1.KA_implies_KAomegaOne' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-✔ [4458/4468] Built InfinitaryCombinatorics.PCF.GapReadings (2.1s)
-✔ [4459/4468] Built InfinitaryCombinatorics.PCF.RelayAddresses (2.5s)
-✔ [4460/4468] Built InfinitaryCombinatorics.PCF.ClosedGapOwners (1.7s)
-✔ [4461/4468] Built InfinitaryCombinatorics.PCF.RelayProducts (1.7s)
-✔ [4462/4468] Built InfinitaryCombinatorics.PCF.InterleavedSites (1.5s)
-✔ [4463/4468] Built InfinitaryCombinatorics.PCF.InterleavedReadings (1.4s)
-✔ [4464/4468] Built InfinitaryCombinatorics.PCF.InterleavedReturn (1.8s)
-✔ [4465/4468] Built InfinitaryCombinatorics.PCF.StationaryRelay (1.5s)
-✔ [4466/4468] Built InfinitaryCombinatorics.PCF (1.3s)
-✔ [4467/4468] Built InfinitaryCombinatorics (5.4s)
-Build completed successfully (4468 jobs).
+✔ [4471/4498] Built InfinitaryCombinatorics.PCF.SharedCutOmission (2.1s)
+✔ [4472/4498] Built InfinitaryCombinatorics.PCF.SharedCutValues (1.7s)
+✔ [4473/4498] Built InfinitaryCombinatorics.PCF.SharedCutFamily (1.7s)
+✔ [4474/4498] Built InfinitaryCombinatorics.PCF.SignedRowLadder (1.7s)
+✔ [4475/4498] Built InfinitaryCombinatorics.PCF.LeafLengthTable (1.6s)
+✔ [4476/4498] Built InfinitaryCombinatorics.PCF.DoubleRowSource (1.8s)
+✔ [4477/4498] Built InfinitaryCombinatorics.PCF.DoubleRowValues (1.6s)
+✔ [4478/4498] Built InfinitaryCombinatorics.PCF.DoubleRowChoices (1.7s)
+✔ [4479/4498] Built InfinitaryCombinatorics.PCF.SharedCutSpine (1.7s)
+✔ [4480/4498] Built InfinitaryCombinatorics.PCF.SignedTailCells (1.6s)
+✔ [4481/4498] Built InfinitaryCombinatorics.PCF.SignedTailLeaves (1.8s)
+✔ [4482/4498] Built InfinitaryCombinatorics.PCF.SharedLeafOmissions (1.6s)
+✔ [4483/4498] Built InfinitaryCombinatorics.PCF.SharedLeafProfiles (1.5s)
+✔ [4484/4498] Built InfinitaryCombinatorics.PCF.SharedLeafLaws (1.5s)
+✔ [4485/4498] Built InfinitaryCombinatorics.PCF.SharedCutWitness (1.6s)
+✔ [4486/4498] Built InfinitaryCombinatorics.PCF.SharedCutEndpoints (1.6s)
+✔ [4487/4498] Built InfinitaryCombinatorics.PCF.SharedCutLanding (1.5s)
+✔ [4488/4498] Built InfinitaryCombinatorics.PCF.SharedCutStationarity (1.5s)
+✔ [4489/4498] Built InfinitaryCombinatorics.PCF.SharedHighTransfer (1.5s)
+✔ [4490/4498] Built InfinitaryCombinatorics.PCF.OuterLeafLadder (1.9s)
+✔ [4491/4498] Built InfinitaryCombinatorics.PCF.OuterHatTests (2.0s)
+✔ [4492/4498] Built InfinitaryCombinatorics.PCF.OuterLeafPool (1.7s)
+✔ [4493/4498] Built InfinitaryCombinatorics.PCF.OuterLeafRows (1.6s)
+✔ [4494/4498] Built InfinitaryCombinatorics.PCF.OuterLeafStation (1.6s)
+✔ [4495/4498] Built InfinitaryCombinatorics.PCF.SharedCutFlattening (1.7s)
+✔ [4496/4498] Built InfinitaryCombinatorics.PCF (1.3s)
+✔ [4497/4498] Built InfinitaryCombinatorics (5.3s)
+Build completed successfully (4498 jobs).
