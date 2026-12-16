@@ -4,6 +4,9 @@ import Lean
 /-! Consumer checks: these statements deliberately spell out the intended public semantics. -/
 open Set Cardinal InfinitaryCombinatorics
 
+example {X : Type*} (J : SetIdeal X) (s : Set X) :
+    (∃ᶠ x in J.dual, x ∈ s) ↔ J.Positive s := J.frequently_dual
+
 example {X : Type*} (A : Set (Set X)) : MAD A ↔
     R0.AlmostDisjoint A ∧ ∀ B,
       ((∀ a ∈ B, a.Infinite) ∧ ∀ a ∈ B, ∀ b ∈ B, a ≠ b → (a ∩ b).Finite) →

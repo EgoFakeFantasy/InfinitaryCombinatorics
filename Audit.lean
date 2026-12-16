@@ -3864,6 +3864,7 @@ private def requiredNames8 : Array Lean.Name := #[
     `InfinitaryCombinatorics.Formalizations.R0.triangleValue_ne_of_bit]
 
 private def requiredNames9 : Array Lean.Name := #[
+    `InfinitaryCombinatorics.SetIdeal.frequently_dual,
     `InfinitaryCombinatorics.Forcing.Boolean.represented,
     `InfinitaryCombinatorics.Forcing.Boolean.graph_value,
     `InfinitaryCombinatorics.Forcing.Boolean.zfc_top,
