@@ -2715,6 +2715,469 @@ example (hr : ∀ j, (d j).IsRegular) (hp : ∀ j, #J < d j)
 
 end SpectralKernelExample
 
+section PersistentPacketExample
+open PCF PcfProject
+universe w
+variable {η μ : Cardinal.{w}} {b : Point η → Cardinal.{w}}
+
+/-- The same missing label realizes every free choice on the selected
+levels. In particular, we do not choose a single selector of the
+finite packets and tacitly claim that it has the required tcf. -/
+example (hf : FiniteRowClub b μ) (hd : η.IsRegular) (hu : ℵ₀ < η)
+    (hk : ∀ i, η < b i) (hg : StrictMono b) (hc : ContinuousBelow b)
+    (he : ∀ ξ < μ, ∃ i, ξ < b i)
+    (hw : ∀ i, pseudopower (omegaStep (b i)) = Order.succ (omegaStep (b i)))
+    (hbad : ¬ OmegaOneClub b μ) (D : Set (Point η)) (hD : IsClub D) :
+    ∃ E ⊆ D, IsClub E ∧ ∃ τ < μ,
+      OnSupport (fun i => Order.succ (omegaStep (b i))) E τ ∧
+      τ ∉ range (fun i => Order.succ (omegaStep (b i))) ∧
+      ∃ (F : ℕ → Set (Point η)) (R : Set ℕ) (t : Point η),
+        (∀ n, (F n).Finite) ∧ IsCofinal R ∧ Order.cof (Iio t) = ℵ₀ ∧
+        ∀ V : PcfProject.Ideal ℕ, V.IsUltrafilterDual → V.Eventually (· ∈ R) →
+          (∀ m, V.Eventually fun n => m ≤ n) →
+          ∃ U : PcfProject.Ideal (Point η × ℕ), U.IsUltrafilterDual ∧
+            (∀ S : Set ℕ, U.Eventually (· ∈ (packetIndex F S)) ↔ V.Eventually (· ∈ S)) ∧
+            U.Eventually (fun p => rowArray b p < b t) ∧
+            (∀ ξ < b t, U.Eventually (fun p => ξ < rowArray b p)) ∧
+            HasTrueCofinality (frame (rowArray b) U) (length τ) := by
+  obtain ⟨E,hE,hc',τ,ht,hactual,hmiss,F,R,t,hF,hR,_,hco,_⟩ :=
+    hf.countable_packet_of_failure hd hu hk hg hc he hw hbad hD
+  exact ⟨E,hE,hc',τ,ht,hactual,hmiss,F,R,t,hF.1,hR.1,hco,fun _ =>
+    hR.lift_ultra hF (fun i => (hu.trans (hk i)).le) (fun i => (mk_ord_toType η).trans_lt (hk i))⟩
+
+end PersistentPacketExample
+
+section PacketGateExample
+open PCF PcfProject
+universe w
+variable {I : Type w} {k : I → Cardinal.{w}} {B : Cardinal.{w} → Set (I × ℕ)}
+  {F : ℕ → Set I} {p : I → ℕ → I} {T : Set I} {τ : Cardinal.{w}}
+  {W : PcfProject.Ideal (I × ℕ)}
+
+/-- Preserve the readout of each fixed finite row, with no upper
+bound on its label, and independently keep one large set per row. -/
+example (h : GateRealization k B F p T τ W) (hk : ℵ₀ ≤ #T)
+    (Z : ℕ → Set (I × ℕ)) (hz : ∀ n, W.Eventually (· ∈ (Z n))) :
+    ∃ (g : I → ℕ) (V : PcfProject.Ideal I), SinglePacketGraph k F p V (fun _ => univ) τ g ∧
+      (∀ n, V.Eventually fun i => (i,g i) ∈ Z n) ∧
+      ∀ n (ρ : Cardinal.{w}),
+        HasTrueCofinality (frame (fun z => finStep (k z.1) (n+1)) W) (length ρ) ↔
+          HasTrueCofinality (frame (fun i => finStep (k i) (n+1)) V) (length ρ) := by
+  obtain ⟨_,_,_,_,_,h⟩ := h
+  have hc : #(ULift.{w} ℕ) ≤ #T := by simpa [mk_nat] using hk
+  obtain ⟨g,V,hg,_⟩ := h _ hc (fun n => Z n.down) (fun _ => hz _)
+    (fun n z => (z.1,n.down+1))
+  exact ⟨g,V,hg.packet,fun n => hg.keep ⟨n⟩,fun n => hg.readout ⟨n⟩⟩
+
+end PacketGateExample
+
+section OmegaSquareExample
+open PCF PcfProject
+universe w
+variable {δ μ τ : Cardinal.{w}} {k : Point δ → Cardinal.{w}}
+  {C : Set (Point δ)} {i : Point δ} {U : PcfProject.Ideal (Point δ)}
+
+/-- Local completeness below the ω² cap at an uncountably cofinal
+cut. Neither least failure nor a preassigned Fréchet trace occurs. -/
+example (h : CutLaw C i U)
+    (hk : ∀ j, ℵ₀ ≤ k j) (hp : ∀ j, #(Point δ) < k j)
+    (hc : ContinuousBelow k) (hg : StrictMono k)
+    (hx : i ∈ StrictLimitPoints C) (hs : (k i).IsSingular)
+    (hw : ∀ j, pseudopower (omegaStep (k j)) = Order.succ (omegaStep (k j)))
+    (hr : ∀ n : ℕ, ∀ ρ < μ, OnSupport (fun j => finStep (k j) (n+1)) C ρ →
+      ρ ∈ Set.range (fun j => finStep (k j) (n+1)))
+    (hcf : Order.cof (Iio i) ≠ ℵ₀) (hlt : τ < μ)
+    (ht : HasTrueCofinality (frame (horizontalRow k 0) U) (length τ))
+    (hle : τ ≤ omegaSquareStep (k i)) :
+    τ ∈ Set.range (horizontalRow k 0) := by
+  by_contra hn
+  exact hle.not_gt (h.omegaSquare_lt hk hp hc hg hx hs hw hr hcf hlt ht hn)
+
+end OmegaSquareExample
+
+section ReflectedRowExample
+open PCF PcfProject
+universe w
+variable {δ μ τ : Cardinal.{w}} {k : Point δ → Cardinal.{w}}
+  {C : Set (Point δ)} {i j : Point δ} {d : ℕ} {B : Cardinal.{w} → Set (Point δ × ℕ)}
+  {U : Ideal (Point δ)}
+
+/-- A single law also witnesses all separate late-row exits. -/
+example (hk : ∀ j, ℵ₀ ≤ k j) (hl : CutLaw C i U)
+    (h : FullRowsOn k U i d τ) : FullRowExit k C i d :=
+  h.escapes hk hl
+
+/-- Any represented terminal label below μ captures this anchor. -/
+example (ha : RowAnchor μ B j U)
+    (hk : ∀ j, ℵ₀ ≤ k j) (hp : ∀ j, #(Point δ) < k j)
+    (hw : ∀ j, pseudopower (omegaStep (k j)) = Order.succ (omegaStep (k j)))
+    (hB : JechSystem (rowArray k) B) (hC : TracePlateau k μ B C d)
+    (hu : CutLaw C i U) (hl : τ < μ)
+    (ht : HasTrueCofinality (frame (horizontalRow k 0) U) (length τ)) : (j,0) ∈ B τ :=
+  ha.terminal hk hw hB hC hu hl (terminal_generator_large hk hp hB hu.ultra ht)
+
+end ReflectedRowExample
+
+section RecurrentTerminalPrefixExamples
+open PCF PcfProject
+universe w
+variable {δ μ : Cardinal.{w}} {k b : Point δ → Cardinal.{w}}
+  {G : Cardinal.{w} → Set (Point δ × ℕ)} {i j : Point δ}
+  {E Q T S : Set (Point δ)} {V : Point δ → PcfProject.Ideal (Point δ)}
+
+/-- The very same readings work on a chosen cofinal subfamily. -/
+example (h : RecurrentPrefixTower k μ G E Q T V b) (hs : S ⊆ T)
+    (hi : i ∈ StrictLimitPoints S) :
+    HasTrueCofinality (frame b (cutWindow (S ∩ Iio i) i hi.1)) (length (b i)) :=
+  h.restrict hs hi
+
+/-- Missing labels at different cuts are interleaved with the original bases,
+not merely listed in a second auxiliary spectrum. -/
+example (h : RecurrentPrefixTower k μ G E Q T V b)
+    (hi : i ∈ T) (hj : j ∈ T) (hlt : i < j) (hn : b i ∉ range (horizontalRow k 0)) :
+    omegaSquareStep (k i) < b i ∧ b i < k j ∧ G (b i) ⊆ G (b j) :=
+  ⟨h.sharp i hi hn,h.interleaved i hi j hj hlt,h.nested j hj i hi hlt.le⟩
+end RecurrentTerminalPrefixExamples
+
+section TowerNonreflectionExamples
+open PCF PcfProject
+universe w
+variable {δ μ : Cardinal.{w}} {k b : Point δ → Cardinal.{w}}
+  {G : Cardinal.{w} → Set (Point δ × ℕ)} {E Q T S : Set (Point δ)}
+  {i : Point δ} {V : Point δ → PcfProject.Ideal (Point δ)}
+
+example (h : RecurrentPrefixTower k μ G E Q T V b)
+    (hu : ℵ₀ < δ) (hp : ∀ j, #(Point δ) < k j)
+    (hg : StrictMono k) (hc : ContinuousBelow k)
+    (hi : ℵ₀ < Order.cof (Iio i)) (hs : S ⊆ T) (href : ReflectsAt S i)
+    (hcap : ∀ j ∈ S, b j ≤ horizontalRow k 0 j) : b i ≤ horizontalRow k 0 i :=
+  h.reflected_bound NormalHeight.base.block.succ hu hp hg hc hi hs href hcap
+
+example (h : RecurrentPrefixTower k μ G E Q T V b)
+    (hu : ℵ₀ < δ) (hp : ∀ j, #(Point δ) < k j)
+    (hg : StrictMono k) (hc : ContinuousBelow k)
+    (hi : ℵ₀ < Order.cof (Iio i)) (ht : i ∈ T) (hm : b i ∉ range (horizontalRow k 0)) :
+    ∃ D : Set (Iio i), IsClub D ∧ ∀ j ∈ D, j.val ∈ T →
+      omegaSquareStep (k j.val) < b j.val ∧ horizontalRow k 0 j.val < b j.val :=
+  h.missed_reflection hu hp hg hc hi ht hm
+
+end TowerNonreflectionExamples
+
+section CommonRawLawsExamples
+open PCF PcfProject Set
+universe w
+variable {δ μ : Cardinal.{w}} {k b : Point δ → Cardinal.{w}}
+  {i j : Point δ} {E Q T C Y : Set (Point δ)}
+  {V : Point δ → PcfProject.Ideal (Point δ)} {G : Cardinal.{w} → Set (Point δ × ℕ)}
+  {U : PcfProject.Ideal (Point δ)} {z : Point δ → ℕ} {P : Finset Cardinal.{w}}
+
+example (p : FullCarrierAt k b T Y z P i V) (hu : CutLaw T i U) :
+    HasTrueCofinality (frame (horizontalRow k 0) (V i)) (length (b i)) ∧
+      HasTrueCofinality (frame (horizontalRow k 0) (U.fubini V)) (length (b i)) ∧
+      ∃ ν, horizontalRow k 0 i < ν ∧ ν ≤ b i ∧ ν ∉ P ∧
+        HasTrueCofinality (frame (fun l => horizontalRow k (z l+1) l) (U.fubini V)) (length ν) := by
+  obtain ⟨ν,_,hl,hu',hn,ht⟩ := (p.2 _ hu).select (fun l => z l+1)
+    (fun _ _ => Or.inr (Nat.lt_succ_self _))
+  exact ⟨p.1.terminal,(p.2 _ hu).terminal,ν,hl,hu',hn,ht⟩
+
+example (q : RecurrentPrefixTower k μ G E Q T V b) (h : CutRowData k μ G C)
+    (hq : Q ⊆ E) (hi : i ∈ T) (hh : horizontalRow k 0 i < b i) :
+    ∃ Y z P, FullCarrierAt k b T Y z P i V ∧
+      ∃ x < i, ∀ j ∈ T, x < j → CutLaw Y j (V j) := by
+  obtain ⟨P,x,Y,z,_,_,hx,_,hp,ha,_⟩ := q.common_raw_laws h hq hi hh
+    (R := ∅) (by simp)
+  exact ⟨Y,z,P,hp,x,hx,fun _ hj => ha _ (q.active hj)⟩
+
+end CommonRawLawsExamples
+
+section FirstGapRigidityExamples
+open PCF PcfProject Set Cardinal
+universe w
+variable {δ : Cardinal.{w}} {k : Point δ → Cardinal.{w}}
+  {i t : Point δ} {a : ℕ} {e : ℕ → Point δ} {c : ℕ → Cardinal.{w}}
+
+example (z : GapCutOmission k i t a e c) {U : PcfProject.Ideal (Point δ)}
+    (hu : U.IsUltrafilterDual) (he : ((PcfProject.Ideal.finiteSet ℕ).pushforward e).Le U)
+    (R : ℕ) :
+    ∃ n ≥ R, ∃ r ≥ R,
+      ∀ s : Point (c (n+1)) → Section (fun j => finStep (k j) (a+n+1)),
+        RowScale ((PcfProject.Ideal.finiteSet ℕ).pushforward e) s →
+        PcfProject.Stationary {β : Point (c (n+1)) | Order.cof (Iio β) = finStep (k t) (r+1) ∧
+          ∃ g, ScaleCut ((PcfProject.Ideal.finiteSet ℕ).pushforward e) s β g ∧
+            (∀ ρ < k i, ((PcfProject.Ideal.finiteSet ℕ).pushforward e).Eventually
+              fun j => ρ < (g j).cof) ∧ U.Eventually fun j => (g j).cof < k j} := by
+  obtain ⟨n,hn,r,hr,p⟩ := z U hu he R
+  exact ⟨n,hn,r,hr,p.original⟩
+end FirstGapRigidityExamples
+
+section MixedLowCutsExamples
+open PCF PcfProject Set Cardinal
+universe w
+variable {δ μ : Cardinal.{w}} {k : Point δ → Cardinal.{w}}
+  {i : Point δ} {e : ℕ → Point δ} {S C : Set (Point δ)} {R : ℕ}
+  {G : Cardinal.{w} → Set (Point δ × ℕ)}
+  {y : ℕ → Point δ → Cardinal.{w}} {A : Point δ → ℕ}
+
+example (s : LowCutLayer k S i R e y A)
+    (hr : CutRowData k μ G C) {P : PcfProject.Ideal (Point δ × ℕ)} (hp : P.IsProper)
+    (he : ((PcfProject.Ideal.finiteSet ℕ).pushforward e).Le (P.pushforward Prod.fst))
+    (hw : HeightDiverges P Prod.snd) :
+    HasTrueCofinality (frame (fun z => clipCut y A z.2 z.1) P)
+      (length (horizontalRow k 0 i)) := by
+  refine s.mixed_read hr ?_ hp he hw
+  have hδ : #(Point δ) = δ := mk_ord_toType _
+  simp only [mk_prod,mk_nat,lift_uzero,lift_aleph0,hδ]
+  exact (mul_le_mul' le_rfl hr.uncountable.le).trans_eq (mul_eq_self hr.uncountable.le)
+
+end MixedLowCutsExamples
+
+section JointCutReadersExamples
+open PCF PcfProject Set Cardinal
+universe w
+variable {δ μ τ : Cardinal.{w}} {k : Point δ → Cardinal.{w}}
+  {i : Point δ} {e : ℕ → Point δ} {S C : Set (Point δ)} {R : ℕ}
+  {G : Cardinal.{w} → Set (Point δ × ℕ)}
+  {x : Point δ → ℕ → Point δ} {q : Point δ → Point δ}
+  {v : Point δ → ℕ → Point δ → Cardinal.{w}} {H : Point δ → Point δ → ℕ}
+  {K : PcfProject.Ideal (Point δ)} {P : PcfProject.Ideal (Point δ × ℕ)}
+
+example (z : LowCutAssembly k S i R e x v H q) (hr : CutRowData k μ G C)
+    (hk : K.IsProper) (he : ((PcfProject.Ideal.finiteSet ℕ).pushforward e).Le K)
+    (hp : P.IsProper) (hl : (stationCylinder (K.fubini (innerCutLaw x))).Le P) :
+    HasTrueCofinality (frame (fun p => widthAssigned k R (q p.1,p.2)) P) (length τ) ↔
+    HasTrueCofinality (frame (jointLow v H q) P) (length τ) :=
+  z.joint_iff hr hk he hp (stationCylinder_le.mp hl)
+
+example (z : LowCutAssembly k S i R e x v H q) (hr : CutRowData k μ G C)
+    (hk : K.IsProper) (he : ((PcfProject.Ideal.finiteSet ℕ).pushforward e).Le K)
+    (hp : P.IsProper) (hl : (K.fubini (innerCutLaw x)).Le (P.pushforward Prod.fst)) :
+    HasTrueCofinality (frame (widthAssigned k R) (P.pushforward (pairOwner q))) (length τ) ↔
+    HasTrueCofinality (frame (jointLow v H q) P) (length τ) :=
+  z.joint_projected hr hk he hp hl
+
+end JointCutReadersExamples
+
+section TerminalColumnStrongExamples
+open PCF PcfProject Set Cardinal
+universe w
+variable {δ μ τ : Cardinal.{w}} {k p q : Point δ → Cardinal.{w}}
+  {G : Cardinal.{w} → Set (Point δ × ℕ)} {C E T D S H : Set (Point δ)}
+  {U : PcfProject.Ideal (Point δ)} {a d b : ℕ} {i j : Point δ}
+
+example (h : CutRowData k μ G C) (w : NestedTrace k μ G E d)
+    (u : CutLaw E i U) (ht : HasTrueCofinality (frame (horizontalRow k 0) U) (length τ)) :
+    PrefixTop k E i τ := w.maximum h u ht
+
+example (h : CutRowData k μ G C) (z : TerminalColumnPair k μ G E T D d b p q)
+    (he : ∀ ξ < μ, ∃ i, ξ < k i) (hl : τ < μ) (ht : OnSupport p D τ) :
+    ¬ OnSupport q D τ := z.disjoint h he hl ht
+
+example (h : CutRowData k μ G C) (z : TerminalColumnPair k μ G E T D d b p q)
+    (hi : i ∈ T ∩ D) (hj : FirstBlockExit k i j) :
+    horizontalRow k 0 j ≤ pseudopower (k i) :=
+  ((z.exact h hi).2.2.2 j hj).trans (z.exact h hi).2.2.1.2.2.1
+
+example (h : CutRowData k μ G C) (z : TerminalColumnPair k μ G E T D d b p q)
+    (hd : δ.IsRegular) (he : ∀ ξ < μ, ∃ i, ξ < k i)
+    (hs : S ⊆ E) (hS : PcfProject.Stationary S)
+    (ht : H ⊆ T) (hH : PcfProject.Stationary H) :
+    ∃ A ⊆ S, ∃ B ⊆ H, PcfProject.Stationary A ∧ PcfProject.Stationary B ∧
+      ∃ n ≥ a, MenuApart k A B n n μ ∧
+        (∀ i ∈ T ∩ D, ∀ U, CutLaw A i U → FullRowsOn k U i n (p i)) ∧
+        (∀ i ∈ E ∩ D, ∀ U, CutLaw B i U → FullRowsOn k U i n (q i)) := by
+  obtain ⟨A,hA,B,hB,ha,hb,n,hn,_,_,_,v,u,_,_,hh⟩ := z.strong h hd he hs hS ht hH a
+  exact ⟨A,hA.trans inter_subset_left,B,hB.trans inter_subset_left,ha,hb,
+    n,hn,hh,v.full,u.full⟩
+
+end TerminalColumnStrongExamples
+
+section SpectralPastingExample
+open PCF PcfProject
+universe w
+variable {I X : Type w} {a : I → Cardinal.{w}} {b : X → Cardinal.{w}}
+
+/-- Nest on the *whole* spectrum. No separation of the two pieces
+or their spectra is needed. -/
+example (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i)
+    (S T : Set I) (hc : S ∪ T = Set.univ)
+    (hs : ∀ μ, FactorLimit (fun i : S => a i.val) μ → ℵ_ μ.ord ≠ μ)
+    (ht : HasSpectralSystem (fun i : T => a i.val)) :
+    ∃ C, SpectralSystem a (fun x : {ν // Possible a ν} => x.val) C :=
+  HasSpectralSystem.of_cover (S := S) (T := T) hr hp
+    (fun i => show i ∈ S ∪ T by rw [hc]; exact mem_univ i)
+    (spectral_of_no_fixed_limit (fun i => hr i.val)
+      (fun i => (mk_set_le S).trans_lt (hp i.val)) hs) ht
+
+/-- Every positive subrelation of the same obstruction still has
+a small list of strictly lower labels returning the same τ. -/
+example [Infinite I] (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i)
+    (hb : ∀ x, Possible a (b x)) (hf : ∀ τ, Possible a τ → τ ∈ range b)
+    (hn : ¬ ∃ C, SpectralSystem a b C) :
+    ∃ (Z : Ideal (I × X)) (τ : Cardinal.{w}), Z.IsUltrafilterDual ∧
+      HasTrueCofinality (frame a (Z.pushforward Prod.fst)) (length τ) ∧
+      ∀ R : Set (I × X), ¬ Z.Small (· ∈ R) →
+        SmallOn b #I {x | b x < τ ∧ OnSupport a {i | (i,x) ∈ R} (b x)} τ := by
+  obtain ⟨Z,_,τ,hu,_,hc,_,_,_,_,hR⟩ :=
+    spectralPairIdeal.obstruction hr hp hb hf hn
+  exact ⟨Z,τ,hu,hc,fun R h => (hR R h).2⟩
+
+end SpectralPastingExample
+
+section SpectralBatchesExample
+open PCF PcfProject
+universe w
+variable {I D : Type w} {a : I → Cardinal.{w}} {κ μ : Cardinal.{w}}
+
+/-- All inner labels, arbitrary repetitions, and the given test list. -/
+example (hr : ∀ i, (a i).IsRegular) (hw : ℵ₁ ≤ κ)
+    (hi : #I ≤ κ) (ha : ∀ i, Order.succ κ < a i) (hd : #D ≤ κ)
+    (T : D → Set I) (b : Set I → Cardinal.{w}) (hb : ∀ l, Possible a (b l)) :
+    ∃ B : Set I → Set I, (∀ l, Generates a (b l) (B l)) ∧
+      ∀ d τ, (belowIdeal a τ).Small (· ∈ (T d)) →
+        (belowIdeal a τ).Small (· ∈ (spectralExpansion a b B (T d))) :=
+  spectral_tests_on_tail hr hw hi ha hd T b hb
+
+/-- Only the upper portion of the actual spectrum has a size bound. -/
+example (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i)
+    (hm : μ.IsSingular) (hcf : μ.ord.cof = ℵ₀) (hi : #I < μ)
+    (hs : ∀ ν < μ, HasSpectralSystem (fun i : {i // a i < ν} => a i.val))
+    (hc : #{τ // Possible a τ ∧ μ ≤ τ} ≤ Cardinal.lift.{w+1} μ) :
+    ∃ C, SpectralSystem a (fun x : {ν // Possible a ν} => x.val) C :=
+  HasSpectralSystem.of_singular_boundary hr hp hm hcf hi hs hc
+
+/-- Countable products: no global pseudopower hypothesis. -/
+example [Countable I] (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i)
+    (h : ∀ θ, FactorLimit a θ → θ.IsSingular → ℵ_ θ.ord = θ →
+      pseudopower θ < ℵ_ (θ.ord + (Order.succ ℵ₀).ord)) :
+    HasSpectralSystem a :=
+  spectral_of_local_short_jump hr hp h
+
+end SpectralBatchesExample
+
+section SpectralIncidenceExample
+open PCF PcfProject
+universe w
+variable {I X : Type w} {a : I → Cardinal.{w}} {b : X → Cardinal.{w}}
+
+/-- The local bound is on an auxiliary family, not on the size of the
+spectrum or on the nested family returned by the theorem. -/
+example (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i)
+    (G : X → Set I) (gen : ∀ x, Generates a (b x) (G x))
+    (all : ∀ ν, Possible a ν → ν ∈ range b)
+    (sparse : ∀ i, #{x // i ∈ G x} < a i) :
+    ∃ C, SpectralSystem a (fun x : {ν // Possible a ν} => x.val) C :=
+  LightIncidence.system sparse hr hp all gen
+
+/-- Test the cut at each singular limit separately, including limits
+of uncountable cofinality. -/
+example (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i)
+    (bound : ∀ μ, FactorLimit a μ →
+      ppGammaStrict μ (Order.succ #I) ℵ₀ < ℵ_ (μ.ord + (Order.succ μ).ord)) :
+    ∃ C, SpectralSystem a (fun x : {ν // Possible a ν} => x.val) C := by
+  change HasSpectralSystem a
+  by_contra h
+  obtain ⟨μ,hl,_,_,_,jump⟩ := spectral_trace_jump hr hp h
+  exact (bound μ hl).not_ge jump
+
+/-- Only excessive load outside a test is charged. The test table
+and the generator table can be unrelated. -/
+example (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i)
+    (sep : SeparatedRanks b) (inj : Function.Injective b)
+    (all : ∀ ν, Possible a ν → ν ∈ range b)
+    (G W : X → Set I) (g : ∀ x, Generates a (b x) (G x))
+    (w : ∀ x, Generates a (b x) (W x))
+    (ok : ∀ x, (belowIdeal a (Order.succ (b x))).Small (· ∈ (spectralExcess a b G (W x)))) :
+    ∃ C, SpectralSystem a (fun x : {ν // Possible a ν} => x.val) C :=
+  sep.system_of_excess hr hp inj all g w ok
+
+/-- The tests may ignore different labels. Each label is ignored on
+only finitely many tests, apart from the common light book. -/
+example (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i)
+    (sep : ∀ θ, θ.IsRegular → ∃ ρ < θ, ∀ ν, Possible a ν → ν < θ → ν ≤ ρ)
+    (Λ : Set Cardinal.{w}) (book : LightBook a Λ)
+    (D : Cardinal.{w} → Set Cardinal.{w}) (finite : FiniteCredits D)
+    (pay : ∀ ν, Possible a ν → AffordableTest a (Λ ∪ D ν) ν) :
+    ∃ C, SpectralSystem a (fun x : {ν // Possible a ν} => x.val) C :=
+  book.system_of_credits hr hp sep D finite pay
+
+/-- No progressivity on the second product is assumed. -/
+example (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i)
+    (hi : ℵ₀ ≤ #I) (hb : ∀ x, Possible a (b x))
+    {ν : Cardinal.{w}} (hn : Possible a ν) (D : Set X)
+    (hit : ∀ T, Generates a ν T → ∃ x ∈ D, OnSupport a T (b x)) :
+    SmallOn b #I D ν :=
+  (smallOn_iff_meets_generators hr hp hi hb hn D).mpr hit
+
+/-- This compares actual ranks on each restriction, not merely
+the rows at indices which occur as raw factors. -/
+example (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i)
+    (width : ∀ μ, WideTrace a μ → #{ν // FirstAtom a μ ν} ≤ lift.{w+1} μ)
+    (barrier : ∀ μ, WideTrace a μ → ∀ χ ∈ FixedFrontier a, μ < χ →
+      (∀ ρ < χ, ∃ ν, FirstAtom a μ ν ∧ ρ < ν ∧ ν < χ) →
+      #{ν // FirstTrace a μ ν} ≤ lift.{w+1} χ) :
+    ∃ C, SpectralSystem a (fun x : {ν // Possible a ν} => x.val) C :=
+  spectral_of_atom_frontiers hr hp width barrier
+
+/-- No finite-frontier, rank-separation or second-product size
+assumption is made in the necessary condition. -/
+example (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i)
+    (bad : ¬HasSpectralSystem a) :
+    ∃ μ, WideTrace a μ ∧ (lift.{w+1} μ < #{ν // FirstAtom a μ ν} ∨ JointTraceJump a μ) :=
+  spectral_joint_jump hr hp (fun h => bad h.2)
+
+/-- The incidence count is on least isolation levels, not on all
+labels at or above a given cardinal. -/
+example (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i)
+    (sep : RankBound {ν | Possible a ν})
+    (width : ∀ μ ∈ FixedFrontier a, #{ν // RemoteLevel a μ ν} ≤ lift.{w+1} μ) :
+    ∃ C, SpectralSystem a (fun x : {ν // Possible a ν} => x.val) C :=
+  spectral_of_remote_levels hr hp sep width
+
+/-- The smaller closed base δ may vary with ξ; it represents the
+whole first cohort at μ with the same completeness cf δ. -/
+example (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i)
+    (bad : ¬HasSpectralSystem a) :
+    ∃ μ, FactorLimit a μ ∧ μ.IsSingular ∧ ℵ_ μ.ord = μ ∧
+      lift.{w+1} μ < #{ν // FirstTrace a μ ν} ∧
+      ∀ ξ < μ, ∃ δ, ξ < δ ∧ TraceCore a μ δ ∧ ℵ_ δ.ord = δ ∧
+        ℵ_ (μ.ord + (Order.succ μ).ord) ≤
+          ppGammaStrict δ (Order.succ δ.ord.cof) δ.ord.cof :=
+  spectral_core_jump hr hp bad
+
+/-- This separate sufficient criterion assumes no global rank bound. -/
+example (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i)
+    (small : ∀ μ, FactorLimit a μ → ℵ_ μ.ord = μ →
+      ∃ ξ < μ, ∀ δ, ξ < δ → δ ≤ μ → δ.IsSingular → ℵ_ δ.ord = δ →
+        #I < δ → δ.ord.cof ≤ #I → EventuallyGammaClosed δ (Order.succ #I) ℵ₀ →
+          ppGammaStrict δ (Order.succ δ.ord.cof) δ.ord.cof <
+            ℵ_ (μ.ord + (Order.succ μ).ord)) :
+    ∃ C, SpectralSystem a (fun x : {ν // Possible a ν} => x.val) C :=
+  spectral_of_closed_cores hr hp small
+
+/-- Count first origins, not the number of possible axes realizing a rank. -/
+example {μ ν : Cardinal.{w}} (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i)
+    (sep : RankBound {θ | Possible a θ}) :
+    DemandLevel a μ ν ↔ FirstFrechetOrigin a μ ν :=
+  demandLevel_iff_first_origin hr hp sep
+
+/-- Only the countable-cofinality frontiers below the countable power
+require a separate width hypothesis. -/
+example (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i)
+    (sep : RankBound {θ | Possible a θ})
+    (width : ∀ μ ∈ FixedFrontier a, μ.ord.cof = ℵ₀ → μ < #I ^ ℵ₀ →
+      #{ν // FirstFrechetOrigin a μ ν} ≤ lift.{w+1} μ) :
+    ∃ C, SpectralSystem a (fun x : {ν // Possible a ν} => x.val) C :=
+  spectral_of_first_origins hr hp sep width
+
+/-- If there are no such frontiers, no first-origin counts are needed. -/
+example (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i)
+    (sep : RankBound {θ | Possible a θ})
+    (bound : ∀ μ ∈ FixedFrontier a, μ.ord.cof = ℵ₀ → #I ^ ℵ₀ ≤ μ) :
+    ∃ C, SpectralSystem a (fun x : {ν // Possible a ν} => x.val) C :=
+  spectral_of_countable_power hr hp sep bound
+
+end SpectralIncidenceExample
+
 section CoveringHullsExample
 open PCF Cardinal Set
 universe w
@@ -5837,6 +6300,278 @@ example (h : ShelahStrong.{u}) {Y : Type u} {κ : Cardinal.{u}}
     CoverBound Y κ κ 2 (Order.succ #Y) :=
   h.ssh_single_block hκ hY
 end InfinitaryCombinatorics.PCF
+
+namespace InfinitaryCombinatorics
+section TerminalRowUsage
+open PCF PcfProject Set Cardinal
+universe w
+
+variable {δ μ τ : Cardinal.{w}} {k : Point δ → Cardinal.{w}}
+  {C D : Set (Point δ)} {i : Point δ} {U : PcfProject.Ideal (Point δ)}
+  {a n : ℕ}
+
+example (v : FullRowsOn k U i a τ) (hn : a ≤ n) :
+    ∃ ν ≤ τ, HasTrueCofinality (frame (pairedRow k (fun _ => n)) U) (length ν) ∧
+      finStep (omegaStep (k i)) (n + 1) ≤ ν :=
+  v.2.2 n hn
+
+example (hf : FiniteRowClub k μ)
+    (hm : μ.IsSingular) (hd : δ.IsRegular) (hu : ℵ₀ < δ)
+    (hk : ∀ i, δ < k i) (hb : ∀ i, k i < μ)
+    (hg : StrictMono k) (hc : ContinuousBelow k)
+    (he : ∀ ξ < μ, ∃ i, ξ < k i)
+    (hw : ∀ i, pseudopower (omegaStep (k i)) = Order.succ (omegaStep (k i)))
+    (hbad : ¬ OmegaOneClub k μ) (hC : PcfProject.Stationary C) :
+    ∃ b, PcfProject.Stationary {t ∈ StrictLimitPoints C |
+      ∃ V, CutLaw C t V ∧ ∃ ρ, FullRowsOn k V t b ρ} :=
+  hf.stationary_full_rows hm hd hu hk hb hg hc he hw hbad hC
+
+example (hf : FiniteRowClub k μ)
+    (hm : μ.IsSingular) (hd : δ.IsRegular) (hu : ℵ₀ < δ)
+    (hk : ∀ i, δ < k i) (hb : ∀ i, k i < μ)
+    (hg : StrictMono k) (hc : ContinuousBelow k)
+    (he : ∀ ξ < μ, ∃ i, ξ < k i)
+    (hw : ∀ i, pseudopower (omegaStep (k i)) = Order.succ (omegaStep (k i)))
+    (hC : PcfProject.Stationary C) (hD : IsClub D)
+    (hshort : ∀ i ∈ D, i ∈ StrictLimitPoints C → ∀ V, CutLaw C i V →
+      ∀ b : ℕ, ∃ m ≥ b, ∃ ν,
+        HasTrueCofinality (frame (pairedRow k (fun _ => m)) V) (length ν) ∧
+          ν < finStep (omegaStep (k i)) (m + 1)) : OmegaOneClub k μ :=
+  hf.omega_of_recurrent_short_rows hm hd hu hk hb hg hc he hw hC hD hshort
+
+end TerminalRowUsage
+end InfinitaryCombinatorics
+
+namespace InfinitaryCombinatorics
+section HighContactUsage
+open PCF PcfProject Set Cardinal
+universe w
+
+variable {δ μ : Cardinal.{w}} {k : Point δ → Cardinal.{w}}
+  {C S T : Set (Point δ)} {G : Cardinal.{w} → Set (Point δ × ℕ)}
+  {d a : ℕ}
+
+example (p : TracePlateau k μ G S d) (h : CutRowData k μ G C)
+    (hc : IsClub C) (hd : δ.IsRegular) (hf : FiniteRowClub k μ)
+    (he : ∀ ξ < μ, ∃ i, ξ < k i) (hbad : ¬ OmegaOneClub k μ) :
+    ∃ b ≥ d, PcfProject.Stationary {i | Order.cof (Iio i) = ℵ₀ ∧
+      ∃ U, CutLaw S i U ∧ ∃ τ, FullRowsOn k U i b τ} :=
+  p.countable_full_rows h hc hd hf he hbad
+
+example (v : ClubReservoir S (HighContact k S a)) (ht : T ⊆ S)
+    (hs : PcfProject.Stationary T) :
+    PcfProject.Stationary {i | ∃ U, U ∈ HighContact k S a i ∧ U.Eventually (· ∈ T)} :=
+  v.full T ht hs
+
+example (hf : FiniteRowClub k μ)
+    (hm : μ.IsSingular) (hd : δ.IsRegular) (hu : ℵ₀ < δ)
+    (hk : ∀ i, δ < k i) (hb : ∀ i, k i < μ)
+    (hg : StrictMono k) (hc : ContinuousBelow k)
+    (he : ∀ ξ < μ, ∃ i, ξ < k i)
+    (hw : ∀ i, pseudopower (omegaStep (k i)) = Order.succ (omegaStep (k i)))
+    (hbad : ¬ OmegaOneClub k μ) (hS : PcfProject.Stationary S) :
+    ∃ D E B c b, E ⊆ S ∧ CutRowData k μ B D ∧ TracePlateau k μ B E c ∧
+      c ≤ b ∧ ClubReservoir E (HighContact k E b) :=
+  hf.reservoir hm hd hu hk hb hg hc he hw hbad hS
+
+end HighContactUsage
+end InfinitaryCombinatorics
+
+namespace InfinitaryCombinatorics
+section SharedCutUsage
+open PCF PcfProject Set Cardinal
+universe w
+
+variable {δ μ : Cardinal.{w}} {k : Point δ → Cardinal.{w}}
+  {E H T Y : Set (Point δ)} {i : Point δ} {a R : ℕ}
+
+example (h : SharedCutFamily k E H a) (ht : T ⊆ H) (hne : T.Nonempty) (hc : T.Countable) :
+    ∃ X ⊆ E, X.Countable ∧ T ⊆ StrictLimitPoints X ∧
+      ∀ j ∈ T, ∀ U, CutLaw X j U → ∃ τ, FullRowsOn k U j a τ :=
+  h T ht hne hc
+
+example (h : OmitsFirstBlock k Y i R) (U : PcfProject.Ideal (Point δ))
+    (hu : CutLaw Y i U) (m r : ℕ) (hr : R ≤ r) :
+    ¬ HasTrueCofinality (frame (horizontalRow k (m+1)) U) (length (finStep (k i) (r+1))) :=
+  h U hu m r hr
+
+example (hf : FiniteRowClub k μ)
+    (hm : μ.IsSingular) (hd : δ.IsRegular) (hu : ℵ₀ < δ)
+    (hk : ∀ i, δ < k i) (hb : ∀ i, k i < μ)
+    (hg : StrictMono k) (hc : ContinuousBelow k)
+    (he : ∀ ξ < μ, ∃ i, ξ < k i)
+    (hw : ∀ i, pseudopower (omegaStep (k i)) = Order.succ (omegaStep (k i)))
+    (hbad : ¬ OmegaOneClub k μ) :
+    ∃ C E G, CutRowData k μ G C ∧ PcfProject.Stationary E ∧
+      (∀ i ∈ E, (k i).IsSingular ∧ Order.cof (Iio i) = ℵ₀) ∧
+      (∃ a H R, PcfProject.Stationary H ∧ SharedCutFamily k E H a ∧
+         PcfProject.Stationary {i ∈ H ∩ StrictLimitPoints H |
+           Order.cof (Iio i) = ℵ₀ ∧ SharedHighLeaves k G E H i a R}) ∧
+      (∃ a R, PcfProject.Stationary {i ∈ StrictLimitPoints E |
+        Order.cof (Iio i) = ℵ₀ ∧ SharedOuterLeaves k G E i a R}) :=
+  hf.stationary_double_alternatives hm hd hu hk hb hg hc he hw hbad
+
+end SharedCutUsage
+end InfinitaryCombinatorics
+
+namespace InfinitaryCombinatorics
+section ColumnGapUsage
+open PCF PcfProject Set Cardinal
+universe w
+
+variable {δ μ τ : Cardinal.{w}} {k p q : Point δ → Cardinal.{w}}
+  {C E T D S H : Set (Point δ)} {d b : ℕ} {G : Cardinal.{w} → Set (Point δ × ℕ)}
+
+example (hf : FiniteRowClub k μ)
+    (hm : μ.IsSingular) (hd : δ.IsRegular) (hu : ℵ₀ < δ)
+    (hk : ∀ i, δ < k i) (hb : ∀ i, k i < μ)
+    (hg : StrictMono k) (hc : ContinuousBelow k)
+    (he : ∀ ξ < μ, ∃ i, ξ < k i)
+    (hw : ∀ i, pseudopower (omegaStep (k i)) = Order.succ (omegaStep (k i)))
+    (hS : PcfProject.Stationary S) (hD : IsClub D)
+    (hcov : ∀ i ∈ D, Order.cof (Iio i) = ℵ₀ → i ∈ StrictLimitPoints S →
+      ∀ a, 0 < a → PanelCover k S i a) :
+    OmegaOneClub k μ :=
+  hf.omega_of_panel_cover hm hd hu hk hb hg hc he hw hS hD hcov
+
+example (hf : FiniteRowClub k μ)
+    (hm : μ.IsSingular) (hd : δ.IsRegular) (hu : ℵ₀ < δ)
+    (hk : ∀ i, δ < k i) (hb : ∀ i, k i < μ)
+    (hg : StrictMono k) (hc : ContinuousBelow k)
+    (he : ∀ ξ < μ, ∃ i, ξ < k i)
+    (hw : ∀ i, pseudopower (omegaStep (k i)) = Order.succ (omegaStep (k i)))
+    (hbad : ¬ OmegaOneClub k μ) :
+    CutSelfReturn (allLateCuts k) hd hu ∨
+      ∃ C G E T D d b p q, CutRowData k μ G C ∧ TerminalColumnPair k μ G E T D d b p q :=
+  hf.pair_alternatives hm hd hu hk hb hg hc he hw hbad
+
+example (z : TerminalColumnPair k μ G E T D d b p q)
+    (h : CutRowData k μ G C) (hd : δ.IsRegular) (he : ∀ ξ < μ, ∃ i, ξ < k i)
+    (hs : S ⊆ E) (hS : PcfProject.Stationary S)
+    (ht : H ⊆ T) (hH : PcfProject.Stationary H) (N : ℕ) :
+    ∃ A ⊆ S ∩ D, ∃ B ⊆ H ∩ D, PcfProject.Stationary A ∧ PcfProject.Stationary B ∧
+      ∃ a ≥ N, 0 < a ∧ d ≤ a ∧ b ≤ a ∧
+        ColumnGap k G A T D a p ∧ ColumnGap k G B E D a q ∧
+        MenuApart k A T a b μ ∧ MenuApart k B E a d μ ∧ MenuApart k A B a a μ :=
+  z.strong h hd he hs hS ht hH N
+
+example (z : TerminalColumnPair k μ G E T D d b p q)
+    (h : CutRowData k μ G C) (he : ∀ ξ < μ, ∃ i, ξ < k i) (hl : τ < μ)
+    (ht : OnSupport p D τ) : ¬ OnSupport q D τ :=
+  z.disjoint h he hl ht
+
+end ColumnGapUsage
+end InfinitaryCombinatorics
+
+namespace InfinitaryCombinatorics
+section ReversalUsage
+open PCF PcfProject Set Cardinal
+universe w
+
+variable {δ μ : Cardinal.{w}} {k : Point δ → Cardinal.{w}}
+
+example (hf : FiniteRowClub k μ)
+    (hm : μ.IsSingular) (hd : δ.IsRegular) (hu : ℵ₀ < δ)
+    (hk : ∀ i, δ < k i) (hb : ∀ i, k i < μ)
+    (hg : StrictMono k) (hc : ContinuousBelow k)
+    (he : ∀ ξ < μ, ∃ i, ξ < k i)
+    (hw : ∀ i, pseudopower (omegaStep (k i)) = Order.succ (omegaStep (k i)))
+    (hbad : ¬ OmegaOneClub k μ) :
+    CutSelfReturn (allLateCuts k) hd hu ∨
+      ∃ C E G d T D a W s, CutRowData k μ G C ∧ TracePlateau k μ G E d ∧
+        ReversalSystem k μ E T D a W s :=
+  hf.reversal_alternatives hm hd hu hk hb hg hc he hw hbad
+
+example (hf : FiniteRowClub k μ)
+    (hm : μ.IsSingular) (hd : δ.IsRegular) (hu : ℵ₀ < δ)
+    (hk : ∀ i, δ < k i) (hb : ∀ i, k i < μ)
+    (hg : StrictMono k) (hc : ContinuousBelow k)
+    (he : ∀ ξ < μ, ∃ i, ξ < k i)
+    (hw : ∀ i, pseudopower (omegaStep (k i)) = Order.succ (omegaStep (k i)))
+    (hbad : ¬ OmegaOneClub k μ) :
+    CutSelfReturn (allLateCuts k) hd hu ∨
+      ∃ E T, PcfProject.Stationary E ∧ PcfProject.Stationary T ∧
+        ∀ S ⊆ T, PcfProject.Stationary S → PcfProject.Stationary (ForkSites k E S) :=
+  hf.fork_alternatives hm hd hu hk hb hg hc he hw hbad
+
+end ReversalUsage
+end InfinitaryCombinatorics
+
+namespace InfinitaryCombinatorics.PCF
+section OwnerMenuUsage
+open PcfProject Set Cardinal
+universe w
+
+variable {δ μ τ : Cardinal.{w}} {k : Point δ → Cardinal.{w}}
+  {C E T X Y Z V : Set (Point δ)} {J : PcfProject.Ideal (Point δ)}
+  {G : Cardinal.{w} → Set (Point δ × ℕ)} {a R N : ℕ}
+  {i : Point δ} {e : ℕ → Point δ} {x : Point δ → ℕ → Point δ}
+  {q : Point δ → Point δ} {b c : ℕ → Cardinal.{w}}
+  {L : ℕ → Point δ → Cardinal.{w}} {z : ℕ × ℕ → Prop}
+  {r : ℕ → ℕ} {h t u : Point δ → ℕ} {g : ℕ → Point δ → Ordinal.{w}}
+  {d : ℕ → ProfileRequest k e x L c a R} {M : Set ℕ}
+  {η : ℕ → Point δ → Cardinal.{w}}
+  {F : Cardinal.{w} → Set ((Point δ × ℕ) ⊕ (Point δ × ℕ))}
+
+example (w : SharedCutWitness k G E T X Y i a R e x q L b c z)
+    (h : CutRowData k μ G C) (hi : Order.IsSuccLimit i)
+    (d : ℕ → ProfileRequest k e x L c a R) :
+    ∃ g, (∀ m, (d m).Hit i q (g m)) ∧
+      FloorProfiles k i (((Ideal.finiteSet ℕ).pushforward e).fubini (innerCutLaw x))
+        (fun m => (d m).rank) g ∧
+      ∃ Z u, ProfileRectangle k i Y Z e x q u (fun m => (d m).rank) g :=
+  w.profile_rectangle h hi d
+
+example (w : OwnerBands i d g η Z q h u)
+    (hw : SharedCutWitness k G E T X Y i a R e x q L b c z)
+    (v : ProfileRectangle k i Y Z e x q h (fun m => (d m).rank) g)
+    (hj : J.IsProper) (he : ((Ideal.finiteSet ℕ).pushforward e).Le J)
+    (ht : J.Eventually fun j => t j ≤ u j) :
+    HasTrueCofinality (frame (fun j => η (t j) j) J) (length τ) ↔
+      FloorReading (k i) J (fun j => (d (t j)).rank) τ :=
+  w.read hw v hj he ht
+
+example (w : SharedCutWitness k G E T X Y i a R e x q L b c z)
+    (h₀ : CutRowData k μ G C) (hi : Order.IsSuccLimit i)
+    (d : ℕ → ProfileRequest k e x L c a R) :
+    ∃ g Z H η u V t F N, (∀ m, (d m).Hit i q (g m)) ∧
+      ProfileRectangle k i Y Z e x q H (fun m => (d m).rank) g ∧
+      OwnerBands i d g η Z q H u ∧
+      WholeMenu k i a g (fun m => (d m).rank) e x q Y Z u V t F N :=
+  w.whole_menu h₀ hi d
+
+example (w : WholeMenu k i a g r e x q Y Z u V t F N) (M : Set ℕ) (hχ : k i < τ) :
+    OnSupport (menuData k g) (menuSupport (menuPacket V q t) M) τ ↔
+      (∃ m ∈ M, τ = finStep (k i) (r m+1)) ∨
+      (τ = Order.succ (omegaStep (k i)) ∧ ∀ n, ∃ m ∈ M, n < r m) :=
+  w.profiles M hχ
+
+example (w : WholeMenu k i a g r e x q Y Z u V t F N)
+    (hχ : k i < τ) (ht : OnSupport (menuData k g) (menuSupport (menuPacket V q t) M) τ) :
+    ¬OnSupport (menuData k g) (menuOriginals V q t a) τ :=
+  w.global_disjoint hχ ht
+
+end OwnerMenuUsage
+end InfinitaryCombinatorics.PCF
+
+namespace InfinitaryCombinatorics
+open Cardinal Set PCF
+section PartitionEscapeExample
+universe u v
+variable {I : Type u} {J : Type v} {a : I → Cardinal.{u}} {μ : Cardinal.{u}}
+
+/-- At the singular limit only the true cofinalities of witnesses
+escaping the whole partition need a bound. -/
+example (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i)
+    (p : I → J) (hm : μ.IsSingular) (hbelow : ∀ i, a i < μ)
+    (hcut : ∀ ξ < μ, ∃ F : Finset J, ∀ i, a i ≤ ξ → p i ∈ F)
+    (hs : ∀ j, HasSpectralSystem (fun i : {i // p i = j} => a i.val))
+    (hpp : ppGammaStrict μ (Order.succ #I) ℵ₀ ≤ Order.succ μ) :
+    ∃ B, SpectralSystem a (fun x : {ν // Possible a ν} => x.val) B :=
+  HasSpectralSystem.of_local_tail_pp hr hp p hm hbelow hcut hs hpp
+
+end PartitionEscapeExample
+end InfinitaryCombinatorics
 
 namespace InfinitaryCombinatorics.Forcing
 open Cardinal

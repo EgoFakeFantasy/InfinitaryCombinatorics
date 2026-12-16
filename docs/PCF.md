@@ -1516,6 +1516,55 @@ cof([μ]^{≤θ}, ⊆)≤L。这里不将逐个小支撑的谱界误充为全体
 
 [好点、反射和弱平方](SquareCichon.md) 说明同一乘积上的尺度比较、club 和驻集两种结论、双基数反射的量词，以及坏点如何阻碍弱平方。这部分独立于精确上界的幂集间隙。
 
+## Sh:805 定理 2.7：同一个尾超滤子上的晚行
+
+[Gitik–Schindler–Shelah，定理 2.7](https://shelah.logic.at/files/199386/805.pdf#page=10) 的这部分工具区分“各行各有见证”和“所有晚行共用见证”。沿用原假设，记 Ωᵢ = κᵢ^(+ω)。`horizontalRow k 0` 是 Ωᵢ⁺ 构成的终行，`pairedRow k (fun _ => n)` 是第 n+1 个后继组成的正有限行。
+
+- `Sh805.RowLaws` 的 `CutLaw C i U` 要求同一 U 集中在 C ∩ i，并包含 i 下的每个尾段。`Sh805.TerminalJumps` 将终行上跳定位到驻集多个切点。
+- `Sh805.RowAnchors` 把各正有限行的生成元测试传到同一个较早站点。`Sh805.LateRows` 的 `FiniteRowClub.stationary_full_rows` 证明：若终行的 club 结论失败，则给定任意驻集 C，存在统一的 a；对驻集多个 C 的极限点 i，存在一个 `CutLaw C i U`。同一 U 的终行真共尾度 τ 大于 Ωᵢ^(+ω)，且对每个 n ≥ a，第 n+1 行的真共尾度 ν 都满足 Ωᵢ^(+(n+1)) ≤ ν ≤ τ。U 和 τ 可依赖 i，ν 也可依赖 n。
+- `FiniteRowClub.omega_of_recurrent_short_rows` 给出充分条件：若某驻集 C 和某 club D 上，对 C 在 D 中的每个极限点、每个这样的 U，有任意晚的有限行严格低于相应下界，则得到终行结论。**这里没有无条件排除上述共同上跳。**
+
+### 可数共尾切点与驻集子迹
+
+`Sh805.CountableRows` 把上述必要障碍下推到可数共尾切点。反射时取局部 club 与共尾条带的极限点相交，不假设一列驻集的交仍驻。这里的 `TracePlateau.countable_full_rows` 保留了同一个切点上所有晚行共用的尾超滤子，但不要求它就是较高切点的原超滤子。
+
+`Sh805.Reservoirs` 的 `FiniteRowClub.reservoir` 给出更强的重用方式：若终行结论失败，则每个给定驻集 S 都包含一个驻子集 E，存在**同一**阈值 a，使对任意驻子集 T ⊆ E，驻集多个可数共尾切点 i 上有一个 `HighContact k E a i` 中的真尾律 U，且 T 在 U 中为大。不同 T 所得的驻集、U、上跳值均可不同。该结论未排除上跳。
+
+### 共同切点和压平后的尾律
+
+`Sh805.CommonCuts` 的 `SharedCutFamily k E H a` 对每个非空可数 T ⊆ H 选**一个**可数 X ⊆ E，使 T ⊆ acc(X)，且对每个 i ∈ T 和 X 在 i 处的每个尾律 U，均有某个 τ 满足 `FullRowsOn k U i a τ`。这不要求一个 X 对所有 T 同时有效，也未固定一个跨切点、跨超滤子的 τ。
+
+`Sh805.TrimmedLeaves` 中 `OmitsFirstBlock k Y i R` 的量词是：每个 Y 在 i 处的尾律、每个正有限行 m+1、每个 r ≥ R，都不读到 κᵢ 的第 r+1 个后继。这里 Y 是按实际测试选出的子集，不是整个早先的 X。
+
+`FiniteRowClub.stationary_double_alternatives` 在原终行结论失败下给出两项驻集结论，共用 E 及其生成元系统，但**不**把两项的驻集、梯、阈值或共尾度认作同一对象。第二项保留所指定的外律及 Fubini 组合，不声称任意尾律都能分解。
+
+### 有限窗与两列的真实谱分离
+
+`FiniteRowClub.omega_of_panel_cover` 是有额外前提的充分条件。它要求存在驻源 S 和 club D，使 D 中每个共尾度为 ω 的 S 极限点 i，对每个正起点 a，都有一段有限窗 [a,b] 和对应上帽；S 在 i 下的某个尾段中，每个站点至少有一行落入该帽，所选行可随站点变化。这里没有从原假设推出这样的覆盖。
+
+`FiniteRowClub.pair_alternatives` 证明，原终行结论若失败，则或者 `CutSelfReturn` 成立，或者存在 `TerminalColumnPair`。前者比较实际切点律的推前与其内层和，并不假定任意给定超滤子都是不动点。
+
+在后一分支，`TerminalColumnPair.strong` 允许在两侧各指定一个驻子迹及任意下界 N；进一步缩取两侧驻子迹后，可以取同一阈值 a ≥ N，得到对应的混合谱间隙与 `MenuApart`。这里的菜单包括终行和阈值后的所有正有限行，分离只断言 μ **以下**互不重叠。`TerminalColumnPair.disjoint` 还排除了共同 club 上两个实际列谱在 μ 以下的交点。这些分离结论本身不排除该分支。
+
+### 固定地址与同律反序
+
+在 `Sh805.AddressTables` 中，先固定每站的真实内律和所有行的实际读数地址，再对这张表取闭包 club。`DelayedReading` 比较同一尾律下原行的直接读数与沿实际地址推迟后的读数；组合律仅指所给定的 Fubini 和。
+
+`FiniteRowClub.fork_alternatives` 在终行结论失败下给出两种可能：实际切点律的边缘自返，或存在驻集 E、T，使每个驻子迹 S ⊆ T 都在驻集多个切点带有 `OriginalFork`。后一情形中，每个见证内部共用同一 U 和同一发散高度，且三个站点按 U 几乎处处严格递增；左右移动行都读到终值，中央行读数严格高于双 ω 阈值。逐点大小关系不是这些真共尾度的单调性证明，故这里没有排除该情形。
+
+### 共同切点的低剖面与整支撑真谱
+
+`Sh805.ProfileRectangles` 沿用 `SharedCutWitness` 的同一外梯、内梯与所属站映射。每个 `ProfileRequest` 给出晚行、晚秩、内外及扁平三个尺度和允许的切点 club。各请求可独立给定，秩可重复。`SharedCutWitness.profile_rectangle` 选出实际命中点及低剖面，并统一一个随所属站增长的预算。
+
+`SharedCutWitness.owner_spectra` 在此基础上同时选出所属站的实际读数。对延拓外梯律的真理想 J，若选择器 t 在 J 几乎处处不超过所属站预算 u，`OwnerBands.read` 才把所选读数之积的真共尾度等价到同一 J 上的 `FloorReading`；没有把任意律当成 Fubini 和。
+
+`SharedCutWitness.whole_menu` 在切点已确定后给出共同载体、保留叶及预算。对任意请求子集 M，在 κᵢ 以上，`WholeMenu.profiles` 将对应低剖面并的谱精确写成各请求的 `finStep (k i) (r m + 1)`，外加当且仅当 M 中的秩无界才出现的 Θᵢ。`WholeMenu.global_disjoint` 说明这些值都不在所保留原行菜单的谱中。这里比较的是预算内整支撑，不限见证的尾律；并非所有原行或未裁剪终行的谱分离，亦不排除 Sh:805 定理 2.7 的余下分支。
+
+### 有限行的谱障碍与全谱生成元
+
+- `Sh805.OmegaSquareClub` 的 `FiniteRowClub.stationary_square_of_failure` 从末行 club 结论失败提取驻集上的实际谱障碍；它使用原列的有限行假设和各站的伪幂条件。`Sh805.TowerNonreflection` 的 `RecurrentPrefixTower.missed_reflection` 只在给定前缀塔与未命中条件下给出局部 club 结论。这里没有推出 Sh:805 定理 2.7 的无条件末行结论。
+- `SpectralHull` 中的 `spectralExpansion` 用于刻画全谱生成元的传递条件。对于进展正则列，若分划的各纤维已各自给出全谱系统，且逃逸谱值只有有限多个，`HasSpectralSystem.of_finite_escape` 给出整列的全谱系统；`demandLevel_iff_first_origin` 在相应的秩界下以首个 Fréchet 来源辨认需求层。`spectral_of_first_origins` 保留秩界，并在共尾度可数、低于指标集可数次幂的固定点边界要求首来源数量界。它不无条件消除这一数量假设。
+
 ## 来源
 
 Exact 的树码大小估计、Trichotomy 的有向性论证和 Transfer 中的共尾序嵌入论证改编自上述固定版本的 CanonicalProduct、PcfGeneratorConstruction 和 PcfNoHoles。此处递归值、闭坐标、剖面、谱表示和理想归纳均使用本库的固定指标接口。
