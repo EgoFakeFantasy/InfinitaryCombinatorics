@@ -57,6 +57,7 @@ import ChainResult
 import HechlerContinuum
 import StemValues
 import StemDifference
+import WidthMaps
 import Lean
 
 open InfinitaryCombinatorics.CountableSupport
@@ -572,6 +573,20 @@ open InfinitaryCombinatorics.CountableSupport
 #print axioms Stem.two_ways
 #print axioms Stem.ed_difference
 #print axioms Stem.anti_difference
+
+#print axioms InternalRelation.Reduces.dual
+#print axioms InternalRelation.Maps.image
+#print axioms InternalRelation.Reduces.upper
+#print axioms InternalRelation.Reduces.below
+#print axioms InternalRelation.equivalent
+#print axioms WidthCoding.test_row
+#print axioms WidthCoding.encode
+#print axioms WidthCoding.project_real
+#print axioms WidthCoding.agreement
+#print axioms WidthCoding.enumeration
+#print axioms WidthCoding.spread_agreement
+#print axioms WidthCoding.to_functions
+#print axioms WidthCoding.of_functions
 
 set_option maxHeartbeats 0 in
 open Lean Elab Command in

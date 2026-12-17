@@ -648,3 +648,21 @@ eventually different from each. The thresholds may vary by member.
 其余槽为单点的狭道编码旧函数。`StemDifference` 对小于最终共尾性的每个族
 同时给出两个函数，一个与每个成员无穷多次相等，另一个与每个成员最终不同，
 起点允许依成员而变。
+
+### Galois–Tukey maps inside ZFC / ZFC 模型内部的 Galois–Tukey 映射
+
+`InternalTukey` handles internal function graphs, image size, duality and
+minimum transfer. `WidthRows → WidthTests → WidthRead` sends a slalom
+to one Baire test. Each code in slot i is assigned a separate coordinate
+of its finite word. The address of this coordinate is strictly above i,
+so eventual difference from the test gives eventual avoidance of the
+slalom. `WidthSupport` uses YesMetaZFC's increasing enumeration of the
+positive slots to build the converse when the support is infinite.
+`WidthMaps` obtains both maps by internal choice on the full spaces.
+
+`InternalTukey` 处理模型内部的函数图、像集大小、对偶与最小值搬运。
+`WidthRows → WidthTests → WidthRead` 将一条狭道送到一个贝尔空间测试函数。
+第 i 槽中每个有限列编码各分配一个坐标，该坐标的地址严格大于 i，因而与
+测试函数最终不同就能推出最终避开狭道。`WidthSupport` 在正宽度支撑无限
+时调用 YesMetaZFC 的递增枚举做反向构造。`WidthMaps` 在整个内部空间上
+用选择公理同时取得映射。

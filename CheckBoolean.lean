@@ -245,3 +245,24 @@ example : Consistent differenceTheory := anti_difference_concrete
 #print axioms InfinitaryCombinatorics.Forcing.Boolean.ed_difference_concrete
 #print axioms InfinitaryCombinatorics.Forcing.Boolean.anti_difference_concrete
 end
+
+section
+open Forcing.Boolean YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project
+
+example : Derives ZFC antiClassification := derives_antiClassification
+example : Derives ZFC buildEDWidths := derives_buildEDWidths
+example : Derives ZFC buildAntiWidths := derives_buildAntiWidths
+example : Consistent antiTheory := ed_widths_concrete
+example : Consistent antiTheory := anti_widths_concrete
+
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.Iteration.anti_to_diff
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.Iteration.diff_to_anti
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.Iteration.anti_iff
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.derives_antiClassification
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.Iteration.anti_identity
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.Iteration.anti_successor
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.derives_buildEDWidths
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.derives_buildAntiWidths
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.ed_widths_concrete
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.anti_widths_concrete
+end
