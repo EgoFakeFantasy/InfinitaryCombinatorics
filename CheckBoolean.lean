@@ -170,3 +170,19 @@ example : Consistent (YesMetaZFC.SetTheory.Theory.insert longBD ZFC) :=
 #print axioms InfinitaryCombinatorics.Forcing.Boolean.derives_buildLaver
 #print axioms InfinitaryCombinatorics.Forcing.Boolean.laver_concrete
 end
+
+section
+open Forcing.Boolean YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project
+
+example : Derives ZFC buildSacks := derives_buildSacks
+example : Derives ZFC buildSilver := derives_buildSilver
+example : Consistent (YesMetaZFC.SetTheory.Theory.insert perfectTwo ZFC) := sacks_concrete.1
+example : Consistent (YesMetaZFC.SetTheory.Theory.insert strictDC ZFC) := sacks_concrete.2
+example : Consistent (YesMetaZFC.SetTheory.Theory.insert perfectTwo ZFC) := silver_concrete.1
+example : Consistent (YesMetaZFC.SetTheory.Theory.insert strictDC ZFC) := silver_concrete.2
+
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.derives_buildSacks
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.derives_buildSilver
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.sacks_concrete
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.silver_concrete
+end
