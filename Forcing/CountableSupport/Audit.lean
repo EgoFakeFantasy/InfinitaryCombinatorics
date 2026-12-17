@@ -67,6 +67,7 @@ import WeakValue
 import PromiseValues
 import BlockModels
 import MadBlockModels
+import CategoryModels
 import Lean
 
 open InfinitaryCombinatorics.CountableSupport
@@ -755,6 +756,28 @@ open InfinitaryCombinatorics.CountableSupport
 #print axioms AntiLocalization.derives_mad_iteration
 #print axioms Stem.ed_tight
 #print axioms Stem.anti_tight
+
+#print axioms Definable.Result.jointly
+#print axioms Definable.split_joint
+#print axioms Definable.align_base
+#print axioms BaireCategory.restrict_code
+#print axioms BaireCategory.meager_iff
+#print axioms BaireCategory.pad
+#print axioms BaireCategory.code_family
+#print axioms BaireCategory.reflect_dense
+#print axioms BaireCategory.fusion
+#print axioms BaireCategory.comeager
+#print axioms BaireCategory.proper
+#print axioms BaireCategory.avoided
+#print axioms BaireCategory.one_meager
+#print axioms BaireCategory.singletons
+#print axioms BaireCategory.non_of_avoid
+#print axioms BaireCategory.lift_row
+#print axioms BaireCategory.adds_cohen
+#print axioms BaireCategory.no_cover
+#print axioms BaireCategory.category_model
+#print axioms BaireCategory.ed_category
+#print axioms BaireCategory.anti_category
 
 set_option maxHeartbeats 0 in
 open Lean Elab Command in

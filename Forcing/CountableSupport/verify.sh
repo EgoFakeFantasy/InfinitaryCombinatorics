@@ -140,7 +140,10 @@ for module in SupportBound NamedStep RealTrace Reading CountableSupport CohenChe
     BlockModels \
     MadBlockTest MadBlockRows MadBlockSeed MadBlockChoice MadBlockHistory \
     MadBlockGround MadBlockImage MadBlockCode MadBlockLimit MadBlockCone \
-    MadBlockLinked MadBlockIteration MadBlockFamilies MadBlockSentence MadBlockModels; do
+    MadBlockLinked MadBlockIteration MadBlockFamilies MadBlockSentence MadBlockModels \
+    JointResults CategoryCodes CategoryWords CategoryFamily CategoryFusion \
+    CategoryBaire CategoryMinima CategoryProjection CategoryCohen CategoryLimit \
+    CategoryModels; do
   lean -o "$out/$module.olean" "$module.lean"
 done
 lean Audit.lean

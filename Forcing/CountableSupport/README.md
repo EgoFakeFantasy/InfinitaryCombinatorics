@@ -820,3 +820,25 @@ In each extension 𝔭 = 𝔥 = 𝔟 = ℵ₁ < 𝔡 = 𝔯 = 𝔲 = 𝔦 = 𝔠
 一个条件，使每个有限名单与截点的端点判定在其下稠密，再逐块使用
 Fréchet-linked 性。不可数共尾极限读取有限块编码，可数共尾极限复用分裂族
 的判定表分解。对象层定理给出同一族在每一阶段的保持及两个终模型的精确取值。
+
+### Category on Baire space / 贝尔空间的第一纲理想
+
+* `BaireCategory.meager_iff` (namespace `BaireCategory`) identifies the
+  dense-open code with coverage by an internal sequence of nowhere dense
+  sets. `CategoryWords`, `CategoryFusion` and `CategoryBaire` prove the
+  Baire category theorem using indexed choice and the union of the words.
+* `CategoryMinima` takes minima over actual families of subsets of ω^ω.
+  `BaireCategory.code_family` selects all their codes internally.
+* `CategoryProjection` → `CategoryCohen` → `CategoryLimit`. Colour each
+  generic digit using an old function with infinite fibres. Lift arbitrary
+  extensions of the coloured stem and meet each old dense row. Read all
+  codes of a small family in one prefix to get the covering lower bound.
+* `CategoryModels` uses eventual difference for the uniformity lower bound
+  and obtains cov(ℳ) = non(ℳ) = 𝔠 = ℵ₂ for both ED and anti-localization.
+  `JointResults` conjoins statements for the same history and generic.
+
+这里用有限词的柱集刻画无处稠密，证明稠密开集编码与内部可数无处稠密覆盖
+等价，并通过带指标选择证明贝尔纲定理。取最小值时量化的是实际的第一纲集族。
+对一个小族同时选择编码，在同一个前缀中读取，再把下一步泛型的每位投影到
+具有无限纤维的颜色，即可避开整个族。最终不同实数给出另一方向的下界。
+两个模型在同一泛型下都满足 cov(ℳ) = non(ℳ) = 𝔠 = ℵ₂。
