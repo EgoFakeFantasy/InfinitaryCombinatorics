@@ -338,3 +338,19 @@ example : Consistent separatedTheory := anti_separated_concrete
 #print axioms InfinitaryCombinatorics.Forcing.Boolean.ed_separated_concrete
 #print axioms InfinitaryCombinatorics.Forcing.Boolean.anti_separated_concrete
 end
+
+section
+open Forcing.Boolean YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project
+
+example : Derives ZFC buildEDSplit := derives_buildEDSplit
+example : Derives ZFC buildAntiSplit := derives_buildAntiSplit
+example : Consistent stemSplitTheory := ed_split_concrete
+example : Consistent stemSplitTheory := anti_split_concrete
+
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.Iteration.stem_split_read
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.Iteration.stem_split_model
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.derives_buildEDSplit
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.derives_buildAntiSplit
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.ed_split_concrete
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.anti_split_concrete
+end

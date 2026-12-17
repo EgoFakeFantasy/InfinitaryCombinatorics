@@ -65,6 +65,7 @@ import FiniteLocalValues
 import FrechetPreservation
 import WeakValue
 import PromiseValues
+import BlockModels
 import Lean
 
 open InfinitaryCombinatorics.CountableSupport
@@ -684,6 +685,40 @@ open InfinitaryCombinatorics.CountableSupport
 #print axioms AntiLocalization.derives_weak_iteration
 #print axioms Stem.ed_separated
 #print axioms Stem.anti_separated
+
+#print axioms CheckedLaw.derives
+#print axioms CheckedLaw.preserves
+#print axioms CheckedLaw.iteration
+#print axioms CheckedLaw.of_sigma
+#print axioms BlockSplitting.endpoints
+#print axioms BlockSplitting.countable_cover
+#print axioms BlockSplitting.cutter_misses
+#print axioms BlockSplitting.task
+#print axioms BlockSplitting.thin_range
+#print axioms BlockSplitting.family
+#print axioms BlockSplitting.tail_test
+#print axioms BlockSplitting.exceptions
+#print axioms BlockSplitting.omega_split
+#print axioms BlockSplitting.piece
+#print axioms BlockSplitting.trapped
+#print axioms BlockSplitting.preserve
+#print axioms BlockSplitting.from_endpoints
+#print axioms BlockSplitting.high
+#print axioms BlockSplitting.parts
+#print axioms BlockSplitting.reflect_test
+#print axioms BlockSplitting.row_bound
+#print axioms BlockSplitting.countable_by_rows
+#print axioms BlockSplitting.low
+#print axioms BlockSplitting.step
+#print axioms BlockSplitting.iteration
+#print axioms BlockSplitting.derives
+#print axioms BlockSplitting.preserves
+#print axioms BlockSplitting.least
+#print axioms BlockSplitting.one
+#print axioms EventuallyDifferent.derives_block_iteration
+#print axioms AntiLocalization.derives_block_iteration
+#print axioms Stem.ed_split
+#print axioms Stem.anti_split
 
 set_option maxHeartbeats 0 in
 open Lean Elab Command in

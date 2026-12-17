@@ -650,3 +650,16 @@ theorems give consistency of `separatedTheory`, including `antiTheory`.
 𝔟 的上界来自地模型的全部函数。下界对终扩张中任意可数族成立，
 再由 𝔭 ≤ 𝔥 ≤ 𝔟 得到另两个小值。最终语句同时包含原有的大值和全部
 无限支撑宽度的反局部化计算。
+
+### Splitting and simultaneous splitting / 分裂与同时分裂
+
+`ConcreteBlockSplitting` derives `buildEDSplit` and `buildAntiSplit`.
+Both constructions witness `Consistent stemSplitTheory` with
+𝔭 = 𝔥 = 𝔟 = 𝔰 = 𝔰ω = ℵ₁ < 𝔡 = 𝔯 = 𝔲 = 𝔦 = 𝔠 = ℵ₂.
+The same extension realizes the earlier eventual-difference and
+anti-localization minima. One old family splits every new countable
+sequence of infinite sets, with the splitter allowed to depend on the sequence.
+
+`ConcreteBlockSplitting` 把 𝔰 与 𝔰ω 的精确取值接入 ED 和反局部化的
+有限支撑迭代。在同一个扩张中保留原有的最终不同与反局部化取值。
+对扩张中每一列无限集，都有同一个地模型成员同时分裂整列，分裂者可以随列改变。

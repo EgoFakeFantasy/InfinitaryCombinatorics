@@ -86,7 +86,11 @@ roots = ["SupportBound", "NamedStep", "RealTrace", "Reading", "CountableSupport"
   "WeakValue",
   "PromiseFilter", "PromiseRanks", "PromiseTrace", "PromiseED", "PromiseAnti",
   "PromiseSide", "PromiseMeet", "PromiseLinked", "PromiseCover", "PromiseSentence",
-  "PromiseValues"]
+  "PromiseValues",
+  "CheckedLaw", "CheckedFinite", "BlockTests", "BlockCutters", "BlockGround",
+  "BlockRows", "BlockName", "BlockPreservation", "BlockPrefix", "BlockTrace",
+  "BlockRowBound", "BlockLimit", "BlockIteration", "BlockSentence", "BlockValue",
+  "BlockModels"]
 
 [[require]]
 name = "YesMetaZFC"
