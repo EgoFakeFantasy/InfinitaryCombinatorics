@@ -183,3 +183,51 @@ with internal ordinals.
 `SmallFamilies` 利用最大值原理为每个索引选择原像名称，对混合索引也得到覆盖。
 `Splitting` 将两个界应用于任意内部族。`RandomGap` 用随机乘积把闭句赋顶，
 再由宿主中的布尔可靠性导出 `Consistent (Theory.insert splitGap ZFC)`。
+
+## Internal minima / 模型内部的最小基数
+
+```text
+Reading → Naturals → Graphs → Baire → Domination → BaireValues
+Reading → SmallFamilies → Splitting → Reaping
+Ordinals + Graphs → Enumeration
+Enumeration + Reaping + BaireValues → Minima → Cardinals
+Cardinals → Products, Noncollapse, RealCover
+Noncollapse → StemModels
+RealCover → SingleStep
+RealCover + Noncollapse → LongValues
+```
+
+For a Boolean estimate at κ the four theorems `Point.bound_at`,
+`Point.dom_at`, `Point.split_at` and `Point.reaping_at` compute an
+internal minimum at the checked initial ordinal of κ. An upper family
+has an internal injection into this ordinal. Every family injecting into
+any smaller internal ordinal fails the defining property. These two
+facts also prove initiality. `Point.all_smaller` handles mixed ordinals.
+`Point.function_eq` handles arbitrary functions in the quotient.
+
+四条最小值定理在同一布尔代数上消费原来的上下界。上界用内部枚举和最小原像，
+下界用内部单射的小族覆盖，并通过布尔量词遍历所有较小序数。
+`Point.first_uncountable` 和 `Point.first_of_no_enum` 辨认内部 ℵ₁。
+连续统的上界可由名字总数或局部覆盖得到，下界来自收割数或不塌缩定理。
+
+| Entry / 入口 | Internal conclusion / 内部结论 | Host inputs / 宿主前提 |
+| --- | --- | --- |
+| `random_exact` | 𝔰 = ℵ₁ < 𝔯 = 𝔠, 𝔟, 𝔡 < 𝔠 | Random product on 2^𝔠 coordinates / 随机乘积 |
+| `cohen_exact` | 𝔟 = 𝔰 = ℵ₁ < 𝔡 = 𝔯 = 𝔠 | Cohen product on 2^ℵ₁ coordinates / Cohen 乘积 |
+| `hechler_exact` | ℵ₁ < 𝔟 = 𝔡 = 𝔯 = 𝔠 | Finite support, length (𝔠)⁺ / 有限支撑 |
+| `ed_exact` | ℵ₁ < 𝔡 = 𝔯 = 𝔠 | Same length / 同一长度 |
+| `ed_exact.2` | 𝔟 = ℵ₁ < 𝔡 = 𝔯 = 𝔠 | Ground 𝔟 = ℵ₁ / 地模型假设 |
+| `single_step_consistent` | 𝔟 = 𝔡 = 𝔰 = 𝔯 = 𝔠 = ℵ₁ | Ground CH / 地模型 CH |
+| `long_consistent` | ℵ₁ < 𝔟 = 𝔡 = 𝔠 | LongLimit, proper small stages, ground CH, regular length above ℵ₁ of full cofinality, nontrivial algebra, Laver or localization steps |
+
+Each consistency theorem uses Project `Consistent (Theory.insert s ZFC)`
+in the host. The random closed sentence quantifies the two minima. The
+stronger semantic theorem `Point.random_read` specifies them separately
+as the checked ground bounding and dominating numbers. No CH assumption
+is used for the random product.
+
+`single_step` 在地模型 CH 下分别证明 Miller、Mathias、Laver、Sacks、
+Random、Cohen、Hechler、ED 和满足增长条件的 Localization 的闭句赋顶。
+`long_laver` 与 `long_localizer` 使用给定长极限与逐步嵌入。它们还需要地模型
+CH、各阶段 proper 且大小至多为地模型连续统、正则长度大于 ℵ₁ 且共尾性等于长度。
+这两个定理本身不构造极限。各行的一致性指宿主中关于对象理论的语法一致性。
