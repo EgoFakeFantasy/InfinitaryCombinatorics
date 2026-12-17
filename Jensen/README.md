@@ -4,7 +4,7 @@
 
 ## 中文
 
-独立项目固定 [YesMetaZFC 7b7a99e](https://github.com/lanxinge/YesMetaZFC/tree/7b7a99ed15fc877936e71d97396066f94c7c4fea) 和 Lean 4.36.0。与 Suslin 和 CountableSupport 共用同一上游版本。
+独立项目固定 [YesMetaZFC cce4b97](https://github.com/lanxinge/YesMetaZFC/tree/cce4b9748698ad67a1250d1e823a7f2bcf89574d) 和 Lean 4.36.0。与 Suslin 和 CountableSupport 共用同一上游版本。
 
 ### 结果
 
@@ -17,7 +17,7 @@
 | `diamond_derives` | `Derives ZFL diamondSentence`，其中 ZFL 为 ZF 加 V=L |
 | `diamond_in_L_derives` | `Derives ZF diamondInL`，其中 `diamondInL` 由上游的 `l_rel_m` 对完整闭句相对化得到 |
 
-两条推导使用原库 [ProjectCompleteness](https://github.com/lanxinge/YesMetaZFC/blob/7b7a99ed15fc877936e71d97396066f94c7c4fea/YesMetaZFC/Model/SetTheory/ProjectCompleteness.lean) 将任意结构上的结论送回 Hilbert 推导核。模型证明对任意 universe 成立，调用完备性时实例化在 0。相对化使用 `l_rel_sat_l`，其中原子部分由传递性保证。没有引入外部标准自然数、真实良基性或可传递模型假设。
+两条推导使用原库 [ProjectCompleteness](https://github.com/lanxinge/YesMetaZFC/blob/cce4b9748698ad67a1250d1e823a7f2bcf89574d/YesMetaZFC/Model/SetTheory/ProjectCompleteness.lean) 将任意结构上的结论送回 Hilbert 推导核。模型证明对任意 universe 成立，调用完备性时实例化在 0。相对化使用 `l_rel_sat_l`，其中原子部分由传递性保证。没有引入外部标准自然数、真实良基性或可传递模型假设。
 
 ### 阅读顺序
 
@@ -74,7 +74,7 @@ transition_derives 与 transition_in_L_derives 在 ZF 中分别证明转移图�
 
 **Jensen condensation, diamond and thinning square sequences**
 
-This project uses Lean 4.36.0 and [YesMetaZFC 7b7a99e](https://github.com/lanxinge/YesMetaZFC/tree/7b7a99ed15fc877936e71d97396066f94c7c4fea). Suslin and CountableSupport share this pin.
+This project uses Lean 4.36.0 and [YesMetaZFC cce4b97](https://github.com/lanxinge/YesMetaZFC/tree/cce4b9748698ad67a1250d1e823a7f2bcf89574d). Suslin and CountableSupport share this pin.
 
 [Jensen](Jensen.lean) expresses diamond in the membership language. The model supplies ω, its Hartogs number κ, the power set of κ and a set function D on κ. For every internal subset x of κ and club c, some δ in c satisfies D(δ) = x ∩ δ. Clubs are strictly unbounded and closed at nonzero limit points. The semantic bridges are `diamond_sat` and `diamondSeq_sat`.
 

@@ -40,7 +40,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: lanxinge/YesMetaZFC
-          ref: 7b7a99ed15fc877936e71d97396066f94c7c4fea
+          ref: cce4b9748698ad67a1250d1e823a7f2bcf89574d
           path: Principles/Suslin/.lake/packages/YesMetaZFC
           persist-credentials: false
       - uses: leanprover/lean-action@50fcf42d2e460296f1a34b402e990d1b24f8b596

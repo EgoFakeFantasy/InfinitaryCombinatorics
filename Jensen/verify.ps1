@@ -4,7 +4,7 @@ $icPreviousLeanPath = $env:LEAN_PATH
 if ($YesMetaPath) { $YesMetaPath = (Resolve-Path -LiteralPath $YesMetaPath).Path }
 Push-Location -LiteralPath $PSScriptRoot
 try {
-  $icPin = '7b7a99ed15fc877936e71d97396066f94c7c4fea'
+  $icPin = 'cce4b9748698ad67a1250d1e823a7f2bcf89574d'
   if ($YesMetaPath) {
     $icRoot = (Resolve-Path -LiteralPath $YesMetaPath).Path
     if ((git -C $icRoot rev-parse HEAD) -ne $icPin) { throw 'Unexpected YesMetaZFC revision' }
