@@ -709,3 +709,23 @@ The four category characteristics are all ℵ₂ in the same model as
 
 `ConcreteHechlerCategory` 利用词干到 Cohen 力迫的投影与第一纲理想的
 恒等式，在上述 Hechler 扩张中同时得到四个第一纲不变量均为 ℵ₂。
+
+### Localization and category / 局部化与第一纲理想
+
+`derives_localAdd` proves in ZFC that every internal width h has a
+localization bounding number at most add(ℳ) and at most the domination
+number for eventual difference. `derives_buildLocalCategory` applies
+this argument to the ω₂-stage finite-support localization iteration
+over CH. `localization_category_concrete` retains `allLocalTheory`
+and adds the following simultaneous values.
+
+* add(ℳ) = cov(ℳ) = non(ℳ) = cof(ℳ) = 𝔠 = ℵ₂.
+* Both eventual difference numbers are ℵ₂, as are both
+  anti-localization numbers for every width with infinite positive support.
+
+`derives_localAdd` 在 ZFC 中证明任意内部宽度的局部化无界数存在，
+并且不超过第一纲理想的加性和最终不同关系的支配数。
+`derives_buildLocalCategory` 处理 CH 下长度为 ω₂ 的有限支撑局部化迭代。
+`localization_category_concrete` 保留原有局部化谱系，在同一模型中得到
+第一纲理想的四个指标、最终不同关系的两个指标，以及所有正支撑无限的
+宽度对应的两个反局部化指标均为 ℵ₂。

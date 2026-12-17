@@ -39,12 +39,11 @@ theorem non_iff (I : kpair_convention_l.Interpretation M) :
   rintro ⟨card,⟨X,size,big⟩,low⟩
   exact ⟨card,⟨X,size,(hit X).mpr big⟩,fun i hi A small h => low i hi A small ((hit A).mp h)⟩
 
-theoremₛ bounded_meager (hw : M.IsOmega w) (space : Fseq_space_d pairs w w S)
+theoremₛ avoids_of_bound (hw : M.IsOmega w)
     (fg : M.IsSetFunctionFromTo pairs g w w) (bound : ∀ f, M.mem f X → LeStar M w f g) :
-    Meager_d M w S X := by
+    EventuallyDifferent.Avoids_d pairs w X := by
   obtain_dep ⟨h,fh,up⟩ := later_point Z (Stem.infinite_omega hw)
   obtain_dep ⟨d,fd,law⟩ := ZF.exists_compositionFunction zf pairs fg fh
-  apply avoided Z hw space
   refine ⟨d,fd,fun f hf => ?_⟩
   obtain_dep ⟨n,hn,le⟩ := bound f hf
   refine ⟨n,hn,fun i hi ni a y ia iy eq => ?_⟩
@@ -54,6 +53,11 @@ theoremₛ bounded_meager (hw : M.IsOmega w) (space : Fseq_space_d pairs w w S)
   rcases le i hi ni a x ia ix with eq | ax
   · exact KP.mem_irrefl_d kp a (eq.symm ▸ lt)
   exact KP.mem_irrefl_d kp a (((hw.isOrdinal kp).mem (fd.output_mem_of_pairMember iy)).transitive x lt a ax)
+
+theoremₛ bounded_meager (hw : M.IsOmega w) (space : Fseq_space_d pairs w w S)
+    (fg : M.IsSetFunctionFromTo pairs g w w) (bound : ∀ f, M.mem f X → LeStar M w f g) :
+    Meager_d M w S X :=
+  avoided Z hw space (avoids_of_bound Z hw fg bound)
 
 section
 variable (M : Structure.{u})
