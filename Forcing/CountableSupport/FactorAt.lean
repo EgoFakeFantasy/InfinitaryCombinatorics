@@ -55,8 +55,8 @@ variable {φ : UnarySchema 2} {ρ : Env M 0} {ω δ F K : M.Domain}
 
 /-- Decode the iteration at a specified successor, identifying the
 actual names picked by the ground recursion. -/
-theorem decode_row (hw : M.IsOmega ω) (spec : Definable.Ordered.{u} φ)
-    (it : Row_iteration_d pairs true ω b (successor (Definable.nameSchema φ)) ρ δ F K)
+theorem decode_row_for {countable : Bool} (hw : M.IsOmega ω) (spec : Definable.Ordered.{u} φ)
+    (it : Row_iteration_d pairs countable ω b (successor (Definable.nameSchema φ)) ρ δ F K)
     (succ : M.SuccessorOf β α) (hb : Entry_d M α B F) (hr : Entry_d M α R K)
     (hc : Entry_d M β C F) (hs : Entry_d M β S K) :
     ∃ A T t, Row_next_d M α B R b A T t C S ∧
@@ -64,7 +64,7 @@ theorem decode_row (hw : M.IsOmega ω) (spec : Definable.Ordered.{u} φ)
       names (Definable.nameSchema φ) ρ B R b A T t := by
   have factor := Definable.ordered_factor Z φ spec ρ
   obtain_dep ⟨F', K', hf, hk, part, action⟩ :=
-    row_iteration_step_l zf hw (order_rule Z hw factor) it hc hs
+    row_iteration_step_l zf hw (order_rule_for Z countable hw factor) it hc hs
   have ord := part.1.conditions.1.mem succ.predecessor_mem
   rcases action with ⟨_, next⟩ | lim
   · rw [row_rule_env_cons_l ρ β F' K' b] at next
@@ -80,11 +80,20 @@ theorem decode_row (hw : M.IsOmega ω) (spec : Definable.Ordered.{u} φ)
     exact ⟨A, T, t, step, pre, raw⟩
   · exact (successor_not_union_l ord succ lim.sup).elim
 
+theorem decode_row (hw : M.IsOmega ω) (spec : Definable.Ordered.{u} φ)
+    (it : Row_iteration_d pairs true ω b (successor (Definable.nameSchema φ)) ρ δ F K)
+    (succ : M.SuccessorOf β α) (hb : Entry_d M α B F) (hr : Entry_d M α R K)
+    (hc : Entry_d M β C F) (hs : Entry_d M β S K) :
+    ∃ A T t, Row_next_d M α B R b A T t C S ∧
+      Forces_d M B R B (preord_m .newest (.bound 1)) (ord_env_l M A T) b ∧
+      names (Definable.nameSchema φ) ρ B R b A T t :=
+  decode_row_for Z hw spec it succ hb hr hc hs
+
 /-- Inside the final extension the image of the prefix forcing carries
 a filter meeting every dense set of the prefix. The formula is evaluated
 in that prefix, with its own power sets and its own natural numbers. -/
-theorem factor_at {γ} (hw : M.IsOmega ω) (spec : Definable.Ordered.{u} φ)
-    (it : Row_iteration_d pairs true ω b (successor (Definable.nameSchema φ)) ρ δ F K)
+theorem factor_at_for {countable : Bool} {γ} (hw : M.IsOmega ω) (spec : Definable.Ordered.{u} φ)
+    (it : Row_iteration_d pairs countable ω b (successor (Definable.nameSchema φ)) ρ δ F K)
     (succ : M.SuccessorOf β α) (le : M.MemberSubset β γ)
     (hb : Entry_d M α B F) (hr : Entry_d M α R K) (hc : Entry_d M β C F) (hs : Entry_d M β S K)
     (hd : Entry_d M γ D F) (hv : Entry_d M γ V K) (gen : Generic_d M D V D U)
@@ -92,7 +101,7 @@ theorem factor_at {γ} (hw : M.IsOmega ω) (spec : Definable.Ordered.{u} φ)
     ∃ η : Env (earlier) 3, Formula.satisfies η φ.code.erase ∧
       ∃ H, (later).MemberSubset H (j (η.bound 1)) ∧
         Generic_d (earlier) (η.bound 1) (η.bound 2) (η.bound 1) (fun q => j q ∈ H) := by
-  obtain_dep ⟨A, T, t, step, pre, raw⟩ := decode_row Z hw spec it succ hb hr hc hs
+  obtain_dep ⟨A, T, t, step, pre, raw⟩ := decode_row_for Z hw spec it succ hb hr hc hs
   obtain_dep ⟨nt, na, nu, _, _, _, _, _, force⟩ := (Definable.decode Z φ ρ B R b A T t).mp raw
   have O := (it.1.stages α B R hb hr).order
   have L := (it.1.stages β C S hc hs).order
@@ -110,5 +119,16 @@ theorem factor_at {γ} (hw : M.IsOmega ω) (spec : Definable.Ordered.{u} φ)
   have sat := (forcing_closed_truth_l zf O h.generic φ.code.erase φ.code.closed σ η vals).mp
     ⟨p, hp, force p hp.1 (h.generic.proper p hp).2⟩
   exact ⟨η, sat, lift_generic Z O L link step pre h g vq vj⟩
+
+theorem factor_at {γ} (hw : M.IsOmega ω) (spec : Definable.Ordered.{u} φ)
+    (it : Row_iteration_d pairs true ω b (successor (Definable.nameSchema φ)) ρ δ F K)
+    (succ : M.SuccessorOf β α) (le : M.MemberSubset β γ)
+    (hb : Entry_d M α B F) (hr : Entry_d M α R K) (hc : Entry_d M β C F) (hs : Entry_d M β S K)
+    (hd : Entry_d M γ D F) (hv : Entry_d M γ V K) (gen : Generic_d M D V D U)
+    {j} (h : PrefixMap Z B R D V U j) :
+    ∃ η : Env (earlier) 3, Formula.satisfies η φ.code.erase ∧
+      ∃ H, (later).MemberSubset H (j (η.bound 1)) ∧
+        Generic_d (earlier) (η.bound 1) (η.bound 2) (η.bound 1) (fun q => j q ∈ H) :=
+  factor_at_for Z hw spec it succ le hb hr hc hs hd hv gen h
 
 end InfinitaryCombinatorics.CountableSupport

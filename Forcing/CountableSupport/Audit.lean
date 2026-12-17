@@ -1,4 +1,4 @@
-import ClassicalModels
+import LocalizationSentence
 import CohenCheck
 import DefinableCohen
 import MillerProper
@@ -73,6 +73,12 @@ open InfinitaryCombinatorics.CountableSupport
 #print axioms Random.compatible
 #print axioms Random.derives_iteration
 #print axioms Random.long_extension
+#print axioms read_with_cover
+#print axioms bounds_of_dominating
+#print axioms Localization.slalom
+#print axioms Localization.exact_values
+#print axioms Values.derives_localizationBD
+#print axioms Values.localization_consistent
 #print axioms rules
 #print axioms read_reals
 #print axioms read_subsets

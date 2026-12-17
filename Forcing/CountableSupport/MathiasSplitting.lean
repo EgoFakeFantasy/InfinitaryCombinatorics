@@ -16,9 +16,9 @@ local_alias "earlier" => extension_l M zf B R B (fun p => M.mem p B ∧ U p)
 local_alias "later" => extension_l M zf D V D U
 
 /-- A coordinate above any strict prefix at a limit. -/
-theorem factor_after {φ : UnarySchema 2} {ρ : Env M 0}
+theorem factor_after_for {countable : Bool} {φ : UnarySchema 2} {ρ : Env M 0}
     (hw : M.IsOmega ω) (spec : Definable.Ordered.{u} φ)
-    (it : Row_iteration_d pairs true ω b (successor (Definable.nameSchema φ)) ρ δ F K)
+    (it : Row_iteration_d pairs countable ω b (successor (Definable.nameSchema φ)) ρ δ F K)
     (lim : M.IsLimitOrdinal γ) (ha : M.mem α γ)
     (hb : Entry_d M α B F) (hr : Entry_d M α R K)
     (hd : Entry_d M γ D F) (hv : Entry_d M γ V K) (gen : Generic_d M D V D U)
@@ -37,7 +37,19 @@ theorem factor_after {φ : UnarySchema 2} {ρ : Env M 0}
       · exact (KP.mem_irrefl_d kp ξ ((lim.1.mem hξ).transitive α aξ ξ lt)).elim
       · exact (KP.mem_irrefl_d kp ξ ((Z.1.eq_of_same_members ξ α eq).symm ▸ aξ)).elim
   obtain_dep ⟨C, S, hc, hs⟩ := prefix_rows Z it.1 hd hβ
-  exact factor_at Z hw spec it succ (lim.1.transitive.memberSubset hβ) hb hr hc hs hd hv gen h
+  exact factor_at_for Z hw spec it succ (lim.1.transitive.memberSubset hβ) hb hr hc hs hd hv gen h
+
+theorem factor_after {φ : UnarySchema 2} {ρ : Env M 0}
+    (hw : M.IsOmega ω) (spec : Definable.Ordered.{u} φ)
+    (it : Row_iteration_d pairs true ω b (successor (Definable.nameSchema φ)) ρ δ F K)
+    (lim : M.IsLimitOrdinal γ) (ha : M.mem α γ)
+    (hb : Entry_d M α B F) (hr : Entry_d M α R K)
+    (hd : Entry_d M γ D F) (hv : Entry_d M γ V K) (gen : Generic_d M D V D U)
+    {j} (h : PrefixMap Z B R D V U j) :
+    ∃ η : Env (earlier) 3, Formula.satisfies η φ.code.erase ∧
+      ∃ H, (later).MemberSubset H (j (η.bound 1)) ∧
+        Generic_d (earlier) (η.bound 1) (η.bound 2) (η.bound 1) (fun q => j q ∈ H) :=
+  factor_after_for Z hw spec it lim ha hb hr hd hv gen h
 
 theorem PrefixMap.same_omega {j} (h : PrefixMap Z B R D V U j)
     (L : Cond_order_d M D V D) (gen : Generic_d M D V D U)

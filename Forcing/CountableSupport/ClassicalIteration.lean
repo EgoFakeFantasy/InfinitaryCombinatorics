@@ -25,6 +25,19 @@ theorem extensionality : YesMetaZFC.SetTheory.Definitional.Project.Derives ZFC A
   simpa [Logic.FirstOrder.Formula.fromSentence, Renaming.emptyFree] using
     (Logic.FirstOrder.Derives.theory_axiom (free := []) (Γ := []) ax)
 
+/-- Only closed ground sentences are reflected. We do not transfer a
+generic filter or an extension along an elementary substructure. -/
+theorem derive_on_countable_grounds {s : Sentence}
+    (proof : ∀ N : Structure.{0}, N.Models ZFC → ∀ e : Nat → N.Domain, Function.Surjective e →
+      ∀ η : Env N 0, Formula.satisfies η s.formula) : Derives ZFC s := by
+  apply FirstOrderSemantics.complete_l extensionality
+  intro G z
+  rw [Structure.satisfiesSentence_iff]
+  intro f
+  obtain_dep ⟨N, _, theory, η, agree, enum, onto⟩ :=
+    FirstOrderSemantics.countable_env_l G z.1 (⟨Fin.elim0, f⟩ : Env G 0)
+  exact (agree s.formula s.freeClosed).mpr (proof N ((theory ZFC).mpr z) enum onto η)
+
 end Values
 
 namespace Definable
