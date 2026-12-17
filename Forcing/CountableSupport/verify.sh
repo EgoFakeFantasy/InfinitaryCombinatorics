@@ -99,7 +99,10 @@ for module in SupportBound NamedStep RealTrace Reading CountableSupport CohenChe
     BinaryFront BinaryClub BinaryRun BinaryFusion BinaryMaster \
     ProperHistory BinaryProper \
     PointwiseBounds BoundTable BoundReading FiniteCapture BoundFactor \
-    BoundPrefix; do
+    BoundPrefix \
+    BoundPrediction BoundQuotient BoundLive BoundOptions BoundAbsoluteness \
+    BoundSelectors BoundHull BoundDiagonal BoundPreparation BoundState \
+    BoundSerial BoundIteration BoundSentence; do
   lean -o "$out/$module.olean" "$module.lean"
 done
 lean Audit.lean

@@ -551,3 +551,33 @@ limits where countable supports are bounded.
 两种完美树力迫共用有限预稠密子集的取界证明，单步保持定理
 `Sacks.derives_bounding`、`Silver.derives_bounding` 都在 ZFC 推导核中成立。
 后继步复用 Miller 的两步同构，可数支撑有界的极限步在一个前缀读取整个函数图。
+
+### Countable-support bounding / 可数支撑有界性保持
+
+The object theorems [Sacks.derives_bounding_iteration and
+Silver.derives_bounding_iteration](BoundSentence.lean) quantify over every
+row, every condition, and every checked pointwise cofinal family.
+`Bounding.preserves` applies them to arbitrary ground structures.
+[Bounding.iteration](BoundIteration.lean) also works for a varying proper
+iteration given the corresponding successor transfers.
+
+1. [Quotient prediction](BoundQuotient.lean) uses
+   [internal dependent choice](BoundPrediction.lean).
+   [Live predictions](BoundLive.lean) cover every compatible prefix condition.
+2. [Continuations](BoundOptions.lean) preserve an arbitrarily long initial
+   segment. [Absoluteness](BoundAbsoluteness.lean) identifies exactly the
+   old data. [Two selectors](BoundSelectors.lean) give one tail bound for
+   all lengths, then a continuation at the chosen length.
+3. [Ground traces](BoundHull.lean) and [diagonalisation](BoundDiagonal.lean)
+   keep both choices below a fixed bound. [Hull preparation](BoundPreparation.lean)
+   supplies all the choices before the recursion starts.
+4. The [extra invariant](BoundState.lean) is definable. [Fusion](BoundSerial.lean)
+   applies the proper iteration lemma to obtain **one** condition controlling
+   all the coordinates at a limit of countable cofinality.
+
+[对象定理](BoundSentence.lean) 处理任意内部序数长度、任意阶段和条件，并保持任意旧的
+逐点共尾族。证明先在前缀扩张的商偏序中取预测函数，拉回后要求它应付每个相容的前缀条件。
+换到下一截点时先为所有可选长度取共同尾界，再选择足够大的长度和相应的延续。
+最大原理与地模型迹保证两次选择都能回到原来的可数子模型。
+由此把同一个地模型上界写入迭代不变量，并用 proper 迭代引理得到同时控制所有坐标的融合条件。
+最后通过推导可靠性把结果用于任意基模型，无需外部枚举、传递性或标准自然数。
