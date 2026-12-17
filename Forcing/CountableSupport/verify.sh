@@ -46,7 +46,7 @@ for module in SupportBound NamedStep RealTrace Reading CountableSupport CohenChe
     SplittingUpper MathiasExact MillerBranch MillerLower PrefixContinuum DenseCodes DensePrefixes \
     ReflectRow PrefixChain HartogsPreservation OmegaTwo Separative TwoSeparative RowSeparative \
     SmallBasis BasisUnion TraceMaster LimitBasis TwoBasis SuccessorBasis DensityInduction Density LongIterations \
-    LongModels ClassicalIteration TreeFactor LaverIteration BinaryIterations StemIteration \
+    LongModels ClassicalIteration TreeFactor LaverIteration BinaryIterations RandomIteration StemIteration \
     SlotOrders StemChain FiniteChain ChainSentence LocalizationRoom LocalizationFill \
     LocalizationMerge LocalizationChain ClassicalModels \
     ValueSentences Reaping MathiasReaping ReapingSentence CountableBounds SmallSentences \

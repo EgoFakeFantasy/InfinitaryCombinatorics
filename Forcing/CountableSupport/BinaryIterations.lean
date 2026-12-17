@@ -42,6 +42,19 @@ variable (I : kpair_convention_l.Interpretation M) in
 set_predicate Silver_d / silver_m (ω S p) in M using I :=
   ⟪∃ B, Perfect_d(ω,B,S,p) ∧ Uniform_d(ω,B,p)⟫
 
+theoremₛ unique_space {ω B B' S T} (twoB : Two_d M B) (twoB' : Two_d M B')
+    (space : Fseq_space_d pairs ω B S) (space' : Fseq_space_d pairs ω B' T) : T = S := by
+  obtain_dep ⟨o,i,empty,one,two⟩ := twoB
+  obtain_dep ⟨o',i',empty',one',two'⟩ := twoB'
+  have eo := Z.1.eq_of_same_members o' o (fun x =>
+    ⟨fun h => (empty' x h).elim, fun h => (empty x h).elim⟩)
+  subst o'
+  have ei := Z.1.eq_of_same_members i' i (fun x => (one' x).trans (one x).symm)
+  subst i'
+  have eb := Z.1.eq_of_same_members B' B (fun x => (two' x).trans (two x).symm)
+  subst B'
+  exact Z.1.eq_of_same_members _ _ (fun t => (space' t).trans (space t).symm)
+
 theoremₛ full {ω} (hw : M.IsOmega ω) :
     ∃ S, Silver_d pairs ω S S ∧ ∀ T, Sacks_d pairs ω T T → T = S := by
   obtain_dep ⟨o, empty, ho⟩ := hw.1.1
@@ -58,15 +71,8 @@ theoremₛ full {ω} (hw : M.IsOmega ω) :
     ⟨fun _ h => h, fun _ _ _ h _ => h⟩, ⟨o, root, empty⟩,
     fun t ht => ⟨t, ht, fun _ h => h, children t ht⟩⟩,
     fun _ _ _ _ t ht _ _ a ha _ => children t ht a ha⟩, ?_⟩
-  rintro T ⟨B', ⟨o', i', empty', one', two'⟩, space', _⟩
-  have eo := Z.1.eq_of_same_members o' o (fun x =>
-    ⟨fun h => (empty' x h).elim, fun h => (empty x h).elim⟩)
-  subst o'
-  have ei := Z.1.eq_of_same_members i' i (fun x => (one' x).trans (one x).symm)
-  subst i'
-  have eb := Z.1.eq_of_same_members B' B (fun x => (two' x).trans (two x).symm)
-  subst B'
-  exact Z.1.eq_of_same_members _ _ (fun t => (space' t).trans (space t).symm)
+  rintro T ⟨B',twoB',space',_⟩
+  exact unique_space Z ⟨o,i,empty,one,two⟩ twoB' space space'
 
 theoremₛ forget {ω S p} (h : Silver_d pairs ω S p) : Sacks_d pairs ω S p := by
   obtain ⟨B, perfect, _⟩ := h

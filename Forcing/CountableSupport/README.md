@@ -14,6 +14,7 @@ Start with [ClassicalModels](ClassicalModels.lean). Each `derives_iteration` is 
 | Factors · 因子 | Support · 支撑 | Additional conclusion · 额外结论 |
 | --- | --- | --- |
 | Cohen (Add(ω,ω)), Hechler, EventuallyDifferent, AntiLocalization, Localization | finite 有限 | ccc at every stage, all old infinite cardinals preserved, ω₁ and regular ω₂ identified by one check map. 逐阶段 ccc，保持所有旧无限基数，同一检查映射识别 ω₁ 与正则的 ω₂。 |
+| Random | finite 有限 | Positive binary trees, compatibility by intersection. 正测度二叉树，以交判断相容性。 |
 | Laver, Sacks, Silver | countable 可数 | History and extension only. 迭代历史及扩张。 |
 
 [ClassicalIteration](ClassicalIteration.lean) and [ChainSentence](ChainSentence.lean) connect canonical names to object sentences. [TreeFactor](TreeFactor.lean) handles [Laver](LaverIteration.lean) and [binary trees](BinaryIterations.lean). [StemIteration](StemIteration.lean) and [SlotOrders](SlotOrders.lean) specify finite promises and width h(i) = i. [StemChain](StemChain.lean) proves compatibility for equal stems under closure by unions. [FiniteChain](FiniteChain.lean) applies the upstream finite support theorem. These constructions alone give no new exact values for cardinal characteristics.
@@ -23,6 +24,10 @@ Start with [ClassicalModels](ClassicalModels.lean). Each `derives_iteration` is 
 For localization use `Localization.derives_chain_iteration` and `Localization.preserving_extension`. [Room](LocalizationRoom.lean) bounds the union of promises at the common length. [Fill](LocalizationFill.lean) uses the image of this union under evaluation at each new coordinate. [Merge](LocalizationMerge.lean) restores the reserve at a longer stem. [Chain](LocalizationChain.lean) counts finite slaloms inside the ground.
 
 定位力迫请用 `Localization.derives_chain_iteration` 和 `Localization.preserving_extension`。[容量估计](LocalizationRoom.lean) 控制两个承诺集之并的大小，[填槽](LocalizationFill.lean) 在每个新坐标取承诺函数的值域，[合并](LocalizationMerge.lean) 在更长初段恢复预留容量，[链条件](LocalizationChain.lean) 在地模型内部对有限 slalom 计数。
+
+[RandomIteration](RandomIteration.lean) uses trees with a single positive finite k satisfying 2ⁿ ≤ k · |T ∩ 2ⁿ| for every internal n. Inclusion orders the codes, and two trees are compatible exactly when their intersection has such a bound. The construction does not transfer ccc from an external measure algebra.
+
+[随机力迫](RandomIteration.lean) 取存在统一正有限数 k、对每个内部 n 满足 2ⁿ ≤ k · |T ∩ 2ⁿ| 的树。树按包含排序，交树满足同一形式的正下界恰好刻画相容性。此处尚未证明内部 ccc。
 
 ## Miller results · Miller 结果
 
