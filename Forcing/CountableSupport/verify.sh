@@ -103,7 +103,8 @@ for module in SupportBound NamedStep RealTrace Reading CountableSupport CohenChe
     BoundPrediction BoundQuotient BoundLive BoundOptions BoundAbsoluteness \
     BoundSelectors BoundHull BoundDiagonal BoundPreparation BoundState \
     BoundSerial BoundIteration BoundSentence \
-    BinaryReal FreshRows BinaryValues BinaryTerminal; do
+    BinaryReal FreshRows BinaryValues BinaryTerminal \
+    FiniteCharacter ChainResult HechlerContinuum; do
   lean -o "$out/$module.olean" "$module.lean"
 done
 lean Audit.lean

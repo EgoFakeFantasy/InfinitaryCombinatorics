@@ -15,12 +15,9 @@ namespace Iteration
 
 /-- Completeness uses small domains. Use a membership isomorphism to
 reuse the sentence readers at their original universe, on every assignment. -/
-theoremₛ read_small {a b c : Sentence}
-    (read : ∀ {N : Structure.{1}}, N.Models ZFC → ∀ η : Env N 0,
-      Formula.satisfies η a.formula →
-      Formula.satisfies η b.formula ∧ Formula.satisfies η c.formula)
-    {M : Structure.{0}} (z : M.Models ZFC) (η : Env M 0) (h : Formula.satisfies η a.formula) :
-    Formula.satisfies η b.formula := by
+theoremₛ lift_assignment {M : Structure.{0}} (z : M.Models ZFC) (η : Env M 0) :
+    ∃ (N : Structure.{1}) (ξ : Env N 0), N.Models ZFC ∧
+      ∀ s : Sentence, Formula.satisfies ξ s.formula ↔ Formula.satisfies η s.formula := by
   let N : Structure.{1} := ⟨ULift.{1} M.Domain, M.nonempty.map ULift.up,
     fun x y => M.mem x.down y.down⟩
   let down : N.Domain → M.Domain := ULift.down
@@ -43,6 +40,27 @@ theoremₛ read_small {a b c : Sentence}
   let ξ : Env N 0 := ⟨fun i => ULift.up (η.bound i),fun i => ULift.up (η.free i)⟩
   have equiv (s : Sentence) : Formula.satisfies ξ s.formula ↔ Formula.satisfies η s.formula :=
     formula_image_l (M := N) (N := M) down onto mem s.formula ξ
+  exact ⟨N,ξ,nz,equiv⟩
+
+/-- Use the common sentence language on arbitrary type-1 models
+to obtain a derivation in the original object theory. -/
+theoremₛ derive {s : Sentence}
+    (read : ∀ {N : Structure.{1}}, N.Models ZFC → ∀ η : Env N 0, Formula.satisfies η s.formula) :
+    Derives ZFC s := by
+  apply FirstOrderSemantics.complete_l extensionality
+  intro M z
+  rw [Structure.satisfiesSentence_iff]
+  intro f
+  obtain_dep ⟨N,ξ,nz,equiv⟩ := lift_assignment z ⟨Fin.elim0,f⟩
+  exact (equiv s).mp (read nz ξ)
+
+theoremₛ read_small {a b c : Sentence}
+    (read : ∀ {N : Structure.{1}}, N.Models ZFC → ∀ η : Env N 0,
+      Formula.satisfies η a.formula →
+      Formula.satisfies η b.formula ∧ Formula.satisfies η c.formula)
+    {M : Structure.{0}} (z : M.Models ZFC) (η : Env M 0) (h : Formula.satisfies η a.formula) :
+    Formula.satisfies η b.formula := by
+  obtain_dep ⟨N,ξ,nz,equiv⟩ := lift_assignment z η
   exact (equiv b).mp (read nz ξ ((equiv a).mpr h)).1
 
 end Iteration

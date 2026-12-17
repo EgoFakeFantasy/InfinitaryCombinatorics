@@ -68,7 +68,8 @@ roots = ["SupportBound", "NamedStep", "RealTrace", "Reading", "CountableSupport"
   "BoundPrediction", "BoundQuotient", "BoundLive", "BoundOptions", "BoundAbsoluteness",
   "BoundSelectors", "BoundHull", "BoundDiagonal", "BoundPreparation", "BoundState",
   "BoundSerial", "BoundIteration", "BoundSentence",
-  "BinaryReal", "FreshRows", "BinaryValues", "BinaryTerminal"]
+  "BinaryReal", "FreshRows", "BinaryValues", "BinaryTerminal",
+  "FiniteCharacter", "ChainResult", "HechlerContinuum"]
 
 [[require]]
 name = "YesMetaZFC"

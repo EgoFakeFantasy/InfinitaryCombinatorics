@@ -52,6 +52,9 @@ import BinaryProper
 import BoundPrefix
 import BoundSentence
 import BinaryTerminal
+import FiniteCharacter
+import ChainResult
+import HechlerContinuum
 import Lean
 
 open InfinitaryCombinatorics.CountableSupport
@@ -527,6 +530,19 @@ open InfinitaryCombinatorics.CountableSupport
 #print axioms BinaryTree.exact_values
 #print axioms BinaryTree.terminal_generic
 #print axioms BinaryTree.model
+
+#print axioms FiniteCharacter.capture
+#print axioms FiniteCharacter.maximal
+#print axioms Definable.Result.map
+#print axioms Definable.Result.model
+#print axioms Definable.Result.forces
+#print axioms Definable.derives_chain_result
+#print axioms Definable.derives_proper_result
+#print axioms Stem.size_bound
+#print axioms Stem.natural_sized
+#print axioms Hechler.realSized
+#print axioms EventuallyDifferent.realSized
+#print axioms Hechler.terminal_generic
 
 set_option maxHeartbeats 0 in
 open Lean Elab Command in
