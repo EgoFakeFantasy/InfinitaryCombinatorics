@@ -666,3 +666,21 @@ positive slots to build the converse when the support is infinite.
 测试函数最终不同就能推出最终避开狭道。`WidthSupport` 在正宽度支撑无限
 时调用 YesMetaZFC 的递增枚举做反向构造。`WidthMaps` 在整个内部空间上
 用选择公理同时取得映射。
+
+### Cofinalities and dense open sets / 共尾性与稠密开集
+
+`SplittingNumbers` and `EventualNumbers` identify the predicates used in the
+forcing calculations with the corresponding YesMetaZFC minima, including the
+different tail conventions. `DenseMinima` through `DenseRegular` use the
+non-density of the intersection of dense open sets of infinite subsets of ω
+ordered by almost inclusion. They give ω < 𝔭 ≤ 𝔥 ≤ cf(𝔰) and regularity of 𝔥.
+`DominatingCofinality` proves 𝔟 ≤ cf(𝔡) and transports Mildenberger's
+𝔰 ≤ cf(𝔡). `SparseRefinement` and `DenseBounding` use the same spaced
+endpoints as the splitting calculation to derive 𝔥 ≤ 𝔟.
+
+`SplittingNumbers` 和 `EventualNumbers` 把力迫计算中的极小值与
+YesMetaZFC 的定义对齐，处理两种尾部截断。对于按模有限包含排序的无限自然数集，
+`DenseMinima` 到 `DenseRegular` 用稠密开集的交不稠密定义 𝔥，
+证明 ω < 𝔭 ≤ 𝔥 ≤ cf(𝔰) 及 𝔥 的正则性。
+`DominatingCofinality` 证明 𝔟 ≤ cf(𝔡) 并接入 Mildenberger 的 𝔰 ≤ cf(𝔡)。
+`SparseRefinement` 和 `DenseBounding` 复用分裂数证明中的间隔端点得到 𝔥 ≤ 𝔟。

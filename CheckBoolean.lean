@@ -266,3 +266,28 @@ example : Consistent antiTheory := anti_widths_concrete
 #print axioms InfinitaryCombinatorics.Forcing.Boolean.ed_widths_concrete
 #print axioms InfinitaryCombinatorics.Forcing.Boolean.anti_widths_concrete
 end
+
+section
+open Forcing.Boolean YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project
+
+example : Derives ZFC cofinalityLaws := derives_cofinalityLaws
+example : Derives ZFC buildMillerDense := derives_buildMillerDense
+example : Derives ZFC buildSacksDense := derives_buildSacksDense
+example : Derives ZFC buildSilverDense := derives_buildSilverDense
+example : Consistent millerDenseTheory := miller_dense_concrete
+example : Consistent perfectDenseTheory := sacks_dense_concrete
+example : Consistent perfectDenseTheory := silver_dense_concrete
+
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.Iteration.read_bound
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.Iteration.read_dom
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.Iteration.read_split
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.Iteration.ph_of_bound
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.Iteration.ph_of_split
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.derives_cofinalityLaws
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.derives_buildMillerDense
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.derives_buildSacksDense
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.derives_buildSilverDense
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.miller_dense_concrete
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.sacks_dense_concrete
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.silver_dense_concrete
+end

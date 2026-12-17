@@ -74,7 +74,9 @@ roots = ["SupportBound", "NamedStep", "RealTrace", "Reading", "CountableSupport"
   "StemBounds", "AntiSize", "StemValues",
   "StemAgreement", "AntiPromise", "AntiDifferent", "StemDifference",
   "InternalTukey", "WidthRows", "WidthTests", "WidthRead", "WidthSupport",
-  "WidthMaps"]
+  "WidthMaps",
+  "SplittingNumbers", "DenseMinima", "DenseSpectrum", "DenseRegular", "EventualNumbers",
+  "DominatingCofinality", "SparseRefinement", "DenseBounding"]
 
 [[require]]
 name = "YesMetaZFC"

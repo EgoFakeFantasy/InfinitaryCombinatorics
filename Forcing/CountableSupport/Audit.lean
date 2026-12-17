@@ -58,6 +58,7 @@ import HechlerContinuum
 import StemValues
 import StemDifference
 import WidthMaps
+import DenseBounding
 import Lean
 
 open InfinitaryCombinatorics.CountableSupport
@@ -587,6 +588,25 @@ open InfinitaryCombinatorics.CountableSupport
 #print axioms WidthCoding.spread_agreement
 #print axioms WidthCoding.to_functions
 #print axioms WidthCoding.of_functions
+
+#print axioms Characteristics.split_number
+#print axioms Characteristics.ph_of_cf_s
+#print axioms Characteristics.centered_of_miss
+#print axioms Characteristics.existence
+#print axioms Characteristics.p_le_h
+#print axioms Characteristics.h_le_cf_s
+#print axioms Characteristics.h_regular
+#print axioms Characteristics.b_number
+#print axioms Characteristics.d_number
+#print axioms Characteristics.b_le_cf_d
+#print axioms Characteristics.s_le_cf_d
+#print axioms Characteristics.b_regular
+#print axioms Characteristics.regular_of_split_continuum
+#print axioms Characteristics.bd_existence
+#print axioms Characteristics.sparse_refinement
+#print axioms Characteristics.sparse_bound
+#print axioms Characteristics.dense_from_unbounded
+#print axioms Characteristics.h_le_b
 
 set_option maxHeartbeats 0 in
 open Lean Elab Command in

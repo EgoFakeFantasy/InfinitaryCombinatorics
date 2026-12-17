@@ -30,6 +30,10 @@ if [[ ! -f "$lib/YesMetaZFC/Model/Forcing/Iteration/Proper/Extension.olean" ||
       ! -f "$lib/YesMetaZFC/SetTheory/Card/PowerBound.olean" ||
       ! -f "$lib/YesMetaZFC/SetTheory/Card/CountableUnion.olean" ||
       ! -f "$lib/YesMetaZFC/SetTheory/Combinatorics/Splitting.olean" ||
+      ! -f "$lib/YesMetaZFC/SetTheory/Combinatorics/PseudointersectionNumber.olean" ||
+      ! -f "$lib/YesMetaZFC/SetTheory/Combinatorics/IntervalGrowth.olean" ||
+      ! -f "$lib/YesMetaZFC/SetTheory/Combinatorics/Mildenberger.olean" ||
+      ! -f "$lib/YesMetaZFC/SetTheory/Card/Cofinality/Existence.olean" ||
       ! -f "$lib/YesMetaZFC/SetTheory/Card/FiniteFiber.olean" ||
       ! -f "$lib/YesMetaZFC/SetTheory/Card/FiniteOrdinal.olean" ||
       ! -f "$lib/YesMetaZFC/Model/Forcing/Ground/CheckPool.olean" ||
@@ -111,7 +115,9 @@ for module in SupportBound NamedStep RealTrace Reading CountableSupport CohenChe
     StemBounds AntiSize StemValues \
     StemAgreement AntiPromise AntiDifferent StemDifference \
     InternalTukey WidthRows WidthTests WidthRead WidthSupport \
-    WidthMaps; do
+    WidthMaps \
+    SplittingNumbers DenseMinima DenseSpectrum DenseRegular EventualNumbers \
+    DominatingCofinality SparseRefinement DenseBounding; do
   lean -o "$out/$module.olean" "$module.lean"
 done
 lean Audit.lean
