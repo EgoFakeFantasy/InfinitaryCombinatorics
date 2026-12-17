@@ -478,3 +478,16 @@ for the two complete rows and their consistency proofs.
 `derives_millerJointForced` 在地模型 CH 的条件下，把小 P 点基、同时分裂族、对角化 MAD
 和精确基数取值放入同一个 ℵ₂ 阶段的强迫断言。根库的 `ConcreteIterations` 将 Miller
 和 Mathias 的具体扩张转为统一闭句的模型及一致性证明。
+
+## Finite-support density and localization · 有限支撑稠密度与局部化
+
+[FiniteDensity](FiniteDensity.lean) bounds the continuum after a ccc iteration of
+length ℵ₂ over CH with real-sized factors and the matching lower bound on 𝔡.
+[LocalizationContinuum](LocalizationContinuum.lean) captures any family of functions
+smaller than the final cofinality by one slalom from the next stage after a common
+prefix. The width at n is n, including zero.
+
+在 CH 地模型上，有限支撑迭代的每个真初段有大小至多 ℵ₁ 的稠密子集。
+非空极限使用 YesMetaZFC 的有限支撑直接并定理，零阶段单独处理。
+局部化迭代在终模型中同时给出 𝔟、𝔡 和连续统等于 ℵ₂，并用同一个早期阶段
+之后的泛型 slalom 捕获任意小函数族。根库据此计算两个局部化最小值。

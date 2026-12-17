@@ -17,14 +17,15 @@ local_alias "kp" => ZF.modelsKP (ZFC.models_zf_l Z)
 namespace Stem
 variable {ω n F G H : M.Domain}
 
-theoremₛ loc_ccc {A T b} (hw : M.IsOmega ω)
-    (pos : Order_d locStemTest catchTest pairs ω A T b) : Ccc_d M pairs ω A T A := by
+theoremₛ loc_stems (hw : M.IsOmega ω) :
+    ∃ S, M.CardinalLessOrEqual pairs S ω ∧
+      ∀ s F, Admits (M := M) locStemTest ω s F → M.mem s S := by
   obtainₛ id, hid := ⟪idₛ(ω)⟫ using pairs
   have refl : M.CardinalLessOrEqual pairs ω ω := ⟨id,hid.1⟩
   obtain_dep ⟨B,read,cb⟩ := ZF.finite_family_space_l pairs zf hw
     ⟨ZF.omega_cardinal_l pairs zf hw,refl⟩ refl
   obtain_dep ⟨S,space,count⟩ := ZF.fseq_countable_space_l pairs zf hw cb
-  refine labelled_ccc Z pos count ?_ (fun hp hq ps qs => loc_merge Z hw pos hp hq ps qs)
+  refine ⟨S,count,?_⟩
   intro s F admissible
   obtain_dep ⟨⟨n,hn,⟨Y,py,fn,width⟩,_⟩,_⟩ := (loc_read Z ω s F).mp admissible
   refine (space s).mpr ⟨n,hn,fn.1,fn.2.1,?_⟩
@@ -32,6 +33,11 @@ theoremₛ loc_ccc {A T b} (hw : M.IsOmega ω)
   obtain_dep ⟨a,ha,e⟩ := fn.2.2 i hi
   have iw := (hw.isOrdinal kp).transitive.memberSubset hn i hi
   exact ⟨a,(read a).mpr ⟨(py a).mp ha,i,iw,width i a e⟩,e⟩
+
+theoremₛ loc_ccc {A T b} (hw : M.IsOmega ω)
+    (pos : Order_d locStemTest catchTest pairs ω A T b) : Ccc_d M pairs ω A T A := by
+  obtain_dep ⟨S,count,bound⟩ := loc_stems Z hw
+  exact labelled_ccc Z pos count bound (fun hp hq ps qs => loc_merge Z hw pos hp hq ps qs)
 
 end Stem
 

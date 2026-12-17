@@ -113,7 +113,7 @@ theorem mathias_model :
   obtain ⟨M,h⟩ := mathias_mad_model
   exact ⟨M,Iteration.extend h Iteration.mathias_read⟩
 
-private theorem both_consistent {M : Structure.{1}} {a b t : Sentence}
+theorem Iteration.both_consistent {M : Structure.{1}} {a b t : Sentence}
     (h : M.Models (YesMetaZFC.SetTheory.Theory.insert a
       (YesMetaZFC.SetTheory.Theory.insert b (withSentence t)))) :
     Consistent (YesMetaZFC.SetTheory.Theory.insert a ZFC) ∧
@@ -130,12 +130,12 @@ theorem miller_concrete :
     Consistent (YesMetaZFC.SetTheory.Theory.insert millerTwo ZFC) ∧
       Consistent (YesMetaZFC.SetTheory.Theory.insert millerValues ZFC) := by
   obtain ⟨_,h⟩ := miller_model
-  exact both_consistent h
+  exact Iteration.both_consistent h
 
 theorem mathias_concrete :
     Consistent (YesMetaZFC.SetTheory.Theory.insert mathiasTwo ZFC) ∧
       Consistent (YesMetaZFC.SetTheory.Theory.insert mathiasValues ZFC) := by
   obtain ⟨_,h⟩ := mathias_model
-  exact both_consistent h
+  exact Iteration.both_consistent h
 
 end InfinitaryCombinatorics.Forcing.Boolean

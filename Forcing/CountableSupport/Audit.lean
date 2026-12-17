@@ -43,6 +43,7 @@ import TraceSuccessor
 import MillerOmegaTwoExact
 import MillerPBaseForced
 import MillerJointBases
+import LocalizationContinuum
 import MathiasMadForced
 import MillerMadValues
 import MadSharedTheory
@@ -444,6 +445,10 @@ open InfinitaryCombinatorics.CountableSupport
 #print axioms Values.miller_preserves_splitting
 #print axioms Values.miller_values
 #print axioms Miller.omega_two_exact
+#print axioms density_of_rows
+#print axioms finite_continuum
+#print axioms Localization.captures
+#print axioms Localization.terminal_generic
 #print axioms Values.derives_millerKeepsPBase
 #print axioms Values.miller_preserves_pbase
 #print axioms Values.derives_millerJointForced

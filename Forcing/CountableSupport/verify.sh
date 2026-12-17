@@ -51,7 +51,7 @@ for module in SupportBound NamedStep RealTrace Reading CountableSupport CohenChe
     SmallBasis BasisUnion TraceMaster LimitBasis TwoBasis SuccessorBasis DensityInduction Density LongIterations \
     LongModels TreeFactor LaverIteration BinaryIterations RandomIteration ChainSentence LocalizationRoom LocalizationFill \
     LocalizationMerge LocalizationChain ClassicalModels \
-    ValueSentences LocalizationDense LocalizationGeneric LocalizationValues LocalizationSentence \
+    ValueSentences LocalizationDense LocalizationGeneric LocalizationValues LocalizationSentence FiniteDensity LocalizationContinuum \
     NaturalFill NaturalDense NaturalGeneric NaturalPrefix HechlerSentence EventuallyDifferentValues EventuallyDifferentSentence \
     Reaping MathiasReaping ReapingSentence CountableBounds SmallSentences \
     SplitTransport SplitLimit MillerLimits MillerTasks MillerOptions MillerSplit MillerSplitter \

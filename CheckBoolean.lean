@@ -144,3 +144,16 @@ example : Derives ZFC buildMathias := derives_buildMathias
 #print axioms InfinitaryCombinatorics.Forcing.Boolean.derives_buildMiller
 #print axioms InfinitaryCombinatorics.Forcing.Boolean.derives_buildMathias
 end
+
+section
+open Forcing.Boolean YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project
+
+example : Derives ZFC buildLocalization := derives_buildLocalization
+example : Consistent (YesMetaZFC.SetTheory.Theory.insert localizerTwo ZFC) :=
+  localization_concrete.1
+example : Consistent (YesMetaZFC.SetTheory.Theory.insert longSlalom ZFC) :=
+  localization_concrete.2
+
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.derives_buildLocalization
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.localization_concrete
+end
