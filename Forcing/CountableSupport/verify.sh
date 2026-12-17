@@ -32,6 +32,8 @@ if [[ ! -f "$lib/YesMetaZFC/Model/Forcing/Iteration/Proper/Extension.olean" ||
       ! -f "$lib/YesMetaZFC/SetTheory/Combinatorics/Splitting.olean" ||
       ! -f "$lib/YesMetaZFC/SetTheory/Combinatorics/PseudointersectionNumber.olean" ||
       ! -f "$lib/YesMetaZFC/SetTheory/Combinatorics/IntervalGrowth.olean" ||
+      ! -f "$lib/YesMetaZFC/SetTheory/Combinatorics/IntervalWindow.olean" ||
+      ! -f "$lib/YesMetaZFC/SetTheory/Card/ChoiceCardinality.olean" ||
       ! -f "$lib/YesMetaZFC/SetTheory/Combinatorics/Mildenberger.olean" ||
       ! -f "$lib/YesMetaZFC/SetTheory/Card/Cofinality/Existence.olean" ||
       ! -f "$lib/YesMetaZFC/SetTheory/Card/FiniteFiber.olean" ||
@@ -117,7 +119,9 @@ for module in SupportBound NamedStep RealTrace Reading CountableSupport CohenChe
     InternalTukey WidthRows WidthTests WidthRead WidthSupport \
     WidthMaps \
     SplittingNumbers DenseMinima DenseSpectrum DenseRegular EventualNumbers \
-    DominatingCofinality SparseRefinement DenseBounding; do
+    DominatingCofinality SparseRefinement DenseBounding \
+    LocalBlocks LocalPrefixes LocalDigits LocalReduction LocalCountable \
+    RelationalMinima; do
   lean -o "$out/$module.olean" "$module.lean"
 done
 lean Audit.lean

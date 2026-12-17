@@ -684,3 +684,20 @@ YesMetaZFC 的定义对齐，处理两种尾部截断。对于按模有限包含
 证明 ω < 𝔭 ≤ 𝔥 ≤ cf(𝔰) 及 𝔥 的正则性。
 `DominatingCofinality` 证明 𝔟 ≤ cf(𝔡) 并接入 Mildenberger 的 𝔰 ≤ cf(𝔡)。
 `SparseRefinement` 和 `DenseBounding` 复用分裂数证明中的间隔端点得到 𝔥 ≤ 𝔟。
+
+### Localization at varying widths / 变宽局部化
+
+`LocalBlocks` applies YesMetaZFC's interval partition construction to the
+eventual thresholds of a divergent width h. The codes in `LocalPrefixes`
+and the slot injections in `LocalDigits` yield the internal Tukey map
+`WidthCoding.local_reduction` from h-localization to k-localization for
+arbitrary k. With both widths divergent the reductions run both ways.
+`LocalCountable` handles a whole internally countable family by one injection
+into ω. `RelationalMinima` minimizes definable covers using the same ordinal
+argument as the distributivity number.
+
+`LocalBlocks` 在趋于无穷的宽度 h 的尾部阈值上应用 YesMetaZFC 的区间划分。
+`LocalPrefixes` 的前缀编码与 `LocalDigits` 的逐槽单射共同给出
+`WidthCoding.local_reduction`，从 h 局部化归约到任意 k 局部化。
+当两个宽度都趋于无穷时可作双向归约。`LocalCountable` 利用到 ω 的单射
+同时处理整个内部可数族。`RelationalMinima` 复用分配数的序数极小化证明。

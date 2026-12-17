@@ -59,6 +59,8 @@ import StemValues
 import StemDifference
 import WidthMaps
 import DenseBounding
+import LocalCountable
+import RelationalMinima
 import Lean
 
 open InfinitaryCombinatorics.CountableSupport
@@ -607,6 +609,18 @@ open InfinitaryCombinatorics.CountableSupport
 #print axioms Characteristics.sparse_bound
 #print axioms Characteristics.dense_from_unbounded
 #print axioms Characteristics.h_le_b
+
+#print axioms WidthCoding.blocks
+#print axioms WidthCoding.code_prefixes
+#print axioms WidthCoding.unpack
+#print axioms WidthCoding.bounded_unpack
+#print axioms WidthCoding.capture_unpack
+#print axioms WidthCoding.local_reduction
+#print axioms WidthCoding.countable_slots
+#print axioms InternalRelation.minimum_iff
+#print axioms InternalRelation.exists_minimum
+#print axioms InternalRelation.Minimum.unique
+#print axioms InternalRelation.Reduces.le
 
 set_option maxHeartbeats 0 in
 open Lean Elab Command in
