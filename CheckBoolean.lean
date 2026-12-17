@@ -405,3 +405,16 @@ example : Consistent stemFourTheory := anti_four_concrete
 #print axioms InfinitaryCombinatorics.Forcing.Boolean.ed_four_concrete
 #print axioms InfinitaryCombinatorics.Forcing.Boolean.anti_four_concrete
 end
+
+section
+open Forcing.Boolean YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project
+
+example : Derives ZFC InfinitaryCombinatorics.CountableSupport.BaireCategory.identities :=
+  InfinitaryCombinatorics.CountableSupport.BaireCategory.derives_identities
+example : Derives ZFC buildHechlerCategory := derives_buildHechlerCategory
+example : Consistent highCategoryTheory := hechler_category_concrete
+
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.derives_buildHechlerCategory
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.hechler_category_model
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.hechler_category_concrete
+end
