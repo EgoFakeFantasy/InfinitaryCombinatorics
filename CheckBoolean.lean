@@ -58,3 +58,15 @@ example {B : Type} [CompleteBooleanAlgebra B] (U : Point B) {κ : Cardinal}
 #print axioms InfinitaryCombinatorics.Forcing.Boolean.ed_exact
 #print axioms InfinitaryCombinatorics.Forcing.Boolean.single_step_consistent
 #print axioms InfinitaryCombinatorics.Forcing.Boolean.long_consistent
+
+open Forcing.Boolean in
+example {B : Type} [CompleteBooleanAlgebra B] (U : Point B) {κ : Cardinal}
+    (h : Forcing.MADValue B κ) :
+    ADAt_d U.pairs (U.proj naturals) (U.proj (ordName κ.ord)) :=
+  U.ad_at h
+
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.hechler_families_consistent
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.cohen_families
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.small_families_consistent
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.random_families_consistent
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.family_steps_consistent

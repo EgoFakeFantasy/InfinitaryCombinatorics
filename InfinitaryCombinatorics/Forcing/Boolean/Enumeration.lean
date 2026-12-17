@@ -26,11 +26,13 @@ theorem entry_family (a g : I → Name B) (x y : Name B) :
 namespace Point
 variable (U : Point B)
 
-theorem onto_family (a : I → Name B) (g : J → Name B) (l : I → J)
+theorem graph_onto (a : I → Name B) (g : J → Name B) (l : I → J)
     (inj : ∀ V : Point B, Function.Injective (fun i => V.proj (a i)))
     (onto : Function.Surjective l) :
-    ∃ F, U.model.IsSetFunctionFromTo U.pairs F (U.proj (family a)) (U.proj (family g)) ∧
-      U.model.IsSetSurjectiveOnto U.pairs F (U.proj (family a)) (U.proj (family g)) := by
+    U.model.IsSetFunctionFromTo U.pairs (U.proj (family fun i => ordered (a i) (g (l i))))
+       (U.proj (family a)) (U.proj (family g)) ∧
+      U.model.IsSetSurjectiveOnto U.pairs (U.proj (family fun i => ordered (a i) (g (l i))))
+        (U.proj (family a)) (U.proj (family g)) := by
   let f (i : I) := ordered (a i) (g (l i))
   let G := family f
   have pair (V : Point B) (i : I) :
@@ -56,7 +58,7 @@ theorem onto_family (a : I → Name B) (g : J → Name B) (l : I → J)
         fun y => entry_reads x y G
     exact (r U).mp (U.mono U.top (le_iInf fun i => le_iSup_of_le (l i)
       (le_of_points fun V _ => (entry_reads _ _ _ V).mpr (pair V i))))
-  refine ⟨U.proj G, ⟨⟨rel,?_⟩,?_,total⟩,?_⟩
+  refine ⟨⟨⟨rel,?_⟩,?_,total⟩,?_⟩
   · intro x y z
     obtain ⟨u,rfl⟩ := U.onto x
     obtain ⟨v,rfl⟩ := U.onto y
@@ -98,6 +100,39 @@ theorem onto_family (a : I → Name B) (g : J → Name B) (l : I → J)
     refine U.mono U.top (le_iInf fun j => ?_)
     obtain ⟨i,rfl⟩ := onto j
     exact le_iSup_of_le i (le_of_points fun V _ => (entry_reads _ _ _ V).mpr (pair V i))
+
+theorem onto_family (a : I → Name B) (g : J → Name B) (l : I → J)
+    (inj : ∀ V : Point B, Function.Injective (fun i => V.proj (a i)))
+    (onto : Function.Surjective l) :
+    ∃ F, U.model.IsSetFunctionFromTo U.pairs F (U.proj (family a)) (U.proj (family g)) ∧
+      U.model.IsSetSurjectiveOnto U.pairs F (U.proj (family a)) (U.proj (family g)) := by
+  exact ⟨_,U.graph_onto a g l inj onto⟩
+
+theorem bijective_family (a g : I → Name B)
+    (inj : ∀ V : Point B, Function.Injective (fun i => V.proj (a i)))
+    (sep : ∀ V : Point B, Function.Injective (fun i => V.proj (g i))) :
+    U.model.Equinumerous U.pairs (U.proj (family a)) (U.proj (family g)) := by
+  obtain ⟨fn,sur⟩ := U.graph_onto a g id inj Function.surjective_id
+  let G := family fun i => ordered (a i) (g i)
+  refine ⟨U.proj G,⟨fn,?_⟩,sur⟩
+  intro x y z
+  obtain ⟨u,rfl⟩ := U.onto x
+  obtain ⟨v,rfl⟩ := U.onto y
+  obtain ⟨w,rfl⟩ := U.onto z
+  intro hu hv
+  apply (U.eq _ _).mpr
+  apply U.mono ((U.inf _ _).mpr ⟨(entry_reads u w G U).mpr hu,(entry_reads v w G U).mpr hv⟩)
+  unfold G
+  rw [entry_family, entry_family, iSup_inf_eq]
+  refine iSup_le fun i => ?_
+  rw [inf_iSup_eq]
+  refine iSup_le fun j => le_of_points fun V h => ?_
+  rw [V.inf] at h
+  obtain ⟨e,b⟩ := V.pairs.injective (V.ordered_code _ _) ((code_reads _ _ _ V).mp h.1)
+  obtain ⟨d,c⟩ := V.pairs.injective (V.ordered_code _ _) ((code_reads _ _ _ V).mp h.2)
+  have same := sep V (b.trans c.symm)
+  subst j
+  exact (V.eq _ _).mp (e.symm.trans d)
 
 theorem family_le_ordinal (g : J → Name B) (a : I → Name B)
     (ordinal : U.model.IsOrdinal (U.proj (family a)))

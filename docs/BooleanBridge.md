@@ -231,3 +231,31 @@ Random、Cohen、Hechler、ED 和满足增长条件的 Localization 的闭句赋
 `long_laver` 与 `long_localizer` 使用给定长极限与逐步嵌入。它们还需要地模型
 CH、各阶段 proper 且大小至多为地模型连续统、正则长度大于 ℵ₁ 且共尾性等于长度。
 这两个定理本身不构造极限。各行的一致性指宿主中关于对象理论的语法一致性。
+
+## Ultrafilter bases and MAD families / 超滤子基与 MAD 族
+
+`Point.ultra_at` reads bases directed by inclusion that decide every
+internal subset of ω. `Point.ad_at` reads the least size of an **infinite**
+maximal almost disjoint family. A local enumeration is extended off its
+Boolean region using an equally indexed subfamily of the upper witness.
+This permits the original lower bound on globally AD names to be used.
+The final argument distributes over the possible preimages of a mixed
+index. It never chooses a ground index at an ultrafilter.
+
+`Ultra` 把按包含关系向下有向且决定每个内部子集的自由超滤子基搬到对象层。
+`Enumeration → LocalEnumeration` 处理双射和局部枚举。
+`AlmostDisjoint → MADLower → MAD` 证明无限极大几乎不交族的最小基数。
+局部枚举在条件外用上界见证的子族补齐，再调用原有的全局下界估计。
+最后对混合下标的所有可能原像分配，避免把任意上确界当作有限析取。
+
+| Closed sentence / 闭句 | Joint values / 同一模型内的取值 | Model and ground assumptions / 模型与地模型条件 |
+|---|---|---|
+| `largeFamilies` | ℵ₁ < 𝔟 = 𝔡 = 𝔯 = 𝔲 = 𝔞 = 𝔠 | Hechler, no CH required / 无需 CH |
+| `smallFamilies` | ℵ₁ = 𝔟 = 𝔰 = 𝔞 < 𝔡 = 𝔯 = 𝔲 = 𝔠 | ED and Cohen separately / 两个构造分别使用 CH |
+| `randomFamilies` | ℵ₁ = 𝔰 < 𝔟 = 𝔡 = 𝔯 = 𝔲 = 𝔞 = 𝔠 | Random, ground 𝔟 = 𝔠 > ℵ₁ / 地模型连续统多个坐标 |
+| `chFamilies` | ℵ₁ = 𝔟 = 𝔡 = 𝔰 = 𝔯 = 𝔲 = 𝔞 = 𝔠 | Small proper single steps over CH / CH 下小 proper 力迫的单步扩张 |
+
+`FamilyModels` and `FamilySteps` export the Boolean top proofs and the
+corresponding syntactic consistency results. The two products in
+`random_exact` and `random_families` have different index sizes.
+后两种随机乘积取不同数量的坐标，不能把它们的联合取值混在同一个模型中。
