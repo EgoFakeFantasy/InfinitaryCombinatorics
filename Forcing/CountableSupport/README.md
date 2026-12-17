@@ -904,3 +904,17 @@ Fréchet-linked 性。不可数共尾极限读取有限块编码，可数共尾�
 就能预先编码所需的有限段。若预测在任意晚的试验中命中，每一行都会被
 访问。在模型内部取并得到覆盖之外的实数。公共局部化束通过反局部化
 证明用过的寻址函数给出这样的预测。
+
+### The dual estimate / 对偶估计
+
+`CategoryBudgets` fixes one sequence of lengths per eventual bound.
+`CategoryPositive` uses the product of a dominating family and a family
+matching every function cofinally often. Its image is nonmeager. Pair
+this image with the dominating family once more to obtain a cofinal
+base of the ideal. `CategoryHitReduction` obtains a matching family
+from a localizing family by reversing the two anti-localization maps.
+
+先为支配族中的每个函数选定长度序列，再与能无限次命中每个实数的函数族
+取积，得到一个非第一纲集。将其与原支配族再次取积，就得到第一纲理想
+的共尾基。反向使用反局部化归约的两个映射，可以从局部化支配族取得
+所需的命中族。

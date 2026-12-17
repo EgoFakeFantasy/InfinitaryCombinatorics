@@ -435,3 +435,16 @@ example : Consistent localCategoryTheory := localization_category_concrete
 #print axioms InfinitaryCombinatorics.Forcing.Boolean.localization_category_model
 #print axioms InfinitaryCombinatorics.Forcing.Boolean.localization_category_concrete
 end
+
+section
+open Forcing.Boolean YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project
+
+example : Derives ZFC localCof := derives_localCof
+
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.Iteration.diff_to_local
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.Iteration.hitting_iff
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.Iteration.cof_of_hits
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.Iteration.cof_le_loc
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.Iteration.loc_dom_exists_iff
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.derives_localCof
+end

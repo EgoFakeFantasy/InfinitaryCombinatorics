@@ -17,6 +17,17 @@ namespace BaireCategory
 variable {w θ U Q O I N z d l h g c κ A C L B S D V T X Y R E J F K H G i j k m n a b s x y p q r u v f e t P W γ δ α : M.Domain}
 open WidthCoding
 
+theoremₛ matches_of_capture (hw : M.IsOmega w)
+    (fg : M.IsSetFunctionFromTo pairs g w w)
+    (hit : Captures M w g s) : Stem.Matches_d M w s g := by
+  obtain_dep ⟨t,ht,caught⟩ := hit
+  intro m hm
+  obtain_dep ⟨i,hi,mi,ti⟩ := above_two Z hw hm ht
+  have late : ¬ M.mem i t := fun it => KP.mem_irrefl_d kp i
+    (((hw.isOrdinal kp).mem hi).transitive t ti i it)
+  obtain_dep ⟨x,hx,ix⟩ := fg.2.2 i hi
+  exact ⟨i,hi,mi,x,hx,caught i hi late x hx ix,ix⟩
+
 /-- Coding the finite guesses for a slalom uses the same addresses
 as the anti-localization reduction. The input family is an arbitrary
 set of the model, including sets added at limit stages. -/
@@ -50,13 +61,7 @@ theoremₛ matches_of_captures (hw : M.IsOmega w)
   obtain_dep ⟨g,fg⟩ := (fn.2.1 f).mp hf
   have hg := (ran g).mpr ⟨f,fg⟩
   apply agreement Z hw enc ((rel f g).mp (law f g fg))
-  obtain_dep ⟨t,ht,caught⟩ := all g hg
-  intro m hm
-  obtain_dep ⟨i,hi,mi,ti⟩ := above_two Z hw hm ht
-  have late : ¬ M.mem i t := fun it => KP.mem_irrefl_d kp i
-    (((hw.isOrdinal kp).mem hi).transitive t ti i it)
-  obtain_dep ⟨x,hx,ix⟩ := (graph g hg).2.2 i hi
-  exact ⟨i,hi,mi,x,hx,caught i hi late x hx ix,ix⟩
+  exact matches_of_capture Z hw (graph g hg) (all g hg)
 
 end BaireCategory
 

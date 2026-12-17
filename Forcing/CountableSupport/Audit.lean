@@ -71,6 +71,7 @@ import CategoryModels
 import CategoryFour
 import CategoryHechler
 import CategoryEstimates
+import CategoryHitReduction
 import Lean
 
 open InfinitaryCombinatorics.CountableSupport
@@ -850,6 +851,13 @@ open InfinitaryCombinatorics.CountableSupport
 #print axioms BaireCategory.two_ways
 #print axioms BaireCategory.add_lower
 #print axioms BaireCategory.high_cover
+
+#print axioms BaireCategory.select_envelopes
+#print axioms BaireCategory.real_from_pair
+#print axioms BaireCategory.product_positive
+#print axioms BaireCategory.cofinal_from_hits
+#print axioms BaireCategory.matches_of_capture
+#print axioms BaireCategory.hit_reduction
 
 set_option maxHeartbeats 0 in
 open Lean Elab Command in

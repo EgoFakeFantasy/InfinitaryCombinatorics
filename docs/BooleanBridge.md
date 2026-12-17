@@ -729,3 +729,15 @@ and adds the following simultaneous values.
 `localization_category_concrete` 保留原有局部化谱系，在同一模型中得到
 第一纲理想的四个指标、最终不同关系的两个指标，以及所有正支撑无限的
 宽度对应的两个反局部化指标均为 ℵ₂。
+
+### The domain of localization domination / 局部化支配数的存在条件
+
+`derives_localCof` proves that a localization dominating family for h
+exists exactly when h is eventually positive. Whenever the minimum
+exists it is at least cof(ℳ) and at least the bounding number for
+eventual difference. The witness for the cofinality bound comes from
+two internal products. All widths and families range over the model.
+
+`derives_localCof` 证明 h 的局部化支配族存在当且仅当 h 最终为正。
+此时局部化支配数至少为第一纲理想的共尾性，也至少为最终不同关系的
+无界数。共尾性的见证来自两次模型内部的乘积构造。
