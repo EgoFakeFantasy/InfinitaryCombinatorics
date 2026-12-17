@@ -1,6 +1,6 @@
 import ChainSentence
 import LocalizationChain
-import BinaryIterations
+import RandomIteration
 import LaverIteration
 import LongModels
 
@@ -149,5 +149,11 @@ theoremₛ Localization.derives_chain_iteration : Derives ZFC (chainRows Localiz
 
 theoremₛ Localization.preserving_extension : HasChainModel Localization.formula :=
   chain_model _ Localization.chain
+
+theoremₛ Random.derives_iteration : Derives ZFC (hasRows Random.formula false) :=
+  derives_rows _ _ Random.ordered
+
+theoremₛ Random.long_extension : HasLongModel Random.formula false :=
+  long_model _ _ Random.ordered
 
 end InfinitaryCombinatorics.CountableSupport

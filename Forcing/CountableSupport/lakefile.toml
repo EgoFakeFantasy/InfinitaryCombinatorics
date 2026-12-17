@@ -11,7 +11,7 @@ roots = ["SupportBound", "NamedStep", "RealTrace", "Reading", "CountableSupport"
   "MathiasSparse", "CofinalBounds", "MathiasValues", "SplittingUpper", "MathiasExact", "MillerBranch", "MillerLower",
   "PrefixContinuum", "DenseCodes", "DensePrefixes", "ReflectRow", "PrefixChain", "HartogsPreservation", "OmegaTwo", "Separative", "TwoSeparative", "RowSeparative", "SmallBasis", "BasisUnion", "TraceMaster", "LimitBasis", "TwoBasis", "SuccessorBasis", "DensityInduction", "Density", "LongIterations",
   "LongModels",
-  "ClassicalIteration", "TreeFactor", "LaverIteration", "BinaryIterations", "StemIteration",
+  "ClassicalIteration", "TreeFactor", "LaverIteration", "BinaryIterations", "RandomIteration", "StemIteration",
   "SlotOrders", "StemChain", "FiniteChain", "ChainSentence",
   "LocalizationRoom", "LocalizationFill", "LocalizationMerge", "LocalizationChain", "ClassicalModels", "ValueSentences", "Reaping", "MathiasReaping", "ReapingSentence",
   "CountableBounds", "SmallSentences", "SplitTransport", "SplitLimit", "MillerLimits",
