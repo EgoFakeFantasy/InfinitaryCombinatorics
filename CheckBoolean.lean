@@ -36,3 +36,25 @@ example : Consistent (YesMetaZFC.SetTheory.Theory.insert splitGap YesMetaZFC.Set
   random_split_gap
 
 #print axioms InfinitaryCombinatorics.Forcing.Boolean.random_split_gap
+
+open Forcing.Boolean YesMetaZFC.SetTheory.Definitional.Project in
+example :
+    Consistent (YesMetaZFC.SetTheory.Theory.insert randomValues YesMetaZFC.SetTheory.ZFC) ∧
+    Consistent (YesMetaZFC.SetTheory.Theory.insert cohenValues YesMetaZFC.SetTheory.ZFC) ∧
+    Consistent (YesMetaZFC.SetTheory.Theory.insert hechlerValues YesMetaZFC.SetTheory.ZFC) ∧
+    Consistent (YesMetaZFC.SetTheory.Theory.insert edValues YesMetaZFC.SetTheory.ZFC) :=
+  ⟨random_exact, cohen_exact, hechler_exact, ed_exact.1⟩
+
+open Forcing.Boolean in
+example {B : Type} [CompleteBooleanAlgebra B] (U : Point B) {κ : Cardinal}
+    (h : Forcing.BoundingValue Forcing.PartitionName Forcing.PartitionName
+      (Forcing.leStar (B := B)) κ) :
+    BoundAt_d U.pairs (U.proj naturals) (U.proj (ordName κ.ord)) :=
+  U.bound_at h
+
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.random_exact
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.cohen_exact
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.hechler_exact
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.ed_exact
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.single_step_consistent
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.long_consistent
