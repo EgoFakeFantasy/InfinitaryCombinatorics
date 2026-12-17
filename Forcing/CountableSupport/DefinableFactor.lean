@@ -1,4 +1,5 @@
 import CanonicalNames
+import YesMetaZFC.Tactic.Witness.Standard
 import CountableSupport
 
 /-! Discharge the one-step obligation from a semantic ZFC proof about
@@ -86,28 +87,36 @@ theorem ordered_factor (spec : Ordered.{u} φ) (ρ : Env M 0) : OrderedFactor (n
       (fun N hN η h => (top_sat_l hN.1 η (.bound 1) (.bound 2) .newest).mpr ((spec.valid N hN η h).2))
       _ topNames full
 
+theoremₛ supported (countable : Bool) (spec : Ordered.{u} φ) {ω γ} (hw : M.IsOmega ω) (ord : M.IsOrdinal γ) :
+    ∃ δ b F G D V, M.SuccessorOf δ γ ∧
+      Row_iteration_d pairs countable ω b (successor (nameSchema φ)) (nilEnv ω) δ F G ∧
+      Entry_d M γ D F ∧ Entry_d M γ V G ∧ Row_stage_d M γ D V b := by
+  obtainₛ δ, next := ⟪succₛ(γ)⟫
+  obtainₛ b, empty := ⟪∅[M]⟫
+  have rule := order_rule_for Z countable hw (ordered_factor Z φ spec (nilEnv ω))
+  obtain_dep ⟨F, G, it⟩ := row_iteration_l zf hw empty rule (KP.successor_isOrdinal (ZF.modelsKP zf) ord next)
+  obtain_dep ⟨D, hd⟩ := (it.1.conditions.2.2 γ).mp next.predecessor_mem
+  obtain_dep ⟨V, hv⟩ := (it.1.relations.2.2 γ).mp next.predecessor_mem
+  exact ⟨δ, b, F, G, D, V, next, it, hd, hv, it.1.stages γ D V hd hv⟩
+
 /-- Include the final row explicitly. No cofinality condition or
 properness assumption enters the construction. -/
 theorem build (spec : Ordered.{u} φ) {ω γ} (hw : M.IsOmega ω) (ord : M.IsOrdinal γ) :
     ∃ δ b F G D V, M.SuccessorOf δ γ ∧
       Row_iteration_d pairs true ω b (successor (nameSchema φ)) (nilEnv ω) δ F G ∧
       Entry_d M γ D F ∧ Entry_d M γ V G := by
-  obtain_dep ⟨δ, hδ⟩ := KP.exists_successor (ZF.modelsKP zf) γ
-  obtain_dep ⟨b, hb⟩ := KP.exists_empty (ZF.modelsKP zf)
-  have rule := order_rule Z hw (ordered_factor Z φ spec (nilEnv ω))
-  obtain_dep ⟨F, G, it⟩ := row_iteration_l zf hw hb rule
-    (KP.successor_isOrdinal (ZF.modelsKP zf) ord hδ)
-  obtain_dep ⟨D, hd⟩ := (it.1.conditions.2.2 γ).mp hδ.predecessor_mem
-  obtain_dep ⟨V, hv⟩ := (it.1.relations.2.2 γ).mp hδ.predecessor_mem
-  exact ⟨δ, b, F, G, D, V, hδ, it, hd, hv⟩
+  obtain_dep ⟨δ, b, F, G, D, V, next, it, hd, hv, _⟩ := supported Z φ true spec hw ord
+  exact ⟨δ, b, F, G, D, V, next, it, hd, hv⟩
 
 include Z in
-/-- From an ordinary definition and proof of properness to the canonical
-successor factor over every earlier forcing in the internal iteration. -/
-theorem factor (spec : IsProper.{u} φ) (ρ : Env M 0) : ProperFactor (nameSchema φ) ρ := by
-  intro α B R b stage
-  obtain_dep ⟨A, T, t, raw, na, nt, nh, ord, top, uniq⟩ := ordered_factor Z φ spec.toOrdered ρ α B R b stage
-  obtain_dep ⟨_, _, _, _, _, _, _, fa, _⟩ := (decode Z φ ρ B R b A T t).mp raw
+/-- Transfer any ZFC-valid property of the carrier and ordering to the
+canonical names at a successor stage. -/
+theorem forces_carrier (ρ : Env M 0) {α B R b A T t} (stage : Row_stage_d M α B R b)
+    (raw : names (nameSchema φ) ρ B R b A T t) (target : Formula 1 2) (ht : target.FreeClosed)
+    (valid : ∀ (N : Structure.{u}), N.Models ZFC → ∀ η : Env N 2,
+      Formula.satisfies η (carrier φ).code.erase → Formula.satisfies η target) :
+    Forces_d M B R B target (ord_env_l M A T) b := by
+  obtain_dep ⟨nt, na, _, _, _, _, _, fa, _⟩ := (decode Z φ ρ B R b A T t).mp raw
   have nz : b ≠ B := fun eq => KP.mem_irrefl_d (ZF.modelsKP zf) B (eq ▸ stage.base)
   have ordNames : ∀ v : Term 2, Name_d M B (v.eval (ord_env_l M A T)) := by
     intro v
@@ -117,13 +126,20 @@ theorem factor (spec : IsProper.{u} φ) (ρ : Env M 0) : ProperFactor (nameSchem
   have hc := (forces_env_l (B := B) (R := R) (z := B) Z.1
     (carrier φ).code.erase (carrier φ).code.closed (((nilEnv B).push T).push A)
     (ord_env_l M A T) (Fin.cases rfl (Fin.cases rfl (fun i => Fin.elim0 i))) b).mp (fa b stage.base nz)
+  exact consequence Z stage.order stage.base _ _ (carrier φ).code.closed ht valid _ ordNames hc
+
+include Z in
+/-- From an ordinary definition and proof of properness to the canonical
+successor factor over every earlier forcing in the internal iteration. -/
+theorem factor (spec : IsProper.{u} φ) (ρ : Env M 0) : ProperFactor (nameSchema φ) ρ := by
+  intro α B R b stage
+  obtain_dep ⟨A, T, t, raw, na, nt, nh, ord, top, uniq⟩ := ordered_factor Z φ spec.toOrdered ρ α B R b stage
   refine ⟨A, T, t, raw, na, nt, nh, ord, top, ?_, uniq⟩
-  · exact consequence Z stage.order stage.base _ _ (carrier φ).code.closed
+  exact forces_carrier Z φ ρ stage raw _
       (proper_exists_m_freeClosed _ _ rfl rfl)
       (fun N hN η h => (proper_exists_sat_l
         (kpair_interpretation_l N hN.1 (KP.exists_pair (ZF.modelsKP (ZFC.models_zf_l hN))))
           hN.1 η .newest (.bound 1)).mpr (spec.proper N hN η h))
-      _ ordNames hc
 
 /-- A countable ground, an internal length of uncountable cofinality,
 and the ordinary definable poset suffice for the final extension. -/

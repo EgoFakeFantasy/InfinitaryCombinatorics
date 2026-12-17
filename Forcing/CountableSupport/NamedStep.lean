@@ -66,8 +66,8 @@ variable {ψ ρ}
 
 /-- Use the upstream two-step construction and its uniqueness theorem,
 including the links from every previous row. -/
-theorem order_rule {ω} (hw : M.IsOmega ω) (factor : OrderedFactor ψ ρ) :
-    Row_rule_d pairs true ω (successor ψ) ρ := by
+theoremₛ order_rule_for (countable : Bool) {ω} (hw : M.IsOmega ω) (factor : OrderedFactor ψ ρ) :
+    Row_rule_d pairs countable ω (successor ψ) ρ := by
   intro δ F G b sys supp succ
   obtain ⟨α, ha⟩ := succ
   obtain_dep ⟨B, hB⟩ := (sys.conditions.2.2 α).mp ha.predecessor_mem
@@ -80,7 +80,7 @@ theorem order_rule {ω} (hw : M.IsOmega ω) (factor : OrderedFactor ψ ρ) :
   have v := (cg δ V).mpr (Or.inr ⟨rfl, rfl⟩)
   refine ⟨D, V, (successor_denote Z ψ ρ δ F G b D V).mpr
     ⟨α, B, R, A, T, t, ha, hB, hR, raw, step⟩,
-    ⟨nextSys.stages δ D V d v, ?_, (support pairs true ω hw supp) δ D d⟩, ?_⟩
+    ⟨nextSys.stages δ D V d v, ?_, (support pairs countable ω hw supp) δ D d⟩, ?_⟩
   · intro i P S ip isr
     exact nextSys.links i δ P S D V ((cf i P).mpr (Or.inl ip)) ((cg i S).mpr (Or.inl isr))
       d v (sys.conditions.1.transitive.memberSubset ((sys.conditions.2.2 i).mpr ⟨P, ip⟩))
@@ -94,6 +94,10 @@ theorem order_rule {ω} (hw : M.IsOmega ω) (factor : OrderedFactor ψ ρ) :
     subst B' R'
     obtain ⟨rfl, rfl, rfl⟩ := uniq A' T' t' raw'
     exact row_next_unique_l M Z.1 step' step
+
+theorem order_rule {ω} (hw : M.IsOmega ω) (factor : OrderedFactor ψ ρ) :
+    Row_rule_d pairs true ω (successor ψ) ρ :=
+  order_rule_for Z true hw factor
 
 theorem rules {ω} (hw : M.IsOmega ω) (factor : ProperFactor ψ ρ) :
     Row_rule_d pairs true ω (successor ψ) ρ ∧ Row_pr_rule_d pairs (successor ψ) ρ := by

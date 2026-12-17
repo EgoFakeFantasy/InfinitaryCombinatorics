@@ -1,3 +1,4 @@
+import ClassicalIteration
 import CountableBounds
 import ReapingSentence
 import YesMetaZFC.Model.SetTheory.ProjectCompleteness
@@ -31,14 +32,6 @@ end
 
 noncomputable def reapBound : Sentence := ⟨reapBound_m, reapBound_m_freeClosed⟩
 noncomputable def smallValues : Sentence := ⟨smallValues_m, smallValues_m_freeClosed⟩
-
-open Logic.FirstOrder in
-theorem extensionality : YesMetaZFC.SetTheory.Definitional.Project.Derives ZFC Axioms.extensionality := by
-  have ax : fo_theory ZFC (fo_sentence Axioms.extensionality) :=
-    ⟨_, .zf .extensionality, rfl⟩
-  unfold YesMetaZFC.SetTheory.Definitional.Project.Derives
-  simpa [Logic.FirstOrder.Formula.fromSentence, Renaming.emptyFree] using
-    (Logic.FirstOrder.Derives.theory_axiom (free := []) (Γ := []) ax)
 
 /-- ZFC proves 𝔟 ≤ 𝔯 in the family formulation, uniformly in the cardinal bound. -/
 theorem derives_reapBound : Derives ZFC reapBound := by
