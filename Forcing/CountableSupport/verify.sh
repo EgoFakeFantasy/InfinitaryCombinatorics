@@ -88,11 +88,11 @@ for module in SupportBound NamedStep RealTrace Reading CountableSupport CohenChe
     TraceCommon TraceBack TraceSuccessor \
     MillerTraceData MillerTraceSeed MillerTrace MillerFullValues \
     MillerSentence MillerForcingSentence MillerDerivations MillerArbitraryGround \
-    MillerOmegaTwoExact \
+    MillerOmegaTwoExact MillerPBaseForced \
     MadLower MadUpper MathiasMad MathiasMadForced \
     MadPositive MadDiagonal MadChoice MadTightCH \
     MadIndexed MadTraceOptions MadRequests MadTrace \
-    MadPreservation MillerMad MillerMadPreservation MillerMadValues MadIdealRows MadIdealTrace MillerTightMad MillerTightMadForced MadSharedTheory; do
+    MadPreservation MillerMad MillerMadPreservation MillerMadValues MillerJointBases MadIdealRows MadIdealTrace MillerTightMad MillerTightMadForced MadSharedTheory; do
   lean -o "$out/$module.olean" "$module.lean"
 done
 lean Audit.lean

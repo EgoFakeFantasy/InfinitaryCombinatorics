@@ -54,9 +54,9 @@ roots = ["SupportBound", "NamedStep", "RealTrace", "Reading", "CountableSupport"
   "TraceCommon", "TraceBack", "TraceSuccessor",
   "MillerTraceData", "MillerTraceSeed", "MillerTrace", "MillerFullValues",
   "MillerSentence", "MillerForcingSentence", "MillerDerivations", "MillerArbitraryGround",
-  "MillerOmegaTwoExact",
+  "MillerOmegaTwoExact", "MillerPBaseForced",
   "MadLower", "MadUpper", "MathiasMad", "MathiasMadForced",
-  "MadPositive", "MadDiagonal", "MadChoice", "MadTightCH", "MadIndexed", "MadTraceOptions", "MadRequests", "MadTrace", "MadPreservation", "MillerMad", "MillerMadPreservation", "MillerMadValues",
+  "MadPositive", "MadDiagonal", "MadChoice", "MadTightCH", "MadIndexed", "MadTraceOptions", "MadRequests", "MadTrace", "MadPreservation", "MillerMad", "MillerMadPreservation", "MillerMadValues", "MillerJointBases",
   "MadIdealRows", "MadIdealTrace", "MillerTightMad", "MillerTightMadForced", "MadSharedTheory"]
 
 [[require]]

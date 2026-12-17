@@ -390,3 +390,31 @@ The size bound for the standard random forcing comes from
 the argument raises the continuum above the old dominating number.
 标准随机力迫的大小界来自 `Random.size`。大乘积把连续统提高到旧支配数之上，
 因此联合结论仅沿用前两项比较。
+
+## Concrete countable-support models / 具体可数支撑模型
+
+[ConcreteIterations](../InfinitaryCombinatorics/Forcing/Boolean/ConcreteIterations.lean)
+reads two internal iterations in the same sentence language as `LongSuccessors`.
+Both start with a countable CH ground obtained from YesMetaZFC and evaluate the
+last row at its second uncountable cardinal. Each row of the table describes
+one model, including the two successor cardinals and its entire power set of ω.
+
+两个构造分别从 YesMetaZFC 给出的可数 CH 地模型出发，取内部 ℵ₂ 长迭代的泛型扩张。
+每行都在同一终模型里计算两个后继基数和完整幂集上的各项最小值。
+
+| Model / 模型 | ℵ₁ | ℵ₂ | Consistency / 一致性 |
+| --- | --- | --- | --- |
+| Miller | 𝔟, 𝔰, 𝔯, 𝔞, 𝔰ω, 𝔲 | 𝔡, 𝔠 | `miller_concrete` |
+| Mathias | | 𝔟, 𝔰, 𝔯, 𝔞, 𝔰ω, 𝔲, 𝔡, 𝔠 | `mathias_concrete` |
+
+The first projection gives consistency of the full row over ZFC. The second
+gives the original `millerValues` or `mathiasValues` sentence. Follow
+`IterationRead` for internal cutoffs, `IterationMinima` and `IterationMAD`
+for least sizes, and `IterationBases` for simultaneous splitting and ultrafilter
+bases. The model proofs use the local Lake package in
+[CountableSupport](../Forcing/CountableSupport/README.md).
+The external Boolean-algebra theorems still take their own limit data.
+
+第一投影给出整行取值与 ZFC 的语法一致性，第二投影给出原有闭句的一致性。
+桥接在模型内部转换严格尾段与含端点的尾段，比较两套最小值定义，再用常值序列
+和超滤子基得到 𝔰ω、𝔲。这里使用内部迭代提供模型，外部布尔代数的极限定理仍保留各自的前提。

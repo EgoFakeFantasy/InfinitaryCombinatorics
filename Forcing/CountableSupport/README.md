@@ -463,3 +463,18 @@ Under ground CH and at the ground second uncountable cardinal, [MillerReapingVal
 [MillerSentence](MillerSentence.lean) constructs a model and proves `Consistent (withSentence millerValues)`. [MillerForcingSentence](MillerForcingSentence.lean) expresses the two forcing assertions with YesMetaZFC’s internal countable-support history. [MillerDerivations](MillerDerivations.lean) reflects closed ground sentences to countable models and applies completeness. [MillerArbitraryGround](MillerArbitraryGround.lean) uses soundness and forcing truth to remove external countability. [MillerOmegaTwoExact](MillerOmegaTwoExact.lean) identifies both Hartogs successors under the same check map.
 
 [MillerSentence](MillerSentence.lean) 构造模型并证明联合取值句与 ZFC 相容。[MillerForcingSentence](MillerForcingSentence.lean) 用 YesMetaZFC 的内部可数支撑迭代历史表达两条力迫断言。[MillerDerivations](MillerDerivations.lean) 将地模型中的闭句反射到可数模型，再应用完备性。[MillerArbitraryGround](MillerArbitraryGround.lean) 通过可靠性和力迫真值定理去掉外部可数性。[MillerOmegaTwoExact](MillerOmegaTwoExact.lean) 用同一个检查映射识别两个 Hartogs 后继。
+
+## Joint preservation and values · 联合保持与取值
+
+[MillerPBaseForced](MillerPBaseForced.lean) proves in object ZFC that
+each Miller row preserves every checked P-point base, including the
+pseudointersection requirement for new countable subfamilies.
+[MillerJointBases](MillerJointBases.lean) uses CH to choose a ground base
+and a diagonal MAD. At the ℵ₂ row these survive together with the ground
+ω-splitting family. See [the sentence comparison](../../docs/BooleanBridge.md#concrete-countable-support-models--具体可数支撑模型)
+for the two complete rows and their consistency proofs.
+
+`derives_millerKeepsPBase` 在对象 ZFC 中证明各阶段对 P 点基的保持，量词包括新出现的可数子族。
+`derives_millerJointForced` 在地模型 CH 的条件下，把小 P 点基、同时分裂族、对角化 MAD
+和精确基数取值放入同一个 ℵ₂ 阶段的强迫断言。根库的 `ConcreteIterations` 将 Miller
+和 Mathias 的具体扩张转为统一闭句的模型及一致性证明。
