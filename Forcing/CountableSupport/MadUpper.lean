@@ -69,6 +69,14 @@ private theorem row_infinite (hw : M.IsOmega w) (sch : Schedule M w J)
     ((read i' k).mp (pick i' k i'k))).2
 
 include Z in
+/-- An infinite fiber for each prescribed value, with disjointness
+given by the unique decoding in the schedule. -/
+theorem infinite_row (hw : M.IsOmega w) (sch : Schedule M w J) (hj : M.mem j w) :
+    ∃ x, InfiniteReal_d M w x ∧ Row_d M w J j x := by
+  obtain_dep ⟨x,r⟩ := row_exists Z (w := w) J j
+  exact ⟨x,row_infinite Z hw sch hj r,r⟩
+
+include Z in
 private theorem row_eq (hw : M.IsOmega w) (sch : Schedule M w J)
     {l} (r : Row_d M w J j x) (s : Row_d M w J l y) (hit : MeetsInf_d M w x y) :
     j = l ∧ x = y := by

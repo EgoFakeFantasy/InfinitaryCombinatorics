@@ -55,6 +55,8 @@ import BinaryTerminal
 import FiniteCharacter
 import ChainResult
 import HechlerContinuum
+import StemValues
+import StemDifference
 import Lean
 
 open InfinitaryCombinatorics.CountableSupport
@@ -543,6 +545,33 @@ open InfinitaryCombinatorics.CountableSupport
 #print axioms Hechler.realSized
 #print axioms EventuallyDifferent.realSized
 #print axioms Hechler.terminal_generic
+
+#print axioms Stem.hit
+#print axioms Stem.adds_pair
+#print axioms Stem.anti_side
+#print axioms Definable.finite_prefix
+#print axioms Definable.baire_prefix
+#print axioms Stem.lower
+#print axioms Stem.family_bound
+#print axioms finite_upper
+#print axioms AntiLocalization.realSized
+#print axioms Stem.reap_ceiling
+#print axioms Stem.terminal_generic
+#print axioms Stem.diff_result
+#print axioms Stem.anti_result
+
+#print axioms Mad.infinite_row
+#print axioms Stem.target_extension
+#print axioms Stem.final_values
+#print axioms Stem.colors
+#print axioms Stem.adds_matches
+#print axioms Stem.thin
+#print axioms Stem.insert_slalom
+#print axioms AntiLocalization.old_slalom
+#print axioms AntiLocalization.avoids_prefix
+#print axioms Stem.two_ways
+#print axioms Stem.ed_difference
+#print axioms Stem.anti_difference
 
 set_option maxHeartbeats 0 in
 open Lean Elab Command in

@@ -29,6 +29,7 @@ if [[ ! -f "$lib/YesMetaZFC/Model/Forcing/Iteration/Proper/Extension.olean" ||
       ! -f "$lib/YesMetaZFC/SetTheory/Card/PowerFunction.olean" ||
       ! -f "$lib/YesMetaZFC/SetTheory/Card/PowerBound.olean" ||
       ! -f "$lib/YesMetaZFC/SetTheory/Card/CountableUnion.olean" ||
+      ! -f "$lib/YesMetaZFC/SetTheory/Card/FiniteFiber.olean" ||
       ! -f "$lib/YesMetaZFC/SetTheory/Card/FiniteOrdinal.olean" ||
       ! -f "$lib/YesMetaZFC/Model/Forcing/Ground/CheckPool.olean" ||
       ! -f "$lib/YesMetaZFC/SetTheory/Card/FiniteFamilySpace.olean" ||
@@ -104,7 +105,10 @@ for module in SupportBound NamedStep RealTrace Reading CountableSupport CohenChe
     BoundSelectors BoundHull BoundDiagonal BoundPreparation BoundState \
     BoundSerial BoundIteration BoundSentence \
     BinaryReal FreshRows BinaryValues BinaryTerminal \
-    FiniteCharacter ChainResult HechlerContinuum; do
+    FiniteCharacter ChainResult HechlerContinuum \
+    StemHigh StemHit StemPair AntiHigh FiniteReading \
+    StemBounds AntiSize StemValues \
+    StemAgreement AntiPromise AntiDifferent StemDifference; do
   lean -o "$out/$module.olean" "$module.lean"
 done
 lean Audit.lean
