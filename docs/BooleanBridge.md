@@ -741,3 +741,15 @@ two internal products. All widths and families range over the model.
 `derives_localCof` 证明 h 的局部化支配族存在当且仅当 h 最终为正。
 此时局部化支配数至少为第一纲理想的共尾性，也至少为最终不同关系的
 无界数。共尾性的见证来自两次模型内部的乘积构造。
+
+### Eventual difference / 最终不同关系
+
+`derives_categoryEd` proves in the object theory ZFC that
+𝔟(≠*) = non(ℳ) and 𝔡(≠*) = cov(ℳ) on Baire space. Both minima
+exist and the corresponding predicates are equivalent at each
+candidate cardinal. The two anti-localization numbers take these
+same respective values for every width with infinite positive support.
+
+`derives_categoryEd` 在对象理论 ZFC 中证明上述两个等式及对应最小值
+的存在性。对每个候选基数，原有的最小值谓词逐个等价。
+所有正支撑无限的宽度也给出相同的两个反局部化指标。

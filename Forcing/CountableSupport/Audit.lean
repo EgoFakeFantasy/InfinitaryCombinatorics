@@ -72,6 +72,7 @@ import CategoryFour
 import CategoryHechler
 import CategoryEstimates
 import CategoryHitReduction
+import CategoryEquality
 import Lean
 
 open InfinitaryCombinatorics.CountableSupport
@@ -858,6 +859,39 @@ open InfinitaryCombinatorics.CountableSupport
 #print axioms BaireCategory.cofinal_from_hits
 #print axioms BaireCategory.matches_of_capture
 #print axioms BaireCategory.hit_reduction
+
+#print axioms BaireCategory.state_bounds
+#print axioms BaireCategory.play_bounded
+#print axioms BaireCategory.motion_real
+#print axioms BaireCategory.reservoir
+#print axioms BaireCategory.offer
+#print axioms BaireCategory.pick_coordinates
+#print axioms BaireCategory.offers
+#print axioms BaireCategory.copy_offers
+#print axioms BaireCategory.partial_matcher
+#print axioms BaireCategory.envelope_large
+#print axioms BaireCategory.crossing
+#print axioms BaireCategory.horizons
+#print axioms BaireCategory.below_cut
+#print axioms BaireCategory.fits_or_smaller
+#print axioms BaireCategory.good_trials
+#print axioms BaireCategory.timed_play
+#print axioms BaireCategory.timed_visit
+#print axioms BaireCategory.first_test
+#print axioms BaireCategory.second_test
+#print axioms BaireCategory.solve_tests
+#print axioms BaireCategory.match_tests
+#print axioms BaireCategory.meet_by_matches
+#print axioms BaireCategory.below_cov_of_matches
+#print axioms BaireCategory.hitting_large
+#print axioms BaireCategory.hitting_square
+#print axioms BaireCategory.positive_of_hits
+#print axioms BaireCategory.miss_set
+#print axioms BaireCategory.incidence_to_difference
+#print axioms BaireCategory.cover_iff_difference
+#print axioms BaireCategory.non_iff_difference
+#print axioms BaireCategory.same_minimum
+#print axioms BaireCategory.category_equivalence
 
 set_option maxHeartbeats 0 in
 open Lean Elab Command in
