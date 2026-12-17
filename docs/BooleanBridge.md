@@ -259,3 +259,28 @@ index. It never chooses a ground index at an ultrafilter.
 corresponding syntactic consistency results. The two products in
 `random_exact` and `random_families` have different index sizes.
 后两种随机乘积取不同数量的坐标，不能把它们的联合取值混在同一个模型中。
+
+## Eventual difference and slaloms / 最终不同与定位
+
+`FullCode` requires a total repair on arbitrary names and equality on
+the validity region. `RelationCode.minimum` transfers dominating values.
+Its complemented converse transfers bounding values. The object formulas
+use all internal functions, and slaloms are relations on ω whose fibers
+inject into the corresponding widths. `Point.finite_cover` uses finite
+distributivity to read even a mixed finite fiber.
+
+`Point.difference_at`、`Point.caught_at`、`Point.avoided_at` 分别读取
+三种关系的两个最小基数。后两者对任意宿主宽度函数的标准名成立。闭句在
+模型内指定后继宽度 h(n) = n + 1。每对依次给出相应关系的无界数和支配数。
+
+| Consistency / 一致性 | Eventual difference / 最终不同 | Localization / 定位 | Anti-localization / 反定位 |
+|---|---|---|---|
+| `cohen_difference` | ℵ₁, 𝔠 | ℵ₁, 𝔠 | ℵ₁, 𝔠 |
+| `random_difference` | 𝔠, ℵ₁ | ℵ₁, 𝔠 | 𝔠, ℵ₁ |
+| `iterated_difference` | 𝔠, 𝔠 | — | 𝔠, 𝔠 |
+| `proper_difference_consistent` | ℵ₁, ℵ₁ | ℵ₁, ℵ₁ | ℵ₁, ℵ₁ |
+
+The first three sentences include ℵ₁ < 𝔠. The third uses the finite
+support ED presentation. The last uses ground CH and a small proper step.
+前三行均在闭句里断言 ℵ₁ < 𝔠。第三行使用有限支撑 ED 迭代，未给出定位取值。
+最后一行基于地模型 CH 下的小 proper 单步扩张。

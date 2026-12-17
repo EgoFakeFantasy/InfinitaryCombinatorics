@@ -70,3 +70,15 @@ example {B : Type} [CompleteBooleanAlgebra B] (U : Point B) {κ : Cardinal}
 #print axioms InfinitaryCombinatorics.Forcing.Boolean.small_families_consistent
 #print axioms InfinitaryCombinatorics.Forcing.Boolean.random_families_consistent
 #print axioms InfinitaryCombinatorics.Forcing.Boolean.family_steps_consistent
+
+open Forcing.Boolean in
+example {B : Type} [CompleteBooleanAlgebra B] (U : Point B)
+    {κ μ : Cardinal} {h : ℕ → ℕ} (v : Forcing.TailPair B (Forcing.caught h) κ μ) :
+    LocBound_d U.pairs (U.proj naturals) (U.proj (width h)) (U.proj (ordName κ.ord)) ∧
+    LocDom_d U.pairs (U.proj naturals) (U.proj (width h)) (U.proj (ordName μ.ord)) :=
+  U.caught_at v
+
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.cohen_difference
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.random_difference
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.iterated_difference
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.proper_difference_consistent

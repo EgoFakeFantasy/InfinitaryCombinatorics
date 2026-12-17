@@ -1,4 +1,4 @@
-import InfinitaryCombinatorics.Forcing.Boolean.Enumeration
+import InfinitaryCombinatorics.Forcing.Boolean.FiniteReading
 
 /-! Read a local bijection as a list of distinct names. Off its Boolean
 region the list may be filled by any prescribed family. -/
@@ -15,19 +15,11 @@ theorem infinite_index (g : J → Name B)
     Infinite J := by
   classical
   by_contra! fin
-  let := Fintype.ofFinite J
-  have pick (b : J → B) (s : Finset J) :
-      U.holds (⨆ j ∈ s, b j) → ∃ j, U.holds (b j) := by
-    induction s using Finset.induction_on with
-    | empty => simp
-    | @insert a s _ ih =>
-      rw [Finset.iSup_insert,U.sup]
-      exact fun h => h.elim (fun ha => ⟨a,ha⟩) ih
   obtain ⟨t,ht⟩ := U.small_cover _ g h
   have image (n : ℕ) : ∃ j, U.proj (num n) = U.proj (t j) := by
     have hn := ht _ (U.num_mem n)
     rw [U.mem,mem_family] at hn
-    obtain ⟨j,hj⟩ := pick (fun j => Name.eqv (num n) (t j)) Finset.univ (by simpa using hn)
+    obtain ⟨j,hj⟩ := (U.finite_join _).mp hn
     exact ⟨j,(U.eq _ _).mpr hj⟩
   choose f hf using image
   have inj : Function.Injective f := by
