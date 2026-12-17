@@ -789,3 +789,34 @@ In each extension 𝔭 = 𝔥 = 𝔟 = ℵ₁ < 𝔡 = 𝔯 = 𝔲 = 𝔦 = 𝔠
 可能读值。不可数共尾极限处将端点函数读回前缀，可数共尾极限处则把
 肯定判定按阶段归类，在终模型中做可数并。保持定理覆盖所有内部阶段。
 两种力迫的 ω₂ 步迭代都在同一扩张中给出上述分裂数与再分数的分离。
+
+### Tight MAD families and finite blocks / 紧 MAD 族与有限块
+
+* `MadBlockTest` → `MadBlockRows`. A family of nonempty finite blocks is
+  live when it has a member above each cutoff disjoint from each given
+  finite union of the almost disjoint family. Require all but countably
+  many members of the latter family to contain some block of each fixed
+  live family. The equivalent uniform gap test gives a single member
+  meeting all rows of each countable sequence of positive sets.
+* `MadBlockSeed` → `MadBlockGround`. The internal CH construction meets
+  every earlier live requirement at every later stage. The seed excludes
+  finite maximal partitions. `Mad.Blocks.derives_ch` gives the object sentence.
+* `MadBlockCone` and `MadBlockLinked`. Below one condition of the given
+  generic, decisions of the gap endpoint are dense for each finite list
+  and cutoff. Each Fréchet-linked piece then has countably many possible
+  positive reports. See also [Mejía, §3](https://arxiv.org/abs/1803.05102)
+  for the relation of Fréchet-linkedness to preservation of MAD families.
+* `MadBlockImage` → `MadBlockLimit`. At high cofinality read a code on
+  the finite subsets of ω. At countable cofinality use
+  `BlockSplitting.countable_by_rows`. `MadBlockIteration` through
+  `MadBlockModels` derive the all-stage preservation statement and apply
+  it to both ω₂-stage extensions.
+
+称一个非空有限块组成的族为活跃的，如果对任意给定截点和有限多个旧成员，
+都有一个块完全落在截点之后且避开这有限多个成员的并。要求每个固定的
+活跃族都有如下性质，除了至多可数个例外，几乎不交族的每个成员都包含
+其中一个块。这个要求等价于统一空隙检验，能推出单个成员同时命中所有正行。
+在 CH 下，每一阶都处理全部仍然活跃的早期要求。单步保持先在泛型中选取
+一个条件，使每个有限名单与截点的端点判定在其下稠密，再逐块使用
+Fréchet-linked 性。不可数共尾极限读取有限块编码，可数共尾极限复用分裂族
+的判定表分解。对象层定理给出同一族在每一阶段的保持及两个终模型的精确取值。

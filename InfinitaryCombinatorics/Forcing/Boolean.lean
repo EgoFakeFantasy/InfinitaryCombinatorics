@@ -30,3 +30,4 @@ import InfinitaryCombinatorics.Forcing.Boolean.LocalStatements
 import InfinitaryCombinatorics.Forcing.Boolean.LocalClassification
 import InfinitaryCombinatorics.Forcing.Boolean.ConcreteSeparated
 import InfinitaryCombinatorics.Forcing.Boolean.ConcreteBlockSplitting
+import InfinitaryCombinatorics.Forcing.Boolean.ConcreteTight
