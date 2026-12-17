@@ -50,6 +50,7 @@ import MillerMadValues
 import MadSharedTheory
 import BinaryProper
 import BoundPrefix
+import BoundSentence
 import Lean
 
 open InfinitaryCombinatorics.CountableSupport
@@ -496,6 +497,24 @@ open InfinitaryCombinatorics.CountableSupport
 #print axioms Miller.checked_factor
 #print axioms Bounding.successor_row
 #print axioms Bounding.bounded_limit
+
+#print axioms Bounding.predict_active
+#print axioms Bounding.live_dense
+#print axioms Bounding.active_option
+#print axioms Bounding.live_iff
+#print axioms Bounding.envelope
+#print axioms Bounding.hull_envelope
+#print axioms Bounding.hull_bound
+#print axioms Bounding.prepare
+#print axioms Bounding.advance
+#print axioms Bounding.serial
+#print axioms Bounding.countable_limit
+#print axioms Bounding.iteration
+#print axioms Bounding.cofinal_iteration
+#print axioms Bounding.derives
+#print axioms Bounding.preserves
+#print axioms Sacks.derives_bounding_iteration
+#print axioms Silver.derives_bounding_iteration
 
 set_option maxHeartbeats 0 in
 open Lean Elab Command in
