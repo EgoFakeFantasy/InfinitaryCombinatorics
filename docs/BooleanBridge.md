@@ -569,3 +569,29 @@ and successor. Both minima are ℵ₂. `ed_widths_concrete` and
 ω₂ 长迭代强制 `antiTwo`。量词覆盖**最终模型中所有支撑无限的宽度**，
 包括恒等函数和后继函数，两个最小值都为 ℵ₂。`ed_widths_concrete` 和
 `anti_widths_concrete` 在同一模型里保留 `differenceTheory` 中的全部结论。
+
+### Cofinality restrictions and three low rows / 共尾性限制和三个小基数取值模型
+
+`derives_cofinalityLaws` uses the existing predicates for 𝔟, 𝔡 and 𝔰.
+It derives existence, ℵ₀ < 𝔭 ≤ 𝔥 ≤ min{𝔟, cf(𝔰)}, max{𝔟, 𝔰} ≤ cf(𝔡),
+regularity of 𝔥 and 𝔟, and regularity of 𝔠 when 𝔰 = 𝔠.
+Here 𝔭 uses strong finite intersection and absence of an infinite
+pseudointersection. The intersection witnessing 𝔥 need only fail to be dense.
+The internal unbounded-family proof supplies an empty intersection.
+
+The CH-ground countable-support iterations of length ω₂ from
+`derives_buildMillerDense`, `derives_buildSacksDense` and
+`derives_buildSilverDense` force 𝔭 = 𝔥 = ℵ₁ along with their previous joint
+values. The same structures witness `millerDenseTheory` and
+`perfectDenseTheory`, including the original terminal sentences.
+No tower-number comparison is needed.
+
+`derives_cofinalityLaws` 复用 𝔟、𝔡、𝔰 的原谓词，给出存在性、
+ℵ₀ < 𝔭 ≤ 𝔥 ≤ min{𝔟, cf(𝔰)}、max{𝔟, 𝔰} ≤ cf(𝔡)、𝔥 与 𝔟 正则，
+以及 𝔰 = 𝔠 时 𝔠 正则。𝔭 用具有强有限交性质且无无限伪交的族定义。
+𝔥 的见证只要求交不稠密，利用无界族构造出的见证还满足交为空。
+
+从 CH 地模型出发，在原来的 ω₂ 长可数支撑 Miller、Sacks 和 Silver
+迭代中，三个 `derives_build*Dense` 定理把 𝔭 = 𝔥 = ℵ₁ 加入原联合取值。
+`millerDenseTheory` 和 `perfectDenseTheory` 保留原终端闭句，沿用同一结构。
+这些证明没有调用塔数比较。
