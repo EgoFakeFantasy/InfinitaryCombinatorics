@@ -354,3 +354,19 @@ example : Consistent stemSplitTheory := anti_split_concrete
 #print axioms InfinitaryCombinatorics.Forcing.Boolean.ed_split_concrete
 #print axioms InfinitaryCombinatorics.Forcing.Boolean.anti_split_concrete
 end
+
+section
+open Forcing.Boolean YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project
+
+example : Derives ZFC buildEDTight := derives_buildEDTight
+example : Derives ZFC buildAntiTight := derives_buildAntiTight
+example : Consistent stemTightTheory := ed_tight_concrete
+example : Consistent stemTightTheory := anti_tight_concrete
+
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.Iteration.stem_tight_read
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.Iteration.stem_tight_model
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.derives_buildEDTight
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.derives_buildAntiTight
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.ed_tight_concrete
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.anti_tight_concrete
+end

@@ -41,6 +41,8 @@ if [[ ! -f "$lib/YesMetaZFC/Model/Forcing/Iteration/Proper/Extension.olean" ||
       ! -f "$lib/YesMetaZFC/SetTheory/Card/FiniteFiber.olean" ||
       ! -f "$lib/YesMetaZFC/SetTheory/Card/FiniteOrdinal.olean" ||
       ! -f "$lib/YesMetaZFC/Model/Forcing/Ground/CheckPool.olean" ||
+      ! -f "$lib/YesMetaZFC/Model/Forcing/Ground/TreeShift.olean" ||
+      ! -f "$lib/YesMetaZFC/SetTheory/Card/SmallEnumeration.olean" ||
       ! -f "$lib/YesMetaZFC/SetTheory/Card/FiniteFamilySpace.olean" ||
       ! -f "$lib/YesMetaZFC/SetTheory/Card/BoundedComparison.olean" ||
       ! -f "$lib/YesMetaZFC/Tactic/Witness/Standard.olean" ||
@@ -135,7 +137,10 @@ for module in SupportBound NamedStep RealTrace Reading CountableSupport CohenChe
     CheckedLaw CheckedFinite BlockTests BlockCutters BlockGround \
     BlockRows BlockName BlockPreservation BlockPrefix BlockTrace \
     BlockRowBound BlockLimit BlockIteration BlockSentence BlockValue \
-    BlockModels; do
+    BlockModels \
+    MadBlockTest MadBlockRows MadBlockSeed MadBlockChoice MadBlockHistory \
+    MadBlockGround MadBlockImage MadBlockCode MadBlockLimit MadBlockCone \
+    MadBlockLinked MadBlockIteration MadBlockFamilies MadBlockSentence MadBlockModels; do
   lean -o "$out/$module.olean" "$module.lean"
 done
 lean Audit.lean

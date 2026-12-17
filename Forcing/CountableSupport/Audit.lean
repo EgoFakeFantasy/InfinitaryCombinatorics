@@ -66,6 +66,7 @@ import FrechetPreservation
 import WeakValue
 import PromiseValues
 import BlockModels
+import MadBlockModels
 import Lean
 
 open InfinitaryCombinatorics.CountableSupport
@@ -719,6 +720,41 @@ open InfinitaryCombinatorics.CountableSupport
 #print axioms AntiLocalization.derives_block_iteration
 #print axioms Stem.ed_split
 #print axioms Stem.anti_split
+
+#print axioms Mad.Blocks.space
+#print axioms Mad.Blocks.omitted
+#print axioms Mad.Blocks.of_omitted
+#print axioms Mad.Blocks.one_hit
+#print axioms Mad.Blocks.maximal
+#print axioms Mad.Blocks.seed
+#print axioms Mad.Blocks.reserve
+#print axioms Mad.Blocks.prefix_bound
+#print axioms Mad.Blocks.diagonal
+#print axioms Mad.Blocks.extend_at
+#print axioms Mad.Blocks.history
+#print axioms Mad.Blocks.protected_of_history
+#print axioms Mad.Blocks.ground
+#print axioms Mad.Blocks.image_space
+#print axioms Mad.Blocks.reflect_gaps
+#print axioms Mad.Blocks.reflect_live
+#print axioms Mad.Blocks.from_code
+#print axioms Mad.Blocks.high
+#print axioms Mad.Blocks.low
+#print axioms Mad.Blocks.cone
+#print axioms Mad.Blocks.piece
+#print axioms Mad.Blocks.reports_small
+#print axioms Mad.Blocks.preserve
+#print axioms Mad.Blocks.iteration
+#print axioms Mad.Blocks.derives_ch
+#print axioms Mad.Blocks.from_ch
+#print axioms Mad.Blocks.all_rows
+#print axioms Mad.Blocks.derives
+#print axioms Mad.Blocks.small
+#print axioms Mad.Blocks.least
+#print axioms EventuallyDifferent.derives_mad_iteration
+#print axioms AntiLocalization.derives_mad_iteration
+#print axioms Stem.ed_tight
+#print axioms Stem.anti_tight
 
 set_option maxHeartbeats 0 in
 open Lean Elab Command in

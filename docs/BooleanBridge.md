@@ -663,3 +663,16 @@ sequence of infinite sets, with the splitter allowed to depend on the sequence.
 `ConcreteBlockSplitting` 把 𝔰 与 𝔰ω 的精确取值接入 ED 和反局部化的
 有限支撑迭代。在同一个扩张中保留原有的最终不同与反局部化取值。
 对扩张中每一列无限集，都有同一个地模型成员同时分裂整列，分裂者可以随列改变。
+
+### Tight MAD and independent families / 紧 MAD 族与独立族
+
+`ConcreteTight` gives two constructions of models of `stemTightTheory`
+and derives `buildEDTight` and `buildAntiTight`. In each model,
+𝔭 = 𝔥 = 𝔟 = 𝔰 = 𝔰ω = 𝔞 = ℵ₁ < 𝔡 = 𝔯 = 𝔲 = 𝔦 = 𝔠 = ℵ₂.
+The witness for 𝔞 is tight and a single member meets all rows in
+each countable sequence of positive sets. The theory also contains
+the earlier sentence `smallTightMad`.
+
+`ConcreteTight` 的两个模型都保留地模型中构造的紧 MAD 族。
+扩张中任意可数列正集都能由单个成员同时无限次命中。
+两个构造都给出上述取值和原有的 `smallTightMad`，特别是 𝔞 < 𝔦。
