@@ -144,6 +144,40 @@ variable (M : Structure.{u}) in
 set_predicate Possible_d / possible_m (H i x) in M :=
   ⟪∀ p ∈ H, ∃ s ∈ p, entry_sat_l(i, x, s)⟫
 
+include Z in
+/- Form the generic branch by choosing values supported by every tree
+in the filter. Dense decisions force all such choices to agree. -/
+theorem possible_branch {N : Structure.{u}} (Z' : N.Models ZFC)
+    (j : M.Domain → N.Domain) (inj : Function.Injective j)
+    (full : ∀ a y, N.mem y (j a) ↔ ∃ c, M.mem c a ∧ j c = y)
+    {H} (sub : N.MemberSubset H (j A))
+    (gen : Generic_d M A T A (fun q => N.mem (j q) H))
+    (decisions : ∀ i, M.mem i ω → ∃ p, N.mem (j p) H ∧ Decides_d M ω i p)
+    (level : ∀ r, M.mem r A → ∀ i, M.mem i ω → Reached_d M r i)
+    (le : ∀ r p, Entry_d M r p T → M.MemberSubset r p) :
+    let I := kpair_interpretation_l N Z'.1 (KP.exists_pair (ZF.modelsKP (ZFC.models_zf_l Z')))
+    ∃ g, N.IsSetFunctionFromTo I g (j ω) (j ω) ∧
+      ∀ i v, Entry_d N i v g → Possible_d N H i v := by
+  intro I
+  let ρ := (Definable.nilEnv H).push H
+  let φ : BinarySchema 1 := { code := closedₛ possible_m (.bound 2) (.bound 1) .newest }
+  have read i x : φ.denote ρ i x ↔ Possible_d N H i x :=
+    readₛ possible_sat_l N Z'.1 ((ρ.push i).push x) (.bound 2) (.bound 1) .newest
+  have edge := image_entry_iff_l j inj full (KP.exists_pair kp) Z'.1
+  obtain_dep ⟨g, fn, law⟩ := ZFC.uniformize_formula_l I Z' φ ρ (X := j ω) (Y := j ω) (by
+    intro a ha
+    obtain ⟨i, hi, rfl⟩ := (full ω a).mp ha
+    obtain_dep ⟨p, hp, x, hx, fix⟩ := decisions i hi
+    refine ⟨j x, (full ω _).mpr ⟨x, hx, rfl⟩, (read _ _).mpr ?_⟩
+    intro b hb
+    obtain ⟨q, _, rfl⟩ := (full A b).mp (sub b hb)
+    obtain_dep ⟨r, hr, rp, rq⟩ := gen.directed p q hp hb
+    obtain_dep ⟨s, hs, y, iy⟩ := level r (gen.proper r hr).1 i hi
+    have eq := fix s (le r p rp s hs) y iy
+    subst y
+    exact ⟨j s, (full q _).mpr ⟨s, le r q rq s hs, rfl⟩, (edge _ _ _).mp iy⟩)
+  exact ⟨g, fn, fun i v iv => (read i v).mp (law i v iv)⟩
+
 /-- Form the generic branch by choosing values supported by every tree
 in the filter. Dense decisions force all such choices to agree. -/
 theorem branch {N : Structure.{u}} (Z' : N.Models ZFC) (hw : M.IsOmega ω)
@@ -155,28 +189,15 @@ theorem branch {N : Structure.{u}} (Z' : N.Models ZFC) (hw : M.IsOmega ω)
     ∃ g, N.IsSetFunctionFromTo I g (j ω) (j ω) ∧
       ∀ p i x, N.mem (j p) H → M.mem i ω → Fixes_d M p i x → Entry_d N (j i) (j x) g := by
   intro I
-  let ρ := (Definable.nilEnv H).push H
-  let φ : BinarySchema 1 := { code := closedₛ possible_m (.bound 2) (.bound 1) .newest }
-  have read i x : φ.denote ρ i x ↔ Possible_d N H i x :=
-    readₛ possible_sat_l N Z'.1 ((ρ.push i).push x) (.bound 2) (.bound 1) .newest
   have edge := image_entry_iff_l j inj full (KP.exists_pair kp) Z'.1
-  obtain_dep ⟨g, fn, law⟩ := ZFC.uniformize_formula_l I Z' φ ρ (X := j ω) (Y := j ω) (by
-    intro a ha
-    obtain ⟨i, hi, rfl⟩ := (full ω a).mp ha
-    obtain_dep ⟨p, hp, x, hx, fix⟩ := decide_dense Z hw pos gen hi
-    refine ⟨j x, (full ω _).mpr ⟨x, hx, rfl⟩, (read _ _).mpr ?_⟩
-    intro b hb
-    obtain ⟨q, _, rfl⟩ := (full A b).mp (sub b hb)
-    obtain_dep ⟨r, hr, rp, rq⟩ := gen.directed p q hp hb
-    obtain_dep ⟨s, hs, y, iy⟩ := levels Z hw pos (gen.proper r hr).1 i hi
-    have eq := fix s (((pos.2.2.2 r p).mp rp).2.2 s hs) y iy
-    subst y
-    exact ⟨j s, (full q _).mpr ⟨s, ((pos.2.2.2 r q).mp rq).2.2 s hs, rfl⟩, (edge _ _ _).mp iy⟩)
+  obtain_dep ⟨g, fn, law⟩ := possible_branch Z Z' j inj full sub gen
+    (fun _ hi => decide_dense Z hw pos gen hi) (fun _ hp => levels Z hw pos hp)
+    (fun r p rp => ((pos.2.2.2 r p).mp rp).2.2)
   refine ⟨g, fn, ?_⟩
   intro p i x hp hi fix
   obtain_dep ⟨v, hv, iv⟩ := fn.2.2 _ ((full ω _).mpr ⟨i, hi, rfl⟩)
   obtain ⟨y, _, rfl⟩ := (full ω v).mp hv
-  obtain_dep ⟨t, ht, it⟩ := (read _ _).mp (law _ _ iv) _ hp
+  obtain_dep ⟨t, ht, it⟩ := law _ _ iv _ hp
   obtain ⟨s, hs, rfl⟩ := (full p t).mp ht
   have eq := fix s hs y ((edge _ _ _).mpr it)
   exact eq ▸ iv

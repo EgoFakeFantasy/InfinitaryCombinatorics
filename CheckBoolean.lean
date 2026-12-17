@@ -157,3 +157,16 @@ example : Consistent (YesMetaZFC.SetTheory.Theory.insert longSlalom ZFC) :=
 #print axioms InfinitaryCombinatorics.Forcing.Boolean.derives_buildLocalization
 #print axioms InfinitaryCombinatorics.Forcing.Boolean.localization_concrete
 end
+
+section
+open Forcing.Boolean YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project
+
+example : Derives ZFC buildLaver := derives_buildLaver
+example : Consistent (YesMetaZFC.SetTheory.Theory.insert laverTwo ZFC) :=
+  laver_concrete.1
+example : Consistent (YesMetaZFC.SetTheory.Theory.insert longBD ZFC) :=
+  laver_concrete.2
+
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.derives_buildLaver
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.laver_concrete
+end

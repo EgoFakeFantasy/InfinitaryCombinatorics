@@ -1,0 +1,87 @@
+import LaverJoin
+
+namespace InfinitaryCombinatorics.CountableSupport
+
+open YesMetaZFC YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project
+open YesMetaZFC.Model.Forcing.Internal
+universe u
+variable {M : SetTheory.Structure.{u}} (Z : M.Models ZFC)
+local_alias "zf" => ZFC.models_zf_l Z
+local_alias "pairs" => kpair_interpretation_l M (And.left Z) (KP.exists_pair (ZF.modelsKP zf))
+local_alias "kp" => ZF.modelsKP (ZFC.models_zf_l Z)
+
+
+namespace Laver
+open YesMetaZFC.SetTheory.Descriptive Miller
+variable {ω S A T B R p q r t s v u x D : M.Domain}
+local_alias "order" => TreeFactor.TreeOrder_d (M := M) test ω A T S
+local_alias "aux" => Miller.Poset_d pairs ω B R S
+
+/-- If no pure refinement meets the dense set on a barrier, prune
+to paths avoiding all good nodes. Every remaining node above the
+trunk still has unboundedly many immediate successors. -/
+theoremₛ pure (hw : M.IsOmega ω) (pos : order) (m : aux) (hp : M.mem p A)
+    (ht : M.mem t p) (split : Split_d pairs ω p t) (dense : Dense_set_d M A T A D) :
+    Good_d pairs ω S A D t p := by
+  apply Classical.byContradiction
+  intro bad
+  obtainₛ r,cut := ⟪x ∈ p | Miller.cone_sat_l(t,x) ∧
+    ∀ v ∈ p, t ⊆ v → v ⊆ x → ¬ good_sat_l(ω,S,A,D,v,p)⟫ using pairs
+  have sub : M.MemberSubset r p := fun x hx => ((cut x).mp hx).1
+  have tree := (trees Z pos hp).2.1
+  have down : Tree_d (M := M) S r := by
+    refine ⟨go sub tree.1,?_⟩
+    intro x hx v vs vx
+    obtain ⟨xp,comp,avoid⟩ := (cut x).mp hx
+    refine (cut v).mpr ⟨tree.2 x xp v vs vx,?_,fun y hy ty yv => avoid y hy ty (go yv vx)⟩
+    rcases comp with xt | tx
+    · exact .inl (go vx xt)
+    exact compare Z hw m vs (tree.1 t ht) (tree.1 x xp) vx tx
+  have stem : Trunk_d pairs ω r t := by
+    refine ⟨(cut t).mpr ⟨ht,.inl fun _ h => h,?_⟩,fun x hx => ((cut x).mp hx).2.1,?_⟩
+    · intro v _ tv vt
+      have eq := Z.1.eq_of_same_members v t fun y => ⟨vt y,tv y⟩
+      exact eq.symm ▸ bad
+    intro x hx tx n hn
+    obtain ⟨xp,_,avoid⟩ := (cut x).mp hx
+    apply Classical.byContradiction
+    intro few
+    apply avoid x xp tx (fun _ h => h)
+    apply join Z hw pos m hp xp
+    intro i hi
+    obtain_dep ⟨a,ha,na,ia⟩ : ∃ a, M.mem a ω ∧ M.mem n a ∧ M.mem i a := by
+      rcases (hw.isOrdinal kp).wellOrder.linear.compare i hi n hn with eq | il | nl
+      · obtain_dep ⟨a,sa,ha⟩ := hw.1.2 n hn
+        exact ⟨a,ha,sa.predecessor_mem,(sa i).mpr (.inr eq)⟩
+      · obtain_dep ⟨a,sa,ha⟩ := hw.1.2 n hn
+        exact ⟨a,ha,sa.predecessor_mem,(sa i).mpr (.inl il)⟩
+      obtain_dep ⟨a,sa,ha⟩ := hw.1.2 i hi
+      exact ⟨a,ha,(sa n).mpr (.inl nl),sa.predecessor_mem⟩
+    obtain_dep ⟨b,hb,ab,u,up,ext⟩ := fork Z hw pos m hp split x xp tx a ha
+    have lt := ((hw.isOrdinal kp).mem hb).transitive a ab
+    refine ⟨b,hb,lt i ia,u,up,ext,?_⟩
+    apply Classical.byContradiction
+    intro no
+    refine few ⟨b,hb,lt n na,u,(cut u).mpr ⟨up,.inr (go tx (Fseq_end_d.subset_l pairs ext)),?_⟩,ext⟩
+    intro v vp tv vu
+    by_cases vx : M.MemberSubset v x
+    · exact avoid v vp tv vx
+    have uv := child Z hw m (tree.1 v vp) ext vx (.inl vu)
+    have eq := Z.1.eq_of_same_members v u fun y => ⟨vu y,uv y⟩
+    exact eq.symm ▸ no
+  have hr := member Z pos ⟨m.1,down,t,stem⟩
+  obtain_dep ⟨q,qr,qd⟩ := dense.2 r hr (fun eq => KP.mem_irrefl_d kp A (eq ▸ hr))
+  have inc := ((pos.2.2.2 q r).mp qr.2.2).2.2
+  obtain_dep ⟨_,_,v,tr⟩ := trees Z pos qr.1
+  have tv := stem_le Z hw pos m hr stem (x := v) (by
+    intro n hn
+    obtain_dep ⟨a,ha,na,y,hy,e⟩ := tr.2.2 v tr.1 (fun _ h => h) n hn
+    exact ⟨a,ha,na,y,inc y hy,e⟩)
+  obtain ⟨vp,_,avoid⟩ := (cut v).mp (inc v tr.1)
+  refine avoid v vp tv (fun _ h => h) ⟨q,qr.1,go inc sub,tr,?_⟩
+  intro Y _ tallY
+  obtain_dep ⟨y,hy⟩ := tallY.1
+  exact ⟨y,hy,q,qr.1,qd,fun _ e _ => e⟩
+
+end Laver
+end InfinitaryCombinatorics.CountableSupport

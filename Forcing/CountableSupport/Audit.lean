@@ -44,6 +44,7 @@ import MillerOmegaTwoExact
 import MillerPBaseForced
 import MillerJointBases
 import LocalizationContinuum
+import LaverValues
 import MathiasMadForced
 import MillerMadValues
 import MadSharedTheory
@@ -449,6 +450,18 @@ open InfinitaryCombinatorics.CountableSupport
 #print axioms finite_continuum
 #print axioms Localization.captures
 #print axioms Localization.terminal_generic
+#print axioms Laver.pure
+#print axioms Laver.run
+#print axioms Laver.fusion
+#print axioms Laver.master
+#print axioms Laver.proper
+#print axioms Laver.proper_iteration
+#print axioms Laver.sepFactor
+#print axioms Laver.realSized
+#print axioms Laver.fast_dense
+#print axioms Laver.dominates
+#print axioms Laver.exact_values
+#print axioms Laver.terminal_generic
 #print axioms Values.derives_millerKeepsPBase
 #print axioms Values.miller_preserves_pbase
 #print axioms Values.derives_millerJointForced
