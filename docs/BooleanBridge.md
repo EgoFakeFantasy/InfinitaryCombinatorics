@@ -618,3 +618,19 @@ keeps the previous sentences in one consistent theory.
 终端闭句遍历扩张中所有趋于无穷的宽度，两个极小值同时等于 ℵ₂，
 并与 𝔟 = 𝔡 = 𝔯 = 𝔲 = 𝔦 = 𝔞 = 𝔠 = ℵ₂ 在同一个模型中成立。
 `localization_widths_concrete` 还保留先前的取值闭句。
+
+### Localization at finite liminf / 宽度下极限有限时的局部化
+
+For a width h that does not diverge, `derives_finiteLaws` finds the first
+m that h does not eventually exceed. Then 𝔟(Locₕ) = m+1. If m > 0,
+𝔡(Locₕ) = 𝔠. If m = 0, no slalom catches even one real eventually, so
+no dominating minimum exists. These are ZFC calculations.
+`derives_buildLocalizationAll` places this case and the divergent case
+in one sentence quantified over every width in the extension, and
+`localization_all_concrete` adds it to the earlier joint theory.
+
+对于不趋于无穷的宽度 h，`derives_finiteLaws` 取 h 不能最终超过的最小自然数 m。
+在 ZFC 内有 𝔟(Locₕ) = m+1。若 m > 0，则 𝔡(Locₕ) = 𝔠。若 m = 0，
+没有滑道能最终捕获任何实数，支配极小值不存在。
+`derives_buildLocalizationAll` 将有限下极限与趋于无穷两类情况合入同一闭句，
+遍历扩张中的全部宽度。`localization_all_concrete` 保留原联合取值并加入该闭句。

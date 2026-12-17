@@ -27,3 +27,4 @@ import InfinitaryCombinatorics.Forcing.Boolean.ConcreteDifference
 import InfinitaryCombinatorics.Forcing.Boolean.ConcreteAnti
 import InfinitaryCombinatorics.Forcing.Boolean.ConcreteDense
 import InfinitaryCombinatorics.Forcing.Boolean.LocalStatements
+import InfinitaryCombinatorics.Forcing.Boolean.LocalClassification

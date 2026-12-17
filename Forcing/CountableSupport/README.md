@@ -701,3 +701,21 @@ argument as the distributivity number.
 `WidthCoding.local_reduction`，从 h 局部化归约到任意 k 局部化。
 当两个宽度都趋于无穷时可作双向归约。`LocalCountable` 利用到 ω 的单射
 同时处理整个内部可数族。`RelationalMinima` 复用分配数的序数极小化证明。
+
+### Finite liminf / 有限下极限
+
+`DifferenceFamily` codes subsets of ω by their finite restrictions.
+`FiniteThreshold` chooses a single internal bound on all pairwise
+separation thresholds and all capture thresholds in a finite family.
+`NarrowSlots` uses a slot of width at most m after that bound.
+Thus one slalom catches at most m members of the eventually different
+family. `ContinuumCover` turns this into a lower bound of 𝔠 on the size
+of a cover, and `FiniteLocalValues` produces the m+1 obstruction.
+Neither m nor any finite set used in the proof has to be externally standard.
+
+`DifferenceFamily` 把自然数子集编码为有限截段的序列。
+`FiniteThreshold` 在模型内部同时界住有限族的逐对分离阈值和捕获阈值。
+`NarrowSlots` 在界后取宽度至多为 m 的槽，推出一个滑道至多捕获最终不同族中的
+m 个成员。`ContinuumCover` 据此给出覆盖大小的下界 𝔠，
+`FiniteLocalValues` 构造大小为 m+1 的障碍族。证明对模型内的有限性成立，
+不要求 m 或有限集在外部是标准的。
