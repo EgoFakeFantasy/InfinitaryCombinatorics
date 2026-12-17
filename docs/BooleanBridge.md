@@ -215,7 +215,7 @@ facts also prove initiality. `Point.all_smaller` handles mixed ordinals.
 | `random_exact` | 𝔰 = ℵ₁ < 𝔯 = 𝔠, 𝔟, 𝔡 < 𝔠 | Random product on 2^𝔠 coordinates / 随机乘积 |
 | `cohen_exact` | 𝔟 = 𝔰 = ℵ₁ < 𝔡 = 𝔯 = 𝔠 | Cohen product on 2^ℵ₁ coordinates / Cohen 乘积 |
 | `hechler_exact` | ℵ₁ < 𝔟 = 𝔡 = 𝔯 = 𝔠 | Finite support, length (𝔠)⁺ / 有限支撑 |
-| `ed_exact` | ℵ₁ < 𝔡 = 𝔯 = 𝔠 | Same length / 同一长度 |
+| `ed_exact.1` | ℵ₁ < 𝔡 = 𝔯 = 𝔠 | Same length / 同一长度 |
 | `ed_exact.2` | 𝔟 = ℵ₁ < 𝔡 = 𝔯 = 𝔠 | Ground 𝔟 = ℵ₁ / 地模型假设 |
 | `single_step_consistent` | 𝔟 = 𝔡 = 𝔰 = 𝔯 = 𝔠 = ℵ₁ | Ground CH / 地模型 CH |
 | `long_consistent` | ℵ₁ < 𝔟 = 𝔡 = 𝔠 | LongLimit, proper small stages, ground CH, regular length above ℵ₁ of full cofinality, nontrivial algebra, Laver or localization steps |
@@ -258,7 +258,7 @@ index. It never chooses a ground index at an ultrafilter.
 `FamilyModels` and `FamilySteps` export the Boolean top proofs and the
 corresponding syntactic consistency results. The two products in
 `random_exact` and `random_families` have different index sizes.
-后两种随机乘积取不同数量的坐标，不能把它们的联合取值混在同一个模型中。
+这两个定理的随机乘积取不同数量的坐标，不能把它们的联合取值混在同一个模型中。
 
 ## Eventual difference and slaloms / 最终不同与定位
 
@@ -284,3 +284,79 @@ The first three sentences include ℵ₁ < 𝔠. The third uses the finite
 support ED presentation. The last uses ground CH and a small proper step.
 前三行均在闭句里断言 ℵ₁ < 𝔠。第三行使用有限支撑 ED 迭代，未给出定位取值。
 最后一行基于地模型 CH 下的小 proper 单步扩张。
+
+## Independent families and simultaneous splitting / 独立族与同时分裂
+
+`Cells → CellLower → Independent` handles finite mixtures of arbitrary
+internal subfamilies. The lower bound uses the computed reaping number
+to split all cells simultaneously. The upper bound uses the existing
+maximal independent names. `InfiniteRows → OmegaSplit → OmegaModels`
+reads an entire sequence of infinite sets before choosing a single splitter.
+
+独立数的搬运使用同一布尔代数上的收割数下界与极大独立族上界。
+这里的 𝔰ω 要求对每个内部序列找到同一个实数分裂它的所有项。
+
+| Theorem / 定理 | Joint values / 联合取值 | Assumptions / 前提 |
+|---|---|---|
+| `ed_coordinates.1` | ℵ₁ = 𝔟 = 𝔰 = 𝔰ω < 𝔡 = 𝔯 = 𝔲 = 𝔦 = 𝔠 | ED coordinates, no ground CH / 无需 CH |
+| `ed_coordinates.2` | The earlier `edGap` sentence / 原闭句 | No assumption on ground 𝔟 / 无地模型 𝔟 假设 |
+| `large_indep_consistent` | ℵ₁ < 𝔯 = 𝔲 = 𝔦 = 𝔠 | Hechler |
+| `omega_gap_consistent` | ℵ₁ = 𝔰 = 𝔰ω < 𝔯 = 𝔲 = 𝔦 = 𝔠 | Cohen, also random via `product_omega` / 两种乘积 |
+| `omega_ch_consistent` | ℵ₁ = 𝔞 = 𝔰 = 𝔰ω = 𝔯 = 𝔲 = 𝔦 = 𝔠 | Small proper step over CH / 地模型 CH |
+| `long_slalom_consistent` | ℵ₁ < 𝔟 = 𝔡 = 𝔟(Loc h) = 𝔡(Loc h) = 𝔠 | Same long-limit hypotheses as `long_localizer` / 同长极限前提 |
+
+The coordinate sentence also asserts both ED and both anti-localization
+minima are 𝔠 at successor width. The long localization sentence quantifies
+a growing width whose checked name is supplied by the given steps.
+坐标闭句同时给出最终不同和后继宽度反定位的四个最小基数。长定位闭句中的宽度
+来自给定迭代步骤，证明在模型内趋于无穷。
+
+
+## Joint sentences / 联合闭句
+
+`Words → PredictionTable → PredictorCode → PredictionRead → Prediction` reads
+an internal predictor as one infinite domain and a table on finite words.
+`PredictionModels` combines the resulting two minima with the other
+computations in the **same** product. Each row below also includes all three
+tail pairs from its row of the earlier table, with width n + 1.
+
+预测器的读值同时处理无限定义域和有限序列上的预测表。下表每行都在同一个乘积
+中证明，并在同一个闭句里包含上表相应的三对取值，宽度为 n + 1。两行均无需地模型 CH。
+
+| Entry / 入口 | Common values / 共同取值 | Additional values / 其他取值 |
+|---|---|---|
+| `cohen_prediction` | ℵ₁ = 𝔰 = 𝔰ω = evasion < 𝔯 = 𝔲 = 𝔦 = prediction = 𝔠 | 𝔟 = ℵ₁, 𝔡 = 𝔠 |
+| `random_prediction` | ℵ₁ = 𝔰 = 𝔰ω = evasion < 𝔯 = 𝔲 = 𝔦 = prediction = 𝔠 | 𝔟, 𝔡 < 𝔠 |
+
+`mixed_consistent` uses equal numbers of random and Cohen coordinates.
+It gives ℵ₁ = 𝔟 < 𝔡 = 𝔠 and all three tail pairs (ℵ₁, 𝔠).
+`mixed_loc_top` allows |J| ≤ |I| for the Cohen and random coordinates,
+respectively, with |I| > ℵ₁ and |I|^ℵ₀ = |I|. For any growing ground
+width, its name witnesses the two localization minima (ℵ₁, 𝔠).
+
+等势混合乘积同时得到 ℵ₁ = 𝔟 < 𝔡 = 𝔠 和三对 (ℵ₁, 𝔠)。
+若 Cohen 坐标数不超过随机坐标数 κ，κ > ℵ₁ 且 κ^ℵ₀ = κ，
+`mixed_loc_consistent` 给出存在增长宽度使定位两数分别为 ℵ₁ 和 𝔠 的一致性。
+连续统下界只用随机坐标。
+
+## Single steps and long systems / 单步与长迭代系统
+
+| Entry / 入口 | Internal values / 内部取值 | Host inputs / 宿主前提 |
+|---|---|---|
+| `single_miller_consistent` | 𝔟 = ℵ₁ | Ground 𝔟 = ℵ₁ / 地模型 𝔟 = ℵ₁ |
+| `single_ed_consistent` | ℵ₁ = 𝔟 < 𝔡 = 𝔠 | Ground ℵ₁ = 𝔟 < 𝔡 = 𝔠 / 地模型中同式成立 |
+| `miller_long` | ℵ₁ < 𝔡 = 𝔠 | Long limit with Miller successors / 长极限和 Miller 后继分解 |
+| `mathias_long` | ℵ₁ < 𝔟 = 𝔡 = 𝔰 = 𝔠 | Long limit with Mathias successors / 长极限和 Mathias 后继分解 |
+| `ed_two_consistent` | ℵ₁ = 𝔟 = 𝔰 = 𝔰ω = 𝔞 < 𝔡 = 𝔯 = 𝔲 = 𝔦 = 𝔠 = ℵ₂ | Ground CH / 地模型 CH |
+| `laver_two_consistent` | 𝔟 = 𝔡 = 𝔠 = ℵ₂ | Ground CH, Laver projections / 地模型 CH 和 Laver 投影系统 |
+| `localizer_two_consistent` | 𝔟 = 𝔡 = 𝔟(Loc h) = 𝔡(Loc h) = 𝔠 = ℵ₂ | Ground CH, localization projections, growing width / 地模型 CH、定位投影系统和增长宽度 |
+
+The long systems use the size, properness, CH, regularity and cofinality
+assumptions of `long_consistent`. The last two rows take the compatible
+projections, support bounds, stage sizes and successor maps of
+`AlephTwoValues`, with proper Laver stages or ccc localization stages.
+`Point.next_card` tests every internal ordinal below the proposed successor.
+
+长极限的大小、proper 性、CH、正则性与共尾性假设同 `long_consistent`。
+末两行还依赖 `AlephTwoValues` 中相容投影、支撑界、阶段大小与后继映射，
+Laver 的各阶段要求 proper，定位的各阶段要求 ccc。后继基数的验证覆盖任意内部小序数。

@@ -82,3 +82,29 @@ example {B : Type} [CompleteBooleanAlgebra B] (U : Point B)
 #print axioms InfinitaryCombinatorics.Forcing.Boolean.random_difference
 #print axioms InfinitaryCombinatorics.Forcing.Boolean.iterated_difference
 #print axioms InfinitaryCombinatorics.Forcing.Boolean.proper_difference_consistent
+
+open Forcing.Boolean YesMetaZFC.SetTheory.Definitional.Project in
+example : Consistent (YesMetaZFC.SetTheory.Theory.insert edGap YesMetaZFC.SetTheory.ZFC) :=
+  ed_coordinates.2
+
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.ed_coordinates
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.large_indep_consistent
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.omega_gap_consistent
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.omega_ch_consistent
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.long_slalom_consistent
+
+open Forcing.Boolean YesMetaZFC.SetTheory.Definitional.Project in
+example : Consistent (YesMetaZFC.SetTheory.Theory.insert randomPredict YesMetaZFC.SetTheory.ZFC) :=
+  random_prediction
+
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.random_prediction
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.cohen_prediction
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.mixed_consistent
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.single_ed_consistent
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.single_miller_consistent
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.miller_long
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.mathias_long
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.ed_two_consistent
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.laver_two_consistent
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.localizer_two_consistent
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.mixed_loc_consistent
