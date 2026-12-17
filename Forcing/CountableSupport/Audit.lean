@@ -64,6 +64,7 @@ import RelationalMinima
 import FiniteLocalValues
 import FrechetPreservation
 import WeakValue
+import PromiseValues
 import Lean
 
 open InfinitaryCombinatorics.CountableSupport
@@ -663,6 +664,26 @@ open InfinitaryCombinatorics.CountableSupport
 #print axioms WeakBounding.same_first
 #print axioms WeakBounding.least
 #print axioms WeakBounding.one
+
+#print axioms Stem.Limit.free
+#print axioms Stem.Limit.common
+#print axioms Stem.Limit.rank
+#print axioms Stem.Limit.reflect
+#print axioms Stem.Limit.unique_ed
+#print axioms Stem.Limit.ed_promise
+#print axioms Stem.Limit.slot_size
+#print axioms Stem.Limit.anti_promise
+#print axioms Stem.Limit.assemble
+#print axioms Stem.Limit.linked
+#print axioms Stem.Limit.sigma
+#print axioms Stem.Limit.ed_sigma
+#print axioms Stem.Limit.anti_sigma
+#print axioms EventuallyDifferent.derives_sigma_frechet
+#print axioms AntiLocalization.derives_sigma_frechet
+#print axioms EventuallyDifferent.derives_weak_iteration
+#print axioms AntiLocalization.derives_weak_iteration
+#print axioms Stem.ed_separated
+#print axioms Stem.anti_separated
 
 set_option maxHeartbeats 0 in
 open Lean Elab Command in

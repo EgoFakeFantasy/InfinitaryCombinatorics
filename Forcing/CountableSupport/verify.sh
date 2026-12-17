@@ -36,6 +36,8 @@ if [[ ! -f "$lib/YesMetaZFC/Model/Forcing/Iteration/Proper/Extension.olean" ||
       ! -f "$lib/YesMetaZFC/SetTheory/Card/ChoiceCardinality.olean" ||
       ! -f "$lib/YesMetaZFC/SetTheory/Combinatorics/Mildenberger.olean" ||
       ! -f "$lib/YesMetaZFC/SetTheory/Card/Cofinality/Existence.olean" ||
+      ! -f "$lib/YesMetaZFC/SetTheory/Filter/AlmostChain.olean" ||
+      ! -f "$lib/YesMetaZFC/SetTheory/Filter/FiniteBase.olean" ||
       ! -f "$lib/YesMetaZFC/SetTheory/Card/FiniteFiber.olean" ||
       ! -f "$lib/YesMetaZFC/SetTheory/Card/FiniteOrdinal.olean" ||
       ! -f "$lib/YesMetaZFC/Model/Forcing/Ground/CheckPool.olean" ||
@@ -126,7 +128,10 @@ for module in SupportBound NamedStep RealTrace Reading CountableSupport CohenChe
     FiniteLocalValues \
     BoundCutoff BoundWitnesses BoundRows BoundSelection WeakLimit \
     WeakIteration WeakSentence FrechetLinked FrechetGood FrechetPreservation \
-    WeakValue; do
+    WeakValue \
+    PromiseFilter PromiseRanks PromiseTrace PromiseED PromiseAnti \
+    PromiseSide PromiseMeet PromiseLinked PromiseCover PromiseSentence \
+    PromiseValues; do
   lean -o "$out/$module.olean" "$module.lean"
 done
 lean Audit.lean
