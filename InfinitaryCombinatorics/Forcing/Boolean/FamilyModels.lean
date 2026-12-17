@@ -33,15 +33,21 @@ def largeFamilies : Sentence := ⟨largeFamilies_m,largeFamilies_m_freeClosed⟩
 def smallFamilies : Sentence := ⟨smallFamilies_m,smallFamilies_m_freeClosed⟩
 def randomFamilies : Sentence := ⟨randomFamilies_m,randomFamilies_m_freeClosed⟩
 
-theorem hechler_families {κ : Cardinal.{0}} (reg : κ.IsRegular) (big : ℵ₁ < κ) (pow : κ ^ ℵ₀ = κ) :
-    ∃ C : Presentation κ.ord.ToType (· ≤ ·), sentence C.Algebra largeFamilies = ⊤ := by
-  obtain ⟨C,c,v,b,mad⟩ := hechler_values reg (aleph0_lt_aleph_one.trans big) pow
-  refine ⟨C,top_unique (le_of_points fun U _ => (U.sentence_iff _).mp ?_)⟩
+theorem large_families_top {κ : Cardinal.{0}} (C : Presentation κ.ord.ToType (· ≤ ·))
+    (big : ℵ₁ < κ) (pow : κ ^ ℵ₀ = κ) (c : C.ContinuumValue) (v : SharedValues C.Algebra κ)
+    (b : BoundingValue PartitionName PartitionName (leStar (B := C.Algebra)) κ)
+    (mad : MADValue C.Algebra κ) : sentence C.Algebra largeFamilies = ⊤ := by
+  refine top_unique (le_of_points fun U _ => (U.sentence_iff _).mp ?_)
   obtain ⟨P,hP⟩ := stem_base C big pow c v U
   rw [Structure.satisfiesSentence_iff]
   intro f
   exact (largeFamilies_sat_l U.pairs U.extensional (⟨Fin.elim0,f⟩ : Env U.model 0)).mpr
     ⟨_,_,_,P,hP,U.bound_at b,U.ultra_at v.2.2.1,U.ad_at mad⟩
+
+theorem hechler_families {κ : Cardinal.{0}} (reg : κ.IsRegular) (big : ℵ₁ < κ) (pow : κ ^ ℵ₀ = κ) :
+    ∃ C : Presentation κ.ord.ToType (· ≤ ·), sentence C.Algebra largeFamilies = ⊤ := by
+  obtain ⟨C,c,v,b,mad⟩ := hechler_values reg (aleph0_lt_aleph_one.trans big) pow
+  exact ⟨C,large_families_top C big pow c v b mad⟩
 
 theorem hechler_families_consistent :
     Consistent (YesMetaZFC.SetTheory.Theory.insert largeFamilies ZFC) := by
@@ -60,20 +66,29 @@ theorem ed_families (ch : (𝔠 : Cardinal.{0}) = ℵ₁) :
   exact (smallFamilies_sat_l U.pairs U.extensional (⟨Fin.elim0,f⟩ : Env U.model 0)).mpr
     ⟨_,_,_,P,hP,U.bound_at b,U.split_at s,U.ultra_at v.2.2.1,U.ad_at kept.2.2⟩
 
-theorem cohen_families (ch : (𝔠 : Cardinal.{0}) = ℵ₁) :
-    ∃ I : Type, Nontrivial (Cohen.Algebra I) ∧ sentence (Cohen.Algebra I) smallFamilies = ⊤ := by
-  obtain ⟨I,size,lt,nt,_,_,_,b,d,s,r⟩ := Cohen.separation
-  have pow : #I ^ ℵ₀ = #I := by
-    rw [size,← power_mul,mul_eq_max aleph0_lt_aleph_one.le le_rfl,
-      max_eq_left aleph0_lt_aleph_one.le]
+theorem cohen_families_top {I : Type} (ch : (𝔠 : Cardinal.{0}) = ℵ₁)
+    (lt : ℵ₁ < #I) (pow : #I ^ ℵ₀ = #I) :
+    sentence (Cohen.Algebra I) smallFamilies = ⊤ := by
+  have b := Cohen.bounding lt.le
+  have d := Cohen.dominating lt.le pow
+  have s := Cohen.splitting lt.le
+  have r := Cohen.reaping lt.le pow
   have cnt := count_sequences (Cohen.size (aleph0_lt_aleph_one.trans lt).le pow) pow
-  refine ⟨I,nt,top_unique (le_of_points fun U _ => (U.sentence_iff _).mp ?_)⟩
+  refine top_unique (le_of_points fun U _ => (U.sentence_iff _).mp ?_)
   obtain ⟨P,hw,hk,hp,hc,big,hs,hr⟩ := U.product_base lt cnt s r
   rw [Structure.satisfiesSentence_iff]
   intro f
   exact (smallFamilies_sat_l U.pairs U.extensional (⟨Fin.elim0,f⟩ : Env U.model 0)).mpr
     ⟨_,_,_,P,⟨hw,hk,hp,hc,big,U.dom_at d,hr⟩,U.bound_at b,hs,
       U.ultra_at (Cohen.ultra lt.le pow),U.ad_at (Cohen.mad I ch)⟩
+
+theorem cohen_families (ch : (𝔠 : Cardinal.{0}) = ℵ₁) :
+    ∃ I : Type, Nontrivial (Cohen.Algebra I) ∧ sentence (Cohen.Algebra I) smallFamilies = ⊤ := by
+  obtain ⟨I,size,lt,nt,_⟩ := Cohen.separation
+  have pow : #I ^ ℵ₀ = #I := by
+    rw [size,← power_mul,mul_eq_max aleph0_lt_aleph_one.le le_rfl,
+      max_eq_left aleph0_lt_aleph_one.le]
+  exact ⟨I,nt,cohen_families_top ch lt pow⟩
 
 theorem small_families_consistent (ch : (𝔠 : Cardinal.{0}) = ℵ₁) :
     Consistent (YesMetaZFC.SetTheory.Theory.insert smallFamilies ZFC) := by

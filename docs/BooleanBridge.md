@@ -360,3 +360,33 @@ projections, support bounds, stage sizes and successor maps of
 长极限的大小、proper 性、CH、正则性与共尾性假设同 `long_consistent`。
 末两行还依赖 `AlephTwoValues` 中相容投影、支撑界、阶段大小与后继映射，
 Laver 的各阶段要求 proper，定位的各阶段要求 ccc。后继基数的验证覆盖任意内部小序数。
+
+## Preserved comparisons and joint theories / 保持的比较与联合理论
+
+`Comparisons → RandomComparisons → JointTheories` reuses the same checked
+ordinal readers for strict inequalities and equalities. At each link of
+ℵ₁ ≤ 𝔟 ≤ 𝔡 ≤ 𝔠 the host selects one of two closed sentences. Strictness
+uses ordinal membership, equality uses one witness for both values.
+`groundBD` adds the first two selected sentences to ZFC and `groundBDC`
+also adds the third. These theories describe the actual ground pattern.
+They do not range over hypothetical assignments of these cardinals.
+
+对 ℵ₁ ≤ 𝔟 ≤ 𝔡 ≤ 𝔠 中的每一对，按地模型实际情况选定等号或严格小于的闭句。
+严格小于用序数的成员关系，等号用同一个见证。`groundBD` 在 ZFC 上添加前两句，
+`groundBDC` 再添加第三句。下表各行的所有句子都在同一个布尔代数上赋顶。
+
+| Entry / 入口 | Theory or joint values / 理论或联合取值 | Hypotheses / 前提 |
+|---|---|---|
+| `random_bd_top` | `groundBD` | Any nonzero finite measure / 任意非零有限测度 |
+| `random_bdc_top` | `groundBDC` | Also require at most 𝔠 conditions / 另需条件集大小至多为地模型连续统 |
+| `random_bdc_consistent` | Consistent `groundBDC` | Standard random forcing, no CH / 标准随机力迫，无需 CH |
+| `random_prediction_preserved` | `groundBD` + `randomPredict`, 𝔡 < prediction = 𝔠 | Large random product / 大随机乘积 |
+| `hechler_joint` | ℵ₁ < 𝔟 = 𝔡 = 𝔯 = 𝔲 = 𝔦 = 𝔞 = 𝔠 | Finite support, no CH / 有限支撑，无需 CH |
+| `cohen_prediction_mad` | `cohenPredict` + `smallFamilies`, including 𝔞 = ℵ₁ | Cohen product over CH / 地模型 CH |
+| `proper_step_theory`, `step_consistent` | `chFamilies` + `omegaCH` + `chDiff` | Nonempty small proper forcing over CH / CH 下非空小 proper 力迫 |
+
+The size bound for the standard random forcing comes from
+`Random.size`. The product application uses `groundBD` alone because
+the argument raises the continuum above the old dominating number.
+标准随机力迫的大小界来自 `Random.size`。大乘积把连续统提高到旧支配数之上，
+因此联合结论仅沿用前两项比较。

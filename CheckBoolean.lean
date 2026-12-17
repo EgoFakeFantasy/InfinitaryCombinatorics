@@ -108,3 +108,14 @@ example : Consistent (YesMetaZFC.SetTheory.Theory.insert randomPredict YesMetaZF
 #print axioms InfinitaryCombinatorics.Forcing.Boolean.laver_two_consistent
 #print axioms InfinitaryCombinatorics.Forcing.Boolean.localizer_two_consistent
 #print axioms InfinitaryCombinatorics.Forcing.Boolean.mixed_loc_consistent
+
+open Forcing.Boolean YesMetaZFC.SetTheory.Definitional.Project in
+example : Consistent (YesMetaZFC.SetTheory.Theory.insert randomPredict groundBD) :=
+  random_prediction_preserved
+
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.random_bd_top
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.random_bdc_consistent
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.random_prediction_preserved
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.hechler_joint
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.cohen_prediction_mad
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.step_consistent
