@@ -23,8 +23,8 @@ variable {φ : UnarySchema 2} {ρ : Env M 0} {ω δ F K : M.Domain}
 /-- Factor the actual successor quotient over all ground parameters.
 The first filter is literally the cut of the row generic. The second
 order is the one defined by the stage formula, including its coding. -/
-theorem successor_over (hw : M.IsOmega ω) (spec : Definable.Ordered.{u} φ)
-    (it : Row_iteration_d pairs true ω b (successor (Definable.nameSchema φ)) ρ δ F K)
+theorem successor_over_for {cs : Bool} (hw : M.IsOmega ω) (spec : Definable.Ordered.{u} φ)
+    (it : Row_iteration_d pairs cs ω b (successor (Definable.nameSchema φ)) ρ δ F K)
     (succ : M.SuccessorOf β α) (hb : Entry_d M α B F) (hr : Entry_d M α R K)
     (hd : Entry_d M β D F) (hv : Entry_d M β V K) (gen : Generic_d M D V D U) :
     ∃ (g : Generic_d M B R B cut) (η : Env (earlier) 3),
@@ -38,7 +38,7 @@ theorem successor_over (hw : M.IsOmega ω) (spec : Definable.Ordered.{u} φ)
         Miso_over_d (later)
           (extension_l (earlier) (preserves_zf_l (it.1.stages α B R hb hr).order zf g) Q J Q H)
           (Gval_d M D V D U) (fun x => Gval_d (earlier) Q J Q H (j x)) := by
-  obtain_dep ⟨A, T, t, step, pre, raw⟩ := decode_row Z hw spec it succ hb hr hd hv
+  obtain_dep ⟨A, T, t, step, pre, raw⟩ := decode_row_for Z hw spec it succ hb hr hd hv
   obtain_dep ⟨nt, _, nu, _, _, _, _, _, force⟩ := (Definable.decode Z φ ρ B R b A T t).mp raw
   have st := it.1.stages α B R hb hr
   have L := (it.1.stages β D V hd hv).order
@@ -70,5 +70,22 @@ theorem successor_over (hw : M.IsOmega ω) (spec : Definable.Ordered.{u} φ)
   have back := extension_order_congr_l (z := Q) (G := H) (preserves_zf_l st.order zf g) same
   exact_pack ⟨g, η, sat, H, j, chk, full, inj, (generic_order_l same H).mp hg,
     (iso.symm_l.trans_l over).trans_l (back.comp_l j)⟩
+
+theorem successor_over (hw : M.IsOmega ω) (spec : Definable.Ordered.{u} φ)
+    (it : Row_iteration_d pairs true ω b (successor (Definable.nameSchema φ)) ρ δ F K)
+    (succ : M.SuccessorOf β α) (hb : Entry_d M α B F) (hr : Entry_d M α R K)
+    (hd : Entry_d M β D F) (hv : Entry_d M β V K) (gen : Generic_d M D V D U) :
+    ∃ (g : Generic_d M B R B cut) (η : Env (earlier) 3),
+      Formula.satisfies η φ.code.erase ∧
+      let Q := η.bound 1
+      let J := η.bound 2
+      ∃ (H : (earlier).Domain → Prop) (j : M.Domain → (earlier).Domain),
+        (∀ x s, Check_d M b x s → Qval_d M B R B cut s (j x)) ∧
+        (∀ a y, y ∈ j a ↔ ∃ x, M.mem x a ∧ j x = y) ∧ Function.Injective j ∧
+        Generic_d (earlier) Q J Q H ∧
+        Miso_over_d (later)
+          (extension_l (earlier) (preserves_zf_l (it.1.stages α B R hb hr).order zf g) Q J Q H)
+          (Gval_d M D V D U) (fun x => Gval_d (earlier) Q J Q H (j x)) :=
+  successor_over_for Z hw spec it succ hb hr hd hv gen
 
 end InfinitaryCombinatorics.CountableSupport

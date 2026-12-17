@@ -44,8 +44,8 @@ include read in
 /-- Propagate a first-order preservation theorem through the actual
 Miller rows. Successor, bounded-subset limit and countable-cofinality
 limit arguments can use different preservation mechanisms. -/
-theorem checked_iteration (closed : φ.FreeClosed) (hw : M.IsOmega ω)
-    (it : iter) (initial : P M Z ω X)
+theorem checked_iteration_for (closed : φ.FreeClosed) (hw : M.IsOmega ω)
+    (sys : Row_system_d pairs δ F K b) (initial : P M Z ω X)
     (succ : ∀ i j C S B R, M.SuccessorOf i j → Entry_d M j C F → Entry_d M j S K →
       Entry_d M i B F → Entry_d M i R K → ∀ G, Generic_d M B R B G →
       CheckedAt Z P ω X b C S (fun p => M.mem p C ∧ G p) → CheckedAt Z P ω X b B R G)
@@ -55,28 +55,41 @@ theorem checked_iteration (closed : φ.FreeClosed) (hw : M.IsOmega ω)
     (hd : Entry_d M γ D F) (hv : Entry_d M γ V K) (gen : Generic_d M D V D U) :
     CheckedAt Z P ω X b D V U := by
   have ord i B (hb : Entry_d M i B F) :=
-    it.1.conditions.1.mem ((it.1.conditions.2.2 i).mpr ⟨B, hb⟩)
+    sys.conditions.1.mem ((sys.conditions.2.2 i).mpr ⟨B, hb⟩)
   have advance i (le : i = γ ∨ M.mem i γ) B R (hb : Entry_d M i B F) (hr : Entry_d M i R K) G
       (g : Generic_d M B R B G) (ih : Before Z P ω X b F K G i) :
       CheckedAt Z P ω X b B R G := by
     rcases (ord i B hb).classify Z.1 with zero | ⟨j, _, h⟩ | lim
-    · exact checked_zero Z P φ read zero (it.1.stages i B R hb hr) g initial
-    · obtain_dep ⟨C, S, hc, hs⟩ := prefix_rows Z it.1 hb h.predecessor_mem
+    · exact checked_zero Z P φ read zero (sys.stages i B R hb hr) g initial
+    · obtain_dep ⟨C, S, hc, hs⟩ := prefix_rows Z sys hb h.predecessor_mem
       exact succ i j C S B R h hc hs hb hr G g (ih j h.predecessor_mem C S hc hs)
     by_cases count : M.IsCofinality pairs ω i
     · exact low i B R hb hr ⟨le, count⟩ G g ih
     exact high i B R hb hr (bounded_limit_of_not_omega Z hw lim count) G g ih
   apply advance γ (Or.inl rfl) D V hd hv U gen
-  apply checked_induction Z P φ read closed it.1 (ord γ D hd) hd hv gen
+  apply checked_induction Z P φ read closed sys (ord γ D hd) hd hv gen
   intro i hi B R hb hr g ih
   apply advance i (Or.inr hi) B R hb hr _ g
   intro j ji C S hc hs
-  have link := it.1.links j i C S B R hc hs hb hr ((ord i B hb).transitive.memberSubset ji)
+  have link := sys.links j i C S B R hc hs hb hr ((ord i B hb).transitive.memberSubset ji)
   have eq : (fun p => M.mem p C ∧ M.mem p B ∧ U p) = (fun p => M.mem p C ∧ U p) := by
     funext p
     exact propext ⟨fun h => ⟨h.1, h.2.2⟩, fun h => ⟨h.1, link.mem p h.1, h.2⟩⟩
   rw [eq]
   exact ih j ji C S hc hs
+
+include read in
+theorem checked_iteration (closed : φ.FreeClosed) (hw : M.IsOmega ω)
+    (it : iter) (initial : P M Z ω X)
+    (succ : ∀ i j C S B R, M.SuccessorOf i j → Entry_d M j C F → Entry_d M j S K →
+      Entry_d M i B F → Entry_d M i R K → ∀ G, Generic_d M B R B G →
+      CheckedAt Z P ω X b C S (fun p => M.mem p C ∧ G p) → CheckedAt Z P ω X b B R G)
+    (high : LimitStep Z P ω X b F K (BoundedLimit Z ω))
+    (low : LimitStep Z P ω X b F K
+      (fun i => (i = γ ∨ M.mem i γ) ∧ M.IsCofinality pairs ω i))
+    (hd : Entry_d M γ D F) (hv : Entry_d M γ V K) (gen : Generic_d M D V D U) :
+    CheckedAt Z P ω X b D V U :=
+  checked_iteration_for Z P φ read closed hw it.1 initial succ high low hd hv gen
 
 theorem omega_split_iteration (hw : M.IsOmega ω) (it : iter)
     (family : OmegaSplit_d M ω X)

@@ -62,6 +62,8 @@ import DenseBounding
 import LocalCountable
 import RelationalMinima
 import FiniteLocalValues
+import FrechetPreservation
+import WeakValue
 import Lean
 
 open InfinitaryCombinatorics.CountableSupport
@@ -635,6 +637,32 @@ open InfinitaryCombinatorics.CountableSupport
 #print axioms WidthCoding.narrow_escape
 #print axioms WidthCoding.escaping_codes
 #print axioms WidthCoding.no_capture
+
+#print axioms successor_over_for
+#print axioms Miller.checked_factor_for
+#print axioms Miller.checked_iteration_for
+#print axioms unbounded_limit_for
+#print axioms WeakBounding.space_directed
+#print axioms WeakBounding.escape
+#print axioms WeakBounding.witnesses
+#print axioms WeakBounding.Witnesses.escape_at
+#print axioms WeakBounding.in_row
+#print axioms WeakBounding.escape_set
+#print axioms WeakBounding.limit
+#print axioms WeakBounding.iteration
+#print axioms WeakBounding.derives
+#print axioms WeakBounding.preserves
+#print axioms Frechet.ceiling
+#print axioms Frechet.estimate
+#print axioms Frechet.good
+#print axioms Frechet.name_good
+#print axioms Frechet.preserve
+#print axioms Frechet.step
+
+#print axioms WeakBounding.full_unbounded
+#print axioms WeakBounding.same_first
+#print axioms WeakBounding.least
+#print axioms WeakBounding.one
 
 set_option maxHeartbeats 0 in
 open Lean Elab Command in

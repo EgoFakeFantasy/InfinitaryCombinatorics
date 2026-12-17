@@ -35,7 +35,7 @@ def CheckedAt (P : ∀ N : Structure.{u}, N.Models ZFC → N.Domain → N.Domain
 
 /-- Lift a one-step preservation theorem to an actual successor row.
 Only the two checked parameters are transported through the isomorphism. -/
-theorem checked_factor {ρ : Env M 0} {θ : UnarySchema 2} (spec : Definable.Ordered.{u} θ)
+theorem checked_factor_for {cs : Bool} {ρ : Env M 0} {θ : UnarySchema 2} (spec : Definable.Ordered.{u} θ)
     (P : ∀ N : Structure.{u}, N.Models ZFC → N.Domain → N.Domain → Prop)
     (φ : Formula 1 2)
     (read : ∀ (N : Structure.{u}) (C : N.Models ZFC) (η : Env N 2),
@@ -46,12 +46,12 @@ theorem checked_factor {ρ : Env M 0} {θ : UnarySchema 2} (spec : Definable.Ord
       Cond_order_d N (η.bound 1) (η.bound 2) (η.bound 1) ∧
       CheckedAt C P w X (η.bound 0) (η.bound 1) (η.bound 2) G)
     (hw : M.IsOmega ω)
-    (it : Row_iteration_d pairs true ω b (successor (Definable.nameSchema θ)) ρ δ F K)
+    (it : Row_iteration_d pairs cs ω b (successor (Definable.nameSchema θ)) ρ δ F K)
     (succ : M.SuccessorOf β α) (hb : Entry_d M α B F) (hr : Entry_d M α R K)
     (hd : Entry_d M β D F) (hv : Entry_d M β V K) (gen : Generic_d M D V D U)
     (before : CheckedAt Z P ω X b B R cut) : CheckedAt Z P ω X b D V U := by
   obtain_dep ⟨g, η, sat, H, j, chk, full, inj, hg, over⟩ :=
-    successor_over Z hw spec it succ hb hr hd hv gen
+    successor_over_for Z hw spec it succ hb hr hd hv gen
   have st := it.1.stages α B R hb hr
   have C := preserves_zfc_l st.order Z g
   have nat := image_omega_l (hEN := C.1) j inj full zf
@@ -85,6 +85,23 @@ theorem checked_factor {ρ : Env M 0} {θ : UnarySchema 2} (spec : Definable.Ord
   let right : Env (extension_l (earlier) (ZFC.models_zf_l C) Q J Q H) 2 :=
     ⟨fun i => k (j (v i)), fun _ => k (j ω)⟩
   exact (read _ L left).mp (transport.mpr ((read _ Y right).mpr after))
+
+theorem checked_factor {ρ : Env M 0} {θ : UnarySchema 2} (spec : Definable.Ordered.{u} θ)
+    (P : ∀ N : Structure.{u}, N.Models ZFC → N.Domain → N.Domain → Prop)
+    (φ : Formula 1 2)
+    (read : ∀ (N : Structure.{u}) (C : N.Models ZFC) (η : Env N 2),
+      Formula.satisfies η φ ↔ P N C (η.bound 1) (η.bound 0))
+    (step : ∀ (N : Structure.{u}) (C : N.Models ZFC) (η : Env N 3),
+      Formula.satisfies η θ.code.erase → ∀ (w X : N.Domain) (G : N.Domain → Prop),
+      N.IsOmega w → Generic_d N (η.bound 1) (η.bound 2) (η.bound 1) G → P N C w X →
+      Cond_order_d N (η.bound 1) (η.bound 2) (η.bound 1) ∧
+      CheckedAt C P w X (η.bound 0) (η.bound 1) (η.bound 2) G)
+    (hw : M.IsOmega ω)
+    (it : Row_iteration_d pairs true ω b (successor (Definable.nameSchema θ)) ρ δ F K)
+    (succ : M.SuccessorOf β α) (hb : Entry_d M α B F) (hr : Entry_d M α R K)
+    (hd : Entry_d M β D F) (hv : Entry_d M β V K) (gen : Generic_d M D V D U)
+    (before : CheckedAt Z P ω X b B R cut) : CheckedAt Z P ω X b D V U :=
+  checked_factor_for Z spec P φ read step hw it succ hb hr hd hv gen before
 
 /-- Miller instance of the common successor transport. -/
 theorem checked_successor {ρ : Env M 0}

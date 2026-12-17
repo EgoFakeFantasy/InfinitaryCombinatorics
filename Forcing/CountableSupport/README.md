@@ -719,3 +719,32 @@ Neither m nor any finite set used in the proof has to be externally standard.
 m 个成员。`ContinuumCover` 据此给出覆盖大小的下界 𝔠，
 `FiniteLocalValues` 构造大小为 m+1 的障碍族。证明对模型内的有限性成立，
 不要求 m 或有限集在外部是标准的。
+
+## Weak bounding with finite supports / 有限支撑的无界性保持
+
+* `FrechetLinked → FrechetGood → FrechetPreservation` proves the one-step
+  theorem. Given a countable Fréchet-linked cover and a function name, one
+  old function works for every generic in which the name is a function.
+  Any old real escaping this test also escapes the interpretation of the name.
+* `BoundCutoff → BoundWitnesses → BoundRows → BoundSelection → WeakLimit`
+  handles countable cofinality. Record each old graph and cutoff together,
+  find an escape in each prefix and select simultaneously in the final model.
+  Proper covering and countable directedness in the ground yield the contradiction.
+* `WeakIteration → WeakSentence` uses the same internal induction, factor
+  isomorphism and uncountable-cofinality reading as the countable support
+  proofs. The sentence `WeakBounding.forced θ` says that all checked ground
+  families which were countably directed and unbounded stay unbounded in
+  every row. It does not assert that each new function has an old bound.
+
+单步证明从可数个 Fréchet-linked 块得到每个名字的统一检验函数，选取在泛型之前。
+极限步把旧函数和截点作为一对记入表中，在终扩张内部同时选取各前缀的逃逸见证，
+再用可数覆盖和地模型的可数有向性对角化。后继步和不可数共尾极限复用共享的
+分解同构与名字读取。对象句断言地模型中可数有向的无界族在每个阶段仍无界，
+这与每个新函数都有旧上界的强保持性有别。
+
+For a CH ground, `WeakBounding.one` uses the derived law for the old
+Baire space. An injection into the checked first uncountable cardinal
+supplies the upper bound for 𝔟. The lower bound is proved in the extension.
+
+地模型满足 CH 时，`WeakBounding.one` 以旧的 Baire 空间为见证，
+将其到首个不可数基数的单射搬入扩张，再在扩张内证明 𝔟 的下界。
