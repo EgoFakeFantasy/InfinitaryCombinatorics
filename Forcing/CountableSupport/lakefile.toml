@@ -59,7 +59,10 @@ roots = ["SupportBound", "NamedStep", "RealTrace", "Reading", "CountableSupport"
   "MadPositive", "MadDiagonal", "MadChoice", "MadTightCH", "MadIndexed", "MadTraceOptions", "MadRequests", "MadTrace", "MadPreservation", "MillerMad", "MillerMadPreservation", "MillerMadValues", "MillerJointBases",
   "MadIdealRows", "MadIdealTrace", "MillerTightMad", "MillerTightMadForced", "MadSharedTheory",
   "LaverStem", "LaverJoin", "LaverPure", "LaverClub", "LaverRun", "LaverFusion", "LaverProper",
-  "LaverCone", "LaverFast", "LaverDomination", "LaverValues"]
+  "LaverCone", "LaverFast", "LaverDomination", "LaverValues",
+  "BinaryLevels", "BinaryUniform", "BinaryCone", "BinaryPatch", "BinaryGraft",
+  "BinaryFront", "BinaryClub", "BinaryRun", "BinaryFusion", "BinaryMaster",
+  "ProperHistory", "BinaryProper"]
 
 [[require]]
 name = "YesMetaZFC"

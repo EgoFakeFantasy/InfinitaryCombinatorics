@@ -16,7 +16,7 @@ Start with [ClassicalModels](ClassicalModels.lean). Each `derives_iteration` is 
 | Cohen (Add(ω,ω)), Hechler, EventuallyDifferent, AntiLocalization, Localization | finite 有限 | ccc at every stage, all old infinite cardinals preserved, ω₁ and regular ω₂ identified by one check map. 逐阶段 ccc，保持所有旧无限基数，同一检查映射识别 ω₁ 与正则的 ω₂。 |
 | Random | finite 有限 | Positive binary trees, compatibility by intersection. 正测度二叉树，以交判断相容性。 |
 | Laver | countable 可数 | Internal fusion and properness. Under CH at ω₂, 𝔟 = 𝔡 = 𝔠 = ℵ₂. 内部融合、proper 性及 CH 下的 ω₂ 迭代取值。 |
-| Sacks, Silver | countable 可数 | History and extension only. 迭代历史及扩张。 |
+| Sacks, Silver | countable 可数 | Fusion, finite predense witnesses and properness at every stage. 融合、有限预稠密见证及逐阶段 proper 性。 |
 
 [ClassicalIteration](ClassicalIteration.lean) and [ChainSentence](ChainSentence.lean) connect canonical names to object sentences. [TreeFactor](TreeFactor.lean) handles [Laver](LaverIteration.lean) and [binary trees](BinaryIterations.lean). [StemIteration](StemIteration.lean) and [SlotOrders](SlotOrders.lean) specify finite promises and width h(i) = i. [StemChain](StemChain.lean) proves compatibility for equal stems under closure by unions. [FiniteChain](FiniteChain.lean) applies the upstream finite support theorem. These constructions alone give no new exact values for cardinal characteristics.
 
@@ -513,3 +513,24 @@ prefix. The width at n is n, including zero.
 YesMetaZFC 可数支撑迭代定理所需的 proper 性。再对任意旧函数剪枝，得到
 泛型分支的严格最终支配性。当长度在地模型中的共尾数不可数时，𝔟 和 𝔡
 均等于该长度在终模型中的共尾数。CH 下取长度 ω₂，用真初段密度给出连续统上界。
+
+## Sacks and Silver · Sacks 与 Silver
+
+[Levels](BinaryLevels.lean) → [Uniformity](BinaryUniform.lean) → [Cones](BinaryCone.lean)
+→ [Patching](BinaryPatch.lean) → [Grafting](BinaryGraft.lean).
+Sacks replaces one cone. Silver copies allowed digits above the cut to every
+cone and keeps all initial words of the chosen length.
+
+[Finite fronts](BinaryFront.lean) → [Club](BinaryClub.lean) → [Run](BinaryRun.lean)
+→ [Fusion](BinaryFusion.lean) → [Master conditions](BinaryMaster.lean).
+At each step the protected height passes a fork on each old cone.
+For every dense set in the hull a finite subset in the sense of the ground,
+consisting of members of the hull, is predense below the fusion.
+[Proper iterations](BinaryProper.lean) proves the two ZFC derivations
+`Sacks.derives_proper_iteration` and `Silver.derives_proper_iteration` for
+all internal ordinal lengths, using [the shared sentence](ProperHistory.lean).
+
+Sacks 只替换一个锥，Silver 将切点之后的允许数字同步到整层，保留该层所有初段。
+每步提升受保护的高度，使每个旧锥都保住一次完整分裂。融合条件下，每个属于壳的
+稠密集都有一个在地模型中有限、元素均属于壳的预稠密子集。最后在成员关系语言中
+证明任意内部序数长度的可数支撑迭代存在，且包括终端在内的所有阶段都 proper。
