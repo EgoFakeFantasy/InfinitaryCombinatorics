@@ -168,3 +168,18 @@ RandomBounding + ZFC + Boolean.Eventually → Boolean.RandomBound
 `Random.bounding` 和 `OmegaBounding.global_bound` 取得同一个地模型函数 g，
 再对每个点商证明 ZFC 和上述公式。公式的第 0、1、2 个槽位依次给出所有尾部、
 v 的图和 g 上方的严格区域。结论没有把点商内的自然数或基数认作宿主对象。
+
+## Splitting and reaping / 分裂与收割
+
+`random_split_gap` (in the namespace `Forcing.Boolean`, file
+`RandomGap.lean`) derives Project consistency of ZFC plus 𝔰 < 𝔯. The
+sentence exhibits a splitting family S such that every family of infinite
+subsets of omega admitting an internal injection into S has a common
+splitter. The proof uses the two bounds from `Random.Product.separation`
+on one external algebra. It needs no identification of external cardinals
+with internal ordinals.
+
+`Reading` → `Naturals` → `Subsets` 证明商模型中的 ω 与无限子集的读值。
+`SmallFamilies` 利用最大值原理为每个索引选择原像名称，对混合索引也得到覆盖。
+`Splitting` 将两个界应用于任意内部族。`RandomGap` 用随机乘积把闭句赋顶，
+再由宿主中的布尔可靠性导出 `Consistent (Theory.insert splitGap ZFC)`。

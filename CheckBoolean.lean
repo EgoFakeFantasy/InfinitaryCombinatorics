@@ -30,3 +30,9 @@ example {Ω : Type} [MeasurableSpace Ω] (μ : Measure Ω)
       YesMetaZFC.SetTheory.Definitional.Project.Formula.satisfies
         (U.env (Eventually.params v (checkName _ g))) Eventually.formula :=
   random_ground_bound μ hv
+
+open Forcing.Boolean YesMetaZFC.SetTheory.Definitional.Project in
+example : Consistent (YesMetaZFC.SetTheory.Theory.insert splitGap YesMetaZFC.SetTheory.ZFC) :=
+  random_split_gap
+
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.random_split_gap
