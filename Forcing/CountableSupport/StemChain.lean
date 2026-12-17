@@ -83,13 +83,24 @@ theoremₛ compatible (free : FreeSide.{u} C) (hw : M.IsOmega ω)
     (edge r q).mpr ⟨hr, hq, s, H, s, G, rs, qs, fun _ h => h,
       fun x hx => (un x).mpr (Or.inr hx), fun _ h => Or.inl h⟩⟩
 
-theoremₛ ccc (free : FreeSide.{u} C) (hw : M.IsOmega ω)
-    (pos : Order_d C R pairs ω A T b) : Ccc_d M pairs ω A T A := by
+/-- A countable set of labels and pairwise compatibility inside
+each fibre suffice. The label map itself is an internal function. -/
+theoremₛ labelled_ccc (pos : Order_d C R pairs ω A T b)
+    {S} (count : M.CardinalLessOrEqual pairs S ω)
+    (bound : ∀ s F, Admits (M := M) C ω s F → M.mem s S)
+    (merge : ∀ {p q s F G}, M.mem p A → M.mem q A →
+       KPair_d M p s F → KPair_d M q s G →
+       Admits (M := M) C ω s F → Admits (M := M) C ω s G → Cmp_d M A T A p q) :
+    Ccc_d M pairs ω A T A := by
   intro D ant
-  obtain_dep ⟨S, space, i, inj⟩ := ZF.fseq_countable_space_l pairs zf hw (X := ω)
-    (ZF.exists_inclusionInjection zf pairs (fun _ h => h))
+  obtain_dep ⟨i,inj⟩ := count
+  obtain_dep ⟨_,_,mem,_⟩ := pos
+  have admissible {p s F} (hp : M.mem p D) (ps : KPair_d M p s F) :
+      Admits (M := M) C ω s F := by
+    obtain_dep ⟨_,t,G,pt,vg⟩ := (mem p).mp (ant.1 p hp).1
+    obtain ⟨rfl,rfl⟩ := kpair_injective_l M ps pt
+    exact vg
   have project (p) (hp : M.mem p D) : ∃ s, ∃ F, KPair_d M p s F := by
-    obtain_dep ⟨_, _, mem, _⟩ := pos
     obtain_dep ⟨_, s, F, ps, _⟩ := (mem p).mp (ant.1 p hp).1
     exact ⟨s,F,ps⟩
   obtainₛ f, fn, read := ⟪p ∈ D ↦ s ∈ S | ∃ F, kpair_sat_l(p,s,F)⟫ using pairs
@@ -98,14 +109,20 @@ theoremₛ ccc (free : FreeSide.{u} C) (hw : M.IsOmega ω)
     exact (kpair_injective_l M ps pt).1
   case bound =>
     rintro p s hp ⟨F, ps⟩
-    obtain_dep ⟨_, _, mem, _⟩ := pos
-    obtain_dep ⟨_, t, G, pt, vg⟩ := (mem p).mp (ant.1 p hp).1
-    exact (kpair_injective_l M ps pt).1.symm ▸ (space t).mpr (free M Z ω hw t G vg).1
+    exact bound s F (admissible hp ps)
   refine ZF.exists_compositionInjection zf pairs (first := f) ⟨fn, ?_⟩ inj
   intro p q s a b
   obtain_dep ⟨hp, F, ps⟩ := (read p s).mp a
   obtain_dep ⟨hq, G, qs⟩ := (read q s).mp b
-  exact ant.2 p q hp hq (compatible Z free hw pos (ant.1 p hp).1 (ant.1 q hq).1 ps qs)
+  exact ant.2 p q hp hq
+    (merge (ant.1 p hp).1 (ant.1 q hq).1 ps qs (admissible hp ps) (admissible hq qs))
+
+theoremₛ ccc (free : FreeSide.{u} C) (hw : M.IsOmega ω)
+    (pos : Order_d C R pairs ω A T b) : Ccc_d M pairs ω A T A := by
+  obtain_dep ⟨S, space, count⟩ := ZF.fseq_countable_space_l pairs zf hw (X := ω)
+    (ZF.exists_inclusionInjection zf pairs (fun _ h => h))
+  exact labelled_ccc Z pos count (fun s F h => (space s).mpr (free M Z ω hw s F h).1)
+    (fun hp hq ps qs _ _ => compatible Z free hw pos hp hq ps qs)
 
 end Stem
 end InfinitaryCombinatorics.CountableSupport
