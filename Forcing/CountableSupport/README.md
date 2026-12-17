@@ -767,3 +767,25 @@ In each extension 𝔭 = 𝔥 = 𝔟 = ℵ₁ < 𝔡 = 𝔯 = 𝔲 = 𝔦 = 𝔠
 再对加强条件新添的全部位取有限交，即得到兼容性。
 `PromiseSentence` 在对象 ZFC 中证明 σ-Fréchet-linked 及保持定理。
 `PromiseValues` 将其用于 CH 地模型的 ω₂ 步迭代，得到上述同模型取值。
+
+### Simultaneous splitting in finite support iterations / 有限支撑迭代中的同时分裂
+
+* `BlockTests` → `BlockGround` → `BlockRows`. For each colour, require every
+  subfamily with common upper bounds on the next occurrences of that
+  colour to be countable. Spaced cutters under CH give an uncountable
+  family with this property. At most countably many members fail to
+  split some row of any given sequence of infinite sets.
+* `BlockName` → `BlockPreservation` use a common possible reading on each
+  Fréchet-linked piece. `BlockPrefix` reads the endpoints at a bounded
+  stage. At cofinality ω, `BlockTrace` → `BlockLimit` group the positive
+  decisions by their rows instead. The countable union is internal.
+* `BlockIteration` → `BlockSentence` derive the preservation law at every
+  stage. `BlockValue` and `BlockModels` compute 𝔰 = 𝔰ω = ℵ₁ jointly with
+  𝔯 = 𝔠 = ℵ₂ for ED and anti-localization over CH.
+
+在 CH 下用分段切割构造不可数族。对每种颜色，若一个子族中该颜色的下一次
+出现位置有逐点公共上界，则该子族可数。因此对任意一列无限集，不能同时
+分裂各行的成员至多可数。单步证明对每个 Fréchet-linked 分块控制名字的
+可能读值。不可数共尾极限处将端点函数读回前缀，可数共尾极限处则把
+肯定判定按阶段归类，在终模型中做可数并。保持定理覆盖所有内部阶段。
+两种力迫的 ω₂ 步迭代都在同一扩张中给出上述分裂数与再分数的分离。

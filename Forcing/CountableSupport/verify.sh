@@ -131,7 +131,11 @@ for module in SupportBound NamedStep RealTrace Reading CountableSupport CohenChe
     WeakValue \
     PromiseFilter PromiseRanks PromiseTrace PromiseED PromiseAnti \
     PromiseSide PromiseMeet PromiseLinked PromiseCover PromiseSentence \
-    PromiseValues; do
+    PromiseValues \
+    CheckedLaw CheckedFinite BlockTests BlockCutters BlockGround \
+    BlockRows BlockName BlockPreservation BlockPrefix BlockTrace \
+    BlockRowBound BlockLimit BlockIteration BlockSentence BlockValue \
+    BlockModels; do
   lean -o "$out/$module.olean" "$module.lean"
 done
 lean Audit.lean
