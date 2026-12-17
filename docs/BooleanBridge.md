@@ -458,3 +458,17 @@ proves properness at every stage and forces 𝔟 = 𝔡 = 𝔠 = ℵ₂. The mod
 证明每阶 proper，且终端偏序的每个非零条件均强迫 𝔟 = 𝔡 = 𝔠 = ℵ₂。
 `laver_model` 使用库中已有的 CH 地模型和泛型扩张构造，同时满足两个旧闭句。
 `laver_concrete` 的两项一致性结论均无外部迭代参数。
+
+## Sacks and Silver / Sacks 与 Silver
+
+[ConcretePerfect](../InfinitaryCombinatorics/Forcing/Boolean/ConcretePerfect.lean)
+provides two ZFC derivations, `derives_buildSacks` and `derives_buildSilver`.
+Under CH each constructs a countable-support history through ω₂, proves
+properness at every row and forces `perfectTwo` at the last row.
+The models `sacks_model` and `silver_model` also satisfy the existing
+strict comparison `strictDC_m` from [Comparisons](../InfinitaryCombinatorics/Forcing/Boolean/Comparisons.lean).
+The two consistency results require no external iteration as input.
+
+两个推导分别在 CH 下构造 Sacks 与 Silver 可数支撑迭代。每一行都是 proper，
+终行同时强迫 𝔟＝𝔡＝𝔰＝ℵ₁＜𝔠＝ℵ₂。两种构造各自给出一个满足这组取值及
+既有比较公式 𝔡＜𝔠 的模型。由此得到 `sacks_concrete` 与 `silver_concrete`。

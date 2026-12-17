@@ -36,9 +36,9 @@ namespace Iteration
 variable {M : Structure.{1}} (Z : M.Models ZFC) {w k c a P : M.Domain}
 local_alias "pairs" => pairing Z
 
-theoremₛ read_base (base : BaseValues_d pairs w k c P) (d : DomLeast_d pairs w c) :
-    LongDom_d pairs w k c P ∧ NextCard_d pairs k c := by
-  obtain_dep ⟨hw,one,two,power,cont⟩ := base
+theoremₛ read_cardinals (base : BaseValues_d pairs w k c P) :
+    FirstUncountable_d pairs w k ∧ NextCard_d pairs k c := by
+  obtain_dep ⟨hw,one,two,_,_⟩ := base
   change M.IsHartogsNumber pairs k w at one
   change M.IsHartogsNumber pairs c k at two
   have zf := ZFC.models_zf_l Z
@@ -46,8 +46,12 @@ theoremₛ read_base (base : BaseValues_d pairs w k c P) (d : DomLeast_d pairs w
     ⟨one.isCardinal zf pairs,one.not_cardinalLessOrEqual (ZF.modelsKP zf),
       fun i hi => (one.2 i (one.1.mem hi)).mp hi⟩
   have lt := (successor_facts Z hw one two).2.1
-  exact ⟨⟨hw,first,lt,power,cont,dom_at Z hw d⟩,
-    two.isCardinal zf pairs,lt,fun i hi => (two.2 i (two.1.mem hi)).mp hi⟩
+  exact ⟨first,two.isCardinal zf pairs,lt,fun i hi => (two.2 i (two.1.mem hi)).mp hi⟩
+
+theoremₛ read_base (base : BaseValues_d pairs w k c P) (d : DomLeast_d pairs w c) :
+    LongDom_d pairs w k c P ∧ NextCard_d pairs k c := by
+  obtain ⟨first,next⟩ := read_cardinals Z base
+  exact ⟨⟨base.1,first,next.2.1,base.2.2.2.1,base.2.2.2.2,dom_at Z base.1 d⟩,next⟩
 
 theoremₛ read_four (hw : M.IsOmega w) (b : UnbLeast_d pairs w a)
     (s : SplitLeast_d pairs w a) (r : ReapLeast_d pairs w a) (ad : MadLeast_d pairs w a) :

@@ -51,6 +51,7 @@ import MadSharedTheory
 import BinaryProper
 import BoundPrefix
 import BoundSentence
+import BinaryTerminal
 import Lean
 
 open InfinitaryCombinatorics.CountableSupport
@@ -515,6 +516,17 @@ open InfinitaryCombinatorics.CountableSupport
 #print axioms Bounding.preserves
 #print axioms Sacks.derives_bounding_iteration
 #print axioms Silver.derives_bounding_iteration
+
+#print axioms BinaryTree.decides
+#print axioms BinaryTree.disagrees
+#print axioms BinaryTree.fresh
+#print axioms missing_of_fresh
+#print axioms continuum_of_missing
+#print axioms bds_of_cofinal
+#print axioms BinaryTree.fresh_at
+#print axioms BinaryTree.exact_values
+#print axioms BinaryTree.terminal_generic
+#print axioms BinaryTree.model
 
 set_option maxHeartbeats 0 in
 open Lean Elab Command in
