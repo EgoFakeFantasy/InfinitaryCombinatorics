@@ -13,17 +13,19 @@ local_alias "zf" => ZFC.models_zf_l Z
 local_alias "pairs" => kpair_interpretation_l M (And.left Z) (KP.exists_pair (ZF.modelsKP zf))
 local_alias "kp" => ZF.modelsKP (ZFC.models_zf_l Z)
 
-
 open Stem
 
-theoremₛ Localization.realSized : RealSized.{u} Localization.formula := by
-  intro N z η sat w P k hw power inf cap
+/-- Stems fit in a countable label set. The side condition is a
+finite subset of Baire space, with finiteness taken in the factor model. -/
+theoremₛ Stem.size_bound {N : Structure.{u}} (z : N.Models ZFC) {w P k A T b S}
+    {C R : BinarySchema 1} (hw : N.IsOmega w) (power : N.IsPowerSetOf P w)
+    (inf : N.IsInfiniteCardinal (pairing z) w k) (cap : N.CardinalLessOrEqual (pairing z) P k)
+    (pos : Order_d C R (pairing z) w A T b) (count : N.CardinalLessOrEqual (pairing z) S w)
+    (bound : ∀ s F, Admits (M := N) C w s F → N.mem s S ∧ Finite_d (pairing z) w F ∧
+      ∀ f, N.mem f F → N.IsSetFunctionFromTo (pairing z) f w w) :
+    N.CardinalLessOrEqual (pairing z) A k := by
   let I := pairing z
   have h := ZFC.models_zf_l z
-  obtain_dep ⟨a,ha,pos⟩ := (Stem.formula_iff z locStemTest catchTest η).mp sat
-  have eq := Structure.IsOmega.eq_l z.1 ha hw
-  subst a
-  obtain_dep ⟨S,count,bound⟩ := loc_stems z hw
   obtain_dep ⟨i,hi⟩ := count
   obtain_dep ⟨j,hj⟩ := inf.2
   have small := ZF.exists_compositionInjection h I hi hj
@@ -35,14 +37,24 @@ theoremₛ Localization.realSized : RealSized.{u} Localization.formula := by
   obtainₛ W, prod := ⟪S × B⟫ using I
   obtain_dep ⟨l,hl⟩ := ZF.infinite_product_l I h hw inf small sz prod
   obtain_dep ⟨_,_,mem,_⟩ := pos
-  have sub : N.MemberSubset (η.bound 1) W := by
+  have sub : N.MemberSubset A W := by
     intro p hp
     obtain_dep ⟨_,s,F,ps,ok⟩ := (mem p).mp hp
-    obtain_dep ⟨_,fin,fns⟩ := (loc_read z w s F).mp ok
-    exact (prod p).mpr ⟨s,bound s F ok,F,(side F).mpr
+    obtain_dep ⟨label,fin,fns⟩ := bound s F ok
+    exact (prod p).mpr ⟨s,label,F,(side F).mpr
       ⟨fun x hx => (space x).mpr (fns x hx),fin⟩,ps⟩
   obtain_dep ⟨r,hr⟩ := ZF.exists_inclusionInjection h I sub
   exact ZF.exists_compositionInjection h I hr hl
+
+theoremₛ Localization.realSized : RealSized.{u} Localization.formula := by
+  intro N z η sat w P k hw power inf cap
+  obtain_dep ⟨a,ha,pos⟩ := (Stem.formula_iff z locStemTest catchTest η).mp sat
+  have eq := Structure.IsOmega.eq_l z.1 ha hw
+  subst a
+  obtain_dep ⟨S,count,bound⟩ := loc_stems z hw
+  apply Stem.size_bound z hw power inf cap pos count
+  intro s F ok
+  exact ⟨bound s F ok,((loc_read z w s F).mp ok).2⟩
 
 variable {ω κ γ P δ b F K D V : M.Domain} {U : M.Domain → Prop}
 local_alias "later" => extension_l M zf D V D U

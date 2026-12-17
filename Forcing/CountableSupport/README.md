@@ -597,3 +597,20 @@ also gives the separate ZFC derivations for the two histories.
 先把整个枚举反映到同一前缀，再用下一个实数反证。由地模型 CH 和前缀
 密度得到连续统的上界。由迭代保持地模型的共尾族，在同一终模型中得到
 𝔟＝𝔡＝𝔰＝ℵ₁＜𝔠＝ℵ₂。上面的桥接入口分别给出两种历史的对象 ZFC 推导。
+
+### Realization and finite character / 模型实现与有限特征
+
+[ChainResult](ChainResult.lean) turns a statement about all final generics
+into a ZFC derivation with the actual history, all-row ccc or properness,
+and the forcing assertion at ω₂. The same proof of the statement can also
+be applied to a concrete CH ground and generic. For a first example see
+[HechlerContinuum](HechlerContinuum.lean) and [ConcreteFamilies](../../InfinitaryCombinatorics/Forcing/Boolean/ConcreteFamilies.lean).
+[FiniteCharacter](FiniteCharacter.lean) proves internal maximality by
+transfinite dependent choice. It covers a finite subset of the union of
+an increasing chain at one stage, even for nonstandard models.
+
+[ChainResult](ChainResult.lean) 把全体终行泛型上的结论转为对象 ZFC 推导，保留
+迭代历史、各阶段的 ccc 或 proper 性及 ω₂ 行的力迫断言。对一个具体的 CH 地模型与
+泛型也可应用相同的证明。Hechler 例子沿用无 CH 要求的 𝔟、𝔡 计算，在 CH 下补齐
+连续统的上界。[有限特征](FiniteCharacter.lean) 使用内部超限依赖选择，证明递增链
+并集的任意内部有限子集均被某一阶段覆盖，用于构造极大独立族。
