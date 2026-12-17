@@ -542,3 +542,30 @@ consistency proofs retain `smallAvoided`, `stemTwo`, `edValues` and
 `derives_buildEDDifference` 和 `derives_buildAntiDifference` 给出两条
 对象推导，对应的一致性结论在同一扩张中保留 `smallAvoided`、`stemTwo`、
 `edValues` 与 `largeIndep`。
+
+### Anti-localization across widths / 不同宽度下的反局部化
+
+`derives_antiClassification` is a ZFC proof for every function h from
+ω to ω. When h is positive infinitely often, internal Galois–Tukey maps
+identify both anti-localization minima with the corresponding eventual
+difference minima. The support need not be cofinite. With finite support
+every real eventually avoids every slalom. The dominating minimum is one
+and no unbounded family exists. This convention follows the original
+least-size predicates, which require a witnessing family.
+
+`derives_buildEDWidths` and `derives_buildAntiWidths` force `antiTwo` over
+a CH ground by the two ω₂ iterations. The universal quantifier ranges over
+**all widths in the final model** with infinite support, including the identity
+and successor. Both minima are ℵ₂. `ed_widths_concrete` and
+`anti_widths_concrete` retain all of `differenceTheory` in that model.
+
+`derives_antiClassification` 在 ZFC 中处理每个从 ω 到 ω 的函数 h。若正宽度
+槽有无限多个，模型内部的双向 Galois–Tukey 映射给出两个反局部化最小值
+与最终不同的相应最小值逐一相等。即使支撑无限稀疏也适用。若支撑有限，
+每个实数最终都避开每条狭道，支配数为 1，且没有无界族。这里沿用原定义，
+每个最小值都要求存在见证族。
+
+`derives_buildEDWidths` 和 `derives_buildAntiWidths` 在 CH 地模型上用两种
+ω₂ 长迭代强制 `antiTwo`。量词覆盖**最终模型中所有支撑无限的宽度**，
+包括恒等函数和后继函数，两个最小值都为 ℵ₂。`ed_widths_concrete` 和
+`anti_widths_concrete` 在同一模型里保留 `differenceTheory` 中的全部结论。
