@@ -49,6 +49,7 @@ import MathiasMadForced
 import MillerMadValues
 import MadSharedTheory
 import BinaryProper
+import BoundPrefix
 import Lean
 
 open InfinitaryCombinatorics.CountableSupport
@@ -471,7 +472,6 @@ open InfinitaryCombinatorics.CountableSupport
 #print axioms PrefixMap.factor
 #print axioms Reads.union_of_prefixes
 
-set_option maxHeartbeats 0 in
 #print axioms BinaryTree.from_digits
 #print axioms BinaryTree.graft
 #print axioms BinaryTree.handles
@@ -486,6 +486,18 @@ set_option maxHeartbeats 0 in
 #print axioms Silver.derives_proper_iteration
 #print axioms Laver.derives_proper_iteration
 
+#print axioms Bounding.diagonal
+#print axioms Bounding.name_table
+#print axioms Bounding.preserve
+#print axioms Bounding.binary_capture
+#print axioms Bounding.bounds
+#print axioms Sacks.derives_bounding
+#print axioms Silver.derives_bounding
+#print axioms Miller.checked_factor
+#print axioms Bounding.successor_row
+#print axioms Bounding.bounded_limit
+
+set_option maxHeartbeats 0 in
 open Lean Elab Command in
 run_elab do
   let env ← getEnv

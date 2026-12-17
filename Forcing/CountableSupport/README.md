@@ -534,3 +534,20 @@ Sacks 只替换一个锥，Silver 将切点之后的允许数字同步到整层�
 每步提升受保护的高度，使每个旧锥都保住一次完整分裂。融合条件下，每个属于壳的
 稠密集都有一个在地模型中有限、元素均属于壳的预稠密子集。最后在成员关系语言中
 证明任意内部序数长度的可数支撑迭代存在，且包括终端在内的所有阶段都 proper。
+
+### Pointwise bounds / 逐点上界
+
+[Pointwise cofinality](PointwiseBounds.lean) uses strict inequality on **all**
+coordinates. [Tables](BoundTable.lean) and [interpretation](BoundReading.lean)
+take arbitrary names, even names which are functions only in the generic
+being considered. [Finite capture](FiniteCapture.lean) turns the fusion
+witnesses into internal finite lists of possible values. The
+[one-step derivations](BoundFactor.lean) for Sacks and Silver preserve every
+pointwise cofinal family without CH. [Prefix transfer](BoundPrefix.lean)
+uses the same successor isomorphism as Miller and reads entire graphs at
+limits where countable supports are bounded.
+
+上界在每个坐标都严格大于原函数值。名称只需在当前扩张中解释为函数。
+两种完美树力迫共用有限预稠密子集的取界证明，单步保持定理
+`Sacks.derives_bounding`、`Silver.derives_bounding` 都在 ZFC 推导核中成立。
+后继步复用 Miller 的两步同构，可数支撑有界的极限步在一个前缀读取整个函数图。

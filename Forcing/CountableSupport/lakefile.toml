@@ -62,7 +62,9 @@ roots = ["SupportBound", "NamedStep", "RealTrace", "Reading", "CountableSupport"
   "LaverCone", "LaverFast", "LaverDomination", "LaverValues",
   "BinaryLevels", "BinaryUniform", "BinaryCone", "BinaryPatch", "BinaryGraft",
   "BinaryFront", "BinaryClub", "BinaryRun", "BinaryFusion", "BinaryMaster",
-  "ProperHistory", "BinaryProper"]
+  "ProperHistory", "BinaryProper",
+  "PointwiseBounds", "BoundTable", "BoundReading", "FiniteCapture", "BoundFactor",
+  "BoundPrefix"]
 
 [[require]]
 name = "YesMetaZFC"

@@ -97,7 +97,9 @@ for module in SupportBound NamedStep RealTrace Reading CountableSupport CohenChe
     LaverCone LaverFast LaverDomination LaverValues \
     BinaryLevels BinaryUniform BinaryCone BinaryPatch BinaryGraft \
     BinaryFront BinaryClub BinaryRun BinaryFusion BinaryMaster \
-    ProperHistory BinaryProper; do
+    ProperHistory BinaryProper \
+    PointwiseBounds BoundTable BoundReading FiniteCapture BoundFactor \
+    BoundPrefix; do
   lean -o "$out/$module.olean" "$module.lean"
 done
 lean Audit.lean
