@@ -1,6 +1,6 @@
 # Countable-support iterations · 可数支撑迭代
 
-[CountableSupport.lean](CountableSupport.lean) works in an arbitrary model of ZFC with the [YesMetaZFC internal forcing API](https://github.com/lanxinge/YesMetaZFC/tree/7b7a99ed15fc877936e71d97396066f94c7c4fea/YesMetaZFC/Model/Forcing/Iteration).
+[CountableSupport.lean](CountableSupport.lean) works in an arbitrary model of ZFC with the [YesMetaZFC internal forcing API](https://github.com/lanxinge/YesMetaZFC/tree/cce4b9748698ad67a1250d1e823a7f2bcf89574d/YesMetaZFC/Model/Forcing/Iteration).
 The model may have nonstandard natural numbers. The iteration, cofinalities, names and countable covers all use its own sets.
 
 [入口模块](CountableSupport.lean) 在任意 ZFC 模型中直接使用 YesMetaZFC 的内部力迫。允许模型具有非标准自然数。迭代、共尾数、名称及可数覆盖均在对应模型内部解释。
@@ -30,7 +30,7 @@ The model may have nonstandard natural numbers. The iteration, cofinalities, nam
 * Miller conditions are nonempty prefix trees on all internal finite sequences of naturals. Each node extends to one with unboundedly many immediate successors. Stronger trees are smaller. Miller 条件是内部自然数有限序列上的非空前缀树，每个节点都能延长到直接后继无界的节点，子树更强。
 * Classical Mathias conditions have an internally finite stem and an arbitrary unbounded reservoir above the stem. Strengthening grows the stem from the old reservoir and shrinks the reservoir. 经典 Mathias 条件为内部有限初段和位于其后的任意无界余集，加强条件从旧余集添加初段元素并缩小余集。
 
-[MathiasProper](MathiasProper.lean) proves internal properness of classical Mathias forcing. [LabelledClub](LabelledClub.lean) adapts the binary witness argument from [YesMetaZFC](https://github.com/lanxinge/YesMetaZFC/blob/7b7a99ed15fc877936e71d97396066f94c7c4fea/YesMetaZFC/SetTheory/BinaryWitnessClub.lean) to countably many labels. [MathiasSteps](MathiasSteps.lean) schedules all finite stems against all dense sets in the countable model. A diagonal reservoir almost contained in each chosen reservoir produces a master condition with the original stem. No selective ultrafilter is assumed.
+[MathiasProper](MathiasProper.lean) proves internal properness of classical Mathias forcing. [LabelledClub](LabelledClub.lean) adapts the binary witness argument from [YesMetaZFC](https://github.com/lanxinge/YesMetaZFC/blob/cce4b9748698ad67a1250d1e823a7f2bcf89574d/YesMetaZFC/SetTheory/BinaryWitnessClub.lean) to countably many labels. [MathiasSteps](MathiasSteps.lean) schedules all finite stems against all dense sets in the countable model. A diagonal reservoir almost contained in each chosen reservoir produces a master condition with the original stem. No selective ultrafilter is assumed.
 
 [MathiasProper](MathiasProper.lean) 证明经典 Mathias 力迫的内部 proper 性。[LabelledClub](LabelledClub.lean) 将上游二元见证闭包推广到内部可数的标签族。[MathiasSteps](MathiasSteps.lean) 将每个有限初段与可数模型中的每个稠密集配对。取对角余集使其几乎包含于每步余集，再配上原初段得到主条件。无需假设选择性超滤子。
 
