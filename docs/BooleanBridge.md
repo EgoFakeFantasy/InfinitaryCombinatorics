@@ -595,3 +595,26 @@ No tower-number comparison is needed.
 迭代中，三个 `derives_build*Dense` 定理把 𝔭 = 𝔥 = ℵ₁ 加入原联合取值。
 `millerDenseTheory` 和 `perfectDenseTheory` 保留原终端闭句，沿用同一结构。
 这些证明没有调用塔数比较。
+
+### Localization for all divergent widths / 所有趋于无穷的宽度
+
+`derives_localLaws` proves in ZFC that both localization minima on ω exist
+for every h tending to infinity. They are independent of the width and
+satisfy ℵ₀ < 𝔟(Locₕ) ≤ 𝔟 and 𝔡 ≤ 𝔡(Locₕ) ≤ 𝔠. For one Tukey reduction
+only the source width has to diverge. One slalom slot can be empty on the
+initial block. The transfer of eventual capture uses a cutoff after that block.
+
+`derives_buildLocalizationWidths` uses the original ω₂-stage finite-support
+localization iteration over CH. Its final sentence quantifies over all
+divergent widths of the extension. Both minima are ℵ₂ simultaneously with
+𝔟 = 𝔡 = 𝔯 = 𝔲 = 𝔦 = 𝔞 = 𝔠 = ℵ₂. `localization_widths_concrete`
+keeps the previous sentences in one consistent theory.
+
+`derives_localLaws` 在 ZFC 内证明对每个趋于无穷的 h，两个局部化极小值都存在，
+不依赖宽度，且 ℵ₀ < 𝔟(Locₕ) ≤ 𝔟、𝔡 ≤ 𝔡(Locₕ) ≤ 𝔠。
+单向 Tukey 归约只要求源宽度趋于无穷。首块允许空槽，捕获关系从后续块开始传递。
+
+`derives_buildLocalizationWidths` 复用 CH 上的 ω₂ 长有限支撑局部化迭代。
+终端闭句遍历扩张中所有趋于无穷的宽度，两个极小值同时等于 ℵ₂，
+并与 𝔟 = 𝔡 = 𝔯 = 𝔲 = 𝔦 = 𝔞 = 𝔠 = ℵ₂ 在同一个模型中成立。
+`localization_widths_concrete` 还保留先前的取值闭句。

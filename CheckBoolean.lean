@@ -291,3 +291,20 @@ example : Consistent perfectDenseTheory := silver_dense_concrete
 #print axioms InfinitaryCombinatorics.Forcing.Boolean.sacks_dense_concrete
 #print axioms InfinitaryCombinatorics.Forcing.Boolean.silver_dense_concrete
 end
+
+section
+open Forcing.Boolean YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project
+
+example : Derives ZFC localLaws := derives_localLaws
+example : Derives ZFC buildLocalizationWidths := derives_buildLocalizationWidths
+example : Consistent localWidthsTheory := localization_widths_concrete
+
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.Iteration.local_to_local
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.Iteration.loc_iff
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.Iteration.countable_localization
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.Iteration.loc_spectrum
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.derives_localLaws
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.derives_buildLocalizationWidths
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.localization_widths_model
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.localization_widths_concrete
+end
