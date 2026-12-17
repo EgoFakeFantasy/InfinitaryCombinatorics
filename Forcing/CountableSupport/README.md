@@ -29,6 +29,16 @@ For localization use `Localization.derives_chain_iteration` and `Localization.pr
 
 [随机力迫](RandomIteration.lean) 取存在统一正有限数 k、对每个内部 n 满足 2ⁿ ≤ k · |T ∩ 2ⁿ| 的树。树按包含排序，交树满足同一形式的正下界恰好刻画相容性。此处尚未证明内部 ccc。
 
+## Localization values · 定位力迫取值
+
+For finite support and any length γ of uncountable ground cofinality, [`Localization.exact_values`](LocalizationValues.lean) gives **𝔟 = 𝔡 = cf(γ)** in the extension. At the ground ω₂, [`Values.derives_localizationBD`](LocalizationSentence.lean) proves in ZFC that every condition forces **𝔟 = 𝔡 = ℵ₂**, without CH. The separate model construction uses the available CH ground. No continuum upper bound is part of this sentence.
+
+有限支撑迭代的长度 γ 在地模型中具有不可数共尾性时，[精确取值定理](LocalizationValues.lean) 给出扩张里的 **𝔟 = 𝔡 = cf(γ)**。取地模型的 ω₂，[对象层推导](LocalizationSentence.lean) 证明每个条件都力迫 **𝔟 = 𝔡 = ℵ₂**，无需 CH。另有模型构造使用现成的 CH 地模型。取值句不含连续统上界。
+
+[Density](LocalizationDense.lean) → [generic slalom](LocalizationGeneric.lean) → [strict bounds on prefixes](LocalizationValues.lean) → [joint values](LocalizationSentence.lean). [DominatingRows](DominatingRows.lean) is shared with Mathias. [Reading](Reading.lean) needs countable domains and properness at the final order, so the same proof applies to finite support ccc iterations.
+
+[稠密性](LocalizationDense.lean) → [泛型捕获](LocalizationGeneric.lean) → [初段上的严格支配](LocalizationValues.lean) → [联合取值](LocalizationSentence.lean)。[支配族估计](DominatingRows.lean) 与 Mathias 共用。[名称读取](Reading.lean) 只用到条件定义域可数及终端偏序 proper，因而适用于有限支撑 ccc 迭代。
+
 ## Miller results · Miller 结果
 
 | Theorem · 定理 | Scope and conclusion · 范围与结论 |

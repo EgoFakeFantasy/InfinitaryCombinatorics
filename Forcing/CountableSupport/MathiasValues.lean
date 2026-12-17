@@ -1,4 +1,4 @@
-import CofinalBounds
+import DominatingRows
 import MathiasSplitting
 
 namespace InfinitaryCombinatorics.CountableSupport
@@ -49,57 +49,11 @@ theorem bounds {cf} (hw : M.IsOmega ω)
       ∀ ν, (later).IsCofinality I ν (e γ) →
         SmallBounded (M := later) I (e ω) ν ∧ CofinalBounds (M := later) I (e ω) ν := by
   obtain_dep ⟨_, seq⟩ := hc.hasCofinalSequence
-  have lim := seq.isLimitOrdinal
-  obtain_dep ⟨W, prod⟩ := ZF.exists_cartesianProduct zf pairs ω ω
-  obtain_dep ⟨id, bij⟩ := ZF.exists_identityBijection zf pairs ω
-  have small : M.CardinalLessOrEqual pairs ω ω := ⟨id, bij.1⟩
-  have count := ZF.countable_product_l pairs zf hw small small prod
   obtain ⟨rule, pr⟩ := rules Z hw (Definable.factor Z formula presentation.projections ρ)
-  obtain_dep ⟨ez, e, chk, full, inj, nat, read⟩ :=
-    read_subsets Z hw count rule pr it hc large hd hv gen
-  have square := image_product_l (hEN := ez.1) (hPN := KP.exists_pair (ZF.modelsKP (ZFC.models_zf_l ez)))
-    e inj full prod
-  refine ⟨ez, e, chk, full, inj, nat, ?_⟩
-  intro I ν cof
-  constructor
-  · intro μ X lt size family
-    obtain_dep ⟨α, B, R, ha, hb, hr, j, h, old⟩ :=
-      common_prefix Z it.1 lim.1 hd hv gen ez e chk full inj (W := W) (by
-        intro x hx
-        obtain_dep ⟨a, P, L, r, aγ, ap, al, _, nr, val⟩ := read x hx
-        exact ⟨a, P, L, r, aγ, ap, al, nr, val⟩) cof lt size
-        (fun x hx => graph_sub ez square (family x hx))
-    obtain_dep ⟨g, fn, all⟩ := dominate_prefix Z hw it lim ha hb hr hd hv gen ez h nat
-    refine ⟨g, fn, ?_⟩
-    intro x hx
-    obtain ⟨y, rfl⟩ := old x hx
-    exact all y (family _ hx)
-  obtain_dep ⟨C, G, table⟩ := stage_formula Z it.1 lim.1 hd hv gen e chk full inj W
-  apply cofinal_bounds ez (F := e F) (C := C) (G := G) square cof
-  · intro a ha
-    obtain ⟨α, hα, rfl⟩ := (full γ a).mp ha
-    obtain_dep ⟨B, R, hb, hr⟩ := prefix_rows Z it.1 hd hα
-    have link := it.1.links α γ B R D V hb hr hd hv (lim.1.transitive.memberSubset hα)
-    obtain_dep ⟨j, h⟩ := prefix_model Z (it.1.stages α B R hb hr).order
-      (it.1.stages γ D V hd hv).order link gen
-    obtain_dep ⟨g, fn, all⟩ := dominate_prefix Z hw it lim hα hb hr hd hv gen ez h nat
-    refine ⟨g, fn, ?_⟩
-    intro f hf stage
-    obtain_dep ⟨r, nr, val⟩ := (table α B R hα hb hr f (graph_sub ez square hf)).mp stage
-    obtain_dep ⟨y, vy⟩ := name_value_l (R := R) (z := B) (U := fun p => M.mem p B ∧ U p) nr
-    have eq := qval_unique_l (h.names y r vy) val
-    subst f
-    exact all y hf
-  intro f hf
-  have sub := graph_sub ez square hf
-  obtain_dep ⟨α, B, R, r, ha, hb, hr, _, nr, val⟩ := read f sub
-  refine ⟨e α, (full γ _).mpr ⟨α, ha, rfl⟩, ?_⟩
-  intro a h ia
-  obtain ⟨β, hβ, rfl⟩ := (full γ a).mp h
-  obtain_dep ⟨P, L, hp, hl⟩ := prefix_rows Z it.1 hd hβ
-  have le := (lim.1.mem hβ).transitive.memberSubset ((image_member_l e inj full).mp ia)
-  exact (table β P L hβ hp hl f sub).mpr
-    ⟨r, row_name_l (it.1.links α β B R P L hb hr hp hl le) nr, val⟩
+  refine bounds_of_dominating Z hw it.1 it.2.1
+    (row_iteration_proper_l Z hw rule pr it γ D V hd hv) hc large hd hv gen ?_
+  intro α B R ha hb hr ez j h v nat
+  exact dominate_prefix Z hw it seq.isLimitOrdinal ha hb hr hd hv gen ez h nat
 
 /-- In the internal extension, 𝔟 = 𝔡 = cf(γ). The cofinality is
 computed in that extension and need not be assumed preserved. -/

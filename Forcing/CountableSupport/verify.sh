@@ -29,6 +29,8 @@ if [[ ! -f "$lib/YesMetaZFC/Model/Forcing/Iteration/Proper/Extension.olean" ||
       ! -f "$lib/YesMetaZFC/SetTheory/Card/PowerFunction.olean" ||
       ! -f "$lib/YesMetaZFC/SetTheory/Card/PowerBound.olean" ||
       ! -f "$lib/YesMetaZFC/SetTheory/Card/CountableUnion.olean" ||
+      ! -f "$lib/YesMetaZFC/SetTheory/Card/FiniteOrdinal.olean" ||
+      ! -f "$lib/YesMetaZFC/Model/Forcing/Ground/CheckPool.olean" ||
       ! -f "$lib/YesMetaZFC/SetTheory/Card/FiniteFamilySpace.olean" ||
       ! -f "$lib/YesMetaZFC/SetTheory/Card/BoundedComparison.olean" ||
       ! -f "$lib/YesMetaZFC/Tactic/Witness/Standard.olean" ||
@@ -42,14 +44,15 @@ export LEAN_PATH="$lib:$out"
 for module in SupportBound NamedStep RealTrace Reading CountableSupport CohenCheck \
     CanonicalNames DefinableFactor Presentation DefinableCohen Mathias Miller Intermediate LabelledClub MathiasSteps MathiasProper \
     MillerCone MillerFront MillerRun MillerFusion MillerProper RealTables FamilyReading \
-    SuccessorGeneric FactorAt MathiasReal MathiasSplitting MathiasSparse CofinalBounds MathiasValues \
+    SuccessorGeneric FactorAt MathiasReal MathiasSplitting MathiasSparse CofinalBounds DominatingRows MathiasValues \
     SplittingUpper MathiasExact MillerBranch MillerLower PrefixContinuum DenseCodes DensePrefixes \
     ReflectRow PrefixChain HartogsPreservation OmegaTwo Separative TwoSeparative RowSeparative \
     SmallBasis BasisUnion TraceMaster LimitBasis TwoBasis SuccessorBasis DensityInduction Density LongIterations \
     LongModels ClassicalIteration TreeFactor LaverIteration BinaryIterations RandomIteration StemIteration \
     SlotOrders StemChain FiniteChain ChainSentence LocalizationRoom LocalizationFill \
     LocalizationMerge LocalizationChain ClassicalModels \
-    ValueSentences Reaping MathiasReaping ReapingSentence CountableBounds SmallSentences \
+    ValueSentences LocalizationDense LocalizationGeneric LocalizationValues LocalizationSentence \
+    Reaping MathiasReaping ReapingSentence CountableBounds SmallSentences \
     SplitTransport SplitLimit MillerLimits MillerTasks MillerOptions MillerSplit MillerSplitter \
     MillerBounds MillerUnbounded SuccessorOver MillerSuccessor UnboundedLimit MillerCuts \
     OmegaSplit MillerRowMarks MillerRowFusion MillerOmegaSplit OmegaSplitLimit \
