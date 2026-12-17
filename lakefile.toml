@@ -36,3 +36,7 @@ rev = "v4.36.0"
 name = "YesMetaZFC"
 git = "https://github.com/lanxinge/YesMetaZFC.git"
 rev = "cce4b9748698ad67a1250d1e823a7f2bcf89574d"
+
+[[require]]
+name = "icCountableSupport"
+path = "Forcing/CountableSupport"

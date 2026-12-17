@@ -119,3 +119,28 @@ example : Consistent (YesMetaZFC.SetTheory.Theory.insert randomPredict groundBD)
 #print axioms InfinitaryCombinatorics.Forcing.Boolean.hechler_joint
 #print axioms InfinitaryCombinatorics.Forcing.Boolean.cohen_prediction_mad
 #print axioms InfinitaryCombinatorics.Forcing.Boolean.step_consistent
+
+section
+open Forcing.Boolean YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project
+
+example : Consistent (YesMetaZFC.SetTheory.Theory.insert millerTwo ZFC) :=
+  miller_concrete.1
+
+example : Consistent (YesMetaZFC.SetTheory.Theory.insert mathiasTwo ZFC) :=
+  mathias_concrete.1
+
+#print axioms InfinitaryCombinatorics.CountableSupport.Values.derives_millerKeepsPBase
+#print axioms InfinitaryCombinatorics.CountableSupport.Values.derives_millerJointForced
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.miller_concrete
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.mathias_concrete
+end
+
+section
+open Forcing.Boolean YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project
+
+example : Derives ZFC buildMiller := derives_buildMiller
+example : Derives ZFC buildMathias := derives_buildMathias
+
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.derives_buildMiller
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.derives_buildMathias
+end

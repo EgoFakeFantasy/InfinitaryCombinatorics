@@ -41,6 +41,8 @@ import MillerReapingValues
 import TracePreservation
 import TraceSuccessor
 import MillerOmegaTwoExact
+import MillerPBaseForced
+import MillerJointBases
 import MathiasMadForced
 import MillerMadValues
 import MadSharedTheory
@@ -442,6 +444,10 @@ open InfinitaryCombinatorics.CountableSupport
 #print axioms Values.miller_preserves_splitting
 #print axioms Values.miller_values
 #print axioms Miller.omega_two_exact
+#print axioms Values.derives_millerKeepsPBase
+#print axioms Values.miller_preserves_pbase
+#print axioms Values.derives_millerJointForced
+#print axioms Values.miller_joint_model
 #print axioms prefix_model
 #print axioms PrefixMap.factor
 #print axioms Reads.union_of_prefixes
