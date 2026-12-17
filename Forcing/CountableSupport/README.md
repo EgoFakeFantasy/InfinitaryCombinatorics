@@ -581,3 +581,19 @@ iteration given the corresponding successor transfers.
 最大原理与地模型迹保证两次选择都能回到原来的可数子模型。
 由此把同一个地模型上界写入迭代不变量，并用 proper 迭代引理得到同时控制所有坐标的融合条件。
 最后通过推导可靠性把结果用于任意基模型，无需外部枚举、传递性或标准自然数。
+
+### Sacks and Silver models / Sacks 与 Silver 模型
+
+[BinaryReal](BinaryReal.lean) constructs a real escaping each earlier model.
+[FreshRows](FreshRows.lean) converts such reals into a lower bound for the
+continuum by reflecting the entire candidate enumeration to one prefix.
+[BinaryValues](BinaryValues.lean) uses CH for the upper bound and for the
+size of the preserved cofinal family. [BinaryTerminal](BinaryTerminal.lean)
+reads 𝔟 = 𝔡 = 𝔰 = ℵ₁ < 𝔠 = ℵ₂ in the final model. The public
+[bridge](../../InfinitaryCombinatorics/Forcing/Boolean/ConcretePerfect.lean)
+also gives the separate ZFC derivations for the two histories.
+
+每个后继阶段都有一个实数逃出此前的模型。对试图枚举全部实数的小族，
+先把整个枚举反映到同一前缀，再用下一个实数反证。由地模型 CH 和前缀
+密度得到连续统的上界。由迭代保持地模型的共尾族，在同一终模型中得到
+𝔟＝𝔡＝𝔰＝ℵ₁＜𝔠＝ℵ₂。上面的桥接入口分别给出两种历史的对象 ZFC 推导。

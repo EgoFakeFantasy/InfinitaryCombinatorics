@@ -67,7 +67,8 @@ roots = ["SupportBound", "NamedStep", "RealTrace", "Reading", "CountableSupport"
   "BoundPrefix",
   "BoundPrediction", "BoundQuotient", "BoundLive", "BoundOptions", "BoundAbsoluteness",
   "BoundSelectors", "BoundHull", "BoundDiagonal", "BoundPreparation", "BoundState",
-  "BoundSerial", "BoundIteration", "BoundSentence"]
+  "BoundSerial", "BoundIteration", "BoundSentence",
+  "BinaryReal", "FreshRows", "BinaryValues", "BinaryTerminal"]
 
 [[require]]
 name = "YesMetaZFC"
