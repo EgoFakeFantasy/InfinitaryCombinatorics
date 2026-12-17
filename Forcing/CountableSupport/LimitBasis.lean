@@ -69,6 +69,21 @@ theorem trace_refines (sys : Row_system_d pairs δ F K b)
   obtain_dep ⟨j, jx, ij⟩ := cof i hi
   exact trace_compare Z sys hd hv hp hq sub tags hits hi jx ij hb hr (sep i hi _ _ hb hr) qx py
 
+theorem zero_basis {κ F' K'} {countable : Bool} (hw : M.IsOmega ω)
+    (inf : M.IsInfiniteCardinal pairs ω κ) (cut : M.IsRestrictionOf pairs K' K γ)
+    (lim : Row_limit_d pairs countable ω γ F' K' γ D V)
+    (ne : ¬ ∃ i, M.mem i γ) : HasBasis_d pairs D V κ := by
+  let φ : BinarySchema 0 := { code := closedₛ Formula.extensionalEq .newest .newest }
+  let η := Definable.nilEnv D
+  apply small_refiners Z inf.1.1 inf.2 φ η
+  intro p hp
+  obtain_dep ⟨o, _, ho⟩ := hw.1.1
+  refine ⟨o, ho, ⟨p, hp, (Formula.satisfies_extensionalEq_iff_eq Z.1 ((η.push o).push p)
+    .newest .newest).mpr rfl⟩, fun r hr _ => ⟨hr, fun eq => KP.mem_irrefl_d kp D (eq ▸ hr),
+    (lim.relation r p).mpr ⟨hr, hp, ?_⟩⟩⟩
+  intro i R ir
+  exact (ne ⟨i, ((cut.2 i R).mp ir).1⟩).elim
+
 /-- At limits of countable cofinality the traces, rather than arbitrary
 sequences of names, give a small family of refiners. -/
 theorem limit_basis {κ P} (hw : M.IsOmega ω) (power : M.IsPowerSetOf P ω)
@@ -121,15 +136,6 @@ theorem limit_basis {κ P} (hw : M.IsOmega ω) (power : M.IsPowerSetOf P ω)
     obtain_dep ⟨z, _, hz⟩ := pair
     exact ⟨Y, codes Y yw count ⟨z, hz⟩, ⟨q, hq, (read Y q).mpr hits⟩,
       fun r hr h => trace_refines Z sys hd hv cut lim sep hp hr sub cof tags ((read Y r).mp h)⟩
-  let φ : BinarySchema 0 := { code := closedₛ Formula.extensionalEq .newest .newest }
-  let η := Definable.nilEnv D
-  apply small_refiners Z inf.1.1 inf.2 φ η
-  intro p hp
-  obtain_dep ⟨o, _, ho⟩ := hw.1.1
-  refine ⟨o, ho, ⟨p, hp, (Formula.satisfies_extensionalEq_iff_eq Z.1 ((η.push o).push p)
-    .newest .newest).mpr rfl⟩, fun r hr _ => ⟨hr, fun eq => KP.mem_irrefl_d kp D (eq ▸ hr),
-    (lim.relation r p).mpr ⟨hr, hp, ?_⟩⟩⟩
-  intro i R ir
-  exact (ne ⟨i, ((cut.2 i R).mp ir).1⟩).elim
+  exact zero_basis Z hw inf cut lim ne
 
 end InfinitaryCombinatorics.CountableSupport

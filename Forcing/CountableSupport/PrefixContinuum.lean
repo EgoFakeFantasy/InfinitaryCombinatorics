@@ -69,9 +69,9 @@ def PrefixBound (ez : (later).Models ZFC) (γ F K : M.Domain) (κ : (later).Doma
 
 /-- The continuum is bounded by κ precisely when the earlier continua
 are bounded by κ, provided the index set also has size at most κ. -/
-theorem continuum_iff {n} {φ : BinarySchema (n+4)} {ρ : Env M n} {cf}
-    (hw : M.IsOmega ω) (rule : Row_rule_d pairs true ω φ ρ) (pr : Row_pr_rule_d pairs φ ρ)
-    (it : Row_iteration_d pairs true ω b φ ρ δ F K)
+theorem continuum_iff_of_cover {cf} (hw : M.IsOmega ω)
+    (sys : Row_system_d pairs δ F K b) (supp : Row_system_supp_d pairs true ω F)
+    (proper : Proper_d pairs ω D V D)
     (hc : M.IsCofinality pairs cf γ) (large : M.mem ω cf)
     (hd : Entry_d M γ D F) (hv : Entry_d M γ V K) (gen : Generic_d M D V D U)
     (ez : (later).Models ZFC) (e : M.Domain → (later).Domain)
@@ -83,13 +83,13 @@ theorem continuum_iff {n} {φ : BinarySchema (n+4)} {ρ : Env M n} {cf}
   obtain_dep ⟨id, bij⟩ := ZF.exists_identityBijection zf pairs ω
   have small : M.CardinalLessOrEqual pairs ω ω := ⟨id, bij.1⟩
   obtain_dep ⟨_, j, check, full, inj, nat, read⟩ :=
-    read_subsets Z hw small rule pr it hc large hd hv gen
+    read_with_cover Z hw small sys supp proper (bounded_limit_of_large Z hc large) hd hv gen
   have eq : j = e := by
     funext a
-    obtain_dep ⟨s, cs, _⟩ := zf_check_l M zf (it.1.stages γ D V hd hv).base a
+    obtain_dep ⟨s, cs, _⟩ := zf_check_l M zf (sys.stages γ D V hd hv).base a
     exact qval_unique_l (check a s cs) (chk a s cs)
   subst j
-  have L := (it.1.stages γ D V hd hv).order
+  have L := (sys.stages γ D V hd hv).order
   obtain_dep ⟨_, seq⟩ := hc.hasCofinalSequence
   have ord := seq.isLimitOrdinal.1
   constructor
@@ -102,7 +102,7 @@ theorem continuum_iff {n} {φ : BinarySchema (n+4)} {ρ : Env M n} {cf}
     obtain_dep ⟨k, hk⟩ := ZF.exists_inclusionInjection (ZFC.models_zf_l ez) (pairing ez) sub
     exact ZF.exists_compositionInjection (ZFC.models_zf_l ez) (pairing ez) hk hf
   intro bound
-  obtain_dep ⟨C, G, table⟩ := stage_formula Z it.1 ord hd hv gen e chk full inj ω
+  obtain_dep ⟨C, G, table⟩ := stage_formula Z sys ord hd hv gen e chk full inj ω
   apply count_layers ez (F := e F) (C := C) (G := G) nat inf len
   · intro x hx
     have sub := (power x).mp hx
@@ -110,9 +110,9 @@ theorem continuum_iff {n} {φ : BinarySchema (n+4)} {ρ : Env M n} {cf}
     exact ⟨e α, (full γ _).mpr ⟨α, ha, rfl⟩, (table α B R ha hb hr x sub).mpr ⟨r, nr, val⟩⟩
   intro a ha
   obtain ⟨α, hα, rfl⟩ := (full γ a).mp ha
-  obtain_dep ⟨B, R, hb, hr⟩ := prefix_rows Z it.1 hd hα
-  have link := it.1.links α γ B R D V hb hr hd hv (ord.transitive.memberSubset hα)
-  obtain_dep ⟨j, h⟩ := prefix_model Z (it.1.stages α B R hb hr).order L link gen
+  obtain_dep ⟨B, R, hb, hr⟩ := prefix_rows Z sys hd hα
+  have link := sys.links α γ B R D V hb hr hd hv (ord.transitive.memberSubset hα)
+  obtain_dep ⟨j, h⟩ := prefix_model Z (sys.stages α B R hb hr).order L link gen
   obtain_dep ⟨w, wn⟩ := ZF.exists_omega (ZFC.models_zf_l h.zfc)
   obtain_dep ⟨Y, py⟩ := ZF.exists_powerSet (ZFC.models_zf_l h.zfc) w
   refine ⟨j Y, ?_, bound α B R hα hb hr j h w Y wn py⟩
@@ -131,6 +131,20 @@ theorem continuum_iff {n} {φ : BinarySchema (n+4)} {ρ : Env M n} {cf}
     have same := qval_unique_l (h.names y r vy) val
     subst x
     exact (h.full Y _).mpr ⟨y, (py y).mpr ((PrefixMap.real_iff Z h L gen wn nat y).mp sub), rfl⟩
+
+theorem continuum_iff {n} {φ : BinarySchema (n+4)} {ρ : Env M n} {cf}
+    (hw : M.IsOmega ω) (rule : Row_rule_d pairs true ω φ ρ) (pr : Row_pr_rule_d pairs φ ρ)
+    (it : Row_iteration_d pairs true ω b φ ρ δ F K)
+    (hc : M.IsCofinality pairs cf γ) (large : M.mem ω cf)
+    (hd : Entry_d M γ D F) (hv : Entry_d M γ V K) (gen : Generic_d M D V D U)
+    (ez : (later).Models ZFC) (e : M.Domain → (later).Domain)
+    (chk : ∀ a s, Check_d M b a s → Qval_d M D V D U s (e a))
+    {κ P} (power : (later).IsPowerSetOf P (e ω))
+    (inf : (later).IsInfiniteCardinal (pairing ez) (e ω) κ)
+    (len : (later).CardinalLessOrEqual (pairing ez) (e γ) κ) :
+    (later).CardinalLessOrEqual (pairing ez) P κ ↔ PrefixBound Z ez γ F K κ :=
+  continuum_iff_of_cover Z hw it.1 it.2.1 (row_iteration_proper_l Z hw rule pr it γ D V hd hv)
+    hc large hd hv gen ez e chk power inf len
 
 theorem function_space_bound {w P X} (hw : M.IsOmega w) (power : M.IsPowerSetOf P w)
     (space : M.IsFunctionSpace pairs X w w) : M.CardinalLessOrEqual pairs X P := by

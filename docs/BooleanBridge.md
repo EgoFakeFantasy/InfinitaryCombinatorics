@@ -432,3 +432,15 @@ of the completeness theorem.
 两个对象定理都在 CH 前提下给出迭代历史、终阶段偏序、每一阶段的 proper 性，
 并断言终阶段每个非零条件都强迫表中对应的整行取值。证明用隶属同构搬运公式和赋值，
 从而在完备性所用的小模型中直接复用同一套读值证明。
+
+## Localization · 局部化
+
+[ConcreteLocalization](../InfinitaryCombinatorics/Forcing/Boolean/ConcreteLocalization.lean)
+proves `derives_buildLocalization` under internal CH and `localization_concrete`
+for both `localizerTwo` and `longSlalom`. One finite-support iteration has
+𝔟 = 𝔡 = 𝔟ᴸᵒᶜ = 𝔡ᴸᵒᶜ = 𝔠 = ℵ₂ for the identity width. Slot zero is empty.
+The argument uses the intermediate model's entire forcing at each successor.
+
+对象构造定理给出 ℵ₂ 长有限支撑迭代和所有阶段的 ccc。终模型取恒等宽度，
+首槽为空。下界使用任意小族的共同初段和槽上界函数，支配族上界则对
+ω × ω 上全部内部 slalom 关系计数。两条一致性结论均无需调用者提供外部极限。

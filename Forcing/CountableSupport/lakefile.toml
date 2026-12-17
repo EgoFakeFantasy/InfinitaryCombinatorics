@@ -15,7 +15,7 @@ roots = ["SupportBound", "NamedStep", "RealTrace", "Reading", "CountableSupport"
   "LongModels",
   "TreeFactor", "LaverIteration", "BinaryIterations", "RandomIteration",
   "ChainSentence",
-  "LocalizationRoom", "LocalizationFill", "LocalizationMerge", "LocalizationChain", "ClassicalModels", "ValueSentences", "LocalizationDense", "LocalizationGeneric", "LocalizationValues", "LocalizationSentence",
+  "LocalizationRoom", "LocalizationFill", "LocalizationMerge", "LocalizationChain", "ClassicalModels", "ValueSentences", "LocalizationDense", "LocalizationGeneric", "LocalizationValues", "LocalizationSentence", "FiniteDensity", "LocalizationContinuum",
   "NaturalFill", "NaturalDense", "NaturalGeneric", "NaturalPrefix", "HechlerSentence", "EventuallyDifferentValues", "EventuallyDifferentSentence",
   "Reaping", "MathiasReaping", "ReapingSentence",
   "CountableBounds", "SmallSentences", "SplitTransport", "SplitLimit", "MillerLimits",

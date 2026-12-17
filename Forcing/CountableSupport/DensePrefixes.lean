@@ -20,9 +20,9 @@ def PrefixDensity (I : kpair_convention_l.Interpretation M) (γ F K κ : M.Domai
     ∃ E, M.MemberSubset E B ∧ M.CardinalLessOrEqual I E κ ∧
       ∀ p, M.mem p B → ∃ q, Below_d M B R B q p ∧ M.mem q E
 
-theorem prefix_bound_of_density {n} {φ : BinarySchema (n+4)} {ρ : Env M n} {κ P}
-    (hw : M.IsOmega ω) (rule : Row_rule_d pairs true ω φ ρ) (pr : Row_pr_rule_d pairs φ ρ)
-    (it : Row_iteration_d pairs true ω b φ ρ δ F K)
+theorem prefix_bound_of_proper {κ P} (hw : M.IsOmega ω)
+    (sys : Row_system_d pairs δ F K b)
+    (properAt : ∀ i B R, Entry_d M i B F → Entry_d M i R K → Proper_d pairs ω B R B)
     (power : M.IsPowerSetOf P ω) (card : M.IsCardinalOf pairs κ P)
     (inf : M.IsInfiniteCardinal pairs ω κ) (density : PrefixDensity pairs γ F K κ)
     (ez : (later).Models ZFC) (e : M.Domain → (later).Domain)
@@ -31,8 +31,8 @@ theorem prefix_bound_of_density {n} {φ : BinarySchema (n+4)} {ρ : Env M n} {κ
     PrefixBound Z ez γ F K ν := by
   intro α B R ha hb hr j h N w Y wn py
   obtain_dep ⟨E, _, size, dense⟩ := density α B R ha hb hr
-  have st := it.1.stages α B R hb hr
-  have proper := row_iteration_proper_l Z hw rule pr it α B R hb hr
+  have st := sys.stages α B R hb hr
+  have proper := properAt α B R hb hr
   obtain_dep ⟨p, hp⟩ := h.generic.inhabited
   have base := h.generic.upward p b hp st.base (st.top p (h.generic.proper p hp).1)
   obtain_dep ⟨i, check, full, inj⟩ := check_map_l st.order zf h.generic base
@@ -52,6 +52,18 @@ theorem prefix_bound_of_density {n} {φ : BinarySchema (n+4)} {ρ : Env M n} {κ
   rw [eq] at into
   obtain_dep ⟨l, hl⟩ := small
   exact ZF.exists_compositionInjection (ZFC.models_zf_l ez) (pairing ez) into hl
+
+theorem prefix_bound_of_density {n} {φ : BinarySchema (n+4)} {ρ : Env M n} {κ P}
+    (hw : M.IsOmega ω) (rule : Row_rule_d pairs true ω φ ρ) (pr : Row_pr_rule_d pairs φ ρ)
+    (it : Row_iteration_d pairs true ω b φ ρ δ F K)
+    (power : M.IsPowerSetOf P ω) (card : M.IsCardinalOf pairs κ P)
+    (inf : M.IsInfiniteCardinal pairs ω κ) (density : PrefixDensity pairs γ F K κ)
+    (ez : (later).Models ZFC) (e : M.Domain → (later).Domain)
+    (chk : ∀ a s, Check_d M b a s → Qval_d M D V D U s (e a))
+    {ν} (small : (later).CardinalLessOrEqual (pairing ez) (e κ) ν) :
+    PrefixBound Z ez γ F K ν :=
+  prefix_bound_of_proper Z hw it.1 (row_iteration_proper_l Z hw rule pr it)
+    power card inf density ez e chk small
 
 namespace Miller
 
