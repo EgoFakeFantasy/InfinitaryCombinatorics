@@ -6609,6 +6609,23 @@ end InfinitaryCombinatorics.Forcing
 namespace InfinitaryCombinatorics
 open Set Cardinal
 
+-- A crossing at the join contributes one even for two singleton lists.
+example : Oscillation.scan true ([false] ++ [true]) = 1 := by decide
+
+-- The full-size target already admits countably many colours in ZFC.
+example : ¬ BracketArrow.{0} (Order.succ ℵ₁) (Order.succ ℵ₁) ℵ₀ :=
+  not_bracketArrow_successor_le isRegular_aleph_one aleph0_pos
+    (aleph0_lt_aleph_one.le.trans (Order.le_succ _))
+
+-- The smaller target behaves differently. CH forces a local obstruction
+-- to consecutive runs, even with variable starting points.
+example (ch : Cardinal.continuum.{0} = ℵ₁)
+    (c : PairColoring (PCF.Point (Order.succ (ℵ₁ : Cardinal.{0}))) ℕ) :
+    ∃ d ∈ CofinalityPoints (PCF.Point (Order.succ (ℵ₁ : Cardinal.{0}))) ℵ₁,
+      ∃ a ⊆ Iio d, d ∈ PcfProject.StrictLimitPoints a ∧ ¬ c.HasRuns a := by
+  by_contra! no
+  exact omegaTwo_runs_iff.mpr ⟨c,no⟩ (bracketArrow_of_ch ch)
+
 -- Pair-colour inputs and the positive direction under CH.
 example {X : Type} [LinearOrder X] [WellFoundedLT X] (D : ClubSequence X)
     (ch : Cardinal.continuum.{0} = ℵ₁) (size : Order.succ ℵ₁ ≤ #X) :
