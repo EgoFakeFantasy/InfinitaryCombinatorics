@@ -123,7 +123,10 @@ for module in SupportBound NamedStep RealTrace Reading CountableSupport CohenChe
     LocalBlocks LocalPrefixes LocalDigits LocalReduction LocalCountable \
     RelationalMinima \
     DifferenceFamily FiniteThreshold NarrowSlots LocalLiminf ContinuumCover \
-    FiniteLocalValues; do
+    FiniteLocalValues \
+    BoundCutoff BoundWitnesses BoundRows BoundSelection WeakLimit \
+    WeakIteration WeakSentence FrechetLinked FrechetGood FrechetPreservation \
+    WeakValue; do
   lean -o "$out/$module.olean" "$module.lean"
 done
 lean Audit.lean

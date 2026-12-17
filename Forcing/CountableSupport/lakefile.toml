@@ -80,7 +80,10 @@ roots = ["SupportBound", "NamedStep", "RealTrace", "Reading", "CountableSupport"
   "LocalBlocks", "LocalPrefixes", "LocalDigits", "LocalReduction", "LocalCountable",
   "RelationalMinima",
   "DifferenceFamily", "FiniteThreshold", "NarrowSlots", "LocalLiminf", "ContinuumCover",
-  "FiniteLocalValues"]
+  "FiniteLocalValues",
+  "BoundCutoff", "BoundWitnesses", "BoundRows", "BoundSelection", "WeakLimit",
+  "WeakIteration", "WeakSentence", "FrechetLinked", "FrechetGood", "FrechetPreservation",
+  "WeakValue"]
 
 [[require]]
 name = "YesMetaZFC"
