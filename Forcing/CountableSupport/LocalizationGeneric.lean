@@ -33,8 +33,10 @@ theoremₛ cell_info (pos : Order_d locStemTest catchTest pairs ω A T b)
   obtain ⟨rfl,rfl⟩ := kpair_injective_l M ps pt
   exact (loc_read Z ω s F).mp ok
 
-theoremₛ cell_unique (pos : Order_d locStemTest catchTest pairs ω A T b)
-    (gen : Generic_d M A T A U) {i a c} (x : Cell M U i a) (y : Cell M U i c) : a = c := by
+theoremₛ common_cell {C R} (pos : Order_d C R pairs ω A T b)
+    (gen : Generic_d M A T A U)
+    (functional : ∀ p s F, U p → KPair_d M p s F → M.IsSetFunction pairs s)
+    {i a c} (x : Cell M U i a) (y : Cell M U i c) : a = c := by
   obtain_dep ⟨p,s,F,hp,ps,v,va,vs⟩ := x
   obtain_dep ⟨q,t,G,hq,qt,w,wc,wt⟩ := y
   obtain_dep ⟨r,hr,rp,rq⟩ := gen.directed p q hp hq
@@ -45,19 +47,20 @@ theoremₛ cell_unique (pos : Order_d locStemTest catchTest pairs ω A T b)
   obtain ⟨rfl,rfl⟩ := kpair_injective_l M ps ps'
   obtain ⟨rfl,rfl⟩ := kpair_injective_l M qt qt'
   obtain ⟨rfl,rfl⟩ := kpair_injective_l M ru ru'
-  obtain_dep ⟨⟨_,_,⟨_,_,fn,_⟩,_⟩,_⟩ := cell_info Z pos gen hr ru
-  exact fn.1.2 i a c ⟨v,va,su v vs⟩ ⟨w,wc,tu w wt⟩
+  exact (functional r u H hr ru).2 i a c ⟨v,va,su v vs⟩ ⟨w,wc,tu w wt⟩
 
-theoremₛ old_capture (hw : M.IsOmega ω)
-    (pos : Order_d locStemTest catchTest pairs ω A T b) (gen : Generic_d M A T A U)
-    {f} (ff : M.IsSetFunctionFromTo pairs f ω ω) :
-    ∃ n, M.mem n ω ∧ ∀ i, M.mem i ω → M.mem n i →
-      ∀ a x, Cell M U i a → Entry_d M i x f → M.mem x a := by
-  obtain_dep ⟨o,_,ho⟩ := hw.1.1
-  obtain_dep ⟨p,hp,s,F,_,ps,hf,_⟩ := meets Z hw pos gen ho ff
-  obtain_dep ⟨⟨n,hn,⟨_,_,fn,_⟩,_⟩,_⟩ := cell_info Z pos gen hp ps
-  refine ⟨n,hn,?_⟩
-  intro i hi ni a x cell fx
+theoremₛ cell_unique (pos : Order_d locStemTest catchTest pairs ω A T b)
+    (gen : Generic_d M A T A U) {i a c} (x : Cell M U i a) (y : Cell M U i c) : a = c := by
+  refine common_cell Z pos gen ?_ x y
+  intro p s F hp ps
+  obtain_dep ⟨⟨_,_,⟨_,_,fn,_⟩,_⟩,_⟩ := cell_info Z pos gen hp ps
+  exact fn.1
+
+theoremₛ promised {C R} (hw : M.IsOmega ω) (pos : Order_d C R pairs ω A T b)
+    (gen : Generic_d M A T A U) {p s F n Y f i a} (hp : U p) (ps : KPair_d M p s F)
+    (hf : M.mem f F) (fn : M.IsSetFunctionFromTo pairs s n Y)
+    (hi : M.mem i ω) (ni : M.mem n i) (cell : Cell M U i a) :
+    ∃ v, KPair_d M v i a ∧ Admits (M := M) R ω v f := by
   obtain_dep ⟨q,t,G,hq,qt,v,va,vt⟩ := cell
   obtain_dep ⟨r,_,rp,rq⟩ := gen.directed p q hp hq
   obtain_dep ⟨_,_,_,_,edge,_⟩ := pos
@@ -69,7 +72,41 @@ theoremₛ old_capture (hw : M.IsOmega ω)
   rcases added v (tu v vt) with old | fresh
   · have lt := fn.input_mem_of_pairMember (show M.PairMember pairs i a s from ⟨v,va,old⟩)
     exact (KP.mem_irrefl_d kp i (((hw.isOrdinal kp).mem hi).transitive n ni i lt)).elim
-  exact (catch_read Z ω v f).mp (fresh f hf) i hi a x va fx
+  exact ⟨v,va,fresh f hf⟩
+
+theoremₛ old_capture (hw : M.IsOmega ω)
+    (pos : Order_d locStemTest catchTest pairs ω A T b) (gen : Generic_d M A T A U)
+    {f} (ff : M.IsSetFunctionFromTo pairs f ω ω) :
+    ∃ n, M.mem n ω ∧ ∀ i, M.mem i ω → M.mem n i →
+      ∀ a x, Cell M U i a → Entry_d M i x f → M.mem x a := by
+  obtain_dep ⟨o,_,ho⟩ := hw.1.1
+  obtain_dep ⟨p,hp,s,F,_,ps,hf,_⟩ := meets Z hw pos gen ho ff
+  obtain_dep ⟨⟨n,hn,⟨_,_,fn,_⟩,_⟩,_⟩ := cell_info Z pos gen hp ps
+  refine ⟨n,hn,?_⟩
+  intro i hi ni a x cell fx
+  obtain_dep ⟨v,va,fresh⟩ := promised Z hw pos gen hp ps hf fn hi ni cell
+  exact (catch_read Z ω v f).mp fresh i hi a x va fx
+
+include Z in
+theoremₛ slot_pull {N : Structure.{u}} (nz : N.Models ZFC)
+    (j : M.Domain → N.Domain) (inj : Function.Injective j)
+    (full : ∀ a y, N.mem y (j a) ↔ ∃ c, M.mem c a ∧ j c = y)
+    {H} (sub : N.MemberSubset H (j A)) {i a} (h : Slot_d N H i a) :
+    ∃ k u, Cell M (fun p => N.mem (j p) H) k u ∧ j k = i ∧ j u = a := by
+  obtain_dep ⟨p,hp,s,F,ps,e⟩ := h
+  obtain ⟨q,hq,rfl⟩ := (full A p).mp (sub p hp)
+  obtain_dep ⟨t,G,qt,rfl,rfl⟩ := image_kpair_pull_l kp nz.1 j inj full ps
+  obtain_dep ⟨k,u,edge,rfl,rfl⟩ := image_entry_pull_l kp nz.1 j inj full e
+  exact ⟨k,u,⟨q,t,G,hp,qt,edge⟩,rfl,rfl⟩
+
+include Z in
+theoremₛ slot_image {N : Structure.{u}} (nz : N.Models ZFC)
+    (j : M.Domain → N.Domain) (inj : Function.Injective j)
+    (full : ∀ a y, N.mem y (j a) ↔ ∃ c, M.mem c a ∧ j c = y)
+    {H i a} (h : Cell M (fun p => N.mem (j p) H) i a) : Slot_d N H (j i) (j a) := by
+  obtain_dep ⟨p,s,F,hp,ps,e⟩ := h
+  exact ⟨j p,hp,j s,j F,image_kpair_l j full ps,
+      (image_entry_iff_l j inj full (KP.exists_pair kp) nz.1 i a s).mp e⟩
 
 theoremₛ slalom {N : Structure.{u}} (nz : N.Models ZFC) (hw : M.IsOmega ω)
     (pos : Order_d locStemTest catchTest pairs ω A T b)
@@ -85,17 +122,8 @@ theoremₛ slalom {N : Structure.{u}} (nz : N.Models ZFC) (hw : M.IsOmega ω)
   intro I
   let U := fun p => N.mem (j p) H
   have mem {x y} : N.mem (j x) (j y) ↔ M.mem x y := image_member_l j inj full
-  have pull {i a} (h : Slot_d N H i a) :
-      ∃ k u, Cell M U k u ∧ j k = i ∧ j u = a := by
-    obtain_dep ⟨p,hp,s,F,ps,e⟩ := h
-    obtain ⟨q,hq,rfl⟩ := (full A p).mp (sub p hp)
-    obtain_dep ⟨t,G,qt,rfl,rfl⟩ := image_kpair_pull_l kp nz.1 j inj full ps
-    obtain_dep ⟨k,u,edge,rfl,rfl⟩ := image_entry_pull_l kp nz.1 j inj full e
-    exact ⟨k,u,⟨q,t,G,hp,qt,edge⟩,rfl,rfl⟩
-  have slot {i a} (h : Cell M U i a) : Slot_d N H (j i) (j a) := by
-    obtain_dep ⟨p,s,F,hp,ps,e⟩ := h
-    exact ⟨j p,hp,j s,j F,image_kpair_l j full ps,
-      (image_entry_iff_l j inj full (KP.exists_pair kp) nz.1 i a s).mp e⟩
+  have pull {i a} (h : Slot_d N H i a) := slot_pull Z nz j inj full sub h
+  have slot {i a} (h : Cell M U i a) := slot_image Z nz j inj full (H := H) h
   have hz := ZFC.models_zf_l nz
   let w := j ω
   obtainₛ Y, py := ⟪𝒫(w)⟫

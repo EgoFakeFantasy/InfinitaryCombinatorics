@@ -1,5 +1,6 @@
 import CofinalBounds
 import FamilyReading
+import FiniteChain
 
 namespace InfinitaryCombinatorics.CountableSupport
 
@@ -85,5 +86,37 @@ theorem bounds_of_dominating {cf} (hw : M.IsOmega ω)
   have le := (lim.1.mem hβ).transitive.memberSubset ((image_member_l e inj full).mp ia)
   exact (table β P L hβ hp hl f sub).mpr
     ⟨r, row_name_l (sys.links α β B R P L hb hr hp hl le) nr, val⟩
+
+theoremₛ finite_domains (hw : M.IsOmega ω) (h : Row_system_supp_d pairs false ω F) :
+    Row_system_supp_d pairs true ω F := by
+  intro α B hb p hp
+  obtain_dep ⟨d,coord,fin⟩ := h α B hb p hp
+  exact ⟨d,coord,ZF.finite_countable_l pairs zf hw fin⟩
+
+theoremₛ exact_finite {φ : UnarySchema 2} (spec : Definable.IsCCC.{u} φ) {cf}
+    (hw : M.IsOmega ω)
+    (it : Row_iteration_d pairs false ω b (successor (Definable.nameSchema φ))
+      (Definable.nilEnv ω) δ F K)
+    (hc : M.IsCofinality pairs cf γ) (large : M.mem ω cf)
+    (hd : Entry_d M γ D F) (hv : Entry_d M γ V K) (gen : Generic_d M D V D U)
+    (dom : ∀ {α B R}, M.mem α γ → Entry_d M α B F → Entry_d M α R K →
+      ∀ (ez : (later).Models ZFC) {j}, PrefixMap Z B R D V U j →
+      ∀ {v : (later).Domain}, (later).IsOmega v →
+        let I := kpair_interpretation_l (later) ez.1 (KP.exists_pair (ZF.modelsKP (ZFC.models_zf_l ez)))
+        ∃ g, (later).IsSetFunctionFromTo I g v v ∧ ∀ y,
+          (later).IsSetFunctionFromTo I (j y) v v → Strict_d (later) v (j y) g) :
+    ∃ (ez : (later).Models ZFC) (e : M.Domain → (later).Domain),
+      (∀ a s, Check_d M b a s → Qval_d M D V D U s (e a)) ∧
+      (∀ a y, y ∈ e a ↔ ∃ x, M.mem x a ∧ e x = y) ∧ Function.Injective e ∧
+      (later).IsOmega (e ω) ∧
+      let I := kpair_interpretation_l (later) ez.1 (KP.exists_pair (ZF.modelsKP (ZFC.models_zf_l ez)))
+      ∀ ν, (later).IsCofinality I ν (e γ) →
+        LeastSize I ν (UnboundedFamily I (e ω)) ∧ LeastSize I ν (DominatingFamily I (e ω)) := by
+  have cc := Definable.chain Z φ spec hw it γ D V hd hv
+  have pr := ccc_proper_l (it.1.stages γ D V hd hv).order Z hw cc
+  obtain_dep ⟨ez,e,chk,full,inj,nat,both⟩ :=
+    bounds_of_dominating Z hw it.1 (finite_domains Z hw it.2.1) pr hc large hd hv gen dom
+  exact ⟨ez,e,chk,full,inj,nat,fun ν cof =>
+    exact_bd ez nat cof.1 (both ν cof).1 (both ν cof).2⟩
 
 end InfinitaryCombinatorics.CountableSupport

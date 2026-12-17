@@ -1,4 +1,5 @@
-import LocalizationSentence
+import HechlerSentence
+import EventuallyDifferentSentence
 import CohenCheck
 import DefinableCohen
 import MillerProper
@@ -79,6 +80,13 @@ open InfinitaryCombinatorics.CountableSupport
 #print axioms Localization.exact_values
 #print axioms Values.derives_localizationBD
 #print axioms Values.localization_consistent
+#print axioms Stem.natural_real
+#print axioms Hechler.exact_values
+#print axioms Values.derives_hechlerBD
+#print axioms Values.hechler_consistent
+#print axioms EventuallyDifferent.small_families
+#print axioms Values.derives_edForced
+#print axioms Values.ed_consistent
 #print axioms rules
 #print axioms read_reals
 #print axioms read_subsets

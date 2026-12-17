@@ -39,6 +39,15 @@ For finite support and any length γ of uncountable ground cofinality, [`Localiz
 
 [稠密性](LocalizationDense.lean) → [泛型捕获](LocalizationGeneric.lean) → [初段上的严格支配](LocalizationValues.lean) → [联合取值](LocalizationSentence.lean)。[支配族估计](DominatingRows.lean) 与 Mathias 共用。[名称读取](Reading.lean) 只用到条件定义域可数及终端偏序 proper，因而适用于有限支撑 ccc 迭代。
 
+## Hechler and ED · Hechler 与最终不同力迫
+
+[NaturalFill](NaturalFill.lean) and [NaturalDense](NaturalDense.lean) allow one common choice of new digits strictly above all current promises. [NaturalGeneric](NaturalGeneric.lean) reads a function in the final model. [NaturalPrefix](NaturalPrefix.lean) uses the actual order of each forcing to prove its effect on prefix functions.
+
+[填充自然数初段](NaturalFill.lean) 和 [稠密性](NaturalDense.lean) 共用高于现有承诺值的新数字。[泛型函数](NaturalGeneric.lean) 在最终模型中构造。[初段定理](NaturalPrefix.lean) 按照两种力迫各自的原序证明支配与最终不同性质。
+
+* [Hechler](HechlerSentence.lean) gives **𝔟 = 𝔡 = cf(γ)** for finite support at lengths of uncountable ground cofinality, with cf computed in the extension. `Values.derives_hechlerBD` yields ℵ₂ at ω₂ without CH. 地模型共尾性不可数时，两个值都等于扩张中的 cf(γ)。在 ω₂ 处无需 CH 即可推出二者等于 ℵ₂。
+* [ED](EventuallyDifferentValues.lean) supplies a single eventually different real for each family of size below the final cf(γ). [`Values.derives_edForced`](EventuallyDifferentSentence.lean) covers every family of size at most ℵ₁ at ω₂. 对小于扩张中 cf(γ) 的每个函数族，存在同一个实数最终避开每个成员。ω₂ 长度的对象层定理覆盖所有大小至多为 ℵ₁ 的族。
+
 ## Miller results · Miller 结果
 
 | Theorem · 定理 | Scope and conclusion · 范围与结论 |
