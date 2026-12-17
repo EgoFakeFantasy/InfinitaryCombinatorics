@@ -211,3 +211,37 @@ example : Consistent (YesMetaZFC.SetTheory.Theory.insert largeLocalizer familyTh
 #print axioms InfinitaryCombinatorics.Forcing.Boolean.laver_families_concrete
 #print axioms InfinitaryCombinatorics.Forcing.Boolean.localization_families_concrete
 end
+
+section
+open Forcing.Boolean YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project
+
+example : Derives ZFC buildED := derives_buildED
+example : Derives ZFC buildAntiLocalization := derives_buildAntiLocalization
+example : ∃ M : Structure.{1}, M.Models stemTheory := ed_model
+example : ∃ M : Structure.{1}, M.Models stemTheory := antiLocalization_model
+example : Consistent stemTheory := ed_concrete
+example : Consistent stemTheory := antiLocalization_concrete
+
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.derives_buildED
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.derives_buildAntiLocalization
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.ed_model
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.antiLocalization_model
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.ed_concrete
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.antiLocalization_concrete
+end
+
+section
+open Forcing.Boolean YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project
+
+example : Derives ZFC buildEDDifference := derives_buildEDDifference
+example : Derives ZFC buildAntiDifference := derives_buildAntiDifference
+example : Consistent differenceTheory := ed_difference_concrete
+example : Consistent differenceTheory := anti_difference_concrete
+
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.Iteration.different_iff
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.Iteration.difference_at
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.derives_buildEDDifference
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.derives_buildAntiDifference
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.ed_difference_concrete
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.anti_difference_concrete
+end

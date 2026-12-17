@@ -614,3 +614,37 @@ an increasing chain at one stage, even for nonstandard models.
 泛型也可应用相同的证明。Hechler 例子沿用无 CH 要求的 𝔟、𝔡 计算，在 CH 下补齐
 连续统的上界。[有限特征](FiniteCharacter.lean) 使用内部超限依赖选择，证明递增链
 并集的任意内部有限子集均被某一阶段覆盖，用于构造极大独立族。
+
+### Natural stems and large families / 自然数茎与大基数不变量
+
+`StemHigh → StemHit → StemPair` uses the freedom to choose a sufficiently
+large digit to add one unbounded function and one splitter for all old
+infinite sets. `AntiHigh` handles the finite union of forbidden slots.
+`FiniteReading → StemBounds` reads a competing family at one prefix.
+At any length of uncountable ground cofinality the lower bounds on
+𝔡 and 𝔯 use the cofinality in the extension. `AntiSize → StemValues`
+adds the density bound over CH and gives 𝔡 = 𝔯 = 𝔠 = ℵ₂ at ω₂ for
+eventually different and anti-localization forcing.
+
+`StemHigh → StemHit → StemPair` 利用高位数字的选取自由，加入一个逃出旧界的
+函数和一个同时分裂所有旧无限集的实数。`AntiHigh` 处理各槽禁集的有限并。
+`FiniteReading → StemBounds` 在同一前缀读出整个候选族。对地模型中
+共尾性不可数的长度，𝔡、𝔯 的下界取扩张中的共尾性。
+`AntiSize → StemValues` 在 CH 地模型上补密度上界，给出 ω₂ 长的最终不同和
+反局部化两种迭代的 𝔡 = 𝔯 = 𝔠 = ℵ₂。
+
+### Agreement and avoidance / 无穷次相等与最终不同
+
+`StemAgreement` reuses the infinite disjoint rows in `MadUpper` to
+color the generic function. Its image agrees cofinally with every old
+function. `AntiPromise → AntiDifferent` puts a function into a slalom
+that is empty at zero and singleton elsewhere. `StemDifference`
+obtains two functions for every family smaller than the final
+cofinality. One agrees cofinally with each family member and one is
+eventually different from each. The thresholds may vary by member.
+
+`StemAgreement` 用 `MadUpper` 中两两不交的无限行给泛型函数着色，其像与
+每个旧函数无穷多次相等。`AntiPromise → AntiDifferent` 用第零槽为空、
+其余槽为单点的狭道编码旧函数。`StemDifference` 对小于最终共尾性的每个族
+同时给出两个函数，一个与每个成员无穷多次相等，另一个与每个成员最终不同，
+起点允许依成员而变。

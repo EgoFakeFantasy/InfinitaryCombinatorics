@@ -504,3 +504,41 @@ earlier sentences `largeFamilies` and `largeIndep`.
 可以同时被一个实数分裂。上表的三个迭代在 CH 下从各自的具体偏序构造，
 终模型同时实现六项不变量和连续统等于 ℵ₂。局部化模型还在同一组见证上给出
 宽度 h(n) = n 的两个局部化不变量都等于 ℵ₂。
+
+### Two finite support iterations / 两个有限支撑迭代
+
+Over a CH ground, `derives_buildED` and `derives_buildAntiLocalization`
+give ZFC derivations constructing the respective ω₂ history, the ccc at
+every stage, and forcing `stemTwo`. Its witnesses to
+𝔡 = 𝔯 = 𝔲 = 𝔦 = 𝔠 = ℵ₂ share the same ω, first and second uncountable
+cardinals and power set. The lower bounds on 𝔡 and 𝔯 come from a common
+prefix for each small family and the next generic. The two remaining
+bounds follow from the free ultrafilter and independent family theorems.
+`ed_concrete` and `antiLocalization_concrete` each construct a model of
+`stemTheory`, including the original `edValues` and `largeIndep` sentences.
+
+在 CH 地模型上，`derives_buildED` 和 `derives_buildAntiLocalization` 在
+ZFC 中分别给出 ω₂ 长迭代、各阶段的 ccc 和强制 `stemTwo` 的推导。
+𝔡 = 𝔯 = 𝔲 = 𝔦 = 𝔠 = ℵ₂ 共用同一组 ω、两个后继基数和幂集见证。
+𝔡、𝔯 的下界来自每个小族的共同前缀及下一步泛型，𝔲、𝔦 的下界由自由
+超滤子与独立族定理给出。`ed_model` 和 `antiLocalization_model`
+分别构造满足 `stemTheory` 的模型，并在同一扩张中恢复原闭句
+`edValues` 和 `largeIndep`。
+
+### The two eventual difference minima / 最终不同的两个最小值
+
+`differenceTwo` adds both `DiffBound` and `DiffDom` at ℵ₂ to the same
+witnesses as `stemTwo`. In both histories a generic avoids all old
+functions. A coloring of it with infinite fibers agrees infinitely
+often with every old function. Each application uses one prefix for
+the whole family. `derives_buildEDDifference` and
+`derives_buildAntiDifference` give the two object proofs. The corresponding
+consistency proofs retain `smallAvoided`, `stemTwo`, `edValues` and
+`largeIndep` in the very same extension.
+
+`differenceTwo` 在 `stemTwo` 的同一组见证上给出 `DiffBound`、`DiffDom`
+都等于 ℵ₂。两个迭代中，泛型函数与所有旧函数最终不同，经无限纤维着色后
+得到的函数与每个旧函数无穷多次相等。每次都在一个前缀中读出整个小族。
+`derives_buildEDDifference` 和 `derives_buildAntiDifference` 给出两条
+对象推导，对应的一致性结论在同一扩张中保留 `smallAvoided`、`stemTwo`、
+`edValues` 与 `largeIndep`。
