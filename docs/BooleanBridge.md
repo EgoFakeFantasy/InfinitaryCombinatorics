@@ -472,3 +472,35 @@ The two consistency results require no external iteration as input.
 两个推导分别在 CH 下构造 Sacks 与 Silver 可数支撑迭代。每一行都是 proper，
 终行同时强迫 𝔟＝𝔡＝𝔰＝ℵ₁＜𝔠＝ℵ₂。两种构造各自给出一个满足这组取值及
 既有比较公式 𝔡＜𝔠 的模型。由此得到 `sacks_concrete` 与 `silver_concrete`。
+
+## Large families in three iterations / 三个迭代模型中的大基数不变量
+
+[IndependentExtension](../InfinitaryCombinatorics/Forcing/Boolean/IndependentExtension.lean)
+extends every independent family to a maximal one by internal finite
+character. [IndependentMinima](../InfinitaryCombinatorics/Forcing/Boolean/IndependentMinima.lean)
+counts disjoint pairs of finite parts. A single real splits all associated
+cells when the family is smaller than 𝔯.
+[ContinuumFamilies](../InfinitaryCombinatorics/Forcing/Boolean/ContinuumFamilies.lean)
+proves the following sentences in ZFC.
+
+| Derivation / 推导 | Consequence / 推论 |
+| --- | --- |
+| `derives_independentBounds` | 𝔯 ≤ 𝔦 ≤ 𝔠, with extension and splitting witnesses / 具有扩张及分裂见证 |
+| `derives_highReaping` | 𝔯 = 𝔠 → 𝔲 = 𝔦 = 𝔠 |
+| `derives_highBound` | 𝔟 = 𝔠 → 𝔯 = 𝔲 = 𝔦 = 𝔞 = 𝔠 |
+
+[ConcreteFamilies](../InfinitaryCombinatorics/Forcing/Boolean/ConcreteFamilies.lean)
+constructs the following histories over CH in ZFC. Each final row forces
+𝔟 = 𝔡 = 𝔯 = 𝔲 = 𝔦 = 𝔞 = 𝔠 = ℵ₂. The common theory includes the
+earlier sentences `largeFamilies` and `largeIndep`.
+
+| Iteration / 迭代 | Support / 支撑 | Derivation / 推导 | Consistency / 一致性 |
+| --- | --- | --- | --- |
+| Hechler | finite / 有限 | `derives_buildHechler` | `hechler_concrete` |
+| Laver | countable / 可数 | `derives_buildLaverFamilies` | `laver_families_concrete` |
+| Localization | finite / 有限 | `derives_buildLocalizationFamilies` | `localization_families_concrete` |
+
+独立族的极大扩张使用内部有限特征。若族的大小小于 𝔯，所有有限布尔组合仍然
+可以同时被一个实数分裂。上表的三个迭代在 CH 下从各自的具体偏序构造，
+终模型同时实现六项不变量和连续统等于 ℵ₂。局部化模型还在同一组见证上给出
+宽度 h(n) = n 的两个局部化不变量都等于 ℵ₂。

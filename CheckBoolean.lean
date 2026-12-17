@@ -186,3 +186,28 @@ example : Consistent (YesMetaZFC.SetTheory.Theory.insert strictDC ZFC) := silver
 #print axioms InfinitaryCombinatorics.Forcing.Boolean.sacks_concrete
 #print axioms InfinitaryCombinatorics.Forcing.Boolean.silver_concrete
 end
+
+section
+open Forcing.Boolean YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project
+
+example : Derives ZFC independentBounds := derives_independentBounds
+example : Derives ZFC highBound := derives_highBound
+example : Derives ZFC highReaping := derives_highReaping
+example : Derives ZFC buildHechler := derives_buildHechler
+example : Derives ZFC buildLaverFamilies := derives_buildLaverFamilies
+example : Derives ZFC buildLocalizationFamilies := derives_buildLocalizationFamilies
+example : Consistent familyTheory := hechler_concrete
+example : Consistent familyTheory := laver_families_concrete
+example : Consistent (YesMetaZFC.SetTheory.Theory.insert largeLocalizer familyTheory) :=
+  localization_families_concrete
+
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.derives_independentBounds
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.derives_highReaping
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.derives_highBound
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.derives_buildHechler
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.derives_buildLaverFamilies
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.derives_buildLocalizationFamilies
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.hechler_concrete
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.laver_families_concrete
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.localization_families_concrete
+end
