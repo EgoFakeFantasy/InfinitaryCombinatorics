@@ -68,6 +68,7 @@ import PromiseValues
 import BlockModels
 import MadBlockModels
 import CategoryModels
+import CategoryFour
 import Lean
 
 open InfinitaryCombinatorics.CountableSupport
@@ -778,6 +779,35 @@ open InfinitaryCombinatorics.CountableSupport
 #print axioms BaireCategory.category_model
 #print axioms BaireCategory.ed_category
 #print axioms BaireCategory.anti_category
+
+#print axioms BaireCategory.merge_codes
+#print axioms BaireCategory.countable_union
+#print axioms BaireCategory.box_thin
+#print axioms BaireCategory.advance
+#print axioms BaireCategory.estimate
+#print axioms BaireCategory.avoid_in_box
+#print axioms BaireCategory.bound_boxes
+#print axioms BaireCategory.union_test
+#print axioms BaireCategory.box_reduction
+#print axioms BaireCategory.add_le_b
+#print axioms BaireCategory.d_le_cof
+#print axioms BaireCategory.non_iff
+#print axioms BaireCategory.bounded_meager
+#print axioms BaireCategory.cone_reduction
+#print axioms BaireCategory.b_le_non
+#print axioms BaireCategory.cov_le_d
+#print axioms BaireCategory.base_size
+#print axioms BaireCategory.add_large
+#print axioms BaireCategory.add_one
+#print axioms BaireCategory.cof_continuum
+#print axioms BaireCategory.add_le_cov
+#print axioms BaireCategory.non_le_cof
+#print axioms BaireCategory.existence
+#print axioms BaireCategory.realizes
+#print axioms BaireCategory.derives_laws
+#print axioms BaireCategory.full_values
+#print axioms BaireCategory.ed_four
+#print axioms BaireCategory.anti_four
 
 set_option maxHeartbeats 0 in
 open Lean Elab Command in

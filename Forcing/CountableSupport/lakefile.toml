@@ -96,7 +96,10 @@ roots = ["SupportBound", "NamedStep", "RealTrace", "Reading", "CountableSupport"
   "MadBlockLinked", "MadBlockIteration", "MadBlockFamilies", "MadBlockSentence", "MadBlockModels",
   "JointResults", "CategoryCodes", "CategoryWords", "CategoryFamily", "CategoryFusion",
   "CategoryBaire", "CategoryMinima", "CategoryProjection", "CategoryCohen", "CategoryLimit",
-  "CategoryModels"]
+  "CategoryModels",
+  "CategoryUnion", "CategoryBox", "CategoryAdvance", "CategoryEstimate", "CategoryAvoidBox",
+  "CategoryOrder", "CategoryMembership", "CategoryBase", "CategoryExistence", "CategoryLaws",
+  "CategoryFour"]
 
 [[require]]
 name = "YesMetaZFC"
