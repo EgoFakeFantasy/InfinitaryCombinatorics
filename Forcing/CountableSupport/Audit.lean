@@ -1,3 +1,4 @@
+import ClassicalModels
 import CohenCheck
 import DefinableCohen
 import MillerProper
@@ -45,6 +46,28 @@ import MadSharedTheory
 import Lean
 
 open InfinitaryCombinatorics.CountableSupport
+#print axioms Definable.derives_rows
+#print axioms Definable.derives_chain
+#print axioms Definable.preserve_cardinals
+#print axioms Definable.supported_model
+#print axioms Cohen.derives_iteration
+#print axioms Cohen.long_extension
+#print axioms Hechler.derives_iteration
+#print axioms Hechler.long_extension
+#print axioms EventuallyDifferent.derives_iteration
+#print axioms EventuallyDifferent.long_extension
+#print axioms AntiLocalization.derives_iteration
+#print axioms AntiLocalization.long_extension
+#print axioms Laver.derives_iteration
+#print axioms Laver.long_extension
+#print axioms Sacks.derives_iteration
+#print axioms Sacks.long_extension
+#print axioms Silver.derives_iteration
+#print axioms Silver.long_extension
+#print axioms Miller.derives_iteration
+#print axioms Mathias.derives_iteration
+#print axioms Localization.derives_iteration
+#print axioms Localization.long_extension
 #print axioms rules
 #print axioms read_reals
 #print axioms read_subsets

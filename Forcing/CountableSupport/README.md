@@ -5,6 +5,22 @@ The model may have nonstandard natural numbers. The iteration, cofinalities, nam
 
 [入口模块](CountableSupport.lean) 在任意 ZFC 模型中直接使用 YesMetaZFC 的内部力迫。允许模型具有非标准自然数。迭代、共尾数、名称及可数覆盖均在对应模型内部解释。
 
+## Classical iterations · 经典力迫迭代
+
+Start with [ClassicalModels](ClassicalModels.lean). Each `derives_iteration` is a ZFC derivation in the membership language. It constructs the history through any internal ordinal γ, including the terminal order at γ. Each `long_extension` constructs a generic extension at the ground’s ω₂ over a countable CH ground. For Miller and Mathias see [LongModels](LongModels.lean) for the stronger value theorems.
+
+从 [ClassicalModels](ClassicalModels.lean) 进入。每条 `derives_iteration` 都是成员关系语言中的 ZFC 推导，构造任意内部序数 γ 上的迭代历史及第 γ 阶的终端偏序。`long_extension` 在外部可数的 CH 地模型上构造长度为地模型 ω₂ 的泛型扩张。Miller 和 Mathias 的取值定理见 [LongModels](LongModels.lean)。
+
+| Factors · 因子 | Support · 支撑 | Additional conclusion · 额外结论 |
+| --- | --- | --- |
+| Cohen (Add(ω,ω)), Hechler, EventuallyDifferent, AntiLocalization | finite 有限 | ccc at every stage, all old infinite cardinals preserved, ω₁ and regular ω₂ identified by one check map. 逐阶段 ccc，保持所有旧无限基数，同一检查映射识别 ω₁ 与正则的 ω₂。 |
+| Localization | finite 有限 | History and extension only. 迭代历史及扩张。 |
+| Laver, Sacks, Silver | countable 可数 | History and extension only. 迭代历史及扩张。 |
+
+[ClassicalIteration](ClassicalIteration.lean) and [ChainSentence](ChainSentence.lean) connect canonical names to object sentences. [TreeFactor](TreeFactor.lean) handles [Laver](LaverIteration.lean) and [binary trees](BinaryIterations.lean). [StemIteration](StemIteration.lean) and [SlotOrders](SlotOrders.lean) specify finite promises and width h(i) = i. [StemChain](StemChain.lean) proves compatibility for equal stems under closure by unions. [FiniteChain](FiniteChain.lean) applies the upstream finite support theorem. These constructions alone give no new exact values for cardinal characteristics.
+
+[ClassicalIteration](ClassicalIteration.lean) 与 [ChainSentence](ChainSentence.lean) 把典范名称接到对象句子。[TreeFactor](TreeFactor.lean) 处理 [Laver](LaverIteration.lean) 和[二叉树](BinaryIterations.lean)。[StemIteration](StemIteration.lean) 与 [SlotOrders](SlotOrders.lean) 定义有限承诺及宽度 h(i) = i。[StemChain](StemChain.lean) 在承诺集可取并时证明相同初段的条件相容。[FiniteChain](FiniteChain.lean) 调用上游有限支撑保持定理。以上构造本身不包含新的基数不变量精确取值。
+
 ## Miller results · Miller 结果
 
 | Theorem · 定理 | Scope and conclusion · 范围与结论 |
