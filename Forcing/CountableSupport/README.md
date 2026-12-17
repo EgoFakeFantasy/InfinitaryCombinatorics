@@ -13,13 +13,16 @@ Start with [ClassicalModels](ClassicalModels.lean). Each `derives_iteration` is 
 
 | Factors · 因子 | Support · 支撑 | Additional conclusion · 额外结论 |
 | --- | --- | --- |
-| Cohen (Add(ω,ω)), Hechler, EventuallyDifferent, AntiLocalization | finite 有限 | ccc at every stage, all old infinite cardinals preserved, ω₁ and regular ω₂ identified by one check map. 逐阶段 ccc，保持所有旧无限基数，同一检查映射识别 ω₁ 与正则的 ω₂。 |
-| Localization | finite 有限 | History and extension only. 迭代历史及扩张。 |
+| Cohen (Add(ω,ω)), Hechler, EventuallyDifferent, AntiLocalization, Localization | finite 有限 | ccc at every stage, all old infinite cardinals preserved, ω₁ and regular ω₂ identified by one check map. 逐阶段 ccc，保持所有旧无限基数，同一检查映射识别 ω₁ 与正则的 ω₂。 |
 | Laver, Sacks, Silver | countable 可数 | History and extension only. 迭代历史及扩张。 |
 
 [ClassicalIteration](ClassicalIteration.lean) and [ChainSentence](ChainSentence.lean) connect canonical names to object sentences. [TreeFactor](TreeFactor.lean) handles [Laver](LaverIteration.lean) and [binary trees](BinaryIterations.lean). [StemIteration](StemIteration.lean) and [SlotOrders](SlotOrders.lean) specify finite promises and width h(i) = i. [StemChain](StemChain.lean) proves compatibility for equal stems under closure by unions. [FiniteChain](FiniteChain.lean) applies the upstream finite support theorem. These constructions alone give no new exact values for cardinal characteristics.
 
 [ClassicalIteration](ClassicalIteration.lean) 与 [ChainSentence](ChainSentence.lean) 把典范名称接到对象句子。[TreeFactor](TreeFactor.lean) 处理 [Laver](LaverIteration.lean) 和[二叉树](BinaryIterations.lean)。[StemIteration](StemIteration.lean) 与 [SlotOrders](SlotOrders.lean) 定义有限承诺及宽度 h(i) = i。[StemChain](StemChain.lean) 在承诺集可取并时证明相同初段的条件相容。[FiniteChain](FiniteChain.lean) 调用上游有限支撑保持定理。以上构造本身不包含新的基数不变量精确取值。
+
+For localization use `Localization.derives_chain_iteration` and `Localization.preserving_extension`. [Room](LocalizationRoom.lean) bounds the union of promises at the common length. [Fill](LocalizationFill.lean) uses the image of this union under evaluation at each new coordinate. [Merge](LocalizationMerge.lean) restores the reserve at a longer stem. [Chain](LocalizationChain.lean) counts finite slaloms inside the ground.
+
+定位力迫请用 `Localization.derives_chain_iteration` 和 `Localization.preserving_extension`。[容量估计](LocalizationRoom.lean) 控制两个承诺集之并的大小，[填槽](LocalizationFill.lean) 在每个新坐标取承诺函数的值域，[合并](LocalizationMerge.lean) 在更长初段恢复预留容量，[链条件](LocalizationChain.lean) 在地模型内部对有限 slalom 计数。
 
 ## Miller results · Miller 结果
 

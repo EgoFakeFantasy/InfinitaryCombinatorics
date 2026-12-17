@@ -68,6 +68,8 @@ open InfinitaryCombinatorics.CountableSupport
 #print axioms Mathias.derives_iteration
 #print axioms Localization.derives_iteration
 #print axioms Localization.long_extension
+#print axioms Localization.derives_chain_iteration
+#print axioms Localization.preserving_extension
 #print axioms rules
 #print axioms read_reals
 #print axioms read_subsets

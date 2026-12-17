@@ -29,6 +29,8 @@ if [[ ! -f "$lib/YesMetaZFC/Model/Forcing/Iteration/Proper/Extension.olean" ||
       ! -f "$lib/YesMetaZFC/SetTheory/Card/PowerFunction.olean" ||
       ! -f "$lib/YesMetaZFC/SetTheory/Card/PowerBound.olean" ||
       ! -f "$lib/YesMetaZFC/SetTheory/Card/CountableUnion.olean" ||
+      ! -f "$lib/YesMetaZFC/SetTheory/Card/FiniteFamilySpace.olean" ||
+      ! -f "$lib/YesMetaZFC/SetTheory/Card/BoundedComparison.olean" ||
       ! -f "$lib/YesMetaZFC/Tactic/Witness/Standard.olean" ||
       ! -f "$lib/YesMetaZFC/Model/Forcing/Iteration/FiniteSupport/RecursionCCC.olean" ||
       ! -f "$lib/YesMetaZFC/SetTheory/BinaryWitnessClub.olean" ]]; then
@@ -45,7 +47,8 @@ for module in SupportBound NamedStep RealTrace Reading CountableSupport CohenChe
     ReflectRow PrefixChain HartogsPreservation OmegaTwo Separative TwoSeparative RowSeparative \
     SmallBasis BasisUnion TraceMaster LimitBasis TwoBasis SuccessorBasis DensityInduction Density LongIterations \
     LongModels ClassicalIteration TreeFactor LaverIteration BinaryIterations StemIteration \
-    SlotOrders StemChain FiniteChain ChainSentence ClassicalModels \
+    SlotOrders StemChain FiniteChain ChainSentence LocalizationRoom LocalizationFill \
+    LocalizationMerge LocalizationChain ClassicalModels \
     ValueSentences Reaping MathiasReaping ReapingSentence CountableBounds SmallSentences \
     SplitTransport SplitLimit MillerLimits MillerTasks MillerOptions MillerSplit MillerSplitter \
     MillerBounds MillerUnbounded SuccessorOver MillerSuccessor UnboundedLimit MillerCuts \

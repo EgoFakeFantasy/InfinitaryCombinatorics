@@ -1,4 +1,5 @@
 import ChainSentence
+import LocalizationChain
 import BinaryIterations
 import LaverIteration
 import LongModels
@@ -142,5 +143,11 @@ theoremₛ Localization.derives_iteration : Derives ZFC (hasRows Localization.fo
 
 theoremₛ Localization.long_extension : HasLongModel Localization.formula false :=
   long_model _ _ Localization.ordered
+
+theoremₛ Localization.derives_chain_iteration : Derives ZFC (chainRows Localization.formula) :=
+  derives_chain _ Localization.chain
+
+theoremₛ Localization.preserving_extension : HasChainModel Localization.formula :=
+  chain_model _ Localization.chain
 
 end InfinitaryCombinatorics.CountableSupport
