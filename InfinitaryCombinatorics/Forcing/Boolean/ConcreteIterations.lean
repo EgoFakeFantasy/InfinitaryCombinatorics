@@ -71,16 +71,9 @@ theoremₛ extend {old full row : Sentence} (h : M.Models (withSentence old))
     exact fun f => (transfer z ⟨Fin.elim0,f⟩ (sat f)).2
   exact h.2 _ prev
 
-end Iteration
-
-/-- The countable-support Miller model has 𝔟 = 𝔰 = 𝔯 = 𝔞 = 𝔰ω = 𝔲 = ℵ₁
-and 𝔡 = 𝔠 = ℵ₂. The full diagonal MAD assertion remains available. -/
-theorem miller_model :
-    ∃ M : Structure.{1}, M.Models (YesMetaZFC.SetTheory.Theory.insert millerTwo
-      (YesMetaZFC.SetTheory.Theory.insert millerValues (withSentence millerJoint))) := by
-  obtain ⟨M,h⟩ := miller_joint_model
-  refine ⟨M,Iteration.extend h ?_⟩
-  intro z η sat
+theoremₛ miller_read (z : M.Models ZFC) (η : Env M 0)
+    (sat : Formula.satisfies η millerJoint.formula) :
+    Formula.satisfies η millerTwo.formula ∧ Formula.satisfies η millerValues.formula := by
   obtain_dep ⟨w,k,c,P,base,b,s,d,r,ad,old,_⟩ := (millerJoint_sat_l (pairing z) z.1 η).mp sat
   obtain ⟨hd,next⟩ := Iteration.read_base z base d
   have four := Iteration.read_four z base.1 b s r ad
@@ -90,13 +83,9 @@ theorem miller_model :
         (Iteration.small_ultra z base.1 old)⟩,
     (millerValues_sat_l (pairing z) z.1 η).mpr ⟨w,k,c,P,hd⟩⟩
 
-/-- Mathias gives the same second successor with all seven minima there. -/
-theorem mathias_model :
-    ∃ M : Structure.{1}, M.Models (YesMetaZFC.SetTheory.Theory.insert mathiasTwo
-      (YesMetaZFC.SetTheory.Theory.insert mathiasValues (withSentence mathiasMad))) := by
-  obtain ⟨M,h⟩ := mathias_mad_model
-  refine ⟨M,Iteration.extend h ?_⟩
-  intro z η sat
+theoremₛ mathias_read (z : M.Models ZFC) (η : Env M 0)
+    (sat : Formula.satisfies η mathiasMad.formula) :
+    Formula.satisfies η mathiasTwo.formula ∧ Formula.satisfies η mathiasValues.formula := by
   obtain_dep ⟨w,k,c,P,base,b,s,d,r,ad⟩ := (mathiasMad_sat_l (pairing z) z.1 η).mp sat
   obtain ⟨hd,next⟩ := Iteration.read_base z base d
   have four := Iteration.read_four z base.1 b s r ad
@@ -106,6 +95,23 @@ theorem mathias_model :
       Iteration.omega_at z base.1 four.2.1 (A := P) ⟨i,hi.1⟩ rows,
       Iteration.ultra_at z base.1 four.2.2.1 (Iteration.power_ultra z base.1 base.2.2.2.1 base.2.2.2.2)⟩,
     (mathiasValues_sat_l (pairing z) z.1 η).mpr ⟨w,k,c,P,hd,four.1,four.2.1⟩⟩
+
+end Iteration
+
+/-- The countable-support Miller model has 𝔟 = 𝔰 = 𝔯 = 𝔞 = 𝔰ω = 𝔲 = ℵ₁
+and 𝔡 = 𝔠 = ℵ₂. The full diagonal MAD assertion remains available. -/
+theorem miller_model :
+    ∃ M : Structure.{1}, M.Models (YesMetaZFC.SetTheory.Theory.insert millerTwo
+      (YesMetaZFC.SetTheory.Theory.insert millerValues (withSentence millerJoint))) := by
+  obtain ⟨M,h⟩ := miller_joint_model
+  exact ⟨M,Iteration.extend h Iteration.miller_read⟩
+
+/-- Mathias gives the same second successor with all seven minima there. -/
+theorem mathias_model :
+    ∃ M : Structure.{1}, M.Models (YesMetaZFC.SetTheory.Theory.insert mathiasTwo
+      (YesMetaZFC.SetTheory.Theory.insert mathiasValues (withSentence mathiasMad))) := by
+  obtain ⟨M,h⟩ := mathias_mad_model
+  exact ⟨M,Iteration.extend h Iteration.mathias_read⟩
 
 private theorem both_consistent {M : Structure.{1}} {a b t : Sentence}
     (h : M.Models (YesMetaZFC.SetTheory.Theory.insert a

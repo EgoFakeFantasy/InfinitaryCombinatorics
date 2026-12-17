@@ -418,3 +418,17 @@ The external Boolean-algebra theorems still take their own limit data.
 第一投影给出整行取值与 ZFC 的语法一致性，第二投影给出原有闭句的一致性。
 桥接在模型内部转换严格尾段与含端点的尾段，比较两套最小值定义，再用常值序列
 和超滤子基得到 𝔰ω、𝔲。这里使用内部迭代提供模型，外部布尔代数的极限定理仍保留各自的前提。
+
+### Construction in the proof kernel / 推导核中的构造
+
+[IterationForcing](../InfinitaryCombinatorics/Forcing/Boolean/IterationForcing.lean)
+exports `derives_buildMiller` and `derives_buildMathias`. Each theorem has type
+`Derives ZFC …`. Given internal CH data, the sentence supplies the full
+history through ℵ₂, the terminal forcing, properness at every stage and the
+forcing assertion for the corresponding full row above. The common reader
+uses `formula_image_l` under a membership isomorphism to handle the universe
+of the completeness theorem.
+
+两个对象定理都在 CH 前提下给出迭代历史、终阶段偏序、每一阶段的 proper 性，
+并断言终阶段每个非零条件都强迫表中对应的整行取值。证明用隶属同构搬运公式和赋值，
+从而在完备性所用的小模型中直接复用同一套读值证明。

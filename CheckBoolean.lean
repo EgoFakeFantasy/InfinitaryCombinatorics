@@ -134,3 +134,13 @@ example : Consistent (YesMetaZFC.SetTheory.Theory.insert mathiasTwo ZFC) :=
 #print axioms InfinitaryCombinatorics.Forcing.Boolean.miller_concrete
 #print axioms InfinitaryCombinatorics.Forcing.Boolean.mathias_concrete
 end
+
+section
+open Forcing.Boolean YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project
+
+example : Derives ZFC buildMiller := derives_buildMiller
+example : Derives ZFC buildMathias := derives_buildMathias
+
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.derives_buildMiller
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.derives_buildMathias
+end
