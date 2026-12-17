@@ -92,7 +92,9 @@ for module in SupportBound NamedStep RealTrace Reading CountableSupport CohenChe
     MadLower MadUpper MathiasMad MathiasMadForced \
     MadPositive MadDiagonal MadChoice MadTightCH \
     MadIndexed MadTraceOptions MadRequests MadTrace \
-    MadPreservation MillerMad MillerMadPreservation MillerMadValues MillerJointBases MadIdealRows MadIdealTrace MillerTightMad MillerTightMadForced MadSharedTheory; do
+    MadPreservation MillerMad MillerMadPreservation MillerMadValues MillerJointBases MadIdealRows MadIdealTrace MillerTightMad MillerTightMadForced MadSharedTheory \
+    LaverStem LaverJoin LaverPure LaverClub LaverRun LaverFusion LaverProper \
+    LaverCone LaverFast LaverDomination LaverValues; do
   lean -o "$out/$module.olean" "$module.lean"
 done
 lean Audit.lean

@@ -444,3 +444,17 @@ The argument uses the intermediate model's entire forcing at each successor.
 对象构造定理给出 ℵ₂ 长有限支撑迭代和所有阶段的 ccc。终模型取恒等宽度，
 首槽为空。下界使用任意小族的共同初段和槽上界函数，支配族上界则对
 ω × ω 上全部内部 slalom 关系计数。两条一致性结论均无需调用者提供外部极限。
+
+## Laver
+
+[ConcreteLaver](../InfinitaryCombinatorics/Forcing/Boolean/ConcreteLaver.lean)
+reads [the internal iteration](../Forcing/CountableSupport/LaverValues.lean)
+in the two existing sentences `laverTwo` and `longBD`. The ZFC proof
+`derives_buildLaver` constructs the countable-support history under CH,
+proves properness at every stage and forces 𝔟 = 𝔡 = 𝔠 = ℵ₂. The model
+`laver_model` supplies both consistency statements in `laver_concrete`.
+
+在对象 ZFC 中，`derives_buildLaver` 从 CH 构造长度为 ω₂ 的可数支撑迭代，
+证明每阶 proper，且终端偏序的每个非零条件均强迫 𝔟 = 𝔡 = 𝔠 = ℵ₂。
+`laver_model` 使用库中已有的 CH 地模型和泛型扩张构造，同时满足两个旧闭句。
+`laver_concrete` 的两项一致性结论均无外部迭代参数。

@@ -15,7 +15,8 @@ Start with [ClassicalModels](ClassicalModels.lean). Each `derives_iteration` is 
 | --- | --- | --- |
 | Cohen (Add(ω,ω)), Hechler, EventuallyDifferent, AntiLocalization, Localization | finite 有限 | ccc at every stage, all old infinite cardinals preserved, ω₁ and regular ω₂ identified by one check map. 逐阶段 ccc，保持所有旧无限基数，同一检查映射识别 ω₁ 与正则的 ω₂。 |
 | Random | finite 有限 | Positive binary trees, compatibility by intersection. 正测度二叉树，以交判断相容性。 |
-| Laver, Sacks, Silver | countable 可数 | History and extension only. 迭代历史及扩张。 |
+| Laver | countable 可数 | Internal fusion and properness. Under CH at ω₂, 𝔟 = 𝔡 = 𝔠 = ℵ₂. 内部融合、proper 性及 CH 下的 ω₂ 迭代取值。 |
+| Sacks, Silver | countable 可数 | History and extension only. 迭代历史及扩张。 |
 
 [ClassicalIteration](ClassicalIteration.lean) and [ChainSentence](ChainSentence.lean) connect canonical names to object sentences. [TreeFactor](TreeFactor.lean) handles [Laver](LaverIteration.lean) and [binary trees](BinaryIterations.lean). [StemIteration](StemIteration.lean) and [SlotOrders](SlotOrders.lean) specify finite promises and width h(i) = i. [StemChain](StemChain.lean) proves compatibility for equal stems under closure by unions. [FiniteChain](FiniteChain.lean) applies the upstream finite support theorem. These constructions alone give no new exact values for cardinal characteristics.
 
@@ -491,3 +492,24 @@ prefix. The width at n is n, including zero.
 非空极限使用 YesMetaZFC 的有限支撑直接并定理，零阶段单独处理。
 局部化迭代在终模型中同时给出 𝔟、𝔡 和连续统等于 ℵ₂，并用同一个早期阶段
 之后的泛型 slalom 捕获任意小函数族。根库据此计算两个局部化最小值。
+
+## Laver
+
+1. [Stem](LaverStem.lean) → [Join](LaverJoin.lean) → [Pure](LaverPure.lean).
+   Join a family of subtrees over immediate successors. A dense set then
+   gives a refinement with the same trunk and a predense family of witnesses.
+2. [Club](LaverClub.lean) → [Run](LaverRun.lean) → [Fusion](LaverFusion.lean)
+   → [Proper](LaverProper.lean). Each new front advances one level. Induction
+   on the model's own ω proves that every node above the trunk splits in the
+   fusion. The master condition gives the premise of `row_iteration_proper_l`.
+3. [Cone](LaverCone.lean) → [Fast](LaverFast.lean) → [Domination](LaverDomination.lean)
+   → [Values](LaverValues.lean). Pruning against any old function gives strict
+   eventual domination. For lengths of uncountable ground cofinality, 𝔟 and 𝔡
+   equal the final cofinality of the length. At ω₂ under CH, strict-prefix
+   density gives the matching bound on the continuum.
+
+先沿直接后继拼接子树，得到保干细化及稠密集中的预稠密见证。每一步只前进
+一层，沿模型内部的 ω 归纳可知融合树在干以上处处分裂。主条件证明给出
+YesMetaZFC 可数支撑迭代定理所需的 proper 性。再对任意旧函数剪枝，得到
+泛型分支的严格最终支配性。当长度在地模型中的共尾数不可数时，𝔟 和 𝔡
+均等于该长度在终模型中的共尾数。CH 下取长度 ω₂，用真初段密度给出连续统上界。
