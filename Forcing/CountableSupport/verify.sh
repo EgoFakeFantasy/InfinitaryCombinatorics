@@ -121,7 +121,9 @@ for module in SupportBound NamedStep RealTrace Reading CountableSupport CohenChe
     SplittingNumbers DenseMinima DenseSpectrum DenseRegular EventualNumbers \
     DominatingCofinality SparseRefinement DenseBounding \
     LocalBlocks LocalPrefixes LocalDigits LocalReduction LocalCountable \
-    RelationalMinima; do
+    RelationalMinima \
+    DifferenceFamily FiniteThreshold NarrowSlots LocalLiminf ContinuumCover \
+    FiniteLocalValues; do
   lean -o "$out/$module.olean" "$module.lean"
 done
 lean Audit.lean

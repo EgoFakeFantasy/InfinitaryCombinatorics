@@ -61,6 +61,7 @@ import WidthMaps
 import DenseBounding
 import LocalCountable
 import RelationalMinima
+import FiniteLocalValues
 import Lean
 
 open InfinitaryCombinatorics.CountableSupport
@@ -621,6 +622,19 @@ open InfinitaryCombinatorics.CountableSupport
 #print axioms InternalRelation.exists_minimum
 #print axioms InternalRelation.Minimum.unique
 #print axioms InternalRelation.Reduces.le
+
+#print axioms WidthCoding.difference_family
+#print axioms WidthCoding.finite_threshold
+#print axioms WidthCoding.distinct_on_tail
+#print axioms WidthCoding.take_ed_family
+#print axioms WidthCoding.narrow_captured
+#print axioms WidthCoding.finite_liminf
+#print axioms WidthCoding.narrow
+#print axioms WidthCoding.capture_below
+#print axioms WidthCoding.no_small_cover
+#print axioms WidthCoding.narrow_escape
+#print axioms WidthCoding.escaping_codes
+#print axioms WidthCoding.no_capture
 
 set_option maxHeartbeats 0 in
 open Lean Elab Command in

@@ -308,3 +308,19 @@ example : Consistent localWidthsTheory := localization_widths_concrete
 #print axioms InfinitaryCombinatorics.Forcing.Boolean.localization_widths_model
 #print axioms InfinitaryCombinatorics.Forcing.Boolean.localization_widths_concrete
 end
+
+section
+open Forcing.Boolean YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project
+
+example : Derives ZFC finiteLaws := derives_finiteLaws
+example : Derives ZFC buildLocalizationAll := derives_buildLocalizationAll
+example : Consistent allLocalTheory := localization_all_concrete
+
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.Iteration.finite_loc_bound
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.Iteration.positive_loc_dom
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.Iteration.zero_loc_dom
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.derives_finiteLaws
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.derives_buildLocalizationAll
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.localization_all_model
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.localization_all_concrete
+end
