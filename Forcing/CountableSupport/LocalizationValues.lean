@@ -81,18 +81,9 @@ theoremₛ exact_values {cf} (hw : M.IsOmega ω) (it : iter)
       ∀ ν, (later).IsCofinality I ν (e γ) →
         LeastSize I ν (UnboundedFamily I (e ω)) ∧ LeastSize I ν (DominatingFamily I (e ω)) := by
   obtain_dep ⟨_,seq⟩ := hc.hasCofinalSequence
-  have cc := Definable.chain Z formula chain hw it γ D V hd hv
-  have pr := ccc_proper_l (it.1.stages γ D V hd hv).order Z hw cc
-  have supp : Row_system_supp_d pairs true ω F := by
-    intro α B hb p hp
-    obtain_dep ⟨d,coord,fin⟩ := it.2.1 α B hb p hp
-    exact ⟨d,coord,ZF.finite_countable_l pairs zf hw fin⟩
-  obtain_dep ⟨ez,e,chk,full,inj,nat,both⟩ :=
-    bounds_of_dominating Z hw it.1 supp pr hc large hd hv gen (by
-      intro α B R ha hb hr ez j h v nat
-      exact dominate_prefix Z hw it seq.isLimitOrdinal ha hb hr hd hv gen ez h nat)
-  exact ⟨ez,e,chk,full,inj,nat,fun ν cof =>
-    exact_bd ez nat cof.1 (both ν cof).1 (both ν cof).2⟩
+  refine exact_finite Z chain hw it hc large hd hv gen ?_
+  intro α B R ha hb hr ez j h v nat
+  exact dominate_prefix Z hw it seq.isLimitOrdinal ha hb hr hd hv gen ez h nat
 
 end Localization
 end InfinitaryCombinatorics.CountableSupport

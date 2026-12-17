@@ -42,16 +42,17 @@ out=$(mktemp -d)
 trap 'rm -f "$out"/*.olean "$out"/*.olean.* "$out"/*.ir; rmdir "$out"' EXIT
 export LEAN_PATH="$lib:$out"
 for module in SupportBound NamedStep RealTrace Reading CountableSupport CohenCheck \
-    CanonicalNames DefinableFactor Presentation DefinableCohen Mathias Miller Intermediate LabelledClub MathiasSteps MathiasProper \
+    CanonicalNames DefinableFactor Presentation DefinableCohen ClassicalIteration StemIteration SlotOrders StemChain FiniteChain \
+    Mathias Miller Intermediate LabelledClub MathiasSteps MathiasProper \
     MillerCone MillerFront MillerRun MillerFusion MillerProper RealTables FamilyReading \
     SuccessorGeneric FactorAt MathiasReal MathiasSplitting MathiasSparse CofinalBounds DominatingRows MathiasValues \
     SplittingUpper MathiasExact MillerBranch MillerLower PrefixContinuum DenseCodes DensePrefixes \
     ReflectRow PrefixChain HartogsPreservation OmegaTwo Separative TwoSeparative RowSeparative \
     SmallBasis BasisUnion TraceMaster LimitBasis TwoBasis SuccessorBasis DensityInduction Density LongIterations \
-    LongModels ClassicalIteration TreeFactor LaverIteration BinaryIterations RandomIteration StemIteration \
-    SlotOrders StemChain FiniteChain ChainSentence LocalizationRoom LocalizationFill \
+    LongModels TreeFactor LaverIteration BinaryIterations RandomIteration ChainSentence LocalizationRoom LocalizationFill \
     LocalizationMerge LocalizationChain ClassicalModels \
     ValueSentences LocalizationDense LocalizationGeneric LocalizationValues LocalizationSentence \
+    NaturalFill NaturalDense NaturalGeneric NaturalPrefix HechlerSentence EventuallyDifferentValues EventuallyDifferentSentence \
     Reaping MathiasReaping ReapingSentence CountableBounds SmallSentences \
     SplitTransport SplitLimit MillerLimits MillerTasks MillerOptions MillerSplit MillerSplitter \
     MillerBounds MillerUnbounded SuccessorOver MillerSuccessor UnboundedLimit MillerCuts \
