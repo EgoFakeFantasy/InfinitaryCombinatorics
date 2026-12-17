@@ -748,3 +748,22 @@ supplies the upper bound for 𝔟. The lower bound is proved in the extension.
 
 地模型满足 CH 时，`WeakBounding.one` 以旧的 Baire 空间为见证，
 将其到首个不可数基数的单射搬入扩张，再在扩张内证明 𝔟 的下界。
+
+### Eventually different and anti-localization forcing / 最终不同与反局部化力迫
+
+`PromiseFilter` through `PromiseCover` treat conditions with a common stem
+and a fixed bound on the size of the side condition. Rank the promises
+and take the values persistent along a free ultrafilter, separately at
+each rank. A finite intersection witnesses every finite subset of a limit
+slot on a single original promise, so the width bound survives. A second
+finite intersection deals with all the added digits of an extension.
+`PromiseSentence` derives σ-Fréchet-linkedness and preservation in ZFC.
+`PromiseValues` applies the result to the CH ground family at length ω₂.
+In each extension 𝔭 = 𝔥 = 𝔟 = ℵ₁ < 𝔡 = 𝔯 = 𝔲 = 𝔦 = 𝔠 = ℵ₂.
+
+`PromiseFilter` 至 `PromiseCover` 固定词干和边条件的大小上界。
+先给承诺编号，再对每个编号沿自由超滤子取持续出现的值。利用有限交，
+极限槽的任意有限子集可在同一个原承诺中实现，因而保留宽度界。
+再对加强条件新添的全部位取有限交，即得到兼容性。
+`PromiseSentence` 在对象 ZFC 中证明 σ-Fréchet-linked 及保持定理。
+`PromiseValues` 将其用于 CH 地模型的 ω₂ 步迭代，得到上述同模型取值。

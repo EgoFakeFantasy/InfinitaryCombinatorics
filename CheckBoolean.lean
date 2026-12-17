@@ -324,3 +324,17 @@ example : Consistent allLocalTheory := localization_all_concrete
 #print axioms InfinitaryCombinatorics.Forcing.Boolean.localization_all_model
 #print axioms InfinitaryCombinatorics.Forcing.Boolean.localization_all_concrete
 end
+
+section
+open Forcing.Boolean YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project
+
+example : Derives ZFC buildEDSeparated := derives_buildEDSeparated
+example : Derives ZFC buildAntiSeparated := derives_buildAntiSeparated
+example : Consistent separatedTheory := ed_separated_concrete
+example : Consistent separatedTheory := anti_separated_concrete
+
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.derives_buildEDSeparated
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.derives_buildAntiSeparated
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.ed_separated_concrete
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.anti_separated_concrete
+end

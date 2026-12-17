@@ -634,3 +634,19 @@ in one sentence quantified over every width in the extension, and
 没有滑道能最终捕获任何实数，支配极小值不存在。
 `derives_buildLocalizationAll` 将有限下极限与趋于无穷两类情况合入同一闭句，
 遍历扩张中的全部宽度。`localization_all_concrete` 保留原联合取值并加入该闭句。
+
+### Weak bounding in the two finite support models / 两个有限支撑模型的弱有界性
+
+Over CH, the full ω₂-stage eventually different iteration and the full
+ω₂-stage anti-localization iteration each realize
+**𝔭 = 𝔥 = 𝔟 = ℵ₁ < 𝔡 = 𝔯 = 𝔲 = 𝔦 = 𝔠 = ℵ₂**.
+Both eventual-difference minima and both anti-localization minima for
+every width with infinite support remain ℵ₂ in these same structures.
+`derives_buildEDSeparated` and `derives_buildAntiSeparated` are the
+construction sentences. The corresponding `*_separated_concrete`
+theorems give consistency of `separatedTheory`, including `antiTheory`.
+
+两个模型共享单步 σ-Fréchet-linked 覆盖和有限支撑迭代的无界性保持。
+𝔟 的上界来自地模型的全部函数。下界对终扩张中任意可数族成立，
+再由 𝔭 ≤ 𝔥 ≤ 𝔟 得到另两个小值。最终语句同时包含原有的大值和全部
+无限支撑宽度的反局部化计算。

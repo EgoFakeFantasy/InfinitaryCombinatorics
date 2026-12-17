@@ -83,7 +83,10 @@ roots = ["SupportBound", "NamedStep", "RealTrace", "Reading", "CountableSupport"
   "FiniteLocalValues",
   "BoundCutoff", "BoundWitnesses", "BoundRows", "BoundSelection", "WeakLimit",
   "WeakIteration", "WeakSentence", "FrechetLinked", "FrechetGood", "FrechetPreservation",
-  "WeakValue"]
+  "WeakValue",
+  "PromiseFilter", "PromiseRanks", "PromiseTrace", "PromiseED", "PromiseAnti",
+  "PromiseSide", "PromiseMeet", "PromiseLinked", "PromiseCover", "PromiseSentence",
+  "PromiseValues"]
 
 [[require]]
 name = "YesMetaZFC"
