@@ -36,14 +36,20 @@ variable (M : Structure.{u}) in
 set_predicate Strict_d / strict_m (w γ ℓ₀ ℓ₁ ℓ₂ ℓ₃ ℓ₄ ℓ₅ ℓ₆ ℓ₇) in M :=
   ⟪w ∈ ℓ₇ ∧ ℓ₇ ∈ ℓ₅ ∧ ℓ₅ ∈ ℓ₃ ∧ ℓ₃ ∈ ℓ₁ ∧ ℓ₁ ∈ ℓ₀ ∧ ℓ₀ ∈ ℓ₂ ∧ ℓ₂ ∈ ℓ₄ ∧ ℓ₄ ∈ ℓ₆ ∧ ℓ₆ ∈ γ⟫
 
-theoremₛ next_target (hw : M.IsOmega w) (inf : M.IsInfiniteCardinal pairs w θ) :
-    ∃ κ, M.IsInfiniteCardinal pairs w κ ∧ Target_d pairs w κ ∧ M.mem θ κ ∧ M.MemberSubset θ κ := by
+theoremₛ advance (hw : M.IsOmega w) (inf : M.IsInfiniteCardinal pairs w θ) :
+    ∃ κ, M.IsHartogsNumber pairs κ θ ∧ M.IsInfiniteCardinal pairs w κ ∧
+      Target_d pairs w κ ∧ M.mem θ κ ∧ M.MemberSubset θ κ := by
   obtain_dep ⟨κ,n⟩ := ZF.exists_hartogsNumber zf pairs θ
   have r := ZFC.hartogs_regular_l pairs Z hw inf n
   have lt := (n.2 θ inf.1.1).mpr (reflexive_size Z θ)
   have sub := n.1.transitive.memberSubset lt
-  exact ⟨κ,⟨r.1,compose_size Z inf.2 (ZF.exists_inclusionInjection zf pairs sub)⟩,
+  exact ⟨κ,n,⟨r.1,compose_size Z inf.2 (ZF.exists_inclusionInjection zf pairs sub)⟩,
     ⟨r,(n.2 w (hw.isOrdinal kp)).mpr inf.2⟩,lt,sub⟩
+
+theoremₛ next_target (hw : M.IsOmega w) (inf : M.IsInfiniteCardinal pairs w θ) :
+    ∃ κ, M.IsInfiniteCardinal pairs w κ ∧ Target_d pairs w κ ∧ M.mem θ κ ∧ M.MemberSubset θ κ := by
+  obtain_dep ⟨κ,_,rest⟩ := advance Z hw inf
+  exact ⟨κ,rest⟩
 
 /-- Any power set of an infinite cardinal supplies a strictly
 larger target closed under countable powers. -/
