@@ -86,6 +86,7 @@ import PseudoCategory
 import LaverSplitSentence
 import GuardedPreservation
 import LaverSplitIteration
+import LaverSmall
 import Lean
 
 open InfinitaryCombinatorics.CountableSupport
@@ -1050,6 +1051,9 @@ open InfinitaryCombinatorics.CountableSupport
 #print axioms RowQuotient.laver_guarded_seed
 #print axioms Laver.derives_splitting_iteration
 #print axioms Laver.preserves_splitting
+
+#print axioms Definable.old_family
+#print axioms Laver.small_rows
 
 set_option maxHeartbeats 0 in
 open Lean Elab Command in

@@ -878,3 +878,16 @@ force 𝔭 = ℵ₁. The consistency endpoints `laver_p_concrete` and
 
 通过有限词编号组成的集族构造伪交，在对象 ZFC 中证明两条不等式。Laver 和
 Mathias 模型均有 cov(ℳ) = ℵ₁，因而在保留前述联合取值的同时得到 𝔭 = ℵ₁。
+
+### Splitting below bounding in the Laver model / Laver 模型中的分裂数严格小于无界数
+
+`Laver.derives_splitting_iteration` in CountableSupport gives the
+all-stage preservation theorem. `derives_buildLaverSplit` applies it at
+ω₂ over CH and computes the minima for the same generic as the earlier
+bounding, category and localization calculations. The object theory in
+`laver_split_concrete` contains all of `laverPTheory` and `smallSplit`.
+In particular 𝔭 = 𝔥 = 𝔰 = 𝔰ω = ℵ₁ < 𝔟 = 𝔡 = 𝔯 = 𝔲 = 𝔦 = 𝔞 = 𝔠 = ℵ₂.
+
+逐阶段保持定理无需 CH。取 CH 地模型上的 ω₂ 长可数支撑 Laver 迭代，
+同一扩张中旧幂集给出小 ω-分裂族。结合 𝔥 ≤ cf(𝔰) 与此前的支配数、
+纲和局部化计算，得到上述联合取值及相应对象理论的一致性。
