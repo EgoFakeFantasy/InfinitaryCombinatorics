@@ -141,7 +141,9 @@ roots = ["SupportBound", "NamedStep", "RealTrace", "Reading", "CountableSupport"
   "LaverSmall",
   "TraceTags", "TraceTransport", "TracePreimage", "TraceDecisions", "TraceLocalTables",
   "TraceRestriction", "TraceStages", "TraceReports", "TraceApproximation", "TraceContinuity",
-  "TraceAnswers", "TraceBatch", "TraceClosed", "TraceReflection"]
+  "TraceAnswers", "TraceBatch", "TraceClosed", "TraceReflection",
+  "DenseCone", "DensePull", "DenseDiagonal", "MathiasDenseTrace", "MathiasDenseReal",
+  "MathiasDistributivity", "MathiasDenseValue"]
 
 [[require]]
 name = "YesMetaZFC"

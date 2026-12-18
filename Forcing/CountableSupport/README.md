@@ -1267,3 +1267,26 @@ the restriction. The input family itself need not occur early.
 都是该中间模型中的集合。对阶段中的 x，若某一截面中存在满足 Q(x,y)
 的 y，则可在对应限制中找到见证。证明先把实数和成员关系的支撑一起截断，
 再在终模型中对成员关系和存在见证同时取闭包。
+
+### Distributivity in the Mathias model / Mathias 模型中的分配数
+
+`Mathias.derives_distributivity` proves the forcing calculation of
+𝔥 = ℵ₂ in ZFC. The history is full Mathias forcing with countable
+support of length ω₂ over CH.
+
+1. `DenseCone`–`DenseDiagonal` use the increasing enumeration of an
+   arbitrary infinite B. Pull each dense set back to a family admitting
+   literal refinements. An almost diagonal through these families
+   maps to a common member below B. Thus the intersection is dense.
+2. `MathiasDenseTrace`–`MathiasDistributivity` apply
+   `RowTrace.reflect_family` to an arbitrary terminal sequence of
+   families and the relation of infinite inclusion. A single later
+   Mathias real is almost contained in a member from each section.
+3. `MathiasDenseValue` supplies the regular cardinals and prefix size
+   bounds from the CH calculation. The upper bound uses the existing
+   proof of 𝔥 ≤ cf(𝔰).
+
+在 CH 地模型上作 ω₂ 长可数支撑的全 Mathias 迭代。对任意无限条件 B，
+先用递增枚举把稠密集拉回到整个偏序，再反射终模型中给定的族和无限子集关系。
+下一步的同一条 Mathias 实数模有限地落在每一族的某个成员中。
+送回 B 后得到稠密交的下界。结合已有的 𝔥 ≤ cf(𝔰) 和 𝔰 = ℵ₂，得到 𝔥 = ℵ₂。

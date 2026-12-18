@@ -88,6 +88,7 @@ import GuardedPreservation
 import LaverSplitIteration
 import LaverSmall
 import TraceReflection
+import MathiasDenseValue
 import Lean
 
 open InfinitaryCombinatorics.CountableSupport
@@ -1074,6 +1075,20 @@ open InfinitaryCombinatorics.CountableSupport
 #print axioms RowTrace.batch_bound
 #print axioms RowTrace.close_layers
 #print axioms RowTrace.reflect_family
+
+#print axioms Characteristics.Cone.listing
+#print axioms Characteristics.Cone.infinite_image
+#print axioms Characteristics.Cone.pull_dense
+#print axioms Characteristics.Cone.lift_meet
+#print axioms Characteristics.Cone.pullbacks
+#print axioms Characteristics.Cone.no_miss
+#print axioms Mathias.meet_section
+#print axioms Mathias.refinements
+#print axioms Mathias.meet_reflected
+#print axioms Mathias.diagonal_at
+#print axioms Mathias.h_of_diagonal
+#print axioms Mathias.high_h
+#print axioms Mathias.derives_distributivity
 
 set_option maxHeartbeats 0 in
 open Lean Elab Command in

@@ -188,7 +188,9 @@ for module in SupportBound NamedStep RealTrace Reading CountableSupport CohenChe
     LaverSmall \
     TraceTags TraceTransport TracePreimage TraceDecisions TraceLocalTables \
     TraceRestriction TraceStages TraceReports TraceApproximation TraceContinuity \
-    TraceAnswers TraceBatch TraceClosed TraceReflection; do
+    TraceAnswers TraceBatch TraceClosed TraceReflection \
+    DenseCone DensePull DenseDiagonal MathiasDenseTrace MathiasDenseReal \
+    MathiasDistributivity MathiasDenseValue; do
   lean -o "$out/$module.olean" "$module.lean"
 done
 lean Audit.lean
