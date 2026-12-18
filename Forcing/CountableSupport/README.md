@@ -1097,3 +1097,28 @@ uniformity and Laver covering. `BaireCategory.laver_cover` gives cov(ℳ)
 利用 Laver 性质将新实数投影到地模型字母表，在旧 slalom 每一行外取一个字母，
 得到与该实数处处不同的地模型函数。这一步无需 CH。再用 CH 与 proper 性控制旧实数族
 的大小，分别用于 Miller 模型的非第一纲见证和 Laver 模型的第一纲集覆盖。
+
+### Full Mathias forcing / 完整 Mathias 力迫
+
+`Mathias.derives_laver_iteration` proves the Laver property at every
+stage of an arbitrary ordinal countable-support iteration in ZFC. Each
+factor uses all infinite reservoirs in the current intermediate model.
+
+* `Mathias.fusion` refines one common tail for every sub-stem of a finite
+  reservation. Indexed choice inside the model produces the sequence.
+  The union of the reservations is infinite. `Mathias.align` proves
+  predensity at each stage and exact stem recovery at sufficiently late stages.
+* `Mathias.reject_next` uses the least new point to make a diagonal
+  sequence of accepting children accept at the parent. In the absence
+  of a pure accepting extension one can therefore thin out every such
+  child. Fusion yields `Mathias.pure_decision` for any internal open set.
+* `Mathias.block_rule` applies pure decision to arbitrary finite-alphabet
+  tables. The same fusion now reads blocks with at most 2^j options at
+  stage j. `Narrow.windows` schedules the blocks for each prescribed
+  positive divergent width. `Narrow.derives` handles the limit steps.
+
+这里每个中间模型都用自身全部无限尾集。先对一个有限保留集的所有子集共同缩尾，
+再用内部带下标选择得到融合。若每个尾集都容许一个接受的直接后继，沿这些后继作
+对角选择，利用新茎最小的新增点证明父茎也可接受。因此拒绝可逐层保持，融合给出对
+任意内部开集的纯决定。第二次融合用同一机制读取有限块，第 j 轮候选数至多为
+2^j。按任意给定的正发散宽度安排各块，最后由一般迭代保持定理得到对象 ZFC 推导。

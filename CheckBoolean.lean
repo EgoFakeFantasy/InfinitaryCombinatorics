@@ -547,3 +547,16 @@ example : Consistent laverFourTheory := laver_four_concrete
 #print axioms InfinitaryCombinatorics.Forcing.Boolean.laver_four_model
 #print axioms InfinitaryCombinatorics.Forcing.Boolean.laver_four_concrete
 end
+
+section
+open Forcing.Boolean YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project
+
+example : Derives ZFC (CountableSupport.Narrow.forced CountableSupport.Mathias.formula) :=
+  CountableSupport.Mathias.derives_laver_iteration
+example : Derives ZFC buildMathiasFour := derives_buildMathiasFour
+example : Consistent mathiasFourTheory := mathias_four_concrete
+
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.derives_buildMathiasFour
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.mathias_four_model
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.mathias_four_concrete
+end

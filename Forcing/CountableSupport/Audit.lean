@@ -81,6 +81,7 @@ import SacksProperty
 import OldSlaloms
 import LaverProperty
 import CategorySmallCover
+import MathiasProperty
 import Lean
 
 open InfinitaryCombinatorics.CountableSupport
@@ -973,6 +974,13 @@ open InfinitaryCombinatorics.CountableSupport
 #print axioms BaireCategory.old_reals
 #print axioms BaireCategory.cov_one
 #print axioms BaireCategory.laver_cover
+
+#print axioms Mathias.fusion
+#print axioms Mathias.align
+#print axioms Mathias.reject_next
+#print axioms Mathias.pure_decision
+#print axioms Mathias.table_capture
+#print axioms Mathias.derives_laver_iteration
 
 set_option maxHeartbeats 0 in
 open Lean Elab Command in
