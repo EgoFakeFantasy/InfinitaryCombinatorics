@@ -1,3 +1,4 @@
+import SquareReduction
 import SquareCompletion
 import Width
 import Transitions

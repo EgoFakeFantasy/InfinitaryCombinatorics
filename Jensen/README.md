@@ -74,6 +74,16 @@ transition_derives 与 transition_in_L_derives 在 ZF 中分别证明转移图�
 
 空的预备图给出 `omega_derives` 和 `omega_in_L_derives`，分别为 ZFC ⊢ □ω 与 ZF ⊢ (□ω)ᴸ。任意无限基数的目标闭句为 `Square.statement`，其语义见 `statement_iff`。
 
+### 从退行序型到 □κ
+
+[Friedman–Koepke，第 3 节](https://www.math.uni-bonn.de/people/koepke/Preprints/An_elementary_approach_to_the_fine_structure_of_L.pdf) 的全局平方使用 otp($B_β$) < β。[SquareTail](SquareTail.lean) 中的 `Preliminary_d` 只在 κ < β < θ 的极限行要求这样的界，允许 ω 共尾度处有空行。上方行在 a > κ 处聚积时，a 行必须已经给出确切初段。
+
+1. [SquareReduction](SquareReduction.lean) 去掉 κ 及以下的点，补上没有被指定的行，选择一张函数图。
+2. [SquareRecursion](SquareRecursion.lean) 递归计算 $D_β$。若 β ≤ κ，取 $D_β$ = β。否则令 τ = otp($B_β$)，取 $D_β$ 为 $D_τ$ 在秩映射下的原像。τ < β 保证只读取递归前缀。
+3. [SquarePullback](SquarePullback.lean) 证明原像闭、无界且短。[SquareTrace](SquareTrace.lean) 证明在聚点 a 处，a 的秩等于 $B_a$ 的序型。[SquareCompression](SquareCompression.lean) 因而能把 $D_τ$ 的相干性拉回到 $D_β$。
+
+`reduction_derives` 在 ZFC 中证明上述蕴含，`reduction_in_L_derives` 在 ZF 中证明其 L 相对化。两者保留预备行前提。
+
 ### 验收
 
 本目录运行 `./verify.ps1`，或按[工作流](../.github/workflows/lean.yml)构建固定依赖后，运行 `./verify.ps1 -YesMetaPath <上游目录>`。脚本在本地生成 `verification.json`，请按提交核对实际检查记录。
@@ -101,6 +111,16 @@ The construction captures two parameters, forms a Σ₁ hull, collapses it at δ
 [SquareLadder](SquareLadder.lean) takes a strictly increasing sequence inside a countable cofinal set. Its inverse ranks the range. A proper accumulation point would give a nonzero limit ordinal below an internal natural number. In [SquareCompletion](SquareCompletion.lean), `complete_rows` retains prescribed rows and fills only gaps of countable cofinality. Every proper accumulation point of a prescribed row must be above κ and already have the prescribed trace. Limit rows at or below κ take the entire initial segment.
 
 Starting from the empty graph gives `omega_derives` and `omega_in_L_derives`, proving ZFC ⊢ □ω and ZF ⊢ (□ω)ᴸ. The target for all infinite cardinals is `Square.statement`, with semantics in `statement_iff`.
+
+### From regressive order types to □κ
+
+The global square of [Friedman and Koepke, §3](https://www.math.uni-bonn.de/people/koepke/Preprints/An_elementary_approach_to_the_fine_structure_of_L.pdf) uses otp($B_β$) < β. The input `Preliminary_d` in [SquareTail](SquareTail.lean) requires this only at limit rows κ < β < θ. Gaps are permitted at cofinality ω. Each accumulation point a > κ of an upper row must already carry its exact trace.
+
+1. [SquareReduction](SquareReduction.lean) removes points at or below κ, fills unspecified rows and selects a function.
+2. [SquareRecursion](SquareRecursion.lean) sets $D_β$ = β for β ≤ κ. Otherwise $D_β$ is the preimage of $D_τ$ under the rank on $B_β$, where τ = otp($B_β$) < β. Only the recursion prefix is needed.
+3. [SquarePullback](SquarePullback.lean) proves closedness, unboundedness and shortness. At an accumulation point a, [SquareTrace](SquareTrace.lean) identifies the rank of a with the order type of $B_a$. [SquareCompression](SquareCompression.lean) uses this identity to pull the coherence equation on $D_τ$ back to $D_β$.
+
+`reduction_derives` proves the implication in ZFC and `reduction_in_L_derives` proves its relativization to L over ZF. Both take the preliminary rows as a hypothesis.
 
 ### Verification
 

@@ -1,6 +1,6 @@
 name = "icJensen"
 version = "0.3.0"
-defaultTargets = ["Jensen", "Thinning", "Transitions", "System", "CollapseLevels", "Width", "SquareRank", "SquareTransfer", "SquareStatement", "SquareLadder", "SquareCompletion"]
+defaultTargets = ["Jensen", "Thinning", "Transitions", "System", "CollapseLevels", "Width", "SquareRank", "SquareTransfer", "SquareStatement", "SquareLadder", "SquareCompletion", "SquarePullback", "SquareTrace", "SquareRecursion", "SquareCompression", "SquareTail", "SquareReduction"]
 
 [[lean_lib]]
 name = "Jensen"
@@ -34,6 +34,24 @@ name = "SquareLadder"
 
 [[lean_lib]]
 name = "SquareCompletion"
+
+[[lean_lib]]
+name = "SquarePullback"
+
+[[lean_lib]]
+name = "SquareTrace"
+
+[[lean_lib]]
+name = "SquareRecursion"
+
+[[lean_lib]]
+name = "SquareCompression"
+
+[[lean_lib]]
+name = "SquareTail"
+
+[[lean_lib]]
+name = "SquareReduction"
 
 [[require]]
 name = "YesMetaZFC"
