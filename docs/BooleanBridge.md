@@ -783,3 +783,20 @@ zero and one. See `CategoryTransfer` for the hypotheses of each implication.
 长度为 ω₂ 的迭代，表中 1、2 分别表示 ℵ₁、ℵ₂。新旧取值由同一个扩张同时实现。
 b(Loc) 量化所有趋向无穷的宽度，d(Loc) 量化所有最终为正的宽度，aLc 量化正支撑无限
 的所有宽度，均包括扩张中新出现的函数。零与一交替的宽度区分了后两项条件。
+
+### Miller and category / Miller 与第一纲集理想
+
+`BaireCategory.derives_millerNonmeager` preserves every nonmeager family in a Miller
+iteration at all internal lengths, without CH. Over CH, the checked old Baire space
+then witnesses non(ℳ) = ℵ₁. Combining with the reaping and domination calculations gives
+
+**add(ℳ) = cov(ℳ) = non(ℳ) = ℵ₁ < cof(ℳ) = 𝔠 = ℵ₂.**
+
+Both eventual difference numbers and both anti-localization numbers for every
+width with infinite positive support are ℵ₁. `derives_buildMillerFour` is the
+object forcing assertion. `miller_four_concrete` retains the earlier Miller theory.
+
+`BaireCategory.derives_millerNonmeager` 证明任意内部长度的 Miller 迭代保持每个非第一纲族，
+不需要 CH。在 CH 地模型上，旧 Baire 空间给出 non(ℳ) = ℵ₁，再结合再分数与支配数得出上式。
+最终不同关系的两个基数及任意无限正支撑宽度的两个反局部化基数也同时等于 ℵ₁。
+`derives_buildMillerFour` 是对象力迫语句，`miller_four_concrete` 在原有 Miller 理论上给出一致性。

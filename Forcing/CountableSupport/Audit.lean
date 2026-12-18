@@ -74,6 +74,7 @@ import CategoryEstimates
 import CategoryHitReduction
 import CategoryEquality
 import CategorySimultaneous
+import CategoryUniformity
 import Lean
 
 open InfinitaryCombinatorics.CountableSupport
@@ -898,6 +899,16 @@ open InfinitaryCombinatorics.CountableSupport
 #print axioms BaireCategory.common_split
 #print axioms BaireCategory.omega_split_of_non
 #print axioms BaireCategory.cov_le_reap
+
+#print axioms CheckedLaw.derives_support
+#print axioms CheckedLaw.preserves_support
+#print axioms RowQuotient.meet_requests
+#print axioms BaireCategory.meet_offers
+#print axioms BaireCategory.trace_witness
+#print axioms BaireCategory.read_meets
+#print axioms BaireCategory.preserve_trace
+#print axioms BaireCategory.derives_millerNonmeager
+#print axioms BaireCategory.miller_uniformity
 
 set_option maxHeartbeats 0 in
 open Lean Elab Command in

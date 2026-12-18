@@ -956,3 +956,22 @@ The backwards map to the ideal also gives cov(ℳ) ≤ 𝔯.
 
 对每个无限行，零纤维不能分裂该行的函数组成第一纲集。非第一纲族能避开整个可数序列
 的例外集之并，因而同一个零纤维同时分裂所有行。到理想的逆向映射同时给出 cov(ℳ) ≤ 𝔯。
+
+### Keeping nonmeager sets / 保持非第一纲集
+
+`TraceMeeting` → `CategoryOffers` → `CategoryTrace` → `CategoryWitness` →
+`CategoryReading` → `CategoryPreservation` → `CategoryMiller` → `CategoryUniformity`.
+
+`BaireCategory.derives_millerNonmeager` covers **every** internal row of
+a countable support Miller iteration. For a name coding countably many dense open sets,
+the first countable hull supplies possible finite words. Nonmeagerness chooses
+one old real meeting all the live rows. The second hull contains the requests,
+and the Miller trace master makes them predense. A row inactive at a condition
+cannot be dense in a generic containing that condition. The separate CH application
+`miller_uniformity` computes non(ℳ) = ℵ₁.
+
+`BaireCategory.derives_millerNonmeager` 覆盖 Miller 可数支撑迭代的任意内部阶段。
+给定稠密开集序列的名称，第一层可数初等子模型提供可能的有限词。用非第一纲性
+选出一个同时命中所有可行行的旧实数，再将相应要求放入第二层初等子模型，
+由现有 Miller 主条件使它们预稠密。若某行在条件下不可行，包含该条件的泛型
+也不能把它解释为稠密行。最后单独使用地模型 CH 得到 non(ℳ) = ℵ₁。
