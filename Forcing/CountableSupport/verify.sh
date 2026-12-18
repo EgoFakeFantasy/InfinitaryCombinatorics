@@ -157,7 +157,9 @@ for module in SupportBound NamedStep RealTrace Reading CountableSupport CohenChe
     CategoryEquality \
     CategorySplitting CategoryReaping CategorySimultaneous \
     TraceMeeting CategoryOffers CategoryTrace CategoryWitness CategoryReading \
-    CategoryPreservation CategoryMiller CategoryUniformity; do
+    CategoryPreservation CategoryMiller CategoryUniformity \
+    SlalomBudget SlalomTests SlalomPacking SlalomDiagonal SlalomCodes \
+    SlalomDecode SlalomImage SlalomAbsorption SlalomCompose SlalomPrefix; do
   lean -o "$out/$module.olean" "$module.lean"
 done
 lean Audit.lean

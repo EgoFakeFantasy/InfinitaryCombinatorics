@@ -975,3 +975,24 @@ cannot be dense in a generic containing that condition. The separate CH applicat
 选出一个同时命中所有可行行的旧实数，再将相应要求放入第二层初等子模型，
 由现有 Miller 主条件使它们预稠密。若某行在条件下不可行，包含该条件的泛型
 也不能把它解释为稠密行。最后单独使用地模型 CH 得到 non(ℳ) = ℵ₁。
+
+### Pointwise slaloms / 逐坐标窄集
+
+In `Narrow`, `Tests_d` stores the ground pairs (positive finite alphabet,
+full space of slaloms for a positive divergent width). `Captured_d` asks
+for pointwise capture of **every** bounded real in the extension by a
+member of the checked space. Start with `SlalomTests`, then
+`SlalomBudget`, `SlalomPacking`, `SlalomCodes` and `SlalomAbsorption`.
+The individual lists pull back by YesMetaZFC's finite word theorem.
+The sequence of their codes can be new and is captured using the
+hypothesis on the prefix. `compose` applies this to two full embeddings.
+`SlalomPrefix` uses the actual successor isomorphism and the reading
+theorem at limits of uncountable cofinality. Neither case assumes CH.
+
+在 `Narrow` 中，`Tests_d` 把正的有限字母表和给定宽度下的全体窄集配对，
+宽度处处为正且趋于无穷，无须单调。`Captured_d` 要求扩张中每个受界函数
+都被相应地模型空间中的某个窄集逐坐标捕获。先读 `SlalomTests`，再读
+`SlalomBudget`、`SlalomPacking`、`SlalomCodes` 和 `SlalomAbsorption`。
+YesMetaZFC 的有限序列定理只拉回单行。整串编码可能是新的实数，需要
+前缀的保持性。`compose` 给出两步合成，`SlalomPrefix` 把它用于实际后继
+同构，并处理不可数共尾极限的名称读取。两种情形都不需要 CH。
