@@ -166,7 +166,10 @@ for module in SupportBound NamedStep RealTrace Reading CountableSupport CohenChe
     BinaryBudget SacksFront SacksThinning SilverFront SilverThinning \
     BinaryAnswers BinarySchedule SlalomCandidates SlalomPadding BinaryCandidates \
     BinaryCrossing BinarySlaloms SlalomSacks SacksProperty \
-    SlalomSize OldSlaloms; do
+    SlalomSize OldSlaloms \
+    PureLetters PureCover PureWindows LaverLetters LaverFiniteCover \
+    LaverLists LaverAmend LaverVisit LaverPlay LaverSlowFusion \
+    LaverCapture LaverProperty; do
   lean -o "$out/$module.olean" "$module.lean"
 done
 lean Audit.lean
