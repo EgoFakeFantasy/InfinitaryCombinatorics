@@ -1940,3 +1940,37 @@ Tukey 归约，把极限序数上的 LCU 化为对偶界锥。可限制到共尾
 指标序的两个界用到严格小于 κ 的统一反链大小上界。`ConeAntichain`
 至 `ConeChoice` 则只用 κ-链条件和 ＜κ 有向性，为被强迫非空的上闭集
 选出同一个地模型元素，使每个条件都强迫它属于该集合。
+
+### Restricting forcing assertions / 限制力迫断言
+
+* `SuborderClosure` through `SubmatrixOrder` replace elementarity
+  by explicit closure operations on sets of size at most ν, where
+  ν bounds the sizes of antichains. Stable sets are closed under
+  intersection. One can combine rules before taking a trace.
+* `NiceDecisions` and `NiceValues` normalize a name on a checked
+  set of size at most ν. They work even when the value happens
+  to be a subset only in the particular extension being read.
+  `NiceTrace` computes exactly which nice names remain.
+* `Submatrix.derives_equivalence` identifies a forced cone on
+  **all** subsets in the extension with a ground cone on two sets
+  of nice names. The converse uses the maximum principle for
+  the family, each row and the cutoff set, followed by `Cones.ground_index` on the name of the set of
+  cutoffs. It needs a <κ-directed preorder with ν < κ.
+* `Submatrix.derives_preservation` transfers that forcing assertion
+  to the regular suborder and the trace of the index set. The
+  formula must be absolute for full membership embeddings. This
+  includes bounded formulas. `SubmatrixOpposite` applies the same
+  theorem with the arguments exchanged and negation **inside**
+  the forcing operator. Compare [Goldstern et al., §1](https://arxiv.org/abs/1906.06608).
+
+`SuborderClosure` 至 `SubmatrixOrder` 用大小至多 ν 的输入集上的封闭
+运算构造正则子序。这里 ν 是反链大小的统一上界。封闭条件可合并，
+封闭集可取交。`NiceDecisions`、`NiceValues` 与 `NiceTrace` 分别
+给出小名称、在泛扩张中对所有子集的覆盖以及它们在子序中的精确限制。
+
+`Submatrix.derives_equivalence` 将扩张中对所有子集量化的 COB 与地
+模型中两套名称之间的 COB 联系起来。反向先用最大值原理选出整族及其
+各行的名称，再对所有可用截点的上闭集应用 `Cones.ground_index`。
+此处要求指标预序为 ＜κ 有向且 ν ＜ κ。`derives_preservation` 把原
+力迫断言转移到正则子序和指标序的迹，要求关系公式对保留全部成员的
+嵌入绝对。`SubmatrixOpposite` 处理对偶，否定放在力迫算子内部。

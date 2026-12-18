@@ -116,6 +116,7 @@ import VerticalCohen
 import RectangleCapture
 import MatrixSmallFamily
 import ConeChoice
+import SubmatrixOpposite
 import Lean
 
 open InfinitaryCombinatorics.CountableSupport
@@ -1354,6 +1355,16 @@ open InfinitaryCombinatorics.CountableSupport
 #print axioms Cones.derives_preservation
 #print axioms Cones.derives_uniform
 #print axioms Cones.derives_ground_index
+
+#print axioms Submatrix.derives_complete
+#print axioms Submatrix.derives_nice
+#print axioms Submatrix.derives_order_rule
+#print axioms Submatrix.derives_restriction
+#print axioms Submatrix.derives_bounded_restriction
+#print axioms Submatrix.derives_realization
+#print axioms Submatrix.derives_equivalence
+#print axioms Submatrix.derives_preservation
+#print axioms Submatrix.derives_opposite_preservation
 
 set_option maxHeartbeats 0 in
 open Lean Elab Command in

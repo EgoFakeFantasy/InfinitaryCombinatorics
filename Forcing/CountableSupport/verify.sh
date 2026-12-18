@@ -273,7 +273,14 @@ for module in SupportBound NamedStep RealTrace Reading CountableSupport CohenChe
     MatrixBuild MatrixSmallFamily \
     ConeSystems ConeMaps ConeDual ConeCofinal ConeBounds \
     ConeLine ConeSequence ConeLaws ConeBaire ConeCover \
-    ConePreservation ConeAntichain ConeUpset ConeChoice; do
+    ConePreservation ConeAntichain ConeUpset ConeChoice \
+    SuborderClosure SuborderComplete NiceNames NiceRows NicePacking \
+    NiceDecisions NiceValues SubmatrixRules SubmatrixChoice SubmatrixOrder \
+    SubmatrixPoints NiceSupport NiceTrace SubmatrixTrace SubmatrixAbsolute \
+    SubmatrixForces SubmatrixTest SubmatrixRestriction SubmatrixList SubmatrixEvaluation \
+    SubmatrixTarget SubmatrixRealization SubmatrixSentence SubmatrixChoiceName SubmatrixWitness \
+    SubmatrixRecord SubmatrixRow SubmatrixRecords SubmatrixCutoffs SubmatrixFix \
+    SubmatrixExtract SubmatrixEquivalence SubmatrixPreservation SubmatrixOpposite; do
   lean -o "$out/$module.olean" "$module.lean"
 done
 lean Audit.lean
