@@ -1027,3 +1027,26 @@ The two ω₂-length countable-support iterations over CH have a cover of size �
 `highUniformity` uses 𝔰ω = ℵ₂ in the Mathias model. The dash means that `dominatingNine` quantifies over the value of non(𝒩) without specifying it. Corresponding consistency proofs are `mathias_diagram_concrete` and `laver_null_concrete`.
 
 Mathias 行的 `highUniformity` 使用 𝔰ω = ℵ₂。横线表示 `dominatingNine` 只量化 non(𝒩) 的值。两行的一致性证明分别为 `mathias_diagram_concrete` 与 `laver_null_concrete`。
+
+### Mixed finite support diagrams / 有限支撑迭代的混合取值
+
+Over CH, iterate the indicated poset for ω₂ steps with finite support.
+Each row below describes one extension with 𝔠 = ℵ₂. The order in each
+ideal column is add, cov, non, cof. The digits 1 and 2 denote ℵ₁ and ℵ₂.
+
+| Iteration / 迭代 | 𝒩 | ℳ | 𝔟, 𝔡 | Construction / 对象推导 | Consistency / 一致性 |
+| --- | --- | --- | --- | --- | --- |
+| Hechler | 1, 1, 2, 2 | 2, 2, 2, 2 | 2, 2 | `derives_buildHechlerDiagram` | `hechler_diagram_concrete` |
+| Eventually different | 1, 1, 2, 2 | 1, 2, 2, 2 | 1, 2 | `derives_buildEDDiagram` | `ed_diagram_concrete` |
+| Anti-localization | 1, 1, 2, 2 | 1, 2, 2, 2 | 1, 2 | `derives_buildAntiDiagram` | `anti_diagram_concrete` |
+
+`Iteration.stem_chart` combines the null cover by ground codes with
+cov(ℳ) ≤ non(𝒩) and 𝔡 ≤ cof(𝒩). In each model every growing width has
+localization bounding number ℵ₁. The joint theories retain the earlier
+width and family results, including the small tight MAD in the last two rows.
+
+表中各行均在满足 CH 的地模型上作 ω₂ 步有限支撑迭代，𝔠 = ℵ₂。
+两个理想的数值依次是 add、cov、non、cof，数字 1 和 2 代表 ℵ₁ 和 ℵ₂。
+`Iteration.stem_chart` 把地模型编码的零测覆盖同 cov(ℳ) ≤ non(𝒩)
+及 𝔡 ≤ cof(𝒩) 合用。每行的任意趋于无穷的宽度都有局部化无界数 ℵ₁。
+联合理论保留原有的宽度与族结论，包括后两行大小为 ℵ₁ 的 tight MAD。
