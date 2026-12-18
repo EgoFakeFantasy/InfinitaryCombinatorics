@@ -2110,3 +2110,19 @@ per system. Existence of this input order is a separate step.
 * `PredictionSuccessor` passes a cofinal set of active labels to the preceding extension. `PredictionLimit` handles countable cofinality by reflecting cofinally many attachments and uncountable cofinality by bounding deciding antichains. `derives_good` verifies the local rule for density below κ or for a dense union of countably many centered pieces with coordinatewise compact responses.
 * `Guardrail.Prediction.derives_law` 从 κ 个具有自由读数的检查因子出发，κ 正则不可数。若有限支撑迭代的后续各步强迫局部条件 `Good_d`，则每个后续列的实际读数对任意内部对手都在 κ 的尾段获胜。`Prediction.tail` 统一同一对手的所有截点。
 * `PredictionSuccessor` 在前一扩张中得到共尾多的活跃标签。可数共尾极限把共尾多的附着条件收进一个前缀，不可数共尾极限则同时控制决定位值的反链。`derives_good` 验证两类情形，即稠密度小于 κ，或具有稠密的 σ-centered 子集并且每个坐标的应答满足紧致条件。
+
+### LCU systems and the random step / 四个 LCU 系统与随机因子
+
+* `Guardrail.Prediction.derives_systems` supplies the three ground prediction tests accompanying the unbounded Cohen sequence. In the same extension they read out LCU for eventual difference, domination, avoidance of null codes, and localization. `image_tests` transports the data even when the extension has new reals. Only a single finite slalom entry is pulled back at a time.
+* `positive_count` double counts labels, including repetitions. For any internal finite list of measurable events of mass above 2⁻ᵏ and any natural l > k, a uniform bound W on sublists with positive intersection bounds the whole list by |𝒫(l) × W|. It uses a common clopen approximation outside one error and removes all null intersections. `measured_good` spends this one finite factor uniformly along a slalom.
+* `derives_familyLaw` applies the estimate to positive families closed under non-null binary intersections. It proves ccc and localization preservation on the actual many-to-one guardrail code, without requiring a complete subalgebra.
+* `Guardrail.Prediction.derives_systems` 给出与无界 Cohen 序列配合的三组地面预测测试，在同一扩张中读出最终不同、支配、避开零测编码和局部化四个关系的 LCU。`image_tests` 只回拉单个有限槽位，允许整个 slalom 是新的。
+* `positive_count` 对允许重复的内部有限列表作双计数。每个事件的测度都大于 2⁻ᵏ 时，对任意自然数 l > k，若正测度相交子列表的大小都不超过 W，原列表大小就不超过 |𝒫(l) × W|。证明在一个小例外集外作共同开闭近似，同时移除所有零测交集。`measured_good` 在每一位使用相同的有限放大倍数。
+* `derives_familyLaw` 将估计用于对正测度二元交封闭的条件族，证明 ccc 和实际 guardrail 编码的局部化保持，无需完备子代数假设。
+
+### Restricted random forcing / 限制随机力迫
+
+* `Guardrail.Random.derives_law` builds a ccc factor for an internal μ-list of null codes, with μ any infinite cardinal below or equal to the palette bound. Take the positive finite intersections of clopens and complements of tails of the coded geometric series. The order is literal inclusion and the dense size bound is μ.
+* The coded factor forces one Cantor real to avoid **all** listed null tests. `RestrictedRandomPoint` reads its prefix in every condition of the generic. `Guardrail.Random.generic` also applies in the final extension. `RandomCode.code_series` is shared with the original proof that the code defines a null set.
+* `Guardrail.Random.derives_law` 为内部 μ 长的零测编码列表构造 ccc 因子，μ 可为不超过颜色上界的任意无限基数。取开闭集和编码几何级数尾并之补的所有正测度有限交，按实际包含排序，稠密度至多 μ。
+* 编码后的因子强迫存在一个同时避开全表的 Cantor 实数。`RestrictedRandomPoint` 在泛型滤子的每个条件中读取它的任意有限前缀，`Guardrail.Random.generic` 也可直接用于终扩张。`RandomCode.code_series` 与原有的编码零测性证明共用。

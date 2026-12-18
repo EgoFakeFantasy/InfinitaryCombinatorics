@@ -278,7 +278,14 @@ roots = ["SupportBound", "NamedStep", "RealTrace", "Reading", "CountableSupport"
   "PredictionActive", "PredictionChoice", "PredictionValue", "PredictionRead", "PredictionTrail",
   "PredictionJoint", "PredictionRespond", "PredictionSuccessor", "PredictionIteration", "PredictionVictory",
   "PredictionRow", "PredictionForced", "PredictionLaw", "PredictionDefeat", "PredictionDense",
-  "PredictionPieces", "PredictionGood"]
+  "PredictionPieces", "PredictionGood",
+  "PredictionTransfer", "PredictionMatch", "PredictionCompact", "PredictionImage", "PredictionPrefix",
+  "PredictionNull", "PredictionRows", "PredictionWidthImage", "PredictionLocal", "PredictionSystems",
+  "PredictionDiagram", "PredictionIncidence", "PredictionCount", "PredictionOverlap", "PredictionPartition",
+  "PredictionMass", "PredictionSample", "PredictionMeasured", "PredictionEstimate", "PredictionRandom",
+  "PredictionPositive", "PredictionFamily",
+  "RestrictedRandomTail", "RestrictedRandomBase", "RestrictedRandomClosure", "RestrictedRandomOrder", "RestrictedRandomDense",
+  "RestrictedRandomRead", "RestrictedRandomPoint", "RestrictedRandomOffer", "RestrictedRandomGeneric", "RestrictedRandomLaw"]
 
 [[require]]
 name = "YesMetaZFC"
