@@ -2040,3 +2040,31 @@ per system. Existence of this input order is a separate step.
 `DiagramCodes.derives_suborder` 在对象 ZFC 中从满足 `Preliminary_d`
 的 ccc 力迫抽取同一个完备子序，迫使上表的所有等式。输入力迫需为每组
 关系提供一个正向锥和两个对偶锥，其存在性需单独证明。
+
+### Preliminary forcing and Fréchet–Knaster / 初步力迫与 Fréchet–Knaster 保持
+
+* `PreliminaryOrder` through `PreliminaryLevels` replace the
+  cone hypotheses by two linearly cofinally unbounded sequences
+  and boundedness of all families of size at most β for each
+  system. The LCU lengths and β can be read in `Input_d`.
+  `MaximumReduction` proves the reduction in ZFC.
+  `DiagramCodes.relative_to_inputs` in `MaximumModel`
+  needs consistency of ZFC **with** the preliminary forcing
+  sentence. The construction of that forcing is a separate obligation.
+* `Guardrail.derives_extension` gives total colorings extending all
+  small partial assignments. `derives_delta` and `derives_knaster`
+  turn the limit property for each coloring into Fréchet–Knaster.
+  `Guardrail.derives_preservation` proves preservation of linear
+  cofinal unboundedness for eventual domination. It suffices to
+  thin conditions in a dense set. The cutoff in `name_tail` works
+  simultaneously for all generics interpreting a given name as a real.
+
+`PreliminaryOrder` 至 `PreliminaryLevels` 将每种关系的锥条件归约为
+两列线性共尾无界见证以及大小至多 β 的族都有界。各参数见 `Input_d`。
+`DiagramCodes.relative_to_inputs` 的前提是 ZFC **加上初步力迫存在句**
+的一致性，仍需构造该力迫。`Guardrail` 从小部分赋值的延拓、带颜色的
+Δ 系统和极限条件推出 Fréchet–Knaster 性，再证明其保持最终支配关系的
+线性共尾无界列。对每个实数名称，截点可在选择泛型之前统一确定。
+
+[Goldstern–Kellner–Mejía–Shelah](https://arxiv.org/abs/1906.06608) ·
+[Goldstern–Kellner–Shelah](https://arxiv.org/abs/1708.03691)
