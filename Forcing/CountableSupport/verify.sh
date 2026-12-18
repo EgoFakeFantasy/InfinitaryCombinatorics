@@ -280,7 +280,14 @@ for module in SupportBound NamedStep RealTrace Reading CountableSupport CohenChe
     SubmatrixForces SubmatrixTest SubmatrixRestriction SubmatrixList SubmatrixEvaluation \
     SubmatrixTarget SubmatrixRealization SubmatrixSentence SubmatrixChoiceName SubmatrixWitness \
     SubmatrixRecord SubmatrixRow SubmatrixRecords SubmatrixCutoffs SubmatrixFix \
-    SubmatrixExtract SubmatrixEquivalence SubmatrixPreservation SubmatrixOpposite; do
+    SubmatrixExtract SubmatrixEquivalence SubmatrixPreservation SubmatrixOpposite \
+    HullSubsets HullCounting HullGrowth HullTower HullCapture \
+    HullClosure HullPromotion HullOrders HullChain HullIndex \
+    HullReflection HullOperations HullThinning HullPieces HullRectangles \
+    HullRefine HullCofinal HullLevel HullRequirements HullCoverBounds \
+    HullRounds HullIntersection HullRetain HullSplit HullPosition \
+    HullGeometry HullSchedule HullSimultaneous HullOneRound HullLarger \
+    HullTargets; do
   lean -o "$out/$module.olean" "$module.lean"
 done
 lean Audit.lean

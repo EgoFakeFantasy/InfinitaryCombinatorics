@@ -1974,3 +1974,39 @@ Tukey 归约，把极限序数上的 LCU 化为对偶界锥。可限制到共尾
 此处要求指标预序为 ＜κ 有向且 ν ＜ κ。`derives_preservation` 把原
 力迫断言转移到正则子序和指标序的迹，要求关系公式对保留全部成员的
 嵌入绝对。`SubmatrixOpposite` 处理对偶，否定放在力迫算子内部。
+
+### Simultaneous intersections / 同时取交
+
+The `Submatrix` namespace uses the following route through
+[Goldstern, Kellner, Mejía and Shelah, §§1 and 3](https://arxiv.org/abs/1906.06608).
+
+1. `HullSubsets` to `HullPromotion` prove `derives_hulls`. For
+   μ < θ and θ^μ = θ an internal μ⁺-sequence closes a seed of size
+   at most θ under operations with at most μ inputs and θ outputs.
+2. `HullOrders` to `HullThinning` add simultaneous upper bounds and
+   reflect all solvable requests on the individual rows.
+   `HullOneRound` gives `derives_thinning` for one regular length δ.
+3. `HullPieces` to `HullSplit` keep a cover by highly directed
+   pieces. Intersect each piece with each new row. At the designated
+   round take the union of small cofinal sets on these traces.
+   All later rounds keep such a cofinal set.
+4. `HullPosition` to `HullSimultaneous` prove
+   `derives_simultaneous` for four systems on the same intersection.
+   Each has one order for the cone and two for the dual cones.
+   `HullTargets` supplies all intermediate cardinals in
+   `derives_preparation` using successive (2^μ)⁺. The eight
+   uncountable regular targets may coincide. The continuum target
+   γ needs γ^ω = γ and may be singular.
+
+The intersection theorem takes the orders as data. It does not
+construct the preliminary forcing that supplies the cones.
+
+`Submatrix` 中的实现用显式封闭运算取代初等子模型假设。先以 μ⁺ 步
+构造封闭集，再作正则长度 δ 的递增链。每次与新的一行取交，保留由
+高有向度子集构成的覆盖。到指定轮次后，合并各块的小共尾集，往后的
+轮次将该共尾集纳入初始集合。
+
+`derives_simultaneous` 在同一个交上控制四组指标序。每组有一个 COB
+指标序和两个对偶指标序。`derives_preparation` 在对象 ZFC 内依次取
+(2^μ)⁺ 得到中间正则基数。八个不可数正则目标值可相等，连续统目标
+γ 满足 γ^ω = γ 即可，允许奇异。初始力迫提供这些界锥是单独的数学义务。
