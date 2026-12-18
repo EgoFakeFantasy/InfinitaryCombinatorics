@@ -476,13 +476,13 @@ For any ground width h tending to infinity, [conditions](../InfinitaryCombinator
 [Centered pieces](../InfinitaryCombinatorics/Forcing/CenteredCapture.lean) each yield one ground slalom of the same width. Any finite collection of values required at a coordinate must fit a single possible digit. Hence a cover by fewer than θ centered pieces gives θ-goodness for capture, and diagonal escape rules out a σ-centered cover of this forcing.
 每个中心化子集在每个坐标强制要求的值都能放进一个宽度为 h 的槽中。因此少于 θ 个中心化子集的覆盖给出捕获关系的 θ-goodness。对角逃逸排除了局部化力迫的可数中心化覆盖。
 
-## Dependencies still needed · 后续依赖
+## Comparison and model interfaces · 比较与模型接口
 
 1. Boolean name estimates → a verified interpretation in the chosen extension semantics → value tables with matching lower and upper bounds. 布尔值估计在指定模型接口下需要解释定理。
 2. Relate the Boolean comparison to forcing names for general quotient posets. Countable support preservation requires separate fusion or properness arguments. 仍需接通一般商偏序名称的解释，并另证可数支撑保持。
-3. Sacks iterations require a separate preservation proof. Sacks 迭代仍需单独证明保持性。
-4. Multi-dimensional iterations and simultaneous separation require coherent embeddings and support control. Cichoń’s maximum has additional route-specific hypotheses. 多维迭代、同步分离和现代论文的完整压力测试仍待开展。
-5. The reverse tower comparison is reserved for a separate cofinality spectrum development. 𝔭 = 𝔱 的逆向证明与 CSP 留到最后。
+3. [Countable-support bounding](../Forcing/CountableSupport/BoundIteration.lean) and [Sacks and Silver values](../InfinitaryCombinatorics/Forcing/Boolean/ConcreteDiagrams.lean) use properness and fusion. 可数支撑迭代通过 proper 性与融合保持有界性。
+4. [Matrix coherence](../Forcing/CountableSupport/MatrixCoherence.lean) and [Cichoń’s maximum](../Forcing/CountableSupport/CichonMaximum.lean) have separate object-theory entries. The [ccc construction](../Forcing/CountableSupport/MaximumBuild.lean) works in ZFC. 矩阵相容性和最大分离各有对象理论入口，ccc 构造不需要大基数假设。
+5. [𝔭 = 𝔱](Invariants.md) follows from finite selection and interpolation. The earlier comparisons remain independent of the equality. 有限选择与插值证明反向界，先前的比较不依赖该等式。
 
 ## Laver and localization / Laver 与定位力迫
 
