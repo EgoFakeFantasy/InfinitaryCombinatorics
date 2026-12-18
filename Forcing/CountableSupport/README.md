@@ -1907,3 +1907,70 @@ also treats the empty stage. Only the application in
 新连续统恰为旧模型中 γ^ω 的检查像，允许 γ 奇异。
 `MatrixPowers` 至 `MatrixBuild` 证明 CH 下取 γ = ω₂ 的对象 ZFC 构造定理，
 并用可数 CH 地模型、终行泛型及真值定理实现其结论。
+
+### Cones and linear witnesses / 界锥与线性见证
+
+* `ConeSystems` through `ConeLaws` identify a cone of bounds
+  (COB) with a Galois–Tukey connection to its index order. Linear
+  cofinal unboundedness (LCU) is the dual cone on a limit ordinal.
+  `Cones.derives_laws` includes cofinal restriction, change of length
+  to cofinality, the four cardinal bounds and the exact pair from
+  **two** LCU lengths and a cone. `Cones.derives_transport` transfers
+  COB and LCU in opposite directions along Tukey reductions.
+* `Cones.derives_matrix` consumes the Cohen matrix family and produces
+  both LCU statements on Baire space at every uncountable cofinality
+  of an initial segment. The two relations are eventual domination
+  and eventual difference.
+* `Cones.derives_preservation` preserves the two index estimates if
+  antichains have a uniform size bound below κ. `Cones.derives_ground_index`
+  uses only the κ-chain condition and <κ-directedness to select a
+  **single** old point forced into a nonempty upward closed set.
+  These are different uses of the chain condition.
+* See [Goldstern et al., §1](https://arxiv.org/abs/1906.06608)
+  for the forcing formulation. These lemmas do not require a
+  large cardinal or an externally well-founded ground.
+
+`ConeSystems` 至 `ConeLaws` 在对象 ZFC 中把 COB 化为到指标序的
+Tukey 归约，把极限序数上的 LCU 化为对偶界锥。可限制到共尾子集，
+也可把序数长度换成共尾度。两种 LCU 长度配合一个 COB 给出两侧精确
+取值。`ConeBaire` 直接使用 Cohen 矩阵，对每个具有不可数共尾度的
+初段同时得到最终支配与最终不同两种关系的 LCU。
+
+`ConeCover` 和 `ConePreservation` 对任意新小族作地模型覆盖。保持
+指标序的两个界用到严格小于 κ 的统一反链大小上界。`ConeAntichain`
+至 `ConeChoice` 则只用 κ-链条件和 ＜κ 有向性，为被强迫非空的上闭集
+选出同一个地模型元素，使每个条件都强迫它属于该集合。
+
+### Restricting forcing assertions / 限制力迫断言
+
+* `SuborderClosure` through `SubmatrixOrder` replace elementarity
+  by explicit closure operations on sets of size at most ν, where
+  ν bounds the sizes of antichains. Stable sets are closed under
+  intersection. One can combine rules before taking a trace.
+* `NiceDecisions` and `NiceValues` normalize a name on a checked
+  set of size at most ν. They work even when the value happens
+  to be a subset only in the particular extension being read.
+  `NiceTrace` computes exactly which nice names remain.
+* `Submatrix.derives_equivalence` identifies a forced cone on
+  **all** subsets in the extension with a ground cone on two sets
+  of nice names. The converse uses the maximum principle for
+  the family, each row and the cutoff set, followed by `Cones.ground_index` on the name of the set of
+  cutoffs. It needs a <κ-directed preorder with ν < κ.
+* `Submatrix.derives_preservation` transfers that forcing assertion
+  to the regular suborder and the trace of the index set. The
+  formula must be absolute for full membership embeddings. This
+  includes bounded formulas. `SubmatrixOpposite` applies the same
+  theorem with the arguments exchanged and negation **inside**
+  the forcing operator. Compare [Goldstern et al., §1](https://arxiv.org/abs/1906.06608).
+
+`SuborderClosure` 至 `SubmatrixOrder` 用大小至多 ν 的输入集上的封闭
+运算构造正则子序。这里 ν 是反链大小的统一上界。封闭条件可合并，
+封闭集可取交。`NiceDecisions`、`NiceValues` 与 `NiceTrace` 分别
+给出小名称、在泛扩张中对所有子集的覆盖以及它们在子序中的精确限制。
+
+`Submatrix.derives_equivalence` 将扩张中对所有子集量化的 COB 与地
+模型中两套名称之间的 COB 联系起来。反向先用最大值原理选出整族及其
+各行的名称，再对所有可用截点的上闭集应用 `Cones.ground_index`。
+此处要求指标预序为 ＜κ 有向且 ν ＜ κ。`derives_preservation` 把原
+力迫断言转移到正则子序和指标序的迹，要求关系公式对保留全部成员的
+嵌入绝对。`SubmatrixOpposite` 处理对偶，否定放在力迫算子内部。

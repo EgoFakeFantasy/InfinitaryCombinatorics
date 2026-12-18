@@ -219,7 +219,17 @@ roots = ["SupportBound", "NamedStep", "RealTrace", "Reading", "CountableSupport"
   "MatrixMatches", "MatrixStrong", "MatrixTail", "MatrixLCU", "MatrixWitness",
   "MatrixForces", "MatrixCohenLCU", "MatrixPure", "MatrixDensity", "MatrixExponent",
   "MatrixContinuum", "MatrixCardinality", "MatrixOutcome", "MatrixPowers", "MatrixCH",
-  "MatrixBuild", "MatrixSmallFamily"]
+  "MatrixBuild", "MatrixSmallFamily",
+  "ConeSystems", "ConeMaps", "ConeDual", "ConeCofinal", "ConeBounds",
+  "ConeLine", "ConeSequence", "ConeLaws", "ConeBaire", "ConeCover",
+  "ConePreservation", "ConeAntichain", "ConeUpset", "ConeChoice",
+  "SuborderClosure", "SuborderComplete", "NiceNames", "NiceRows", "NicePacking",
+  "NiceDecisions", "NiceValues", "SubmatrixRules", "SubmatrixChoice", "SubmatrixOrder",
+  "SubmatrixPoints", "NiceSupport", "NiceTrace", "SubmatrixTrace", "SubmatrixAbsolute",
+  "SubmatrixForces", "SubmatrixTest", "SubmatrixRestriction", "SubmatrixList", "SubmatrixEvaluation",
+  "SubmatrixTarget", "SubmatrixRealization", "SubmatrixSentence", "SubmatrixChoiceName", "SubmatrixWitness",
+  "SubmatrixRecord", "SubmatrixRow", "SubmatrixRecords", "SubmatrixCutoffs", "SubmatrixFix",
+  "SubmatrixExtract", "SubmatrixEquivalence", "SubmatrixPreservation", "SubmatrixOpposite"]
 
 [[require]]
 name = "YesMetaZFC"
