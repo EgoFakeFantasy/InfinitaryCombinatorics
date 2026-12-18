@@ -232,7 +232,9 @@ for module in SupportBound NamedStep RealTrace Reading CountableSupport CohenChe
     RandomTolls RandomTollGame RandomChoice RandomSurvivors RandomFront \
     RandomDemand RandomThin RandomHistory RandomProjection RandomFrontMeet \
     RandomDensities RandomMaster RandomProtection RandomSafe RandomInitial \
-    RandomSingle RandomTreeLaw; do
+    RandomSingle RandomTreeLaw \
+    RandomEscape RandomPositive RandomPositiveStep RandomLift RandomHullRead \
+    RandomReadSeed RandomZero; do
   lean -o "$out/$module.olean" "$module.lean"
 done
 lean Audit.lean

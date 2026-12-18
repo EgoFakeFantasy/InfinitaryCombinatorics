@@ -105,6 +105,7 @@ import CantorFatou
 import RandomResponse
 import RandomReadback
 import RandomTreeLaw
+import RandomZero
 import Lean
 
 open InfinitaryCombinatorics.CountableSupport
@@ -1252,6 +1253,11 @@ open InfinitaryCombinatorics.CountableSupport
 #print axioms RandomTree.miller_step
 #print axioms RandomTree.laver_step
 #print axioms RandomTree.derives_treeLaw
+
+#print axioms RandomPreservation.derives_step
+#print axioms RandomIteration.master_iff
+#print axioms RandomIteration.read_seed
+#print axioms RandomIteration.master_zero
 
 set_option maxHeartbeats 0 in
 open Lean Elab Command in

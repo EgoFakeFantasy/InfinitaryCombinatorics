@@ -1611,3 +1611,30 @@ N 的参数。若 x 通过 N 中的每个测试，则对 N 中任意由条件、
 测试列表的前沿，忘掉列表后直接使用 `Miller.Run`。Laver 情形逐层保留
 直接后继。任意更强条件的数字决定都能在越过稠密集屏障和测试安装层的
 一个更晚前沿上读出。这个定理提供迭代所需的单步结论。
+
+### Positive outer measure / 正外测度保持
+
+`RandomPreservation.derives_step : Derives ZFC step` proves that
+one Miller or Laver extension preserves every old set of positive
+outer measure. No measurability hypothesis is imposed on the set.
+The null ideal and Cantor space in the conclusion are computed
+anew in the extension. `RandomEscape` uses a constant trial to
+obtain dense avoidance. `RandomPositive` applies it to the table
+of a putative new cover, even one chosen after the old set.
+
+`RandomIteration.master_iff` gives an internal forcing formula for
+preserving a random point over the lifted hull. `read_seed`
+chooses a uniform supply of readers on all member prefixes. A
+function in a lifted hull can be new, but its reader is checked
+and lies in the original hull by the ground trace theorem.
+`master_zero` initializes this criterion at the empty iteration.
+
+`RandomPreservation.derives_step` 在对象 ZFC 中证明 Miller 或 Laver
+单步扩张保持每个旧正外测度集。原集合可以不可测，结论中的康托空间和
+零测理想在扩张中重新计算。常值试验给出稠密避开条件，适用于根据整个
+旧集合选出的新覆盖。
+
+`RandomIteration.master_iff` 将随机点在提升的初等子模型上的保持性
+写成内部力迫公式。`read_seed` 一次为子模型中的全部前缀准备读取函数。
+提升后的检验函数可以是新的，其判定表则由地模型迹定理拉回原子模型。
+`master_zero` 处理空迭代。
