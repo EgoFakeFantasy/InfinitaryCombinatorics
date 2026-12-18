@@ -1342,3 +1342,18 @@ requests. The proof of the lower bound only needs this property.
 每个分裂点要求的延伸长度和数字上界纳入同一划分，再以终模型中新族
 的反射截面选取区间。下一步泛型给出的同一个无限集，模有限地落在
 每个截面的一位成员中。结合旧的前缀密度估计得到 𝔤 = 𝔠 = ℵ₂。
+
+### Silver parity and reaping / Silver 奇偶编码与不可分裂数
+
+* EN: `SilverParity`–`SilverSplitter` compute the parity of an internal initial
+  segment by recursion. Toggle a free bit below a late point of an old
+  infinite set to obtain either parity. The even-prefix real splits every
+  such set. `Definable.supported_prefix` and `Silver.lower` give the final
+  cofinality of the length as a lower bound on 𝔯 for lengths of uncountable
+  ground cofinality. `Silver.derives_reaping` specializes to 𝔯 = 𝔠 = ℵ₂
+  for the countable-support iteration of length ω₂ over CH.
+* 中文：在模型内部递归计算前缀奇偶性，在旧无限集的足够晚端点之前翻转一个自由位，
+  从而强制任一颜色。偶前缀集同时分裂每个旧无限集。对地模型中共尾度不可数的长度，
+  终模型中任何小于该长度终模型共尾度的实数族，都可在同一前缀读取其成员。
+  所以下一个 Silver 坐标给出 𝔯 的下界。CH 下做 ω₂ 步可数支撑迭代得到 𝔯 = 𝔠 = ℵ₂。
+* Background / 参考：[Sobota–Zdomskyy, Corollary 6.5](https://dmg.tuwien.ac.at/zdomskyy/measures_forcing_01.pdf#page=18).

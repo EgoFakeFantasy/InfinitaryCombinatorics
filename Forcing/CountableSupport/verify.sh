@@ -196,7 +196,9 @@ for module in SupportBound NamedStep RealTrace Reading CountableSupport CohenChe
     GroupwiseLaws \
     RecordTree RecordDigits RecordSteps RecordIntervals RecordPrune \
     RecordWitness RecordReal RecordTrace RecordValue RecordIteration \
-    RecordModels; do
+    RecordModels \
+    SilverParity SilverToggle SilverDigits SilverDecisions SilverSplitter \
+    SilverLower SilverReaping; do
   lean -o "$out/$module.olean" "$module.lean"
 done
 lean Audit.lean
