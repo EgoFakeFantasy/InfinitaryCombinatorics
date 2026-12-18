@@ -162,7 +162,10 @@ roots = ["SupportBound", "NamedStep", "RealTrace", "Reading", "CountableSupport"
   "CantorSum", "CantorDyadic", "CantorCoding", "CantorCompact", "CantorSweep",
   "CantorNull", "CantorTail", "CantorSeries", "CantorUnion", "CantorIdeal",
   "CantorPacking", "CantorApprox", "CantorResidual", "CantorHits", "CantorTests",
-  "CantorBook", "CantorAllowance", "CantorBatch", "CantorLocal", "CantorCharacterization"]
+  "CantorBook", "CantorAllowance", "CantorBatch", "CantorLocal", "CantorCharacterization",
+  "CantorColumns", "CantorExclusive", "CantorPositive", "CantorExceptions", "CantorSchedules",
+  "CantorTarget", "CantorNested", "CantorEscape", "InternalComposition", "CantorReduction",
+  "CantorNumbers", "CantorIncidence", "CantorMiddle", "CantorMatches", "CantorCross"]
 
 [[require]]
 name = "YesMetaZFC"

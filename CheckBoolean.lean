@@ -692,3 +692,16 @@ example : Consistent sacksTightTheory := sacks_tight_concrete
 #print axioms InfinitaryCombinatorics.Forcing.Boolean.sacks_tight_model
 #print axioms InfinitaryCombinatorics.Forcing.Boolean.sacks_tight_concrete
 end
+
+section
+open Forcing.Boolean YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project
+
+example : Derives ZFC nullLocalization := derives_nullLocalization
+example : Derives ZFC cichonDiagram := derives_cichonDiagram
+
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.Iteration.null_reductions
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.Iteration.null_loc_iff
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.Iteration.null_cross
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.derives_nullLocalization
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.derives_cichonDiagram
+end
