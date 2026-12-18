@@ -34,3 +34,4 @@ import InfinitaryCombinatorics.Forcing.Boolean.ConcreteTight
 import InfinitaryCombinatorics.Forcing.Boolean.ConcreteCategory
 import InfinitaryCombinatorics.Forcing.Boolean.ConcreteFour
 import InfinitaryCombinatorics.Forcing.Boolean.ConcreteHechlerCategory
+import InfinitaryCombinatorics.Forcing.Boolean.ConcreteLocalCategory

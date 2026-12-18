@@ -884,3 +884,23 @@ Fréchet-linked 性。不可数共尾极限读取有限块编码，可数共尾�
 记录第 n 次试验进入前 n 行所需的长度。对加性，先找一个共同实数再控制
 所有代价。对共尾性，取非第一纲集与支配族的乘积。由此在 ZFC 中证明
 上述两条恒等式。Hechler 模型还用到 Cohen 投影及已证的 𝔟 = 𝔠。
+
+### Predicting dense requirements / 预测稠密要求
+
+* `CategoryMoves` assigns a transition function to each code for a
+  meager set. The transition at k extends the current word, decides
+  digit k and visits the first k dense rows of the code.
+* `CategoryEnvelope` and `CategoryPrediction` bound the possible
+  states at trial n in advance. Predicting a finite restriction of the
+  transition function now suffices even though the state depends on
+  earlier trials. `CategoryBranch` takes the union inside the model.
+* `CategoryMatching` turns a common eventual bound and a common cofinal
+  matcher into a real outside a proposed small cover. `CategoryCapture`
+  reuses the anti-localization addresses to obtain the matcher from
+  one localizing slalom. `CategoryEstimates` transfers this to add(ℳ).
+
+给每个第一纲集的编码指定一个转移函数。状态 k 处的转移延长当前有限串，
+决定第 k 位，并进入前 k 行稠密开集。先控制第 n 次试验的所有可能状态，
+就能预先编码所需的有限段。若预测在任意晚的试验中命中，每一行都会被
+访问。在模型内部取并得到覆盖之外的实数。公共局部化束通过反局部化
+证明用过的寻址函数给出这样的预测。

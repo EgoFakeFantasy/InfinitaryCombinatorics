@@ -418,3 +418,20 @@ example : Consistent highCategoryTheory := hechler_category_concrete
 #print axioms InfinitaryCombinatorics.Forcing.Boolean.hechler_category_model
 #print axioms InfinitaryCombinatorics.Forcing.Boolean.hechler_category_concrete
 end
+
+section
+open Forcing.Boolean YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project
+
+example : Derives ZFC localAdd := derives_localAdd
+example : Derives ZFC buildLocalCategory := derives_buildLocalCategory
+example : Consistent localCategoryTheory := localization_category_concrete
+
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.Iteration.local_matches
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.Iteration.loc_le_diff
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.derives_localAdd
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.Iteration.to_base
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.Iteration.local_category
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.derives_buildLocalCategory
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.localization_category_model
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.localization_category_concrete
+end

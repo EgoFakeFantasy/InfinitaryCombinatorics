@@ -21,13 +21,13 @@ private set_predicate Progress_d / progress_m (S R i s t) in M :=
   ⟪s ⊆ t ∧ (∃ a, entry_sat_l(i,a,t)) ∧
       ∃ u ∈ S, entry_sat_l(i,u,R) ∧ u ⊆ t⟫
 
-private set_predicate Digit_d / digit_m (F i a) in M :=
+set_predicate Digit_d / digit_m (F i a) in M :=
   ⟪∃ k s, entry_sat_l(k,s,F) ∧ entry_sat_l(i,a,s)⟫
 end
 
 /-- The union has exactly the digits of the words, with no assumption
 on the external well-foundedness of the indexing order. -/
-private theoremₛ join_words (hw : M.IsOmega w) (space : Fseq_space_d pairs w w S)
+theoremₛ join_words (hw : M.IsOmega w) (space : Fseq_space_d pairs w w S)
     (sub : M.MemberSubset X S) (fn : M.IsSetFunctionFromTo pairs F w X)
     (chain : ∀ k l s t, M.mem k l → Entry_d M k s F → Entry_d M l t F → M.MemberSubset s t)
     (total : ∀ i, M.mem i w → ∃ a, Digit_d M F i a) :
