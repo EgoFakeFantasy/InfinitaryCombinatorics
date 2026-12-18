@@ -1377,3 +1377,10 @@ requests. The proof of the lower bound only needs this property.
   先在某个锥内固定颜色，再合并有限层上的子树并融合。
   可数支撑的极限证明与 Miller 共用。保持每个旧 P 点基的定理适用任意内部长度，
   无须 CH。CH 用于起点构造，在 ω₂ 步扩张中得到小 P 点基及 𝔯 = ℵ₁。
+
+### Trace preservation in the Sacks and Silver iterations / Sacks 与 Silver 迭代中的保持
+
+* `RowQuotient.Guides` isolates the factor requirement used in the Miller proof. In the intermediate extension the schedule can lie outside the lifted hull. `BinaryTraceGraft` reflects each prescribed graft, `BinaryTraceFront` performs finite induction in the suborder, and `BinaryTrace` fuses the local requests.
+* `BinaryPreservation` gives `derives_hit_iteration`, `derives_tight_iteration`, `derives_splitting_iteration` and `derives_nonmeager_iteration` for both forcings. These apply at every stage without CH. `MadTraceValue` uses CH to choose the original small family and proves 𝔞 = ℵ₁ against all competing MAD families in the terminal extension.
+* `RowQuotient.Guides` 抽出了 Miller 证明对单步因子的要求。中间扩张中的请求表可以在提升的初等子模型之外。先逐次反射嫁接，再在子序内做有限归纳，最后融合整列请求。
+* `BinaryPreservation` 对两种力迫逐阶段证明单成员对角化、tight MAD、ω-分裂族及非贫集的保持，均不需要 CH。`MadTraceValue` 在 CH 下选出原始小族，在终模型中对任意竞争的 MAD 族证明下界，得到 𝔞 = ℵ₁。

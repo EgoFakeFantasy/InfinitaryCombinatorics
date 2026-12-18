@@ -46,20 +46,31 @@ theorem lifted_trace (row : Row_stage_d M α B R b) (gen : Generic_d M B R B U)
   exact ⟨X, Y, (hsub_sat_l (pairing ez) ez.1 η (.bound 3) (.bound 2) (.bound 1) .newest).mp sat,
     ng_value_l row.order zf gen nm vy⟩
 
+/-- Recover the actual definition of a factor in the first extension. -/
+theorem factor_in_prefix {θ : UnarySchema 2} {ρ : Env M 0}
+    (row : Row_stage_d M α B R b) (gen : Generic_d M B R B U)
+    (gb : U b) (raw : names (Definable.nameSchema θ) ρ B R b A T t)
+    {Q J : (later).Domain} (va : Qval_d M B R B U A Q) (vt : Qval_d M B R B U T J)
+    : ∃ s, Formula.satisfies ((((Definable.nilEnv (M := later) Q).push J).push Q).push s)
+      θ.code.erase := by
+  obtain_dep ⟨_, _, nt, _, _, _, _, _, force⟩ :=
+    (Definable.decode Z θ ρ B R b A T t).mp raw
+  obtain_dep ⟨s, vs⟩ := name_value_l (R := R) (z := B) (U := U) nt
+  let η := (((Definable.nilEnv (M := later) Q).push J).push Q).push s
+  have sat := (forcing_closed_truth_l zf row.order gen θ.code.erase
+    θ.code.closed ((((Definable.nilEnv B).push T).push A).push t) η
+    (Fin.cases vs (Fin.cases va (Fin.cases vt (fun i => Fin.elim0 i))))).mp
+    ⟨b, gb, force b row.base (gen.proper b gb).2⟩
+  exact ⟨s,sat⟩
+
 theorem miller_in_prefix {ρ : Env M 0}
     (row : Row_stage_d M α B R b) (gen : Generic_d M B R B U)
     (gb : U b) (raw : names (Definable.nameSchema Miller.formula) ρ B R b A T t)
     {Q J : (later).Domain} (va : Qval_d M B R B U A Q) (vt : Qval_d M B R B U T J)
     {o} (ho : (later).IsOmega o) :
     ∃ S, Miller.Poset_d (pairing (preserves_zfc_l row.order Z gen)) o Q J S := by
-  obtain_dep ⟨_, _, nt, _, _, _, _, _, force⟩ :=
-    (Definable.decode Z Miller.formula ρ B R b A T t).mp raw
-  obtain_dep ⟨s, vs⟩ := name_value_l (R := R) (z := B) (U := U) nt
+  obtain_dep ⟨s,sat⟩ := factor_in_prefix Z row gen gb raw va vt
   let η := (((Definable.nilEnv (M := later) Q).push J).push Q).push s
-  have sat := (forcing_closed_truth_l zf row.order gen Miller.formula.code.erase
-    Miller.formula.code.closed ((((Definable.nilEnv B).push T).push A).push t) η
-    (Fin.cases vs (Fin.cases va (Fin.cases vt (fun i => Fin.elim0 i))))).mp
-    ⟨b, gb, force b row.base (gen.proper b gb).2⟩
   have ez := preserves_zfc_l row.order Z gen
   obtain_dep ⟨a, ha, pos⟩ := (Miller.formula_iff ez η).mp sat
   have eq := ez.1.eq_of_same_members a o (fun i => ⟨ha.2 _ ho.1 i, ho.2 _ ha.1 i⟩)

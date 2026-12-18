@@ -93,6 +93,7 @@ import GroupwiseLaws
 import RecordModels
 import SilverReaping
 import SacksReaping
+import BinaryPreservation
 import Lean
 
 open InfinitaryCombinatorics.CountableSupport
@@ -1134,6 +1135,28 @@ open InfinitaryCombinatorics.CountableSupport
 #print axioms Sacks.derives_pbase_iteration
 #print axioms Sacks.preserves_pbase
 #print axioms Sacks.derives_small_point
+
+#print axioms RowQuotient.trace_seed_for
+#print axioms BinaryTree.reflect_graft
+#print axioms BinaryTree.handles_hull
+#print axioms BinaryTree.trace_guide
+#print axioms BinaryTree.guides
+#print axioms Miller.one_hit_all_for
+#print axioms Miller.tight_mad_of_one_hit
+#print axioms Miller.omega_split_all_for
+#print axioms BaireCategory.derives_nonmeager
+#print axioms Mad.derives_tight
+#print axioms Mad.small_tight
+#print axioms Sacks.derives_hit_iteration
+#print axioms Sacks.derives_tight_iteration
+#print axioms Sacks.derives_splitting_iteration
+#print axioms Sacks.derives_nonmeager_iteration
+#print axioms Sacks.tight_one
+#print axioms Silver.derives_hit_iteration
+#print axioms Silver.derives_tight_iteration
+#print axioms Silver.derives_splitting_iteration
+#print axioms Silver.derives_nonmeager_iteration
+#print axioms Silver.tight_one
 
 set_option maxHeartbeats 0 in
 open Lean Elab Command in

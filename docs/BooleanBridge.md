@@ -953,3 +953,14 @@ subfamilies. This gives 𝔯 = 𝔲 = ℵ₁ < 𝔠 = ℵ₂ in the Sacks model.
 
 CH 下构造的旧 P 点基在扩张中仍决定所有新实数，也为新的可数子族提供伪交。
 由此在同一个 Sacks 终模型中得到 𝔯 = 𝔲 = ℵ₁ < 𝔠 = ℵ₂。
+
+### Tight MAD families in the two perfect-tree models / 两种完美树模型中的 tight MAD 族
+
+`ConcretePerfectTight` adds the sentence `smallTight` to each previous theory, using the same countable support iteration of length ω₂ over CH. The upper bound uses the checked tight family. The lower bound quantifies over every MAD family in the extension.
+
+`ConcretePerfectTight` 在原来两套理论上分别加入 `smallTight`。每套理论的所有取值都在同一个 CH 地模型上的 ω₂ 长可数支撑迭代扩张中成立。上界来自保留下来的 tight 族，下界对扩张中所有 MAD 族成立。
+
+| Iteration / 迭代 | Joint values / 联合取值 | ZFC construction / 对象构造 | Consistency / 一致性 |
+| --- | --- | --- | --- |
+| Sacks | 𝔞 = 𝔯 = 𝔲 = ℵ₁ < 𝔠 = ℵ₂ | `derives_buildSacksTight` | `sacks_tight_concrete` |
+| Silver | 𝔞 = ℵ₁ < 𝔯 = 𝔲 = 𝔦 = 𝔠 = ℵ₂ | `derives_buildSilverTight` | `silver_tight_concrete` |

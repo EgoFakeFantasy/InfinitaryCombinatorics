@@ -39,18 +39,27 @@ def buildSacksReaping := properResult formula
   (joint (joint perfectPackage hgSmall) (joint pointOne smallPoint))
 
 open CountableSupport.Sacks in
-theoremₛ derives_buildSacksReaping : Derives ZFC buildSacksReaping := by
-  apply derives_proper_result _ _ presentation.projections
+theoremₛ Iteration.sacks_reaping_result : Result.{0} formula
+    (joint (joint perfectPackage hgSmall) (joint pointOne smallPoint)) true := by
   have old := Iteration.perfect_groupwise_result _ full presents derives_bounding_iteration
     derives_sacks_iteration
-  exact old.jointly (Iteration.augment small_point Iteration.small_point)
+  exact old.jointly (Iteration.augment CountableSupport.Sacks.small_point Iteration.small_point)
+
+open CountableSupport.Sacks in
+theoremₛ derives_buildSacksReaping : Derives ZFC buildSacksReaping :=
+  derives_proper_result _ _ presentation.projections Iteration.sacks_reaping_result
+
+open CountableSupport.Sacks in
+theoremₛ Iteration.sacks_reaping_ground : Result.{1} formula
+    (joint (joint BinaryTree.terminal perfectFour) smallPoint) true := by
+  have old := Iteration.perfect_ground_result _ full presents derives_bounding_iteration
+    derives_sacks_iteration
+  exact old.jointly (CountableSupport.Sacks.small_point.map Iteration.small_point)
 
 open CountableSupport.Sacks in
 theoremₛ sacks_reaping_model : ∃ M : Structure.{1}, M.Models sacksReapingTheory := by
-  have old := Iteration.perfect_ground_result _ full presents derives_bounding_iteration
-    derives_sacks_iteration
-  exact Iteration.extend_result old (small_point.map Iteration.small_point)
-    Iteration.perfect_groupwise_prior CountableSupport.Sacks.ordered
+  obtain ⟨M,h⟩ := Iteration.sacks_reaping_ground.model (long_model _ true CountableSupport.Sacks.ordered)
+  exact ⟨M,Iteration.read_joint h Iteration.perfect_groupwise_prior⟩
 
 theorem sacks_reaping_concrete : Consistent sacksReapingTheory := by
   obtain ⟨_,h⟩ := sacks_reaping_model

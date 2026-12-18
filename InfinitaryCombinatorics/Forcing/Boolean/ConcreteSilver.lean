@@ -46,8 +46,8 @@ open CountableSupport.Silver in
 def buildSilverReaping := properResult formula (joint (joint perfectPackage hgSmall) silverGap)
 
 open CountableSupport.Silver in
-theoremₛ derives_buildSilverReaping : Derives ZFC buildSilverReaping := by
-  apply derives_proper_result _ _ presentation.projections
+theoremₛ Iteration.silver_reaping_result : Result.{0} formula
+    (joint (joint perfectPackage hgSmall) silverGap) true := by
   have old := Iteration.perfect_groupwise_result _ full presents derives_bounding_iteration
     derives_sacks_iteration
   have basic := Iteration.perfect_result _ full presents derives_bounding_iteration
@@ -57,12 +57,21 @@ theoremₛ derives_buildSilverReaping : Derives ZFC buildSilverReaping := by
     fun z η h => ⟨Iteration.silver_gap z η h,h⟩
 
 open CountableSupport.Silver in
-theoremₛ silver_reaping_model : ∃ M : Structure.{1}, M.Models silverReapingTheory := by
+theoremₛ derives_buildSilverReaping : Derives ZFC buildSilverReaping :=
+  derives_proper_result _ _ presentation.projections Iteration.silver_reaping_result
+
+open CountableSupport.Silver in
+theoremₛ Iteration.silver_reaping_ground : Result.{1} formula
+    (joint (joint BinaryTree.terminal perfectFour) silverGap) true := by
   have basic := Iteration.perfect_result _ full presents derives_bounding_iteration
   have prior := Iteration.perfect_ground_result _ full presents derives_bounding_iteration
     derives_sacks_iteration
-  exact Iteration.extend_result prior ((basic.jointly reaping).map Iteration.silver_gap)
-    Iteration.perfect_groupwise_prior CountableSupport.Silver.ordered
+  exact prior.jointly ((basic.jointly reaping).map Iteration.silver_gap)
+
+open CountableSupport.Silver in
+theoremₛ silver_reaping_model : ∃ M : Structure.{1}, M.Models silverReapingTheory := by
+  obtain ⟨M,h⟩ := Iteration.silver_reaping_ground.model (long_model _ true CountableSupport.Silver.ordered)
+  exact ⟨M,Iteration.read_joint h Iteration.perfect_groupwise_prior⟩
 
 theorem silver_reaping_concrete : Consistent silverReapingTheory := by
   obtain ⟨_,h⟩ := silver_reaping_model

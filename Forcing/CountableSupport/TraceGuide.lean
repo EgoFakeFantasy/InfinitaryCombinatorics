@@ -21,19 +21,14 @@ variable (M : Structure.{u}) in
 set_predicate ConeIn_d / coneIn_m (A P w Q) in M :=
   ⟪Q ∈ A ∧ narrow_sat_l(P, w, Q)⟫
 
-/-- In the first extension only cone witnesses, not the entire schedule,
-need to belong to the lifted elementary submodel. -/
-theorem trace_cone (hull : Hsub_d pairs ω χ I N) (wn : M.mem ω N)
-    (an : M.mem A N) (pos : Poset_d pairs ω A T S)
-    (hp : M.mem P A) (pn : M.mem P N) (wp : M.mem w P) :
+/-- Reflect a cone in any tree presentation. The bounded condition
+uses only the partial order of initial segments. -/
+theorem reflect_cone (hull : Hsub_d pairs ω χ I N)
+    (an : M.mem A N) (pn : M.mem P N) (wn' : M.mem w N)
+    (existsCone : ∃ Q, ConeIn_d M A P w Q) :
     ∃ Q, M.mem Q N ∧ ConeIn_d M A P w Q := by
-  obtain_dep ⟨hw, reg, lt, hh, _, _, J, _, K, model, sub, elem⟩ := hull
+  obtain_dep ⟨hw, _, _, hh, _, _, J, _, K, model, sub, elem⟩ := hull
   have tr := ZF.h_transitive_l pairs zf hh
-  obtain_dep ⟨g, hg⟩ := ZF.countable_fseq_l pairs zf hw
-    (ZF.exists_inclusionInjection zf pairs (fun _ h => h)) pos.1
-  obtain_dep ⟨f, hf⟩ := ZF.exists_inclusionInjection zf pairs ((pos.2.1 P).mp hp).1.1
-  have wn' := selem_countable_subset_l pairs model.2 Z hw reg lt hh sub elem wn pn
-    (ZF.exists_compositionInjection zf pairs hf hg) w wp
   let L := smdl_structure_l pairs (R := J) sub.source.2.1
   let B := smdl_structure_l pairs (R := K) sub.target.2.1
   let a : Fin 3 → M.Domain := Fin.cases w (Fin.cases P (fun _ => A))
@@ -57,10 +52,25 @@ theorem trace_cone (hull : Hsub_d pairs ω χ I N) (wn : M.mem ω N)
       exact (or_congr (inc y t) (inc t y)).mp (h y ((mem y Q).mpr hx))
     intro h y hy
     exact (or_congr (inc y t) (inc t y)).mpr (h _ ((mem y Q).mp hy))
-  obtain_dep ⟨Q, hq, narrow⟩ := cone Z hw pos hp wp
+  obtain_dep ⟨Q, hq, narrow⟩ := existsCone
   obtain_dep ⟨Y, hy⟩ := selem_witness_l pairs zf hw sub elem φ ρ η (fun _ => rfl)
     ⟨⟨Q, tr A (sub.subset A an) Q hq⟩, (law _).mpr ⟨hq, narrow⟩⟩
   exact ⟨Y.val, Y.property, (law _).mp hy⟩
+
+/-- In the first extension only cone witnesses, not the entire schedule,
+need to belong to the lifted elementary submodel. -/
+theorem trace_cone (hull : Hsub_d pairs ω χ I N) (wn : M.mem ω N)
+    (an : M.mem A N) (pos : Poset_d pairs ω A T S)
+    (hp : M.mem P A) (pn : M.mem P N) (wp : M.mem w P) :
+    ∃ Q, M.mem Q N ∧ ConeIn_d M A P w Q := by
+  have ⟨hw, reg, lt, hh, _, _, _, _, _, model, sub, elem⟩ := hull
+  obtain_dep ⟨g, hg⟩ := ZF.countable_fseq_l pairs zf hw
+    (ZF.exists_inclusionInjection zf pairs (fun _ h => h)) pos.1
+  obtain_dep ⟨f, hf⟩ := ZF.exists_inclusionInjection zf pairs ((pos.2.1 P).mp hp).1.1
+  have wn' := selem_countable_subset_l pairs model.2 Z hw reg lt hh sub elem wn pn
+    (ZF.exists_compositionInjection zf pairs hf hg) w wp
+  exact reflect_cone Z hull an pn wn' (cone Z hw pos hp wp)
+
 end RowQuotient
 
 end InfinitaryCombinatorics.CountableSupport
