@@ -1492,3 +1492,30 @@ free side condition used here.
 `Centered.hechler_cover`、`ed_cover`、`anti_cover` 给出 CH 地模型上
 迭代 ω₂ 步后的 cov(𝒩) = ℵ₁。长度限制只用于真前缀。
 局部化力迫的预留条件不满足这里的自由合并要求。
+
+### The measure algebra / 测度代数
+
+`CantorMass.derives_complete` works with measurable representatives
+modulo null sets. It proves closure under differences and countable
+unions, ccc, existence of arbitrary suprema and preservation of a
+dyadic upper bound from all finite subunions to the supremum. Start
+with `Meas_d` and `Almost_d` in `CantorMeasurable`. The approximation
+and compactness argument in `CantorConvergence` controls the error of
+a finite subcover. `CantorSupremum` samples one representative per
+occupied clopen ball and scale. A supremum is represented by a
+countable subunion, even for uncountable families.
+
+`CantorMass.derives_fatou` is the indicator version of Fatou's lemma.
+A cofinal sequence of dyadic bounds with arbitrarily small extra
+errors bounds the liminf. All indices and countability witnesses are
+internal to the model.
+
+`CantorMass.derives_complete` 以模零意义下的可测集为代表，证明差与
+可数并的封闭性、ccc、任意上确界的存在和从有限子并到上确界的二进上界传递。
+从 `CantorMeasurable` 的 `Meas_d`、`Almost_d` 读起，`CantorConvergence`
+用紧致性控制有限子覆盖的误差，`CantorSupremum` 按开闭集和精度选取代表。
+任意大集合族的上确界都有可数子并为代表。
+
+`CantorMass.derives_fatou` 是指标函数版 Fatou 引理。若在共尾多个位置
+可把附加误差取得任意小，则下极限仍满足原有的二进上界。下标和可数性见证
+全部取自模型内部。
