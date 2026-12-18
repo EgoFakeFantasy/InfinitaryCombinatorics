@@ -676,3 +676,15 @@ the earlier sentence `smallTightMad`.
 `ConcreteTight` 的两个模型都保留地模型中构造的紧 MAD 族。
 扩张中任意可数列正集都能由单个成员同时无限次命中。
 两个构造都给出上述取值和原有的 `smallTightMad`，特别是 𝔞 < 𝔦。
+
+### Category minima in the two stem models / 两个词干模型的第一纲不变量
+
+`ConcreteCategory` adds cov(ℳ) = non(ℳ) = ℵ₂ for the meager ideal on Baire
+space to `stemTightTheory`. The two `derives_build…Category` theorems
+concern the respective finite-support iterations over CH. The two
+`…_category_model` theorems give models of the extended theory, with
+`…_category_concrete` giving syntactic consistency.
+
+`ConcreteCategory` 在原有联合取值及紧 MAD 族之外，证明了贝尔空间上
+cov(ℳ) = non(ℳ) = ℵ₂。两个构造定理分别处理 CH 地模型上的有限支撑迭代，
+模型和语法一致性定理使用同一扩张中的联合结论。

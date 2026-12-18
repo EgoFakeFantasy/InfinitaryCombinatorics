@@ -93,7 +93,10 @@ roots = ["SupportBound", "NamedStep", "RealTrace", "Reading", "CountableSupport"
   "BlockModels",
   "MadBlockTest", "MadBlockRows", "MadBlockSeed", "MadBlockChoice", "MadBlockHistory",
   "MadBlockGround", "MadBlockImage", "MadBlockCode", "MadBlockLimit", "MadBlockCone",
-  "MadBlockLinked", "MadBlockIteration", "MadBlockFamilies", "MadBlockSentence", "MadBlockModels"]
+  "MadBlockLinked", "MadBlockIteration", "MadBlockFamilies", "MadBlockSentence", "MadBlockModels",
+  "JointResults", "CategoryCodes", "CategoryWords", "CategoryFamily", "CategoryFusion",
+  "CategoryBaire", "CategoryMinima", "CategoryProjection", "CategoryCohen", "CategoryLimit",
+  "CategoryModels"]
 
 [[require]]
 name = "YesMetaZFC"

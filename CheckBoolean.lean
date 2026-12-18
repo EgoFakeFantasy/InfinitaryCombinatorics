@@ -370,3 +370,20 @@ example : Consistent stemTightTheory := anti_tight_concrete
 #print axioms InfinitaryCombinatorics.Forcing.Boolean.ed_tight_concrete
 #print axioms InfinitaryCombinatorics.Forcing.Boolean.anti_tight_concrete
 end
+
+section
+open Forcing.Boolean YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project
+
+example : Derives ZFC buildEDCategory := derives_buildEDCategory
+example : Derives ZFC buildAntiCategory := derives_buildAntiCategory
+example : Consistent stemCategoryTheory := ed_category_concrete
+example : Consistent stemCategoryTheory := anti_category_concrete
+
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.Iteration.extend_result
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.derives_buildEDCategory
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.derives_buildAntiCategory
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.ed_category_model
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.anti_category_model
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.ed_category_concrete
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.anti_category_concrete
+end
