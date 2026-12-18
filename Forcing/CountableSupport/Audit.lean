@@ -87,6 +87,7 @@ import LaverSplitSentence
 import GuardedPreservation
 import LaverSplitIteration
 import LaverSmall
+import TraceReflection
 import Lean
 
 open InfinitaryCombinatorics.CountableSupport
@@ -1054,6 +1055,25 @@ open InfinitaryCombinatorics.CountableSupport
 
 #print axioms Definable.old_family
 #print axioms Laver.small_rows
+
+#print axioms small_layers
+#print axioms reflecting_schema
+#print axioms RowTrace.local_image
+#print axioms RowTrace.decode_image
+#print axioms RowTrace.seen_image
+#print axioms RowTrace.checked_table
+#print axioms RowTrace.tag_table
+#print axioms RowTrace.local_code
+#print axioms RowTrace.section_in_prefix
+#print axioms RowTrace.joint_row
+#print axioms RowTrace.early_names
+#print axioms RowTrace.eventually_marked
+#print axioms RowTrace.approximate
+#print axioms RowTrace.tall_pull
+#print axioms RowTrace.continuous
+#print axioms RowTrace.batch_bound
+#print axioms RowTrace.close_layers
+#print axioms RowTrace.reflect_family
 
 set_option maxHeartbeats 0 in
 open Lean Elab Command in

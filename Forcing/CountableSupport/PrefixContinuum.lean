@@ -67,6 +67,49 @@ def PrefixBound (ez : (later).Models ZFC) (γ F K : M.Domain) (κ : (later).Doma
       let E := extension_l M zf B R B (fun p => M.mem p B ∧ U p)
       ∀ w P, E.IsOmega w → E.IsPowerSetOf P w → (later).CardinalLessOrEqual (pairing ez) (j P) κ
 
+/-- Which reals in the final extension have names over a given row. -/
+def StageCodes (γ F K ω : M.Domain) (e : M.Domain → (later).Domain)
+    (C G : (later).Domain) : Prop :=
+  ∀ α B R, M.mem α γ → Entry_d M α B F → Entry_d M α R K →
+    ∀ X, (later).MemberSubset X (e ω) →
+      (AtStage_d (later) (e ω) (e F) C G X (e α) ↔
+        ∃ r, Name_d M B r ∧ Qval_d M D V D U r X)
+
+/-- Each layer is the full image of one prefix power set. Its size
+bound is available for counting and for reflection in the final model. -/
+theorem small_layers (sys : Row_system_d pairs δ F K b) (ord : M.IsOrdinal γ)
+    (hd : Entry_d M γ D F) (hv : Entry_d M γ V K) (gen : Generic_d M D V D U)
+    (ez : (later).Models ZFC) (e : M.Domain → (later).Domain)
+    (full : ∀ a y, y ∈ e a ↔ ∃ x, M.mem x a ∧ e x = y)
+    (nat : (later).IsOmega (e ω)) {κ P C G} (power : (later).IsPowerSetOf P (e ω))
+    (table : StageCodes Z γ F K ω e C G) (bound : PrefixBound Z ez γ F K κ) :
+    ∀ a, a ∈ e γ → ∃ Y, Layer_d (later) P (e ω) (e F) C G a Y ∧
+      (later).CardinalLessOrEqual (pairing ez) Y κ := by
+  have L := (sys.stages γ D V hd hv).order
+  intro a ha
+  obtain ⟨α, hα, rfl⟩ := (full γ a).mp ha
+  obtain_dep ⟨B, R, hb, hr⟩ := prefix_rows Z sys hd hα
+  have link := sys.links α γ B R D V hb hr hd hv (ord.transitive.memberSubset hα)
+  obtain_dep ⟨j, h⟩ := prefix_model Z (sys.stages α B R hb hr).order L link gen
+  obtain_dep ⟨w, wn⟩ := ZF.exists_omega (ZFC.models_zf_l h.zfc)
+  obtain_dep ⟨Y, py⟩ := ZF.exists_powerSet (ZFC.models_zf_l h.zfc) w
+  refine ⟨j Y, ?_, bound α B R hα hb hr j h w Y wn py⟩
+  intro x
+  constructor
+  · intro hx
+    obtain ⟨y, hy, rfl⟩ := (h.full Y x).mp hx
+    have sub := (PrefixMap.real_iff Z h L gen wn nat y).mpr ((py y).mp hy)
+    obtain_dep ⟨r, nr, val⟩ := value_name_l (M := M) (B := B) (R := R) (z := B)
+      (U := fun p => M.mem p B ∧ U p) y
+    exact ⟨(power _).mpr sub, (table α B R hα hb hr _ sub).mpr ⟨r, nr, h.names y r val⟩⟩
+  · rintro ⟨hx, code⟩
+    have sub := (power x).mp hx
+    obtain_dep ⟨r, nr, val⟩ := (table α B R hα hb hr x sub).mp code
+    obtain_dep ⟨y, vy⟩ := name_value_l (R := R) (z := B) (U := fun p => M.mem p B ∧ U p) nr
+    have same := qval_unique_l (h.names y r vy) val
+    subst x
+    exact (h.full Y _).mpr ⟨y, (py y).mpr ((PrefixMap.real_iff Z h L gen wn nat y).mp sub), rfl⟩
+
 /-- The continuum is bounded by κ precisely when the earlier continua
 are bounded by κ, provided the index set also has size at most κ. -/
 theorem continuum_iff_of_cover {cf} (hw : M.IsOmega ω)
@@ -108,29 +151,7 @@ theorem continuum_iff_of_cover {cf} (hw : M.IsOmega ω)
     have sub := (power x).mp hx
     obtain_dep ⟨α, B, R, r, ha, hb, hr, _, nr, val⟩ := read x sub
     exact ⟨e α, (full γ _).mpr ⟨α, ha, rfl⟩, (table α B R ha hb hr x sub).mpr ⟨r, nr, val⟩⟩
-  intro a ha
-  obtain ⟨α, hα, rfl⟩ := (full γ a).mp ha
-  obtain_dep ⟨B, R, hb, hr⟩ := prefix_rows Z sys hd hα
-  have link := sys.links α γ B R D V hb hr hd hv (ord.transitive.memberSubset hα)
-  obtain_dep ⟨j, h⟩ := prefix_model Z (sys.stages α B R hb hr).order L link gen
-  obtain_dep ⟨w, wn⟩ := ZF.exists_omega (ZFC.models_zf_l h.zfc)
-  obtain_dep ⟨Y, py⟩ := ZF.exists_powerSet (ZFC.models_zf_l h.zfc) w
-  refine ⟨j Y, ?_, bound α B R hα hb hr j h w Y wn py⟩
-  intro x
-  constructor
-  · intro hx
-    obtain ⟨y, hy, rfl⟩ := (h.full Y x).mp hx
-    have sub := (PrefixMap.real_iff Z h L gen wn nat y).mpr ((py y).mp hy)
-    obtain_dep ⟨r, nr, val⟩ := value_name_l (M := M) (B := B) (R := R) (z := B)
-      (U := fun p => M.mem p B ∧ U p) y
-    exact ⟨(power _).mpr sub, (table α B R hα hb hr _ sub).mpr ⟨r, nr, h.names y r val⟩⟩
-  · rintro ⟨hx, code⟩
-    have sub := (power x).mp hx
-    obtain_dep ⟨r, nr, val⟩ := (table α B R hα hb hr x sub).mp code
-    obtain_dep ⟨y, vy⟩ := name_value_l (R := R) (z := B) (U := fun p => M.mem p B ∧ U p) nr
-    have same := qval_unique_l (h.names y r vy) val
-    subst x
-    exact (h.full Y _).mpr ⟨y, (py y).mpr ((PrefixMap.real_iff Z h L gen wn nat y).mp sub), rfl⟩
+  exact small_layers Z sys ord hd hv gen ez e full nat power table bound
 
 theorem continuum_iff {n} {φ : BinarySchema (n+4)} {ρ : Env M n} {cf}
     (hw : M.IsOmega ω) (rule : Row_rule_d pairs true ω φ ρ) (pr : Row_pr_rule_d pairs φ ρ)

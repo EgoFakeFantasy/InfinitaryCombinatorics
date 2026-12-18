@@ -138,7 +138,10 @@ roots = ["SupportBound", "NamedStep", "RealTrace", "Reading", "CountableSupport"
   "ChartName", "ChartValue", "ChartSelection", "LaverLiftedClub", "GuardedName",
   "GuardedForce", "ChartGeneric", "ChartAnswers", "ChartCrossing", "GuardedTransfer",
   "LaverGuardedStep", "LaverGuardedSeed", "LaverSplitIteration",
-  "LaverSmall"]
+  "LaverSmall",
+  "TraceTags", "TraceTransport", "TracePreimage", "TraceDecisions", "TraceLocalTables",
+  "TraceRestriction", "TraceStages", "TraceReports", "TraceApproximation", "TraceContinuity",
+  "TraceAnswers", "TraceBatch", "TraceClosed", "TraceReflection"]
 
 [[require]]
 name = "YesMetaZFC"
