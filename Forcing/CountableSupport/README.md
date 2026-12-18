@@ -2126,3 +2126,17 @@ per system. Existence of this input order is a separate step.
 * The coded factor forces one Cantor real to avoid **all** listed null tests. `RestrictedRandomPoint` reads its prefix in every condition of the generic. `Guardrail.Random.generic` also applies in the final extension. `RandomCode.code_series` is shared with the original proof that the code defines a null set.
 * `Guardrail.Random.derives_law` 为内部 μ 长的零测编码列表构造 ccc 因子，μ 可为不超过颜色上界的任意无限基数。取开闭集和编码几何级数尾并之补的所有正测度有限交，按实际包含排序，稠密度至多 μ。
 * 编码后的因子强迫存在一个同时避开全表的 Cantor 实数。`RestrictedRandomPoint` 在泛型滤子的每个条件中读取它的任意有限前缀，`Guardrail.Random.generic` 也可直接用于终扩张。`RandomCode.code_series` 与原有的编码零测性证明共用。
+
+### Restricted stem factors / 限制茎力迫
+
+* `Guardrail.Restricted.derives_law` works for any internal μ-list of Baire reals, with μ infinite and at most the palette bound. It constructs both requests. Their coded orders have dense size at most μ. Hechler is σ-centered and adds a common eventual upper bound. Localization adds a single slalom of width at most i at coordinate i, eventually capturing each listed real.
+* `RestrictedTrim` intersects the promises with the actual range, preserving the stem and all comparisons with weaker restricted conditions. This transfers ccc and the dense demands from the full factors. `hechler_generic` and `loc_generic` read the same filter inside further extensions. The directedness and slot lemmas in `LocalizationGeneric` serve both the full and restricted orders.
+* `Guardrail.Restricted.derives_law` 处理任意内部 μ 长的 Baire 实数列表，其中 μ 为不超过颜色上界的无限基数。两种编码偏序都有大小至多 μ 的稠密集。Hechler 是 σ-centered 并添加共同的最终上界。Localization 添加一个逐位宽度至多为 i 的 slalom，最终捕获列表中每个实数。
+* `RestrictedTrim` 把承诺集与实际值域取交，保留茎以及对较弱限制条件的所有延伸关系，由此从原力迫继承 ccc 和稠密要求。`hechler_generic` 与 `loc_generic` 可在后续扩张中读取原滤子。限制与完整偏序共用 `LocalizationGeneric` 的有向性和槽位引理。
+
+### Mixed finite support bookkeeping / 混合有限支撑迭代的记账
+
+* `Guardrail.Bookkeeping.derives_law` sets the length π = α · μ and computes cf(π) = μ, for μ regular uncountable, μ ≤ α and α^ν = α with ω ≤ ν < μ. Reserve the first α stages and a cofinal μ-sequence. The remaining slots handle every task arbitrarily late. The schedule precedes the choice of iterands.
+* `Submatrix.pack_in` takes positive decision antichains inside a specified dense set. Every name agrees on all checked members of the small domain, at **every** condition, with a scheduled name already valid in the scheduled prefix. `Bookkeeping.family` and `recover` apply this to arbitrary families in the terminal extension, including the empty family. Only malformed sections can be filled freely.
+* `Guardrail.Bookkeeping.derives_law` 在 μ 正则不可数、μ ≤ α、α^ν = α 且 ω ≤ ν < μ 时取长度 π = α · μ，证明 cf(π) = μ。首 α 步和一列共尾的 μ 步预留给 Cohen 力迫，其余位置在任意晚的阶段处理每个任务。该调度先于各步力迫的选择。
+* `Submatrix.pack_in` 在指定稠密集中选取决定正成员关系的反链。对小定义域的全部检查元素和**每个条件**，任一名字都与某个按时出现且已在该前缀合法的名字一致。`Bookkeeping.family`、`recover` 将此用于终扩张中的任意小族，包括空族。仅不合法的截面允许任意填充。

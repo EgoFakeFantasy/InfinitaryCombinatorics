@@ -32,6 +32,22 @@ theoremₛ natural_condition (hw : M.IsOmega ω) (pos : Order_d natStemTest R pa
     (pq F).mpr (fun f hf => inside (fun _ h => h) (ok.2.2 f hf)),ps⟩,
     s,F,ps,(nat_read Z ω s F).mpr ok⟩
 
+theoremₛ natural_dense (hw : M.IsOmega ω) (pos : Order_d natStemTest R pairs ω A T b)
+    (accept : AcceptHigh M R ω) {f} (hi : M.mem i ω) (ff : M.IsSetFunctionFromTo pairs f ω ω)
+    (p : M.Domain) (hp : M.mem p A) : ∃ q, M.mem q A ∧ Entry_d M q p T ∧ Demand_d M i f q := by
+  have spec := pos
+  obtain_dep ⟨_,_,mem,_,edge,_⟩ := spec
+  obtain_dep ⟨_,s,F,ps,ok⟩ := (mem p).mp hp
+  have data := (nat_read Z ω s F).mp ok
+  obtain_dep ⟨t,a,seq,ia,sub,digit⟩ := natural_fill Z hw hi accept data
+  obtain_dep ⟨H,ins⟩ := KP.exists_insert kp F f
+  obtain_dep ⟨q,qt⟩ := (pairs).total t H
+  have hq := natural_condition Z hw pos ⟨seq,ZF.finite_insert_l pairs zf hw data.2.1 ins,
+    fun g hg => ((ins g).mp hg).elim (data.2.2 g) (fun eq => eq.symm ▸ ff)⟩ qt
+  exact ⟨q,hq,(edge q p).mpr ⟨hq,hp,t,H,s,F,qt,ps,sub,
+    fun x h => (ins x).mpr (Or.inl h),digit⟩,
+    ⟨t,H,a,qt,(ins f).mpr (Or.inr rfl),ia⟩⟩
+
 theoremₛ natural_meets (hw : M.IsOmega ω) (pos : Order_d natStemTest R pairs ω A T b)
     (accept : AcceptHigh M R ω) (gen : Generic_d M A T A U)
     {f} (hi : M.mem i ω) (ff : M.IsSetFunctionFromTo pairs f ω ω) :
@@ -45,18 +61,8 @@ theoremₛ natural_meets (hw : M.IsOmega ω) (pos : Order_d natStemTest R pairs 
     exact ⟨q,hq,(read q).mp h⟩
   apply Mathias.meet Z gen φ ρ
   intro p hp
-  have spec := pos
-  obtain_dep ⟨_,_,mem,_,edge,_⟩ := spec
-  obtain_dep ⟨_,s,F,ps,ok⟩ := (mem p).mp hp
-  have data := (nat_read Z ω s F).mp ok
-  obtain_dep ⟨t,a,seq,ia,sub,digit⟩ := natural_fill Z hw hi accept data
-  obtain_dep ⟨H,ins⟩ := KP.exists_insert kp F f
-  obtain_dep ⟨q,qt⟩ := (pairs).total t H
-  have hq := natural_condition Z hw pos ⟨seq,ZF.finite_insert_l pairs zf hw data.2.1 ins,
-    fun g hg => ((ins g).mp hg).elim (data.2.2 g) (fun eq => eq.symm ▸ ff)⟩ qt
-  exact ⟨q,hq,(edge q p).mpr ⟨hq,hp,t,H,s,F,qt,ps,sub,
-    fun x h => (ins x).mpr (Or.inl h),digit⟩,
-    (read q).mpr ⟨t,H,a,qt,(ins f).mpr (Or.inr rfl),ia⟩⟩
+  obtain_dep ⟨q,hq,qp,d⟩ := natural_dense Z hw pos accept hi ff p hp
+  exact ⟨q,hq,qp,(read q).mpr d⟩
 
 theoremₛ natural_info (pos : Order_d natStemTest R pairs ω A T b)
     (gen : Generic_d M A T A U) {p} (hp : U p) (ps : KPair_d M p s F) :

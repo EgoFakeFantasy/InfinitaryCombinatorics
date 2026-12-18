@@ -89,7 +89,10 @@ variable (hw : M.IsOmega w) (sys : Row_system_d pairs δ F G b)
     (hd : ent γ D F) (hv : ent γ V G)
 include hw sys fs lim hd hv
 
-theoremₛ capture (long : Long Z w γ) (sub : M.MemberSubset S D) (size : card S w) :
+/-- Only the supports must be finite. The set of conditions can have
+any size below the cofinality of the limit. -/
+theoremₛ capture_small (o : ord ν) (long : Long Z ν γ)
+    (sub : M.MemberSubset S D) (size : card S ν) :
     ∃ i B R, M.mem i γ ∧ ent i B F ∧ ent i R G ∧ M.MemberSubset S B := by
   let ρ := (Definable.nilEnv w).push F
   let φ : BinarySchema 1 := {
@@ -107,7 +110,7 @@ theoremₛ capture (long : Long Z w γ) (sub : M.MemberSubset S D) (size : card 
     obtain_dep ⟨_,pi⟩ := (ran i).mp hi
     exact fn.output_mem_of_pairMember pi
   obtain_dep ⟨i,hi,low⟩ := bounded Z lim xg
-    (long X (small_range Z (hw.isOrdinal kp) size fn.1 fn.2.1 ran))
+    (long X (small_range Z o size fn.1 fn.2.1 ran))
   obtain_dep ⟨B,R,hb,hr⟩ := prefix_rows Z sys hd hi
   refine ⟨i,B,R,hi,hb,hr,fun p hp => ?_⟩
   obtain_dep ⟨j,_,pj⟩ := fn.2.2 p hp
@@ -115,6 +118,10 @@ theoremₛ capture (long : Long Z w γ) (sub : M.MemberSubset S D) (size : card 
   have ji := low j ((ran j).mpr ⟨p,pj⟩)
   obtain_dep ⟨_,J,_,hj⟩ := prefix_rows Z sys hb ji
   exact (sys.links _ _ _ _ _ _ hc hj hb hr ((lim.1.mem hi).transitive.memberSubset ji)).mem p pc
+
+theoremₛ capture (long : Long Z w γ) (sub : M.MemberSubset S D) (size : card S w) :
+    ∃ i B R, M.mem i γ ∧ ent i B F ∧ ent i R G ∧ M.MemberSubset S B :=
+  capture_small Z hw sys fs lim hd hv (hw.isOrdinal kp) long sub size
 
 end Guardrail.Prediction
 end InfinitaryCombinatorics.CountableSupport
