@@ -29,14 +29,18 @@ theoremₛ Iteration.small_tight {M : Structure.{1}} (z : M.Models ZFC) (η : En
 def sacksTightTheory := YesMetaZFC.SetTheory.Theory.insert smallTight sacksReapingTheory
 
 open CountableSupport.Sacks in
-def buildSacksTight := properResult formula
-  (joint (joint (joint perfectPackage hgSmall) (joint pointOne smallPoint)) smallTight)
+def sacksTightPackage := (joint (joint (joint perfectPackage hgSmall) (joint pointOne smallPoint)) smallTight)
+
+def buildSacksTight := properResult CountableSupport.Sacks.formula sacksTightPackage
+
+open CountableSupport.Sacks in
+theoremₛ Iteration.sacks_tight_result : Result.{0} formula sacksTightPackage true :=
+  Iteration.sacks_reaping_result.jointly (tight_one.map
+    (Iteration.read_small (c := Mad.tightOne) fun z η h => ⟨Iteration.small_tight z η h,h⟩))
 
 open CountableSupport.Sacks in
 theoremₛ derives_buildSacksTight : Derives ZFC buildSacksTight :=
-  derives_proper_result _ _ presentation.projections
-    (Iteration.sacks_reaping_result.jointly (tight_one.map
-      (Iteration.read_small (c := Mad.tightOne) fun z η h => ⟨Iteration.small_tight z η h,h⟩)))
+  derives_proper_result _ _ presentation.projections Iteration.sacks_tight_result
 
 open CountableSupport.Sacks in
 theoremₛ sacks_tight_model : ∃ M : Structure.{1}, M.Models sacksTightTheory :=
@@ -50,14 +54,18 @@ theorem sacks_tight_concrete : Consistent sacksTightTheory := by
 def silverTightTheory := YesMetaZFC.SetTheory.Theory.insert smallTight silverReapingTheory
 
 open CountableSupport.Silver in
-def buildSilverTight := properResult formula
-  (joint (joint (joint perfectPackage hgSmall) silverGap) smallTight)
+def silverTightPackage := (joint (joint (joint perfectPackage hgSmall) silverGap) smallTight)
+
+def buildSilverTight := properResult CountableSupport.Silver.formula silverTightPackage
+
+open CountableSupport.Silver in
+theoremₛ Iteration.silver_tight_result : Result.{0} formula silverTightPackage true :=
+  Iteration.silver_reaping_result.jointly (tight_one.map
+    (Iteration.read_small (c := Mad.tightOne) fun z η h => ⟨Iteration.small_tight z η h,h⟩))
 
 open CountableSupport.Silver in
 theoremₛ derives_buildSilverTight : Derives ZFC buildSilverTight :=
-  derives_proper_result _ _ presentation.projections
-    (Iteration.silver_reaping_result.jointly (tight_one.map
-      (Iteration.read_small (c := Mad.tightOne) fun z η h => ⟨Iteration.small_tight z η h,h⟩)))
+  derives_proper_result _ _ presentation.projections Iteration.silver_tight_result
 
 open CountableSupport.Silver in
 theoremₛ silver_tight_model : ∃ M : Structure.{1}, M.Models silverTightTheory :=

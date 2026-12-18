@@ -49,14 +49,17 @@ theoremₛ local_category (η : Env M 0) (sat : Formula.satisfies η largeLocali
 
 end Iteration
 
-theoremₛ derives_buildLocalCategory : Derives ZFC buildLocalCategory := by
-  apply derives_chain_result _ _ Localization.chain
+theoremₛ Iteration.localization_category_result :
+    Result.{0} Localization.formula (joint allLocal localCategory) false := by
   apply Iteration.localization_result.map
   apply Iteration.read_small (c := largeLocalizer)
   intro M z η sat
   obtain ⟨widths,old⟩ := Iteration.widths_read z η sat
   exact ⟨(joint_iff η allLocal localCategory).mpr ⟨Iteration.classify_local z η widths,
     Iteration.local_category z η old⟩,old⟩
+
+theoremₛ derives_buildLocalCategory : Derives ZFC buildLocalCategory :=
+  derives_chain_result _ _ Localization.chain Iteration.localization_category_result
 
 theoremₛ localization_category_model : ∃ M : Structure.{1}, M.Models localCategoryTheory := by
   obtain_dep ⟨M,h⟩ := localization_all_model

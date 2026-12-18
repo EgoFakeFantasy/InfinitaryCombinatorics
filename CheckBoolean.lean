@@ -705,3 +705,27 @@ example : Derives ZFC cichonDiagram := derives_cichonDiagram
 #print axioms InfinitaryCombinatorics.Forcing.Boolean.derives_nullLocalization
 #print axioms InfinitaryCombinatorics.Forcing.Boolean.derives_cichonDiagram
 end
+
+section
+open Forcing.Boolean YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project
+
+example : Derives ZFC buildSacksDiagram := derives_buildSacksDiagram
+example : Consistent sacksDiagramTheory := sacks_diagram_concrete
+
+example : Derives ZFC buildSilverDiagram := derives_buildSilverDiagram
+example : Consistent silverDiagramTheory := silver_diagram_concrete
+
+example : Derives ZFC buildLocalizationDiagram := derives_buildLocalizationDiagram
+example : Consistent localizationDiagramTheory := localization_diagram_concrete
+
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.Iteration.constant_diagram
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.derives_buildSacksDiagram
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.sacks_diagram_model
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.sacks_diagram_concrete
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.derives_buildSilverDiagram
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.silver_diagram_model
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.silver_diagram_concrete
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.derives_buildLocalizationDiagram
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.localization_diagram_model
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.localization_diagram_concrete
+end
