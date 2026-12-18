@@ -1638,3 +1638,34 @@ and lies in the original hull by the ground trace theorem.
 写成内部力迫公式。`read_seed` 一次为子模型中的全部前缀准备读取函数。
 提升后的检验函数可以是新的，其判定表则由地模型迹定理拉回原子模型。
 `master_zero` 处理空迭代。
+
+### Finite realization over a prefix / 前缀扩张中的有限实现
+
+For a linked pair of rows C and D, a trial for D consists of an
+old condition, a decision table and a finite set of initial columns.
+`RandomIteration.shift_seed` prepares the following operation on
+every such pair in the hull. The input sequence can be new in a
+still earlier prefix extension.
+
+* Insert a new test in the next unused column. Each index still
+  tests only one clopen event.
+* Project the conditions to C. For each projected trial produce
+  a clean C-table K and a C-name for a sequence of active D-trials.
+  `pledge` proves that K reads a single real approximated by those
+  trials. At a prescribed index i the trial is a common upper
+  bound in the given dense set. Fixing i digits before entering
+  the dense set avoids requiring it to be open.
+* `pass_trial` keeps these choices in the hull even for a new
+  input sequence. If trial n succeeds for K, `realize_window`
+  gives avoidance on [n,k) for every continuation trial k. These
+  are the finite windows used for composition and fusion.
+
+对有投影的两行 C、D，D 上的试验由旧条件、判定表和初始列数构成。
+`RandomIteration.shift_seed` 同时为子模型中的所有这样的行准备变换。
+输入序列可以来自更早的前缀扩张。先用下一列安装新检验，每个下标仍只
+测试一个开闭事件。然后投影条件，对每个试验给出 C 上的判定表 K 和一串
+活动 D 条件的名称。`pledge` 证明这一串试验有限实现 K 读出的同一个实数。
+指定下标 i 的试验落在给定稠密集，且是所有试验的共同上界。先决定 i
+个数字再进入稠密集，因此不要求它向下封闭。`pass_trial` 保证新序列
+也保留子模型内的选择。如果第 n 个投影试验成功，`realize_window`
+对每个后续试验 k 给出区间 [n,k) 上的避开结论，供复合与融合使用。
