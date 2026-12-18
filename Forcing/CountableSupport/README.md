@@ -2068,3 +2068,10 @@ per system. Existence of this input order is a separate step.
 
 [Goldstern–Kellner–Mejía–Shelah](https://arxiv.org/abs/1906.06608) ·
 [Goldstern–Kellner–Shelah](https://arxiv.org/abs/1708.03691)
+
+### Ultrafilter limits in finite-support rows / 有限支撑迭代中的超滤子极限
+
+* `Guardrail.derives_truth` identifies finite simultaneous trials with a forced free ultrafilter containing every activated hit set. `correct` transfers the one-coordinate test back to the row. `derives_maintenance` carries one and the same trial index across successors and limits.
+* `Guardrail.derives_iteration` uses those local tests and finitely supported root assignments to obtain a dense set of exact rows with sequence limits, Fréchet–Knaster for each uncountable regular κ above the number of colors. Use `derives_preservation` for ground eventual-domination witnesses. Choosing the orders and verifying the tests for each factor remain separate obligations. Compare [Goldstern–Kellner–Shelah](https://arxiv.org/abs/1708.03691).
+* `derives_truth` 把有限同时命中与强迫存在满足全部已激活要求的自由超滤子联系起来。`correct` 把单坐标检验传回地模型。`derives_maintenance` 在后继和极限阶段保留同一个试验下标。
+* `derives_iteration` 从局部检验和有限支撑根赋值得到一个同时见证序列极限与 Fréchet–Knaster 性质的稠密集，适用于大于颜色数的所有不可数正则 κ。地模型的最终支配见证由 `derives_preservation` 保持。具体因子的序关系选择和局部检验仍须分别证明。
