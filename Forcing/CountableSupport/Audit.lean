@@ -131,6 +131,7 @@ import PredictionFamily
 import RestrictedRandomLaw
 import RestrictedLaw
 import BookkeepingLaw
+import CichonMaximum
 import Lean
 
 open InfinitaryCombinatorics.CountableSupport
@@ -1452,6 +1453,21 @@ open InfinitaryCombinatorics.CountableSupport
 #print axioms Guardrail.Bookkeeping.recover
 #print axioms Guardrail.Bookkeeping.family
 #print axioms Guardrail.Bookkeeping.derives_law
+
+#print axioms Guardrail.Preliminary.derives_mixture
+#print axioms Guardrail.Preliminary.Frame.short_tail
+#print axioms Guardrail.Preliminary.Frame.bounds
+#print axioms Guardrail.Preliminary.Frame.bands
+#print axioms Guardrail.Preliminary.derives_inputs
+#print axioms Guardrail.Preliminary.derives_construction
+#print axioms DiagramCodes.read_aleph
+#print axioms DiagramCodes.derives_maximum
+#print axioms DiagramCodes.derives_maximumAleph
+#print axioms DiagramCodes.maximum_relative
+#print axioms DiagramCodes.maximumAleph_relative
+#print axioms DiagramCodes.maximum_model
+#print axioms DiagramCodes.maximumAleph_consistent
+#print axioms DiagramCodes.maximum_consistent
 
 set_option maxHeartbeats 0 in
 open Lean Elab Command in

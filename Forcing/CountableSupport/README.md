@@ -5,6 +5,8 @@ The model may have nonstandard natural numbers. The iteration, cofinalities, nam
 
 [入口模块](CountableSupport.lean) 在任意 ZFC 模型中直接使用 YesMetaZFC 的内部力迫。允许模型具有非标准自然数。迭代、共尾数、名称及可数覆盖均在对应模型内部解释。
 
+[Cichoń’s maximum · Cichoń 图的最大分离](CichonMaximum.lean) · [Forcing construction · 力迫构造](MaximumBuild.lean)
+
 ## Classical iterations · 经典力迫迭代
 
 Start with [ClassicalModels](ClassicalModels.lean). Each `derives_iteration` is a ZFC derivation in the membership language. It constructs the history through any internal ordinal γ, including the terminal order at γ. Each `long_extension` constructs a generic extension at the ground’s ω₂ over a countable CH ground. For Miller and Mathias see [LongModels](LongModels.lean) for the stronger value theorems.
@@ -2050,7 +2052,7 @@ per system. Existence of this input order is a separate step.
   `MaximumReduction` proves the reduction in ZFC.
   `DiagramCodes.relative_to_inputs` in `MaximumModel`
   needs consistency of ZFC **with** the preliminary forcing
-  sentence. The construction of that forcing is a separate obligation.
+  sentence. The mixed iteration in `MixedInputs` discharges this premise.
 * `Guardrail.derives_extension` gives total colorings extending all
   small partial assignments. `derives_delta` and `derives_knaster`
   turn the limit property for each coloring into Fréchet–Knaster.
@@ -2062,7 +2064,7 @@ per system. Existence of this input order is a separate step.
 `PreliminaryOrder` 至 `PreliminaryLevels` 将每种关系的锥条件归约为
 两列线性共尾无界见证以及大小至多 β 的族都有界。各参数见 `Input_d`。
 `DiagramCodes.relative_to_inputs` 的前提是 ZFC **加上初步力迫存在句**
-的一致性，仍需构造该力迫。`Guardrail` 从小部分赋值的延拓、带颜色的
+的一致性。`MixedInputs` 已构造该力迫并消去此额外前提。`Guardrail` 从小部分赋值的延拓、带颜色的
 Δ 系统和极限条件推出 Fréchet–Knaster 性，再证明其保持最终支配关系的
 线性共尾无界列。对每个实数名称，截点可在选择泛型之前统一确定。
 
@@ -2140,3 +2142,31 @@ per system. Existence of this input order is a separate step.
 * `Submatrix.pack_in` takes positive decision antichains inside a specified dense set. Every name agrees on all checked members of the small domain, at **every** condition, with a scheduled name already valid in the scheduled prefix. `Bookkeeping.family` and `recover` apply this to arbitrary families in the terminal extension, including the empty family. Only malformed sections can be filled freely.
 * `Guardrail.Bookkeeping.derives_law` 在 μ 正则不可数、μ ≤ α、α^ν = α 且 ω ≤ ν < μ 时取长度 π = α · μ，证明 cf(π) = μ。首 α 步和一列共尾的 μ 步预留给 Cohen 力迫，其余位置在任意晚的阶段处理每个任务。该调度先于各步力迫的选择。
 * `Submatrix.pack_in` 在指定稠密集中选取决定正成员关系的反链。对小定义域的全部检查元素和**每个条件**，任一名字都与某个按时出现且已在该前缀合法的名字一致。`Bookkeeping.family`、`recover` 将此用于终扩张中的任意小族，包括空族。仅不合法的截面允许任意填充。
+
+### Cichoń’s maximum / Cichoń 图的最大分离
+
+[MixedBuild](MixedBuild.lean) → [MixedBands](MixedBands.lean) → [MixedInputs](MixedInputs.lean) → [MaximumBuild](MaximumBuild.lean) → [CichonMaximum](CichonMaximum.lean)
+
+| Size / 大小 | Characteristics in one extension / 同一扩张中的取值 |
+| --- | --- |
+| ℵ₂ | add(𝒩) |
+| ℵ₃ | cov(𝒩) |
+| ℵ₄ | 𝔟 = add(ℳ) |
+| ℵ₅ | non(ℳ) |
+| ℵ₆ | cov(ℳ) |
+| ℵ₇ | 𝔡 = cof(ℳ) |
+| ℵ₈ | non(𝒩) |
+| ℵ₉ | cof(𝒩) |
+| > ℵ₉ | 𝔠 |
+
+* `Guardrail.Preliminary.derives_inputs` supplies the mixed finite-support iteration. The initial and cofinal Cohen stages, four restricted factors and all bookkeeping decisions live in a single history. `Frame.bounds` handles arbitrary small families of the final model. `Frame.bands` pairs those bounds with both lengths of each LCU sequence.
+* `Guardrail.Preliminary.derives_construction` then applies the complete suborder reduction for every `Targets_d`. The eight targets may coincide. They are regular uncountable in the displayed order. The continuum target γ is at least the last one and satisfies γ^ω = γ.
+* `DiagramCodes.derives_maximumAleph` proves **in ZFC** that a ccc forcing forces the displayed table. The ground chooses γ = 2^ℵ₉. `read_aleph` preserves nine Hartogs steps, including the strict gap above ℵ₁. No CH, GCH or large cardinal assumption is used.
+* `DiagramCodes.maximumAleph_relative` transfers syntactic consistency from ZFC via an enumerable Henkin ground. `maximum_model` and `maximumAleph_consistent` instead use the upstream small graph model in the Lean metatheory. The shorter sentence `maximum` forgets the numbered alephs.
+
+* `Guardrail.Preliminary.derives_inputs` 构造混合有限支撑迭代。首段与共尾的 Cohen 阶段、四类限制力迫和记账选择共用同一条历史。`Frame.bounds` 处理终模型中任意满足大小限制的族，`Frame.bands` 再为每个关系同时提供两个长度的线性共尾无界列。
+* `Guardrail.Preliminary.derives_construction` 对每一组 `Targets_d` 应用完备子序归约。表中八个目标可取相等，须按表中顺序非递减且均为不可数正则基数。连续统目标 γ 不小于最后一个目标，满足 γ^ω = γ。
+* `DiagramCodes.derives_maximumAleph` 是**对象 ZFC 中**存在 ccc 力迫迫使整表成立的推导。地模型取 γ = 2^ℵ₉。`read_aleph` 保持九步 Hartogs 数，包括 ℵ₁ 与 add(𝒩) 之间的严格不等式。无需 CH、GCH 或大基数假设。
+* `DiagramCodes.maximumAleph_relative` 通过外部可枚举的 Henkin 地模型，从 ZFC 的语法一致性推出扩充理论的语法一致性。`maximum_model` 与 `maximumAleph_consistent` 在 Lean 元理论中调用上游小图模型。较短的句子 `maximum` 省略了具体的阿列夫下标。
+
+[Goldstern–Kellner–Shelah](https://arxiv.org/abs/1708.03691) · [Brendle–Cardona–Mejía](https://arxiv.org/abs/1809.05004) · [Goldstern–Kellner–Mejía–Shelah](https://arxiv.org/abs/1906.06608)

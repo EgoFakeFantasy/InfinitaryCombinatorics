@@ -340,7 +340,13 @@ for module in SupportBound NamedStep RealTrace Reading CountableSupport CohenChe
     RestrictedStem RestrictedTrim RestrictedDemands RestrictedCentered RestrictedDomination \
     RestrictedCapture RestrictedOffer RestrictedSolution RestrictedGeneric RestrictedLaw \
     BookkeepingBlock BookkeepingLength BookkeepingCofinality BookkeepingNames BookkeepingSchedule \
-    BookkeepingTasks BookkeepingPrefix BookkeepingDecode BookkeepingSections BookkeepingLaw; do
+    BookkeepingTasks BookkeepingPrefix BookkeepingDecode BookkeepingSections BookkeepingLaw \
+    MixedSeed MixedTag MixedInput MixedAction MixedRecipe \
+    MixedContinuation MixedHistory MixedFrame MixedBuild MixedLaw \
+    MixedValue MixedRegular MixedModes MixedEstimates MixedVictory \
+    MixedFactor MixedCohen MixedChoice MixedColumn MixedSections \
+    MixedAnswers MixedSlots MixedBounds MixedTails MixedBands \
+    MixedInputs MaximumAleph MaximumTransport MaximumBuild CichonMaximum; do
   lean -o "$out/$module.olean" "$module.lean"
 done
 lean Audit.lean
