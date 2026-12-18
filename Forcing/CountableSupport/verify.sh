@@ -193,7 +193,10 @@ for module in SupportBound NamedStep RealTrace Reading CountableSupport CohenChe
     MathiasDistributivity MathiasDenseValue \
     Groupwise GroupwiseRoom GroupwisePackets GroupwisePairs GroupwiseGaps \
     GroupwiseCofinality GroupwiseUnion GroupwisePull GroupwiseMeet GroupwiseRegular \
-    GroupwiseLaws; do
+    GroupwiseLaws \
+    RecordTree RecordDigits RecordSteps RecordIntervals RecordPrune \
+    RecordWitness RecordReal RecordTrace RecordValue RecordIteration \
+    RecordModels; do
   lean -o "$out/$module.olean" "$module.lean"
 done
 lean Audit.lean
