@@ -22,10 +22,11 @@ local_alias "ord" => Order pairs ω B S A T b
 
 /-- Silver grafts all tails simultaneously. Initial words of length n
 are unchanged. Every higher digit must occur somewhere in r. -/
-theoremₛ synchronize (hw : M.IsOmega ω) (h : perf p) (g : perf r)
+theoremₛ synchronized_tail (hw : M.IsOmega ω) (h : perf p) (g : perf r)
     (un : Uniform_d pairs ω B p) (ur : Uniform_d pairs ω B r)
     (hs : M.mem s r) (ls : M.IsSequenceOfLength pairs s n) (rp : M.MemberSubset r p) :
-    ∃ q, perf q ∧ Uniform_d pairs ω B q ∧ Keeps_d pairs n p q ∧ Above_d M s q r := by
+    ∃ q, perf q ∧ Uniform_d pairs ω B q ∧ Keeps_d pairs n p q ∧ Above_d M s q r ∧
+      M.MemberSubset r q ∧ ∀ x, M.mem x q → Tail_d M n r x := by
   obtainₛ q,law := ⟪x ∈ p | tail_sat_l(n,r,x)⟫
   have tree := h.2.2.1
   have sub : M.MemberSubset q p := fun x hx => ((law x).mp hx).1
@@ -54,7 +55,7 @@ theoremₛ synchronize (hw : M.IsOmega ω) (h : perf p) (g : perf r)
     rcases (Fseq_end_d.entries_l pairs Z.1 e ly.2.2 i c).mp ic with old | fresh
     · exact ty i c old high'
     exact ⟨u,hu,(Fseq_end_d.entries_l pairs Z.1 last lv.2.2 i c).mpr (.inr fresh)⟩
-  refine ⟨q,perfect,uniform_of_digits Z hw perfect ?_,⟨sub,?_⟩,?_⟩
+  refine ⟨q,perfect,uniform_of_digits Z hw perfect ?_,⟨sub,?_⟩,?_,inc,fun x hx => ((law x).mp hx).2⟩
   · intro t ts allowed
     refine (law t).mpr ⟨from_digits Z hw h un ts ?_,?_⟩
     · intro i a ia
@@ -73,6 +74,14 @@ theoremₛ synchronize (hw : M.IsOmega ω) (h : perf p) (g : perf r)
     obtain_dep ⟨_,_,ft⟩ := (h.2.1 t).mp (tree.1 t (sub t ht))
     exact ⟨s,hs,ft.1.2 i c a (promote st ic) ia ▸ ic⟩
   exact ((law t).mp ht).2 i a ia hi
+
+/-- The projection used for grafting one cone. -/
+theoremₛ synchronize (hw : M.IsOmega ω) (h : perf p) (g : perf r)
+    (un : Uniform_d pairs ω B p) (ur : Uniform_d pairs ω B r)
+    (hs : M.mem s r) (ls : M.IsSequenceOfLength pairs s n) (rp : M.MemberSubset r p) :
+    ∃ q, perf q ∧ Uniform_d pairs ω B q ∧ Keeps_d pairs n p q ∧ Above_d M s q r := by
+  obtain_dep ⟨q,hq,uq,keep,above,_⟩ := synchronized_tail Z hw h g un ur hs ls rp
+  exact ⟨q,hq,uq,keep,above⟩
 
 /-- A common interface for single-cone and synchronized grafts. -/
 theoremₛ graft (hw : M.IsOmega ω) (pos : ord) (hp : M.mem p A) (hr : M.mem r A)

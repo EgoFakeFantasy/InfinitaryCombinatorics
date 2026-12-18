@@ -131,6 +131,38 @@ theorem Tall_d.bound {a} (h : Tall_d pairs ω a)
   obtain_dep ⟨y, _, iy⟩ := fn.2.2 i hi
   exact ((read i y).mp (law i y iy) x xi).symm ▸ all i y iy
 
+/-- Close under a definable choice of witnesses on all earlier rows
+at a point of uncountable cofinality. Applies both in the ground and
+inside an extension, using its own stationary-set theorem. -/
+theorem reflecting_schema (hw : M.IsOmega ω) (hωκ : M.mem ω κ)
+    (reg : M.IsRegularCardinal pairs γ) (regκ : M.IsRegularCardinal pairs κ)
+    (lt : M.mem κ γ) {W} (cw : Oc_club_d γ W) {n} (φ : BinarySchema n) (ρ : Env M n)
+    (P : M.Domain → M.Domain → Prop)
+    (rel : ∀ i j, φ.denote ρ i j ↔ P i j)
+    (next : ∀ α, M.mem α γ → ∃ β, M.mem β γ ∧ P α β) :
+    ∃ a, M.mem a W ∧ M.mem a γ ∧ Tall_d pairs ω a ∧
+      ∀ α, M.mem α a → ∃ β, M.mem β a ∧ P α β := by
+  obtain_dep ⟨g, fn, law⟩ := ZFC.uniformize_formula_l pairs Z φ ρ (X := γ) (Y := γ) (by
+    intro i hi
+    obtain_dep ⟨j, hj, h⟩ := next i hi
+    exact ⟨j, hj, (rel i j).mpr h⟩)
+  have hωγ := reg.1.1.transitive κ lt ω hωκ
+  obtain_dep ⟨C, club, closed⟩ := oc_fn_club_l pairs zf hw hωγ reg (fn0_of_function_l kp fn)
+  let η := (Definable.nilEnv ω).push ω
+  let ψ : UnarySchema 1 := { code := closedₛ tall_m (.bound 1) .newest }
+  obtain_dep ⟨S, spec⟩ := ZF.separation_exists_d zf ψ η γ
+  have hs a : M.mem a S ↔ M.mem a γ ∧ Tall_d pairs ω a :=
+    (spec a).trans (and_congr Iff.rfl (readₛ tall_sat_l pairs Z.1 (η.push a) (.bound 1) .newest))
+  have stat := oc_cof_gt_omega_stationary_l Z hw hωγ reg regκ hωκ lt hs
+  obtain_dep ⟨J, cj, specJ⟩ := oc_inter_club_l pairs zf hw hωγ reg cw club
+  obtain_dep ⟨a, sa, ja⟩ := stat.2 J cj
+  obtain ⟨wa,ca⟩ := (specJ a).mp ja
+  obtain ⟨ha, tall⟩ := (hs a).mp sa
+  refine ⟨a, wa, ha, tall, ?_⟩
+  intro i hi
+  obtain_dep ⟨j, _, ij⟩ := fn.2.2 i (reg.1.1.transitive a ha i hi)
+  exact ⟨j, ((closed a).mp ca).2.2 i j hi ij, (rel i j).mp (law i j ij)⟩
+
 /-- Close under the bound from each smaller row, at a point where
 countable support is bounded. The stationary-set theorem is upstream. -/
 theorem reflecting_cut (hw : M.IsOmega ω) (hωκ : M.mem ω κ)
@@ -145,23 +177,8 @@ theorem reflecting_cut (hw : M.IsOmega ω) (hωκ : M.mem ω κ)
   have rel i j : φ.denote ρ i j ↔ Reflect_d M F K D V A i j :=
     readₛ reflect_sat_l M Z.1 ((ρ.push i).push j) (.bound 6) (.bound 5) (.bound 4)
       (.bound 3) (.bound 2) (.bound 1) .newest
-  obtain_dep ⟨g, fn, law⟩ := ZFC.uniformize_formula_l pairs Z φ ρ (X := γ) (Y := γ) (by
-    intro i hi
-    obtain_dep ⟨j, hj, h⟩ := next i hi
-    exact ⟨j, hj, (rel i j).mpr h⟩)
-  have hωγ := reg.1.1.transitive κ lt ω hωκ
-  obtain_dep ⟨C, club, closed⟩ := oc_fn_club_l pairs zf hw hωγ reg (fn0_of_function_l kp fn)
-  let η := (Definable.nilEnv ω).push ω
-  let ψ : UnarySchema 1 := { code := closedₛ tall_m (.bound 1) .newest }
-  obtain_dep ⟨S, spec⟩ := ZF.separation_exists_d zf ψ η γ
-  have hs a : M.mem a S ↔ M.mem a γ ∧ Tall_d pairs ω a :=
-    (spec a).trans (and_congr Iff.rfl (readₛ tall_sat_l pairs Z.1 (η.push a) (.bound 1) .newest))
-  have stat := oc_cof_gt_omega_stationary_l Z hw hωγ reg regκ hωκ lt hs
-  obtain_dep ⟨a, sa, ca⟩ := stat.2 C club
-  obtain ⟨ha, tall⟩ := (hs a).mp sa
-  refine ⟨a, ha, tall, ?_⟩
-  intro i hi
-  obtain_dep ⟨j, _, ij⟩ := fn.2.2 i (reg.1.1.transitive a ha i hi)
-  exact ⟨j, ((closed a).mp ca).2.2 i j hi ij, (rel i j).mp (law i j ij)⟩
+  obtain_dep ⟨a,_,ok⟩ := reflecting_schema Z hw hωκ reg regκ lt
+    (oc_self_club_l reg.isLimitOrdinal) φ ρ _ rel next
+  exact ⟨a,ok⟩
 
 end InfinitaryCombinatorics.CountableSupport

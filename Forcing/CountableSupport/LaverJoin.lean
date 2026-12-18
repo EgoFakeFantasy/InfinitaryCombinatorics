@@ -66,20 +66,29 @@ theoremₛ descendants (hr : TallTree_d M S r) (vz : M.mem v r) :
   obtain_dep ⟨z,hz,yz,zt⟩ := hr.2 y yr t ht
   exact ⟨z,(law z).mpr ⟨hz,go vy yz⟩,yz,zt⟩
 
-/-- Keep exactly one label for each surviving child. A test tree can
-be moved inside that label without changing the child on its branch. -/
-theoremₛ join (hw : M.IsOmega ω) (pos : order) (m : aux) (hp : M.mem p A)
+variable (I : kpair_convention_l.Interpretation M) in
+set_predicate Piece_d / piece_m (ω A D p u q) in M using I :=
+  ⟪q ∈ A ∧ q ⊆ p ∧ trunk_sat_l(ω,q,u) ∧ q ∈ D⟫
+
+/-- Keep one label per surviving immediate child. Above a suitable
+node of any tall test the new tree and its label agree exactly.
+The label is also a subtree, which matters for iterated refinements. -/
+theoremₛ weave (hw : M.IsOmega ω) (pos : order) (m : aux) (hp : M.mem p A)
     (ht : M.mem t p)
     (many : ∀ n, M.mem n ω → ∃ a, M.mem a ω ∧ M.mem n a ∧
-      ∃ u, M.mem u p ∧ Fseq_end_d pairs ω u t a ∧ Good_d pairs ω S A D u p) :
-    Good_d pairs ω S A D t p := by
-  obtainₛ C,cut := ⟪u ∈ p | (∃ a, fseq_end_sat_l(ω,u,t,a)) ∧ good_sat_l(ω,S,A,D,u,p)⟫ using pairs
-  let ρ := ((((Definable.nilEnv p).push ω).push S).push A).push D |>.push p
-  let φ : BinarySchema 5 := {
-    code := closedₛ pure_m (.bound 6) (.bound 5) (.bound 4) (.bound 3) (.bound 1) (.bound 2) .newest }
-  have read u q : φ.denote ρ u q ↔ Pure_d pairs ω S A D u p q :=
-    readₛ pure_sat_l pairs Z.1 ((ρ.push u).push q) (.bound 6) (.bound 5) (.bound 4)
-      (.bound 3) (.bound 1) (.bound 2) .newest
+      ∃ u, M.mem u p ∧ Fseq_end_d pairs ω u t a ∧ ∃ q, Piece_d pairs ω A D p u q) :
+    ∃ Q, M.mem Q A ∧ M.MemberSubset Q p ∧ Trunk_d pairs ω Q t ∧
+      ∀ r, M.MemberSubset r Q → TallTree_d M S r →
+        ∃ z, M.mem z r ∧ ∃ q, M.mem q D ∧ M.MemberSubset q Q ∧
+          ∀ y, M.mem y Q → M.MemberSubset z y → M.mem y q := by
+  obtainₛ C,cut := ⟪u ∈ p | (∃ a, fseq_end_sat_l(ω,u,t,a)) ∧
+    ∃ q, piece_sat_l(ω,A,D,p,u,q)⟫ using pairs
+  let ρ := ((((Definable.nilEnv p).push ω).push A).push D).push p
+  let φ : BinarySchema 4 := {
+    code := closedₛ piece_m (.bound 5) (.bound 4) (.bound 3) (.bound 2) (.bound 1) .newest }
+  have read u q : φ.denote ρ u q ↔ Piece_d pairs ω A D p u q :=
+    readₛ piece_sat_l pairs Z.1 ((ρ.push u).push q)
+      (.bound 5) (.bound 4) (.bound 3) (.bound 2) (.bound 1) .newest
   obtain_dep ⟨F,fn,choose⟩ := ZFC.uniformize_formula_l pairs Z φ ρ (X := C) (Y := A) (by
     intro u hu
     obtain_dep ⟨q,hq⟩ := ((cut u).mp hu).2.2
@@ -87,7 +96,7 @@ theoremₛ join (hw : M.IsOmega ω) (pos : order) (m : aux) (hp : M.mem p A)
   obtain_dep ⟨Y,ran⟩ := ZF.exists_range_of_setFunction zf pairs fn.1 fn.2.1
   obtain_dep ⟨Q,un⟩ := KP.exists_union kp Y
   have info u q (e : Entry_d M u q F) :
-      (∃ a, Fseq_end_d pairs ω u t a) ∧ Pure_d pairs ω S A D u p q :=
+      (∃ a, Fseq_end_d pairs ω u t a) ∧ Piece_d pairs ω A D p u q :=
     ⟨((cut u).mp (fn.input_mem_of_pairMember e)).2.1,(read u q).mp (choose u q e)⟩
   have put {u q x} (e : Entry_d M u q F) (hx : M.mem x q) : M.mem x Q :=
     (un x).mpr ⟨q,(ran q).mpr ⟨u,e⟩,hx⟩
@@ -136,7 +145,7 @@ theoremₛ join (hw : M.IsOmega ω) (pos : order) (m : aux) (hp : M.mem p A)
   obtain_dep ⟨x,hx⟩ := grow.1
   obtain_dep ⟨z,hz,_,zt⟩ := grow.2 x hx t (tree.1 t ht)
   obtain_dep ⟨u,q,e,zq⟩ := find z (rq z hz)
-  obtain_dep ⟨⟨a,ext⟩,_,_,stem,bar⟩ := info u q e
+  obtain_dep ⟨⟨a,ext⟩,_,_,stem,qd⟩ := info u q e
   have uz := child Z hw m (down.1 z (rq z hz)) ext zt (stem.2.1 z zq)
   have inside y (hy : M.mem y Q) (zy : M.MemberSubset z y) : M.mem y q := by
     obtain_dep ⟨v,l,g,yl⟩ := find y hy
@@ -147,6 +156,23 @@ theoremₛ join (hw : M.IsOmega ω) (pos : order) (m : aux) (hp : M.mem p A)
     have uv := fseq_end_rebuild_l pairs Z.1 ext ev
     subst v
     exact (fn.1.2 u l q g e) ▸ yl
+  exact ⟨z,hz,q,qd,fun x hx => put e hx,inside⟩
+
+/-- Join pure barriers over arbitrarily large immediate successors. -/
+theoremₛ join (hw : M.IsOmega ω) (pos : order) (m : aux) (hp : M.mem p A)
+    (ht : M.mem t p)
+    (many : ∀ n, M.mem n ω → ∃ a, M.mem a ω ∧ M.mem n a ∧
+      ∃ u, M.mem u p ∧ Fseq_end_d pairs ω u t a ∧ Good_d pairs ω S A D u p) :
+    Good_d pairs ω S A D t p := by
+  obtainₛ H,lawH := ⟪q ∈ A | barrier_sat_l(S,A,D,q)⟫
+  obtain_dep ⟨Q,hQ,sub,trunk,hit⟩ := weave Z hw pos m hp ht (D := H) (by
+    intro n hn
+    obtain_dep ⟨a,ha,na,u,hu,ext,q,hq,qp,stem,bar⟩ := many n hn
+    exact ⟨a,ha,na,u,hu,ext,q,hq,qp,stem,(lawH q).mpr ⟨hq,bar⟩⟩)
+  refine ⟨Q,hQ,sub,trunk,?_⟩
+  intro r rq grow
+  obtain_dep ⟨z,hz,q,qd,_,inside⟩ := hit r rq grow
+  have bar := ((lawH q).mp qd).2
   obtain_dep ⟨L,tl,law⟩ := descendants Z grow hz
   obtain_dep ⟨v,hv,d,hd,dd,hit⟩ := bar L (fun y hy =>
     inside y (rq y ((law y).mp hy).1) ((law y).mp hy).2) tl

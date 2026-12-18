@@ -29,15 +29,18 @@ set_predicate Step_d / step_m (ω S A T B R o J i L K) in M using I :=
   ⟪Miller.advance_sat_l(ω,B,R,o,i,L,K) ∧
     ∀ v Q, entry_sat_l(v,Q,K) → direct_sat_l(ω,S,A,T,J,i,L,v,Q)⟫
 
-/-- The choice pool only contains immediate children. Both the chosen
-tree and its barrier belong to the ground, with the tree in N. -/
-theoremₛ step (hw : M.IsOmega ω) (pos : order) (m : aux) (ready : Ready pairs ω S A T N)
-    (inj : M.IsSetInjectionFromTo pairs J N ω) (empty : ∀ x, ¬ M.mem x o)
+/-- Select immediate children and their pure refinements for a
+definable label test. Different fusions may impose different tests. -/
+theoremₛ step_by (hw : M.IsOmega ω) (pos : order) (m : aux)
+    (empty : ∀ x, ¬ M.mem x o)
     {W} (prod : M.IsCartesianProduct pairs W S A) (i : M.Domain)
-    (sub : M.MemberSubset L W) (front : Front_d pairs ω B N L) :
-    ∃ K, M.MemberSubset K W ∧ Front_d pairs ω B N K ∧ Step_d pairs ω S A T B R o J i L K := by
-  obtainₛ Y,cut := ⟪y ∈ W | ∃ v Q, kpair_sat_l(y,v,Q) ∧
-    direct_sat_l(ω,S,A,T,J,i,L,v,Q)⟫ using pairs
+    (sub : M.MemberSubset L W) (front : Front_d pairs ω B N L)
+    {Y} (ok : M.Domain → Prop) (cut : ∀ y, M.mem y Y ↔ M.mem y W ∧
+      ∃ v Q, KPair_d M y v Q ∧ BranchAt_d pairs ω L v ∧ ok Q)
+    (make : ∀ p, M.mem p A → M.mem p N → ∀ v, M.mem v p → Split_d pairs ω p v →
+      ∃ q, M.mem q A ∧ M.mem q N ∧ M.MemberSubset q p ∧ Trunk_d pairs ω q v ∧ ok q) :
+    ∃ K, M.MemberSubset K W ∧ Front_d pairs ω B N K ∧ Advance_d pairs ω B R o i L K ∧
+      ∀ v Q, Entry_d M v Q K → BranchAt_d pairs ω L v ∧ ok Q := by
   have many t p (tp : Entry_d M t p L) n (hn : M.mem n ω) :
       ∃ a, M.mem a ω ∧ M.mem n a ∧ ∃ v, M.mem v p ∧ Fseq_end_d pairs ω v t a ∧
         Viable_d pairs ω B R N o i L Y v := by
@@ -49,7 +52,7 @@ theoremₛ step (hw : M.IsOmega ω) (pos : order) (m : aux) (ready : Ready pairs
     obtain_dep ⟨a,ha,na,v,hv,ext⟩ := split n hn
     have vs := (trees Z pos hp).2.1.1 v hv
     have sv := fork Z hw pos m hp split v hv (Fseq_end_d.subset_l pairs ext)
-    obtain_dep ⟨q,hq,qn,qp,stem,hit⟩ := next_tree Z hw pos m ready inj hp pn hv sv i
+    obtain_dep ⟨q,hq,qn,qp,stem,hit⟩ := make p hp pn v hv sv
     obtain_dep ⟨y,code⟩ := (pairs).total v q
     have wy := (prod y).mpr ⟨v,vs,q,hq,code⟩
     refine ⟨a,ha,na,v,hv,ext,y,(cut y).mpr ⟨wy,v,q,code,⟨t,p,a,tp,hv,ext⟩,hit⟩,
@@ -64,6 +67,19 @@ theoremₛ step (hw : M.IsOmega ω) (pos : order) (m : aux) (ready : Ready pairs
   obtain_dep ⟨_,u,P,eq,d⟩ := (cut y).mp (ky y hy)
   obtain ⟨rfl,rfl⟩ := kpair_injective_l M eq pair
   exact d
+
+/-- The choice pool only contains immediate children. Both the chosen
+tree and its barrier belong to the ground, with the tree in N. -/
+theoremₛ step (hw : M.IsOmega ω) (pos : order) (m : aux) (ready : Ready pairs ω S A T N)
+    (inj : M.IsSetInjectionFromTo pairs J N ω) (empty : ∀ x, ¬ M.mem x o)
+    {W} (prod : M.IsCartesianProduct pairs W S A) (i : M.Domain)
+    (sub : M.MemberSubset L W) (front : Front_d pairs ω B N L) :
+    ∃ K, M.MemberSubset K W ∧ Front_d pairs ω B N K ∧ Step_d pairs ω S A T B R o J i L K := by
+  obtainₛ Y,cut := ⟪y ∈ W | ∃ v Q, kpair_sat_l(y,v,Q) ∧
+    direct_sat_l(ω,S,A,T,J,i,L,v,Q)⟫ using pairs
+  exact step_by Z hw pos m empty prod i sub front
+    (fun Q => ∀ D, Task_d M A T J i D → Barrier_d M S A D Q) cut
+    (fun _ hp pn _ hv sv => next_tree Z hw pos m ready inj hp pn hv sv i)
 
 theoremₛ run (hw : M.IsOmega ω) (pos : order) (m : aux) (ready : Ready pairs ω S A T N)
     (inj : M.IsSetInjectionFromTo pairs J N ω) (hp : M.mem p A) (pn : M.mem p N) :

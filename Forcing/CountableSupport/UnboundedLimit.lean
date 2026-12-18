@@ -76,26 +76,24 @@ theorem unbounded_prefix (sys : Row_system_d pairs δ F K b) (ord : M.IsOrdinal 
 /-- No first bound at an internally uncountable-cofinality limit.
 Read a proposed bound as a subset of the checked cartesian square and
 move its name to a good row above the reading stage. -/
-theorem unbounded_limit {n} {φ : BinarySchema (n+4)} {ρ : Env M n} {cf}
-    (hw : M.IsOmega ω) (rule : Row_rule_d pairs true ω φ ρ) (pr : Row_pr_rule_d pairs φ ρ)
-    (it : Row_iteration_d pairs true ω b φ ρ δ F K)
-    (hc : M.IsCofinality pairs cf β) (large : M.mem ω cf)
+theorem unbounded_limit_for (hw : M.IsOmega ω) (sys : Row_system_d pairs δ F K b)
+    (support : Row_system_supp_d pairs true ω F) (proper : Proper_d pairs ω D V D)
+    (lim : BoundedLimit Z ω β)
     (hd : Entry_d M β D F) (hv : Entry_d M β V K) (gen : Generic_d M D V D U)
     (family : ∀ f, M.mem f X → M.IsSetFunctionFromTo pairs f ω ω) :
     UnboundedAt Z ω X b D V U ↔ ∀ α, M.mem α β →
       ∃ a B R, M.mem a β ∧ M.MemberSubset α a ∧ Entry_d M a B F ∧ Entry_d M a R K ∧
         UnboundedAt Z ω X b B R (fun p => M.mem p B ∧ U p) := by
-  obtain_dep ⟨_, seq⟩ := hc.hasCofinalSequence
-  have ord := seq.isLimitOrdinal.1
+  have ord := lim.1.1
   constructor
   · intro final α ha
-    obtain_dep ⟨B, R, hb, hr⟩ := prefix_rows Z it.1 hd ha
-    exact ⟨α, B, R, ha, fun _ h => h, hb, hr, unbounded_prefix Z it.1 ord hd hv gen ha hb hr final⟩
+    obtain_dep ⟨B, R, hb, hr⟩ := prefix_rows Z sys hd ha
+    exact ⟨α, B, R, ha, fun _ h => h, hb, hr, unbounded_prefix Z sys ord hd hv gen ha hb hr final⟩
   intro cofinal
   obtain_dep ⟨W, prod⟩ := ZF.exists_cartesianProduct zf pairs ω ω
   have small : M.CardinalLessOrEqual pairs ω ω := ZF.exists_inclusionInjection zf pairs (fun _ h => h)
   have count := ZF.countable_product_l pairs zf hw small small prod
-  obtain_dep ⟨ez, e, chk, full, inj, _, read⟩ := read_subsets Z hw count rule pr it hc large hd hv gen
+  obtain_dep ⟨ez, e, chk, full, inj, _, read⟩ := read_with_cover Z hw count sys support proper lim hd hv gen
   refine ⟨ez, e, chk, ?_, fun g hg => ?_⟩
   · intro x hx
     obtain ⟨f, hf, rfl⟩ := (full X x).mp hx
@@ -104,11 +102,11 @@ theorem unbounded_limit {n} {φ : BinarySchema (n+4)} {ρ : Env M n} {cf}
     e inj full prod
   obtain_dep ⟨α, C, L, r, ha, hc, hl, _, nr, val⟩ := read g (graph_sub ez square hg)
   obtain_dep ⟨a, B, R, lt, le, hb, hr, good⟩ := cofinal α ha
-  have name := row_name_l (it.1.links α a C L B R hc hl hb hr le) nr
-  have st := it.1.stages a B R hb hr
-  have link := it.1.links a β B R D V hb hr hd hv (ord.transitive.memberSubset lt)
-  obtain_dep ⟨j, h⟩ := prefix_model Z st.order (it.1.stages β D V hd hv).order link gen
-  obtain_dep ⟨i, ci, comm⟩ := prefix_checks Z h it.1 hb hr e chk
+  have name := row_name_l (sys.links α a C L B R hc hl hb hr le) nr
+  have st := sys.stages a B R hb hr
+  have link := sys.links a β B R D V hb hr hd hv (ord.transitive.memberSubset lt)
+  obtain_dep ⟨j, h⟩ := prefix_model Z st.order (sys.stages β D V hd hv).order link gen
+  obtain_dep ⟨i, ci, comm⟩ := prefix_checks Z h sys hb hr e chk
   obtain_dep ⟨y, vy⟩ := name_value_l (R := R) (z := B) (U := fun p => M.mem p B ∧ U p) name
   have same := qval_unique_l (h.names y r vy) val
   rw [← same, ← comm ω] at hg
@@ -118,5 +116,17 @@ theorem unbounded_limit {n} {φ : BinarySchema (n+4)} {ρ : Env M n} {cf}
   rw [← same, ← comm ω, ← comm X]
   exact ⟨j f, (image_member_l j h.injective h.full).mpr hf,
     fun le => no ((leStar_iff h.zfc ez j h.injective h.full (ub.1 f hf) fn).mp le)⟩
+
+theorem unbounded_limit {n} {φ : BinarySchema (n+4)} {ρ : Env M n} {cf}
+    (hw : M.IsOmega ω) (rule : Row_rule_d pairs true ω φ ρ) (pr : Row_pr_rule_d pairs φ ρ)
+    (it : Row_iteration_d pairs true ω b φ ρ δ F K)
+    (hc : M.IsCofinality pairs cf β) (large : M.mem ω cf)
+    (hd : Entry_d M β D F) (hv : Entry_d M β V K) (gen : Generic_d M D V D U)
+    (family : ∀ f, M.mem f X → M.IsSetFunctionFromTo pairs f ω ω) :
+    UnboundedAt Z ω X b D V U ↔ ∀ α, M.mem α β →
+      ∃ a B R, M.mem a β ∧ M.MemberSubset α a ∧ Entry_d M a B F ∧ Entry_d M a R K ∧
+        UnboundedAt Z ω X b B R (fun p => M.mem p B ∧ U p) :=
+  unbounded_limit_for Z hw it.1 it.2.1 (row_iteration_proper_l Z hw rule pr it β D V hd hv)
+    (bounded_limit_of_large Z hc large) hd hv gen family
 
 end InfinitaryCombinatorics.CountableSupport

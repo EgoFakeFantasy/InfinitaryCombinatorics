@@ -139,6 +139,13 @@ end
 
 example : ℵ₁ ≤ Invariants.pseudoIntersectionNumber ∧ Invariants.pseudoIntersectionNumber ≤
     R0.splittingNumber := Invariants.pseudo_bounds
+example : Invariants.towerNumber ≤ Invariants.pseudoIntersectionNumber :=
+  Invariants.towerNumber_le_pseudoIntersectionNumber
+example : Invariants.pseudoIntersectionNumber = Invariants.towerNumber :=
+  Invariants.pseudoIntersectionNumber_eq_towerNumber
+example : Invariants.pseudoIntersectionNumber.IsRegular := by
+  rw [Invariants.pseudoIntersectionNumber_eq_towerNumber]
+  exact Invariants.tower_regular
 example : ℵ₁ ≤ Invariants.boundingNumber ∧ Invariants.boundingNumber ≤
     MADTheory.almostDisjointnessNumber ∧ MADTheory.almostDisjointnessNumber ≤ 𝔠 :=
   Invariants.almostDisjointness_bounds

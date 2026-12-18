@@ -171,6 +171,7 @@ import InfinitaryCombinatorics.Filters.Borel
 import InfinitaryCombinatorics.Filters.TukeyProduct
 import InfinitaryCombinatorics.Filters.UltrafilterNumber
 import InfinitaryCombinatorics.Invariants.PseudoIntersection
+import InfinitaryCombinatorics.Invariants.PseudoTower
 import InfinitaryCombinatorics.Invariants.Groupwise
 import InfinitaryCombinatorics.Invariants.Generalized
 import InfinitaryCombinatorics.Invariants.Independence
