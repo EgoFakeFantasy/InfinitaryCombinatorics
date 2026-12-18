@@ -189,7 +189,11 @@ roots = ["SupportBound", "NamedStep", "RealTrace", "Reading", "CountableSupport"
   "RandomReadSeed", "RandomZero",
   "RandomColumn", "RandomApproximations", "RandomLive", "RandomSelection", "RandomPlan",
   "RandomWindow", "RandomRealizations", "RandomShift", "RandomReindex", "RandomTransport",
-  "RandomShiftSeed", "RandomTrialImage"]
+  "RandomShiftSeed", "RandomTrialImage",
+  "RandomList", "RandomInput", "RandomEligible", "RandomSuccess", "RandomReindexName",
+  "RandomProjectionName", "RandomMatching", "RandomRelay", "RandomTrialTrace", "RandomCarry",
+  "RandomContinuation", "RandomJoin", "RandomUniform", "RandomRelayLift", "RandomAdvance",
+  "RandomComposition", "RandomStrict", "RandomInduction"]
 
 [[require]]
 name = "YesMetaZFC"

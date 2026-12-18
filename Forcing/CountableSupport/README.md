@@ -1669,3 +1669,22 @@ still earlier prefix extension.
 个数字再进入稠密集，因此不要求它向下封闭。`pass_trial` 保证新序列
 也保留子模型内的选择。如果第 n 个投影试验成功，`realize_window`
 对每个后续试验 k 给出区间 [n,k) 上的避开结论，供复合与融合使用。
+
+### Random points over intervals / 区间上的随机点
+
+`RandomIteration.Interval` starts with an exact prefix master and
+a name for an element of the quotient. Its other input is a trial
+sequence in the lifted hull. `advance` projects it and obtains a
+name for a continuation. In the final extension `uniform_tail`
+turns successes at every finite cutoff into one successful index
+for the entire old window and a missed column for the new test.
+The index need not have been fixed before forcing. `combine`
+composes two strict intervals. `stages` is internal ordinal
+induction with the adjacent and limit cases as separate premises.
+
+`RandomIteration.Interval` 从前缀主条件、商力迫元素的名称和提升子模型
+内的试验序列出发，要求精确保留前缀。`advance` 投影试验并选取后续
+序列的名称。`uniform_tail` 在最终扩张中将各个有限截段的成功合成为
+原序列的一个全程见证，同时给新增检验留出一列。见证下标可以依赖泛型。
+`combine` 合成两个严格区间。`stages` 在模型内部作序数归纳，分别接收
+相邻步和极限步。
