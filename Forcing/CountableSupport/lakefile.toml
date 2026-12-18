@@ -126,7 +126,8 @@ roots = ["SupportBound", "NamedStep", "RealTrace", "Reading", "CountableSupport"
   "SlalomAvoid", "SlalomDifference", "SlalomNoCohen", "CategorySmallCover",
   "MathiasRefinement", "MathiasStage", "MathiasAdvance", "MathiasFusion", "MathiasCompatibility",
   "MathiasChildren", "MathiasRejection", "MathiasDecision", "MathiasBlocks", "MathiasCapture",
-  "MathiasProperty"]
+  "MathiasProperty",
+  "MatchCodes", "MatchTails", "MatchPseudo", "PseudoCategory"]
 
 [[require]]
 name = "YesMetaZFC"

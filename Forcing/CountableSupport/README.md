@@ -1122,3 +1122,21 @@ factor uses all infinite reservoirs in the current intermediate model.
 对角选择，利用新茎最小的新增点证明父茎也可接受。因此拒绝可逐层保持，融合给出对
 任意内部开集的纯决定。第二次融合用同一机制读取有限块，第 j 轮候选数至多为
 2^j。按任意给定的正发散宽度安排各块，最后由一般迭代保持定理得到对象 ZFC 推导。
+
+### Pseudointersections and category / 伪交与范畴
+
+`BaireCategory.Pseudo.derives_laws` proves 𝔭 ≤ add(ℳ) ≤ cov(ℳ)
+with the first and last comparisons to 𝔭 explicit. For each f and
+threshold k, use indices of words whose first digit m is greater than
+k and which match f somewhere after m. Finite lists are handled by
+extension, with cofinally many indices per word. A pseudointersection
+now supplies one word for each dense row. Its first digit makes splicing
+safe. `common_match` gives the resulting single real agreeing cofinally
+with every member of the family. The category characterization by
+eventual difference and the additivity identity finish the proof.
+
+每个函数 f 和门槛 k 对应一组有限词的编号。要求首位 m 大于 k，且在 m 之后
+与 f 至少有一点相同。逐次延长有限词可满足任意有限组要求，从而得到强有限交性。
+在伪交中选取首位超过当前前缀长度的词，拼接时所有匹配点都能保留。由 Baire 定理
+得到同时与全族无穷多次相等的函数。结合最终不同刻画和可加性恒等式得到
+𝔭 ≤ add(ℳ) 及 𝔭 ≤ cov(ℳ)。
