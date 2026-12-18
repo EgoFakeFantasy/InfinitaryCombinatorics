@@ -39,36 +39,13 @@ theoremₛ serial (enum : Nat → M.Domain) (onto : Function.Surjective enum)
     (extra : State_d M ω B₀ R₀ b D V H W N h p y₀)
     (seq : M.IsSetFunctionFromTo pairs E ω L)
     (tasks : ∀ k Y, Entry_d M k Y E → ∀ r, M.mem r Y ↔ M.mem r D ∧ Initial_d M V H p h k r) :
-    Serial Z ω b F K γ D V E := by
-  have weak : M.IsCofinalNondecreasingOrdinalSequence pairs Q ω γ :=
-    ⟨cof.1, ⟨cof.isIncreasing.1,fun i hi j hj ij u v iu jv =>
-      .inr (cof.isIncreasing.2 i hi j hj ij u v iu jv)⟩,cof.2.2⟩
-  have fn := weak.isSetFunctionFromTo
-  have idx i α (edge : Entry_d M i α Q) : M.mem α N :=
-    hull_lookup Z hull fn.1 qn (hull_nat Z hull wn i (fn.input_mem_of_pairMember edge)) edge
-  refine ⟨Q,N,weak,5,parameters ω W H h p,invariant,Thread_d pairs F K b D V N Q ω W H h p,
-    invariant_law Z F K b D V N Q E ω W H h p,?_,⟨y₀,a,B₀,R₀,ba,hb₀,hr₀,state,extra⟩,?_⟩
-  · rintro i y ⟨α,B,R,ia,hb,hr,st,_⟩
-    exact ⟨α,B,R,ia,hb,hr,st⟩
-  rintro i j y hi ij ⟨α,B,R,ia,hb,hr,st,guard⟩
-  obtain_dep ⟨l,il,hl⟩ := hull.1.1.2 i hi
-  have hj : M.mem j ω := il.eq Z.1 ij ▸ hl
-  obtain_dep ⟨β,bg,jb⟩ := fn.2.2 j hj
-  obtain_dep ⟨C,S,hc,hs⟩ := prefix_rows Z sys hd bg
-  obtain_dep ⟨Y,_,iy⟩ := seq.2.2 i hi
-  have ag := fn.output_mem_of_pairMember ia
-  have ab := (cof.1.1.mem bg).transitive.memberSubset
-    (cof.isIncreasing.2 i hi j hj ij.predecessor_mem α β ia jb)
-  have ai := idx i α ia
-  have bj := idx j β jb
-  have first := sys.links α β B R C S hb hr hc hs ab
-  have last := sys.links β γ C S D V hc hs hd hv (cof.1.1.transitive.memberSubset bg)
-  obtain_dep ⟨z,next,guard',move⟩ := advance Z enum onto hull bj ab
-    (sys.stages α B R hb hr) (sys.stages β C S hc hs) (sys.stages γ D V hd hv).order first last hp
-    (pil β bj α B R C S ai ab hb hr hc hs) (tasks i Y iy)
-    (fun m ms G gen gm q qn active ok =>
-      moves α B R β C S ag ai bg bj hb hr hc hs m ms G gen gm q qn active ok i hi) st guard
-  exact ⟨z,⟨β,C,S,jb,hc,hs,next,guard'⟩,j,α,B,R,β,C,S,Y,ij,ia,jb,hb,hr,hc,hs,iy,move⟩
+    Serial Z ω b F K γ D V E :=
+  Guided.serial Z (fun B => Guard_d M ω B D V H W N h) enum onto sys hd hv hull pil cof qn wn
+    ba hb₀ hr₀ hp (fun k r => Hit_d M H k r h) (by
+      intro C E
+      obtainₛ Y,cut := ⟪r ∈ E | guard_sat_l(ω,C,D,V,H,W,N,h,r)⟫
+      exact ⟨Y,cut⟩) moves state extra seq tasks
+    (parameters ω W H h p) invariant (invariant_law Z F K b D V N Q E ω W H h p)
 
 /-- The countable-cofinality case. A single condition controls every
 coordinate of an arbitrary table by one old function. -/

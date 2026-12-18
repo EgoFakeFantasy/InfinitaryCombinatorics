@@ -76,6 +76,7 @@ import CategoryEquality
 import CategorySimultaneous
 import CategoryUniformity
 import SlalomPrefix
+import SlalomSentence
 import Lean
 
 open InfinitaryCombinatorics.CountableSupport
@@ -917,6 +918,21 @@ open InfinitaryCombinatorics.CountableSupport
 #print axioms Narrow.compose
 #print axioms Narrow.successor_row
 #print axioms Narrow.bounded_limit
+
+#print axioms CheckedLaw.derives_transfer
+#print axioms CheckedLaw.preserves_transfer
+#print axioms RowQuotient.Guided.serial
+#print axioms Bounding.choose_answers
+#print axioms Bounding.slot_sequence
+#print axioms Bounding.countable_limit
+#print axioms Narrow.captured_of_tables
+#print axioms Narrow.envelope
+#print axioms Narrow.hull_envelope
+#print axioms Narrow.countable_limit
+#print axioms Narrow.iteration
+#print axioms Narrow.derives
+#print axioms Narrow.preserves
+#print axioms Narrow.step_of_tables
 
 set_option maxHeartbeats 0 in
 open Lean Elab Command in

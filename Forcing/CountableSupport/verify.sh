@@ -113,7 +113,7 @@ for module in SupportBound NamedStep RealTrace Reading CountableSupport CohenChe
     PointwiseBounds BoundTable BoundReading FiniteCapture BoundFactor \
     BoundPrefix \
     BoundPrediction BoundQuotient BoundLive BoundOptions BoundAbsoluteness \
-    BoundSelectors BoundHull BoundDiagonal BoundPreparation BoundState \
+    BoundSelectors BoundHull BoundDiagonal BoundPreparation GuidedRequests BoundState \
     BoundSerial BoundIteration BoundSentence \
     BinaryReal FreshRows BinaryValues BinaryTerminal \
     FiniteCharacter ChainResult HechlerContinuum \
@@ -159,7 +159,10 @@ for module in SupportBound NamedStep RealTrace Reading CountableSupport CohenChe
     TraceMeeting CategoryOffers CategoryTrace CategoryWitness CategoryReading \
     CategoryPreservation CategoryMiller CategoryUniformity \
     SlalomBudget SlalomTests SlalomPacking SlalomDiagonal SlalomCodes \
-    SlalomDecode SlalomImage SlalomAbsorption SlalomCompose SlalomPrefix; do
+    SlalomDecode SlalomImage SlalomAbsorption SlalomCompose SlalomPrefix \
+    SlalomTable SlalomReading SlalomQuotient SlalomLive SlalomOptions \
+    SlalomAbsolute SlalomSelectors SlalomEnvelope SlalomHull SlalomHullBound \
+    SlalomPreparation SlalomLimit SlalomIteration SlalomSentence; do
   lean -o "$out/$module.olean" "$module.lean"
 done
 lean Audit.lean

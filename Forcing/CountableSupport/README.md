@@ -996,3 +996,32 @@ theorem at limits of uncountable cofinality. Neither case assumes CH.
 YesMetaZFC 的有限序列定理只拉回单行。整串编码可能是新的实数，需要
 前缀的保持性。`compose` 给出两步合成，`SlalomPrefix` 把它用于实际后继
 同构，并处理不可数共尾极限的名称读取。两种情形都不需要 CH。
+
+### Countable support and the Laver property / 可数支撑与 Laver 性质
+
+`Narrow.derives` gives the object sentence `Narrow.forced θ` from
+properness and the single-step Laver property of θ in intermediate
+models. It covers every stage of every internal ordinal length, with no
+CH hypothesis. `Narrow.preserves` consumes a derivation in an arbitrary
+universe. `CheckedLaw.between` allows the ground test and its required
+interpretation in the extension to be different formulas.
+
+At countable cofinality, follow `SlalomQuotient` → `SlalomOptions` →
+`SlalomEnvelope` → `SlalomHull` → `SlalomLimit`. Choose the next
+predictor only after the diagonal window is wide enough for its index.
+Three successive square bounds pay for this diagonal, for bringing it
+back to the ground, and for the final diagonal over a countable hull.
+`GuidedRequests` shares the proper iteration argument with ordinary
+bounding. For background see [Goldstern, Tools for your forcing
+construction kit, §6](https://dmg.tuwien.ac.at/goldstern/www/papers/tools.pdf).
+
+`Narrow.derives` 从 proper 性和中间模型内的单步 Laver 性质推出对象句子
+`Narrow.forced θ`，覆盖任意内部序数长度的每一行，无须 CH。
+`Narrow.preserves` 在任意宇宙中使用该推导。`CheckedLaw.between`
+允许地模型的检验条件与扩张里要满足的性质使用不同公式。
+
+可数共尾极限的阅读顺序为 `SlalomQuotient` → `SlalomOptions` →
+`SlalomEnvelope` → `SlalomHull` → `SlalomLimit`。每个索引都先等对角窗口
+足够宽，再选择切换位置。三次平方估计分别用于商中的对角化、拉回地模型和
+对可数初等子模型中的选择作最后一次对角化。`GuidedRequests` 与普通有界性
+共用 proper 迭代证明。背景可参阅上面链接的 Goldstern 第六节。

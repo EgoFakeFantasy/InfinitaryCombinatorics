@@ -31,12 +31,13 @@ set_predicate Slot_d / slot_m (J W g i f) in M :=
 def EventuallyBounds (M : Structure.{u}) (ω W N h : M.Domain) : Prop :=
   ∀ f, M.mem f W → M.mem f N → Strict_d M ω f h
 
-/-- Reserve slot zero for the first predictor. A single diagonal now
-works pointwise for that predictor and eventually for every possible
-envelope in the countable hull. -/
-theoremₛ hull_bound (hw : M.IsOmega ω) (space : M.IsFunctionSpace pairs W ω ω)
-    (count : M.CardinalLessOrEqual pairs N ω) (hg : M.mem g W) :
-    ∃ h, M.mem h W ∧ Lt_d M g h ∧ EventuallyBounds M ω W N h := by
+/-- A sequence in an arbitrary space W, beginning with g and including
+every element of the countable hull which belongs to W. -/
+theoremₛ slot_sequence (hw : M.IsOmega ω) (count : M.CardinalLessOrEqual pairs N ω)
+    (hg : M.mem g W) :
+    ∃ F, M.IsSetFunctionFromTo pairs F ω W ∧
+      (∀ o, M.mem o ω → (∀ i, ¬ M.mem i o) → Entry_d M o g F) ∧
+      ∀ f, M.mem f W → M.mem f N → ∃ k, M.mem k ω ∧ Entry_d M k f F := by
   obtain_dep ⟨J,inj⟩ := count
   let η := (((Definable.nilEnv J).push J).push W).push g
   let φ : BinarySchema 3 := {
@@ -54,16 +55,34 @@ theoremₛ hull_bound (hw : M.IsOmega ω) (space : M.IsFunctionSpace pairs W ω 
       subst k
       exact inj.2 v u j vj uk ▸ fun _ => Iff.rfl
     exact ⟨g,hg,(read i g).mpr ⟨fun _ _ => Iff.rfl,fun j ij v hv vj => (used ⟨j,v,ij,hv,vj⟩).elim⟩⟩)
-  obtain_dep ⟨h,hh,window⟩ := diagonal Z hw (full Z hw space) fn
-    (fun _ f jf => (space f).mp (fn.output_mem_of_pairMember jf))
   have get i (hi : M.mem i ω) : ∃ f, Entry_d M i f F ∧ Slot_d M J W g i f := by
     obtain_dep ⟨f,_,e⟩ := fn.2.2 i hi
     exact ⟨f,e,(read i f).mp (pick i f e)⟩
+  refine ⟨F,fn,?_,?_⟩
+  · intro o ho empty
+    obtain_dep ⟨v,ov,law⟩ := get o ho
+    exact Z.1.eq_of_same_members v g (law.1 empty) ▸ ov
+  intro f hf fn'
+  obtain_dep ⟨j,hj,fj⟩ := inj.1.2.2 f fn'
+  obtain_dep ⟨k,kj,hk⟩ := hw.1.2 j hj
+  obtain_dep ⟨v,kv,law⟩ := get k hk
+  have eq := Z.1.eq_of_same_members v f (law.2 j kj f hf fj)
+  subst v
+  exact ⟨k,hk,kv⟩
+
+/-- Reserve slot zero for the first predictor. A single diagonal now
+works pointwise for that predictor and eventually for every possible
+envelope in the countable hull. -/
+theoremₛ hull_bound (hw : M.IsOmega ω) (space : M.IsFunctionSpace pairs W ω ω)
+    (count : M.CardinalLessOrEqual pairs N ω) (hg : M.mem g W) :
+    ∃ h, M.mem h W ∧ Lt_d M g h ∧ EventuallyBounds M ω W N h := by
+  obtain_dep ⟨F,fn,first,each⟩ := slot_sequence Z hw count hg
+  have ord := hw.isOrdinal kp
+  obtain_dep ⟨h,hh,window⟩ := diagonal Z hw (full Z hw space) fn
+    (fun _ f jf => (space f).mp (fn.output_mem_of_pairMember jf))
   refine ⟨h,hh,?_,?_⟩
   · obtain_dep ⟨o,empty,ho⟩ := hw.1.1
-    obtain_dep ⟨v,ov,law⟩ := get o ho
-    have eq := Z.1.eq_of_same_members v g (law.1 empty)
-    subst v
+    have ov := first o ho empty
     intro i x y ix iy
     refine window i y iy o g x ?_ ov ix
     rcases ord.wellOrder.linear.compare o ho i ((space g).mp hg |>.input_mem_of_pairMember ix) with e | oi | io
@@ -71,11 +90,7 @@ theoremₛ hull_bound (hw : M.IsOmega ω) (space : M.IsFunctionSpace pairs W ω 
     · exact .inl oi
     exact (empty i io).elim
   intro f hf fn'
-  obtain_dep ⟨j,hj,fj⟩ := inj.1.2.2 f fn'
-  obtain_dep ⟨k,kj,hk⟩ := hw.1.2 j hj
-  obtain_dep ⟨v,kv,law⟩ := get k hk
-  have eq := Z.1.eq_of_same_members v f (law.2 j kj f hf fj)
-  subst v
+  obtain_dep ⟨k,hk,kv⟩ := each f hf fn'
   exact ⟨k,hk,fun i _ ki x y ix iy => window i y iy k f x (.inl ki) kv ix⟩
 
 theoremₛ combine (hw : M.IsOmega ω) (space : M.IsFunctionSpace pairs W ω ω)

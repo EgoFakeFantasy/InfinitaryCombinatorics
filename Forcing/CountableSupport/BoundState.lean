@@ -1,5 +1,5 @@
 import BoundPreparation
-import BaseRefine
+import GuidedRequests
 
 /-! Extra invariant for the YesMetaZFC proper-iteration thread. -/
 namespace InfinitaryCombinatorics.CountableSupport
@@ -59,17 +59,8 @@ theoremₛ start (row : Row_stage_d M α B R b) (qp : Entry_d M q p V)
     (guard : Guard_d M ω B D V H W N h q)
     (code : KPair_d M y m τ) (check : Check_d M b q τ)
     (state : Row_pr_state_d pairs α B R b D N y) :
-    State_d M ω B R b D V H W N h p y := by
-  obtain_dep ⟨s,σ,_,key,master,_⟩ := state
-  obtain ⟨rfl,rfl⟩ := kpair_injective_l M code key
-  obtain_dep ⟨X,unit⟩ := KP.exists_singleton kp q
-  obtain_dep ⟨η,ce,_⟩ := zf_check_l M zf row.base X
-  refine ⟨m,τ,X,η,code,?_,ce,
-    check_mem_force_l row.order zf row.base check ce master.1 (row.top m master.1) ((unit q).mpr rfl)⟩
-  intro r hr
-  have eq := (unit r).mp hr
-  subst r
-  exact ⟨qp,guard⟩
+    State_d M ω B R b D V H W N h p y :=
+  Guided.start Z (fun B => Guard_d M ω B D V H W N h) row qp guard code check state
 
 theoremₛ advance (enum : Nat → M.Domain) (onto : Function.Surjective enum)
     (hull : Hsub_d pairs ω χ I N) (bn : M.mem β N) (ab : M.MemberSubset α β)
@@ -83,30 +74,12 @@ theoremₛ advance (enum : Nat → M.Domain) (onto : Function.Surjective enum)
         Entry_d M r q V ∧ Hit_d M H k r h ∧ Guard_d M ω C D V H W N h r)
     (state : Row_pr_state_d pairs α B R b D N y) (extra : State_d M ω B R b D V H W N h p y) :
     ∃ z, Row_pr_state_d pairs β C S b D N z ∧ State_d M ω C S b D V H W N h p z ∧
-      Row_pr_move_d pairs α B R b D V N β S E y z := by
-  obtain_dep ⟨m,τ,Q,code,master,name,quot,hit⟩ := state
-  obtain_dep ⟨m',τ',X,η,key,sub,check,forced⟩ := extra
-  obtain ⟨rfl,rfl⟩ := kpair_injective_l M code key
-  obtainₛ Y,cut := ⟪r ∈ E | guard_sat_l(ω,C,D,V,H,W,N,h,r)⟫
-  obtain_dep ⟨z,s,σ,a,st,move,pair,_,ca,member⟩ :=
-    advance_quotient Z enum onto hull bn ab row next.order O first last code master quot name hit
-      (E := Y) (by
-        rintro U gen gm q qn active ⟨e,chk,all,inj,val⟩
-        have qx := (image_member_l e inj all).mp
-          ((qval_mem_forcing_l row.order zf gen val (chk X η check)).mp ⟨m,gm,forced⟩)
-        obtain ⟨qp,guard⟩ := sub q qx
-        obtain_dep ⟨r,rn,hr,rq,good,ready⟩ := moves m master U gen gm q qn active guard
-        exact ⟨r,rn,hr,rq,(cut r).mpr ⟨(task r).mpr
-          ⟨hr.1,O.trans r q p hr.1 active.1 hp rq qp,good⟩,ready⟩⟩)
-      (fun _ => True) (by
-        intro ρ Q' q' n' h'
-        obtain_dep ⟨s,sc,ms,master',low⟩ := pil ρ m Q' q' n' h' master
-        exact ⟨s,sc,ms,master',low,trivial⟩)
-  refine ⟨z,st,⟨s,σ,Y,a,pair,?_,ca,member⟩,
-    move_subset Z row.base (fun r hr => ((cut r).mp hr).1) move⟩
-  intro r hr
-  obtain ⟨re,ready⟩ := (cut r).mp hr
-  exact ⟨((task r).mp re).2.1,ready⟩
+      Row_pr_move_d pairs α B R b D V N β S E y z :=
+  Guided.advance Z (fun B => Guard_d M ω B D V H W N h) enum onto hull bn ab row next O first last hp pil
+    (fun k r => Hit_d M H k r h) (by
+      intro C E
+      obtainₛ Y,cut := ⟪r ∈ E | guard_sat_l(ω,C,D,V,H,W,N,h,r)⟫
+      exact ⟨Y,cut⟩) task moves state extra
 
 end Bounding
 end InfinitaryCombinatorics.CountableSupport
