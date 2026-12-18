@@ -53,3 +53,4 @@ import InfinitaryCombinatorics.Forcing.Boolean.ConcretePerfectTight
 import InfinitaryCombinatorics.Forcing.Boolean.CichonDiagram
 import InfinitaryCombinatorics.Forcing.Boolean.ConcreteDiagrams
 import InfinitaryCombinatorics.Forcing.Boolean.ConcreteNullCovers
+import InfinitaryCombinatorics.Forcing.Boolean.ConcreteStemDiagrams

@@ -749,3 +749,27 @@ example : Consistent mathiasDiagramTheory := mathias_diagram_concrete
 #print axioms InfinitaryCombinatorics.Forcing.Boolean.mathias_diagram_model
 #print axioms InfinitaryCombinatorics.Forcing.Boolean.mathias_diagram_concrete
 end
+
+section
+open Forcing.Boolean YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project
+
+example : Derives ZFC buildEDDiagram := derives_buildEDDiagram
+example : Consistent mixedDiagramTheory := ed_diagram_concrete
+
+example : Derives ZFC buildAntiDiagram := derives_buildAntiDiagram
+example : Consistent mixedDiagramTheory := anti_diagram_concrete
+
+example : Derives ZFC buildHechlerDiagram := derives_buildHechlerDiagram
+example : Consistent hechlerDiagramTheory := hechler_diagram_concrete
+
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.Iteration.stem_chart
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.derives_buildEDDiagram
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.ed_diagram_model
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.ed_diagram_concrete
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.derives_buildAntiDiagram
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.anti_diagram_model
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.anti_diagram_concrete
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.derives_buildHechlerDiagram
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.hechler_diagram_model
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.hechler_diagram_concrete
+end
