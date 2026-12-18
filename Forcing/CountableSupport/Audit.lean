@@ -103,6 +103,7 @@ import CenteredValue
 import StemNullCover
 import CantorFatou
 import RandomResponse
+import RandomReadback
 import Lean
 
 open InfinitaryCombinatorics.CountableSupport
@@ -1240,6 +1241,10 @@ open InfinitaryCombinatorics.CountableSupport
 
 #print axioms RandomGame.derives_games
 #print axioms RandomGame.derives_response
+
+#print axioms RandomCode.derives_coding
+#print axioms RandomCode.read_all
+#print axioms RandomCode.misses_of_reader
 
 set_option maxHeartbeats 0 in
 open Lean Elab Command in

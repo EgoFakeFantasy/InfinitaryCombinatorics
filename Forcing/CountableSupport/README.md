@@ -1550,3 +1550,28 @@ on all children by making a request.
 一个答复保留无穷多个可用后继。对初等子模型上的随机点和子模型内任意
 起点序列，可选取一个精度 k，并在子模型内持续选择答复及后继。
 两个对象 ZFC 定理处理剪枝选择，具体力迫的融合另行证明。
+
+### Random tests in extensions / 扩张中的随机性检验
+
+`RandomCode.derives_coding` fixes a countable alphabet and a
+partition into cofinal columns. A subset of Cantor space is null
+exactly when one real codes clopens of cost at most 2⁻⁽ⁱ⁺¹⁾ whose
+limsup on **each** column contains the set. The alphabet and the
+partition survive check images. The point can be old even when
+the test is new.
+
+`RandomDecisions` through `RandomReadback` link this criterion to
+arbitrary forcing names. `read_all` supplies a ground decision table
+for every real of the extension. `misses_of_reader` characterizes
+passing one test by a tail of one column avoided at all generic
+decisions. This separates the reading argument from the subsequent
+preservation proof.
+
+`RandomCode.derives_coding` 固定一个可数编码表和共尾列划分。
+康托空间的一个子集零测，当且仅当存在一个实数编码一列测度至多
+2⁻⁽ⁱ⁺¹⁾ 的开闭集，使每一列的上极限都覆盖该子集。编码表和列划分
+经标准嵌入仍有效，检验本身允许是扩张中的新实数。
+
+`read_all` 为扩张中的任意实数提供地模型的决定表。
+`misses_of_reader` 将通过一次检验等价地写成在某一列的某条尾段上，
+泛滤子中的所有决定都避开给定点。读名与保持性证明因此可以分开使用。

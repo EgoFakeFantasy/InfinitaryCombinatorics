@@ -224,7 +224,10 @@ for module in SupportBound NamedStep RealTrace Reading CountableSupport CohenChe
     CantorMeasurable CantorThickening CantorConvergence CantorSupremum CantorAlgebra \
     CantorIntersection CantorFatou \
     RandomReply RandomProfile RandomBudget RandomSaturation RandomMenu \
-    RandomGame RandomHull RandomStack RandomMoves RandomResponse; do
+    RandomGame RandomHull RandomStack RandomMoves RandomResponse \
+    RandomFinite RandomAlphabet RandomLetters RandomAbsolute RandomColumns \
+    RandomTests RandomOver RandomComparison RandomCoding RandomDecisions \
+    RandomReaders RandomReadback; do
   lean -o "$out/$module.olean" "$module.lean"
 done
 lean Audit.lean
