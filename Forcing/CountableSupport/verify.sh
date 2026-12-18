@@ -170,7 +170,10 @@ for module in SupportBound NamedStep RealTrace Reading CountableSupport CohenChe
     PureLetters PureCover PureWindows LaverLetters LaverFiniteCover \
     LaverLists LaverAmend LaverVisit LaverPlay LaverSlowFusion \
     LaverCapture LaverProperty \
-    SlalomAvoid SlalomDifference SlalomNoCohen CategorySmallCover; do
+    SlalomAvoid SlalomDifference SlalomNoCohen CategorySmallCover \
+    MathiasRefinement MathiasStage MathiasAdvance MathiasFusion MathiasCompatibility \
+    MathiasChildren MathiasRejection MathiasDecision MathiasBlocks MathiasCapture \
+    MathiasProperty; do
   lean -o "$out/$module.olean" "$module.lean"
 done
 lean Audit.lean

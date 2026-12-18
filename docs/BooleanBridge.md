@@ -845,3 +845,24 @@ supply the other side.
 从 CH 出发，长度 ω₂ 的可数支撑 Laver 迭代同时实现表中的取值。由 Laver 性质得到
 地模型实数给出的第一纲集覆盖。共同匹配函数的构造继而给出 b(Loc) 上界。反局部化量化
 所有正支撑无限的宽度，b(Loc) 量化所有发散宽度，d(Loc) 量化所有最终为正的宽度。
+
+### Mathias model / Mathias 模型
+
+`derives_buildMathiasFour` combines the Mathias MAD and splitting
+calculation with the small meager cover obtained from the Laver
+property. Over CH, the countable-support iteration of length ω₂
+uses unrestricted infinite reservoirs in each intermediate model.
+`mathias_four_model` and `mathias_four_concrete` give one structure and
+syntactic consistency for `mathiasFourTheory`.
+
+| ℵ₁ | ℵ₂ |
+| --- | --- |
+| add(ℳ), cov(ℳ), d(≠*), d(aLc), b(Loc) | non(ℳ), cof(ℳ), b(≠*), b(aLc), d(Loc), 𝔟, 𝔡, 𝔰, 𝔰ω, 𝔯, 𝔲, 𝔦, 𝔞, 𝔠 |
+
+Widths range over infinite positive support for aLc, divergent
+functions for b(Loc), and eventually positive functions for d(Loc).
+
+从 CH 出发作长度 ω₂ 的可数支撑 Mathias 迭代。每步在该中间模型内使用所有无限尾集。
+原有的分裂数和 MAD 计算与 Laver 性质给出的第一纲集小覆盖在同一终模型中成立。
+反局部化量化所有正支撑无限的宽度，局部化的无界数与支配数分别量化所有发散宽度
+与所有最终为正的宽度。
