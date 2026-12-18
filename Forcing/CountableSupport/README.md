@@ -1575,3 +1575,39 @@ preservation proof.
 `read_all` 为扩张中的任意实数提供地模型的决定表。
 `misses_of_reader` 将通过一次检验等价地写成在某一列的某条尾段上，
 泛滤子中的所有决定都避开给定点。读名与保持性证明因此可以分开使用。
+
+### Random-point masters for Miller and Laver / Miller 与 Laver 的随机点主条件
+
+`RandomTree.derives_treeLaw : Derives ZFC treeLaw` treats both
+orders. Fix any absolute alphabet and cofinal partition as in
+`RandomCode`. One parameter works for all appropriate elementary
+hulls N. If x passes every test in N, take any internal sequence in
+N of triples (pₖ, Hₖ, ℓₖ) of conditions, decision tables and natural
+numbers. Some k admits an N-master q ≤ pₖ with both properties.
+
+* Every stronger condition avoids x in every decided digit of Hₖ
+  from k onward on the first ℓₖ columns.
+* For each table in N, densely below q one can fix a column with
+  the same avoidance from k onward. This column may vary by branch.
+
+`RandomFlags` through `RandomSurvivors` instantiate the pruning
+game with one charge per index. `RandomFront` through
+`RandomProjection` use internal indexed choice and project the
+enriched fronts to `Miller.Run`. The Laver projection keeps
+immediate successors. `RandomFrontMeet` through `RandomSafe` go
+past both a barrier and an installation level to transfer a digit
+decision from an arbitrary refinement. `RandomInitial` through
+`RandomTreeLaw` quantify over the initial sequence. This theorem
+supplies the single-step input for iteration.
+
+`RandomTree.derives_treeLaw` 在对象 ZFC 中同时处理两种偏序。先固定
+`RandomCode` 的编码表和共尾划分，再选一个适用于所有相关初等子模型
+N 的参数。若 x 通过 N 中的每个测试，则对 N 中任意由条件、决定表和
+自然数组成的内部序列 (pₖ, Hₖ, ℓₖ)，存在 k 及 N 的主条件 q ≤ pₖ。
+从下标 k 开始，q 的所有加强在 Hₖ 的前 ℓₖ 列决定的数字都避开 x。
+对 N 中每张表，稠密地可以固定一列也从 k 开始避开 x，这一列允许随分支改变。
+
+剪枝博弈在每个下标至多收取一个开闭集的测度。内部带指标选择产生带有
+测试列表的前沿，忘掉列表后直接使用 `Miller.Run`。Laver 情形逐层保留
+直接后继。任意更强条件的数字决定都能在越过稠密集屏障和测试安装层的
+一个更晚前沿上读出。这个定理提供迭代所需的单步结论。

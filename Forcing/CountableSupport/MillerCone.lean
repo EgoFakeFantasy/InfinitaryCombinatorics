@@ -102,9 +102,9 @@ theorem reaches (hw : M.IsOmega ω) (pos : Poset_d pairs ω A T S)
 variable (M : Structure.{u}) in
 set_predicate Cone_d / cone_m (w s) in M := ⟪s ⊆ w ∨ w ⊆ s⟫
 
-theorem cone (hw : M.IsOmega ω) (pos : Poset_d pairs ω A T S)
+theorem cone_exact (hw : M.IsOmega ω) (pos : Poset_d pairs ω A T S)
     {P w} (hp : M.mem P A) (wp : M.mem w P) :
-    ∃ Q, M.mem Q A ∧ Narrow_d M P w Q := by
+    ∃ Q, M.mem Q A ∧ ∀ x, M.mem x Q ↔ M.mem x P ∧ Cone_d M w x := by
   have tree := (pos.2.1 P).mp hp
   let ρ := (Definable.nilEnv w).push w
   let φ : UnarySchema 1 := { code := closedₛ cone_m (.bound 1) .newest }
@@ -115,7 +115,7 @@ theorem cone (hw : M.IsOmega ω) (pos : Poset_d pairs ω A T S)
   obtain_dep ⟨o, ho, empty⟩ := tree.2.1
   refine ⟨Q, (pos.2.1 Q).mpr ⟨⟨go sub tree.1.1, ?_⟩, ⟨o,
     (spec' o).mpr ⟨ho, Or.inl (fun i hi => (empty i hi).elim)⟩, empty⟩, ?_⟩,
-    sub, fun x hx => ((spec' x).mp hx).2⟩
+    spec'⟩
   · intro x hx y hy yx
     refine (spec' y).mpr ⟨tree.1.2 x (sub x hx) y hy yx, ?_⟩
     rcases ((spec' x).mp hx).2 with xw | wx
@@ -131,6 +131,12 @@ theorem cone (hw : M.IsOmega ω) (pos : Poset_d pairs ω A T S)
     obtain_dep ⟨a, ha, ia, u, hu, tu⟩ := split i hi
     exact ⟨a, ha, ia, u, (spec' u).mpr ⟨hu,
       Or.inr (go (go wy yt) (Fseq_end_d.subset_l pairs tu))⟩, tu⟩
+
+theorem cone (hw : M.IsOmega ω) (pos : Poset_d pairs ω A T S)
+    {P w} (hp : M.mem P A) (wp : M.mem w P) :
+    ∃ Q, M.mem Q A ∧ Narrow_d M P w Q := by
+  obtain_dep ⟨Q,hq,cut⟩ := cone_exact Z hw pos hp wp
+  exact ⟨Q,hq,fun x hx => ((cut x).mp hx).1,fun x hx => ((cut x).mp hx).2⟩
 
 end Miller
 
