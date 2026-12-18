@@ -33,18 +33,20 @@ def CheckedAt (P : ∀ N : Structure.{u}, N.Models ZFC → N.Domain → N.Domain
   ∃ (ez : (later).Models ZFC) (e : M.Domain → (later).Domain),
     (∀ a s, Check_d M b a s → Qval_d M D V D U s (e a)) ∧ P (later) ez (e ω) (e X)
 
-/-- Lift a one-step preservation theorem to an actual successor row.
-Only the two checked parameters are transported through the isomorphism. -/
-theorem checked_factor_for {cs : Bool} {ρ : Env M 0} {θ : UnarySchema 2} (spec : Definable.Ordered.{u} θ)
+/-- The step can use the entire check embedding of the original ground.
+This matters when the witness on the new row has to be absorbed by an
+older family, as in the Laver property. -/
+theorem checked_across {cs : Bool} {ρ : Env M 0} {θ : UnarySchema 2} (spec : Definable.Ordered.{u} θ)
     (P : ∀ N : Structure.{u}, N.Models ZFC → N.Domain → N.Domain → Prop)
     (φ : Formula 1 2)
     (read : ∀ (N : Structure.{u}) (C : N.Models ZFC) (η : Env N 2),
       Formula.satisfies η φ ↔ P N C (η.bound 1) (η.bound 0))
     (step : ∀ (N : Structure.{u}) (C : N.Models ZFC) (η : Env N 3),
-      Formula.satisfies η θ.code.erase → ∀ (w X : N.Domain) (G : N.Domain → Prop),
-      N.IsOmega w → Generic_d N (η.bound 1) (η.bound 2) (η.bound 1) G → P N C w X →
+      Formula.satisfies η θ.code.erase → ∀ (j : M.Domain → N.Domain) (G : N.Domain → Prop),
+      Function.Injective j → (∀ a y, N.mem y (j a) ↔ ∃ t, M.mem t a ∧ j t = y) →
+      N.IsOmega (j ω) → Generic_d N (η.bound 1) (η.bound 2) (η.bound 1) G → P N C (j ω) (j X) →
       Cond_order_d N (η.bound 1) (η.bound 2) (η.bound 1) ∧
-      CheckedAt C P w X (η.bound 0) (η.bound 1) (η.bound 2) G)
+      CheckedAt C P (j ω) (j X) (η.bound 0) (η.bound 1) (η.bound 2) G)
     (hw : M.IsOmega ω)
     (it : Row_iteration_d pairs cs ω b (successor (Definable.nameSchema θ)) ρ δ F K)
     (succ : M.SuccessorOf β α) (hb : Entry_d M α B F) (hr : Entry_d M α R K)
@@ -66,7 +68,7 @@ theorem checked_factor_for {cs : Bool} {ρ : Env M 0} {θ : UnarySchema 2} (spec
   have top := (spec.valid _ C η sat).2
   let Q := η.bound 1
   let J := η.bound 2
-  obtain_dep ⟨O, Y, k, ck, after⟩ := step _ C η sat _ _ _ nat hg old
+  obtain_dep ⟨O, Y, k, ck, after⟩ := step _ C η sat j _ inj full nat hg old
   obtain_dep ⟨q, hq⟩ := hg.inhabited
   have gt := hg.upward q _ hq top.1 (top.2 q (hg.proper q hq).1)
   have row := it.1.stages β D V hd hv
@@ -85,6 +87,26 @@ theorem checked_factor_for {cs : Bool} {ρ : Env M 0} {θ : UnarySchema 2} (spec
   let right : Env (extension_l (earlier) (ZFC.models_zf_l C) Q J Q H) 2 :=
     ⟨fun i => k (j (v i)), fun _ => k (j ω)⟩
   exact (read _ L left).mp (transport.mpr ((read _ Y right).mpr after))
+
+/-- Lift a one-step preservation theorem to an actual successor row.
+Only the two checked parameters are transported through the isomorphism. -/
+theorem checked_factor_for {cs : Bool} {ρ : Env M 0} {θ : UnarySchema 2} (spec : Definable.Ordered.{u} θ)
+    (P : ∀ N : Structure.{u}, N.Models ZFC → N.Domain → N.Domain → Prop)
+    (φ : Formula 1 2)
+    (read : ∀ (N : Structure.{u}) (C : N.Models ZFC) (η : Env N 2),
+      Formula.satisfies η φ ↔ P N C (η.bound 1) (η.bound 0))
+    (step : ∀ (N : Structure.{u}) (C : N.Models ZFC) (η : Env N 3),
+      Formula.satisfies η θ.code.erase → ∀ (w X : N.Domain) (G : N.Domain → Prop),
+      N.IsOmega w → Generic_d N (η.bound 1) (η.bound 2) (η.bound 1) G → P N C w X →
+      Cond_order_d N (η.bound 1) (η.bound 2) (η.bound 1) ∧
+      CheckedAt C P w X (η.bound 0) (η.bound 1) (η.bound 2) G)
+    (hw : M.IsOmega ω)
+    (it : Row_iteration_d pairs cs ω b (successor (Definable.nameSchema θ)) ρ δ F K)
+    (succ : M.SuccessorOf β α) (hb : Entry_d M α B F) (hr : Entry_d M α R K)
+    (hd : Entry_d M β D F) (hv : Entry_d M β V K) (gen : Generic_d M D V D U)
+    (before : CheckedAt Z P ω X b B R cut) : CheckedAt Z P ω X b D V U :=
+  checked_across Z spec P φ read (fun N C η sat j G _ _ =>
+    step N C η sat (j ω) (j X) G) hw it succ hb hr hd hv gen before
 
 theorem checked_factor {ρ : Env M 0} {θ : UnarySchema 2} (spec : Definable.Ordered.{u} θ)
     (P : ∀ N : Structure.{u}, N.Models ZFC → N.Domain → N.Domain → Prop)
