@@ -90,6 +90,7 @@ import LaverSmall
 import TraceReflection
 import MathiasDenseValue
 import GroupwiseLaws
+import RecordModels
 import Lean
 
 open InfinitaryCombinatorics.CountableSupport
@@ -1105,6 +1106,19 @@ open InfinitaryCombinatorics.CountableSupport
 #print axioms Characteristics.Groupwise.g_le_d
 #print axioms Characteristics.Groupwise.g_le_continuum
 #print axioms Characteristics.Groupwise.derives_laws
+
+#print axioms GroupwiseTrees.miller_pruning
+#print axioms GroupwiseTrees.laver_pruning
+#print axioms GroupwiseTrees.extend
+#print axioms GroupwiseTrees.costs
+#print axioms GroupwiseTrees.prune
+#print axioms GroupwiseTrees.real
+#print axioms GroupwiseTrees.meet_reflected
+#print axioms GroupwiseTrees.exact_value
+#print axioms GroupwiseTrees.diagonal_at
+#print axioms GroupwiseTrees.high_g
+#print axioms GroupwiseTrees.derives_miller
+#print axioms GroupwiseTrees.derives_laver
 
 set_option maxHeartbeats 0 in
 open Lean Elab Command in

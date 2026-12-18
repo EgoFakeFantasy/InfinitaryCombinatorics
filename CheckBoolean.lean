@@ -606,3 +606,46 @@ example : Consistent mathiasDenseTheory := mathias_dense_concrete
 #print axioms InfinitaryCombinatorics.Forcing.Boolean.mathias_dense_model
 #print axioms InfinitaryCombinatorics.Forcing.Boolean.mathias_dense_concrete
 end
+
+section
+open Forcing.Boolean YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project
+
+example : Derives ZFC buildMillerGroupwise := derives_buildMillerGroupwise
+example : Consistent millerGroupwiseTheory := miller_groupwise_concrete
+
+example : Derives ZFC buildLaverGroupwise := derives_buildLaverGroupwise
+example : Consistent laverGroupwiseTheory := laver_groupwise_concrete
+
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.Iteration.g_gap
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.derives_buildMillerGroupwise
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.miller_groupwise_model
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.miller_groupwise_concrete
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.derives_buildLaverGroupwise
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.laver_groupwise_model
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.laver_groupwise_concrete
+end
+
+section
+open Forcing.Boolean YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project
+
+example : Derives ZFC buildMathiasGroupwise := derives_buildMathiasGroupwise
+example : Consistent mathiasGroupwiseTheory := mathias_groupwise_concrete
+
+example : Derives ZFC buildSacksGroupwise := derives_buildSacksGroupwise
+example : Consistent perfectGroupwiseTheory := sacks_groupwise_concrete
+
+example : Derives ZFC buildSilverGroupwise := derives_buildSilverGroupwise
+example : Consistent perfectGroupwiseTheory := silver_groupwise_concrete
+
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.Iteration.high_groupwise
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.Iteration.low_groupwise
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.derives_buildMathiasGroupwise
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.mathias_groupwise_model
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.mathias_groupwise_concrete
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.derives_buildSacksGroupwise
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.sacks_groupwise_model
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.sacks_groupwise_concrete
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.derives_buildSilverGroupwise
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.silver_groupwise_model
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.silver_groupwise_concrete
+end

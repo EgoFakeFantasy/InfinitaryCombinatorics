@@ -16,18 +16,25 @@ def perfectPackage := joint (joint BinaryTree.terminal Narrow.traceOne) (joint p
 
 namespace Iteration
 
-theoremₛ derives_perfect_four (L : BinarySchema 1) (top : TreeFactor.Full.{0} L)
+theoremₛ perfect_four_result (L : BinarySchema 1) (top : TreeFactor.Full.{0} L)
     (spec : BinaryTree.Presents.{0} L)
     (bound : Derives ZFC (Bounding.forced (TreeFactor.formula L)))
     (keep : Derives ZFC (Narrow.sacks (TreeFactor.formula L))) :
-    Derives ZFC (properResult (TreeFactor.formula L) perfectPackage) := by
+    Result.{0} (TreeFactor.formula L) perfectPackage true := by
   have pr := (BinaryTree.presentation L top spec).projections
-  apply derives_proper_result _ _ pr
   apply augment ((perfect_result L top spec bound).jointly (Narrow.old_slaloms _ pr keep))
   intro M z η h
   have old := ((joint_iff η BinaryTree.terminal Narrow.traceOne).mp h).1
   exact (joint_iff η perfectDense perfectFour).mpr
     ⟨perfect_dense z η (perfect_read z η old).1,perfect_four z η h⟩
+
+theoremₛ derives_perfect_four (L : BinarySchema 1) (top : TreeFactor.Full.{0} L)
+    (spec : BinaryTree.Presents.{0} L)
+    (bound : Derives ZFC (Bounding.forced (TreeFactor.formula L)))
+    (keep : Derives ZFC (Narrow.sacks (TreeFactor.formula L))) :
+    Derives ZFC (properResult (TreeFactor.formula L) perfectPackage) :=
+  derives_proper_result _ _ (BinaryTree.presentation L top spec).projections
+    (perfect_four_result L top spec bound keep)
 
 theoremₛ perfect_prior {M : Structure.{1}} (h : M.Models (withSentence BinaryTree.terminal)) :
     M.Models perfectLowerTheory := by

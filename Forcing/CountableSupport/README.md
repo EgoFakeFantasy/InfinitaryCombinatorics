@@ -1315,3 +1315,30 @@ and choices all live in the given structure.
 对每个小族同时避开两两最大值，据此选出两组相隔足够远的区间，至少一组
 对小族中的每个函数都留下无穷多个空窗。最后证明少于 𝔤 个群稠密族的交
 仍群稠密，推出正则性。参见 [Blass and Rupprecht, §8](https://www.math.cmu.edu/~eschimme/Appalachian/BLASS.pdf#page=22)。
+
+### Record values and groupwise density / 纪录值与群稠密数
+
+`GroupwiseTrees.derives_miller` and `GroupwiseTrees.derives_laver`
+give 𝔤 = 𝔠 = ℵ₂ in the respective countable support iterations
+of length ω₂ over CH. Both prove the stronger diagonal statement
+for arbitrary terminal ℵ₁-indexed sections answering all interval
+requests. The proof of the lower bound only needs this property.
+
+* `RecordTree` checks the pruning criterion for both actual orders.
+  `RecordDigits` uses strict record values because a Miller path
+  can drop to a small digit between splits.
+* `RecordSteps` and `RecordIntervals` choose a partition in the
+  intermediate model. One answer controls arbitrarily high choices
+  at each split, including the whole path to the next split.
+* `RecordPrune`–`RecordReal` give an infinite set of records almost
+  contained in a member of each old family. The set is read from the
+  generic filter in the terminal model.
+* `RecordTrace`–`RecordModels` reflect the new sections together
+  with the interval requests. The next factor supplies a diagonal.
+  This also gives a continuum lower bound via 𝔤 ≤ 𝔠.
+
+对两种树都截取泛型分支上严格超过此前所有数字的纪录值。Miller 树的
+两个分裂点之间允许出现很小的数字，只控制纪录值就能保留整段。先把
+每个分裂点要求的延伸长度和数字上界纳入同一划分，再以终模型中新族
+的反射截面选取区间。下一步泛型给出的同一个无限集，模有限地落在
+每个截面的一位成员中。结合旧的前缀密度估计得到 𝔤 = 𝔠 = ℵ₂。

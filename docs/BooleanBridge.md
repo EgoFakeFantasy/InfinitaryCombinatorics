@@ -906,3 +906,28 @@ on the square is a separate question.
 𝔭 = ℵ₁ < 𝔥 = 𝔠 = ℵ₂。关键是同时反射新稠密集族和寻找无限子集的关系，
 并证明在每个无限条件下仍稠密。这里计算的是 ℘(ω)/fin 本身的分配数，
 平方偏序的计算另属一个问题。
+
+### Splitting below groupwise density / 分裂数严格小于群稠密数
+
+`ConcreteGroupwise` supplies `derives_buildMillerGroupwise` and
+`derives_buildLaverGroupwise`. In each corresponding model the
+sentence `gGap` includes 𝔭 = 𝔥 = 𝔰 = 𝔰ω = ℵ₁ < 𝔤 = 𝔠 = ℵ₂, together
+with a diagonal for every sequence of ℵ₁ families answering interval
+requests. The Miller model keeps 𝔟 = 𝔯 = 𝔲 = ℵ₁ and the Laver model
+has 𝔟 = 𝔯 = 𝔲 = ℵ₂. The proof uses the same groupwise diagonal for
+both orders. See the [tree argument](../Forcing/CountableSupport/README.md#record-values-and-groupwise-density--纪录值与群稠密数).
+
+两种迭代里都得到 𝔥 = 𝔰 = ℵ₁ < 𝔤 = 𝔠 = ℵ₂。两份一致性结论各自保留
+此前模型中的范畴理想和基数不变量取值，特别是 Miller 的小 𝔟、𝔯、𝔲 与
+Laver 的大 𝔟、𝔯、𝔲。
+
+### Equalities from the bounds on 𝔤 / 用上下界计算群稠密数
+
+`GroupwiseValues` applies 𝔥 ≤ 𝔤 ≤ 𝔡 to the previous extensions.
+The full Mathias iteration gives 𝔭 = ℵ₁ < 𝔥 = 𝔤 = 𝔠 = ℵ₂.
+Sacks and Silver each give 𝔥 = 𝔤 = 𝔡 = ℵ₁ < 𝔠 = ℵ₂.
+The three forcing statements and their concrete models use their
+respective existing histories.
+
+沿用三条已有的长迭代。Mathias 模型中由大 𝔥 推出 𝔤 = ℵ₂。
+Sacks 和 Silver 模型中由小 𝔡 推出 𝔤 = ℵ₁，连续统仍为 ℵ₂。
