@@ -256,7 +256,11 @@ for module in SupportBound NamedStep RealTrace Reading CountableSupport CohenChe
     MatrixSyntax MatrixCoherence MatrixShared MatrixIterand MatrixLift \
     MatrixPlan MatrixRule MatrixRun MatrixGrid MatrixChain \
     MatrixLinked MatrixColor MatrixSources MatrixChecked MatrixConstant \
-    MatrixProducts; do
+    MatrixProducts \
+    VerticalEntry VerticalSystem VerticalDensity VerticalSmall VerticalVotes \
+    VerticalName VerticalAccess VerticalTag VerticalUniform VerticalFunctions \
+    VerticalRange VerticalSets VerticalSupports VerticalMaps VerticalCardinal \
+    VerticalCohen; do
   lean -o "$out/$module.olean" "$module.lean"
 done
 lean Audit.lean

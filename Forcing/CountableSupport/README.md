@@ -1799,3 +1799,39 @@ also treats the empty stage. Only the application in
   `derives_cohen` 只需输入序数，就在每个选中的坐标使用
   Add(ω,ω) 的标准名称，给该序数的每个子集构造一行。
   这些是对象 ZFC 中的迭代构造定理。
+
+### Vertical direct limits and names / 纵向直极限与名称
+
+* `VerticalEntry` → `VerticalSmall`. In a grid of shared names the union
+  of the executing lower rows is **dense** in the row for their directed
+  union. Mixed names at a successor may require strengthening. Literal
+  equality of the condition sets is unnecessary.
+* `VerticalVotes` → `VerticalFunctions`. `Matrix.derives_reading` chooses
+  one row and one name before the condition. Its graph agrees wherever
+  each argument has densely many readings from lower rows. The proof
+  uses a maximal antichain for each argument and two directed bounds.
+  In an actual generic extension, `appears_function` only needs each
+  value separately in the union of the intermediate extensions.
+  `VerticalSets` supplies `Matrix.appears_family`
+  for a small family of subsets of a small ground set. Compare
+  [Mejía, Lemma 2.4](https://arxiv.org/abs/1803.05102).
+* `VerticalSupports` → `VerticalCohen`. For all subplans of an executed
+  ccc schedule, any name for a map on a ground set of size ≤ μ into
+  **any** ground set has a reading supported by ≤ μ entries, for every
+  infinite ground cardinal μ. `derives_support` needs no access
+  assumption. `derives_cohen_support` constructs the Cohen matrix of
+  arbitrary ordinal length with this property at every column.
+
+* `VerticalEntry` 至 `VerticalSmall` 证明下层各行之并在并表对应的行里
+  稠密。后继步可以加强条件决定混合名称，不要求条件集逐字相等。
+* `VerticalVotes` 至 `VerticalFunctions` 对每个自变量取极大反链，
+  两次用定向性，先统一行和名称，再对条件量化。
+  `Matrix.derives_reading` 适用于每个函数值均可稠密地在下层读出的条件。
+  实际扩张中的 `appears_function` 允许各值来自不同行。
+  `VerticalSets` 的 `Matrix.appears_family` 把小地集的子集所成的小族
+  一起放入某个中间扩张。对照
+  [Mejía 引理 2.4](https://arxiv.org/abs/1803.05102)。
+* `VerticalSupports` 至 `VerticalCohen` 处理执行了全部子表的 ccc 矩阵。
+  任意无限地基数 μ，大小至多 μ 的地集到任何地集的函数名都能在至多 μ 项上读出。
+  `derives_support` 无需另给取值稠密性。`derives_cohen_support`
+  构造任意序数长度的 Cohen 矩阵并逐列证明该估计。
