@@ -52,16 +52,23 @@ theoremₛ low_groupwise (z : M.Models ZFC) (η : Env M 0)
   have eq := equal_between z h.1.1 (h_le_g z hw h ga) (g_le_d z hw power ga (read_dom z hw d))
   exact (hGSmall_sat_l (pairing z) z.1 η).mpr ⟨w,k,c,P,hw,one,two,power,cont,h,eq ▸ ga,d⟩
 
-theoremₛ perfect_g (L : BinarySchema 1) (top : TreeFactor.Full.{0} L)
+theoremₛ perfect_groupwise_result (L : BinarySchema 1) (top : TreeFactor.Full.{0} L)
     (spec : BinaryTree.Presents.{0} L)
     (bound : Derives ZFC (Bounding.forced (TreeFactor.formula L)))
     (keep : Derives ZFC (Narrow.sacks (TreeFactor.formula L))) :
-    Derives ZFC (properResult (TreeFactor.formula L) (joint perfectPackage hgSmall)) := by
-  apply derives_proper_result _ _ (BinaryTree.presentation L top spec).projections
+    Result.{0} (TreeFactor.formula L) (joint perfectPackage hgSmall) true := by
   apply augment (perfect_four_result L top spec bound keep)
   intro N z η h
   have vals := ((joint_iff η _ (joint perfectDense perfectFour)).mp h).2
   exact low_groupwise z η ((joint_iff η perfectDense perfectFour).mp vals).1
+
+theoremₛ perfect_g (L : BinarySchema 1) (top : TreeFactor.Full.{0} L)
+    (spec : BinaryTree.Presents.{0} L)
+    (bound : Derives ZFC (Bounding.forced (TreeFactor.formula L)))
+    (keep : Derives ZFC (Narrow.sacks (TreeFactor.formula L))) :
+    Derives ZFC (properResult (TreeFactor.formula L) (joint perfectPackage hgSmall)) :=
+  derives_proper_result _ _ (BinaryTree.presentation L top spec).projections
+    (perfect_groupwise_result L top spec bound keep)
 
 theoremₛ perfect_g_prior (h : M.Models perfectFourTheory) : M.Models perfectGroupwiseTheory :=
   add_sentence (σ := perfectDense) h (fun _ hs =>

@@ -649,3 +649,15 @@ example : Consistent perfectGroupwiseTheory := silver_groupwise_concrete
 #print axioms InfinitaryCombinatorics.Forcing.Boolean.silver_groupwise_model
 #print axioms InfinitaryCombinatorics.Forcing.Boolean.silver_groupwise_concrete
 end
+
+section
+open Forcing.Boolean YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project
+
+example : Derives ZFC buildSilverReaping := derives_buildSilverReaping
+example : Consistent silverReapingTheory := silver_reaping_concrete
+
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.Iteration.silver_gap
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.derives_buildSilverReaping
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.silver_reaping_model
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.silver_reaping_concrete
+end

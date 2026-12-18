@@ -931,3 +931,15 @@ respective existing histories.
 
 沿用三条已有的长迭代。Mathias 模型中由大 𝔥 推出 𝔤 = ℵ₂。
 Sacks 和 Silver 模型中由小 𝔡 推出 𝔤 = ℵ₁，连续统仍为 ℵ₂。
+
+### Silver and reaping / Silver 与不可分裂数
+
+`derives_buildSilverReaping` and `silver_reaping_concrete` retain
+`perfectGroupwiseTheory` and add `silverGap` in the same extension.
+Over CH the ω₂-stage countable-support Silver iteration gives
+𝔡 = ℵ₁ < 𝔯 = 𝔲 = 𝔦 = 𝔠 = ℵ₂. The splitting real uses prefix parity,
+so a condition fixing the raw generic on an infinite set causes no obstruction.
+
+CH 下的 ω₂ 步可数支撑 Silver 迭代在同一终模型中保留前述取值，并得到
+𝔡 = ℵ₁ < 𝔯 = 𝔲 = 𝔦 = 𝔠 = ℵ₂。分裂实数取自前缀的奇偶性，
+允许条件在某个无限集上直接固定原泛型实数的全部位。

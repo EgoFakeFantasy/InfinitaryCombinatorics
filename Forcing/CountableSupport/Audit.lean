@@ -91,6 +91,7 @@ import TraceReflection
 import MathiasDenseValue
 import GroupwiseLaws
 import RecordModels
+import SilverReaping
 import Lean
 
 open InfinitaryCombinatorics.CountableSupport
@@ -1119,6 +1120,11 @@ open InfinitaryCombinatorics.CountableSupport
 #print axioms GroupwiseTrees.high_g
 #print axioms GroupwiseTrees.derives_miller
 #print axioms GroupwiseTrees.derives_laver
+
+#print axioms Silver.splitter
+#print axioms Definable.supported_prefix
+#print axioms Silver.lower
+#print axioms Silver.derives_reaping
 
 set_option maxHeartbeats 0 in
 open Lean Elab Command in
