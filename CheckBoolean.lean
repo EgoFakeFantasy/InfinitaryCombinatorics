@@ -578,3 +578,16 @@ example : Consistent mathiasPTheory := mathias_p_concrete
 #print axioms InfinitaryCombinatorics.Forcing.Boolean.laver_p_concrete
 #print axioms InfinitaryCombinatorics.Forcing.Boolean.mathias_p_concrete
 end
+
+section
+open Forcing.Boolean YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project
+
+example : Derives ZFC CountableSupport.Laver.keepsSplitting :=
+  CountableSupport.Laver.derives_splitting_iteration
+example : Derives ZFC buildLaverSplit := derives_buildLaverSplit
+example : Consistent laverSplitTheory := laver_split_concrete
+
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.derives_buildLaverSplit
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.laver_split_model
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.laver_split_concrete
+end

@@ -1218,3 +1218,18 @@ to an arbitrary ground structure. Neither statement assumes CH.
 提升的子模型中有相应的闭无界集，可以同时满足主条件和两色要求。
 两步泛型分解的正向用来排除有界分支，反向把两种颜色送回原来的行。
 这样验证了相邻区间条件，进而对任意长度的可数支撑迭代应用保持定理。
+
+### Small splitting in the Laver extension / Laver 扩张中的小分裂族
+
+`Definable.old_family` transfers a small witness from a CH ground
+along the given proper history. Its input and output properties can
+differ. The Baire space arguments and `Laver.small_rows` share this
+transfer. For Laver, the checked old power set of ω supplies one
+ω-splitting family of size at most ℵ₁. Countable families cannot
+even split all single infinite sets. The existing proof from
+cf(𝔰) gives 𝔭 = 𝔥 = 𝔰 = 𝔰ω = ℵ₁.
+
+`old_family` 将 CH 地模型中的小族沿给定的 proper 迭代送入扩张，
+允许前后验证不同的性质。在 Laver 模型中，旧的 ω 的幂集同时分裂
+每个新可数序列的所有行。结合可数族的下界和 𝔥 ≤ cf(𝔰)，
+得到 𝔭、𝔥、𝔰 和 𝔰ω 同为 ℵ₁。
