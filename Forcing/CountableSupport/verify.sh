@@ -39,6 +39,7 @@ if [[ ! -f "$lib/YesMetaZFC/Model/Forcing/Iteration/Proper/Extension.olean" ||
       ! -f "$lib/YesMetaZFC/SetTheory/Filter/AlmostChain.olean" ||
       ! -f "$lib/YesMetaZFC/SetTheory/Filter/FiniteBase.olean" ||
       ! -f "$lib/YesMetaZFC/SetTheory/Card/FiniteFiber.olean" ||
+      ! -f "$lib/YesMetaZFC/SetTheory/Descriptive/Topology/Completion.olean" ||
       ! -f "$lib/YesMetaZFC/SetTheory/Card/FiniteOrdinal.olean" ||
       ! -f "$lib/YesMetaZFC/Model/Forcing/Ground/CheckPool.olean" ||
       ! -f "$lib/YesMetaZFC/Model/Forcing/Ground/TreeShift.olean" ||
@@ -203,7 +204,11 @@ for module in SupportBound NamedStep RealTrace Reading CountableSupport CohenChe
     SacksMenu SacksUnion SacksFrames SacksMoves SacksDecisions \
     SacksPPoint SacksReaping \
     BinaryTraceGraft BinaryTraceFront BinaryTrace MadGuides MadTraceValue \
-    BinaryPreservation; do
+    BinaryPreservation \
+    FiniteMass MassCancel MassPieces MassSlices MassBounds \
+    CantorClopen CantorPatch CantorBlocks CantorCost CantorThreshold \
+    CantorSum CantorDyadic CantorCoding CantorCompact CantorSweep \
+    CantorNull CantorTail CantorSeries CantorUnion CantorIdeal; do
   lean -o "$out/$module.olean" "$module.lean"
 done
 lean Audit.lean

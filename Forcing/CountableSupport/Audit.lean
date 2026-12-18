@@ -94,6 +94,7 @@ import RecordModels
 import SilverReaping
 import SacksReaping
 import BinaryPreservation
+import CantorIdeal
 import Lean
 
 open InfinitaryCombinatorics.CountableSupport
@@ -1157,6 +1158,28 @@ open InfinitaryCombinatorics.CountableSupport
 #print axioms Silver.derives_splitting_iteration
 #print axioms Silver.derives_nonmeager_iteration
 #print axioms Silver.tight_one
+
+#print axioms CantorMass.divide
+#print axioms CantorMass.pieces
+#print axioms CantorMass.upper_sum
+#print axioms CantorMass.lower_sum
+#print axioms CantorMass.free_bits
+#print axioms CantorMass.start
+#print axioms CantorMass.cost_union
+#print axioms CantorMass.large_family
+#print axioms CantorMass.pair_cost
+#print axioms CantorMass.pull_open
+#print axioms CantorMass.compact
+#print axioms CantorMass.compact_piece
+#print axioms CantorMass.sweep
+#print axioms CantorMass.tube_bits
+#print axioms CantorMass.singleton
+#print axioms CantorMass.proper
+#print axioms CantorMass.geometric
+#print axioms CantorMass.limsup_null
+#print axioms CantorMass.countable_union
+#print axioms CantorMass.countable
+#print axioms CantorMass.derives_laws
 
 set_option maxHeartbeats 0 in
 open Lean Elab Command in
