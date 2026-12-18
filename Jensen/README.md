@@ -44,7 +44,7 @@
 2. [System](System.lean) 的 Prepared 要求两个集合函数在 S ⊆ θ 上给出这些行及其覆盖关系。每个非零真聚点必须在 S 中，原始 club 在此相干，覆盖关系满足 Compatible 的两条传递律。assemble 通过唯一性和集合函数构造，给出一张从 S 到 P(θ) 的图，同时证明各行是短 club 及聚点处的初段等式。
 3. generated_iff 和 compatible_of_queries 在 Σ₁ 子结构和真实坍塌图上研究这些传递律。参数和指标有对应的坍塌值，较早的值域在下层由其坍塌像表示。第二条传递律用到上层在中间切口处的覆盖。这里的有界公式族由外部索引，未把一般高阶细结构的可定义性当成普通 Σ₁ 查询。
 
-thinning_derives、assembly_derives 给出两条 ZF 闭句推导。thinning_in_L_derives、assembly_in_L_derives 给出相应的 ZF 下 L 相对化推导。后者的结论是 Prepared 蕴含短相干系统。仍缺规范初始行、可数共尾度处的补全及其与所有行的相容性。指定 S 上的条件推导尚不能给出 L 满足 □κ。
+thinning_derives、assembly_derives 给出两条 ZF 闭句推导。thinning_in_L_derives、assembly_in_L_derives 给出相应的 ZF 下 L 相对化推导。后者的结论是 Prepared 蕴含短相干系统。下文处理 ω 共尾度的空行。要推出任意 κ 的结论，仍需构造其余规范行并证明初段相容。
 
 ### 从内部平方到弱平方与单列选择
 
@@ -64,11 +64,21 @@ thinning_derives、assembly_derives 给出两条 ZF 闭句推导。thinning_in_L
 
 transition_derives 与 transition_in_L_derives 在 ZF 中分别证明转移图存在的闭句和 L 相对化。闭句量化两张坍塌同构和一个共有序数。三个壳的复合及凝聚应用在任意模型中验证。构造完整简化 morass 仍需要选择满足宽度、后继分裂、极限有向性和顶层覆盖的一整族壳与映射。
 
+### 平方的两种编码和 ω 共尾度
+
+[SquareRank](SquareRank.lean) 对任意序数界证明，存在到 κ 的严格递增函数，当且仅当行的规范秩把它排成某个 τ ≤ κ。若某个编号低于自己的秩，最小的这类编号已是某个更早点的秩，产生更小的反例。
+
+[SquareTransfer](SquareTransfer.lean) 与 [SquareStatement](SquareStatement.lean) 把原有的 `Width.square_m` 和 YesMetaZFC 的 `Oc_card_square_d` 接在一起。反向读入时只保留非零极限行。闭句 `comparison_derives` 的背景是 ZF，`comparison_in_L_derives` 是它在 L 中的相对化。传递嵌入沿原序数搬运图。应用 `no_thread` 时必须在目标模型重新核实后继基数。
+
+[SquareLadder](SquareLadder.lean) 取可数共尾子集中的严格递增共尾列。它的逆图给出规范秩，真聚点会产生某个内部自然数以下的非零极限序数。[SquareCompletion](SquareCompletion.lean) 的 `complete_rows` 保留已指定的行，只在未指定的 ω 共尾度处补入梯列。它要求已有行在每个真聚点已经指定相容的初段，且这些聚点都高于 κ。κ 以下及 κ 本身的极限行取整个初段。
+
+空的预备图给出 `omega_derives` 和 `omega_in_L_derives`，分别为 ZFC ⊢ □ω 与 ZF ⊢ (□ω)ᴸ。任意无限基数的目标闭句为 `Square.statement`，其语义见 `statement_iff`。
+
 ### 验收
 
-本目录运行 `./verify.ps1`，或使用已构建的固定版本运行 `./verify.ps1 -YesMetaPath <上游目录>`。本次采用第二种方式。[记录](verification.json) 给出实际源码和核验报告。
+本目录运行 `./verify.ps1`，或按[工作流](../.github/workflows/lean.yml)构建固定依赖后，运行 `./verify.ps1 -YesMetaPath <上游目录>`。脚本在本地生成 `verification.json`，请按提交核对实际检查记录。
 
-[Audit.lean](Audit.lean) 检查 112 条定理，其中包括钻石、坍塌层、抽稀、系统组装、宽度、单列选择和转移图的十三条闭句推导。审计直接检查每条定理的传递依赖，只接受 propext、Classical.choice、Quot.sound。新增未列明的依赖会中断验收。
+[Audit.lean](Audit.lean) 保留原 112 个接口检查，并遍历导入的所有本库声明及其传递公理依赖，只接受 propext、Classical.choice、Quot.sound。
 
 ## English
 
@@ -80,6 +90,18 @@ This project uses Lean 4.36.0 and [YesMetaZFC cce4b97](https://github.com/lanxin
 
 The construction captures two parameters, forms a Σ₁ hull, collapses it at δ, bounds the candidates by a countable J level, and uses a coded family of counterexamples to select one column. The model argument applies to arbitrary structures. Upstream completeness and relativization yield `Derives ZFL diamondSentence` and `Derives ZF diamondInL`. No external standardness of the model's natural numbers is required.
 
-[CollapseLevels](CollapseLevels.lean) tracks injections into κ below its successor. [Thinning](Thinning.lean) and [System](System.lean) turn prepared rows into a short coherent system. The canonical rows and countable-cofinality completion are still required to derive square in L. [Width](Width.lean) gives weak square from square and selects a sequence with narrow limit traces. The selected sequence need not be coherent. [Transitions](Transitions.lean) constructs ordinal maps between nested hull collapses. The full simplified morass remains a separate goal.
+[CollapseLevels](CollapseLevels.lean) tracks injections into κ below its successor. [Thinning](Thinning.lean) and [System](System.lean) turn prepared rows into a short coherent system. The remaining input for arbitrary κ is the construction of the canonical rows and their coherence. [Width](Width.lean) gives weak square from square and selects a sequence with narrow limit traces. The selected sequence need not be coherent. [Transitions](Transitions.lean) constructs ordinal maps between nested hull collapses. The full simplified morass remains a separate goal.
 
-Run `./verify.ps1` here, optionally passing `-YesMetaPath` for the pinned build. [Audit](Audit.lean) covers 112 theorems and 13 closed derivations. All transitive dependencies are checked against the standard Lean axiom list without exceptions for compiled computations. The [verification record](verification.json) identifies the checked files and dependencies.
+### Two square encodings and cofinality ω
+
+[SquareRank](SquareRank.lean) identifies an increasing map into κ with the canonical rank on a row having order type τ ≤ κ. A least image below its rank would already be the rank of a point with a smaller image. The bound can be any ordinal.
+
+[SquareTransfer](SquareTransfer.lean) and [SquareStatement](SquareStatement.lean) identify `Width.square_m` with existence of a graph satisfying the upstream `Oc_card_square_d`. In the reverse direction we restrict to nonzero limit rows. The equivalence is derivable in ZF (`comparison_derives`) and relativizes to L (`comparison_in_L_derives`). Transitive embeddings transport the graph at its original ordinals. To use `no_thread`, check the cardinal successor again in the target model.
+
+[SquareLadder](SquareLadder.lean) takes a strictly increasing sequence inside a countable cofinal set. Its inverse ranks the range. A proper accumulation point would give a nonzero limit ordinal below an internal natural number. In [SquareCompletion](SquareCompletion.lean), `complete_rows` retains prescribed rows and fills only gaps of countable cofinality. Every proper accumulation point of a prescribed row must be above κ and already have the prescribed trace. Limit rows at or below κ take the entire initial segment.
+
+Starting from the empty graph gives `omega_derives` and `omega_in_L_derives`, proving ZFC ⊢ □ω and ZF ⊢ (□ω)ᴸ. The target for all infinite cardinals is `Square.statement`, with semantics in `statement_iff`.
+
+### Verification
+
+Run `./verify.ps1` here, optionally passing `-YesMetaPath` after building the pinned dependencies as in [CI](../.github/workflows/lean.yml). The script writes `verification.json` for the local checkout. [Audit](Audit.lean) retains the original 112 interface checks and visits every imported project declaration. The only permitted axiom dependencies are `propext`, `Classical.choice` and `Quot.sound`.
