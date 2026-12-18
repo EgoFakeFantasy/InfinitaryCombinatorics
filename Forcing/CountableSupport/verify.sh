@@ -293,7 +293,14 @@ for module in SupportBound NamedStep RealTrace Reading CountableSupport CohenChe
     ConeReduction ConeReductionLaw DiagramGraphs DiagramBaire DiagramSlots \
     DiagramNull DiagramRelations DiagramAbsolute DiagramPadding DiagramTransport \
     DiagramFunctions DiagramLocalization DiagramAvoidance DiagramLayout DiagramIdentities \
-    DiagramReadout DiagramExtension DiagramAssertion DiagramSuborder; do
+    DiagramReadout DiagramExtension DiagramAssertion DiagramSuborder \
+    PreliminaryOrder PreliminaryBounds PreliminaryCover PreliminaryLift PreliminaryBand \
+    PreliminarySupply PreliminaryForcing PreliminaryLevels GuardrailSize MaximumTargets \
+    MaximumReduction MaximumExtension MaximumModel GuardrailSeparate GuardrailTraces \
+    GuardrailDecode GuardrailFamily GuardrailLaw GuardrailCofinal GuardrailPetals \
+    GuardrailSparse GuardrailPacking GuardrailBound GuardrailDelta GuardrailColors \
+    GuardrailAgreement GuardrailFollow GuardrailPullback GuardrailPattern GuardrailCluster \
+    GuardrailKnaster GuardrailObstacle GuardrailTails GuardrailPreservation; do
   lean -o "$out/$module.olean" "$module.lean"
 done
 lean Audit.lean

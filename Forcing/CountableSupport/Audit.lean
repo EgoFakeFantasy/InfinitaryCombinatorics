@@ -119,6 +119,8 @@ import ConeChoice
 import SubmatrixOpposite
 import HullTargets
 import DiagramSuborder
+import MaximumModel
+import GuardrailPreservation
 import Lean
 
 open InfinitaryCombinatorics.CountableSupport
@@ -1378,6 +1380,14 @@ open InfinitaryCombinatorics.CountableSupport
 #print axioms Submatrix.derives_reduction
 #print axioms DiagramCodes.derives_diagramReduction
 #print axioms DiagramCodes.derives_suborder
+
+#print axioms DiagramCodes.derives_maximumReduction
+#print axioms DiagramCodes.construction_of_inputs
+#print axioms DiagramCodes.relative_to_inputs
+#print axioms Guardrail.derives_extension
+#print axioms Guardrail.derives_delta
+#print axioms Guardrail.derives_knaster
+#print axioms Guardrail.derives_preservation
 
 set_option maxHeartbeats 0 in
 open Lean Elab Command in

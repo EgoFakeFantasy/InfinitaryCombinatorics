@@ -242,7 +242,14 @@ roots = ["SupportBound", "NamedStep", "RealTrace", "Reading", "CountableSupport"
   "ConeReduction", "ConeReductionLaw", "DiagramGraphs", "DiagramBaire", "DiagramSlots",
   "DiagramNull", "DiagramRelations", "DiagramAbsolute", "DiagramPadding", "DiagramTransport",
   "DiagramFunctions", "DiagramLocalization", "DiagramAvoidance", "DiagramLayout", "DiagramIdentities",
-  "DiagramReadout", "DiagramExtension", "DiagramAssertion", "DiagramSuborder"]
+  "DiagramReadout", "DiagramExtension", "DiagramAssertion", "DiagramSuborder",
+  "PreliminaryOrder", "PreliminaryBounds", "PreliminaryCover", "PreliminaryLift", "PreliminaryBand",
+  "PreliminarySupply", "PreliminaryForcing", "PreliminaryLevels", "GuardrailSize", "MaximumTargets",
+  "MaximumReduction", "MaximumExtension", "MaximumModel", "GuardrailSeparate", "GuardrailTraces",
+  "GuardrailDecode", "GuardrailFamily", "GuardrailLaw", "GuardrailCofinal", "GuardrailPetals",
+  "GuardrailSparse", "GuardrailPacking", "GuardrailBound", "GuardrailDelta", "GuardrailColors",
+  "GuardrailAgreement", "GuardrailFollow", "GuardrailPullback", "GuardrailPattern", "GuardrailCluster",
+  "GuardrailKnaster", "GuardrailObstacle", "GuardrailTails", "GuardrailPreservation"]
 
 [[require]]
 name = "YesMetaZFC"
