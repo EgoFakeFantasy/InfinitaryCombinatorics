@@ -10,6 +10,7 @@ Import `InfinitaryCombinatorics`. Names below are relative to `InfinitaryCombina
 | [Relational](../InfinitaryCombinatorics/Invariants/Relational.lean) | `Relational.GT R S` gives b(S) ≤ b(R) and d(R) ≤ d(S) when the source minima have witnesses. Duality, products, tagged sums, and both map characterizations of Tukey order. / 在相应极小值有见证时给出两个方向的比较，另有对偶、积、带标记和与 Tukey 序的无界映射及共尾映射刻画。 |
 | [IdealSystems](../InfinitaryCombinatorics/Invariants/IdealSystems.lean) | In `InfinitaryCombinatorics.SetIdeal`, membership gives non and cov, inclusion gives add and cof. / 成员关系和包含关系分别恢复原理想的两对不变量。 |
 | [Tower](../InfinitaryCombinatorics/Invariants/Tower.lean) | `tower_bounds`, `distributivity_le_splitting` prove 𝔭 ≤ 𝔱 ≤ 𝔥 ≤ 𝔰. The tower can terminate at a proper initial segment. / 在初段或整个良序上取得严格模有限递降、无无限伪交的塔。 |
+| [PseudoTower](../InfinitaryCombinatorics/Invariants/PseudoTower.lean) | `towerNumber_le_pseudoIntersectionNumber` and `tower_bounds.1` give `pseudoIntersectionNumber_eq_towerNumber`. / 由反向界和已有的正向界证明 𝔭 = 𝔱。 |
 | [Groupwise](../InfinitaryCombinatorics/Invariants/Groupwise.lean) | `distributes_iff`, `groupwise_bounds`, `distributivity_le_bounding` give density below every condition, 𝔥 ≤ 𝔤 ≤ 𝔡 and 𝔥 ≤ 𝔟. / 通过单射搬运到任意无限集合下方，利用间隔加细和避开区间证明比较。 |
 | [Slaloms](../InfinitaryCombinatorics/Invariants/Slaloms.lean) | Variable alphabets and widths, width monotonicity, anti-localization duality, width-one equivalence with eventual difference, localization from the null ideal and 𝔟 ≤ 𝔞ₑ ≤ 𝔠. / 字母表与宽度可变，证明宽度单调性、反定位对偶、宽度一与最终不同关系的等价、从零测理想得到定位及极大最终不同族的基数界。 |
 
@@ -19,8 +20,20 @@ Import `InfinitaryCombinatorics`. Names below are relative to `InfinitaryCombina
 * GT 映射正向送出问题、反向取回应答。积要求同时满足两项，和由问题选择一侧。支配数的最大值公式要求该最大值为无限基数。
 * Interval endpoints can start above zero. Adding or removing the finite initial block does not affect downward closure modulo finite. Anti-localization means eventual avoidance. Zero width is allowed, so existence of catching slaloms requires a width condition.
 * 区间起点可大于零，首段的有限差异由模有限向下封闭吸收。反定位采用最终避开。允许零宽度，因此捕获见证需要宽度条件。
-* The comparison 𝔭 ≤ 𝔱 is one direction. The reverse inequality and the general gap theory are outside this increment.
-* 本批仅给出 𝔭 ≤ 𝔱 这一方向。逆向不等式和一般空隙理论尚未覆盖。
+
+## The tower equality · 塔数与伪交数相等
+
+1. [FiniteFibres](../InfinitaryCombinatorics/Invariants/FiniteFibres.lean) and [SelectionFusion](../InfinitaryCombinatorics/Invariants/SelectionFusion.lean) select on shrinking infinite supports. Each proper initial segment uses centered selection below 𝔭. The final support uses chain selection below 𝔱. This works without assuming regularity of 𝔭.
+2. [SelectionTables](../InfinitaryCombinatorics/Invariants/SelectionTables.lean) places constraints at increasing markers in finite linear orders. For each constraint take the last column through which it still holds. A common column between all markers and endpoints solves every constraint modulo finite.
+3. [PairConstraints](../InfinitaryCombinatorics/Invariants/PairConstraints.lean) and [PairFusion](../InfinitaryCombinatorics/Invariants/PairFusion.lean) handle the difficult case of a smaller right coinitiality κ. Each edge bounds the smaller endpoint value. At a finite extension only pairs with both values raised need new checks. If every vertex value overshoots a right endpoint, [PairColors](../InfinitaryCombinatorics/Invariants/PairColors.lean) finds an edge contradicting its bound.
+4. [TowerInterpolation](../InfinitaryCombinatorics/Invariants/TowerInterpolation.lean) also treats equal cofinalities and a last endpoint. [PseudoTower](../InfinitaryCombinatorics/Invariants/PseudoTower.lean) applies the selector to the finite traces of a centered family, together with arbitrary lower bounds on the selected numbers. Their range is an infinite pseudointersection.
+
+1. 假设 𝔭 < 𝔱。每个真初段使用小于 𝔭 的中心族选择，最后用小于 𝔱 的递降链选择取得共同的无穷支撑。全程无需预设 𝔭 正则。
+2. 将要求按递增标记放进一列有限线序上的表。每项要求从自己的标记开始，直到首次失效之前给出右端点。若有公共插值列，就能模有限满足全部要求。
+3. 若右侧共始数 κ 较小，给每条边指定一个右端点，约束两端顶点值的较小者。有限延伸时只需重新检查两端都被抬高的边。假如每个顶点值都超过某个右端点，二元组染色会给出一条违反上界的边。
+4. 等长情形直接使用递降区间，有最小右端点时直接取该端点。最后对中心族的有限截段附加任意自然数下界，选择值的像便是无穷伪交。
+
+[Malliaris–Shelah](https://arxiv.org/abs/1208.5424) · [Ulrich, §§2–4](https://arxiv.org/abs/1810.09426) · [Fremlin on Steprāns’s approach](https://www1.essex.ac.uk/maths/people/fremlin/n14528.pdf)
 
 ## Reading · 参考
 

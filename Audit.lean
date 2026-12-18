@@ -178,6 +178,8 @@ private def requiredNames1 : Array Lean.Name := #[
     `InfinitaryCombinatorics.Invariants.Tukey.cof_le,
     `InfinitaryCombinatorics.Invariants.tower_of_dense,
     `InfinitaryCombinatorics.Invariants.tower_bounds,
+    `InfinitaryCombinatorics.Invariants.towerNumber_le_pseudoIntersectionNumber,
+    `InfinitaryCombinatorics.Invariants.pseudoIntersectionNumber_eq_towerNumber,
     `InfinitaryCombinatorics.Invariants.distributes_iff,
     `InfinitaryCombinatorics.Invariants.distributivity_le_splitting,
     `InfinitaryCombinatorics.Invariants.groupwise_bounds,
