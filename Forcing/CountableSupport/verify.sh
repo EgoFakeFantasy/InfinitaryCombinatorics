@@ -264,7 +264,12 @@ for module in SupportBound NamedStep RealTrace Reading CountableSupport CohenChe
     MatrixRectangle RectangleAppend RectangleSystem RectangleAdvance RectangleLimit \
     RectangleLaw RectangleDense RectangleTest RectangleGeneric RectangleSlot \
     RectangleEmbedding RectanglePull RectangleOutside RectangleAxis RectangleProducts \
-    RectangleNames RectangleFamily RectangleSupports RectangleCapture; do
+    RectangleNames RectangleFamily RectangleSupports RectangleCapture \
+    MatrixBits MatrixUnary MatrixLetters MatrixLetterImage MatrixReadings \
+    MatrixMatches MatrixStrong MatrixTail MatrixLCU MatrixWitness \
+    MatrixForces MatrixCohenLCU MatrixPure MatrixDensity MatrixExponent \
+    MatrixContinuum MatrixCardinality MatrixOutcome MatrixPowers MatrixCH \
+    MatrixBuild MatrixSmallFamily; do
   lean -o "$out/$module.olean" "$module.lean"
 done
 lean Audit.lean

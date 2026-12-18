@@ -167,11 +167,13 @@ theorem code_size {κ P W C} (hw : M.IsOmega ω)
   obtain_dep ⟨l, rl⟩ := ZF.exists_compositionInjection zf pairs rk hk.1
   exact ZF.exists_compositionInjection zf pairs cj rl
 
-/-- A proper forcing of density at most the old continuum cannot
-raise the size of the continuum above that old ordinal. -/
-theorem proper_continuum {κ P} (hw : M.IsOmega ω)
-    (power : M.IsPowerSetOf P ω) (card : M.IsCardinalOf pairs κ P)
-    (inf : M.IsInfiniteCardinal pairs ω κ) (size : M.CardinalLessOrEqual pairs E κ)
+/-- Any ground bound for the space of countable codes gives
+the corresponding bound for the new continuum. This separates
+properness from the particular ground cardinal arithmetic. -/
+theorem proper_continuum_of_codes {κ P} (hw : M.IsOmega ω)
+    (power : M.IsPowerSetOf P ω)
+    (codes : ∀ W C, M.IsCartesianProduct pairs W E P → M.IsFunctionSpace pairs C ω W →
+      M.CardinalLessOrEqual pairs C κ)
     (dense : ∀ p, M.mem p D → ∃ q, Below_d M D V D q p ∧ M.mem q E)
     (O : Cond_order_d M D V D) (pr : Proper_d pairs ω D V D)
     (gen : Generic_d M D V D U) (hb : U b)
@@ -183,7 +185,7 @@ theorem proper_continuum {κ P} (hw : M.IsOmega ω)
     (later).CardinalLessOrEqual (pairing ez) Q (e κ) := by
   obtain_dep ⟨W, prod⟩ := ZF.exists_cartesianProduct zf pairs E P
   obtain_dep ⟨C, space⟩ := ZF.exists_functionSpace zf pairs ω W
-  obtain_dep ⟨l, small⟩ := code_size Z hw power card inf size prod space
+  obtain_dep ⟨l, small⟩ := codes W C prod space
   obtain_dep ⟨τ, name⟩ := gname_exists_l zf (gen.proper b hb).1
   obtain_dep ⟨G, gv⟩ := name_value_l (R := V) (z := D) (U := U) name.1
   have filter := gname_value_l zf O gen name gv e chk
@@ -208,5 +210,22 @@ theorem proper_continuum {κ P} (hw : M.IsOmega ω)
       ⟨fun ix => (same i (xs i ix)).mp ix, fun iy => (same i (ys i iy)).mpr iy⟩)
   exact ZF.exists_compositionInjection (ZFC.models_zf_l ez) (pairing ez) into
     (image_injection_l e inj full small)
+
+/-- A proper forcing of density at most the old continuum cannot
+raise the size of the continuum above that old ordinal. -/
+theorem proper_continuum {κ P} (hw : M.IsOmega ω)
+    (power : M.IsPowerSetOf P ω) (card : M.IsCardinalOf pairs κ P)
+    (inf : M.IsInfiniteCardinal pairs ω κ) (size : M.CardinalLessOrEqual pairs E κ)
+    (dense : ∀ p, M.mem p D → ∃ q, Below_d M D V D q p ∧ M.mem q E)
+    (O : Cond_order_d M D V D) (pr : Proper_d pairs ω D V D)
+    (gen : Generic_d M D V D U) (hb : U b)
+    (ez : (later).Models ZFC) (e : M.Domain → (later).Domain)
+    (chk : ∀ a s, Check_d M b a s → Qval_d M D V D U s (e a))
+    (full : ∀ a y, y ∈ e a ↔ ∃ x, M.mem x a ∧ e x = y)
+    (inj : Function.Injective e) (nat : (later).IsOmega (e ω))
+    {Q} (new : (later).IsPowerSetOf Q (e ω)) :
+    (later).CardinalLessOrEqual (pairing ez) Q (e κ) := by
+  exact proper_continuum_of_codes Z hw power (fun _ _ => code_size Z hw power card inf size)
+    dense O pr gen hb ez e chk full inj nat new
 
 end InfinitaryCombinatorics.CountableSupport

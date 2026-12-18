@@ -792,3 +792,16 @@ example : Consistent laverDiagramTheory := laver_diagram_concrete
 #print axioms InfinitaryCombinatorics.Forcing.Boolean.laver_diagram_model
 #print axioms InfinitaryCombinatorics.Forcing.Boolean.laver_diagram_concrete
 end
+
+section
+open Forcing.Boolean YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project
+
+example : Derives ZFC buildCohenDiagram := derives_buildCohenDiagram
+example : Consistent cohenDiagramTheory := cohen_diagram_concrete
+
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.Iteration.matrix_chart
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.derives_cohenConsequences
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.derives_buildCohenDiagram
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.cohen_diagram_model
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.cohen_diagram_concrete
+end

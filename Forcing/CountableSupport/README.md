@@ -1873,3 +1873,37 @@ also treats the empty stage. Only the application in
   坐标滤子族。常值全子表矩阵中，任意无限地基数 μ，大小至多 μ 的地集
   的子集所成的大小至多 μ 的新族落在同一小行。除去至多 μ 个地模型指标，
   所有坐标滤子都在这条小行上泛型。一般情况下偏序指地模型偏序的像。
+
+### Strong Cohen families / Cohen 强无界族
+
+* `MatrixBits` to `MatrixStrong` read a Baire real from each copy of
+  the upstream binary Cohen poset. For every ground infinite cardinal
+  μ, all but at most μ coordinates match **every** member of a given
+  new family of size ≤ μ infinitely often. This is one sequence for
+  all μ. The exceptional set may depend on the family.
+* `MatrixTail` to `MatrixCohenLCU` give
+  `Matrix.derives_cohen_family`. Every initial segment of uncountable
+  cofinality is linearly cofinally unbounded for both eventual difference
+  and eventual domination. `MatrixSmallFamily` uses the actual internal
+  range of the restriction to ω₁.
+* `MatrixPure` to `MatrixOutcome` give `Matrix.derives_cohen_cardinal`.
+  For an infinite initial ordinal γ the forced continuum equals the
+  checked ground cardinal of the ground function space ω → γ.
+  The upper bound counts dense finite graphs of check names and uses
+  `proper_continuum_of_codes`. The lower bound uses the matching
+  property. Neither regularity nor γ^ω = γ is assumed.
+* `MatrixPowers` to `MatrixBuild` specialize to CH and γ = ω₂.
+  `derives_cohen_two` proves the construction sentence in ZFC.
+  `model_of_build` realizes its conclusion using a countable CH ground,
+  the terminal row and the forcing truth theorem.
+
+`MatrixBits` 至 `MatrixStrong` 在上游二进制 Cohen 偏序上逐坐标读取函数。
+对任一旧无限基数 μ 和终扩张中大小至多 μ 的新函数族，至多 μ 个例外坐标
+之外，每个坐标函数都与该族每个成员无穷多次相等。同一序列适用于所有 μ。
+`MatrixTail` 至 `MatrixCohenLCU` 在每个共尾数不可数的初段上同时给出
+最终不同与最终支配的线性共尾无界见证。`MatrixSmallFamily` 取其前 ω₁ 项
+的内部值域。`MatrixPure` 至 `MatrixOutcome` 用检查名构成的有限图稠密集
+以及 proper 力迫读码定理给出上界，用同时相等性质给出下界。对无限基数 γ，
+新连续统恰为旧模型中 γ^ω 的检查像，允许 γ 奇异。
+`MatrixPowers` 至 `MatrixBuild` 证明 CH 下取 γ = ω₂ 的对象 ZFC 构造定理，
+并用可数 CH 地模型、终行泛型及真值定理实现其结论。
