@@ -36,11 +36,12 @@ set_predicate Packed_d / packed_m (b N F r) in M :=
 /-- Form a single small name from the signed decisions. A
 condition appears with the checked element, without any dependence
 on which generic will be used to read the name. -/
-theoremₛ pack (hw : M.IsOmega w) (O : order D V D) (hb : M.mem b D)
+theoremₛ pack_in (hw : M.IsOmega w) (O : order D V D) (hb : M.mem b D)
+    (dense : Dense_set_d M D V D E)
     (inf : M.IsInfiniteCardinal pairs w ν) (cc : Ccc_d M pairs ν D V D)
     (size : card N ν) (t : M.Domain) :
-    ∃ F r, Table_d M b D V N t F ∧ Packed_d M b N F r ∧ Nice_d pairs ν b D N r := by
-  obtain_dep ⟨F,S,tab,sub,sm,all⟩ := table Z hw O inf cc size b t
+    ∃ F r, Table_d M b D V N t F ∧ Packed_d M b N F r ∧ Nice_d pairs ν b E N r := by
+  obtain_dep ⟨F,S,tab,sub,sm,all⟩ := table_in Z hw O dense inf cc size b t
   obtain_dep ⟨C,hc,_⟩ := check_image_l zf hb N
   obtainₛ W,prod := ⟪C × S⟫ using pairs
   obtainₛ r,cut := ⟪u ∈ W | ∃ s p, kpair_sat_l(u,s,p) ∧ ∃ i ∈ N, ∃ A,
@@ -66,6 +67,12 @@ theoremₛ pack (hw : M.IsOmega w) (O : order D V D) (hb : M.mem b D)
   obtain_dep ⟨g,hg⟩ := ZF.infinite_product_l pairs zf hw inf
     (ZF.exists_compositionInjection zf pairs hu hv) sm prod
   exact ZF.exists_compositionInjection zf pairs hf hg
+
+theoremₛ pack (hw : M.IsOmega w) (O : order D V D) (hb : M.mem b D)
+    (inf : M.IsInfiniteCardinal pairs w ν) (cc : Ccc_d M pairs ν D V D)
+    (size : card N ν) (t : M.Domain) :
+    ∃ F r, Table_d M b D V N t F ∧ Packed_d M b N F r ∧ Nice_d pairs ν b D N r :=
+  pack_in Z hw O hb (dense_self Z O) inf cc size t
 
 include Z in
 theoremₛ simple_value (O : order D V D) (gen : Generic_d M D V D Ω)

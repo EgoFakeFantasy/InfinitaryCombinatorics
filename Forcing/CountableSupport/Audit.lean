@@ -130,6 +130,7 @@ import PredictionGood
 import PredictionFamily
 import RestrictedRandomLaw
 import RestrictedLaw
+import BookkeepingLaw
 import Lean
 
 open InfinitaryCombinatorics.CountableSupport
@@ -1445,6 +1446,12 @@ open InfinitaryCombinatorics.CountableSupport
 #print axioms Guardrail.Restricted.hechler_generic
 #print axioms Guardrail.Restricted.loc_generic
 #print axioms Guardrail.Restricted.derives_law
+
+#print axioms Submatrix.pack_in
+#print axioms Guardrail.Prediction.capture_small
+#print axioms Guardrail.Bookkeeping.recover
+#print axioms Guardrail.Bookkeeping.family
+#print axioms Guardrail.Bookkeeping.derives_law
 
 set_option maxHeartbeats 0 in
 open Lean Elab Command in

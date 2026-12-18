@@ -338,7 +338,9 @@ for module in SupportBound NamedStep RealTrace Reading CountableSupport CohenChe
     RestrictedRandomTail RestrictedRandomBase RestrictedRandomClosure RestrictedRandomOrder RestrictedRandomDense \
     RestrictedRandomRead RestrictedRandomPoint RestrictedRandomOffer RestrictedRandomGeneric RestrictedRandomLaw \
     RestrictedStem RestrictedTrim RestrictedDemands RestrictedCentered RestrictedDomination \
-    RestrictedCapture RestrictedOffer RestrictedSolution RestrictedGeneric RestrictedLaw; do
+    RestrictedCapture RestrictedOffer RestrictedSolution RestrictedGeneric RestrictedLaw \
+    BookkeepingBlock BookkeepingLength BookkeepingCofinality BookkeepingNames BookkeepingSchedule \
+    BookkeepingTasks BookkeepingPrefix BookkeepingDecode BookkeepingSections BookkeepingLaw; do
   lean -o "$out/$module.olean" "$module.lean"
 done
 lean Audit.lean
