@@ -73,6 +73,7 @@ import CategoryHechler
 import CategoryEstimates
 import CategoryHitReduction
 import CategoryEquality
+import CategorySimultaneous
 import Lean
 
 open InfinitaryCombinatorics.CountableSupport
@@ -892,6 +893,11 @@ open InfinitaryCombinatorics.CountableSupport
 #print axioms BaireCategory.non_iff_difference
 #print axioms BaireCategory.same_minimum
 #print axioms BaireCategory.category_equivalence
+
+#print axioms BaireCategory.incidence_to_reaping
+#print axioms BaireCategory.common_split
+#print axioms BaireCategory.omega_split_of_non
+#print axioms BaireCategory.cov_le_reap
 
 set_option maxHeartbeats 0 in
 open Lean Elab Command in

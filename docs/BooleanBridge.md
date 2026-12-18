@@ -753,3 +753,33 @@ same respective values for every width with infinite positive support.
 `derives_categoryEd` 在对象理论 ZFC 中证明上述两个等式及对应最小值
 的存在性。对每个候选基数，原有的最小值谓词逐个等价。
 所有正支撑无限的宽度也给出相同的两个反局部化指标。
+
+### Category and slaloms across iterations / 迭代模型中的纲与局部化
+
+`derives_categorySplitting` proves 𝔰 ≤ 𝔰ω ≤ non(ℳ) and cov(ℳ) ≤ 𝔯 in object ZFC,
+including the existence of all minima. The zero-fiber map witnesses the first
+comparison with category. The countable union of its exceptional sets gives
+one splitter for every row of an internal sequence.
+
+Each entry uses the original iteration of length ω₂ over CH. Its forcing
+sentence retains the old terminal sentence as a conjunct. Its consistency
+proof extends the theory in the **same** structure. The table lists additional
+values. Here 1 and 2 stand for ℵ₁ and ℵ₂, respectively.
+
+| Forcing / 力迫 | Additional values / 新增取值 | Consistency / 一致性 |
+| --- | --- | --- |
+| Miller | add(ℳ) = cov(ℳ) = d(≠*) = d(aLc) = b(Loc) = 1, cof(ℳ) = d(Loc) = 2 | `miller_category_concrete` |
+| Sacks, Silver | add(ℳ) = cov(ℳ) = d(≠*) = d(aLc) = b(Loc) = 1 | `sacks_lower_concrete`, `silver_lower_concrete` |
+| Laver, Mathias | non(ℳ) = cof(ℳ) = b(≠*) = b(aLc) = d(Loc) = 2 | `laver_upper_concrete`, `mathias_upper_concrete` |
+| ED, anti-localization | b(Loc) = 1, d(Loc) = 2 | `ed_mixed_concrete`, `anti_mixed_concrete` |
+| Hechler | b(≠*) = d(≠*) = b(aLc) = d(aLc) = d(Loc) = 2 | `hechler_widths_concrete` |
+
+The quantifiers include new widths. For b(Loc) use any divergent width,
+for d(Loc) any eventually positive width, and for aLc any width with infinite
+positive support. The latter two conditions differ, as witnessed by alternating
+zero and one. See `CategoryTransfer` for the hypotheses of each implication.
+
+对象 ZFC 证明 𝔰 ≤ 𝔰ω ≤ non(ℳ) 和 cov(ℳ) ≤ 𝔯，并证明各最小值存在。每行沿用 CH 地模型上
+长度为 ω₂ 的迭代，表中 1、2 分别表示 ℵ₁、ℵ₂。新旧取值由同一个扩张同时实现。
+b(Loc) 量化所有趋向无穷的宽度，d(Loc) 量化所有最终为正的宽度，aLc 量化正支撑无限
+的所有宽度，均包括扩张中新出现的函数。零与一交替的宽度区分了后两项条件。

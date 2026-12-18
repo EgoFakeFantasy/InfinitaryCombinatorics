@@ -107,7 +107,8 @@ roots = ["SupportBound", "NamedStep", "RealTrace", "Reading", "CountableSupport"
   "CategoryBudgets", "CategoryPositive", "CategoryHitReduction",
   "CategoryProposals", "CategoryFresh", "CategoryPartial", "CategoryCrossing", "CategoryTrials",
   "CategoryTimed", "CategoryChallenges", "CategoryDoubleMatch", "CategoryDoublePositive", "CategoryDifference",
-  "CategoryEquality"]
+  "CategoryEquality",
+  "CategorySplitting", "CategoryReaping", "CategorySimultaneous"]
 
 [[require]]
 name = "YesMetaZFC"

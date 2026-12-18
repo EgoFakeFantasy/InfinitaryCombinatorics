@@ -458,3 +458,44 @@ example : Derives ZFC categoryEd := derives_categoryEd
 #print axioms InfinitaryCombinatorics.Forcing.Boolean.Iteration.difference_values
 #print axioms InfinitaryCombinatorics.Forcing.Boolean.derives_categoryEd
 end
+
+section
+open Forcing.Boolean YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project
+
+example : Derives ZFC categorySplitting := derives_categorySplitting
+example : Derives ZFC buildMillerCategory := derives_buildMillerCategory
+example : Derives ZFC buildSacksLower := derives_buildSacksLower
+example : Derives ZFC buildSilverLower := derives_buildSilverLower
+example : Derives ZFC buildLaverUpper := derives_buildLaverUpper
+example : Derives ZFC buildMathiasUpper := derives_buildMathiasUpper
+example : Derives ZFC buildEDMixed := derives_buildEDMixed
+example : Derives ZFC buildAntiMixed := derives_buildAntiMixed
+example : Derives ZFC buildHechlerWidths := derives_buildHechlerWidths
+
+example : Consistent millerCategoryTheory := miller_category_concrete
+example : Consistent perfectLowerTheory := sacks_lower_concrete
+example : Consistent perfectLowerTheory := silver_lower_concrete
+example : Consistent laverUpperTheory := laver_upper_concrete
+example : Consistent mathiasUpperTheory := mathias_upper_concrete
+example : Consistent mixedTheory := ed_mixed_concrete
+example : Consistent mixedTheory := anti_mixed_concrete
+example : Consistent hechlerWidthsTheory := hechler_widths_concrete
+
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.derives_categorySplitting
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.derives_buildMillerCategory
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.derives_buildSacksLower
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.derives_buildSilverLower
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.derives_buildLaverUpper
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.derives_buildMathiasUpper
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.derives_buildEDMixed
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.derives_buildAntiMixed
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.derives_buildHechlerWidths
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.miller_category_concrete
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.sacks_lower_concrete
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.silver_lower_concrete
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.laver_upper_concrete
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.mathias_upper_concrete
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.ed_mixed_concrete
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.anti_mixed_concrete
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.hechler_widths_concrete
+end

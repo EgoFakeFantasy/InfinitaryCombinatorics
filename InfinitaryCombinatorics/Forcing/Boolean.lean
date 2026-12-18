@@ -37,3 +37,4 @@ import InfinitaryCombinatorics.Forcing.Boolean.ConcreteHechlerCategory
 import InfinitaryCombinatorics.Forcing.Boolean.ConcreteLocalCategory
 import InfinitaryCombinatorics.Forcing.Boolean.LocalExistence
 import InfinitaryCombinatorics.Forcing.Boolean.DifferenceCategory
+import InfinitaryCombinatorics.Forcing.Boolean.StemWidths
