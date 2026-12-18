@@ -18,22 +18,20 @@ variable {ρ : Env M 0}
 local_alias "iter" => Row_iteration_d pairs true ω b (successor (Definable.nameSchema formula)) ρ δ F K
 local_alias "later" => extension_l M zf D V D U
 
-/-- For the given checked embedding, the same family is still MAD and
-tight, even for new positive rows. In fact the witness can always
-be chosen from the checked *ground* ideal. No countability of the
-ambient model, CH, or bound on the length is assumed. -/
-theorem tight_mad_all
-    (hw : M.IsOmega ω) (it : iter) (mad : MadFamily_d pairs ω A) (tight : Tight_d pairs ω A)
+/-- Apply one-member diagonalization to the whole old ideal. All
+witnesses for the new rows then come from that same ideal. -/
+theorem tight_mad_of_one_hit {θ : UnarySchema 2}
+    (hw : M.IsOmega ω) (it : Row_iteration_d pairs true ω b (successor (Definable.nameSchema θ)) ρ δ F K) (mad : MadFamily_d pairs ω A) (tight : Tight_d pairs ω A)
     (hd : Entry_d M γ D F) (hv : Entry_d M γ V K) (gen : Generic_d M D V D U)
     (ez : (later).Models ZFC) (e : M.Domain → (later).Domain)
-    (chk : ∀ a s, Check_d M b a s → Qval_d M D V D U s (e a))
+    (carry : ∀ B, OneHit_d pairs ω B → OneHit_d (pairing ez) (e ω) (e B))
     (full : ∀ a y, y ∈ e a ↔ ∃ x, M.mem x a ∧ e x = y) (inj : Function.Injective e) :
     MadFamily_d (pairing ez) (e ω) (e A) ∧ Tight_d (pairing ez) (e ω) (e A) ∧
       ∀ R, PositiveRows_d (pairing ez) (e ω) (e A) R →
         ∃ X, IdealSmall_d pairs ω A X ∧ HitsRows_d (later) (e ω) R (e X) := by
   have st := it.1.stages γ D V hd hv
   obtain_dep ⟨B, old, hit⟩ := ideal_diagonalization Z hw mad tight
-  have good := Values.miller_preserves_one_hit Z hw hit it hd hv gen ez e chk
+  have good := carry B hit
   have small : ∀ X, X ∈ e B → IdealSmall_d (pairing ez) (e ω) (e A) X := by
     intro X hx
     obtain_dep ⟨x, xb, rfl⟩ := (full B X).mp hx
@@ -65,6 +63,22 @@ theorem tight_mad_all
   obtain_dep ⟨t, tx, rfl⟩ := (full x i).mp ix
   exact ⟨t, tx, mem.mp iy, mem.mp ni⟩
 
+
+/-- For the given checked embedding, the same family is still MAD and
+tight, even for new positive rows. In fact the witness can always
+be chosen from the checked *ground* ideal. No countability of the
+ambient model, CH, or bound on the length is assumed. -/
+theorem tight_mad_all
+    (hw : M.IsOmega ω) (it : iter) (mad : MadFamily_d pairs ω A) (tight : Tight_d pairs ω A)
+    (hd : Entry_d M γ D F) (hv : Entry_d M γ V K) (gen : Generic_d M D V D U)
+    (ez : (later).Models ZFC) (e : M.Domain → (later).Domain)
+    (chk : ∀ a s, Check_d M b a s → Qval_d M D V D U s (e a))
+    (full : ∀ a y, y ∈ e a ↔ ∃ x, M.mem x a ∧ e x = y) (inj : Function.Injective e) :
+    MadFamily_d (pairing ez) (e ω) (e A) ∧ Tight_d (pairing ez) (e ω) (e A) ∧
+      ∀ R, PositiveRows_d (pairing ez) (e ω) (e A) R →
+        ∃ X, IdealSmall_d pairs ω A X ∧ HitsRows_d (later) (e ω) R (e X) :=
+  tight_mad_of_one_hit Z hw it mad tight hd hv gen ez e
+    (fun _ hit => Values.miller_preserves_one_hit Z hw hit it hd hv gen ez e chk) full inj
 
 end Miller
 

@@ -35,40 +35,51 @@ set_predicate Partial_d / partial_m (A n p D X) in M using I :=
 
 /-- Thin below the nodes of a finite level one at a time. Later grafts
 may shrink the other tails but never lose their dense witnesses. -/
-theoremₛ handles (hw : M.IsOmega ω) (pos : ord) (hp : M.mem p A) (hn : M.mem n ω)
-    (dense : Dense_set_d M A T A D) : ∃ q, Handles_d pairs A n p D q := by
+theoremₛ handles_in (hw : M.IsOmega ω) (pos : ord) {E}
+    (subE : M.MemberSubset E A) (hp : M.mem p E) (hn : M.mem n ω)
+    (reply : ∀ u, M.mem u E → ∀ s, M.mem s u → M.IsSequenceOfLength pairs s n →
+      ∃ q, M.mem q E ∧ Keeps_d pairs n u q ∧ ∃ d, Laver.Covers_d M E s q D d) :
+    ∃ q, Handles_d pairs E n p D q := by
   obtainₛ L,level := ⟪s ∈ p | Formula.satisfies_isSequenceOfLength_iff(s,n)⟫ using pairs
-  have h := ((pos.cond p).mp hp).1
+  have h := ((pos.cond p).mp (subE p hp)).1
   have fin := finite_level Z hw h.2.1 h.1 hn (L := L) fun s hs =>
     ⟨h.2.2.1.1 s ((level s).mp hs).1,((level s).mp hs).2⟩
-  let η := ((((Definable.nilEnv p).push A).push n).push p).push D
+  let η := ((((Definable.nilEnv p).push E).push n).push p).push D
   let φ : UnarySchema 4 := { code := closedₛ partial_m (.bound 4) (.bound 3) (.bound 2) (.bound 1) .newest }
-  have read X : φ.denote η X ↔ Partial_d pairs A n p D X :=
+  have read X : φ.denote η X ↔ Partial_d pairs E n p D X :=
     readₛ partial_sat_l pairs Z.1 (η.push X) (.bound 4) (.bound 3) (.bound 2) (.bound 1) .newest
   suffices φ.denote η L by
     obtain_dep ⟨q,hq,keep,hits⟩ := (read L).mp this (fun s => (level s).mp)
     exact ⟨q,hq,keep,fun s hs ls => hits s ((level s).mpr ⟨keep.1 s hs,ls⟩)⟩
   apply ZF.finite_ind_l pairs zf hw φ η _ _ L fin
-  · intro E empty
-    exact (read E).mpr fun _ => ⟨p,hp,⟨fun _ e => e,fun _ e _ => e⟩,
+  · intro O empty
+    exact (read O).mpr fun _ => ⟨p,hp,⟨fun _ e => e,fun _ e _ => e⟩,
       fun s hs => (empty s hs).elim⟩
   intro X s Y _ ih add
   apply (read Y).mpr
   intro sub
   obtain_dep ⟨u,hu,keep,hits⟩ := (read X).mp ih fun t ht => sub t ((add t).mpr (.inl ht))
   obtain ⟨hs,ls⟩ := sub s ((add s).mpr (.inr rfl))
-  obtain_dep ⟨v,hv,cut⟩ := narrow Z hw pos hu (keep.2 s hs ls)
-  obtain_dep ⟨r,hr,rd⟩ := dense.2 v hv (fun e => KP.mem_irrefl_d kp A (e ▸ hv))
-  have rv := ((pos.edge r v).mp hr.2.2).2.2
-  have sr := contains Z hw ((pos.cond r).mp hr.1).1 (h.2.2.1.1 s hs)
-    (fun t ht => ((cut t).mp (rv t ht)).2)
-  obtain_dep ⟨q,hq,kq,above⟩ := graft Z hw pos hu hr.1 sr ls (fun t ht => ((cut t).mp (rv t ht)).1)
+  obtain_dep ⟨q,hq,kq,hit⟩ := reply u hu s (keep.2 s hs ls) ls
   refine ⟨q,hq,⟨go kq.1 keep.1,fun t ht lt => kq.2 t (keep.2 t ht lt) lt⟩,?_⟩
   intro t ht
   rcases (add t).mp ht with old | rfl
   · obtain_dep ⟨d,da,dd,cover⟩ := hits t old
     exact ⟨d,da,dd,fun y hy => cover y (kq.1 y hy)⟩
-  exact ⟨r,hr.1,rd,above⟩
+  exact hit
+
+theoremₛ handles (hw : M.IsOmega ω) (pos : ord) (hp : M.mem p A) (hn : M.mem n ω)
+    (dense : Dense_set_d M A T A D) : ∃ q, Handles_d pairs A n p D q := by
+  refine handles_in Z hw pos (E := A) (fun _ h => h) hp hn ?_
+  intro u hu s hs ls
+  have h := ((pos.cond u).mp hu).1
+  obtain_dep ⟨v,hv,cut⟩ := narrow Z hw pos hu hs
+  obtain_dep ⟨r,hr,rd⟩ := dense.2 v hv (fun e => KP.mem_irrefl_d kp A (e ▸ hv))
+  have rv := ((pos.edge r v).mp hr.2.2).2.2
+  have sr := contains Z hw ((pos.cond r).mp hr.1).1 (h.2.2.1.1 s hs)
+    (fun t ht => ((cut t).mp (rv t ht)).2)
+  obtain_dep ⟨q,hq,kq,above⟩ := graft Z hw pos hu hr.1 sr ls (fun t ht => ((cut t).mp (rv t ht)).1)
+  exact ⟨q,hq,kq,r,hr.1,rd,above⟩
 
 variable (I : kpair_convention_l.Interpretation M) in
 set_predicate Fork_d / fork_m (ω B p s k) in M using I :=

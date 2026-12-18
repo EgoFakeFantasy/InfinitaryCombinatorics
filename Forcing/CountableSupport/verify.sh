@@ -201,7 +201,9 @@ for module in SupportBound NamedStep RealTrace Reading CountableSupport CohenChe
     SilverLower SilverReaping \
     PPointBatches PPointSchedule PPointStrategy PPointPlay SacksSide \
     SacksMenu SacksUnion SacksFrames SacksMoves SacksDecisions \
-    SacksPPoint SacksReaping; do
+    SacksPPoint SacksReaping \
+    BinaryTraceGraft BinaryTraceFront BinaryTrace MadGuides MadTraceValue \
+    BinaryPreservation; do
   lean -o "$out/$module.olean" "$module.lean"
 done
 lean Audit.lean

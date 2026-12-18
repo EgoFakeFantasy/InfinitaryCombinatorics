@@ -674,3 +674,21 @@ example : Consistent sacksReapingTheory := sacks_reaping_concrete
 #print axioms InfinitaryCombinatorics.Forcing.Boolean.sacks_reaping_model
 #print axioms InfinitaryCombinatorics.Forcing.Boolean.sacks_reaping_concrete
 end
+
+section
+open Forcing.Boolean YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project
+
+example : Derives ZFC buildSilverTight := derives_buildSilverTight
+example : Consistent silverTightTheory := silver_tight_concrete
+
+example : Derives ZFC buildSacksTight := derives_buildSacksTight
+example : Consistent sacksTightTheory := sacks_tight_concrete
+
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.Iteration.small_tight
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.derives_buildSilverTight
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.silver_tight_model
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.silver_tight_concrete
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.derives_buildSacksTight
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.sacks_tight_model
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.sacks_tight_concrete
+end

@@ -30,16 +30,20 @@ theoremₛ preserves (proof : Derives ZFC (keepsNonmeager θ₀))
     Miller.CheckedAt Z Property w X b D V G₀ :=
   CheckedLaw.preserves_support Z θ₀ schema true Property read proof hw pos it hd hv gen
 
+theoremₛ derives_nonmeager (spec : Definable.Ordered.{0} θ₀)
+    (proper : Definable.IsProper.{0} θ₀) (guide : RowQuotient.Guides.{0} θ₀) :
+    Derives ZFC (keepsNonmeager θ₀) := by
+  apply CheckedLaw.derives_support _ _ _ Property read
+  intro N C enum onto w X b δ F K i D V G hw pos it hd hv gen
+  obtain ⟨rule,pr⟩ := rules C hw (Definable.factor C θ₀ proper (Definable.nilEnv w))
+  exact preserve_trace C enum onto hw rule pr it hd hv
+    (fun _ => RowQuotient.trace_seed_for C spec guide enum onto hw it hd hv) pos gen
+
 /-- Countable support Miller iterations preserve every old nonmeager
 subset of Baire space. The successor trace and properness proofs are
 shared with the simultaneous splitting calculation. -/
-theoremₛ derives_millerNonmeager : Derives ZFC (keepsNonmeager Miller.formula) := by
-  apply CheckedLaw.derives_support _ _ _ Property read
-  intro N C enum onto w X b δ F K i D V G hw pos it hd hv gen
-  obtain ⟨rule,pr⟩ := rules C hw (Definable.factor C Miller.formula
-    Miller.presentation.projections (Definable.nilEnv w))
-  exact preserve_trace C enum onto hw rule pr it hd hv
-    (fun _ => RowQuotient.miller_trace_seed C enum onto hw it hd hv) pos gen
+theoremₛ derives_millerNonmeager : Derives ZFC (keepsNonmeager Miller.formula) :=
+  derives_nonmeager _ Miller.ordered Miller.presentation.projections RowQuotient.miller_guides
 
 end BaireCategory
 

@@ -18,22 +18,32 @@ variable {ρ : Env M 0}
 local_alias "iter" => Row_iteration_d pairs true ω b (successor (Definable.nameSchema formula)) ρ δ F K
 local_alias "later" => extension_l M zf D V D U
 
+/-- A factor that can meet the projected trace requests of a lifted
+hull preserves diagonalization at every stage of its proper iteration. -/
+theorem one_hit_all_for {θ : UnarySchema 2}
+    (spec : Definable.Ordered.{u} θ) (proper : Definable.IsProper.{u} θ)
+    (guide : Guides.{u} θ) (enum : Nat → M.Domain) (onto : Function.Surjective enum)
+    (hw : M.IsOmega ω) (it : Row_iteration_d pairs true ω b (successor (Definable.nameSchema θ)) ρ δ F K) (fam : OneHit_d pairs ω A)
+    (hd : Entry_d M γ D F) (hv : Entry_d M γ V K) (gen : Generic_d M D V D U) :
+    CheckedAt Z (fun _ C => OneHit_d (pairing C)) ω A b D V U := by
+  by_cases h : ∃ i, M.mem i γ
+  · have ord := it.1.conditions.1.mem ((it.1.conditions.2.2 γ).mpr ⟨D, hd⟩)
+    have bg := ord.empty_mem_of_nonempty kp h it.1.empty
+    obtain ⟨rule, pr⟩ := rules Z hw (Definable.factor Z θ proper ρ)
+    exact one_hit_of_trace Z enum onto hw fam rule pr it bg hd hv
+      (trace_seed_for Z spec guide enum onto hw it hd hv) gen
+  exact checked_zero Z _ (oneHit_m (.bound 1) .newest)
+    (fun _ C η => oneHit_sat_l (pairing C) C.1 η (.bound 1) .newest)
+    (fun i hi => h ⟨i, hi⟩) (it.1.stages γ D V hd hv) gen fam
+
 /-- The one-member diagonalization property survives all rows of
 the countable-support Miller iteration. No CH assumption is needed
 for preservation, and no bound is placed on the iteration length. -/
 theorem one_hit_all (enum : Nat → M.Domain) (onto : Function.Surjective enum)
     (hw : M.IsOmega ω) (it : iter) (fam : OneHit_d pairs ω A)
     (hd : Entry_d M γ D F) (hv : Entry_d M γ V K) (gen : Generic_d M D V D U) :
-    CheckedAt Z (fun _ C => OneHit_d (pairing C)) ω A b D V U := by
-  by_cases h : ∃ i, M.mem i γ
-  · have ord := it.1.conditions.1.mem ((it.1.conditions.2.2 γ).mpr ⟨D, hd⟩)
-    have bg := ord.empty_mem_of_nonempty kp h it.1.empty
-    obtain ⟨rule, pr⟩ := rules Z hw (Definable.factor Z formula presentation.projections ρ)
-    exact one_hit_of_trace Z enum onto hw fam rule pr it bg hd hv
-      (miller_trace_seed Z enum onto hw it hd hv) gen
-  exact checked_zero Z _ (oneHit_m (.bound 1) .newest)
-    (fun _ C η => oneHit_sat_l (pairing C) C.1 η (.bound 1) .newest)
-    (fun i hi => h ⟨i, hi⟩) (it.1.stages γ D V hd hv) gen fam
+    CheckedAt Z (fun _ C => OneHit_d (pairing C)) ω A b D V U :=
+  one_hit_all_for Z ordered presentation.projections miller_guides enum onto hw it fam hd hv gen
 
 /-- For the given checked embedding, the same family is still MAD and
 still meets positive rows, including rows new to the extension. -/
