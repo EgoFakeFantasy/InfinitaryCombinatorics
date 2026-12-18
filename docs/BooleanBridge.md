@@ -699,3 +699,13 @@ The ZFC comparisons are in `BaireCategory.derives_laws`.
 `ConcreteFour` 沿用同一迭代及泛型，计算包含序的两个最小基数。
 两个迭代模型都满足上述等式与严格分离。无附加假设的指标比较见
 `BaireCategory.derives_laws`。
+
+### Hechler and the category identities / Hechler 模型与第一纲恒等式
+
+`ConcreteHechlerCategory` combines the earlier Hechler extension with
+`BaireCategory.derives_identities` and the coloured-stem projection.
+The four category characteristics are all ℵ₂ in the same model as
+𝔟 = 𝔡 = 𝔞 = 𝔯 = 𝔲 = 𝔦 = 𝔠 = ℵ₂.
+
+`ConcreteHechlerCategory` 利用词干到 Cohen 力迫的投影与第一纲理想的
+恒等式，在上述 Hechler 扩张中同时得到四个第一纲不变量均为 ℵ₂。

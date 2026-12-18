@@ -69,6 +69,7 @@ import BlockModels
 import MadBlockModels
 import CategoryModels
 import CategoryFour
+import CategoryHechler
 import Lean
 
 open InfinitaryCombinatorics.CountableSupport
@@ -808,6 +809,27 @@ open InfinitaryCombinatorics.CountableSupport
 #print axioms BaireCategory.full_values
 #print axioms BaireCategory.ed_four
 #print axioms BaireCategory.anti_four
+
+#print axioms BaireCategory.splice
+#print axioms BaireCategory.restore
+#print axioms BaireCategory.reach
+#print axioms BaireCategory.ready_except
+#print axioms BaireCategory.schedule
+#print axioms BaireCategory.follow_word
+#print axioms BaireCategory.exceptional_set
+#print axioms BaireCategory.budgets
+#print axioms BaireCategory.successful
+#print axioms BaireCategory.respond
+#print axioms BaireCategory.common_pattern
+#print axioms BaireCategory.common_bound
+#print axioms BaireCategory.add_eq_min
+#print axioms BaireCategory.product_base
+#print axioms BaireCategory.cof_eq_max
+#print axioms BaireCategory.equations
+#print axioms BaireCategory.derives_identities
+#print axioms BaireCategory.at_high_b
+#print axioms BaireCategory.high_hechler
+#print axioms BaireCategory.hechler_category
 
 set_option maxHeartbeats 0 in
 open Lean Elab Command in

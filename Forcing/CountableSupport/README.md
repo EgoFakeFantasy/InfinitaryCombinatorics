@@ -862,3 +862,25 @@ Fréchet-linked 性。不可数共尾极限读取有限块编码，可数共尾�
 原函数就最终受这个估计支配。由此构造从隶属关系到最终支配、从最终支配到包含关系的 Tukey 映射并取对偶，
 用编码计算共尾基的大小。对象层给出上述 ZFC 不等式，在两个迭代模型中
 四个取值与已有指标同时成立。
+
+### Category identities / 第一纲理想的恒等式
+
+* `CategorySplice` through `CategoryResponse`. For each meager X there
+  is a meager set of bad patterns. Outside it, any fixed pattern enters
+  every dense row after every finite initial change. A single function
+  then bounds the lengths needed for the first n rows at trial n.
+  A pattern and any eventual upper bound for its costs give a meager
+  superset of X.
+* `CategoryAdditivity` chooses one pattern for a small family before
+  bounding its response functions. `CategoryCofinality` uses every pair
+  from a nonmeager set and a dominating family.
+  `BaireCategory.derives_identities` proves both ZFC equalities
+  add(ℳ) = min{𝔟, cov(ℳ)} and cof(ℳ) = max{𝔡, non(ℳ)}.
+* `CategoryHechler` combines the projection to Cohen forcing with
+  𝔟 = 𝔠 and the additivity identity in the ω₂-stage Hechler model.
+
+对每个第一纲集，除去一个第一纲的例外集后，剩下的每个实数即使任意
+改写有限前缀，仍能进入每行稠密开集。选定这个实数后才确定代价函数，
+记录第 n 次试验进入前 n 行所需的长度。对加性，先找一个共同实数再控制
+所有代价。对共尾性，取非第一纲集与支配族的乘积。由此在 ZFC 中证明
+上述两条恒等式。Hechler 模型还用到 Cohen 投影及已证的 𝔟 = 𝔠。
