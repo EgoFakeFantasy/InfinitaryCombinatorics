@@ -20,13 +20,20 @@ namespace Miller
 variable {ρ : Env M 0}
 local_alias "iter" => Row_iteration_d pairs true ω b (successor (Definable.nameSchema formula)) ρ δ F K
 
-/-- Miller preservation at every internal length. No preservation
-hypothesis on the strict prefixes remains in the conclusion. -/
-theorem pbase_all {X} (enum : Nat → M.Domain) (onto : Function.Surjective enum)
-    (hw : M.IsOmega ω) (it : iter) (base : PBase_d pairs ω X)
+/-- Countable-support preservation of a P-point base for any proper
+history with preservation across adjacent rows. The fusion at limits
+depends on all earlier generics and is independent of the iterand. -/
+theorem pbase_all_for {X} {n} {φ : BinarySchema (n+4)} {ρ : Env M n}
+    (enum : Nat → M.Domain) (onto : Function.Surjective enum)
+    (hw : M.IsOmega ω) (base : PBase_d pairs ω X)
+    (rule : Row_rule_d pairs true ω φ ρ) (pr : Row_pr_rule_d pairs φ ρ)
+    (it : Row_iteration_d pairs true ω b φ ρ δ F K)
+    (step : ∀ i j C S B R, M.SuccessorOf i j → Entry_d M j C F → Entry_d M j S K →
+      Entry_d M i B F → Entry_d M i R K → ∀ G, Generic_d M B R B G →
+      CheckedAt Z (fun _ C => PBase_d (pairing C)) ω X b C S (fun p => M.mem p C ∧ G p) →
+      CheckedAt Z (fun _ C => PBase_d (pairing C)) ω X b B R G)
     (hd : Entry_d M γ D F) (hv : Entry_d M γ V K) (gen : Generic_d M D V D U) :
     CheckedAt Z (fun _ C => PBase_d (pairing C)) ω X b D V U := by
-  obtain ⟨rule, pr⟩ := rules Z hw (Definable.factor Z formula presentation.projections ρ)
   have ord i B (hb : Entry_d M i B F) :=
     it.1.conditions.1.mem ((it.1.conditions.2.2 i).mpr ⟨B, hb⟩)
   have advance i B R (hb : Entry_d M i B F) (hr : Entry_d M i R K)
@@ -42,7 +49,7 @@ theorem pbase_all {X} (enum : Nat → M.Domain) (onto : Function.Surjective enum
     · exact checked_zero Z _ (pBase_m (.bound 1) .newest)
         (fun _ C η => pBase_sat_l (pairing C) C.1 η (.bound 1) .newest) zero row g base
     · obtain_dep ⟨C, S, hc, hs⟩ := prefix_rows Z it.1 hb h.predecessor_mem
-      exact pbase_successor Z hw it h hc hs hb hr g (prev j h.predecessor_mem C S hc hs)
+      exact step i j C S B R h hc hs hb hr G g (prev j h.predecessor_mem C S hc hs)
     by_cases cf : M.IsCofinality pairs ω i
     · have step := RowQuotient.base_steps Z enum onto hw base rule pr it cf hb hr ih
       have proper := row_iteration_proper_l Z hw rule pr it i B R hb hr
@@ -59,6 +66,17 @@ theorem pbase_all {X} (enum : Nat → M.Domain) (onto : Function.Surjective enum
   exact checked_all_induction Z _ (pBase_m (.bound 1) .newest)
     (fun _ C η => pBase_sat_l (pairing C) C.1 η (.bound 1) .newest) enum onto
     (pBase_m_freeClosed _ _ rfl rfl) it.1 (ord γ D hd) hd hv (fun i _ => advance i)
+
+/-- Miller preservation at every internal length. No preservation
+hypothesis on the strict prefixes remains in the conclusion. -/
+theorem pbase_all {X} (enum : Nat → M.Domain) (onto : Function.Surjective enum)
+    (hw : M.IsOmega ω) (it : iter) (base : PBase_d pairs ω X)
+    (hd : Entry_d M γ D F) (hv : Entry_d M γ V K) (gen : Generic_d M D V D U) :
+    CheckedAt Z (fun _ C => PBase_d (pairing C)) ω X b D V U := by
+  obtain ⟨rule, pr⟩ := rules Z hw (Definable.factor Z formula presentation.projections ρ)
+  exact pbase_all_for Z enum onto hw base rule pr it
+    (fun _ _ _ _ _ _ h hc hs hb hr _ g => pbase_successor Z hw it h hc hs hb hr g)
+    hd hv gen
 
 end Miller
 

@@ -1357,3 +1357,23 @@ requests. The proof of the lower bound only needs this property.
   终模型中任何小于该长度终模型共尾度的实数族，都可在同一前缀读取其成员。
   所以下一个 Silver 坐标给出 𝔯 的下界。CH 下做 ω₂ 步可数支撑迭代得到 𝔯 = 𝔠 = ℵ₂。
 * Background / 参考：[Sobota–Zdomskyy, Corollary 6.5](https://dmg.tuwien.ac.at/zdomskyy/measures_forcing_01.pdf#page=18).
+
+### Sacks and P-points / Sacks 与 P 点
+
+* EN: `PPointBatches`–`PPointPlay` turn finite requests into a single
+  internal play. At cutoff n the schedule contains a reply to every state
+  reached earlier. Apply `PPoint.level_diagonal` to the finite sets of
+  targets at those levels. Each chosen cutoff leaves the next state's
+  tail valid. The transition relation need not be transitive.
+* EN: `SacksSide`–`SacksDecisions` choose one side of a name on a cone,
+  amalgamate the finite front and fuse the play. `Miller.pbase_all_for`
+  supplies the shared limit proof. `Sacks.derives_pbase_iteration`
+  preserves every checked P-point base at every internal stage without CH.
+  `Sacks.derives_small_point` uses CH to start with a base of size ℵ₁
+  and computes 𝔯 = ℵ₁ at the ω₂ stage.
+* 中文：先在模型内对每个截点列出先前所有可能状态的有限批回应，
+  用已有的 P 点对角引理为这些有限批目标选一个共同见证。选到的每个截点
+  都为新状态留出满足后续要求的尾部，转移关系无须传递。对 Sacks 名称，
+  先在某个锥内固定颜色，再合并有限层上的子树并融合。
+  可数支撑的极限证明与 Miller 共用。保持每个旧 P 点基的定理适用任意内部长度，
+  无须 CH。CH 用于起点构造，在 ω₂ 步扩张中得到小 P 点基及 𝔯 = ℵ₁。

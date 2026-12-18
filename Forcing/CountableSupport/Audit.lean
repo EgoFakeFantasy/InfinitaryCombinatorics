@@ -92,6 +92,7 @@ import MathiasDenseValue
 import GroupwiseLaws
 import RecordModels
 import SilverReaping
+import SacksReaping
 import Lean
 
 open InfinitaryCombinatorics.CountableSupport
@@ -1125,6 +1126,14 @@ open InfinitaryCombinatorics.CountableSupport
 #print axioms Definable.supported_prefix
 #print axioms Silver.lower
 #print axioms Silver.derives_reaping
+
+#print axioms PPoint.play
+#print axioms Sacks.fixed_side
+#print axioms Sacks.preserve_pbase
+#print axioms Miller.pbase_all_for
+#print axioms Sacks.derives_pbase_iteration
+#print axioms Sacks.preserves_pbase
+#print axioms Sacks.derives_small_point
 
 set_option maxHeartbeats 0 in
 open Lean Elab Command in

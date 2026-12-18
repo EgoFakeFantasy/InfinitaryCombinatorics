@@ -151,7 +151,10 @@ roots = ["SupportBound", "NamedStep", "RealTrace", "Reading", "CountableSupport"
   "RecordWitness", "RecordReal", "RecordTrace", "RecordValue", "RecordIteration",
   "RecordModels",
   "SilverParity", "SilverToggle", "SilverDigits", "SilverDecisions", "SilverSplitter",
-  "SilverLower", "SilverReaping"]
+  "SilverLower", "SilverReaping",
+  "PPointBatches", "PPointSchedule", "PPointStrategy", "PPointPlay", "SacksSide",
+  "SacksMenu", "SacksUnion", "SacksFrames", "SacksMoves", "SacksDecisions",
+  "SacksPPoint", "SacksReaping"]
 
 [[require]]
 name = "YesMetaZFC"
