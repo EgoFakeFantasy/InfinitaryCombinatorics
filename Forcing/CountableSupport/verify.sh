@@ -14,6 +14,7 @@ if [[ ! -f "$lib/YesMetaZFC/Model/Forcing/Iteration/Proper/Extension.olean" ||
       ! -f "$lib/YesMetaZFC/SetTheory/Card/Cofinality/RangeBound.olean" ||
       ! -f "$lib/YesMetaZFC/SetTheory/Card/Cofinality/Countable.olean" ||
       ! -f "$lib/YesMetaZFC/Model/Forcing/Boolean/Trivial.olean" ||
+      ! -f "$lib/YesMetaZFC/Model/Forcing/Check/BoundedName.olean" ||
       ! -f "$lib/YesMetaZFC/Model/Forcing/Boolean/QuotientProjection.olean" ||
       ! -f "$lib/YesMetaZFC/Model/Forcing/TwoStep/Generic/Composition.olean" ||
       ! -f "$lib/YesMetaZFC/Model/SetTheory/ProjectBounded.olean" ||
@@ -269,7 +270,10 @@ for module in SupportBound NamedStep RealTrace Reading CountableSupport CohenChe
     MatrixMatches MatrixStrong MatrixTail MatrixLCU MatrixWitness \
     MatrixForces MatrixCohenLCU MatrixPure MatrixDensity MatrixExponent \
     MatrixContinuum MatrixCardinality MatrixOutcome MatrixPowers MatrixCH \
-    MatrixBuild MatrixSmallFamily; do
+    MatrixBuild MatrixSmallFamily \
+    ConeSystems ConeMaps ConeDual ConeCofinal ConeBounds \
+    ConeLine ConeSequence ConeLaws ConeBaire ConeCover \
+    ConePreservation ConeAntichain ConeUpset ConeChoice; do
   lean -o "$out/$module.olean" "$module.lean"
 done
 lean Audit.lean

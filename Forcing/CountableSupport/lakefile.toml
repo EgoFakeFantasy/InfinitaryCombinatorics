@@ -219,7 +219,10 @@ roots = ["SupportBound", "NamedStep", "RealTrace", "Reading", "CountableSupport"
   "MatrixMatches", "MatrixStrong", "MatrixTail", "MatrixLCU", "MatrixWitness",
   "MatrixForces", "MatrixCohenLCU", "MatrixPure", "MatrixDensity", "MatrixExponent",
   "MatrixContinuum", "MatrixCardinality", "MatrixOutcome", "MatrixPowers", "MatrixCH",
-  "MatrixBuild", "MatrixSmallFamily"]
+  "MatrixBuild", "MatrixSmallFamily",
+  "ConeSystems", "ConeMaps", "ConeDual", "ConeCofinal", "ConeBounds",
+  "ConeLine", "ConeSequence", "ConeLaws", "ConeBaire", "ConeCover",
+  "ConePreservation", "ConeAntichain", "ConeUpset", "ConeChoice"]
 
 [[require]]
 name = "YesMetaZFC"

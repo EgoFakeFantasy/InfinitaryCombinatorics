@@ -115,6 +115,7 @@ import MatrixProducts
 import VerticalCohen
 import RectangleCapture
 import MatrixSmallFamily
+import ConeChoice
 import Lean
 
 open InfinitaryCombinatorics.CountableSupport
@@ -1344,6 +1345,15 @@ open InfinitaryCombinatorics.CountableSupport
 #print axioms Matrix.derives_cohen_two
 #print axioms Matrix.cohen_two_consistent
 #print axioms Matrix.meeting
+
+#print axioms Cones.derives_laws
+#print axioms Cones.derives_transport
+#print axioms Cones.lcu_cf
+#print axioms Cones.exact_of_lcu_cob
+#print axioms Cones.derives_matrix
+#print axioms Cones.derives_preservation
+#print axioms Cones.derives_uniform
+#print axioms Cones.derives_ground_index
 
 set_option maxHeartbeats 0 in
 open Lean Elab Command in
