@@ -123,6 +123,8 @@ import MaximumModel
 import GuardrailPreservation
 import GuardrailConclusion
 import GuardrailChoiceLaw
+import EDStageLaw
+import SmallCohen
 import Lean
 
 open InfinitaryCombinatorics.CountableSupport
@@ -1401,6 +1403,17 @@ open InfinitaryCombinatorics.CountableSupport
 #print axioms Guardrail.choose_stage
 #print axioms Guardrail.derives_choice
 #print axioms Guardrail.derives_adaptive
+
+#print axioms Guardrail.Eventual.derives_law
+#print axioms Guardrail.Eventual.derives_stage
+#print axioms Guardrail.Eventual.generic
+#print axioms Guardrail.Eventual.read_stage
+
+#print axioms Guardrail.Small.derives_law
+#print axioms Guardrail.Small.derives_stage
+#print axioms Guardrail.Small.derives_cohen
+#print axioms Guardrail.Small.image_generic
+#print axioms Guardrail.Small.read_stage
 
 set_option maxHeartbeats 0 in
 open Lean Elab Command in

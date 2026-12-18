@@ -26,17 +26,24 @@ local_alias "cut" => fun a => M.mem a B ∧ Ω a
 local_alias "small" => extension_l M zf B R B (fun a => M.mem a B ∧ Ω a)
 local_alias "large" => extension_l M zf D V D Ω
 
-/-- Compatibility is unchanged by recoding the conditions. -/
-theoremₛ recode_cmp (bij : M.IsSetBijectionFromTo pairs F B D)
+/-- Compatibility only needs surjectivity. A condition may have several equivalent codes. -/
+theoremₛ surjective_cmp (fn : func F B D)
+    (onto : M.IsSetSurjectiveOnto pairs F B D)
     (edge : ∀ a b x y, ent a x F → ent b y F → (ent x y V ↔ ent a b R))
     (ax : ent a x F) (by' : ent b y F) : cmp D V D x y ↔ cmp B R B a b := by
   constructor
   · rintro ⟨z,zx,zy⟩
-    obtain_dep ⟨r,hr,rz⟩ := bij.2 z zx.1
+    obtain_dep ⟨r,hr,rz⟩ := onto z zx.1
     exact ⟨r,⟨hr,nz Z hr,(edge _ _ _ _ rz ax).mp zx.2.2⟩,(edge _ _ _ _ rz by').mp zy⟩
   rintro ⟨r,ra,rb⟩
-  obtain_dep ⟨z,hz,rz⟩ := bij.1.1.2.2 r ra.1
+  obtain_dep ⟨z,hz,rz⟩ := fn.2.2 r ra.1
   exact ⟨z,⟨hz,nz Z hz,(edge _ _ _ _ rz ax).mpr ra.2.2⟩,(edge _ _ _ _ rz by').mpr rb⟩
+
+/-- Compatibility is unchanged by recoding the conditions. -/
+theoremₛ recode_cmp (bij : M.IsSetBijectionFromTo pairs F B D)
+    (edge : ∀ a b x y, ent a x F → ent b y F → (ent x y V ↔ ent a b R))
+    (ax : ent a x F) (by' : ent b y F) : cmp D V D x y ↔ cmp B R B a b :=
+  surjective_cmp Z bij.1.1 bij.2 edge ax by'
 
 /-- Transport a complete inclusion through a commuting pair of
 order isomorphisms, taking the image of a reduction as reduction. -/
