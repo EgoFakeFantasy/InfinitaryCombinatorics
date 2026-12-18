@@ -32,6 +32,19 @@ set_predicate Step_d / step_m () bound in M using I, L :=
 
 noncomputable def step : Sentence := ⟨step_m Laver.test,step_m_freeClosed Laver.test⟩
 
+theoremₛ tree_order (hw : M.IsOmega w)
+    (kind : Miller.Poset_d pairs w A T b ∨ TreeFactor.TreeOrder_d (M := M) Laver.test w A T b) :
+    Cond_order_d M A T A ∧ Top_d (M := M) A T b := by
+  rcases kind with m | l
+  · obtain ⟨pre,base⟩ := Miller.order_top Z hw m
+    exact ⟨⟨pre.1,pre.2,fun a _ h => (KP.mem_irrefl_d (ZF.modelsKP (ZFC.models_zf_l Z)) A
+      ((m.2.2.2 a A).mp h).2.1).elim⟩,base⟩
+  let ρ := (((Definable.nilEnv w).push T).push A).push b
+  have sat := (TreeFactor.formula_iff Z Laver.test ρ).mpr ⟨w,hw,l⟩
+  obtain ⟨pre,base⟩ := Laver.ordered.valid M Z ρ sat
+  exact ⟨⟨pre.1,pre.2,fun a _ h => (KP.mem_irrefl_d (ZF.modelsKP (ZFC.models_zf_l Z)) A
+    ((l.2.2.2 a A).mp h).2.1).elim⟩,base⟩
+
 /-- Every old positive set remains positive after one Miller or Laver
 step. Both the power set of ω and the null ideal are recomputed. -/
 theoremₛ derives_step : Derives ZFC step := by
@@ -40,17 +53,7 @@ theoremₛ derives_step : Derives ZFC step := by
   apply (step_sat_l (pairing C) Laver.test C.1 η).mpr
   intro w X A T b u y hw pos kind cw cx p hp nz
   have criterion := realizes_treeLaw C w A T b hw kind
-  have base : Cond_order_d N A T A ∧ Top_d (M := N) A T b := by
-    rcases kind with m | l
-    · obtain ⟨pre,base⟩ := Miller.order_top C hw m
-      exact ⟨⟨pre.1,pre.2,fun a _ h => (KP.mem_irrefl_d (ZF.modelsKP (ZFC.models_zf_l C)) A
-        ((m.2.2.2 a A).mp h).2.1).elim⟩,base⟩
-    let ρ := (((Definable.nilEnv w).push T).push A).push b
-    have sat := (TreeFactor.formula_iff C Laver.test ρ).mpr ⟨w,hw,l⟩
-    obtain ⟨pre,base⟩ := Laver.ordered.valid N C ρ sat
-    exact ⟨⟨pre.1,pre.2,fun a _ h => (KP.mem_irrefl_d (ZF.modelsKP (ZFC.models_zf_l C)) A
-      ((l.2.2.2 a A).mp h).2.1).elim⟩,base⟩
-  obtain ⟨O,top⟩ := base
+  obtain ⟨O,top⟩ := tree_order C hw kind
   have z := ZFC.models_zf_l C
   have nw := check_name_l N (check_range_l N z) top.1 cw
   have nx := check_name_l N (check_range_l N z) top.1 cx

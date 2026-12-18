@@ -1712,3 +1712,23 @@ column for the scheduled test. See `Aligned.whole` and `fuse`.
 截点 d，在较晚的指定下标上窗口为空。`Aligned.propagate` 用可定义
 传递关系跨过非标准间隔。再读一次相邻转移，同时得到对所有数字有效的
 单一见证和指定检验漏掉的一列，见 `Aligned.whole` 和 `fuse`。
+
+### Successor transfer of random points / 随机点的后继传递
+
+`RandomIteration.stage_seed` chooses, before forming the hull, a
+single parameter for the interval theorem at any stage. The factor
+hypothesis is proved by `miller_factor` and `laver_factor`. Follow
+`send_table` for transport of decisions, `force_reply` for the
+single mixed suffix name and `transfer` for recovery of the selected
+trial and all missed columns. `RowQuotient.recover_rows_with_cut`
+identifies the first generic with the actual prefix restriction,
+so the prefix embedding carries the selected graph entry to the
+final extension. The previous `recover_rows` interface is retained.
+
+`RandomIteration.stage_seed` 在取子模型前选定一个参数，控制指定阶段
+的全部严格区间。`miller_factor` 和 `laver_factor` 验证因子条件。
+`send_table` 传递判定表，`force_reply` 同时实现主条件与窗口保护，
+`transfer` 取回选中的试验和各检验漏过的列。新接口
+`RowQuotient.recover_rows_with_cut` 证明两步分解中的第一个泛型就是
+实际的前缀限制，所以前缀嵌入能把所选图项送进终扩张。仍保留
+`recover_rows` 的原签名。
