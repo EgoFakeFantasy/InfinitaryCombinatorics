@@ -1732,3 +1732,25 @@ final extension. The previous `recover_rows` interface is retained.
 `RowQuotient.recover_rows_with_cut` 证明两步分解中的第一个泛型就是
 实际的前缀限制，所以前缀嵌入能把所选图项送进终扩张。仍保留
 `recover_rows` 的原签名。
+
+### Positive outer measure at every stage / 逐阶段保持正外测度
+
+`RandomIteration.derives_miller` and `derives_laver` are ZFC proofs
+for arbitrary internal countable support lengths. For a ground
+subset of Cantor space of positive outer measure, the checked set
+has positive outer measure against *all* new null covers. No CH or
+measurability is assumed. `RandomStart` uses a constant trial at
+zero. A missed column throughout a generic yields a cone by meeting
+the definable set of failures if it were dense. `RandomCone` picks
+the point after the table enters the hull. `RandomIterationLaw`
+also treats the empty stage. Only the application in
+`RandomUniformity` uses ground CH to get non(𝒩) = ℵ₁.
+
+`RandomIteration.derives_miller` 和 `derives_laver` 在对象 ZFC 中
+处理任意内部长度的可数支撑迭代。旧 Cantor 空间的每个正外测度子集
+在扩张里仍有正外测度，量化所有新零测覆盖。无需 CH 或可测性。
+`RandomStart` 在零行使用常值试验。若泛型滤子漏掉一整列，但没有
+任何锥保证漏掉这一列，则可定义的失败条件集稠密，矛盾。
+`RandomCone` 在判定表进入子模型后取点，`RandomIterationLaw`
+单独处理空阶段。仅在 `RandomUniformity` 的应用里用地模型 CH，
+得到 non(𝒩) = ℵ₁。

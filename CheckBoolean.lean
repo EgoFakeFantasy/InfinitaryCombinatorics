@@ -773,3 +773,22 @@ example : Consistent hechlerDiagramTheory := hechler_diagram_concrete
 #print axioms InfinitaryCombinatorics.Forcing.Boolean.hechler_diagram_model
 #print axioms InfinitaryCombinatorics.Forcing.Boolean.hechler_diagram_concrete
 end
+
+section
+open Forcing.Boolean YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project
+
+example : Derives ZFC buildMillerDiagram := derives_buildMillerDiagram
+example : Consistent millerDiagramTheory := miller_diagram_concrete
+
+example : Derives ZFC buildLaverDiagram := derives_buildLaverDiagram
+example : Consistent laverDiagramTheory := laver_diagram_concrete
+
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.Iteration.miller_diagram
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.Iteration.laver_diagram
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.derives_buildMillerDiagram
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.miller_diagram_model
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.miller_diagram_concrete
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.derives_buildLaverDiagram
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.laver_diagram_model
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.laver_diagram_concrete
+end

@@ -199,7 +199,8 @@ roots = ["SupportBound", "NamedStep", "RealTrace", "Reading", "CountableSupport"
   "RandomPassage", "RandomBackward", "RandomWhole", "RandomFusion",
   "RandomSuffix", "RandomFactor", "RandomChartTable", "RandomSent", "RandomMirrors",
   "RandomFactorReply", "RandomFactorLaw", "RandomToolName", "RandomToolSelector", "RandomReplyName",
-  "RandomForceReply", "RandomReplyRead", "RandomReplyTransfer", "RandomAdjacent", "RandomStageSeed"]
+  "RandomForceReply", "RandomReplyRead", "RandomReplyTransfer", "RandomAdjacent", "RandomStageSeed",
+  "RandomStart", "RandomCone", "RandomIterationLaw", "RandomUniformity"]
 
 [[require]]
 name = "YesMetaZFC"

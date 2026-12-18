@@ -110,6 +110,7 @@ import RandomTrialImage
 import RandomInduction
 import RandomFusion
 import RandomStageSeed
+import RandomUniformity
 import Lean
 
 open InfinitaryCombinatorics.CountableSupport
@@ -1286,6 +1287,14 @@ open InfinitaryCombinatorics.CountableSupport
 #print axioms RandomIteration.stage_seed
 #print axioms RandomIteration.miller_factor
 #print axioms RandomIteration.laver_factor
+
+#print axioms RandomIteration.dense
+#print axioms RandomIteration.derives_positive
+#print axioms RandomIteration.derives_miller
+#print axioms RandomIteration.derives_laver
+#print axioms RandomIteration.preserves_positive
+#print axioms RandomIteration.miller_small
+#print axioms RandomIteration.laver_small
 
 set_option maxHeartbeats 0 in
 open Lean Elab Command in
