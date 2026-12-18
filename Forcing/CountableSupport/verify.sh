@@ -222,7 +222,19 @@ for module in SupportBound NamedStep RealTrace Reading CountableSupport CohenChe
     FiniteSeparation FinitePatterns StemDecision StemReading StemJointName \
     StemPieces StemSuccessor StemInduction StemCentered StemNullCover \
     CantorMeasurable CantorThickening CantorConvergence CantorSupremum CantorAlgebra \
-    CantorIntersection CantorFatou; do
+    CantorIntersection CantorFatou \
+    RandomReply RandomProfile RandomBudget RandomSaturation RandomMenu \
+    RandomGame RandomHull RandomStack RandomMoves RandomResponse \
+    RandomFinite RandomAlphabet RandomLetters RandomAbsolute RandomColumns \
+    RandomTests RandomOver RandomComparison RandomCoding RandomDecisions \
+    RandomReaders RandomReadback \
+    RandomFlags RandomStates RandomBarrier RandomReplies RandomBoard \
+    RandomTolls RandomTollGame RandomChoice RandomSurvivors RandomFront \
+    RandomDemand RandomThin RandomHistory RandomProjection RandomFrontMeet \
+    RandomDensities RandomMaster RandomProtection RandomSafe RandomInitial \
+    RandomSingle RandomTreeLaw \
+    RandomEscape RandomPositive RandomPositiveStep RandomLift RandomHullRead \
+    RandomReadSeed RandomZero; do
   lean -o "$out/$module.olean" "$module.lean"
 done
 lean Audit.lean

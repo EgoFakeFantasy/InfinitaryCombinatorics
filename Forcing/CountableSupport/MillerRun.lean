@@ -63,6 +63,20 @@ set_predicate Guided_d / guided_m (ω A T J E i L K) in M using I :=
   ⟪advance_sat_l(ω, A, T, J, i, L, K) ∧
     ∀ v Q, entry_sat_l(v, Q, K) → entry_sat_l(i, Q, E)⟫
 
+/-- Projected chains of enriched fronts obey the same transitivity
+law as ordinary Miller fronts. -/
+theorem chain_of_steps (hw : M.IsOmega ω) (fn : M.IsSetFunctionFromTo pairs H ω X)
+    (step : ∀ i j L K, M.SuccessorOf j i → Entry_d M i L H → Entry_d M j K H →
+      Advance_d pairs ω A T J i L K) :
+    ∀ i j L K, M.mem i j → Entry_d M i L H → Entry_d M j K H → Refines_d M L K := by
+  let χ : BinarySchema 0 := { code := closedₛ refines_m (.bound 1) .newest }
+  have rel L K : χ.denote (Definable.nilEnv ω) L K ↔ Refines_d M L K :=
+    readₛ refines_sat_l M Z.1 (((Definable.nilEnv ω).push L).push K) (.bound 1) .newest
+  have chain := ZF.rel_chain_l pairs zf χ (Definable.nilEnv ω) hw fn
+    (fun a b c _ _ _ h g => (rel a c).mpr (refine_trans ((rel a b).mp h) ((rel b c).mp g)))
+    (fun i j L K ij il jk => (rel L K).mpr (refine_step Z hw (step i j L K ij il jk)))
+  exact fun i j L K ij il jk => (rel L K).mp (chain i j L K ij il jk)
+
 /-- Indexed choice for fronts with any definable transition implying
 the usual Miller refinement. Retain the stronger transition on the run. -/
 theorem run_with_steps {n} (φ : UnarySchema (n+2)) (ρ : Env M n)
@@ -110,16 +124,10 @@ theorem run_with_steps {n} (φ : UnarySchema (n+2)) (ρ : Env M n)
     obtain_dep ⟨K, kw, good, step⟩ := advance i hi L sub front
     exact ⟨K, (valid K).mpr ⟨kw, good⟩, (read i L K).mpr step⟩)
   have step i j L K ij il jk := advance_of i L K ((read i L K).mp (steps i j L K ij il jk))
-  let χ : BinarySchema 0 := { code := closedₛ refines_m (.bound 1) .newest }
-  have rel L K : χ.denote (Definable.nilEnv ω) L K ↔ Refines_d M L K :=
-    readₛ refines_sat_l M Z.1 (((Definable.nilEnv ω).push L).push K) (.bound 1) .newest
-  have chain := ZF.rel_chain_l pairs zf χ (Definable.nilEnv ω) hw fn
-    (fun a b c _ _ _ h g => (rel a c).mpr (refine_trans ((rel a b).mp h) ((rel b c).mp g)))
-    (fun i j L K ij il jk => (rel L K).mpr (refine_step Z hw (step i j L K ij il jk)))
   refine ⟨X, H, ?_, ?_⟩
   · exact ⟨fn, fun _ L il => ((valid L).mp (fn.output_mem_of_pairMember il)).2,
       fun e he => ⟨L₀, t, initial e he, start⟩, step,
-      fun i j L K ij il jk => (rel L K).mp (chain i j L K ij il jk)⟩
+      chain_of_steps Z hw fn step⟩
   · exact fun i j L K ij il jk => (read i L K).mp (steps i j L K ij il jk)
 
 /-- The next front can be constrained by a relation E on stages and

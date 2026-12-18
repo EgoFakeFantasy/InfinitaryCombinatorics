@@ -1519,3 +1519,122 @@ internal to the model.
 `CantorMass.derives_fatou` 是指标函数版 Fatou 引理。若在共尾多个位置
 可把附加误差取得任意小，则下极限仍满足原有的二进上界。下标和可数性见证
 全部取自模型内部。
+
+### Random points and tree pruning / 随机点与树的剪枝
+
+`RandomGame.derives_games` and `RandomGame.derives_response` are
+object ZFC theorems. A request at a position allows a set of replies,
+each giving an unbounded sequence of children. Two requests can be
+strengthened together. A marked measurable charge can be retained
+on all children by making a request.
+
+* `RandomReply` through `RandomSaturation` construct exceptional
+  sets with measure at most 2⁻ᵏ whenever every finite union of charges
+  at one position has that bound. A reply fails at the liminf of
+  its children's exceptional sets. One reply works for a finite batch,
+  so Fatou's lemma controls the whole batch. The maximal profile
+  argument uses `FiniteCharacter.maximal_of_limits`.
+* `RandomMenu` and `RandomGame` use countable representatives of
+  Boolean suprema. Outside the exceptional set and a null set, one
+  of a countable menu of replies has infinitely many good children.
+* `RandomHull` through `RandomResponse` choose one parameter before
+  taking the hull. For any point random over that hull and every
+  sequence of starts in it, some index k works. The menu and the
+  children can be taken inside the hull. The requests can vary during
+  play. The fusion of a particular tree forcing is a separate step.
+
+在一个位置可以同时加强两个要求。每个答复给出无界多个后继。标记的可测集
+可由一个要求传给所有后继。若同一位置的任意有限个标记之并的测度至多为
+2⁻ᵏ，则由 Fatou 估计和极大化得到同样小的例外集。用测度代数上确界的
+可数表示为每个要求选择可数多个答复。在例外集和一个零测集外，至少有
+一个答复保留无穷多个可用后继。对初等子模型上的随机点和子模型内任意
+起点序列，可选取一个精度 k，并在子模型内持续选择答复及后继。
+两个对象 ZFC 定理处理剪枝选择，具体力迫的融合另行证明。
+
+### Random tests in extensions / 扩张中的随机性检验
+
+`RandomCode.derives_coding` fixes a countable alphabet and a
+partition into cofinal columns. A subset of Cantor space is null
+exactly when one real codes clopens of cost at most 2⁻⁽ⁱ⁺¹⁾ whose
+limsup on **each** column contains the set. The alphabet and the
+partition survive check images. The point can be old even when
+the test is new.
+
+`RandomDecisions` through `RandomReadback` link this criterion to
+arbitrary forcing names. `read_all` supplies a ground decision table
+for every real of the extension. `misses_of_reader` characterizes
+passing one test by a tail of one column avoided at all generic
+decisions. This separates the reading argument from the subsequent
+preservation proof.
+
+`RandomCode.derives_coding` 固定一个可数编码表和共尾列划分。
+康托空间的一个子集零测，当且仅当存在一个实数编码一列测度至多
+2⁻⁽ⁱ⁺¹⁾ 的开闭集，使每一列的上极限都覆盖该子集。编码表和列划分
+经标准嵌入仍有效，检验本身允许是扩张中的新实数。
+
+`read_all` 为扩张中的任意实数提供地模型的决定表。
+`misses_of_reader` 将通过一次检验等价地写成在某一列的某条尾段上，
+泛滤子中的所有决定都避开给定点。读名与保持性证明因此可以分开使用。
+
+### Random-point masters for Miller and Laver / Miller 与 Laver 的随机点主条件
+
+`RandomTree.derives_treeLaw : Derives ZFC treeLaw` treats both
+orders. Fix any absolute alphabet and cofinal partition as in
+`RandomCode`. One parameter works for all appropriate elementary
+hulls N. If x passes every test in N, take any internal sequence in
+N of triples (pₖ, Hₖ, ℓₖ) of conditions, decision tables and natural
+numbers. Some k admits an N-master q ≤ pₖ with both properties.
+
+* Every stronger condition avoids x in every decided digit of Hₖ
+  from k onward on the first ℓₖ columns.
+* For each table in N, densely below q one can fix a column with
+  the same avoidance from k onward. This column may vary by branch.
+
+`RandomFlags` through `RandomSurvivors` instantiate the pruning
+game with one charge per index. `RandomFront` through
+`RandomProjection` use internal indexed choice and project the
+enriched fronts to `Miller.Run`. The Laver projection keeps
+immediate successors. `RandomFrontMeet` through `RandomSafe` go
+past both a barrier and an installation level to transfer a digit
+decision from an arbitrary refinement. `RandomInitial` through
+`RandomTreeLaw` quantify over the initial sequence. This theorem
+supplies the single-step input for iteration.
+
+`RandomTree.derives_treeLaw` 在对象 ZFC 中同时处理两种偏序。先固定
+`RandomCode` 的编码表和共尾划分，再选一个适用于所有相关初等子模型
+N 的参数。若 x 通过 N 中的每个测试，则对 N 中任意由条件、决定表和
+自然数组成的内部序列 (pₖ, Hₖ, ℓₖ)，存在 k 及 N 的主条件 q ≤ pₖ。
+从下标 k 开始，q 的所有加强在 Hₖ 的前 ℓₖ 列决定的数字都避开 x。
+对 N 中每张表，稠密地可以固定一列也从 k 开始避开 x，这一列允许随分支改变。
+
+剪枝博弈在每个下标至多收取一个开闭集的测度。内部带指标选择产生带有
+测试列表的前沿，忘掉列表后直接使用 `Miller.Run`。Laver 情形逐层保留
+直接后继。任意更强条件的数字决定都能在越过稠密集屏障和测试安装层的
+一个更晚前沿上读出。这个定理提供迭代所需的单步结论。
+
+### Positive outer measure / 正外测度保持
+
+`RandomPreservation.derives_step : Derives ZFC step` proves that
+one Miller or Laver extension preserves every old set of positive
+outer measure. No measurability hypothesis is imposed on the set.
+The null ideal and Cantor space in the conclusion are computed
+anew in the extension. `RandomEscape` uses a constant trial to
+obtain dense avoidance. `RandomPositive` applies it to the table
+of a putative new cover, even one chosen after the old set.
+
+`RandomIteration.master_iff` gives an internal forcing formula for
+preserving a random point over the lifted hull. `read_seed`
+chooses a uniform supply of readers on all member prefixes. A
+function in a lifted hull can be new, but its reader is checked
+and lies in the original hull by the ground trace theorem.
+`master_zero` initializes this criterion at the empty iteration.
+
+`RandomPreservation.derives_step` 在对象 ZFC 中证明 Miller 或 Laver
+单步扩张保持每个旧正外测度集。原集合可以不可测，结论中的康托空间和
+零测理想在扩张中重新计算。常值试验给出稠密避开条件，适用于根据整个
+旧集合选出的新覆盖。
+
+`RandomIteration.master_iff` 将随机点在提升的初等子模型上的保持性
+写成内部力迫公式。`read_seed` 一次为子模型中的全部前缀准备读取函数。
+提升后的检验函数可以是新的，其判定表则由地模型迹定理拉回原子模型。
+`master_zero` 处理空迭代。

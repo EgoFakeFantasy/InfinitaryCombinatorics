@@ -56,10 +56,9 @@ theoremₛ core_bound (hw : M.IsOmega w) (cost : CofinalCost_d pairs w P F k) (f
   have nj := ((hw.isOrdinal kp).mem hj).transitive m mj n nm
   exact cover x (((((rel C n).mp c) x).mp e).2 j hj nj X jx) no
 
-theoremₛ liminf_meas (hw : M.IsOmega w) (py : pow P w)
-    (count : card I w) (range : ∀ i X, M.mem i w → ent i X F → M.mem X I)
-    (meas : ∀ X, M.mem X I → Meas_d pairs w P X) (lim : Liminf_d M w P F A) :
-    Meas_d pairs w P A ∧ ∀ k, CofinalCost_d pairs w P F k → Bound_d pairs w P k A := by
+theoremₛ liminf_union (hw : M.IsOmega w) (lim : Liminf_d M w P F A) :
+    ∃ K, card K w ∧ M.IsUnionOf A K ∧
+      ∀ C, M.mem C K → ∃ n, M.mem n w ∧ Core_d M w P F C n := by
   obtainₛ Q,pq := ⟪𝒫(P)⟫
   obtainₛ f,fn,read := ⟪n ∈ w ↦ C ∈ Q | core_sat_l(w,P,F,C,n)⟫ using pairs
   case total =>
@@ -72,9 +71,6 @@ theoremₛ liminf_meas (hw : M.IsOmega w) (py : pow P w)
   have cores C (hc : M.mem C K) : ∃ n, M.mem n w ∧ Core_d M w P F C n := by
     obtain_dep ⟨n,nc⟩ := (ran C).mp hc
     exact ⟨n,(read n C).mp nc⟩
-  have good C (hc : M.mem C K) : Meas_d pairs w P C := by
-    obtain_dep ⟨_,_,eq⟩ := cores C hc
-    exact core_meas Z hw py count range meas eq
   have un : M.IsUnionOf A K := by
     intro x
     constructor
@@ -87,6 +83,16 @@ theoremₛ liminf_meas (hw : M.IsOmega w) (py : pow P w)
     obtain ⟨xp,ok⟩ := (eq x).mp e
     exact (lim x).mpr ⟨xp,n,hn,ok⟩
   have small := small_range Z (hw.isOrdinal kp) (refl Z w) fn.1 fn.2.1 ran
+  exact ⟨K,small,un,cores⟩
+
+theoremₛ liminf_meas (hw : M.IsOmega w) (py : pow P w)
+    (count : card I w) (range : ∀ i X, M.mem i w → ent i X F → M.mem X I)
+    (meas : ∀ X, M.mem X I → Meas_d pairs w P X) (lim : Liminf_d M w P F A) :
+    Meas_d pairs w P A ∧ ∀ k, CofinalCost_d pairs w P F k → Bound_d pairs w P k A := by
+  obtain_dep ⟨K,small,un,cores⟩ := liminf_union Z hw lim
+  have good C (hc : M.mem C K) : Meas_d pairs w P C := by
+    obtain_dep ⟨_,_,eq⟩ := cores C hc
+    exact core_meas Z hw py count range meas eq
   exact ⟨meas_union Z hw py small good un,fun _ cost =>
     bound_union Z hw py small good un fun _ fl sub _ eq =>
       core_bound Z hw cost fl (fun X h => cores X (sub X h)) eq⟩
@@ -126,6 +132,26 @@ theoremₛ liminf_lower (hw : M.IsOmega w) (py : pow P w)
   obtain_dep ⟨D,_,xd⟩ := fn.2.2 X ((cut X).mpr ⟨range i X hi ix,i,hi,ni,ix⟩)
   exact Classical.byContradiction fun h => out ⟨D,(ran D).mpr ⟨X,xd⟩,
     (((read X D).mp xd).2 x).mpr ⟨xy,h⟩⟩
+
+/-- Increasing the entries modulo null sets increases the liminf.
+Only a countable range for the new entries is needed. -/
+theoremₛ liminf_mono (hw : M.IsOmega w) (py : pow P w)
+    (count : card I w) (range : ∀ i Y, M.mem i w → ent i Y G → M.mem Y I)
+    (a : Liminf_d M w P F A) (b : Liminf_d M w P G B)
+    (le : ∀ i Y, M.mem i w → ent i Y G → ∃ X, ent i X F ∧ Almost_d pairs w P X Y) :
+    Almost_d pairs w P A B := by
+  obtain_dep ⟨K,small,un,cores⟩ := liminf_union Z hw a
+  have sub C (hc : M.mem C K) : M.MemberSubset C P := by
+    obtain_dep ⟨_,_,eq⟩ := cores C hc
+    exact fun x e => ((eq x).mp e).1
+  apply almost_union Z hw py small sub un
+  intro C hc
+  obtain_dep ⟨n,hn,eq⟩ := cores C hc
+  apply liminf_lower Z hw py count range b (sub C hc) hn
+  intro i Y hi ni iy
+  obtain_dep ⟨X,ix,h⟩ := le i Y hi iy
+  exact almost_trans Z hw py (almost_incl Z hw P (fun x e =>
+    ((eq x).mp e).2 i hi ni X ix)) h
 
 variable (J : kpair_convention_l.Interpretation M) in
 set_predicate Fatou_d / fatou_m () bound in M using J :=

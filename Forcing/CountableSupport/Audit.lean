@@ -102,6 +102,10 @@ import CantorSplitting
 import CenteredValue
 import StemNullCover
 import CantorFatou
+import RandomResponse
+import RandomReadback
+import RandomTreeLaw
+import RandomZero
 import Lean
 
 open InfinitaryCombinatorics.CountableSupport
@@ -1236,6 +1240,24 @@ open InfinitaryCombinatorics.CountableSupport
 #print axioms CantorMass.ccc
 #print axioms CantorMass.derives_complete
 #print axioms CantorMass.derives_fatou
+
+#print axioms RandomGame.derives_games
+#print axioms RandomGame.derives_response
+
+#print axioms RandomCode.derives_coding
+#print axioms RandomCode.read_all
+#print axioms RandomCode.misses_of_reader
+
+#print axioms RandomTree.survivors
+#print axioms RandomTree.protect
+#print axioms RandomTree.miller_step
+#print axioms RandomTree.laver_step
+#print axioms RandomTree.derives_treeLaw
+
+#print axioms RandomPreservation.derives_step
+#print axioms RandomIteration.master_iff
+#print axioms RandomIteration.read_seed
+#print axioms RandomIteration.master_zero
 
 set_option maxHeartbeats 0 in
 open Lean Elab Command in
