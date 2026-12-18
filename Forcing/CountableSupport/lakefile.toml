@@ -273,7 +273,12 @@ roots = ["SupportBound", "NamedStep", "RealTrace", "Reading", "CountableSupport"
   "SmallCentered", "SmallOffer", "SmallReading", "SmallAbsolute", "SmallSchema",
   "SmallStage", "SmallChecked", "SmallLetters", "SmallCohen",
   "EscapeAxis", "EscapeEdit", "EscapeDigit", "EscapeIndices", "EscapeDrift",
-  "EscapeObstacle", "EscapeRead", "EscapeGain", "EscapeBlock", "EscapeLaw"]
+  "EscapeObstacle", "EscapeRead", "EscapeGain", "EscapeBlock", "EscapeLaw",
+  "PredictionTests", "PredictionAntichain", "PredictionProject", "PredictionLimit", "PredictionInitial",
+  "PredictionActive", "PredictionChoice", "PredictionValue", "PredictionRead", "PredictionTrail",
+  "PredictionJoint", "PredictionRespond", "PredictionSuccessor", "PredictionIteration", "PredictionVictory",
+  "PredictionRow", "PredictionForced", "PredictionLaw", "PredictionDefeat", "PredictionDense",
+  "PredictionPieces", "PredictionGood"]
 
 [[require]]
 name = "YesMetaZFC"

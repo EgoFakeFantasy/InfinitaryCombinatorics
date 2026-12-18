@@ -324,7 +324,12 @@ for module in SupportBound NamedStep RealTrace Reading CountableSupport CohenChe
     SmallCentered SmallOffer SmallReading SmallAbsolute SmallSchema \
     SmallStage SmallChecked SmallLetters SmallCohen \
     EscapeAxis EscapeEdit EscapeDigit EscapeIndices EscapeDrift \
-    EscapeObstacle EscapeRead EscapeGain EscapeBlock EscapeLaw; do
+    EscapeObstacle EscapeRead EscapeGain EscapeBlock EscapeLaw \
+    PredictionTests PredictionAntichain PredictionProject PredictionLimit PredictionInitial \
+    PredictionActive PredictionChoice PredictionValue PredictionRead PredictionTrail \
+    PredictionJoint PredictionRespond PredictionSuccessor PredictionIteration PredictionVictory \
+    PredictionRow PredictionForced PredictionLaw PredictionDefeat PredictionDense \
+    PredictionPieces PredictionGood; do
   lean -o "$out/$module.olean" "$module.lean"
 done
 lean Audit.lean
