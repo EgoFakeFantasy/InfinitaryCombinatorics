@@ -210,7 +210,11 @@ roots = ["SupportBound", "NamedStep", "RealTrace", "Reading", "CountableSupport"
   "VerticalEntry", "VerticalSystem", "VerticalDensity", "VerticalSmall", "VerticalVotes",
   "VerticalName", "VerticalAccess", "VerticalTag", "VerticalUniform", "VerticalFunctions",
   "VerticalRange", "VerticalSets", "VerticalSupports", "VerticalMaps", "VerticalCardinal",
-  "VerticalCohen"]
+  "VerticalCohen",
+  "MatrixRectangle", "RectangleAppend", "RectangleSystem", "RectangleAdvance", "RectangleLimit",
+  "RectangleLaw", "RectangleDense", "RectangleTest", "RectangleGeneric", "RectangleSlot",
+  "RectangleEmbedding", "RectanglePull", "RectangleOutside", "RectangleAxis", "RectangleProducts",
+  "RectangleNames", "RectangleFamily", "RectangleSupports", "RectangleCapture"]
 
 [[require]]
 name = "YesMetaZFC"

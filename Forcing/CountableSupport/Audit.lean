@@ -113,6 +113,7 @@ import RandomStageSeed
 import RandomUniformity
 import MatrixProducts
 import VerticalCohen
+import RectangleCapture
 import Lean
 
 open InfinitaryCombinatorics.CountableSupport
@@ -1321,6 +1322,16 @@ open InfinitaryCombinatorics.CountableSupport
 #print axioms Matrix.appears_family
 #print axioms Matrix.derives_support
 #print axioms Matrix.derives_cohen_support
+
+#print axioms Matrix.derives_rectangles
+#print axioms Matrix.derives_projection
+#print axioms Matrix.paired
+#print axioms Matrix.paired_embedding
+#print axioms Matrix.slot_generic
+#print axioms Matrix.derives_axes
+#print axioms Matrix.derives_cohen_matrix
+#print axioms Matrix.coordinate_value
+#print axioms Matrix.simultaneous
 
 set_option maxHeartbeats 0 in
 open Lean Elab Command in

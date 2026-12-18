@@ -1813,7 +1813,7 @@ also treats the empty stage. Only the application in
   In an actual generic extension, `appears_function` only needs each
   value separately in the union of the intermediate extensions.
   `VerticalSets` supplies `Matrix.appears_family`
-  for a small family of subsets of a small ground set. Compare
+  for a small family of subsets of ω. Compare
   [Mejía, Lemma 2.4](https://arxiv.org/abs/1803.05102).
 * `VerticalSupports` → `VerticalCohen`. For all subplans of an executed
   ccc schedule, any name for a map on a ground set of size ≤ μ into
@@ -1828,10 +1828,48 @@ also treats the empty stage. Only the application in
   两次用定向性，先统一行和名称，再对条件量化。
   `Matrix.derives_reading` 适用于每个函数值均可稠密地在下层读出的条件。
   实际扩张中的 `appears_function` 允许各值来自不同行。
-  `VerticalSets` 的 `Matrix.appears_family` 把小地集的子集所成的小族
+  `VerticalSets` 的 `Matrix.appears_family` 把 ω 的子集所成的小族
   一起放入某个中间扩张。对照
   [Mejía 引理 2.4](https://arxiv.org/abs/1803.05102)。
 * `VerticalSupports` 至 `VerticalCohen` 处理执行了全部子表的 ccc 矩阵。
   任意无限地基数 μ，大小至多 μ 的地集到任何地集的函数名都能在至多 μ 项上读出。
   `derives_support` 无需另给取值稠密性。`derives_cohen_support`
   构造任意序数长度的 Cohen 矩阵并逐列证明该估计。
+
+### Disjoint rows and coordinate filters / 不交子表与坐标泛型
+
+* `MatrixRectangle` to `RectangleLaw` prove `Matrix.derives_rectangles`.
+  For two disjoint subplans of a third plan each upper condition has
+  a reduction to a rectangle. The two tails can grow cofinally in the
+  same limit. The proof first transports *fixed* reductions by internal
+  induction and only then constructs new ones at the limit.
+* `RectangleDense` to `RectanglePull` prove the product test
+  (`derives_projection`), mutual genericity of the restrictions
+  (`paired`) and pullback along a regular embedding. For a checked
+  iterand the coordinate map over the empty prefix is such an embedding,
+  including when top is omitted.
+* `RectangleOutside` to `RectangleProducts` prove the test with one
+  arbitrary outside coordinate. `derives_axes` combines this with small
+  supports and `derives_cohen_matrix` constructs the entire example in ZFC.
+* `RectangleNames` to `RectangleCapture` work in actual extensions.
+  `simultaneous` supplies one relation of coordinate filters for a full
+  constant matrix. For any infinite ground cardinal μ, a family of size
+  ≤ μ of subsets of a ground set of size ≤ μ in the extension belongs
+  to one lower row. Outside ≤ μ ground indices every coordinate filter
+  is generic over that row. For a general checked poset this refers to
+  the image of the ground order.
+
+* `MatrixRectangle` 至 `RectangleLaw` 证明 `Matrix.derives_rectangles`。
+  对同一上表的两个不交子表，每个上层条件都可归约到一个矩形。
+  两行的支撑可以在同一极限列共尾增长。先用内部归纳传递给定的归约，
+  再在极限列构造新归约。
+* `RectangleDense` 至 `RectanglePull` 证明乘积稠密集测试、两行泛型的
+  相互泛型性和正规嵌入下的回拉。对标准名称的迭代因子，空前缀上插入
+  坐标得到正规嵌入，包含顶条件被省略的情形。
+* `RectangleOutside` 至 `RectangleProducts` 将测试落实到行外单坐标。
+  `derives_axes` 合并支撑估计，`derives_cohen_matrix` 在对象 ZFC
+  中构造同时满足这些结论的 Cohen 矩阵。
+* `RectangleNames` 至 `RectangleCapture` 在实际扩张中处理固定的
+  坐标滤子族。常值全子表矩阵中，任意无限地基数 μ，大小至多 μ 的地集
+  的子集所成的大小至多 μ 的新族落在同一小行。除去至多 μ 个地模型指标，
+  所有坐标滤子都在这条小行上泛型。一般情况下偏序指地模型偏序的像。
