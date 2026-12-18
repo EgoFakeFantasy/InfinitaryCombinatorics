@@ -891,3 +891,18 @@ In particular 𝔭 = 𝔥 = 𝔰 = 𝔰ω = ℵ₁ < 𝔟 = 𝔡 = 𝔯 = 𝔲 =
 逐阶段保持定理无需 CH。取 CH 地模型上的 ω₂ 长可数支撑 Laver 迭代，
 同一扩张中旧幂集给出小 ω-分裂族。结合 𝔥 ≤ cf(𝔰) 与此前的支配数、
 纲和局部化计算，得到上述联合取值及相应对象理论的一致性。
+
+### Distributivity above the pseudointersection number / 分配数严格大于伪交数
+
+`derives_buildMathiasDense` forces the explicit sentence `phGap` along
+with the earlier values in the very same countable support iteration.
+`mathias_dense_concrete` gives consistency of `mathiasDenseTheory`.
+In particular 𝔭 = ℵ₁ < 𝔥 = 𝔰 = 𝔟 = 𝔡 = 𝔠 = ℵ₂.
+For the distributivity calculation see the single-factor part of
+[Shelah and Spinas](https://arxiv.org/abs/math/9606227). Their result
+on the square is a separate question.
+
+在 CH 地模型上的同一条 ω₂ 长 Mathias 迭代中，`phGap` 显式断言
+𝔭 = ℵ₁ < 𝔥 = 𝔠 = ℵ₂。关键是同时反射新稠密集族和寻找无限子集的关系，
+并证明在每个无限条件下仍稠密。这里计算的是 ℘(ω)/fin 本身的分配数，
+平方偏序的计算另属一个问题。

@@ -591,3 +591,18 @@ example : Consistent laverSplitTheory := laver_split_concrete
 #print axioms InfinitaryCombinatorics.Forcing.Boolean.laver_split_model
 #print axioms InfinitaryCombinatorics.Forcing.Boolean.laver_split_concrete
 end
+
+section
+open Forcing.Boolean YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project
+
+example : Derives ZFC
+    (CountableSupport.Definable.properResult CountableSupport.Mathias.formula
+      CountableSupport.Mathias.hTwo) := CountableSupport.Mathias.derives_distributivity
+example : Derives ZFC buildMathiasDense := derives_buildMathiasDense
+example : Consistent mathiasDenseTheory := mathias_dense_concrete
+
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.Iteration.ph_gap
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.derives_buildMathiasDense
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.mathias_dense_model
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.mathias_dense_concrete
+end
