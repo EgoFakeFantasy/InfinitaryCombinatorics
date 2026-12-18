@@ -23,6 +23,9 @@ Import `InfinitaryCombinatorics`. Names below are relative to `InfinitaryCombina
 
 ## The tower equality · 塔数与伪交数相等
 
+* **Mathlib** · [`pseudoIntersectionNumber_eq_towerNumber`](../InfinitaryCombinatorics/Invariants/PseudoTower.lean) uses the public cardinal definitions. 主库中的等式使用原有的基数定义。
+* **YesMetaZFC** · [`Characteristics.Towers.derives_pseudoTower`](../Forcing/CountableSupport/TowerEquality.lean) proves the closed sentence in ZFC. The finite diagrams and pseudointersections are sets of the model. 对象理论证明在模型内部处理有限图和伪交，见[内部插值](../Forcing/CountableSupport/TowerAsymmetric.lean)。
+
 1. [FiniteFibres](../InfinitaryCombinatorics/Invariants/FiniteFibres.lean) and [SelectionFusion](../InfinitaryCombinatorics/Invariants/SelectionFusion.lean) select on shrinking infinite supports. Each proper initial segment uses centered selection below 𝔭. The final support uses chain selection below 𝔱. This works without assuming regularity of 𝔭.
 2. [SelectionTables](../InfinitaryCombinatorics/Invariants/SelectionTables.lean) places constraints at increasing markers in finite linear orders. For each constraint take the last column through which it still holds. A common column between all markers and endpoints solves every constraint modulo finite.
 3. [PairConstraints](../InfinitaryCombinatorics/Invariants/PairConstraints.lean) and [PairFusion](../InfinitaryCombinatorics/Invariants/PairFusion.lean) handle the difficult case of a smaller right coinitiality κ. Each edge bounds the smaller endpoint value. At a finite extension only pairs with both values raised need new checks. If every vertex value overshoots a right endpoint, [PairColors](../InfinitaryCombinatorics/Invariants/PairColors.lean) finds an edge contradicting its bound.
