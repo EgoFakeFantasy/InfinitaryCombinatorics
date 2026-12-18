@@ -165,7 +165,9 @@ roots = ["SupportBound", "NamedStep", "RealTrace", "Reading", "CountableSupport"
   "CantorBook", "CantorAllowance", "CantorBatch", "CantorLocal", "CantorCharacterization",
   "CantorColumns", "CantorExclusive", "CantorPositive", "CantorExceptions", "CantorSchedules",
   "CantorTarget", "CantorNested", "CantorEscape", "InternalComposition", "CantorReduction",
-  "CantorNumbers", "CantorIncidence", "CantorMiddle", "CantorMatches", "CantorCross"]
+  "CantorNumbers", "CantorIncidence", "CantorMiddle", "CantorMatches", "CantorCross",
+  "CantorClosed", "CantorAtlas", "CantorTable", "CantorAlphabet", "CantorImage",
+  "CantorNet", "CantorLaver"]
 
 [[require]]
 name = "YesMetaZFC"

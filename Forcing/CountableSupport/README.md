@@ -1409,3 +1409,19 @@ requests. The proof of the lower bound only needs this property.
 * `CantorColumns` 在每行给每个可能答案分配互不相交的 k 个比特。把一组比特清零可将避开所有柱状集的字送到只落入该柱状集的字。`CantorExclusive` 用输出和 k 个比特还原原字。`CantorExceptions` 由像两两不交得到计数上界，对余下测度超过阈值的每个开闭集，例外答案最多 4ᵏ 个。
 * `CantorSchedules` 取 k = i + 1，给前 k 个开闭集编码留出 k · 4ᵏ 个位置。`CantorEscape` 在正测闭集上用内部依赖选择和紧致性，证明逃出 slalom 的实数选出的上极限与该闭集相交，从而得到 `CantorMass.from_local`。`InternalComposition` 处理环境定义域不一致的映射复合。
 * `CantorNumbers` 至 `CantorCross` 定义四个最小基数，比较隶属关系和包含关系，用前缀编码证明交叉不等式。根工程的 `Forcing.Boolean.CichonDiagram` 将两个归约与已有变宽度定理结合。
+
+### The Laver property and null covers / Laver 性质与零测覆盖
+
+`CantorMass.derives_null` uses the Laver property at each stage to
+cover Cantor space by bodies of old thin prefix tables. `CantorAlphabet`
+bounds the codes of finite prefixes before forcing. `CantorImage`
+transports exactly the finite power sets and proves the cost bound
+for the new bodies. `CantorMass.small_cover` combines this with CH
+in the ground and properness to get cov(𝒩) = ℵ₁, witnessed by closed
+null sets.
+
+`CantorMass.derives_null` 逐阶段使用 Laver 性质，以旧的稀疏前缀表在扩张中
+定义的路径集覆盖 Cantor 空间。`CantorAlphabet` 在地模型中为有限前缀的编码
+选取上界。`CantorImage` 搬运内部有限幂集，并验证新路径集的测度估计。
+`CantorMass.small_cover` 再用地模型的 CH 与 proper 性，得到由闭零测集见证的
+cov(𝒩) = ℵ₁。
