@@ -229,7 +229,20 @@ roots = ["SupportBound", "NamedStep", "RealTrace", "Reading", "CountableSupport"
   "SubmatrixForces", "SubmatrixTest", "SubmatrixRestriction", "SubmatrixList", "SubmatrixEvaluation",
   "SubmatrixTarget", "SubmatrixRealization", "SubmatrixSentence", "SubmatrixChoiceName", "SubmatrixWitness",
   "SubmatrixRecord", "SubmatrixRow", "SubmatrixRecords", "SubmatrixCutoffs", "SubmatrixFix",
-  "SubmatrixExtract", "SubmatrixEquivalence", "SubmatrixPreservation", "SubmatrixOpposite"]
+  "SubmatrixExtract", "SubmatrixEquivalence", "SubmatrixPreservation", "SubmatrixOpposite",
+  "HullSubsets", "HullCounting", "HullGrowth", "HullTower", "HullCapture",
+  "HullClosure", "HullPromotion", "HullOrders", "HullChain", "HullIndex",
+  "HullReflection", "HullOperations", "HullThinning", "HullPieces", "HullRectangles",
+  "HullRefine", "HullCofinal", "HullLevel", "HullRequirements", "HullCoverBounds",
+  "HullRounds", "HullIntersection", "HullRetain", "HullSplit", "HullPosition",
+  "HullGeometry", "HullSchedule", "HullSimultaneous", "HullOneRound", "HullLarger",
+  "HullTargets",
+  "ConeStock", "ConeControl", "ConeTriple", "ConeReadout", "ConeValues",
+  "ConeChain", "ConeSeed", "ConeContinuum", "ConeAssertion", "ConeFour",
+  "ConeReduction", "ConeReductionLaw", "DiagramGraphs", "DiagramBaire", "DiagramSlots",
+  "DiagramNull", "DiagramRelations", "DiagramAbsolute", "DiagramPadding", "DiagramTransport",
+  "DiagramFunctions", "DiagramLocalization", "DiagramAvoidance", "DiagramLayout", "DiagramIdentities",
+  "DiagramReadout", "DiagramExtension", "DiagramAssertion", "DiagramSuborder"]
 
 [[require]]
 name = "YesMetaZFC"

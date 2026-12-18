@@ -1974,3 +1974,69 @@ Tukey 归约，把极限序数上的 LCU 化为对偶界锥。可限制到共尾
 此处要求指标预序为 ＜κ 有向且 ν ＜ κ。`derives_preservation` 把原
 力迫断言转移到正则子序和指标序的迹，要求关系公式对保留全部成员的
 嵌入绝对。`SubmatrixOpposite` 处理对偶，否定放在力迫算子内部。
+
+### Simultaneous intersections / 同时取交
+
+The `Submatrix` namespace uses the following route through
+[Goldstern, Kellner, Mejía and Shelah, §§1 and 3](https://arxiv.org/abs/1906.06608).
+
+1. `HullSubsets` to `HullPromotion` prove `derives_hulls`. For
+   μ < θ and θ^μ = θ an internal μ⁺-sequence closes a seed of size
+   at most θ under operations with at most μ inputs and θ outputs.
+2. `HullOrders` to `HullThinning` add simultaneous upper bounds and
+   reflect all solvable requests on the individual rows.
+   `HullOneRound` gives `derives_thinning` for one regular length δ.
+3. `HullPieces` to `HullSplit` keep a cover by highly directed
+   pieces. Intersect each piece with each new row. At the designated
+   round take the union of small cofinal sets on these traces.
+   All later rounds keep such a cofinal set.
+4. `HullPosition` to `HullSimultaneous` prove
+   `derives_simultaneous` for four systems on the same intersection.
+   Each has one order for the cone and two for the dual cones.
+   `HullTargets` supplies all intermediate cardinals in
+   `derives_preparation` using successive (2^μ)⁺. The eight
+   uncountable regular targets may coincide. The continuum target
+   γ needs γ^ω = γ and may be singular.
+
+The intersection theorem takes the orders as data. It does not
+construct the preliminary forcing that supplies the cones.
+
+`Submatrix` 中的实现用显式封闭运算取代初等子模型假设。先以 μ⁺ 步
+构造封闭集，再作正则长度 δ 的递增链。每次与新的一行取交，保留由
+高有向度子集构成的覆盖。到指定轮次后，合并各块的小共尾集，往后的
+轮次将该共尾集纳入初始集合。
+
+`derives_simultaneous` 在同一个交上控制四组指标序。每组有一个 COB
+指标序和两个对偶指标序。`derives_preparation` 在对象 ZFC 内依次取
+(2^μ)⁺ 得到中间正则基数。八个不可数正则目标值可相等，连续统目标
+γ 满足 γ^ω = γ 即可，允许奇异。初始力迫提供这些界锥是单独的数学义务。
+
+### Forcing a prescribed diagram / 指定图值的力迫
+
+* `ConeStock` to `ConeReductionLaw` apply the simultaneous
+  intersection to the nice names for four relations. A dual cone
+  for domination supplies a sequence of γ distinct reals. The
+  size of the restricted order and γ^ω = γ give the other bound.
+* `DiagramGraphs` to `DiagramAbsolute` code eventual difference,
+  domination, avoidance of a null test and localization. Invalid
+  graphs and tables are included in the proof of absoluteness.
+* `DiagramPadding` to `DiagramIdentities` transfer the codes in
+  both directions to the usual systems. `DiagramSuborder` proves
+  `DiagramCodes.derives_suborder` in object ZFC. From a ccc order
+  satisfying `Preliminary_d` it extracts **one complete suborder**
+  forcing the following values simultaneously.
+
+| add 𝒩 | cov 𝒩 | 𝔟 = add ℳ | non ℳ | cov ℳ | 𝔡 = cof ℳ | non 𝒩 | cof 𝒩 | 𝔠 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| ℓ₇ | ℓ₅ | ℓ₃ | ℓ₁ | ℓ₀ | ℓ₂ | ℓ₄ | ℓ₆ | γ |
+
+Here `Preliminary_d` asks for a direct cone and two dual cones
+per system. Existence of this input order is a separate step.
+
+`ConeStock` 至 `ConeReductionLaw` 将同时取交用于四组关系的好名称。
+支配关系的对偶锥给出 γ 个不同的实数，子序大小与 γ^ω = γ 给出上界。
+`DiagramGraphs` 至 `DiagramIdentities` 编码最终相异、支配、避开零测检验
+与局部化，处理无效编码，证明绝对性并双向转回经典系统。
+`DiagramCodes.derives_suborder` 在对象 ZFC 中从满足 `Preliminary_d`
+的 ccc 力迫抽取同一个完备子序，迫使上表的所有等式。输入力迫需为每组
+关系提供一个正向锥和两个对偶锥，其存在性需单独证明。
