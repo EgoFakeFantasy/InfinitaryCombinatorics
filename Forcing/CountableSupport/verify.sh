@@ -173,7 +173,8 @@ for module in SupportBound NamedStep RealTrace Reading CountableSupport CohenChe
     SlalomAvoid SlalomDifference SlalomNoCohen CategorySmallCover \
     MathiasRefinement MathiasStage MathiasAdvance MathiasFusion MathiasCompatibility \
     MathiasChildren MathiasRejection MathiasDecision MathiasBlocks MathiasCapture \
-    MathiasProperty; do
+    MathiasProperty \
+    MatchCodes MatchTails MatchPseudo PseudoCategory; do
   lean -o "$out/$module.olean" "$module.lean"
 done
 lean Audit.lean

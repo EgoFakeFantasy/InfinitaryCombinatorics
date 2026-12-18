@@ -866,3 +866,15 @@ functions for b(Loc), and eventually positive functions for d(Loc).
 原有的分裂数和 MAD 计算与 Laver 性质给出的第一纲集小覆盖在同一终模型中成立。
 反局部化量化所有正支撑无限的宽度，局部化的无界数与支配数分别量化所有发散宽度
 与所有最终为正的宽度。
+
+### The small pseudointersection number / 小伪交数
+
+`BaireCategory.Pseudo.derives_laws` gives the ZFC bounds
+𝔭 ≤ add(ℳ) and 𝔭 ≤ cov(ℳ) by pseudointersections of families of
+finite words. The countable-support models above both have cov(ℳ) = ℵ₁.
+Consequently `derives_buildLaverP` and `derives_buildMathiasP` also
+force 𝔭 = ℵ₁. The consistency endpoints `laver_p_concrete` and
+`mathias_p_concrete` retain the entire preceding theories.
+
+通过有限词编号组成的集族构造伪交，在对象 ZFC 中证明两条不等式。Laver 和
+Mathias 模型均有 cov(ℳ) = ℵ₁，因而在保留前述联合取值的同时得到 𝔭 = ℵ₁。
