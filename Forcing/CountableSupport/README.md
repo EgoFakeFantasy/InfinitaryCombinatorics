@@ -1425,3 +1425,16 @@ null sets.
 选取上界。`CantorImage` 搬运内部有限幂集，并验证新路径集的测度估计。
 `CantorMass.small_cover` 再用地模型的 CH 与 proper 性，得到由闭零测集见证的
 cov(𝒩) = ℵ₁。
+
+### Splitting modulo null sets / 零测集与分裂
+
+`CantorFixed` bounds cylinders on sparse sets of coordinates and
+shows that agreement on a tail of any fixed infinite set is null.
+`CantorUnsplit` uses both eventual colours. `CantorSplitting` constructs
+the internal Tukey reduction to reaping and shows that each positive
+family is ω-splitting. One real splits all rows at once.
+
+`CantorFixed` 估计任意稀疏坐标上的柱状集，证明在固定无限集的尾部与指定
+模式一致的实数组成零测集。`CantorUnsplit` 合并两种最终常值情形。
+`CantorSplitting` 构造到再收割关系的内部 Tukey 归约，并证明任何正外测度族
+都能用同一实数同时分裂给定序列的所有行。

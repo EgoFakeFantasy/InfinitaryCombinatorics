@@ -62,15 +62,26 @@ def buildMathiasDense := properResult Mathias.formula (joint Iteration.mathiasPH
 theoremₛ derives_buildMathiasDense : Derives ZFC buildMathiasDense :=
   derives_proper_result _ _ Mathias.presentation.projections Iteration.mathias_dense_result
 
-theoremₛ mathias_dense_model : ∃ M : Structure.{1}, M.Models mathiasDenseTheory := by
+def mathiasDensePackage :=
+  joint (joint (joint mathiasMad (joint largeTwo dominatingFour)) Mathias.hTwo) phGap
+
+theoremₛ Iteration.mathias_dense_terminal :
+    Result.{1} Mathias.formula mathiasDensePackage true := by
   have four := (Iteration.mathias_result.jointly Iteration.mathias_cover).map Iteration.mathias_four
   have old := Iteration.mathias_result.jointly four
   have split : Result.{1} Mathias.formula phGap true :=
     (four.jointly Mathias.high_h).map fun z η sat => by
       obtain ⟨base,high⟩ := (joint_iff η _ Mathias.hTwo).mp sat
       exact Iteration.ph_gap z η (Iteration.mathias_p z η base) high
-  exact Iteration.extend_result (old.jointly Mathias.high_h) split
-    (fun h => Iteration.read_joint h Iteration.mathias_p_prior) Mathias.ordered
+  exact (old.jointly Mathias.high_h).jointly split
+
+theoremₛ Iteration.mathias_dense_prior {M : Structure.{1}}
+    (h : M.Models (withSentence mathiasDensePackage)) : M.Models mathiasDenseTheory :=
+  Iteration.read_joint h fun a => Iteration.read_joint a Iteration.mathias_p_prior
+
+theoremₛ mathias_dense_model : ∃ M : Structure.{1}, M.Models mathiasDenseTheory := by
+  obtain_dep ⟨M,h⟩ := Iteration.mathias_dense_terminal.model (long_model _ true Mathias.ordered)
+  exact ⟨M,Iteration.mathias_dense_prior h⟩
 
 theorem mathias_dense_concrete : Consistent mathiasDenseTheory := by
   obtain ⟨_,h⟩ := mathias_dense_model

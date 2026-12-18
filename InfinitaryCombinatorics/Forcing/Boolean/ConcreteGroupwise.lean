@@ -87,14 +87,24 @@ theoremₛ miller_groupwise_model : ∃ M : Structure.{1}, M.Models millerGroupw
   exact Iteration.extend_result (Iteration.miller_result.jointly four) gap
     (fun h => Iteration.read_joint h Iteration.miller_prior) Miller.ordered
 
-theoremₛ laver_groupwise_model : ∃ M : Structure.{1}, M.Models laverGroupwiseTheory := by
+def laverGroupwisePackage :=
+  joint (joint (joint largeTwo dominatingFour) smallSplit) gGap
+
+theoremₛ Iteration.laver_g_terminal : Result.{1} Laver.formula laverGroupwisePackage true := by
   have old : Result.{1} Laver.formula largeTwo true :=
     Iteration.laver_result.map (fun z η h => (Iteration.high_read z η h).1)
   have four := (old.jointly laver_cover).map Iteration.laver_four
   have low := Laver.small_rows.map Iteration.small_split
   have gap := (low.jointly GroupwiseTrees.laver_high).map Iteration.g_gap
-  exact Iteration.extend_result ((old.jointly four).jointly low) gap
-    (fun h => Iteration.read_joint h Iteration.laver_p_prior) Laver.ordered
+  exact ((old.jointly four).jointly low).jointly gap
+
+theoremₛ Iteration.laver_g_prior {M : Structure.{1}}
+    (h : M.Models (withSentence laverGroupwisePackage)) : M.Models laverGroupwiseTheory :=
+  Iteration.read_joint h fun a => Iteration.read_joint a Iteration.laver_p_prior
+
+theoremₛ laver_groupwise_model : ∃ M : Structure.{1}, M.Models laverGroupwiseTheory := by
+  obtain_dep ⟨M,h⟩ := Iteration.laver_g_terminal.model (long_model _ true Laver.ordered)
+  exact ⟨M,Iteration.laver_g_prior h⟩
 
 theorem miller_groupwise_concrete : Consistent millerGroupwiseTheory := by
   obtain ⟨_,h⟩ := miller_groupwise_model

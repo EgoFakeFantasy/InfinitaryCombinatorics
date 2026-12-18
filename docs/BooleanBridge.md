@@ -1007,3 +1007,23 @@ keep the preceding theory in the same final structure.
 `Iteration.constant_diagram` 在任一趋于无穷的宽度下由两个局部化数相等推出十者同值。
 表内三个模型在 CH 地模型上迭代到 ω₂，同时保留此前的取值。
 前两行的 𝔯 仍然不同，Sacks 中为 ℵ₁，Silver 中为 ℵ₂。
+
+### Null covers and splitting / 零测覆盖与分裂
+
+`derives_idealSplitting` proves both bounds in object ZFC, with all minima in the same structure.
+
+* 𝔰 ≤ 𝔰ω ≤ min(non(𝒩), non(ℳ))
+* max(cov(𝒩), cov(ℳ)) ≤ 𝔯
+
+The two ω₂-length countable-support iterations over CH have a cover of size ℵ₁ by closed null sets. Each extension retains its previous groupwise, splitting and MAD results. These are simultaneous values.
+
+两个在 CH 地模型上长度为 ω₂ 的可数支撑迭代，都有大小为 ℵ₁ 的闭零测覆盖，并保留原有的群稠密性、分裂及 MAD 结论。下表每行的数值在同一个终模型中成立。
+
+| Theory / 理论 | add(𝒩), cov(𝒩), add(ℳ), cov(ℳ) | non(𝒩) | non(ℳ), cof(ℳ), cof(𝒩), 𝔟, 𝔡, 𝔠 |
+| --- | --- | --- | --- |
+| `mathiasDiagramTheory` | ℵ₁ | ℵ₂ | ℵ₂ |
+| `laverNullTheory` | ℵ₁ | — | ℵ₂ |
+
+`highUniformity` uses 𝔰ω = ℵ₂ in the Mathias model. The dash means that `dominatingNine` quantifies over the value of non(𝒩) without specifying it. Corresponding consistency proofs are `mathias_diagram_concrete` and `laver_null_concrete`.
+
+Mathias 行的 `highUniformity` 使用 𝔰ω = ℵ₂。横线表示 `dominatingNine` 只量化 non(𝒩) 的值。两行的一致性证明分别为 `mathias_diagram_concrete` 与 `laver_null_concrete`。

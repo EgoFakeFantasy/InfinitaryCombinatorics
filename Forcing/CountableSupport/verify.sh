@@ -215,7 +215,8 @@ for module in SupportBound NamedStep RealTrace Reading CountableSupport CohenChe
     CantorTarget CantorNested CantorEscape InternalComposition CantorReduction \
     CantorNumbers CantorIncidence CantorMiddle CantorMatches CantorCross \
     CantorClosed CantorAtlas CantorTable CantorAlphabet CantorImage \
-    CantorNet CantorLaver; do
+    CantorNet CantorLaver \
+    CantorFixed CantorUnsplit CantorSplitting; do
   lean -o "$out/$module.olean" "$module.lean"
 done
 lean Audit.lean
