@@ -842,3 +842,23 @@ Fréchet-linked 性。不可数共尾极限读取有限块编码，可数共尾�
 对一个小族同时选择编码，在同一个前缀中读取，再把下一步泛型的每位投影到
 具有无限纤维的颜色，即可避开整个族。最终不同实数给出另一方向的下界。
 两个模型在同一泛型下都满足 cov(ℳ) = non(ℳ) = 𝔠 = ℵ₂。
+
+### Inclusion and category / 第一纲理想的包含序
+
+* `CategoryUnion` interleaves countably many sequences of dense open sets.
+  `CategoryBox` → `CategoryAvoidBox` assign to f a nowhere dense box. Given
+  a meager set, countably many extension costs have one eventual bound.
+  Every box contained in the set comes from a function below that bound.
+* `CategoryOrder`, `CategoryMembership` give both internal Tukey maps
+  and their duals. `CategoryBase` counts a cofinal family via the codes.
+  `BaireCategory.derives_laws` in `CategoryLaws` proves existence of the
+  minima, ℵ₀ < add(ℳ) ≤ 𝔟 ≤ non(ℳ) ≤ cof(ℳ) ≤ 𝔠 and
+  add(ℳ) ≤ cov(ℳ) ≤ 𝔡 ≤ cof(ℳ) in ZFC.
+* `CategoryFour` computes add(ℳ) = ℵ₁ < cov(ℳ) = non(ℳ) = cof(ℳ) = ℵ₂
+  in the ED and anti-localization models.
+
+可数并的证明合并内部稠密开集编码。给每个函数分配一个无处稠密的盒子，
+再对每个第一纲集同时估计所有有限词进入各行的代价。如果一个盒子被包含，
+原函数就最终受这个估计支配。由此构造从隶属关系到最终支配、从最终支配到包含关系的 Tukey 映射并取对偶，
+用编码计算共尾基的大小。对象层给出上述 ZFC 不等式，在两个迭代模型中
+四个取值与已有指标同时成立。

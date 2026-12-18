@@ -387,3 +387,21 @@ example : Consistent stemCategoryTheory := anti_category_concrete
 #print axioms InfinitaryCombinatorics.Forcing.Boolean.ed_category_concrete
 #print axioms InfinitaryCombinatorics.Forcing.Boolean.anti_category_concrete
 end
+
+section
+open Forcing.Boolean YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project
+
+example : Derives ZFC InfinitaryCombinatorics.CountableSupport.BaireCategory.laws :=
+  InfinitaryCombinatorics.CountableSupport.BaireCategory.derives_laws
+example : Derives ZFC buildEDFour := derives_buildEDFour
+example : Derives ZFC buildAntiFour := derives_buildAntiFour
+example : Consistent stemFourTheory := ed_four_concrete
+example : Consistent stemFourTheory := anti_four_concrete
+
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.Iteration.category_four_model
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.Iteration.realize_four
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.derives_buildEDFour
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.derives_buildAntiFour
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.ed_four_concrete
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.anti_four_concrete
+end

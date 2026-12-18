@@ -688,3 +688,14 @@ concern the respective finite-support iterations over CH. The two
 `ConcreteCategory` 在原有联合取值及紧 MAD 族之外，证明了贝尔空间上
 cov(ℳ) = non(ℳ) = ℵ₂。两个构造定理分别处理 CH 地模型上的有限支撑迭代，
 模型和语法一致性定理使用同一扩张中的联合结论。
+
+### All four category characteristics / 第一纲理想的四个特征
+
+`ConcreteFour` and `stemFourTheory` retain the previous joint model and
+add the two inclusion minima. Both iterations give
+add(ℳ) = 𝔟 = ℵ₁ < cov(ℳ) = non(ℳ) = cof(ℳ) = 𝔡 = 𝔠 = ℵ₂.
+The ZFC comparisons are in `BaireCategory.derives_laws`.
+
+`ConcreteFour` 沿用同一迭代及泛型，计算包含序的两个最小基数。
+两个迭代模型都满足上述等式与严格分离。无附加假设的指标比较见
+`BaireCategory.derives_laws`。
