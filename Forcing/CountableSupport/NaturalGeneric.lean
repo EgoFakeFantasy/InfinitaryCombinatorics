@@ -16,32 +16,22 @@ namespace Stem
 open Localization
 variable {ω A T b i s F H n : M.Domain} {U : M.Domain → Prop} {R : BinarySchema 1}
 
+include Z in
 /-- The same union of slots works for function and slalom side
 conditions. The graph and its exact reading belong to the later model. -/
-theoremₛ slot_graph {N : Structure.{u}} (nz : N.Models ZFC) {C}
-    (pos : Order_d C R pairs ω A T b)
+theoremₛ slot_graph_of_cells {N : Structure.{u}} (nz : N.Models ZFC)
     (j : M.Domain → N.Domain) (inj : Function.Injective j)
     (full : ∀ a y, N.mem y (j a) ↔ ∃ c, M.mem c a ∧ j c = y)
     {H} (sub : N.MemberSubset H (j A))
-    (gen : Generic_d M A T A (fun p => N.mem (j p) H))
-    (info : ∀ p s F, N.mem (j p) H → KPair_d M p s F →
-      ∃ n, M.mem n ω ∧ M.IsSetFunctionFromTo pairs s n ω)
+    (single : ∀ {i a c}, Cell M (fun p => N.mem (j p) H) i a →
+      Cell M (fun p => N.mem (j p) H) i c → a = c)
+    (inside : ∀ {k u}, Cell M (fun p => N.mem (j p) H) k u → M.mem u ω)
     (total : ∀ i, M.mem i ω → ∃ a, Cell M (fun p => N.mem (j p) H) i a) :
     let I := kpair_interpretation_l N nz.1 (KP.exists_pair (ZF.modelsKP (ZFC.models_zf_l nz)))
     ∃ g, N.IsSetFunctionFromTo I g (j ω) (j ω) ∧
       ∀ i a, Entry_d N i a g ↔ N.mem i (j ω) ∧ Slot_d N H i a := by
   intro I
-  let U := fun p => N.mem (j p) H
   have pull {i a} (h : Slot_d N H i a) := slot_pull Z nz j inj full sub h
-  have single {i a c} (x : Cell M U i a) (y : Cell M U i c) : a = c := by
-    refine common_cell Z pos gen ?_ x y
-    intro p s F hp ps
-    obtain_dep ⟨_,_,fn⟩ := info p s F hp ps
-    exact fn.1
-  have inside {k u} (h : Cell M U k u) : M.mem u ω := by
-    obtain_dep ⟨p,s,F,hp,ps,e⟩ := h
-    obtain_dep ⟨_,_,fn⟩ := info p s F hp ps
-    exact fn.output_mem_of_pairMember e
   have hz := ZFC.models_zf_l nz
   let w := j ω
   obtainₛ g,fn,read := ⟪i ∈ w ↦ a ∈ w | slot_sat_l(H,i,a)⟫ using I
@@ -62,6 +52,30 @@ theoremₛ slot_graph {N : Structure.{u}} (nz : N.Models ZFC) {C}
     obtain_dep ⟨k,u,hc,_,rfl⟩ := pull h
     exact (image_member_l j inj full).mpr (inside hc)
   exact ⟨g,fn,read⟩
+
+theoremₛ slot_graph {N : Structure.{u}} (nz : N.Models ZFC) {C}
+    (pos : Order_d C R pairs ω A T b)
+    (j : M.Domain → N.Domain) (inj : Function.Injective j)
+    (full : ∀ a y, N.mem y (j a) ↔ ∃ c, M.mem c a ∧ j c = y)
+    {H} (sub : N.MemberSubset H (j A))
+    (gen : Generic_d M A T A (fun p => N.mem (j p) H))
+    (info : ∀ p s F, N.mem (j p) H → KPair_d M p s F →
+      ∃ n, M.mem n ω ∧ M.IsSetFunctionFromTo pairs s n ω)
+    (total : ∀ i, M.mem i ω → ∃ a, Cell M (fun p => N.mem (j p) H) i a) :
+    let I := kpair_interpretation_l N nz.1 (KP.exists_pair (ZF.modelsKP (ZFC.models_zf_l nz)))
+    ∃ g, N.IsSetFunctionFromTo I g (j ω) (j ω) ∧
+      ∀ i a, Entry_d N i a g ↔ N.mem i (j ω) ∧ Slot_d N H i a := by
+  let U := fun p => N.mem (j p) H
+  have single {i a c} (x : Cell M U i a) (y : Cell M U i c) : a = c := by
+    refine common_cell Z pos gen ?_ x y
+    intro p s F hp ps
+    obtain_dep ⟨_,_,fn⟩ := info p s F hp ps
+    exact fn.1
+  have inside {k u} (h : Cell M U k u) : M.mem u ω := by
+    obtain_dep ⟨p,s,F,hp,ps,e⟩ := h
+    obtain_dep ⟨_,_,fn⟩ := info p s F hp ps
+    exact fn.output_mem_of_pairMember e
+  exact slot_graph_of_cells Z nz j inj full sub single inside total
 
 theoremₛ natural_real {N : Structure.{u}} (nz : N.Models ZFC) (hw : M.IsOmega ω)
     (pos : Order_d natStemTest R pairs ω A T b) (accept : AcceptHigh M R ω)

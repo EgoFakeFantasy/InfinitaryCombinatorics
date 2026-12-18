@@ -262,7 +262,13 @@ roots = ["SupportBound", "NamedStep", "RealTrace", "Reading", "CountableSupport"
   "MatrixSchedule", "MatrixAdaptive", "GuardrailBooks", "GuardrailSchedule", "GuardrailHistory",
   "GuardrailLedger", "GuardrailBank", "GuardrailRespects", "GuardrailInstall", "GuardrailDemand",
   "GuardrailMaximum", "GuardrailChoice", "GuardrailRecord", "GuardrailContinuation", "GuardrailAdaptive",
-  "GuardrailOffer", "GuardrailRealization", "GuardrailChoiceLaw"]
+  "GuardrailOffer", "GuardrailRealization", "GuardrailChoiceLaw",
+  "EDAllocation", "EDIndices", "EDPromiseLimit", "EDPromiseStep", "EDPromiseClosure",
+  "EDPromiseTransfer", "EDLabels", "EDPalette", "EDColumns", "EDSelector",
+  "EDAbsolute", "EDOrder", "EDSide", "EDMerge", "EDAmalgam",
+  "EDLarge", "EDHandles", "EDCentered", "EDDense", "EDCells",
+  "EDGeneric", "EDKit", "EDForcing", "EDLaw", "EDTransport",
+  "EDStage", "EDStageLaw"]
 
 [[require]]
 name = "YesMetaZFC"
