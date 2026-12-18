@@ -482,7 +482,7 @@ For any ground width h tending to infinity, [conditions](../InfinitaryCombinator
 2. Relate the Boolean comparison to forcing names for general quotient posets. Countable support preservation requires separate fusion or properness arguments. 仍需接通一般商偏序名称的解释，并另证可数支撑保持。
 3. [Countable-support bounding](../Forcing/CountableSupport/BoundIteration.lean) and [Sacks and Silver values](../InfinitaryCombinatorics/Forcing/Boolean/ConcreteDiagrams.lean) use properness and fusion. 可数支撑迭代通过 proper 性与融合保持有界性。
 4. [Matrix coherence](../Forcing/CountableSupport/MatrixCoherence.lean) and [Cichoń’s maximum](../Forcing/CountableSupport/CichonMaximum.lean) have separate object-theory entries. The [ccc construction](../Forcing/CountableSupport/MaximumBuild.lean) works in ZFC. 矩阵相容性和最大分离各有对象理论入口，ccc 构造不需要大基数假设。
-5. [𝔭 = 𝔱](Invariants.md) follows from finite selection and interpolation. The earlier comparisons remain independent of the equality. 有限选择与插值证明反向界，先前的比较不依赖该等式。
+5. [𝔭 = 𝔱](Invariants.md) follows from finite selection and interpolation in both the main library and [object ZFC](../Forcing/CountableSupport/TowerEquality.lean). The earlier comparisons remain independent of the equality. 主库和对象 ZFC 都用有限选择与插值证明反向界，先前的比较不依赖该等式。
 
 ## Laver and localization / Laver 与定位力迫
 

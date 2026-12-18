@@ -7,6 +7,8 @@ The model may have nonstandard natural numbers. The iteration, cofinalities, nam
 
 [Cichoń’s maximum · Cichoń 图的最大分离](CichonMaximum.lean) · [Forcing construction · 力迫构造](MaximumBuild.lean)
 
+[𝔭 = 𝔱 in ZFC · 塔数与伪交数相等](TowerEquality.lean) · [Selection and fusion · 选择与融合](TowerFusion.lean)
+
 ## Classical iterations · 经典力迫迭代
 
 Start with [ClassicalModels](ClassicalModels.lean). Each `derives_iteration` is a ZFC derivation in the membership language. It constructs the history through any internal ordinal γ, including the terminal order at γ. Each `long_extension` constructs a generic extension at the ground’s ω₂ over a countable CH ground. For Miller and Mathias see [LongModels](LongModels.lean) for the stronger value theorems.
@@ -2180,3 +2182,17 @@ per system. Existence of this input order is a separate step.
 [`StrictTower`](StrictTower.lean) 对一切良序长度的模有限严格递降塔取最小基数。[`TowerBounds`](TowerBounds.lean) 的 `derives_bounds` 在对象 ZFC 中证明三个数存在，且 𝔭 ≤ 𝔱 ≤ 𝔥。弱递降列只需保留各模有限等价类的首次出现。
 
 [`TowerSelection`](TowerSelection.lean) 区分小于 𝔭 的中心族选择与小于 𝔱 的递降链选择。[`TowerFusion`](TowerFusion.lean) 通过超限依赖选择将二者合并，支撑、有限例外集、函数和递归历史均取自模型内部。[`TowerGap`](TowerGap.lean) 将 𝔭 < 𝔱 化为在任意无限细化上均不能插值的有限线序乘积空隙。[`TowerTableStep`](TowerTableStep.lean) 给出有限表的延伸，[`TowerEndpoints`](TowerEndpoints.lean) 取每项要求仍连续有效的最后一列。
+
+### 𝔭 = 𝔱 in object ZFC · 对象 ZFC 中的塔数等式
+
+[`TowerEquality`](TowerEquality.lean) proves `Characteristics.Towers.derives_pseudoTower : Derives ZFC pseudoTower`. The sentence gives a common witness, pointwise equivalence of `PAt_d` with `TAt_d`, and equality for every pair of witnesses. The [native theorem](../../InfinitaryCombinatorics/Invariants/PseudoTower.lean) is available from the main library.
+
+* [Coinitial sequences](TowerCoinitial.lean) → [equal or finite lengths](TowerBalanced.lean). The proof first decides comparisons on an infinite refinement.
+* [Coloring](TowerColor.lean) → [finite extension](TowerPairExtension.lean) → [nested selection](TowerPairFusion.lean) → [bounds](TowerPairBounds.lean) → [interpolation](TowerAsymmetric.lean). For infinite κ < 𝔭, each edge bounds the smaller of two vertex values by one of κ right endpoints. If every vertex overshoots some endpoint, the coloring on κ⁺ produces an edge violating its bound. This uses regularity of κ⁺ only.
+
+[`TowerEquality`](TowerEquality.lean) 在原推导核中证明 `Derives ZFC pseudoTower`。闭句同时给出共同见证、对每个候选值的 `PAt_d ↔ TAt_d`，以及任取两个见证所得的等式。主库直接提供 [Mathlib 原生定理](../../InfinitaryCombinatorics/Invariants/PseudoTower.lean)。
+
+* [共始列](TowerCoinitial.lean) → [等长或有限情形](TowerBalanced.lean)。先在一个无穷细化上决定比较关系。
+* [染色](TowerColor.lean) → [有限延伸](TowerPairExtension.lean) → [递降选择](TowerPairFusion.lean) → [二元上界](TowerPairBounds.lean) → [插值](TowerAsymmetric.lean)。对无限 κ < 𝔭，每条边用 κ 个右端点之一限制两个顶点值的较小者。如果每个顶点都超过某个右端点，κ⁺ 上的染色会产生一条违反上界的边。此处只用 κ⁺ 的正则性。
+
+[Malliaris–Shelah](https://arxiv.org/abs/1208.5424) · [Ulrich, §§2–4](https://arxiv.org/abs/1810.09426) · [Proof outline · 证明路线](../../docs/Invariants.md)
