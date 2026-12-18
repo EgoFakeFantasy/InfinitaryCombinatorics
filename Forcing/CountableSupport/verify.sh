@@ -216,7 +216,9 @@ for module in SupportBound NamedStep RealTrace Reading CountableSupport CohenChe
     CantorNumbers CantorIncidence CantorMiddle CantorMatches CantorCross \
     CantorClosed CantorAtlas CantorTable CantorAlphabet CantorImage \
     CantorNet CantorLaver \
-    CantorFixed CantorUnsplit CantorSplitting; do
+    CantorFixed CantorUnsplit CantorSplitting \
+    CenteredPieces CenteredGuess CenteredTest CenteredReading CenteredLimit \
+    CenteredLaw CenteredValue; do
   lean -o "$out/$module.olean" "$module.lean"
 done
 lean Audit.lean
