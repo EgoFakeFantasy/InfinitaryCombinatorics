@@ -329,7 +329,12 @@ for module in SupportBound NamedStep RealTrace Reading CountableSupport CohenChe
     PredictionActive PredictionChoice PredictionValue PredictionRead PredictionTrail \
     PredictionJoint PredictionRespond PredictionSuccessor PredictionIteration PredictionVictory \
     PredictionRow PredictionForced PredictionLaw PredictionDefeat PredictionDense \
-    PredictionPieces PredictionGood; do
+    PredictionPieces PredictionGood \
+    PredictionTransfer PredictionMatch PredictionCompact PredictionImage PredictionPrefix \
+    PredictionNull PredictionRows PredictionWidthImage PredictionLocal PredictionSystems \
+    PredictionDiagram PredictionIncidence PredictionCount PredictionOverlap PredictionPartition \
+    PredictionMass PredictionSample PredictionMeasured PredictionEstimate PredictionRandom \
+    PredictionPositive PredictionFamily; do
   lean -o "$out/$module.olean" "$module.lean"
 done
 lean Audit.lean
