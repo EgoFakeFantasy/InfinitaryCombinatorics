@@ -165,7 +165,8 @@ for module in SupportBound NamedStep RealTrace Reading CountableSupport CohenChe
     SlalomPreparation SlalomLimit SlalomIteration SlalomSentence \
     BinaryBudget SacksFront SacksThinning SilverFront SilverThinning \
     BinaryAnswers BinarySchedule SlalomCandidates SlalomPadding BinaryCandidates \
-    BinaryCrossing BinarySlaloms SlalomSacks SacksProperty; do
+    BinaryCrossing BinarySlaloms SlalomSacks SacksProperty \
+    SlalomSize OldSlaloms; do
   lean -o "$out/$module.olean" "$module.lean"
 done
 lean Audit.lean

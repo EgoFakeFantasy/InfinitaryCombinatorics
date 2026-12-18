@@ -1048,3 +1048,15 @@ Sacks 树在旧层的每个节点上保留两个延伸，Silver 树统一固定�
 再由逐点有界性选出地模型中的字母表，得到任意序数长度的可数支撑迭代在每一行都满足
 Sacks 性质。对每个旧的正发散宽度和扩张中的每个实数，都有一个相应宽度的旧 slalom
 逐点捕获它，不要求 CH。
+
+### Slaloms after the iteration / 迭代后的局部化族
+
+`Narrow.old_slaloms` is the CH application of the Sacks property. It
+counts the old reservoir by coding each slalom as a subset of ω × ω
+and uses properness to preserve ℵ₁. The result `traceOne` still
+quantifies over every real of the extension. See `PerfectLocalization`
+in the Boolean library for the transfer to arbitrary divergent widths.
+
+在 CH 地模型中把每个 slalom 编成 ω × ω 的子集，由 proper 性保持 ℵ₁。
+`traceOne` 用一个大小至多为 ℵ₁ 的族逐点捕获扩张中的所有实数。主库的
+`PerfectLocalization` 再把这个上界传给任意发散宽度。

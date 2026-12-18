@@ -1,6 +1,7 @@
 import InfinitaryCombinatorics.Forcing.Boolean.LocalWidths
 import InfinitaryCombinatorics.Forcing.Boolean.CofinalityMinima
 import LocalCountable
+import SlalomSize
 import RelationalMinima
 import YesMetaZFC.SetTheory.Card.ChoiceCardinality
 
@@ -32,24 +33,8 @@ theoremₛ countable_localization (width : M.IsSetFunctionFromTo pairs h w w)
   exact ⟨s,(slot_iff Z).mpr ⟨graph,slots⟩,fun f hf no => no ((caught_iff Z).mpr (hit f hf))⟩
 
 theoremₛ slalom_size {A} (power : M.IsPowerSetOf P w) (cont : M.IsCardinalOf pairs c P)
-    (sub : ∀ s, M.mem s A → Slalom_d pairs w h s) : M.CardinalLessOrEqual pairs A c := by
-  obtainₛ W,prod := ⟪w × w⟫ using pairs
-  obtainₛ Q,pq := ⟪𝒫(W)⟫
-  have refl : M.CardinalLessOrEqual pairs w w := ZF.exists_inclusionInjection zf pairs (fun _ e => e)
-  obtain_dep ⟨f,hf⟩ := ZF.countable_product_l pairs zf hw refl refl prod
-  obtain_dep ⟨g,hg⟩ := ZF.power_injection_l pairs zf pq power hf
-  have incl : M.MemberSubset A Q := by
-    intro s hs
-    have sl := sub s hs
-    apply (pq s).mpr
-    intro p hp
-    obtain_dep ⟨n,x,nx⟩ := sl.1.1 p hp
-    have both := sl.1.2 n x ⟨p,nx,hp⟩
-    exact (prod p).mpr ⟨n,both.1,x,both.2,nx⟩
-  obtain_dep ⟨i,hi⟩ := ZF.exists_inclusionInjection zf pairs incl
-  obtain_dep ⟨j,hj⟩ := ZF.exists_compositionInjection zf pairs hi hg
-  obtain_dep ⟨l,hl⟩ := cont.2.symm zf pairs
-  exact ZF.exists_compositionInjection zf pairs hj hl.1
+    (sub : ∀ s, M.mem s A → Slalom_d pairs w h s) : M.CardinalLessOrEqual pairs A c :=
+  Narrow.relation_size Z hw power cont (fun s hs => (sub s hs).1)
 
 theoremₛ loc_dom_cap (width : M.IsSetFunctionFromTo pairs h w w)
     (grow : Diverges M w h) (power : M.IsPowerSetOf P w) (cont : M.IsCardinalOf pairs c P) :

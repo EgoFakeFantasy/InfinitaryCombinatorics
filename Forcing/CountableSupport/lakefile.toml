@@ -118,7 +118,8 @@ roots = ["SupportBound", "NamedStep", "RealTrace", "Reading", "CountableSupport"
   "SlalomPreparation", "SlalomLimit", "SlalomIteration", "SlalomSentence",
   "BinaryBudget", "SacksFront", "SacksThinning", "SilverFront", "SilverThinning",
   "BinaryAnswers", "BinarySchedule", "SlalomCandidates", "SlalomPadding", "BinaryCandidates",
-  "BinaryCrossing", "BinarySlaloms", "SlalomSacks", "SacksProperty"]
+  "BinaryCrossing", "BinarySlaloms", "SlalomSacks", "SacksProperty",
+  "SlalomSize", "OldSlaloms"]
 
 [[require]]
 name = "YesMetaZFC"
