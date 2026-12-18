@@ -22,6 +22,19 @@ def SplitIntervals (ω b F T γ N X : M.Domain) : Prop :=
     Entry_d M α B F → Entry_d M α R T → Entry_d M β C F → Entry_d M β S T →
       SplitInterval Z ω α B R b C S N X
 
+include Z in
+theorem empty_master {B R} (zero : ∀ x, ¬ M.mem x b) (row : Row_stage_d M b B R b)
+    (bn : M.mem b N) : Mstr_d M B R B N b := by
+  have nz : b ≠ B := fun eq => KP.mem_irrefl_d kp B (eq ▸ row.base)
+  refine ⟨row.base, nz, fun E _ dense r h => ?_⟩
+  obtain_dep ⟨s, sb, se⟩ := dense.2 b row.base nz
+  have eq := Z.1.eq_of_same_members s b (fun v => ⟨fun he => by
+    obtain_dep ⟨i, t, code⟩ := (row.rows s sb.1).graph v he
+    exact (zero i ((row.rows s sb.1).domain i t ⟨v, code, he⟩)).elim,
+    fun he => (zero v he).elim⟩)
+  subst s
+  exact ⟨b, se, bn, r, below_refl_l row.order h.1 h.2.1, h.2.2⟩
+
 theorem split_start (enum : Nat → M.Domain) (onto : Function.Surjective enum)
     (sys : Row_system_d pairs δ F T b) (hd : Entry_d M γ D F) (hv : Entry_d M γ V T)
     (hull : Hsub_d pairs ω χ I N) (fn : M.mem F N) (tn : M.mem T N) (bn : M.mem b N)
@@ -38,16 +51,7 @@ theorem split_start (enum : Nat → M.Domain) (onto : Function.Surjective enum)
   have row := sys.stages b B R hb hr
   have next := sys.stages α C S hc hs
   have link := sys.links α γ C S D V hc hs hd hv (ord.transitive.memberSubset ha)
-  have master : Mstr_d M B R B N b := by
-    have nz : b ≠ B := fun eq => KP.mem_irrefl_d kp B (eq ▸ row.base)
-    refine ⟨row.base, nz, fun E _ dense r h => ?_⟩
-    obtain_dep ⟨s, sb, se⟩ := dense.2 b row.base nz
-    have eq := Z.1.eq_of_same_members s b (fun v => ⟨fun he => by
-      obtain_dep ⟨i, t, code⟩ := (row.rows s sb.1).graph v he
-      exact (sys.empty i ((row.rows s sb.1).domain i t ⟨v, code, he⟩)).elim,
-      fun he => (sys.empty v he).elim⟩)
-    subst s
-    exact ⟨b, se, bn, r, below_refl_l row.order h.1 h.2.1, h.2.2⟩
+  have master := empty_master Z sys.empty row bn
   have kept := split_zero Z sys.empty row hull (hull_lookup Z hull sys.conditions.2.1 fn bn hb)
     (hull_lookup Z hull sys.relations.2.1 tn bn hr) power trace splits master
   obtain_dep ⟨a, ac, rest⟩ := link.restrict p hp

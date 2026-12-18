@@ -84,6 +84,7 @@ import CategorySmallCover
 import MathiasProperty
 import PseudoCategory
 import LaverSplitSentence
+import GuardedPreservation
 import Lean
 
 open InfinitaryCombinatorics.CountableSupport
@@ -1007,6 +1008,28 @@ open InfinitaryCombinatorics.CountableSupport
 #print axioms Laver.resolve_rows
 #print axioms Laver.preserve_omega_split
 #print axioms Laver.derives_omega_split
+
+#print axioms RowQuotient.advance_selected
+#print axioms RowQuotient.padded_table
+#print axioms RowQuotient.decode_iff
+#print axioms RowQuotient.readers
+#print axioms RowQuotient.hull_table
+#print axioms RowQuotient.split_by_readings
+#print axioms RowQuotient.read_row
+#print axioms RowQuotient.respond
+#print axioms RowQuotient.reading_seed
+#print axioms RowQuotient.split_schedule
+#print axioms RowQuotient.guarded_iff
+#print axioms RowQuotient.advance_guard
+#print axioms RowQuotient.run_enriched
+#print axioms RowQuotient.fuse_schedule
+#print axioms RowQuotient.guarded_thread
+#print axioms RowQuotient.guarded_limit
+#print axioms RowQuotient.interval_comp
+#print axioms RowQuotient.interval_induction
+#print axioms RowQuotient.interval_iff
+#print axioms RowQuotient.guarded_induction
+#print axioms RowQuotient.split_of_adjacent
 
 set_option maxHeartbeats 0 in
 open Lean Elab Command in
