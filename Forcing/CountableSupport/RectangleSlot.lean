@@ -68,9 +68,13 @@ theoremₛ slot (hr : M.mem r D) (hp : M.mem p P) :
   have h : Slot_d M i b t r p x := ⟨s,hs,ax⟩
   exact ⟨x,slot_mem Z row ca next hr hp h,h⟩
 
-theoremₛ slot_order (hr : M.mem r D) (ha : M.mem a D) (hp : M.mem p P) (hq : M.mem q P)
+omit ct in
+/-- The conditions may be checked labels even when the iterand's
+order is a genuinely new relation. -/
+theoremₛ slot_rel (hr : M.mem r D) (ha : M.mem a D) (hp : M.mem p P) (hq : M.mem q P)
     (x' : Slot_d M i b t r p x) (y' : Slot_d M i b t a q y) :
-    ent x y J ↔ ent r a V ∧ ent p q Q := by
+    ent x y J ↔ ent r a V ∧
+      ∃ s u, Check_d M b p s ∧ Check_d M b q u ∧ Rel_force_d M D V D T r s u := by
   obtain_dep ⟨s,hs,ax⟩ := x'
   obtain_dep ⟨u,hu,ay⟩ := y'
   obtain_dep ⟨W,E,I,_,step,repr⟩ := next
@@ -80,11 +84,26 @@ theoremₛ slot_order (hr : M.mem r D) (ha : M.mem a D) (hp : M.mem p P) (hq : M
   have hk := entry_step Z row step ((key s b).mpr ⟨rfl,p,hp,hs⟩) hr (row.top r hr) rs
   have hl := entry_step Z row step ((key u b).mpr ⟨rfl,q,hq,hu⟩) ha (row.top a ha) au
   obtain_dep ⟨F,_,law,edge⟩ := row_repr_map_l zf step row.rows repr
-  have rb : Below_d M D V D r b := ⟨hr,nz Z hr,row.top _ hr⟩
   rw [edge k l x y ((law _ _).mpr ⟨hk,r,s,rs,ax⟩) ((law _ _).mpr ⟨hl,a,u,au,ay⟩),
     two_step_le_l step hk hl rs au]
-  exact ⟨fun h => ⟨h.1.2.2,check_rel_reflect_l row.order zf row.base ct hs hu rb h.2⟩,
-    fun h => ⟨⟨hr,nz Z hr,h.1⟩,check_rel_force_l row.order zf row.base ct hs hu rb h.2⟩⟩
+  refine ⟨fun h => ⟨h.1.2.2,s,u,hs,hu,h.2⟩,?_⟩
+  rintro ⟨ra,s',u',hs',hu',rel⟩
+  have eq := check_unique_l M Z.1 (check_ind_l M zf)
+  rw [eq b p s' s hs' hs,eq b q u' u hu' hu] at rel
+  exact ⟨⟨hr,nz Z hr,ra⟩,rel⟩
+
+theoremₛ slot_order (hr : M.mem r D) (ha : M.mem a D) (hp : M.mem p P) (hq : M.mem q P)
+    (x' : Slot_d M i b t r p x) (y' : Slot_d M i b t a q y) :
+    ent x y J ↔ ent r a V ∧ ent p q Q := by
+  rw [slot_rel Z row ca next hr ha hp hq x' y']
+  have rb : Below_d M D V D r b := ⟨hr,nz Z hr,row.top _ hr⟩
+  constructor
+  · rintro ⟨ra,s,u,hs,hu,h⟩
+    exact ⟨ra,check_rel_reflect_l row.order zf row.base ct hs hu rb h⟩
+  rintro ⟨ra,pq⟩
+  obtain_dep ⟨s,hs,_⟩ := x'
+  obtain_dep ⟨u,hu,_⟩ := y'
+  exact ⟨ra,s,u,hs,hu,check_rel_force_l row.order zf row.base ct hs hu rb pq⟩
 
 omit ct in
 theoremₛ slot_dense (h : Named_d M D V b A T t) (hx : M.mem x C) :

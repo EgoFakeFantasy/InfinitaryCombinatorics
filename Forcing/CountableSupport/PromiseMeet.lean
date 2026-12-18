@@ -41,12 +41,11 @@ private set_predicate Clear_d / clear_m (w L z E) in M using R :=
 
 /-- Intersect the large sets over ranks and new stem entries. Only
 the added digits are tested, so old violations are immaterial. -/
-theoremₛ meet (hw : M.IsOmega w) (filter : Free pairs w U) (hm : M.mem m w)
+theoremₛ meet_set (hw : M.IsOmega w) (filter : Free pairs w U) (hm : M.mem m w)
     (seq : Sequence pairs w t)
     (guards : ∀ a, M.mem a m → ∃ g, M.mem g G ∧ Guards_d M R w L U a g)
-    (legal : ∀ v, M.mem v t → M.mem v s ∨ ∀ g, M.mem g G → Admits (M := M) R w v g)
-    (hn : M.mem n w) :
-    ∃ k, M.mem k w ∧ M.mem n k ∧ ∀ v, M.mem v t → ¬ M.mem v s →
+    (legal : ∀ v, M.mem v t → M.mem v s ∨ ∀ g, M.mem g G → Admits (M := M) R w v g) :
+    ∃ B, M.mem B U ∧ ∀ k, M.mem k B → ∀ v, M.mem v t → ¬ M.mem v s →
       ∀ a, M.mem a m → ¬ Block_d M R w L a v k := by
   obtainₛ D,diff := ⟪v ∈ t | v ∉ s⟫
   obtainₛ X,prod := ⟪m × D⟫ using pairs
@@ -60,7 +59,7 @@ theoremₛ meet (hw : M.IsOmega w) (filter : Free pairs w U) (hm : M.mem m w)
   have rel z E : φ.denote ρ z E ↔ Clear_d M R w L z E :=
     readₛ clear_sat_l M R Z.1 ((ρ.push z).push E)
       (.bound 3) (.bound 2) (.bound 1) .newest
-  obtain_dep ⟨k,hk,nk,all⟩ := common Z hw filter fin φ ρ (by
+  obtain_dep ⟨B,hb,all⟩ := common_set Z hw filter fin φ ρ (by
     intro z hz
     obtain_dep ⟨a,ha,v,hv,pr⟩ := (prod z).mp hz
     obtain_dep ⟨g,hg,guard⟩ := guards a ha
@@ -74,11 +73,22 @@ theoremₛ meet (hw : M.IsOmega w) (filter : Free pairs w U) (hm : M.mem m w)
     refine ⟨E,he,(rel z E).mpr ?_⟩
     intro c x other
     obtain ⟨rfl,rfl⟩ := kpair_injective_l M pr other
-    exact test) hn
-  refine ⟨k,hk,nk,fun v vt vs a ha => ?_⟩
+    exact test)
+  refine ⟨B,hb,fun k hk v vt vs a ha => ?_⟩
   obtain_dep ⟨z,pr⟩ := (pairs).total a v
-  obtain_dep ⟨E,test,ke⟩ := all z ((prod z).mpr ⟨a,ha,v,(diff v).mpr ⟨vt,vs⟩,pr⟩)
+  obtain_dep ⟨E,test,ke⟩ := all k hk z ((prod z).mpr ⟨a,ha,v,(diff v).mpr ⟨vt,vs⟩,pr⟩)
   exact (rel z E).mp test a v pr k ke
+
+theoremₛ meet (hw : M.IsOmega w) (filter : Free pairs w U) (hm : M.mem m w)
+    (seq : Sequence pairs w t)
+    (guards : ∀ a, M.mem a m → ∃ g, M.mem g G ∧ Guards_d M R w L U a g)
+    (legal : ∀ v, M.mem v t → M.mem v s ∨ ∀ g, M.mem g G → Admits (M := M) R w v g)
+    (hn : M.mem n w) :
+    ∃ k, M.mem k w ∧ M.mem n k ∧ ∀ v, M.mem v t → ¬ M.mem v s →
+      ∀ a, M.mem a m → ¬ Block_d M R w L a v k := by
+  obtain_dep ⟨B,hb,all⟩ := meet_set Z hw filter hm seq guards legal
+  obtain_dep ⟨k,hk,nk,kb⟩ := late Z hw filter hb hn
+  exact ⟨k,hk,nk,all k kb⟩
 
 end Stem.Limit
 

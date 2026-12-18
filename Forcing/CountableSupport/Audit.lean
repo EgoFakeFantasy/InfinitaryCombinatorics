@@ -121,6 +121,8 @@ import HullTargets
 import DiagramSuborder
 import MaximumModel
 import GuardrailPreservation
+import GuardrailConclusion
+import GuardrailChoiceLaw
 import Lean
 
 open InfinitaryCombinatorics.CountableSupport
@@ -1388,6 +1390,17 @@ open InfinitaryCombinatorics.CountableSupport
 #print axioms Guardrail.derives_delta
 #print axioms Guardrail.derives_knaster
 #print axioms Guardrail.derives_preservation
+
+#print axioms Guardrail.derives_truth
+#print axioms Guardrail.correct
+#print axioms Guardrail.derives_maintenance
+#print axioms Guardrail.derives_iteration
+
+#print axioms Matrix.initial_run
+#print axioms Matrix.adaptive
+#print axioms Guardrail.choose_stage
+#print axioms Guardrail.derives_choice
+#print axioms Guardrail.derives_adaptive
 
 set_option maxHeartbeats 0 in
 open Lean Elab Command in

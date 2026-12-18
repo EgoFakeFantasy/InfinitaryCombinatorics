@@ -300,7 +300,20 @@ for module in SupportBound NamedStep RealTrace Reading CountableSupport CohenChe
     GuardrailDecode GuardrailFamily GuardrailLaw GuardrailCofinal GuardrailPetals \
     GuardrailSparse GuardrailPacking GuardrailBound GuardrailDelta GuardrailColors \
     GuardrailAgreement GuardrailFollow GuardrailPullback GuardrailPattern GuardrailCluster \
-    GuardrailKnaster GuardrailObstacle GuardrailTails GuardrailPreservation; do
+    GuardrailKnaster GuardrailObstacle GuardrailTails GuardrailPreservation \
+    GuardrailFilter GuardrailDirected GuardrailRequests GuardrailMarks GuardrailCharged \
+    GuardrailGeneric GuardrailCommon GuardrailTruth GuardrailLetters GuardrailPress \
+    GuardrailCoordinate GuardrailAdvance GuardrailCorrect GuardrailStamps GuardrailProject \
+    GuardrailFair GuardrailSuccessor GuardrailBounded GuardrailCarry GuardrailLimit \
+    GuardrailInduction GuardrailExact GuardrailDisplay GuardrailStart GuardrailPrepared \
+    GuardrailPool GuardrailTint GuardrailLists GuardrailTrial GuardrailExtract \
+    GuardrailAssembly GuardrailConclusion \
+    GuardrailLine GuardrailDichotomy GuardrailResponses GuardrailGrading GuardrailImage \
+    GuardrailSettling GuardrailAmalgam MatrixInitial MatrixTerminal MatrixDecisions \
+    MatrixSchedule MatrixAdaptive GuardrailBooks GuardrailSchedule GuardrailHistory \
+    GuardrailLedger GuardrailBank GuardrailRespects GuardrailInstall GuardrailDemand \
+    GuardrailMaximum GuardrailChoice GuardrailRecord GuardrailContinuation GuardrailAdaptive \
+    GuardrailOffer GuardrailRealization GuardrailChoiceLaw; do
   lean -o "$out/$module.olean" "$module.lean"
 done
 lean Audit.lean

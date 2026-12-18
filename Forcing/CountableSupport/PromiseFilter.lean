@@ -30,13 +30,12 @@ theoremₛ free (hw : M.IsOmega w) : ∃ U, Free pairs w U := by
     (fun x hx => (empty x hx).elim) (fun x hx => (empty x hx).elim)
   exact ⟨U,ultra,inf⟩
 
-/-- Select one large set for each of the internally finitely many
-requirements. Their intersection still contains arbitrarily late indices,
-including when the family of requirements is empty. -/
-theoremₛ common (hw : M.IsOmega w) (filter : Free pairs w U)
+/-- Keep the whole large set for the next coordinate of an
+iteration. This also handles the empty family. -/
+theoremₛ common_set (hw : M.IsOmega w) (filter : Free pairs w U)
     (fin : Finite_d pairs w X) {l} (φ : BinarySchema l) (ρ : Env M l)
-    (each : ∀ x, M.mem x X → ∃ E, M.mem E U ∧ φ.denote ρ x E) (hn : M.mem n w) :
-    ∃ k, M.mem k w ∧ M.mem n k ∧ ∀ x, M.mem x X →
+    (each : ∀ x, M.mem x X → ∃ E, M.mem E U ∧ φ.denote ρ x E) :
+    ∃ T, M.mem T U ∧ ∀ k, M.mem k T → ∀ x, M.mem x X →
       ∃ E, φ.denote ρ x E ∧ M.mem k E := by
   obtain_dep ⟨J,fn,law⟩ := ZFC.uniformize_formula_l pairs Z φ ρ each
   obtainₛ H,ran := ⟪ranₛ(J)⟫
@@ -47,11 +46,27 @@ theoremₛ common (hw : M.IsOmega w) (filter : Free pairs w U)
     ((ran E).mp he).elim fun _ e => fn.output_mem_of_pairMember e
   obtain_dep ⟨T,meet⟩ := fi_meet_l zf w H
   have large := fi_filter_finite_meet_l pairs zf hw filter.ultra.1 tiny sub meet
-  obtain_dep ⟨k,hk,nk⟩ := (Characteristics.infinite_iff Z hw
-    (filter.ultra.1.1 T large)).mp (filter.infinite T large) n hn
-  refine ⟨k,((meet k).mp hk).1,nk,fun x hx => ?_⟩
+  refine ⟨T,large,fun k hk x hx => ?_⟩
   obtain_dep ⟨E,_,e⟩ := fn.2.2 x hx
   exact ⟨E,law x E e,((meet k).mp hk).2 E ((ran E).mpr ⟨x,e⟩)⟩
+
+theoremₛ late (hw : M.IsOmega w) (filter : Free pairs w U) (large : M.mem T U)
+    (hn : M.mem n w) : ∃ k, M.mem k w ∧ M.mem n k ∧ M.mem k T := by
+  have tw := filter.ultra.1.1 T large
+  obtain_dep ⟨k,hk,nk⟩ := (Characteristics.infinite_iff Z hw tw).mp (filter.infinite T large) n hn
+  exact ⟨k,tw k hk,nk,hk⟩
+
+/-- Select one large set for each of the internally finitely many
+requirements. Their intersection still contains arbitrarily late indices,
+including when the family of requirements is empty. -/
+theoremₛ common (hw : M.IsOmega w) (filter : Free pairs w U)
+    (fin : Finite_d pairs w X) {l} (φ : BinarySchema l) (ρ : Env M l)
+    (each : ∀ x, M.mem x X → ∃ E, M.mem E U ∧ φ.denote ρ x E) (hn : M.mem n w) :
+    ∃ k, M.mem k w ∧ M.mem n k ∧ ∀ x, M.mem x X →
+      ∃ E, φ.denote ρ x E ∧ M.mem k E := by
+  obtain_dep ⟨A,large,all⟩ := common_set Z hw filter fin φ ρ each
+  obtain_dep ⟨k,hk,nk,ka⟩ := late Z hw filter large hn
+  exact ⟨k,hk,nk,all k ka⟩
 
 end Stem.Limit
 
