@@ -118,6 +118,7 @@ import MatrixSmallFamily
 import ConeChoice
 import SubmatrixOpposite
 import HullTargets
+import DiagramSuborder
 import Lean
 
 open InfinitaryCombinatorics.CountableSupport
@@ -1373,6 +1374,10 @@ open InfinitaryCombinatorics.CountableSupport
 #print axioms Submatrix.derives_thinning
 #print axioms Submatrix.derives_simultaneous
 #print axioms Submatrix.derives_preparation
+
+#print axioms Submatrix.derives_reduction
+#print axioms DiagramCodes.derives_diagramReduction
+#print axioms DiagramCodes.derives_suborder
 
 set_option maxHeartbeats 0 in
 open Lean Elab Command in

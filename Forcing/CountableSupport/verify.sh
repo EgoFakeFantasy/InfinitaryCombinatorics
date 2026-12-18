@@ -287,7 +287,13 @@ for module in SupportBound NamedStep RealTrace Reading CountableSupport CohenChe
     HullRefine HullCofinal HullLevel HullRequirements HullCoverBounds \
     HullRounds HullIntersection HullRetain HullSplit HullPosition \
     HullGeometry HullSchedule HullSimultaneous HullOneRound HullLarger \
-    HullTargets; do
+    HullTargets \
+    ConeStock ConeControl ConeTriple ConeReadout ConeValues \
+    ConeChain ConeSeed ConeContinuum ConeAssertion ConeFour \
+    ConeReduction ConeReductionLaw DiagramGraphs DiagramBaire DiagramSlots \
+    DiagramNull DiagramRelations DiagramAbsolute DiagramPadding DiagramTransport \
+    DiagramFunctions DiagramLocalization DiagramAvoidance DiagramLayout DiagramIdentities \
+    DiagramReadout DiagramExtension DiagramAssertion DiagramSuborder; do
   lean -o "$out/$module.olean" "$module.lean"
 done
 lean Audit.lean

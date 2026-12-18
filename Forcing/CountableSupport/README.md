@@ -2010,3 +2010,33 @@ construct the preliminary forcing that supplies the cones.
 指标序和两个对偶指标序。`derives_preparation` 在对象 ZFC 内依次取
 (2^μ)⁺ 得到中间正则基数。八个不可数正则目标值可相等，连续统目标
 γ 满足 γ^ω = γ 即可，允许奇异。初始力迫提供这些界锥是单独的数学义务。
+
+### Forcing a prescribed diagram / 指定图值的力迫
+
+* `ConeStock` to `ConeReductionLaw` apply the simultaneous
+  intersection to the nice names for four relations. A dual cone
+  for domination supplies a sequence of γ distinct reals. The
+  size of the restricted order and γ^ω = γ give the other bound.
+* `DiagramGraphs` to `DiagramAbsolute` code eventual difference,
+  domination, avoidance of a null test and localization. Invalid
+  graphs and tables are included in the proof of absoluteness.
+* `DiagramPadding` to `DiagramIdentities` transfer the codes in
+  both directions to the usual systems. `DiagramSuborder` proves
+  `DiagramCodes.derives_suborder` in object ZFC. From a ccc order
+  satisfying `Preliminary_d` it extracts **one complete suborder**
+  forcing the following values simultaneously.
+
+| add 𝒩 | cov 𝒩 | 𝔟 = add ℳ | non ℳ | cov ℳ | 𝔡 = cof ℳ | non 𝒩 | cof 𝒩 | 𝔠 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| ℓ₇ | ℓ₅ | ℓ₃ | ℓ₁ | ℓ₀ | ℓ₂ | ℓ₄ | ℓ₆ | γ |
+
+Here `Preliminary_d` asks for a direct cone and two dual cones
+per system. Existence of this input order is a separate step.
+
+`ConeStock` 至 `ConeReductionLaw` 将同时取交用于四组关系的好名称。
+支配关系的对偶锥给出 γ 个不同的实数，子序大小与 γ^ω = γ 给出上界。
+`DiagramGraphs` 至 `DiagramIdentities` 编码最终相异、支配、避开零测检验
+与局部化，处理无效编码，证明绝对性并双向转回经典系统。
+`DiagramCodes.derives_suborder` 在对象 ZFC 中从满足 `Preliminary_d`
+的 ccc 力迫抽取同一个完备子序，迫使上表的所有等式。输入力迫需为每组
+关系提供一个正向锥和两个对偶锥，其存在性需单独证明。
