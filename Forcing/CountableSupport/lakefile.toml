@@ -156,7 +156,11 @@ roots = ["SupportBound", "NamedStep", "RealTrace", "Reading", "CountableSupport"
   "SacksMenu", "SacksUnion", "SacksFrames", "SacksMoves", "SacksDecisions",
   "SacksPPoint", "SacksReaping",
   "BinaryTraceGraft", "BinaryTraceFront", "BinaryTrace", "MadGuides", "MadTraceValue",
-  "BinaryPreservation"]
+  "BinaryPreservation",
+  "FiniteMass", "MassCancel", "MassPieces", "MassSlices", "MassBounds",
+  "CantorClopen", "CantorPatch", "CantorBlocks", "CantorCost", "CantorThreshold",
+  "CantorSum", "CantorDyadic", "CantorCoding", "CantorCompact", "CantorSweep",
+  "CantorNull", "CantorTail", "CantorSeries", "CantorUnion", "CantorIdeal"]
 
 [[require]]
 name = "YesMetaZFC"

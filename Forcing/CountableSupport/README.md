@@ -1384,3 +1384,12 @@ requests. The proof of the lower bound only needs this property.
 * `BinaryPreservation` gives `derives_hit_iteration`, `derives_tight_iteration`, `derives_splitting_iteration` and `derives_nonmeager_iteration` for both forcings. These apply at every stage without CH. `MadTraceValue` uses CH to choose the original small family and proves 𝔞 = ℵ₁ against all competing MAD families in the terminal extension.
 * `RowQuotient.Guides` 抽出了 Miller 证明对单步因子的要求。中间扩张中的请求表可以在提升的初等子模型之外。先逐次反射嫁接，再在子序内做有限归纳，最后融合整列请求。
 * `BinaryPreservation` 对两种力迫逐阶段证明单成员对角化、tight MAD、ω-分裂族及非贫集的保持，均不需要 CH。`MadTraceValue` 在 CH 下选出原始小族，在终模型中对任意竞争的 MAD 族证明下界，得到 𝔞 = ℵ₁。
+
+### Internal fair-coin measure / 模型内部的公平硬币测度
+
+* `CantorClopen` represents a binary sequence by its support in 𝒫(ω). For a clopen A decided by the first n bits, `CantorMass.start` tests μ(A) ≤ 1/|D| by an injection of D × (A ∩ 𝒫(n)) into 𝒫(n). `free_bits` transports this calculation to every higher level. Sizes, injections and levels all belong to the same model.
+* `CantorCoding` and `CantorCompact` transport YesMetaZFC's `cantor_compact_l` using the characteristic map. `CantorNull` defines light opens by testing every clopen subset. `Null_d` requires an open cover of bound 2⁻ᵏ for every k ∈ ω.
+* `CantorSeries` proves the geometric tail and limsup bounds. `CantorMass.derives_laws` in `CantorIdeal` gives the proper σ-ideal containing all countable sets and the limsup test in object ZFC.
+* `CantorClopen` 用二进制序列的支撑把点表示为 ω 的子集。若前 n 位决定开闭集 A，`CantorMass.start` 用从 D × (A ∩ 𝒫(n)) 到 𝒫(n) 的单射验证 μ(A) ≤ 1/|D|。`free_bits` 把计数传到更高层。所有有限集、单射和层级都在同一模型内。
+* `CantorCoding`、`CantorCompact` 通过特征函数调用 YesMetaZFC 的 `cantor_compact_l`。开集的测度上界要检验它的每个开闭子集。`Null_d` 要求对每个 k ∈ ω 都存在测度至多 2⁻ᵏ 的开覆盖。
+* `CantorSeries` 证明几何尾和与上极限的估计。`CantorIdeal` 的 `CantorMass.derives_laws` 在对象 ZFC 中给出包含一切可数集的真 σ-理想和上极限判据。
