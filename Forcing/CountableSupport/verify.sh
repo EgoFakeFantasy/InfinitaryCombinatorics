@@ -222,7 +222,9 @@ for module in SupportBound NamedStep RealTrace Reading CountableSupport CohenChe
     FiniteSeparation FinitePatterns StemDecision StemReading StemJointName \
     StemPieces StemSuccessor StemInduction StemCentered StemNullCover \
     CantorMeasurable CantorThickening CantorConvergence CantorSupremum CantorAlgebra \
-    CantorIntersection CantorFatou; do
+    CantorIntersection CantorFatou \
+    RandomReply RandomProfile RandomBudget RandomSaturation RandomMenu \
+    RandomGame RandomHull RandomStack RandomMoves RandomResponse; do
   lean -o "$out/$module.olean" "$module.lean"
 done
 lean Audit.lean

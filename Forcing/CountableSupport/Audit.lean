@@ -102,6 +102,7 @@ import CantorSplitting
 import CenteredValue
 import StemNullCover
 import CantorFatou
+import RandomResponse
 import Lean
 
 open InfinitaryCombinatorics.CountableSupport
@@ -1236,6 +1237,9 @@ open InfinitaryCombinatorics.CountableSupport
 #print axioms CantorMass.ccc
 #print axioms CantorMass.derives_complete
 #print axioms CantorMass.derives_fatou
+
+#print axioms RandomGame.derives_games
+#print axioms RandomGame.derives_response
 
 set_option maxHeartbeats 0 in
 open Lean Elab Command in

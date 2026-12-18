@@ -1519,3 +1519,34 @@ internal to the model.
 `CantorMass.derives_fatou` 是指标函数版 Fatou 引理。若在共尾多个位置
 可把附加误差取得任意小，则下极限仍满足原有的二进上界。下标和可数性见证
 全部取自模型内部。
+
+### Random points and tree pruning / 随机点与树的剪枝
+
+`RandomGame.derives_games` and `RandomGame.derives_response` are
+object ZFC theorems. A request at a position allows a set of replies,
+each giving an unbounded sequence of children. Two requests can be
+strengthened together. A marked measurable charge can be retained
+on all children by making a request.
+
+* `RandomReply` through `RandomSaturation` construct exceptional
+  sets with measure at most 2⁻ᵏ whenever every finite union of charges
+  at one position has that bound. A reply fails at the liminf of
+  its children's exceptional sets. One reply works for a finite batch,
+  so Fatou's lemma controls the whole batch. The maximal profile
+  argument uses `FiniteCharacter.maximal_of_limits`.
+* `RandomMenu` and `RandomGame` use countable representatives of
+  Boolean suprema. Outside the exceptional set and a null set, one
+  of a countable menu of replies has infinitely many good children.
+* `RandomHull` through `RandomResponse` choose one parameter before
+  taking the hull. For any point random over that hull and every
+  sequence of starts in it, some index k works. The menu and the
+  children can be taken inside the hull. The requests can vary during
+  play. The fusion of a particular tree forcing is a separate step.
+
+在一个位置可以同时加强两个要求。每个答复给出无界多个后继。标记的可测集
+可由一个要求传给所有后继。若同一位置的任意有限个标记之并的测度至多为
+2⁻ᵏ，则由 Fatou 估计和极大化得到同样小的例外集。用测度代数上确界的
+可数表示为每个要求选择可数多个答复。在例外集和一个零测集外，至少有
+一个答复保留无穷多个可用后继。对初等子模型上的随机点和子模型内任意
+起点序列，可选取一个精度 k，并在子模型内持续选择答复及后继。
+两个对象 ZFC 定理处理剪枝选择，具体力迫的融合另行证明。

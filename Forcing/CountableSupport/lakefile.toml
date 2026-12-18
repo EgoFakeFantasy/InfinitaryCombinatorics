@@ -174,7 +174,9 @@ roots = ["SupportBound", "NamedStep", "RealTrace", "Reading", "CountableSupport"
   "FiniteSeparation", "FinitePatterns", "StemDecision", "StemReading", "StemJointName",
   "StemPieces", "StemSuccessor", "StemInduction", "StemCentered", "StemNullCover",
   "CantorMeasurable", "CantorThickening", "CantorConvergence", "CantorSupremum", "CantorAlgebra",
-  "CantorIntersection", "CantorFatou"]
+  "CantorIntersection", "CantorFatou",
+  "RandomReply", "RandomProfile", "RandomBudget", "RandomSaturation", "RandomMenu",
+  "RandomGame", "RandomHull", "RandomStack", "RandomMoves", "RandomResponse"]
 
 [[require]]
 name = "YesMetaZFC"
