@@ -2096,3 +2096,17 @@ per system. Existence of this input order is a separate step.
 * `derives_stage` chooses the name in the prefix extension for any definable candidate. `derives_cohen` fixes one ground coding of Add(ω,ω), one countable dense set and a book of freely decidable letters. Its checked name works with every eligible ledger.
 * `Guardrail.Small.derives_law` 将任意满足大小限制的 ccc 偏序通过逐色常值的满射拉回预定的标签集，保留最大元、相容性和小稠密集。像滤子是原偏序的泛型滤子（`image_generic`）。稠密 σ-中心分解也可以搬运。
 * `derives_stage` 对可定义的候选偏序在前缀扩张中选取名称。`derives_cohen` 在地模型中固定一套 Add(ω,ω) 编码、可数稠密集与可自由决定的字母表，对所有满足条件的账本使用同一个检查名称。
+
+### Cohen coordinates in a mixed iteration / 混合迭代中的 Cohen 坐标
+
+* `Guardrail.Escape.derives_block` proves in ZFC that a checked initial block of κ copies of a poset with a free letter book supplies an LCU sequence for eventual domination in **each** later column. Here κ is regular uncountable and exceeds the palette size. The whole iteration must satisfy the finite support and guardrail requirements in `blockLaw`. The sequence consists of readings of the actual coordinate generics.
+* `EscapeDigit` changes one entry while keeping every later entry literally fixed. `EscapeDrift` thins before changing digits, so no root colour needs to change. `EscapeObstacle` obtains one cutoff per name by taking a bound over its countably many input digits.
+* `Guardrail.Escape.derives_block` 在对象 ZFC 中证明，若前 κ 步使用同一个带自由字母表的检查偏序，且整个有限支撑迭代满足 `blockLaw` 的 guardrail 条件，则在每个后续阶段，实际坐标泛型读出的实数序列对于最终支配构成 LCU 见证。这里 κ 为大于颜色数的正则不可数基数。
+* `EscapeDigit` 改写一项时原样保留全部后续条目。`EscapeDrift` 先取公共根再改数字，保持根上颜色。`EscapeObstacle` 对可数多个输入位的界取共同上界，为每个名称得到一个截点。
+
+### Preserving a tail of successful predictions / 保持尾段预测
+
+* `Guardrail.Prediction.derives_law` starts with a block of κ checked factors with free digits, for regular uncountable κ. At later finite support stages it uses the forced local response rule `Good_d`. In every subsequent column the actual readings beat each internal opponent on a tail of κ. `Prediction.tail` in `PredictionVictory` synchronizes all cutoffs for one opponent.
+* `PredictionSuccessor` passes a cofinal set of active labels to the preceding extension. `PredictionLimit` handles countable cofinality by reflecting cofinally many attachments and uncountable cofinality by bounding deciding antichains. `derives_good` verifies the local rule for density below κ or for a dense union of countably many centered pieces with coordinatewise compact responses.
+* `Guardrail.Prediction.derives_law` 从 κ 个具有自由读数的检查因子出发，κ 正则不可数。若有限支撑迭代的后续各步强迫局部条件 `Good_d`，则每个后续列的实际读数对任意内部对手都在 κ 的尾段获胜。`Prediction.tail` 统一同一对手的所有截点。
+* `PredictionSuccessor` 在前一扩张中得到共尾多的活跃标签。可数共尾极限把共尾多的附着条件收进一个前缀，不可数共尾极限则同时控制决定位值的反链。`derives_good` 验证两类情形，即稠密度小于 κ，或具有稠密的 σ-centered 子集并且每个坐标的应答满足紧致条件。

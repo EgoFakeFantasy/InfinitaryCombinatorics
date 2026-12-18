@@ -36,11 +36,13 @@ set_predicate Source_d / source_m (I Q f v y) in M :=
 
 /-- Pull back both the supports and the permitted colors along
 an arbitrary indexed sequence of conditions. -/
-theoremₛ pull (fn : func f A E) (rows : FiniteRows_d pairs w E T)
+theoremₛ indexed (fn : func f A E) (rows : FiniteRows_d pairs w E T)
     (colors : Colored_d M I X E T Q) :
     ∃ S P, FiniteRows_d pairs w A S ∧ Colored_d M I X A S P ∧
       ∀ i p, ent i p f →
-        (∀ x, ent i x S ↔ ent p x T) ∧ ∀ h, Fits_d M S P i h → Fits_d M T Q p h := by
+        (∀ x, ent i x S ↔ ent p x T) ∧ ∀ x, ent p x T → ∀ y,
+          (Allows_d M P i x y → Allows_d M Q p x y) ∧
+          (M.mem y X → Allows_d M Q p x y → Allows_d M P i x y) := by
   obtainₛ K,rect := ⟪A × I⟫ using pairs
   obtainₛ U,un := ⟪A ∪ I⟫
   obtainₛ W,more := ⟪K ∪ X⟫
@@ -68,11 +70,29 @@ theoremₛ pull (fn : func f A E) (rows : FiniteRows_d pairs w E T)
     have hv := (rect v).mpr ⟨i,hi,x,xi,key⟩
     exact ⟨xi,y,hy,v,key,(paint v y).mpr
       ⟨(more v).mpr (.inl hv),(more y).mpr (.inr hy),i,p,x,xi,key,ip,ok⟩⟩
+  intro x px y
+  constructor
+  · rintro ⟨v,key,vy⟩
+    obtain_dep ⟨_,_,j,q,z,_,tag,jq,ok⟩ := (paint v y).mp vy
+    obtain ⟨rfl,rfl⟩ := kpair_injective_l M key tag
+    exact fn.1.2 i q p jq ip ▸ ok
+  intro hy ok
+  have ia := fn.input_mem_of_pairMember ip
+  have xi := (colors p (fn.output_mem_of_pairMember ip) x px).1
+  obtain_dep ⟨v,key⟩ := (pairs).total i x
+  have hv := (rect v).mpr ⟨i,ia,x,xi,key⟩
+  exact ⟨v,key,(paint v y).mpr ⟨(more v).mpr (.inl hv),(more y).mpr (.inr hy),i,p,x,xi,key,ip,ok⟩⟩
+
+theoremₛ pull (fn : func f A E) (rows : FiniteRows_d pairs w E T)
+    (colors : Colored_d M I X E T Q) :
+    ∃ S P, FiniteRows_d pairs w A S ∧ Colored_d M I X A S P ∧
+      ∀ i p, ent i p f →
+        (∀ x, ent i x S ↔ ent p x T) ∧ ∀ h, Fits_d M S P i h → Fits_d M T Q p h := by
+  obtain_dep ⟨S,P,fin',col,read⟩ := indexed Z fn rows colors
+  refine ⟨S,P,fin',col,fun i p ip => ⟨(read i p ip).1,?_⟩⟩
   intro h fits x px
-  obtain_dep ⟨y,xy,v,key,vy⟩ := fits x ((edge i p ip x).mpr px)
-  obtain_dep ⟨_,_,j,q,z,_,tag,jq,ok⟩ := (paint v y).mp vy
-  obtain ⟨rfl,rfl⟩ := kpair_injective_l M key tag
-  exact ⟨y,xy,fn.1.2 i q p jq ip ▸ ok⟩
+  obtain_dep ⟨y,xy,allowed⟩ := fits x (((read i p ip).1 x).mpr px)
+  exact ⟨y,xy,((read i p ip).2 x px y).1 allowed⟩
 
 end Guardrail
 end InfinitaryCombinatorics.CountableSupport
