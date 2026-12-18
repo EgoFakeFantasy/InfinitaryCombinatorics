@@ -499,3 +499,16 @@ example : Consistent hechlerWidthsTheory := hechler_widths_concrete
 #print axioms InfinitaryCombinatorics.Forcing.Boolean.anti_mixed_concrete
 #print axioms InfinitaryCombinatorics.Forcing.Boolean.hechler_widths_concrete
 end
+
+section
+open Forcing.Boolean YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project
+
+example : Derives ZFC (CountableSupport.BaireCategory.keepsNonmeager CountableSupport.Miller.formula) :=
+  CountableSupport.BaireCategory.derives_millerNonmeager
+example : Derives ZFC buildMillerFour := derives_buildMillerFour
+example : Consistent millerFourTheory := miller_four_concrete
+
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.derives_buildMillerFour
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.miller_four_model
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.miller_four_concrete
+end
