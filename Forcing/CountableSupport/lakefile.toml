@@ -46,7 +46,8 @@ roots = ["SupportBound", "NamedStep", "RealTrace", "Reading", "CountableSupport"
   "BaseRefine", "BaseAdvance", "BaseStart", "BaseThread",
   "BasePreservation", "AllGenerics", "MillerAllBases", "MillerReapingValues",
   "TraceRequests", "TraceSeed", "TraceProject", "TraceCut",
-  "TraceSchedule", "TraceState", "TraceThread", "TraceLimit",
+  "TraceSchedule", "TraceState", "EnrichedThread", "ThreadFusion", "IntervalInduction",
+  "TraceThread", "TraceLimit",
   "TraceCompose", "TraceInduction", "TraceZero", "TraceSplitting",
   "TracePreservation",
   "TraceGuide", "TraceGuideFusion", "TraceLabels", "TraceNames",
@@ -130,7 +131,10 @@ roots = ["SupportBound", "NamedStep", "RealTrace", "Reading", "CountableSupport"
   "MatchCodes", "MatchTails", "MatchPseudo", "PseudoCategory",
   "LaverPaving", "LaverColumns", "LaverPaint", "LaverPalette", "LaverPavedFusion",
   "LaverRequests", "LaverGuard", "LaverGuardClub", "LaverSplitBase", "LaverSplitRows",
-  "LaverSplitSentence"]
+  "LaverSplitSentence",
+  "SplitPadding", "SplitReading", "SplitIndex", "SplitReaders", "SplitReply",
+  "SplitReadSeed", "SplitSchedule", "GuardedAdvance", "GuardedThread", "GuardedFusion",
+  "GuardedInduction", "GuardedPreservation"]
 
 [[require]]
 name = "YesMetaZFC"

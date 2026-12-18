@@ -45,44 +45,12 @@ theorem trace_induction {n} {φ : BinarySchema (n+4)} {ρ : Env M n}
   have law i : ψ.denote η i ↔ TraceStage_d pairs F T b N W i :=
     readₛ traceStage_sat_l pairs Z.1 (η.push i) (.bound 5) (.bound 4) (.bound 3) (.bound 2) (.bound 1) .newest
   have sys := it.1
-  have ord := sys.conditions.1.mem ((sys.conditions.2.2 γ).mpr ⟨D, hd⟩)
-  apply (law γ).mp
-  apply ord.inductionWithin (ψ.denote η)
-  · obtain_dep ⟨C, sep⟩ := ZF.separation_exists_d zf ψ.neg η γ
-    exact ⟨C, fun i => by simpa only [schema_eval, UnarySchema.neg, Formula.satisfies_neg_iff] using sep i⟩
-  intro i io le ih
-  have ig : M.MemberSubset i γ := le.elim (fun eq => eq ▸ fun _ h => h) ord.transitive.memberSubset
-  apply (law i).mpr
-  intro ni α B R C S an ai hb hr hc hs
-  have ad := (sys.conditions.2.2 α).mpr ⟨B, hb⟩
-  have id' := (sys.conditions.2.2 i).mpr ⟨C, hc⟩
-  rcases sys.conditions.1.wellOrder.linear.compare α ad i id' with eq | lt | gt
-  · have same := Z.1.eq_of_same_members α i eq
-    subst α
-    have bc := sys.conditions.2.1.2 i B C hb hc
-    have rs := sys.relations.2.1.2 i R S hr hs
-    subst B R
-    exact trace_id Z (sys.stages i C S hc hs)
-  · rcases io.classify Z.1 with zero | ⟨j, jo, succ⟩ | lim
-    · exact (zero α lt).elim
-    · obtain_dep ⟨hw, _, _, hh, _, _, _, _, _, model, inc, elem⟩ := id hull
-      have jn := selem_predecessor_l pairs model.2 (ZF.h_transitive_l pairs zf hh) zf hw inc elem ni jo succ
-      have aj : M.MemberSubset α j := by
-        rcases (succ α).mp lt with h | eq
-        · exact jo.transitive.memberSubset h
-        exact fun x hx => (eq x).mp hx
-      have ji := succ.predecessor_mem
-      obtain_dep ⟨P, L, hp, hl⟩ := prefix_rows Z sys hc ji
-      exact trace_comp Z hull jn aj (sys.stages α B R hb hr) (sys.stages j P L hp hl).order
-        (sys.links α j B R P L hb hr hp hl aj)
-        (sys.links j i P L C S hp hl hc hs (io.transitive.memberSubset ji))
-        ((law j).mp (ih j ji) jn α B R P L an aj hb hr hp hl)
-        (next j P L i C S jn ni ig succ hp hl hc hs)
-    exact trace_limit Z enum onto hull outer sub nw fn tn wn rule it lim ni hc hs
-      (refine_prefix Z (sys.links i γ C S D V hc hs hd hv ig) closed)
-      (fun a P L j U Y na nj ji aj => (law j).mp (ih j ji) nj a P L U Y na aj)
-      an lt hb hr
-  exact (KP.mem_irrefl_d kp i (ai i gt)).elim
-end RowQuotient
+  apply interval_induction Z (fun B R => TraceMaster_d M B R N W) (fun _ _ _ h => h.1)
+    hull sys hd ψ η law next
+  intro i C S lim ni ig hc hs ih α B R an lt hb hr
+  exact trace_limit Z enum onto hull outer sub nw fn tn wn rule it lim ni hc hs
+    (refine_prefix Z (sys.links i γ C S D V hc hs hd hv ig) closed)
+    (fun a P L j U Y na nj ji aj => ih j ji nj a P L U Y na aj) an lt hb hr
 
+end RowQuotient
 end InfinitaryCombinatorics.CountableSupport

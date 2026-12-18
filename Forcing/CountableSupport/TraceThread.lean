@@ -1,5 +1,5 @@
 import TraceState
-import RequestRecursion
+import EnrichedThread
 
 namespace InfinitaryCombinatorics.CountableSupport
 
@@ -43,33 +43,14 @@ theorem trace_thread (enum : Nat → M.Domain) (onto : Function.Surjective enum)
   have law i y : φ.denote (requestEnv η F T b D V N A E) i y ↔ TraceState_d pairs F T b D N A W i y :=
     readₛ traceState_sat_l pairs Z.1 (((requestEnv η F T b D V N A E).push i).push y)
       (.bound 2) (.bound 3) (.bound 4) (.bound 5) (.bound 7) (.bound 8) (.bound 10) (.bound 1) .newest
-  apply serial_thread Z hull.1 sys.empty η φ _ law _ init
-  · rintro i j y hi ij ⟨α, B, R, m, τ, ia, hb, hr, st, key, good⟩
-    obtain_dep ⟨l, il, hl⟩ := hull.1.1.2 i hi
-    have same := Z.1.eq_of_same_members l j (fun t => (il t).trans (ij t).symm)
-    have hj : M.mem j ω := same ▸ hl
-    have f := cof.isSetFunctionFromTo
-    obtain_dep ⟨β, bg, jb⟩ := f.2.2 j hj
-    obtain ⟨an, _⟩ := idx i α ia
-    obtain ⟨bn, lt⟩ := idx j β jb
-    obtain_dep ⟨C, S, hc, hs⟩ := prefix_rows Z sys hd lt
-    obtain_dep ⟨Y, yw, iy⟩ := seq.2.2 i hi
-    have ab : M.MemberSubset α β := by
-      rcases cof.isNondecreasing.2 i hi j hj ij.predecessor_mem α β ia jb with eq | lt'
-      · exact eq ▸ fun _ h => h
-      exact (cof.1.1.mem bg).transitive.memberSubset lt'
-    have first := sys.links α β B R C S hb hr hc hs ab
-    have ord := sys.conditions.1.mem ((sys.conditions.2.2 γ).mpr ⟨D, hd⟩)
-    have last := sys.links β γ C S D V hc hs hd hv (ord.transitive.memberSubset lt)
-    obtain_dep ⟨z, s, σ, new, code, trace, mv⟩ := advance_trace_state Z enum onto hull outer sub an
+  apply run_enriched Z hull.1 sys hd hv cof idx seq (fun B R => TraceMaster_d M B R N W) η φ law _ init
+  intro i Y α B R β C S y m τ an bn lt ab hb hr hc hs first last iy st key good
+  have yw := seq.output_mem_of_pairMember iy
+  exact advance_trace_state Z enum onto hull outer sub an
       (hull_lookup Z hull sys.conditions.2.1 fn an hb) (hull_lookup Z hull sys.relations.2.1 tn an hr)
       (hull_lookup Z hull sys.conditions.2.1 fn gn hd) (hull_lookup Z hull sys.relations.2.1 tn gn hv)
       closed bn ab (sys.stages α B R hb hr) (sys.stages β C S hc hs) (sys.stages γ D V hd hv).order
       first last (earlier α B R β C S an bn lt ab hb hr hc hs) yw (tasks i Y iy) st key good
-    exact ⟨z, ⟨β, C, S, s, σ, jb, hc, hs, new, code, trace⟩,
-      j, α, B, R, β, C, S, Y, ij, ia, jb, hb, hr, hc, hs, iy, mv⟩
-  rintro i y ⟨α, B, R, _, _, ia, hb, hr, st, _⟩
-  exact ⟨α, B, R, ia, hb, hr, st⟩
 end RowQuotient
 
 end InfinitaryCombinatorics.CountableSupport

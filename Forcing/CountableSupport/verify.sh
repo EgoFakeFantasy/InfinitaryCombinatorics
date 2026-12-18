@@ -92,7 +92,8 @@ for module in SupportBound NamedStep RealTrace Reading CountableSupport CohenChe
     BaseRefine BaseAdvance BaseStart BaseThread \
     BasePreservation AllGenerics MillerAllBases MillerReapingValues \
     TraceRequests TraceSeed TraceProject TraceCut \
-    TraceSchedule TraceState TraceThread TraceLimit \
+    TraceSchedule TraceState EnrichedThread ThreadFusion IntervalInduction \
+    TraceThread TraceLimit \
     TraceCompose TraceInduction TraceZero TraceSplitting \
     TracePreservation \
     TraceGuide TraceGuideFusion TraceLabels TraceNames \
@@ -177,7 +178,10 @@ for module in SupportBound NamedStep RealTrace Reading CountableSupport CohenChe
     MatchCodes MatchTails MatchPseudo PseudoCategory \
     LaverPaving LaverColumns LaverPaint LaverPalette LaverPavedFusion \
     LaverRequests LaverGuard LaverGuardClub LaverSplitBase LaverSplitRows \
-    LaverSplitSentence; do
+    LaverSplitSentence \
+    SplitPadding SplitReading SplitIndex SplitReaders SplitReply \
+    SplitReadSeed SplitSchedule GuardedAdvance GuardedThread GuardedFusion \
+    GuardedInduction GuardedPreservation; do
   lean -o "$out/$module.olean" "$module.lean"
 done
 lean Audit.lean

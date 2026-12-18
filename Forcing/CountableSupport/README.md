@@ -1167,3 +1167,31 @@ Here the trees split into infinitely many immediate successors.
 归纳稳定选项，剪出一棵具有统一上界的树。融合时在锥上保留与原标签的精确一致性。
 `Laver.guard_hull` 对包含相应 club 的初等子模型给出同一个主条件，处理模型中的
 所有实数决定表。单步证明无需 CH。
+
+### Splitting through countable support / 可数支撑下的分裂保持
+
+`RowQuotient.split_of_adjacent` reduces preservation of a given
+ω-splitting family to the adjacent interval test
+`LiftedSplitSuccessors`. The test concerns a specified splitter over
+the lifted hull. Ordinary properness alone does not supply it.
+
+* `SplitPadding` through `SplitReadSeed` give a normal form for
+  infinite subsets of ω in a lifted hull. A name may be finite in
+  some generics. The extra entries on those cones cannot affect an
+  infinite reading. One set of tables works for every initial segment.
+* `SplitSchedule` interleaves dense sets in the hull with two-colour
+  tests outside it. `GuardedAdvance` uses the ordinary dense name
+  lemma and the quotient response lemma on the corresponding moves.
+* `EnrichedThread`, `ThreadFusion` and `IntervalInduction` are shared
+  by the trace and splitting arguments. The fusion uses the internal
+  support bound at the supremum of the hull and the original
+  YesMetaZFC proper iteration thread.
+* `GuardedInduction` internalizes the splitting invariant for
+  transfinite induction. `GuardedPreservation` applies it at the
+  terminal row, where an active condition already lies in the generic.
+
+`split_of_adjacent` 从相邻行的加强区间引理推出原 ω-分裂族在整条迭代中的保持。
+该引理要求在提升的子模型上保留指定分裂实数。先把可能在部分锥上有限的名字规范化，
+再把模型中的稠密集和依赖外部颜色的要求交错安排。极限步在子模型决定的支撑上界融合。
+迹保持与分裂保持共同调用同一套内部递归、融合和序数归纳。最后在终行使用恒等投影，
+使商中的可用条件直接给出泛型滤子中的见证。

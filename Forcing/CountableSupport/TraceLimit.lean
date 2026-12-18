@@ -1,4 +1,5 @@
 import TraceThread
+import ThreadFusion
 
 namespace InfinitaryCombinatorics.CountableSupport
 
@@ -32,51 +33,25 @@ theorem trace_limit {n} {φ : BinarySchema (n+4)} {ρ : Env M n}
   intro m τ K trace quot name hit
   have sys := it.1
   have fin := sys.stages γ D V hd hv
-  have row := sys.stages α B R hb hr
   have dn := hull_lookup Z hull sys.conditions.2.1 fn gn hd
   have first := sys.links α γ B R D V hb hr hd hv (lim.1.transitive.memberSubset ag)
   have master := ordinary_master Z (refine_prefix Z first closed) sub trace
-  obtain_dep ⟨hw, reg, lt, layer, count, _, _, _, _, model, incl, elem⟩ := id hull
-  obtain_dep ⟨C, γ₀, _, _, cut, cof, le, _, _, _, _, _, _, support⟩ :=
-    row_model_sequence_l Z hw reg lt layer model.2 incl elem count wn lim gn ag an dn fin.order
-  have ac := (cut α).mpr ⟨an, ag⟩
-  obtain_dep ⟨f, hf⟩ := ZF.exists_inclusionInjection zf pairs (show M.MemberSubset C N from
-    fun x h => ((cut x).mp h).1)
-  obtain_dep ⟨g, hg⟩ := count
-  obtain_dep ⟨A, seq, strict, start⟩ := ZF.cc_strict_cofinal_from_l pairs zf hw cof
-    (ZF.exists_compositionInjection zf pairs hf hg) ac
-  have weak : M.IsCofinalNondecreasingOrdinalSequence pairs A ω γ₀ :=
-    ⟨strict.1, ⟨strict.isIncreasing.1, fun i hi j hj ij u v iu jv =>
-      .inr (strict.isIncreasing.2 i hi j hj ij u v iu jv)⟩, strict.2.2⟩
   obtain_dep ⟨E, sched, tasks, cover⟩ := trace_schedule Z outer nw (sub D dn) fin.order
-  obtain_dep ⟨x, code⟩ := (pairs).total m τ
-  have init : TraceState_d pairs F T b D N A W b x :=
-    ⟨α, B, R, m, τ, start b sys.empty, hb, hr, ⟨m, τ, K, code, master, name, quot, hit⟩, code, trace⟩
-  obtain_dep ⟨X, Q, run, zero, states, moves⟩ := trace_thread Z enum onto hull outer sub fn tn gn
-    sys hd hv closed earlier weak (fun i a ia => (cut a).mp (seq.output_mem_of_pairMember ia))
-    sched tasks init
-  have gd := (sys.conditions.2.2 γ).mpr ⟨D, hd⟩
-  have small : M.mem γ₀ δ := by
-    by_cases eq : γ₀ = γ
-    · exact eq.symm ▸ gd
-    have sg := Structure.IsOrdinal.mem_of_properSubset Z.1 cof.1.1 lim.1
-      ⟨le, fun h => eq (Z.1.eq_of_same_members γ₀ γ h)⟩ (KP.difference_exists_d kp γ₀ γ)
-    exact sys.conditions.1.transitive γ gd γ₀ sg
-  obtain_dep ⟨P, hp⟩ := (sys.conditions.2.2 γ₀).mp small
-  obtain_dep ⟨S, hs⟩ := (sys.relations.2.2 γ₀).mp small
-  obtain_dep ⟨F', T', hf', ht', _, limit⟩ := row_iteration_limit_l zf hw rule it cof.1 hp hs
-  have bound r (rd : M.mem r D) (rn : M.mem r N) :=
-    support r rn (fin.rows r rd) (it.2.1 γ D hd r rd)
-  obtain_dep ⟨q, hq, pre⟩ := row_pr_fuse_l Z hw sys (sys.conditions.1.transitive.memberSubset small)
-    hf' ht' it.2.1 limit weak run states moves
-  have self : M.IsRestrictionOf pairs m m α :=
-    ⟨(row.rows m trace.1).graph, fun i v => ⟨fun h => ⟨(row.rows m trace.1).domain i v h, h⟩, And.right⟩⟩
-  obtain ⟨rest, low⟩ := row_pr_total_l zf hw sys hd hv hp hs le hf' ht' limit weak run states moves
-    hq pre bound (cof.2.1 α ac) hb hr name zero (start b sys.empty) hr code (fun _ h => h)
-    self (row_cut_base_l Z.1 (KP.exists_pair kp) row trace.1)
-  have hits := thread_hits Z hw sys hd hv hp hs le hf' ht' limit weak run states moves hq pre bound
-  refine ⟨q, trace_of_generics enum onto fin.order ((sys.links γ₀ γ P S D V hp hs hd hv le).mem q hq) ?_,
-    rest, low⟩
+  have run : ∀ γ₀ A x, M.IsCofinalNondecreasingOrdinalSequence pairs A ω γ₀ →
+      (∀ i a, Entry_d M i a A → M.mem a N ∧ M.mem a γ) →
+      Entry_d M b α A → KPair_d M x m τ →
+      ∃ X Q, M.IsSetFunctionFromTo pairs Q ω X ∧ Entry_d M b x Q ∧
+        (∀ i y, Entry_d M i y Q → Row_pr_thread_d pairs F T b D N A i y) ∧
+        ∀ i j y z, M.SuccessorOf j i → Entry_d M i y Q → Entry_d M j z Q →
+          Row_pr_advance_d pairs F T b D V N A E i y z := by
+    intro γ₀ A x weak idx start code
+    have init : TraceState_d pairs F T b D N A W b x :=
+      ⟨α, B, R, m, τ, start, hb, hr, ⟨m, τ, K, code, master, name, quot, hit⟩, code, trace⟩
+    exact trace_thread Z enum onto hull outer sub fn tn gn sys hd hv closed earlier weak idx
+      sched tasks init
+  obtain_dep ⟨q, hq, rest, low, _, hits⟩ :=
+    fuse_schedule Z hull fn wn rule it lim gn hd hv an ag hb hr master name E run
+  refine ⟨q, trace_of_generics enum onto fin.order hq ?_, rest, low⟩
   intro U gen gq L lw dense
   obtain_dep ⟨i, Y, hi, iy, yl⟩ := cover L lw dense
   obtain_dep ⟨Y', r, iy', gr, ry⟩ := hits U gen gq i hi
