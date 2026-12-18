@@ -168,7 +168,9 @@ roots = ["SupportBound", "NamedStep", "RealTrace", "Reading", "CountableSupport"
   "CantorNumbers", "CantorIncidence", "CantorMiddle", "CantorMatches", "CantorCross",
   "CantorClosed", "CantorAtlas", "CantorTable", "CantorAlphabet", "CantorImage",
   "CantorNet", "CantorLaver",
-  "CantorFixed", "CantorUnsplit", "CantorSplitting"]
+  "CantorFixed", "CantorUnsplit", "CantorSplitting",
+  "CenteredPieces", "CenteredGuess", "CenteredTest", "CenteredReading", "CenteredLimit",
+  "CenteredLaw", "CenteredValue"]
 
 [[require]]
 name = "YesMetaZFC"

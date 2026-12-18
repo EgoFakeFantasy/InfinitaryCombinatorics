@@ -1438,3 +1438,31 @@ family is ω-splitting. One real splits all rows at once.
 模式一致的实数组成零测集。`CantorUnsplit` 合并两种最终常值情形。
 `CantorSplitting` 构造到再收割关系的内部 Tukey 归约，并证明任何正外测度族
 都能用同一实数同时分裂给定序列的所有行。
+
+### Centered forcing and null tests / 中心化与零测检验
+
+`Centered.derives_noRandom` proves in object ZFC that a poset with
+a dense union of countably many centered sets adds no random real.
+The formula fixes an arbitrary ground injection from the finite
+subsets of ω into ω. Every real in the extension has a ground
+predictor that guesses the code of its first i+1 bits for cofinally
+many i. `Centered.null_test` bounds the resulting limsup by a
+geometric series. The forcing calculation reuses `Bounding.name_table`
+and `Stem.colors`. A piece gives a common possible letter, with
+the deciding condition allowed to depend on the starting condition.
+
+`Centered.predict_limit` only requires σ-centeredness of proper
+initial segments at limits of uncountable cofinality, together with
+the indicated support and properness assumptions on the last row.
+`Centered.small_cover` specializes this to length ω₂ over CH.
+
+`Centered.derives_noRandom` 在对象 ZFC 中证明，若可数多个中心族的并稠密，
+则该力迫不添加随机实数。固定地模型中任意一个有限自然数集的单射编码。
+扩张中每个实数都有地模型预测函数，在共尾多个 i 处猜中前 i+1 位的编码。
+`Centered.null_test` 用几何级数估计相应的上极限。力迫证明复用
+`Bounding.name_table` 和 `Stem.colors`。每个中心族提供一个共同的可能值，
+决定这个值的加强条件可以随起始条件改变。
+
+在不可数共尾的极限，`Centered.predict_limit` 对真前缀要求 σ-中心化，
+另对末行使用支撑与 proper 性条件。`Centered.small_cover` 将此应用于
+满足 CH 的地模型上长度为 ω₂ 的迭代。

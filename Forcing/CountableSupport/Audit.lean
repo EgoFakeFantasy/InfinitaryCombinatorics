@@ -99,6 +99,7 @@ import CantorCharacterization
 import CantorCross
 import CantorLaver
 import CantorSplitting
+import CenteredValue
 import Lean
 
 open InfinitaryCombinatorics.CountableSupport
@@ -1211,6 +1212,11 @@ open InfinitaryCombinatorics.CountableSupport
 
 #print axioms CantorMass.incidence_to_reaping
 #print axioms CantorMass.simultaneous
+
+#print axioms Centered.name_guess
+#print axioms Centered.derives_noRandom
+#print axioms Centered.predict_limit
+#print axioms Centered.small_cover
 
 set_option maxHeartbeats 0 in
 open Lean Elab Command in
