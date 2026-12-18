@@ -79,6 +79,7 @@ import SlalomPrefix
 import SlalomSentence
 import SacksProperty
 import OldSlaloms
+import LaverProperty
 import Lean
 
 open InfinitaryCombinatorics.CountableSupport
@@ -952,6 +953,18 @@ open InfinitaryCombinatorics.CountableSupport
 #print axioms Narrow.relation_size
 #print axioms Narrow.successor_width
 #print axioms Narrow.old_slaloms
+
+#print axioms Laver.avoid_barrier
+#print axioms Narrow.pure_block
+#print axioms Narrow.cover_word
+#print axioms Narrow.windows
+#print axioms Laver.read_block
+#print axioms Laver.finite_cover
+#print axioms Laver.play
+#print axioms Laver.slow_fusion
+#print axioms Laver.table_capture
+#print axioms Laver.narrow_step
+#print axioms Laver.derives_laver_iteration
 
 set_option maxHeartbeats 0 in
 open Lean Elab Command in

@@ -33,16 +33,10 @@ theoremₛ compatible_label (hw : M.IsOmega ω) (pos : order) (m : aux)
     (fun y hy => inside y ((law y).mp hy).1 ((law y).mp hy).2) ty
   obtain ⟨vr,tv⟩ := (law v).mp hv
   obtain_dep ⟨d,dn',hd,dd,inc⟩ := ready.witness v p D (tree.1.1 v vr) pn dn cover
-  obtain_dep ⟨s,hs,vs,split⟩ := tree.2.2 v vr
-  obtain_dep ⟨q,hq,_,cut⟩ := restrict Z hw pos m hr hs split
-  have qr : M.MemberSubset q r := fun y hy => ((cut y).mp hy).1
-  have sd := inc s (inside s hs (go tv vs)) vs
-  refine ⟨d,dd,dn',q,⟨hq,fun eq => KP.mem_irrefl_d kp A (eq ▸ hq),
-    (pos.2.2.2 q r).mpr ⟨hq,hr,qr⟩⟩,(pos.2.2.2 q d).mpr ⟨hq,hd,?_⟩⟩
-  intro x hx
-  rcases ((cut x).mp hx).2 with xs | sx
-  · exact (trees Z pos hd).2.1.2 s sd x (tree.1.1 x (qr x hx)) xs
-  exact inc x (inside x (qr x hx) (go tv (go vs sx))) (go vs sx)
+  obtain_dep ⟨q,hq,qr,qd⟩ := cone_below Z hw pos m hr hd vr
+    (fun x hx vx => inc x (inside x hx (go tv vx)) vx)
+  exact ⟨d,dd,dn',q,⟨hq,fun eq => KP.mem_irrefl_d kp A (eq ▸ hq),
+    (pos.2.2.2 q r).mpr ⟨hq,hr,qr⟩⟩,(pos.2.2.2 q d).mpr ⟨hq,hd,qd⟩⟩
 
 theoremₛ master (hw : M.IsOmega ω) (pos : order) (m : aux)
     (count : M.CardinalLessOrEqual pairs N ω) (ready : Ready pairs ω S A T N)

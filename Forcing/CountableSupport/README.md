@@ -1060,3 +1060,27 @@ in the Boolean library for the transfer to arbitrary divergent widths.
 在 CH 地模型中把每个 slalom 编成 ω × ω 的子集，由 proper 性保持 ℵ₁。
 `traceOne` 用一个大小至多为 ℵ₁ 的族逐点捕获扩张中的所有实数。主库的
 `PerfectLocalization` 再把这个上界传给任意发散宽度。
+
+### Laver property for the Laver iteration / Laver 迭代的 Laver 性质
+
+`Laver.derives_laver_iteration` derives `Narrow.forced Laver.formula`
+in ZFC. It quantifies over all rows of the countable-support iteration,
+all old positive divergent widths, and every new real bounded pointwise
+by an old alphabet. No CH is required.
+
+1. `Laver.avoid_barrier` extracts the pruning argument of the properness proof.
+   A barrier gives a dense mark. Its failure gives a pure refinement omitting
+   that mark. `Narrow.pure_block` runs two internal finite inductions.
+2. `Laver.visit` refines j+1 conditions at stage j and adds one child at
+   the next stage. A map with infinite fibers visits each persistent trunk
+   unboundedly often. `Laver.slow_fusion` takes their downward closure.
+3. `Laver.finite_cover` proves predensity even when conditions overlap.
+   `Narrow.windows` and `Narrow.cover_word` budget one digit per index.
+   `Laver.table_capture` then supplies the hypothesis of the general
+   preservation theorem.
+
+复用 proper 性证明中的剪枝论证，对内部有限字母表和有限块做纯决定。第 j 轮只需
+j+1 个候选条件，每次新增一个子节点。利用具有无限纤维的函数反复访问每个保留的树干，
+得到处处无限分裂的融合树。有限覆盖允许条件重叠。每个坐标按首次覆盖它的阶段分配
+宽度，每个条件贡献一个候选值。最终在对象 ZFC 中证明任意序数长度的可数支撑迭代
+逐阶段具有 Laver 性质，无需 CH。
