@@ -59,11 +59,10 @@ theoremₛ derives_buildSilverReaping : Derives ZFC buildSilverReaping := by
 open CountableSupport.Silver in
 theoremₛ silver_reaping_model : ∃ M : Structure.{1}, M.Models silverReapingTheory := by
   have basic := Iteration.perfect_result _ full presents derives_bounding_iteration
-  have sl := Narrow.old_slaloms _ presentation.projections derives_sacks_iteration
-  have four := (basic.jointly sl).map Iteration.perfect_four
-  exact Iteration.extend_result (basic.jointly four)
-    ((basic.jointly reaping).map Iteration.silver_gap)
-    (fun h => Iteration.perfect_g_prior (Iteration.read_joint h Iteration.perfect_prior)) CountableSupport.Silver.ordered
+  have prior := Iteration.perfect_ground_result _ full presents derives_bounding_iteration
+    derives_sacks_iteration
+  exact Iteration.extend_result prior ((basic.jointly reaping).map Iteration.silver_gap)
+    Iteration.perfect_groupwise_prior CountableSupport.Silver.ordered
 
 theorem silver_reaping_concrete : Consistent silverReapingTheory := by
   obtain ⟨_,h⟩ := silver_reaping_model

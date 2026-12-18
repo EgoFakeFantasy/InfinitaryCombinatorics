@@ -74,6 +74,22 @@ theoremₛ perfect_g_prior (h : M.Models perfectFourTheory) : M.Models perfectGr
   add_sentence (σ := perfectDense) h (fun _ hs =>
     .inr (.inr (.inr (.inr (.inr (.inl hs)))))) (.inr (.inr (.inl rfl))) low_groupwise
 
+/-- Read the common part of a Sacks or Silver extension at once,
+leaving the same structure available for further calculations. -/
+theoremₛ perfect_groupwise_prior {M : Structure.{1}}
+    (h : M.Models (withSentence (joint BinaryTree.terminal perfectFour))) :
+    M.Models perfectGroupwiseTheory :=
+  perfect_g_prior (read_joint h perfect_prior)
+
+theoremₛ perfect_ground_result (L : BinarySchema 1) (top : TreeFactor.Full.{1} L)
+    (spec : BinaryTree.Presents.{1} L)
+    (bound : Derives ZFC (Bounding.forced (TreeFactor.formula L)))
+    (keep : Derives ZFC (Narrow.sacks (TreeFactor.formula L))) :
+    Result.{1} (TreeFactor.formula L) (joint BinaryTree.terminal perfectFour) true := by
+  have basic := perfect_result L top spec bound
+  have sl := Narrow.old_slaloms _ (BinaryTree.presentation L top spec).projections keep
+  exact basic.jointly ((basic.jointly sl).map perfect_four)
+
 end Iteration
 
 def buildMathiasGroupwise := properResult Mathias.formula

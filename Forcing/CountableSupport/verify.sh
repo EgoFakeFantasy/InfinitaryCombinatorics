@@ -198,7 +198,10 @@ for module in SupportBound NamedStep RealTrace Reading CountableSupport CohenChe
     RecordWitness RecordReal RecordTrace RecordValue RecordIteration \
     RecordModels \
     SilverParity SilverToggle SilverDigits SilverDecisions SilverSplitter \
-    SilverLower SilverReaping; do
+    SilverLower SilverReaping \
+    PPointBatches PPointSchedule PPointStrategy PPointPlay SacksSide \
+    SacksMenu SacksUnion SacksFrames SacksMoves SacksDecisions \
+    SacksPPoint SacksReaping; do
   lean -o "$out/$module.olean" "$module.lean"
 done
 lean Audit.lean

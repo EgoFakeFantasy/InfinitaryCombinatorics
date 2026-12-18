@@ -661,3 +661,16 @@ example : Consistent silverReapingTheory := silver_reaping_concrete
 #print axioms InfinitaryCombinatorics.Forcing.Boolean.silver_reaping_model
 #print axioms InfinitaryCombinatorics.Forcing.Boolean.silver_reaping_concrete
 end
+
+section
+open Forcing.Boolean YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project
+
+example : Derives ZFC buildSacksReaping := derives_buildSacksReaping
+example : Consistent sacksReapingTheory := sacks_reaping_concrete
+
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.Iteration.filter_of_pbase
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.Iteration.small_point
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.derives_buildSacksReaping
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.sacks_reaping_model
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.sacks_reaping_concrete
+end

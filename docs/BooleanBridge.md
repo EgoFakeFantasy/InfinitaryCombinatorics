@@ -943,3 +943,13 @@ so a condition fixing the raw generic on an infinite set causes no obstruction.
 CH 下的 ω₂ 步可数支撑 Silver 迭代在同一终模型中保留前述取值，并得到
 𝔡 = ℵ₁ < 𝔯 = 𝔲 = 𝔦 = 𝔠 = ℵ₂。分裂实数取自前缀的奇偶性，
 允许条件在某个无限集上直接固定原泛型实数的全部位。
+
+### P-points in the Sacks model / Sacks 模型中的 P 点
+
+`derives_buildSacksReaping` and `sacks_reaping_concrete` add `smallPoint`
+to the common calculations. The P-point base constructed under CH still
+decides every new real and has pseudointersections for new countable
+subfamilies. This gives 𝔯 = 𝔲 = ℵ₁ < 𝔠 = ℵ₂ in the Sacks model.
+
+CH 下构造的旧 P 点基在扩张中仍决定所有新实数，也为新的可数子族提供伪交。
+由此在同一个 Sacks 终模型中得到 𝔯 = 𝔲 = ℵ₁ < 𝔠 = ℵ₂。

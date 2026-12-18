@@ -18,11 +18,10 @@ variable {M : Structure.{1}} (Z : M.Models ZFC) {w k : M.Domain}
 local_alias "pairs" => pairing Z
 include Z hw
 
-theoremₛ small_ultra (old : SmallBases_d pairs w k) :
-    ∃ A, M.CardinalLessOrEqual pairs A k ∧ FilterBase_d M w A := by
-  obtain_dep ⟨A,small,inf,decide,meet,_⟩ := old.1
+theoremₛ filter_of_pbase {A} (old : PBase_d pairs w A) : FilterBase_d M w A := by
+  obtain_dep ⟨inf,decide,meet,_⟩ := old
   obtain_dep ⟨o,_,ho⟩ := hw.1.1
-  refine ⟨A,small,?_,?_,?_⟩
+  refine ⟨?_,?_,?_⟩
   · exact fun a ha => ⟨(inf a ha).1,(large_iff Z hw (inf a ha).1).mpr (inf a ha).2⟩
   · intro a ha b hb
     obtain_dep ⟨c,hc,ca,cb,_⟩ := meet a ha b hb o ho
@@ -30,6 +29,11 @@ theoremₛ small_ultra (old : SmallBases_d pairs w k) :
   · intro s hs
     obtain_dep ⟨a,ha,h⟩ := decide s hs
     exact ⟨a,ha,h.imp (fun yes n _ => yes n) (fun no n _ => no n)⟩
+
+theoremₛ small_ultra (old : SmallBases_d pairs w k) :
+    ∃ A, M.CardinalLessOrEqual pairs A k ∧ FilterBase_d M w A := by
+  obtain_dep ⟨A,small,base⟩ := old.1
+  exact ⟨A,small,filter_of_pbase Z hw base⟩
 
 /-- Apply the internal free ultrafilter extension theorem to the empty chain.
 Every member has elements beyond every internal cutoff. -/
