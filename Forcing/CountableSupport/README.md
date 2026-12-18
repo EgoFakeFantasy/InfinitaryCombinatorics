@@ -2089,3 +2089,10 @@ per system. Existence of this input order is a separate step.
 * In each prefix extension, a γ-list of reals (γ < μ) and a family of free ultrafilters determine a σ-centered ED factor. Reserved indices lie strictly above their inputs. The recursion extends the given list and meets every old guardrail request. The generic real differs eventually from **every** input. `derives_stage` installs one such name over an adaptive prefix, and `read_stage` recovers its specification. The bookkeeping for meeting every small family is a separate obligation.
 * `Guardrail.Eventual.derives_law` 在迭代前构造标签、着色和响应选择函数。若 μ > ω 正则且 μ^ω = μ，条件集大小至多为 μ，颜色数至多为预选的无穷基数 θ ≤ μ。指标集大小至多为 μ⁺ 时，guardrail 族大小至多为 μ。
 * 在前缀扩张中，给定 γ 项实数序列（γ < μ）和一族自由超滤子，递归构造 σ-中心的最终不同力迫。预留的极限编号严格大于各输入编号。递归保留给定序列并满足全部旧 guardrail 请求。泛型实数与每个输入实数最终不同。`derives_stage` 将该偏序的名称装入自适应迭代，`read_stage` 读取其性质。使所有小族都被处理还需另证调度定理。
+
+### Small iterands on the same labels / 同一标签集上的小力迫
+
+* `Guardrail.Small.derives_law` pulls an arbitrary small ccc order back to the preassigned labels by a surjection constant on each colour, preserving the top, compatibility and a small dense set. The image filter is generic for the original order (`image_generic`). Dense σ-centered decompositions also transfer.
+* `derives_stage` chooses the name in the prefix extension for any definable candidate. `derives_cohen` fixes one ground coding of Add(ω,ω), one countable dense set and a book of freely decidable letters. Its checked name works with every eligible ledger.
+* `Guardrail.Small.derives_law` 将任意满足大小限制的 ccc 偏序通过逐色常值的满射拉回预定的标签集，保留最大元、相容性和小稠密集。像滤子是原偏序的泛型滤子（`image_generic`）。稠密 σ-中心分解也可以搬运。
+* `derives_stage` 对可定义的候选偏序在前缀扩张中选取名称。`derives_cohen` 在地模型中固定一套 Add(ω,ω) 编码、可数稠密集与可自由决定的字母表，对所有满足条件的账本使用同一个检查名称。

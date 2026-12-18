@@ -268,7 +268,10 @@ roots = ["SupportBound", "NamedStep", "RealTrace", "Reading", "CountableSupport"
   "EDAbsolute", "EDOrder", "EDSide", "EDMerge", "EDAmalgam",
   "EDLarge", "EDHandles", "EDCentered", "EDDense", "EDCells",
   "EDGeneric", "EDKit", "EDForcing", "EDLaw", "EDTransport",
-  "EDStage", "EDStageLaw"]
+  "EDStage", "EDStageLaw",
+  "SmallLabels", "SmallPullback", "SmallChain", "SmallHandles", "SmallGeneric",
+  "SmallCentered", "SmallOffer", "SmallReading", "SmallAbsolute", "SmallSchema",
+  "SmallStage", "SmallChecked", "SmallLetters", "SmallCohen"]
 
 [[require]]
 name = "YesMetaZFC"
