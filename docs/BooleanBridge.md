@@ -1084,3 +1084,34 @@ Laver 保留由 Laver 性质得到的紧零测覆盖。对象 ZFC 的构造入�
 `derives_buildMillerDiagram` 和 `derives_buildLaverDiagram`。
 两条一致性证明分别为 `miller_diagram_concrete` 和
 `laver_diagram_concrete`，沿用各自已有的群稠密数模型构造。
+
+### Cohen matrix / Cohen 矩阵
+
+`CohenChart` and `ConcreteCohenDiagram` apply the category characterization
+by eventual difference to a single coordinate sequence.
+`derives_cohenConsequences` needs the matching witness at the continuum and
+works without CH. Under CH the same continuum calculation is
+specialized to ω₂ in `Matrix.terminal`.
+`derives_buildCohenDiagram` produces the row and forces both the earlier
+`cohenValues` sentence and the enlarged `cohenDiagram`.
+`cohen_diagram_model` realizes them together and
+`cohen_diagram_concrete` proves consistency of `cohenDiagramTheory`.
+
+| ℵ₁ | ℵ₂ = 𝔠 |
+| --- | --- |
+| add(𝒩), cov(𝒩), add(ℳ), non(ℳ), 𝔟 | non(𝒩), cof(𝒩), cov(ℳ), cof(ℳ), 𝔡 |
+| 𝔭, 𝔥, 𝔰, 𝔰ω | 𝔯, 𝔲, 𝔦 |
+
+Both eventual difference and anti-localization at every width with
+infinite positive support have bounding number ℵ₁ and dominating number ℵ₂.
+For localization the bounding statement holds at all divergent widths.
+Its dominating number exists exactly at eventually positive widths and
+then equals ℵ₂.
+
+`CohenChart` 与 `ConcreteCohenDiagram` 用同一坐标序列和最终不同关系的纲刻画，
+推出表中的联合取值。`derives_cohenConsequences` 只要求连续统长度的匹配见证。
+具体模型从 CH 地模型取长 ω₂ 的 Cohen 矩阵，`derives_buildCohenDiagram`
+证明终行同时强迫原闭句 `cohenValues` 和扩充闭句 `cohenDiagram`，
+`cohen_diagram_model` 用同一个扩张实现两句，`cohen_diagram_concrete`
+给出语法一致性。最终不同和正支撑无限的反局部化两侧分别为 ℵ₁、ℵ₂。
+局部化在趋于无穷的宽度上无界数为 ℵ₁，支配数恰在宽度最终为正时存在且为 ℵ₂。
