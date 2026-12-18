@@ -24,12 +24,12 @@ variable (M : Structure.{u}) in
 set_predicate Chosen_d / chosen_m (F H i x) in M :=
   ⟪∃ j q, Formula.satisfies_isSuccessor_iff(j,i) ∧ entry_sat_l(j,q,F) ∧ mark_sat_l(H,i,x,q)⟫
 
-/-- Descend inside the model, deciding one coordinate after another.
-The cofinal family supplies one bound independent of the requested
-length. The finite witnesses are allowed to depend on that length. -/
-theoremₛ predict (hw : M.IsOmega ω) (T : Table M ω D V H)
-    (cof : Cofinal_d pairs ω W) (hp : M.mem p D) :
-    ∃ g, M.mem g W ∧ ∀ n, M.mem n ω → ∃ q, M.mem q D ∧ Entry_d M q p V ∧ Hit_d M H n q g := by
+/-- Make one internal descending sequence and a real whose every
+finite restriction can be realized below the starting condition. -/
+theoremₛ choose_answers (hw : M.IsOmega ω) (T : Table M ω D V H) (hp : M.mem p D) :
+    ∃ f, M.IsSetFunctionFromTo pairs f ω ω ∧
+      ∀ n, M.mem n ω → ∃ q, M.mem q D ∧ Entry_d M q p V ∧
+        ∀ i, M.mem i n → ∀ x, Entry_d M i x f → Mark_d M H i x q := by
   let η := (((Definable.nilEnv V).push ω).push V).push H
   let φ : UnarySchema (3+2) := {
     code := closedₛ step_m (.bound 5) (.bound 4) (.bound 3) (.bound 2) (.bound 1) .newest }
@@ -60,9 +60,8 @@ theoremₛ predict (hw : M.IsOmega ω) (T : Table M ω D V H)
     obtain_dep ⟨b,_,jb⟩ := fn.2.2 j hj
     obtain_dep ⟨x,hx,m⟩ := (advance i j a b ij ia jb).2
     exact ⟨x,hx,(answer i x).mpr ⟨j,b,ij,jb,m⟩⟩)
-  obtain_dep ⟨g,hg,lt⟩ := cof.2 f hf
   have ord := hw.isOrdinal kp
-  refine ⟨g,hg,fun n hn => ?_⟩
+  refine ⟨f,hf,fun n hn => ?_⟩
   obtain_dep ⟨q, hq, nq⟩ := fn.2.2 n hn
   have later j a (hj : M.mem j ω) (ja : Entry_d M j a F)
       (le : ¬ M.mem n j) : Entry_d M q a V := by
@@ -73,10 +72,7 @@ theoremₛ predict (hw : M.IsOmega ω) (T : Table M ω D V H)
     · exact (rel a q).mp (chain j n a q jn ja nq)
     exact (le nj).elim
   obtain_dep ⟨o, empty, ho⟩ := hw.1.1
-  refine ⟨q, hq, later o p ho (start o empty) (empty n), fun i hi => ?_⟩
-  have iw := ord.transitive n hn i hi
-  obtain_dep ⟨x,_,ix⟩ := hf.2.2 i iw
-  obtain_dep ⟨y,_,iy⟩ := (cof.1 g hg).2.2 i iw
+  refine ⟨q, hq, later o p ho (start o empty) (empty n), fun i hi x ix => ?_⟩
   obtain_dep ⟨j,b,succ,jb,m⟩ := (answer i x).mp (pick i x ix)
   have hj := fn.input_mem_of_pairMember jb
   have hb := fn.output_mem_of_pairMember jb
@@ -85,7 +81,23 @@ theoremₛ predict (hw : M.IsOmega ω) (T : Table M ω D V H)
     rcases (succ n).mp nj with ni | eq
     · exact KP.mem_irrefl_d kp n ((ord.mem hn).transitive i hi n ni)
     exact KP.mem_irrefl_d kp n ((Z.1.eq_of_same_members n i eq).symm ▸ hi))
-  exact ⟨x,y,iy,lt i x y ix iy,T.down b q hb hq qb i x m⟩
+  exact T.down b q hb hq qb i x m
+
+/-- Descend inside the model, deciding one coordinate after another.
+The cofinal family supplies one bound independent of the requested
+length. The finite witnesses are allowed to depend on that length. -/
+theoremₛ predict (hw : M.IsOmega ω) (T : Table M ω D V H)
+    (cof : Cofinal_d pairs ω W) (hp : M.mem p D) :
+    ∃ g, M.mem g W ∧ ∀ n, M.mem n ω → ∃ q, M.mem q D ∧ Entry_d M q p V ∧ Hit_d M H n q g := by
+  obtain_dep ⟨f,hf,realize⟩ := choose_answers Z hw T hp
+  obtain_dep ⟨g,hg,lt⟩ := cof.2 f hf
+  refine ⟨g,hg,fun n hn => ?_⟩
+  obtain_dep ⟨q,hq,qp,hit⟩ := realize n hn
+  refine ⟨q,hq,qp,fun i hi => ?_⟩
+  have iw := (hw.isOrdinal kp).transitive n hn i hi
+  obtain_dep ⟨x,_,ix⟩ := hf.2.2 i iw
+  obtain_dep ⟨y,_,iy⟩ := (cof.1 g hg).2.2 i iw
+  exact ⟨x,y,iy,lt i x y ix iy,hit i hi x ix⟩
 
 end Bounding
 end InfinitaryCombinatorics.CountableSupport
