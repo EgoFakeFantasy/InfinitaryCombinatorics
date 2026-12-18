@@ -132,6 +132,7 @@ import RestrictedRandomLaw
 import RestrictedLaw
 import BookkeepingLaw
 import CichonMaximum
+import TowerGap
 import Lean
 
 open InfinitaryCombinatorics.CountableSupport
@@ -1468,6 +1469,11 @@ open InfinitaryCombinatorics.CountableSupport
 #print axioms DiagramCodes.maximum_model
 #print axioms DiagramCodes.maximumAleph_consistent
 #print axioms DiagramCodes.maximum_consistent
+
+#print axioms Characteristics.Towers.derives_bounds
+#print axioms Characteristics.Towers.chain_select
+#print axioms Characteristics.Towers.fuse
+#print axioms Characteristics.Towers.gap
 
 set_option maxHeartbeats 0 in
 open Lean Elab Command in
