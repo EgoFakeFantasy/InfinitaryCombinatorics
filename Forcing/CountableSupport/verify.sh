@@ -181,7 +181,10 @@ for module in SupportBound NamedStep RealTrace Reading CountableSupport CohenChe
     LaverSplitSentence \
     SplitPadding SplitReading SplitIndex SplitReaders SplitReply \
     SplitReadSeed SplitSchedule GuardedAdvance GuardedThread GuardedFusion \
-    GuardedInduction GuardedPreservation; do
+    GuardedInduction GuardedPreservation \
+    ChartName ChartValue ChartSelection LaverLiftedClub GuardedName \
+    GuardedForce ChartGeneric ChartAnswers ChartCrossing GuardedTransfer \
+    LaverGuardedStep LaverGuardedSeed LaverSplitIteration; do
   lean -o "$out/$module.olean" "$module.lean"
 done
 lean Audit.lean

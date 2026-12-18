@@ -1195,3 +1195,26 @@ the lifted hull. Ordinary properness alone does not supply it.
 再把模型中的稠密集和依赖外部颜色的要求交错安排。极限步在子模型决定的支撑上界融合。
 迹保持与分裂保持共同调用同一套内部递归、融合和序数归纳。最后在终行使用恒等投影，
 使商中的可用条件直接给出泛型滤子中的见证。
+
+### Laver splitting at every stage / Laver 迭代逐阶段保持分裂
+
+`Laver.derives_splitting_iteration` proves in ZFC that every old
+ω-splitting family survives at every stage of a countable support
+iteration of Laver forcing. `Laver.preserves_splitting` specializes this
+to an arbitrary ground structure. Neither statement assumes CH.
+
+* `ChartName`–`ChartSelection` convert a table at the successor into
+  a name for a chart on the next Laver order. The activating prefix
+  belongs to the name. This matters for mixed names for trees.
+* `LaverLiftedClub`–`GuardedForce` supply a club and a master with both
+  colours available for the specified splitter in the lifted hull.
+* `ChartGeneric`–`GuardedTransfer` read the chart in both directions
+  via the two-step generic theorem. Live rows exclude the bounded
+  alternative. Each colour can then be recovered in the original row.
+* `LaverGuardedStep`–`LaverSplitIteration` verify the adjacent interval
+  test and apply the countable support theorem.
+
+在每个后继行把尾部命中表译成下一步 Laver 序上的名字，保留激活名字的前缀条件。
+提升的子模型中有相应的闭无界集，可以同时满足主条件和两色要求。
+两步泛型分解的正向用来排除有界分支，反向把两种颜色送回原来的行。
+这样验证了相邻区间条件，进而对任意长度的可数支撑迭代应用保持定理。

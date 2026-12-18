@@ -134,7 +134,10 @@ roots = ["SupportBound", "NamedStep", "RealTrace", "Reading", "CountableSupport"
   "LaverSplitSentence",
   "SplitPadding", "SplitReading", "SplitIndex", "SplitReaders", "SplitReply",
   "SplitReadSeed", "SplitSchedule", "GuardedAdvance", "GuardedThread", "GuardedFusion",
-  "GuardedInduction", "GuardedPreservation"]
+  "GuardedInduction", "GuardedPreservation",
+  "ChartName", "ChartValue", "ChartSelection", "LaverLiftedClub", "GuardedName",
+  "GuardedForce", "ChartGeneric", "ChartAnswers", "ChartCrossing", "GuardedTransfer",
+  "LaverGuardedStep", "LaverGuardedSeed", "LaverSplitIteration"]
 
 [[require]]
 name = "YesMetaZFC"
