@@ -190,7 +190,10 @@ for module in SupportBound NamedStep RealTrace Reading CountableSupport CohenChe
     TraceRestriction TraceStages TraceReports TraceApproximation TraceContinuity \
     TraceAnswers TraceBatch TraceClosed TraceReflection \
     DenseCone DensePull DenseDiagonal MathiasDenseTrace MathiasDenseReal \
-    MathiasDistributivity MathiasDenseValue; do
+    MathiasDistributivity MathiasDenseValue \
+    Groupwise GroupwiseRoom GroupwisePackets GroupwisePairs GroupwiseGaps \
+    GroupwiseCofinality GroupwiseUnion GroupwisePull GroupwiseMeet GroupwiseRegular \
+    GroupwiseLaws; do
   lean -o "$out/$module.olean" "$module.lean"
 done
 lean Audit.lean

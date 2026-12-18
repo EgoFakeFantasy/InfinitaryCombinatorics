@@ -1290,3 +1290,28 @@ support of length ω₂ over CH.
 先用递增枚举把稠密集拉回到整个偏序，再反射终模型中给定的族和无限子集关系。
 下一步的同一条 Mathias 实数模有限地落在每一族的某个成员中。
 送回 B 后得到稠密交的下界。结合已有的 𝔥 ≤ cf(𝔰) 和 𝔰 = ℵ₂，得到 𝔥 = ℵ₂。
+
+### Groupwise density / 群稠密数
+
+`Characteristics.Groupwise.derives_laws` proves in object ZFC that
+𝔥 ≤ 𝔤 ≤ cf(𝔡) and 𝔤 is uncountable regular. The domains, partitions
+and choices all live in the given structure.
+
+* `Groupwise` represents a partition by its infinite set of endpoints.
+  A member contains arbitrarily late whole blocks. `GroupwiseUnion`
+  and `GroupwisePull` recover exact unions indexed by an infinite set
+  and prove closure under regrouping. Compare the native
+  `InfinitaryCombinatorics.Invariants.Groupwise`.
+* `GroupwiseRoom`–`GroupwiseCofinality` cut a dominating family into
+  cf(𝔡) smaller pieces. For a piece B take the infinite sets missing
+  infinitely many windows [n,f(n)] of each f in B. Escape all pairwise
+  maxima in B by one function g. Pack two unions of blocks so each
+  [n,g(n)] meets at most one. Failure on both would bound g eventually.
+* `GroupwiseMeet`–`GroupwiseLaws` show that the intersection of fewer
+  than 𝔤 such families is itself groupwise dense and deduce regularity.
+
+用无限端点集表示区间划分。先从包含任意晚的整块恢复由无限指标集确定的
+精确并集，再证明对区间重新分组的封闭性。把支配族分成 cf(𝔡) 个小族，
+对每个小族同时避开两两最大值，据此选出两组相隔足够远的区间，至少一组
+对小族中的每个函数都留下无穷多个空窗。最后证明少于 𝔤 个群稠密族的交
+仍群稠密，推出正则性。参见 [Blass and Rupprecht, §8](https://www.math.cmu.edu/~eschimme/Appalachian/BLASS.pdf#page=22)。
