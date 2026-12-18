@@ -98,6 +98,7 @@ import CantorIdeal
 import CantorCharacterization
 import CantorCross
 import CantorLaver
+import CantorSplitting
 import Lean
 
 open InfinitaryCombinatorics.CountableSupport
@@ -1207,6 +1208,9 @@ open InfinitaryCombinatorics.CountableSupport
 
 #print axioms CantorMass.derives_null
 #print axioms CantorMass.small_cover
+
+#print axioms CantorMass.incidence_to_reaping
+#print axioms CantorMass.simultaneous
 
 set_option maxHeartbeats 0 in
 open Lean Elab Command in

@@ -729,3 +729,23 @@ example : Consistent localizationDiagramTheory := localization_diagram_concrete
 #print axioms InfinitaryCombinatorics.Forcing.Boolean.localization_diagram_model
 #print axioms InfinitaryCombinatorics.Forcing.Boolean.localization_diagram_concrete
 end
+
+section
+open Forcing.Boolean YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project
+
+example : Derives ZFC idealSplitting := derives_idealSplitting
+
+example : Derives ZFC buildLaverNull := derives_buildLaverNull
+example : Consistent laverNullTheory := laver_null_concrete
+
+example : Derives ZFC buildMathiasDiagram := derives_buildMathiasDiagram
+example : Consistent mathiasDiagramTheory := mathias_diagram_concrete
+
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.derives_idealSplitting
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.derives_buildLaverNull
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.laver_null_model
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.laver_null_concrete
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.derives_buildMathiasDiagram
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.mathias_diagram_model
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.mathias_diagram_concrete
+end
