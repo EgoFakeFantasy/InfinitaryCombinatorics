@@ -127,7 +127,10 @@ roots = ["SupportBound", "NamedStep", "RealTrace", "Reading", "CountableSupport"
   "MathiasRefinement", "MathiasStage", "MathiasAdvance", "MathiasFusion", "MathiasCompatibility",
   "MathiasChildren", "MathiasRejection", "MathiasDecision", "MathiasBlocks", "MathiasCapture",
   "MathiasProperty",
-  "MatchCodes", "MatchTails", "MatchPseudo", "PseudoCategory"]
+  "MatchCodes", "MatchTails", "MatchPseudo", "PseudoCategory",
+  "LaverPaving", "LaverColumns", "LaverPaint", "LaverPalette", "LaverPavedFusion",
+  "LaverRequests", "LaverGuard", "LaverGuardClub", "LaverSplitBase", "LaverSplitRows",
+  "LaverSplitSentence"]
 
 [[require]]
 name = "YesMetaZFC"

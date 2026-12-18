@@ -83,6 +83,7 @@ import LaverProperty
 import CategorySmallCover
 import MathiasProperty
 import PseudoCategory
+import LaverSplitSentence
 import Lean
 
 open InfinitaryCombinatorics.CountableSupport
@@ -988,6 +989,24 @@ open InfinitaryCombinatorics.CountableSupport
 #print axioms BaireCategory.Pseudo.p_le_add
 #print axioms BaireCategory.Pseudo.p_of_small_cover
 #print axioms BaireCategory.Pseudo.derives_laws
+
+#print axioms Laver.weave
+#print axioms Laver.prune
+#print axioms Laver.step_by
+#print axioms Laver.fusion_branches
+#print axioms Miller.omega_split_of_rows
+#print axioms Laver.pave_again
+#print axioms Laver.stabilize
+#print axioms Laver.bounded_tree
+#print axioms Laver.pave_colour
+#print axioms Laver.paved_fusion
+#print axioms Laver.guard_master
+#print axioms Laver.guard_club
+#print axioms Laver.split_base
+#print axioms Laver.guard_hull
+#print axioms Laver.resolve_rows
+#print axioms Laver.preserve_omega_split
+#print axioms Laver.derives_omega_split
 
 set_option maxHeartbeats 0 in
 open Lean Elab Command in

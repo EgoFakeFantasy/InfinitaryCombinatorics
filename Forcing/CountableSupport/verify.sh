@@ -174,7 +174,10 @@ for module in SupportBound NamedStep RealTrace Reading CountableSupport CohenChe
     MathiasRefinement MathiasStage MathiasAdvance MathiasFusion MathiasCompatibility \
     MathiasChildren MathiasRejection MathiasDecision MathiasBlocks MathiasCapture \
     MathiasProperty \
-    MatchCodes MatchTails MatchPseudo PseudoCategory; do
+    MatchCodes MatchTails MatchPseudo PseudoCategory \
+    LaverPaving LaverColumns LaverPaint LaverPalette LaverPavedFusion \
+    LaverRequests LaverGuard LaverGuardClub LaverSplitBase LaverSplitRows \
+    LaverSplitSentence; do
   lean -o "$out/$module.olean" "$module.lean"
 done
 lean Audit.lean

@@ -1140,3 +1140,30 @@ eventual difference and the additivity identity finish the proof.
 在伪交中选取首位超过当前前缀长度的词，拼接时所有匹配点都能保留。由 Baire 定理
 得到同时与全族无穷多次相等的函数。结合最终不同刻画和可加性恒等式得到
 𝔭 ≤ add(ℳ) 及 𝔭 ≤ cov(ℳ)。
+
+### Splitting over Laver trees / Laver 树上的分裂
+
+`Laver.derives_omega_split : Derives ZFC Laver.singleSplit` proves
+one-step preservation of each given ω-splitting family. For the
+broader filter setting see [Chodounský, Guzmán González and Hrušák,
+Proposition 27](https://www.matmor.unam.mx/~oguzman/MathiasLaver.pdf).
+Here the trees split into infinitely many immediate successors.
+
+* `LaverPaving` and `LaverColumns` track exact agreement on cones and
+  the digits that a pure extension can make predense.
+* `Laver.bounded_tree` in `LaverPaint` prunes a failed
+  request. An unbounded union of option sets among the remaining
+  children gives a hit of the chosen colour. Otherwise the finitely
+  many options stabilize by internal induction. One bound then works
+  throughout the pruned tree.
+* `Laver.guard_hull` works for an elementary hull containing the
+  club. It yields one master covering all its real tables, including
+  a bounded alternative when a table can be forced finite.
+  `LaverSplitRows` and `LaverSplitSentence` use both colours to
+  preserve the original family without CH.
+
+单步定理保持给定的整个 ω-分裂族。每个节点记录保持树干不变时可迫使命中的数字。
+若所有充分靠后的直接子节点的选项并仍无界，指定颜色必有命中。否则用模型内的有限
+归纳稳定选项，剪出一棵具有统一上界的树。融合时在锥上保留与原标签的精确一致性。
+`Laver.guard_hull` 对包含相应 club 的初等子模型给出同一个主条件，处理模型中的
+所有实数决定表。单步证明无需 CH。

@@ -40,8 +40,9 @@ set_predicate Miss_d / miss_m (H x i) in M :=
 
 /-- A nonsplitting node above the trunk would have to miss every
 front. Induct in the model, using that a step never skips a level. -/
-theoremₛ fusion (hw : M.IsOmega ω) (pos : order) (m : aux)
-    (run : seq) (next : steps) :
+theoremₛ fusion_branches (hw : M.IsOmega ω) (pos : order) (m : aux)
+    (run : seq) (next : ∀ i j L K, M.SuccessorOf j i → Entry_d M i L H → Entry_d M j K H →
+      ∀ v Q, Entry_d M v Q K → BranchAt_d pairs ω L v) :
     ∃ q, Fusion M S H q ∧ M.mem q A ∧ M.MemberSubset q p := by
   obtain_dep ⟨q,f,hq,sub⟩ := fuse Z hw m run
   obtain_dep ⟨e,empty,_⟩ := hw.1.1
@@ -74,9 +75,14 @@ theoremₛ fusion (hw : M.IsOmega ω) (pos : order) (m : aux)
       exact conflict el yp xy (((root y P).mp yp).1.symm ▸ tx)
     intro i hi ih a ia Y y P ay yp xy
     obtain_dep ⟨U,_,iu⟩ := run.seq.2.2 i hi
-    obtain_dep ⟨w,W,b,ww,_,ext⟩ := (next i a U Y ia iu ay y P yp).1
+    obtain_dep ⟨w,W,b,ww,_,ext⟩ := next i a U Y ia iu ay y P yp
     exact conflict ay yp xy (child Z hw m xs ext (ih U w W iu ww) (.inl xy))
   exact miss j (run.seq.input_mem_of_pairMember jk) K v Q jk vq xv
+
+theoremₛ fusion (hw : M.IsOmega ω) (pos : order) (m : aux)
+    (run : seq) (next : steps) :
+    ∃ q, Fusion M S H q ∧ M.mem q A ∧ M.MemberSubset q p := by
+  exact fusion_branches Z hw pos m run (fun i j L K ij il jk v Q e => (next i j L K ij il jk v Q e).1)
 
 /-- All nodes in the fusion above a front node belong to its label. -/
 theoremₛ above (hw : M.IsOmega ω) (m : aux) (run : seq) (f : Fusion M S H q)
