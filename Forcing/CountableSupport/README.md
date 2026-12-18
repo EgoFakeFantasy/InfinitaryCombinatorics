@@ -1638,3 +1638,119 @@ and lies in the original hull by the ground trace theorem.
 写成内部力迫公式。`read_seed` 一次为子模型中的全部前缀准备读取函数。
 提升后的检验函数可以是新的，其判定表则由地模型迹定理拉回原子模型。
 `master_zero` 处理空迭代。
+
+### Finite realization over a prefix / 前缀扩张中的有限实现
+
+For a linked pair of rows C and D, a trial for D consists of an
+old condition, a decision table and a finite set of initial columns.
+`RandomIteration.shift_seed` prepares the following operation on
+every such pair in the hull. The input sequence can be new in a
+still earlier prefix extension.
+
+* Insert a new test in the next unused column. Each index still
+  tests only one clopen event.
+* Project the conditions to C. For each projected trial produce
+  a clean C-table K and a C-name for a sequence of active D-trials.
+  `pledge` proves that K reads a single real approximated by those
+  trials. At a prescribed index i the trial is a common upper
+  bound in the given dense set. Fixing i digits before entering
+  the dense set avoids requiring it to be open.
+* `pass_trial` keeps these choices in the hull even for a new
+  input sequence. If trial n succeeds for K, `realize_window`
+  gives avoidance on [n,k) for every continuation trial k. These
+  are the finite windows used for composition and fusion.
+
+对有投影的两行 C、D，D 上的试验由旧条件、判定表和初始列数构成。
+`RandomIteration.shift_seed` 同时为子模型中的所有这样的行准备变换。
+输入序列可以来自更早的前缀扩张。先用下一列安装新检验，每个下标仍只
+测试一个开闭事件。然后投影条件，对每个试验给出 C 上的判定表 K 和一串
+活动 D 条件的名称。`pledge` 证明这一串试验有限实现 K 读出的同一个实数。
+指定下标 i 的试验落在给定稠密集，且是所有试验的共同上界。先决定 i
+个数字再进入稠密集，因此不要求它向下封闭。`pass_trial` 保证新序列
+也保留子模型内的选择。如果第 n 个投影试验成功，`realize_window`
+对每个后续试验 k 给出区间 [n,k) 上的避开结论，供复合与融合使用。
+
+### Random points over intervals / 区间上的随机点
+
+`RandomIteration.Interval` starts with an exact prefix master and
+a name for an element of the quotient. Its other input is a trial
+sequence in the lifted hull. `advance` projects it and obtains a
+name for a continuation. In the final extension `uniform_tail`
+turns successes at every finite cutoff into one successful index
+for the entire old window and a missed column for the new test.
+The index need not have been fixed before forcing. `combine`
+composes two strict intervals. `stages` is internal ordinal
+induction with the adjacent and limit cases as separate premises.
+
+`RandomIteration.Interval` 从前缀主条件、商力迫元素的名称和提升子模型
+内的试验序列出发，要求精确保留前缀。`advance` 投影试验并选取后续
+序列的名称。`uniform_tail` 在最终扩张中将各个有限截段的成功合成为
+原序列的一个全程见证，同时给新增检验留出一列。见证下标可以依赖泛型。
+`combine` 合成两个严格区间。`stages` 在模型内部作序数归纳，分别接收
+相邻步和极限步。
+
+### Countable support fusion for random points / 随机点的可数支撑融合
+
+`RandomIteration.of_adjacent` reduces preservation on strict
+intervals of an arbitrary internal countable support iteration to
+the adjacent case. At a limit, actual indexed choice in the model
+selects a sequence of masters, quotient names and lists. The same
+name meets the scheduled dense set and bounds the next list.
+`RowQuotient.fuse_schedule_with` exposes acceptance of every anchor
+at the YesMetaZFC fusion, including when sup(N ∩ γ) < γ. For each
+internal cutoff d, a later pivot succeeds vacuously above d.
+`Aligned.propagate` uses the definable transitive implication on the
+sequence to carry this back across nonstandard gaps. One more
+transition yields both a single witness for all digits and a missed
+column for the scheduled test. See `Aligned.whole` and `fuse`.
+
+`RandomIteration.of_adjacent` 把任意内部长度的可数支撑迭代的严格区间
+保持性归约到相邻步。极限处在模型内用带下标选择选出主条件、商名称与
+试验序列，同一个名称命中指定稠密集并作为下一串试验的上界。
+`RowQuotient.fuse_schedule_with` 复用 YesMetaZFC 的融合和支撑控制，
+逐下标取回每个商名称的实现，也允许 sup(N ∩ γ) < γ。固定任意内部有限
+截点 d，在较晚的指定下标上窗口为空。`Aligned.propagate` 用可定义
+传递关系跨过非标准间隔。再读一次相邻转移，同时得到对所有数字有效的
+单一见证和指定检验漏掉的一列，见 `Aligned.whole` 和 `fuse`。
+
+### Successor transfer of random points / 随机点的后继传递
+
+`RandomIteration.stage_seed` chooses, before forming the hull, a
+single parameter for the interval theorem at any stage. The factor
+hypothesis is proved by `miller_factor` and `laver_factor`. Follow
+`send_table` for transport of decisions, `force_reply` for the
+single mixed suffix name and `transfer` for recovery of the selected
+trial and all missed columns. `RowQuotient.recover_rows_with_cut`
+identifies the first generic with the actual prefix restriction,
+so the prefix embedding carries the selected graph entry to the
+final extension. The previous `recover_rows` interface is retained.
+
+`RandomIteration.stage_seed` 在取子模型前选定一个参数，控制指定阶段
+的全部严格区间。`miller_factor` 和 `laver_factor` 验证因子条件。
+`send_table` 传递判定表，`force_reply` 同时实现主条件与窗口保护，
+`transfer` 取回选中的试验和各检验漏过的列。新接口
+`RowQuotient.recover_rows_with_cut` 证明两步分解中的第一个泛型就是
+实际的前缀限制，所以前缀嵌入能把所选图项送进终扩张。仍保留
+`recover_rows` 的原签名。
+
+### Positive outer measure at every stage / 逐阶段保持正外测度
+
+`RandomIteration.derives_miller` and `derives_laver` are ZFC proofs
+for arbitrary internal countable support lengths. For a ground
+subset of Cantor space of positive outer measure, the checked set
+has positive outer measure against *all* new null covers. No CH or
+measurability is assumed. `RandomStart` uses a constant trial at
+zero. A missed column throughout a generic yields a cone by meeting
+the definable set of failures if it were dense. `RandomCone` picks
+the point after the table enters the hull. `RandomIterationLaw`
+also treats the empty stage. Only the application in
+`RandomUniformity` uses ground CH to get non(𝒩) = ℵ₁.
+
+`RandomIteration.derives_miller` 和 `derives_laver` 在对象 ZFC 中
+处理任意内部长度的可数支撑迭代。旧 Cantor 空间的每个正外测度子集
+在扩张里仍有正外测度，量化所有新零测覆盖。无需 CH 或可测性。
+`RandomStart` 在零行使用常值试验。若泛型滤子漏掉一整列，但没有
+任何锥保证漏掉这一列，则可定义的失败条件集稠密，矛盾。
+`RandomCone` 在判定表进入子模型后取点，`RandomIterationLaw`
+单独处理空阶段。仅在 `RandomUniformity` 的应用里用地模型 CH，
+得到 non(𝒩) = ℵ₁。

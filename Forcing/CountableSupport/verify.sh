@@ -234,7 +234,21 @@ for module in SupportBound NamedStep RealTrace Reading CountableSupport CohenChe
     RandomDensities RandomMaster RandomProtection RandomSafe RandomInitial \
     RandomSingle RandomTreeLaw \
     RandomEscape RandomPositive RandomPositiveStep RandomLift RandomHullRead \
-    RandomReadSeed RandomZero; do
+    RandomReadSeed RandomZero \
+    RandomColumn RandomApproximations RandomLive RandomSelection RandomPlan \
+    RandomWindow RandomRealizations RandomShift RandomReindex RandomTransport \
+    RandomShiftSeed RandomTrialImage \
+    RandomList RandomInput RandomEligible RandomSuccess RandomReindexName \
+    RandomProjectionName RandomMatching RandomRelay RandomTrialTrace RandomCarry \
+    RandomContinuation RandomJoin RandomUniform RandomRelayLift RandomAdvance \
+    RandomComposition RandomStrict RandomInduction \
+    RandomPivot RandomPivotName RandomPivotMove RandomSchedule RandomFrame \
+    RandomFrameStep RandomSerial RandomThread RandomAnchors RandomLate \
+    RandomPassage RandomBackward RandomWhole RandomFusion \
+    RandomSuffix RandomFactor RandomChartTable RandomSent RandomMirrors \
+    RandomFactorReply RandomFactorLaw RandomToolName RandomToolSelector RandomReplyName \
+    RandomForceReply RandomReplyRead RandomReplyTransfer RandomAdjacent RandomStageSeed \
+    RandomStart RandomCone RandomIterationLaw RandomUniformity; do
   lean -o "$out/$module.olean" "$module.lean"
 done
 lean Audit.lean

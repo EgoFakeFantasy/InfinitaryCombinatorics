@@ -1050,3 +1050,37 @@ width and family results, including the small tight MAD in the last two rows.
 `Iteration.stem_chart` 把地模型编码的零测覆盖同 cov(ℳ) ≤ non(𝒩)
 及 𝔡 ≤ cof(𝒩) 合用。每行的任意趋于无穷的宽度都有局部化无界数 ℵ₁。
 联合理论保留原有的宽度与族结论，包括后两行大小为 ℵ₁ 的 tight MAD。
+
+### Miller and Laver diagrams / Miller 与 Laver 的十项取值
+
+Both histories use the countable support iteration of length ω₂
+over CH. Each row of the table asserts simultaneous values in one
+extension. Here 1 and 2 denote ℵ₁ and ℵ₂. 两种历史均从 CH 出发，
+作长度 ω₂ 的可数支撑迭代。每行的取值在同一扩张中同时成立。
+1 和 2 分别表示 ℵ₁ 和 ℵ₂。
+
+| Theory | add 𝒩 | cov 𝒩 | non 𝒩 | cof 𝒩 | add ℳ | cov ℳ | non ℳ | cof ℳ | 𝔟 | 𝔡 | 𝔠 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `millerDiagramTheory` | 1 | 1 | 1 | 2 | 1 | 1 | 1 | 2 | 1 | 2 | 2 |
+| `laverDiagramTheory` | 1 | 1 | 1 | 2 | 1 | 1 | 2 | 2 | 2 | 2 | 2 |
+
+`RandomIteration.keepsPositive` treats every ground set of positive
+outer measure. Its Miller and Laver proofs work for arbitrary
+internal lengths without CH. Now CH gives the old Cantor space
+size ℵ₁, and properness preserves the first Hartogs number. This
+computes non(𝒩) for both rows. For Miller use add(𝒩) ≤ cov(𝒩) ≤ 𝔯
+and the old localization and category results. Laver retains the
+compact null cover from the Laver property. See `TreeNullValues`
+and `ConcreteTreeDiagrams`. The object ZFC constructions are
+`derives_buildMillerDiagram` and `derives_buildLaverDiagram`.
+The model and consistency endpoints use the same long ground
+construction as the earlier groupwise results.
+
+`RandomIteration.keepsPositive` 对任意旧正外测度集量化。
+两条保持证明允许任意内部长度，无需 CH。取值时用 CH 给出旧 Cantor
+空间的大小，用 proper 性保持第一 Hartogs 数，得到两行的 non(𝒩)。
+Miller 通过 add(𝒩) ≤ cov(𝒩) ≤ 𝔯 和已有局部化、范畴结果得到余项。
+Laver 保留由 Laver 性质得到的紧零测覆盖。对象 ZFC 的构造入口是
+`derives_buildMillerDiagram` 和 `derives_buildLaverDiagram`。
+两条一致性证明分别为 `miller_diagram_concrete` 和
+`laver_diagram_concrete`，沿用各自已有的群稠密数模型构造。

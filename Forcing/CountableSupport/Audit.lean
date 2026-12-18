@@ -106,6 +106,11 @@ import RandomResponse
 import RandomReadback
 import RandomTreeLaw
 import RandomZero
+import RandomTrialImage
+import RandomInduction
+import RandomFusion
+import RandomStageSeed
+import RandomUniformity
 import Lean
 
 open InfinitaryCombinatorics.CountableSupport
@@ -1258,6 +1263,38 @@ open InfinitaryCombinatorics.CountableSupport
 #print axioms RandomIteration.master_iff
 #print axioms RandomIteration.read_seed
 #print axioms RandomIteration.master_zero
+
+#print axioms RandomIteration.pledge
+#print axioms RandomIteration.realize_window
+#print axioms RandomIteration.shift_seed
+#print axioms RandomIteration.pass_trial
+
+#print axioms RandomIteration.uniform_tail
+#print axioms RandomIteration.advance
+#print axioms RandomIteration.combine
+#print axioms RandomIteration.stages
+
+#print axioms RowQuotient.fuse_schedule_with
+#print axioms RandomIteration.Aligned.every_cutoff
+#print axioms RandomIteration.fuse
+#print axioms RandomIteration.of_adjacent
+
+#print axioms RandomIteration.send_table
+#print axioms RandomIteration.force_reply
+#print axioms RandomIteration.outcome
+#print axioms RandomIteration.transfer
+#print axioms RandomIteration.adjacent_step
+#print axioms RandomIteration.stage_seed
+#print axioms RandomIteration.miller_factor
+#print axioms RandomIteration.laver_factor
+
+#print axioms RandomIteration.dense
+#print axioms RandomIteration.derives_positive
+#print axioms RandomIteration.derives_miller
+#print axioms RandomIteration.derives_laver
+#print axioms RandomIteration.preserves_positive
+#print axioms RandomIteration.miller_small
+#print axioms RandomIteration.laver_small
 
 set_option maxHeartbeats 0 in
 open Lean Elab Command in
