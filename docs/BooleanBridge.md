@@ -989,3 +989,21 @@ schedule in `CantorReduction` with the existing change of width. See the
 `derives_nullLocalization` 对每个趋于无穷的宽度识别 add(𝒩) 和 cof(𝒩)。
 `Iteration.null_reductions` 用已有的变宽度归约与 `CantorReduction` 的统一宽度复合，
 两个方向的映射都属于当前模型。
+
+### Constant Cichoń spectra / 十个不变量取共同值的模型
+
+`Iteration.constant_diagram` takes one growing width at which both localization
+numbers are m. It proves simultaneous value m for all ten characteristics,
+without requiring CH. The forcing applications use length ω₂ over CH and
+keep the preceding theory in the same final structure.
+
+| Iteration / 迭代 | Support / 支撑 | Ten values / 十个取值 | 𝔠 | Forcing theorem / 力迫定理 | Consistency / 一致性 |
+| --- | --- | --- | --- | --- | --- |
+| Sacks | countable / 可数 | ℵ₁ | ℵ₂ | `derives_buildSacksDiagram` | `sacks_diagram_concrete` |
+| Silver | countable / 可数 | ℵ₁ | ℵ₂ | `derives_buildSilverDiagram` | `silver_diagram_concrete` |
+| Localization | finite / 有限 | ℵ₂ | ℵ₂ | `derives_buildLocalizationDiagram` | `localization_diagram_concrete` |
+
+十个不变量包括 𝔟、𝔡 和两个理想各自的 add、cov、non、cof。
+`Iteration.constant_diagram` 在任一趋于无穷的宽度下由两个局部化数相等推出十者同值。
+表内三个模型在 CH 地模型上迭代到 ω₂，同时保留此前的取值。
+前两行的 𝔯 仍然不同，Sacks 中为 ℵ₁，Silver 中为 ℵ₂。
