@@ -2170,3 +2170,13 @@ per system. Existence of this input order is a separate step.
 * `DiagramCodes.maximumAleph_relative` 通过外部可枚举的 Henkin 地模型，从 ZFC 的语法一致性推出扩充理论的语法一致性。`maximum_model` 与 `maximumAleph_consistent` 在 Lean 元理论中调用上游小图模型。较短的句子 `maximum` 省略了具体的阿列夫下标。
 
 [Goldstern–Kellner–Shelah](https://arxiv.org/abs/1708.03691) · [Brendle–Cardona–Mejía](https://arxiv.org/abs/1809.05004) · [Goldstern–Kellner–Mejía–Shelah](https://arxiv.org/abs/1906.06608)
+
+### Strict towers and finite selection · 严格塔与有限选择
+
+[`StrictTower`](StrictTower.lean) defines the minimum size of a strictly decreasing tower modulo finite with no infinite pseudointersection. A presentation can use a subset of any ordinal. [`TowerBounds`](TowerBounds.lean) proves `Characteristics.Towers.derives_bounds` in object ZFC, including existence and 𝔭 ≤ 𝔱 ≤ 𝔥. The proof uses first occurrences to pass from weak descent to strict descent.
+
+[`TowerSelection`](TowerSelection.lean) separates centered selection below 𝔭 from nested selection below 𝔱. [`TowerFusion`](TowerFusion.lean) combines them using transfinite dependent choice. The supports, finite sets of exceptions, functions and histories are internal to the model. [`TowerGap`](TowerGap.lean) converts 𝔭 < 𝔱 into a gap between paths in finite linear orders that persists after every infinite refinement. Read [`TowerTableStep`](TowerTableStep.lean) for the finite extension and [`TowerEndpoints`](TowerEndpoints.lean) for the last valid column. Compare [Ulrich, §§2–4](https://arxiv.org/abs/1810.09426).
+
+[`StrictTower`](StrictTower.lean) 对一切良序长度的模有限严格递降塔取最小基数。[`TowerBounds`](TowerBounds.lean) 的 `derives_bounds` 在对象 ZFC 中证明三个数存在，且 𝔭 ≤ 𝔱 ≤ 𝔥。弱递降列只需保留各模有限等价类的首次出现。
+
+[`TowerSelection`](TowerSelection.lean) 区分小于 𝔭 的中心族选择与小于 𝔱 的递降链选择。[`TowerFusion`](TowerFusion.lean) 通过超限依赖选择将二者合并，支撑、有限例外集、函数和递归历史均取自模型内部。[`TowerGap`](TowerGap.lean) 将 𝔭 < 𝔱 化为在任意无限细化上均不能插值的有限线序乘积空隙。[`TowerTableStep`](TowerTableStep.lean) 给出有限表的延伸，[`TowerEndpoints`](TowerEndpoints.lean) 取每项要求仍连续有效的最后一列。

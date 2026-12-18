@@ -346,7 +346,11 @@ for module in SupportBound NamedStep RealTrace Reading CountableSupport CohenChe
     MixedValue MixedRegular MixedModes MixedEstimates MixedVictory \
     MixedFactor MixedCohen MixedChoice MixedColumn MixedSections \
     MixedAnswers MixedSlots MixedBounds MixedTails MixedBands \
-    MixedInputs MaximumAleph MaximumTransport MaximumBuild CichonMaximum; do
+    MixedInputs MaximumAleph MaximumTransport MaximumBuild CichonMaximum \
+    StrictTower TowerRecursion TowerAlong TowerCodes TowerProjection \
+    TowerSelection TowerDiagram TowerHistory TowerFusion TowerMarkers \
+    TowerDecisions TowerRequests TowerTables TowerTableStep TowerRead \
+    TowerPaths TowerEndpoints TowerBounds TowerGap; do
   lean -o "$out/$module.olean" "$module.lean"
 done
 lean Audit.lean
