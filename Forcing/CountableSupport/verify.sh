@@ -185,7 +185,10 @@ for module in SupportBound NamedStep RealTrace Reading CountableSupport CohenChe
     ChartName ChartValue ChartSelection LaverLiftedClub GuardedName \
     GuardedForce ChartGeneric ChartAnswers ChartCrossing GuardedTransfer \
     LaverGuardedStep LaverGuardedSeed LaverSplitIteration \
-    LaverSmall; do
+    LaverSmall \
+    TraceTags TraceTransport TracePreimage TraceDecisions TraceLocalTables \
+    TraceRestriction TraceStages TraceReports TraceApproximation TraceContinuity \
+    TraceAnswers TraceBatch TraceClosed TraceReflection; do
   lean -o "$out/$module.olean" "$module.lean"
 done
 lean Audit.lean

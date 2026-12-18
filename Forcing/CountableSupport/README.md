@@ -1233,3 +1233,37 @@ cf(𝔰) gives 𝔭 = 𝔥 = 𝔰 = 𝔰ω = ℵ₁.
 允许前后验证不同的性质。在 Laver 模型中，旧的 ω 的幂集同时分裂
 每个新可数序列的所有行。结合可数族的下界和 𝔥 ≤ cf(𝔰)，
 得到 𝔭、𝔥、𝔰 和 𝔰ω 同为 ℵ₁。
+
+### Reflection of terminal sets of reals / 终模型实数集的反射
+
+`RowTrace.reflect_family` works with countable support, proper rows
+and bounded countable subsets of the length in the ground. In the
+terminal extension suppose the checked ordinals satisfy ω < κ < γ,
+κ and γ are regular, and the image of each strict prefix power set
+of ω has size at most κ. Fix **any** new relation A on κ and the reals,
+any binary relation Q on reals and any club in γ in that extension.
+
+There is one stage in the club, of uncountable cofinality, such that
+each of the κ sections of A restricted to that stage's reals is a set
+of the intermediate extension. For every such real x and every section,
+if some y in the section satisfies Q(x,y), there is also a witness in
+the restriction. The input family itself need not occur early.
+
+* `TraceTags`–`TraceRestriction` read a local real code and a positive
+  membership decision. Agreement of the two generics on that row
+  suffices to reconstruct the section in the earlier extension.
+* `TraceStages`–`TraceApproximation` bound both supports and obtain
+  increasing sections with the required union.
+* `TraceContinuity`–`TraceReflection` work in the final model. Close
+  each layer under both kinds of requests, intersect with the given
+  club and use continuity at a stage of uncountable cofinality.
+  The proof shares `small_layers` with the continuum calculation
+  and `reflecting_schema` with the chain condition argument.
+
+定理使用可数支撑、每行 proper 和地模型中长度的可数子集有界性。
+在终模型中要求 ω < κ < γ，κ 与 γ 正则，各严格前缀的实数集大小至多为 κ。
+对任意新出现的 κ 个实数集和二元关系 Q，任给终模型中的闭无界集，
+可同时选出其中一个不可数共尾阶段。每个实数集在该阶段实数上的限制
+都是该中间模型中的集合。对阶段中的 x，若某一截面中存在满足 Q(x,y)
+的 y，则可在对应限制中找到见证。证明先把实数和成员关系的支撑一起截断，
+再在终模型中对成员关系和存在见证同时取闭包。
