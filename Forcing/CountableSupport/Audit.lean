@@ -80,6 +80,7 @@ import SlalomSentence
 import SacksProperty
 import OldSlaloms
 import LaverProperty
+import CategorySmallCover
 import Lean
 
 open InfinitaryCombinatorics.CountableSupport
@@ -965,6 +966,13 @@ open InfinitaryCombinatorics.CountableSupport
 #print axioms Laver.table_capture
 #print axioms Laver.narrow_step
 #print axioms Laver.derives_laver_iteration
+
+#print axioms Narrow.outside
+#print axioms Narrow.separate
+#print axioms Narrow.derives_separated
+#print axioms BaireCategory.old_reals
+#print axioms BaireCategory.cov_one
+#print axioms BaireCategory.laver_cover
 
 set_option maxHeartbeats 0 in
 open Lean Elab Command in

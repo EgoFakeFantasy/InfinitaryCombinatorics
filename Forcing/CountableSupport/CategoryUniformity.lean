@@ -1,7 +1,7 @@
 import CategoryMiller
 import CategoryMembership
 import WeakValue
-import ChainResult
+import OldReals
 
 /-! Uniformity of the meager ideal from an old positive set. -/
 namespace InfinitaryCombinatorics.CountableSupport
@@ -39,27 +39,15 @@ keeps this first Hartogs number. Nonmeagerness supplies its witness. -/
 theoremₛ old_space (θ₀ : UnarySchema 2) (spec : Definable.IsProper.{u} θ₀)
     (keep : Derives ZFC (keepsNonmeager θ₀)) :
     Definable.Result.{u} θ₀ nonOne true := by
-  intro G z _ _ ω a c P δ b F K D V ch it hd hv U gen η
-  obtain ⟨hw,one,_,py,card⟩ := ch
-  obtain_dep ⟨S,N,space⟩ := universe_exists z hw
-  obtain_dep ⟨j,hj⟩ := size_bound z hw py card space
-  have row := it.1.stages c D V hd hv
-  obtain ⟨rule,pr⟩ := rules z hw (Definable.factor z θ₀ spec (Definable.nilEnv ω))
-  have properRow := row_iteration_proper_l z hw rule pr it c D V hd hv
-  obtain_dep ⟨p,gp⟩ := gen.inhabited
-  have gb := gen.upward p b gp row.base (row.top p (gen.proper p gp).1)
-  obtain_dep ⟨ez,e,chk,all,inj,nat,first,_⟩ :=
-    proper_extension_l row.order z gen hw properRow gb one
-  have pos : Nonmeager_d (pairing z) ω N :=
-    ⟨S,N,space,fun _ h => h,proper z hw space.1 space.2⟩
-  obtain_dep ⟨_,f,cf,A,B,test,good⟩ := preserves z θ₀ keep hw pos it hd hv gen
-  have eq : f = e := by
-    funext t
-    obtain_dep ⟨s,cs,_⟩ := zf_check_l G (ZFC.models_zf_l z) row.base t
-    exact qval_unique_l (cf t s cs) (chk t s cs)
-  subst f
-  exact (nonOne_sat_l (pairing ez) ez.1 η).mpr ⟨e ω,e a,A,B,nat,first,test,
-    non_one ez nat first test ⟨e j,image_injection_l e inj all hj⟩ good⟩
+  apply old_reals θ₀ spec Property
+  · intro G z _ _ ω N b δ F K i D V U hw old it hd hv gen
+    obtain_dep ⟨S,words⟩ := ZF.fseq_space_exists_l (pairing z) (ZFC.models_zf_l z) hw ω
+    have pos : Nonmeager_d (pairing z) ω N :=
+      ⟨S,N,⟨words,old⟩,fun _ h => h,proper z hw words old⟩
+    exact preserves z θ₀ keep hw pos it hd hv gen
+  rintro G z w k Y hw one cap ⟨A,B,test,good⟩ η
+  exact (nonOne_sat_l (pairing z) z.1 η).mpr
+    ⟨w,k,A,B,hw,one,test,non_one z hw one test cap good⟩
 
 theoremₛ miller_uniformity : Definable.Result.{u} Miller.formula nonOne true :=
   old_space _ Miller.presentation.projections derives_millerNonmeager

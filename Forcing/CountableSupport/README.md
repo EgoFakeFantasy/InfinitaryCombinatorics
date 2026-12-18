@@ -1084,3 +1084,16 @@ j+1 个候选条件，每次新增一个子节点。利用具有无限纤维的�
 得到处处无限分裂的融合树。有限覆盖允许条件重叠。每个坐标按首次覆盖它的阶段分配
 宽度，每个条件贡献一个候选值。最终在对象 ZFC 中证明任意序数长度的可数支撑迭代
 逐阶段具有 Laver 性质，无需 CH。
+
+### Old reals and category / 旧实数与纲
+
+`Narrow.derives_separated` uses the Laver property to prove that every
+real in every row differs everywhere from some ground real. No size
+assumption occurs here. `BaireCategory.old_reals` uses CH and properness
+to count the old functions. It supplies the size bound for both Miller
+uniformity and Laver covering. `BaireCategory.laver_cover` gives cov(ℳ)
+= ℵ₁ in the ω₂ iteration. See `ConcreteLaverFour` for the joint theory.
+
+利用 Laver 性质将新实数投影到地模型字母表，在旧 slalom 每一行外取一个字母，
+得到与该实数处处不同的地模型函数。这一步无需 CH。再用 CH 与 proper 性控制旧实数族
+的大小，分别用于 Miller 模型的非第一纲见证和 Laver 模型的第一纲集覆盖。

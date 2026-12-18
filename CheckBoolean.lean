@@ -532,3 +532,18 @@ example : Consistent perfectFourTheory := silver_four_concrete
 #print axioms InfinitaryCombinatorics.Forcing.Boolean.sacks_four_concrete
 #print axioms InfinitaryCombinatorics.Forcing.Boolean.silver_four_concrete
 end
+
+section
+open Forcing.Boolean YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project
+
+example : Derives ZFC (CountableSupport.Narrow.forced CountableSupport.Laver.formula) :=
+  CountableSupport.Laver.derives_laver_iteration
+example : Derives ZFC (CountableSupport.Narrow.separated CountableSupport.Laver.formula) :=
+  CountableSupport.Narrow.derives_separated _ CountableSupport.Laver.derives_laver_iteration
+example : Derives ZFC buildLaverFour := derives_buildLaverFour
+example : Consistent laverFourTheory := laver_four_concrete
+
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.derives_buildLaverFour
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.laver_four_model
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.laver_four_concrete
+end
