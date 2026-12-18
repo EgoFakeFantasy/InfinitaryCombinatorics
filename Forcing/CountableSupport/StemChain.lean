@@ -57,10 +57,12 @@ theoremₛ antiStem_free : FreeSide.{u} antiStemTest := by
 
 variable {C R : BinarySchema 1} {ω A T b : M.Domain}
 
-theoremₛ compatible (free : FreeSide.{u} C) (hw : M.IsOmega ω)
+/-- Combining side conditions keeps the stem, even when the lower bound
+will itself have to be combined with more conditions in the same piece. -/
+theoremₛ merge_stem (free : FreeSide.{u} C) (hw : M.IsOmega ω)
     (pos : Order_d C R pairs ω A T b) {p q s F G}
     (hp : M.mem p A) (hq : M.mem q A) (ps : KPair_d M p s F) (qs : KPair_d M q s G) :
-    Cmp_d M A T A p q := by
+    ∃ r H, M.mem r A ∧ KPair_d M r s H ∧ Entry_d M r p T ∧ Entry_d M r q T := by
   obtain_dep ⟨_, ⟨_, _, _, _, _, _, _, power, product⟩, mem, _, edge, _⟩ := pos
   obtain_dep ⟨pu, t, X, pt, vf⟩ := (mem _).mp hp
   obtain_dep ⟨qu, u, Y, qu', vg⟩ := (mem _).mp hq
@@ -77,11 +79,18 @@ theoremₛ compatible (free : FreeSide.{u} C) (hw : M.IsOmega ω)
       s, H, rs, (free M Z ω hw s F vf).2 G H vg un⟩
     intro f hf
     exact ((un f).mp hf).elim ((power F).mp hF f) ((power G).mp hG f)
-  refine ⟨r, ⟨hr, fun eq => KP.mem_irrefl_d kp A (eq ▸ hr),
+  refine ⟨r, H, hr, rs,
     (edge r p).mpr ⟨hr, hp, s, H, s, F, rs, ps, fun _ h => h,
-      fun x hx => (un x).mpr (Or.inl hx), fun _ h => Or.inl h⟩⟩,
+      fun x hx => (un x).mpr (Or.inl hx), fun _ h => Or.inl h⟩,
     (edge r q).mpr ⟨hr, hq, s, H, s, G, rs, qs, fun _ h => h,
       fun x hx => (un x).mpr (Or.inr hx), fun _ h => Or.inl h⟩⟩
+
+theoremₛ compatible (free : FreeSide.{u} C) (hw : M.IsOmega ω)
+    (pos : Order_d C R pairs ω A T b) {p q s F G}
+    (hp : M.mem p A) (hq : M.mem q A) (ps : KPair_d M p s F) (qs : KPair_d M q s G) :
+    Cmp_d M A T A p q := by
+  obtain_dep ⟨r, _, hr, _, rp, rq⟩ := merge_stem Z free hw pos hp hq ps qs
+  exact ⟨r, ⟨hr, fun eq => KP.mem_irrefl_d kp A (eq ▸ hr), rp⟩, rq⟩
 
 /-- A countable set of labels and pairwise compatibility inside
 each fibre suffice. The label map itself is an internal function. -/

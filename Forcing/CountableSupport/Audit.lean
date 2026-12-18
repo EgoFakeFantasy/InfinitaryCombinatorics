@@ -100,6 +100,7 @@ import CantorCross
 import CantorLaver
 import CantorSplitting
 import CenteredValue
+import StemNullCover
 import Lean
 
 open InfinitaryCombinatorics.CountableSupport
@@ -1217,6 +1218,17 @@ open InfinitaryCombinatorics.CountableSupport
 #print axioms Centered.derives_noRandom
 #print axioms Centered.predict_limit
 #print axioms Centered.small_cover
+
+#print axioms Stem.merge_stem
+#print axioms Centered.joint_name
+#print axioms Centered.sigma_stems
+#print axioms Centered.derives_initial
+#print axioms Centered.derives_hechler
+#print axioms Centered.derives_ed
+#print axioms Centered.derives_anti
+#print axioms Centered.hechler_cover
+#print axioms Centered.ed_cover
+#print axioms Centered.anti_cover
 
 set_option maxHeartbeats 0 in
 open Lean Elab Command in
