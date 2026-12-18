@@ -55,11 +55,11 @@ theoremₛ envelope (hw : M.IsOmega w) (ff : M.IsSetFunctionFromTo pairs f w w)
 
 /-- A run increasing at every step and respecting the two bounds
 stays within the schedule. Its state at time n is at least n. -/
-theoremₛ invariant (hw : M.IsOmega w) (env : Envelope pairs w f g K)
+theoremₛ state_bounds (hw : M.IsOmega w) (env : Envelope pairs w f g K)
     (run : M.IsSetFunctionFromTo pairs F w w)
     (init : ∀ o, (∀ x, ¬ M.mem x o) → Entry_d M o o F)
     (step : ∀ n m k j, M.SuccessorOf m n → Entry_d M n k F → Entry_d M m j F →
-      M.mem k j ∧ (Entry_d M k j f ∨ ∃ y, Entry_d M k y g ∧ (j = y ∨ M.mem j y))) :
+      M.mem k j ∧ ∀ x y, Entry_d M n x K → Entry_d M m y K → M.mem k x → M.mem j y) :
     ∀ n k, Entry_d M n k F → M.MemberSubset n k ∧ ∀ x, Entry_d M n x K → M.mem k x := by
   obtainₛ B,mem := ⟪n ∈ w | ∀ k, entry_sat_l(n,k,F) →
     n ⊆ k ∧ ∀ x, entry_sat_l(n,x,K) → k ∈ x⟫
@@ -93,13 +93,26 @@ theoremₛ invariant (hw : M.IsOmega w) (env : Envelope pairs w f g K)
       exact (KP.mem_irrefl_d kp k ((prev k nk).1 k gt)).elim
     intro y my
     obtain_dep ⟨x,nx⟩ := (env.fn.2.1 n).mp nw
-    have grow := env.step n m x y nm nx my k ((prev k nk).2 x nx)
-    rcases move with small | ⟨z,kz,eq | lt⟩
-    · exact grow j (.inl small)
-    · exact eq.symm ▸ grow z (.inr kz)
-    exact ((hw.isOrdinal kp).mem (env.fn.output_mem_of_pairMember my)).transitive z
-      (grow z (.inr kz)) j lt
+    exact move x y nx my ((prev k nk).2 x nx)
   exact fun n k nk => ((mem n).mp (all n (run.input_mem_of_pairMember nk))).2 k nk
+
+theoremₛ invariant (hw : M.IsOmega w) (env : Envelope pairs w f g K)
+    (run : M.IsSetFunctionFromTo pairs F w w)
+    (init : ∀ o, (∀ x, ¬ M.mem x o) → Entry_d M o o F)
+    (step : ∀ n m k j, M.SuccessorOf m n → Entry_d M n k F → Entry_d M m j F →
+      M.mem k j ∧ (Entry_d M k j f ∨ ∃ y, Entry_d M k y g ∧ (j = y ∨ M.mem j y))) :
+    ∀ n k, Entry_d M n k F → M.MemberSubset n k ∧ ∀ x, Entry_d M n x K → M.mem k x := by
+  apply state_bounds Z hw env run init
+  intro n m k j nm nk mj
+  obtain ⟨kj,move⟩ := step n m k j nm nk mj
+  refine ⟨kj,?_⟩
+  intro x y nx my kx
+  have grow := env.step n m x y nm nx my k kx
+  rcases move with small | ⟨z,kz,eq | lt⟩
+  · exact grow j (.inl small)
+  · exact eq.symm ▸ grow z (.inr kz)
+  exact ((hw.isOrdinal kp).mem (env.fn.output_mem_of_pairMember my)).transitive z
+    (grow z (.inr kz)) j lt
 
 end BaireCategory
 

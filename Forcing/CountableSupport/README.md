@@ -918,3 +918,31 @@ from a localizing family by reversing the two anti-localization maps.
 取积，得到一个非第一纲集。将其与原支配族再次取积，就得到第一纲理想
 的共尾基。反向使用反局部化归约的两个映射，可以从局部化支配族取得
 所需的命中族。
+
+### Eventual difference and category / 最终不同关系与第一纲理想
+
+The argument follows the two matching steps in
+[Cardona and Mejía, §5](https://arxiv.org/abs/2305.03248).
+Here the dense rows are on Baire space.
+
+* `CategoryProposals` to `CategoryPartial` turn ordinary cofinal
+  matches into matches restricted to any infinite domain. At trial n
+  select a coordinate above n which has not yet been used. The finite
+  offer has more positions than there have been previous trials.
+* `CategoryCrossing` and `CategoryTrials` use a first match to put
+  all moves below the next envelope on an infinite set of trials.
+  A double finite maximum ensures that two successive failures are
+  impossible at a crossing. `CategoryTimed` uses the same recursion
+  as the earlier bounded argument.
+* `CategoryChallenges` to `CategoryEquality` use a second match on
+  this set. For covering, choose a common response twice. For
+  uniformity, take the square of one family and then its image.
+  There is a Tukey reduction in the forward direction. The converse
+  proved here concerns all ordinal bounds on the sizes of witnesses.
+
+参照 Cardona 与 Mejía 第 5 节的两次命中论证，这里直接处理 Baire 空间的
+稠密开集编码。先在任意无限坐标集上编码预测，每步用模型内的依赖选择
+取一个未占用坐标。第一次命中保证能做正确转移的试验有无限多个，
+第二次命中只需发生在这些试验中。覆盖数方向两次选取共同响应，
+非第一纲数方向取同一族的平方再取像。正向是 Tukey 归约，逆向证明
+每个内部序数给出的见证大小上界都能搬运。

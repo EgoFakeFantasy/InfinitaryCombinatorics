@@ -448,3 +448,13 @@ example : Derives ZFC localCof := derives_localCof
 #print axioms InfinitaryCombinatorics.Forcing.Boolean.Iteration.loc_dom_exists_iff
 #print axioms InfinitaryCombinatorics.Forcing.Boolean.derives_localCof
 end
+
+section
+open Forcing.Boolean YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project
+
+example : Derives ZFC categoryEd := derives_categoryEd
+
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.Iteration.difference_iff
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.Iteration.difference_values
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.derives_categoryEd
+end

@@ -151,7 +151,10 @@ for module in SupportBound NamedStep RealTrace Reading CountableSupport CohenChe
     CategoryResponse CategoryAdditivity CategoryCofinality CategoryIdentities CategoryHechler \
     CategoryMoves CategoryEnvelope CategoryPrediction CategoryBranch CategoryMatching \
     CategoryCapture CategoryEstimates \
-    CategoryBudgets CategoryPositive CategoryHitReduction; do
+    CategoryBudgets CategoryPositive CategoryHitReduction \
+    CategoryProposals CategoryFresh CategoryPartial CategoryCrossing CategoryTrials \
+    CategoryTimed CategoryChallenges CategoryDoubleMatch CategoryDoublePositive CategoryDifference \
+    CategoryEquality; do
   lean -o "$out/$module.olean" "$module.lean"
 done
 lean Audit.lean
