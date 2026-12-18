@@ -162,7 +162,10 @@ for module in SupportBound NamedStep RealTrace Reading CountableSupport CohenChe
     SlalomDecode SlalomImage SlalomAbsorption SlalomCompose SlalomPrefix \
     SlalomTable SlalomReading SlalomQuotient SlalomLive SlalomOptions \
     SlalomAbsolute SlalomSelectors SlalomEnvelope SlalomHull SlalomHullBound \
-    SlalomPreparation SlalomLimit SlalomIteration SlalomSentence; do
+    SlalomPreparation SlalomLimit SlalomIteration SlalomSentence \
+    BinaryBudget SacksFront SacksThinning SilverFront SilverThinning \
+    BinaryAnswers BinarySchedule SlalomCandidates SlalomPadding BinaryCandidates \
+    BinaryCrossing BinarySlaloms SlalomSacks SacksProperty; do
   lean -o "$out/$module.olean" "$module.lean"
 done
 lean Audit.lean
