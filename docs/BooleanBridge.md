@@ -800,3 +800,25 @@ object forcing assertion. `miller_four_concrete` retains the earlier Miller theo
 不需要 CH。在 CH 地模型上，旧 Baire 空间给出 non(ℳ) = ℵ₁，再结合再分数与支配数得出上式。
 最终不同关系的两个基数及任意无限正支撑宽度的两个反局部化基数也同时等于 ℵ₁。
 `derives_buildMillerFour` 是对象力迫语句，`miller_four_concrete` 在原有 Miller 理论上给出一致性。
+
+### Sacks and Silver / Sacks 与 Silver
+
+`derives_buildSacksFour` and `derives_buildSilverFour` give ZFC forcing
+sentences for countable-support iterations of length ω₂ over CH. Both
+constructions realize `perfectFourTheory` in a single final structure.
+`sacks_four_concrete` and `silver_four_concrete` prove consistency.
+
+* ℵ₁ = 𝔭 = 𝔥 = 𝔟 = 𝔡 = 𝔰 = 𝔰ω < 𝔠 = ℵ₂.
+* add(ℳ) = cov(ℳ) = non(ℳ) = cof(ℳ) = ℵ₁.
+* Both difference numbers and both anti-localization numbers are ℵ₁
+  for every width with infinite positive support in the latter case.
+* Both localization numbers are ℵ₁ for every divergent width.
+
+`Narrow.old_slaloms` produces the small pointwise cover for one old
+width. `Iteration.trace_all` transfers it along the internal Tukey maps
+for every divergent width in the extension. `Iteration.perfect_four` then
+uses 𝔡 ≤ cof(ℳ) ≤ d(Loc), 𝔟 ≤ non(ℳ) ≤ cof(ℳ), and 𝔰 ≤ 𝔰ω ≤ non(ℳ).
+
+两种迭代都从 CH 出发，长度为 ω₂。每个终模型同时满足上面所有等式。
+先对一个地模型宽度产生逐点局部化族，再转到扩张中任意发散宽度。反局部化的量词
+覆盖所有正支撑无限的宽度。每种迭代都有独立的对象 ZFC 力迫语句与一致性证明。

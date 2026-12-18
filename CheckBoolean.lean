@@ -512,3 +512,23 @@ example : Consistent millerFourTheory := miller_four_concrete
 #print axioms InfinitaryCombinatorics.Forcing.Boolean.miller_four_model
 #print axioms InfinitaryCombinatorics.Forcing.Boolean.miller_four_concrete
 end
+
+section
+open Forcing.Boolean YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project
+
+example : Derives ZFC (CountableSupport.Narrow.sacks CountableSupport.Sacks.formula) :=
+  CountableSupport.Sacks.derives_sacks_iteration
+example : Derives ZFC buildSacksFour := derives_buildSacksFour
+example : Consistent perfectFourTheory := sacks_four_concrete
+example : Derives ZFC (CountableSupport.Narrow.sacks CountableSupport.Silver.formula) :=
+  CountableSupport.Silver.derives_sacks_iteration
+example : Derives ZFC buildSilverFour := derives_buildSilverFour
+example : Consistent perfectFourTheory := silver_four_concrete
+
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.derives_buildSacksFour
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.derives_buildSilverFour
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.sacks_four_model
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.silver_four_model
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.sacks_four_concrete
+#print axioms InfinitaryCombinatorics.Forcing.Boolean.silver_four_concrete
+end

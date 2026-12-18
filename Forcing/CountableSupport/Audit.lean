@@ -78,6 +78,7 @@ import CategoryUniformity
 import SlalomPrefix
 import SlalomSentence
 import SacksProperty
+import OldSlaloms
 import Lean
 
 open InfinitaryCombinatorics.CountableSupport
@@ -947,6 +948,10 @@ open InfinitaryCombinatorics.CountableSupport
 #print axioms Narrow.derives_sacks
 #print axioms Sacks.derives_sacks_iteration
 #print axioms Silver.derives_sacks_iteration
+
+#print axioms Narrow.relation_size
+#print axioms Narrow.successor_width
+#print axioms Narrow.old_slaloms
 
 set_option maxHeartbeats 0 in
 open Lean Elab Command in
