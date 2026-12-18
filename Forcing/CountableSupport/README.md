@@ -2119,3 +2119,10 @@ per system. Existence of this input order is a separate step.
 * `Guardrail.Prediction.derives_systems` 给出与无界 Cohen 序列配合的三组地面预测测试，在同一扩张中读出最终不同、支配、避开零测编码和局部化四个关系的 LCU。`image_tests` 只回拉单个有限槽位，允许整个 slalom 是新的。
 * `positive_count` 对允许重复的内部有限列表作双计数。每个事件的测度都大于 2⁻ᵏ 时，对任意自然数 l > k，若正测度相交子列表的大小都不超过 W，原列表大小就不超过 |𝒫(l) × W|。证明在一个小例外集外作共同开闭近似，同时移除所有零测交集。`measured_good` 在每一位使用相同的有限放大倍数。
 * `derives_familyLaw` 将估计用于对正测度二元交封闭的条件族，证明 ccc 和实际 guardrail 编码的局部化保持，无需完备子代数假设。
+
+### Restricted random forcing / 限制随机力迫
+
+* `Guardrail.Random.derives_law` builds a ccc factor for an internal μ-list of null codes, with μ any infinite cardinal below or equal to the palette bound. Take the positive finite intersections of clopens and complements of tails of the coded geometric series. The order is literal inclusion and the dense size bound is μ.
+* The coded factor forces one Cantor real to avoid **all** listed null tests. `RestrictedRandomPoint` reads its prefix in every condition of the generic. `Guardrail.Random.generic` also applies in the final extension. `RandomCode.code_series` is shared with the original proof that the code defines a null set.
+* `Guardrail.Random.derives_law` 为内部 μ 长的零测编码列表构造 ccc 因子，μ 可为不超过颜色上界的任意无限基数。取开闭集和编码几何级数尾并之补的所有正测度有限交，按实际包含排序，稠密度至多 μ。
+* 编码后的因子强迫存在一个同时避开全表的 Cantor 实数。`RestrictedRandomPoint` 在泛型滤子的每个条件中读取它的任意有限前缀，`Guardrail.Random.generic` 也可直接用于终扩张。`RandomCode.code_series` 与原有的编码零测性证明共用。

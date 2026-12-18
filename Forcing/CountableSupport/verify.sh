@@ -334,7 +334,9 @@ for module in SupportBound NamedStep RealTrace Reading CountableSupport CohenChe
     PredictionNull PredictionRows PredictionWidthImage PredictionLocal PredictionSystems \
     PredictionDiagram PredictionIncidence PredictionCount PredictionOverlap PredictionPartition \
     PredictionMass PredictionSample PredictionMeasured PredictionEstimate PredictionRandom \
-    PredictionPositive PredictionFamily; do
+    PredictionPositive PredictionFamily \
+    RestrictedRandomTail RestrictedRandomBase RestrictedRandomClosure RestrictedRandomOrder RestrictedRandomDense \
+    RestrictedRandomRead RestrictedRandomPoint RestrictedRandomOffer RestrictedRandomGeneric RestrictedRandomLaw; do
   lean -o "$out/$module.olean" "$module.lean"
 done
 lean Audit.lean

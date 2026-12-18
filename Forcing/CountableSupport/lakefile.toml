@@ -283,7 +283,9 @@ roots = ["SupportBound", "NamedStep", "RealTrace", "Reading", "CountableSupport"
   "PredictionNull", "PredictionRows", "PredictionWidthImage", "PredictionLocal", "PredictionSystems",
   "PredictionDiagram", "PredictionIncidence", "PredictionCount", "PredictionOverlap", "PredictionPartition",
   "PredictionMass", "PredictionSample", "PredictionMeasured", "PredictionEstimate", "PredictionRandom",
-  "PredictionPositive", "PredictionFamily"]
+  "PredictionPositive", "PredictionFamily",
+  "RestrictedRandomTail", "RestrictedRandomBase", "RestrictedRandomClosure", "RestrictedRandomOrder", "RestrictedRandomDense",
+  "RestrictedRandomRead", "RestrictedRandomPoint", "RestrictedRandomOffer", "RestrictedRandomGeneric", "RestrictedRandomLaw"]
 
 [[require]]
 name = "YesMetaZFC"

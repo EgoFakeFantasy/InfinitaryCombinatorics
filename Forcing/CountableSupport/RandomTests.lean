@@ -62,9 +62,12 @@ theoremₛ code_null (hw : M.IsOmega w) (py : pow P w) (alpha : Alphabet_d pairs
   obtain_dep ⟨i,hi,ik,ij,v,iv,hit⟩ := (rel j g).mp (pick j g jg) x hx k hk
   exact ⟨i,hi,ik,ij,v,(read i v).mpr ⟨hi,j,g,ij,jg,iv⟩,hit⟩
 
-theoremₛ null_of_code (hw : M.IsOmega w) (py : pow P w) (alpha : Alphabet_d pairs w E)
-    (sub : M.MemberSubset X P) (fn : M.IsSetFunctionFromTo pairs f w w)
-    (all : ∀ x, M.mem x X → Recurs_d pairs w E J f x) : Null_d pairs w P X := by
+/-- The geometric series behind one code, before taking the limsup.
+Restricted random forcing also uses its individual open tails. -/
+theoremₛ code_series (hw : M.IsOmega w) (py : pow P w) (alpha : Alphabet_d pairs w E)
+    (fn : M.IsSetFunctionFromTo pairs f w w) :
+    ∃ F, Series pairs w P F ∧ ∀ i U, ent i U F ↔
+      M.mem i w ∧ ∃ v, ent i v f ∧ Letter_d pairs P E i v U := by
   obtainₛ Q,pq := ⟪𝒫(P)⟫
   obtainₛ F,ff,read := ⟪i ∈ w ↦ U ∈ Q | ∃ v, entry_sat_l(i,v,f) ∧
     letter_sat_l(P,E,i,v,U)⟫ using pairs
@@ -89,6 +92,12 @@ theoremₛ null_of_code (hw : M.IsOmega w) (py : pow P w) (alpha : Alphabet_d pa
     intro i U hi iu
     obtain_dep ⟨j,s,_⟩ := hw.1.2 i hi
     exact open_of_clopen (paid i U j s iu).1
+  exact ⟨F,series,read⟩
+
+theoremₛ null_of_code (hw : M.IsOmega w) (py : pow P w) (alpha : Alphabet_d pairs w E)
+    (sub : M.MemberSubset X P) (fn : M.IsSetFunctionFromTo pairs f w w)
+    (all : ∀ x, M.mem x X → Recurs_d pairs w E J f x) : Null_d pairs w P X := by
+  obtain_dep ⟨F,series,read⟩ := code_series Z hw py alpha fn
   apply limsup_null Z hw py series sub
   intro x hx k hk
   obtain_dep ⟨i,hi,ik,_,v,iv,hit⟩ := all x hx k hk k hk
