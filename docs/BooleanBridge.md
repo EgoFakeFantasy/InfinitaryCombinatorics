@@ -964,3 +964,28 @@ CH 下构造的旧 P 点基在扩张中仍决定所有新实数，也为新的�
 | --- | --- | --- | --- |
 | Sacks | 𝔞 = 𝔯 = 𝔲 = ℵ₁ < 𝔠 = ℵ₂ | `derives_buildSacksTight` | `sacks_tight_concrete` |
 | Silver | 𝔞 = ℵ₁ < 𝔯 = 𝔲 = 𝔦 = 𝔠 = ℵ₂ | `derives_buildSilverTight` | `silver_tight_concrete` |
+
+### Classical Cichoń diagram in object ZFC / 对象 ZFC 中的经典 Cichoń 图
+
+`derives_cichonDiagram : Derives ZFC cichonDiagram` exhibits both ideal spectra,
+𝔟, 𝔡 and 𝔠 at the same internal ω. The null ideal uses fair-coin measure on
+𝒫(ω), the meager ideal uses Baire space. Write A, V, U, L for add, cov, non,
+cof respectively, with a subscript for the ideal.
+
+* ℵ₁ ≤ A𝒩 ≤ Aℳ = min(𝔟,Vℳ), Lℳ = max(𝔡,Uℳ) ≤ L𝒩 ≤ 𝔠.
+* A𝒩 ≤ V𝒩 ≤ Uℳ, Vℳ ≤ U𝒩 ≤ L𝒩, A𝒩 ≤ U𝒩 and V𝒩 ≤ L𝒩.
+* 𝔟 ≤ Uℳ, Vℳ ≤ 𝔡 and 𝔟 ≤ 𝔡.
+
+`derives_nullLocalization` identifies add(𝒩) and cof(𝒩) with the localization
+bounding and dominating numbers at **every** width tending to infinity.
+`Iteration.null_reductions` constructs both morphisms, composing the uniform
+schedule in `CantorReduction` with the existing change of width. See the
+[internal proofs](../Forcing/CountableSupport/README.md) and Cardona–Mejía,
+[Localization and anti-localization cardinals](https://arxiv.org/abs/2305.03248), §4.
+
+`derives_cichonDiagram` 在同一个内部 ω 上同时给出两个理想的四个不变量、
+𝔟、𝔡、𝔠、上列不等式和最小值、最大值两个等式。零测集取 𝒫(ω) 上的公平硬币测度，
+第一纲集取 Baire 空间。A、V、U、L 依次代表可加数、覆盖数、一致数与共尾数。
+`derives_nullLocalization` 对每个趋于无穷的宽度识别 add(𝒩) 和 cof(𝒩)。
+`Iteration.null_reductions` 用已有的变宽度归约与 `CantorReduction` 的统一宽度复合，
+两个方向的映射都属于当前模型。

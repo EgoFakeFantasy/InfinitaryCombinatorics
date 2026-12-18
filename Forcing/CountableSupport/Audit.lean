@@ -96,6 +96,7 @@ import SacksReaping
 import BinaryPreservation
 import CantorIdeal
 import CantorCharacterization
+import CantorCross
 import Lean
 
 open InfinitaryCombinatorics.CountableSupport
@@ -1189,6 +1190,19 @@ open InfinitaryCombinatorics.CountableSupport
 #print axioms CantorMass.countable_book
 #print axioms CantorMass.to_local
 #print axioms CantorMass.derives_clopenTests
+
+#print axioms InternalRelation.Reduces.trans
+#print axioms CantorMass.missed_columns
+#print axioms CantorMass.exceptions
+#print axioms CantorMass.trap
+#print axioms CantorMass.nested_point
+#print axioms CantorMass.captures
+#print axioms CantorMass.from_local
+#print axioms CantorMass.union_iff
+#print axioms CantorMass.positive_iff
+#print axioms CantorMass.inequalities
+#print axioms CantorMass.middle
+#print axioms CantorMass.cross
 
 set_option maxHeartbeats 0 in
 open Lean Elab Command in

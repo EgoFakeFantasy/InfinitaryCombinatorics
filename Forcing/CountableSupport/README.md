@@ -1400,3 +1400,12 @@ requests. The proof of the lower bound only needs this property.
 * `CantorMass.derives_clopenTests` gives a countable clopen algebra and tests of cost at most 2⁻ᶠ⁽ⁱ⁾ for every f ∈ ω^ω. For f(i) > i the sets covered infinitely often are null. `CantorMass.to_local` uses two internal maps to reduce (𝒩, ⊆) to localization for any width. At each row it counts only the clopens meeting the row budget. Compare Cardona–Mejía, [Localization and anti-localization cardinals](https://arxiv.org/abs/2305.03248), §4.
 * `CantorPacking` 至 `CantorCharacterization` 在对象 ZFC 中证明开闭集刻画。两两不交且测度超过给定下界的开闭集只能有有限多个。取极大族后截去足够深的一层，把余下的开集与新的小开覆盖一起计入下一行。若一点在某个尾段都未命中，它的整个柱状邻域就会一直保留到被截去的那一行，矛盾。
 * `CantorMass.derives_clopenTests` 给出可数开闭代数。对任意 f ∈ ω^ω，零测集有逐项测度至多 2⁻ᶠ⁽ⁱ⁾ 的开闭集上极限覆盖。若 f(i) > i，逆向也成立。`CantorMass.to_local` 用模型里的两个映射把 (𝒩, ⊆) 归约到任意宽度的局部化系统，每行只合并满足预算的开闭集。
+
+### From localization back to null sets / 从局部化回到零测集
+
+* `CantorColumns` assigns disjoint blocks of k bits to the possible answers at a row. Clearing one block sends each word avoiding every cell to a word in just that cell. `CantorExclusive` reconstructs the word from the output and k bits. `CantorExceptions` uses the disjoint images to bound the exceptional answers by 4ᵏ per clopen whose residual measure exceeds the row threshold.
+* `CantorSchedules` takes k = i + 1 and reserves k · 4ᵏ slots for the first k clopen codes. `CantorEscape` uses internal indexed choice and compactness on a closed positive complement. A real escaping the slalom selects a limsup meeting that complement. Together these give `CantorMass.from_local`. `InternalComposition` composes maps even when the ambient domains differ.
+* `CantorNumbers` through `CantorCross` define the four minima, compare incidence with inclusion and use prefix coding for the cross inequalities. The root consumer `Forcing.Boolean.CichonDiagram` combines the two reductions with the existing change-of-width theorem.
+* `CantorColumns` 在每行给每个可能答案分配互不相交的 k 个比特。把一组比特清零可将避开所有柱状集的字送到只落入该柱状集的字。`CantorExclusive` 用输出和 k 个比特还原原字。`CantorExceptions` 由像两两不交得到计数上界，对余下测度超过阈值的每个开闭集，例外答案最多 4ᵏ 个。
+* `CantorSchedules` 取 k = i + 1，给前 k 个开闭集编码留出 k · 4ᵏ 个位置。`CantorEscape` 在正测闭集上用内部依赖选择和紧致性，证明逃出 slalom 的实数选出的上极限与该闭集相交，从而得到 `CantorMass.from_local`。`InternalComposition` 处理环境定义域不一致的映射复合。
+* `CantorNumbers` 至 `CantorCross` 定义四个最小基数，比较隶属关系和包含关系，用前缀编码证明交叉不等式。根工程的 `Forcing.Boolean.CichonDiagram` 将两个归约与已有变宽度定理结合。
