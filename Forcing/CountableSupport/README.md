@@ -1754,3 +1754,48 @@ also treats the empty stage. Only the application in
 `RandomCone` 在判定表进入子模型后取点，`RandomIterationLaw`
 单独处理空阶段。仅在 `RandomUniformity` 的应用里用地模型 CH，
 得到 non(𝒩) = ℵ₁。
+
+### Finite-support matrices / 有限支撑矩阵迭代
+
+* `MatrixSuborder` → `MatrixLimit`. A vertical inclusion preserves and reflects
+  the order and compatibility and supplies reductions. Horizontal splicing
+  transports reductions. Limit columns use finite domains in the ground model.
+* `MatrixFilters` → `MatrixCoherence`. The upper prefix tests the lower
+  iterand's dense sets by lower names. A generic for the larger two-step
+  poset restricts to the smaller one by decomposition, pullback and
+  recomposition. `Matrix.derives_coherence` uses this criterion only when
+  the preceding column is complete. The presentation shares the omitted
+  top name and requires inclusion of the pools of names. The lower row
+  may also stay fixed. See [Mejía, §2](https://arxiv.org/abs/1803.05102).
+* `MatrixShared` → `MatrixGrid`. For a shared name, pool inclusion and the
+  relative test are theorems. `derives_grids` builds a set of actual histories
+  indexed by an arbitrary family of schedules ordered by inclusion.
+  Each entry lists a coordinate and names of the carrier, order and top.
+  The recursion is total on unrelated histories. `Loaded_d` says exactly
+  that no requested coordinate before the last column was skipped.
+* `MatrixChain` → `MatrixProducts`. `derives_sources` proves execution
+  and ccc on the entire grid if each requested triple is forced to be a
+  σ-linked iterand with top at a source row below it. `derives_ground`
+  handles all subsets of a checked schedule. `derives_cohen` constructs
+  the grid from an ordinal alone with the checked Add(ω,ω) at each
+  selected coordinate, including a row for every subset of that ordinal.
+  These conclusions concern the actual iterations, with no choice of
+  a generic extension in the statements.
+
+* `MatrixSuborder` 至 `MatrixLimit` 处理纵向完备子序与横向拼接。
+  归约能随列向前传递，极限步用模型内部的有限支撑。
+* `MatrixFilters` 至 `MatrixCoherence` 用小行名称测试小行扩张里的
+  稠密集。将两步泛型分解、回拉、重组并对照实际行编码。
+  `Matrix.derives_coherence` 只在前一列已经完备嵌入时使用后继条件。
+  编码共用省去的顶名称，并要求名称库包含，允许小行在该坐标不动。
+  对照 [Mejía 第 2 节](https://arxiv.org/abs/1803.05102)。
+* `MatrixShared` 至 `MatrixGrid` 证明共用名称时自动得到名称库包含
+  和相对稠密性。`derives_grids` 按名称表的包含序同时构造所有行。
+  每项给出坐标、底集名称、序名称与顶名称。递归也在无关历史上有定义。
+  `Loaded_d` 保证终列之前指定的坐标都已执行。
+* `MatrixChain` 至 `MatrixProducts` 从来源行的 σ-linked 证明推出
+  整张矩阵的执行和逐列 ccc，见 `derives_sources`。
+  `derives_ground` 处理地模型名称表的所有子表。
+  `derives_cohen` 只需输入序数，就在每个选中的坐标使用
+  Add(ω,ω) 的标准名称，给该序数的每个子集构造一行。
+  这些是对象 ZFC 中的迭代构造定理。

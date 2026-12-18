@@ -14,6 +14,8 @@ if [[ ! -f "$lib/YesMetaZFC/Model/Forcing/Iteration/Proper/Extension.olean" ||
       ! -f "$lib/YesMetaZFC/SetTheory/Card/Cofinality/RangeBound.olean" ||
       ! -f "$lib/YesMetaZFC/SetTheory/Card/Cofinality/Countable.olean" ||
       ! -f "$lib/YesMetaZFC/Model/Forcing/Boolean/Trivial.olean" ||
+      ! -f "$lib/YesMetaZFC/Model/Forcing/Boolean/QuotientProjection.olean" ||
+      ! -f "$lib/YesMetaZFC/Model/Forcing/TwoStep/Generic/Composition.olean" ||
       ! -f "$lib/YesMetaZFC/Model/SetTheory/ProjectBounded.olean" ||
       ! -f "$lib/YesMetaZFC/SetTheory/Ord/FirstCrossing.olean" ||
       ! -f "$lib/YesMetaZFC/Model/Forcing/TwoStep/Generic/Recovery.olean" ||
@@ -248,7 +250,13 @@ for module in SupportBound NamedStep RealTrace Reading CountableSupport CohenChe
     RandomSuffix RandomFactor RandomChartTable RandomSent RandomMirrors \
     RandomFactorReply RandomFactorLaw RandomToolName RandomToolSelector RandomReplyName \
     RandomForceReply RandomReplyRead RandomReplyTransfer RandomAdjacent RandomStageSeed \
-    RandomStart RandomCone RandomIterationLaw RandomUniformity; do
+    RandomStart RandomCone RandomIterationLaw RandomUniformity \
+    MatrixSuborder MatrixRows MatrixLimit MatrixFilters MatrixRelative \
+    MatrixFactorTest MatrixFactorRead MatrixFactorOrder MatrixSuccessor MatrixRecode \
+    MatrixSyntax MatrixCoherence MatrixShared MatrixIterand MatrixLift \
+    MatrixPlan MatrixRule MatrixRun MatrixGrid MatrixChain \
+    MatrixLinked MatrixColor MatrixSources MatrixChecked MatrixConstant \
+    MatrixProducts; do
   lean -o "$out/$module.olean" "$module.lean"
 done
 lean Audit.lean

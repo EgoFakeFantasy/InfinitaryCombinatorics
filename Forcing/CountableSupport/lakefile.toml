@@ -200,7 +200,13 @@ roots = ["SupportBound", "NamedStep", "RealTrace", "Reading", "CountableSupport"
   "RandomSuffix", "RandomFactor", "RandomChartTable", "RandomSent", "RandomMirrors",
   "RandomFactorReply", "RandomFactorLaw", "RandomToolName", "RandomToolSelector", "RandomReplyName",
   "RandomForceReply", "RandomReplyRead", "RandomReplyTransfer", "RandomAdjacent", "RandomStageSeed",
-  "RandomStart", "RandomCone", "RandomIterationLaw", "RandomUniformity"]
+  "RandomStart", "RandomCone", "RandomIterationLaw", "RandomUniformity",
+  "MatrixSuborder", "MatrixRows", "MatrixLimit", "MatrixFilters", "MatrixRelative",
+  "MatrixFactorTest", "MatrixFactorRead", "MatrixFactorOrder", "MatrixSuccessor", "MatrixRecode",
+  "MatrixSyntax", "MatrixCoherence", "MatrixShared", "MatrixIterand", "MatrixLift",
+  "MatrixPlan", "MatrixRule", "MatrixRun", "MatrixGrid", "MatrixChain",
+  "MatrixLinked", "MatrixColor", "MatrixSources", "MatrixChecked", "MatrixConstant",
+  "MatrixProducts"]
 
 [[require]]
 name = "YesMetaZFC"

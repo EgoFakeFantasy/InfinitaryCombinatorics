@@ -111,6 +111,7 @@ import RandomInduction
 import RandomFusion
 import RandomStageSeed
 import RandomUniformity
+import MatrixProducts
 import Lean
 
 open InfinitaryCombinatorics.CountableSupport
@@ -1295,6 +1296,22 @@ open InfinitaryCombinatorics.CountableSupport
 #print axioms RandomIteration.preserves_positive
 #print axioms RandomIteration.miller_small
 #print axioms RandomIteration.laver_small
+
+#print axioms Matrix.complete_iff
+#print axioms Matrix.model
+#print axioms Matrix.limit
+#print axioms Matrix.Relative.generic
+#print axioms Matrix.Square.complete
+#print axioms Matrix.Square.next
+#print axioms Matrix.derives_coherence
+#print axioms Matrix.derives_lift
+#print axioms Matrix.rule
+#print axioms Matrix.derives_grids
+#print axioms Matrix.derives_chain
+#print axioms Matrix.derives_sources
+#print axioms Matrix.derives_ground
+#print axioms Matrix.derives_products
+#print axioms Matrix.derives_cohen
 
 set_option maxHeartbeats 0 in
 open Lean Elab Command in
