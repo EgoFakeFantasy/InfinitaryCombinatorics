@@ -1466,3 +1466,29 @@ the indicated support and properness assumptions on the last row.
 在不可数共尾的极限，`Centered.predict_limit` 对真前缀要求 σ-中心化，
 另对末行使用支撑与 proper 性条件。`Centered.small_cover` 将此应用于
 满足 CH 的地模型上长度为 ω₂ 的迭代。
+
+### Centered prefixes of stem iterations / 带茎条件迭代的中心化前缀
+
+`Centered.derives_initial` applies to finite support iterations of
+`Stem.formula` with `Stem.FreeSide`. Every prefix indexed by an ordinal
+of cardinality at most the ground continuum has a dense union of
+countably many centered pieces. Read `StemDecision` for the predicate
+on rows, `StemJointName` for the maximum principle preserving the stem,
+`StemInduction` for density and directedness, and `FinitePatterns`
+and `StemCentered` for the countable coloring. All finite sets of
+coordinates and intersections are computed in the model.
+
+`Centered.hechler_cover`, `ed_cover` and `anti_cover` give cov(𝒩) = ℵ₁
+after ω₂ steps over CH. Only the proper prefixes use the size bound.
+The reserve constraint of localization forcing does not have the
+free side condition used here.
+
+`Centered.derives_initial` 适用于满足 `Stem.FreeSide` 的带茎力迫有限支撑迭代。
+若前缀长度的基数至多为地模型连续统，该前缀就有可数多个中心族的稠密并。
+`StemDecision` 定义行标记，`StemJointName` 用最大值原理保持茎，
+`StemInduction` 证明稠密性和向下有向性，`FinitePatterns` 和
+`StemCentered` 完成可数着色。坐标集和有限交都按模型内部的有限性处理。
+
+`Centered.hechler_cover`、`ed_cover`、`anti_cover` 给出 CH 地模型上
+迭代 ω₂ 步后的 cov(𝒩) = ℵ₁。长度限制只用于真前缀。
+局部化力迫的预留条件不满足这里的自由合并要求。
