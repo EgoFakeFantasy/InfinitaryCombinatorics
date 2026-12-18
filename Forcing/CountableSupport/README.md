@@ -2126,3 +2126,10 @@ per system. Existence of this input order is a separate step.
 * The coded factor forces one Cantor real to avoid **all** listed null tests. `RestrictedRandomPoint` reads its prefix in every condition of the generic. `Guardrail.Random.generic` also applies in the final extension. `RandomCode.code_series` is shared with the original proof that the code defines a null set.
 * `Guardrail.Random.derives_law` 为内部 μ 长的零测编码列表构造 ccc 因子，μ 可为不超过颜色上界的任意无限基数。取开闭集和编码几何级数尾并之补的所有正测度有限交，按实际包含排序，稠密度至多 μ。
 * 编码后的因子强迫存在一个同时避开全表的 Cantor 实数。`RestrictedRandomPoint` 在泛型滤子的每个条件中读取它的任意有限前缀，`Guardrail.Random.generic` 也可直接用于终扩张。`RandomCode.code_series` 与原有的编码零测性证明共用。
+
+### Restricted stem factors / 限制茎力迫
+
+* `Guardrail.Restricted.derives_law` works for any internal μ-list of Baire reals, with μ infinite and at most the palette bound. It constructs both requests. Their coded orders have dense size at most μ. Hechler is σ-centered and adds a common eventual upper bound. Localization adds a single slalom of width at most i at coordinate i, eventually capturing each listed real.
+* `RestrictedTrim` intersects the promises with the actual range, preserving the stem and all comparisons with weaker restricted conditions. This transfers ccc and the dense demands from the full factors. `hechler_generic` and `loc_generic` read the same filter inside further extensions. The directedness and slot lemmas in `LocalizationGeneric` serve both the full and restricted orders.
+* `Guardrail.Restricted.derives_law` 处理任意内部 μ 长的 Baire 实数列表，其中 μ 为不超过颜色上界的无限基数。两种编码偏序都有大小至多 μ 的稠密集。Hechler 是 σ-centered 并添加共同的最终上界。Localization 添加一个逐位宽度至多为 i 的 slalom，最终捕获列表中每个实数。
+* `RestrictedTrim` 把承诺集与实际值域取交，保留茎以及对较弱限制条件的所有延伸关系，由此从原力迫继承 ccc 和稠密要求。`hechler_generic` 与 `loc_generic` 可在后续扩张中读取原滤子。限制与完整偏序共用 `LocalizationGeneric` 的有向性和槽位引理。

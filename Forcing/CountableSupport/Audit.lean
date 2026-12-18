@@ -129,6 +129,7 @@ import EscapeLaw
 import PredictionGood
 import PredictionFamily
 import RestrictedRandomLaw
+import RestrictedLaw
 import Lean
 
 open InfinitaryCombinatorics.CountableSupport
@@ -1437,6 +1438,13 @@ open InfinitaryCombinatorics.CountableSupport
 #print axioms Guardrail.Random.construct
 #print axioms Guardrail.Random.generic
 #print axioms Guardrail.Random.derives_law
+
+#print axioms Stem.natural_dense
+#print axioms Localization.slalom_of_cells
+#print axioms Guardrail.Restricted.trim
+#print axioms Guardrail.Restricted.hechler_generic
+#print axioms Guardrail.Restricted.loc_generic
+#print axioms Guardrail.Restricted.derives_law
 
 set_option maxHeartbeats 0 in
 open Lean Elab Command in
