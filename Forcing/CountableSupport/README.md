@@ -2075,3 +2075,10 @@ per system. Existence of this input order is a separate step.
 * `Guardrail.derives_iteration` uses those local tests and finitely supported root assignments to obtain a dense set of exact rows with sequence limits, Fréchet–Knaster for each uncountable regular κ above the number of colors. Use `derives_preservation` for ground eventual-domination witnesses. Choosing the orders and verifying the tests for each factor remain separate obligations. Compare [Goldstern–Kellner–Shelah](https://arxiv.org/abs/1708.03691).
 * `derives_truth` 把有限同时命中与强迫存在满足全部已激活要求的自由超滤子联系起来。`correct` 把单坐标检验传回地模型。`derives_maintenance` 在后继和极限阶段保留同一个试验下标。
 * `derives_iteration` 从局部检验和有限支撑根赋值得到一个同时见证序列极限与 Fréchet–Knaster 性质的稠密集，适用于大于颜色数的所有不可数正则 κ。地模型的最终支配见证由 `derives_preservation` 保持。具体因子的序关系选择和局部检验仍须分别证明。
+
+### Adaptive finite-support schedules / 自适应有限支撑迭代
+
+* `Matrix.adaptive` applies YesMetaZFC's transfinite dependent choice to the actual plan of names. `initial_run` shows that later choices leave the original prefix tables literally unchanged. `Schedule.executes` proves execution and ccc at every column.
+* `Guardrail.derives_adaptive ψ` fixes the ground labels and builds an iteration for every rule on previous plans satisfying `Continue_d`. `derives_choice φ` supplies the successor from a forced `Offers_d` for an arbitrary name parameter. It chooses one order meeting φ and all guardrails simultaneously. Ground monochromatic sequences are transferred individually. The labels must be supplied and each factor must verify its local hypotheses.
+* `Matrix.adaptive` 用 YesMetaZFC 的超限依赖选择递归选出力迫名称。`initial_run` 证明后续选择不改变原有前缀表，`Schedule.executes` 证明所有选择都被执行且每列都满足 ccc。
+* `Guardrail.derives_adaptive ψ` 允许下一步依赖整个前缀，要求对已满足规范的前缀证明 `Continue_d`。`derives_choice φ` 从强迫成立的局部 `Offers_d` 一次选出同时满足 φ 和全部 guardrail 的序关系。参数可以是前缀上的任意名称。只逐条搬运选好的旧同色序列。具体标签构造与各因子的局部检验另证。

@@ -307,7 +307,13 @@ for module in SupportBound NamedStep RealTrace Reading CountableSupport CohenChe
     GuardrailFair GuardrailSuccessor GuardrailBounded GuardrailCarry GuardrailLimit \
     GuardrailInduction GuardrailExact GuardrailDisplay GuardrailStart GuardrailPrepared \
     GuardrailPool GuardrailTint GuardrailLists GuardrailTrial GuardrailExtract \
-    GuardrailAssembly GuardrailConclusion; do
+    GuardrailAssembly GuardrailConclusion \
+    GuardrailLine GuardrailDichotomy GuardrailResponses GuardrailGrading GuardrailImage \
+    GuardrailSettling GuardrailAmalgam MatrixInitial MatrixTerminal MatrixDecisions \
+    MatrixSchedule MatrixAdaptive GuardrailBooks GuardrailSchedule GuardrailHistory \
+    GuardrailLedger GuardrailBank GuardrailRespects GuardrailInstall GuardrailDemand \
+    GuardrailMaximum GuardrailChoice GuardrailRecord GuardrailContinuation GuardrailAdaptive \
+    GuardrailOffer GuardrailRealization GuardrailChoiceLaw; do
   lean -o "$out/$module.olean" "$module.lean"
 done
 lean Audit.lean
