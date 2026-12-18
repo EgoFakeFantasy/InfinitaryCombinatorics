@@ -322,7 +322,9 @@ for module in SupportBound NamedStep RealTrace Reading CountableSupport CohenChe
     EDStage EDStageLaw \
     SmallLabels SmallPullback SmallChain SmallHandles SmallGeneric \
     SmallCentered SmallOffer SmallReading SmallAbsolute SmallSchema \
-    SmallStage SmallChecked SmallLetters SmallCohen; do
+    SmallStage SmallChecked SmallLetters SmallCohen \
+    EscapeAxis EscapeEdit EscapeDigit EscapeIndices EscapeDrift \
+    EscapeObstacle EscapeRead EscapeGain EscapeBlock EscapeLaw; do
   lean -o "$out/$module.olean" "$module.lean"
 done
 lean Audit.lean

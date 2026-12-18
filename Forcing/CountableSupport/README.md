@@ -2096,3 +2096,10 @@ per system. Existence of this input order is a separate step.
 * `derives_stage` chooses the name in the prefix extension for any definable candidate. `derives_cohen` fixes one ground coding of Add(ω,ω), one countable dense set and a book of freely decidable letters. Its checked name works with every eligible ledger.
 * `Guardrail.Small.derives_law` 将任意满足大小限制的 ccc 偏序通过逐色常值的满射拉回预定的标签集，保留最大元、相容性和小稠密集。像滤子是原偏序的泛型滤子（`image_generic`）。稠密 σ-中心分解也可以搬运。
 * `derives_stage` 对可定义的候选偏序在前缀扩张中选取名称。`derives_cohen` 在地模型中固定一套 Add(ω,ω) 编码、可数稠密集与可自由决定的字母表，对所有满足条件的账本使用同一个检查名称。
+
+### Cohen coordinates in a mixed iteration / 混合迭代中的 Cohen 坐标
+
+* `Guardrail.Escape.derives_block` proves in ZFC that a checked initial block of κ copies of a poset with a free letter book supplies an LCU sequence for eventual domination in **each** later column. Here κ is regular uncountable and exceeds the palette size. The whole iteration must satisfy the finite support and guardrail requirements in `blockLaw`. The sequence consists of readings of the actual coordinate generics.
+* `EscapeDigit` changes one entry while keeping every later entry literally fixed. `EscapeDrift` thins before changing digits, so no root colour needs to change. `EscapeObstacle` obtains one cutoff per name by taking a bound over its countably many input digits.
+* `Guardrail.Escape.derives_block` 在对象 ZFC 中证明，若前 κ 步使用同一个带自由字母表的检查偏序，且整个有限支撑迭代满足 `blockLaw` 的 guardrail 条件，则在每个后续阶段，实际坐标泛型读出的实数序列对于最终支配构成 LCU 见证。这里 κ 为大于颜色数的正则不可数基数。
+* `EscapeDigit` 改写一项时原样保留全部后续条目。`EscapeDrift` 先取公共根再改数字，保持根上颜色。`EscapeObstacle` 对可数多个输入位的界取共同上界，为每个名称得到一个截点。

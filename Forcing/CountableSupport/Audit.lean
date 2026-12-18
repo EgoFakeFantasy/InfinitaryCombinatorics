@@ -125,6 +125,7 @@ import GuardrailConclusion
 import GuardrailChoiceLaw
 import EDStageLaw
 import SmallCohen
+import EscapeLaw
 import Lean
 
 open InfinitaryCombinatorics.CountableSupport
@@ -1414,6 +1415,10 @@ open InfinitaryCombinatorics.CountableSupport
 #print axioms Guardrail.Small.derives_cohen
 #print axioms Guardrail.Small.image_generic
 #print axioms Guardrail.Small.read_stage
+
+#print axioms Guardrail.Escape.derives_block
+#print axioms Guardrail.Escape.block
+#print axioms Guardrail.Escape.edit_cluster
 
 set_option maxHeartbeats 0 in
 open Lean Elab Command in
