@@ -143,7 +143,10 @@ roots = ["SupportBound", "NamedStep", "RealTrace", "Reading", "CountableSupport"
   "TraceRestriction", "TraceStages", "TraceReports", "TraceApproximation", "TraceContinuity",
   "TraceAnswers", "TraceBatch", "TraceClosed", "TraceReflection",
   "DenseCone", "DensePull", "DenseDiagonal", "MathiasDenseTrace", "MathiasDenseReal",
-  "MathiasDistributivity", "MathiasDenseValue"]
+  "MathiasDistributivity", "MathiasDenseValue",
+  "Groupwise", "GroupwiseRoom", "GroupwisePackets", "GroupwisePairs", "GroupwiseGaps",
+  "GroupwiseCofinality", "GroupwiseUnion", "GroupwisePull", "GroupwiseMeet", "GroupwiseRegular",
+  "GroupwiseLaws"]
 
 [[require]]
 name = "YesMetaZFC"

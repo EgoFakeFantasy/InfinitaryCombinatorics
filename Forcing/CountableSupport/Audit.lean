@@ -89,6 +89,7 @@ import LaverSplitIteration
 import LaverSmall
 import TraceReflection
 import MathiasDenseValue
+import GroupwiseLaws
 import Lean
 
 open InfinitaryCombinatorics.CountableSupport
@@ -1089,6 +1090,21 @@ open InfinitaryCombinatorics.CountableSupport
 #print axioms Mathias.h_of_diagonal
 #print axioms Mathias.high_h
 #print axioms Mathias.derives_distributivity
+
+#print axioms Characteristics.Groupwise.dense_open
+#print axioms Characteristics.Groupwise.interval
+#print axioms Characteristics.Groupwise.pull_blocks
+#print axioms Characteristics.Groupwise.pair_escape
+#print axioms Characteristics.Groupwise.alternatives
+#print axioms Characteristics.Groupwise.thick_gaps
+#print axioms Characteristics.Groupwise.cofinal_witness
+#print axioms Characteristics.Groupwise.simultaneous
+#print axioms Characteristics.Groupwise.intersection
+#print axioms Characteristics.Groupwise.g_regular
+#print axioms Characteristics.Groupwise.g_le_cf_d
+#print axioms Characteristics.Groupwise.g_le_d
+#print axioms Characteristics.Groupwise.g_le_continuum
+#print axioms Characteristics.Groupwise.derives_laws
 
 set_option maxHeartbeats 0 in
 open Lean Elab Command in
