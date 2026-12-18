@@ -52,6 +52,64 @@ structure Run (I : kpair_convention_l.Interpretation M) (ω B A T J N H p : M.Do
   chain : ∀ i j n q m r, M.mem i j → Frame_d M H i n q → Frame_d M H j m r →
     M.mem n m ∧ Keeps_d I n q r
 
+/-- Convert any internal sequence of admissible frames and local
+successor steps into a run, including coherence between arbitrary rows.
+The frame space may encode more constraints than just a height and tree. -/
+theoremₛ run_of_steps (hw : M.IsOmega ω) (pos : ord)
+    (fn : M.IsSetFunctionFromTo pairs H ω X)
+    (valid : ∀ L, M.mem L X → ∃ n u, M.mem n ω ∧ M.mem u A ∧ M.mem u N ∧ KPair_d M L n u)
+    (start : ∀ o, (∀ x, ¬ M.mem x o) → Frame_d M H o o p)
+    (steps : ∀ i j L K, M.SuccessorOf j i → Entry_d M i L H → Entry_d M j K H →
+      Step_d pairs ω B A T J i L K) : Run pairs ω B A T J N H p := by
+  have decode {L n u} (hl : M.mem L X) (e : KPair_d M L n u) :
+      M.mem n ω ∧ M.mem u A ∧ M.mem u N := by
+    obtain_dep ⟨k,v,hk,va,vn,code⟩ := valid L hl
+    obtain ⟨rfl,rfl⟩ := kpair_injective_l M code e
+    exact ⟨hk,va,vn⟩
+  let η := Definable.nilEnv p
+  let ψ : BinarySchema 0 := { code := closedₛ link_m (.bound 1) .newest }
+  have link L K : ψ.denote η L K ↔ Link_d pairs L K :=
+    readₛ link_sat_l pairs Z.1 ((η.push L).push K) (.bound 1) .newest
+  have lower {m n u v} (nm : M.mem n m)
+      (hm : M.mem m ω) (hu : M.mem u A) (hv : M.mem v A) (keep : Keeps_d pairs m u v) :
+      Keeps_d pairs n u v :=
+    ⟨keep.1,fun _ ht lt => below_level Z hw ((pos.cond u).mp hu).1 ((pos.cond v).mp hv).1
+      keep hm ht lt (((hw.isOrdinal kp).mem hm).transitive n nm)⟩
+  have chain := ZF.rel_chain_l pairs zf ψ η hw fn (by
+    intro L K W _ hk hw' lk kw
+    apply (link L W).mpr
+    intro n u k w first last
+    obtain_dep ⟨m,v,hm,hv,_,mid⟩ := valid K hk
+    obtain ⟨hk',wa,_⟩ := decode hw' last
+    obtain ⟨nm,a⟩ := (link L K).mp lk n u m v first mid
+    obtain ⟨mk,c⟩ := (link K W).mp kw m v k w mid last
+    have nk := ((hw.isOrdinal kp).mem hk').transitive m mk n nm
+    refine ⟨nk,go c.1 a.1,?_⟩
+    intro t ht lt
+    exact (lower nm hm hv wa c).2 t (a.2 t ht lt) lt) (by
+    intro i j L K ij il jk
+    apply (link L K).mpr
+    intro n u m v a b'
+    obtain ⟨_,ua,_⟩ := decode (fn.output_mem_of_pairMember il) a
+    obtain ⟨hm,va,_⟩ := decode (fn.output_mem_of_pairMember jk) b'
+    obtain ⟨raise,keep,_⟩ := steps i j L K ij il jk n u m v a b'
+    exact ⟨raise.1,lower raise.1 hm ua va keep⟩)
+  refine ⟨?_,?_,?_,start,?_,?_⟩
+  · intro i hi
+    obtain_dep ⟨L,hl,il⟩ := fn.2.2 i hi
+    obtain_dep ⟨n,u,_,_,_,code⟩ := valid L hl
+    exact ⟨n,u,L,il,code⟩
+  · rintro i n u ⟨L,il,e⟩
+    exact ⟨fn.input_mem_of_pairMember il,decode (fn.output_mem_of_pairMember il) e⟩
+  · rintro i n u m v ⟨L,il,e⟩ ⟨K,ik,f⟩
+    have eq := fn.1.2 i L K il ik
+    subst K
+    exact kpair_injective_l M e f
+  · rintro i j n u m v ij ⟨L,il,e⟩ ⟨K,jk,f⟩
+    exact steps i j L K ij il jk n u m v e f
+  rintro i j n u m v ij ⟨L,il,e⟩ ⟨K,jk,f⟩
+  exact (link L K).mp (chain i j L K ij il jk) n u m v e f
+
 theoremₛ run (hw : M.IsOmega ω) (pos : ord) (hp : M.mem p A) (pn : M.mem p N)
     (reply : ∀ i, M.mem i ω → ∀ n r, M.mem n ω → M.mem r A → M.mem r N →
       ∃ q, M.mem q A ∧ M.mem q N ∧ Keeps_d pairs n r q ∧
@@ -62,11 +120,6 @@ theoremₛ run (hw : M.IsOmega ω) (pos : ord) (hp : M.mem p A) (pn : M.mem p N)
   obtain_dep ⟨o,empty,ho⟩ := hw.1.1
   obtain_dep ⟨Y,yp⟩ := (pairs).total o p
   have start := (prod Y).mpr ⟨o,ho,p,(cut p).mpr ⟨hp,pn⟩,yp⟩
-  have decode {L n u} (hl : M.mem L X) (e : KPair_d M L n u) :
-      M.mem n ω ∧ M.mem u A ∧ M.mem u N := by
-    obtain_dep ⟨k,hk,v,hv,code⟩ := (prod L).mp hl
-    obtain ⟨rfl,rfl⟩ := kpair_injective_l M code e
-    exact ⟨hk,(cut v).mp hv⟩
   let ρ := (((((Definable.nilEnv p).push ω).push B).push A).push T).push J
   let φ : UnarySchema (5+2) := {
     code := closedₛ step_m (.bound 7) (.bound 6) (.bound 5) (.bound 4)
@@ -86,54 +139,15 @@ theoremₛ run (hw : M.IsOmega ω) (pos : ord) (hp : M.mem p A) (pn : M.mem p N)
     obtain ⟨rfl,rfl⟩ := kpair_injective_l M code a
     obtain ⟨rfl,rfl⟩ := kpair_injective_l M pair b'
     exact ⟨raise,keep,hit⟩)
-  let η := Definable.nilEnv p
-  let ψ : BinarySchema 0 := { code := closedₛ link_m (.bound 1) .newest }
-  have link L K : ψ.denote η L K ↔ Link_d pairs L K :=
-    readₛ link_sat_l pairs Z.1 ((η.push L).push K) (.bound 1) .newest
-  have lower {m n u v} (nm : M.mem n m)
-      (hm : M.mem m ω) (hu : M.mem u A) (hv : M.mem v A) (keep : Keeps_d pairs m u v) :
-      Keeps_d pairs n u v :=
-    ⟨keep.1,fun _ ht lt => below_level Z hw ((pos.cond u).mp hu).1 ((pos.cond v).mp hv).1
-      keep hm ht lt (((hw.isOrdinal kp).mem hm).transitive n nm)⟩
-  have chain := ZF.rel_chain_l pairs zf ψ η hw fn (by
-    intro L K W _ hk hw' lk kw
-    apply (link L W).mpr
-    intro n u k w first last
-    obtain_dep ⟨m,hm,v,hv,mid⟩ := (prod K).mp hk
-    obtain ⟨hk',wa,_⟩ := decode hw' last
-    obtain ⟨nm,a⟩ := (link L K).mp lk n u m v first mid
-    obtain ⟨mk,c⟩ := (link K W).mp kw m v k w mid last
-    have nk := ((hw.isOrdinal kp).mem hk').transitive m mk n nm
-    refine ⟨nk,go c.1 a.1,?_⟩
-    intro t ht lt
-    exact (lower nm hm
-      ((cut v).mp hv).1 wa c).2 t (a.2 t ht lt) lt) (by
-    intro i j L K ij il jk
-    apply (link L K).mpr
-    intro n u m v a b'
-    obtain ⟨_,ua,_⟩ := decode (fn.output_mem_of_pairMember il) a
-    obtain ⟨hm,va,_⟩ := decode (fn.output_mem_of_pairMember jk) b'
-    obtain ⟨raise,keep,_⟩ := (read i L K).mp (steps i j L K ij il jk) n u m v a b'
-    exact ⟨raise.1,lower raise.1 hm ua va keep⟩)
-  refine ⟨H,?_,?_,?_,?_,?_,?_⟩
-  · intro i hi
-    obtain_dep ⟨L,hl,il⟩ := fn.2.2 i hi
-    obtain_dep ⟨n,_,u,_,code⟩ := (prod L).mp hl
-    exact ⟨n,u,L,il,code⟩
-  · rintro i n u ⟨L,il,e⟩
-    exact ⟨fn.input_mem_of_pairMember il,decode (fn.output_mem_of_pairMember il) e⟩
-  · rintro i n u m v ⟨L,il,e⟩ ⟨K,ik,f⟩
-    have eq := fn.1.2 i L K il ik
-    subst K
-    exact kpair_injective_l M e f
+  refine ⟨H,run_of_steps Z hw pos fn ?_ ?_ ?_⟩
+  · intro L hl
+    obtain_dep ⟨n,hn,u,hu,code⟩ := (prod L).mp hl
+    exact ⟨n,u,hn,((cut u).mp hu).1,((cut u).mp hu).2,code⟩
   · intro z hz
     have eq := Z.1.eq_of_same_members z o (fun x => ⟨fun h => (hz x h).elim,fun h => (empty x h).elim⟩)
     subst z
     exact ⟨Y,init o empty,yp⟩
-  · rintro i j n u m v ij ⟨L,il,e⟩ ⟨K,jk,f⟩
-    exact (read i L K).mp (steps i j L K ij il jk) n u m v e f
-  rintro i j n u m v ij ⟨L,il,e⟩ ⟨K,jk,f⟩
-  exact (link L K).mp (chain i j L K ij il jk) n u m v e f
+  exact fun i j L K ij il jk => (read i L K).mp (steps i j L K ij il jk)
 
 end BinaryTree
 end InfinitaryCombinatorics.CountableSupport

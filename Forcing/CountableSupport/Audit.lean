@@ -77,6 +77,7 @@ import CategorySimultaneous
 import CategoryUniformity
 import SlalomPrefix
 import SlalomSentence
+import SacksProperty
 import Lean
 
 open InfinitaryCombinatorics.CountableSupport
@@ -933,6 +934,19 @@ open InfinitaryCombinatorics.CountableSupport
 #print axioms Narrow.derives
 #print axioms Narrow.preserves
 #print axioms Narrow.step_of_tables
+
+#print axioms BinaryTree.sacks_thin
+#print axioms BinaryTree.silver_thin
+#print axioms BinaryTree.run_of_steps
+#print axioms BinaryTree.schedule
+#print axioms Narrow.assemble
+#print axioms BinaryTree.crossing
+#print axioms BinaryTree.captures
+#print axioms Sacks.derives_laver_iteration
+#print axioms Silver.derives_laver_iteration
+#print axioms Narrow.derives_sacks
+#print axioms Sacks.derives_sacks_iteration
+#print axioms Silver.derives_sacks_iteration
 
 set_option maxHeartbeats 0 in
 open Lean Elab Command in

@@ -1025,3 +1025,26 @@ construction kit, §6](https://dmg.tuwien.ac.at/goldstern/www/papers/tools.pdf).
 足够宽，再选择切换位置。三次平方估计分别用于商中的对角化、拉回地模型和
 对可数初等子模型中的选择作最后一次对角化。`GuidedRequests` 与普通有界性
 共用 proper 迭代证明。背景可参阅上面链接的 Goldstern 第六节。
+
+### Perfect-tree iterations and the Sacks property / 完美树迭代与 Sacks 性质
+
+`Sacks.derives_laver_iteration` and `Silver.derives_laver_iteration` use
+`BinaryTree.captures`. A Sacks front keeps two extensions over each old
+node. A Silver front leaves one new coordinate free and synchronizes the
+others. In both cases a level of height n pays for at most 2·2ⁿ answers
+on the next front, regardless of the height of that front.
+`BinaryTree.crossing` charges coordinate i to its first responding stage.
+This works even for nonmonotone widths tending to infinity.
+
+`Narrow.derives_sacks` combines the Laver property with pointwise bounding.
+For **each** old positive divergent width, every new real belongs pointwise
+to some old slalom of that width. The internal statements
+`Sacks.derives_sacks_iteration` and `Silver.derives_sacks_iteration` cover
+every stage of countable-support iterations of arbitrary ordinal length.
+They require no CH.
+
+Sacks 树在旧层的每个节点上保留两个延伸，Silver 树统一固定中间各位，放开一个新位。
+这样下一层所需的候选数只依赖旧层高度。按首次覆盖坐标的阶段分配宽度，无需单调性。
+再由逐点有界性选出地模型中的字母表，得到任意序数长度的可数支撑迭代在每一行都满足
+Sacks 性质。对每个旧的正发散宽度和扩张中的每个实数，都有一个相应宽度的旧 slalom
+逐点捕获它，不要求 CH。
