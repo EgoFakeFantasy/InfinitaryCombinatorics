@@ -822,3 +822,26 @@ uses 𝔡 ≤ cof(ℳ) ≤ d(Loc), 𝔟 ≤ non(ℳ) ≤ cof(ℳ), and 𝔰 ≤ 
 两种迭代都从 CH 出发，长度为 ω₂。每个终模型同时满足上面所有等式。
 先对一个地模型宽度产生逐点局部化族，再转到扩张中任意发散宽度。反局部化的量词
 覆盖所有正支撑无限的宽度。每种迭代都有独立的对象 ZFC 力迫语句与一致性证明。
+
+### Laver model / Laver 模型
+
+The object theorem `derives_buildLaverFour` uses the length ω₂
+countable-support iteration of Laver forcing over CH. Its final structure
+satisfies `laverFourTheory` by `laver_four_model`, giving `laver_four_concrete`.
+
+| ℵ₁ | ℵ₂ |
+| --- | --- |
+| add(ℳ), cov(ℳ), d(≠*), d(aLc), b(Loc) | non(ℳ), cof(ℳ), b(≠*), b(aLc), d(Loc), 𝔟, 𝔡, 𝔯, 𝔲, 𝔦, 𝔞, 𝔠 |
+
+The two anti-localization conclusions quantify over all infinite positive
+supports, b(Loc) over all divergent widths, and d(Loc) over all eventually
+positive widths. `Narrow.derives_separated` uses the Laver property to
+produce an old function disagreeing everywhere with each new real. This
+gives a small meager cover. An eventual-difference dominating family of
+size ℵ₁ then witnesses the upper bound for b(Loc) through the common
+matcher construction. The original dominating and continuum calculations
+supply the other side.
+
+从 CH 出发，长度 ω₂ 的可数支撑 Laver 迭代同时实现表中的取值。由 Laver 性质得到
+地模型实数给出的第一纲集覆盖。共同匹配函数的构造继而给出 b(Loc) 上界。反局部化量化
+所有正支撑无限的宽度，b(Loc) 量化所有发散宽度，d(Loc) 量化所有最终为正的宽度。

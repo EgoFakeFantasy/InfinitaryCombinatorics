@@ -110,7 +110,7 @@ roots = ["SupportBound", "NamedStep", "RealTrace", "Reading", "CountableSupport"
   "CategoryEquality",
   "CategorySplitting", "CategoryReaping", "CategorySimultaneous",
   "TraceMeeting", "CategoryOffers", "CategoryTrace", "CategoryWitness", "CategoryReading",
-  "CategoryPreservation", "CategoryMiller", "CategoryUniformity",
+  "CategoryPreservation", "CategoryMiller", "OldReals", "CategoryUniformity",
   "SlalomBudget", "SlalomTests", "SlalomPacking", "SlalomDiagonal", "SlalomCodes",
   "SlalomDecode", "SlalomImage", "SlalomAbsorption", "SlalomCompose", "SlalomPrefix",
   "SlalomTable", "SlalomReading", "SlalomQuotient", "SlalomLive", "SlalomOptions",
@@ -122,7 +122,8 @@ roots = ["SupportBound", "NamedStep", "RealTrace", "Reading", "CountableSupport"
   "SlalomSize", "OldSlaloms",
   "PureLetters", "PureCover", "PureWindows", "LaverLetters", "LaverFiniteCover",
   "LaverLists", "LaverAmend", "LaverVisit", "LaverPlay", "LaverSlowFusion",
-  "LaverCapture", "LaverProperty"]
+  "LaverCapture", "LaverProperty",
+  "SlalomAvoid", "SlalomDifference", "SlalomNoCohen", "CategorySmallCover"]
 
 [[require]]
 name = "YesMetaZFC"

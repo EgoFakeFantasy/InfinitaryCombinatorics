@@ -157,7 +157,7 @@ for module in SupportBound NamedStep RealTrace Reading CountableSupport CohenChe
     CategoryEquality \
     CategorySplitting CategoryReaping CategorySimultaneous \
     TraceMeeting CategoryOffers CategoryTrace CategoryWitness CategoryReading \
-    CategoryPreservation CategoryMiller CategoryUniformity \
+    CategoryPreservation CategoryMiller OldReals CategoryUniformity \
     SlalomBudget SlalomTests SlalomPacking SlalomDiagonal SlalomCodes \
     SlalomDecode SlalomImage SlalomAbsorption SlalomCompose SlalomPrefix \
     SlalomTable SlalomReading SlalomQuotient SlalomLive SlalomOptions \
@@ -169,7 +169,8 @@ for module in SupportBound NamedStep RealTrace Reading CountableSupport CohenChe
     SlalomSize OldSlaloms \
     PureLetters PureCover PureWindows LaverLetters LaverFiniteCover \
     LaverLists LaverAmend LaverVisit LaverPlay LaverSlowFusion \
-    LaverCapture LaverProperty; do
+    LaverCapture LaverProperty \
+    SlalomAvoid SlalomDifference SlalomNoCohen CategorySmallCover; do
   lean -o "$out/$module.olean" "$module.lean"
 done
 lean Audit.lean
