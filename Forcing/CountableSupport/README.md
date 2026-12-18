@@ -1393,3 +1393,10 @@ requests. The proof of the lower bound only needs this property.
 * `CantorClopen` 用二进制序列的支撑把点表示为 ω 的子集。若前 n 位决定开闭集 A，`CantorMass.start` 用从 D × (A ∩ 𝒫(n)) 到 𝒫(n) 的单射验证 μ(A) ≤ 1/|D|。`free_bits` 把计数传到更高层。所有有限集、单射和层级都在同一模型内。
 * `CantorCoding`、`CantorCompact` 通过特征函数调用 YesMetaZFC 的 `cantor_compact_l`。开集的测度上界要检验它的每个开闭子集。`Null_d` 要求对每个 k ∈ ω 都存在测度至多 2⁻ᵏ 的开覆盖。
 * `CantorSeries` 证明几何尾和与上极限的估计。`CantorIdeal` 的 `CantorMass.derives_laws` 在对象 ZFC 中给出包含一切可数集的真 σ-理想和上极限判据。
+
+### Clopen tests and localization / 开闭集检验与局部化
+
+* `CantorPacking` through `CantorCharacterization` prove the clopen test characterization in ZFC. A maximal disjoint family of expensive clopen pieces is finite. Remove a sufficiently deep layer, carry the remaining open set to the next budget, then add a fresh small cover. Any point missed on a tail would retain a whole cylinder until that cylinder is removed.
+* `CantorMass.derives_clopenTests` gives a countable clopen algebra and tests of cost at most 2⁻ᶠ⁽ⁱ⁾ for every f ∈ ω^ω. For f(i) > i the sets covered infinitely often are null. `CantorMass.to_local` uses two internal maps to reduce (𝒩, ⊆) to localization for any width. At each row it counts only the clopens meeting the row budget. Compare Cardona–Mejía, [Localization and anti-localization cardinals](https://arxiv.org/abs/2305.03248), §4.
+* `CantorPacking` 至 `CantorCharacterization` 在对象 ZFC 中证明开闭集刻画。两两不交且测度超过给定下界的开闭集只能有有限多个。取极大族后截去足够深的一层，把余下的开集与新的小开覆盖一起计入下一行。若一点在某个尾段都未命中，它的整个柱状邻域就会一直保留到被截去的那一行，矛盾。
+* `CantorMass.derives_clopenTests` 给出可数开闭代数。对任意 f ∈ ω^ω，零测集有逐项测度至多 2⁻ᶠ⁽ⁱ⁾ 的开闭集上极限覆盖。若 f(i) > i，逆向也成立。`CantorMass.to_local` 用模型里的两个映射把 (𝒩, ⊆) 归约到任意宽度的局部化系统，每行只合并满足预算的开闭集。

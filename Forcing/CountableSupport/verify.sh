@@ -208,7 +208,9 @@ for module in SupportBound NamedStep RealTrace Reading CountableSupport CohenChe
     FiniteMass MassCancel MassPieces MassSlices MassBounds \
     CantorClopen CantorPatch CantorBlocks CantorCost CantorThreshold \
     CantorSum CantorDyadic CantorCoding CantorCompact CantorSweep \
-    CantorNull CantorTail CantorSeries CantorUnion CantorIdeal; do
+    CantorNull CantorTail CantorSeries CantorUnion CantorIdeal \
+    CantorPacking CantorApprox CantorResidual CantorHits CantorTests \
+    CantorBook CantorAllowance CantorBatch CantorLocal CantorCharacterization; do
   lean -o "$out/$module.olean" "$module.lean"
 done
 lean Audit.lean

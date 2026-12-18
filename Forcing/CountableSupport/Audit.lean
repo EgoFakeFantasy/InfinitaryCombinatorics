@@ -95,6 +95,7 @@ import SilverReaping
 import SacksReaping
 import BinaryPreservation
 import CantorIdeal
+import CantorCharacterization
 import Lean
 
 open InfinitaryCombinatorics.CountableSupport
@@ -1180,6 +1181,14 @@ open InfinitaryCombinatorics.CountableSupport
 #print axioms CantorMass.countable_union
 #print axioms CantorMass.countable
 #print axioms CantorMass.derives_laws
+
+#print axioms CantorMass.approximate
+#print axioms CantorMass.residuals
+#print axioms CantorMass.hits
+#print axioms CantorMass.tests
+#print axioms CantorMass.countable_book
+#print axioms CantorMass.to_local
+#print axioms CantorMass.derives_clopenTests
 
 set_option maxHeartbeats 0 in
 open Lean Elab Command in
