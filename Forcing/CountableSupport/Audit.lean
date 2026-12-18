@@ -108,6 +108,7 @@ import RandomTreeLaw
 import RandomZero
 import RandomTrialImage
 import RandomInduction
+import RandomFusion
 import Lean
 
 open InfinitaryCombinatorics.CountableSupport
@@ -1270,6 +1271,11 @@ open InfinitaryCombinatorics.CountableSupport
 #print axioms RandomIteration.advance
 #print axioms RandomIteration.combine
 #print axioms RandomIteration.stages
+
+#print axioms RowQuotient.fuse_schedule_with
+#print axioms RandomIteration.Aligned.every_cutoff
+#print axioms RandomIteration.fuse
+#print axioms RandomIteration.of_adjacent
 
 set_option maxHeartbeats 0 in
 open Lean Elab Command in

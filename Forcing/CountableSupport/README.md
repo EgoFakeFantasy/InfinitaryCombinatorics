@@ -1688,3 +1688,27 @@ induction with the adjacent and limit cases as separate premises.
 原序列的一个全程见证，同时给新增检验留出一列。见证下标可以依赖泛型。
 `combine` 合成两个严格区间。`stages` 在模型内部作序数归纳，分别接收
 相邻步和极限步。
+
+### Countable support fusion for random points / 随机点的可数支撑融合
+
+`RandomIteration.of_adjacent` reduces preservation on strict
+intervals of an arbitrary internal countable support iteration to
+the adjacent case. At a limit, actual indexed choice in the model
+selects a sequence of masters, quotient names and lists. The same
+name meets the scheduled dense set and bounds the next list.
+`RowQuotient.fuse_schedule_with` exposes acceptance of every anchor
+at the YesMetaZFC fusion, including when sup(N ∩ γ) < γ. For each
+internal cutoff d, a later pivot succeeds vacuously above d.
+`Aligned.propagate` uses the definable transitive implication on the
+sequence to carry this back across nonstandard gaps. One more
+transition yields both a single witness for all digits and a missed
+column for the scheduled test. See `Aligned.whole` and `fuse`.
+
+`RandomIteration.of_adjacent` 把任意内部长度的可数支撑迭代的严格区间
+保持性归约到相邻步。极限处在模型内用带下标选择选出主条件、商名称与
+试验序列，同一个名称命中指定稠密集并作为下一串试验的上界。
+`RowQuotient.fuse_schedule_with` 复用 YesMetaZFC 的融合和支撑控制，
+逐下标取回每个商名称的实现，也允许 sup(N ∩ γ) < γ。固定任意内部有限
+截点 d，在较晚的指定下标上窗口为空。`Aligned.propagate` 用可定义
+传递关系跨过非标准间隔。再读一次相邻转移，同时得到对所有数字有效的
+单一见证和指定检验漏掉的一列，见 `Aligned.whole` 和 `fuse`。
