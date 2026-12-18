@@ -172,7 +172,9 @@ roots = ["SupportBound", "NamedStep", "RealTrace", "Reading", "CountableSupport"
   "CenteredPieces", "CenteredGuess", "CenteredTest", "CenteredReading", "CenteredLimit",
   "CenteredLaw", "CenteredValue",
   "FiniteSeparation", "FinitePatterns", "StemDecision", "StemReading", "StemJointName",
-  "StemPieces", "StemSuccessor", "StemInduction", "StemCentered", "StemNullCover"]
+  "StemPieces", "StemSuccessor", "StemInduction", "StemCentered", "StemNullCover",
+  "CantorMeasurable", "CantorThickening", "CantorConvergence", "CantorSupremum", "CantorAlgebra",
+  "CantorIntersection", "CantorFatou"]
 
 [[require]]
 name = "YesMetaZFC"

@@ -101,6 +101,7 @@ import CantorLaver
 import CantorSplitting
 import CenteredValue
 import StemNullCover
+import CantorFatou
 import Lean
 
 open InfinitaryCombinatorics.CountableSupport
@@ -1229,6 +1230,12 @@ open InfinitaryCombinatorics.CountableSupport
 #print axioms Centered.hechler_cover
 #print axioms Centered.ed_cover
 #print axioms Centered.anti_cover
+
+#print axioms CantorMass.supremum
+#print axioms CantorMass.sup_bound
+#print axioms CantorMass.ccc
+#print axioms CantorMass.derives_complete
+#print axioms CantorMass.derives_fatou
 
 set_option maxHeartbeats 0 in
 open Lean Elab Command in
