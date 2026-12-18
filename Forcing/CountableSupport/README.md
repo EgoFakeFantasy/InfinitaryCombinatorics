@@ -946,3 +946,13 @@ Here the dense rows are on Baire space.
 第二次命中只需发生在这些试验中。覆盖数方向两次选取共同响应，
 非第一纲数方向取同一族的平方再取像。正向是 Tukey 归约，逆向证明
 每个内部序数给出的见证大小上界都能搬运。
+
+### Splitting by fibers / 用纤维分裂
+
+`CategorySplitting` → `CategoryReaping` → `CategorySimultaneous`.
+For an infinite row the functions whose zero fiber fails to split it form a meager set.
+A nonmeager family escapes the union of these exceptions for an entire countable sequence.
+The backwards map to the ideal also gives cov(ℳ) ≤ 𝔯.
+
+对每个无限行，零纤维不能分裂该行的函数组成第一纲集。非第一纲族能避开整个可数序列
+的例外集之并，因而同一个零纤维同时分裂所有行。到理想的逆向映射同时给出 cov(ℳ) ≤ 𝔯。
