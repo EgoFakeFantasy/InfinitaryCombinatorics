@@ -114,6 +114,8 @@ With PowerShell 7 and Python 3.9+, `./verify.ps1` checks the library, consumers,
 
 ## Verification
 
+PRs select checks by [changed paths](tools/ci_scope.py). Jensen and CountableSupport include the Constructible and Boolean bridge checks respectively, with examples and an axiom audit of the imported code. Suslin runs separately. Other native Lean changes still run the full root check. All PRs check sources, pins, import boundaries and documentation links. Dependency changes, workflow changes, uncertain scope, pushes to `main` and manual runs trigger all checks. Scoped checks produce no release report.
+
 The audit permits only `propext`, `Classical.choice` and `Quot.sound` across all declarations. For a specific commit download the `lean-verification` artifact from its [verification run](https://github.com/EgoFakeFantasy/InfinitaryCombinatorics/actions/workflows/lean.yml). It contains the main library manifest, source hashes and logs. Suslin, CountableSupport and Jensen run their own checks in the same workflow. All four projects pin Lean 4.36.0 and [YesMetaZFC cce4b97](https://github.com/lanxinge/YesMetaZFC/tree/cce4b9748698ad67a1250d1e823a7f2bcf89574d). See the [semantic review](docs/SEMANTIC_REVIEW.md) for hypotheses, the [roadmap](docs/ROADMAP.md) for entry points, [Examples.lean](Examples.lean) for compiled examples and [Formalizations/](Formalizations/README.md) for applications.
 
 The [Apache-2.0 license](LICENSE) covers the project’s original Lean sources in the main library only. Existing terms and attribution are unchanged; see [NOTICE](NOTICE).
