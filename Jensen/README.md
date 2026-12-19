@@ -26,6 +26,12 @@
    [同步递归](MorassAssembly.lean)在任意模型内部建出一张带顶层的窄图。
    下文的其他补全判据各自保留其参数。主定理不要求另给路径族或预先指定的部分标记。
 
+在根工程导入 `InfinitaryCombinatorics.Constructible`。
+[`RegularInL.morass`](../InfinitaryCombinatorics/Constructible/MorassInL.lean)
+给出 L 内后继与整张图，`simplified_code_iff` 反向还原同一份编码。
+若内外 κ⁺ 一致，[限制映射计数](../InfinitaryCombinatorics/Constructible/MorassDimensions.lean)
+给出主库的 `N.Simplified κ` 及 [Kurepa 树](../CheckConstructible.lean)。
+
 ### 任意无限基数的平方
 
 [SquareConstructible](SquareConstructible.lean) 证明 **ZF ⊢ (∀κ 无限基数，□κ)ᴸ**。κ、κ⁺ 和平方序列均在 L 内取值，包含 ω 和所有奇异基数。每个非零极限 β < κ⁺ 都有一条序型至多 κ 的 club，且在每个真聚点处等于上方行的初段。无贯穿性见 [SquareTransfer](SquareTransfer.lean) 的 `no_thread`。
@@ -605,6 +611,12 @@ A short route through the proof follows.
 4. `Network.system` supplies every hypothesis of the [simultaneous recursion](MorassAssembly.lean)
    inside the model. The other completion criteria below have their own inputs.
    The main theorem needs no preassigned path family or partial labelling.
+
+Import `InfinitaryCombinatorics.Constructible` in the root project.
+[`RegularInL.morass`](../InfinitaryCombinatorics/Constructible/MorassInL.lean)
+supplies the L-successor and the full diagram. Use `simplified_code_iff` to recover
+the same code. If the two successors agree, [counting the restricted maps](../InfinitaryCombinatorics/Constructible/MorassDimensions.lean)
+gives the native `N.Simplified κ` and a [Kurepa tree](../CheckConstructible.lean).
 
 ### Square at every infinite cardinal
 

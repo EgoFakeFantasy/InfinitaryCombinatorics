@@ -23,9 +23,11 @@ Lean 4 与 mathlib 上的无穷组合与组合集合论基础库。可以直接�
 
 [后继比较](Jensen/SquareInheritance.lean)本身也有 ZF 对象推导。[任意序数版本](Jensen/SquareOrdinal.lean)取 Hartogs 数为长度，并在有限基数处给出空系统。
 
-### Simplified (κ,1)-morass
+### L 中的简化 (κ,1)-morass
 
-[下部图定理](Jensen/MorassLowerDiagram.lean)在对象 ZFC 及 L 内为每个不可数正则 κ 构造所有 κ 以下层组成的一张窄图。[顶层定理](Jensen/MorassCofinal.lean)证明，若同一张图有超过 κ 条两两相容且分开的共尾路径指定，就能补出序型恰为内部 κ⁺ 的顶层，无需另设直化条件。[原生接口](InfinitaryCombinatorics/Constructible/MorassLower.lean)双向翻译下部图并接入[完整图的双向翻译](InfinitaryCombinatorics/Constructible/MorassRepresentation.lean)。仍需从 L 的精细结构选出承载上述大路径族的图。
+[对象推导](Jensen/MorassExistence.lean)证明 **ZF ⊢ “L 中每个不可数正则基数 κ 上都存在简化 (κ,1)-morass”**。构造把全部比较映射放进同一张窄图，顶层序型为 (κ⁺)ᴸ。
+
+[双向桥接](InfinitaryCombinatorics/Constructible/MorassInL.lean)保留同一份 L 内编码。若内外 κ⁺ 一致，[原生定理](InfinitaryCombinatorics/Constructible/MorassDimensions.lean)给出 `N.Simplified κ` 和一棵 Kurepa 树。在 V=L 下可直接使用 [`simplified_morass_of_all`](CheckConstructible.lean)。
 
 ### Cichoń 最大分离
 

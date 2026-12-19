@@ -23,9 +23,11 @@ The [native interface](InfinitaryCombinatorics/Constructible.lean) computes θ =
 
 The [successor comparison](Jensen/SquareInheritance.lean) is itself a ZF derivation. The [ordinal version](Jensen/SquareOrdinal.lean) uses the Hartogs number for the length and gives the empty system at finite cardinals.
 
-### Simplified (κ,1)-morasses
+### Simplified (κ,1)-morasses in L
 
-The [lower diagram theorem](Jensen/MorassLowerDiagram.lean) constructs all rows below any regular uncountable κ in one narrow diagram, in object ZFC and relativized to L. The [terminal-row theorem](Jensen/MorassCofinal.lean) adds the internal κ⁺ level if the same diagram carries more than κ pairwise separated cofinal prescriptions. It requires no straightening hypothesis. The [native lower bridge](InfinitaryCombinatorics/Constructible/MorassLower.lean) works in both directions and connects to the [full diagram translation](InfinitaryCombinatorics/Constructible/MorassRepresentation.lean). Choosing a diagram in L supporting such a large family remains open in this development.
+The [object derivation](Jensen/MorassExistence.lean) proves in **ZF that in L every regular uncountable κ admits a simplified (κ,1)-morass**. One narrow diagram realizes all comparison maps and its terminal level has order type (κ⁺)ᴸ.
+
+The [two-way bridge](InfinitaryCombinatorics/Constructible/MorassInL.lean) preserves a single code in L. If the two successors agree, the [native theorem](InfinitaryCombinatorics/Constructible/MorassDimensions.lean) gives `N.Simplified κ` and a Kurepa tree. Under V=L use [`simplified_morass_of_all`](CheckConstructible.lean) directly.
 
 ### Cichoń’s maximum
 
