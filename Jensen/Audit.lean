@@ -1,3 +1,4 @@
+import MorassCriterion
 import SquareInheritance
 import SquareConstructible
 import BaseBottom
@@ -17,6 +18,10 @@ import Lean
 section
 open YesMetaZFC YesMetaZFC.SetTheory YesMetaZFC.SetTheory.InnerModel
 open YesMetaZFC.SetTheory.Definitional.Project InfinitaryCombinatorics.Jensen
+
+example : Derives ZFC Morass.criterion := Morass.criterion_derives
+
+example : Derives ZF (Thinning.inL Morass.criterion) := Morass.criterion_in_L_derives
 
 example : Derives ZF (Thinning.inL Square.ordinalStatement) := Square.ordinal_in_L_derives
 
@@ -38,6 +43,18 @@ the transitive dependencies of all declarations in this project. -/
 open Lean Elab Command in
 run_elab do
   let roots := #[
+    `InfinitaryCombinatorics.Jensen.Morass.statement_iff,
+    `InfinitaryCombinatorics.Jensen.Morass.Fork_d.agree,
+    `InfinitaryCombinatorics.Jensen.Morass.Diagram_d.rigid,
+    `InfinitaryCombinatorics.Jensen.Morass.Diagram_d.agree,
+    `InfinitaryCombinatorics.Jensen.Morass.By_d.unique,
+    `InfinitaryCombinatorics.Jensen.Morass.Counting.limit,
+    `InfinitaryCombinatorics.Jensen.Morass.Counting.successor,
+    `InfinitaryCombinatorics.Jensen.Morass.Diagram_d.light,
+    `InfinitaryCombinatorics.Jensen.Morass.Diagram_d.simplified,
+    `InfinitaryCombinatorics.Jensen.Morass.frame_iff,
+    `InfinitaryCombinatorics.Jensen.Morass.criterion_derives,
+    `InfinitaryCombinatorics.Jensen.Morass.criterion_in_L_derives,
     `InfinitaryCombinatorics.Jensen.Square.ordinal_derives,
     `InfinitaryCombinatorics.Jensen.Square.ordinal_in_L_derives,
     `InfinitaryCombinatorics.Jensen.Square.agreement_derives,
