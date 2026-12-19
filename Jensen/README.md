@@ -234,11 +234,20 @@ transition_derives 与 transition_in_L_derives 在 ZF 中分别证明转移图�
 
 [MorassSuccessorStep](MorassSuccessorStep.lean) 给出 `successorStep` 和 `finiteRuns` 在 ZFC 中的推导及在 ZF 中的 L 相对化推导。
 
+### 任意长度不超过 κ 的下部图
+
+[lowerDiagram_derives](MorassLowerDiagram.lean) 在 ZFC 里对每个不可数正则 κ、每个序数 l ≤ κ 和任意集合 R、S，构造一张覆盖所有 j < l 的窄图。[相对化推导](MorassLowerDiagram.lean) 在 ZF 中对 L 成立。取 l = κ 得到同一张图的全部下层。
+
+* [Inclusions](MorassInclusions.lean) 和 [DirectLimit](MorassDirectLimit.lean) 保留早期层到晚期层的包含映射。极限处可取旧宽度的并，所有旧映射都能提高到共同的中间层，因此满足 P4。正则性保证新宽度仍在 κ 以内。
+* [Recode](MorassRecode.lean) 把每张映射限制为 κ × κ 的子集，给各行的编码找出统一的集合界。[Select](MorassSelect.lean) 复用 YesMetaZFC 的 `uniformize_formula_l` 和平方证明所用的 `recursiveSequenceIn_exists`。
+* [Schedule](MorassSchedule.lean) 排除第一个失败层。R 指定后继层的合法切点。S 在每层指定若干组映射。如果一个保留包含映射且满足切点要求的合法新层可以同时容纳它们，则新层必须覆盖所有这些映射。对任意 S 不保证可同时容纳。
+* [原生接口](../InfinitaryCombinatorics/Constructible/MorassLower.lean) 对同一个编码双向翻译下部图。`native_of_prescriptions` 对可补全的图应用顶层定理。上述递归本身没有保证大路径族。
+
 ### 验收
 
 本目录运行 `./verify.ps1`，或按[工作流](../.github/workflows/lean.yml)构建固定依赖后，运行 `./verify.ps1 -YesMetaPath <上游目录>`。脚本在本地生成 `verification.json`，请按提交核对实际检查记录。
 
-[Audit.lean](Audit.lean) 检查 197 个公共接口及对象推导的类型，并遍历导入的所有本库声明及其传递公理依赖，只接受 propext、Classical.choice、Quot.sound。
+[Audit.lean](Audit.lean) 检查 213 个公共接口及对象推导的类型，并遍历导入的所有本库声明及其传递公理依赖，只接受 propext、Classical.choice、Quot.sound。
 
 ## English
 
@@ -424,6 +433,15 @@ Two such paths therefore still agree at some later row. Their [first disagreemen
 
 [MorassSuccessorStep](MorassSuccessorStep.lean) proves `successorStep` and `finiteRuns` over ZFC and their relativizations to L over ZF.
 
+### A lower diagram of any height at most κ
+
+[lowerDiagram_derives](MorassLowerDiagram.lean) constructs a single narrow diagram on all j < l for each regular uncountable κ, each ordinal l ≤ κ and any sets R and S. The proof is in ZFC and [lowerDiagram_in_L_derives](MorassLowerDiagram.lean) relativizes it to L in ZF. Taking l = κ gives all the lower rows at once.
+
+* [Inclusions](MorassInclusions.lean) and [DirectLimit](MorassDirectLimit.lean) preserve the inclusion maps. At a limit take the union of the earlier widths. Old maps can be read at a common intermediate row, proving P4. Regularity keeps the new width below κ.
+* [Recode](MorassRecode.lean) bounds all row codes using graphs in κ × κ. [Select](MorassSelect.lean) uses YesMetaZFC's `uniformize_formula_l` and the same `recursiveSequenceIn_exists` as the square proof.
+* [Schedule](MorassSchedule.lean) excludes a least failure. R prescribes permissible successor cuts. S requests sets of maps at each row. All requests at one row must be honored together if some legal extension of the chosen prefix preserves the inclusions and cut policy and includes them all. Joint feasibility is not guaranteed for arbitrary S.
+* The [native interface](../InfinitaryCombinatorics/Constructible/MorassLower.lean) translates lower diagrams in both directions at the same code. `native_of_prescriptions` applies the top theorem. The recursion alone does not guarantee a large path family.
+
 ### Verification
 
-Run `./verify.ps1` here, optionally passing `-YesMetaPath` after building the pinned dependencies as in [CI](../.github/workflows/lean.yml). The script writes `verification.json` for the local checkout. [Audit](Audit.lean) checks 197 named declarations and the types of the object derivations, then visits every imported project declaration. The only permitted axiom dependencies are `propext`, `Classical.choice` and `Quot.sound`.
+Run `./verify.ps1` here, optionally passing `-YesMetaPath` after building the pinned dependencies as in [CI](../.github/workflows/lean.yml). The script writes `verification.json` for the local checkout. [Audit](Audit.lean) checks 213 named declarations and the types of the object derivations, then visits every imported project declaration. The only permitted axiom dependencies are `propext`, `Classical.choice` and `Quot.sound`.

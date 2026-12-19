@@ -13,6 +13,15 @@ open YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project in
 example : Derives ZF (Jensen.Thinning.inL Jensen.Morass.longChain) :=
   Jensen.Morass.longChain_in_L_derives
 
+open YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project in
+example : Derives ZF (Jensen.Thinning.inL Jensen.Morass.lowerDiagram) :=
+  Jensen.Morass.lowerDiagram_in_L_derives
+
+example {α : Ordinal.{u}} (h : RegularInL α) :
+    ∃ D, Constructible.NativeLower inner α D := by
+  obtain ⟨D,d,_⟩ := native_lower h (inner.val α) (inner.val α)
+  exact ⟨D,d⟩
+
 example : V.{u}.SatisfiesSentence (Jensen.Thinning.inL Jensen.Morass.statement) ↔
     ∀ α θ : Ordinal.{u}, RegularInL α → SuccessorInL α θ →
       Constructible.NativeMorass inner α θ :=
@@ -108,3 +117,5 @@ example : ∃ θ : Ordinal.{u}, (0 : Cardinal.{u}).ord < θ ∧
 #print axioms InfinitaryCombinatorics.Constructible.Universe.drop_of_not_square
 #print axioms native_morass_in_L_iff
 #print axioms native_of_chain
+#print axioms native_lower
+#print axioms native_of_prescriptions

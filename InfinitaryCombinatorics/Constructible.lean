@@ -1,17 +1,18 @@
 import InfinitaryCombinatorics.Constructible.Inheritance
-import InfinitaryCombinatorics.Constructible.MorassRepresentation
+import InfinitaryCombinatorics.Constructible.MorassLower
 
 /-! # Square and morass diagrams / 平方与 morass 图
 
 Opt-in import for both directions of the comparison with YesMetaZFC.
-The object proofs live in `Jensen/SquareConstructible.lean` and
-`Jensen/MorassLongChain.lean`.
+The object proofs live in `Jensen/SquareConstructible.lean`,
+`Jensen/MorassLowerDiagram.lean` and `Jensen/MorassCofinal.lean`.
 Open `InfinitaryCombinatorics.Constructible.Universe` for these applications.
 
 * `native_morass_in_L_iff` compares the relativized morass sentence
   with native diagrams having a single code in the inner model.
-* `native_of_chain` constructs the top level from a large chain and
-  a lower diagram with straightening.
+* `native_lower` constructs all rows below the base in the same model.
+* `native_of_prescriptions` completes such a diagram given a large
+  separated family of cofinal prescriptions.
 * `square_in_L` takes arbitrary ordinal indices for κ and its L-successor.
 * `square_at_cardinal` finds the latter for any infinite mathlib cardinal.
 * `jensenSquare_of_successor` uses agreement at that one successor.

@@ -25,7 +25,7 @@ The [successor comparison](Jensen/SquareInheritance.lean) is itself a ZF derivat
 
 ### Simplified (κ,1)-morasses
 
-The [terminal-row theorem](Jensen/MorassLongChain.lean) works in object ZFC and relativizes to L. For regular uncountable κ it completes a narrow lower diagram admitting straightening and a chain of more than κ compatible paths. The resulting top has order type κ⁺. The [two-way translation](InfinitaryCombinatorics/Constructible/MorassRepresentation.lean) identifies the semantics of the relativized sentence with native `MorassDiagram` witnesses whose entire diagram has a code in L. Constructing the lower diagram and chain from fine structure remains open in this development.
+The [lower diagram theorem](Jensen/MorassLowerDiagram.lean) constructs all rows below any regular uncountable κ in one narrow diagram, in object ZFC and relativized to L. The [terminal-row theorem](Jensen/MorassCofinal.lean) adds the internal κ⁺ level if the same diagram carries more than κ pairwise separated cofinal prescriptions. It requires no straightening hypothesis. The [native lower bridge](InfinitaryCombinatorics/Constructible/MorassLower.lean) works in both directions and connects to the [full diagram translation](InfinitaryCombinatorics/Constructible/MorassRepresentation.lean). Choosing a diagram in L supporting such a large family remains open in this development.
 
 ### Cichoń’s maximum
 
