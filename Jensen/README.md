@@ -252,11 +252,21 @@ transition_derives 与 transition_in_L_derives 在 ZF 中分别证明转移图�
 
 [新层](MorassTransport.lean) 以路径向下闭包的序型为宽度。每个给定坐标处可用同一映射把该路径和它在此处可见的所有前驱送往各自的秩。ZF 可在 L 中推出此扩张定理。还需在 L 中构造能满足扩张条件且给出足够多顶层路径的系统。
 
+### 从局部标记构造顶层
+
+[localTop_derives](MorassLocalTop.lean) 的输入是窄的下部图、大小超过 κ 的标记集，以及若干下层点到标记的部分单射。标记本身不要求带序。每个标记在共尾多层出现，每对标记只需共同出现一次。每张局部图有一个指定标记。若更高一层的图包含该标记，则旧图中有一张层间映射，将该局部图上所有标记送到对应位置。
+
+1. [比较](MorassPatchComparison.lean) 先将两个指定标记共同出现的局部图提升到两个源层之上，再分别应用指定标记的条件，得到共同延伸。
+2. [投影](MorassLabelTraces.lean) 把每个标记出现的所有位置收集成一个集合。层间映射的分解和前驱唯一性保证相容。
+3. [比较标记](MorassPatchOrder.lean) 用共同延伸上的序数决定方向。[内部单射](MorassPatchFamily.lean) 保证标记数不减少，故可调用顶层定理。
+
+若共同延伸已知，可直接用 [patchTop_derives](MorassPatchTop.lean)。两个推导都有 ZF 中相对化到 L 的版本。构造满足上述条件的 L 中的局部图仍是独立的证明义务。
+
 ### 验收
 
 本目录运行 `./verify.ps1`，或按[工作流](../.github/workflows/lean.yml)构建固定依赖后，运行 `./verify.ps1 -YesMetaPath <上游目录>`。脚本在本地生成 `verification.json`，请按提交核对实际检查记录。
 
-[Audit.lean](Audit.lean) 检查 223 个公共接口及对象推导的类型，并遍历导入的所有本库声明及其传递公理依赖，只接受 propext、Classical.choice、Quot.sound。
+[Audit.lean](Audit.lean) 检查 240 个公共接口及对象推导的类型，并遍历导入的所有本库声明及其传递公理依赖，只接受 propext、Classical.choice、Quot.sound。
 
 ## English
 
@@ -460,6 +470,16 @@ Two such paths therefore still agree at some later row. Their [first disagreemen
 
 The [new row](MorassTransport.lean) has width equal to the order type of the downward closure. At a given coordinate one map carries a path and all its visible predecessors to their respective ranks. ZF proves the extension theorem in L. Constructing a system in L meeting extension requirements and yielding enough terminal paths remains open here.
 
+### Constructing the top row from partial labellings
+
+[localTop_derives](MorassLocalTop.lean) starts with a narrow lower diagram, more than κ labels and partial injections from lower rows to the labels. No order on the labels is required. Each label occurs cofinally often and each pair occurs together at least once. Each chart has an anchor. Whenever a later chart contains that anchor, a map in the lower diagram must carry all the labels of the first chart to their places in the later one.
+
+1. [Comparison](MorassPatchComparison.lean) raises one joint occurrence of two anchors above both sources, then uses the anchor conditions to obtain a common refinement.
+2. [Projection](MorassLabelTraces.lean) collects the occurrences of a label into a set. Factorization and uniqueness of predecessors give coherence.
+3. [Comparison of labels](MorassPatchOrder.lean) orients each pair by the ordinal order in a common refinement. An [internal injection](MorassPatchFamily.lean) preserves the size bound needed for terminal extension.
+
+When common refinements are available directly, use [patchTop_derives](MorassPatchTop.lean). Both derivations have versions relativized to L over ZF. Constructing suitable partial labellings in L remains a separate obligation.
+
 ### Verification
 
-Run `./verify.ps1` here, optionally passing `-YesMetaPath` after building the pinned dependencies as in [CI](../.github/workflows/lean.yml). The script writes `verification.json` for the local checkout. [Audit](Audit.lean) checks 223 named declarations and the types of the object derivations, then visits every imported project declaration. The only permitted axiom dependencies are `propext`, `Classical.choice` and `Quot.sound`.
+Run `./verify.ps1` here, optionally passing `-YesMetaPath` after building the pinned dependencies as in [CI](../.github/workflows/lean.yml). The script writes `verification.json` for the local checkout. [Audit](Audit.lean) checks 240 named declarations and the types of the object derivations, then visits every imported project declaration. The only permitted axiom dependencies are `propext`, `Classical.choice` and `Quot.sound`.
