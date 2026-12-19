@@ -34,30 +34,36 @@ structure Numbered (Z : M.Models ZF) (D h P T w : M.Domain) : Prop extends Line 
   bij : M.IsSetBijectionFromTo (pairs Z) T P w
   order : ∀ {p q x y}, Rd_entry_d p x T → Rd_entry_d q y T → (Below_d D p q ↔ M.mem x y)
 
-theoremₛ Line.enumerate (ctx : Line Z D h P) : ∃ T w, Numbered Z D h P T w := by
+theoremₛ Line.rank_subset (ctx : Line Z D h P) (sub : M.MemberSubset A P) :
+    ∃ w F, M.IsOrdinal w ∧ M.IsSetBijectionFromTo (pairs Z) F A w ∧
+      ∀ q r x y, Rd_entry_d q x F → Rd_entry_d r y F → (Below_d D q r ↔ M.mem x y) := by
   let I := pairs Z
-  obtainₛ W, _rel, read := ⟪p, q ∈ P | Below_d(D,p,q)⟫ using I
-  have o : Fine.Order W P := by
+  obtainₛ W, _rel, read := ⟪p, q ∈ A | Below_d(D,p,q)⟫ using I
+  have o : Fine.Order W A := by
     constructor
     · intro p mp r
-      exact (ctx.path mp).ne ((read _ _).mp r).2.2 Z rfl
+      exact (ctx.path (sub _ mp)).ne ((read _ _).mp r).2.2 Z rfl
     · intro p q t mp mq mt a b
-      exact (read _ _).mpr ⟨mp,mt,ctx.trans (ctx.path mp) (ctx.path mq) (ctx.path mt)
-        ((read _ _).mp a).2.2 ((read _ _).mp b).2.2⟩
+      exact (read _ _).mpr ⟨mp,mt,ctx.trans (ctx.path (sub _ mp)) (ctx.path (sub _ mq))
+        (ctx.path (sub _ mt)) ((read _ _).mp a).2.2 ((read _ _).mp b).2.2⟩
     · intro p q mp mq
-      rcases ctx.cmp mp mq with e|a|b
+      rcases ctx.cmp (sub _ mp) (sub _ mq) with e|a|b
       · exact .inl e
       · exact .inr (.inl ((read _ _).mpr ⟨mp,mq,a⟩))
       exact .inr (.inr ((read _ _).mpr ⟨mq,mp,b⟩))
-    · intro A sub ne
-      obtain ⟨p,mp,s⟩ := ctx.least A sub ne
-      exact ⟨p,mp,fun q mq => (s _ mq).imp id fun a => (read _ _).mpr ⟨sub _ mp,sub _ mq,a⟩⟩
+    · intro B ba ne
+      obtain ⟨p,mp,s⟩ := ctx.least B (fun x xb => sub _ (ba x xb)) ne
+      exact ⟨p,mp,fun q mq => (s _ mq).imp id fun a => (read _ _).mpr ⟨ba _ mp,ba _ mq,a⟩⟩
   obtain ⟨w,T,wo,bij,ord⟩ := o.rank Z
-  refine ⟨T,w,ctx,wo,bij,?_⟩
+  refine ⟨w,T,wo,bij,?_⟩
   intro p q x y a b
   exact (and_iff_right (bij.1.1.input_mem_of_pairMember b)).symm.trans
     ((and_iff_right (bij.1.1.input_mem_of_pairMember a)).symm.trans
     ((read _ _).symm.trans (ord _ _ _ _ a b)))
+
+theoremₛ Line.enumerate (ctx : Line Z D h P) : ∃ T w, Numbered Z D h P T w := by
+  obtain ⟨w,T,wo,bij,ord⟩ := ctx.rank_subset (sub_id _)
+  exact ⟨T,w,ctx,wo,bij,fun {_ _ _ _} => ord _ _ _ _⟩
 
 namespace Numbered
 variable (ctx : Numbered Z D h P T w)
