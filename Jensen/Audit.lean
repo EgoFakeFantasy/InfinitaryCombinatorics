@@ -1,3 +1,4 @@
+import MorassCoordinateAgreement
 import MorassFactorPrefix
 import MorassSelectedAgreement
 import MorassBoundedCharts
@@ -33,6 +34,10 @@ import Lean
 section
 open YesMetaZFC YesMetaZFC.SetTheory YesMetaZFC.SetTheory.InnerModel
 open YesMetaZFC.SetTheory.Definitional.Project InfinitaryCombinatorics.Jensen
+
+example : Derives ZFL Morass.canonicalCharts := Morass.canonicalCharts_derives
+
+example : Derives ZF (Thinning.inL Morass.canonicalCharts) := Morass.canonicalCharts_in_L_derives
 
 example : Derives ZFL Morass.factorCharts := Morass.factorCharts_derives
 
@@ -130,6 +135,18 @@ the transitive dependencies of all declarations in this project. -/
 open Lean Elab Command in
 run_elab do
   let roots := #[
+    `InfinitaryCombinatorics.Jensen.Morass.Rejects_d.excludes,
+    `InfinitaryCombinatorics.Jensen.Morass.catalog,
+    `InfinitaryCombinatorics.Jensen.Morass.Canonical_d.unique,
+    `InfinitaryCombinatorics.Jensen.Morass.injection_image,
+    `InfinitaryCombinatorics.Jensen.Morass.Catalog_d.collapse,
+    `InfinitaryCombinatorics.Jensen.Morass.Catalog_d.read,
+    `InfinitaryCombinatorics.Jensen.Morass.selected_read,
+    `InfinitaryCombinatorics.Jensen.Morass.TraceRead_d.factor,
+    `InfinitaryCombinatorics.Jensen.Morass.TraceRead_d.agree,
+    `InfinitaryCombinatorics.Jensen.Morass.coordinate_agreement,
+    `InfinitaryCombinatorics.Jensen.Morass.canonicalCharts_derives,
+    `InfinitaryCombinatorics.Jensen.Morass.canonicalCharts_in_L_derives,
     `InfinitaryCombinatorics.Jensen.Morass.factor_on,
     `InfinitaryCombinatorics.Jensen.Morass.before_in_range,
     `InfinitaryCombinatorics.Jensen.Morass.selected_monotone,

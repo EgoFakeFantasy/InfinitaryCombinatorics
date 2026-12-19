@@ -1,4 +1,4 @@
-import MorassFactorPrefix
+import MorassCoordinateAgreement
 
 /-! # One bound for every chart domain at a row
 
@@ -53,7 +53,19 @@ set_predicate FactorCharts_d / factorCharts_m () in M using I :=
 
 def factorCharts : Sentence := ⟨factorCharts_m,factorCharts_m_freeClosed⟩
 
-theoremₛ factorCharts_models (H : M.Models ZFL) : M.SatisfiesSentence factorCharts := by
+variable (I : kpair_convention_l.Interpretation M) in
+set_predicate CanonicalCharts_d / canonicalCharts_m () in M using I :=
+  ⟪∀ ω κ θ, Formula.satisfies_isOmega_iff(ω) → ω ∈ κ →
+    Formula.satisfies_isRegularCardinal_iff(κ) → hartogs_sat_l(θ,κ) →
+    ∃ Q, OrdinalFamily_d(κ,θ,Q) ∧ (∀ i, Agree_d(i,Q)) ∧
+      (∀ i F, rd_entry0_sat_l(i,F,Q) → TraceRead_d(ω,κ,i,F)) ∧
+      CoordinateAgreement_d(κ,θ,Q) ∧ InitialMaps_d(κ,θ,Q) ∧ FactorAgreement_d(κ,θ,Q) ∧
+      ∀ i ∈ κ, ∃ d ∈ κ, ∀ F, rd_entry0_sat_l(i,F,Q) →
+        ∀ x y, rd_entry0_sat_l(x,y,F) → x ∈ d⟫
+
+def canonicalCharts : Sentence := ⟨canonicalCharts_m,canonicalCharts_m_freeClosed⟩
+
+theoremₛ canonicalCharts_models (H : M.Models ZFL) : M.SatisfiesSentence canonicalCharts := by
   let Z := lZF H
   have vl := H.2 _ .constructible
   rw [Structure.satisfiesSentence_iff]
@@ -63,30 +75,37 @@ theoremₛ factorCharts_models (H : M.Models ZFL) : M.SatisfiesSentence factorCh
     ((Structure.satisfiesSentence_iff M Axioms.vl_axiom).mp vl f)
   have charts := (clubCharts_sat_l (pairs Z) Z.1 ρ).mp
     ((Structure.satisfiesSentence_iff _ _).mp (clubCharts_models H) f)
-  apply (factorCharts_sat_l (pairs Z) Z.1 ρ).mpr
+  apply (canonicalCharts_sat_l (pairs Z) Z.1 ρ).mpr
   intro ω κ θ hw wk reg ht
   have base : Base Z ω κ := ⟨js_zfc_l Z vl,hw,wk,reg⟩
   obtain ⟨μ,mk,interval⟩ := base.intervals
-  obtain ⟨_,T,_,layer,tt⟩ := layers_cofinal Z hw all θ
-  obtain ⟨G,g⟩ := failures Z ((few_mem Z mk).strict reg.isCardinal) T
   obtain ⟨J,table⟩ := injection_table Z ht
+  obtain ⟨Y,y⟩ := (pairs Z).total θ J
+  obtain ⟨_,T,_,layer,yt⟩ := layers_cofinal Z hw all Y
+  obtain ⟨tt,jt⟩ := y.mem_l M (layer.tr hw) yt
+  obtain ⟨G,g⟩ := failures Z ((few_mem Z mk).strict reg.isCardinal) T
+  obtain ⟨C,cat⟩ := catalog Z ht.1 (layer.well hw) (layer.tr hw) jt table
+  obtain ⟨S,tag⟩ := (pairs Z).total G C
   obtain ⟨D,rev⟩ := reverse_table Z ht.1 κ
   obtain ⟨K,pair⟩ := (pairs Z).total J D
-  obtain ⟨P,pack⟩ := triple_ex Z T G K
+  obtain ⟨P,pack⟩ := triple_ex Z T S K
   obtain ⟨A,U,L,B,W,E,pu,ku,src,rows,step⟩ := charts ω κ P hw wk reg
   have node := (rows _ _ _ _ _).mp src
   obtain ⟨_,l⟩ := node.2.1
   have arc : Archive Z ω U A := ⟨hw,l.tr hw,fun {_ _ _ _ _} => rows _ _ _ _ _⟩
   have good := arc.good src
-  have mem : M.mem θ U ∧ M.mem J U := by
-    obtain ⟨_,k,a⟩ := pack
-    obtain ⟨tu,v⟩ := a.mem_l M good.tr pu
-    exact ⟨good.tr _ tu _ tt,(pair.mem_l M good.tr (k.mem_l M good.tr v).2).1⟩
+  have tu : M.mem T U := by
+    obtain ⟨_,_,a⟩ := pack
+    exact (a.mem_l M good.tr pu).1
+  have mem : M.mem θ U ∧ M.mem J U := ⟨good.tr _ tu _ tt,good.tr _ tu _ jt⟩
   obtain ⟨R,r⟩ := label_set Z base.ord θ U B E P
   obtain ⟨Q,q⟩ := select_charts Z κ U B E P μ R
   have agree := selected_agreement base ht.1 node pack pair table rev r q
   suffices fam : OrdinalFamily_d κ θ Q by
-    refine ⟨Q,fam,agree,selected_initial base node pack pair table rev r q,
+    have read : ∀ i F, Rd_entry_d i F Q → TraceRead_d (pairs Z) ω κ i F :=
+      fun _ _ m => selected_read base node layer tu pack pair tag cat rev r q m
+    refine ⟨Q,fam,agree,read,coordinate_agreement base fam read,
+      selected_initial base node pack pair table rev r q,
       factor_agreement base fam agree,?_⟩
     intro i ik
     classical
@@ -104,7 +123,8 @@ theoremₛ factorCharts_models (H : M.Models ZFL) : M.SatisfiesSentence factorCh
     refine ⟨d,dk,?_⟩
     intro F m x y e
     obtain ⟨n,_,p,pp,X,V,j,h,iso,tr,fix,ki,inv⟩ := (q _ _).mp m
-    obtain ⟨tx,gx,_⟩ := hull_triple hw node pack h pp
+    obtain ⟨tx,sx,_⟩ := hull_triple hw node pack h pp
+    have gx := ((full_chart hw node h iso tr).2.1.kpair (by decide) sx tag).1
     obtain ⟨_,_,_,u,a⟩ := (r _ _).mp n
     obtain ⟨uk,arr⟩ := a.arrow
     exact (b p X V j gx tx h iso tr fix ki).2 θ u F (layer.tr hw _ tt) uk arr inv x
@@ -135,6 +155,24 @@ theoremₛ factorCharts_models (H : M.Models ZFL) : M.SatisfiesSentence factorCh
   · intro i F m
     obtain ⟨ik,α,at',u,uk,a,e,s,t,c⟩ := r.transition base ht.1 ((q _ _).mp m).1
     exact ⟨ik,α,at',u,uk,a,e,s,t,fun l H y il n => c l H y il ((q _ _).mp n).1⟩
+
+theoremₛ canonicalCharts_derives : Derives ZFL canonicalCharts :=
+  of_models (.zf .extensionality) fun _ => canonicalCharts_models
+
+theoremₛ canonicalCharts_in_L_derives : Derives ZF (inL canonicalCharts) :=
+  in_L _ fun _ => canonicalCharts_models
+
+theoremₛ factorCharts_models (H : M.Models ZFL) : M.SatisfiesSentence factorCharts := by
+  let Z := lZF H
+  rw [Structure.satisfiesSentence_iff]
+  intro f
+  let ρ : Env M 0 := ⟨Fin.elim0,f⟩
+  have rows := (canonicalCharts_sat_l (pairs Z) Z.1 ρ).mp
+    ((Structure.satisfiesSentence_iff _ _).mp (canonicalCharts_models H) f)
+  apply (factorCharts_sat_l (pairs Z) Z.1 ρ).mpr
+  intro ω κ θ hw wk reg ht
+  obtain ⟨Q,r,a,_,_,c,d,b⟩ := rows ω κ θ hw wk reg ht
+  exact ⟨Q,r,a,c,d,b⟩
 
 theoremₛ factorCharts_derives : Derives ZFL factorCharts :=
   of_models (.zf .extensionality) fun _ => factorCharts_models
