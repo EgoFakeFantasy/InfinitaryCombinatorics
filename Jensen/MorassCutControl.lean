@@ -66,22 +66,16 @@ theoremₛ FirstSpan_d.bound (loc : FirstSpan_d (pairs Z) ω A κ β U L B W E s
     h.1 co wk ky h.2.1.1
   exact loc.2.2.2.2.2 _ old ⟨q,fq,sub_comp h.2.1.2.1 h.1,fun _ c => sub_comp full (h.2.2 _ c)⟩
 
-theoremₛ cut_control (arc : Archive Z ω T A)
+theoremₛ hull_control (arc : Archive Z ω T A)
     (loc : FirstSpan_d (pairs Z) ω A κ β U L B W E s)
     (sm : SmallLimit_d (pairs Z) ω κ β) (wk : M.mem ω κ)
-    (fp : Finite_d (pairs Z) ω p) (pu : M.MemberSubset p U)
-    (old : Earlier_d W s v) :
-    ∃ V m, Controls_d (pairs Z) ω A κ β B v p V m := by
-  have kb := sm.1
-  have ko := sm.2.1.mem kb
+    (old : Earlier_d W s v) (fq : Finite_d (pairs Z) ω q) (kq : M.mem κ q)
+    (h : Hull_d U B v κ q q Y) :
+    ∃ V m j, Mc_iso_d Y V j ∧ M.TransitiveSet V ∧ Copies_d j q m ∧
+      Controls_d (pairs Z) ω A κ β B v q V m := by
+  have ko := sm.2.1.mem sm.1
   have src := arc.good loc.1
   have seg := loc.2.2.2.1.trans old.1
-  obtainₛ q, add := ⟪p ∪ {κ}⟫
-  have fq := ZF.finite_insert_l (pairs Z) Z arc.hw fp add
-  have ku := loc.2.1 _ kb
-  have qu : M.MemberSubset q U := fun x m =>
-    ((add x).mp m).elim (pu _) (fun eq => eq.symm ▸ ku)
-  obtain ⟨Y,h⟩ := (src.toBasis.cut seg.1).hull (src.tr _ ku) qu qu
   have cl := h.2.1.2.2.2
   obtain ⟨V,N,D,R,F,t,j,g,_,st,r⟩ := arc.collapse loc.1 seg h.1 cl.1 cl.2
   have dst := arc.good g
@@ -90,18 +84,37 @@ theoremₛ cut_control (arc : Archive Z ω T A)
     ⟨arc.hw,wx,h.1,src.tr,dst.tr,src.well,dst.well,r.sy.iso,r.order,r.pull⟩
   obtain ⟨_,⟨τ,u⟩,base,_⟩ := arc.read.mp loc.1
   obtain ⟨_,⟨η,l⟩,_⟩ := arc.read.mp g
-  have ky := h.2.1.2.1 _ ((add _).mpr (.inr rfl))
+  have ky := h.2.1.2.1 _ kq
   have kk := fix_visible_ordinal c ko ky h.2.1.1
   obtain ⟨b,bb,cap⟩ := loc.bound arc sm wk old fq h ky
   have low := sm.barrier u (base.closed arc.hw u h.1 cl.1) c wk ky h.2.1.1 l bb cap
   obtain ⟨m,cp⟩ := copy_ex Z c.iso h.2.1.2.1
-  refine ⟨V,m,cp.finite Z arc.hw c.iso fq,cp.right c.iso,c.tar kk,η,low,N,D,R,F,l,g,?_⟩
+  refine ⟨V,m,j,c.iso,c.vt,cp,cp.finite Z arc.hw c.iso fq,cp.right c.iso,c.tar kk,η,low,N,D,R,F,l,g,?_⟩
   intro a ak f
   have mir : Mirror Y V j B D v t := ⟨c.iso,r.base,r.sy.toMatch⟩
   have id' := fixes_transitive Z c.iso c.vt ko.transitive h.2.1.1
   have eq := mir.fixed Z cl.1 cl.2 dst.base.shut (dst.top.shut.mono st.1)
     id' (sub_id _) (fun _ x _ => x) (ko.transitive _ ak) cp
-  exact (eq.mpr (f.shrink st.1 (sub_id _))).shrink (sub_id _)
-    (fun x m => (add x).mpr (.inl m))
+  exact eq.mpr (f.shrink st.1 (sub_id _))
+
+theoremₛ cut_control (arc : Archive Z ω T A)
+    (loc : FirstSpan_d (pairs Z) ω A κ β U L B W E s)
+    (sm : SmallLimit_d (pairs Z) ω κ β) (wk : M.mem ω κ)
+    (fp : Finite_d (pairs Z) ω p) (pu : M.MemberSubset p U)
+    (old : Earlier_d W s v) :
+    ∃ V m, Controls_d (pairs Z) ω A κ β B v p V m := by
+  have kb := sm.1
+  have src := arc.good loc.1
+  have seg := loc.2.2.2.1.trans old.1
+  obtainₛ q, add := ⟪p ∪ {κ}⟫
+  have fq := ZF.finite_insert_l (pairs Z) Z arc.hw fp add
+  have ku := loc.2.1 _ kb
+  have qu : M.MemberSubset q U := fun x m =>
+    ((add x).mp m).elim (pu _) (fun eq => eq.symm ▸ ku)
+  obtain ⟨Y,h⟩ := (src.toBasis.cut seg.1).hull (src.tr _ ku) qu qu
+  obtain ⟨V,m,_,_,_,_,fm,mv,kv,η,low,N,D,R,F,l,g,test⟩ :=
+    hull_control arc loc sm wk old fq ((add _).mpr (.inr rfl)) h
+  exact ⟨V,m,fm,mv,kv,η,low,N,D,R,F,l,g,fun a ak f =>
+    (test a ak f).shrink (sub_id _) (fun x m => (add x).mpr (.inl m))⟩
 
 end InfinitaryCombinatorics.Jensen.Morass
