@@ -38,6 +38,10 @@ example {α θ : Ordinal.{u}} (h : RegularInL α) (t : SuccessorInL α θ) :
     ∃ R, LabelFamily α θ R ∧ BoundedDomains α θ R :=
   bounded_label_family h t
 
+example {α θ : Ordinal.{u}} (h : RegularInL α) (t : SuccessorInL α θ) :
+    ∃ R, LabelFamily α θ R ∧ CommonPrefixes α θ R ∧ BoundedDomains α θ R :=
+  prefix_label_family h t
+
 example : V.{u}.SatisfiesSentence (Jensen.Thinning.inL Jensen.Morass.statement) ↔
     ∀ α θ : Ordinal.{u}, RegularInL α → SuccessorInL α θ →
       Constructible.NativeMorass inner α θ :=
@@ -143,3 +147,5 @@ example : ∃ θ : Ordinal.{u}, (0 : Cardinal.{u}).ord < θ ∧
 #print axioms native_of_pair_maps
 #print axioms LabelFamily.bounded_iff
 #print axioms bounded_label_family
+#print axioms LabelFamily.prefix_iff
+#print axioms prefix_label_family

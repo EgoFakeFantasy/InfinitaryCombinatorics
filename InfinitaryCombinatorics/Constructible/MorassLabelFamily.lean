@@ -77,6 +77,51 @@ theorem bounded_label_family (h : RegularInL α) (t : SuccessorInL α θ) :
   obtain ⟨R,r,b⟩ := rows _ _ _ inner.omega (inner.into h.1) h.2 ((successor_iff _ _).mpr t)
   exact ⟨R,r,(LabelFamily.bounded_iff r).mpr b⟩
 
+/-- Compare positions by their ordinal indices even when the domains differ. -/
+def CommonPrefixes (α θ : Ordinal.{u}) (R : L.{u}.Domain) : Prop :=
+  ∀ (i : α.ToType) F G, Rd_entry_d (inner.point i) F R → Rd_entry_d (inner.point i) G R →
+    ∀ {δ ε : Ordinal.{u}} (f : δ.ToType ↪o θ.ToType) (g : ε.ToType ↪o θ.ToType),
+      inner.Represents F f → inner.Represents G g → ∀ x y, f x = g y →
+        typein (α := δ.ToType) (· < ·) x = typein (α := ε.ToType) (· < ·) y ∧
+          ∀ a < x, ∃ b < y, typein (α := δ.ToType) (· < ·) a = typein (α := ε.ToType) (· < ·) b ∧ f a = g b
+
+theorem LabelFamily.prefix_iff (r : LabelFamily α θ R) :
+    CommonPrefixes α θ R ↔ ∀ i, Agree_d i R := by
+  constructor
+  · intro rows i F G x y z m n e d
+    obtain ⟨i,rfl⟩ := inner.points (r.2.2 _ _ m).1
+    obtain ⟨_,_,f,p,_⟩ := r.read m
+    obtain ⟨_,_,g,q,_⟩ := r.read n
+    obtain ⟨x,rfl,rfl⟩ := p.pair e
+    obtain ⟨y,rfl,l⟩ := q.pair d
+    obtain ⟨eq,prior⟩ := rows i F G m n f g p q x y (inner.point_inj l)
+    refine ⟨congrArg inner.val eq,?_⟩
+    intro t tx s ts
+    obtain ⟨a,ax,rfl⟩ := inner.below tx
+    obtain ⟨b,_,ab,v⟩ := prior a ax
+    have pos : inner.point a = inner.point b := congrArg inner.val ab
+    rw [p.arrow.eq ts (p.2 a),pos,v]
+    exact q.2 b
+  intro agree i F G m n δ ε f g p q x y eq
+  have e := p.2 x
+  rw [eq] at e
+  obtain ⟨l,prior⟩ := agree _ _ _ _ _ _ m n e (q.2 y)
+  refine ⟨inner.injective l,?_⟩
+  intro a ax
+  have lt := inner.point_lt.mpr ax
+  obtain ⟨b,ab,v⟩ := q.pair (prior _ lt _ (p.2 a))
+  rw [ab,l] at lt
+  exact ⟨b,inner.point_lt.mp lt,inner.injective ab,inner.point_inj v⟩
+
+theorem prefix_label_family (h : RegularInL α) (t : SuccessorInL α θ) :
+    ∃ R, LabelFamily α θ R ∧ CommonPrefixes α θ R ∧ BoundedDomains α θ R := by
+  let f := fun _ : FreeVarId => inner.val α
+  let ρ : Env L 0 := ⟨Fin.elim0,f⟩
+  have rows := (prefixCharts_sat_l (pairs innerZF) innerZF.1 ρ).mp
+    ((Structure.satisfiesSentence_iff _ _).mp (prefixCharts_models zfl) f)
+  obtain ⟨R,r,a,b⟩ := rows _ _ _ inner.omega (inner.into h.1) h.2 ((successor_iff _ _).mpr t)
+  exact ⟨R,r,(LabelFamily.prefix_iff r).mpr a,(LabelFamily.bounded_iff r).mpr b⟩
+
 theorem LabelFamily.at_endpoint (r : LabelFamily α θ R) (β : θ.ToType) :
     ∃ C : Set α.ToType, (∀ i, ∃ j ∈ C, i < j) ∧ PcfProject.StrictLimitPoints C ⊆ C ∧
       ∀ i ∈ C, ∃ δ < α, ∃ f : δ.ToType ↪o θ.ToType,

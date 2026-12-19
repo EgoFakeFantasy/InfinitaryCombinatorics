@@ -1,3 +1,4 @@
+import MorassSelectedAgreement
 import MorassBoundedCharts
 import MorassCollapseBound
 import MorassOrdinalExtension
@@ -31,6 +32,10 @@ import Lean
 section
 open YesMetaZFC YesMetaZFC.SetTheory YesMetaZFC.SetTheory.InnerModel
 open YesMetaZFC.SetTheory.Definitional.Project InfinitaryCombinatorics.Jensen
+
+example : Derives ZFL Morass.prefixCharts := Morass.prefixCharts_derives
+
+example : Derives ZF (Thinning.inL Morass.prefixCharts) := Morass.prefixCharts_in_L_derives
 
 example : Derives ZFL Morass.boundedCharts := Morass.boundedCharts_derives
 
@@ -120,6 +125,15 @@ the transitive dependencies of all declarations in this project. -/
 open Lean Elab Command in
 run_elab do
   let roots := #[
+    `InfinitaryCombinatorics.Jensen.Morass.capture_via,
+    `InfinitaryCombinatorics.Jensen.Morass.reverse_table,
+    `InfinitaryCombinatorics.Jensen.Morass.same_trace_below,
+    `InfinitaryCombinatorics.Jensen.Morass.shared_prefix,
+    `InfinitaryCombinatorics.Jensen.Morass.trace_index,
+    `InfinitaryCombinatorics.Jensen.Morass.packed_tables,
+    `InfinitaryCombinatorics.Jensen.Morass.selected_agreement,
+    `InfinitaryCombinatorics.Jensen.Morass.prefixCharts_derives,
+    `InfinitaryCombinatorics.Jensen.Morass.prefixCharts_in_L_derives,
     `InfinitaryCombinatorics.Jensen.Morass.image_bound,
     `InfinitaryCombinatorics.Jensen.Morass.label_row_on_hull,
     `InfinitaryCombinatorics.Jensen.Morass.select_charts,

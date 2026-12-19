@@ -47,8 +47,9 @@ theoremₛ hull_triple (hw : M.IsOmega ω) (node : Node_d (pairs Z) ω U U L B W
   have pre := (a.closed hw o h.1).mp h.2.1.2.2.2.2
   exact (pre.all Z hw (l.tr hw) o h.1).triple (by decide) (h.2.1.2.1 _ m) pack
 
-theoremₛ packed_capture (node : Node_d (pairs Z) ω U U L B W E)
-    (good : RegularLevel Z ω U L B W E) (pack : Rd_triple_d P T G J)
+theoremₛ capture_via (node : Node_d (pairs Z) ω U U L B W E)
+    (good : RegularLevel Z ω U L B W E)
+    (getJ : ∀ {i p X}, Hull_d U B E i p p X → M.mem P p → M.mem J X)
     (table : InjectionTable_d (pairs Z) κ θ J) (ku : M.mem κ U)
     (ju : M.mem J U) (bu : M.mem β U) (bt : M.mem β θ) (ab : M.mem α β) :
     ∃ y, M.mem y κ ∧ ∀ i X, M.mem y i → TerminalHull_d U B E κ P β i X → M.mem α X := by
@@ -57,11 +58,19 @@ theoremₛ packed_capture (node : Node_d (pairs Z) ω U U L B W E)
   obtain ⟨q,_,d⟩ := label_parameters Z good.hw κ J β
   refine ⟨y,yk,?_⟩
   rintro i X yi ⟨p,e,h⟩
-  have jx := (hull_triple good.hw node pack h ((e _).mpr (.inr (.inl rfl)))).2.2
+  have jx := getJ h ((e _).mpr (.inr (.inl rfl)))
   have qx := d.sub (h.2.1.2.1 _ ((e _).mpr (.inl rfl))) jx
     (h.2.1.2.1 _ ((e _).mpr (.inr (.inr rfl))))
   have qu := d.sub ku ju bu
   obtain ⟨Y,g⟩ := good.hull (sub_comp h.2.1.1 h.1) qu qu
   exact g.below h (sub_id _) h.2.1.1 qx qx _ (get i Y yi ⟨q,d,g⟩)
+
+theoremₛ packed_capture (node : Node_d (pairs Z) ω U U L B W E)
+    (good : RegularLevel Z ω U L B W E) (pack : Rd_triple_d P T G J)
+    (table : InjectionTable_d (pairs Z) κ θ J) (ku : M.mem κ U)
+    (ju : M.mem J U) (bu : M.mem β U) (bt : M.mem β θ) (ab : M.mem α β) :
+    ∃ y, M.mem y κ ∧ ∀ i X, M.mem y i → TerminalHull_d U B E κ P β i X → M.mem α X := by
+  exact capture_via node good (fun h m => (hull_triple good.hw node pack h m).2.2)
+    table ku ju bu bt ab
 
 end InfinitaryCombinatorics.Jensen.Morass

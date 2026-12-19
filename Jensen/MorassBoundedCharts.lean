@@ -1,4 +1,4 @@
-import MorassRowCardinals
+import MorassSelectedAgreement
 
 /-! # One bound for every chart domain at a row
 
@@ -31,7 +31,18 @@ set_predicate BoundedCharts_d / boundedCharts_m () in M using I :=
 
 def boundedCharts : Sentence := ⟨boundedCharts_m,boundedCharts_m_freeClosed⟩
 
-theoremₛ boundedCharts_models (H : M.Models ZFL) : M.SatisfiesSentence boundedCharts := by
+variable (I : kpair_convention_l.Interpretation M) in
+set_predicate PrefixCharts_d / prefixCharts_m () in M using I :=
+  ⟪∀ ω κ θ, Formula.satisfies_isOmega_iff(ω) → ω ∈ κ →
+    Formula.satisfies_isRegularCardinal_iff(κ) → hartogs_sat_l(θ,κ) →
+    ∃ Q, OrdinalFamily_d(κ,θ,Q) ∧ (∀ i, Agree_d(i,Q)) ∧
+      ∀ i ∈ κ,
+        ∃ d ∈ κ, ∀ F, rd_entry0_sat_l(i,F,Q) →
+          ∀ x y, rd_entry0_sat_l(x,y,F) → x ∈ d⟫
+
+def prefixCharts : Sentence := ⟨prefixCharts_m,prefixCharts_m_freeClosed⟩
+
+theoremₛ prefixCharts_models (H : M.Models ZFL) : M.SatisfiesSentence prefixCharts := by
   let Z := lZF H
   have vl := H.2 _ .constructible
   rw [Structure.satisfiesSentence_iff]
@@ -41,14 +52,16 @@ theoremₛ boundedCharts_models (H : M.Models ZFL) : M.SatisfiesSentence bounded
     ((Structure.satisfiesSentence_iff M Axioms.vl_axiom).mp vl f)
   have charts := (clubCharts_sat_l (pairs Z) Z.1 ρ).mp
     ((Structure.satisfiesSentence_iff _ _).mp (clubCharts_models H) f)
-  apply (boundedCharts_sat_l (pairs Z) Z.1 ρ).mpr
+  apply (prefixCharts_sat_l (pairs Z) Z.1 ρ).mpr
   intro ω κ θ hw wk reg ht
   have base : Base Z ω κ := ⟨js_zfc_l Z vl,hw,wk,reg⟩
   obtain ⟨μ,mk,interval⟩ := base.intervals
   obtain ⟨_,T,_,layer,tt⟩ := layers_cofinal Z hw all θ
   obtain ⟨G,g⟩ := failures Z ((few_mem Z mk).strict reg.isCardinal) T
   obtain ⟨J,table⟩ := injection_table Z ht
-  obtain ⟨P,pack⟩ := triple_ex Z T G J
+  obtain ⟨D,rev⟩ := reverse_table Z ht.1 κ
+  obtain ⟨K,pair⟩ := (pairs Z).total J D
+  obtain ⟨P,pack⟩ := triple_ex Z T G K
   obtain ⟨A,U,L,B,W,E,pu,ku,src,rows,step⟩ := charts ω κ P hw wk reg
   have node := (rows _ _ _ _ _).mp src
   obtain ⟨_,l⟩ := node.2.1
@@ -57,10 +70,10 @@ theoremₛ boundedCharts_models (H : M.Models ZFL) : M.SatisfiesSentence bounded
   have mem : M.mem θ U ∧ M.mem J U := by
     obtain ⟨_,k,a⟩ := pack
     obtain ⟨tu,v⟩ := a.mem_l M good.tr pu
-    exact ⟨good.tr _ tu _ tt,(k.mem_l M good.tr v).2⟩
+    exact ⟨good.tr _ tu _ tt,(pair.mem_l M good.tr (k.mem_l M good.tr v).2).1⟩
   obtain ⟨R,r⟩ := label_set Z base.ord θ U B E P
   obtain ⟨Q,q⟩ := select_charts Z κ U B E P μ R
-  refine ⟨Q,⟨?_,?_,?_⟩,?_⟩
+  refine ⟨Q,⟨?_,?_,?_⟩,selected_agreement base ht.1 node pack pair table rev r q,?_⟩
   · intro β bt
     obtain ⟨p,fp,d⟩ := label_parameters Z hw κ P β
     have sub := d.sub ku pu (good.tr _ mem.1 _ bt)
@@ -74,7 +87,9 @@ theoremₛ boundedCharts_models (H : M.Models ZFL) : M.SatisfiesSentence bounded
     exact ⟨F,(q _ _).mpr ⟨(r _ _).mpr ⟨c.1.1 _ ic,β,bt,u,h⟩,
       mi,p,(d _).mpr (.inr (.inl rfl)),onRow⟩,h.endpoint⟩
   · intro β bt α ab
-    obtain ⟨y,yk,get⟩ := packed_capture node good pack table ku mem.2 (good.tr _ mem.1 _ bt) bt ab
+    obtain ⟨y,yk,get⟩ := capture_via node good
+      (fun h m => (packed_tables hw node pack pair h m).1)
+      table ku mem.2 (good.tr _ mem.1 _ bt) bt ab
     refine ⟨y,yk,?_⟩
     intro i F yi m e
     obtain ⟨_,_,t,_,a⟩ := (r _ _).mp ((q _ _).mp m).1
@@ -105,6 +120,24 @@ theoremₛ boundedCharts_models (H : M.Models ZFL) : M.SatisfiesSentence bounded
   obtain ⟨uk,arr⟩ := a.arrow
   exact (b p X V j gx tx h iso tr fix ki).2 θ u F (layer.tr hw _ tt) uk arr inv x
     (arr.fn.bound_l e).1
+
+theoremₛ prefixCharts_derives : Derives ZFL prefixCharts :=
+  of_models (.zf .extensionality) fun _ => prefixCharts_models
+
+theoremₛ prefixCharts_in_L_derives : Derives ZF (inL prefixCharts) :=
+  in_L _ fun _ => prefixCharts_models
+
+theoremₛ boundedCharts_models (H : M.Models ZFL) : M.SatisfiesSentence boundedCharts := by
+  let Z := lZF H
+  rw [Structure.satisfiesSentence_iff]
+  intro f
+  let ρ : Env M 0 := ⟨Fin.elim0,f⟩
+  have rows := (prefixCharts_sat_l (pairs Z) Z.1 ρ).mp
+    ((Structure.satisfiesSentence_iff _ _).mp (prefixCharts_models H) f)
+  apply (boundedCharts_sat_l (pairs Z) Z.1 ρ).mpr
+  intro ω κ θ hw wk reg ht
+  obtain ⟨Q,r,_,b⟩ := rows ω κ θ hw wk reg ht
+  exact ⟨Q,r,b⟩
 
 theoremₛ boundedCharts_derives : Derives ZFL boundedCharts :=
   of_models (.zf .extensionality) fun _ => boundedCharts_models
