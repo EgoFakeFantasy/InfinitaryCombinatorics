@@ -69,8 +69,9 @@ theoremₛ fixed (h : Level_d A U L B W E) (bl : M.IsLimitOrdinal β)
   exact ⟨i,Y,ib,bi,c.1,d.closed a.hw v c.1 cd,(t.closed a.hw (v.well a.hw) c.1).mp cf,
     iy,qy,c.fix_iff.mp f⟩
 
-theoremₛ bottom (h : Level_d A U L B W E) (bl : M.IsLimitOrdinal β)
-    (unc : ¬ M.IsCofinality (pairs Z) ω β) (bu : M.MemberSubset β U)
+/-- No cofinality restriction on β above ω. -/
+theoremₛ bottom_above_omega (h : Level_d A U L B W E) (bl : M.IsLimitOrdinal β)
+    (wb : M.mem ω β) (bu : M.MemberSubset β U)
     (low : Lower_d (pairs Z) ω A β U) (empty : ∀ e, ¬ M.mem e s) :
     ¬ Break_d (pairs Z) ω U B s β := by
   classical
@@ -86,11 +87,7 @@ theoremₛ bottom (h : Level_d A U L B W E) (bl : M.IsLimitOrdinal β)
   · subst γ
     have u := l.start.1
     have bw : M.MemberSubset β ω := u ▸ bu
-    apply unc
-    refine (ZF.cf_omega_countable_l (pairs Z) Z hw).mpr
-      ⟨β,⟨bl,sub_id _,fun x => ⟨bl.2.2 x,?_⟩⟩,ZF.exists_inclusionInjection Z (pairs Z) bw⟩
-    rintro ⟨y,yb,xy⟩
-    exact bl.1.transitive _ yb _ xy
+    exact KP.mem_irrefl_d (ZF.modelsKP Z) ω (bw _ wb)
   · have bv : M.MemberSubset β V := by
       intro x xb
       obtain ⟨y,yb,xy⟩ := bl.2.2 _ xb
@@ -114,6 +111,19 @@ theoremₛ bottom (h : Level_d A U L B W E) (bl : M.IsLimitOrdinal β)
   have bd := (height b).mpr ⟨rv b ((add b).mpr (.inr rfl)),bl.1.mem bb⟩
   exact finish db (v.ord.transitive _ bd) ((v.floor hw).lift hw v (sub_id _) U)
     height.sub pv (fun z zb zv => (height z).mpr ⟨zv,bl.1.mem zb⟩)
+
+theoremₛ bottom (h : Level_d A U L B W E) (bl : M.IsLimitOrdinal β)
+    (unc : ¬ M.IsCofinality (pairs Z) ω β) (bu : M.MemberSubset β U)
+    (low : Lower_d (pairs Z) ω A β U) (empty : ∀ e, ¬ M.mem e s) :
+    ¬ Break_d (pairs Z) ω U B s β := by
+  apply a.bottom_above_omega h bl _ bu low empty
+  apply lt_of_not_sub Z (a.hw.isOrdinal (ZF.modelsKP Z)) bl.1
+  intro bw
+  apply unc
+  refine (ZF.cf_omega_countable_l (pairs Z) Z a.hw).mpr
+    ⟨β,⟨bl,sub_id _,fun x => ⟨bl.2.2 x,?_⟩⟩,ZF.exists_inclusionInjection Z (pairs Z) bw⟩
+  rintro ⟨y,yb,xy⟩
+  exact bl.1.transitive _ yb _ xy
 
 end Archive
 

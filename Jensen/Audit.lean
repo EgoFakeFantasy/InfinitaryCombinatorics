@@ -1,3 +1,4 @@
+import MorassLocationClub
 import MorassEndAssembly
 import MorassAssembly
 import MorassComparisonStep
@@ -45,6 +46,10 @@ import Lean
 section
 open YesMetaZFC YesMetaZFC.SetTheory YesMetaZFC.SetTheory.InnerModel
 open YesMetaZFC.SetTheory.Definitional.Project InfinitaryCombinatorics.Jensen
+
+example : Derives ZFC Morass.locationClub := Morass.locationClub_derives
+
+example : Derives ZF (Thinning.inL Morass.locationClub) := Morass.locationClub_in_L_derives
 
 example : Derives ZFL Morass.endAssembly := Morass.endAssembly_derives
 
@@ -190,6 +195,37 @@ the transitive dependencies of all declarations in this project. -/
 open Lean Elab Command in
 run_elab do
   let roots := #[
+    `InfinitaryCombinatorics.Jensen.Morass.ReflectedBounds_d.directed,
+    `InfinitaryCombinatorics.Jensen.Morass.ReflectedBounds_d.before,
+    `InfinitaryCombinatorics.Jensen.Morass.OrdinalTrace_d.back,
+    `InfinitaryCombinatorics.Jensen.Morass.OrdinalTrace_d.forward,
+    `InfinitaryCombinatorics.Jensen.Morass.copy_members,
+    `InfinitaryCombinatorics.Jensen.Morass.OrdinalTrace_d.transfer,
+    `InfinitaryCombinatorics.Jensen.Morass.RequestedCut_d.pull,
+    `InfinitaryCombinatorics.Jensen.Morass.ReflectedBounds_d.image,
+    `InfinitaryCombinatorics.Jensen.Morass.ReflectedBounds_d.prior,
+    `InfinitaryCombinatorics.Jensen.Morass.ReflectedBounds_d.lower,
+    `InfinitaryCombinatorics.Jensen.Morass.ReflectedBounds_d.location,
+    `InfinitaryCombinatorics.Jensen.Morass.trace_location,
+    `InfinitaryCombinatorics.Jensen.Morass.reflecting_limit,
+    `InfinitaryCombinatorics.Jensen.Morass.ordinal_trace,
+    `InfinitaryCombinatorics.Jensen.Morass.ReflectingHull_d.condense,
+    `InfinitaryCombinatorics.Jensen.Morass.closed_max,
+    `InfinitaryCombinatorics.Jensen.Morass.greatest_reflecting_height,
+    `InfinitaryCombinatorics.Jensen.Morass.Base.common_stage,
+    `InfinitaryCombinatorics.Jensen.Morass.ReflectedBounds_d.full,
+    `InfinitaryCombinatorics.Jensen.Morass.Base.stage_of_table,
+    `InfinitaryCombinatorics.Jensen.Morass.SparseBasis.requests,
+    `InfinitaryCombinatorics.Jensen.Morass.BoundAt_d.mono,
+    `InfinitaryCombinatorics.Jensen.Morass.BoundStages.cuts,
+    `InfinitaryCombinatorics.Jensen.Morass.BoundStages.points,
+    `InfinitaryCombinatorics.Jensen.Morass.BoundStages.parameters,
+    `InfinitaryCombinatorics.Jensen.Morass.BoundStages.step,
+    `InfinitaryCombinatorics.Jensen.Morass.BoundStages.closed,
+    `InfinitaryCombinatorics.Jensen.Morass.BoundStages.club,
+    `InfinitaryCombinatorics.Jensen.Morass.location_bounds,
+    `InfinitaryCombinatorics.Jensen.Morass.locationClub_derives,
+    `InfinitaryCombinatorics.Jensen.Morass.locationClub_in_L_derives,
     `InfinitaryCombinatorics.Jensen.Morass.OrdinalFamily_d.limit_rows,
     `InfinitaryCombinatorics.Jensen.Morass.limit_segments,
     `InfinitaryCombinatorics.Jensen.Morass.NodeRows.length,
