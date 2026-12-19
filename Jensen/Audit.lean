@@ -1,3 +1,4 @@
+import MorassTerminalSystem
 import MorassClubCharts
 import MorassLocalTop
 import MorassMarkedLimit
@@ -27,6 +28,10 @@ import Lean
 section
 open YesMetaZFC YesMetaZFC.SetTheory YesMetaZFC.SetTheory.InnerModel
 open YesMetaZFC.SetTheory.Definitional.Project InfinitaryCombinatorics.Jensen
+
+example : Derives ZFL Morass.terminalSystem := Morass.terminalSystem_derives
+
+example : Derives ZF (Thinning.inL Morass.terminalSystem) := Morass.terminalSystem_in_L_derives
 
 example : Derives ZFL Morass.clubCharts := Morass.clubCharts_derives
 
@@ -96,6 +101,19 @@ the transitive dependencies of all declarations in this project. -/
 open Lean Elab Command in
 run_elab do
   let roots := #[
+    `InfinitaryCombinatorics.Jensen.Morass.injection_table,
+    `InfinitaryCombinatorics.Jensen.Morass.InjectionTable_d.recover,
+    `InfinitaryCombinatorics.Jensen.Morass.label_parameters,
+    `InfinitaryCombinatorics.Jensen.Morass.LabelParameters_d.sub,
+    `InfinitaryCombinatorics.Jensen.Morass.TerminalHull_d.nested,
+    `InfinitaryCombinatorics.Jensen.Morass.InjectionTable_d.capture,
+    `InfinitaryCombinatorics.Jensen.Morass.comparison_ex,
+    `InfinitaryCombinatorics.Jensen.Morass.Comparison_d.product,
+    `InfinitaryCombinatorics.Jensen.Morass.Comparison_d.compose,
+    `InfinitaryCombinatorics.Jensen.Morass.Comparison_d.preserves,
+    `InfinitaryCombinatorics.Jensen.Morass.compares,
+    `InfinitaryCombinatorics.Jensen.Morass.terminalSystem_derives,
+    `InfinitaryCombinatorics.Jensen.Morass.terminalSystem_in_L_derives,
     `InfinitaryCombinatorics.Jensen.Morass.Base.finite_seeds,
     `InfinitaryCombinatorics.Jensen.Morass.SparseBasis.small_hull,
     `InfinitaryCombinatorics.Jensen.Morass.Base.bounded,
