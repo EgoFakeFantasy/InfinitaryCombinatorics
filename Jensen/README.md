@@ -313,11 +313,17 @@ transition_derives 与 transition_in_L_derives 在 ZF 中分别证明转移图�
 
 [反向关系表](MorassReverseTable.lean) 让已有的逆像读取操作也能读取函数值。在[两个壳的交集](MorassCommonSlice.lean)中选取同一个单射，证明两壳在公共标记以下截取相同的序数集。[坍缩唯一性](MorassCommonPrefix.lean) 给出相同的坐标和前缀。[应用](MorassSelectedAgreement.lean) 对筛选后的全部图同时成立。
 
+### 任意公共标记处的初段分解
+
+[factorCharts_in_L_derives](MorassBoundedCharts.lean) 在同一个有界且具有公共前缀的图族上给出初段唯一分解。设 i ≤ j 且 F(x) = H(y)，其中 F、H 分别位于 i、j 行。则存在唯一的递增映射 f，定义域为 x + 1，满足 H ∘ f 在这个初段上等于 F，并且 f(x) = y。公共值可在两张图的内部。
+
+[迹的单调性](MorassTraceMonotone.lean) 给出先前各值的出现位置。[初段分解](MorassInitialComparison.lean) 与原有的末点分解共用 [factor_on](MorassRowComparison.lean)。[比较映射的相容性](MorassFactorPrefix.lean) 适用于目标的公共标记。若两个目标仅坐标相同，还需要额外论证。
+
 ### 验收
 
 本目录运行 `./verify.ps1`，或按[工作流](../.github/workflows/lean.yml)构建固定依赖后，运行 `./verify.ps1 -YesMetaPath <上游目录>`。脚本在本地生成 `verification.json`，请按提交核对实际检查记录。
 
-[Audit.lean](Audit.lean) 检查 307 个公共接口及对象推导的类型，并遍历导入的所有本库声明及其传递公理依赖，只接受 propext、Classical.choice、Quot.sound。
+[Audit.lean](Audit.lean) 检查 316 个公共接口及对象推导的类型，并遍历导入的所有本库声明及其传递公理依赖，只接受 propext、Classical.choice、Quot.sound。
 
 ## English
 
@@ -582,6 +588,12 @@ The bound concerns the designated T. Controlling the whole image of U and the co
 
 The [reverse table](MorassReverseTable.lean) lets the existing inverse lookup read forward values as well. Choosing one injection in the [intersection of two hulls](MorassCommonSlice.lean) gives identical traces below the common label. [Uniqueness of the collapse](MorassCommonPrefix.lean) identifies the positions and the prefixes. This applies to [all selected charts](MorassSelectedAgreement.lean).
 
+### Initial factors at an arbitrary shared label
+
+[factorCharts_in_L_derives](MorassBoundedCharts.lean) gives unique initial factors for the same bounded family with common prefixes. Let i ≤ j with charts F and H on those rows and F(x) = H(y). There is a unique increasing f on x + 1 for which H ∘ f agrees with F throughout that segment. It sends x to y. The common value can be internal to both charts.
+
+[Trace monotonicity](MorassTraceMonotone.lean) locates the earlier values. [Initial factorization](MorassInitialComparison.lean) uses [factor_on](MorassRowComparison.lean) just as endpoint factorization does. [Factor agreement](MorassFactorPrefix.lean) requires a shared target label. Agreement at a mere coincidence of target coordinates needs further work.
+
 ### Verification
 
-Run `./verify.ps1` here, optionally passing `-YesMetaPath` after building the pinned dependencies as in [CI](../.github/workflows/lean.yml). The script writes `verification.json` for the local checkout. [Audit](Audit.lean) checks 307 named declarations and the types of the object derivations, then visits every imported project declaration. The only permitted axiom dependencies are `propext`, `Classical.choice` and `Quot.sound`.
+Run `./verify.ps1` here, optionally passing `-YesMetaPath` after building the pinned dependencies as in [CI](../.github/workflows/lean.yml). The script writes `verification.json` for the local checkout. [Audit](Audit.lean) checks 316 named declarations and the types of the object derivations, then visits every imported project declaration. The only permitted axiom dependencies are `propext`, `Classical.choice` and `Quot.sound`.

@@ -1,3 +1,4 @@
+import MorassFactorPrefix
 import MorassSelectedAgreement
 import MorassBoundedCharts
 import MorassCollapseBound
@@ -32,6 +33,10 @@ import Lean
 section
 open YesMetaZFC YesMetaZFC.SetTheory YesMetaZFC.SetTheory.InnerModel
 open YesMetaZFC.SetTheory.Definitional.Project InfinitaryCombinatorics.Jensen
+
+example : Derives ZFL Morass.factorCharts := Morass.factorCharts_derives
+
+example : Derives ZF (Thinning.inL Morass.factorCharts) := Morass.factorCharts_in_L_derives
 
 example : Derives ZFL Morass.prefixCharts := Morass.prefixCharts_derives
 
@@ -125,6 +130,15 @@ the transitive dependencies of all declarations in this project. -/
 open Lean Elab Command in
 run_elab do
   let roots := #[
+    `InfinitaryCombinatorics.Jensen.Morass.factor_on,
+    `InfinitaryCombinatorics.Jensen.Morass.before_in_range,
+    `InfinitaryCombinatorics.Jensen.Morass.selected_monotone,
+    `InfinitaryCombinatorics.Jensen.Morass.initial_factor,
+    `InfinitaryCombinatorics.Jensen.Morass.selected_initial,
+    `InfinitaryCombinatorics.Jensen.Morass.factor_prefix_across,
+    `InfinitaryCombinatorics.Jensen.Morass.factor_agreement,
+    `InfinitaryCombinatorics.Jensen.Morass.factorCharts_derives,
+    `InfinitaryCombinatorics.Jensen.Morass.factorCharts_in_L_derives,
     `InfinitaryCombinatorics.Jensen.Morass.capture_via,
     `InfinitaryCombinatorics.Jensen.Morass.reverse_table,
     `InfinitaryCombinatorics.Jensen.Morass.same_trace_below,

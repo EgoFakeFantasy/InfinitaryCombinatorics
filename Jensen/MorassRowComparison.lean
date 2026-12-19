@@ -27,22 +27,14 @@ theoremₛ LabelRow_d.arrow (r : LabelRow_d θ κ U B E G α i u F) :
   obtain ⟨_,_,_,c,_⟩ := r
   exact ⟨c.1,c.2.1⟩
 
-theoremₛ LabelRow_d.factor (r : LabelRow_d θ κ U B E G α i u F)
-    (s : LabelRow_d θ κ U B E G β l v H) (base : Base Z ω κ)
-    (o : M.IsOrdinal θ) (bt : M.mem β θ) (il : M.MemberSubset i l)
-    (m : Rd_entry_d y α H) :
-    ∃ f, Arrow_d u v f ∧ Product_d f H F ∧
-      ∀ g, Arrow_d u v g → Product_d g H F → f = g := by
+/-- Factor precisely the inputs in s. Neither the target nor the
+source needs to be cut down to a new graph. -/
+theoremₛ factor_on (Z : M.Models ZF) (src : Arrow_d u θ F) (dst : Arrow_d v θ H)
+    (vo : M.IsOrdinal v) (hit : ∀ x, M.mem x s → ∃ z, Coincide_d F H x z) :
+    ∃ f, Arrow_d s v f ∧ Product_d f H F ∧
+      ∀ g, Arrow_d s v g → Product_d g H F → f = g := by
   let I := pairs Z
-  obtain ⟨_,src⟩ := r.arrow
-  obtain ⟨vk,dst⟩ := s.arrow
-  have vo := base.ord.mem vk
-  obtainₛ f, fn, val := ⟪x ∈ u ↦ z ∈ v | Coincide_d(F,H,x,z)⟫ using I
-  case total =>
-    intro x xu
-    obtain ⟨t,e⟩ := src.get xu
-    obtain ⟨z,d⟩ := r.includes s o bt il m e
-    exact ⟨z,t,e,d⟩
+  obtainₛ f, fn, val := ⟪x ∈ s ↦ z ∈ v | Coincide_d(F,H,x,z)⟫ using I
   case unique =>
     rintro x _ z w ⟨t,a,b⟩ ⟨p,c,d⟩
     obtain rfl := src.eq a c
@@ -66,5 +58,17 @@ theoremₛ LabelRow_d.factor (r : LabelRow_d θ κ U B E G α i u F)
   obtain ⟨_,_,b,c⟩ := (val _ _).mp xz
   obtain rfl := src.eq b (p _ _ _ xw a)
   exact dst.inj Z vo c a
+
+theoremₛ LabelRow_d.factor (r : LabelRow_d θ κ U B E G α i u F)
+    (s : LabelRow_d θ κ U B E G β l v H) (base : Base Z ω κ)
+    (o : M.IsOrdinal θ) (bt : M.mem β θ) (il : M.MemberSubset i l)
+    (m : Rd_entry_d y α H) :
+    ∃ f, Arrow_d u v f ∧ Product_d f H F ∧
+      ∀ g, Arrow_d u v g → Product_d g H F → f = g := by
+  apply factor_on Z r.arrow.2 s.arrow.2 (base.ord.mem s.arrow.1)
+  intro x xu
+  obtain ⟨t,e⟩ := r.arrow.2.get xu
+  obtain ⟨z,d⟩ := r.includes s o bt il m e
+  exact ⟨z,t,e,d⟩
 
 end InfinitaryCombinatorics.Jensen.Morass
