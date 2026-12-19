@@ -194,11 +194,21 @@ transition_derives 与 transition_in_L_derives 在 ZF 中分别证明转移图�
 
 [MorassCriterion](MorassCriterion.lean) 的 `criterion_derives` 证明，在 ZFC 中，对任意不可数正则 κ，删去映射族大小界 P1 得到的 `Frame_d` 与完整条件在**同一个图**上等价。后继处每个首段至多有两种延伸。极限处，先按像集的向下闭包分组，在组中固定一张参考映射。与它作共同分解后，中间层和到达中间层的第一张映射唯一决定原映射，见 [By_d.unique](MorassCuts.lean) 与 [Counting.limit](MorassCount.lean)。证明也处理像无界的组。`criterion_in_L_derives` 给出 ZF 上的 L 相对化。
 
+### 从路径族构造 morass 的极限层
+
+[MorassLimitStep](MorassLimitStep.lean) 给出了 ZF 推导 `limitStep_derives` 和相对化到 L 的 `limitStep_in_L_derives`。输入是极限高度以下的图、向下封闭的非空良序路径族 P，以及仅涉及旧层的条件 [Room_d](MorassRoom.lean)。这个条件要求每个路径坐标都能沿旧映射前进到某个闭初段中，且映射的整个值域落在该初段内。输出是以 P 的序型为宽度的新行及其全部入射映射。
+
+1. [Guide.path](MorassGuide.lean) 把共尾的相容坐标延伸为路径。[Path_d.prefix](MorassPrefixes.lean) 在指定坐标下方构造唯一的相容路径。
+2. [Line.enumerate](MorassEnumeration.lean) 复用平方证明的内部良序枚举。[Numbered.read_map](MorassGates.lean) 以路径的序号读出旧映射。
+3. [View_d.raise](MorassLift.lean) 把两个读法移到更高的公共初段。[Extension.build](MorassLimitRow.lean) 验证新行的全部条件。
+
+在 L 中递归选取满足上述条件且最终序型为 κ⁺ 的路径族，还需要单独证明。
+
 ### 验收
 
 本目录运行 `./verify.ps1`，或按[工作流](../.github/workflows/lean.yml)构建固定依赖后，运行 `./verify.ps1 -YesMetaPath <上游目录>`。脚本在本地生成 `verification.json`，请按提交核对实际检查记录。
 
-[Audit.lean](Audit.lean) 检查 131 个公共接口及对象推导的类型，并遍历导入的所有本库声明及其传递公理依赖，只接受 propext、Classical.choice、Quot.sound。
+[Audit.lean](Audit.lean) 检查 145 个公共接口及对象推导的类型，并遍历导入的所有本库声明及其传递公理依赖，只接受 propext、Classical.choice、Quot.sound。
 
 ## English
 
@@ -344,6 +354,16 @@ The seven witness tests in [ScheduleTasks](ScheduleTasks.lean) handle pairs, uni
 
 [MorassCriterion](MorassCriterion.lean) proves that for uncountable regular κ the map bound P1 follows in ZFC from the remaining clauses for the **same diagram**. At successors each first leg has at most two extensions. At limits, group the maps by the downward closure of their images and fix a reference map in each nonempty group. In a common factorization with it, the middle index and the first leg determine the map, even for cofinal images. See [By_d.unique](MorassCuts.lean) and [Counting.limit](MorassCount.lean). The endpoints are `criterion_derives` and its relativization `criterion_in_L_derives` over ZF.
 
+### Constructing a limit row from paths
+
+[MorassLimitStep](MorassLimitStep.lean) proves `limitStep_derives` in ZF and its relativization `limitStep_in_L_derives`. Start with a diagram below a limit height, a nonempty downward closed well-ordered family P of paths, and [Room_d](MorassRoom.lean). This last condition concerns only earlier levels. Each path coordinate must continue along an old map whose entire range fits into a closed prefix at the later coordinate, possibly under a larger path. The new row has width equal to the order type of P.
+
+1. [Guide.path](MorassGuide.lean) extends compatible cofinal data. [Path_d.prefix](MorassPrefixes.lean) constructs the unique compatible path below a given coordinate.
+2. [Line.enumerate](MorassEnumeration.lean) reuses the internal ranking theorem from the square proof. [Numbered.read_map](MorassGates.lean) interprets an old map by path ranks.
+3. [View_d.raise](MorassLift.lean) lets two maps share a later prefix. [Extension.build](MorassLimitRow.lean) verifies all row clauses.
+
+The recursive choice of these families in L with final order type κ⁺ remains a separate existence problem.
+
 ### Verification
 
-Run `./verify.ps1` here, optionally passing `-YesMetaPath` after building the pinned dependencies as in [CI](../.github/workflows/lean.yml). The script writes `verification.json` for the local checkout. [Audit](Audit.lean) checks 131 named declarations and the types of the object derivations, then visits every imported project declaration. The only permitted axiom dependencies are `propext`, `Classical.choice` and `Quot.sound`.
+Run `./verify.ps1` here, optionally passing `-YesMetaPath` after building the pinned dependencies as in [CI](../.github/workflows/lean.yml). The script writes `verification.json` for the local checkout. [Audit](Audit.lean) checks 145 named declarations and the types of the object derivations, then visits every imported project declaration. The only permitted axiom dependencies are `propext`, `Classical.choice` and `Quot.sound`.

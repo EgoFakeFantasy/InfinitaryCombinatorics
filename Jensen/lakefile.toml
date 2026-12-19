@@ -1,6 +1,6 @@
 name = "icJensen"
 version = "0.3.0"
-defaultTargets = ["Jensen", "Thinning", "Transitions", "System", "CollapseLevels", "Width", "SquareRank", "SquareTransfer", "SquareStatement", "SquareLadder", "SquareCompletion", "SquarePullback", "SquareTrace", "SquareRecursion", "SquareCompression", "SquareTail", "SquareReduction", "FineClosure", "FineUnion", "FineCuts", "FineFixed", "FineReach", "FineContinuity", "FineCaps", "FinePeak", "FineSteering", "FineGuide", "FineTail", "FineFinal", "FineAccumulation", "FineRow", "FineCopies", "FineMatch", "FineProjection", "FineTransport", "FineCondensed", "FineWindow", "FineRestriction", "FineAgreement", "FineTrace", "FineColex", "FineParameter", "FineChain", "FineBounded", "FineSparse", "FineSmallHull", "FineCofinal", "FineCases", "FineLocation", "FineHierarchy", "FineGeneration", "FineMinimality", "FineAssembly", "FineWitness", "MicroQuery", "MicroSuccessor", "MicroNames", "MicroOrder", "MicroOperator", "MicroRecursion", "MicroLimits", "MicroInitial", "MicroContinuity", "MicroHierarchy", "MicroRud", "MicroClosed", "MicroClass", "MicroModel", "MicroCofinality", "ScheduleFinite", "ScheduleTasks", "ScheduleBatch", "ScheduleGrid", "ScheduleOrder", "ScheduleTop", "ScheduleTests", "ScheduleDecode", "ScheduleMap", "ScheduleFiber", "ScheduleAbsolute", "ScheduleNormalize", "ScheduleAnswers", "ScheduleProjection", "BaseOrigin", "BaseTasks", "BaseStock", "BaseSlice", "BaseSpan", "BaseExtension", "BaseCompact", "BaseArchive", "BaseBottom", "Condensation", "CondenseNames", "CondenseOrder", "CondenseSpan", "CondenseSuccessor", "CondenseCover", "CondenseSection", "CondenseHeight", "CondenseLocal", "CondenseLevels", "SquareConstructible", "SquareOrdinal", "SquareHeight", "SquareGraph", "SquareInheritance", "MorassDiagram", "MorassStatement", "MorassArrows", "MorassAgreement", "MorassSmall", "MorassCuts", "MorassCount", "MorassWidth", "MorassCriterion"]
+defaultTargets = ["Jensen", "Thinning", "Transitions", "System", "CollapseLevels", "Width", "SquareRank", "SquareTransfer", "SquareStatement", "SquareLadder", "SquareCompletion", "SquarePullback", "SquareTrace", "SquareRecursion", "SquareCompression", "SquareTail", "SquareReduction", "FineClosure", "FineUnion", "FineCuts", "FineFixed", "FineReach", "FineContinuity", "FineCaps", "FinePeak", "FineSteering", "FineGuide", "FineTail", "FineFinal", "FineAccumulation", "FineRow", "FineCopies", "FineMatch", "FineProjection", "FineTransport", "FineCondensed", "FineWindow", "FineRestriction", "FineAgreement", "FineTrace", "FineColex", "FineParameter", "FineChain", "FineBounded", "FineSparse", "FineSmallHull", "FineCofinal", "FineCases", "FineLocation", "FineHierarchy", "FineGeneration", "FineMinimality", "FineAssembly", "FineWitness", "MicroQuery", "MicroSuccessor", "MicroNames", "MicroOrder", "MicroOperator", "MicroRecursion", "MicroLimits", "MicroInitial", "MicroContinuity", "MicroHierarchy", "MicroRud", "MicroClosed", "MicroClass", "MicroModel", "MicroCofinality", "ScheduleFinite", "ScheduleTasks", "ScheduleBatch", "ScheduleGrid", "ScheduleOrder", "ScheduleTop", "ScheduleTests", "ScheduleDecode", "ScheduleMap", "ScheduleFiber", "ScheduleAbsolute", "ScheduleNormalize", "ScheduleAnswers", "ScheduleProjection", "BaseOrigin", "BaseTasks", "BaseStock", "BaseSlice", "BaseSpan", "BaseExtension", "BaseCompact", "BaseArchive", "BaseBottom", "Condensation", "CondenseNames", "CondenseOrder", "CondenseSpan", "CondenseSuccessor", "CondenseCover", "CondenseSection", "CondenseHeight", "CondenseLocal", "CondenseLevels", "SquareConstructible", "SquareOrdinal", "SquareHeight", "SquareGraph", "SquareInheritance", "MorassDiagram", "MorassStatement", "MorassArrows", "MorassAgreement", "MorassSmall", "MorassCuts", "MorassCount", "MorassWidth", "MorassCriterion", "MorassEdges", "MorassDescend", "MorassPaths", "MorassGuide", "MorassRays", "MorassPrefixes", "MorassBranch", "MorassChains", "MorassEnumeration", "MorassGates", "MorassLift", "MorassRoom", "MorassLimitRow", "MorassLimitStep"]
 
 [[lean_lib]]
 name = "Jensen"
@@ -354,3 +354,45 @@ name = "MorassWidth"
 
 [[lean_lib]]
 name = "MorassCriterion"
+
+[[lean_lib]]
+name = "MorassEdges"
+
+[[lean_lib]]
+name = "MorassDescend"
+
+[[lean_lib]]
+name = "MorassPaths"
+
+[[lean_lib]]
+name = "MorassGuide"
+
+[[lean_lib]]
+name = "MorassRays"
+
+[[lean_lib]]
+name = "MorassPrefixes"
+
+[[lean_lib]]
+name = "MorassBranch"
+
+[[lean_lib]]
+name = "MorassChains"
+
+[[lean_lib]]
+name = "MorassEnumeration"
+
+[[lean_lib]]
+name = "MorassGates"
+
+[[lean_lib]]
+name = "MorassLift"
+
+[[lean_lib]]
+name = "MorassRoom"
+
+[[lean_lib]]
+name = "MorassLimitRow"
+
+[[lean_lib]]
+name = "MorassLimitStep"
