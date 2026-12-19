@@ -307,11 +307,17 @@ transition_derives 与 transition_in_L_derives 在 ZF 中分别证明转移图�
 
 [筛选](MorassChartSelection.lean) 保留带坍缩见证的完整图，去掉有界首段。若 κ 是后继基数，在尾段应用指定层的统一界。若 κ 是极限基数，[较小正则基数](MorassRowCardinals.lean) 直接控制每个壳的大小。定义域的上界仍未给出能同时实现所有比较映射的窄图。
 
+### 同一行的公共前缀
+
+[prefixCharts_in_L_derives](MorassBoundedCharts.lean) 在同一个有统一定义域界的图族上证明 `Agree_d`。同一行任意两张图只要取到同一个值，就在该值处有相同坐标，且此前的所有取值相同。末值和定义域可以不同。
+
+[反向关系表](MorassReverseTable.lean) 让已有的逆像读取操作也能读取函数值。在[两个壳的交集](MorassCommonSlice.lean)中选取同一个单射，证明两壳在公共标记以下截取相同的序数集。[坍缩唯一性](MorassCommonPrefix.lean) 给出相同的坐标和前缀。[应用](MorassSelectedAgreement.lean) 对筛选后的全部图同时成立。
+
 ### 验收
 
 本目录运行 `./verify.ps1`，或按[工作流](../.github/workflows/lean.yml)构建固定依赖后，运行 `./verify.ps1 -YesMetaPath <上游目录>`。脚本在本地生成 `verification.json`，请按提交核对实际检查记录。
 
-[Audit.lean](Audit.lean) 检查 298 个公共接口及对象推导的类型，并遍历导入的所有本库声明及其传递公理依赖，只接受 propext、Classical.choice、Quot.sound。
+[Audit.lean](Audit.lean) 检查 307 个公共接口及对象推导的类型，并遍历导入的所有本库声明及其传递公理依赖，只接受 propext、Classical.choice、Quot.sound。
 
 ## English
 
@@ -570,6 +576,12 @@ The bound concerns the designated T. Controlling the whole image of U and the co
 
 [Selection](MorassChartSelection.lean) keeps complete graphs backed by collapses and discards a bounded initial segment. At a successor cardinal the protected layer controls the tail. At a limit cardinal [smaller regular cardinals](MorassRowCardinals.lean) bound the hulls directly. Realizing the comparisons in a single narrow diagram remains a separate step.
 
+### Common prefixes within a row
+
+[prefixCharts_in_L_derives](MorassBoundedCharts.lean) establishes `Agree_d` for the very same family with bounded domains. Two charts at the same row that attain a common value agree on its position and on every earlier value. Their domains and endpoints can differ.
+
+The [reverse table](MorassReverseTable.lean) lets the existing inverse lookup read forward values as well. Choosing one injection in the [intersection of two hulls](MorassCommonSlice.lean) gives identical traces below the common label. [Uniqueness of the collapse](MorassCommonPrefix.lean) identifies the positions and the prefixes. This applies to [all selected charts](MorassSelectedAgreement.lean).
+
 ### Verification
 
-Run `./verify.ps1` here, optionally passing `-YesMetaPath` after building the pinned dependencies as in [CI](../.github/workflows/lean.yml). The script writes `verification.json` for the local checkout. [Audit](Audit.lean) checks 298 named declarations and the types of the object derivations, then visits every imported project declaration. The only permitted axiom dependencies are `propext`, `Classical.choice` and `Quot.sound`.
+Run `./verify.ps1` here, optionally passing `-YesMetaPath` after building the pinned dependencies as in [CI](../.github/workflows/lean.yml). The script writes `verification.json` for the local checkout. [Audit](Audit.lean) checks 307 named declarations and the types of the object derivations, then visits every imported project declaration. The only permitted axiom dependencies are `propext`, `Classical.choice` and `Quot.sound`.
