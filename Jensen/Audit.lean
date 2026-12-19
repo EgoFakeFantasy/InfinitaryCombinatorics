@@ -1,3 +1,4 @@
+import MorassEndpointDichotomy
 import MorassGeneratedLocations
 import MorassLocationClub
 import MorassEndAssembly
@@ -47,6 +48,11 @@ import Lean
 section
 open YesMetaZFC YesMetaZFC.SetTheory YesMetaZFC.SetTheory.InnerModel
 open YesMetaZFC.SetTheory.Definitional.Project InfinitaryCombinatorics.Jensen
+
+example : Derives ZF Morass.endpointDichotomy := Morass.endpointDichotomy_derives
+
+example : Derives ZF (Thinning.inL Morass.endpointDichotomy) :=
+  Morass.endpointDichotomy_in_L_derives
 
 example : Derives ZFL Morass.generatedLocations := Morass.generatedLocations_derives
 
@@ -201,6 +207,26 @@ the transitive dependencies of all declarations in this project. -/
 open Lean Elab Command in
 run_elab do
   let roots := #[
+    `InfinitaryCombinatorics.Jensen.Morass.cut_mono,
+    `InfinitaryCombinatorics.Jensen.Morass.cut_capture,
+    `InfinitaryCombinatorics.Jensen.Morass.ReflectedBounds_d.above,
+    `InfinitaryCombinatorics.Jensen.Morass.ReflectingHull_d.openCut,
+    `InfinitaryCombinatorics.Jensen.Morass.active_above,
+    `InfinitaryCombinatorics.Jensen.Morass.common_predecessor,
+    `InfinitaryCombinatorics.Jensen.Morass.Expanded.sub,
+    `InfinitaryCombinatorics.Jensen.Morass.Expanded.bound,
+    `InfinitaryCombinatorics.Jensen.Morass.Expanded.cofinal,
+    `InfinitaryCombinatorics.Jensen.Morass.Expanded.reflects_between,
+    `InfinitaryCombinatorics.Jensen.Morass.Expanded.reflects,
+    `InfinitaryCombinatorics.Jensen.Morass.ReflectedBounds_d.restrict,
+    `InfinitaryCombinatorics.Jensen.Morass.Expanded.all_of_cofinal,
+    `InfinitaryCombinatorics.Jensen.Morass.Expanded.cofinal_of_all,
+    `InfinitaryCombinatorics.Jensen.Morass.Expanded.intermediate,
+    `InfinitaryCombinatorics.Jensen.Morass.Expanded.move,
+    `InfinitaryCombinatorics.Jensen.Morass.ReflectingHull_d.expand,
+    `InfinitaryCombinatorics.Jensen.Morass.Expanded.companion,
+    `InfinitaryCombinatorics.Jensen.Morass.endpointDichotomy_derives,
+    `InfinitaryCombinatorics.Jensen.Morass.endpointDichotomy_in_L_derives,
     `InfinitaryCombinatorics.Jensen.Morass.EarlierTable_d.initial,
     `InfinitaryCombinatorics.Jensen.Morass.EarlierTable_d.generates,
     `InfinitaryCombinatorics.Jensen.Morass.FullStages.step,
