@@ -1,3 +1,4 @@
+import MorassCrossingSupply
 import MorassCommonChart
 import MorassSpanFactor
 import MorassFirstSpan
@@ -52,6 +53,11 @@ import Lean
 section
 open YesMetaZFC YesMetaZFC.SetTheory YesMetaZFC.SetTheory.InnerModel
 open YesMetaZFC.SetTheory.Definitional.Project InfinitaryCombinatorics.Jensen
+
+example : Derives ZFL Morass.crossingSupply := Morass.crossingSupply_derives
+
+example : Derives ZF (Thinning.inL Morass.crossingSupply) :=
+  Morass.crossingSupply_in_L_derives
 
 example : Derives ZF Morass.commonChart := Morass.commonChart_derives
 
@@ -246,6 +252,69 @@ the transitive dependencies of all declarations in this project. -/
 open Lean Elab Command in
 run_elab do
   let roots := #[
+    `InfinitaryCombinatorics.Jensen.Morass.least_hit,
+    `InfinitaryCombinatorics.Jensen.Morass.HitsSet_d.enlarge,
+    `InfinitaryCombinatorics.Jensen.Morass.keep_hits,
+    `InfinitaryCombinatorics.Jensen.Morass.KeepsHits_d.mono,
+    `InfinitaryCombinatorics.Jensen.Morass.CutTest_d.mono,
+    `InfinitaryCombinatorics.Jensen.Morass.cut_test,
+    `InfinitaryCombinatorics.Jensen.Morass.RecoveryStage_d.mono,
+    `InfinitaryCombinatorics.Jensen.Morass.recover_stage,
+    `InfinitaryCombinatorics.Jensen.Morass.SparseBasis.active_family,
+    `InfinitaryCombinatorics.Jensen.Morass.Supplies_d.mono,
+    `InfinitaryCombinatorics.Jensen.Morass.SeedLadder.at_seed,
+    `InfinitaryCombinatorics.Jensen.Morass.SeedLadder.brings,
+    `InfinitaryCombinatorics.Jensen.Morass.SeedLadder.supplies,
+    `InfinitaryCombinatorics.Jensen.Morass.SupplyStage_d.mono,
+    `InfinitaryCombinatorics.Jensen.Morass.SeedLadder.active_stage,
+    `InfinitaryCombinatorics.Jensen.Morass.SeedLadder.supply_stage,
+    `InfinitaryCombinatorics.Jensen.Morass.LayerStage_d.mono,
+    `InfinitaryCombinatorics.Jensen.Morass.SeedLadder.layers,
+    `InfinitaryCombinatorics.Jensen.Morass.Primed_d.mono,
+    `InfinitaryCombinatorics.Jensen.Morass.Primed_d.read,
+    `InfinitaryCombinatorics.Jensen.Morass.SeedLadder.primed,
+    `InfinitaryCombinatorics.Jensen.Morass.sparse_at,
+    `InfinitaryCombinatorics.Jensen.Morass.CarrierStage_d.mono,
+    `InfinitaryCombinatorics.Jensen.Morass.BelowStage_d.mono,
+    `InfinitaryCombinatorics.Jensen.Morass.BelowStage_d.read,
+    `InfinitaryCombinatorics.Jensen.Morass.SeedLadder.carrier_stage,
+    `InfinitaryCombinatorics.Jensen.Morass.SeedLadder.below_stage,
+    `InfinitaryCombinatorics.Jensen.Morass.HeightStage_d.mono,
+    `InfinitaryCombinatorics.Jensen.Morass.TopSpan.ladder,
+    `InfinitaryCombinatorics.Jensen.Morass.TopSpan.earlier,
+    `InfinitaryCombinatorics.Jensen.Morass.TopSpan.height_stage,
+    `InfinitaryCombinatorics.Jensen.Morass.TopSpan.later,
+    `InfinitaryCombinatorics.Jensen.Morass.TopSpan.combined,
+    `InfinitaryCombinatorics.Jensen.Morass.TopSpan.witness_step,
+    `InfinitaryCombinatorics.Jensen.Morass.TopSpan.witness_club,
+    `InfinitaryCombinatorics.Jensen.Morass.Requests.imply,
+    `InfinitaryCombinatorics.Jensen.Morass.Requests.mark,
+    `InfinitaryCombinatorics.Jensen.Morass.Requests.take,
+    `InfinitaryCombinatorics.Jensen.Morass.CarrierStage_d.collect,
+    `InfinitaryCombinatorics.Jensen.Morass.LayerStage_d.collect,
+    `InfinitaryCombinatorics.Jensen.Morass.WitnessHull_d.all,
+    `InfinitaryCombinatorics.Jensen.Morass.CarrierStage_d.recover,
+    `InfinitaryCombinatorics.Jensen.Morass.CarrierStage_d.exact,
+    `InfinitaryCombinatorics.Jensen.Morass.Witness.sub,
+    `InfinitaryCombinatorics.Jensen.Morass.Witness.bd,
+    `InfinitaryCombinatorics.Jensen.Morass.Witness.all,
+    `InfinitaryCombinatorics.Jensen.Morass.Witness.floor,
+    `InfinitaryCombinatorics.Jensen.Morass.Witness.lower,
+    `InfinitaryCombinatorics.Jensen.Morass.Witness.horizon,
+    `InfinitaryCombinatorics.Jensen.Morass.Witness.trace_image,
+    `InfinitaryCombinatorics.Jensen.Morass.CarrierStage_d.restrict,
+    `InfinitaryCombinatorics.Jensen.Morass.Witness.lower_family,
+    `InfinitaryCombinatorics.Jensen.Morass.Witness.reflect,
+    `InfinitaryCombinatorics.Jensen.Morass.started_slice,
+    `InfinitaryCombinatorics.Jensen.Morass.Witness.lower_point,
+    `InfinitaryCombinatorics.Jensen.Morass.Witness.crossing,
+    `InfinitaryCombinatorics.Jensen.Morass.TopSpan.crossing_club,
+    `InfinitaryCombinatorics.Jensen.Morass.top_archive,
+    `InfinitaryCombinatorics.Jensen.Morass.TopArchive.top,
+    `InfinitaryCombinatorics.Jensen.Morass.TopSpan.small_projection,
+    `InfinitaryCombinatorics.Jensen.Morass.TopSpan.eventually_contains,
+    `InfinitaryCombinatorics.Jensen.Morass.crossingSupply_derives,
+    `InfinitaryCombinatorics.Jensen.Morass.crossingSupply_in_L_derives,
     `InfinitaryCombinatorics.Jensen.Morass.window_of_span,
     `InfinitaryCombinatorics.Jensen.Morass.SpanChart.floor,
     `InfinitaryCombinatorics.Jensen.Morass.SpanChart.layer,
