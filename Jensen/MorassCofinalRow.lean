@@ -44,6 +44,24 @@ theoremₛ ThreadRanks.lifts (ranks : ThreadRanks Z G D h S u Q P T w F)
   exact ⟨f,⟨q₀.1.idx s.1,w,A,a.last,(read _ _).mpr d⟩,vb,
     ranks.through law yb qb q₀ ih m xy kv d vb,ranks.gaps yb qb s d vb⟩
 
+theoremₛ ThreadLine.realize_with_gates (line : ThreadLine Z G D h S u Q)
+    (base : Base Z ω κ) (lim : M.IsLimitOrdinal h) (hk : M.mem h κ)
+    (uk : M.mem u κ) (s : M.SuccessorOf l h)
+    (width : NarrowLevels_d D h κ) (st : Straighten_d D h)
+    (law : NodeLaws_d G h) (sites : SplitSites_d G D h S)
+    (gaps : ComparisonGaps_d G D h S) :
+    ∃ E w A F P T, Append_d D h E w A ∧ Stage Z E l ∧ NarrowLevels_d E l κ ∧
+      Straighten_d E l ∧ Inclusions_d E l ∧ ThreadRanks Z G D h S u Q P T w F ∧
+      LiftsInto_d G E S h h F ∧ ∀ k f, Rd_entry_d k f A ↔ Gate_d D h P T w k f := by
+  have ctx : Limit Z D h := ⟨line.toStage,lim⟩
+  have jump := line.jumps law sites gaps
+  have pause {q} (mq : M.mem q Q) := line.pauses law sites (ctx.straight_includes st) mq
+  obtain ⟨P,T,w,_,sub,ext,wk,room⟩ := line.chain.recurrent_extension ctx base hk
+    width st line.ordered (line.small uk) jump (fun _ b => pause b.1)
+  obtain ⟨E,A,a,stage,narrow,t,inc,_,_,read⟩ := ext.preserve room st s width wk
+  obtain ⟨F,ranks⟩ := line.rank ext.toNumbered sub
+  exact ⟨E,w,A,F,P,T,a,stage,narrow,t,inc,ranks,ranks.lifts law gaps room a read,read⟩
+
 theoremₛ ThreadLine.realize (line : ThreadLine Z G D h S u Q)
     (base : Base Z ω κ) (lim : M.IsLimitOrdinal h) (hk : M.mem h κ)
     (uk : M.mem u κ) (s : M.SuccessorOf l h)
@@ -53,14 +71,9 @@ theoremₛ ThreadLine.realize (line : ThreadLine Z G D h S u Q)
     ∃ E w A F P T, Append_d D h E w A ∧ Stage Z E l ∧ NarrowLevels_d E l κ ∧
       Straighten_d E l ∧ Inclusions_d E l ∧ ThreadRanks Z G D h S u Q P T w F ∧
       LiftsInto_d G E S h h F := by
-  have ctx : Limit Z D h := ⟨line.toStage,lim⟩
-  have jump := line.jumps law sites gaps
-  have pause {q} (mq : M.mem q Q) := line.pauses law sites (ctx.straight_includes st) mq
-  obtain ⟨P,T,w,_,sub,ext,wk,room⟩ := line.chain.recurrent_extension ctx base hk
-    width st line.ordered (line.small uk) jump (fun _ b => pause b.1)
-  obtain ⟨E,A,a,stage,narrow,t,inc,_,_,read⟩ := ext.preserve room st s width wk
-  obtain ⟨F,ranks⟩ := line.rank ext.toNumbered sub
-  exact ⟨E,w,A,F,P,T,a,stage,narrow,t,inc,ranks,ranks.lifts law gaps room a read⟩
+  obtain ⟨E,w,A,F,P,T,a,stage,narrow,t,inc,ranks,lift,_⟩ :=
+    line.realize_with_gates base lim hk uk s width st law sites gaps
+  exact ⟨E,w,A,F,P,T,a,stage,narrow,t,inc,ranks,lift⟩
 
 variable (I : kpair_convention_l.Interpretation M) in
 set_predicate CofinalRow_d / cofinalRow_m () in M using I :=

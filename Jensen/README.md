@@ -385,11 +385,18 @@ transition_derives 与 transition_in_L_derives 在 ZF 中分别证明转移图�
 传给新行。`MorassContinuousRow` 在已有窄图上同时实现全部进入该行的比较。
 这个行扩张定理使用显式的延迟条件和旧行假设。
 
+### 同一窄图上的一般行扩张
+
+`MorassClosedVisits` 证明有统一界的逐点访问可以同步到同一层。
+`MorassOrdinaryRow` 由前驱层闭性、非末点共尾、联合覆盖和两个极限条件导出行的分类。
+`MorassComparisonStep` 在此条件下给出保持旧行的扩张，同时提升所有进入新行的比较，
+包括空行、无最后标记的行以及需要分裂的行。这里仍给定局部比较表和此前的图。
+
 ### 验收
 
 本目录运行 `./verify.ps1`，或按[工作流](../.github/workflows/lean.yml)构建固定依赖后，运行 `./verify.ps1 -YesMetaPath <上游目录>`。脚本在本地生成 `verification.json`，请按提交核对实际检查记录。
 
-[Audit.lean](Audit.lean) 检查 448 个公共接口及对象推导的类型，并遍历导入的所有本库声明及其传递公理依赖，只接受 propext、Classical.choice、Quot.sound。
+[Audit.lean](Audit.lean) 检查 468 个公共接口及对象推导的类型，并遍历导入的所有本库声明及其传递公理依赖，只接受 propext、Classical.choice、Quot.sound。
 
 ## English
 
@@ -742,6 +749,16 @@ row. `MorassContinuousRow` realizes all incoming comparisons at once on
 an extension of the earlier narrow diagram. This row theorem uses the
 explicit delay and earlier-row hypotheses.
 
+### General row extension on one narrow diagram
+
+`MorassClosedVisits` synchronizes pointwise visits with a common
+bound. `MorassOrdinaryRow` derives the row cases from closed
+predecessor levels, cofinality below the last point, joint coverage
+and the two limit conditions. `MorassComparisonStep` extends the
+diagram while lifting all incoming comparisons, including empty,
+entirely cofinal and split rows. The local comparison table and
+the earlier diagram are still inputs.
+
 ### Verification
 
-Run `./verify.ps1` here, optionally passing `-YesMetaPath` after building the pinned dependencies as in [CI](../.github/workflows/lean.yml). The script writes `verification.json` for the local checkout. [Audit](Audit.lean) checks 448 named declarations and the types of the object derivations, then visits every imported project declaration. The only permitted axiom dependencies are `propext`, `Classical.choice` and `Quot.sound`.
+Run `./verify.ps1` here, optionally passing `-YesMetaPath` after building the pinned dependencies as in [CI](../.github/workflows/lean.yml). The script writes `verification.json` for the local checkout. [Audit](Audit.lean) checks 468 named declarations and the types of the object derivations, then visits every imported project declaration. The only permitted axiom dependencies are `propext`, `Classical.choice` and `Quot.sound`.
