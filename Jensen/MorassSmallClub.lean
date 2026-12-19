@@ -2,7 +2,7 @@ import MorassHereditaryLayer
 
 /-! # Club many layers with all the required injections
 
-Every graph on ordinals below the successor belongs to the
+Every graph on ordinals below the regular bound belongs to the
 hereditarily small layer. Close under the stages of its first
 appearance, then take limit points.
 -/
@@ -44,19 +44,19 @@ theoremₛ Base.closure_points (base : Base Z ω θ)
   obtain ⟨j,_,e⟩ := f.2.2 _ (base.ord.transitive _ ik _ li)
   exact ⟨j,k _ _ li e,((read _ _).mp ((val _ _).mp (spec _ _ e))).2.2⟩
 
-theoremₛ small_layer_club (base : Base Z ω κ) (ht : M.IsHartogsNumber (pairs Z) θ κ)
+theoremₛ small_layer_club_of_bound (top : Base Z ω θ) (kt : M.mem κ θ)
+    (wk : M.mem ω κ) (bound : ∀ x, M.mem x θ → M.CardinalLessOrEqual (pairs Z) x κ)
     (all : ∀ x : M.Domain, L_d x) :
     ∃ C, Oc_club_d θ C ∧ ∀ β, M.mem β C → SmallLayer_d (pairs Z) ω κ β := by
   let I := pairs Z
-  obtain ⟨kt,top⟩ := base.next ht
-  obtain ⟨U,L,l⟩ := layer_ex Z ht.1 (ht.1.transitive _ top.wk)
+  obtain ⟨U,L,l⟩ := layer_ex Z top.ord (top.ord.transitive _ top.wk)
   have her := hereditary_layer top all l
   have un := l.limit (top.hw.isOrdinal (ZF.modelsKP Z)) top.wk top.lim
   obtainₛ R, _rel, read := ⟪x, y ∈ θ | κ ∈ y ∧
     ∃ V N, Layer_d(ω,y,V,N) ∧ ∃ f ∈ V, Formula.satisfies_isInjectionFromTo_iff(f,x,κ)⟫ using I
   obtain ⟨C,club,pts⟩ := top.closure_points read (by
     intro x xt
-    obtain ⟨f,inj⟩ := (ht.2 x (ht.1.mem xt)).mp xt
+    obtain ⟨f,inj⟩ := bound x xt
     have sub := (l.stage top.hw).2.2.2.sub
     have fu := her.relation top l (sub _ xt) (sub _ kt) (f := f) (by
       intro p m
@@ -65,8 +65,8 @@ theoremₛ small_layer_club (base : Base Z ω κ) (ht : M.IsHartogsNumber (pairs
       exact ⟨a,inj.1.input_mem_of_pairMember e,b,inj.1.output_mem_of_pairMember e,k⟩)
     obtain ⟨α,A,Q,h,g,fa⟩ := (un.points f).mp fu
     obtain ⟨y,yt,ky,ay⟩ := higher Z top.lim kt h
-    obtain ⟨V,N,v⟩ := layer_ex Z (ht.1.mem yt)
-      ((ht.1.mem yt).transitive _ ((ht.1.mem yt).transitive _ ky _ base.wk))
+    obtain ⟨V,N,v⟩ := layer_ex Z (top.ord.mem yt)
+      ((top.ord.mem yt).transitive _ ((top.ord.mem yt).transitive _ ky _ wk))
     exact ⟨y,yt,ky,V,N,v,f,(g.grows v top.hw ay).1 _ fa,inj⟩)
   refine ⟨C,club,?_⟩
   intro β m
@@ -75,11 +75,18 @@ theoremₛ small_layer_club (base : Base Z ω κ) (ht : M.IsHartogsNumber (pairs
   obtain ⟨y,yb,ky,_⟩ := k _ ab
   have kb := lim.1.transitive _ yb _ ky
   obtain ⟨V,N,v⟩ := layer_ex Z lim.1
-    (lim.1.transitive _ (lim.1.transitive _ kb _ base.wk))
+    (lim.1.transitive _ (lim.1.transitive _ kb _ wk))
   refine ⟨kb,lim,V,N,v,?_⟩
   intro t tb
   obtain ⟨i,ib,_,W,Q,w,f,fw,inj⟩ := k _ tb
-  exact ⟨f,(w.grows v base.hw ib).1 _ fw,inj⟩
+  exact ⟨f,(w.grows v top.hw ib).1 _ fw,inj⟩
+
+theoremₛ small_layer_club (base : Base Z ω κ) (ht : M.IsHartogsNumber (pairs Z) θ κ)
+    (all : ∀ x : M.Domain, L_d x) :
+    ∃ C, Oc_club_d θ C ∧ ∀ β, M.mem β C → SmallLayer_d (pairs Z) ω κ β := by
+  obtain ⟨kt,top⟩ := base.next ht
+  exact small_layer_club_of_bound top kt base.wk
+    (fun x xt => (ht.2 x (ht.1.mem xt)).mp xt) all
 
 theoremₛ small_limit_club (base : Base Z ω κ) (ht : M.IsHartogsNumber (pairs Z) θ κ)
     (all : ∀ x : M.Domain, L_d x) :

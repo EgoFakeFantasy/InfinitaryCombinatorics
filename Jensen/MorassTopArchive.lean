@@ -43,20 +43,25 @@ theoremₛ TopArchive.top (data : TopArchive Z ω κ θ T A) (bt : M.mem β θ)
   obtain ⟨_,d⟩ := h.standard data.arc.hierarchy sm.2.1 sm.1 data.base.lim
   exact ⟨_,_,_,_,_,_,_,data.base,data.arc,sm,h,d⟩
 
+theoremₛ Crossing_d.small_projection (base : Base Z ω κ) (arc : Archive Z ω T A) (x : Crossing_d (pairs Z) ω A h β i X)
+    (ik : M.mem i κ) (iso : Mc_iso_d X V j) (tr : OrdinalTrace_d j V β δ)
+    (od : M.IsOrdinal δ) : M.mem δ κ := by
+  obtain ⟨_,_,_,_,_,_,_,l,p,g⟩ := x.2
+  have src := sparse_at (arc.good l.1) l.2.2.2.1.1
+  have small := src.small_hull base (few_mem Z ik) p.1.1 p.1.1 g.1
+  have v := small.subsize (ZFC.surjection_bound_l (pairs Z) base.choice
+    (fn0_function_l (ZF.modelsKP Z) iso.function)
+      (fun _ m => (iso.onto _ m).imp fun _ a => ⟨(iso.function.bound_l a).1,a⟩))
+  exact (v.sub tr.1).below base.reg.isCardinal od
+
 namespace TopSpan
 variable (top : TopSpan Z ω T A κ β U L B W E s p)
 include top
 
 theoremₛ small_projection (h : Crossing_d (pairs Z) ω A κ β i X)
     (ik : M.mem i κ) (iso : Mc_iso_d X V j) (tr : OrdinalTrace_d j V β δ)
-    (od : M.IsOrdinal δ) : M.mem δ κ := by
-  have base := top.base
-  have g := ((crossing_iff top.arc.hierarchy top.loc top.std).mp h).2.1
-  have small := top.ladder.src.small_hull base (few_mem Z ik) top.std.1.1 top.std.1.1 g
-  have v := small.subsize (ZFC.surjection_bound_l (pairs Z) base.choice
-    (fn0_function_l (ZF.modelsKP Z) iso.function)
-      (fun _ m => (iso.onto _ m).imp fun _ a => ⟨(iso.function.bound_l a).1,a⟩))
-  exact (v.sub tr.1).below base.reg.isCardinal od
+    (od : M.IsOrdinal δ) : M.mem δ κ :=
+  h.small_projection top.base top.arc ik iso tr od
 
 theoremₛ eventually_contains (zu : M.mem z U) :
     ∃ a, M.mem a κ ∧ ∀ i, M.mem i κ → M.mem a i →

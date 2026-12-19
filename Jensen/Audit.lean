@@ -1,3 +1,4 @@
+import MorassBoundedLabels
 import MorassCrossingEndpoints
 import MorassCrossingSupply
 import MorassCommonChart
@@ -54,6 +55,11 @@ import Lean
 section
 open YesMetaZFC YesMetaZFC.SetTheory YesMetaZFC.SetTheory.InnerModel
 open YesMetaZFC.SetTheory.Definitional.Project InfinitaryCombinatorics.Jensen
+
+example : Derives ZFL Morass.boundedLabels := Morass.boundedLabels_derives
+
+example : Derives ZF (Thinning.inL Morass.boundedLabels) :=
+  Morass.boundedLabels_in_L_derives
 
 example : Derives ZF Morass.crossingEndpoints := Morass.crossingEndpoints_derives
 
@@ -258,6 +264,34 @@ the transitive dependencies of all declarations in this project. -/
 open Lean Elab Command in
 run_elab do
   let roots := #[
+    `InfinitaryCombinatorics.Jensen.Morass.small_layer_club_of_bound,
+    `InfinitaryCombinatorics.Jensen.Morass.Crossing_d.small_projection,
+    `InfinitaryCombinatorics.Jensen.Morass.SmallLimit_d.bounds_size,
+    `InfinitaryCombinatorics.Jensen.Morass.RawLabel_d.sm,
+    `InfinitaryCombinatorics.Jensen.Morass.RawLabel_d.earlier,
+    `InfinitaryCombinatorics.Jensen.Morass.raw_top,
+    `InfinitaryCombinatorics.Jensen.Morass.label_bound,
+    `InfinitaryCombinatorics.Jensen.Morass.label_space,
+    `InfinitaryCombinatorics.Jensen.Morass.SourceHeight_d.below,
+    `InfinitaryCombinatorics.Jensen.Morass.LabelSpace.wh,
+    `InfinitaryCombinatorics.Jensen.Morass.LabelSpace.earlier,
+    `InfinitaryCombinatorics.Jensen.Morass.LabelSpace.project,
+    `InfinitaryCombinatorics.Jensen.Morass.number_subset,
+    `InfinitaryCombinatorics.Jensen.Morass.numbered_below,
+    `InfinitaryCombinatorics.Jensen.Morass.numbered_small,
+    `InfinitaryCombinatorics.Jensen.Morass.restrict_copy,
+    `InfinitaryCombinatorics.Jensen.Morass.trace_type,
+    `InfinitaryCombinatorics.Jensen.Morass.TraceType_d.unique,
+    `InfinitaryCombinatorics.Jensen.Morass.TraceType_d.change,
+    `InfinitaryCombinatorics.Jensen.Morass.OrdinalTrace_d.to_type,
+    `InfinitaryCombinatorics.Jensen.Morass.TraceType_d.pull,
+    `InfinitaryCombinatorics.Jensen.Morass.Descends_d.unique,
+    `InfinitaryCombinatorics.Jensen.Morass.Crossing_d.restrict_trace,
+    `InfinitaryCombinatorics.Jensen.Morass.Crossing_d.descend,
+    `InfinitaryCombinatorics.Jensen.Morass.LabelSpace.lands,
+    `InfinitaryCombinatorics.Jensen.Morass.Descends_d.factor,
+    `InfinitaryCombinatorics.Jensen.Morass.boundedLabels_derives,
+    `InfinitaryCombinatorics.Jensen.Morass.boundedLabels_in_L_derives,
     `InfinitaryCombinatorics.Jensen.Morass.SpanComparison_d.open_reach,
     `InfinitaryCombinatorics.Jensen.Morass.Enlargement.src,
     `InfinitaryCombinatorics.Jensen.Morass.Enlargement.cmp,
