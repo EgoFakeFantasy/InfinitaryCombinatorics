@@ -243,11 +243,20 @@ transition_derives 与 transition_in_L_derives 在 ZF 中分别证明转移图�
 * [Schedule](MorassSchedule.lean) 排除第一个失败层。R 指定后继层的合法切点。S 在每层指定若干组映射。如果一个保留包含映射且满足切点要求的合法新层可以同时容纳它们，则新层必须覆盖所有这些映射。对任意 S 不保证可同时容纳。
 * [原生接口](../InfinitaryCombinatorics/Constructible/MorassLower.lean) 对同一个编码双向翻译下部图。`native_of_prescriptions` 对可补全的图应用顶层定理。上述递归本身没有保证大路径族。
 
+### 在极限层同时延伸标记路径
+
+[markedLimit_derives](MorassMarkedLimit.lean) 处理任意极限 h < κ，包括可数共尾的 h。输入为窄图和非空、大小小于 κ 的良序标记路径链。另需两个条件。
+
+* [稳定性](MorassTraceGap.lean) 要求沿每个标记在共尾多层上，严格前缀的像下方漏掉的点都被较早标记的投影覆盖。[良序证明](MorassGapOrder.lean) 先找能盖住待测集合某个元素的最小标记，再在稳定层最小化可见坐标。
+* [跳跃](MorassGapRoom.lean) 要求每个标记之上有一个更高标记，后者在共尾多个后继层落在前层宽度处。这排除了末标记，并为下方映射留出空间。
+
+[新层](MorassTransport.lean) 以路径向下闭包的序型为宽度。每个给定坐标处可用同一映射把该路径和它在此处可见的所有前驱送往各自的秩。ZF 可在 L 中推出此扩张定理。还需在 L 中构造能满足扩张条件且给出足够多顶层路径的系统。
+
 ### 验收
 
 本目录运行 `./verify.ps1`，或按[工作流](../.github/workflows/lean.yml)构建固定依赖后，运行 `./verify.ps1 -YesMetaPath <上游目录>`。脚本在本地生成 `verification.json`，请按提交核对实际检查记录。
 
-[Audit.lean](Audit.lean) 检查 213 个公共接口及对象推导的类型，并遍历导入的所有本库声明及其传递公理依赖，只接受 propext、Classical.choice、Quot.sound。
+[Audit.lean](Audit.lean) 检查 223 个公共接口及对象推导的类型，并遍历导入的所有本库声明及其传递公理依赖，只接受 propext、Classical.choice、Quot.sound。
 
 ## English
 
@@ -442,6 +451,15 @@ Two such paths therefore still agree at some later row. Their [first disagreemen
 * [Schedule](MorassSchedule.lean) excludes a least failure. R prescribes permissible successor cuts. S requests sets of maps at each row. All requests at one row must be honored together if some legal extension of the chosen prefix preserves the inclusions and cut policy and includes them all. Joint feasibility is not guaranteed for arbitrary S.
 * The [native interface](../InfinitaryCombinatorics/Constructible/MorassLower.lean) translates lower diagrams in both directions at the same code. `native_of_prescriptions` applies the top theorem. The recursion alone does not guarantee a large path family.
 
+### Extending marked paths simultaneously at a limit
+
+[markedLimit_derives](MorassMarkedLimit.lean) applies to any limit h < κ, including limits of countable cofinality. Start with a narrow diagram and a nonempty well-ordered chain of fewer than κ marked paths. Two further hypotheses are used.
+
+* [Stability](MorassTraceGap.lean) holds cofinally along each mark. Points missed below images of the strict prefix must be covered by projections of earlier marks. The [well-order proof](MorassGapOrder.lean) first chooses the least mark bounding a member of a test set, then minimizes visible coordinates at a stable row.
+* [Jumps](MorassGapRoom.lean) require a higher mark above each mark that lands at the preceding width at cofinally many successor stages. This excludes a last mark and leaves room for maps below it.
+
+The [new row](MorassTransport.lean) has width equal to the order type of the downward closure. At a given coordinate one map carries a path and all its visible predecessors to their respective ranks. ZF proves the extension theorem in L. Constructing a system in L meeting extension requirements and yielding enough terminal paths remains open here.
+
 ### Verification
 
-Run `./verify.ps1` here, optionally passing `-YesMetaPath` after building the pinned dependencies as in [CI](../.github/workflows/lean.yml). The script writes `verification.json` for the local checkout. [Audit](Audit.lean) checks 213 named declarations and the types of the object derivations, then visits every imported project declaration. The only permitted axiom dependencies are `propext`, `Classical.choice` and `Quot.sound`.
+Run `./verify.ps1` here, optionally passing `-YesMetaPath` after building the pinned dependencies as in [CI](../.github/workflows/lean.yml). The script writes `verification.json` for the local checkout. [Audit](Audit.lean) checks 223 named declarations and the types of the object derivations, then visits every imported project declaration. The only permitted axiom dependencies are `propext`, `Classical.choice` and `Quot.sound`.
