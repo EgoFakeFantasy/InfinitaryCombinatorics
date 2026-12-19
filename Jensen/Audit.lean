@@ -1,3 +1,4 @@
+import FineRow
 import SquareReduction
 import SquareCompletion
 import Width

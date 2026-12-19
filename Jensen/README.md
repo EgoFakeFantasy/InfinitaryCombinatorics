@@ -84,6 +84,17 @@ transition_derives 与 transition_in_L_derives 在 ZF 中分别证明转移图�
 
 `reduction_derives` 在 ZFC 中证明上述蕴含，`reduction_in_L_derives` 在 ZF 中证明其 L 相对化。两者保留预备行前提。
 
+### 用壳构造预备行
+
+`Fine` 命名空间在任意 ZF 模型内处理 [Friedman–Koepke 第 3 节](https://www.math.uni-bonn.de/people/koepke/Preprints/An_elementary_approach_to_the_fine_structure_of_L.pdf) 的一般情形。模型中的指令由支撑、输出和标签组成，支撑和输出在该模型内有限。
+
+1. [FineClosure](FineClosure.lean) 定义初段壳。[FineUnion](FineUnion.lean) 和 [FineContinuity](FineContinuity.lean) 证明有向并与指令初段的连续性。
+2. 在首次使固定点有界的位置，取每个较早截段在界 b 以上的首个固定点。[FinePeak](FinePeak.lean) 证明此值连续，且截段穷尽时其上确界为 β。
+3. [FineSteering](FineSteering.lean) 和 [FineGuide](FineGuide.lean) 在内部选择唯一的有限参数 q 与引导序数 a。[FineFinal](FineFinal.lean) 证明保留的指标构成非空尾段。
+4. [FineRow](FineRow.lean) 的 `Driver.regressive` 给出闭无界行及进入 a < β 的严格递增映射。[FineAccumulation](FineAccumulation.lean) 在每个聚点 d 找到首个对应指标 e < d，并证明所有先前到达的截段严格更短。
+
+此处 `Driver` 仍要求生成性、首次失去无界固定点、以及非零引导序数。跨行相干性需要在 e 对应的壳上应用凝聚。
+
 ### 验收
 
 本目录运行 `./verify.ps1`，或按[工作流](../.github/workflows/lean.yml)构建固定依赖后，运行 `./verify.ps1 -YesMetaPath <上游目录>`。脚本在本地生成 `verification.json`，请按提交核对实际检查记录。
@@ -121,6 +132,17 @@ The global square of [Friedman and Koepke, §3](https://www.math.uni-bonn.de/peo
 3. [SquarePullback](SquarePullback.lean) proves closedness, unboundedness and shortness. At an accumulation point a, [SquareTrace](SquareTrace.lean) identifies the rank of a with the order type of $B_a$. [SquareCompression](SquareCompression.lean) uses this identity to pull the coherence equation on $D_τ$ back to $D_β$.
 
 `reduction_derives` proves the implication in ZFC and `reduction_in_L_derives` proves its relativization to L over ZF. Both take the preliminary rows as a hypothesis.
+
+### Constructing preliminary rows from hulls
+
+The `Fine` namespace treats the generic case of [Friedman and Koepke, §3](https://www.math.uni-bonn.de/people/koepke/Preprints/An_elementary_approach_to_the_fine_structure_of_L.pdf) in an arbitrary ZF model. Instructions carry a support, an output and a label. Both support and output are internally finite.
+
+1. [FineClosure](FineClosure.lean) defines initial hulls. [FineUnion](FineUnion.lean) and [FineContinuity](FineContinuity.lean) prove continuity for directed unions and reached cuts.
+2. At the first location where fixed points are bounded, take the least fixed point at or above b for each earlier cut. [FinePeak](FinePeak.lean) proves continuity and shows that the supremum is β when the cuts exhaust the schedule.
+3. [FineSteering](FineSteering.lean) and [FineGuide](FineGuide.lean) select the unique finite parameters q and steering ordinal a internally. [FineFinal](FineFinal.lean) proves that the retained indices form a nonempty final segment.
+4. In [FineRow](FineRow.lean), `Driver.regressive` gives a club and a strictly increasing map into a < β. At each accumulation point d, [FineAccumulation](FineAccumulation.lean) identifies the first corresponding index e < d and proves that all earlier reaches are strictly smaller.
+
+The hypotheses on `Driver` include generation, first loss of unbounded fixed points and a nonzero steering ordinal. Coherence between rows needs condensation at the hull indexed by e.
 
 ### Verification
 

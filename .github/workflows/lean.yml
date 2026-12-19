@@ -65,6 +65,7 @@ jobs:
           YesMetaZFC.Model.SetTheory.ProjectCompleteness
           YesMetaZFC.SetTheory.Ideal.CardinalSquareTransfer
           YesMetaZFC.SetTheory.Card.Cofinality.Countable
+          YesMetaZFC.SetTheory.Ord.FiniteParameterOrder
       - name: Check the Jensen derivations and their axiom dependencies
         shell: pwsh
         run: ./Jensen/verify.ps1 -YesMetaPath Principles/Suslin/.lake/packages/YesMetaZFC
