@@ -1,3 +1,4 @@
+import MorassSplitRow
 import MorassCofinalRow
 import MorassComparisonTop
 import MorassUnmarkedLimit
@@ -39,6 +40,10 @@ import Lean
 section
 open YesMetaZFC YesMetaZFC.SetTheory YesMetaZFC.SetTheory.InnerModel
 open YesMetaZFC.SetTheory.Definitional.Project InfinitaryCombinatorics.Jensen
+
+example : Derives ZFC Morass.splitRow := Morass.splitRow_derives
+
+example : Derives ZF (Thinning.inL Morass.splitRow) := Morass.splitRow_in_L_derives
 
 example : Derives ZFC Morass.cofinalRow := Morass.cofinalRow_derives
 
@@ -160,6 +165,22 @@ the transitive dependencies of all declarations in this project. -/
 open Lean Elab Command in
 run_elab do
   let roots := #[
+    `InfinitaryCombinatorics.Jensen.Morass.add_mark,
+    `InfinitaryCombinatorics.Jensen.Morass.CutLift_d.split,
+    `InfinitaryCombinatorics.Jensen.Morass.Stage.rigid_pause,
+    `InfinitaryCombinatorics.Jensen.Morass.Stage.pad,
+    `InfinitaryCombinatorics.Jensen.Morass.Padded.place,
+    `InfinitaryCombinatorics.Jensen.Morass.Prepared_d.first_leg,
+    `InfinitaryCombinatorics.Jensen.Morass.FirstLeg_d.gaps,
+    `InfinitaryCombinatorics.Jensen.Morass.SegmentTable_d.agreement,
+    `InfinitaryCombinatorics.Jensen.Morass.CutLift_d.ready,
+    `InfinitaryCombinatorics.Jensen.Morass.Companion_d.cut,
+    `InfinitaryCombinatorics.Jensen.Morass.Stage.first_cut,
+    `InfinitaryCombinatorics.Jensen.Morass.Stage.next_cut,
+    `InfinitaryCombinatorics.Jensen.Morass.DirectCut_d.choose,
+    `InfinitaryCombinatorics.Jensen.Morass.ReadyCut_d.place,
+    `InfinitaryCombinatorics.Jensen.Morass.splitRow_derives,
+    `InfinitaryCombinatorics.Jensen.Morass.splitRow_in_L_derives,
     `InfinitaryCombinatorics.Jensen.Morass.Recurrent_d.pull,
     `InfinitaryCombinatorics.Jensen.Morass.Closure_d.recurrent_line,
     `InfinitaryCombinatorics.Jensen.Morass.Chain_d.recurrent_extension,
