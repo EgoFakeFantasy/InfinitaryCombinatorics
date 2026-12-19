@@ -23,6 +23,10 @@ The [native interface](InfinitaryCombinatorics/Constructible.lean) computes θ =
 
 The [successor comparison](Jensen/SquareInheritance.lean) is itself a ZF derivation. The [ordinal version](Jensen/SquareOrdinal.lean) uses the Hartogs number for the length and gives the empty system at finite cardinals.
 
+### Simplified (κ,1)-morasses
+
+The [terminal-row theorem](Jensen/MorassLongChain.lean) works in object ZFC and relativizes to L. For regular uncountable κ it completes a narrow lower diagram admitting straightening and a chain of more than κ compatible paths. The resulting top has order type κ⁺. The [two-way translation](InfinitaryCombinatorics/Constructible/MorassRepresentation.lean) identifies the semantics of the relativized sentence with native `MorassDiagram` witnesses whose entire diagram has a code in L. Constructing the lower diagram and chain from fine structure remains open in this development.
+
 ### Cichoń’s maximum
 
 The [mixed finite-support iteration](Forcing/CountableSupport/MixedInputs.lean) accepts eight nondecreasing regular uncountable targets in the order below, allowing ties. The continuum target γ is at least the last target and satisfies γ^ω = γ. Taking γ to be the ground value of 2^ℵ₉, [the construction](Forcing/CountableSupport/MaximumBuild.lean) gives a ccc forcing that simultaneously forces
