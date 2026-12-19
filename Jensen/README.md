@@ -325,11 +325,17 @@ transition_derives 与 transition_in_L_derives 在 ZF 中分别证明转移图�
 
 先读 `MorassRejection` 和 `MorassFirstInjection` 中对较早候选的反例，再读 `MorassInjectionImage` 中最小注入在坍缩下的保持。`MorassCanonicalRead` 用该注入恢复可见初段。`MorassFactorRead` 将同一规则传给比较映射。`MorassCoordinateAgreement` 由值域恢复原像。这些是初段映射，延伸到全行以及在极限行上的共同分解仍需证明。
 
+### 同一组窄行上的初段系统
+
+`segments_in_L_derives` 同时给出一组标记和保留下来的整张终端图族。每行的标记向下封闭且有小于 κ 的统一界。任意非末标记都有共尾多前驱。对具有共尾多前驱的点，任意更小坐标都可由任意给定行以上的前驱覆盖。顶行的每个点也满足这一性质。
+
+沿 `MorassReadingProducts` → `MorassClosedSegment` 阅读复合、截断和经中间前驱的唯一分解。在 `MorassViableRows` 中取满足前驱条件的最大标记集。`MorassMarkClub` 用 YesMetaZFC 的二元闭点定理，`MorassRetainedEnds` 按终端标签归纳，证明每个标签在闭无界多行仍是某张图的终点。`MorassSegmentCoverage`、`MorassFilteredCharts` 和 `MorassSegmentSystem` 给出覆盖、保留以及对象语言结论。这里的初段有最后一点，比较映射尚未延伸为满足后继分裂和极限共同分解的整行映射。
+
 ### 验收
 
 本目录运行 `./verify.ps1`，或按[工作流](../.github/workflows/lean.yml)构建固定依赖后，运行 `./verify.ps1 -YesMetaPath <上游目录>`。脚本在本地生成 `verification.json`，请按提交核对实际检查记录。
 
-[Audit.lean](Audit.lean) 检查 328 个公共接口及对象推导的类型，并遍历导入的所有本库声明及其传递公理依赖，只接受 propext、Classical.choice、Quot.sound。
+[Audit.lean](Audit.lean) 检查 344 个公共接口及对象推导的类型，并遍历导入的所有本库声明及其传递公理依赖，只接受 propext、Classical.choice、Quot.sound。
 
 ## English
 
@@ -606,6 +612,12 @@ The [reverse table](MorassReverseTable.lean) lets the existing inverse lookup re
 
 Start with the failures of earlier candidates in `MorassRejection` and `MorassFirstInjection`. In `MorassInjectionImage` the least injection stays least under collapse. `MorassCanonicalRead` recovers the visible part of each prefix, `MorassFactorRead` passes the rule to factors, and `MorassCoordinateAgreement` recovers the preimages from the range. Extension to full arrows and common factorization at limits are separate obligations.
 
+### A system of closed segments on the same narrow rows
+
+`segments_in_L_derives` supplies one set of marked coordinates and a retained family of whole terminal charts. Each row is downward closed and bounded below κ. Every nonfinal mark has cofinally many predecessors. Where predecessors are cofinal, they cover any prescribed smaller coordinate from arbitrarily high rows. This also holds at every point of the top row.
+
+Read `MorassReadingProducts` and `MorassClosedSegment` for composition, restriction and cancellation through an intermediate predecessor. `MorassViableRows` takes the largest set satisfying the predecessor condition. `MorassMarkClub` uses the binary closure theorem from YesMetaZFC. `MorassRetainedEnds` inducts on terminal labels to show that each remains an endpoint on a club. Continue to `MorassSegmentCoverage`, `MorassFilteredCharts` and `MorassSegmentSystem` for coverage, retention and the object sentence. The comparison maps have a last input. Extending them to full rows with successor forks and limit joins remains separate.
+
 ### Verification
 
-Run `./verify.ps1` here, optionally passing `-YesMetaPath` after building the pinned dependencies as in [CI](../.github/workflows/lean.yml). The script writes `verification.json` for the local checkout. [Audit](Audit.lean) checks 328 named declarations and the types of the object derivations, then visits every imported project declaration. The only permitted axiom dependencies are `propext`, `Classical.choice` and `Quot.sound`.
+Run `./verify.ps1` here, optionally passing `-YesMetaPath` after building the pinned dependencies as in [CI](../.github/workflows/lean.yml). The script writes `verification.json` for the local checkout. [Audit](Audit.lean) checks 344 named declarations and the types of the object derivations, then visits every imported project declaration. The only permitted axiom dependencies are `propext`, `Classical.choice` and `Quot.sound`.
