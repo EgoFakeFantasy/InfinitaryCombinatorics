@@ -1,3 +1,4 @@
+import MorassAssembly
 import MorassComparisonStep
 import MorassContinuousRow
 import MorassVirtualLimit
@@ -43,6 +44,10 @@ import Lean
 section
 open YesMetaZFC YesMetaZFC.SetTheory YesMetaZFC.SetTheory.InnerModel
 open YesMetaZFC.SetTheory.Definitional.Project InfinitaryCombinatorics.Jensen
+
+example : Derives ZFC Morass.assembly := Morass.assembly_derives
+
+example : Derives ZF (Thinning.inL Morass.assembly) := Morass.assembly_in_L_derives
 
 example : Derives ZFC Morass.comparisonStep := Morass.comparisonStep_derives
 
@@ -180,6 +185,34 @@ the transitive dependencies of all declarations in this project. -/
 open Lean Elab Command in
 run_elab do
   let roots := #[
+    `InfinitaryCombinatorics.Jensen.Morass.Ledger_d.lookup,
+    `InfinitaryCombinatorics.Jensen.Morass.Ledger_d.incoming,
+    `InfinitaryCombinatorics.Jensen.Morass.Ledger_d.addresses,
+    `InfinitaryCombinatorics.Jensen.Morass.Built_d.sites,
+    `InfinitaryCombinatorics.Jensen.Morass.Ledger_d.lifts,
+    `InfinitaryCombinatorics.Jensen.Morass.Ledger_d.stall,
+    `InfinitaryCombinatorics.Jensen.Morass.Ledger_d.prepared,
+    `InfinitaryCombinatorics.Jensen.Morass.Built_d.complete,
+    `InfinitaryCombinatorics.Jensen.Morass.Unchanged_d.comp,
+    `InfinitaryCombinatorics.Jensen.Morass.Unchanged_d.record,
+    `InfinitaryCombinatorics.Jensen.Morass.Unchanged_d.keep,
+    `InfinitaryCombinatorics.Jensen.Morass.record_at,
+    `InfinitaryCombinatorics.Jensen.Morass.PlacedRow_d.record,
+    `InfinitaryCombinatorics.Jensen.Morass.Depth_d.below,
+    `InfinitaryCombinatorics.Jensen.Morass.Built_d.extend,
+    `InfinitaryCombinatorics.Jensen.Morass.Base.initial,
+    `InfinitaryCombinatorics.Jensen.Morass.Built_d.at_limit,
+    `InfinitaryCombinatorics.Jensen.Morass.gather,
+    `InfinitaryCombinatorics.Jensen.Morass.read_history,
+    `InfinitaryCombinatorics.Jensen.Morass.History.continues,
+    `InfinitaryCombinatorics.Jensen.Morass.History.at_limit,
+    `InfinitaryCombinatorics.Jensen.Morass.Depth_d.strict,
+    `InfinitaryCombinatorics.Jensen.Morass.History.next,
+    `InfinitaryCombinatorics.Jensen.Morass.History.advance,
+    `InfinitaryCombinatorics.Jensen.Morass.ComparisonSystem_d.build,
+    `InfinitaryCombinatorics.Jensen.Morass.ComparisonSystem_d.complete,
+    `InfinitaryCombinatorics.Jensen.Morass.assembly_derives,
+    `InfinitaryCombinatorics.Jensen.Morass.assembly_in_L_derives,
     `InfinitaryCombinatorics.Jensen.Morass.ThreadLine.realize_with_gates,
     `InfinitaryCombinatorics.Jensen.Morass.Companion_d.cut_record,
     `InfinitaryCombinatorics.Jensen.Morass.Stage.next_cut_record,
