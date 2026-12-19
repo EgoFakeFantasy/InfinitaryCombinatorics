@@ -1,4 +1,5 @@
-import InfinitaryCombinatorics.CountableSplitting
+import InfinitaryCombinatorics.Invariants.CountableSplitting
+import InfinitaryCombinatorics.MAD.FinIntersectionLower
 import InfinitaryCombinatorics.Invariants.Slaloms
 import InfinitaryCombinatorics.Invariants.Category
 

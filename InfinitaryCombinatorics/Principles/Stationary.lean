@@ -1,5 +1,5 @@
 import InfinitaryCombinatorics.Filters.Duality
-import InfinitaryCombinatorics.OrdinalFramework
+import InfinitaryCombinatorics.Foundations.OrdinalLadders
 
 /-! Normality and completeness of NS, and guessing on an arbitrary stationary
 domain. Use κ.ord.ToType for the well-order of a cardinal κ. -/

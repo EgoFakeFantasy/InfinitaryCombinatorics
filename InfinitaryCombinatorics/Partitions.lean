@@ -1,0 +1,17 @@
+import InfinitaryCombinatorics.Partitions.BracketExamples
+import InfinitaryCombinatorics.Partitions.WalkColoring
+import InfinitaryCombinatorics.Partitions.WalkSlices
+import InfinitaryCombinatorics.Partitions.OscillationColors
+import InfinitaryCombinatorics.Partitions.Ramsey
+import InfinitaryCombinatorics.Partitions.Normal
+import InfinitaryCombinatorics.Partitions.Bounds
+import InfinitaryCombinatorics.Partitions.PairColoring
+import InfinitaryCombinatorics.Partitions.FirstDifference
+import InfinitaryCombinatorics.Partitions.DisjointType
+import InfinitaryCombinatorics.Partitions.OrdinalTypes
+import InfinitaryCombinatorics.Partitions.LadderGraphs
+import InfinitaryCombinatorics.Partitions.DirectedColoring
+import InfinitaryCombinatorics.Partitions.StrongColoringCore
+import InfinitaryCombinatorics.Partitions.PairPartition
+
+/-! # Partition calculus and colouring. -/

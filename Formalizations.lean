@@ -6,6 +6,7 @@ import Formalizations.Classics.Cofinality
 import Formalizations.Classics.Psi
 import Formalizations.A1.Check
 import Formalizations.R0
+import Formalizations.Sh805
 import Formalizations.A2.Paper
 import Formalizations.FIMAD
 

@@ -22,7 +22,7 @@
 
 - [SquareTree](../InfinitaryCombinatorics/Principles/SquareTree.lean) 证明弱平方等价于单选一列 club 且每层至多 κ 种初段。先只数聚点迹，再对非聚点截断作良基归纳。
 - [Walks](../InfinitaryCombinatorics/Principles/Walks.lean) 沿 club 选取不小于目标的最小点，记录它在 club 中的位置。起点固定时有限字决定终点。记录途中的截断就足以恢复一整层的限制。
-- [SpecialTree](../InfinitaryCombinatorics/Principles/SpecialTree.lean) 的 WeakSquare.special_aronszajn 用截断记录控制宽度，用有限字特殊化，得到 κ⁺-Aronszajn 树和链条件的否定。TreeProperty.not_weakSquare 是直接逆否。可核对 [Hayut–Unger 对弱平方和特殊树的讨论](https://www.math.toronto.edu/sunger/stp_with_square.pdf#page=2)。
+- [Trees.Special](../InfinitaryCombinatorics/Trees/Special.lean) 的 WeakSquare.special_aronszajn 用截断记录控制宽度，用有限字特殊化，得到 κ⁺-Aronszajn 树和链条件的否定。TreeProperty.not_weakSquare 是直接逆否。可核对 [Hayut–Unger 对弱平方和特殊树的讨论](https://www.math.toronto.edu/sunger/stp_with_square.pdf#page=2)。
 - [SquareReflection](../InfinitaryCombinatorics/Principles/SquareReflection.lean) 用序型常值的驻集阻止反射。[MAD/Square](../InfinitaryCombinatorics/MAD/Square.lean) 在共尾度 ω 的驻集上选取梯列并扩张成 MAD。成员为 κ⁺ 的子集。普通驻集反射排除 □κ。
 - [CountableSquare](../InfinitaryCombinatorics/Principles/CountableSquare.lean) 在 κ = ℵ₀ 时直接由梯列建立平方，无需可构造性。
 

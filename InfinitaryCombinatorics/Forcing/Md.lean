@@ -1,5 +1,6 @@
 import InfinitaryCombinatorics.Forcing.FrechetKnaster
-import InfinitaryCombinatorics.Ideal
+import InfinitaryCombinatorics.MAD.FamilyIdeal
+import InfinitaryCombinatorics.MAD.FinIntersectionLower
 
 /-! The Md system of arXiv:1809.05004, Definition 3.13. The ground
 family indexes both the challenges being tested and the finite sets

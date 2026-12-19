@@ -1,4 +1,4 @@
-import InfinitaryCombinatorics.Partition
+import InfinitaryCombinatorics.Partitions.PairPartition
 import InfinitaryCombinatorics.Filters.Duality
 import Mathlib.Data.Fintype.Basic
 

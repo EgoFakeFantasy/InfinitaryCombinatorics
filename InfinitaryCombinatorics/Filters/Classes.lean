@@ -1,5 +1,5 @@
 import InfinitaryCombinatorics.Filters.Basic
-import InfinitaryCombinatorics.AlmostContainment
+import InfinitaryCombinatorics.Foundations.AlmostContainment
 
 /-! Tallness, Fréchet ideals and P-ideals on arbitrary carriers. Almost
 inclusion modulo an ideal specializes to finite-error containment. -/

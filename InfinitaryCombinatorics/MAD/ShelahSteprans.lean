@@ -1,4 +1,4 @@
-import InfinitaryCombinatorics.Separability
+import InfinitaryCombinatorics.MAD.SeparabilityCore
 import InfinitaryCombinatorics.MAD.Ideal
 
 /-!

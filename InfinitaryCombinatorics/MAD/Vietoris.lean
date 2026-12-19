@@ -1,5 +1,5 @@
 import InfinitaryCombinatorics.MAD.Psi
-import InfinitaryCombinatorics.FinIntersection
+import InfinitaryCombinatorics.MAD.FinIntersection
 import Mathlib.Topology.Sets.VietorisTopology
 import Mathlib.Topology.Instances.Real.Lemmas
 

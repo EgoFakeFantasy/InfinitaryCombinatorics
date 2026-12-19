@@ -1,4 +1,6 @@
 import InfinitaryCombinatorics.Principles.WalkSplice
+import Mathlib.Data.Set.Card
+import Mathlib.Data.Set.Finite.Lattice
 
 /-! The positional word is ρ₀ for short rows. For finite cuts we can
 work directly in ℕ. The largest entry ρ₁ gives the coherent finite-to-one

@@ -27,3 +27,8 @@
 - [Roitman 第一种构造](../Formalizations/Roitman/README.md) 从 jjpelay/roitman-lean 的 31512df 迁移，Apache-2.0，保留在应用层。
 - [PCF](PCF.md) 的原生同层证明替代原高层适配。保留上游算法来源，明确列出各大小假设。
 - [Jensen](../Jensen/README.md) 在固定的 YesMetaZFC 层级、凝聚与强完备性接口上构造内部钻石序列和两条推导。Morass 的参考文献与结果对应见[工具导航](ROADMAP.md)。
+
+
+## 原生基础与 R0 快照 · Native ownership and R0 snapshot
+
+通用的 R0 有限迹、无限 AD、分裂数和嵌入搬运声明由 [MAD](../InfinitaryCombinatorics/MAD.lean) 与 [Invariants](../InfinitaryCombinatorics/Invariants.lean) 下的 native 模块唯一持有，保留原 `R0.*` 声明名和来源。历史 `R0.*` 模块路径在应用层转发。[归档的原 Lean 字节](../Papers/Formalizations/R0/Snapshot/) 不参与 live 原生依赖；验收用锁定 Mathlib 在单独对象目录重放，并保留原快照哈希。

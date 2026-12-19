@@ -1,4 +1,4 @@
-import InfinitaryCombinatorics.Principles.TreeStructure
+import InfinitaryCombinatorics.Trees.Structure
 import InfinitaryCombinatorics.Principles.Martin
 
 /-! Pruning keeps the nodes with extensions at all higher levels. The

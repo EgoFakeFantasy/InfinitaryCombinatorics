@@ -1,5 +1,5 @@
 import InfinitaryCombinatorics.Partitions.Calculus
-import InfinitaryCombinatorics.SmallUnions
+import InfinitaryCombinatorics.Foundations.SmallUnions
 
 /-! Erdős–Dushnik–Miller. Work with subsets of one ground set, also
 during the induction at singular cardinals. True is the countable target. -/

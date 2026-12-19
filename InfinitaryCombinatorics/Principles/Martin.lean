@@ -1,4 +1,4 @@
-import InfinitaryCombinatorics.Principles.Trees
+import InfinitaryCombinatorics.Trees.Core
 
 /-! Martin's axiom in the directed-set presentation. Stronger conditions
 are on the right. The carrier P need not exhaust the ambient set N. -/

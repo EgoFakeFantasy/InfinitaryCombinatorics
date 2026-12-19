@@ -1,4 +1,4 @@
-import InfinitaryCombinatorics.Principles.Trees
+import InfinitaryCombinatorics.Trees.Core
 
 /-! The map axioms of a simplified gap-one morass used for the tree
 construction. The height order includes the terminal stage. Functions

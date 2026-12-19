@@ -1,5 +1,5 @@
 import InfinitaryCombinatorics.PCF.CCCLinked
-import InfinitaryCombinatorics.Partition
+import InfinitaryCombinatorics.Partitions.PairPartition
 
 /-!
 # Revised GCH and Knaster families

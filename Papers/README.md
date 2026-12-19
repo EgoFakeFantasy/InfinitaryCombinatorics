@@ -1,4 +1,4 @@
-# 已经完成形式化的论文
+# 论文档案与研究项目 · Papers and research projects
 
 [中文](#中文) | [English](#english)
 
@@ -21,7 +21,7 @@ import Formalizations.FIMAD.Main
 
 ## English
 
-**Formalized papers**
+**Paper formalizations**
 
 Both papers use the root Lake project. Run `./verify.ps1` there to check statements, snapshot integrity and proof dependencies. Public Lean imports are unchanged.
 
@@ -29,3 +29,7 @@ Both papers use the root Lake project. Run `./verify.ps1` there to check stateme
 |---|---|
 | [R0](Formalizations/R0/README.md) | [Paper](Formalizations/R0/Paper.lean) covers the spectrum, replacement, traces and extension. See the [snapshot](Formalizations/R0/Snapshot/) and [expanded R0 checks](Formalizations/R0/CheckR0.lean). |
 | [FI MAD](Formalizations/FIMAD/README.md) | [Main](Formalizations/FIMAD/Main.lean) proves existence under CH and nonexistence under 𝔰 < ap. The [paper](Formalizations/FIMAD/Manuscript/FI_MAD_independence.pdf) uses additional relative consistency results. The coverage table separates these from the Lean proofs. |
+
+## 研究项目 · Research projects
+
+[Sh:805, §2.7](Research/Sh805/README.md) uses the native PCF core. Its independent entry records checked intermediate results, not a formalization of the full theorem.
