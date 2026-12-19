@@ -484,11 +484,22 @@ transition_derives 与 transition_in_L_derives 在 ZF 中分别证明转移图�
 [连续情形的不动点定理](MorassContinuousSeed.lean)要求比较包能看到这些检验，
 并且中间种子通过低层检验。构造满足条件的比较映射及验证各行公理仍需另证。
 
+### 一次坍缩下的比较映射
+
+[双向分解定理](MorassSpanFactor.lean)在 ZF 中及其 L 相对化中证明，
+将首次覆盖点沿一个满足反射条件的包坍缩后，所得点仍是首次覆盖点。
+固定这次坍缩，对每个更小的起点和每个被携带的子包，
+原图中的比较与像图中的比较等价。
+
+[坍缩的唯一性](MorassVisibleReduction.lean)和[界的反射](MorassCutReflection.lean)
+使复合和消去能用同一次检验。[低层检验](MorassLowerTests.lean)还跟踪
+参数在较小载体上的恢复。比较包的存在及其组成的各行公理另需证明。
+
 ### 验收
 
 本目录运行 `./verify.ps1`，或按[工作流](../.github/workflows/lean.yml)构建固定依赖后，运行 `./verify.ps1 -YesMetaPath <上游目录>`。脚本在本地生成 `verification.json`，请按提交核对实际检查记录。
 
-[Audit.lean](Audit.lean) 检查 644 个公共接口及对象推导的类型，并遍历导入的所有本库声明及其传递公理依赖，只接受 propext、Classical.choice、Quot.sound。
+[Audit.lean](Audit.lean) 检查 693 个公共接口及对象推导的类型，并遍历导入的所有本库声明及其传递公理依赖，只接受 propext、Classical.choice、Quot.sound。
 
 ## English
 
@@ -975,6 +986,20 @@ the comparison sees these tests and the intermediate seed is fixed
 on the lower carriers. Constructing comparisons with these properties
 and verifying the row laws are separate steps.
 
+### Comparisons through a single collapse
+
+[Two-way factorization](MorassSpanFactor.lean) in ZF and in its
+relativization to L sends a first covering point to a first covering
+point along a reflecting hull. For this **one** collapse, every
+smaller seed and every carried subhull give equivalent comparison
+tests before and after collapse.
+
+[Uniqueness of collapse](MorassVisibleReduction.lean) and
+[reflection of bounds](MorassCutReflection.lean) handle composition
+and cancellation together. [Lower tests](MorassLowerTests.lean)
+track recovery on smaller carriers as well. Existence of these hulls
+and the row axioms still require separate proofs.
+
 ### Verification
 
-Run `./verify.ps1` here, optionally passing `-YesMetaPath` after building the pinned dependencies as in [CI](../.github/workflows/lean.yml). The script writes `verification.json` for the local checkout. [Audit](Audit.lean) checks 644 named declarations and the types of the object derivations, then visits every imported project declaration. The only permitted axiom dependencies are `propext`, `Classical.choice` and `Quot.sound`.
+Run `./verify.ps1` here, optionally passing `-YesMetaPath` after building the pinned dependencies as in [CI](../.github/workflows/lean.yml). The script writes `verification.json` for the local checkout. [Audit](Audit.lean) checks 693 named declarations and the types of the object derivations, then visits every imported project declaration. The only permitted axiom dependencies are `propext`, `Classical.choice` and `Quot.sound`.
