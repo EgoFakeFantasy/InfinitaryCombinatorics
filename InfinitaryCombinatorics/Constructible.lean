@@ -1,5 +1,6 @@
 import InfinitaryCombinatorics.Constructible.Inheritance
 import InfinitaryCombinatorics.Constructible.MorassLower
+import InfinitaryCombinatorics.Constructible.MorassLabelFamily
 
 /-! # Square and morass diagrams / 平方与 morass 图
 
@@ -13,6 +14,11 @@ Open `InfinitaryCombinatorics.Constructible.Universe` for these applications.
 * `native_lower` constructs all rows below the base in the same model.
 * `native_of_prescriptions` completes such a diagram given a large
   separated family of cofinal prescriptions.
+* `label_family` gives one family of ordinal charts in L. Use
+  `LabelFamily.at_endpoint` for a club of rows ending at a label and
+  `LabelFamily.captures` for eventual coverage of each smaller label.
+* `native_of_pair_maps` still requires a common narrow diagram and
+  a retained family with the prescribed two-point maps.
 * `square_in_L` takes arbitrary ordinal indices for κ and its L-successor.
 * `square_at_cardinal` finds the latter for any infinite mathlib cardinal.
 * `jensenSquare_of_successor` uses agreement at that one successor.
@@ -23,6 +29,10 @@ Open `InfinitaryCombinatorics.Constructible.Universe` for these applications.
 
 MorassRepresentation 双向翻译有统一编码的图。MorassModel 中
 的顶层构造仍要求一张下部图与足够大的路径链。
+
+MorassLabelFamily 从 L 中同一族编码读出序嵌入。每个终点在闭无界多行出现，
+每个更小的点最终都落在相应的值域里。用 `native_of_pair_maps` 补齐顶层时，
+仍需在同一下部图中保留足够多的值域并实现两点之间的映射。
 
 按需导入。先读 InnerStatement 中的 L 内结论，再读 NativeStatement
 和 Transfer 中的外部推论。Inheritance 比较内外两套 Hartogs 数。L 内的后继基数可与外界不同。
