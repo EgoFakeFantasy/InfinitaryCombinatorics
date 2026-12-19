@@ -1,6 +1,6 @@
 name = "icJensen"
 version = "0.3.0"
-defaultTargets = ["Jensen", "Thinning", "Transitions", "System", "CollapseLevels", "Width", "SquareRank", "SquareTransfer", "SquareStatement", "SquareLadder", "SquareCompletion", "SquarePullback", "SquareTrace", "SquareRecursion", "SquareCompression", "SquareTail", "SquareReduction", "FineClosure", "FineUnion", "FineCuts", "FineFixed", "FineReach", "FineContinuity", "FineCaps", "FinePeak", "FineSteering", "FineGuide", "FineTail", "FineFinal", "FineAccumulation", "FineRow", "FineCopies", "FineMatch", "FineProjection", "FineTransport", "FineCondensed", "FineWindow", "FineRestriction", "FineAgreement", "FineTrace", "FineColex", "FineParameter", "FineChain", "FineBounded", "FineSparse", "FineSmallHull", "FineCofinal", "FineCases", "FineLocation", "FineHierarchy", "FineGeneration", "FineMinimality", "FineAssembly", "FineWitness", "MicroQuery", "MicroSuccessor", "MicroNames", "MicroOrder", "MicroOperator", "MicroRecursion", "MicroLimits", "MicroInitial", "MicroContinuity", "MicroHierarchy", "MicroRud", "MicroClosed", "MicroClass", "MicroModel", "MicroCofinality", "ScheduleFinite", "ScheduleTasks", "ScheduleBatch", "ScheduleGrid", "ScheduleOrder", "ScheduleTop", "ScheduleTests", "ScheduleDecode", "ScheduleMap", "ScheduleFiber", "ScheduleAbsolute", "ScheduleNormalize", "ScheduleAnswers", "ScheduleProjection", "BaseOrigin", "BaseTasks", "BaseStock", "BaseSlice", "BaseSpan", "BaseExtension", "BaseCompact", "BaseArchive", "BaseBottom", "Condensation", "CondenseNames", "CondenseOrder", "CondenseSpan", "CondenseSuccessor", "CondenseCover", "CondenseSection", "CondenseHeight", "CondenseLocal", "CondenseLevels", "SquareConstructible"]
+defaultTargets = ["Jensen", "Thinning", "Transitions", "System", "CollapseLevels", "Width", "SquareRank", "SquareTransfer", "SquareStatement", "SquareLadder", "SquareCompletion", "SquarePullback", "SquareTrace", "SquareRecursion", "SquareCompression", "SquareTail", "SquareReduction", "FineClosure", "FineUnion", "FineCuts", "FineFixed", "FineReach", "FineContinuity", "FineCaps", "FinePeak", "FineSteering", "FineGuide", "FineTail", "FineFinal", "FineAccumulation", "FineRow", "FineCopies", "FineMatch", "FineProjection", "FineTransport", "FineCondensed", "FineWindow", "FineRestriction", "FineAgreement", "FineTrace", "FineColex", "FineParameter", "FineChain", "FineBounded", "FineSparse", "FineSmallHull", "FineCofinal", "FineCases", "FineLocation", "FineHierarchy", "FineGeneration", "FineMinimality", "FineAssembly", "FineWitness", "MicroQuery", "MicroSuccessor", "MicroNames", "MicroOrder", "MicroOperator", "MicroRecursion", "MicroLimits", "MicroInitial", "MicroContinuity", "MicroHierarchy", "MicroRud", "MicroClosed", "MicroClass", "MicroModel", "MicroCofinality", "ScheduleFinite", "ScheduleTasks", "ScheduleBatch", "ScheduleGrid", "ScheduleOrder", "ScheduleTop", "ScheduleTests", "ScheduleDecode", "ScheduleMap", "ScheduleFiber", "ScheduleAbsolute", "ScheduleNormalize", "ScheduleAnswers", "ScheduleProjection", "BaseOrigin", "BaseTasks", "BaseStock", "BaseSlice", "BaseSpan", "BaseExtension", "BaseCompact", "BaseArchive", "BaseBottom", "Condensation", "CondenseNames", "CondenseOrder", "CondenseSpan", "CondenseSuccessor", "CondenseCover", "CondenseSection", "CondenseHeight", "CondenseLocal", "CondenseLevels", "SquareConstructible", "SquareOrdinal", "SquareHeight", "SquareGraph", "SquareInheritance"]
 
 [[lean_lib]]
 name = "Jensen"
@@ -315,3 +315,15 @@ name = "SquareConstructible"
 name = "YesMetaZFC"
 git = "https://github.com/lanxinge/YesMetaZFC.git"
 rev = "cce4b9748698ad67a1250d1e823a7f2bcf89574d"
+
+[[lean_lib]]
+name = "SquareOrdinal"
+
+[[lean_lib]]
+name = "SquareHeight"
+
+[[lean_lib]]
+name = "SquareGraph"
+
+[[lean_lib]]
+name = "SquareInheritance"

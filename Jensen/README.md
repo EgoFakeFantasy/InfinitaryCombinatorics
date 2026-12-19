@@ -19,6 +19,43 @@
 
 `statement_iff` 展开内部量词。证明按 [Friedman 与 Koepke 第 3 节](https://www.math.uni-bonn.de/people/koepke/Preprints/An_elementary_approach_to_the_fine_structure_of_L.pdf) 的思路组织，用逐层加入名称取值的层级实现凝聚。可从下文的[凝聚证明](#凝聚如何闭合证明)反查构造。旧的抽稀引理和壳间转移图仍可独立使用。
 
+#### 两个宇宙如何比较同一张图
+
+记 $h(α)$ 为不能单射到序数 α 的最小序数。若 α 是无限基数 κ，$h(κ)=κ^+$。任意序数版本以 α 为序型界，以 $h(α)$ 为长度。有限情形只涉及空的行图。
+
+| 对象层 | 在根工程中的对应 |
+|---|---|
+| [`ordinal_in_L_derives`](SquareOrdinal.lean) 在 ZF 中把上述任意序数版本相对化到 L。 | [`ordinal_in_L_iff`](../InfinitaryCombinatorics/Constructible/Inheritance.lean) 对任意原生序数读回，`square_for_every_cardinal` 可直接传入基数，包括 0。 |
+| [`innerNext_iff`](SquareHeight.lean) 利用有界公式绝对性，用图属于 L 的单射刻画 $δ=h^L(α)$。 | `innerNext_iff_native` 将比较转为原生序数间的 `SuccessorInL`。 |
+| [`transfer_graph`](SquareGraph.lean) 在任意两个 ZF 模型间沿传递成员嵌入上移原图。重取目标幂集后，限制到非零极限点不会改变图。 | `ambient_iff_inner` 证明在外界读到的可构造短相干系统与 L 内的系统等价。 |
+| [`outcome_derives`](SquareInheritance.lean) 在 ZF 内给出可构造序列和两种可能。若 $δ<h(α)$，则 δ 与 α 等势，且 δ 到 α 的每个单射的图都不属于 L。若 $δ=h(α)$，`agreement_derives` 给出外部平方系统。 | `outcomeStatement_iff`、`agreement_iff_native` 分别把这两条闭句读成主库定理。 |
+
+#### 为什么可以处理奇异 κ
+
+固定 θ = κ⁺，在 L 中工作。需要解决的两个问题是让每行变短，以及让不同行在聚点处作出同样的选择。
+
+**先找临界位置。** 对 κ < β < θ 的极限序数 β，在有序层级中考察带有限参数 p 的壳。给定一段闭包指令 s，称 i < β 为不动点，若由 i 的所有元素和 p 中的参数生成的壳与 β 的交正好是 i。取最早一层和该层最短的指令初段，使某个有限 p 的不动点有界。这样的位置必存在。只要层内有一张 β 到 κ 的单射，读逆像的指令就能从所有小于 κ 的值恢复 β 的每个元素，任何 i ≥ κ 都不再是不动点。见 [FineWitness](FineWitness.lean)。
+
+**用较早的初段生成 club。** 最小性保证每个更短初段仍有无界多不动点。沿选定的初段序列，取不小于同一阈值的首个不动点。此列单调连续，若最终有界，取上确界便在临界位置得到被排除的不动点。保留合适的尾段，并将每个值送到它第一次出现的指标，便得到序型小于 β 的 club。两种无法按此取指标的情形都推出 cf(β) = ω，可在未被相干性指定的行上补梯列。见 [FineCases](FineCases.lean) 和 [FineRow](FineRow.lean)。
+
+**在聚点处重做同一选择。** 设 d 为该行的真聚点。在首次到达 d 的指标处坍塌相应的壳。凝聚识别出一个较早或相同的层，指令投影保留壳所看见的次序。若 d 的临界层、指令初段或生成参数可以更小，便与原选择的最小性矛盾。故 d 行恰为原行在 d 以下的截段。见 [FineTrace](FineTrace.lean) 和 [FineMinimality](FineMinimality.lean)。
+
+**最后把严格退行改成统一的界。** 对预备行 $B_β$，令 $τ = \mathrm{otp}(B_β) < β$。以 $e_β$ 表示它的递增枚举，沿 β 递归取 $D_β = e_β[D_τ]$。聚点以下的枚举正是相应初段的枚举，所以相干性保留。递归到不超过 κ 的行时直接取整个初段。这里只用了严格的序型下降，未用 κ 正则。见 [SquareCompression](SquareCompression.lean)。
+
+### 与主库双向转换
+
+从仓库根目录导入 [InfinitaryCombinatorics.Constructible](../InfinitaryCombinatorics/Constructible.lean)。下列定理均在 `InfinitaryCombinatorics.Constructible.Universe` 中。
+
+| 入口 | 数学内容 |
+|---|---|
+| [`jensenSquare_iff`](../InfinitaryCombinatorics/Constructible/SmallSquare.lean) | 原有的 `JensenSquare κ` 等价于在完整小图宇宙里对 κ 和外部 κ⁺ 取值的内部系统。 |
+| [`statement_in_L_iff`](../InfinitaryCombinatorics/Constructible/InnerStatement.lean) | 相对化闭句在小图宇宙中成立，当且仅当所有 L 内无限基数及其 L 后继都有可构造的短相干序列。量词遍历全部序数，故也涵盖外界已坍塌的 L 基数。 |
+| [`square_at_cardinal`](../InfinitaryCombinatorics/Constructible/InnerStatement.lean) | 对任意 mathlib 无限基数 κ，从对象证明得到 θ ≤ κ⁺、θ = (κ⁺)ᴸ 以及 θ 上的平方序列。 |
+| [`jensenSquare_of_all`](../InfinitaryCombinatorics/Constructible/NativeStatement.lean) | 若小图宇宙满足 V=L，就在外部后继上得到原生的平方。只假设该后继算对时可用 `jensenSquare_of_successor`。 |
+| [`drop_of_not_square`](../InfinitaryCombinatorics/Constructible/Transfer.lean) | 外界 □κ 失败时，θ 严格介于 κ 和 κ⁺ 之间。给出 θ 与 κ 的外部双射，并证明其图不可构造。 |
+
+[应用验收](../CheckConstructible.lean)包含 ω、ℵω 两个实例，以及特殊树、梯列 MAD、好尺度和树性质或坏尺度给出的反向结论。
+
 ### 钻石
 
 [源文件](Jensen.lean) 中 `diamondSentence` 是纯隶属语言的闭句。量词要求存在模型内部的 ω、其 Hartogs 数 κ、P(κ) 和一个定义域为 κ 的集合函数 D。每个 D(δ) 都是 δ 的子集。对于任意 x ⊆ κ 和任意 club c ⊆ κ，存在 δ ∈ c 使 D(δ) = x ∩ δ。`ClubIn` 用严格无界和在非零极限点闭合表述。公式与语义对应由 `diamond_sat` 和 `diamondSeq_sat` 证明。
@@ -155,7 +192,7 @@ transition_derives 与 transition_in_L_derives 在 ZF 中分别证明转移图�
 
 本目录运行 `./verify.ps1`，或按[工作流](../.github/workflows/lean.yml)构建固定依赖后，运行 `./verify.ps1 -YesMetaPath <上游目录>`。脚本在本地生成 `verification.json`，请按提交核对实际检查记录。
 
-[Audit.lean](Audit.lean) 保留原 112 个接口检查，并遍历导入的所有本库声明及其传递公理依赖，只接受 propext、Classical.choice、Quot.sound。
+[Audit.lean](Audit.lean) 检查 119 个公共接口及七条对象推导的类型，并遍历导入的所有本库声明及其传递公理依赖，只接受 propext、Classical.choice、Quot.sound。
 
 ## English
 
@@ -175,6 +212,43 @@ This project uses Lean 4.36.0 and [YesMetaZFC cce4b97](https://github.com/lanxin
 | `weak_in_L_derives` | `Derives ZF (inL weakStatement)` with width at most κ |
 
 `statement_iff` expands the internal quantifiers. The proof adapts [Friedman and Koepke, §3](https://www.math.uni-bonn.de/people/koepke/Preprints/An_elementary_approach_to_the_fine_structure_of_L.pdf), using a hierarchy adding values of names at each successor. See [the condensation argument](#completing-condensation) below.
+
+#### Comparing the same graph in two universes
+
+Let $h(α)$ be the least ordinal that does not inject into α. For an infinite cardinal κ it is $κ^+$. The ordinal version bounds the order types by α and uses length $h(α)$. For finite bounds the graph is empty.
+
+| Object layer | Native comparison in the root project |
+|---|---|
+| [`ordinal_in_L_derives`](SquareOrdinal.lean) relativizes the general ordinal statement to L over ZF. | [`ordinal_in_L_iff`](../InfinitaryCombinatorics/Constructible/Inheritance.lean) works with arbitrary ordinals. `square_for_every_cardinal` takes a cardinal, including zero. |
+| [`innerNext_iff`](SquareHeight.lean) uses bounded absoluteness to characterize $δ=h^L(α)$ by injections whose graphs lie in L. | `innerNext_iff_native` identifies this with `SuccessorInL` on native ordinals. |
+| [`transfer_graph`](SquareGraph.lean) moves the original graph along a transitive membership embedding of ZF models. Taking the new power set and restricting to nonzero limit ordinals preserves every pair. | `ambient_iff_inner` identifies the ambient constructible system with the internal system of L. |
+| [`outcome_derives`](SquareInheritance.lean) gives the constructible system and the two alternatives in ZF. If $δ<h(α)$ then δ and α have the same size and every injection from δ to α has a nonconstructible graph. If $δ=h(α)$ then `agreement_derives` gives the ambient square system. | `outcomeStatement_iff` and `agreement_iff_native` interpret the two closed sentences as native theorems. |
+
+#### Why singular κ works
+
+Fix θ = κ⁺ inside L. We need short clubs whose choices agree at every accumulation point.
+
+**Find a critical position.** For a limit κ < β < θ fix a level, a cut s of its closure instructions and a finite set p of parameters. Call i < β fixed if the hull generated by all elements of i together with the parameters in p meets β in exactly i. Choose the first level and shortest cut at which some finite p has bounded fixed points. Such a position exists. At a level containing an injection from β to κ, the inverse-fiber instructions recover all of β from the injection and the ordinals below κ. This rules out every fixed point i ≥ κ. See [FineWitness](FineWitness.lean).
+
+**Use earlier cuts.** Every proper cut still has unbounded fixed points. Along the selected cuts, take the first fixed point at or above a common threshold. The resulting sequence is increasing in the weak sense and continuous. A bound below β would give a forbidden fixed point at the critical cut by taking the supremum. Retain a suitable tail and send each value to its first index, obtaining a club of order type below β. The two exceptional cases imply cf(β) = ω, so ladders can fill any rows that coherence leaves unspecified. See [FineCases](FineCases.lean) and [FineRow](FineRow.lean).
+
+**Repeat the choice at a limit point.** At the first index reaching an accumulation point d, collapse the corresponding hull. Condensation identifies a level and the projection preserves the order of instructions visible in the hull. The minimality arguments rule out any earlier critical position or smaller generator at d. Thus the chosen row at d is exactly the trace below d. See [FineTrace](FineTrace.lean) and [FineMinimality](FineMinimality.lean).
+
+**Get a uniform bound.** If the preliminary row $B_β$ has order type $τ < β$ and increasing enumeration $e_β$, set $D_β = e_β[D_τ]$ using the already shortened row at τ. The enumeration below an accumulation point enumerates precisely the corresponding trace. This preserves coherence. At indices at most κ take the entire initial segment. Strict decrease of order types suffices for the recursion even when κ is singular. See [SquareCompression](SquareCompression.lean).
+
+### Moving between the native and object statements
+
+At the repository root, import [InfinitaryCombinatorics.Constructible](../InfinitaryCombinatorics/Constructible.lean). These theorems live in `InfinitaryCombinatorics.Constructible.Universe`.
+
+| Entry | Meaning |
+|---|---|
+| [`jensenSquare_iff`](../InfinitaryCombinatorics/Constructible/SmallSquare.lean) | The original native `JensenSquare κ` is equivalent to the internal system evaluated at κ and the ambient κ⁺ in the full small graph universe. |
+| [`statement_in_L_iff`](../InfinitaryCombinatorics/Constructible/InnerStatement.lean) | The relativized sentence holds there exactly when every infinite cardinal of L has a constructible short coherent sequence on its L-successor. Quantification over all ordinals includes L-cardinals collapsed in the ambient universe. |
+| [`square_at_cardinal`](../InfinitaryCombinatorics/Constructible/InnerStatement.lean) | For each infinite mathlib cardinal κ the object derivation supplies θ ≤ κ⁺, θ = (κ⁺)ᴸ and a square sequence on θ. |
+| [`jensenSquare_of_all`](../InfinitaryCombinatorics/Constructible/NativeStatement.lean) | V=L in the small graph universe gives native square. Agreement at the one successor suffices by `jensenSquare_of_successor`. |
+| [`drop_of_not_square`](../InfinitaryCombinatorics/Constructible/Transfer.lean) | If square fails in the ambient universe then κ < θ < κ⁺. The proof gives an ambient bijection from θ to κ and shows that its graph is nonconstructible. |
+
+The [consumer checks](../CheckConstructible.lean) include ω, ℵω, special trees, MAD families containing ladder systems, good scales and consequences of the tree property or a bad scale.
 
 ### Diamond
 
@@ -260,4 +334,4 @@ The seven witness tests in [ScheduleTasks](ScheduleTasks.lean) handle pairs, uni
 
 ### Verification
 
-Run `./verify.ps1` here, optionally passing `-YesMetaPath` after building the pinned dependencies as in [CI](../.github/workflows/lean.yml). The script writes `verification.json` for the local checkout. [Audit](Audit.lean) retains the original 112 interface checks and visits every imported project declaration. The only permitted axiom dependencies are `propext`, `Classical.choice` and `Quot.sound`.
+Run `./verify.ps1` here, optionally passing `-YesMetaPath` after building the pinned dependencies as in [CI](../.github/workflows/lean.yml). The script writes `verification.json` for the local checkout. [Audit](Audit.lean) checks 119 named declarations and the types of seven object derivations, then visits every imported project declaration. The only permitted axiom dependencies are `propext`, `Classical.choice` and `Quot.sound`.

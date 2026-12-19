@@ -3,6 +3,13 @@
  "packages":
  [{"type": "path",
    "scope": "",
+   "name": "icJensen",
+   "manifestFile": "lake-manifest.json",
+   "inherited": false,
+   "dir": "Jensen",
+   "configFile": "lakefile.toml"},
+  {"type": "path",
+   "scope": "",
    "name": "icCountableSupport",
    "manifestFile": "lake-manifest.json",
    "inherited": false,

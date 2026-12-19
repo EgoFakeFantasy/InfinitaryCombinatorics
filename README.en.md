@@ -15,6 +15,14 @@ A Lean 4 and mathlib library for infinitary combinatorics and combinatorial set 
 | **Independence of Suslin’s hypothesis** | The [tree proof](Principles/Suslin/Independence.lean) obtains opposite models from the constructible universe and an extension satisfying MA₍ℵ₁₎. The [line–tree equivalence](Principles/Suslin/Equivalence.lean) transfers independence to the line formulation inside the same proof system. |
 | **Combinatorics in L** | [Jensen’s square theorem](Jensen/SquareConstructible.lean) gives **ZF ⊢ (∀ infinite κ, □κ)ᴸ** and weak square, including singular κ. The proof constructs the [hierarchy and collapse maps](Jensen/CondenseLevels.lean) internally and passes from [arbitrary model semantics](Jensen/SquareStatement.lean) to object derivations. [Diamond](Jensen/Jensen.lean) gives ZF ⊢ (◇ω₁)ᴸ. |
 
+### Square in L for every infinite cardinal
+
+The [object proof](Jensen/SquareConstructible.lean) constructs the sequence in ZF + V=L and relativizes the entire sentence to L. The [proof guide](Jensen/README.md) traces condensation, parameter selection, coherence and order-type reduction.
+
+The [native interface](InfinitaryCombinatorics/Constructible.lean) computes θ = (κ⁺)ᴸ using the injections in L. The entire graph of the coherent club sequence belongs to L. If θ = κ⁺ this gives the original `JensenSquare κ`. If □κ fails in the ambient universe then κ < θ < κ⁺ and every ambient bijection from θ to κ has a nonconstructible graph. See the [tree, MAD and scale examples](CheckConstructible.lean).
+
+The [successor comparison](Jensen/SquareInheritance.lean) is itself a ZF derivation. The [ordinal version](Jensen/SquareOrdinal.lean) uses the Hartogs number for the length and gives the empty system at finite cardinals.
+
 ### Cichoń’s maximum
 
 The [mixed finite-support iteration](Forcing/CountableSupport/MixedInputs.lean) accepts eight nondecreasing regular uncountable targets in the order below, allowing ties. The continuum target γ is at least the last target and satisfies γ^ω = γ. Taking γ to be the ground value of 2^ℵ₉, [the construction](Forcing/CountableSupport/MaximumBuild.lean) gives a ccc forcing that simultaneously forces
@@ -76,7 +84,7 @@ open InfinitaryCombinatorics.Invariants
 #check pseudoIntersectionNumber_eq_towerNumber
 ```
 
-Use `import InfinitaryCombinatorics.Forcing.Boolean` for the Boolean bridge. Import individual modules to limit dependencies. In a neighboring Lake project's `lakefile.toml`, point the path to the directory containing this library's Lake configuration.
+Use `import InfinitaryCombinatorics.Constructible` for square in L. Use `import InfinitaryCombinatorics.Forcing.Boolean` for the Boolean bridge. Import individual modules to limit dependencies. In a neighboring Lake project's `lakefile.toml`, point the path to the directory containing this library's Lake configuration.
 
 ```toml
 [[require]]
@@ -90,6 +98,7 @@ Run `lake update` there and use the same import. To check this repository locall
 lake build
 lake env lean Examples.lean
 lake env lean CheckBoolean.lean
+lake env lean CheckConstructible.lean
 lake env lean CheckFormalizations.lean
 lake env lean Audit.lean
 ```

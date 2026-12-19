@@ -1,0 +1,89 @@
+import InfinitaryCombinatorics.Constructible
+import InfinitaryCombinatorics.Principles.SpecialTree
+import InfinitaryCombinatorics.PCF.Reflection
+
+/-! Public consumers of the constructibility bridge. -/
+open Cardinal Ordinal Set InfinitaryCombinatorics
+open InfinitaryCombinatorics.Constructible.Universe
+
+universe u
+variable {κ : Cardinal.{u}}
+
+open YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project in
+example : Derives ZF Jensen.Square.outcomeStatement :=
+  Jensen.Square.outcome_derives
+
+open YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project in
+example : Derives ZF (Jensen.Thinning.inL Jensen.Square.statement) :=
+  Jensen.Square.square_in_L_derives
+
+open YesMetaZFC.SetTheory.InnerModel in
+example : ∀ α θ : Ordinal.{u}, InfiniteCardinalInL α → SuccessorInL α θ →
+    ∃ C : θ.ToType → Set θ.ToType, L_d (M := V) (sequence C) ∧
+      CoherentClubs C ∧ ∀ x ∈ PcfProject.StrictLimitPoints univ, typeLT (C x) ≤ α :=
+  fun _ _ => square_in_L
+
+example : ∃ θ : Ordinal.{u}, θ ≤ (Order.succ ℵ₀).ord ∧
+    SuccessorInL (ℵ₀ : Cardinal.{u}).ord θ ∧ SquareInL (ℵ₀ : Cardinal.{u}).ord θ :=
+  square_at_cardinal le_rfl
+
+example : ∃ θ : Ordinal.{u}, θ ≤ (Order.succ (aleph omega0)).ord ∧
+    SuccessorInL (aleph omega0).ord θ ∧ SquareInL (aleph omega0).ord θ :=
+  square_at_cardinal (aleph0_le_aleph _)
+
+example (h : AllConstructible.{u}) (hk : ℵ₀ ≤ κ) :
+    ∃ T : LevelTree (Order.succ κ).ord.ToType
+        (WalkSystem.Label κ (Order.succ κ).ord.ToType),
+      T.Special ∧ T.Aronszajn ∧ ¬ T.ChainCondition :=
+  ((jensenSquare_of_all h hk).weak hk).special_aronszajn hk
+
+example (hk : ℵ₀ ≤ κ) (ht : SuccessorInL κ.ord (Order.succ κ).ord) :
+    ∃ T : Set (Order.succ κ).ord.ToType, Stationary T ∧ Nonreflecting T ∧
+      ∃ M, MAD M ∧ ∀ x ∈ T, ∃ f, LadderAt f x ∧ range f ∈ M :=
+  (jensenSquare_of_successor hk ht).ladder_mad hk
+
+example (hk : ℵ₀ ≤ κ) (ht : TreeProperty (Order.succ κ).ord.ToType) :
+    ∃ θ : Ordinal.{u}, κ.ord < θ ∧ θ < (Order.succ κ).ord ∧
+      SuccessorInL κ.ord θ ∧ SquareInL κ.ord θ ∧ θ.card = κ := by
+  obtain ⟨t,l,b,h,s,_⟩ := drop_of_not_square hk (fun j => ht.not_weakSquare hk (j.weak hk))
+  exact ⟨t,l,b,h,s,h.smaller.mp b⟩
+
+open PCF in
+example {I : Type u} [LinearOrder I] {a : I → Cardinal.{u}}
+    (F : TailScale a (Point (Order.succ κ))) (ha : Factors a κ)
+    (hk : ℵ₀ ≤ κ) (ht : SuccessorInL κ.ord (Order.succ κ).ord) : GoodScale F.seq :=
+  F.good_of_weakSquare ha hk ((jensenSquare_of_successor hk ht).weak hk)
+
+open PCF YesMetaZFC.SetTheory.InnerModel in
+example {I : Type u} [LinearOrder I] {a : I → Cardinal.{u}}
+    (F : TailScale a (Point (Order.succ κ))) (ha : Factors a κ)
+    (hk : ℵ₀ ≤ κ) (h : BadScale F.seq) :
+    ∃ θ : Ordinal.{u}, SuccessorInL κ.ord θ ∧
+      ∃ e : θ.ToType ≃ κ.ord.ToType, ¬ L_d (M := V) (injection e.toEmbedding) := by
+  obtain ⟨t,_,_,s,_,c⟩ := drop_of_not_square hk fun j => F.bad_not_weakSquare ha hk h (j.weak hk)
+  exact ⟨t,s,c⟩
+
+open YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project in
+example (h : SuccessorInL κ.ord (Order.succ κ).ord) : JensenSquare κ := by
+  have a := agreement_iff_native.mp
+    (FirstOrderSemantics.sound_l zf.{u} Jensen.Square.agreement_derives) κ.ord
+  rw [card_ord] at a
+  exact a h
+
+open YesMetaZFC.SetTheory.InnerModel in
+example (κ : Cardinal.{u}) :
+    ∃ δ : Ordinal.{u}, κ.ord < δ ∧ SuccessorInL κ.ord δ ∧ SquareInL κ.ord δ ∧
+      (δ = (Order.succ κ).ord ∨ (δ < (Order.succ κ).ord ∧ δ.card = κ ∧
+        ∀ f : δ.ToType ↪ κ.ord.ToType, ¬ L_d (M := V) (injection f))) :=
+  by simpa only [Outcome,card_ord] using successor_alternatives κ.ord
+
+example : ∃ θ : Ordinal.{u}, (0 : Cardinal.{u}).ord < θ ∧
+    θ ≤ (Order.succ (0 : Cardinal.{u})).ord ∧
+    SuccessorInL (0 : Cardinal.{u}).ord θ ∧ SquareInL (0 : Cardinal.{u}).ord θ :=
+  square_for_every_cardinal 0
+
+#print axioms InfinitaryCombinatorics.Constructible.Universe.successor_alternatives
+#print axioms InfinitaryCombinatorics.Constructible.Universe.statement_iff
+#print axioms InfinitaryCombinatorics.Constructible.Universe.statement_in_L_iff
+#print axioms InfinitaryCombinatorics.Constructible.Universe.square_in_L
+#print axioms InfinitaryCombinatorics.Constructible.Universe.drop_of_not_square
