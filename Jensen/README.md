@@ -210,11 +210,19 @@ transition_derives 与 transition_in_L_derives 在 ZF 中分别证明转移图�
 
 高度为 κ 时，[Numbered.terminal](MorassHeights.lean) 证明每个真初段大小至多为 κ。若全族不能单射进 κ，序型就恰为模型内的 κ⁺。[Line.complete](MorassCompletion.lean) 用这一点和 `Room_d` 加上顶层，保留此前各行并导出全部 P0–P5。对象推导为 `completion_derives` 与 `completion_in_L_derives`。两个推导都以给定的图和路径族为前提。
 
+### 用大路径链判定顶层可补全
+
+[MorassLongChain](MorassLongChain.lean) 将顶层的输入简化为 κ 以下的窄图和一条大小大于 κ 的路径链。图还要满足 [Straighten_d](MorassBuffer.lean)，即每条点边都能由一张在该像点以上不跳过中间点的映射实现。链只要求两两可比，比较时必须由同一张映射同时传送两个点。
+
+* [Stage.minimal](MorassDescent.lean) 在模型内使用依赖选择。若有无限下降，就能在同一旧层看到整条下降序列，与该层是序数矛盾。[Closure_d.line](MorassCanopy.lean) 据此证明向下闭包是良序。
+* 给定宽度为 u 的源层，[Line.window](MorassWindows.lean) 用正则性在同一更高的旧层中同时看见指定路径之后的 u + 1 个点。[Window.bound](MorassBuffer.lean) 证明拉直的映射不能越过它们，否则其逆会把 u + 1 严格保序地嵌入 u。
+* 因而 `Room_d` 在顶层自动成立。`longChain_derives` 和 `longChain_in_L_derives` 推出同一张图的补全。这个判据仍需在 L 里构造下部图和大路径链。
+
 ### 验收
 
 本目录运行 `./verify.ps1`，或按[工作流](../.github/workflows/lean.yml)构建固定依赖后，运行 `./verify.ps1 -YesMetaPath <上游目录>`。脚本在本地生成 `verification.json`，请按提交核对实际检查记录。
 
-[Audit.lean](Audit.lean) 检查 155 个公共接口及对象推导的类型，并遍历导入的所有本库声明及其传递公理依赖，只接受 propext、Classical.choice、Quot.sound。
+[Audit.lean](Audit.lean) 检查 168 个公共接口及对象推导的类型，并遍历导入的所有本库声明及其传递公理依赖，只接受 propext、Classical.choice、Quot.sound。
 
 ## English
 
@@ -376,6 +384,14 @@ The recursive choice of these families in L with final order type κ⁺ remains 
 
 At height κ, [Numbered.terminal](MorassHeights.lean) bounds each proper initial segment by κ in cardinality. If the whole family does not inject into κ, its order type is exactly the model's κ⁺. [Line.complete](MorassCompletion.lean) uses this and `Room_d` to append the top, preserving all earlier rows and obtaining P0–P5. The object proofs `completion_derives` and `completion_in_L_derives` both take the lower diagram and path family as input.
 
+### Completing the top from a large chain
+
+[MorassLongChain](MorassLongChain.lean) takes a narrow diagram below κ and a chain of more than κ paths. The diagram must satisfy [Straighten_d](MorassBuffer.lean). Each edge must admit a map with no gaps above its image point. Comparability of paths uses a single map carrying both coordinates at each later row.
+
+* [Stage.minimal](MorassDescent.lean) uses dependent choice in the model. An infinite descent would appear at a single old row, contradicting its ordinal order. Thus [Closure_d.line](MorassCanopy.lean) gives a well-ordered downward closure.
+* For a source of width u, [Line.window](MorassWindows.lean) uses regularity to see u + 1 points above a given path simultaneously in one later row. [Window.bound](MorassBuffer.lean) shows that a straightened map cannot overshoot them. Its inverse would embed u + 1 into u in increasing order.
+* This proves `Room_d` at the top. The endpoints `longChain_derives` and `longChain_in_L_derives` complete the same diagram. Constructing the lower diagram and the large chain in L remains necessary.
+
 ### Verification
 
-Run `./verify.ps1` here, optionally passing `-YesMetaPath` after building the pinned dependencies as in [CI](../.github/workflows/lean.yml). The script writes `verification.json` for the local checkout. [Audit](Audit.lean) checks 155 named declarations and the types of the object derivations, then visits every imported project declaration. The only permitted axiom dependencies are `propext`, `Classical.choice` and `Quot.sound`.
+Run `./verify.ps1` here, optionally passing `-YesMetaPath` after building the pinned dependencies as in [CI](../.github/workflows/lean.yml). The script writes `verification.json` for the local checkout. [Audit](Audit.lean) checks 168 named declarations and the types of the object derivations, then visits every imported project declaration. The only permitted axiom dependencies are `propext`, `Classical.choice` and `Quot.sound`.
