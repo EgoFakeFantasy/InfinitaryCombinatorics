@@ -218,11 +218,19 @@ transition_derives 与 transition_in_L_derives 在 ZF 中分别证明转移图�
 * 给定宽度为 u 的源层，[Line.window](MorassWindows.lean) 用正则性在同一更高的旧层中同时看见指定路径之后的 u + 1 个点。[Window.bound](MorassBuffer.lean) 证明拉直的映射不能越过它们，否则其逆会把 u + 1 严格保序地嵌入 u。
 * 因而 `Room_d` 在顶层自动成立。`longChain_derives` 和 `longChain_in_L_derives` 推出同一张图的补全。这个判据仍需在 L 里构造下部图和大路径链。
 
+### 从共尾指定的坐标构造顶层
+
+[Chain_d.append_top](MorassBranching.lean) 去掉了上面判据中的 `Straighten_d`。给定路径 p 和起始层 i，若每个较高层的坐标都能区分已在该层共同看见 p 的所有上方路径，则至多 κ 个大小小于 κ 的集合便覆盖了 p 上方的所有路径。这与全族大于 κ 且 p 以下至多有 κ 条路径矛盾。
+
+因此存在两条在某个较高层重合的路径。[首次分离](MorassDivergence.lean) 必在后继层，极限层由 P4 排除。分离的两个像分居旧宽度两侧。[改用恒等映射作最后一步](MorassForkGap.lean) 仍命中 p 的坐标，且整个值域有界，给出了 `Room_d`。
+
+[cofinalTop_derives](MorassCofinal.lean) 与 `cofinalTop_in_L_derives` 进一步允许每条路径只指定共尾多个相容坐标。每对不同的指定须在某层严格分开，并由共同的映射把这对坐标送到共尾多个较高指定处。仍需在 L 中构造下方的窄图及大于 κ 的这样一族指定。
+
 ### 验收
 
 本目录运行 `./verify.ps1`，或按[工作流](../.github/workflows/lean.yml)构建固定依赖后，运行 `./verify.ps1 -YesMetaPath <上游目录>`。脚本在本地生成 `verification.json`，请按提交核对实际检查记录。
 
-[Audit.lean](Audit.lean) 检查 168 个公共接口及对象推导的类型，并遍历导入的所有本库声明及其传递公理依赖，只接受 propext、Classical.choice、Quot.sound。
+[Audit.lean](Audit.lean) 检查 181 个公共接口及对象推导的类型，并遍历导入的所有本库声明及其传递公理依赖，只接受 propext、Classical.choice、Quot.sound。
 
 ## English
 
@@ -392,6 +400,14 @@ At height κ, [Numbered.terminal](MorassHeights.lean) bounds each proper initial
 * For a source of width u, [Line.window](MorassWindows.lean) uses regularity to see u + 1 points above a given path simultaneously in one later row. [Window.bound](MorassBuffer.lean) shows that a straightened map cannot overshoot them. Its inverse would embed u + 1 into u in increasing order.
 * This proves `Room_d` at the top. The endpoints `longChain_derives` and `longChain_in_L_derives` complete the same diagram. Constructing the lower diagram and the large chain in L remains necessary.
 
+### Completing the top from cofinal prescriptions
+
+[Chain_d.append_top](MorassBranching.lean) removes the `Straighten_d` hypothesis above. Fix a path p and a source row i. If at every later row the coordinates distinguished all paths above p already sharing a prefix with it there, κ sets of size below κ would cover the upper paths. The initial segment through p has size at most κ. This contradicts the size of the family.
+
+Two such paths therefore still agree at some later row. Their [first disagreement](MorassDivergence.lean) occurs at a successor by P4. The two images straddle the old width. [Using the identity for the last step](MorassForkGap.lean) still hits the coordinate of p and bounds the whole range, proving `Room_d`.
+
+[cofinalTop_derives](MorassCofinal.lean) and `cofinalTop_in_L_derives` allow only cofinally many compatible points per path. Distinct prescriptions must separate at a common row, with a single map carrying both points to the prescribed pair at cofinally many later rows. The remaining existence problem in L is to build the narrow lower diagram and more than κ such prescriptions.
+
 ### Verification
 
-Run `./verify.ps1` here, optionally passing `-YesMetaPath` after building the pinned dependencies as in [CI](../.github/workflows/lean.yml). The script writes `verification.json` for the local checkout. [Audit](Audit.lean) checks 168 named declarations and the types of the object derivations, then visits every imported project declaration. The only permitted axiom dependencies are `propext`, `Classical.choice` and `Quot.sound`.
+Run `./verify.ps1` here, optionally passing `-YesMetaPath` after building the pinned dependencies as in [CI](../.github/workflows/lean.yml). The script writes `verification.json` for the local checkout. [Audit](Audit.lean) checks 181 named declarations and the types of the object derivations, then visits every imported project declaration. The only permitted axiom dependencies are `propext`, `Classical.choice` and `Quot.sound`.
