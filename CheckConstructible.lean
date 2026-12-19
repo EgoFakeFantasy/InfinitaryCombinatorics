@@ -49,6 +49,13 @@ example {α θ : Ordinal.{u}} (h : RegularInL α) (t : SuccessorInL α θ) :
   obtain ⟨R,r,_,_,a⟩ := initial_label_family h t
   exact ⟨R,r,a,r.initial_iff.mp a⟩
 
+open YesMetaZFC.SetTheory.InnerModel in
+example {α θ : Ordinal.{u}} (h : RegularInL α) (t : SuccessorInL α θ) :
+    ∃ R, LabelFamily α θ R ∧ InitialFactors α θ R ∧ CoordinateFactors α θ R ∧
+      Jensen.Morass.CoordinateAgreement_d (inner.val α) (inner.val θ) R := by
+  obtain ⟨R,r,_,_,a,c⟩ := coordinate_label_family h t
+  exact ⟨R,r,a,c,r.coordinate_iff.mp c⟩
+
 example : V.{u}.SatisfiesSentence (Jensen.Thinning.inL Jensen.Morass.statement) ↔
     ∀ α θ : Ordinal.{u}, RegularInL α → SuccessorInL α θ →
       Constructible.NativeMorass inner α θ :=
@@ -158,3 +165,5 @@ example : ∃ θ : Ordinal.{u}, (0 : Cardinal.{u}).ord < θ ∧
 #print axioms prefix_label_family
 #print axioms LabelFamily.initial_iff
 #print axioms initial_label_family
+#print axioms LabelFamily.coordinate_iff
+#print axioms coordinate_label_family

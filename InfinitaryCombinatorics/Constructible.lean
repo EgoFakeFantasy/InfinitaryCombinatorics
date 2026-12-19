@@ -2,6 +2,7 @@ import InfinitaryCombinatorics.Constructible.Inheritance
 import InfinitaryCombinatorics.Constructible.MorassLower
 import InfinitaryCombinatorics.Constructible.MorassLabelFamily
 import InfinitaryCombinatorics.Constructible.MorassInitialFactors
+import InfinitaryCombinatorics.Constructible.MorassCoordinateFactors
 
 /-! # Square and morass diagrams / 平方与 morass 图
 
@@ -24,6 +25,8 @@ Open `InfinitaryCombinatorics.Constructible.Universe` for these applications.
   shared label and on all earlier values within that row.
 * `initial_label_family` gives unique factors on closed initial segments
   at any shared value of two charts on ordered rows.
+* `coordinate_label_family` compares the factors even when the labels
+  at their shared target coordinate differ.
 * `native_of_pair_maps` still requires a common narrow diagram and
   a retained family with the prescribed two-point maps.
 * `square_in_L` takes arbitrary ordinal indices for κ and its L-successor.
@@ -42,6 +45,7 @@ MorassLabelFamily 从 L 中同一族编码读出序嵌入。每个终点在闭�
 `bounded_label_family` 还给出每一行所有序嵌入定义域的统一序数界。
 在 `prefix_label_family` 中，同一行的两张图在公共标记处和此前具有相同前缀。
 `initial_label_family` 对任意公共值给出先前整段的唯一分解，比较映射也有 L 内编码。
+`coordinate_label_family` 证明命中同一行同一坐标的比较映射前缀相同，即使该处的标签不同。
 用 `native_of_pair_maps` 补齐顶层时，
 仍需在同一下部图中保留足够多的值域并实现两点之间的映射。
 

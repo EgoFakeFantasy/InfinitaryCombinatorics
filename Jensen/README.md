@@ -319,11 +319,17 @@ transition_derives 与 transition_in_L_derives 在 ZF 中分别证明转移图�
 
 [迹的单调性](MorassTraceMonotone.lean) 给出先前各值的出现位置。[初段分解](MorassInitialComparison.lean) 与原有的末点分解共用 [factor_on](MorassRowComparison.lean)。[比较映射的相容性](MorassFactorPrefix.lean) 适用于目标的公共标记。若两个目标仅坐标相同，还需要额外论证。
 
+### 不同目标图落在同一位置时的相容性
+
+`canonicalCharts_in_L_derives` 在同一族图上给出 `CoordinateAgreement_d`。两个比较映射可以有不同的定义域和不同的目标图。若它们从同一行出发，在同一较高行取到相同位置，则原像相同，此前所有位置的像也相同。无需假设该位置上的两个标签相等。
+
+先读 `MorassRejection` 和 `MorassFirstInjection` 中对较早候选的反例，再读 `MorassInjectionImage` 中最小注入在坍缩下的保持。`MorassCanonicalRead` 用该注入恢复可见初段。`MorassFactorRead` 将同一规则传给比较映射。`MorassCoordinateAgreement` 由值域恢复原像。这些是初段映射，延伸到全行以及在极限行上的共同分解仍需证明。
+
 ### 验收
 
 本目录运行 `./verify.ps1`，或按[工作流](../.github/workflows/lean.yml)构建固定依赖后，运行 `./verify.ps1 -YesMetaPath <上游目录>`。脚本在本地生成 `verification.json`，请按提交核对实际检查记录。
 
-[Audit.lean](Audit.lean) 检查 316 个公共接口及对象推导的类型，并遍历导入的所有本库声明及其传递公理依赖，只接受 propext、Classical.choice、Quot.sound。
+[Audit.lean](Audit.lean) 检查 328 个公共接口及对象推导的类型，并遍历导入的所有本库声明及其传递公理依赖，只接受 propext、Classical.choice、Quot.sound。
 
 ## English
 
@@ -594,6 +600,12 @@ The [reverse table](MorassReverseTable.lean) lets the existing inverse lookup re
 
 [Trace monotonicity](MorassTraceMonotone.lean) locates the earlier values. [Initial factorization](MorassInitialComparison.lean) uses [factor_on](MorassRowComparison.lean) just as endpoint factorization does. [Factor agreement](MorassFactorPrefix.lean) requires a shared target label. Agreement at a mere coincidence of target coordinates needs further work.
 
+### Agreement at a coordinate across target charts
+
+`canonicalCharts_in_L_derives` supplies `CoordinateAgreement_d` on the same family. Two factors between the same rows may have different domains and different target charts. If they hit the same coordinate, they have the same preimage there and agree at all earlier points. The two labels at that coordinate need not be equal.
+
+Start with the failures of earlier candidates in `MorassRejection` and `MorassFirstInjection`. In `MorassInjectionImage` the least injection stays least under collapse. `MorassCanonicalRead` recovers the visible part of each prefix, `MorassFactorRead` passes the rule to factors, and `MorassCoordinateAgreement` recovers the preimages from the range. Extension to full arrows and common factorization at limits are separate obligations.
+
 ### Verification
 
-Run `./verify.ps1` here, optionally passing `-YesMetaPath` after building the pinned dependencies as in [CI](../.github/workflows/lean.yml). The script writes `verification.json` for the local checkout. [Audit](Audit.lean) checks 316 named declarations and the types of the object derivations, then visits every imported project declaration. The only permitted axiom dependencies are `propext`, `Classical.choice` and `Quot.sound`.
+Run `./verify.ps1` here, optionally passing `-YesMetaPath` after building the pinned dependencies as in [CI](../.github/workflows/lean.yml). The script writes `verification.json` for the local checkout. [Audit](Audit.lean) checks 328 named declarations and the types of the object derivations, then visits every imported project declaration. The only permitted axiom dependencies are `propext`, `Classical.choice` and `Quot.sound`.
