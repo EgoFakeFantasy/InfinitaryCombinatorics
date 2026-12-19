@@ -68,7 +68,7 @@ theoremₛ Location_d.driver (H : Hierarchy Z ω A) (zfc : M.Models ZFC)
     ∃ p q b a, Standard_d (pairs Z) ω U L B s β p ∧ Driver Z ω U B W s β p q b a := by
   obtain ⟨p,b,std,c⟩ := h.select H bl
   have l := H.good h.1
-  obtain ⟨q,a,d⟩ := (c.driver_or_omega zfc (h.nonempty H bl) h.2.2.2.2.2 l.sparseBase
+  obtain ⟨q,a,d⟩ := (c.driver_or_omega zfc (h.nonempty H bl unc) h.2.2.2.2.2 l.sparseBase
     (l.sparseTop.sub Z h.2.2.2.1.1) std.1.2).resolve_right unc
   exact ⟨p,q,b,a,std,d⟩
 

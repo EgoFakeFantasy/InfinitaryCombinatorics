@@ -33,7 +33,7 @@
 - **PCF**　索引、坐标、截面和尺度层级的类型检查见 `Examples.lean`。正则性、尺度与共尾族的区别见 [PCF 使用说明](PCF.md)。
 
 - **Morass**　`Initial` 要求每一层对较小标签封闭。映射只在源层上计数，顶层大小通过序型固定，分裂点和小映射族条件在 `Simplified` 中明确列出。
-- **Jensen**　`diamondSentence` 要求模型中实际存在 ω、Hartogs 数、幂集及单个函数。它不同于主库的抽象 `DiamondOn`。相对化和对象推导的证明见 [Jensen](../Jensen/README.md)。
+- **Jensen**　`diamondSentence` 要求模型中实际存在 ω、Hartogs 数、幂集及单个函数。它不同于主库的抽象 `DiamondOn`。[平方定理](../Jensen/SquareConstructible.lean) 的 `square_in_L_derives` 相对化整条闭句，内部 ω、κ、κ 的 Hartogs 数及平方序列在同一个 L 中量化。`cofinal_levels` 在 ZF + V=L 内提供所需层级。模型无需外部良基性。见 [Jensen](../Jensen/README.md)。
 
 - **平方**　带序型上界的 JensenSquare 与原 SquareOn 分开。宽度按每层的 club 集合计数。梯列 MAD 的底集为 κ⁺。弱平方构造的树每层至多 κ 个节点，特殊化与反链条件的否定分别证明。
 - **尺度**　GoodAt 在严格初段取共尾子集，选一个对所有有序对同时生效的尾部。GoodScale 只在 club 上检验共尾度大于坐标集基数的点。OrderedTransfer 量化闭子代数，普通驻集反射另记 Reflects。

@@ -1,3 +1,7 @@
+import SquareConstructible
+import BaseBottom
+import ScheduleProjection
+import MicroCofinality
 import FineWitness
 import FineCases
 import FineRow
@@ -8,6 +12,19 @@ import Transitions
 import System
 import CollapseLevels
 import Lean
+
+section
+open YesMetaZFC YesMetaZFC.SetTheory YesMetaZFC.SetTheory.InnerModel
+open YesMetaZFC.SetTheory.Definitional.Project InfinitaryCombinatorics.Jensen
+
+example : Derives ZFL Square.statement := Square.square_derives
+
+example : Derives ZF (Thinning.inL Square.statement) := Square.square_in_L_derives
+
+example : Derives ZF (Thinning.inL Square.rankedStatement) := Square.ranked_in_L_derives
+
+example : Derives ZF (Thinning.inL Square.weakStatement) := Square.weak_in_L_derives
+end
 
 /-! Retain the original theorem list as public interface checks and audit
 the transitive dependencies of all declarations in this project. -/

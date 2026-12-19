@@ -42,10 +42,10 @@ structure Hierarchy (Z : M.Models ZF) (ω A : M.Domain) : Prop where
   down : ∀ {U L B W E V N D R F Y}, Level_d A U L B W E → Level_d A V N D R F →
     M.mem U V → M.MemberSubset Y V → Shut_d D Y → M.mem U Y →
     Shut_d B Y ∧ Shut_d E Y
-  /-- At the empty cut there is either a lower witness or no loss of
+  /-- At uncountable cofinality the empty cut gives either a lower witness or no loss of
   unbounded fixed points. -/
   bottom : ∀ {U L B W E β s}, Level_d A U L B W E → M.IsLimitOrdinal β →
-    M.MemberSubset β U → Lower_d (pairs Z) ω A β U → (∀ e, ¬ M.mem e s) →
+    ¬ M.IsCofinality (pairs Z) ω β → M.MemberSubset β U → Lower_d (pairs Z) ω A β U → (∀ e, ¬ M.mem e s) →
     ¬ Break_d (pairs Z) ω U B s β
   collapse : ∀ {U L B W E s X}, Level_d A U L B W E → Seg_d W E s →
     M.MemberSubset X U → Shut_d B X → Shut_d s X →
@@ -61,8 +61,9 @@ theoremₛ Hierarchy.minimal (H : Hierarchy Z ω A) (c : Candidate_d (pairs Z) �
   exact ⟨V,N,D,R,F,t,l,bv,low,seg,loss,prev⟩
 
 theoremₛ Location_d.nonempty (H : Hierarchy Z ω A) (bl : M.IsLimitOrdinal β)
-    (loc : Location_d (pairs Z) ω A β U L B W E s) : ∃ e, M.mem e s :=
-  Classical.byContradiction fun n => H.bottom loc.1 bl loc.2.1 loc.2.2.1
+    (loc : Location_d (pairs Z) ω A β U L B W E s)
+    (unc : ¬ M.IsCofinality (pairs Z) ω β) : ∃ e, M.mem e s :=
+  Classical.byContradiction fun n => H.bottom loc.1 bl unc loc.2.1 loc.2.2.1
     (fun e he => n ⟨e,he⟩) loc.2.2.2.2.1
 
 theoremₛ Location_d.unique (H : Hierarchy Z ω A)
