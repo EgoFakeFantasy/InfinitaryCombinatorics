@@ -24,8 +24,8 @@ namespace UnionRow
 variable (ctx : UnionRow Z D h w)
 include ctx
 
-theoremₛ build : ∃ A, Row_d D h w A ∧ Includes_d D h A := by
-  obtain ⟨A,read⟩ := ctx.registry
+theoremₛ at_registry (read : ∀ i f, Rd_entry_d i f A ↔ OldMap_d D h i f) :
+    Row_d D h w A ∧ Includes_d D h A := by
   have fixed {i u B} (ih : M.mem i h) (c : Cell_d D i u B) :
       ∃ f, Rd_entry_d i f A ∧ Fixed_d u f := by
     obtain ⟨j,jh,ij⟩ := ctx.lim.2.2 _ ih
@@ -34,7 +34,7 @@ theoremₛ build : ∃ A, Row_d D h w A ∧ Includes_d D h A := by
   obtain ⟨l,lh⟩ := ctx.lim.2.1
   obtain ⟨_,_,cl⟩ := ctx.cell lh
   obtain ⟨x,xl⟩ := (ctx.row lh cl).2.1
-  refine ⟨A,⟨ctx.wo,⟨x,ctx.sub lh cl _ xl⟩,fun zero => (zero l lh).elim,
+  refine ⟨⟨ctx.wo,⟨x,ctx.sub lh cl _ xl⟩,fun zero => (zero l lh).elim,
     ?_,?_,?_,?_,?_⟩,fun _ ih _ _ c => fixed ih c⟩
   · intro i ih u B c f m
     obtain ⟨j,jh,b⟩ := (read _ _).mp m
@@ -75,6 +75,10 @@ theoremₛ build : ∃ A, Row_d D h w A ∧ Includes_d D h A := by
   obtain ⟨i,ih,u,B,c,yu⟩ := (ctx.read _).mp yw
   obtain ⟨f,m,s⟩ := fixed ih c
   exact ⟨i,ih,f,y,m,s _ yu⟩
+
+theoremₛ build : ∃ A, Row_d D h w A ∧ Includes_d D h A := by
+  obtain ⟨A,read⟩ := ctx.registry
+  exact ⟨A,ctx.at_registry read⟩
 
 end UnionRow
 
