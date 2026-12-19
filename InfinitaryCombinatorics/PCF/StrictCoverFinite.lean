@@ -1,3 +1,4 @@
+import Mathlib.Order.Interval.Finset.Nat
 import InfinitaryCombinatorics.PCF.GammaFiniteRange
 import InfinitaryCombinatorics.PCF.StrictCoverSpectrum
 

@@ -133,6 +133,7 @@ import RestrictedLaw
 import BookkeepingLaw
 import CichonMaximum
 import TowerGap
+import TowerEquality
 import Lean
 
 open InfinitaryCombinatorics.CountableSupport
@@ -1474,6 +1475,17 @@ open InfinitaryCombinatorics.CountableSupport
 #print axioms Characteristics.Towers.chain_select
 #print axioms Characteristics.Towers.fuse
 #print axioms Characteristics.Towers.gap
+
+#print axioms Characteristics.Towers.colors
+#print axioms Characteristics.Towers.Pairs.raise
+#print axioms Characteristics.Towers.Pairs.tables
+#print axioms Characteristics.Towers.Pairs.bounds
+#print axioms Characteristics.Towers.asymmetric
+#print axioms Characteristics.Towers.interpolate
+#print axioms Characteristics.Towers.tower_at_p
+#print axioms Characteristics.Towers.t_le_p
+#print axioms Characteristics.Towers.p_eq_t
+#print axioms Characteristics.Towers.derives_pseudoTower
 
 set_option maxHeartbeats 0 in
 open Lean Elab Command in

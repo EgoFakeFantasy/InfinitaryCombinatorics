@@ -1,5 +1,5 @@
 import InfinitaryCombinatorics.Principles.Stationary
-import InfinitaryCombinatorics.Partition
+import InfinitaryCombinatorics.Partitions.PairPartition
 
 namespace InfinitaryCombinatorics
 open Set Cardinal

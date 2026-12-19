@@ -1,5 +1,5 @@
 import InfinitaryCombinatorics.Invariants.Relational
-import InfinitaryCombinatorics.SmallUnions
+import InfinitaryCombinatorics.Foundations.SmallUnions
 
 /-! Indexed strongly unbounded families. Indexing counts repetitions, which
 is necessary when pushing the family through a non-injective GT map.

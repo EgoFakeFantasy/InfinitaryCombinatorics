@@ -350,7 +350,10 @@ for module in SupportBound NamedStep RealTrace Reading CountableSupport CohenChe
     StrictTower TowerRecursion TowerAlong TowerCodes TowerProjection \
     TowerSelection TowerDiagram TowerHistory TowerFusion TowerMarkers \
     TowerDecisions TowerRequests TowerTables TowerTableStep TowerRead \
-    TowerPaths TowerEndpoints TowerBounds TowerGap; do
+    TowerPaths TowerEndpoints TowerBounds TowerGap \
+    TowerComparison TowerCoinitial TowerBalanced TowerColor TowerPairStates \
+    TowerPairRaise TowerPairData TowerPairColumn TowerPairExtension TowerPairFusion \
+    TowerPairBounds TowerAsymmetric TowerEquality; do
   lean -o "$out/$module.olean" "$module.lean"
 done
 lean Audit.lean

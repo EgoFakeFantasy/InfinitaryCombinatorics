@@ -2,13 +2,27 @@
 
 以下链接都指向公共库。主库用 Lean 的集合、序数和基数作浅嵌入。涉及 L 的内部推导另见 [Jensen 子项目](../Jensen/README.md)。
 
+## L 中的平方
+
+[SquareConstructible](../Jensen/SquareConstructible.lean) 中的 `square_derives` 和 `square_in_L_derives` 分别证明 ZF + V=L ⊢ ∀κ 无限基数，□κ 以及 ZF ⊢ (∀κ 无限基数，□κ)ᴸ。[SquareStatement](../Jensen/SquareStatement.lean) 中的 `statement_iff` 展开任意结构内的全称量词。序型上界由 [SquareRank](../Jensen/SquareRank.lean) 与上游的规范秩等价，弱平方由单元素族给出。将 L 的序列用于外部 κ⁺ 时须核对两个序数参数。
+
+### 从闭句到主库
+
+在仓库根目录导入 `InfinitaryCombinatorics.Constructible`，打开 `InfinitaryCombinatorics.Constructible.Universe`。
+
+1. [`statement_in_L_iff`](../InfinitaryCombinatorics/Constructible/InnerStatement.lean) 保留两条原生序数 α、θ。用图属于 L 的单射定义 α 在 L 内是无限基数，以及 θ 是其 L 后继。[序列的图](../InfinitaryCombinatorics/Constructible/InnerGraph.lean)以全部非零极限点为定义域。
+2. 给定 `hk : ℵ₀ ≤ κ`，`square_at_cardinal hk` 返回 θ ≤ κ⁺ 和 θ 上的可构造序列。给定 `ht : SuccessorInL κ.ord (Order.succ κ).ord`，`jensenSquare_of_successor hk ht` 可直接用于下一节的宽度转换。
+3. [`drop_of_not_square`](../InfinitaryCombinatorics/Constructible/Transfer.lean) 在外界平方失败时给出 κ < θ < κ⁺ 的见证及外部双射。若该双射在 L 中，θ 就会在 L 内单射到 κ，违反 Hartogs 性质。树性质和坏尺度两种应用见 [CheckConstructible](../CheckConstructible.lean)。
+
+[SquareInheritance](../Jensen/SquareInheritance.lean) 在 ZF 内证明后继比较。`constructible_graph` 使用 [SquareGraph](../Jensen/SquareGraph.lean) 的同图转移。源和目标的幂集可以不同，序列图的有序对却完全相同。[Inheritance](../InfinitaryCombinatorics/Constructible/Inheritance.lean) 中的 `agreement_iff_native` 与 `outcomeStatement_iff` 各自对应一条完整闭句。
+
 ## 平方的宽度
 
 [Square](../InfinitaryCombinatorics/Principles/Square.lean) 中的 SquareSystem 要求每个非零极限点的候选族非空，每个候选是序型至多 κ 的 club，在每个真聚点的限制属于该层的候选族。SquareAtMost κ μ 使用宽度 ≤ μ，SquareLT κ μ 使用宽度 < μ。jensenSquare_iff 给出 □κ 与宽度至多 1 的等价。对无限 κ，JensenSquare.weak 将宽度放宽到 κ。序型界还排除了贯穿。旧的 SquareOn 不要求序型界。
 
 - [SquareTree](../InfinitaryCombinatorics/Principles/SquareTree.lean) 证明弱平方等价于单选一列 club 且每层至多 κ 种初段。先只数聚点迹，再对非聚点截断作良基归纳。
 - [Walks](../InfinitaryCombinatorics/Principles/Walks.lean) 沿 club 选取不小于目标的最小点，记录它在 club 中的位置。起点固定时有限字决定终点。记录途中的截断就足以恢复一整层的限制。
-- [SpecialTree](../InfinitaryCombinatorics/Principles/SpecialTree.lean) 的 WeakSquare.special_aronszajn 用截断记录控制宽度，用有限字特殊化，得到 κ⁺-Aronszajn 树和链条件的否定。TreeProperty.not_weakSquare 是直接逆否。可核对 [Hayut–Unger 对弱平方和特殊树的讨论](https://www.math.toronto.edu/sunger/stp_with_square.pdf#page=2)。
+- [Trees.Special](../InfinitaryCombinatorics/Trees/Special.lean) 的 WeakSquare.special_aronszajn 用截断记录控制宽度，用有限字特殊化，得到 κ⁺-Aronszajn 树和链条件的否定。TreeProperty.not_weakSquare 是直接逆否。可核对 [Hayut–Unger 对弱平方和特殊树的讨论](https://www.math.toronto.edu/sunger/stp_with_square.pdf#page=2)。
 - [SquareReflection](../InfinitaryCombinatorics/Principles/SquareReflection.lean) 用序型常值的驻集阻止反射。[MAD/Square](../InfinitaryCombinatorics/MAD/Square.lean) 在共尾度 ω 的驻集上选取梯列并扩张成 MAD。成员为 κ⁺ 的子集。普通驻集反射排除 □κ。
 - [CountableSquare](../InfinitaryCombinatorics/Principles/CountableSquare.lean) 在 κ = ℵ₀ 时直接由梯列建立平方，无需可构造性。
 

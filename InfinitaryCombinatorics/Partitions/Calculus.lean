@@ -1,4 +1,4 @@
-import InfinitaryCombinatorics.Partition
+import InfinitaryCombinatorics.Partitions.PairPartition
 import Mathlib.SetTheory.Cardinal.Arithmetic
 
 /-! Partition calculus on fixed bases. Exact cardinalities are preserved by

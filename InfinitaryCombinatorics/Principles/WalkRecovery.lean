@@ -1,4 +1,5 @@
 import InfinitaryCombinatorics.Principles.WalkSplice
+import Mathlib.Order.Lattice.Nat
 
 /-! Recover an intermediate vertex from two endpoints. Read the longest
 prefix of the full lower trace which is itself the full lower trace of

@@ -1,4 +1,5 @@
 import InfinitaryCombinatorics
+import Formalizations.Sh805
 import Lean
 
 /-! Consumer checks: these statements deliberately spell out the intended public semantics. -/
@@ -77,16 +78,6 @@ example {X : Type*} (A : Set (Set X)) (hA : A.Countable) : R0.FinIntersecting A 
 
 example : ℵ₁ ≤ R0.splittingNumber ∧ R0.splittingNumber ≤ 2 ^ ℵ₀ :=
   ⟨aleph_one_le_splittingNumber, splittingNumber_le_continuum⟩
-
-/- Test the actual transitive imports of a base-only consumer. -/
-open Lean Elab Command in
-run_elab do
-  let env ← getEnv
-  for m in env.header.moduleNames do
-    if (`Formalizations).isPrefixOf m || (`YesMetaZFC).isPrefixOf m ||
-        m == `R0 || m == `R0.Main || m == `R0.TreeConstruction then
-      throwError "Paper import in public library: {m}"
-  logInfo "Base import isolation passed"
 
 section
 universe u

@@ -1,5 +1,5 @@
 import InfinitaryCombinatorics.MAD.StationaryRequests
-import InfinitaryCombinatorics.FinIntersection
+import InfinitaryCombinatorics.MAD.FinIntersection
 import Mathlib.Data.Finset.Max
 
 /-!

@@ -1,6 +1,7 @@
 import InfinitaryCombinatorics.MAD.StationarySelectors
 import InfinitaryCombinatorics.Principles.Splitting
-import InfinitaryCombinatorics.CountableSplitting
+import InfinitaryCombinatorics.Invariants.CountableSplitting
+import InfinitaryCombinatorics.MAD.FinIntersectionLower
 
 /-!
 # Stationary bookkeeping for the fin-intersection tests

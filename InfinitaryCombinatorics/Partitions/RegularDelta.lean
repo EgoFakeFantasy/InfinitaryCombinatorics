@@ -1,4 +1,4 @@
-import InfinitaryCombinatorics.Partition
+import InfinitaryCombinatorics.Partitions.PairPartition
 import Mathlib.SetTheory.Cardinal.Regular
 import Mathlib.Order.Zorn
 

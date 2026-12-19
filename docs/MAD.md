@@ -4,6 +4,8 @@
 
 ## 中文
 
+原生入口为 `import InfinitaryCombinatorics.MAD`。有限相交性见 [FI 接口](../InfinitaryCombinatorics/MAD/FinIntersection.lean)、[下界](../InfinitaryCombinatorics/MAD/FinIntersectionLower.lean)与[双射搬运](../InfinitaryCombinatorics/MAD/FamilyTransport.lean)。[R0 原论文证明与快照](../Papers/Formalizations/R0/README.md)另列。
+
 导入 `InfinitaryCombinatorics`，打开 `InfinitaryCombinatorics.MADTheory`。例子见 [Examples](../Examples.lean)。这里 MAD 要求族本身无限。正集指不属于生成理想 I(A) 的集合。完全可分要求正集包含一个完整成员。
 
 | 假设 | 结论 | 入口 |
@@ -737,6 +739,7 @@ Boolean 覆盖不必是逐点覆盖；每一层漏掉的点单独证为至多可
 ### 只假设 𝔞𝔭 = 𝔠 的伪紧致超空间
 
 - [GreedyTrace](../InfinitaryCombinatorics/MAD/GreedyTrace.lean) + [BlockExtension](../InfinitaryCombinatorics/MAD/BlockExtension.lean) → [PseudocompactExtension](../InfinitaryCombinatorics/MAD/PseudocompactExtension.lean)：[Corral–Rodrigues，定理 5](https://arxiv.org/pdf/2309.03405v2#page=4)。`pseudocompact_of_ap_eq_c` 仅由 𝔞𝔭 = 𝔠 得到大小 𝔠 的 MAD，其 Ψ 空间的 Vietoris 超空间伪紧；`pseudocompact_extension_of_ap_eq_c` 还保留预先指定的任意大小小于 𝔠 的无限 AD 种子。
+- [TBE-OP-1723](https://topologybyexample.com/problems/tbe-op-1723.html) 问不加额外假设时，是否存在无限 MAD 族，使其 Ψ 空间的非空闭集 Vietoris 超空间伪紧。上述 𝔞𝔭 = 𝔠 定理不是该 ZFC 问题的解答。
 - 这里不再要求 𝔰 = 𝔠，也不声称得到有限相交性。递归对每个 (块列, 候选上邻域) 和旧有限子族统一处理理想正的余集，所以可在递归后按新成员的加入次序贪心选择迹。每列的超滤可不同。若上邻域失效，每个已接受的有限测试对应的余集均为正；该阶段选出的新成员因此必须被接受，却在上邻域外有无穷多点，矛盾。
 
 ### AnalyticSquare

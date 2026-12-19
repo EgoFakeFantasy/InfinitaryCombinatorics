@@ -1,14 +1,50 @@
+import SquareInheritance
+import SquareConstructible
+import BaseBottom
+import ScheduleProjection
+import MicroCofinality
+import FineWitness
+import FineCases
+import FineRow
+import SquareReduction
+import SquareCompletion
 import Width
 import Transitions
 import System
 import CollapseLevels
 import Lean
 
-/-! Check the entire dependency graph of each listed theorem, including
-the extensionality proof used at every completeness call. -/
+section
+open YesMetaZFC YesMetaZFC.SetTheory YesMetaZFC.SetTheory.InnerModel
+open YesMetaZFC.SetTheory.Definitional.Project InfinitaryCombinatorics.Jensen
+
+example : Derives ZF (Thinning.inL Square.ordinalStatement) := Square.ordinal_in_L_derives
+
+example : Derives ZF Square.agreement := Square.agreement_derives
+
+example : Derives ZF Square.outcomeStatement := Square.outcome_derives
+
+example : Derives ZFL Square.statement := Square.square_derives
+
+example : Derives ZF (Thinning.inL Square.statement) := Square.square_in_L_derives
+
+example : Derives ZF (Thinning.inL Square.rankedStatement) := Square.ranked_in_L_derives
+
+example : Derives ZF (Thinning.inL Square.weakStatement) := Square.weak_in_L_derives
+end
+
+/-! Retain the original theorem list as public interface checks and audit
+the transitive dependencies of all declarations in this project. -/
 open Lean Elab Command in
 run_elab do
   let roots := #[
+    `InfinitaryCombinatorics.Jensen.Square.ordinal_derives,
+    `InfinitaryCombinatorics.Jensen.Square.ordinal_in_L_derives,
+    `InfinitaryCombinatorics.Jensen.Square.agreement_derives,
+    `InfinitaryCombinatorics.Jensen.Square.outcome_derives,
+    `InfinitaryCombinatorics.Jensen.Square.transfer_graph,
+    `InfinitaryCombinatorics.Jensen.Square.innerNext_iff,
+    `InfinitaryCombinatorics.Jensen.Square.constructible_graph,
     `InfinitaryCombinatorics.Jensen.of_models,
     `InfinitaryCombinatorics.Jensen.Width.wrap_sat,
     `InfinitaryCombinatorics.Jensen.Width.singleton_rows,
@@ -126,3 +162,19 @@ run_elab do
       unless #[`propext, `Classical.choice, `Quot.sound].contains ax do
         throwError "Unexpected dependency {ax} in {root}"
   logInfo m!"Checked {roots.size} Jensen theorems with standard axioms only"
+
+set_option maxHeartbeats 0 in
+open Lean Elab Command in
+run_elab do
+  let env ← getEnv
+  let mut count : Nat := 0
+  let mut thms : Nat := 0
+  for (name, info) in env.constants.toList do
+    if (name.toString.splitOn ".").contains "InfinitaryCombinatorics" then
+      count := count + 1
+      if info.isTheorem then thms := thms + 1
+      for ax in ← collectAxioms name do
+        unless #[`propext, `Classical.choice, `Quot.sound].contains ax do
+          throwError "Unexpected dependency {ax} in {name}"
+  unless thms > 0 do throwError "No local theorems found"
+  logInfo m!"Audited {count} Jensen declarations including {thms} theorem constants"

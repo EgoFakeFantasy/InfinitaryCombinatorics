@@ -1,6 +1,6 @@
 import InfinitaryCombinatorics.Principles.WalkRho
 import InfinitaryCombinatorics.Principles.CountableSquare
-import InfinitaryCombinatorics.Principles.SpecialTree
+import InfinitaryCombinatorics.Trees.Special
 
 /-! Nontriviality of the coherent family on ω₁. A global thread would
 be finite-to-one on each proper initial segment, but some fibre is

@@ -1,0 +1,20 @@
+import InfinitaryCombinatorics.AlmostContainment
+import InfinitaryCombinatorics.Ideal
+import InfinitaryCombinatorics.FinIntersection
+import InfinitaryCombinatorics.Transport
+import InfinitaryCombinatorics.Separability
+import InfinitaryCombinatorics.CountableSplitting
+import InfinitaryCombinatorics.Characteristics
+import InfinitaryCombinatorics.PairColoring
+import InfinitaryCombinatorics.Partition
+import InfinitaryCombinatorics.Delta
+import InfinitaryCombinatorics.DisjointType
+import InfinitaryCombinatorics.StrongColoring
+import InfinitaryCombinatorics.Directed
+import InfinitaryCombinatorics.SmallUnions
+import InfinitaryCombinatorics.OrdinalFramework
+import InfinitaryCombinatorics.Principles.Trees
+import InfinitaryCombinatorics.Principles.TreeStructure
+import InfinitaryCombinatorics.Principles.SpecialTree
+
+/-! Historical native module paths. New code can import a mathematical subject directly. -/

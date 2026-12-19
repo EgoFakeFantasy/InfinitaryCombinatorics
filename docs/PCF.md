@@ -1,5 +1,7 @@
 # 固定指标集的 PCF
 
+原生入口：[PCF.Core](../InfinitaryCombinatorics/PCF/Core.lean)。[Sh:805 中间引理](../Papers/Research/Sh805/README.md)是独立论文研究入口。旧 `import InfinitaryCombinatorics.PCF` 仍可显式导入两层，但不是主库依赖。
+
 上游仓库 [EgoFakeFantasy/PCFAlephOmega4](https://github.com/EgoFakeFantasy/PCFAlephOmega4/tree/1425aaf31aa9168ccbde6a41bcf5a7d2302f4b1b) 是这组基础模块的来源，原许可见 [Apache 2.0](PCF-LICENSE)。
 
 | 本库模块 | 来源与改动 |
@@ -13,7 +15,7 @@
 令 `I : Type u`，用 `a : I → Cardinal.{u}` 给每个坐标标记一个基数。取值于该基数的初始序数的同层表示 `(a i).ord.ToType`。`PCF.Section a`、`PCF.Point κ` 和 `SetIdeal I` 都在 `Type u` 中。基数参数本身仍使用 mathlib 的 `Cardinal.{u}`。判断成员时写 `PCF.Possible a κ`，无需将全体基数的子类型作为指标。模型数据可以重复标记同一个基数。
 
 ```lean
-import InfinitaryCombinatorics.PCF
+import InfinitaryCombinatorics.PCF.Core
 open InfinitaryCombinatorics
 universe u
 

@@ -6,7 +6,7 @@
 
 本目录专门收录基于本仓库的基础工具、定义和已证定理完成的无穷组合相关问题形式化。每个问题使用独立子目录，提供可编译入口、数学陈述、来源说明和验收方法。
 
-两篇论文集中在 [已经完成形式化的论文](../Papers/README.md)。下面保留统一索引，Lean 导入方式不变。
+两篇论文归在[论文档案](../Papers/README.md)，各自的覆盖表区分已证内容和未形式化部分。下表保留旧项目入口，并单列仍在研究的 Sh:805。
 
 ### 已收录项目
 
@@ -18,6 +18,7 @@
 | [A1](A1/README.md) | 固定深度一类型猜测推出 KA；显式三倍抽稀及逐梯反染色；两个内部附录引理 | [Formalizations.A1.Main](A1/Main.lean) | 内部组合证明完成；外部相容性结果不在形式化范围内 |
 | [A2](A2/README.md) | 任意序数长度的单色四点定理、omega 长度三角形定理、锐性及颜色集边界 | [Formalizations.A2.Paper](A2/Paper.lean) | 论文编号结果、内部引理与显式反例完成；无穷及不可数分支问题不在结论内 |
 | [FIMAD](../Papers/Formalizations/FIMAD/README.md) | 有限迹编码、弱分离与基数不变量 | [Formalizations.FIMAD.Main](../Papers/Formalizations/FIMAD/Main.lean) | 已证明 CH 下的构造和 s < ap 下的不存在性，模型假设见项目说明 |
+| [Sh:805 §2.7](../Papers/Research/Sh805/README.md) | 局部行谱、切点超滤和梯级投影 | [Formalizations.Sh805](../Papers/Formalizations/Sh805.lean) | 仅收录已核中间结果，不宣称证明完整定理 |
 
 R0 的原始本地证明先于基础库完成，其定义和引理随后纳入本库。本条目是该证明在本库中的应用入口，不表示重新证明了一个新的数学结果。
 
@@ -67,6 +68,7 @@ These applications import the public library. Each directory gives its mathemati
 | [A1](A1/README.md) | [Main](A1/Main.lean) derives KA from depth-one type guessing. External consistency results are outside the proof. |
 | [A2](A2/README.md) | [Paper](A2/Paper.lean) covers finite monochromatic sets, sharpness and colour bounds. Infinite branches remain outside the statements. |
 | [FI MAD](../Papers/Formalizations/FIMAD/README.md) | [Main](../Papers/Formalizations/FIMAD/Main.lean) proves existence under CH and nonexistence under 𝔰 < 𝔞ₚ. See the coverage table for the remaining consistency inputs. |
+| [Sh:805 §2.7](../Papers/Research/Sh805/README.md) | [Formalizations.Sh805](../Papers/Formalizations/Sh805.lean) provides checked intermediate results, not the full theorem. |
 
 Import `Formalizations` for all projects. Run `./verify.ps1` at the repository root. The [manifest](../verification/manifest.json), [statement checks](../verification/formalizations-statements.log) and [audit](../verification/axiom-audit.log) document local verification.
 

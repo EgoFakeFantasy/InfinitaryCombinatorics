@@ -69,7 +69,8 @@
 
 ## 0.5 的主要证明链
 
+- [构造宇宙桥](../InfinitaryCombinatorics/Constructible.lean)双向转换相干序列、序型界、L 内基数与后继参数。[调用示例](../CheckConstructible.lean)把同一对象推导接到树、MAD 与尺度上。
 - [平方及尺度](SquareCichon.md) 从带序型界的相干系统构造特殊树、驻集梯列族，并比较同一乘积上的好坏尺度。
 - [Cichoń 图](../InfinitaryCombinatorics/Invariants/Cichon.lean) 以 Cantor 空间的两个具体理想给出图中不等式及两条依赖等式。
-- [Jensen 子项目](../Jensen/README.md) 在内部模型中构造 κ⁺ 以下的坍塌截点函数、club、抽稀序列和壳间转移图。[Width](../Jensen/Width.lean) 在 L 内以 □κ 为假设推导弱平方，并从弱平方选取聚点迹有界的单列。完整简化 morass 的存在性仍待证明。
+- [Jensen 子项目](../Jensen/README.md) 在内部模型中构造 κ⁺ 以下的坍塌截点函数、club、抽稀序列和壳间转移图。[SquareConstructible](../Jensen/SquareConstructible.lean) 证明 ZF ⊢ (∀κ 无限基数，□κ)ᴸ 和相应的弱平方。[Width](../Jensen/Width.lean) 从弱平方选取聚点迹有界的单列。完整简化 morass 的存在性仍待证明。
 - [对角控制与尺度构造](SquareCichon.md#从因子构造尺度) 在局部 GCH 下按给定乘积构造尺度，并分别研究平方和双基数反射的后果。

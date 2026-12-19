@@ -33,8 +33,9 @@
 - **PCF**　索引、坐标、截面和尺度层级的类型检查见 `Examples.lean`。正则性、尺度与共尾族的区别见 [PCF 使用说明](PCF.md)。
 
 - **Morass**　`Initial` 要求每一层对较小标签封闭。映射只在源层上计数，顶层大小通过序型固定，分裂点和小映射族条件在 `Simplified` 中明确列出。
-- **Jensen**　`diamondSentence` 要求模型中实际存在 ω、Hartogs 数、幂集及单个函数。它不同于主库的抽象 `DiamondOn`。相对化和对象推导的证明见 [Jensen](../Jensen/README.md)。
+- **Jensen**　`diamondSentence` 要求模型中实际存在 ω、Hartogs 数、幂集及单个函数。它不同于主库的抽象 `DiamondOn`。[平方定理](../Jensen/SquareConstructible.lean) 的 `square_in_L_derives` 相对化整条闭句，内部 ω、κ、κ 的 Hartogs 数及平方序列在同一个 L 中量化。`cofinal_levels` 在 ZF + V=L 内提供所需层级。模型无需外部良基性。见 [Jensen](../Jensen/README.md)。
 
+- **L 与原生序数**　[构造宇宙桥](../InfinitaryCombinatorics/Constructible.lean)分别解释完整小图宇宙和其中的 L。小图宇宙的载体在 `Type (u+1)`，原生序数、基数仍为 `Ordinal.{u}`、`Cardinal.{u}`，序数的底集及各条 club 的底集均在 `Type u`。单射和平方序列都检查整张图的可构造性。[双向等价](../InfinitaryCombinatorics/Constructible/InnerStatement.lean)量化所有 L 基数，并单独保留 L 后继参数。对象推导先在任意模型中完成，此处才对小图宇宙应用可靠性。
 - **平方**　带序型上界的 JensenSquare 与原 SquareOn 分开。宽度按每层的 club 集合计数。梯列 MAD 的底集为 κ⁺。弱平方构造的树每层至多 κ 个节点，特殊化与反链条件的否定分别证明。
 - **尺度**　GoodAt 在严格初段取共尾子集，选一个对所有有序对同时生效的尾部。GoodScale 只在 club 上检验共尾度大于坐标集基数的点。OrderedTransfer 量化闭子代数，普通驻集反射另记 Reflects。
 - **Cichoń 图**　两个理想均在 ℕ → Bool 上。第一纲用 IsMeagre，零测用独立但偏置不同的乘积概率。未给出与实直线上 Lebesgue 零测理想之间的同构。

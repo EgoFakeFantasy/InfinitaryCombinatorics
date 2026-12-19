@@ -1,6 +1,7 @@
 import InfinitaryCombinatorics.PCF.SquareScale
 import InfinitaryCombinatorics.PCF.ScaleTransfer
 import InfinitaryCombinatorics.Principles.SquareReflection
+import Mathlib.Data.Finset.Max
 
 /-! A scale tailored to a coherent sequence. At stage y, coordinate j
 dominates every earlier value indexed by C y as soon as that row is
