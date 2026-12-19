@@ -70,6 +70,9 @@ jobs:
           YesMetaZFC.SetTheory.CountableClub
           YesMetaZFC.SetTheory.Card.CountablePair
           YesMetaZFC.SetTheory.Card.FiniteFamilySpace
+          YesMetaZFC.Model.SetTheory.Internal.FiniteRecordRelative
+          YesMetaZFC.Model.SetTheory.Nonstandard.StandardCut.Numeral
+          YesMetaZFC.SetTheory.KP.OrdinalLimit
       - name: Check the Jensen derivations and their axiom dependencies
         shell: pwsh
         run: ./Jensen/verify.ps1 -YesMetaPath Principles/Suslin/.lake/packages/YesMetaZFC

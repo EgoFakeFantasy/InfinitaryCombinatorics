@@ -111,6 +111,14 @@ transition_derives 与 transition_in_L_derives 在 ZF 中分别证明转移图�
 
 本节尚以 `CofinalLevels` 为假设。它要求任意给定集合都可放进具有指定闭包、凝聚与逆像读取性质的层级。
 
+### 在 L 中构造共尾的有序层级
+
+[MicroQuery](MicroQuery.lean) 只在旧层中查询基本运算的输出成员。[MicroSuccessor](MicroSuccessor.lean) 因而每步恰加一个序数。用[最小名称](MicroNames.lean)确定[后继良序](MicroOrder.lean)，经[模型内部超限递归](MicroRecursion.lean)和[极限并](MicroContinuity.lean)，[MicroHierarchy](MicroHierarchy.lean) 证明每一层都是后来层的初段。
+
+[MicroRud](MicroRud.lean) 给出统一的五步界，[MicroClosed](MicroClosed.lean) 证明高于 ω 的极限层对全部 13 种基本运算封闭。[MicroModel](MicroModel.lean) 和 [MicroCofinality](MicroCofinality.lean) 把 YesMetaZFC 的 Jensen 递归证书从并类送回背景。由此 `layers_cofinal` 在满足 V=L 的任意 ZF 模型中给出容纳指定集合的一层。给这些层加上指令并验证凝聚是下一步。
+
+空初段的固定点条件只在不可数共尾度处使用，详见 `Location_d.driver`。在 ω 处，含有全部自然数的壳与 ω 的交就是 ω 本身。
+
 ### 验收
 
 本目录运行 `./verify.ps1`，或按[工作流](../.github/workflows/lean.yml)构建固定依赖后，运行 `./verify.ps1 -YesMetaPath <上游目录>`。脚本在本地生成 `verification.json`，请按提交核对实际检查记录。
@@ -175,6 +183,14 @@ Finite parameter sets are copied pointwise in [FineCopies](FineCopies.lean). The
 [FineLocation](FineLocation.lean) minimizes first the level and then the instruction cut. [FineGeneration](FineGeneration.lean) obtains finite generators from minimality. [FineMinimality](FineMinimality.lean) rules out all earlier levels at an accumulation point. [FineAssembly](FineAssembly.lean) forms the row graph by separation inside the model and applies countable-cofinality completion and order-type compression.
 
 The remaining hypothesis here is `CofinalLevels`. Every given set must occur in a hierarchy with the specified closure, condensation and inverse witness properties.
+
+### A cofinal ordered hierarchy in L
+
+[MicroQuery](MicroQuery.lean) tests rudimentary membership only on the old level. [MicroSuccessor](MicroSuccessor.lean) then adds exactly one ordinal. [Least names](MicroNames.lean) determine the [successor order](MicroOrder.lean). [Internal recursion](MicroRecursion.lean) and [unions at limits](MicroContinuity.lean) give the initial segment theorem in [MicroHierarchy](MicroHierarchy.lean).
+
+The uniform five-step bound in [MicroRud](MicroRud.lean) gives [closure under all 13 rudimentary operations](MicroClosed.lean) at limits above ω. [MicroModel](MicroModel.lean) and [MicroCofinality](MicroCofinality.lean) transfer the YesMetaZFC Jensen recursion certificate from the union class to the ground. Thus `layers_cofinal` supplies a level containing any specified set in every model of ZF with V=L. The next step is to equip the levels with instructions and prove condensation.
+
+The empty-cut fixed-point requirement applies at uncountable cofinality, as used in `Location_d.driver`. At ω a hull containing all natural numbers meets ω in the whole of ω.
 
 ### Verification
 

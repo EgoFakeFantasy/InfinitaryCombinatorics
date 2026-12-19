@@ -1,6 +1,6 @@
 name = "icJensen"
 version = "0.3.0"
-defaultTargets = ["Jensen", "Thinning", "Transitions", "System", "CollapseLevels", "Width", "SquareRank", "SquareTransfer", "SquareStatement", "SquareLadder", "SquareCompletion", "SquarePullback", "SquareTrace", "SquareRecursion", "SquareCompression", "SquareTail", "SquareReduction", "FineClosure", "FineUnion", "FineCuts", "FineFixed", "FineReach", "FineContinuity", "FineCaps", "FinePeak", "FineSteering", "FineGuide", "FineTail", "FineFinal", "FineAccumulation", "FineRow", "FineCopies", "FineMatch", "FineProjection", "FineTransport", "FineCondensed", "FineWindow", "FineRestriction", "FineAgreement", "FineTrace", "FineColex", "FineParameter", "FineChain", "FineBounded", "FineSparse", "FineSmallHull", "FineCofinal", "FineCases", "FineLocation", "FineHierarchy", "FineGeneration", "FineMinimality", "FineAssembly", "FineWitness"]
+defaultTargets = ["Jensen", "Thinning", "Transitions", "System", "CollapseLevels", "Width", "SquareRank", "SquareTransfer", "SquareStatement", "SquareLadder", "SquareCompletion", "SquarePullback", "SquareTrace", "SquareRecursion", "SquareCompression", "SquareTail", "SquareReduction", "FineClosure", "FineUnion", "FineCuts", "FineFixed", "FineReach", "FineContinuity", "FineCaps", "FinePeak", "FineSteering", "FineGuide", "FineTail", "FineFinal", "FineAccumulation", "FineRow", "FineCopies", "FineMatch", "FineProjection", "FineTransport", "FineCondensed", "FineWindow", "FineRestriction", "FineAgreement", "FineTrace", "FineColex", "FineParameter", "FineChain", "FineBounded", "FineSparse", "FineSmallHull", "FineCofinal", "FineCases", "FineLocation", "FineHierarchy", "FineGeneration", "FineMinimality", "FineAssembly", "FineWitness", "MicroQuery", "MicroSuccessor", "MicroNames", "MicroOrder", "MicroOperator", "MicroRecursion", "MicroLimits", "MicroInitial", "MicroContinuity", "MicroHierarchy", "MicroRud", "MicroClosed", "MicroClass", "MicroModel", "MicroCofinality"]
 
 [[lean_lib]]
 name = "Jensen"
@@ -163,6 +163,51 @@ name = "FineAssembly"
 
 [[lean_lib]]
 name = "FineWitness"
+
+[[lean_lib]]
+name = "MicroQuery"
+
+[[lean_lib]]
+name = "MicroSuccessor"
+
+[[lean_lib]]
+name = "MicroNames"
+
+[[lean_lib]]
+name = "MicroOrder"
+
+[[lean_lib]]
+name = "MicroOperator"
+
+[[lean_lib]]
+name = "MicroRecursion"
+
+[[lean_lib]]
+name = "MicroLimits"
+
+[[lean_lib]]
+name = "MicroInitial"
+
+[[lean_lib]]
+name = "MicroContinuity"
+
+[[lean_lib]]
+name = "MicroHierarchy"
+
+[[lean_lib]]
+name = "MicroRud"
+
+[[lean_lib]]
+name = "MicroClosed"
+
+[[lean_lib]]
+name = "MicroClass"
+
+[[lean_lib]]
+name = "MicroModel"
+
+[[lean_lib]]
+name = "MicroCofinality"
 
 [[require]]
 name = "YesMetaZFC"
