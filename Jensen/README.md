@@ -392,11 +392,24 @@ transition_derives 与 transition_in_L_derives 在 ZF 中分别证明转移图�
 `MorassComparisonStep` 在此条件下给出保持旧行的扩张，同时提升所有进入新行的比较，
 包括空行、无最后标记的行以及需要分裂的行。这里仍给定局部比较表和此前的图。
 
+### 从部分比较表到完整简化 morass
+
+[MorassAssembly](MorassAssembly.lean) 给出 ZFC 中的转换和 ZF 中相对化到 L 的版本。
+输入 [ComparisonSystem_d](MorassRowRecord.lean) 只规定源行、局部比较和顶层覆盖。
+在非零极限层需要分支消去、前段相容以及 `RowDemand_d`。输出是同一个内部模型
+中的 `Exists_d`，即满足 P0–P5 的完整简化 morass。尚需在 L 中给出满足输入条件的表。
+
+* [记录](MorassRecordLifts.lean) 同时恢复旧比较的全映射和空隙界。
+* [极限步](MorassBlockLimit.lean) 同时放置所有标记。第 i 步保留到 i + 2 层。
+* [对角并](MorassUnionHistory.lean) 逐行读取模型内部的历史。
+  YesMetaZFC 的 `ZFC.transfinite_dependent_choice_l` 选择 κ 长历史。
+  在 κ 直接使用 [终层链定理](MorassComparisonTop.lean)。
+
 ### 验收
 
 本目录运行 `./verify.ps1`，或按[工作流](../.github/workflows/lean.yml)构建固定依赖后，运行 `./verify.ps1 -YesMetaPath <上游目录>`。脚本在本地生成 `verification.json`，请按提交核对实际检查记录。
 
-[Audit.lean](Audit.lean) 检查 468 个公共接口及对象推导的类型，并遍历导入的所有本库声明及其传递公理依赖，只接受 propext、Classical.choice、Quot.sound。
+[Audit.lean](Audit.lean) 检查 496 个公共接口及对象推导的类型，并遍历导入的所有本库声明及其传递公理依赖，只接受 propext、Classical.choice、Quot.sound。
 
 ## English
 
@@ -759,6 +772,22 @@ diagram while lifting all incoming comparisons, including empty,
 entirely cofinal and split rows. The local comparison table and
 the earlier diagram are still inputs.
 
+### From partial comparisons to a complete simplified morass
+
+[MorassAssembly](MorassAssembly.lean) proves the conversion in ZFC and
+its relativization to L over ZF. The input [ComparisonSystem_d](MorassRowRecord.lean)
+specifies source rows, local comparisons and terminal coverage. At a
+nonzero limit it requires cancellation, coherent prefixes and
+`RowDemand_d`. The output is `Exists_d` in the same model, including
+P0–P5. Producing such a table in L remains a separate obligation.
+
+* [Records](MorassRecordLifts.lean) recover full maps and gap bounds.
+* The [limit step](MorassBlockLimit.lean) places all marks together.
+  State i includes the physical rows through i + 2.
+* The [diagonal union](MorassUnionHistory.lean) reads the internal
+  history one row at a time. YesMetaZFC's `ZFC.transfinite_dependent_choice_l`
+  chooses a history of length κ. At κ use the [terminal chain](MorassComparisonTop.lean).
+
 ### Verification
 
-Run `./verify.ps1` here, optionally passing `-YesMetaPath` after building the pinned dependencies as in [CI](../.github/workflows/lean.yml). The script writes `verification.json` for the local checkout. [Audit](Audit.lean) checks 468 named declarations and the types of the object derivations, then visits every imported project declaration. The only permitted axiom dependencies are `propext`, `Classical.choice` and `Quot.sound`.
+Run `./verify.ps1` here, optionally passing `-YesMetaPath` after building the pinned dependencies as in [CI](../.github/workflows/lean.yml). The script writes `verification.json` for the local checkout. [Audit](Audit.lean) checks 496 named declarations and the types of the object derivations, then visits every imported project declaration. The only permitted axiom dependencies are `propext`, `Classical.choice` and `Quot.sound`.

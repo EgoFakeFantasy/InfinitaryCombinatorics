@@ -101,6 +101,7 @@ jobs:
         run: >-
           lake build YesMetaZFC.SetTheory.InnerModel.GCH.Model
           YesMetaZFC.Model.SetTheory.ProjectCompleteness
+          YesMetaZFC.Model.SetTheory.TransfiniteChoice
           YesMetaZFC.SetTheory.Ideal.CardinalSquareTransfer
           YesMetaZFC.SetTheory.Ideal.ClubBinary
           YesMetaZFC.SetTheory.Card.Cofinality.Countable
