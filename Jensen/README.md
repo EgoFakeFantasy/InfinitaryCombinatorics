@@ -301,11 +301,17 @@ transition_derives 与 transition_in_L_derives 在 ZF 中分别证明转移图�
 
 这个界适用于指定的 T。源层 U 的整个像和层间比较映射仍需分别处理。
 
+### 对所有不可数正则 κ 同时控制每一行的定义域
+
+[boundedCharts_in_L_derives](MorassBoundedCharts.lean) 给出满足 `OrdinalFamily_d` 的同一个 Q，同时满足对每个 i < κ，存在 d < κ，使该行每个图的定义域都包含于 d。每个终点仍在闭无界多行出现，较小标记仍被最终捕获，比较映射仍唯一。
+
+[筛选](MorassChartSelection.lean) 保留带坍缩见证的完整图，去掉有界首段。若 κ 是后继基数，在尾段应用指定层的统一界。若 κ 是极限基数，[较小正则基数](MorassRowCardinals.lean) 直接控制每个壳的大小。定义域的上界仍未给出能同时实现所有比较映射的窄图。
+
 ### 验收
 
 本目录运行 `./verify.ps1`，或按[工作流](../.github/workflows/lean.yml)构建固定依赖后，运行 `./verify.ps1 -YesMetaPath <上游目录>`。脚本在本地生成 `verification.json`，请按提交核对实际检查记录。
 
-[Audit.lean](Audit.lean) 检查 289 个公共接口及对象推导的类型，并遍历导入的所有本库声明及其传递公理依赖，只接受 propext、Classical.choice、Quot.sound。
+[Audit.lean](Audit.lean) 检查 298 个公共接口及对象推导的类型，并遍历导入的所有本库声明及其传递公理依赖，只接受 propext、Classical.choice、Quot.sound。
 
 ## English
 
@@ -558,6 +564,12 @@ These maps act on collapsed levels. Their action on marks still has to be realiz
 
 The bound concerns the designated T. Controlling the whole image of U and the comparison maps requires further arguments.
 
+### Bounding each row at every regular uncountable κ
+
+[boundedCharts_in_L_derives](MorassBoundedCharts.lean) gives one Q satisfying `OrdinalFamily_d` with a common bound d < κ for the domains of all charts at each i < κ. It retains club occurrence of every endpoint, eventual capture of each predecessor and unique comparison maps.
+
+[Selection](MorassChartSelection.lean) keeps complete graphs backed by collapses and discards a bounded initial segment. At a successor cardinal the protected layer controls the tail. At a limit cardinal [smaller regular cardinals](MorassRowCardinals.lean) bound the hulls directly. Realizing the comparisons in a single narrow diagram remains a separate step.
+
 ### Verification
 
-Run `./verify.ps1` here, optionally passing `-YesMetaPath` after building the pinned dependencies as in [CI](../.github/workflows/lean.yml). The script writes `verification.json` for the local checkout. [Audit](Audit.lean) checks 289 named declarations and the types of the object derivations, then visits every imported project declaration. The only permitted axiom dependencies are `propext`, `Classical.choice` and `Quot.sound`.
+Run `./verify.ps1` here, optionally passing `-YesMetaPath` after building the pinned dependencies as in [CI](../.github/workflows/lean.yml). The script writes `verification.json` for the local checkout. [Audit](Audit.lean) checks 298 named declarations and the types of the object derivations, then visits every imported project declaration. The only permitted axiom dependencies are `propext`, `Classical.choice` and `Quot.sound`.
