@@ -1567,6 +1567,14 @@ cof([μ]^{≤θ}, ⊆)≤L。这里不将逐个小支撑的谱界误充为全体
 - `Sh805.OmegaSquareClub` 的 `FiniteRowClub.stationary_square_of_failure` 从末行 club 结论失败提取驻集上的实际谱障碍；它使用原列的有限行假设和各站的伪幂条件。`Sh805.TowerNonreflection` 的 `RecurrentPrefixTower.missed_reflection` 只在给定前缀塔与未命中条件下给出局部 club 结论。这里没有推出 Sh:805 定理 2.7 的无条件末行结论。
 - `SpectralHull` 中的 `spectralExpansion` 用于刻画全谱生成元的传递条件。对于进展正则列，若分划的各纤维已各自给出全谱系统，且逃逸谱值只有有限多个，`HasSpectralSystem.of_finite_escape` 给出整列的全谱系统；`demandLevel_iff_first_origin` 在相应的秩界下以首个 Fréchet 来源辨认需求层。`spectral_of_first_origins` 保留秩界，并在共尾度可数、低于指标集可数次幂的固定点边界要求首来源数量界。它不无条件消除这一数量假设。
 
+在固定原尺度与同一个原尾超滤子下，`Sh805.StationaryProjectionHistory` 的 `cut_eq_length_iff` 把切点读数等于原尺度长度刻画成同一 club 的每个有界前缀有严格上界；`cut_low_iff_sparse_indices` 用同一 club 中小指标集的余终性刻画读数的严格上界。两者都不证明原读数实际低于目标阈值。
+
+## 原标签阶梯与 Fréchet 迹
+
+- `SpectralLadderNormalization` 在原指标顺序中抽严格递增子阶梯，在有界理想本身得到真共尾度；不把超滤子上的读数当作有界理想上的结论。
+- `SpectralLadderWindows` 在指定共尾度的切点给出小支撑窗口。由窗口控制到高阶梯的定理保留其有界性或薄目录前提。
+- `SpectralLadderTraces` 先为每一行固定原 Fréchet 见证。若原指标集大小严格小于正则外层宽度，则每一窗口局部可以稳定有限例外与余终并集；`FrechetTrace.successive_window_blocks` 给出 θ 个相继的小块，每块覆盖同一迹并实现同一最大谱。不同窗口不必共用一个迹；这些新块也不必挤在原先较低的同一个回归界以下。
+
 ## 来源
 
 Exact 的树码大小估计、Trichotomy 的有向性论证和 Transfer 中的共尾序嵌入论证改编自上述固定版本的 CanonicalProduct、PcfGeneratorConstruction 和 PcfNoHoles。此处递归值、闭坐标、剖面、谱表示和理想归纳均使用本库的固定指标接口。

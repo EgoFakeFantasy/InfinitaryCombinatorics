@@ -6654,3 +6654,87 @@ example {κ : Ordinal} (C : CSequence κ) {i z x : κ.ToType}
   C.toClubSequence.toWalkRows.lower_lt_of_finiteCuts C.finiteCuts hi m
 
 end InfinitaryCombinatorics
+
+namespace InfinitaryCombinatorics.PCF
+open Cardinal Set PcfProject
+
+example (a : ℕ → Cardinal.{0}) (r : ∀ n, (a n).IsRegular)
+    (p : ∀ n, ℵ₀ < a n) :
+    ∃ (e : ℕ → ℕ) (η : Cardinal.{0}), StrictMono e ∧ Nonempty (TailScale (a ∘ e) (Point η)) ∧
+      (∀ d : ℕ → ℕ, StrictMono d → HasTrueCofinality
+        (frame (a ∘ e ∘ d) (SetIdeal.ofFilter Filter.atTop)) (length η)) := by
+  have p' (n) := mk_nat.trans_lt (p n)
+  obtain ⟨η,e,h⟩ := normalize_ladder r p'
+  refine ⟨e,η,h.strictMono,h.scale r p',fun d hd => ?_⟩
+  exact (h.tcf_on r p' (h.strictMono.comp hd)
+    (by rintro _ ⟨i,rfl⟩; exact mem_range_self _)).2
+
+section TraceConsumer
+universe u
+variable {A : Type u} {c : A → Cardinal.{u}} {τ θ η : Cardinal.{u}} {q : Point τ → ℕ → A}
+    {x : Point τ → Cardinal.{u}} {d : Point θ → Point τ} {G C : Set A}
+    {F : Finset A} {D : Set (Point θ)} {α γ δ : Point τ} {β : Point θ}
+
+/-- Each original trace coordinate occurs in every one of θ strictly separated row blocks.
+This consumer uses the output of the checked theorem rather than simply printing its signature. -/
+example (h : FrechetTrace c (q ∘ d) η G C D F)
+    (w : LadderWindow x d (#A) η α γ δ β) (hθ : θ.IsRegular)
+    (hA : ℵ₀ ≤ #A) (hAθ : #A < θ) (hr : ∀ j, (c j).IsRegular)
+    (hp : ∀ j, #A < c j) (ha : ∀ j, Possible c (x j)) (hi : ∀ j, θ < x j) :
+    ∃ V : Point θ → Set (Point θ), (∀ i, #(V i) ≤ #A ∧
+      IsGreatest {ρ | OnSupport x (d '' V i) ρ} η ∧
+      ∀ z ∈ C, ∃ k ∈ V i, ∃ n, q (d k) n = z) ∧
+      ∀ ⦃i j⦄, i < j → Disjoint (V i) (V j) := by
+  obtain ⟨V,hw,hs⟩ := h.successive_window_blocks w hθ hA hAθ hr hp ha hi
+  refine ⟨V,fun i => ⟨(hw i).2.1,(hw i).2.2.2,?_⟩,?_⟩
+  · intro z hz
+    obtain ⟨k,hk,hn⟩ := mem_iUnion₂.mp ((hw i).2.2.1.ge hz)
+    obtain ⟨n,hn⟩ := hn
+    exact ⟨k,hk,n,hn⟩
+  · intro i j hij
+    exact Set.disjoint_left.mpr fun u hu hv => (lt_irrefl (d u)) (hs hij u hu u hv)
+end TraceConsumer
+end InfinitaryCombinatorics.PCF
+
+namespace InfinitaryCombinatorics.PCF.OriginalLawAudit
+open Cardinal Set PcfProject
+universe u
+
+-- Explicit source, final segments and strict comparisons; no CutLaw or
+-- StationaryProjection premise, no mention of a model-specific small law.
+example {δ τ : Cardinal.{u}} [Nonempty (Point δ)]
+    {a : Point δ → Cardinal.{u}} {F : Point τ → Section a}
+    (hδ : ℵ₀ < δ) (hτ : τ.IsRegular) (hδτ : δ < τ)
+    (hr : ∀ i, (a i).IsRegular) (ha : ∀ i, δ < a i)
+    (inc : ∀ ⦃x y : Point τ⦄, x < y → ∃ b, ∀ j, b < j → F x j < F y j)
+    (cof : ∀ g : Section a, ∃ α b, ∀ j, b < j → g j < F α j) :
+    ∃ e : Point δ, ∀ i > e, ∀ S : Set (Point δ), ∀ U : Ideal (Point δ),
+      U.IsUltrafilterDual → U.Eventually (· ∈ (S ∩ Iio i : Set (Point δ))) →
+      (∀ j < i, U.Eventually fun t => j < t) →
+      ∀ ν, HasTrueCofinality (frame a U) (length ν) →
+      ∀ D : Set (Point τ), IsClub D →
+        (ν = τ ↔ ∀ c : Point τ, ∃ g : Section a, ∀ α ∈ D, α < c →
+          U.Eventually fun j => F α j < g j) ∧
+        (∀ ζ : Cardinal.{u}, ν < ζ ↔ ∃ A : Set (Point τ), A ⊆ D ∧ #A < ζ ∧
+          ∀ α ∈ D, ∃ β ∈ A, U.Eventually fun j => F α j ≤ F β j) := by
+  have q : RowScale (stationBounded (id : Point δ → Point δ)) F := by
+    refine ⟨fun _ _ h => stationBounded.eventually_iff.mpr (inc h),fun g => ?_⟩
+    obtain ⟨α,b,h⟩ := cof g
+    exact ⟨α,stationBounded.eventually_iff.mpr ⟨b,h⟩⟩
+  obtain ⟨e,p⟩ := q.stationary_projection hδ.le hτ hδτ hr ha
+  refine ⟨e,fun i he S U hU hS htail ν ht D hD => ?_⟩
+  have hc : CutLaw S i U := ⟨hU,hS,htail⟩
+  exact ⟨p.cut_eq_length_iff he hc hD hτ ht,fun ζ => p.cut_low_iff_sparse_indices he hc hD ht ζ⟩
+
+-- In the sufficient late-row criterion, small preassigned index covers
+-- suffice, without an external section family and without changing U.
+example {J : Type u} {τ ζ : Cardinal.{u}}
+    {a : J → Cardinal.{u}} {F : Point τ → Section a} {U : Ideal J}
+    {A D : Set (Point τ)} (hA : #A < ζ) (hD : IsClub D)
+    (h : ∀ α ∈ D, ∃ β ∈ A, U.Eventually fun j => F α j ≤ F β j) :
+    NarrowClubCaps F U ζ := by
+  refine ⟨F '' A,(mk_image_le.trans_lt hA),D,hD,fun α hα => ?_⟩
+  obtain ⟨β,hβ,hc⟩ := h α hα
+  exact ⟨F β,mem_image_of_mem _ hβ,hc⟩
+
+end InfinitaryCombinatorics.PCF.OriginalLawAudit

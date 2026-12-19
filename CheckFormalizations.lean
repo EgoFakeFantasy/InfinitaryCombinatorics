@@ -354,3 +354,21 @@ example (h : dominatingNumber = ℵ₁) :
 
 #print axioms exists_nonFI_mad_of_d_eq_aleph_one
 end RoitmanChecks
+
+/-! Exercise the opt-in paper theorem on an actual original row scale. -/
+
+namespace InfinitaryCombinatorics.PCF
+open Set Cardinal PcfProject
+universe u
+
+example {I : Type u} {δ τ : Cardinal.{u}} [Nonempty (Point δ)]
+    {a : I → Cardinal.{u}} {s : I → Point δ} {F : Point τ → Section a}
+    (p : RowScale (stationBounded s) F) (hd : ℵ₀ ≤ δ) (ht : τ.IsRegular) (hl : δ < τ)
+    (hr : ∀ i, (a i).IsRegular) (ha : ∀ i, δ < a i) :
+    ∃ e, ∀ X : Set I, X ⊆ {i | e < s i} →
+      ∀ g : Section (fun i : X => a i.val),
+        PcfProject.Stationary {α | ∀ i : X, g i < F α i.val} := by
+  obtain ⟨e, he⟩ := p.stationary_projection hd ht hl hr ha
+  exact ⟨e, he⟩
+
+end InfinitaryCombinatorics.PCF

@@ -6816,7 +6816,17 @@ private def requiredNames16 : Array Lean.Name := #[
     `InfinitaryCombinatorics.PCF.FirstFrechetOrigin,
     `InfinitaryCombinatorics.PCF.demandLevel_iff_first_origin,
     `InfinitaryCombinatorics.PCF.spectral_first_origin_excess,
-    `InfinitaryCombinatorics.PCF.spectral_of_first_origins]
+    `InfinitaryCombinatorics.PCF.spectral_of_first_origins,
+    `InfinitaryCombinatorics.PCF.normalize_ladder,
+    `InfinitaryCombinatorics.PCF.original_high_ladder_iff,
+    `InfinitaryCombinatorics.PCF.original_high_of_thin_catalogues,
+    `InfinitaryCombinatorics.PCF.frechet_axes_for_windows,
+    `InfinitaryCombinatorics.PCF.FrechetTrace.localize_window,
+    `InfinitaryCombinatorics.PCF.FrechetTrace.successive_window_blocks,
+    `InfinitaryCombinatorics.PCF.RowScale.stationary_projection,
+    `InfinitaryCombinatorics.PCF.FiniteRowClub.omega_of_projected_caps,
+    `InfinitaryCombinatorics.PCF.StationaryProjection.cut_eq_length_iff,
+    `InfinitaryCombinatorics.PCF.StationaryProjection.cut_low_iff_sparse_indices]
 
 open Lean Elab Command in
 run_elab do

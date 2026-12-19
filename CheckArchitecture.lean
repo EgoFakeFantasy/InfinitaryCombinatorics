@@ -14,6 +14,22 @@ example : ℵ₁ ≤ R0.splittingNumber := aleph_one_le_splittingNumber
 #check InfinitaryCombinatorics.Invariants.Cichon.diagram
 #check InfinitaryCombinatorics.PCF.progressive_maximum
 
+namespace InfinitaryCombinatorics.PCF
+open Cardinal Set PcfProject
+
+example (a : ℕ → Cardinal.{0}) (r : ∀ n, (a n).IsRegular)
+    (p : ∀ n, ℵ₀ < a n) :
+    ∃ (e : ℕ → ℕ) (η : Cardinal.{0}), StrictMono e ∧ Nonempty (TailScale (a ∘ e) (Point η)) ∧
+      (∀ d : ℕ → ℕ, StrictMono d → HasTrueCofinality
+        (frame (a ∘ e ∘ d) (SetIdeal.ofFilter Filter.atTop)) (length η)) := by
+  have p' (n) := mk_nat.trans_lt (p n)
+  obtain ⟨η,e,h⟩ := normalize_ladder r p'
+  refine ⟨e,η,h.strictMono,h.scale r p',fun d hd => ?_⟩
+  exact (h.tcf_on r p' (h.strictMono.comp hd)
+    (by rintro _ ⟨i,rfl⟩; exact mem_range_self _)).2
+
+end InfinitaryCombinatorics.PCF
+
 open Lean Elab Command in
 run_elab do
   let env ← getEnv

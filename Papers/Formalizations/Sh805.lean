@@ -44,6 +44,10 @@ import InfinitaryCombinatorics.PCF.Sh805.CoherentJumpClub
 import InfinitaryCombinatorics.PCF.Sh805.ClubDefectSquare
 import InfinitaryCombinatorics.PCF.Sh805.CommonCuts
 import InfinitaryCombinatorics.PCF.Sh805.SplitLaws
+import InfinitaryCombinatorics.PCF.Sh805.StationaryProjection
+import InfinitaryCombinatorics.PCF.Sh805.StationaryProjectionLaws
+import InfinitaryCombinatorics.PCF.Sh805.StationaryProjectionTransfer
+import InfinitaryCombinatorics.PCF.Sh805.StationaryProjectionHistory
 import InfinitaryCombinatorics.PCF.Sh805.ScaleCuts
 import InfinitaryCombinatorics.PCF.Sh805.SplitLandings
 import InfinitaryCombinatorics.PCF.Sh805.DoubleRows
