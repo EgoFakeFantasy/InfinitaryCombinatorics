@@ -33,19 +33,28 @@ theoremₛ SegmentTable_d.function (tab : SegmentTable_d (pairs Z) ω κ θ B G)
   obtain ⟨_,_,_,_,_,s⟩ := (tab _ _ _).mp m
   exact fun _ _ _ a b => s.value a b
 
-theoremₛ Companion_d.cut (p : Companion_d G h i g x y)
+theoremₛ Companion_d.cut_record (p : Companion_d G h i g x y)
     (yo : M.IsOrdinal y) (r : Arrow_d y w F) (lift : LiftsInto_d G D S h h F)
     (ih : M.mem i h) (ka : Located_d S i x k a) :
-    ∃ d, M.mem d w ∧ CutLift_d D S F h i k g x y a d := by
+    ∃ d, M.mem d w ∧ CutLift_d D S F h i k g x y a d ∧
+      ∃ z r', Recorded_d G i h r' ∧ Rd_entry_d x z r' ∧ Rd_entry_d z d F ∧
+        ∀ t, M.mem t x → ∀ b, Rd_entry_d t b g → Rd_entry_d t b r' := by
   obtain ⟨z,zy,s,m,xz,eq⟩ := p
   obtain ⟨d,zd⟩ := r.get zy
   obtain ⟨f,mf,ad,read,gaps⟩ := lift _ ih _ _ _ _ _ _ m xz ka zd
-  refine ⟨d,(r.fn.bound_l zd).2,f,mf,ad,
-    fun _ tx _ _ tb => read _ tx _ _ (eq _ tx _ tb),?_⟩
+  refine ⟨d,(r.fn.bound_l zd).2,⟨f,mf,ad,
+    fun _ tx _ _ tb => read _ tx _ _ (eq _ tx _ tb),?_⟩,z,s,m,xz,zd,eq⟩
   intro t ta c tc v vc
   rcases gaps _ ta _ tc _ vc with e|⟨b,bz,u⟩
   · exact .inl e
   exact .inr ⟨b,yo.transitive _ zy _ bz,u⟩
+
+theoremₛ Companion_d.cut (p : Companion_d G h i g x y)
+    (yo : M.IsOrdinal y) (r : Arrow_d y w F) (lift : LiftsInto_d G D S h h F)
+    (ih : M.mem i h) (ka : Located_d S i x k a) :
+    ∃ d, M.mem d w ∧ CutLift_d D S F h i k g x y a d := by
+  obtain ⟨d,dw,cut,_⟩ := p.cut_record yo r lift ih ka
+  exact ⟨d,dw,cut⟩
 
 theoremₛ Stage.first_cut (ctx : Stage Z D n) (hn : M.mem h n)
     (inc : Inclusions_d D n) (layout : Addresses_d D h S)
@@ -63,14 +72,16 @@ theoremₛ Stage.first_cut (ctx : Stage Z D n) (hn : M.mem h n)
   obtain rfl := arrow.eq (fix _ (o.transitive _ au _ ta)) tv
   exact .inl ⟨z,fix _ (o.transitive _ (o.transitive _ au _ ta) _ zv)⟩
 
-theoremₛ Stage.next_cut (ctx : Stage Z D n) (hn : M.mem h n)
+theoremₛ Stage.next_cut_record (ctx : Stage Z D n) (hn : M.mem h n)
     (st : Straighten_d D n) (prep : Prepared_d G D h S) (law : NodeLaws_d G h)
     (c : Cell_d D h w A) (ih : M.mem i h)
     (ka : Located_d S i x k a) (m : Recorded_d G i h g)
     (xy : Rd_entry_d x y g) (fn : SingleValued_d g)
     (rank : Arrow_d y w F) (lift : LiftsInto_d G D S h h F)
     (s : M.SuccessorOf x t) :
-    ∃ d, M.mem d w ∧ CutLift_d D S F h i k g x y a d := by
+    ∃ d, M.mem d w ∧ CutLift_d D S F h i k g x y a d ∧
+      ∃ z b v p, Rd_entry_d t z g ∧ Located_d S i t k b ∧ Rd_entry_d z v F ∧
+        Map_d D k h p ∧ Rd_entry_d b v p ∧ Rd_entry_d a d p ∧ Straight_d p v := by
   have tx := s.predecessor_mem
   obtain ⟨z,zy,tz⟩ := (law.1 _ ih _ _ _ m xy _ tx).1
   obtain ⟨l,b,tb⟩ := prep.2.2.2 _ ih _ _ ⟨g,m,tz⟩
@@ -79,7 +90,7 @@ theoremₛ Stage.next_cut (ctx : Stage Z D n) (hn : M.mem h n)
   obtain ⟨f,mf,bv,read,_⟩ := lift _ ih _ _ _ _ _ _ m tz tb zv
   obtain ⟨p,mp,e,straight⟩ := st h hn k b v ⟨f,mf,bv⟩
   obtain ⟨d,ad⟩ := ctx.get hn mp (prep.1.place ih ka).2.2
-  refine ⟨d,ctx.point hn c (ctx.bounds hn mp ad).2,p,mp,ad,?_,?_⟩
+  refine ⟨d,ctx.point hn c (ctx.bounds hn mp ad).2,⟨p,mp,ad,?_,?_⟩,z,b,v,p,tz,tb,zv,mp,e,ad,straight⟩
   · intro u ux r q ur uq
     rcases pred_cases Z s ux with rfl|ut
     · obtain rfl := fn _ _ _ tz ur
@@ -94,5 +105,16 @@ theoremₛ Stage.next_cut (ctx : Stage Z D n) (hn : M.mem h n)
   · exact .inr ⟨z,zy,v,zv,.inl eq⟩
   · exact .inr ⟨z,zy,v,zv,.inr jv⟩
   exact .inl (straight _ _ _ ur vj jr)
+
+theoremₛ Stage.next_cut (ctx : Stage Z D n) (hn : M.mem h n)
+    (st : Straighten_d D n) (prep : Prepared_d G D h S) (law : NodeLaws_d G h)
+    (c : Cell_d D h w A) (ih : M.mem i h)
+    (ka : Located_d S i x k a) (m : Recorded_d G i h g)
+    (xy : Rd_entry_d x y g) (fn : SingleValued_d g)
+    (rank : Arrow_d y w F) (lift : LiftsInto_d G D S h h F)
+    (s : M.SuccessorOf x t) :
+    ∃ d, M.mem d w ∧ CutLift_d D S F h i k g x y a d := by
+  obtain ⟨d,dw,cut,_⟩ := ctx.next_cut_record hn st prep law c ih ka m xy fn rank lift s
+  exact ⟨d,dw,cut⟩
 
 end InfinitaryCombinatorics.Jensen.Morass

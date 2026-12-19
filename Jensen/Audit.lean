@@ -1,3 +1,4 @@
+import MorassComparisonStep
 import MorassContinuousRow
 import MorassVirtualLimit
 import MorassSplitRow
@@ -42,6 +43,10 @@ import Lean
 section
 open YesMetaZFC YesMetaZFC.SetTheory YesMetaZFC.SetTheory.InnerModel
 open YesMetaZFC.SetTheory.Definitional.Project InfinitaryCombinatorics.Jensen
+
+example : Derives ZFC Morass.comparisonStep := Morass.comparisonStep_derives
+
+example : Derives ZF (Thinning.inL Morass.comparisonStep) := Morass.comparisonStep_in_L_derives
 
 example : Derives ZFC Morass.continuousRow := Morass.continuousRow_derives
 
@@ -175,6 +180,26 @@ the transitive dependencies of all declarations in this project. -/
 open Lean Elab Command in
 run_elab do
   let roots := #[
+    `InfinitaryCombinatorics.Jensen.Morass.ThreadLine.realize_with_gates,
+    `InfinitaryCombinatorics.Jensen.Morass.Companion_d.cut_record,
+    `InfinitaryCombinatorics.Jensen.Morass.Stage.next_cut_record,
+    `InfinitaryCombinatorics.Jensen.Morass.Stage.next_stall,
+    `InfinitaryCombinatorics.Jensen.Morass.DirectCut_d.with_stall,
+    `InfinitaryCombinatorics.Jensen.Morass.Arrow_d.empty,
+    `InfinitaryCombinatorics.Jensen.Morass.Arrow_d.weaken,
+    `InfinitaryCombinatorics.Jensen.Morass.RowBase.line_step,
+    `InfinitaryCombinatorics.Jensen.Morass.RowBase.live_row,
+    `InfinitaryCombinatorics.Jensen.Morass.RowBase.direct_row,
+    `InfinitaryCombinatorics.Jensen.Morass.RowBase.place,
+    `InfinitaryCombinatorics.Jensen.Morass.Branching_d.lower_visit,
+    `InfinitaryCombinatorics.Jensen.Morass.ClosedVisits_d.common,
+    `InfinitaryCombinatorics.Jensen.Morass.ClosedVisits_d.synchronize,
+    `InfinitaryCombinatorics.Jensen.Morass.ClosedVisits_d.last_source,
+    `InfinitaryCombinatorics.Jensen.Morass.LastSource_d.cases,
+    `InfinitaryCombinatorics.Jensen.Morass.OrdinaryRow_d.demand,
+    `InfinitaryCombinatorics.Jensen.Morass.RowBase.step,
+    `InfinitaryCombinatorics.Jensen.Morass.comparisonStep_derives,
+    `InfinitaryCombinatorics.Jensen.Morass.comparisonStep_in_L_derives,
     `InfinitaryCombinatorics.Jensen.Morass.Recurrent_d.mono,
     `InfinitaryCombinatorics.Jensen.Morass.Fan.virtual_chain,
     `InfinitaryCombinatorics.Jensen.Morass.Fan.virtual_clear,
