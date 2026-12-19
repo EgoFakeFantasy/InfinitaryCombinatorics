@@ -1,3 +1,4 @@
+import MorassLocalTop
 import MorassMarkedLimit
 import MorassLowerDiagram
 import MorassSuccessorStep
@@ -25,6 +26,14 @@ import Lean
 section
 open YesMetaZFC YesMetaZFC.SetTheory YesMetaZFC.SetTheory.InnerModel
 open YesMetaZFC.SetTheory.Definitional.Project InfinitaryCombinatorics.Jensen
+
+example : Derives ZFC Morass.patchTop := Morass.patchTop_derives
+
+example : Derives ZF (Thinning.inL Morass.patchTop) := Morass.patchTop_in_L_derives
+
+example : Derives ZFC Morass.localTop := Morass.localTop_derives
+
+example : Derives ZF (Thinning.inL Morass.localTop) := Morass.localTop_in_L_derives
 
 example : Derives ZFC Morass.markedLimit := Morass.markedLimit_derives
 
@@ -82,6 +91,23 @@ the transitive dependencies of all declarations in this project. -/
 open Lean Elab Command in
 run_elab do
   let roots := #[
+    `InfinitaryCombinatorics.Jensen.Morass.Patches_d.source,
+    `InfinitaryCombinatorics.Jensen.Morass.Patches_d.higher_patch,
+    `InfinitaryCombinatorics.Jensen.Morass.Patches_d.linked,
+    `InfinitaryCombinatorics.Jensen.Morass.LabelTrace_d.read,
+    `InfinitaryCombinatorics.Jensen.Morass.LabelTrace_d.eq,
+    `InfinitaryCombinatorics.Jensen.Morass.Patches_d.traces,
+    `InfinitaryCombinatorics.Jensen.Morass.Patches_d.prescription,
+    `InfinitaryCombinatorics.Jensen.Morass.Patches_d.apart,
+    `InfinitaryCombinatorics.Jensen.Morass.Patches_d.compare_labels,
+    `InfinitaryCombinatorics.Jensen.Morass.Patches_d.separated,
+    `InfinitaryCombinatorics.Jensen.Morass.Patches_d.complete,
+    `InfinitaryCombinatorics.Jensen.Morass.patchTop_derives,
+    `InfinitaryCombinatorics.Jensen.Morass.patchTop_in_L_derives,
+    `InfinitaryCombinatorics.Jensen.Morass.LocalCharts_d.joint,
+    `InfinitaryCombinatorics.Jensen.Morass.LocalCharts_d.directed,
+    `InfinitaryCombinatorics.Jensen.Morass.localTop_derives,
+    `InfinitaryCombinatorics.Jensen.Morass.localTop_in_L_derives,
     `InfinitaryCombinatorics.Jensen.Morass.Covered_d.earlier,
     `InfinitaryCombinatorics.Jensen.Morass.Limit.pull_ray,
     `InfinitaryCombinatorics.Jensen.Morass.Stable_d.pull,
