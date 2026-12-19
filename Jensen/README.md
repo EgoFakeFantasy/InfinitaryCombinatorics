@@ -470,11 +470,25 @@ transition_derives 与 transition_in_L_derives 在 ZF 中分别证明转移图�
 [局部端点定理](MorassLocalEndpoints.lean)由此构造严格迹相同的伴随端点，
 无须预设整张单射表。比较映射仍需选取相容标记并验证中间层的访问条件。
 
+### 固定高度上的首次覆盖
+
+[首次覆盖](MorassSpanning.lean)选出由 κ 和有限参数覆盖 β 的最早载体和切段。
+若首次失去不动点的位置已由 κ 和有限参数生成，它就是首次覆盖位置。
+[供给定理](MorassFirstSpan.lean)在 L 中为不可数正则 κ 和**每个** κ < β < κ⁺
+同时给出这样的点。[坍缩](MorassSpanGeneration.lean)给出最小生成参数。
+若 β 是小层的极限，所选切段非空且无最大指令。
+
+此时，包含 κ 及其全部元素的包只要在 β 以下[共尾](MorassCofinalSeed.lean)
+就覆盖 β，故真切段的迹有界。[坍缩高度](MorassSmallBarrier.lean)严格小于 β，
+由此得到对所有种子同时有效的[低层检验](MorassCutControl.lean)。
+[连续情形的不动点定理](MorassContinuousSeed.lean)要求比较包能看到这些检验，
+并且中间种子通过低层检验。构造满足条件的比较映射及验证各行公理仍需另证。
+
 ### 验收
 
 本目录运行 `./verify.ps1`，或按[工作流](../.github/workflows/lean.yml)构建固定依赖后，运行 `./verify.ps1 -YesMetaPath <上游目录>`。脚本在本地生成 `verification.json`，请按提交核对实际检查记录。
 
-[Audit.lean](Audit.lean) 检查 613 个公共接口及对象推导的类型，并遍历导入的所有本库声明及其传递公理依赖，只接受 propext、Classical.choice、Quot.sound。
+[Audit.lean](Audit.lean) 检查 644 个公共接口及对象推导的类型，并遍历导入的所有本库声明及其传递公理依赖，只接受 propext、Classical.choice、Quot.sound。
 
 ## English
 
@@ -942,6 +956,25 @@ supply a companion with the same strict trace without a table of
 injections. The remaining comparison problem is to choose coherent
 marks and verify the intermediate visits.
 
+### First coverage over a fixed height
+
+[FirstSpan](MorassSpanning.lean) minimizes the carrier and cut at which
+κ together with finitely many parameters covers β. A generating first
+loss is already the first covering location. The [supply theorem](MorassFirstSpan.lean)
+in L gives these locations simultaneously for **every** κ < β < κ⁺
+at uncountable regular κ. [Condensation](MorassSpanGeneration.lean)
+gives a least generating parameter. At limits of small layers the
+schedule is nonempty and has no last instruction.
+
+For such β, [cofinality suffices for coverage](MorassCofinalSeed.lean)
+when the hull contains κ and its elements. A proper cut therefore
+has bounded trace. Its [collapse](MorassSmallBarrier.lean) lies below β,
+giving a [lower test](MorassCutControl.lean) for all seeds at once.
+The [continuous seed theorem](MorassContinuousSeed.lean) applies when
+the comparison sees these tests and the intermediate seed is fixed
+on the lower carriers. Constructing comparisons with these properties
+and verifying the row laws are separate steps.
+
 ### Verification
 
-Run `./verify.ps1` here, optionally passing `-YesMetaPath` after building the pinned dependencies as in [CI](../.github/workflows/lean.yml). The script writes `verification.json` for the local checkout. [Audit](Audit.lean) checks 613 named declarations and the types of the object derivations, then visits every imported project declaration. The only permitted axiom dependencies are `propext`, `Classical.choice` and `Quot.sound`.
+Run `./verify.ps1` here, optionally passing `-YesMetaPath` after building the pinned dependencies as in [CI](../.github/workflows/lean.yml). The script writes `verification.json` for the local checkout. [Audit](Audit.lean) checks 644 named declarations and the types of the object derivations, then visits every imported project declaration. The only permitted axiom dependencies are `propext`, `Classical.choice` and `Quot.sound`.

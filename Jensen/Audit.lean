@@ -1,3 +1,4 @@
+import MorassFirstSpan
 import MorassLocalEndpoints
 import MorassEndpointDichotomy
 import MorassGeneratedLocations
@@ -49,6 +50,16 @@ import Lean
 section
 open YesMetaZFC YesMetaZFC.SetTheory YesMetaZFC.SetTheory.InnerModel
 open YesMetaZFC.SetTheory.Definitional.Project InfinitaryCombinatorics.Jensen
+
+example : Derives ZFL Morass.spanSupply := Morass.spanSupply_derives
+
+example : Derives ZF (Thinning.inL Morass.spanSupply) :=
+  Morass.spanSupply_in_L_derives
+
+example : Derives ZF Morass.continuousSeed := Morass.continuousSeed_derives
+
+example : Derives ZF (Thinning.inL Morass.continuousSeed) :=
+  Morass.continuousSeed_in_L_derives
 
 example : Derives ZFL Morass.hereditaryLaw := Morass.hereditaryLaw_derives
 
@@ -223,6 +234,37 @@ the transitive dependencies of all declarations in this project. -/
 open Lean Elab Command in
 run_elab do
   let roots := #[
+    `InfinitaryCombinatorics.Jensen.Morass.fix_visible_ordinal,
+    `InfinitaryCombinatorics.Jensen.Morass.SmallLimit_d.fixed,
+    `InfinitaryCombinatorics.Jensen.Morass.SmallLimit_d.barrier,
+    `InfinitaryCombinatorics.Jensen.Morass.SmallLimit_d.limit,
+    `InfinitaryCombinatorics.Jensen.Morass.SmallLimit_d.visible,
+    `InfinitaryCombinatorics.Jensen.Morass.SmallLimit_d.cover,
+    `InfinitaryCombinatorics.Jensen.Morass.Spans_d.mono,
+    `InfinitaryCombinatorics.Jensen.Morass.FirstSpan_d.carrier,
+    `InfinitaryCombinatorics.Jensen.Morass.span_cut_min,
+    `InfinitaryCombinatorics.Jensen.Morass.span_level_min,
+    `InfinitaryCombinatorics.Jensen.Morass.first_span,
+    `InfinitaryCombinatorics.Jensen.Morass.FirstSpan_d.unique,
+    `InfinitaryCombinatorics.Jensen.Morass.Generates_d.spans,
+    `InfinitaryCombinatorics.Jensen.Morass.FirstSpan_d.generate,
+    `InfinitaryCombinatorics.Jensen.Morass.FirstSpan_d.standard,
+    `InfinitaryCombinatorics.Jensen.Morass.FirstSpan_d.no_last,
+    `InfinitaryCombinatorics.Jensen.Morass.FirstSpan_d.openCut,
+    `InfinitaryCombinatorics.Jensen.Morass.span_of_injection,
+    `InfinitaryCombinatorics.Jensen.Morass.SmallLimit_d.smaller,
+    `InfinitaryCombinatorics.Jensen.Morass.FirstSpan_d.below,
+    `InfinitaryCombinatorics.Jensen.Morass.Spans_d.loss,
+    `InfinitaryCombinatorics.Jensen.Morass.first_span_of_location,
+    `InfinitaryCombinatorics.Jensen.Morass.FirstSpan_d.bound,
+    `InfinitaryCombinatorics.Jensen.Morass.cut_control,
+    `InfinitaryCombinatorics.Jensen.Morass.FirstSpan_d.reach,
+    `InfinitaryCombinatorics.Jensen.Morass.FirstSpan_d.continuous_seed,
+    `InfinitaryCombinatorics.Jensen.Morass.small_successor,
+    `InfinitaryCombinatorics.Jensen.Morass.spanSupply_derives,
+    `InfinitaryCombinatorics.Jensen.Morass.spanSupply_in_L_derives,
+    `InfinitaryCombinatorics.Jensen.Morass.continuousSeed_derives,
+    `InfinitaryCombinatorics.Jensen.Morass.continuousSeed_in_L_derives,
     `InfinitaryCombinatorics.Jensen.Morass.VisibleLayer.access,
     `InfinitaryCombinatorics.Jensen.Morass.VisibleLayer.eval,
     `InfinitaryCombinatorics.Jensen.Morass.VisibleLayer.kpair,
