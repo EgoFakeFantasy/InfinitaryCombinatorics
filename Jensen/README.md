@@ -355,11 +355,19 @@ transition_derives 与 transition_in_L_derives 在 ZF 中分别证明转移图�
 `comparisonTop_derives` 在 ZFL 中构造比较表，并证明只要在一个可直化的窄下图中实现低行比较，
 就能得到 κ⁺ 条路径和完整顶行。这里仍须构造该下图及位置表。
 
+### 共尾节点的同时实现
+
+`MorassCofinalRow` 在一个窄极限行中同时放置具有共尾前驱的节点。
+每个节点都在任意给定界之上有孤立前驱。沿比较行共尾地检查一次空隙条件即可，
+无需在所有插入的行上另加假设。`MorassRankGaps` 证明遗漏的点仍有较低标记作界。
+所得一个秩映射和相应的全域箭头满足 `LiftsInto_d`。输入包括先前各行的实现、
+孤立节点的分裂位置和空隙条件。这个步骤只处理共尾部分。
+
 ### 验收
 
 本目录运行 `./verify.ps1`，或按[工作流](../.github/workflows/lean.yml)构建固定依赖后，运行 `./verify.ps1 -YesMetaPath <上游目录>`。脚本在本地生成 `verification.json`，请按提交核对实际检查记录。
 
-[Audit.lean](Audit.lean) 检查 377 个公共接口及对象推导的类型，并遍历导入的所有本库声明及其传递公理依赖，只接受 propext、Classical.choice、Quot.sound。
+[Audit.lean](Audit.lean) 检查 392 个公共接口及对象推导的类型，并遍历导入的所有本库声明及其传递公理依赖，只接受 propext、Classical.choice、Quot.sound。
 
 ## English
 
@@ -673,6 +681,17 @@ table and obtains κ⁺ paths and the full top row given a simultaneous
 realization below κ. Constructing the straightenable narrow diagram
 and its position table remains a separate obligation.
 
+### Simultaneous realization at cofinal nodes
+
+`MorassCofinalRow` places the nodes with cofinal predecessors together
+in one narrow limit row. Every such node has isolated predecessors
+arbitrarily high. A gap test along a cofinal sequence of comparisons
+suffices, even when extra rows were inserted. `MorassRankGaps` bounds
+the new omissions by earlier marks. A single rank map and full-domain
+arrows then satisfy `LiftsInto_d`. The inputs include realization below
+the limit, split positions at isolated nodes and the local gap bounds.
+This step covers the cofinal part of the row.
+
 ### Verification
 
-Run `./verify.ps1` here, optionally passing `-YesMetaPath` after building the pinned dependencies as in [CI](../.github/workflows/lean.yml). The script writes `verification.json` for the local checkout. [Audit](Audit.lean) checks 377 named declarations and the types of the object derivations, then visits every imported project declaration. The only permitted axiom dependencies are `propext`, `Classical.choice` and `Quot.sound`.
+Run `./verify.ps1` here, optionally passing `-YesMetaPath` after building the pinned dependencies as in [CI](../.github/workflows/lean.yml). The script writes `verification.json` for the local checkout. [Audit](Audit.lean) checks 392 named declarations and the types of the object derivations, then visits every imported project declaration. The only permitted axiom dependencies are `propext`, `Classical.choice` and `Quot.sound`.

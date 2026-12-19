@@ -20,16 +20,16 @@ variable {ω κ θ α β γ δ ξ η ζ ι τ σ μ ν a b c d e f g h i j k l m
   A B C D E F G H I J K L N P Q R S T U V W X Y Z' a' b' c' d' e' f' g' h' i' j' k' x' y' z' : M.Domain}
 variable {Z : M.Models ZF}
 
-theoremₛ Chain_d.last_extension (chain : Chain_d D h Q)
+theoremₛ Chain_d.last_recurrent (chain : Chain_d D h Q)
     (ctx : Limit Z D h) (base : Base Z ω κ) (hk : M.mem h κ)
     (width : NarrowLevels_d D h κ) (inc : Inclusions_d D h) (st : Straighten_d D h)
-    (ord : OrderedMarks_d D Q) (stable : StableMarks_d D h Q)
+    (ord : OrderedMarks_d D Q) (stable : RecurrentMarks_d D h Q)
     (mq : M.mem q Q) (last : ∀ p, M.mem p Q → UnderPath_d D p q)
     (pauses : Pauses_d D h q) :
     ∃ P T w, Slides_d D h q P ∧ M.MemberSubset Q P ∧
       Extension Z D h P T w ∧ M.mem w κ := by
   obtain ⟨W,c⟩ := closure_ex Z D h Q
-  have old := c.stable_line ctx chain ord stable
+  have old := c.recurrent_line ctx chain ord stable
   obtain ⟨P,slides⟩ := slides_ex Z D h q
   have line := slides.line old (c.sub chain _ mq) st
   obtain ⟨T,w,b⟩ := line.enumerate
@@ -43,6 +43,16 @@ theoremₛ Chain_d.last_extension (chain : Chain_d D h Q)
   rcases last p mp with rfl|l
   · exact qp
   exact line.closed qp (chain.2.1 _ mp) l
+
+theoremₛ Chain_d.last_extension (chain : Chain_d D h Q)
+    (ctx : Limit Z D h) (base : Base Z ω κ) (hk : M.mem h κ)
+    (width : NarrowLevels_d D h κ) (inc : Inclusions_d D h) (st : Straighten_d D h)
+    (ord : OrderedMarks_d D Q) (stable : StableMarks_d D h Q)
+    (mq : M.mem q Q) (last : ∀ p, M.mem p Q → UnderPath_d D p q)
+    (pauses : Pauses_d D h q) :
+    ∃ P T w, Slides_d D h q P ∧ M.MemberSubset Q P ∧
+      Extension Z D h P T w ∧ M.mem w κ :=
+  chain.last_recurrent ctx base hk width inc st ord (stable.recurrent ctx chain) mq last pauses
 
 theoremₛ Extension.append (ext : Extension Z D h P T w)
     (width : NarrowLevels_d D h κ) (wk : M.mem w κ) (s : M.SuccessorOf l h) :

@@ -45,16 +45,16 @@ theoremₛ Extension.preserve (ext : Extension Z D h P T w)
   have t := ext.straight_append room st s a read
   exact ⟨E,A,a,stage,narrow,t,stage.straight_includes t,en,carries,read⟩
 
-theoremₛ Chain_d.open_extension (chain : Chain_d D h Q)
+theoremₛ Chain_d.open_recurrent (chain : Chain_d D h Q)
     (ctx : Limit Z D h) (base : Base Z ω κ) (hk : M.mem h κ)
     (width : NarrowLevels_d D h κ) (st : Straighten_d D h)
     (ord : OrderedMarks_d D Q) (size : Few_d (pairs Z) κ Q)
-    (jump : StableJumps_d D h Q)
+    (jump : RecurrentJumps_d D h Q)
     (more : ∀ p, M.mem p Q → ∃ q, M.mem q Q ∧ Below_d D p q) :
     ∃ P T w, Closure_d D h Q P ∧ M.MemberSubset Q P ∧ Extension Z D h P T w ∧
       M.mem w κ ∧ StraightRoom D h P := by
   obtain ⟨P,c⟩ := closure_ex Z D h Q
-  have line := c.stable_line ctx chain ord jump.stable
+  have line := c.recurrent_line ctx chain ord jump.marks
   obtain ⟨T,w,b⟩ := line.enumerate
   have wk := b.small_width base hk width size (c.sub chain) fun p mp => ((c p).mp mp).2
   have jumps : CofinalJumps_d D h Q := by
@@ -62,6 +62,16 @@ theoremₛ Chain_d.open_extension (chain : Chain_d D h Q)
     obtain ⟨q,mq,pq⟩ := more p mp
     exact ⟨q,mq,pq,jump.jumps mq⟩
   exact ⟨P,T,w,c,c.sub chain,⟨b,c.jump_room ctx chain jumps⟩,wk,
-    c.straight_room ctx chain ord jump (ctx.straight_includes st) st more⟩
+    c.recurrent_room ctx chain ord jump (ctx.straight_includes st) st more⟩
+
+theoremₛ Chain_d.open_extension (chain : Chain_d D h Q)
+    (ctx : Limit Z D h) (base : Base Z ω κ) (hk : M.mem h κ)
+    (width : NarrowLevels_d D h κ) (st : Straighten_d D h)
+    (ord : OrderedMarks_d D Q) (size : Few_d (pairs Z) κ Q)
+    (jump : StableJumps_d D h Q)
+    (more : ∀ p, M.mem p Q → ∃ q, M.mem q Q ∧ Below_d D p q) :
+    ∃ P T w, Closure_d D h Q P ∧ M.MemberSubset Q P ∧ Extension Z D h P T w ∧
+      M.mem w κ ∧ StraightRoom D h P :=
+  chain.open_recurrent ctx base hk width st ord size (jump.recurrent ctx chain) more
 
 end InfinitaryCombinatorics.Jensen.Morass
