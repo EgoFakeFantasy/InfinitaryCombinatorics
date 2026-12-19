@@ -331,11 +331,19 @@ transition_derives 与 transition_in_L_derives 在 ZF 中分别证明转移图�
 
 沿 `MorassReadingProducts` → `MorassClosedSegment` 阅读复合、截断和经中间前驱的唯一分解。在 `MorassViableRows` 中取满足前驱条件的最大标记集。`MorassMarkClub` 用 YesMetaZFC 的二元闭点定理，`MorassRetainedEnds` 按终端标签归纳，证明每个标签在闭无界多行仍是某张图的终点。`MorassSegmentCoverage`、`MorassFilteredCharts` 和 `MorassSegmentSystem` 给出覆盖、保留以及对象语言结论。这里的初段有最后一点，比较映射尚未延伸为满足后继分裂和极限共同分解的整行映射。
 
+### 有最大标记的中间极限行
+
+`MorassLastMark` 中的 `lastMark` 在 ZFC 和 L 内给出最大标记情形的延拓。
+沿最大路径选择指定点以上无空隙的箭头，`MorassSlideOrder` 将其上方的有界区间拉回同一旧行。
+`MorassSlideLine` 接上稳定标记已有的良序，`MorassSlideRoom` 用正则性控制宽度，
+用共尾多次停顿给旧箭头留出空间。停顿要求路径的值保持不变且旧宽度已经成为新点。
+这里仍需旧图具有包含映射、可直化性和相应标记条件。
+
 ### 验收
 
 本目录运行 `./verify.ps1`，或按[工作流](../.github/workflows/lean.yml)构建固定依赖后，运行 `./verify.ps1 -YesMetaPath <上游目录>`。脚本在本地生成 `verification.json`，请按提交核对实际检查记录。
 
-[Audit.lean](Audit.lean) 检查 344 个公共接口及对象推导的类型，并遍历导入的所有本库声明及其传递公理依赖，只接受 propext、Classical.choice、Quot.sound。
+[Audit.lean](Audit.lean) 检查 355 个公共接口及对象推导的类型，并遍历导入的所有本库声明及其传递公理依赖，只接受 propext、Classical.choice、Quot.sound。
 
 ## English
 
@@ -618,6 +626,16 @@ Start with the failures of earlier candidates in `MorassRejection` and `MorassFi
 
 Read `MorassReadingProducts` and `MorassClosedSegment` for composition, restriction and cancellation through an intermediate predecessor. `MorassViableRows` takes the largest set satisfying the predecessor condition. `MorassMarkClub` uses the binary closure theorem from YesMetaZFC. `MorassRetainedEnds` inducts on terminal labels to show that each remains an endpoint on a club. Continue to `MorassSegmentCoverage`, `MorassFilteredCharts` and `MorassSegmentSystem` for coverage, retention and the object sentence. The comparison maps have a last input. Extending them to full rows with successor forks and limit joins remains separate.
 
+### Intermediate limits with a greatest mark
+
+`MorassLastMark` proves the last-mark extension in ZFC and in L.
+Straight arrows along the greatest path pull bounded intervals above it
+back to a single old row (`MorassSlideOrder`). This extends the existing
+well-order (`MorassSlideLine`). Regularity bounds the width, and cofinal
+pauses give room (`MorassSlideRoom`). At a pause the path stays fixed
+while the old width becomes a new point. The theorem assumes inclusions,
+straightening and the stated mark conditions on the input diagram.
+
 ### Verification
 
-Run `./verify.ps1` here, optionally passing `-YesMetaPath` after building the pinned dependencies as in [CI](../.github/workflows/lean.yml). The script writes `verification.json` for the local checkout. [Audit](Audit.lean) checks 344 named declarations and the types of the object derivations, then visits every imported project declaration. The only permitted axiom dependencies are `propext`, `Classical.choice` and `Quot.sound`.
+Run `./verify.ps1` here, optionally passing `-YesMetaPath` after building the pinned dependencies as in [CI](../.github/workflows/lean.yml). The script writes `verification.json` for the local checkout. [Audit](Audit.lean) checks 355 named declarations and the types of the object derivations, then visits every imported project declaration. The only permitted axiom dependencies are `propext`, `Classical.choice` and `Quot.sound`.
