@@ -32,9 +32,9 @@ theoremₛ Slide_d.clear (s : Slide_d D q r j a)
   obtain ⟨c,_,d⟩ := (s.lower ctx.toStage hr ht tr).pull ctx hq ht hv st qv vt
   exact ⟨c,(d.chain tr ctx.toStage ht hr).shadow⟩
 
-theoremₛ Slides_d.straight_room (slides : Slides_d D h q P)
+theoremₛ Slides_d.recurrent_room (slides : Slides_d D h q P)
     (ctx : Limit Z D h) (chain : Chain_d D h Q) (ord : OrderedMarks_d D Q)
-    (jump : StableJumps_d D h Q) (inc : Inclusions_d D h) (st : Straighten_d D h)
+    (jump : RecurrentJumps_d D h Q) (inc : Inclusions_d D h) (st : Straighten_d D h)
     (sub : M.MemberSubset Q P) (mq : M.mem q Q) (pauses : Pauses_d D h q) :
     StraightRoom D h P := by
   intro p i x mp ix
@@ -49,10 +49,17 @@ theoremₛ Slides_d.straight_room (slides : Slides_d D h q P)
     exact ⟨j,r,u,z,g,(slides _).mpr ⟨hr,j,u,b⟩,b.1,(a.ray b hq hp st zu).shadow,
       ctx.raise_map inc jh kj mg,xz,fun _ _ e => ctx.point kh c (ctx.bounds kh mg e).2,
       sg,b.clear ctx hq hp hr st qp⟩
-  apply chain.straight_below ctx ord jump inc st sub hp ix
+  apply chain.recurrent_below ctx ord jump inc st sub hp ix
   rcases slides.compare ctx hq st (sub _ mq) mp with eq|l|l
   · exact (qp (.inl eq)).elim
   · exact (qp (.inr l)).elim
   exact ⟨q,mq,l⟩
+
+theoremₛ Slides_d.straight_room (slides : Slides_d D h q P)
+    (ctx : Limit Z D h) (chain : Chain_d D h Q) (ord : OrderedMarks_d D Q)
+    (jump : StableJumps_d D h Q) (inc : Inclusions_d D h) (st : Straighten_d D h)
+    (sub : M.MemberSubset Q P) (mq : M.mem q Q) (pauses : Pauses_d D h q) :
+    StraightRoom D h P :=
+  slides.recurrent_room ctx chain ord (jump.recurrent ctx chain) inc st sub mq pauses
 
 end InfinitaryCombinatorics.Jensen.Morass

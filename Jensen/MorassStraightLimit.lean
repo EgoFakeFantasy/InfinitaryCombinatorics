@@ -28,20 +28,20 @@ set_predicate LimitPaths_d / limitPaths_m (D h Q P) in M :=
   ⟪((¬ ∃ q, GreatestMark_d(D,Q,q)) ∧ Closure_d(D,h,Q,P)) ∨
     ∃ q, GreatestMark_d(D,Q,q) ∧ Slides_d(D,h,q,P)⟫
 
-theoremₛ Chain_d.limit_extension (chain : Chain_d D h Q)
+theoremₛ Chain_d.recurrent_extension (chain : Chain_d D h Q)
     (ctx : Limit Z D h) (base : Base Z ω κ) (hk : M.mem h κ)
     (width : NarrowLevels_d D h κ) (st : Straighten_d D h)
     (ord : OrderedMarks_d D Q) (size : Few_d (pairs Z) κ Q)
-    (jump : StableJumps_d D h Q) (pause : ∀ q, GreatestMark_d D Q q → Pauses_d D h q) :
+    (jump : RecurrentJumps_d D h Q) (pause : ∀ q, GreatestMark_d D Q q → Pauses_d D h q) :
     ∃ P T w, LimitPaths_d D h Q P ∧ M.MemberSubset Q P ∧ Extension Z D h P T w ∧
       M.mem w κ ∧ StraightRoom D h P := by
   by_cases last : ∃ q, GreatestMark_d D Q q
   · obtain ⟨q,b⟩ := last
     have inc := ctx.straight_includes st
     obtain ⟨P,T,w,slides,sub,ext,wk⟩ :=
-      chain.last_extension ctx base hk width inc st ord jump.stable b.1 b.2 (pause _ b)
+      chain.last_recurrent ctx base hk width inc st ord jump.marks b.1 b.2 (pause _ b)
     exact ⟨P,T,w,.inr ⟨q,b,slides⟩,sub,ext,wk,
-      slides.straight_room ctx chain ord jump inc st sub b.1 (pause _ b)⟩
+      slides.recurrent_room ctx chain ord jump inc st sub b.1 (pause _ b)⟩
   have more (p) (mp : M.mem p Q) : ∃ q, M.mem q Q ∧ Below_d D p q := by
     apply Classical.byContradiction
     intro n
@@ -51,8 +51,17 @@ theoremₛ Chain_d.limit_extension (chain : Chain_d D h Q)
     · exact .inl eq
     · exact .inr l
     exact (n ⟨q,mq,l⟩).elim
-  obtain ⟨P,T,w,c,s⟩ := chain.open_extension ctx base hk width st ord size jump more
+  obtain ⟨P,T,w,c,s⟩ := chain.open_recurrent ctx base hk width st ord size jump more
   exact ⟨P,T,w,.inl ⟨last,c⟩,s⟩
+
+theoremₛ Chain_d.limit_extension (chain : Chain_d D h Q)
+    (ctx : Limit Z D h) (base : Base Z ω κ) (hk : M.mem h κ)
+    (width : NarrowLevels_d D h κ) (st : Straighten_d D h)
+    (ord : OrderedMarks_d D Q) (size : Few_d (pairs Z) κ Q)
+    (jump : StableJumps_d D h Q) (pause : ∀ q, GreatestMark_d D Q q → Pauses_d D h q) :
+    ∃ P T w, LimitPaths_d D h Q P ∧ M.MemberSubset Q P ∧ Extension Z D h P T w ∧
+      M.mem w κ ∧ StraightRoom D h P :=
+  chain.recurrent_extension ctx base hk width st ord size (jump.recurrent ctx chain) pause
 
 variable (I : kpair_convention_l.Interpretation M) in
 set_predicate StraightLimit_d / straightLimit_m () in M using I :=

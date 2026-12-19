@@ -37,7 +37,29 @@ theoremₛ StableJumps_d.jumps (jump : StableJumps_d D h Q) (mq : M.mem q Q) :
   obtain ⟨j,jh,ij,k,u,B,s,c,a⟩ := jump _ mq i ih
   exact ⟨j,jh,ij,k,u,B,s,c,a.1⟩
 
-theoremₛ Stable_d.clear (s : Stable_d D Q q j a)
+set_predicate RecurrentJumps_d / recurrentJumps_m (D h Q) in M :=
+  ⟪∀ q ∈ Q, ∀ i ∈ h, ∃ j ∈ h, i ∈ j ∧ ∃ k u B,
+    Formula.satisfies_isSuccessor_iff(j,k) ∧ Cell_d(D,k,u,B) ∧ Recurrent_d(D,h,Q,q,j,u)⟫
+
+theoremₛ StableJumps_d.recurrent (jump : StableJumps_d D h Q) (ctx : Limit Z D h)
+    (chain : Chain_d D h Q) : RecurrentJumps_d D h Q := by
+  intro q mq i ih
+  obtain ⟨j,jh,ij,k,u,B,s,c,d⟩ := jump _ mq i ih
+  exact ⟨j,jh,ij,k,u,B,s,c,d.recurrent ctx (chain.2.1 _ mq)⟩
+
+theoremₛ RecurrentJumps_d.marks (jump : RecurrentJumps_d D h Q) :
+    RecurrentMarks_d D h Q := by
+  intro q mq i ih
+  obtain ⟨j,jh,ij,_,u,_,_,_,a⟩ := jump _ mq i ih
+  exact ⟨j,jh,ij,u,a⟩
+
+theoremₛ RecurrentJumps_d.jumps (jump : RecurrentJumps_d D h Q) (mq : M.mem q Q) :
+    Jumps_d D h q := by
+  intro i ih
+  obtain ⟨j,jh,ij,k,u,B,s,c,a⟩ := jump _ mq i ih
+  exact ⟨j,jh,ij,k,u,B,s,c,a.1⟩
+
+theoremₛ Recurrent_d.clear (s : Recurrent_d D h Q q j a)
     (ctx : Limit Z D h) (chain : Chain_d D h Q) (hp : Path_d D h p) (mq : M.mem q Q)
     (min : ∀ t, M.mem t Q → Below_d D p t → UnderPath_d D q t) :
     ClearAbove D h q p j a := by
@@ -55,8 +77,14 @@ theoremₛ Stable_d.clear (s : Stable_d D Q q j a)
   obtain ⟨b,_,v⟩ := s.pull ctx chain hq ht hr d rt fresh
   exact ⟨b,v.shadow⟩
 
-theoremₛ Chain_d.straight_below (chain : Chain_d D h Q)
-    (ctx : Limit Z D h) (ord : OrderedMarks_d D Q) (jump : StableJumps_d D h Q)
+theoremₛ Stable_d.clear (s : Stable_d D Q q j a)
+    (ctx : Limit Z D h) (chain : Chain_d D h Q) (hp : Path_d D h p) (mq : M.mem q Q)
+    (min : ∀ t, M.mem t Q → Below_d D p t → UnderPath_d D q t) :
+    ClearAbove D h q p j a :=
+  (s.recurrent ctx (chain.2.1 _ mq)).clear ctx chain hp mq min
+
+theoremₛ Chain_d.recurrent_below (chain : Chain_d D h Q)
+    (ctx : Limit Z D h) (ord : OrderedMarks_d D Q) (jump : RecurrentJumps_d D h Q)
     (inc : Inclusions_d D h) (st : Straighten_d D h) (sub : M.MemberSubset Q P)
     (hp : Path_d D h p) (ix : Rd_entry_d i x p)
     (ex : ∃ q, M.mem q Q ∧ Below_d D p q) :
@@ -86,16 +114,33 @@ theoremₛ Chain_d.straight_below (chain : Chain_d D h Q)
     fun _ _ e => ctx.point kh c (ctx.bounds kh mg e).2,sg,
     a.clear ctx chain hp mq fun _ e l => m _ ((read _).mpr ⟨e,l⟩)⟩
 
-theoremₛ Closure_d.straight_room (c : Closure_d D h Q P)
+theoremₛ Chain_d.straight_below (chain : Chain_d D h Q)
+    (ctx : Limit Z D h) (ord : OrderedMarks_d D Q) (jump : StableJumps_d D h Q)
+    (inc : Inclusions_d D h) (st : Straighten_d D h) (sub : M.MemberSubset Q P)
+    (hp : Path_d D h p) (ix : Rd_entry_d i x p)
+    (ex : ∃ q, M.mem q Q ∧ Below_d D p q) :
+    ∃ j q a z g, M.mem q P ∧ Rd_entry_d j a q ∧ Shadow_d D p q j z ∧
+      Map_d D i j g ∧ Rd_entry_d x z g ∧ (∀ u v, Rd_entry_d u v g → M.mem v a) ∧
+      Straight_d g z ∧ ClearAbove D h q p j a :=
+  chain.recurrent_below ctx ord (jump.recurrent ctx chain) inc st sub hp ix ex
+
+theoremₛ Closure_d.recurrent_room (c : Closure_d D h Q P)
     (ctx : Limit Z D h) (chain : Chain_d D h Q) (ord : OrderedMarks_d D Q)
-    (jump : StableJumps_d D h Q) (inc : Inclusions_d D h) (st : Straighten_d D h)
+    (jump : RecurrentJumps_d D h Q) (inc : Inclusions_d D h) (st : Straighten_d D h)
     (more : ∀ p, M.mem p Q → ∃ q, M.mem q Q ∧ Below_d D p q) :
     StraightRoom D h P := by
   intro p i x mp ix
   obtain ⟨hp,t,mt,b⟩ := (c _).mp mp
-  apply chain.straight_below ctx ord jump inc st (c.sub chain) hp ix
+  apply chain.recurrent_below ctx ord jump inc st (c.sub chain) hp ix
   rcases b with rfl|l
   · exact more _ mt
   exact ⟨_,mt,l⟩
+
+theoremₛ Closure_d.straight_room (c : Closure_d D h Q P)
+    (ctx : Limit Z D h) (chain : Chain_d D h Q) (ord : OrderedMarks_d D Q)
+    (jump : StableJumps_d D h Q) (inc : Inclusions_d D h) (st : Straighten_d D h)
+    (more : ∀ p, M.mem p Q → ∃ q, M.mem q Q ∧ Below_d D p q) :
+    StraightRoom D h P :=
+  c.recurrent_room ctx chain ord (jump.recurrent ctx chain) inc st more
 
 end InfinitaryCombinatorics.Jensen.Morass

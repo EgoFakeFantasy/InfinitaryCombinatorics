@@ -21,9 +21,9 @@ variable {ω κ θ α β γ δ ξ η ζ ι τ σ μ ν a b c d e f g h i j k l m
   A B C D E F G H I J K L N P Q R S T U V W X Y Z' a' b' c' d' e' f' g' h' i' j' k' x' y' z' : M.Domain}
 variable {Z : M.Models ZF}
 
-theoremₛ Closure_d.stable_line (c : Closure_d D h Q P)
+theoremₛ Closure_d.recurrent_line (c : Closure_d D h Q P)
     (ctx : Limit Z D h) (chain : Chain_d D h Q) (ord : OrderedMarks_d D Q)
-    (stable : StableMarks_d D h Q) : Line Z D h P := by
+    (stable : RecurrentMarks_d D h Q) : Line Z D h P := by
   have paths {p} (mp : M.mem p P) := ((c _).mp mp).1
   obtain ⟨q₀,m₀⟩ := chain.1
   refine ⟨ctx,⟨_,c.sub chain q₀ m₀⟩,paths,?_,fun {_ _} => c.linear chain ctx,?_⟩
@@ -71,5 +71,10 @@ theoremₛ Closure_d.stable_line (c : Closure_d D h Q P)
   · exact .inl e
   · exact .inr l
   exact (strict ⟨t,ta,l⟩).elim
+
+theoremₛ Closure_d.stable_line (c : Closure_d D h Q P)
+    (ctx : Limit Z D h) (chain : Chain_d D h Q) (ord : OrderedMarks_d D Q)
+    (stable : StableMarks_d D h Q) : Line Z D h P :=
+  c.recurrent_line ctx chain ord (stable.recurrent ctx chain)
 
 end InfinitaryCombinatorics.Jensen.Morass
