@@ -339,11 +339,19 @@ transition_derives 与 transition_in_L_derives 在 ZF 中分别证明转移图�
 用共尾多次停顿给旧箭头留出空间。停顿要求路径的值保持不变且旧宽度已经成为新点。
 这里仍需旧图具有包含映射、可直化性和相应标记条件。
 
+### 直化性质在极限行的保持
+
+`MorassStraightLimit` 处理非空标记链。给定稳定跳跃以及最大标记处的停顿，
+`straightLimit_derives` 构造窄极限行并证明直化性质和包含映射都保留。
+在下一个标记之前用稳定性拉回开区间，在最大标记之上用滑动路径的凸性。
+`Stage.straight_includes` 证明直化本身就蕴含包含映射的存在。
+没有标记时，`MorassUnmarkedLimit` 用原来的行并集继续递归。
+
 ### 验收
 
 本目录运行 `./verify.ps1`，或按[工作流](../.github/workflows/lean.yml)构建固定依赖后，运行 `./verify.ps1 -YesMetaPath <上游目录>`。脚本在本地生成 `verification.json`，请按提交核对实际检查记录。
 
-[Audit.lean](Audit.lean) 检查 355 个公共接口及对象推导的类型，并遍历导入的所有本库声明及其传递公理依赖，只接受 propext、Classical.choice、Quot.sound。
+[Audit.lean](Audit.lean) 检查 365 个公共接口及对象推导的类型，并遍历导入的所有本库声明及其传递公理依赖，只接受 propext、Classical.choice、Quot.sound。
 
 ## English
 
@@ -636,6 +644,15 @@ pauses give room (`MorassSlideRoom`). At a pause the path stays fixed
 while the old width becomes a new point. The theorem assumes inclusions,
 straightening and the stated mark conditions on the input diagram.
 
+### Preservation of straightening
+
+For a nonempty marked chain with cofinal stable jumps and pauses at a greatest mark,
+`MorassStraightLimit` proves that a narrow limit row can preserve straightening
+and inclusions. Pull back open intervals using stability below the next mark
+and convexity of slides above the greatest mark. By `Stage.straight_includes`,
+straightening already implies the existence of inclusion maps.
+`MorassUnmarkedLimit` uses the union of the old rows when there are no marks.
+
 ### Verification
 
-Run `./verify.ps1` here, optionally passing `-YesMetaPath` after building the pinned dependencies as in [CI](../.github/workflows/lean.yml). The script writes `verification.json` for the local checkout. [Audit](Audit.lean) checks 355 named declarations and the types of the object derivations, then visits every imported project declaration. The only permitted axiom dependencies are `propext`, `Classical.choice` and `Quot.sound`.
+Run `./verify.ps1` here, optionally passing `-YesMetaPath` after building the pinned dependencies as in [CI](../.github/workflows/lean.yml). The script writes `verification.json` for the local checkout. [Audit](Audit.lean) checks 365 named declarations and the types of the object derivations, then visits every imported project declaration. The only permitted axiom dependencies are `propext`, `Classical.choice` and `Quot.sound`.

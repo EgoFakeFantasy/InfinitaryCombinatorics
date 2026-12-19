@@ -1,3 +1,4 @@
+import MorassUnmarkedLimit
 import MorassLastMark
 import MorassSegmentSystem
 import MorassCoordinateAgreement
@@ -36,6 +37,10 @@ import Lean
 section
 open YesMetaZFC YesMetaZFC.SetTheory YesMetaZFC.SetTheory.InnerModel
 open YesMetaZFC.SetTheory.Definitional.Project InfinitaryCombinatorics.Jensen
+
+example : Derives ZFC Morass.straightLimit := Morass.straightLimit_derives
+
+example : Derives ZF (Thinning.inL Morass.straightLimit) := Morass.straightLimit_in_L_derives
 
 example : Derives ZFC Morass.lastMark := Morass.lastMark_derives
 
@@ -145,6 +150,16 @@ the transitive dependencies of all declarations in this project. -/
 open Lean Elab Command in
 run_elab do
   let roots := #[
+    `InfinitaryCombinatorics.Jensen.Morass.View_d.straight,
+    `InfinitaryCombinatorics.Jensen.Morass.Stable_d.clear,
+    `InfinitaryCombinatorics.Jensen.Morass.Closure_d.straight_room,
+    `InfinitaryCombinatorics.Jensen.Morass.Slides_d.straight_room,
+    `InfinitaryCombinatorics.Jensen.Morass.Stage.straight_includes,
+    `InfinitaryCombinatorics.Jensen.Morass.Extension.preserve,
+    `InfinitaryCombinatorics.Jensen.Morass.Chain_d.limit_extension,
+    `InfinitaryCombinatorics.Jensen.Morass.straightLimit_derives,
+    `InfinitaryCombinatorics.Jensen.Morass.straightLimit_in_L_derives,
+    `InfinitaryCombinatorics.Jensen.Morass.Limit.unmarked,
     `InfinitaryCombinatorics.Jensen.Morass.Stage.straight_unique,
     `InfinitaryCombinatorics.Jensen.Morass.Along_d.comp,
     `InfinitaryCombinatorics.Jensen.Morass.Path_d.slide,
