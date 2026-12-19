@@ -378,11 +378,18 @@ transition_derives 与 transition_in_L_derives 在 ZF 中分别证明转移图�
 `MorassVirtualLimit` 在 ZF 中构造同时承载这些标记的路径，并证明回拉和同步停顿。
 这里的延迟与旧行填充是显式前提。
 
+### 连续极限比较的切点与新行
+
+`MorassVirtualCut` 使用共同路径的秩作为切点。位于全体旧标记之上的路径可以拉回，
+因而这个切点仍有完整的区间控制。`MorassStallCut` 和 `MorassStallPad` 将区间性质
+传给新行。`MorassContinuousRow` 在已有窄图上同时实现全部进入该行的比较。
+这个行扩张定理使用显式的延迟条件和旧行假设。
+
 ### 验收
 
 本目录运行 `./verify.ps1`，或按[工作流](../.github/workflows/lean.yml)构建固定依赖后，运行 `./verify.ps1 -YesMetaPath <上游目录>`。脚本在本地生成 `verification.json`，请按提交核对实际检查记录。
 
-[Audit.lean](Audit.lean) 检查 428 个公共接口及对象推导的类型，并遍历导入的所有本库声明及其传递公理依赖，只接受 propext、Classical.choice、Quot.sound。
+[Audit.lean](Audit.lean) 检查 448 个公共接口及对象推导的类型，并遍历导入的所有本库声明及其传递公理依赖，只接受 propext、Classical.choice、Quot.sound。
 
 ## English
 
@@ -726,6 +733,15 @@ anchor. `MorassVirtualLimit` constructs a path carrying the prescribed
 marks simultaneously, with pullbacks and synchronized pauses, in ZF.
 The delays and earlier interval property remain explicit hypotheses.
 
+### A cut and a new row for a continuous limit comparison
+
+`MorassVirtualCut` uses the rank of the common path as a cut. Pullback
+above the older marks supplies gap control up to that cut.
+`MorassStallCut` and `MorassStallPad` pass interval filling to the next
+row. `MorassContinuousRow` realizes all incoming comparisons at once on
+an extension of the earlier narrow diagram. This row theorem uses the
+explicit delay and earlier-row hypotheses.
+
 ### Verification
 
-Run `./verify.ps1` here, optionally passing `-YesMetaPath` after building the pinned dependencies as in [CI](../.github/workflows/lean.yml). The script writes `verification.json` for the local checkout. [Audit](Audit.lean) checks 428 named declarations and the types of the object derivations, then visits every imported project declaration. The only permitted axiom dependencies are `propext`, `Classical.choice` and `Quot.sound`.
+Run `./verify.ps1` here, optionally passing `-YesMetaPath` after building the pinned dependencies as in [CI](../.github/workflows/lean.yml). The script writes `verification.json` for the local checkout. [Audit](Audit.lean) checks 448 named declarations and the types of the object derivations, then visits every imported project declaration. The only permitted axiom dependencies are `propext`, `Classical.choice` and `Quot.sound`.

@@ -1,3 +1,4 @@
+import MorassContinuousRow
 import MorassVirtualLimit
 import MorassSplitRow
 import MorassCofinalRow
@@ -41,6 +42,10 @@ import Lean
 section
 open YesMetaZFC YesMetaZFC.SetTheory YesMetaZFC.SetTheory.InnerModel
 open YesMetaZFC.SetTheory.Definitional.Project InfinitaryCombinatorics.Jensen
+
+example : Derives ZFC Morass.continuousRow := Morass.continuousRow_derives
+
+example : Derives ZF (Thinning.inL Morass.continuousRow) := Morass.continuousRow_in_L_derives
 
 example : Derives ZF Morass.virtualLimit := Morass.virtualLimit_derives
 
@@ -170,6 +175,26 @@ the transitive dependencies of all declarations in this project. -/
 open Lean Elab Command in
 run_elab do
   let roots := #[
+    `InfinitaryCombinatorics.Jensen.Morass.Recurrent_d.mono,
+    `InfinitaryCombinatorics.Jensen.Morass.Fan.virtual_chain,
+    `InfinitaryCombinatorics.Jensen.Morass.Fan.virtual_clear,
+    `InfinitaryCombinatorics.Jensen.Morass.Fan.virtual_room,
+    `InfinitaryCombinatorics.Jensen.Morass.Fan.virtual_gaps,
+    `InfinitaryCombinatorics.Jensen.Morass.Fan.virtual_cut,
+    `InfinitaryCombinatorics.Jensen.Morass.Fan.virtual_extension,
+    `InfinitaryCombinatorics.Jensen.Morass.Copies.prepared,
+    `InfinitaryCombinatorics.Jensen.Morass.Copies.stall,
+    `InfinitaryCombinatorics.Jensen.Morass.Append_d.hit,
+    `InfinitaryCombinatorics.Jensen.Morass.ThreadRanks.stall,
+    `InfinitaryCombinatorics.Jensen.Morass.Filled_d.share,
+    `InfinitaryCombinatorics.Jensen.Morass.StallsAt_d.all,
+    `InfinitaryCombinatorics.Jensen.Morass.Fan.virtual_stall,
+    `InfinitaryCombinatorics.Jensen.Morass.Padded.retain_stall,
+    `InfinitaryCombinatorics.Jensen.Morass.Padded.place_stall,
+    `InfinitaryCombinatorics.Jensen.Morass.Fan.choose,
+    `InfinitaryCombinatorics.Jensen.Morass.Fan.place,
+    `InfinitaryCombinatorics.Jensen.Morass.continuousRow_derives,
+    `InfinitaryCombinatorics.Jensen.Morass.continuousRow_in_L_derives,
     `InfinitaryCombinatorics.Jensen.Morass.Filled_d.value,
     `InfinitaryCombinatorics.Jensen.Morass.Filled_d.concat,
     `InfinitaryCombinatorics.Jensen.Morass.Straight_d.factor,
