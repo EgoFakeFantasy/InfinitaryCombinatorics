@@ -456,11 +456,25 @@ transition_derives 与 transition_in_L_derives 在 ZF 中分别证明转移图�
 
 此处处理的是序数迹。应用到比较表还须保证选取的标记及其重编号与迹相容。
 
+### 端点的局部见证
+
+[遗传大小定理](MorassHereditaryLayer.lean)证明 L 中任意不可数正则 θ
+处的微层恰好是 Hθ。取 θ = κ⁺，[闭包点](MorassSmallClub.lean)给出
+介于 κ 与 θ 之间由极限序数组成的闭无界集。对其中每个 α，任意小于 α
+的序数都有到 κ 的单射，且图属于第 α 层。称这样的层为小层。
+
+[可见传递集上的初等性](MorassLocalElementarity.lean)复用 YesMetaZFC
+的 Tarski 判据和带参数可定义性，在坍缩两侧双向传递
+[小层判据](MorassSmallLayer.lean)。对反射包，投影端点是小层的极限
+当且仅当原迹中小层共尾出现。在不连续情形，迹的上确界同样是小层的极限。
+[局部端点定理](MorassLocalEndpoints.lean)由此构造严格迹相同的伴随端点，
+无须预设整张单射表。比较映射仍需选取相容标记并验证中间层的访问条件。
+
 ### 验收
 
 本目录运行 `./verify.ps1`，或按[工作流](../.github/workflows/lean.yml)构建固定依赖后，运行 `./verify.ps1 -YesMetaPath <上游目录>`。脚本在本地生成 `verification.json`，请按提交核对实际检查记录。
 
-[Audit.lean](Audit.lean) 检查 571 个公共接口及对象推导的类型，并遍历导入的所有本库声明及其传递公理依赖，只接受 propext、Classical.choice、Quot.sound。
+[Audit.lean](Audit.lean) 检查 613 个公共接口及对象推导的类型，并遍历导入的所有本库声明及其传递公理依赖，只接受 propext、Classical.choice、Quot.sound。
 
 ## English
 
@@ -909,6 +923,25 @@ location generated over κ.
 Applying this to comparison tables still requires compatibility of
 the marks and their numbering with the traces.
 
+### Local witnesses for endpoints
+
+The [hereditary layer theorem](MorassHereditaryLayer.lean) identifies
+the micro layer at any uncountable regular θ in L with Hθ.
+[Closure points](MorassSmallClub.lean) give club many limit α above κ
+and below θ = κ⁺ at which every ordinal below α injects into κ by a
+graph in the α layer. Call these small layers.
+
+[Elementarity on visible transitive sets](MorassLocalElementarity.lean)
+uses YesMetaZFC's Tarski criterion and definability with parameters.
+It transfers the [small layer test](MorassSmallLayer.lean) through
+collapse in both directions. At a reflecting hull, the projected
+endpoint is a limit of small layers precisely when small layers occur
+cofinally in the original trace. In the discontinuous case this also
+holds at its supremum, and [local endpoints](MorassLocalEndpoints.lean)
+supply a companion with the same strict trace without a table of
+injections. The remaining comparison problem is to choose coherent
+marks and verify the intermediate visits.
+
 ### Verification
 
-Run `./verify.ps1` here, optionally passing `-YesMetaPath` after building the pinned dependencies as in [CI](../.github/workflows/lean.yml). The script writes `verification.json` for the local checkout. [Audit](Audit.lean) checks 571 named declarations and the types of the object derivations, then visits every imported project declaration. The only permitted axiom dependencies are `propext`, `Classical.choice` and `Quot.sound`.
+Run `./verify.ps1` here, optionally passing `-YesMetaPath` after building the pinned dependencies as in [CI](../.github/workflows/lean.yml). The script writes `verification.json` for the local checkout. [Audit](Audit.lean) checks 613 named declarations and the types of the object derivations, then visits every imported project declaration. The only permitted axiom dependencies are `propext`, `Classical.choice` and `Quot.sound`.

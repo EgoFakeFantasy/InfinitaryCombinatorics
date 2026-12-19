@@ -1,3 +1,4 @@
+import MorassLocalEndpoints
 import MorassEndpointDichotomy
 import MorassGeneratedLocations
 import MorassLocationClub
@@ -48,6 +49,21 @@ import Lean
 section
 open YesMetaZFC YesMetaZFC.SetTheory YesMetaZFC.SetTheory.InnerModel
 open YesMetaZFC.SetTheory.Definitional.Project InfinitaryCombinatorics.Jensen
+
+example : Derives ZFL Morass.hereditaryLaw := Morass.hereditaryLaw_derives
+
+example : Derives ZF (Thinning.inL Morass.hereditaryLaw) :=
+  Morass.hereditaryLaw_in_L_derives
+
+example : Derives ZFL Morass.smallLimitSupply := Morass.smallLimitSupply_derives
+
+example : Derives ZF (Thinning.inL Morass.smallLimitSupply) :=
+  Morass.smallLimitSupply_in_L_derives
+
+example : Derives ZF Morass.localEndpoints := Morass.localEndpoints_derives
+
+example : Derives ZF (Thinning.inL Morass.localEndpoints) :=
+  Morass.localEndpoints_in_L_derives
 
 example : Derives ZF Morass.endpointDichotomy := Morass.endpointDichotomy_derives
 
@@ -207,6 +223,48 @@ the transitive dependencies of all declarations in this project. -/
 open Lean Elab Command in
 run_elab do
   let roots := #[
+    `InfinitaryCombinatorics.Jensen.Morass.VisibleLayer.access,
+    `InfinitaryCombinatorics.Jensen.Morass.VisibleLayer.eval,
+    `InfinitaryCombinatorics.Jensen.Morass.VisibleLayer.kpair,
+    `InfinitaryCombinatorics.Jensen.Morass.VisibleLayer.rud,
+    `InfinitaryCombinatorics.Jensen.Morass.VisibleLayer.witness,
+    `InfinitaryCombinatorics.Jensen.Morass.VisibleLayer.choose,
+    `InfinitaryCombinatorics.Jensen.Morass.VisibleLayer.elementary,
+    `InfinitaryCombinatorics.Jensen.Morass.index_carrier,
+    `InfinitaryCombinatorics.Jensen.Morass.carrier_index,
+    `InfinitaryCombinatorics.Jensen.Morass.visible_layer,
+    `InfinitaryCombinatorics.Jensen.Morass.indexed_layer_image,
+    `InfinitaryCombinatorics.Jensen.Morass.VisibleLayer.injection,
+    `InfinitaryCombinatorics.Jensen.Morass.VisibleLayer.downward,
+    `InfinitaryCombinatorics.Jensen.Morass.layerTest_closed,
+    `InfinitaryCombinatorics.Jensen.Morass.layerTest_iff,
+    `InfinitaryCombinatorics.Jensen.Morass.VisibleLayer.small_iff,
+    `InfinitaryCombinatorics.Jensen.Morass.SmallLayer_d.fill,
+    `InfinitaryCombinatorics.Jensen.Morass.SmallTrace_d.project,
+    `InfinitaryCombinatorics.Jensen.Morass.SmallTrace_d.fill,
+    `InfinitaryCombinatorics.Jensen.Morass.Expanded.initial,
+    `InfinitaryCombinatorics.Jensen.Morass.Expanded.companion_of_initial,
+    `InfinitaryCombinatorics.Jensen.Morass.Expanded.local_companion,
+    `InfinitaryCombinatorics.Jensen.Morass.generated_by_ordinals,
+    `InfinitaryCombinatorics.Jensen.Morass.small_carrier,
+    `InfinitaryCombinatorics.Jensen.Morass.small_transitive_in_layer,
+    `InfinitaryCombinatorics.Jensen.Morass.hereditary_layer,
+    `InfinitaryCombinatorics.Jensen.Morass.HereditaryLayer_d.adjoin,
+    `InfinitaryCombinatorics.Jensen.Morass.HereditaryLayer_d.subsets,
+    `InfinitaryCombinatorics.Jensen.Morass.HereditaryLayer_d.relation,
+    `InfinitaryCombinatorics.Jensen.Morass.hereditaryLaw_derives,
+    `InfinitaryCombinatorics.Jensen.Morass.hereditaryLaw_in_L_derives,
+    `InfinitaryCombinatorics.Jensen.Morass.Base.closure_points,
+    `InfinitaryCombinatorics.Jensen.Morass.small_layer_club,
+    `InfinitaryCombinatorics.Jensen.Morass.small_limit_club,
+    `InfinitaryCombinatorics.Jensen.Morass.visible_predecessor,
+    `InfinitaryCombinatorics.Jensen.Morass.limit_preimage,
+    `InfinitaryCombinatorics.Jensen.Morass.SmallLimit_d.pull,
+    `InfinitaryCombinatorics.Jensen.Morass.SmallTrace_d.supremum,
+    `InfinitaryCombinatorics.Jensen.Morass.smallLimitSupply_derives,
+    `InfinitaryCombinatorics.Jensen.Morass.smallLimitSupply_in_L_derives,
+    `InfinitaryCombinatorics.Jensen.Morass.localEndpoints_derives,
+    `InfinitaryCombinatorics.Jensen.Morass.localEndpoints_in_L_derives,
     `InfinitaryCombinatorics.Jensen.Morass.cut_mono,
     `InfinitaryCombinatorics.Jensen.Morass.cut_capture,
     `InfinitaryCombinatorics.Jensen.Morass.ReflectedBounds_d.above,
