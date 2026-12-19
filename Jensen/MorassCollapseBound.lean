@@ -47,6 +47,27 @@ end
 
 def collapseBound : Sentence := ⟨collapseBound_m,collapseBound_m_freeClosed⟩
 
+theoremₛ image_bound (H : M.Models ZFL) (base : Base (lZF H) ω κ)
+    (r : Layer_d (pairs (lZF H)) ω δ T R) (g : Failures_d κ μ T G)
+    (node : Node_d (pairs (lZF H)) ω U U L B W E) :
+    ImageBound_d (pairs (lZF H)) κ U B E T G μ := by
+  intro i ik mi size
+  obtain ⟨D,d,trD,bound⟩ := bound_images H base ik mi size
+  obtain ⟨b,bk,cap⟩ := base.bounded d
+  refine ⟨D,d,b,bk,?_⟩
+  intro p X V j gx tx h iso tr fix ki
+  obtain ⟨⟨_,c⟩,a,floor⟩ := full_chart base.hw node h iso tr
+  obtain ⟨S,t⟩ := c.map tx
+  obtain ⟨η,N,img⟩ := layer_image c floor r t
+  have exclude := g.protect c a gx t ki
+    (show FixedBy_d j μ from fun x m => fix _ (mi x m))
+  have sd := bound η S N img exclude
+  refine ⟨⟨S,sd,t⟩,?_⟩
+  intro θ u F sub uk arrow inv x xu
+  obtain ⟨y,m⟩ := arrow.get xu
+  have xs := (c.mem (inv x y m) t).mp (sub _ (arrow.fn.bound_l m).2)
+  exact cap x (base.ord.transitive _ uk _ xu) (trD _ sd _ xs)
+
 theoremₛ collapseBound_models (H : M.Models ZFL) : M.SatisfiesSentence collapseBound := by
   let Z := lZF H
   rw [Structure.satisfiesSentence_iff]
@@ -68,22 +89,7 @@ theoremₛ collapseBound_models (H : M.Models ZFL) : M.SatisfiesSentence collaps
   · intro p fp pu kp
     obtain ⟨C,c,_,a⟩ := step p fp pu kp
     exact ⟨C,c,a⟩
-  intro i ik mi size
-  obtain ⟨D,d,trD,bound⟩ := bound_images H base ik mi size
-  obtain ⟨b,bk,cap⟩ := base.bounded d
-  refine ⟨D,d,b,bk,?_⟩
-  intro p X V j gx tx h iso tr fix ki
-  obtain ⟨⟨_,c⟩,a,floor⟩ := full_chart hw node h iso tr
-  obtain ⟨S,t⟩ := c.map tx
-  obtain ⟨η,N,img⟩ := layer_image c floor r t
-  have exclude := g.protect c a gx t ki
-    (show FixedBy_d j μ from fun x m => fix _ (mi x m))
-  have sd := bound η S N img exclude
-  refine ⟨⟨S,sd,t⟩,?_⟩
-  intro θ u F sub uk arrow inv x xu
-  obtain ⟨y,m⟩ := arrow.get xu
-  have xs := (c.mem (inv x y m) t).mp (sub _ (arrow.fn.bound_l m).2)
-  exact cap x (base.ord.transitive _ uk _ xu) (trD _ sd _ xs)
+  exact image_bound H base r g node
 
 theoremₛ collapseBound_derives : Derives ZFL collapseBound :=
   of_models (.zf .extensionality) fun _ => collapseBound_models

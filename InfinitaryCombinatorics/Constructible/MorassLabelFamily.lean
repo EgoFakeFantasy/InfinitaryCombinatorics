@@ -1,4 +1,5 @@
 import InfinitaryCombinatorics.Constructible.MorassEmbeddings
+import MorassBoundedCharts
 
 /-! # Native ordinal charts in L
 
@@ -39,6 +40,42 @@ theorem LabelFamily.read (r : LabelFamily α θ R)
   obtain ⟨δ,l,rfl⟩ := (inner.members α _).mp b
   obtain ⟨f,p⟩ := Ordinals.represents_iff.mpr a
   exact ⟨δ,l,f,p,injection_eq p.1 f.toEmbedding p.2⟩
+
+/-- Each row has one ordinal bound, independent of the graph and endpoint. -/
+def BoundedDomains (α θ : Ordinal.{u}) (R : L.{u}.Domain) : Prop :=
+  ∀ i : α.ToType, ∃ d < α, ∀ F, Rd_entry_d (inner.point i) F R →
+    ∀ {δ : Ordinal.{u}} (f : δ.ToType ↪o θ.ToType), inner.Represents F f → δ ≤ d
+
+theorem LabelFamily.bounded_iff (r : LabelFamily α θ R) :
+    BoundedDomains α θ R ↔
+      ∀ i, L.mem i (inner.val α) → ∃ d, L.mem d (inner.val α) ∧
+        ∀ F, Rd_entry_d i F R → ∀ x y, Rd_entry_d x y F → L.mem x d := by
+  constructor
+  · intro rows i m
+    obtain ⟨i,rfl⟩ := inner.points m
+    obtain ⟨d,l,cap⟩ := rows i
+    refine ⟨_,inner.into l,?_⟩
+    intro F e x y p
+    obtain ⟨δ,_,f,a,_⟩ := r.read e
+    exact inner.le.mpr (cap F e f a) x (a.1.bound_l p).1
+  intro rows i
+  obtain ⟨d,m,cap⟩ := rows _ (inner.point_mem i)
+  obtain ⟨d,l,rfl⟩ := (inner.members α _).mp m
+  refine ⟨d,l,?_⟩
+  intro F e δ f a
+  apply inner.le.mp
+  intro x m
+  obtain ⟨_,_,p⟩ := a.1.2.1 x m
+  exact cap F e x _ p
+
+theorem bounded_label_family (h : RegularInL α) (t : SuccessorInL α θ) :
+    ∃ R, LabelFamily α θ R ∧ BoundedDomains α θ R := by
+  let f := fun _ : FreeVarId => inner.val α
+  let ρ : Env L 0 := ⟨Fin.elim0,f⟩
+  have rows := (boundedCharts_sat_l (pairs innerZF) innerZF.1 ρ).mp
+    ((Structure.satisfiesSentence_iff _ _).mp (boundedCharts_models zfl) f)
+  obtain ⟨R,r,b⟩ := rows _ _ _ inner.omega (inner.into h.1) h.2 ((successor_iff _ _).mpr t)
+  exact ⟨R,r,(LabelFamily.bounded_iff r).mpr b⟩
 
 theorem LabelFamily.at_endpoint (r : LabelFamily α θ R) (β : θ.ToType) :
     ∃ C : Set α.ToType, (∀ i, ∃ j ∈ C, i < j) ∧ PcfProject.StrictLimitPoints C ⊆ C ∧

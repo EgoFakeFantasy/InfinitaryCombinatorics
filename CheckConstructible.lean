@@ -34,6 +34,10 @@ example {α θ : Ordinal.{u}} (h : RegularInL α) (t : SuccessorInL α θ)
   obtain ⟨δ,d,f,g,F,m,p,e⟩ := read j jc
   exact ⟨δ,d,f,cap j l F m f p g,g,e ▸ F.property⟩
 
+example {α θ : Ordinal.{u}} (h : RegularInL α) (t : SuccessorInL α θ) :
+    ∃ R, LabelFamily α θ R ∧ BoundedDomains α θ R :=
+  bounded_label_family h t
+
 example : V.{u}.SatisfiesSentence (Jensen.Thinning.inL Jensen.Morass.statement) ↔
     ∀ α θ : Ordinal.{u}, RegularInL α → SuccessorInL α θ →
       Constructible.NativeMorass inner α θ :=
@@ -137,3 +141,5 @@ example : ∃ θ : Ordinal.{u}, (0 : Cardinal.{u}).ord < θ ∧
 #print axioms LabelFamily.at_endpoint
 #print axioms LabelFamily.captures
 #print axioms native_of_pair_maps
+#print axioms LabelFamily.bounded_iff
+#print axioms bounded_label_family
