@@ -1,4 +1,4 @@
-import InfinitaryCombinatorics.Principles.Trees
+import InfinitaryCombinatorics.Trees.Core
 import InfinitaryCombinatorics.Principles.Diamond
 import Mathlib.Order.Zorn
 

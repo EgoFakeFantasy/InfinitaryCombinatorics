@@ -11,21 +11,29 @@ defaultTargets = ["InfinitaryCombinatorics", "Formalizations"]
 
 [[lean_lib]]
 name = "InfinitaryCombinatorics"
-globs = ["InfinitaryCombinatorics", "InfinitaryCombinatorics.Forcing.Boolean", "InfinitaryCombinatorics.Constructible"]
+globs = ["InfinitaryCombinatorics", "InfinitaryCombinatorics.Compatibility", "InfinitaryCombinatorics.PCF", "InfinitaryCombinatorics.Forcing.Boolean", "InfinitaryCombinatorics.Constructible"]
 
 [[lean_lib]]
 name = "R0"
-srcDir = "Papers/Formalizations/R0/Snapshot"
+srcDir = "Papers/Compatibility"
 
 [[lean_lib]]
 name = "PaperResults"
 srcDir = "Papers"
-roots = ["Formalizations.R0", "Formalizations.FIMAD"]
+roots = ["Formalizations.R0", "Formalizations.FIMAD", "Formalizations.Sh805"]
 
 [[lean_lib]]
 name = "Formalizations"
 roots = []
 globs = ["Formalizations", "Formalizations.A1.+", "Formalizations.A2.+", "Formalizations.Classics.+", "Formalizations.Roitman.+"]
+
+# This source root retains the exact old dotted research modules. Lake resolves
+# overlapping library roots last-first, so this follows the broad native lib.
+[[lean_lib]]
+name = "Sh805Research"
+srcDir = "Papers/Research/Sh805/src"
+roots = []
+globs = ["InfinitaryCombinatorics.PCF.Sh805.+"]
 
 [[require]]
 name = "mathlib"

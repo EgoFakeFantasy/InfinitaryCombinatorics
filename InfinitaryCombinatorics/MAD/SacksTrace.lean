@@ -1,6 +1,6 @@
 import InfinitaryCombinatorics.MAD.SacksTight
 import InfinitaryCombinatorics.Filters.Reductions
-import InfinitaryCombinatorics.SmallUnions
+import InfinitaryCombinatorics.Foundations.SmallUnions
 import Mathlib.MeasureTheory.Constructions.Polish.Basic
 
 /-! Brendle–Yatabe (2005), Theorem 2.4.5: the trace for Sacks forcing.

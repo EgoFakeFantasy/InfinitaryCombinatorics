@@ -58,16 +58,17 @@ For example, Miller and Laver both have non(𝒩) = ℵ₁. Of these two rows on
 
 ## Topics
 
-| Topic | Guide and results |
+| Subject | Lean entry and proof guide |
 |---|---|
-| [PCF](docs/PCF.md) | Progressive products, maximum and pointwise cofinalities, closed and transitive generators, pseudopowers, local PCF for arbitrary ideals, cov–pp for uncountable regular σ and revised GCH |
-| [MAD families](docs/MAD.md) | Completely separable families under 𝔰 ≤ 𝔞, tight families under 𝔟 = 𝔠, van Douwen families, the MAD spectrum and Ψ spaces |
-| [Cardinal characteristics](docs/Invariants.md) | Relational systems, Tukey reductions, towers, distributivity, groupwise density, localization, eventual difference and cofinality bounds |
-| [Filters and ideals](docs/Filters.md) | Katětov–Blass and Rudin–Blass reductions, ultrafilters, Fubini products, submeasures, summable ideals and density zero |
-| [Partition calculus](docs/Partition.md) | Ramsey and Erdős–Rado in finite arity, Erdős–Dushnik–Miller, Specker, polarized arrows, free sets and strong colorings |
-| [Stationary sets and trees](docs/Principles.md) | Club guessing, reflection, diamond variants, Suslin and Kurepa trees, [simplified morasses](InfinitaryCombinatorics/Principles/SimplifiedMorass.lean) and [minimal walks](InfinitaryCombinatorics/Principles/MinimalWalk.lean) with upper and lower traces |
-| [Square and scales](docs/SquareCichon.md) | □κ implies □*κ, which yields a special κ⁺-Aronszajn tree and approachability. Applications include ladder systems for MAD families, good points of scales and stationary bad points from two-cardinal reflection. |
-| [Topology by Example](docs/TopologyByExample.md) | Bridges for MAD families, stationary systems and binary trees |
+| PCF | [Native core](InfinitaryCombinatorics/PCF/Core.lean) · [Spectra, generators, scales and pseudopowers](docs/PCF.md) · [Opt-in Sh:805 research](Papers/Research/Sh805/README.md) |
+| MAD | [Subject entry](InfinitaryCombinatorics/MAD.lean) · [Constructions and preservation](docs/MAD.md) · [Finite intersections](InfinitaryCombinatorics/MAD/FinIntersection.lean) |
+| Cardinal invariants | [Subject entry](InfinitaryCombinatorics/Invariants.lean) · [Comparisons and 𝔭 = 𝔱](docs/Invariants.md) · [Native Cichoń diagram](InfinitaryCombinatorics/Invariants/Cichon.lean) · [Object-language maximum](Forcing/CountableSupport/CichonMaximum.lean) |
+| Filters and ideals | [Subject entry](InfinitaryCombinatorics/Filters.lean) · [Ultrafilters, reductions, sums, products and submeasures](docs/Filters.md) |
+| Partition calculus | [Subject entry](InfinitaryCombinatorics/Partitions.lean) · [Arrow notation, Ramsey and Erdős–Rado](docs/Partition.md) |
+| Combinatorial principles | [Subject entry](InfinitaryCombinatorics/Principles.lean) · [Stationarity, coherence and guessing](docs/Principles.md) · [Object-language constructible universe](Jensen/README.md) |
+| Trees | [Subject entry](InfinitaryCombinatorics/Trees.lean) · [Level trees and Aronszajn, Kurepa and Suslin trees](docs/Trees.md) · [Object-language Suslin independence](Principles/Suslin/README.md) |
+
+See [architecture and compatibility](docs/ARCHITECTURE.md) for dependency boundaries and historical imports. Forcing and Boolean semantics are shared tools; their object-language results are not identified with native theorems.
 
 ## Formalizations
 
@@ -96,6 +97,8 @@ Run `lake update` there and use the same import. To check this repository locall
 
 ```text
 lake build
+lake env lean CheckArchitecture.lean
+lake env lean CheckCompatibility.lean
 lake env lean Examples.lean
 lake env lean CheckBoolean.lean
 lake env lean CheckConstructible.lean
@@ -103,24 +106,7 @@ lake env lean CheckFormalizations.lean
 lake env lean Audit.lean
 ```
 
-On Windows, `./verify.ps1` checks the build, examples, main statements, axioms, proof gaps and module coverage. Reports in `verification/` include source hashes. `./package.ps1` packages verified sources with unchanged hashes, rejects unaudited modules and checks every archive entry.
-
-## Modules under `InfinitaryCombinatorics/`
-
-| Module | Results |
-|---|---|
-| AlmostContainment | Transitivity, intersections, preservation of infinitude and equivalence to eventual containment |
-| Ideal | AD families, generated ideals, MAD and nowhere MAD, ideal closure, equivalent maximality criteria and properness for infinite AD families |
-| FinIntersection | FI under subfamilies, upward persistence of failure and an obstruction by disjoint infinite traces |
-| Transport | Bijection invariance of FI and infinite AD families across base sets |
-| CountableSplitting, Characteristics | Unsplit diagonal sets, ℵ₁ ≤ s ≤ c and FI for countable families |
-| PairColoring | Symmetric pair colorings, monochromatic cliques, color graphs, pullbacks and equivalence of vertex extension and covering |
-| Delta | First differences on well-ordered coordinates, uniqueness, symmetry, triangle inequality and binary branching constraints |
-| DisjointType | Interleaving of equal-length increasing sets, complements, minimum depth and realization by order embeddings |
-| OrdinalFramework | ω-ladders, common tail bounds for finite sets, C-sequences, type guessing, clubs, stationary sets and HM/regressive noncolorability |
-| Directed | Simple directed cycles, short-cycle exclusion, acyclicity, dichromatic colorings, induced restrictions and color fibers |
-| StrongColoring | Disjoint blocks of arbitrary order type, separated rectangles, Pr₁ witnesses, surjective recoloring and monotonicity in block bounds |
-| Separability | Positive families of finite sets, SS, almost strong separability, elementary implications and preservation of FI failure under MAD extension |
+With PowerShell 7 and Python 3.9+, `./verify.ps1` checks the library, consumers, statements, axioms, module coverage, documentation links and an independent R0 replay. Reports in `verification/` record source hashes. Run it and `./Jensen/verify.ps1`, or use the CI reports for the same commit, before running `./package.ps1`. Packaging rejects unverified changes and checks every archive entry.
 
 ## Verification
 

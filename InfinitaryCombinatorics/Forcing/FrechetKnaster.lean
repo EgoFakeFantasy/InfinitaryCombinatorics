@@ -1,5 +1,5 @@
 import InfinitaryCombinatorics.Forcing.FrechetLinked
-import InfinitaryCombinatorics.Partition
+import InfinitaryCombinatorics.Partitions.PairPartition
 import InfinitaryCombinatorics.Partitions.DushnikMiller
 
 /-! Fréchet-Knaster forcing. The indexed and subset versions agree at

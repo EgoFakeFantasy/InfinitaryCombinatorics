@@ -1,4 +1,6 @@
 import InfinitaryCombinatorics
+import InfinitaryCombinatorics.Compatibility
+import InfinitaryCombinatorics.PCF
 import InfinitaryCombinatorics.Forcing.Boolean
 import InfinitaryCombinatorics.Constructible
 import Formalizations

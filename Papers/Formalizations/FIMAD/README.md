@@ -70,7 +70,7 @@ Here ap and b are actual least cardinals of the respective witness classes, not 
 - `DowCardinal.lean`, `OmegaSplitting.lean`: actual dp and s_omega, their basic comparisons, and the consequences of the BMZ configuration.
 - `Main.lean`: public entry point and paper-facing cutoff under s < ap alone.
 
-Reused foundations: `InfinitaryCombinatorics.FinIntersection`, `InfinitaryCombinatorics.Characteristics`, and the existing R0 countable-completion and uniform-MAD modules. The [protected R0 snapshot](../R0/Snapshot/) is unchanged.
+Reused foundations: `InfinitaryCombinatorics.MAD.FinIntersection`, `InfinitaryCombinatorics.MAD.FinIntersectionCountable`, `InfinitaryCombinatorics.Invariants.SplittingBounds`, and the existing R0 countable-completion and uniform-MAD modules. The [protected R0 snapshot](../R0/Snapshot/) is unchanged.
 
 ### Reproduction
 

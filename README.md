@@ -58,23 +58,17 @@ Lean 4 与 mathlib 上的无穷组合与组合集合论基础库。可以直接�
 
 ## 分主题查找
 
-| 方向 | 建议从这里读起 | 可以直接使用的结论 |
-|---|---|---|
-| 滤子与理想 | [对偶](InfinitaryCombinatorics/Filters/Duality.lean)、[归约](InfinitaryCombinatorics/Filters/Reductions.lean) | 理想与 mathlib 滤子互逆，正集的超滤子刻画，局部化、Fubini 积、Katětov 和 Rudin–Keisler 归约 |
-| MAD 构造 | [定理与证明导航](docs/MAD.md) | 𝔰 ≤ 𝔞 下的完全可分族、𝔟 = 𝔠 下的 tight 族、van Douwen 族、MAD 谱与 Ψ 空间 |
-| MAD 族 | [扩张](InfinitaryCombinatorics/MAD/Extension.lean)、[可数补全](InfinitaryCombinatorics/MAD/Completion.lean)、[生成理想](InfinitaryCombinatorics/MAD/Ideal.lean)、[模理想](InfinitaryCombinatorics/MAD/Modulo.lean) | 极大扩张、细分、有限修改、正交类、生成理想的 tall 性与 MAD 的等价、弱紧性推出极大性 |
-| 基数不变量 | [经典不变量](InfinitaryCombinatorics/Invariants/Classical.lean)、[伪交](InfinitaryCombinatorics/Invariants/PseudoIntersection.lean)、[理想不变量](InfinitaryCombinatorics/Invariants/Ideal.lean) | ℵ₁ ≤ 𝔭 ≤ 𝔰 ≤ 𝔰ω ≤ 𝔠，𝔟 ≤ 𝔞，𝔟 ≤ 𝔡，ℵ₁ ≤ 𝔯 ≤ 𝔠，add、cov、non、cof 的极小见证和比较 |
-| Cichoń 图 | [图的统一陈述](InfinitaryCombinatorics/Invariants/Cichon.lean)、[证明导航](docs/SquareCichon.md) | Cantor 空间的零测理想和第一纲理想，15 条生成不等式及 add(ℳ)、cof(ℳ) 两条等式 |
-| 平方、反射与尺度 | [平方](InfinitaryCombinatorics/Principles/Square.lean)、[树](InfinitaryCombinatorics/Principles/SpecialTree.lean)、[好坏点](InfinitaryCombinatorics/PCF/Reflection.lean) | □κ ⇒ □*κ ⇒ 特殊 κ⁺-Aronszajn 树，平方下的梯列与 MAD，□*κ ⇒ APκ，AP 给出尺度的 club 好点，双基数反射给出指定共尾数的驻集坏点，[局部 GCH 下的尺度构造](docs/SquareCichon.md#从因子构造尺度) |
-| 驻集与树 | [可达理想、猜测与树结构](docs/Principles.md) | 正规性、[Shelah 的 club 猜测](InfinitaryCombinatorics/Principles/ClubGuessing.lean)、同时反射、◇ 下的非驻理想饱和度、◇⁺ 与 ◇*、特殊化、树积、Suslin 树正规化、弱 Kurepa 树与 [Suslin 假设独立性](Principles/Suslin/README.md) |
-| 滤子与理想 | [归约、运算与超滤子](docs/Filters.md) | Katětov–Blass、Rudin–Blass、最大 Tukey 型、P 点、Q 点、Ramsey 超滤子、Fubini 积、次测度、可和理想和密度零理想 |
-| 基数不变量 | [关系系统与经典比较](docs/Invariants.md) | Tukey 归约、塔数、分配数、群式稠密数、定位、最终不同族、独立数、置换族与正则基数推广 |
-| 基数划分 | [统一记号与证明导航](docs/Partition.md)、[箭头演算](InfinitaryCombinatorics/Partitions/Calculus.lean) | 有限元 Ramsey 与 Erdős–Rado、Erdős–Dushnik–Miller、Sierpiński、Specker、Shelah 的幂集基数和、Δ 系统、自由集、极化与正规超滤子 |
-| 组合原则 | [驻集](InfinitaryCombinatorics/Principles/Stationary.lean)、[相干性](InfinitaryCombinatorics/Principles/Coherence.lean) | 非驻理想、Fodor、[后继基数驻集分拆](InfinitaryCombinatorics/Principles/Splitting.lean)、[◇⁻ 推出 ◇](InfinitaryCombinatorics/Principles/Diamond.lean)、贯穿唯一性 |
-| 序数行走 | [最小行走](InfinitaryCombinatorics/Principles/MinimalWalk.lean)、[下迹](InfinitaryCombinatorics/Principles/LowerTrace.lean)、[树上的编码](InfinitaryCombinatorics/Principles/WalkTraces.lean) | 一般 C 序列上的唯一下降路径、上迹与下迹、特殊树构造中的路径编码 |
-| 树与 morass | [层树](InfinitaryCombinatorics/Principles/Trees.lean)、[简化 morass](InfinitaryCombinatorics/Principles/SimplifiedMorass.lean)、[反链封闭](InfinitaryCombinatorics/Principles/Sealing.lean)、[Martin 公理](InfinitaryCombinatorics/Principles/Martin.lean) | 特殊树、分裂树、morass 转移映射、有限支撑覆盖与 Kurepa 分支、[◇(S) 推出 Suslin 树](InfinitaryCombinatorics/Principles/DiamondSuslin.lean)、逐层可延伸的树在相应 MA 下有分支 |
-| 外部接口 | [Topology by Example](docs/TopologyByExample.md)、[Jensen](Jensen/README.md) | MAD 分片、驻集系统、补零二叉树，以及同一工具链下单独验收的 ZF ⊢ (◇ω₁)ᴸ、ZF+V=L ⊢ ◇ω₁、ZF ⊢ (∀κ 无限基数，□κ ∧ □κ*)ᴸ 和 L 中 κ⁺ 以下的 J 层坍塌截点与 club |
-| PCF | [同层 PCF 使用说明](docs/PCF.md)、[模块入口](InfinitaryCombinatorics/PCF.lean) | 一般 progressive 乘积的谱最大元与逐点共尾数、闭生成元、传递生成元、有限覆盖、奇异基数与伪幂、幂集界下的谱插值、任意理想上的局部 PCF、cov–pp 定理（不可数正则 σ）与修正 GCH |
+| 学科 | Lean 入口和证明导航 |
+|---|---|
+| PCF | [原生核心](InfinitaryCombinatorics/PCF/Core.lean) · [谱、生成元、尺度与伪幂](docs/PCF.md) · [Sh:805 论文研究](Papers/Research/Sh805/README.md)（按需导入） |
+| MAD | [专题入口](InfinitaryCombinatorics/MAD.lean) · [构造与保持](docs/MAD.md) · [有限相交性](InfinitaryCombinatorics/MAD/FinIntersection.lean) |
+| 基数不变量 | [专题入口](InfinitaryCombinatorics/Invariants.lean) · [比较与 𝔭 = 𝔱](docs/Invariants.md) · [原生 Cichoń 图](InfinitaryCombinatorics/Invariants/Cichon.lean) · [对象语言最大分离](Forcing/CountableSupport/CichonMaximum.lean) |
+| 滤子与理想 | [专题入口](InfinitaryCombinatorics/Filters.lean) · [超滤子、归约、和积及次测度](docs/Filters.md) |
+| 基数划分 | [专题入口](InfinitaryCombinatorics/Partitions.lean) · [箭头记号、Ramsey 与 Erdős–Rado](docs/Partition.md) |
+| 组合原则 | [专题入口](InfinitaryCombinatorics/Principles.lean) · [驻集、相干性与猜测](docs/Principles.md) · [构造宇宙中的对象语言结果](Jensen/README.md) |
+| 树 | [专题入口](InfinitaryCombinatorics/Trees.lean) · [层树、Aronszajn、Kurepa 和 Suslin](docs/Trees.md) · [对象语言 Suslin 独立性](Principles/Suslin/README.md) |
+
+[架构与兼容](docs/ARCHITECTURE.md)说明公共入口、旧导入、辅助平台与论文的依赖方向。力迫与布尔值语义作为跨学科工具单独查阅，不会把对象语言证明混同为原生定理。
 
 ## 问题形式化项目
 
@@ -109,6 +103,8 @@ path = "../infinitary-combinatorics"
 
 ```text
 lake build
+lake env lean CheckArchitecture.lean
+lake env lean CheckCompatibility.lean
 lake env lean Examples.lean
 lake env lean CheckBoolean.lean
 lake env lean CheckConstructible.lean
@@ -116,27 +112,9 @@ lake env lean CheckFormalizations.lean
 lake env lean Audit.lean
 ```
 
-运行 `./package.ps1` 可将通过验收且哈希未变化的版本打成源码包；脚本拒绝未审计的新模块，并逐文件核对压缩包内容。
+打包前运行 `./verify.ps1` 和 `./Jensen/verify.ps1`，或使用同一提交的 CI 验收报告。然后运行 `./package.ps1`；脚本要求源码哈希未变，拒绝未审计的新模块，并逐文件核对压缩包。
 
-Windows 的 `./verify.ps1` 会完成构建、使用示例、主定理陈述检查、公理审计、缺口扫描和模块覆盖检查，并在 `verification/` 保存带源文件哈希的报告。新环境保留仓库的依赖锁，先运行 `lake exe cache get`。
-
-## 其他基础模块
-
-| 模块（均在 InfinitaryCombinatorics/） | 可复用内容 |
-|---|---|
-| AlmostContainment | 模有限包含的传递、交封闭、无限性传递；与最终包含等价 |
-| Ideal | 一般 AD 族、生成理想、MAD、nowhere MAD；理想封闭性、MAD 极大性等价、无限 AD 理想适当性 |
-| FinIntersection | FI 的子族封闭、非 FI 的向上保持、两个不交无限迹的阻碍准则 |
-| Transport | FI 与无限 AD 的双射不变性；跨底集编码复用 |
-| CountableSplitting、Characteristics | 可数族的不分裂对角集；ℵ₁ ≤ s ≤ c；任意可数集合族都是 FI |
-| PairColoring | 对称无序对染色、单色团、颜色图；拉回；新顶点扩张和覆盖条件的等价 |
-| Delta | 任意良序坐标上的首次分歧；存在、唯一、对称、三角不等式；二叉三分支限制 |
-| DisjointType | 两个等长递增集的交错类型、补类型、精确最小深度、序嵌入实现 |
-| OrdinalFramework | ω 梯列、有限集的统一尾界、C 序列、类型猜测、club/驻集接口、HM/回归不可染色 |
-| Directed | 简单有向圈、无短圈、无圈、二色染色；诱导限制保持性和颜色纤维刻画 |
-| StrongColoring | 任意序型块的两两不交族、分离矩形、Pr₁ 见证；满射重着色、块界单调性 |
-| Partition | 基数版对分割关系、基数色数；无限单色集产生有限团；共尾数鸽巢原理 |
-| Separability | 正有限集族、SS、almost strongly separable；容易方向和非 FI 的 MAD 扩张保持 |
+`./verify.ps1` 需要 PowerShell 7 和 Python 3.9+，会编译使用示例、检查主定理陈述和公理、核对模块覆盖和文档链接，并独立重演 R0 快照。`verification/` 保存带源文件哈希的报告。新环境保留仓库的依赖锁，先运行 `lake exe cache get`。
 
 ## 统一验收
 

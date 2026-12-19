@@ -1,4 +1,4 @@
-import InfinitaryCombinatorics.Transport
+import InfinitaryCombinatorics.MAD.FamilyTransport
 import Mathlib.Order.Zorn
 
 namespace InfinitaryCombinatorics.MADTheory
