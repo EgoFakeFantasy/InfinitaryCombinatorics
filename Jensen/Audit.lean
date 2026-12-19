@@ -1,3 +1,4 @@
+import MorassClubCharts
 import MorassLocalTop
 import MorassMarkedLimit
 import MorassLowerDiagram
@@ -26,6 +27,10 @@ import Lean
 section
 open YesMetaZFC YesMetaZFC.SetTheory YesMetaZFC.SetTheory.InnerModel
 open YesMetaZFC.SetTheory.Definitional.Project InfinitaryCombinatorics.Jensen
+
+example : Derives ZFL Morass.clubCharts := Morass.clubCharts_derives
+
+example : Derives ZF (Thinning.inL Morass.clubCharts) := Morass.clubCharts_in_L_derives
 
 example : Derives ZFC Morass.patchTop := Morass.patchTop_derives
 
@@ -91,6 +96,15 @@ the transitive dependencies of all declarations in this project. -/
 open Lean Elab Command in
 run_elab do
   let roots := #[
+    `InfinitaryCombinatorics.Jensen.Morass.Base.finite_seeds,
+    `InfinitaryCombinatorics.Jensen.Morass.SparseBasis.small_hull,
+    `InfinitaryCombinatorics.Jensen.Morass.Base.bounded,
+    `InfinitaryCombinatorics.Jensen.Morass.SparseBasis.step,
+    `InfinitaryCombinatorics.Jensen.Morass.SparseBasis.unbounded,
+    `InfinitaryCombinatorics.Jensen.Morass.SparseBasis.club,
+    `InfinitaryCombinatorics.Jensen.Morass.archived_chart,
+    `InfinitaryCombinatorics.Jensen.Morass.clubCharts_derives,
+    `InfinitaryCombinatorics.Jensen.Morass.clubCharts_in_L_derives,
     `InfinitaryCombinatorics.Jensen.Morass.Patches_d.source,
     `InfinitaryCombinatorics.Jensen.Morass.Patches_d.higher_patch,
     `InfinitaryCombinatorics.Jensen.Morass.Patches_d.linked,
