@@ -1,0 +1,18 @@
+import InfinitaryCombinatorics.Constructible.Transfer
+
+/-! # Jensen square in L / L 中的 Jensen 平方原理
+
+Opt-in import for both directions of the comparison with YesMetaZFC.
+The object derivation lives in `Jensen/SquareConstructible.lean`.
+Open `InfinitaryCombinatorics.Constructible.Universe` for these applications.
+
+* `square_in_L` takes arbitrary ordinal indices for κ and its L-successor.
+* `square_at_cardinal` finds the latter for any infinite mathlib cardinal.
+* `jensenSquare_of_successor` uses agreement at that one successor.
+* `statement_in_L_iff` reads the relativized sentence in native terms.
+* `statement_iff` does the same for the unrelativized sentence.
+
+按需导入。先读 InnerStatement 中的 L 内结论，再读 NativeStatement
+和 Transfer 中的外部推论。L 内的后继基数可与外界不同。
+CheckConstructible.lean 展示树、MAD 和尺度模块的直接用法。
+-/

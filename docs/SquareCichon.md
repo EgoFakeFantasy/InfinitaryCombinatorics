@@ -6,6 +6,14 @@
 
 [SquareConstructible](../Jensen/SquareConstructible.lean) 中的 `square_derives` 和 `square_in_L_derives` 分别证明 ZF + V=L ⊢ ∀κ 无限基数，□κ 以及 ZF ⊢ (∀κ 无限基数，□κ)ᴸ。[SquareStatement](../Jensen/SquareStatement.lean) 中的 `statement_iff` 展开任意结构内的全称量词。序型上界由 [SquareRank](../Jensen/SquareRank.lean) 与上游的规范秩等价，弱平方由单元素族给出。将 L 的序列用于外部 κ⁺ 时须核对两个序数参数。
 
+### 从闭句到主库
+
+在仓库根目录导入 `InfinitaryCombinatorics.Constructible`，打开 `InfinitaryCombinatorics.Constructible.Universe`。
+
+1. [`statement_in_L_iff`](../InfinitaryCombinatorics/Constructible/InnerStatement.lean) 保留两条原生序数 α、θ。用图属于 L 的单射定义 α 在 L 内是无限基数，以及 θ 是其 L 后继。[序列的图](../InfinitaryCombinatorics/Constructible/InnerGraph.lean)以全部非零极限点为定义域。
+2. 给定 `hk : ℵ₀ ≤ κ`，`square_at_cardinal hk` 返回 θ ≤ κ⁺ 和 θ 上的可构造序列。给定 `ht : SuccessorInL κ.ord (Order.succ κ).ord`，`jensenSquare_of_successor hk ht` 可直接用于下一节的宽度转换。
+3. [`drop_of_not_square`](../InfinitaryCombinatorics/Constructible/Transfer.lean) 在外界平方失败时给出 κ < θ < κ⁺ 的见证及外部双射。若该双射在 L 中，θ 就会在 L 内单射到 κ，违反 Hartogs 性质。树性质和坏尺度两种应用见 [CheckConstructible](../CheckConstructible.lean)。
+
 ## 平方的宽度
 
 [Square](../InfinitaryCombinatorics/Principles/Square.lean) 中的 SquareSystem 要求每个非零极限点的候选族非空，每个候选是序型至多 κ 的 club，在每个真聚点的限制属于该层的候选族。SquareAtMost κ μ 使用宽度 ≤ μ，SquareLT κ μ 使用宽度 < μ。jensenSquare_iff 给出 □κ 与宽度至多 1 的等价。对无限 κ，JensenSquare.weak 将宽度放宽到 κ。序型界还排除了贯穿。旧的 SquareOn 不要求序型界。

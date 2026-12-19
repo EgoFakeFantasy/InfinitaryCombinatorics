@@ -15,6 +15,12 @@ Lean 4 与 mathlib 上的无穷组合与组合集合论基础库。可以直接�
 | **Suslin 假设独立性** | [树版本](Principles/Suslin/Independence.lean)从可构造宇宙与满足 MA₍ℵ₁₎ 的扩张得到两侧模型。[线与树](Principles/Suslin/Equivalence.lean)在对象 ZFC 中证明两种表述等价，并转移独立性。 |
 | **L 中的组合原则** | [Jensen 平方定理](Jensen/SquareConstructible.lean)给出 **ZF ⊢ (∀κ 无限基数，□κ)ᴸ** 及弱平方，包含奇异 κ。证明在模型内构造[层级与凝聚映射](Jensen/CondenseLevels.lean)，由[任意模型语义](Jensen/SquareStatement.lean)回到对象推导。[钻石](Jensen/Jensen.lean)给出 ZF ⊢ (◇ω₁)ᴸ。 |
 
+### L 中任意无限基数的平方
+
+[对象证明](Jensen/SquareConstructible.lean)先在 ZF + V=L 中构造平方序列，再把包含全部量词的闭句相对化到 L。[双语证明导航](Jensen/README.md)给出了凝聚、参数选择、相干性和序型压缩的推导顺序。
+
+[主库接口](InfinitaryCombinatorics/Constructible.lean)按 L 自己的单射计算 θ = (κ⁺)ᴸ，并证明整张相干 club 序列图属于 L。若 θ = κ⁺，可直接使用原有的 `JensenSquare κ`。若外界 □κ 失败，则 κ < θ < κ⁺，外界有 θ 到 κ 的双射，但它的图不属于 L。见[树、MAD 与尺度示例](CheckConstructible.lean)。
+
 ### Cichoń 最大分离
 
 [混合有限支撑迭代](Forcing/CountableSupport/MixedInputs.lean)适用于任意八个按下列顺序非递减的不可数正则目标基数，允许相邻取值相同。连续统目标 γ 至少为最后一个目标且满足 γ^ω = γ。取 γ 为地模型的 2^ℵ₉，[具体构造](Forcing/CountableSupport/MaximumBuild.lean)给出一个 ccc 力迫，同时强制
@@ -87,7 +93,7 @@ open InfinitaryCombinatorics.Invariants
 #check pseudoIntersectionNumber_eq_towerNumber
 ```
 
-布尔值桥使用 `import InfinitaryCombinatorics.Forcing.Boolean`。也可以只导入具体模块，避免不必要的依赖。在另一个相邻 Lake 项目中，可先在 `lakefile.toml` 加入本地依赖：
+构造宇宙桥使用 `import InfinitaryCombinatorics.Constructible`。布尔值桥使用 `import InfinitaryCombinatorics.Forcing.Boolean`。也可以只导入具体模块，避免不必要的依赖。在另一个相邻 Lake 项目中，可先在 `lakefile.toml` 加入本地依赖：
 
 ```toml
 [[require]]
@@ -103,6 +109,7 @@ path = "../infinitary-combinatorics"
 lake build
 lake env lean Examples.lean
 lake env lean CheckBoolean.lean
+lake env lean CheckConstructible.lean
 lake env lean CheckFormalizations.lean
 lake env lean Audit.lean
 ```
