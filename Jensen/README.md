@@ -226,11 +226,19 @@ transition_derives 与 transition_in_L_derives 在 ZF 中分别证明转移图�
 
 [cofinalTop_derives](MorassCofinal.lean) 与 `cofinalTop_in_L_derives` 进一步允许每条路径只指定共尾多个相容坐标。每对不同的指定须在某层严格分开，并由共同的映射把这对坐标送到共尾多个较高指定处。仍需在 L 中构造下方的窄图及大于 κ 的这样一族指定。
 
+### 初始层、后继层与有限构造
+
+[Base.start](MorassStart.lean) 从内部 ω 取出 0 和 1，构造宽度为 1 的首层。[Base.split](MorassForkConstruction.lean) 在旧宽度 u 内任取 d，复用 YesMetaZFC 的 `ot_gap_reindex_l`，把 d 移到 u。取 u 的像作新宽度，故新宽度仍小于 κ。
+
+[Stage.successor](MorassSuccessorRow.lean) 把所有旧映射分别与恒等映射、跳跃映射复合，验证双向分解和覆盖，并保持已有的直化性质。[Base.run](MorassFinite.lean) 对模型内部的每个 n ∈ ω 构造到第 n 层。关系 R 若在当前层指定了合法的切点，就从中选取一个，否则允许任意合法切点。不同长度的存在性并未给出一条单独的无限序列。
+
+[MorassSuccessorStep](MorassSuccessorStep.lean) 给出 `successorStep` 和 `finiteRuns` 在 ZFC 中的推导及在 ZF 中的 L 相对化推导。
+
 ### 验收
 
 本目录运行 `./verify.ps1`，或按[工作流](../.github/workflows/lean.yml)构建固定依赖后，运行 `./verify.ps1 -YesMetaPath <上游目录>`。脚本在本地生成 `verification.json`，请按提交核对实际检查记录。
 
-[Audit.lean](Audit.lean) 检查 181 个公共接口及对象推导的类型，并遍历导入的所有本库声明及其传递公理依赖，只接受 propext、Classical.choice、Quot.sound。
+[Audit.lean](Audit.lean) 检查 197 个公共接口及对象推导的类型，并遍历导入的所有本库声明及其传递公理依赖，只接受 propext、Classical.choice、Quot.sound。
 
 ## English
 
@@ -408,6 +416,14 @@ Two such paths therefore still agree at some later row. Their [first disagreemen
 
 [cofinalTop_derives](MorassCofinal.lean) and `cofinalTop_in_L_derives` allow only cofinally many compatible points per path. Distinct prescriptions must separate at a common row, with a single map carrying both points to the prescribed pair at cofinally many later rows. The remaining existence problem in L is to build the narrow lower diagram and more than κ such prescriptions.
 
+### Initial and successor rows and finite constructions
+
+[Base.start](MorassStart.lean) obtains zero and one from the internal ω and builds the first row with width one. For any cut d below the old width u, [Base.split](MorassForkConstruction.lean) uses `ot_gap_reindex_l` from YesMetaZFC to move d to u. The image of u is the new width and remains below κ.
+
+[Stage.successor](MorassSuccessorRow.lean) composes the old maps with both the identity and the jump, proving factorization in both directions, coverage and preservation of straightening when available. [Base.run](MorassFinite.lean) constructs diagrams through each internal n ∈ ω. If the relation R specifies any legal cuts for a row, one of them is chosen. Otherwise every legal cut is allowed. Existence for each finite length leaves the choice of a single infinite sequence open.
+
+[MorassSuccessorStep](MorassSuccessorStep.lean) proves `successorStep` and `finiteRuns` over ZFC and their relativizations to L over ZF.
+
 ### Verification
 
-Run `./verify.ps1` here, optionally passing `-YesMetaPath` after building the pinned dependencies as in [CI](../.github/workflows/lean.yml). The script writes `verification.json` for the local checkout. [Audit](Audit.lean) checks 181 named declarations and the types of the object derivations, then visits every imported project declaration. The only permitted axiom dependencies are `propext`, `Classical.choice` and `Quot.sound`.
+Run `./verify.ps1` here, optionally passing `-YesMetaPath` after building the pinned dependencies as in [CI](../.github/workflows/lean.yml). The script writes `verification.json` for the local checkout. [Audit](Audit.lean) checks 197 named declarations and the types of the object derivations, then visits every imported project declaration. The only permitted axiom dependencies are `propext`, `Classical.choice` and `Quot.sound`.
