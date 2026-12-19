@@ -429,11 +429,24 @@ transition_derives 与 transition_in_L_derives 在 ZF 中分别证明转移图�
 
 这个结论针对给定的可生成位置。把这些位置排成相容的比较表仍需额外构造。
 
+### 后继基数上的闭无界集
+
+[生成位置定理](MorassGeneratedLocations.lean)在 L 中为位置定理提供生成条件。
+κ 和 κ⁺ 之间的所有序数共用同一套层级。对其中 club 多个 β，
+在首个失去无界不动点的位置之前，已有一张把 β 的各真初段单射到 κ 的表。
+因此每个这样的 β 在 κ 以下都有 club 多个规范投影高度。
+
+* [一致界](MorassFullBounds.lean)和[凝聚](MorassFullCollapse.lean)保证表足够早地出现。
+* [生成](MorassTableGeneration.lean)用单射表证明闭包在 β 上的迹是初段，
+  再由失去不动点的阈值推出该迹覆盖 β。
+
+内层的 club 可以随 β 变化。比较系统还要求不同位置之间的相容性。
+
 ### 验收
 
 本目录运行 `./verify.ps1`，或按[工作流](../.github/workflows/lean.yml)构建固定依赖后，运行 `./verify.ps1 -YesMetaPath <上游目录>`。脚本在本地生成 `verification.json`，请按提交核对实际检查记录。
 
-[Audit.lean](Audit.lean) 检查 538 个公共接口及对象推导的类型，并遍历导入的所有本库声明及其传递公理依赖，只接受 propext、Classical.choice、Quot.sound。
+[Audit.lean](Audit.lean) 检查 551 个公共接口及对象推导的类型，并遍历导入的所有本库声明及其传递公理依赖，只接受 propext、Classical.choice、Quot.sound。
 
 ## English
 
@@ -844,6 +857,24 @@ the β-trace and the least generator over i. β may have cofinality ω.
 This applies to a given generated location. Organizing the locations
 into one coherent comparison table requires a further construction.
 
+### A club at the successor cardinal
+
+[Generated locations](MorassGeneratedLocations.lean) supplies the
+generation hypothesis of the location theorem in L. A single archive
+works at every ordinal between κ and its successor. At club many
+such β there is an earlier carrier with injections of all proper
+initial segments of β into κ. Hence there is a club of canonical
+projections below κ for each of these β.
+
+* [Full bounds](MorassFullBounds.lean) and [collapse](MorassFullCollapse.lean)
+  put the table strictly before the first loss.
+* [Generation](MorassTableGeneration.lean) uses the table to turn the
+  trace on β into an initial segment. The loss threshold then forces
+  the trace to exhaust β.
+
+The inner clubs can vary with β. A comparison system also needs
+coherence between the different locations.
+
 ### Verification
 
-Run `./verify.ps1` here, optionally passing `-YesMetaPath` after building the pinned dependencies as in [CI](../.github/workflows/lean.yml). The script writes `verification.json` for the local checkout. [Audit](Audit.lean) checks 538 named declarations and the types of the object derivations, then visits every imported project declaration. The only permitted axiom dependencies are `propext`, `Classical.choice` and `Quot.sound`.
+Run `./verify.ps1` here, optionally passing `-YesMetaPath` after building the pinned dependencies as in [CI](../.github/workflows/lean.yml). The script writes `verification.json` for the local checkout. [Audit](Audit.lean) checks 551 named declarations and the types of the object derivations, then visits every imported project declaration. The only permitted axiom dependencies are `propext`, `Classical.choice` and `Quot.sound`.
