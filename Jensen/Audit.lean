@@ -1,3 +1,4 @@
+import MorassExistence
 import MorassNumberedLine
 import MorassNumberedRows
 import MorassBoundedLabels
@@ -57,6 +58,11 @@ import Lean
 section
 open YesMetaZFC YesMetaZFC.SetTheory YesMetaZFC.SetTheory.InnerModel
 open YesMetaZFC.SetTheory.Definitional.Project InfinitaryCombinatorics.Jensen
+
+example : Derives ZFL Morass.statement := Morass.statement_derives
+
+example : Derives ZF (Thinning.inL Morass.statement) :=
+  Morass.statement_in_L_derives
 
 example : Derives ZFL Morass.numberedRows := Morass.numberedRows_derives
 
@@ -271,6 +277,22 @@ the transitive dependencies of all declarations in this project. -/
 open Lean Elab Command in
 run_elab do
   let roots := #[
+    `InfinitaryCombinatorics.Jensen.Morass.statement_models,
+    `InfinitaryCombinatorics.Jensen.Morass.Track_d.factor,
+    `InfinitaryCombinatorics.Jensen.Morass.Network.branch,
+    `InfinitaryCombinatorics.Jensen.Morass.Network.agreement,
+    `InfinitaryCombinatorics.Jensen.Morass.Network.laws,
+    `InfinitaryCombinatorics.Jensen.Morass.Network.sources,
+    `InfinitaryCombinatorics.Jensen.Morass.Selection.dense,
+    `InfinitaryCombinatorics.Jensen.Morass.Track_d.continuous,
+    `InfinitaryCombinatorics.Jensen.Morass.Network.companion,
+    `InfinitaryCombinatorics.Jensen.Morass.Selection.keep_cofinal,
+    `InfinitaryCombinatorics.Jensen.Morass.Network.continuous,
+    `InfinitaryCombinatorics.Jensen.Morass.Network.limits,
+    `InfinitaryCombinatorics.Jensen.Morass.Network.system,
+    `InfinitaryCombinatorics.Jensen.Morass.construct,
+    `InfinitaryCombinatorics.Jensen.Morass.statement_derives,
+    `InfinitaryCombinatorics.Jensen.Morass.statement_in_L_derives,
     `InfinitaryCombinatorics.Jensen.Morass.Approximates.imply,
     `InfinitaryCombinatorics.Jensen.Morass.Approximates.mark,
     `InfinitaryCombinatorics.Jensen.Morass.Approximates.finite,

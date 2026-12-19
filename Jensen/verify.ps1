@@ -42,7 +42,7 @@ try {
   }
   $icResult = $LASTEXITCODE
   $icAudit
-  if ($icResult -ne 0 -or -not ($icAudit -match 'Checked 935 Jensen theorems with standard axioms only') -or
+  if ($icResult -ne 0 -or -not ($icAudit -match 'Checked 951 Jensen theorems with standard axioms only') -or
       -not ($icAudit -match 'Audited [0-9]+ Jensen declarations including [0-9]+ theorem constants')) {
     throw 'Jensen audit failed'
   }
