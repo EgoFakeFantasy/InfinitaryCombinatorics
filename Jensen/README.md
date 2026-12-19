@@ -363,11 +363,19 @@ transition_derives 与 transition_in_L_derives 在 ZF 中分别证明转移图�
 所得一个秩映射和相应的全域箭头满足 `LiftsInto_d`。输入包括先前各行的实现、
 孤立节点的分裂位置和空隙条件。这个步骤只处理共尾部分。
 
+### 新增一个孤立最大节点
+
+`MorassLastSource` 把所有旧行的相容性归结到最后一个前驱。
+`MorassCutCases` 为最小点、后继点和已经有相同严格初段的较低端点选择切点。
+没有前驱时可以任选切点。`MorassSplitRow` 添加两个后继行，固定已有标记，
+并同时实现进入新最大节点的所有比较，保留空隙界。
+连续的极限前驱若没有较低端点，仍需另外构造切点。
+
 ### 验收
 
 本目录运行 `./verify.ps1`，或按[工作流](../.github/workflows/lean.yml)构建固定依赖后，运行 `./verify.ps1 -YesMetaPath <上游目录>`。脚本在本地生成 `verification.json`，请按提交核对实际检查记录。
 
-[Audit.lean](Audit.lean) 检查 392 个公共接口及对象推导的类型，并遍历导入的所有本库声明及其传递公理依赖，只接受 propext、Classical.choice、Quot.sound。
+[Audit.lean](Audit.lean) 检查 408 个公共接口及对象推导的类型，并遍历导入的所有本库声明及其传递公理依赖，只接受 propext、Classical.choice、Quot.sound。
 
 ## English
 
@@ -692,6 +700,16 @@ arrows then satisfy `LiftsInto_d`. The inputs include realization below
 the limit, split positions at isolated nodes and the local gap bounds.
 This step covers the cofinal part of the row.
 
+### Adding an isolated maximum
+
+`MorassLastSource` reduces compatibility with all earlier rows to the
+last predecessor. `MorassCutCases` chooses the cut at a first point,
+a successor, or a comparison with a lower endpoint sharing its strict
+prefix. With no predecessor any cut works. `MorassSplitRow` appends
+two successor rows, fixes the older marks and lifts all comparisons
+to the new maximum with gap bounds. A continuous limit predecessor
+without a lower companion still needs a separate choice of cut.
+
 ### Verification
 
-Run `./verify.ps1` here, optionally passing `-YesMetaPath` after building the pinned dependencies as in [CI](../.github/workflows/lean.yml). The script writes `verification.json` for the local checkout. [Audit](Audit.lean) checks 392 named declarations and the types of the object derivations, then visits every imported project declaration. The only permitted axiom dependencies are `propext`, `Classical.choice` and `Quot.sound`.
+Run `./verify.ps1` here, optionally passing `-YesMetaPath` after building the pinned dependencies as in [CI](../.github/workflows/lean.yml). The script writes `verification.json` for the local checkout. [Audit](Audit.lean) checks 408 named declarations and the types of the object derivations, then visits every imported project declaration. The only permitted axiom dependencies are `propext`, `Classical.choice` and `Quot.sound`.
