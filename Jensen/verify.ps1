@@ -15,6 +15,18 @@ try {
     $icRoot = (Resolve-Path -LiteralPath $YesMetaPath).Path
     if ((git -C $icRoot rev-parse HEAD) -ne $icPin) { throw 'Unexpected YesMetaZFC revision' }
     if (git -C $icRoot status --porcelain -- YesMetaZFC) { throw 'Modified YesMetaZFC sources' }
+    # Resolve direct imports against the pinned checkout, including modules
+    # outside the CI cache's dependency closure.
+    $icImports = @(Select-String -Path $expected -Pattern '^import (YesMetaZFC\.[A-Za-z0-9_.]+)' |
+      ForEach-Object { $_.Matches[0].Groups[1].Value } | Sort-Object -Unique)
+    if (-not $icImports.Count) { throw 'Missing Jensen imports' }
+    Push-Location -LiteralPath $icRoot
+    try {
+      & lake build @icImports
+      if ($LASTEXITCODE -ne 0) { throw 'Jensen dependency build failed' }
+    } finally {
+      Pop-Location
+    }
     $icDependency = (Resolve-Path -LiteralPath (Join-Path $icRoot '.lake/build/lib/lean')).Path
     $icLocal = (New-Item -ItemType Directory -Force -Path '.lake/build/lib/lean').FullName
     $env:LEAN_PATH = $icDependency + [IO.Path]::PathSeparator + $icLocal
@@ -30,7 +42,7 @@ try {
   }
   $icResult = $LASTEXITCODE
   $icAudit
-  if ($icResult -ne 0 -or -not ($icAudit -match 'Checked 571 Jensen theorems with standard axioms only') -or
+  if ($icResult -ne 0 -or -not ($icAudit -match 'Checked 613 Jensen theorems with standard axioms only') -or
       -not ($icAudit -match 'Audited [0-9]+ Jensen declarations including [0-9]+ theorem constants')) {
     throw 'Jensen audit failed'
   }

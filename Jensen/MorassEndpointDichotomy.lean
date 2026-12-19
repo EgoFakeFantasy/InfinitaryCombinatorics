@@ -66,14 +66,12 @@ theoremₛ ReflectingHull_d.expand (h : ReflectingHull_d (pairs Z) ω U B W s κ
   obtain ⟨Y,k⟩ := (src.cut (reach.seg src.ord).1).hull c.1 c.2.1 c.2.1
   exact ⟨Y,src,h,reach,h.openCut arc loc o kb ik wi il std reach,k,o,kb,ik,std.1.1⟩
 
-theoremₛ Expanded.companion (ctx : Expanded Z ω U B W s κ β p i X r Y)
+theoremₛ Expanded.companion_of_initial (ctx : Expanded Z ω U B W s κ β p i X r Y)
     (arc : Archive Z ω T A) (loc : Location_d (pairs Z) ω A β U L B W E s)
     (std : Standard_d (pairs Z) ω U L B s κ p) (kl : M.IsLimitOrdinal κ)
     (bounded : ¬ CofinalTrace_d β X)
-    (tab : EarlierTable_d (pairs Z) A κ β U V J) (vy : M.mem V Y) (jy : M.mem J Y) :
+    (o : M.IsOrdinal δ) (read : ∀ x, M.mem x δ ↔ M.mem x β ∧ M.mem x Y) :
     CompanionLocation_d (pairs Z) ω A κ β i X := by
-  obtain ⟨δ,o,read⟩ := tab.initial arc loc.1 ctx.bo ctx.kb ctx.wide.1
-    ctx.wide.2.1.2.2.2.1 ctx.wide.2.1.1 vy jy
   have kd := (read _).mpr ⟨ctx.kb,ctx.sub _ ctx.small.2.1⟩
   have cof z (zd : M.mem z δ) :
       ∃ b, M.mem b β ∧ M.mem b X ∧ M.mem z b :=
@@ -93,6 +91,16 @@ theoremₛ Expanded.companion (ctx : Expanded Z ω U B W s κ β p i X r Y)
   obtain ⟨P,N,D,R,F,t,m,_,Q,l,std',q,same,_⟩ :=
     ctx.move arc.hierarchy loc.1 loc.2.2.2.1 kl std o read
   exact ⟨δ,db,kd,sup',P,N,D,R,F,t,m,Q,l,std',q,same⟩
+
+theoremₛ Expanded.companion (ctx : Expanded Z ω U B W s κ β p i X r Y)
+    (arc : Archive Z ω T A) (loc : Location_d (pairs Z) ω A β U L B W E s)
+    (std : Standard_d (pairs Z) ω U L B s κ p) (kl : M.IsLimitOrdinal κ)
+    (bounded : ¬ CofinalTrace_d β X)
+    (tab : EarlierTable_d (pairs Z) A κ β U V J) (vy : M.mem V Y) (jy : M.mem J Y) :
+    CompanionLocation_d (pairs Z) ω A κ β i X := by
+  obtain ⟨δ,o,read⟩ := tab.initial arc loc.1 ctx.bo ctx.kb ctx.wide.1
+    ctx.wide.2.1.2.2.2.1 ctx.wide.2.1.1 vy jy
+  exact ctx.companion_of_initial arc loc std kl bounded o read
 
 theoremₛ endpointDichotomy_models (Z : M.Models ZF) : M.SatisfiesSentence endpointDichotomy := by
   rw [Structure.satisfiesSentence_iff]
