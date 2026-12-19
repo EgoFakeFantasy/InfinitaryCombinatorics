@@ -3,16 +3,25 @@ import InfinitaryCombinatorics.Constructible.MorassLower
 import InfinitaryCombinatorics.Constructible.MorassLabelFamily
 import InfinitaryCombinatorics.Constructible.MorassInitialFactors
 import InfinitaryCombinatorics.Constructible.MorassCoordinateFactors
+import InfinitaryCombinatorics.Constructible.MorassDimensions
 
 /-! # Square and morass diagrams / 平方与 morass 图
 
 Opt-in import for both directions of the comparison with YesMetaZFC.
-The object proofs live in `Jensen/SquareConstructible.lean`,
-`Jensen/MorassLowerDiagram.lean` and `Jensen/MorassCofinal.lean`.
+The object proofs live in `Jensen/SquareConstructible.lean`
+and `Jensen/MorassExistence.lean`.
 Open `InfinitaryCombinatorics.Constructible.Universe` for these applications.
 
-* `native_morass_in_L_iff` compares the relativized morass sentence
+* `RegularInL.morass` gives a simplified (κ,1)-morass at each regular
+  uncountable cardinal of L. Use `morass_in_L` for a specified L-successor
+  or `morass_at_cardinal` for an ambient regular uncountable cardinal.
+* `Constructible.simplified_code_iff` preserves the code in both directions.
+  At the ambient successor, `simplified_native_iff` uses `N.Simplified κ` directly.
+  `native_morass_in_L_iff` compares the relativized morass sentence
   with native diagrams having a single code in the inner model.
+* `simplified_morass_of_successor` gives the usual native size bounds
+  if the two successors agree. `simplified_morass_of_all` yields this
+  diagram and a Kurepa tree under V=L.
 * `native_lower` constructs all rows below the base in the same model.
 * `native_of_prescriptions` completes such a diagram given a large
   separated family of cofinal prescriptions.
@@ -27,8 +36,8 @@ Open `InfinitaryCombinatorics.Constructible.Universe` for these applications.
   at any shared value of two charts on ordered rows.
 * `coordinate_label_family` compares the factors even when the labels
   at their shared target coordinate differ.
-* `native_of_pair_maps` still requires a common narrow diagram and
-  a retained family with the prescribed two-point maps.
+* `native_of_pair_maps` is an alternative criterion using prescribed
+  two-point maps and a retained family in a shared narrow diagram.
 * `square_in_L` takes arbitrary ordinal indices for κ and its L-successor.
 * `square_at_cardinal` finds the latter for any infinite mathlib cardinal.
 * `jensenSquare_of_successor` uses agreement at that one successor.
@@ -37,8 +46,12 @@ Open `InfinitaryCombinatorics.Constructible.Universe` for these applications.
 * `successor_alternatives` compares the two Hartogs numbers for any ordinal.
 * `square_for_every_cardinal` includes the empty systems at finite cardinals.
 
-MorassRepresentation 双向翻译有统一编码的图。MorassModel 中
-的顶层构造仍要求一张下部图与足够大的路径链。
+用 `RegularInL.morass` 取得 L 中任意不可数正则基数上的简化 (κ,1)-morass。
+`morass_in_L` 接受给定的 L 内后继，`morass_at_cardinal` 从外界的不可数正则基数出发。
+`Constructible.simplified_code_iff` 在两个方向上保留同一份编码。
+在外界后继处，可用 `simplified_native_iff` 从原生谓词直接恢复对象公式。
+当内外后继一致时，`simplified_morass_of_successor` 给出原生 `N.Simplified κ`。
+在 V=L 下，`simplified_morass_of_all` 同时给出这张图及其 Kurepa 树。
 
 MorassLabelFamily 从 L 中同一族编码读出序嵌入。每个终点在闭无界多行出现，
 每个更小的点最终都落在相应的值域里。
@@ -46,8 +59,7 @@ MorassLabelFamily 从 L 中同一族编码读出序嵌入。每个终点在闭�
 在 `prefix_label_family` 中，同一行的两张图在公共标记处和此前具有相同前缀。
 `initial_label_family` 对任意公共值给出先前整段的唯一分解，比较映射也有 L 内编码。
 `coordinate_label_family` 证明命中同一行同一坐标的比较映射前缀相同，即使该处的标签不同。
-用 `native_of_pair_maps` 补齐顶层时，
-仍需在同一下部图中保留足够多的值域并实现两点之间的映射。
+另有判据 `native_of_pair_maps`，可用同一下部图上保留的值域和指定的两点映射补齐顶层。
 
 按需导入。先读 InnerStatement 中的 L 内结论，再读 NativeStatement
 和 Transfer 中的外部推论。Inheritance 比较内外两套 Hartogs 数。L 内的后继基数可与外界不同。

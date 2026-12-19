@@ -55,7 +55,7 @@
 - [PCF](PCF.md) 的生成元、无跳跃与谱插值按实际大小前提分开使用。
 - `Stationary.split_successor` 在后继基数初始序的任意驻集上给出全高个两两不交的驻集，且并恰为原集合。`DiamondMinusOn.diamond` 使用对角 club 同时编码所有列的反例。`DiamondOn.stationary_antichain` 给出幂集大小的驻集族，两两交有界。
 - `LevelTree` 的节点是层和标签的有序对。严格祖先关系、每一低层的唯一前驱是结构公理。非空窄层、特殊化、分裂、逐层延伸分别单列。`special_aronszajn`、`special_not_cc` 和 `splitting_suslin` 给出三个常用判据。
-- `MorassDiagram` 使用 gap-one 简化 morass 中的映射条件，保留合成、分解、后继分裂、极限共同分解及覆盖。前驱唯一性由归纳证明，未作为前提。`kurepa` 需要顶层为非零极限层、下面各层窄且顶层标签多于树高。这里不含 morass 在 L 中存在的证明。参照 [Irrgang 的定义与引理 2.1](https://www.math.uni-bonn.de/ag/logik/members/irrgang/Forcings.pdf#page=5)。
+- `MorassDiagram` 使用 gap-one 简化 morass 中的映射条件，保留合成、分解、后继分裂、极限共同分解及覆盖。前驱唯一性由归纳证明，未作为前提。`kurepa` 需要顶层为非零极限层、下面各层窄且顶层标签多于树高。参照 [Irrgang 的定义与引理 2.1](https://www.math.uni-bonn.de/ag/logik/members/irrgang/Forcings.pdf#page=5)。
 - `cc_of_sealing` 通过延长反链和两个闭包 club 将局部封反链提升为全局链条件。`DiamondOn.suslin` 用 ω₁ 上的 ◇(S) 逐层构造分裂树并证明封闭条件，再调用 `suslin_of_sealing`。`MartinFor X N` 把条件限制在 N 的非空子集，通过向上有向集与 X 个稠密集相交表述。`not_suslin_of_martin` 只需树逐层可延伸。
 - 组合原则到外部模型及 Suslin 假设的对应范围见 [TBE 接口](TopologyByExample.md)。
 
@@ -64,7 +64,7 @@
 - [PCF](PCF.md) 的同层实现使用 Exact、Trichotomy、Ultra、Generators、Spectrum、Profile、Transfer 和 NoHoles。例子检查重复标签以及各递归类型所在的 universe。
 - [Jensen](../Jensen/README.md) 有单独的对象语言入口。通过 Σ₁ 壳、凝聚、编号和反例对角化得到 ω₁ 上的钻石闭句及其 L 相对化的推导。
 - [MorassMaps](../InfinitaryCombinatorics/Principles/MorassMaps.lean) 在各层为初段的前提下证明一致性。沿边的 π 在坐标上方延拓为终点，所有映射结论限制在源初段。`Edge.pi_comp`、`Edge.pi_restrict` 和 `pi_cover` 分别对应复合、限制和极限层覆盖。后者可任意提高源层的下界。
-- [SimplifiedMorass](../InfinitaryCombinatorics/Principles/SimplifiedMorass.lean) 的 `Simplified` 在原图上补足高度、首末层、正则不可数、宽度、限制后映射数、恒等映射和分裂点要求。`mixed` 和 `finite_cover` 推出异源有向性和有限支撑的共同覆盖。`Simplified.kurepa` 从简化 (κ,1)-morass 得出 Kurepa 树。定义和结论参照 [Irrgang 第 2 节](https://www.math.uni-bonn.de/ag/logik/members/irrgang/Forcings.pdf#page=4)。尚未构造 L 中的 morass。
+- [SimplifiedMorass](../InfinitaryCombinatorics/Principles/SimplifiedMorass.lean) 的 `Simplified` 在原图上补足高度、首末层、正则不可数、宽度、限制后映射数、恒等映射和分裂点要求。`mixed` 和 `finite_cover` 推出异源有向性和有限支撑的共同覆盖。`Simplified.kurepa` 从简化 (κ,1)-morass 得出 Kurepa 树。定义和结论参照 [Irrgang 第 2 节](https://www.math.uni-bonn.de/ag/logik/members/irrgang/Forcings.pdf#page=4)。[MorassDimensions](../InfinitaryCombinatorics/Constructible/MorassDimensions.lean) 在内外 κ⁺ 一致时从 L 中的图得到 `Simplified` 及其 Kurepa 树。
 - [Roitman 应用](../Formalizations/Roitman/README.md) 把支配数、几乎不交数与非 FI MAD 见证连起来。
 
 ## 0.5 的主要证明链
@@ -72,5 +72,5 @@
 - [构造宇宙桥](../InfinitaryCombinatorics/Constructible.lean)双向转换相干序列、序型界、L 内基数与后继参数。[调用示例](../CheckConstructible.lean)把同一对象推导接到树、MAD 与尺度上。
 - [平方及尺度](SquareCichon.md) 从带序型界的相干系统构造特殊树、驻集梯列族，并比较同一乘积上的好坏尺度。
 - [Cichoń 图](../InfinitaryCombinatorics/Invariants/Cichon.lean) 以 Cantor 空间的两个具体理想给出图中不等式及两条依赖等式。
-- [Jensen 子项目](../Jensen/README.md) 在内部模型中构造 κ⁺ 以下的坍塌截点函数、club、抽稀序列和壳间转移图。[SquareConstructible](../Jensen/SquareConstructible.lean) 证明 ZF ⊢ (∀κ 无限基数，□κ)ᴸ 和相应的弱平方。[Width](../Jensen/Width.lean) 从弱平方选取聚点迹有界的单列。完整简化 morass 的存在性仍待证明。
+- [Jensen 子项目](../Jensen/README.md) 在内部模型中构造 κ⁺ 以下的坍塌截点函数、club、抽稀序列和壳间转移图。[SquareConstructible](../Jensen/SquareConstructible.lean) 证明 ZF ⊢ (∀κ 无限基数，□κ)ᴸ 和相应的弱平方。[Width](../Jensen/Width.lean) 从弱平方选取聚点迹有界的单列。[MorassExistence](../Jensen/MorassExistence.lean) 在 ZF 中证明 L 中每个不可数正则 κ 上都存在简化 (κ,1)-morass。[MorassInL](../InfinitaryCombinatorics/Constructible/MorassInL.lean) 保留同一份编码，双向翻译该图。
 - [对角控制与尺度构造](SquareCichon.md#从因子构造尺度) 在局部 GCH 下按给定乘积构造尺度，并分别研究平方和双基数反射的后果。

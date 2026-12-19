@@ -10,6 +10,53 @@ universe u
 variable {κ : Cardinal.{u}}
 
 open YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project in
+example : Derives ZF (Jensen.Thinning.inL Jensen.Morass.statement) :=
+  Jensen.Morass.statement_in_L_derives
+
+example {α : Ordinal.{u}} (h : RegularInL α) :
+    ∃ θ, SuccessorInL α θ ∧ Constructible.NativeMorass inner α θ :=
+  h.morass
+
+example {α θ : Ordinal.{u}} (h : RegularInL α) (t : SuccessorInL α θ) :
+    Constructible.NativeMorass inner α θ :=
+  morass_in_L h t
+
+-- The reverse translation keeps the code and the maps on their domains.
+example {α θ : Ordinal.{u}} (h : RegularInL α) (t : SuccessorInL α θ)
+    {D : L.{u}.Domain} (N : MorassDiagram (Order.succ α).ToType θ.ToType)
+    (C : Constructible.Chart inner D (Order.succ α) θ) (p : C.Presents N)
+    (d : C.Dimensions) :
+    Jensen.Morass.Simplified_d (Jensen.Square.pairs innerZF) (inner.val α) (inner.val θ) D :=
+  (Constructible.simplified_code_iff h.base t.lt.le).mpr ⟨N,C,p,d⟩
+
+-- Here the native size axioms already determine every row width.
+example {D : L.{u}.Domain}
+    {N : MorassDiagram (Order.succ κ.ord).ToType (Order.succ κ).ord.ToType}
+    (s : N.Simplified κ)
+    (C : Constructible.Chart inner D (Order.succ κ.ord) (Order.succ κ).ord)
+    (p : C.Presents N) :
+    Jensen.Morass.Simplified_d (Jensen.Square.pairs innerZF)
+      (inner.val κ.ord) (inner.val (Order.succ κ).ord) D :=
+  (simplified_native_iff s.uncountable s.regular
+    (RegularInL.of_cardinal s.uncountable s.regular).base).mpr ⟨N,s,C,p⟩
+
+example (unc : ℵ₀ < κ) (reg : κ.IsRegular) :
+    ∃ θ : Ordinal.{u}, θ ≤ (Order.succ κ).ord ∧ SuccessorInL κ.ord θ ∧
+      Constructible.NativeMorass inner κ.ord θ :=
+  morass_at_cardinal unc reg
+
+example (unc : ℵ₀ < κ) (reg : κ.IsRegular)
+    (agree : SuccessorInL κ.ord (Order.succ κ).ord) :
+    ∃ N : MorassDiagram (Order.succ κ.ord).ToType (Order.succ κ).ord.ToType,
+      N.Simplified κ ∧ (N.tree ⊤).Kurepa :=
+  kurepa_of_successor unc reg agree
+
+example (all : AllConstructible.{u}) (unc : ℵ₀ < κ) (reg : κ.IsRegular) :
+    ∃ N : MorassDiagram (Order.succ κ.ord).ToType (Order.succ κ).ord.ToType,
+      N.Simplified κ ∧ (N.tree ⊤).Kurepa :=
+  simplified_morass_of_all all unc reg
+
+open YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project in
 example : Derives ZF (Jensen.Thinning.inL Jensen.Morass.longChain) :=
   Jensen.Morass.longChain_in_L_derives
 
@@ -149,6 +196,17 @@ example : ∃ θ : Ordinal.{u}, (0 : Cardinal.{u}).ord < θ ∧
 #print axioms InfinitaryCombinatorics.Constructible.Universe.statement_in_L_iff
 #print axioms InfinitaryCombinatorics.Constructible.Universe.square_in_L
 #print axioms InfinitaryCombinatorics.Constructible.Universe.drop_of_not_square
+#print axioms Jensen.Morass.statement_derives
+#print axioms Jensen.Morass.statement_in_L_derives
+#print axioms Constructible.simplified_code_iff
+#print axioms RegularInL.morass
+#print axioms native_morass_iff
+#print axioms simplified_native_iff
+#print axioms morass_in_L
+#print axioms morass_at_cardinal
+#print axioms simplified_morass_of_successor
+#print axioms kurepa_of_successor
+#print axioms simplified_morass_of_all
 #print axioms native_morass_in_L_iff
 #print axioms native_of_chain
 #print axioms native_lower
