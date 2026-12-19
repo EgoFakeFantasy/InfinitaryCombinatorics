@@ -516,11 +516,21 @@ transition_derives 与 transition_in_L_derives 在 ZF 中分别证明转移图�
 [像的精确性](MorassWitnessImage.lean)与[早期载体上的限制](MorassTopCrossing.lean)
 给出实际比较。把这些比较组织成有界宽度的低行并验证极限行公理是后续步骤。
 
+### 有界像与连续端点
+
+[端点定理](MorassCrossingEndpoints.lean)在 ZF 和 L 相对化中给出两条结论。
+像有界时，沿[已触发指令的初段](MorassCommonCut.lean)扩大种子，
+在上确界处得到[伴随比较](MorassCompanionCrossing.lean)，其严格初段与原像相同。
+若较大种子已经访问原像中共尾多个较早标号，它也能访问原端点。
+关键是[切片等式](MorassExactSlice.lean)，它让每次有限检验都能送到
+[同一较早载体](MorassContinuousSample.lean)中完成。
+这些结论针对原始标号。把它们转为窄行编号后的端点公理还需要行的构造。
+
 ### 验收
 
 本目录运行 `./verify.ps1`，或按[工作流](../.github/workflows/lean.yml)构建固定依赖后，运行 `./verify.ps1 -YesMetaPath <上游目录>`。脚本在本地生成 `verification.json`，请按提交核对实际检查记录。
 
-[Audit.lean](Audit.lean) 检查 787 个公共接口及对象推导的类型，并遍历导入的所有本库声明及其传递公理依赖，只接受 propext、Classical.choice、Quot.sound。
+[Audit.lean](Audit.lean) 检查 829 个公共接口及对象推导的类型，并遍历导入的所有本库声明及其传递公理依赖，只接受 propext、Classical.choice、Quot.sound。
 
 ## English
 
@@ -1048,6 +1058,18 @@ and [restrictions](MorassTopCrossing.lean) give actual comparisons.
 The organization into narrow lower rows and the limit row laws are
 further steps.
 
+### Bounded images and continuous endpoints
+
+The [endpoint theorem](MorassCrossingEndpoints.lean) in ZF and in its
+relativization to L treats two cases. For a bounded image the
+[reached cut](MorassCommonCut.lean) gives a [companion comparison](MorassCompanionCrossing.lean)
+at the supremum with the same strict trace. If a larger seed
+visits cofinally many earlier labels in the image, it visits the
+endpoint itself. The [exact slice lemma](MorassExactSlice.lean)
+allows each finite test to be performed on [one earlier carrier](MorassContinuousSample.lean).
+These are laws on the raw labels. Applying them to numbered narrow
+rows requires a separate row construction.
+
 ### Verification
 
-Run `./verify.ps1` here, optionally passing `-YesMetaPath` after building the pinned dependencies as in [CI](../.github/workflows/lean.yml). The script writes `verification.json` for the local checkout. [Audit](Audit.lean) checks 787 named declarations and the types of the object derivations, then visits every imported project declaration. The only permitted axiom dependencies are `propext`, `Classical.choice` and `Quot.sound`.
+Run `./verify.ps1` here, optionally passing `-YesMetaPath` after building the pinned dependencies as in [CI](../.github/workflows/lean.yml). The script writes `verification.json` for the local checkout. [Audit](Audit.lean) checks 829 named declarations and the types of the object derivations, then visits every imported project declaration. The only permitted axiom dependencies are `propext`, `Classical.choice` and `Quot.sound`.

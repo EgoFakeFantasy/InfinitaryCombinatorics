@@ -1,3 +1,4 @@
+import MorassCrossingEndpoints
 import MorassCrossingSupply
 import MorassCommonChart
 import MorassSpanFactor
@@ -53,6 +54,11 @@ import Lean
 section
 open YesMetaZFC YesMetaZFC.SetTheory YesMetaZFC.SetTheory.InnerModel
 open YesMetaZFC.SetTheory.Definitional.Project InfinitaryCombinatorics.Jensen
+
+example : Derives ZF Morass.crossingEndpoints := Morass.crossingEndpoints_derives
+
+example : Derives ZF (Thinning.inL Morass.crossingEndpoints) :=
+  Morass.crossingEndpoints_in_L_derives
 
 example : Derives ZFL Morass.crossingSupply := Morass.crossingSupply_derives
 
@@ -252,6 +258,48 @@ the transitive dependencies of all declarations in this project. -/
 open Lean Elab Command in
 run_elab do
   let roots := #[
+    `InfinitaryCombinatorics.Jensen.Morass.SpanComparison_d.open_reach,
+    `InfinitaryCombinatorics.Jensen.Morass.Enlargement.src,
+    `InfinitaryCombinatorics.Jensen.Morass.Enlargement.cmp,
+    `InfinitaryCombinatorics.Jensen.Morass.Enlargement.seg,
+    `InfinitaryCombinatorics.Jensen.Morass.Enlargement.sub,
+    `InfinitaryCombinatorics.Jensen.Morass.Enlargement.kx,
+    `InfinitaryCombinatorics.Jensen.Morass.Enlargement.ky,
+    `InfinitaryCombinatorics.Jensen.Morass.Enlargement.small,
+    `InfinitaryCombinatorics.Jensen.Morass.Enlargement.capture,
+    `InfinitaryCombinatorics.Jensen.Morass.Enlargement.bound,
+    `InfinitaryCombinatorics.Jensen.Morass.Enlargement.cover_point,
+    `InfinitaryCombinatorics.Jensen.Morass.Enlargement.floor,
+    `InfinitaryCombinatorics.Jensen.Morass.Enlargement.limit,
+    `InfinitaryCombinatorics.Jensen.Morass.Enlargement.contains_carrier,
+    `InfinitaryCombinatorics.Jensen.Morass.Enlargement.full_test,
+    `InfinitaryCombinatorics.Jensen.Morass.Enlargement.full,
+    `InfinitaryCombinatorics.Jensen.Morass.Branches_d.agreement,
+    `InfinitaryCombinatorics.Jensen.Morass.fixed_carrier,
+    `InfinitaryCombinatorics.Jensen.Morass.Enlargement.move_to_trace,
+    `InfinitaryCombinatorics.Jensen.Morass.Crossing_d.companion,
+    `InfinitaryCombinatorics.Jensen.Morass.FrequentBelow_d.cofinal,
+    `InfinitaryCombinatorics.Jensen.Morass.ContinuousRun.layer,
+    `InfinitaryCombinatorics.Jensen.Morass.ContinuousRun.above,
+    `InfinitaryCombinatorics.Jensen.Morass.VisitedLayer.hull,
+    `InfinitaryCombinatorics.Jensen.Morass.VisitedLayer.contains_seed,
+    `InfinitaryCombinatorics.Jensen.Morass.VisitedLayer.restrict,
+    `InfinitaryCombinatorics.Jensen.Morass.ContinuousRun.lower_fixed,
+    `InfinitaryCombinatorics.Jensen.Morass.ContinuousRun.fixed,
+    `InfinitaryCombinatorics.Jensen.Morass.ReducedCut.below,
+    `InfinitaryCombinatorics.Jensen.Morass.ContinuousRun.reduce,
+    `InfinitaryCombinatorics.Jensen.Morass.ContinuousRun.exact_slice,
+    `InfinitaryCombinatorics.Jensen.Morass.ContinuousRun.branches,
+    `InfinitaryCombinatorics.Jensen.Morass.compose_copy,
+    `InfinitaryCombinatorics.Jensen.Morass.VisibleReduction_d.pull_copy,
+    `InfinitaryCombinatorics.Jensen.Morass.ActivePred_d.extend,
+    `InfinitaryCombinatorics.Jensen.Morass.ContinuousRun.sample,
+    `InfinitaryCombinatorics.Jensen.Morass.ContinuousRun.exact_bounds,
+    `InfinitaryCombinatorics.Jensen.Morass.ContinuousRun.reflect,
+    `InfinitaryCombinatorics.Jensen.Morass.ContinuousRun.crossing,
+    `InfinitaryCombinatorics.Jensen.Morass.Crossing_d.continuous,
+    `InfinitaryCombinatorics.Jensen.Morass.crossingEndpoints_derives,
+    `InfinitaryCombinatorics.Jensen.Morass.crossingEndpoints_in_L_derives,
     `InfinitaryCombinatorics.Jensen.Morass.least_hit,
     `InfinitaryCombinatorics.Jensen.Morass.HitsSet_d.enlarge,
     `InfinitaryCombinatorics.Jensen.Morass.keep_hits,
