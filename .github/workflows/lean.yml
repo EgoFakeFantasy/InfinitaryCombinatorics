@@ -7,28 +7,59 @@ on:
 permissions:
   contents: read
 jobs:
+  scope:
+    runs-on: ubuntu-latest
+    outputs:
+      root: ${{ steps.plan.outputs.root }}
+      jensen: ${{ steps.plan.outputs.jensen }}
+      countable: ${{ steps.plan.outputs.countable }}
+      suslin: ${{ steps.plan.outputs.suslin }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - run: python3 -B tools/test_ci_scope.py
+      - id: plan
+        env:
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+        run: python3 -B tools/ci_scope.py
   verify:
+    needs: scope
     runs-on: ubuntu-latest
     timeout-minutes: 45
     env:
       LEAN_NUM_THREADS: 2
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
-      - uses: leanprover/lean-action@50fcf42d2e460296f1a34b402e990d1b24f8b596
+      - name: Check sources, dependency pins, import boundaries and links
+        if: needs.scope.outputs.root != 'all'
+        shell: pwsh
+        run: ./verify.ps1 -SourcesOnly
+      - if: needs.scope.outputs.root != 'sources'
+        uses: leanprover/lean-action@50fcf42d2e460296f1a34b402e990d1b24f8b596
         with:
           auto-config: false
           build: false
           use-mathlib-cache: true
+      - name: Build the bridge, check its examples and audit its import closure
+        if: needs.scope.outputs.root == 'constructible' || needs.scope.outputs.root == 'boolean'
+        env:
+          BRIDGE: ${{ needs.scope.outputs.root }}
+        run: python3 -B tools/check_bridge.py "$BRIDGE"
       - name: Build, semantic checks, snapshot checks and complete axiom audit
+        if: needs.scope.outputs.root == 'all'
         shell: pwsh
         run: ./verify.ps1
       - name: Save verification evidence
-        if: always()
+        if: always() && needs.scope.outputs.root == 'all'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: lean-verification
           path: verification/
   suslin:
+    needs: scope
+    if: needs.scope.outputs.suslin == 'true' || needs.scope.outputs.countable == 'true' || needs.scope.outputs.jensen == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 25
     env:
@@ -51,14 +82,21 @@ jobs:
           use-mathlib-cache: false
           use-github-cache: false
       - name: Verify Suslin independence and audit local declarations
+        if: needs.scope.outputs.suslin == 'true'
         working-directory: Principles/Suslin
         run: bash verify.sh
       - name: Verify internal countable-support iterations and audit local declarations
+        if: needs.scope.outputs.countable == 'true'
         working-directory: Forcing/CountableSupport
         env:
           YESMETA_ROOT: ${{ github.workspace }}/Principles/Suslin/.lake/packages/YesMetaZFC
         run: bash verify.sh
+      - name: Fetch the upstream cache when Jensen runs alone
+        if: needs.scope.outputs.jensen == 'true' && needs.scope.outputs.suslin != 'true' && needs.scope.outputs.countable != 'true'
+        working-directory: Principles/Suslin/.lake/packages/YesMetaZFC
+        run: python3 scripts/lean_cache.py get --repo lanxinge/YesMetaZFC
       - name: Build Jensen dependencies from the same checkout
+        if: needs.scope.outputs.jensen == 'true'
         working-directory: Principles/Suslin/.lake/packages/YesMetaZFC
         run: >-
           lake build YesMetaZFC.SetTheory.InnerModel.GCH.Model
@@ -78,5 +116,6 @@ jobs:
           YesMetaZFC.SetTheory.Card.Properties.SuccessorRegularity
           YesMetaZFC.SetTheory.Ord.GapReindex
       - name: Check the Jensen derivations and their axiom dependencies
+        if: needs.scope.outputs.jensen == 'true'
         shell: pwsh
         run: ./Jensen/verify.ps1 -YesMetaPath Principles/Suslin/.lake/packages/YesMetaZFC

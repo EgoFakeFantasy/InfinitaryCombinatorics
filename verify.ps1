@@ -1,3 +1,4 @@
+param([switch]$SourcesOnly)
 $ErrorActionPreference = 'Stop'
 $icOriginalLocation = Get-Location
 try {
@@ -138,6 +139,10 @@ try {
   }
   & $icPython.Source tools/check-architecture-links.py
   if ($LASTEXITCODE -ne 0) { throw 'Repository documentation links failed' }
+  if ($SourcesOnly) {
+    Write-Output 'Source checks passed. No full verification report was generated.'
+    return
+  }
   & lake build 2>&1 | Tee-Object -FilePath 'verification/build.log'
   if ($LASTEXITCODE -ne 0) { throw 'Library build failed' }
   foreach ($icPackage in @($icMathlib, $icYesMeta)) {
