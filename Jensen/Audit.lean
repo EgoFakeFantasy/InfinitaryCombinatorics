@@ -1,3 +1,4 @@
+import MorassSuccessorStep
 import MorassCofinal
 import MorassLongChain
 import MorassCompletion
@@ -22,6 +23,14 @@ import Lean
 section
 open YesMetaZFC YesMetaZFC.SetTheory YesMetaZFC.SetTheory.InnerModel
 open YesMetaZFC.SetTheory.Definitional.Project InfinitaryCombinatorics.Jensen
+
+example : Derives ZFC Morass.successorStep := Morass.successorStep_derives
+
+example : Derives ZF (Thinning.inL Morass.successorStep) := Morass.successorStep_in_L_derives
+
+example : Derives ZFC Morass.finiteRuns := Morass.finiteRuns_derives
+
+example : Derives ZF (Thinning.inL Morass.finiteRuns) := Morass.finiteRuns_in_L_derives
 
 example : Derives ZFC Morass.cofinalTop := Morass.cofinalTop_derives
 
@@ -63,6 +72,22 @@ the transitive dependencies of all declarations in this project. -/
 open Lean Elab Command in
 run_elab do
   let roots := #[
+    `InfinitaryCombinatorics.Jensen.Morass.Product_d.middle,
+    `InfinitaryCombinatorics.Jensen.Morass.Product_d.arrow,
+    `InfinitaryCombinatorics.Jensen.Morass.Straight_d.comp,
+    `InfinitaryCombinatorics.Jensen.Morass.Stage.straighten_last,
+    `InfinitaryCombinatorics.Jensen.Morass.Stage.straighten_succ,
+    `InfinitaryCombinatorics.Jensen.Morass.Base.split,
+    `InfinitaryCombinatorics.Jensen.Morass.Splicing.factor_at,
+    `InfinitaryCombinatorics.Jensen.Morass.Splicing.build,
+    `InfinitaryCombinatorics.Jensen.Morass.Stage.successor,
+    `InfinitaryCombinatorics.Jensen.Morass.successorStep_derives,
+    `InfinitaryCombinatorics.Jensen.Morass.successorStep_in_L_derives,
+    `InfinitaryCombinatorics.Jensen.Morass.Base.start,
+    `InfinitaryCombinatorics.Jensen.Morass.Run_d.next,
+    `InfinitaryCombinatorics.Jensen.Morass.Base.run,
+    `InfinitaryCombinatorics.Jensen.Morass.finiteRuns_derives,
+    `InfinitaryCombinatorics.Jensen.Morass.finiteRuns_in_L_derives,
     `InfinitaryCombinatorics.Jensen.Morass.Stage.limit_unique,
     `InfinitaryCombinatorics.Jensen.Morass.Stage.diverge,
     `InfinitaryCombinatorics.Jensen.Morass.Stage.straddle,

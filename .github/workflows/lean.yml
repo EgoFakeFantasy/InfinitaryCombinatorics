@@ -76,6 +76,7 @@ jobs:
           YesMetaZFC.SetTheory.Card.FiniteFiber
           YesMetaZFC.SetTheory.Card.SmallUnion
           YesMetaZFC.SetTheory.Card.Properties.SuccessorRegularity
+          YesMetaZFC.SetTheory.Ord.GapReindex
       - name: Check the Jensen derivations and their axiom dependencies
         shell: pwsh
         run: ./Jensen/verify.ps1 -YesMetaPath Principles/Suslin/.lake/packages/YesMetaZFC
