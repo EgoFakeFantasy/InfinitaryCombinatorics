@@ -9,6 +9,18 @@ and `Quot.sound`, and that the paper-facing theorems are present. -/
 
 -- Keep each literal small enough for Lean’s code generator. Every name is checked below.
 private def requiredNames1 : Array Lean.Name := #[
+    `InfinitaryCombinatorics.Constructible.Universe.for_ordinals_iff,
+    `InfinitaryCombinatorics.Constructible.Universe.ordinal_in_L_iff,
+    `InfinitaryCombinatorics.Constructible.Universe.short_in_L,
+    `InfinitaryCombinatorics.Constructible.Universe.square_for_every_cardinal,
+    `InfinitaryCombinatorics.Constructible.Universe.innerNext_iff_native,
+    `InfinitaryCombinatorics.Constructible.Universe.innerSystem_iff_native,
+    `InfinitaryCombinatorics.Constructible.Universe.ambient_iff_inner,
+    `InfinitaryCombinatorics.Constructible.Universe.outcomeStatement_iff,
+    `InfinitaryCombinatorics.Constructible.Universe.agreement_iff_native,
+    `InfinitaryCombinatorics.Constructible.Universe.successor_alternatives,
+    `InfinitaryCombinatorics.Jensen.Square.agreement_derives,
+    `InfinitaryCombinatorics.Jensen.Square.outcome_derives,
     `InfinitaryCombinatorics.Constructible.Universe.jensenSquare_iff,
     `InfinitaryCombinatorics.Constructible.Universe.inner_holds_iff,
     `InfinitaryCombinatorics.Constructible.Universe.represented_iff,

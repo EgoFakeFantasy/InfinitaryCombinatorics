@@ -1,3 +1,4 @@
+import SquareInheritance
 import SquareConstructible
 import BaseBottom
 import ScheduleProjection
@@ -17,6 +18,12 @@ section
 open YesMetaZFC YesMetaZFC.SetTheory YesMetaZFC.SetTheory.InnerModel
 open YesMetaZFC.SetTheory.Definitional.Project InfinitaryCombinatorics.Jensen
 
+example : Derives ZF (Thinning.inL Square.ordinalStatement) := Square.ordinal_in_L_derives
+
+example : Derives ZF Square.agreement := Square.agreement_derives
+
+example : Derives ZF Square.outcomeStatement := Square.outcome_derives
+
 example : Derives ZFL Square.statement := Square.square_derives
 
 example : Derives ZF (Thinning.inL Square.statement) := Square.square_in_L_derives
@@ -31,6 +38,13 @@ the transitive dependencies of all declarations in this project. -/
 open Lean Elab Command in
 run_elab do
   let roots := #[
+    `InfinitaryCombinatorics.Jensen.Square.ordinal_derives,
+    `InfinitaryCombinatorics.Jensen.Square.ordinal_in_L_derives,
+    `InfinitaryCombinatorics.Jensen.Square.agreement_derives,
+    `InfinitaryCombinatorics.Jensen.Square.outcome_derives,
+    `InfinitaryCombinatorics.Jensen.Square.transfer_graph,
+    `InfinitaryCombinatorics.Jensen.Square.innerNext_iff,
+    `InfinitaryCombinatorics.Jensen.Square.constructible_graph,
     `InfinitaryCombinatorics.Jensen.of_models,
     `InfinitaryCombinatorics.Jensen.Width.wrap_sat,
     `InfinitaryCombinatorics.Jensen.Width.singleton_rows,

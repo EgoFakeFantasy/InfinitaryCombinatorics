@@ -10,6 +10,10 @@ universe u
 variable {κ : Cardinal.{u}}
 
 open YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project in
+example : Derives ZF Jensen.Square.outcomeStatement :=
+  Jensen.Square.outcome_derives
+
+open YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project in
 example : Derives ZF (Jensen.Thinning.inL Jensen.Square.statement) :=
   Jensen.Square.square_in_L_derives
 
@@ -59,6 +63,26 @@ example {I : Type u} [LinearOrder I] {a : I → Cardinal.{u}}
   obtain ⟨t,_,_,s,_,c⟩ := drop_of_not_square hk fun j => F.bad_not_weakSquare ha hk h (j.weak hk)
   exact ⟨t,s,c⟩
 
+open YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project in
+example (h : SuccessorInL κ.ord (Order.succ κ).ord) : JensenSquare κ := by
+  have a := agreement_iff_native.mp
+    (FirstOrderSemantics.sound_l zf.{u} Jensen.Square.agreement_derives) κ.ord
+  rw [card_ord] at a
+  exact a h
+
+open YesMetaZFC.SetTheory.InnerModel in
+example (κ : Cardinal.{u}) :
+    ∃ δ : Ordinal.{u}, κ.ord < δ ∧ SuccessorInL κ.ord δ ∧ SquareInL κ.ord δ ∧
+      (δ = (Order.succ κ).ord ∨ (δ < (Order.succ κ).ord ∧ δ.card = κ ∧
+        ∀ f : δ.ToType ↪ κ.ord.ToType, ¬ L_d (M := V) (injection f))) :=
+  by simpa only [Outcome,card_ord] using successor_alternatives κ.ord
+
+example : ∃ θ : Ordinal.{u}, (0 : Cardinal.{u}).ord < θ ∧
+    θ ≤ (Order.succ (0 : Cardinal.{u})).ord ∧
+    SuccessorInL (0 : Cardinal.{u}).ord θ ∧ SquareInL (0 : Cardinal.{u}).ord θ :=
+  square_for_every_cardinal 0
+
+#print axioms InfinitaryCombinatorics.Constructible.Universe.successor_alternatives
 #print axioms InfinitaryCombinatorics.Constructible.Universe.statement_iff
 #print axioms InfinitaryCombinatorics.Constructible.Universe.statement_in_L_iff
 #print axioms InfinitaryCombinatorics.Constructible.Universe.square_in_L

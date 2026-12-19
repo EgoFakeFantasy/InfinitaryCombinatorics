@@ -1,4 +1,4 @@
-import InfinitaryCombinatorics.Constructible.Transfer
+import InfinitaryCombinatorics.Constructible.Inheritance
 
 /-! # Jensen square in L / L 中的 Jensen 平方原理
 
@@ -10,9 +10,11 @@ Open `InfinitaryCombinatorics.Constructible.Universe` for these applications.
 * `square_at_cardinal` finds the latter for any infinite mathlib cardinal.
 * `jensenSquare_of_successor` uses agreement at that one successor.
 * `statement_in_L_iff` reads the relativized sentence in native terms.
-* `statement_iff` does the same for the unrelativized sentence.
+* `statement_iff` reads the unrelativized sentence in the same way.
+* `successor_alternatives` compares the two Hartogs numbers for any ordinal.
+* `square_for_every_cardinal` includes the empty systems at finite cardinals.
 
 按需导入。先读 InnerStatement 中的 L 内结论，再读 NativeStatement
-和 Transfer 中的外部推论。L 内的后继基数可与外界不同。
+和 Transfer 中的外部推论。Inheritance 比较内外两套 Hartogs 数。L 内的后继基数可与外界不同。
 CheckConstructible.lean 展示树、MAD 和尺度模块的直接用法。
 -/

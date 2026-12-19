@@ -21,6 +21,8 @@ The [object proof](Jensen/SquareConstructible.lean) constructs the sequence in Z
 
 The [native interface](InfinitaryCombinatorics/Constructible.lean) computes θ = (κ⁺)ᴸ using the injections in L. The entire graph of the coherent club sequence belongs to L. If θ = κ⁺ this gives the original `JensenSquare κ`. If □κ fails in the ambient universe then κ < θ < κ⁺ and every ambient bijection from θ to κ has a nonconstructible graph. See the [tree, MAD and scale examples](CheckConstructible.lean).
 
+The [successor comparison](Jensen/SquareInheritance.lean) is itself a ZF derivation. The [ordinal version](Jensen/SquareOrdinal.lean) uses the Hartogs number for the length and gives the empty system at finite cardinals.
+
 ### Cichoń’s maximum
 
 The [mixed finite-support iteration](Forcing/CountableSupport/MixedInputs.lean) accepts eight nondecreasing regular uncountable targets in the order below, allowing ties. The continuum target γ is at least the last target and satisfies γ^ω = γ. Taking γ to be the ground value of 2^ℵ₉, [the construction](Forcing/CountableSupport/MaximumBuild.lean) gives a ccc forcing that simultaneously forces

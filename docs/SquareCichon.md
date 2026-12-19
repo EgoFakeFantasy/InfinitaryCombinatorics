@@ -14,6 +14,8 @@
 2. 给定 `hk : ℵ₀ ≤ κ`，`square_at_cardinal hk` 返回 θ ≤ κ⁺ 和 θ 上的可构造序列。给定 `ht : SuccessorInL κ.ord (Order.succ κ).ord`，`jensenSquare_of_successor hk ht` 可直接用于下一节的宽度转换。
 3. [`drop_of_not_square`](../InfinitaryCombinatorics/Constructible/Transfer.lean) 在外界平方失败时给出 κ < θ < κ⁺ 的见证及外部双射。若该双射在 L 中，θ 就会在 L 内单射到 κ，违反 Hartogs 性质。树性质和坏尺度两种应用见 [CheckConstructible](../CheckConstructible.lean)。
 
+[SquareInheritance](../Jensen/SquareInheritance.lean) 在 ZF 内证明后继比较。`constructible_graph` 使用 [SquareGraph](../Jensen/SquareGraph.lean) 的同图转移。源和目标的幂集可以不同，序列图的有序对却完全相同。[Inheritance](../InfinitaryCombinatorics/Constructible/Inheritance.lean) 中的 `agreement_iff_native` 与 `outcomeStatement_iff` 各自对应一条完整闭句。
+
 ## 平方的宽度
 
 [Square](../InfinitaryCombinatorics/Principles/Square.lean) 中的 SquareSystem 要求每个非零极限点的候选族非空，每个候选是序型至多 κ 的 club，在每个真聚点的限制属于该层的候选族。SquareAtMost κ μ 使用宽度 ≤ μ，SquareLT κ μ 使用宽度 < μ。jensenSquare_iff 给出 □κ 与宽度至多 1 的等价。对无限 κ，JensenSquare.weak 将宽度放宽到 κ。序型界还排除了贯穿。旧的 SquareOn 不要求序型界。

@@ -19,6 +19,17 @@
 
 `statement_iff` 展开内部量词。证明按 [Friedman 与 Koepke 第 3 节](https://www.math.uni-bonn.de/people/koepke/Preprints/An_elementary_approach_to_the_fine_structure_of_L.pdf) 的思路组织，用逐层加入名称取值的层级实现凝聚。可从下文的[凝聚证明](#凝聚如何闭合证明)反查构造。旧的抽稀引理和壳间转移图仍可独立使用。
 
+#### 两个宇宙如何比较同一张图
+
+记 $h(α)$ 为不能单射到序数 α 的最小序数。若 α 是无限基数 κ，$h(κ)=κ^+$。任意序数版本以 α 为序型界，以 $h(α)$ 为长度。有限情形只涉及空的行图。
+
+| 对象层 | 在根工程中的对应 |
+|---|---|
+| [`ordinal_in_L_derives`](SquareOrdinal.lean) 在 ZF 中把上述任意序数版本相对化到 L。 | [`ordinal_in_L_iff`](../InfinitaryCombinatorics/Constructible/Inheritance.lean) 对任意原生序数读回，`square_for_every_cardinal` 可直接传入基数，包括 0。 |
+| [`innerNext_iff`](SquareHeight.lean) 利用有界公式绝对性，用图属于 L 的单射刻画 $δ=h^L(α)$。 | `innerNext_iff_native` 将比较转为原生序数间的 `SuccessorInL`。 |
+| [`transfer_graph`](SquareGraph.lean) 在任意两个 ZF 模型间沿传递成员嵌入上移原图。重取目标幂集后，限制到非零极限点不会改变图。 | `ambient_iff_inner` 证明在外界读到的可构造短相干系统与 L 内的系统等价。 |
+| [`outcome_derives`](SquareInheritance.lean) 在 ZF 内给出可构造序列和两种可能。若 $δ<h(α)$，则 δ 与 α 等势，且 δ 到 α 的每个单射的图都不属于 L。若 $δ=h(α)$，`agreement_derives` 给出外部平方系统。 | `outcomeStatement_iff`、`agreement_iff_native` 分别把这两条闭句读成主库定理。 |
+
 #### 为什么可以处理奇异 κ
 
 固定 θ = κ⁺，在 L 中工作。需要解决的两个问题是让每行变短，以及让不同行在聚点处作出同样的选择。
@@ -181,7 +192,7 @@ transition_derives 与 transition_in_L_derives 在 ZF 中分别证明转移图�
 
 本目录运行 `./verify.ps1`，或按[工作流](../.github/workflows/lean.yml)构建固定依赖后，运行 `./verify.ps1 -YesMetaPath <上游目录>`。脚本在本地生成 `verification.json`，请按提交核对实际检查记录。
 
-[Audit.lean](Audit.lean) 保留原 112 个接口检查，并遍历导入的所有本库声明及其传递公理依赖，只接受 propext、Classical.choice、Quot.sound。
+[Audit.lean](Audit.lean) 检查 119 个公共接口及七条对象推导的类型，并遍历导入的所有本库声明及其传递公理依赖，只接受 propext、Classical.choice、Quot.sound。
 
 ## English
 
@@ -201,6 +212,17 @@ This project uses Lean 4.36.0 and [YesMetaZFC cce4b97](https://github.com/lanxin
 | `weak_in_L_derives` | `Derives ZF (inL weakStatement)` with width at most κ |
 
 `statement_iff` expands the internal quantifiers. The proof adapts [Friedman and Koepke, §3](https://www.math.uni-bonn.de/people/koepke/Preprints/An_elementary_approach_to_the_fine_structure_of_L.pdf), using a hierarchy adding values of names at each successor. See [the condensation argument](#completing-condensation) below.
+
+#### Comparing the same graph in two universes
+
+Let $h(α)$ be the least ordinal that does not inject into α. For an infinite cardinal κ it is $κ^+$. The ordinal version bounds the order types by α and uses length $h(α)$. For finite bounds the graph is empty.
+
+| Object layer | Native comparison in the root project |
+|---|---|
+| [`ordinal_in_L_derives`](SquareOrdinal.lean) relativizes the general ordinal statement to L over ZF. | [`ordinal_in_L_iff`](../InfinitaryCombinatorics/Constructible/Inheritance.lean) works with arbitrary ordinals. `square_for_every_cardinal` takes a cardinal, including zero. |
+| [`innerNext_iff`](SquareHeight.lean) uses bounded absoluteness to characterize $δ=h^L(α)$ by injections whose graphs lie in L. | `innerNext_iff_native` identifies this with `SuccessorInL` on native ordinals. |
+| [`transfer_graph`](SquareGraph.lean) moves the original graph along a transitive membership embedding of ZF models. Taking the new power set and restricting to nonzero limit ordinals preserves every pair. | `ambient_iff_inner` identifies the ambient constructible system with the internal system of L. |
+| [`outcome_derives`](SquareInheritance.lean) gives the constructible system and the two alternatives in ZF. If $δ<h(α)$ then δ and α have the same size and every injection from δ to α has a nonconstructible graph. If $δ=h(α)$ then `agreement_derives` gives the ambient square system. | `outcomeStatement_iff` and `agreement_iff_native` interpret the two closed sentences as native theorems. |
 
 #### Why singular κ works
 
@@ -312,4 +334,4 @@ The seven witness tests in [ScheduleTasks](ScheduleTasks.lean) handle pairs, uni
 
 ### Verification
 
-Run `./verify.ps1` here, optionally passing `-YesMetaPath` after building the pinned dependencies as in [CI](../.github/workflows/lean.yml). The script writes `verification.json` for the local checkout. [Audit](Audit.lean) retains the original 112 interface checks and visits every imported project declaration. The only permitted axiom dependencies are `propext`, `Classical.choice` and `Quot.sound`.
+Run `./verify.ps1` here, optionally passing `-YesMetaPath` after building the pinned dependencies as in [CI](../.github/workflows/lean.yml). The script writes `verification.json` for the local checkout. [Audit](Audit.lean) checks 119 named declarations and the types of seven object derivations, then visits every imported project declaration. The only permitted axiom dependencies are `propext`, `Classical.choice` and `Quot.sound`.

@@ -21,6 +21,8 @@ Lean 4 与 mathlib 上的无穷组合与组合集合论基础库。可以直接�
 
 [主库接口](InfinitaryCombinatorics/Constructible.lean)按 L 自己的单射计算 θ = (κ⁺)ᴸ，并证明整张相干 club 序列图属于 L。若 θ = κ⁺，可直接使用原有的 `JensenSquare κ`。若外界 □κ 失败，则 κ < θ < κ⁺，外界有 θ 到 κ 的双射，但它的图不属于 L。见[树、MAD 与尺度示例](CheckConstructible.lean)。
 
+[后继比较](Jensen/SquareInheritance.lean)本身也有 ZF 对象推导。[任意序数版本](Jensen/SquareOrdinal.lean)取 Hartogs 数为长度，并在有限基数处给出空系统。
+
 ### Cichoń 最大分离
 
 [混合有限支撑迭代](Forcing/CountableSupport/MixedInputs.lean)适用于任意八个按下列顺序非递减的不可数正则目标基数，允许相邻取值相同。连续统目标 γ 至少为最后一个目标且满足 γ^ω = γ。取 γ 为地模型的 2^ℵ₉，[具体构造](Forcing/CountableSupport/MaximumBuild.lean)给出一个 ccc 力迫，同时强制
