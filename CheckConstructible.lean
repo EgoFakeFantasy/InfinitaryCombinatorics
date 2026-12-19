@@ -10,6 +10,25 @@ universe u
 variable {κ : Cardinal.{u}}
 
 open YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project in
+example : Derives ZF (Jensen.Thinning.inL Jensen.Morass.longChain) :=
+  Jensen.Morass.longChain_in_L_derives
+
+example : V.{u}.SatisfiesSentence (Jensen.Thinning.inL Jensen.Morass.statement) ↔
+    ∀ α θ : Ordinal.{u}, RegularInL α → SuccessorInL α θ →
+      Constructible.NativeMorass inner α θ :=
+  native_morass_in_L_iff
+
+open Jensen.Morass in
+example {α θ : Ordinal.{u}} (h : RegularInL α) (t : SuccessorInL α θ)
+    {D Q : L.{u}.Domain} (d : Diagram_d D (inner.val α))
+    (w : NarrowLevels_d D (inner.val α) (inner.val α)) (s : Straighten_d D (inner.val α))
+    (c : Chain_d D (inner.val α) Q)
+    (large : ¬ L.CardinalLessOrEqual (Jensen.Square.pairs innerZF) Q (inner.val α)) :
+    ∃ N : MorassDiagram (Order.succ α).ToType θ.ToType,
+      ∃ B, ∃ C : Constructible.Chart inner B (Order.succ α) θ, C.Presents N ∧ C.Dimensions :=
+  Constructible.native_iff_realized.mpr (native_of_chain h t d w s c large)
+
+open YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project in
 example : Derives ZF Jensen.Square.outcomeStatement :=
   Jensen.Square.outcome_derives
 
@@ -87,3 +106,5 @@ example : ∃ θ : Ordinal.{u}, (0 : Cardinal.{u}).ord < θ ∧
 #print axioms InfinitaryCombinatorics.Constructible.Universe.statement_in_L_iff
 #print axioms InfinitaryCombinatorics.Constructible.Universe.square_in_L
 #print axioms InfinitaryCombinatorics.Constructible.Universe.drop_of_not_square
+#print axioms native_morass_in_L_iff
+#print axioms native_of_chain

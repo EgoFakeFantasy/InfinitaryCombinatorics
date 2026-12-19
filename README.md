@@ -23,6 +23,10 @@ Lean 4 与 mathlib 上的无穷组合与组合集合论基础库。可以直接�
 
 [后继比较](Jensen/SquareInheritance.lean)本身也有 ZF 对象推导。[任意序数版本](Jensen/SquareOrdinal.lean)取 Hartogs 数为长度，并在有限基数处给出空系统。
 
+### Simplified (κ,1)-morass
+
+[顶层补全定理](Jensen/MorassLongChain.lean)在对象 ZFC 及 L 内证明，若不可数正则 κ 以下的窄图允许把映射在指定像点以上拉直，且有大小超过 κ 的相容路径链，就能补出序型恰为 κ⁺ 的顶层。[双向翻译](InfinitaryCombinatorics/Constructible/MorassRepresentation.lean)把相对化闭句的语义与在 L 中有整张图编码的原生 `MorassDiagram` 对应起来。由 L 的精细结构构造下部图和路径链仍待完成。
+
 ### Cichoń 最大分离
 
 [混合有限支撑迭代](Forcing/CountableSupport/MixedInputs.lean)适用于任意八个按下列顺序非递减的不可数正则目标基数，允许相邻取值相同。连续统目标 γ 至少为最后一个目标且满足 γ^ω = γ。取 γ 为地模型的 2^ℵ₉，[具体构造](Forcing/CountableSupport/MaximumBuild.lean)给出一个 ccc 力迫，同时强制
