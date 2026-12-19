@@ -292,11 +292,20 @@ transition_derives 与 transition_in_L_derives 在 ZF 中分别证明转移图�
 
 [ordinalExtension_in_L_derives](MorassOrdinalExtension.lean) 先构造 R，再对满足保留和两点比较条件的窄图添加宽度 κ⁺ 的顶层。仍需构造满足这两个条件的同一张窄图。单张标记图的定义域小于 κ 并不蕴含整层窄。
 
+### 同一行上指定层的像
+
+[collapseBound_in_L_derives](MorassCollapseBound.lean) 在 L 中固定 μ < κ 和一个层 T。先选出一个参数 G 和更大的源层 U。对于 μ ≤ i < κ 且 i 能单射到 μ 的每一行，存在一个大小小于 κ 的集合 H，收纳该行所有符合条件的坍缩 j 的 j(T)。同一行还有一个统一的序数界 d < κ。若逆坍缩的限制以 θ ⊆ T 为目标，定义域 u < κ，则 u ⊆ d。H 与 d 都在选择有限参数之前给出。T 和 G 只需属于壳。
+
+* [两输入检验](MorassInjectionTests.lean) 只看候选关系与 κ × μ 的交。一次失败用一个有序对编码。[保护引理](MorassProtectedLayer.lean) 在壳中解出这一对，证明 j(T) 中没有从 i 到 μ 的单射。
+* [有界图不动性](MorassGraphCollapse.lean) 给出一个[小参照层](MorassSmallReference.lean)，其中确实有这样的单射。层的可比性迫使每个 j(T) 都是参照层的元素。
+
+这个界适用于指定的 T。源层 U 的整个像和层间比较映射仍需分别处理。
+
 ### 验收
 
 本目录运行 `./verify.ps1`，或按[工作流](../.github/workflows/lean.yml)构建固定依赖后，运行 `./verify.ps1 -YesMetaPath <上游目录>`。脚本在本地生成 `verification.json`，请按提交核对实际检查记录。
 
-[Audit.lean](Audit.lean) 检查 279 个公共接口及对象推导的类型，并遍历导入的所有本库声明及其传递公理依赖，只接受 propext、Classical.choice、Quot.sound。
+[Audit.lean](Audit.lean) 检查 289 个公共接口及对象推导的类型，并遍历导入的所有本库声明及其传递公理依赖，只接受 propext、Classical.choice、Quot.sound。
 
 ## English
 
@@ -540,6 +549,15 @@ These maps act on collapsed levels. Their action on marks still has to be realiz
 
 [ordinalExtension_in_L_derives](MorassOrdinalExtension.lean) first constructs R, then adds a top of width κ⁺ to any narrow diagram satisfying retention and the two-point comparisons. Constructing one narrow diagram satisfying both conditions remains open here. Bounding individual chart domains does not bound the entire row.
 
+### Simultaneous images of a distinguished layer
+
+[collapseBound_in_L_derives](MorassCollapseBound.lean) fixes μ < κ and a layer T in L. First choose one parameter G and a larger source U. For each μ ≤ i < κ admitting an injection into μ, a single set H of size below κ contains the images j(T) of all eligible collapses at i. One ordinal d < κ also bounds every inverse chart at that row with target θ ⊆ T and domain u < κ, in the sense that u ⊆ d. Both bounds precede the choice of finite parameters. T and G need only belong to the hull.
+
+* The [two-input test](MorassInjectionTests.lean) inspects the restriction of any relation to κ × μ. The [protection lemma](MorassProtectedLayer.lean) decodes a failing pair in the hull and rules out injections from i to μ in j(T).
+* [Fixing bounded graphs](MorassGraphCollapse.lean) gives a [small reference layer](MorassSmallReference.lean) containing such an injection. Comparability places every j(T) strictly below it.
+
+The bound concerns the designated T. Controlling the whole image of U and the comparison maps requires further arguments.
+
 ### Verification
 
-Run `./verify.ps1` here, optionally passing `-YesMetaPath` after building the pinned dependencies as in [CI](../.github/workflows/lean.yml). The script writes `verification.json` for the local checkout. [Audit](Audit.lean) checks 279 named declarations and the types of the object derivations, then visits every imported project declaration. The only permitted axiom dependencies are `propext`, `Classical.choice` and `Quot.sound`.
+Run `./verify.ps1` here, optionally passing `-YesMetaPath` after building the pinned dependencies as in [CI](../.github/workflows/lean.yml). The script writes `verification.json` for the local checkout. [Audit](Audit.lean) checks 289 named declarations and the types of the object derivations, then visits every imported project declaration. The only permitted axiom dependencies are `propext`, `Classical.choice` and `Quot.sound`.

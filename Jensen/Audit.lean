@@ -1,3 +1,4 @@
+import MorassCollapseBound
 import MorassOrdinalExtension
 import MorassTerminalSystem
 import MorassClubCharts
@@ -29,6 +30,10 @@ import Lean
 section
 open YesMetaZFC YesMetaZFC.SetTheory YesMetaZFC.SetTheory.InnerModel
 open YesMetaZFC.SetTheory.Definitional.Project InfinitaryCombinatorics.Jensen
+
+example : Derives ZFL Morass.collapseBound := Morass.collapseBound_derives
+
+example : Derives ZF (Thinning.inL Morass.collapseBound) := Morass.collapseBound_in_L_derives
 
 example : Derives ZFL Morass.ordinalRows := Morass.ordinalRows_derives
 
@@ -110,6 +115,16 @@ the transitive dependencies of all declarations in this project. -/
 open Lean Elab Command in
 run_elab do
   let roots := #[
+    `InfinitaryCombinatorics.Jensen.Morass.failed_pair,
+    `InfinitaryCombinatorics.Jensen.Morass.failures,
+    `InfinitaryCombinatorics.Jensen.Morass.Failures_d.protect,
+    `InfinitaryCombinatorics.Jensen.Morass.layer_image,
+    `InfinitaryCombinatorics.Jensen.Morass.full_chart,
+    `InfinitaryCombinatorics.Jensen.Morass.fixed_graph,
+    `InfinitaryCombinatorics.Jensen.Morass.reference_layer,
+    `InfinitaryCombinatorics.Jensen.Morass.bound_images,
+    `InfinitaryCombinatorics.Jensen.Morass.collapseBound_derives,
+    `InfinitaryCombinatorics.Jensen.Morass.collapseBound_in_L_derives,
     `InfinitaryCombinatorics.Jensen.Morass.ordinal_chart,
     `InfinitaryCombinatorics.Jensen.Morass.label_row,
     `InfinitaryCombinatorics.Jensen.Morass.LabelRow_d.last,
