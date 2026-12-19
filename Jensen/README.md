@@ -1,10 +1,30 @@
-# Jensen 的平方定理、钻石与凝聚
+# L 中的平方、简化 morass、钻石与凝聚
 
 [中文](#中文) | [English](#english)
 
 ## 中文
 
 独立项目固定 [YesMetaZFC cce4b97](https://github.com/lanxinge/YesMetaZFC/tree/cce4b9748698ad67a1250d1e823a7f2bcf89574d) 和 Lean 4.36.0。与 Suslin 和 CountableSupport 共用同一上游版本。
+
+### L 中每个不可数正则基数上的简化 (κ,1)-morass
+
+**主定理**见 [MorassExistence](MorassExistence.lean)。
+`Morass.statement_derives` 给出 ZF + V=L 中的全称闭句。
+`Morass.statement_in_L_derives` 给出 ZF ⊢ “L 中每个不可数正则基数 κ 上都存在简化 (κ,1)-morass”。
+[闭句](MorassStatement.lean)要求一张图同时满足 [P0–P5](MorassDiagram.lean)，
+其顶行宽度为模型自己的 κ⁺，每个较低行的宽度和同一对低行间的映射数都小于 κ。
+
+最短阅读顺序如下。
+
+1. [构造标号](MorassLabelSpace.lean)并[保住全部顶层小极限](MorassKeepLabels.lean)。
+   [行宽](MorassSelectedWidths.lean)给出低层上界和顶层的精确值。
+2. [同一张比较表](MorassTrackTable.lean)记录所有闭初段。
+   [共同分解](MorassTrackFactor.lean)只复制一次较小的壳，得到作用在整个前缀上的同一张中间映射。
+3. [最后访问](MorassLastHit.lean)控制有界前驱。[极限秩](MorassLimitRanks.lean)
+   把端点二分送到[伴随点](MorassNumberedCompanion.lean)及[连续情形](MorassNumberedContinuity.lean)。
+4. `Network.system` 消去比较系统的输入条件。
+   [同步递归](MorassAssembly.lean)在任意模型内部建出一张带顶层的窄图。
+   下文的其他补全判据各自保留其参数。主定理不要求另给路径族或预先指定的部分标记。
 
 ### 任意无限基数的平方
 
@@ -202,7 +222,7 @@ transition_derives 与 transition_in_L_derives 在 ZF 中分别证明转移图�
 2. [Line.enumerate](MorassEnumeration.lean) 复用平方证明的内部良序枚举。[Numbered.read_map](MorassGates.lean) 以路径的序号读出旧映射。
 3. [View_d.raise](MorassLift.lean) 把两个读法移到更高的公共初段。[Extension.build](MorassLimitRow.lean) 验证新行的全部条件。
 
-在 L 中递归选取满足上述条件且最终序型为 κ⁺ 的路径族，还需要单独证明。
+顶行所用的路径族由 [MorassComparisonLine](MorassComparisonLine.lean) 从同一张位置表读出。
 
 ### 极限层的宽度与顶层补全
 
@@ -216,7 +236,7 @@ transition_derives 与 transition_in_L_derives 在 ZF 中分别证明转移图�
 
 * [Stage.minimal](MorassDescent.lean) 在模型内使用依赖选择。若有无限下降，就能在同一旧层看到整条下降序列，与该层是序数矛盾。[Closure_d.line](MorassCanopy.lean) 据此证明向下闭包是良序。
 * 给定宽度为 u 的源层，[Line.window](MorassWindows.lean) 用正则性在同一更高的旧层中同时看见指定路径之后的 u + 1 个点。[Window.bound](MorassBuffer.lean) 证明拉直的映射不能越过它们，否则其逆会把 u + 1 严格保序地嵌入 u。
-* 因而 `Room_d` 在顶层自动成立。`longChain_derives` 和 `longChain_in_L_derives` 推出同一张图的补全。这个判据仍需在 L 里构造下部图和大路径链。
+* 因而 `Room_d` 在顶层自动成立。`longChain_derives` 和 `longChain_in_L_derives` 推出同一张图的补全。主证明通过比较表提供下部图和顶层覆盖。
 
 ### 从共尾指定的坐标构造顶层
 
@@ -224,7 +244,7 @@ transition_derives 与 transition_in_L_derives 在 ZF 中分别证明转移图�
 
 因此存在两条在某个较高层重合的路径。[首次分离](MorassDivergence.lean) 必在后继层，极限层由 P4 排除。分离的两个像分居旧宽度两侧。[改用恒等映射作最后一步](MorassForkGap.lean) 仍命中 p 的坐标，且整个值域有界，给出了 `Room_d`。
 
-[cofinalTop_derives](MorassCofinal.lean) 与 `cofinalTop_in_L_derives` 进一步允许每条路径只指定共尾多个相容坐标。每对不同的指定须在某层严格分开，并由共同的映射把这对坐标送到共尾多个较高指定处。仍需在 L 中构造下方的窄图及大于 κ 的这样一族指定。
+[cofinalTop_derives](MorassCofinal.lean) 与 `cofinalTop_in_L_derives` 进一步允许每条路径只指定共尾多个相容坐标。每对不同的指定须在某层严格分开，并由共同的映射把这对坐标送到共尾多个较高指定处。该判据的输入为下部图及大于 κ 的这样一族指定。
 
 ### 初始层、后继层与有限构造
 
@@ -250,7 +270,7 @@ transition_derives 与 transition_in_L_derives 在 ZF 中分别证明转移图�
 * [稳定性](MorassTraceGap.lean) 要求沿每个标记在共尾多层上，严格前缀的像下方漏掉的点都被较早标记的投影覆盖。[良序证明](MorassGapOrder.lean) 先找能盖住待测集合某个元素的最小标记，再在稳定层最小化可见坐标。
 * [跳跃](MorassGapRoom.lean) 要求每个标记之上有一个更高标记，后者在共尾多个后继层落在前层宽度处。这排除了末标记，并为下方映射留出空间。
 
-[新层](MorassTransport.lean) 以路径向下闭包的序型为宽度。每个给定坐标处可用同一映射把该路径和它在此处可见的所有前驱送往各自的秩。ZF 可在 L 中推出此扩张定理。还需在 L 中构造能满足扩张条件且给出足够多顶层路径的系统。
+[新层](MorassTransport.lean) 以路径向下闭包的序型为宽度。每个给定坐标处可用同一映射把该路径和它在此处可见的所有前驱送往各自的秩。ZF 可在 L 中推出此扩张定理。[比较系统](MorassExistence.lean)提供迭代所用的局部条件和顶层覆盖。
 
 ### 从局部标记构造顶层
 
@@ -260,7 +280,7 @@ transition_derives 与 transition_in_L_derives 在 ZF 中分别证明转移图�
 2. [投影](MorassLabelTraces.lean) 把每个标记出现的所有位置收集成一个集合。层间映射的分解和前驱唯一性保证相容。
 3. [比较标记](MorassPatchOrder.lean) 用共同延伸上的序数决定方向。[内部单射](MorassPatchFamily.lean) 保证标记数不减少，故可调用顶层定理。
 
-若共同延伸已知，可直接用 [patchTop_derives](MorassPatchTop.lean)。两个推导都有 ZF 中相对化到 L 的版本。构造满足上述条件的 L 中的局部图仍是独立的证明义务。
+若共同延伸已知，可直接用 [patchTop_derives](MorassPatchTop.lean)。两个推导都有 ZF 中相对化到 L 的版本。此处使用给定的局部标记。
 
 ### 正则 κ 的壳与凝聚
 
@@ -270,7 +290,7 @@ transition_derives 与 transition_in_L_derives 在 ZF 中分别证明转移图�
 * [界](MorassHullBound.lean) 和 [club](MorassHullClub.lean) 用模型内部的 ω 链和正则性证明无界性，用初段捕获证明闭性。
 * [凝聚](MorassHullCollapse.lean) 给出同一层级内更早的一层 V 和坍缩 j。X、V 的大小都小于 κ。j 固定每个小于 i 的序数，将 κ 送到 i。V 由 i 和 p 的像在投影后的指令下生成。
 
-还须将不同参数得到的坍缩同时实现为下部图的层间映射。
+见 [MorassTrackFactor](MorassTrackFactor.lean) 中对不同来源的同时分解。
 
 ### κ⁺ 上的同时捕获与比较
 
@@ -280,7 +300,7 @@ transition_derives 与 transition_in_L_derives 在 ZF 中分别证明转移图�
 * [嵌套](MorassTerminalHulls.lean) 来自生成元的包含。若 i ≤ j 且 α ∈ Xⱼ(β)，则 Xᵢ(α) ⊆ Xⱼ(β)。
 * 每个 β 都有 club 多个精确交点。对满足上述包含条件的两个交点，[比较映射](MorassHullMaps.lean) 固定 i 以下的序数，将 i 送到 j，保持成员关系和层上的良序。三个嵌套壳的比较映射满足复合律。
 
-这里的映射定义在坍缩后的层上。下一步需将这些映射在标记上的作用与同一张窄图的映射族相容地实现。
+这里的映射定义在坍缩后的层上。[MorassTrack](MorassTrack.lean) 在选定标号上读出比较。
 
 ### 从同时捕获到序数上的标记图
 
@@ -290,7 +310,7 @@ transition_derives 与 transition_in_L_derives 在 ZF 中分别证明转移图�
 * [分解定理](MorassRowComparison.lean) 给出从早期图到含有其末值的后期图的唯一递增映射，保持每个标记的取值。[收集](MorassRowSet.lean) 在 κ × κ⁺ 的幂集内界定各图。
 * [两点比较](MorassPairMaps.lean) 允许另选层号和坐标。每个标记需在共尾多层保留相应原图的全部取值。为每个点和末点分别给出矩形后，前缀唯一性使一张层间映射同时满足全部要求。
 
-[ordinalExtension_in_L_derives](MorassOrdinalExtension.lean) 先构造 R，再对满足保留和两点比较条件的窄图添加宽度 κ⁺ 的顶层。仍需构造满足这两个条件的同一张窄图。单张标记图的定义域小于 κ 并不蕴含整层窄。
+[ordinalExtension_in_L_derives](MorassOrdinalExtension.lean) 先构造 R，再对满足保留和两点比较条件的窄图添加宽度 κ⁺ 的顶层。这个判据以满足两个条件的同一张图为输入。单张标记图的定义域小于 κ 并不蕴含整层窄。
 
 ### 同一行上指定层的像
 
@@ -299,13 +319,13 @@ transition_derives 与 transition_in_L_derives 在 ZF 中分别证明转移图�
 * [两输入检验](MorassInjectionTests.lean) 只看候选关系与 κ × μ 的交。一次失败用一个有序对编码。[保护引理](MorassProtectedLayer.lean) 在壳中解出这一对，证明 j(T) 中没有从 i 到 μ 的单射。
 * [有界图不动性](MorassGraphCollapse.lean) 给出一个[小参照层](MorassSmallReference.lean)，其中确实有这样的单射。层的可比性迫使每个 j(T) 都是参照层的元素。
 
-这个界适用于指定的 T。源层 U 的整个像和层间比较映射仍需分别处理。
+这个界适用于指定的 T。完整行宽见 [MorassSelectedWidths](MorassSelectedWidths.lean)。
 
 ### 对所有不可数正则 κ 同时控制每一行的定义域
 
 [boundedCharts_in_L_derives](MorassBoundedCharts.lean) 给出满足 `OrdinalFamily_d` 的同一个 Q，同时满足对每个 i < κ，存在 d < κ，使该行每个图的定义域都包含于 d。每个终点仍在闭无界多行出现，较小标记仍被最终捕获，比较映射仍唯一。
 
-[筛选](MorassChartSelection.lean) 保留带坍缩见证的完整图，去掉有界首段。若 κ 是后继基数，在尾段应用指定层的统一界。若 κ 是极限基数，[较小正则基数](MorassRowCardinals.lean) 直接控制每个壳的大小。定义域的上界仍未给出能同时实现所有比较映射的窄图。
+[筛选](MorassChartSelection.lean) 保留带坍缩见证的完整图，去掉有界首段。若 κ 是后继基数，在尾段应用指定层的统一界。若 κ 是极限基数，[较小正则基数](MorassRowCardinals.lean) 直接控制每个壳的大小。主构造用统一截点控制整行标号。
 
 ### 同一行的公共前缀
 
@@ -317,19 +337,19 @@ transition_derives 与 transition_in_L_derives 在 ZF 中分别证明转移图�
 
 [factorCharts_in_L_derives](MorassBoundedCharts.lean) 在同一个有界且具有公共前缀的图族上给出初段唯一分解。设 i ≤ j 且 F(x) = H(y)，其中 F、H 分别位于 i、j 行。则存在唯一的递增映射 f，定义域为 x + 1，满足 H ∘ f 在这个初段上等于 F，并且 f(x) = y。公共值可在两张图的内部。
 
-[迹的单调性](MorassTraceMonotone.lean) 给出先前各值的出现位置。[初段分解](MorassInitialComparison.lean) 与原有的末点分解共用 [factor_on](MorassRowComparison.lean)。[比较映射的相容性](MorassFactorPrefix.lean) 适用于目标的公共标记。若两个目标仅坐标相同，还需要额外论证。
+[迹的单调性](MorassTraceMonotone.lean) 给出先前各值的出现位置。[初段分解](MorassInitialComparison.lean) 与原有的末点分解共用 [factor_on](MorassRowComparison.lean)。[比较映射的相容性](MorassFactorPrefix.lean) 适用于目标的公共标记。仅坐标相同的情况见下节。
 
 ### 不同目标图落在同一位置时的相容性
 
 `canonicalCharts_in_L_derives` 在同一族图上给出 `CoordinateAgreement_d`。两个比较映射可以有不同的定义域和不同的目标图。若它们从同一行出发，在同一较高行取到相同位置，则原像相同，此前所有位置的像也相同。无需假设该位置上的两个标签相等。
 
-先读 `MorassRejection` 和 `MorassFirstInjection` 中对较早候选的反例，再读 `MorassInjectionImage` 中最小注入在坍缩下的保持。`MorassCanonicalRead` 用该注入恢复可见初段。`MorassFactorRead` 将同一规则传给比较映射。`MorassCoordinateAgreement` 由值域恢复原像。这些是初段映射，延伸到全行以及在极限行上的共同分解仍需证明。
+先读 `MorassRejection` 和 `MorassFirstInjection` 中对较早候选的反例，再读 `MorassInjectionImage` 中最小注入在坍缩下的保持。`MorassCanonicalRead` 用该注入恢复可见初段。`MorassFactorRead` 将同一规则传给比较映射。`MorassCoordinateAgreement` 由值域恢复原像。此处的映射只作用于初段。
 
 ### 同一组窄行上的初段系统
 
 `segments_in_L_derives` 同时给出一组标记和保留下来的整张终端图族。每行的标记向下封闭且有小于 κ 的统一界。任意非末标记都有共尾多前驱。对具有共尾多前驱的点，任意更小坐标都可由任意给定行以上的前驱覆盖。顶行的每个点也满足这一性质。
 
-沿 `MorassReadingProducts` → `MorassClosedSegment` 阅读复合、截断和经中间前驱的唯一分解。在 `MorassViableRows` 中取满足前驱条件的最大标记集。`MorassMarkClub` 用 YesMetaZFC 的二元闭点定理，`MorassRetainedEnds` 按终端标签归纳，证明每个标签在闭无界多行仍是某张图的终点。`MorassSegmentCoverage`、`MorassFilteredCharts` 和 `MorassSegmentSystem` 给出覆盖、保留以及对象语言结论。这里的初段有最后一点，比较映射尚未延伸为满足后继分裂和极限共同分解的整行映射。
+沿 `MorassReadingProducts` → `MorassClosedSegment` 阅读复合、截断和经中间前驱的唯一分解。在 `MorassViableRows` 中取满足前驱条件的最大标记集。`MorassMarkClub` 用 YesMetaZFC 的二元闭点定理，`MorassRetainedEnds` 按终端标签归纳，证明每个标签在闭无界多行仍是某张图的终点。`MorassSegmentCoverage`、`MorassFilteredCharts` 和 `MorassSegmentSystem` 给出覆盖、保留以及对象语言结论。这里的初段有最后一点。主构造用下文的同步递归延伸到整行。
 
 ### 有最大标记的中间极限行
 
@@ -353,7 +373,7 @@ transition_derives 与 transition_in_L_derives 在 ZF 中分别证明转移图�
 `MorassComparisonPaths` 和 `MorassComparisonRays` 用低行实现和消去律确定唯一路径及其共同矩形，
 允许在图中插入额外的行。`ThreadLine.bijection` 在模型内给出标签到路径的双射。
 `comparisonTop_derives` 在 ZFL 中构造比较表，并证明只要在一个可直化的窄下图中实现低行比较，
-就能得到 κ⁺ 条路径和完整顶行。这里仍须构造该下图及位置表。
+就能得到 κ⁺ 条路径和完整顶行。主构造以 [MorassTrackTable](MorassTrackTable.lean) 作为比较表。
 
 ### 共尾节点的同时实现
 
@@ -397,7 +417,7 @@ transition_derives 与 transition_in_L_derives 在 ZF 中分别证明转移图�
 [MorassAssembly](MorassAssembly.lean) 给出 ZFC 中的转换和 ZF 中相对化到 L 的版本。
 输入 [ComparisonSystem_d](MorassRowRecord.lean) 只规定源行、局部比较和顶层覆盖。
 在非零极限层需要分支消去、前段相容以及 `RowDemand_d`。输出是同一个内部模型
-中的 `Exists_d`，即满足 P0–P5 的完整简化 morass。尚需在 L 中给出满足输入条件的表。
+中的 `Exists_d`，即满足 P0–P5 的完整简化 morass。[Network.system](MorassExistence.lean) 在 L 中提供这张表。
 
 * [记录](MorassRecordLifts.lean) 同时恢复旧比较的全映射和空隙界。
 * [极限步](MorassBlockLimit.lean) 同时放置所有标记。第 i 步保留到 i + 2 层。
@@ -411,7 +431,7 @@ transition_derives 与 transition_in_L_derives 在 ZF 中分别证明转移图�
 [行长](MorassMarkLengths.lean)取该行所有标记所成的序数。
 [拼接](MorassEndAssembly.lean)用既有覆盖定理处理每个严格初段，再调用整图递归。
 
-对有前驱、前驱高度有界的最后一个标记，还需验证 [LastMarkRule_d](MorassEndRule.lean)。
+这个判据对有前驱、前驱高度有界的最后一个标记保留假设 [LastMarkRule_d](MorassEndRule.lean)。
 它要求有最高来源。若来源坐标是极限序数，还需要同前缀的较低落点，
 或者连续且满足延迟条件。对象定理 `endAssembly` 保留这个前提。
 
@@ -427,7 +447,7 @@ transition_derives 与 transition_in_L_derives 在 ZF 中分别证明转移图�
 * [统一层次](MorassBoundStage.lean)和[闭点](MorassReflectingClub.lean)给出无界性。
   [极限闭性](MorassReflectingHull.lean)给出[界内最高来源](MorassGreatestSource.lean)。
 
-这个结论针对给定的可生成位置。把这些位置排成相容的比较表仍需额外构造。
+这个结论针对给定的可生成位置。位置之间的相容性由下文的比较检验保证。
 
 ### 后继基数上的闭无界集
 
@@ -454,7 +474,7 @@ transition_derives 与 transition_in_L_derives 在 ZF 中分别证明转移图�
 * 若迹有界且 X 含有较早的载体和单射表，
   [移到迹的上确界](MorassCompanionLocation.lean)后严格初段的迹逐点不变。
 
-此处处理的是序数迹。应用到比较表还须保证选取的标记及其重编号与迹相容。
+此处处理的是序数迹。[MorassTraceType](MorassTraceType.lean) 记录迹在中间图中的序型。
 
 ### 端点的局部见证
 
@@ -468,7 +488,7 @@ transition_derives 与 transition_in_L_derives 在 ZF 中分别证明转移图�
 [小层判据](MorassSmallLayer.lean)。对反射包，投影端点是小层的极限
 当且仅当原迹中小层共尾出现。在不连续情形，迹的上确界同样是小层的极限。
 [局部端点定理](MorassLocalEndpoints.lean)由此构造严格迹相同的伴随端点，
-无须预设整张单射表。比较映射仍需选取相容标记并验证中间层的访问条件。
+无须预设整张单射表。标号的选择与中间层访问见 [MorassKeepLabels](MorassKeepLabels.lean)。
 
 ### 固定高度上的首次覆盖
 
@@ -482,7 +502,7 @@ transition_derives 与 transition_in_L_derives 在 ZF 中分别证明转移图�
 就覆盖 β，故真切段的迹有界。[坍缩高度](MorassSmallBarrier.lean)严格小于 β，
 由此得到对所有种子同时有效的[低层检验](MorassCutControl.lean)。
 [连续情形的不动点定理](MorassContinuousSeed.lean)要求比较包能看到这些检验，
-并且中间种子通过低层检验。构造满足条件的比较映射及验证各行公理仍需另证。
+并且中间种子通过低层检验。编号后的应用见 [MorassNumberedContinuity](MorassNumberedContinuity.lean)。
 
 ### 一次坍缩下的比较映射
 
@@ -493,7 +513,7 @@ transition_derives 与 transition_in_L_derives 在 ZF 中分别证明转移图�
 
 [坍缩的唯一性](MorassVisibleReduction.lean)和[界的反射](MorassCutReflection.lean)
 使复合和消去能用同一次检验。[低层检验](MorassLowerTests.lean)还跟踪
-参数在较小载体上的恢复。比较包的存在及其组成的各行公理另需证明。
+参数在较小载体上的恢复。存在性见 [MorassCrossingSupply](MorassCrossingSupply.lean)。
 
 ### 比较映射的共同坍缩图
 
@@ -502,7 +522,7 @@ transition_derives 与 transition_in_L_derives 在 ZF 中分别证明转移图�
 [低层限制](MorassWindowRestriction.lean)使用完整指令序，
 [界的传递](MorassLayerBounds.lean)保证小层的极限在两个方向都被识别。
 [初段引理](MorassBranchSlice.lean)证明较早点的比较仍满足全部低层检验。
-本定理从一次满足检验的比较出发。要得到 morass 还需构造足够多的比较并验证行公理。
+本定理从一次满足检验的比较出发。下节在顶层给出足够多的比较。
 
 ### 顶行的比较映射
 
@@ -524,7 +544,7 @@ transition_derives 与 transition_in_L_derives 在 ZF 中分别证明转移图�
 若较大种子已经访问原像中共尾多个较早标号，它也能访问原端点。
 关键是[切片等式](MorassExactSlice.lean)，它让每次有限检验都能送到
 [同一较早载体](MorassContinuousSample.lean)中完成。
-这些结论针对原始标号。把它们转为窄行编号后的端点公理还需要行的构造。
+这些结论针对原始标号。编号后的端点公理见 [Network.limits](MorassNumberedContinuity.lean)。
 
 ### 下层宽度与比较分解
 
@@ -555,13 +575,36 @@ transition_derives 与 transition_in_L_derives 在 ZF 中分别证明转移图�
 
 本目录运行 `./verify.ps1`，或按[工作流](../.github/workflows/lean.yml)构建固定依赖后，运行 `./verify.ps1 -YesMetaPath <上游目录>`。脚本在本地生成 `verification.json`，请按提交核对实际检查记录。
 
-[Audit.lean](Audit.lean) 检查 935 个公共接口及对象推导的类型，并遍历导入的所有本库声明及其传递公理依赖，只接受 propext、Classical.choice、Quot.sound。
+[Audit.lean](Audit.lean) 检查 951 个公共接口及对象推导的类型，并遍历导入的所有本库声明及其传递公理依赖，只接受 propext、Classical.choice、Quot.sound。
 
 ## English
 
-**Jensen’s square theorem, diamond and condensation**
+**Square, simplified morasses, diamond and condensation in L**
 
 This project uses Lean 4.36.0 and [YesMetaZFC cce4b97](https://github.com/lanxinge/YesMetaZFC/tree/cce4b9748698ad67a1250d1e823a7f2bcf89574d). Suslin and CountableSupport share this pin.
+
+### Simplified (κ,1)-morasses at every regular uncountable cardinal in L
+
+[MorassExistence](MorassExistence.lean) proves the [universal sentence](MorassStatement.lean).
+`Morass.statement_derives` works over ZF + V=L.
+`Morass.statement_in_L_derives` proves its relativization to L over ZF.
+A single [diagram](MorassDiagram.lean) satisfies P0–P5. Its top has width κ⁺
+computed in the model. Every lower width and every family of maps between
+two lower levels has size strictly less than κ.
+
+A short route through the proof follows.
+
+1. [Choose labels](MorassLabelSpace.lean) and [retain all top small limits](MorassKeepLabels.lean).
+   [Number the rows](MorassSelectedWidths.lean) with bounded lower widths and the exact top width.
+2. [One table](MorassTrackTable.lean) records all closed initial segments.
+   [Simultaneous factorization](MorassTrackFactor.lean) copies the smaller hull once
+   to obtain one intermediate map on the entire prefix.
+3. Use the [last visit](MorassLastHit.lean) for bounded predecessors.
+   [Limit ranks](MorassLimitRanks.lean) transfer the endpoint dichotomy to the
+   [companion](MorassNumberedCompanion.lean) and [continuous](MorassNumberedContinuity.lean) cases.
+4. `Network.system` supplies every hypothesis of the [simultaneous recursion](MorassAssembly.lean)
+   inside the model. The other completion criteria below have their own inputs.
+   The main theorem needs no preassigned path family or partial labelling.
 
 ### Square at every infinite cardinal
 
@@ -709,7 +752,7 @@ The seven witness tests in [ScheduleTasks](ScheduleTasks.lean) handle pairs, uni
 2. [Line.enumerate](MorassEnumeration.lean) reuses the internal ranking theorem from the square proof. [Numbered.read_map](MorassGates.lean) interprets an old map by path ranks.
 3. [View_d.raise](MorassLift.lean) lets two maps share a later prefix. [Extension.build](MorassLimitRow.lean) verifies all row clauses.
 
-The recursive choice of these families in L with final order type κ⁺ remains a separate existence problem.
+The terminal family is read from a single position table in [MorassComparisonLine](MorassComparisonLine.lean).
 
 ### Widths and the terminal row
 
@@ -723,7 +766,7 @@ At height κ, [Numbered.terminal](MorassHeights.lean) bounds each proper initial
 
 * [Stage.minimal](MorassDescent.lean) uses dependent choice in the model. An infinite descent would appear at a single old row, contradicting its ordinal order. Thus [Closure_d.line](MorassCanopy.lean) gives a well-ordered downward closure.
 * For a source of width u, [Line.window](MorassWindows.lean) uses regularity to see u + 1 points above a given path simultaneously in one later row. [Window.bound](MorassBuffer.lean) shows that a straightened map cannot overshoot them. Its inverse would embed u + 1 into u in increasing order.
-* This proves `Room_d` at the top. The endpoints `longChain_derives` and `longChain_in_L_derives` complete the same diagram. Constructing the lower diagram and the large chain in L remains necessary.
+* This proves `Room_d` at the top. The endpoints `longChain_derives` and `longChain_in_L_derives` complete the same diagram. The main proof obtains the lower diagram and terminal coverage via the comparison table.
 
 ### Completing the top from cofinal prescriptions
 
@@ -731,7 +774,7 @@ At height κ, [Numbered.terminal](MorassHeights.lean) bounds each proper initial
 
 Two such paths therefore still agree at some later row. Their [first disagreement](MorassDivergence.lean) occurs at a successor by P4. The two images straddle the old width. [Using the identity for the last step](MorassForkGap.lean) still hits the coordinate of p and bounds the whole range, proving `Room_d`.
 
-[cofinalTop_derives](MorassCofinal.lean) and `cofinalTop_in_L_derives` allow only cofinally many compatible points per path. Distinct prescriptions must separate at a common row, with a single map carrying both points to the prescribed pair at cofinally many later rows. The remaining existence problem in L is to build the narrow lower diagram and more than κ such prescriptions.
+[cofinalTop_derives](MorassCofinal.lean) and `cofinalTop_in_L_derives` allow only cofinally many compatible points per path. Distinct prescriptions must separate at a common row, with a single map carrying both points to the prescribed pair at cofinally many later rows. This criterion takes a narrow lower diagram and more than κ such prescriptions as inputs.
 
 ### Initial and successor rows and finite constructions
 
@@ -757,7 +800,7 @@ Two such paths therefore still agree at some later row. Their [first disagreemen
 * [Stability](MorassTraceGap.lean) holds cofinally along each mark. Points missed below images of the strict prefix must be covered by projections of earlier marks. The [well-order proof](MorassGapOrder.lean) first chooses the least mark bounding a member of a test set, then minimizes visible coordinates at a stable row.
 * [Jumps](MorassGapRoom.lean) require a higher mark above each mark that lands at the preceding width at cofinally many successor stages. This excludes a last mark and leaves room for maps below it.
 
-The [new row](MorassTransport.lean) has width equal to the order type of the downward closure. At a given coordinate one map carries a path and all its visible predecessors to their respective ranks. ZF proves the extension theorem in L. Constructing a system in L meeting extension requirements and yielding enough terminal paths remains open here.
+The [new row](MorassTransport.lean) has width equal to the order type of the downward closure. At a given coordinate one map carries a path and all its visible predecessors to their respective ranks. ZF proves the extension theorem in L. The [comparison system](MorassExistence.lean) supplies the local conditions and terminal coverage.
 
 ### Constructing the top row from partial labellings
 
@@ -767,7 +810,7 @@ The [new row](MorassTransport.lean) has width equal to the order type of the dow
 2. [Projection](MorassLabelTraces.lean) collects the occurrences of a label into a set. Factorization and uniqueness of predecessors give coherence.
 3. [Comparison of labels](MorassPatchOrder.lean) orients each pair by the ordinal order in a common refinement. An [internal injection](MorassPatchFamily.lean) preserves the size bound needed for terminal extension.
 
-When common refinements are available directly, use [patchTop_derives](MorassPatchTop.lean). Both derivations have versions relativized to L over ZF. Constructing suitable partial labellings in L remains a separate obligation.
+When common refinements are available directly, use [patchTop_derives](MorassPatchTop.lean). Both derivations have versions relativized to L over ZF. This criterion uses a given partial labelling.
 
 ### Hulls and condensation at regular κ
 
@@ -777,7 +820,7 @@ When common refinements are available directly, use [patchTop_derives](MorassPat
 * The [bound](MorassHullBound.lean) and [club argument](MorassHullClub.lean) use an internal ω-chain and regularity for unboundedness, and initial capture for closure.
 * [Condensation](MorassHullCollapse.lean) yields an earlier level V in the same archive and a collapse j. Both X and V have size below κ. The map j fixes every ordinal below i and takes κ to i. The projected instructions generate V from i and the image of p.
 
-Realizing the comparisons between collapses for different parameters simultaneously in the lower diagram remains to be done.
+See [MorassTrackFactor](MorassTrackFactor.lean) for simultaneous factorization.
 
 ### Simultaneous capture and comparison below κ⁺
 
@@ -787,7 +830,7 @@ Realizing the comparisons between collapses for different parameters simultaneou
 * [Nesting](MorassTerminalHulls.lean) follows from inclusion of the generators. If i ≤ j and α ∈ Xⱼ(β), then Xᵢ(α) ⊆ Xⱼ(β).
 * Each β has club many exact intersections. For two such intersections satisfying the inclusion conditions, the [comparison map](MorassHullMaps.lean) fixes ordinals below i, sends i to j and preserves both membership and the level order. Comparisons of three nested hulls compose.
 
-These maps act on collapsed levels. Their action on marks still has to be realized coherently by maps of a single narrow diagram.
+These maps act on collapsed levels. [MorassTrack](MorassTrack.lean) reads the action on selected labels.
 
 ### Ordinal charts from simultaneous capture
 
@@ -797,7 +840,7 @@ These maps act on collapsed levels. Their action on marks still has to be realiz
 * [Factorization](MorassRowComparison.lean) gives the unique increasing map from an earlier chart into a later chart containing its endpoint, preserving all labels. The [collection argument](MorassRowSet.lean) bounds the charts by the power set of κ × κ⁺.
 * [Two-point comparisons](MorassPairMaps.lean) allow reindexing heights and coordinates. For each endpoint retain the range of a corresponding original chart cofinally often. Separate rectangles for each point and the endpoint suffice by prefix uniqueness.
 
-[ordinalExtension_in_L_derives](MorassOrdinalExtension.lean) first constructs R, then adds a top of width κ⁺ to any narrow diagram satisfying retention and the two-point comparisons. Constructing one narrow diagram satisfying both conditions remains open here. Bounding individual chart domains does not bound the entire row.
+[ordinalExtension_in_L_derives](MorassOrdinalExtension.lean) first constructs R, then adds a top of width κ⁺ to any narrow diagram satisfying retention and the two-point comparisons. This criterion takes a single diagram satisfying both conditions as input. Bounding individual chart domains does not bound the entire row.
 
 ### Simultaneous images of a distinguished layer
 
@@ -806,13 +849,13 @@ These maps act on collapsed levels. Their action on marks still has to be realiz
 * The [two-input test](MorassInjectionTests.lean) inspects the restriction of any relation to κ × μ. The [protection lemma](MorassProtectedLayer.lean) decodes a failing pair in the hull and rules out injections from i to μ in j(T).
 * [Fixing bounded graphs](MorassGraphCollapse.lean) gives a [small reference layer](MorassSmallReference.lean) containing such an injection. Comparability places every j(T) strictly below it.
 
-The bound concerns the designated T. Controlling the whole image of U and the comparison maps requires further arguments.
+The bound concerns the designated T. For the widths of entire rows see [MorassSelectedWidths](MorassSelectedWidths.lean).
 
 ### Bounding each row at every regular uncountable κ
 
 [boundedCharts_in_L_derives](MorassBoundedCharts.lean) gives one Q satisfying `OrdinalFamily_d` with a common bound d < κ for the domains of all charts at each i < κ. It retains club occurrence of every endpoint, eventual capture of each predecessor and unique comparison maps.
 
-[Selection](MorassChartSelection.lean) keeps complete graphs backed by collapses and discards a bounded initial segment. At a successor cardinal the protected layer controls the tail. At a limit cardinal [smaller regular cardinals](MorassRowCardinals.lean) bound the hulls directly. Realizing the comparisons in a single narrow diagram remains a separate step.
+[Selection](MorassChartSelection.lean) keeps complete graphs backed by collapses and discards a bounded initial segment. At a successor cardinal the protected layer controls the tail. At a limit cardinal [smaller regular cardinals](MorassRowCardinals.lean) bound the hulls directly. The main construction uses a uniform cutoff on all labels in a row.
 
 ### Common prefixes within a row
 
@@ -824,19 +867,19 @@ The [reverse table](MorassReverseTable.lean) lets the existing inverse lookup re
 
 [factorCharts_in_L_derives](MorassBoundedCharts.lean) gives unique initial factors for the same bounded family with common prefixes. Let i ≤ j with charts F and H on those rows and F(x) = H(y). There is a unique increasing f on x + 1 for which H ∘ f agrees with F throughout that segment. It sends x to y. The common value can be internal to both charts.
 
-[Trace monotonicity](MorassTraceMonotone.lean) locates the earlier values. [Initial factorization](MorassInitialComparison.lean) uses [factor_on](MorassRowComparison.lean) just as endpoint factorization does. [Factor agreement](MorassFactorPrefix.lean) requires a shared target label. Agreement at a mere coincidence of target coordinates needs further work.
+[Trace monotonicity](MorassTraceMonotone.lean) locates the earlier values. [Initial factorization](MorassInitialComparison.lean) uses [factor_on](MorassRowComparison.lean) just as endpoint factorization does. [Factor agreement](MorassFactorPrefix.lean) requires a shared target label. The next section treats coincident target coordinates.
 
 ### Agreement at a coordinate across target charts
 
 `canonicalCharts_in_L_derives` supplies `CoordinateAgreement_d` on the same family. Two factors between the same rows may have different domains and different target charts. If they hit the same coordinate, they have the same preimage there and agree at all earlier points. The two labels at that coordinate need not be equal.
 
-Start with the failures of earlier candidates in `MorassRejection` and `MorassFirstInjection`. In `MorassInjectionImage` the least injection stays least under collapse. `MorassCanonicalRead` recovers the visible part of each prefix, `MorassFactorRead` passes the rule to factors, and `MorassCoordinateAgreement` recovers the preimages from the range. Extension to full arrows and common factorization at limits are separate obligations.
+Start with the failures of earlier candidates in `MorassRejection` and `MorassFirstInjection`. In `MorassInjectionImage` the least injection stays least under collapse. `MorassCanonicalRead` recovers the visible part of each prefix, `MorassFactorRead` passes the rule to factors, and `MorassCoordinateAgreement` recovers the preimages from the range. These maps act on initial segments.
 
 ### A system of closed segments on the same narrow rows
 
 `segments_in_L_derives` supplies one set of marked coordinates and a retained family of whole terminal charts. Each row is downward closed and bounded below κ. Every nonfinal mark has cofinally many predecessors. Where predecessors are cofinal, they cover any prescribed smaller coordinate from arbitrarily high rows. This also holds at every point of the top row.
 
-Read `MorassReadingProducts` and `MorassClosedSegment` for composition, restriction and cancellation through an intermediate predecessor. `MorassViableRows` takes the largest set satisfying the predecessor condition. `MorassMarkClub` uses the binary closure theorem from YesMetaZFC. `MorassRetainedEnds` inducts on terminal labels to show that each remains an endpoint on a club. Continue to `MorassSegmentCoverage`, `MorassFilteredCharts` and `MorassSegmentSystem` for coverage, retention and the object sentence. The comparison maps have a last input. Extending them to full rows with successor forks and limit joins remains separate.
+Read `MorassReadingProducts` and `MorassClosedSegment` for composition, restriction and cancellation through an intermediate predecessor. `MorassViableRows` takes the largest set satisfying the predecessor condition. `MorassMarkClub` uses the binary closure theorem from YesMetaZFC. `MorassRetainedEnds` inducts on terminal labels to show that each remains an endpoint on a club. Continue to `MorassSegmentCoverage`, `MorassFilteredCharts` and `MorassSegmentSystem` for coverage, retention and the object sentence. The comparison maps have a last input. The main construction uses simultaneous recursion to extend the comparisons to whole rows.
 
 ### Intermediate limits with a greatest mark
 
@@ -866,8 +909,8 @@ rows to determine unique paths and joint rectangles even across
 inserted rows. `ThreadLine.bijection` is the internal bijection from
 labels to paths. In ZFL, `comparisonTop_derives` constructs the comparison
 table and obtains κ⁺ paths and the full top row given a simultaneous
-realization below κ. Constructing the straightenable narrow diagram
-and its position table remains a separate obligation.
+realization below κ. The main construction takes its comparisons from
+[MorassTrackTable](MorassTrackTable.lean).
 
 ### Simultaneous realization at cofinal nodes
 
@@ -925,7 +968,7 @@ its relativization to L over ZF. The input [ComparisonSystem_d](MorassRowRecord.
 specifies source rows, local comparisons and terminal coverage. At a
 nonzero limit it requires cancellation, coherent prefixes and
 `RowDemand_d`. The output is `Exists_d` in the same model, including
-P0–P5. Producing such a table in L remains a separate obligation.
+P0–P5. [Network.system](MorassExistence.lean) supplies this table in L.
 
 * [Records](MorassRecordLifts.lean) recover full maps and gap bounds.
 * The [limit step](MorassBlockLimit.lean) places all marks together.
@@ -941,7 +984,7 @@ largest viable marking. The [row length](MorassMarkLengths.lean) is the
 ordinal of all marks on that row. [Assembly](MorassEndAssembly.lean)
 uses coverage for every proper initial part and then the full recursion.
 
-[LastMarkRule_d](MorassEndRule.lean) remains to be checked at a last
+This criterion assumes [LastMarkRule_d](MorassEndRule.lean) at a last
 mark whose predecessor levels are nonempty and bounded. It requires a
 greatest source. For a limit source coordinate it also requires a lower
 endpoint with the same prefix, or continuity with delayed visits.
@@ -963,8 +1006,8 @@ the β-trace and the least generator over i. β may have cofinality ω.
   give unboundedness. [Limit closure](MorassReflectingHull.lean)
   gives a [greatest source below a bound](MorassGreatestSource.lean).
 
-This applies to a given generated location. Organizing the locations
-into one coherent comparison table requires a further construction.
+This applies to a given generated location. The comparison tests below
+ensure coherence across locations.
 
 ### A club at the successor cardinal
 
@@ -1001,8 +1044,7 @@ location generated over κ.
   [moving to the supremum](MorassCompanionLocation.lean) preserves the
   strict ordinal trace pointwise.
 
-Applying this to comparison tables still requires compatibility of
-the marks and their numbering with the traces.
+[MorassTraceType](MorassTraceType.lean) records how order types behave in intermediate charts.
 
 ### Local witnesses for endpoints
 
@@ -1020,8 +1062,8 @@ endpoint is a limit of small layers precisely when small layers occur
 cofinally in the original trace. In the discontinuous case this also
 holds at its supremum, and [local endpoints](MorassLocalEndpoints.lean)
 supply a companion with the same strict trace without a table of
-injections. The remaining comparison problem is to choose coherent
-marks and verify the intermediate visits.
+injections. For label selection and intermediate visits see
+[MorassKeepLabels](MorassKeepLabels.lean).
 
 ### First coverage over a fixed height
 
@@ -1039,8 +1081,8 @@ has bounded trace. Its [collapse](MorassSmallBarrier.lean) lies below β,
 giving a [lower test](MorassCutControl.lean) for all seeds at once.
 The [continuous seed theorem](MorassContinuousSeed.lean) applies when
 the comparison sees these tests and the intermediate seed is fixed
-on the lower carriers. Constructing comparisons with these properties
-and verifying the row laws are separate steps.
+on the lower carriers. For the application to numbered rows
+see [MorassNumberedContinuity](MorassNumberedContinuity.lean).
 
 ### Comparisons through a single collapse
 
@@ -1053,8 +1095,8 @@ tests before and after collapse.
 [Uniqueness of collapse](MorassVisibleReduction.lean) and
 [reflection of bounds](MorassCutReflection.lean) handle composition
 and cancellation together. [Lower tests](MorassLowerTests.lean)
-track recovery on smaller carriers as well. Existence of these hulls
-and the row axioms still require separate proofs.
+track recovery on smaller carriers as well. For existence see
+[MorassCrossingSupply](MorassCrossingSupply.lean).
 
 ### A common chart for comparisons
 
@@ -1065,8 +1107,7 @@ for every smaller seed in both directions. The [restriction](MorassWindowRestric
 uses the full lower instruction order. [Layer bounds](MorassLayerBounds.lean)
 identify limits of small layers on both sides. The [initial segment lemma](MorassBranchSlice.lean)
 retains all lower tests. The theorem starts from a comparison satisfying
-these tests. Constructing enough such comparisons and verifying the row
-laws are further obligations.
+these tests. The next section supplies enough comparisons at the top.
 
 ### Comparisons to the top row
 
@@ -1092,8 +1133,8 @@ at the supremum with the same strict trace. If a larger seed
 visits cofinally many earlier labels in the image, it visits the
 endpoint itself. The [exact slice lemma](MorassExactSlice.lean)
 allows each finite test to be performed on [one earlier carrier](MorassContinuousSample.lean).
-These are laws on the raw labels. Applying them to numbered narrow
-rows requires a separate row construction.
+These are laws on the raw labels. For the numbered versions see
+[Network.limits](MorassNumberedContinuity.lean).
 
 ### Bounded rows and factorization
 
@@ -1126,4 +1167,4 @@ is a subset of θ × θ. Collect them in [one internal table](MorassTrackTable.l
 
 ### Verification
 
-Run `./verify.ps1` here, optionally passing `-YesMetaPath` after building the pinned dependencies as in [CI](../.github/workflows/lean.yml). The script writes `verification.json` for the local checkout. [Audit](Audit.lean) checks 935 named declarations and the types of the object derivations, then visits every imported project declaration. The only permitted axiom dependencies are `propext`, `Classical.choice` and `Quot.sound`.
+Run `./verify.ps1` here, optionally passing `-YesMetaPath` after building the pinned dependencies as in [CI](../.github/workflows/lean.yml). The script writes `verification.json` for the local checkout. [Audit](Audit.lean) checks 951 named declarations and the types of the object derivations, then visits every imported project declaration. The only permitted axiom dependencies are `propext`, `Classical.choice` and `Quot.sound`.
