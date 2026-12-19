@@ -347,11 +347,19 @@ transition_derives 与 transition_in_L_derives 在 ZF 中分别证明转移图�
 `Stage.straight_includes` 证明直化本身就蕴含包含映射的存在。
 没有标记时，`MorassUnmarkedLimit` 用原来的行并集继续递归。
 
+### 从同一张位置表读出顶行
+
+`MorassSegmentTable` 收集所有标记间的闭初段比较，包括进入顶行的比较。
+`MorassComparisonPaths` 和 `MorassComparisonRays` 用低行实现和消去律确定唯一路径及其共同矩形，
+允许在图中插入额外的行。`ThreadLine.bijection` 在模型内给出标签到路径的双射。
+`comparisonTop_derives` 在 ZFL 中构造比较表，并证明只要在一个可直化的窄下图中实现低行比较，
+就能得到 κ⁺ 条路径和完整顶行。这里仍须构造该下图及位置表。
+
 ### 验收
 
 本目录运行 `./verify.ps1`，或按[工作流](../.github/workflows/lean.yml)构建固定依赖后，运行 `./verify.ps1 -YesMetaPath <上游目录>`。脚本在本地生成 `verification.json`，请按提交核对实际检查记录。
 
-[Audit.lean](Audit.lean) 检查 365 个公共接口及对象推导的类型，并遍历导入的所有本库声明及其传递公理依赖，只接受 propext、Classical.choice、Quot.sound。
+[Audit.lean](Audit.lean) 检查 377 个公共接口及对象推导的类型，并遍历导入的所有本库声明及其传递公理依赖，只接受 propext、Classical.choice、Quot.sound。
 
 ## English
 
@@ -653,6 +661,18 @@ and convexity of slides above the greatest mark. By `Stage.straight_includes`,
 straightening already implies the existence of inclusion maps.
 `MorassUnmarkedLimit` uses the union of the old rows when there are no marks.
 
+### Reading the terminal row from one position table
+
+`MorassSegmentTable` collects the closed comparisons between marks,
+including those into the top. `MorassComparisonPaths` and
+`MorassComparisonRays` use cancellation and realization at earlier
+rows to determine unique paths and joint rectangles even across
+inserted rows. `ThreadLine.bijection` is the internal bijection from
+labels to paths. In ZFL, `comparisonTop_derives` constructs the comparison
+table and obtains κ⁺ paths and the full top row given a simultaneous
+realization below κ. Constructing the straightenable narrow diagram
+and its position table remains a separate obligation.
+
 ### Verification
 
-Run `./verify.ps1` here, optionally passing `-YesMetaPath` after building the pinned dependencies as in [CI](../.github/workflows/lean.yml). The script writes `verification.json` for the local checkout. [Audit](Audit.lean) checks 365 named declarations and the types of the object derivations, then visits every imported project declaration. The only permitted axiom dependencies are `propext`, `Classical.choice` and `Quot.sound`.
+Run `./verify.ps1` here, optionally passing `-YesMetaPath` after building the pinned dependencies as in [CI](../.github/workflows/lean.yml). The script writes `verification.json` for the local checkout. [Audit](Audit.lean) checks 377 named declarations and the types of the object derivations, then visits every imported project declaration. The only permitted axiom dependencies are `propext`, `Classical.choice` and `Quot.sound`.
