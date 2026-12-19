@@ -1,3 +1,4 @@
+import MorassOrdinalExtension
 import MorassTerminalSystem
 import MorassClubCharts
 import MorassLocalTop
@@ -28,6 +29,14 @@ import Lean
 section
 open YesMetaZFC YesMetaZFC.SetTheory YesMetaZFC.SetTheory.InnerModel
 open YesMetaZFC.SetTheory.Definitional.Project InfinitaryCombinatorics.Jensen
+
+example : Derives ZFL Morass.ordinalRows := Morass.ordinalRows_derives
+
+example : Derives ZF (Thinning.inL Morass.ordinalRows) := Morass.ordinalRows_in_L_derives
+
+example : Derives ZFL Morass.ordinalExtension := Morass.ordinalExtension_derives
+
+example : Derives ZF (Thinning.inL Morass.ordinalExtension) := Morass.ordinalExtension_in_L_derives
 
 example : Derives ZFL Morass.terminalSystem := Morass.terminalSystem_derives
 
@@ -101,6 +110,23 @@ the transitive dependencies of all declarations in this project. -/
 open Lean Elab Command in
 run_elab do
   let roots := #[
+    `InfinitaryCombinatorics.Jensen.Morass.ordinal_chart,
+    `InfinitaryCombinatorics.Jensen.Morass.label_row,
+    `InfinitaryCombinatorics.Jensen.Morass.LabelRow_d.last,
+    `InfinitaryCombinatorics.Jensen.Morass.LabelRow_d.includes,
+    `InfinitaryCombinatorics.Jensen.Morass.LabelRow_d.factor,
+    `InfinitaryCombinatorics.Jensen.Morass.label_set,
+    `InfinitaryCombinatorics.Jensen.Morass.LabelRow_d.endpoint,
+    `InfinitaryCombinatorics.Jensen.Morass.EndsAt_d.unique,
+    `InfinitaryCombinatorics.Jensen.Morass.LabelSet_d.transition,
+    `InfinitaryCombinatorics.Jensen.Morass.ordinalRows_derives,
+    `InfinitaryCombinatorics.Jensen.Morass.ordinalRows_in_L_derives,
+    `InfinitaryCombinatorics.Jensen.Morass.PairMaps_d.anchor,
+    `InfinitaryCombinatorics.Jensen.Morass.OrdinalFamily_d.pair,
+    `InfinitaryCombinatorics.Jensen.Morass.OrdinalFamily_d.localCharts,
+    `InfinitaryCombinatorics.Jensen.Morass.OrdinalFamily_d.extend,
+    `InfinitaryCombinatorics.Jensen.Morass.ordinalExtension_derives,
+    `InfinitaryCombinatorics.Jensen.Morass.ordinalExtension_in_L_derives,
     `InfinitaryCombinatorics.Jensen.Morass.injection_table,
     `InfinitaryCombinatorics.Jensen.Morass.InjectionTable_d.recover,
     `InfinitaryCombinatorics.Jensen.Morass.label_parameters,
