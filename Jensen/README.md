@@ -282,11 +282,21 @@ transition_derives 与 transition_in_L_derives 在 ZF 中分别证明转移图�
 
 这里的映射定义在坍缩后的层上。下一步需将这些映射在标记上的作用与同一张窄图的映射族相容地实现。
 
+### 从同时捕获到序数上的标记图
+
+[ordinalRows_in_L_derives](MorassOrdinalFamily.lean) 在 ZF 中证明 L 中存在一族标记图 R。每个 β < κ⁺ 在 club 多层上成为某张图的末值。每个 α < β 最终出现在所有以 β 结束的图中。
+
+* [逆坍缩](MorassOrdinalChart.lean) 的定义域取 β 的像的后继，大小和序型都小于 κ，值域恰是壳中不超过 β 的序数。[标记位置](MorassOrdinalRows.lean) 保留 i 以下出现的点。若 β ≥ κ，则位置 i 上的值为 κ。
+* [分解定理](MorassRowComparison.lean) 给出从早期图到含有其末值的后期图的唯一递增映射，保持每个标记的取值。[收集](MorassRowSet.lean) 在 κ × κ⁺ 的幂集内界定各图。
+* [两点比较](MorassPairMaps.lean) 允许另选层号和坐标。每个标记需在共尾多层保留相应原图的全部取值。为每个点和末点分别给出矩形后，前缀唯一性使一张层间映射同时满足全部要求。
+
+[ordinalExtension_in_L_derives](MorassOrdinalExtension.lean) 先构造 R，再对满足保留和两点比较条件的窄图添加宽度 κ⁺ 的顶层。仍需构造满足这两个条件的同一张窄图。单张标记图的定义域小于 κ 并不蕴含整层窄。
+
 ### 验收
 
 本目录运行 `./verify.ps1`，或按[工作流](../.github/workflows/lean.yml)构建固定依赖后，运行 `./verify.ps1 -YesMetaPath <上游目录>`。脚本在本地生成 `verification.json`，请按提交核对实际检查记录。
 
-[Audit.lean](Audit.lean) 检查 262 个公共接口及对象推导的类型，并遍历导入的所有本库声明及其传递公理依赖，只接受 propext、Classical.choice、Quot.sound。
+[Audit.lean](Audit.lean) 检查 279 个公共接口及对象推导的类型，并遍历导入的所有本库声明及其传递公理依赖，只接受 propext、Classical.choice、Quot.sound。
 
 ## English
 
@@ -520,6 +530,16 @@ Realizing the comparisons between collapses for different parameters simultaneou
 
 These maps act on collapsed levels. Their action on marks still has to be realized coherently by maps of a single narrow diagram.
 
+### Ordinal charts from simultaneous capture
+
+[ordinalRows_in_L_derives](MorassOrdinalFamily.lean) proves over ZF that L has a family R of ordinal charts. Every β < κ⁺ is the last value of a chart at club many heights. Every α < β eventually occurs in every chart ending at β.
+
+* The [inverse collapse](MorassOrdinalChart.lean) has domain the successor of the image of β, an ordinal below κ. Its range consists exactly of the ordinals in the hull at most β. The [positions](MorassOrdinalRows.lean) below the index i are fixed wherever present. For β ≥ κ the value at i is κ.
+* [Factorization](MorassRowComparison.lean) gives the unique increasing map from an earlier chart into a later chart containing its endpoint, preserving all labels. The [collection argument](MorassRowSet.lean) bounds the charts by the power set of κ × κ⁺.
+* [Two-point comparisons](MorassPairMaps.lean) allow reindexing heights and coordinates. For each endpoint retain the range of a corresponding original chart cofinally often. Separate rectangles for each point and the endpoint suffice by prefix uniqueness.
+
+[ordinalExtension_in_L_derives](MorassOrdinalExtension.lean) first constructs R, then adds a top of width κ⁺ to any narrow diagram satisfying retention and the two-point comparisons. Constructing one narrow diagram satisfying both conditions remains open here. Bounding individual chart domains does not bound the entire row.
+
 ### Verification
 
-Run `./verify.ps1` here, optionally passing `-YesMetaPath` after building the pinned dependencies as in [CI](../.github/workflows/lean.yml). The script writes `verification.json` for the local checkout. [Audit](Audit.lean) checks 262 named declarations and the types of the object derivations, then visits every imported project declaration. The only permitted axiom dependencies are `propext`, `Classical.choice` and `Quot.sound`.
+Run `./verify.ps1` here, optionally passing `-YesMetaPath` after building the pinned dependencies as in [CI](../.github/workflows/lean.yml). The script writes `verification.json` for the local checkout. [Audit](Audit.lean) checks 279 named declarations and the types of the object derivations, then visits every imported project declaration. The only permitted axiom dependencies are `propext`, `Classical.choice` and `Quot.sound`.
