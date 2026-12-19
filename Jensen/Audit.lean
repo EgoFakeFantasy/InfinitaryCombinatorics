@@ -1,3 +1,4 @@
+import MorassMarkedLimit
 import MorassLowerDiagram
 import MorassSuccessorStep
 import MorassCofinal
@@ -24,6 +25,10 @@ import Lean
 section
 open YesMetaZFC YesMetaZFC.SetTheory YesMetaZFC.SetTheory.InnerModel
 open YesMetaZFC.SetTheory.Definitional.Project InfinitaryCombinatorics.Jensen
+
+example : Derives ZFC Morass.markedLimit := Morass.markedLimit_derives
+
+example : Derives ZF (Thinning.inL Morass.markedLimit) := Morass.markedLimit_in_L_derives
 
 example : Derives ZFC Morass.lowerDiagram := Morass.lowerDiagram_derives
 
@@ -77,6 +82,16 @@ the transitive dependencies of all declarations in this project. -/
 open Lean Elab Command in
 run_elab do
   let roots := #[
+    `InfinitaryCombinatorics.Jensen.Morass.Covered_d.earlier,
+    `InfinitaryCombinatorics.Jensen.Morass.Limit.pull_ray,
+    `InfinitaryCombinatorics.Jensen.Morass.Stable_d.pull,
+    `InfinitaryCombinatorics.Jensen.Morass.Closure_d.stable_line,
+    `InfinitaryCombinatorics.Jensen.Morass.Closure_d.jump_room,
+    `InfinitaryCombinatorics.Jensen.Morass.Gate_d.transport,
+    `InfinitaryCombinatorics.Jensen.Morass.Extension.carries,
+    `InfinitaryCombinatorics.Jensen.Morass.Chain_d.intermediate,
+    `InfinitaryCombinatorics.Jensen.Morass.markedLimit_derives,
+    `InfinitaryCombinatorics.Jensen.Morass.markedLimit_in_L_derives,
     `InfinitaryCombinatorics.Jensen.Morass.select_sequence,
     `InfinitaryCombinatorics.Jensen.Morass.Row_d.recode,
     `InfinitaryCombinatorics.Jensen.Morass.Base.codes,
