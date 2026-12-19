@@ -1,3 +1,4 @@
+import MorassCompletion
 import MorassLimitStep
 import MorassCriterion
 import SquareInheritance
@@ -19,6 +20,10 @@ import Lean
 section
 open YesMetaZFC YesMetaZFC.SetTheory YesMetaZFC.SetTheory.InnerModel
 open YesMetaZFC.SetTheory.Definitional.Project InfinitaryCombinatorics.Jensen
+
+example : Derives ZFC Morass.completion := Morass.completion_derives
+
+example : Derives ZF (Thinning.inL Morass.completion) := Morass.completion_in_L_derives
 
 example : Derives ZF Morass.limitStep := Morass.limitStep_derives
 
@@ -48,6 +53,16 @@ the transitive dependencies of all declarations in this project. -/
 open Lean Elab Command in
 run_elab do
   let roots := #[
+    `InfinitaryCombinatorics.Jensen.Morass.Line.segment,
+    `InfinitaryCombinatorics.Jensen.Morass.Line.small,
+    `InfinitaryCombinatorics.Jensen.Morass.Base.next,
+    `InfinitaryCombinatorics.Jensen.Morass.Numbered.small_width,
+    `InfinitaryCombinatorics.Jensen.Morass.Numbered.terminal,
+    `InfinitaryCombinatorics.Jensen.Morass.Append_d.stage,
+    `InfinitaryCombinatorics.Jensen.Morass.Line.advance,
+    `InfinitaryCombinatorics.Jensen.Morass.Line.complete,
+    `InfinitaryCombinatorics.Jensen.Morass.completion_derives,
+    `InfinitaryCombinatorics.Jensen.Morass.completion_in_L_derives,
     `InfinitaryCombinatorics.Jensen.Morass.Stage.reaches,
     `InfinitaryCombinatorics.Jensen.Morass.Guide.path,
     `InfinitaryCombinatorics.Jensen.Morass.Path_d.prefix,

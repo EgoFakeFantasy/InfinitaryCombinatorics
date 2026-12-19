@@ -204,11 +204,17 @@ transition_derives 与 transition_in_L_derives 在 ZF 中分别证明转移图�
 
 在 L 中递归选取满足上述条件且最终序型为 κ⁺ 的路径族，还需要单独证明。
 
+### 极限层的宽度与顶层补全
+
+[MorassBounds](MorassBounds.lean) 用一个坐标区分在同一层已经落入指定路径初段的路径。对高度和各层宽度都小于 κ 的图，若路径族在路径顺序下有大小小于 κ 的共尾子族，则 [Line.advance](MorassCompletion.lean) 接出的新行仍窄于 κ。
+
+高度为 κ 时，[Numbered.terminal](MorassHeights.lean) 证明每个真初段大小至多为 κ。若全族不能单射进 κ，序型就恰为模型内的 κ⁺。[Line.complete](MorassCompletion.lean) 用这一点和 `Room_d` 加上顶层，保留此前各行并导出全部 P0–P5。对象推导为 `completion_derives` 与 `completion_in_L_derives`。两个推导都以给定的图和路径族为前提。
+
 ### 验收
 
 本目录运行 `./verify.ps1`，或按[工作流](../.github/workflows/lean.yml)构建固定依赖后，运行 `./verify.ps1 -YesMetaPath <上游目录>`。脚本在本地生成 `verification.json`，请按提交核对实际检查记录。
 
-[Audit.lean](Audit.lean) 检查 145 个公共接口及对象推导的类型，并遍历导入的所有本库声明及其传递公理依赖，只接受 propext、Classical.choice、Quot.sound。
+[Audit.lean](Audit.lean) 检查 155 个公共接口及对象推导的类型，并遍历导入的所有本库声明及其传递公理依赖，只接受 propext、Classical.choice、Quot.sound。
 
 ## English
 
@@ -364,6 +370,12 @@ The seven witness tests in [ScheduleTasks](ScheduleTasks.lean) handle pairs, uni
 
 The recursive choice of these families in L with final order type κ⁺ remains a separate existence problem.
 
+### Widths and the terminal row
+
+[MorassBounds](MorassBounds.lean) distinguishes paths already visible in a common prefix at a fixed row by one coordinate. If the height and earlier widths are below κ, a cofinal subfamily of size below κ suffices for [Line.advance](MorassCompletion.lean) to append a row of width below κ.
+
+At height κ, [Numbered.terminal](MorassHeights.lean) bounds each proper initial segment by κ in cardinality. If the whole family does not inject into κ, its order type is exactly the model's κ⁺. [Line.complete](MorassCompletion.lean) uses this and `Room_d` to append the top, preserving all earlier rows and obtaining P0–P5. The object proofs `completion_derives` and `completion_in_L_derives` both take the lower diagram and path family as input.
+
 ### Verification
 
-Run `./verify.ps1` here, optionally passing `-YesMetaPath` after building the pinned dependencies as in [CI](../.github/workflows/lean.yml). The script writes `verification.json` for the local checkout. [Audit](Audit.lean) checks 145 named declarations and the types of the object derivations, then visits every imported project declaration. The only permitted axiom dependencies are `propext`, `Classical.choice` and `Quot.sound`.
+Run `./verify.ps1` here, optionally passing `-YesMetaPath` after building the pinned dependencies as in [CI](../.github/workflows/lean.yml). The script writes `verification.json` for the local checkout. [Audit](Audit.lean) checks 155 named declarations and the types of the object derivations, then visits every imported project declaration. The only permitted axiom dependencies are `propext`, `Classical.choice` and `Quot.sound`.
