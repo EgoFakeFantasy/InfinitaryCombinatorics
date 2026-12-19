@@ -1,3 +1,4 @@
+import MorassNumberedRows
 import MorassBoundedLabels
 import MorassCrossingEndpoints
 import MorassCrossingSupply
@@ -55,6 +56,11 @@ import Lean
 section
 open YesMetaZFC YesMetaZFC.SetTheory YesMetaZFC.SetTheory.InnerModel
 open YesMetaZFC.SetTheory.Definitional.Project InfinitaryCombinatorics.Jensen
+
+example : Derives ZFL Morass.numberedRows := Morass.numberedRows_derives
+
+example : Derives ZF (Thinning.inL Morass.numberedRows) :=
+  Morass.numberedRows_in_L_derives
 
 example : Derives ZFL Morass.boundedLabels := Morass.boundedLabels_derives
 
@@ -264,6 +270,39 @@ the transitive dependencies of all declarations in this project. -/
 open Lean Elab Command in
 run_elab do
   let roots := #[
+    `InfinitaryCombinatorics.Jensen.Morass.Supported_d.mono,
+    `InfinitaryCombinatorics.Jensen.Morass.LabelSpace.select,
+    `InfinitaryCombinatorics.Jensen.Morass.Selection.raw,
+    `InfinitaryCombinatorics.Jensen.Morass.Selection.before,
+    `InfinitaryCombinatorics.Jensen.Morass.Selection.down,
+    `InfinitaryCombinatorics.Jensen.Morass.TopSpan.visit_stage,
+    `InfinitaryCombinatorics.Jensen.Morass.TopSpan.visit_club,
+    `InfinitaryCombinatorics.Jensen.Morass.Crossing_d.at_label,
+    `InfinitaryCombinatorics.Jensen.Morass.Selection.keep,
+    `InfinitaryCombinatorics.Jensen.Morass.Selection.top_step,
+    `InfinitaryCombinatorics.Jensen.Morass.Selection.top_often,
+    `InfinitaryCombinatorics.Jensen.Morass.Selection.top_selected,
+    `InfinitaryCombinatorics.Jensen.Morass.Numbering_d.unique,
+    `InfinitaryCombinatorics.Jensen.Morass.RowWidth_d.unique,
+    `InfinitaryCombinatorics.Jensen.Morass.RowWidth_d.ord,
+    `InfinitaryCombinatorics.Jensen.Morass.RankAt_d.selected,
+    `InfinitaryCombinatorics.Jensen.Morass.RankAt_d.edge,
+    `InfinitaryCombinatorics.Jensen.Morass.RankAt_d.bound,
+    `InfinitaryCombinatorics.Jensen.Morass.RankAt_d.ord,
+    `InfinitaryCombinatorics.Jensen.Morass.RankAt_d.unique,
+    `InfinitaryCombinatorics.Jensen.Morass.RankAt_d.injective,
+    `InfinitaryCombinatorics.Jensen.Morass.RankAt_d.lt,
+    `InfinitaryCombinatorics.Jensen.Morass.RowWidth_d.at_rank,
+    `InfinitaryCombinatorics.Jensen.Morass.RankAt_d.earlier,
+    `InfinitaryCombinatorics.Jensen.Morass.RowWidth_d.of_label,
+    `InfinitaryCombinatorics.Jensen.Morass.Selection.width,
+    `InfinitaryCombinatorics.Jensen.Morass.Selection.rank,
+    `InfinitaryCombinatorics.Jensen.Morass.Selection.narrow,
+    `InfinitaryCombinatorics.Jensen.Morass.Selection.top_width,
+    `InfinitaryCombinatorics.Jensen.Morass.Selection.below_top,
+    `InfinitaryCombinatorics.Jensen.Morass.Selection.widths,
+    `InfinitaryCombinatorics.Jensen.Morass.numberedRows_derives,
+    `InfinitaryCombinatorics.Jensen.Morass.numberedRows_in_L_derives,
     `InfinitaryCombinatorics.Jensen.Morass.small_layer_club_of_bound,
     `InfinitaryCombinatorics.Jensen.Morass.Crossing_d.small_projection,
     `InfinitaryCombinatorics.Jensen.Morass.SmallLimit_d.bounds_size,
