@@ -526,11 +526,19 @@ transition_derives 与 transition_in_L_derives 在 ZF 中分别证明转移图�
 [同一较早载体](MorassContinuousSample.lean)中完成。
 这些结论针对原始标号。把它们转为窄行编号后的端点公理还需要行的构造。
 
+### 下层宽度与比较分解
+
+[统一截点](MorassLabelBound.lean)使每个低于 κ 的高度 h 上的原始标号都有
+严格小于 κ 的共同上界，顶层仍保留一个 club。
+[序型](MorassTraceType.lean)只读严格初段，经过中间图计算得到相同的值。
+由此[原始比较](MorassRawDescent.lean)的起点唯一，且能沿中间高度双向分解。
+[对象句](MorassBoundedLabels.lean)给出 ZFL 和 L 相对化版本。
+
 ### 验收
 
 本目录运行 `./verify.ps1`，或按[工作流](../.github/workflows/lean.yml)构建固定依赖后，运行 `./verify.ps1 -YesMetaPath <上游目录>`。脚本在本地生成 `verification.json`，请按提交核对实际检查记录。
 
-[Audit.lean](Audit.lean) 检查 829 个公共接口及对象推导的类型，并遍历导入的所有本库声明及其传递公理依赖，只接受 propext、Classical.choice、Quot.sound。
+[Audit.lean](Audit.lean) 检查 857 个公共接口及对象推导的类型，并遍历导入的所有本库声明及其传递公理依赖，只接受 propext、Classical.choice、Quot.sound。
 
 ## English
 
@@ -1070,6 +1078,16 @@ allows each finite test to be performed on [one earlier carrier](MorassContinuou
 These are laws on the raw labels. Applying them to numbered narrow
 rows requires a separate row construction.
 
+### Bounded rows and factorization
+
+A [single cutoff](MorassLabelBound.lean) bounds the raw labels at each
+height below κ strictly below κ and retains a club on top.
+The [order type](MorassTraceType.lean) reads only the strict trace and
+is unchanged when computed through an intermediate chart.
+Consequently [raw descents](MorassRawDescent.lean) have unique sources
+and factor in both directions. See the [sentence](MorassBoundedLabels.lean)
+in ZFL and its relativization to L.
+
 ### Verification
 
-Run `./verify.ps1` here, optionally passing `-YesMetaPath` after building the pinned dependencies as in [CI](../.github/workflows/lean.yml). The script writes `verification.json` for the local checkout. [Audit](Audit.lean) checks 829 named declarations and the types of the object derivations, then visits every imported project declaration. The only permitted axiom dependencies are `propext`, `Classical.choice` and `Quot.sound`.
+Run `./verify.ps1` here, optionally passing `-YesMetaPath` after building the pinned dependencies as in [CI](../.github/workflows/lean.yml). The script writes `verification.json` for the local checkout. [Audit](Audit.lean) checks 857 named declarations and the types of the object derivations, then visits every imported project declaration. The only permitted axiom dependencies are `propext`, `Classical.choice` and `Quot.sound`.
