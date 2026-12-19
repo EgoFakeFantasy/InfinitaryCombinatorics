@@ -22,6 +22,18 @@ example {α : Ordinal.{u}} (h : RegularInL α) :
   obtain ⟨D,d,_⟩ := native_lower h (inner.val α) (inner.val α)
   exact ⟨D,d⟩
 
+open YesMetaZFC.SetTheory.InnerModel in
+example {α θ : Ordinal.{u}} (h : RegularInL α) (t : SuccessorInL α θ)
+    {a b : θ.ToType} (ab : a < b) :
+    ∃ δ < α, ∃ f : δ.ToType ↪o θ.ToType, a ∈ Set.range f ∧
+      IsGreatest (Set.range f) b ∧ L_d (M := V) (injection f.toEmbedding) := by
+  obtain ⟨R,r⟩ := label_family h t
+  obtain ⟨i,cap⟩ := r.captures ab
+  obtain ⟨C,cof,_,read⟩ := r.at_endpoint b
+  obtain ⟨j,jc,l⟩ := cof i
+  obtain ⟨δ,d,f,g,F,m,p,e⟩ := read j jc
+  exact ⟨δ,d,f,cap j l F m f p g,g,e ▸ F.property⟩
+
 example : V.{u}.SatisfiesSentence (Jensen.Thinning.inL Jensen.Morass.statement) ↔
     ∀ α θ : Ordinal.{u}, RegularInL α → SuccessorInL α θ →
       Constructible.NativeMorass inner α θ :=
@@ -119,3 +131,9 @@ example : ∃ θ : Ordinal.{u}, (0 : Cardinal.{u}).ord < θ ∧
 #print axioms native_of_chain
 #print axioms native_lower
 #print axioms native_of_prescriptions
+#print axioms Constructible.Ordinals.represents_iff
+#print axioms Constructible.Ordinals.Represents.product_iff
+#print axioms label_family
+#print axioms LabelFamily.at_endpoint
+#print axioms LabelFamily.captures
+#print axioms native_of_pair_maps
