@@ -112,7 +112,7 @@ thinning_derives、assembly_derives 给出两条 ZF 闭句推导。thinning_in_L
 
 [Transitions](Transitions.lean) 复用上游 jc_bounded_condensation_l。对同一 J 层内嵌套的两个 Σ₁ 壳，取同一序数 α 的两个坍塌值 β、γ。通过共同原像定义内部函数 p 从 β 到 γ，将第一个坍塌值送到第二个坍塌值。ordinal_image 验证两端确为内部序数。nested_hulls 证明保持次序和固定共同包含的传递初段。triangle 对三层图证明双向复合等式。
 
-transition_derives 与 transition_in_L_derives 在 ZF 中分别证明转移图存在的闭句和 L 相对化。闭句量化两张坍塌同构和一个共有序数。三个壳的复合及凝聚应用在任意模型中验证。构造完整简化 morass 仍需要选择满足宽度、后继分裂、极限有向性和顶层覆盖的一整族壳与映射。
+transition_derives 与 transition_in_L_derives 在 ZF 中分别证明转移图存在的闭句和 L 相对化。闭句量化两张坍塌同构和一个共有序数。三个壳的复合及凝聚应用在任意模型中验证。映射族的大小界可由下文的[计数定理](#简化-morass-的映射族)推出。
 
 ### 平方的两种编码和 ω 共尾度
 
@@ -188,11 +188,17 @@ transition_derives 与 transition_in_L_derives 在 ZF 中分别证明转移图�
 3. [CondenseCover](CondenseCover.lean) 在极限层的无界壳中找到覆盖任意有限参数的层标记。[CondenseSection](CondenseSection.lean) 用 `mc_map_unique_l` 将各截面坍塌识别为总坍塌的限制。[CondenseHeight](CondenseHeight.lean) 取值域中的序数部分为层高，证明值域就是该层。[CondenseLocal](CondenseLocal.lean) 用有限支撑双向传递任意子集的闭包。
 4. [CondenseLevels](CondenseLevels.lean) 在模型内取最小反例，得到 `Layer_d.condenses`，由此构造 `Archive.hierarchy` 并证明 `cofinal_levels`。[SquareConstructible](SquareConstructible.lean) 将它交给 `CofinalLevels.square`，再用完备性和 L 相对化取得闭句推导。
 
+### 简化 morass 的映射族
+
+[MorassDiagram](MorassDiagram.lean) 用序数作层，每一支箭头都是以整个源层为定义域的函数图。[MorassStatement](MorassStatement.lean) 给出 P0–P5 的对象公式 `Simplified_d`。包含存在量词的 `statement` 以模型内部的 κ⁺ 为顶层。
+
+[MorassCriterion](MorassCriterion.lean) 的 `criterion_derives` 证明，在 ZFC 中，对任意不可数正则 κ，删去映射族大小界 P1 得到的 `Frame_d` 与完整条件在**同一个图**上等价。后继处每个首段至多有两种延伸。极限处，先按像集的向下闭包分组，在组中固定一张参考映射。与它作共同分解后，中间层和到达中间层的第一张映射唯一决定原映射，见 [By_d.unique](MorassCuts.lean) 与 [Counting.limit](MorassCount.lean)。证明也处理像无界的组。`criterion_in_L_derives` 给出 ZF 上的 L 相对化。
+
 ### 验收
 
 本目录运行 `./verify.ps1`，或按[工作流](../.github/workflows/lean.yml)构建固定依赖后，运行 `./verify.ps1 -YesMetaPath <上游目录>`。脚本在本地生成 `verification.json`，请按提交核对实际检查记录。
 
-[Audit.lean](Audit.lean) 检查 119 个公共接口及七条对象推导的类型，并遍历导入的所有本库声明及其传递公理依赖，只接受 propext、Classical.choice、Quot.sound。
+[Audit.lean](Audit.lean) 检查 131 个公共接口及对象推导的类型，并遍历导入的所有本库声明及其传递公理依赖，只接受 propext、Classical.choice、Quot.sound。
 
 ## English
 
@@ -256,7 +262,7 @@ The [consumer checks](../CheckConstructible.lean) include ω, ℵω, special tre
 
 The construction captures two parameters, forms a Σ₁ hull, collapses it at δ, bounds the candidates by a countable J level, and uses a coded family of counterexamples to select one column. The model argument applies to arbitrary structures. Upstream completeness and relativization yield `Derives ZFL diamondSentence` and `Derives ZF diamondInL`. No external standardness of the model's natural numbers is required.
 
-[CollapseLevels](CollapseLevels.lean) tracks injections into κ below its successor. [Thinning](Thinning.lean) and [System](System.lean) turn prepared rows into a short coherent system. The proof for arbitrary κ uses the hierarchy and canonical rows below. [Width](Width.lean) gives weak square from square and selects a sequence with narrow limit traces. The selected sequence need not be coherent. [Transitions](Transitions.lean) constructs ordinal maps between nested hull collapses. The full simplified morass remains a separate goal.
+[CollapseLevels](CollapseLevels.lean) tracks injections into κ below its successor. [Thinning](Thinning.lean) and [System](System.lean) turn prepared rows into a short coherent system. The proof for arbitrary κ uses the hierarchy and canonical rows below. [Width](Width.lean) gives weak square from square and selects a sequence with narrow limit traces. The selected sequence need not be coherent. [Transitions](Transitions.lean) constructs ordinal maps between nested hull collapses. For the size of the incoming map families see [Counting maps](#counting-maps-in-a-simplified-morass).
 
 ### Two square encodings and cofinality ω
 
@@ -332,6 +338,12 @@ The seven witness tests in [ScheduleTasks](ScheduleTasks.lean) handle pairs, uni
 3. At limits [CondenseCover](CondenseCover.lean) finds a marked level covering any finite family in an unbounded hull. [CondenseSection](CondenseSection.lean) identifies each local collapse with the restriction of the global one by `mc_map_unique_l`. [CondenseHeight](CondenseHeight.lean) takes the ordinal part of the range as its height and proves equality with that level. [CondenseLocal](CondenseLocal.lean) transfers closure of arbitrary subsets in both directions by finite supports.
 4. [CondenseLevels](CondenseLevels.lean) uses an internal least counterexample to prove `Layer_d.condenses`, constructs `Archive.hierarchy` and proves `cofinal_levels`. [SquareConstructible](SquareConstructible.lean) applies `CofinalLevels.square`, completeness and relativization to obtain the object derivations.
 
+### Counting maps in a simplified morass
+
+[MorassDiagram](MorassDiagram.lean) uses ordinal levels and graphs with the whole source level as domain. [MorassStatement](MorassStatement.lean) encodes P0–P5 as `Simplified_d`. The existence sentence `statement` takes the successor of κ inside the model.
+
+[MorassCriterion](MorassCriterion.lean) proves that for uncountable regular κ the map bound P1 follows in ZFC from the remaining clauses for the **same diagram**. At successors each first leg has at most two extensions. At limits, group the maps by the downward closure of their images and fix a reference map in each nonempty group. In a common factorization with it, the middle index and the first leg determine the map, even for cofinal images. See [By_d.unique](MorassCuts.lean) and [Counting.limit](MorassCount.lean). The endpoints are `criterion_derives` and its relativization `criterion_in_L_derives` over ZF.
+
 ### Verification
 
-Run `./verify.ps1` here, optionally passing `-YesMetaPath` after building the pinned dependencies as in [CI](../.github/workflows/lean.yml). The script writes `verification.json` for the local checkout. [Audit](Audit.lean) checks 119 named declarations and the types of seven object derivations, then visits every imported project declaration. The only permitted axiom dependencies are `propext`, `Classical.choice` and `Quot.sound`.
+Run `./verify.ps1` here, optionally passing `-YesMetaPath` after building the pinned dependencies as in [CI](../.github/workflows/lean.yml). The script writes `verification.json` for the local checkout. [Audit](Audit.lean) checks 131 named declarations and the types of the object derivations, then visits every imported project declaration. The only permitted axiom dependencies are `propext`, `Classical.choice` and `Quot.sound`.
