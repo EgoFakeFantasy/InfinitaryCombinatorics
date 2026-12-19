@@ -1,3 +1,4 @@
+import MorassComparisonTop
 import MorassUnmarkedLimit
 import MorassLastMark
 import MorassSegmentSystem
@@ -37,6 +38,10 @@ import Lean
 section
 open YesMetaZFC YesMetaZFC.SetTheory YesMetaZFC.SetTheory.InnerModel
 open YesMetaZFC.SetTheory.Definitional.Project InfinitaryCombinatorics.Jensen
+
+example : Derives ZFL Morass.comparisonTop := Morass.comparisonTop_derives
+
+example : Derives ZF (Thinning.inL Morass.comparisonTop) := Morass.comparisonTop_in_L_derives
 
 example : Derives ZFC Morass.straightLimit := Morass.straightLimit_derives
 
@@ -150,6 +155,18 @@ the transitive dependencies of all declarations in this project. -/
 open Lean Elab Command in
 run_elab do
   let roots := #[
+    `InfinitaryCombinatorics.Jensen.Morass.Prepared_d.thread,
+    `InfinitaryCombinatorics.Jensen.Morass.Prepared_d.unique,
+    `InfinitaryCombinatorics.Jensen.Morass.Prepared_d.ray,
+    `InfinitaryCombinatorics.Jensen.Morass.ThreadLine.ordered,
+    `InfinitaryCombinatorics.Jensen.Morass.ThreadLine.bijection,
+    `InfinitaryCombinatorics.Jensen.Morass.ThreadLine.complete,
+    `InfinitaryCombinatorics.Jensen.Morass.NodeRows.table,
+    `InfinitaryCombinatorics.Jensen.Morass.SegmentTable_d.branching,
+    `InfinitaryCombinatorics.Jensen.Morass.SegmentTable_d.node_line,
+    `InfinitaryCombinatorics.Jensen.Morass.SegmentTable_d.complete,
+    `InfinitaryCombinatorics.Jensen.Morass.comparisonTop_derives,
+    `InfinitaryCombinatorics.Jensen.Morass.comparisonTop_in_L_derives,
     `InfinitaryCombinatorics.Jensen.Morass.View_d.straight,
     `InfinitaryCombinatorics.Jensen.Morass.Stable_d.clear,
     `InfinitaryCombinatorics.Jensen.Morass.Closure_d.straight_room,
