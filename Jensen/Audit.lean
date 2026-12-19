@@ -1,11 +1,12 @@
+import SquareCompletion
 import Width
 import Transitions
 import System
 import CollapseLevels
 import Lean
 
-/-! Check the entire dependency graph of each listed theorem, including
-the extensionality proof used at every completeness call. -/
+/-! Retain the original theorem list as public interface checks and audit
+the transitive dependencies of all declarations in this project. -/
 open Lean Elab Command in
 run_elab do
   let roots := #[
@@ -126,3 +127,19 @@ run_elab do
       unless #[`propext, `Classical.choice, `Quot.sound].contains ax do
         throwError "Unexpected dependency {ax} in {root}"
   logInfo m!"Checked {roots.size} Jensen theorems with standard axioms only"
+
+set_option maxHeartbeats 0 in
+open Lean Elab Command in
+run_elab do
+  let env ← getEnv
+  let mut count : Nat := 0
+  let mut thms : Nat := 0
+  for (name, info) in env.constants.toList do
+    if (name.toString.splitOn ".").contains "InfinitaryCombinatorics" then
+      count := count + 1
+      if info.isTheorem then thms := thms + 1
+      for ax in ← collectAxioms name do
+        unless #[`propext, `Classical.choice, `Quot.sound].contains ax do
+          throwError "Unexpected dependency {ax} in {name}"
+  unless thms > 0 do throwError "No local theorems found"
+  logInfo m!"Audited {count} Jensen declarations including {thms} theorem constants"

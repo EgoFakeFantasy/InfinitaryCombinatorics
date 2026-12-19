@@ -5,6 +5,12 @@ if ($YesMetaPath) { $YesMetaPath = (Resolve-Path -LiteralPath $YesMetaPath).Path
 Push-Location -LiteralPath $PSScriptRoot
 try {
   $icPin = 'cce4b9748698ad67a1250d1e823a7f2bcf89574d'
+  $line = (Select-String -Path lakefile.toml -Pattern '^defaultTargets = ').Line
+  $targets = @((ConvertFrom-Json ($line -replace '^defaultTargets = ', '')))
+  $modules = @($targets | ForEach-Object { "$_.lean" })
+  $expected = @('Audit.lean') + $modules
+  $actual = @(Get-ChildItem -File -Filter '*.lean' | ForEach-Object { $_.Name })
+  if (Compare-Object $expected $actual) { throw 'Jensen source coverage mismatch' }
   if ($YesMetaPath) {
     $icRoot = (Resolve-Path -LiteralPath $YesMetaPath).Path
     if ((git -C $icRoot rev-parse HEAD) -ne $icPin) { throw 'Unexpected YesMetaZFC revision' }
@@ -12,30 +18,23 @@ try {
     $icDependency = (Resolve-Path -LiteralPath (Join-Path $icRoot '.lake/build/lib/lean')).Path
     $icLocal = (New-Item -ItemType Directory -Force -Path '.lake/build/lib/lean').FullName
     $env:LEAN_PATH = $icDependency + [IO.Path]::PathSeparator + $icLocal
-    & lean -o .lake/build/lib/lean/Jensen.olean Jensen.lean
-    if ($LASTEXITCODE -ne 0) { throw 'Jensen build failed' }
-    & lean -o .lake/build/lib/lean/Thinning.olean Thinning.lean
-    if ($LASTEXITCODE -ne 0) { throw 'Thinning build failed' }
-    & lean -o .lake/build/lib/lean/Transitions.olean Transitions.lean
-    if ($LASTEXITCODE -ne 0) { throw 'Transitions build failed' }
-    & lean -o .lake/build/lib/lean/System.olean System.lean
-    if ($LASTEXITCODE -ne 0) { throw 'System build failed' }
-    & lean -o .lake/build/lib/lean/CollapseLevels.olean CollapseLevels.lean
-    if ($LASTEXITCODE -ne 0) { throw 'CollapseLevels build failed' }
-    & lean -o .lake/build/lib/lean/Width.olean Width.lean
-    if ($LASTEXITCODE -ne 0) { throw 'Width build failed' }
+    foreach ($name in $targets) {
+      & lean -o "$icLocal/$name.olean" "$name.lean"
+      if ($LASTEXITCODE -ne 0) { throw "$name build failed" }
+    }
     $icAudit = & lean Audit.lean 2>&1
   } else {
-    & lake build Jensen Thinning Transitions System CollapseLevels Width
+    & lake build @targets
     if ($LASTEXITCODE -ne 0) { throw 'Jensen build failed' }
     $icAudit = & lake env lean Audit.lean 2>&1
   }
   $icResult = $LASTEXITCODE
   $icAudit
-  if ($icResult -ne 0 -or -not ($icAudit -match 'Checked 112 Jensen theorems with standard axioms only')) {
+  if ($icResult -ne 0 -or -not ($icAudit -match 'Checked 112 Jensen theorems with standard axioms only') -or
+      -not ($icAudit -match 'Audited [0-9]+ Jensen declarations including [0-9]+ theorem constants')) {
     throw 'Jensen audit failed'
   }
-  $icFiles = @('Audit.lean','Jensen.lean','Thinning.lean','Transitions.lean','System.lean','CollapseLevels.lean','Width.lean','lakefile.toml','lake-manifest.json','lean-toolchain','verify.ps1')
+  $icFiles = $expected + @('lakefile.toml','lake-manifest.json','lean-toolchain','verify.ps1')
   [ordered]@{
     revision = $icPin
     checked_at_utc = [DateTime]::UtcNow.ToString('o')
