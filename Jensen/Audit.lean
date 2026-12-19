@@ -1,3 +1,4 @@
+import MorassGeneratedLocations
 import MorassLocationClub
 import MorassEndAssembly
 import MorassAssembly
@@ -46,6 +47,11 @@ import Lean
 section
 open YesMetaZFC YesMetaZFC.SetTheory YesMetaZFC.SetTheory.InnerModel
 open YesMetaZFC.SetTheory.Definitional.Project InfinitaryCombinatorics.Jensen
+
+example : Derives ZFL Morass.generatedLocations := Morass.generatedLocations_derives
+
+example : Derives ZF (Thinning.inL Morass.generatedLocations) :=
+  Morass.generatedLocations_in_L_derives
 
 example : Derives ZFC Morass.locationClub := Morass.locationClub_derives
 
@@ -195,6 +201,19 @@ the transitive dependencies of all declarations in this project. -/
 open Lean Elab Command in
 run_elab do
   let roots := #[
+    `InfinitaryCombinatorics.Jensen.Morass.EarlierTable_d.initial,
+    `InfinitaryCombinatorics.Jensen.Morass.EarlierTable_d.generates,
+    `InfinitaryCombinatorics.Jensen.Morass.FullStages.step,
+    `InfinitaryCombinatorics.Jensen.Morass.FullStages.closed,
+    `InfinitaryCombinatorics.Jensen.Morass.FullStages.club,
+    `InfinitaryCombinatorics.Jensen.Morass.InjectionTable_d.restrict_image,
+    `InfinitaryCombinatorics.Jensen.Morass.InjectionTable_d.loss_below,
+    `InfinitaryCombinatorics.Jensen.Morass.before_location,
+    `InfinitaryCombinatorics.Jensen.Morass.FullHull_d.free,
+    `InfinitaryCombinatorics.Jensen.Morass.FullHull_d.earlier,
+    `InfinitaryCombinatorics.Jensen.Morass.table_club,
+    `InfinitaryCombinatorics.Jensen.Morass.generatedLocations_derives,
+    `InfinitaryCombinatorics.Jensen.Morass.generatedLocations_in_L_derives,
     `InfinitaryCombinatorics.Jensen.Morass.ReflectedBounds_d.directed,
     `InfinitaryCombinatorics.Jensen.Morass.ReflectedBounds_d.before,
     `InfinitaryCombinatorics.Jensen.Morass.OrdinalTrace_d.back,
