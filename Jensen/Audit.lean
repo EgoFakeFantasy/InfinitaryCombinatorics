@@ -1,3 +1,4 @@
+import MorassEndAssembly
 import MorassAssembly
 import MorassComparisonStep
 import MorassContinuousRow
@@ -44,6 +45,10 @@ import Lean
 section
 open YesMetaZFC YesMetaZFC.SetTheory YesMetaZFC.SetTheory.InnerModel
 open YesMetaZFC.SetTheory.Definitional.Project InfinitaryCombinatorics.Jensen
+
+example : Derives ZFL Morass.endAssembly := Morass.endAssembly_derives
+
+example : Derives ZF (Thinning.inL Morass.endAssembly) := Morass.endAssembly_in_L_derives
 
 example : Derives ZFC Morass.assembly := Morass.assembly_derives
 
@@ -185,6 +190,17 @@ the transitive dependencies of all declarations in this project. -/
 open Lean Elab Command in
 run_elab do
   let roots := #[
+    `InfinitaryCombinatorics.Jensen.Morass.OrdinalFamily_d.limit_rows,
+    `InfinitaryCombinatorics.Jensen.Morass.limit_segments,
+    `InfinitaryCombinatorics.Jensen.Morass.NodeRows.length,
+    `InfinitaryCombinatorics.Jensen.Morass.NodeRows.lengths,
+    `InfinitaryCombinatorics.Jensen.Morass.EndRule_d.cut,
+    `InfinitaryCombinatorics.Jensen.Morass.SegmentTable_d.live_part,
+    `InfinitaryCombinatorics.Jensen.Morass.SegmentTable_d.frequent,
+    `InfinitaryCombinatorics.Jensen.Morass.SegmentTable_d.demand,
+    `InfinitaryCombinatorics.Jensen.Morass.SegmentTable_d.assemble,
+    `InfinitaryCombinatorics.Jensen.Morass.endAssembly_derives,
+    `InfinitaryCombinatorics.Jensen.Morass.endAssembly_in_L_derives,
     `InfinitaryCombinatorics.Jensen.Morass.Ledger_d.lookup,
     `InfinitaryCombinatorics.Jensen.Morass.Ledger_d.incoming,
     `InfinitaryCombinatorics.Jensen.Morass.Ledger_d.addresses,
