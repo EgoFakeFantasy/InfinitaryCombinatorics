@@ -1,3 +1,4 @@
+import MorassLowerDiagram
 import MorassSuccessorStep
 import MorassCofinal
 import MorassLongChain
@@ -23,6 +24,10 @@ import Lean
 section
 open YesMetaZFC YesMetaZFC.SetTheory YesMetaZFC.SetTheory.InnerModel
 open YesMetaZFC.SetTheory.Definitional.Project InfinitaryCombinatorics.Jensen
+
+example : Derives ZFC Morass.lowerDiagram := Morass.lowerDiagram_derives
+
+example : Derives ZF (Thinning.inL Morass.lowerDiagram) := Morass.lowerDiagram_in_L_derives
 
 example : Derives ZFC Morass.successorStep := Morass.successorStep_derives
 
@@ -72,6 +77,22 @@ the transitive dependencies of all declarations in this project. -/
 open Lean Elab Command in
 run_elab do
   let roots := #[
+    `InfinitaryCombinatorics.Jensen.Morass.select_sequence,
+    `InfinitaryCombinatorics.Jensen.Morass.Row_d.recode,
+    `InfinitaryCombinatorics.Jensen.Morass.Base.codes,
+    `InfinitaryCombinatorics.Jensen.Morass.Stage.raise_map,
+    `InfinitaryCombinatorics.Jensen.Morass.Splicing.includes,
+    `InfinitaryCombinatorics.Jensen.Morass.Limit.union_width,
+    `InfinitaryCombinatorics.Jensen.Morass.UnionRow.build,
+    `InfinitaryCombinatorics.Jensen.Morass.Stage.next_row,
+    `InfinitaryCombinatorics.Jensen.Morass.Limit.direct_row,
+    `InfinitaryCombinatorics.Jensen.Morass.Selected_d.recode,
+    `InfinitaryCombinatorics.Jensen.Morass.Base.schedule,
+    `InfinitaryCombinatorics.Jensen.Morass.Schedule.assemble,
+    `InfinitaryCombinatorics.Jensen.Morass.Schedule.all_rows,
+    `InfinitaryCombinatorics.Jensen.Morass.Base.lower_diagram,
+    `InfinitaryCombinatorics.Jensen.Morass.lowerDiagram_derives,
+    `InfinitaryCombinatorics.Jensen.Morass.lowerDiagram_in_L_derives,
     `InfinitaryCombinatorics.Jensen.Morass.Product_d.middle,
     `InfinitaryCombinatorics.Jensen.Morass.Product_d.arrow,
     `InfinitaryCombinatorics.Jensen.Morass.Straight_d.comp,

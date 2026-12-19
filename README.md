@@ -25,7 +25,7 @@ Lean 4 与 mathlib 上的无穷组合与组合集合论基础库。可以直接�
 
 ### Simplified (κ,1)-morass
 
-[顶层补全定理](Jensen/MorassLongChain.lean)在对象 ZFC 及 L 内证明，若不可数正则 κ 以下的窄图允许把映射在指定像点以上拉直，且有大小超过 κ 的相容路径链，就能补出序型恰为 κ⁺ 的顶层。[双向翻译](InfinitaryCombinatorics/Constructible/MorassRepresentation.lean)把相对化闭句的语义与在 L 中有整张图编码的原生 `MorassDiagram` 对应起来。由 L 的精细结构构造下部图和路径链仍待完成。
+[下部图定理](Jensen/MorassLowerDiagram.lean)在对象 ZFC 及 L 内为每个不可数正则 κ 构造所有 κ 以下层组成的一张窄图。[顶层定理](Jensen/MorassCofinal.lean)证明，若同一张图有超过 κ 条两两相容且分开的共尾路径指定，就能补出序型恰为内部 κ⁺ 的顶层，无需另设直化条件。[原生接口](InfinitaryCombinatorics/Constructible/MorassLower.lean)双向翻译下部图并接入[完整图的双向翻译](InfinitaryCombinatorics/Constructible/MorassRepresentation.lean)。仍需从 L 的精细结构选出承载上述大路径族的图。
 
 ### Cichoń 最大分离
 
