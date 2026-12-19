@@ -119,6 +119,12 @@ transition_derives 与 transition_in_L_derives 在 ZF 中分别证明转移图�
 
 空初段的固定点条件只在不可数共尾度处使用，详见 `Location_d.driver`。在 ω 处，含有全部自然数的壳与 ω 的交就是 ω 本身。
 
+### 有序指令与初段投影
+
+[ScheduleTasks](ScheduleTasks.lean) 的七种见证检验依次处理配对、并、边、纤维及名称差异，最后取最小名称的三个坐标。[ScheduleBatch](ScheduleBatch.lean) 把同一有限支撑的回答合并成一个有限集。[ScheduleOrder](ScheduleOrder.lean) 按阶段和支撑的反字典序排列指令。[ScheduleDecode](ScheduleDecode.lean) 的 `Agenda_d.reads` 实现逆像读取。
+
+[ScheduleMap](ScheduleMap.lean) 到 [ScheduleNormalize](ScheduleNormalize.lean) 逐阶段验证绝对性。在 `Chart` 给定的有序坍塌上，[ScheduleProjection](ScheduleProjection.lean) 的 `Route.sync` 证明每个使壳封闭的指令初段都投影为一个初段，`Chart.prepared` 给出子集的全指令闭包等价。还须为基底封闭的任意壳实际构造这样的坍塌。
+
 ### 验收
 
 本目录运行 `./verify.ps1`，或按[工作流](../.github/workflows/lean.yml)构建固定依赖后，运行 `./verify.ps1 -YesMetaPath <上游目录>`。脚本在本地生成 `verification.json`，请按提交核对实际检查记录。
@@ -191,6 +197,12 @@ The remaining hypothesis here is `CofinalLevels`. Every given set must occur in 
 The uniform five-step bound in [MicroRud](MicroRud.lean) gives [closure under all 13 rudimentary operations](MicroClosed.lean) at limits above ω. [MicroModel](MicroModel.lean) and [MicroCofinality](MicroCofinality.lean) transfer the YesMetaZFC Jensen recursion certificate from the union class to the ground. Thus `layers_cofinal` supplies a level containing any specified set in every model of ZF with V=L. The next step is to equip the levels with instructions and prove condensation.
 
 The empty-cut fixed-point requirement applies at uncountable cofinality, as used in `Location_d.driver`. At ω a hull containing all natural numbers meets ω in the whole of ω.
+
+### Ordered instructions and projection of cuts
+
+The seven witness tests in [ScheduleTasks](ScheduleTasks.lean) handle pairs, unions, edges, fibers and disagreements between names. A last phase takes the coordinates of least names. [ScheduleBatch](ScheduleBatch.lean) batches the answers at each finite support. [ScheduleOrder](ScheduleOrder.lean) orders the batches by phase and then colexicographically by support. `Agenda_d.reads` in [ScheduleDecode](ScheduleDecode.lean) proves the inverse witness property.
+
+[ScheduleMap](ScheduleMap.lean) through [ScheduleNormalize](ScheduleNormalize.lean) prove absoluteness in phase order. Given an ordered collapse as in `Chart`, [ScheduleProjection](ScheduleProjection.lean) proves that any cut under which the hull is closed projects to a cut (`Route.sync`). For the full schedule, `Chart.prepared` transfers closure on all subsets. The construction of the ordered collapse for arbitrary base-closed hulls remains a separate obligation.
 
 ### Verification
 

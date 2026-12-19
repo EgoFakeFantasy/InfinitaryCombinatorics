@@ -73,6 +73,7 @@ jobs:
           YesMetaZFC.Model.SetTheory.Internal.FiniteRecordRelative
           YesMetaZFC.Model.SetTheory.Nonstandard.StandardCut.Numeral
           YesMetaZFC.SetTheory.KP.OrdinalLimit
+          YesMetaZFC.SetTheory.Card.FiniteFiber
       - name: Check the Jensen derivations and their axiom dependencies
         shell: pwsh
         run: ./Jensen/verify.ps1 -YesMetaPath Principles/Suslin/.lake/packages/YesMetaZFC

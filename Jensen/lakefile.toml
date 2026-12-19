@@ -1,6 +1,6 @@
 name = "icJensen"
 version = "0.3.0"
-defaultTargets = ["Jensen", "Thinning", "Transitions", "System", "CollapseLevels", "Width", "SquareRank", "SquareTransfer", "SquareStatement", "SquareLadder", "SquareCompletion", "SquarePullback", "SquareTrace", "SquareRecursion", "SquareCompression", "SquareTail", "SquareReduction", "FineClosure", "FineUnion", "FineCuts", "FineFixed", "FineReach", "FineContinuity", "FineCaps", "FinePeak", "FineSteering", "FineGuide", "FineTail", "FineFinal", "FineAccumulation", "FineRow", "FineCopies", "FineMatch", "FineProjection", "FineTransport", "FineCondensed", "FineWindow", "FineRestriction", "FineAgreement", "FineTrace", "FineColex", "FineParameter", "FineChain", "FineBounded", "FineSparse", "FineSmallHull", "FineCofinal", "FineCases", "FineLocation", "FineHierarchy", "FineGeneration", "FineMinimality", "FineAssembly", "FineWitness", "MicroQuery", "MicroSuccessor", "MicroNames", "MicroOrder", "MicroOperator", "MicroRecursion", "MicroLimits", "MicroInitial", "MicroContinuity", "MicroHierarchy", "MicroRud", "MicroClosed", "MicroClass", "MicroModel", "MicroCofinality"]
+defaultTargets = ["Jensen", "Thinning", "Transitions", "System", "CollapseLevels", "Width", "SquareRank", "SquareTransfer", "SquareStatement", "SquareLadder", "SquareCompletion", "SquarePullback", "SquareTrace", "SquareRecursion", "SquareCompression", "SquareTail", "SquareReduction", "FineClosure", "FineUnion", "FineCuts", "FineFixed", "FineReach", "FineContinuity", "FineCaps", "FinePeak", "FineSteering", "FineGuide", "FineTail", "FineFinal", "FineAccumulation", "FineRow", "FineCopies", "FineMatch", "FineProjection", "FineTransport", "FineCondensed", "FineWindow", "FineRestriction", "FineAgreement", "FineTrace", "FineColex", "FineParameter", "FineChain", "FineBounded", "FineSparse", "FineSmallHull", "FineCofinal", "FineCases", "FineLocation", "FineHierarchy", "FineGeneration", "FineMinimality", "FineAssembly", "FineWitness", "MicroQuery", "MicroSuccessor", "MicroNames", "MicroOrder", "MicroOperator", "MicroRecursion", "MicroLimits", "MicroInitial", "MicroContinuity", "MicroHierarchy", "MicroRud", "MicroClosed", "MicroClass", "MicroModel", "MicroCofinality", "ScheduleFinite", "ScheduleTasks", "ScheduleBatch", "ScheduleGrid", "ScheduleOrder", "ScheduleTop", "ScheduleTests", "ScheduleDecode", "ScheduleMap", "ScheduleFiber", "ScheduleAbsolute", "ScheduleNormalize", "ScheduleAnswers", "ScheduleProjection"]
 
 [[lean_lib]]
 name = "Jensen"
@@ -208,6 +208,48 @@ name = "MicroModel"
 
 [[lean_lib]]
 name = "MicroCofinality"
+
+[[lean_lib]]
+name = "ScheduleFinite"
+
+[[lean_lib]]
+name = "ScheduleTasks"
+
+[[lean_lib]]
+name = "ScheduleBatch"
+
+[[lean_lib]]
+name = "ScheduleGrid"
+
+[[lean_lib]]
+name = "ScheduleOrder"
+
+[[lean_lib]]
+name = "ScheduleTop"
+
+[[lean_lib]]
+name = "ScheduleTests"
+
+[[lean_lib]]
+name = "ScheduleDecode"
+
+[[lean_lib]]
+name = "ScheduleMap"
+
+[[lean_lib]]
+name = "ScheduleFiber"
+
+[[lean_lib]]
+name = "ScheduleAbsolute"
+
+[[lean_lib]]
+name = "ScheduleNormalize"
+
+[[lean_lib]]
+name = "ScheduleAnswers"
+
+[[lean_lib]]
+name = "ScheduleProjection"
 
 [[require]]
 name = "YesMetaZFC"
