@@ -1,3 +1,4 @@
+import FineCases
 import FineRow
 import SquareReduction
 import SquareCompletion
