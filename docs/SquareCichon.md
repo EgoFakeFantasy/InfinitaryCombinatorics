@@ -2,6 +2,10 @@
 
 以下链接都指向公共库。主库用 Lean 的集合、序数和基数作浅嵌入。涉及 L 的内部推导另见 [Jensen 子项目](../Jensen/README.md)。
 
+## L 中的平方
+
+[SquareConstructible](../Jensen/SquareConstructible.lean) 中的 `square_derives` 和 `square_in_L_derives` 分别证明 ZF + V=L ⊢ ∀κ 无限基数，□κ 以及 ZF ⊢ (∀κ 无限基数，□κ)ᴸ。[SquareStatement](../Jensen/SquareStatement.lean) 中的 `statement_iff` 展开任意结构内的全称量词。序型上界由 [SquareRank](../Jensen/SquareRank.lean) 与上游的规范秩等价，弱平方由单元素族给出。将 L 的序列用于外部 κ⁺ 时须核对两个序数参数。
+
 ## 平方的宽度
 
 [Square](../InfinitaryCombinatorics/Principles/Square.lean) 中的 SquareSystem 要求每个非零极限点的候选族非空，每个候选是序型至多 κ 的 club，在每个真聚点的限制属于该层的候选族。SquareAtMost κ μ 使用宽度 ≤ μ，SquareLT κ μ 使用宽度 < μ。jensenSquare_iff 给出 □κ 与宽度至多 1 的等价。对无限 κ，JensenSquare.weak 将宽度放宽到 κ。序型界还排除了贯穿。旧的 SquareOn 不要求序型界。

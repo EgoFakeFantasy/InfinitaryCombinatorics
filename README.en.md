@@ -13,7 +13,7 @@ A Lean 4 and mathlib library for infinitary combinatorics and combinatorial set 
 | **𝔭 = 𝔱** | The [native proof](InfinitaryCombinatorics/Invariants/PseudoTower.lean) builds a strictly decreasing tower of length 𝔭 modulo finite sets and combines 𝔱 ≤ 𝔭 with the previous reverse bound. The [object-language proof](Forcing/CountableSupport/TowerEquality.lean) gives `derives_pseudoTower`, including existence and equality of both minima. |
 | **Cichoń’s diagram** | The [native comparisons](InfinitaryCombinatorics/Invariants/Cichon.lean) and [ZFC derivation](InfinitaryCombinatorics/Forcing/Boolean/CichonDiagram.lean) include add(ℳ) = min(𝔟, cov(ℳ)) and cof(ℳ) = max(𝔡, non(ℳ)). The model table below gives joint values of all ten characteristics. |
 | **Independence of Suslin’s hypothesis** | The [tree proof](Principles/Suslin/Independence.lean) obtains opposite models from the constructible universe and an extension satisfying MA₍ℵ₁₎. The [line–tree equivalence](Principles/Suslin/Equivalence.lean) transfers independence to the line formulation inside the same proof system. |
-| **Combinatorics in L** | [Diamond](Jensen/Jensen.lean) proves ZF ⊢ (◇ω₁)ᴸ and ZF + V=L ⊢ ◇ω₁. [Collapse levels](Jensen/CollapseLevels.lean) analyzes J below κ⁺. [Width reduction](Jensen/Width.lean) proves ZF ⊢ (□κ → □*κ)ᴸ given a square sequence. |
+| **Combinatorics in L** | [Jensen’s square theorem](Jensen/SquareConstructible.lean) gives **ZF ⊢ (∀ infinite κ, □κ)ᴸ** and weak square, including singular κ. The proof constructs the [hierarchy and collapse maps](Jensen/CondenseLevels.lean) internally and passes from [arbitrary model semantics](Jensen/SquareStatement.lean) to object derivations. [Diamond](Jensen/Jensen.lean) gives ZF ⊢ (◇ω₁)ᴸ. |
 
 ### Cichoń’s maximum
 

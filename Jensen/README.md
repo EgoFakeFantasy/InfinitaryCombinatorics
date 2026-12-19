@@ -1,4 +1,4 @@
-# Jensen 凝聚、钻石、平方抽稀与序数转移
+# Jensen 的平方定理、钻石与凝聚
 
 [中文](#中文) | [English](#english)
 
@@ -6,7 +6,20 @@
 
 独立项目固定 [YesMetaZFC cce4b97](https://github.com/lanxinge/YesMetaZFC/tree/cce4b9748698ad67a1250d1e823a7f2bcf89574d) 和 Lean 4.36.0。与 Suslin 和 CountableSupport 共用同一上游版本。
 
-### 结果
+### 任意无限基数的平方
+
+[SquareConstructible](SquareConstructible.lean) 证明 **ZF ⊢ (∀κ 无限基数，□κ)ᴸ**。κ、κ⁺ 和平方序列均在 L 内取值，包含 ω 和所有奇异基数。每个非零极限 β < κ⁺ 都有一条序型至多 κ 的 club，且在每个真聚点处等于上方行的初段。无贯穿性见 [SquareTransfer](SquareTransfer.lean) 的 `no_thread`。
+
+| `Square` 中的入口 | 对象推导 |
+|---|---|
+| `square_derives` | `Derives ZFL statement` |
+| `square_in_L_derives` | `Derives ZF (inL statement)` |
+| `ranked_in_L_derives` | 同一结论，使用上游 `Oc_card_square_d` 的序型编码 |
+| `weak_in_L_derives` | `Derives ZF (inL weakStatement)`，每层宽度至多 κ |
+
+`statement_iff` 展开内部量词。证明按 [Friedman 与 Koepke 第 3 节](https://www.math.uni-bonn.de/people/koepke/Preprints/An_elementary_approach_to_the_fine_structure_of_L.pdf) 的思路组织，用逐层加入名称取值的层级实现凝聚。可从下文的[凝聚证明](#凝聚如何闭合证明)反查构造。旧的抽稀引理和壳间转移图仍可独立使用。
+
+### 钻石
 
 [源文件](Jensen.lean) 中 `diamondSentence` 是纯隶属语言的闭句。量词要求存在模型内部的 ω、其 Hartogs 数 κ、P(κ) 和一个定义域为 κ 的集合函数 D。每个 D(δ) 都是 δ 的子集。对于任意 x ⊆ κ 和任意 club c ⊆ κ，存在 δ ∈ c 使 D(δ) = x ∩ δ。`ClubIn` 用严格无界和在非零极限点闭合表述。公式与语义对应由 `diamond_sat` 和 `diamondSeq_sat` 证明。
 
@@ -44,7 +57,7 @@
 2. [System](System.lean) 的 Prepared 要求两个集合函数在 S ⊆ θ 上给出这些行及其覆盖关系。每个非零真聚点必须在 S 中，原始 club 在此相干，覆盖关系满足 Compatible 的两条传递律。assemble 通过唯一性和集合函数构造，给出一张从 S 到 P(θ) 的图，同时证明各行是短 club 及聚点处的初段等式。
 3. generated_iff 和 compatible_of_queries 在 Σ₁ 子结构和真实坍塌图上研究这些传递律。参数和指标有对应的坍塌值，较早的值域在下层由其坍塌像表示。第二条传递律用到上层在中间切口处的覆盖。这里的有界公式族由外部索引，未把一般高阶细结构的可定义性当成普通 Σ₁ 查询。
 
-thinning_derives、assembly_derives 给出两条 ZF 闭句推导。thinning_in_L_derives、assembly_in_L_derives 给出相应的 ZF 下 L 相对化推导。后者的结论是 Prepared 蕴含短相干系统。下文处理 ω 共尾度的空行。要推出任意 κ 的结论，仍需构造其余规范行并证明初段相容。
+thinning_derives、assembly_derives 给出两条 ZF 闭句推导。thinning_in_L_derives、assembly_in_L_derives 给出相应的 ZF 下 L 相对化推导。后者的结论是 Prepared 蕴含短相干系统。下文处理 ω 共尾度的空行。任意 κ 的证明使用后文的分层凝聚构造和规范行。
 
 ### 从内部平方到弱平方与单列选择
 
@@ -100,7 +113,7 @@ transition_derives 与 transition_in_L_derives 在 ZF 中分别证明转移图�
 在 `[κ,κ⁺)` 上应用时，需要区分原模型中有限集的像与壳中元素的坍塌值。[FineCopies](FineCopies.lean) 使用逐元素像。[FineProjection](FineProjection.lean) 证明截段投影可以合并不同截段，但若较大截段由子壳到达，严格不等式仍然保留。
 
 - [FineWindow](FineWindow.lean) 在聚点 d 处重建同一层上的最小性，量化任意内部有限参数。[FineParameter](FineParameter.lean) 证明最小生成参数也随之转移。
-- [FineTrace](FineTrace.lean) 的 `Window.coherent` 在壳坍塌保持基础闭性与指令次序时证明两行相干。这里仍需在具体层级上验证坍塌并排除所有更低的层。
+- [FineTrace](FineTrace.lean) 的 `Window.coherent` 在壳坍塌保持基础闭性与指令次序时证明两行相干。具体层级的坍塌见 [CondenseLevels](CondenseLevels.lean)，最小性见 [FineMinimality](FineMinimality.lean)。
 - [FineCases](FineCases.lean) 的 `Critical.driver_or_omega` 处理两种例外。所有真种子的到达范围有界时，迭代取严格上界。有限种子就能到达整个指令序时，从可数壳读出共尾截段。两者在原 ZFC 模型中都给出 cf(β) = ω。
 
 ### 从分层凝聚到任意无限基数的平方
@@ -109,13 +122,13 @@ transition_derives 与 transition_in_L_derives 在 ZF 中分别证明转移图�
 
 [FineLocation](FineLocation.lean) 先选最早的层，再选最短的指令初段。[FineGeneration](FineGeneration.lean) 从最小性导出存在有限生成参数。[FineMinimality](FineMinimality.lean) 证明聚点处不可能有更早的层已成功。[FineAssembly](FineAssembly.lean) 在模型中用分离组成行图，接入可数共尾度补全和序型压缩。
 
-本节尚以 `CofinalLevels` 为假设。它要求任意给定集合都可放进具有指定闭包、凝聚与逆像读取性质的层级。
+本节使用下文证明的 `CofinalLevels`。它要求任意给定集合都可放进具有指定闭包、凝聚与逆像读取性质的层级。
 
 ### 在 L 中构造共尾的有序层级
 
 [MicroQuery](MicroQuery.lean) 只在旧层中查询基本运算的输出成员。[MicroSuccessor](MicroSuccessor.lean) 因而每步恰加一个序数。用[最小名称](MicroNames.lean)确定[后继良序](MicroOrder.lean)，经[模型内部超限递归](MicroRecursion.lean)和[极限并](MicroContinuity.lean)，[MicroHierarchy](MicroHierarchy.lean) 证明每一层都是后来层的初段。
 
-[MicroRud](MicroRud.lean) 给出统一的五步界，[MicroClosed](MicroClosed.lean) 证明高于 ω 的极限层对全部 13 种基本运算封闭。[MicroModel](MicroModel.lean) 和 [MicroCofinality](MicroCofinality.lean) 把 YesMetaZFC 的 Jensen 递归证书从并类送回背景。由此 `layers_cofinal` 在满足 V=L 的任意 ZF 模型中给出容纳指定集合的一层。给这些层加上指令并验证凝聚是下一步。
+[MicroRud](MicroRud.lean) 给出统一的五步界，[MicroClosed](MicroClosed.lean) 证明高于 ω 的极限层对全部 13 种基本运算封闭。[MicroModel](MicroModel.lean) 和 [MicroCofinality](MicroCofinality.lean) 把 YesMetaZFC 的 Jensen 递归证书从并类送回背景。由此 `layers_cofinal` 在满足 V=L 的任意 ZF 模型中给出容纳指定集合的一层。下面给这些层加上指令并验证凝聚。
 
 空初段的固定点条件只在不可数共尾度处使用，详见 `Location_d.driver`。在 ω 处，含有全部自然数的壳与 ω 的交就是 ω 本身。
 
@@ -123,13 +136,20 @@ transition_derives 与 transition_in_L_derives 在 ZF 中分别证明转移图�
 
 [ScheduleTasks](ScheduleTasks.lean) 的七种见证检验依次处理配对、并、边、纤维及名称差异，最后取最小名称的三个坐标。[ScheduleBatch](ScheduleBatch.lean) 把同一有限支撑的回答合并成一个有限集。[ScheduleOrder](ScheduleOrder.lean) 按阶段和支撑的反字典序排列指令。[ScheduleDecode](ScheduleDecode.lean) 的 `Agenda_d.reads` 实现逆像读取。
 
-[ScheduleMap](ScheduleMap.lean) 到 [ScheduleNormalize](ScheduleNormalize.lean) 逐阶段验证绝对性。在 `Chart` 给定的有序坍塌上，[ScheduleProjection](ScheduleProjection.lean) 的 `Route.sync` 证明每个使壳封闭的指令初段都投影为一个初段，`Chart.prepared` 给出子集的全指令闭包等价。还须为基底封闭的任意壳实际构造这样的坍塌。
+[ScheduleMap](ScheduleMap.lean) 到 [ScheduleNormalize](ScheduleNormalize.lean) 逐阶段验证绝对性。在 `Chart` 给定的有序坍塌上，[ScheduleProjection](ScheduleProjection.lean) 的 `Route.sync` 证明每个使壳封闭的指令初段都投影为一个初段，`Chart.prepared` 给出子集的全指令闭包等价。[CondenseOrder](CondenseOrder.lean) 用 `Route.full` 证明此等价。
 
 ### 基底闭包与空初段
 
 [BaseStock](BaseStock.lean) 把层标记、名称求值和最小名称解码实现为按有限支撑分组的闭包操作。[BaseExtension](BaseExtension.lean) 的 `floor_successor` 刻画后继层中的闭壳。壳若越过旧层，就由旧层截面中的名称生成，且该截面对全部指令封闭。
 
 [BaseArchive](BaseArchive.lean) 在模型内收集有序层及其指令表。[BaseBottom](BaseBottom.lean) 证明在共尾数大于 ω 的极限序数处，首次失去无界多不动点的初段不可能为空。后继情形把有限参数换成有限名称坐标，极限情形只需一个包含参数的较早层。
+
+### 凝聚如何闭合证明
+
+1. [Condensation](Condensation.lean) 把有序坍塌、序数反射和所有子集的闭包等价写成模型内谓词。壳有界时直接使用较早层。
+2. [CondenseNames](CondenseNames.lean) 把旧层坍塌逐坐标作用在名称上。见证指令保证这个作用在取值上良定义且单射。[CondenseOrder](CondenseOrder.lean) 通过最小名称转移良序，[CondenseSpan](CondenseSpan.lean) 通过截面与生成集转移闭包。[CondenseSuccessor](CondenseSuccessor.lean) 得到后继情形。
+3. [CondenseCover](CondenseCover.lean) 在极限层的无界壳中找到覆盖任意有限参数的层标记。[CondenseSection](CondenseSection.lean) 用 `mc_map_unique_l` 将各截面坍塌识别为总坍塌的限制。[CondenseHeight](CondenseHeight.lean) 取值域中的序数部分为层高，证明值域就是该层。[CondenseLocal](CondenseLocal.lean) 用有限支撑双向传递任意子集的闭包。
+4. [CondenseLevels](CondenseLevels.lean) 在模型内取最小反例，得到 `Layer_d.condenses`，由此构造 `Archive.hierarchy` 并证明 `cofinal_levels`。[SquareConstructible](SquareConstructible.lean) 将它交给 `CofinalLevels.square`，再用完备性和 L 相对化取得闭句推导。
 
 ### 验收
 
@@ -139,15 +159,30 @@ transition_derives 与 transition_in_L_derives 在 ZF 中分别证明转移图�
 
 ## English
 
-**Jensen condensation, diamond and thinning square sequences**
+**Jensen’s square theorem, diamond and condensation**
 
 This project uses Lean 4.36.0 and [YesMetaZFC cce4b97](https://github.com/lanxinge/YesMetaZFC/tree/cce4b9748698ad67a1250d1e823a7f2bcf89574d). Suslin and CountableSupport share this pin.
+
+### Square at every infinite cardinal
+
+[SquareConstructible](SquareConstructible.lean) proves **ZF ⊢ (∀ infinite κ, □κ)ᴸ**. Both cardinals and the sequence are computed in L. This includes ω and singular cardinals. Each nonzero limit β < κ⁺ gets a club of order type at most κ with exact agreement at proper accumulation points. See `no_thread` in [SquareTransfer](SquareTransfer.lean).
+
+| Entry in `Square` | Object derivation |
+|---|---|
+| `square_derives` | `Derives ZFL statement` |
+| `square_in_L_derives` | `Derives ZF (inL statement)` |
+| `ranked_in_L_derives` | Same conclusion with the upstream `Oc_card_square_d` order-type encoding |
+| `weak_in_L_derives` | `Derives ZF (inL weakStatement)` with width at most κ |
+
+`statement_iff` expands the internal quantifiers. The proof adapts [Friedman and Koepke, §3](https://www.math.uni-bonn.de/people/koepke/Preprints/An_elementary_approach_to_the_fine_structure_of_L.pdf), using a hierarchy adding values of names at each successor. See [the condensation argument](#completing-condensation) below.
+
+### Diamond
 
 [Jensen](Jensen.lean) expresses diamond in the membership language. The model supplies ω, its Hartogs number κ, the power set of κ and a set function D on κ. For every internal subset x of κ and club c, some δ in c satisfies D(δ) = x ∩ δ. Clubs are strictly unbounded and closed at nonzero limit points. The semantic bridges are `diamond_sat` and `diamondSeq_sat`.
 
 The construction captures two parameters, forms a Σ₁ hull, collapses it at δ, bounds the candidates by a countable J level, and uses a coded family of counterexamples to select one column. The model argument applies to arbitrary structures. Upstream completeness and relativization yield `Derives ZFL diamondSentence` and `Derives ZF diamondInL`. No external standardness of the model's natural numbers is required.
 
-[CollapseLevels](CollapseLevels.lean) tracks injections into κ below its successor. [Thinning](Thinning.lean) and [System](System.lean) turn prepared rows into a short coherent system. The remaining input for arbitrary κ is the construction of the canonical rows and their coherence. [Width](Width.lean) gives weak square from square and selects a sequence with narrow limit traces. The selected sequence need not be coherent. [Transitions](Transitions.lean) constructs ordinal maps between nested hull collapses. The full simplified morass remains a separate goal.
+[CollapseLevels](CollapseLevels.lean) tracks injections into κ below its successor. [Thinning](Thinning.lean) and [System](System.lean) turn prepared rows into a short coherent system. The proof for arbitrary κ uses the hierarchy and canonical rows below. [Width](Width.lean) gives weak square from square and selects a sequence with narrow limit traces. The selected sequence need not be coherent. [Transitions](Transitions.lean) constructs ordinal maps between nested hull collapses. The full simplified morass remains a separate goal.
 
 ### Two square encodings and cofinality ω
 
@@ -185,7 +220,7 @@ The hypotheses on `Driver` include generation, first loss of unbounded fixed poi
 Finite parameter sets are copied pointwise in [FineCopies](FineCopies.lean). They need not belong to the hull. As [FineProjection](FineProjection.lean) shows, projection can identify distinct cuts, but strict inequality survives when the larger cut is reached by a subhull.
 
 - [FineWindow](FineWindow.lean) recovers minimality within the collapsed level at an accumulation point d, for every internally finite parameter set. [FineParameter](FineParameter.lean) transfers minimality of the generating parameters.
-- In [FineTrace](FineTrace.lean), `Window.coherent` proves agreement of the rows for a collapse that respects base closure and the instruction order. Applying this to a concrete hierarchy also requires condensation there and minimality over all lower levels.
+- In [FineTrace](FineTrace.lean), `Window.coherent` proves agreement of the rows for a collapse that respects base closure and the instruction order. See [CondenseLevels](CondenseLevels.lean) for the actual collapse and [FineMinimality](FineMinimality.lean) for minimality.
 - In [FineCases](FineCases.lean), `Critical.driver_or_omega` handles both exceptions. If every proper seed has bounded reach, iterate strict bounds. If a finite seed has full reach, read a cofinal set of cuts from a countable hull. Both arguments give cf(β) = ω in the original ZFC model.
 
 ### From condensation to square at any infinite cardinal
@@ -194,13 +229,13 @@ Finite parameter sets are copied pointwise in [FineCopies](FineCopies.lean). The
 
 [FineLocation](FineLocation.lean) minimizes first the level and then the instruction cut. [FineGeneration](FineGeneration.lean) obtains finite generators from minimality. [FineMinimality](FineMinimality.lean) rules out all earlier levels at an accumulation point. [FineAssembly](FineAssembly.lean) forms the row graph by separation inside the model and applies countable-cofinality completion and order-type compression.
 
-The remaining hypothesis here is `CofinalLevels`. Every given set must occur in a hierarchy with the specified closure, condensation and inverse witness properties.
+The input `CofinalLevels` is proved below. Every given set must occur in a hierarchy with the specified closure, condensation and inverse witness properties.
 
 ### A cofinal ordered hierarchy in L
 
 [MicroQuery](MicroQuery.lean) tests rudimentary membership only on the old level. [MicroSuccessor](MicroSuccessor.lean) then adds exactly one ordinal. [Least names](MicroNames.lean) determine the [successor order](MicroOrder.lean). [Internal recursion](MicroRecursion.lean) and [unions at limits](MicroContinuity.lean) give the initial segment theorem in [MicroHierarchy](MicroHierarchy.lean).
 
-The uniform five-step bound in [MicroRud](MicroRud.lean) gives [closure under all 13 rudimentary operations](MicroClosed.lean) at limits above ω. [MicroModel](MicroModel.lean) and [MicroCofinality](MicroCofinality.lean) transfer the YesMetaZFC Jensen recursion certificate from the union class to the ground. Thus `layers_cofinal` supplies a level containing any specified set in every model of ZF with V=L. The next step is to equip the levels with instructions and prove condensation.
+The uniform five-step bound in [MicroRud](MicroRud.lean) gives [closure under all 13 rudimentary operations](MicroClosed.lean) at limits above ω. [MicroModel](MicroModel.lean) and [MicroCofinality](MicroCofinality.lean) transfer the YesMetaZFC Jensen recursion certificate from the union class to the ground. Thus `layers_cofinal` supplies a level containing any specified set in every model of ZF with V=L. The following sections equip the levels with instructions and prove condensation.
 
 The empty-cut fixed-point requirement applies at uncountable cofinality, as used in `Location_d.driver`. At ω a hull containing all natural numbers meets ω in the whole of ω.
 
@@ -208,13 +243,20 @@ The empty-cut fixed-point requirement applies at uncountable cofinality, as used
 
 The seven witness tests in [ScheduleTasks](ScheduleTasks.lean) handle pairs, unions, edges, fibers and disagreements between names. A last phase takes the coordinates of least names. [ScheduleBatch](ScheduleBatch.lean) batches the answers at each finite support. [ScheduleOrder](ScheduleOrder.lean) orders the batches by phase and then colexicographically by support. `Agenda_d.reads` in [ScheduleDecode](ScheduleDecode.lean) proves the inverse witness property.
 
-[ScheduleMap](ScheduleMap.lean) through [ScheduleNormalize](ScheduleNormalize.lean) prove absoluteness in phase order. Given an ordered collapse as in `Chart`, [ScheduleProjection](ScheduleProjection.lean) proves that any cut under which the hull is closed projects to a cut (`Route.sync`). For the full schedule, `Chart.prepared` transfers closure on all subsets. The construction of the ordered collapse for arbitrary base-closed hulls remains a separate obligation.
+[ScheduleMap](ScheduleMap.lean) through [ScheduleNormalize](ScheduleNormalize.lean) prove absoluteness in phase order. Given an ordered collapse as in `Chart`, [ScheduleProjection](ScheduleProjection.lean) proves that any cut under which the hull is closed projects to a cut (`Route.sync`). For the full schedule, `Chart.prepared` transfers closure on all subsets. [CondenseOrder](CondenseOrder.lean) proves this equivalence using `Route.full`.
 
 ### Base closure and the empty cut
 
 [BaseStock](BaseStock.lean) realizes level markers, evaluation and decoding of least names by operations indexed by finite supports. In [BaseExtension](BaseExtension.lean), `floor_successor` characterizes closed sets at successors. A set crossing the old level is generated by names from its old trace, which is closed under the full schedule.
 
 [BaseArchive](BaseArchive.lean) collects the ordered levels and their schedules inside the model. [BaseBottom](BaseBottom.lean) excludes a first loss of unboundedly many fixed points at the empty cut for a limit ordinal of uncountable cofinality. At successors use finitely many name coordinates, and at limits use an earlier level containing the parameters.
+
+### Completing condensation
+
+1. [Condensation](Condensation.lean) expresses the ordered collapse, reflection of ordinals and preservation of closure for all subsets by an internal predicate. Bounded hulls reduce to an earlier level.
+2. [CondenseNames](CondenseNames.lean) applies the old collapse coordinatewise to names. Witnesses ensure a well-defined injection on values. [CondenseOrder](CondenseOrder.lean) transfers the order by least names. [CondenseSpan](CondenseSpan.lean) transfers closure by traces and spans. [CondenseSuccessor](CondenseSuccessor.lean) combines these at successors.
+3. At limits [CondenseCover](CondenseCover.lean) finds a marked level covering any finite family in an unbounded hull. [CondenseSection](CondenseSection.lean) identifies each local collapse with the restriction of the global one by `mc_map_unique_l`. [CondenseHeight](CondenseHeight.lean) takes the ordinal part of the range as its height and proves equality with that level. [CondenseLocal](CondenseLocal.lean) transfers closure of arbitrary subsets in both directions by finite supports.
+4. [CondenseLevels](CondenseLevels.lean) uses an internal least counterexample to prove `Layer_d.condenses`, constructs `Archive.hierarchy` and proves `cofinal_levels`. [SquareConstructible](SquareConstructible.lean) applies `CofinalLevels.square`, completeness and relativization to obtain the object derivations.
 
 ### Verification
 

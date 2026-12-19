@@ -13,7 +13,7 @@ Lean 4 与 mathlib 上的无穷组合与组合集合论基础库。可以直接�
 | **𝔭 = 𝔱** | [原生证明](InfinitaryCombinatorics/Invariants/PseudoTower.lean)从伪交数构造严格递降的塔，证明 𝔱 ≤ 𝔭，再合并已有的反向界。[对象语言证明](Forcing/CountableSupport/TowerEquality.lean)给出 `derives_pseudoTower`，包括两个最小基数的存在和相等。 |
 | **Cichoń 图** | [原生比较](InfinitaryCombinatorics/Invariants/Cichon.lean)与[对象 ZFC 推导](InfinitaryCombinatorics/Forcing/Boolean/CichonDiagram.lean)包括 add(ℳ) = min(𝔟, cov(ℳ)) 和 cof(ℳ) = max(𝔡, non(ℳ))。下表按模型列出十个数的联合取值。 |
 | **Suslin 假设独立性** | [树版本](Principles/Suslin/Independence.lean)从可构造宇宙与满足 MA₍ℵ₁₎ 的扩张得到两侧模型。[线与树](Principles/Suslin/Equivalence.lean)在对象 ZFC 中证明两种表述等价，并转移独立性。 |
-| **L 中的组合原则** | [钻石](Jensen/Jensen.lean)给出 ZF ⊢ (◇ω₁)ᴸ 和 ZF + V=L ⊢ ◇ω₁。[坍塌截点](Jensen/CollapseLevels.lean)给出 κ⁺ 以下的 J 层分析。[平方降宽](Jensen/Width.lean)给出 ZF ⊢ (□κ → □*κ)ᴸ，前件要求已有平方序列。 |
+| **L 中的组合原则** | [Jensen 平方定理](Jensen/SquareConstructible.lean)给出 **ZF ⊢ (∀κ 无限基数，□κ)ᴸ** 及弱平方，包含奇异 κ。证明在模型内构造[层级与凝聚映射](Jensen/CondenseLevels.lean)，由[任意模型语义](Jensen/SquareStatement.lean)回到对象推导。[钻石](Jensen/Jensen.lean)给出 ZF ⊢ (◇ω₁)ᴸ。 |
 
 ### Cichoń 最大分离
 
@@ -65,7 +65,7 @@ Lean 4 与 mathlib 上的无穷组合与组合集合论基础库。可以直接�
 | 组合原则 | [驻集](InfinitaryCombinatorics/Principles/Stationary.lean)、[相干性](InfinitaryCombinatorics/Principles/Coherence.lean) | 非驻理想、Fodor、[后继基数驻集分拆](InfinitaryCombinatorics/Principles/Splitting.lean)、[◇⁻ 推出 ◇](InfinitaryCombinatorics/Principles/Diamond.lean)、贯穿唯一性 |
 | 序数行走 | [最小行走](InfinitaryCombinatorics/Principles/MinimalWalk.lean)、[下迹](InfinitaryCombinatorics/Principles/LowerTrace.lean)、[树上的编码](InfinitaryCombinatorics/Principles/WalkTraces.lean) | 一般 C 序列上的唯一下降路径、上迹与下迹、特殊树构造中的路径编码 |
 | 树与 morass | [层树](InfinitaryCombinatorics/Principles/Trees.lean)、[简化 morass](InfinitaryCombinatorics/Principles/SimplifiedMorass.lean)、[反链封闭](InfinitaryCombinatorics/Principles/Sealing.lean)、[Martin 公理](InfinitaryCombinatorics/Principles/Martin.lean) | 特殊树、分裂树、morass 转移映射、有限支撑覆盖与 Kurepa 分支、[◇(S) 推出 Suslin 树](InfinitaryCombinatorics/Principles/DiamondSuslin.lean)、逐层可延伸的树在相应 MA 下有分支 |
-| 外部接口 | [Topology by Example](docs/TopologyByExample.md)、[Jensen](Jensen/README.md) | MAD 分片、驻集系统、补零二叉树，以及同一工具链下单独验收的 ZF ⊢ (◇ω₁)ᴸ、ZF+V=L ⊢ ◇ω₁、ZF ⊢ (□κ → □κ*)ᴸ 和 L 中 κ⁺ 以下的 J 层坍塌截点与 club |
+| 外部接口 | [Topology by Example](docs/TopologyByExample.md)、[Jensen](Jensen/README.md) | MAD 分片、驻集系统、补零二叉树，以及同一工具链下单独验收的 ZF ⊢ (◇ω₁)ᴸ、ZF+V=L ⊢ ◇ω₁、ZF ⊢ (∀κ 无限基数，□κ ∧ □κ*)ᴸ 和 L 中 κ⁺ 以下的 J 层坍塌截点与 club |
 | PCF | [同层 PCF 使用说明](docs/PCF.md)、[模块入口](InfinitaryCombinatorics/PCF.lean) | 一般 progressive 乘积的谱最大元与逐点共尾数、闭生成元、传递生成元、有限覆盖、奇异基数与伪幂、幂集界下的谱插值、任意理想上的局部 PCF、cov–pp 定理（不可数正则 σ）与修正 GCH |
 
 ## 问题形式化项目
