@@ -1,3 +1,4 @@
+import MorassCommonChart
 import MorassSpanFactor
 import MorassFirstSpan
 import MorassLocalEndpoints
@@ -51,6 +52,11 @@ import Lean
 section
 open YesMetaZFC YesMetaZFC.SetTheory YesMetaZFC.SetTheory.InnerModel
 open YesMetaZFC.SetTheory.Definitional.Project InfinitaryCombinatorics.Jensen
+
+example : Derives ZF Morass.commonChart := Morass.commonChart_derives
+
+example : Derives ZF (Thinning.inL Morass.commonChart) :=
+  Morass.commonChart_in_L_derives
 
 example : Derives ZF Morass.spanFactor := Morass.spanFactor_derives
 
@@ -240,6 +246,37 @@ the transitive dependencies of all declarations in this project. -/
 open Lean Elab Command in
 run_elab do
   let roots := #[
+    `InfinitaryCombinatorics.Jensen.Morass.window_of_span,
+    `InfinitaryCombinatorics.Jensen.Morass.SpanChart.floor,
+    `InfinitaryCombinatorics.Jensen.Morass.SpanChart.layer,
+    `InfinitaryCombinatorics.Jensen.Morass.SpanChart.lower,
+    `InfinitaryCombinatorics.Jensen.Morass.SpanChart.visible,
+    `InfinitaryCombinatorics.Jensen.Morass.SpanChart.restrict,
+    `InfinitaryCombinatorics.Jensen.Morass.LowerFamily_d.factor,
+    `InfinitaryCombinatorics.Jensen.Morass.LayerBounds_d.trace,
+    `InfinitaryCombinatorics.Jensen.Morass.SpanChart.small,
+    `InfinitaryCombinatorics.Jensen.Morass.SpanChart.label,
+    `InfinitaryCombinatorics.Jensen.Morass.SpanChart.higher,
+    `InfinitaryCombinatorics.Jensen.Morass.Horizon_d.factor,
+    `InfinitaryCombinatorics.Jensen.Morass.lower_point_iff,
+    `InfinitaryCombinatorics.Jensen.Morass.image_of_restriction,
+    `InfinitaryCombinatorics.Jensen.Morass.copies_of_restriction,
+    `InfinitaryCombinatorics.Jensen.Morass.LowerPoint_d.factor,
+    `InfinitaryCombinatorics.Jensen.Morass.Branches_d.factor,
+    `InfinitaryCombinatorics.Jensen.Morass.Sample_d.localize,
+    `InfinitaryCombinatorics.Jensen.Morass.VisibleReduction_d.localize,
+    `InfinitaryCombinatorics.Jensen.Morass.LowerTests_d.localize,
+    `InfinitaryCombinatorics.Jensen.Morass.LayerBounds_d.localize,
+    `InfinitaryCombinatorics.Jensen.Morass.layer_inside,
+    `InfinitaryCombinatorics.Jensen.Morass.slice_mem,
+    `InfinitaryCombinatorics.Jensen.Morass.Branches_d.slice,
+    `InfinitaryCombinatorics.Jensen.Morass.crossing_iff,
+    `InfinitaryCombinatorics.Jensen.Morass.Crossing_d.mono,
+    `InfinitaryCombinatorics.Jensen.Morass.Crossing_d.unique,
+    `InfinitaryCombinatorics.Jensen.Morass.Crossing_d.slice,
+    `InfinitaryCombinatorics.Jensen.Morass.Crossing_d.project,
+    `InfinitaryCombinatorics.Jensen.Morass.commonChart_derives,
+    `InfinitaryCombinatorics.Jensen.Morass.commonChart_in_L_derives,
     `InfinitaryCombinatorics.Jensen.Morass.hull_control,
     `InfinitaryCombinatorics.Jensen.Morass.span_from_below,
     `InfinitaryCombinatorics.Jensen.Morass.first_span_iff_prior,
