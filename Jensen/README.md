@@ -95,6 +95,14 @@ transition_derives 与 transition_in_L_derives 在 ZF 中分别证明转移图�
 
 此处 `Driver` 仍要求生成性、首次失去无界固定点、以及非零引导序数。跨行相干性需要在 e 对应的壳上应用凝聚。
 
+### 坍塌下的相干性与可数共尾度
+
+在 `[κ,κ⁺)` 上应用时，需要区分原模型中有限集的像与壳中元素的坍塌值。[FineCopies](FineCopies.lean) 使用逐元素像。[FineProjection](FineProjection.lean) 证明截段投影可以合并不同截段，但若较大截段由子壳到达，严格不等式仍然保留。
+
+- [FineWindow](FineWindow.lean) 在聚点 d 处重建同一层上的最小性，量化任意内部有限参数。[FineParameter](FineParameter.lean) 证明最小生成参数也随之转移。
+- [FineTrace](FineTrace.lean) 的 `Window.coherent` 在壳坍塌保持基础闭性与指令次序时证明两行相干。这里仍需在具体层级上验证坍塌并排除所有更低的层。
+- [FineCases](FineCases.lean) 的 `Critical.driver_or_omega` 处理两种例外。所有真种子的到达范围有界时，迭代取严格上界。有限种子就能到达整个指令序时，从可数壳读出共尾截段。两者在原 ZFC 模型中都给出 cf(β) = ω。
+
 ### 验收
 
 本目录运行 `./verify.ps1`，或按[工作流](../.github/workflows/lean.yml)构建固定依赖后，运行 `./verify.ps1 -YesMetaPath <上游目录>`。脚本在本地生成 `verification.json`，请按提交核对实际检查记录。
@@ -143,6 +151,14 @@ The `Fine` namespace treats the generic case of [Friedman and Koepke, §3](https
 4. In [FineRow](FineRow.lean), `Driver.regressive` gives a club and a strictly increasing map into a < β. At each accumulation point d, [FineAccumulation](FineAccumulation.lean) identifies the first corresponding index e < d and proves that all earlier reaches are strictly smaller.
 
 The hypotheses on `Driver` include generation, first loss of unbounded fixed points and a nonzero steering ordinal. Coherence between rows needs condensation at the hull indexed by e.
+
+### Coherence under collapse and countable cofinality
+
+Finite parameter sets are copied pointwise in [FineCopies](FineCopies.lean). They need not belong to the hull. As [FineProjection](FineProjection.lean) shows, projection can identify distinct cuts, but strict inequality survives when the larger cut is reached by a subhull.
+
+- [FineWindow](FineWindow.lean) recovers minimality within the collapsed level at an accumulation point d, for every internally finite parameter set. [FineParameter](FineParameter.lean) transfers minimality of the generating parameters.
+- In [FineTrace](FineTrace.lean), `Window.coherent` proves agreement of the rows for a collapse that respects base closure and the instruction order. Applying this to a concrete hierarchy also requires condensation there and minimality over all lower levels.
+- In [FineCases](FineCases.lean), `Critical.driver_or_omega` handles both exceptions. If every proper seed has bounded reach, iterate strict bounds. If a finite seed has full reach, read a cofinal set of cuts from a countable hull. Both arguments give cf(β) = ω in the original ZFC model.
 
 ### Verification
 

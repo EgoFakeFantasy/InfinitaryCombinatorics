@@ -1,6 +1,6 @@
 name = "icJensen"
 version = "0.3.0"
-defaultTargets = ["Jensen", "Thinning", "Transitions", "System", "CollapseLevels", "Width", "SquareRank", "SquareTransfer", "SquareStatement", "SquareLadder", "SquareCompletion", "SquarePullback", "SquareTrace", "SquareRecursion", "SquareCompression", "SquareTail", "SquareReduction", "FineClosure", "FineUnion", "FineCuts", "FineFixed", "FineReach", "FineContinuity", "FineCaps", "FinePeak", "FineSteering", "FineGuide", "FineTail", "FineFinal", "FineAccumulation", "FineRow"]
+defaultTargets = ["Jensen", "Thinning", "Transitions", "System", "CollapseLevels", "Width", "SquareRank", "SquareTransfer", "SquareStatement", "SquareLadder", "SquareCompletion", "SquarePullback", "SquareTrace", "SquareRecursion", "SquareCompression", "SquareTail", "SquareReduction", "FineClosure", "FineUnion", "FineCuts", "FineFixed", "FineReach", "FineContinuity", "FineCaps", "FinePeak", "FineSteering", "FineGuide", "FineTail", "FineFinal", "FineAccumulation", "FineRow", "FineCopies", "FineMatch", "FineProjection", "FineTransport", "FineCondensed", "FineWindow", "FineRestriction", "FineAgreement", "FineTrace", "FineColex", "FineParameter", "FineChain", "FineBounded", "FineSparse", "FineSmallHull", "FineCofinal", "FineCases"]
 
 [[lean_lib]]
 name = "Jensen"
@@ -94,6 +94,57 @@ name = "FineAccumulation"
 
 [[lean_lib]]
 name = "FineRow"
+
+[[lean_lib]]
+name = "FineCopies"
+
+[[lean_lib]]
+name = "FineMatch"
+
+[[lean_lib]]
+name = "FineProjection"
+
+[[lean_lib]]
+name = "FineTransport"
+
+[[lean_lib]]
+name = "FineCondensed"
+
+[[lean_lib]]
+name = "FineWindow"
+
+[[lean_lib]]
+name = "FineRestriction"
+
+[[lean_lib]]
+name = "FineAgreement"
+
+[[lean_lib]]
+name = "FineTrace"
+
+[[lean_lib]]
+name = "FineColex"
+
+[[lean_lib]]
+name = "FineParameter"
+
+[[lean_lib]]
+name = "FineChain"
+
+[[lean_lib]]
+name = "FineBounded"
+
+[[lean_lib]]
+name = "FineSparse"
+
+[[lean_lib]]
+name = "FineSmallHull"
+
+[[lean_lib]]
+name = "FineCofinal"
+
+[[lean_lib]]
+name = "FineCases"
 
 [[require]]
 name = "YesMetaZFC"

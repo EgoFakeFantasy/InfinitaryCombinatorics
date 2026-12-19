@@ -66,6 +66,10 @@ jobs:
           YesMetaZFC.SetTheory.Ideal.CardinalSquareTransfer
           YesMetaZFC.SetTheory.Card.Cofinality.Countable
           YesMetaZFC.SetTheory.Ord.FiniteParameterOrder
+          YesMetaZFC.SetTheory.FunctionImage
+          YesMetaZFC.SetTheory.CountableClub
+          YesMetaZFC.SetTheory.Card.CountablePair
+          YesMetaZFC.SetTheory.Card.FiniteFamilySpace
       - name: Check the Jensen derivations and their axiom dependencies
         shell: pwsh
         run: ./Jensen/verify.ps1 -YesMetaPath Principles/Suslin/.lake/packages/YesMetaZFC
