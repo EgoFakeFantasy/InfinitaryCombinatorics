@@ -371,11 +371,18 @@ transition_derives 与 transition_in_L_derives 在 ZF 中分别证明转移图�
 并同时实现进入新最大节点的所有比较，保留空隙界。
 连续的极限前驱若没有较低端点，仍需另外构造切点。
 
+### 连续比较的共同投影
+
+当严格前段的像在目标端点中共尾，且每个中间层都有尚未重现的下方标记时，
+`MorassProjections` 从较早行的区间填充性质推出投影与锚点选择无关。
+`MorassVirtualLimit` 在 ZF 中构造同时承载这些标记的路径，并证明回拉和同步停顿。
+这里的延迟与旧行填充是显式前提。
+
 ### 验收
 
 本目录运行 `./verify.ps1`，或按[工作流](../.github/workflows/lean.yml)构建固定依赖后，运行 `./verify.ps1 -YesMetaPath <上游目录>`。脚本在本地生成 `verification.json`，请按提交核对实际检查记录。
 
-[Audit.lean](Audit.lean) 检查 408 个公共接口及对象推导的类型，并遍历导入的所有本库声明及其传递公理依赖，只接受 propext、Classical.choice、Quot.sound。
+[Audit.lean](Audit.lean) 检查 428 个公共接口及对象推导的类型，并遍历导入的所有本库声明及其传递公理依赖，只接受 propext、Classical.choice、Quot.sound。
 
 ## English
 
@@ -710,6 +717,15 @@ two successor rows, fixes the older marks and lifts all comparisons
 to the new maximum with gap bounds. A continuous limit predecessor
 without a lower companion still needs a separate choice of cut.
 
+### Common projections at a continuous comparison
+
+Assume the strict prefix has cofinal image and at every intermediate
+level some lower mark has not yet recurred. Using interval filling on
+earlier rows, `MorassProjections` proves independence of the chosen
+anchor. `MorassVirtualLimit` constructs a path carrying the prescribed
+marks simultaneously, with pullbacks and synchronized pauses, in ZF.
+The delays and earlier interval property remain explicit hypotheses.
+
 ### Verification
 
-Run `./verify.ps1` here, optionally passing `-YesMetaPath` after building the pinned dependencies as in [CI](../.github/workflows/lean.yml). The script writes `verification.json` for the local checkout. [Audit](Audit.lean) checks 408 named declarations and the types of the object derivations, then visits every imported project declaration. The only permitted axiom dependencies are `propext`, `Classical.choice` and `Quot.sound`.
+Run `./verify.ps1` here, optionally passing `-YesMetaPath` after building the pinned dependencies as in [CI](../.github/workflows/lean.yml). The script writes `verification.json` for the local checkout. [Audit](Audit.lean) checks 428 named declarations and the types of the object derivations, then visits every imported project declaration. The only permitted axiom dependencies are `propext`, `Classical.choice` and `Quot.sound`.

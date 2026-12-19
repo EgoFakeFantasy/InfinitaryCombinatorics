@@ -1,3 +1,4 @@
+import MorassVirtualLimit
 import MorassSplitRow
 import MorassCofinalRow
 import MorassComparisonTop
@@ -40,6 +41,10 @@ import Lean
 section
 open YesMetaZFC YesMetaZFC.SetTheory YesMetaZFC.SetTheory.InnerModel
 open YesMetaZFC.SetTheory.Definitional.Project InfinitaryCombinatorics.Jensen
+
+example : Derives ZF Morass.virtualLimit := Morass.virtualLimit_derives
+
+example : Derives ZF (Thinning.inL Morass.virtualLimit) := Morass.virtualLimit_in_L_derives
 
 example : Derives ZFC Morass.splitRow := Morass.splitRow_derives
 
@@ -165,6 +170,26 @@ the transitive dependencies of all declarations in this project. -/
 open Lean Elab Command in
 run_elab do
   let roots := #[
+    `InfinitaryCombinatorics.Jensen.Morass.Filled_d.value,
+    `InfinitaryCombinatorics.Jensen.Morass.Filled_d.concat,
+    `InfinitaryCombinatorics.Jensen.Morass.Straight_d.factor,
+    `InfinitaryCombinatorics.Jensen.Morass.NoHit_d.descend,
+    `InfinitaryCombinatorics.Jensen.Morass.Prepared_d.stall,
+    `InfinitaryCombinatorics.Jensen.Morass.Fan.project,
+    `InfinitaryCombinatorics.Jensen.Morass.Fan.carry,
+    `InfinitaryCombinatorics.Jensen.Morass.Fan.unique_projection,
+    `InfinitaryCombinatorics.Jensen.Morass.Fan.factor_projection,
+    `InfinitaryCombinatorics.Jensen.Morass.Fan.virtual_path,
+    `InfinitaryCombinatorics.Jensen.Morass.Fan.virtual_ray,
+    `InfinitaryCombinatorics.Jensen.Morass.Fan.virtual_above,
+    `InfinitaryCombinatorics.Jensen.Morass.Fan.project_straight,
+    `InfinitaryCombinatorics.Jensen.Morass.Fan.cover,
+    `InfinitaryCombinatorics.Jensen.Morass.Fan.virtual_pull,
+    `InfinitaryCombinatorics.Jensen.Morass.Fan.virtual_recurrent,
+    `InfinitaryCombinatorics.Jensen.Morass.JumpSite_d.pair_pause,
+    `InfinitaryCombinatorics.Jensen.Morass.ThreadLine.higher_pauses,
+    `InfinitaryCombinatorics.Jensen.Morass.virtualLimit_derives,
+    `InfinitaryCombinatorics.Jensen.Morass.virtualLimit_in_L_derives,
     `InfinitaryCombinatorics.Jensen.Morass.add_mark,
     `InfinitaryCombinatorics.Jensen.Morass.CutLift_d.split,
     `InfinitaryCombinatorics.Jensen.Morass.Stage.rigid_pause,
