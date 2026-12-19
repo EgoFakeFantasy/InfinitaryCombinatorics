@@ -103,6 +103,14 @@ transition_derives 与 transition_in_L_derives 在 ZF 中分别证明转移图�
 - [FineTrace](FineTrace.lean) 的 `Window.coherent` 在壳坍塌保持基础闭性与指令次序时证明两行相干。这里仍需在具体层级上验证坍塌并排除所有更低的层。
 - [FineCases](FineCases.lean) 的 `Critical.driver_or_omega` 处理两种例外。所有真种子的到达范围有界时，迭代取严格上界。有限种子就能到达整个指令序时，从可数壳读出共尾截段。两者在原 ZFC 模型中都给出 cf(β) = ω。
 
+### 从分层凝聚到任意无限基数的平方
+
+[FineWitness](FineWitness.lean) 中 `CofinalLevels.square` 把余下工作集中到 [FineHierarchy](FineHierarchy.lean) 的具体实现上。在包含 𝒫(θ × κ) 的一层，Hartogs 性质给出的每张单射图都在层内。取逆像见证就能使每个 κ < β < θ 的极限序数失去无界固定点。
+
+[FineLocation](FineLocation.lean) 先选最早的层，再选最短的指令初段。[FineGeneration](FineGeneration.lean) 从最小性导出存在有限生成参数。[FineMinimality](FineMinimality.lean) 证明聚点处不可能有更早的层已成功。[FineAssembly](FineAssembly.lean) 在模型中用分离组成行图，接入可数共尾度补全和序型压缩。
+
+本节尚以 `CofinalLevels` 为假设。它要求任意给定集合都可放进具有指定闭包、凝聚与逆像读取性质的层级。
+
 ### 验收
 
 本目录运行 `./verify.ps1`，或按[工作流](../.github/workflows/lean.yml)构建固定依赖后，运行 `./verify.ps1 -YesMetaPath <上游目录>`。脚本在本地生成 `verification.json`，请按提交核对实际检查记录。
@@ -159,6 +167,14 @@ Finite parameter sets are copied pointwise in [FineCopies](FineCopies.lean). The
 - [FineWindow](FineWindow.lean) recovers minimality within the collapsed level at an accumulation point d, for every internally finite parameter set. [FineParameter](FineParameter.lean) transfers minimality of the generating parameters.
 - In [FineTrace](FineTrace.lean), `Window.coherent` proves agreement of the rows for a collapse that respects base closure and the instruction order. Applying this to a concrete hierarchy also requires condensation there and minimality over all lower levels.
 - In [FineCases](FineCases.lean), `Critical.driver_or_omega` handles both exceptions. If every proper seed has bounded reach, iterate strict bounds. If a finite seed has full reach, read a cofinal set of cuts from a countable hull. Both arguments give cf(β) = ω in the original ZFC model.
+
+### From condensation to square at any infinite cardinal
+
+`CofinalLevels.square` in [FineWitness](FineWitness.lean) reduces the remaining construction to the requirements in [FineHierarchy](FineHierarchy.lean). A level containing 𝒫(θ × κ) contains the graphs of the injections supplied by the Hartogs property. Inverse witnesses bound the fixed points for every limit κ < β < θ.
+
+[FineLocation](FineLocation.lean) minimizes first the level and then the instruction cut. [FineGeneration](FineGeneration.lean) obtains finite generators from minimality. [FineMinimality](FineMinimality.lean) rules out all earlier levels at an accumulation point. [FineAssembly](FineAssembly.lean) forms the row graph by separation inside the model and applies countable-cofinality completion and order-type compression.
+
+The remaining hypothesis here is `CofinalLevels`. Every given set must occur in a hierarchy with the specified closure, condensation and inverse witness properties.
 
 ### Verification
 

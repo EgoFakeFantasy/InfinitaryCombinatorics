@@ -1,3 +1,4 @@
+import FineWitness
 import FineCases
 import FineRow
 import SquareReduction
