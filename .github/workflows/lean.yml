@@ -102,6 +102,7 @@ jobs:
           lake build YesMetaZFC.SetTheory.InnerModel.GCH.Model
           YesMetaZFC.Model.SetTheory.ProjectCompleteness
           YesMetaZFC.SetTheory.Ideal.CardinalSquareTransfer
+          YesMetaZFC.SetTheory.Ideal.ClubBinary
           YesMetaZFC.SetTheory.Card.Cofinality.Countable
           YesMetaZFC.SetTheory.Ord.FiniteParameterOrder
           YesMetaZFC.SetTheory.FunctionImage

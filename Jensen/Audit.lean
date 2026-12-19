@@ -1,3 +1,4 @@
+import MorassSegmentSystem
 import MorassCoordinateAgreement
 import MorassFactorPrefix
 import MorassSelectedAgreement
@@ -34,6 +35,10 @@ import Lean
 section
 open YesMetaZFC YesMetaZFC.SetTheory YesMetaZFC.SetTheory.InnerModel
 open YesMetaZFC.SetTheory.Definitional.Project InfinitaryCombinatorics.Jensen
+
+example : Derives ZFL Morass.segments := Morass.segments_derives
+
+example : Derives ZF (Thinning.inL Morass.segments) := Morass.segments_in_L_derives
 
 example : Derives ZFL Morass.canonicalCharts := Morass.canonicalCharts_derives
 
@@ -135,6 +140,22 @@ the transitive dependencies of all declarations in this project. -/
 open Lean Elab Command in
 run_elab do
   let roots := #[
+    `InfinitaryCombinatorics.Jensen.Morass.TraceRead_d.product,
+    `InfinitaryCombinatorics.Jensen.Morass.TraceRead_d.restrict,
+    `InfinitaryCombinatorics.Jensen.Morass.TraceRead_d.cancel,
+    `InfinitaryCombinatorics.Jensen.Morass.Segment_d.unique,
+    `InfinitaryCombinatorics.Jensen.Morass.Segment_d.compose,
+    `InfinitaryCombinatorics.Jensen.Morass.Segment_d.cancel,
+    `InfinitaryCombinatorics.Jensen.Morass.MaxMarks_d.downward,
+    `InfinitaryCombinatorics.Jensen.Morass.mark_club,
+    `InfinitaryCombinatorics.Jensen.Morass.Marking.retain,
+    `InfinitaryCombinatorics.Jensen.Morass.Frequent_d.cover,
+    `InfinitaryCombinatorics.Jensen.Morass.Marking.keeps,
+    `InfinitaryCombinatorics.Jensen.Morass.Marking.transports,
+    `InfinitaryCombinatorics.Jensen.Morass.segment_laws,
+    `InfinitaryCombinatorics.Jensen.Morass.Marking.system,
+    `InfinitaryCombinatorics.Jensen.Morass.segments_derives,
+    `InfinitaryCombinatorics.Jensen.Morass.segments_in_L_derives,
     `InfinitaryCombinatorics.Jensen.Morass.Rejects_d.excludes,
     `InfinitaryCombinatorics.Jensen.Morass.catalog,
     `InfinitaryCombinatorics.Jensen.Morass.Canonical_d.unique,
