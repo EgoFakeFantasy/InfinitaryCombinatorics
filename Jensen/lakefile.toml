@@ -328,6 +328,10 @@ name = "SquareGraph"
 [[lean_lib]]
 name = "SquareInheritance"
 
+# Keep all individual module targets in defaultTargets. Each group below
+# names a theorem and the roots in its import closure not listed earlier.
+# Lake adds the same directory to LEAN_SRC_PATH once per library.
+# Grouping these roots keeps the Windows environment small.
 [[lean_lib]]
 name = "MorassDiagram"
 
@@ -335,931 +339,433 @@ name = "MorassDiagram"
 name = "MorassStatement"
 
 [[lean_lib]]
-name = "MorassArrows"
-
-[[lean_lib]]
-name = "MorassAgreement"
-
-[[lean_lib]]
-name = "MorassSmall"
-
-[[lean_lib]]
-name = "MorassCuts"
-
-[[lean_lib]]
-name = "MorassCount"
-
-[[lean_lib]]
-name = "MorassWidth"
-
-[[lean_lib]]
 name = "MorassCriterion"
-
-[[lean_lib]]
-name = "MorassEdges"
-
-[[lean_lib]]
-name = "MorassDescend"
-
-[[lean_lib]]
-name = "MorassPaths"
-
-[[lean_lib]]
-name = "MorassGuide"
-
-[[lean_lib]]
-name = "MorassRays"
-
-[[lean_lib]]
-name = "MorassPrefixes"
-
-[[lean_lib]]
-name = "MorassBranch"
-
-[[lean_lib]]
-name = "MorassChains"
-
-[[lean_lib]]
-name = "MorassEnumeration"
-
-[[lean_lib]]
-name = "MorassGates"
-
-[[lean_lib]]
-name = "MorassLift"
-
-[[lean_lib]]
-name = "MorassRoom"
-
-[[lean_lib]]
-name = "MorassLimitRow"
-
-[[lean_lib]]
-name = "MorassLimitStep"
-
-[[lean_lib]]
-name = "MorassBounds"
-
-[[lean_lib]]
-name = "MorassHeights"
-
-[[lean_lib]]
-name = "MorassAppend"
-
-[[lean_lib]]
-name = "MorassCompletion"
-
-[[lean_lib]]
-name = "MorassDescent"
-
-[[lean_lib]]
-name = "MorassCanopy"
-
-[[lean_lib]]
-name = "MorassTailOrder"
-
-[[lean_lib]]
-name = "MorassWindows"
-
-[[lean_lib]]
-name = "MorassBuffer"
+roots = [
+  "MorassArrows",
+  "MorassAgreement",
+  "MorassSmall",
+  "MorassCuts",
+  "MorassCount",
+  "MorassWidth",
+  "MorassCriterion",
+]
 
 [[lean_lib]]
 name = "MorassLongChain"
-
-[[lean_lib]]
-name = "MorassDivergence"
-
-[[lean_lib]]
-name = "MorassForkGap"
-
-[[lean_lib]]
-name = "MorassCollision"
-
-[[lean_lib]]
-name = "MorassBranching"
-
-[[lean_lib]]
-name = "MorassCoherentGuides"
-
-[[lean_lib]]
-name = "MorassPrescriptions"
+roots = [
+  "MorassEdges",
+  "MorassDescend",
+  "MorassPaths",
+  "MorassGuide",
+  "MorassRays",
+  "MorassPrefixes",
+  "MorassBranch",
+  "MorassChains",
+  "MorassEnumeration",
+  "MorassGates",
+  "MorassLift",
+  "MorassRoom",
+  "MorassLimitRow",
+  "MorassLimitStep",
+  "MorassBounds",
+  "MorassHeights",
+  "MorassAppend",
+  "MorassCompletion",
+  "MorassDescent",
+  "MorassCanopy",
+  "MorassTailOrder",
+  "MorassWindows",
+  "MorassBuffer",
+  "MorassLongChain",
+]
 
 [[lean_lib]]
 name = "MorassCofinal"
-
-[[lean_lib]]
-name = "MorassProducts"
-
-[[lean_lib]]
-name = "MorassStraight"
-
-[[lean_lib]]
-name = "MorassForkConstruction"
-
-[[lean_lib]]
-name = "MorassSplice"
-
-[[lean_lib]]
-name = "MorassSuccessorRow"
-
-[[lean_lib]]
-name = "MorassStart"
-
-[[lean_lib]]
-name = "MorassFinite"
-
-[[lean_lib]]
-name = "MorassSuccessorStep"
-
-[[lean_lib]]
-name = "MorassSelect"
-
-[[lean_lib]]
-name = "MorassRecode"
-
-[[lean_lib]]
-name = "MorassInclusions"
-
-[[lean_lib]]
-name = "MorassUnion"
-
-[[lean_lib]]
-name = "MorassDirectLimit"
-
-[[lean_lib]]
-name = "MorassRule"
-
-[[lean_lib]]
-name = "MorassPreference"
-
-[[lean_lib]]
-name = "MorassRecursion"
-
-[[lean_lib]]
-name = "MorassSchedule"
+roots = [
+  "MorassDivergence",
+  "MorassForkGap",
+  "MorassCollision",
+  "MorassBranching",
+  "MorassCoherentGuides",
+  "MorassPrescriptions",
+  "MorassCofinal",
+]
 
 [[lean_lib]]
 name = "MorassLowerDiagram"
-
-[[lean_lib]]
-name = "MorassTraceGap"
-
-[[lean_lib]]
-name = "MorassGapOrder"
-
-[[lean_lib]]
-name = "MorassGapRoom"
-
-[[lean_lib]]
-name = "MorassTransport"
+roots = [
+  "MorassProducts",
+  "MorassStraight",
+  "MorassForkConstruction",
+  "MorassSplice",
+  "MorassSuccessorRow",
+  "MorassStart",
+  "MorassFinite",
+  "MorassSuccessorStep",
+  "MorassSelect",
+  "MorassRecode",
+  "MorassInclusions",
+  "MorassUnion",
+  "MorassDirectLimit",
+  "MorassRule",
+  "MorassPreference",
+  "MorassRecursion",
+  "MorassSchedule",
+  "MorassLowerDiagram",
+]
 
 [[lean_lib]]
 name = "MorassMarkedLimit"
-
-[[lean_lib]]
-name = "MorassPatches"
-
-[[lean_lib]]
-name = "MorassLabelTraces"
-
-[[lean_lib]]
-name = "MorassPatchOrder"
-
-[[lean_lib]]
-name = "MorassPatchFamily"
-
-[[lean_lib]]
-name = "MorassPatchTop"
-
-[[lean_lib]]
-name = "MorassPatchComparison"
+roots = [
+  "MorassTraceGap",
+  "MorassGapOrder",
+  "MorassGapRoom",
+  "MorassTransport",
+  "MorassMarkedLimit",
+]
 
 [[lean_lib]]
 name = "MorassLocalTop"
-
-[[lean_lib]]
-name = "MorassRegularHull"
-
-[[lean_lib]]
-name = "MorassHullBound"
-
-[[lean_lib]]
-name = "MorassHullClub"
-
-[[lean_lib]]
-name = "MorassHullCollapse"
-
-[[lean_lib]]
-name = "MorassClubCharts"
-
-[[lean_lib]]
-name = "MorassInjectionTable"
-
-[[lean_lib]]
-name = "MorassTerminalHulls"
-
-[[lean_lib]]
-name = "MorassHullMaps"
+roots = [
+  "MorassPatches",
+  "MorassLabelTraces",
+  "MorassPatchOrder",
+  "MorassPatchFamily",
+  "MorassPatchTop",
+  "MorassPatchComparison",
+  "MorassLocalTop",
+]
 
 [[lean_lib]]
 name = "MorassTerminalSystem"
-
-[[lean_lib]]
-name = "MorassOrdinalChart"
-
-[[lean_lib]]
-name = "MorassOrdinalRows"
-
-[[lean_lib]]
-name = "MorassRowComparison"
-
-[[lean_lib]]
-name = "MorassRowSet"
-
-[[lean_lib]]
-name = "MorassOrdinalFamily"
-
-[[lean_lib]]
-name = "MorassPairMaps"
+roots = [
+  "MorassRegularHull",
+  "MorassHullBound",
+  "MorassHullClub",
+  "MorassHullCollapse",
+  "MorassClubCharts",
+  "MorassInjectionTable",
+  "MorassTerminalHulls",
+  "MorassHullMaps",
+  "MorassTerminalSystem",
+]
 
 [[lean_lib]]
 name = "MorassOrdinalExtension"
-
-[[lean_lib]]
-name = "MorassInjectionTests"
-
-[[lean_lib]]
-name = "MorassProtectedLayer"
-
-[[lean_lib]]
-name = "MorassGraphCollapse"
-
-[[lean_lib]]
-name = "MorassSmallReference"
-
-[[lean_lib]]
-name = "MorassCollapseBound"
-
-[[lean_lib]]
-name = "MorassChartSelection"
-
-[[lean_lib]]
-name = "MorassRowCardinals"
-
-[[lean_lib]]
-name = "MorassReverseTable"
-
-[[lean_lib]]
-name = "MorassCommonSlice"
-
-[[lean_lib]]
-name = "MorassCommonPrefix"
-
-[[lean_lib]]
-name = "MorassSelectedAgreement"
-
-[[lean_lib]]
-name = "MorassTraceMonotone"
+roots = [
+  "MorassOrdinalChart",
+  "MorassOrdinalRows",
+  "MorassRowComparison",
+  "MorassRowSet",
+  "MorassOrdinalFamily",
+  "MorassPairMaps",
+  "MorassOrdinalExtension",
+]
 
 [[lean_lib]]
 name = "MorassInitialComparison"
-
-[[lean_lib]]
-name = "MorassFactorPrefix"
-
-[[lean_lib]]
-name = "MorassRejection"
-
-[[lean_lib]]
-name = "MorassFirstInjection"
-
-[[lean_lib]]
-name = "MorassInjectionImage"
-
-[[lean_lib]]
-name = "MorassCanonicalRead"
-
-[[lean_lib]]
-name = "MorassFactorRead"
+roots = [
+  "MorassInjectionTests",
+  "MorassProtectedLayer",
+  "MorassGraphCollapse",
+  "MorassSmallReference",
+  "MorassCollapseBound",
+  "MorassChartSelection",
+  "MorassRowCardinals",
+  "MorassReverseTable",
+  "MorassCommonSlice",
+  "MorassCommonPrefix",
+  "MorassSelectedAgreement",
+  "MorassTraceMonotone",
+  "MorassInitialComparison",
+]
 
 [[lean_lib]]
 name = "MorassCoordinateAgreement"
+roots = [
+  "MorassFactorPrefix",
+  "MorassRejection",
+  "MorassFirstInjection",
+  "MorassInjectionImage",
+  "MorassCanonicalRead",
+  "MorassFactorRead",
+  "MorassCoordinateAgreement",
+]
 
 [[lean_lib]]
 name = "MorassBoundedCharts"
 
 [[lean_lib]]
-name = "MorassReadingProducts"
-
-[[lean_lib]]
-name = "MorassClosedSegment"
-
-[[lean_lib]]
-name = "MorassViableRows"
-
-[[lean_lib]]
-name = "MorassMarkClub"
-
-[[lean_lib]]
-name = "MorassRetainedEnds"
-
-[[lean_lib]]
-name = "MorassSegmentCoverage"
-
-[[lean_lib]]
-name = "MorassFilteredCharts"
-
-[[lean_lib]]
 name = "MorassSegmentSystem"
-
-[[lean_lib]]
-name = "MorassStraightThread"
-
-[[lean_lib]]
-name = "MorassSlides"
-
-[[lean_lib]]
-name = "MorassSlideOrder"
-
-[[lean_lib]]
-name = "MorassSlideLine"
-
-[[lean_lib]]
-name = "MorassSlideRoom"
-
-[[lean_lib]]
-name = "MorassLastMark"
-
-[[lean_lib]]
-name = "MorassStraightGate"
-
-[[lean_lib]]
-name = "MorassJumpGate"
-
-[[lean_lib]]
-name = "MorassPauseGate"
-
-[[lean_lib]]
-name = "MorassStraightInclusions"
-
-[[lean_lib]]
-name = "MorassStraightAppend"
-
-[[lean_lib]]
-name = "MorassStraightLimit"
-
-[[lean_lib]]
-name = "MorassUnmarkedLimit"
-
-[[lean_lib]]
-name = "MorassComparisonTable"
-
-[[lean_lib]]
-name = "MorassComparisonPaths"
-
-[[lean_lib]]
-name = "MorassComparisonRays"
-
-[[lean_lib]]
-name = "MorassComparisonLine"
-
-[[lean_lib]]
-name = "MorassSegmentTable"
-
-[[lean_lib]]
-name = "MorassSegmentBranch"
+roots = [
+  "MorassReadingProducts",
+  "MorassClosedSegment",
+  "MorassViableRows",
+  "MorassMarkClub",
+  "MorassRetainedEnds",
+  "MorassSegmentCoverage",
+  "MorassFilteredCharts",
+  "MorassSegmentSystem",
+]
 
 [[lean_lib]]
 name = "MorassComparisonTop"
-
-[[lean_lib]]
-name = "MorassIsolated"
-
-[[lean_lib]]
-name = "MorassComparisonGaps"
-
-[[lean_lib]]
-name = "MorassComparisonRanks"
-
-[[lean_lib]]
-name = "MorassRankGaps"
-
-[[lean_lib]]
-name = "MorassCofinalRow"
-
-[[lean_lib]]
-name = "MorassCut"
-
-[[lean_lib]]
-name = "MorassCutSplit"
-
-[[lean_lib]]
-name = "MorassPad"
-
-[[lean_lib]]
-name = "MorassFirstLeg"
-
-[[lean_lib]]
-name = "MorassLastSource"
-
-[[lean_lib]]
-name = "MorassCutCases"
-
-[[lean_lib]]
-name = "MorassSplitRow"
-
-[[lean_lib]]
-name = "MorassIntervals"
-
-[[lean_lib]]
-name = "MorassStall"
-
-[[lean_lib]]
-name = "MorassProjectAnchor"
-
-[[lean_lib]]
-name = "MorassProjections"
-
-[[lean_lib]]
-name = "MorassVirtualPath"
-
-[[lean_lib]]
-name = "MorassVirtualGaps"
-
-[[lean_lib]]
-name = "MorassVirtualPause"
-
-[[lean_lib]]
-name = "MorassVirtualLimit"
-
-[[lean_lib]]
-name = "MorassVirtualChain"
-
-[[lean_lib]]
-name = "MorassVirtualRoom"
-
-[[lean_lib]]
-name = "MorassVirtualCut"
-
-[[lean_lib]]
-name = "MorassEarlierRows"
-
-[[lean_lib]]
-name = "MorassStallCut"
-
-[[lean_lib]]
-name = "MorassStallPad"
-
-[[lean_lib]]
-name = "MorassContinuousRow"
-
-[[lean_lib]]
-name = "MorassDirectStall"
-
-[[lean_lib]]
-name = "MorassLineStep"
-
-[[lean_lib]]
-name = "MorassRowCases"
-
-[[lean_lib]]
-name = "MorassClosedVisits"
+roots = [
+  "MorassStraightThread",
+  "MorassSlides",
+  "MorassSlideOrder",
+  "MorassSlideLine",
+  "MorassSlideRoom",
+  "MorassLastMark",
+  "MorassStraightGate",
+  "MorassJumpGate",
+  "MorassPauseGate",
+  "MorassStraightInclusions",
+  "MorassStraightAppend",
+  "MorassStraightLimit",
+  "MorassUnmarkedLimit",
+  "MorassComparisonTable",
+  "MorassComparisonPaths",
+  "MorassComparisonRays",
+  "MorassComparisonLine",
+  "MorassSegmentTable",
+  "MorassSegmentBranch",
+  "MorassComparisonTop",
+]
 
 [[lean_lib]]
 name = "MorassOrdinaryRow"
-
-[[lean_lib]]
-name = "MorassComparisonStep"
-
-[[lean_lib]]
-name = "MorassRowRecord"
-
-[[lean_lib]]
-name = "MorassRecordOrder"
-
-[[lean_lib]]
-name = "MorassRecordLifts"
-
-[[lean_lib]]
-name = "MorassKeepRecords"
-
-[[lean_lib]]
-name = "MorassNewRecord"
-
-[[lean_lib]]
-name = "MorassBlock"
-
-[[lean_lib]]
-name = "MorassBlockLimit"
-
-[[lean_lib]]
-name = "MorassGather"
-
-[[lean_lib]]
-name = "MorassHistory"
-
-[[lean_lib]]
-name = "MorassUnionHistory"
+roots = [
+  "MorassIsolated",
+  "MorassComparisonGaps",
+  "MorassComparisonRanks",
+  "MorassRankGaps",
+  "MorassCofinalRow",
+  "MorassCut",
+  "MorassCutSplit",
+  "MorassPad",
+  "MorassFirstLeg",
+  "MorassLastSource",
+  "MorassCutCases",
+  "MorassSplitRow",
+  "MorassIntervals",
+  "MorassStall",
+  "MorassProjectAnchor",
+  "MorassProjections",
+  "MorassVirtualPath",
+  "MorassVirtualGaps",
+  "MorassVirtualPause",
+  "MorassVirtualLimit",
+  "MorassVirtualChain",
+  "MorassVirtualRoom",
+  "MorassVirtualCut",
+  "MorassEarlierRows",
+  "MorassStallCut",
+  "MorassStallPad",
+  "MorassContinuousRow",
+  "MorassDirectStall",
+  "MorassLineStep",
+  "MorassRowCases",
+  "MorassClosedVisits",
+  "MorassOrdinaryRow",
+]
 
 [[lean_lib]]
 name = "MorassAssembly"
-
-[[lean_lib]]
-name = "MorassLimitSources"
-
-[[lean_lib]]
-name = "MorassMarkLengths"
-
-[[lean_lib]]
-name = "MorassEndRule"
+roots = [
+  "MorassComparisonStep",
+  "MorassRowRecord",
+  "MorassRecordOrder",
+  "MorassRecordLifts",
+  "MorassKeepRecords",
+  "MorassNewRecord",
+  "MorassBlock",
+  "MorassBlockLimit",
+  "MorassGather",
+  "MorassHistory",
+  "MorassUnionHistory",
+  "MorassAssembly",
+]
 
 [[lean_lib]]
 name = "MorassEndAssembly"
-
-[[lean_lib]]
-name = "MorassReflectedBounds"
-
-[[lean_lib]]
-name = "MorassTraceBounds"
-
-[[lean_lib]]
-name = "MorassBoundImage"
-
-[[lean_lib]]
-name = "MorassTraceLocation"
-
-[[lean_lib]]
-name = "MorassReflectingHull"
-
-[[lean_lib]]
-name = "MorassClosedLocation"
-
-[[lean_lib]]
-name = "MorassGreatestSource"
-
-[[lean_lib]]
-name = "MorassUniformStage"
-
-[[lean_lib]]
-name = "MorassRequestedCuts"
-
-[[lean_lib]]
-name = "MorassBoundStage"
-
-[[lean_lib]]
-name = "MorassReflectingClub"
-
-[[lean_lib]]
-name = "MorassLocationClub"
-
-[[lean_lib]]
-name = "MorassTableGeneration"
-
-[[lean_lib]]
-name = "MorassFullBounds"
-
-[[lean_lib]]
-name = "MorassTableCut"
-
-[[lean_lib]]
-name = "MorassFullCollapse"
-
-[[lean_lib]]
-name = "MorassSuccessorClub"
-
-[[lean_lib]]
-name = "MorassGeneratedLocations"
-
-[[lean_lib]]
-name = "MorassCutCapture"
-
-[[lean_lib]]
-name = "MorassActiveCut"
-
-[[lean_lib]]
-name = "MorassExpandedBounds"
-
-[[lean_lib]]
-name = "MorassCutContinuity"
-
-[[lean_lib]]
-name = "MorassCompanionLocation"
+roots = [
+  "MorassLimitSources",
+  "MorassMarkLengths",
+  "MorassEndRule",
+  "MorassEndAssembly",
+]
 
 [[lean_lib]]
 name = "MorassEndpointDichotomy"
-
-[[lean_lib]]
-name = "MorassRudimentarySlice"
-
-[[lean_lib]]
-name = "MorassLocalElementarity"
-
-[[lean_lib]]
-name = "MorassLayerIndex"
-
-[[lean_lib]]
-name = "MorassLocalInjection"
-
-[[lean_lib]]
-name = "MorassSmallLayer"
-
-[[lean_lib]]
-name = "MorassSmallTrace"
-
-[[lean_lib]]
-name = "MorassSmallCarriers"
-
-[[lean_lib]]
-name = "MorassHereditaryLayer"
-
-[[lean_lib]]
-name = "MorassSmallClub"
-
-[[lean_lib]]
-name = "MorassTraceReflection"
-
-[[lean_lib]]
-name = "MorassLocalEndpoints"
+roots = [
+  "MorassReflectedBounds",
+  "MorassTraceBounds",
+  "MorassBoundImage",
+  "MorassTraceLocation",
+  "MorassReflectingHull",
+  "MorassClosedLocation",
+  "MorassGreatestSource",
+  "MorassUniformStage",
+  "MorassRequestedCuts",
+  "MorassBoundStage",
+  "MorassReflectingClub",
+  "MorassLocationClub",
+  "MorassTableGeneration",
+  "MorassFullBounds",
+  "MorassTableCut",
+  "MorassFullCollapse",
+  "MorassSuccessorClub",
+  "MorassGeneratedLocations",
+  "MorassCutCapture",
+  "MorassActiveCut",
+  "MorassExpandedBounds",
+  "MorassCutContinuity",
+  "MorassCompanionLocation",
+  "MorassEndpointDichotomy",
+]
 
 [[lean_lib]]
 name = "MorassSmallBarrier"
-
-[[lean_lib]]
-name = "MorassCofinalSeed"
-
-[[lean_lib]]
-name = "MorassSpanning"
-
-[[lean_lib]]
-name = "MorassSpanGeneration"
-
-[[lean_lib]]
-name = "MorassSpanOrder"
-
-[[lean_lib]]
-name = "MorassCutControl"
-
-[[lean_lib]]
-name = "MorassContinuousSeed"
-
-[[lean_lib]]
-name = "MorassFirstSpan"
-
-[[lean_lib]]
-name = "MorassSpanGuard"
-
-[[lean_lib]]
-name = "MorassSpanProjection"
-
-[[lean_lib]]
-name = "MorassVisibleReduction"
-
-[[lean_lib]]
-name = "MorassTraceCap"
-
-[[lean_lib]]
-name = "MorassSeedMap"
-
-[[lean_lib]]
-name = "MorassSeedSamples"
-
-[[lean_lib]]
-name = "MorassCutReflection"
-
-[[lean_lib]]
-name = "MorassSeedRecovery"
-
-[[lean_lib]]
-name = "MorassLowerTests"
-
-[[lean_lib]]
-name = "MorassSpanComparison"
+roots = [
+  "MorassRudimentarySlice",
+  "MorassLocalElementarity",
+  "MorassLayerIndex",
+  "MorassLocalInjection",
+  "MorassSmallLayer",
+  "MorassSmallTrace",
+  "MorassSmallCarriers",
+  "MorassHereditaryLayer",
+  "MorassSmallClub",
+  "MorassTraceReflection",
+  "MorassLocalEndpoints",
+  "MorassSmallBarrier",
+]
 
 [[lean_lib]]
 name = "MorassSpanFactor"
-
-[[lean_lib]]
-name = "MorassWindow"
-
-[[lean_lib]]
-name = "MorassWindowRestriction"
-
-[[lean_lib]]
-name = "MorassLowerFamily"
-
-[[lean_lib]]
-name = "MorassLayerBounds"
-
-[[lean_lib]]
-name = "MorassHorizon"
-
-[[lean_lib]]
-name = "MorassLowerPoint"
-
-[[lean_lib]]
-name = "MorassBranches"
-
-[[lean_lib]]
-name = "MorassInsideCarrier"
-
-[[lean_lib]]
-name = "MorassBranchSlice"
-
-[[lean_lib]]
-name = "MorassCrossing"
-
-[[lean_lib]]
-name = "MorassCommonChart"
-
-[[lean_lib]]
-name = "MorassFirstHit"
-
-[[lean_lib]]
-name = "MorassCutTests"
-
-[[lean_lib]]
-name = "MorassRecoveryStage"
-
-[[lean_lib]]
-name = "MorassActiveFamily"
-
-[[lean_lib]]
-name = "MorassSeedLadder"
-
-[[lean_lib]]
-name = "MorassSupplyStage"
-
-[[lean_lib]]
-name = "MorassLayerStage"
-
-[[lean_lib]]
-name = "MorassStationStage"
-
-[[lean_lib]]
-name = "MorassCarrierStage"
-
-[[lean_lib]]
-name = "MorassHeightStage"
-
-[[lean_lib]]
-name = "MorassCombinedStage"
-
-[[lean_lib]]
-name = "MorassWitnessClub"
-
-[[lean_lib]]
-name = "MorassFiniteRequests"
-
-[[lean_lib]]
-name = "MorassAllRequests"
-
-[[lean_lib]]
-name = "MorassWitness"
-
-[[lean_lib]]
-name = "MorassWitnessImage"
-
-[[lean_lib]]
-name = "MorassWitnessTests"
-
-[[lean_lib]]
-name = "MorassTopCrossing"
-
-[[lean_lib]]
-name = "MorassTopArchive"
+roots = [
+  "MorassCofinalSeed",
+  "MorassSpanning",
+  "MorassSpanGeneration",
+  "MorassSpanOrder",
+  "MorassCutControl",
+  "MorassContinuousSeed",
+  "MorassFirstSpan",
+  "MorassSpanGuard",
+  "MorassSpanProjection",
+  "MorassVisibleReduction",
+  "MorassTraceCap",
+  "MorassSeedMap",
+  "MorassSeedSamples",
+  "MorassCutReflection",
+  "MorassSeedRecovery",
+  "MorassLowerTests",
+  "MorassSpanComparison",
+  "MorassSpanFactor",
+]
 
 [[lean_lib]]
 name = "MorassCrossingSupply"
-
-[[lean_lib]]
-name = "MorassEnlargement"
-
-[[lean_lib]]
-name = "MorassCommonCut"
-
-[[lean_lib]]
-name = "MorassWideTrace"
-
-[[lean_lib]]
-name = "MorassWideCarrier"
-
-[[lean_lib]]
-name = "MorassTraceAgreement"
-
-[[lean_lib]]
-name = "MorassCompanionCrossing"
-
-[[lean_lib]]
-name = "MorassContinuousRun"
-
-[[lean_lib]]
-name = "MorassVisitedLayer"
-
-[[lean_lib]]
-name = "MorassReducedCut"
-
-[[lean_lib]]
-name = "MorassExactSlice"
-
-[[lean_lib]]
-name = "MorassContinuousBranches"
-
-[[lean_lib]]
-name = "MorassComposeImage"
-
-[[lean_lib]]
-name = "MorassContinuousSample"
-
-[[lean_lib]]
-name = "MorassContinuousCrossing"
+roots = [
+  "MorassWindow",
+  "MorassWindowRestriction",
+  "MorassLowerFamily",
+  "MorassLayerBounds",
+  "MorassHorizon",
+  "MorassLowerPoint",
+  "MorassBranches",
+  "MorassInsideCarrier",
+  "MorassBranchSlice",
+  "MorassCrossing",
+  "MorassCommonChart",
+  "MorassFirstHit",
+  "MorassCutTests",
+  "MorassRecoveryStage",
+  "MorassActiveFamily",
+  "MorassSeedLadder",
+  "MorassSupplyStage",
+  "MorassLayerStage",
+  "MorassStationStage",
+  "MorassCarrierStage",
+  "MorassHeightStage",
+  "MorassCombinedStage",
+  "MorassWitnessClub",
+  "MorassFiniteRequests",
+  "MorassAllRequests",
+  "MorassWitness",
+  "MorassWitnessImage",
+  "MorassWitnessTests",
+  "MorassTopCrossing",
+  "MorassTopArchive",
+  "MorassCrossingSupply",
+]
 
 [[lean_lib]]
 name = "MorassCrossingEndpoints"
-
-[[lean_lib]]
-name = "MorassLabelBound"
-
-[[lean_lib]]
-name = "MorassLabelSpace"
-
-[[lean_lib]]
-name = "MorassOrdinalRank"
-
-[[lean_lib]]
-name = "MorassTraceType"
-
-[[lean_lib]]
-name = "MorassRawDescent"
-
-[[lean_lib]]
-name = "MorassBoundedLabels"
-
-[[lean_lib]]
-name = "MorassSelectedRows"
-
-[[lean_lib]]
-name = "MorassVisitClub"
-
-[[lean_lib]]
-name = "MorassKeepLabels"
-
-[[lean_lib]]
-name = "MorassRowNumbers"
+roots = [
+  "MorassEnlargement",
+  "MorassCommonCut",
+  "MorassWideTrace",
+  "MorassWideCarrier",
+  "MorassTraceAgreement",
+  "MorassCompanionCrossing",
+  "MorassContinuousRun",
+  "MorassVisitedLayer",
+  "MorassReducedCut",
+  "MorassExactSlice",
+  "MorassContinuousBranches",
+  "MorassComposeImage",
+  "MorassContinuousSample",
+  "MorassContinuousCrossing",
+  "MorassCrossingEndpoints",
+]
 
 [[lean_lib]]
 name = "MorassSelectedWidths"
-
-[[lean_lib]]
-name = "MorassNumberedRows"
-
-[[lean_lib]]
-name = "MorassApproximation"
-
-[[lean_lib]]
-name = "MorassLimitTests"
-
-[[lean_lib]]
-name = "MorassLimitSlices"
-
-[[lean_lib]]
-name = "MorassLimitBranches"
-
-[[lean_lib]]
-name = "MorassLimitHit"
+roots = [
+  "MorassLabelBound",
+  "MorassLabelSpace",
+  "MorassOrdinalRank",
+  "MorassTraceType",
+  "MorassRawDescent",
+  "MorassBoundedLabels",
+  "MorassSelectedRows",
+  "MorassVisitClub",
+  "MorassKeepLabels",
+  "MorassRowNumbers",
+  "MorassSelectedWidths",
+]
 
 [[lean_lib]]
 name = "MorassLastHit"
-
-[[lean_lib]]
-name = "MorassTrack"
-
-[[lean_lib]]
-name = "MorassTrackPrefix"
+roots = [
+  "MorassNumberedRows",
+  "MorassApproximation",
+  "MorassLimitTests",
+  "MorassLimitSlices",
+  "MorassLimitBranches",
+  "MorassLimitHit",
+  "MorassLastHit",
+]
 
 [[lean_lib]]
 name = "MorassTrackTable"
-
-[[lean_lib]]
-name = "MorassReadTable"
-
-[[lean_lib]]
-name = "MorassNumberedLine"
-
-[[lean_lib]]
-name = "MorassTrackFactor"
-
-[[lean_lib]]
-name = "MorassNetworkLaws"
-
-[[lean_lib]]
-name = "MorassLimitRanks"
-
-[[lean_lib]]
-name = "MorassNumberedCompanion"
-
-[[lean_lib]]
-name = "MorassNumberedContinuity"
+roots = [
+  "MorassTrack",
+  "MorassTrackPrefix",
+  "MorassTrackTable",
+]
 
 [[lean_lib]]
 name = "MorassExistence"
+roots = [
+  "MorassReadTable",
+  "MorassNumberedLine",
+  "MorassTrackFactor",
+  "MorassNetworkLaws",
+  "MorassLimitRanks",
+  "MorassNumberedCompanion",
+  "MorassNumberedContinuity",
+  "MorassExistence",
+]

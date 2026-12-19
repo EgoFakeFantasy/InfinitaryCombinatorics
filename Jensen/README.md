@@ -579,6 +579,11 @@ transition_derives 与 transition_in_L_derives 在 ZF 中分别证明转移图�
 
 ### 验收
 
+可用 `lake build +MorassTrackPrefix` 编译单个模块，用 `lake build MorassExistence` 编译存在性证明。
+[lakefile.toml](lakefile.toml) 按证明依赖把同一目录中的多个模块列为一个库的 `roots`，避免 Windows 上的 `LEAN_SRC_PATH` 过长。
+模块名和 `import` 路径保持不变。构建 `:static` 或 `:shared` 时使用所在库的名称。
+新增模块时，把名字同时加入 `defaultTargets` 和相应的 `roots`，并在下游导入。
+
 本目录运行 `./verify.ps1`，或按[工作流](../.github/workflows/lean.yml)构建固定依赖后，运行 `./verify.ps1 -YesMetaPath <上游目录>`。脚本在本地生成 `verification.json`，请按提交核对实际检查记录。
 
 [Audit.lean](Audit.lean) 检查 951 个公共接口及对象推导的类型，并遍历导入的所有本库声明及其传递公理依赖，只接受 propext、Classical.choice、Quot.sound。
@@ -1178,5 +1183,11 @@ is a subset of θ × θ. Collect them in [one internal table](MorassTrackTable.l
 [joint coverage and the full top line](MorassNumberedLine.lean).
 
 ### Verification
+
+Use `lake build +MorassTrackPrefix` for a single module or `lake build MorassExistence` for the existence proof.
+The [Lake configuration](lakefile.toml) groups modules by proof dependencies using multiple `roots` per library.
+This keeps `LEAN_SRC_PATH` short on Windows. Module names and imports stay the same.
+For `:static` or `:shared`, use the enclosing library name.
+Register a new module in both `defaultTargets` and the relevant `roots`, and import it downstream.
 
 Run `./verify.ps1` here, optionally passing `-YesMetaPath` after building the pinned dependencies as in [CI](../.github/workflows/lean.yml). The script writes `verification.json` for the local checkout. [Audit](Audit.lean) checks 951 named declarations and the types of the object derivations, then visits every imported project declaration. The only permitted axiom dependencies are `propext`, `Classical.choice` and `Quot.sound`.
