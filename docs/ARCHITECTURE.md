@@ -9,6 +9,8 @@
 
 ## Object language and papers · 对象语言与论文
 
+[InnerModel](InnerModel.md) is an opt-in consumer of the small-graph universe, PCF and Ψ-spaces. It derives the Dodd–Jensen covering consequences in the object theory and compares them with the native API. [内模型桥](InnerModel.md)按需导入。纯 PCF、MAD 与基数不变量入口均不导入对象理论。
+
 [CountableSupport](../Forcing/CountableSupport/README.md), [Jensen/constructibility](../Jensen/README.md) and [Suslin](../Principles/Suslin/README.md) remain separately pinned Lake packages. In particular, [the native Cichoń diagram](../InfinitaryCombinatorics/Invariants/Cichon.lean), [the object ZFC ccc construction](../Forcing/CountableSupport/MaximumBuild.lean) and [its model and consistency statements](../Forcing/CountableSupport/CichonMaximum.lean) are three different entry points. [Jensen’s square theorem](../Jensen/SquareConstructible.lean) proves in the object language that L satisfies square at every infinite cardinal, including singular cardinals. The opt-in [Constructible bridge](../InfinitaryCombinatorics/Constructible.lean) compares the object result with native square using the successor calculated in L. The native [square tools](../InfinitaryCombinatorics/Principles/Square.lean) do not import the bridge. See the [square and Cichoń navigation](SquareCichon.md) for the respective proof routes.
 
 [Formalizations](../Formalizations/README.md) depends on the native theory.

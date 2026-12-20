@@ -41,7 +41,7 @@ try {
     @(Get-IcLibrarySources)
   $icArchiveFiles = @(Get-ChildItem -LiteralPath $icSnapshotRoot -Filter '*.lean' -Recurse |
     ForEach-Object { $_.FullName.Substring($PSScriptRoot.Length + 1).Replace('\','/') })
-  $icFiles = $icLibraryFiles + $icArchiveFiles + @('Examples.lean','CheckBoolean.lean','CheckConstructible.lean',$icR0Check,
+  $icFiles = $icLibraryFiles + $icArchiveFiles + @('Examples.lean','CheckBoolean.lean','CheckConstructible.lean','CheckInnerModel.lean',$icR0Check,
     'CheckFormalizations.lean','Audit.lean','CheckArchitecture.lean','CheckCompatibility.lean',
     'tools/replay-r0.py','tools/check-architecture-links.py','docs/r0-source-hashes.json')
   $icForbidden = '\b(sorry|admit|sorryAx|native_decide|unsafe)\b|(?m)^\s*(axiom|constant)\s'
@@ -93,7 +93,7 @@ try {
     if ($icQueue.Count -eq 0) {
       foreach ($icName in $icSeen) {
         if ($icModules[$icName].StartsWith($icPaperRoot) -or
-            $icName -match '^(Formalizations|R0)(\.|$)|^InfinitaryCombinatorics\.(Constructible|Forcing\.Boolean)(\.|$)' -or
+            $icName -match '^(Formalizations|R0)(\.|$)|^InfinitaryCombinatorics\.(Constructible|InnerModel|Forcing\.Boolean)(\.|$)' -or
             $icName -eq 'InfinitaryCombinatorics.PCF') {
           throw "Native import reaches an opt-in module: $icName ($($icModules[$icName]))"
         }
@@ -102,6 +102,7 @@ try {
       $icBaseChecked = $true
       $icQueue.Enqueue('InfinitaryCombinatorics.Forcing.Boolean')
       $icQueue.Enqueue('InfinitaryCombinatorics.Constructible')
+      $icQueue.Enqueue('InfinitaryCombinatorics.InnerModel')
       $icQueue.Enqueue('InfinitaryCombinatorics.Compatibility')
       $icQueue.Enqueue('InfinitaryCombinatorics.PCF')
       $icQueue.Enqueue('Formalizations')
@@ -164,6 +165,8 @@ try {
   if ($LASTEXITCODE -ne 0) { throw 'Boolean bridge examples failed' }
   & lake env lean CheckConstructible.lean 2>&1 | Tee-Object -FilePath 'verification/constructible.log'
   if ($LASTEXITCODE -ne 0) { throw 'Constructibility bridge examples failed' }
+  & lake env lean CheckInnerModel.lean 2>&1 | Tee-Object -FilePath 'verification/inner-model.log'
+  if ($LASTEXITCODE -ne 0) { throw 'Inner model bridge examples failed' }
   & lake env lean $icR0Check 2>&1 | Tee-Object -FilePath 'verification/r0-statements.log'
   if ($LASTEXITCODE -ne 0) { throw 'Unfolded R0 statements failed' }
   & $icPython.Source tools/replay-r0.py 2>&1 | Tee-Object -FilePath 'verification/r0-frozen.log'
@@ -198,6 +201,7 @@ try {
     consumer_examples = 'passed'
     boolean_examples = 'passed'
     constructible_examples = 'passed'
+    inner_model_examples = 'passed'
     unfolded_R0_statements = 'passed'
     formalization_statements = 'passed'
     axiom_audit = 'passed'

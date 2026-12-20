@@ -3,6 +3,7 @@ import InfinitaryCombinatorics.Compatibility
 import InfinitaryCombinatorics.PCF
 import InfinitaryCombinatorics.Forcing.Boolean
 import InfinitaryCombinatorics.Constructible
+import InfinitaryCombinatorics.InnerModel
 import Formalizations
 import Lean
 
@@ -6863,6 +6864,77 @@ private def requiredNames16 : Array Lean.Name := #[
     `InfinitaryCombinatorics.PCF.StationaryProjection.cut_eq_length_iff,
     `InfinitaryCombinatorics.PCF.StationaryProjection.cut_low_iff_sparse_indices]
 
+private def requiredNames17 : Array Lean.Name := #[
+    `InfinitaryCombinatorics.DoddJensen.innerMeasurable_iff,
+    `InfinitaryCombinatorics.DoddJensen.hasInnerMeasurable_iff,
+    `InfinitaryCombinatorics.DoddJensen.covering_derives,
+    `InfinitaryCombinatorics.DoddJensen.covering_failure_derives,
+    `InfinitaryCombinatorics.DoddJensen.covering_ssh_iff,
+    `InfinitaryCombinatorics.DoddJensen.ssh,
+    `InfinitaryCombinatorics.DoddJensen.sch,
+    `InfinitaryCombinatorics.DoddJensen.innerMeasurable_of_not_ssh,
+    `InfinitaryCombinatorics.DoddJensen.innerMeasurable_of_not_sch,
+    `InfinitaryCombinatorics.DoddJensen.covering_sch_derives,
+    `InfinitaryCombinatorics.DoddJensen.sch_derives,
+    `InfinitaryCombinatorics.DoddJensen.sch_failure_derives,
+    `InfinitaryCombinatorics.DoddJensen.sch_native_iff,
+    `InfinitaryCombinatorics.DoddJensen.strictCovering_derives,
+    `InfinitaryCombinatorics.DoddJensen.strict_failure_derives,
+    `InfinitaryCombinatorics.DoddJensen.strictCovering_native_iff,
+    `InfinitaryCombinatorics.DoddJensen.strictCovering_ssh_iff,
+    `InfinitaryCombinatorics.DoddJensen.full_single_cover,
+    `InfinitaryCombinatorics.DoddJensen.inclusion_derives,
+    `InfinitaryCombinatorics.DoddJensen.inclusion_failure_derives,
+    `InfinitaryCombinatorics.DoddJensen.inclusion_native_iff,
+    `InfinitaryCombinatorics.DoddJensen.inclusion_ssh_iff,
+    `InfinitaryCombinatorics.DoddJensen.progressive_spectrum_iff,
+    `InfinitaryCombinatorics.DoddJensen.initial_systems_iff,
+    `InfinitaryCombinatorics.DoddJensen.all_tails_iff,
+    `InfinitaryCombinatorics.DoddJensen.gamma_spectrum_iff,
+    `InfinitaryCombinatorics.DoddJensen.spectrum_card,
+    `InfinitaryCombinatorics.DoddJensen.complete_spectrum,
+    `InfinitaryCombinatorics.DoddJensen.singular_cov_pp,
+    `InfinitaryCombinatorics.DoddJensen.power,
+    `InfinitaryCombinatorics.DoddJensen.innerMeasurable_of_pcf_counterexample,
+    `InfinitaryCombinatorics.DoddJensen.innerMeasurable_of_no_scale,
+    `InfinitaryCombinatorics.DoddJensen.innerMeasurable_of_bad_cover,
+    `InfinitaryCombinatorics.DoddJensen.psi_stars,
+    `InfinitaryCombinatorics.DoddJensen.tsaban_witness,
+    `InfinitaryCombinatorics.DoddJensen.tsaban,
+    `InfinitaryCombinatorics.DoddJensen.finite_table_product,
+    `InfinitaryCombinatorics.DoddJensen.innerMeasurable_of_star_gap,
+    `InfinitaryCombinatorics.DoddJensen.stars_derives,
+    `InfinitaryCombinatorics.DoddJensen.inclusion_stars_derives,
+    `InfinitaryCombinatorics.DoddJensen.stars_failure_derives,
+    `InfinitaryCombinatorics.DoddJensen.separation_bd_derives,
+    `InfinitaryCombinatorics.DoddJensen.inclusion_separation_derives,
+    `InfinitaryCombinatorics.DoddJensen.eventual_iff,
+    `InfinitaryCombinatorics.DoddJensen.unbounded_size_iff,
+    `InfinitaryCombinatorics.DoddJensen.dominating_size_iff,
+    `InfinitaryCombinatorics.DoddJensen.ad_read,
+    `InfinitaryCombinatorics.DoddJensen.successful_iff,
+    `InfinitaryCombinatorics.DoddJensen.ordinary_read,
+    `InfinitaryCombinatorics.DoddJensen.strong_read,
+    `InfinitaryCombinatorics.DoddJensen.bd_native_iff,
+    `InfinitaryCombinatorics.DoddJensen.separated_native_iff,
+    `InfinitaryCombinatorics.DoddJensen.tsaban_from_derivations,
+    `InfinitaryCombinatorics.DoddJensen.stars_native_iff,
+    `InfinitaryCombinatorics.DoddJensen.stars_from_derivation,
+    `InfinitaryCombinatorics.DoddJensen.bd_separation_derives,
+    `InfinitaryCombinatorics.DoddJensen.separation_failure_derives,
+    `InfinitaryCombinatorics.PCF.pseudopower_of_blocks,
+    `InfinitaryCombinatorics.PCF.uncountableBlocks_iff,
+    `InfinitaryCombinatorics.PCF.ShelahStrong.singular_cov_pp,
+    `InfinitaryCombinatorics.PCF.ShelahStrong.power,
+    `InfinitaryCombinatorics.PCF.shelahStrong_iff_progressive_spectrum,
+    `InfinitaryCombinatorics.PCF.shelahStrong_iff_initial_systems,
+    `InfinitaryCombinatorics.TBE.PsiSpace.Stars.star_menger_iff,
+    `InfinitaryCombinatorics.TBE.PsiSpace.Stars.star_hurewicz_iff,
+    `InfinitaryCombinatorics.TBE.PsiSpace.Stars.gap_cofinality,
+    `InfinitaryCombinatorics.TBE.PsiSpace.Stars.tsaban_2_6,
+    `InfinitaryCombinatorics.TBE.PsiSpace.Stars.table_product_iff
+  ]
+
 open Lean Elab Command in
 run_elab do
   let env ← getEnv
@@ -6882,7 +6954,8 @@ run_elab do
     requiredNames13 ++
     requiredNames14 ++
     requiredNames15 ++
-    requiredNames16
+    requiredNames16 ++
+    requiredNames17
   for name in required do
     unless env.contains name do
       throwError "Required declaration missing: {name}"

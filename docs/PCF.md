@@ -12,6 +12,8 @@
 
 ## 表示与使用
 
+[Dodd–Jensen 覆盖与 SSH · Covering and SSH](InnerModel.md) 给出 SSH 的内模型来源、全称等价刻画、谱与覆盖数公式以及大基数下界。纯 PCF 入口继续使用 [覆盖判据](../InfinitaryCombinatorics/PCF/CoverCharacterization.lean)和[谱判据](../InfinitaryCombinatorics/PCF/SpectrumCharacterization.lean)，无需引入对象理论。
+
 令 `I : Type u`，用 `a : I → Cardinal.{u}` 给每个坐标标记一个基数。取值于该基数的初始序数的同层表示 `(a i).ord.ToType`。`PCF.Section a`、`PCF.Point κ` 和 `SetIdeal I` 都在 `Type u` 中。基数参数本身仍使用 mathlib 的 `Cardinal.{u}`。判断成员时写 `PCF.Possible a κ`，无需将全体基数的子类型作为指标。模型数据可以重复标记同一个基数。
 
 ```lean

@@ -314,7 +314,7 @@ name = "SquareConstructible"
 [[require]]
 name = "YesMetaZFC"
 git = "https://github.com/lanxinge/YesMetaZFC.git"
-rev = "cce4b9748698ad67a1250d1e823a7f2bcf89574d"
+rev = "fdf328e5e071457225cbe981b98f7091b7e341b5"
 
 [[lean_lib]]
 name = "SquareOrdinal"

@@ -1,7 +1,7 @@
 param([string]$OutputPath = (Join-Path (Split-Path $PSScriptRoot -Parent) 'infinitary-combinatorics-v0.5.0.zip'))
 $ErrorActionPreference = 'Stop'
 $icReport = Get-Content -LiteralPath (Join-Path $PSScriptRoot 'verification/manifest.json') -Raw | ConvertFrom-Json
-foreach ($icGate in @('build','consumer_examples','boolean_examples','constructible_examples','unfolded_R0_statements','formalization_statements','axiom_audit','module_coverage','base_import_isolation','historic_imports','documentation_links','R0_frozen_replay','forbidden_construct_scan','whitespace_scan')) {
+foreach ($icGate in @('build','consumer_examples','boolean_examples','constructible_examples','inner_model_examples','unfolded_R0_statements','formalization_statements','axiom_audit','module_coverage','base_import_isolation','historic_imports','documentation_links','R0_frozen_replay','forbidden_construct_scan','whitespace_scan')) {
   if ($icReport.$icGate -ne 'passed') { throw "Missing verification: $icGate" }
 }
 $icChecked = [Collections.Generic.HashSet[string]]::new()
@@ -18,7 +18,7 @@ $icPaths = @($icReport.source_hashes.path) + @(
   'LICENSE','NOTICE','README.md','README.en.md','docs/SquareCichon.md','AGENTS.md','.gitignore','.gitattributes','lean-toolchain','lakefile.toml','lake-manifest.json',
   'verify.ps1','package.ps1','verification/manifest.json','verification/build.log',
   'verification/examples.log','verification/r0-statements.log','verification/axiom-audit.log',
-  'verification/architecture.log','verification/compatibility.log','verification/r0-frozen.log','verification/boolean.log','verification/constructible.log',
+  'verification/architecture.log','verification/compatibility.log','verification/r0-frozen.log','verification/boolean.log','verification/constructible.log','verification/inner-model.log',
   'verification/formalizations-statements.log','verification/fimad-release.json',
   'docs/Principles.md','docs/Filters.md','docs/Invariants.md','docs/Partition.md','docs/Atlas-LICENSE','docs/MAD.md','docs/PCF.md','docs/PCF-LICENSE','docs/PROVENANCE.md','docs/ROADMAP.md','docs/SEMANTIC_REVIEW.md','docs/r0-source-hashes.json')
 $icPaths += @('Formalizations/README.md','Papers/Formalizations/R0/README.md','Formalizations/A1/README.md',

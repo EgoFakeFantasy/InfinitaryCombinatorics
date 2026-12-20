@@ -43,7 +43,7 @@ jobs:
           build: false
           use-mathlib-cache: true
       - name: Build the bridge, check its examples and audit its import closure
-        if: needs.scope.outputs.root == 'constructible' || needs.scope.outputs.root == 'boolean'
+        if: needs.scope.outputs.root == 'constructible' || needs.scope.outputs.root == 'boolean' || needs.scope.outputs.root == 'inner-model'
         env:
           BRIDGE: ${{ needs.scope.outputs.root }}
         run: python3 -B tools/check_bridge.py "$BRIDGE"
@@ -71,7 +71,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: lanxinge/YesMetaZFC
-          ref: cce4b9748698ad67a1250d1e823a7f2bcf89574d
+          ref: fdf328e5e071457225cbe981b98f7091b7e341b5
           path: Principles/Suslin/.lake/packages/YesMetaZFC
           persist-credentials: false
       - uses: leanprover/lean-action@50fcf42d2e460296f1a34b402e990d1b24f8b596

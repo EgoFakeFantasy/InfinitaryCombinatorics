@@ -7,12 +7,13 @@ import subprocess
 
 BRIDGES = {
     "constructible": ("CheckConstructible.lean", ("Constructible", "Jensen")),
+    "inner-model": ("CheckInnerModel.lean", ("InnerModel", "DoddJensen")),
     "boolean": ("CheckBoolean.lean", ("Forcing.Boolean",)),
 }
 
 
 def scoped_audit(scope):
-    # Both checks use the same declaration list and the same collectAxioms loop.
+    # All checks use the same declaration list and the same collectAxioms loop.
     # Restrict the required names to this bridge, but scan the entire import closure.
     _, names = BRIDGES[scope]
     module = "InfinitaryCombinatorics." + names[0]
@@ -50,4 +51,9 @@ def main(scope):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("scope", choices=BRIDGES)
-    main(parser.parse_args().scope)
+    scope = parser.parse_args().scope
+    main(scope)
+    # The graph-universe presentations import Constructible.NativeStatement
+    # and Constructible.MorassInL. Test their consumer after upstream edits.
+    if scope == "constructible":
+        main("inner-model")
