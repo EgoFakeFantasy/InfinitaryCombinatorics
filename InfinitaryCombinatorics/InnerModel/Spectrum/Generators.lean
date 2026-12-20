@@ -37,16 +37,16 @@ local_alias "K" => ZF.modelsKP Z
 local_alias "I" => kp_pair_l K
 variable {w κ X a F τ B σ : M.Domain}
 
-theoremₛ threshold (law : TailLaw I) (hw : M.IsOmega w) (ord : M.IsOrdinal κ)
+theoremₛ thresholdWith (law : LimitScales I) (hw : M.IsOmega w) (ord : M.IsOrdinal κ)
     (lab : Labels I w κ X a) (prog : Progressive I X a) (space : Space I κ X a F)
     (reg : M.IsCofinality I τ τ) (cut : AtMost I X a τ B)
     (h : On I w X F B σ) : M.MemberSubset σ τ := by
   obtain_dep ⟨_, rs, U, ultra, bu, sc⟩ := h
-  obtain_dep ⟨ν, _, rn, seq, _, test⟩ := classify C law hw ord lab prog space ultra
+  obtain_dep ⟨ν, _, rn, seq, _, test⟩ := classifyWith C law hw ord lab prog space ultra
   rw [Products.unique C ord space ultra.1 ultra.2.1 rs rn sc seq]
   exact (test τ B reg cut).mp bu
 
-theoremₛ generates (law : TailLaw I) (hw : M.IsOmega w) (ord : M.IsOrdinal κ)
+theoremₛ generatesWith (law : LimitScales I) (hw : M.IsOmega w) (ord : M.IsOrdinal κ)
     (lab : Labels I w κ X a) (prog : Progressive I X a) (space : Space I κ X a F)
     (reg : M.IsCofinality I τ τ) (cut : AtMost I X a τ B) : Generates I w X F τ B := by
   intro D E sub diff
@@ -70,13 +70,13 @@ theoremₛ generates (law : TailLaw I) (hw : M.IsOmega w) (ord : M.IsOrdinal κ)
     exact no ((cut i).mpr ⟨sub i id, r, ir, reg.1.1.transitive r rt⟩)
   obtain_dep ⟨inf, rr, U, ultra, du, sc⟩ := support
   have bu := ultra.1.2.2.1 D B du db (fun i m => ((cut i).mp m).1)
-  exact threshold C law hw ord lab prog space reg cut ⟨inf, rr, U, ultra, bu, sc⟩
+  exact thresholdWith C law hw ord lab prog space reg cut ⟨inf, rr, U, ultra, bu, sc⟩
 
-theoremₛ closedNested (law : TailLaw I) (hw : M.IsOmega w) (ord : M.IsOrdinal κ)
+theoremₛ closedNestedWith (law : LimitScales I) (hw : M.IsOmega w) (ord : M.IsOrdinal κ)
     (lab : Labels I w κ X a) (prog : Progressive I X a) (space : Space I κ X a F)
     (reg : M.IsCofinality I τ τ) (cut : AtMost I X a τ B) :
     Closed I w X a F B ∧ Nested I w X a F B := by
-  have test := fun {s} (h : On I w X F B s) => threshold C law hw ord lab prog space reg cut h
+  have test := fun {s} (h : On I w X F B s) => thresholdWith C law hw ord lab prog space reg cut h
   constructor
   · intro i r ir
     exact ⟨fun ib => onCoordinate C hw ord lab prog space (fun j m => ((cut j).mp m).1) ib ir,
@@ -84,5 +84,22 @@ theoremₛ closedNested (law : TailLaw I) (hw : M.IsOmega w) (ord : M.IsOrdinal 
   intro s D ds h i id
   obtain_dep ⟨ix, r, ir, rs⟩ := (ds i).mp id
   exact (cut i).mpr ⟨ix, r, ir, fun x m => test h x (rs x m)⟩
+
+theoremₛ threshold (law : TailLaw I) (hw : M.IsOmega w) (ord : M.IsOrdinal κ)
+    (lab : Labels I w κ X a) (prog : Progressive I X a) (space : Space I κ X a F)
+    (reg : M.IsCofinality I τ τ) (cut : AtMost I X a τ B)
+    (h : On I w X F B σ) : M.MemberSubset σ τ :=
+  thresholdWith C (limitsOfTails C law) hw ord lab prog space reg cut h
+
+theoremₛ generates (law : TailLaw I) (hw : M.IsOmega w) (ord : M.IsOrdinal κ)
+    (lab : Labels I w κ X a) (prog : Progressive I X a) (space : Space I κ X a F)
+    (reg : M.IsCofinality I τ τ) (cut : AtMost I X a τ B) : Generates I w X F τ B :=
+  generatesWith C (limitsOfTails C law) hw ord lab prog space reg cut
+
+theoremₛ closedNested (law : TailLaw I) (hw : M.IsOmega w) (ord : M.IsOrdinal κ)
+    (lab : Labels I w κ X a) (prog : Progressive I X a) (space : Space I κ X a F)
+    (reg : M.IsCofinality I τ τ) (cut : AtMost I X a τ B) :
+    Closed I w X a F B ∧ Nested I w X a F B :=
+  closedNestedWith C (limitsOfTails C law) hw ord lab prog space reg cut
 
 end InfinitaryCombinatorics.DoddJensen.Spectrum
