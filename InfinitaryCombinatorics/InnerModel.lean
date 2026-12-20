@@ -2,6 +2,9 @@ import InfinitaryCombinatorics.InnerModel.PcfConsequences
 import InfinitaryCombinatorics.InnerModel.NativePowers
 import InfinitaryCombinatorics.InnerModel.Products.Native
 import InfinitaryCombinatorics.InnerModel.Products.ReadPseudopower
+import InfinitaryCombinatorics.InnerModel.Spectrum.ReadSize
+import InfinitaryCombinatorics.InnerModel.Spectrum.ReadComplete
+import InfinitaryCombinatorics.InnerModel.Spectrum.NativeCovPP
 import InfinitaryCombinatorics.InnerModel.NativeStars
 import InfinitaryCombinatorics.InnerModel.PsiSpaces
 
