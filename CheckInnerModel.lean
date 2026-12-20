@@ -109,3 +109,56 @@ example (h : ShelahStrong.{u}) :
 #print axioms InfinitaryCombinatorics.DoddJensen.stars_derives
 #print axioms InfinitaryCombinatorics.DoddJensen.bd_separation_derives
 #print axioms InfinitaryCombinatorics.DoddJensen.innerMeasurable_of_pcf_counterexample
+
+example : Derives ZFC (implication Products.tails Spectrum.spectra) :=
+  Spectrum.tails_spectra_derives
+
+example : Derives ZFC (implication Spectrum.spectra Spectrum.pcfConjecture) :=
+  Spectrum.spectrum_size_derives
+
+example : Derives ZFC (implication (negated Spectrum.pcfConjecture) innerMeasurable) :=
+  Spectrum.pcf_failure_derives
+
+example (no : ¬ HasInnerMeasurable.{u}) (X : Type u) (a : X → Cardinal.{u})
+    (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #X < a i) :
+    #{τ // Possible a τ} = #(range a) :=
+  Spectrum.pcf_native_iff.mp
+    (FirstOrderSemantics.sound_l (nativeModels no) Spectrum.pcf_derives) X a hr hp
+
+example {X : Type u} {a : X → Cardinal.{u}} (hr : ∀ i, (a i).IsRegular)
+    (hp : ∀ i, #X < a i) (bad : #{ν // Possible a ν} ≠ #(range a)) :
+    HasInnerMeasurable.{u} := Spectrum.measurableOfCounterexample hr hp bad
+
+example (no : ¬ HasInnerMeasurable.{u}) {X : Type u} {a : X → Cardinal.{u}}
+    (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #X < a i) (σ τ : Cardinal.{u}) :
+    CompletePossible a σ τ ↔
+      τ ∈ range a ∨ ∃ μ, FactorLimit a μ ∧ σ ≤ μ.ord.cof ∧ τ = Order.succ μ :=
+  Spectrum.completeValues (FirstOrderSemantics.sound_l (nativeModels no) Spectrum.complete_derives)
+    hr hp
+
+example (no : ¬ HasInnerMeasurable.{u}) {X : Type u} {a : X → Cardinal.{u}}
+    (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #X < a i)
+    {Y : Type*} {b : Y → Cardinal.{u}} (hb : ∀ y, (b y).IsRegular) :
+    SpectralSystem a b (fun y => {i | a i ≤ b y}) :=
+  Spectrum.initialSystem
+    (Spectrum.systems_pointwise_iff.mp
+      (FirstOrderSemantics.sound_l (nativeModels no) Spectrum.systems_derives)) hr hp hb
+
+example (no : ¬ HasInnerMeasurable.{u}) {μ θ σ : Cardinal.{u}} (hm : μ.IsSingular)
+    (hs : 1 < σ) (le : σ ≤ μ.ord.cof) (lo : μ.ord.cof < θ) (ht : θ ≤ μ) :
+    strictCov (Point μ) μ θ σ = ppGammaStrict μ θ σ ∧
+      ppGammaStrict μ θ σ = Order.succ μ ∧ GammaRepresentable μ θ σ (Order.succ μ) :=
+  Spectrum.covPP_from_derivation no hm hs le lo ht
+
+example (ssh : ShelahStrong.{u}) :
+    V.{u}.SatisfiesSentence Spectrum.generators ∧ V.{u}.SatisfiesSentence Spectrum.spectra ∧
+      V.{u}.SatisfiesSentence Spectrum.completeSpectra ∧ V.{u}.SatisfiesSentence Spectrum.covPP :=
+  ⟨Spectrum.generators_native_iff.mpr ssh, Spectrum.spectra_native_iff.mpr ssh,
+    Spectrum.complete_native_iff.mpr ssh, Spectrum.covPP_native_iff.mpr ssh⟩
+
+#print axioms InfinitaryCombinatorics.DoddJensen.Spectrum.pcf_failure_derives
+#print axioms InfinitaryCombinatorics.DoddJensen.Spectrum.pcf_native_iff
+#print axioms InfinitaryCombinatorics.DoddJensen.Spectrum.generators_native_iff
+#print axioms InfinitaryCombinatorics.DoddJensen.Spectrum.covPP_from_derivation
+#print axioms InfinitaryCombinatorics.DoddJensen.Spectrum.complete_native_iff
+#print axioms InfinitaryCombinatorics.DoddJensen.Spectrum.complete_derives

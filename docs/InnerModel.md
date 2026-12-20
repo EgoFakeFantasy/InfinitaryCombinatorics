@@ -11,6 +11,10 @@ open InfinitaryCombinatorics.DoddJensen
 #check Products.tails_derives
 #check Products.pp_derives
 #check Products.pp_native_iff
+#check Spectrum.spectra_derives
+#check Spectrum.pcf_failure_derives
+#check Spectrum.systems_native_iff
+#check Spectrum.covPP_from_derivation
 #check powers_native_iff
 #check innerMeasurable_of_pcf_counterexample
 #check stars_from_derivation
@@ -46,6 +50,16 @@ open InfinitaryCombinatorics.DoddJensen
 
 **对象层与原生层**　`Derives` 的证明在任意模型中进行。带 `V.SatisfiesSentence` 的双向读回使用完整的 SmallGraph 宇宙。[集合](../InfinitaryCombinatorics/InnerModel/SmallFamilies.lean)、[共尾性](../InfinitaryCombinatorics/InnerModel/SmallCofinality.lean)与[函数](../InfinitaryCombinatorics/InnerModel/SmallPowers.lean)通过实际编码对应。索引、坐标和尺度层仍在原来的宇宙。谱与生成元接口使用 SSH 的全称等价刻画，不能把任意模型的内部基数替换成外部基数。
 
+### 对象层 PCF 谱与生成元
+
+这里的 X 是索引集，a(i) 是正则基数，|X| < a(i)。允许标签重复，计数时只取不同的值。
+
+1. [最小初段](../InfinitaryCombinatorics/InnerModel/Spectrum/LeastCut.lean)在模型的超滤子里找到最小的标签上界。超滤子要么集中在一个因子上，要么集中在严格聚点 μ 的下方并包含所有相应尾部。[分类](../InfinitaryCombinatorics/InnerModel/Spectrum/Classification.lean)与[实现](../InfinitaryCombinatorics/InnerModel/Spectrum/Realization.lean)给出两向等价。谱恰由因子和这些 μ⁺ 组成。
+2. [谱大小](../InfinitaryCombinatorics/InnerModel/Spectrum/SizeSentence.lean)先在 ZFC 中证明谱可收集成集合。不同聚点能由介于两者之间的因子区分。[读回](../InfinitaryCombinatorics/InnerModel/Spectrum/ReadSize.lean)得到 |pcf(a)| = |ran(a)|。一例反例就足以推出含可测基数的内模型。这里没有使用 PCF 猜想推出 SSH 的逆命题。
+3. [同时生成元](../InfinitaryCombinatorics/InnerModel/Spectrum/Systems.lean)把任意一组正则阈值 τ 的初段 {i | a(i) ≤ τ} 收集为模型内同一张函数图。每个初段生成相应的理想商，对支撑谱闭合，并含有其支撑谱中所有阈值的初段。[原生读回](../InfinitaryCombinatorics/InnerModel/Spectrum/Native.lean)给出 `SpectralSystem`。
+4. [σ 完备谱](../InfinitaryCombinatorics/InnerModel/Spectrum/ReadComplete.lean)保留因子，额外值 μ⁺ 要求 σ ≤ cf μ。证明在每个超滤扩张中使用同一条尺度，再把初段判据反映回原滤子，最后才用其完备性。
+5. [严格 Γ 表示](../InfinitaryCombinatorics/InnerModel/Spectrum/ReadGamma.lean)在原乘积上验证可表示长度是全谱的最大元。对 1 < σ ≤ cf μ < θ ≤ μ，[覆盖数与伪幂](../InfinitaryCombinatorics/InnerModel/Spectrum/NativeCovPP.lean)在同一闭句中给出最小值、上确界和达到上确界的表示。
+
 ### Ψ 空间
 
 [对象测试](../InfinitaryCombinatorics/InnerModel/StarTests.lean)把有限选取编码成一张可数列表和逐次宽度。[对角化](../InfinitaryCombinatorics/InnerModel/StarLarge.lean)为每个列表、函数和有限截断分配一块独立的候选指标，从中选出列表外的指标。[读回](../InfinitaryCombinatorics/InnerModel/ReadOrdinary.lean)把孤立点替换为包含它的行，再由原生行判据返回任意开覆盖。
@@ -73,6 +87,14 @@ The object derivations factor through `inclusion → Products.tails → Products
 For any cardinal ρ < μ the [set of represented lengths](../InfinitaryCombinatorics/InnerModel/Products/Pseudopower.lean) is empty below cf μ and exactly {μ⁺} otherwise. The latter includes attainment. The [filter interpretation](../InfinitaryCombinatorics/InnerModel/Products/ReadFilter.lean) and [pointwise representation equivalence](../InfinitaryCombinatorics/InnerModel/Products/ReadRepresentation.lean) identify this with native PCF. Both universal sentences independently characterize SSH in the full graph universe.
 
 A separate [power calculation](../InfinitaryCombinatorics/InnerModel/Powers.lean) for ℵ₀ ≤ μ < κ gives κ^μ = max(κ⁺, 2^μ) if cf κ ≤ μ, and max(κ, 2^μ) otherwise. [Both readings](../InfinitaryCombinatorics/InnerModel/NativePowers.lean) allow the binary power to dominate.
+
+### Internal PCF spectra and generators
+
+For a family a of regular cardinals indexed by X with |X| < a(i), find the [least cut](../InfinitaryCombinatorics/InnerModel/Spectrum/LeastCut.lean) belonging to each ultrafilter. The [classification](../InfinitaryCombinatorics/InnerModel/Spectrum/Classification.lean) and [realization](../InfinitaryCombinatorics/InnerModel/Spectrum/Realization.lean) give exactly the factors and successors μ⁺ of strict accumulation points. Distinct accumulation points have a factor between them. [Counting](../InfinitaryCombinatorics/InnerModel/Spectrum/Cardinality.lean) and [size readback](../InfinitaryCombinatorics/InnerModel/Spectrum/ReadSize.lean) give |pcf(a)| = |ran(a)| even with repetitions. The proof of the lower bound from a counterexample requires no converse from the PCF conjecture to SSH.
+
+[Systems](../InfinitaryCombinatorics/InnerModel/Spectrum/Systems.lean) collects a single graph of the initial generators {i | a(i) ≤ τ} for a given family of regular thresholds. [Readback](../InfinitaryCombinatorics/InnerModel/Spectrum/Native.lean) gives generation, closure and nesting in the original `SpectralSystem` API.
+
+For the [σ-complete spectrum](../InfinitaryCombinatorics/InnerModel/Spectrum/ReadComplete.lean) the additional values require σ ≤ cf μ. The scale persists in every ultrafilter extension. The [cut tests](../InfinitaryCombinatorics/InnerModel/Spectrum/CompleteCuts.lean) reflect back to the given filter, where its completeness applies. The [Γ representation](../InfinitaryCombinatorics/InnerModel/Spectrum/GammaFactors.lean) uses distinct factors and an actual maximum of the same spectrum. For 1 < σ ≤ cf μ < θ ≤ μ, [one sentence](../InfinitaryCombinatorics/InnerModel/Spectrum/CovPP.lean) gives both the strict covering minimum and the attained pseudopower μ⁺.
 
 ### Sources · 来源
 
