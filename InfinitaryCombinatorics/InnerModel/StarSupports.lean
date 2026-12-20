@@ -30,22 +30,17 @@ local_alias "K" => ZF.modelsKP Z
 local_alias "I" => kp_pair_l K
 variable {w κ s P H J p h i m : M.Domain}
 
-theoremₛ numberedSupports (ck : M.IsUncountableCardinal I w κ)
-    (cov : ¬ M.mem s w → Blocks I κ w κ) :
-    ∃ P, M.CardinalLessOrEqual I P κ ∧ SupportBase I w κ s P := by
-  by_cases strong : M.mem s w
-  · obtain_dep ⟨p, fn, _⟩ := ZF.exists_constantFunction Z I (source := w) ck.2
-    obtainₛ B, one := ⟪{p}⟫ via Z
-    exact ⟨B, singletonBound C one ck.2, ⟨p, (one p).mpr rfl, fun h => h⟩,
-      fun q m => ((one q).mp m).symm ▸ fn, fun hs => (hs strong).elim⟩
-  obtain_dep ⟨A, size, small, covers⟩ := cov strong
+theoremₛ numberBlocks {z t} (wk : M.MemberSubset w κ) (zk : M.mem z κ)
+    (ot : M.IsOrdinal t) (cov : Blocks I κ w t) :
+    ∃ P, M.CardinalLessOrEqual I P t ∧ SupportBase I w κ s P := by
+  obtain_dep ⟨A, size, small, covers⟩ := cov
   let φ : BinarySchema 2 := ⟨closedₛ supportList_m (.bound 2) (.bound 3) (.bound 1) .newest⟩
   let ρ : Env M 2 := ⟨Fin.cases w (fun _ => κ), fun _ => w⟩
   have read Y f : φ.denote ρ Y f ↔ SupportList I w κ Y f := readₛ supportList_sat_l I Z.1 ..
   obtain_dep ⟨_, F, fn, graph⟩ := ZFC.collect_choice_l I C φ ρ A (by
     intro Y ya
     obtain_dep ⟨sub, j, inj⟩ := small Y ya
-    obtain_dep ⟨f, ff, back⟩ := ZF.injection_retract_l I Z inj sub ck.2
+    obtain_dep ⟨f, ff, back⟩ := ZF.injection_retract_l I Z inj sub zk
     refine ⟨f, (read Y f).mpr ⟨ff, ?_⟩⟩
     intro x xy
     obtain_dep ⟨n, nw, xn⟩ := inj.1.2.2 x xy
@@ -58,10 +53,20 @@ theoremₛ numberedSupports (ck : M.IsUncountableCardinal I w κ)
     obtain_dep ⟨p, _, up⟩ := fn.2.2 U ua
     exact ⟨p, (ran p).mpr ⟨U, up⟩, (all U p up).1,
       fun i m => (all U p up).2 i (inc i m)⟩
-  obtain_dep ⟨p, pb, _⟩ := numbered w (ck.1.1.transitive w ck.2)
+  obtain_dep ⟨p, pb, _⟩ := numbered w wk
     (ZF.exists_inclusionInjection Z I (fun _ h => h))
-  exact ⟨B, ZF.range_size_l I Z ck.1.1 size fn ran, ⟨p, pb, fun h => h⟩,
+  exact ⟨B, ZF.range_size_l I Z ot size fn ran, ⟨p, pb, fun h => h⟩,
     fun q m => ((ran q).mp m).elim fun Y e => (all Y q e).1, fun _ => numbered⟩
+
+theoremₛ numberedSupports (ck : M.IsUncountableCardinal I w κ)
+    (cov : ¬ M.mem s w → Blocks I κ w κ) :
+    ∃ P, M.CardinalLessOrEqual I P κ ∧ SupportBase I w κ s P := by
+  by_cases strong : M.mem s w
+  · obtain_dep ⟨p, fn, _⟩ := ZF.exists_constantFunction Z I (source := w) ck.2
+    obtainₛ B, one := ⟪{p}⟫ via Z
+    exact ⟨B, singletonBound C one ck.2, ⟨p, (one p).mpr rfl, fun h => h⟩,
+      fun q m => ((one q).mp m).symm ▸ fn, fun hs => (hs strong).elim⟩
+  exact numberBlocks C (ck.1.1.transitive w ck.2) ck.2 ck.1.1 (cov strong)
 
 theoremₛ reserved_unique {Y q g n}
     (inj : M.IsSetInjectionFromTo I J Y κ) (a : Reserved I J p h m i)

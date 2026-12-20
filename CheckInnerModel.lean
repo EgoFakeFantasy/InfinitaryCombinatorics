@@ -162,3 +162,45 @@ example (ssh : ShelahStrong.{u}) :
 #print axioms InfinitaryCombinatorics.DoddJensen.Spectrum.covPP_from_derivation
 #print axioms InfinitaryCombinatorics.DoddJensen.Spectrum.complete_native_iff
 #print axioms InfinitaryCombinatorics.DoddJensen.Spectrum.complete_derives
+
+example : Derives ZFC Tables.factorization := Tables.factor_derives
+
+example : Derives noMeasurableTheory Tables.belowDominating := Tables.small_derives
+
+example : V.{0}.SatisfiesSentence Tables.factorization :=
+  Tables.factor_native_iff.mpr fun X _ => table_cof X
+
+example (no : ¬ HasInnerMeasurable.{0}) {X : Type} [Infinite X] (le : #X ≤ dominatingNumber) :
+    Order.cof (Table X) = dominatingNumber :=
+  Tables.table_below_from_derivation no le
+
+example (no : ¬ HasInnerMeasurable.{0}) :
+    V.{0}.SatisfiesSentence Tables.belowDominating :=
+  Tables.small_native_iff.mpr fun _ _ h => table_cof_below_d (ssh no) h
+
+example : Derives ZFC Tables.boundCof := Tables.boundCof_derives
+
+example : Derives ZFC (implication Tables.tableProduct Tables.finiteGap) :=
+  Tables.product_gap_derives
+
+example : Derives noMeasurableTheory (implication Tables.finiteGap Tables.tableProduct) :=
+  Tables.gap_product_derives
+
+example : boundingNumber ≤ dominatingNumber.ord.cof :=
+  Tables.boundCof_native_iff.mp (FirstOrderSemantics.sound_l YesMetaZFC.Model.SmallGraph.sg_project_zfc Tables.boundCof_derives)
+
+example (no : ¬ HasInnerMeasurable.{0}) :
+    (∀ X : Type, Infinite X → #X ≤ 𝔠 → Order.cof (Table X) = dominatingNumber * #X) ↔
+      ∃ n : ℕ, 𝔠 = Order.succ^[n] dominatingNumber :=
+  Tables.tsaban_3_2_from_derivations no
+
+#print axioms InfinitaryCombinatorics.DoddJensen.Tables.boundCof_derives
+#print axioms InfinitaryCombinatorics.DoddJensen.Tables.product_gap_derives
+#print axioms InfinitaryCombinatorics.DoddJensen.Tables.gap_product_derives
+#print axioms InfinitaryCombinatorics.DoddJensen.Tables.tsaban_3_2_from_derivations
+
+
+#print axioms InfinitaryCombinatorics.DoddJensen.Tables.factor_derives
+#print axioms InfinitaryCombinatorics.DoddJensen.Tables.factor_native_iff
+#print axioms InfinitaryCombinatorics.DoddJensen.Tables.small_derives
+#print axioms InfinitaryCombinatorics.DoddJensen.Tables.small_native_iff

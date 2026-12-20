@@ -19,6 +19,9 @@ open InfinitaryCombinatorics.DoddJensen
 #check innerMeasurable_of_pcf_counterexample
 #check stars_from_derivation
 #check tsaban_from_derivations
+#check Tables.factor_derives
+#check Tables.table_below_from_derivation
+#check Tables.tsaban_3_2_from_derivations
 ```
 
 ## 中文
@@ -68,6 +71,15 @@ open InfinitaryCombinatorics.DoddJensen
 - [Tsaban 推论 2.6](../InfinitaryCombinatorics/InnerModel/NativeSeparation.lean)给出 𝔟 < 𝔡 当且仅当存在 strongly star-Menger 但非 star-Hurewicz 的 Ψ 空间。[必要性只用 ZFC](../InfinitaryCombinatorics/InnerModel/StarSeparation.lean)，反向只需 𝔟 处的支撑上界，可构造大小恰为 𝔟 的 AD 见证。
 - [纯 SSH 结果](../InfinitaryCombinatorics/MAD/PsiStarSSH.lean)给出普通性质成立但强性质失败时的共尾性限制。[有限表](../InfinitaryCombinatorics/MAD/PsiTableSSH.lean)还给出 Tsaban 定理 3.2 的原生证明。不能把上述两个普通星选择判据直接外推到可数共尾。
 
+### 有限表与连续统之间的间隔
+
+[有限表](../InfinitaryCombinatorics/InnerModel/Tables/Rows.lean)的每一行是 κ 的有限子集，行由 ω 编号，逐行按包含排序。[上下界](../InfinitaryCombinatorics/InnerModel/Tables/Upper.lean)分别使用可数支撑与支配函数。用一个有限参数补足最终支配遗漏的行。反方向从共尾表族提取支撑基和支配族。
+
+[对象推导](../InfinitaryCombinatorics/InnerModel/Tables/Statements.lean)在 ZFC 中证明 𝔟 ≤ cf 𝔡。若所有无限 κ ≤ 𝔠 都满足 cof(Fin(κ)^ω) = 𝔡 · κ，则区间 [𝔡,𝔠) 中只有有限个基数。反向使用包含共尾性公式。[双向读回](../InfinitaryCombinatorics/InnerModel/Tables/Native.lean)把这两条推导还原成 Tsaban 定理 3.2 的有限后继判据，也包括 κ = ω。
+
+
+[因子公式](../InfinitaryCombinatorics/InnerModel/Tables/Factorization.lean)在 ZFC 中给出 cof(Fin(κ)^ω) = max(𝔡, cof([κ]^ω, ⊆))。当 ℵ₀ ≤ κ ≤ 𝔡 时，用包含共尾性公式将它化为 𝔡，得到定理 3.2(1)。[原生接口](../InfinitaryCombinatorics/InnerModel/Tables/ReadFactorization.lean)复用 `CoverBound.pullback`，所以底集可以是任意给定的无限类型。
+
 ## English
 
 **Hypothesis.** There is no inner model with a measurable cardinal. The [sentence](../InfinitaryCombinatorics/InnerModel/InnerMeasurable.lean) is equivalent to the upstream class predicate in every ZF model. The object theory adds its negation to ZFC. The native hypothesis uses that same predicate in the full small-graph universe.
@@ -95,6 +107,15 @@ For a family a of regular cardinals indexed by X with |X| < a(i), find the [leas
 [Systems](../InfinitaryCombinatorics/InnerModel/Spectrum/Systems.lean) collects a single graph of the initial generators {i | a(i) ≤ τ} for a given family of regular thresholds. [Readback](../InfinitaryCombinatorics/InnerModel/Spectrum/Native.lean) gives generation, closure and nesting in the original `SpectralSystem` API.
 
 For the [σ-complete spectrum](../InfinitaryCombinatorics/InnerModel/Spectrum/ReadComplete.lean) the additional values require σ ≤ cf μ. The scale persists in every ultrafilter extension. The [cut tests](../InfinitaryCombinatorics/InnerModel/Spectrum/CompleteCuts.lean) reflect back to the given filter, where its completeness applies. The [Γ representation](../InfinitaryCombinatorics/InnerModel/Spectrum/GammaFactors.lean) uses distinct factors and an actual maximum of the same spectrum. For 1 < σ ≤ cf μ < θ ≤ μ, [one sentence](../InfinitaryCombinatorics/InnerModel/Spectrum/CovPP.lean) gives both the strict covering minimum and the attained pseudopower μ⁺.
+
+### Finite tables and the gap to the continuum
+
+The [table order](../InfinitaryCombinatorics/InnerModel/Tables/Rows.lean) uses inclusion in every row. [Both bounds](../InfinitaryCombinatorics/InnerModel/Tables/Upper.lean) separate countable supports from dominating functions. Finite padding accounts for the rows missed by eventual domination. A cofinal family gives back a support base and a dominating family.
+
+The [object proofs](../InfinitaryCombinatorics/InnerModel/Tables/Statements.lean) give 𝔟 ≤ cf 𝔡 and the necessity of a finite successor gap from 𝔡 to 𝔠 in ZFC. The converse uses the inclusion formula. [Two-sided interpretation](../InfinitaryCombinatorics/InnerModel/Tables/Native.lean) identifies the criterion with Tsaban's Theorem 3.2 for every infinite cardinal up to the continuum, including ℵ₀.
+
+
+[Factorization](../InfinitaryCombinatorics/InnerModel/Tables/Factorization.lean) gives cof(Fin(κ)^ω) = max(𝔡, cof([κ]^ω, ⊆)) in ZFC. For ℵ₀ ≤ κ ≤ 𝔡 the inclusion law reduces this to 𝔡, as in Theorem 3.2(1). [Readback](../InfinitaryCombinatorics/InnerModel/Tables/ReadFactorization.lean) reuses `CoverBound.pullback` to work over arbitrary infinite carriers.
 
 ### Sources · 来源
 
