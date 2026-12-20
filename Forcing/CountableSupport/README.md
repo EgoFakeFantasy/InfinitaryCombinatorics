@@ -248,6 +248,21 @@ Under CH, `Mathias.omega_two_reaping` gives 𝔟 = 𝔰 = 𝔡 = 𝔯 = 𝔠 = �
 
 [MathiasMad](MathiasMad.lean) 在 Project 证明系统中给出 `Values.derives_madSandwich`，并在 `mathias_reaping_model` 的同一模型中添入 𝔞。`Values.mathias_mad_consistency` 的联合句共用同一个 ω、两个 Hartogs 数和同一个幂集，断言 **𝔟 = 𝔰 = 𝔡 = 𝔯 = 𝔞 = 𝔠 = ℵ₂**。[MathiasMadForced](MathiasMadForced.lean) 在 ZFC 内推导：若地模型满足 CH，则可数支撑 Mathias 迭代在地模 ω₂ 阶的每个条件都强制以上取值，也对每个给定的地模 MAD 族强制存在一个与其成员几乎不交的无限集。见证可依赖于该族。这里不声称 Miller 保持，也没有把布尔赋值当成句法一致性。
 
+### Destruction across every strict Mathias interval · 任意严格 Mathias 区间上的破坏
+
+* [MadLower](MadLower.lean) now factors the old proof of 𝔟 ≤ 𝔞 through `Mad.escaping_range`. Given distinct rows of an infinite family, this range avoids any member whose row-overlap bounds are eventually dominated. [MadDominatingImage](MadDominatingImage.lean) transports each such bound along a transitive image, proving the destruction criterion of [Chodounský–Guzmán, *Indestructibility of ideals and MAD families*, Proposition 33](https://www.matmor.unam.mx/~oguzman/MAD%20survey.pdf#page=11). The avoiding set is formed in the larger model. No elementarity of the prefix map is used.
+* [MathiasMadPrefix](MathiasMadPrefix.lean) factors the actual countable-support iteration at α + 1 inside the row γ whenever α < γ. The Mathias real dominates every function of the α-extension. `Mathias.destroys_prefix_mad` applies to **each MAD in that intermediate extension**, not just checked ground families, for the given generic and prefix map.
+* [MathiasMadNames](MathiasMadNames.lean) gives the closed Project ZFC theorem `Values.derives_mathiasBreaksPrefix`: if p at α forces a name to be MAD, then **the same p** at γ forces an infinite subset of ω almost disjoint from all members of **that same name**. [MathiasMadAny](MathiasMadAny.lean) derives the checked-family case at every nonzero row. These results require neither CH, regularity of the length, nor external standardness of the ground. They do not exclude new MADs in the last extension.
+
+先把 𝔟 ≤ 𝔞 证明中的逃逸集合抽出，对沿前缀映射搬运的每个旧交叠界使用支配性。若 α < γ，在 γ 行内分解出 α + 1 这一步，因此 α 扩张中的每个 MAD 到 γ 都不再极大。Project ZFC 内的结论保留原名字和原条件 p；零前缀特例给出任意非零行对每个地模 MAD 的破坏。不要求 CH、长度正则或地模外部标准，也不排除末行新生的 MAD。
+
+### One name in two histories · 同一检查名，两套迭代历史
+
+* [MadNamedMinimum](MadNamedMinimum.lean) keeps the size calculation attached to the checked family: its cardinality is at most the first Hartogs successor of ω, and no infinite MAD is smaller. This lower bound covers new families as well.
+* [MadCommonGround](MadCommonGround.lean) derives `Values.derives_commonMad` in Project ZFC. Under ground CH, choose a tight MAD A once. There exist two actual countable-support histories through the same ground ω₂, with the same check names for ω and A. All conditions in the Miller terminal row force the checked A to be a minimum tight MAD (minimum among **all** infinite MADs) and force 𝔟 = 𝔰 = 𝔯 = 𝔞 = ℵ₁ < 𝔡 = 𝔠 = ℵ₂. In the Mathias terminal row all conditions force that very name to have an infinite orthogonal set and force 𝔟 = 𝔰 = 𝔯 = 𝔞 = 𝔡 = 𝔠 = ℵ₂. The two forcing predicates are separate; the alternatives are not asserted in one extension. This is a named-witness strengthening of the earlier joint calculations, not an attribution of those calculations to Proposition 33.
+
+在满足 CH 的地模中先取同一 tight MAD 及同一检查名，然后构造两套实际经过地模 ω₂ 的历史。Miller 末行保留它的 tight 性且它在所有无限 MAD 中大小最小；Mathias 末行让同一名字具有无限正交集。两者各自在自己的末行同时给出六个基数的取值，并不把两种结论放在同一扩张。
+
 For the classical comparison, see Fischer–Mejía, [*Splitting, bounding, and almost disjointness can be quite different*, §1, p. 1](https://arxiv.org/pdf/1508.01068#page=1), citing Blass. The internal proofs and the application to the existing long Mathias iteration are given here; this is not their distinct template-iteration theorem.
 
 ### Checked MADs throughout a Miller iteration · Miller 迭代中原 MAD 的保持

@@ -110,6 +110,7 @@ for module in SupportBound NamedStep RealTrace Reading CountableSupport CohenChe
     MadPositive MadDiagonal MadChoice MadTightCH \
     MadIndexed MadTraceOptions MadRequests MadTrace \
     MadPreservation MillerMad MillerMadPreservation MillerMadValues MillerJointBases MadIdealRows MadIdealTrace MillerTightMad MillerTightMadForced MadSharedTheory \
+    MadDominatingImage MathiasMadPrefix MathiasMadNames MathiasMadAny MadNamedMinimum MadCommonGround \
     LaverStem LaverJoin LaverPure LaverClub LaverRun LaverFusion LaverProper \
     LaverCone LaverFast LaverDomination LaverValues \
     BinaryLevels BinaryUniform BinaryCone BinaryPatch BinaryGraft \

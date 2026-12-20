@@ -58,6 +58,8 @@ Each row gives simultaneous values in one extension, using the ω₂ constructio
 
 For example, Miller and Laver both have non(𝒩) = ℵ₁. Of these two rows only Miller has 𝔟 = non(ℳ) = ℵ₁. The Miller model also satisfies 𝔟 = 𝔰 = 𝔯 = ℵ₁ < 𝔤 = 𝔠. See the [iteration guide](Forcing/CountableSupport/README.md) for 𝔞, 𝔥, 𝔲, 𝔦, 𝔰ω and localization numbers.
 
+Under CH, fix one tight MAD family and its check name in the ground model. [Two iterations using the same name](Forcing/CountableSupport/MadCommonGround.lean) show that the Miller iteration preserves tightness and minimum size, while the Mathias iteration destroys maximality. Both have length ω₂ of the ground model.
+
 ### Reusing the forcing proofs
 
 - [Forcing and preservation](docs/InvariantForcing.md) covers relational systems, names, support control, goodness, measure algebras and products. The [Cohen matrix](Forcing/CountableSupport/MatrixOutcome.lean) gives the ground value of κ^ℵ₀ as the continuum for every infinite index cardinal κ, including singular κ.
@@ -68,7 +70,7 @@ For example, Miller and Laver both have non(𝒩) = ℵ₁. Of these two rows on
 
 | Subject | Lean entry and proof guide |
 |---|---|
-| PCF | [Native core](InfinitaryCombinatorics/PCF/Core.lean) · [Spectra, generators, scales and pseudopowers](docs/PCF.md) · [Opt-in Sh:805 research](Papers/Research/Sh805/README.md) |
+| PCF | [English quick start](docs/PCF.en.md) · [Native core](InfinitaryCombinatorics/PCF/Core.lean) · [Spectra, generators, scales and pseudopowers](docs/PCF.md) · [Opt-in Sh:805 research](Papers/Research/Sh805/README.md) |
 | MAD | [Subject entry](InfinitaryCombinatorics/MAD.lean) · [Constructions and preservation](docs/MAD.md) · [Finite intersections](InfinitaryCombinatorics/MAD/FinIntersection.lean) |
 | Cardinal invariants | [Subject entry](InfinitaryCombinatorics/Invariants.lean) · [Comparisons and 𝔭 = 𝔱](docs/Invariants.md) · [Native Cichoń diagram](InfinitaryCombinatorics/Invariants/Cichon.lean) · [Object-language maximum](Forcing/CountableSupport/CichonMaximum.lean) |
 | Filters and ideals | [Subject entry](InfinitaryCombinatorics/Filters.lean) · [Ultrafilters, reductions, sums, products and submeasures](docs/Filters.md) |
@@ -80,11 +82,11 @@ See [architecture and compatibility](docs/ARCHITECTURE.md) for dependency bounda
 
 ## Formalizations
 
-[Formalizations/](Formalizations/README.md) lists applications with sources, proofs and verification instructions. `lake build` builds both layers. Library users can import just `InfinitaryCombinatorics`. `CheckFormalizations.lean` checks the expanded application statements, which also enter the common axiom audit.
+[Formalizations/](Formalizations/README.md) lists applications with sources, proofs and verification instructions. `lake build` builds both layers. You can import just `InfinitaryCombinatorics` or an individual module. The root Lake package depends on YesMetaZFC, and `lake build InfinitaryCombinatorics` also builds the Boolean, constructible and inner-model bridges. `CheckFormalizations.lean` checks the expanded application statements, which also enter the common axiom audit.
 
 ## Getting started
 
-Clone [EgoFakeFantasy/InfinitaryCombinatorics](https://github.com/EgoFakeFantasy/InfinitaryCombinatorics). Install Lean 4.36.0 as specified in `lean-toolchain`. The manifest pins mathlib v4.36.0 and its dependencies. Keep the lockfile and run `lake exe cache get` and `lake build`.
+Clone [EgoFakeFantasy/InfinitaryCombinatorics](https://github.com/EgoFakeFantasy/InfinitaryCombinatorics). Install Lean 4.36.0 as specified in `lean-toolchain`. The manifest pins mathlib v4.36.0 and its dependencies. Keep the lockfile, run `lake exe cache get` to fetch the mathlib build cache, then run `lake build` to compile this library.
 
 ```lean
 import InfinitaryCombinatorics
@@ -110,11 +112,12 @@ lake env lean CheckCompatibility.lean
 lake env lean Examples.lean
 lake env lean CheckBoolean.lean
 lake env lean CheckConstructible.lean
+lake env lean CheckInnerModel.lean
 lake env lean CheckFormalizations.lean
 lake env lean Audit.lean
 ```
 
-With PowerShell 7 and Python 3.9+, `./verify.ps1` checks the library, consumers, statements, axioms, module coverage, documentation links and an independent R0 replay. Reports in `verification/` record source hashes. Run it and `./Jensen/verify.ps1`, or use the CI reports for the same commit, before running `./package.ps1`. Packaging rejects unverified changes and checks every archive entry.
+Run `./verify.sh` on Linux or macOS, or `./verify.ps1` on Windows. Both require PowerShell 7 and Python 3.9+ and check the library, examples, statements, axioms, module coverage, documentation links and an independent R0 replay. The checked-in Lean 4.30 manifest is a historical snapshot. See [verification evidence](verification/README.md) for the tested commit and source hashes. Before packaging with `./package.ps1`, run the root checks and `./Jensen/verify.ps1` on the same sources. Packaging rejects unverified changes and checks every archive entry.
 
 ## Verification
 
