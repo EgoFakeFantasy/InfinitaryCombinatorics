@@ -1,0 +1,68 @@
+# Dodd–Jensen 覆盖与无穷组合 · Covering and infinitary combinatorics
+
+[中文](#中文) · [English](#english) · [Lean](../InfinitaryCombinatorics/InnerModel.lean) · [Examples / 示例](../CheckInnerModel.lean)
+
+```lean
+import InfinitaryCombinatorics.InnerModel
+open InfinitaryCombinatorics.DoddJensen
+#check covering_derives
+#check covering_ssh_iff
+#check ssh
+#check innerMeasurable_of_pcf_counterexample
+#check stars_from_derivation
+#check tsaban_from_derivations
+```
+
+## 中文
+
+**前提**　不存在含有可测基数的内模型。对象理论 `noMeasurableTheory` 在 ZFC 上加入一个否定闭句。原生定理接收 `¬ HasInnerMeasurable.{u}`。只使用已有的纯 PCF 结论时，直接导入 [PCF.Core](../InfinitaryCombinatorics/PCF/Core.lean) 即可。
+
+### 从内模型到奇异基数
+
+1. [正规测度与层级](../InfinitaryCombinatorics/InnerModel/MeasuredLevel.lean)和[内模型闭句](../InfinitaryCombinatorics/InnerModel/InnerMeasurable.lean)在任意 ZF 模型中证明 `innerMeasurable` 的满足关系恰好是上游的 `Im_measurable_d`。正向由可定义的内类给出见证，反向把正规测度的逐层检验搬过含所有序数的内类嵌入。
+2. [核心模型中的覆盖族](../InfinitaryCombinatorics/InnerModel/CoreFamily.lean)把 Dodd–Jensen 覆盖与核心模型中的 GCH 结合。对 ℵ₀ < μ < κ，用至多 κ⁺ 个大小至多 μ 的块，逐个包含 κ 的每个大小至多 μ 的子集。[覆盖闭句](../InfinitaryCombinatorics/InnerModel/CoverSentence.lean)和 [SCH](../InfinitaryCombinatorics/InnerModel/SingularArithmetic.lean) 都有原推导核中的证明。
+3. [满集合图模型](../InfinitaryCombinatorics/InnerModel/NativeCover.lean)中，在奇异 κ 处取 μ = (cf κ)⁺ < κ。[原生 PCF 比较](../InfinitaryCombinatorics/PCF/CoverCharacterization.lean)给出 pp(κ) = κ⁺。逆向复用库中的 SSH 单块覆盖定理，得到闭句与 SSH 的等价。这一步同时覆盖可数共尾和 aleph 不动点。
+4. [严格覆盖数](../InfinitaryCombinatorics/InnerModel/StrictSentence.lean)在 1 < σ ≤ cf κ < θ ≤ κ 时为 cov(κ,κ,θ,σ) = κ⁺。块、请求、所选子族的大小分别严格小于 κ、θ、σ。对 ℵ₀ ≤ μ < κ，[包含共尾性](../InfinitaryCombinatorics/InnerModel/InclusionSentence.lean)在 cf κ ≤ μ 时为 κ⁺，否则为 κ。μ = ω 的上界通过分段和组装得到。
+
+### 原生定理与双向解释
+
+| 接口 | 结论 |
+|---|---|
+| [`strictCovering_native_iff`](../InfinitaryCombinatorics/InnerModel/NativeStrict.lean)、[`inclusion_native_iff`](../InfinitaryCombinatorics/InnerModel/NativeInclusion.lean)、[`sch_native_iff`](../InfinitaryCombinatorics/InnerModel/NativeArithmetic.lean) | 两向读出覆盖数、包含共尾性与 SCH，包括模型内任意选取的子族和函数 |
+| [`progressive_spectrum_iff`、`initial_systems_iff`、`all_tails_iff`](../InfinitaryCombinatorics/InnerModel/PcfConsequences.lean) | 在满图模型中用同一覆盖闭句刻画完整谱、闭合嵌套的初段生成元和给定尾部乘积的真共尾性 |
+| [`spectrum_card`、`complete_spectrum`、`singular_cov_pp`、`power`](../InfinitaryCombinatorics/InnerModel/PcfConsequences.lean) | 谱大小按不同因子计数。σ 完备谱保留 cf μ ≥ σ 的聚点 μ 所贡献的 μ⁺。一般幂公式为 κ^μ = max(cof([κ]^μ,⊆), 2^μ) |
+| [大基数下界](../InfinitaryCombinatorics/InnerModel/PcfConsequences.lean) | 一例 progressive 谱大小反例、额外谱值、尾部乘积尺度失败、覆盖数或幂公式失败都足以推出含可测基数的内模型 |
+
+**对象层与原生层**　`Derives` 的证明在任意模型中进行。带 `V.SatisfiesSentence` 的双向读回使用完整的 SmallGraph 宇宙。[集合](../InfinitaryCombinatorics/InnerModel/SmallFamilies.lean)、[共尾性](../InfinitaryCombinatorics/InnerModel/SmallCofinality.lean)与[函数](../InfinitaryCombinatorics/InnerModel/SmallPowers.lean)通过实际编码对应。索引、坐标和尺度层仍在原来的宇宙。谱与生成元接口使用 SSH 的全称等价刻画，不能把任意模型的内部基数替换成外部基数。
+
+### Ψ 空间
+
+[对象测试](../InfinitaryCombinatorics/InnerModel/StarTests.lean)把有限选取编码成一张可数列表和逐次宽度。[对角化](../InfinitaryCombinatorics/InnerModel/StarLarge.lean)为每个列表、函数和有限截断分配一块独立的候选指标，从中选出列表外的指标。[读回](../InfinitaryCombinatorics/InnerModel/ReadOrdinary.lean)把孤立点替换为包含它的行，再由原生行判据返回任意开覆盖。
+
+- [完整星选择判据](../InfinitaryCombinatorics/InnerModel/NativeStars.lean)适用于 cf |𝒜| > ω 的 AD 族。star-Menger 等价于 |𝒜| < 𝔡，star-Hurewicz 等价于 |𝒜| < 𝔟。
+- [Tsaban 推论 2.6](../InfinitaryCombinatorics/InnerModel/NativeSeparation.lean)给出 𝔟 < 𝔡 当且仅当存在 strongly star-Menger 但非 star-Hurewicz 的 Ψ 空间。[必要性只用 ZFC](../InfinitaryCombinatorics/InnerModel/StarSeparation.lean)，反向只需 𝔟 处的支撑上界，可构造大小恰为 𝔟 的 AD 见证。
+- [纯 SSH 结果](../InfinitaryCombinatorics/MAD/PsiStarSSH.lean)给出普通性质成立但强性质失败时的共尾性限制。[有限表](../InfinitaryCombinatorics/MAD/PsiTableSSH.lean)还给出 Tsaban 定理 3.2 的原生证明。不能把上述两个普通星选择判据直接外推到可数共尾。
+
+## English
+
+**Hypothesis.** There is no inner model with a measurable cardinal. The [sentence](../InfinitaryCombinatorics/InnerModel/InnerMeasurable.lean) is equivalent to the upstream class predicate in every ZF model. The object theory adds its negation to ZFC. The native hypothesis uses that same predicate in the full small-graph universe.
+
+### Reading order
+
+1. [Core families](../InfinitaryCombinatorics/InnerModel/CoreFamily.lean) uses Dodd–Jensen covering and GCH in the core model. For ℵ₀ < μ < κ at most κ⁺ blocks of size at most μ cover each request of size at most μ by one block. [Covering](../InfinitaryCombinatorics/InnerModel/CoverSentence.lean) and [SCH](../InfinitaryCombinatorics/InnerModel/SingularArithmetic.lean) have object derivations.
+2. [Native covering](../InfinitaryCombinatorics/InnerModel/NativeCover.lean) interprets the sentence in both directions. At singular κ, take μ = (cf κ)⁺ and use the [existing pseudopower bounds](../InfinitaryCombinatorics/PCF/CoverCharacterization.lean) to get pp(κ) = κ⁺. This includes countable cofinality and aleph fixed points. The converse uses the global one-block theorem.
+3. [Strict covers](../InfinitaryCombinatorics/InnerModel/NativeStrict.lean) have value κ⁺ for 1 < σ ≤ cf κ < θ ≤ κ, with strict cutoffs κ, θ, σ. For ℵ₀ ≤ μ < κ, [inclusion cofinality](../InfinitaryCombinatorics/InnerModel/NativeInclusion.lean) is κ⁺ if cf κ ≤ μ and κ otherwise. The countable case uses internal slicing and assembly.
+4. [PCF applications](../InfinitaryCombinatorics/InnerModel/PcfConsequences.lean) use global equivalences with the cover sentence for the full progressive spectrum, nested closed initial generators, and true cofinalities modulo proper ideals seeing the tails. Distinct factors determine the spectrum size. One counterexample to this size law already implies an inner model with a measurable. In arbitrary models all cardinal and function-space assertions remain internal. The native equivalences use the full graph universe.
+5. [Star selection](../InfinitaryCombinatorics/InnerModel/NativeStars.lean) treats arbitrary open covers of Ψ-spaces of AD families with uncountable size cofinality. The star-Menger and star-Hurewicz thresholds are 𝔡 and 𝔟 respectively. The [two implications of the separation](../InfinitaryCombinatorics/InnerModel/NativeSeparation.lean) transfer separately. Existence of a strongly star-Menger space failing star-Hurewicz implies 𝔟 < 𝔡 in ZFC. For the converse the support bound at 𝔟 suffices. The witness has size 𝔟. It need not be maximal.
+
+### Sources · 来源
+
+- [YesMetaZFC, Dodd–Jensen covering](https://github.com/lanxinge/YesMetaZFC/blob/fdf328e5e071457225cbe981b98f7091b7e341b5/YesMetaZFC/SetTheory/InnerModel/DoddJensen/CoveringTheorem.lean) · [GCH in the core model](https://github.com/lanxinge/YesMetaZFC/blob/fdf328e5e071457225cbe981b98f7091b7e341b5/YesMetaZFC/SetTheory/InnerModel/DoddJensen/CoreGCH.lean)
+- [Tsaban, Combinatorial aspects of selective star covering properties in Ψ-spaces](https://arxiv.org/abs/1405.7208), Theorems 2.1 and 2.2, Corollary 2.6 and Theorem 3.2.
+- [Native PCF library and provenance · 原生 PCF 及来源](PCF.md) · [MAD and Ψ-spaces · MAD 与 Ψ 空间](MAD.md)
+
+### Verification · 验收
+
+`python tools/check_bridge.py inner-model` builds this import, checks the public examples and audits the imported declarations. `./verify.ps1` also checks isolation of the native import and the four dependency locks.
+
+局部验收使用 `python tools/check_bridge.py inner-model`。全库验收使用 `./verify.ps1`，另查原生入口隔离与四套工程锁。

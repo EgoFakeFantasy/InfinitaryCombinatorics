@@ -10,6 +10,7 @@ A Lean 4 and mathlib library for infinitary combinatorics and combinatorial set 
 
 | Result | Proofs |
 |---|---|
+| **Dodd–Jensen covering** | If there is no inner model with a measurable, pp(κ) = κ⁺ for every singular κ and SCH follows. See [spectra, initial generators, scales and covers](docs/InnerModel.md) and [star selection for Ψ-spaces](InfinitaryCombinatorics/InnerModel/NativeStars.lean). A single progressive PCF size counterexample implies an inner model with a measurable. |
 | **𝔭 = 𝔱** | The [native proof](InfinitaryCombinatorics/Invariants/PseudoTower.lean) builds a strictly decreasing tower of length 𝔭 modulo finite sets and combines 𝔱 ≤ 𝔭 with the previous reverse bound. The [object-language proof](Forcing/CountableSupport/TowerEquality.lean) gives `derives_pseudoTower`, including existence and equality of both minima. |
 | **Cichoń’s diagram** | The [native comparisons](InfinitaryCombinatorics/Invariants/Cichon.lean) and [ZFC derivation](InfinitaryCombinatorics/Forcing/Boolean/CichonDiagram.lean) include add(ℳ) = min(𝔟, cov(ℳ)) and cof(ℳ) = max(𝔡, non(ℳ)). The model table below gives joint values of all ten characteristics. |
 | **Independence of Suslin’s hypothesis** | The [tree proof](Principles/Suslin/Independence.lean) obtains opposite models from the constructible universe and an extension satisfying MA₍ℵ₁₎. The [line–tree equivalence](Principles/Suslin/Equivalence.lean) transfers independence to the line formulation inside the same proof system. |
@@ -91,7 +92,7 @@ open InfinitaryCombinatorics.Invariants
 #check pseudoIntersectionNumber_eq_towerNumber
 ```
 
-Use `import InfinitaryCombinatorics.Constructible` for square in L. Use `import InfinitaryCombinatorics.Forcing.Boolean` for the Boolean bridge. Import individual modules to limit dependencies. In a neighboring Lake project's `lakefile.toml`, point the path to the directory containing this library's Lake configuration.
+Use `import InfinitaryCombinatorics.InnerModel` for the [inner-model and PCF bridge](docs/InnerModel.md). Use `import InfinitaryCombinatorics.Constructible` for square in L. Use `import InfinitaryCombinatorics.Forcing.Boolean` for the Boolean bridge. Import individual modules to limit dependencies. In a neighboring Lake project's `lakefile.toml`, point the path to the directory containing this library's Lake configuration.
 
 ```toml
 [[require]]
@@ -118,6 +119,6 @@ With PowerShell 7 and Python 3.9+, `./verify.ps1` checks the library, consumers,
 
 PRs select checks by [changed paths](tools/ci_scope.py). Jensen and CountableSupport include the Constructible and Boolean bridge checks respectively, with examples and an axiom audit of the imported code. Suslin runs separately. Other native Lean changes still run the full root check. All PRs check sources, pins, import boundaries and documentation links. Dependency changes, workflow changes, uncertain scope, pushes to `main` and manual runs trigger all checks. Scoped checks produce no release report.
 
-The audit permits only `propext`, `Classical.choice` and `Quot.sound` across all declarations. For a specific commit download the `lean-verification` artifact from its [verification run](https://github.com/EgoFakeFantasy/InfinitaryCombinatorics/actions/workflows/lean.yml). It contains the main library manifest, source hashes and logs. Suslin, CountableSupport and Jensen run their own checks in the same workflow. All four projects pin Lean 4.36.0 and [YesMetaZFC cce4b97](https://github.com/lanxinge/YesMetaZFC/tree/cce4b9748698ad67a1250d1e823a7f2bcf89574d). See the [semantic review](docs/SEMANTIC_REVIEW.md) for hypotheses, the [roadmap](docs/ROADMAP.md) for entry points, [Examples.lean](Examples.lean) for compiled examples and [Formalizations/](Formalizations/README.md) for applications.
+The audit permits only `propext`, `Classical.choice` and `Quot.sound` across all declarations. For a specific commit download the `lean-verification` artifact from its [verification run](https://github.com/EgoFakeFantasy/InfinitaryCombinatorics/actions/workflows/lean.yml). It contains the main library manifest, source hashes and logs. Suslin, CountableSupport and Jensen run their own checks in the same workflow. All four projects pin Lean 4.36.0 and [YesMetaZFC fdf328e](https://github.com/lanxinge/YesMetaZFC/tree/fdf328e5e071457225cbe981b98f7091b7e341b5). See the [semantic review](docs/SEMANTIC_REVIEW.md) for hypotheses, the [roadmap](docs/ROADMAP.md) for entry points, [Examples.lean](Examples.lean) for compiled examples and [Formalizations/](Formalizations/README.md) for applications.
 
 The [Apache-2.0 license](LICENSE) covers the project’s original Lean sources in the main library only. Existing terms and attribution are unchanged; see [NOTICE](NOTICE).

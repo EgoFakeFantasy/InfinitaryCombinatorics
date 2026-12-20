@@ -38,6 +38,7 @@ run_elab do
         (`R0).isPrefixOf m || (`InfinitaryCombinatorics.PCF.Sh805).isPrefixOf m ||
         (`InfinitaryCombinatorics.Forcing.Boolean).isPrefixOf m ||
         (`InfinitaryCombinatorics.Constructible).isPrefixOf m ||
+        (`InfinitaryCombinatorics.InnerModel).isPrefixOf m ||
         m == `InfinitaryCombinatorics.PCF then
       throwError "Optional module in the native import closure: {m}"
   logInfo "Base import isolation passed"

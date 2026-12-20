@@ -56,6 +56,10 @@ def select(paths, base):
             r"InfinitaryCombinatorics/Constructible(?:/[^/]+)*\.lean", path
         ):
             roots.add("constructible")
+        elif path == "CheckInnerModel.lean" or re.fullmatch(
+            r"InfinitaryCombinatorics/InnerModel(?:/[^/]+)*\.lean", path
+        ):
+            roots.add("inner-model")
         elif path == "CheckBoolean.lean" or re.fullmatch(
             r"InfinitaryCombinatorics/Forcing/Boolean(?:/[^/]+)*\.lean", path
         ):

@@ -4,6 +4,8 @@
 
 ## 中文
 
+[覆盖与星选择](InnerModel.md)把 Ψ 空间的两个普通星选择判据推广到任意大小共尾度不可数的 AD 族。纯 SSH 版本见 [PsiStarSSH](../InfinitaryCombinatorics/MAD/PsiStarSSH.lean)。
+
 原生入口为 `import InfinitaryCombinatorics.MAD`。有限相交性见 [FI 接口](../InfinitaryCombinatorics/MAD/FinIntersection.lean)、[下界](../InfinitaryCombinatorics/MAD/FinIntersectionLower.lean)与[双射搬运](../InfinitaryCombinatorics/MAD/FamilyTransport.lean)。[R0 原论文证明与快照](../Papers/Formalizations/R0/README.md)另列。
 
 导入 `InfinitaryCombinatorics`，打开 `InfinitaryCombinatorics.MADTheory`。例子见 [Examples](../Examples.lean)。这里 MAD 要求族本身无限。正集指不属于生成理想 I(A) 的集合。完全可分要求正集包含一个完整成员。
@@ -905,6 +907,8 @@ Chodounský–Guzmán 引理 16、命题 18（Meza-Alcántara）及命题 19 的
 补齐原 Presentation.small_a 所需的地模族。𝔭 = 𝔠 下把任意小于连续统的无限 AD 种子扩为大小 𝔠 的 strong Md MAD；给每个区间余块加左端点标签，使一个响应化为一族可编排的有限块。CH 下先选定同一个扩张，再对完整有限支撑 ED 迭代的每个表示证明保强测试及极大性。原 ed_coordinate_values 的所有取值和 𝔞 = ℵ₁ 在同一个完备代数同时成立，特别取长度 ℵ₂ 不需另加基数算术假设。沿用 Brendle–Cardona–Mejía 定义 3.13、引理 3.14 与定理 3.16，地模构造改造 BGHR 命题 45 的有限块法，而非把它说成原文命题或引理 3.15。此处仍是全迭代的布尔值，不是对象语言相对一致性。
 
 ## English
+
+[Covering and star selection](InnerModel.md) treats AD families whose sizes have uncountable cofinality. The [native SSH argument](../InfinitaryCombinatorics/MAD/PsiStarSSH.lean) is independent of the object-language import.
 
 Import `InfinitaryCombinatorics` and open `InfinitaryCombinatorics.MADTheory`. See [Examples](../Examples.lean). MAD families are infinite here. A positive set lies outside the generated ideal I(A). Complete separability requires literal containment of a member.
 

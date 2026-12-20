@@ -111,6 +111,10 @@ import InfinitaryCombinatorics.MAD.PsiFiniteRows
 import InfinitaryCombinatorics.MAD.PsiRowNumbers
 import InfinitaryCombinatorics.MAD.PsiStarObstructions
 import InfinitaryCombinatorics.MAD.PsiStarThresholds
+import InfinitaryCombinatorics.MAD.PsiStarCofinality
+import InfinitaryCombinatorics.MAD.PsiStarSSH
+import InfinitaryCombinatorics.MAD.PsiTableSSH
+import InfinitaryCombinatorics.MAD.PsiStarLists
 import InfinitaryCombinatorics.MAD.TailBlocks
 import InfinitaryCombinatorics.MAD.AnalyticRows
 import InfinitaryCombinatorics.MAD.TightGrid
