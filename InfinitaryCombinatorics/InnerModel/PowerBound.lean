@@ -24,16 +24,19 @@ local_alias "I" => kp_pair_l k
 variable {w d κ μ θ P F : M.Domain}
 
 include C in
-private theoremₛ transLE {A B D : M.Domain}
+theoremₛ transLE {A B D : M.Domain}
     (h : M.CardinalLessOrEqual I A B) (g : M.CardinalLessOrEqual I B D) :
     M.CardinalLessOrEqual I A D := by
   obtain ⟨_, f⟩ := h
   obtain ⟨_, j⟩ := g
   exact ZF.exists_compositionInjection Z I f j
 
-theoremₛ functionBound (hw : M.IsOmega w)
+/-- Cover all ranges by at most θ blocks of size at most μ, where
+d ≤ μ ≤ 2^d ≤ θ. This allows either d or 2^d as the block size. -/
+theoremₛ functionBoundOfBlocks (hw : M.IsOmega w)
     (hd : M.IsInfiniteCardinal I w d) (inf : M.IsInfiniteCardinal I w θ)
-    (mu : M.IsCardinalOf I μ P) (dm : M.mem d μ) (mt : M.mem μ θ)
+    (mu : M.IsCardinal I μ) (dm : M.MemberSubset d μ)
+    (mp : M.CardinalLessOrEqual I μ P) (pt : M.CardinalLessOrEqual I P θ)
     (pow : M.IsPowerSetOf P d) (space : M.IsFunctionSpace I F d κ)
     (h : Blocks I κ μ θ) : M.CardinalLessOrEqual I F θ := by
   obtain_dep ⟨R, size, small, cover⟩ := h
@@ -55,8 +58,7 @@ theoremₛ functionBound (hw : M.IsOmega w)
     obtainₛ D, rg := ⟪ranₛ(f)⟫ via Z, ff
     have dk : M.MemberSubset D κ := fun z m =>
       ((rg z).mp m).elim fun _ e => ff.output_mem_of_pairMember e
-    have sd := ZF.range_size_l I Z mu.1.1
-      (ZF.exists_inclusionInjection Z I (mu.1.1.transitive d dm)) ff rg
+    have sd := ZF.range_size_l I Z mu.1 (ZF.exists_inclusionInjection Z I dm) ff rg
     obtain_dep ⟨Y, yr, dy⟩ := cover D dk sd
     obtain_dep ⟨T, _, yt⟩ := fn.2.2 Y yr
     have target := (read Y T).mp (graph Y T yt)
@@ -67,9 +69,7 @@ theoremₛ functionBound (hw : M.IsOmega w)
   obtainₛ H, allMaps := ⟪d ⟶ P⟫ using I via Z
   have hp := ZF.power_function_bound_l I Z hw hd
     (ZF.exists_inclusionInjection Z I (source := d) (fun _ h => h)) pow allMaps
-  obtain_dep ⟨_, ep⟩ := mu.2
-  obtain_dep ⟨_, pe⟩ := mu.2.symm Z I
-  have pt := ZF.exists_inclusionInjection Z I (inf.1.1.transitive μ mt)
+  obtain_dep ⟨_, ep⟩ := mp
   obtain_dep ⟨_, idd⟩ := Structure.Equinumerous.refl Z I d
   refine transLE C (ZF.exists_inclusionInjection Z I sub)
     (ZFC.infinite_union_l I C hw inf ss un ?_)
@@ -77,9 +77,20 @@ theoremₛ functionBound (hw : M.IsOmega w)
   obtain_dep ⟨Y, yt⟩ := (ran T).mp ts
   have target := (read Y T).mp (graph Y T yt)
   obtain_dep ⟨_, yi⟩ := (small Y (fn.input_mem_of_pairMember yt)).2
-  obtain_dep ⟨_, yp⟩ := ZF.exists_compositionInjection Z I yi ep.1
+  obtain_dep ⟨_, yp⟩ := ZF.exists_compositionInjection Z I yi ep
   have th := ZF.exists_functionSpaceTransportInjection Z I target allMaps idd yp
-  exact transLE C th (transLE C hp (transLE C ⟨_, pe.1⟩ pt))
+  exact transLE C th (transLE C hp pt)
+
+theoremₛ functionBound (hw : M.IsOmega w)
+    (hd : M.IsInfiniteCardinal I w d) (inf : M.IsInfiniteCardinal I w θ)
+    (mu : M.IsCardinalOf I μ P) (dm : M.mem d μ) (mt : M.mem μ θ)
+    (pow : M.IsPowerSetOf P d) (space : M.IsFunctionSpace I F d κ)
+    (h : Blocks I κ μ θ) : M.CardinalLessOrEqual I F θ := by
+  obtain_dep ⟨_, ep⟩ := mu.2
+  obtain_dep ⟨_, pe⟩ := mu.2.symm Z I
+  have pt := ZF.exists_inclusionInjection Z I (inf.1.1.transitive μ mt)
+  exact functionBoundOfBlocks C hw hd inf mu.1 (mu.1.1.transitive d dm)
+    ⟨_, ep.1⟩ (transLE C ⟨_, pe.1⟩ pt) pow space h
 
 /-- The block index is the initial ordinal of the power set, strictly
 between the exponent and the base. -/

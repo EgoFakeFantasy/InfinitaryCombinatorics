@@ -8,6 +8,10 @@ open InfinitaryCombinatorics.DoddJensen
 #check covering_derives
 #check covering_ssh_iff
 #check ssh
+#check Products.tails_derives
+#check Products.pp_derives
+#check Products.pp_native_iff
+#check powers_native_iff
 #check innerMeasurable_of_pcf_counterexample
 #check stars_from_derivation
 #check tsaban_from_derivations
@@ -23,6 +27,13 @@ open InfinitaryCombinatorics.DoddJensen
 2. [核心模型中的覆盖族](../InfinitaryCombinatorics/InnerModel/CoreFamily.lean)把 Dodd–Jensen 覆盖与核心模型中的 GCH 结合。对 ℵ₀ < μ < κ，用至多 κ⁺ 个大小至多 μ 的块，逐个包含 κ 的每个大小至多 μ 的子集。[覆盖闭句](../InfinitaryCombinatorics/InnerModel/CoverSentence.lean)和 [SCH](../InfinitaryCombinatorics/InnerModel/SingularArithmetic.lean) 都有原推导核中的证明。
 3. [满集合图模型](../InfinitaryCombinatorics/InnerModel/NativeCover.lean)中，在奇异 κ 处取 μ = (cf κ)⁺ < κ。[原生 PCF 比较](../InfinitaryCombinatorics/PCF/CoverCharacterization.lean)给出 pp(κ) = κ⁺。逆向复用库中的 SSH 单块覆盖定理，得到闭句与 SSH 的等价。这一步同时覆盖可数共尾和 aleph 不动点。
 4. [严格覆盖数](../InfinitaryCombinatorics/InnerModel/StrictSentence.lean)在 1 < σ ≤ cf κ < θ ≤ κ 时为 cov(κ,κ,θ,σ) = κ⁺。块、请求、所选子族的大小分别严格小于 κ、θ、σ。对 ℵ₀ ≤ μ < κ，[包含共尾性](../InfinitaryCombinatorics/InnerModel/InclusionSentence.lean)在 cf κ ≤ μ 时为 κ⁺，否则为 κ。μ = ω 的上界通过分段和组装得到。
+
+### 乘积、伪幂和幂运算
+
+- 直接在对象语言中从包含共尾性出发。[逐坐标对角化](../InfinitaryCombinatorics/InnerModel/Products/Diagonal.lean)给任意至多 μ 个截面构造严格上界。[递归](../InfinitaryCombinatorics/InnerModel/Products/Scale.lean)在 μ⁺ 的每一步同时超过此前所有截面和小共尾族的当前项。对大小小于奇异 μ、正则标签在 μ 中无界的乘积，得到按标签尾部严格递增的共尾尺度。
+- [表示定理](../InfinitaryCombinatorics/InnerModel/Products/Representation.lean)在任意内部模型中处理包含所有标签尾部的真滤子。对任意基数 ρ < μ，可表示长度在 ρ < cf μ 时为空，在 cf μ ≤ ρ 时恰为单点 {μ⁺}。后一种情形构造了见证，故上确界实际达到。
+- [原生真共尾性](../InfinitaryCombinatorics/InnerModel/Products/Native.lean)可使用调用者给定的理想。[伪幂读回](../InfinitaryCombinatorics/InnerModel/Products/ReadPseudopower.lean)逐个对应原生 `Represented`。两个全称闭句在满图模型中分别等价于 SSH。
+- [一般幂公式](../InfinitaryCombinatorics/InnerModel/NativePowers.lean)取 ℵ₀ ≤ μ < κ。在 cf κ ≤ μ 时 κ^μ = max(κ⁺, 2^μ)，否则 κ^μ = max(κ, 2^μ)。这里允许 2^μ ≥ κ。
 
 ### 原生定理与双向解释
 
@@ -54,6 +65,14 @@ open InfinitaryCombinatorics.DoddJensen
 3. [Strict covers](../InfinitaryCombinatorics/InnerModel/NativeStrict.lean) have value κ⁺ for 1 < σ ≤ cf κ < θ ≤ κ, with strict cutoffs κ, θ, σ. For ℵ₀ ≤ μ < κ, [inclusion cofinality](../InfinitaryCombinatorics/InnerModel/NativeInclusion.lean) is κ⁺ if cf κ ≤ μ and κ otherwise. The countable case uses internal slicing and assembly.
 4. [PCF applications](../InfinitaryCombinatorics/InnerModel/PcfConsequences.lean) use global equivalences with the cover sentence for the full progressive spectrum, nested closed initial generators, and true cofinalities modulo proper ideals seeing the tails. Distinct factors determine the spectrum size. One counterexample to this size law already implies an inner model with a measurable. In arbitrary models all cardinal and function-space assertions remain internal. The native equivalences use the full graph universe.
 5. [Star selection](../InfinitaryCombinatorics/InnerModel/NativeStars.lean) treats arbitrary open covers of Ψ-spaces of AD families with uncountable size cofinality. The star-Menger and star-Hurewicz thresholds are 𝔡 and 𝔟 respectively. The [two implications of the separation](../InfinitaryCombinatorics/InnerModel/NativeSeparation.lean) transfer separately. Existence of a strongly star-Menger space failing star-Hurewicz implies 𝔟 < 𝔡 in ZFC. For the converse the support bound at 𝔟 suffices. The witness has size 𝔟. It need not be maximal.
+
+### Products, pseudopowers and powers
+
+The object derivations factor through `inclusion → Products.tails → Products.pseudopowers`. [Diagonal bounds](../InfinitaryCombinatorics/InnerModel/Products/Diagonal.lean) handle up to μ sections. A [recursion of length μ⁺](../InfinitaryCombinatorics/InnerModel/Products/Scale.lean) dominates both the history and a cofinal enumeration for regular factors unbounded in singular μ on fewer than μ coordinates. The scale works modulo every proper ideal seeing all label tails.
+
+For any cardinal ρ < μ the [set of represented lengths](../InfinitaryCombinatorics/InnerModel/Products/Pseudopower.lean) is empty below cf μ and exactly {μ⁺} otherwise. The latter includes attainment. The [filter interpretation](../InfinitaryCombinatorics/InnerModel/Products/ReadFilter.lean) and [pointwise representation equivalence](../InfinitaryCombinatorics/InnerModel/Products/ReadRepresentation.lean) identify this with native PCF. Both universal sentences independently characterize SSH in the full graph universe.
+
+A separate [power calculation](../InfinitaryCombinatorics/InnerModel/Powers.lean) for ℵ₀ ≤ μ < κ gives κ^μ = max(κ⁺, 2^μ) if cf κ ≤ μ, and max(κ, 2^μ) otherwise. [Both readings](../InfinitaryCombinatorics/InnerModel/NativePowers.lean) allow the binary power to dominate.
 
 ### Sources · 来源
 

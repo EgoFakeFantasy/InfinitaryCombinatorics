@@ -63,6 +63,43 @@ example (no : ¬ HasInnerMeasurable.{0}) :
       ¬ Ordinary .hurewicz (PsiSpace A)) ↔ boundingNumber < dominatingNumber :=
   tsaban_from_derivations no
 
+example : Derives ZFC (implication inclusion powers) := inclusion_powers_derives
+
+example (no : ¬ HasInnerMeasurable.{u}) {κ μ : Cardinal.{u}} (hm : ℵ₀ ≤ μ) (mk : μ < κ) :
+    κ ^ μ = max (if κ.ord.cof ≤ μ then Order.succ κ else κ) (2 ^ μ) :=
+  power_from_derivation no hm mk
+
+example : Derives ZFC (implication Products.tails Products.pseudopowers) :=
+  Products.tails_pp_derives
+
+example : Derives ZFC (implication (negated Products.pseudopowers) innerMeasurable) :=
+  Products.pp_failure_derives
+
+example {μ ρ τ : Cardinal.{u}} (no : ¬ HasInnerMeasurable.{u})
+    (hm : μ.IsSingular) (hr : ρ < μ) :
+    Represented μ ρ τ ↔ μ.ord.cof ≤ ρ ∧ τ = Order.succ μ :=
+  Products.exactLengths (FirstOrderSemantics.sound_l (nativeModels no) Products.pp_derives) hm hr
+
+example (no : ¬ HasInnerMeasurable.{u}) {μ : Cardinal.{u}} {X : Type u}
+    {a : X → Cardinal.{u}} {J : PcfProject.Ideal X}
+    (hm : μ.IsSingular) (hi : #X < μ) (hr : ∀ i, (a i).IsRegular)
+    (below : ∀ i, a i < μ) (proper : J.IsProper)
+    (sees : ∀ ξ < μ, J.Eventually fun i => ξ < a i) :
+    HasTrueCofinality (frame a J) (length (Order.succ μ)) :=
+  Products.tcfOfSentence (FirstOrderSemantics.sound_l (nativeModels no) Products.tails_derives)
+    hm hi hr below proper sees
+
+example (h : ShelahStrong.{u}) :
+    V.{u}.SatisfiesSentence Products.tails ∧ V.{u}.SatisfiesSentence Products.pseudopowers ∧
+      V.{u}.SatisfiesSentence powers :=
+  ⟨Products.tails_native_iff.mpr h, Products.pp_native_iff.mpr h,
+    powers_of_inclusion (inclusion_ssh_iff.mpr h)⟩
+
+#print axioms InfinitaryCombinatorics.DoddJensen.Products.pp_derives
+#print axioms InfinitaryCombinatorics.DoddJensen.Products.pp_native_iff
+#print axioms InfinitaryCombinatorics.DoddJensen.Products.tails_native_iff
+#print axioms InfinitaryCombinatorics.DoddJensen.powers_derives
+#print axioms InfinitaryCombinatorics.DoddJensen.powers_native_iff
 #print axioms InfinitaryCombinatorics.DoddJensen.stars_from_derivation
 #print axioms InfinitaryCombinatorics.DoddJensen.tsaban_from_derivations
 #print axioms InfinitaryCombinatorics.DoddJensen.covering_derives
