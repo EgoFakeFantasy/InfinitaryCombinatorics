@@ -110,6 +110,46 @@ example (h : ShelahStrong.{u}) :
 #print axioms InfinitaryCombinatorics.DoddJensen.bd_separation_derives
 #print axioms InfinitaryCombinatorics.DoddJensen.innerMeasurable_of_pcf_counterexample
 
+example : Derives ZFC (implication Products.pseudopowers Spectrum.spectra) :=
+  Spectrum.pp_spectra_derives
+
+example : Derives ZFC (implication Spectrum.spectra Products.pseudopowers) :=
+  Spectrum.spectra_pp_derives
+
+example : Derives ZFC (implication Products.pseudopowers Spectrum.generators) :=
+  Spectrum.pp_generators_derives
+
+example : Derives ZFC (implication Spectrum.generators Products.pseudopowers) :=
+  Spectrum.generators_pp_derives
+
+example : Derives ZFC (implication Products.pseudopowers Spectrum.systems) :=
+  Spectrum.pp_systems_derives
+
+example : Derives ZFC (implication Spectrum.systems Products.pseudopowers) :=
+  Spectrum.systems_pp_derives
+
+/-- The equivalence also applies in an arbitrary ZFC model. -/
+example (M : Structure.{u}) (C : M.Models ZFC) :
+    M.SatisfiesSentence Products.pseudopowers ↔ M.SatisfiesSentence Spectrum.systems :=
+  ⟨(implication_iff _ _).mp (FirstOrderSemantics.sound_l C Spectrum.pp_systems_derives),
+   (implication_iff _ _).mp (FirstOrderSemantics.sound_l C Spectrum.systems_pp_derives)⟩
+
+/-- Read the two implications through the opposite native interfaces. -/
+example : ShelahStrong.{u} ↔ V.{u}.SatisfiesSentence Spectrum.spectra := by
+  have C := YesMetaZFC.Model.SmallGraph.sg_project_zfc.{u}
+  constructor
+  · intro h
+    exact (implication_iff _ _).mp (FirstOrderSemantics.sound_l C Spectrum.pp_spectra_derives)
+      (Products.pp_native_iff.mpr h)
+  · intro h
+    exact Products.pp_native_iff.mp ((implication_iff _ _).mp
+      (FirstOrderSemantics.sound_l C Spectrum.spectra_pp_derives) h)
+
+#print axioms InfinitaryCombinatorics.DoddJensen.Spectrum.ultraLength
+#print axioms InfinitaryCombinatorics.DoddJensen.Spectrum.scaleFromPP
+#print axioms InfinitaryCombinatorics.DoddJensen.Spectrum.pp_systems_derives
+#print axioms InfinitaryCombinatorics.DoddJensen.Spectrum.systems_pp_derives
+
 example : Derives ZFC (implication Products.tails Spectrum.spectra) :=
   Spectrum.tails_spectra_derives
 

@@ -17,6 +17,15 @@ variable {M : Structure.{u}}
 open FilterZF
 open Products
 
+/-- Only the large strict initial segment is relevant in the limit
+case. Either the tail law or the pseudopower calculation supplies this
+scale. The two constructions use different input filters. -/
+def LimitScales (I : kpair_convention_l.Interpretation M) : Prop :=
+  ∀ {w κ X a F μ θ U D}, M.IsOmega w → M.IsOrdinal κ → Labels I w κ X a →
+    Progressive I X a → Space I κ X a F → Maximal_d X U → M.mem D U →
+    Below I X a μ D → Accumulates I a μ → Sees I μ a U →
+    M.IsHartogsNumber I θ μ → ViaScale I U F θ
+
 variable (C : M.Models ZFC)
 local_alias "Z" => ZFC.models_zf_l C
 local_alias "K" => ZF.modelsKP Z
@@ -82,7 +91,11 @@ theoremₛ successorInfo (hw : M.IsOmega w) (sing : M.IsSingularCardinal I μ)
   exact ⟨⟨reg.1, ZF.exists_inclusionInjection Z I
     (next.1.transitive w (next.1.transitive μ mt w wm))⟩, reg⟩
 
-theoremₛ classify (law : TailLaw I) (hw : M.IsOmega w) (ord : M.IsOrdinal κ)
+theoremₛ limitsOfTails (law : TailLaw I) : LimitScales I := by
+  intro w κ X a F μ θ U D hw ord lab prog space ultra du cut acc sees next
+  exact limitScale C law hw ord lab prog space ultra.1 du cut acc sees next
+
+theoremₛ classifyWith (law : LimitScales I) (hw : M.IsOmega w) (ord : M.IsOrdinal κ)
     (lab : Labels I w κ X a) (prog : Progressive I X a) (space : Space I κ X a F)
     (ultra : Maximal_d X U) :
     ∃ τ, M.IsInfiniteCardinal I w τ ∧ M.IsCofinality I τ τ ∧ ViaScale I U F τ ∧
@@ -100,7 +113,15 @@ theoremₛ classify (law : TailLaw I) (hw : M.IsOmega w) (ord : M.IsOrdinal κ)
   have sing := (singular C lab prog acc low labels co).1
   obtain_dep ⟨t, next⟩ := ZF.exists_hartogsNumber Z I r
   have info := successorInfo C hw sing next
-  exact ⟨t, info.1, info.2, limitScale C law hw ord lab prog space ultra.1 bu low acc sees next,
+  exact ⟨t, info.1, info.2, law hw ord lab prog space ultra bu low acc sees next,
     Or.inr ⟨r, acc, next⟩, fun _ _ reg atMost => atLimit C lab ultra bu low sees sing next reg atMost⟩
+
+theoremₛ classify (law : TailLaw I) (hw : M.IsOmega w) (ord : M.IsOrdinal κ)
+    (lab : Labels I w κ X a) (prog : Progressive I X a) (space : Space I κ X a F)
+    (ultra : Maximal_d X U) :
+    ∃ τ, M.IsInfiniteCardinal I w τ ∧ M.IsCofinality I τ τ ∧ ViaScale I U F τ ∧
+      Expected I a τ ∧ ∀ σ B, M.IsCofinality I σ σ → AtMost I X a σ B →
+        (M.mem B U ↔ M.MemberSubset τ σ) :=
+  classifyWith C (limitsOfTails C law) hw ord lab prog space ultra
 
 end InfinitaryCombinatorics.DoddJensen.Spectrum

@@ -69,6 +69,27 @@ theoremₛ nextExists (hw : M.IsOmega w) (inf : M.IsInfiniteCardinal I w μ)
   have eq := fn.1.2 i p f ip (same.symm ▸ jf)
   exact high f ((inB f).mpr (Or.inr eq.symm))
 
+/-- The scale constructions for label tails and for an ultrafilter
+both choose a section after inspecting the entire previous sequence.
+All values are in the given product F, even at a nonstandard stage. -/
+theoremₛ chooseSections {n : Nat} (hw : M.IsOmega w) (ord : M.IsOrdinal θ)
+    (φ : BinarySchema n) (ρ : Env M n)
+    (typed : ∀ R g, φ.denote ρ R g → M.mem g F)
+    (choose : ∀ i R, M.mem i θ → M.IsSetFunctionFromTo I R i F → ∃ g, φ.denote ρ R g) :
+    ∃ S, M.IsSetFunctionFromTo I S θ F ∧ ∀ j g, M.PairMember I j g S →
+      ∃ R, M.IsRestrictionOf I R S j ∧ φ.denote ρ R g := by
+  have typedSeq i R (rs : M.IsRecursiveSequence I (φ.denote ρ) R i) :
+      M.IsSetFunctionFromTo I R i F := by
+    refine ⟨rs.1.2.1, rs.1.2.2, ?_⟩
+    intro j ji
+    obtain_dep ⟨f, jf⟩ := (rs.1.2.2 j).mp ji
+    obtain_dep ⟨r, _, h⟩ := rs.2 j ji f jf
+    exact ⟨f, typed r f h, jf⟩
+  obtain_dep ⟨S, seq⟩ := ZFC.transfinite_dependent_choice_l I C hw ord φ ρ
+    (fun i R it rs => choose i R it (typedSeq i R rs))
+  have fn := typedSeq θ S seq
+  exact ⟨S, fn, fun j g jg => seq.2 j (fn.input_mem_of_pairMember jg) g jg⟩
+
 theoremₛ scaleOfCofinal (hw : M.IsOmega w) (inf : M.IsInfiniteCardinal I w μ)
     (next : M.IsHartogsNumber I θ μ) (lab : Labels I w μ X a) (space : Space I μ X a F)
     (directed : Directed I μ a F) (co : Cofinal I μ a F H)
@@ -78,25 +99,14 @@ theoremₛ scaleOfCofinal (hw : M.IsOmega w) (inf : M.IsInfiniteCardinal I w μ)
     (.bound 4) (.bound 5) (.bound 1) .newest⟩
   let ρ : Env M 4 := ⟨Fin.cases μ (Fin.cases a (Fin.cases F (fun _ => E))), fun _ => μ⟩
   have read r g : φ.denote ρ r g ↔ Next I μ a F E r g := readₛ next_sat_l I ..
-  obtain_dep ⟨S, seq⟩ := ZFC.transfinite_dependent_choice_l I C hw next.1 φ ρ (by
-    intro i R it rs
-    have history : M.IsSetFunctionFromTo I R i F := by
-      refine ⟨rs.1.2.1, rs.1.2.2, ?_⟩
-      intro j ji
-      obtain_dep ⟨f, jf⟩ := (rs.1.2.2 j).mp ji
-      obtain_dep ⟨r, _, h⟩ := rs.2 j ji f jf
-      exact ⟨f, ((read r f).mp h).1, jf⟩
-    obtain_dep ⟨g, step⟩ := nextExists C hw inf next directed en it history
-    exact ⟨g, (read R g).mpr step⟩)
-  have fn : M.IsSetFunctionFromTo I S θ F := by
-    refine ⟨seq.1.2.1, seq.1.2.2, ?_⟩
-    intro j jt
-    obtain_dep ⟨g, jg⟩ := (seq.1.2.2 j).mp jt
-    obtain_dep ⟨r, _, h⟩ := seq.2 j jt g jg
-    exact ⟨g, ((read r g).mp h).1, jg⟩
+  obtain_dep ⟨S, fn, pick⟩ := chooseSections C hw next.1 φ ρ (F := F)
+    (fun r g h => ((read r g).mp h).1) (by
+      intro i R it history
+      obtain_dep ⟨g, step⟩ := nextExists C hw inf next directed en it history
+      exact ⟨g, (read R g).mpr step⟩)
   have step j g (jg : M.PairMember I j g S) :
       ∃ R, M.IsRestrictionOf I R S j ∧ Next I μ a F E R g := by
-    obtain_dep ⟨R, rr, hg⟩ := seq.2 j (fn.input_mem_of_pairMember jg) g jg
+    obtain_dep ⟨R, rr, hg⟩ := pick j g jg
     exact ⟨R, rr, (read R g).mp hg⟩
   refine ⟨S, fn, ?_, ?_⟩
   · intro i j f g ij fi jg

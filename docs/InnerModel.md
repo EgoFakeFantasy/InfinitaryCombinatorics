@@ -12,6 +12,11 @@ open InfinitaryCombinatorics.DoddJensen
 #check Products.pp_derives
 #check Products.pp_native_iff
 #check Spectrum.spectra_derives
+#check Spectrum.ultraLength
+#check Spectrum.pp_spectra_derives
+#check Spectrum.spectra_pp_derives
+#check Spectrum.pp_systems_derives
+#check Spectrum.systems_pp_derives
 #check Spectrum.pcf_failure_derives
 #check Spectrum.systems_native_iff
 #check Spectrum.covPP_from_derivation
@@ -63,6 +68,16 @@ open InfinitaryCombinatorics.DoddJensen
 4. [σ 完备谱](../InfinitaryCombinatorics/InnerModel/Spectrum/ReadComplete.lean)保留因子，额外值 μ⁺ 要求 σ ≤ cf μ。证明在每个超滤扩张中使用同一条尺度，再把初段判据反映回原滤子，最后才用其完备性。
 5. [严格 Γ 表示](../InfinitaryCombinatorics/InnerModel/Spectrum/ReadGamma.lean)在原乘积上验证可表示长度是全谱的最大元。对 1 < σ ≤ cf μ < θ ≤ μ，[覆盖数与伪幂](../InfinitaryCombinatorics/InnerModel/Spectrum/NativeCovPP.lean)在同一闭句中给出最小值、上确界和达到上确界的表示。
 
+### ZFC 内部的互推
+
+[六个方向](../InfinitaryCombinatorics/InnerModel/Spectrum/Equivalences.lean)把 `Products.pseudopowers` 分别与 `spectra`、`generators`、`systems` 相互推出。这里无需内模型假设。对每个奇异 μ、每个基数 ρ < μ 及任意 τ，伪幂句子断言
+
+`Rep(μ, ρ, τ) ↔ cf μ ≤ ρ ∧ τ = μ⁺`。
+
+* [真共尾性存在](../InfinitaryCombinatorics/InnerModel/Spectrum/UltraLength.lean)只用 ZFC。正则因子沿超滤子从下方趋于 μ 时，对角上界排除了长度至多 μ 的共尾表。对最短共尾表作递归得到严格递增的共尾链。最短性还给出长度的正则性。
+* [从伪幂出发](../InfinitaryCombinatorics/InnerModel/Spectrum/Compressed.lean)，先限制到超滤子中的初段，再将超滤子推到互异的因子上。伪幂句子确定刚得到的链长。由渐进性，每个纤维小于对应的正则因子，因而[拉回](../InfinitaryCombinatorics/InnerModel/Spectrum/PullScale.lean)仍然共尾。
+* [反向](../InfinitaryCombinatorics/InnerModel/Spectrum/FromSpectrum.lean)从精确谱或初段生成元得到 μ⁺ 上界。再构造宽度至多 cf μ 的乘积及其尾超滤子，得到每个允许宽度上的表示。单独的谱基数等式不参与反推。
+
 ### Ψ 空间
 
 [对象测试](../InfinitaryCombinatorics/InnerModel/StarTests.lean)把有限选取编码成一张可数列表和逐次宽度。[对角化](../InfinitaryCombinatorics/InnerModel/StarLarge.lean)为每个列表、函数和有限截断分配一块独立的候选指标，从中选出列表外的指标。[读回](../InfinitaryCombinatorics/InnerModel/ReadOrdinary.lean)把孤立点替换为包含它的行，再由原生行判据返回任意开覆盖。
@@ -107,6 +122,14 @@ For a family a of regular cardinals indexed by X with |X| < a(i), find the [leas
 [Systems](../InfinitaryCombinatorics/InnerModel/Spectrum/Systems.lean) collects a single graph of the initial generators {i | a(i) ≤ τ} for a given family of regular thresholds. [Readback](../InfinitaryCombinatorics/InnerModel/Spectrum/Native.lean) gives generation, closure and nesting in the original `SpectralSystem` API.
 
 For the [σ-complete spectrum](../InfinitaryCombinatorics/InnerModel/Spectrum/ReadComplete.lean) the additional values require σ ≤ cf μ. The scale persists in every ultrafilter extension. The [cut tests](../InfinitaryCombinatorics/InnerModel/Spectrum/CompleteCuts.lean) reflect back to the given filter, where its completeness applies. The [Γ representation](../InfinitaryCombinatorics/InnerModel/Spectrum/GammaFactors.lean) uses distinct factors and an actual maximum of the same spectrum. For 1 < σ ≤ cf μ < θ ≤ μ, [one sentence](../InfinitaryCombinatorics/InnerModel/Spectrum/CovPP.lean) gives both the strict covering minimum and the attained pseudopower μ⁺.
+
+### Equivalences over ZFC
+
+[The implications](../InfinitaryCombinatorics/InnerModel/Spectrum/Equivalences.lean) identify `Products.pseudopowers` with each of `spectra`, `generators` and `systems` in arbitrary ZFC models, without an inner-model assumption. The pseudopower sentence states `Rep(μ, ρ, τ) ↔ cf μ ≤ ρ ∧ τ = μ⁺` for every singular μ, cardinal ρ < μ and every τ.
+
+* [Existence of true cofinality](../InfinitaryCombinatorics/InnerModel/Spectrum/UltraLength.lean) uses ZFC alone. For regular factors converging from below to μ along an ultrafilter, diagonal bounds rule out cofinal lists of length at most μ. Recursion on a shortest list gives a strictly increasing cofinal chain. Minimality also gives regularity of its length.
+* [From pseudopowers](../InfinitaryCombinatorics/InnerModel/Spectrum/Compressed.lean), restrict to a cut in the ultrafilter and push it onto the distinct factors. The sentence determines the length of the chain just constructed. Progressivity bounds the size of each fibre strictly below its regular factor, so the [pullback](../InfinitaryCombinatorics/InnerModel/Spectrum/PullScale.lean) remains cofinal.
+* [Conversely](../InfinitaryCombinatorics/InnerModel/Spectrum/FromSpectrum.lean), the exact spectrum or the initial generators give the upper bound μ⁺. A product of width at most cf μ and an ultrafilter extending its tails supply a representation at every admissible width. No reverse implication uses the cardinality of the spectrum alone.
 
 ### Finite tables and the gap to the continuum
 

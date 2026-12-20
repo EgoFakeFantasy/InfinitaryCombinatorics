@@ -39,7 +39,7 @@ theoremₛ onCoordinate (hw : M.IsOmega w) (ord : M.IsOrdinal κ)
   exact ⟨info.1, info.2, U, ultra, large B sub ib,
     coordinateScale C hw ord lab prog space fibre ultra.2.1 du⟩
 
-theoremₛ onLimit (law : TailLaw I) (hw : M.IsOmega w) (ord : M.IsOrdinal κ)
+theoremₛ onLimitWith (law : LimitScales I) (hw : M.IsOmega w) (ord : M.IsOrdinal κ)
     (lab : Labels I w κ X a) (prog : Progressive I X a) (space : Space I κ X a F)
     (acc : Accumulates I a μ) (next : M.IsHartogsNumber I τ μ) : On I w X F X τ := by
   obtain_dep ⟨D, cut⟩ := belowExists C X a μ
@@ -57,18 +57,28 @@ theoremₛ onLimit (law : TailLaw I) (hw : M.IsOmega w) (ord : M.IsOrdinal κ)
     obtain_dep ⟨Y, yv, h⟩ := high ξ xm
     exact ⟨Y, ext Y yv, h⟩
   exact ⟨info.1, info.2, U, ultra, ultra.1.2.1,
-    limitScale C law hw ord lab prog space ultra.1 (ext D dv) cut acc sees next⟩
+    law hw ord lab prog space ultra (ext D dv) cut acc sees next⟩
 
-theoremₛ spectrum (law : TailLaw I) (hw : M.IsOmega w) (ord : M.IsOrdinal κ)
+theoremₛ spectrumWith (law : LimitScales I) (hw : M.IsOmega w) (ord : M.IsOrdinal κ)
     (lab : Labels I w κ X a) (prog : Progressive I X a) (space : Space I κ X a F) :
     On I w X F X τ ↔ Expected I a τ := by
   constructor
   · rintro ⟨_, rt, U, ultra, _, sc⟩
-    obtain_dep ⟨ν, _, reg, h, value, _⟩ := classify C law hw ord lab prog space ultra
+    obtain_dep ⟨ν, _, reg, h, value, _⟩ := classifyWith C law hw ord lab prog space ultra
     rw [Products.unique C ord space ultra.1 ultra.2.1 rt reg sc h]
     exact value
   rintro (⟨i, it⟩ | ⟨μ, acc, next⟩)
   · exact onCoordinate C hw ord lab prog space (fun _ h => h) (lab.1.input_mem_of_pairMember it) it
-  exact onLimit C law hw ord lab prog space acc next
+  exact onLimitWith C law hw ord lab prog space acc next
+
+theoremₛ onLimit (law : TailLaw I) (hw : M.IsOmega w) (ord : M.IsOrdinal κ)
+    (lab : Labels I w κ X a) (prog : Progressive I X a) (space : Space I κ X a F)
+    (acc : Accumulates I a μ) (next : M.IsHartogsNumber I τ μ) : On I w X F X τ :=
+  onLimitWith C (limitsOfTails C law) hw ord lab prog space acc next
+
+theoremₛ spectrum (law : TailLaw I) (hw : M.IsOmega w) (ord : M.IsOrdinal κ)
+    (lab : Labels I w κ X a) (prog : Progressive I X a) (space : Space I κ X a F) :
+    On I w X F X τ ↔ Expected I a τ :=
+  spectrumWith C (limitsOfTails C law) hw ord lab prog space
 
 end InfinitaryCombinatorics.DoddJensen.Spectrum
