@@ -1,4 +1,7 @@
 import InfinitaryCombinatorics.InnerModel.PcfConsequences
+import InfinitaryCombinatorics.InnerModel.NativePowers
+import InfinitaryCombinatorics.InnerModel.Products.Native
+import InfinitaryCombinatorics.InnerModel.Products.ReadPseudopower
 import InfinitaryCombinatorics.InnerModel.NativeStars
 import InfinitaryCombinatorics.InnerModel.PsiSpaces
 

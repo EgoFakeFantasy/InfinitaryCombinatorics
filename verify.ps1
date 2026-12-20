@@ -60,7 +60,7 @@ try {
   }
   # Hash the navigation and release tooling after the Lean-only construct scan.
   $icFiles += @('README.md','README.en.md','docs/ARCHITECTURE.md','docs/MAD.md',
-    'docs/PCF.md','docs/PROVENANCE.md','docs/Trees.md','Papers/README.md',
+    'docs/PCF.md','docs/InnerModel.md','docs/PROVENANCE.md','docs/Trees.md','Papers/README.md',
     'Papers/Research/Sh805/README.md','Formalizations/README.md',
     'verify.ps1','package.ps1','.github/workflows/lean.yml')
   $icFiles += $icLockFiles
