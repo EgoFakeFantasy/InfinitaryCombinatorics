@@ -58,6 +58,8 @@ Lean 4 与 mathlib 上的无穷组合与组合集合论基础库。可以直接�
 
 例如，Miller 和 Laver 都有 non(𝒩) = ℵ₁，只有前者在这两行中满足 𝔟 = non(ℳ) = ℵ₁。Miller 还满足 𝔟 = 𝔰 = 𝔯 = ℵ₁ < 𝔤 = 𝔠。更多关于 𝔞、𝔥、𝔲、𝔦、𝔰ω 和定位数的取值见[迭代证明导航](Forcing/CountableSupport/README.md)。
 
+在满足 CH 的地模中，选定一个 tight MAD 和它的检查名。[同一名字的两套迭代](Forcing/CountableSupport/MadCommonGround.lean)证明 Miller 迭代保持其 tight 性和最小大小，Mathias 迭代使它失去极大性。两套迭代都取地模中的 ω₂ 步。
+
 ### 如何复用力迫证明
 
 - [力迫和保持](docs/InvariantForcing.md)从关系系统和名称出发，涵盖支撑控制、goodness、测度代数及乘积。[Cohen 矩阵](Forcing/CountableSupport/MatrixOutcome.lean)对任意无限指标基数 κ 给出扩张中 𝔠 等于地模型的 κ^ℵ₀，允许 κ 奇异。
@@ -68,7 +70,7 @@ Lean 4 与 mathlib 上的无穷组合与组合集合论基础库。可以直接�
 
 | 学科 | Lean 入口和证明导航 |
 |---|---|
-| PCF | [原生核心](InfinitaryCombinatorics/PCF/Core.lean) · [谱、生成元、尺度与伪幂](docs/PCF.md) · [Sh:805 论文研究](Papers/Research/Sh805/README.md)（按需导入） |
+| PCF | [英文入门](docs/PCF.en.md) · [原生核心](InfinitaryCombinatorics/PCF/Core.lean) · [谱、生成元、尺度与伪幂](docs/PCF.md) · [Sh:805 论文研究](Papers/Research/Sh805/README.md)（按需导入） |
 | MAD | [专题入口](InfinitaryCombinatorics/MAD.lean) · [构造与保持](docs/MAD.md) · [有限相交性](InfinitaryCombinatorics/MAD/FinIntersection.lean) |
 | 基数不变量 | [专题入口](InfinitaryCombinatorics/Invariants.lean) · [比较与 𝔭 = 𝔱](docs/Invariants.md) · [原生 Cichoń 图](InfinitaryCombinatorics/Invariants/Cichon.lean) · [对象语言最大分离](Forcing/CountableSupport/CichonMaximum.lean) |
 | 滤子与理想 | [专题入口](InfinitaryCombinatorics/Filters.lean) · [超滤子、归约、和积及次测度](docs/Filters.md) |
@@ -82,13 +84,13 @@ Lean 4 与 mathlib 上的无穷组合与组合集合论基础库。可以直接�
 
 [Formalizations/](Formalizations/README.md) 专门收录基于本仓库基础工具完成的无穷组合相关问题形式化，按问题分别提供证明入口、来源和验收说明。
 
-`lake build` 同时构建基础库与已收录项目。基础库使用者仍可只导入 `InfinitaryCombinatorics`；应用层的展开陈述由 `CheckFormalizations.lean` 检查，并纳入统一公理审计。
+`lake build` 同时构建基础库与已收录项目。使用时可只导入 `InfinitaryCombinatorics` 或其中的单个模块。根 Lake 包依赖 YesMetaZFC，`lake build InfinitaryCombinatorics` 也构建布尔值桥、构造宇宙桥和内模型桥。应用层的展开陈述由 `CheckFormalizations.lean` 检查，并纳入统一公理审计。
 
 ## 使用
 
 Lean `4.36.0`，mathlib `v4.36.0`；精确依赖见 `lean-toolchain` 与 `lake-manifest.json`。
 
-公开仓库：[EgoFakeFantasy/InfinitaryCombinatorics](https://github.com/EgoFakeFantasy/InfinitaryCombinatorics)。克隆后安装 `lean-toolchain` 指定的工具链，再运行 `lake exe cache get` 与 `lake build`。
+公开仓库：[EgoFakeFantasy/InfinitaryCombinatorics](https://github.com/EgoFakeFantasy/InfinitaryCombinatorics)。克隆后安装 `lean-toolchain` 指定的工具链，保留仓库的依赖锁，运行 `lake exe cache get` 下载 mathlib 构建缓存，再运行 `lake build` 编译本库。
 
 ```lean
 import InfinitaryCombinatorics
@@ -116,13 +118,14 @@ lake env lean CheckCompatibility.lean
 lake env lean Examples.lean
 lake env lean CheckBoolean.lean
 lake env lean CheckConstructible.lean
+lake env lean CheckInnerModel.lean
 lake env lean CheckFormalizations.lean
 lake env lean Audit.lean
 ```
 
 打包前运行 `./verify.ps1` 和 `./Jensen/verify.ps1`，或使用同一提交的 CI 验收报告。然后运行 `./package.ps1`；脚本要求源码哈希未变，拒绝未审计的新模块，并逐文件核对压缩包。
 
-`./verify.ps1` 需要 PowerShell 7 和 Python 3.9+，会编译使用示例、检查主定理陈述和公理、核对模块覆盖和文档链接，并独立重演 R0 快照。`verification/` 保存带源文件哈希的报告。新环境保留仓库的依赖锁，先运行 `lake exe cache get`。
+Linux 和 macOS 可运行 `./verify.sh`，Windows 可运行 `./verify.ps1`。两者都需要 PowerShell 7 和 Python 3.9+，执行同一套示例、陈述、公理、模块覆盖和文档链接检查，并独立重演 R0 快照。Git 中的 4.30 清单是历史快照。详见[如何核对当前提交的验收证据](verification/README.md)。
 
 ## 统一验收
 

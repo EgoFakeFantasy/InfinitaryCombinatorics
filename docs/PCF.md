@@ -1,5 +1,7 @@
 # 固定指标集的 PCF
 
+[English quick start](PCF.en.md)
+
 原生入口：[PCF.Core](../InfinitaryCombinatorics/PCF/Core.lean)。[Sh:805 中间引理](../Papers/Research/Sh805/README.md)是独立论文研究入口。旧 `import InfinitaryCombinatorics.PCF` 仍可显式导入两层，但不是主库依赖。
 
 上游仓库 [EgoFakeFantasy/PCFAlephOmega4](https://github.com/EgoFakeFantasy/PCFAlephOmega4/tree/1425aaf31aa9168ccbde6a41bcf5a7d2302f4b1b) 是这组基础模块的来源，原许可见 [Apache 2.0](PCF-LICENSE)。
