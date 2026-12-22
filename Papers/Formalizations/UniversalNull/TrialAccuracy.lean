@@ -9,7 +9,6 @@ be empty when the event is small at the chosen mesh. -/
 namespace YesMetaZFC.SetTheory.Definitional.Project.Formula
 derive_free_closed isDisjoint
 derive_free_closed isUnionOfTwo
-derive_free_closed isCardinalAddition
 end YesMetaZFC.SetTheory.Definitional.Project.Formula
 
 noncomputable section
