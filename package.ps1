@@ -28,6 +28,12 @@ $icPaths += @('docs/ARCHITECTURE.md','docs/Trees.md','docs/BooleanBridge.md','do
   'Papers/Research/Sh805/README.md','Forcing/CountableSupport/README.md','Principles/Suslin/README.md',
   'Forcing/CountableSupport/verify.sh','Principles/Suslin/verify.sh','.github/workflows/lean.yml')
 $icPaths += @('Papers/README.md',
+  'Papers/Formalizations/UniversalNull/README.md',
+  'Papers/Formalizations/UniversalNull/GOAL_AND_GAPS.md',
+  'Papers/Formalizations/UniversalNull/Manuscript/separation-en.tex',
+  'Papers/Formalizations/UniversalNull/Manuscript/separation-zh.tex',
+  'Papers/Formalizations/UniversalNull/Manuscript/separation-en.pdf',
+  'Papers/Formalizations/UniversalNull/Manuscript/separation-zh.pdf',
   'Papers/Formalizations/FIMAD/Manuscript/README.md',
   'Papers/Formalizations/FIMAD/Manuscript/main.tex',
   'Papers/Formalizations/FIMAD/Manuscript/FI_MAD_independence.pdf')

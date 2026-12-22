@@ -27,7 +27,8 @@ jobs:
   verify:
     needs: scope
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    # Full verification also builds the relative forest and its supporting modules.
+    timeout-minutes: ${{ needs.scope.outputs.root == 'all' && 120 || 45 }}
     env:
       LEAN_NUM_THREADS: 2
     steps:

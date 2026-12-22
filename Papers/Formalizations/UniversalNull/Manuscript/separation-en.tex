@@ -1,0 +1,2089 @@
+% Compile with pdfLaTeX. All references are included below.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=27mm,top=25mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amsthm,amssymb,booktabs,array}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={Separating the additivities of the null and universally null ideals},
+ pdfauthor={Haoxuan Ye},pdfsubject={Set theory and forcing},
+ pdfkeywords={universal nullity, cardinal invariants, forcing, Boolean algebras}}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\allowdisplaybreaks[1]
+\clubpenalty=8000
+\widowpenalty=8000
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newtheorem*{mainthm}{Main theorem}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\key}[1]{\par\smallskip\noindent\textit{#1.}\quad}
+\newcommand{\Null}{\mathcal{N}}
+\newcommand{\UN}{\mathcal{UN}}
+\newcommand{\frc}{\mathfrak{c}}
+\newcommand{\frd}{\mathfrak{d}}
+\newcommand{\two}{\mathbf{2}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\D}{\mathbb{D}}
+\newcommand{\B}{\mathbb{B}}
+\newcommand{\al}{\alpha}
+\newcommand{\la}{\lambda}
+\newcommand{\ka}{\kappa}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\io}{\lessdot}
+\newcommand{\fa}{\mathrel{\lessdot_{\!\mathrm{fa}}}}
+\newcommand{\Om}{\Omega}
+\newcommand{\GG}{\Gamma}
+\newcommand{\val}[1]{\left\Vert #1\right\Vert}
+\newcommand{\samp}[2]{#1\langle #2\rangle}
+\newcommand{\starred}[1]{\samp{#1}{*}}
+\newcommand{\dirlim}{\mathop{\mathrm{limdir}}}
+\newcommand{\prob}{\operatorname{Pr}}
+\DeclareMathOperator{\add}{add}
+\DeclareMathOperator{\non}{non}
+\DeclareMathOperator{\cov}{cov}
+\DeclareMathOperator{\cof}{cof}
+\DeclareMathOperator{\id}{id}
+\numberwithin{equation}{section}
+
+\title{Separating the additivities of the null\\and universally null ideals}
+\author{Haoxuan Ye}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We construct a forcing extension in which the additivity of the null ideal
+is $\aleph_1$, the additivity of the universally null ideal is $\aleph_2$,
+and the continuum is $\aleph_3$. This gives a positive consistency answer
+to Question~6.3 of Goto. The construction separates two properties of
+subsets of Cantor space. A union of $\aleph_1$ Haar null sets can have full
+outer measure, yet every subset of size at most $\aleph_2$ of any such
+union is Haar null. At the same time, every set of size $\aleph_3$ contains
+a subset of size $\aleph_2$ of full outer measure for some atomless
+Borel probability. We obtain the second property by fixing a continuous
+map before testing the names for positive compact sets. A sampling lemma
+for complete Boolean algebras lets us insert a new random input below a
+previously chosen cut while retaining strictly positive
+finitely additive probabilities on both quotients.
+\end{abstract}
+
+\noindent\textit{2020 Mathematics Subject Classification.}
+Primary 03E35, 03E17. Secondary 03E40, 28A05.\\
+\textit{Keywords.} Universally null sets, cardinal invariants, forcing, random reals.
+
+\section{Introduction}\label{sec:intro}
+Write $C=2^\omega$ and let $m$ be Haar probability on $C$. For any Borel
+probability $\mu$ let $\mu^*$ denote its outer measure. Let $\Null$ be the
+ideal of sets of $m$-outer measure zero. The universally null ideal is
+\[
+ \UN=\{X\subseteq C:\mu^*(X)=0\text{ for every atomless Borel probability }\mu\}.
+\]
+For an ideal $\mathcal I$, $\add(\mathcal I)$ is the least size of a family in
+$\mathcal I$ with union outside it. We use $\non$, $\cov$ and $\cof$ for
+uniformity, covering number and cofinality under inclusion. Write $\frd$ for
+the dominating number on $\omega^\omega$ under eventual domination.
+
+\begin{mainthm}
+If ZFC is consistent, then ZFC is consistent with
+\[
+  \add(\Null)=\aleph_1
+  <\add(\UN)=\non(\Null)=\aleph_2
+  <\cov(\UN)=\cof(\Null)=\frd=\frc=\aleph_3 .
+\]
+\end{mainthm}
+
+Every universally null set is Haar null. This inclusion alone does
+not compare the two additivities, since a union witnessing failure of
+additivity for the smaller ideal may still belong to the larger one.
+The lower bound $\add(\Null)\le\add(\UN)$ follows by transporting
+each atomless probability to Haar measure on conull sets. Goto asks
+whether this bound can be strict \cite[Question~6.3]{Goto}.
+
+One might try to arrange that the universally null sets are exactly the
+sets of size at most $\aleph_1$. As Goto observes
+\cite[Proposition~6.4]{Goto}, this is impossible. Grzegorek
+\cite{Grz} proved that there is always a universally null set of
+size $\non(\Null)$. In our extension this size is $\aleph_2$. We allow
+sets of this size in $\UN$ and instead control how they can be covered
+by Haar null sets.
+
+\subsection{Two properties of the extension}
+Throughout let $\la=\aleph_1$, $\ka=\aleph_2$, $\chi=\aleph_3$.
+Here are the two properties we force together.
+\begin{align}
+ & |Z|\le\ka,\quad Z\subseteq\bigcup_{\xi<\la}H_\xi,\quad H_\xi\in\Null
+      \quad\Longrightarrow\quad Z\in\Null , \tag{S}\label{small}\\
+ & X\subseteq C,\quad |X|=\chi
+   \quad\Longrightarrow\quad
+   \exists Y\subseteq X\ \exists\mu\quad |Y|=\ka,\quad \mu^*(Y)=1 .
+   \tag{L}\label{large}
+\end{align}
+In \eqref{large} the probability is atomless and can be taken to be $f_*m$ for
+a continuous $f:C\to C$.
+
+\begin{lemma}\label{reduction}
+Assume $\non(\Null)=\ka$, $\frc=\chi$, \eqref{small} and \eqref{large}.
+Then $\add(\UN)=\ka$ and $\cov(\UN)=\chi$.
+\end{lemma}
+\begin{proof}
+Let $Z=\bigcup_{\xi<\la}Z_\xi$ with $Z_\xi\in\UN$. Each piece has size at
+most $\ka$ by \eqref{large}, so $|Z|\le\ka$. Fix an arbitrary atomless Borel
+probability $\mu$ in this model. We describe the change of measure explicitly
+because the sets $Z_\xi$ need not be Borel.
+
+For $\sigma\in\{\mu,m\}$ partition $[0,1)$ recursively into half-open
+intervals $I_s^\sigma$ indexed at level $n$ by $s\in 2^n$. Split each
+interval into its two children in lexicographic order, with lengths
+$\sigma([s^\frown 0])$ and $\sigma([s^\frown 1])$, allowing empty intervals.
+The map $b_\sigma$ sending $t$ to its branch is Borel and sends Lebesgue
+measure to $\sigma$, as is seen on cylinders. It is injective since along
+each branch $x$ the lengths decrease to $\sigma(\{x\})=0$. More explicitly,
+let $a_\sigma(x)$ be the limit of the left endpoints along $x$, assigning
+an empty interval its splitting point. This is a Borel function. The image
+of $b_\sigma$ is exactly the Borel set of $x$ for which
+$a_\sigma(x)\in I_{x\upharpoonright n}^\sigma$ for every $n$, and
+$a_\sigma$ is the inverse there. Thus $u=b_m\circ a_\mu$ on
+$D=\operatorname{ran}(b_\mu)$ is a measure-preserving Borel isomorphism between
+conull Borel sets.
+
+Take Borel $\mu$-null hulls $B_\xi$ of $Z_\xi$. The sets $u[B_\xi\cap D]$
+are Borel $m$-null sets whose union contains $u[Z\cap D]$. By \eqref{small}
+the latter has an $m$-null Borel hull. Its inverse image together with
+$C\setminus D$ witnesses $\mu^*(Z)=0$. This gives the lower bound for additivity.
+An $m$-outer positive set of size $\ka$ is a union of $\ka$ singletons,
+giving the opposite bound. The covering number follows by counting sizes.
+\end{proof}
+
+\subsection{Outline of the proof}
+The use of symmetries to control the information available to a random
+real has a precedent in the partial-memory iterations of Mildenberger
+and Shelah \cite{MS}. Here the order of the coordinates is part of a
+diagram that can itself be extended. The key issue is how to insert a
+coordinate while retaining the complete embeddings already specified.
+
+A preparation $\D$ adds a directed system of small complete Boolean algebras.
+The completion $P$ of their union is ccc. Any family of $\la$ names for
+reals can be read in one small algebra. For $\ka$ names we can still bound the ordinal tags for
+their Boolean values below $\chi$. A high cut in the system then puts a single
+null set around all the tagged points lying in the indicated union in \eqref{small}.
+The promise at the cut must survive growth of the algebra below it.
+
+For \eqref{large}, thin $\chi$ names to isomorphic diagrams with separated
+petals. Reserve $\ka$ of them. At their supremum install a random sampling
+procedure that determines $f$. Later, given any name for a positive compact set
+for $f_*m$, a fresh petal can be inserted just below the sampling cut. The
+point of this petal becomes $f(b)$ for a full random $b$ added after the entire
+current small algebra. We can require $b$ to hit the inverse image of the compact
+set. The same $f$ works for all the tests.
+
+We first derive the forcing argument from a local lemma on sampling
+(Lemma~\ref{sampler}). Its proof occupies Sections~\ref{sec:forest}--\ref{sec:preserve}.
+It refers only to Boolean algebras, group actions and random inputs. All uses of
+the lemma in ordered diagrams and in the preparation are given before its proof.
+
+\section{Projections and states}\label{sec:algebra}
+
+We write $M\io H$ for a specified complete embedding of complete Boolean
+algebras, allowing equality. We often identify the source with its image. A
+stronger condition is smaller, $\two$ denotes the two-element algebra, and all
+forcing constructions are completed. Put $\pi_M h=\bigwedge\{u\in M:h\le u\}$.
+For $u\in M$,
+\[
+     u\wedge h>0\quad\Longleftrightarrow\quad u\wedge\pi_M h>0 .
+\]
+The projection preserves arbitrary joins. In an $M$-extension use the classes
+of ground model elements $h\in H$ as a dense presentation of $H/M$. The truth
+value of positivity of the class of $h$ is $\pi_Mh$. We use old partial orders
+in larger extensions by retaining their conditions and recomputing completions.
+
+The relative product is
+\[
+        H\times_M K=M*((H/M)\times(K/M)).
+\]
+Here and throughout, a forcing product uses the ordinary partial order
+product. Intersections $h\wedge k$ of the two coordinate images are called
+rectangles. They are dense and are positive just when
+$\pi_Mh\wedge\pi_Mk>0$. For density one can first take classes of old
+conditions and then decide both representatives below an $M$-condition.
+If $M\io L\io H$, in the $L$-extension we have
+\begin{equation}\label{factor}
+ (H\times_M K)/L\simeq (H/L)\times(K/M)^{\rm old}.
+\end{equation}
+The superscript refers to the $M$-extension. Indeed, there one factors
+$H/M$ through $L/M$ and moves the independent factor $K/M$ to the second
+step. Factoring through $L\times_M K$ instead leaves just the old $H/L$.
+
+\subsection{Extension of strictly positive states}
+
+A \emph{state} on a Boolean algebra is a finitely additive probability. It is
+strictly positive if it gives positive mass to every nonzero element. Write
+\[
+ M\fa H\quad\Longleftrightarrow\quad M\io H\ \text{ and }\
+ M\Vdash H/M\text{ carries a strictly positive state}.
+\]
+A state integrates bounded real names by uniform approximation by simple
+functions on finite Boolean partitions. This is a positive linear functional
+and respects inequalities forced by the unit. A state on an old algebra in an
+outer model integrates old bounded real names in the same way.
+
+A state extends to any larger Boolean algebra, by extending over finite
+partitions and applying compactness. Strict positivity passes from a dense
+subalgebra to any such extension on the completion. An algebra with a strictly
+positive state is ccc. Finite forcing products of such algebras carry strictly
+positive states by first using the product of the states on the algebra of
+finite unions of rectangles and then extending.
+
+The relation $\fa$ is transitive. Given $M\fa H\fa K$, work in the
+$M$-extension and integrate a name for a strictly positive state on $K/H$
+against a strictly positive state on $H/M$, element by element. For every
+positive element of $K/M$ some positive condition forces its conditional value
+above a positive rational. Thus the integral is strictly positive. If
+$M\fa K$ and $M\io H\io K$, restriction gives $M\fa H$. In general we will
+need separate arguments for $H\fa K$.
+
+\begin{definition}\label{square}
+A commuting square of complete embeddings
+\[
+ \begin{array}{ccc}
+ M&\longrightarrow&H\\[-2pt]
+ \downarrow&&\downarrow\\[-2pt]
+ M'&\longrightarrow&H'
+ \end{array}
+\]
+is \emph{correct} if the projection to $M'$ of each old $h\in H$ is the
+image of $\pi_Mh$. It \emph{preserves states} if it is correct and in the
+$M'$-extension every strictly positive state on $H/M$ from the $M$-extension
+extends to a strictly positive state on $H'/M'$. Agreement is required on the
+classes of all $h\in H$.
+\end{definition}
+
+Correctness preserves finite Boolean operations and positivity on the old
+classes. It does not require an old maximal antichain in the quotient to stay
+maximal. The extension requirement is checked on each old state name.
+Squares preserving states compose vertically, by choosing intermediate names
+using the forcing maximum principle.
+
+\subsection{Full random forcing}
+
+For a standard probability space $(S,m_S)$, write $\B(S)$ for its measure
+algebra. In $H*\B(S)$ the random algebra is always computed in the entire
+$H$-extension. Each event $v$ has a section $K_v$, an $H$-name for a
+measure algebra element that is allowed to be zero. Sections of bounded real
+names are interpreted as bounded random variables. Finite lists of full random
+points can be combined or reordered by Fubini's theorem.
+
+If $H\io H'$, we use the natural complete embedding
+$H*\B(S)\io H'*\B(S)$ with the same random point. In the smaller prefix
+extension a maximal antichain of random conditions is countable with conull
+union, and the measures of the old Borel codes are absolute in the larger
+extension. The spaces used below are Cantor space, countable disjoint unions
+of copies with positive weights, and their finite products.
+
+\begin{lemma}[Finite rectangles]\label{finite}
+Let $D_0\io L$, $D_0\io W$, $L'=L\times_{D_0}W$. Use the separate natural
+complete embeddings of $L*\B(S)$ and $W$ in $L'*\B(S)$. For $z\in L*\B(S)$
+and $v\in W$, in the latter algebra
+\begin{equation}\label{rect}
+              z\wedge v>0\quad\Longleftrightarrow\quad
+                   \pi_{D_0}z\wedge\pi_{D_0}v>0 .
+\end{equation}
+Thus finite Boolean combinations of rectangles have exactly the zero
+relations they have in $(L*\B(S))\times_{D_0}W$.
+\end{lemma}
+\begin{proof}
+Projection of $z$ to $L'$ is $\val{m_S(K_z)>0}_{L'}$. This is the image
+of $\pi_L z$ by absoluteness of the measure of its section. Apply the
+rectangle test in $L'$ and use transitivity of projections. A finite
+Boolean combination is a finite union of rectangles.
+\end{proof}
+
+In general there is no complete embedding of the entire product
+$(L*\B(S))\times_{D_0}W$ into $L'*\B(S)$ preserving the two coordinates.
+For example let $D_0=L=\two$, let $W$ add a Cohen function $c$ and
+let $S=C$. In the ordinary product the random point belongs to the null
+set $N_c$ of Section~\ref{sec:local}, since the Cohen function can be
+added last. A full random point taken after $c$ avoids $N_c$.
+In Section~\ref{sec:compress} we prove density of rectangles in the fixed
+algebra before passing to a completion there.
+
+\begin{lemma}\label{rules}
+The following squares preserve states.
+\begin{enumerate}
+\item Keep $M$ fixed and take $H\fa H'$.
+\item Append the same full random point to $M$ and $H$.
+\item For $D_0\io M$, $D_0\io W$, put
+$M'=M\times_{D_0}W$ and $H'=H\times_{D_0}W$.
+\end{enumerate}
+In a square preserving states one may shrink $H'$ to any complete
+subalgebra containing the images of $H$ and $M'$, or enlarge it to $K'$
+with $H'\fa K'$.
+\end{lemma}
+\begin{proof}
+Part 1 and enlargement follow by the integration used for transitivity.
+Shrinking uses restriction. In part 3 correctness follows from rectangles,
+and by \eqref{factor} the new quotient uses the old quotient as a dense
+presentation. Retain the state on the old algebra and extend.
+
+For part 2 work in the $M$-extension and write $T=H/M$. Compare $T$ with
+$(T*\B(S))/\B(S)$. A positive $t\in T$ is compatible with every old positive
+random event, proving correctness. Given a strictly positive state $\sigma$
+on $T$, for $v\in T*\B(S)$ and a Borel $E\subseteq S$ put
+\[
+       \eta_v(E)=\sigma\big(m_S(K_v\cap E)\big).
+\]
+This finitely additive measure is dominated by $m_S$, hence countably additive.
+Take a Borel version $f_v$ of its Radon--Nikodym derivative. We have
+$\eta_v(E)>0$ exactly when $v\wedge E>0$. Indeed, in the latter case a
+positive $T$-condition forces a positive rational lower bound on the
+intersection measure. It follows that $\{f_v>0\}$ modulo null sets is the
+projection of $v$ to the old random algebra.
+
+In the random extension give the class of $v$ value $f_v(r)$. Each old
+finite additivity equation holds modulo null sets, so its Boolean value is
+one. All such old instances therefore hold in the extension. The projection
+calculation shows that this is well defined and strictly positive on the
+old classes. For $t\in T$ the derivative is the constant $\sigma(t)$.
+Extend to the completion.
+\end{proof}
+
+\begin{lemma}\label{limits}
+Let $(M_i\io H_i:i<\theta)$ be a continuous chain with specified coherent
+embeddings, with all vertical squares preserving states. Take completions
+$M,H$ of the respective unions. Then $M\io H$ and all squares to the limit
+preserve states. If $M_i\fa H_i$ at each stage, then $M\fa H$.
+\end{lemma}
+\begin{proof}
+An early algebra embeds completely in the completion of its union since an
+early maximal antichain stays predense at all later stages. For $h\in H_i$
+the old projection is still a reduction to the lower union. Every positive
+part of this projection in $M$ contains a positive element at a later stage,
+where correctness gives compatibility with $h$. This proves completeness
+of the lower inclusion in the upper limit and correctness.
+
+In the $M$-extension the union of the early classes is dense in $H/M$.
+Indeed $h\in H$ is the join of the early elements below it. Projection
+preserves that join and a generic containing the projection meets the family
+of their projections. Starting at any given early state name, choose compatible
+extension names successively. At an intermediate limit the lower generic
+there induces all earlier generics. The values already specified give a
+strictly positive state on the dense union of classes, which extends to the
+completion. This uses continuity at the intermediate limit. Thus the name
+obtained at every stage belongs to the appropriate lower extension, as
+required to use the next square. The same argument at the endpoint proves
+the lemma.
+\end{proof}
+
+\subsection{Fixed algebras}
+
+If a group $G$ acts by automorphisms on $Y$, write $X=Y^G$. This is a
+complete subalgebra and
+\begin{equation}\label{orbit}
+                 \pi_X y=\bigvee_{g\in G}gy .
+\end{equation}
+The right hand side is fixed and lies below every fixed upper bound of $y$.
+Equivariant complete embeddings give correct squares for the fixed algebras.
+In an equivariant direct limit every positive fixed element contains an early
+positive element and then its orbit join. Thus the fixed algebra is the
+completion of the union of the early fixed algebras. If $D_0\io X$ and $G$
+fixes $W$ pointwise in the common product, then
+$(Y\times_{D_0}W)^G=X\times_{D_0}W$ by taking orbit joins of rectangles.
+
+If $G$ fixes a new full random point $r$, we have
+\begin{equation}\label{fixedrandom}
+                 (Y*\B_r)^G=X*\B_r .
+\end{equation}
+For a fixed event take the measures of its section intersected with each
+basic clopen set. All these real names are fixed, hence all their rational
+cuts belong to $X$. In the $X$-extension these numbers recover the section
+modulo null sets. For example, use the unions of the dyadic cells where the
+relative density is above $1/2$ and take the limit in measure. Convergence
+is absolute between the two extensions. This works separately on each
+component of a countable disjoint union.
+
+\section{Two kinds of cuts}\label{sec:local}
+
+The local data used at a cut have a lower algebra $X$ and an upper algebra
+$Y$, with $X=Y^G$ for a countable group $G$. A map on the data is to be
+equivariant and to preserve the indicated names by their Boolean values.
+In particular \eqref{orbit} gives correctness on $X\io Y$.
+
+\subsection{A null set with a promise}
+
+For each $j<\omega$ enumerate without repetitions the clopen subsets of $C$
+of measure less than $2^{-j-1}$. Let $W_j(c)$ be the set chosen by the $j$th
+value of $c\in\omega^\omega$, and put
+\[
+        O_l(c)=\bigcup_{j\ge l}W_j(c),\qquad
+        N_c=\bigcap_l O_l(c).
+\]
+The set $N_c$ is always null. A \emph{null cut} has a $Y$-name $c$ and a
+list of at most $\la$ many $X$-names $H_i$ for Borel null sets. We may
+restrict to $G_\delta$ codes. We require $c$ to be unbounded over the
+$X$-extension in the sense that no function in it eventually dominates
+$c$. For every $X$-name for a Borel probability $\mu$ and all $i,l$ require
+\begin{equation}\label{prom}
+    Y\Vdash\quad \mu(H_i)=1\ \Longrightarrow\ \mu(O_l(c))=1 .
+\end{equation}
+Atomic probabilities are included. In the end we will use point masses.
+Allowing all probabilities here is useful for preserving the promise when
+a full random point is added to both algebras.
+
+\begin{lemma}\label{null}
+For any $X$ and list as above there is a null cut with upper algebra
+$Y=X*\mathbb C$, where $\mathbb C$ adds a Cohen function. The data persist
+under a common full random extension, common product over $D_0\io X$,
+and equivariant direct limits with the same list and code. The group fixes
+the new factor in the first two operations.
+\end{lemma}
+\begin{proof}
+Use finite strings for $\mathbb C$ and the direct sum of the groups of
+finitary permutations of the values in the separate coordinates. Any two
+strings can be made compatible by moving one, so $Y^G=X$. The Cohen
+function is unbounded over the prefix. Each old compact null set is contained
+in some $W_j(c)$ with $j\ge l$, by a dense requirement for each $l$.
+Inner regularity of each probability with $\mu(H_i)=1$ gives \eqref{prom}.
+
+For a common random point, in the $X$-extension take a Borel reading
+$r\mapsto\mu_r$ of the new probability and put $E=\{r:\mu_r(H_i)=1\}$.
+If $E$ has positive measure, take the normalized average $\mu_0$ on $E$.
+Then $\mu_0(H_i)=1$ and so $\mu_0(O_l(c))=1$ in the $Y$-extension.
+The formula for the average still holds for the new open set, by absoluteness
+on a countable clopen algebra and uniqueness of measures. Thus almost every
+$r\in E$ satisfies the conclusion. Also random forcing is bounding, by
+choosing pointwise bounds with summable error probabilities. This preserves
+unboundedness of $c$.
+
+For the common product or a direct limit, write $X',Y'$ for the new algebras.
+If \eqref{prom} fails, take a positive condition forcing
+\[
+            \mu(H_i)=1,\qquad \mu(O_l(c))\le1-\eps
+\]
+with $\eps>0$ rational and $\mu$ an $X'$-name. In the product case take
+a rectangle $y\wedge v$ of this kind with $y\in Y$, $v$ from the new factor
+and $y\le\pi_{D_0}v$. At a limit take an early positive $y$ and use its stage
+as $X,Y$, putting $v=1$. By rectangles or \eqref{orbit}, respectively, for
+all $0<z\le y$ in $Y$,
+\begin{equation}\label{piv}
+      \pi_{X'}(z\wedge v)=\pi_Xz\wedge v .
+\end{equation}
+
+Take a $Y$-generic containing $y$ and consider its $X$-extension. In the
+latter the class of $v$ in $X'/X$ is positive and forces $\mu(H_i)=1$.
+Let $K$ be the closed set of possible values of $\mu$ below this class in the
+Polish space of probabilities. Remove from that space all basic open balls
+which the class forces $\mu$ to avoid. The class forces $\mu\in K$.
+By absoluteness of nonemptiness of Borel sets, there is already in the
+$X$-extension a $\mu_0\in K$ with $\mu_0(H_i)=1$.
+
+In the $Y$-extension choose a clopen $L\subseteq O_l(c)$ with
+$\mu_0(L)>1-\eps$, using the old promise. The set $L$ is finite information.
+Since the inequality defines an open neighborhood of $\mu_0$, the element
+$x'=v\wedge\val{\mu(L)>1-\eps}_{X'}$ has projection in the current $X$-generic.
+Shrink $y$ to $z$ deciding $L$, with $z\le\pi_Xx'$ and
+$z\Vdash L\subseteq O_l(c)$. Now $\pi_Xz\wedge x'>0$, hence
+$z\wedge x'>0$ by \eqref{piv}, a contradiction.
+
+Finally suppose $y\wedge v$ forces $c(n)\le h(n)$ from $n_0$ on for an
+$X'$-name $h$. In the $X$-extension below $\pi_Xy$ choose for each
+$n\ge n_0$ a possible value $k_n$ of $h(n)$ below the class of $v$.
+Then $y$ forces $c(n)\le k_n$ for each $n\ge n_0$. Otherwise use \eqref{piv}
+on a strengthening forcing a violation and the condition for the corresponding
+value of $h(n)$. This violates old unboundedness. No simultaneous decision
+of the $k_n$ by one condition in the quotient is needed.
+\end{proof}
+
+\subsection{The sampling lemma}
+
+Let $\Om=\omega\times C$ with mass $2^{-k-1}$ on the $k$th copy of $C$ and
+conditional law $m$ there. Call $k$ the key. For a finite index set $E$ put
+$\samp YE=Y*\B(\Om^E)$. A single index may stand for its singleton. A
+superscript on a Boolean algebra denoting a group means its fixed algebra.
+
+We give here exactly the local facts needed in the construction.
+The detailed data of a sampler are defined in Section~\ref{sec:states},
+independently of the diagrams. The remaining sections after the forcing
+argument prove all parts of the next lemma.
+
+\begin{lemma}[Sampling lemma]\label{sampler}
+There are sampling data with specified maps, closed under composition,
+having the following properties.
+\begin{enumerate}
+\item The data include $X\io Y\fa A$ and compatible actions of a countable
+group $\GG$ with $X=Y^\GG$. The group also acts by nonsingular Borel
+bijections of $\Om$. Put
+\[
+       B=\starred Y,\qquad U=B^\GG,\qquad Z=B\times_U A ,
+\]
+where the action on $B$ is diagonal. There is a specified isomorphism
+$j:U\to A^\GG$ agreeing on $X$ with the inclusion in $A$.
+It is used on the $A$ side of the product. We have
+\begin{equation}\label{two}
+                       B\fa Z,\qquad A\fa Z .
+\end{equation}
+Maps on data preserve $X,Y,A$ by complete embeddings, preserve the
+actions and $j$ (using the natural embedding on $B$), and preserve states
+in the squares for $Y\fa A$.
+
+\item Given $R\fa T$, one can start data with $X=R$, $R\fa Y$,
+$A=Y\times_R T$, and $U$ identified with $T$ over $R$. The map $j$ on
+$T$ is the coordinate inclusion in $A$. Given a $T$-name $x$ for a point
+in $C$, there is a $Y$-name for a continuous $f:C\to C$ with the following
+property. In $B$, on key zero with input $(0,b)$, the image of $x$ under
+$T\simeq U\io B$ equals $f(b)$. If
+\begin{equation}\label{diff}
+     R\Vdash (T/R)\times(T/R)\Vdash x_0\ne x_1 ,
+\end{equation}
+then $Y$ forces $f_*m$ to be atomless.
+
+\item The data extend with the indicated maps under each of the following
+operations.
+\begin{enumerate}
+\item Append the same full random point to $X,Y,A$, fixing it under $\GG$.
+\item Form the common product with $W$ over $D_0\io X$, fixing $W$.
+\item Replace $(X,Y,A)$ by $(U,B,\starred A)$ and act diagonally on the
+added input.
+\item Take the completions of the respective unions along a continuous
+chain of specified maps.
+\end{enumerate}
+In particular, applying (c) and then (b) over $U$ with a copy of $A$ gives
+\begin{equation}\label{activate}
+         X'=A,\qquad Y'=Z,\qquad A'=\starred A\times_U A .
+\end{equation}
+The old $Y$ maps through $B$. The new action fixes the second factor $A$.
+
+\item Under CH the initial data have a code of size at most $\la$ when
+$T$ has size at most $\la$ and carries a strictly positive state.
+This bound persists under (a)--(d) starting with data of this size, provided
+the new $Y$ carries a strictly positive state, the factor $W$ in (b) has
+size at most $\la$, and the chain in (d) has cardinality at most $\la$.
+\end{enumerate}
+\end{lemma}
+
+The two copies of $Y$ in \eqref{activate} agree on $X$. One is part of the
+real random sampling procedure. The other lies below the diagram that will
+be inserted. The product identifies the readings of $U$. This distinction
+will be essential for keeping old names while realizing a prescribed sample.
+\section{Ordered diagrams}\label{sec:diagrams}
+
+Work for now under CH. All diagrams have size at most $\la$. We will
+use common products and full random extensions on portions of a diagram.
+The pairs of algebras on which states must be preserved are specified by
+paths.
+
+\subsection{Objects, maps and limits}
+
+A diagram has a top Boolean algebra $Q$ and a well-ordered list $I$ of marks.
+For $s\in I$ there are specified complete inclusions
+\[
+       X_s\io Y_s\io Q,\qquad Y_r\io X_s\quad (r<s)
+\]
+compatible in $Q$. There can be gaps between cuts. No continuity in the
+order of marks is imposed. A mark is either a null cut or a sampling cut
+with the data of Lemma~\ref{sampler}. At a sampling mark $s$ there is also
+a child diagram on the algebra $A$ of its sampler, with top $A$ and all its
+cuts above the specified copy $Y_s\io A$. Give each mark a rank below $\ka$.
+Null marks have rank zero, sampling marks have positive rank, and the rank of
+every mark in a child is strictly less than that of its parent. There is no
+commutation requirement between the groups at different marks.
+
+A path may keep the whole list and end at $Q$. Alternatively, it may
+retain an initial segment up to and including a sampling mark $s$ and
+turn there into its child, following the same rule in the child.
+Ranks decrease at each turn, so paths turn only finitely many times.
+Write $H$ for the top where a path stops. Require for every path
+\begin{equation}\label{paths}
+         \two\fa H,\qquad Y_r\fa H\quad\text{for every retained mark }r .
+\end{equation}
+In particular, for $r<t$ on a path, $Y_r\fa X_t$ and $Y_r\fa Y_t$ by
+restriction. We do not require $X_t\fa Y_t$.
+
+An arrow embeds the old top completely in the new top, preserving the
+order of old marks. It preserves their kinds and ranks, the list and code
+of each null cut, and all local data by the specified maps. At a sampling
+mark the child is mapped recursively, with its list fixed position by
+position. New marks can be inserted only in the outermost list.
+All the specified inclusions commute. For each old path the corresponding
+new path takes precisely the same turns. We require the squares on every
+pair in \eqref{paths} to preserve states. The requirement for the pair with
+left member $\two$ uses the identity on $\two$. These arrows compose.
+
+\begin{prop}\label{dl}
+Consider a continuous chain of cardinality at most $\la$ with coherent arrows.
+Assume the outer lists embed in a common well-order so that all chain arrows
+act by inclusion on these lists. Then the chain has a direct limit diagram
+and compatible arrows into it. Use the union of the lists and the completions of the unions of the
+algebras.
+\end{prop}
+\begin{proof}
+For each path, all its turns are present from some stage on. Its endpoint
+is thus obtained on a tail of the chain. For each retained mark pass to a
+further tail containing the mark. Lemma~\ref{limits} gives \eqref{paths}
+and the required squares. The inclusions of $Y_s$ in the endpoints follow
+from correctness. The inclusion of $X_s$ in $Y_s$ follows from \eqref{orbit}.
+For $r<s$ the inclusion of $Y_r$ in $X_s$ follows by restricting the common
+endpoint since both inclusions into that endpoint are complete. Apply
+Lemma~\ref{null} and the direct limit clause of Lemma~\ref{sampler}.
+The datum $Y_s\io A$ of the latter is the same as the one used for the
+path turning at $s$ and ending at the top of the child. All the specified
+embeddings therefore agree.
+
+Each endpoint has a strictly positive state and is ccc. A ccc algebra with
+a dense set of size $\le\la$ has completion of size at most
+$\la^{\aleph_0}=\la$. The same size bound applies to the local codes.
+There are only $\la$ or fewer marks, counting descendants, since they have
+finite addresses.
+\end{proof}
+
+\subsection{Changing a common base}
+
+We can truncate to an initial segment and take any $L\io Q$ containing
+the retained $Y_r$ as the new top, keeping their children unchanged.
+The path requirements hold by restriction. If a diagram maps to the old
+one with its marks retained and its top mapping into $L$, this arrow restricts
+to the truncation. The only affected path ends at the outer top, and the
+shrinking clause of Lemma~\ref{rules} applies.
+
+By a base $D_0$ for a final segment we mean an algebra contained in all its
+cuts and its top, with consistent inclusions. For an empty segment only
+the top inclusion is required. The operations on a segment extend to all
+its descendants. When a base is also required to satisfy $D_0\fa H$ for
+the endpoints above it, this will be stated explicitly.
+
+\begin{lemma}\label{moves}
+The following operations on a diagram give arrows.
+\begin{enumerate}
+\item Append one full random point to the whole diagram, fixing it under all
+the old actions. A key with positive weights can be chosen first.
+\item Let $D_0\io W$ with $|W|\le\la$. Take the common product with $W$
+over the base $D_0$, with all old actions fixing $W$. Here assume that each affected path endpoint $H$ forces the old
+partial order $W/D_0$ to carry a strictly positive state. It suffices that
+$D_0\fa W$.
+\item Adjoin a null cut above the whole diagram, for any given list of at most
+$\la$ names for Borel null sets at the old top.
+\end{enumerate}
+The first two operations also work on a final segment if earlier marks are
+kept below its base.
+\end{lemma}
+\begin{proof}
+In the first two cases an affected endpoint $H$ extends to $H'$ with
+$H\fa H'$, using the random measure or \eqref{factor}. This proves
+preservation for absolute states and for earlier unchanged lower algebras
+by Lemma~\ref{rules}. Within the affected segment use the common random or
+product square of that lemma for every $Y_r$ and endpoint. In particular all
+the new algebras on the paths carry strictly positive states by restriction.
+The local data are provided by Lemmas~\ref{null} and~\ref{sampler}. The new
+algebras have dense presentations of size at most $\la$ by the random or
+rectangle descriptions. By ccc and CH the completions still have size at most $\la$.
+In part 3 the new forcing over the old top has a countable dense set, so
+a positive weighted mixture of ultrafilters through its members gives a
+strictly positive state. Use Lemma~\ref{null} and the fixed lower algebra
+case of Lemma~\ref{rules}.
+\end{proof}
+
+\subsection{Installing a sampler and keeping a copy of the petal}
+
+Suppose we are given a prefix diagram with top $R$ and a diagram with top
+$T$ continuing the same prefix by a list $J$, the petal. Suppose $R$ is a
+base of the petal, with $R\fa H$ for $H=T$ and for all endpoints obtained
+by turning in the petal. Adjoin a new sampling mark $s$ to the prefix using
+part 2 of Lemma~\ref{sampler}, with
+\[
+              X_s=R,\qquad A=Y_s\times_R T .
+\]
+Take $Y_s$ as the new top. For its child use the petal $J$ with all its
+data multiplied by $Y_s$ over $R$. This is allowed by $R\fa Y_s$.
+Each path turning at $s$ has endpoint $Y_s\times_R H$ for one of the
+specified $H$, so $Y_s\fa Y_s\times_R H$. Earlier marks satisfy their
+requirements by transitivity. Take the rank of $s$ above all ranks in $J$,
+still below $\ka$. The prefix maps to the resulting diagram.
+
+For a sampling mark $s$ in any diagram define its \emph{replacement diagram}
+$L_s$. Keep all outer marks strictly before $s$, then put the list of its
+child in place of $s$, with all descendants, and stop with top $A$. Here
+$Y_s$ is in the gap between the earlier marks and the child. Paths ending
+at $A$ or turning in the child come from paths turning at $s$ by erasing
+that mark. Thus $L_s$ is a diagram. An arrow preserving $s$ induces an
+arrow of replacement diagrams by the very same path squares.
+
+\begin{lemma}\label{track}
+At installation the given $T$-diagram has an arrow into $L_s$, and hence
+one into every later $L_s$ along any arrows. For each $t\in T$ there is
+$u_t\in U$ such that its reading $j(u_t)$ in $A$ is the image of $t$,
+and its reading in $B$ is the original sample of $t$.
+\end{lemma}
+\begin{proof}
+At birth a path ending at $T$ or turning in $J$ changes its endpoint
+$H$ to $H\times_R Y_s$. In the petal the lower algebras are multiplied
+by the same factor. In the prefix and for the absolute requirement
+the lower algebra is fixed and $H\fa H\times_R Y_s$. Earlier turns are
+unchanged. This gives the arrow by Lemma~\ref{moves}. The two readings
+come from $U\simeq T$ at birth. They persist since all sampler maps
+preserve $j$ and use the natural embedding on full random extensions.
+\end{proof}
+
+\subsection{Inserting a petal below an existing mark}
+
+\begin{theorem}\label{insert}
+Let $s$ be a sampling mark of a diagram with top $Q$.
+It is possible to insert a copy of the entire child list $J$ after all the
+old marks below $s$ and before $s$. Write
+\[
+       Y=Y_s,\qquad B=\starred Y,\qquad U=B^\GG,\qquad Z=B\times_U A .
+\]
+The new top can be taken to be
+\begin{equation}\label{newtop}
+        Q'=\starred Q\times_B Z \simeq\starred Q\times_U A .
+\end{equation}
+The original diagram and $L_s$ both map to the resulting diagram, through
+$\starred Q$ and $A$ respectively. The maps agree on $X_s$ and on earlier
+data.
+\end{theorem}
+\begin{proof}
+The isomorphism follows by factoring the product in the $U$-extension
+through $B/U$. The relevant complete embeddings are
+\[
+ \begin{array}{ccccc}
+ &&Q'&&\\[-2pt]
+ &\nearrow&&\nwarrow&\\[-2pt]
+ \starred Q&&&&Z\\[-2pt]
+ &\nwarrow&&\nearrow&\uparrow\\[-2pt]
+ &&B&&A\\[-2pt]
+ &&\uparrow&&\nearrow\\[-2pt]
+ &&U&&
+ \end{array}
+\]
+We describe the cuts and then check all path requirements.
+
+\key{Before $s$}
+Keep the old marks strictly before $s$ unchanged. Follow them by the
+actual list $J$ from $L_s$, with its data. Set $X_s'=A$.
+
+\key{At $s$}
+Use \eqref{activate}, so $Y_s'=Z$. For the child retained for future use
+append the input $*$ to all the old child data and then multiply by $A$
+over $U$. This is possible since, after adjoining the input, every cut of
+this child is above $B$. The old groups of these child marks fix both the
+input and the added factor. The group at $s$ acts diagonally on $B$ and
+fixes $A$. These actions need not commute.
+
+\key{After $s$}
+For all later cuts, their descendants and the old top replace an algebra
+$H$ by
+\[
+                      H'=\starred H\times_B Z .
+\]
+The groups at these later cuts fix the new input and factor. This expression
+also applies within the child retained at $s$, by the same isomorphism as
+in \eqref{newtop}. In particular the two occurrences of the list $J$ are
+treated separately.
+
+\key{Paths}
+By \eqref{two} we have $B\fa Z$ and $A\fa Z$. Thus $Z$ carries a strictly
+positive state. As $|B|,|A|\le\la$, dense rectangles, ccc and CH give $|Z|\le\la$.
+For the product over $U$ in the retained child, every affected $\starred H$
+contains $B$. The $B$-extension supplies a strictly positive state on the
+old order $A/U$ by $B\fa Z$. This state extends to the recompletion in
+the $\starred H$-extension, as needed in Lemma~\ref{moves}. For an old path passing
+through $s$ its new endpoint satisfies $H\fa\starred H\fa H'$. For each
+retained old mark at or after $s$, including marks in the child, the lower
+algebra $Y_r$ and the endpoint undergo the same random extension and common
+product over $B$. Thus the squares preserve states. At $s$ itself the
+square has lower map $Y_s\to B\to Z$. For earlier marks and the absolute
+requirement, keep the lower algebra fixed and use $H\fa H'$. Paths turning
+earlier are unchanged. This proves the arrow from the old diagram, using
+\eqref{activate} for the local data at $s$.
+
+For a newly inserted mark, a path turning in the inserted list is already a
+path of $L_s$. Otherwise the new endpoint is above $Z$ with
+$Z\fa H'$, since $Y_s\fa H$ gives $B\fa\starred H$ and we can take the
+common product with $Z$ over $B$. Hence $A\fa Z\fa H'$ and transitivity
+gives \eqref{paths} for the inserted marks. In particular $A\fa Q'$,
+so the path in $L_s$ ending at its top has a state preserving square
+for every old lower algebra. All other paths of $L_s$ are unchanged.
+This proves the second arrow. Agreement on $X_s$ follows from $j$ on $X_s$.
+\end{proof}
+
+The use of $\starred Q$ allows any positive random event in the current
+$Q$-extension to be imposed on the input, including one depending on the
+part of the diagram above $s$.
+
+\subsection{A common base for two isomorphic petals}
+
+\begin{lemma}\label{copy}
+Suppose a nonempty petal starts with the mark $s_0$. Set $R=X_{s_0}$,
+$W=Y_{s_0}$ and let $T$ be the old top. We can enlarge the diagram,
+with an arrow from the old diagram, so that the prefix marks are unchanged
+and the new base $R^\sharp$ satisfies $R^\sharp\fa H^\sharp$ for the new top
+and all endpoints turning in the petal.
+\end{lemma}
+\begin{proof}
+Take for $R^\sharp$ an extra copy of $W$ over $R$. Put
+$T^\sharp=T\times_R R^\sharp$ and take this same common product on all
+the data of the petal, including descendants.
+
+The old order $W/R$ has a strictly positive state in an extension containing
+one generic for it. In the $R$-extension the join of the translates of each
+positive old class is one, by $R=W^{G_{s_0}}$ and \eqref{orbit}.
+In detail, if $\pi_R w$ belongs to the generic, the old join of the $gw$
+has class one, and their classes are predense below it. Indeed, for $v$ also positive in the quotient, the ground model join
+$\pi_Rv\wedge\pi_Rw=\bigvee_{g\in G_{s_0}}\pi_R(v\wedge gw)$ belongs to the
+$R$-generic. Some term of this join belongs to that generic.
+One generic and its countably many translates thus give ultrafilters hitting
+all positive old classes. Their mixture with strictly positive weights extends
+to a strictly positive state on the completion. It continues to do so for
+the old order in any further extension.
+
+Every endpoint $H$ being enlarged has $W\io H$. It therefore forces the
+extra factor $R^\sharp/R$ to have such a state. Lemma~\ref{moves} applies
+and gives the old arrow. In the reverse order $R^\sharp$ itself supplies
+one generic for $W/R$, so $R^\sharp\fa W\times_R R^\sharp$.
+Now $W\fa H$ and the common product give
+$R^\sharp\fa H\times_R R^\sharp$. Truncation gives a prefix diagram
+with top $R^\sharp$. This argument avoids assuming $R\fa W$.
+\end{proof}
+
+\begin{cor}\label{combine}
+Two isomorphic diagrams sharing a prefix and having successively ordered
+petals can be combined, with arrows from both. For nonempty petals, using
+the same $R^\sharp$ in Lemma~\ref{copy}, one can take top
+\[
+                    T_0^\sharp\times_{R^\sharp}T_1^\sharp .
+\]
+\end{cor}
+\begin{proof}
+Keep the prefix and first enlarged petal. Multiply the second enlarged petal
+by $T_0^\sharp$ over $R^\sharp$. In the second petal all relative squares
+are common products. For each unchanged lower algebra of the prefix or
+first petal use the extension of the old top by a factor carrying a strictly
+positive state. For paths turning within the second petal and a lower algebra
+in the first petal, go first to $T_0^\sharp$ and then add the appropriate
+second endpoint over $R^\sharp$. Lemma~\ref{copy} gives the required states
+on both sides. Paths turning in the prefix or first petal are unchanged.
+For empty petals identify the two diagrams.
+\end{proof}
+
+\section{The preparation and the forcing extension}\label{sec:prep}
+
+Start from GCH, as permitted by the relative consistency theorem for the
+constructible universe. Add $\la$ Cohen functions $g_\al\in\omega^\omega$
+by finite conditions and call the resulting model $V$. By ccc and counting
+names for this forcing of size $\la$ we still have
+\[
+ 2^{\aleph_0}=\la,\qquad 2^\la=\ka,\qquad 2^\ka=\chi,\qquad
+ \ka^\la=\ka,\qquad \chi^\la=\chi .
+\]
+In $V$ we define the preparation $\D$.
+
+\subsection{Conditions and capture}
+
+A condition $d$ is a diagram with top $Q_d$, with the following decorations.
+\begin{enumerate}
+\item The list $I_d\subseteq\chi$ of outer marks has the ordinal ordering.
+There is a set $S_d\subseteq\chi$ of tags and a surjection $a_d:S_d\to Q_d$
+such that
+\begin{equation}\label{tags}
+       \xi\in S_d,\ s\in I_d,\ \xi<s
+                    \quad\Longrightarrow\quad a_d(\xi)\in X_s .
+\end{equation}
+Different tags can name the same element. The two roles of an ordinal
+as tag and as mark are separate.
+\item For a set $J_d\subseteq\ka$ specify $Q_d$-names $r_i\in C$, $i\in J_d$,
+called guards. Their bit values must belong to every $X_s$.
+\end{enumerate}
+All three sets have size at most $\la$. Apart from the indicated ordinal
+positions the data are taken up to isomorphism, using structures of size
+at most $\la$. For instance, a name for a state on an old algebra is coded
+by real names for its values, one for each element. The trivial algebra
+with no marks or guards and tags for its two elements gives a condition.
+One may adjoin a weakest condition.
+
+Put $d'\le d$ if there is an arrow preserving the actual old ordinal
+positions, old tag values and guard names. This is a preorder. The map
+on tops is unique because the tagging map is onto. Auxiliary maps need
+not be unique. After any diagram operation put new tags for all untagged
+elements above every ordinal already used. An unused $i<\ka$ may be
+added by appending one full random point to the whole diagram, taking
+that point as $r_i$ and fixing it under all old actions. Thus occurrence
+of each guard is dense. We can also introduce a null mark arbitrarily
+high above the old support for any given list of at most $\la$ null codes
+at the current top.
+
+\begin{lemma}\label{prep}
+The preparation $\D$ is $<\ka$-distributive, has size at most $\chi$,
+and is $\chi$-cc. If $G$ is $\D$-generic then in $V[G]$ any at most $\la$
+members of $G$ have a common strengthening in $G$.
+\end{lemma}
+\begin{proof}
+Meet a list of at most $\la$ open dense sets successively. At successors choose
+an actual arrow and its composites with earlier arrows. At every intermediate
+limit and at the end use Proposition~\ref{dl} and supply fresh tags.
+Any two old positions occurred together at a stage so \eqref{tags} persists,
+as do the guard requirements. This proves distributivity. Only chains
+with arrows chosen coherently during the construction are used.
+
+Given a name for a sequence of at most $\la$ conditions belonging to $G$,
+decide their ground model values one by one and at each step strengthen
+below the decided condition. This is possible below a condition forcing
+membership in the generic. The endpoint of the continuous construction
+forces that it belongs to the generic and is a common strengthening of
+all the members. This is dense below any starting condition forcing the
+hypothesis.
+
+There are at most $2^\la=\ka$ abstract codes, so $|\D|\le\chi$. Given
+$\chi$ conditions thin the supports $I_d\cup S_d$ to a $\Delta$-system of
+size $\chi$ with the root first and the petals successively separated.
+For clarity, enumerate the supports $D_\al$ for $\al<\chi$. On the stationary
+set of ordinals of cofinality $\ka$, $D_\al\cap\al$ is bounded in $\al$.
+Press down to a common bound. There are at most $\ka^\la=\ka$ choices
+below it, so we can fix $D_\al\cap\al$ and keep $\chi$ indices. Recursively
+pick the next index above all earlier chosen supports. Thin further to the
+same $J_d$, the same role of each position and isomorphic diagrams with all
+decorations under the order isomorphisms. There are only $\ka$ possibilities
+for the set of guard indices. We can include any specified countable list
+of additional Boolean values in the isomorphism data.
+
+If there are no marks in the petals, identify the two diagrams and combine
+the tags. Otherwise all common tags and all guards lie in $R=X_{s_0}$, where
+$s_0$ is the first petal mark. Use Corollary~\ref{combine} to combine two
+diagrams. The first petal's tags are below the second petal's marks, and their
+images are in the first enlarged top which lies below every cut of the second.
+The second petal's tags are above the first petal's marks. The two images of
+the common tags and guards agree on $R$. Supplying the remaining tags gives
+a common strengthening. This proves the chain condition.
+\end{proof}
+
+In $V[G]$ let $P$ be the completion of the directed union of the tops.
+Composites agree by uniqueness of maps on tops. Each $Q_d$, $d\in G$,
+embeds completely since its maximal antichains are predense in every
+common strengthening. The old algebras have not acquired new subsets in
+the preparation, by distributivity and their size. If $P$ were not ccc, take
+$\la$ incompatible elements in the dense union and capture their diagrams
+in one member of $G$ by Lemma~\ref{prep}. This contradicts ccc of its top.
+
+Consequently each $P$-element is the join of countably many tagged elements.
+Each real name may be read with countably many tags. At most $\la$ real
+names and Boolean conditions may simultaneously be read in one $Q_d$, and
+one may require $d$ to extend any specified at most $\la$ members of $G$.
+The sequence of Boolean readings in this small algebra is in $V$, by
+distributivity. Equivalently, in the preparation we can densely fix an actual
+diagram and such readings. If the chosen tags of a name are all below a
+mark $s$, then in a diagram capturing both the tags and the mark it is an
+$X_s$-name by \eqref{tags} and completeness.
+
+The preparation preserves cardinals and the indicated regularities by
+distributivity through length $\la$ and $\chi$-cc. The last forcing is ccc.
+We now compute the invariants in the single extension $V[G][G_P]$.
+
+\subsection{The continuum and small sets}
+
+\begin{prop}\label{d}
+We have $\frd=\frc=\chi$.
+\end{prop}
+\begin{proof}
+The dense union has size at most $\chi$ and the preparation adds no
+countable sequences of ordinals. Thus $\frc\le\chi$ by counting names.
+In $V[G]$, a list of at most $\ka$ names for functions uses tags bounded
+below $\chi$. Take one null mark $s$ above the bound. For each function
+separately capture its tags and $s$ in a common diagram. The function
+is then read in $X_s$, so the same $c$ of the mark is not eventually
+dominated by that function. The statement persists by complete embeddings.
+One can fill names outside any given positive condition with default
+functions. This rules out all dominating families of size at most $\ka$.
+\end{proof}
+
+\begin{prop}\label{S}
+We have $\non(\Null)=\ka$ and \eqref{small}.
+\end{prop}
+\begin{proof}
+Given a name for a compact set and a final condition guaranteeing positive
+measure, strengthen the preparation condition so as to read both at one
+top. Add a fresh guard $r_i$. It is fully random after that whole top,
+so one can strengthen the final condition to put $r_i$ in the compact
+set. This positive element and the Borel membership judgment persist
+by complete embeddings. This is density in $\D*P$, so the set of $\ka$
+guards meets every positive compact set and has full outer measure.
+Conversely any $\la$ point names can be captured together and a subsequent
+Cohen cut covers all of them with one null set, since their singletons
+are old compact null sets.
+
+For \eqref{small} take Borel null hulls for the given null sets. In $V[G]$
+use names for the points and null codes, filling in defaults off the
+condition under consideration. The at most $\ka$ point names have tags
+bounded by some $\beta<\chi$. Read the list of null codes together in a
+$Q_d$ as a ground model list of names. By completeness and absoluteness
+for Borel codes $Q_d$ forces them to be null codes. For this $d$, list,
+and ordinal $\beta$ it is dense below $d$ to have a null mark $s>\beta$
+promising the list. All these parameters are in $V$, so the current
+generic contains such a mark.
+
+For each point name separately capture its tags and $s$ together.
+It is now an $X_s$-name. Apply \eqref{prom} to its point mass. Membership
+in any listed $H_i$ implies membership in every $O_l(c)$, hence in $N_c$.
+The implication persists to the final forcing. This gives the single Borel
+null set required, without needing to capture $\ka$ points together.
+\end{proof}
+
+\key{No Cohen real over an enlarged lower algebra}
+In $V[G]$ fix any outer mark $s$ occurring in $G$. Let $X_s^\infty$ be
+the union in $P$ of the images of $X_s$ from all $d\in G$ containing $s$.
+This is a complete subalgebra. Indeed, ccc reduces an arbitrary join
+in $P$ to a countable subjoin, and Lemma~\ref{prep} puts countably many
+sources into one common strengthening. Every guard can be read in
+$X_s^\infty$. Thus the final extension contains no Cohen function $c$
+over the extension by $X_s^\infty$. Its null set $N_c$ would cover every
+point of that intermediate model, including the entire guard set of full
+outer measure. A null cut starts with Cohen forcing. As the lower algebra
+grows, the properties retained are the stated promise and unboundedness.
+
+\subsection{Ordinary additivity}
+
+\begin{prop}\label{addN}
+There are $\la$ Borel null sets whose union has full outer measure.
+Moreover $\cof(\Null)=\chi$.
+\end{prop}
+\begin{proof}
+Set $h(n)=(n+1)^2 2^{n+1}$. A slalom of width $h$ has
+$\varphi(n)\subseteq\omega$ and $|\varphi(n)|\le h(n)$. In $V[G]$ read a
+$P$-name for such a slalom in a small top $Q_d$. In $V$ choose a strictly
+positive state $\sigma$ on $Q_d$ and set
+\[
+        D_k(n)=\{j:\sigma(\val{j\in\dot\varphi(n)})\ge 1/k\},
+                      \qquad k\ge1.
+\]
+Finite additivity gives $|D_k(n)|\le kh(n)$ by summing over any finite
+set of indices. This array is a real in $V$ and depends on only countably
+many of the initial Cohen coordinates. Choose $g_\al$ at an unused
+coordinate. For every $k$ it avoids $D_k(n)$ infinitely often. If a positive
+condition of $Q_d$ forced capture from a fixed index on, choose $1/k$ smaller
+than its state value to get a contradiction. Completeness transfers the
+conclusion to $P$. Thus no single slalom of this width eventually captures
+all the original functions.
+
+For the localization characterization of additivity due to
+Bartoszy\'nski, see \cite[Theorem~2.4]{CM}. We give a direct construction
+of the null sets, since we also need their union to have full outer measure. For $n\ge1$ and $k<\omega$ use pairwise
+disjoint blocks of $n$ coordinates, and let $E_{n,k}$ say that the
+corresponding block is all zeros. Put
+\[
+                H_f=\limsup_{n\to\infty}E_{n,f(n)} .
+\]
+Each $H_f$ is Borel null since $\sum_n2^{-n}<\infty$. Enumerate all
+binary strings by $s_i$. For a positive compact $K$ let
+\[
+ S_K(n)=\{k:\exists i<n\
+      (m(K\cap[s_i])>2^{-n}\ \text{and}\ m(K\cap[s_i]\cap E_{n,k})=0)\}.
+\]
+For a fixed $i$ and $l$ such values of $k$, independence gives
+$2^{-n}<(1-2^{-n})^l\le e^{-l2^{-n}}$. Hence $|S_K(n)|\le h(n)$.
+
+If $f$ avoids this slalom infinitely often then $K\cap H_f\ne\varnothing$.
+Starting with the empty string, given a cylinder meeting $K$ in positive
+measure, take a later avoidance index $n$ large enough to include its string
+among the first $n$ strings and to make $2^{-n}$ smaller than the intersection
+measure. Intersecting also with $E_{n,f(n)}$ leaves positive measure. Take
+a longer subcylinder contained in that event and still meeting $K$ in
+positive measure. Nested compactness now gives the desired point. Hence
+$\bigcup_{\al<\la}H_{g_\al}$ meets every positive compact set.
+
+For a cofinal family of null sets, take Borel null hulls and choose a positive
+compact $K$ in the complement of each hull. The functions
+$n\mapsto\max(S_K(n)\cup\{0\})$ dominate, since a hull containing $H_f$
+must give a slalom eventually capturing $f$. Thus $\cof(\Null)\ge\frd=\chi$
+and there are only $\chi$ Borel codes.
+\end{proof}
+
+\subsection{One probability testing a large family}
+
+\begin{prop}\label{L}
+The final extension satisfies \eqref{large}.
+\end{prop}
+\begin{proof}
+Fix a preparation condition $d_0$ and names $(\dot x_\al:\al<\chi)$
+such that $d_0$ forces that the unit of $P$ forces them to be pairwise
+distinct points. If this was originally required only below a positive
+$P$-condition, mix another sequence of $\chi$ distinct points on its
+complement, using Proposition~\ref{d}. At the end restrict back to the
+original condition.
+
+\key{A template of distinct points}
+Choose $d_\al'\le d_0$ for each $\al$ reading the bits of $\dot x_\al$
+at its top. Use the thinning in Lemma~\ref{prep}, including these bits
+in the isomorphism data. All the explicit ordinal positions of $d_0$ are
+in the common root. If the petals have no marks, identifying two diagrams
+would make the two point names equal on a common strengthening. Thus
+there is a first petal mark. Take the common $R=X_{s_0}$ in the template,
+and form $R^\sharp$ and $T^\sharp$ by Lemma~\ref{copy}. Let $x$ be the
+resulting template name. Then
+\begin{equation}\label{diffreal}
+ R^\sharp\Vdash\quad
+       (T^\sharp/R^\sharp)\times(T^\sharp/R^\sharp)\Vdash x_0\ne x_1 .
+\end{equation}
+Indeed the relative product is exactly the top in Corollary~\ref{combine}
+for any two petals. Any nonzero Boolean value of equality there would be
+nonzero in the final algebra below the combined condition, contrary to
+the choice of $d_0$.
+
+We can use the common prefix with top $R^\sharp$ as an extension of $d_0$.
+Every element of the top of $d_0$ has a common tag, so its image is in $R$.
+Truncate the composite arrow from $d_0$ through a petal to the enlarged
+diagram. Keep all common tags and guards. There is no need for a separate
+arrow from the prefix with top $R$ to the one with top $R^\sharp$.
+
+\key{Fixing the probability}
+Take $\ka$ successively separated petals. Let $D$ be their original index
+set and $\delta$ the supremum of their noncommon ordinal positions.
+Then $\delta<\chi$, $\operatorname{cf}(\delta)=\ka$, and each selected
+petal is strictly below $\delta$. Install at $\delta$ the sampler over
+$R^\sharp$ with template $T^\sharp$ and its petal as in Section~\ref{sec:diagrams}.
+Use tags above $\delta$ for all remaining elements of the prefix and
+new top. This gives $e\le d_0$. Put $\nu=f_*m$ using the continuous function
+for $x$ from Lemma~\ref{sampler}. It is atomless by \eqref{diffreal}.
+This property of the code persists under further complete embeddings.
+
+\key{Testing all later positive compact sets}
+Below $e$ take any preparation condition, any final positive condition and
+a name $\dot K$ it forces to be compact of positive $\nu$-measure. Strengthen
+the preparation condition to $d$ reading the final condition $q$ and compact
+name at $Q_d$. Fix an actual arrow from $e$ to $d$. By Lemma~\ref{track}
+the replacement diagram $L_\delta$ still has an image of $T^\sharp$.
+
+All tags and marks of $d$ below $\delta$ are bounded there, since $d$ uses
+at most $\la$ of them. Pick $\al\in D$ whose petal has all noncommon
+positions above this bound. Insert one copy just before $\delta$ by
+Theorem~\ref{insert}, using the actual mark ordinals of the chosen petal.
+The old diagram arrow extends $d$, while the arrow through $L_\delta$
+extends $d_\al'$. For the decorations, the common tags and guards belonged
+to the original $R$, and still have their images in the current $X_\delta$,
+where the two arrows agree. All the old low tags occur before the newly
+inserted marks and their values are in $X_\delta$, below these marks.
+The new petal's tags satisfy their internal restrictions by the template
+arrow, and their values are all in the new $X_\delta$. They therefore satisfy
+the restrictions for $\delta$ and all later marks. The noncommon positions
+are fresh, so the remaining tags can be supplied above all used positions.
+This is an actual common strengthening.
+
+In $\starred{Q_d}$ take $q$, specify input $(0,b)$ and require
+$b\in f^{-1}(\dot K)$. This has a nonzero Boolean value since
+$q\Vdash_{Q_d}m(f^{-1}(\dot K))>0$. By \eqref{newtop} it remains nonzero.
+The image of the petal name and the sample agree on $U$ by
+Lemma~\ref{track}. Hence this condition forces
+\[
+                       \dot x_\al=f(b)\in\dot K .
+\]
+The fixed objects are $e,D,f,\nu$. Only the petal and the inserted input
+need depend on the test. This density below arbitrary two-step conditions
+shows that $e$ forces $\{\dot x_\al:\al\in D\}$ to meet every positive
+$\nu$-measure compact set. Inner regularity gives outer measure one.
+Such an $e$ was obtained below an arbitrary $d_0$.
+\end{proof}
+
+By Propositions~\ref{d}--\ref{L} and Lemma~\ref{reduction}, this proves the
+main theorem subject only to Lemma~\ref{sampler}. In particular the use of
+\eqref{small} takes place after the last forcing and applies to the images
+of newly given null hulls under a newly given isomorphism.
+
+The argument with strictly positive states is local to the small diagrams.
+The upper bound in \cite[Theorems 5.17 and 5.18]{Goto} concerns goodness and
+a specified long finite support iteration. Here $P$ was obtained from a
+directed family. The construction supplies no such iteration exhausting
+$P$ with finite support at every limit.
+
+\section{Sampling a forcing by a forest}\label{sec:forest}
+
+We begin the proof of Lemma~\ref{sampler}. On $\Om=\omega\times C$
+write $m_\Om$ for the probability with key weights $2^{-k-1}$ and $m_0$
+for the measure giving mass one to each key. These measures have the same
+null sets. A cylinder specifies a key and a finite binary prefix. A region
+will be a finite union of cylinders. Relative probabilities within regions
+will use $m_0$ normalized there.
+
+Let $\GG$ be the countable group of finite prefix replacements. Partition
+a region into cylinders in two ways and biject the pieces. On each source
+piece replace the key and prefix by the target key and prefix, retaining the
+tail. Fix the complement of the region. The changes in length are unrestricted.
+These maps are nonsingular in both directions, and a single replacement
+preserves normalized probabilities on its source and target pieces.
+Write $\GG(L)$ for the subgroup supported in $L$.
+
+For any $\GG$-algebra $Y$ act diagonally on $\samp YE=Y*\B(\Om^E)$ using
+the same replacement on every input. We set $\samp Y\varnothing=Y$.
+A ground model spatial event $D$ is sent to $g[D]$. In general first apply the
+algebra automorphism to a section name and then take its spatial image
+under $g$. In particular if $p$ is invariant with section $K$ and
+$q\Vdash\eta(K)>a$ for a fixed distribution $\eta$ absolutely continuous
+with respect to the input law, then
+\begin{equation}\label{push}
+                 gq\Vdash (g_*\eta)(K)>a .
+\end{equation}
+
+\subsection{The finite conditions}
+
+Take a forcing $T$ presented by a dense partial order with a largest
+condition. A condition of $S(T)$ uses finitely many keys. At each used key
+it gives a binary level and assigns a $T$-label to every string at that
+level. On going to a deeper level, every descendant strengthens its
+ancestor. New keys may be added. A key not mentioned has the largest
+label at its root. Use the same notation for the completion.
+
+We may equivalently use finite cylinder partitions, by passing to common
+levels. Splitting a cylinder and repeating its label gives the same Boolean
+value, since every extension of the original condition is compatible with
+this refinement. In particular a finite partition of one key gives a
+decomposition into the forcing product of the subtrees there. The whole
+forest is the finite support product over the keys. Write $[D:t]$ for
+the condition assigning $t$ throughout one cylinder $D$.
+
+The action of $\GG$ on the forest moves labelled subtrees, defined after
+subdividing to match the replacements. On the dense presentations respecting
+the two partitions this gives inverse isomorphisms. Any cylinder can be
+moved to any other by a single replacement on the source, using an auxiliary
+key if they overlap. Also, with one cylinder fixed pointwise, any finite
+family of requirements off it can be moved to fresh keys.
+
+In the forest extension let $F(b)$ denote the filter read along $b\in\Om$.
+A label $t$ belongs to $F(b)$ if some cylinder containing $b$ has been
+assigned a label below $t$. For each old $t$ one may densely decide
+membership slot by slot at a whole level on any given key, by strengthening
+below $t$ or to incompatibility with it. Membership is therefore clopen on
+each key. For each old open dense subset of $T$ one may likewise hit it on
+a whole level. In $\samp{S(T)}p$ this gives a complete embedding of $T$
+by $F(b_p)$, with injectivity because any positive condition may be assigned
+to one whole key.
+
+\begin{lemma}\label{forest}
+For every finite $E$, simultaneous sampling gives a complete embedding of
+the forcing product $T^E$ into $\samp{S(T)}E$, and
+\[
+                     \big(\samp{S(T)}E\big)^\GG=T^E
+\]
+under that embedding. The sampling map still gives a complete embedding
+after restricting to any fixed choice of keys.
+\end{lemma}
+\begin{proof}
+Moving the forest and all inputs together preserves sample values. With
+no inputs the fixed algebra is trivial since two finite conditions can
+be made compatible by moving the used keys of one away from the other.
+
+\key{One input}
+Take a positive fixed event $p$ with section $K$. Some finite forest
+condition $q$ forces that $K$ has relative mass $>a$ on one key, for a
+rational $a>0$. Let that key's terminal cylinders in $q$ be $D_i$ with
+labels $t_i$. At least one of these satisfies
+\begin{equation}\label{single}
+            [D_i:t_i]\Vdash m_0(K\mid D_i)\ge a .
+\end{equation}
+Otherwise for each $i$ take a finite forest extension of the single
+requirement $[D_i:t_i]$ forcing relative mass $<a$. Keep its subtree
+on $D_i$ and move all its other requirements to fresh keys, disjoint
+for the different $i$ and avoiding $q$. The move fixes $D_i$ pointwise,
+so by \eqref{push} it preserves the forced upper bound. All the resulting
+conditions have a common strengthening with $q$. This forces mass less
+than $a$ on the whole key, a contradiction.
+
+For $t=t_i$ as in \eqref{single}, move $D_i$ to an arbitrary cylinder
+$D$. Normalization on a single piece gives
+$[D:t]\Vdash m_0(K\mid D)\ge a$. The condition $[D:t]$ implies the
+corresponding requirement on every subcylinder of $D$. By the dyadic
+density theorem it forces $K$ conull on $D$. Consequently
+\[
+ \val{t\in F(b)}=
+      \bigvee_D \big([D:t]\wedge\val{b\in D}\big)\le p .
+\]
+Every positive invariant event has a positive element of the image below
+it. Since the image is complete this proves equality. The simultaneous
+move off the $D_i$ in \eqref{single} is what allows us to keep the
+original terminal level there.
+
+\key{Several inputs}
+For nonempty $E$ partition the keys into $|E|$ countably infinite blocks
+and restrict to the box where each input is in its assigned block.
+Use the subgroup acting independently within the blocks. The forest
+splits into the finite ordinary product of the block forests.
+Force first with the other forests, then with the first forest and its
+input, then with all remaining random inputs. The order used here first permutes the forest factors in the ordinary product,
+then uses Fubini on the final full random inputs. No forest is moved across
+a full random input.
+
+In the extension by the other forests, the first forest is still presented
+by the same finite conditions with labels in the old partial order $T$.
+By the one-input result and \eqref{fixedrandom}, the fixed algebra for the
+first block is obtained by replacing that forest and its input by $T$
+and then adjoining the remaining full random inputs. This identification
+preserves the actions of the other blocks. In particular the nonrandom
+part is the product of the other forests with $T$, since an old partial
+order is used for the labels. Repeating over the blocks gives $T^E$ on
+the box, with the indicated complete embedding.
+
+Except for a null collision set the inputs are distinct. Group images of
+this box cover all distinct tuples, by separating the points in small
+cylinders and moving them to their assigned blocks. There are countably
+many such images. Every old maximal antichain is therefore met globally,
+and injectivity follows already on the box. An invariant element agreeing
+there with a $T^E$ value agrees with the same value on each moved box.
+This proves equality globally. With the keys prescribed the old antichains
+are still met, and every positive rectangle can be realized on disjoint
+small cylinders in those keys. This proves the last assertion.
+\end{proof}
+
+\begin{lemma}\label{stateforest}
+If $T$ carries a strictly positive state, so does $S(T)$.
+\end{lemma}
+\begin{proof}
+Fix a format consisting of finitely many keys and the terminal depths on
+them. Take one copy of $T$ for each slot of this format. In the forcing
+product extension the conditions of this format whose labels belong to
+the respective coordinate generics form a centered family in the forest.
+Indeed, finitely many demands in each slot have a common strengthening.
+Extend this family to an ultrafilter on the old forest algebra. Integrate
+the truth values of membership in the ultrafilter against a strictly
+positive state on the finite product. Every condition of the given format
+belongs to the ultrafilter on a positive rectangle and hence has strictly
+positive integral. Mix the states for countably many formats with positive
+weights and use density of the finite conditions.
+\end{proof}
+
+In particular, in an $R$-extension with $R\fa T$, let the labels be from
+$T/R$ and use $Y=R*S(T/R)$. Then $R\fa Y$. A name $x$ for a real at $T$
+gives a continuous reading on key zero. For each bit a whole finite level
+can be made to decide the bit. The resulting clopen decisions define a
+continuous $f$ on all of $C$. On key zero $f(b)$ is the sample of $x$.
+By Lemma~\ref{forest} for two inputs on key zero, \eqref{diff} implies
+\[
+              (m\times m)\{(b,b'):f(b)=f(b')\}=0 .
+\]
+This makes $f_*m$ atomless and proves the sampling assertion for real names
+in part 2 of Lemma~\ref{sampler}.
+
+\section{Continuity after adding full random inputs}\label{sec:compress}
+
+Even if a directed union is dense in $Y$, the early random extensions
+need not have dense union in $\samp YE$. We prove the needed density
+for the fixed algebras.
+
+\subsection{Moving finitely many cylinders simultaneously}
+
+For pairwise disjoint nonempty regions $L_1,\ldots,L_e$ with $e\ge1$, put
+$\GG_{\vec L}=\prod_i\GG(L_i)$. For $b=(k,z)\in\Om$ let $[b|n]$ denote
+the cylinder with key $k$ and prefix $z\restriction n$.
+
+\begin{definition}\label{compress}
+An action on $Y$ has the \emph{compression property} if, given these regions,
+$0<q\in Y$ and $\eps>0$, we may choose finite nonempty disjoint index sets
+$F_i$ with $F=\bigsqcup_i F_i$ and pairwise disjoint cylinders $D_a\subseteq L_i$
+for $a\in F_i$, covering a proportion $>1-\eps$ of each $L_i$, as follows.
+The event in $\samp YF$ given by the box conditions $b_a\in L_i$ for
+$a\in F_i$ and
+\begin{equation}\label{C}
+ \bigwedge_{N<\omega}\ \bigvee_{n\ge N}\ \bigvee_{g\in\GG_{\vec L}}
+ \left(gq\ \wedge\
+    \val{\forall a\in F\quad g:D_a\to[b_a|n]\text{ is a single replacement}}\right)
+\end{equation}
+must be nonzero. The level and the group element are common to all the
+cylinders and may depend on the tuple of inputs.
+\end{definition}
+
+\begin{lemma}\label{maintain}
+The forest action has the compression property. It is preserved under
+each of the following operations.
+\begin{enumerate}
+\item Append a full random point fixed by $\GG$.
+\item Append a full input in $\Om$ on which $\GG$ acts diagonally.
+\item Take the common product with a pointwise fixed factor $W$ over
+$D_0\io Y^\GG$.
+\item Take the completion of a directed union with coherent equivariant
+complete embeddings.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+In the forest take a finite condition below $q$. Subdivide the $L_i$
+so that every resulting cell has just one terminal label requirement.
+Within each cell take cylinders covering the required proportion, leaving
+a nonempty clopen remainder. Let each target input lie in its cell, with
+all targets distinct. For sufficiently large $n$ move the specified cylinders
+inside each cell to their respective target cylinders. Partition the two
+nonempty clopen remainders into equal numbers of cylinders and pair them.
+This move preserves the Boolean value of the chosen condition since the label
+was constant in the cell. The argument works also over a fixed prefix.
+
+For part 1 choose an old $q$ forcing that the section $K$ of a given new
+positive event has probability $>\delta>0$. Use the old positive event
+\eqref{C} for $q$. In the extension by the old algebra and the target inputs,
+on that event choose a sequence of witnesses with increasing $n$. The
+corresponding moved sections $gK$ all have mass $>\delta$ there. Their
+limsup has mass at least $\delta$, so the appended random point can be
+required to belong to it. Fubini permits this order of the random inputs.
+
+For part 2 first choose a sufficiently small cylinder $H$ and a positive old
+$q$ forcing that the section on $H$ has relative mass $>\delta>0$.
+Use a sufficiently fine countable partition and choose a piece with positive
+intersection, strengthening to a rational lower bound. Make the losses
+from $L_i$ smaller than half the required relative error. Apply the old
+property on the nonempty $L_i\setminus H$ with a smaller error. All the
+moves now fix $H$ pointwise. Apply the same limsup argument on $H$.
+
+For part 3 take a rectangle $q\wedge v$ below the proposed condition,
+where $v\in W$ and $q\le\pi_{D_0}v$. The old positive event \eqref{C}
+implies $\pi_{D_0}v$, hence is compatible with $v$ in the product.
+In the extension with the recomputed random inputs its intersection with
+$v$ is positive by \eqref{rect}. It witnesses the required property since
+$\GG$ fixes $v$ and the separate embedding of $\samp YF$ preserves the
+countable operations in \eqref{C}. For part 4 strengthen to an early condition. Its
+positive event \eqref{C} persists since the natural map on the random
+extensions is complete and the action is coherent.
+\end{proof}
+
+\subsection{A local density argument}
+
+\begin{theorem}\label{fixed}
+Suppose the actions on the early algebras have the compression property.
+\begin{enumerate}
+\item If $Y$ is the completion of an equivariant directed union of
+$Y_i$, then
+\[
+       (\samp YE)^\GG=\dirlim_i(\samp{Y_i}E)^\GG ,
+\]
+where the right hand side denotes the completion of the union.
+\item If $Y=Y_0\times_{D_0}W$ with $D_0\io Y_0^\GG$ and $W$ fixed,
+then
+\[
+       (\samp YE)^\GG=(\samp{Y_0}E)^\GG\times_{D_0}W .
+\]
+\end{enumerate}
+Both equalities use the natural embeddings.
+\end{theorem}
+\begin{proof}
+For each finite input set $B$, call an event \emph{old} in case 1 if it
+comes from some $\samp{Y_i}B$. In case 2 use just the \emph{finite unions}
+of rectangles $z\wedge v$ in $\samp YB$, for $z\in\samp{Y_0}B$ and $v\in W$,
+using the separate complete embeddings. Their positivity is given by
+\eqref{rect}. Old events are closed under finite Boolean operations, the
+action, and reindexing along injections. In case 2 every positive old event
+contains a positive old rectangle. Whenever we lift an arbitrary join from
+a subtuple we use the complete embedding that appends full random inputs
+over the same $Y$.
+For an early event or an old rectangle, integrating over some of the inputs
+and comparing to a rational gives an old event on the remaining inputs.
+For a rectangle use the old integral of $z$ on $v$ and zero elsewhere.
+
+We prove a local assertion. For $e$ disjoint nonempty regions $L_i$, on
+the box $b_i\in L_i$ every $\GG_{\vec L}$-invariant event is the join of
+the old events below it. Induct on $e$ simultaneously for all choices
+of regions. For $e=0$ this is density in $Y$. Subtract from a proposed
+counterexample the join of all old events it contains. The remainder $p$
+is invariant since the family of old events is stable under the local group.
+Suppose $p>0$. It contains no positive old event.
+
+\key{Avoiding several configurations}
+Use a finite family of inputs $B=\bigsqcup_i B_i$ with all inputs of $B_i$
+in $L_i$. A configuration $f$ selects one input from each $B_i$. Write
+$p_f$ for the copy of $p$ read on these inputs. All complements in this
+argument are taken in the corresponding box. We claim
+\begin{equation}\label{avoid}
+             w\wedge\bigwedge_{f\in\mathcal F}\neg p_f>0
+\end{equation}
+for any positive old event $w$ on the box and finite set of configurations
+$\mathcal F$.
+
+Otherwise take a counterexample with a minimum number of configurations,
+shrinking $w$ to an old rectangle in case 2. Fix $f_0\in\mathcal F$.
+Let $E_0$ be its selected indices and $J=B\setminus E_0$. Put
+\[
+             v=w\wedge\bigwedge_{f\ne f_0}\neg p_f .
+\]
+By minimality $v>0$ and by assumption $v\le p_{f_0}$. Write $\prob_J$
+for integration in the $J$ inputs with normalized laws on their regions.
+By Fubini, projection to $\samp Y{E_0}$ on the box is the event
+$\prob_J(v)>0$. The normalized laws from $m_0$ on the regions have the
+same null sets as the restricted input laws, so this choice does not change
+the projection. If there are no other configurations this is already a
+positive old event below $p_{f_0}$, which is impossible. Otherwise let
+$d=|\mathcal F|-1>0$. Take a rational $\delta>0$ such that
+$\prob_J(v)>4d\delta$ on a positive event.
+
+For $f\ne f_0$ let $I_f$ be the intersection of its selected indices with
+$E_0$. Then $|I_f|<e$. For a fixed clopen set $H_f$ using just the
+$J$ inputs selected by $f$, consider
+\begin{equation}\label{approx}
+             \prob_J\big((\neg p_f)\mathbin{\triangle}H_f\big)<\delta .
+\end{equation}
+This event uses only $Y$ and the $I_f$ inputs. It is invariant under the
+local groups for the regions represented in $I_f$. Indeed, $f$ uses
+only one input per region. The relevant local groups fix pointwise the
+other regions whose inputs are used in the integral, and unused variables
+integrate out. More precisely, put $J_f=\operatorname{ran}(f)\cap J$.
+Within the box the integrand uses only $I_f\cup J_f$. Integrating first
+over $J\setminus J_f$ contributes a factor one, even when the action
+changes the probability on these unused coordinates. Thus the induction hypothesis makes \eqref{approx} a join
+of old events below it. This remains so on lifting to $\samp Y{E_0}$.
+
+Where $\prob_J(v)>4d\delta$, separability of the measure algebra allows
+the choices in \eqref{approx} for all $f\ne f_0$ simultaneously. The lists
+of clopen sets are countable in number, so one fixed list works on a positive
+event. There we also have
+\[
+          \prob_J\Big(w\cap\bigcap_{f\ne f_0}H_f\Big)>2d\delta .
+\]
+This last event is old. Distribute finite meets over the joins in
+\eqref{approx} to obtain a positive old event below this last inequality
+and all of \eqref{approx}. On this old event $\prob_J(v)>d\delta$.
+We have found a positive old event below $p_{f_0}$ and hence, after
+renaming, below $p$, a contradiction. This proves \eqref{avoid}.
+
+\key{Compression}
+Let $\eta$ be the normalized product law on the original box. Take a
+condition forcing that the section $K$ of $p$ has $\eta(K)>a>0$. In case 1
+take an early $q$ and in case 2 take $q\wedge v$, $q\in Y_0$, $v\in W$,
+$q\le\pi_{D_0}v$. Apply \eqref{C} to $q$ in the early algebra, with
+$e\eps<a/2$. Its positive event is old in case 1. In case 2 intersect it
+with $v$ to get a positive old event. Apply \eqref{avoid} to this event
+and all choices of one index in each $F_i$ from \eqref{C}.
+
+It follows that in some $Y$-extension there is a positive measure set
+of target tuples satisfying the compression event and avoiding $p_f$
+for all configurations. For almost every such tuple, for each $f$ the
+relative mass of $K$ in $C_{f,n}=\prod_i[b_{f(i)}|n]$ tends to zero.
+This is dyadic differentiation on the product, pulled back by finitely
+many coordinate projections. Fix such a tuple. For arbitrarily large $n$
+we have a witnessing $g$ with $gq$ true and also $v$ true in case 2.
+The action fixes $v$. By \eqref{push} and the single replacements on the
+source boxes $D_f=\prod_iD_{f(i)}$,
+\[
+          a<(g_*\eta)(K)
+          \ \le\ e\eps+\sum_f\eta(D_f)\,\eta(K\mid C_{f,n}).
+\]
+Here the omitted part has \emph{source} weight below $e\eps$ and each
+normalized source cell maps to the normalized target cell. The finite sum
+tends to zero, a contradiction. This proves the local assertion.
+
+Finally the complement of the collision set is covered by countably many
+boxes of disjoint cylinders. Restrict any globally invariant positive event
+to such a box where it stays positive and take an old positive event below
+the restriction. Its full orbit join lies below the original event. In case
+1 the join belongs to the corresponding early fixed algebra.
+In case 2 first take a positive old rectangle $z\wedge v$. Its orbit join
+is $(\bigvee_g gz)\wedge v$ since $\samp{Y_0}E$ itself embeds completely.
+The first factor now belongs to $(\samp{Y_0}E)^\GG$. By \eqref{rect}, finite
+unions of these fixed rectangles form a copy of the rectangle algebra
+of $(\samp{Y_0}E)^\GG\times_{D_0}W$. The density just proved shows that
+this copy is dense in the new fixed algebra. Taking completions proves the
+second equality.
+\end{proof}
+
+\section{Two readings of the same event}\label{sec:states}
+
+We now define the full data for Lemma~\ref{sampler}. The key point is to
+compare one genuine input with a specified copy of a possible sample.
+For closure under repeated use we need finite lists of specified copies
+and additional inputs.
+
+\subsection{Algebras and readings}
+
+Use finite index sets, with disjoint copies when necessary. We can code
+everything using standard finite sets and their injections. Give a family of
+algebras $A_F$ with compatible $\GG$-actions and equivariant complete
+embeddings along injections, respecting identities and composition.
+Require the compression property for each $A_F$ and $A_G\fa A_F$ for
+$G\subseteq F$. Set
+\[
+            Y=A_\varnothing,\qquad X=Y^\GG,\qquad
+            U_E=(\samp YE)^\GG .
+\]
+Input reindexing gives natural complete embeddings on the $U_E$. Give
+complete embeddings
+\begin{equation}\label{read}
+      j_F^E: U_{F\sqcup E}\longrightarrow\samp{A_F}E,\qquad
+      \operatorname{im} j_F^E=(\samp{A_F}E)^\GG .
+\end{equation}
+For $F=\varnothing$ this is the inclusion, denoted by $j_Y$.
+These maps are natural for injections on $F$ and $E$ separately.
+For instance, for $v\in U_{G\sqcup E}$ and $G\subseteq F$ we can enlarge
+to $F$ before reading or read by $j_G^E$ and then lift by $A_G\io A_F$.
+We write $j_F^E(v)$ for this common value. When only $E$ is used, this
+says the reading on $Y$ is unchanged by $Y\io A_F$.
+
+For a single position $p$ put
+\[
+     B=\samp Yp,\quad A=A_{\{p\}},\quad U=U_{\{p\}},\quad
+     j=j_{\{p\}}^\varnothing,\quad Z=B\times_U A .
+\]
+In $B$ use the actual input. In $A$ use $j$. The positions in $A_F$
+need not be independent over $Y$.
+
+\subsection{The required states}
+
+For a nonempty finite $F$ a table $\mathcal D=(D_i:i\in F)$ consists of
+pairwise disjoint cylinders. For each table fix a countably piecewise prefix
+bijection
+\[
+       h_{\mathcal D}:\Om\longrightarrow
+             \Om\setminus\bigcup_{i\in F}D_i .
+\]
+Partition the range into cylinders, finitely many in each key, and pair
+them with the whole source keys. The map and its inverse preserve null sets.
+Use it coordinatewise on tuples. For $G\subseteq F$ put
+$D_G=\prod_{i\in G}D_i$ and let $m_{\mathcal D,G}$ be the normalized
+product law there.
+
+\key{The first direction}
+In the $A_F$-extension specify a state $\rho_{\mathcal D}$ on the old
+algebra $Y$. For every $G\subseteq F$, finite $E$, $v\in U_{G\sqcup E}$
+and fixed cylinder box $H\subseteq\Om^E$, require
+\begin{equation}\label{rho}
+\begin{aligned}
+ &\rho_{\mathcal D}\left(
+   \int_H\int_{D_G}
+   \one_{j_Y(v)}(z,h_{\mathcal D}(w))\,dm_{\mathcal D,G}(z)\,dm_\Om^E(w)
+                 \right)\\[-1pt]
+ &\hspace{5em}=\int_H\one_{j_F^E(v)}(w)\,dm_\Om^E(w).
+\end{aligned}
+\end{equation}
+Indicators refer to random sections. The expression inside the state is
+a bounded $Y$-name. Empty products are one-point probability spaces.
+In particular $G=E=\varnothing$ says that the state takes the current
+generic truth values on $X$. For each $0<q\in Y$, nonempty region $L$
+and $\eps>0$, require that some nonempty finite $F$ and a table on $F$ exist with all cylinders in $L$,
+$m_0(L\setminus\bigcup_iD_i)<\eps$, each $m_0(D_i)<\eps$, and
+\begin{equation}\label{rhop}
+                     \val{\rho_{\mathcal D}(q)>0}_{A_F}>0 .
+\end{equation}
+The same state is used throughout each table. There are countably many
+tables in the standard indexing.
+
+\key{The reverse direction}
+In the $B$-extension specify a state $\tau$ on the old algebra $A$. For
+$v\in U_{\{p\}\sqcup E}$ and fixed boxes $H$ require
+\begin{equation}\label{tau}
+ \tau\left(\int_H\one_{j_{\{p\}}^E(v)}(w)\,dm_\Om^E(w)\right)
+     =\int_H\one_{j_Y(v)}(b_p,w)\,dm_\Om^E(w).
+\end{equation}
+On the right $b_p$ is already present in the $B$-extension. The empty
+$E$ case says that $\tau$ takes the current truth values on $U$.
+Also require
+\begin{equation}\label{taup}
+    0<a\in A\quad\Longrightarrow\quad
+     \exists g\in\GG\quad\val{\tau(ga)>0}_B>0 .
+\end{equation}
+The $g$ in \eqref{taup} acts on $A$ and fixes $j[U]$ pointwise.
+Both box identities extend to fixed Borel sets, since changes on the
+two sides are bounded by the probability of the symmetric difference.
+
+\begin{definition}\label{data}
+The preceding algebras, actions, maps \eqref{read}, and names satisfying
+\eqref{rho}--\eqref{taup} form the data of a sampler.
+A map of samplers consists of coherent equivariant complete embeddings
+on all $A_F$ commuting with \eqref{read} and preserving states in each
+square $A_G\fa A_F$. Use natural embeddings for the full input extensions.
+The values of $\rho_{\mathcal D}$ and $\tau$ on old elements are to agree
+along the maps as real names. For example, for embeddings $k:Y\to Y'$ and
+$k_F:A_F\to A'_F$ require
+$k_F(\rho_{\mathcal D}(q))=\rho_{\mathcal D}'(k(q))$ on each $q\in Y$,
+where real names are mapped by their Boolean values.
+\end{definition}
+
+\subsection{Both quotients of the amalgam}
+
+\begin{theorem}\label{both}
+With the data of Definition~\ref{data}, we have $B\fa Z$ and $A\fa Z$.
+\end{theorem}
+\begin{proof}
+In the $B$-extension mix the countably many states
+$a\mapsto\tau(ga)$ with strictly positive weights. It takes the current
+truth values on $U$ and thus factors through the classes modulo the
+$U$-generic. Write $e(a)$ for the event in $B$ that its value is positive.
+Next translate this state \emph{name} by the action on $B$ and again mix
+over the group with strictly positive weights. This leaves the truth
+values on $U$ unchanged and makes the positivity event equal to
+\[
+                         \bigvee_g ge(a)=\pi_U e(a).
+\]
+Here we used $B^\GG=U$. For every $0<u\le\pi_Ua$, apply \eqref{taup}
+to $a\wedge u$ to get $e(a)\wedge u>0$. Also $e(a)\le\pi_Ua$.
+Hence $\pi_U e(a)=\pi_U a$. This proves strict positivity on the
+old classes. By \eqref{factor} they are dense in $Z/B$, so extension
+to the completion proves $B\fa Z$.
+
+To get the other direction, for every table and $i\in F$ embed $A$ in
+$A_F$ at position $i$. In the $A_F$-extension define a state on $B$ by
+\[
+               \sigma_{\mathcal D,i}(x)
+                       =\rho_{\mathcal D}\big(m_0(K_x\mid D_i)\big).
+\]
+By \eqref{rho} for $G=\{i\}$ and $E=\varnothing$ it gives the current
+$A$ truth values on $U$. In the $A$-extension integrate this state name
+element by element against a strictly positive state on $A_F/A$. Such a
+state exists by the hypothesis on the finite system. If the value at $x$
+can be positive in $A_F$, it has a positive rational lower bound on some
+positive condition there. Projecting that condition to $A$, the integral
+is positive on a positive condition of $A$.
+
+Given $0<x\in B$, choose $0<q\in Y$, a key and $a>0$ such that $q$ forces
+the relative probability of $K_x$ in this key above $a$. Take a table
+from \eqref{rhop} on the key with omitted mass less than $a/2$. In the
+$A_F$-extension
+\[
+       \sum_{i\in F} m_0(D_i)\sigma_{\mathcal D,i}(x)
+                            \ge (a/2)\rho_{\mathcal D}(q).
+\]
+Indeed the corresponding inequality holds inside $Y$ with right side
+$(a/2)\one_q$ and we apply one positive linear functional to the sum.
+The right side can be positive, so some term can be positive. Mix the
+integrated states in $A$ over all tables and distinguished positions.
+Every positive $x$ can now have positive value. Translating the name
+and mixing over the action on $A$ gives strict positivity as before,
+using $A^\GG=j[U]$ and applying possible positivity to $x\wedge u$
+for $0<u\le\pi_U x$. This proves $A\fa Z$.
+\end{proof}
+
+\subsection{Initial data}
+
+\begin{lemma}\label{squeeze}
+It suffices to verify \eqref{rho} or \eqref{tau} on a dense Boolean
+subalgebra of the source $U_{G\sqcup E}$ or $U_{\{p\}\sqcup E}$, respectively.
+The identities then also hold for bounded real names on the source.
+\end{lemma}
+\begin{proof}
+For a fixed box both sides are monotone and finitely additive in the event,
+and have the same value on the unit. The embedding on the right is complete.
+Each event $v$ is the join of elements of the dense subalgebra below it.
+In the right prefix extension the section of the image of $v$ is the
+essential union of the sections of those images. Otherwise a condition
+forcing a positive remainder would give a nonzero element of the prefix
+followed by the full inputs, below the image of $v$ and disjoint from
+all those images.
+
+Thus finite subunions approximate the right hand integral from below to
+arbitrary accuracy, since a join in a probability algebra is achieved by
+a countable subfamily. A finite list of old elements chosen in that extension
+is itself an old list. Do the same for the complement to squeeze the left
+side between arbitrarily close bounds. No countable additivity of the
+state is used. Uniform simple approximation handles bounded real names.
+\end{proof}
+
+\begin{lemma}\label{birth}
+For $R\fa T$ the initial sampler of Lemma~\ref{sampler} exists.
+\end{lemma}
+\begin{proof}
+Work in the $R$-extension, writing $T_*=T/R$. Use
+\[
+           Y=S(T_*),\qquad A_F=S(T_*)\times T_*^F,\qquad U_E=T_*^E .
+\]
+Only forests and inputs are moved by $\GG$. Positions in $F$ are read
+by the separate product factors, and those in $E$ by sampling. To check
+\eqref{read}, first add the $T_*^F$ factors and use Lemma~\ref{forest}
+with the old label order. The resulting product is the completion of
+the same joint forcing product. Reindexing gives the specified naturality.
+The required relative states for $A_G\fa A_F$ follow from the remaining
+finite products. Use Lemmas~\ref{stateforest} and~\ref{maintain} for the
+forest and its fixed-factor extensions.
+
+Fix a table $\mathcal D$. In the $A_F$-extension choose an ultrafilter
+on the old $Y$ containing $[D_i:t]$ for each $t$ in the corresponding
+$T_*$-generic in position $i$. On the complement of the cylinders require
+also all finite forest conditions transported from the current forest
+generic by $h_{\mathcal D}$. These requirements have the finite intersection
+property by subdivision into disjoint cylinders and compatibility within
+each coordinate filter. Let the ultrafilter state be $\rho_{\mathcal D}$.
+Given a finite condition $q$ and region $L$, partition $L$ by sufficiently
+small cylinders refining the terminal requirements of $q$. On the complement
+transfer the remaining requirements of $q$ back by $h_{\mathcal D}^{-1}$.
+Only finitely many pieces are used because $q$ involves finitely many keys.
+Put the corresponding labels in the separate $T_*$ factors. The resulting
+positive rectangle forces $q$ into the chosen ultrafilter, giving \eqref{rhop}.
+For an arbitrary positive element first strengthen to a finite condition.
+
+Check \eqref{rho} for a finite Boolean combination of $T_*$-rectangles.
+At each slot strengthen successively below or to incompatibility with
+each of the finitely many labels tested there. Each pin generic contains
+a condition deciding this whole list. In the forest take a common finite
+level on each relevant key. This does not require meets in the label order.
+On $D_i$ a positive or negative decision of the tested label in the
+$i$th generic gives a whole-cylinder requirement in the ultrafilter with
+that decision. On each key used in $H$, membership of a tested label is
+clopen by a finite level decision of the current forest. Transport these
+finitely many decisions by $h_{\mathcal D}$. Together the requirements
+in the ultrafilter force the inner integral to give the same value as the
+prescribed reading on the right for the entire Boolean combination.
+Apply Lemma~\ref{squeeze} to obtain the identity on all events.
+
+For the reverse state take in the $B$-extension an ultrafilter on the old
+$A=Y\times T_*$ containing the current forest generic on the first factor
+and $F(b_p)$ on the second. These rectangular demands have the finite
+intersection property. We make no joint genericity assertion about the
+two filters. Simultaneous decisions in the sampled filter and finite
+clopen decisions on the remaining inputs again give \eqref{tau} on
+finite Boolean combinations of rectangles. Use Lemma~\ref{squeeze} to conclude.
+For $a>0$ take a positive rectangle $q\times t\le a$. The event
+$t\in F(b_p)$ is possible in $B$ and $\bigvee_g gq=1$, so some $gq$ is
+compatible with it. This gives \eqref{taup}.
+
+Restoring the prefix $R$, pull the states back by the quotient maps to
+states on the full old algebras. On the relevant prefix generics the
+sections above are exactly the quotient readings. Finite formats, tables
+and group elements witnessing possible positivity can be decided by
+strengthening an $R$-condition. We now have $X=R$, $U\simeq T$ and
+$A=Y\times_R T$, with the two claimed readings. The assertion for continuous
+functions was proved at the end of Section~\ref{sec:forest}.
+\end{proof}
+
+\section{Preserving the data}\label{sec:preserve}
+
+We verify all the operations of Lemma~\ref{sampler}. The random extensions
+require some care because the states on the two sides use different
+prefixes.
+
+\subsection{Extending a state along a random input}
+
+\begin{lemma}\label{RN}
+In a $P_0$-extension suppose that $\sigma$ is a state on an old algebra
+$L$. Let $w$ have a standard law $\gamma$ as above. Take a Borel map $h$ coded in the ground model whose pushforward law is absolutely continuous with respect to
+the law of the input appended in $L'=L*\B(S)$. In the extension by
+$P_0*\B_w$ there is a state $\sigma'$ on the old $L'$ extending $\sigma$
+such that, for each fixed box $J$ and $v\in L'$,
+\begin{equation}\label{RNid}
+       \int_J\sigma'(v)(w)\,d\gamma(w)
+        =\sigma\left(\int_J\one_{K_v}(h(w))\,d\gamma(w)\right).
+\end{equation}
+Here $\sigma'(v)$ on the left is read as a random variable in the
+$P_0$-extension. The same identity holds for old bounded real names on $L'$.
+\end{lemma}
+\begin{proof}
+In the $P_0$-extension the right hand side gives a finitely additive
+functional of $J$ on the algebra generated by fixed boxes, dominated by
+$\gamma$. Thus it is uniformly continuous in the measure distance and
+extends to the whole measure algebra, where it is countably additive.
+Use its Radon--Nikodym derivative for $\sigma'(v)$. Absolute continuity
+of the pushforward makes evaluation of sections independent of versions.
+The equations for finite additivity and normalization hold modulo null
+sets for each old instance. Hence the random extension satisfies all
+old instances at once. For an element of $L$ the derivative is constant
+with value given by $\sigma$. Uniform approximation gives the last claim.
+\end{proof}
+
+\subsection{The algebras after each operation}
+
+By Lemma~\ref{maintain} the compression requirements persist for all
+$A_F$. For the squares involving $A_G\fa A_F$ use Lemma~\ref{rules}
+and, at a continuous limit, Lemma~\ref{limits}. The fixed algebras
+$U_E$ after the four operations of Lemma~\ref{sampler} are as follows.
+\begin{center}
+\renewcommand{\arraystretch}{1.34}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Operation & New $A_F$ & New $U_E$\\
+\midrule
+Common fixed random point $r$ & $A_F*\B_r$ & $U_E*\B_r$\\
+Common product & $A_F\times_{D_0}W$ & $U_E\times_{D_0}W$\\
+Diagonal input $*$ & $\starred{A_F}$ & $U_{\{*\}\sqcup E}$\\
+Continuous limit & $\dirlim_i A_{F,i}$ & $\dirlim_i U_{E,i}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first and third rows use Fubini, \eqref{fixedrandom} and reindexing.
+The second and fourth rows use Theorem~\ref{fixed}. The same computation
+on each $(\samp{A_F}E)^\GG$ gives the new readings \eqref{read} with their
+naturality. To see this explicitly in the product row, apply
+Theorem~\ref{fixed} on the source and target sides separately and put
+\[
+          v\wedge t\ \longmapsto\ j_F^E(v)\wedge t ,
+          \qquad v\in U_{F\sqcup E},\quad t\in W .
+\]
+Since $j_F^E$ agrees with the specified inclusion on $D_0$, its argument
+and image have the same projection to $D_0$. By \eqref{rect} the formula
+defines an isomorphism on finite Boolean combinations. The two rectangle
+algebras have just been proved dense in the respective fixed algebras.
+The isomorphism extends uniquely to their completions. All reindexing
+squares commute on rectangles and hence on the completions.
+
+In the third row use the old $j_F^{\{*\}\sqcup E}$, so $*$ is
+an additional input, disjoint from the positions in $F$. In the fourth row the
+coherent isomorphisms between the fixed algebras extend to isomorphisms
+of their completions by the density proved in Theorem~\ref{fixed}.
+
+We check the compatibility and positivity of the states in each row.
+
+\subsection{A common fixed random point}
+
+For $\rho_{\mathcal D}$ use Lemma~\ref{RN} with $P_0=A_F$, $L=Y$ and
+$h=\id$. For $\tau$ take $P_0=B$, $L=A$ and $h=\id$.
+Let $v\in U_{G\sqcup E}*\B_r$. Integrate both sides of the proposed new
+\eqref{rho} over $r$ on a fixed box $J$. By \eqref{RNid} the integrated
+left side is the old state applied to a name with an additional integral
+in $r$. Inside the state only countably additive integrals occur, so
+we can move the $r$-integral to the inside. Put
+\[
+                     u=m_r(K_v\cap J).
+\]
+This is a bounded real name on $U_{G\sqcup E}$. Lifting the name by
+either complete embedding and then integrating the $r$-section gives
+the same result as lifting $u$, by absoluteness for Borel measures of
+coded sets. Thus the desired integrated equality is exactly \eqref{rho}
+for $u$, which holds by Lemma~\ref{squeeze}. Equality on all boxes $J$
+gives equality almost everywhere and hence in the random extension.
+For \eqref{tau} the same computation uses the real input $b_p$ already
+in $B$, exchanging $r$ with the other random inputs by Fubini.
+
+For \eqref{rhop}, given a new positive element take an old $q$ forcing
+its section to have measure above $a>0$. Use \eqref{rhop} for $q$ and
+the prescribed region and error. The integral of the new value over all
+$r$ is at least $a\rho_{\mathcal D}(q)$ by \eqref{RNid}. Thus the new
+value can be positive. For \eqref{taup} choose the old $g$ for such a
+$q$ on the $A$ side and use the same lower bound on $gq$ for the moved
+section.
+
+\subsection{A common product}
+
+In the $A_F\times_{D_0}W$-extension extend $\rho_{\mathcal D}$ to
+$Y\times_{D_0}W$ with the generic truth values on $W$. This is possible
+because the state on $D_0\io X$ already takes those truth values there.
+In fact a finite meet of elements of the $W$-generic has projection in
+the $D_0$-generic. Any old $Y$ element incompatible with that meet has
+state zero by the rectangle test. Thus the old state factors through the
+quotient by this filter and can be extended on that quotient.
+
+Put $Y'=Y\times_{D_0}W$ and $B'=\samp{Y'}p$. We have the separate
+complete embeddings $B\io B'$ and $W\io B'$. In the $B'$-extension
+first obtain $\tau$ from the $B$-generic. Use the $W$-generic to extend
+it to $A\times_{D_0}W$ by the same filter argument. The two generics
+agree on $D_0$, which suffices for this step. On rectangles of an old
+$U$-value with a $W$-value both identities follow directly from the
+old identities, since the extra coordinate has its generic truth value.
+Apply Lemma~\ref{squeeze}.
+
+For \eqref{rhop} strengthen a new positive element to $q\wedge t$ with
+$t\in W$ and $q\le\pi_{D_0}t$. The old event
+$\rho_{\mathcal D}(q)>0$ implies $\pi_{D_0}t$, so its positive Boolean
+value is compatible with $t$ in the common product. For \eqref{taup}
+take a positive rectangle $q\wedge t$ in $A\times_{D_0}W$ with
+$q\le\pi_{D_0}t$. Choose the old $g$ so that $z=\val{\tau(gq)>0}_B>0$.
+As $g$ fixes $D_0$ we have $z\le\pi_{D_0}t$. Thus $z\wedge t>0$ in $B'$
+by \eqref{rect}, and there the extended state gives $g(q\wedge t)$
+positive value.
+
+\subsection{A diagonal input}
+
+Write $Y^0=\starred Y$, $A_F^0=\starred{A_F}$ and $B^0=\starred B$,
+using reordering of the full inputs. For $\rho_{\mathcal D}$ take
+$P_0=A_F$, $L=Y$, $h=h_{\mathcal D}$ in Lemma~\ref{RN}. For $\tau$
+take $P_0=B$, $L=A$, $h=\id$.
+
+For $v\in U_{\{*\}\sqcup G\sqcup E}$ integrate the proposed new left side
+of \eqref{rho} over the additional input $w_*$ on a cylinder $J$.
+By \eqref{RNid} and Fubini it becomes
+\[
+ \rho_{\mathcal D}\left(
+ \int_{J\times H}\int_{D_G}
+ \one_{j_Y(v)}\big(h_{\mathcal D}(w_*),z,h_{\mathcal D}(w)\big)\,
+ dm_{\mathcal D,G}(z)\,dm_\Om^{\{*\}\sqcup E}(w_*,w)\right).
+\]
+By the old \eqref{rho} with $*$ included among the remaining inputs
+this equals the integral of the new right side on $J$. Likewise
+\eqref{tau} uses the identity change on $*$ on both sides. This
+explains the need for the extra inputs and the map $h_{\mathcal D}$ in
+the original requirements.
+
+For \eqref{rhop} let $K$ be a positive new event in $\starred Y$,
+viewed as a random section. Given a nonempty region $L_0$ and error $\eps$,
+choose a cylinder $H$ in a sufficiently fine partition and an old $q>0$
+forcing relative mass of $K$ in $H$ above $a>0$. Make
+$L_0\setminus H$ nonempty and $m_0(L_0\cap H)<\eps/2$. Apply the old
+\eqref{rhop} on $L_0\setminus H$ with error below $\eps/2$. The range
+of $h_{\mathcal D}$ then includes $H$ and its inverse has only finitely
+many pieces there. Thus $q$ forces a fixed positive lower bound on
+$m_\Om(h_{\mathcal D}^{-1}K)$. Equation~\eqref{RNid} yields possible
+positivity of the new state. For \eqref{taup} first choose an old $q$
+forcing a positive lower bound on one key and then an old $g$ witnessing
+\eqref{taup}. Its fixed finite prefix replacement has bounded positive
+density ratios on that key, so the moved section still has a positive
+lower bound on $gq$. Apply \eqref{RNid} again.
+
+\subsection{Continuous limits and the size bound}
+
+In the $A_F$-extension take the compatible values of the earlier
+$\rho_{\mathcal D}$ on the dense union of old $Y_i$, and extend the
+state to $Y$. In the extension by $B=\samp Yp$ one has each of the
+early $B_i=\samp{Y_i}p$ generics, since each $B_i$ embeds completely
+in $B$. The old values of $\tau$ agree on the dense union of the
+$A_i$ and likewise extend to $A$. Only density on the $A$ side was
+used here. We have made no identification of $B$ with the completion
+of the union of the $B_i$.
+
+For old $v$, the section integrals are old bounded names, so both
+identities persist on them. Theorem~\ref{fixed} gives density in the
+source fixed algebras, and Lemma~\ref{squeeze} gives the identities on
+all events. A positive $q$ or $a$ contains an early positive element,
+so both possible positivity requirements persist.
+
+Under CH, at birth from a $T$ of size at most $\la$ with a strictly
+positive state, the finite conditions and finite products have dense
+presentations of size at most $\la$. Subsequent operations with the size
+bounds in Lemma~\ref{sampler} preserve this density bound by rectangles,
+countable names for random conditions, and unions. Since the new $Y$
+carries a strictly positive state, so do the $A_F$ by $Y\fa A_F$, and
+the full random extensions do as well. All the completions therefore
+have size at most $\la^{\aleph_0}=\la$. Actions, embeddings and the
+specified states use at most $\la$ Boolean values, as there are countably
+many standard index sets and tables and the states are named value by
+value. The condition on arbitrary strictly positive states in a square
+requires only the extension property, with no list of all these states
+in the code.
+
+\begin{proof}[Completion of the proof of Lemma~\ref{sampler}]
+Definition~\ref{data} gives composable maps. Theorem~\ref{both} proves
+\eqref{two}, Lemma~\ref{birth} provides the initial data, and the four
+operations were just verified. Applying the diagonal input operation first
+gives fixed algebra $U$. The common product over this $U$ with $A$ gives
+\eqref{activate}, with the indicated maps. This proves Lemma~\ref{sampler}
+and discharges the last premise of the main theorem.
+\end{proof}
+
+\subsection{The two outer measure witnesses}
+The set $W=\bigcup_{\al<\la}H_{g_\al}$ of Proposition~\ref{addN} has full
+$m$-outer measure, but \eqref{small} makes every subset of it of size
+at most $\ka$ null. Thus $|W|=\chi$. The guard set has size $\ka$ and
+full $m$-outer measure, and its intersection with $W$ is null.
+In fact any probability $\nu$ witnessing \eqref{large} for $W$ is singular
+to $m$. Let $Y$ be the selected subset and choose a countable subunion
+$H$ of the $H_{g_\al}$ of largest $\nu$-measure, by taking the union of
+a sequence approaching the supremum. Then all $H_{g_\al}\setminus H$ are
+$\nu$-null. The change of measure in Lemma~\ref{reduction} and \eqref{small}
+give $\nu^*(Y\setminus H)=0$. Thus $\nu(H)=1$ while $m(H)=0$.
+
+\section*{Use of AI and verification status}
+OpenAI Codex was used to develop the argument, write the manuscript
+and check the proofs in several rounds of AI-assisted review.
+No part of the argument has yet been checked and understood by a human.
+A Lean formalization is in progress. The relative consistency theorem
+has not been formally verified.
+
+\begingroup
+\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{3pt}
+\raggedright
+\bibitem{CM}
+M.~A. Cardona and D.~A. Mej\'ia,
+\emph{On cardinal characteristics of Yorioka ideals},
+\href{https://arxiv.org/abs/1703.08634}{arXiv:1703.08634}.
+\bibitem{Goto}
+T.~Goto,
+\emph{Forcing and cardinal invariants of universally null sets},
+\href{https://arxiv.org/abs/2607.12936v4}{arXiv:2607.12936v4} (2026).
+\bibitem{Grz}
+E.~Grzegorek,
+\emph{Solution of a problem of Banach on $\sigma$-fields without continuous
+measures}, Bull. Acad. Polon. Sci. S\'er. Sci. Math. \textbf{28}
+(1980), 7--10.
+\bibitem{MS}
+H.~Mildenberger and S.~Shelah,
+\emph{Changing cardinal characteristics without changing
+$\omega$-sequences or cofinalities},
+\href{https://shelah.logic.at/papers/684/}{Sh:684}.
+\end{thebibliography}
+\endgroup
+
+\noindent\small\copyright\ 2026 Haoxuan Ye.
+Licensed under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+\end{document}

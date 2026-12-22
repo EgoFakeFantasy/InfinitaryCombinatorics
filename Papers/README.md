@@ -4,10 +4,11 @@
 
 ## 中文
 
-两篇论文共用根目录的 Lake 项目。在仓库根目录运行 `./verify.ps1`，即可核对陈述、快照和证明依赖。目录按论文归档，每篇的证明范围以对应的覆盖表为准。
+三篇论文共用根目录的 Lake 项目。在仓库根目录运行 `./verify.ps1`，即可核对陈述、快照和证明依赖。目录按论文归档，每篇的证明范围以对应的覆盖表为准。
 
 | 论文 | Lean 入口 | 证明范围 |
 | --- | --- | --- |
+| [普遍零测集的加性](Formalizations/UniversalNull/README.md) | [Formalizations.UniversalNull](Formalizations/UniversalNull.lean) | 部分形式化。已在对象 ZFC 中证明任意无原子概率的图表示、相对森林的不动代数与压缩。[相对一致性证明的剩余缺口](Formalizations/UniversalNull/GOAL_AND_GAPS.md)。 |
 | [R0 · Replacement, traces and extensions](Formalizations/R0/README.md) | [Formalizations.R0](Formalizations/R0.lean) | [论文对应表](Formalizations/R0/PAPER_COVERAGE.md)列出规模谱、替换、迹集和扩张定理。[原始快照](Formalizations/R0/Snapshot/)与论文放在一起。 |
 | [FI MAD 独立性 · Weak separation and finite-trace coding](Formalizations/FIMAD/Manuscript/FI_MAD_independence.pdf) | [Formalizations.FIMAD](Formalizations/FIMAD.lean) | 已证 CH 下的存在性及 s < ap 下的不存在性。完整独立性还需要相对一致性等步骤，详见[覆盖表](Formalizations/FIMAD/README.md)和[论文源码](Formalizations/FIMAD/Manuscript/main.tex)。 |
 
@@ -23,10 +24,11 @@ import Formalizations.FIMAD.Main
 
 **Paper formalizations**
 
-Both papers use the root Lake project. Run `./verify.ps1` there to check statements, snapshot integrity and proof dependencies. Public Lean imports are unchanged.
+All three papers use the root Lake project. Run `./verify.ps1` there to check statements, snapshot integrity and proof dependencies. Public Lean imports are unchanged.
 
 | Paper | Entry and scope |
 |---|---|
+| [Additivity of universal nullity](Formalizations/UniversalNull/README.md) | [Lean entry](Formalizations/UniversalNull.lean). Partial formalization in object ZFC, including arbitrary atomless probabilities, the relative forest, its fixed algebra and compression. [Remaining obligations for relative consistency](Formalizations/UniversalNull/GOAL_AND_GAPS.md). |
 | [R0](Formalizations/R0/README.md) | [Paper](Formalizations/R0/Paper.lean) covers the spectrum, replacement, traces and extension. See the [snapshot](Formalizations/R0/Snapshot/) and [expanded R0 checks](Formalizations/R0/CheckR0.lean). |
 | [FI MAD](Formalizations/FIMAD/README.md) | [Main](Formalizations/FIMAD/Main.lean) proves existence under CH and nonexistence under 𝔰 < ap. The [paper](Formalizations/FIMAD/Manuscript/FI_MAD_independence.pdf) uses additional relative consistency results. The coverage table separates these from the Lean proofs. |
 

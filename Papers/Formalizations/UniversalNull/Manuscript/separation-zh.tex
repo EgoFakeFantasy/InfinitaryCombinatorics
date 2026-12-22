@@ -1,0 +1,1610 @@
+% XeLaTeX or Tectonic.  This file is self-contained.
+\documentclass[a4paper,11pt]{article}
+\usepackage[top=25mm,bottom=24mm,left=25mm,right=25mm,headheight=15pt,headsep=8mm]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools,booktabs,array,xcolor}
+\usepackage{xeCJK}
+\IfFontExistsTF{SimSun}{
+  \setCJKmainfont[BoldFont=SimHei]{SimSun}
+  \setCJKsansfont[BoldFont=Microsoft YaHei Bold]{Microsoft YaHei}
+}{
+  \setCJKmainfont[BoldFont=FandolHei-Regular]{FandolSong-Regular}
+  \setCJKsansfont{FandolHei-Regular}
+}
+\usepackage{fancyhdr}
+\definecolor{ink}{HTML}{142F44}
+\definecolor{jade}{HTML}{07665E}
+\definecolor{muted}{HTML}{496577}
+\usepackage[unicode,colorlinks=true,urlcolor=jade,citecolor=jade,linkcolor=jade,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={零测理想与普遍零测理想的加性可以分离},pdfsubject={Goto 问题 6.3 的相对一致性证明}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{muted} 零测理想与普遍零测理想的加性}
+\fancyhead[R]{\sffamily\small\color{muted} \nouppercase{\leftmark}}
+\fancyfoot[L]{\sffamily\small\color{muted} Open Problems in Mathematical Logic \,\, / \,\, 24}
+\fancyfoot[R]{\sffamily\small\color{muted}\thepage}
+\renewcommand{\sectionmark}[1]{\markboth{\thesection\quad #1}{}}
+\renewcommand{\headrulewidth}{0.32pt}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0.25em}
+\linespread{1.10}
+\setlength\emergencystretch{2em}
+\raggedbottom
+\clubpenalty=6000
+\widowpenalty=6000
+\allowdisplaybreaks[1]
+\newtheoremstyle{zh}{.65em}{.45em}{\normalfont}{}{\sffamily\bfseries\color{ink}}{}{.7em}{}
+\theoremstyle{zh}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{prop}[theorem]{命题}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{cor}[theorem]{推论}
+\newtheorem*{mainthm}{主定理}
+\renewcommand{\proofname}{\sffamily\bfseries\color{jade}证明}
+\newcommand{\key}[1]{\par\smallskip\noindent\textbf{\color{ink}#1}\quad}
+\newcommand{\C}{2^\omega}
+\newcommand{\Null}{\mathcal N}
+\newcommand{\UN}{\mathcal{UN}}
+\newcommand{\frc}{\mathfrak c}
+\newcommand{\frd}{\mathfrak d}
+\newcommand{\two}{\mathbf 2}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\D}{\mathbb D}
+\newcommand{\B}{\mathbb B}
+\newcommand{\R}{\mathbb R}
+\newcommand{\al}{\alpha}
+\newcommand{\la}{\lambda}
+\newcommand{\ka}{\kappa}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\io}{\lessdot}
+\newcommand{\fa}{\mathrel{\lessdot_{\!\mathrm{fa}}}}
+\newcommand{\Om}{\Omega}
+\newcommand{\GG}{\Gamma}
+\newcommand{\val}[1]{\left\Vert #1\right\Vert}
+\newcommand{\dirlim}{\mathop{\mathrm{limdir}}}
+\newcommand{\samp}[2]{#1\langle #2\rangle}
+\newcommand{\starred}[1]{\samp{#1}{*}}
+\newcommand{\prob}{\operatorname{Pr}}
+\DeclareMathOperator{\add}{add}
+\DeclareMathOperator{\non}{non}
+\DeclareMathOperator{\cov}{cov}
+\DeclareMathOperator{\cof}{cof}
+\DeclareMathOperator{\RO}{RO}
+\DeclareMathOperator{\id}{id}
+\numberwithin{equation}{section}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\sffamily\small\color{jade} 集合论研究稿 \quad / \quad 2026 年 12 月 20 日 \quad / \quad 第三稿 \hfill Goto，问题 6.3}
+\par\smallskip\noindent{\color{jade}\rule{\linewidth}{.9pt}}
+\begin{center}
+{\sffamily\bfseries\LARGE\color{ink} 零测理想与普遍零测理想的加性可以分离}\\[.85em]
+{\large $\add(\Null)=\aleph_1<\add(\UN)=\aleph_2<\cov(\UN)=\frc=\aleph_3$}
+\end{center}
+
+\noindent\textbf{摘要}\quad
+从 GCH 出发构造一个强迫扩张，回答 Goto \cite[问题 6.3]{Goto} 的一致性问题。
+在该扩张中，落在 $\aleph_1$ 个 Haar 零集的并内、大小至多 $\aleph_2$ 的集仍是 Haar 零集。
+另一方面，每个大小 $\aleph_3$ 的点集都含有一个 $\aleph_2$ 大小的子集，对某个连续函数推前的无原子概率具有外测度一。
+两个性质一起给出普遍零测理想的加性下界。
+构造用一族小规模的完备布尔代数，允许在已有零集码下方插入新的取样值。
+取样的两侧通过同一不动代数相接。两个方向分别构造有限可加概率，以保证反复插入及取极限后所需的链条件。
+
+\section{问题和证明路线}\label{sec:intro}
+
+在 Cantor 空间 $C=\C$ 上记 Haar 概率为 $m$，外测度为 $m^*$。
+$\Null$ 是 $m$ 的外零集理想。$\UN$ 由满足下式的集合组成
+\[
+ X\subseteq C,\qquad
+ \forall\mu\ \bigl(\mu\text{ 是 } C\text{ 上的无原子 Borel 概率}
+       \ \Longrightarrow\ \mu^*(X)=0\bigr).
+\]
+$\add(\mathcal I)$ 是并离开理想 $\mathcal I$ 所需的最少成员数，
+$\non(\mathcal I)$ 是不属于理想的集的最小大小，
+$\cov(\mathcal I)$ 是覆盖全空间所需的最少成员数，
+$\cof(\mathcal I)$ 是按包含序共尾的子族的最小大小。
+
+\begin{mainthm}
+若 ZFC 一致，则 ZFC 与以下各式的合取一致
+\[
+\begin{aligned}
+ \add(\Null)&=\aleph_1,\\
+ \add(\UN)&=\non(\Null)=\aleph_2,\\
+ \cov(\UN)&=\cof(\Null)=\frd=\frc=\aleph_3.
+\end{aligned}
+\]
+这里 $\frd$ 是 $\omega^\omega$ 关于最终支配的支配数。
+\end{mainthm}
+
+记 $\la=\aleph_1,\ \ka=\aleph_2,\ \chi=\aleph_3$。核心是让下列两条在同一个终模型中成立。
+\begin{align}
+ & |Z|\le\ka,\quad Z\subseteq\bigcup_{\xi<\la} H_\xi,\quad H_\xi\in\Null
+          \quad\Longrightarrow\quad Z\in\Null, \tag{S}\label{eq:small}\\
+ & X\subseteq C,\quad |X|=\chi
+   \quad\Longrightarrow\quad
+   \exists Y\subseteq X\ \exists\mu\quad |Y|=\ka,\quad \mu^*(Y)=1 .
+   \tag{L}\label{eq:large}
+\end{align}
+在 \eqref{eq:large} 中 $\mu$ 必须是无原子 Borel 概率。
+此时每个普遍零测集大小至多 $\ka$。
+取 $\la$ 个这样的集及任意无原子概率，先把概率空间按模零 Borel 同构搬到 Haar 空间，再用 \eqref{eq:small} 即可。
+这一步的量词包括强迫新加的集合族和新测度，详见第~\ref{sec:finish}~节。
+
+\key{两种规模的控制}
+先加 $\la$ 个 Cohen 函数。接着用一个 $<\ka$ 分配、$\chi$-cc 的准备强迫 $\D$ 安排一个 ccc 代数 $P$。
+准备条件是大小 $\le\la$ 的图，包含一个顶代数 $Q$ 和按良序排列的截点
+$X_s\io Y_s\io Q$。图的增长使用完全嵌入。
+最终每批至多 $\la$ 个实数名可放进一个图，至多 $\ka$ 个实数名所读的标签则在 $\chi$ 内有界。
+对一个有界的点名族，只须在更高的某一处放入一个零集码，承诺捕捉低处落进所给 $\la$ 个零集的每个点。此承诺在扩大低处时仍要有效。
+
+\key{怎样使一个大集失去普遍零测性}
+把 $\chi$ 个互异点名按支撑抽成具有共同初段的同型余瓣。
+在 $\ka$ 瓣的极限处放一个取样器。它产生连续函数 $f:C\to C$，使 $f_*m$ 无原子。
+以后遇到任一正测紧集名 $K$，可在取样器前插入尚未使用的一瓣，
+使该瓣的指定点恰为 $f(b)$，其中 $b$ 是在当前整个 $Q$ 之后加入的完整随机点。
+因此可加强使 $b\in f^{-1}(K)$。这个 $f$ 在各次检验中保持不变。
+
+\key{两个技术问题}
+第一，前缀增长后，重新计算的完整随机代数可能包含大量此前没有的条件。
+第~\ref{sec:compression}~节只证明所需的不动代数有正确的连续性。
+第二，指定样本和值域在若干次插入以后一般已不独立。
+第~\ref{sec:states}~节用两个方向的状态证明一个相对强迫乘积在两侧都有带严格正有限可加概率的商。
+第~\ref{sec:charts}、\ref{sec:moves}~节的图保留这些引理确实需要的资料。
+读者也可先看第~\ref{sec:prep}~节以后的强迫论证，再按用到的图操作回查。
+
+\key{与已知上界的关系}
+Goto \cite[定理 5.17、5.18]{Goto} 对有严格正有限可加概率的强迫给出良性结论，
+并在满足相应条件的长有限支撑迭代中得到 $\add(\mathcal{SN},\Null)$ 的上界。
+这里 $\mathcal{SN}$ 为强零测理想，混合加性指并离开 $\Null$ 所需的最少 $\mathcal{SN}$ 成员数。
+本文在每个小图上使用有限可加概率。末端 $P$ 来自准备泛型给出的有向系。
+构造中没有一条覆盖全系、在每个极限都取有限支撑直接极限的指定迭代。
+特别地，遇到一个新正测紧集名时，会在已经使用的取样标号下方增添资料。
+
+\section{完全嵌入、商与有限可加概率}\label{sec:ba}
+
+用 $M\io H$ 表示带指定完全嵌入的完备布尔代数，允许相等。
+通常把像看成子代数。用 $H_{>0}$ 表示正部，$\two$ 表示平凡强迫的代数。符号 $*$ 表示两步迭代。
+所有强迫乘积都指偏序乘积后取布尔完备化。两代数在 $M$ 上的相对积记作
+\[
+ H\times_M K=M*\big((H/M)\times(K/M)\big).
+\]
+商 $H/M$ 在 $M$ 扩张中计算，可用旧元的商类作稠密呈现。
+向 $M$ 的投影 $\pi_M h$ 是含 $h$ 的最小 $M$ 元，
+即 $\pi_M h\wedge u>0$ 恰当 $h\wedge u>0$，其中 $u\in M$。
+投影保任意并。旧元 $h$ 在商中正的真值为 $\pi_M h$。
+在相对积中用 $h\wedge k$ 表示两个坐标像的交。这些矩形稠密，且
+\[
+    h\wedge k>0\quad\Longleftrightarrow\quad\pi_M h\wedge\pi_M k>0 .
+\]
+稠密性可在 $M$ 扩张中先取两个旧元的商类，再缩小 $M$ 条件决定这两个旧元。
+同一约定适用于在外扩张中使用一个旧偏序的情形。用旧条件作稠密呈现，完备化在当时模型中计算。
+特别地，若 $M\io L\io H$，则
+\begin{equation}\label{eq:factor}
+    (H\times_M K)/L \quad\text{在 $L$ 扩张中等价于}\quad
+    (H/L)\times(K/M)^{\mathrm{old}} .
+\end{equation}
+这里上标 $\mathrm{old}$ 表示 $M$ 扩张中的偏序。这是先在 $M$ 扩张中把 $H/M$ 分解为
+$(L/M)*(H/L)$，再把不依赖 $L/M$ 的因子移到第二步。
+相应地，若把 $L$ 也换为 $L\times_M K$，则顶的商只剩旧的 $H/L$。
+
+\begin{definition}\label{def:state}
+布尔代数上的\textbf{状态}是取非负值的归一化有限可加概率。
+若每个非零元取值都正，则称为严格正状态。写 $M\fa H$ 表示 $M\io H$ 且
+$M$ 强制 $H/M$ 具有严格正状态。
+\end{definition}
+状态对有界实名的积分由在有限布尔分割上的简单函数一致逼近定义。
+它是正线性泛函，保持强迫成立的弱不等式。
+外扩张中作用于旧代数的状态也可如此积分旧的有界实名。
+状态可延拓到包含该代数的任何布尔代数，对有限分割分配质量后用紧性即可。
+稠密子代数上的严格正状态延拓到完备化后仍严格正。
+有严格正状态的代数满足 ccc，因为取值大于 $1/n$ 的两两不交元至多有 $n$ 个。
+有限个有严格正状态的代数的强迫乘积也有。在矩形代数上先取乘积概率，非零元含正矩形，再延拓。
+
+若 $M\fa H\fa K$，则 $M\fa K$。在 $M$ 扩张中，用 $H/M$ 的严格正状态对
+$K/H$ 的严格正状态名逐元积分。若某元的投影非零，则在某非零条件下其条件值有正的有理下界，积分为正。
+又若 $M\fa K$ 且 $M\io H\io K$，则 $M\fa H$，因为可以限制状态。
+这里没有推出 $H\fa K$。
+
+\begin{definition}\label{def:square}
+对指定嵌入的交换方块
+\begin{equation}\label{eq:square}
+ \begin{array}{ccc}
+ M&\longrightarrow&H\\[-2pt]
+ \big\downarrow&&\big\downarrow\\[-2pt]
+ M'&\longrightarrow&H'
+ \end{array}
+\end{equation}
+称它\textbf{正确}，若旧 $h\in H$ 向 $M'$ 的投影就是其 $M$ 投影的像。
+称它\textbf{保状态}，若它正确，且在 $M'$ 扩张里，$M$ 扩张中的任一旧 $H/M$ 严格正状态都能延拓到
+$H'/M'$ 的严格正状态。延拓要求逐个 $h\in H$ 的商类取值不变。
+\end{definition}
+正确性保证旧商类的有限布尔运算和正性均保持。这里没有要求旧商的任一极大反链仍为极大。
+保状态可对每个旧状态名逐一检验，并沿竖直方向复合。
+在中间模型中得到的延拓名可由强迫最大原理选定。
+
+\subsection{随机点的约定}
+
+记 $\B(S)$ 为标准概率空间 $S$ 的 Borel 测度代数。
+$L*\B(S)$ 总在 $L$ 的整个扩张中计算随机代数。
+每个事件 $v$ 可写成随机截面 $K_v$，即 $L$ 上一个取值于测度代数的名字，允许空截面。
+写成有界函数时也用同一记法。
+有限个完整随机点依 Fubini 定理可以交换并合成联合随机点。
+
+$L\io L'$ 时有自然的完全嵌入 $L*\B(S)\io L'*\B(S)$，保留同一个随机点。
+这是因为在较小的扩张里随机代数的极大反链可数且并余零，任何更大扩张对旧 Borel 码重算测度仍成立。
+以下有时先作满支撑的可数离散选择再加 Cantor 随机点，这相当于在可数多个键的直和上用完整随机代数。
+对任一 Borel 名，先在所给前缀扩张中取读法，以后按码重解释。
+在比较投影时同样的规则也适用于前缀扩张中的新 Borel 码。
+
+\begin{lemma}[完整随机输入与有限矩形]\label{lem:finite}
+设 $D_0\io L,\ D_0\io W$，令 $L'=L\times_{D_0}W$。
+在 $L'*\B(S)$ 中分别使用 $L*\B(S)$ 和 $W$ 的自然完全嵌入。
+给 $z\in L*\B(S)$ 及 $v\in W$，则
+\begin{equation}\label{eq:finite}
+ z\wedge v>0\quad\Longleftrightarrow\quad
+            \pi_{D_0}z\wedge\pi_{D_0}v>0 .
+\end{equation}
+因此矩形的有限布尔组合在这里与在 $(L*\B(S))\times_{D_0}W$ 中有相同的零元判据。
+\end{lemma}
+\begin{proof}
+$z$ 在 $L'$ 上的投影为 $\val{m_S(K_z)>0}_{L'}$。
+同一截面的测度在扩大前缀后不变，所以这个投影就是 $\pi_L z$ 的像。
+与 $v$ 的相容性遂归结为 $L'$ 本身的矩形判据。任一有限布尔组合是有限多个矩形的并。
+\end{proof}
+
+这里不能一般地把 $(L*\B(S))\times_{D_0}W$ 的整个完备化按自然坐标完全嵌入 $L'*\B(S)$。
+例如 $D_0=L=\two$，$W$ 加 Cohen 函数 $c$，$S=C$。
+在普通乘积中可先取随机点再加 Cohen 函数，该点落在第~\ref{sec:shell}~节的 $N_c$ 内。
+若在 $c$ 之后取完整随机点，它就避开 $N_c$。
+第~\ref{sec:compression}~节先证不动部分的矩形稠密，才对那个部分取完备化。
+
+\begin{lemma}[三个基本方块]\label{lem:basic}
+下列操作给出保状态方块。
+\begin{enumerate}
+\item $M$ 固定，$H\fa H'$。
+\item $M$ 和 $H$ 各自同接一枚完整随机点，嵌入使用同一输入。
+\item 对 $D_0\io M$ 和 $D_0\io W$，取
+$M'=M\times_{D_0}W,\ H'=H\times_{D_0}W$。
+\end{enumerate}
+若已知一个方块保状态，则可把右下角缩至包含 $M'$ 和旧 $H$ 的任一完全子代数。
+也可在右下角接一个商带严格正状态的扩张。
+\end{lemma}
+
+\begin{proof}
+第一项由迭代积分得出，缩小与再扩大由限制和迭代积分得出。
+第三项在 $D_0$ 扩张中是普通乘积，正确性由矩形判据。
+先在 $M$ 扩张中取旧商 $H/M$，再加 $W/D_0$ 泛型。旧商的偏序在新商中稠密，保留旧状态后延拓即可。
+
+第二项在 $M$ 扩张中写 $T=H/M$，只须比较 $T$ 与 $(T*\B(S))/\B(S)$。
+每个旧 $t\in T_{>0}$ 与每个正的地模随机事件相容，故正确。
+固定 $T$ 的严格正状态 $\sigma$，对 $v\in T*\B(S)$ 和地模 Borel 集 $E$ 定义
+\[
+ \eta_v(E)=\sigma\bigl(m_S(E\cap K_v)\bigr).
+\]
+此处 $\sigma$ 作用于 $T$ 上的有界实名。
+$\eta_v$ 有限可加且被 $m_S$ 控制，所以可列可加。设 $f_v$ 为其 Radon--Nikodym 导数，取 Borel 版本。
+若 $v\wedge E>0$，某个 $T$ 正条件强制交测度有正有理下界，因此 $\eta_v(E)>0$，反之也成立。
+于是 $\{f_v>0\}$ 恰是 $v$ 向地模随机代数的投影。
+在随机扩张中对旧元商类取值 $f_v(r)$。
+由截面的有限加法，所有旧的有限可加性等式均在随机代数中模零成立。
+它们在随机扩张中对旧元同时成立，因为每个固定旧实例的布尔值都是一。
+投影公式给出商上良定性和严格正性。旧 $t$ 的导数是常值 $\sigma(t)$，故所求延拓成立。
+\end{proof}
+
+\begin{lemma}[连续的直接极限]\label{lem:limit}
+设 $(M_i\io H_i:i<\theta)$ 是带指定完全嵌入的连续增长链，所有竖直方块保状态。
+上下两层各取代数并的布尔完备化 $M,H$。则 $M\io H$，到极限的方块都保状态。
+若各 $M_i\fa H_i$，则 $M\fa H$。
+\end{lemma}
+
+\begin{proof}
+直接极限里每个早期代数完全嵌入，因为其极大反链在任何后来一步都预稠密。
+旧 $h\in H_i$ 的旧投影是它向 $M$ 的归约。
+事实上，$M$ 中与该投影相容的正元可在交中取一个晚期正元，按那一步的正确性与 $h$ 相容。
+这说明下层稠密并中的极大反链在上层预稠密，给出完全嵌入及正确性。
+
+在 $M$ 扩张里各步的商类之并在 $H/M$ 中稠密。
+因为每个 $h$ 是所含早期元的上确界，投影保并，若 $\pi_M h$ 在泛型里，某个这样的早期元的投影也在其中。
+从任何给定早期状态名起，按链递归选取延拓名。
+后继步用保状态条件，在每个中间极限用该层下方泛型求出所有先前状态，先在商的稠密并上取相合的值，再延拓。
+连续性即指中间极限也取上述直接极限。这样每一步的状态都是该步下层扩张中的对象。
+在末端作同样操作即证。
+\end{proof}
+
+\subsection{可数群和不动代数}
+
+群 $G$ 对 $Y$ 的作用均指布尔自同构作用。若 $X=Y^G$ 是不动代数，则
+\begin{equation}\label{eq:orbit}
+ \pi_X y=\bigvee_{g\in G}gy .
+\end{equation}
+右边不动，并且被任何大于等于 $y$ 的不动元包含。
+因此等变完全嵌入对不动代数给出正确方块。等变直接极限的不动代数是旧不动代数的直接极限，
+因为每个不动正元含有早期正元，进而含有这个早期元的轨道并。
+若 $G$ 固定 $D_0\io X$ 及新因子 $W$，则
+$(Y\times_{D_0}W)^G=X\times_{D_0}W$，对稠密矩形取轨道并即可。
+
+若 $G$ 固定一枚新完整随机点 $r$，则
+\begin{equation}\label{eq:fixedrandom}
+ (Y*\B_r)^G=X*\B_r .
+\end{equation}
+对不动事件的截面求与每个固定开闭集的交测度，所得所有实数名由 $G$ 固定，故其有理切均在 $X$ 中。
+这些数在 $X$ 扩张中能恢复截面模零。例如按二进层取条件密度大于 $1/2$ 的小柱之并，再取测度距离极限。
+收敛性只涉及这些数，在两层间绝对。此论证也适用于可数多个键及有限个随机点。
+
+\section{一个零集码的承诺}\label{sec:shell}
+
+对每个 $j<\omega$，固定无重复枚举所有满足 $m(W)<2^{-j-1}$ 的开闭集。
+由 $c\in\omega^\omega$ 的第 $j$ 项选出 $W_j(c)$。记
+\[
+ O_l(c)=\bigcup_{j\ge l}W_j(c),\qquad N_c=\bigcap_l O_l(c).
+\]
+$N_c$ 总是 Haar 零的 $G_\delta$ 集。称下列资料为一个零壳。
+在 $X\io Y$ 上有 $Y$ 名 $c$、一列至多 $\la$ 个 $X$ 名的 Borel Haar 零集 $H_i$，
+以及 $Y$ 上的一个可数群作用，$X=Y^G$。要求 $Y$ 强制 $c$ 不被任何 $X$ 扩张中的函数最终支配，
+并对每个 $X$ 名的 Borel 概率 $\mu$ 及所有 $i,l$ 有
+\begin{equation}\label{eq:promise}
+ Y\Vdash\quad \mu(H_i)=1 \ \Longrightarrow\ \mu(O_l(c))=1.
+\end{equation}
+此处允许有原子的概率，尤其允许 Dirac 概率。所需的零集可全部用 $G_\delta$ 码。
+
+\begin{lemma}\label{lem:shell}
+给 $X$ 和这列零集名，可以取 $Y=X*\mathbb C$，其中 $\mathbb C$ 加一枚 Cohen 函数。
+零壳在同接完整随机点、在 $D_0\io X$ 上共同作相对乘积、取等变直接极限时保持。
+这些操作都保留原来的码，群在前两种操作中不动新因子。
+\end{lemma}
+
+\begin{proof}
+初生时用有限字强迫，群为各坐标的有限置换群的直和。
+任意两字可在置换后相容，故在 $X$ 扩张中不动代数平凡。
+Cohen 函数无界。每个旧紧 Haar 零集都可装入某一未定的足够晚的 $W_j(c)$，这是对每个 $l$ 的稠密要求。
+由概率内正则性得到 \eqref{eq:promise}。
+
+同接随机点时，在 $X$ 扩张中取新概率名的 Borel 读法 $r\mapsto\mu_r$。
+设 $E=\{r:\mu_r(H_i)=1\}$。如 $E$ 有正概率，取其上归一化的平均律 $\mu_*$。
+$\mu_*(H_i)=1$，故在 $Y$ 扩张中 $\mu_*(O_l(c))=1$。
+平均律恒等式先在可数个开闭集上保持，再由测度唯一性用于新开集。
+因此几乎每个 $r\in E$ 都满足所求结论。若 $E$ 零测则蕴含自动成立。
+同时，随机强迫是 $\omega^\omega$-bounding，对每个函数名逐项取尾概率小于 $2^{-n}$ 的界即可。
+故旧 $c$ 仍无界。
+
+下面统一处理普通相对乘积与直接极限，写 $X',Y'$ 为新两层。
+这里仅有旧点被覆盖这一事实不够。下层增长时还会出现新的概率和新的点。
+若 \eqref{eq:promise} 失败，可取非零条件强制
+\[
+ \mu(H_i)=1,\qquad \mu(O_l(c))\le 1-\eps
+\]
+其中 $\eps>0$ 有理，$\mu$ 是 $X'$ 名。
+在乘积情形取一个矩形 $y\wedge v$，$y\in Y_{>0}$，$v$ 是所加因子的条件，并令 $y\le\pi_{D_0}v$。
+在极限情形取一个早期 $y$，以其所在步为旧的 $X,Y$，置 $v=1$。
+在这两种情形下对每个 $0<z\le y$ 属于 $Y$，
+\begin{equation}\label{eq:rectproj}
+ \pi_{X'}(z\wedge v)=\pi_X z\wedge v .
+\end{equation}
+乘积用矩形投影，极限用 \eqref{eq:orbit}。
+
+在含 $y$ 的 $Y$ 泛型扩张中看 $X$ 扩张。
+在后者中，$v$ 在 $X'/X$ 内非零且强制 $\mu(H_i)=1$。
+取概率空间中 $\mu$ 在 $v$ 下的可能值闭集 $K$，即删掉被 $v$ 强制避开的所有基本开球。
+$v$ 强制 $\mu\in K$。集合 $K\cap\{\eta:\eta(H_i)=1\}$ 为非空 Borel 集，
+故在 $X$ 扩张中已有成员 $\mu_0$，这里用 Borel 码非空性的绝对性。
+由原承诺，在 $Y$ 扩张中可取开闭 $L\subseteq O_l(c)$ 使 $\mu_0(L)>1-\eps$。
+$L$ 是有限资料。因 $\mu_0\in K$，商条件 $v$ 的某加强可强制 $\mu(L)>1-\eps$。
+具体地，置 $x'=v\wedge\val{\mu(L)>1-\eps}_{X'}$，则 $\pi_X x'$ 在当前 $X$ 泛型中。
+缩小到 $0<z\le y$ 以决定 $L$，并使 $z\le\pi_X x'$ 且 $z\Vdash L\subseteq O_l(c)$。
+于是 $\pi_X z\wedge x'>0$。由 $x'\le v$ 和 \eqref{eq:rectproj}，得 $z\wedge x'>0$，矛盾。
+
+同理若 $y\wedge v$ 强制从 $n_0$ 起 $c(n)\le h(n)$，其中 $h$ 为 $X'$ 名，
+在 $X$ 扩张中于 $\pi_X y$ 下，对每个 $n\ge n_0$ 选一个 $v$ 在 $X'/X$ 中可使 $h(n)$ 取到的数 $k_n$。
+则 $y$ 强制 $c(n)\le k_n$，否则对一个违反该式的加强用 \eqref{eq:rectproj} 即得矛盾。
+所得旧函数违反原无界性。这里逐项使用相容性，没有要求一个商条件同时决定所有 $k_n$。
+\end{proof}
+
+\section{森林取样与不动代数}\label{sec:forest}
+
+令 $\Om=\omega\times C$。一个\textbf{键}是 $\{k\}\times C$，一个\textbf{柱}是指定键和其中的有限二进前缀。
+每个键内用 $m$，给键 $k$ 权重 $2^{-k-1}$ 所得概率记作 $m_\Om$。
+有时也用每键质量一的测度 $m_0$，两者给出相同零集。有限区域指有限多个柱的并。
+在有限区域内谈相对概率时默认用 $m_0$ 归一化。
+对有限集 $E$ 记
+\[
+ \samp YE=Y*\B(\Om^E).
+\]
+$\samp Y\varnothing=Y$。单元素时可省略花括号。
+
+令 $\GG$ 为以下可数群。取一个有限区域的两个有限柱分割，按一个双射把源柱的前缀换成目标柱的前缀，
+尾串不动，区域外取恒等。允许改变键和柱长。这些代换和逆代换均保零集，并在单次代换的一对柱间保持归一化概率。
+在 $Y$ 上给定 $\GG$ 作用后，对 $\samp YE$ 用对角作用，即在 $Y$ 上用原作用，在全部输入上作同一代换。
+记 $\GG(L)$ 为只动有限区域 $L$ 内部的子群。
+明确作用方向如下。一个固定输入事件 $E_0$ 被送到 $g[E_0]$。
+截面为 $K$ 的元先把 $K$ 的名字按 $Y$ 上的自同构搬运，再把所得集合按输入映射 $g$ 取像。
+因此若元不动而 $q$ 强制 $\eta(K)>a$，则 $gq$ 强制 $(g_*\eta)(K)>a$，
+这里 $\eta$ 是固定的、对输入概率绝对连续的概率。
+
+\subsection{取样器的初始构造}
+
+令 $T$ 是一个强迫，以带顶元的稠密偏序给出。$S(T)$ 的条件指定有限多个键，在每个指定键的某个二进层上给各柱一个 $T$ 标签。
+加深时各后代加强其祖先，可再加有限多个键。可等价地用有限柱分割，然后取同层细化。
+把一个柱分为若干子柱、各用相同的原标签，给出相同布尔元，因为原条件的每个加强都可与此细化相容。
+固定把一键分成有限个柱，其强迫就是各柱子树的普通强迫乘积，比较共同加深的稠密子序即可。
+整个 $S(T)$ 是这些树的有限支撑积，故称森林。记 $[D:t]$ 为整个柱 $D$ 被赋予 $t$ 的条件。
+
+$\GG$ 通过搬运各柱子树作用于森林，在适当细分的稠密呈现上给出同构。
+任意一个柱可按单次代换搬到任意另一柱，相交时可借用新键。
+还可固定一个柱点点不动，把与它不交的有限个树要求移到新键。
+
+在森林扩张中，$F(b)$ 表示沿 $b\in\Om$ 读出的 $T$ 滤子。
+具体地，$t\in F(b)$ 指存在包含 $b$ 的柱，其标签已加强到 $t$ 之下。
+对每个旧 $t$ 和键，可以在一整层逐槽决定 $t$，故这一成员关系逐键开闭。
+对每个旧稠密开集也能逐键整层命中。
+于是 $\samp{S(T)}p$ 中 $F(b_p)$ 给出 $T$ 的完全嵌入，任一正条件可在一整键的根实现。
+
+\begin{lemma}\label{lem:forest}
+对每个有限 $E$，沿输入 $(b_i:i\in E)$ 联合取样，给出强迫乘积 $T^E$ 的完全嵌入，且
+\[
+ \big(\samp{S(T)}E\big)^\GG=T^E
+\]
+按此嵌入理解。任一固定键选择下仍给出完全嵌入。
+\end{lemma}
+
+\begin{proof}
+同时搬运树和输入逐点固定取样值。无输入时，只要移开有限个键就能使两个森林条件相容，故不动代数平凡。
+
+先有一个输入。设 $p$ 是不动正元，$K$ 是其随机截面。
+有森林条件 $q$、键 $k$ 和有理数 $a>0$ 使 $q$ 强制 $K$ 在键 $k$ 上的概率 $>a$。
+设此键终层的柱为 $D_i$，标签为 $t_i$。断言某一项满足
+\begin{equation}\label{eq:single}
+ [D_i:t_i]\Vdash m_0(K\mid D_i)\ge a .
+\end{equation}
+否则对每个 $i$ 取这一单柱要求的有限树加强，强制相对概率 $<a$。
+保留它在 $D_i$ 内的全部子树，将其余有限要求移到彼此不交、也避开 $q$ 的新键。
+由于 $p$ 不动且所用代换固定 $D_i$ 点点不动，原概率上界仍被搬运后的条件强制。
+全部这些加强可与 $q$ 同时满足，便强制整键概率小于 $a$，矛盾。
+
+令 $t=t_i$ 为 \eqref{eq:single} 所得标签。把 $D_i$ 搬到任意柱 $D$，
+归一化概率保持，所以 $[D:t]$ 强制 $m_0(K\mid D)\ge a$。
+它蕴含每个子柱的相同标签要求，故由二进密度定理，$[D:t]$ 强制 $K$ 在 $D$ 中余零。
+取可数多个柱的并，得 $\{b:t\in F(b)\}\le p$。
+更确切地，$\{b:t\in F(b)\}$ 是所有
+$[D:t]\wedge\val{b\in D}$ 的并。它非零，且属于 $T$ 的像。
+每个非零不动元都含有这样的非零元，减去嵌入像内的最大子元即得等号。
+这一论证不需要从整键上的高平均值直接选取一个在继续加强后仍保持高平均值的末层柱。
+
+对多输入，把全部键分成 $|E|$ 个可数无穷块，每个输入分一块。
+限制到每个输入在本块的盒，允许各块独立使用内部的前缀群。
+森林分成对应的有限普通强迫乘积。
+先加其他块的森林，再加第一块森林及其随机输入，最后加其余联合随机输入。
+这里先排列普通乘积中的森林因子，再排列最末端的完整随机输入。
+没有将任何森林越过完整随机输入。其他森林扩张中的第一块仍以旧 $T$ 为标签，全部有限条件仍是旧条件。
+由单输入结论及 \eqref{eq:fixedrandom}，第一块群的不动代数恰由将第一块森林及输入换成 $T$ 后再接剩余完整随机点得到。
+这里保留其他块的作用，且所得嵌入完全。逐块重复，便得到 $T^E$。
+在普通乘积的其他扩张里使用旧 $T$ 时，总以旧偏序作稠密呈现再取完备化。
+特别地，若 $T$ 恰是某一模型中的随机代数，作为树标签也只取它的旧偏序。
+
+所有输入互异的部分由这个盒的可数多个群像覆盖，因为互异点有分离小柱，可分别移到所属块。
+碰撞的对角集为零。于是每个旧极大反链在整个空间都被命中，盒上的单射性给出全局单射性。
+一个全群不动元若在该盒等于某一 $T^E$ 值，在每个搬运盒上均等于同一值，故等式成立。
+限制键后仍命中旧极大反链，且任一非零矩形可在相应键上用两两分离的小柱实现。
+\end{proof}
+
+\begin{lemma}\label{lem:treemeasure}
+若 $T$ 带严格正状态，则 $S(T)$ 也带严格正状态。
+\end{lemma}
+\begin{proof}
+固定有限个键和各键的层数，在这一格式的全部槽位上取有限个 $T$ 的普通乘积。
+乘积扩张中，所有标签同时在相应坐标泛型里的该层条件构成中心族。
+把它延拓为森林代数上的超滤子。按乘积上的严格正状态对超滤子名的指示函数逐元积分。
+每个该格式的条件都有一个正矩形保证它进入超滤子，故其积分为正。
+对可数多个格式作正权混合即可。这里没有使用固定层的整个乘积到森林的完全嵌入。
+\end{proof}
+
+\section{完整随机输入在极限处的不动代数}\label{sec:compression}
+
+$\samp YE$ 中的随机代数在当前整个 $Y$ 上计算。即使 $Y$ 由旧代数稠密生成，
+也不能假定在旧代数上加随机点的那些代数在 $\samp YE$ 中稠密。
+本节要控制的是对角作用下的不动元。
+
+\subsection{同时压缩若干柱}
+
+设 $L_1,\ldots,L_e$ 是两两不交的非空有限区域，$e\ge1$，
+$\GG_{\vec L}=\prod_i\GG(L_i)$。
+称 $Y$ 上的作用满足\textbf{压缩条件}，若给定这样的区域、$0<q\in Y$ 及 $\eps>0$，
+可在每个 $L_i$ 内选互不相交的柱 $D_a$（$a\in F_i$，$F_i$ 有限非空），覆盖比例 $>1-\eps$，
+使得以下事件在 $\samp YF$ 中非零，$F=\bigsqcup_i F_i$。
+\begin{equation}\label{eq:compression}
+\begin{gathered}
+ b_a\in L_i\ (a\in F_i),\quad
+ \text{有任意大的 }n\text{ 和相应的 }g\in\GG_{\vec L},\\
+ gq\text{ 成立，且对所有 }a\in F,\quad
+ g:D_a\longrightarrow[b_a\restriction n]\text{ 是单次前缀代换。}
+\end{gathered}
+\end{equation}
+目标柱保留键并取 $n$ 位前缀。$n$ 和 $g$ 对全部柱同时使用。
+从布尔运算看，上式是在区域条件下取
+\[
+ \bigwedge_{N<\omega}\ \bigvee_{n\ge N}\ \bigvee_{g\in\GG_{\vec L}}
+ \left(gq\ \wedge\
+ \val{\text{对所有 $a$，代换 $g$ 按要求把 $D_a$ 映到 $[b_a\restriction n]$}}\right).
+\]
+这里要求该元非零，允许见证随输入而变。
+
+\begin{lemma}\label{lem:compress}
+森林上的作用满足 \eqref{eq:compression}。以下四种操作保持这个条件。
+\begin{enumerate}
+\item 同接一枚群不动的完整随机点。
+\item 同接 $\Om$ 中一个新输入，群按对角方式搬运输入。
+\item 在 $D_0\io Y^\GG$ 上与另一个代数作相对强迫乘积，群不动新因子。
+\item 沿相合的等变完全嵌入取直接极限。
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+在森林中取 $q$ 以下的有限条件，再将各 $L_i$ 细分到每个小柱只有一个终层标签。
+每个小柱内取给定覆盖比例的若干 $D_a$，留下非空开闭余部。
+让每个目标输入落在所属的小柱内且彼此不同。
+对充分大的 $n$，在同一小柱内将指定柱逐一搬到对应目标柱，再把两边剩余的非空开闭部分分割成相等数目的柱配对。
+这一个 $g$ 保持所用有限条件的布尔值，因为每个小柱只承受同一个标签要求。
+这个论证也适用于有任意不动前缀的情形。
+
+对第一项，取旧 $q$ 强制新条件的随机截面 $K$ 有测度 $>\delta>0$。
+在旧上层及目标输入的扩张中取 \eqref{eq:compression} 的正事件，依次选递增 $n$ 和相应 $g$。
+每次搬运的截面 $gK$ 仍有测度 $>\delta$，上极限的测度至少 $\delta$。
+新随机点落在此上极限即可。
+
+对第二项，先选一个任意细的小柱 $H$，并取旧 $q$ 强制新条件的截面在 $H$ 上有固定正的概率下界。
+具体地，先作足够细的可数分割，再从正截面中选一项。
+不妨设 $0<\eps<1$，令 $m_0(H\cap L_i)<(\eps/2)m_0(L_i)$ 对每一项成立。
+在 $L_i\setminus H$ 上用误差 $\eps/2$，则原区域的覆盖比例大于 $(1-\eps/2)^2>1-\eps$。
+所有代换固定 $H$，在其中照用上极限即可。这两项均使用了有限个完整随机点的交换。
+
+对第三项，取给定条件以下的矩形 $q\wedge v$，先令 $q\le\pi_{D_0}v$。
+旧 \eqref{eq:compression} 事件蕴含 $\pi_{D_0}v$，由 \eqref{eq:finite}，它与 $v$ 的交仍为正。
+该交保证所需事件，因为群固定 $v$ 且单独的旧随机扩张完全嵌入，式内的可数运算保持。
+对第四项，取更强的早期元，原正事件只用可数布尔运算，随早期代数同接随机点的自然完全嵌入保留。
+\end{proof}
+
+\subsection{局部密度定理}
+
+\begin{theorem}\label{thm:fixed}
+第一项假定每个 $Y_i$ 上的作用满足 \eqref{eq:compression}，第二项假定 $Y_0$ 上的作用满足该条件。
+\begin{enumerate}
+\item 若 $Y=\dirlim_i Y_i$ 为等变直接极限的完备化，则
+\[
+   (\samp YE)^\GG=\dirlim_i(\samp{Y_i}E)^\GG .
+\]
+右侧各项之并在左侧稠密。
+\item 若 $D_0\io Y_0^\GG,\ D_0\io W$，且 $\GG$ 不动 $W$，则
+\[
+ \big(\samp{(Y_0\times_{D_0}W)}E\big)^\GG
+       =(\samp{Y_0}E)^\GG\times_{D_0}W .
+\]
+\end{enumerate}
+等号均按自然嵌入理解。
+\end{theorem}
+
+\begin{proof}
+第二种情形记 $Y=Y_0\times_{D_0}W$。
+对任意有限指标集 $B$，第一种情形把来自某一 $\samp{Y_i}B$ 的事件称为旧事件，
+第二种情形只取 $\samp YB$ 内矩形 $z\wedge v$ 的\textbf{有限并}，
+其中 $z\in\samp{Y_0}B,\ v\in W$，两个因子各自按自然完全嵌入解释。
+由引理~\ref{lem:finite}，这些矩形有通常的正性判据。每个正旧事件下都有正旧矩形。
+两种情形的旧事件关于有限布尔运算、群作用和沿指标单射的搬运封闭。
+后面沿输入单射搬运任意上确界时，用的是在同一个 $Y$ 后增加完整输入的完全嵌入。
+对早期事件或旧矩形，积分掉若干输入后和固定有理数作大小比较，仍给出旧事件。
+对旧矩形 $z\wedge v$，$v$ 来自 $W$，只须在 $v$ 上用 $z$ 的旧积分，其它处积分为零。
+
+我们证明一个更局部的断言。给 $e$ 个两两不交的非空有限区域 $L_i$，在 $b_i\in L_i$ 的盒内，
+每个 $\GG_{\vec L}$ 不动事件都是所含旧事件的上确界。
+对全部区域同时按 $e$ 归纳。$e=0$ 是旧元在 $Y$ 中的稠密性。
+归纳步中从给定不动元减去所含旧事件的上确界，所得 $p$ 仍不动。设 $p>0$，它不含非零旧事件。
+
+\key{多个输入配置的同时回避}
+取若干组输入 $B=\bigsqcup_i B_i$，同一组输入全在 $L_i$ 中。
+每组各选一个指标叫作一个配置 $f$，将 $p$ 用于这些输入记为 $p_f$。我们先证
+\begin{equation}\label{eq:avoid}
+ w\wedge\bigwedge_{f\in\mathcal F}\neg p_f>0
+\end{equation}
+对任一非零旧事件 $w$ 和任意有限配置集 $\mathcal F$ 成立。这些运算都在指定盒中进行。
+若不然，取配置数最小的反例。第二种情形可把 $w$ 缩小到一个旧矩形。
+取最后一个配置 $f_0$，记它所用的指标集为 $E_0$，$J=B\setminus E_0$，令
+\[
+ v=w\wedge\bigwedge_{f\ne f_0}\neg p_f .
+\]
+由最小性 $v>0$，按反设 $v\le p_{f_0}$。
+
+在 $\samp Y{E_0}$ 中按各自区域上的归一化概率积分掉 $J$，记为 $\prob_J$。
+$v$ 向该代数的投影就是 $\prob_J(v)>0$。
+每个区域上的归一化 $m_0$ 与原输入在该区域上的条件概率有相同的零集，故这里的概率选择不改变投影。
+若没有其它配置，这已经是一个非零旧事件，与 $p$ 的假设矛盾。
+若其余配置数为 $d>0$，取有理 $\delta>0$ 使 $\prob_J(v)>4d\delta$ 在一个正事件上成立。
+
+对每个 $f\ne f_0$，令 $I_f$ 为它所用指标与 $E_0$ 的交，$|I_f|<e$。
+对只读该配置所用 $J$ 输入的固定开闭集 $H_f$，考虑事件
+\begin{equation}\label{eq:approx}
+ \prob_J\big((\neg p_f)\mathbin{\triangle}H_f\big)<\delta .
+\end{equation}
+这只用 $Y$ 及 $I_f$ 的输入，并在 $I_f$ 所属区域的局部群下不动。
+因为 $p$ 在对角作用下不动，且 $f$ 在每个区域只取一个输入，故这些局部群逐点固定积分中实际用到的其它区域。
+具体地，记 $J_f=\operatorname{ran}(f)\cap J$。在指定盒内，被积函数仅用 $I_f\cup J_f$，
+先将 $J\setminus J_f$ 积掉，因子为一。即使这些被删坐标与 $I_f$ 同区，也无需假设代换保测。
+由归纳假设，\eqref{eq:approx} 是所含旧事件的上确界，搬到 $\samp Y{E_0}$ 后仍然如此。
+
+在 $\prob_J(v)>4d\delta$ 的部分，由测度代数可分性可以同时选出上述各个 $H_f$。
+因选择仅可数，某组固定选择给出非零交。在该部分还有
+\[
+  \prob_J\Big(w\cap\bigcap_{f\ne f_0}H_f\Big)>2d\delta .
+\]
+这是旧事件。把各个 \eqref{eq:approx} 分别细化为所含旧事件，与最后一个不等式共取一个非零旧下界，
+使用的是有限交对任意并的分配律。
+在此下界上 $\prob_J(v)>d\delta$，所以 $p_{f_0}$ 含一个非零旧事件，矛盾。
+这就证明了 \eqref{eq:avoid}。
+
+\key{同步压缩}
+取 $a>0$，使某个上层条件强制 $p$ 在 $\prod_i L_i$ 内的相对概率 $>a$。
+第一种情形可取该条件为早期 $q$，第二种情形取为矩形 $q\wedge v$，$q\le\pi_{D_0}v$。
+在旧上层对 $q$ 使用 \eqref{eq:compression}，令 $e\eps<a/2$。
+所得正事件在第一种情形为旧事件，在第二种情形把它与 $v$ 相交也是非零旧事件。
+对它和选取每个 $F_i$ 中一项的全部配置使用 \eqref{eq:avoid}。
+因此在某个 $Y$ 扩张中，有正测度的 $F$ 元组满足压缩事件并同时避开所有 $p_f$。
+
+在这个扩张中，由二进乘积分割的密度定理，对几乎所有这样的元组，每个配置对应的 $e$ 个目标输入在第 $n$ 层的柱积上，
+$p$ 的相对概率随 $n$ 趋于零。这里只取有限个配置，异常零集的原像仍为零。
+选定这样的元组，取压缩事件给出的任意晚的 $n$ 及相应 $g$。
+由不动性，从原条件搬运到 $gq$（若有 $v$ 则仍与 $v$ 相交）后的不等式
+是 $p$ 对\textbf{原盒概率在 $g$ 下的推前}有概率 $>a$。
+写 $\eta$ 为原盒概率，$K$ 为此时 $p$ 的截面，$D_f=\prod_i D_{f(i)}$，
+$C_{f,n}=\prod_i[b_{f(i)}\restriction n]$。则
+\[
+ a<(g_*\eta)(K)\le e\eps+
+       \sum_f\eta(D_f)\,\eta(K\mid C_{f,n}).
+\]
+因为每个源柱积在归一化后被保测地搬到相应的目标柱积，
+而源盒未覆盖部分的原权重小于 $e\eps$。有限项之和趋零，矛盾。局部断言得证。
+
+最后，除碰撞零集外，输入空间由可数多个两两分离的柱所成的盒覆盖。
+全群不动元限制到这些盒后可用局部断言。对其包含的旧元取全群轨道并，仍在原不动元之下。
+直接极限情形，旧元的轨道并在该早期不动代数内。
+共同乘积情形，取一个非零旧矩形 $z\wedge v$。因为 $\samp{Y_0}E$ 自身完全嵌入，
+该矩形的轨道并就是 $(\bigvee_g gz)\wedge v$。
+第一因子属于 $(\samp{Y_0}E)^\GG$。
+由 \eqref{eq:finite}，这些不动矩形的有限并代数与
+$(\samp{Y_0}E)^\GG\times_{D_0}W$ 的矩形代数同构。
+刚证的稠密性表明它也在新不动代数内稠密，两边取完备化给出第二条结论。
+\end{proof}
+
+\section{两种读法与双向状态}\label{sec:states}
+
+本节是插入构造的核心。目标是同时保留原来的取样器和待插入的整份图。
+用 $Y$ 表示取样器所在的上层。第一种读法是接一个真实输入，
+第二种读法是在一个含 $Y$ 的辅助代数中预留一份样本。
+两者在公共不动代数上相同。辅助代数还要给后来的样本留下位置。
+
+\subsection{取样器的资料}
+
+所有指标集均为有限的，使用相异的标号，必要时作不交并。可以只对标准有限集及其单射记下资料。
+给定相合的完备布尔代数系 $A_F$，关于指标单射的指定映射是完全嵌入，
+恒等与复合按指标映射计算。写
+\[
+  A_\varnothing=Y,\qquad X=Y^\GG,\qquad
+  U_E=(\samp YE)^\GG .
+\]
+每个 $A_F$ 上有相合的 $\GG$ 作用，并满足 \eqref{eq:compression}。
+要求 $A_G\fa A_F$ 对所有 $G\subseteq F$ 成立。
+取样器还给出完全嵌入
+\begin{equation}\label{eq:anchor}
+ j_F^E: U_{F\sqcup E}\longrightarrow \samp{A_F}E,\qquad
+ \operatorname{im} j_F^E=(\samp{A_F}E)^\GG .
+\end{equation}
+$F=\varnothing$ 时记 $j_Y$，就是不动代数的包含。
+关于 $F,E$ 的单射，所有嵌入与相应的换名和增添指标相合。
+例如，$G\subset F$ 时，$v\in U_{G\sqcup E}$ 可以先送进 $U_{F\sqcup E}$ 再用 $j_F^E$，
+也可以先用 $j_G^E$ 再沿 $A_G\io A_F$ 搬运。
+在 $F=\varnothing$ 的来源上，这就是说对 $E$ 的读法沿 $Y\io A_F$ 不变。
+
+单取指标 $p$，简记
+\[
+ B=\samp Yp,\qquad A=A_{\{p\}},\qquad U=U_{\{p\}} .
+\]
+公共代数 $U$ 在 $B$ 内按实际输入读，在 $A$ 内按 $j_{\{p\}}^\varnothing$ 读。
+我们要用的是
+\begin{equation}\label{eq:Z}
+ Z=B\times_U A .
+\end{equation}
+此处两份 $Y$ 不必相同，它们在 $X$ 上一致。也没有假定 $A_F$ 的各个样本在 $Y$ 上独立。
+
+初生时，在一个共同底座 $R$ 的扩张中取带严格正状态的强迫 $T$，置
+\begin{equation}\label{eq:birth}
+ Y=S(T),\qquad A_F=S(T)\times T^F,\qquad U_E=T^E .
+\end{equation}
+$F$ 位置由普通积的 $T$ 因子给出，$E$ 位置用森林和输入读取。$\GG$ 只动森林和输入。
+引理~\ref{lem:forest} 给出 \eqref{eq:anchor}，含 $F$ 时先加 $T^F$，沿原偏序计算其余有限乘积。
+其余各商的严格正状态由有限乘积给出。还原前缀时，\eqref{eq:birth} 各代数均接在 $R$ 之后，$X=R$。
+
+\subsection{正向和反向的等式}
+
+给非空有限集 $F$ 和一张表 $\mathcal D=(D_i:i\in F)$，各 $D_i$ 是两两不交的柱。
+预先为每张表选一个可数分段前缀代换双射
+\[
+ h_{\mathcal D}:\Om\longrightarrow\Om\setminus\bigcup_{i\in F}D_i .
+\]
+规定源的每个键配给目标的一柱，目标每键的剩余区域仅分成有限片。它与其逆均保零集。
+$h_{\mathcal D}$ 对输入元组逐项作用。
+对 $G\subseteq F$，记 $m_{\mathcal D,G}$ 为 $D_G=\prod_{i\in G}D_i$ 上的归一化积测度。
+
+\key{正向}
+在 $A_F$ 扩张中给一份旧 $Y$ 上的状态 $\rho_{\mathcal D}$。
+对 $G\subseteq F$、有限 $E$、$v\in U_{G\sqcup E}$ 及固定键柱盒 $H\subseteq\Om^E$ 要求
+\begin{equation}\label{eq:rho}
+\begin{aligned}
+ &\rho_{\mathcal D}\left(
+ \int_H\int_{D_G}
+  \one_{j_Y(v)}(z,h_{\mathcal D}(w))\,dm_{\mathcal D,G}(z)\,dm_\Om^E(w)\right)\\[-2pt]
+ &\hspace{4em}=\int_H\one_{j_F^E(v)}(w)\,dm_\Om^E(w).
+\end{aligned}
+\end{equation}
+左边括号内是 $Y$ 上的有界实名，右边按 \eqref{eq:anchor} 把 $G$ 放到 $F$ 的相应位置。
+指示函数均按随机截面理解。允许 $G,E$ 中任一个为空，空积用一点概率空间。
+例如 $G=E=\varnothing$ 时，$\rho_{\mathcal D}$ 在 $X$ 上取当前泛型的真值。
+
+还要求对于每个 $0<q\in Y$、非空有限区域 $L$ 和 $\eps>0$，能选出一个非空有限指标集 $F$ 及其一张表，
+各柱都在 $L$ 内，$m_0(L\setminus\bigcup_i D_i)<\eps$ 且 $m_0(D_i)<\eps$，满足
+\begin{equation}\label{eq:rho-pos}
+ \val{\rho_{\mathcal D}(q)>0}_{A_F}>0 .
+\end{equation}
+同一张表只用一个状态，所有表的种数是可数的。
+式 \eqref{eq:rho} 的盒可换成盒的有限并及全空间。因为两端关于盒的变化均受对称差的概率控制，
+故还可用任一固定的 Borel 集。下文的反向等式也有此性质。
+
+\key{反向}
+在 $B$ 扩张中给一份旧 $A$ 上的状态 $\tau$。
+对 $v\in U_{\{p\}\sqcup E}$ 和固定盒 $H$ 要求
+\begin{equation}\label{eq:tau}
+ \tau\left(\int_H\one_{j_{\{p\}}^E(v)}(w)\,dm_\Om^E(w)\right)
+    =\int_H\one_{j_Y(v)}(b_p,w)\,dm_\Om^E(w).
+\end{equation}
+右边把 $b_p$ 当成 $B$ 已有的输入。$E=\varnothing$ 时这正是 $\tau$ 在 $U$ 上取当前真值。
+还要求
+\begin{equation}\label{eq:tau-pos}
+ 0<a\in A\quad\Longrightarrow\quad
+ \exists g\in\GG\quad \val{\tau(ga)>0}_B>0 .
+\end{equation}
+这里 $g$ 作用在 $A$ 上，从而逐点固定 $U$。
+
+\begin{definition}\label{def:sampler}
+本节的代数、作用、\eqref{eq:anchor} 的相合映射和满足
+\eqref{eq:rho}--\eqref{eq:tau-pos} 的状态名合称一个取样器。
+\end{definition}
+
+\begin{theorem}[双向商]\label{thm:two}
+对每个取样器，\eqref{eq:Z} 满足 $B\fa Z$ 及 $A\fa Z$。
+\end{theorem}
+\begin{proof}
+先在 $B$ 扩张中，对可数多个 $g\in\GG$ 把状态 $a\mapsto\tau(ga)$ 作满支撑正权混合。
+它在 $U$ 上取当前真值，故在旧元的商类上良定。
+令 $e(a)$ 为混合值大于零的 $B$ 布尔值。
+再用 $B$ 上的 $\GG$ 搬运此状态名，将所得名字作满支撑正权混合。
+此时取值为正的事件是 $\bigvee_g ge(a)=\pi_U e(a)$。
+由 \eqref{eq:tau-pos}，把 $a$ 与任一 $0<u\le\pi_U a$ 先相交，有 $u\wedge e(a)>0$。
+又 $e(a)\le\pi_U a$，故 $\pi_U e(a)=\pi_U a$。
+两次混合都保持 $U$ 的真值，所以旧元商类上所得状态严格正。按 \eqref{eq:factor}，$Z/B$ 是旧 $A/U$ 偏序的重完备化，
+旧元的商类在其中稠密，延拓后得到 $B\fa Z$。
+
+在另一方向，对每张表 $\mathcal D$ 和 $i\in F$，沿第 $i$ 个位置把 $A$ 嵌入 $A_F$。
+在 $A_F$ 扩张中给 $B$ 上状态
+\[
+ \sigma_{\mathcal D,i}(x)=\rho_{\mathcal D}\big(m_0(K_x\mid D_i)\big).
+\]
+由 \eqref{eq:rho} 对 $G=\{i\},E=\varnothing$ 的情形，该状态在 $U$ 上取当前 $A$ 的真值。
+回到 $A$ 扩张中，用 $A_F/A$ 的严格正状态对 $\sigma_{\mathcal D,i}(x)$ 名逐元积分。
+若在 $A_F$ 中有正条件使 $\sigma_{\mathcal D,i}(x)>0$，取一个正有理下界并投影到 $A$，
+则所得积分也在 $A$ 中有正条件使之严格正。
+
+给 $x>0$ 属于 $B$，取 $q>0$ 属于 $Y$、某一键和 $a>0$ 使 $q$ 强制 $K_x$ 在该键上的概率 $>a$。
+用 \eqref{eq:rho-pos} 在该键内取表，遗漏概率小于 $a/2$。则在 $A_F$ 中
+\[
+ \sum_{i\in F}m_0(D_i)\sigma_{\mathcal D,i}(x)\ \ge\ (a/2)\rho_{\mathcal D}(q).
+\]
+这是对同一份 $\rho_{\mathcal D}$ 使用正线性性。右侧可正，故至少一项可正。
+对所有表及指定位置的积分结果按正权混合，便对每个 $x>0$ 有可能取正值。
+再按 $A$ 上的 $\GG$ 搬运状态名并混合。具体地，若 $e(x)$ 是第一次混合后取正值的事件，
+则对 $0<u\le\pi_Ux$，将刚证的可能正性用于 $x\wedge u$ 得 $e(x)\wedge u>0$。
+所以 $\pi_Ue(x)=\pi_Ux$。由 $A^\GG=U$，第二次混合后取正值的事件就是 $\pi_Ux$。
+这给出旧 $B/U$ 及其重完备化上的严格正状态，故 $A\fa Z$。
+\end{proof}
+
+\subsection{初生状态}
+
+\begin{lemma}[从稠密子代数推广]\label{lem:squeeze}
+验证 \eqref{eq:rho} 或 \eqref{eq:tau} 时，只需对相应 $U$ 的一个稠密布尔子代数中的 $v$ 验证。
+等式还可推广到 $U$ 上的一切有界实名。
+\end{lemma}
+\begin{proof}
+两边对 $v$ 都单调、有限可加，且对单位元相同。
+右侧在取截面积分前所用的布尔嵌入是完全嵌入。每个 $v$ 是稠密子代数中所含各元的上确界，映到右侧前缀接随机输入后仍然如此。
+在右侧前缀扩张里，$v$ 的截面是这些截面的并模零，否则余下的正截面给出漏掉所有像的非零布尔元。
+所以可以用其中有限多个从下逼近到任意小测度误差，这个有限列表本身就是旧列表。
+对 $\neg v$ 也做一次，即得两侧夹逼相等。没有要求左侧的状态保可数并。
+有界实名用一致简单逼近处理。
+\end{proof}
+
+\begin{lemma}\label{lem:birth}
+\eqref{eq:birth} 可配备取样器的全部资料。
+\end{lemma}
+\begin{proof}
+在 $R$ 扩张里工作。固定表 $\mathcal D$。在 $A_F$ 扩张中取 $Y$ 的一个超滤子，
+对每个 $i$ 和其 $T$ 泛型中的每个 $t$，要求包含整柱条件 $[D_i:t]$。
+其余区域用 $h_{\mathcal D}$ 把当前森林泛型的各有限树要求搬来，也要求包含。
+这些约束有有限交性质，因为任一有限批均可按柱分开处理。
+取超滤子状态作 $\rho_{\mathcal D}$。给定有限树条件 $q$ 和区域 $L$，
+可把 $L$ 细分到每个 $D_i$ 在单一终层约束之内，并用足够小的柱覆盖 $L$。
+将其余区域中 $q$ 的有限约束按 $h_{\mathcal D}^{-1}$ 搬回，给各 $T$ 因子指定相应标签。
+所得正矩形使 $q$ 进入所取超滤子，得 \eqref{eq:rho-pos}。一般正元先取其下的有限条件。
+
+直接对任意有限个 $T$ 矩形的布尔组合验证 \eqref{eq:rho}。
+每槽对有限表中的标签 $t$ 依次加强到 $t$ 之下或与之不相容。
+各指定位置的泛型可取一个共同加强作此决定，森林则在每个所用键上取共同有限层。
+于是全部测试同时决定，成员关系逐键开闭，无须假定标签偏序对交封闭。
+$H$ 只用有限个键。可用有限个已进入超滤子的约束，使指定柱上的读值等于相应 $T$ 泛型的真值，
+其余输入在 $H$ 上经 $h_{\mathcal D}$ 读出当前森林的值。
+每个布尔组合的积分因此也被上述有限要求决定。再用引理~\ref{lem:squeeze}。
+
+在 $B$ 扩张中取 $A=Y\times T$ 的超滤子，要求包含当前森林泛型的条件和 $F(b_p)$ 的各个 $T$ 条件。
+只在矩形上指定的这些约束有有限交性质。没有假定这对滤子在乘积上联合泛型。
+用超滤子状态作 $\tau$，仍按同一有限表逐键决定读值，验证 \eqref{eq:tau} 对矩形的有限布尔组合成立，再用引理~\ref{lem:squeeze}。
+若 $a$ 下有非零矩形 $q\times t$，则 $t\in F(b_p)$ 在 $B$ 中可实现，
+而 $\bigvee_g gq=1$，故有某 $g$ 使二者同时成立。这给出 \eqref{eq:tau-pos}。
+
+还原 $R$ 时，这些状态沿相应商映射拉回为整个旧代数上的状态。
+在 $R$ 扩张中选出的表、群元和有限格式均可在一个正的 $R$ 条件下固定。
+\end{proof}
+
+\subsection{增长时怎样延伸状态}
+
+说资料相合，指所有指定代数都有相合的完全嵌入，各群作用等变，\eqref{eq:anchor} 的映射交换，
+且 $\rho_{\mathcal D},\tau$ 在旧元上的值作为实名保持。
+对接上随机输入的代数使用自然的完全嵌入。
+例如，若 $k:Y\to Y'$、$k_F:A_F\to A_F'$ 是相应的嵌入，则对每个旧 $q\in Y$，
+要求 $k_F(\rho_{\mathcal D}(q))$ 与 $\rho_{\mathcal D}'(k(q))$ 作为 $A_F'$ 上的实名相等。
+这里对实名作映射是指映射其布尔读值。对 $\tau$ 用 $B\to B'$ 及 $A\to A'$ 作同样规定。
+
+\begin{lemma}[随机延伸]\label{lem:RN}
+在 $P_0$ 扩张中给旧代数 $L$ 上的一个状态 $\sigma$。
+取标准随机点 $w$，取由地模固定的 Borel 码给出的映射 $h$，使 $h$ 的推前分布绝对连续于 $L$ 后所接输入的分布。
+令 $L'$ 是接了这个输入的 $L$。
+在 $P_0*\B_w$ 扩张中有 $L'$ 上的状态 $\sigma'$ 延伸 $\sigma$，且对每个固定盒 $J$ 和 $v\in L'$ 有
+\begin{equation}\label{eq:RN}
+ \int_J \sigma'(v)(w)\,d\prob(w)
+     =\sigma\left(\int_J\one_{K_v}(h(w))\,d\prob(w)\right).
+\end{equation}
+这个等式也适用于 $L'$ 上的旧有界实名。
+\end{lemma}
+\begin{proof}
+在 $P_0$ 扩张中，对由固定盒生成的布尔代数中每个 $J$ 直接用右侧公式定义泛函。
+这里包括全集和补集，单键柱盒的有限并在无穷多键时并不含全集。
+此泛函非负、有限可加且被 $\prob$ 控制。
+它关于测度距离一致连续，延伸到整个测度代数后可列可加，取 Radon--Nikodym 导数即可。
+所有旧有限可加性等式均在随机代数中模零成立，因而在随机扩张中同时成立。
+对旧 $L$ 元导数是原值。有界实名的情形由一致简单逼近得到。
+\end{proof}
+
+\begin{prop}\label{prop:preserve}
+取样器相合地保持于以下四种操作，并且每个 $A_G\fa A_F$ 的相应方块保状态。
+\begin{enumerate}
+\item 全部 $A_F$ 同接完整随机点 $r$，由群固定。
+\item 添加一个新输入 $*$，令 $A_F^0=\starred{A_F}$，群对角搬运它。
+\item 在 $D_0\io X$ 上同作相对乘积 $A_F'=A_F\times_{D_0}W$，群固定 $W$。
+\item 取资料相合且 $A_G\fa A_F$ 的方块保状态的连续链的直接极限。
+\end{enumerate}
+\end{prop}
+
+\begin{proof}
+压缩条件由引理~\ref{lem:compress} 保持，关于商的结论用引理~\ref{lem:basic} 和~\ref{lem:limit}。
+在前两项，有限个随机输入交换，分别由 \eqref{eq:fixedrandom} 和坐标重排得
+\[
+ U_E'=U_E*\B_r,\qquad U_E^0=U_{\{*\}\sqcup E}.
+\]
+第三项有 $U_E'=U_E\times_{D_0}W$，第四项取旧 $U_E$ 的直接极限，
+均由定理~\ref{thm:fixed}。对每个 $A_F$ 使用相同计算，得到新的 \eqref{eq:anchor}。
+特别地，在第三项中，先分别对源和目标的不动代数应用该定理。
+在两个稠密矩形代数之间规定
+\[
+     v\wedge t\ \longmapsto\ j_F^E(v)\wedge t ,
+           \qquad v\in U_{F\sqcup E},\quad t\in W .
+\]
+$j_F^E$ 在 $D_0$ 上为指定包含，故两边的第一因子向 $D_0$ 的投影相同。
+由 \eqref{eq:finite}，这个对应在有限布尔组合上给出同构，且两边矩形都已证稠密。
+于是可唯一延拓成完备化间的同构。换名及增加指标的方块在矩形上交换，故在完备化上交换。
+第四项同样用旧不动代数之并的稠密性。
+下面逐项检查状态。
+
+\key{一、共同随机点}
+对 $\rho_{\mathcal D}$ 和 $\tau$ 用引理~\ref{lem:RN}，$h$ 取恒等。
+给 $v\in U_{G\sqcup E}*\B_r$，将新的 \eqref{eq:rho} 两端在 $r$ 上对固定盒 $J$ 积分。
+按 \eqref{eq:RN}，左边变成旧 $\rho_{\mathcal D}$ 作用在已经对 $r$ 积分的有界实名上。
+在其括号内全是可列可加的积分，可将 $r$ 移到最内。
+令 $u=m_r(K_v\cap J)$，这是旧 $U_{G\sqcup E}$ 上的有界实名。
+沿完全嵌入搬运再对 $r$ 积分，与直接搬运 $u$ 一样，因为 Borel 码的测度绝对。
+于是所需的积分式就是旧 \eqref{eq:rho} 对 $u$ 的形式。
+对所有 $J$ 成立即得两端几乎处处相同。对 \eqref{eq:tau} 同理，把 $r$ 与 $b_p$ 交换到最后即可。
+
+对新上层任一正元，取旧 $q$ 强制其截面测度 $>a>0$。
+对 $q$ 用 \eqref{eq:rho-pos}，则 \eqref{eq:RN} 在全空间的积分下界是 $a\rho_{\mathcal D}(q)$，
+故新的正值要求成立。对 \eqref{eq:tau-pos} 先用旧 $q$ 选 $g$，搬运后的估计在 $gq$ 下仍成立。
+可数离散选择接随机点时逐支计算。
+
+\key{二、对角作用的新输入}
+新的 $Y^0=\starred Y$，$B^0=\starred B$。对 $\rho_{\mathcal D}$ 使用
+\eqref{eq:RN}，其中 $P_0=A_F,\ L=Y,\ h=h_{\mathcal D}$。
+对 $\tau$ 使用 $P_0=B,\ L=A,\ h=\id$。
+举例说，给 $v\in U_{\{*\}\sqcup G\sqcup E}$，
+将新的 \eqref{eq:rho} 左侧对新增输入 $w_*$ 在柱 $J$ 上积分，按 \eqref{eq:RN} 和 Fubini 得
+\[
+ \rho_{\mathcal D}\left(
+ \int_{J\times H}\int_{D_G}
+ \one_{j_Y(v)}\big(h_{\mathcal D}(w_*),z,h_{\mathcal D}(w)\big)\,
+ dm_{\mathcal D,G}(z)\,dm_\Om^{\{*\}\sqcup E}(w_*,w)\right).
+\]
+由旧 \eqref{eq:rho}，此值恰为新右侧在 $J$ 上的积分。
+对 \eqref{eq:tau} 同样处理，两侧对 $*$ 都用恒等映射。
+对所有 $J$ 的这些等式即可推出所求等式。
+这解释了 \eqref{eq:rho} 为什么还要在未指定的位置使用 $h_{\mathcal D}$。
+
+核对 \eqref{eq:rho-pos} 时，给 $\starred Y$ 的正条件 $K$、有限区域 $L_0$ 及误差 $\eps$，
+先在足够细的分割中取柱 $H$ 和旧 $q>0$，使 $q$ 强制 $K$ 在 $H$ 中的相对概率 $>a>0$。
+可令 $L_0\setminus H$ 非空且 $m_0(L_0\cap H)<\eps/2$。
+在 $L_0\setminus H$ 上用旧 \eqref{eq:rho-pos}，误差小于 $\eps/2$。
+这样 $h_{\mathcal D}$ 的值域包含 $H$，其逆在 $H$ 上仅有有限片。
+因此 $q$ 强制 $m_\Om(h_{\mathcal D}^{-1}K)$ 有固定的正下界。
+应用 \eqref{eq:RN} 就得到新状态可正。
+对 \eqref{eq:tau-pos} 先选 $q$ 强制截面在某键有固定正下界，再选旧 $g$。
+固定前缀代换双向保零集，故在 $gq$ 下搬运后的截面仍有固定正下界，仍用 \eqref{eq:RN}。
+
+\key{三、共同乘积}
+在 $A'_F$ 扩张中，延拓 $\rho_{\mathcal D}$ 到 $Y'=Y\times_{D_0}W$，同时在 $W$ 上取泛型真值。
+事实上 $\rho_{\mathcal D}$ 在 $D_0$ 上已取同一真值，$W$ 泛型中有限项的交向 $D_0$ 投影在当前泛型里，
+故任何与这个交不相容的旧 $Y$ 元都取值零。先对该滤子取商，旧状态良定，再任意延拓即可。
+$B'=\samp{Y'}p$ 分别含有 $B$ 和 $W$ 的完全嵌入。
+在 $B'$ 扩张中，先由 $B$ 泛型取得旧 $\tau$，再用 $W$ 泛型按同一滤子取商的论证延拓到 $A'=A\times_{D_0}W$。
+这里只用两者在 $D_0$ 上相合。
+
+对各个下层代数中旧元与 $W$ 元的矩形，\eqref{eq:rho}、\eqref{eq:tau} 由旧等式即得，
+再用引理~\ref{lem:squeeze}。对 \eqref{eq:rho-pos} 先将新正元细化成矩形 $q\wedge t$，$q\le\pi_{D_0}t$。
+试验中 $\rho_{\mathcal D}(q)>0$ 蕴含 $\pi_{D_0}t$，故可与 $t$ 合用。
+对 \eqref{eq:tau-pos}，取 $0<q\wedge t$ 为 $A'$ 中的矩形，$q\le\pi_{D_0}t$。
+选旧 $g$ 使 $z=\val{\tau(gq)>0}_B>0$。因为 $g$ 固定 $D_0$，有 $z\le\pi_{D_0}t$。
+由 \eqref{eq:finite}，$z\wedge t>0$ 在 $B'$ 中成立，其上延拓状态在 $g(q\wedge t)$ 取正值。
+
+\key{四、直接极限}
+在 $A_F$ 扩张中，各旧 $\rho_{\mathcal D}$ 在旧 $Y$ 元的稠密并上相合，延拓为状态。
+在 $B=\samp Yp$ 扩张中可取到每个早期 $B_i$ 的泛型，因为各 $\samp{Y_i}p$ 分别完全嵌入 $\samp Yp$。
+旧 $\tau$ 在 $A$ 的稠密并上相合，亦可延拓。
+这里用的是旧 $A_i$ 在 $A$ 中的稠密性，没有把 $B_i$ 的直接极限认作 $\samp Yp$。
+旧 $v$ 的所有截面积分都是旧有界实名，故 \eqref{eq:rho}、\eqref{eq:tau} 在旧元上保持。
+由定理~\ref{thm:fixed} 的稠密性再用引理~\ref{lem:squeeze}。
+每个新正 $q$ 或 $a$ 含有旧正元，故两条正值要求也保持。
+\end{proof}
+
+\begin{cor}[插入后的取样器]\label{cor:activate}
+令 $B=\starred Y,\ A=A_{\{*\}},\ U=U_{\{*\}}$。
+把命题~\ref{prop:preserve} 的第二、第三项依此次序应用，第三项在 $U$ 上与 $A$ 作积。得到
+\begin{equation}\label{eq:activated}
+ \begin{aligned}
+ X'&=A, & Y'&=B\times_U A,\\
+ A_F'&=\starred{A_F}\times_U A, &
+ U_E'&=U_{\{*\}\sqcup E}\times_U A .
+ \end{aligned}
+\end{equation}
+所得资料仍是取样器。新上层 $Y'$ 同时满足 $B\fa Y'$ 和 $A\fa Y'$。
+\end{cor}
+\noindent
+在 $Y'$ 上，原上层 $Y$ 的指定嵌入经过 $B$，群在 $B$ 上对角作用并固定整个 $A$。
+在 $A$ 中另有原 $Y$ 的一份像，它位于待插入标号的下方。
+原样本值在 $U$ 上的两种读法在 $Y'$ 中相同。
+
+\section{小图和箭头}\label{sec:charts}
+
+从现在起在满足 $2^{\aleph_0}=\la=\aleph_1$ 的宇宙中计算。
+我们要让已存在的取样器能一再插入新标号，并允许被插入的标号本身也是取样器。
+为此每个取样器在 $A_{\{p\}}$ 上保存一张更小秩的图，代表下一份可以插入的资料。
+
+\subsection{定义}
+
+一张图有顶代数 $Q$，有良序标号集 $I$。对每个 $s\in I$ 给出
+\[
+ X_s\io Y_s\io Q,\qquad
+ Y_r\io X_s\quad(r<s).
+\]
+各包含在 $Q$ 内相合。相邻截点之间可以有无标号部分，水平极限位置也没有连续性要求。
+每个标号属于以下两类之一。
+\begin{enumerate}
+\item 零壳标号。在 $X_s,Y_s$ 上给第~\ref{sec:shell}~节的全部资料与承诺，赋秩零。
+\item 取样标号。在 $X_s,Y_s$ 上给定义~\ref{def:sampler} 的全部资料，$Y=Y_s,\ X=X_s$。
+另在 $A_{\{p\}}$ 上给出一张子图，其顶为 $A_{\{p\}}$，其全部截点位于指定的 $Y_s\io A_{\{p\}}$ 上方。
+取样标号有非零序数秩，其子图的每个标号的秩都严格小于该秩。
+\end{enumerate}
+所有秩小于 $\ka=\la^+$。子图标号的良序是预先给定的抽象良序，实际插入时可按序换名。
+不同标号的群仅在各自指定的代数上作用，彼此没有交换要求。
+
+\key{路径}
+在一张图内，可以保留顶表的全部标号并停在顶代数。
+也可以选取顶表中的取样标号 $s$，保留至 $s$ 为止的标号（包括 $s$），
+暂不取 $s$ 之后的那些标号，转入它的子图中，重复同样的规则。
+转入位置的秩严格下降，所以只有有限次转入。
+称所得标号列及最终停下处的顶代数 $H$ 为一条路径及其终点。
+每条路径上，对每个保留的 $r$ 都有指定的 $Y_r\io H$。
+
+\begin{definition}\label{def:chart}
+小图要求上述全部资料，并对每条路径要求
+\begin{equation}\label{eq:path}
+   \two\fa H,\qquad Y_r\fa H\quad(r\text{ 在该路径上}).
+\end{equation}
+代数的基数、标号数及指定码的大小至多 $\la$。
+\end{definition}
+
+因此早期的 $Y_r$ 到同一路径上任一晚些的 $X_t$、$Y_t$ 都有带严格正状态的商。
+这里刻意不要求 $X_t\fa Y_t$。第~\ref{sec:dummy}~小节处理用于合并的第一处这样的商。
+每个 $A_F$ 也都有严格正状态，因为 $Y_s=A_\varnothing\fa A_F$。
+各代数 ccc，稠密度 $\le\la$ 的 ccc 代数的完备化基数至多 $\la^{\aleph_0}=\la$。
+状态名用各旧布尔元的取值实数名给出，作用、嵌入和有限指标系也都能用 $\la$ 大小的码记录。
+路径的终点条件只要求严格正状态存在，不把一切状态放进图中。
+
+\key{箭头}
+一条箭头将旧图的顶代数完全嵌入新图的顶代数，并将顶表标号保序地映入新顶表。
+下面列出全部相合性要求。
+\begin{enumerate}
+\item 保持旧标号种类、秩、零壳的码和承诺列表。
+旧 $X_s,Y_s$ 分别完全嵌入新截点，指定包含的方块交换。各局部群作用等变，实名按布尔读值搬运。
+\item 每个取样器的 $A_F$ 完全嵌入，保持第~\ref{sec:states}~节的全部相合性，
+包括状态名在旧元上的值。对接完整随机点的代数总用自然嵌入。
+子图递归地给出同样的映射，子图标号列表固定且逐位置对应。
+只有实际顶表允许插入新标号。
+\item 每条旧路径由相同的转入位置确定一条新路径。
+对 \eqref{eq:path} 的每一对，以旧、新指定代数为 \eqref{eq:square} 的两行，要求保状态。
+并对每个取样标号的所有 $A_G\fa A_F$ 也要求保状态。
+\end{enumerate}
+绝对要求 $\two\fa H$ 的方块左侧总是恒等。
+箭头可复合。对 $Y_s$ 中的旧元，向 $X_s$ 的投影由 \eqref{eq:orbit} 保持。
+对路径上的 $X_s\io H$，可先投影到 $Y_s$，故对应方块正确。
+
+\begin{prop}\label{prop:limit}
+取基数至多 $\la$ 的连续增长链，指定箭头相合。要求各实际顶表相合地嵌入同一个良序，即在这些嵌入下，所有链箭头在顶表标号上都是包含映射。
+则可对每个顶代数、截点及 $A_F$ 取直接极限的完备化，得到一张小图及到它的相合箭头。
+\end{prop}
+\begin{proof}
+顶表取有序并。每条极限路径的有限个转入位置在某一步已全出现，
+对其上任一标号可再选一步使之出现。
+由引理~\ref{lem:limit} 得 \eqref{eq:path} 及 $A_G\fa A_F$，并得相应方块的保状态性。
+所有这些代数均由至多 $\la$ 个大小至多 $\la$ 的代数稠密生成，故大小合格。
+指定的水平包含由正确方块给出完全嵌入。具体地，$Y_s$ 在路径终点中的包含用 \eqref{eq:path}，
+$X_s$ 在 $Y_s$ 中的包含用轨道并，较早 $Y_r$ 在 $X_s$ 中的包含可由共同终点限制得到。
+零壳用引理~\ref{lem:shell}，取样器用命题~\ref{prop:preserve}。
+这些结论只在图的增长方向使用连续性。
+\end{proof}
+
+\section{图的操作}\label{sec:moves}
+
+\subsection{前段、共同底座和零壳}
+
+可以截取顶表的一个初段，取任一包含初段全部 $Y_r$ 的 $L\io Q$ 作新顶，
+原封保留初段各标号的子图。\eqref{eq:path} 由限制得到。
+若已有一条旧图到全图的箭头，旧标号全在初段，旧顶的像包含于 $L$，
+则箭头也可截到 $L$。停在顶表的路径用引理~\ref{lem:basic} 的缩小规则，转入子图的路径不改变。
+
+有时从一个共同底座 $D_0$ 起只写某段标号及其后代，$D_0$ 进入这一段的全部截点和顶代数。
+在注明要求时，再对这一段各路径终点加上 $D_0\fa H$ 的条件及相应保状态方块。
+
+\begin{lemma}\label{lem:moves}
+以下操作给出箭头。
+\begin{enumerate}
+\item 整张图同接一个完整随机点，可先作可数键选择，所有旧作用固定它。
+\item 设 $D_0\io W$ 且 $|W|\le\la$。在共同底座 $D_0$ 上同作与 $W$ 的相对积，所有作用不动 $W$。
+此项假定 $D_0\fa W$，或更一般地，每个被扩大的路径终点 $H$ 都强制旧偏序 $W/D_0$ 有严格正状态。
+\item 在全部标号上方加一个新的零壳，承诺任意至多 $\la$ 个原顶代数上的 Borel Haar 零集名。
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+前两项对所有相关截点、辅助代数和子图同样操作。
+用引理~\ref{lem:shell}、命题~\ref{prop:preserve} 及引理~\ref{lem:basic}。
+对绝对方块要核对每个 $H\fa H'$。
+第一项因为新增的是完整随机点，第二项因为在 $H$ 后所添的就是 $W/D_0$ 的旧偏序。
+若只对一个后段这样做，要求早期各 $Y_r$ 包含于底座，对不变的较早 $Y_r$ 也用 $H\fa H'$ 即可。
+共同乘积的矩形稠密集大小至多 $\la$。新路径终点由传递性有严格正状态，
+截点用限制，辅助代数用 $Y_s'\fa A'_F$，故它们都是 ccc。由 CH，重取完备化后大小仍至多 $\la$。
+第三项由引理~\ref{lem:shell}，Cohen 代数有可数稠密集，取经过各稠密条件的超滤子作正权混合即有严格正状态。
+\end{proof}
+
+\subsection{预置一个取样标号}\label{sec:new}
+
+给定顶为 $R$ 的前段，及顶为 $T$ 的图，它在前段之后有余瓣 $J$，各前段标号资料相同。
+假定 $R$ 是这瓣的共同底座，并对所有停在顶表或在余瓣中转入的路径终点 $H$ 有 $R\fa H$。
+特别 $R\fa T$。
+
+在前段的顶端增加取样标号 $s$，取
+\begin{equation}\label{eq:template}
+ X_s=R,\qquad Y_s=R*S(T/R),\qquad A_{\{p\}}=Y_s\times_R T .
+\end{equation}
+新顶为 $Y_s$。在 $R$ 扩张内用 $T/R$ 作 \eqref{eq:birth} 的强迫，全部资料用引理~\ref{lem:birth}。
+子图取余瓣 $J$ 在 $R$ 上与 $Y_s$ 作共同乘积。
+由引理~\ref{lem:treemeasure}，$R\fa Y_s$，且 $Y_s$ 至子图每个路径终点的商都带严格正状态。
+前段各标号的要求由传递性得到。取 $s$ 的秩严格大于 $J$ 的所有标号秩，这在 $\ka$ 以下可行。
+于是得一张小图，且有从前段到它的箭头。
+
+\begin{definition}\label{def:sub}
+对于任一取样标号 $s$，构造其替换图 $L_s$。
+保留顶表上严格早于 $s$ 的标号及其子图，
+再接上 $s$ 的子图的全部标号及其子图，顶取 $A_{\{p\}}$。
+$s$ 本身不在此表中。
+\end{definition}
+在 $L_s$ 中，$Y_s$ 成为早期标号与这份子图之间的无标号部分。
+停在新顶或转入这份子图内部的路径，来自原图在 $s$ 处转入的一条路径，只是删去了 $s$。
+因此 $L_s$ 是图。任何保留 $s$ 的箭头都诱导替换图间的箭头。
+其保状态性直接用原路径的相应方块。
+
+\begin{lemma}\label{lem:Tsub}
+在 \eqref{eq:template} 初生时，原 $T$ 图有到 $L_s$ 的箭头。以后沿任意箭头增图，
+这个 $T$ 仍有到当时 $L_s$ 的箭头。对 $t\in T$，它在 $L_s$ 顶的像和在 $\samp{Y_s}p$ 上取样的像，
+是同一个 $U_{\{p\}}$ 元在 \eqref{eq:anchor} 下的两种读法。
+\end{lemma}
+\begin{proof}
+初生时，对在余瓣中转入的路径和停在顶表的路径，旧终点 $H$ 变为 $H\times_R Y_s$。
+对余瓣中的每个旧底，底与终点同作乘积。对前段的旧底和绝对方块，底保持不变，
+而 $H$ 强制增加的旧森林偏序仍带严格正状态，因为在 $R$ 扩张中已有这样的状态。
+转入前段内部的路径不变。故由引理~\ref{lem:moves} 给出箭头。
+关于 $t$ 的等式在初生时就是 $U_{\{p\}}=R*(T/R)$ 的定义。
+也就是说，存在一个 $u_t\in U_{\{p\}}$，它在 $\samp{Y_s}p$ 里的值是沿 $b_p$ 取样命中 $t$，
+它在 $A_{\{p\}}$ 里的值是原 $T$ 的 $t$。
+以后通过替换图箭头复合，\eqref{eq:anchor} 的相合性保持这个等式。
+\end{proof}
+
+\subsection{插入指定余瓣}\label{sec:activate}
+
+\begin{theorem}\label{thm:insert}
+设图的顶为 $Q$，$s$ 为一个取样标号。可在所有旧的 $r<s$ 之后、$s$ 之前，
+按原序插入 $s$ 的一整份子图标号 $J$。记
+\[
+ Y=Y_s,\quad B=\starred Y,\quad A=A_{\{*\}},\quad U=U_{\{*\}},\quad Z=B\times_U A .
+\]
+新图的顶可取
+\begin{equation}\label{eq:insert}
+ Q'=\starred Q\times_B Z\ \simeq\ \starred Q\times_U A .
+\end{equation}
+原图及替换图 $L_s$ 都有到新图的箭头，分别经过 $\starred Q$ 和 $A$。
+两条箭头在 $X_s$ 及更早的资料上相同。
+\end{theorem}
+\begin{proof}
+式 \eqref{eq:insert} 的同构只用 $U\io B\io\starred Q$，在 $U$ 扩张中对普通乘积作两步分解即可。
+所用的包含可列成
+\[
+ \begin{array}{ccccc}
+ &&Q'&&\\[-2pt]
+ &\nearrow&&\nwarrow&\\[-2pt]
+ \starred Q&&&& Z\\[-2pt]
+ &\nwarrow&&\nearrow&\uparrow\\[-2pt]
+ && B&& A\\[-2pt]
+ &&\uparrow&&\nearrow\\[-2pt]
+ &&U&&
+ \end{array}
+\]
+其中 $A$ 的像在 $Z$ 中逐点由新的 $s$ 群固定。分三段指定截点。
+
+\key{在 $s$ 之前}
+旧 $r<s$ 不动。其后接上原子图的资料作为实际的 $J$。至此正是替换图 $L_s$，顶为 $A$。取 $X'_s=A$。
+
+\key{在 $s$ 处}
+用推论~\ref{cor:activate}，$Y_s'=Z$。
+保留在 $s$ 处供下次插入用的子图，其各层同接输入 $*$ 再在 $U$ 上与 $A$ 作积。
+这是可行的，因为接上输入以后 $U\io B$ 在该子图的所有截点之下。
+保留子图的各局部群固定输入和新增的 $A$，而 $s$ 的群在 $B$ 上作对角作用并固定新增的 $A$。两种作用无须交换。
+这里 $A$ 是本次插入的顶，下一份子图的顶则是 \eqref{eq:activated} 中的 $A_{\{p\}}'$。
+
+\key{在 $s$ 之后}
+对所有旧 $r>s$ 的截点、子图各层、相应路径终点 $H$ 及旧顶，均作
+$\starred H\times_B Z$。这些位置的旧作用固定新输入及共同增加的因子。
+在 $s$ 的下一份子图中也可用这个表达式，因为
+$\starred H\times_U A\simeq\starred H\times_B Z$。
+
+现检验路径要求。由定理~\ref{thm:two}，$B\fa Z$ 和 $A\fa Z$。
+$B$ 带严格正状态，故 $Z$ 也带有。又 $|B|,|A|\le\la$，由矩形稠密性和 CH 得 $|Z|\le\la$。
+在 $U$ 上加 $A$ 时，每个被扩大的 $\starred H$ 都含 $B$，故从 $B\fa Z$ 取得旧 $A/U$ 上的严格正状态，
+在 $\starred H$ 扩张中仍可延拓到重完备化。这核实了引理~\ref{lem:moves} 的一般前提。
+对贯穿 $s$ 的旧路径，终点 $H$ 经完整输入和 $B$ 上的乘积扩为 $H'$，故 $H\fa H'$。
+对旧 $s$ 及更晚的标号底，和终点同作这两步，方块保状态。
+对旧 $r<s$ 的 $Y_r$ 和绝对方块，底固定，用 $H\fa H'$。
+早已转入更早标号的旧路径不变。这也就给出了原图箭头。
+各局部资料的相合性分别由引理~\ref{lem:moves} 和推论~\ref{cor:activate} 保证。
+
+对新增 $J$ 内的标号，若路径在 $J$ 中转入，则就是替换图中的路径。
+否则对任一经过 $s$ 的新终点 $H'$ 有 $A\fa Z\fa H'$。
+事实上旧 $Y_s\fa H$ 给出 $B\fa\starred H$，再在 $B$ 上与 $Z$ 作共同乘积，便有 $Z\fa H'$。
+由传递性得到对所有新增标号的要求。特别 $A\fa Q'$，
+故从替换图停在顶端的路径到 $Q'$ 对每个旧底都保状态。替换图的其它路径不变，给出第二条箭头。
+\end{proof}
+
+这里新输入是在整个当前 $Q$ 之后取的。可以先给 $Q$ 正条件，再指定键零，
+并要求在这一键内命中一个当前 $Q$ 扩张中的正测度 Borel 集。
+由 $\starred Q\io Q'$，这样得到的条件仍非零。
+这一步将用来检验任意后来出现的紧集名。
+
+\subsection{公共根的一份额外副本}\label{sec:dummy}
+
+\begin{lemma}\label{lem:dummy}
+给一张顶为 $T$ 的图和一个非空余瓣，其第一个标号为 $m$。
+记 $R=X_m,\ W=Y_m$。存在扩大图及原图到它的箭头，前段的标号资料不变，
+新余瓣底座 $R^\sharp$ 对每个停在顶表或转入余瓣的终点 $H^\sharp$ 均满足 $R^\sharp\fa H^\sharp$。
+\end{lemma}
+\begin{proof}
+取 $W$ 在 $R$ 上的一份额外副本 $R^\sharp$，令 $T^\sharp=T\times_R R^\sharp$。
+对余瓣的全部截点及其后代同作这一乘积，前段资料不变。
+
+要点是，$W/R$ 在含有它一份泛型的扩张里具有严格正状态。
+在 $R$ 扩张中，对每个非零旧商条件，其全部 $\GG_m$ 像的并为一，由 $R=W^{\GG_m}$ 及 \eqref{eq:orbit} 得到。
+具体地，若 $w,v\in W$ 在商中均为正，则
+$\pi_Rv\wedge\pi_Rw=\bigvee_{g\in\GG_m}\pi_R(v\wedge gw)$ 属于 $R$ 泛型。
+右侧是地模中的并，故某一项属于该泛型。这说明 $gw$ 的商类随 $g$ 变化构成预稠密族。
+因此一份泛型的可数个平移给出一列超滤子，命中旧商所有正条件。
+将它们正权混合再延拓即可。在进一步扩张中，同一状态仍可在旧偏序的重完备化上延拓。
+
+任何转入余瓣的路径或停在顶端的路径都经过 $W$。
+故原终点 $H$ 强制所加的 $R^\sharp/R$ 有严格正状态。
+由引理~\ref{lem:moves}，可作上述操作，得到原图的箭头。
+对前段的旧底保持不变时，用 $H\fa H\times_R R^\sharp$。
+反过来，$R^\sharp$ 自身已含一份 $W/R$ 泛型，故 $R^\sharp\fa W\times_R R^\sharp$。
+再由 $W\fa H$ 和共同乘积得 $R^\sharp\fa H\times_R R^\sharp$。
+前段取 $R^\sharp$ 为顶本身也是图，因为它是扩大图的截断。全程不需假定 $R\fa W$。
+\end{proof}
+
+\begin{cor}\label{cor:merge}
+两份有共同前段、余瓣依次分离的同型图可以合并。
+若余瓣非空，可共用引理~\ref{lem:dummy} 的 $R^\sharp$，并取合并顶为
+\[
+    T_0^\sharp\times_{R^\sharp}T_1^\sharp .
+\]
+\end{cor}
+\begin{proof}
+前段只用一次，第一瓣的资料不动，第二瓣在 $R^\sharp$ 上与第一瓣顶作共同乘积。
+第二瓣的旧底与相应终点同作乘积。若旧底在第一瓣或前段，终点在第二瓣上方，
+则由原底至第一瓣顶、再以第二瓣在 $R^\sharp$ 上的相应终点作积。
+引理~\ref{lem:dummy} 已给出所需的两个方向的商。
+因此每条路径都满足 \eqref{eq:path}，两边旧图的相应方块保状态。
+转入前段或第一瓣的路径资料未变。若无余瓣标号，直接识别全图即可。
+\end{proof}
+
+\section{准备强迫与最终代数}\label{sec:prep}
+
+由 Gödel 的相对一致性定理从 GCH 开始。
+用有限条件加 $\la$ 个 $\omega^\omega$ 上的 Cohen 函数 $g_\al$，记所得宇宙为 $V$。
+强迫为 ccc 且大小 $\la$，由名字计数仍有
+\[
+ 2^{\aleph_0}=\la,\qquad 2^\la=\ka,\qquad 2^\ka=\chi,\qquad
+ \ka^\la=\ka,\qquad \chi^\la=\chi .
+\]
+以下在 $V$ 内定义准备强迫 $\D$。
+
+\subsection{条件与加强}
+
+一个条件 $d$ 由一张顶为 $Q_d$ 的小图给出，带以下资料。
+\begin{enumerate}
+\item 顶表标号集 $I_d\subseteq\chi$，按自然序排列。
+另取标签集 $S_d\subseteq\chi$，给满射 $a_d:S_d\to Q_d$。
+要求
+\begin{equation}\label{eq:markers}
+ \xi\in S_d,\quad s\in I_d,\quad \xi<s
+       \quad\Longrightarrow\quad a_d(\xi)\in X_s .
+\end{equation}
+不同标签允许表示同一布尔元。是否用作标号和是否用作标签是两个独立的问题。
+\item 取 $J_d\subseteq\ka$。对 $i\in J_d$ 指定一个 $Q_d$ 上的 Cantor 实数名 $r_i$，
+它的逐位布尔值属于每个 $X_s$。称这些实数为守卫。
+\end{enumerate}
+各集基数至多 $\la$。图的抽象资料用大小 $\le\la$ 的结构编码，除上述显式序数位置外按同构处理。
+平凡代数配空标号表、空守卫表及表示两个布尔值的标签给出一个条件。
+可另添一个最弱条件。
+
+$d'\le d$ 指有一条图箭头，保持旧顶表标号的实际序数、旧标签及其值、旧守卫指标与逐位值。
+这定义一个预序。顶代数上的嵌入唯一，因为每个顶元都有旧标签。
+对辅助代数的箭头不需要唯一。
+
+应用图操作后可为尚无标签的新元选所有已用标号及标签上方的全新标签。
+加入指定的新守卫 $r_i$ 可以把整图同接一枚完整随机点，
+令所有旧作用固定它。因而任一 $i<\ka$ 在某条件中出现是稠密要求。
+也可在所有旧标签及标号上方任意远处加入零壳，承诺任意 $\le\la$ 个当前顶代数上的 Haar 零 Borel 集名。
+
+\begin{lemma}\label{lem:prep}
+$\D$ 是 $<\ka$ 分配的，大小至多 $\chi$，满足 $\chi$-cc。
+若 $G$ 是 $\D$ 泛型，则在 $V[G]$ 中，$G$ 的任意至多 $\la$ 个成员有一个属于 $G$ 的共同加强。
+\end{lemma}
+\begin{proof}
+给至多 $\la$ 个开稠密要求，逐个满足。
+在后继步选定一条实际辅助箭头并取与此前各步的复合，
+在每个极限及末端用命题~\ref{prop:limit} 取连续直接极限并补齐标签。
+旧标签与旧标号同时出现于某一步，所以 \eqref{eq:markers} 保留，守卫也如此。
+这给出 $<\ka$ 分配性。这里使用了随构造逐步选定的相合箭头，没有假定任意一条事后给出的预序链都带有相合箭头。
+
+对一列被强制属于 $G$ 的条件名，也可逐项决定为哪一个旧条件，再加强到该旧条件以下。
+若当前条件已强制某旧条件在泛型里，则如此加强在它以下稠密可行。
+沿上述连续构造取末端条件，它强制自身在泛型中且同时加强所有给定条件。
+从任一初始条件都可这样做，故得到所述捕获性质。
+
+除显式序数外有至多 $2^\la=\ka$ 种码，故 $|\D|\le\chi$。
+给 $\chi$ 个条件，对 $I_d\cup S_d$ 用广义 $\Delta$-系统引理，得到仍为 $\chi$ 的子族。
+这里可以直接证明所用版本。以 $\al<\chi$ 枚举支撑 $B_\al$，
+在余终度 $\ka$ 的平稳集上，$B_\al\cap\al$ 有界于 $\al$。
+由压低引理在一个平稳子集上取公共界，因 $\ka^\la=\ka$，再固定相同的 $B_\al\cap\al$，保留 $\chi$ 项。
+递归选择下一指标超过此前全部支撑，便使根在下、余瓣依次分离。
+再抽稀使 $J_d$ 相同，标号和标签的类别、图及附加资料在保序换名后相同。
+这里守卫指标集也至多有 $\ka^\la=\ka$ 种。
+
+若无余瓣标号，直接识别全图，共用根的标签相合。
+否则在第一个余瓣标号 $m$ 前取 $R=X_m$。全部公共标签和守卫在 $R$ 中。
+用推论~\ref{cor:merge} 合并任意两图。
+第一瓣的全部标签在第二瓣标号之前，像在第二瓣的下方。
+第二瓣标签不早于第一瓣标号，第二瓣内部的约束由箭头保持。
+公共标签和守卫的两个像相等。补齐新标签即为共同加强，得 $\chi$-cc。
+\end{proof}
+
+\subsection{有向并}
+
+在 $V[G]$ 中取顶代数有向并的完备化 $P$。复合相合由顶箭头的唯一性保证。
+每个 $Q_d$（$d\in G$）完全嵌入 $P$，因为其极大反链在任一共同加强中仍极大。
+准备步不加长度 $\le\la$ 的序数列，所以单个旧小代数的完备性和极大反链没有改变。
+$P$ 是 ccc，否则由稠密并取 $\la$ 个两两不相容元，
+用引理~\ref{lem:prep} 把所用的条件共同加强到 $G$ 中一个条件，与该小图顶代数的 ccc 矛盾。
+
+因此每个 $P$ 元是可数多个标签元的并，每个实名可用可数多个标签读出。
+至多 $\la$ 个实名和布尔条件可以同时放进某个 $Q_d$，即逐位真值均由它给出。
+在需要时也可同时要求 $d$ 加强给定的至多 $\la$ 个泛型条件。
+标签有一个额外的用途。若一名所选的所有读值只用低于 $s$ 的标签，
+则在兼收这些标签和标号 $s$ 的图中，它是一个 $X_s$ 名，由 \eqref{eq:markers} 及完全性得到。
+放入后的布尔读值资料是 $V$ 的对象，因为准备步不加这样的序列。
+等价地，在准备强迫中给一批这样的名字，稠密地可固定一张实际的图和相应的读值。
+
+$\D$ 的分配性保持 $\ka$ 及以下的基数和正则性，$\chi$-cc 保持 $\chi$ 及以上的基数和正则性。
+$P$ 为 ccc。
+下文一切基数均在同一个终扩张 $V[G][G_P]$ 中计算，$G_P$ 为 $P$ 泛型。
+
+\begin{prop}\label{prop:d}
+$\frd=\frc=\chi$。
+\end{prop}
+\begin{proof}
+$P$ 有大小至多 $\chi$ 的稠密集，故由 ccc 及准备步不加可数序列，连续统至多 $\chi$。
+在 $V[G]$ 中，任意至多 $\ka$ 个 $P$ 函数名所用标签在 $\chi$ 内有共同界。
+取高于此界的零壳标号 $s$，这样的标号无界。
+对每个函数名，把所用标签和这个标号同时放入一张图，故该名属于 $X_s$。
+由无界性承诺，同一零壳的 $c$ 不被其中任何一项最终支配。
+这里每次只需放入一个函数名和零壳标号，零壳的 $c$ 沿所有顶嵌入是同一个名字。
+可先在 $P$ 正条件外用默认函数填充，故这排除了一切大小至多 $\ka$ 的支配族。
+\end{proof}
+
+\section{普通零集的两个性质}\label{sec:null}
+
+\begin{prop}\label{prop:S}
+终模型满足 $\non(\Null)=\ka$ 及 \eqref{eq:small}。
+\end{prop}
+\begin{proof}
+给正测紧集的末端名字和一个保证其正的末端条件。
+为说明稠密性，我们在两步强迫中从任意这样的条件出发。
+在准备步的任意给定加强以下，可以把它们固定在一个图上，
+再选一个尚未使用的 $i<\ka$ 加入守卫 $r_i$。
+它在当前整个顶代数之后完整随机，故能加强末端条件使它落入该紧集。
+这个正元沿后续完全嵌入仍为正，入集的 Borel 判断保持。
+这是在 $\D*P$ 中的稠密性论证，故 $\{r_i:i<\ka\}$ 在终模型中遇到每个正测紧集，
+也就是 Haar 外测度一。反之，任意至多 $\la$ 个点名可一起放在一张图内，
+随后加一个 Cohen 零壳，单点是旧紧零集，这批点都落入同一 Borel 零集。
+所以 $\non(\Null)=\ka$。
+
+证明 \eqref{eq:small}。先对所给 $\la$ 个零集取 Borel 零包络。
+在 $V[G]$ 中为各点与各零码取 $P$ 名，必要时在所讨论正条件之外填上默认的点和零码。
+全部点名至多用 $\ka$ 个标签，在 $\chi$ 内有共同界 $\beta$。
+各零码一起只用 $\la$ 大小的资料，放在某个 $Q_d$ 中，得到 $V$ 内的一列名字。
+$Q_d$ 也强制它们为合法零码，由完全嵌入及 Borel 码判断的绝对性。
+对给定的 $d$、这列旧名字和 $\beta$，在 $d$ 以下得到一个高于 $\beta$ 且承诺这列名字的零壳标号 $s$ 是稠密要求。
+故当前泛型中有这样一个零壳。
+
+逐个点把其所用标签与 $s$ 放入同一后续图，点名属于 $X_s$。
+在 \eqref{eq:promise} 中用该点的 Dirac 概率。
+若它属于一个 $H_\xi$，便属于全部 $O_l(c)$，因而属于 $N_c$。
+该蕴含沿完全嵌入保持。所有点使用同一个 $N_c$，
+无需在一张小图中同时放入 $\ka$ 个点。
+\end{proof}
+
+\key{守卫点如何阻止 Cohen 泛型}
+在 $V[G]$ 固定一个出现过的外层标号 $s$。取所有包含它的 $d\in G$，
+把相应 $X_s$ 在 $P$ 中的像并起来，记作 $X_s^\infty$。
+这是完全子代数。事实上，$P$ 中任意一族元素的并等于一个可数子族的并，
+而可数多个来源由引理~\ref{lem:prep} 放入一个共同加强。
+每个守卫的名字都可在 $X_s^\infty$ 中读出。
+因此终模型中没有相对这个下层扩张的 Cohen 函数 $c$，
+否则其 $N_c$ 将盖住下层的每个单点，特别是外满的守卫集。
+零壳在初置时使用 Cohen 强迫，增长时保持的是指定的承诺和无界性。
+
+\begin{prop}\label{prop:addN}
+终模型有一族 $\la$ 个 Borel Haar 零集，其并有外测度一。并且 $\cof(\Null)=\chi$。
+\end{prop}
+\begin{proof}
+先固定 $h(n)=(n+1)^2 2^{n+1}$。
+宽至多 $h$ 的定位序列指 $\varphi(n)\subseteq\omega,\ |\varphi(n)|\le h(n)$。
+在 $V[G]$ 中，给任一这样的 $P$ 名 $\dot\varphi$，
+放入某 $Q_d$，取 $V$ 中该代数上的严格正状态 $\sigma$。
+对 $k\ge1$ 定义
+\[
+ D_k(n)=\{j:\sigma(\val{j\in\dot\varphi(n)})\ge 1/k\}.
+\]
+有限可加性给出 $|D_k(n)|\le kh(n)$。
+整个数组在 $V$ 中，只用最初至多可数个 Cohen 坐标。
+选未使用的 $g_\al$，它对每个 $k$ 无穷多次避开 $D_k$。
+若有正条件强制它从固定某项起被定位，则取 $1/k$ 小于此条件的状态值即得矛盾。
+因此由完全嵌入，终模型中初始 $\la$ 个函数仍不被单个这样的序列最终定位。
+
+这已经可以用定位刻画 \cite[定理 2.4]{CM} 计算普通加性。
+以下给出所需的具体零集。
+为每个 $n\ge1,\ k\in\omega$ 取互不相交的 $n$ 位坐标块，
+以 $E_{n,k}$ 表示对应块全为零的事件。令
+\[
+  H_f=\limsup_{n\to\infty} E_{n,f(n)} .
+\]
+由于 $\sum_n 2^{-n}<\infty$，每个 $H_f$ 都是 Borel 零集。
+枚举全部二进字为 $s_i$。对正测紧集 $K$，令 $S_K(n)$ 收集满足以下条件的 $k$
+\[
+ \exists i<n\quad \bigl(m(K\cap[s_i])>2^{-n}\ \land\
+                 m(K\cap[s_i]\cap E_{n,k})=0\bigr) .
+\]
+对固定 $i$，若有 $l$ 个这样的 $k$，则由各块独立，
+$2^{-n}<(1-2^{-n})^l\le e^{-l2^{-n}}$。所以 $|S_K(n)|\le h(n)$。
+
+任何无穷多次避开 $S_K$ 的 $f$ 都有 $K\cap H_f\ne\varnothing$。
+从空字开始，已有 $K$ 与当前柱交正时，取一个比此前各项都晚的避开项 $n$，
+令当前字编号小于 $n$ 且交测度大于 $2^{-n}$。
+再交 $E_{n,f(n)}$ 仍为正，取一个更长的子柱，包含于此事件且与 $K$ 交正。
+嵌套紧性给出所求点。
+故 $\bigcup_{\al<\la}H_{g_\al}$ 遇到每个正测紧集，给出 $\add(\Null)=\la$。
+
+若有一族共尾零集，可先各取一个 Borel 零包络，再在其补中取正测紧集 $K$。
+对应的函数 $n\mapsto\max(S_K(n)\cup\{0\})$ 组成支配族，
+因为包含 $H_f$ 的零包络所对应的 $S_K$ 必最终定位 $f$。
+所以 $\cof(\Null)\ge\frd=\chi$，而 Borel 零集总数至多 $\chi$。
+\end{proof}
+
+\section{用同一个概率检测大点集}\label{sec:detect}
+
+\begin{prop}\label{prop:L}
+终模型满足 \eqref{eq:large}。其中的概率可取为某个连续函数对 $m$ 的推前。
+\end{prop}
+\begin{proof}
+在准备强迫中给定 $d_0$ 和一列后续 $P$ 名 $(\dot x_\al:\al<\chi)$，使
+$d_0$ 强制 $P$ 的单位元强制它们为两两不同的点。
+这足以处理一般情况。若最初只在某 $P$ 正条件上有这样的列，
+可由命题~\ref{prop:d} 在其补上混合进另一列 $\chi$ 个互异点。
+在补上怎样填充不影响最后把结论限制回原条件。
+
+\key{从点名取得一个模板}
+对每个 $\al$ 选 $d_\al'\le d_0$，用其顶代数给出 $\dot x_\al$ 的逐位值。
+如引理~\ref{lem:prep} 所做，抽出 $\chi$ 个有公共根且余瓣依次分离的同型条件，
+把点名逐位值也放进同型资料。$d_0$ 的所有显式序数都在公共根中。
+若无余瓣标号，则直接识别两图并合并标签，公共加强会迫使两个点名相等，矛盾。
+
+取各瓣共用的 $R=X_m$，其中 $m$ 表示模板的第一个余瓣标号。
+按引理~\ref{lem:dummy} 取 $R^\sharp$ 和 $T^\sharp$。
+以 $x$ 表示共同模板上的点名。令 $P_*=T^\sharp/R^\sharp$，则
+\begin{equation}\label{eq:diff}
+ R^\sharp\Vdash\quad P_*\times P_*\Vdash x_0\ne x_1 .
+\end{equation}
+事实上，推论~\ref{cor:merge} 合并任意两瓣所得的顶代数就是这个相对积。
+若有非零元强制两点相等，则它在合并条件所嵌入的末端代数中仍为非零元，
+违反 $d_0$ 所强制的两两不同。
+
+以 $R^\sharp$ 为顶的公共前段可以作为 $d_0$ 的加强。因为 $d_0$ 的每个顶元有一个公共标签，
+所以其像属于 $R$。把从 $d_0$ 到扩大图的箭头截到以 $R^\sharp$ 为顶的前段即可。
+这里保留所有公共标签和守卫。其余所需新标签可等选好下述 $\delta$ 后再取。
+这里使用了从 $d_0$ 经一瓣到扩大图的复合箭头，再作截断。
+并不需要直接从顶为 $R$ 的图到顶为 $R^\sharp$ 的图有箭头。
+
+\key{先固定概率}
+取 $\ka$ 个依次分离的余瓣，令 $\delta$ 为这些瓣的非公共序数的上确界。
+则 $\delta<\chi$，$\operatorname{cf}(\delta)=\ka$，
+且每个所选余瓣都严格在 $\delta$ 以下。
+记它们对应的原指标集为 $D$。
+在上述前段顶端以 $\delta$ 为新取样标号，模板取 $T^\sharp$ 的余瓣，
+用第~\ref{sec:new}~节的构造。其它新标签全放在 $\delta$ 上方。这样取得 $e\le d_0$。
+
+在键零的树上，对 $b\in C$ 沿分支逐位读出 $x$，得 $f(b)$。
+对每一位，稠密地可在该树的某个有限层同时决定这一位，故 $f$ 在整个 $C$ 上连续。
+定义 $\nu=f_*m$。引理~\ref{lem:forest} 的双输入结论可限制到两个键都是零这一正事件。
+由 \eqref{eq:diff} 得
+\[
+ (m\times m)\{(b,b')\in C^2:f(b)=f(b')\}=0 .
+\]
+所以 $\nu$ 无原子。这一关于连续函数码的结论沿后续完全嵌入保持。
+
+\key{再处理任意后来的紧集}
+在 $e$ 以下给任意准备条件、任意末端正条件和一个在此条件下具有正 $\nu$ 测度的紧集名 $\dot K$。
+加强准备条件到 $d$，使末端条件 $q$ 和紧集名均由 $Q_d$ 给出。
+固定从 $e$ 到 $d$ 的一条图箭头。
+由引理~\ref{lem:Tsub}，当时的替换图 $L_\delta$ 中仍有 $T^\sharp$ 的像。
+
+$d$ 中低于 $\delta$ 的标号和标签有界于 $\delta$，因为其数至多 $\la$。
+取 $\al\in D$，使对应余瓣的所有非公共序数高于这个界。
+按定理~\ref{thm:insert} 在 $\delta$ 之前插入一份子图，使用该瓣原有的实际标号。
+由旧图箭头加强 $d$，由替换图箭头同时加强 $d_\al'$。具体检验如下。
+\begin{itemize}
+\item 公共标签和守卫的值在最初的 $R$ 中，其像沿各步始终属于当时的 $X_\delta$。
+两箭头在那里相等。
+\item 旧的低标签在所有新标号之前，已在 $X_\delta$ 内，因此属于每个新标号的下层。
+新瓣的标签在本瓣内部的约束由模板箭头保持。它们全部落入新的 $X_\delta$，
+故对 $\delta$ 和更晚的标号均合法。
+\item 所选非公共序数与 $d$ 的支撑不交，其它所需新标签再取在所有既用序数上方即可。
+\end{itemize}
+这给出实际的共同加强。其顶由 \eqref{eq:insert} 给出。
+在 $\starred{Q_d}$ 中先取 $q$，指定新输入 $b_*=(0,b)$，并要求 $b\in f^{-1}(\dot K)$。
+因为这是当前整个 $Q_d$ 之后的完整随机输入，而
+$q\Vdash_{Q_d}m(f^{-1}(\dot K))>0$，所得条件为正。
+通过 \eqref{eq:insert} 它仍为正。由 \eqref{eq:anchor} 和引理~\ref{lem:Tsub}，
+该瓣的点名与取样值在共同的 $U_{\{*\}}$ 上相接，故这个条件强制
+\[
+                  \dot x_\al=f(b)\in\dot K .
+\]
+这里整个过程中固定的是 $e$、$D$、$f$ 和 $\nu$。可以随紧集名和末端条件改变的是 $\al$ 及新输入。
+从任意所给的两步条件都可如此加强。故 $e$ 强制 $\{\dot x_\al:\al\in D\}$ 遇到每个正 $\nu$ 测度紧集，
+由 Borel 概率的内正则性，这个集合具有 $\nu$ 外测度一。
+由于从任意 $d_0$ 都能得到这样的 $e$，命题成立。
+\end{proof}
+
+\section{同一个终模型中的加性}\label{sec:finish}
+\fancyhead[R]{\sffamily\small\color{muted}12\quad 同一个终模型中的加性}
+
+\begin{proof}[\normalfont\sffamily\bfseries\color{jade}主定理的证明]
+以下全部在 $V[G][G_P]$ 中进行。由命题~\ref{prop:L}，每个普遍零测集的大小至多 $\ka$。
+若 $Z=\bigcup_{\xi<\la}Z_\xi$ 且每个 $Z_\xi\in\UN$，便有 $|Z|\le\ka$。
+
+任取此模型中的无原子 Borel 概率 $\mu$。有一个 $\mu$ 余零 Borel 集 $E$ 和一个从 $E$
+到 $C$ 中某个 $m$ 余零 Borel 集的保测 Borel 同构 $u$。
+例如，把 $C$ 嵌入实线，对推前概率取累积分布函数。
+无原子性保证函数连续且把原概率推成均匀概率。
+限制到支撑并删去补区间的端点，便得到单射，再删去对应于二进二义性的零集，最后读二进位。
+这给出所需的模零同构。
+
+为每个 $Z_\xi$ 取 Borel 的 $\mu$ 零包络 $B_\xi$。
+则 $u[B_\xi\cap E]$ 是 Haar 零 Borel 集，而
+\[
+      u[Z\cap E]\subseteq\bigcup_{\xi<\la}u[B_\xi\cap E],
+      \qquad |u[Z\cap E]|\le\ka .
+\]
+由命题~\ref{prop:S} 的 \eqref{eq:small}，$u[Z\cap E]$ 的 Haar 外测度为零。
+取一个 Borel 零包络，拉回并添上 $C\setminus E$，即得 $\mu^*(Z)=0$。
+$\mu$ 任意，故 $Z\in\UN$，从而 $\add(\UN)\ge\ka$。
+另一方面，命题~\ref{prop:S} 中的守卫集是 $\ka$ 个单点的并且 Haar 外满，故 $\add(\UN)\le\ka$。
+
+大小至多 $\ka$ 的普遍零测集用少于 $\chi$ 个不能覆盖大小为 $\chi$ 的空间。
+单点覆盖给出反向不等式。合并命题~\ref{prop:d}、\ref{prop:S}、\ref{prop:addN}，便有
+\[
+\boxed{\ \add(\Null)=\aleph_1
+    <\add(\UN)=\non(\Null)=\aleph_2
+    <\cov(\UN)=\cof(\Null)=\frd=\frc=\aleph_3\ } .
+\]
+\end{proof}
+
+\key{两个外满集的区别}
+命题~\ref{prop:addN} 的并 $W=\bigcup_{\al<\la}H_{g_\al}$ 在终模型中有 Haar 外测度一。
+由 \eqref{eq:small}，$W$ 的每个大小至多 $\ka$ 的子集却有 Haar 外测度零。
+因此 $W$ 的大小是 $\chi$，且它没有大小 $\ka$ 的 Haar 外正子集。
+另一方面，守卫集 $R_0=\{r_i:i<\ka\}$ 具有 Haar 外测度一，故恰有 $\ka$ 个点，
+且 $R_0\cap W$ 是 Haar 零集。这也说明为何对 $W$ 应用 \eqref{eq:large} 时需要允许改变测度。
+事实上，对 $W$ 应用 \eqref{eq:large} 所得的 $\nu$ 必与 $m$ 奇异。
+设选出的子集为 $Y$。取可数 $J\subseteq\la$，使
+\[
+   H=\bigcup_{\al\in J}H_{g_\al}
+\]
+具有所有可数子并中最大的 $\nu$ 测度。取逼近上确界的一列可数子并，再把它们合起来即可。
+每个 $H_{g_\al}\setminus H$ 都是 $\nu$ 零集。
+把 $\nu$ 按本节的同构搬到 Haar 空间，再用 \eqref{eq:small} 于 $Y\setminus H$，得到 $\nu^*(Y\setminus H)=0$。
+由 $\nu^*(Y)=1$ 得 $\nu(H)=1$，而 $m(H)=0$。
+
+\renewcommand{\refname}{文献}
+\begin{thebibliography}{9}
+\bibitem{Goto}
+Tatsuya Goto.
+\emph{Forcing and cardinal invariants of universally null sets}.
+\href{https://arxiv.org/abs/2607.12936v4}{arXiv:2607.12936v4}, 2026.
+问题 6.3。
+\bibitem{CM}
+Miguel A. Cardona and Diego A. Mejía.
+\emph{On cardinal characteristics of Yorioka ideals}.
+\href{https://arxiv.org/abs/1703.08634}{arXiv:1703.08634}.
+定理 2.4。
+\end{thebibliography}
+\end{document}
