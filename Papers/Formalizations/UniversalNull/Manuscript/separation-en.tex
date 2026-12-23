@@ -4,7 +4,9 @@
 \usepackage{lmodern}
 \usepackage[margin=27mm,top=25mm,bottom=25mm]{geometry}
 \usepackage{amsmath,amsthm,amssymb,booktabs,array}
-\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\usepackage{xcolor}
+\definecolor{source}{HTML}{115C67}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=source,bookmarksnumbered]{hyperref}
 \hypersetup{pdftitle={Separating the additivities of the null and universally null ideals},
  pdfauthor={Haoxuan Ye},pdfsubject={Set theory and forcing},
  pdfkeywords={universal nullity, cardinal invariants, forcing, Boolean algebras}}
@@ -48,6 +50,11 @@
 \DeclareMathOperator{\cof}{cof}
 \DeclareMathOperator{\id}{id}
 \numberwithin{equation}{section}
+% Pin the proof independently of subsequent changes to the manuscript.
+\newcommand{\leanrepo}{https://github.com/EgoFakeFantasy/InfinitaryCombinatorics}
+\newcommand{\leanrev}{5feef89d0edbfb3d9f6185696c25d3050620042c}
+\newcommand{\leanfile}[2]{\href{\leanrepo/blob/\leanrev/Papers/Formalizations/UniversalNull/#1}{#2}}
+\newcommand{\leancommit}{\href{\leanrepo/commit/\leanrev}{\texttt{5feef89d0edb}}}
 
 \title{Separating the additivities of the null\\and universally null ideals}
 \author{Haoxuan Ye}
@@ -72,7 +79,8 @@ finitely additive probabilities on both quotients.
 
 \noindent\textit{2020 Mathematics Subject Classification.}
 Primary 03E35, 03E17. Secondary 03E40, 28A05.\\
-\textit{Keywords.} Universally null sets, cardinal invariants, forcing, random reals.
+{\small\textit{Keywords.} Universally null sets, cardinal invariants, forcing, random reals.\hfill
+\hyperref[sec:lean]{\textcolor{source}{Lean verification, p.~\pageref*{sec:lean}}}}
 
 \section{Introduction}\label{sec:intro}
 Write $C=2^\omega$ and let $m$ be Haar probability on $C$. For any Borel
@@ -2051,12 +2059,49 @@ a sequence approaching the supremum. Then all $H_{g_\al}\setminus H$ are
 $\nu$-null. The change of measure in Lemma~\ref{reduction} and \eqref{small}
 give $\nu^*(Y\setminus H)=0$. Thus $\nu(H)=1$ while $m(H)=0$.
 
-\section*{Use of AI and verification status}
-OpenAI Codex was used to develop the argument, write the manuscript
-and check the proofs in several rounds of AI-assisted review.
+\section*{Scope of the Lean formalization}\label{sec:lean}
+
+We used Lean~4.36.0 with mathlib. The \leanfile{PRODUCT.md}{proof guide and build instructions}
+and all code links refer to commit \leancommit\ of
+\href{\leanrepo/tree/\leanrev/Papers/Formalizations/UniversalNull}{\texttt{EgoFakeFantasy/InfinitaryCombinatorics}} on GitHub.
+
+\key{What Lean proves}
+The theorem \leanfile{SpectrumExtension.lean\#L29-L84}{\texttt{full\_spectrum\_extension}}
+realizes all seven cardinal values in the main theorem and \eqref{small}
+in one well-founded generic extension. There is a family of $\aleph_1$
+Haar null sets whose union has positive outer measure. Every union of
+at most $\aleph_1$ universally null sets is universally null.
+The \leanfile{LawDiffuse.lean\#L106-L132}{measure quantifier} ranges over
+all atomless Borel probabilities of the extension, including new ones.
+For any $X\subseteq C$,
+\leanfile{CodedOpen.lean\#L28-L32}{outer measure} is the infimum of $\mu(O)$
+over open sets $O\supseteq X$ coded in that extension.
+
+\key{Relation to this proof}
+The \leanfile{SpectrumProduct.lean\#L206-L216}{product forcing} uses
+\leanfile{ForestTuples.lean\#L56}{simultaneous transport in the forest},
+\leanfile{DataBoth.lean\#L55}{strictly positive charges on both quotients}
+and \leanfile{FullInsertion.lean\#L63-L72}{agreement of the insertion maps}.
+It requires no ground-model cardinal arithmetic hypothesis.
+A \leanfile{ProductEnvelopes.lean\#L219}{direct argument about covers}
+bypasses \eqref{large}, which has not been formalized. The verified
+witness to $\add(\Null)=\aleph_1$ has a union of positive outer measure.
+Proposition~\ref{addN} gives the stronger conclusion of outer measure one.
+
+\key{Logical strength}
+By soundness, \leanfile{SpectrumExtension.lean\#L86-L88}{\texttt{full\_spectrum\_consistency}}
+proves consistency of ZFC with the joint conclusions in Lean's metatheory.
+The separate \leanfile{SpectrumCertificate.lean\#L86-L111}{relative consistency argument}
+starts from consistency of ZFC augmented by \leanfile{SpectrumCertificate.lean\#L27-L37}{\texttt{spectrumAnchor}}, a sentence
+asserting the existence of a forcing with the required properties.
+Lean verifies the sentence in the \leanfile{SpectrumCertificate.lean\#L50-L58}{reflected ground}.
+A derivation of this sentence in first-order ZFC, needed to complete
+this syntactic reduction to consistency of ZFC alone, has not been formalized.
+
+\key{Use of AI}
+OpenAI Codex was used to develop the argument, write the manuscript and the
+Lean proofs, and review the argument in several rounds.
 No part of the argument has yet been checked and understood by a human.
-A Lean formalization is in progress. The relative consistency theorem
-has not been formally verified.
 
 \begingroup
 \small

@@ -5,9 +5,11 @@
 \usepackage{xeCJK}
 \IfFontExistsTF{SimSun}{
   \setCJKmainfont[BoldFont=SimHei]{SimSun}
+  \setCJKmonofont{SimSun}
   \setCJKsansfont[BoldFont=Microsoft YaHei Bold]{Microsoft YaHei}
 }{
   \setCJKmainfont[BoldFont=FandolHei-Regular]{FandolSong-Regular}
+  \setCJKmonofont{FandolFang-Regular}
   \setCJKsansfont{FandolHei-Regular}
 }
 \usepackage{fancyhdr}
@@ -72,9 +74,14 @@
 \DeclareMathOperator{\RO}{RO}
 \DeclareMathOperator{\id}{id}
 \numberwithin{equation}{section}
+% Pin the proof independently of subsequent changes to the manuscript.
+\newcommand{\leanrepo}{https://github.com/EgoFakeFantasy/InfinitaryCombinatorics}
+\newcommand{\leanrev}{5feef89d0edbfb3d9f6185696c25d3050620042c}
+\newcommand{\leanfile}[2]{\href{\leanrepo/blob/\leanrev/Papers/Formalizations/UniversalNull/#1}{#2}}
+\newcommand{\leancommit}{\href{\leanrepo/commit/\leanrev}{\texttt{5feef89d0edb}}}
 \begin{document}
 \thispagestyle{plain}
-\noindent{\sffamily\small\color{jade} 集合论研究稿 \quad / \quad 2026 年 12 月 20 日 \quad / \quad 第三稿 \hfill Goto，问题 6.3}
+\noindent{\sffamily\small\color{jade} 集合论研究稿 \, / \, 第三稿 \, / \, 2026 年 12 月 23 日修订 \hfill \hyperref[sec:lean]{Lean 形式化，第~\pageref*{sec:lean}~页} \quad / \quad Goto 问题 6.3}
 \par\smallskip\noindent{\color{jade}\rule{\linewidth}{.9pt}}
 \begin{center}
 {\sffamily\bfseries\LARGE\color{ink} 零测理想与普遍零测理想的加性可以分离}\\[.85em]
@@ -1593,6 +1600,43 @@ $\mu$ 任意，故 $Z\in\UN$，从而 $\add(\UN)\ge\ka$。
 每个 $H_{g_\al}\setminus H$ 都是 $\nu$ 零集。
 把 $\nu$ 按本节的同构搬到 Haar 空间，再用 \eqref{eq:small} 于 $Y\setminus H$，得到 $\nu^*(Y\setminus H)=0$。
 由 $\nu^*(Y)=1$ 得 $\nu(H)=1$，而 $m(H)=0$。
+
+\clearpage
+\section*{Lean 形式化的范围}\label{sec:lean}
+\fancyhead[R]{\sffamily\small\color{muted}Lean 形式化与文献}
+
+\noindent 本文使用 Lean~4.36.0 和 mathlib。下列链接均指向同一份代码。\\
+\href{\leanrepo/tree/\leanrev/Papers/Formalizations/UniversalNull}{\texttt{EgoFakeFantasy/InfinitaryCombinatorics}}
+\quad 提交 \leancommit \quad \leanfile{PRODUCT.md}{证明导读与编译命令}
+
+\key{已经验证的结论}
+\leanfile{SpectrumExtension.lean\#L29-L84}{\texttt{full\_spectrum\_extension}}
+在同一个良基泛型扩张中证明了主定理的全部七个基数值及性质~\eqref{eq:small}。
+其中有 $\aleph_1$ 个 Haar 零集的并具有正外测度，而任意至多 $\aleph_1$ 个普遍零测集的并仍普遍零测。
+\leanfile{LawDiffuse.lean\#L106-L132}{测度的量词}遍及终模型中的全部无原子 Borel 概率，包括强迫新加的测度。
+对任意 $X\subseteq C$，\leanfile{CodedOpen.lean\#L28-L32}{外测度}是 $\mu(O)$ 的下确界，其中 $O$ 遍及扩张中包含 $X$ 的开集。
+
+\key{与本文证明的关系}
+形式化使用\leanfile{SpectrumProduct.lean\#L206-L216}{乘积强迫}，无需地模满足特定的基数算术等式。
+证明用到了\leanfile{ForestTuples.lean\#L56}{森林中多个输入的同时搬运}、
+\leanfile{DataBoth.lean\#L55}{双向商概率的严格正性}和
+\leanfile{FullInsertion.lean\#L63-L72}{两条插入路径的映射相等}。
+形式化通过\leanfile{ProductEnvelopes.lean\#L219}{直接分析覆盖}绕过了性质~\eqref{eq:large}，尚未验证该性质。
+对于 $\add(\Null)=\aleph_1$，形式化给出的零集族的并具有正外测度。
+命题~\ref{prop:addN} 进一步断言可以使这个并的外测度为一。
+
+\key{一致性证明的层次}
+\leanfile{SpectrumExtension.lean\#L86-L88}{\texttt{full\_spectrum\_consistency}}
+在 Lean 元理论中由可靠性推出 ZFC 加上述基数配置的一致性。
+另有一条\leanfile{SpectrumCertificate.lean\#L86-L111}{相对一致性转移定理}，起点是 ZFC 加上
+\leanfile{SpectrumCertificate.lean\#L27-L37}{\texttt{spectrumAnchor}} 的一致性。该句断言存在一个强迫，使指定结论同时成立。
+Lean 已验证该句在\leanfile{SpectrumCertificate.lean\#L50-L58}{反映得到的地模}中成立。
+要把这条句法归约的前提减至 ZFC 的一致性，仍需给出一阶 ZFC 对该存在句的推导
+\texttt{Derives ZFC spectrumAnchor}。这一步尚未形式化。
+
+\key{人工智能的使用}
+OpenAI Codex 参与了证明构思、文稿与 Lean 证明的撰写和多轮审查。
+尚无任何部分经人亲自核对并理解。
 
 \renewcommand{\refname}{文献}
 \begin{thebibliography}{9}

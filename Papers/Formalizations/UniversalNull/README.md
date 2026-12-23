@@ -2,9 +2,13 @@
 
 [中文稿](Manuscript/separation-zh.pdf) · [中文源码](Manuscript/separation-zh.tex) · [English manuscript](Manuscript/separation-en.pdf) · [English source](Manuscript/separation-en.tex) · [Lean](../UniversalNull.lean)
 
+[论文采用的 Lean 版本 · Lean revision cited in the paper](https://github.com/EgoFakeFantasy/InfinitaryCombinatorics/tree/5feef89d0edbfb3d9f6185696c25d3050620042c/Papers/Formalizations/UniversalNull)（`5feef89d0edb`） · [构造与编译 · Proof and build guide](PRODUCT.md) · [主定理 · Main result](https://github.com/EgoFakeFantasy/InfinitaryCombinatorics/blob/5feef89d0edbfb3d9f6185696c25d3050620042c/Papers/Formalizations/UniversalNull/SpectrumExtension.lean#L29-L88)
+
 **[总目标、已证结论与剩余缺口 · Goal and remaining obligations](GOAL_AND_GAPS.md)**
 
 ## 中文
+
+**形式化范围。** 中英文稿末尾均列出逐项代码链接。Lean 在同一个扩张中证明了七个基数值和性质 (S)。它直接分析覆盖，绕过了尚未形式化的性质 (L)。对于普通零集族，已验证的是并的外测度为正，原稿还给出外测度为一的结论。一致性结论使用 Lean 元理论。[仅从一阶 ZFC 出发的句法归约](SpectrumCertificate.lean) 尚缺地模强迫见证的推导。
 
 针对 [Goto, Question 6.3](https://arxiv.org/abs/2607.12936v4)，从 [mathlib 证明导读](MATHLIB_SEPARATION.md) 和 [ProjectConclusion](ProjectConclusion.lean) 开始。`project_extension` 在同一个泛型扩张中给出 `CantorMass.Add_d` 和 `MeasureAdd_d` 的见证，普通零测理想的加性严格较小。普遍零测使用这个扩张里的所有无原子 Borel 概率测度。`set_project_top` 证明原有定义写成的一阶闭句在具体集合强迫上取真值一。`project_consistency` 在 Lean 元理论中证明扩充理论一致。[ProjectCalibration](ProjectCalibration.lean) 核对该句的普通两值解释。下文另列一阶 ZFC 内部推导的范围。
 
@@ -255,6 +259,8 @@ undefined
 `consistency_transfer` 的前提是 ZFC 加配置的一致性。`relative_of_witness` 的首个参数仍需构造。二者都没有单独给出从 ZFC 一致性到论文主定理的一致性证明。
 
 ## English
+
+**Scope of verification.** The closing note in each manuscript links to the checked statements. Lean proves all seven values and (S) in one extension. The proof uses a direct covering argument and leaves (L) unformalized. The verified Haar null family has a union of positive outer measure. The paper also gives a family whose union has outer measure one. Consistency is proved in Lean's metatheory. The [syntactic reduction](SpectrumCertificate.lean) still requires a first-order ZFC derivation of the ground forcing witness.
 
 For [Goto's Question 6.3](https://arxiv.org/abs/2607.12936v4), start with the [mathlib proof guide](MATHLIB_SEPARATION.md) and [ProjectConclusion](ProjectConclusion.lean). The theorem `project_extension` realizes `CantorMass.Add_d` and `MeasureAdd_d` in one generic extension, with the Haar additivity strictly smaller. Universal nullity quantifies over all atomless Borel probabilities there. The theorem `set_project_top` gives value one for the closed sentence using the original predicates on an explicit set forcing. The theorem `project_consistency` proves consistency of the extended theory in Lean's metatheory. [ProjectCalibration](ProjectCalibration.lean) checks the ordinary two-valued interpretation. The scope of the separate first-order derivations is described below.
 
