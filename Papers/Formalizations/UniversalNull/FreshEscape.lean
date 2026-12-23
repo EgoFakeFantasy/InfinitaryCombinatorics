@@ -31,13 +31,14 @@ theorem restrict_bits {t : Q} (l : t ≤ v) (d : ∀ n, v ⊓ a n = v ⊓ b n) (
     t ⊓ a n = t ⊓ b n := by
   rw [← inf_eq_left.mpr l,inf_assoc,inf_assoc,d]
 
-theorem CutMark.padded_fresh (e : Nonempty L) (d : P.Escape o v a) (x : ℕ → P.X) :
+theorem CutMark.padded_fresh_of (e : Nonempty L) (x : ℕ → P.X)
+    (sep : ∀ {t : Q}, t ≤ v → (∀ n, t ⊓ a n = t ⊓ (P.low.thenMap o).map (x n)) → t = ⊥) :
     sameBits (P.padded o v a) ((P.low.thenMap o).map ∘ x) = ⊥ := by
   let b := (P.low.thenMap o).map ∘ x
   let t := sameBits (P.padded o v a) b
   have h : ∀ n, t ⊓ P.padded o v a n = t ⊓ b n := le_sameBits.mp (le_refl t)
   have y : t ⊓ v = ⊥ := by
-    refine cut_separation d x inf_le_right fun n => ?_
+    refine sep inf_le_right fun n => ?_
     exact (restrict_bits (t := t ⊓ v) inf_le_right
       (combineBits_yes v a (P.testAt o).bin) n).symm.trans
         (restrict_bits inf_le_left h n)
@@ -49,6 +50,10 @@ theorem CutMark.padded_fresh (e : Nonempty L) (d : P.Escape o v a) (x : ℕ → 
     exact bot_unique (l.trans_eq (P.digits.pushed_fresh (P.tests e).unbounded o.map x))
   change t = ⊥
   rw [← sup_inf_inf_compl (x := t) (y := v),y,z,sup_idem]
+
+theorem CutMark.padded_fresh (e : Nonempty L) (d : P.Escape o v a) (x : ℕ → P.X) :
+    sameBits (P.padded o v a) ((P.low.thenMap o).map ∘ x) = ⊥ :=
+  CutMark.padded_fresh_of e x (fun l h => cut_separation d x l h)
 
 theorem CutMap.padded (m : CutMap P T) (f : Endpoint Q R)
     (k : ∀ y, f.map (o.map y) = w.map (m.arrow.y y)) :

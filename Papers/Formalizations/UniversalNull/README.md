@@ -8,7 +8,7 @@
 
 针对 [Goto, Question 6.3](https://arxiv.org/abs/2607.12936v4)，从 [mathlib 证明导读](MATHLIB_SEPARATION.md) 和 [ProjectConclusion](ProjectConclusion.lean) 开始。`project_extension` 在同一个泛型扩张中给出 `CantorMass.Add_d` 和 `MeasureAdd_d` 的见证，普通零测理想的加性严格较小。普遍零测使用这个扩张里的所有无原子 Borel 概率测度。`set_project_top` 证明原有定义写成的一阶闭句在具体集合强迫上取真值一。`project_consistency` 在 Lean 元理论中证明扩充理论一致。[ProjectCalibration](ProjectCalibration.lean) 核对该句的普通两值解释。下文另列一阶 ZFC 内部推导的范围。
 
-稿件还指定了前三个后继基数及其余不变量的数值。这条更强的路线保留在下文，尚缺 `Derives (ZFC_GCH kpair_convention_l) witness`。严格分离使用一套省去额外随机标记的强迫，索引集在最终模型中的大小同时给出普通加性的上界和普遍加性的严格下界。宿主层的布尔值证明没有给出 ZFC 内部关于强迫见证存在性的推导。
+[基数计算](SPECTRUM.md)给出同一个强迫的进一步结论。[HighExtension](HighExtension.lean) 无需地模基数算术假设就得到 $\mathrm{cov}(\mathcal{UN})=\mathfrak c\ge\aleph_3$。地模满足 CH 时，[SecondMinimum](SecondMinimum.lean) 得到普通加性为 $\aleph_1$，普遍加性和普通非零测数都为 $\aleph_2$。再假设地模的 $2^{\aleph_1}=\aleph_2$，[PaperExtension](PaperExtension.lean) 的 `paper_extension` 在同一个良基泛型扩张中证明稿件主定理的全部七个数值。地模算术在 Lean 中是显式参数。下文的一阶对象语言路线还缺 `Derives (ZFC_GCH kpair_convention_l) witness`。
 
 下列记录按模块和开发阶段列出。早期段落中的待办内容只描述该阶段，当前证明范围与逻辑层次见[证明导读](MATHLIB_SEPARATION.md)。
 
@@ -246,7 +246,7 @@ undefined
 
 For [Goto's Question 6.3](https://arxiv.org/abs/2607.12936v4), start with the [mathlib proof guide](MATHLIB_SEPARATION.md) and [ProjectConclusion](ProjectConclusion.lean). The theorem `project_extension` realizes `CantorMass.Add_d` and `MeasureAdd_d` in one generic extension, with the Haar additivity strictly smaller. Universal nullity quantifies over all atomless Borel probabilities there. The theorem `set_project_top` gives value one for the closed sentence using the original predicates on an explicit set forcing. The theorem `project_consistency` proves consistency of the extended theory in Lean's metatheory. [ProjectCalibration](ProjectCalibration.lean) checks the ordinary two-valued interpretation. The scope of the separate first-order derivations is described below.
 
-The manuscript also prescribes values for three successor cardinals and several other invariants. That stronger object-language program still requires `Derives (ZFC_GCH kpair_convention_l) witness`. The construction for strict separation omits the extra random guards. It is a Boolean-valued proof in the host metatheory. No ZFC deduction of the existence of this forcing is asserted.
+The [spectrum proof](SPECTRUM.md) uses the same forcing. [HighExtension](HighExtension.lean) gives $\mathrm{cov}(\mathcal{UN})=\mathfrak c\ge\aleph_3$ without ground arithmetic hypotheses. Under ground CH, [SecondMinimum](SecondMinimum.lean) gives the first two levels. Assuming also $2^{\aleph_1}=\aleph_2$ in the ground, [paper_extension](PaperExtension.lean) proves all seven values of the main theorem in one well-founded generic extension. These arithmetic hypotheses are explicit parameters. The separate first-order program still requires `Derives (ZFC_GCH kpair_convention_l) witness`.
 
 The entries below describe individual stages, including their local hypotheses at the time. The [proof guide](MATHLIB_SEPARATION.md) records which dependencies are discharged by later constructions.
 
@@ -431,7 +431,7 @@ The mathlib results cover chart representation of arbitrary atomless standard Bo
 
 [RandomFast](RandomFast.lean) constructs one full random step for all old marks. The action fixes the random input and acts on names for arbitrary sections. [ColumnAction](ColumnAction.lean) proves commutation with the actual embedding and reflection of fixed points. The new positive labels keep all old names. [RandomMark](RandomMark.lean) proves preservation against all response tables from the new fixed algebra.
 
-For the stronger spectrum, `relative_of_witness` still takes an argument of type `Derives (ZFC_GCH kpair_convention_l) witness`. The [Boolean proof](MATHLIB_SEPARATION.md) of the inequality alone needs no such premise.
+For the first-order proof reduction, `relative_of_witness` still takes an argument of type `Derives (ZFC_GCH kpair_convention_l) witness`. The [Boolean proof](MATHLIB_SEPARATION.md) of the inequality alone needs no such premise.
 
 ## 验收 · Verification
 

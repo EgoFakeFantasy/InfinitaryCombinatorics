@@ -1,4 +1,4 @@
-import Formalizations.UniversalNull.SmallTables
+import Formalizations.UniversalNull.TableEstimate
 
 /-! The size of the stationary index order is fixed before the
 preparations are chosen. No index set of types is needed. -/
@@ -16,23 +16,12 @@ open Cardinal
 
 abbrev TableAlphabet (s : CutLaw) := Shrink.{0} (AllTables.{0} s)
 
-def smallBound (s : CutLaw) : Cardinal.{0} :=
-  max 𝔠 (max #Layout.{0} #(TableAlphabet s))
+def smallBound (_s : CutLaw) : Cardinal.{0} := 𝔠
 
-theorem smallBound_big (s : CutLaw) : 𝔠 ≤ smallBound s := le_max_left _ _
+theorem smallBound_big (s : CutLaw) : 𝔠 ≤ smallBound s := le_rfl
 
-theorem small_enough (s : CutLaw) : EnoughTables s (2 ^ smallBound s) := by
-  have l := (cantor (smallBound s)).le
-  constructor
-  · exact (le_max_of_le_right (le_max_left _ _)).trans l
-  intro a b
-  let f (t : WitnessTable s a b) : AllTables.{0} s := ⟨a,b,t⟩
-  have i : Function.Injective f := by
-    intro x y e
-    exact eq_of_heq (Sigma.mk.inj (eq_of_heq (Sigma.mk.inj e).2)).2
-  let g : AllTables.{0} s ≃ TableAlphabet s := equivShrink _
-  exact ⟨TableAlphabet s,(le_max_of_le_right (le_max_right _ _)).trans l,
-    ⟨⟨g ∘ f,g.injective.comp i⟩⟩⟩
+theorem small_enough (s : CutLaw) : EnoughTables s (2 ^ smallBound s) :=
+  continuum_enough s
 
 abbrev SmallIndex (s : CutLaw) := PCF.Point (Order.succ (2 ^ smallBound s))
 

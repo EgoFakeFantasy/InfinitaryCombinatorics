@@ -64,14 +64,17 @@ def MarkInk.frame : FrameArrow P.frame T.frame where
 theorem MarkInk.preserve : (MarkInk.frame e).Preserves P.data T.data where
   ground F _ := Ink.coherent (Ink.same (MarkInk.aeq e F)) (Ink.same (MarkInk.yeq e))
     (congrArg (fun k => k.groundProb F) e)
+    (P.data.groundProb F).property (T.data.groundProb F).property
   position {F G} _ _ f := Ink.coherent (Ink.same (MarkInk.aeq e G))
     (Ink.same (MarkInk.aeq e F)) (congrArg (fun k => k.posProb F G f) e)
+    (P.data.posProb f).property (T.data.posProb f).property
   shift := congrArg MarkTable.shift e
   forward D := Ink.coherent (Ink.same (MarkInk.yeq e)) (Ink.same (MarkInk.aeq e (Fin D.n)))
     (congrArg (fun k => k.forward D) e)
+    (P.data.forward D).strict (T.data.forward D).strict
   reverse := Ink.coherent (Ink.same (MarkInk.aeq e Unit))
     ((Ink.same (MarkInk.yeq e)).random (inputs s.b s.a Unit))
-    (congrArg MarkTable.reverse e)
+    (congrArg MarkTable.reverse e) P.data.reverse.strict T.data.reverse.strict
 
 def MarkInk.map : CutMap P T where
   base := (Ink.step (MarkInk.xeq e)).map

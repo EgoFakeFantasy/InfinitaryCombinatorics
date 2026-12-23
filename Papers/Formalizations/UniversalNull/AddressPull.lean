@@ -32,10 +32,13 @@ variable {p q r : Prep s Ω} {a : Address Ω G} {b : Address Ω F}
 theorem CutMark.New.relist {L L' : Type u} {P : CutMark s L} {o : Endpoint P.Y Q}
     {u : Q} {x : ℕ → Q} (h : P.New o u x) {f : L' → L} (onto : Function.Surjective f) :
     (P.relist f).New o u x := by
-  obtain ⟨⟨z⟩,a,⟨p,u⟩,rfl⟩ := h
-  exact ⟨⟨(onto z).choose⟩,a,⟨p.trans (iSup_le fun i => by
-    obtain ⟨t,rfl⟩ := onto i
-    exact le_iSup_of_le t le_rfl),fun i => u (f i)⟩,rfl⟩
+  obtain ⟨⟨z⟩,a,h',rfl⟩ := h
+  refine ⟨⟨(onto z).choose⟩,a,?_,rfl⟩
+  rcases h' with ⟨p,u⟩ | d
+  · exact .inl ⟨p.trans (iSup_le fun i => by
+      obtain ⟨t,rfl⟩ := onto i
+      exact le_iSup_of_le t le_rfl),fun i => u (f i)⟩
+  · exact .inr d
 
 theorem RouteIso.pull_new (e : RouteIso G F) {i : J} {h : F.main i} {v : R} {x : ℕ → R}
     (k : (V.cut i).New (V.top i h) v x) :

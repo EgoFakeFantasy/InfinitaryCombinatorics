@@ -1,4 +1,4 @@
-import Formalizations.UniversalNull.AlgebraColours
+import Formalizations.UniversalNull.ChargeThresholds
 
 /-! The same alphabet codes Stone points, numerical state names
 and random values. Coding random values by all cylinder cuts makes
@@ -32,10 +32,10 @@ theorem Ink.stone_mem (u : Ink Q) (x : Point Q) (a : Q) :
   rintro ⟨b,e,z⟩
   exact u.injective z ▸ e
 
-abbrev StateTable := Set (Set Label.{u} × Label.{u} × ℝ≥0∞)
+abbrev StateTable := ChargeTests.{u}
 
 def Ink.state (u : Ink Q) (v : Ink R) (p : Point R → Q → ℝ≥0∞) : StateTable.{u} :=
-  {c | ∃ y x, (Ink.stone v y,u x,p y x) = c}
+  Ink.tests u v p
 
 variable {u : Ink Q} {v : Ink R} {u' : Ink Q'} {v' : Ink W}
     {i : CompleteLatticeHom Q Q'} {j : CompleteLatticeHom R W}
@@ -50,18 +50,9 @@ theorem Ink.pull (a : Ink.Agrees v v' j) {x : Point R} {y : Point W}
 
 theorem Ink.coherent (a : Ink.Agrees u u' i) (b : Ink.Agrees v v' j)
     {p : Point R → Q → ℝ≥0∞} {q : Point W → Q' → ℝ≥0∞}
-    (e : Ink.state u v p = Ink.state u' v' q) : Coherent i j p q := by
-  intro z
-  apply Eventually.of_forall
-  intro y
-  have m : (Ink.stone v' y,u' (i z),q y (i z)) ∈ Ink.state u v p := by
-    rw [e]; exact ⟨y,i z,rfl⟩
-  obtain ⟨x,t,k⟩ := m
-  obtain ⟨l,two⟩ := Prod.mk.inj k
-  obtain ⟨c,d⟩ := Prod.mk.inj two
-  have f := Ink.pull b l
-  have g : t = z := u.injective (c.trans (a z))
-  rw [← d,f,g]
+    (e : Ink.state u v p = Ink.state u' v' q)
+    {r t} (hp : StrictName r p) (hq : StrictName t q) : Coherent i j p q :=
+  Ink.coherent_tests a b e hp hq
 
 variable {Γ : Type} [MeasurableSpace Γ] [CountablyGenerated Γ]
 

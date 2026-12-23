@@ -2,7 +2,7 @@ import Formalizations.UniversalNull.LabelRows
 
 /-! An internal countable list at each point, with every pair
 covered in one of the two directions, bounds the whole set by aleph
-one. Take an aleph-one sized subfamily and use its union of lists. -/
+one. The general form uses an arbitrary infinite bound on the lists. -/
 noncomputable section
 namespace InfinitaryCombinatorics.Formalizations.UniversalNull.ConcreteForest.RandomColumn
 open MeasureTheory Filter Set SamplerState InfinitaryCombinatorics.Forcing
@@ -64,8 +64,9 @@ theoremₛ LabelRows_d.cover (g : LabelRows_d M w I R) (s : M.MemberSubset A I)
   exact g.countable Z (s i a) (fun y m => ((b y).mp m).1)
     (fun y m => ((r i y).mp ((b y).mp m).2).2.2)
 
-theoremₛ LabelRows_d.bound (g : LabelRows_d M w I R) (hw : M.IsOmega w)
-    (one : M.IsHartogsNumber pairs κ w) : card I κ := by
+theoremₛ LabelRows_d.bound_infinite {ω₀ : M.Domain} (g : LabelRows_d M w I R) (hw : M.IsOmega ω₀)
+    (one : M.IsCardinal pairs κ) (lt : ¬ card κ w) (wκ : card w κ) (inf : card ω₀ κ) :
+    card I κ := by
   obtain_dep ⟨a,h⟩ := ZFC.cardinal_rep_l pairs Z I
   have le : card I a := by
     obtain_dep ⟨f,k⟩ := h.2.symm zf pairs
@@ -81,19 +82,24 @@ theoremₛ LabelRows_d.bound (g : LabelRows_d M w I R) (hw : M.IsOmega w)
     intro i d
     obtain_dep ⟨x,t⟩ := (p i).mp d
     exact k.1.output_mem_of_pairMember t
-  have wκ : card w κ :=
-    CantorMass.inc Z (one.1.transitive.memberSubset
-      ((one.2 _ (hw.isOrdinal (ZF.modelsKP zf))).mpr (CantorMass.refl Z w)))
   have l : ¬ card S w := by
     intro d
-    refine one.not_cardinalLessOrEqual (ZF.modelsKP zf)
+    refine lt
       (CantorMass.trans Z ⟨f,⟨k.1.1,k.1.2.1,?_⟩,k.2⟩ d)
     intro i a
     obtain_dep ⟨x,_,t⟩ := k.1.2.2 _ a
     exact ⟨x,(p x).mpr ⟨i,t⟩,t⟩
   obtain_dep ⟨H,d,x,c⟩ := g.cover Z u l
-  exact ZFC.infinite_union_l pairs Z hw ⟨one.isCardinal zf pairs,wκ⟩
+  exact ZFC.infinite_union_l pairs Z hw ⟨one,inf⟩
     (CantorMass.trans Z d (family_size Z k.1 p)) x
     (fun Y y => CantorMass.trans Z (c Y y) wκ)
+
+theoremₛ LabelRows_d.bound (g : LabelRows_d M w I R) (hw : M.IsOmega w)
+    (one : M.IsHartogsNumber pairs κ w) : card I κ := by
+  have wκ : card w κ :=
+    CantorMass.inc Z (one.1.transitive.memberSubset
+      ((one.2 _ (hw.isOrdinal (ZF.modelsKP zf))).mpr (CantorMass.refl Z w)))
+  exact g.bound_infinite Z hw (one.isCardinal zf pairs)
+    (one.not_cardinalLessOrEqual (ZF.modelsKP zf)) wκ wκ
 
 end InfinitaryCombinatorics.Formalizations.UniversalNull.ConcreteForest.RandomColumn

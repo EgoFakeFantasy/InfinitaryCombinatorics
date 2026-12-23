@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.LocalWitness
+import Formalizations.UniversalNull.Growth
 
 /-! Local countable selection for a point in a union. This uses
 the charge of the one small top that captures all the membership
@@ -67,7 +68,7 @@ theorem Prep.Member.select (room : Room Ω) (size : #I ≤ 𝔠)
 variable {j : p.support.nodes} {k : p.support.graph.main j}
 
 def CutMark.New {L : Type u} (P : CutMark s L) (o : Endpoint P.Y Q) (w : Q) (b : ℕ → Q) :=
-  Nonempty L ∧ ∃ a, P.Escape o w a ∧ b = P.padded o w a
+  Nonempty L ∧ ∃ a, (P.Escape o w a ∨ Growth (P.testAt o) w a) ∧ b = P.padded o w a
 
 theorem CutMark.New.up {L : Type u} {P T : CutMark s L} {o : Endpoint P.Y Q}
     {o' : Endpoint T.Y R} {w : Q} {b : ℕ → Q} (u : P.New o w b)
@@ -75,12 +76,14 @@ theorem CutMark.New.up {L : Type u} {P T : CutMark s L} {o : Endpoint P.Y Q}
     (k : ∀ y, f.map (o.map y) = o'.map (m.arrow.y y)) :
     T.New o' (f.map w) (f.map ∘ b) := by
   obtain ⟨n,a,d,rfl⟩ := u
-  exact ⟨n,_,m.escape f k d,m.padded f k⟩
+  exact ⟨n,_,d.imp (m.escape f k) (m.growth f k),m.padded f k⟩
 
 theorem Diagram.fresh_of_new {i : I} {k : G.main i} {w : Q} {b : ℕ → Q}
     (e : (D.cut i).New (D.top i k) w b) : D.Fresh i k b := by
   obtain ⟨n,a,d,rfl⟩ := e
-  exact Diagram.escape_fresh n d
+  rcases d with r|r
+  · exact Diagram.escape_fresh n r
+  exact Diagram.growth_fresh (D := D) (j := k) n r
 
 theorem Prep.fresh_member (room : Room Ω) (size : #I ≤ 𝔠) (watch : p.Read B v)
     (listed : Nonempty (p.support.graph.items j))
@@ -105,7 +108,7 @@ theorem Prep.fresh_member (room : Room Ω) (size : #I ≤ 𝔠) (watch : p.Read 
     exact b
   dsimp only
   rw [← Prep.up_apply]
-  have l : (q.diagram.cut i).New o ((Prep.up h).map v) y := ⟨listed,x,d,rfl⟩
+  have l : (q.diagram.cut i).New o ((Prep.up h).map v) y := ⟨listed,x,.inl d,rfl⟩
   exact l.up ((Prep.arrow u).act.mark i) (Prep.up u) ((Prep.arrow u).act.main i k).comm
 
 
