@@ -9,16 +9,9 @@ open YesMetaZFC YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project
 open YesMetaZFC.Model.Forcing.Internal
 open InfinitaryCombinatorics.CountableSupport InfinitaryCombinatorics.Forcing.Boolean
 open InfinitaryCombinatorics.CountableSupport.Values
-variable {M : Structure.{1}} (Z : M.Models ZFC)
-local_alias "zf" => ZFC.models_zf_l Z
-local_alias "pairs" => pairing Z
-local_alias "card" => M.CardinalLessOrEqual pairs
-
-open Laws
-variable {w P F a k c : M.Domain}
-
 section
-variable (J : kpair_convention_l.Interpretation M)
+universe u
+variable {M : Structure.{u}} (J : kpair_convention_l.Interpretation M)
 set_predicate MeasureBreak_d / measureBreak_m (w P F) in M using J :=
   ⟪(∀ X ∈ F, Laws.outerZero_sat_l(w,P,X)) ∧
     ∃ U, Formula.satisfies_isUnion_iff(U,F) ∧ ¬ Laws.outerZero_sat_l(w,P,U)⟫
@@ -32,7 +25,18 @@ set_predicate MeasureCov_d / measureCov_m (w P c) in M using J :=
   ⟪Formula.satisfies_isCardinal_iff(c) ∧
     (∃ F, Formula.satisfies_cardinalLessOrEqual_iff(F,c) ∧ MeasureCover_d(w,P,F)) ∧
     ∀ i ∈ c, ∀ F, Formula.satisfies_cardinalLessOrEqual_iff(F,i) → ¬ MeasureCover_d(w,P,F)⟫
+end
 
+variable {M : Structure.{1}} (Z : M.Models ZFC)
+local_alias "zf" => ZFC.models_zf_l Z
+local_alias "pairs" => pairing Z
+local_alias "card" => M.CardinalLessOrEqual pairs
+
+open Laws
+variable {w P F a k c : M.Domain}
+
+section
+variable (J : kpair_convention_l.Interpretation M)
 set_predicate MeasureSeparation_d / measureSeparation_m () bound in M using J :=
   ⟪∃ w P a k c, window_sat_l(w,P,a,k,c) ∧ CantorMass.add_sat_l(w,P,a) ∧
     MeasureAdd_d(w,P,k) ∧ CantorMass.non_sat_l(w,P,k) ∧ MeasureCov_d(w,P,c) ∧ a ∈ k ∧ k ∈ c ∧
