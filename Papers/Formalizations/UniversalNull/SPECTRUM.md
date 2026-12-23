@@ -1,4 +1,6 @@
-# The three successor cardinals
+# The three successor cardinals for the first coordinate
+
+For all seven values without the arithmetic assumptions below, see the [product proof](PRODUCT.md). It uses this forcing as the first coordinate.
 
 [ProjectConclusion](ProjectConclusion.lean) proves strict separation without hypotheses on ground cardinal arithmetic. The calculation here uses the same forcing. The letters in the next table stand for the values **in the extension**. The hypotheses in the left column refer to the ambient Lean universe used to build the forcing.
 
@@ -44,4 +46,4 @@ A single injection $D\times\omega\to\Omega$ fixes the rows of the array before a
 
 [PaperSpectrum](PaperSpectrum.lean) proves that the original closed sentence `measureSeparation` has Boolean value one. [PaperExtension](PaperExtension.lean) proves this as well for the chart version `separation` and places the two sentences, the strict comparison and the explicit measure test in one well-founded generic extension. The outer zero condition uses every atomless Borel probability represented there. In particular its use for an arbitrary subset makes no measurability assumption about that subset.
 
-The seven cardinal values are the numerical assertion of the [English manuscript](Manuscript/separation-en.tex). The proof here goes directly through the obstruction to a small cover. It does not claim the separate full-outer-measure subset conclusion (L) of the manuscript. The meaning of consistency is the one in the [logical strength discussion](MATHLIB_SEPARATION.md#logical-strength-and-reuse). A derivation inside first-order ZFC of the forcing construction, and a syntactic reduction eliminating the ground arithmetic assumptions from the detailed spectrum, remain separate tasks.
+The seven cardinal values are the numerical assertion of the [English manuscript](Manuscript/separation-en.tex). The proof here goes directly through the obstruction to a small cover. It does not claim the separate full-outer-measure subset conclusion (L) of the manuscript. The meaning of consistency is the one in the [logical strength discussion](MATHLIB_SEPARATION.md#logical-strength-and-reuse). The product proof removes the arithmetic parameters in Lean. Deriving the forcing witness inside first-order ZFC remains a separate task.

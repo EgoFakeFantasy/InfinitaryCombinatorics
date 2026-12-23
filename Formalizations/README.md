@@ -12,7 +12,7 @@
 
 | 项目 | 数学内容 | Lean 入口 | 状态 |
 | --- | --- | --- | --- |
-| [UniversalNull](../Papers/Formalizations/UniversalNull/README.md) | 普遍零测集的加性 | [Formalizations.UniversalNull](../Papers/Formalizations/UniversalNull.lean) | [单个强迫上的严格分离](../Papers/Formalizations/UniversalNull/MATHLIB_SEPARATION.md)，Lean 元理论中的一致性。[完整基数配置](../Papers/Formalizations/UniversalNull/SPECTRUM.md)使用两条地模算术假设。一阶内部推导仍待完成。 |
+| [UniversalNull](../Papers/Formalizations/UniversalNull/README.md) | 普遍零测集的加性 | [Formalizations.UniversalNull](../Papers/Formalizations/UniversalNull.lean) | [单个强迫上的严格分离](../Papers/Formalizations/UniversalNull/MATHLIB_SEPARATION.md)，Lean 元理论中的一致性。[完整基数配置](../Papers/Formalizations/UniversalNull/PRODUCT.md)无需地模算术假设。一阶内部推导仍待完成。 |
 | [Roitman](Roitman/README.md) | 𝔡 = ℵ₁ 推出 𝔞 = ℵ₁，及非 FI MAD 见证 | [Bridge](Roitman/Bridge.lean)、[NonFI](Roitman/NonFI.lean) | 第一种构造与本库不变量、R0 对接 |
 | [经典结果](Classics/README.md) | Ψ 空间、区间分裂、𝔟 的正则性与 cf(𝔡) | [Ψ](Classics/Psi.lean)、[区间](Classics/Intervals.lean)、[共尾度](Classics/Cofinality.lean) | 主库验收，含单独陈述检查 |
 | [R0](../Papers/Formalizations/R0/README.md) | 最小规模 s、完整规模谱、统一 MAD 构造、迹集实现、替换及条件转移 | [Formalizations.R0.Paper](../Papers/Formalizations/R0/Paper.lean) | 保留原始快照，含大小为 a 的非 FI MAD 族存在当且仅当 s ≤ a |
@@ -63,7 +63,7 @@ These applications import the public library. Each directory gives its mathemati
 
 | Project | Results and entry points |
 |---|---|
-| [UniversalNull](../Papers/Formalizations/UniversalNull/README.md) | [Entry](../Papers/Formalizations/UniversalNull.lean) and [Boolean proof of strict separation](../Papers/Formalizations/UniversalNull/MATHLIB_SEPARATION.md). The consistency result uses Lean’s metatheory. The [full spectrum](../Papers/Formalizations/UniversalNull/SPECTRUM.md) uses two arithmetic assumptions. The first-order derivation remains incomplete. |
+| [UniversalNull](../Papers/Formalizations/UniversalNull/README.md) | [Entry](../Papers/Formalizations/UniversalNull.lean) and [Boolean proof of strict separation](../Papers/Formalizations/UniversalNull/MATHLIB_SEPARATION.md). The consistency result uses Lean’s metatheory. The [full spectrum](../Papers/Formalizations/UniversalNull/PRODUCT.md) uses no ground arithmetic assumptions. The first-order derivation remains incomplete. |
 | [Roitman](Roitman/README.md) | [Bridge](Roitman/Bridge.lean) proves 𝔡 = ℵ₁ implies 𝔞 = ℵ₁. [NonFI](Roitman/NonFI.lean) obtains a non-FI MAD witness. |
 | [Classics](Classics/README.md) | Ψ spaces, splitting by intervals, regularity of 𝔟 and a bound on cf(𝔡). |
 | [R0](../Papers/Formalizations/R0/README.md) | [Paper](../Papers/Formalizations/R0/Paper.lean) covers the minimum 𝔰, the spectrum, replacement and trace realization. The original proof predates this library. |

@@ -2,7 +2,19 @@
 
 针对 [Goto, Question 6.3](https://arxiv.org/abs/2607.12936v4)，从 [mathlib 证明导读](MATHLIB_SEPARATION.md) 和 [ProjectConclusion](ProjectConclusion.lean) 开始。`project_extension` 在同一个泛型扩张中给出 `CantorMass.Add_d` 和 `MeasureAdd_d` 的见证，普通零测理想的加性严格较小。普遍零测使用这个扩张里的所有无原子 Borel 概率测度。`set_project_top` 证明原有定义写成的一阶闭句在具体集合强迫上取真值一。`project_consistency` 在 Lean 元理论中证明扩充理论一致。[ProjectCalibration](ProjectCalibration.lean) 核对该句的普通两值解释。下文另列一阶 ZFC 内部推导的范围。
 
-[基数计算](SPECTRUM.md)给出同一个强迫的进一步结论。[HighExtension](HighExtension.lean) 无需地模基数算术假设就得到 $\mathrm{cov}(\mathcal{UN})=\mathfrak c\ge\aleph_3$。地模满足 CH 时，[SecondMinimum](SecondMinimum.lean) 得到普通加性为 $\aleph_1$，普遍加性和普通非零测数都为 $\aleph_2$。再假设地模的 $2^{\aleph_1}=\aleph_2$，[PaperExtension](PaperExtension.lean) 的 `paper_extension` 在同一个良基泛型扩张中证明稿件主定理的全部七个数值。地模算术在 Lean 中是显式参数。下文的一阶对象语言路线还缺 `Derives (ZFC_GCH kpair_convention_l) witness`。
+**同一终模型中的完整基数配置。** [乘积强迫证明](PRODUCT.md) 不需要地模 CH 或其他基数算术假设。[full_spectrum_extension](SpectrumExtension.lean) 在同一个良基泛型扩张中给出
+
+$$
+\operatorname{add}(\mathcal N)=\aleph_1
+<\operatorname{add}(\mathcal{UN})=\operatorname{non}(\mathcal N)=\aleph_2
+<\operatorname{cov}(\mathcal{UN})=\operatorname{cof}(\mathcal N)=\mathfrak d=\mathfrak c=\aleph_3.
+$$
+
+定理同时给出普通零测集并的反例、普遍零测集并的全称结论和稿件的 [性质 (S)](SmallTrace.lean)。[两个模型表示的比较](GenericComparison.lean) 用同一个泛型滤子把名字商与求值所得的传递模型逐点对应。所有集合、族、大小界和无原子 Borel 概率都在这个扩张里解释。
+
+`full_spectrum_consistency` 在 Lean 元理论中证明扩充理论一致。[一阶强迫见证](SpectrumCertificate.lean) 在小图模型及其反映所得的地模中成立。把见证的存在写成 `Derives ZFC spectrumAnchor` 还需覆盖任意可数 ZFC 模型。这里保留下文旧对象语言路线的边界。
+
+**只用第一个强迫坐标时的结果。** [基数计算](SPECTRUM.md)记录较短路线的假设。[HighExtension](HighExtension.lean) 无需地模基数算术假设就得到 $\mathrm{cov}(\mathcal{UN})=\mathfrak c\ge\aleph_3$。地模满足 CH 时，[SecondMinimum](SecondMinimum.lean) 得到普通加性为 $\aleph_1$，普遍加性和普通非零测数都为 $\aleph_2$。再假设地模的 $2^{\aleph_1}=\aleph_2$，[PaperExtension](PaperExtension.lean) 的 `paper_extension` 在同一个良基泛型扩张中证明稿件主定理的全部七个数值。地模算术在 Lean 中是显式参数。下文的一阶对象语言路线还缺 `Derives (ZFC_GCH kpair_convention_l) witness`。
 
 下文的章节号按[中文稿](Manuscript/separation-zh.pdf)排列，[英文稿](Manuscript/separation-en.pdf)将相关论证分在 §§2、4–9。
 
@@ -36,7 +48,7 @@ $$
 
 尤其要在这个模型中证明任意 $\aleph_1$ 个普遍零测集的并仍普遍零测，同时给出 $\aleph_1$ 个普通零测集的反例。仅使某一批旧实数重新变成零测集达不到这一目标。
 
-## 2. 从最终定理倒推
+## 2. 对象层路线的前提
 
 对象语言是 YesMetaZFC 的一阶集合论语言，背景理论为 ZFC，采用库中的 `kpair_convention_l`。`Derives` 表示正式推导。相对一致性转移在 Lean 中陈述为两个 `Consistent` 命题之间的蕴涵。下表按结论向前提追溯，省略共同命名空间 `InfinitaryCombinatorics.Formalizations.UniversalNull`。
 
@@ -76,7 +88,7 @@ measure_consistency (Ground.relative_over_gch build h)
 
 ## 4. 第 5、6、8 节的实现记录
 
-下列记录按模块和开发阶段列出。早期段落中的待办内容只描述该阶段，当前证明范围与逻辑层次见[证明导读](MATHLIB_SEPARATION.md)。
+下列记录按模块和开发阶段列出。早期段落中的待办内容只描述该阶段，当前证明范围与逻辑层次见[乘积证明导读](PRODUCT.md)。
 
 ### 中文 §5 · 全随机输入和不动代数
 
@@ -212,7 +224,7 @@ measure_consistency (Ground.relative_over_gch build h)
 
 [WriteBorelLaw](WriteBorelLaw.lean) 从一个内部开闭集概率表构造全体内部 Borel 集上的概率。[LawAgreement](LawAgreement.lean) 从任意内部概率反向恢复，并证明在每个内部 Borel 集上取值一致。[LawDiffuse](LawDiffuse.lean) 通过内部有限子覆盖排除外部点原子。[ProjectLaws](ProjectLaws.lean) 将 `Laws.OuterZero_d`、`Universal_d`、`MeasureAdd_d` 与同一扩张中的外测度检验及加性定义对齐。`MeasureSeparation.lean` 的四个基础谓词改为允许任意 universe 的模型，原有一阶公式保持不变。
 
-[SeparationExtension](SeparationExtension.lean) 给出内部基数界 `ℵ₁ ≤ add(𝒩) < add(𝒰𝒩) ≤ non(𝒩)` 和 `ℵ₂ ≤ add(𝒰𝒩)`，以及对任意不超过 `ℵ₁` 大小的普遍零测集族取并仍普遍零测。[FirstConclusion](FirstConclusion.lean) 另在地模 CH 假设下证明终模型的 `add(𝒩) = ℵ₁`。严格比较本身不需要 CH。更精细的三后继基数谱仍未在这里得到。
+[SeparationExtension](SeparationExtension.lean) 给出内部基数界 `ℵ₁ ≤ add(𝒩) < add(𝒰𝒩) ≤ non(𝒩)` 和 `ℵ₂ ≤ add(𝒰𝒩)`，以及对任意不超过 `ℵ₁` 大小的普遍零测集族取并仍普遍零测。[FirstConclusion](FirstConclusion.lean) 另在地模 CH 假设下证明终模型的 `add(𝒩) = ℵ₁`。严格比较本身不需要 CH。完整的三后继基数配置见[乘积扩张](SpectrumExtension.lean)。
 
 [WitnessReduction](WitnessReduction.lean) 中，`relative_to_gapWitness` 对任意可数地模使用含强迫存在句 `gapWitness` 的理论来转移一致性，允许外部非良基的地模。`witness_derivation_iff` 给出了在一阶 ZFC 中消去这个额外前提的判据。对小图模型和它的初等子结构成立的定理没有覆盖所有可数地模。
 
@@ -253,11 +265,12 @@ measure_consistency (Ground.relative_over_gch build h)
 
 ## 5. 复核与续接
 
-严格分离可从 `cardinalGap_top` 沿 `IndexedSeparation.cardinal_values`、`final_indexed` 和 `boolean_separation` 回溯到同一个强迫。`Ground.relative_over_gch` 另外需要原稿中整个基数配置的对象层见证。
+完整的基数配置可从 [SpectrumExtension](SpectrumExtension.lean) 经 [SpectrumProduct](SpectrumProduct.lean) 回溯。严格分离可从 `cardinalGap_top` 沿 `IndexedSeparation.cardinal_values`、`final_indexed` 和 `boolean_separation` 回溯到同一个强迫。`Ground.relative_over_gch` 另外需要原稿中整个基数配置的对象层见证。
 
-在仓库根目录用 PowerShell 7 运行
+在仓库根目录用 PowerShell 7 运行。只检查最终定理时使用第一行即可。
 
 ```powershell
+lake build Formalizations.UniversalNull.SpectrumExtension
 lake build Formalizations.UniversalNull
 ./verify.ps1
 ```
@@ -265,6 +278,8 @@ lake build Formalizations.UniversalNull
 [项目入口](../UniversalNull.lean) · [展开陈述检查](../../../CheckFormalizations.lean) · [整库公理审计](../../../Audit.lean) · [模块和手稿对应表](README.md)
 
 ## English summary
+
+**All seven values in one extension.** The [product proof](PRODUCT.md) uses no ambient cardinal arithmetic assumptions. [full_spectrum_extension](SpectrumExtension.lean) gives the first three uncountable cardinals and the seven values, property [(S)](SmallTrace.lean), the ordinary null counterexample and the universal union theorem. The [membership isomorphism](GenericComparison.lean) identifies the name quotient with the transitive range of evaluation for the same generic. The consistency statement uses Lean's metatheory. The [ground certificate](SpectrumCertificate.lean) holds in the small-graph model and the reflected ground. A derivation of the certificate in first-order ZFC remains a separate question.
 
 For [Goto's Question 6.3](https://arxiv.org/abs/2607.12936v4), start with the [mathlib proof guide](MATHLIB_SEPARATION.md) and [ProjectConclusion](ProjectConclusion.lean). The theorem `project_extension` realizes `CantorMass.Add_d` and `MeasureAdd_d` in one generic extension, with the Haar additivity strictly smaller. Universal nullity quantifies over all atomless Borel probabilities there. The theorem `set_project_top` gives value one for the closed sentence using the original predicates on an explicit set forcing. The theorem `project_consistency` proves consistency of the extended theory in Lean's metatheory. [ProjectCalibration](ProjectCalibration.lean) checks the ordinary two-valued interpretation. The scope of the separate first-order derivations is described below.
 
@@ -390,10 +405,10 @@ The entries below describe individual stages, including their local hypotheses a
 
 [WriteBorelLaw](WriteBorelLaw.lean) builds an internal Borel law from a clopen table. [LawAgreement](LawAgreement.lean) reverses this construction for any internal law and proves agreement on every internal Borel set. [LawDiffuse](LawDiffuse.lean) uses internal finite subcovers to exclude atoms even outside the trace. [ProjectLaws](ProjectLaws.lean) identifies `Laws.OuterZero_d`, `Universal_d` and `MeasureAdd_d` with the outer measure and additivity tests in that same extension. The four basic predicates in `MeasureSeparation.lean` accept models in any universe with unchanged first-order formulas.
 
-[SeparationExtension](SeparationExtension.lean) gives the internal bounds `ℵ₁ ≤ add(𝒩) < add(𝒰𝒩) ≤ non(𝒩)` and `ℵ₂ ≤ add(𝒰𝒩)` and proves closure of universal nullity under unions of size at most `ℵ₁`. [FirstConclusion](FirstConclusion.lean) separately proves `add(𝒩) = ℵ₁` in the final model under ground CH. The strict inequality uses no CH assumption. The exact three-successor spectrum remains a separate problem for this formalization.
+[SeparationExtension](SeparationExtension.lean) gives the internal bounds `ℵ₁ ≤ add(𝒩) < add(𝒰𝒩) ≤ non(𝒩)` and `ℵ₂ ≤ add(𝒰𝒩)` and proves closure of universal nullity under unions of size at most `ℵ₁`. [FirstConclusion](FirstConclusion.lean) separately proves `add(𝒩) = ℵ₁` in the final model under ground CH. The strict inequality uses no CH assumption. See [SpectrumExtension](SpectrumExtension.lean) for the three successor cardinals in the product extension.
 
 In [WitnessReduction](WitnessReduction.lean), `relative_to_gapWitness` transfers consistency from ZFC with the extra forcing-existence sentence `gapWitness`. This step allows externally ill-founded countable grounds. The theorem `witness_derivation_iff` states the criterion for deriving that extra premise in first-order ZFC. The results about the small-graph model and its elementary substructures do not cover every countable ground.
 
 For the strict inequality, universal nullity quantifies over every atomless probability in the final model. The internal sets tested for nullity range over arbitrary subsets of Cantor space. The indexing set is the same for both statements about unions.
 
-The [spectrum proof](SPECTRUM.md) uses the same forcing. [HighExtension](HighExtension.lean) gives $\mathrm{cov}(\mathcal{UN})=\mathfrak c\ge\aleph_3$ without ground arithmetic hypotheses. Under ground CH, [SecondMinimum](SecondMinimum.lean) gives the first two levels. Assuming also $2^{\aleph_1}=\aleph_2$ in the ground, [paper_extension](PaperExtension.lean) proves all seven values of the main theorem in one well-founded generic extension. These arithmetic hypotheses are explicit parameters. The separate first-order program still requires `Derives (ZFC_GCH kpair_convention_l) witness`.
+For the first coordinate alone, the [spectrum proof](SPECTRUM.md) has the following hypotheses. [HighExtension](HighExtension.lean) gives $\mathrm{cov}(\mathcal{UN})=\mathfrak c\ge\aleph_3$ without ground arithmetic hypotheses. Under ground CH, [SecondMinimum](SecondMinimum.lean) gives the first two levels. Assuming also $2^{\aleph_1}=\aleph_2$ in the ground, [paper_extension](PaperExtension.lean) proves all seven values of the main theorem in one well-founded generic extension. These arithmetic hypotheses are explicit parameters. The separate first-order program still requires `Derives (ZFC_GCH kpair_convention_l) witness`.

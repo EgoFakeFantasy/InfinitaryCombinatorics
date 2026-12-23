@@ -1048,6 +1048,97 @@ example : Consistent (Values.withSentence measureSeparation) ∧
 
 end
 
+section
+open ConcreteForest.RandomColumn
+open InfinitaryCombinatorics.Forcing InfinitaryCombinatorics.SetIdeal
+open InfinitaryCombinatorics.CountableSupport
+open YesMetaZFC.Model.Forcing.Internal YesMetaZFC.Model.Forcing
+open YesMetaZFC.Model.SmallGraph
+open MeasureTheory
+open scoped InfinitaryCombinatorics.Forcing
+open Cardinal
+open InfinitaryCombinatorics.CountableSupport.Values
+
+example : spectrumBoxes.Uniform := spectrum_uniform
+
+example : IndexedSeparation SpectrumAlgebra (Set ℕ) := spectrum_indexed
+
+example : PositiveArray SpectrumAlgebra GuardIndex := spectrum_positive
+
+example : ExcludesCover SpectrumAlgebra CoverIndex := spectrum_excludes
+
+example : NoDom SpectrumAlgebra CoverIndex := spectrum_no_dom
+
+example : Boolean.sentence SpectrumAlgebra projectGap = ⊤ := product_project_top
+
+example : Boolean.sentence SpectrumAlgebra measureSeparation = ⊤ := product_measure_top
+
+example : Boolean.sentence SpectrumAlgebra sliceWindow = ⊤ := spectrum_slice_top
+
+example : Boolean.sentence SpectrumAlgebra separation = ⊤ := product_chart_top
+
+example :
+    ∃ (P : Type) (r : Preorder P), (⊤ : @Completion P r) ≠ ⊥ ∧
+      Boolean.sentence (@Completion P r) projectGap = ⊤ ∧
+      Boolean.sentence (@Completion P r) cardinalGap = ⊤ ∧
+      Boolean.sentence (@Completion P r) strictAdditivity = ⊤ ∧
+      Boolean.sentence (@Completion P r) minimumSpectrum = ⊤ ∧
+      Boolean.sentence (@Completion P r) measureSeparation = ⊤ ∧
+      Boolean.sentence (@Completion P r) separation = ⊤ := spectrum_forcing
+
+example : sg_structure.{0}.SatisfiesSentence spectrumAnchor := ground_spectrum_anchor
+
+example (h : Consistent spectrumGroundTheory) :
+    Consistent spectrumTheory := relative_to_spectrum_anchor h
+
+example :
+    Derives ZFC spectrumAnchor ↔ ∀ M : Structure.{0}, M.Models ZFC →
+      ∀ e : ℕ → M.Domain, Function.Surjective e → M.SatisfiesSentence spectrumAnchor := spectrum_anchor_iff
+
+example :
+    ∃ (G : ReflectedGround SpectrumAlgebra) (U : G.M.Domain → Prop) (V : StandardWorld.{1}),
+      Generic_d G.M G.D G.R G.z U ∧
+      Set.range G.collapse ⊂ {x | Ext_l G.names U x} ∧
+      V.model = G.quotientWorld U ∧ _root_.WellFounded V.model.mem ∧
+      V.model.Models spectrumTheory ∧ V.model.Models projectTheory ∧
+      V.model.SatisfiesSentence minimumSpectrum ∧
+      V.model.SatisfiesSentence measureSeparation ∧ V.model.SatisfiesSentence separation ∧
+      G.M.SatisfiesSentence spectrumAnchor ∧ (G.extension U).Models spectrumTheory ∧
+      (∃ i : V.model.Domain ≃ (G.extension U).Domain,
+        ∀ x y, V.model.mem x y ↔ (G.extension U).mem (i x) (i y)) ∧
+      V.hasMeasure cantorHaar ∧
+      (∀ μ : Measure (ℕ → Bool), IsProbabilityMeasure μ →
+        ((NoAtoms μ ∧ V.hasMeasure μ) ↔
+          ∃ L, Laws.Law_d V.pairing V.w V.P L ∧ V.agrees μ L)) ∧
+      (∀ L, Laws.Law_d V.pairing V.w V.P L →
+        ∃! μ : Measure (ℕ → Bool), IsProbabilityMeasure μ ∧ V.agrees μ L) ∧
+      (∀ X, Laws.OuterZero_d V.pairing V.w V.P X ↔
+        V.model.MemberSubset X V.P ∧ V.nullForAll (V.traceBits X)) ∧
+      (∀ X, Universal_d V.pairing V.w V.P X ↔ Laws.OuterZero_d V.pairing V.w V.P X) ∧
+      ∃ κ δ η, V.model.IsHartogsNumber V.pairing κ V.w ∧
+        V.model.IsHartogsNumber V.pairing δ κ ∧ V.model.IsHartogsNumber V.pairing η δ ∧
+        CantorMass.Add_d V.pairing V.w V.P κ ∧ MeasureAdd_d V.pairing V.w V.P δ ∧
+        CantorMass.Non_d V.pairing V.w V.P δ ∧
+        V.model.IsCardinalOf V.pairing η V.P ∧ MeasureCov_d V.pairing V.w V.P η ∧
+        CantorMass.Cof_d V.pairing V.w V.P η ∧ Boolean.DomAt_d V.pairing V.w η ∧
+        V.model.mem κ δ ∧ V.model.mem δ η ∧ V.smallTrace κ δ ∧
+        (∃ F, V.atMost F κ ∧
+          (∀ X, V.model.mem X F → V.model.MemberSubset X V.P ∧ V.outer cantorHaar (V.traceBits X) = 0) ∧
+          0 < V.outer cantorHaar (V.unionOf F)) ∧
+        ∀ F, V.atMost F κ → (∀ X, V.model.mem X F → Laws.OuterZero_d V.pairing V.w V.P X) →
+          ∀ μ : Measure (ℕ → Bool), IsProbabilityMeasure μ → NoAtoms μ → V.hasMeasure μ →
+            V.outer μ (V.unionOf F) = 0 := full_spectrum_extension
+
+example : Consistent spectrumGroundTheory := spectrum_ground_consistency
+
+example : Consistent spectrumTheory := full_spectrum_consistency
+
+example :
+    Consistent (Values.withSentence measureSeparation) ∧
+    Consistent (Values.withSentence separation) := full_paper_consistency
+
+end
+
 #print axioms FixedSections.reconstruct
 #print axioms FixedSections.descend
 #print axioms FixedSections.fixed_fibres
@@ -4171,6 +4262,143 @@ end
 #print axioms ConcreteForest.RandomColumn.Ruler.window_spectrum
 #print axioms ConcreteForest.RandomColumn.measure_separation_of
 #print axioms ConcreteForest.RandomColumn.chart_separation_of
+#print axioms ConcreteForest.RandomColumn.History.side_step
+#print axioms ConcreteForest.RandomColumn.Prep.side_thread
+#print axioms ConcreteForest.RandomColumn.Prep.side_play
+#print axioms ConcreteForest.RandomColumn.Prep.side_meet
+#print axioms ConcreteForest.RandomColumn.Prep.side_stable
+#print axioms ConcreteForest.RandomColumn.Boxes.step
+#print axioms ConcreteForest.RandomColumn.Boxes.refine
+#print axioms ConcreteForest.RandomColumn.Boxes.reflect
+#print axioms ConcreteForest.RandomColumn.Boxes.find
+#print axioms ConcreteForest.RandomColumn.Boxes.add_base
+#print axioms ConcreteForest.RandomColumn.Boxes.below_spec
+#print axioms ConcreteForest.RandomColumn.Boxes.le_below
+#print axioms ConcreteForest.RandomColumn.Boxes.below_mono
+#print axioms ConcreteForest.RandomColumn.Boxes.Local.narrow
+#print axioms ConcreteForest.RandomColumn.Boxes.Local.true_of
+#print axioms ConcreteForest.RandomColumn.Boxes.Local.compl
+#print axioms ConcreteForest.RandomColumn.Boxes.Local.inf
+#print axioms ConcreteForest.RandomColumn.Boxes.Local.sup
+#print axioms ConcreteForest.RandomColumn.Boxes.Local.iSup
+#print axioms ConcreteForest.RandomColumn.Boxes.Local.iInf
+#print axioms ConcreteForest.RandomColumn.Boxes.Local.compare
+#print axioms ConcreteForest.RandomColumn.Boxes.Local.lift
+#print axioms ConcreteForest.RandomColumn.Boxes.steady_dense
+#print axioms ConcreteForest.RandomColumn.Boxes.steady_many
+#print axioms ConcreteForest.RandomColumn.ChainBounds.meet_countable
+#print axioms ConcreteForest.RandomColumn.Charged.strict_real
+#print axioms ConcreteForest.RandomColumn.Charged.on_cone
+#print axioms ConcreteForest.RandomColumn.Boxes.of_constant
+#print axioms ConcreteForest.RandomColumn.Boxes.decide_one
+#print axioms ConcreteForest.RandomColumn.Boxes.decide_row
+#print axioms ConcreteForest.RandomColumn.Boxes.uniform_old
+#print axioms ConcreteForest.RandomColumn.Boxes.Uniform.read
+#print axioms ConcreteForest.RandomColumn.RealFamily.null_dense
+#print axioms ConcreteForest.RandomColumn.onto_indices
+#print axioms ConcreteForest.RandomColumn.set_covered_at
+#print axioms ConcreteForest.RandomColumn.Boxes.part_member
+#print axioms ConcreteForest.RandomColumn.Boxes.Uniform.pick
+#print axioms ConcreteForest.RandomColumn.Boxes.Uniform.detect
+#print axioms ConcreteForest.RandomColumn.Boxes.push_valid
+#print axioms ConcreteForest.RandomColumn.Boxes.LawAt.valid
+#print axioms ConcreteForest.RandomColumn.Boxes.LawAt.narrow
+#print axioms ConcreteForest.RandomColumn.Boxes.Uniform.read_law
+#print axioms ConcreteForest.RandomColumn.Boxes.ReadRow.hit
+#print axioms ConcreteForest.RandomColumn.Boxes.ReadRow.level
+#print axioms ConcreteForest.RandomColumn.Boxes.ReadRow.cover
+#print axioms ConcreteForest.RandomColumn.Boxes.Uniform.down_null
+#print axioms ConcreteForest.RandomColumn.Boxes.Uniform.down_cut
+#print axioms ConcreteForest.RandomColumn.Boxes.push_haar
+#print axioms ConcreteForest.RandomColumn.Boxes.Uniform.down_haar
+#print axioms ConcreteForest.RandomColumn.Boxes.Uniform.up_null
+#print axioms ConcreteForest.RandomColumn.Boxes.ReadRow.envelope
+#print axioms ConcreteForest.RandomColumn.Boxes.below_join
+#print axioms ConcreteForest.RandomColumn.Boxes.part_union
+#print axioms ConcreteForest.RandomColumn.Boxes.envelope_cover
+#print axioms ConcreteForest.RandomColumn.Boxes.Uniform.envelopes
+#print axioms ConcreteForest.RandomColumn.Boxes.envelope_sub
+#print axioms ConcreteForest.RandomColumn.Boxes.Uniform.old_union
+#print axioms ConcreteForest.RandomColumn.Boxes.Uniform.covered
+#print axioms ConcreteForest.RandomColumn.Boxes.Uniform.universal
+#print axioms ConcreteForest.RandomColumn.Boxes.Uniform.positive
+#print axioms ConcreteForest.RandomColumn.Boxes.Uniform.ordinary
+#print axioms ConcreteForest.RandomColumn.Boxes.proper
+#print axioms ConcreteForest.RandomColumn.Boxes.Uniform.indexed
+#print axioms ConcreteForest.RandomColumn.Boxes.Uniform.reads
+#print axioms ConcreteForest.RandomColumn.ExcludesCover.smaller
+#print axioms ConcreteForest.RandomColumn.Boxes.Uniform.excludes
+#print axioms ConcreteForest.RandomColumn.Boxes.canonical
+#print axioms ConcreteForest.RandomColumn.Digits.major_up
+#print axioms ConcreteForest.RandomColumn.NoDom.smaller
+#print axioms ConcreteForest.RandomColumn.Boxes.Uniform.no_dom
+#print axioms ConcreteForest.RandomColumn.PositiveArray.no_listing
+#print axioms ConcreteForest.RandomColumn.PartialMatching.ext_graph
+#print axioms ConcreteForest.RandomColumn.PartialMatching.chain
+#print axioms ConcreteForest.RandomColumn.PartialMatching.fresh
+#print axioms ConcreteForest.RandomColumn.PartialMatching.extend
+#print axioms ConcreteForest.RandomColumn.PartialMatching.domain
+#print axioms ConcreteForest.RandomColumn.PartialMatching.range_dense
+#print axioms ConcreteForest.RandomColumn.PartialMatching.bound
+#print axioms ConcreteForest.RandomColumn.first_count
+#print axioms ConcreteForest.RandomColumn.small_side_size
+#print axioms ConcreteForest.RandomColumn.guard_le_cover
+#print axioms ConcreteForest.RandomColumn.large_side_size
+#print axioms ConcreteForest.RandomColumn.matchValue.total
+#print axioms ConcreteForest.RandomColumn.matchValue.unique
+#print axioms ConcreteForest.RandomColumn.WeightedRows.entry
+#print axioms ConcreteForest.RandomColumn.WeightedRows.covers
+#print axioms ConcreteForest.RandomColumn.WeightedRows.internal
+#print axioms ConcreteForest.RandomColumn.spectrum_uniform
+#print axioms ConcreteForest.RandomColumn.spectrum_indexed
+#print axioms ConcreteForest.RandomColumn.spectrum_positive
+#print axioms ConcreteForest.RandomColumn.spectrum_names
+#print axioms ConcreteForest.RandomColumn.spectrum_size
+#print axioms ConcreteForest.RandomColumn.spectrum_excludes
+#print axioms ConcreteForest.RandomColumn.spectrum_no_dom
+#print axioms ConcreteForest.RandomColumn.spectrum_no_listing
+#print axioms ConcreteForest.RandomColumn.Boxes.splits
+#print axioms ConcreteForest.RandomColumn.spectrum_splits
+#print axioms ConcreteForest.RandomColumn.spectrum_first_rows
+#print axioms ConcreteForest.RandomColumn.spectrum_second_rows
+#print axioms ConcreteForest.RandomColumn.product_listed
+#print axioms ConcreteForest.RandomColumn.product_guard
+#print axioms ConcreteForest.RandomColumn.product_height
+#print axioms ConcreteForest.RandomColumn.product_cover
+#print axioms ConcreteForest.RandomColumn.ReflectedGround.product_measure
+#print axioms ConcreteForest.RandomColumn.ReflectedGround.product_minimum
+#print axioms ConcreteForest.RandomColumn.product_project_top
+#print axioms ConcreteForest.RandomColumn.product_minimum_top
+#print axioms ConcreteForest.RandomColumn.product_measure_top
+#print axioms ConcreteForest.RandomColumn.product_chart_top
+#print axioms ConcreteForest.RandomColumn.spectrum_forcing
+#print axioms ConcreteForest.RandomColumn.ReflectedGround.product_theory
+#print axioms ConcreteForest.RandomColumn.haarRows_visible
+#print axioms ConcreteForest.RandomColumn.haarRows_value
+#print axioms ConcreteForest.RandomColumn.RealFamily.intersection_eq
+#print axioms ConcreteForest.RandomColumn.spectrum_intersection
+#print axioms ConcreteForest.RandomColumn.spectrum_intersection_internal
+#print axioms ConcreteForest.RandomColumn.spectrum_slice_top
+#print axioms ConcreteForest.RandomColumn.StandardWorld.empty_outer
+#print axioms ConcreteForest.RandomColumn.StandardWorld.scatter_test
+#print axioms ConcreteForest.RandomColumn.Ruler.slice_test
+#print axioms ConcreteForest.RandomColumn.Ruler.slice_singletons
+#print axioms ConcreteForest.RandomColumn.StandardWorld.read_slice
+#print axioms ConcreteForest.RandomColumn.ReflectedGround.name_evaluation
+#print axioms ConcreteForest.RandomColumn.ReflectedGround.quotient_wf
+#print axioms ConcreteForest.RandomColumn.ReflectedGround.quotient_satisfies
+#print axioms ConcreteForest.RandomColumn.ReflectedGround.quotient_spectrum
+#print axioms ConcreteForest.RandomColumn.StandardWorld.last_two
+#print axioms ConcreteForest.RandomColumn.Ruler.spectrum_families
+#print axioms ConcreteForest.RandomColumn.ground_spectrum_anchor
+#print axioms ConcreteForest.RandomColumn.ReflectedGround.spectrum_anchor
+#print axioms ConcreteForest.RandomColumn.spectrum_anchor_model
+#print axioms ConcreteForest.RandomColumn.relative_to_spectrum_anchor
+#print axioms ConcreteForest.RandomColumn.spectrum_ground_consistency
+#print axioms ConcreteForest.RandomColumn.spectrum_anchor_iff
+#print axioms ConcreteForest.RandomColumn.full_spectrum_extension
+#print axioms ConcreteForest.RandomColumn.full_spectrum_consistency
+#print axioms ConcreteForest.RandomColumn.full_paper_consistency
 #print axioms Compression.derives_preservation
 #print axioms Compression.derives_limit
 #print axioms Birth.derives_joint
