@@ -116,6 +116,20 @@ $\kappa$ 和任意内部请求表 $P$，同时构造长度为 $\kappa$ 的下表
   在上述 club 中每个 i 处，较早端点的上确界为 i，而当前端点严格大于 i。
   因此 `TowerExtension_d` 给出的最终连续端点序列不能保留到这样的第 κ 行。
 
+### 跳过的层与极限处的新下层图
+
+- [共同末因子](../Jensen/MorassTwoSuffixLaw.lean)同时适用于一整行点和全部入箭头的像。
+  若上层图把 x 以下各层送到 r 以下，且 r 严格小于 x 的像，便有一条从 r 到该像的下层箭头，
+  在各新源行的整个定义域上给出分解。见[复合](../Jensen/MorassTwoVerticalGap.lean)、
+  [原生陈述](../InfinitaryCombinatorics/Principles/MorassTwo/Suffix.lean)与
+  [同一图上的双向解释](../InfinitaryCombinatorics/Constructible/MorassTwoSuffix.lean)。
+- [下层图判据](../Jensen/MorassTwoAtlasLaw.lean)只在片段来源处要求已建好下层图。
+  指定保分裂点、可共同细化并覆盖层、点和箭头的片段族后，目标端只需验证序数行和函数图。
+  [极限有向性](../Jensen/MorassTwoAtlasJoin.lean)在原像是后继时用共同末因子。
+  [顺序](../Jensen/MorassTwoAtlasOrder.lean)和[两支分裂](../Jensen/MorassTwoAtlasFork.lean)
+  都在共同片段中检查。[原生图](../InfinitaryCombinatorics/Constructible/MorassTwoAtlasDiagram.lean)
+  使用同一批编码。判据仍需要实际构造片段族和良序的目标行。
+
 ### 哪些初段不能用
 
 [行宽分离](../Jensen/MorassTwoWidthGap.lean)给出 ZFC 中的必要条件。
@@ -319,6 +333,23 @@ uses both branches. With first width one, `projectionLaw_derives` gives an ordin
 - [Jumps are necessary](../Jensen/MorassTwoSpineLaw.lean). At every i on the club the earlier
   endpoints have supremum i while the endpoint at i exceeds i. The eventually continuous endpoints
   supplied by `TowerExtension_d` cannot be retained through such a row at κ.
+
+### Skipped levels and the lower diagram at a limit
+
+- [Common suffixes](../Jensen/MorassTwoSuffixLaw.lean) work simultaneously for all point and
+  incoming arrow images. If every level below x maps below r and r lies strictly below the image
+  of x, one lower arrow from r to the image of x works on the entire new source rows.
+  See [vertical products](../Jensen/MorassTwoVerticalGap.lean), the
+  [native statement](../InfinitaryCombinatorics/Principles/MorassTwo/Suffix.lean) and the
+  [two-way reading](../InfinitaryCombinatorics/Constructible/MorassTwoSuffix.lean).
+- The [diagram criterion](../Jensen/MorassTwoAtlasLaw.lean) assumes the lower laws only on the
+  sources of the pieces. Given a directed atlas preserving critical points and covering levels,
+  points and arrows, the target only needs ordinal rows and function graphs.
+  [Directedness at limits](../Jensen/MorassTwoAtlasJoin.lean) uses the common suffix when
+  the representative is a successor. [Order](../Jensen/MorassTwoAtlasOrder.lean) and
+  [forks](../Jensen/MorassTwoAtlasFork.lean) are checked in joint pieces. The
+  [native diagram](../InfinitaryCombinatorics/Constructible/MorassTwoAtlasDiagram.lean)
+  retains the codes. The pieces and well-ordered target rows still have to be constructed.
 
 ### Obstruction to a shared initial segment
 

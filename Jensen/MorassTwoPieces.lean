@@ -85,14 +85,14 @@ theoremₛ slice (ctx : Panels Z D U V κ θ) (l : Le_d x p.x)
   · exact m
   exact (ctx.data.1.ord p.mem c).transitive _ m _ l
 
-theoremₛ includes (q : Piece D U V κ θ) (ctx : Panels Z D U V κ θ)
+theoremₛ includes_of_stages (q : Piece D U V κ θ) (st : Stages_d D U κ)
     (m : Leg_d U p.i q.i f) (u : Fits_d D p.x q.x p.code q.code f) : p.Included q := by
   obtain ⟨a,A,c,xa⟩ := p.piece.2.1
-  obtain ⟨b,B,d,_⟩ := q.piece.2.1
-  have F := (ctx.data.1.row q.mem d).map c m
-  have aord := ctx.data.1.ord p.mem c
+  obtain ⟨b,B,d,qb⟩ := q.piece.2.1
+  have F := (st.row q.mem d).map c m
+  have aord := st.ord p.mem c
   have xord := aord.mem xa
-  have qord := ctx.stage.ord.mem (q.small ctx)
+  have qord := (st.ord q.mem d).mem qb
   obtain ⟨⟨w,wq,xw⟩,v⟩ := u
   have send {x y} (l : Le_d x p.x) (e : Level_d p.code x y) :
       ∃ z, Le_d z q.x ∧ Level_d f x z ∧ Level_d q.code z y := by
@@ -119,6 +119,10 @@ theoremₛ includes (q : Piece D U V κ θ) (ctx : Panels Z D U V κ θ)
   obtain ⟨k,_,z',_⟩ := q.emb.fn.image le m' u' w
   obtain rfl := p.emb.image_eq l r n o (v.2.2 _ _ _ _ _ _ _ l r m u r' z') s
   exact ⟨d,b,g,le,m',u',w,z'⟩
+
+theoremₛ includes (q : Piece D U V κ θ) (ctx : Panels Z D U V κ θ)
+    (m : Leg_d U p.i q.i f) (u : Fits_d D p.x q.x p.code q.code f) : p.Included q :=
+  p.includes_of_stages q ctx.data.1 m u
 
 end Piece
 
