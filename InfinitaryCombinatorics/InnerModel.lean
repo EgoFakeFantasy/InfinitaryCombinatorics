@@ -10,6 +10,8 @@ import InfinitaryCombinatorics.InnerModel.NativeStars
 import InfinitaryCombinatorics.InnerModel.PsiSpaces
 import InfinitaryCombinatorics.InnerModel.Tables.Native
 import InfinitaryCombinatorics.InnerModel.NativeObstruction
+import InfinitaryCombinatorics.InnerModel.NativeSizes
+import InfinitaryCombinatorics.InnerModel.Lists.NativeCoreWeak
 
 /-! # Dodd–Jensen covering and infinitary combinatorics
 

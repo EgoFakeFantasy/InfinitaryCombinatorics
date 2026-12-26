@@ -285,3 +285,34 @@ example (no : ¬ HasInnerMeasurable.{u}) {κ : Cardinal.{u}}
 #print axioms InfinitaryCombinatorics.DoddJensen.squareFailure_derives
 #print axioms InfinitaryCombinatorics.DoddJensen.squareFailure_native_iff
 #print axioms InfinitaryCombinatorics.DoddJensen.newSubset_of_failure
+
+/-! Size correctness compares actual sets and the graph of each injection. -/
+
+example : Derives ZFC sizeCriterion := sizeCriterion_derives
+example : Derives noMeasurableTheory singularSizes := singularSizes_derives
+example : Derives ZF Guessing.weakLists := Guessing.weakLists_derives
+example : Derives noMeasurableTheory
+    (implication (inK Guessing.singularWeakSquares) Guessing.singularCoreWeakSquares) :=
+  Guessing.singularCoreWeakSquares_derives
+
+example (no : ¬ HasInnerMeasurable.{u}) (internal : Guessing.CoreSingularWeakSquares.{u})
+    {κ : Cardinal.{u}} (h : κ.IsSingular) : WeakSquare κ :=
+  Guessing.singularWeakSquares_transfer no internal κ h
+
+#print axioms InfinitaryCombinatorics.DoddJensen.sizeCriterion_derives
+#print axioms InfinitaryCombinatorics.DoddJensen.singularSizes_derives
+#print axioms InfinitaryCombinatorics.DoddJensen.sizeCriterion_native_iff
+#print axioms InfinitaryCombinatorics.DoddJensen.singularSizes_native_iff
+#print axioms InfinitaryCombinatorics.DoddJensen.core_injection_of_small
+#print axioms InfinitaryCombinatorics.DoddJensen.Guessing.weakLists_derives
+#print axioms InfinitaryCombinatorics.DoddJensen.Guessing.weakGraph_iff_image
+#print axioms InfinitaryCombinatorics.DoddJensen.Guessing.weakAt_iff
+#print axioms InfinitaryCombinatorics.DoddJensen.Guessing.coreWeakAt_iff
+#print axioms InfinitaryCombinatorics.DoddJensen.Guessing.coreWeakAt_native_iff
+#print axioms InfinitaryCombinatorics.DoddJensen.Guessing.weakInCore_of_correct
+#print axioms InfinitaryCombinatorics.DoddJensen.Guessing.singularCoreWeakSquares_derives
+#print axioms InfinitaryCombinatorics.DoddJensen.Guessing.singularWeakSquares_transfer_derives
+#print axioms InfinitaryCombinatorics.DoddJensen.Guessing.inK_singularWeakSquares_iff
+#print axioms InfinitaryCombinatorics.DoddJensen.Guessing.singularCoreWeakSquares_native_iff
+#print axioms InfinitaryCombinatorics.DoddJensen.Guessing.singularWeakSquares_native_iff
+#print axioms InfinitaryCombinatorics.DoddJensen.Guessing.singularWeakSquares_transfer
