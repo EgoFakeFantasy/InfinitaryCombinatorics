@@ -40,31 +40,39 @@ theoremₛ AdjacentGrades.collapse (wm : M.mem w μ) (reg : M.IsRegularCardinal 
   exact club_collapse Z hw wm reg fil oa lev dst.cut og ord sx dst.low low.2.2.2.1
     (fun _ h => low.1 _ (ws _ h)) mu cd low.2.1
 
-variable (col : ClubCollapse k P μ X A U N B b j)
-include col
-
-theoremₛ ClubCollapse.windowMap (ts : M.TransitiveSet s) (tl : M.TransitiveSet l)
+theoremₛ AdjacentGrades.windowMap_of_embedding
+    (emb : Spred_s1_emb_d I N B X A j) (onto : M.IsSetBijectionFromTo I j N U)
+    (fixed : ∀ r, M.TransitiveSet r → M.MemberSubset r U → ∀ x, M.mem x r → Rd_entry_d x x j)
+    (ts : M.TransitiveSet s) (tl : M.TransitiveSet l)
     (src : AdjacentGrades k w P μ N B L' n m G' H' F') (qp : Rd_entry_d q p j) :
     WindowMap k N G' F' s q X G F p l j := by
   haveₛ⟨a,oa,lx⟩ := dst.order.level
   haveₛ⟨e,oe,ln⟩ := src.order.level
   haveₛ⟨g,og,ox⟩ := dst.order.order
   haveₛ⟨h,oh,on'⟩ := src.order.order
-  haveₛ⟨_,_,_,_,sn,sx,f⟩ := col.emb
+  have map := emb.bounded_l k (src.order.trans_l Z) (dst.order.trans_l Z)
+  haveₛ⟨_,_,_,_,sn,sx,f⟩ := emb
   haveₛ⟨V,v,low⟩ := u
-  haveₛ⟨comm,ev⟩ := f.grade_l Z hw oe ln oa lx oh on' og ox sn sx col.onto
+  haveₛ⟨comm,ev⟩ := f.grade_l Z hw oe ln oa lx oh on' og ox sn sx onto
     src.low dst.low low.2.2.2.1
   have d := f.s0_l I
-  have map := col.emb.bounded_l k (src.order.trans_l Z) (dst.order.trans_l Z)
-  refine ⟨map,comm,?_,col.fixed s ts low.1,
-    col.fixed l tl (fun _ h => low.2.2.1 _ (v.1 _ h)),qp⟩
+  refine ⟨map,comm,?_,fixed s ts low.1,
+    fixed l tl (fun _ h => low.2.2.1 _ (v.1 _ h)),qp⟩
   intro W t
   have sub := high_mono t v (fun _ h => h) v.2.1
   exact d.jump_on_l Z sn sx (src.order.trans_l Z) (dst.order.trans_l Z)
     (src.order.closed_l Z).1 src.low.functions_l.2 dst.low.functions_l.2 ev
     (fun _ _ _ _ x y => d.order_l Z oe ln oa lx oh on' og ox sn sx x y)
     (src.order.well_l Z) (dst.order.well_l Z) (src.jump Z hw) (dst.jump Z hw) t.2.2.2.1
-    (fun y yw => (col.onto.2 y (low.2.2.1 _ (sub _ yw))).imp fun _ h => h.2)
+    (fun y yw => (onto.2 y (low.2.2.1 _ (sub _ yw))).imp fun _ h => h.2)
+
+variable (col : ClubCollapse k P μ X A U N B b j)
+include col
+
+theoremₛ ClubCollapse.windowMap (ts : M.TransitiveSet s) (tl : M.TransitiveSet l)
+    (src : AdjacentGrades k w P μ N B L' n m G' H' F') (qp : Rd_entry_d q p j) :
+    WindowMap k N G' F' s q X G F p l j := by
+  exact dst.windowMap_of_embedding Z hw u col.emb col.onto col.fixed ts tl src qp
 
 theoremₛ ClubCollapse.project (wm : M.mem w μ) (reg : M.IsRegularCardinal I μ)
     (os : M.IsOrdinal s) (ol : M.IsOrdinal l) (sm : M.MemberSubset s μ)

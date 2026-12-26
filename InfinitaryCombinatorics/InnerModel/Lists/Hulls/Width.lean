@@ -58,11 +58,11 @@ theoremₛ trace_basis (ux : M.MemberSubset U X) (size : M.CardinalLessOrEqual I
   haveₛ⟨z,zs,za⟩ := meet A (fun _ h => ((read _).mp h).1) ne back
   exact ⟨z,zs,((read z).mp za).2⟩
 
-theoremₛ trace_width (ux : M.MemberSubset U X) (size : M.CardinalLessOrEqual I X χ)
-    (it : Dj_iterate_d k d X U μ μ T V) (dm : M.mem d μ)
-    (sd : M.MemberSubset s d) (cd : M.MemberSubset χ d) (xd : M.MemberSubset ξ d) :
+omit wm reg in
+theoremₛ trace_width_of_basis (sz : M.CardinalLessOrEqual I S χ)
+    (meet : ∀ l, M.mem l χ → ∀ B, (∃ z, M.mem z T ∧ TraceCode (M := M) s μ ξ l B z) →
+      ∃ z, M.mem z S ∧ TraceCode (M := M) s μ ξ l B z) :
     ∃ W, M.CardinalLessOrEqual I W χ ∧ TraceRow (M := M) χ s μ ξ T W := by
-  haveₛ⟨S,sz,_,meet⟩ := trace_basis C hw inf wm reg ux size it dm sd cd xd
   obtainₛ W,read := ⟪B ∈ 𝒫(ξ) | ∃ l ∈ χ, ∃ z ∈ T, TraceCode(s,μ,ξ,l,B,z)⟫
   obtainₛ L,prod := ⟪χ × S⟫ using I
   have ls := ZF.infinite_product_l I Z hw inf (ZF.exists_inclusionInjection Z I (fun _ h => h)) sz prod
@@ -80,5 +80,12 @@ theoremₛ trace_width (ux : M.MemberSubset U X) (size : M.CardinalLessOrEqual I
   haveₛ⟨v,tag⟩ := I.total l z
   have vl := (prod v).mpr ⟨l,lc,z,zs,tag⟩
   exact ⟨v,vl,(graph v B).mpr ⟨(u v).mpr (.inl vl),(u B).mpr (.inr bw),l,z,tag,code⟩⟩
+
+theoremₛ trace_width (ux : M.MemberSubset U X) (size : M.CardinalLessOrEqual I X χ)
+    (it : Dj_iterate_d k d X U μ μ T V) (dm : M.mem d μ)
+    (sd : M.MemberSubset s d) (cd : M.MemberSubset χ d) (xd : M.MemberSubset ξ d) :
+    ∃ W, M.CardinalLessOrEqual I W χ ∧ TraceRow (M := M) χ s μ ξ T W := by
+  haveₛ⟨S,sz,_,meet⟩ := trace_basis C hw inf wm reg ux size it dm sd cd xd
+  exact trace_width_of_basis C hw inf sz meet
 
 end InfinitaryCombinatorics.DoddJensen.Guessing

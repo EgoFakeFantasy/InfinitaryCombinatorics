@@ -16,6 +16,7 @@ import InfinitaryCombinatorics.ShelahGuessing
 import InfinitaryCombinatorics.InnerModel.Lists.NativeRanks
 import InfinitaryCombinatorics.InnerModel.Lists.NativeActive
 import InfinitaryCombinatorics.InnerModel.Lists.RelativeStrength
+import InfinitaryCombinatorics.InnerModel.Lists.Hulls.NativeLists
 import InfinitaryCombinatorics.InnerModel.Lists.Hulls.ActiveLists
 import InfinitaryCombinatorics.InnerModel.Lists.Hulls.NativeSuccessor
 import InfinitaryCombinatorics.InnerModel.Lists.Hulls.Resistance

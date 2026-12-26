@@ -15,6 +15,8 @@ open InfinitaryCombinatorics.DoddJensen
 #check powerAgreement_derives
 #check singularSquares_transfer_derives
 #check squareFailure_native_iff
+#check Guessing.successorLists_derives
+#check Guessing.successor_lists_of_no_inner_measurable
 #check Guessing.activeLists_derives
 #check Guessing.successorW_derives
 #check Guessing.successorPr_derives
@@ -70,7 +72,19 @@ open InfinitaryCombinatorics.DoddJensen
 [弱平方搬运](../InfinitaryCombinatorics/InnerModel/Lists/WeakTransfer.lean) 保留族序列的整张图。向上只需两个 ZF 模型之间的传递满嵌入，向下需在源模型有各行的宽度见证。源模型满足选择、两边的 Hartogs 数相同即可恢复这些见证。[在 K 中读回](../InfinitaryCombinatorics/InnerModel/Lists/NativeCoreWeak.lean) 对任意序数高度使用实际的 $K$ 内单射。
 `singularCoreWeakSquares_derives` 把“$K$ 内所有奇异基数都有弱平方”作为显式前提，结论给出每个外部奇异基数上的一张属于 $K$ 的弱平方图。`weakLists_derives` 在 ZF 中把这张图直接用作任意指定共尾度上的列表。
 
-### 后继基数上的局部猜测
+### 后继基数上的相干列表与局部猜测
+
+[对象闭句](../InfinitaryCombinatorics/InnerModel/Lists/Hulls/ExactLists.lean)
+`successorLists_derives` 从 ZFC 加“不存在含可测基数的内模型”推出每个
+$χ>ℵ_1$ 的 [相干列表](../InfinitaryCombinatorics/InnerModel/Lists/Hulls/NativeLists.lean)。
+对每个 $χ^+$ 以下共尾度为 $ω_1$ 的点，有一条序型至多为 $χ$ 的 club。
+其每个积点的截面都在该点自己的列表里，每行的大小至多为 $χ$。
+`successorLists_native_iff` 双向对应原生表述。单个失败已推出含可测基数的内模型。
+
+在奇异基数处，`singular_board` 用局部图表的二分。
+[有界谓词分支](../InfinitaryCombinatorics/InnerModel/Lists/Hulls/PowerLocal.lean)
+在首次增加 $χ$ 的子集之前使用部分函数界，从新子集取得生成性。
+这允许谓词的支撑序数超过 $χ$，也允许截点就是层高。
 
 在 ZFC 加“不存在含可测基数的内模型”下，对每个 $χ>ℵ_1$，包括奇异基数，
 [对象推导](../InfinitaryCombinatorics/InnerModel/Lists/Hulls/Successor.lean)
@@ -267,7 +281,20 @@ Let $K$ be the Dodd–Jensen core model.
 
 `singularCoreWeakSquares_derives` assumes weak square at the singulars of $K$ explicitly. It produces a graph in $K$ at each ambient singular cardinal. The ZF derivation `weakLists_derives` uses that graph for lists at any specified cofinality.
 
-### Local guessing at successor cardinals
+### Coherent lists and local guessing at successor cardinals
+
+The [kernel derivation](../InfinitaryCombinatorics/InnerModel/Lists/Hulls/ExactLists.lean)
+`successorLists_derives` gives [coherent lists](../InfinitaryCombinatorics/InnerModel/Lists/Hulls/NativeLists.lean)
+for every $χ>ℵ_1$ over ZFC with no inner model containing a measurable cardinal.
+Every point of cofinality $ω_1$ below $χ^+$ has a club of order type at most $χ$.
+Its cut at each accumulation point belongs to that point's own list of size at most $χ$.
+`successorLists_native_iff` gives both directions of the native reading.
+A failure at a single such cardinal implies an inner model with a measurable.
+
+At singulars, `singular_board` uses the two alternatives for the local charts.
+The [bounded predicate case](../InfinitaryCombinatorics/InnerModel/Lists/Hulls/PowerLocal.lean)
+uses the partial function bound just before the first new subset of $χ$, then generation
+from that subset. The support ordinal can exceed $χ$ and the cut may be the level height.
 
 Assume ZFC and that no inner model contains a measurable cardinal. For every
 $χ>ℵ_1$, including singular $χ$, the [kernel proofs](../InfinitaryCombinatorics/InnerModel/Lists/Hulls/Successor.lean)
