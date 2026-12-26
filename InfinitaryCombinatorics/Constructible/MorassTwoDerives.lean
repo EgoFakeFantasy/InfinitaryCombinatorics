@@ -23,7 +23,7 @@ variable {ω κ θ α β γ δ ξ η ζ ι τ σ μ ν a b c d e f g h i j k l m
 variable {Z : M.Models ZF}
 
 
-private theorem rel_iff (Z : M.Models ZF) (s : Sentence) :
+theorem rel_iff (Z : M.Models ZF) (s : Sentence) :
     M.SatisfiesSentence (inL s) ↔ (l_model_l (ZF.models_kpi_l Z)).SatisfiesSentence s := by
   let K := ZF.models_kpi_l Z
   rw [Structure.satisfiesSentence_iff,Structure.satisfiesSentence_iff]

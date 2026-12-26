@@ -130,6 +130,21 @@ $\kappa$ 和任意内部请求表 $P$，同时构造长度为 $\kappa$ 的下表
   都在共同片段中检查。[原生图](../InfinitaryCombinatorics/Constructible/MorassTwoAtlasDiagram.lean)
   使用同一批编码。判据仍需要实际构造片段族和良序的目标行。
 
+### 同时补齐两张表的末行
+
+- [新判据](../Jensen/MorassTwoLargeAtlas.lean)保留 κ 以下的下层图、直到 κ⁺ 以前的函数图、
+  相容且覆盖目标的上层片段族，以及同一张下层表上多于 κ⁺ 条不同的完整路径。
+  [行宽](../Jensen/MorassTwoAtlasWidths.lean)由来源和点作用唯一性控制。
+  [路径自动可比](../Jensen/MorassTwoCommonPaths.lean)使用正则不可数高度上的闭点，
+  不要求在可数共尾的中间高度也成立。
+- [双末行构造](../InfinitaryCombinatorics/Constructible/MorassTwoBothRows.lean)先用已有的大链定理
+  接上 κ⁺⁺ 宽的下末行，再在保留旧单元的情况下完成上末行。
+  反向用[祖先路径](../Jensen/MorassTwoAncestorChain.lean)把任一极限行注入可比路径族。
+  [原生路径](../InfinitaryCombinatorics/Principles/MorassTwo/Paths.lean)的
+  [逐点解释](../InfinitaryCombinatorics/Constructible/MorassTwoPaths.lean)要求每个矩形用同一条箭头。
+  [双向桥接](../InfinitaryCombinatorics/Constructible/MorassTwoLargeAtlas.lean)在模型内计算基数。
+  `large_in_L_derives_iff` 给出原核中的等价归约，仍待构造满足条件的同一张表。
+
 ### 哪些初段不能用
 
 [行宽分离](../Jensen/MorassTwoWidthGap.lean)给出 ZFC 中的必要条件。
@@ -350,6 +365,23 @@ uses both branches. With first width one, `projectionLaw_derives` gives an ordin
   [forks](../Jensen/MorassTwoAtlasFork.lean) are checked in joint pieces. The
   [native diagram](../InfinitaryCombinatorics/Constructible/MorassTwoAtlasDiagram.lean)
   retains the codes. The pieces and well-ordered target rows still have to be constructed.
+
+### Filling both terminal rows
+
+- The [criterion](../Jensen/MorassTwoLargeAtlas.lean) retains the lower diagram below κ,
+  function graphs up to but excluding κ⁺, a compatible covering atlas and more than κ⁺
+  distinct paths through the same table. [Width control](../Jensen/MorassTwoAtlasWidths.lean)
+  uses the unique action at each contributing source. [Automatic comparison](../Jensen/MorassTwoCommonPaths.lean)
+  uses closure points at regular uncountable height. It is not asserted at intermediate
+  stages of countable cofinality.
+- [Both terminal rows](../InfinitaryCombinatorics/Constructible/MorassTwoBothRows.lean)
+  are adjoined by first using the existing large-chain theorem for width κ⁺⁺, then filling the
+  upper table while preserving its proper cells. Conversely [ancestor paths](../Jensen/MorassTwoAncestorChain.lean)
+  inject any limit row into a chain. The [native paths](../InfinitaryCombinatorics/Principles/MorassTwo/Paths.lean)
+  and their [pointwise reading](../InfinitaryCombinatorics/Constructible/MorassTwoPaths.lean)
+  require one common map in each rectangle. The [two-way bridge](../InfinitaryCombinatorics/Constructible/MorassTwoLargeAtlas.lean)
+  keeps sizes internal. `large_in_L_derives_iff` is a proof equivalence. A simultaneous
+  construction of the atlas and the many paths is still needed.
 
 ### Obstruction to a shared initial segment
 

@@ -6,6 +6,7 @@ import InfinitaryCombinatorics.Constructible.MorassTwoProjectedTowers
 import InfinitaryCombinatorics.Constructible.MorassTwoExtendTower
 import InfinitaryCombinatorics.Constructible.MorassTwoSpine
 import InfinitaryCombinatorics.Constructible.MorassTwoAtlasDiagram
+import InfinitaryCombinatorics.Constructible.MorassTwoLargeAtlas
 import InfinitaryCombinatorics.Principles.MorassTwo.WidthGap
 import InfinitaryCombinatorics.Principles.MorassTwo.Slide
 import MorassTwoFinite
@@ -43,6 +44,9 @@ import MorassTwoFinite
   images across any gap. `atlasLaw_derives` recovers the lower diagram
   laws from a directed covering atlas over an old stage and a table of
   function graphs between ordinal rows.
+* `large_in_L_derives_iff` eliminates both terminal rows. It suffices
+  to construct a covering atlas on the same graph rows as more than
+  κ⁺ distinct complete paths. Pairwise comparability is automatic.
 * `Jensen.MorassTwo.bounded_in_L_derives_iff` reduces the existence
   statement to one using proper stages and bounded pieces.
 

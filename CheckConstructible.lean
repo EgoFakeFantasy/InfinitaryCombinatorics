@@ -665,6 +665,72 @@ example : Derives ZF (Jensen.Thinning.inL Jensen.MorassTwo.atlasLaw) :=
 #print axioms InfinitaryCombinatorics.Constructible.Coordinates.atlas_drawing_iff
 #print axioms InfinitaryCombinatorics.Constructible.Universe.atlas_drawing_in_L
 
+open YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project in
+example : Derives ZFC Jensen.MorassTwo.pathLaw :=
+  Jensen.MorassTwo.pathLaw_derives
+
+open YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project in
+example : Derives ZF (Jensen.Thinning.inL Jensen.MorassTwo.bothRows) :=
+  Jensen.MorassTwo.bothRows_in_L_derives
+
+open YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project in
+example : Derives ZF (Jensen.Thinning.inL Jensen.MorassTwo.largeStatement) ↔
+    Derives ZF (Jensen.Thinning.inL Jensen.MorassTwo.statement) :=
+  Jensen.MorassTwo.large_in_L_derives_iff
+
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Through.same_last
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.SourceAtlas.coincide
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.SourceAtlas.small_contribution
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.SourceAtlas.widths
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.LowerCopy.piece
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.LowerCopy.atlas
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.LowerCopy.proper
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Ancestors_d.make
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Ancestors_d.eq
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Ancestors_d.hit
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Ancestors_d.ray
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Ancestors_d.common
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Ancestors_d.below
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Ancestors_d.inj
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.ancestor_chain
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.large_chain
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TogetherFrom_d.cofinal
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TogetherFrom_d.symm
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TogetherFrom_d.ray
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.compare_paths
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.automatic_chain
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.LargeAtlas_d.source
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.LargeAtlas_d.build
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.LargeAtlas_d.chain
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.LargeAtlas_d.append_lower
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.System_d.large_atlas
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.ancestorLaw_derives
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.ancestorLaw_in_L_derives
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.pathLaw_derives
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.pathLaw_in_L_derives
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.largeStatement_iff
+#print axioms InfinitaryCombinatorics.MorassDiagram.Path.Ray.lt_of_le
+#print axioms InfinitaryCombinatorics.MorassDiagram.Path.Below.asymm
+#print axioms InfinitaryCombinatorics.Constructible.Drawing.read_path
+#print axioms InfinitaryCombinatorics.Constructible.Drawing.ReadsPath.decode
+#print axioms InfinitaryCombinatorics.Constructible.Drawing.ReadsPath.write
+#print axioms InfinitaryCombinatorics.Constructible.Drawing.ReadsPath.eq_iff
+#print axioms InfinitaryCombinatorics.Constructible.Drawing.ReadsPath.below_iff
+#print axioms InfinitaryCombinatorics.Constructible.Drawing.ReadsPath.comparable
+#print axioms InfinitaryCombinatorics.Constructible.Drawing.chain_iff
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.rel_iff
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.LargeAtlas_d.complete
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.large_iff
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.bothRows_derives
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.bothRows_in_L_derives
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.largeCriterion_derives
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.largeCriterion_in_L_derives
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.large_iff_statement
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.large_in_L_iff
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.large_in_L_derives_iff
+#print axioms InfinitaryCombinatorics.Constructible.Coordinates.large_atlas_iff
+#print axioms InfinitaryCombinatorics.Constructible.Universe.large_atlas_in_L_iff
+
 #print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TraceComparison.club
 #print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TraceComparison.width_gap
 #print axioms InfinitaryCombinatorics.Jensen.MorassTwo.System_d.width_gap
