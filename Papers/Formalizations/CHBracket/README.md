@@ -6,6 +6,10 @@
 
 ## 中文
 
+### 与公开稿的对应
+
+[《A Two-Color Bound for Pairs at the Second Uncountable Cardinal》](https://hexagonmath.org/2612.08403v1) 的定理 1.1 从可测基数出发。在具体偏序的布尔完备化中，配套证明对任意有限着色名字给出两色界，再对可数着色名字推出模三遗漏。在宿主可测基数假设下，`Object.independence` 证明了强着色句相对于 ZFC 加“连续统为 ℵ₂”的独立性。本目录另附可测基数版本的中英文稿。公开稿第 9 节将假设减弱为 strongly Ramsey 基数，这一步尚未形式化。
+
 原问题见 Todorčević 与 Zhang 的 [Stepping up to higher dimensions](https://arxiv.org/abs/2611.35292) 第 10 节，问题 10.1。令 $R$ 表示存在一个着色 $c:[\omega_2]^2\to\omega$，使每个势为 $\aleph_1$ 的子集都出现所有自然数颜色。问题问 $\neg\mathrm{CH}\Rightarrow R$ 是否成立。
 
 [Independence.lean](Independence.lean) 的 `Object.independence` 在 Lean 的环境宇宙中假设存在一个不可数基数 $\kappa$，其初始序数上有非主的 $\kappa$ 完备超滤子。结论同时包含以下三项。每项都给出正反两种扩展的一致性，以及对应句子及其否定均不可导。
@@ -27,6 +31,10 @@
 
 ## English
 
+### Relation to the public preprint
+
+The companion manuscripts here cover the measurable-cardinal argument in [*A Two-Color Bound for Pairs at the Second Uncountable Cardinal*](https://hexagonmath.org/2612.08403v1). For the measurable-cardinal case of §1, the Lean development proves the two-colour bound for all finite colouring names in the Boolean completion of a concrete forcing and derives omission of a residue class for countable colourings. The object-language statements concern the continuum and the strong colouring relation. The reduction to a strongly Ramsey cardinal in §9 of the public preprint remains unformalized.
+
 Todorčević and Zhang ask in [Stepping up to higher dimensions](https://arxiv.org/abs/2611.35292), §10, Question 10.1, whether failure of CH implies that a single colouring of pairs from $\omega_2$ by natural numbers takes every colour on every subset of size $\aleph_1$. Write $R$ for the existence of such a colouring.
 
 Assuming an uncountable cardinal carrying a nonprincipal cardinal-complete ultrafilter in the ambient Lean universe, `Object.independence` gives consistency of each sign and nonderivability of both signs for each row of the table above. The first two rows concern $R$ and the last concerns the implication. The project uses the actual YesMetaZFC derivation relation. The hypothesis supplies a measure in the metatheory. A proof from the syntactic consistency of a large-cardinal theory alone would require a further formalization.
@@ -35,7 +43,9 @@ The negative model uses a countably supported forcing of continuous charts and c
 
 ## 检验 / Verification
 
-从库根目录运行下列命令。Run these from the repository root with its pinned Lean 4.36.0 toolchain.
+从库根目录运行下列命令，使用锁定的 Lean 4.37.1、Mathlib 4.37.1 和 [YesMetaZFC](https://github.com/lanxinge/YesMetaZFC/tree/7c3c00a3e12d30cc6026a53c7613f764ed708cc8)。
+
+Run these commands from the repository root with its pinned Lean 4.37.1, Mathlib 4.37.1 and YesMetaZFC dependencies.
 
 ```sh
 lake build Formalizations.CHBracket
