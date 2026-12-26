@@ -332,6 +332,29 @@ example {α β γ : Ordinal.{u}} (h : RegularInL α) (s : SuccessorInL α β)
   obtain ⟨V,D,B,g,C,a,_,_,_,p,q,w,c,_⟩ := prepared_pair h s t
   exact ⟨V,D,B,g,C,a,p,q,w,c⟩
 
+open YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project in
+example : Derives ZFC Jensen.MorassTwo.widthSeparation :=
+  Jensen.MorassTwo.widthSeparation_derives
+
+open YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project in
+example : Derives ZF (Jensen.Thinning.inL Jensen.MorassTwo.blocked) :=
+  Jensen.MorassTwo.blocked_in_L_derives
+
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TraceComparison.club
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TraceComparison.width_gap
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.System_d.width_gap
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.System_d.no_copies
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.widthSeparation_derives
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.widthSeparation_in_L_derives
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Copies_d.no_upper
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Copies_d.no_level_pieces
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.blocked_derives
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.blocked_in_L_derives
+#print axioms InfinitaryCombinatorics.Constructible.Universe.blocked_pair
+#print axioms InfinitaryCombinatorics.MorassTwo.Stages.Simplified.width_gap_club
+#print axioms InfinitaryCombinatorics.MorassTwo.Stages.Simplified.reflect_width
+#print axioms InfinitaryCombinatorics.MorassTwo.Stages.Simplified.no_companion
+
 #print axioms InfinitaryCombinatorics.Jensen.MorassTwo.prepare_derives
 #print axioms InfinitaryCombinatorics.Jensen.MorassTwo.prepare_in_L_derives
 #print axioms InfinitaryCombinatorics.Jensen.MorassTwo.levelTest_derives

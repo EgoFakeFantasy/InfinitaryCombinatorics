@@ -31,6 +31,10 @@ The [object derivation](Jensen/MorassExistence.lean) proves in **ZF that in L ev
 
 The [two-way bridge](InfinitaryCombinatorics/Constructible/MorassInL.lean) preserves a single code in L. If the two successors agree, the [native theorem](InfinitaryCombinatorics/Constructible/MorassDimensions.lean) gives `N.Simplified κ` and a Kurepa tree. Under V=L use [`simplified_morass_of_all`](CheckConstructible.lean) directly.
 
+### A width constraint on simplified (κ,2)-morasses
+
+[Width separation](docs/MorassTwo.md) shows that on a club the lower diagram of a full system is strictly narrower than any simplified gap-one diagram of height κ and terminal width κ⁺. The library includes a native proof and an object-level derivation in ZFC. General gap-two existence in L is still open in this development.
+
 ### Cichoń’s maximum
 
 The [mixed finite-support iteration](Forcing/CountableSupport/MixedInputs.lean) accepts eight nondecreasing regular uncountable targets in the order below, allowing ties. The continuum target γ is at least the last target and satisfies γ^ω = γ. Taking γ to be the ground value of 2^ℵ₉, [the construction](Forcing/CountableSupport/MaximumBuild.lean) gives a ccc forcing that simultaneously forces

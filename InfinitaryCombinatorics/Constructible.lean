@@ -23,8 +23,8 @@ Open `InfinitaryCombinatorics.Constructible.Universe` for these applications.
 
 * For gap two, `Jensen.MorassTwo.bounded_in_L_derives_iff` reduces the
   original ZF proof target to proper stages and bounded pieces in L.
-  On the diagrams of `prepared_pair` it suffices to cover the levels.
-  Constructing compatible pieces is still necessary. See `docs/MorassTwo.md`.
+  `widthSeparation_derives` rules out every lower diagram sharing all
+  its first κ rows with a full gap-one diagram of height κ. See `docs/MorassTwo.md`.
 * `RegularInL.morass` gives a simplified (κ,1)-morass at each regular
   uncountable cardinal of L. Use `morass_in_L` for a specified L-successor
   or `morass_at_cardinal` for an ambient regular uncountable cardinal.
@@ -65,8 +65,9 @@ Open `InfinitaryCombinatorics.Constructible.Universe` for these applications.
 宽度见证和全图的解释见 `docs/StrongGuessing.md`。
 
 简化二阶 morass 的原核目标已归约到 L 内的真阶段和有界片段。
-`Jensen.MorassTwo.bounded_in_L_derives_iff` 给出双向推导，`prepared_pair` 进一步把覆盖条件压到只覆盖层。
-尚需构造相容的阶段和片段。
+`Jensen.MorassTwo.bounded_in_L_derives_iff` 给出双向推导。
+`widthSeparation_derives` 排除与高为 κ 的完整 gap-one 图共享前 κ 行的下图。
+`blocked_in_L_derives` 因而排除 `prepared_pair` 的见证。其他种子仍需构造。
 
 用 `RegularInL.morass` 取得 L 中任意不可数正则基数上的简化 (κ,1)-morass。
 `morass_in_L` 接受给定的 L 内后继，`morass_at_cardinal` 从外界的不可数正则基数出发。

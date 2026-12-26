@@ -1,6 +1,7 @@
 import DiamondPlusExistence
 import StrongGuessExistence
 import MorassTwoLevelPieces
+import MorassTwoWidthGap
 import MorassTwoCriterion
 import MorassTwoExtension
 import MorassTwoFinite
@@ -300,6 +301,12 @@ run_elab do
     `InfinitaryCombinatorics.Jensen.MorassTwo.Fulfilled.marks,
     `InfinitaryCombinatorics.Jensen.MorassTwo.Fulfilled.pauses,
     `InfinitaryCombinatorics.Jensen.MorassTwo.Seed_d.extend_with_marks,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.TraceComparison.club,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.TraceComparison.width_gap,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.System_d.width_gap,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.System_d.no_copies,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.widthSeparation_derives,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.widthSeparation_in_L_derives,
     `InfinitaryCombinatorics.Jensen.MorassTwo.prepare_derives,
     `InfinitaryCombinatorics.Jensen.MorassTwo.prepare_in_L_derives,
     `InfinitaryCombinatorics.Jensen.MorassTwo.levelTest_derives,
