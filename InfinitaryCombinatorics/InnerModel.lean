@@ -12,6 +12,10 @@ import InfinitaryCombinatorics.InnerModel.Tables.Native
 import InfinitaryCombinatorics.InnerModel.NativeObstruction
 import InfinitaryCombinatorics.InnerModel.NativeSizes
 import InfinitaryCombinatorics.InnerModel.Lists.NativeCoreWeak
+import InfinitaryCombinatorics.ShelahGuessing
+import InfinitaryCombinatorics.InnerModel.Lists.NativeRanks
+import InfinitaryCombinatorics.InnerModel.Lists.NativeActive
+import InfinitaryCombinatorics.InnerModel.Lists.RelativeStrength
 
 /-! # Dodd–Jensen covering and infinitary combinatorics
 

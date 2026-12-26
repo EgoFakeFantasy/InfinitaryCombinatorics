@@ -64,6 +64,33 @@ open InfinitaryCombinatorics.DoddJensen
 [弱平方搬运](../InfinitaryCombinatorics/InnerModel/Lists/WeakTransfer.lean) 保留族序列的整张图。向上只需两个 ZF 模型之间的传递满嵌入，向下需在源模型有各行的宽度见证。源模型满足选择、两边的 Hartogs 数相同即可恢复这些见证。[在 K 中读回](../InfinitaryCombinatorics/InnerModel/Lists/NativeCoreWeak.lean) 对任意序数高度使用实际的 $K$ 内单射。
 `singularCoreWeakSquares_derives` 把“$K$ 内所有奇异基数都有弱平方”作为显式前提，结论给出每个外部奇异基数上的一张属于 $K$ 的弱平方图。`weakLists_derives` 在 ZF 中把这张图直接用作任意指定共尾度上的列表。
 
+### 有界谓词和后继猜测
+
+[猜测与 ccc 保持](ShelahGuessing.md)比较 $H$、$W$、$G$、$\Pr$ 和强几乎不交梯系。
+[延迟列表](../InfinitaryCombinatorics/InnerModel/Lists/Late.lean)允许在 $\beta$
+取到的截面稍后才编入表，仍须严格早于目标 $\gamma$。
+[序型界](../InfinitaryCombinatorics/InnerModel/Guessing/WeakLists.lean)可以是任一固定的
+$\chi\leq\rho<\chi^+$，计数仍只用 $\chi$。
+
+在任意 ZFC 模型内固定 $\mu=\chi^+$，其中 $\chi\geq\aleph_1$。对
+$i<\mu$ 上的二元关系 $A$，[比较定理](../InfinitaryCombinatorics/InnerModel/Lists/PredicateLevels.lean)
+把截断层的首次单射缺失与整个 $J[A]$ 的 Hartogs 数对齐。
+[二分](../InfinitaryCombinatorics/InnerModel/Lists/WeakDichotomy.lean)将结论归结到
+`predicateLevels`，它同时要求小图捕获和有界短 club 列表。若有这些输入且 $W$ 失败，
+所有这些 $J[A]$ 都把同一个 $\mu$ 看成极限基数。有 $H_{\omega_1}(\chi)$ 时可改用 $\Pr$ 失败。
+
+* [活跃层](../InfinitaryCombinatorics/InnerModel/Lists/ActiveFailure.lean)在排除内模型可测基数、$\chi>\aleph_1$
+  且假设上述二分时，给出任意图表的共同可迭代层。对任一大小至多 $\chi$ 的传递集，
+  原来的单射表和满射表从同一处开始避开其中每个种子生成的内类。
+  [原生解释](../InfinitaryCombinatorics/InnerModel/Lists/NativeActive.lean)保留两张图。
+* 若进一步得到每个 $J[A]$ 内的强极限性，
+  [截面](../InfinitaryCombinatorics/InnerModel/Lists/RankWitness.lean)给出包含指定小传递集为元素的
+  高度 $\mu$ 的传递 ZFC 模型，并保留分离和收集模式的内部证书。谓词 $A$ 可随参数改变。
+  [双向读回](../InfinitaryCombinatorics/InnerModel/Lists/NativeRanks.lean)和
+  [相对一致性](../InfinitaryCombinatorics/InnerModel/Lists/RelativeStrength.lean)区分
+  $J[A]$ 内的强极限性与环境宇宙里 $\mu$ 的正则性。`failure_strength` 的输入中显式列出
+  `Derives ZFC inaccessibleFailure`。没有把单测度层的存在当作已排除的情形。
+
 ### 乘积、伪幂和幂运算
 
 - 直接在对象语言中从包含共尾性出发。[逐坐标对角化](../InfinitaryCombinatorics/InnerModel/Products/Diagonal.lean)给任意至多 μ 个截面构造严格上界。[递归](../InfinitaryCombinatorics/InnerModel/Products/Scale.lean)在 μ⁺ 的每一步同时超过此前所有截面和小共尾族的当前项。对大小小于奇异 μ、正则标签在 μ 中无界的乘积，得到按标签尾部严格递增的共尾尺度。
@@ -148,6 +175,34 @@ Let $K$ be the Dodd–Jensen core model.
 [WeakTransfer](../InfinitaryCombinatorics/InnerModel/Lists/WeakTransfer.lean) preserves the entire graph of the sequence of families. Upward transfer uses just a full transitive embedding of ZF models. Reflection needs width witnesses in the source, which follow from source choice and agreement on the Hartogs number. [NativeCoreWeak](../InfinitaryCombinatorics/InnerModel/Lists/NativeCoreWeak.lean) retains the actual injections in $K$ at arbitrary ordinal heights.
 
 `singularCoreWeakSquares_derives` assumes weak square at the singulars of $K$ explicitly. It produces a graph in $K$ at each ambient singular cardinal. The ZF derivation `weakLists_derives` uses that graph for lists at any specified cofinality.
+
+### Bounded predicates at a successor
+
+[Guessing and ccc preservation](ShelahGuessing.md) compares $H$, $W$, $G$, $\Pr$ and strong AD ladders.
+A [delayed list](../InfinitaryCombinatorics/InnerModel/Lists/Late.lean) may record a trace from
+$\beta$ later, still strictly before the target $\gamma$. The rank bound may be any fixed
+$\chi\leq\rho<\chi^+$ while the [counting argument](../InfinitaryCombinatorics/InnerModel/Guessing/WeakLists.lean)
+uses only $\chi$.
+
+Fix $\chi\geq\aleph_1$ and $\mu=\chi^+$ in the ambient ZFC model.
+For each binary relation $A$ on an ordinal $i<\mu$, compare injections in the truncated hierarchy
+to the [actual Hartogs number](../InfinitaryCombinatorics/InnerModel/Lists/PredicateLevels.lean)
+in $J[A]$. The [dichotomy](../InfinitaryCombinatorics/InnerModel/Lists/WeakDichotomy.lean)
+uses `predicateLevels` for small graphs and short clubs. Given this input, failure of $W$ implies
+that every such $J[A]$ sees $\mu$ as a limit cardinal. With $H_{\omega_1}(\chi)$ one may use
+failure of $\Pr$ instead.
+
+* With no inner model with a measurable and $\chi>\aleph_1$, the dichotomy and failure of
+  $\Pr$ give an [iterable stage](../InfinitaryCombinatorics/InnerModel/Lists/ActiveFailure.lean)
+  containing the whole region. For every transitive set of size at most $\chi$ a common tail
+  of the [two original tables](../InfinitaryCombinatorics/InnerModel/Lists/NativeActive.lean) lies
+  outside the relative constructible classes for all the seeds in the set.
+* With strong limit in every such $J[A]$, [a rank section](../InfinitaryCombinatorics/InnerModel/Lists/RankWitness.lean)
+  gives a transitive ZFC model of height $\mu$ containing any specified small transitive set as an
+  element. The predicate may vary with the parameter. The [graph interpretation](../InfinitaryCombinatorics/InnerModel/Lists/NativeRanks.lean)
+  keeps the internal certificates. The [consistency transfer](../InfinitaryCombinatorics/InnerModel/Lists/RelativeStrength.lean)
+  takes `Derives ZFC inaccessibleFailure` explicitly. Inaccessibility is internal to the predicate
+  universes. The iterable-stage case remains a separate proof obligation.
 
 ### Products, pseudopowers and powers
 

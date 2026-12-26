@@ -316,3 +316,66 @@ example (no : ¬ HasInnerMeasurable.{u}) (internal : Guessing.CoreSingularWeakSq
 #print axioms InfinitaryCombinatorics.DoddJensen.Guessing.singularCoreWeakSquares_native_iff
 #print axioms InfinitaryCombinatorics.DoddJensen.Guessing.singularWeakSquares_native_iff
 #print axioms InfinitaryCombinatorics.DoddJensen.Guessing.singularWeakSquares_transfer
+
+section GuessingExamples
+open InfinitaryCombinatorics.DoddJensen.Guessing InfinitaryCombinatorics.ShelahGuessing
+
+example (ssh : PCF.ShelahStrong.{u}) {κ μ : Cardinal.{u}}
+    (hk : ℵ₁ < κ) (hm : κ < μ) (hc : ℵ₀ < κ.ord.cof) : Pr μ κ :=
+  above_of_ssh_from_derivation ssh κ μ hk hm hc
+
+example (gch : ∀ κ : Cardinal.{u}, ℵ₀ ≤ κ → 2 ^ κ = Order.succ κ)
+    {χ : Cardinal.{u}} (hc : ℵ₁ ≤ χ) :
+    ¬ Pr (Order.succ χ) ℵ₁ ↔ StrongADLadders χ :=
+  ladder_equivalence_from_derivation gch hc
+
+example : Derives ZFC (implication countableFormula CCC.forcesNotPr) :=
+  CCC.countable_not_pr_preservation_derives
+
+example {P : Type u} [Preorder P] (h : InfinitaryCombinatorics.Forcing.CCC P) :
+    CCC.Preserves P :=
+  CCC.ccc_preservation h
+
+example (h : Derives ZFC inaccessibleFailure)
+    (con : Consistent (SetTheory.Theory.insert failsWithMeeting ZFC)) :
+    Consistent (SetTheory.Theory.insert hasInaccessible ZFC) :=
+  failure_strength h (.inr con)
+
+#print axioms InfinitaryCombinatorics.DoddJensen.Guessing.global_derives
+#print axioms InfinitaryCombinatorics.DoddJensen.Guessing.inclusion_above_derives
+#print axioms InfinitaryCombinatorics.DoddJensen.Guessing.countable_above_derives
+#print axioms InfinitaryCombinatorics.DoddJensen.Guessing.above_derives
+#print axioms InfinitaryCombinatorics.DoddJensen.Guessing.local_derives
+#print axioms InfinitaryCombinatorics.DoddJensen.Guessing.inclusion_local_derives
+#print axioms InfinitaryCombinatorics.DoddJensen.Guessing.countable_local_derives
+#print axioms InfinitaryCombinatorics.DoddJensen.Guessing.regularLists_derives
+#print axioms InfinitaryCombinatorics.DoddJensen.Guessing.delayedMeeting_derives
+#print axioms InfinitaryCombinatorics.DoddJensen.Guessing.localFailure_derives
+#print axioms InfinitaryCombinatorics.DoddJensen.Guessing.localFailure_native_iff
+#print axioms InfinitaryCombinatorics.DoddJensen.Guessing.successorLocal_derives
+#print axioms InfinitaryCombinatorics.DoddJensen.Guessing.ladder_equivalence_derives
+#print axioms InfinitaryCombinatorics.DoddJensen.Guessing.ladder_equivalence_from_derivation
+#print axioms InfinitaryCombinatorics.DoddJensen.Guessing.weak_with_meeting_derives
+#print axioms InfinitaryCombinatorics.DoddJensen.Guessing.weak_of_late_from_derivation
+#print axioms InfinitaryCombinatorics.DoddJensen.Guessing.weakDichotomy_of_levels_derives
+#print axioms InfinitaryCombinatorics.DoddJensen.Guessing.meetingDichotomy_of_weak_derives
+#print axioms InfinitaryCombinatorics.DoddJensen.Guessing.activeFailure_of_dichotomy_derives
+#print axioms InfinitaryCombinatorics.DoddJensen.Guessing.activeFailure_native_iff
+#print axioms InfinitaryCombinatorics.DoddJensen.Guessing.ActiveRegion.joint
+#print axioms InfinitaryCombinatorics.DoddJensen.Guessing.inaccessibleFailure_native_iff
+#print axioms InfinitaryCombinatorics.DoddJensen.Guessing.InaccessibleAt.model
+#print axioms InfinitaryCombinatorics.DoddJensen.Guessing.failure_strength
+#print axioms InfinitaryCombinatorics.DoddJensen.Guessing.capture_small
+#print axioms InfinitaryCombinatorics.DoddJensen.Guessing.RankSection.models
+#print axioms InfinitaryCombinatorics.DoddJensen.Guessing.boundedStrong_native_iff
+#print axioms InfinitaryCombinatorics.DoddJensen.Guessing.CCC.inclusion_preservation_derives
+#print axioms InfinitaryCombinatorics.DoddJensen.Guessing.CCC.countable_preservation_derives
+#print axioms InfinitaryCombinatorics.DoddJensen.Guessing.CCC.not_g_preservation_derives
+#print axioms InfinitaryCombinatorics.DoddJensen.Guessing.CCC.local_not_pr_preservation_derives
+#print axioms InfinitaryCombinatorics.DoddJensen.Guessing.CCC.countable_not_pr_preservation_derives
+#print axioms InfinitaryCombinatorics.DoddJensen.Guessing.CCC.forces_not_pr_of_meeting
+#print axioms InfinitaryCombinatorics.DoddJensen.Guessing.CCC.ccc_preservation
+#print axioms InfinitaryCombinatorics.DoddJensen.Guessing.CCC.boolean_preservation
+#print axioms InfinitaryCombinatorics.DoddJensen.Guessing.CCC.random_preservation
+
+end GuessingExamples
