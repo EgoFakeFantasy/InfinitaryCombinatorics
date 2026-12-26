@@ -15,7 +15,7 @@ variable {X A : Type*} [MeasurableSpace X] [CompleteBooleanAlgebra A] {L : Filte
     {Ω : Type} [MeasurableSpace Ω] [CountablyGenerated Ω]
     (e : A ≃o events L) (μ : Measure Ω) [IsProbabilityMeasure μ]
 
-def readBack : BoundedLatticeHom (events L) A := e.symm
+def readBack : BoundedLatticeHom (events L) A := .ofClass e.symm
 
 theorem value_of_mem {ρ : BoundedLatticeHom (events L) A} (U : Reading ρ)
     {x : Point A} {S : Set X} (mS : MeasurableSet S) (hx : x (ρ (event L S mS)))

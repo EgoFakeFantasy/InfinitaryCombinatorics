@@ -105,8 +105,8 @@ theorem strict_possible (p : I → Point A → B → ℝ≥0∞) (hp : ∀ i x, 
 theorem StrictName.translate {e : B → A} {q : Point A → B → ℝ≥0∞}
     (h : StrictName e q) (β : A ≃o A) :
     StrictName (fun b => β (e b))
-      (fun x => q (stonePull (show BoundedLatticeHom A A from β) x)) := by
-  let g : BoundedLatticeHom A A := β
+      (fun x => q (stonePull (BoundedLatticeHom.ofClass β) x)) := by
+  let g : BoundedLatticeHom A A := .ofClass β
   have gc : GaloisConnection β.symm g := fun _ _ => β.symm_apply_le
   exact ⟨fun x => h.charge _,fun b => readable_pull g _ gc (h.read b),
     fun b => (residual_pull g _ gc).eventually (h.support b)⟩

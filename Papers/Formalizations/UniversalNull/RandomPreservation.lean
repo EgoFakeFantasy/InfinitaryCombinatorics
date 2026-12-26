@@ -27,7 +27,7 @@ theorem preserve (h : StrictName (project i) p) :
       ∀ a, ∀ᶠ x in residual (Point W),
         z x (prefixColumn d Q a) = p (stonePull (prefixColumn e P).toBoundedLatticeHom x) a := by
   obtain ⟨r,q,adj,correct,hq,cq,old⟩ := square_state e P Q h
-  let f := (down d).comp ((lift μ i).comp (e : BoundedLatticeHom W (Rand μ M)))
+  let f := (down d).comp ((lift μ i).comp (.ofClass e))
   have gc : GaloisConnection (fun b => r (d b)) f := fun b t =>
     (adj (d b) t).trans d.le_symm_apply.symm
   let j := column _ _ gc
@@ -38,7 +38,7 @@ theorem preserve (h : StrictName (project i) p) :
   have up (a) : d (prefixColumn d Q a) = base μ A a := d.apply_symm_apply _
   refine ⟨j,z,fun b c he => e.injective (lift_injective P Q h
     ((dj b).symm.trans ((congrArg d he).trans (dj c)))),dj,?_,?_,
-    ⟨fun x => (hq.charge x).pull (d : BoundedLatticeHom V (Rand μ A)),fun b => hq.read (d b),?_⟩,
+    ⟨fun x => (hq.charge x).pull (BoundedLatticeHom.ofClass d),fun b => hq.read (d b),?_⟩,
     fun b => cq (d b),?_⟩
   · intro t
     apply d.injective

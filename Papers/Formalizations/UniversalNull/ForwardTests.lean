@@ -19,7 +19,7 @@ def pinTest (I J : Type) (P : I → I ⊕ J → Prop) (Q : J → I ⊕ J → Pro
 def installHom {F : Type} {c : F → Cell} {ν : Measure Input}
     (s : Installed Z ν c) (e : ForestBA Z ≃o events (residual (World Z))) :
     BoundedLatticeHom (ForestBA Z) (MountBA Z F) :=
-  s.state.comp (show BoundedLatticeHom _ _ from e)
+  s.state.comp (.ofClass e)
 
 theorem tuple_read (d : ℕ → Cell) (p : Rows Z I) (q : Rows Z J)
     (v : World Z) (y : (I → Input) × (J → Input)) :

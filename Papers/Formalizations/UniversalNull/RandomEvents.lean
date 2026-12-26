@@ -41,7 +41,7 @@ def base (M : Type*) [CompleteBooleanAlgebra M] : BoundedLatticeHom M (Rand μ M
     intro t ht
     apply eventually_curry_iff.mpr
     exact (show ∀ᶠ x in residual (Point M), x ∈ t from ht).mono
-      fun _ hx => Eventually.of_forall fun _ => hx)).comp (stoneTruth M)
+      fun _ hx => Eventually.of_forall fun _ => hx)).comp (.ofClass (stoneTruth M))
 
 theorem base_eq (a : M) : base μ M a = event _ (Prod.fst ⁻¹' traceSet a)
     (measurable_fst (trace_open a).measurableSet) := rfl

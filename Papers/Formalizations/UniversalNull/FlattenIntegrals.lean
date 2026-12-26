@@ -99,8 +99,8 @@ theorem flatten_integral {J : Set Γ} (mJ : MeasurableSet J) {H : Set Ω} (mH : 
     {b : ℝ≥0∞} (nb : b ≠ ∞) (bd : ∀ x, f x ≤ b) :
     (integrate γ M J).run ((integrate μ (Extension γ M) H).run f) =
       (integrate (γ.prod μ) M (J ×ˢ H)).run
-        ((along (show BoundedLatticeHom (Extension μ (Extension γ M)) (Extension (γ.prod μ) M) from flatten γ μ M)).run f) := by
-  let i : BoundedLatticeHom (Extension μ (Extension γ M)) (Extension (γ.prod μ) M) := flatten γ μ M
+        ((along (BoundedLatticeHom.ofClass (flatten γ μ M))).run f) := by
+  let i : BoundedLatticeHom (Extension μ (Extension γ M)) (Extension (γ.prod μ) M) := .ofClass (flatten γ μ M)
   apply ((integrate γ M J).comp (integrate μ (Extension γ M) H)).stone
     ((integrate (γ.prod μ) M (J ×ˢ H)).comp (along i)) _ cf nb bd
   intro v

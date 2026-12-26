@@ -15,7 +15,7 @@ variable {M A : Type u} [CompleteBooleanAlgebra M] [CompleteBooleanAlgebra A]
 variable {W : Type*} [CompleteBooleanAlgebra W]
     (e : W ≃o Rand μ M)
 
-def down : BoundedLatticeHom (Rand μ M) W := e.symm
+def down : BoundedLatticeHom (Rand μ M) W := .ofClass e.symm
 
 def prefixMap : BoundedLatticeHom M W := (down e).comp (base μ M)
 
@@ -79,7 +79,7 @@ theorem strict_density (P : Law μ M) {r : A → M} (h : StrictName r p) :
 
 theorem square_state (P : Law μ M) (Q : Law μ A) (h : StrictName (project i) p) :
     ∃ (r : Rand μ A → W) (z : Point W → Rand μ A → ℝ≥0∞),
-      GaloisConnection r ((lift μ i).comp (e : BoundedLatticeHom W (Rand μ M))) ∧
+      GaloisConnection r ((lift μ i).comp (.ofClass e)) ∧
       (∀ a, r (base μ A a) = prefixMap e (project i a)) ∧ StrictName r z ∧
       (∀ b, Continuous (fun x => z x b)) ∧
       ∀ a, ∀ᶠ x in residual (Point W),

@@ -47,8 +47,8 @@ theorem lift_law {k : Γ → Δ} (mk : Measurable k) (hk : QuasiMeasurePreservin
   obtain ⟨n,_,_⟩ := rekey_state mk hk (present γ M) I (distribution γ A) U (distribution γ M) h
   have g : StrictName (fun v => nextSupport mk hk (present γ M) I (distribution γ A) (present δ A v))
       (fun x v => nextName mk hk (present γ M) I (distribution γ A) U x (present δ A v)) :=
-    ⟨fun x => (n.charge x).pull (show BoundedLatticeHom (Extension δ A) (Rand δ A) from
-      present δ A),fun v => n.read _,fun v => n.support _⟩
+    ⟨fun x => (n.charge x).pull (BoundedLatticeHom.ofClass (present δ A)),
+      fun v => n.read _,fun v => n.support _⟩
   obtain ⟨K⟩ := g.integral
   exact ⟨K,fun _ m _ c b =>
     rn_bounded mk hk (present γ M) (distribution γ M) I (distribution γ A) U

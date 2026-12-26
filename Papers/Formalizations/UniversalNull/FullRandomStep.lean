@@ -58,7 +58,7 @@ theorem input_embedding : Function.Injective (inputColumn ν hr M) :=
 theorem input_state : ∃ q, StrictName (project (inputColumn ν hr M)) q := by
   let P := canonical ν M
   let e := eventsIso ν hr M
-  let k : BoundedLatticeHom (Algebra ν hr M) (Rand ν M) := e
+  let k : BoundedLatticeHom (Algebra ν hr M) (Rand ν M) := .ofClass e
   refine ⟨fun x b => P.p x (e b),fun x => (P.strict.charge x).pull k,
     fun b => P.strict.read (e b),fun b => ?_⟩
   have eq : project (inputColumn ν hr M) b = P.proj (e b) := prefix_project _ _ b

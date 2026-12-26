@@ -11,7 +11,7 @@ variable {M : Type*} [CompleteBooleanAlgebra M]
 
 def truthInv (M : Type*) [CompleteBooleanAlgebra M] :
     BoundedLatticeHom (events (residual (Point M))) M :=
-  (stoneTruth M).symm
+  .ofClass (stoneTruth M).symm
 
 theorem inv_trace (a : M) :
     truthInv M (event _ (traceSet a) (trace_open a).measurableSet) = a :=
