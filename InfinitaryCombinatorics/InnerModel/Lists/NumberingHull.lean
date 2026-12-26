@@ -1,5 +1,6 @@
 import InfinitaryCombinatorics.InnerModel.Lists.TerminalComparison
 import YesMetaZFC.SetTheory.InnerModel.DoddJensen.MouseRelation
+import YesMetaZFC.SetTheory.InnerModel.Jensen.PredicateSigmaReflection
 
 /-! # Condensing a numbering without enlarging the generating ordinal
 
@@ -79,6 +80,26 @@ theoremₛ ordinal_not_large {d : M.Domain} (st : Dj_stage_d μ X U) (dm : M.mem
   obtain_dep ⟨z,zp⟩ := st.ultra.proper P pu
   exact KP.mem_irrefl_d k d ((st.ordinal.mem dm).transitive z (pd z zp) d (tail z (pa z zp)))
 
+/-- A measure index is determined by the predicate. -/
+theoremₛ index_image {d V A : M.Domain}
+    (stage : Dj_stage_d d Y V) (st : Dj_stage_d μ X U) (cut : Ra_cut_d U X A)
+    (emb : Spred_s1_emb_d I Y V X A j) : Rd_entry_d d μ j := by
+  haveₛ⟨_,_,ly⟩ := stage.level
+  haveₛ⟨_,_,lx⟩ := st.level
+  have map := emb.bounded_l k (ja_value_trans_l K₀ ly) (ja_value_trans_l K₀ lx)
+  haveₛ⟨_,_,_,_,sy,sx,u⟩ := emb
+  have s := u.s0_l I
+  obtain_dep ⟨t,_,dt⟩ := s.inject.1.2.2 d stage.index
+  have ot' : M.IsOrdinal t := by
+    transferₛ from stage.ordinal via map.delta using [dt] reading KP.ord0_sat_l
+  have tu := (cut.1 t ((s.pred_l k sy sx dt).mp stage.ultra.base.top)).2
+  have et : t = μ := by
+    rcases KP.ordinal_trichotomy_l k ot' st.ordinal with eq | lt | gt
+    · exact eq
+    · exact (ordinal_not_large Z st lt tu).elim
+    · exact (KP.mem_irrefl_d k μ (st.ultra.base.bounds t tu μ gt)).elim
+  exact et ▸ dt
+
 /-- Put an extra bounded subset into the same hull as a numbering.
 The map takes the root to the actual index of the target measure. -/
 theoremₛ Numbers.mouse_with {x : M.Domain} (num : Numbers I χ b f) (hw : M.IsOmega w)
@@ -119,17 +140,9 @@ theoremₛ Numbers.mouse_with {x : M.Domain} (num : Numbers I χ b f) (hw : M.Is
   have eq := s.low_relation_l Z sy.2 sx.2 ty tx low (ja_value_closed_l K₀ ot ly).1 sq gf
     (num.graph Z (ob.transitive χ cb) sq)
   have repair := s.low_subset_l Z sy.2 sx.2 ty tx low bb yx (.inr xb)
-  obtain_dep ⟨t,_,dt⟩ := s.inject.1.2.2 d stage.index
-  have ot' : M.IsOrdinal t := by
-    transferₛ from stage.ordinal via map.delta using [dt] reading KP.ord0_sat_l
-  have tu := (sx.1.1 t ((s.pred_l k sy.2 sx.2 dt).mp stage.ultra.base.top)).2
-  have et : t = μ := by
-    rcases KP.ordinal_trichotomy_l k ot' st.ordinal with eq | lt | gt
-    · exact eq
-    · exact (ordinal_not_large Z st lt tu).elim
-    · exact (KP.mem_irrefl_d k μ (st.ultra.base.bounds t tu μ gt)).elim
+  have emb : Spred_s1_emb_d I Y V X A j := ⟨e,S,c,R,sy.2,sx.2,u⟩
   exact ⟨d,Y,V,ρ,p,A,j,m,bd,eq ▸ s.inject.1.input_mem_of_pairMember gf,
-    repair ▸ s.inject.1.input_mem_of_pairMember yx,suc,gen,sx.1,⟨e,S,c,R,sy.2,sx.2,u⟩,et ▸ dt⟩
+    repair ▸ s.inject.1.input_mem_of_pairMember yx,suc,gen,sx.1,emb,index_image Z stage st sx.1 emb⟩
 
 /-- The generator is χ + 1, independently of the endpoint b.
 The original graph belongs to the resulting mouse. -/

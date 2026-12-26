@@ -75,21 +75,25 @@ $\chi\leq\rho<\chi^+$，计数仍只用 $\chi$。
 在任意 ZFC 模型内固定 $\mu=\chi^+$，其中 $\chi\geq\aleph_1$。对
 $i<\mu$ 上的二元关系 $A$，[比较定理](../InfinitaryCombinatorics/InnerModel/Lists/PredicateLevels.lean)
 把截断层的首次单射缺失与整个 $J[A]$ 的 Hartogs 数对齐。
-[二分](../InfinitaryCombinatorics/InnerModel/Lists/WeakDichotomy.lean)将结论归结到
-`predicateLevels`，它同时要求小图捕获和有界短 club 列表。若有这些输入且 $W$ 失败，
-所有这些 $J[A]$ 都把同一个 $\mu$ 看成极限基数。有 $H_{\omega_1}(\chi)$ 时可改用 $\Pr$ 失败。
+[有界谓词](../InfinitaryCombinatorics/InnerModel/Lists/PredicateApproach.lean)
+通过 YesMetaZFC 的小图捕获与短 club 构造证明 `predicateLevels_derives`。
+[二分](../InfinitaryCombinatorics/InnerModel/Lists/PredicateConsequences.lean)
+因而是 ZFC 定理。若 $W$ 失败，所有这些 $J[A]$ 都把同一个 $\mu$ 看成极限基数。
+若另有 $H_{\omega_1}(\chi)$，可改用 $\Pr$ 失败。
 
-* [活跃层](../InfinitaryCombinatorics/InnerModel/Lists/ActiveFailure.lean)在排除内模型可测基数、$\chi>\aleph_1$
-  且假设上述二分时，给出任意图表的共同可迭代层。对任一大小至多 $\chi$ 的传递集，
-  原来的单射表和满射表从同一处开始避开其中每个种子生成的内类。
+* 在没有含可测基数的内模型、$\chi>\aleph_1$ 的情形，
+  [活跃层](../InfinitaryCombinatorics/InnerModel/Lists/ActiveDerivation.lean)
+  给出两张编号表的共同可迭代层。对任一大小至多 $\chi$ 的传递集，原来的单射表和
+  满射表从同一处开始避开其中每个种子生成的内类。
   [原生解释](../InfinitaryCombinatorics/InnerModel/Lists/NativeActive.lean)保留两张图。
-* 若进一步得到每个 $J[A]$ 内的强极限性，
+* [强极限性](../InfinitaryCombinatorics/InnerModel/Lists/PredicateInaccessible.lean)
+  也在每个这样的 $J[A]$ 内成立。
   [截面](../InfinitaryCombinatorics/InnerModel/Lists/RankWitness.lean)给出包含指定小传递集为元素的
-  高度 $\mu$ 的传递 ZFC 模型，并保留分离和收集模式的内部证书。谓词 $A$ 可随参数改变。
-  [双向读回](../InfinitaryCombinatorics/InnerModel/Lists/NativeRanks.lean)和
-  [相对一致性](../InfinitaryCombinatorics/InnerModel/Lists/RelativeStrength.lean)区分
-  $J[A]$ 内的强极限性与环境宇宙里 $\mu$ 的正则性。`failure_strength` 的输入中显式列出
-  `Derives ZFC inaccessibleFailure`。没有把单测度层的存在当作已排除的情形。
+  高度 $\mu$ 的传递 ZFC 模型，并保留分离和收集模式的内部证书。
+  [相对一致性](../InfinitaryCombinatorics/InnerModel/Lists/Consistency.lean)用
+  [对象推导](../InfinitaryCombinatorics/InnerModel/Lists/PredicateObstruction.lean)消去
+  `failure_strength` 的推导前提。两种失败理论中任一种相容，就能推出
+  ZFC 加“存在不可达基数”相容。这里没有断言环境宇宙的 $\mu$ 不可达。
 
 ### 在同一张表里收集有界子集
 
@@ -107,10 +111,18 @@ $i<\mu$ 上的二元关系 $A$，[比较定理](../InfinitaryCombinatorics/Inner
 [首次失去有界性](../InfinitaryCombinatorics/InnerModel/Lists/FirstLoss.lean)
 时保留前驱层。若一直没有失去有界性，极限处用原层，后继处用前驱层。
 
-[驻集障碍](../InfinitaryCombinatorics/InnerModel/Lists/CatalogueCuts.lean)
-说明在没有含可测基数的内模型、$\chi$ 奇异且给定上述二分时，
-$W(\chi)$ 失败会迫使驻集多个共尾度 $\omega_1$ 的点同时缺少初段在表内的短 club。
-排除该障碍还需要构造这些 club。表本身只做计数和排程。
+[驻集障碍](../InfinitaryCombinatorics/InnerModel/Lists/CatalogueDerivation.lean)在没有含可测基数的
+内模型、$\chi$ 奇异时成立。若 $W(\chi)$ 失败，驻集多个共尾度 $\omega_1$ 的点
+没有所有积点截面都能在该点以前登记的短 club。
+
+[正则截点](../InfinitaryCombinatorics/InnerModel/Lists/RegularComparison.lean)
+在生成根中用递增部分枚举构造短 club，并把截面沿实际比较映射送回表中。
+[排除过早失界](../InfinitaryCombinatorics/InnerModel/Lists/NoEarlyLoss.lean)
+用单射反射固定整个初段。若含有较早各行的真初段能给出无界偏函数，取壳会违反
+首达高度的最小性。因此 [terminalFailure_derives](../InfinitaryCombinatorics/InnerModel/Lists/TerminalObstruction.lean)
+将驻集障碍限制在比较的最后一个后继步。仍须处理该步才能由此推出 $W$。
+严格按积点所在行登记的短列表还要求更强的截面控制。
+
 
 ### 乘积、伪幂和幂运算
 
@@ -208,22 +220,25 @@ uses only $\chi$.
 Fix $\chi\geq\aleph_1$ and $\mu=\chi^+$ in the ambient ZFC model.
 For each binary relation $A$ on an ordinal $i<\mu$, compare injections in the truncated hierarchy
 to the [actual Hartogs number](../InfinitaryCombinatorics/InnerModel/Lists/PredicateLevels.lean)
-in $J[A]$. The [dichotomy](../InfinitaryCombinatorics/InnerModel/Lists/WeakDichotomy.lean)
-uses `predicateLevels` for small graphs and short clubs. Given this input, failure of $W$ implies
-that every such $J[A]$ sees $\mu$ as a limit cardinal. With $H_{\omega_1}(\chi)$ one may use
-failure of $\Pr$ instead.
+in $J[A]$. [Bounded predicates](../InfinitaryCombinatorics/InnerModel/Lists/PredicateApproach.lean)
+use small graph capture and short clubs in YesMetaZFC to discharge `predicateLevels`.
+The [dichotomy](../InfinitaryCombinatorics/InnerModel/Lists/PredicateConsequences.lean)
+is thus a theorem of ZFC. Failure of $W$ implies that every such $J[A]$ sees $\mu$ as a
+limit cardinal. Under $H_{\omega_1}(\chi)$ one may use failure of $\Pr$ instead.
 
-* With no inner model with a measurable and $\chi>\aleph_1$, the dichotomy and failure of
-  $\Pr$ give an [iterable stage](../InfinitaryCombinatorics/InnerModel/Lists/ActiveFailure.lean)
-  containing the whole region. For every transitive set of size at most $\chi$ a common tail
-  of the [two original tables](../InfinitaryCombinatorics/InnerModel/Lists/NativeActive.lean) lies
-  outside the relative constructible classes for all the seeds in the set.
-* With strong limit in every such $J[A]$, [a rank section](../InfinitaryCombinatorics/InnerModel/Lists/RankWitness.lean)
-  gives a transitive ZFC model of height $\mu$ containing any specified small transitive set as an
-  element. The predicate may vary with the parameter. The [graph interpretation](../InfinitaryCombinatorics/InnerModel/Lists/NativeRanks.lean)
-  keeps the internal certificates. The [consistency transfer](../InfinitaryCombinatorics/InnerModel/Lists/RelativeStrength.lean)
-  takes `Derives ZFC inaccessibleFailure` explicitly. Inaccessibility is internal to the predicate
-  universes. The iterable-stage case remains a separate proof obligation.
+* With no inner model with a measurable and $\chi>\aleph_1$, the
+  [active case](../InfinitaryCombinatorics/InnerModel/Lists/ActiveDerivation.lean)
+  gives an iterable stage containing both charts. For every transitive set of size at
+  most $\chi$, a common tail of the [original charts](../InfinitaryCombinatorics/InnerModel/Lists/NativeActive.lean)
+  lies outside the relative constructible classes for all seeds in that set.
+* [Strong limit](../InfinitaryCombinatorics/InnerModel/Lists/PredicateInaccessible.lean)
+  holds in each such $J[A]$. A [rank section](../InfinitaryCombinatorics/InnerModel/Lists/RankWitness.lean)
+  gives a transitive ZFC model of height $\mu$ containing any specified small transitive set.
+  The [consistency transfer](../InfinitaryCombinatorics/InnerModel/Lists/Consistency.lean)
+  now uses an [object derivation](../InfinitaryCombinatorics/InnerModel/Lists/PredicateObstruction.lean)
+  to discharge the extra premise of `failure_strength`. Consistency of either failure theory
+  implies consistency of ZFC with an inaccessible. Inaccessibility of $\mu$ here is internal
+  to the predicate universes.
 
 ### A common catalogue for bounded subsets
 
@@ -241,11 +256,18 @@ The [hull comparison](../InfinitaryCombinatorics/InnerModel/Lists/MouseBound.lea
 uses the no-drop theorem. Take the predecessor at the [first loss of boundedness](../InfinitaryCombinatorics/InnerModel/Lists/FirstLoss.lean).
 When there is no loss, use the limit level itself or the predecessor of a successor.
 
-The [stationary obstruction](../InfinitaryCombinatorics/InnerModel/Lists/CatalogueCuts.lean)
-applies at singular $\chi$ under the dichotomy above and the absence of an inner model with a measurable.
-If $W(\chi)$ fails, stationarily many points of cofinality $\omega_1$ admit no short club
-whose accumulation cuts are covered by the catalogue before the point.
-Constructing these clubs remains a separate step.
+At singular $\chi$, assuming no inner model with a measurable, [failure of $W(\chi)$](../InfinitaryCombinatorics/InnerModel/Lists/CatalogueDerivation.lean)
+gives stationarily many points of cofinality $\omega_1$ with no short club whose accumulation
+cuts are catalogued before that point.
+
+At a [regular cut](../InfinitaryCombinatorics/InnerModel/Lists/RegularComparison.lean) the
+increasing partial enumeration in the generated root gives a short club, and the comparison
+map transfers its cuts into the catalogue. [Reflecting injections](../InfinitaryCombinatorics/InnerModel/Lists/NoEarlyLoss.lean)
+fixes entire initial segments. An unbounded partial function in a proper segment containing
+the earlier charts would give a hull reaching the cut too soon. Hence
+[terminalFailure_derives](../InfinitaryCombinatorics/InnerModel/Lists/TerminalObstruction.lean)
+confines the stationary obstruction to the final successor step. That step remains open.
+Lists with cuts registered at the accumulation point itself require stronger control.
 
 ### Products, pseudopowers and powers
 

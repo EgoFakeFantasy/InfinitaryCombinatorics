@@ -54,8 +54,13 @@ local_alias "k" => ZF.modelsKP Z
 local_alias "I" => kp_pair_l k
 local_alias "K₀" => ZF.models_kpi_l Z
 
-theoremₛ catalogue_law : CatalogueLaw k := by
-  intro w χ μ H J R hw wc cc next rows data
+theoremₛ catalogue_seeded {w χ μ H J R : M.Domain}
+    (hw : M.IsOmega w) (wc : M.mem w χ) (cc : M.IsCardinal I χ)
+    (next : M.IsHartogsNumber I μ χ) (rows : RegionCharts k χ μ H J R)
+    (data : ∃ X U, Dj_iterable_d k μ X U ∧ M.MemberSubset H X) :
+    ∃ ρ r F T Γ A Δ, M.SuccessorOf ρ χ ∧ M.mem ρ r ∧ M.mem r μ ∧ Oc_club_filter_d μ F ∧
+      ArchiveTable k w χ μ r F J R T Γ ∧ RootTable k w χ μ r A ∧ Oc_club_d μ Δ ∧
+      M.MemberSubset Δ Γ ∧ ∀ β, M.mem β Δ → CatalogueAt k w χ μ r F J R A β := by
   obtain_dep ⟨X,U,it,sub⟩ := data
   have inf : M.IsInfiniteCardinal I w χ :=
     ⟨cc,ZF.exists_inclusionInjection Z I (cc.1.transitive _ wc)⟩
@@ -75,7 +80,7 @@ theoremₛ catalogue_law : CatalogueLaw k := by
   obtain_dep ⟨Δ,cd,read⟩ := accumulation_club C hw stage.1 stage.2.1 h.2.2.1
   have dg : M.MemberSubset Δ Γ := fun β bd =>
     h.2.2.1.1.2 β (cd.1.1 β bd) (read β bd)
-  refine ⟨rows,r,F,T,Γ,A,Δ,rm,club,h,tab,cd,dg,?_⟩
+  refine ⟨ρ,r,F,T,Γ,A,Δ,succ,rr,rm,club,h,tab,cd,dg,?_⟩
   intro β bd
   have bm := cd.1.1 β bd
   have acc := read β bd
@@ -93,6 +98,11 @@ theoremₛ catalogue_law : CatalogueLaw k := by
   · have eq := Z.1.eq_of_same_members W Y same
     exact eq.symm ▸ lo.limit C hw inf next club succ rr rm rows tab cb bm lim first al
   exact lo.segment C hw inf next club succ rr rm rows tab cb bm lim first ca last.2.2.1
+
+theoremₛ catalogue_law : CatalogueLaw k := by
+  intro w χ μ H J R hw wc cc next rows data
+  haveₛ⟨_,r,F,T,Γ,A,Δ,_,_,h⟩ := catalogue_seeded C hw wc cc next rows data
+  exact ⟨rows,r,F,T,Γ,A,Δ,h⟩
 
 theoremₛ earlyCatalogue_derives : Derives ZFC earlyCatalogue := by
   apply Jensen.of_models (.zf .extensionality)

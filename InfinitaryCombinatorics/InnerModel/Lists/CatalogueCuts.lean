@@ -85,16 +85,22 @@ theoremₛ RootTable.late (tab : RootTable k w χ μ r A) (mo : M.IsOrdinal μ)
   obtain_dep ⟨W,st,club⟩ := ok β bd cf
   exact st.traces C (mo.mem (cd.1.1 β bd)) club
 
-theoremₛ catalogue_failure (law : WeakDichotomyLaw k) (charts : SuccessorChartsLaw k) :
-    CatalogueFailureLaw k := by
-  intro w χ μ ν hw wc cc sing next one fail
+theoremₛ catalogue_counterdata (law : WeakDichotomyLaw k) (charts : SuccessorChartsLaw k)
+    (hw : M.IsOmega w) (wc : M.mem w χ) (cc : M.IsCardinal I χ)
+    (sing : ∃ i, M.mem i χ ∧ M.IsCofinality I i χ)
+    (next : M.IsHartogsNumber I μ χ) (one : M.IsHartogsNumber I ν w) (fail : ¬ ObjectW I w ν μ) :
+    ∃ H J R ρ r F T Γ A Δ, LocalCharts k w χ μ H J R ∧ M.SuccessorOf ρ χ ∧
+      M.mem ρ r ∧ M.mem r μ ∧ Oc_club_filter_d μ F ∧ ArchiveTable k w χ μ r F J R T Γ ∧
+      RootTable k w χ μ r A ∧ Oc_club_d μ Δ ∧ M.MemberSubset Δ Γ ∧
+      (∀ β, M.mem β Δ → CatalogueAt k w χ μ r F J R A β) ∧
+      ∀ D, Oc_club_d μ D → ∃ β, M.mem β Δ ∧ M.mem β D ∧ M.IsCofinality I ν β ∧ MissesCuts I χ A β := by
   obtain_dep ⟨i,ic,cf⟩ := sing
   obtain_dep ⟨H,J,R,loc⟩ := charts w χ i μ hw cc cf ic next
   have bound := (law w χ μ ν hw wc cc next one).resolve_left fail
   obtain_dep ⟨X,U,_,_,it,sub⟩ := (escapes_all C next loc bound).1
-  obtain_dep ⟨_,r,F,T,Γ,A,Δ,rm,club,arch,tab,cd,dg,all⟩ :=
-    catalogue_law C w χ μ H J R hw wc cc next loc.2.2.2.2.2 ⟨X,U,it,sub⟩
-  refine ⟨H,J,R,loc,r,F,T,Γ,A,Δ,rm,club,arch,tab,cd,dg,all,?_⟩
+  obtain_dep ⟨ρ,r,F,T,Γ,A,Δ,succ,rr,rm,club,arch,tab,cd,dg,all⟩ :=
+    catalogue_seeded C hw wc cc next loc.2.2.2.2.2 ⟨X,U,it,sub⟩
+  refine ⟨H,J,R,ρ,r,F,T,Γ,A,Δ,loc,succ,rr,rm,club,arch,tab,cd,dg,all,?_⟩
   intro D cD
   apply Classical.byContradiction
   intro no
@@ -108,6 +114,13 @@ theoremₛ catalogue_failure (law : WeakDichotomyLaw k) (charts : SuccessorChart
   obtain ⟨bd,bD⟩ := (both β).mp be
   exact Classical.byContradiction fun miss =>
     no ⟨β,bd,bD,co,fun W early cut => miss ⟨W,early,cut⟩⟩
+
+theoremₛ catalogue_failure (law : WeakDichotomyLaw k) (charts : SuccessorChartsLaw k) :
+    CatalogueFailureLaw k := by
+  intro w χ μ ν hw wc cc sing next one fail
+  haveₛ⟨H,J,R,_,r,F,T,Γ,A,Δ,loc,_,_,rest⟩ :=
+    catalogue_counterdata C law charts hw wc cc sing next one fail
+  exact ⟨H,J,R,loc,r,F,T,Γ,A,Δ,rest⟩
 
 theoremₛ catalogueFailure_of_weak_derives :
     Derives noMeasurableTheory (implication weakDichotomy catalogueFailure) := by
