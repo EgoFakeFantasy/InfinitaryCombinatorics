@@ -158,6 +158,22 @@ $\kappa$ 和任意内部请求表 $P$，同时构造长度为 $\kappa$ 的下表
   和[整表双向解释](../InfinitaryCombinatorics/Constructible/MorassTwoColumns.lean)使用同一张模型内的表。
   点行本身没有指定行间箭头或分支数。
 
+### 从层投影恢复箭头与相容片段
+
+- 在[共同看到两端的阶段](../Jensen/MorassTwoPanels.lean)开始搬运旧箭头。
+  [极限函数](../Jensen/MorassTwoPanelGraph.lean)定义在整个源行上。
+  [横向复合](../Jensen/MorassTwoPanelProduct.lean)把三边沿同一条上层映射搬运。
+  [旧行](../Jensen/MorassTwoOldPanels.lean)保留原箭头和登记表。
+- [分裂点](../Jensen/MorassTwoPanelCritical.lean)由两条分支在后续阶段的取值确定。
+  [同一个普通图的所有截断](../Jensen/MorassTwoPanelCut.lean)给出真嵌入，
+  [同一次分解](../Jensen/MorassTwoPanelFits.lean)同时处理层、点和完整箭头。
+  [覆盖与共同细化](../Jensen/MorassTwoPanelAtlas.lean)给出整个下层真初段。
+- [对象定理](../Jensen/MorassTwoPanelLaw.lean)在 ZF 中把这项构造归约到点行良序，
+  并证明所得下层单元唯一。ZFC 中内部可数序列有界就足够。
+  [双向解释](../InfinitaryCombinatorics/Constructible/MorassTwoPanels.lean)
+  读出新图的箭头和每个截断。在不可数正则上极限无需另验良序。
+  该定理尚未指定新端行或给出足够多的路径。
+
 ### 哪些初段不能用
 
 [行宽分离](../Jensen/MorassTwoWidthGap.lean)给出 ZFC 中的必要条件。
@@ -408,6 +424,25 @@ uses both branches. With first width one, `projectionLaw_derives` gives an ordin
   The [native direct limits](../InfinitaryCombinatorics/Principles/MorassTwo/VerticalRow.lean)
   and [both readings of the table](../InfinitaryCombinatorics/Constructible/MorassTwoColumns.lean)
   use the same internal codes. Point rows alone specify neither arrows between rows nor the number of paths.
+
+### Recovering the arrows and the atlas from the level projection
+
+- Start the transport of an old arrow when
+  [one map sees both endpoints](../Jensen/MorassTwoPanels.lean).
+  Its [induced graph](../Jensen/MorassTwoPanelGraph.lean) is total on the source row.
+  [Horizontal composition](../Jensen/MorassTwoPanelProduct.lean) moves the entire triangle
+  through a single upper map. [Old levels](../Jensen/MorassTwoOldPanels.lean) retain their registries.
+- Compare the two branches at later stages to identify the
+  [critical point](../Jensen/MorassTwoPanelCritical.lean).
+  [Every cut](../Jensen/MorassTwoPanelCut.lean) of one projected map is an embedding.
+  [One factorization](../Jensen/MorassTwoPanelFits.lean) works for levels, points and whole arrows.
+  [Coverage and directedness](../Jensen/MorassTwoPanelAtlas.lean) give the proper lower diagram.
+- The [object theorem](../Jensen/MorassTwoPanelLaw.lean) reduces this construction in ZF to
+  well-ordering the point rows and proves uniqueness of the lower cells. In ZFC boundedness
+  of internal countable sequences suffices. The
+  [two-way reading](../InfinitaryCombinatorics/Constructible/MorassTwoPanels.lean) recovers
+  arrows and every cut. At regular uncountable height there is no further well-order test.
+  The new endpoint and the large family of paths are separate construction problems.
 
 ### Obstruction to a shared initial segment
 
