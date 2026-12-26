@@ -9,6 +9,7 @@
 | [Tail](Tail.lean) → [Fork](Fork.lean) → [Slide](Slide.lean) | Extending a translated tail and the one-step criterion · 由平移尾段构造右分支及单步判据 |
 | [Stages](Stages.lean) → [Projection](Projection.lean) → [Joint](Joint.lean) | Agreement, projection and finite common lifts · 初段唯一、投影及有限共同提升 |
 | [Cut](Cut.lean) → [Across](Across.lean) → [Lifts](Lifts.lean) | Restriction and lifting a given lower arrow · 截断与指定下层箭头的提升 |
+| [Direct](Direct.lean) | Left embeddings and uniqueness of prolongations at a continuous target · 全部左支与连续目标处延长的唯一性 |
 | [Bounded](Bounded.lean) → [Separation](Separation.lean) | Factoring between two images of a coordinate · 分解同坐标两像之间的箭头 |
 | [Refinement](Refinement.lean) → [Terminal](Terminal.lean) → [Assembly](Assembly.lean) | Bounded pieces and the terminal assembly criterion · 有界片段与终行组装等价条件 |
 
