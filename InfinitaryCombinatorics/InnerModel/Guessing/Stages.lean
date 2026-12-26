@@ -70,11 +70,11 @@ theoremₛ make_supplement (hw : M.IsOmega w) (inf : M.IsInfiniteCardinal I w χ
   obtain_dep ⟨_,_,_,_,_,_,_,section'⟩ := h
   exact fun z m => ((section' z).mp m).1
 
-theoremₛ stages (hw : M.IsOmega w) (inf : M.IsInfiniteCardinal I w χ)
+theoremₛ stages_of_widths (hw : M.IsOmega w) (inf : M.IsInfiniteCardinal I w χ)
     (next : M.IsHartogsNumber I μ χ) (meet : HasMeeting I w ν χ)
     (size : M.CardinalLessOrEqual I H χ)
     (lists : ∀ β, M.mem β μ → M.IsLimitOrdinal β →
-      ∃ P, M.PairMember I β P A ∧ ListRow I χ β P) (G L : M.Domain) :
+      ∃ P, M.PairMember I β P A ∧ M.CardinalLessOrEqual I P χ) (G L : M.Domain) :
     ∃ R F, M.IsSetFunctionFromTo I F μ R ∧
       ∀ β D, M.PairMember I β D F → Stage I w ν χ G L H A β D := by
   let φ : BinarySchema 7 := ⟨closedₛ stage_m
@@ -89,7 +89,7 @@ theoremₛ stages (hw : M.IsOmega w) (inf : M.IsInfiniteCardinal I w χ)
   obtain_dep ⟨Q,small,cov⟩ := pull_hits C inf.1.1 ((next.2 β (next.1.mem bm)).mp bm) meet
   by_cases lim : M.IsLimitOrdinal β
   · obtain_dep ⟨P,bp,row⟩ := lists β bm lim
-    obtain_dep ⟨S,sc,raw,all⟩ := make_supplement C hw inf size row.1 ν G L β
+    obtain_dep ⟨S,sc,raw,all⟩ := make_supplement C hw inf size row ν G L β
     obtainₛ D, un := ⟪Q ∪ S⟫ via Z
     refine ⟨D,ZF.infinite_union_two_l I Z hw inf small sc un,⟨?_,?_⟩,
       fun _ => ⟨P,bp,fun T h => (un T).mpr (Or.inr (all T h))⟩⟩
@@ -101,5 +101,17 @@ theoremₛ stages (hw : M.IsOmega w) (inf : M.IsInfiniteCardinal I w χ)
     obtain_dep ⟨T,tq,hit⟩ := cov.2 X xb large
     exact ⟨T,(un T).mpr (.inl tq),hit⟩
   exact ⟨Q,small,cov,fun h => (lim h).elim⟩
+
+theoremₛ stages (hw : M.IsOmega w) (inf : M.IsInfiniteCardinal I w χ)
+    (next : M.IsHartogsNumber I μ χ) (meet : HasMeeting I w ν χ)
+    (size : M.CardinalLessOrEqual I H χ)
+    (lists : ∀ β, M.mem β μ → M.IsLimitOrdinal β →
+      ∃ P, M.PairMember I β P A ∧ ListRow I χ β P) (G L : M.Domain) :
+    ∃ R F, M.IsSetFunctionFromTo I F μ R ∧
+      ∀ β D, M.PairMember I β D F → Stage I w ν χ G L H A β D := by
+  refine stages_of_widths C hw inf next meet size ?_ G L
+  intro β bm bl
+  obtain_dep ⟨P,edge,small,_⟩ := lists β bm bl
+  exact ⟨P,edge,small⟩
 
 end InfinitaryCombinatorics.DoddJensen.Guessing

@@ -1,3 +1,4 @@
+import InfinitaryCombinatorics.InnerModel.Lists.Late
 import InfinitaryCombinatorics.InnerModel.Guessing.Active
 import InfinitaryCombinatorics.InnerModel.Guessing.Stages
 
@@ -5,8 +6,9 @@ import InfinitaryCombinatorics.InnerModel.Guessing.Stages
 
 For a full club C in γ use its original type τ to select ranks. Bound
 the countably many active indices below γ. At a higher accumulation
-point β of C, the list contains its exact trace B. The section on B
-with the same parameter τ is countable and retains all active points.
+point β of C, its exact trace B may be listed later at a stage δ < γ.
+Select ranks with respect to B. Only the table containing the section
+is taken at δ, so the change of index leaves every active point in it.
 -/
 
 noncomputable section
@@ -62,14 +64,14 @@ theoremₛ endpoint_of_subset {a b : M.Domain} (ao : M.IsOrdinal a)
   · exact .inl h
   exact (KP.mem_irrefl_d k b (sub b h)).elim
 
-theoremₛ early_of_trace (hw : M.IsOmega w) (one : M.IsHartogsNumber I ν w)
+theoremₛ early_of_late_trace (hw : M.IsOmega w) (one : M.IsHartogsNumber I ν w)
     (cc : M.IsCardinal I χ) (mo : M.IsOrdinal μ)
     (inj : Injections I χ μ G) (series : Sequences I χ ν L) (tests : FunctionTests I w ν χ H)
     {R : M.Domain} (fn : M.IsSetFunctionFromTo I F μ R)
     (st : ∀ β D, M.PairMember I β D F → Stage I w ν χ G L H A β D)
     (gm : M.mem γ μ) (cf : M.IsCofinality I ν γ)
     (club : Oc_club_d γ B) (rank : Or_subset_rank_d I B τ r) (tc : M.MemberSubset τ χ)
-    (traces : ListTraces I A γ B) (sub : M.MemberSubset X γ) (ty : OfType I X ν) :
+    (traces : LateTraces I A γ B) (sub : M.MemberSubset X γ) (ty : OfType I X ν) :
     ∃ β, M.mem β γ ∧ ∃ D, M.PairMember I β D F ∧ ∃ T, M.mem T D ∧ Hit I w T X := by
   have go := mo.mem gm
   have index := endpoint_of_subset C rank.1 cc.1 tc
@@ -81,18 +83,19 @@ theoremₛ early_of_trace (hw : M.IsOmega w) (one : M.IsHartogsNumber I ν w)
   obtain_dep ⟨_,cof⟩ := cf.hasCofinalSequence
   obtain_dep ⟨β,bg,ab,acc⟩ := acc_between C hw wn cf (club_acc cof.isLimitOrdinal club) ag
   have bo := go.mem bg
-  have bm := mo.transitive γ gm β bg
-  obtain_dep ⟨D,_,bd⟩ := fn.2.2 β bm
-  obtain_dep ⟨P,bp,all⟩ := (st β D bd).2.2 (acc.limit_l bo)
-  obtain_dep ⟨W,wp,cut⟩ := traces β bg acc P bp
+  obtain_dep ⟨δ,dg,bd,dl,read⟩ := traces β bg acc
+  have dm := mo.transitive γ gm δ dg
+  obtain_dep ⟨D,_,entry⟩ := fn.2.2 δ dm
+  obtain_dep ⟨P,dp,all⟩ := (st δ D entry).2.2 dl
+  obtain_dep ⟨W,wp,cut⟩ := read P dp
   have wb : M.MemberSubset W β := fun x h => ((cut x).mp h).2
   obtain_dep ⟨σ,p,small⟩ := or_subset_rank_l I Z bo wb
   obtain_dep ⟨i,it,bi⟩ := rank.2.1.1.1.2.2 β (club.1.2 β bg acc)
   have short : M.mem σ τ := (Jensen.Square.rank_trace Z bo rank small cut bi).symm ▸ it
-  obtain_dep ⟨T,sec⟩ := section_exists C ν G L β W τ t
-  have tw := section_small C hw one inj mo bm wb small short seq unique (tests.2.1 t th) sec
+  obtain_dep ⟨T,sec⟩ := section_exists C ν G L δ W τ t
+  have tw := section_small C hw one inj mo dm (fun x h => bd x (wb x h)) small short seq unique (tests.2.1 t th) sec
   have td := all T ⟨tw,W,wp,τ,index,t,th,sec⟩
-  refine ⟨β,bg,D,bd,T,td,hit_of_piece C tw yx ?_ (equi_le C (eq.symm Z I))⟩
+  refine ⟨δ,dg,D,entry,T,td,hit_of_piece C tw yx ?_ (equi_le C (eq.symm Z I))⟩
   intro z h
   obtain_dep ⟨b,bu,bb,zb,ch,tag⟩ := active z h
   have lt : M.mem b β := by
@@ -101,6 +104,18 @@ theoremₛ early_of_trace (hw : M.IsOmega w) (one : M.IsHartogsNumber I ν w)
     exact bo.transitive a ab b m
   have bw := (cut b).mpr ⟨bb,lt⟩
   have sel := selected_trace C bo rank small cut bw ch
-  exact (sec z).mpr ⟨bo.transitive b lt z zb,b,bw,⟨s,σ,p,ts,small,sel⟩,tag⟩
+  exact (sec z).mpr ⟨bd z (bo.transitive b lt z zb),b,bw,⟨s,σ,p,ts,small,sel⟩,tag⟩
+
+theoremₛ early_of_trace (hw : M.IsOmega w) (one : M.IsHartogsNumber I ν w)
+    (cc : M.IsCardinal I χ) (mo : M.IsOrdinal μ)
+    (inj : Injections I χ μ G) (series : Sequences I χ ν L) (tests : FunctionTests I w ν χ H)
+    {R : M.Domain} (fn : M.IsSetFunctionFromTo I F μ R)
+    (st : ∀ β D, M.PairMember I β D F → Stage I w ν χ G L H A β D)
+    (gm : M.mem γ μ) (cf : M.IsCofinality I ν γ)
+    (club : Oc_club_d γ B) (rank : Or_subset_rank_d I B τ r) (tc : M.MemberSubset τ χ)
+    (traces : ListTraces I A γ B) (sub : M.MemberSubset X γ) (ty : OfType I X ν) :
+    ∃ β, M.mem β γ ∧ ∃ D, M.PairMember I β D F ∧ ∃ T, M.mem T D ∧ Hit I w T X := by
+  exact early_of_late_trace C hw one cc mo inj series tests fn st gm cf club rank tc
+    (traces.late (mo.mem gm)) sub ty
 
 end InfinitaryCombinatorics.DoddJensen.Guessing
