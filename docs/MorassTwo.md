@@ -51,7 +51,26 @@ $\theta$ 都是小于 $\kappa$ 的非零极限序数。上表的旧端点在 $\t
   [双向读回](../InfinitaryCombinatorics/Constructible/MorassTwoContinuous.lean)用同一张图
   比较点的标号及下层箭头在整个源行上的函数。每条旧嵌入的[延长](../InfinitaryCombinatorics/Principles/MorassTwo/Direct.lean)在新目标处唯一。
 
-这一结论处理给定相容塔的连续极限。仍须产生相容的长链并解决非连续阶段和终行的覆盖。
+### 同一对表实现全部真阶段
+
+[长塔定理](../Jensen/MorassTwoLongTowers.lean)在 ZFC 中对每个不可数正则
+$\kappa$ 和任意内部请求表 $P$，同时构造长度为 $\kappa$ 的下表 $D$ 和上表 $U$。
+对每个 $j<\kappa$，直接截取这两个集合就能得到末指标为 $j$ 的塔。
+也可从含全部左支、端点严格递增的任一给定塔继续延长，保留旧单元。
+
+- [后继请求](../Jensen/MorassTwoTowerRequests.lean)把 $P$ 的第 $j$ 行读成若干对
+  $(i,t)$。只要有合法对，就采用其中一对作为右支的临界层和入口箭头。
+  只有临界层可用时，取该层的包含映射。没有可用临界层时，取第零层的包含映射。
+- [取并](../Jensen/MorassTwoTowerChain.lean)只读每个阶段已经覆盖的单元。
+  [高度证明](../Jensen/MorassTwoTowerHeights.lean)在真极限处使用正则性，
+  在长度 $\kappa$ 处利用严格递增性得到上端点的上确界恰为 $\kappa$。
+  [超限依赖选择](../Jensen/MorassTwoTowerRun.lean)在模型内部完成一次递归。
+- [原生读回](../InfinitaryCombinatorics/Constructible/MorassTwoLongTowers.lean)
+  在同一张图上逐行核对[后继与极限规则](../InfinitaryCombinatorics/Constructible/MorassTwoRowRules.lean)。
+  `Universe.long_tower_in_L` 以 L 的正则性为准。
+
+这里两张表的索引都严格小于 $\kappa$。连续选择没有提供覆盖 $\kappa^+$ 的末阶段，
+也没有给出宽度为 $\kappa^{++}$ 的下图终行。要接上二者，还须安排与终行相容的跳跃和比较。
 
 ### 哪些初段不能用
 
@@ -183,9 +202,32 @@ preserving every old cell and all left branches. Countable cofinality is allowed
   Each old embedding has a [unique prolongation](../InfinitaryCombinatorics/Principles/MorassTwo/Direct.lean)
   to the new target.
 
-This closes a given compatible tower at a continuous limit. Constructing
-a long chain and covering discontinuous stages and the terminal row
-require further arguments.
+### One pair of tables for all proper stages
+
+The [long tower theorem](../Jensen/MorassTwoLongTowers.lean) constructs
+two tables of length $\kappa$ simultaneously in ZFC for each uncountable
+regular $\kappa$ and each internal request table $P$. The same sets give a
+tower with last index $j$ for every $j<\kappa$. One may also extend any
+given tower with strictly increasing endpoints and all left branches,
+keeping its old cells.
+
+- [Successor requests](../Jensen/MorassTwoTowerRequests.lean) at $j$
+  are pairs $(i,t)$. Choose a legal pair if there is one. If only a
+  level is usable, take the inclusion there. Otherwise take the inclusion
+  at zero.
+- [Unions](../Jensen/MorassTwoTowerChain.lean) use only cells in range
+  at each stage. [Heights](../Jensen/MorassTwoTowerHeights.lean) stay
+  small at proper limits by regularity. At length $\kappa$, strict growth
+  makes the supremum exactly $\kappa$. The [recursion](../Jensen/MorassTwoTowerRun.lean)
+  uses transfinite dependent choice inside the model.
+- The [native reading](../InfinitaryCombinatorics/Constructible/MorassTwoLongTowers.lean)
+  checks the [row rules](../InfinitaryCombinatorics/Constructible/MorassTwoRowRules.lean)
+  on the same drawing. `Universe.long_tower_in_L` uses regularity in L.
+
+Both tables here have indices strictly below $\kappa$. The continuous
+choices supply neither the terminal upper stage covering $\kappa^+$ nor the
+last lower row of width $\kappa^{++}$. The jumps and comparison data must
+still be made compatible with both targets.
 
 ### Obstruction to a shared initial segment
 

@@ -424,6 +424,48 @@ example : Derives ZF (Jensen.Thinning.inL Jensen.MorassTwo.continuous) :=
 #print axioms InfinitaryCombinatorics.Constructible.Coordinates.NativeOpenTower.close
 #print axioms InfinitaryCombinatorics.Constructible.Universe.continuous_in_L
 
+open YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project in
+example : Derives ZFC Jensen.MorassTwo.longTowers :=
+  Jensen.MorassTwo.longTowers_derives
+
+open YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project in
+example : Derives ZF (Jensen.Thinning.inL Jensen.MorassTwo.longTowers) :=
+  Jensen.MorassTwo.longTowers_in_L_derives
+
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TowerAt_d.prefix
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Keeps_d.compose
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TowerStep_d.keeps
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TowerChain.gather
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TowerUnion.stages
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TowerUnion.spans
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Spans_d.dominates
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.CofinalRows_d.small
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TowerUnion.heights
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TowerUnion.full_height
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TowerUnion.proper_limit
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TowerChain.complete
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Preferred_d.request
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Preferred_d.cut
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Tower_d.preferred
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Respects_d.copy
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TowerChain.advance
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TowerRun.exists_run
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.ProperTables_d.tower
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TowerAt_d.extend
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.long_towers
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.all_towers
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.longTowers_derives
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.longTowers_in_L_derives
+#print axioms InfinitaryCombinatorics.Constructible.Drawing.ReadsFamily.entrance_iff
+#print axioms InfinitaryCombinatorics.Constructible.Drawing.ReadsFamily.direct_row_iff
+#print axioms InfinitaryCombinatorics.Constructible.Drawing.ReadsFamily.row_rule_iff
+#print axioms InfinitaryCombinatorics.Constructible.Coordinates.proper_pair_iff
+#print axioms InfinitaryCombinatorics.Constructible.Coordinates.long_tower_iff
+#print axioms InfinitaryCombinatorics.Constructible.Coordinates.long_tower
+#print axioms InfinitaryCombinatorics.Constructible.Coordinates.LongTower.tower_at
+#print axioms InfinitaryCombinatorics.Constructible.Universe.long_tower_in_L
+#print axioms InfinitaryCombinatorics.Constructible.Universe.tower_in_L
+
 #print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TraceComparison.club
 #print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TraceComparison.width_gap
 #print axioms InfinitaryCombinatorics.Jensen.MorassTwo.System_d.width_gap
