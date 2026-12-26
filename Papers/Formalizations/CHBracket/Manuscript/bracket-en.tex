@@ -1,0 +1,542 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=26mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,amsthm,enumitem,booktabs,microtype}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{15344B}
+\definecolor{accent}{HTML}{116866}
+\usepackage[colorlinks=true,linkcolor=accent,urlcolor=accent,citecolor=accent,pdfencoding=auto]{hyperref}
+\hypersetup{pdfauthor={Haoxuan Ye},pdftitle={The continuum and square-bracket partitions at aleph two}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink} PARTITION CALCULUS\quad / \quad QUESTION 10.1}
+\fancyhead[R]{\small\sffamily\color{ink}Haoxuan Ye}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1.15em}
+\setlength{\emergencystretch}{2.2em}
+\setlist{itemsep=3pt,topsep=4pt,leftmargin=1.8em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\DD}{\mathbb D}
+\newcommand{\BB}{\mathbb B}
+\newcommand{\AAa}{\mathbb A}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\RO}{\operatorname{RO}}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\res}{\mathbin{\upharpoonright}}
+\newcommand{\cat}{\mathbin{{}^\frown}}
+\newcommand{\bool}[1]{\lVert #1\rVert}
+\newcommand{\Clop}{\operatorname{Clop}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\Con}{\operatorname{Con}}
+\newcommand{\forces}{\Vdash}
+\newcommand{\ZFC}{\mathsf{ZFC}}
+\newcommand{\CH}{\mathsf{CH}}
+\newcommand{\ct}{\mathfrak c}
+\newcommand{\fr}[2]{\operatorname{Fr}(#1,#2)}
+\newcommand{\base}{\mathcal V}
+\newcommand{\bad}{L_{\mathrm{bad}}}
+\begin{document}
+\begin{center}
+{\large\sffamily\color{accent} SET THEORY \quad $\cdot$ \quad 26 DECEMBER 2026}\\[9pt]
+{\LARGE\bfseries\color{ink} The continuum and square-bracket\\[3pt] partitions at $\aleph_2$}\\[9pt]
+{\large Haoxuan Ye}
+\end{center}
+
+\begin{abstract}
+Starting with a measurable cardinal $\kappa$, we consider a countable support iteration of Sacks forcing and countably closed collapses. We show that in its extension $2^{\aleph_0}=\kappa=\aleph_2$ and every finite coloring of pairs of $\kappa$ has an uncountable subset using at most two colors. This gives the positive square-bracket relation for countably many colors, hence a relative consistency counterexample to the proposed implication from $\neg\CH$. The proof uses a system of Boolean homomorphisms respecting initial segments of a two-step ultrapower, finite simultaneous amalgamation, and a continuous family of graphs indexed by a Sacks real. Combining this with a finite-condition forcing gives relative independence even with $2^{\aleph_0}=\aleph_2$. The companion Lean development proves independence for the corresponding first-order sentences in YesMetaZFC from a measure in the metatheory.
+\end{abstract}
+
+\section{Statement and structure of the argument}
+For a positive integer $d$, write $\kappa\to[\omega_1]^2_{d,2}$ if every $c:[\kappa]^2\to d$ admits $A$ of size $\aleph_1$ with $|c[[A]^2]|\le2$. Write $\kappa\to[\omega_1]^2_\omega$ if every coloring into $\omega$ omits at least one color on some such $A$. This last assertion is the negation of the strong coloring in \cite[Question 10.1]{TZ} and \cite[Question 10.3.9]{Tod}.
+
+\begin{theorem}\label{thm:main}
+Suppose $\kappa$ is measurable. At each stage $\gamma<\kappa$, first force with Sacks forcing and then, in the resulting extension, with countable partial functions from $\omega_1$ to $\gamma+1$, ordered by extension. Use countable supports. In the final model
+\[
+ 2^{\aleph_0}=\aleph_2=\kappa,\qquad
+ (\forall d\in\omega\setminus\{0\})\quad \kappa\to[\omega_1]^2_{d,2}.
+\]
+In particular $\omega_2\to[\omega_1]^2_\omega$ holds there.
+\end{theorem}
+
+For the last conclusion, reduce an arbitrary countable coloring modulo $3$ and apply the theorem for $d=3$. If the residue $r$ is absent, all integers $3n+r$ are absent from the original coloring on that set. Consequently the theorem gives
+\begin{equation}\label{eq:con}
+\begin{split}
+ &\Con(\ZFC+\text{there is a measurable cardinal})\\
+ &\qquad\Longrightarrow\Con(\ZFC+\ct=\aleph_2+\omega_2\to[\omega_1]^2_\omega).
+\end{split}
+\end{equation}
+Under $\CH$, the Erd\H os--Rado theorem gives $\omega_2\to(\omega_1)^2_\omega$, settling the other direction of the putative equivalence. We make no claim of optimal consistency strength.
+
+The bound of two colors is sharp when $\ct=\aleph_2$. Take an injection $a:\omega_2\to\mathbb R$ and color $i<j$ according to whether $a(i)<a(j)$. An uncountable homogeneous set would yield a strictly monotone $\omega_1$-sequence of reals. Choosing a rational between each consecutive pair gives a contradiction.
+
+\paragraph{Why two different constructions are needed.}
+A name for an edge color can involve forcing coordinates specific to that edge. A Boolean homomorphism produces a finite partition on a product of two copies of a tail forcing. Its values are used to make actual extensions in the original iteration. A separate topological argument selects two colors on this product and a family of graphs. We construct an $\omega_1$-sequence of vertices satisfying a conditional assertion about \emph{actual} edge colors. A single later Sacks real selects uncountably many vertices on which the condition holds for every pair. This Sacks real is taken from the original iteration.
+
+\section{Forcing conventions and fusion}\label{sec:fusion}
+Write $\PP_\delta$ for the iteration in Theorem~\ref{thm:main} up to but excluding $\delta$, and $\PP=\PP_\kappa$. Stronger conditions are smaller. A stage has two successive coordinates. Cuts at stage indices are always just before the Sacks coordinate. We use the usual presentation by names, allowing trivial entries. One may bound names by using nice names for subsets of $2^{<\omega}$ and of $\omega_1\times(\gamma+1)$ at the two coordinates, respectively. Names can be made total off a given condition by using the trivial condition there. All the operations with names below allow passage to equivalent names. In particular $\PP_\gamma\in H_\kappa$ for $\gamma<\kappa$ by inaccessibility, and $\PP\subseteq H_\kappa$.
+
+A Sacks condition is a perfect subtree of $2^{<\omega}$, ordered by inclusion. In a perfect tree $T$ the canonical address of a branch records its successive left or right choices at splits. Its restriction to an address $w\in 2^m$ is the cone after those $m$ choices, with its predecessors. Preserving $m$ splitting levels means preserving the actual splitting nodes indexed by $2^{<m}$. One may thin independently inside each of the $2^m$ cones.
+
+Let $F$ be a finite set of Sacks coordinates and $m<\omega$. Write
+\[
+ \fr Fm=(2^m)^F,\quad
+ p[\sigma]\quad(\sigma\in\fr Fm),\quad r\le_{F,m}p
+\]
+for the assignments of addresses, simultaneous restriction to those addresses, and extension preserving the indicated $m$ splitting levels at every member of $F$. At each such coordinate the statements about the trees are forced by the earlier part of the condition. The $p[\sigma]$ form a finite maximal antichain below $p$ (with the trivial one-element convention). In particular $r[\sigma]\le p[\sigma]$ for $r\le_{F,m}p$.
+
+\begin{lemma}[Amalgamation and fusion]\label{lem:fusion}
+The following facts hold for the iteration and its tails.
+\begin{enumerate}[label=(\alph*)]
+\item Given $r\le p[\sigma]$ one can find $q\le_{F,m}p$ with $q[\sigma]\le r$. If two assignments separate at the very first Sacks coordinate of a tail, which begins with this forcing, two prescribed extensions on those assignments can be amalgamated at once.
+\item In a descending construction of countable ordinal length, use intersections of trees and unions of partial functions at limits. These give lower bounds provided that for every limit $\lambda$ reached, every Sacks coordinate already used before $\lambda$, and each $m$, all sufficiently late successor steps below $\lambda$ preserve its first $m$ splitting levels.
+\item A name for a countable sequence of ordinals is forced, below a dense set of conditions, to have range contained in a countable ground-model set.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For (a), at each stage use $r$ on the branch where the preceding protected choices agree with $\sigma$, and $p$ elsewhere. At a protected tree insert the $r$-tree inside the selected cone, leaving the other cones unchanged. The restriction to the matching preceding choices extends the corresponding part of $r$, by induction. This justifies the names used in the construction. For two assignments separating at the first coordinate insert both trees there and use separate names on the two cones afterwards. In particular a finite list of dense requirements, one for each assignment, can be met in turn. The order of the steps matters if the requirements are only known to be possible.
+
+For (b), proceed by induction on the iteration coordinates. The common earlier part forces that the trees are decreasing and that each finite set of splitting levels eventually stabilizes, also through intervening intersections. The intersection is perfect. The union of the collapse conditions is a countable partial function. The support remains countable. For (c), at step $n$ of an ordinary fusion decide the $n$-th ordinal separately on each of finitely many assignments by (a). Increase the protected finite sets to cover all supports used, and increase the numbers of levels to infinity. The union of the finite lists of possible answers is as required.
+\end{proof}
+
+For clarity, the bookkeeping in (b) can be done for a prescribed countable length $\lambda$ without knowing the future supports. Fix an injection $e:\lambda\to\omega$. At step $\eta<\lambda$ enumerate the current support and retain the earlier enumerations. Protect the first $e(\eta)$ Sacks coordinates in each enumeration from a step $\nu\le\eta$ with $e(\nu)\le e(\eta)$, for $e(\eta)$ levels. Only finitely many steps have $e(\eta)$ below any given integer. This gives the requirement at every intervening limit.
+
+The chain condition for $\PP$ is $\kappa$-cc. Indeed, for a sequence $\langle p_\eta:\eta<\kappa\rangle$ press down the bounds of $\supp(p_\eta)\cap\eta$ on ordinals of cofinality $\omega_1$. Thin to a stationary set with a common initial part, since each bounded iteration has size $<\kappa$. Two of the conditions with separated remaining supports are compatible. By Lemma~\ref{lem:fusion}(c), $\omega_1$ is preserved. The collapses map $\omega_1$ onto each nonzero ordinal below $\kappa$ up to the harmless choice of successor target, and $\kappa$ is preserved. There are $\kappa$ distinct Sacks reals. Nice names and $\kappa^{<\kappa}=\kappa$ give the upper bound on the continuum. This proves the cardinal arithmetic in Theorem~\ref{thm:main}.
+
+\begin{lemma}[Ground-model tests]\label{lem:tests}
+For any $\delta\le\kappa$ and any perfect tree $T$ in a $\PP_\delta$-extension, there is a sequence $V=(V_k)_{k<\omega}$ of clopen tests on $2^\omega$, coded in the ground model, such that for every $a\in 2^\omega$ the set
+\[
+ \{z\in[T]:\ \forall k\ (1_{V_k}(z)=a(k))\}
+\]
+contains the body of a perfect subtree. Clopens are always interpreted by their finite codes.
+\end{lemma}
+
+\begin{proof}
+Work below a condition forcing that $\dot T$ is perfect. By fusion construct ground-model clopens $W_l$ so that every binary pattern on the first $l$ tests is forced to be realized in $[\dot T]$. At a step with $N$ assignments on the protected front, each old pattern cuts a nonempty relatively clopen subset of a perfect set. On each assignment, strengthen to exhibit $2N$ pairwise disjoint basic cones meeting $[\dot T]$ inside each old pattern. Use Lemma~\ref{lem:fusion}(a) in turn. Then choose a common length at least as large as the lengths used and, by another finite round of strengthenings, decide one extension to that length meeting $[\dot T]$ for each exhibited cone. For each old pattern choose two of these strings per assignment, all $2N$ choices distinct across assignments. The greedy choice works since each list has size $2N$. Strings for different old patterns are disjoint already. Put the second member of each chosen pair into the next clopen test and leave out the first.
+
+In the fusion condition the full map of tests is onto $2^\omega$ by compactness. Use $V_k=W_{2k}$. Each fiber of the even tests is compact and maps onto $2^\omega$ by the odd tests, hence contains a perfect set.
+\end{proof}
+
+\section{Two ultrapowers and coherent Boolean homomorphisms}\label{sec:boolean}
+Write $\mathbf V$ for the ground model. Fix a normal measure $\UU$ on $\kappa$. Let
+\[
+ j:\mathbf V\longrightarrow M,\qquad k:M\longrightarrow N
+\]
+be the ultrapower by $\UU$ and the internal ultrapower by $j(\UU)$, using transitive collapses. Put $\kappa_1=j(\kappa)$, $\kappa_2=k(\kappa_1)$,
+$P^1=j(\PP)$ and $P^2=k(P^1)$. For elements of $M$ write $j(s)$ for the \emph{external} embedding applied to $s$ as a set in $\mathbf V$. Definability of the ultrapower gives $j(j(a))=k(j(a))$ for $a\in\mathbf V$, and $j(s)\in N$ for $s\in M$. Indeed $j$ carries the definition of the first ultrapower to the definition in $M$ of the second. In particular $j(P^1)=P^2$.
+
+Below $\kappa$ the first iteration agrees with $\PP$, and below $\kappa_1$ the second agrees with $P^1$. Bounded conditions are fixed by the relevant embedding. Indeed, every shorter initial segment below $\kappa$ belongs to $H_\kappa$ and is fixed by $j$. Countable supports are bounded at $\kappa$, so this cut is the union of the shorter segments. Apply the same argument in $M$ for the next cut. Thus conditions $r\in P^1$ can be used unchanged in the first $\kappa_1$ stages of $P^2$. For $s\in P^1$, $j(s)\res\kappa_1=s\res\kappa$, with all its other coordinates at or above $\kappa_1$. This distinction between the two copies is essential.
+
+For $\kappa\le\xi\le\kappa_1$, let $P^1_\xi$ be the initial segment in $M$. In $\mathbf V$ define
+\[
+ \DD_\xi=\{(r,s)\in P^1\times P^1_\xi:
+                        r\res\kappa=s\res\kappa\}
+\]
+with coordinatewise extension. For $d=(r,s)\in\DD_\xi$, write
+\[
+ \widehat d=r\cup j(s)\in P^2_{j(\xi)} .
+\]
+The union uses the common initial part once. It is order preserving. It commutes with restriction from $\xi$ to $\zeta$ by cutting the second component at $\zeta$ and the union at $j(\zeta)$. No assertion that the map $d\mapsto\widehat d$ is a complete embedding is needed.
+
+In $\mathbf V$ take the regular open completions
+\[
+ \AAa_\xi=\RO(\DD_\xi),\qquad \BB_\xi=\RO(P^2_{j(\xi)}).
+\]
+Compatible initial segments are identified with complete subalgebras. In both systems restriction is a forcing projection, since an earlier strengthening can be followed by the old tail. For $\DD$ the first component stays unchanged under restriction and can be strengthened along with the root. For complete subalgebras write $\pr_\zeta(b)$ for the least element of the earlier algebra above $b$, using the system clear from context. On conditions this is restriction. A condition and its regular open value will be denoted by the same letter. If $a$ is an earlier element, then
+\[
+ a\wedge b\ne0 \quad\Longleftrightarrow\quad a\wedge\pr_\zeta(b)\ne0,
+\]
+since $a\wedge b=0$ is equivalent to $b\le\neg a$ and $\neg a$ belongs to the earlier algebra.
+
+\begin{lemma}[Initial segments]\label{lem:maps}
+There are Boolean homomorphisms $\pi_\xi:\BB_\xi\to\AAa_\xi$ extending one another such that $\pi_\kappa$ is the identity under the natural identification with $\RO(P^1)$ and
+\begin{equation}\label{eq:marked}
+                d\le\pi_\xi(\widehat d)\qquad(d\in\DD_\xi).
+\end{equation}
+Only preservation of finite Boolean operations is asserted.
+\end{lemma}
+
+\begin{proof}
+Proceed recursively. At a new cut $\xi$, force provisionally with $\AAa_\xi$, with generic ultrafilter $L$. In the extension require an ultrafilter on the ground-model algebra $\BB_\xi$ containing
+\[
+ \{b\in\BB_\zeta:\zeta<\xi,\ \pi_\zeta(b)\in L\}
+ \ \cup\ \{\widehat d:d\in\DD_\xi,\ d\in L\},
+\]
+where $\zeta\ge\kappa$ is understood. For a finite test, the earlier requirements reduce to one $b$ at their largest cut $\zeta$ with $\pi_\zeta(b)\in L$. If there are none, take $\zeta=\kappa$ and $b=1$. Choose a common stronger $d\in\DD_\xi\cap L$ for the finitely many conditions. Its restriction $d_0$ to $\zeta$ belongs to $L$. Thus $b\wedge\widehat d_0$ is nonzero by the earlier homomorphism. Since $\widehat d_0$ is the projection of $\widehat d$, also $b\wedge\widehat d$ is nonzero. This proves the finite intersection property, including at limit cuts. Choose a name for such an ultrafilter and take the Boolean values of membership in it. Complements give exact agreement on earlier algebras. The construction takes place in $\mathbf V$.
+\end{proof}
+
+\subsection{An implication for a finite family of cones}
+Here and below the top subscript $\kappa_1$ on $\AAa,\BB,\pi,\DD$ may be omitted. For a finite sorted set $F=\{\gamma_0<\cdots<\gamma_{h-1}\}\subseteq[\kappa,\kappa_1)$ and $s\in P^1$, the restrictions $s[\sigma]$ concern just these tail coordinates. We use the corresponding restrictions in $P^2$ at $j(F)$.
+
+\begin{lemma}[Simultaneous extension]\label{lem:simultaneous}
+Let $(r,s)\in\DD$, $m<\omega$, $W\subseteq\fr Fm$, and $b\in\BB$ a Boolean truth value in the second iteration, computed in $N$. Suppose that for every $\sigma\in W$,
+\begin{equation}\label{eq:assumption}
+            (r,s[\sigma])\le\pi(b).
+\end{equation}
+Then, as calculated in $N$, $r$ forces in $P^1$ that there is an extension of the tail of $j(s)$ in $P^2$ preserving $m$ splitting levels on $j(F)$, whose restriction to each assignment in $W$ forces $b$.
+\end{lemma}
+
+Here an assignment on $j(F)$ uses the same bit strings in the same order. The lemma combines the different assignments before any individual vertex is chosen.
+
+\begin{proof}
+For each full assignment $u$ take
+\[
+ B_u=\widehat{(r,s[u])}\ \wedge\
+       \begin{cases} b & u\in W,\\ 1 & u\notin W .\end{cases}
+\]
+Then $\pi(B_u)\ge (r,s[u])$. For a shorter assignment $u$ on the first $l<h$ coordinates define, working backwards,
+\begin{equation}\label{eq:projection}
+ B_u=\bigwedge_{w\in 2^m}\pr_{\gamma_l}(B_{u\cat w})
+                     \quad\text{in }\BB_{\gamma_l}.
+\end{equation}
+In $u\cat w$ the entire string $w$ is one new entry. Set $\gamma_h=\kappa_1$ and $d_u=(r,(s\res\gamma_l)[u])$ for $u$ of length $l\le h$. By backwards induction,
+\[
+       B_u\le\widehat{d_u},\qquad \pi_{\gamma_l}(B_u)\ge d_u .
+\]
+These inequalities hold at the leaves. Use superscripts to distinguish the projections in the two systems. The first inequality follows from monotonicity and $\pr^{\BB}_{\gamma_l}\widehat{d_{u\cat w}}=\widehat{d_u}$. For the second, coherence and minimality of projection give
+\[
+ \pi_{\gamma_l}(\pr^{\BB}_{\gamma_l} B_{u\cat w})
+ \ \ge\ \pr^{\AAa}_{\gamma_l}(\pi_{\gamma_{l+1}} B_{u\cat w})
+ \ \ge\ \pr^{\AAa}_{\gamma_l}d_{u\cat w}=d_u .
+\]
+Indeed the left-hand side belongs to the earlier algebra and dominates the image of the unprojected term. Take the finite meet over $w$. Project the value for the empty assignment to $\BB_\kappa$. Since $\pi_\kappa$ is the identity, the result is at least $r$. The same reasoning applies with no protected coordinates.
+
+We detail the forcing meaning of \eqref{eq:projection}. For a later value $B'$, its projection forces that the quotient value of $B'$ is nonzero, since every nonzero earlier element below the projection is compatible with $B'$. Thus below the left-hand side, over the \emph{same} earlier generic, every $w$ admits a continuation into $B_{u\cat w}$. The bound $B_{u\cat w}\le\widehat{d_{u\cat w}}$ lets us require that this continuation actually extend the indicated condition. Such extensions are dense below the corresponding Boolean value in the quotient. At the last level this means a strengthening inside the indicated cone satisfying the required truth value. At earlier levels, first strengthen up to the next protected coordinate to enter $B_{u\cat w}$, then use the continuation already constructed for that shorter remaining problem. The continuations for different $w$ start in disjoint cones of the same tree. Unite the finitely many subtrees at that coordinate and use the corresponding names on those cones at subsequent coordinates. All the $m$ splitting levels are retained. This backwards induction uses the forcing maximum principle for the choices of continuations. Projection down to $\BB_\kappa$ gives the asserted existence over the first block.
+
+In concatenating two intervals, the support of the later condition may initially be given only by a name. Between successive protected positions, once the cone $w$ is selected, we can strengthen freely in that cone. Apply Lemma~\ref{lem:fusion}(c) on this interval to cover the later support by a countable list. Translate names along that list and use trivial entries where necessary. The union of finitely many lists over $w$ remains countable. Before the first protected coordinate we can likewise strengthen freely.
+
+The values $B_u$ used in the recursion are internal to $N$ when represented as regular open sets of conditions. Finite meets and projection to an initial segment are absolute here. For example the projection is the regular open hull of the downward closure of the restrictions of the conditions in the given open set. These operations and the comparison with $r$ quantify only over the same posets. Thus the last forcing assertion holds in $N$, even though the witnessing homomorphisms were constructed externally.
+\end{proof}
+
+\section{From the two copies to actual vertices}\label{sec:transfer}
+Fix a $\PP$-name $\dot c$ forced to color $[\kappa]^2$ in a nonempty finite set $d$. Names below a particular condition may first be extended arbitrarily elsewhere. Put $\dot c_1=j(\dot c)$ and $\dot c_2=j(\dot c_1)$. For $e\in d$ take
+\[
+ b_e=\bool{\dot c_2(\kappa,\kappa_1)=e}_{P^2},\qquad a_e=\pi(b_e).
+\]
+The $a_e$ form a finite Boolean partition of $1$.
+
+Let $G$ be $\PP$-generic over $\mathbf V$. Write $\QQ$ for the tail of $P^1$ over $G$, as defined in $M[G]$. In $\mathbf V[G]$ the quotient of $\DD$ by the common root is forcing-equivalent to $\QQ\times\QQ$. Denote the induced Boolean partition there by $\bar a_e$. We use the following details of this identification.
+
+\begin{enumerate}[label=(\roman*)]
+\item $M$ is closed under $\kappa$-sequences from $\mathbf V$ by the normal ultrapower construction. Indeed, after choosing representatives $f_i$ for the entries, one recovers the sequence in $M$ from $j(\langle f_i:i<\kappa\rangle)(i)(\kappa)$ for $i<\kappa$. In particular $\PP$ and its subsets are in $M$. In $\mathbf V[G]$, $M[G]$ is closed under countable sequences of its elements. For example represent each term by a ground $M$-name. Cover the sequence of possible names by picking, in $\mathbf V$, antichains of size at most $\kappa$ deciding their values as ground names, using a rank bound and a condition in $G$ if necessary. The resulting list of antichains and ground names belongs to $M$ by closure. In particular the two universes have the same reals and countable ordinal codes. Fusion sequences built externally out of members of $\QQ$ can be fused internally.
+\item A tail condition in $M[G]$ can be lifted to a ground $s\in P^1$ with $s\res\kappa\in G$. In $M$, use Lemma~\ref{lem:fusion}(c) at the root to bound the support of its name by a countable ground set after strengthening in $G$. Put trivial conditions on unused coordinates and translate the names coordinatewise by the iteration theorem. The same works simultaneously for finitely many lifts with a common strengthened root. Write $s/G$ for the resulting tail. This translation commutes with finite cone restrictions and cuts at initial segments.
+\item In $\mathbf V[G]$ every family of at most $\aleph_1$ members of $\UU$ has an intersection containing a member of $\UU$. The $\kappa$-cc bounds the possible values in a name for its enumeration by $<\kappa$ ground members altogether. Use $\kappa$-completeness in $\mathbf V$. No ultrafilter on all new subsets is asserted.
+\end{enumerate}
+
+\paragraph{Comparison in the quotient.}
+In $\mathbf V[G]$ the map
+\[
+        \DD/G\longrightarrow\QQ\times\QQ,\quad
+                 (r,s)\longmapsto (r/G,s/G)
+\]
+is order preserving and has dense image by (ii). If two images are compatible, choose common extensions in each factor in $M[G]$. Lift both and strengthen the common root in $G$ to force the required comparisons. This gives a common extension in $\DD/G$. The comparisons use factorization in $M$ and are comparisons between the same ground conditions in $\mathbf V$. Thus we have the claimed identification of completions. If $\bar a$ is the quotient image of $a\in\AAa$ and $d=(r,s)$ has common root $g$, then
+\begin{equation}\label{eq:quotient}
+  g\forces_{\PP}(r/\dot G,s/\dot G)\le\bar a
+        \quad\Longrightarrow\quad d\le a .
+\end{equation}
+Otherwise choose an extension of $d$ below $\neg a$. Its root forces its image in the quotient to be nonzero, a contradiction. Quotient images preserve finite Boolean operations.
+
+A vertex label will be an element of a countable product $Z=(2^\omega)^\theta$, or a separate symbol $\bot$. We use basic cylinders, specified by finitely many coordinates and finite binary strings, so their codes are fixed under the embeddings. A name for a point is interpreted by its bits in the relevant extension.
+
+\begin{lemma}[Transfer of finite constraints]\label{lem:transfer}
+Let $\dot X$ be a ground $\PP$-name for a labeling of $\kappa$ in $Z\cup\{\bot\}$, and put
+\[
+ X_i=\dot X^G(i), \qquad
+ \dot x=j(\dot X)(\kappa)/G
+\]
+with $\dot x$ a tail name. In $\mathbf V[G]$ fix a cylinder $C\subseteq Z$, a condition $q\in\QQ$, a finite set $F$ of its tail Sacks coordinates, $m<\omega$, $W\subseteq\fr Fm$ and $D\subseteq d$. Suppose for $\sigma\in W$ one has in the product
+\begin{equation}\label{eq:trans}
+  \big(\bool{\dot x\in C},q[\sigma]\big)
+               \ \le\ \bigvee_{e\in D}\bar a_e .
+\end{equation}
+The first entry denotes the Boolean condition in the first factor. Then there is $L\in\UU$ such that for each $i\in L$ with $X_i\in C$, there exists $q'\le_{F,m}q$ with
+\[
+ q'[\sigma]\forces_{\QQ} \dot c_1(i,\kappa)\in D
+                         \qquad(\sigma\in W).
+\]
+Tail names here and below have the root $G$ evaluated. The forcing assertion about the colors is computed in $M[G]$.
+\end{lemma}
+
+\begin{proof}
+Lift $q$ to $s\in P^1$. Strengthen its root to $g\in G$ so that \eqref{eq:trans} holds as a root forcing assertion with this lift. All finite sets, assignments and cylinder codes in the assertion are ground objects. Write $b=\bigvee_{e\in D}b_e$ in the second iteration.
+
+Let $\Psi(i)$ denote the following assertion about the tail, with parameters $s,\dot c_1,\kappa,F,m,W,D$.
+\[
+ \exists t\le_{F,m}s/\dot G\quad
+       \forall\sigma\in W\quad t[\sigma]\forces_{\QQ}\dot c_1(i,\kappa)\in D .
+\]
+Back in $\mathbf V$ let $\bad$ consist of all $i<\kappa$ for which some $t_i\le g$ in $\PP$ satisfies both
+\begin{equation*}\tag{$*$}\label{eq:bad}
+ \mathbf V\models t_i\forces_{\PP}\dot X(i)\in C,\qquad
+ M\models t_i\forces_{\PP}\neg\Psi(i).
+\end{equation*}
+The second test is a fixed formula relativized to $M$. Root Boolean values for internal assertions are available in $\mathbf V$, with the same evaluation by $G$.
+
+If this set is in $\UU$, choose $t_i$ on it and complete the sequence arbitrarily. Then
+\[
+       r=[\,i\mapsto t_i\,]_{\UU}\in P^1
+\]
+is below $g$ and forces $j(\dot X)(\kappa)\in C$ in $M$. Replace the root of $s$ by $r\res\kappa$ to get $s'$. Its common root extends $g$. By the choice of $g$ and \eqref{eq:quotient},
+\[
+               (r,s'[\sigma])\le\pi(b)\qquad(\sigma\in W).
+\]
+Indeed over any root generic containing $r\res\kappa$, the interpreted first component forces the cylinder test by factorization in $M$. This is a test on finitely many bits, with the same regular open value externally. The second component is the specified restriction of the lifted tail. Now use $\pi(b)=\bigvee_{e\in D}a_e$ and \eqref{eq:trans}. Lemma~\ref{lem:simultaneous} now gives the simultaneous extension over $r$ in $N$.
+
+On the other hand, apply $j$ to the second assertion of \eqref{eq:bad} for all the chosen $t_i$, and evaluate at the index $\kappa\in j(\bad)$, where $\bad$ is the assumed measure-one set of failures. This is legitimate because the inner class $M$ and its forcing test are defined from $\UU$. The transformed inner class is $N$. The transformed root is $P^1$, the condition is $r=j(\langle t_i\rangle)(\kappa)$, the later lift is $j(s)$, and the color test is on $\dot c_2(\kappa,\kappa_1)$ with the protected coordinates $j(F)$. Thus $r$ forces failure of exactly the extension just obtained. Strengthening the root of $j(s)$ to that of $j(s')$ does not change its tail over $r$. This is a contradiction.
+
+Take for $L$ the complement of the bad set. If $i\in L$, $X_i\in C$ and the conclusion failed in $M[G]$, the root truth lemma and a common strengthening in $G$ would supply a forbidden $t_i$.
+\end{proof}
+
+\begin{remark}
+The event on the right of \eqref{eq:trans} can involve coordinates between those of $j(s)$ that are absent from either individual copy. Lemma~\ref{lem:simultaneous} handles them by projections. Individual possibilities on the different cones would give no justification for a common refinement.
+\end{remark}
+
+\paragraph{Checking the indices with representatives.}
+Write $s=[j_0\mapsto s_{j_0}]_{\UU}$ and $F=[j_0\mapsto F_{j_0}]_{\UU}$. In the double ultrapower use the measure quantifiers in this order,
+\[
+ (\UU i)(\UU j_0)\;\varphi(i,j_0)
+ \quad\Longleftrightarrow\quad
+ \{i:\{j_0:\varphi(i,j_0)\}\in\UU\}\in\UU .
+\]
+By two applications of \L o\'s's theorem, the ordinals $\kappa,\kappa_1$ are represented by $i,j_0$, respectively. The condition $k(r)=r$ is represented by $t_i$, while $j(s),j(F)$ are represented by $s_{j_0},F_{j_0}$. For fixed $i$, one has $t_i\in\PP_{j_0}$ for measure-one many $j_0$ by boundedness of support. Thus the second assertion of \eqref{eq:bad} translates to $t_i$ forcing that the tail from $j_0$ cannot meet the specified simultaneous requirements on $\dot c(i,j_0)$. Lemma~\ref{lem:simultaneous} gives the opposite assertion under these same measure quantifiers. No interchange of the quantifiers is involved.
+
+\section{Continuous reading of the product partition}\label{sec:reading}
+
+An \emph{iterated perfect embedding} of $(2^\omega)^\theta$ into itself is a continuous injection $J$ such that for each $\zeta\le\theta$,
+\[
+ x\res\zeta=y\res\zeta\quad\Longleftrightarrow\quad
+ J(x)\res\zeta=J(y)\res\zeta .
+\]
+Its image is an iterated perfect set. All ordinals used as lengths of these products will be countable.
+
+\begin{lemma}[Product reading]\label{lem:read}
+In $\mathbf V[G]$, there are a condition $p\in\QQ$, a countable nonzero ordinal $\theta$, a tail name $\dot x$ for its address in $Z=(2^\omega)^\theta$ (equal to $\bot$ outside $p$), and a continuous function
+\[
+ f:\{(x,y)\in Z^2:x(0)\ne y(0)\}\longrightarrow d
+\]
+such that the following hold.
+\begin{enumerate}[label=(\alph*)]
+\item Every pair in the displayed domain has a basic rectangular neighborhood $C\times E$ on which $f$ is constant of value $e$ and
+\[
+       (\bool{\dot x\in C},\bool{\dot x\in E})\le\bar a_e .
+\]
+\item Every iterated perfect subset of $Z$ can be forced to contain $\dot x$ by strengthening $p$.
+\item The name $\dot x$ can be written $j(\dot X)(\kappa)/G$ for a ground labeling name as in Lemma~\ref{lem:transfer}.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Fuse in $\QQ$. Include its first Sacks coordinate $\kappa$ in every protected finite set. Arrange that the sets increase to cover all Sacks coordinates used, and the protected lengths tend to infinity. At each step consider all ordered pairs of assignments with different strings at $\kappa$. For one such pair strengthen the product of the two restrictions to decide the finite partition $(\bar a_e)_{e\in d}$. By Lemma~\ref{lem:fusion}(a) the two resulting conditions can be inserted simultaneously into a single stronger condition preserving the protected levels. Continue through the finite list, retaining previous decisions.
+
+Let $p$ be the fusion, and take the used Sacks coordinates including $\kappa$ in their ordinal order, of type $\theta$. The address under $p$ is the sequence of canonical splitting addresses in its trees, as evaluated by the earlier generics. A finite rectangle of addresses is represented exactly by restricting those trees. For a pair with different first addresses a decision was made at a finite step. Retention of splitting levels ensures coherence and gives (a). In detail, two intersecting decision rectangles admit a common finite refinement in address space. Restricting the trees of $p$ to that refinement gives a nonzero product condition, so their colors must agree. No assertion of continuity on the diagonal is used.
+
+For (b), for a given iterated perfect embedding restrict the tree at each coordinate to the addresses permitted by its image over the earlier addresses. Over an allowed prefix these form a perfect set, since the earlier input prefix is determined, and the next input ranges over Cantor space by an injective continuous map. Use the canonical homeomorphism from addresses to branches of the current tree to obtain the required perfect subtree. The earlier generic determines this tree as a name, and entries at other coordinates can be retained. At limits compatibility follows from compactness. This argument also applies to codes evaluated in further extensions. The countable construction, its conditions and its real codes belong to $M[G]$ by closure.
+
+For (c), translate the tail name with the specified value off $p$ to a $P^1$-name in $M$, using a root condition of $G$ and a default value elsewhere if needed. Every such name is $j(F)(\kappa)$ for a ground function $F$ by normality. By \L o\'s's theorem it can be represented by a sequence of $\PP$-names for labels, replacing exceptional entries by $\bot$. Take $\dot X$ to be the corresponding labeling name. Each entry can be made an equivalent nice name of hereditary size $<\kappa$. This retains the interpretation in the ultrapower.
+\end{proof}
+
+\section{A family of closed graphs indexed by one real}\label{sec:graphs}
+Write $\theta=1+\alpha$ by taking the order type $\alpha$ of the remaining coordinates, and write $Z=X\times Y$, $X=2^\omega$, $Y=X^\alpha$. The next purely topological argument will be used with the function from Lemma~\ref{lem:read}.
+
+\begin{lemma}[Finite configurations]\label{lem:prune}
+If $Y$ is covered by countably many arbitrary sets, one of the sets has a nonempty subset $H$ with the following property. Suppose a finite nonempty list of members of $H$ agrees on its coordinates through $\xi<\alpha$, inclusive. A second list in $H$ can be found in arbitrarily prescribed basic neighborhoods of the respective members, agreeing with the first list below $\xi$, having a different common value at $\xi$, and retaining within the new list all specified equalities of initial segments between its members.
+\end{lemma}
+
+\begin{proof}
+Prune each set separately. At a prefix $t\in X^\xi$ fix a specification consisting of a finite list of basic neighborhoods and a finite list of requirements of equality between restrictions of two entries to particular initial segments. For each pair of entries it suffices to specify their longest common initial segment length. There are only countably many specifications at any fixed $t$. Form the set of $v\in X$ for which the current set admits a realizing list with common prefix $t\cat\langle v\rangle$. If that set of $v$'s is countable, delete all points with any of these extended prefixes. Apply the operation at all prefixes and specifications simultaneously, iterating to stabilization and intersecting at limits.
+
+For fixed $t$ each specification accounts for deletions at most once. Its set of possible values only decreases and becomes empty after the deletion. Thus only countably many next-coordinate values at $t$ are directly excluded by all these rules, including all cells of the cover. If all cells vanished, one could construct an element of $Y$ by choosing its successive coordinates outside these countable lists at the prefix already built. It could never have been deleted from any cell containing it. At a nonempty fixed point every realized specification admits uncountably many common next values, as desired.
+\end{proof}
+
+\begin{lemma}[A family of graphs]\label{lem:graphs}
+Let $f$ be as in Lemma~\ref{lem:read}. There exist a set $D\subseteq d$ with $|D|\le2$, an iterated perfect embedding $J$ with image $K\subseteq Z$, and a closed relation $R\subseteq X\times K$. They satisfy:
+\begin{enumerate}[label=(\alph*)]
+\item Every section $R_z=\{x:(z,x)\in R\}$ is a graph over first coordinates. For distinct points of a section both directed colors belong to $D$.
+\item For every sequence $V=(V_k)_{k<\omega}$ of clopen tests there is a specified iterated perfect subset $K_V\subseteq K$. If $V$ has the conclusion of Lemma~\ref{lem:tests} on $T$, then for every $x\in K_V$ the set of $z\in[T]$ with $x\in R_z$ contains a perfect subset.
+\item Two points of $K$ with distinct first coordinates either have a finite witness that they cannot belong to one section, or they have both colors in $D$. More precisely, the latter holds whenever their finite histories described below agree up to the first split. These tests on $K$ are relatively open away from equality of first coordinates.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We first select two colors uniformly. For each $x\in X$ choose an ultrafilter $D_x$ on pairs $s<_{\rm lex}t$ containing the pairs in every neighborhood of $(x,x)$. Let
+\[
+ h(x,y)=\lim_{D_x}\big(f((s,y),(t,y)),f((t,y),(s,y))\big).
+\]
+This is a finite-valued limit, with no measurability requirement. There is a Boolean homomorphism $\tau:\mathcal P(X)\to\RO(X)$ fixing the clopens. For instance in the forcing by nonempty open sets extend the filter of ground clopen neighborhoods of the generic point to an ultrafilter on the ground power-set algebra and take Boolean values of membership.
+
+For every $y$ there are a pair of colors $d^*$ and a nonempty basic clopen $U$ with
+\[
+        U\le \tau(\{x:h(x,y)=d^*\}).
+\]
+The countably many choices of $(d^*,U)$ give a cover to which we apply Lemma~\ref{lem:prune}. Take the resulting $H$ and let $D$ be the set of entries of $d^*$. For any finite list $y_w\in H$ and any basic subcone of $U$, the finite meet property of $\tau$ gives an $x$ in that subcone with $h(x,y_w)=d^*$ for every $w$. Using $D_x$, choose $s<t$ in the same subcone realizing all these color pairs at once. By continuity we obtain two separated smaller cones and neighborhoods of the individual $y_w$ so that the same color pair holds across the split for matching $w$'s. Both tail arguments may vary within the respective neighborhood of $y_w$.
+
+Assume first $\alpha>0$. Fix a schedule $\xi_n<\alpha$ in which every coordinate occurs infinitely often. A tail input $w\in Y$ is read one bit at a time, using the next unread bit of $w(\xi_n)$ at stage $n$. Denote these bits by $w[n]$. We build an embedding
+\[
+             J(u,w)=(s_u,y_{u,w}),\qquad u\in X,\quad w\in Y.
+\]
+At a node of depth $n$ in the first-coordinate binary tree keep a first-coordinate cone inside $U$ and a list of representatives in $H$, one for each of the $2^n$ possible tail histories. Keep nested basic neighborhoods of the representatives. Initially there is one representative. Maintain that histories agreeing on the bits allocated to coordinates $<\zeta$ have representatives agreeing below $\zeta$, for every $\zeta\le\alpha$.
+
+First split the cone by the preceding paragraph for this entire finite list. On each side add the tail bit at $\xi_n$. Group the old histories by all bits already assigned to coordinates $\le\xi_n$. In each group the representatives agree through $\xi_n$. Use Lemma~\ref{lem:prune} to duplicate the list of this group inside the required neighborhoods. Use the old representatives for bit zero, the duplicates for bit one. In the new list retain all required initial-segment equalities within the group. Across distinct groups any equality still required concerns coordinates below $\xi_n$, which are unchanged. Separate the two values at $\xi_n$ by disjoint clopens within each group. Shrink all neighborhoods, respecting earlier separations, with diameters tending uniformly to zero in compatible product metrics.
+
+The limits define $J$. The maintained equalities give dependence only on earlier and current inputs at each coordinate. Conversely, for equal first input and a first differing tail coordinate, the first differing bit allocated there gave disjoint clopens at that coordinate. First inputs are separated by the cone tree. Hence $J$ is an iterated perfect embedding. For $u\ne u'$ and $l=\min\{n:u(n)\ne u'(n)\}$, we have
+\begin{equation}\label{eq:matching}
+ \big(\forall n<l\quad w[n]=w'[n]\big)\quad\Longrightarrow\quad
+ f(J(u,w),J(u',w'))\in D
+\end{equation}
+in either order. We have used only finite comparisons at a split. The limiting tail points need not belong to $H$.
+
+Enumerate the clopens of $X$ as $(B_j)_{j<\omega}$ with $B_0=B_1=\varnothing$. At step $n$, if $u(n)=0$ test the empty set. If $u(n)=1$, test $B_j$ where $j$ is the number of consecutive zeros immediately preceding this $1$. Write $B(u,n)$ for the resulting clopen. Define
+\[
+       (z,J(u,w))\in R
+       \quad\Longleftrightarrow\quad
+       w[n]=1_{B(u,n)}(z)\quad(n<\omega).
+\]
+This is closed. For fixed $u,z$ all bits of $w$ are determined. Two addresses sharing their first $l$ bits conduct the same first $l$ tests. Thus a mismatch in \eqref{eq:matching} precludes membership in one section, and agreement suffices for the desired color bound.
+
+Here is the construction of $K_V$. Take the least $j_k$ with $B_{j_k}=V_k$ and let $\zeta_k=\xi_k$, so that the targets visit every coordinate infinitely often. Build the allowed addresses $u$ by concatenation. In block $k$, pad with $1$'s and then write $0^{j_k}1$ so that the final $1$ is at a step assigned to $\zeta_k$. Follow this by either $11$ or $01$, a free choice of the same length. Use the least such padding length, which exists by the schedule. Both alternatives give only empty tests and end in a $1$. The positions $n_k$ of the designated tests are therefore fixed, independent of the free choices. Allow the bits $w[n_k]$ to vary freely and set every other bit of $w$ to zero. These inputs are a product of perfect subsets, one in each coordinate including the first. Their image under $J$ is $K_V$. For any such point the required parameter $z$ has just the restrictions $1_{V_k}(z)=w[n_k]$, proving (b).
+
+If $\alpha=0$, the cone tree alone gives the coloring conclusion and we may take $R_z=K_V=K$ for all $z,V$. The construction is expressed by countable codes for closed sets and continuous maps. In particular the closed relation and the specified sets $K_V$ can be evaluated by the same codes in later extensions.
+\end{proof}
+
+\section{Choosing the vertices in the extension}\label{sec:build}
+
+Continue in $\mathbf V[G]$ with $p,\dot x,\dot X$ from Lemma~\ref{lem:read} and $D,K,J,R$ from Lemma~\ref{lem:graphs}. For $x,y\in K$ and $e\in d$, write $\Phi(x,y,e)$ if their first coordinates are distinct and, whenever the histories match as in \eqref{eq:matching}, $e\in D$. If the tail is empty, take the histories to match. This predicate is open relative to $K^2\times d$. It is given by finite tests on the addresses under $J^{-1}$. In particular,
+\begin{equation}\label{eq:compat}
+             x,y\in R_z\text{ and }\Phi(x,y,e)
+                           \quad\Longrightarrow\quad e\in D .
+\end{equation}
+
+\begin{lemma}[One additional vertex constraint]\label{lem:one}
+Suppose $q\le p$ in $\QQ$ forces $\dot x\in K$. Given a finite protection $(F,m)$, there is $L(q,F,m)\in\UU$ such that for every $i$ in this set with $X_i\in K$ there is $q_i\le_{F,m}q$ forcing
+\[
+                 \Phi(X_i,\dot x,\dot c_1(i,\kappa)).
+\]
+\end{lemma}
+
+\begin{proof}
+Fix temporarily any $x\in K$. Thin the first tree of $q$ so that its first addresses relative to $p$ avoid a basic neighborhood of $x(0)$, respecting the finitely many protected splitting levels. This is possible even inside the single protected cone containing that address. For $y\in K$ with first coordinate different from $x(0)$ there are basic neighborhoods of $x,y$ such that on their product, relative to $K$, either the histories fail to match, or they match and the rectangle can be chosen as in Lemma~\ref{lem:read}(a) with its color in $D$. In both cases require the first coordinates to be separated. The part of $K$ outside that basic first-coordinate neighborhood is compact. Hence finitely many of the second neighborhoods cover all the possible second addresses. This finite inclusion of coded sets persists for new addresses in further extensions.
+
+Use finite amalgamation to obtain $t\le_{F,m}q$ such that each $t[\sigma]$ forces the second address into the second member of one of the rectangles. This uses just the dense decision of a member of an open cover. Intersect the finitely many corresponding first neighborhoods and choose a cylinder $C_x$ about $x$ inside the intersection. For the assignments $W$ where the matching alternative was used, we have
+\[
+             \big(\bool{\dot x\in C_x},t[\sigma]\big)
+                       \le\bigvee_{e\in D}\bar a_e .
+\]
+Use Lemma~\ref{lem:transfer} for this entire finite family. For $i$ in its resulting measure-one set with $X_i\in C_x\cap K$ the simultaneous extension does the job on all assignments in $W$. The other assignments already force mismatch. Choose a finite subcover of $K$ by the $C_x$ and intersect the corresponding measure-one sets. Thus the set is available \emph{before} $i$ is selected.
+\end{proof}
+
+For use at the last step write $\base=(\Clop(2^\omega)^\omega)^{\mathbf V}$ for the ground sequences of tests, given by codes. Their number was less than $\kappa$ in $\mathbf V$, so is at most $\aleph_1$ in $\mathbf V[G]$. Enumerate them with unbounded repetition as $\langle V_\eta:\eta<\omega_1\rangle$.
+
+\begin{lemma}[Reflection]\label{lem:reflect}
+Let $B$ be a countable set of previously chosen indices in $\kappa$, let $L\in\UU$, and let $V_*\in\base$. Suppose that a $q\in\QQ$ forces
+\[
+ \dot x\in K_{V_*}
+ \quad\text{and}\quad
+ \Phi(X_i,\dot x,\dot c_1(i,\kappa))\quad(i\in B).
+\]
+Then some $j_*\in L$ above $\sup B$ satisfies
+\[
+ X_{j_*}\in K_{V_*}
+ \quad\text{and}\quad
+ \Phi(X_i,X_{j_*},c(i,j_*))\quad(i\in B),
+\]
+where $c=\dot c^G$.
+\end{lemma}
+
+\begin{proof}
+All codes for the closed sets and the finite tests, and the countable sequence of parameters, have $\PP$-names of hereditary size $<\kappa$, by the chain condition and the bounds on $\PP$. Use names for codes throughout. Codes of closed sets are interpreted afresh, so new addresses can satisfy them. Individual names for the earlier labels are also small. If the conclusion failed, some $g\in G$ would force its failure. In $M$ the condition $j(g)=g$ would force the corresponding failure for $j(L),j(\dot X),j(\dot c)$, with the small parameter names fixed. Over $G$ this is contradicted by $q$ with index $\kappa\in j(L)$, above all of $B$. The assumptions on $q$ are statements in the internal tail. Equivalently they can be checked as countably many forcing assertions about the indicated codes. This proves the reflection.
+\end{proof}
+
+\begin{proposition}\label{prop:seq}
+There is a strictly increasing sequence $\langle i_\eta:\eta<\omega_1\rangle$ in $\kappa$ satisfying
+\begin{align}
+ X_{i_\eta}&\in K_{V_\eta},\label{eq:meet}\\
+ \Phi(X_{i_\nu},X_{i_\eta},c(i_\nu,i_\eta))&
+               \quad\text{whenever }\nu<\eta<\omega_1. \label{eq:pair}
+\end{align}
+\end{proposition}
+
+\begin{proof}
+For each target $\lambda<\omega_1$ run its own fusion of length $\lambda$, denoted $(q^\lambda_\eta)_{\eta\le\lambda}$. It starts below $p$ forcing $\dot x\in K_{V_\lambda}$ by Lemma~\ref{lem:read}(b). Plan the protected sets and levels by the injection for length $\lambda$ following Lemma~\ref{lem:fusion}. The invariant at $\eta\le\lambda$ is that $q^\lambda_\eta$ forces the preceding membership and all
+\[
+        \Phi(X_{i_\nu},\dot x,\dot c_1(i_\nu,\kappa))
+                                                \quad(\nu<\eta).
+\]
+
+At stage $\eta$ form the limit conditions for all outstanding constructions when $\eta$ is a limit. For each $\lambda>\eta$, apply Lemma~\ref{lem:one} to $q^\lambda_\eta$ and its current protection. By Section~\ref{sec:transfer}(iii) choose $L\in\UU$ contained in all the resulting sets. Use Lemma~\ref{lem:reflect} with the finished condition $q^\eta_\eta$, the preceding indices, $V_\eta$, and $L$ to select $i_\eta$. This gives \eqref{eq:meet} and \eqref{eq:pair}. The choice in $L$ now permits every outstanding construction to take its protected successor step using Lemma~\ref{lem:one}. At a countable limit each individual construction has a fusion lower bound by the bookkeeping. There is no fusion of length $\omega_1$. This completes the recursion.
+\end{proof}
+
+\section{A Sacks coordinate in the original iteration}\label{sec:last}
+Put $x_\eta=X_{i_\eta}$. Choose $\delta<\kappa$ such that $\mathbf V[G\res\delta]$ contains the sequence of indices, the sequence of addresses, the list of tests used in \eqref{eq:meet}, the codes of $J,K,R$, the coordinate schedule and clopen enumeration when used, and the restriction of $c$ to the selected pairs. Indeed these data can be encoded by $\aleph_1$ ordinals below $\kappa$ with ground codes for countable ordinals as necessary. The $\kappa$-cc and regularity of $\kappa$ bound the supports of the deciding antichains below $\kappa$. In this intermediate model the occurrences of each ground test sequence are still unbounded in $\omega_1$, and the coded assertions \eqref{eq:meet} and \eqref{eq:pair} still hold.
+
+Let $z$ be the Sacks real at stage $\delta$. We claim that
+\[
+                  I_z=\{\eta<\omega_1:x_\eta\in R_z\}
+\]
+is unbounded. Given $\nu<\omega_1$ and any perfect condition $T$ in the intermediate model, apply Lemma~\ref{lem:tests} there to obtain a ground sequence $V_*$. Choose $\eta>\nu$ with $V_\eta=V_*$. By \eqref{eq:meet} and Lemma~\ref{lem:graphs}(b) a perfect subtree of $T$ forces $x_\eta\in R_z$. The proof of that lemma here uses just the prescribed clopen tests and the closed relation. In particular the subtree exists in the intermediate model. This establishes density for every $\nu$. Each dense set in question is defined using data in the intermediate model, so a single $z$ meets all these requirements.
+
+The rest of the iteration preserves $\omega_1$. By \eqref{eq:pair} and \eqref{eq:compat} the set $\{i_\eta:\eta\in I_z\}$ has size $\aleph_1$ and uses only colors in $D$. The name $\dot c$ was arbitrary. If a condition forced a counterexample, we could choose its name below the condition, complete it arbitrarily elsewhere and take $G$ containing the condition. The construction would still yield $A=\{i_\eta:\eta\in I_z\}$, a contradiction. This proves Theorem~\ref{thm:main}. \hfill$\square$
+
+\section{A strong coloring at the same continuum size}\label{sec:positive}
+
+For completeness we include the standard finite-condition construction for the other side of the independence assertion. It starts from $\CH$.
+
+\begin{proposition}\label{prop:cohen}
+Assume $\CH$. Forcing with finite partial functions from $[\omega_2]^2$ to $\omega$, ordered by extension, gives
+\[
+     2^{\aleph_0}=\aleph_2,\qquad \omega_2\nrightarrow[\omega_1]^2_\omega .
+\]
+\end{proposition}
+
+\begin{proof}
+Call this forcing $\mathbb C$. Each condition mentions a finite set of vertices. From any uncountable family thin these sets to a $\Delta$-system and then make the partial functions agree on the edges within the root. This gives an uncountable pairwise compatible family. Thus $\mathbb C$ is ccc and preserves cardinals. Its generic union is a total map $C:[\omega_2]^2\to\omega$. The reals $\langle C(\{n,i\}):n<\omega\rangle$ for $\omega\le i<\omega_2$ are pairwise different, since we can prescribe different values at a fresh position in any two rows. Conversely $\CH$ gives $(\aleph_2)^{\aleph_0}=\aleph_2$ by boundedness of countable sequences in $\omega_2$ and $(\aleph_1)^{\aleph_0}=\aleph_1$. Counting nice names gives the upper bound.
+
+Let $p$ force that $\dot A\subseteq\omega_2$ is uncountable, and fix $n<\omega$. Choose distinct $i_\xi$ and $p_\xi\le p$ forcing $i_\xi\in\dot A$, for $\xi<\omega_1$. Only countably many indices have to be avoided at each step. Add $i_\xi$ to the vertex set of $p_\xi$, then thin as above and discard the finitely many indices in the root. For two distinct remaining indices $\xi,\eta$ we have
+\[
+     p_\xi\cup p_\eta\cup
+             \{(\{i_\xi,i_\eta\},n)\}\in\mathbb C
+\]
+since the edge between the two petals was uncolored. This forces an edge of color $n$ on $\dot A$. The argument works below every strengthening of $p$, proving the assertion by density.
+\end{proof}
+
+\paragraph{Independence.}
+Let $S$ denote the existence of the strong coloring in Question 10.1 and let $T=\ZFC+(2^{\aleph_0}=\aleph_2)$. By Theorem~\ref{thm:main}, Proposition~\ref{prop:cohen} and G\"odel's constructible universe theorem,
+\[
+ \begin{aligned}
+  &\Con(\ZFC+\text{there is a measurable cardinal})\\
+  &\qquad\Longrightarrow\quad\Con(T+S)\ \land\ \Con(T+\neg S).
+ \end{aligned}
+\]
+Both models have the same size of the continuum and satisfy $\neg\CH$. Under the same consistency hypothesis, $S$ is also independent of $\ZFC+\neg\CH$. Since both models satisfy $\neg\CH$, they disagree on the implication $\neg\CH\Rightarrow S$ itself. Thus $\ZFC$ proves neither the implication nor its negation.
+
+\clearpage
+\section*{Guide to checking the argument}
+The proof of Theorem~\ref{thm:main} ends in Section~\ref{sec:last}. Here are the main dependencies.
+\begin{itemize}
+\item \textbf{Common initial conditions.} In Lemma~\ref{lem:simultaneous} the projected meet in \eqref{eq:projection} synchronizes all extensions before the next protected split. Only finite meets are needed. The homomorphisms need not preserve infinite joins.
+\item \textbf{Actual edge colors.} In Lemma~\ref{lem:transfer} one set $L$ works for all the indicated vertices. The extension may depend on the vertex, and for that vertex one extension works for all the assignments in $W$. The representatives after the proof give a second way to check the order of the measure quantifiers.
+\item \textbf{Which pairs use the two colors.} Lemma~\ref{lem:graphs} controls matching histories in \eqref{eq:matching}. In Lemma~\ref{lem:one}, a mismatched history rules out membership in one section. A match invokes the transfer lemma to control the actual color.
+\item \textbf{Selecting the set.} In Proposition~\ref{prop:seq}, each target has its own countable fusion. Only the data of \eqref{eq:meet} and \eqref{eq:pair} and the associated codes need bounded support. Lemma~\ref{lem:tests} then supplies a suitable ground test list for every perfect tree at the next stage.
+\end{itemize}
+
+\paragraph{Scope of the formalization.}
+The companion module \texttt{Formalizations.CHBracket} uses Lean 4.
+Its hypothesis supplies an actual nonprincipal $\kappa$-complete ultrafilter on an uncountable $\kappa$ in the ambient universe. The proof constructs a forcing from continuous addresses and countable partial collapse maps. The theorem \texttt{MeasureAt.two} handles arbitrary names for colorings with a fixed nonempty finite palette. Reduction modulo three omits a whole residue class. On the other side we take the product of a countably closed collapse and a finite-condition coloring forcing, so the Lean proof needs no ambient $\CH$.
+
+The theorem \texttt{Object.independence} constructs consistency proofs for both signs and proves both nonderivability statements using the YesMetaZFC calculus. It does this for $S$ over each of $T$ and $\ZFC+\neg\CH$, and for $\neg\CH\Rightarrow S$ over $\ZFC$. The equivalence of the concrete forcing with the named iteration above and the syntactic reduction of consistency in \eqref{eq:con} are outside this formalization.
+
+\begin{thebibliography}{9}\small
+\bibitem{TZ} S. Todor\v cevi\'c and J. Zhang, \emph{Stepping up to higher dimensions}, 2026, \href{https://arxiv.org/abs/2611.35292}{arXiv:2611.35292v1}, Sections 8 and 10.
+\bibitem{Tod} S. Todor\v cevi\'c, \emph{Walks on Ordinals and Their Characteristics}, Progress in Mathematics 263, Birkh\"auser, 2007.
+\bibitem{Jech} T. Jech, \emph{Set Theory}, third millennium edition, Springer, 2003.
+\bibitem{Sacks} G. E. Sacks, Forcing with perfect closed sets, in \emph{Axiomatic Set Theory}, Proceedings of Symposia in Pure Mathematics 13, Part I, 1971, \href{https://doi.org/10.1090/pspum/013.1/0276079}{331--355}.
+\end{thebibliography}
+\end{document}

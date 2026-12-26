@@ -4464,3 +4464,58 @@ end
 #print axioms RandomInput.derives_namedPoint
 #print axioms Forest.branch_generic
 end InfinitaryCombinatorics.Formalizations.UniversalNull
+
+namespace InfinitaryCombinatorics.Formalizations.CHBracket
+open scoped InfinitaryCombinatorics.Forcing
+open YesMetaZFC YesMetaZFC.SetTheory Definitional.Project Cubical
+
+-- Every subset of the indicated cardinality and every natural colour.
+example : Question ↔ (𝔠 ≠ (ℵ₁ : Cardinal.{0}) → ∃ c : PairColoring OmegaTwo ℕ,
+    ∀ s : Set OmegaTwo, #s = ℵ₁ → ∀ k, ∃ x ∈ s, ∃ y ∈ s, x < y ∧ c.color x y = k) :=
+  question_iff
+
+-- The large cardinal, the actual completion, and the quantifiers over names.
+example {κ : Cardinal.{0}} [OrderBot (Stage κ)] (m : MeasureAt κ)
+    {Y : Type} [Nonempty Y] [Finite Y] (v : ColorName (Stage κ) (B κ) Y)
+    (b : B κ) (hb : b ≠ ⊥) :
+    ∃ d ≤ b, d ≠ ⊥ ∧ ∃ u : SelectionName (Stage κ) (B κ), ∃ a c : Y,
+      ∀ α β, α ≠ β → ∀ i j,
+        d ⊓ u.cell α i ⊓ u.cell β j ≤ v.cell i j a ⊔ v.cell i j c :=
+  m.two v b hb
+
+example {κ : Cardinal.{0}} [OrderBot (Stage κ)] (m : MeasureAt κ)
+    (v : ColorName (Stage κ) (B κ) ℕ) (b : B κ) (hb : b ≠ ⊥) :
+    ∃ d ≤ b, d ≠ ⊥ ∧ ∃ u : SelectionName (Stage κ) (B κ), ∃ r : Fin 3, ∀ n : ℕ,
+      ∀ α β, α ≠ β → ∀ i j,
+        d ⊓ u.cell α i ⊓ u.cell β j ⊓ v.cell i j (3 * n + r.val) = ⊥ :=
+  residue_avoided m.two v b hb
+
+-- One and the same pure membership sentence and its literal negation.
+example {κ : Cardinal.{0}} (h : Nonempty (MeasureAt κ)) :
+    ¬ Derives ZFC Object.question ∧
+    ¬ Derives ZFC ⟨.neg Object.question.formula,Object.question.freeClosed⟩ :=
+  Object.question_undecided h
+
+example {κ : Cardinal.{0}} (h : Nonempty (MeasureAt κ)) :
+    Consistent (YesMetaZFC.SetTheory.Theory.insert Object.strong
+      (YesMetaZFC.SetTheory.Theory.insert Object.continuumTwo ZFC)) ∧
+    Consistent (YesMetaZFC.SetTheory.Theory.insert (Object.negate Object.strong)
+      (YesMetaZFC.SetTheory.Theory.insert Object.continuumTwo ZFC)) ∧
+    (¬ Derives (Object.add Object.continuumTwo ZFC) Object.strong ∧
+      ¬ Derives (Object.add Object.continuumTwo ZFC) (Object.negate Object.strong)) :=
+  (Object.independence h).1
+
+example {κ : Cardinal.{0}} (h : Nonempty (MeasureAt κ)) :
+    ¬ Derives (Object.add Object.notCH ZFC) Object.strong ∧
+    ¬ Derives (Object.add Object.notCH ZFC) (Object.negate Object.strong) :=
+  (Object.independence h).2.1.2.2
+
+example : Consistent (YesMetaZFC.SetTheory.Theory.insert Object.allColors ZFC) :=
+  Object.ProductModel.consistent
+
+#print axioms Cubical.MeasureAt.two
+#print axioms Object.measurable_consistent
+#print axioms Object.ProductModel.consistent
+#print axioms Object.independence
+#print axioms Object.question_undecided
+end InfinitaryCombinatorics.Formalizations.CHBracket

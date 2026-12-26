@@ -11,6 +11,36 @@ import Lean
 and `Quot.sound`, and that the paper-facing theorems are present. -/
 
 -- Keep each literal small enough for Lean’s code generator. Every name is checked below.
+private def requiredCHBracket : Array Lean.Name := #[
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Question,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.question_iff,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.under_ch,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.sharp,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.closed_graph_family,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.FusionTree.two_colors,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Cubical.quotient_theorem,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Cubical.MeasureAt.pure_transfer,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Cubical.MeasureAt.palette,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Cubical.MeasureAt.Game.sequence,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Cubical.Family.ground_tests,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Cubical.MeasureAt.one_selector,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Cubical.cofinalEvents.sequence,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Cubical.MeasureAt.Palette.chosen,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Cubical.MeasureAt.two,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Cubical.residue_avoided,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Cubical.MeasureAt.bracket,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Object.quotient_consistent,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Object.iteration_truth,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Object.measurable_consistent,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Object.CohenModel.consistent,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Object.ProductModel.consistent,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Object.question,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Object.strong,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Object.independence,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Object.question_undecided,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Object.strong_unprovable,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Object.missing_unprovable]
+
 private def requiredUniversalNull : Array Lean.Name := #[
     `InfinitaryCombinatorics.Formalizations.UniversalNull.Laws.derives_allProbabilities,
     `InfinitaryCombinatorics.Formalizations.UniversalNull.Laws.derives_borelIsomorphism,
@@ -10498,6 +10528,7 @@ open Lean Elab Command in
 run_elab do
   let env ← getEnv
   let required : Array Name :=
+    requiredCHBracket ++
     requiredUniversalNull ++
     requiredNullForcing1 ++
     requiredNullForcing2 ++

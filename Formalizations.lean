@@ -10,5 +10,6 @@ import Formalizations.Sh805
 import Formalizations.A2.Paper
 import Formalizations.FIMAD
 import Formalizations.UniversalNull
+import Formalizations.CHBracket
 
 /-! Umbrella import for all formalization projects built on the base library. -/

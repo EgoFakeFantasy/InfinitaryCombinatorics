@@ -21,7 +21,10 @@ $icPaths = @($icReport.source_hashes.path) + @(
   'verification/architecture.log','verification/compatibility.log','verification/r0-frozen.log','verification/boolean.log','verification/constructible.log','verification/inner-model.log',
   'verification/formalizations-statements.log','verification/fimad-release.json',
   'docs/Principles.md','docs/Filters.md','docs/Invariants.md','docs/Partition.md','docs/Atlas-LICENSE','docs/MAD.md','docs/PCF.md','docs/PCF.en.md','docs/PCF-LICENSE','docs/PROVENANCE.md','docs/ROADMAP.md','docs/SEMANTIC_REVIEW.md','docs/r0-source-hashes.json')
-$icPaths += @('Formalizations/README.md','Papers/Formalizations/R0/README.md','Formalizations/A1/README.md',
+$icPaths += @('Papers/Formalizations/CHBracket/README.md',
+  'Papers/Formalizations/CHBracket/Manuscript/bracket-en.tex','Papers/Formalizations/CHBracket/Manuscript/bracket-en.pdf',
+  'Papers/Formalizations/CHBracket/Manuscript/bracket-zh.tex','Papers/Formalizations/CHBracket/Manuscript/bracket-zh.pdf',
+  'Formalizations/README.md','Papers/Formalizations/R0/README.md','Formalizations/A1/README.md',
   'Formalizations/A2/README.md','Papers/Formalizations/FIMAD/README.md','Papers/Formalizations/FIMAD/MODEL_INTERFACE.md',
   'Papers/Formalizations/R0/PAPER_COVERAGE.md','Formalizations/A2/PAPER_COVERAGE.md','Formalizations/A2/SOURCE_REVIEW.md','Formalizations/A2/input-source-hashes.json')
 $icPaths += @('docs/ARCHITECTURE.md','docs/Trees.md','docs/BooleanBridge.md','docs/InvariantForcing.md',

@@ -6,12 +6,13 @@
 
 本目录专门收录基于本仓库的基础工具、定义和已证定理完成的无穷组合相关问题形式化。每个问题使用独立子目录，提供可编译入口、数学陈述、来源说明和验收方法。
 
-三篇论文归在[论文档案](../Papers/README.md)，各自的覆盖表区分已证内容和未形式化部分。下表保留旧项目入口，并单列仍在研究的 Sh:805。
+四篇论文归在[论文档案](../Papers/README.md)，各自的覆盖表区分已证内容和未形式化部分。下表保留旧项目入口，并单列仍在研究的 Sh:805。
 
 ### 已收录项目
 
 | 项目 | 数学内容 | Lean 入口 | 状态 |
 | --- | --- | --- | --- |
+| [CHBracket](../Papers/Formalizations/CHBracket/README.md) | 连续统假设与第二个不可数基数上的方括号划分关系 | [Formalizations.CHBracket](../Papers/Formalizations/CHBracket.lean) | 在 Lean 环境的可测基数假设下，证明原蕴含在 YesMetaZFC 中双向不可证。 |
 | [UniversalNull](../Papers/Formalizations/UniversalNull/README.md) | 普遍零测集的加性 | [Formalizations.UniversalNull](../Papers/Formalizations/UniversalNull.lean) | [单个强迫上的严格分离](../Papers/Formalizations/UniversalNull/MATHLIB_SEPARATION.md)，Lean 元理论中的一致性。[完整基数配置](../Papers/Formalizations/UniversalNull/PRODUCT.md)无需地模算术假设。一阶内部推导仍待完成。 |
 | [Roitman](Roitman/README.md) | 𝔡 = ℵ₁ 推出 𝔞 = ℵ₁，及非 FI MAD 见证 | [Bridge](Roitman/Bridge.lean)、[NonFI](Roitman/NonFI.lean) | 第一种构造与本库不变量、R0 对接 |
 | [经典结果](Classics/README.md) | Ψ 空间、区间分裂、𝔟 的正则性与 cf(𝔡) | [Ψ](Classics/Psi.lean)、[区间](Classics/Intervals.lean)、[共尾度](Classics/Cofinality.lean) | 主库验收，含单独陈述检查 |
@@ -59,10 +60,11 @@ Windows 可运行 `./verify.ps1` 完成统一验收。当前证据见 [验收清
 
 **Formalized applications**
 
-These applications import the public library. Each directory gives its mathematical assumptions, provenance, Lean entry point and coverage. The three paper projects share a separate [archive](../Papers/README.md) and keep their public imports.
+These applications import the public library. Each directory gives its mathematical assumptions, provenance, Lean entry point and coverage. The four paper projects share a separate [archive](../Papers/README.md) and keep their public imports.
 
 | Project | Results and entry points |
 |---|---|
+| [CHBracket](../Papers/Formalizations/CHBracket/README.md) | [Entry](../Papers/Formalizations/CHBracket.lean). Independence of the square-bracket question at ℵ₂ in YesMetaZFC, assuming a measurable cardinal in the Lean universe. |
 | [UniversalNull](../Papers/Formalizations/UniversalNull/README.md) | [Entry](../Papers/Formalizations/UniversalNull.lean) and [Boolean proof of strict separation](../Papers/Formalizations/UniversalNull/MATHLIB_SEPARATION.md). The consistency result uses Lean’s metatheory. The [full spectrum](../Papers/Formalizations/UniversalNull/PRODUCT.md) uses no ground arithmetic assumptions. The first-order derivation remains incomplete. |
 | [Roitman](Roitman/README.md) | [Bridge](Roitman/Bridge.lean) proves 𝔡 = ℵ₁ implies 𝔞 = ℵ₁. [NonFI](Roitman/NonFI.lean) obtains a non-FI MAD witness. |
 | [Classics](Classics/README.md) | Ψ spaces, splitting by intervals, regularity of 𝔟 and a bound on cf(𝔡). |
