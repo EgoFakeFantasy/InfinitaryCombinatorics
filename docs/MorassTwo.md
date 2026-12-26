@@ -188,6 +188,22 @@ $\kappa$ 和任意内部请求表 $P$，同时构造长度为 $\kappa$ 的下表
   用实际的上层嵌入和下层箭头，支撑族和大小比较都在模型内。
   在 L 中找到具有这族支撑的投影仍是存在性问题。
 
+### 共尾重置处的极限和小性
+
+- 重置发生在普通**层投影**上。任一末映射都能[经过一次重置的包含分支](../Jensen/MorassTwoFactorReset.lean)。
+  改走右支会[同时抬高各点](../Jensen/MorassTwoRaiseReset.lean)，保留包含则能
+  [实现指定的整张映射](../Jensen/MorassTwoLiftTerminal.lean)。
+  [反向读出](../Jensen/MorassTwoPanelRow.lean)保证没有多余的层映射。
+- [ZF 中的极限步骤](../InfinitaryCombinatorics/Constructible/MorassTwoResetLift.lean)
+  接受任意合法下层延拓，也可以直接取并。点列必须良序。
+  在 ZFC 中，极限高度内每条可数序列有界足以保证这一点。
+- 对 κ 以下的小阶段，[点行宽度](../Jensen/MorassTwoSmallPanels.lean)由旧行覆盖。
+  [末映射的作用](../Jensen/MorassTwoTerminalKey.lean)由中间阶段、旧上层映射、目标位置和末条下层箭头确定。
+  [选择代表元](../Jensen/MorassTwoTrimEnd.lean)后，实际编码数小于 κ。
+  [原生接口](../InfinitaryCombinatorics/Constructible/MorassTwoReducedLift.lean)保留同一投影。
+  [所得塔](../InfinitaryCombinatorics/Constructible/MorassTwoSmallLift.lean)能继续下一次指定入口的后继步。
+  这里没有假设所有可数共尾极限自动通过良序检验。
+
 ### 哪些初段不能用
 
 [行宽分离](../Jensen/MorassTwoWidthGap.lean)给出 ZFC 中的必要条件。
@@ -471,6 +487,25 @@ uses both branches. With first width one, `projectionLaw_derives` gives an ordin
   then extend the actual old tables. The [native test](../InfinitaryCombinatorics/Constructible/MorassTwoMarks.lean)
   uses upper embeddings and lower arrows. The supports and size comparison stay internal.
   The existence of a projection with such supports in L remains to be proved.
+
+### Lifting a limit with cofinal resets and controlling its size
+
+- The resets occur in the ordinary **level projection**. Every terminal map factors
+  [through an inclusion at a reset](../Jensen/MorassTwoFactorReset.lean).
+  Switching branches [raises all values](../Jensen/MorassTwoRaiseReset.lean).
+  Keeping the inclusion [lifts the given map](../Jensen/MorassTwoLiftTerminal.lean).
+  The [reverse reading](../Jensen/MorassTwoPanelRow.lean) excludes extra projections.
+- The [ZF construction](../InfinitaryCombinatorics/Constructible/MorassTwoResetLift.lean)
+  works over any legal lower extension or builds the direct union. The point columns
+  must be well ordered. In ZFC boundedness of all internal countable sequences suffices.
+- Below κ, old rows cover the [new point ranks](../Jensen/MorassTwoSmallPanels.lean).
+  A later stage, an old upper map, a target coordinate and a final lower arrow determine
+  [each action](../Jensen/MorassTwoTerminalKey.lean).
+  [Selecting representatives](../Jensen/MorassTwoTrimEnd.lean) leaves fewer than κ codes.
+  The [native reading](../InfinitaryCombinatorics/Constructible/MorassTwoReducedLift.lean)
+  preserves the same projection. The [output tower](../InfinitaryCombinatorics/Constructible/MorassTwoSmallLift.lean)
+  accepts another prescribed successor step. Well-ordering at countable cofinality remains
+  a separate obligation.
 
 ### Obstruction to a shared initial segment
 
