@@ -121,7 +121,15 @@ $i<\mu$ 上的二元关系 $A$，[比较定理](../InfinitaryCombinatorics/Inner
 用单射反射固定整个初段。若含有较早各行的真初段能给出无界偏函数，取壳会违反
 首达高度的最小性。因此 [terminalFailure_derives](../InfinitaryCombinatorics/InnerModel/Lists/TerminalObstruction.lean)
 将驻集障碍限制在比较的最后一个后继步。仍须处理该步才能由此推出 $W$。
-严格按积点所在行登记的短列表还要求更强的截面控制。
+[traceFailure_derives](../InfinitaryCombinatorics/InnerModel/Lists/Hulls/Obstruction.lean)
+进一步给出一张同时容纳原有登记和全部比较层读数的表。每行宽度至多 $χ$。
+若 $W$ 失败，仍有驻集多个终步反例避开整张表。
+[读数](../InfinitaryCombinatorics/InnerModel/Lists/Hulls/Unavoidable.lean)
+只记录在每条种子 club 下都出现的低序数。把层、两张运算图和参数一起打包，
+[反拉](../InfinitaryCombinatorics/InnerModel/Lists/Hulls/Pullback.lean)
+保持读数，再用上游的有限支撑基
+[证明宽度](../InfinitaryCombinatorics/InnerModel/Lists/Hulls/Width.lean)。
+还需证明实际短 club 的每个真截面都能取得这种读数。
 
 
 ### 乘积、伪幂和幂运算
@@ -267,7 +275,17 @@ fixes entire initial segments. An unbounded partial function in a proper segment
 the earlier charts would give a hull reaching the cut too soon. Hence
 [terminalFailure_derives](../InfinitaryCombinatorics/InnerModel/Lists/TerminalObstruction.lean)
 confines the stationary obstruction to the final successor step. That step remains open.
-Lists with cuts registered at the accumulation point itself require stronger control.
+[traceFailure_derives](../InfinitaryCombinatorics/InnerModel/Lists/Hulls/Obstruction.lean)
+adjoins all the comparison readings to the original table at once. Each row still
+has size at most $χ$, and failure of $W$ still leaves stationarily many terminal
+counterexamples to that table. A
+[reading](../InfinitaryCombinatorics/InnerModel/Lists/Hulls/Unavoidable.lean)
+records the low ordinals obtained for every club of seeds. The level, both
+operations and the parameter travel as a single code.
+[Pullback](../InfinitaryCombinatorics/InnerModel/Lists/Hulls/Pullback.lean)
+preserves the reading, so the finite support basis of the iterate gives the
+[width bound](../InfinitaryCombinatorics/InnerModel/Lists/Hulls/Width.lean).
+Obtaining such a reading for each actual cut remains a separate step.
 
 ### Products, pseudopowers and powers
 
@@ -303,6 +321,10 @@ The [object proofs](../InfinitaryCombinatorics/InnerModel/Tables/Statements.lean
 [Factorization](../InfinitaryCombinatorics/InnerModel/Tables/Factorization.lean) gives cof(Fin(κ)^ω) = max(𝔡, cof([κ]^ω, ⊆)) in ZFC. For ℵ₀ ≤ κ ≤ 𝔡 the inclusion law reduces this to 𝔡, as in Theorem 3.2(1). [Readback](../InfinitaryCombinatorics/InnerModel/Tables/ReadFactorization.lean) reuses `CoverBound.pullback` to work over arbitrary infinite carriers.
 
 ### Sources · 来源
+
+- A. J. Dodd, *The Core Model* (1982), [§17, Definition 17.24 and Lemma 17.25](https://doi.org/10.1017/CBO9780511600586.023), [§21, Corollary 21.4](https://doi.org/10.1017/CBO9780511600586.028).
+  The book uses square in $K$ to obtain square at singular cardinals. The proof here does not assume square in $K$.
+  书中以 $K$ 内的平方推出奇异基数上的平方。这里的推导没有假设 $K$ 内的平方。
 
 - [YesMetaZFC, Dodd–Jensen covering](https://github.com/lanxinge/YesMetaZFC/blob/ba5910c9cce6777ccaae59380297be259013e136/YesMetaZFC/SetTheory/InnerModel/DoddJensen/CoveringTheorem.lean) · [GCH in the core model](https://github.com/lanxinge/YesMetaZFC/blob/ba5910c9cce6777ccaae59380297be259013e136/YesMetaZFC/SetTheory/InnerModel/DoddJensen/CoreGCH.lean)
 - [Tsaban, Combinatorial aspects of selective star covering properties in Ψ-spaces](https://arxiv.org/abs/1405.7208), Theorems 2.1 and 2.2, Corollary 2.6 and Theorem 3.2.

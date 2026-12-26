@@ -360,6 +360,17 @@ example (h : Derives ZFC inaccessibleFailure)
 #print axioms InfinitaryCombinatorics.DoddJensen.Guessing.weakDichotomy_of_levels_derives
 #print axioms InfinitaryCombinatorics.DoddJensen.Guessing.meetingDichotomy_of_weak_derives
 #print axioms InfinitaryCombinatorics.DoddJensen.Guessing.activeFailure_of_dichotomy_derives
+#print axioms InfinitaryCombinatorics.DoddJensen.Guessing.WindowHull.limit
+#print axioms InfinitaryCombinatorics.DoddJensen.Guessing.least_window
+#print axioms InfinitaryCombinatorics.DoddJensen.Guessing.window_club
+#print axioms InfinitaryCombinatorics.DoddJensen.Guessing.WindowRow.trace
+#print axioms InfinitaryCombinatorics.DoddJensen.Guessing.WindowMap.trace
+#print axioms InfinitaryCombinatorics.DoddJensen.Guessing.WindowMap.clubTrace
+#print axioms InfinitaryCombinatorics.DoddJensen.Guessing.TraceCode.pull
+#print axioms InfinitaryCombinatorics.DoddJensen.Guessing.trace_basis
+#print axioms InfinitaryCombinatorics.DoddJensen.Guessing.trace_width
+#print axioms InfinitaryCombinatorics.DoddJensen.Guessing.trace_board
+#print axioms InfinitaryCombinatorics.DoddJensen.Guessing.traceFailure_derives
 #print axioms InfinitaryCombinatorics.DoddJensen.Guessing.RegularCut.generated
 #print axioms InfinitaryCombinatorics.DoddJensen.Guessing.FirstReaching.short
 #print axioms InfinitaryCombinatorics.DoddJensen.Guessing.FirstReaching.regular_below
