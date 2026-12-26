@@ -145,6 +145,19 @@ $\kappa$ 和任意内部请求表 $P$，同时构造长度为 $\kappa$ 的下表
   [双向桥接](../InfinitaryCombinatorics/Constructible/MorassTwoLargeAtlas.lean)在模型内计算基数。
   `large_in_L_derives_iff` 给出原核中的等价归约，仍待构造满足条件的同一张表。
 
+### 投影极限的点行
+
+- [沿祖先路径](../Jensen/MorassTwoAlong.lean)把旧点送至后续各层，
+  [在共同后继层比较](../Jensen/MorassTwoColumnOrder.lean)所得等价类。
+  [点行判据](../Jensen/MorassTwoColumnLaw.lean)在 ZF 内给出整张秩表存在的充要条件，
+  并证明在所有旧点上保留原宽度和取值。
+- 在 ZFC 中，如果所有内部 ω 序列在高度中有界，
+  [下降列论证](../Jensen/MorassTwoColumnDescent.lean)推出各行良序。
+  可数共尾时[最终常值路径](../Jensen/MorassTwoConstantColumns.lean)仍可直接处理。
+  [本地直极限](../InfinitaryCombinatorics/Principles/MorassTwo/VerticalRow.lean)
+  和[整表双向解释](../InfinitaryCombinatorics/Constructible/MorassTwoColumns.lean)使用同一张模型内的表。
+  点行本身没有指定行间箭头或分支数。
+
 ### 哪些初段不能用
 
 [行宽分离](../Jensen/MorassTwoWidthGap.lean)给出 ZFC 中的必要条件。
@@ -382,6 +395,19 @@ uses both branches. With first width one, `projectionLaw_derives` gives an ordin
   require one common map in each rectangle. The [two-way bridge](../InfinitaryCombinatorics/Constructible/MorassTwoLargeAtlas.lean)
   keeps sizes internal. `large_in_L_derives_iff` is a proof equivalence. A simultaneous
   construction of the atlas and the many paths is still needed.
+
+### Point rows at a projected limit
+
+- Transport points [along the ancestor path](../Jensen/MorassTwoAlong.lean) and
+  [compare their classes at a common later stage](../Jensen/MorassTwoColumnOrder.lean).
+  The [ZF criterion](../Jensen/MorassTwoColumnLaw.lean) characterizes when the entire rank table
+  exists and proves that old widths and point values are preserved.
+- In ZFC, boundedness of all internal ω-sequences in the height rules out
+  [descending chains](../Jensen/MorassTwoColumnDescent.lean).
+  [Eventually constant paths](../Jensen/MorassTwoConstantColumns.lean) also work at countable cofinality.
+  The [native direct limits](../InfinitaryCombinatorics/Principles/MorassTwo/VerticalRow.lean)
+  and [both readings of the table](../InfinitaryCombinatorics/Constructible/MorassTwoColumns.lean)
+  use the same internal codes. Point rows alone specify neither arrows between rows nor the number of paths.
 
 ### Obstruction to a shared initial segment
 
