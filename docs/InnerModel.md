@@ -129,7 +129,16 @@ $i<\mu$ 上的二元关系 $A$，[比较定理](../InfinitaryCombinatorics/Inner
 [反拉](../InfinitaryCombinatorics/InnerModel/Lists/Hulls/Pullback.lean)
 保持读数，再用上游的有限支撑基
 [证明宽度](../InfinitaryCombinatorics/InnerModel/Lists/Hulls/Width.lean)。
-还需证明实际短 club 的每个真截面都能取得这种读数。
+
+[gradeClubs_derives](../InfinitaryCombinatorics/InnerModel/Lists/Hulls/Derivation.lean)
+给出一条 ZFC 内的充分条件。若相邻两级在可动输入 $χ$ 时能覆盖 $β$，在空输入时任取参数
+都不能覆盖，便有一条序型至多 $χ$ 的 club，每个积点的截面都在该点所在行。
+先取[与 club 无关的最短输入](../InfinitaryCombinatorics/InnerModel/Lists/Hulls/Uniform.lean)，
+再用[同一条临界尾列](../InfinitaryCombinatorics/InnerModel/Lists/Hulls/Stable.lean)
+同时固定较早的读数。[逆坍塌](../InfinitaryCombinatorics/InnerModel/Lists/Hulls/Projection.lean)
+只在高阶壳上保持下一等级。行内的满射与目标点的正则性给出
+[严格高度界](../InfinitaryCombinatorics/InnerModel/Lists/Hulls/Fit.lean)。
+这里仍以两个等级间的覆盖差异为前提。
 
 
 ### 乘积、伪幂和幂运算
@@ -285,7 +294,17 @@ operations and the parameter travel as a single code.
 [Pullback](../InfinitaryCombinatorics/InnerModel/Lists/Hulls/Pullback.lean)
 preserves the reading, so the finite support basis of the iterate gives the
 [width bound](../InfinitaryCombinatorics/InnerModel/Lists/Hulls/Width.lean).
-Obtaining such a reading for each actual cut remains a separate step.
+
+[gradeClubs_derives](../InfinitaryCombinatorics/InnerModel/Lists/Hulls/Derivation.lean)
+proves a sufficient condition in ZFC. If two consecutive grades cover $β$ with moving
+input $χ$ and no choice of parameter works with empty input, there is a club of order
+type at most $χ$ whose cuts are registered at the accumulation points themselves.
+Choose the [least input](../InfinitaryCombinatorics/InnerModel/Lists/Hulls/Uniform.lean)
+before choosing a club. A [single critical tail](../InfinitaryCombinatorics/InnerModel/Lists/Hulls/Stable.lean)
+then stabilizes the earlier readings. The [inverse collapse](../InfinitaryCombinatorics/InnerModel/Lists/Hulls/Projection.lean)
+need only preserve the next grade on the upper hull. The surjection in the row and
+regularity of the target cut give a [strict height bound](../InfinitaryCombinatorics/InnerModel/Lists/Hulls/Fit.lean).
+The change in coverage between the two grades is a hypothesis here.
 
 ### Products, pseudopowers and powers
 

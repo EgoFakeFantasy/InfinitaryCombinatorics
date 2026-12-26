@@ -23,12 +23,12 @@ local_alias "k" => ZF.modelsKP Z
 local_alias "I" => kp_pair_l k
 local_alias "K₀" => ZF.models_kpi_l Z
 
-theoremₛ window_club (cl : Rd_closed_d X) (fg : M.IsSetFunctionFromTo I G X X)
+theoremₛ window_club_at (cl : Rd_closed_d X) (fg : M.IsSetFunctionFromTo I G X X)
     (ff : M.IsSetFunctionFromTo I F X X)
     (sx : M.MemberSubset s X) (dx : M.MemberSubset D X)
     (px : M.mem p X) (ix : M.MemberSubset i X) (li : M.IsLimitOrdinal i)
     (ob : M.IsOrdinal β) (ic : M.MemberSubset i χ)
-    (prior : ∀ t, M.mem t i → ¬ Fills (M := M) X G F s D β t)
+    (prior : ∀ t, M.mem t i → ∀ K, WindowHull (M := M) X G F s D p t K → ¬ M.MemberSubset β K)
     (hit : WindowHull (M := M) X G F s D p i H) (bh : M.MemberSubset β H)
     (down : ∀ j, M.mem j i → ∀ K, WindowHull (M := M) X G F s D p j K →
       ∀ y, M.mem y β → M.mem y K → M.MemberSubset y K) :
@@ -39,7 +39,7 @@ theoremₛ window_club (cl : Rd_closed_d X) (fg : M.IsSetFunctionFromTo I G X X)
     intro j ji
     haveₛ⟨K,u⟩ := window_exists Z cl fg ff sx dx px
       (show M.MemberSubset j X from fun z zj => ix z (li.1.transitive _ ji _ zj))
-    haveₛ⟨a,ab,row⟩ := u.row Z ob (down j ji K u) (fun bk => prior j ji ⟨p,px,K,u,bk⟩)
+    haveₛ⟨a,ab,row⟩ := u.row Z ob (down j ji K u) (prior j ji K u)
     exact ⟨a,ab,row,fun _ t => row.unique Z t⟩
   have at' j a (ja : Rd_entry_d j a L) := ((read j a).mp ja).2
   have seq : M.IsOrdinalValuedSequence I L i := ⟨⟨li.1,fn.1,fn.2.1⟩,
@@ -81,5 +81,18 @@ theoremₛ window_club (cl : Rd_closed_d X) (fg : M.IsSetFunctionFromTo I G X X)
     τ,r,rank,fun x h => ic x ((nd.range_l I Z ran rank).2 x h)⟩,?_⟩
   intro y
   exact (ran y).trans (exists_congr fun j => read j y)
+theoremₛ window_club (cl : Rd_closed_d X) (fg : M.IsSetFunctionFromTo I G X X)
+    (ff : M.IsSetFunctionFromTo I F X X)
+    (sx : M.MemberSubset s X) (dx : M.MemberSubset D X)
+    (px : M.mem p X) (ix : M.MemberSubset i X) (li : M.IsLimitOrdinal i)
+    (ob : M.IsOrdinal β) (ic : M.MemberSubset i χ)
+    (prior : ∀ t, M.mem t i → ¬ Fills (M := M) X G F s D β t)
+    (hit : WindowHull (M := M) X G F s D p i H) (bh : M.MemberSubset β H)
+    (down : ∀ j, M.mem j i → ∀ K, WindowHull (M := M) X G F s D p j K →
+      ∀ y, M.mem y β → M.mem y K → M.MemberSubset y K) :
+    ∃ C, ShortClub I χ β C ∧
+      ∀ y, M.mem y C ↔ ∃ j, M.mem j i ∧ WindowRow (M := M) X G F s D p β j y := by
+  exact window_club_at Z cl fg ff sx dx px ix li ob ic
+    (fun j ji K u bk => prior j ji ⟨p,px,K,u,bk⟩) hit bh down
 
 end InfinitaryCombinatorics.DoddJensen.Guessing
