@@ -1,6 +1,7 @@
 import InfinitaryCombinatorics.Constructible.MorassTwoObstruction
 import InfinitaryCombinatorics.Constructible.MorassTwoTowers
 import InfinitaryCombinatorics.Constructible.MorassTwoContinuous
+import InfinitaryCombinatorics.Constructible.MorassTwoLongTowers
 import InfinitaryCombinatorics.Principles.MorassTwo.WidthGap
 import InfinitaryCombinatorics.Principles.MorassTwo.Slide
 import MorassTwoFinite
@@ -23,9 +24,12 @@ import MorassTwoFinite
 * `continuous_in_L_derives` closes both tables at a continuous limit
   below κ. `Coordinates.continuous_iff` identifies the prolongations in
   every native reading of the same extended tables.
+* `longTowers_in_L_derives` builds one pair of tables realizing all
+  indices below κ with prescribed successor requests and direct limits.
+  See `Coordinates.long_tower_iff` for its native reading.
 * `Jensen.MorassTwo.bounded_in_L_derives_iff` reduces the existence
   statement to one using proper stages and bounded pieces.
 
-The transfinite construction of compatible stages and terminal pieces in L remains open.
+The simultaneous construction of the required jumps and terminal pieces in L remains open.
 See `docs/MorassTwo.md` for the proof boundaries.
 -/
