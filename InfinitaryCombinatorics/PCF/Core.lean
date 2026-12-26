@@ -75,6 +75,8 @@ import InfinitaryCombinatorics.PCF.SparseDomination
 import InfinitaryCombinatorics.PCF.CountableDomination
 import InfinitaryCombinatorics.PCF.FixedUniversality
 import InfinitaryCombinatorics.PCF.FixedPointCovering
+import InfinitaryCombinatorics.PCF.ShelahGuessingGlobal
+import InfinitaryCombinatorics.PCF.RegularGuessing
 import InfinitaryCombinatorics.PCF.CoverCharacterization
 import InfinitaryCombinatorics.PCF.SingularBlockCover
 import InfinitaryCombinatorics.PCF.SpectrumCharacterization
