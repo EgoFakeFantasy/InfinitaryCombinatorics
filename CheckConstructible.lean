@@ -313,3 +313,39 @@ example :
 #print axioms InfinitaryCombinatorics.Constructible.Universe.native_morass_two_in_L_iff
 #print axioms InfinitaryCombinatorics.Constructible.Universe.complete_proper_in_L
 #print axioms InfinitaryCombinatorics.Constructible.Universe.simplified_two_of_successors
+
+open YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project in
+example : Derives ZF (Jensen.Thinning.inL Jensen.MorassTwo.prepare) :=
+  Jensen.MorassTwo.prepare_in_L_derives
+
+open YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project in
+example : Derives ZF (Jensen.Thinning.inL Jensen.MorassTwo.levelCompletion) :=
+  Jensen.MorassTwo.levelCompletion_in_L_derives
+
+open Jensen.MorassTwo in
+example {α β γ : Ordinal.{u}} (h : RegularInL α) (s : SuccessorInL α β)
+    (t : SuccessorInL β γ) :
+    ∃ V D : L.{u}.Domain, ∃ B : Constructible.Chart inner V (Order.succ α) β, ∃ g : B.Laws,
+      ∃ C : Constructible.Chart inner D (Order.succ β) γ, ∃ a : C.Laws,
+        MorassTwo.Prepared (B.native g) ⊤ ∧ MorassTwo.Prepared (C.native a) ⊤ ∧
+        MorassTwo.Short (C.native a) ⊤ ∧ Copies_d (inner.val α) V D := by
+  obtain ⟨V,D,B,g,C,a,_,_,_,p,q,w,c,_⟩ := prepared_pair h s t
+  exact ⟨V,D,B,g,C,a,p,q,w,c⟩
+
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.prepare_derives
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.prepare_in_L_derives
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.levelTest_derives
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.levelTest_in_L_derives
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.LevelPieces_d.finish
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.level_criterion
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.levelCompletion_derives
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.levelCompletion_in_L_derives
+#print axioms InfinitaryCombinatorics.MorassTwo.markers_separate
+#print axioms InfinitaryCombinatorics.Constructible.Drawing.marking_iff
+#print axioms InfinitaryCombinatorics.Constructible.Drawing.resets_iff
+#print axioms InfinitaryCombinatorics.Constructible.Drawing.short_iff
+#print axioms InfinitaryCombinatorics.Constructible.Chart.prepared_iff
+#print axioms InfinitaryCombinatorics.Constructible.prepared_code_iff
+#print axioms InfinitaryCombinatorics.Constructible.Universe.prepared_in_L
+#print axioms InfinitaryCombinatorics.Constructible.Universe.prepared_pair
+#print axioms InfinitaryCombinatorics.Constructible.Universe.marked_of_successors

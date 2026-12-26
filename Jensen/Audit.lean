@@ -1,5 +1,6 @@
 import DiamondPlusExistence
 import StrongGuessExistence
+import MorassTwoLevelPieces
 import MorassTwoCriterion
 import MorassTwoExtension
 import MorassTwoFinite
@@ -292,6 +293,17 @@ run_elab do
     `InfinitaryCombinatorics.Jensen.DiamondPlus.statement_in_L_derives,
     `InfinitaryCombinatorics.Jensen.DiamondPlus.starStatement_derives,
     `InfinitaryCombinatorics.Jensen.DiamondPlus.starStatement_in_L_derives,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.requests,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.serve,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.advance_served,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.Protected.build,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.Fulfilled.marks,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.Fulfilled.pauses,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.Seed_d.extend_with_marks,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.prepare_derives,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.prepare_in_L_derives,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.levelTest_derives,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.levelTest_in_L_derives,
     `InfinitaryCombinatorics.Jensen.MorassTwo.agreement_derives,
     `InfinitaryCombinatorics.Jensen.MorassTwo.agreement_in_L_derives,
     `InfinitaryCombinatorics.Jensen.MorassTwo.mixed_derives,

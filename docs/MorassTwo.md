@@ -24,6 +24,13 @@ $\theta=\kappa^+$、$\mu=\theta^+$。同一套系统使用一张高为 $\theta$�
   延迟的 Jensen 网络把标签截断取为 $\kappa$，故旧行上比较需求为空。
   受保护的递归先逐段读取旧行，再延伸到 $\theta$ 并接上 $\mu$。
   两图的旧格连同全部入射映射相同。构造上层三分量作用仍需要额外证明。
+- [安排临界点](../Jensen/MorassTwoPrepare.lean)。
+  `prepare_in_L_derives` 同时构造两张具有额外性质的普通 morass。
+  [可重复的请求](../Jensen/MorassTwoRequests.lean)来自模型内的 `ord_repeat_l`
+  和 club 上的递增取值。对极限指标 $i$，在 $i+2$ 处把请求点的一个像
+  选作分裂临界点。其余自由步骤在最小标号处分裂。受保护的初段不改动。
+  [内部递归](../Jensen/MorassTwoScheduledRun.lean)在每个真阶段保留先前的响应。
+  于是每个旧点在任意界以上都有临界后继，同时每个极限（包括顶层）前都有共尾的刚性步骤。
 - [终行组装](../InfinitaryCombinatorics/Principles/MorassTwo/Assembly.lean)。
   原生等价条件 `Atlas.criterion` 把上层存在性归约到真阶段系统和
   [有界片段](../InfinitaryCombinatorics/Principles/MorassTwo/Refinement.lean)。
@@ -44,7 +51,11 @@ $\theta=\kappa^+$、$\mu=\theta^+$。同一套系统使用一张高为 $\theta$�
   `bounded_in_L_derives_iff` 在原推导核中把完整存在性等价地化到 `boundedStatement`。
   [只覆盖层的判据](../Jensen/MorassTwoLimits.lean)适用于每个旧点都通向某个后继分裂临界点的下图。
   若每个极限前都有共尾多个[刚性停顿](../Jensen/MorassTwoPauses.lean)，则所有进入极限的箭头都有界。
-  此时有向片段只需覆盖层，点和箭头的覆盖可推出。构造满足这些要求的真阶段和片段仍是存在性所需的一步。
+  [原核等价定理](../InfinitaryCombinatorics/Constructible/MorassTwoLevelCompletion.lean)
+  `levelCompletion_in_L_derives` 作用于这张固定下图。有向片段只需覆盖层，点和箭头的覆盖可推出。
+  [双向读回](../InfinitaryCombinatorics/Constructible/MorassTwoPattern.lean)
+  和 [`prepared_pair`](../InfinitaryCombinatorics/Constructible/MorassTwoPrepared.lean)
+  保留实际标签、映射以及两个内部后继。构造相容的真阶段和有向片段仍是存在性所需的一步。
 
 ## English
 
@@ -66,7 +77,17 @@ $\kappa^+$, which is also the height of the last upper truncation.
    $\kappa$ leaves the old segment free of demands. The recursion preserves
    every old cell, including all its incoming maps, and reaches the entire
    lower top. A gap-one companion shares those same cells.
-3. [Terminal assembly](../InfinitaryCombinatorics/Principles/MorassTwo/Assembly.lean).
+3. [Scheduled splits](../Jensen/MorassTwoPrepare.lean).
+   `prepare_in_L_derives` builds the two compatible gap-one diagrams.
+   [Repeated requests](../Jensen/MorassTwoRequests.lean) combine the model's
+   cofinal schedule with an increasing enumeration inside a club. For limit
+   indices $i$, use a lift of the requested point as the cut at $i+2$.
+   Other free steps split at the least label. The
+   [internal recursion](../Jensen/MorassTwoScheduledRun.lean) preserves the
+   seed and the responses at all earlier indices. Every proper point has
+   arbitrarily late critical descendants, and every limit, including the
+   final one, has cofinally many rigid steps below it.
+4. [Terminal assembly](../InfinitaryCombinatorics/Principles/MorassTwo/Assembly.lean).
    `Atlas.criterion` reduces the native assertion to proper stages and
    [bounded pieces](../InfinitaryCombinatorics/Principles/MorassTwo/Refinement.lean).
    Pairs of pieces must admit common refinements above any prescribed
@@ -75,7 +96,7 @@ $\kappa^+$, which is also the height of the last upper truncation.
    bounds their last occurrences. The separation lemma factors arbitrary
    lower arrows between repetitions of a coordinate and yields the
    terminal directed family.
-4. [Interpretation](../InfinitaryCombinatorics/Constructible/MorassTwoNative.lean).
+5. [Interpretation](../InfinitaryCombinatorics/Constructible/MorassTwoNative.lean).
    `two_code_iff` works on the given codes in both directions.
    `Universe.native_morass_two_in_L_iff` keeps both internal successors.
    Ambient size statements in `Universe.lower_of_successors` and
@@ -86,14 +107,19 @@ $\kappa^+$, which is also the height of the last upper truncation.
    uses the membership orders of the model as coordinates. Separation in the
    model collects all eligible composite codes. `fill_derives` retains the
    proper table and the given lower diagram without external well-foundedness.
-5. [Reduction in the proof kernel](../InfinitaryCombinatorics/Constructible/MorassTwoDerives.lean).
+6. [Reduction in the proof kernel](../InfinitaryCombinatorics/Constructible/MorassTwoDerives.lean).
    `bounded_in_L_derives_iff` reduces the original existence target to
    `boundedStatement` in both directions. If every point lies below a later
    critical point and [rigid pauses](../Jensen/MorassTwoPauses.lean) occur
    cofinally before every proper limit, then all arrows to these limits have
    bounded range. [Directed pieces covering levels](../Jensen/MorassTwoLimits.lean)
-   already cover points and arrows in this case. Producing compatible proper
-   stages and pieces remains necessary.
+   already cover points and arrows in this case.
+   [The original-kernel equivalence](../InfinitaryCombinatorics/Constructible/MorassTwoLevelCompletion.lean)
+   `levelCompletion_in_L_derives` applies to this fixed diagram. The
+   [code equivalences](../InfinitaryCombinatorics/Constructible/MorassTwoPattern.lean)
+   and [`prepared_pair`](../InfinitaryCombinatorics/Constructible/MorassTwoPrepared.lean)
+   retain the actual labels, arrows and both internal successors. It
+   remains to construct compatible proper stages and directed pieces.
 
 ## Sources · 文献
 
