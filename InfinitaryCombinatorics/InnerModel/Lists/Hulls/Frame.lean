@@ -57,9 +57,9 @@ theoremₛ WindowFrame.data (lm : M.MemberSubset l μ) (px : M.mem p X) :
   exact ⟨frame.closed,frame.low,frame.high,fun _ h => sub _ (site.sm _ h),sub,px,
     fun _ h => sub _ (lm _ h)⟩
 
-theoremₛ WindowFrame.minimal (sb : M.MemberSubset s β)
-    (ux : M.MemberSubset U₀ X₀) (it : Dj_iterate_d k d X₀ U₀ μ μ T V)
-    (step : Ja_step_d P X T) (bd : M.MemberSubset β d)
+theoremₛ WindowFrame.minimal_with
+    (stable_for : ∀ p i, M.MemberSubset i χ → WindowData k X G F s μ p i →
+      ∃ D, StableTail (M := M) X G F s p i μ β D)
     (start : UniformFill (M := M) X G F s μ β χ)
     (small : ∀ i, (∀ z, ¬ M.mem z i) → ¬ UniformFill (M := M) X G F s μ β i) :
     ∃ p i D Y, (∀ K, Rd_closed_d K → M.mem p K → M.mem β K ∧ M.mem μ K) ∧
@@ -82,9 +82,7 @@ theoremₛ WindowFrame.minimal (sb : M.MemberSubset s β)
   haveₛ⟨p,px,fill,anchors⟩ := hit.anchors Z cl fg ff sx mx ix bx frame.top
   have ib : M.MemberSubset i β := fun _ h => ob.transitive _ site.cb _ (ic _ h)
   have data := frame.data C site (show M.MemberSubset i μ from fun _ h => bm _ (ib _ h)) px
-  haveₛ⟨_,xt,xt'⟩ := ja_step_spec_l K₀ step
-  haveₛ⟨D,stable⟩ := stable_tail C site.omega (site.wm C) site.regular ux it data xt' frame.old frame.new
-    (xt _ px) (fun _ h => bd _ (sb _ h)) (fun _ h => bd _ (ib _ h)) bd bm
+  haveₛ⟨D,stable⟩ := stable_for p i ic data
   have seeds := data.restrictSeeds Z stable.1.1.1
   haveₛ⟨W,h⟩ := seeds.window Z (fun _ a => a : M.MemberSubset i i)
   have bw : M.MemberSubset β W := fun _ xb => fill _ xb D stable.1 W h
@@ -98,5 +96,22 @@ theoremₛ WindowFrame.minimal (sb : M.MemberSubset s β)
     exact frame.down K lo.2.2.2.1 lo.1
   haveₛ⟨Y,short,read⟩ := window_club_at Z cl fg ff sx seeds.seeds px ix li ob ic miss h bw down
   exact ⟨p,i,D,Y,anchors,data,stable,li.1,ic,short,read⟩
+
+theoremₛ WindowFrame.minimal (sb : M.MemberSubset s β)
+    (ux : M.MemberSubset U₀ X₀) (it : Dj_iterate_d k d X₀ U₀ μ μ T V)
+    (step : Ja_step_d P X T) (bd : M.MemberSubset β d)
+    (start : UniformFill (M := M) X G F s μ β χ)
+    (small : ∀ i, (∀ z, ¬ M.mem z i) → ¬ UniformFill (M := M) X G F s μ β i) :
+    ∃ p i D Y, (∀ K, Rd_closed_d K → M.mem p K → M.mem β K ∧ M.mem μ K) ∧
+      WindowData k X G F s μ p i ∧ StableTail (M := M) X G F s p i μ β D ∧
+      M.IsOrdinal i ∧ M.MemberSubset i χ ∧ ShortClub I χ β Y ∧
+      ∀ y, M.mem y Y ↔ ∃ j, M.mem j i ∧ WindowRow (M := M) X G F s D p β j y := by
+  refine frame.minimal_with C site ?_ start small
+  intro p i ic data
+  haveₛ⟨_,xt,xt'⟩ := ja_step_spec_l K₀ step
+  have ib : M.MemberSubset i β := fun _ h => site.cut.1.1.transitive _ site.cb _ (ic _ h)
+  exact stable_tail C site.omega (site.wm C) site.regular ux it data xt' frame.old frame.new
+    (xt _ data.param) (fun _ h => bd _ (sb _ h)) (fun _ h => bd _ (ib _ h)) bd
+    (site.regular.isCardinal.1.transitive _ site.bm)
 
 end InfinitaryCombinatorics.DoddJensen.Guessing

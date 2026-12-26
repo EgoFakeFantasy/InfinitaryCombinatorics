@@ -54,7 +54,7 @@ theoremₛ TerminalAt.impossible (hw : M.IsOmega w) (wc : M.mem w χ)
   haveₛ⟨X₀,U₀,W,_,ux,iter⟩ := first.2.2.1.2.2
   have env : ProgramCase k w χ μ β s P X Y :=
     ⟨site,mx,succ,fun _ h => sb _ (sm _ h),⟨ν,cf,omega_one_gt C hw one⟩,
-      ⟨d,X₀,U₀,W,ux,iter,first.2.1⟩,A,Q,board,no⟩
+      ⟨d,X₀,U₀,W,ux,iter,first.2.1⟩,A,Q,board,fun H h t => no H h (t.late lim.1)⟩
   have tx := ja_value_trans_l K₀ lx
   haveₛ⟨O,⟨dst⟩⟩ := ra_measured_l Z hw (tx _ mx _ stage.1) mo (tx _ mx)
     (fil.meet_l I Z hw stage.1 stage.2.1) oc lx step

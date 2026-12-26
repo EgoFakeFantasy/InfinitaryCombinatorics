@@ -15,6 +15,7 @@ open InfinitaryCombinatorics.DoddJensen
 #check powerAgreement_derives
 #check singularSquares_transfer_derives
 #check squareFailure_native_iff
+#check Guessing.activeLists_derives
 #check Guessing.successorW_derives
 #check Guessing.successorPr_derives
 #check Guessing.successorW_native_iff
@@ -77,6 +78,12 @@ open InfinitaryCombinatorics.DoddJensen
 [原生接口](../InfinitaryCombinatorics/InnerModel/Lists/Hulls/NativeSuccessor.lean)
 同时给出 $G(χ)$。因此在 ZFC 中，只要有一个这样的 $χ$ 使局部猜测失败，就有含可测基数的内模型。
 这条证明不需要 $K$ 中的平方或弱平方。
+
+[单测度分支](../InfinitaryCombinatorics/InnerModel/Lists/Hulls/ActiveLists.lean)
+`activeLists_derives` 在 ZFC 中从共同的可迭代载体和编号表推出更精确的列表结论。
+`exact_board` 的表同时覆盖某个 club 上所有不可数共尾点。
+`ExactOn.lists` 沿正规列取原像，保留序型界，并将每个截面登记到积点自己的行。
+这里仍然明列载体假设，未假设内模型中有平方。
 
 下文的失败见证属于反证的中间步骤。
 短 club 在某些情形下允许延迟登记，结论没有断言得到弱平方。
@@ -268,6 +275,12 @@ $χ>ℵ_1$, including singular $χ$, the [kernel proofs](../InfinitaryCombinator
 The [native interface](../InfinitaryCombinatorics/InnerModel/Lists/Hulls/NativeSuccessor.lean)
 also gives $G(χ)$. Thus a single failure of local guessing at such a successor implies
 an inner model with a measurable over ZFC. This proof uses neither square nor weak square in $K$.
+
+The [one-measure case](../InfinitaryCombinatorics/InnerModel/Lists/Hulls/ActiveLists.lean)
+`activeLists_derives` assumes a common iterable carrier for the charts over ZFC.
+The single table in `exact_board` works on a club at all points of uncountable cofinality.
+The normal preimages in `ExactOn.lists` preserve the order type bound and place each
+cut on the row of the accumulation point itself. No inner-model square is assumed.
 
 The failure witnesses below are intermediate steps of a proof by contradiction.
 Some short clubs allow late registration. The conclusion does not assert weak square.

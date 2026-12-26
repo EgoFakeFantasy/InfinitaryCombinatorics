@@ -29,8 +29,8 @@ variable {P L g n o m : M.Domain}
 
 variable {O f : M.Domain}
 
-theoremₛ ClubCollapse.below (col : ClubCollapse k P μ X A U N B b j)
-    (tx : M.TransitiveSet X) (cut : RegularCut (M := M) X β) (cb : M.mem χ β)
+theoremₛ collapse_below (ob : M.IsOrdinal b) (lv : Ja_value_d P b N)
+    (map : Ra_delta_map_d k N X j) (cut : RegularCut (M := M) X β) (cb : M.mem χ β)
     (cc : Rd_entry_d χ χ j) (xb : Rd_entry_d ξ β j)
     (ot : M.IsOrdinal t) (lt : Ja_value_d P t T) (ft : M.mem f T)
     (fn : M.IsSetFunctionFromTo I f χ ξ) (onto : M.IsSetSurjectiveOnto I f χ ξ) :
@@ -38,12 +38,11 @@ theoremₛ ClubCollapse.below (col : ClubCollapse k P μ X A U N B b j)
   apply Classical.byContradiction
   intro h
   have sub : M.MemberSubset t b := by
-    rcases KP.ordinal_trichotomy_l k ot col.ordinal with eq | tb | bt
+    rcases KP.ordinal_trichotomy_l k ot ob with eq | tb | bt
     · subst t; exact fun _ e => e
-    · exact col.ordinal.transitive _ tb
+    · exact ob.transitive _ tb
     exact (h bt).elim
-  have map := col.emb.bounded_l k (ja_value_trans_l K₀ col.level) tx
-  haveₛ⟨g,gx,fg⟩ := map.inject.1.2.2 f (ja_value_mono_l K₀ sub lt col.level _ ft)
+  haveₛ⟨g,gx,fg⟩ := map.inject.1.2.2 f (ja_value_mono_l K₀ sub lt lv _ ft)
   have small := fn0_of_function_l k fn
   have sur : Ra_onto_part_d χ ξ f := onto
   have total : Fn0_d χ β g := by
@@ -54,6 +53,15 @@ theoremₛ ClubCollapse.below (col : ClubCollapse k P μ X A U N B b j)
     (fun x y z xy xz _ => by rw [(fn0_function_l k total).1.2 _ _ _ xy xz])
   haveₛ⟨x,xc,xi⟩ := covers i ib
   exact KP.mem_irrefl_d k i (bound _ xc _ ib xi)
+
+theoremₛ ClubCollapse.below (col : ClubCollapse k P μ X A U N B b j)
+    (tx : M.TransitiveSet X) (cut : RegularCut (M := M) X β) (cb : M.mem χ β)
+    (cc : Rd_entry_d χ χ j) (xb : Rd_entry_d ξ β j)
+    (ot : M.IsOrdinal t) (lt : Ja_value_d P t T) (ft : M.mem f T)
+    (fn : M.IsSetFunctionFromTo I f χ ξ) (onto : M.IsSetSurjectiveOnto I f χ ξ) :
+    M.mem b t :=
+  collapse_below Z col.ordinal col.level (col.emb.bounded_l k (ja_value_trans_l K₀ col.level) tx)
+    cut cb cc xb ot lt ft fn onto
 
 theoremₛ AdjacentGrades.code (hw : M.IsOmega w)
     (pair : AdjacentGrades k w P μ X A L n m G H F)

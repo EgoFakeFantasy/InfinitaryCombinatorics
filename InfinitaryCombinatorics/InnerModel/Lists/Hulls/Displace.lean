@@ -64,25 +64,28 @@ theoremₛ later_seed (am : M.mem a μ) (ce : Oc_club_d μ E) :
     (fun t => (reg.isCardinal.1.mem bm).transitive _ (t.resolve_right bc) _ ac)
   exact ⟨b,y,ab,bm,ye,by'⟩
 
-theoremₛ tail_moves (ux : M.MemberSubset U₀ X₀)
+/-- A single threshold for all gap shifts. The comparison map on a window
+may be a restriction of the original seed shift. -/
+def ShiftControl (k : M.Models KP) (X G F s p l N μ β c : M.Domain) : Prop :=
+  ∀ a b f, M.mem c a → Ot_shift_d (kp_pair_l k) μ a b f →
+    ∃ j B, WindowMap k X G F s p X G F p l j ∧
+      (∀ x, M.mem x β → Rd_entry_d x x j) ∧
+      Oc_club_d μ B ∧ (∀ x, M.mem x B → Rd_entry_d x x j) ∧
+      ∀ i t y z, Rd_entry_d i t f → Rd_entry_d i y N → Rd_entry_d t z N → Rd_entry_d y z j
+
+theoremₛ packed_control (ux : M.MemberSubset U₀ X₀)
     (data : WindowData k X G F s μ p l) (xt : M.mem X T) (gt : M.mem G T)
     (ft : M.mem F T) (pt : M.mem p T) (sd : M.MemberSubset s d)
     (ld : M.MemberSubset l d) (bd : M.MemberSubset β d) (bm : M.MemberSubset β μ) :
-    ∃ δ, M.mem δ μ ∧ MovingSeeds k X G F s p l run.N δ μ β := by
+    ∃ δ, M.mem δ μ ∧ ShiftControl k X G F s p l run.N μ β δ := by
   have st := run.stage_l Z
   have ct := (st.level.closed_l K₀).1
   haveₛ⟨z,zt,tag⟩ := pack_window Z ct xt gt ft pt
   have leg := (run.leg_l Z).base_l Z ux
   obtainₛ P,ran := ⟪ranₛ(run.f)⟫ via (leg.1.inject_l Z).1
   haveₛ⟨c,cm,fixed⟩ := run.threshold_l Z hw ux ran zt
-  haveₛ⟨δ,dm,cd⟩ := reg.isLimitOrdinal.2.2 c cm
-  refine ⟨δ,dm,?_⟩
-  intro a am ad E ce
-  have ca := (reg.isCardinal.1.compare_eq_l Z.1 dm am).elim (fun eq => eq ▸ cd)
-    (fun t => (reg.isCardinal.1.mem am).transitive _ (t.resolve_right ad) _ cd)
-  haveₛ⟨b,y,ab,bm',ye,by'⟩ := later_seed C hw wm reg run am ce
-  obtainₛ α,step := ⟪succₛ(μ)⟫
-  haveₛ⟨f,_,_,gap,_⟩ := ot_gap_reindex_l I Z reg ab bm' step
+  refine ⟨c,cm,?_⟩
+  intro a b f ca gap
   haveₛ⟨g,act⟩ := run.history.seed_shift_l Z run.empty run.root run.tip run.leg ux
     run.length reg run.res ran gap
   have base := act.base_l Z st leg.2.1
@@ -91,11 +94,31 @@ theoremₛ tail_moves (ux : M.MemberSubset U₀ X₀)
   haveₛ⟨j,map,maps⟩ := fixed_window C data m base.trans ct tag (fixed ca gap act)
     (fun _ h => low _ (sd _ h)) (fun _ h => low _ (ld _ h))
   haveₛ⟨B,cb,fix⟩ := run.fixed_tail_l C hw wm reg gap act
-  refine ⟨j,B,map,fun x xb => maps _ (bm _ xb) _ (low _ (bd _ xb)),cb,
-    fun x xB => maps _ (cb.1.1 _ xB) _ (fix x xB),?_,?_⟩
-  · intro i ia x ix
-    exact maps _ (run.column.bound_l ix).2 _ (act.2.2.2 i i x x (gap.fix_l I ia) ix ix)
-  · intro x ax
-    exact ⟨y,ye,maps _ (run.column.bound_l ax).2 _ (act.2.2.2 a b x y (gap.move_l I) ax by')⟩
+  exact ⟨j,B,map,fun x xb => maps _ (bm _ xb) _ (low _ (bd _ xb)),cb,
+    fun x xB => maps _ (cb.1.1 _ xB) _ (fix x xB),
+    fun _ _ _ _ ij ix jy => maps _ (run.column.bound_l ix).2 _ (act.2.2.2 _ _ _ _ ij ix jy)⟩
+
+theoremₛ controlled_moves {c : M.Domain} (cm : M.mem c μ)
+    (control : ShiftControl k X G F s p l run.N μ β c) :
+    ∃ δ, M.mem δ μ ∧ MovingSeeds k X G F s p l run.N δ μ β := by
+  haveₛ⟨δ,dm,cd⟩ := reg.isLimitOrdinal.2.2 c cm
+  refine ⟨δ,dm,?_⟩
+  intro a am ad E ce
+  have ca := (reg.isCardinal.1.compare_eq_l Z.1 dm am).elim (fun eq => eq ▸ cd)
+    (fun t => (reg.isCardinal.1.mem am).transitive _ (t.resolve_right ad) _ cd)
+  haveₛ⟨b,y,ab,bm',ye,by'⟩ := later_seed C hw wm reg run am ce
+  obtainₛ α,step := ⟪succₛ(μ)⟫
+  haveₛ⟨f,_,_,gap,_⟩ := ot_gap_reindex_l I Z reg ab bm' step
+  haveₛ⟨j,B,map,low,cb,fix,moves⟩ := control a b f ca gap
+  exact ⟨j,B,map,low,cb,fix,fun i ia x ix => moves _ _ _ _ (gap.fix_l I ia) ix ix,
+    fun x ax => ⟨y,ye,moves _ _ _ _ (gap.move_l I) ax by'⟩⟩
+
+theoremₛ tail_moves (ux : M.MemberSubset U₀ X₀)
+    (data : WindowData k X G F s μ p l) (xt : M.mem X T) (gt : M.mem G T)
+    (ft : M.mem F T) (pt : M.mem p T) (sd : M.MemberSubset s d)
+    (ld : M.MemberSubset l d) (bd : M.MemberSubset β d) (bm : M.MemberSubset β μ) :
+    ∃ δ, M.mem δ μ ∧ MovingSeeds k X G F s p l run.N δ μ β := by
+  haveₛ⟨_,cm,control⟩ := packed_control C hw wm reg run ux data xt gt ft pt sd ld bd bm
+  exact controlled_moves C hw wm reg run cm control
 
 end InfinitaryCombinatorics.DoddJensen.Guessing

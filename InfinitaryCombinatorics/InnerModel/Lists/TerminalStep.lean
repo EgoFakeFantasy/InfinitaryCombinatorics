@@ -30,16 +30,12 @@ variable (hw : M.IsOmega w) (inf : M.IsInfiniteCardinal I w χ)
     (first : FirstReaching k w μ r F β s d a Y)
 include hw inf next club succ rr rm rows lim cb bm first
 
-theoremₛ LastRegular.terminal (last : LastRegular (M := M) χ μ J R F β a Y c W)
-    (lo : LowerRows (M := M) χ μ J R F β a)
-    (lc : M.IsLimitOrdinal χ) (rb : M.mem r β) (mul : M.IsOrdinalMultiplication I β w β)
-    (early : EarlySubsets I A β W) (miss : MissesCuts I χ A β) :
-    M.SuccessorOf a c ∧ Ja_step_d F W Y := by
-  haveₛ⟨_,oc,cw,ok,charts,alt⟩ := last
+theoremₛ LastRegular.alternatives (last : LastRegular (M := M) χ μ J R F β a Y c W) :
+    W = Y ∨ (M.SuccessorOf a c ∧ Ja_step_d F W Y) := by
+  haveₛ⟨_,oc,cw,_,charts,alt⟩ := last
   rcases alt with ⟨_,eq,_⟩ | ⟨ca,P,step,bad⟩
-  · obtain rfl := Z.1.eq_of_same_members W Y eq
-    haveₛ⟨U,eu,short⟩ := first.short C hw lc cb rb mul rows lo ok early
-    exact (miss U eu short).elim
+  · exact .inl (Z.1.eq_of_same_members W Y eq)
+  right
   have cmp := first.2.2.1
   have oa := (cmp.1.level_l Z).1
   haveₛ⟨t,ot,sc⟩ := KP.ordinal_successor_l k oc
@@ -62,5 +58,17 @@ theoremₛ LastRegular.terminal (last : LastRegular (M := M) χ μ J R F β a Y 
     exact (reg.avoids xt un).elim
   · exact (KP.mem_irrefl_d k a (((sc a).mp at').elim (fun ac => oa.transitive _ ca _ ac)
       (fun eq => Z.1.eq_of_same_members _ _ eq ▸ ca))).elim
+
+theoremₛ LastRegular.terminal (last : LastRegular (M := M) χ μ J R F β a Y c W)
+    (lo : LowerRows (M := M) χ μ J R F β a)
+    (lc : M.IsLimitOrdinal χ) (rb : M.mem r β) (mul : M.IsOrdinalMultiplication I β w β)
+    (early : EarlySubsets I A β W) (miss : MissesCuts I χ A β) :
+    M.SuccessorOf a c ∧ Ja_step_d F W Y := by
+  rcases last.alternatives C hw inf next club succ rr rm rows lim cb bm first with eq | step
+  · have ok := last.2.2.2.1
+    subst W
+    haveₛ⟨U,eu,short⟩ := first.short C hw lc cb rb mul rows lo ok early
+    exact (miss U eu short).elim
+  exact step
 
 end InfinitaryCombinatorics.DoddJensen.Guessing

@@ -35,10 +35,12 @@ include site
 
 variable (frame : WindowFrame k s μ β X T G F)
 include frame in
-theoremₛ WindowFrame.zero (sb : M.MemberSubset s β)
+theoremₛ WindowFrame.zero_with
     (cf : M.IsCofinality I ν β) (wn : M.mem w ν)
-    (ux : M.MemberSubset U₀ X₀) (it : Dj_iterate_d k d X₀ U₀ μ μ T V)
-    (step : Ja_step_d P X T) (bd : M.MemberSubset β d)
+    (compress : ∀ p, WindowData k X G F s μ p i →
+      ∃ D K, M.MemberSubset D μ ∧ M.CardinalLessOrEqual I D w ∧
+        WindowHull (M := M) X G F s D p i K ∧
+        ∀ x, M.mem x β → Unavoidable (M := M) X G F s μ p i x → M.mem x K)
     (empty : ∀ z, ¬ M.mem z i) (hit : UniformFill (M := M) X G F s μ β i) :
     PlainFill (M := M) X G s β := by
   haveₛ⟨p,px,force⟩ := hit
@@ -47,10 +49,7 @@ theoremₛ WindowFrame.zero (sb : M.MemberSubset s β)
   have wx := tx _ frame.top _ wm
   have im : M.MemberSubset i μ := fun _ h => (empty _ h).elim
   have a := frame.data C site im px
-  haveₛ⟨_,xt,xt'⟩ := ja_step_spec_l K₀ step
-  haveₛ⟨D,K,_,small,⟨U,u,h⟩,read⟩ := countable_seeds C site.omega wm site.regular ux it a
-    xt' frame.old frame.new (xt _ px) (fun _ v => bd _ (sb _ v)) (fun _ v => (empty _ v).elim)
-    bd (site.regular.isCardinal.1.transitive _ site.bm)
+  haveₛ⟨D,K,_,small,⟨U,u,h⟩,read⟩ := compress p a
   have su := countable_hull C site.omega (tx _ wx) tx a.closed a.high empty u
   obtainₛ E,un := ⟪D ∪ U⟫
   have inf : M.IsInfiniteCardinal I w w := ⟨ZF.omega_cardinal_l I Z site.omega,
@@ -63,6 +62,21 @@ theoremₛ WindowFrame.zero (sb : M.MemberSubset s β)
   intro W closed sub ew x xb
   exact h.2.2.2.2 W sub (fun _ y => ew _ ((un _).mpr (.inl y)))
     (fun _ y => ew _ ((un _).mpr (.inr y))) closed _ (read x xb (force x xb))
+
+include frame in
+theoremₛ WindowFrame.zero (sb : M.MemberSubset s β)
+    (cf : M.IsCofinality I ν β) (wn : M.mem w ν)
+    (ux : M.MemberSubset U₀ X₀) (it : Dj_iterate_d k d X₀ U₀ μ μ T V)
+    (step : Ja_step_d P X T) (bd : M.MemberSubset β d)
+    (empty : ∀ z, ¬ M.mem z i) (hit : UniformFill (M := M) X G F s μ β i) :
+    PlainFill (M := M) X G s β := by
+  refine frame.zero_with C site cf wn ?_ empty hit
+  intro p data
+  haveₛ⟨_,xt,xt'⟩ := ja_step_spec_l K₀ step
+  exact countable_seeds C site.omega (site.wm C) site.regular ux it data
+    xt' frame.old frame.new (xt _ data.param) (fun _ v => bd _ (sb _ v)) (fun _ v => (empty _ v).elim)
+    bd (site.regular.isCardinal.1.transitive _ site.bm)
+
 include pair
 theoremₛ WindowSite.zero_input (sb : M.MemberSubset s β)
     (cf : M.IsCofinality I ν β) (wn : M.mem w ν)

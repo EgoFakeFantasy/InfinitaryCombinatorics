@@ -41,7 +41,8 @@ structure ProgramCase (k : M.Models KP) (w χ μ β s P X Y : M.Domain) : Prop w
   cofinality : ∃ ν, M.IsCofinality (kp_pair_l k) ν β ∧ M.mem w ν
   run : ∃ d X₀ U₀ V, M.MemberSubset U₀ X₀ ∧ Dj_iterate_d k d X₀ U₀ μ μ Y V ∧
     M.MemberSubset β d
-  missed : ∃ A Q, TraceBoard (kp_pair_l k) χ μ P s A Q ∧ NoTrace k χ Q β
+  missed : ∃ A Q, TraceBoard (kp_pair_l k) χ μ P s A Q ∧
+    ∀ H, ShortClub (kp_pair_l k) χ β H → ¬ ListTraces (kp_pair_l k) Q β H
 
 variable (env : ProgramCase k w χ μ β s P X Y) (dst : Ra_measured_m k w μ P X Y O)
 include env dst
@@ -73,7 +74,6 @@ theoremₛ Guard.no_cover (good : Guard (M := M) P μ s X Y dst.G β R)
         (frame.zero C site env.below cf wn ux it dst.step bd empty hit))
   have ob := site.cut.1.1
   apply no H short
-  apply ListTraces.late _ ob
   intro ξ xb acc B xo
   haveₛ⟨l,li,U,u,seg⟩ := (read ξ).mp (short.1.1.2 _ xb acc)
   haveₛ⟨K,hi,lo⟩ := u

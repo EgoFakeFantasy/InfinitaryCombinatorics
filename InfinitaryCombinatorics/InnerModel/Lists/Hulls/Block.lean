@@ -26,21 +26,12 @@ local_alias "K₀" => ZF.models_kpi_l Z
 
 variable {U₀ X₀ P g : M.Domain}
 
-theoremₛ countable_seeds (hw : M.IsOmega w) (wm : M.mem w μ) (reg : M.IsRegularCardinal I μ)
-    (ux : M.MemberSubset U₀ X₀) (it : Dj_iterate_d k d X₀ U₀ μ μ T V)
-    (data : WindowData k X G F s μ p l) (xt : M.mem X T) (gt : M.mem G T)
-    (ft : M.mem F T) (pt : M.mem p T) (sd : M.MemberSubset s d)
-    (ld : M.MemberSubset l d) (bd : M.MemberSubset β d) (bm : M.MemberSubset β μ) :
+theoremₛ controlled_seeds (hw : M.IsOmega w) (wm : M.mem w μ) (reg : M.IsRegularCardinal I μ)
+    (run : Dj_high_run_m k d X₀ U₀ μ T V) (data : WindowData k X G F s μ p l)
+    (dm : M.mem δ μ) (control : ShiftControl k X G F s p l run.N μ β δ) :
     ∃ D K, M.MemberSubset D μ ∧ M.CardinalLessOrEqual I D w ∧
       WindowHull (M := M) X G F s D p l K ∧
       ∀ x, M.mem x β → Unavoidable (M := M) X G F s μ p l x → M.mem x K := by
-  obtain ⟨run⟩ := it.run_l Z
-  have st := run.stage_l Z
-  have ct := (st.level.closed_l K₀).1
-  haveₛ⟨z,zt,tag⟩ := pack_window Z ct xt gt ft pt
-  have leg := (run.leg_l Z).base_l Z ux
-  obtainₛ P,ran := ⟪ranₛ(run.f)⟫ via (leg.1.inject_l Z).1
-  haveₛ⟨δ,dm,fixed⟩ := run.threshold_l Z hw ux ran zt
   haveₛ⟨i,B,im,di,lim,small,part⟩ := oc_shift_block_l I Z hw wm reg dm
   have sub : M.MemberSubset B μ := fun _ h => reg.isCardinal.1.transitive _ im _ (((part _).mp h).1)
   haveₛ⟨K,D,code,kd⟩ := column_exists Z data run.column sub
@@ -62,14 +53,19 @@ theoremₛ countable_seeds (hw : M.IsOmega w) (wm : M.mem w μ) (reg : M.IsRegul
   refine compress_column Z data run.column hw reg im di lim tail part ?_
     ⟨E,cols,h⟩ ⟨D,code,kd⟩ (force E ce H h)
   intro a b f da gap
-  haveₛ⟨g,act⟩ := run.history.seed_shift_l Z run.empty run.root run.tip run.leg ux
-    run.length reg run.res ran gap
-  have base := act.base_l Z st leg.2.1
-  have m : Ra_delta_map_d k T T g := ⟨base.inject_l Z,fun {_ _} => base.delta_l Z⟩
-  have low y (yd : M.mem y d) := act.2.2.1 y ((ran y).mpr ⟨y,leg.2.2.2 y yd⟩)
-  haveₛ⟨j,map,maps⟩ := fixed_window C data m base.trans ct tag (fixed da gap act)
-    (fun _ h => low _ (sd _ h)) (fun _ h => low _ (ld _ h))
-  exact ⟨j,map,maps _ (bm _ xb) _ (low _ (bd _ xb)),
-    fun a b y z ab ay bz => maps _ (run.column.bound_l ay).2 _ (act.2.2.2 a b y z ab ay bz)⟩
+  haveₛ⟨j,_,map,low,_,_,moves⟩ := control a b f da gap
+  exact ⟨j,map,low _ xb,moves⟩
+
+theoremₛ countable_seeds (hw : M.IsOmega w) (wm : M.mem w μ) (reg : M.IsRegularCardinal I μ)
+    (ux : M.MemberSubset U₀ X₀) (it : Dj_iterate_d k d X₀ U₀ μ μ T V)
+    (data : WindowData k X G F s μ p l) (xt : M.mem X T) (gt : M.mem G T)
+    (ft : M.mem F T) (pt : M.mem p T) (sd : M.MemberSubset s d)
+    (ld : M.MemberSubset l d) (bd : M.MemberSubset β d) (bm : M.MemberSubset β μ) :
+    ∃ D K, M.MemberSubset D μ ∧ M.CardinalLessOrEqual I D w ∧
+      WindowHull (M := M) X G F s D p l K ∧
+      ∀ x, M.mem x β → Unavoidable (M := M) X G F s μ p l x → M.mem x K := by
+  obtain ⟨run⟩ := it.run_l Z
+  haveₛ⟨δ,dm,control⟩ := packed_control C hw wm reg run ux data xt gt ft pt sd ld bd bm
+  exact controlled_seeds C hw wm reg run data dm control
 
 end InfinitaryCombinatorics.DoddJensen.Guessing
