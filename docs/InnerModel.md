@@ -8,6 +8,13 @@ open InfinitaryCombinatorics.DoddJensen
 #check covering_derives
 #check covering_ssh_iff
 #check ssh
+#check coreBounds_derives
+#check core_regular_cof
+#check successorCharts_native_iff
+#check comparisonCapture_derives
+#check powerAgreement_derives
+#check singularSquares_transfer_derives
+#check squareFailure_native_iff
 #check Products.tails_derives
 #check Products.pp_derives
 #check Products.pp_native_iff
@@ -39,6 +46,16 @@ open InfinitaryCombinatorics.DoddJensen
 2. [核心模型中的覆盖族](../InfinitaryCombinatorics/InnerModel/CoreFamily.lean)把 Dodd–Jensen 覆盖与核心模型中的 GCH 结合。对 ℵ₀ < μ < κ，用至多 κ⁺ 个大小至多 μ 的块，逐个包含 κ 的每个大小至多 μ 的子集。[覆盖闭句](../InfinitaryCombinatorics/InnerModel/CoverSentence.lean)和 [SCH](../InfinitaryCombinatorics/InnerModel/SingularArithmetic.lean) 都有原推导核中的证明。
 3. [满集合图模型](../InfinitaryCombinatorics/InnerModel/NativeCover.lean)中，在奇异 κ 处取 μ = (cf κ)⁺ < κ。[原生 PCF 比较](../InfinitaryCombinatorics/PCF/CoverCharacterization.lean)给出 pp(κ) = κ⁺。逆向复用库中的 SSH 单块覆盖定理，得到闭句与 SSH 的等价。这一步同时覆盖可数共尾和 aleph 不动点。
 4. [严格覆盖数](../InfinitaryCombinatorics/InnerModel/StrictSentence.lean)在 1 < σ ≤ cf κ < θ ≤ κ 时为 cov(κ,κ,θ,σ) = κ⁺。块、请求、所选子族的大小分别严格小于 κ、θ、σ。对 ℵ₀ ≤ μ < κ，[包含共尾性](../InfinitaryCombinatorics/InnerModel/InclusionSentence.lean)在 cf κ ≤ μ 时为 κ⁺，否则为 κ。μ = ω 的上界通过分段和组装得到。
+
+### 核心模型、图表与平方
+
+记 $K$ 为 Dodd–Jensen 核心模型。以下带额外前提的结论均明确指出前提。
+
+* [共尾数比较](../InfinitaryCombinatorics/InnerModel/CoreBounds.lean)与[原生读回](../InfinitaryCombinatorics/InnerModel/NativeCore.lean)在无含可测基数的内模型时，证明每个极限序数满足
+  $\operatorname{cf}^V(\alpha)\le |\operatorname{cf}^K(\alpha)|^V\le\max(\aleph_1,\operatorname{cf}^V(\alpha))$。若 $\alpha$ 在 $K$ 中正则，且 $|\alpha|^V>\aleph_1$，则其外部共尾数等于外部基数。每个奇异基数在 $K$ 中仍奇异且后继正确。
+* 同一前提下，[后继区域](../InfinitaryCombinatorics/InnerModel/SuccessorCharts.lean)在奇异 $\kappa$ 处给出 $H=H^K_{\kappa^+}$ 和两张属于 $K$ 的表。每一行及每个真前缀属于 $H$。在非零指标 $\beta$ 处，第二行函数是第一行单射 $\beta\to\kappa$ 的左逆。[逐图解释](../InfinitaryCombinatorics/InnerModel/NativeCharts.lean)保留两张表和同一承载结构。
+* [幂集比较](../InfinitaryCombinatorics/InnerModel/PowerAgreement.lean)在 ZFC 内证明，对不可数基数 $\kappa$ 和 $\theta=(\kappa^+)^K$，$\mathcal P(\kappa)^K\subseteq L$、$H^K_\theta\subseteq L$ 和 $H^K_\theta\in L$ 等价。任一条件给出 $\theta=(\kappa^+)^L$ 及此处的 $L$ 平方图。[比较层捕获](../InfinitaryCombinatorics/InnerModel/ComparisonCapture.lean)在 ZFC 内将 $K\ne L$ 化为任意指定界之上存在同一含参可迭代层，其生成的内类对给定集合中的全部参数与 $K$ 成员关系一致。
+* [相对化](../InfinitaryCombinatorics/InnerModel/CoreRelativization.lean)作用于任意闭句。[平方传输](../InfinitaryCombinatorics/InnerModel/SingularSquare.lean)在无含可测基数的内模型时使用 $K$ 内部的奇异平方作为前提。另可逐点由上述幂集条件直接获得平方。[平方失败的见证](../InfinitaryCombinatorics/InnerModel/NativeObstruction.lean)包含 $K\setminus L$ 中的 $\kappa$ 子集和同一指标 $(\kappa^+)^L$ 上的两张非构造函数图。这里没有断言 $K$ 在所有奇异基数处都满足平方。
 
 ### 乘积、伪幂和幂运算
 
@@ -106,6 +123,16 @@ open InfinitaryCombinatorics.DoddJensen
 3. [Strict covers](../InfinitaryCombinatorics/InnerModel/NativeStrict.lean) have value κ⁺ for 1 < σ ≤ cf κ < θ ≤ κ, with strict cutoffs κ, θ, σ. For ℵ₀ ≤ μ < κ, [inclusion cofinality](../InfinitaryCombinatorics/InnerModel/NativeInclusion.lean) is κ⁺ if cf κ ≤ μ and κ otherwise. The countable case uses internal slicing and assembly.
 4. [PCF applications](../InfinitaryCombinatorics/InnerModel/PcfConsequences.lean) use global equivalences with the cover sentence for the full progressive spectrum, nested closed initial generators, and true cofinalities modulo proper ideals seeing the tails. Distinct factors determine the spectrum size. One counterexample to this size law already implies an inner model with a measurable. In arbitrary models all cardinal and function-space assertions remain internal. The native equivalences use the full graph universe.
 5. [Star selection](../InfinitaryCombinatorics/InnerModel/NativeStars.lean) treats arbitrary open covers of Ψ-spaces of AD families with uncountable size cofinality. The star-Menger and star-Hurewicz thresholds are 𝔡 and 𝔟 respectively. The [two implications of the separation](../InfinitaryCombinatorics/InnerModel/NativeSeparation.lean) transfer separately. Existence of a strongly star-Menger space failing star-Hurewicz implies 𝔟 < 𝔡 in ZFC. For the converse the support bound at 𝔟 suffices. The witness has size 𝔟. It need not be maximal.
+
+### The core model, enumeration tables and square
+
+Let $K$ be the Dodd–Jensen core model.
+
+* [Cofinality bounds](../InfinitaryCombinatorics/InnerModel/CoreBounds.lean) and [their native interpretation](../InfinitaryCombinatorics/InnerModel/NativeCore.lean) give
+  $\operatorname{cf}^V(\alpha)\le |\operatorname{cf}^K(\alpha)|^V\le\max(\aleph_1,\operatorname{cf}^V(\alpha))$ for all limit ordinals if there is no inner model with a measurable. In particular, a regular of $K$ of ambient size above $\aleph_1$ has ambient cofinality equal to that size. Every singular cardinal stays singular in $K$ with the correct successor.
+* Under the same hypothesis, [successor charts](../InfinitaryCombinatorics/InnerModel/SuccessorCharts.lean) provide $H=H^K_{\kappa^+}$ and two tables in $K$ at each singular $\kappa$. All entries and proper prefixes belong to $H$. At every nonzero $\beta$ the second map retracts the injection $\beta\to\kappa$ from the first table. [Readback](../InfinitaryCombinatorics/InnerModel/NativeCharts.lean) keeps the same graphs and carrier throughout.
+* [Power agreement](../InfinitaryCombinatorics/InnerModel/PowerAgreement.lean) proves in ZFC that for uncountable $\kappa$ and $\theta=(\kappa^+)^K$, the conditions $\mathcal P(\kappa)^K\subseteq L$, $H^K_\theta\subseteq L$ and $H^K_\theta\in L$ are equivalent. Any of them gives $\theta=(\kappa^+)^L$ and a square graph there in $L$. [Comparison capture](../InfinitaryCombinatorics/InnerModel/ComparisonCapture.lean) characterizes $K\ne L$ over ZFC by agreement with a single class generated by an iterable stage, on any given set of parameters and above any given ordinal bound.
+* [Relativization](../InfinitaryCombinatorics/InnerModel/CoreRelativization.lean) applies to arbitrary sentences. In the absence of an inner model with a measurable, [transfer](../InfinitaryCombinatorics/InnerModel/SingularSquare.lean) uses singular square **inside** $K$ as a premise. Power agreement suffices for a local conclusion. [Failure witnesses](../InfinitaryCombinatorics/InnerModel/NativeObstruction.lean) include a subset of $\kappa$ in $K\setminus L$ and two nonconstructible graphs at the same index $(\kappa^+)^L$. This leaves open the general construction of square in $K$.
 
 ### Products, pseudopowers and powers
 

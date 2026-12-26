@@ -244,3 +244,44 @@ example (no : ¬ HasInnerMeasurable.{0}) :
 #print axioms InfinitaryCombinatorics.DoddJensen.Tables.factor_native_iff
 #print axioms InfinitaryCombinatorics.DoddJensen.Tables.small_derives
 #print axioms InfinitaryCombinatorics.DoddJensen.Tables.small_native_iff
+
+/-! Cofinalities, charts and the local obstruction at a singular cardinal. -/
+
+example : Derives noMeasurableTheory coreBounds := coreBounds_derives
+example : Derives ZFC (implication (negated coreSuccessors) innerMeasurable) :=
+  coreSuccessors_failure_derives
+example : Derives noMeasurableTheory successorCharts := successorCharts_derives
+example : Derives ZFC powerAgreement := powerAgreement_derives
+example : Derives ZFC comparisonCapture := comparisonCapture_derives
+example : Derives noMeasurableTheory squareFailure := squareFailure_derives
+example : Derives noMeasurableTheory (implication (inK singularSquares) singularSquares) :=
+  singularSquares_transfer_derives
+
+example (no : ¬ HasInnerMeasurable.{u}) {α : Ordinal.{u}}
+    (reg : CofinalityInCore α α) (big : ℵ₁ < α.card) : α.cof = α.card :=
+  core_regular_cof no reg big
+
+example (no : ¬ HasInnerMeasurable.{u}) {κ : Cardinal.{u}}
+    (sing : κ.IsSingular) (agree : SameSubsets κ) : JensenSquare κ :=
+  agree.square no sing
+
+example (no : ¬ HasInnerMeasurable.{u}) {κ : Cardinal.{u}}
+    (sing : κ.IsSingular) (fail : ¬ JensenSquare κ) :
+    SquareDrop κ (Order.succ κ).ord :=
+  singularSquareDrop no κ sing fail
+
+#print axioms InfinitaryCombinatorics.DoddJensen.coreBounds_derives
+#print axioms InfinitaryCombinatorics.DoddJensen.coreSuccessors_failure_derives
+#print axioms InfinitaryCombinatorics.DoddJensen.core_regular_cof
+#print axioms InfinitaryCombinatorics.DoddJensen.successorCharts_derives
+#print axioms InfinitaryCombinatorics.DoddJensen.successorCharts_native_iff
+#print axioms InfinitaryCombinatorics.DoddJensen.powerAgreement_derives
+#print axioms InfinitaryCombinatorics.DoddJensen.powerAgreement_native_iff
+#print axioms InfinitaryCombinatorics.DoddJensen.comparisonCapture_derives
+#print axioms InfinitaryCombinatorics.DoddJensen.comparisonCapture_native_iff
+#print axioms InfinitaryCombinatorics.DoddJensen.singularSquares_transfer_derives
+#print axioms InfinitaryCombinatorics.DoddJensen.singularSquares_transfer
+#print axioms InfinitaryCombinatorics.DoddJensen.SameSubsets.square
+#print axioms InfinitaryCombinatorics.DoddJensen.squareFailure_derives
+#print axioms InfinitaryCombinatorics.DoddJensen.squareFailure_native_iff
+#print axioms InfinitaryCombinatorics.DoddJensen.newSubset_of_failure

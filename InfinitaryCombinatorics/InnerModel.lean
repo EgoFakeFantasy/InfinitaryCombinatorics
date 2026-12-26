@@ -9,6 +9,7 @@ import InfinitaryCombinatorics.InnerModel.Spectrum.NativeCovPP
 import InfinitaryCombinatorics.InnerModel.NativeStars
 import InfinitaryCombinatorics.InnerModel.PsiSpaces
 import InfinitaryCombinatorics.InnerModel.Tables.Native
+import InfinitaryCombinatorics.InnerModel.NativeObstruction
 
 /-! # Dodd–Jensen covering and infinitary combinatorics
 

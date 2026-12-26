@@ -1,5 +1,6 @@
 import InfinitaryCombinatorics.InnerModel.Products.Sentence
 import InfinitaryCombinatorics.InnerModel.PresentedSets
+import InfinitaryCombinatorics.InnerModel.Presentations
 import InfinitaryCombinatorics.InnerModel.NativeStrict
 import InfinitaryCombinatorics.PCF.StrongSpectrum
 
@@ -21,30 +22,9 @@ open InfinitaryCombinatorics.Constructible.Universe
 universe u
 open PCF PcfProject
 
-theorem present (A : V.{u}.Domain) : ∃ X : Type u, Nonempty (Presents X A) := by
-  obtain ⟨k, ck, F, inj, onto⟩ := ZFC.cardinal_rep_l (pairs zf) sg_project_zfc A
-  obtain ⟨κ, rfl⟩ := initial ck
-  let e := Presents.ordinal κ.ord
-  choose f mem edge using fun i => inj.1.2.2 _ (e.point i)
-  refine ⟨Point κ, ⟨⟨f, ?_, ?_⟩⟩⟩
-  · intro i j eq
-    exact e.inj (inj.2 _ _ _ (edge i) (eq.symm ▸ edge j))
-  intro x
-  constructor
-  · intro m
-    obtain ⟨a, am, ax⟩ := onto x m
-    obtain ⟨i, rfl⟩ := (e.mem _).mp am
-    exact ⟨i, inj.1.1.2 _ _ _ ax (edge i)⟩
-  rintro ⟨i, rfl⟩
-  exact mem i
+theorem present (A : V.{u}.Domain) : ∃ X : Type u, Nonempty (Presents X A) := Presents.exists_index A
 
-theorem presentType (X : Type u) : Nonempty (Presents X (ordinals.val (#X).ord)) := by
-  obtain ⟨e⟩ := Cardinal.eq.mp (mk_ord_toType #X)
-  let a := Presents.ordinal (#X).ord
-  refine ⟨⟨fun i => a.code (e.symm i), a.inj.comp e.symm.injective, ?_⟩⟩
-  intro z
-  rw [a.mem]
-  exact ⟨fun ⟨i, m⟩ => ⟨e i, by simpa using m⟩, fun ⟨i, m⟩ => ⟨e.symm i, m⟩⟩
+theorem presentType (X : Type u) : Nonempty (Presents X (ordinals.val (#X).ord)) := Presents.exists_ordinal X
 
 variable {X : Type u} {A R F : V.{u}.Domain} (e : Presents X A)
   {μ : Cardinal.{u}} {a : X → Cardinal.{u}}
