@@ -7,6 +7,7 @@ import InfinitaryCombinatorics.Constructible.MorassTwoExtendTower
 import InfinitaryCombinatorics.Constructible.MorassTwoSpine
 import InfinitaryCombinatorics.Constructible.MorassTwoAtlasDiagram
 import InfinitaryCombinatorics.Constructible.MorassTwoLargeAtlas
+import InfinitaryCombinatorics.Constructible.MorassTwoColumns
 import InfinitaryCombinatorics.Principles.MorassTwo.WidthGap
 import InfinitaryCombinatorics.Principles.MorassTwo.Slide
 import MorassTwoFinite
@@ -47,6 +48,9 @@ import MorassTwoFinite
 * `large_in_L_derives_iff` eliminates both terminal rows. It suffices
   to construct a covering atlas on the same graph rows as more than
   κ⁺ distinct complete paths. Pairwise comparability is automatic.
+* `columnLaw_derives` characterizes the existence of the vertical
+  point rows over a projected limit. `boundedColumnLaw_in_L_derives`
+  supplies them when every internal countable sequence is bounded.
 * `Jensen.MorassTwo.bounded_in_L_derives_iff` reduces the existence
   statement to one using proper stages and bounded pieces.
 
