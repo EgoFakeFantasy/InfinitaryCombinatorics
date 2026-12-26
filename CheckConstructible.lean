@@ -380,6 +380,50 @@ example : Derives ZF (Jensen.Thinning.inL Jensen.MorassTwo.finiteTowers) :=
 #print axioms InfinitaryCombinatorics.Constructible.Coordinates.finite_tower
 #print axioms InfinitaryCombinatorics.Constructible.Universe.finite_tower_in_L
 
+open YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project in
+example : Derives ZFC Jensen.MorassTwo.continuous :=
+  Jensen.MorassTwo.continuous_derives
+
+open YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project in
+example : Derives ZF (Jensen.Thinning.inL Jensen.MorassTwo.continuous) :=
+  Jensen.MorassTwo.continuous_in_L_derives
+
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Initial.grow
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Initial.inclusions
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Prolong_d.post
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Inclusion_d.prolong
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Prolong_d.vertical
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Left_d.inclusion
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Lefts_d.compose
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TowerStep_d.spans
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Space.selectEnd
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.DirectUpper.later
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.DirectUpper.factor
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.DirectUpper.joint
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Left_d.image_product
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.DirectUpper.points
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.DirectUpper.arrows
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.DirectUpper.transition
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.DirectUpper.small_family
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.DirectUpper.lights
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.lower_union
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.DirectUpper.ends
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.OpenTower_d.close_at
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.OpenTower_d.close
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.continuous_derives
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.continuous_in_L_derives
+#print axioms InfinitaryCombinatorics.MorassTwo.Embedding.Prolongs.eq
+#print axioms InfinitaryCombinatorics.MorassTwo.Stages.DirectAt.unique
+#print axioms InfinitaryCombinatorics.Constructible.Drawing.code_eq_iff_fn_eq
+#print axioms InfinitaryCombinatorics.Constructible.Drawing.Reads.prolong_iff
+#print axioms InfinitaryCombinatorics.Constructible.Drawing.ReadsFamily.spans_iff
+#print axioms InfinitaryCombinatorics.Constructible.Drawing.ReadsFamily.cofinal_rows_iff
+#print axioms InfinitaryCombinatorics.Constructible.Drawing.ReadsFamily.direct_iff
+#print axioms InfinitaryCombinatorics.Constructible.Coordinates.openTower_iff
+#print axioms InfinitaryCombinatorics.Constructible.Coordinates.continuous_iff
+#print axioms InfinitaryCombinatorics.Constructible.Coordinates.NativeOpenTower.close
+#print axioms InfinitaryCombinatorics.Constructible.Universe.continuous_in_L
+
 #print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TraceComparison.club
 #print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TraceComparison.width_gap
 #print axioms InfinitaryCombinatorics.Jensen.MorassTwo.System_d.width_gap

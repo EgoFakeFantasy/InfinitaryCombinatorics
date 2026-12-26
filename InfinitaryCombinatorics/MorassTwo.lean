@@ -1,5 +1,6 @@
 import InfinitaryCombinatorics.Constructible.MorassTwoObstruction
 import InfinitaryCombinatorics.Constructible.MorassTwoTowers
+import InfinitaryCombinatorics.Constructible.MorassTwoContinuous
 import InfinitaryCombinatorics.Principles.MorassTwo.WidthGap
 import InfinitaryCombinatorics.Principles.MorassTwo.Slide
 import MorassTwoFinite
@@ -19,6 +20,9 @@ import MorassTwoFinite
   lower entrance. `finiteTowers_in_L_derives` starts at zero and
   constructs towers of every internally finite height.
   `Coordinates.tower_iff` reads and writes the same pair of tables.
+* `continuous_in_L_derives` closes both tables at a continuous limit
+  below κ. `Coordinates.continuous_iff` identifies the prolongations in
+  every native reading of the same extended tables.
 * `Jensen.MorassTwo.bounded_in_L_derives_iff` reduces the existence
   statement to one using proper stages and bounded pieces.
 

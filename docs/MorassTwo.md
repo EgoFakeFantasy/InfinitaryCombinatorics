@@ -34,7 +34,24 @@ $\theta=\kappa^+$、$\mu=\theta^+$。同一套系统使用一张高为 $\theta$�
 
 [有限高度](../Jensen/MorassTwoFiniteTowers.lean)用模型自己的 $\omega$ 归纳。
 `finiteTowers_in_L_derives` 断言对每个内部自然数 $n$，存在上层末指标为 $n$ 的塔。
-逐个有限长度的存在性不自动给出相容的极限塔，还须构造极限行及覆盖终行的有向片段。
+
+### 同步的连续极限
+
+[连续极限定理](../Jensen/MorassTwoContinuous.lean)假设已有上表的长度 $H$ 和下图的高度
+$\theta$ 都是小于 $\kappa$ 的非零极限序数。上表的旧端点在 $\theta$ 中严格递增且共尾，
+每对旧端点间都具有全部左支。两表满足原来的小性界。结论同时添上第 $H$ 行和
+第 $\theta$ 行，保留原来每个单元和全部左支。允许可数共尾数。
+
+- [下图的包含映射](../Jensen/MorassTwoInitialMaps.lean)直接从有向性与初段唯一性推出。
+  在极限行把命中两个点的箭头分解到同一行，即可证明固定初段的覆盖。
+- [上图的共同分解](../Jensen/MorassTwoUpperCommon.lean)先把两个旧表示移到同一较晚行，
+  再用该行到极限行的包含嵌入。[覆盖证明](../Jensen/MorassTwoUpperLimit.lean)
+  也包含终点为新行的下层箭头。将它在旧端点分解，后因子决定左支。
+- [小性](../Jensen/MorassTwoUpperWidth.lean)计数模型内选出的实际编码。
+  [双向读回](../InfinitaryCombinatorics/Constructible/MorassTwoContinuous.lean)用同一张图
+  比较点的标号及下层箭头在整个源行上的函数。每条旧嵌入的[延长](../InfinitaryCombinatorics/Principles/MorassTwo/Direct.lean)在新目标处唯一。
+
+这一结论处理给定相容塔的连续极限。仍须产生相容的长链并解决非连续阶段和终行的覆盖。
 
 ### 哪些初段不能用
 
@@ -143,8 +160,32 @@ satisfies the same invariant.
 [Finite towers](../Jensen/MorassTwoFiniteTowers.lean) uses induction on the
 model's own $\omega$. The sentence in `finiteTowers_in_L_derives` gives a
 tower with last upper index $n$ for each internal natural number $n$.
-Constructing a compatible limit and directed pieces for the terminal
-row requires further arguments.
+
+### Simultaneous continuous limits
+
+The [continuous limit theorem](../Jensen/MorassTwoContinuous.lean) takes
+two nonzero limit heights $H,\theta<\kappa$. The upper endpoints increase
+strictly and are cofinal in $\theta$. Assume all left branches between
+old endpoints and the usual smallness bounds. Both rows are appended,
+preserving every old cell and all left branches. Countable cofinality is allowed.
+
+- [Lower inclusions](../Jensen/MorassTwoInitialMaps.lean) follow from
+  directedness and initial agreement. At a limit, factor the two hits
+  through a common later row to cover a whole initial interval.
+- [Common upper factors](../Jensen/MorassTwoUpperCommon.lean) move
+  the old representatives to one later row, then use the inclusion into
+  the limit. For [coverage](../Jensen/MorassTwoUpperLimit.lean) of an
+  arrow ending at the new row, factor it at an old endpoint. The second
+  factor determines the left embedding.
+- [Smallness](../Jensen/MorassTwoUpperWidth.lean) counts selected codes
+  inside the model. The [two-way reading](../InfinitaryCombinatorics/Constructible/MorassTwoContinuous.lean)
+  compares labels and full lower arrow functions on one drawing.
+  Each old embedding has a [unique prolongation](../InfinitaryCombinatorics/Principles/MorassTwo/Direct.lean)
+  to the new target.
+
+This closes a given compatible tower at a continuous limit. Constructing
+a long chain and covering discontinuous stages and the terminal row
+require further arguments.
 
 ### Obstruction to a shared initial segment
 

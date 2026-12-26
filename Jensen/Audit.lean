@@ -3,6 +3,7 @@ import StrongGuessExistence
 import MorassTwoLevelPieces
 import MorassTwoWidthGap
 import MorassTwoFiniteTowers
+import MorassTwoContinuous
 import MorassTwoCriterion
 import MorassTwoExtension
 import MorassTwoFinite
@@ -334,6 +335,30 @@ run_elab do
     `InfinitaryCombinatorics.Jensen.MorassTwo.finite_towers,
     `InfinitaryCombinatorics.Jensen.MorassTwo.finiteTowers_derives,
     `InfinitaryCombinatorics.Jensen.MorassTwo.finiteTowers_in_L_derives,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.Initial.grow,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.Initial.inclusions,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.Prolong_d.post,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.Inclusion_d.prolong,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.Prolong_d.vertical,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.Left_d.inclusion,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.Lefts_d.compose,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.TowerStep_d.spans,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.Space.selectEnd,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.DirectUpper.later,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.DirectUpper.factor,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.DirectUpper.joint,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.Left_d.image_product,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.DirectUpper.points,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.DirectUpper.arrows,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.DirectUpper.transition,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.DirectUpper.small_family,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.DirectUpper.lights,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.lower_union,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.DirectUpper.ends,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.OpenTower_d.close_at,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.OpenTower_d.close,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.continuous_derives,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.continuous_in_L_derives,
     `InfinitaryCombinatorics.Jensen.MorassTwo.prepare_derives,
     `InfinitaryCombinatorics.Jensen.MorassTwo.prepare_in_L_derives,
     `InfinitaryCombinatorics.Jensen.MorassTwo.levelTest_derives,
