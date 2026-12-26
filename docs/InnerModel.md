@@ -496,7 +496,7 @@ The [object proofs](../InfinitaryCombinatorics/InnerModel/Tables/Statements.lean
   The book uses square in $K$ to obtain square at singular cardinals. The proof here does not assume square in $K$.
   书中以 $K$ 内的平方推出奇异基数上的平方。这里的推导没有假设 $K$ 内的平方。
 
-- [YesMetaZFC, Dodd–Jensen covering](https://github.com/lanxinge/YesMetaZFC/blob/e7fb9012b45134b4428302a5e3398064c94c596b/YesMetaZFC/SetTheory/InnerModel/DoddJensen/CoveringTheorem.lean) · [GCH in the core model](https://github.com/lanxinge/YesMetaZFC/blob/e7fb9012b45134b4428302a5e3398064c94c596b/YesMetaZFC/SetTheory/InnerModel/DoddJensen/CoreGCH.lean)
+- [YesMetaZFC, Dodd–Jensen covering](https://github.com/lanxinge/YesMetaZFC/blob/7c3c00a3e12d30cc6026a53c7613f764ed708cc8/YesMetaZFC/SetTheory/InnerModel/DoddJensen/CoveringTheorem.lean) · [GCH in the core model](https://github.com/lanxinge/YesMetaZFC/blob/7c3c00a3e12d30cc6026a53c7613f764ed708cc8/YesMetaZFC/SetTheory/InnerModel/DoddJensen/CoreGCH.lean)
 - [Tsaban, Combinatorial aspects of selective star covering properties in Ψ-spaces](https://arxiv.org/abs/1405.7208), Theorems 2.1 and 2.2, Corollary 2.6 and Theorem 3.2.
 - [Native PCF library and provenance · 原生 PCF 及来源](PCF.md) · [MAD and Ψ-spaces · MAD 与 Ψ 空间](MAD.md)
 
