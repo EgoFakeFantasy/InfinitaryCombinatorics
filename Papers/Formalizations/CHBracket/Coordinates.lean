@@ -50,7 +50,7 @@ theorem fair : Fair K.schedule := by
   have inj : Function.Injective g :=
     fun _ _ e => congrArg Prod.snd (K.code.symm.injective (congrArg Fin.val e))
   exact (Cardinal.mk_nat ▸ (Cardinal.mk_le_of_injective inj) : Cardinal.aleph0 ≤ Cardinal.mk (Fin n))
-    |>.not_gt (Cardinal.lt_aleph0_of_finite _)
+    |>.not_gt (Cardinal.mk_lt_aleph0 _)
 
 def support := insert (⊥ : Λ) K.tail
 

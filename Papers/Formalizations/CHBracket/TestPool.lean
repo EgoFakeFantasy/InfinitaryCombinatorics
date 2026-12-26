@@ -88,7 +88,7 @@ theorem Good.onto (good : Good s t T) (a : X) :
     obtain ⟨z,hz,h⟩ := good.finite_answers a n
     exact ⟨z,hz,h⟩
   have closed (n) : IsClosed (C n) := by
-    apply T.property.1.closed.inter
+    apply T.property.1.isClosed.inter
     simp only [ofPred_forall]
     exact isClosed_iInter fun k => isClosed_iInter fun _ =>
       isClosed_eq (sequence s t k).continuous continuous_const
@@ -120,7 +120,7 @@ theorem perfect_even {W : Tests} (sur : ∀ u, ∃ z ∈ T.val, answers W z = u)
     simpa only [answers,even,join,show (2*k)%2 = 0 by omega,
       show (2*k)/2 = k by omega,↓reduceIte] using h
   have cl : IsClosed D :=
-    T.property.1.closed.inter (isClosed_eq (answers_continuous _) continuous_const)
+    T.property.1.isClosed.inter (isClosed_eq (answers_continuous _) continuous_const)
   obtain ⟨F,pf,ne,inc⟩ :=
     exists_perfect_nonempty_of_isClosed_of_not_countable cl (Sacks.large sub inj)
   exact ⟨⟨F,pf,ne⟩,fun _ h => (inc h).1,fun _ h => (inc h).2⟩

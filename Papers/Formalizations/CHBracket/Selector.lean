@@ -68,7 +68,7 @@ theorem Meets.cofinal {E : OmegaOne → Set X} {G : Set Sacks.Poset} (h : Meets 
     exact ⟨⟨r,hr⟩,hp,hq⟩
   obtain ⟨z,hz⟩ := IsCompact.nonempty_iInter_of_directed_nonempty_isCompact_isClosed
     (fun p : G => p.val.val) dir (fun p => p.val.property.2)
-      (fun p => p.val.property.1.closed.isCompact) (fun p => p.val.property.1.closed)
+      (fun p => p.val.property.1.isClosed.isCompact) (fun p => p.val.property.1.isClosed)
   refine ⟨z,fun ν => ?_⟩
   obtain ⟨S,hs,η,le,sub⟩ := h.2.2 ν
   exact ⟨η,sub (mem_iInter.mp hz ⟨S,hs⟩),le⟩

@@ -108,7 +108,7 @@ theorem uniform [WellFoundedLT I] [Countable I] (fair : Fair π) [Finite C]
   have wh : (W,pairs W) ∈ D := inc (show pairs W ⊆ pairs W from Subset.rfl)
   have good := mx.prop.meet wh acc
   have exists_pair : (pairs W ∩ {p | ∀ a, colors f (v a) p = d}).Nonempty :=
-    nonempty_iff_ne_empty.mpr fun he => mx.prop.proper W (mx.prop.up he.le good)
+    ne_empty_iff_nonempty.mp fun he => mx.prop.proper W (mx.prop.up he.le good)
   obtain ⟨⟨s,t⟩,hp,colors_eq⟩ := exists_pair
   exact ⟨s,t,hp,colors_eq⟩
 

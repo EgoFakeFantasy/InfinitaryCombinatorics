@@ -29,7 +29,7 @@ theorem bit_value (p : M.Star) (j : M.Later) (k : ℕ) :
     M.H (M.bitRow p j k) =
       ⨆ a : {a : Word (k+1) // a (Fin.last k) = true}, cone (M.unitFace p j a.val) := by
   let W := {a : Word (k+1) // a (Fin.last k) = true}
-  have h : #W < κ := (Cardinal.lt_aleph0_of_finite W).trans M.unc
+  have h : #W < κ := (Cardinal.mk_lt_aleph0 W).trans M.unc
   rw [show M.H (M.bitRow p j k) = _ from
     M.presentation.join h (fun a i => cone (M.sample (M.unitFace p j a.val) i))]
   exact iSup_congr fun _ => M.represented _

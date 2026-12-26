@@ -43,7 +43,7 @@ theorem sort : ∃ L : Coordinates Λ, L.Sorted ∧ L.support = K.support := by
     obtain ⟨m,h⟩ := (s _).surjective t
     exact ⟨(K.schedule n,m),congrArg Subtype.val h⟩
   let L : Coordinates Λ := ⟨K.tail,K.omit_first,(Equiv.ofBijective f bij).symm⟩
-  exact ⟨L,fun i => (Subtype.strictMono_coe _).comp (s i).strictMono,rfl⟩
+  exact ⟨L,fun i => (Subtype.val_strictMono _).comp (s i).strictMono,rfl⟩
 
 theorem lift_chart (sort : K.Sorted) {J : Z → Z} (it : Iterated K.schedule J)
     (lip : Tame J) : ChartMap (K.lift J) := by

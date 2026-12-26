@@ -113,7 +113,7 @@ theorem first_sacks : Trace.FirstSacks (K.chart p) := by
       obtain ⟨y,hy⟩ := hT (l hx)
       exact ⟨y,show f y ∈ S.val by rwa [hy],hy⟩))
   let := TopologicalSpace.upgradeIsCompletelyMetrizable X
-  obtain ⟨g,sub,c,hg⟩ := (S.property.1.closed.preimage cont).exists_nat_bool_injection_of_not_countable big
+  obtain ⟨g,sub,c,hg⟩ := (S.property.1.isClosed.preimage cont).exists_nat_bool_injection_of_not_countable big
   obtain ⟨r,hr,inc⟩ := q.val.restrict_range (single_tri c hg) (countable_singleton (⊥ : Λ))
     (fun i hi x => Function.update_of_ne (mt mem_singleton_iff.mpr hi) _ _)
   refine ⟨⟨r,hr.trans q.property⟩,hr,?_⟩

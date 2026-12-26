@@ -28,7 +28,7 @@ theorem restrict (T : Sacks.Poset) {z : X} (hz : z ∈ T.val) (n : ℕ) :
     ∃ S : Sacks.Poset, S ≤ T ∧ ∀ w ∈ S.val, Agree n z w := by
   have h := T.property.1.closure_nhds_inter z hz (PiNat.self_mem_cylinder z n)
     (PiNat.isOpen_cylinder _ z n)
-  rw [((cylinder_closed z n).inter T.property.1.closed).closure_eq] at h
+  rw [((cylinder_closed z n).inter T.property.1.isClosed).closure_eq] at h
   exact ⟨⟨_,h⟩,inter_subset_right,fun _ hw => Agree.of_cylinder hw.1⟩
 
 /-- A finite injective array of paths separates at a common finite level. -/
