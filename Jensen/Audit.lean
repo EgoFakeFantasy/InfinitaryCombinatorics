@@ -6,6 +6,7 @@ import MorassTwoFiniteTowers
 import MorassTwoContinuous
 import MorassTwoLongTowers
 import MorassTwoLevelProjection
+import MorassTwoPivotLaw
 import MorassTwoCriterion
 import MorassTwoExtension
 import MorassTwoFinite
@@ -402,6 +403,32 @@ run_elab do
     `InfinitaryCombinatorics.Jensen.MorassTwo.System_d.project,
     `InfinitaryCombinatorics.Jensen.MorassTwo.levelProjection_derives,
     `InfinitaryCombinatorics.Jensen.MorassTwo.levelProjection_in_L_derives,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.Lefts_d.old,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.Embedding_d.rigid_point,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.Embedding_d.rigid_image,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.SpanLimit.first,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.SpanLimit.old_levels,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.SpanLimit.old_points,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.SpanLimit.old,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.Left_d.post_fixed,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.SpanLimit.lift_arrow,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.SpanLimit.lefts,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.Stages_d.spans,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.Stages_d.old_levels,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.spansLaw_derives,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.spansLaw_in_L_derives,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.PointStep_d.compose,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.Amalgamation_d.point_step,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.UpperDiagram.fixes_factors,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.UpperDiagram.point_steps,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.UpperDiagram.first_move,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.UpperDiagram.unique_pivot,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.pivotLaw_derives,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.pivotLaw_in_L_derives,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.Tower_d.at_index,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.Tower_d.extend_all,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.extendAll_derives,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.extendAll_in_L_derives,
     `InfinitaryCombinatorics.Jensen.MorassTwo.prepare_derives,
     `InfinitaryCombinatorics.Jensen.MorassTwo.prepare_in_L_derives,
     `InfinitaryCombinatorics.Jensen.MorassTwo.levelTest_derives,
