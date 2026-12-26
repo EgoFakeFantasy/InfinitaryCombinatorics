@@ -72,6 +72,22 @@ $\kappa$ 和任意内部请求表 $P$，同时构造长度为 $\kappa$ 的下表
 这里两张表的索引都严格小于 $\kappa$。连续选择没有提供覆盖 $\kappa^+$ 的末阶段，
 也没有给出宽度为 $\kappa^{++}$ 的下图终行。要接上二者，还须安排与终行相容的跳跃和比较。
 
+### 上层的层投影
+
+[层图](../Jensen/MorassTwoProjectMap.lean)只保留 $x<\theta_i$ 的取值，省去端点。
+[投影表](../Jensen/MorassTwoProjectTable.lean)在模型内收集所有这些箭头。
+[共同分解](../Jensen/MorassTwoProjectTriangles.lean)由原嵌入的分解降下，
+[后继覆盖](../Jensen/MorassTwoProjectRows.lean)分别来自左支和右支。
+首行宽度为一时，`projectionLaw_derives` 在 ZF 中给出普通图。
+
+- [应用](../Jensen/MorassTwoLevelProjection.lean)中的 `projected_towers` 从递归起点验证首行，
+  在同一组真初段上给出第三张表。对于给定的完整系统，`System_d.project` 在首行条件下
+  得到普通的简化 morass，且其行宽在一个 club 上严格大于下图相应行宽。
+- [原生投影](../InfinitaryCombinatorics/Principles/MorassTwo/Projected.lean)按源行上的限制比较箭头。
+  [双向读回](../InfinitaryCombinatorics/Constructible/MorassTwoProjection.lean)无须模型外良基性。
+  [三表入口](../InfinitaryCombinatorics/Constructible/MorassTwoProjectedTowers.lean)
+  为 `Universe.projected_tower_in_L`。
+
 ### 哪些初段不能用
 
 [行宽分离](../Jensen/MorassTwoWidthGap.lean)给出 ZFC 中的必要条件。
@@ -228,6 +244,24 @@ Both tables here have indices strictly below $\kappa$. The continuous
 choices supply neither the terminal upper stage covering $\kappa^+$ nor the
 last lower row of width $\kappa^{++}$. The jumps and comparison data must
 still be made compatible with both targets.
+
+### Projection to the level coordinates
+
+The [level graph](../Jensen/MorassTwoProjectMap.lean) records values on $x<\theta_i$,
+omitting the endpoint. The [projection table](../Jensen/MorassTwoProjectTable.lean)
+collects these graphs in the model. [Common factors](../Jensen/MorassTwoProjectTriangles.lean)
+descend from the original embeddings. [Successor covering](../Jensen/MorassTwoProjectRows.lean)
+uses both branches. With first width one, `projectionLaw_derives` gives an ordinary diagram in ZF.
+
+- The [applications](../Jensen/MorassTwoLevelProjection.lean) include `projected_towers`,
+  which checks the first row at the start of the recursion and builds a third table on
+  the same proper stages. Given a full system with first upper width one, `System_d.project`
+  gives a simplified gap-one morass whose widths strictly exceed the corresponding lower
+  widths on a club.
+- The [native projection](../InfinitaryCombinatorics/Principles/MorassTwo/Projected.lean)
+  compares maps on their source rows. The [two-way reading](../InfinitaryCombinatorics/Constructible/MorassTwoProjection.lean)
+  works without external well-foundedness. Use `Universe.projected_tower_in_L` for the
+  [three tables in L](../InfinitaryCombinatorics/Constructible/MorassTwoProjectedTowers.lean).
 
 ### Obstruction to a shared initial segment
 

@@ -62,8 +62,9 @@ theoremₛ TowerAt_d.extend (s : TowerAt_d (pairs Z) κ D U j) (base : Base Z ω
   obtain ⟨_,_,c,t⟩ := h.chain.state _ l
   exact (h.rule _ l m _ _ c).copy t base.ord (past _ l _ _ c)
 
-theoremₛ long_towers (base : Base Z ω κ) (P : M.Domain) :
+theoremₛ long_towers_initial (base : Base Z ω κ) (P : M.Domain) :
     ∃ D U, ProperTables_d (pairs Z) κ D U ∧
+      (∃ e H A, (∀ x, ¬ M.mem x e) ∧ M.SuccessorOf H e ∧ Cell_d U e H A) ∧
       ∀ j, M.mem j κ → TowerAt_d (pairs Z) κ D U j ∧ Respects_d P D U j := by
   obtain ⟨e,D,N,U,H,empty,t⟩ := start_tower base
   have he := t.2.2.2.2.2.1
@@ -73,8 +74,9 @@ theoremₛ long_towers (base : Base Z ω κ) (P : M.Domain) :
     · exact (empty _ ij).elim
     exact (empty _ je).elim
   have s : TowerAt_d (pairs Z) κ D U e := ⟨N,H,H,t,sp⟩
-  obtain ⟨E,T,h,_,r⟩ := s.extend base P
-  refine ⟨E,T,h,?_⟩
+  obtain ⟨E,T,h,keep,r⟩ := s.extend base P
+  obtain ⟨A,c⟩ := t.2.2.2.2.2.2.2.1
+  refine ⟨E,T,h,⟨e,H,A,empty,he,(keep.1 _ (.inl rfl) _ _).mpr c⟩,?_⟩
   intro j jk
   refine ⟨h.tower base.ord jk,?_⟩
   rcases base.ord.compare_eq_l Z.1 (s.small base.ord) jk with rfl|ej|je
@@ -85,6 +87,12 @@ theoremₛ long_towers (base : Base Z ω κ) (P : M.Domain) :
     exact (empty _ m).elim
   · exact r _ jk ej
   exact (empty _ je).elim
+
+theoremₛ long_towers (base : Base Z ω κ) (P : M.Domain) :
+    ∃ D U, ProperTables_d (pairs Z) κ D U ∧
+      ∀ j, M.mem j κ → TowerAt_d (pairs Z) κ D U j ∧ Respects_d P D U j := by
+  obtain ⟨D,U,h,_,r⟩ := long_towers_initial base P
+  exact ⟨D,U,h,r⟩
 
 theoremₛ all_towers (base : Base Z ω κ) (jk : M.mem j κ) : HasTower_d (pairs Z) κ j := by
   obtain ⟨D,U,_,all⟩ := long_towers base κ
