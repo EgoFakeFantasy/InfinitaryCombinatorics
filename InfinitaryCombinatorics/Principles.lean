@@ -13,6 +13,7 @@ import InfinitaryCombinatorics.Principles.Guessing
 import InfinitaryCombinatorics.Principles.ClubGuessing
 import InfinitaryCombinatorics.Principles.NSSaturation
 import InfinitaryCombinatorics.Principles.SimplifiedMorass
+import InfinitaryCombinatorics.Principles.MorassTwo.WidthGap
 import InfinitaryCombinatorics.Principles.Sealing
 import InfinitaryCombinatorics.Principles.DiamondSuslin
 import InfinitaryCombinatorics.Principles.Coherence

@@ -12,6 +12,13 @@
 | [Bounded](Bounded.lean) → [Separation](Separation.lean) | Factoring between two images of a coordinate · 分解同坐标两像之间的箭头 |
 | [Refinement](Refinement.lean) → [Terminal](Terminal.lean) → [Assembly](Assembly.lean) | Bounded pieces and the terminal assembly criterion · 有界片段与终行组装等价条件 |
 
+[WidthGap](WidthGap.lean) proves that a full upper table forces strictly
+smaller widths on a club than an independent gap-one diagram of the
+same height. The comparison uses ranks in the two orders.
+
+[WidthGap](WidthGap.lean) 证明，若有完整上层，则按序数秩对齐后，下图在一个 club
+上的行宽严格小于另一张与上层同高的完整 gap-one 图的相应行宽。
+
 `Atlas.criterion` still requires a coherent system of proper stages and
 directed pieces. The lower diagram alone does not supply these data.
 

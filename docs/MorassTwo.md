@@ -10,6 +10,26 @@
 $\theta=\kappa^+$、$\mu=\theta^+$。同一套系统使用一张高为 $\theta$、顶行序型为 $\mu$
 的下图，以及高为 $\kappa$、末阶段截到 $\theta$ 的上层嵌入族。**完整存在性仍未证明。**
 
+### 哪些初段不能用
+
+[行宽分离](../Jensen/MorassTwoWidthGap.lean)给出 ZFC 中的必要条件。
+设 $D$ 有完整上层，$V$ 是任意高为 $\kappa$、顶行宽为 $\kappa^+$ 的普通
+gap-one 图。则在 $\kappa$ 的某个 club 上，$D$ 第 $i$ 行的宽度严格小于 $V$ 第 $i$ 行。
+[原生定理](../InfinitaryCombinatorics/Principles/MorassTwo/WidthGap.lean)
+`Stages.Simplified.width_gap_club` 按层的序数秩对齐，容许两套标号类型不同。
+
+证明固定 $D$ 第 $\kappa$ 行的宽度 $\alpha<\kappa^+$，在 $V$ 的顶行跟踪标号
+$\alpha$。由[同一嵌入的像](../Jensen/MorassTwoTraces.lean)和
+[同时闭包](../Jensen/MorassTwoReflection.lean)，在 club 多个极限 $i$ 处，
+命中层 $\kappa$ 的上层嵌入也命中每个 $t<i$。所以 $\kappa$ 的原像 $x$ 至少为 $i$。
+第 $x$ 行的点像都能在 $V$ 的同一条箭头上拉回到 $\alpha$ 的原像以下。
+[保序比较](../Jensen/MorassTwoTraceOrder.lean)由此给出严格的宽度差。
+
+[应用](../InfinitaryCombinatorics/Constructible/MorassTwoObstruction.lean)
+`blocked_in_L_derives` 证明了 L 中存在同时具有标记与停顿、却不能接上层的下图。
+凡与完整 $V$ 共享前 $\kappa$ 行的见证都被排除，包括 `prepared_pair`。
+后续构造可单独使用 `Seed_d.extend_with_marks`，必须另证所选种子与上层相容。
+
 ### 先读哪条证明
 
 - [图与嵌入](../InfinitaryCombinatorics/Principles/MorassTwo/README.md)。
@@ -55,7 +75,7 @@ $\theta=\kappa^+$、$\mu=\theta^+$。同一套系统使用一张高为 $\theta$�
   `levelCompletion_in_L_derives` 作用于这张固定下图。有向片段只需覆盖层，点和箭头的覆盖可推出。
   [双向读回](../InfinitaryCombinatorics/Constructible/MorassTwoPattern.lean)
   和 [`prepared_pair`](../InfinitaryCombinatorics/Constructible/MorassTwoPrepared.lean)
-  保留实际标签、映射以及两个内部后继。构造相容的真阶段和有向片段仍是存在性所需的一步。
+  保留实际标签、映射以及两个内部后继。这对图说明上述判据两侧可以同时为假。
 
 ## English
 
@@ -64,6 +84,33 @@ The target is the original-kernel judgment
 are computed in the model. One lower diagram reaches $\kappa^{++}$ at
 $\kappa^+$, which is also the height of the last upper truncation.
 **The full existence assertion is open in this development.**
+
+### Obstruction to a shared initial segment
+
+[Width separation](../Jensen/MorassTwoWidthGap.lean) gives a necessary
+condition in ZFC. If $D$ carries a full upper table, its row widths are
+strictly smaller on a club than those of **any** ordinary gap-one diagram
+$V$ of height $\kappa$ and terminal width $\kappa^+$.
+The [native theorem](../InfinitaryCombinatorics/Principles/MorassTwo/WidthGap.lean)
+`Stages.Simplified.width_gap_club` matches levels by ordinal rank.
+
+Fix $\alpha<\kappa^+$ equal to the width of row $\kappa$ in $D$. Use
+$\alpha$ as a label on the top row of $V$. By [agreement of traces](../Jensen/MorassTwoTraces.lean)
+and [simultaneous closure](../Jensen/MorassTwoReflection.lean), on a club
+of limit stages $i$ an embedding hitting $\kappa$ also hits every $t<i$.
+The preimage $x$ of $\kappa$ is thus at least $i$. The point image of
+row $x$ pulls back through one arrow of $V$ strictly below the preimage
+of $\alpha$. [Ordinal comparison](../Jensen/MorassTwoTraceOrder.lean) gives
+the strict inequality.
+
+[Application](../InfinitaryCombinatorics/Constructible/MorassTwoObstruction.lean).
+`blocked_in_L_derives` exhibits marked lower diagrams in L admitting
+neither an upper table nor directed level pieces. All witnesses of
+`prepared_pair` are excluded by their shared first $\kappa$ rows.
+`Seed_d.extend_with_marks` remains available independently. A new
+seed needs a proof of compatibility with the upper stages.
+
+### Guide to the construction
 
 1. [Three sorts](../InfinitaryCombinatorics/Principles/MorassTwo/README.md).
    `Stages.common_square` lifts a composable pair, its composite and three
@@ -118,8 +165,8 @@ $\kappa^+$, which is also the height of the last upper truncation.
    `levelCompletion_in_L_derives` applies to this fixed diagram. The
    [code equivalences](../InfinitaryCombinatorics/Constructible/MorassTwoPattern.lean)
    and [`prepared_pair`](../InfinitaryCombinatorics/Constructible/MorassTwoPrepared.lean)
-   retain the actual labels, arrows and both internal successors. It
-   remains to construct compatible proper stages and directed pieces.
+   retain the actual labels, arrows and both internal successors.
+   Both sides of the level criterion are false for this pair.
 
 ## Sources · 文献
 

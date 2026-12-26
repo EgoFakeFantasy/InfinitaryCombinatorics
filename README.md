@@ -31,6 +31,10 @@ Lean 4 与 mathlib 上的无穷组合与组合集合论基础库。可以直接�
 
 [双向桥接](InfinitaryCombinatorics/Constructible/MorassInL.lean)保留同一份 L 内编码。若内外 κ⁺ 一致，[原生定理](InfinitaryCombinatorics/Constructible/MorassDimensions.lean)给出 `N.Simplified κ` 和一棵 Kurepa 树。在 V=L 下可直接使用 [`simplified_morass_of_all`](CheckConstructible.lean)。
 
+### 简化 (κ,2)-morass 的行宽限制
+
+[行宽分离定理](docs/MorassTwo.md)证明，若一张下图可以承载完整上层，则在一个 club 上，其行宽严格小于任意高为 κ、顶宽 κ⁺ 的简化 gap-one 图的对应行宽。ZFC 对象推导与原生证明都已给出。L 中 gap-two 的一般存在性仍待证明。
+
 ### Cichoń 最大分离
 
 [混合有限支撑迭代](Forcing/CountableSupport/MixedInputs.lean)适用于任意八个按下列顺序非递减的不可数正则目标基数，允许相邻取值相同。连续统目标 γ 至少为最后一个目标且满足 γ^ω = γ。取 γ 为地模型的 2^ℵ₉，[具体构造](Forcing/CountableSupport/MaximumBuild.lean)给出一个 ccc 力迫，同时强制
