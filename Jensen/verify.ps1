@@ -4,7 +4,7 @@ $icPreviousLeanPath = $env:LEAN_PATH
 if ($YesMetaPath) { $YesMetaPath = (Resolve-Path -LiteralPath $YesMetaPath).Path }
 Push-Location -LiteralPath $PSScriptRoot
 try {
-  $icPin = 'fdf328e5e071457225cbe981b98f7091b7e341b5'
+  $icPin = 'ba5910c9cce6777ccaae59380297be259013e136'
   $line = (Select-String -Path lakefile.toml -Pattern '^defaultTargets = ').Line
   $targets = @((ConvertFrom-Json ($line -replace '^defaultTargets = ', '')))
   $modules = @($targets | ForEach-Object { "$_.lean" })

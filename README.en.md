@@ -86,7 +86,7 @@ See [architecture and compatibility](docs/ARCHITECTURE.md) for dependency bounda
 
 ## Getting started
 
-Clone [EgoFakeFantasy/InfinitaryCombinatorics](https://github.com/EgoFakeFantasy/InfinitaryCombinatorics). Install Lean 4.36.0 as specified in `lean-toolchain`. The manifest pins mathlib v4.36.0 and its dependencies. Keep the lockfile, run `lake exe cache get` to fetch the mathlib build cache, then run `lake build` to compile this library.
+Clone [EgoFakeFantasy/InfinitaryCombinatorics](https://github.com/EgoFakeFantasy/InfinitaryCombinatorics). Install Lean 4.37.1 as specified in `lean-toolchain`. The manifest pins mathlib v4.37.1 and its dependencies. Keep the lockfile, run `lake exe cache get` to fetch the mathlib build cache, then run `lake build` to compile this library.
 
 ```lean
 import InfinitaryCombinatorics
@@ -123,6 +123,6 @@ Run `./verify.sh` on Linux or macOS, or `./verify.ps1` on Windows. Both require 
 
 PRs select checks by [changed paths](tools/ci_scope.py). Jensen and CountableSupport include the Constructible and Boolean bridge checks respectively, with examples and an axiom audit of the imported code. Suslin runs separately. Other native Lean changes still run the full root check. All PRs check sources, pins, import boundaries and documentation links. Dependency changes, workflow changes, uncertain scope, pushes to `main` and manual runs trigger all checks. Scoped checks produce no release report.
 
-The audit permits only `propext`, `Classical.choice` and `Quot.sound` across all declarations. For a specific commit download the `lean-verification` artifact from its [verification run](https://github.com/EgoFakeFantasy/InfinitaryCombinatorics/actions/workflows/lean.yml). It contains the main library manifest, source hashes and logs. Suslin, CountableSupport and Jensen run their own checks in the same workflow. All four projects pin Lean 4.36.0 and [YesMetaZFC fdf328e](https://github.com/lanxinge/YesMetaZFC/tree/fdf328e5e071457225cbe981b98f7091b7e341b5). See the [semantic review](docs/SEMANTIC_REVIEW.md) for hypotheses, the [roadmap](docs/ROADMAP.md) for entry points, [Examples.lean](Examples.lean) for compiled examples and [Formalizations/](Formalizations/README.md) for applications.
+The audit permits only `propext`, `Classical.choice` and `Quot.sound` across all declarations. For a specific commit download the `lean-verification` artifact from its [verification run](https://github.com/EgoFakeFantasy/InfinitaryCombinatorics/actions/workflows/lean.yml). It contains the main library manifest, source hashes and logs. Suslin, CountableSupport and Jensen run their own checks in the same workflow. All four projects pin Lean 4.37.1 and [YesMetaZFC ba5910c9](https://github.com/lanxinge/YesMetaZFC/tree/ba5910c9cce6777ccaae59380297be259013e136). See the [semantic review](docs/SEMANTIC_REVIEW.md) for hypotheses, the [roadmap](docs/ROADMAP.md) for entry points, [Examples.lean](Examples.lean) for compiled examples and [Formalizations/](Formalizations/README.md) for applications.
 
 The [Apache-2.0 license](LICENSE) covers the project’s original Lean sources in the main library only. Existing terms and attribution are unchanged; see [NOTICE](NOTICE).

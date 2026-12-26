@@ -4,7 +4,7 @@
 
 ## 本地编译的桥接
 
-`import InfinitaryCombinatorics.Bridges.TopologyByExample`。本库用 Lean 4.36.0，上游用 4.37.0-rc1。只移植所需的证明及定义，以 `InfinitaryCombinatorics.TBE` 隔离，根 Lake 依赖不变。下表的上游路径相对于 lean/TopologyByExample。
+`import InfinitaryCombinatorics.Bridges.TopologyByExample`。本库用 Lean 4.37.1，上游用 4.37.0-rc1。只移植所需的证明及定义，以 `InfinitaryCombinatorics.TBE` 隔离，根 Lake 依赖不变。下表的上游路径相对于 lean/TopologyByExample。
 
 | 本地文件 | 上游源 | 迁移和新证明 |
 |---|---|---|

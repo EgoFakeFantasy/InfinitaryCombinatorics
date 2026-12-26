@@ -282,7 +282,7 @@ The [object proofs](../InfinitaryCombinatorics/InnerModel/Tables/Statements.lean
 
 ### Sources · 来源
 
-- [YesMetaZFC, Dodd–Jensen covering](https://github.com/lanxinge/YesMetaZFC/blob/fdf328e5e071457225cbe981b98f7091b7e341b5/YesMetaZFC/SetTheory/InnerModel/DoddJensen/CoveringTheorem.lean) · [GCH in the core model](https://github.com/lanxinge/YesMetaZFC/blob/fdf328e5e071457225cbe981b98f7091b7e341b5/YesMetaZFC/SetTheory/InnerModel/DoddJensen/CoreGCH.lean)
+- [YesMetaZFC, Dodd–Jensen covering](https://github.com/lanxinge/YesMetaZFC/blob/ba5910c9cce6777ccaae59380297be259013e136/YesMetaZFC/SetTheory/InnerModel/DoddJensen/CoveringTheorem.lean) · [GCH in the core model](https://github.com/lanxinge/YesMetaZFC/blob/ba5910c9cce6777ccaae59380297be259013e136/YesMetaZFC/SetTheory/InnerModel/DoddJensen/CoreGCH.lean)
 - [Tsaban, Combinatorial aspects of selective star covering properties in Ψ-spaces](https://arxiv.org/abs/1405.7208), Theorems 2.1 and 2.2, Corollary 2.6 and Theorem 3.2.
 - [Native PCF library and provenance · 原生 PCF 及来源](PCF.md) · [MAD and Ψ-spaces · MAD 与 Ψ 空间](MAD.md)
 

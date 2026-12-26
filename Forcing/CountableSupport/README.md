@@ -1,6 +1,6 @@
 # Countable-support iterations · 可数支撑迭代
 
-[CountableSupport.lean](CountableSupport.lean) works in an arbitrary model of ZFC with the [YesMetaZFC internal forcing API](https://github.com/lanxinge/YesMetaZFC/tree/fdf328e5e071457225cbe981b98f7091b7e341b5/YesMetaZFC/Model/Forcing/Iteration).
+[CountableSupport.lean](CountableSupport.lean) works in an arbitrary model of ZFC with the [YesMetaZFC internal forcing API](https://github.com/lanxinge/YesMetaZFC/tree/ba5910c9cce6777ccaae59380297be259013e136/YesMetaZFC/Model/Forcing/Iteration).
 The model may have nonstandard natural numbers. The iteration, cofinalities, names and countable covers all use its own sets.
 
 [入口模块](CountableSupport.lean) 在任意 ZFC 模型中直接使用 YesMetaZFC 的内部力迫。允许模型具有非标准自然数。迭代、共尾数、名称及可数覆盖均在对应模型内部解释。

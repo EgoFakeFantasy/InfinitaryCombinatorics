@@ -88,7 +88,7 @@ Lean 4 与 mathlib 上的无穷组合与组合集合论基础库。可以直接�
 
 ## 使用
 
-Lean `4.36.0`，mathlib `v4.36.0`；精确依赖见 `lean-toolchain` 与 `lake-manifest.json`。
+Lean `4.37.1`，mathlib `v4.37.1`；精确依赖见 `lean-toolchain` 与 `lake-manifest.json`。
 
 公开仓库：[EgoFakeFantasy/InfinitaryCombinatorics](https://github.com/EgoFakeFantasy/InfinitaryCombinatorics)。克隆后安装 `lean-toolchain` 指定的工具链，保留仓库的依赖锁，运行 `lake exe cache get` 下载 mathlib 构建缓存，再运行 `lake build` 编译本库。
 
@@ -131,7 +131,7 @@ Linux 和 macOS 可运行 `./verify.sh`，Windows 可运行 `./verify.ps1`。两
 
 PR 按[改动范围](tools/ci_scope.py)选择检查。Jensen 和 CountableSupport 分别带上 Constructible 和 Boolean 桥接示例及导入范围内的公理审计。Suslin 单独检查。其他主库 Lean 改动仍跑完整主库，所有 PR 都检查源码、版本锁、导入边界与文档链接。依赖变更、工作流变更、范围不明、推送到 `main` 和手动运行均触发全量验收。局部检查不生成发布报告。
 
-主库统一验收检查完整构建、公共接口示例、主定理陈述、全声明公理依赖及源码缺口；允许的公理仅为 `propext`、`Classical.choice`、`Quot.sound`。请在[对应提交的验证记录](https://github.com/EgoFakeFantasy/InfinitaryCombinatorics/actions/workflows/lean.yml)下载 `lean-verification`，其中包含主库清单、源哈希与日志。Jensen、Suslin 和 CountableSupport 在同一工作流中分别验收。四个工程统一固定 Lean 4.36.0 与 [YesMetaZFC fdf328e](https://github.com/lanxinge/YesMetaZFC/tree/fdf328e5e071457225cbe981b98f7091b7e341b5)。
+主库统一验收检查完整构建、公共接口示例、主定理陈述、全声明公理依赖及源码缺口；允许的公理仅为 `propext`、`Classical.choice`、`Quot.sound`。请在[对应提交的验证记录](https://github.com/EgoFakeFantasy/InfinitaryCombinatorics/actions/workflows/lean.yml)下载 `lean-verification`，其中包含主库清单、源哈希与日志。Jensen、Suslin 和 CountableSupport 在同一工作流中分别验收。四个工程统一固定 Lean 4.37.1 与 [YesMetaZFC ba5910c9](https://github.com/lanxinge/YesMetaZFC/tree/ba5910c9cce6777ccaae59380297be259013e136)。
 
 定义和定理的适用条件见 [语义审查](docs/SEMANTIC_REVIEW.md)，模块入口见 [工具导航](docs/ROADMAP.md)。[Examples.lean](Examples.lean) 提供实际编译的使用示例；各问题的成果说明见 [Formalizations/](Formalizations/README.md)。
 

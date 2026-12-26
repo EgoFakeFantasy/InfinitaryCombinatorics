@@ -2,7 +2,7 @@
 
 - 基础库模块由 Codex 编写与整合；`CountableSplitting.lean` 由 WorkBuddy 协作完成，Codex 复核并纳入统一构建与公理审计。相关可数 FI 与基数界推论位于 `Characteristics.lean`。
 - 各具体形式化项目的数学来源、作者说明、主定理和证明导航保存在[应用索引](../Formalizations/README.md)指向的各项目目录。R0 与 FI MAD 的材料归入[同一论文目录](../Papers/README.md)。
-- Mathlib 使用 `v4.36.0`，commit `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`。Mathlib 和 YesMetaZFC 由 Lake 管理，源码包不包含它们的工作副本。
+- Mathlib 使用 `v4.37.1`，commit `58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf`。Mathlib 和 YesMetaZFC 由 Lake 管理，源码包不包含它们的工作副本。
 
 迁移至 Lean 4.36 时，R0 快照的 Basic 仅更新 Denumerable 导入路径，SplittingNumber 在原有集合差包含证明中显式给出类型。SnapshotMain 将同一子集证明分成两步。验证脚本还原这三处后核对原始哈希，另对实际参与构建的源码记录哈希。0.3 的依赖说明为历史记录。
 
@@ -20,7 +20,7 @@
 ## 0.3 的来源
 
 - PCF 内部迁移的原文件和作用见 [PCF](PCF.md)。TBE 的固定源版本、许可、改动和对应声明见 [外部桥接](TopologyByExample.md)。
-- [Jensen](../Jensen/README.md) 依赖用户的 YesMetaZFC 分支，固定 Lean 4.33.1，单独验收。主项目仍用原锁文件。
+- [Jensen](../Jensen/README.md)、[CountableSupport](../Forcing/CountableSupport/README.md) 和 [Suslin](../Principles/Suslin/README.md) 与主库共用 Lean 4.37.1 和 [YesMetaZFC ba5910c9](https://github.com/lanxinge/YesMetaZFC/tree/ba5910c9cce6777ccaae59380297be259013e136)，各自保留锁文件和验收入口。
 
 ## 0.4 的来源
 
