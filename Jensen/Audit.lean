@@ -7,6 +7,7 @@ import MorassTwoContinuous
 import MorassTwoLongTowers
 import MorassTwoLevelProjection
 import MorassTwoPivotLaw
+import MorassTwoSpineLaw
 import MorassTwoCriterion
 import MorassTwoExtension
 import MorassTwoFinite
@@ -429,6 +430,26 @@ run_elab do
     `InfinitaryCombinatorics.Jensen.MorassTwo.Tower_d.extend_all,
     `InfinitaryCombinatorics.Jensen.MorassTwo.extendAll_derives,
     `InfinitaryCombinatorics.Jensen.MorassTwo.extendAll_in_L_derives,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.LimitRow.earlier_pair,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.HighRow.bounds,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.HighRow.club,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.HighRow.preimage,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.HighRow.centre,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.Centre_d.centred,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.HighRow.centre_eq,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.HighRow.triangle,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.HighRow.factor_at,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.HighRow.tail_factors,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.HighRow.tail_points,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.JumpAt_d.discontinuous,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.HighRow.jump,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.HighRow.spine,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.Spine_d.no_eventually_direct,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.TowerExtension_d.eventually_direct,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.HighRow.not_direct,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.System_d.spine,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.spineLaw_derives,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.spineLaw_in_L_derives,
     `InfinitaryCombinatorics.Jensen.MorassTwo.prepare_derives,
     `InfinitaryCombinatorics.Jensen.MorassTwo.prepare_in_L_derives,
     `InfinitaryCombinatorics.Jensen.MorassTwo.levelTest_derives,
