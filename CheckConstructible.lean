@@ -796,6 +796,77 @@ example : Derives ZF (Jensen.Thinning.inL Jensen.MorassTwo.boundedColumnLaw) :=
 #print axioms InfinitaryCombinatorics.Constructible.Drawing.ReadsFamily.columns_iff
 #print axioms InfinitaryCombinatorics.Constructible.Universe.columns_in_L_iff
 
+open YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project in
+example : Derives ZF Jensen.MorassTwo.panelLaw :=
+  Jensen.MorassTwo.panelLaw_derives
+
+open YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project in
+example : Derives ZFC Jensen.MorassTwo.boundedPanelLaw :=
+  Jensen.MorassTwo.boundedPanelLaw_derives
+
+open YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project in
+example : Derives ZF (Jensen.Thinning.inL Jensen.MorassTwo.boundedPanelLaw) :=
+  Jensen.MorassTwo.boundedPanelLaw_in_L_derives
+
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.LimitProjection.continue_rect
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.LimitProjection.send
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.LimitProjection.send_eq
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.LimitProjection.send_trans
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.RankedLimit.cover
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.RankedLimit.point
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.RankedLimit.follow
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.RankedLimit.move_value
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.RankedLimit.total
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.RankedLimit.single
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.RankedLimit.order
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.RankedLimit.graph
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.RankedLimit.graph_eq
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.RankedLimit.natural
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.RankedLimit.preserve
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.RankedLimit.products_at
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.RankedLimit.product
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.RankedLimit.old_graph
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.RankedLimit.generated_old
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.RankedLimit.build_table
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.PanelLimit.leg_iff
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.PanelLimit.rows
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.PanelLimit.copies
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.LimitProjection.adjacent
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.branches_at
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.RankedLimit.critical_later
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.RankedLimit.split_at
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.RankedLimit.display
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.PanelLimit.first_fixed
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.PanelLimit.split
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.PanelLimit.critical
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.LimitProjection.old_segment
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.PanelLimit.old_stage
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.PanelLimit.old_upper
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.PanelLimit.over_map
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.PanelCut.embedding
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.LimitProjection.factor_above
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.PanelCut.fits
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.PanelLimit.pieces
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.PanelLimit.piece_union
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.PanelLimit.directed
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.PanelLimit.atlas
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.PanelLimit.diagram
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.RankedLimit.realize
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.LimitProjection.same_rows
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.PanelLimit.unique
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.LimitProjection.induce_iff
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.LimitProjection.induce_bounded
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.LimitProjection.induce_regular
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.panelLaw_derives
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.panelLaw_in_L_derives
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.boundedPanelLaw_derives
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.boundedPanelLaw_in_L_derives
+#print axioms InfinitaryCombinatorics.Constructible.Drawing.read_panels
+#print axioms InfinitaryCombinatorics.Constructible.Drawing.truncations_iff
+#print axioms InfinitaryCombinatorics.Constructible.Drawing.ReadsFamily.induced_iff
+#print axioms InfinitaryCombinatorics.Constructible.Universe.induced_in_L_iff
+#print axioms InfinitaryCombinatorics.Constructible.Universe.induced_in_L
+
 #print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TraceComparison.club
 #print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TraceComparison.width_gap
 #print axioms InfinitaryCombinatorics.Jensen.MorassTwo.System_d.width_gap
