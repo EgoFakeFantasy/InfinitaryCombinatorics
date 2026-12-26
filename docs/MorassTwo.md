@@ -10,6 +10,32 @@
 $\theta=\kappa^+$、$\mu=\theta^+$。同一套系统使用一张高为 $\theta$、顶行序型为 $\mu$
 的下图，以及高为 $\kappa$、末阶段截到 $\theta$ 的上层嵌入族。**完整存在性仍未证明。**
 
+### 同步延长上下两张图
+
+[后继定理](../Jensen/MorassTwoTowerStep.lean)在 ZFC 中从
+`Tower_d` 及指定的下层箭头 $t:i\to a$ 构造下一对表。$a<\kappa$ 是当前上层末行的宽度，
+也是当前下图的最后一行。结论保留两表的旧单元，给出 $a<b<\kappa$ 及以 $i$ 为临界层、
+在 $i$ 上逐点等于 $t$ 的右支。新塔仍满足原条件。没有预设右支或预设下一张下图。
+
+1. [切口作用](../Jensen/MorassTwoCutAction.lean)取
+   $f_*(c)=\sup_{x<c}(f(x)+1)$。对 $y<\varphi_a$ 置
+   $r_y=\{x:t(x)\le y\}$。[复制行](../Jensen/MorassTwoCopyRank.lean)按字典序枚举
+   $(f_*(r_y),y)$，其中 $f:i\to j$。$i=j$ 时取恒等。相同的对只算一次。
+2. [同步分裂](../Jensen/MorassTwoCopyFork.lean)使用点 $x$ 在 $i$ 的唯一祖先 $z$。
+   右支把 $x$ 送到 $(x+1,t(z))$ 的秩。这个标签是该切口的最小标签，
+   所以移动支恰从旧分裂点的像开始移动。
+3. [延长下图](../Jensen/MorassTwoTailDiagram.lean)时，经过接缝的箭头先在 $a$ 分解。
+   对两个进入新极限行的箭头，在旧图取共同末因子并提升。
+   [右支](../Jensen/MorassTwoRightExtension.lean)的尾段作用覆盖每个新箭头族。
+4. [上层后继](../Jensen/MorassTwoUpperSuccessor.lean)在模型内部选取左支和复合码，
+   保留指定右支的原码。[保留旧行](../Jensen/MorassTwoKeepUpper.lean)同时搬运原有的极限覆盖见证。
+   [双向读回](../InfinitaryCombinatorics/Constructible/MorassTwoTowers.lean)保留同一对表，
+   箭头数和行宽的小性仍在模型内计算。
+
+[有限高度](../Jensen/MorassTwoFiniteTowers.lean)用模型自己的 $\omega$ 归纳。
+`finiteTowers_in_L_derives` 断言对每个内部自然数 $n$，存在上层末指标为 $n$ 的塔。
+逐个有限长度的存在性不自动给出相容的极限塔，还须构造极限行及覆盖终行的有向片段。
+
 ### 哪些初段不能用
 
 [行宽分离](../Jensen/MorassTwoWidthGap.lean)给出 ZFC 中的必要条件。
@@ -84,6 +110,41 @@ The target is the original-kernel judgment
 are computed in the model. One lower diagram reaches $\kappa^{++}$ at
 $\kappa^+$, which is also the height of the last upper truncation.
 **The full existence assertion is open in this development.**
+
+### Extending both tables together
+
+The [successor theorem](../Jensen/MorassTwoTowerStep.lean) takes a
+`Tower_d` and a lower arrow $t:i\to a$ in ZFC. Here $a<\kappa$ is both
+the last upper width and the last index of the lower table. It constructs
+$a<b<\kappa$, retains both old tables, and builds the right branch with
+critical index $i$ and point action $t$ at $i$. The new pair again
+satisfies the same invariant.
+
+1. [Act on cuts](../Jensen/MorassTwoCutAction.lean) by
+   $f_*(c)=\sup_{x<c}(f(x)+1)$. For $y<\varphi_a$ put
+   $r_y=\{x:t(x)\le y\}$. [Rank the pairs](../Jensen/MorassTwoCopyRank.lean)
+   $(f_*(r_y),y)$ lexicographically for all $f:i\to j$, using the identity
+   at $i=j$. Equal pairs are counted once.
+2. [Synchronize the splits](../Jensen/MorassTwoCopyFork.lean). For $x$ in
+   row $j$, let $z$ be its unique ancestor at $i$. The image of $x$ is
+   the rank of $(x+1,t(z))$. The minimality of this tag in its cut
+   identifies the first point moved by the copied split.
+3. [Extend the lower diagram](../Jensen/MorassTwoTailDiagram.lean).
+   Arrows crossing the junction factor at $a$. For two arrows into a
+   copied limit, lift a common last factor from the old diagram. The
+   [right branch](../Jensen/MorassTwoRightExtension.lean) covers every
+   arrow family on the new tail.
+4. [Extend the upper table](../Jensen/MorassTwoUpperSuccessor.lean).
+   Select left branches and products in the model, keeping the right
+   branch code literally. [Transfer the old rows](../Jensen/MorassTwoKeepUpper.lean)
+   with their original limit witnesses. The [native equivalence](../InfinitaryCombinatorics/Constructible/MorassTwoTowers.lean)
+   uses the same tables and retains internal cardinal bounds.
+
+[Finite towers](../Jensen/MorassTwoFiniteTowers.lean) uses induction on the
+model's own $\omega$. The sentence in `finiteTowers_in_L_derives` gives a
+tower with last upper index $n$ for each internal natural number $n$.
+Constructing a compatible limit and directed pieces for the terminal
+row requires further arguments.
 
 ### Obstruction to a shared initial segment
 

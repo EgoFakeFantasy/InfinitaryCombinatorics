@@ -67,30 +67,39 @@ theoremₛ Counting.successor (ctx : Counting Z ω κ D h j w A i u C)
   obtain ⟨p,l,ip,kl,e⟩ := (ctx.row.triangle ik kj b).2 g ((fib _).mp gf)
   exact ⟨p,(r _).mpr ip,(read _ _).mpr ⟨l,kl,e⟩⟩
 
-theoremₛ Diagram_d.light (d : Diagram_d D h) (base : Base Z ω κ) (o : M.IsOrdinal h)
-    (sub : M.MemberSubset κ h)
-    (width : ∀ j, M.mem j κ → ∀ w A, Cell_d D j w A → M.mem w κ)
-    (jk : M.mem j κ) : Light_d (pairs Z) κ D j := by
+/-- The counting argument also applies to a short initial diagram.
+This is needed before we can attach the next upper row. -/
+theoremₛ Diagram_d.light_on (d : Diagram_d D h) (base : Base Z ω κ) (o : M.IsOrdinal h)
+    (on' : M.IsOrdinal n) (sub : M.MemberSubset n h) (bound : M.MemberSubset n κ)
+    (width : ∀ j, M.mem j n → ∀ w A, Cell_d D j w A → M.mem w κ)
+    (jk : M.mem j n) : Light_d (pairs Z) κ D j := by
   let I := pairs Z
-  obtainₛ X, read := ⟪a ∈ κ | ¬ Light_d(κ,D,a)⟫ using I
+  obtainₛ X, read := ⟪a ∈ n | ¬ Light_d(κ,D,a)⟫ using I
   apply Classical.byContradiction
   intro fail
   obtain ⟨a,m,min⟩ := KP.mem_minimal_exists_d (ZF.modelsKP Z)
     ⟨j,(read _).mpr ⟨jk,fail⟩⟩
-  obtain ⟨ak,bad⟩ := (read _).mp m
+  obtain ⟨an',bad⟩ := (read _).mp m
   apply bad
   intro v B b i ia
-  have ah := sub _ ak
+  have ah := sub _ an'
+  have ak := bound _ an'
   obtain ⟨u,C,c⟩ := d.1.cell (o.transitive _ ah _ ia)
   obtain ⟨F,fib⟩ := fibre_ex Z B i
   have ctx : Counting Z ω κ D h a v B i u C :=
-    ⟨base,d,o,ah,ia,ak,width _ ak _ _ b,b,c,fun l la =>
+    ⟨base,d,o,ah,ia,ak,width _ an' _ _ b,b,c,fun l la =>
       Classical.byContradiction fun n => min _ ((read _).mpr
-        ⟨base.ord.transitive _ ak _ la,n⟩) la⟩
+        ⟨on'.transitive _ an' _ la,n⟩) la⟩
   refine ⟨F,fib,?_⟩
   rcases limit_or_next Z (base.ord.mem ak) ia with l|⟨k,s⟩
   · exact ctx.limit l fib
   exact ctx.successor s fib
+
+theoremₛ Diagram_d.light (d : Diagram_d D h) (base : Base Z ω κ) (o : M.IsOrdinal h)
+    (sub : M.MemberSubset κ h)
+    (width : ∀ j, M.mem j κ → ∀ w A, Cell_d D j w A → M.mem w κ)
+    (jk : M.mem j κ) : Light_d (pairs Z) κ D j :=
+  d.light_on base o base.ord sub (fun _ e => e) width jk
 
 /-- P1 follows from the map axioms, the width bound and regularity. -/
 theoremₛ Diagram_d.simplified (d : Diagram_d D h) (base : Base Z ω κ)

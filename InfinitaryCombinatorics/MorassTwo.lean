@@ -1,4 +1,5 @@
 import InfinitaryCombinatorics.Constructible.MorassTwoObstruction
+import InfinitaryCombinatorics.Constructible.MorassTwoTowers
 import InfinitaryCombinatorics.Principles.MorassTwo.WidthGap
 import InfinitaryCombinatorics.Principles.MorassTwo.Slide
 import MorassTwoFinite
@@ -14,9 +15,13 @@ import MorassTwoFinite
 * `widthSeparation_derives` proves a strict width gap on a club.
   `blocked_in_L_derives` applies it to the two diagrams sharing their
   initial segment in `prepare_in_L_derives`. They cannot carry an upper table.
+* `towerStep_in_L_derives` extends both diagrams for any prescribed
+  lower entrance. `finiteTowers_in_L_derives` starts at zero and
+  constructs towers of every internally finite height.
+  `Coordinates.tower_iff` reads and writes the same pair of tables.
 * `Jensen.MorassTwo.bounded_in_L_derives_iff` reduces the existence
   statement to one using proper stages and bounded pieces.
 
-Constructing those stages and pieces in L remains a separate problem.
+The transfinite construction of compatible stages and terminal pieces in L remains open.
 See `docs/MorassTwo.md` for the proof boundaries.
 -/
