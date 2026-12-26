@@ -88,6 +88,22 @@ $\kappa$ 和任意内部请求表 $P$，同时构造长度为 $\kappa$ 的下表
   [三表入口](../InfinitaryCombinatorics/Constructible/MorassTwoProjectedTowers.lean)
   为 `Universe.projected_tower_in_L`。
 
+### 左支和首个移动层
+
+- [自动得到左支](../Jensen/MorassTwoAutomaticSpans.lean)。
+  在极限层先用[共同分解](../Jensen/MorassTwoSpanLimit.lean)证明旧层上的满射性，
+  再由[刚性](../Jensen/MorassTwoRigidOld.lean)得到恒等作用。
+  [箭头覆盖](../Jensen/MorassTwoSpanArrows.lean)随即给出端点间每条下层箭头对应的左支。
+  这一证明在 ZF 中成立，无须首行归一化。
+- [首个移动层](../Jensen/MorassTwoPivot.lean)可为源端点。
+  [两因子](../Jensen/MorassTwoUpperFactors.lean)都固定更低各层。
+  [点作用的复合](../Jensen/MorassTwoPointStep.lean)给出唯一一条实现整行作用的下层箭头。
+  参见[原生定义](../InfinitaryCombinatorics/Principles/MorassTwo/Pivot.lean)
+  和[双向读回](../InfinitaryCombinatorics/Constructible/MorassTwoPivot.lean)。
+- [任意给定的塔](../Jensen/MorassTwoPivotLaw.lean)现在都能继续到全部真初段。
+  [原生扩张](../InfinitaryCombinatorics/Constructible/MorassTwoExtendTower.lean)
+  保留起始两张表的旧单元，不再单独假设 `Spans`。
+
 ### 哪些初段不能用
 
 [行宽分离](../Jensen/MorassTwoWidthGap.lean)给出 ZFC 中的必要条件。
@@ -262,6 +278,21 @@ uses both branches. With first width one, `projectionLaw_derives` gives an ordin
   compares maps on their source rows. The [two-way reading](../InfinitaryCombinatorics/Constructible/MorassTwoProjection.lean)
   works without external well-foundedness. Use `Universe.projected_tower_in_L` for the
   [three tables in L](../InfinitaryCombinatorics/Constructible/MorassTwoProjectedTowers.lean).
+
+### Left branches and the first moved level
+
+- [All left branches](../Jensen/MorassTwoAutomaticSpans.lean) follow in ZF
+  without first-row normalization. At a limit use [common factors](../Jensen/MorassTwoSpanLimit.lean)
+  and [rigidity](../Jensen/MorassTwoRigidOld.lean) on old source levels.
+  [Arrow covering](../Jensen/MorassTwoSpanArrows.lean) then supplies the branch for each lower arrow.
+- The [first moved level](../Jensen/MorassTwoPivot.lean) can be the source endpoint.
+  [Both factors](../Jensen/MorassTwoUpperFactors.lean) fix the earlier levels.
+  [Composition of the point actions](../Jensen/MorassTwoPointStep.lean) gives one unique lower
+  arrow realizing the action on the whole row. See the [native statements](../InfinitaryCombinatorics/Principles/MorassTwo/Pivot.lean)
+  and the [two-way reading](../InfinitaryCombinatorics/Constructible/MorassTwoPivot.lean).
+- [Any given tower](../Jensen/MorassTwoPivotLaw.lean) now extends through all proper indices.
+  The [native extension](../InfinitaryCombinatorics/Constructible/MorassTwoExtendTower.lean)
+  retains the original cells and needs no separate `Spans` hypothesis.
 
 ### Obstruction to a shared initial segment
 

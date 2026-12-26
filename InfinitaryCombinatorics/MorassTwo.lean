@@ -3,6 +3,7 @@ import InfinitaryCombinatorics.Constructible.MorassTwoTowers
 import InfinitaryCombinatorics.Constructible.MorassTwoContinuous
 import InfinitaryCombinatorics.Constructible.MorassTwoLongTowers
 import InfinitaryCombinatorics.Constructible.MorassTwoProjectedTowers
+import InfinitaryCombinatorics.Constructible.MorassTwoExtendTower
 import InfinitaryCombinatorics.Principles.MorassTwo.WidthGap
 import InfinitaryCombinatorics.Principles.MorassTwo.Slide
 import MorassTwoFinite
@@ -31,6 +32,9 @@ import MorassTwoFinite
 * `projectionLaw_derives` projects a normalized upper table in ZF.
   `levelProjection_in_L_derives` applies this to all proper stages.
   `Coordinates.projected_tower_iff` reads the same three tables.
+* `spansLaw_derives` and `pivotLaw_derives` recover every left branch
+  and the unique first lower arrow of each upper embedding in ZF.
+  `extendAll_in_L_derives` continues any tower through all proper indices.
 * `Jensen.MorassTwo.bounded_in_L_derives_iff` reduces the existence
   statement to one using proper stages and bounded pieces.
 

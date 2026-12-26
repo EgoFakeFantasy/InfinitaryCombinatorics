@@ -504,6 +504,57 @@ example : Derives ZF Jensen.MorassTwo.projectionLaw :=
 #print axioms InfinitaryCombinatorics.Constructible.Coordinates.projected_tower_iff
 #print axioms InfinitaryCombinatorics.Constructible.Universe.projected_tower_in_L
 
+open YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project in
+example : Derives ZF Jensen.MorassTwo.spansLaw :=
+  Jensen.MorassTwo.spansLaw_derives
+
+open YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project in
+example : Derives ZF Jensen.MorassTwo.pivotLaw :=
+  Jensen.MorassTwo.pivotLaw_derives
+
+open YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project in
+example : Derives ZF (Jensen.Thinning.inL Jensen.MorassTwo.extendAll) :=
+  Jensen.MorassTwo.extendAll_in_L_derives
+
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Lefts_d.old
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Embedding_d.rigid_point
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Embedding_d.rigid_image
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.SpanLimit.first
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.SpanLimit.old_levels
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.SpanLimit.old_points
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.SpanLimit.old
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Left_d.post_fixed
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.SpanLimit.lift_arrow
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.SpanLimit.lefts
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Stages_d.spans
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Stages_d.old_levels
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.spansLaw_derives
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.spansLaw_in_L_derives
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.PointStep_d.compose
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Amalgamation_d.point_step
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.UpperDiagram.fixes_factors
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.UpperDiagram.point_steps
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.UpperDiagram.first_move
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.UpperDiagram.unique_pivot
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.pivotLaw_derives
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.pivotLaw_in_L_derives
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Tower_d.at_index
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Tower_d.extend_all
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.extendAll_derives
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.extendAll_in_L_derives
+#print axioms InfinitaryCombinatorics.MorassTwo.Embedding.Pivot.left
+#print axioms InfinitaryCombinatorics.MorassTwo.Embedding.Pivot.before
+#print axioms InfinitaryCombinatorics.MorassTwo.Embedding.HasPivot.rigid
+#print axioms InfinitaryCombinatorics.MorassTwo.Stages.Pivots.old_levels
+#print axioms InfinitaryCombinatorics.Constructible.Drawing.Reads.fixes_through_iff
+#print axioms InfinitaryCombinatorics.Constructible.Drawing.Reads.pivot_iff
+#print axioms InfinitaryCombinatorics.Constructible.Drawing.Reads.unique_pivot_iff
+#print axioms InfinitaryCombinatorics.Constructible.Drawing.ReadsFamily.pivots_iff
+#print axioms InfinitaryCombinatorics.Constructible.Drawing.ReadsFamily.old_levels_iff
+#print axioms InfinitaryCombinatorics.Constructible.Drawing.ReadsFamily.all_left
+#print axioms InfinitaryCombinatorics.Constructible.Coordinates.tower_extension_iff
+#print axioms InfinitaryCombinatorics.Constructible.Universe.extend_tower_in_L
+
 #print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TraceComparison.club
 #print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TraceComparison.width_gap
 #print axioms InfinitaryCombinatorics.Jensen.MorassTwo.System_d.width_gap
