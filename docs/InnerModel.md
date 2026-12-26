@@ -84,6 +84,10 @@ $χ$ 上的 $\square^*_χ$。每个非零极限 $γ<χ^+$ 上有非空的 club �
 [原生接口](../InfinitaryCombinatorics/InnerModel/Lists/Hulls/NativeSingularWeak.lean)
 复用 `singularWeakSquares_native_iff`。由 `singularWeakSquares_lower_bound`，在一个奇异基数上失败就推出含可测基数的内模型。
 这个构造没有要求所得的图属于 $K$，也没有将宽度缩成一。
+[入口示例](../CheckInnerModel.lean) 还把逆否的原生读法接到
+[坏尺度排除弱平方](../InfinitaryCombinatorics/PCF/SquareScale.lean)。
+给定奇异 $κ$、满足 `Factors a κ` 的因子和长 $κ^+$ 的 `TailScale`，
+若这条尺度是坏的，就有含可测基数的内模型。这个应用在原生层检查，指标可以是任意同宇宙的线序。
 
 关键是[同一张表](../InfinitaryCombinatorics/InnerModel/Lists/Hulls/PullClub.lean)
 同时适用于所有不可数共尾度。可数共尾度点选一条没有真积点的共尾 $\omega$ 序列。
@@ -309,6 +313,11 @@ at each proper accumulation point belongs to the family at that point. The
 reuse `singularWeakSquares_native_iff`. The ZFC derivation `singularWeakSquares_lower_bound`
 turns failure at a single singular into an inner model with a measurable. This construction
 makes no assertion that the graph belongs to $K$ or that the width is one.
+The [public example](../CheckInnerModel.lean) applies the native contrapositive to
+[bad scales](../InfinitaryCombinatorics/PCF/SquareScale.lean). Given a singular $κ$,
+factors satisfying `Factors a κ`, and a `TailScale` of length $κ^+$, badness of this
+scale implies an inner model with a measurable. This native application allows any
+linear index order in the same universe.
 
 A [single table](../InfinitaryCombinatorics/InnerModel/Lists/Hulls/PullClub.lean) works
 for all uncountable cofinalities. At countable cofinality choose a cofinal $\omega$-sequence

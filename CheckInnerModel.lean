@@ -299,6 +299,25 @@ example (no : ¬ HasInnerMeasurable.{u}) (internal : Guessing.CoreSingularWeakSq
     {κ : Cardinal.{u}} (h : κ.IsSingular) : WeakSquare κ :=
   Guessing.singularWeakSquares_transfer no internal κ h
 
+-- The ambient derivation has no core-square premise. Both statements use
+-- the same closed formula as the transfer theorem above.
+example : Derives noMeasurableTheory Guessing.singularWeakSquares :=
+  Guessing.singularWeakSquares_derives
+
+example : Derives ZFC (implication (negated Guessing.singularWeakSquares) innerMeasurable) :=
+  Guessing.singularWeakSquares_lower_bound
+
+example (no : ¬ HasInnerMeasurable.{u}) {κ : Cardinal.{u}}
+    (h : κ.IsSingular) : WeakSquare κ :=
+  Guessing.singular_weak_squares_of_no_inner_measurable no κ h
+
+-- Exercise the native PCF interface with an arbitrary index order.
+example {I : Type u} [LinearOrder I] {a : I → Cardinal.{u}} {κ : Cardinal.{u}}
+    (h : κ.IsSingular) (ha : Factors a κ) (F : TailScale a (PCF.Point (Order.succ κ)))
+    (bad : BadScale F.seq) : HasInnerMeasurable.{u} :=
+  Guessing.inner_measurable_of_singular_weak_square_failure h
+    (F.bad_not_weakSquare ha h.aleph0_le bad)
+
 #print axioms InfinitaryCombinatorics.DoddJensen.sizeCriterion_derives
 #print axioms InfinitaryCombinatorics.DoddJensen.singularSizes_derives
 #print axioms InfinitaryCombinatorics.DoddJensen.sizeCriterion_native_iff
