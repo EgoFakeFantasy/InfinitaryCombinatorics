@@ -51,6 +51,8 @@ WeakSquare → CoherentLists → W ───────────────
 
 ## 假设和量词
 
+- 在 `noMeasurableTheory` 下，[后继定理](../InfinitaryCombinatorics/InnerModel/Lists/Hulls/Successor.lean)对每个 χ > ℵ₁ 同时给出 W 和局部 Pr。χ 可以是奇异基数。[原生接口](../InfinitaryCombinatorics/InnerModel/Lists/Hulls/NativeSuccessor.lean)给出 W、G、Pr，保留两条闭句的双向解释。
+
 - `pr_of_meeting` 要求 ℵ₀ ≤ θ < κ < μ、cf κ > ω 和每个 θ ≤ ρ < μ 上的 `H θ ρ`。μ 可以奇异。测试集有指定序型，累积点之前就要有可用行，相邻区间中的见证表必须落在开区间内。
 - `ShelahStrong.pr` 取 θ = ℵ₁。可数覆盖公式在可数共尾的奇异基数上给出 pp 等式。`shelahStrong_iff_countable_and_uncountable` 单列不可数共尾的 pp 等式。
 - 在 χ ≥ ℵ₁、μ = χ⁺ 时，Pr 推出 G。H ℵ₁ χ 给出反向和 W 到 G。G 只要求无限相交，W 要求覆盖指定共尾集的每个可数无限子集，且覆盖表在目标点以下。相干列表给出 W。
@@ -59,6 +61,8 @@ WeakSquare → CoherentLists → W ───────────────
 - ccc 保持分别处理可数覆盖和所有无限宽度的覆盖。反射 G 时用一张地模型图同时覆盖扩张中的整列可数集，保留各行索引。¬G 的保持无需 SSH。¬Pr 的保持只用地模型 χ 上的 H。原生应用在每个条件处断言对象力迫谓词，五个标准名分别指向 ω、χ、χ⁺、ω₁、cf χ。
 
 ## Hypotheses and quantifiers
+
+- Under `noMeasurableTheory`, the [successor theorems](../InfinitaryCombinatorics/InnerModel/Lists/Hulls/Successor.lean) give W and local Pr for every χ > ℵ₁, including singular χ. The [native interface](../InfinitaryCombinatorics/InnerModel/Lists/Hulls/NativeSuccessor.lean) gives W, G and Pr and reads both closed sentences in both directions.
 
 - `pr_of_meeting` assumes ℵ₀ ≤ θ < κ < μ, cf κ > ω and `H θ ρ` for every θ ≤ ρ < μ. The height μ can be singular. A test set has prescribed order type. A witnessing row must be available before an accumulation point, and interval witnesses lie strictly between the endpoints.
 - `ShelahStrong.pr` takes θ = ℵ₁. The countable covering formula recovers the pp equation at singulars of countable cofinality. `shelahStrong_iff_countable_and_uncountable` states the remaining pp equations separately.

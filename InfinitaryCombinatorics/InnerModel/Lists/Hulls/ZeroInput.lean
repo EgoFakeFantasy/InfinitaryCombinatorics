@@ -1,4 +1,4 @@
-import InfinitaryCombinatorics.InnerModel.Lists.Hulls.Parameter
+import InfinitaryCombinatorics.InnerModel.Lists.Hulls.Frame
 import InfinitaryCombinatorics.InnerModel.Lists.Hulls.Derivation
 
 /-! # Removing the higher operation at empty input
@@ -33,23 +33,23 @@ variable (site : WindowSite k w χ μ β s P X)
   (pair : AdjacentGrades k w P μ X A L n m G H F)
 include site
 
-include pair
-theoremₛ WindowSite.zero_input (sb : M.MemberSubset s β)
+variable (frame : WindowFrame k s μ β X T G F)
+include frame in
+theoremₛ WindowFrame.zero (sb : M.MemberSubset s β)
     (cf : M.IsCofinality I ν β) (wn : M.mem w ν)
     (ux : M.MemberSubset U₀ X₀) (it : Dj_iterate_d k d X₀ U₀ μ μ T V)
     (step : Ja_step_d P X T) (bd : M.MemberSubset β d)
     (empty : ∀ z, ¬ M.mem z i) (hit : UniformFill (M := M) X G F s μ β i) :
     PlainFill (M := M) X G s β := by
   haveₛ⟨p,px,force⟩ := hit
-  have tx := pair.order.trans_l Z
+  have tx := frame.trans
   have wm := site.wm C
-  have wx := tx _ pair.top _ wm
+  have wx := tx _ frame.top _ wm
   have im : M.MemberSubset i μ := fun _ h => (empty _ h).elim
-  have a := pair.data Z site.sm im px
+  have a := frame.data C site im px
   haveₛ⟨_,xt,xt'⟩ := ja_step_spec_l K₀ step
-  haveₛ⟨gt,_,ft⟩ := pair.store Z site.omega step
   haveₛ⟨D,K,_,small,⟨U,u,h⟩,read⟩ := countable_seeds C site.omega wm site.regular ux it a
-    xt' gt ft (xt _ px) (fun _ v => bd _ (sb _ v)) (fun _ v => (empty _ v).elim)
+    xt' frame.old frame.new (xt _ px) (fun _ v => bd _ (sb _ v)) (fun _ v => (empty _ v).elim)
     bd (site.regular.isCardinal.1.transitive _ site.bm)
   have su := countable_hull C site.omega (tx _ wx) tx a.closed a.high empty u
   obtainₛ E,un := ⟪D ∪ U⟫
@@ -59,9 +59,17 @@ theoremₛ WindowSite.zero_input (sb : M.MemberSubset s β)
   have ex : M.MemberSubset E X := fun _ y => h.2.2.2.1.1 _
     (((un _).mp y).elim (h.2.1 _) (h.2.2.1 _))
   refine one_parameter C site.omega cf wn px (ra_tclosed_self_l k a.closed a.low) a.small ex size
-    (fun _ c r _ => site.closed_down C pair.order (fun _ y => (pair.cut.1 _ y).1) pair.low c r) ?_
+    frame.down ?_
   intro W closed sub ew x xb
   exact h.2.2.2.2 W sub (fun _ y => ew _ ((un _).mpr (.inl y)))
     (fun _ y => ew _ ((un _).mpr (.inr y))) closed _ (read x xb (force x xb))
+include pair
+theoremₛ WindowSite.zero_input (sb : M.MemberSubset s β)
+    (cf : M.IsCofinality I ν β) (wn : M.mem w ν)
+    (ux : M.MemberSubset U₀ X₀) (it : Dj_iterate_d k d X₀ U₀ μ μ T V)
+    (step : Ja_step_d P X T) (bd : M.MemberSubset β d)
+    (empty : ∀ z, ¬ M.mem z i) (hit : UniformFill (M := M) X G F s μ β i) :
+    PlainFill (M := M) X G s β :=
+  (pair.frame C site step).zero C site sb cf wn ux it step bd empty hit
 
 end InfinitaryCombinatorics.DoddJensen.Guessing

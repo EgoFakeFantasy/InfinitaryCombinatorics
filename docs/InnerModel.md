@@ -15,6 +15,11 @@ open InfinitaryCombinatorics.DoddJensen
 #check powerAgreement_derives
 #check singularSquares_transfer_derives
 #check squareFailure_native_iff
+#check Guessing.successorW_derives
+#check Guessing.successorPr_derives
+#check Guessing.successorW_native_iff
+#check Guessing.successorLocal_native_iff
+#check Guessing.successor_pr_of_no_inner_measurable
 #check Products.tails_derives
 #check Products.pp_derives
 #check Products.pp_native_iff
@@ -63,6 +68,18 @@ open InfinitaryCombinatorics.DoddJensen
 
 [弱平方搬运](../InfinitaryCombinatorics/InnerModel/Lists/WeakTransfer.lean) 保留族序列的整张图。向上只需两个 ZF 模型之间的传递满嵌入，向下需在源模型有各行的宽度见证。源模型满足选择、两边的 Hartogs 数相同即可恢复这些见证。[在 K 中读回](../InfinitaryCombinatorics/InnerModel/Lists/NativeCoreWeak.lean) 对任意序数高度使用实际的 $K$ 内单射。
 `singularCoreWeakSquares_derives` 把“$K$ 内所有奇异基数都有弱平方”作为显式前提，结论给出每个外部奇异基数上的一张属于 $K$ 的弱平方图。`weakLists_derives` 在 ZF 中把这张图直接用作任意指定共尾度上的列表。
+
+### 后继基数上的局部猜测
+
+在 ZFC 加“不存在含可测基数的内模型”下，对每个 $χ>ℵ_1$，包括奇异基数，
+[对象推导](../InfinitaryCombinatorics/InnerModel/Lists/Hulls/Successor.lean)
+`successorW_derives` 与 `successorPr_derives` 给出 $W(χ)$ 和 $\Pr(χ^+,ℵ_1)$。
+[原生接口](../InfinitaryCombinatorics/InnerModel/Lists/Hulls/NativeSuccessor.lean)
+同时给出 $G(χ)$。因此在 ZFC 中，只要有一个这样的 $χ$ 使局部猜测失败，就有含可测基数的内模型。
+这条证明不需要 $K$ 中的平方或弱平方。
+
+下文的失败见证属于反证的中间步骤。
+短 club 在某些情形下允许延迟登记，结论没有断言得到弱平方。
 
 ### 有界谓词和后继猜测
 
@@ -147,6 +164,15 @@ $i<\mu$ 上的二元关系 $A$，[比较定理](../InfinitaryCombinatorics/Inner
 把空输入时的覆盖降回前一级。[零级](../InfinitaryCombinatorics/InnerModel/Lists/Hulls/Base.lean)
 的覆盖会给出更早到达的短鼠。这里的等级取遍模型自己的自然数。后继层还可查询新集合是否
 属于 club 滤子，不能直接把该滤子替换为前驱层上的迹。
+
+[有限测度程序的归纳](../InfinitaryCombinatorics/InnerModel/Lists/Hulls/ProgramInduction.lean)
+解决这一步。把已有图和新增图的输出配对，令两张图在同一闭壳上比较。
+[测度量词与序数读回](../InfinitaryCombinatorics/InnerModel/Lists/Hulls/Measurement.lean)
+只在下层像中的不动点 club 上比较纤维，上层壳只需包含实际答案。
+因而[部分函数的值仍有界](../InfinitaryCombinatorics/InnerModel/Lists/Hulls/ProgramRegular.lean)，
+[有界子集仍属前驱层](../InfinitaryCombinatorics/InnerModel/Lists/Hulls/ProgramSubsets.lean)。
+在[终端后继](../InfinitaryCombinatorics/InnerModel/Lists/Hulls/Terminal.lean)
+重用短鼠上的原构造，就排除了最后一种失败情形。
 
 
 ### 乘积、伪幂和幂运算
@@ -233,6 +259,18 @@ Let $K$ be the Dodd–Jensen core model.
 [WeakTransfer](../InfinitaryCombinatorics/InnerModel/Lists/WeakTransfer.lean) preserves the entire graph of the sequence of families. Upward transfer uses just a full transitive embedding of ZF models. Reflection needs width witnesses in the source, which follow from source choice and agreement on the Hartogs number. [NativeCoreWeak](../InfinitaryCombinatorics/InnerModel/Lists/NativeCoreWeak.lean) retains the actual injections in $K$ at arbitrary ordinal heights.
 
 `singularCoreWeakSquares_derives` assumes weak square at the singulars of $K$ explicitly. It produces a graph in $K$ at each ambient singular cardinal. The ZF derivation `weakLists_derives` uses that graph for lists at any specified cofinality.
+
+### Local guessing at successor cardinals
+
+Assume ZFC and that no inner model contains a measurable cardinal. For every
+$χ>ℵ_1$, including singular $χ$, the [kernel proofs](../InfinitaryCombinatorics/InnerModel/Lists/Hulls/Successor.lean)
+`successorW_derives` and `successorPr_derives` give $W(χ)$ and $\Pr(χ^+,ℵ_1)$.
+The [native interface](../InfinitaryCombinatorics/InnerModel/Lists/Hulls/NativeSuccessor.lean)
+also gives $G(χ)$. Thus a single failure of local guessing at such a successor implies
+an inner model with a measurable over ZFC. This proof uses neither square nor weak square in $K$.
+
+The failure witnesses below are intermediate steps of a proof by contradiction.
+Some short clubs allow late registration. The conclusion does not assert weak square.
 
 ### Bounded predicates at a successor
 
@@ -324,6 +362,15 @@ reduce empty-input coverage to the preceding grade. At
 would give an earlier short mouse. Grades range over the model's own natural numbers.
 The successor can query the club filter on new sets, so its predicate cannot simply be
 replaced by the trace on the predecessor.
+
+[Induction on finite measured programs](../InfinitaryCombinatorics/InnerModel/Lists/Hulls/ProgramInduction.lean)
+handles the new queries. Pairing the old and new outputs compares both graphs on one hull.
+[Measure quantifiers and ordinal returns](../InfinitaryCombinatorics/InnerModel/Lists/Hulls/Measurement.lean)
+compare fibres on a club of fixed points in the lower image. Only the actual answer needs
+to lie in the upper hull. Thus [partial functions stay bounded](../InfinitaryCombinatorics/InnerModel/Lists/Hulls/ProgramRegular.lean)
+and [bounded subsets already belong to the predecessor](../InfinitaryCombinatorics/InnerModel/Lists/Hulls/ProgramSubsets.lean).
+At the [terminal successor](../InfinitaryCombinatorics/InnerModel/Lists/Hulls/Terminal.lean)
+the original short-mouse argument now excludes the last case of failure.
 
 ### Products, pseudopowers and powers
 
