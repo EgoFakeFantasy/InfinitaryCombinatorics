@@ -7,6 +7,9 @@ license = "Apache-2.0"
 licenseFiles = ["LICENSE", "NOTICE"]
 readmeFile = "README.md"
 reservoir = true
+# Our umbrella imports use Lean's traditional visibility with modular Mathlib.
+# Declare this mix so Lake does not repeat the module-header warning on every import path.
+allowNonModules = true
 defaultTargets = ["InfinitaryCombinatorics", "Formalizations"]
 
 [[lean_lib]]
