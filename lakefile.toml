@@ -23,7 +23,7 @@ srcDir = "Papers/Compatibility"
 [[lean_lib]]
 name = "PaperResults"
 srcDir = "Papers"
-roots = ["Formalizations.R0", "Formalizations.FIMAD", "Formalizations.Sh805", "Formalizations.UniversalNull"]
+roots = ["Formalizations.R0", "Formalizations.FIMAD", "Formalizations.Sh805", "Formalizations.UniversalNull", "Formalizations.CHBracket"]
 
 [[lean_lib]]
 name = "Formalizations"

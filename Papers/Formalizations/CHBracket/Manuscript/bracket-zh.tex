@@ -1,0 +1,614 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=25mm,bottom=26mm,headheight=16pt]{geometry}
+\usepackage{fontspec,xeCJK}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setCJKmainfont{Noto Serif CJK SC}[BoldFont={Noto Serif CJK SC Bold}]
+\setCJKsansfont{Noto Sans CJK SC}[BoldFont={Noto Sans CJK SC Bold}]
+\usepackage{mathtools,amssymb,amsthm,enumitem,booktabs}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{15344B}
+\definecolor{accent}{HTML}{116866}
+\usepackage[colorlinks=true,linkcolor=accent,urlcolor=accent,citecolor=accent,unicode]{hyperref}
+\hypersetup{pdfauthor={Haoxuan Ye},pdftitle={连续统与第二个不可数基数上的方括号划分}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink} 集合论\quad / \quad 划分关系\quad / \quad Q10.1}
+\fancyhead[R]{\small\sffamily\color{ink} Haoxuan Ye}
+\fancyfoot[C]{\small\thepage}
+\linespread{1.13}
+\setlength{\parskip}{2.6pt}
+\setlength{\parindent}{2em}
+\setlength{\emergencystretch}{2.3em}
+\setlist{itemsep=3pt,topsep=4pt,leftmargin=2em}
+\newtheoremstyle{zh}{6pt}{6pt}{\normalfont}{}{\sffamily\bfseries\color{ink}}{}{0.6em}{}
+\theoremstyle{zh}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\renewenvironment{proof}[1][证明]{\par\pushQED{\qed}\normalfont\noindent{\sffamily\bfseries\color{accent}#1}\quad\ignorespaces}{\popQED\par}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\DD}{\mathbb D}
+\newcommand{\BB}{\mathbb B}
+\newcommand{\AAa}{\mathbb A}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\RO}{\operatorname{RO}}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\res}{\mathbin{\upharpoonright}}
+\newcommand{\cat}{\mathbin{{}^\frown}}
+\newcommand{\bool}[1]{\lVert #1\rVert}
+\newcommand{\Clop}{\operatorname{Clop}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\Con}{\operatorname{Con}}
+\newcommand{\forces}{\Vdash}
+\newcommand{\ZFC}{\mathsf{ZFC}}
+\newcommand{\CH}{\mathsf{CH}}
+\newcommand{\ct}{\mathfrak c}
+\newcommand{\fr}[2]{\operatorname{Fr}(#1,#2)}
+\newcommand{\base}{\mathcal V}
+\newcommand{\bad}{L_{\mathrm{bad}}}
+\newcommand{\lead}[1]{\par\noindent{\sffamily\bfseries\color{ink}#1}\quad}
+\renewcommand{\refname}{参考文献}
+\begin{document}
+\begin{center}
+{\small\sffamily\color{accent} 2026 年 12 月 26 日 \quad $\cdot$ \quad 可测基数版本}\\[10pt]
+{\LARGE\bfseries\sffamily\color{ink} 连续统与第二个不可数基数上的方括号划分}\\[6pt]
+{\large Haoxuan Ye}
+\end{center}
+
+\lead{结论}
+从一个可测基数出发，本文给出一个力迫扩张，使 $2^{\aleph_0}=\aleph_2$，且对每个 $c:[\omega_2]^2\to\omega$，都存在 $|A|=\aleph_1$ 使 $c[[A]^2]\ne\omega$。这给出所问逆向蕴含的相对一致性反例。结合第 9 节的相反模型，原题的全色着色存在性在连续统固定为 $\aleph_2$ 时相对独立。证明适用于扩张中的任意着色名字。配套的 Lean 形式化从元理论中的可测基数出发，证明了对应一阶句子在 YesMetaZFC 中的独立性。
+
+\section{结论的量词}
+
+令 $\ct=2^{\aleph_0}$。Todorčević--Zhang \cite[§10, Question 10.1]{TZ} 重提了 \cite[Question 10.3.9]{Tod} 的问题，$\neg\CH$ 是否推出 $\omega_2\nrightarrow[\omega_1]^2_\omega$。后一个式子要求有\textbf{同一个} $C:[\omega_2]^2\to\omega$，使每个势为 $\aleph_1$ 的子集上的颜色集都是 $\omega$。在 $\CH$ 下，Erdős--Rado 定理给出 $\omega_2\to(\omega_1)^2_\omega$，所以只需处理上述逆向。
+
+对正整数 $d$，用 $\kappa\to[\omega_1]^2_{d,2}$ 表示每个 $c:[\kappa]^2\to d$ 都有势为 $\aleph_1$ 的子集，在其上至多出现两种颜色。
+
+\begin{theorem}\label{thm:main}
+设 $\kappa$ 是可测基数。在每个 $\gamma<\kappa$，先加一个 Sacks 实数，再在当时的扩张里用从 $\omega_1$ 到 $\gamma+1$ 的可数部分函数作坍缩，按延伸排序。全程采用可数支撑。在最终扩张中，
+\[
+ \ct=\kappa=\aleph_2,\qquad
+ \forall d\in\omega\setminus\{0\}\quad\kappa\to[\omega_1]^2_{d,2}.
+\]
+\end{theorem}
+
+取 $d=3$。给定任意 $c:[\omega_2]^2\to\omega$，将其模 $3$ 后应用定理。若 $A$ 上缺少余数 $r$，则 $c[[A]^2]$ 漏掉所有 $3n+r$。这一步给出的正是原题强着色的否定。因此定理推出
+\begin{equation}\label{eq:con}
+\begin{aligned}
+ &\Con(\ZFC+\text{存在可测基数})\\
+ &\qquad\Longrightarrow
+ \Con(\ZFC+\ct=\aleph_2+\omega_2\to[\omega_1]^2_\omega).
+\end{aligned}
+\end{equation}
+本文不主张这一假设具有最优的一致性强度。
+
+在 $\ct=\aleph_2$ 时，两色这个上界是最优的。取单射 $a:\omega_2\to\mathbb R$，令 $i<j$ 的颜色记录 $a(i)<a(j)$ 是否成立。若有不可数齐性集，取它的前 $\omega_1$ 项，就得到严格单调的 $\omega_1$ 长实数列。每两个相邻项之间选一个有理数便导致矛盾。
+
+\lead{证明安排}
+一条边的着色名字可能使用两个端点各自的条件都未指定的坐标。第 3、4 节利用两次超幂处理这些坐标，并把结论转回可对\textbf{实际边色}施加的有限个共同约束。第 5、6 节把得到的有限划分读成连续函数，再给出一族由实数 $z$ 标记的闭图。第 7 节先构造一个 $\omega_1$ 长的顶点序列，保证任意两点若落在同一张图上，实际边色便属于固定的至多两色集合。第 8 节用原迭代内的一个后续 Sacks 坐标选出一张包含不可数多个所选顶点的图。至此可测基数版本的反例即告完成。
+
+\section{迭代、有限分支与融合}
+
+用 $\PP_\delta$ 表示定理中的迭代在 $\delta$ 之前的初段，$\PP=\PP_\kappa$。强条件较小。每一阶段有前后两个坐标，按阶段取初段时切在该阶段的 Sacks 坐标之前。Sacks 条件是 $2^{<\omega}$ 的完美子树，按包含排序。之后的坍缩在当时的宇宙中可数闭。树和可数部分函数分别用 $2^{<\omega}$ 和 $\omega_1\times(\gamma+1)$ 的子集的好名字表示。必要时在指定条件之外补平凡条件。下文允许换成等价名字。由不可达性和递归，$\gamma<\kappa$ 时 $\PP_\gamma\in H_\kappa$，且 $\PP\subseteq H_\kappa$。
+
+完美树中一条分支的\textbf{地址}是沿途在分裂点依次取左或右的 $0,1$ 序列。按 $w\in 2^m$ 限制树，指保留依照 $w$ 作完 $m$ 次选择的锥及其前驱。保留前 $m$ 层分裂，指保留由 $2^{<m}$ 编号的实际分裂节点及两侧选择。
+
+设 $F$ 为有限个 Sacks 坐标，$m<\omega$。记
+\[
+ \fr Fm=(2^m)^F,\qquad p[\sigma]\ (\sigma\in\fr Fm),\qquad q\le_{F,m}p .
+\]
+第二个记号表示在 $F$ 的各坐标按 $\sigma$ 指定的地址限制，第三个表示 $q\le p$ 且在 $F$ 各处保留前 $m$ 层分裂。关于某坐标上树的陈述由它之前的条件强制。所有 $p[\sigma]$ 在 $p$ 下构成有限极大反链。若 $q\le_{F,m}p$，则各 $q[\sigma]\le p[\sigma]$。
+
+\begin{lemma}[拼接与融合]\label{lem:fusion}
+下列性质适用于上述迭代及其尾迭代。
+\begin{enumerate}[label=(\arabic*)]
+\item 给定 $r\le p[\sigma]$，可取 $q\le_{F,m}p$ 使 $q[\sigma]\le r$。若尾迭代一开始就是 Sacks 坐标，且两个指派在这个坐标上已经分开，可以同时拼入指定的两个加强。
+\item 对可数序数长度的递降构造，在极限处逐坐标对树取交，对可数部分函数取并。若对遇到的每个极限 $\lambda$、此前用过的每个 Sacks 坐标和每个 $m$，到 $\lambda$ 之前足够晚的所有后继步都保留该坐标的前 $m$ 层分裂，则得到融合下界。
+\item 给定一个定义域为 $\omega$、各项为任意序数的序列名字，有稠密多的条件强制其值域包含于地模型中的某个可数集。
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+对 (1)，逐坐标构造。在此前已指定的分支都符合 $\sigma$ 时使用 $r$，其他情形沿用 $p$。在需保留分裂的树上，只把相应锥替换为 $r$ 的子树，保留其他锥。归纳可知按此前指定选择限制后，条件已延伸 $r$ 的相应初段，故所用名字有效。两个指派在首坐标分开时，先把两棵子树分别拼入首坐标，再按两锥分别使用后续名字。这也说明对有限多个指派各有一项稠密要求时，可依次处理，已经取得的结论会被保留。
+
+对 (2)，沿迭代坐标归纳。已构造的公共初段强制该处的树递降，各有限层分裂最终稳定，因而交仍是完美树。具体地，交中的任意节点在足够高的稳定分裂层都有分裂延伸。坍缩条件之并仍为可数部分函数，支撑之并也可数。对 (3)，做一次 $\omega$ 长融合，第 $n$ 步在当时有限多个指派下依次决定第 $n$ 项。逐步保护此前出现的所有 Sacks 坐标，层数趋于无穷。每一步的有限答案合起来给出所需可数集。
+\end{proof}
+
+\lead{可数长度的具体安排}
+预定长度 $\lambda<\omega_1$，固定单射 $e:\lambda\to\omega$。在第 $\eta<\lambda$ 步枚举当前支撑，并保留此前各步的枚举。对所有 $\nu\le\eta$ 且 $e(\nu)\le e(\eta)$ 的步，取其枚举中的前 $e(\eta)$ 个 Sacks 坐标，合起来保护 $e(\eta)$ 层。任一给定自然数以下的 $e$ 值只有有限多次出现。因此每个中途极限都满足 (2) 的要求。
+
+\lead{基数}
+$\PP$ 满足 $\kappa$-链条件。给定 $\langle p_\eta:\eta<\kappa\rangle$，在余终数为 $\omega_1$ 的 $\eta$ 上压低 $\supp(p_\eta)\cap\eta$ 的界。固定这个界后，因任意有界初段大小 $<\kappa$，可再取驻子集使该界之前的条件完全相同。取先后两个指标，使前一个支撑在后一个指标以下，余下支撑即分离，两条件相容。引理 \ref{lem:fusion}(3) 保持 $\omega_1$，链条件保持 $\kappa$，各阶段的坍缩使每个 $\gamma<\kappa$ 的势至多为 $\aleph_1$。又有 $\kappa$ 个相异的 Sacks 实数，而地模型中 $\kappa^{<\kappa}=\kappa$，由好名字计数知 $\ct=\kappa=\aleph_2$。
+
+\begin{lemma}[地模型开闭测试]\label{lem:tests}
+对任何 $\delta\le\kappa$ 及 $\PP_\delta$ 扩张里的完美树 $T$，有一列地模型中的开闭集编码 $V=(V_k:k<\omega)$，使每个 $a\in2^\omega$ 都满足
+\[
+ \{z\in[T]:\forall k<\omega\quad 1_{V_k}(z)=a(k)\}
+ \quad\text{含有一棵完美子树的全部分支。}
+\]
+开闭集一律依其有限编码解释。
+\end{lemma}
+
+\begin{proof}
+在任意强制 $\dot T$ 完美的条件下做融合。构造地模型开闭集 $W_l$，要求前 $l$ 个测试的每一种二进制结果都被强制在 $[\dot T]$ 上实现。设当前保护的指派有 $N$ 个。每个已有结果在 $[\dot T]$ 中切出非空的相对开闭集，仍然完美。依次处理各指派，在每个指派下对每个已有结果找出 $2N$ 个互不相交、落在该结果内且遇到 $[\dot T]$ 的基本锥。由引理 \ref{lem:fusion}(1) 拼入。令 $L$ 至少为用到的所有字符串的长度。再依次加强，在各已展示的锥里决定一个长度为 $L$ 且仍遇到 $[\dot T]$ 的子锥。
+
+对每个已有结果，从每个指派的名单中选两个字符串，并让这 $2N$ 个选择全异。每张名单大小为 $2N$，所以可以逐一选。不同已有结果的锥本来就分离。以各对的第二个锥之并为 $W_l$，每对的第一个锥都被排除。这样每个旧结果均可接上两种新结果。
+
+在融合下界中，由紧性，全部测试给出的映射满射到 $2^\omega$。取 $V_k=W_{2k}$。每个偶数位纤维是紧集，奇数位又将它映满 $2^\omega$，所以它含有完美子集。
+\end{proof}
+
+\section{两次超幂和初段相容的布尔同态}\label{sec:boolean}
+
+用 $\mathbf V$ 表示地模型，取 $\kappa$ 上的正规测度 $\UU$。令
+\[
+ j:\mathbf V\longrightarrow M,\qquad k:M\longrightarrow N
+\]
+依次为 $\UU$ 给出的超幂以及 $M$ 内以 $j(\UU)$ 作的超幂，都取传递坍缩。写
+\[
+ \kappa_1=j(\kappa),\qquad \kappa_2=k(\kappa_1),\qquad
+ P^1=j(\PP),\qquad P^2=k(P^1).
+\]
+需要区分 $s\in M$ 的两个像。$j(s)$ 表示在外部 $\mathbf V$ 中把 $s$ 当作集合应用 $j$。因超幂由测度可定义，$j$ 把第一个超幂类的定义送到 $M$ 内第二个超幂类的定义，所以 $j(s)\in N$，且每个 $a\in\mathbf V$ 都满足 $j(j(a))=k(j(a))$。特别地 $j(P^1)=P^2$。
+
+$P^1$ 在 $\kappa$ 前的初段就是 $\PP$，$P^2$ 在 $\kappa_1$ 前的初段就是 $P^1$。例如，$P^1$ 在 $\kappa$ 前的每个更短初段都是其原像，因为它属于 $H_\kappa$。可数支撑在 $\kappa$ 中有界，故在这里取的正是这些初段之并。第二次用同一理由。因而 $r\in P^1$ 在 $k$ 下固定，可直接放在 $P^2$ 的前 $\kappa_1$ 个阶段。另一方面，对 $s\in P^1$，
+\[
+ j(s)\res\kappa_1=j(s\res\kappa)=s\res\kappa .
+\]
+因此 $j(s)$ 除公共初段以外的坐标全部在 $\kappa_1$ 或其后。
+
+对 $\kappa\le\xi\le\kappa_1$，$P^1_\xi$ 表示 $M$ 中相应的迭代初段。在 $\mathbf V$ 中定义
+\[
+ \DD_\xi=\{(r,s)\in P^1\times P^1_\xi:r\res\kappa=s\res\kappa\},
+ \qquad \widehat{(r,s)}=r\cup j(s)\in P^2_{j(\xi)} .
+\]
+$\DD_\xi$ 按分量排序。取并时公共初段只用一次。因为 $r$ 加强 $j(s)$ 在 $\kappa_1$ 前的限制，所以可把 $j(s)$ 的余下名字接在 $r$ 之后。这个映射保序，而且从 $\xi$ 到 $\zeta$ 的限制与它交换，即先把第二分量切到 $\zeta$ 再取并，等于先取并再切到 $j(\zeta)$。
+
+在 $\mathbf V$ 中取正则开完备化
+\[
+ \AAa_\xi=\RO(\DD_\xi),\qquad \BB_\xi=\RO(P^2_{j(\xi)}).
+\]
+两边的初段都按完全子代数来识别。具体地，初段的任何加强均可接回原尾段，所以限制是力迫投影。在 $\DD_\xi$ 一侧，向前限制保留第一分量，第二分量取初段。给定一个完全子代数，把 $b$ 投到其中的意思是取该子代数里大于等于 $b$ 的最小元，记作 $\pr_\zeta(b)$，下标均按上述两列代数编号。对条件，这就是相应限制。条件和它在完备化中的布尔值沿用同一记号。投影有如下基本性质。若 $a$ 是较早代数中的元素，则
+\[
+        a\wedge b\ne0\quad\Longleftrightarrow\quad a\wedge\pr_\zeta(b)\ne0 ,
+\]
+因为 $a\wedge b=0$ 等价于 $b\le\neg a$，而 $\neg a$ 仍在较早代数中。
+
+\begin{lemma}[保持初段的同态]\label{lem:maps}
+存在彼此延伸的布尔同态 $\pi_\xi:\BB_\xi\to\AAa_\xi$，使得 $\pi_\kappa$ 在两边与 $\RO(P^1)$ 等同后是恒等映射，且
+\begin{equation}\label{eq:marked}
+                    d\le\pi_\xi(\widehat d)\qquad(d\in\DD_\xi).
+\end{equation}
+只要求同态保持有限布尔运算。
+\end{lemma}
+
+\begin{proof}
+递归构造。到新截点 $\xi$ 时，暂用 $\AAa_\xi$ 力迫，设其泛型超滤为 $L$。希望在地模型代数 $\BB_\xi$ 上选一个超滤，包含
+\[
+ \{b\in\BB_\zeta:\kappa\le\zeta<\xi,\ \pi_\zeta(b)\in L\}
+ \ \cup\ \{\widehat d:d\in\DD_\xi,\ d\in L\}.
+\]
+检验有限交。前一类有限多项可在它们使用的最大截点 $\zeta$ 合成一个 $b$，且 $\pi_\zeta(b)\in L$。若这一类为空，取 $\zeta=\kappa$ 和 $b=1$。后一类所用的有限多个条件可在 $\DD_\xi\cap L$ 中取共同加强 $d$。它到 $\zeta$ 的限制 $d_0$ 属于 $L$。由较早的同态和 \eqref{eq:marked}，$b\wedge\widehat d_0\ne0$。又 $\widehat d_0$ 正是 $\widehat d$ 的投影，故 $b\wedge\widehat d\ne0$。这也适用于极限截点。取一个这样的超滤名字，把某元素属于该超滤的布尔值作为它的像。因补运算，所得同态在早期代数上的限制恰好是原映射。整个递归在 $\mathbf V$ 中进行。
+\end{proof}
+
+\subsection{如何同时保留有限个分支}
+
+省略顶层下标 $\kappa_1$，用 $\DD,\AAa,\BB,\pi$ 表示顶层对象。设 $F=\{\gamma_0<\dots<\gamma_{h-1}\}\subseteq[\kappa,\kappa_1)$ 是有限个 Sacks 坐标。$s[\sigma]$ 只限制这些坐标。在第二次超幂中，按同样顺序在 $j(F)$ 使用相同的有限字符串。
+
+\begin{lemma}[同时延伸]\label{lem:sim}
+设 $(r,s)\in\DD$，$m<\omega$，$W\subseteq\fr Fm$，且 $b\in\BB$ 是在 $N$ 中计算的第二次迭代的一个布尔真值。假设
+\begin{equation}\label{eq:dom}
+             (r,s[\sigma])\le\pi(b)\qquad(\sigma\in W).
+\end{equation}
+那么在 $N$ 中，$r$ 以 $P^1$ 强制下述结论。$j(s)$ 在 $P^2$ 中的尾段可加强为一个条件 $t$，保留 $j(F)$ 上的前 $m$ 层分裂，并且对所有 $\sigma\in W$，$t[\sigma]$ 强制 $b$。
+\end{lemma}
+
+\begin{proof}
+对完整指派 $u$ 取
+\[
+ B_u=\widehat{(r,s[u])}\wedge
+   \begin{cases}
+    b,& u\in W,\\
+    1,& u\notin W .
+   \end{cases}
+\]
+所以 $\pi(B_u)\ge (r,s[u])$。把指派视作按坐标顺序排列的有限序列。对只指定前 $l<h$ 个坐标的 $u$，反向递归定义
+\begin{equation}\label{eq:and}
+ B_u=\bigwedge_{w\in 2^m}\pr_{\gamma_l}(B_{u\cat w})
+                  \qquad\text{在 }\BB_{\gamma_l}\text{ 中取交。}
+\end{equation}
+这里若 $w$ 是一条长度 $m$ 的字符串，$u\cat w$ 表示把它作为一个新项接到 $u$ 之后。
+
+令 $\gamma_h=\kappa_1$，对长度 $l\le h$ 的 $u$ 记 $d_u=(r,(s\res\gamma_l)[u])$。反向归纳证明
+\[
+ B_u\le\widehat{d_u},\qquad \pi_{\gamma_l}(B_u)\ge d_u .
+\]
+叶端已知。为区别两列代数的投影，以下分别加上标 $\BB,\AAa$。第一个不等式由投影保序及 $\pr^{\BB}_{\gamma_l}(\widehat{d_{u\cat w}})=\widehat{d_u}$ 得到。对第二个不等式，由同态的相容性和投影的最小性，
+\[
+ \pi_{\gamma_l}(\pr^{\BB}_{\gamma_l} B_{u\cat w})
+ \ \ge\ \pr^{\AAa}_{\gamma_l}(\pi_{\gamma_{l+1}} B_{u\cat w})
+ \ \ge\ \pr^{\AAa}_{\gamma_l}d_{u\cat w}=d_u .
+\]
+第一步只用到左端在早期代数中，且大于等于未投影元素的像。对所有 $w$ 取有限交即可。最后把空指派的值投到 $\BB_\kappa$。因 $\pi_\kappa$ 是恒等映射，所得值大于等于 $r$。$F$ 为空时直接作这最后一次投影。
+
+再核对 \eqref{eq:and} 的力迫意义。若 $B'$ 是后段的布尔值，则早段的 $\pr(B')$ 强制 $B'$ 在商代数中非零。这可由投影的定义得到，因为投影之下任何非零的早段值都与 $B'$ 相容。于是 \eqref{eq:and} 的左侧强制，在\textbf{同一个}此前泛型下，每个 $w$ 都有进入 $B_{u\cat w}$ 的后续条件。刚才的 $B_{u\cat w}\le\widehat{d_{u\cat w}}$ 保证这些后续条件可以取在规定的锥内。
+
+从最后一层往回看。在最后一层可在每个指定锥里加强到实现所需的真值。这里及下文，把后段条件选在某个非零商布尔值以下时，还可要求它延伸对应的实际条件，因为此类延伸在该值以下稠密。在较早一步，先加强到下一个受保护坐标之前以进入 $B_{u\cat w}$，然后按归纳结论接上已能实现其余要求的加强。不同 $w$ 的后续条件从同一棵树的不同锥开始。取这些子树之并，并在以后按所进入的锥分别使用相应名字，便同时保留了前 $m$ 层分裂。上述选择均可由力迫最大值原理作成名字。投回 $\BB_\kappa$ 就给出第一段上的断言。
+
+这里把两段条件接回可数支撑迭代时有一个细节。后段条件的支撑起初可能只有一个名字。在两个相邻保护位置之间，分支 $w$ 已选定，该区间内可以任意加强。由引理 \ref{lem:fusion}(3) 可在区间中先加强，使后段支撑被一份可数名单覆盖。再对名单逐坐标翻译名字，未使用处取平凡条件。有限多个 $w$ 的名单之并仍可数。第一个保护位置之前也可作同样的加强。
+
+最后核对模型。$\widehat{(r,s[u])}$ 与 $b$ 都能在 $N$ 中以条件的正则开集表示。有限交和初段投影对这里的两个宇宙绝对。例如投影就是对开集中条件的限制取向下闭包，再取正则开包，计算只在同样的偏序上量化。因此 $B_u$ 及其与 $r$ 的比较都在 $N$ 中有效。外部构造的同态只用于证明该比较，后续的拼接可在 $N$ 中完成。
+\end{proof}
+
+\lead{次序的重要性}
+若只知道每个完整指派分别存在一个加强，它们在较早坐标上的要求可能互斥。式 \eqref{eq:and} 把各个可能性先投到该次分裂前，再在这里取交。这样取得的布尔值保证此前的同一个选择允许所有这些后续分支。
+
+\section{转回实际顶点}\label{sec:transfer}
+
+任取一个被 $\PP$ 强制为 $[\kappa]^2\to d$ 的名字 $\dot c$，其中 $d$ 为正整数。若原来只在一个条件下有此性质，在该条件之外任意补成着色即可。记
+\[
+ \dot c_1=j(\dot c),\qquad \dot c_2=j(\dot c_1),\qquad
+ b_e=\bool{\dot c_2(\kappa,\kappa_1)=e}_{P^2},\quad a_e=\pi(b_e)\quad(e\in d).
+\]
+各 $a_e$ 形成 $1$ 的有限布尔划分，允许有零项。
+
+设 $G$ 是 $\mathbf V$ 上的 $\PP$ 泛型。在 $\mathbf V[G]$ 中，记 $\QQ$ 为 $M[G]$ 所定义的 $P^1$ 在 $G$ 之后的尾迭代。$\DD$ 对公共初段取商，所得力迫等价于 $\QQ\times\QQ$。把商上诱导的布尔划分记为 $\bar a_e$。以下列出几项要用到的模型细节。
+
+\begin{enumerate}[label=(\arabic*)]
+\item 正规测度超幂满足 $M^\kappa\cap\mathbf V\subseteq M$。这是因为对每一项取代表函数 $f_i$ 后，可在 $M$ 中用 $j(\langle f_i:i<\kappa\rangle)(i)(\kappa)$ 逐项恢复原列。因此 $\PP$ 的所有子集都在 $M$ 里。$M[G]$ 对 $\mathbf V[G]$ 中由其元素组成的可数序列封闭。具体地，给各项选 $M$ 中的地模型名字，先把名字的秩限制在某一序数之下。在 $\mathbf V$ 中，可用每项至多 $\kappa$ 个条件的反链决定所选地模型名字，必要时先在 $G$ 中加强。所有反链和相应名字组成的表在 $M$ 中，代入 $G$ 即可。尤其两个宇宙有相同的实数和可数序数编码，外部选取的可数条 $\QQ$ 条件能在内部融合。
+\item $M[G]$ 的尾条件 $q$ 可提升为某个 $s\in P^1$，其中 $s\res\kappa\in G$，代入 $G$ 后尾段就是 $q$，允许等价名字。在 $M$ 中对支撑名字应用引理 \ref{lem:fusion}(3)，在 $G$ 内加强后可用地模型可数集覆盖其支撑。在未用的坐标补平凡条件，逐坐标翻译两步迭代名字。有限多个提升可先对公共初段取共同加强。记代入 $G$ 后的尾段为 $s/G$。相应的初段限制和有限地址限制都与代入 $G$ 相容。
+\item 在 $\mathbf V[G]$ 中，至多 $\aleph_1$ 个 $\UU$ 成员之交包含某个地模型 $\UU$ 成员。用 $\kappa$-链条件决定一份枚举的各项，所有可能取值合起来在 $\mathbf V$ 中仍不足 $\kappa$ 个，故可在 $\mathbf V$ 中用测度的 $\kappa$-完备性。这里不要求 $\UU$ 测量任何新子集。
+\end{enumerate}
+
+\lead{商中的比较}
+上面的提升同时说明，在 $\mathbf V[G]$ 中，
+\[
+        \DD/G\longrightarrow\QQ\times\QQ,\quad
+                (r,s)\longmapsto (r/G,s/G)
+\]
+保序且像稠密。若两个像相容，在 $M[G]$ 中可分别取共同加强。将这两个加强提升，并在 $G$ 中取一个公共初段强制所需的各项比较，便得到 $\DD/G$ 中的共同加强。这里的比较由 $M$ 内的迭代分解给出，在 $\mathbf V$ 中仍是同一批条件之间的比较。这就给出两边完备化的同构。用 $\bar a$ 表示 $a\in\AAa$ 在商中的像。特别地，若 $d=(r,s)$ 的公共初段为 $g$，则
+\begin{equation}\label{eq:quotient}
+       g\forces_\PP (r/\dot G,s/\dot G)\le\bar a
+              \quad\Longrightarrow\quad d\le a.
+\end{equation}
+否则取延伸 $d$ 且在 $\neg a$ 以下的条件。它的公共初段强制这个延伸在商中非零，得到矛盾。取商保持有限布尔运算。
+
+设 $\theta$ 是可数非零序数，$Z=(2^\omega)^\theta$。顶点标签取值于 $Z\cup\{\bot\}$，其中 $\bot$ 为额外符号。基本柱集由有限多个坐标和其上的有限二进制串指定，编码在嵌入下固定。关于新实数是否落入某个闭集，总是使用该闭集的树编码来判断。
+
+\begin{lemma}[有限约束的转移]\label{lem:transfer}
+给定地模型 $\PP$-名字 $\dot X$，它为 $\kappa$ 的每个顶点指定一个上述标签。令
+\[
+             X_i=\dot X^G(i),\qquad \dot x=j(\dot X)(\kappa)/G .
+\]
+在 $\mathbf V[G]$ 中给定基本柱集 $C\subseteq Z$、$q\in\QQ$、尾部保护 $(F,m)$、$W\subseteq\fr Fm$ 及 $D\subseteq d$。设在乘积中有
+\begin{equation}\label{eq:trans}
+     \big(\bool{\dot x\in C},q[\sigma]\big)
+               \le \bigvee_{e\in D}\bar a_e\qquad (\sigma\in W),
+\end{equation}
+其中第一分量是第一个因子中的布尔条件。那么存在 $L\in\UU$，使对每个 $i\in L$ 且 $X_i\in C$，可找到一个 $q'\le_{F,m}q$ 满足
+\[
+       q'[\sigma]\forces_{\QQ}\dot c_1(i,\kappa)\in D
+                              \qquad(\sigma\in W).
+\]
+这里及以后，尾段名字已代入初段 $G$，关于实际颜色的尾力迫关系在 $M[G]$ 中计算。
+\end{lemma}
+
+\begin{proof}
+把 $q$ 提升为 $s\in P^1$，将它的初段加强到某个 $g\in G$，使 $g$ 强制该提升满足 \eqref{eq:trans}。所涉及的有限坐标集、指派和柱集编码都是地模型对象。记 $b=\bigvee_{e\in D}b_e$。
+
+为使量词清楚，令 $\Psi(i)$ 表示以下关于尾迭代的断言，其中参数为 $s,\dot c_1,\kappa,F,m,W,D$。
+\[
+ \exists t\le_{F,m}s/\dot G\quad
+       \forall\sigma\in W\quad t[\sigma]\forces_{\QQ}\dot c_1(i,\kappa)\in D .
+\]
+在 $\mathbf V$ 中令 $\bad$ 为满足下述条件的 $i<\kappa$ 的集合。存在 $t_i\le g$ 同时满足两项。
+\begin{enumerate}[label=(\alph*)]
+\item 在 $\mathbf V$ 中，$t_i\forces_{\PP}\dot X(i)\in C$。
+\item 在 $M$ 中，$t_i\forces_{\PP}\neg\Psi(i)$。
+\end{enumerate}
+第二项是固定的力迫公式相对于 $M$ 的解释。第一项的单点标签可用等价的小名字。两项的初段布尔值在 $\mathbf V$ 均可使用，对实际的 $G$ 也有同样的真假判断。
+
+假设 $\bad\in\UU$。在该集上选择 $t_i$，其余位置任意补齐。由 Łoś 定理及正规性，
+\[
+ r=[\,i\mapsto t_i\,]_\UU=j(\langle t_i:i<\kappa\rangle)(\kappa)
+\]
+是 $P^1$ 中低于 $g$ 的条件，在 $M$ 中强制 $j(\dot X)(\kappa)\in C$。将 $s$ 的公共初段换为 $r\res\kappa$，得到 $s'$。其公共初段低于 $g$。由 $g$ 的选择及 \eqref{eq:quotient}，
+\[
+              (r,s'[\sigma])\le\pi(b)\qquad(\sigma\in W).
+\]
+事实上，在任何包含 $r\res\kappa$ 的初段泛型下，$r$ 的尾段都强制标签测试成立。这是 $M$ 中对 $r$ 的力迫断言的分解。该测试只读取有限个位，所以其布尔值在外部可用同一个正则开集计算。第二分量就是提升条件的指定限制。又 $\pi(b)=\bigvee_{e\in D}a_e$，故可用 \eqref{eq:trans}。由引理 \ref{lem:sim}，在 $N$ 中 $r$ 强制存在所需的同时加强。
+
+现在把 $j$ 应用于上面关于各 $t_i$ 的第二项断言，代入 $\kappa\in j(\bad)$。为避免混淆，列出这次变换。
+\[
+\begin{array}{c|c}
+ \text{在 }V\text{ 中叙述的内部测试}&\text{经 }j\text{ 后在 }M\text{ 中叙述的内部测试}\\ \hline
+  M & N\\
+  \PP\text{ 与初段条件 }t_i & P^1\text{ 与初段条件 }r\\
+  P^1\text{ 与提升 }s & P^2\text{ 与提升 }j(s)\\
+  (F,m),\,W &(j(F),m),\,W\text{ 的同序指派}\\
+  \dot c_1(i,\kappa)&\dot c_2(\kappa,\kappa_1)
+\end{array}
+\]
+此处用到 $M$ 由 $\UU$ 可定义，固定公式相对于 $M$ 的解释在 $j$ 下变为相对于 $N$ 的解释。所得结论是，$r$ 强制刚才的同时加强不存在。把 $j(s)$ 的初段加强到 $j(s')$ 的初段在 $r$ 下不改变尾段。因此矛盾。
+
+取 $L=\kappa\setminus \bad$。若在实际 $G$ 下某个 $i\in L$ 满足 $X_i\in C$ 而所需加强不存在，由两处初段的真值引理在 $G$ 中取共同加强，就得到了本应被排除的 $t_i$。
+\end{proof}
+
+\lead{用代表元复核指标}
+还可以把上面的矛盾直接逐项写出。将 $s,F$ 分别表示为 $[j_0\mapsto s_{j_0}]_{\UU},[j_0\mapsto F_{j_0}]_{\UU}$。在二重超幂里用先 $i$、后 $j_0$ 的测度量词，即
+\[
+ (\UU i)(\UU j_0)\;\varphi(i,j_0)
+ \quad\Longleftrightarrow\quad
+ \{i:\{j_0:\varphi(i,j_0)\}\in\UU\}\in\UU .
+\]
+由两次 Łoś 定理，$\kappa,\kappa_1$ 分别由 $i,j_0$ 表示。$k(r)=r$ 由 $t_i$ 表示，$j(s),j(F)$ 则由 $s_{j_0},F_{j_0}$ 表示。对固定 $i$，在测度一的 $j_0$ 上 $t_i\in\PP_{j_0}$，因为其支撑有界。故第二项失败断言逐项正是 $t_i$ 强制从 $j_0$ 起的尾段不能在指定保护下同时实现 $\dot c(i,j_0)\in D$。引理 \ref{lem:sim} 给出同一测度量词下的相反断言。整个核对无需交换这两个量词。
+
+\section{把乘积分划读成连续函数}
+
+对可数乘积 $Z=(2^\omega)^\theta$，称连续单射 $J:Z\to Z$ 为\textbf{迭代完美嵌入}，若对每个 $\zeta\le\theta$，
+\[
+ x\res\zeta=y\res\zeta\quad\Longleftrightarrow\quad
+ J(x)\res\zeta=J(y)\res\zeta.
+\]
+称其像为迭代完美集。这一条件使得第 $\zeta$ 个输出坐标只依赖到 $\zeta$ 为止的输入，并且在固定此前输入时，当前坐标仍有完美多个选择。
+
+\begin{lemma}[乘积上的读数]\label{lem:read}
+在 $\mathbf V[G]$ 中，存在 $p\in\QQ$、可数非零序数 $\theta$、在 $p$ 下取值于 $Z$ 的尾名字 $\dot x$ 及连续函数
+\[
+ f:\{(x,y)\in Z^2:x(0)\ne y(0)\}\longrightarrow d ,
+\]
+使以下三项成立。
+\begin{enumerate}[label=(\arabic*)]
+\item 定义域内每对点均有基本矩形邻域 $C\times E$，其上 $f$ 为常值 $e$，且
+\[
+       (\bool{\dot x\in C},\bool{\dot x\in E})\le\bar a_e.
+\]
+\item 对 $Z$ 的任何迭代完美子集，都能加强 $p$，强制 $\dot x$ 落入其中。
+\item 在 $p$ 外将 $\dot x$ 取为 $\bot$。可以选一个引理 \ref{lem:transfer} 中的地模型标签名字 $\dot X$，使 $\dot x=j(\dot X)(\kappa)/G$。
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+在 $\QQ$ 中做融合。每次的有限保护集都包含尾段第一坐标 $\kappa$，逐步纳入此前使用的所有 Sacks 坐标，保护层数趋于无穷。在每一步，考虑当时所有在 $\kappa$ 处字符串不同的有序指派对。逐对加强两个限制的乘积，以决定有限划分 $(\bar a_e:e\in d)$。两指派在首坐标已经分开，由引理 \ref{lem:fusion}(1) 可同时把两个加强拼回\textbf{一个}保留指定分裂的条件。继续处理余下指派，已决定的布尔值不变。
+
+取融合下界 $p$。将用到的 Sacks 坐标连同 $\kappa$ 按序数顺序枚举，设序型为 $\theta$。在 $p$ 下，把各处泛型分支在 $p$ 的树里的分裂地址依次排成 $\dot x$。树由当时更早的泛型解释。对 $\dot x$ 指定有限多个地址前缀，正对应于在 $p$ 的相应树上作限制。首地址不同的任何两点在某一有限步已分开，该步为其决定一个矩形及其颜色。以后保留相应分裂，故各次决定相容，由此得到 (1)。更具体地，若两个决策矩形有公共点，取两组有限地址限制的共同加细。它在 $p$ 下给出非零乘积条件，故两个颜色必相同。不需要在首地址相等处连续。
+
+对 (2)，给定迭代完美嵌入的编码，依次将树限制到其像中、在此前已取地址之上允许的下一地址集。此前的输入前缀由此前的输出唯一决定。在此前缀固定时，下一输入遍历 $2^\omega$，连续单射性使允许地址集完美。具体地，用当前树上从 $2^\omega$ 到分支空间的地址同胚把允许地址集映到一棵完美子树上，用此前泛型给出这棵子树的名字。此过程只改动枚举的 Sacks 坐标，其余名字可原样接回。在极限处，闭性及紧性保证前缀相容。这说明了为什么所用模型要允许后面的树依赖此前泛型。由于第 \ref{sec:transfer} 节的封闭性，所用可数构造、条件与实数编码都在 $M[G]$ 中。
+
+对 (3)，在 $M$ 中取 $P^1$-名字来表示这个尾名字，在需要时于某个 $G$ 中条件之外补默认值。由正规性，$M$ 中的这个名字可写成 $j(H)(\kappa)$，其中 $H$ 是地模型函数。由 Łoś 定理，在测度一的指标上，$H(i)$ 为 $\PP$ 的标签名字。把例外指标补为 $\bot$，取各名字组成的标签名字 $\dot X$。各单点名字可换成遗传大小 $<\kappa$ 的等价好名字，超幂中的强制值不变。
+\end{proof}
+
+\section{构造能由一个实数选出的闭图族}
+
+以下只用拓扑和选择公理。令 $\alpha$ 是首坐标之后各坐标的序型，即 $\theta=1+\alpha$，写 $X=2^\omega$，$Y=X^\alpha$，于是 $Z=X\times Y$。$X$ 是空间，带下标的 $X_i$ 是顶点的标签。
+
+\begin{lemma}[有限配置]\label{lem:prune}
+若 $Y$ 被可数多个任意集合覆盖，则其中一个集合有非空子集 $H$ 满足下述要求。给定 $H$ 内一个非空有限列表，各项在直至 $\xi<\alpha$ 的坐标上相同，包含坐标 $\xi$。为每项指定任意基本邻域。可在这些邻域中分别取 $H$ 的新点，使它们在 $\xi$ 以下保留原来的共同前缀，在 $\xi$ 上有\textbf{另一个}共同值，而且新列表内部保留原列表各项之间指定的初段相等关系。
+\end{lemma}
+
+\begin{proof}
+分别处理覆盖的各个集合。固定前缀 $t\in X^\xi$。一份规格由有限个基本邻域和有限多个关于列表两项在某初段相等的要求组成。每对列表项只需记最长相等初段，故即使要求保留全部初段相等关系也只需有限多项。固定 $t$ 时规格总共只有可数多种。
+
+对当前集合和一份规格，列出所有 $v\in X$，使得当前集合里能找到满足规格、共同前缀为 $t\cat\langle v\rangle$ 的列表。若这些 $v$ 只有可数多个，就删除当前集合里以相应前缀开始的所有点。对所有前缀和规格同时做这件事，递归迭代至稳定，极限处取交。若一直严格删点，就会从原集合中取出超过它基数的互异点，故必稳定。
+
+每个固定前缀下的每份规格至多负责一次非空删除。可用 $v$ 的集合随迭代只会缩小，删除之后对应集合即为空。于是对固定 $t$，所有阶段以及覆盖的所有成员在该前缀下直接禁止的下一坐标值合计仍可数。若每个集合都被删光，逐坐标构造一条路径，每次避开已构造前缀下的这份可数名单。所得点在任何原先包含它的集合里都不可能被删除，矛盾。取一个非空稳定集即可。在其中，只要某规格可实现，就有不可数多个共同下一坐标值可用。
+\end{proof}
+
+\begin{lemma}[闭图族]\label{lem:graphs}
+对引理 \ref{lem:read} 的 $f$，存在 $D\subseteq d$，$|D|\le2$，一个迭代完美嵌入 $J$，其像 $K\subseteq Z$，以及闭关系 $R\subseteq X\times K$，满足以下条件。
+\begin{enumerate}[label=(\arabic*)]
+\item 对每个 $z\in X$，截面 $R_z=\{x:(z,x)\in R\}$ 在第一坐标上是函数的图。截面中任意不同两点，按两个方向计算的 $f$ 值都在 $D$ 中。
+\item 对每列开闭测试 $V=(V_k:k<\omega)$，可按固定规则给出一个迭代完美集 $K_V\subseteq K$。若 $V$ 在树 $T$ 上满足引理 \ref{lem:tests} 的结论，则每个 $x\in K_V$ 都使 $\{z\in[T]:x\in R_z\}$ 含完美子集。
+\item 在首坐标不同的点对上，有一个相对开闭的有限比较。比较通过时两个方向的颜色都在 $D$ 中，未通过时该对不可能属于同一截面。
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\textbf{统一选色。}
+对每个 $x\in X$，在 $s<_{\rm lex} t$ 的有序对集上取超滤 $D_x$，它包含 $(x,x)$ 的每个邻域与该对集的交。这样的交族有有限交性质。定义
+\[
+ h(x,y)=\lim_{D_x}\big(f((s,y),(t,y)),f((t,y),(s,y))\big).
+\]
+有限值保证此极限存在，$h$ 无须有任何可测性。
+
+取一个固定所有开闭集的布尔同态 $\tau:\mathcal P(X)\to\RO(X)$。它的存在也可用引理 \ref{lem:maps} 中的办法说明。用非空开集作力迫，将泛型点的地模型开闭邻域滤子扩充为地模型幂集代数上的超滤，再取成员关系的布尔值。
+
+对于每个 $y$，存在一对颜色 $d^*$ 以及一个非空基本开闭集 $U$，满足
+\[
+           U\le \tau(\{x:h(x,y)=d^*\}).
+\]
+按可数多种 $(d^*,U)$ 应用引理 \ref{lem:prune}，得到 $H$，把 $d^*$ 的两个分量构成的集合记为 $D$。对 $H$ 中任意有限列表 $(y_w)$ 及 $U$ 内任一非空基本锥 $U'$，由 $\tau$ 保持有限交，
+\[
+ \tau\left(U'\cap\bigcap_w\{x:h(x,y_w)=d^*\}\right)\ \ge\ U'\ne0 .
+\]
+故有同一个 $x\in U'$ 使所有 $h(x,y_w)=d^*$。再用 $D_x$ 的有限交性，可取 $s<t$ 均在 $U'$ 中，使这些有序色对同时实现。由连续性，能把 $s,t$ 分别扩展为分离的两个较小锥，同时给每个 $y_w$ 取邻域，让两侧的尾部参数只要都在该 $y_w$ 的邻域中，两个方向仍给出 $d^*$。此时两侧的尾部参数可以不同。
+
+\lead{保留此前坐标的分裂}
+先设 $\alpha>0$。选序列 $(\xi_n:n<\omega)$ 使每个 $\xi<\alpha$ 出现无穷多次。给定尾部输入 $w\in Y$，第 $n$ 步读取 $w(\xi_n)$ 的下一个未读位，记为 $w[n]$。我们构造
+\[
+            J(u,w)=(s_u,y_{u,w})\qquad(u\in X,\ w\in Y).
+\]
+在首坐标二叉树深度 $n$ 的每个结点，保存一个首坐标锥、对应于 $2^n$ 种已读尾部历史的 $H$ 中代表，以及各自的基本邻域。初始锥为 $U$，只有一个代表。始终维持如下相等关系。若两段历史在分配给坐标 $<\zeta$ 的所有已读位上相同，则相应代表在 $\zeta$ 以下相同，对每个 $\zeta\le\alpha$ 都成立。
+
+先对整个有限列表应用上面的统一选色，把首坐标锥一分为二。在每一侧，为坐标 $\xi_n$ 添加一个新的尾部位。按已经分配给坐标 $\le\xi_n$ 的全部旧位分组。每一组的代表在直至 $\xi_n$ 处相同。用引理 \ref{lem:prune} 在指定邻域内为本组列表另取一份。旧列表用于新位 $0$，新列表用于新位 $1$，组内保留指定的初段相等关系。不同组之间仍需保留的相等关系只涉及 $\xi_n$ 以下的坐标，这些值没有改变。将同组在 $\xi_n$ 上的两个不同值用不交开闭集分离。逐步缩小所有邻域，使它们嵌套、保留既有分离，并使乘积度量下的直径一致趋于零。
+
+取极限得到 $J$。维持的相等关系确保每个输出坐标只依赖此前及当前输入。反过来，若首输入相同，取最早的不同尾坐标，在该坐标首次读到不同位时已经用不交开闭集把输出分开。首输入不同时由锥树直接分离。故 $J$ 是迭代完美嵌入。每次首坐标分裂先于同一步的尾部新位，所以当 $u\ne u'$ 且 $l=\min\{n:u(n)\ne u'(n)\}$ 时，
+\begin{equation}\label{eq:match}
+       (\forall n<l\quad w[n]=w'[n])
+       \quad\Longrightarrow\quad
+       f(J(u,w),J(u',w'))\in D .
+\end{equation}
+交换两侧亦成立。这里不要求极限代表仍在 $H$ 中。
+
+\lead{用同一个实数指定尾部历史}
+把所有开闭集枚举为 $(B_j:j<\omega)$，允许重复，并令 $B_0=B_1=\varnothing$。若 $u(n)=0$，第 $n$ 次测试 $B(u,n)$ 为空集。若 $u(n)=1$，取 $B(u,n)=B_j$，其中 $j$ 是这个 $1$ 紧前面连续 $0$ 的个数。定义
+\[
+ (z,J(u,w))\in R
+ \quad\Longleftrightarrow\quad
+ \forall n<\omega\quad w[n]=1_{B(u,n)}(z).
+\]
+每项测试只涉及有限信息，所以 $R$ 闭。对固定 $u,z$，所有 $w[n]$ 唯一确定。若 $u,u'$ 的前 $l$ 位相同，它们的前 $l$ 个测试也相同。在同一截面内，式 \eqref{eq:match} 的前提必成立。若前提失败，有限个位便见证两点不可能在同一截面。$J$ 是紧空间到其像的同胚，故这在首坐标不同的点对上给出所述相对开闭比较。
+
+\lead{为每列测试指定一个迭代完美集}
+给定 $V$，取最小的 $j_k$ 使 $B_{j_k}=V_k$，并令 $\zeta_k=\xi_k$，使每个目标坐标均出现无穷多次。用以下固定规则拼接 $u$。第 $k$ 块先补若干个 $1$，再写 $0^{j_k}1$，让最后的 $1$ 落在某个满足 $\xi_{n_k}=\zeta_k$ 的位置 $n_k$。取能做到这件事的最少填充长度。随后自由选择写 $11$ 或 $01$。两个选项等长、都只产生空测试、都以 $1$ 结束。故所有 $n_k$ 与自由位的取法无关。只有在 $n_k$ 处需要做指定的 $V_k$ 测试。
+
+令所有 $w[n_k]$ 自由，其余尾部位为 $0$。由于每个目标坐标有无穷多个自由位，首坐标也有无穷次等长的二选一，这些输入构成各坐标完美子集的直积。以 $J$ 映出即为 $K_V$。对每个这样的点，只要 $1_{V_k}(z)=w[n_k]$ 对所有 $k$ 成立就落在 $R_z$ 上，引理 \ref{lem:tests} 保证所需的完美子集。
+
+若 $\alpha=0$，只需构造首坐标锥树，并取所有 $R_z=K_V=K$。各连续映射、闭集和所用测试的规则均有可数编码，可在进一步扩张中依同一编码解释。
+\end{proof}
+
+\section{在扩张内递归选择顶点}\label{sec:build}
+
+回到 $\mathbf V[G]$，固定引理 \ref{lem:read} 和 \ref{lem:graphs} 的对象。对 $x,y\in K$ 和 $e\in d$，定义 $\Phi(x,y,e)$ 表示它们的首坐标不同，并且若式 \eqref{eq:match} 的历史比较通过，则 $e\in D$。尾部为空时约定比较总是通过。$\Phi$ 在 $K^2\times d$ 上相对开，由 $J^{-1}$ 给出的地址作有限比较。因此
+\begin{equation}\label{eq:compat}
+          x,y\in R_z\quad\text{且}\quad\Phi(x,y,e)
+                         \quad\Longrightarrow\quad e\in D .
+\end{equation}
+
+\begin{lemma}[增加一个顶点的约束]\label{lem:one}
+设 $q\le p$ 强制 $\dot x\in K$，给定保护 $(F,m)$。存在 $L(q,F,m)\in\UU$，使对每个属于该集且满足 $X_i\in K$ 的 $i$，可找出 $q_i\le_{F,m}q$ 强制
+\[
+                     \Phi(X_i,\dot x,\dot c_1(i,\kappa)).
+\]
+\end{lemma}
+
+\begin{proof}
+先固定任一个 $x\in K$。在保留有限层分裂的前提下缩小 $q$ 的首树，使得所有分支相对 $p$ 的首地址都避开 $x(0)$ 的某个邻域。只须在可能含这个地址的那一个受保护锥内再缩树即可。
+
+对每个与 $x$ 首坐标不同的 $y\in K$，可取 $x,y$ 的基本矩形邻域，使首坐标分离，并且相对于 $K$ 有以下一种情形。
+\begin{enumerate}[label=(\arabic*)]
+\item 历史比较失败。
+\item 历史比较通过，且该矩形满足引理 \ref{lem:read}(1)，相应颜色在 $D$ 里。
+\end{enumerate}
+这里用到 \eqref{eq:match}。在缩小首树后，可用第二分量的有限多个邻域覆盖所有可能的第二标签，因为避开首坐标某个基本邻域后所余的 $K$ 的部分是紧集。这一有限覆盖由编码保持，因而也覆盖以后新出现的地址。
+
+用引理 \ref{lem:fusion}(1) 依次决定每个指派下的第二标签在哪个邻域中，得到 $t\le_{F,m}q$。将所用的有限多个第一邻域取交，在里面取一个包含 $x$ 的基本柱集 $C_x$。对使用情形 (2) 的全部指派构成的集合 $W$，有
+\[
+     \big(\bool{\dot x\in C_x},t[\sigma]\big)
+              \le\bigvee_{e\in D}\bar a_e\qquad(\sigma\in W).
+\]
+对整个 $W$ 一次应用引理 \ref{lem:transfer}。在所得测度一集合中，只要 $X_i\in C_x\cap K$，该引理给出的共同加强就使 $W$ 上的实际边色在 $D$ 里。其他指派已经强制比较失败。最后对 $K$ 取有限个 $C_x$ 覆盖，并取对应测度一集合之交。这样在选择 $i$ 之前就得到了需要的集合。
+\end{proof}
+
+记 $\base=(\Clop(2^\omega)^\omega)^{\mathbf V}$ 为地模型的全部开闭测试列，按编码识别。地模型中它们的个数小于 $\kappa$，因此在 $\mathbf V[G]$ 中至多 $\aleph_1$。固定枚举 $\langle V_\eta:\eta<\omega_1\rangle$，让每一列都无界次出现。
+
+\begin{lemma}[反射到一个实际顶点]\label{lem:reflect}
+设 $B$ 是此前选定的可数指标集，$L\in\UU$，$V_*\in\base$。若某个 $q\in\QQ$ 强制
+\[
+     \dot x\in K_{V_*}\quad\text{且}\quad
+     \Phi(X_i,\dot x,\dot c_1(i,\kappa))\quad(i\in B),
+\]
+则存在 $j_*\in L$ 大于 $\sup B$，满足
+\[
+     X_{j_*}\in K_{V_*}\quad\text{且}\quad
+     \Phi(X_i,X_{j_*},c(i,j_*))\quad(i\in B),
+\]
+其中 $c=\dot c^G$。
+\end{lemma}
+
+\begin{proof}
+闭集、有限比较及映射的编码，以及有关的可数参数列，都可取遗传大小 $<\kappa$ 的 $\PP$-名字。这来自 $\kappa$-链条件、$\kappa$ 的正则性及 $\PP\subseteq H_\kappa$。此前的每个单点标签也有这样的小名字。这里对闭集使用编码而非其在某个宇宙中已有的点集，因此新地址也能满足成员关系。
+
+若结论失败，取 $g\in G$ 强制其失败。在 $M$ 中，$j(g)=g$ 对 $j(L),j(\dot X),j(\dot c)$ 强制相应的失败，而上述小参数名字保持不变。代入 $G$ 后，尾条件 $q$ 以指标 $\kappa\in j(L)$ 见证所要求的存在性。这个指标大于 $B$ 的上确界。每个 $i\in B$ 的早标签与原来一致，$\kappa$ 处的标签恰为 $\dot x$。这与 $g$ 矛盾。
+\end{proof}
+
+\begin{proposition}\label{prop:sequence}
+存在严格递增的 $\langle i_\eta:\eta<\omega_1\rangle$，满足
+\begin{align}
+ &X_{i_\eta}\in K_{V_\eta},\label{eq:meet}\\
+ &\Phi(X_{i_\nu},X_{i_\eta},c(i_\nu,i_\eta))
+                              \qquad(\nu<\eta<\omega_1).\label{eq:pair}
+\end{align}
+\end{proposition}
+
+\begin{proof}
+对每个目标序数 $\lambda<\omega_1$，单独安排一个长度为 $\lambda$ 的融合 $(q^\lambda_\eta)_{\eta\le\lambda}$。由引理 \ref{lem:read}(2)，它从 $p$ 以下一个强制 $\dot x\in K_{V_\lambda}$ 的条件开始。各次保护按第 2 节为长度 $\lambda$ 选定的单射来安排。要求在 $\eta\le\lambda$ 时，$q^\lambda_\eta$ 除了保持这个成员关系，还强制
+\[
+          \Phi(X_{i_\nu},\dot x,\dot c_1(i_\nu,\kappa))
+                                                     \quad(\nu<\eta).
+\]
+
+在第 $\eta$ 步，若 $\eta$ 是极限，先为所有尚未结束的构造取融合下界。对每个 $\lambda>\eta$，把引理 \ref{lem:one} 用于 $q^\lambda_\eta$ 和该步的保护。在所有得到的集合中，由第 \ref{sec:transfer} 节 (3) 取一个公共的地模型测度一子集 $L$。接着把引理 \ref{lem:reflect} 用于刚完成的 $q^\eta_\eta$、此前指标、$V_\eta$ 和 $L$，选出 $i_\eta$。这给出 \eqref{eq:meet}、\eqref{eq:pair}。因为 $i_\eta\in L$，所有 $\lambda>\eta$ 的构造都能用引理 \ref{lem:one} 作保持指定分裂的后继加强，并且加入这个刚选顶点的约束。对每个目标，任一中途极限的融合都是可数长度的。全程无须对单个条件作 $\omega_1$ 长融合。
+\end{proof}
+
+\section{最后一棵树取自原迭代}\label{sec:final}
+
+记 $x_\eta=X_{i_\eta}$。存在 $\delta<\kappa$，使得 $\mathbf V[G\res\delta]$ 已包含以下全部数据。
+\begin{itemize}
+\item 所选指标列及标签列，式 \eqref{eq:meet} 所用的测试列枚举。
+\item $J,K,R$、坐标调度 $(\xi_n)$、开闭集枚举及有限比较规则的编码，以及所选各对指标上的实际颜色表。尾部为空时省去调度。
+\end{itemize}
+事实上这些数据可以用 $\aleph_1$ 个小于 $\kappa$ 的序数编码。对每个位置，取决定它的极大反链。由 $\kappa$-链条件、正则性和可数支撑，所有这些反链用到的支撑之并在 $\kappa$ 中有界。取超过此界的 $\delta$ 即可。这里不必把整个着色 $\dot c$ 放入这个初段。在该中间模型里，每个地模型测试列仍然无界次出现，\eqref{eq:meet}、\eqref{eq:pair} 的编码陈述也仍然成立。
+
+令 $z$ 为第 $\delta$ 阶段的 Sacks 实数。断言
+\[
+                   I_z=\{\eta<\omega_1:x_\eta\in R_z\}
+\]
+在 $\omega_1$ 无界。给定 $\nu<\omega_1$ 及中间模型中任意完美条件 $T$，在该模型里用引理 \ref{lem:tests} 取一个地模型测试列 $V_*$。选 $\eta>\nu$ 使 $V_\eta=V_*$。由 \eqref{eq:meet} 及引理 \ref{lem:graphs}(2)，$T$ 有一棵完美子树强制 $x_\eta\in R_z$。此时只使用已给定的开闭测试、闭图和标签的编码，故子树就在中间模型中。对每个 $\nu$ 都得到了稠密性，这证明断言。这里每个 $\nu$ 的稠密集都由中间模型内的数据定义，故同一个 $z$ 满足所有这些要求。
+
+余下迭代保持 $\omega_1$。由 \eqref{eq:pair} 和 \eqref{eq:compat}，最终模型中的集合
+\[
+                       A=\{i_\eta:\eta\in I_z\}
+\]
+有势 $\aleph_1$ 并且 $c[[A]^2]\subseteq D$，其中 $|D|\le2$。开始时的 $\dot c$ 是任意的 $\PP$-名字。若某条件强制存在反例，就取该条件下的反例名字，在条件之外任意补齐，并让 $G$ 包含该条件。以上构造仍给出 $A$，矛盾。至此定理 \ref{thm:main} 及相对一致性结论 \eqref{eq:con} 得证。\hfill$\square$
+
+\clearpage
+\section{同样的连续统大小也允许全色着色}\label{sec:positive}
+
+为使独立性结论完整，给出另一个方向的标准有限条件构造。它从 $\CH$ 出发即可。
+
+\begin{proposition}\label{prop:cohen}
+若 $\CH$ 成立，用从 $[\omega_2]^2$ 到 $\omega$ 的有限部分函数作力迫，按延伸排序，则扩张中
+\[
+    2^{\aleph_0}=\aleph_2,\qquad \omega_2\nrightarrow[\omega_1]^2_\omega .
+\]
+\end{proposition}
+
+\begin{proof}
+记力迫为 $\mathbb C$。一个条件所涉及的顶点组成有限集。对任意不可数条件族，把这些有限集薄化成有同一根的 $\Delta$ 系统，再使条件在根内各条边上的部分函数相同，就得到两两相容的不可数子族。故 $\mathbb C$ 满足可数链条件，保持基数。其泛型并是全函数 $C:[\omega_2]^2\to\omega$。对不同的 $\omega\le i<\omega_2$，实数 $\langle C(\{n,i\}):n<\omega\rangle$ 两两不同，因为任何条件都可在一对行的新位置上指定不同值。另一方面，$\CH$ 给出 $(\aleph_2)^{\aleph_0}=\aleph_2$，因为每个 $\omega_2$ 中的可数序列有界且 $(\aleph_1)^{\aleph_0}=\aleph_1$。由好名字计数得所需连续统大小。
+
+设 $p$ 强制 $\dot A\subseteq\omega_2$ 不可数，并固定 $n<\omega$。依次取相异的 $i_\xi$ 和条件 $p_\xi\le p$，使 $p_\xi$ 强制 $i_\xi\in\dot A$，其中 $\xi<\omega_1$。每步只须避开此前可数多个指标。将 $i_\xi$ 加入 $p_\xi$ 的顶点集，再如上薄化到公共根且根内一致。去掉所选指标在根里的有限多项。于是任意两个余下的不同指标 $\xi,\eta$ 都满足
+\[
+     p_\xi\cup p_\eta\cup
+            \{(\{i_\xi,i_\eta\},n)\}\in\mathbb C ,
+\]
+因为这条跨越两片的边尚未着色。这个条件强制 $\dot A$ 上有一条颜色为 $n$ 的边。在 $p$ 的任意加强下也可照做，由稠密性得证。
+\end{proof}
+
+\lead{独立性结论}
+令 $S$ 表示原题要求的全色着色存在，$T=\ZFC+(2^{\aleph_0}=\aleph_2)$。由定理 \ref{thm:main}、命题 \ref{prop:cohen} 及 Gödel 的构造宇宙定理，
+\[
+ \begin{aligned}
+  &\Con(\ZFC+\text{存在可测基数})\\
+  &\qquad\Longrightarrow\quad
+  \Con(T+S)\ \land\ \Con(T+\neg S).
+ \end{aligned}
+\]
+这两个模型的连续统大小相同，且它们都满足 $\neg\CH$。相同的相对一致性前提下，全色着色的存在性也独立于 $\ZFC+\neg\CH$。由于两边都满足 $\neg\CH$，原蕴含 $\neg\CH\Rightarrow S$ 在这两个模型中的真值不同。因此 $\ZFC$ 既不能证明该蕴含，也不能证明其否定。
+
+\clearpage
+\section*{核查索引}
+定理 \ref{thm:main} 的可测基数版本在第 8 节已证完。核查主证明时，可依次看以下四处。
+\begin{itemize}
+\item \textbf{共同初段。}引理 \ref{lem:sim} 的式 \eqref{eq:and} 在下一次受保护的分裂之前取各个投影的交，使不同后续分支可以共用一个此前条件。这里只用有限交，不要求同态保持无穷并。
+\item \textbf{实际边色。}引理 \ref{lem:transfer} 中，测度一集合 $L$ 先于顶点 $i$ 选定。加强可以依赖 $i$，但选定 $i$ 后，同一个加强要适用于全部 $\sigma\in W$。证明后的代表元计算给出了核查测度量词次序的第二种方式。
+\item \textbf{两色约束作用的点对。}引理 \ref{lem:graphs} 的式 \eqref{eq:match} 控制历史比较通过的点对。在引理 \ref{lem:one} 中，比较失败说明两点不可能同属一个截面。比较通过时，再借助转移引理约束实际边色。
+\item \textbf{不可数集的选取。}命题 \ref{prop:sequence} 中每个目标各用一次可数融合。只需把 \eqref{eq:meet}、\eqref{eq:pair} 所涉及的数据及相应编码放在同一有界初段。随后由引理 \ref{lem:tests} 为下一阶段的每棵完美树找到合适的地模型测试列。
+\end{itemize}
+
+\lead{形式化范围}
+配套的 Lean 4 模块 \texttt{Formalizations.CHBracket} 在环境宇宙中假设不可数基数 $\kappa$ 上存在非主的 $\kappa$ 完备超滤子。证明用连续地址和可数部分坍缩函数直接构造偏序。\texttt{MeasureAt.two} 对每个固定的非空有限色集，处理所有着色名字。模三归约在同一个大集上漏掉整个剩余类。另一侧将可数闭坍缩与有限条件着色取乘积，因而无需在 Lean 环境中假设 $\CH$。
+
+\texttt{Object.independence} 在 YesMetaZFC 的推导系统中，证明两种取值各自的一致性和正反两向的不可证性。它分别处理 $T$ 和 $\ZFC+\neg\CH$ 上的 $S$，以及 $\ZFC$ 上的 $\neg\CH\Rightarrow S$。具体偏序与文中具名迭代的等价性，以及式 \eqref{eq:con} 所写的纯句法一致性归约，均在此形式化范围之外。
+
+\begin{thebibliography}{9}\small
+\bibitem{TZ} S. Todorčević and J. Zhang, \emph{Stepping up to higher dimensions}, 2026, \href{https://arxiv.org/abs/2611.35292}{arXiv:2611.35292v1}，第 8、10 节。
+\bibitem{Tod} S. Todorčević, \emph{Walks on Ordinals and Their Characteristics}, Progress in Mathematics 263, Birkhäuser, 2007.
+\bibitem{Jech} T. Jech, \emph{Set Theory}, third millennium edition, Springer, 2003.
+\bibitem{Sacks} G. E. Sacks, Forcing with perfect closed sets, in \emph{Axiomatic Set Theory}, Proceedings of Symposia in Pure Mathematics 13, Part I, 1971, \href{https://doi.org/10.1090/pspum/013.1/0276079}{331--355}.
+\end{thebibliography}
+\end{document}

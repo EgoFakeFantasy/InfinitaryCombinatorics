@@ -61,7 +61,10 @@ try {
   # Hash the navigation and release tooling after the Lean-only construct scan.
   $icFiles += @('README.md','README.en.md','docs/ARCHITECTURE.md','docs/MAD.md',
     'docs/PCF.md','docs/PCF.en.md','docs/InnerModel.md','docs/PROVENANCE.md','docs/Trees.md','Papers/README.md',
-    'Papers/Research/Sh805/README.md','Formalizations/README.md',
+    'Papers/Research/Sh805/README.md','Papers/Formalizations/CHBracket/README.md',
+    'Papers/Formalizations/CHBracket/Manuscript/bracket-en.tex','Papers/Formalizations/CHBracket/Manuscript/bracket-en.pdf',
+    'Papers/Formalizations/CHBracket/Manuscript/bracket-zh.tex','Papers/Formalizations/CHBracket/Manuscript/bracket-zh.pdf',
+    'Formalizations/README.md',
     'docs/MorassTwo.md','docs/ShelahGuessing.md','docs/StrongGuessing.md',
     'InfinitaryCombinatorics/Principles/MorassTwo/README.md',
     'Forcing/CountableSupport/README.md','Forcing/CountableSupport/verify.sh',
