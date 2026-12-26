@@ -27,7 +27,7 @@ theorem infinite_traces (hm : MAD A) (hs : ¬ InIdeal A s) :
   intro hf
   haveI := hf.to_subtype
   obtain ⟨b,_,hi,ho⟩ := escape_of_small_traces hm.1.2 hs
-    (mk_lt_aleph0.trans_le aleph0_le_almostDisjointnessNumber)
+    ((mk_lt_aleph0 _).trans_le aleph0_le_almostDisjointnessNumber)
   obtain ⟨a,ha,hh⟩ := hm.2 b hi
   exact hh (ho _ ha)
 
