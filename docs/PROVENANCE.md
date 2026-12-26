@@ -20,7 +20,7 @@
 ## 0.3 的来源
 
 - PCF 内部迁移的原文件和作用见 [PCF](PCF.md)。TBE 的固定源版本、许可、改动和对应声明见 [外部桥接](TopologyByExample.md)。
-- [Jensen](../Jensen/README.md)、[CountableSupport](../Forcing/CountableSupport/README.md) 和 [Suslin](../Principles/Suslin/README.md) 与主库共用 Lean 4.37.1 和 [YesMetaZFC ba5910c9](https://github.com/lanxinge/YesMetaZFC/tree/ba5910c9cce6777ccaae59380297be259013e136)，各自保留锁文件和验收入口。
+- [Jensen](../Jensen/README.md)、[CountableSupport](../Forcing/CountableSupport/README.md) 和 [Suslin](../Principles/Suslin/README.md) 与主库共用 Lean 4.37.1 和 [YesMetaZFC e7fb9012](https://github.com/lanxinge/YesMetaZFC/tree/e7fb9012b45134b4428302a5e3398064c94c596b)，各自保留锁文件和验收入口。
 
 ## 0.4 的来源
 

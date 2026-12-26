@@ -22,7 +22,7 @@
 
 [Tree](Tree.lean) 中的闭句 `sh` 断言每棵满足 ccc 的 ω₁ 树都有穿过每一层的链。`negSH` 直接否定该公式。R(x,y) 表示 x 延伸 y。每层非空，每个节点有高度和所有较低层的前驱。有公共延伸的节点可比，真延伸严格升高，所以同层不同节点不相容，ccc 已蕴含每层可数。ω₁ 是模型内部 ω 的 Hartogs 数。
 
-**正侧。** [Cone](Cone.lean) 在与某层完全不相容的节点中取极大反链，给每个反链成员选一层，再用 ω₁ 的正则性取严格上界。选取该高度的节点后，其下每个条件都与每一层相容，原树允许有终端节点。[Branch](Branch.lean) 在模型内收集至多 ℵ₁ 个稠密集，用 MA 得到滤子并取前驱闭包。[Extension](Extension.lean) 在 L 中用 GCH，调用 [MA 准备力迫](https://github.com/lanxinge/YesMetaZFC/blob/ba5910c9cce6777ccaae59380297be259013e136/YesMetaZFC/SetTheory/Pmax/Prep/MAPrepRel.lean) 构造泛型扩张。
+**正侧。** [Cone](Cone.lean) 在与某层完全不相容的节点中取极大反链，给每个反链成员选一层，再用 ω₁ 的正则性取严格上界。选取该高度的节点后，其下每个条件都与每一层相容，原树允许有终端节点。[Branch](Branch.lean) 在模型内收集至多 ℵ₁ 个稠密集，用 MA 得到滤子并取前驱闭包。[Extension](Extension.lean) 在 L 中用 GCH，调用 [MA 准备力迫](https://github.com/lanxinge/YesMetaZFC/blob/e7fb9012b45134b4428302a5e3398064c94c596b/YesMetaZFC/SetTheory/Pmax/Prep/MAPrepRel.lean) 构造泛型扩张。
 
 **反侧。** [Diamond](Diamond.lean) 将[已有钻石证明](../../Jensen/Jensen.lean)适配到当前依赖的闭公式接口。[Levels](Levels.lean) 用 ω₁ × ω 为节点集，递归选择每层的前驱记录。[Sequences](Sequences.lean) 和 [Rows](Rows.lean) 在模型内用依赖选择构造穿过所有旧层的链。每个旧节点有两个不同的延伸。[Construction](Construction.lean) 用内部序数归纳验证每一步均满足选层要求。[Sealing](Sealing.lean) 给稠密集中的延伸见证的高度与编码同时取界。在界函数的闭点，钻石猜中的初段仍然稠密。[Countermodel](Countermodel.lean) 用这一性质将每条反链限制在可数初段，并用避开假定共尾枝的稠密集排除共尾枝。
 
@@ -64,6 +64,6 @@ Run from this directory on x86-64 Linux with elan, Git and Python 3. The script 
 bash verify.sh
 ```
 
-Lean 4.37.1 · [YesMetaZFC ba5910c9](https://github.com/lanxinge/YesMetaZFC/tree/ba5910c9cce6777ccaae59380297be259013e136) · `propext`, `Classical.choice`, `Quot.sound`.
+Lean 4.37.1 · [YesMetaZFC e7fb9012](https://github.com/lanxinge/YesMetaZFC/tree/e7fb9012b45134b4428302a5e3398064c94c596b) · `propext`, `Classical.choice`, `Quot.sound`.
 
 [Sequences](Sequences.lean) adapts [Closed/Basic](https://github.com/lanxinge/YesMetaZFC/blob/cce4b9748698ad67a1250d1e823a7f2bcf89574d/YesMetaZFC/Model/Forcing/Closed/Basic.lean) by retaining the descending chain before the closure step. 该模块改写了上游可数闭性证明，提取取下界之前的递降链。[MaxChain](MaxChain.lean) adapts the internal recursion in [AntichainChoice](https://github.com/lanxinge/YesMetaZFC/blob/cce4b9748698ad67a1250d1e823a7f2bcf89574d/YesMetaZFC/Model/Forcing/Stage/AntichainChoice.lean) to inclusion chains. 极大链构造沿用上游内部递归，将筛选条件改为包含可比性。Copyright 2026 lanxinge and the YesMetaZFC contributors. [Apache 2.0](LICENSE-YesMetaZFC) · [NOTICE](NOTICE-YesMetaZFC).
