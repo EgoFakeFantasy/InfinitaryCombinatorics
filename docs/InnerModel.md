@@ -140,6 +140,14 @@ $i<\mu$ 上的二元关系 $A$，[比较定理](../InfinitaryCombinatorics/Inner
 [严格高度界](../InfinitaryCombinatorics/InnerModel/Lists/Hulls/Fit.lean)。
 这里仍以两个等级间的覆盖差异为前提。
 
+[resistance_derives](../InfinitaryCombinatorics/InnerModel/Lists/Hulls/Resistance.lean)
+在 ZFC 中证明，终端点若漏掉了表中的所有短 club，则前驱层的每个普通有限等级都不能
+生成该点以下的全部序数。[同时压缩临界点](../InfinitaryCombinatorics/InnerModel/Lists/Hulls/Block.lean)
+和[压缩参数](../InfinitaryCombinatorics/InnerModel/Lists/Hulls/Parameter.lean)
+把空输入时的覆盖降回前一级。[零级](../InfinitaryCombinatorics/InnerModel/Lists/Hulls/Base.lean)
+的覆盖会给出更早到达的短鼠。这里的等级取遍模型自己的自然数。后继层还可查询新集合是否
+属于 club 滤子，不能直接把该滤子替换为前驱层上的迹。
+
 
 ### 乘积、伪幂和幂运算
 
@@ -305,6 +313,17 @@ then stabilizes the earlier readings. The [inverse collapse](../InfinitaryCombin
 need only preserve the next grade on the upper hull. The surjection in the row and
 regularity of the target cut give a [strict height bound](../InfinitaryCombinatorics/InnerModel/Lists/Hulls/Fit.lean).
 The change in coverage between the two grades is a hypothesis here.
+
+[resistance_derives](../InfinitaryCombinatorics/InnerModel/Lists/Hulls/Resistance.lean)
+proves in ZFC that no ordinary finite grade of the predecessor generates all ordinals
+below a terminal point at which every short club misses the table.
+[Compressing critical points](../InfinitaryCombinatorics/InnerModel/Lists/Hulls/Block.lean)
+and [packing parameters](../InfinitaryCombinatorics/InnerModel/Lists/Hulls/Parameter.lean)
+reduce empty-input coverage to the preceding grade. At
+[grade zero](../InfinitaryCombinatorics/InnerModel/Lists/Hulls/Base.lean) a cover
+would give an earlier short mouse. Grades range over the model's own natural numbers.
+The successor can query the club filter on new sets, so its predicate cannot simply be
+replaced by the trace on the predecessor.
 
 ### Products, pseudopowers and powers
 
