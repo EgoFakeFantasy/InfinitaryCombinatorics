@@ -16,6 +16,8 @@ Open `InfinitaryCombinatorics.Constructible.Universe` for these applications.
 * `diamond_in_L` works on each stationary subset of a regular uncountable
   cardinal in L. `square_with_diamondPlus_at_cardinal` gives square,
   diamond-plus and diamond-star at one and the same internal successor.
+  `ostaszewski_in_L` gives one coherent square sequence that also
+  guesses sequences of cofinal sets and clubs. Its successor is computed in L.
   See `docs/StrongGuessing.md` for the precise graph and width tests.
 
 * `RegularInL.morass` gives a simplified (κ,1)-morass at each regular
@@ -54,6 +56,7 @@ Open `InfinitaryCombinatorics.Constructible.Universe` for these applications.
 
 `diamond_in_L` 处理 L 中任意不可数正则基数上的每个驻集。
 `square_with_diamondPlus_at_cardinal` 在同一个内部后继处给出平方、◇⁺ 和 ◇*。
+`ostaszewski_in_L` 在 L 计算的后继处给出同时猜测共尾集列与 club 的同一条相干平方序列。
 宽度见证和全图的解释见 `docs/StrongGuessing.md`。
 
 用 `RegularInL.morass` 取得 L 中任意不可数正则基数上的简化 (κ,1)-morass。

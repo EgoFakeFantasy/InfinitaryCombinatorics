@@ -264,3 +264,26 @@ example (vl : V.{u}.SatisfiesSentence Axioms.vl_axiom)
 #print axioms InfinitaryCombinatorics.Constructible.Universe.diamondPlus_of_V_eq_L
 #print axioms InfinitaryCombinatorics.Constructible.Universe.diamondStar_of_V_eq_L
 #print axioms InfinitaryCombinatorics.Constructible.Universe.square_with_diamondPlus_at_cardinal
+
+open YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project in
+example : Derives ZF (Jensen.Thinning.inL Jensen.StrongGuessing.statement) :=
+  Jensen.StrongGuessing.statement_in_L_derives
+
+example (hk : ℵ₀ < κ) :
+    ∃ θ : Ordinal.{u}, θ ≤ (Order.succ κ).ord ∧ SuccessorInL κ.ord θ ∧
+      OstaszewskiInL κ.ord θ :=
+  ostaszewski_at_cardinal hk
+
+example (hk : ℵ₀ < κ) (ch : 2 ^ κ = Order.succ κ) (sq : JensenSquare κ) :
+    StrongGuessing.OstaszewskiSquare κ :=
+  ostaszewski_from_ZFC hk ch sq
+
+#print axioms Jensen.StrongGuessing.localStatement_derives
+#print axioms Jensen.StrongGuessing.statement_derives
+#print axioms Jensen.StrongGuessing.statement_in_L_derives
+#print axioms StrongGuessing.ostaszewski_of_square
+#print axioms StrongGuessing.ostaszewski_iff_square
+#print axioms ostaszewski_in_L
+#print axioms ostaszewski_at_cardinal
+#print axioms ostaszewski_from_ZFC
+#print axioms ostaszewski_from_ZFL

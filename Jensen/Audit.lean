@@ -1,3 +1,5 @@
+import DiamondPlusExistence
+import StrongGuessExistence
 import MorassExistence
 import MorassNumberedLine
 import MorassNumberedRows
@@ -277,6 +279,19 @@ the transitive dependencies of all declarations in this project. -/
 open Lean Elab Command in
 run_elab do
   let roots := #[
+    `InfinitaryCombinatorics.Jensen.Diamond.statement_derives,
+    `InfinitaryCombinatorics.Jensen.Diamond.statement_in_L_derives,
+    `InfinitaryCombinatorics.Jensen.DiamondPlus.statement_derives,
+    `InfinitaryCombinatorics.Jensen.DiamondPlus.statement_in_L_derives,
+    `InfinitaryCombinatorics.Jensen.DiamondPlus.starStatement_derives,
+    `InfinitaryCombinatorics.Jensen.DiamondPlus.starStatement_in_L_derives,
+    `InfinitaryCombinatorics.Jensen.StrongGuessing.localStatement_derives,
+    `InfinitaryCombinatorics.Jensen.StrongGuessing.statement_derives,
+    `InfinitaryCombinatorics.Jensen.StrongGuessing.statement_in_L_derives,
+    `InfinitaryCombinatorics.Jensen.StrongGuessing.Split.assemble,
+    `InfinitaryCombinatorics.Jensen.StrongGuessing.singular_split,
+    `InfinitaryCombinatorics.Jensen.StrongGuessing.regular_split,
+    `InfinitaryCombinatorics.Jensen.StrongGuessing.of_square,
     `InfinitaryCombinatorics.Jensen.Morass.statement_models,
     `InfinitaryCombinatorics.Jensen.Morass.Track_d.factor,
     `InfinitaryCombinatorics.Jensen.Morass.Network.branch,
