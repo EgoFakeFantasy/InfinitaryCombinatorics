@@ -57,9 +57,9 @@ theorem dense_identity (i : BoundedLatticeHom S (Extension μ A))
     I.massOp.run (massAt μ H (i v)) = massAt ν T (j v) := by
   let P := distribution μ A
   let k := (show BoundedLatticeHom S (Rand μ A) from
-    (show BoundedLatticeHom (Extension μ A) (Rand μ A) from present μ A).comp i)
+    (BoundedLatticeHom.ofClass (present μ A)).comp i)
   let l := (show BoundedLatticeHom S (Rand ν M) from
-    (show BoundedLatticeHom (Extension ν M) (Rand ν M) from present ν M).comp j.toBoundedLatticeHom)
+    (BoundedLatticeHom.ofClass (present ν M)).comp j.toBoundedLatticeHom)
   let t := test μ A H
   let q := fun d x => (mix I P x (t ⊓ k d)).toReal
   have rep (d : S) (x) : q d x = (I.massOp.run (massAt μ H (i d)) x).toReal := by

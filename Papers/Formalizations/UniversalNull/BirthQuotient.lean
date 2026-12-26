@@ -54,11 +54,11 @@ theorem reverse_quotient :
   obtain ⟨f,fi,pr⟩ := pair_column (SpaceOf P) (Completion (ι → P))
   obtain ⟨c⟩ := Relative.columns f j fi inj
   refine ⟨e,j,inj,val,samp,fix,f,fi,pr,c,?_⟩
-  let k := (CompleteLatticeHom.OrderIso.toCompleteLatticeHom e).comp j
+  let k := e.toCompleteLatticeHom.comp j
   obtain ⟨s,α,_,_,support⟩ := birth_support (rectangle_pos b a hb ha) k
   let F : Move → BoundedLatticeHom (Algebra (SpaceOf P) (Completion (ι → P)))
       (Completion (Step (SpaceOf P) (inputs b a ι))) :=
-    fun g => (CompleteLatticeHom.OrderIso.toCompleteLatticeHom e.symm).toBoundedLatticeHom.comp (s.comp (α g))
+    fun g => e.symm.toCompleteLatticeHom.toBoundedLatticeHom.comp (s.comp (.ofClass (α g)))
   have join (x) : (⨆ g, F g x) = Relative.foot f j x := by
     apply e.injective
     rw [OrderIso.map_iSup,Relative.foot,pr]

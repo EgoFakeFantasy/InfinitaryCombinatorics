@@ -10,7 +10,7 @@ Lean 4 与 mathlib 上的无穷组合与组合集合论基础库。可以直接�
 
 | 结果 | 从哪里读起 |
 |---|---|
-| **Dodd–Jensen 覆盖** | 若不存在含可测基数的内模型，则所有奇异 κ 都有 pp(κ) = κ⁺，从而 SCH 成立。[谱、初段生成元、尺度与覆盖数](docs/InnerModel.md)可从对象闭句读回。[一个 progressive 谱大小反例](InfinitaryCombinatorics/InnerModel/Spectrum/ReadSize.lean)就推出含可测基数的内模型。 |
+| **Dodd–Jensen 覆盖** | 若不存在含可测基数的内模型，则所有奇异 κ 都有[弱平方 □*κ](InfinitaryCombinatorics/InnerModel/Lists/Hulls/SingularWeak.lean) 和 pp(κ) = κ⁺，从而 SCH 成立。对每个 χ > ℵ₁ 还有[相干列表](InfinitaryCombinatorics/InnerModel/Lists/Hulls/NativeLists.lean)、[W(χ)、G(χ) 与 Pr(χ⁺, ℵ₁)](InfinitaryCombinatorics/InnerModel/Lists/Hulls/NativeSuccessor.lean)。[谱、初段生成元、尺度与覆盖数](docs/InnerModel.md)可从对象闭句读回。[一个 progressive 谱大小反例](InfinitaryCombinatorics/InnerModel/Spectrum/ReadSize.lean)就推出含可测基数的内模型。 |
 | **Ψ 空间与有限表** | 在同一内模型假设下，对大小具有不可数共尾度的 AD 族，[star-Menger 和 star-Hurewicz](InfinitaryCombinatorics/InnerModel/NativeStars.lean) 的阈值分别为 𝔡 和 𝔟。[Tsaban 定理 3.2](InfinitaryCombinatorics/InnerModel/Tables/Native.lean) 判定何时对所有无限 κ ≤ 𝔠 有 cof(Fin(κ)^ω) = 𝔡 · κ。 |
 | **𝔭 = 𝔱** | [原生证明](InfinitaryCombinatorics/Invariants/PseudoTower.lean)从伪交数构造严格递降的塔，证明 𝔱 ≤ 𝔭，再合并已有的反向界。[对象语言证明](Forcing/CountableSupport/TowerEquality.lean)给出 `derives_pseudoTower`，包括两个最小基数的存在和相等。 |
 | **Cichoń 图** | [原生比较](InfinitaryCombinatorics/Invariants/Cichon.lean)与[对象 ZFC 推导](InfinitaryCombinatorics/Forcing/Boolean/CichonDiagram.lean)包括 add(ℳ) = min(𝔟, cov(ℳ)) 和 cof(ℳ) = max(𝔡, non(ℳ))。下表按模型列出十个数的联合取值。 |
@@ -88,7 +88,7 @@ Lean 4 与 mathlib 上的无穷组合与组合集合论基础库。可以直接�
 
 ## 使用
 
-Lean `4.36.0`，mathlib `v4.36.0`；精确依赖见 `lean-toolchain` 与 `lake-manifest.json`。
+Lean `4.37.1`，mathlib `v4.37.1`；精确依赖见 `lean-toolchain` 与 `lake-manifest.json`。
 
 公开仓库：[EgoFakeFantasy/InfinitaryCombinatorics](https://github.com/EgoFakeFantasy/InfinitaryCombinatorics)。克隆后安装 `lean-toolchain` 指定的工具链，保留仓库的依赖锁，运行 `lake exe cache get` 下载 mathlib 构建缓存，再运行 `lake build` 编译本库。
 
@@ -131,7 +131,7 @@ Linux 和 macOS 可运行 `./verify.sh`，Windows 可运行 `./verify.ps1`。两
 
 PR 按[改动范围](tools/ci_scope.py)选择检查。Jensen 和 CountableSupport 分别带上 Constructible 和 Boolean 桥接示例及导入范围内的公理审计。Suslin 单独检查。其他主库 Lean 改动仍跑完整主库，所有 PR 都检查源码、版本锁、导入边界与文档链接。依赖变更、工作流变更、范围不明、推送到 `main` 和手动运行均触发全量验收。局部检查不生成发布报告。
 
-主库统一验收检查完整构建、公共接口示例、主定理陈述、全声明公理依赖及源码缺口；允许的公理仅为 `propext`、`Classical.choice`、`Quot.sound`。请在[对应提交的验证记录](https://github.com/EgoFakeFantasy/InfinitaryCombinatorics/actions/workflows/lean.yml)下载 `lean-verification`，其中包含主库清单、源哈希与日志。Jensen、Suslin 和 CountableSupport 在同一工作流中分别验收。四个工程统一固定 Lean 4.36.0 与 [YesMetaZFC fdf328e](https://github.com/lanxinge/YesMetaZFC/tree/fdf328e5e071457225cbe981b98f7091b7e341b5)。
+主库统一验收检查完整构建、公共接口示例、主定理陈述、全声明公理依赖及源码缺口；允许的公理仅为 `propext`、`Classical.choice`、`Quot.sound`。请在[对应提交的验证记录](https://github.com/EgoFakeFantasy/InfinitaryCombinatorics/actions/workflows/lean.yml)下载 `lean-verification`，其中包含主库清单、源哈希与日志。Jensen、Suslin 和 CountableSupport 在同一工作流中分别验收。四个工程统一固定 Lean 4.37.1 与 [YesMetaZFC 7c3c00a3](https://github.com/lanxinge/YesMetaZFC/tree/7c3c00a3e12d30cc6026a53c7613f764ed708cc8)。
 
 定义和定理的适用条件见 [语义审查](docs/SEMANTIC_REVIEW.md)，模块入口见 [工具导航](docs/ROADMAP.md)。[Examples.lean](Examples.lean) 提供实际编译的使用示例；各问题的成果说明见 [Formalizations/](Formalizations/README.md)。
 

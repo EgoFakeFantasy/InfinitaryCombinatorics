@@ -2,7 +2,7 @@ import InfinitaryCombinatorics.Invariants.Ideal
 import Mathlib.Probability.ProductMeasure
 import Mathlib.MeasureTheory.Measure.Regular
 import Mathlib.MeasureTheory.OuterMeasure.BorelCantelli
-import Mathlib.Probability.ProbabilityMassFunction.Constructions
+import Mathlib.Probability.Distributions.Bernoulli
 
 /-! A concrete atomless standard probability space for the null ideal.
 Coordinate ⟨n,k⟩ has success probability 2^(-n-1), independently over
@@ -18,7 +18,10 @@ theorem chance_pos (n) : 0 < chance n := by unfold chance; positivity
 theorem chance_le (n) : chance n ≤ 1 :=
   pow_le_one₀ (by norm_num) (by norm_num)
 
-def coin (i : ℕ) := (PMF.bernoulli _ (chance_le (Nat.unpair i).1)).toMeasure
+private def bias (n : ℕ) : unitInterval :=
+  ⟨chance n, (chance n).coe_nonneg, by exact_mod_cast chance_le n⟩
+
+def coin (i : ℕ) := ProbabilityTheory.bernoulliMeasure true false (bias (Nat.unpair i).1)
 instance (i) : IsProbabilityMeasure (coin i) := by unfold coin; infer_instance
 
 def law : Measure (ℕ → Bool) := Measure.infinitePi coin
@@ -38,8 +41,11 @@ theorem null_proper : nullIdeal.IsProper := by
 theorem row_probability (n k : ℕ) (b : Bool) :
     coin (Nat.pair n k) {b} = ↑(if b then chance n else 1 - chance n : ℝ≥0) := by
   unfold coin
-  rw [PMF.toMeasure_apply_singleton _ _ (measurableSet_singleton _), PMF.bernoulli_apply]
-  cases b <;> simp
+  rw [Nat.unpair_pair, ProbabilityTheory.bernoulliMeasure_apply _ (measurableSet_singleton _)]
+  have h : unitInterval.toNNReal (bias n) = chance n := rfl
+  have hc : unitInterval.toNNReal (unitInterval.symm (bias n)) = 1 - chance n := by
+    rw [← h, ← unitInterval.toNNReal_symm_add_toNNReal (bias n), add_tsub_cancel_right]
+  cases b <;> simp [h, hc]
 
 theorem trial (n k : ℕ) :
     law {x | x (Nat.pair n k) = true} = ((1/2 : ℝ≥0∞) ^ (n+1)) := by
@@ -52,7 +58,7 @@ def strikes (f : ℕ → ℕ) : Set (ℕ → Bool) :=
   {x | ∃ᶠ n in atTop, x (Nat.pair n (f n)) = true}
 
 theorem strikes_small (f) : nullIdeal.Small (· ∈ strikes f) := by
-  apply measure_setOf_frequently_eq_zero (μ := law)
+  apply measure_setOfPred_frequently_eq_zero (μ := law)
   simp_rw [trial]
   rw [ENNReal.tsum_geometric_add_one]
   exact ENNReal.mul_ne_top (by finiteness)
@@ -100,7 +106,7 @@ theorem null_admissible : Admissible nullIdeal := by
 theorem aleph_one_le_add_null : ℵ₁ ≤ additivity nullIdeal := by
   apply (completeBelow_iff_add null_admissible _).mp
   intro ι hi s hs
-  letI : Countable ι := mk_le_aleph0_iff.mp (lt_aleph_one_iff.mp hi)
+  let : Countable ι := mk_le_aleph0_iff.mp (lt_aleph_one_iff.mp hi)
   exact measure_iUnion_null (μ := law) hs
 
 end

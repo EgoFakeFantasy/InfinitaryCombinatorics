@@ -7,6 +7,9 @@ license = "Apache-2.0"
 licenseFiles = ["LICENSE", "NOTICE"]
 readmeFile = "README.md"
 reservoir = true
+# Our umbrella imports use Lean's traditional visibility with modular Mathlib.
+# Declare this mix so Lake does not repeat the module-header warning on every import path.
+allowNonModules = true
 defaultTargets = ["InfinitaryCombinatorics", "Formalizations"]
 
 [[lean_lib]]
@@ -38,12 +41,12 @@ globs = ["InfinitaryCombinatorics.PCF.Sh805.+"]
 [[require]]
 name = "mathlib"
 git = "https://github.com/leanprover-community/mathlib4.git"
-rev = "v4.36.0"
+rev = "v4.37.1"
 
 [[require]]
 name = "YesMetaZFC"
 git = "https://github.com/lanxinge/YesMetaZFC.git"
-rev = "fdf328e5e071457225cbe981b98f7091b7e341b5"
+rev = "7c3c00a3e12d30cc6026a53c7613f764ed708cc8"
 
 [[require]]
 name = "icCountableSupport"

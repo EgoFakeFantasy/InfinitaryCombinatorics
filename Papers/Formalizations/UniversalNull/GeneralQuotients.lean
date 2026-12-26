@@ -50,7 +50,7 @@ theorem forward_orbit (α : FixedAction G f) :
   let r (D : Table) (i : Fin D.n) (v : B) := s D i (e v)
   have h (D : Table) (i : Fin D.n) : StrictName (r D i)
       (fun x v => slotName P (J D) (cyl (D.c i)) x (e v)) :=
-    ⟨fun x => ((hs D i).charge x).pull (show BoundedLatticeHom B (Rand _ _) from e),
+    ⟨fun x => ((hs D i).charge x).pull (BoundedLatticeHom.ofClass e),
       fun v => (hs D i).read _,fun v => (hs D i).support _⟩
   choose q hq using quot
   choose z hz using fun D i => (hq D i).average (h D i)

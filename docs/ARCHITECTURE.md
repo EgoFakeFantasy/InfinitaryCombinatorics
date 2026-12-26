@@ -9,6 +9,10 @@
 
 ## Object language and papers · 对象语言与论文
 
+三个专题入口分别介绍 [L 中的猜测原则](StrongGuessing.md)、[Shelah 猜测与 ccc 保持](ShelahGuessing.md) 和[简化二阶 morass 的阶段构造](MorassTwo.md)。二阶 morass 在 L 中的完整存在性仍待证明。
+
+The three guides cover [guessing in L](StrongGuessing.md), [Shelah guessing and ccc preservation](ShelahGuessing.md), and [stages of a simplified gap-two morass](MorassTwo.md). The full existence theorem for a gap-two morass in L remains open in this formalization.
+
 [InnerModel](InnerModel.md) is an opt-in consumer of the small-graph universe, PCF and Ψ-spaces. It derives the Dodd–Jensen covering consequences in the object theory and compares them with the native API. [内模型桥](InnerModel.md)按需导入。纯 PCF、MAD 与基数不变量入口均不导入对象理论。
 
 [CountableSupport](../Forcing/CountableSupport/README.md), [Jensen/constructibility](../Jensen/README.md) and [Suslin](../Principles/Suslin/README.md) remain separately pinned Lake packages. In particular, [the native Cichoń diagram](../InfinitaryCombinatorics/Invariants/Cichon.lean), [the object ZFC ccc construction](../Forcing/CountableSupport/MaximumBuild.lean) and [its model and consistency statements](../Forcing/CountableSupport/CichonMaximum.lean) are three different entry points. [Jensen’s square theorem](../Jensen/SquareConstructible.lean) proves in the object language that L satisfies square at every infinite cardinal, including singular cardinals. The opt-in [Constructible bridge](../InfinitaryCombinatorics/Constructible.lean) compares the object result with native square using the successor calculated in L. The native [square tools](../InfinitaryCombinatorics/Principles/Square.lean) do not import the bridge. See the [square and Cichoń navigation](SquareCichon.md) for the respective proof routes.

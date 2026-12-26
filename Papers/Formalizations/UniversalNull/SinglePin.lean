@@ -131,7 +131,7 @@ theorem slot_pin (i : I) (t : RowBA Z Unit) (x : Point (MountBA Z I))
   let K := (mountMap (Z := Z) (onlyAt i)).comp (labelCol Z Unit)
   let P := distribution (law b a) (ForestBA Z)
   let L : BoundedLatticeHom (RowBA Z Unit) (Rand (law b a) (ForestBA Z)) :=
-    (show BoundedLatticeHom _ _ from singleIso b a (ForestBA Z)).comp j.toBoundedLatticeHom
+    (BoundedLatticeHom.ofClass (singleIso b a (ForestBA Z))).comp j.toBoundedLatticeHom
   let p (x : Point (MountBA Z I)) (t : RowBA Z Unit) := slotName P D (cyl (c i)) x (L t)
   have pos : law b a (cyl (c i)) ≠ 0 :=
     fun z => (mass_pos b a hb ha (c i)).ne' ((measureReal_eq_zero_iff).mpr z)

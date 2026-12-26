@@ -4,6 +4,8 @@ import InfinitaryCombinatorics.Constructible.MorassLabelFamily
 import InfinitaryCombinatorics.Constructible.MorassInitialFactors
 import InfinitaryCombinatorics.Constructible.MorassCoordinateFactors
 import InfinitaryCombinatorics.Constructible.MorassDimensions
+import InfinitaryCombinatorics.StrongGuessing
+import InfinitaryCombinatorics.MorassTwo
 
 /-! # Square and morass diagrams / 平方与 morass 图
 
@@ -12,6 +14,17 @@ The object proofs live in `Jensen/SquareConstructible.lean`
 and `Jensen/MorassExistence.lean`.
 Open `InfinitaryCombinatorics.Constructible.Universe` for these applications.
 
+* `diamond_in_L` works on each stationary subset of a regular uncountable
+  cardinal in L. `square_with_diamondPlus_at_cardinal` gives square,
+  diamond-plus and diamond-star at one and the same internal successor.
+  `ostaszewski_in_L` gives one coherent square sequence that also
+  guesses sequences of cofinal sets and clubs. Its successor is computed in L.
+  See `docs/StrongGuessing.md` for the precise graph and width tests.
+
+* For gap two, `Jensen.MorassTwo.bounded_in_L_derives_iff` reduces the
+  original ZF proof target to proper stages and bounded pieces in L.
+  On the diagrams of `prepared_pair` it suffices to cover the levels.
+  Constructing compatible pieces is still necessary. See `docs/MorassTwo.md`.
 * `RegularInL.morass` gives a simplified (κ,1)-morass at each regular
   uncountable cardinal of L. Use `morass_in_L` for a specified L-successor
   or `morass_at_cardinal` for an ambient regular uncountable cardinal.
@@ -45,6 +58,15 @@ Open `InfinitaryCombinatorics.Constructible.Universe` for these applications.
 * `statement_iff` reads the unrelativized sentence in the same way.
 * `successor_alternatives` compares the two Hartogs numbers for any ordinal.
 * `square_for_every_cardinal` includes the empty systems at finite cardinals.
+
+`diamond_in_L` 处理 L 中任意不可数正则基数上的每个驻集。
+`square_with_diamondPlus_at_cardinal` 在同一个内部后继处给出平方、◇⁺ 和 ◇*。
+`ostaszewski_in_L` 在 L 计算的后继处给出同时猜测共尾集列与 club 的同一条相干平方序列。
+宽度见证和全图的解释见 `docs/StrongGuessing.md`。
+
+简化二阶 morass 的原核目标已归约到 L 内的真阶段和有界片段。
+`Jensen.MorassTwo.bounded_in_L_derives_iff` 给出双向推导，`prepared_pair` 进一步把覆盖条件压到只覆盖层。
+尚需构造相容的阶段和片段。
 
 用 `RegularInL.morass` 取得 L 中任意不可数正则基数上的简化 (κ,1)-morass。
 `morass_in_L` 接受给定的 L 内后继，`morass_at_cardinal` 从外界的不可数正则基数出发。

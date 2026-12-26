@@ -55,13 +55,13 @@ theorem compression_step (α : Dynamics A) (s : Motion Move Ω γ)
   have bad := recurrence_null γ μ _ _ T _ val _ _ no
   have mass (g : Move) : ∀ᶠ x in residual (Point A), Inside K g → x (α.map g q) →
       δ ≤ γ (fibre (T g) x) := by
-    let i := CompleteLatticeHom.OrderIso.toCompleteLatticeHom (α.map g)
+    let i := (α.map g).toCompleteLatticeHom
     filter_upwards [(residual_pull i.toBoundedLatticeHom _ (Relative.proj_gc i)).eventually
       lbound] with x hx
     intro inside xq
     refine (hx xq).trans (measure_mono ?_)
     intro w hw
-    change (stonePull (α.map g : BoundedLatticeHom A A) x,s.k g w) ∈ E
+    change (stonePull (BoundedLatticeHom.ofClass (α.map g)) x,s.k g w) ∈ E
     rw [fix g inside w hw.2]
     exact hw.1
   apply ok

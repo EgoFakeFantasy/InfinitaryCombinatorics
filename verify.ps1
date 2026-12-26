@@ -65,6 +65,8 @@ try {
     'Papers/Formalizations/CHBracket/Manuscript/bracket-en.tex','Papers/Formalizations/CHBracket/Manuscript/bracket-en.pdf',
     'Papers/Formalizations/CHBracket/Manuscript/bracket-zh.tex','Papers/Formalizations/CHBracket/Manuscript/bracket-zh.pdf',
     'Formalizations/README.md',
+    'docs/MorassTwo.md','docs/ShelahGuessing.md','docs/StrongGuessing.md',
+    'InfinitaryCombinatorics/Principles/MorassTwo/README.md',
     'Forcing/CountableSupport/README.md','Forcing/CountableSupport/verify.sh',
     'Principles/Suslin/LICENSE-YesMetaZFC','Principles/Suslin/NOTICE-YesMetaZFC',
     'tools/ci_scope.py','tools/test_ci_scope.py','tools/check_bridge.py',

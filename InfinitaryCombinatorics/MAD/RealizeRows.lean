@@ -38,7 +38,7 @@ private theorem default_masks : ∃ V : SIndex → Set SIndex,
       have sur : Function.Surjective (fun j => (⟨g j,mem_range_self j⟩ : range g)) := by
         rintro ⟨_,j,rfl⟩
         exact ⟨j,rfl⟩
-      exact ⟨range g,u,fun _ => (mono.orderIsoOfSurjective _ sur).toRelIsoLT.ordinal_type_eq.symm.trans
+      exact ⟨range g,u,fun _ => (mono.orderIsoOfSurjective _ sur).toRelIsoLT.ordinalType_congr.symm.trans
         Ordinal.type_nat_lt⟩
     exact ⟨∅,empty_subset _,fun v => (e v).elim⟩
   choose V m t using h

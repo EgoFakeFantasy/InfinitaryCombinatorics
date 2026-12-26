@@ -1,0 +1,130 @@
+# Simplified gap-two morasses · 简化二阶 morass
+
+[Lean entry · 总入口](../InfinitaryCombinatorics/MorassTwo.lean) ·
+[Native laws · 原生条件](../InfinitaryCombinatorics/Principles/MorassTwo/Stages.lean) ·
+[Object sentence · 对象句子](../Jensen/MorassTwoStatement.lean)
+
+## 中文
+
+目标句为 `Derives ZF (Thinning.inL Jensen.MorassTwo.statement)`。在模型内依次取
+$\theta=\kappa^+$、$\mu=\theta^+$。同一套系统使用一张高为 $\theta$、顶行序型为 $\mu$
+的下图，以及高为 $\kappa$、末阶段截到 $\theta$ 的上层嵌入族。**完整存在性仍未证明。**
+
+### 先读哪条证明
+
+- [图与嵌入](../InfinitaryCombinatorics/Principles/MorassTwo/README.md)。
+  `Stages.common_square` 同时提升两个可复合箭头、三个关联点和复合箭头，并保留指定的入射嵌入。
+  [对象层](../Jensen/MorassTwoFinite.lean) 在模型自己的 $\omega$ 上用分离归纳，
+  `finite_derives` 处理任意内部有限的请求列。每个请求可以独立指定一个严格较低的层、
+  一个点和一条箭头。点和箭头允许在末行。
+- [下图构造](../Jensen/MorassTwoExtension.lean)。
+  `extension_in_L_derives` 在原核中证明可以保全任意满足 `Seed_d` 的 $\kappa$ 长初段。
+  种子要求行公理、窄度、直化以及极限后的固定停顿。
+  `seed_exists` 同时构造种子和以它为初段的普通 gap-one morass。
+  延迟的 Jensen 网络把标签截断取为 $\kappa$，故旧行上比较需求为空。
+  受保护的递归先逐段读取旧行，再延伸到 $\theta$ 并接上 $\mu$。
+  两图的旧格连同全部入射映射相同。构造上层三分量作用仍需要额外证明。
+- [安排临界点](../Jensen/MorassTwoPrepare.lean)。
+  `prepare_in_L_derives` 同时构造两张具有额外性质的普通 morass。
+  [可重复的请求](../Jensen/MorassTwoRequests.lean)来自模型内的 `ord_repeat_l`
+  和 club 上的递增取值。对极限指标 $i$，在 $i+2$ 处把请求点的一个像
+  选作分裂临界点。其余自由步骤在最小标号处分裂。受保护的初段不改动。
+  [内部递归](../Jensen/MorassTwoScheduledRun.lean)在每个真阶段保留先前的响应。
+  于是每个旧点在任意界以上都有临界后继，同时每个极限（包括顶层）前都有共尾的刚性步骤。
+- [终行组装](../InfinitaryCombinatorics/Principles/MorassTwo/Assembly.lean)。
+  原生等价条件 `Atlas.criterion` 把上层存在性归约到真阶段系统和
+  [有界片段](../InfinitaryCombinatorics/Principles/MorassTwo/Refinement.lean)。
+  片段只涉及下图的真初段。给定两个片段，在任意规定的旧阶段之后必须能通过
+  同一个片段细化。点、箭头与层都要覆盖。各阶段和局部层坐标的对至多
+  $\kappa$ 个，因此在 $\kappa^+$ 的某个界以上，每个出现的坐标都再次出现。
+  `Stages.separates` 对两次出现间的任意下层箭头作分解，由此构造完整的终行族。
+- [解释](../InfinitaryCombinatorics/Constructible/MorassTwoNative.lean)。
+  `two_code_iff` 对固定表码双向转换。`Universe.native_morass_two_in_L_iff`
+  解释相对化句子，保留模型中的两个 Hartogs 数。
+  `Universe.lower_of_successors` 和 `Universe.simplified_two_of_successors` 在读成环境中的
+  基数断言时显式要求两次后继一致。后者需要已给出的完整系统。
+  [从有界片段组装](../InfinitaryCombinatorics/Constructible/MorassTwoAtlas.lean)
+  给出环境中的系统。另有[模型内组装](../InfinitaryCombinatorics/Constructible/MorassTwoCriterion.lean)，
+  用模型自己的序数成员关系作坐标，将终行的全部合法复合码从模型中的集合分离出来。
+  `fill_derives` 保留旧表和指定下图，不要求模型在外部良基。
+- [推导归约](../InfinitaryCombinatorics/Constructible/MorassTwoDerives.lean)。
+  `bounded_in_L_derives_iff` 在原推导核中把完整存在性等价地化到 `boundedStatement`。
+  [只覆盖层的判据](../Jensen/MorassTwoLimits.lean)适用于每个旧点都通向某个后继分裂临界点的下图。
+  若每个极限前都有共尾多个[刚性停顿](../Jensen/MorassTwoPauses.lean)，则所有进入极限的箭头都有界。
+  [原核等价定理](../InfinitaryCombinatorics/Constructible/MorassTwoLevelCompletion.lean)
+  `levelCompletion_in_L_derives` 作用于这张固定下图。有向片段只需覆盖层，点和箭头的覆盖可推出。
+  [双向读回](../InfinitaryCombinatorics/Constructible/MorassTwoPattern.lean)
+  和 [`prepared_pair`](../InfinitaryCombinatorics/Constructible/MorassTwoPrepared.lean)
+  保留实际标签、映射以及两个内部后继。构造相容的真阶段和有向片段仍是存在性所需的一步。
+
+## English
+
+The target is the original-kernel judgment
+`Derives ZF (Thinning.inL Jensen.MorassTwo.statement)`. The two Hartogs numbers
+are computed in the model. One lower diagram reaches $\kappa^{++}$ at
+$\kappa^+$, which is also the height of the last upper truncation.
+**The full existence assertion is open in this development.**
+
+1. [Three sorts](../InfinitaryCombinatorics/Principles/MorassTwo/README.md).
+   `Stages.common_square` lifts a composable pair, its composite and three
+   incident points through one factor of an incoming embedding.
+   [Finite factorization](../Jensen/MorassTwoFinite.lean) uses the model's own
+   induction on $\omega$, including externally nonstandard lengths.
+2. [Protected lower construction](../Jensen/MorassTwoExtension.lean).
+   `extension_in_L_derives` extends every seed with narrow rows,
+   straightening and the rigid pauses at limits. The ordinary Jensen
+   construction produces such a seed. Setting the comparison cutoff to
+   $\kappa$ leaves the old segment free of demands. The recursion preserves
+   every old cell, including all its incoming maps, and reaches the entire
+   lower top. A gap-one companion shares those same cells.
+3. [Scheduled splits](../Jensen/MorassTwoPrepare.lean).
+   `prepare_in_L_derives` builds the two compatible gap-one diagrams.
+   [Repeated requests](../Jensen/MorassTwoRequests.lean) combine the model's
+   cofinal schedule with an increasing enumeration inside a club. For limit
+   indices $i$, use a lift of the requested point as the cut at $i+2$.
+   Other free steps split at the least label. The
+   [internal recursion](../Jensen/MorassTwoScheduledRun.lean) preserves the
+   seed and the responses at all earlier indices. Every proper point has
+   arbitrarily late critical descendants, and every limit, including the
+   final one, has cofinally many rigid steps below it.
+4. [Terminal assembly](../InfinitaryCombinatorics/Principles/MorassTwo/Assembly.lean).
+   `Atlas.criterion` reduces the native assertion to proper stages and
+   [bounded pieces](../InfinitaryCombinatorics/Principles/MorassTwo/Refinement.lean).
+   Pairs of pieces must admit common refinements above any prescribed
+   earlier stage. Each proper sort must be covered. At most $\kappa$ pairs
+   of an upper stage and a local coordinate occur. Regularity of $\kappa^+$
+   bounds their last occurrences. The separation lemma factors arbitrary
+   lower arrows between repetitions of a coordinate and yields the
+   terminal directed family.
+5. [Interpretation](../InfinitaryCombinatorics/Constructible/MorassTwoNative.lean).
+   `two_code_iff` works on the given codes in both directions.
+   `Universe.native_morass_two_in_L_iff` keeps both internal successors.
+   Ambient size statements in `Universe.lower_of_successors` and
+   `Universe.simplified_two_of_successors` require both successor agreements.
+   The latter theorem starts from a full system.
+   [Assembly from coded pieces](../InfinitaryCombinatorics/Constructible/MorassTwoAtlas.lean)
+   gives an ambient family. [Internal assembly](../InfinitaryCombinatorics/Constructible/MorassTwoCriterion.lean)
+   uses the membership orders of the model as coordinates. Separation in the
+   model collects all eligible composite codes. `fill_derives` retains the
+   proper table and the given lower diagram without external well-foundedness.
+6. [Reduction in the proof kernel](../InfinitaryCombinatorics/Constructible/MorassTwoDerives.lean).
+   `bounded_in_L_derives_iff` reduces the original existence target to
+   `boundedStatement` in both directions. If every point lies below a later
+   critical point and [rigid pauses](../Jensen/MorassTwoPauses.lean) occur
+   cofinally before every proper limit, then all arrows to these limits have
+   bounded range. [Directed pieces covering levels](../Jensen/MorassTwoLimits.lean)
+   already cover points and arrows in this case.
+   [The original-kernel equivalence](../InfinitaryCombinatorics/Constructible/MorassTwoLevelCompletion.lean)
+   `levelCompletion_in_L_derives` applies to this fixed diagram. The
+   [code equivalences](../InfinitaryCombinatorics/Constructible/MorassTwoPattern.lean)
+   and [`prepared_pair`](../InfinitaryCombinatorics/Constructible/MorassTwoPrepared.lean)
+   retain the actual labels, arrows and both internal successors. It
+   remains to construct compatible proper stages and directed pieces.
+
+## Sources · 文献
+
+The definitions and agreement lemma follow [Irrgang, §2](https://www.math.uni-bonn.de/ag/logik/members/irrgang/Forcings.pdf#page=6).
+[Morgan, *Higher gap morasses, Ia*](https://www.cambridge.org/core/journals/journal-of-symbolic-logic/article/abs/higher-gap-morasses-ia-gaptwo-morasses-and-condensation/B5C642770BCA9DC271A3AB535239E0B9)
+describes the converse direction in its abstract. The existence theorem
+quoted by Irrgang serves as a specification. No literature assertion is
+imported as an axiom.

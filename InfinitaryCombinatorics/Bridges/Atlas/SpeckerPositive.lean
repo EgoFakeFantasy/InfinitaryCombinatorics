@@ -259,6 +259,6 @@ theorem ramseyOmega2_holds : ramseyOmega2 := by
       rw [hcompl.eq_compl, SimpleGraph.compl_adj]
       refine ⟨hne, ?_⟩
       exact he (ofLex x).1.down (ofLex x).2.down (ofLex y).1.down (ofLex y).2.down
-    · exact f.orderIso.toRelIsoLT.ordinal_type_eq.symm.trans grid_type
+    · exact f.orderIso.toRelIsoLT.ordinalType_congr.symm.trans grid_type
 
 end InfinitaryCombinatorics.Atlas

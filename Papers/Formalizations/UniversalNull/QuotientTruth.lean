@@ -68,7 +68,7 @@ theorem double_mix (s : BoundedLatticeHom A B) (α : G → A ≃o A)
     ∃ p : Point B → A → ℝ≥0∞, (∀ x, Charge (p x)) ∧
       ∀ a, localTruth (fun x => x (proj a) ↔ 0 < p x a) := by
   let f : G × G → BoundedLatticeHom A B := fun i =>
-    (show BoundedLatticeHom B B from β i.1).comp (s.comp (α i.2))
+    (BoundedLatticeHom.ofClass (β i.1)).comp (s.comp (.ofClass (α i.2)))
   apply mixed_truth f proj
   intro a
   rw [← support a,iSup_prod]

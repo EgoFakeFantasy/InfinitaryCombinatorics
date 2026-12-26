@@ -1,3 +1,13 @@
+import DiamondPlusExistence
+import StrongGuessExistence
+import MorassTwoLevelPieces
+import MorassTwoCriterion
+import MorassTwoExtension
+import MorassTwoFinite
+import MorassTwoPauses
+import MorassTwoAgreement
+import MorassTwoAtlas
+import MorassTwoInduction
 import MorassExistence
 import MorassNumberedLine
 import MorassNumberedRows
@@ -277,6 +287,43 @@ the transitive dependencies of all declarations in this project. -/
 open Lean Elab Command in
 run_elab do
   let roots := #[
+    `InfinitaryCombinatorics.Jensen.Diamond.statement_derives,
+    `InfinitaryCombinatorics.Jensen.Diamond.statement_in_L_derives,
+    `InfinitaryCombinatorics.Jensen.DiamondPlus.statement_derives,
+    `InfinitaryCombinatorics.Jensen.DiamondPlus.statement_in_L_derives,
+    `InfinitaryCombinatorics.Jensen.DiamondPlus.starStatement_derives,
+    `InfinitaryCombinatorics.Jensen.DiamondPlus.starStatement_in_L_derives,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.requests,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.serve,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.advance_served,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.Protected.build,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.Fulfilled.marks,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.Fulfilled.pauses,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.Seed_d.extend_with_marks,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.prepare_derives,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.prepare_in_L_derives,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.levelTest_derives,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.levelTest_in_L_derives,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.agreement_derives,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.agreement_in_L_derives,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.mixed_derives,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.operations_derives,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.finite_derives,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.finite_in_L_derives,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.restricted_derives,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.seed_exists,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.extension_derives,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.extension_in_L_derives,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.Panels.atlas,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.Resets_d.short,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.boundedStatement_iff,
+    `InfinitaryCombinatorics.Jensen.StrongGuessing.localStatement_derives,
+    `InfinitaryCombinatorics.Jensen.StrongGuessing.statement_derives,
+    `InfinitaryCombinatorics.Jensen.StrongGuessing.statement_in_L_derives,
+    `InfinitaryCombinatorics.Jensen.StrongGuessing.Split.assemble,
+    `InfinitaryCombinatorics.Jensen.StrongGuessing.singular_split,
+    `InfinitaryCombinatorics.Jensen.StrongGuessing.regular_split,
+    `InfinitaryCombinatorics.Jensen.StrongGuessing.of_square,
     `InfinitaryCombinatorics.Jensen.Morass.statement_models,
     `InfinitaryCombinatorics.Jensen.Morass.Track_d.factor,
     `InfinitaryCombinatorics.Jensen.Morass.Network.branch,

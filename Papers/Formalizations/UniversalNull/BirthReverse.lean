@@ -187,7 +187,7 @@ theorem birth_support :
   letI := sectionBA (Z := Z) μ pos
   intro j
   obtain ⟨s,lower,upper⟩ := reverse_state (μ := μ)
-    (show BoundedLatticeHom T (events (orderFilter Z μ)) from j) pos
+    j.toBoundedLatticeHom pos
   choose α ha using fun g => lift_cones (movePair (Z := Z) (T := T) g)
   refine ⟨s,α,ha,lower,fun x => le_antisymm (iSup_le fun g => ?_) ?_⟩
   · have mono : Monotone j := fun _ _ h =>
@@ -225,7 +225,7 @@ theorem reverse_forest :
         (∀ x, Charge (p x)) ∧ ∀ v, localTruth (fun x => x (j (projection v)) ↔ 0 < p x v) := by
   letI := sectionBA (Z := SpaceOf P) (inputs b a ι) (rectangle_pos b a hb ha)
   obtain ⟨e,f,_,inj,_,_,samp,fix,_⟩ := forest_column (P := P) (ι := ι) b a hb ha
-  let j := (show CompleteLatticeHom (Completion (Step (SpaceOf P) (inputs b a ι))) (Full b a (SpaceOf P) ι) from e).comp f
+  let j := e.toCompleteLatticeHom.comp f
   refine ⟨j,e.injective.comp inj,samp,fun x => ?_,?_⟩
   · rw [← e.apply_symm_apply x,← fix]
     rw [e.apply_symm_apply]
@@ -236,7 +236,7 @@ theorem reverse_forest :
     exact ⟨v,by change e (f v) = x; rw [h,e.apply_symm_apply]⟩
   obtain ⟨s,α,_,_,support⟩ := birth_support (rectangle_pos b a hb ha) j
   let F : Move → BoundedLatticeHom (Algebra (SpaceOf P) (Completion (ι → P)))
-      (Full b a (SpaceOf P) ι) := fun g => s.comp (α g)
+      (Full b a (SpaceOf P) ι) := fun g => s.comp (.ofClass (α g))
   exact mixed_truth F (fun v => j (projection v)) support
 
 end InfinitaryCombinatorics.Formalizations.UniversalNull.ConcreteForest.Birth

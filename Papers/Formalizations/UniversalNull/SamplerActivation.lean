@@ -31,7 +31,7 @@ def fullProbability {Γ : Type} [MeasurableSpace Γ] [MeasurableSpace.CountablyG
     Over (extend γ M) := by
   let Q := distribution γ M
   refine ⟨fun x v => Q.p x (present _ _ v),fun x => (Q.strict.charge x).pull
-    (show BoundedLatticeHom (Extension γ M) (Rand γ M) from present γ M),fun _ => Q.strict.read _,fun v => ?_⟩
+    (BoundedLatticeHom.ofClass (present γ M)),fun _ => Q.strict.read _,fun v => ?_⟩
   rw [extend,prefix_project]
   exact Q.strict.support _
 
