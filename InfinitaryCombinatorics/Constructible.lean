@@ -4,6 +4,7 @@ import InfinitaryCombinatorics.Constructible.MorassLabelFamily
 import InfinitaryCombinatorics.Constructible.MorassInitialFactors
 import InfinitaryCombinatorics.Constructible.MorassCoordinateFactors
 import InfinitaryCombinatorics.Constructible.MorassDimensions
+import InfinitaryCombinatorics.StrongGuessing
 
 /-! # Square and morass diagrams / 平方与 morass 图
 
@@ -11,6 +12,11 @@ Opt-in import for both directions of the comparison with YesMetaZFC.
 The object proofs live in `Jensen/SquareConstructible.lean`
 and `Jensen/MorassExistence.lean`.
 Open `InfinitaryCombinatorics.Constructible.Universe` for these applications.
+
+* `diamond_in_L` works on each stationary subset of a regular uncountable
+  cardinal in L. `square_with_diamondPlus_at_cardinal` gives square,
+  diamond-plus and diamond-star at one and the same internal successor.
+  See `docs/StrongGuessing.md` for the precise graph and width tests.
 
 * `RegularInL.morass` gives a simplified (κ,1)-morass at each regular
   uncountable cardinal of L. Use `morass_in_L` for a specified L-successor
@@ -45,6 +51,10 @@ Open `InfinitaryCombinatorics.Constructible.Universe` for these applications.
 * `statement_iff` reads the unrelativized sentence in the same way.
 * `successor_alternatives` compares the two Hartogs numbers for any ordinal.
 * `square_for_every_cardinal` includes the empty systems at finite cardinals.
+
+`diamond_in_L` 处理 L 中任意不可数正则基数上的每个驻集。
+`square_with_diamondPlus_at_cardinal` 在同一个内部后继处给出平方、◇⁺ 和 ◇*。
+宽度见证和全图的解释见 `docs/StrongGuessing.md`。
 
 用 `RegularInL.morass` 取得 L 中任意不可数正则基数上的简化 (κ,1)-morass。
 `morass_in_L` 接受给定的 L 内后继，`morass_at_cardinal` 从外界的不可数正则基数出发。

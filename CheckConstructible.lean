@@ -225,3 +225,42 @@ example : ∃ θ : Ordinal.{u}, (0 : Cardinal.{u}).ord < θ ∧
 #print axioms initial_label_family
 #print axioms LabelFamily.coordinate_iff
 #print axioms coordinate_label_family
+
+
+/-! Relativized guessing, including singular predecessors. -/
+
+open YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project in
+example : Derives ZF (Jensen.Thinning.inL Jensen.Diamond.statement) :=
+  Jensen.Diamond.statement_in_L_derives
+
+open YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project in
+example : Derives ZF (Jensen.Thinning.inL Jensen.DiamondPlus.statement) :=
+  Jensen.DiamondPlus.statement_in_L_derives
+
+example (hk : ℵ₀ ≤ κ) :
+    ∃ θ : Ordinal.{u}, θ ≤ (Order.succ κ).ord ∧ SuccessorInL κ.ord θ ∧
+      SquareInL κ.ord θ ∧ DiamondPlusInL θ ∧ DiamondStarInL θ :=
+  square_with_diamondPlus_at_cardinal hk
+
+open YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project in
+example (vl : V.{u}.SatisfiesSentence Axioms.vl_axiom)
+    (hk : ℵ₀ ≤ κ) {S : Set (Order.succ κ).ord.ToType} (stat : Stationary S) :
+    DiamondPlusOn S :=
+  (diamondPlus_of_V_eq_L vl hk).restrict stat (subset_univ S)
+
+#print axioms InfinitaryCombinatorics.Jensen.Diamond.statement_derives
+#print axioms InfinitaryCombinatorics.Jensen.Diamond.statement_in_L_derives
+#print axioms InfinitaryCombinatorics.Jensen.DiamondPlus.statement_derives
+#print axioms InfinitaryCombinatorics.Jensen.DiamondPlus.starStatement_derives
+#print axioms InfinitaryCombinatorics.Jensen.DiamondPlus.statement_in_L_derives
+#print axioms InfinitaryCombinatorics.Jensen.DiamondPlus.starStatement_in_L_derives
+#print axioms InfinitaryCombinatorics.Constructible.Universe.diamond_statement_iff
+#print axioms InfinitaryCombinatorics.Constructible.Universe.diamond_statement_in_L_iff
+#print axioms InfinitaryCombinatorics.Constructible.Universe.diamondPlus_statement_iff
+#print axioms InfinitaryCombinatorics.Constructible.Universe.diamondPlus_statement_in_L_iff
+#print axioms InfinitaryCombinatorics.Constructible.Universe.diamondStar_statement_iff
+#print axioms InfinitaryCombinatorics.Constructible.Universe.diamondStar_statement_in_L_iff
+#print axioms InfinitaryCombinatorics.Constructible.Universe.diamond_of_V_eq_L
+#print axioms InfinitaryCombinatorics.Constructible.Universe.diamondPlus_of_V_eq_L
+#print axioms InfinitaryCombinatorics.Constructible.Universe.diamondStar_of_V_eq_L
+#print axioms InfinitaryCombinatorics.Constructible.Universe.square_with_diamondPlus_at_cardinal
