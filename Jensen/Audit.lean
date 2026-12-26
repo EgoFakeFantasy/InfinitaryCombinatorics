@@ -12,6 +12,7 @@ import MorassTwoAtlasLaw
 import MorassTwoLargeAtlasLaw
 import MorassTwoColumnLaw
 import MorassTwoPanelLaw
+import MorassTwoMarkLaw
 import MorassTwoCriterion
 import MorassTwoExtension
 import MorassTwoFinite
@@ -625,6 +626,32 @@ run_elab do
     `InfinitaryCombinatorics.Jensen.MorassTwo.panelLaw_in_L_derives,
     `InfinitaryCombinatorics.Jensen.MorassTwo.boundedPanelLaw_derives,
     `InfinitaryCombinatorics.Jensen.MorassTwo.boundedPanelLaw_in_L_derives,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.RankedLimit.read_mark,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.RankedLimit.mark_value,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.PanelLimit.mark_edge,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.PanelLimit.marked_path,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.PanelLimit.mark_unique,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.PanelLimit.mark_cross,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.PanelLimit.mark_injection,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.PanelLimit.many,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.mark_index,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.PanelLimit.key_at,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.PanelLimit.stationary_key,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.large_key_fibre,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.MarkIndex.support,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.PanelLimit.supported,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.PanelLimit.supports,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.PanelLimit.shared,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.PanelLimit.paths,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.PanelLimit.stationary_iff,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.PanelLimit.many_iff,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.openProjection_iff,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.LimitProjection.cofinal,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.AtTop.large,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.AtTop.large_iff_stationary,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.markLaw_derives,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.markLaw_in_L_derives,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.markedConstruction_iff,
     `InfinitaryCombinatorics.Jensen.MorassTwo.prepare_derives,
     `InfinitaryCombinatorics.Jensen.MorassTwo.prepare_in_L_derives,
     `InfinitaryCombinatorics.Jensen.MorassTwo.levelTest_derives,

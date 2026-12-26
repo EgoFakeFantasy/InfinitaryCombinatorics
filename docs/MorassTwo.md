@@ -174,6 +174,20 @@ $\kappa$ 和任意内部请求表 $P$，同时构造长度为 $\kappa$ 的下表
   读出新图的箭头和每个截断。在不可数正则上极限无需另验良序。
   该定理尚未指定新端行或给出足够多的路径。
 
+### 用一个早期点判定路径数
+
+- 令 θ = κ⁺。固定早期点和两处位置，在[同一个较晚阶段](../Jensen/MorassTwoMarkEdge.lean)
+  用一条旧箭头检验两处点值能否接起来。[无界支撑](../Jensen/MorassTwoMarkBranch.lean)
+  决定唯一完整路径。两条路径不同恰好对应一次跨支撑检验失败。
+- 反向先在[任给驻集上固定每条路径的读法](../Jensen/MorassTwoMarkIndex.lean)，
+  再借助 θ⁺ 的正则性[统一早期点](../Jensen/MorassTwoMarkFibre.lean)。
+  对给定投影，[对象定理](../Jensen/MorassTwoMarkLaw.lean)把超过 θ 条路径
+  等价地换成同一点的超过 θ 个两两不相容的驻集支撑。
+- [两层末行](../InfinitaryCombinatorics/Constructible/MorassTwoMarkedCompletion.lean)
+  由上述条件给出并保留两张旧表。[原生读法](../InfinitaryCombinatorics/Constructible/MorassTwoMarks.lean)
+  用实际的上层嵌入和下层箭头，支撑族和大小比较都在模型内。
+  在 L 中找到具有这族支撑的投影仍是存在性问题。
+
 ### 哪些初段不能用
 
 [行宽分离](../Jensen/MorassTwoWidthGap.lean)给出 ZFC 中的必要条件。
@@ -443,6 +457,20 @@ uses both branches. With first width one, `projectionLaw_derives` gives an ordin
   [two-way reading](../InfinitaryCombinatorics/Constructible/MorassTwoPanels.lean) recovers
   arrows and every cut. At regular uncountable height there is no further well-order test.
   The new endpoint and the large family of paths are separate construction problems.
+
+### Counting paths with one early point
+
+- Write θ = κ⁺. At a [common later stage](../Jensen/MorassTwoMarkEdge.lean) test two images
+  of the point with one old arrow. An [unbounded support](../Jensen/MorassTwoMarkBranch.lean)
+  determines a unique path. Two paths differ exactly when a test across their supports fails.
+- Conversely, [press down inside the prescribed stationary set](../Jensen/MorassTwoMarkIndex.lean)
+  for each path, then use regularity of θ⁺ to [fix one point](../Jensen/MorassTwoMarkFibre.lean).
+  For a given projection, the [object law](../Jensen/MorassTwoMarkLaw.lean) equates having
+  more than θ paths with having more than θ pairwise incompatible stationary supports for one point.
+- [Both terminal rows](../InfinitaryCombinatorics/Constructible/MorassTwoMarkedCompletion.lean)
+  then extend the actual old tables. The [native test](../InfinitaryCombinatorics/Constructible/MorassTwoMarks.lean)
+  uses upper embeddings and lower arrows. The supports and size comparison stay internal.
+  The existence of a projection with such supports in L remains to be proved.
 
 ### Obstruction to a shared initial segment
 

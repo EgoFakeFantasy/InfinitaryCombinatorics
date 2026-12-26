@@ -867,6 +867,56 @@ example : Derives ZF (Jensen.Thinning.inL Jensen.MorassTwo.boundedPanelLaw) :=
 #print axioms InfinitaryCombinatorics.Constructible.Universe.induced_in_L_iff
 #print axioms InfinitaryCombinatorics.Constructible.Universe.induced_in_L
 
+open YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project in
+example : Derives ZFC Jensen.MorassTwo.markLaw :=
+  Jensen.MorassTwo.markLaw_derives
+
+open YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project in
+example : Derives ZF (Jensen.Thinning.inL Jensen.MorassTwo.markedCompletion) :=
+  Jensen.MorassTwo.markedCompletion_in_L_derives
+
+open YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project in
+example (h : Derives ZF (Jensen.Thinning.inL Jensen.MorassTwo.markedConstruction)) :
+    Derives ZF (Jensen.Thinning.inL Jensen.MorassTwo.statement) :=
+  Jensen.MorassTwo.marked_in_L_derives h
+
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.RankedLimit.read_mark
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.RankedLimit.mark_value
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.PanelLimit.mark_edge
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.PanelLimit.marked_path
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.PanelLimit.mark_unique
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.PanelLimit.mark_cross
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.PanelLimit.mark_injection
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.PanelLimit.many
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.mark_index
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.PanelLimit.key_at
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.PanelLimit.stationary_key
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.large_key_fibre
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.MarkIndex.support
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.PanelLimit.supported
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.PanelLimit.supports
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.PanelLimit.shared
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.PanelLimit.paths
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.PanelLimit.stationary_iff
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.PanelLimit.many_iff
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.openProjection_iff
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.LimitProjection.cofinal
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.AtTop.large
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.AtTop.large_iff_stationary
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.markLaw_derives
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.markLaw_in_L_derives
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.markedConstruction_iff
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.AtTop.complete
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.markedCompletion_derives
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.markedCompletion_in_L_derives
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.of_marked
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.marked_in_L_derives
+#print axioms InfinitaryCombinatorics.Constructible.Drawing.ReadsFamily.mark_edge_iff
+#print axioms InfinitaryCombinatorics.Constructible.Drawing.ReadsFamily.supports_mark_iff
+#print axioms InfinitaryCombinatorics.Constructible.Drawing.ReadsFamily.mark_supports_iff
+#print axioms InfinitaryCombinatorics.Constructible.Drawing.ReadsFamily.many_marks_iff
+#print axioms InfinitaryCombinatorics.Constructible.Universe.of_marks_in_L
+
 #print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TraceComparison.club
 #print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TraceComparison.width_gap
 #print axioms InfinitaryCombinatorics.Jensen.MorassTwo.System_d.width_gap
