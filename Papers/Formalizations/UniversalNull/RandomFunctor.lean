@@ -43,7 +43,7 @@ theorem complete_of_join {C D : Type*} [CompleteBooleanAlgebra C] [CompleteBoole
 variable (i : CompleteLatticeHom M A)
 def rebase : CompleteLatticeHom (Extension μ M) (Extension μ A) :=
   let g : BoundedLatticeHom (Extension μ M) (Extension μ A) :=
-    (down (present μ A)).comp ((lift μ i).comp (present μ M : BoundedLatticeHom _ (Rand μ M)))
+    (down (present μ A)).comp ((lift μ i).comp (.ofClass (present μ M)))
   have sup : ∀ s, g (sSup s) = sSup (g '' s) := by
     intro s
     exact (lift_lub μ i s (lub μ s)).unique (lub μ _)

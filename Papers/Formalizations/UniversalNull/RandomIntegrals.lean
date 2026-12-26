@@ -18,7 +18,7 @@ variable {M W : Type u} [CompleteBooleanAlgebra M] [CompleteBooleanAlgebra W]
 omit [IsProbabilityMeasure μ] in
 theorem Law.on_presentation :
     StrictName (fun b => Q.proj (e b)) (fun x b => Q.p x (e b)) :=
-  ⟨fun x => (Q.strict.charge x).pull (show BoundedLatticeHom W (Rand _ _) from e),
+  ⟨fun x => (Q.strict.charge x).pull (BoundedLatticeHom.ofClass e),
     fun b => Q.strict.read _,fun b => Q.strict.support _⟩
 
 def Law.average : NameIntegral (fun x b => Q.p x (e b)) :=

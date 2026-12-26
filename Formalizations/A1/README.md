@@ -65,7 +65,7 @@ t_k = 0^(j_k+1) 1 0^(n_k-j_k-1) 1^(n_k-1).
 
 ### 验收
 
-使用仓库锁定的 Lean 4.36.0 与 mathlib 版本：
+使用仓库锁定的 Lean 4.37.1 与 mathlib 版本：
 
 ```text
 lake build

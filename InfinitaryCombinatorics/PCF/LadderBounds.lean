@@ -16,7 +16,21 @@ open Cardinal Set PcfProject
 universe u
 variable {L τ ρ : Cardinal.{u}}
 
-set_option maxHeartbeats 800000 in
+/-- Restrict the maximum on the common club before specialising to a ladder. -/
+private theorem restricted_bounds {I : Type u} {a : I → Cardinal.{u}} {D C : Set I}
+    {ν μ : Cardinal.{u}} (reg : ∀ i, (a i).IsRegular) (hg : ∀ i, #I < a i)
+    (dc : D ⊆ C) (hmax : ∀ θ, Possible (fun x : C => a x.val) θ → θ ≤ μ)
+    (hν : OnSupport a D ν) :
+    ν ≤ Order.cof (Section (fun x : D => a x.val)) ∧
+      Order.cof (Section (fun x : D => a x.val)) ≤ μ := by
+  have hv := (possible_restrict_iff reg D).mpr hν
+  obtain ⟨x,_⟩ := hv.lower (fun t => reg t.val)
+  let _ : Nonempty D := ⟨x⟩
+  have hM := (pointwise_maximum (a := fun t : D => a t.val) (fun t => reg t.val)
+    (fun t => (mk_set_le D).trans_lt (hg t.val))).1
+  have hMC := ((possible_restrict_iff reg D).mp hM).mono dc
+  exact ⟨hv.le_pointwise, hmax _ ((possible_restrict_iff reg C).mpr hMC)⟩
+
 /-- Each prefix of each ladder carried by the same club has its full
 spectrum below the next cardinal in the continuous sequence. No order
 type, closedness or guessing property of the ladders is assumed here. -/
@@ -28,8 +42,8 @@ theorem ladder_spectrum_bounds (hL : Order.IsSuccLimit L) (ht : τ.IsRegular)
       ∃ C : Set (Point τ), IsClub C ∧ ∀ k, H k ⊆ C →
         ∀ i j, i < j → ∀ ν, OnSupport (fun z => Order.succ (c z)) (H k ∩ Iic i) ν → ν < c j := by
   classical
-  letI := point_nonempty ht
-  letI := Cardinal.noMaxOrder ht.aleph0_le
+  let _ := point_nonempty ht
+  let _ := Cardinal.noMaxOrder ht.aleph0_le
   let M (i : Point τ) (u : Iic i → Cardinal.{u}) (k : Point τ) :=
     Order.cof (Section (fun x : ↥(H k ∩ Iic i) => Order.succ (u ⟨x.val,x.property.2⟩)))
   let R (i : Point τ) (u : Iic i → Cardinal.{u}) := ⨆ k, if M i u k < L then M i u k else 0
@@ -69,21 +83,15 @@ theorem ladder_spectrum_bounds (hL : Order.IsSuccLimit L) (ht : τ.IsRegular)
     (fun j hj => (hcont j hj).le)
   refine ⟨c,strict,hc,hcont,C,hC,?_⟩
   intro k hK i j hij ν hν
-  let D := H k ∩ Iic i
   let u (x : Iic i) := c x.val
-  have hv := (possible_restrict_iff reg D).mpr hν
-  obtain ⟨x,_⟩ := hv.lower (fun t => reg t.val)
-  letI : Nonempty D := ⟨x⟩
-  have hM : Possible (fun t : D => a t.val) (M i u k) :=
-    (pointwise_maximum (fun t => reg t.val) (fun t => (mk_set_le D).trans_lt (hg t.val))).1
-  have hMC := ((possible_restrict_iff reg D).mp hM).mono (inter_subset_left.trans hK)
-  have hML : M i u k < L :=
-    (hmax.2 ((possible_restrict_iff reg C).mpr hMC)).trans_lt (hL.succ_lt hb)
+  obtain ⟨hνM,hMC⟩ := restricted_bounds reg hg (inter_subset_left.trans hK)
+    (fun _ ht => hmax.2 ht) hν
+  have hML : M i u k < L := hMC.trans_lt (hL.succ_lt hb)
   have hMR : M i u k ≤ R i u := by
     change _ ≤ ⨆ z, if M i u z < L then M i u z else 0
-    exact (if_pos hML : (if M i u k < L then M i u k else 0) = _).symm.le.trans
+    exact (ite_eq_left hML : (if M i u k < L then M i u k else 0) = _).symm.le.trans
       (le_ciSup (f := fun z => if M i u z < L then M i u z else 0) Cardinal.bddAbove_of_small k)
-  exact (hv.le_pointwise.trans hMR).trans_lt (step i j hij)
+  exact (hνM.trans hMR).trans_lt (step i j hij)
 
 /-- General interval obstruction. Above any starting point at least κ⁺³
 and below a limit cardinal of cofinality larger than κ⁺³, some successor
@@ -107,7 +115,7 @@ theorem spectrum_successor_gap {I : Type u} {a : I → Cardinal.{u}} {κ : Cardi
   obtain ⟨c,_,hc,_,C,hC,bound⟩ := ladder_spectrum_bounds hL ht hu hl ho hρ (fun k => range (e k))
   obtain ⟨k,hk⟩ := guess C hC
   have hk' : range (e k) ⊆ C := range_subset_iff.mpr hk
-  letI := Cardinal.noMaxOrder hχ.aleph0_le
+  let _ := Cardinal.noMaxOrder hχ.aleph0_le
   let f (i : Point χ) := e k (Order.succ i)
   let b (j : Point τ) := Order.succ (c j)
   have high (j) : τ ≤ c j := ho.trans (hc j).1

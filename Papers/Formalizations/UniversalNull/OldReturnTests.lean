@@ -17,11 +17,11 @@ variable {κ : Type v} [Preorder κ] [IsDirectedOrder κ]
 variable {F : Stages B A} {n : ℕ}
 
 def movedPoint (α : Dynamics A) (g : Move) :=
-  stonePull (α.map g : BoundedLatticeHom A A)
+  stonePull (BoundedLatticeHom.ofClass (α.map g))
 
 theorem moved_residual (α : Dynamics A) (g : Move) :
     Tendsto (movedPoint α g) (residual (Point A)) (residual (Point A)) :=
-  let i := CompleteLatticeHom.OrderIso.toCompleteLatticeHom (α.map g)
+  let i := (α.map g).toCompleteLatticeHom
   residual_pull i.toBoundedLatticeHom _ (Relative.proj_gc i)
 
 def Away (H : Subgroup Move) (L : Set Input) :=

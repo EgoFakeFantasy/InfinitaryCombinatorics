@@ -8,6 +8,26 @@ open InfinitaryCombinatorics.DoddJensen
 #check covering_derives
 #check covering_ssh_iff
 #check ssh
+#check coreBounds_derives
+#check core_regular_cof
+#check successorCharts_native_iff
+#check comparisonCapture_derives
+#check powerAgreement_derives
+#check singularSquares_transfer_derives
+#check squareFailure_native_iff
+#check Guessing.singularWeakSquares_derives
+#check Guessing.singularWeakSquares_lower_bound
+#check Guessing.singularWeakSquares_native_iff
+#check Guessing.singular_weak_squares_of_no_inner_measurable
+#check Guessing.inner_measurable_of_singular_weak_square_failure
+#check Guessing.successorLists_derives
+#check Guessing.successor_lists_of_no_inner_measurable
+#check Guessing.activeLists_derives
+#check Guessing.successorW_derives
+#check Guessing.successorPr_derives
+#check Guessing.successorW_native_iff
+#check Guessing.successorLocal_native_iff
+#check Guessing.successor_pr_of_no_inner_measurable
 #check Products.tails_derives
 #check Products.pp_derives
 #check Products.pp_native_iff
@@ -39,6 +59,165 @@ open InfinitaryCombinatorics.DoddJensen
 2. [核心模型中的覆盖族](../InfinitaryCombinatorics/InnerModel/CoreFamily.lean)把 Dodd–Jensen 覆盖与核心模型中的 GCH 结合。对 ℵ₀ < μ < κ，用至多 κ⁺ 个大小至多 μ 的块，逐个包含 κ 的每个大小至多 μ 的子集。[覆盖闭句](../InfinitaryCombinatorics/InnerModel/CoverSentence.lean)和 [SCH](../InfinitaryCombinatorics/InnerModel/SingularArithmetic.lean) 都有原推导核中的证明。
 3. [满集合图模型](../InfinitaryCombinatorics/InnerModel/NativeCover.lean)中，在奇异 κ 处取 μ = (cf κ)⁺ < κ。[原生 PCF 比较](../InfinitaryCombinatorics/PCF/CoverCharacterization.lean)给出 pp(κ) = κ⁺。逆向复用库中的 SSH 单块覆盖定理，得到闭句与 SSH 的等价。这一步同时覆盖可数共尾和 aleph 不动点。
 4. [严格覆盖数](../InfinitaryCombinatorics/InnerModel/StrictSentence.lean)在 1 < σ ≤ cf κ < θ ≤ κ 时为 cov(κ,κ,θ,σ) = κ⁺。块、请求、所选子族的大小分别严格小于 κ、θ、σ。对 ℵ₀ ≤ μ < κ，[包含共尾性](../InfinitaryCombinatorics/InnerModel/InclusionSentence.lean)在 cf κ ≤ μ 时为 κ⁺，否则为 κ。μ = ω 的上界通过分段和组装得到。
+
+### 核心模型、图表与平方
+
+记 $K$ 为 Dodd–Jensen 核心模型。以下带额外前提的结论均明确指出前提。
+
+* [共尾数比较](../InfinitaryCombinatorics/InnerModel/CoreBounds.lean)与[原生读回](../InfinitaryCombinatorics/InnerModel/NativeCore.lean)在无含可测基数的内模型时，证明每个极限序数满足
+  $\operatorname{cf}^V(\alpha)\le |\operatorname{cf}^K(\alpha)|^V\le\max(\aleph_1,\operatorname{cf}^V(\alpha))$。若 $\alpha$ 在 $K$ 中正则，且 $|\alpha|^V>\aleph_1$，则其外部共尾数等于外部基数。每个奇异基数在 $K$ 中仍奇异且后继正确。
+* 同一前提下，[后继区域](../InfinitaryCombinatorics/InnerModel/SuccessorCharts.lean)在奇异 $\kappa$ 处给出 $H=H^K_{\kappa^+}$ 和两张属于 $K$ 的表。每一行及每个真前缀属于 $H$。在非零指标 $\beta$ 处，第二行函数是第一行单射 $\beta\to\kappa$ 的左逆。[逐图解释](../InfinitaryCombinatorics/InnerModel/NativeCharts.lean)保留两张表和同一承载结构。
+* [幂集比较](../InfinitaryCombinatorics/InnerModel/PowerAgreement.lean)在 ZFC 内证明，对不可数基数 $\kappa$ 和 $\theta=(\kappa^+)^K$，$\mathcal P(\kappa)^K\subseteq L$、$H^K_\theta\subseteq L$ 和 $H^K_\theta\in L$ 等价。任一条件给出 $\theta=(\kappa^+)^L$ 及此处的 $L$ 平方图。[比较层捕获](../InfinitaryCombinatorics/InnerModel/ComparisonCapture.lean)在 ZFC 内将 $K\ne L$ 化为任意指定界之上存在同一含参可迭代层，其生成的内类对给定集合中的全部参数与 $K$ 成员关系一致。
+* [相对化](../InfinitaryCombinatorics/InnerModel/CoreRelativization.lean)作用于任意闭句。[平方传输](../InfinitaryCombinatorics/InnerModel/SingularSquare.lean)在无含可测基数的内模型时使用 $K$ 内部的奇异平方作为前提。另可逐点由上述幂集条件直接获得平方。[平方失败的见证](../InfinitaryCombinatorics/InnerModel/NativeObstruction.lean)包含 $K\setminus L$ 中的 $\kappa$ 子集和同一指标 $(\kappa^+)^L$ 上的两张非构造函数图。这里没有断言 $K$ 在所有奇异基数处都满足平方。
+
+### 大小比较与弱平方
+
+[大小比较](../InfinitaryCombinatorics/InnerModel/SizeComparison.lean) 给出 ZFC 内部的等价。对每个 $A∈K$，两边的 Hartogs 数一致，当且仅当每个 $B∈K$ 在外部能嵌入 $A$ 时，在 $K$ 内也有这样的单射。证明先在 $K$ 内取 $B$ 的基数代表。在无含可测基数的内模型的前提下，这适用于每个奇异基数 $A$。见 [原生双向解释](../InfinitaryCombinatorics/InnerModel/NativeSizes.lean)。
+
+[弱平方搬运](../InfinitaryCombinatorics/InnerModel/Lists/WeakTransfer.lean) 保留族序列的整张图。向上只需两个 ZF 模型之间的传递满嵌入，向下需在源模型有各行的宽度见证。源模型满足选择、两边的 Hartogs 数相同即可恢复这些见证。[在 K 中读回](../InfinitaryCombinatorics/InnerModel/Lists/NativeCoreWeak.lean) 对任意序数高度使用实际的 $K$ 内单射。
+`singularCoreWeakSquares_derives` 把“$K$ 内所有奇异基数都有弱平方”作为显式前提，结论给出每个外部奇异基数上的一张属于 $K$ 的弱平方图。`weakLists_derives` 在 ZF 中把这张图直接用作任意指定共尾度上的列表。
+
+**在外部宇宙直接构造弱平方。** [对象推导](../InfinitaryCombinatorics/InnerModel/Lists/Hulls/SingularWeak.lean)
+`singularWeakSquares_derives` 在 ZFC 加“不存在含可测基数的内模型”下证明每个奇异
+$χ$ 上的 $\square^*_χ$。每个非零极限 $γ<χ^+$ 上有非空的 club 族，大小至多为 $χ$，
+每条 club 的序型至多为 $χ$，在每个真积点的截面都属于该点的族。
+[原生接口](../InfinitaryCombinatorics/InnerModel/Lists/Hulls/NativeSingularWeak.lean)
+复用 `singularWeakSquares_native_iff`。由 `singularWeakSquares_lower_bound`，在一个奇异基数上失败就推出含可测基数的内模型。
+这个构造没有要求所得的图属于 $K$，也没有将宽度缩成一。
+[入口示例](../CheckInnerModel.lean) 还把逆否的原生读法接到
+[坏尺度排除弱平方](../InfinitaryCombinatorics/PCF/SquareScale.lean)。
+给定奇异 $κ$、满足 `Factors a κ` 的因子和长 $κ^+$ 的 `TailScale`，
+若这条尺度是坏的，就有含可测基数的内模型。这个应用在原生层检查，指标可以是任意同宇宙的线序。
+
+关键是[同一张表](../InfinitaryCombinatorics/InnerModel/Lists/Hulls/PullClub.lean)
+同时适用于所有不可数共尾度。可数共尾度点选一条没有真积点的共尾 $\omega$ 序列。
+[逐行筛选](../InfinitaryCombinatorics/InnerModel/Lists/Hulls/Prune.lean)时只保留截面全在原表中的条目，
+再为每个极限点添一条合格的 club。截面的截面就是更短的截面，所以每条保留或新增的 club
+都满足[筛选后的相干性](../InfinitaryCombinatorics/InnerModel/Lists/Hulls/PrunedSquare.lean)。
+
+### 后继基数上的相干列表与局部猜测
+
+[对象闭句](../InfinitaryCombinatorics/InnerModel/Lists/Hulls/ExactLists.lean)
+`successorLists_derives` 从 ZFC 加“不存在含可测基数的内模型”推出每个
+$χ>ℵ_1$ 的 [相干列表](../InfinitaryCombinatorics/InnerModel/Lists/Hulls/NativeLists.lean)。
+对每个 $χ^+$ 以下共尾度为 $ω_1$ 的点，有一条序型至多为 $χ$ 的 club。
+其每个积点的截面都在该点自己的列表里，每行的大小至多为 $χ$。
+`successorLists_native_iff` 双向对应原生表述。单个失败已推出含可测基数的内模型。
+
+在奇异基数处，`singular_board` 用局部图表的二分。
+[有界谓词分支](../InfinitaryCombinatorics/InnerModel/Lists/Hulls/PowerLocal.lean)
+在首次增加 $χ$ 的子集之前使用部分函数界，从新子集取得生成性。
+这允许谓词的支撑序数超过 $χ$，也允许截点就是层高。
+
+在 ZFC 加“不存在含可测基数的内模型”下，对每个 $χ>ℵ_1$，包括奇异基数，
+[对象推导](../InfinitaryCombinatorics/InnerModel/Lists/Hulls/Successor.lean)
+`successorW_derives` 与 `successorPr_derives` 给出 $W(χ)$ 和 $\Pr(χ^+,ℵ_1)$。
+[原生接口](../InfinitaryCombinatorics/InnerModel/Lists/Hulls/NativeSuccessor.lean)
+同时给出 $G(χ)$。因此在 ZFC 中，只要有一个这样的 $χ$ 使局部猜测失败，就有含可测基数的内模型。
+这条证明不需要 $K$ 中的平方或弱平方。
+
+[单测度分支](../InfinitaryCombinatorics/InnerModel/Lists/Hulls/ActiveLists.lean)
+`activeLists_derives` 在 ZFC 中从共同的可迭代载体和编号表推出更精确的列表结论。
+`exact_board` 的表同时覆盖某个 club 上所有不可数共尾点。
+`ExactOn.lists` 沿正规列取原像，保留序型界，并将每个截面登记到积点自己的行。
+这里仍然明列载体假设，未假设内模型中有平方。
+
+下文的失败见证属于反证的中间步骤。
+短 club 在某些情形下允许延迟登记，结论没有断言得到弱平方。
+
+### 有界谓词和后继猜测
+
+[猜测与 ccc 保持](ShelahGuessing.md)比较 $H$、$W$、$G$、$\Pr$ 和强几乎不交梯系。
+[延迟列表](../InfinitaryCombinatorics/InnerModel/Lists/Late.lean)允许在 $\beta$
+取到的截面稍后才编入表，仍须严格早于目标 $\gamma$。
+[序型界](../InfinitaryCombinatorics/InnerModel/Guessing/WeakLists.lean)可以是任一固定的
+$\chi\leq\rho<\chi^+$，计数仍只用 $\chi$。
+
+在任意 ZFC 模型内固定 $\mu=\chi^+$，其中 $\chi\geq\aleph_1$。对
+$i<\mu$ 上的二元关系 $A$，[比较定理](../InfinitaryCombinatorics/InnerModel/Lists/PredicateLevels.lean)
+把截断层的首次单射缺失与整个 $J[A]$ 的 Hartogs 数对齐。
+[有界谓词](../InfinitaryCombinatorics/InnerModel/Lists/PredicateApproach.lean)
+通过 YesMetaZFC 的小图捕获与短 club 构造证明 `predicateLevels_derives`。
+[二分](../InfinitaryCombinatorics/InnerModel/Lists/PredicateConsequences.lean)
+因而是 ZFC 定理。若 $W$ 失败，所有这些 $J[A]$ 都把同一个 $\mu$ 看成极限基数。
+若另有 $H_{\omega_1}(\chi)$，可改用 $\Pr$ 失败。
+
+* 在没有含可测基数的内模型、$\chi>\aleph_1$ 的情形，
+  [活跃层](../InfinitaryCombinatorics/InnerModel/Lists/ActiveDerivation.lean)
+  给出两张编号表的共同可迭代层。对任一大小至多 $\chi$ 的传递集，原来的单射表和
+  满射表从同一处开始避开其中每个种子生成的内类。
+  [原生解释](../InfinitaryCombinatorics/InnerModel/Lists/NativeActive.lean)保留两张图。
+* [强极限性](../InfinitaryCombinatorics/InnerModel/Lists/PredicateInaccessible.lean)
+  也在每个这样的 $J[A]$ 内成立。
+  [截面](../InfinitaryCombinatorics/InnerModel/Lists/RankWitness.lean)给出包含指定小传递集为元素的
+  高度 $\mu$ 的传递 ZFC 模型，并保留分离和收集模式的内部证书。
+  [相对一致性](../InfinitaryCombinatorics/InnerModel/Lists/Consistency.lean)用
+  [对象推导](../InfinitaryCombinatorics/InnerModel/Lists/PredicateObstruction.lean)消去
+  `failure_strength` 的推导前提。两种失败理论中任一种相容，就能推出
+  ZFC 加“存在不可达基数”相容。这里没有断言环境宇宙的 $\mu$ 不可达。
+
+### 在同一张表里收集有界子集
+
+[临界点移动](../InfinitaryCombinatorics/InnerModel/Lists/TerminalComparison.lean)
+排除比较终层中给根临界点编号的小图。比较高度因而严格增加。
+[对角交](../InfinitaryCombinatorics/InnerModel/Lists/ArchiveDiagonal.lean)
+让所有较早的编号图同时落到真初段，并对部分函数的值给出界。
+
+给定一个含两张编号图所有行的共同可迭代层，
+[earlyCatalogue_derives](../InfinitaryCombinatorics/InnerModel/Lists/Catalogue.lean)
+在 ZFC 中给出一张表，每行大小至多 $\chi$。在 club 多个 $\beta<\chi^+$，
+存在一个含 $\chi^+$ 和所有较早编号图的可迭代层 $W$。
+若 $x\in W$ 且 $x\subseteq v<\beta$，则 $x$ 已在某个极限行 $v<d<\beta$。
+[取壳](../InfinitaryCombinatorics/InnerModel/Lists/MouseBound.lean)后用无降落比较高度。
+[首次失去有界性](../InfinitaryCombinatorics/InnerModel/Lists/FirstLoss.lean)
+时保留前驱层。若一直没有失去有界性，极限处用原层，后继处用前驱层。
+
+[驻集障碍](../InfinitaryCombinatorics/InnerModel/Lists/CatalogueDerivation.lean)在没有含可测基数的
+内模型、$\chi$ 奇异时成立。若 $W(\chi)$ 失败，驻集多个共尾度 $\omega_1$ 的点
+没有所有积点截面都能在该点以前登记的短 club。
+
+[正则截点](../InfinitaryCombinatorics/InnerModel/Lists/RegularComparison.lean)
+在生成根中用递增部分枚举构造短 club，并把截面沿实际比较映射送回表中。
+[排除过早失界](../InfinitaryCombinatorics/InnerModel/Lists/NoEarlyLoss.lean)
+用单射反射固定整个初段。若含有较早各行的真初段能给出无界偏函数，取壳会违反
+首达高度的最小性。因此 [terminalFailure_derives](../InfinitaryCombinatorics/InnerModel/Lists/TerminalObstruction.lean)
+将驻集障碍限制在比较的最后一个后继步。仍须处理该步才能由此推出 $W$。
+[traceFailure_derives](../InfinitaryCombinatorics/InnerModel/Lists/Hulls/Obstruction.lean)
+进一步给出一张同时容纳原有登记和全部比较层读数的表。每行宽度至多 $χ$。
+若 $W$ 失败，仍有驻集多个终步反例避开整张表。
+[读数](../InfinitaryCombinatorics/InnerModel/Lists/Hulls/Unavoidable.lean)
+只记录在每条种子 club 下都出现的低序数。把层、两张运算图和参数一起打包，
+[反拉](../InfinitaryCombinatorics/InnerModel/Lists/Hulls/Pullback.lean)
+保持读数，再用上游的有限支撑基
+[证明宽度](../InfinitaryCombinatorics/InnerModel/Lists/Hulls/Width.lean)。
+
+[gradeClubs_derives](../InfinitaryCombinatorics/InnerModel/Lists/Hulls/Derivation.lean)
+给出一条 ZFC 内的充分条件。若相邻两级在可动输入 $χ$ 时能覆盖 $β$，在空输入时任取参数
+都不能覆盖，便有一条序型至多 $χ$ 的 club，每个积点的截面都在该点所在行。
+先取[与 club 无关的最短输入](../InfinitaryCombinatorics/InnerModel/Lists/Hulls/Uniform.lean)，
+再用[同一条临界尾列](../InfinitaryCombinatorics/InnerModel/Lists/Hulls/Stable.lean)
+同时固定较早的读数。[逆坍塌](../InfinitaryCombinatorics/InnerModel/Lists/Hulls/Projection.lean)
+只在高阶壳上保持下一等级。行内的满射与目标点的正则性给出
+[严格高度界](../InfinitaryCombinatorics/InnerModel/Lists/Hulls/Fit.lean)。
+这里仍以两个等级间的覆盖差异为前提。
+
+[resistance_derives](../InfinitaryCombinatorics/InnerModel/Lists/Hulls/Resistance.lean)
+在 ZFC 中证明，终端点若漏掉了表中的所有短 club，则前驱层的每个普通有限等级都不能
+生成该点以下的全部序数。[同时压缩临界点](../InfinitaryCombinatorics/InnerModel/Lists/Hulls/Block.lean)
+和[压缩参数](../InfinitaryCombinatorics/InnerModel/Lists/Hulls/Parameter.lean)
+把空输入时的覆盖降回前一级。[零级](../InfinitaryCombinatorics/InnerModel/Lists/Hulls/Base.lean)
+的覆盖会给出更早到达的短鼠。这里的等级取遍模型自己的自然数。后继层还可查询新集合是否
+属于 club 滤子，不能直接把该滤子替换为前驱层上的迹。
+
+[有限测度程序的归纳](../InfinitaryCombinatorics/InnerModel/Lists/Hulls/ProgramInduction.lean)
+解决这一步。把已有图和新增图的输出配对，令两张图在同一闭壳上比较。
+[测度量词与序数读回](../InfinitaryCombinatorics/InnerModel/Lists/Hulls/Measurement.lean)
+只在下层像中的不动点 club 上比较纤维，上层壳只需包含实际答案。
+因而[部分函数的值仍有界](../InfinitaryCombinatorics/InnerModel/Lists/Hulls/ProgramRegular.lean)，
+[有界子集仍属前驱层](../InfinitaryCombinatorics/InnerModel/Lists/Hulls/ProgramSubsets.lean)。
+在[终端后继](../InfinitaryCombinatorics/InnerModel/Lists/Hulls/Terminal.lean)
+重用短鼠上的原构造，就排除了最后一种失败情形。
+
 
 ### 乘积、伪幂和幂运算
 
@@ -107,6 +286,177 @@ open InfinitaryCombinatorics.DoddJensen
 4. [PCF applications](../InfinitaryCombinatorics/InnerModel/PcfConsequences.lean) use global equivalences with the cover sentence for the full progressive spectrum, nested closed initial generators, and true cofinalities modulo proper ideals seeing the tails. Distinct factors determine the spectrum size. One counterexample to this size law already implies an inner model with a measurable. In arbitrary models all cardinal and function-space assertions remain internal. The native equivalences use the full graph universe.
 5. [Star selection](../InfinitaryCombinatorics/InnerModel/NativeStars.lean) treats arbitrary open covers of Ψ-spaces of AD families with uncountable size cofinality. The star-Menger and star-Hurewicz thresholds are 𝔡 and 𝔟 respectively. The [two implications of the separation](../InfinitaryCombinatorics/InnerModel/NativeSeparation.lean) transfer separately. Existence of a strongly star-Menger space failing star-Hurewicz implies 𝔟 < 𝔡 in ZFC. For the converse the support bound at 𝔟 suffices. The witness has size 𝔟. It need not be maximal.
 
+### The core model, enumeration tables and square
+
+Let $K$ be the Dodd–Jensen core model.
+
+* [Cofinality bounds](../InfinitaryCombinatorics/InnerModel/CoreBounds.lean) and [their native interpretation](../InfinitaryCombinatorics/InnerModel/NativeCore.lean) give
+  $\operatorname{cf}^V(\alpha)\le |\operatorname{cf}^K(\alpha)|^V\le\max(\aleph_1,\operatorname{cf}^V(\alpha))$ for all limit ordinals if there is no inner model with a measurable. In particular, a regular of $K$ of ambient size above $\aleph_1$ has ambient cofinality equal to that size. Every singular cardinal stays singular in $K$ with the correct successor.
+* Under the same hypothesis, [successor charts](../InfinitaryCombinatorics/InnerModel/SuccessorCharts.lean) provide $H=H^K_{\kappa^+}$ and two tables in $K$ at each singular $\kappa$. All entries and proper prefixes belong to $H$. At every nonzero $\beta$ the second map retracts the injection $\beta\to\kappa$ from the first table. [Readback](../InfinitaryCombinatorics/InnerModel/NativeCharts.lean) keeps the same graphs and carrier throughout.
+* [Power agreement](../InfinitaryCombinatorics/InnerModel/PowerAgreement.lean) proves in ZFC that for uncountable $\kappa$ and $\theta=(\kappa^+)^K$, the conditions $\mathcal P(\kappa)^K\subseteq L$, $H^K_\theta\subseteq L$ and $H^K_\theta\in L$ are equivalent. Any of them gives $\theta=(\kappa^+)^L$ and a square graph there in $L$. [Comparison capture](../InfinitaryCombinatorics/InnerModel/ComparisonCapture.lean) characterizes $K\ne L$ over ZFC by agreement with a single class generated by an iterable stage, on any given set of parameters and above any given ordinal bound.
+* [Relativization](../InfinitaryCombinatorics/InnerModel/CoreRelativization.lean) applies to arbitrary sentences. In the absence of an inner model with a measurable, [transfer](../InfinitaryCombinatorics/InnerModel/SingularSquare.lean) uses singular square **inside** $K$ as a premise. Power agreement suffices for a local conclusion. [Failure witnesses](../InfinitaryCombinatorics/InnerModel/NativeObstruction.lean) include a subset of $\kappa$ in $K\setminus L$ and two nonconstructible graphs at the same index $(\kappa^+)^L$. This leaves open the general construction of square in $K$.
+
+### Sizes and weak square
+
+[SizeComparison](../InfinitaryCombinatorics/InnerModel/SizeComparison.lean) proves a ZFC equivalence for each $A∈K$. Its Hartogs number is correct exactly when every set $B∈K$ that embeds into $A$ in the ambient universe has such an embedding in $K$. Represent $B$ by a cardinal in $K$ before testing its size outside. Without an inner model with a measurable, this applies to every singular cardinal. [NativeSizes](../InfinitaryCombinatorics/InnerModel/NativeSizes.lean) reads both directions on small index sets.
+
+[WeakTransfer](../InfinitaryCombinatorics/InnerModel/Lists/WeakTransfer.lean) preserves the entire graph of the sequence of families. Upward transfer uses just a full transitive embedding of ZF models. Reflection needs width witnesses in the source, which follow from source choice and agreement on the Hartogs number. [NativeCoreWeak](../InfinitaryCombinatorics/InnerModel/Lists/NativeCoreWeak.lean) retains the actual injections in $K$ at arbitrary ordinal heights.
+
+`singularCoreWeakSquares_derives` assumes weak square at the singulars of $K$ explicitly. It produces a graph in $K$ at each ambient singular cardinal. The ZF derivation `weakLists_derives` uses that graph for lists at any specified cofinality.
+
+**Weak square in the ambient universe.** The [derivation](../InfinitaryCombinatorics/InnerModel/Lists/Hulls/SingularWeak.lean)
+`singularWeakSquares_derives` proves $\square^*_χ$ for every singular $χ$ over ZFC
+with no inner model containing a measurable. At each nonzero limit $γ<χ^+$ the family
+is nonempty and has size at most $χ$. Every club has order type at most $χ$ and its cut
+at each proper accumulation point belongs to the family at that point. The
+[native theorems](../InfinitaryCombinatorics/InnerModel/Lists/Hulls/NativeSingularWeak.lean)
+reuse `singularWeakSquares_native_iff`. The ZFC derivation `singularWeakSquares_lower_bound`
+turns failure at a single singular into an inner model with a measurable. This construction
+makes no assertion that the graph belongs to $K$ or that the width is one.
+The [public example](../CheckInnerModel.lean) applies the native contrapositive to
+[bad scales](../InfinitaryCombinatorics/PCF/SquareScale.lean). Given a singular $κ$,
+factors satisfying `Factors a κ`, and a `TailScale` of length $κ^+$, badness of this
+scale implies an inner model with a measurable. This native application allows any
+linear index order in the same universe.
+
+A [single table](../InfinitaryCombinatorics/InnerModel/Lists/Hulls/PullClub.lean) works
+for all uncountable cofinalities. At countable cofinality choose a cofinal $\omega$-sequence
+with no proper accumulation points. [Prune each row](../InfinitaryCombinatorics/InnerModel/Lists/Hulls/Prune.lean)
+to entries whose cuts are listed in the original table, then add one suitable club at each limit.
+A cut of a cut is the shorter cut, so both retained and added clubs satisfy
+[coherence after pruning](../InfinitaryCombinatorics/InnerModel/Lists/Hulls/PrunedSquare.lean).
+
+### Coherent lists and local guessing at successor cardinals
+
+The [kernel derivation](../InfinitaryCombinatorics/InnerModel/Lists/Hulls/ExactLists.lean)
+`successorLists_derives` gives [coherent lists](../InfinitaryCombinatorics/InnerModel/Lists/Hulls/NativeLists.lean)
+for every $χ>ℵ_1$ over ZFC with no inner model containing a measurable cardinal.
+Every point of cofinality $ω_1$ below $χ^+$ has a club of order type at most $χ$.
+Its cut at each accumulation point belongs to that point's own list of size at most $χ$.
+`successorLists_native_iff` gives both directions of the native reading.
+A failure at a single such cardinal implies an inner model with a measurable.
+
+At singulars, `singular_board` uses the two alternatives for the local charts.
+The [bounded predicate case](../InfinitaryCombinatorics/InnerModel/Lists/Hulls/PowerLocal.lean)
+uses the partial function bound just before the first new subset of $χ$, then generation
+from that subset. The support ordinal can exceed $χ$ and the cut may be the level height.
+
+Assume ZFC and that no inner model contains a measurable cardinal. For every
+$χ>ℵ_1$, including singular $χ$, the [kernel proofs](../InfinitaryCombinatorics/InnerModel/Lists/Hulls/Successor.lean)
+`successorW_derives` and `successorPr_derives` give $W(χ)$ and $\Pr(χ^+,ℵ_1)$.
+The [native interface](../InfinitaryCombinatorics/InnerModel/Lists/Hulls/NativeSuccessor.lean)
+also gives $G(χ)$. Thus a single failure of local guessing at such a successor implies
+an inner model with a measurable over ZFC. This proof uses neither square nor weak square in $K$.
+
+The [one-measure case](../InfinitaryCombinatorics/InnerModel/Lists/Hulls/ActiveLists.lean)
+`activeLists_derives` assumes a common iterable carrier for the charts over ZFC.
+The single table in `exact_board` works on a club at all points of uncountable cofinality.
+The normal preimages in `ExactOn.lists` preserve the order type bound and place each
+cut on the row of the accumulation point itself. No inner-model square is assumed.
+
+The failure witnesses below are intermediate steps of a proof by contradiction.
+Some short clubs allow late registration. The conclusion does not assert weak square.
+
+### Bounded predicates at a successor
+
+[Guessing and ccc preservation](ShelahGuessing.md) compares $H$, $W$, $G$, $\Pr$ and strong AD ladders.
+A [delayed list](../InfinitaryCombinatorics/InnerModel/Lists/Late.lean) may record a trace from
+$\beta$ later, still strictly before the target $\gamma$. The rank bound may be any fixed
+$\chi\leq\rho<\chi^+$ while the [counting argument](../InfinitaryCombinatorics/InnerModel/Guessing/WeakLists.lean)
+uses only $\chi$.
+
+Fix $\chi\geq\aleph_1$ and $\mu=\chi^+$ in the ambient ZFC model.
+For each binary relation $A$ on an ordinal $i<\mu$, compare injections in the truncated hierarchy
+to the [actual Hartogs number](../InfinitaryCombinatorics/InnerModel/Lists/PredicateLevels.lean)
+in $J[A]$. [Bounded predicates](../InfinitaryCombinatorics/InnerModel/Lists/PredicateApproach.lean)
+use small graph capture and short clubs in YesMetaZFC to discharge `predicateLevels`.
+The [dichotomy](../InfinitaryCombinatorics/InnerModel/Lists/PredicateConsequences.lean)
+is thus a theorem of ZFC. Failure of $W$ implies that every such $J[A]$ sees $\mu$ as a
+limit cardinal. Under $H_{\omega_1}(\chi)$ one may use failure of $\Pr$ instead.
+
+* With no inner model with a measurable and $\chi>\aleph_1$, the
+  [active case](../InfinitaryCombinatorics/InnerModel/Lists/ActiveDerivation.lean)
+  gives an iterable stage containing both charts. For every transitive set of size at
+  most $\chi$, a common tail of the [original charts](../InfinitaryCombinatorics/InnerModel/Lists/NativeActive.lean)
+  lies outside the relative constructible classes for all seeds in that set.
+* [Strong limit](../InfinitaryCombinatorics/InnerModel/Lists/PredicateInaccessible.lean)
+  holds in each such $J[A]$. A [rank section](../InfinitaryCombinatorics/InnerModel/Lists/RankWitness.lean)
+  gives a transitive ZFC model of height $\mu$ containing any specified small transitive set.
+  The [consistency transfer](../InfinitaryCombinatorics/InnerModel/Lists/Consistency.lean)
+  now uses an [object derivation](../InfinitaryCombinatorics/InnerModel/Lists/PredicateObstruction.lean)
+  to discharge the extra premise of `failure_strength`. Consistency of either failure theory
+  implies consistency of ZFC with an inaccessible. Inaccessibility of $\mu$ here is internal
+  to the predicate universes.
+
+### A common catalogue for bounded subsets
+
+[Moving a critical point](../InfinitaryCombinatorics/InnerModel/Lists/TerminalComparison.lean)
+rules out a numbering of the root index by a smaller ordinal in the terminal iterate.
+This gives strict height comparison. [Diagonal intersection](../InfinitaryCombinatorics/InnerModel/Lists/ArchiveDiagonal.lean)
+puts the earlier numberings in proper segments with simultaneous bounds on partial functions.
+
+Given a common iterable stage containing the rows of both charts,
+[earlyCatalogue_derives](../InfinitaryCombinatorics/InnerModel/Lists/Catalogue.lean)
+produces a table of width at most $\chi$ in ZFC. At club many $\beta<\chi^+$,
+one iterable level $W$ contains $\chi^+$ and all the earlier numberings.
+Whenever $x\in W$ and $x\subseteq v<\beta$, some limit row $v<d<\beta$ contains $x$.
+The [hull comparison](../InfinitaryCombinatorics/InnerModel/Lists/MouseBound.lean)
+uses the no-drop theorem. Take the predecessor at the [first loss of boundedness](../InfinitaryCombinatorics/InnerModel/Lists/FirstLoss.lean).
+When there is no loss, use the limit level itself or the predecessor of a successor.
+
+At singular $\chi$, assuming no inner model with a measurable, [failure of $W(\chi)$](../InfinitaryCombinatorics/InnerModel/Lists/CatalogueDerivation.lean)
+gives stationarily many points of cofinality $\omega_1$ with no short club whose accumulation
+cuts are catalogued before that point.
+
+At a [regular cut](../InfinitaryCombinatorics/InnerModel/Lists/RegularComparison.lean) the
+increasing partial enumeration in the generated root gives a short club, and the comparison
+map transfers its cuts into the catalogue. [Reflecting injections](../InfinitaryCombinatorics/InnerModel/Lists/NoEarlyLoss.lean)
+fixes entire initial segments. An unbounded partial function in a proper segment containing
+the earlier charts would give a hull reaching the cut too soon. Hence
+[terminalFailure_derives](../InfinitaryCombinatorics/InnerModel/Lists/TerminalObstruction.lean)
+confines the stationary obstruction to the final successor step. That step remains open.
+[traceFailure_derives](../InfinitaryCombinatorics/InnerModel/Lists/Hulls/Obstruction.lean)
+adjoins all the comparison readings to the original table at once. Each row still
+has size at most $χ$, and failure of $W$ still leaves stationarily many terminal
+counterexamples to that table. A
+[reading](../InfinitaryCombinatorics/InnerModel/Lists/Hulls/Unavoidable.lean)
+records the low ordinals obtained for every club of seeds. The level, both
+operations and the parameter travel as a single code.
+[Pullback](../InfinitaryCombinatorics/InnerModel/Lists/Hulls/Pullback.lean)
+preserves the reading, so the finite support basis of the iterate gives the
+[width bound](../InfinitaryCombinatorics/InnerModel/Lists/Hulls/Width.lean).
+
+[gradeClubs_derives](../InfinitaryCombinatorics/InnerModel/Lists/Hulls/Derivation.lean)
+proves a sufficient condition in ZFC. If two consecutive grades cover $β$ with moving
+input $χ$ and no choice of parameter works with empty input, there is a club of order
+type at most $χ$ whose cuts are registered at the accumulation points themselves.
+Choose the [least input](../InfinitaryCombinatorics/InnerModel/Lists/Hulls/Uniform.lean)
+before choosing a club. A [single critical tail](../InfinitaryCombinatorics/InnerModel/Lists/Hulls/Stable.lean)
+then stabilizes the earlier readings. The [inverse collapse](../InfinitaryCombinatorics/InnerModel/Lists/Hulls/Projection.lean)
+need only preserve the next grade on the upper hull. The surjection in the row and
+regularity of the target cut give a [strict height bound](../InfinitaryCombinatorics/InnerModel/Lists/Hulls/Fit.lean).
+The change in coverage between the two grades is a hypothesis here.
+
+[resistance_derives](../InfinitaryCombinatorics/InnerModel/Lists/Hulls/Resistance.lean)
+proves in ZFC that no ordinary finite grade of the predecessor generates all ordinals
+below a terminal point at which every short club misses the table.
+[Compressing critical points](../InfinitaryCombinatorics/InnerModel/Lists/Hulls/Block.lean)
+and [packing parameters](../InfinitaryCombinatorics/InnerModel/Lists/Hulls/Parameter.lean)
+reduce empty-input coverage to the preceding grade. At
+[grade zero](../InfinitaryCombinatorics/InnerModel/Lists/Hulls/Base.lean) a cover
+would give an earlier short mouse. Grades range over the model's own natural numbers.
+The successor can query the club filter on new sets, so its predicate cannot simply be
+replaced by the trace on the predecessor.
+
+[Induction on finite measured programs](../InfinitaryCombinatorics/InnerModel/Lists/Hulls/ProgramInduction.lean)
+handles the new queries. Pairing the old and new outputs compares both graphs on one hull.
+[Measure quantifiers and ordinal returns](../InfinitaryCombinatorics/InnerModel/Lists/Hulls/Measurement.lean)
+compare fibres on a club of fixed points in the lower image. Only the actual answer needs
+to lie in the upper hull. Thus [partial functions stay bounded](../InfinitaryCombinatorics/InnerModel/Lists/Hulls/ProgramRegular.lean)
+and [bounded subsets already belong to the predecessor](../InfinitaryCombinatorics/InnerModel/Lists/Hulls/ProgramSubsets.lean).
+At the [terminal successor](../InfinitaryCombinatorics/InnerModel/Lists/Hulls/Terminal.lean)
+the original short-mouse argument now excludes the last case of failure.
+
 ### Products, pseudopowers and powers
 
 The object derivations factor through `inclusion → Products.tails → Products.pseudopowers`. [Diagonal bounds](../InfinitaryCombinatorics/InnerModel/Products/Diagonal.lean) handle up to μ sections. A [recursion of length μ⁺](../InfinitaryCombinatorics/InnerModel/Products/Scale.lean) dominates both the history and a cofinal enumeration for regular factors unbounded in singular μ on fewer than μ coordinates. The scale works modulo every proper ideal seeing all label tails.
@@ -142,7 +492,11 @@ The [object proofs](../InfinitaryCombinatorics/InnerModel/Tables/Statements.lean
 
 ### Sources · 来源
 
-- [YesMetaZFC, Dodd–Jensen covering](https://github.com/lanxinge/YesMetaZFC/blob/fdf328e5e071457225cbe981b98f7091b7e341b5/YesMetaZFC/SetTheory/InnerModel/DoddJensen/CoveringTheorem.lean) · [GCH in the core model](https://github.com/lanxinge/YesMetaZFC/blob/fdf328e5e071457225cbe981b98f7091b7e341b5/YesMetaZFC/SetTheory/InnerModel/DoddJensen/CoreGCH.lean)
+- A. J. Dodd, *The Core Model* (1982), [§17, Definition 17.24 and Lemma 17.25](https://doi.org/10.1017/CBO9780511600586.023), [§21, Corollary 21.4](https://doi.org/10.1017/CBO9780511600586.028).
+  The book uses square in $K$ to obtain square at singular cardinals. The proof here does not assume square in $K$.
+  书中以 $K$ 内的平方推出奇异基数上的平方。这里的推导没有假设 $K$ 内的平方。
+
+- [YesMetaZFC, Dodd–Jensen covering](https://github.com/lanxinge/YesMetaZFC/blob/7c3c00a3e12d30cc6026a53c7613f764ed708cc8/YesMetaZFC/SetTheory/InnerModel/DoddJensen/CoveringTheorem.lean) · [GCH in the core model](https://github.com/lanxinge/YesMetaZFC/blob/7c3c00a3e12d30cc6026a53c7613f764ed708cc8/YesMetaZFC/SetTheory/InnerModel/DoddJensen/CoreGCH.lean)
 - [Tsaban, Combinatorial aspects of selective star covering properties in Ψ-spaces](https://arxiv.org/abs/1405.7208), Theorems 2.1 and 2.2, Corollary 2.6 and Theorem 3.2.
 - [Native PCF library and provenance · 原生 PCF 及来源](PCF.md) · [MAD and Ψ-spaces · MAD 与 Ψ 空间](MAD.md)
 

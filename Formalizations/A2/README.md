@@ -53,7 +53,7 @@ interfaces; each now has an unconditional theorem witness.
 
 ### Verification
 
-Run `./verify.ps1` from the repository root, with the pinned Lean 4.36.0 and
+Run `./verify.ps1` from the repository root, with the pinned Lean 4.37.1 and
 mathlib revision. This checks the entire library, expanded acceptance statements,
 module coverage, forbidden constructs, the unchanged R0 snapshot, source hashes,
 and every project's transitive kernel dependencies. Permitted logical axioms are

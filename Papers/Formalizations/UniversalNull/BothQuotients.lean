@@ -49,7 +49,7 @@ theorem forward_name {B : Type u} [CompleteBooleanAlgebra B] [Nontrivial B]
   have ni : Nonempty TableIndex := ⟨i⟩
   let p := fun i x => q i x ∘ e
   have charges (i x) : Charge (p i x) :=
-    (hq i x).pull (CompleteLatticeHom.OrderIso.toCompleteLatticeHom e).toBoundedLatticeHom
+    (hq i x).pull e.toCompleteLatticeHom.toBoundedLatticeHom
   have tests (i) : ∀ t ∈ range (cone (P := P)), ∀ x : Point (OneColumn (Completion P)),
       x (f t) → p i x (j t) = 1 := by
     rintro _ ⟨t,rfl⟩ x hx
@@ -80,7 +80,7 @@ theorem both_quotients {m : Completion P → ℝ≥0∞} (hp : Charge m)
   let := sectionBA (Z := SpaceOf P) (inputs b a Unit) (rectangle_pos b a hb ha)
   obtain ⟨e,j₀,_,inj,_,val,samp,fix,_⟩ := forest_column (P := P) (ι := Unit) b a hb ha
   obtain ⟨l,hl⟩ := singleton_product P
-  let j := j₀.comp (CompleteLatticeHom.OrderIso.toCompleteLatticeHom l)
+  let j := j₀.comp l.toCompleteLatticeHom
   have ji : Function.Injective j := inj.comp l.injective
   have sample (p) : e (j (cone p)) = sampleVal b a (fun _ : Unit => stoneLabel (cone p)) := by
     change e (j₀ (l (cone p))) = _
@@ -93,11 +93,11 @@ theorem both_quotients {m : Completion P → ℝ≥0∞} (hp : Charge m)
   obtain ⟨f,fi,pr⟩ := pair_column (SpaceOf P) (Completion P)
   obtain ⟨c⟩ := Relative.columns f j fi ji
   refine ⟨e,j,ji,val,sample,fixed,f,fi,pr,c,c.comm fi,?_,?_⟩
-  · let k := (CompleteLatticeHom.OrderIso.toCompleteLatticeHom e).comp j
+  · let k := e.toCompleteLatticeHom.comp j
     obtain ⟨s,α,_,_,support⟩ := birth_support (rectangle_pos b a hb ha) k
     let F : Move → BoundedLatticeHom (OneColumn (Completion P)) (SingleStep b a P) :=
-      fun g => (CompleteLatticeHom.OrderIso.toCompleteLatticeHom e.symm).toBoundedLatticeHom.comp
-        (s.comp (α g))
+      fun g => e.symm.toCompleteLatticeHom.toBoundedLatticeHom.comp
+        (s.comp (.ofClass (α g)))
     have join (x) : (⨆ g, F g x) = Relative.foot f j x := by
       apply e.injective
       rw [OrderIso.map_iSup,Relative.foot,pr]

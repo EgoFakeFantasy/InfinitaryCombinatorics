@@ -67,7 +67,7 @@ variable (d : B ≃o Rand μ A) (c : C ≃o Rand γ A)
     (agree : ∀ b, ∀ᶠ x in residual (Point W), q x b = nextName mk hk e I Q U x (d b))
 
 def reindexed : BoundedLatticeHom B C :=
-  (down c).comp ((rekeyInput mk hk A).comp (show BoundedLatticeHom B (Rand μ A) from d))
+  (down c).comp ((rekeyInput mk hk A).comp (.ofClass d))
 
 include agree in
 theorem rn_bounded {J : Set Γ} (mJ : MeasurableSet J)

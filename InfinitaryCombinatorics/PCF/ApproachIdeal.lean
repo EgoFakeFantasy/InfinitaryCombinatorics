@@ -43,7 +43,7 @@ theorem limit_row {X : Type u} [LinearOrder X] [WellFoundedLT X] {z : X}
   have hf : StrictMono f := fun _ _ h => h
   refine ⟨range f,forall_mem_range.mpr (fun i => i.val.property),
     ⟨not_isMin_iff.mp hz.not_isMin,fun x hx => ?_⟩,
-    (hf.orderIso f).toRelIsoLT.ordinal_type_eq.symm.trans ho⟩
+    (hf.orderIso f).toRelIsoLT.ordinalType_congr.symm.trans ho⟩
   obtain ⟨y,hxy,hy⟩ := hz.lt_iff_exists_lt.mp hx
   obtain ⟨t,ht,hle⟩ := hs ⟨y,hy⟩
   exact ⟨_,mem_range_self (⟨t,ht⟩ : S),hxy.trans_le hle,t.property⟩

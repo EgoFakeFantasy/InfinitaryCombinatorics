@@ -62,6 +62,8 @@ try {
   $icFiles += @('README.md','README.en.md','docs/ARCHITECTURE.md','docs/MAD.md',
     'docs/PCF.md','docs/PCF.en.md','docs/InnerModel.md','docs/PROVENANCE.md','docs/Trees.md','Papers/README.md',
     'Papers/Research/Sh805/README.md','Formalizations/README.md',
+    'docs/MorassTwo.md','docs/ShelahGuessing.md','docs/StrongGuessing.md',
+    'InfinitaryCombinatorics/Principles/MorassTwo/README.md',
     'Forcing/CountableSupport/README.md','Forcing/CountableSupport/verify.sh',
     'Principles/Suslin/LICENSE-YesMetaZFC','Principles/Suslin/NOTICE-YesMetaZFC',
     'tools/ci_scope.py','tools/test_ci_scope.py','tools/check_bridge.py',

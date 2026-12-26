@@ -225,3 +225,127 @@ example : ∃ θ : Ordinal.{u}, (0 : Cardinal.{u}).ord < θ ∧
 #print axioms initial_label_family
 #print axioms LabelFamily.coordinate_iff
 #print axioms coordinate_label_family
+
+
+/-! Relativized guessing, including singular predecessors. -/
+
+open YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project in
+example : Derives ZF (Jensen.Thinning.inL Jensen.Diamond.statement) :=
+  Jensen.Diamond.statement_in_L_derives
+
+open YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project in
+example : Derives ZF (Jensen.Thinning.inL Jensen.DiamondPlus.statement) :=
+  Jensen.DiamondPlus.statement_in_L_derives
+
+example (hk : ℵ₀ ≤ κ) :
+    ∃ θ : Ordinal.{u}, θ ≤ (Order.succ κ).ord ∧ SuccessorInL κ.ord θ ∧
+      SquareInL κ.ord θ ∧ DiamondPlusInL θ ∧ DiamondStarInL θ :=
+  square_with_diamondPlus_at_cardinal hk
+
+open YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project in
+example (vl : V.{u}.SatisfiesSentence Axioms.vl_axiom)
+    (hk : ℵ₀ ≤ κ) {S : Set (Order.succ κ).ord.ToType} (stat : Stationary S) :
+    DiamondPlusOn S :=
+  (diamondPlus_of_V_eq_L vl hk).restrict stat (subset_univ S)
+
+#print axioms InfinitaryCombinatorics.Jensen.Diamond.statement_derives
+#print axioms InfinitaryCombinatorics.Jensen.Diamond.statement_in_L_derives
+#print axioms InfinitaryCombinatorics.Jensen.DiamondPlus.statement_derives
+#print axioms InfinitaryCombinatorics.Jensen.DiamondPlus.starStatement_derives
+#print axioms InfinitaryCombinatorics.Jensen.DiamondPlus.statement_in_L_derives
+#print axioms InfinitaryCombinatorics.Jensen.DiamondPlus.starStatement_in_L_derives
+#print axioms InfinitaryCombinatorics.Constructible.Universe.diamond_statement_iff
+#print axioms InfinitaryCombinatorics.Constructible.Universe.diamond_statement_in_L_iff
+#print axioms InfinitaryCombinatorics.Constructible.Universe.diamondPlus_statement_iff
+#print axioms InfinitaryCombinatorics.Constructible.Universe.diamondPlus_statement_in_L_iff
+#print axioms InfinitaryCombinatorics.Constructible.Universe.diamondStar_statement_iff
+#print axioms InfinitaryCombinatorics.Constructible.Universe.diamondStar_statement_in_L_iff
+#print axioms InfinitaryCombinatorics.Constructible.Universe.diamond_of_V_eq_L
+#print axioms InfinitaryCombinatorics.Constructible.Universe.diamondPlus_of_V_eq_L
+#print axioms InfinitaryCombinatorics.Constructible.Universe.diamondStar_of_V_eq_L
+#print axioms InfinitaryCombinatorics.Constructible.Universe.square_with_diamondPlus_at_cardinal
+
+open YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project in
+example : Derives ZF (Jensen.Thinning.inL Jensen.StrongGuessing.statement) :=
+  Jensen.StrongGuessing.statement_in_L_derives
+
+example (hk : ℵ₀ < κ) :
+    ∃ θ : Ordinal.{u}, θ ≤ (Order.succ κ).ord ∧ SuccessorInL κ.ord θ ∧
+      OstaszewskiInL κ.ord θ :=
+  ostaszewski_at_cardinal hk
+
+example (hk : ℵ₀ < κ) (ch : 2 ^ κ = Order.succ κ) (sq : JensenSquare κ) :
+    StrongGuessing.OstaszewskiSquare κ :=
+  ostaszewski_from_ZFC hk ch sq
+
+#print axioms Jensen.StrongGuessing.localStatement_derives
+#print axioms Jensen.StrongGuessing.statement_derives
+#print axioms Jensen.StrongGuessing.statement_in_L_derives
+#print axioms StrongGuessing.ostaszewski_of_square
+#print axioms StrongGuessing.ostaszewski_iff_square
+#print axioms ostaszewski_in_L
+#print axioms ostaszewski_at_cardinal
+#print axioms ostaszewski_from_ZFC
+#print axioms ostaszewski_from_ZFL
+
+open YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project in
+example : Derives ZFC Jensen.MorassTwo.fill := Jensen.MorassTwo.fill_derives
+
+open YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project in
+example :
+    Derives ZF (Jensen.Thinning.inL Jensen.MorassTwo.boundedStatement) ↔
+      Derives ZF (Jensen.Thinning.inL Jensen.MorassTwo.statement) :=
+  Jensen.MorassTwo.bounded_in_L_derives_iff
+
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.fill_derives
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.fill_in_L_derives
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.reduction_derives
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.reduction_in_L_derives
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.bounded_in_L_iff
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.bounded_in_L_derives_iff
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Proper_d.fill
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Resets_d.short
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Panels.atlas
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.extension_in_L_derives
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.finite_derives
+#print axioms InfinitaryCombinatorics.MorassTwo.Atlas.criterion
+#print axioms InfinitaryCombinatorics.Constructible.two_code_iff
+#print axioms InfinitaryCombinatorics.Constructible.Universe.native_morass_two_in_L_iff
+#print axioms InfinitaryCombinatorics.Constructible.Universe.complete_proper_in_L
+#print axioms InfinitaryCombinatorics.Constructible.Universe.simplified_two_of_successors
+
+open YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project in
+example : Derives ZF (Jensen.Thinning.inL Jensen.MorassTwo.prepare) :=
+  Jensen.MorassTwo.prepare_in_L_derives
+
+open YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project in
+example : Derives ZF (Jensen.Thinning.inL Jensen.MorassTwo.levelCompletion) :=
+  Jensen.MorassTwo.levelCompletion_in_L_derives
+
+open Jensen.MorassTwo in
+example {α β γ : Ordinal.{u}} (h : RegularInL α) (s : SuccessorInL α β)
+    (t : SuccessorInL β γ) :
+    ∃ V D : L.{u}.Domain, ∃ B : Constructible.Chart inner V (Order.succ α) β, ∃ g : B.Laws,
+      ∃ C : Constructible.Chart inner D (Order.succ β) γ, ∃ a : C.Laws,
+        MorassTwo.Prepared (B.native g) ⊤ ∧ MorassTwo.Prepared (C.native a) ⊤ ∧
+        MorassTwo.Short (C.native a) ⊤ ∧ Copies_d (inner.val α) V D := by
+  obtain ⟨V,D,B,g,C,a,_,_,_,p,q,w,c,_⟩ := prepared_pair h s t
+  exact ⟨V,D,B,g,C,a,p,q,w,c⟩
+
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.prepare_derives
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.prepare_in_L_derives
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.levelTest_derives
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.levelTest_in_L_derives
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.LevelPieces_d.finish
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.level_criterion
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.levelCompletion_derives
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.levelCompletion_in_L_derives
+#print axioms InfinitaryCombinatorics.MorassTwo.markers_separate
+#print axioms InfinitaryCombinatorics.Constructible.Drawing.marking_iff
+#print axioms InfinitaryCombinatorics.Constructible.Drawing.resets_iff
+#print axioms InfinitaryCombinatorics.Constructible.Drawing.short_iff
+#print axioms InfinitaryCombinatorics.Constructible.Chart.prepared_iff
+#print axioms InfinitaryCombinatorics.Constructible.prepared_code_iff
+#print axioms InfinitaryCombinatorics.Constructible.Universe.prepared_in_L
+#print axioms InfinitaryCombinatorics.Constructible.Universe.prepared_pair
+#print axioms InfinitaryCombinatorics.Constructible.Universe.marked_of_successors

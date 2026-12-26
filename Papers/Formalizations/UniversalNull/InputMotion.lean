@@ -67,13 +67,13 @@ variable (α : G → A ≃o A)
 
 def action (g : G) : BoundedLatticeHom (Rand μ A) (Rand μ A) :=
   (rekeyInput (s.meas g) (s.ns g) A).comp
-    (lift μ (CompleteLatticeHom.OrderIso.toCompleteLatticeHom (α g)))
+    (lift μ (α g).toCompleteLatticeHom)
 
 theorem action_base (g : G) (a : A) :
     s.action α g (base μ A a) = base μ A (α g a) := rfl
 
 def transform (g : G) (x : Point A × Ω) :=
-  (stonePull (α g : BoundedLatticeHom A A) x.1,s.k g x.2)
+  (stonePull (BoundedLatticeHom.ofClass (α g)) x.1,s.k g x.2)
 
 theorem action_meas (g : G) : Measurable (s.transform α g) :=
   ((continuous_pull _).measurable.comp measurable_fst).prodMk ((s.meas g).comp measurable_snd)

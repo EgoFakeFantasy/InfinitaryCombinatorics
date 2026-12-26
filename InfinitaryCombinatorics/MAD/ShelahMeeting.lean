@@ -46,7 +46,7 @@ theorem HasP.rows (p : HasP) : ∃ U, Meeting U := by
     rintro ⟨_,j,rfl⟩
     exact ⟨j,rfl⟩
   have z : OT (range X) = boundingNumber.ord :=
-    (mono.orderIsoOfSurjective _ sur).toRelIsoLT.ordinal_type_eq.symm.trans
+    (mono.orderIsoOfSurjective _ sur).toRelIsoLT.ordinalType_congr.symm.trans
       (Ordinal.type_toType _)
   obtain ⟨i,⟨_,⟨j,rfl⟩,l⟩,w⟩ := d _ z
   obtain ⟨e,t⟩ := u i (w.mono (inter_subset_left.trans (h i)))

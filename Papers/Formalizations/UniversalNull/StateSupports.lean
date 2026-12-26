@@ -119,7 +119,7 @@ theorem reverse_support {Y : Type*} [BooleanAlgebra Y]
       ∀ x, (⨆ h, β h (⨆ g, s (act g x))) = j (pa x) := by
   obtain ⟨s,sf,sk,hit⟩ := reverse_positive f k u j ind dense faithful act move left right saturate
   refine ⟨s,sf,sk,fun x => ?_⟩
-  let states : G → BoundedLatticeHom A B := fun g => s.comp (act g)
+  let states : G → BoundedLatticeHom A B := fun g => s.comp (.ofClass (act g))
   have eq (g r) : states g (k r) = j r := by
     change s (act g (k r)) = j r
     rw [right,sk]

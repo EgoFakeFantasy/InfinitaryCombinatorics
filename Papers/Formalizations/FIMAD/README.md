@@ -86,7 +86,7 @@ lake env lean Audit.lean
 
 On Windows, `./verify.ps1` runs the complete source scan, umbrella coverage check, protected snapshot check, build, statement checks, and transitive logical-assumption audit. The current evidence is `verification/manifest.json` and its companion logs. Standard permitted Lean foundations are `propext`, `Classical.choice`, and `Quot.sound`.
 
-Pinned dependencies: Lean 4.36.0; mathlib `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`; YesMetaZFC `fdf328e5e071457225cbe981b98f7091b7e341b5`. YesMetaZFC is a Git dependency; uncommitted files in a developer's separate checkout are not used.
+Pinned dependencies: Lean 4.37.1; mathlib `58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf`; YesMetaZFC `7c3c00a3e12d30cc6026a53c7613f764ed708cc8`. YesMetaZFC is a Git dependency; uncommitted files in a developer's separate checkout are not used.
 
 ### Sources and provenance
 

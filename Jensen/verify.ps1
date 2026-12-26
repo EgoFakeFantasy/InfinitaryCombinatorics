@@ -4,7 +4,7 @@ $icPreviousLeanPath = $env:LEAN_PATH
 if ($YesMetaPath) { $YesMetaPath = (Resolve-Path -LiteralPath $YesMetaPath).Path }
 Push-Location -LiteralPath $PSScriptRoot
 try {
-  $icPin = 'fdf328e5e071457225cbe981b98f7091b7e341b5'
+  $icPin = '7c3c00a3e12d30cc6026a53c7613f764ed708cc8'
   $line = (Select-String -Path lakefile.toml -Pattern '^defaultTargets = ').Line
   $targets = @((ConvertFrom-Json ($line -replace '^defaultTargets = ', '')))
   $modules = @($targets | ForEach-Object { "$_.lean" })
@@ -42,7 +42,7 @@ try {
   }
   $icResult = $LASTEXITCODE
   $icAudit
-  if ($icResult -ne 0 -or -not ($icAudit -match 'Checked 951 Jensen theorems with standard axioms only') -or
+  if ($icResult -ne 0 -or -not ($icAudit -match 'Checked 988 Jensen theorems with standard axioms only') -or
       -not ($icAudit -match 'Audited [0-9]+ Jensen declarations including [0-9]+ theorem constants')) {
     throw 'Jensen audit failed'
   }

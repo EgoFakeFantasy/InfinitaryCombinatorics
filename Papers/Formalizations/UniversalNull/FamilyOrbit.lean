@@ -90,7 +90,7 @@ theorem reverse_orbit (α : G → A ≃o A)
     (hit : ∀ b, b ≠ ⊥ → ∃ i, r (β i b) ≠ ⊥) :
     ∃ q, StrictName (Relative.foot j f) q := by
   have g (i : I) : StrictName (fun b => r (β i b)) (fun x b => p x (β i b)) :=
-    ⟨fun x => (h.charge x).pull (show BoundedLatticeHom B B from β i),
+    ⟨fun x => (h.charge x).pull (BoundedLatticeHom.ofClass (β i)),
       fun b => h.read _,fun b => h.support _⟩
   apply family_orbit f j α sat _ _ g _ hit
   exact fun i => StrictName.upper f j (g i) (fun t => by simpa only [fix] using pin t)

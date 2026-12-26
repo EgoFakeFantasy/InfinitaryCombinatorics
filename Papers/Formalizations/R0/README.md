@@ -33,7 +33,7 @@
 
 ### 验证
 
-工具链为 `leanprover/lean4:v4.36.0`，mathlib 锁定于 `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`。运行：
+工具链为 `leanprover/lean4:v4.37.1`，mathlib 锁定于 `58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf`。运行：
 
 ```text
 lake exe cache get

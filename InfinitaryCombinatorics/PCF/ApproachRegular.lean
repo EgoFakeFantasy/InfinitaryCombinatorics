@@ -28,7 +28,7 @@ theorem rowTrace_cut (S : Set X) (P : Set Y) (z : X) :
   by_cases h : x < z
   · have eq : S ∩ Iio z ∩ Iio x = S ∩ Iio x :=
       Set.ext fun y => ⟨fun e => ⟨e.1.1,e.2⟩,fun e => ⟨⟨e.1,lt_trans e.2 h⟩,e.2⟩⟩
-    have he := (OrderIso.setCongr _ _ eq).toRelIsoLT.ordinal_type_eq
+    have he := (OrderIso.setCongr _ _ eq).toRelIsoLT.ordinalType_congr
     simp only [rowTrace,Set.mem_setOf_eq,mem_inter_iff,mem_Iio,h,and_true,he]
   simp [rowTrace,h]
 
@@ -40,7 +40,7 @@ theorem rowTrace_mem {S : Set X} {P : Set Y} (e : S ≃o Y) (x : S) :
     ⟨⟨t.val.val,t.val.property,t.property⟩,rfl⟩
   have hpos : typein (α := Y) (· < ·) (e x) = typeLT (S ∩ Iio x.val : Set X) :=
     (typein_apply e.toRelIsoLT.toInitialSeg x).trans
-      ((hs.orderIsoOfSurjective _ he).toRelIsoLT.ordinal_type_eq.symm)
+      ((hs.orderIsoOfSurjective _ he).toRelIsoLT.ordinalType_congr.symm)
   constructor
   · rintro ⟨_,y,hy,h⟩
     exact typein_injective (α := Y) (· < ·) (h.trans hpos.symm) ▸ hy
@@ -85,7 +85,7 @@ theorem rowTrace_cofinal {S : Set X} {z : X} {P : Set Y} (e : S ≃o Y)
     refine ⟨⟨e x,(rowTrace_mem e x).mp t.property⟩,Subtype.ext ?_⟩
     change (e.symm (e x)).val = x.val
     rw [e.symm_apply_apply]
-  exact (hm.orderIsoOfSurjective _ hsu).toRelIsoLT.ordinal_type_eq.symm.trans
+  exact (hm.orderIsoOfSurjective _ hsu).toRelIsoLT.ordinalType_congr.symm.trans
     (ho.trans (congrArg Cardinal.ord heq))
 
 /-- Package μ many names at each level into one list on μ⁺. On a club
