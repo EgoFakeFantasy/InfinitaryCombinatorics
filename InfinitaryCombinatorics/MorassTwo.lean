@@ -9,6 +9,7 @@ import InfinitaryCombinatorics.Constructible.MorassTwoAtlasDiagram
 import InfinitaryCombinatorics.Constructible.MorassTwoLargeAtlas
 import InfinitaryCombinatorics.Constructible.MorassTwoColumns
 import InfinitaryCombinatorics.Constructible.MorassTwoPanels
+import InfinitaryCombinatorics.Constructible.MorassTwoMarks
 import InfinitaryCombinatorics.Principles.MorassTwo.WidthGap
 import InfinitaryCombinatorics.Principles.MorassTwo.Slide
 import MorassTwoFinite
@@ -56,6 +57,9 @@ import MorassTwoFinite
   below the projected endpoint and constructs a covering atlas.
   `boundedPanelLaw_in_L_derives` discharges the well-order condition
   under internal boundedness of countable sequences.
+* `markLaw_derives` tests the number of paths with one old point,
+  even on any prescribed stationary set. `markedCompletion_in_L_derives`
+  fills both terminal rows from a sufficiently large family of supports.
 * `Jensen.MorassTwo.bounded_in_L_derives_iff` reduces the existence
   statement to one using proper stages and bounded pieces.
 
