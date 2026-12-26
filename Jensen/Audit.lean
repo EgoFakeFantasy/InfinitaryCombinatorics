@@ -9,6 +9,7 @@ import MorassTwoLevelProjection
 import MorassTwoPivotLaw
 import MorassTwoSpineLaw
 import MorassTwoAtlasLaw
+import MorassTwoLargeAtlasLaw
 import MorassTwoCriterion
 import MorassTwoExtension
 import MorassTwoFinite
@@ -496,6 +497,37 @@ run_elab do
     `InfinitaryCombinatorics.Jensen.MorassTwo.SourceAtlas.diagram_iff,
     `InfinitaryCombinatorics.Jensen.MorassTwo.atlasLaw_derives,
     `InfinitaryCombinatorics.Jensen.MorassTwo.atlasLaw_in_L_derives,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.Through.same_last,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.SourceAtlas.coincide,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.SourceAtlas.small_contribution,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.SourceAtlas.widths,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.LowerCopy.piece,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.LowerCopy.atlas,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.LowerCopy.proper,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.Ancestors_d.make,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.Ancestors_d.eq,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.Ancestors_d.hit,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.Ancestors_d.ray,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.Ancestors_d.common,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.Ancestors_d.below,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.Ancestors_d.inj,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.ancestor_chain,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.large_chain,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.TogetherFrom_d.cofinal,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.TogetherFrom_d.symm,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.TogetherFrom_d.ray,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.compare_paths,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.automatic_chain,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.LargeAtlas_d.source,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.LargeAtlas_d.build,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.LargeAtlas_d.chain,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.LargeAtlas_d.append_lower,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.System_d.large_atlas,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.ancestorLaw_derives,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.ancestorLaw_in_L_derives,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.pathLaw_derives,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.pathLaw_in_L_derives,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.largeStatement_iff,
     `InfinitaryCombinatorics.Jensen.MorassTwo.prepare_derives,
     `InfinitaryCombinatorics.Jensen.MorassTwo.prepare_in_L_derives,
     `InfinitaryCombinatorics.Jensen.MorassTwo.levelTest_derives,
