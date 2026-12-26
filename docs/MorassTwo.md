@@ -104,6 +104,18 @@ $\kappa$ 和任意内部请求表 $P$，同时构造长度为 $\kappa$ 的下表
   [原生扩张](../InfinitaryCombinatorics/Constructible/MorassTwoExtendTower.lean)
   保留起始两张表的旧单元，不再单独假设 `Spans`。
 
+### 同一 club 上的下层箭头
+
+- 在正则不可数 κ 处，若上层第 κ 行宽度超过 κ、先前各行宽度小于 κ，
+  则在[同一 club](../Jensen/MorassTwoExactCuts.lean) 上，命中 κ 的映射都在源坐标 i 首次移动。
+  [这条下层箭头](../Jensen/MorassTwoCentre.lean)不依赖选用的映射。
+- [相容性和最终分解](../Jensen/MorassTwoCentreFactors.lean)给出[一张内部表](../Jensen/MorassTwoSpine.lean)。
+  每个进入 κ 的下层箭头最终经表中各项分解，每个点最终都被覆盖。
+  参见[原生陈述](../InfinitaryCombinatorics/Principles/MorassTwo/Spine.lean)和[同表双向读回](../InfinitaryCombinatorics/Constructible/MorassTwoSpine.lean)。
+- [端点跳跃](../Jensen/MorassTwoSpineLaw.lean)是必要条件。
+  在上述 club 中每个 i 处，较早端点的上确界为 i，而当前端点严格大于 i。
+  因此 `TowerExtension_d` 给出的最终连续端点序列不能保留到这样的第 κ 行。
+
 ### 哪些初段不能用
 
 [行宽分离](../Jensen/MorassTwoWidthGap.lean)给出 ZFC 中的必要条件。
@@ -293,6 +305,20 @@ uses both branches. With first width one, `projectionLaw_derives` gives an ordin
 - [Any given tower](../Jensen/MorassTwoPivotLaw.lean) now extends through all proper indices.
   The [native extension](../InfinitaryCombinatorics/Constructible/MorassTwoExtendTower.lean)
   retains the original cells and needs no separate `Spans` hypothesis.
+
+### Compatible lower arrows along a club
+
+- Suppose the upper endpoint at an uncountable regular κ exceeds κ and earlier endpoints are below κ.
+  On [one club](../Jensen/MorassTwoExactCuts.lean) every embedding hitting κ first moves the source
+  coordinate i. Its [lower arrow](../Jensen/MorassTwoCentre.lean) is independent of which hit we use.
+- [Compatibility and eventual factorization](../Jensen/MorassTwoCentreFactors.lean) give
+  [one internal table](../Jensen/MorassTwoSpine.lean). Each lower arrow into κ eventually factors
+  through the selected arrows, and each label is eventually covered. See the
+  [native statement](../InfinitaryCombinatorics/Principles/MorassTwo/Spine.lean) and
+  [both readings of the same table](../InfinitaryCombinatorics/Constructible/MorassTwoSpine.lean).
+- [Jumps are necessary](../Jensen/MorassTwoSpineLaw.lean). At every i on the club the earlier
+  endpoints have supremum i while the endpoint at i exceeds i. The eventually continuous endpoints
+  supplied by `TowerExtension_d` cannot be retained through such a row at κ.
 
 ### Obstruction to a shared initial segment
 

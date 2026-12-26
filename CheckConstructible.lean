@@ -555,6 +555,47 @@ example : Derives ZF (Jensen.Thinning.inL Jensen.MorassTwo.extendAll) :=
 #print axioms InfinitaryCombinatorics.Constructible.Coordinates.tower_extension_iff
 #print axioms InfinitaryCombinatorics.Constructible.Universe.extend_tower_in_L
 
+open YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project in
+example : Derives ZFC Jensen.MorassTwo.spineLaw :=
+  Jensen.MorassTwo.spineLaw_derives
+
+open YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project in
+example : Derives ZF (Jensen.Thinning.inL Jensen.MorassTwo.spineLaw) :=
+  Jensen.MorassTwo.spineLaw_in_L_derives
+
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.LimitRow.earlier_pair
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.HighRow.bounds
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.HighRow.club
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.HighRow.preimage
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.HighRow.centre
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Centre_d.centred
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.HighRow.centre_eq
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.HighRow.triangle
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.HighRow.factor_at
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.HighRow.tail_factors
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.HighRow.tail_points
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.JumpAt_d.discontinuous
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.HighRow.jump
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.HighRow.spine
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Spine_d.no_eventually_direct
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TowerExtension_d.eventually_direct
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.HighRow.not_direct
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.System_d.spine
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.spineLaw_derives
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.spineLaw_in_L_derives
+#print axioms InfinitaryCombinatorics.MorassTwo.Stages.Spine.club
+#print axioms InfinitaryCombinatorics.MorassTwo.Stages.Spine.not_continuous
+#print axioms InfinitaryCombinatorics.Constructible.Drawing.ReadsFamily.diagonal
+#print axioms InfinitaryCombinatorics.Constructible.Drawing.ReadsFamily.jump_iff
+#print axioms InfinitaryCombinatorics.Constructible.Drawing.ReadsFamily.read_centre
+#print axioms InfinitaryCombinatorics.Constructible.Drawing.ReadsFamily.write_centre
+#print axioms InfinitaryCombinatorics.Constructible.Drawing.ReadsSpine.mem
+#print axioms InfinitaryCombinatorics.Constructible.Drawing.ReadsFamily.read_spine
+#print axioms InfinitaryCombinatorics.Constructible.Drawing.ReadsFamily.write_spine
+#print axioms InfinitaryCombinatorics.Constructible.Drawing.ReadsFamily.spine_iff
+#print axioms InfinitaryCombinatorics.Constructible.Drawing.ReadsFamily.spine
+#print axioms InfinitaryCombinatorics.Constructible.Universe.spine_in_L
+
 #print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TraceComparison.club
 #print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TraceComparison.width_gap
 #print axioms InfinitaryCombinatorics.Jensen.MorassTwo.System_d.width_gap

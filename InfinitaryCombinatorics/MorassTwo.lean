@@ -4,6 +4,7 @@ import InfinitaryCombinatorics.Constructible.MorassTwoContinuous
 import InfinitaryCombinatorics.Constructible.MorassTwoLongTowers
 import InfinitaryCombinatorics.Constructible.MorassTwoProjectedTowers
 import InfinitaryCombinatorics.Constructible.MorassTwoExtendTower
+import InfinitaryCombinatorics.Constructible.MorassTwoSpine
 import InfinitaryCombinatorics.Principles.MorassTwo.WidthGap
 import InfinitaryCombinatorics.Principles.MorassTwo.Slide
 import MorassTwoFinite
@@ -35,6 +36,8 @@ import MorassTwoFinite
 * `spansLaw_derives` and `pivotLaw_derives` recover every left branch
   and the unique first lower arrow of each upper embedding in ZF.
   `extendAll_in_L_derives` continues any tower through all proper indices.
+* `spineLaw_derives` selects compatible lower arrows along a club.
+  The diagonal jump rules out any eventually continuous endpoint sequence.
 * `Jensen.MorassTwo.bounded_in_L_derives_iff` reduces the existence
   statement to one using proper stages and bounded pieces.
 
