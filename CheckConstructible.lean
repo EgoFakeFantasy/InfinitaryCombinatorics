@@ -466,6 +466,44 @@ example : Derives ZF (Jensen.Thinning.inL Jensen.MorassTwo.longTowers) :=
 #print axioms InfinitaryCombinatorics.Constructible.Universe.long_tower_in_L
 #print axioms InfinitaryCombinatorics.Constructible.Universe.tower_in_L
 
+open YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project in
+example : Derives ZFC Jensen.MorassTwo.levelProjection :=
+  Jensen.MorassTwo.levelProjection_derives
+
+open YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project in
+example : Derives ZF (Jensen.Thinning.inL Jensen.MorassTwo.levelProjection) :=
+  Jensen.MorassTwo.levelProjection_in_L_derives
+
+open YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project in
+example : Derives ZF Jensen.MorassTwo.projectionLaw :=
+  Jensen.MorassTwo.projectionLaw_derives
+
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Embedding_d.level_map
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.LevelMap_d.unique
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.LevelMap_d.product
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.project_table
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Projection.triangle
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Projection.directed
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Projection.fork
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Projection.cover
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Projection.diagram
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Stages_d.project
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.projectionLaw_derives
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.projectionLaw_in_L_derives
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.long_towers_initial
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.projected_towers
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.System_d.project
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.levelProjection_derives
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.levelProjection_in_L_derives
+#print axioms InfinitaryCombinatorics.MorassTwo.Stages.IsProjection.small
+#print axioms InfinitaryCombinatorics.MorassTwo.Stages.IsProjection.family_iff
+#print axioms InfinitaryCombinatorics.Constructible.Drawing.ReadsFamily.rooted_iff
+#print axioms InfinitaryCombinatorics.Constructible.Drawing.ReadsFamily.projected
+#print axioms InfinitaryCombinatorics.Constructible.Drawing.ReadsFamily.write_projection
+#print axioms InfinitaryCombinatorics.Constructible.Drawing.ReadsFamily.projection_iff
+#print axioms InfinitaryCombinatorics.Constructible.Coordinates.projected_tower_iff
+#print axioms InfinitaryCombinatorics.Constructible.Universe.projected_tower_in_L
+
 #print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TraceComparison.club
 #print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TraceComparison.width_gap
 #print axioms InfinitaryCombinatorics.Jensen.MorassTwo.System_d.width_gap

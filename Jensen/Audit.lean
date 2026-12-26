@@ -5,6 +5,7 @@ import MorassTwoWidthGap
 import MorassTwoFiniteTowers
 import MorassTwoContinuous
 import MorassTwoLongTowers
+import MorassTwoLevelProjection
 import MorassTwoCriterion
 import MorassTwoExtension
 import MorassTwoFinite
@@ -384,6 +385,23 @@ run_elab do
     `InfinitaryCombinatorics.Jensen.MorassTwo.all_towers,
     `InfinitaryCombinatorics.Jensen.MorassTwo.longTowers_derives,
     `InfinitaryCombinatorics.Jensen.MorassTwo.longTowers_in_L_derives,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.Embedding_d.level_map,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.LevelMap_d.unique,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.LevelMap_d.product,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.project_table,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.Projection.triangle,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.Projection.directed,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.Projection.fork,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.Projection.cover,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.Projection.diagram,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.Stages_d.project,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.projectionLaw_derives,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.projectionLaw_in_L_derives,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.long_towers_initial,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.projected_towers,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.System_d.project,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.levelProjection_derives,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.levelProjection_in_L_derives,
     `InfinitaryCombinatorics.Jensen.MorassTwo.prepare_derives,
     `InfinitaryCombinatorics.Jensen.MorassTwo.prepare_in_L_derives,
     `InfinitaryCombinatorics.Jensen.MorassTwo.levelTest_derives,
