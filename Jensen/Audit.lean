@@ -1,5 +1,12 @@
 import DiamondPlusExistence
 import StrongGuessExistence
+import MorassTwoCriterion
+import MorassTwoExtension
+import MorassTwoFinite
+import MorassTwoPauses
+import MorassTwoAgreement
+import MorassTwoAtlas
+import MorassTwoInduction
 import MorassExistence
 import MorassNumberedLine
 import MorassNumberedRows
@@ -285,6 +292,19 @@ run_elab do
     `InfinitaryCombinatorics.Jensen.DiamondPlus.statement_in_L_derives,
     `InfinitaryCombinatorics.Jensen.DiamondPlus.starStatement_derives,
     `InfinitaryCombinatorics.Jensen.DiamondPlus.starStatement_in_L_derives,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.agreement_derives,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.agreement_in_L_derives,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.mixed_derives,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.operations_derives,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.finite_derives,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.finite_in_L_derives,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.restricted_derives,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.seed_exists,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.extension_derives,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.extension_in_L_derives,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.Panels.atlas,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.Resets_d.short,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.boundedStatement_iff,
     `InfinitaryCombinatorics.Jensen.StrongGuessing.localStatement_derives,
     `InfinitaryCombinatorics.Jensen.StrongGuessing.statement_derives,
     `InfinitaryCombinatorics.Jensen.StrongGuessing.statement_in_L_derives,

@@ -287,3 +287,29 @@ example (hk : ℵ₀ < κ) (ch : 2 ^ κ = Order.succ κ) (sq : JensenSquare κ) 
 #print axioms ostaszewski_at_cardinal
 #print axioms ostaszewski_from_ZFC
 #print axioms ostaszewski_from_ZFL
+
+open YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project in
+example : Derives ZFC Jensen.MorassTwo.fill := Jensen.MorassTwo.fill_derives
+
+open YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project in
+example :
+    Derives ZF (Jensen.Thinning.inL Jensen.MorassTwo.boundedStatement) ↔
+      Derives ZF (Jensen.Thinning.inL Jensen.MorassTwo.statement) :=
+  Jensen.MorassTwo.bounded_in_L_derives_iff
+
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.fill_derives
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.fill_in_L_derives
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.reduction_derives
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.reduction_in_L_derives
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.bounded_in_L_iff
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.bounded_in_L_derives_iff
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Proper_d.fill
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Resets_d.short
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Panels.atlas
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.extension_in_L_derives
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.finite_derives
+#print axioms InfinitaryCombinatorics.MorassTwo.Atlas.criterion
+#print axioms InfinitaryCombinatorics.Constructible.two_code_iff
+#print axioms InfinitaryCombinatorics.Constructible.Universe.native_morass_two_in_L_iff
+#print axioms InfinitaryCombinatorics.Constructible.Universe.complete_proper_in_L
+#print axioms InfinitaryCombinatorics.Constructible.Universe.simplified_two_of_successors
