@@ -16,6 +16,7 @@ import InfinitaryCombinatorics.ShelahGuessing
 import InfinitaryCombinatorics.InnerModel.Lists.NativeRanks
 import InfinitaryCombinatorics.InnerModel.Lists.NativeActive
 import InfinitaryCombinatorics.InnerModel.Lists.RelativeStrength
+import InfinitaryCombinatorics.InnerModel.Lists.CatalogueCuts
 
 /-! # Dodd–Jensen covering and infinitary combinatorics
 

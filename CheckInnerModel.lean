@@ -360,6 +360,13 @@ example (h : Derives ZFC inaccessibleFailure)
 #print axioms InfinitaryCombinatorics.DoddJensen.Guessing.weakDichotomy_of_levels_derives
 #print axioms InfinitaryCombinatorics.DoddJensen.Guessing.meetingDichotomy_of_weak_derives
 #print axioms InfinitaryCombinatorics.DoddJensen.Guessing.activeFailure_of_dichotomy_derives
+#print axioms InfinitaryCombinatorics.DoddJensen.Guessing.terminalComparison_derives
+#print axioms InfinitaryCombinatorics.DoddJensen.Guessing.Numbers.mouse_with
+#print axioms InfinitaryCombinatorics.DoddJensen.Guessing.ArchiveTable.root_table
+#print axioms InfinitaryCombinatorics.DoddJensen.Guessing.LowerRows.register
+#print axioms InfinitaryCombinatorics.DoddJensen.Guessing.earlyCatalogue_derives
+#print axioms InfinitaryCombinatorics.DoddJensen.Guessing.RootTable.late
+#print axioms InfinitaryCombinatorics.DoddJensen.Guessing.catalogueFailure_of_weak_derives
 #print axioms InfinitaryCombinatorics.DoddJensen.Guessing.activeFailure_native_iff
 #print axioms InfinitaryCombinatorics.DoddJensen.Guessing.ActiveRegion.joint
 #print axioms InfinitaryCombinatorics.DoddJensen.Guessing.inaccessibleFailure_native_iff

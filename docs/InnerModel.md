@@ -91,6 +91,27 @@ $i<\mu$ 上的二元关系 $A$，[比较定理](../InfinitaryCombinatorics/Inner
   $J[A]$ 内的强极限性与环境宇宙里 $\mu$ 的正则性。`failure_strength` 的输入中显式列出
   `Derives ZFC inaccessibleFailure`。没有把单测度层的存在当作已排除的情形。
 
+### 在同一张表里收集有界子集
+
+[临界点移动](../InfinitaryCombinatorics/InnerModel/Lists/TerminalComparison.lean)
+排除比较终层中给根临界点编号的小图。比较高度因而严格增加。
+[对角交](../InfinitaryCombinatorics/InnerModel/Lists/ArchiveDiagonal.lean)
+让所有较早的编号图同时落到真初段，并对部分函数的值给出界。
+
+给定一个含两张编号图所有行的共同可迭代层，
+[earlyCatalogue_derives](../InfinitaryCombinatorics/InnerModel/Lists/Catalogue.lean)
+在 ZFC 中给出一张表，每行大小至多 $\chi$。在 club 多个 $\beta<\chi^+$，
+存在一个含 $\chi^+$ 和所有较早编号图的可迭代层 $W$。
+若 $x\in W$ 且 $x\subseteq v<\beta$，则 $x$ 已在某个极限行 $v<d<\beta$。
+[取壳](../InfinitaryCombinatorics/InnerModel/Lists/MouseBound.lean)后用无降落比较高度。
+[首次失去有界性](../InfinitaryCombinatorics/InnerModel/Lists/FirstLoss.lean)
+时保留前驱层。若一直没有失去有界性，极限处用原层，后继处用前驱层。
+
+[驻集障碍](../InfinitaryCombinatorics/InnerModel/Lists/CatalogueCuts.lean)
+说明在没有含可测基数的内模型、$\chi$ 奇异且给定上述二分时，
+$W(\chi)$ 失败会迫使驻集多个共尾度 $\omega_1$ 的点同时缺少初段在表内的短 club。
+排除该障碍还需要构造这些 club。表本身只做计数和排程。
+
 ### 乘积、伪幂和幂运算
 
 - 直接在对象语言中从包含共尾性出发。[逐坐标对角化](../InfinitaryCombinatorics/InnerModel/Products/Diagonal.lean)给任意至多 μ 个截面构造严格上界。[递归](../InfinitaryCombinatorics/InnerModel/Products/Scale.lean)在 μ⁺ 的每一步同时超过此前所有截面和小共尾族的当前项。对大小小于奇异 μ、正则标签在 μ 中无界的乘积，得到按标签尾部严格递增的共尾尺度。
@@ -203,6 +224,28 @@ failure of $\Pr$ instead.
   keeps the internal certificates. The [consistency transfer](../InfinitaryCombinatorics/InnerModel/Lists/RelativeStrength.lean)
   takes `Derives ZFC inaccessibleFailure` explicitly. Inaccessibility is internal to the predicate
   universes. The iterable-stage case remains a separate proof obligation.
+
+### A common catalogue for bounded subsets
+
+[Moving a critical point](../InfinitaryCombinatorics/InnerModel/Lists/TerminalComparison.lean)
+rules out a numbering of the root index by a smaller ordinal in the terminal iterate.
+This gives strict height comparison. [Diagonal intersection](../InfinitaryCombinatorics/InnerModel/Lists/ArchiveDiagonal.lean)
+puts the earlier numberings in proper segments with simultaneous bounds on partial functions.
+
+Given a common iterable stage containing the rows of both charts,
+[earlyCatalogue_derives](../InfinitaryCombinatorics/InnerModel/Lists/Catalogue.lean)
+produces a table of width at most $\chi$ in ZFC. At club many $\beta<\chi^+$,
+one iterable level $W$ contains $\chi^+$ and all the earlier numberings.
+Whenever $x\in W$ and $x\subseteq v<\beta$, some limit row $v<d<\beta$ contains $x$.
+The [hull comparison](../InfinitaryCombinatorics/InnerModel/Lists/MouseBound.lean)
+uses the no-drop theorem. Take the predecessor at the [first loss of boundedness](../InfinitaryCombinatorics/InnerModel/Lists/FirstLoss.lean).
+When there is no loss, use the limit level itself or the predecessor of a successor.
+
+The [stationary obstruction](../InfinitaryCombinatorics/InnerModel/Lists/CatalogueCuts.lean)
+applies at singular $\chi$ under the dichotomy above and the absence of an inner model with a measurable.
+If $W(\chi)$ fails, stationarily many points of cofinality $\omega_1$ admit no short club
+whose accumulation cuts are covered by the catalogue before the point.
+Constructing these clubs remains a separate step.
 
 ### Products, pseudopowers and powers
 
