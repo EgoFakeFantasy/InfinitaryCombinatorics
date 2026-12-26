@@ -4,7 +4,7 @@ import InfinitaryCombinatorics.InnerModel.Lists.Late
 /-! # Rows of selected traces for W
 
 A row at δ contains the selected points of each available trace B for
-each potential full order type τ ≤ χ. The pair (B,τ) determines the
+each potential full order type τ up to a fixed ordinal. The pair (B,τ) determines the
 entry. Entries are filtered for countability only at enumeration time.
 -/
 
@@ -38,7 +38,9 @@ local_alias "k" => ZF.modelsKP Z
 local_alias "I" => kp_pair_l k
 variable {w χ μ ν L A : M.Domain}
 
-theoremₛ part_rows (hw : M.IsOmega w) (inf : M.IsInfiniteCardinal I w χ)
+/-- The ordinal indexing the types need not be an initial ordinal. -/
+theoremₛ part_rows_at {κ : M.Domain} (hw : M.IsOmega w) (inf : M.IsInfiniteCardinal I w κ)
+    (upper : M.CardinalLessOrEqual I χ κ) (lower : M.CardinalLessOrEqual I κ χ)
     (rows : ∀ δ, M.mem δ μ → M.IsLimitOrdinal δ →
       ∃ P, M.PairMember I δ P A ∧ M.CardinalLessOrEqual I P χ) (ν L : M.Domain) :
     ∃ R F, M.IsSetFunctionFromTo I F μ R ∧
@@ -52,7 +54,7 @@ theoremₛ part_rows (hw : M.IsOmega w) (inf : M.IsInfiniteCardinal I w χ)
   by_cases lim : M.IsLimitOrdinal δ
   · obtain_dep ⟨P,dp,pc⟩ := rows δ dm lim
     obtain_dep ⟨J,seg⟩ := closed_segment C χ
-    have jc := ZF.infinite_insert_l I Z hw inf (subset_le C (fun _ h => h)) seg
+    have jc := ZF.infinite_insert_l I Z hw inf upper seg
     obtainₛ K, product := ⟪P × J⟫ using I via Z
     obtainₛ Q, pow := ⟪𝒫(δ)⟫ via Z
     obtainₛ D, cut := ⟪T ∈ Q | ∃ p, PartKey(ν,L,P,J,T,p)⟫ via Z using I
@@ -61,8 +63,8 @@ theoremₛ part_rows (hw : M.IsOmega w) (inf : M.IsInfiniteCardinal I w χ)
         (.bound 5) (.bound 4) (.bound 3) (.bound 2) (.bound 1) .newest⟩
       let ρ := (⟨fun _ => ν,fun _ => ν⟩ : Env M 1).push L |>.push P |>.push J
       have val T p : ψ.denote ρ T p ↔ PartKey I ν L P J T p := readₛ partKey_sat_l I Z.1 ..
-      refine transLE C (code_bound C ψ ρ val (fun T m => ((cut T).mp m).2) ?_ ?_)
-        (ZF.infinite_product_l I Z hw inf pc jc product)
+      refine transLE C (transLE C (code_bound C ψ ρ val (fun T m => ((cut T).mp m).2) ?_ ?_)
+        (ZF.infinite_product_l I Z hw inf (transLE C pc upper) jc product)) lower
       · rintro T p ⟨B,bp,τ,tj,code,_⟩
         exact (product p).mpr ⟨B,bp,τ,tj,code⟩
       rintro T U p ⟨B,_,τ,_,x,h⟩ ⟨B',_,τ',_,y,g⟩
@@ -73,5 +75,12 @@ theoremₛ part_rows (hw : M.IsOmega w) (inf : M.IsInfiniteCardinal I w χ)
     exact (cut T).mpr ⟨(pow T).mpr td,p,B,bp,τ,(seg τ).mpr tc,code,chosen⟩
   obtainₛ D, empty := ⟪∅[M]⟫
   exact ⟨D,subset_le C (fun x m => (empty x m).elim),fun h => (lim h).elim⟩
+
+theoremₛ part_rows (hw : M.IsOmega w) (inf : M.IsInfiniteCardinal I w χ)
+    (rows : ∀ δ, M.mem δ μ → M.IsLimitOrdinal δ →
+      ∃ P, M.PairMember I δ P A ∧ M.CardinalLessOrEqual I P χ) (ν L : M.Domain) :
+    ∃ R F, M.IsSetFunctionFromTo I F μ R ∧
+      ∀ δ D, M.PairMember I δ D F → PartRow I χ ν L A δ D :=
+  part_rows_at C hw inf (subset_le C (fun _ h => h)) (subset_le C (fun _ h => h)) rows ν L
 
 end InfinitaryCombinatorics.DoddJensen.Guessing

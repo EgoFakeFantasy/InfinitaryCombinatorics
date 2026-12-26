@@ -21,8 +21,8 @@ local_alias "k" => ZF.modelsKP Z
 local_alias "I" => kp_pair_l k
 variable {w χ μ ν L A F D R γ B τ r : M.Domain}
 
-theoremₛ cover_of_late_trace (hw : M.IsOmega w) (one : M.IsHartogsNumber I ν w)
-    (cc : M.IsCardinal I χ) (mo : M.IsOrdinal μ)
+theoremₛ cover_of_ordinal_trace (hw : M.IsOmega w) (one : M.IsHartogsNumber I ν w)
+    (co : M.IsOrdinal χ) (mo : M.IsOrdinal μ)
     (series : Sequences I χ ν L) (fn : M.IsSetFunctionFromTo I F μ R)
     (rows : ∀ δ P, M.PairMember I δ P F → PartRow I χ ν L A δ P)
     (gm : M.mem γ μ) (cf : M.IsCofinality I ν γ)
@@ -31,7 +31,7 @@ theoremₛ cover_of_late_trace (hw : M.IsOmega w) (one : M.IsHartogsNumber I ν 
     (club : Oc_club_d γ B) (rank : Or_subset_rank_d I B τ r) (tc : M.MemberSubset τ χ)
     (traces : LateTraces I A γ B) : ∃ X, PriorCover I w D γ X := by
   have go := mo.mem gm
-  have index := endpoint_of_subset C rank.1 cc.1 tc
+  have index := endpoint_of_subset C rank.1 co tc
   obtain_dep ⟨s,ts,seq,unique⟩ := series τ index (club_type_cofinality C club cf rank)
   obtainₛ X, sel := ⟪b ∈ B | Chosen(ν,s,r,b)⟫ via Z using I
   have xg : M.MemberSubset X γ := fun b m => club.1.1 b ((sel b).mp m).1
@@ -83,25 +83,46 @@ theoremₛ cover_of_late_trace (hw : M.IsOmega w) (one : M.IsHartogsNumber I ν 
   obtain_dep ⟨i,ig,it⟩ := early δ Q dg entry T tq ⟨fun b m => mo.transitive γ gm b (tg b m),et⟩
   exact ⟨i,ig,T,it,tg,yt⟩
 
-theoremₛ w_of_late (hw : M.IsOmega w) (wc : M.mem w χ) (cc : M.IsCardinal I χ)
+theoremₛ cover_of_late_trace (hw : M.IsOmega w) (one : M.IsHartogsNumber I ν w)
+    (cc : M.IsCardinal I χ) (mo : M.IsOrdinal μ)
+    (series : Sequences I χ ν L) (fn : M.IsSetFunctionFromTo I F μ R)
+    (rows : ∀ δ P, M.PairMember I δ P F → PartRow I χ ν L A δ P)
+    (gm : M.mem γ μ) (cf : M.IsCofinality I ν γ)
+    (early : ∀ δ P, M.mem δ γ → M.PairMember I δ P F → ∀ T, M.mem T P → Counted I w μ T →
+      ∃ i, M.mem i γ ∧ M.PairMember I i T D)
+    (club : Oc_club_d γ B) (rank : Or_subset_rank_d I B τ r) (tc : M.MemberSubset τ χ)
+    (traces : LateTraces I A γ B) : ∃ X, PriorCover I w D γ X :=
+  cover_of_ordinal_trace C hw one cc.1 mo series fn rows gm cf early club rank tc traces
+
+/-- The rank bound may be any fixed ordinal ρ between χ and χ⁺.
+Using χ to count the selected parts still gives fewer than χ⁺ codes
+at every stage. -/
+theoremₛ w_of_ordinal_late {ρ : M.Domain} (hw : M.IsOmega w) (wc : M.mem w χ) (cc : M.IsCardinal I χ)
     (next : M.IsHartogsNumber I μ χ) (one : M.IsHartogsNumber I ν w)
-    (lists : LateLaw I χ μ ν) : ObjectW I w ν μ := by
+    (rm : M.mem ρ μ) (cr : M.MemberSubset χ ρ) (lists : LateLaw I ρ μ ν) : ObjectW I w ν μ := by
   have inf : M.IsInfiniteCardinal I w χ := ⟨cc,subset_le C (cc.1.transitive w wc)⟩
   have reg := ZFC.hartogs_regular_l I C hw inf next
   have cm := (next.2 χ cc.1).mpr (subset_le C (fun _ m => m))
   have wm := next.1.transitive χ cm w wc
   obtain_dep ⟨Γ,A,cg,rows,full⟩ := lists
-  obtain_dep ⟨L,series⟩ := sequences C χ ν
-  obtain_dep ⟨_,F,fn,st⟩ := part_rows C hw inf rows ν L
+  obtain_dep ⟨L,series⟩ := sequences C ρ ν
+  obtain_dep ⟨_,F,fn,st⟩ := part_rows_at C hw inf
+    ((next.2 _ (next.1.mem rm)).mp rm) (subset_le C cr) rows ν L
   obtain_dep ⟨D,E,seq,ce,early⟩ := enumerate_family C hw wm reg (fun _ h => h) fn
-    (fun δ Q dq => ⟨χ,cm,(st δ Q dq).1⟩)
+    (fun δ Q dq => ⟨ρ,rm,(st δ Q dq).1⟩)
   obtain_dep ⟨K,ck,cap⟩ := oc_inter_club_l I Z hw wm reg cg ce
   refine ⟨D,K,seq,ck,?_⟩
   intro γ gk cf
   obtain ⟨gg,ge⟩ := (cap γ).mp gk
   obtain_dep ⟨B,⟨club,τ,r,rank,tc⟩,traces⟩ := full γ gg cf
-  exact cover_of_late_trace C hw one cc next.1 series fn st (ck.1.1 γ gk) cf
+  exact cover_of_ordinal_trace C hw one (next.1.mem rm) next.1 series fn st (ck.1.1 γ gk) cf
     (early γ ge) club rank tc traces
+
+theoremₛ w_of_late (hw : M.IsOmega w) (wc : M.mem w χ) (cc : M.IsCardinal I χ)
+    (next : M.IsHartogsNumber I μ χ) (one : M.IsHartogsNumber I ν w)
+    (lists : LateLaw I χ μ ν) : ObjectW I w ν μ :=
+  w_of_ordinal_late C hw wc cc next one ((next.2 χ cc.1).mpr
+    (subset_le C (fun _ m => m))) (fun _ h => h) lists
 
 theoremₛ w_of_lists (hw : M.IsOmega w) (wc : M.mem w χ) (cc : M.IsCardinal I χ)
     (next : M.IsHartogsNumber I μ χ) (one : M.IsHartogsNumber I ν w)
