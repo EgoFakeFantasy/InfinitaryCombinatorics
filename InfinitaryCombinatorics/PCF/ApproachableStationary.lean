@@ -26,7 +26,7 @@ theorem approachable_of_encoded {X : Type u} [LinearOrder X] [WellFoundedLT X]
     (h : ∀ i, ∃ y < z, A y = p '' Iio i) : Approachable A z := by
   refine ⟨range p,forall_mem_range.mpr hl,hs,?_,fun x hx => ?_⟩
   · rw [hc]
-    exact (hp.orderIso p).toRelIsoLT.ordinal_type_eq.symm.trans (Ordinal.type_toType _)
+    exact (hp.orderIso p).toRelIsoLT.ordinalType_congr.symm.trans (Ordinal.type_toType _)
   obtain ⟨_,⟨i,rfl⟩,hi,_⟩ := hs.2 x hx
   obtain ⟨j,hj,hm⟩ := wellFounded_lt.has_min {j | x ≤ p j} ⟨i,hi.le⟩
   obtain ⟨y,hy,he⟩ := h j
