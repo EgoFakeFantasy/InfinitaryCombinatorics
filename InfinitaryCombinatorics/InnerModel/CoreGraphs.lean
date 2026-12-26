@@ -27,22 +27,6 @@ def InCore (x : V.{u}.Domain) : Prop :=
 namespace Presents
 variable {X Y : Type u} {A B : V.{u}.Domain} (a : Presents X A) (b : Presents Y B)
 
-include a b in
-theorem injection_iff {f : V.{u}.Domain} :
-    V.IsSetInjectionFromTo (pairs zf) f A B ↔ ∃ j : X ↪ Y, f = a.mapCode b j := by
-  constructor
-  · rintro ⟨fn, inj⟩
-    obtain ⟨j, rfl⟩ := a.mapCode_read b fn
-    refine ⟨⟨j, ?_⟩, rfl⟩
-    intro x y eq
-    exact a.inj (inj _ _ _ (a.mapEntry b j x) (eq.symm ▸ a.mapEntry b j y))
-  · rintro ⟨j, rfl⟩
-    refine ⟨a.mapFunction b j, ?_⟩
-    intro x y z xz yz
-    obtain ⟨i, rfl, rfl⟩ := (entry a.code (fun i => b.code (j i)) _ _).mp xz
-    obtain ⟨k, rfl, h⟩ := (entry a.code (fun i => b.code (j i)) _ _).mp yz
-    exact congrArg a.code (j.injective (b.inj h))
-
 /-- An embedding whose source and graph both belong to K. -/
 def EmbedsInCore : Prop := InCore A ∧ ∃ f : X ↪ Y, InCore (a.mapCode b f)
 

@@ -21,17 +21,6 @@ universe u
 
 variable {θ α : Ordinal.{u}}
 
-def beforePoint (i : θ.ToType) : Presents (Iio i) (ordinals.point i) where
-  code x := ordinals.point x.val
-  inj _ _ e := Subtype.ext (ordinals.point_inj e)
-  mem _ := by
-    constructor
-    · intro m
-      obtain ⟨j, lt, rfl⟩ := ordinals.below m
-      exact ⟨⟨j, lt⟩, rfl⟩
-    · rintro ⟨j, rfl⟩
-      exact ordinals.point_lt.mpr j.property
-
 namespace Presents
 variable {X Y : Type u} {A B g : V.{u}.Domain} (a : Presents X A) (b : Presents Y B)
 include a b
