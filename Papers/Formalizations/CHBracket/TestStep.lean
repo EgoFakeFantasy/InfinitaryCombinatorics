@@ -1,5 +1,5 @@
 import Formalizations.CHBracket.Graph
-import Mathlib.Combinatorics.Hall.Basic
+import Mathlib.Combinatorics.Hall.Finite
 
 /-!
 # Finite clopen tests from localizations
@@ -102,7 +102,8 @@ theorem color_list {A : Type} (F : Finset (Finset A)) (N : ℕ) (bound : F.card 
     have h : 2 * N ≤ (t p).card := (Finset.mem_filter.mp p.2.property).2
     exact S.card_le_univ.trans (size.trans (h.trans
       (Finset.card_le_card (Finset.subset_biUnion_of_mem t hp))))
-  obtain ⟨pick,inj,mem⟩ := (Finset.all_card_le_biUnion_card_iff_exists_injective t).mp hall
+  -- The index Bool × G is finite, even when the ambient type A is infinite.
+  obtain ⟨pick,inj,mem⟩ := (Finset.all_card_le_biUnion_card_iff_existsInjective' t).mp hall
   refine ⟨Function.extend pick Prod.fst (fun _ => false),fun s hs big b => ?_⟩
   let p : Bool × G := (b,⟨s,Finset.mem_filter.mpr ⟨hs,big⟩⟩)
   exact ⟨pick p,mem p,inj.extend_apply _ _ p⟩
