@@ -5,6 +5,7 @@ import InfinitaryCombinatorics.Constructible.MorassTwoLongTowers
 import InfinitaryCombinatorics.Constructible.MorassTwoProjectedTowers
 import InfinitaryCombinatorics.Constructible.MorassTwoExtendTower
 import InfinitaryCombinatorics.Constructible.MorassTwoSpine
+import InfinitaryCombinatorics.Constructible.MorassTwoAtlasDiagram
 import InfinitaryCombinatorics.Principles.MorassTwo.WidthGap
 import InfinitaryCombinatorics.Principles.MorassTwo.Slide
 import MorassTwoFinite
@@ -38,6 +39,10 @@ import MorassTwoFinite
   `extendAll_in_L_derives` continues any tower through all proper indices.
 * `spineLaw_derives` selects compatible lower arrows along a club.
   The diagonal jump rules out any eventually continuous endpoint sequence.
+* `suffixLaw_derives` gives one lower suffix for all point and arrow
+  images across any gap. `atlasLaw_derives` recovers the lower diagram
+  laws from a directed covering atlas over an old stage and a table of
+  function graphs between ordinal rows.
 * `Jensen.MorassTwo.bounded_in_L_derives_iff` reduces the existence
   statement to one using proper stages and bounded pieces.
 
