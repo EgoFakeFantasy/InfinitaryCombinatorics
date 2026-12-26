@@ -15,6 +15,11 @@ open InfinitaryCombinatorics.DoddJensen
 #check powerAgreement_derives
 #check singularSquares_transfer_derives
 #check squareFailure_native_iff
+#check Guessing.singularWeakSquares_derives
+#check Guessing.singularWeakSquares_lower_bound
+#check Guessing.singularWeakSquares_native_iff
+#check Guessing.singular_weak_squares_of_no_inner_measurable
+#check Guessing.inner_measurable_of_singular_weak_square_failure
 #check Guessing.successorLists_derives
 #check Guessing.successor_lists_of_no_inner_measurable
 #check Guessing.activeLists_derives
@@ -71,6 +76,20 @@ open InfinitaryCombinatorics.DoddJensen
 
 [弱平方搬运](../InfinitaryCombinatorics/InnerModel/Lists/WeakTransfer.lean) 保留族序列的整张图。向上只需两个 ZF 模型之间的传递满嵌入，向下需在源模型有各行的宽度见证。源模型满足选择、两边的 Hartogs 数相同即可恢复这些见证。[在 K 中读回](../InfinitaryCombinatorics/InnerModel/Lists/NativeCoreWeak.lean) 对任意序数高度使用实际的 $K$ 内单射。
 `singularCoreWeakSquares_derives` 把“$K$ 内所有奇异基数都有弱平方”作为显式前提，结论给出每个外部奇异基数上的一张属于 $K$ 的弱平方图。`weakLists_derives` 在 ZF 中把这张图直接用作任意指定共尾度上的列表。
+
+**在外部宇宙直接构造弱平方。** [对象推导](../InfinitaryCombinatorics/InnerModel/Lists/Hulls/SingularWeak.lean)
+`singularWeakSquares_derives` 在 ZFC 加“不存在含可测基数的内模型”下证明每个奇异
+$χ$ 上的 $\square^*_χ$。每个非零极限 $γ<χ^+$ 上有非空的 club 族，大小至多为 $χ$，
+每条 club 的序型至多为 $χ$，在每个真积点的截面都属于该点的族。
+[原生接口](../InfinitaryCombinatorics/InnerModel/Lists/Hulls/NativeSingularWeak.lean)
+复用 `singularWeakSquares_native_iff`。由 `singularWeakSquares_lower_bound`，在一个奇异基数上失败就推出含可测基数的内模型。
+这个构造没有要求所得的图属于 $K$，也没有将宽度缩成一。
+
+关键是[同一张表](../InfinitaryCombinatorics/InnerModel/Lists/Hulls/PullClub.lean)
+同时适用于所有不可数共尾度。可数共尾度点选一条没有真积点的共尾 $\omega$ 序列。
+[逐行筛选](../InfinitaryCombinatorics/InnerModel/Lists/Hulls/Prune.lean)时只保留截面全在原表中的条目，
+再为每个极限点添一条合格的 club。截面的截面就是更短的截面，所以每条保留或新增的 club
+都满足[筛选后的相干性](../InfinitaryCombinatorics/InnerModel/Lists/Hulls/PrunedSquare.lean)。
 
 ### 后继基数上的相干列表与局部猜测
 
@@ -280,6 +299,23 @@ Let $K$ be the Dodd–Jensen core model.
 [WeakTransfer](../InfinitaryCombinatorics/InnerModel/Lists/WeakTransfer.lean) preserves the entire graph of the sequence of families. Upward transfer uses just a full transitive embedding of ZF models. Reflection needs width witnesses in the source, which follow from source choice and agreement on the Hartogs number. [NativeCoreWeak](../InfinitaryCombinatorics/InnerModel/Lists/NativeCoreWeak.lean) retains the actual injections in $K$ at arbitrary ordinal heights.
 
 `singularCoreWeakSquares_derives` assumes weak square at the singulars of $K$ explicitly. It produces a graph in $K$ at each ambient singular cardinal. The ZF derivation `weakLists_derives` uses that graph for lists at any specified cofinality.
+
+**Weak square in the ambient universe.** The [derivation](../InfinitaryCombinatorics/InnerModel/Lists/Hulls/SingularWeak.lean)
+`singularWeakSquares_derives` proves $\square^*_χ$ for every singular $χ$ over ZFC
+with no inner model containing a measurable. At each nonzero limit $γ<χ^+$ the family
+is nonempty and has size at most $χ$. Every club has order type at most $χ$ and its cut
+at each proper accumulation point belongs to the family at that point. The
+[native theorems](../InfinitaryCombinatorics/InnerModel/Lists/Hulls/NativeSingularWeak.lean)
+reuse `singularWeakSquares_native_iff`. The ZFC derivation `singularWeakSquares_lower_bound`
+turns failure at a single singular into an inner model with a measurable. This construction
+makes no assertion that the graph belongs to $K$ or that the width is one.
+
+A [single table](../InfinitaryCombinatorics/InnerModel/Lists/Hulls/PullClub.lean) works
+for all uncountable cofinalities. At countable cofinality choose a cofinal $\omega$-sequence
+with no proper accumulation points. [Prune each row](../InfinitaryCombinatorics/InnerModel/Lists/Hulls/Prune.lean)
+to entries whose cuts are listed in the original table, then add one suitable club at each limit.
+A cut of a cut is the shorter cut, so both retained and added clubs satisfy
+[coherence after pruning](../InfinitaryCombinatorics/InnerModel/Lists/Hulls/PrunedSquare.lean).
 
 ### Coherent lists and local guessing at successor cardinals
 

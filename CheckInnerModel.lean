@@ -360,6 +360,16 @@ example (h : Derives ZFC inaccessibleFailure)
 #print axioms InfinitaryCombinatorics.DoddJensen.Guessing.weakDichotomy_of_levels_derives
 #print axioms InfinitaryCombinatorics.DoddJensen.Guessing.meetingDichotomy_of_weak_derives
 #print axioms InfinitaryCombinatorics.DoddJensen.Guessing.activeFailure_of_dichotomy_derives
+#print axioms InfinitaryCombinatorics.DoddJensen.Guessing.ExactOn.uniform
+#print axioms InfinitaryCombinatorics.DoddJensen.Guessing.ListTraces.cut
+#print axioms InfinitaryCombinatorics.DoddJensen.Guessing.prune
+#print axioms InfinitaryCombinatorics.DoddJensen.Guessing.ExactOn.prune
+#print axioms InfinitaryCombinatorics.DoddJensen.Guessing.ExactOn.weak
+#print axioms InfinitaryCombinatorics.DoddJensen.Guessing.singular_weak_from_charts
+#print axioms InfinitaryCombinatorics.DoddJensen.Guessing.singularWeakSquares_derives
+#print axioms InfinitaryCombinatorics.DoddJensen.Guessing.singularWeakSquares_lower_bound
+#print axioms InfinitaryCombinatorics.DoddJensen.Guessing.singular_weak_squares_of_no_inner_measurable
+#print axioms InfinitaryCombinatorics.DoddJensen.Guessing.inner_measurable_of_singular_weak_square_failure
 #print axioms InfinitaryCombinatorics.DoddJensen.Guessing.trace_width_of_basis
 #print axioms InfinitaryCombinatorics.DoddJensen.Guessing.AdjacentGrades.windowMap_of_embedding
 #print axioms InfinitaryCombinatorics.DoddJensen.Guessing.power_regular

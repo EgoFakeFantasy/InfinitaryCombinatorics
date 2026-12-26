@@ -64,9 +64,12 @@ theoremₛ ShortClub.cut (club : ShortClub I χ γ A)
   haveₛ⟨y,yx,xy,ya⟩ := acc.2 x xx
   exact ⟨y,(cut y).mpr ⟨ya,yx⟩,xy⟩
 
-theoremₛ ExactOn.lists (board : ExactOn I w χ μ Γ Q) (hw : M.IsOmega w)
-    (oc : M.IsOrdinal χ) (reg : M.IsRegularCardinal I μ) (wn : M.mem w ν) :
-    ListLaw I χ μ ν := by
+/-- Choose the table once, before specifying the cofinality. -/
+theoremₛ ExactOn.uniform (board : ExactOn I w χ μ Γ Q) (hw : M.IsOmega w)
+    (oc : M.IsOrdinal χ) (reg : M.IsRegularCardinal I μ) :
+    ∃ F, (∀ ξ, M.mem ξ μ → ∃ R, M.PairMember I ξ R F ∧ ListRow I χ ξ R) ∧
+      ∀ γ, M.mem γ μ → ∀ ν, M.IsCofinality I ν γ → M.mem w ν →
+        ∃ U, ShortClub I χ γ U ∧ ListTraces I F γ U := by
   haveₛ⟨f,seq,norm,sel⟩ := ZF.cf_normal_cofinal_l I Z reg board.1.1.1 board.1.2
   have fn := seq.isSetFunctionFromTo
   obtainₛ A,ran := ⟪ranₛ(f)⟫ via fn
@@ -74,16 +77,16 @@ theoremₛ ExactOn.lists (board : ExactOn I w χ μ Γ Q) (hw : M.IsOmega w)
   haveₛ⟨_,qf⟩ := board.2.1
   haveₛ⟨_,F,ff,read⟩ := pull_table C χ μ f Q
   refine ⟨F,?_,?_⟩
-  · intro ξ xm _
+  · intro ξ xm
     haveₛ⟨R,_,xr⟩ := ff.2.2 ξ xm
     exact ⟨R,xr,(read ξ R xr).small C oc fn board xm⟩
-  intro γ gm cf
+  intro γ gm ν cf wn
   haveₛ⟨β,_,gb⟩ := fn.2.2 γ gm
   haveₛ⟨D,club,tr⟩ := board.2.2.2 β (sub β ((ran β).mpr ⟨γ,gb⟩)) ν
     (seq.prefix_cf_l I Z norm cf gb) wn
   haveₛ⟨U,pre⟩ := ev_preimage_l I Z fn D
   have short := club.preimage C seq norm hw wn cf gb pre
-  refine ⟨U,short.1,short.2,?_⟩
+  refine ⟨U,short,?_⟩
   intro ξ xg acc R xr
   have og := reg.isCardinal.1.mem gm
   haveₛ⟨δ,dm,xd⟩ := fn.2.2 ξ (reg.isCardinal.1.transitive γ gm ξ xg)
@@ -92,5 +95,14 @@ theoremₛ ExactOn.lists (board : ExactOn I w χ μ Γ Q) (hw : M.IsOmega w)
     (seq.acc_image_l I Z norm pre xd acc) P dp
   haveₛ⟨B,sb,bc⟩ := short.cut C og xg acc
   exact ⟨B,(read ξ R xr B).mpr ⟨sb,δ,P,xd,dp,T,tp,seq.preimage_cut_l I Z pre xd bc cut⟩,bc⟩
+
+theoremₛ ExactOn.lists (board : ExactOn I w χ μ Γ Q) (hw : M.IsOmega w)
+    (oc : M.IsOrdinal χ) (reg : M.IsRegularCardinal I μ) (wn : M.mem w ν) :
+    ListLaw I χ μ ν := by
+  haveₛ⟨F,rows,hit⟩ := board.uniform C hw oc reg
+  refine ⟨F,fun ξ xm _ => rows ξ xm,?_⟩
+  intro γ gm cf
+  haveₛ⟨U,short,tr⟩ := hit γ gm ν cf wn
+  exact ⟨U,short.1,short.2,tr⟩
 
 end InfinitaryCombinatorics.DoddJensen.Guessing

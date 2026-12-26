@@ -10,7 +10,7 @@ Lean 4 与 mathlib 上的无穷组合与组合集合论基础库。可以直接�
 
 | 结果 | 从哪里读起 |
 |---|---|
-| **Dodd–Jensen 覆盖** | 若不存在含可测基数的内模型，则所有奇异 κ 都有 pp(κ) = κ⁺，从而 SCH 成立。对每个 χ > ℵ₁ 还有[相干列表](InfinitaryCombinatorics/InnerModel/Lists/Hulls/NativeLists.lean)、[W(χ)、G(χ) 与 Pr(χ⁺, ℵ₁)](InfinitaryCombinatorics/InnerModel/Lists/Hulls/NativeSuccessor.lean)。[谱、初段生成元、尺度与覆盖数](docs/InnerModel.md)可从对象闭句读回。[一个 progressive 谱大小反例](InfinitaryCombinatorics/InnerModel/Spectrum/ReadSize.lean)就推出含可测基数的内模型。 |
+| **Dodd–Jensen 覆盖** | 若不存在含可测基数的内模型，则所有奇异 κ 都有[弱平方 □*κ](InfinitaryCombinatorics/InnerModel/Lists/Hulls/SingularWeak.lean) 和 pp(κ) = κ⁺，从而 SCH 成立。对每个 χ > ℵ₁ 还有[相干列表](InfinitaryCombinatorics/InnerModel/Lists/Hulls/NativeLists.lean)、[W(χ)、G(χ) 与 Pr(χ⁺, ℵ₁)](InfinitaryCombinatorics/InnerModel/Lists/Hulls/NativeSuccessor.lean)。[谱、初段生成元、尺度与覆盖数](docs/InnerModel.md)可从对象闭句读回。[一个 progressive 谱大小反例](InfinitaryCombinatorics/InnerModel/Spectrum/ReadSize.lean)就推出含可测基数的内模型。 |
 | **Ψ 空间与有限表** | 在同一内模型假设下，对大小具有不可数共尾度的 AD 族，[star-Menger 和 star-Hurewicz](InfinitaryCombinatorics/InnerModel/NativeStars.lean) 的阈值分别为 𝔡 和 𝔟。[Tsaban 定理 3.2](InfinitaryCombinatorics/InnerModel/Tables/Native.lean) 判定何时对所有无限 κ ≤ 𝔠 有 cof(Fin(κ)^ω) = 𝔡 · κ。 |
 | **𝔭 = 𝔱** | [原生证明](InfinitaryCombinatorics/Invariants/PseudoTower.lean)从伪交数构造严格递降的塔，证明 𝔱 ≤ 𝔭，再合并已有的反向界。[对象语言证明](Forcing/CountableSupport/TowerEquality.lean)给出 `derives_pseudoTower`，包括两个最小基数的存在和相等。 |
 | **Cichoń 图** | [原生比较](InfinitaryCombinatorics/Invariants/Cichon.lean)与[对象 ZFC 推导](InfinitaryCombinatorics/Forcing/Boolean/CichonDiagram.lean)包括 add(ℳ) = min(𝔟, cov(ℳ)) 和 cof(ℳ) = max(𝔡, non(ℳ))。下表按模型列出十个数的联合取值。 |
