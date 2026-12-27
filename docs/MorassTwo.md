@@ -451,6 +451,22 @@ $f(y)$（$y<x$），就把该路径纳入[跳点检验](../Jensen/MorassTwoGapMi
   则存在完整的这一步提升当且仅当该路径上的列良序。
   [本地检验](../InfinitaryCombinatorics/Constructible/MorassTwoNativeExposure.lean)双向读取每条箭头上的区间条件。
 
+### 第一条新水平行上的两种构造一致
+
+设原水平高度为 $N$。沿投影中 $N$ 的祖先路径 $p$ 选取共尾多个上层阶段。
+要求相应的 $p(i)$ 严格递增且在 $N$ 中共尾，水平选定箭头在标签上的作用与上层嵌入相同。
+这是 [FoldRows](../Jensen/MorassTwoFoldRows.lean) 的条件。
+
+* [列与水平路径的配对](../Jensen/MorassTwoFoldColumn.lean)只需在一个已经沿链前进的阶段取到同一标签。
+  配对给出保序双射。ZF 证明列良序当且仅当存在水平序数标记。
+* 加上水平行界后，提升生成的[入箭头](../Jensen/MorassTwoFoldToGate.lean)都有水平路径表示。
+  反过来，[每个这样的表示](../Jensen/MorassTwoFoldFromGate.lean)都由提升生成。
+  [同一个终行表](../Jensen/MorassTwoFoldRegistry.lean)给出水平补全，宽度和逐点序号都与列枚举一致。
+* 在原有小性、共尾重置条件下，若选定的投影末箭头只可能在 $N$ 处取到跳点像，
+  [完整的一步提升](../InfinitaryCombinatorics/Constructible/MorassTwoLinkedLift.lean)等价于存在上述水平标记。
+  [本地读出](../InfinitaryCombinatorics/Constructible/MorassTwoLinkedDrawing.lean)直接使用提升所得图中的箭头。
+  这里还需要给定投影末行与对应链。
+
 ### 哪些初段不能用
 
 [行宽分离](../Jensen/MorassTwoWidthGap.lean)给出 ZFC 中的必要条件。
@@ -1043,6 +1059,27 @@ still gives a jump value in $[e,z]$.
   the columns on this single path are well-ordered. The
   [native test](../InfinitaryCombinatorics/Constructible/MorassTwoNativeExposure.lean)
   reads the interval condition in both directions.
+
+### Two descriptions of the first new horizontal row
+
+At the old horizontal height $N$, take the ancestor path $p$ of $N$ in
+the projection. Select cofinally many upper stages with $p(i)$ strictly
+increasing and cofinal in $N$. The selected horizontal maps must agree
+on labels with the upper embeddings. See [FoldRows](../Jensen/MorassTwoFoldRows.lean).
+
+* A [column and a path](../Jensen/MorassTwoFoldColumn.lean) match when they
+  have the same label at one selected stage from which the path follows
+  the maps. This is an order isomorphism. In ZF, the columns are well-ordered
+  iff a horizontal ordinal guide exists.
+* Under the horizontal row bound, every [generated arrow](../Jensen/MorassTwoFoldToGate.lean)
+  has a path view and [every view](../Jensen/MorassTwoFoldFromGate.lean) is generated.
+  Hence the [actual row of the lift](../Jensen/MorassTwoFoldRegistry.lean)
+  realizes the horizontal completion with exactly the column ranks.
+* Under the smallness and cofinal reset assumptions, suppose the registered
+  terminal maps of the projection have no jump value other than $N$.
+  The [linked lift](../InfinitaryCombinatorics/Constructible/MorassTwoLinkedLift.lean)
+  then exists iff the horizontal guide exists. The [native reading](../InfinitaryCombinatorics/Constructible/MorassTwoLinkedDrawing.lean)
+  uses the arrows of this lift. The projected terminal row and the matching chain are inputs here.
 
 ### Obstruction to a shared initial segment
 
