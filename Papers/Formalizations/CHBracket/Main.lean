@@ -11,6 +11,7 @@ import Formalizations.CHBracket.SupplyModels
 import Formalizations.CHBracket.DiagramModels
 import Formalizations.CHBracket.PreparedModels
 import Formalizations.CHBracket.MixedModels
+import Formalizations.CHBracket.MixedContinuum
 
 /-!
 # The square-bracket question at the second uncountable cardinal

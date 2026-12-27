@@ -5302,4 +5302,36 @@ example {M : Structure.{1}} (A : Joint.Mixed M) {a : A.N.Domain} (ha : a ∈ A.e
 #print axioms Joint.consistent_mixed
 #print axioms Joint.via_mixed
 end
+
+-- A ZFC proof at every inaccessible length. The coloring step is separate.
+section
+open Cubical.Ramsey.Relative Cubical.Ramsey.Relative.Alternating
+open Object CountableModels.SetForcing InfinitaryCombinatorics.CountableSupport
+
+example : Derives ZFC iteration := derives_iteration
+example : Derives Joint.preparedTheory (forceable continuumTwo) := Joint.prepared_continuum
+example : Derives Joint.strongTheory (forceable continuumTwo) := Joint.strong_continuum
+example : Consistent Joint.strongTheory →
+    ∃ (M : Structure.{1}) (A : Joint.Mixed M), M.Models Joint.strongTheory ∧
+      M.Models Joint.preparedTheory ∧ GenericExtension M A.N ∧ A.N.Models Joint.common :=
+  Joint.consistent_continuum
+example {M : Structure.{1}} (A : Joint.Mixed M) :
+    A.N.IsRegularCardinal (pairing A.map.zfc) (A.e A.length) := A.regular
+example {M : Structure.{1}} (A : Joint.Mixed M) :
+    A.N.IsHartogsNumber (pairing A.map.zfc) (A.e A.length) (A.e A.P.X) := A.second
+example {M : Structure.{1}} (A : Joint.Mixed M) : A.N.Models Joint.common := A.common_model
+example : (∀ {M : Structure.{1}} (A : Joint.Mixed M), A.Colors) →
+    Derives Joint.preparedTheory (forceable Joint.noGoal) := Joint.derive_of_colors
+
+#print axioms Run.short_rows
+#print axioms Run.chain
+#print axioms Run.cover
+#print axioms Run.omega_two
+#print axioms Run.values
+#print axioms derives_iteration
+#print axioms Run.every_generic
+#print axioms Joint.strong_continuum
+#print axioms Joint.consistent_continuum
+#print axioms Joint.via_colors
+end
 end InfinitaryCombinatorics.Formalizations.CHBracket

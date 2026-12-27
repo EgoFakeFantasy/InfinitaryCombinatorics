@@ -139,6 +139,16 @@
 
 `Run.second` 的前提包括旧长度仍为基数，`Run.continuum` 还需要正则性和连续统上界。`via_mixed` 将纯句法的一致性问题归约到这个具体泛型扩张满足 `noGoal`。
 
+### 连续统与链条件的一阶证明
+
+[IterationZFC](IterationZFC.lean) 的 `Alternating.derives_iteration` 是纯一阶 ZFC 的推导。在每个强不可达长度 $\kappa$，上面的混合迭代存在，所有这样的迭代都满足 $\kappa$-链条件，并且每个条件都力迫 $2^{\aleph_0}=\aleph_2$。`Run.every_generic` 在每个实际泛型扩张中还辨认出原长度的像为正则的 $\omega_2$。无需假设 CH 或地模型外部良基。
+
+* [RowInduction](RowInduction.lean) 在地模型内归纳，证明每个严格前段按互相加强取商后大小小于 $\kappa$。向单点的坍缩并不可分离。[RowLimitBound](RowLimitBound.lean) 用较早的代表元测试限制，[RowStepOrder](RowStepOrder.lean) 用稠密集上的成员判定确定名称的值。
+* [RowChain](RowChain.lean) 把整条反链反射进一个严格前段。各前段的稠密度界可以不同。[RowCover](RowCover.lean) 用地模型的小集覆盖短函数的值域，[RowPreservation](RowPreservation.lean) 由此证明正则性。
+* [RowRealCodes](RowRealCodes.lean) 取早期代表元集 $E$ 对应的旧幂集 $\mathcal P(E\times\omega)$ 的并。[RowReadCode](RowReadCode.lean) 只用终段泛型解码实数。[RowContinuum](RowContinuum.lean) 给出完整的连续统等式。
+
+[MixedContinuum](MixedContinuum.lean) 的 `consistent_continuum` 从 $\mathrm{Con}(\mathsf{ZFC}+\mathrm{SR})$ 构造满足共同背景的具体泛型扩张。`derive_of_colors` 精确标出剩下的组合步骤，需要对同一扩张的每个内部有限非空调色板证明 $\aleph_1$ 大小的至多两色集存在。
+
 ### 仅用可数封闭性
 
 [LocalMeasures](LocalMeasures.lean) 中的 `Ramsey.SectionNine` 对每个 $a\in H(\kappa^+)$ 要求一个大小为 $\kappa$、包含 $a,\kappa,V_\kappa$ 的传递模型。它满足含收集的 $\mathsf{ZFC}^-$ 和良序原则，对外部 $\omega$ 序列封闭，并带有非主、内部 $\kappa$ 完备、内部正规且弱顺从的测度。[ModelMeasure](ModelMeasure.lean) 要求每个测度一集合属于源模型。完备性和取迹只对图属于源模型的序列量化。[LocalResult](LocalResult.lean) 给出 `Object.Unordered.sectionNine`、`sectionNine_independence` 和 `local_exists`。
@@ -300,6 +310,16 @@ In [MixedModels](MixedModels.lean), `Object.Joint.consistent_mixed` starts with 
 * [AlternatingCollapse](AlternatingCollapse.lean) recovers a collapse generic over the intermediate model. [AlternatingUnion](AlternatingUnion.lean) takes its union in the final model to obtain a surjection. [AlternatingCardinal](AlternatingCardinal.lean) bounds each ordinal below the old length by $\aleph_1$.
 
 `Run.second` assumes the length stays a cardinal. `Run.continuum` also assumes regularity and an upper bound for the continuum. The remaining premise of `via_mixed` is that this specific generic extension satisfies `noGoal`.
+
+### A first-order proof of the chain condition and the continuum value
+
+[IterationZFC](IterationZFC.lean) proves `Alternating.derives_iteration` in first-order ZFC. At each strongly inaccessible length $\kappa$ the mixed iteration exists. All such iterations satisfy the $\kappa$-chain condition and every condition forces $2^{\aleph_0}=\aleph_2$. In each actual generic extension `Run.every_generic` further identifies the image of the length as the regular $\omega_2$. This uses neither CH nor external well-foundedness of the ground.
+
+* [RowInduction](RowInduction.lean) works inside the ground. Each strict prefix has fewer than $\kappa$ classes modulo mutual strengthening. The collapse to a singleton fails separativity. [RowLimitBound](RowLimitBound.lean) tests restrictions against earlier representatives and [RowStepOrder](RowStepOrder.lean) determines name values from membership decisions on a dense set.
+* [RowChain](RowChain.lean) reflects an entire antichain into one strict prefix. The density bounds may vary with the prefix. [RowCover](RowCover.lean) covers the range of a short function by a small old set and [RowPreservation](RowPreservation.lean) deduces regularity.
+* [RowRealCodes](RowRealCodes.lean) takes the union of the old power sets $\mathcal P(E\times\omega)$ for the earlier sets of representatives $E$. [RowReadCode](RowReadCode.lean) decodes reals using only the terminal generic. [RowContinuum](RowContinuum.lean) proves the full continuum equality.
+
+In [MixedContinuum](MixedContinuum.lean), `consistent_continuum` constructs a generic extension satisfying the common background from $\mathrm{Con}(\mathsf{ZFC}+\mathrm{SR})$. The remaining combinatorial premise of `derive_of_colors` asks for a set of size $\aleph_1$ seeing at most two colors for every coloring with an internally finite nonempty palette in this extension.
 
 ### Countably closed sources
 
