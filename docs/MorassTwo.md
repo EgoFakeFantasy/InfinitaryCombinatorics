@@ -385,6 +385,21 @@ $\kappa$ 和任意内部请求表 $P$，同时构造长度为 $\kappa$ 的下表
 4. [原生见证](../InfinitaryCombinatorics/Constructible/MorassTwoNativeEntrances.lean)沿用同一内部编码。
    结论允许为不同请求另选延长，尚未给出在同一终图上实现全部请求的结论。
 
+### 实现有序扩张并保留全部缺口
+
+在同样的有根塔中，设源行 $i$ 的宽度为 $u$，给定内部序嵌入 $t: u ↪ α$，其中 $α < κ$。
+[有序插值定理](../InfinitaryCombinatorics/Constructible/MorassTwoInterpolatedEntrance.lean)
+在较晚右支上安装一条真实入口 $m$，并给出从 $α$ 到该入口目标行的序嵌入 $g$，
+满足 $g ∘ t = m$，且 $m$ 与 $t$ 有完全相同的缺口。$g$ 不要求是水平图中的箭头。
+
+1. [替代箭头判据](../Jensen/MorassTwoAlternateLaw.lean)在 ZF 内刻画 $x$ 处的缺口。
+   另一箭头与原箭头在 $x$ 之前一致，且值域完全低于原箭头在 $x$ 处的值。
+2. [加宽中间行](../Jensen/MorassTwoWideRow.lean)后在旧标签之上留出 $α$ 的副本。
+   [按次序插入](../Jensen/MorassTwoInsertOrder.lean)遗漏点，再限制回原行。
+3. [本地序嵌入](../InfinitaryCombinatorics/Constructible/MorassTwoDrawingInterpolation.lean)
+   使用模型中有编码的输入，给出分解和缺口的双向翻译。这里每次给定一张图，
+   尚未把所有图放入同一终层。
+
 ### 哪些初段不能用
 
 [行宽分离](../Jensen/MorassTwoWidthGap.lean)给出 ZFC 中的必要条件。
@@ -898,6 +913,23 @@ The original finite theorem still applies without rootedness.
 4. The [native witness](../InfinitaryCombinatorics/Constructible/MorassTwoNativeEntrances.lean)
    uses the same internal code. Different requests can give different extensions.
    Simultaneous realization in a single terminal diagram is a separate issue.
+
+### Representing ordered extensions with precisely their gaps
+
+For the same rooted tower, let $u$ be the width at row $i$ and fix an internal order embedding
+$t: u ↪ α$ with $α < κ$. The [interpolation theorem](../InfinitaryCombinatorics/Constructible/MorassTwoInterpolatedEntrance.lean)
+installs an actual entrance $m$ on a later right branch. It supplies an order embedding $g$
+from $α$ into the target row with $g ∘ t = m$ and identical gap sets for $m$ and $t$.
+The factor $g$ need not be a horizontal arrow.
+
+1. The [alternative arrow criterion](../Jensen/MorassTwoAlternateLaw.lean) characterizes a gap
+   at $x$ in ZF. Another arrow agrees below $x$ and its whole range lies below the original value at $x$.
+2. A [wider intermediate row](../Jensen/MorassTwoWideRow.lean) reserves a copy of $α$ above
+   the old labels. [Insert the missing points in order](../Jensen/MorassTwoInsertOrder.lean)
+   before restricting to the original row.
+3. The [native ordinal interface](../InfinitaryCombinatorics/Constructible/MorassTwoDrawingInterpolation.lean)
+   takes an internally represented input and translates the two identities both ways.
+   This realizes one prescribed chart at a time. A common terminal layer remains a separate problem.
 
 ### Obstruction to a shared initial segment
 

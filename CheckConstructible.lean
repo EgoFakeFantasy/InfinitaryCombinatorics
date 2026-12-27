@@ -1942,6 +1942,58 @@ example : Derives ZF (Jensen.Thinning.inL Jensen.MorassTwo.allEntrances) :=
 #print axioms InfinitaryCombinatorics.Constructible.Coordinates.NativeCutWitness.extend_all
 #print axioms InfinitaryCombinatorics.Constructible.Coordinates.NativeTower.all_entrances
 
+open YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project in
+example : Derives ZF Jensen.MorassTwo.alternateLaw :=
+  Jensen.MorassTwo.alternateLaw_derives
+
+open YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project in
+example : Derives ZFC Jensen.MorassTwo.interpolationLaw :=
+  Jensen.MorassTwo.interpolationLaw_derives
+
+open YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project in
+example : Derives ZF (Jensen.Thinning.inL Jensen.MorassTwo.interpolationLaw) :=
+  Jensen.MorassTwo.interpolationLaw_in_L_derives
+
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Alternate_d.post
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.ArrowGap_d.opposite
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.alternative_step
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.alternatives
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.alternate_iff
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.alternateLaw_derives
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.alternateLaw_in_L_derives
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Stretch.reserve
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Stretch.act
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Stretch.ov
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Stretch.ow
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Stretch.fill_mem
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Stretch.insert_mem
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Stretch.insert
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Stretch.insert_eq
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Stretch.lower
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Stretch.upper
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Stretch.below_filler
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Stretch.insert_lt
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Stretch.insert_order
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Stretch.interpolate
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.tail_space
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.row_dominates_index
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Tower_d.wide_row
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.prefix_gap
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Stretch.restrict
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.order_fill
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Interpolates_d.copy
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Interpolates_d.exact_cuts
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Tower_d.install_interpolation
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.represented_cuts
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Tower_d.interpolate
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Tower_d.interpolated_entrance
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.interpolationLaw_derives
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.interpolationLaw_in_L_derives
+#print axioms InfinitaryCombinatorics.Constructible.Ordinals.Represents.order_gaps
+#print axioms InfinitaryCombinatorics.Constructible.Ordinals.Represents.same_gaps
+#print axioms InfinitaryCombinatorics.Constructible.Ordinals.Represents.factor_with_gaps
+#print axioms InfinitaryCombinatorics.Constructible.Ordinals.interpolate_on_branch
+
 #print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TraceComparison.club
 #print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TraceComparison.width_gap
 #print axioms InfinitaryCombinatorics.Jensen.MorassTwo.System_d.width_gap
