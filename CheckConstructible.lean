@@ -2255,6 +2255,80 @@ example : Derives ZF (Jensen.Thinning.inL Jensen.MorassTwo.shiftLaw) :=
 #print axioms InfinitaryCombinatorics.Constructible.Drawing.shifts_iff
 #print axioms InfinitaryCombinatorics.Constructible.Drawing.terminal_shift
 
+open YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project in
+example : Derives ZFC Jensen.MorassTwo.changeLaw :=
+  Jensen.MorassTwo.changeLaw_derives
+
+open YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project in
+example : Derives ZF (Jensen.Thinning.inL Jensen.MorassTwo.changeLaw) :=
+  Jensen.MorassTwo.changeLaw_in_L_derives
+
+open YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project in
+example : Derives ZFC Jensen.MorassTwo.changeLimitLaw :=
+  Jensen.MorassTwo.changeLimitLaw_derives
+
+open YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project in
+example : Derives ZF (Jensen.Thinning.inL Jensen.MorassTwo.changeLimitLaw) :=
+  Jensen.MorassTwo.changeLimitLaw_in_L_derives
+
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Shift.single
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.SingleGap_d.after_fixed
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.UpperDiagram.right_shift
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.ShiftLeg_d.copy
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.ShiftLeg_d.at_rows
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.ShiftLeg_d.compose
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.ShiftLeg_d.action
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.ShiftAction_d.dest
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.ShiftAction_d.copy
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.ShiftAction_d.unique
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.ShiftAction_d.compose
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.ShiftAction_d.product
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Shift_d.acts
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.ShiftAction_d.register
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.LimitArrows_d.shift_action
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.ShiftFront_d.last
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.ShiftTest_d.action
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.cut_image
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.AllMarks_d.change
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.MarkChange_d.compose
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Roomy_d.bounded
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.RangeBound_d.after
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.RowMark_d.copy
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Change_d.copy
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Change_d.compose
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Tower_d.reset_next
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.UpperDiagram.right_action
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.CommonBranch_d.change
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.MarkCone_d.site
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.MarkCone_d.eq
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.MarkCone_d.shift
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.MarkLine.mark
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.MarkLine.site
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.MarkLine.data
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.MarkLine.step
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.MarkLine.later
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.MarkLine.bounds
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.MarkLine.labels
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.MarkLine.guide
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.MarkLine.pullback
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.MarkLine.used
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.MarkLine.higher_label
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.MarkLine.earlier_gap
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.MarkLine.end_bound
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.MarkLine.end_gap
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.MarkLine.end_change
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.ShiftTest_d.line
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.ShiftTest_d.marks
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.ShiftTest_d.close_marks
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Tower_d.change
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.changeLaw_derives
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.changeLaw_in_L_derives
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.OpenTower_d.change_limit
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.changeLimitLaw_derives
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.changeLimitLaw_in_L_derives
+#print axioms InfinitaryCombinatorics.Constructible.Ordinals.Represents.mark_change
+#print axioms InfinitaryCombinatorics.Constructible.Ordinals.change_iff
+
 #print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TraceComparison.club
 #print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TraceComparison.width_gap
 #print axioms InfinitaryCombinatorics.Jensen.MorassTwo.System_d.width_gap

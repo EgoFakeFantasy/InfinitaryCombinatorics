@@ -28,6 +28,7 @@ import InfinitaryCombinatorics.Constructible.MorassTwoNativeGuide
 import InfinitaryCombinatorics.Constructible.MorassTwoNativeExposure
 import InfinitaryCombinatorics.Constructible.MorassTwoLinkedDrawing
 import InfinitaryCombinatorics.Constructible.MorassTwoNativeShift
+import InfinitaryCombinatorics.Constructible.MorassTwoNativeChange
 import InfinitaryCombinatorics.Principles.MorassTwo.WidthGap
 import InfinitaryCombinatorics.Principles.MorassTwo.Slide
 import MorassTwoFinite
@@ -136,6 +137,8 @@ import MorassTwoFinite
   of a projected lift with the completion of its matching path system.
 * `shiftLaw_in_L_derives` constructs the projected terminal row and
   the horizontal test from pairwise shifts in a small open tower.
+* `changeLaw_in_L_derives` and `changeLimitLaw_in_L_derives` realize
+  small marked comparisons at successors and close a covered cone at a limit.
 * `Jensen.MorassTwo.bounded_in_L_derives_iff` reduces the existence
   statement to one using proper stages and bounded pieces.
 

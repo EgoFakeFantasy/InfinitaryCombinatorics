@@ -484,6 +484,26 @@ $f(y)$（$y<x$），就把该路径纳入[跳点检验](../Jensen/MorassTwoGapMi
   才用到水平像有界。可按[原生序数映射](../InfinitaryCombinatorics/Constructible/MorassTwoNativeShift.lean)
   双向读取移动条件。这里仍以旧塔和所选移动为前提。
 
+### 一个移动层上的带标记比较
+
+给定两个序数之间的严格保序映射 $t:σ→β$，把旧标记 $f$ 沿实际水平箭头
+$m$ 送到新标记 $g$。要求 $g∘t=m∘f$，两幅像只在这些共同标记处相交，
+并且 $m$ 的跳跃集恰好是 $t$ 的跳跃集在 $f$ 下的像。
+
+* [后继步](../InfinitaryCombinatorics/Constructible/MorassTwoChange.lean)
+  对任意 $β<κ$ 实现指定的比较，在原上层阶段之后立即安排一次底部移动。
+  [精确跳跃条件](../Jensen/MorassTwoChangeProduct.lean)
+  在复合下保持，水平箭头在新行有界。
+* [极限步](../InfinitaryCombinatorics/Constructible/MorassTwoLimitChange.lean)
+  从小开塔和[一族相容比较](../Jensen/MorassTwoMarkedSites.lean)出发。
+  若比较到一个共同序数的像覆盖该序数，同一张扩张图上的同一个新标记同时实现
+  全部旧比较。共同序数的[每个跳跃](../Jensen/MorassTwoMarkedCover.lean)
+  都已在更早的转移中出现。证明适用于可数共尾度。
+* [终行读值](../Jensen/MorassTwoShiftMatch.lean)确实来自上层嵌入。
+  [原生读法](../InfinitaryCombinatorics/Constructible/MorassTwoNativeChange.lean)
+  用有内部图的序数嵌入双向表达相交与跳跃等式。此处处理一条链上一个移动层，
+  未同时构造不同分支。
+
 ### 哪些初段不能用
 
 [行宽分离](../Jensen/MorassTwoWidthGap.lean)给出 ZFC 中的必要条件。
@@ -1119,6 +1139,28 @@ jump only at $x_i$.
   entire new row with the horizontal completion. Read the shift in
   [native coordinates](../InfinitaryCombinatorics/Constructible/MorassTwoNativeShift.lean)
   in both directions. The old tower and its selected shifts are still inputs.
+
+### Marked comparisons at one moving level
+
+For a strict order embedding $t:σ→β$ and an old marking $f$, seek a
+horizontal arrow $m$ and a new marking $g$ with $g∘t=m∘f$. Require
+the images to meet exactly at these shared marks and the gap set of
+$m$ to be the image under $f$ of the gap set of $t$.
+
+* The [successor step](../InfinitaryCombinatorics/Constructible/MorassTwoChange.lean)
+  realizes any such comparison with $β<κ$. It places a bottom move
+  immediately after the original upper stage. The [exact gap condition](../Jensen/MorassTwoChangeProduct.lean)
+  survives composition, and the horizontal arrow has bounded range.
+* The [limit step](../InfinitaryCombinatorics/Constructible/MorassTwoLimitChange.lean)
+  starts with a small open tower and [compatible comparisons](../Jensen/MorassTwoMarkedSites.lean).
+  If the comparisons into a common ordinal cover that ordinal, one
+  marking in one extension realizes all of them. Each [gap into the common order](../Jensen/MorassTwoMarkedCover.lean)
+  already occurs on a proper transition. This includes countable cofinality.
+* The [terminal actions](../Jensen/MorassTwoShiftMatch.lean) are those of
+  actual upper embeddings. The [native reading](../InfinitaryCombinatorics/Constructible/MorassTwoNativeChange.lean)
+  expresses the intersections and gap equality in both directions for
+  internally represented ordinal embeddings. The result concerns one
+  moving level on a chain. Simultaneous branching remains separate.
 
 ### Obstruction to a shared initial segment
 
