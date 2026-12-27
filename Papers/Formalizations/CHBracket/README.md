@@ -235,6 +235,14 @@
 
 [MixedStates](MixedStates.lean) 对实际商强迫验证反射所需的颜色稠密性并给出全部反射输入。剩余假设 `StateSelection` 要求构造带保护的条件、相应标签以及满足单个新顶点约束的加强。
 
+### 有限树上的逆向归纳与单顶点约束
+
+[TransferReturn](TransferReturn.lean) 保留第一超幂中每个节点的稠密延伸条件。[PackingLocal](PackingLocal.lean) 同步所有子节点的较早部分。[PackingBuild](PackingBuild.lean) 在模型内部用最高失败层作逆向归纳。[PackingTarget](PackingTarget.lean) 证明命中终端要求的条件组成正则开集。[PackingRoot](PackingRoot.lean) 用原始泛型得到商中的共同加强。此处所需的局部操作是改变已完成子树的公共初段以及合并公共初段一致的子树。
+
+[PoolFaces](PoolFaces.lean) 在终端节点处理两种情形。符号冲突允许任意颜色，其余节点使用乘积上的双色并。[PoolCharts](PoolCharts.lean) 把每个相容地址上的局部结果交给 [PoolLocal](PoolLocal.lean)，按标签选择大集，先于顶点取交。这样无需对所有顶点作枚举。
+
+[MixedFronts](MixedFronts.lean) 的 `signed_of_fronts` 给出从上述局部合并规则和带符号的双色矩形到递增序列的证明。`FrontSelection` 仍需在具体迭代中构造保护融合、局部合并与覆盖各地址的矩形。
+
 ### 仅用可数封闭性
 
 [LocalMeasures](LocalMeasures.lean) 中的 `Ramsey.SectionNine` 对每个 $a\in H(\kappa^+)$ 要求一个大小为 $\kappa$、包含 $a,\kappa,V_\kappa$ 的传递模型。它满足含收集的 $\mathsf{ZFC}^-$ 和良序原则，对外部 $\omega$ 序列封闭，并带有非主、内部 $\kappa$ 完备、内部正规且弱顺从的测度。[ModelMeasure](ModelMeasure.lean) 要求每个测度一集合属于源模型。完备性和取迹只对图属于源模型的序列量化。[LocalResult](LocalResult.lean) 给出 `Object.Unordered.sectionNine`、`sectionNine_independence` 和 `local_exists`。
@@ -492,6 +500,14 @@ In [GroundTestReduction](GroundTestReduction.lean), `consistent_tests` assumes o
 [PoolCoherence](PoolCoherence.lean) takes one common large set for all pairs of labels. [PoolDemands](PoolDemands.lean) uses disjoint rows for the seed label, address tests and earlier vertices. [PoolReflection](PoolReflection.lean) reflects to one vertex meeting all requirements and proves that its signs fit the designated ground family.
 
 [MixedStates](MixedStates.lean) proves color density and supplies all reflection inputs for the actual quotient. The remaining hypothesis `StateSelection` asks for the protected conditions, their labels and refinements meeting a single new vertex constraint.
+
+### Backwards induction and the one-vertex constraint
+
+[TransferReturn](TransferReturn.lean) retains the dense continuation requirements at every node in the first ultrapower. [PackingLocal](PackingLocal.lean) synchronizes the earlier parts of the children. [PackingBuild](PackingBuild.lean) argues backwards from a highest failing level inside the model. [PackingTarget](PackingTarget.lean) proves regular openness of the target defined by dense terminal requirements. [PackingRoot](PackingRoot.lean) returns a common refinement through the original generic. The local operations needed here are changing the common prefix of a completed child and gluing children over a common prefix.
+
+[PoolFaces](PoolFaces.lean) permits all colors at a sign conflict and uses the two-color join in the product at the other terminal nodes. [PoolCharts](PoolCharts.lean) passes the local results at coherent addresses to [PoolLocal](PoolLocal.lean). Uniformization over the successful marks gives a common large set before choosing the vertex.
+
+In [MixedFronts](MixedFronts.lean), `signed_of_fronts` proves the signed sequence from the local gluing rules and signed two-color rectangles. The remaining hypothesis `FrontSelection` requires constructing the protected fusion, local gluing and covering rectangles in the specific iteration.
 
 ### Countably closed sources
 

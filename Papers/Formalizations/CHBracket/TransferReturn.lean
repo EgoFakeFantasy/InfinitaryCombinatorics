@@ -46,6 +46,7 @@ def Returned (T : Lifted S κ w) (c : T.Paint d) (G : S.Domain → Prop)
     (∀ x, S.mem x N → ∃ i s U, Stamp_d (S := S) I D F x i s U ∧
       Open_d (S := S) T.first.B T.first.R U ∧ T.Entered G κ i s U ∧
       (S.mem x W → Coloured_d (S := S) T.first.B T.first.R c.first z κ K U)) ∧
+    (∃ u, G u ∧ Cert_d (S := S) T.κ₁ T.first.B T.first.R T.first.L κ c.first K N E I D W z u F) ∧
     ∀ x i s U, S.mem x N → Stamp_d (S := S) I D F x i s U →
       ∀ H, T.Earlier i H → (∃ p, T.M₁.Points H p ∧ S.mem p U) →
         ∀ y, S.mem y N → Rd_entry_d x y E → ∃ j r V, Stamp_d (S := S) I D F y j r V ∧
@@ -82,7 +83,7 @@ theorem next_node (m : S.mem x N) (a : Stamp_d (S := S) I D F x i s U)
 
 theorem returned (gen : Generic_d S T.ground.B T.ground.R T.ground.B G) (g : G u) :
     Returned T c G K N E I D W z :=
-  ⟨F,f,fun _ => t.first c f ok gen g,fun _ _ _ _ m a _ v h _ => t.next_node c f ok m a v h⟩
+  ⟨F,f,fun _ => t.first c f ok gen g,⟨u,g,ok⟩,fun _ _ _ _ m a _ v h _ => t.next_node c f ok m a v h⟩
 
 end Pattern
 end Lifted.Tables

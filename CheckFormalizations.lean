@@ -5579,4 +5579,24 @@ example (s : Joint.StateSelection) (h : Consistent Joint.strongTheory) : Joint.S
 #print axioms Pool.realize
 #print axioms Joint.derive_states
 end
+
+-- Backwards induction and transfer for the one-vertex step.
+section
+open Cubical.Ramsey.Relative.Alternating Object CountableModels.SetForcing
+open InfinitaryCombinatorics.CountableSupport
+variable {M : Structure.{1}} {A : Joint.Mixed M} {d K L : M.Domain} {c H : A.N.Domain}
+
+example (t : A.Setup d c) (P : t.Product) (h : t.Closed) (g : P.Graph H)
+    (b : Last.Base (pairing A.map.zfc) (A.e A.P.ω) (A.e A.P.X) (A.e K) (A.e L))
+    (s : P.HasFronts H K L) : A.Signed K L c (A.e d) := P.signed_of_fronts h b g s
+
+example (s : Joint.FrontSelection) (h : Consistent Joint.strongTheory) : Joint.Separation :=
+  Joint.via_fronts s h
+
+#print axioms Cuts.Packing.build
+#print axioms Cuts.Lifted.Tables.Pattern.completed
+#print axioms Joint.Mixed.Setup.Product.step_of_charts
+#print axioms Joint.Mixed.Setup.Product.signed_of_fronts
+#print axioms Joint.derive_fronts
+end
 end InfinitaryCombinatorics.Formalizations.CHBracket
