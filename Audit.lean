@@ -1260,6 +1260,23 @@ private def requiredCHBracket : Array Lean.Name := #[
     `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.negative_positive,
     `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.switch,
     `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.relative_chain,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Cubical.Ramsey.Relative.Alternating.Cohen.transport,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Cubical.Ramsey.Relative.Alternating.Cohen.step,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Cubical.Ramsey.Relative.Alternating.Cohen.Step.eval_spec,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Cubical.Ramsey.Relative.Alternating.Cohen.Step.factor,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.Mixed.append,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.Mixed.Appended.factor,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.Mixed.Appended.positive_model,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.Mixed.Appended.witness,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.uniform_fork,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.strong_positive,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.strong_alternatives,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.alternatives_in_zfc,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.relative_fork,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.OverGround.checked,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.OverGround.compose,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.diagram,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.relative_diagram,
     `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.answer]
 
 private def requiredUniversalNull : Array Lean.Name := #[

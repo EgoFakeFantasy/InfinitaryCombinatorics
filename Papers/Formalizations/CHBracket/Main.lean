@@ -52,6 +52,7 @@ import Formalizations.CHBracket.MixedRegisters
 import Formalizations.CHBracket.StrongRelative
 import Formalizations.CHBracket.StrongSplits
 import Formalizations.CHBracket.CohenStep
+import Formalizations.CHBracket.StrongDiagram
 
 /-!
 # The square-bracket question at the second uncountable cardinal
@@ -62,6 +63,11 @@ For the first-order forcing derivation and relative consistency from
 syntactic consistency alone see `Object.Joint.strong_derivation`,
 `Object.Joint.relative_extension` and `Object.Joint.relative_independence`
 in `StrongRelative`. The graded selection theorem is `Object.Joint.graded_selection`.
+
+For both forcing predictions over one enumerated ground see
+`Object.Joint.strong_alternatives` and `Object.Joint.relative_fork` in
+`StrongAlternatives`. The comparison over the ground and preservation
+of all internal ordinals are in `Object.Joint.relative_diagram`.
 
 For the strongly Ramsey supplement with an ambient cardinal see `Object.Joint.strong_answer`,
 `Object.Joint.ground_and_extensions` and

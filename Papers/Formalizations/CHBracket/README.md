@@ -31,8 +31,11 @@
 | `strong_derivation` | $T$ 证明存在一个集合力迫，使 $2^{\aleph_0}=\aleph_2$ 且每个有限着色都有 $\aleph_1$ 大小的至多两色集。 |
 | `relative_extension` | 从 $\mathrm{Con}(T)$ 得到一个可枚举的 $T$ 模型和满足 `negative` 的泛型扩张。 |
 | `relative_independence` | 从 $\mathrm{Con}(T)$ 得到正反理论各自的一致性、固定连续统时 $R$ 的独立性，以及原题蕴涵在 ZFC 上的独立性。 |
+| `strong_alternatives` | $T$ 证明两种答案各自可以通过集合力迫得到。 |
+| `relative_fork` | 从 $\mathrm{Con}(T)$ 得到同一可枚举地模型上的正反两个泛型扩张。 |
+| `relative_diagram` | 从 $\mathrm{Con}(T)$ 得到连续两次扩张，复合嵌入对应于原地模型的一次力迫，三条嵌入都不增加序数。 |
 
-这里 `Consistent` 和 `Derives` 是 YesMetaZFC 的一阶句法谓词。正侧使用 [JointModels](JointModels.lean) 的 `positive_model_exists`。反侧允许地模型外部非良基，读名、有限历史和融合均按模型自己的自然数进行。两个扩张共享传递地模型的加强版见下文 `ground_and_extensions`。
+`Consistent` 和 `Derives` 是 YesMetaZFC 的一阶句法谓词。[StrongAlternatives](StrongAlternatives.lean) 和 [StrongDiagram](StrongDiagram.lean) 允许地模型外部非良基，读名、有限历史和融合均按模型自己的自然数进行。要得到传递地模型，见下文从实际大基数出发的 `ground_and_extensions`。
 
 按依赖逆向阅读，可从 `strong_derivation` 到 `graded_selection`，再看 [MixedSelection](MixedSelection.lean) 的 `selection_fronts` 和 [MixedRegisters](MixedRegisters.lean) 的 `registers`。仓库根目录的 `CheckFormalizations.lean` 单独检查这些声明的类型与公理依赖。
 
@@ -309,6 +312,10 @@
 
 在 $\omega_2\times\omega_2$ 上添加 Cohen 实数，按递增方向读第一个 1 的位置。[CohenFreePair](CohenFreePair.lean) 在扩张内部为任意新出现的不可数集选取自由对。[CohenCertificates](CohenCertificates.lean) 用名字的成员关系表回到地模型选取相容条件。[CohenWord](CohenWord.lean) 在模型内部写出任意指定长度的零串再补一个 1。[CohenHits](CohenHits.lean) 借助泛性得到所需的边，[CohenPositive](CohenPositive.lean) 验证无序对语句。
 
+### 同一地模型上的两种力迫
+
+[CohenFactors](CohenFactors.lean) 将两步力迫的泛型分解。[MixedCohen](MixedCohen.lean) 把这一步接在原混合迭代之后。在每个可枚举的 $T$ 模型里，`uniform_fork` 同时给出两种偏序。第二种偏序的每个泛型都投影到第一种偏序的泛型。对应的第一步扩张满足反侧，合成扩张满足正侧。[StrongDiagram](StrongDiagram.lean) 证明两步扩张与合成扩张在原地模型上同构，且两条路径都没有新增序数。
+
 ### 仅用可数封闭性
 
 [LocalMeasures](LocalMeasures.lean) 中的 `Ramsey.SectionNine` 对每个 $a\in H(\kappa^+)$ 要求一个大小为 $\kappa$、包含 $a,\kappa,V_\kappa$ 的传递模型。它满足含收集的 $\mathsf{ZFC}^-$ 和良序原则，对外部 $\omega$ 序列封闭，并带有非主、内部 $\kappa$ 完备、内部正规且弱顺从的测度。[ModelMeasure](ModelMeasure.lean) 要求每个测度一集合属于源模型。完备性和取迹只对图属于源模型的序列量化。[LocalResult](LocalResult.lean) 给出 `Object.Unordered.sectionNine`、`sectionNine_independence` 和 `local_exists`。
@@ -374,8 +381,11 @@ Start with [StrongRelative](StrongRelative.lean). Write $T$ for ZFC plus “ther
 | `strong_derivation` | $T$ proves there is a set forcing which gives $2^{\aleph_0}=\aleph_2$ and, for every finite coloring, a set of size $\aleph_1$ seeing at most two colors. |
 | `relative_extension` | From $\mathrm{Con}(T)$ obtain an enumerated model of $T$ with a generic extension satisfying `negative`. |
 | `relative_independence` | From $\mathrm{Con}(T)$ obtain consistency of each side, independence of $R$ at the fixed continuum, and independence over ZFC of the implication in Question 10.1. |
+| `strong_alternatives` | $T$ proves that each answer is attainable by set forcing. |
+| `relative_fork` | From $\mathrm{Con}(T)$ obtain positive and negative generic extensions of a single enumerated ground. |
+| `relative_diagram` | From $\mathrm{Con}(T)$ obtain successive extensions whose composite is also a forcing extension over the original ground up to isomorphism. All three embeddings preserve the ordinals and add none. |
 
-The predicates `Consistent` and `Derives` refer to first-order syntax in YesMetaZFC. The positive side uses `positive_model_exists` from [JointModels](JointModels.lean). On the negative side the ground may be externally ill-founded. Reading names, finite histories and fusion use its own natural numbers. See `ground_and_extensions` below for the stronger conclusion about two extensions of a common transitive ground.
+`Consistent` and `Derives` refer to first-order syntax in YesMetaZFC. [StrongAlternatives](StrongAlternatives.lean) and [StrongDiagram](StrongDiagram.lean) allow an externally ill-founded ground. Reading names, finite histories and fusion use its own natural numbers. For a transitive ground, see `ground_and_extensions` below, which uses a large cardinal in the ambient universe.
 
 To trace the proof backwards, follow `strong_derivation` to `graded_selection`, then `selection_fronts` in [MixedSelection](MixedSelection.lean) and `registers` in [MixedRegisters](MixedRegisters.lean). The root file `CheckFormalizations.lean` checks the statements and their axiom dependencies.
 
@@ -640,6 +650,10 @@ In [MixedFronts](MixedFronts.lean), `signed_of_fronts` proves the signed sequenc
 In [CohenStep](CohenStep.lean), `continuum_positive` derives forceability of the positive answer over ZFC with $2^\omega=\aleph_2$. In particular, `relative_chain` obtains three enumerated models from consistency of the strongly Ramsey theory. The negative model is a generic extension of the ground. It in turn has a positive generic extension. Both extensions have continuum $\aleph_2$.
 
 Add Cohen reals on $\omega_2\times\omega_2$ and read the first one in the increasing orientation. [CohenFreePair](CohenFreePair.lean) selects a free pair inside the extension, including for new sets of size $\aleph_1$. [CohenCertificates](CohenCertificates.lean) uses a table for the name to recover compatible ground conditions. [CohenWord](CohenWord.lean) writes a string of zeros of any internal natural length followed by a one. [CohenHits](CohenHits.lean) uses genericity to obtain the required edge. [CohenPositive](CohenPositive.lean) verifies the unordered sentence.
+
+### Two forcings over the same ground
+
+[CohenFactors](CohenFactors.lean) factors generics for the two-step order. [MixedCohen](MixedCohen.lean) appends it to the mixed iteration. For every enumerated model of $T$, `uniform_fork` gives two posets at once. Every generic for the second projects to a generic for the first. The intermediate extension satisfies the negative theory and the combined extension satisfies the positive theory. [StrongDiagram](StrongDiagram.lean) identifies the iterated and combined extensions up to isomorphism over the original ground. Neither path adds ordinals.
 
 ### Countably closed sources
 

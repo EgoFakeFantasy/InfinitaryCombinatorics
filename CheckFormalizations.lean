@@ -6055,4 +6055,35 @@ example (h : Consistent (add hasStronglyRamsey ZFC)) :
 #print axioms negative_positive
 #print axioms relative_chain
 end
+
+-- Both posets in a single ground, including the comparison over the ground.
+section
+open Object Object.Joint CountableModels.SetForcing
+open Cubical.Ramsey.Axiomatization
+open YesMetaZFC.SetTheory
+
+example : Derives (add hasStronglyRamsey ZFC)
+    (both (forceable (both continuumTwo Unordered.strong))
+      (forceable (both continuumTwo Unordered.finite))) := strong_alternatives
+
+example : Derives ZFC (implies hasStronglyRamsey alternatives) := alternatives_in_zfc
+
+example (h : Consistent (add hasStronglyRamsey ZFC)) :
+    Consistent (add alternatives strongTheory) ∧ Fork strongTheory ∧ Separation :=
+  relative_fork h
+
+example (h : Consistent (add hasStronglyRamsey ZFC)) :
+    ∃ G : Structure.{1}, Enumerated G ∧ G.Models strongTheory ∧
+      ∃ N Y : Structure.{1}, Enumerated N ∧ Enumerated Y ∧
+        GenericExtension G N ∧ N.Models negative ∧ GenericExtension N Y ∧ Y.Models positive ∧
+        ∃ (e : G.Domain → N.Domain) (j : N.Domain → Y.Domain),
+          OverGround G N e ∧ OverGround N Y j ∧ OverGround G Y (j ∘ e) :=
+  relative_diagram h
+
+#print axioms uniform_fork
+#print axioms strong_alternatives
+#print axioms alternatives_in_zfc
+#print axioms relative_fork
+#print axioms relative_diagram
+end
 end InfinitaryCombinatorics.Formalizations.CHBracket
