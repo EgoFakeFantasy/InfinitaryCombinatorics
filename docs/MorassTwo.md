@@ -647,6 +647,22 @@ $m$ 送到新标记 $g$。要求 $g∘t=m∘f$，两幅像只在这些共同标�
   给出同时放置、交错次序和两列的拉回等式。输入图须在所读的模型中有编码。
   双坐标运动现在由递归产生。两个连续系统的实现本身尚未给出 $κ^{++}$ 条完整路径。
 
+### 同一座塔在 κ 时刻的双端点
+
+对不可数正则基数 $κ$，令 $θ=κ^+$。两个序数 $δ,γ$ 能在时刻 $κ$
+同时作为标记的定义域，当且仅当 $δ<θ$ 且 $γ<θ$。第一个坐标正好是 $κ$，
+第二个坐标 $ξ$ 满足 $κ<ξ<θ$。这一结论允许 $δ$ 和 $γ$ 的大小次序任意，
+也允许空标记。标记是到相应行内的序嵌入，并不要求行的序型恰为标记的长度。
+
+* [对象定理](../InfinitaryCombinatorics/Constructible/MorassTwoPairTop.lean)
+  允许预先给定两个连续比较锥，甚至指定已完成的早期序列和两张表。
+  [改变大小界](../Jensen/MorassTwoPairGrowth.lean)保留旧表及两列坐标。
+  [端点记录](../Jensen/MorassTwoPairCap.lean)把旧比较和指向两个新坐标的比较都放在扩充后的同一对表中。
+* [原生接口](../InfinitaryCombinatorics/Constructible/MorassTwoPairEndpoint.lean)
+  在所有旧时刻对以及各旧时刻到终点之间，同时给出两个拉回方块。
+  [在 L 中读出](../InfinitaryCombinatorics/Constructible/MorassTwoPairEndpointL.lean)时使用 L 内部的后继基数。
+  塔可以随输入的两个锥改变。
+
 ### 哪些初段不能用
 
 [行宽分离](../Jensen/MorassTwoWidthGap.lean)给出 ZFC 中的必要条件。
@@ -1482,6 +1498,24 @@ are cofinal, as are the selected physical stages.
   gives interleaving and both pullback identities for diagrams coded in
   the model. The paired motion is now constructed. Realizing two diagrams
   alone does not give $κ^{++}$ full paths.
+
+### Two endpoints at time κ in a common tower
+
+Let $κ$ be uncountable regular and $θ=κ^+$. Ordinals $δ,γ$ occur jointly
+as domains of marks at time $κ$ exactly when both are below $θ$. The
+first coordinate is $κ$ and the second satisfies $κ<ξ<θ$. The order of
+the two sizes is unrestricted and empty marks are allowed. A mark embeds
+into the row, whose full order type may be larger.
+
+* The [object theorem](../InfinitaryCombinatorics/Constructible/MorassTwoPairTop.lean)
+  allows two prescribed continuous cones and even a previously chosen run and
+  tables. [Changing the bound](../Jensen/MorassTwoPairGrowth.lean) preserves
+  the earlier tables and both lists of coordinates. The [endpoint record](../Jensen/MorassTwoPairCap.lean)
+  keeps all old comparisons and all comparisons to the two endpoints in the same extended tables.
+* The [native interface](../InfinitaryCombinatorics/Constructible/MorassTwoPairEndpoint.lean)
+  gives both pullbacks between earlier sites and from each earlier site to the endpoint.
+  The [reading in L](../InfinitaryCombinatorics/Constructible/MorassTwoPairEndpointL.lean)
+  uses the internal successor cardinal. The tower may depend on the two input cones.
 
 ### Obstruction to a shared initial segment
 

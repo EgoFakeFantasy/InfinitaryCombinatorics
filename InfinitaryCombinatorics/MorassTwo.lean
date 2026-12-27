@@ -37,6 +37,7 @@ import InfinitaryCombinatorics.Constructible.MorassTwoNativeTwinShift
 import InfinitaryCombinatorics.Constructible.MorassTwoNativeWindow
 import InfinitaryCombinatorics.Constructible.MorassTwoNativeClosedMarks
 import InfinitaryCombinatorics.Constructible.MorassTwoNativePair
+import InfinitaryCombinatorics.Constructible.MorassTwoPairEndpointL
 import InfinitaryCombinatorics.Principles.MorassTwo.WidthGap
 import InfinitaryCombinatorics.Principles.MorassTwo.Slide
 import MorassTwoFinite
@@ -163,6 +164,8 @@ import MorassTwoFinite
   the two pullback squares on the same upper leg at every earlier site.
 * `pairLaw_in_L_derives` constructs a common tower for two continuous
   ordinal diagrams of the same length at most κ, with simultaneous pullbacks.
+* `pairTopLaw_in_L_derives` realizes both cone tips at time κ and
+  computes their joint spectrum with respect to the successor cardinal in L.
 * `Jensen.MorassTwo.bounded_in_L_derives_iff` reduces the existence
   statement to one using proper stages and bounded pieces.
 
