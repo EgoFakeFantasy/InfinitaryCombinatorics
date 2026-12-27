@@ -5380,4 +5380,20 @@ example : Consistent Joint.strongTheory →
 #print axioms Lifted.Tables.hom
 #print axioms Joint.consistent_homomorphisms
 end
+
+-- All internal finite assignment trees, over the same earlier generic.
+section
+open Cubical.Ramsey.Relative.Alternating.Cuts Object CountableModels.SetForcing
+variable {M : Structure.{1}} {k w : M.Domain} (T : Lifted M k w) (C : T.Tables)
+example : C.target.Closed T.D.U := C.target_closed
+example (π : Hom C.marking) : C.AllFiniteTrees π := C.all_finite_trees π
+example (A : Joint.Mixed M) : A.Assignments := A.assignments
+example : Consistent Joint.strongTheory →
+    ∃ (N : Structure.{1}) (A : Joint.Mixed N), N.Models Joint.strongTheory ∧
+      N.Models Joint.preparedTheory ∧ GenericExtension N A.N ∧ A.N.Models Joint.common ∧
+      A.Assignments := Joint.consistent_assignments
+#print axioms Hom.finite_meet
+#print axioms Lifted.Tables.common
+#print axioms Joint.consistent_assignments
+end
 end InfinitaryCombinatorics.Formalizations.CHBracket

@@ -165,6 +165,10 @@
 * [MarkedSequence](MarkedSequence.lean) 在地模型内同时选取相容的决定表，包括极限截面。[MarkedHom](MarkedHom.lean) 由其各列构造函数图。
 * [CutSubalgebra](CutSubalgebra.lean) 以取迹和逆像辨认初段子代数。[CutProjection](CutProjection.lean) 给出最小上投影的有界公式。[CutRestrictions](CutRestrictions.lean) 证明 $\mathrm{pr}(\pi(b))\le\pi(\mathrm{pr}(b))$，并给出向首个截面转移的判据。
 
+### 同一较早泛型上的有限赋值
+
+[MixedAssignments](MixedAssignments.lean) 将第 3 节同时延续论证的布尔部分接入相对一致性构造。树、后继集和有限交都在地模型中解释，允许模型内部有限而外部无限的赋值树。`CutBackward` 与 `CutSmaller` 证明反向归纳及所得值对第二个超幂模型的封闭性，`CutCommonGeneric` 在同一较早泛型上为每个子节点取得满足要求的延续。根节点的第一坐标也有相应结论。把各锥上的延续拼回一个保持分裂层的 Sacks 条件仍是另一步。
+
 ### 仅用可数封闭性
 
 [LocalMeasures](LocalMeasures.lean) 中的 `Ramsey.SectionNine` 对每个 $a\in H(\kappa^+)$ 要求一个大小为 $\kappa$、包含 $a,\kappa,V_\kappa$ 的传递模型。它满足含收集的 $\mathsf{ZFC}^-$ 和良序原则，对外部 $\omega$ 序列封闭，并带有非主、内部 $\kappa$ 完备、内部正规且弱顺从的测度。[ModelMeasure](ModelMeasure.lean) 要求每个测度一集合属于源模型。完备性和取迹只对图属于源模型的序列量化。[LocalResult](LocalResult.lean) 给出 `Object.Unordered.sectionNine`、`sectionNine_independence` 和 `local_exists`。
@@ -352,6 +356,10 @@ In [MixedContinuum](MixedContinuum.lean), `consistent_continuum` constructs a ge
 * [InternalMaximal](InternalMaximal.lean) constructs maximal chains by internal ordinal recursion. [MarkedExtension](MarkedExtension.lean) adjoins a new decision to a filter compatible with the marks. [MarkedDecision](MarkedDecision.lean) projects an obstruction to the current cut to obtain the exact complement law.
 * [MarkedSequence](MarkedSequence.lean) chooses the coherent tables in the ground, including at limit cuts. [MarkedHom](MarkedHom.lean) turns their columns into the required function graph.
 * [CutSubalgebra](CutSubalgebra.lean) identifies the initial subalgebras by trace and inverse image. [CutProjection](CutProjection.lean) gives a bounded formula for the least upper projection. [CutRestrictions](CutRestrictions.lean) proves $\mathrm{pr}(\pi(b))\le\pi(\mathrm{pr}(b))$ and the transfer to the first cut.
+
+### Finite assignments over one earlier generic
+
+[MixedAssignments](MixedAssignments.lean) connects the Boolean part of the simultaneous extension argument in Section 3 to the consistency construction. Trees, successor sets and finite meets are interpreted in the ground model, including trees that are internally finite but externally infinite. `CutBackward` and `CutSmaller` prove the backward induction and closure of its values in the second ultrapower. `CutCommonGeneric` supplies a continuation for each child over the same earlier generic, with a corresponding statement at the first coordinate of the root. Amalgamating the continuations on Sacks cones while preserving splitting levels is a separate step.
 
 ### Countably closed sources
 
