@@ -38,6 +38,7 @@ import InfinitaryCombinatorics.Constructible.MorassTwoNativeWindow
 import InfinitaryCombinatorics.Constructible.MorassTwoNativeClosedMarks
 import InfinitaryCombinatorics.Constructible.MorassTwoNativePair
 import InfinitaryCombinatorics.Constructible.MorassTwoPairEndpointL
+import InfinitaryCombinatorics.Constructible.MorassTwoRungL
 import InfinitaryCombinatorics.Principles.MorassTwo.WidthGap
 import InfinitaryCombinatorics.Principles.MorassTwo.Slide
 import MorassTwoFinite
@@ -166,6 +167,8 @@ import MorassTwoFinite
   ordinal diagrams of the same length at most κ, with simultaneous pullbacks.
 * `pairTopLaw_in_L_derives` realizes both cone tips at time κ and
   computes their joint spectrum with respect to the successor cardinal in L.
+* `horizontalLimitLaw_in_L_derives` constructs all horizontal maps
+  between the two terminal coordinates from their unique earlier histories.
 * `Jensen.MorassTwo.bounded_in_L_derives_iff` reduces the existence
   statement to one using proper stages and bounded pieces.
 

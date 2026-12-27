@@ -663,6 +663,25 @@ $m$ 送到新标记 $g$。要求 $g∘t=m∘f$，两幅像只在这些共同标�
   [在 L 中读出](../InfinitaryCombinatorics/Constructible/MorassTwoPairEndpointL.lean)时使用 L 内部的后继基数。
   塔可以随输入的两个锥改变。
 
+### 两列之间的全部水平映射
+
+固定先前构造的同一座塔。给定两个时刻之间的上层边，同时跟踪
+两个严格低于源顶层的坐标。对源坐标间的**每一条**水平映射，
+它的像只依赖这两对坐标和时刻。这个操作是单射，与复合相容。
+
+* [点的拉回](../Jensen/MorassTwoNaturalSquare.lean)也适用于带末行的下层表。
+  [同一条上层边](../Jensen/MorassTwoRungComposition.lean)给出两个标记的拉回
+  和所有水平映射的拉回。第一个坐标的点映射本身是水平映射。
+* 在每个极限时刻，包括最后的 $κ$，任意终点水平映射都从某个较早时刻来。
+  [分解](../Jensen/MorassTwoRungLimit.lean)和上层初段相同定理确定
+  它在之后每个时刻的唯一代表。[内部替换](../Jensen/MorassTwoRungHistory.lean)
+  沿最早出现的时刻起的整个尾段收集代表，再把所有映射收成[一张表](../Jensen/MorassTwoRungAtLimit.lean)。
+* 给定塔上的[连续性定理](../Jensen/MorassTwoRailLaw.lean)可在 ZF 中推导。
+  [构造定理](../InfinitaryCombinatorics/Constructible/MorassTwoRailLaw.lean)在 ZFC 中实现这两个锥，
+  同时得到端点 $κ$ 到 $ξ$ 的整个水平映射族。两者都有 ZF 中相对化到 L 的证明。
+  [原生读法](../InfinitaryCombinatorics/Constructible/MorassTwoRungL.lean)
+  对模型内该族的全部成员量化。仍须另证大批不同路径能共用同一座塔。
+
 ### 哪些初段不能用
 
 [行宽分离](../Jensen/MorassTwoWidthGap.lean)给出 ZFC 中的必要条件。
@@ -1516,6 +1535,30 @@ into the row, whose full order type may be larger.
   gives both pullbacks between earlier sites and from each earlier site to the endpoint.
   The [reading in L](../InfinitaryCombinatorics/Constructible/MorassTwoPairEndpointL.lean)
   uses the internal successor cardinal. The tower may depend on the two input cones.
+
+### All horizontal maps between the two columns
+
+Fix the same tower as above. Follow two coordinates strictly below the
+source top along an upper leg. Every horizontal map between them has an
+image independent of the leg once the times and coordinates are fixed.
+The resulting action is injective and respects composition.
+
+* [Point reflection](../Jensen/MorassTwoNaturalSquare.lean) also applies to
+  lower tables with a last row. [One upper leg](../Jensen/MorassTwoRungComposition.lean)
+  gives the two mark pullbacks and the pullbacks for all horizontal maps.
+  The first point map is itself a horizontal map.
+* At each limit site, including the final $κ$, every terminal horizontal
+  map comes from an earlier site. [Factorization](../Jensen/MorassTwoRungLimit.lean)
+  and upper agreement force its unique representative at every later site.
+  [Internal replacement](../Jensen/MorassTwoRungHistory.lean) collects the
+  entire tail from the first occurrence and then [one table](../Jensen/MorassTwoRungAtLimit.lean)
+  collects the histories of all the maps.
+* The [continuity theorem](../Jensen/MorassTwoRailLaw.lean) on a given tower
+  is derivable in ZF. The [construction](../InfinitaryCombinatorics/Constructible/MorassTwoRailLaw.lean)
+  in ZFC realizes both cones with the whole family from $κ$ to $ξ$.
+  Both have proofs relativized to L over ZF. The [native reading](../InfinitaryCombinatorics/Constructible/MorassTwoRungL.lean)
+  quantifies over every member of the coded family. Simultaneously realizing
+  a large family of distinct paths on one tower remains a separate problem.
 
 ### Obstruction to a shared initial segment
 
