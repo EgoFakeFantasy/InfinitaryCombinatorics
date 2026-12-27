@@ -723,6 +723,24 @@ $d\in G_{κξ}$ 和严格递增的 $g:γ\to φ_κ$，使每个 $g(i)$
   可直接使用给定的连续序数图。[序数读法](../InfinitaryCombinatorics/Constructible/MorassTwoNativeAnchor.lean)
   保留两个坐标及三张函数图。这里先给定 $γ$ 再选塔。
 
+### 同一条水平映射上的任意子序
+
+先固定 $γ<κ^+$。可以一次选好连续图 $C$、塔、水平映射
+$d\in G_{κξ}$、标记 $g:γ\to φ_κ$、$q=d\circ g$ 和备用点列 $v$。
+随后给出任意内部序嵌入 $m:δ\to γ$，令 $p=g\circ m$，
+在 $\operatorname{ran}(m)$ 上取 $t=q$，其余位置取 $t=v$。于是
+
+$$d(x)=t(j)\iff \exists i\ (p(i)=x\land m(i)=j).$$
+
+* [子序的逐层限制](../Jensen/MorassTwoViewSlices.lean)把 $C$ 的秩函数沿 $m$
+  拉回，得到以 $m$ 收尾、每个比较方块都是拉回的连续图。
+* [备用点](../Jensen/MorassTwoGapSlot.lean)取在 $d(g(j))$ 之下，严格大于
+  所有更早的 $d$ 值，且是满足该条件的最小点。[切换](../Jensen/MorassTwoSwitchSquare.lean)
+  后的 $t$ 严格递增。两列标记唯一确定，反过来也唯一确定 $m$。
+* [对象推导](../InfinitaryCombinatorics/Constructible/MorassTwoUniversalLaw.lean)
+  与[双向读法](../InfinitaryCombinatorics/Constructible/MorassTwoNativeUniversal.lean)
+  保留同一组图。在 $L$ 里量化的是 $L$ 编码的嵌入。塔仍然可以依赖 $γ$。
+
 ### 哪些初段不能用
 
 [行宽分离](../Jensen/MorassTwoWidthGap.lean)给出 ZFC 中的必要条件。
@@ -1647,6 +1665,28 @@ converse $γ<θ$.
 * The [ZFC construction and its relativization to L over ZF](../InfinitaryCombinatorics/Constructible/MorassTwoAnchorLaw.lean)
   accept a prescribed continuous ordinal diagram. The [native reading](../InfinitaryCombinatorics/Constructible/MorassTwoNativeAnchor.lean)
   retains both coordinates and the three graphs. The tower can depend on $γ$.
+
+### All suborders on a single horizontal map
+
+Fix $γ<κ^+$. Choose a continuous diagram $C$, a tower, a horizontal
+map $d\in G_{κξ}$, the marks $g:γ\to φ_κ$ and $q=d\circ g$, and
+a second sequence $v$. Given any internal order embedding $m:δ\to γ$,
+put $p=g\circ m$ and let $t$ agree with $q$ on $\operatorname{ran}(m)$
+and with $v$ elsewhere. Then
+
+$$d(x)=t(j)\iff \exists i\ (p(i)=x\land m(i)=j).$$
+
+* [Restriction at each site](../Jensen/MorassTwoViewSlices.lean) pulls
+  the rank function for $C$ back along $m$. This gives a continuous
+  diagram with comparison squares that are pullbacks, ending in $m$.
+* The [unused point](../Jensen/MorassTwoGapSlot.lean) below $d(g(j))$
+  is the least point strictly above every earlier value of $d$.
+  [Switching](../Jensen/MorassTwoSwitchSquare.lean) preserves strict
+  increase. Each embedding determines the pair of marks and conversely.
+* The [object derivations](../InfinitaryCombinatorics/Constructible/MorassTwoUniversalLaw.lean)
+  and [native equivalence](../InfinitaryCombinatorics/Constructible/MorassTwoNativeUniversal.lean)
+  retain all the graphs. In $L$ the quantifier ranges over embeddings
+  coded in $L$. The tower may depend on $γ$.
 
 ### Obstruction to a shared initial segment
 

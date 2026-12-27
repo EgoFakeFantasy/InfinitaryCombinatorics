@@ -44,6 +44,7 @@ import MorassTwoPairTopLaw
 import MorassTwoRailLaw
 import MorassTwoBranchLaw
 import MorassTwoAnchorLaw
+import MorassTwoUniversalLaw
 import MorassTwoCriterion
 import MorassTwoExtension
 import MorassTwoFinite
@@ -2007,6 +2008,31 @@ run_elab do
     `InfinitaryCombinatorics.Jensen.MorassTwo.AnchorSites_d.limit_gaps,
     `InfinitaryCombinatorics.Jensen.MorassTwo.PairCap_d.anchor_path,
     `InfinitaryCombinatorics.Jensen.MorassTwo.AnchoredDiagram_d.top,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.RankSlice_d.pull_rank,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.SliceRestriction_d.make,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.SliceRestriction_d.unique,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.SliceRestriction_d.square,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.SliceRestriction_d.last,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.SliceViewEntry_d.read,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.SliceViewEntry_d.unique,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.SliceTable.view,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.full_plan,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.ArrowGap_d.first_slot,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.FirstSlot_d.missed,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.MarkGaps_d.slots,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.switch_mark,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.SwitchMark_d.between,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.BetweenMarks_d.read,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.BetweenMarks_d.arrow,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.SwitchMark_d.pullback,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.MarkPullback_d.recover,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.GapSlots_d.realize,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.MarkGaps_d.every,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.Display_d.unique,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.Display_d.reflect,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.universalLegLaw_derives,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.UniversalRow_d.view,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.AnchorTop_d.universal,
     `InfinitaryCombinatorics.Jensen.MorassTwo.prepare_derives,
     `InfinitaryCombinatorics.Jensen.MorassTwo.prepare_in_L_derives,
     `InfinitaryCombinatorics.Jensen.MorassTwo.levelTest_derives,
