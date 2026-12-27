@@ -60,7 +60,7 @@ theorem top_unique (l : P.Row i B R) (u : TreeTop_d I B R s) (v : TreeTop_d I B 
   exact (uniq _ _ _ ((raw_iff P.z).mpr a)).2.2.trans
     (uniq _ _ _ ((raw_iff P.z).mpr b)).2.2.symm
 
-theorem layer_unique (P : Run S κ)
+theorem layer_unique
     (l : Layer_d I P.F P.G i j B R D V t)
     (u : Layer_d I P.F P.G i δ X Y E H s) :
     j = δ ∧ B = X ∧ R = Y ∧ D = E ∧ V = H ∧ t = s := by

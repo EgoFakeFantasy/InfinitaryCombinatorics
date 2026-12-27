@@ -32,6 +32,7 @@ import Formalizations.CHBracket.MixedCombine
 import Formalizations.CHBracket.MixedRootOrder
 import Formalizations.CHBracket.TreeGradesTop
 import Formalizations.CHBracket.FactorIdentity
+import Formalizations.CHBracket.GradedReduction
 
 /-!
 # The square-bracket question at the second uncountable cardinal

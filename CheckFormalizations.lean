@@ -5668,4 +5668,23 @@ example (sacks : J.SacksFiber) (d : S.SuccessorOf n m)
 #print axioms Blend.Transition.guard_cover
 #print axioms Blend.layer
 end
+
+-- The graded relations are captured together with the coloring.
+section
+open Object
+variable {M : Structure.{1}} {A : Joint.Mixed M} {d : M.Domain} {c : A.N.Domain}
+
+example (h : A.Strong) : A.GradedTests := A.graded_tests h
+
+example {t : A.Setup d c} (g : t.GradingData) :
+    ∃ j, A.N.mem j (A.e t.T.κ₁) ∧ A.N.SuccessorOf j (A.e A.length) ∧
+      g.actual.Rules (A.e A.length) j :=
+  g.first_successor
+
+#print axioms Cubical.Ramsey.Relative.Alternating.Cuts.Grading.gradeSystem
+#print axioms Joint.Mixed.graded_setup
+#print axioms Joint.consistent_graded
+#print axioms Joint.derive_graded
+#print axioms Joint.via_graded
+end
 end InfinitaryCombinatorics.Formalizations.CHBracket
