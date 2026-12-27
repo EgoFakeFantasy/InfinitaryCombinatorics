@@ -1,4 +1,4 @@
-import MorassTwoSingleGuide
+import MorassTwoSinglePoint
 
 /-! # Room below a later row from a fixed point and a reset
 
@@ -72,18 +72,21 @@ theoremₛ Transport.bounds_of_later_fixed (ctx : Transport Z V H J R)
   obtain ⟨_,pt,u⟩ := bound
   exact ⟨j,c,f,_,m,pt,fun _ _ h => Or.inr (u _ _ h)⟩
 
-theoremₛ SingleMotion_d.bounds (h : SingleMotion_d V H N J P)
-    (st : Limit Z V H) (tab : MotionTable_d V H P R) (resets : ResetsAt_d V H) :
-    RowBounds_d V J R := by
-  have ctx := h.transport st tab
+theoremₛ RisingTrack.bounds (h : RisingTrack V H N J P R)
+    (ctx : Transport Z V H J R) (resets : ResetsAt_d V H) : RowBounds_d V J R := by
   apply ctx.bounds_of_later_fixed resets
   intro i a
   obtain ⟨l,b,il⟩ := ctx.cofinal _ (ctx.sub _ a)
-  obtain ⟨x,ix⟩ := h.1.1.get a
-  obtain ⟨_,ly⟩ := h.1.1.get b
+  obtain ⟨x,ix⟩ := h.climb.1.get a
+  obtain ⟨_,ly⟩ := h.climb.1.get b
   refine ⟨l,b,il,?_⟩
   intro j c f m
-  obtain ⟨_,jz⟩ := h.1.1.get c
-  exact ⟨x,(h.step tab m ly jz).1 _ ((h.1.1.strict ix ly).mp il)⟩
+  obtain ⟨_,jz⟩ := h.climb.1.get c
+  exact ⟨x,(h.step m ly jz).1 _ ((h.climb.1.strict ix ly).mp il)⟩
+
+theoremₛ SingleMotion_d.bounds (h : SingleMotion_d V H N J P)
+    (st : Limit Z V H) (tab : MotionTable_d V H P R) (resets : ResetsAt_d V H) :
+    RowBounds_d V J R :=
+  (h.rising tab).bounds (h.transport st tab) resets
 
 end InfinitaryCombinatorics.Jensen.MorassTwo

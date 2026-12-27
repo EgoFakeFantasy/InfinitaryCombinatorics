@@ -2561,6 +2561,53 @@ example : Derives ZF (Jensen.Thinning.inL Jensen.MorassTwo.twinLaw) :=
 #print axioms InfinitaryCombinatorics.Constructible.Ordinals.joint_extension
 #print axioms InfinitaryCombinatorics.Constructible.Ordinals.Represents.mark_pullback
 
+open YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project in
+example : Derives ZFC Jensen.MorassTwo.twinShiftLaw :=
+  Jensen.MorassTwo.twinShiftLaw_derives
+
+open YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project in
+example : Derives ZF (Jensen.Thinning.inL Jensen.MorassTwo.twinShiftLaw) :=
+  Jensen.MorassTwo.twinShiftLaw_in_L_derives
+
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.no_drop_at_gaps
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.RisingTrack.below
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.RisingTrack.terminal
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.SingleMotion_d.rising
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.tagged_graph
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.RisingTrack.bounds
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.OpenTower_d.reset_view
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.OpenTower_d.marked_view
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Shift_d.pivots
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.PivotRun_d.row_transport
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.PivotRun_d.fold
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TagStep_d.compose
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TagBasis_d.unique
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.tag_table
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TagBasis_d.transport
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TagBasis_d.guide
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.tag_pair
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TwinGap_d.tagged
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TwinMotion_d.points
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TwinMotion_d.basis
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TwinMotion_d.select
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TwinTrack.lower
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TwinTrack.higher
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TwinTrack.terminal
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TwinTrack.finish
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TwinMotion_d.complete
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TwinChange_d.link
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TwinShift_d.motion
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TwinMotion_d.shift
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TwinShift_d.pivots
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.OpenTower_d.twin_front
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Approached_d.pair
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.LimitProjection.twin_iff
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.OpenTower_d.twin_test
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.twinShiftLaw_derives
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.twinShiftLaw_in_L_derives
+#print axioms InfinitaryCombinatorics.Constructible.Drawing.shiftsTwo_iff
+#print axioms InfinitaryCombinatorics.Constructible.Drawing.terminal_two
+
 #print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TraceComparison.club
 #print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TraceComparison.width_gap
 #print axioms InfinitaryCombinatorics.Jensen.MorassTwo.System_d.width_gap

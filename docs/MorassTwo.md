@@ -574,6 +574,24 @@ $m$ 送到新标记 $g$。要求 $g∘t=m∘f$，两幅像只在这些共同标�
   双向保留同一批内部见证。要去掉第一项，需要 $G(u)⊆p[G(t)]$。
 * 这是两次移动的一次共同延拓。沿共尾多次双坐标移动取极限还需要控制继承的跳跃。
 
+### 两条共尾轨迹的投影极限
+
+给定开塔、根、共尾的底部移动和两条同指标轨迹，在每对指标之间只要求
+有一条实际的上层嵌入，层映射恰在这两个坐标跳跃且实现指定读值。
+[投影定理](../InfinitaryCombinatorics/Constructible/MorassTwoProjectedTwin.lean)
+在 ZFC 及 L 中构造窄的投影终行，不要求指标具有不可数共尾性。
+
+* [选取映射](../Jensen/MorassTwoTagTable.lean)使用可变的序数标号集。
+  若像上的标号双向保持且所有跳跃都有标号，最小分歧点给出唯一性，
+  复合封闭给出同一套相容映射。不需要预先选出相容的见证。
+* 旧高度为 $N$ 时，[终端映射](../Jensen/MorassTwoTwinArrival.lean)
+  的跳跃值恰好是 $N$ 与同一个 $ξ>N$。
+  [原生读回](../InfinitaryCombinatorics/Constructible/MorassTwoNativeTwinShift.lean)
+  使用同一条腿的两个像和完整跳跃集。
+* [提升判据](../Jensen/MorassTwoTwinFront.lean)把所有列的良序检验约化到这两列。
+  第一列可直接检查水平链上的保序标号，第二列仍须证明竖向直极限良序。
+  这里给出的是指定投影的充要条件，未假定或推出任意一对轨迹都能提升。
+
 ### 哪些初段不能用
 
 [行宽分离](../Jensen/MorassTwoWidthGap.lean)给出 ZFC 中的必要条件。
@@ -1318,6 +1336,28 @@ Its [level map](../Jensen/MorassTwoTwinLeg.lean) has jump set exactly $\{x,z\}$.
   when $G(u)⊆p[G(t)]$.
 * This gives a single joint extension. Limits of cofinally many such moves
   still require control of the inherited jumps.
+
+### Projected limit of two cofinal tracks
+
+Start with an open rooted tower, cofinal bottom moves and two tracks on
+the same indices. At each pair of indices require an actual upper leg
+realizing the prescribed images with exactly these two level jumps.
+The [projection theorem](../InfinitaryCombinatorics/Constructible/MorassTwoProjectedTwin.lean)
+constructs a narrow final row in ZFC and in L, including countable cofinality.
+
+* [Selection](../Jensen/MorassTwoTagTable.lean) works with varying sets of
+  ordinal labels. If labels are preserved and reflected on the image and
+  cover all jumps, a least discrepancy gives uniqueness. Closure under
+  composition forces coherence without a prior choice of compatible witnesses.
+* With old height $N$, the [terminal legs](../Jensen/MorassTwoTwinArrival.lean)
+  jump exactly to $N$ and a common $ξ>N$. The
+  [native equivalence](../InfinitaryCombinatorics/Constructible/MorassTwoNativeTwinShift.lean)
+  reads both images and the full gap set from the same leg.
+* The [lift criterion](../Jensen/MorassTwoTwinFront.lean) reduces the
+  well-order test for all columns to those two. The first can be tested
+  by an order guide on the horizontal chain. The second still needs a
+  well-founded vertical limit. This is an equivalence for the chosen
+  projection. It does not assert that every pair of tracks lifts.
 
 ### Obstruction to a shared initial segment
 
