@@ -16,6 +16,7 @@ import InfinitaryCombinatorics.Constructible.MorassTwoDirectPresentation
 import InfinitaryCombinatorics.Constructible.MorassTwoJumpOrder
 import InfinitaryCombinatorics.Constructible.MorassTwoIndividualRank
 import InfinitaryCombinatorics.Constructible.MorassTwoRankFilter
+import InfinitaryCombinatorics.Constructible.MorassTwoEndpointPresentation
 import InfinitaryCombinatorics.Principles.MorassTwo.WidthGap
 import InfinitaryCombinatorics.Principles.MorassTwo.Slide
 import MorassTwoFinite
@@ -88,6 +89,10 @@ import MorassTwoFinite
   coordinate comparisons, even across different narrow diagrams.
   `initialRanks_in_L_derives` realizes every rank below κ⁺.
   `firstBoundary_derives` tests κ⁺ by a single climbing mark.
+* `endpointConstruction_in_L_derives` lifts an ordinary morass in L.
+  The induced row at x has width x+1. The identity path has rank θ = κ⁺,
+  and all ranks through θ occur in one diagram. The completed system
+  has last width θ+1, the ordinal successor.
 * `Jensen.MorassTwo.bounded_in_L_derives_iff` reduces the existence
   statement to one using proper stages and bounded pieces.
 

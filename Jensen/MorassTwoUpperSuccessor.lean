@@ -23,7 +23,7 @@ variable {ω κ θ α β γ δ ξ η ζ ι τ σ μ ν a b c d e f g h i j k l m
   A B C D E F G H I J K L N P Q R S T U V W X Y Z' a' b' c' d' e' f' g' h' i' j' k' x' y' z' : M.Domain}
 variable {Z : M.Models ZF}
 
-private theoremₛ few_pairs (base : Base Z ω κ) (u : Few_d (pairs Z) κ E)
+theoremₛ few_pairs (base : Base Z ω κ) (u : Few_d (pairs Z) κ E)
     (v : Few_d (pairs Z) κ R) (prod : M.IsCartesianProduct (pairs Z) P E R) :
     Few_d (pairs Z) κ P := by
   obtain ⟨_,ik,p⟩ := u
