@@ -1033,6 +1033,12 @@ private def requiredCHBracket : Array Lean.Name := #[
     `InfinitaryCombinatorics.Formalizations.CHBracket.Cubical.Ramsey.Relative.Alternating.Cuts.ReadingRows.Readout.bound,
     `InfinitaryCombinatorics.Formalizations.CHBracket.Cubical.Ramsey.Relative.Alternating.Cuts.ReadingRows.RootFilter.readout,
     `InfinitaryCombinatorics.Formalizations.CHBracket.Cubical.Ramsey.Relative.Alternating.Cuts.ReadingRows.RootFilter.fuse,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Cubical.Ramsey.Relative.Alternating.Cuts.TailSystem.keep_trans,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Cubical.Ramsey.Relative.Alternating.Cuts.TailSystem.keep_interval,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Cubical.Ramsey.Relative.Alternating.Cuts.TailSystem.eventually,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.Mixed.Setup.Product.sequence_table,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.Mixed.Setup.Product.table_chain,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.Mixed.Setup.Product.quotient_fusion,
     `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.answer]
 
 private def requiredUniversalNull : Array Lean.Name := #[

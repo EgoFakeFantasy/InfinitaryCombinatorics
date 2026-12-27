@@ -5733,4 +5733,19 @@ example {g : Grades π w} (f : RootFilter π α G) (h : Chain g α G F) :
 #print axioms Cuts.ReadingRows.Readout.bound
 #print axioms Cuts.ReadingRows.RootFilter.fuse
 end
+
+-- The extension may contain new sequences of representatives.
+section
+open Cubical.Ramsey.Relative.Alternating
+open Object
+variable {M : Structure.{1}} {A : Joint.Mixed M} {d : M.Domain} {c : A.N.Domain}
+
+example {t : A.Setup d c} (P : t.Product) (g : t.GradingData) (h : t.Coded g) :
+    P.system.Fusion g.actual :=
+  P.quotient_fusion h
+
+#print axioms Cuts.TailSystem.keep_interval
+#print axioms Joint.Mixed.Setup.Product.sequence_table
+#print axioms Joint.Mixed.Setup.Product.quotient_fusion
+end
 end InfinitaryCombinatorics.Formalizations.CHBracket
