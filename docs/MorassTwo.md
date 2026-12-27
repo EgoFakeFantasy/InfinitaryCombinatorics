@@ -333,6 +333,26 @@ $\kappa$ 和任意内部请求表 $P$，同时构造长度为 $\kappa$ 的下表
 
 结论依赖下层末行满足原图公理。它把这项检验与上层的同步分开，尚未构造一般无限请求的下层末行。
 
+### 在可数共尾极限也能保留的映射族
+
+在水平图的共尾多行之间选取满足复合律的[映射](../Jensen/MorassTwoTransport.lean)。
+这里有两项独立的条件。
+
+1. 对选定的 $f:i→j$ 与 $g:j→k$，若 $z<f(x)$ 且 $z$ 不在 $f$ 的值域中，则 $g(z)=z$。
+   只用这项条件，在 ZF 内就能证明最终沿所选映射前进的路径构成良序。
+   [初段论证](../Jensen/MorassTwoMobileSegment.lean)从非空路径集中任取一条。
+   若在其起始行看不到集合中某条更低的路径，那条更低的路径将固定下来，
+   届时它以下的整段都能在同一行看见。因此总能在一行的标号中取最小值。
+2. 对每个标记行，存在一个更晚的标记行，其中有一个标号大于或等于该映射的全部像。
+   [共同界](../Jensen/MorassTwoCarryRoom.lean)保证整条箭头能进入末行。
+   若行宽和极限高度均小于不可数正则 $κ$，则[新行](../Jensen/MorassTwoTransportRows.lean)仍窄于 $κ$。
+
+来自各标记行的末箭头同时交换。略去任意有界初段后它们仍覆盖末行，
+所以每条末箭头的[空隙恰为先前空隙的并](../Jensen/MorassTwoLimitBindings.lean)。
+[双层延长](../InfinitaryCombinatorics/Constructible/MorassTwoTransportLift.lean)在上节条件下将这张下层图接回上层。
+[原生等价](../InfinitaryCombinatorics/Constructible/MorassTwoTransportArrows.lean)只对同一来源的指定箭头取并。
+以上定理不预设共尾性不可数，但要求已给出满足两项条件的映射族。
+
 ### 哪些初段不能用
 
 [行宽分离](../Jensen/MorassTwoWidthGap.lean)给出 ZFC 中的必要条件。
@@ -787,6 +807,29 @@ Suppose cofinally many successors move level zero to the current endpoint. The
   [native interface](../InfinitaryCombinatorics/Constructible/MorassTwoFlexibleTower.lean) reads back all incoming arrows on the same drawing.
 
 The last lower row must still satisfy the diagram axioms. Its construction for an infinite list of requests is a separate step.
+
+### A family of maps that survives limits of countable cofinality
+
+Choose [commuting maps](../Jensen/MorassTwoTransport.lean) between cofinally many marked horizontal rows.
+Two separate hypotheses enter the construction.
+
+1. For selected maps $f:i→j$ and $g:j→k$, require $g(z)=z$ whenever $z<f(x)$ and $z$ is outside the image of $f$.
+   This condition alone gives a well-order in ZF on the paths that eventually follow the chosen maps.
+   In the [initial segment argument](../Jensen/MorassTwoMobileSegment.lean), take a path in a nonempty set.
+   If a lower member is missing at its starting row, that lower path eventually stays fixed.
+   At that point the entire segment below it is represented on one row. Either way we can minimize on one row.
+2. From each mark, some later selected map must have its entire range bounded by a label of the target, allowing equality.
+   This [bound](../Jensen/MorassTwoCarryRoom.lean) lets the whole arrow enter the terminal row.
+   If the height and all widths are below an uncountable regular $κ$, the
+   [new row](../Jensen/MorassTwoTransportRows.lean) also has width below $κ$.
+
+All the terminal arrows commute, and their images cover the last row on every tail.
+Thus the [gaps are exactly the union of the earlier gaps](../Jensen/MorassTwoLimitBindings.lean).
+The [simultaneous lift](../InfinitaryCombinatorics/Constructible/MorassTwoTransportLift.lean) combines this
+row with the upper construction under the preceding hypotheses.
+The [native equivalence](../InfinitaryCombinatorics/Constructible/MorassTwoTransportArrows.lean)
+takes the union only over the selected arrows from the same source. These theorems accept countable cofinality
+and require the indicated system of maps as input.
 
 ### Obstruction to a shared initial segment
 
