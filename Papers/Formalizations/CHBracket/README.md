@@ -247,6 +247,8 @@
 
 **首个新坐标上的同时加强。** [TreeBranches](TreeBranches.lean) 在 Sacks 因子中用树并证明预稠密性和上确界性质。[FactorJoin](FactorJoin.lean) 和 [FactorSplit](FactorSplit.lean) 通过泛型扩张中的检验与模型内最大值原理把分裂和合并带回原后继行。[CutFirstSplit](CutFirstSplit.lean) 沿初等嵌入将极限指标处的有界规律用于临界点。[MixedBranches](MixedBranches.lean) 证明在首个新坐标已分开的两分支上，可将任意两个指定加强同时嵌入一个实际商条件。分级状态的代表按商的可分离化比较，[MixedRootOrder](MixedRootOrder.lean) 证明沿泛型根作限制保持这个等价类。
 
+**模型内的 Sacks 融合。** [TreeProtection](TreeProtection.lean) 用至多 $m$ 个标签覆盖到某个分裂点为止的分裂祖先（含自身），据此定义保留前 $m$ 级分裂。[TreeStable](TreeStable.lean) 证明逐级稳定的下降序列的交仍是完美树，且保留每个已经稳定的级数。这里的有限长度和序列都取自模型自己的 $ω$。[TreeSide](TreeSide.lean) 在第一个分裂点给出唯一的有序二分。[TreeGrades](TreeGrades.lean) 和 [TreeGradesTop](TreeGradesTop.lean) 证明对左右子树分别保留 $m$ 级再取上确界，等价于对原树保留 $m+1$ 级。
+
 ### 仅用可数封闭性
 
 [LocalMeasures](LocalMeasures.lean) 中的 `Ramsey.SectionNine` 对每个 $a\in H(\kappa^+)$ 要求一个大小为 $\kappa$、包含 $a,\kappa,V_\kappa$ 的传递模型。它满足含收集的 $\mathsf{ZFC}^-$ 和良序原则，对外部 $\omega$ 序列封闭，并带有非主、内部 $\kappa$ 完备、内部正规且弱顺从的测度。[ModelMeasure](ModelMeasure.lean) 要求每个测度一集合属于源模型。完备性和取迹只对图属于源模型的序列量化。[LocalResult](LocalResult.lean) 给出 `Object.Unordered.sectionNine`、`sectionNine_independence` 和 `local_exists`。
@@ -516,6 +518,8 @@ In [MixedFronts](MixedFronts.lean), `signed_of_fronts` proves the signed sequenc
 **Amalgamating two branches of the alternating iteration.** In [RowAmalgamation](RowAmalgamation.lean), `Blend.amalgamate` starts with two incompatible prefixes predense below a specified prefix. It mixes successor coordinates in the original name pools and takes internal unions of coherent rows at limits. The union of three original supports bounds the support throughout. The new condition has exactly the specified prefix. The branches are predense below it and are recovered by imposing their respective prefixes. [MixedCombine](MixedCombine.lean) transfers the bounded amalgamation law to both ultrapowers. Given the join at a cut it lifts the join to full conditions.
 
 **Simultaneous strengthening at the first new coordinate.** [TreeBranches](TreeBranches.lean) proves predensity and minimality of the tree union in the Sacks factor. [FactorJoin](FactorJoin.lean) and [FactorSplit](FactorSplit.lean) use generic tests and the internal maximum principle to recover joins and splitting in the original successor row. [CutFirstSplit](CutFirstSplit.lean) transfers the bounded law at limit indices to the critical point. [MixedBranches](MixedBranches.lean) embeds two arbitrary prescribed extensions into a single live quotient condition when the branches are separated at the first new coordinate. Graded representatives are compared in the separative modification of the quotient. [MixedRootOrder](MixedRootOrder.lean) proves that restricting to a prefix in the root generic preserves this equivalence class.
+
+**Sacks fusion inside the model.** [TreeProtection](TreeProtection.lean) counts splitting ancestors up to and including a node by covering them with at most $m$ labels. [TreeStable](TreeStable.lean) proves that the intersection of a decreasing sequence stabilizing at every grade is perfect and retains every stabilized grade. All finite lengths and the indexing sequence use the model's own $ω$. [TreeSide](TreeSide.lean) gives the unique ordered decomposition at the first split. [TreeGrades](TreeGrades.lean) and [TreeGradesTop](TreeGradesTop.lean) prove that keeping grade $m$ on each side and taking the join is equivalent to keeping grade $m+1$ on the parent.
 
 ### Countably closed sources
 

@@ -5631,4 +5631,23 @@ example (t : A.Setup d c) :
 #print axioms Joint.Mixed.Setup.Product.root_equiv
 #print axioms Pool.realize
 end
+
+-- Internal Sacks fusion over the model's own natural numbers.
+section
+open Cubical.Ramsey.Relative.Alternating
+open InfinitaryCombinatorics.CountableSupport
+variable {S : Structure.{1}} (Z : S.Models ZFC) {w B X A T E : S.Domain}
+
+example (hw : S.IsOmega w) (o : BinaryTree.Order (pairing Z) w B X A T false)
+    (h : S.MemberSubset E A) (f : Protected.Stable_d (pairing Z) w B E) :
+    ∃ x, S.mem x A ∧ (∀ y, S.mem y x ↔ ∀ q, S.mem q E → S.mem y q) ∧
+      Protected.Limit_d (pairing Z) w B E x :=
+  Protected.fusion Z hw o h f
+
+#print axioms Protected.sequence
+#print axioms Protected.sides_unique
+#print axioms Protected.descend
+#print axioms Protected.ascend_join
+#print axioms Protected.glue
+end
 end InfinitaryCombinatorics.Formalizations.CHBracket
