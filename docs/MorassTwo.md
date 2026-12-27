@@ -741,6 +741,27 @@ $$d(x)=t(j)\iff \exists i\ (p(i)=x\land m(i)=j).$$
   与[双向读法](../InfinitaryCombinatorics/Constructible/MorassTwoNativeUniversal.lean)
   保留同一组图。在 $L$ 里量化的是 $L$ 编码的嵌入。塔仍然可以依赖 $γ$。
 
+### 可数共尾极限处的区间判据
+
+[区间判据](../Jensen/MorassTwoRowIntervalLaw.lean)不要求指标 $H$ 的每个可数子集有界。
+固定一个投影，设下层高度 $N$ 是极限序数。在每个可能首先失去良序的坐标 $y$
+（即 `Exposed_d`）上，给列的一个子集配上相容、保序的序数标记。可以分别规定
+阶段和支撑的下界。下文的跳跃记录须同时超过这两个下界。
+
+* [末段](../Jensen/MorassTwoIntervalMinimum.lean)若没有最小元，取其中第一个
+  有标记的列 $t$。若没有标记，就取末段内产生跳跃记录的列 $t$。
+  在 $t$ 下方还能找到产生跳跃记录的 $r$，且 $[r,t)$ 没有标记。
+  因此只需检查这种区间的右端点。若每条记录都被某个标记从上方控制，
+  [只需检查有标记的端点](../Jensen/MorassTwoChargedIntervals.lean)。
+* 对每个待查端点固定一个 $x<y$。在共尾多个阶段，要求端点与下方同一区间的
+  每个点能经由 $x$ 的祖先一同行进。[共同像处的一致性](../Jensen/MorassTwoJointColumns.lean)
+  允许各对点使用不同箭头。对精确转移跳跃的比较方块，
+  [连续点](../Jensen/MorassTwoChargedLeg.lean)给出这个局部条件。
+* [双向读法](../InfinitaryCombinatorics/Constructible/MorassTwoIntervalL.lean)在原图上
+  检查箭头，保留模型编码的列和跳跃记录。ZF 证明满足判据的投影有诱导极限。
+  在 ZFC 下加上原来的小性、正则性和后继条件，还得到实际的小塔扩张。
+  上述结论仍要求逐行给出满足判据的标记与比较。
+
 ### 哪些初段不能用
 
 [行宽分离](../Jensen/MorassTwoWidthGap.lean)给出 ZFC 中的必要条件。
@@ -1687,6 +1708,32 @@ $$d(x)=t(j)\iff \exists i\ (p(i)=x\land m(i)=j).$$
   and [native equivalence](../InfinitaryCombinatorics/Constructible/MorassTwoNativeUniversal.lean)
   retain all the graphs. In $L$ the quantifier ranges over embeddings
   coded in $L$. The tower may depend on $γ$.
+
+### An interval test at limits of countable cofinality
+
+The [test](../Jensen/MorassTwoRowIntervalLaw.lean) does not require countable
+subsets of the index $H$ to be bounded. Fix a projection of limit lower
+height $N$. At each possible first failure of well ordering (`Exposed_d`),
+mark some columns coherently in ordinal order. Choose thresholds for
+the stage and support. A late jump record exceeds both thresholds.
+
+* In a [final segment](../Jensen/MorassTwoIntervalMinimum.lean) with no
+  least element take its first marked column $t$, or a column with a
+  late record if the segment contains no mark. There is a late record
+  at some $r<t$ with no marks in $[r,t)$. Only right endpoints of such
+  intervals need to be tested. If a mark bounds each late record from
+  above, [only marked endpoints remain](../Jensen/MorassTwoChargedIntervals.lean).
+* Fix $x<y$ for one such endpoint. Cofinally often the endpoint and
+  each lower point in the same interval must be read together through
+  the ancestor of $x$. [Agreement at common images](../Jensen/MorassTwoJointColumns.lean)
+  allows the arrow to depend on the pair. [Continuity](../Jensen/MorassTwoChargedLeg.lean)
+  in a comparison with exact jump transfer gives this local test.
+* The [native equivalence](../InfinitaryCombinatorics/Constructible/MorassTwoIntervalL.lean)
+  uses arrows of the original drawing and retains the columns and
+  records coded by the model. ZF gives an induced limit. In ZFC the
+  original smallness, regularity and successor hypotheses also give a
+  small tower extension. The markings and comparisons satisfying the
+  test still have to be supplied row by row.
 
 ### Obstruction to a shared initial segment
 

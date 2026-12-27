@@ -2996,6 +2996,58 @@ example : Derives ZF (Jensen.Thinning.inL Jensen.MorassTwo.universalLaw) :=
 #print axioms InfinitaryCombinatorics.Constructible.Ordinals.common_row_iff
 #print axioms InfinitaryCombinatorics.Constructible.Universe.universal_row_in_L_iff
 
+open YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project in
+example : Derives ZF Jensen.MorassTwo.rowIntervalLaw :=
+  Jensen.MorassTwo.rowIntervalLaw_derives
+
+open YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project in
+example : Derives ZF (Jensen.Thinning.inL Jensen.MorassTwo.rowIntervalLaw) :=
+  Jensen.MorassTwo.rowIntervalLaw_in_L_derives
+
+open YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project in
+example : Derives ZFC Jensen.MorassTwo.intervalLiftLaw :=
+  Jensen.MorassTwo.intervalLiftLaw_derives
+
+open YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project in
+example : Derives ZF (Jensen.Thinning.inL Jensen.MorassTwo.intervalLiftLaw) :=
+  Jensen.MorassTwo.intervalLiftLaw_in_L_derives
+
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.LimitProjection.transfer_read
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.LimitProjection.across_unique
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.LimitProjection.column_ancestor
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.JointAt_d.below
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.LimitProjection.across_order
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.LimitProjection.minimum_across
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.ColumnLabels_d.clear
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.ColumnLabels_d.first_interval
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.IntervalVisit_d.pairs
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.IntervalVisit_d.least
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.IntervalCoverage_d.minimum
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.IntervalSource_d.below
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.ColumnLabels_d.endpoint
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.CoveredEnds_d.coverage
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.ChargedLeg_d.source
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.MarkChange_d.charge
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.source_of_dense_marks
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.CoveredEnds_d.high
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.EndpointCut.late_below
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.EndpointCut.first_end
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.LimitProjection.interval_min
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.BoundedRecords_d.high_iff
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TailJumps_d.intervals
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.LimitProjection.all_intervals
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.LimitProjection.from_intervals
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.rowIntervalLaw_derives
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.rowIntervalLaw_in_L_derives
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.SmallStart_d.interval_lift
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.intervalLiftLaw_derives
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.intervalLiftLaw_in_L_derives
+#print axioms InfinitaryCombinatorics.Constructible.Drawing.joint_iff
+#print axioms InfinitaryCombinatorics.Constructible.Drawing.interval_source_iff
+#print axioms InfinitaryCombinatorics.Constructible.Drawing.visit_iff
+#print axioms InfinitaryCombinatorics.Constructible.Drawing.interval_rows_iff
+#print axioms InfinitaryCombinatorics.Constructible.Universe.interval_induction_in_L
+
 #print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TraceComparison.club
 #print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TraceComparison.width_gap
 #print axioms InfinitaryCombinatorics.Jensen.MorassTwo.System_d.width_gap

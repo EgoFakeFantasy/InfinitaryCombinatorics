@@ -45,6 +45,7 @@ import MorassTwoRailLaw
 import MorassTwoBranchLaw
 import MorassTwoAnchorLaw
 import MorassTwoUniversalLaw
+import MorassTwoRowIntervalLaw
 import MorassTwoCriterion
 import MorassTwoExtension
 import MorassTwoFinite
@@ -2033,6 +2034,33 @@ run_elab do
     `InfinitaryCombinatorics.Jensen.MorassTwo.universalLegLaw_derives,
     `InfinitaryCombinatorics.Jensen.MorassTwo.UniversalRow_d.view,
     `InfinitaryCombinatorics.Jensen.MorassTwo.AnchorTop_d.universal,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.LimitProjection.transfer_read,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.LimitProjection.across_unique,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.LimitProjection.column_ancestor,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.JointAt_d.below,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.LimitProjection.across_order,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.LimitProjection.minimum_across,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.ColumnLabels_d.clear,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.ColumnLabels_d.first_interval,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.IntervalVisit_d.pairs,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.IntervalVisit_d.least,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.IntervalCoverage_d.minimum,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.IntervalSource_d.below,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.ColumnLabels_d.endpoint,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.CoveredEnds_d.coverage,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.ChargedLeg_d.source,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.MarkChange_d.charge,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.source_of_dense_marks,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.CoveredEnds_d.high,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.EndpointCut.late_below,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.EndpointCut.first_end,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.LimitProjection.interval_min,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.BoundedRecords_d.high_iff,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.TailJumps_d.intervals,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.LimitProjection.all_intervals,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.LimitProjection.from_intervals,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.rowIntervalLaw_derives,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.rowIntervalLaw_in_L_derives,
     `InfinitaryCombinatorics.Jensen.MorassTwo.prepare_derives,
     `InfinitaryCombinatorics.Jensen.MorassTwo.prepare_in_L_derives,
     `InfinitaryCombinatorics.Jensen.MorassTwo.levelTest_derives,
