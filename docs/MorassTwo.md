@@ -316,6 +316,23 @@ $\kappa$ 和任意内部请求表 $P$，同时构造长度为 $\kappa$ 的下表
 
 任意有限次操作都能实现，不推出可数列有共同延长。此处没有从有限逼近推断极限行的良序性。
 
+### 连续极限处保留指定的下层末行
+
+设 $H$ 是小于 $κ$ 的极限，上层从宽度一出发，各行端点的上确界为 $θ<κ$。
+在 $H$ 以下无界多次有嵌入把第零层送到当时的端点。
+[重置判据](../Jensen/MorassTwoResetView.lean)证明这等价于普通投影在 $H$ 共尾地重置。
+
+* [箭头界](../Jensen/MorassTwoResetBound.lean)把通往 $H$ 的每条普通箭头整体压在 $θ$ 内的一个点以下。
+  因此箭头已经出现在旧行，且所有末宽为 $θ$ 的相容普通投影在 $H$ 的箭头完全相同。
+* [公共数据](../Jensen/MorassTwoFreeFront.lean)只用 ZF 选出。每个水平层已在某个旧端点以下，
+  因而可以沿常尾给列排序。这一步不要求 $H$ 的共尾性不可数。
+* 在 ZFC 或 $L$ 内，[延长定理](../InfinitaryCombinatorics/Constructible/MorassTwoFreeFront.lean)允许随后任取一张保留旧行的合法窄下层图，
+  包括其给定的末行。只需为这张图选一次上层末行，所有相容的连续投影都能共用。
+  给定任一入射箭头后，下一次右支在全部适用的早期行上有同一入口，还保留分裂位置相符的投影。
+  [原生接口](../InfinitaryCombinatorics/Constructible/MorassTwoFlexibleTower.lean)按同一张图读回全部入射箭头。
+
+结论依赖下层末行满足原图公理。它把这项检验与上层的同步分开，尚未构造一般无限请求的下层末行。
+
 ### 哪些初段不能用
 
 [行宽分离](../Jensen/MorassTwoWidthGap.lean)给出 ZFC 中的必要条件。
@@ -751,6 +768,25 @@ A gap at $x$ means that some $y<t(x)$ strictly bounds all $t(z)$ with $z<x$.
    all arrows into $i$ are postcomposed with the same $t$.
 
 Finite realizations alone do not imply a common extension of a countable sequence or well-foundedness at a limit.
+
+### Keeping a prescribed lower row at a continuous limit
+
+Let the upper table start at width one and let its endpoints below a limit $H<κ$ have supremum $θ<κ$.
+Suppose cofinally many successors move level zero to the current endpoint. The
+[reset test](../Jensen/MorassTwoResetView.lean) identifies this condition with cofinal resets in the ordinary projection.
+
+* The [range bound](../Jensen/MorassTwoResetBound.lean) places every ordinary arrow into $H$ below one point of $θ$.
+  The whole graph already occurs at an earlier row. All compatible ordinary projections of width $θ$ agree on the arrows into $H$.
+* The [common panels](../Jensen/MorassTwoFreeFront.lean) are constructed in ZF. Each horizontal level lies below
+  some old endpoint, so its column has a constant tail. This works at countable cofinality.
+* In ZFC and in $L$, the [completion theorem](../InfinitaryCombinatorics/Constructible/MorassTwoFreeFront.lean)
+  then accepts any narrow lower diagram that keeps the old rows, including its specified last row.
+  One upper family for that diagram serves every compatible continuous projection. Any incoming lower arrow
+  can be installed next with the same entrance after every applicable earlier left embedding.
+  Projections with the corresponding next split are preserved. The
+  [native interface](../InfinitaryCombinatorics/Constructible/MorassTwoFlexibleTower.lean) reads back all incoming arrows on the same drawing.
+
+The last lower row must still satisfy the diagram axioms. Its construction for an infinite list of requests is a separate step.
 
 ### Obstruction to a shared initial segment
 

@@ -1728,6 +1728,42 @@ example : Derives ZF (Jensen.Thinning.inL Jensen.MorassTwo.cutBlocks) :=
 #print axioms InfinitaryCombinatorics.Constructible.Coordinates.cut_witness_iff
 #print axioms InfinitaryCombinatorics.Constructible.Coordinates.NativeTower.finite_entrance
 
+open YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project in
+example : Derives ZF Jensen.MorassTwo.commonPanelsLaw :=
+  Jensen.MorassTwo.commonPanelsLaw_derives
+
+open YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project in
+example : Derives ZF (Jensen.Thinning.inL Jensen.MorassTwo.freeFrontLaw) :=
+  Jensen.MorassTwo.freeFrontLaw_in_L_derives
+
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.BottomMove_d.copy
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TowerStep_d.bottom_move
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.PaddedMove_d.bottom_move
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Projection.reset_at
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Projection.resets_at
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Projection.bottom_of_reset
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.LimitProjection.bottom_iff
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Projects_d.copy_view
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.OpenTower_d.ordinary
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.pull_below
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.LimitProjection.reset_bound
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.LimitProjection.old_iff
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.LimitProjection.same_old
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.LimitProjection.same_limit
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.LimitProjection.same_view
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.OpenTower_d.common_panels
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.CommonPanels_d.start
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.CommonPanels_d.align
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.commonPanelsLaw_derives
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.commonPanelsLaw_in_L_derives
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.CommonPanels_d.finish
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.CommonPanels_d.complete
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.OpenTower_d.free_front
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.freeFrontLaw_derives
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.freeFrontLaw_in_L_derives
+#print axioms InfinitaryCombinatorics.Constructible.Coordinates.front_iff
+#print axioms InfinitaryCombinatorics.Constructible.Coordinates.NativeOpenTower.free_front
+
 #print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TraceComparison.club
 #print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TraceComparison.width_gap
 #print axioms InfinitaryCombinatorics.Jensen.MorassTwo.System_d.width_gap
