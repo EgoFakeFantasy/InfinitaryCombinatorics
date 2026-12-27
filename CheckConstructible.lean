@@ -1379,6 +1379,104 @@ example (d : Derives ZF (Jensen.Thinning.inL Jensen.MorassTwo.rankGoal)) :
 #print axioms InfinitaryCombinatorics.Constructible.Universe.of_individualRanks
 #print axioms InfinitaryCombinatorics.Constructible.Universe.rankGoal_in_L_iff
 
+open YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project in
+example : Derives ZFC Jensen.MorassTwo.rankOrderLaw :=
+  Jensen.MorassTwo.rankOrderLaw_derives
+
+open YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project in
+example : Derives ZFC Jensen.MorassTwo.singleMarkLaw :=
+  Jensen.MorassTwo.singleMarkLaw_derives
+
+open YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project in
+example : Derives ZFC Jensen.MorassTwo.referenceLaw :=
+  Jensen.MorassTwo.referenceLaw_derives
+
+open YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project in
+example : Derives ZFC Jensen.MorassTwo.firstBoundary :=
+  Jensen.MorassTwo.firstBoundary_derives
+
+open YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project in
+example : Derives ZF (Jensen.Thinning.inL Jensen.MorassTwo.initialRanks) :=
+  Jensen.MorassTwo.initialRanks_in_L_derives
+
+open YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project in
+example : Derives ZF (Jensen.Thinning.inL Jensen.MorassTwo.localCriterion) :=
+  Jensen.MorassTwo.localCriterion_in_L_derives
+
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.compare_traces
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.RankPoint_d.last
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.RankPoint_d.bound
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.RankPoint_d.rank
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.RankPoint_d.get
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.RankPoint_d.unique
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.RankPoint_d.strict
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.RankPoint_d.later
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.RankPoint_d.earlier
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.rank_seen
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.RankComparison.step
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.RankComparison.club
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.RankPoint_d.injective
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.RankComparison.embed
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.RankComparison.point
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.RankComparison.values
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.ClubLE_d.often
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Position_d.ordinal
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Position_d.compare
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Position_d.club_le
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Position_d.le_of_often
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Position_d.often_iff
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Position_d.club_iff
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Position_d.club_eq
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Ancestors_d.position
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.reference_levels
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.reference_rank
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.reference_in_L
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.ColumnRank_d.below_iff
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.RankedLimit.tall_iff
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.PanelLimit.stationary_one
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.restrict_stationary
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.path_value_ord
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Reachable_d.test
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.LocalTest_d.reach
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.localTest_iff
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.referenceTest_iff
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.referenceTests_iff
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Position_d.equal_iff
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.rankOrderLaw_derives
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.singleMarkLaw_derives
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.referenceLaw_derives
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.localGoal_iff
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Copies_d.same_rects
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.SameRects_d.position
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.initial_path
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Position_d.only
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Position_d.stable
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.initial_iff
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Position_d.climb_along
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Position_d.climbs_iff
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.climbing_iff
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.AtTop.initial
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.firstBoundary_derives
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.initialRanks_iff
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.initialRanks_derives
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.initialRanks_in_L_derives
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.localSuccess_iff
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.localCriterion_derives
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.localCriterion_in_L_derives
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.local_rank_goals
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.local_rank_in_L_derives_iff
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.local_goal_in_L_derives
+#print axioms InfinitaryCombinatorics.Constructible.Universe.columnChain_iff
+#print axioms InfinitaryCombinatorics.Constructible.Universe.tallColumn_iff
+#print axioms InfinitaryCombinatorics.Constructible.Universe.meetsPath_iff
+#print axioms InfinitaryCombinatorics.Constructible.Universe.individualRank_iff_mark
+#print axioms InfinitaryCombinatorics.Constructible.Universe.initial_individualRank
+#print axioms InfinitaryCombinatorics.Constructible.Universe.first_individualRank_iff
+#print axioms InfinitaryCombinatorics.Constructible.Universe.localGoal_in_L_iff
+#print axioms InfinitaryCombinatorics.Constructible.Drawing.often_iff
+#print axioms InfinitaryCombinatorics.Constructible.Drawing.club_iff
+#print axioms InfinitaryCombinatorics.Constructible.Universe.compare_positions_in_L
+
 #print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TraceComparison.club
 #print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TraceComparison.width_gap
 #print axioms InfinitaryCombinatorics.Jensen.MorassTwo.System_d.width_gap
