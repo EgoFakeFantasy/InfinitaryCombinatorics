@@ -6002,4 +6002,35 @@ example (h : Consistent (add hasStronglyRamsey ZFC)) :
 #print axioms strong_relative
 #print axioms relative_independence
 end
+
+-- The ordering is fixed before the generic and all the consequences.
+section
+open Object Object.Joint CountableModels.SetForcing
+open Cubical.Ramsey.Axiomatization
+open YesMetaZFC.SetTheory YesMetaZFC.Model.Forcing.Internal
+
+example : Derives ZFC (implies hasStronglyRamsey
+    (forceable (both (both continuumTwo Unordered.finite) (both Unordered.binary
+      (both Unordered.missingClass (both (negate Unordered.strong) (negate Unordered.question))))))) :=
+  counter_in_zfc
+
+example (h : Consistent (add hasStronglyRamsey ZFC)) :
+    ∃ M : Structure.{1}, Enumerated M ∧ M.Models strongTheory ∧
+      ∃ B R : M.Domain, (∀ t, negative t → Witness_d (M := M) t B R) ∧
+        (∃ U, Generic_d M B R B U) ∧
+        ∀ (zf : M.Models ZF) U, Generic_d M B R B U →
+          (extension_l M zf B R B U).Models negative :=
+  uniform_negative h
+
+example (h : Consistent (add hasStronglyRamsey ZFC)) :
+    Object.Splits (add continuumTwo ZFC) Unordered.strong ∧
+    Object.Splits (ZFC_not_CH kpair_convention_l) Unordered.strong ∧
+    Object.Splits ZFC Unordered.question :=
+  relative_pairs h
+
+#print axioms counter_in_zfc
+#print axioms uniform_negative
+#print axioms relative_pairs
+#print axioms relative_sharp
+end
 end InfinitaryCombinatorics.Formalizations.CHBracket

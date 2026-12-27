@@ -1233,6 +1233,17 @@ private def requiredCHBracket : Array Lean.Name := #[
     `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.relative_extension,
     `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.strong_relative,
     `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.relative_independence,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.Mixed.all_negative,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.Mixed.predict,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.Mixed.witness,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.uniform_negative,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.counter_iff,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.strong_counter,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.counter_in_zfc,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.relative_thin,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.relative_pairs,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.relative_relations,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.relative_sharp,
     `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.answer]
 
 private def requiredUniversalNull : Array Lean.Name := #[
