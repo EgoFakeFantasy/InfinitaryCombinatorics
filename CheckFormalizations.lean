@@ -5461,4 +5461,16 @@ example : Consistent Joint.strongTheory →
 #print axioms Joint.consistent_measure
 #print axioms Joint.derive_closed
 end
+
+-- Reflection using a list chosen in the extension.
+section
+open Cubical.Ramsey.Relative.Alternating.Cuts Object InfinitaryCombinatorics.CountableSupport
+variable {M : Structure.{1}} {A : Joint.Mixed M} {d : M.Domain} {c : A.N.Domain}
+example (t : A.Setup d c) (P : t.Product) (h : t.Closed) (D : t.T.M₀.X.Domain) :
+    Cubical.Ramsey.Relative.Alternating.Cuts.Reflection.Reflects_d (pairing A.map.zfc) (A.e A.length) (A.e A.P.X) (A.e t.T.W.D)
+      P.G P.Q (A.e t.T.first.R) (A.e D.val) (A.e (t.T.A.j D).val) := P.reflects D h
+#print axioms Lifted.Tables.Roots.reflect
+#print axioms Joint.Mixed.Setup.Product.reflects
+#print axioms Joint.Mixed.Setup.Product.select
+end
 end InfinitaryCombinatorics.Formalizations.CHBracket

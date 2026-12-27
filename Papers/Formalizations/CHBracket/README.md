@@ -187,6 +187,10 @@
 
 [MixedMeasure](MixedMeasure.lean) 在同一个 strongly Ramsey 基数上选取迭代和每个着色的源模型，并保留源模型及两个超幂对长度小于 \(\kappa\) 的序列的封闭性。[MeasureAbove](MeasureAbove.lean) 在扩张中证明第 4 节 (iii)。至多 \(\aleph_1\) 个旧测度一集组成的新族，有一个共同的旧测度一子集，且能要求它高于至多 \(\aleph_1\) 个先前顶点。基模型测度不必测量所有新子集。若只假设可数封闭，`Mixed.array_bound` 仍适用于第一超幂同一数组中的条目。`Joint.derive_closed` 给出从余下选点步骤到可迫性语句的推导。
 
+### 在扩张里反射开放测试
+
+[MixedReflection](MixedReflection.lean) 证明第 7 节反射所需的同时选点原理。每个源模型表给出按顶点和测试编号索引的开放条件。要求满足的测试清单可以在扩张里新选，大小至多为第一不可数基数。若在种子处有一个尾部条件对每个测试都给出稠密的见证，便能在实际泛型中找到一个满足整张清单的顶点。`Product.select` 还允许同时指定测度一集和顶点下界。[ShortReading](ShortReading.lean) 证明新参数可以用有界的根条件编号读取。[ReflectGround](ReflectGround.lean) 将反射失败化为一个根条件，再由 [ReflectRoot](ReflectRoot.lean) 在同一个泛型上导出矛盾。
+
 ### 仅用可数封闭性
 
 [LocalMeasures](LocalMeasures.lean) 中的 `Ramsey.SectionNine` 对每个 $a\in H(\kappa^+)$ 要求一个大小为 $\kappa$、包含 $a,\kappa,V_\kappa$ 的传递模型。它满足含收集的 $\mathsf{ZFC}^-$ 和良序原则，对外部 $\omega$ 序列封闭，并带有非主、内部 $\kappa$ 完备、内部正规且弱顺从的测度。[ModelMeasure](ModelMeasure.lean) 要求每个测度一集合属于源模型。完备性和取迹只对图属于源模型的序列量化。[LocalResult](LocalResult.lean) 给出 `Object.Unordered.sectionNine`、`sectionNine_independence` 和 `local_exists`。
@@ -396,6 +400,10 @@ The hypothesis of `via_selection` in [ColorReduction](ColorReduction.lean) asks 
 ### Common measure sets in the extension
 
 [MixedMeasure](MixedMeasure.lean) takes the iteration and the source for each coloring at the same strongly Ramsey cardinal. The source and both ultrapowers retain closure under sequences shorter than \(\kappa\). [MeasureAbove](MeasureAbove.lean) proves Section 4 (iii) inside the extension. A new family of at most \(\aleph_1\) old measure-one sets contains a common old measure-one subset in its intersection. It can be taken above at most \(\aleph_1\) earlier vertices. The measure need not decide new subsets. With only countable closure, `Mixed.array_bound` still works for entries from one array in the first ultrapower. `Joint.derive_closed` reduces the derivation of forceability to the remaining selection step.
+
+### Reflecting open tests in the extension
+
+[MixedReflection](MixedReflection.lean) proves the simultaneous vertex principle used for reflection in Section 7. Each source table gives open requirements indexed by vertex and test number. The requested list may be new in the extension, of size at most the first uncountable cardinal. If one tail condition at the seed has dense witnesses for each test, the actual generic supplies a vertex meeting the whole list. `Product.select` simultaneously allows measure requirements and lower bounds on the vertex. [ShortReading](ShortReading.lean) reads new parameters using bounded root codes. [ReflectGround](ReflectGround.lean) reduces failure to one root condition and [ReflectRoot](ReflectRoot.lean) obtains the contradiction over the same generic.
 
 ### Countably closed sources
 
