@@ -237,6 +237,21 @@ $\kappa$ 和任意内部请求表 $P$，同时构造长度为 $\kappa$ 的下表
   对 θ = (κ⁺)ᴸ，[直接并的末宽](../Jensen/MorassTwoDirectWidth.lean)精确为 θ。
   `System_d κ θ θ` 与所求的 `System_d κ θ (θ⁺)ᴸ` 有不同的末宽。仍需构造足够多的相容分支。
 
+### 从旧图判断新点行的良序性
+
+- [跳跃记录](../Jensen/MorassTwoGapRecord.lean)只看轨迹实际经过的右支。记下行号、投影支撑与读值。
+  分裂点处的入口必须真的跳过一个点。沿水平箭头继续读时，要求这条箭头在该输入连续。
+  [比较两条记录](../Jensen/MorassTwoJumpTest.lean)时，后一条必须更晚，读值严格低于前一条的像，
+  支撑严格上升或两者都在终点。判据要求模型内每个非空记录子集都有极小元。
+- [极限传递](../Jensen/MorassTwoQuietLimit.lean)在同一次细化中抓住行内最小值和任意一个可能被跳过的点。
+  若出现最早的坏行，[共尾性引理](../Jensen/MorassTwoCofinalJumps.lean)保证总能在指定阶段以后、
+  指定较低支撑之上找到跳跃。[ZF 中的充要条件](../Jensen/MorassTwoJumpMinimum.lean)适用于下层高度为极限序数的投影，
+  不限制上层极限的共尾性，也不要求正入口为包含。
+- [小塔提升与指定分裂](../InfinitaryCombinatorics/Constructible/MorassTwoJumpLift.lean)复用同一判据。
+  对固定小塔，判据与能提升等价。一条构造历史失败，并不排除其他历史。
+  [在 L 中](../InfinitaryCombinatorics/Constructible/MorassTwoJumpOrder.lean)，
+  用列秩将内部判据与外部 `WellFounded` 双向转换，再读成原生的诱导极限。该步骤没有增加末行宽度。
+
 ### 哪些初段不能用
 
 [行宽分离](../Jensen/MorassTwoWidthGap.lean)给出 ZFC 中的必要条件。
@@ -577,6 +592,23 @@ uses both branches. With first width one, `projectionLaw_derives` gives an ordin
   uses the same upper codes. For θ = (κ⁺)ᴸ the [direct union](../Jensen/MorassTwoDirectWidth.lean)
   has terminal width exactly θ. The gap-two goal requires (θ⁺)ᴸ. Constructing sufficiently many
   compatible paths remains open in this development.
+
+### Testing the new point orders on the old diagram
+
+- A [record](../Jensen/MorassTwoGapRecord.lean) consists of a row, a projected support and a value.
+  It uses an actual right branch and a gap at a point of its entrance. Further horizontal reading
+  must be continuous at that input. A [smaller record](../Jensen/MorassTwoJumpTest.lean) occurs
+  later, below the transported value, with strictly larger support or both supports at the endpoint.
+  Every nonempty internal subset of records must have a minimal element.
+- [Limit transport](../Jensen/MorassTwoQuietLimit.lean) catches the floor and any proposed gap
+  witness in one refinement. At the first bad point, [recorded floors](../Jensen/MorassTwoCofinalJumps.lean)
+  occur after any given stage and above any given lower support. The [equivalence in ZF](../Jensen/MorassTwoJumpMinimum.lean)
+  assumes a limit lower height. It allows every upper limit cofinality and arbitrary positive entrances.
+- [Small lifts and prescribed splits](../InfinitaryCombinatorics/Constructible/MorassTwoJumpLift.lean)
+  use the same test. For a specified small lift it is exact. Failure for one routing history leaves other
+  histories open. [In L](../InfinitaryCombinatorics/Constructible/MorassTwoJumpOrder.lean) column ranks
+  identify the internal test with external `WellFounded` and hence with the native induced limit.
+  The test does not enlarge the terminal width.
 
 ### Obstruction to a shared initial segment
 
