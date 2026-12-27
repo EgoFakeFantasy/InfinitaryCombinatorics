@@ -31,8 +31,8 @@ set_predicate SiteLeg_d / morassTwoSiteLeg_m (P B Γ i x σ f b) in M :=
 set_predicate SiteGraph_d / morassTwoSiteGraph_m (P B Γ Y L) in M :=
   ⟪SingleValued_d(L) ∧ ∀ i x σ f b, MarkSite_d(Y,L,i,x,σ,f,b) ↔ SiteLeg_d(P,B,Γ,i,x,σ,f,b)⟫
 
-theoremₛ SiteLeg_d.eqOnForest (p : SiteLeg_d P B Γ i x σ f b) (q : SiteLeg_d P B Γ i y β g c)
-    (ctx : SiteRun Z κ B P Γ) (plan : ForestPlan_d κ Λ B) (gl : M.mem Γ Λ) :
+theoremₛ SiteLeg_d.eqOnSchedule (p : SiteLeg_d P B Γ i x σ f b) (q : SiteLeg_d P B Γ i y β g c)
+    (ctx : SiteRun Z κ X P Γ) (plan : ForestPlan_d κ Λ B) (gl : M.mem Γ Λ) :
     x = y ∧ σ = β ∧ f = g ∧ b = c := by
   obtain ⟨_,_,_,_,s,u,m⟩ := p
   obtain ⟨_,_,_,_,t,v,n⟩ := q
@@ -40,6 +40,11 @@ theoremₛ SiteLeg_d.eqOnForest (p : SiteLeg_d P B Γ i x σ f b) (q : SiteLeg_d
   have d := s.eq t ctx.seq
   exact ⟨d.2.2.2.1,(plan.rows.eq (plan.1.transitive _ gl _ m.1) u v).1,
     d.2.2.2.2,plan.unique gl m n⟩
+
+theoremₛ SiteLeg_d.eqOnForest (p : SiteLeg_d P B Γ i x σ f b) (q : SiteLeg_d P B Γ i y β g c)
+    (ctx : SiteRun Z κ B P Γ) (plan : ForestPlan_d κ Λ B) (gl : M.mem Γ Λ) :
+    x = y ∧ σ = β ∧ f = g ∧ b = c :=
+  p.eqOnSchedule q ctx plan gl
 
 theoremₛ SiteLeg_d.eq (p : SiteLeg_d P B Γ i x σ f b) (q : SiteLeg_d P B Γ i y β g c)
     (ctx : SiteRun Z κ B P Γ) (plan : OrdinalPlan_d κ Λ B) (gl : M.mem Γ Λ) :

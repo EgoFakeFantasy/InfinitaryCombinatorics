@@ -627,6 +627,26 @@ $m$ 送到新标记 $g$。要求 $g∘t=m∘f$，两幅像只在这些共同标�
    [原生接口](../InfinitaryCombinatorics/Constructible/MorassTwoNativeClosedMarks.lean)
    双向读出两张方块，保留共用嵌入的量词。这里仍以相容的共尾运动为输入。
 
+### 同一对表中实现两个独立的连续序数系统
+
+[递归定理](../InfinitaryCombinatorics/Constructible/MorassTwoPairRun.lean)
+接受两个等长的[连续序数系统](../Jensen/MorassTwoOrdinalPlan.lean)，长度 $Γ≤κ$。
+每行宽度小于 $κ$，两张图的行宽和比较映射都可以不同。
+构造同时确定两列标记和一张共用的上层表。对任意 $l<h$，
+一条上层边同时给出两个拉回方块，层映射的跳跃集恰为这两个源坐标。
+长度为 $κ$ 时两个坐标序列共尾，选定的物理阶段也共尾。
+
+* [初始对](../InfinitaryCombinatorics/Constructible/MorassTwoPairStart.lean)
+  由两次放置得到。也允许用户指定合格的初始塔和两个标记。
+  [后继步](../Jensen/MorassTwoPairNext.lean)同时保留最后两次分裂的记录和全部早期比较。
+* [极限步](../Jensen/MorassTwoPairWindows.lean)取第一个严格越过指定阶段的节点。
+  连续性排除了非零极限节点，故先前的两步区间覆盖尾段。
+  [两列的比较锥](../Jensen/MorassTwoPairCone.lean)从对应输入图分别读出，共用同一次并塔。
+  读取行宽时可忘掉比较，最终[记录](../Jensen/MorassTwoPairTable.lean)对原图的全部比较量化。
+* [原生接口](../InfinitaryCombinatorics/Constructible/MorassTwoNativePair.lean)
+  给出同时放置、交错次序和两列的拉回等式。输入图须在所读的模型中有编码。
+  双坐标运动现在由递归产生。两个连续系统的实现本身尚未给出 $κ^{++}$ 条完整路径。
+
 ### 哪些初段不能用
 
 [行宽分离](../Jensen/MorassTwoWidthGap.lean)给出 ZFC 中的必要条件。
@@ -1437,6 +1457,31 @@ The label orders may be different.
    The [native interface](../InfinitaryCombinatorics/Constructible/MorassTwoNativeClosedMarks.lean)
    reads both pullbacks in either direction, keeping the common embedding
    outside the conjunction. A coherent cofinal motion remains an input.
+
+### Realizing two independent continuous diagrams in the same tables
+
+The [recursion](../InfinitaryCombinatorics/Constructible/MorassTwoPairRun.lean)
+takes two [continuous ordinal diagrams](../Jensen/MorassTwoOrdinalPlan.lean)
+of equal length $Γ≤κ$ and row widths below $κ$. Their widths and comparison
+maps may differ. It builds both families of marks on the same tower.
+For every $l<h$, one upper leg realizes both pullbacks. Its level map has
+gaps exactly at the two source coordinates. At length $κ$ both coordinates
+are cofinal, as are the selected physical stages.
+
+* [Initialization](../InfinitaryCombinatorics/Constructible/MorassTwoPairStart.lean)
+  uses two placements. A valid initial pair may also be prescribed.
+  The [successor](../Jensen/MorassTwoPairNext.lean) keeps the two actual
+  splits over the last interval and all earlier comparisons.
+* At a [limit](../Jensen/MorassTwoPairWindows.lean), the first site strictly
+  above a given time cannot be a nonzero limit by continuity. The successor
+  intervals therefore cover a tail. The [cones](../Jensen/MorassTwoPairCone.lean)
+  use the original diagrams separately on a common tower union.
+  Comparisons may be forgotten when reading widths. The final
+  [record](../Jensen/MorassTwoPairTable.lean) quantifies over every original comparison.
+* The [native statement](../InfinitaryCombinatorics/Constructible/MorassTwoNativePair.lean)
+  gives interleaving and both pullback identities for diagrams coded in
+  the model. The paired motion is now constructed. Realizing two diagrams
+  alone does not give $κ^{++}$ full paths.
 
 ### Obstruction to a shared initial segment
 

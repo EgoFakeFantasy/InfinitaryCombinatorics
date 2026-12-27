@@ -3581,7 +3581,10 @@ private def requiredNames1 : Array Lean.Name := #[
     `InfinitaryCombinatorics.Constructible.Universe.diamond_of_V_eq_L,
     `InfinitaryCombinatorics.Constructible.Universe.diamondPlus_of_V_eq_L,
     `InfinitaryCombinatorics.Constructible.Universe.diamondStar_of_V_eq_L,
-    `InfinitaryCombinatorics.Constructible.Universe.square_with_diamondPlus_at_cardinal,
+    `InfinitaryCombinatorics.Constructible.Universe.square_with_diamondPlus_at_cardinal
+  ]
+
+private def requiredMorassTwo1 : Array Lean.Name := #[
     `InfinitaryCombinatorics.Jensen.MorassTwo.TraceComparison.club,
     `InfinitaryCombinatorics.Jensen.MorassTwo.TraceComparison.width_gap,
     `InfinitaryCombinatorics.Jensen.MorassTwo.System_d.width_gap,
@@ -4118,7 +4121,10 @@ private def requiredNames1 : Array Lean.Name := #[
     `InfinitaryCombinatorics.Jensen.MorassTwo.smallLiftLaw_derives,
     `InfinitaryCombinatorics.Jensen.MorassTwo.smallLiftLaw_in_L_derives,
     `InfinitaryCombinatorics.Constructible.Drawing.ReadsFamily.reduced_iff,
-    `InfinitaryCombinatorics.Constructible.Universe.small_lift_in_L_iff,
+    `InfinitaryCombinatorics.Constructible.Universe.small_lift_in_L_iff
+  ]
+
+private def requiredMorassTwo2 : Array Lean.Name := #[
     `InfinitaryCombinatorics.Constructible.Universe.small_lift_in_L,
     `InfinitaryCombinatorics.Jensen.MorassTwo.Shift.no_drop,
     `InfinitaryCombinatorics.Jensen.MorassTwo.Shift.value,
@@ -4706,7 +4712,10 @@ private def requiredNames1 : Array Lean.Name := #[
     `InfinitaryCombinatorics.Jensen.MorassTwo.finiteEntrances_derives,
     `InfinitaryCombinatorics.Jensen.MorassTwo.finiteEntrances_in_L_derives,
     `InfinitaryCombinatorics.Jensen.MorassTwo.cutBlocks_derives,
-    `InfinitaryCombinatorics.Jensen.MorassTwo.cutBlocks_in_L_derives,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.cutBlocks_in_L_derives
+  ]
+
+private def requiredMorassTwo3 : Array Lean.Name := #[
     `InfinitaryCombinatorics.MorassTwo.Embedding.Pivot.incoming,
     `InfinitaryCombinatorics.MorassTwo.Embedding.Pivot.prepend,
     `InfinitaryCombinatorics.Constructible.Drawing.arrow_gap_iff,
@@ -5296,7 +5305,10 @@ private def requiredNames1 : Array Lean.Name := #[
     `InfinitaryCombinatorics.Constructible.Ordinals.ReadsForest.realize,
     `InfinitaryCombinatorics.Constructible.Ordinals.place_at,
     `InfinitaryCombinatorics.Jensen.MorassTwo.RankSlice_d.make,
-    `InfinitaryCombinatorics.Jensen.MorassTwo.RankSlice_d.unique,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.RankSlice_d.unique
+  ]
+
+private def requiredMorassTwo4 : Array Lean.Name := #[
     `InfinitaryCombinatorics.Jensen.MorassTwo.RankSlice_d.sub,
     `InfinitaryCombinatorics.Jensen.MorassTwo.RankSlice_d.narrow,
     `InfinitaryCombinatorics.Jensen.MorassTwo.RankSlice_d.all,
@@ -5483,6 +5495,63 @@ private def requiredNames1 : Array Lean.Name := #[
     `InfinitaryCombinatorics.Constructible.Ordinals.carries_mark_iff,
     `InfinitaryCombinatorics.Constructible.Ordinals.twin_arc_iff,
     `InfinitaryCombinatorics.Constructible.Ordinals.closed_pair,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.SiteLeg_d.eqOnSchedule,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.SiteRun.build_graph,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.SiteIndex.plan_graph,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.MarkPullback_d.compose,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.CarriesMark_d.compose,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.TwinGap_d.compose,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.TwinArc_d.compose,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.CarriesMark_d.copy,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.TwinArc_d.copy,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.TwinWindow_d.copy,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.pair_code,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.SiteCode_d.eq,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.PairCode_d.eq,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.PairAt_d.eq,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.PairAt_d.index,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.PairState_d.second,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.PairSequence_d.run,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.PairRun.state,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.PairRun.link,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.PairRun.same_time,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.PairLink_d.compose,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.TwinBridge_d.next_pair,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.PairSequence_d.read,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.pair_choice,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.PairRun.tracks,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.PairTracks.lower,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.PairTracks.upper,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.width_profile,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.SiteState_d.profile,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.PairRun.schedule,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.PairSchedule.firstRun,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.PairSchedule.secondRun,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.PairUnion.sndUnion,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.PairUnion.keeps,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.PairUnion.record,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.PairUnion.window,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.PairUnion.index,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.PairIndex.read,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.PairIndex.hit,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.PairIndex.shift,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.SiteIndex.vertical_cone,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.PairIndex.cones,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.SiteClock.interval,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.PairIndex.windows,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.PairIndex.marked,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.PairIndex.close_limit,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.PairRun.record,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.PairSchedule.full,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.PairRun.tables,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.rooted_pair,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.OrdinalPlan_d.initial_pair,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.OrdinalPlan_d.realize_pair,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.OrdinalPlan_d.build_pair,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.pairLaw_derives,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.pairLaw_in_L_derives,
+    `InfinitaryCombinatorics.Constructible.Ordinals.ReadsPlan.place_pair,
+    `InfinitaryCombinatorics.Constructible.Ordinals.ReadsPlan.realize_pair,
     `InfinitaryCombinatorics.Jensen.MorassTwo.prepare_derives,
     `InfinitaryCombinatorics.Jensen.MorassTwo.prepare_in_L_derives,
     `InfinitaryCombinatorics.Jensen.MorassTwo.levelTest_derives,
@@ -5511,7 +5580,10 @@ private def requiredNames1 : Array Lean.Name := #[
     `InfinitaryCombinatorics.Jensen.MorassTwo.Panels.atlas,
     `InfinitaryCombinatorics.Jensen.MorassTwo.extension_in_L_derives,
     `InfinitaryCombinatorics.Jensen.MorassTwo.finite_derives,
-    `InfinitaryCombinatorics.MorassTwo.Atlas.criterion,
+    `InfinitaryCombinatorics.MorassTwo.Atlas.criterion
+  ]
+
+private def requiredAfterMorassTwo : Array Lean.Name := #[
     `InfinitaryCombinatorics.Constructible.two_code_iff,
     `InfinitaryCombinatorics.Constructible.Universe.native_morass_two_in_L_iff,
     `InfinitaryCombinatorics.Constructible.Universe.complete_proper_in_L,
@@ -12739,6 +12811,11 @@ run_elab do
     requiredNullForcing9 ++
     requiredNullForcing10 ++
     requiredNames1 ++
+    requiredMorassTwo1 ++
+    requiredMorassTwo2 ++
+    requiredMorassTwo3 ++
+    requiredMorassTwo4 ++
+    requiredAfterMorassTwo ++
     requiredNames2 ++
     requiredNames3 ++
     requiredNames4 ++
