@@ -55,6 +55,7 @@ import Formalizations.CHBracket.CohenStep
 import Formalizations.CHBracket.StrongDiagram
 import Formalizations.CHBracket.EmbeddingAlternatives
 import Formalizations.CHBracket.StrongEquivalence
+import Formalizations.CHBracket.MeasurableRelative
 
 /-!
 # The square-bracket question at the second uncountable cardinal

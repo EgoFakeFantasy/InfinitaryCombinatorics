@@ -22,6 +22,10 @@
 
 [QuestionSentence.lean](QuestionSentence.lean) 用纯集合论语言写出 `strong`、`ch` 和 `question`。颜色关系在不同顶点上对称且唯一，子集和颜色均在模型内量化。[Statement.lean](Statement.lean) 的 `question_iff` 另行核对基础库的方括号记号。下节从 strongly Ramsey 理论的句法一致性出发，处理无序对上的函数。
 
+### 原稿的句法一致性归约
+
+原稿附录中列为待形式化的相对一致性公式现已由 [MeasurableRelative](MeasurableRelative.lean) 的 `Object.Joint.measurable_con` 证明。它只假设 $\mathrm{Con}(\mathsf{ZFC}+\text{存在可测基数})$，结论为 $\mathrm{Con}(T+R)\land\mathrm{Con}(T+\neg R)$，其中 $T=\mathsf{ZFC}+2^{\aleph_0}=\aleph_2$。`measurable_independence` 同时给出上表三项。
+
 ### 只假设强 Ramsey 理论一致
 
 [StrongRelative](StrongRelative.lean) 是第 9 节相对一致性证明的入口。记 $T=\mathsf{ZFC}+$“存在 strongly Ramsey 基数”。[StrongSentence](StrongSentence.lean) 定义了单个一阶句子 `hasStronglyRamsey`，并在完整小图宇宙中核对其与 Gitman 嵌入定义的等价性。
@@ -326,6 +330,14 @@
 
 [EmbeddingEquivalence](EmbeddingEquivalence.lean) 的 `derive_equivalence` 证明 ZFC 可推出 $\forall\kappa\,(\mathrm{Gitman}(\kappa)\leftrightarrow\mathrm{StrongAt}(\kappa))$。两个方向均保留源模型及指定的 $A\subseteq\kappa$。[StrongEquivalence](StrongEquivalence.lean) 给出两个理论对任意句子的推导等价性及等一致性，`common_diagram_iff` 同时在同一个地模型中实现两种表述。
 
+### 从可测基数到同一个强 Ramsey 基数
+
+[MeasurableImplication](MeasurableImplication.lean) 证明 ZFC 可推出每个可测基数同时满足两个强 Ramsey 谓词。输入使用 [GraphMeasure](GraphMeasure.lean) 的 `Native.hasMeasure` 与 YesMetaZFC 的 `Measurable_d`。
+
+* [HullChain](HullChain.lean) 和 [HullLimit](HullLimit.lean) 在地模型中递归构造长度为 $\kappa$ 的链。每一层加入先前的短子集及指定的运算结果。不可达性控制大小，正则性控制短序列的出现阶段。
+* [HullSlice](HullSlice.lean) 将所得参数集与 $H(\kappa^+)$ 相交，得到含给定 $A\subseteq\kappa$ 的传递部分。[HullCertificate](HullCertificate.lean) 同时给出分离和收集公理模式的见证。
+* [HullAmenability](HullAmenability.lean) 将正规测度限制到传递部分。在建链时要求对每个 $\kappa$ 长的集合序列收进测度一项的索引集，由此得到弱顺从性。[MeasurableSource](MeasurableSource.lean) 完成两个强 Ramsey 结论。
+
 ### 仅用可数封闭性
 
 [LocalMeasures](LocalMeasures.lean) 中的 `Ramsey.SectionNine` 对每个 $a\in H(\kappa^+)$ 要求一个大小为 $\kappa$、包含 $a,\kappa,V_\kappa$ 的传递模型。它满足含收集的 $\mathsf{ZFC}^-$ 和良序原则，对外部 $\omega$ 序列封闭，并带有非主、内部 $\kappa$ 完备、内部正规且弱顺从的测度。[ModelMeasure](ModelMeasure.lean) 要求每个测度一集合属于源模型。完备性和取迹只对图属于源模型的序列量化。[LocalResult](LocalResult.lean) 给出 `Object.Unordered.sectionNine`、`sectionNine_independence` 和 `local_exists`。
@@ -381,6 +393,10 @@ The companion manuscripts here cover the measurable-cardinal argument in [*A Two
 Todorčević and Zhang ask in [Stepping up to higher dimensions](https://arxiv.org/abs/2611.35292), §10, Question 10.1, whether failure of CH implies that a single colouring of pairs from $\omega_2$ by natural numbers takes every colour on every subset of size $\aleph_1$. Write $R$ for the existence of such a colouring, denoted by $S$ in the paper.
 
 Assuming an uncountable cardinal carrying a nonprincipal cardinal-complete ultrafilter in the ambient Lean universe, `Object.independence` gives consistency of each sign and nonderivability of both signs for each row of the table above. The first two rows concern $R$ and the last concerns the implication. The project uses the actual YesMetaZFC derivation relation. The next section gives the syntactic transfer for functions on unordered pairs.
+
+### The syntactic reduction in the original manuscript
+
+The consistency reduction listed as open in the manuscript appendix is now formalized as `Object.Joint.measurable_con` in [MeasurableRelative](MeasurableRelative.lean). From $\mathrm{Con}(\mathsf{ZFC}+\text{there is a measurable cardinal})$ it obtains $\mathrm{Con}(T+R)\land\mathrm{Con}(T+\neg R)$ for $T=\mathsf{ZFC}+2^{\aleph_0}=\aleph_2$. The theorem `measurable_independence` gives all three independence statements above.
 
 ### Syntactic relative consistency from a strongly Ramsey cardinal
 
@@ -674,6 +690,14 @@ In [EmbeddingSource](EmbeddingSource.lean), `hasEmbedding` asks for each $A\subs
 [ProgramLos](ProgramLos.lean) proves internal Łoś by induction on the rows of a formula program in the ground, allowing nonstandard lengths. [ProgramTests](ProgramTests.lean) presents each row's truth test as a relation admitting separation in the source. [ProgramChoice](ProgramChoice.lean) and [ProgramWitness](ProgramWitness.lean) collect and choose witnesses in the source. [ProgramMap](ProgramMap.lean) applies the theorem to constant representatives to obtain the full `Smap_d` predicate for the diagonal embedding.
 
 In [EmbeddingEquivalence](EmbeddingEquivalence.lean), `derive_equivalence` proves that ZFC derives $\forall\kappa\,(\mathrm{Gitman}(\kappa)\leftrightarrow\mathrm{StrongAt}(\kappa))$. Both directions keep the source and the prescribed $A\subseteq\kappa$. [StrongEquivalence](StrongEquivalence.lean) proves equivalence of derivability for every sentence and equiconsistency. The theorem `common_diagram_iff` realizes both formulations in the same ground.
+
+### From a measurable cardinal to the same strongly Ramsey cardinal
+
+[MeasurableImplication](MeasurableImplication.lean) proves that ZFC derives both strongly Ramsey predicates at every measurable cardinal. The input uses `Native.hasMeasure` from [GraphMeasure](GraphMeasure.lean) and YesMetaZFC's `Measurable_d`.
+
+* [HullChain](HullChain.lean) and [HullLimit](HullLimit.lean) construct a chain of length $\kappa$ inside the ground. Each stage includes the earlier short subsets and the required outputs. Inaccessibility bounds the size of each stage and regularity bounds the stages needed for a short sequence.
+* [HullSlice](HullSlice.lean) intersects the parameter set with $H(\kappa^+)$, producing a transitive part containing the prescribed $A\subseteq\kappa$. [HullCertificate](HullCertificate.lean) supplies the separation and collection schemes.
+* [HullAmenability](HullAmenability.lean) restricts a normal measure to the transitive part. For each internal sequence of length $\kappa$, including the index set of its measure-one entries in the closure requirements gives weak amenability. [MeasurableSource](MeasurableSource.lean) concludes both strongly Ramsey assertions.
 
 ### Countably closed sources
 

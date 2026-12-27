@@ -6142,4 +6142,39 @@ example : Consistent strongTheory ↔
 #print axioms embedding_consistent_iff
 #print axioms common_diagram_iff
 end
+
+-- The measurable case starts with consistency of a single large cardinal sentence.
+section
+open Object Object.Joint CountableModels.SetForcing
+open Cubical.Ramsey.Axiomatization Cubical.Ramsey.Relative
+open YesMetaZFC YesMetaZFC.SetTheory YesMetaZFC.SetTheory.LargeCardinal
+
+example {M : Structure.{1}} (z : M.Models ZFC) (k : M.Domain)
+    (u : Measurable_d (InfinitaryCombinatorics.CountableSupport.pairing z) k) :
+    Embeddings.Gitman_d (InfinitaryCombinatorics.CountableSupport.pairing z) k :=
+  Measurables.to_embedding z u
+
+example : Derives ZFC (implies Native.hasMeasure hasStronglyRamsey) :=
+  Measurables.derive_strong
+
+example : Derives ZFC (implies Native.hasMeasure (forceable counterGoal)) :=
+  measurable_in_zfc
+
+example (h : Consistent (add Native.hasMeasure ZFC)) :
+    Consistent (add Unordered.strong (add continuumTwo ZFC)) ∧
+    Consistent (add (negate Unordered.strong) (add continuumTwo ZFC)) :=
+  measurable_con h
+
+example (h : Consistent (add Native.hasMeasure ZFC)) :
+    Consistent strongTheory ∧ Fork measurableTheory ∧ Separation ∧
+      ∃ G : Structure.{1}, Enumerated G ∧ G.Models measurableTheory ∧ Diagram G :=
+  measurable_relative h
+
+#print axioms Measurables.derive_pointwise
+#print axioms Measurables.derive_gitman
+#print axioms measurable_in_zfc
+#print axioms measurable_con
+#print axioms measurable_independence
+#print axioms measurable_relative
+end
 end InfinitaryCombinatorics.Formalizations.CHBracket
