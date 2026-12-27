@@ -1,6 +1,4 @@
-import InfinitaryCombinatorics.Constructible.MorassTwoAnchorBuild
-import InfinitaryCombinatorics.Constructible.MorassTwoRailLaw
-import MorassTwoAnchorLaw
+import InfinitaryCombinatorics.Constructible.MorassTwoLateBuild
 
 /-! # The exact spectrum of marks with a horizontal gap
 
@@ -31,11 +29,8 @@ variable {Γ : M.Domain}
 theoremₛ TerminalPlan_d.anchor (plan : TerminalPlan_d κ θ γ Γ B)
     (base : Base Z ω κ) (ht : M.IsHartogsNumber (pairs Z) θ κ) :
     ∃ F V ξ g q d, AnchoredDiagram_d (pairs Z) κ θ B F V ξ g q d := by
-  obtain ⟨_,_,_,_,_,seq,tab,old⟩ := plan.2.1.anchor_run base
-  obtain ⟨_,_,_,_,_,cap⟩ := plan.finish_pair plan base ht seq tab
-  obtain ⟨_,d⟩ := cap.anchor_path base (base.next ht).2 plan seq.run old
-  obtain ⟨_,book⟩ := cap.rungs ht.1 base.lim plan plan seq.run
-  exact ⟨_,_,_,_,_,_,_,_,_,_,_,_,seq,tab,old,cap,book,d⟩
+  obtain ⟨_,_,_,_,_,_,h⟩ := plan.anchor_late base ht
+  exact ⟨_,_,_,_,_,_,h.1⟩
 
 theoremₛ anchor_top_iff (base : Base Z ω κ) (ht : M.IsHartogsNumber (pairs Z) θ κ)
     (og : M.IsOrdinal γ) :

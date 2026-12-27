@@ -1,4 +1,5 @@
 import InfinitaryCombinatorics.Constructible.MorassTwoAnchorStart
+import MorassTwoLateChoice
 
 /-! # One simultaneous step for the two marked columns
 
@@ -24,11 +25,11 @@ variable {Z : M.Models ZF}
 
 variable {D' U' V' L' R' E' F' A' B' C' T' W' : M.Domain}
 
-theoremₛ PairRun.anchor_next (ctx : PairRun Z κ B B P h)
+theoremₛ PairRun.anchor_next_late (ctx : PairRun Z κ B B P h)
     (anchor : AnchorSites_d B a r P) (base : Base Z ω κ)
     (plan : OrdinalPlan_d κ κ B) (hk : M.mem h κ) (hl : M.SuccessorOf h l) :
     ∃ E V j y g w q, PairRule_d (pairs Z) κ B B a P h E V j y g w q ∧
-      AnchorState_d B a r h E V j y g w q := by
+      AnchorState_d B a r h E V j y g w q ∧ LateStep_d B a r P h E V j y w g := by
   have lh := hl.predecessor_mem
   have lk := base.ord.transitive _ hk _ lh
   obtain ⟨_,_,ch⟩ := plan.rows.cell hk
@@ -53,9 +54,20 @@ theoremₛ PairRun.anchor_next (ctx : PairRun Z κ B B P h)
   have cp := (keep.copies src).1
   have low := (src.upper base.ord).low
   have zn := low.down src.2.1.predecessor_mem za
-  obtain ⟨_,carry,gaps⟩ := first.opens (dst.upper base.ord) dst.2.2.2.2.2.1.predecessor_mem
+  obtain ⟨_,carry,gaps,fresh⟩ := first.opens_after (dst.upper base.ord) dst.2.2.2.2.2.1.predecessor_mem
     (cp.leg zn anch.1) (old.copy cp (low.down zn v.2.1)) new as' fe last all
   obtain ⟨_,u⟩ := step.anchor_step base.ord plan hk ctx hl site ci cl ch s win anch fe carry gaps
-  exact ⟨_,_,_,_,_,_,_,u⟩
+  have src' := anch.copy (src.upper base.ord) src.2.2.2.2.2.1.predecessor_mem
+    zn cp (keep.copies src).2
+  have an' := src'.advance (dst.upper base.ord) dst.2.2.2.2.2.1.predecessor_mem carry
+  exact ⟨_,_,_,_,_,_,_,u.1,u.2,LateStep_d.of_predecessor plan hk ctx hl s site an' fresh⟩
+
+theoremₛ PairRun.anchor_next (ctx : PairRun Z κ B B P h)
+    (anchor : AnchorSites_d B a r P) (base : Base Z ω κ)
+    (plan : OrdinalPlan_d κ κ B) (hk : M.mem h κ) (hl : M.SuccessorOf h l) :
+    ∃ E V j y g w q, PairRule_d (pairs Z) κ B B a P h E V j y g w q ∧
+      AnchorState_d B a r h E V j y g w q := by
+  obtain ⟨_,_,_,_,_,_,_,v,w,_⟩ := ctx.anchor_next_late anchor base plan hk hl
+  exact ⟨_,_,_,_,_,_,_,v,w⟩
 
 end InfinitaryCombinatorics.Jensen.MorassTwo

@@ -762,6 +762,25 @@ $$d(x)=t(j)\iff \exists i\ (p(i)=x\land m(i)=j).$$
   在 ZFC 下加上原来的小性、正则性和后继条件，还得到实际的小塔扩张。
   上述结论仍要求逐行给出满足判据的标记与比较。
 
+### 在同一条终端箭头上反复产生跳跃
+
+给定正则不可数 $κ$ 和 $θ=κ^+$。对任意 $γ<θ$ 和给定的终端计划，
+[构造](../InfinitaryCombinatorics/Constructible/MorassTwoLateBuild.lean)给出同一座塔、
+两个有序标记 $g,q$ 及水平箭头 $d:κ\to ξ$，满足 $q=d\circ g$。
+
+* 固定任一早期计划阶段和任意 $c<ξ$。
+  [递归构造](../Jensen/MorassTwoLateLimit.lean)允许把 $d$ 经由 $c<e<ξ$ 分解，
+  后一段在这个阶段已有的所有标记处同时跳跃。
+  因而任一到达 $q(i)$ 的入箭头都在相应原像处跳跃。
+* 对跳跃点 $y$，在每层取与 $y$ 同时出现在某条入箭头中的较小值的最小严格上界。
+  [这些界](../Jensen/MorassTwoGapCofinality.lean)形成一个非递减共尾序列。
+  先对上层投影用一次，再对下层各标记用一次，得到
+  $\operatorname{cf}(ξ)=\operatorname{cf}(q(i))=κ$。
+* [原生双向接口](../InfinitaryCombinatorics/Constructible/MorassTwoLateNative.lean)
+  保留同一张图和同一批箭头。上式在模型内部成立。外部三者的共尾性相等，
+  外部无需假设 $κ$ 正则。这个谱刻画只涉及一座塔上的标记，
+  尚未给出高度 $κ^{++}$ 的二阶 morass。
+
 ### 哪些初段不能用
 
 [行宽分离](../Jensen/MorassTwoWidthGap.lean)给出 ZFC 中的必要条件。
@@ -1734,6 +1753,29 @@ the stage and support. A late jump record exceeds both thresholds.
   original smallness, regularity and successor hypotheses also give a
   small tower extension. The markings and comparisons satisfying the
   test still have to be supplied row by row.
+
+### Arbitrarily late jumps on the same terminal arrow
+
+Let $κ$ be regular uncountable and $θ=κ^+$. For every $γ<θ$ and supplied
+terminal plan the [construction](../InfinitaryCombinatorics/Constructible/MorassTwoLateBuild.lean)
+produces one tower, increasing marks $g,q$ and one horizontal arrow
+$d:κ\to ξ$ with $q=d\circ g$.
+
+* Fix any earlier stage of the plan and any $c<ξ$.
+  [Recurrence](../Jensen/MorassTwoLateLimit.lean) factors $d$ through some
+  $c<e<ξ$ so that the last factor jumps simultaneously at the transported
+  marks from that stage. Every incoming arrow reaching $q(i)$ must jump
+  at its preimage.
+* At such a point $y$, take the least strict bound on the smaller
+  values that occur together with $y$ on an arrow from a given level.
+  [These bounds](../Jensen/MorassTwoGapCofinality.lean) form a nondecreasing
+  cofinal sequence. Apply this calculation to the upper projection and
+  then to each lower mark to get $\operatorname{cf}(ξ)=\operatorname{cf}(q(i))=κ$.
+* The [native equivalence](../InfinitaryCombinatorics/Constructible/MorassTwoLateNative.lean)
+  keeps the actual diagram and arrows. The displayed equation holds
+  internally. Externally the three ordinals have equal cofinality even
+  when $κ$ loses regularity. This describes the spectrum of marks on one
+  tower. A gap-two morass with top height $κ^{++}$ still requires a global construction.
 
 ### Obstruction to a shared initial segment
 
