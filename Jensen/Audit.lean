@@ -21,6 +21,7 @@ import MorassTwoRankLaw
 import MorassTwoFirstBoundary
 import MorassTwoEndpointLaw
 import MorassTwoFiniteEntrances
+import MorassTwoCoherentFront
 import MorassTwoCriterion
 import MorassTwoExtension
 import MorassTwoFinite
@@ -1208,6 +1209,27 @@ run_elab do
     `InfinitaryCombinatorics.Jensen.MorassTwo.finiteEntrances_in_L_derives,
     `InfinitaryCombinatorics.Jensen.MorassTwo.cutBlocks_derives,
     `InfinitaryCombinatorics.Jensen.MorassTwo.cutBlocks_in_L_derives,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.BottomMove_d.copy,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.TowerStep_d.bottom_move,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.PaddedMove_d.bottom_move,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.Projection.reset_at,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.Projection.resets_at,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.Projection.bottom_of_reset,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.LimitProjection.bottom_iff,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.Projects_d.copy_view,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.OpenTower_d.ordinary,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.pull_below,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.LimitProjection.reset_bound,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.LimitProjection.old_iff,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.LimitProjection.same_old,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.LimitProjection.same_limit,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.LimitProjection.same_view,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.OpenTower_d.common_panels,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.CommonPanels_d.start,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.CommonPanels_d.align,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.commonPanelsLaw_derives,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.commonPanelsLaw_in_L_derives,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.CommonPanels_d.finish,
     `InfinitaryCombinatorics.Jensen.MorassTwo.prepare_derives,
     `InfinitaryCombinatorics.Jensen.MorassTwo.prepare_in_L_derives,
     `InfinitaryCombinatorics.Jensen.MorassTwo.levelTest_derives,

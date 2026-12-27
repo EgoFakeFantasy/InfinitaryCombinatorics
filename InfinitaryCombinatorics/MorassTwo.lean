@@ -18,6 +18,7 @@ import InfinitaryCombinatorics.Constructible.MorassTwoIndividualRank
 import InfinitaryCombinatorics.Constructible.MorassTwoRankFilter
 import InfinitaryCombinatorics.Constructible.MorassTwoEndpointPresentation
 import InfinitaryCombinatorics.Constructible.MorassTwoCutWitness
+import InfinitaryCombinatorics.Constructible.MorassTwoFlexibleTower
 import InfinitaryCombinatorics.Principles.MorassTwo.WidthGap
 import InfinitaryCombinatorics.Principles.MorassTwo.Slide
 import MorassTwoFinite
@@ -97,6 +98,10 @@ import MorassTwoFinite
 * `finiteEntrances_in_L_derives` realizes any internally finite set
   of input gaps on one right entrance. `cutBlocks_in_L_derives` also
   preserves an ordinary projection with matching resets and final cut.
+* `commonPanelsLaw_derives` computes the limit panels in ZF.
+  `freeFrontLaw_in_L_derives` lifts any admissible last lower row
+  over a rooted continuous limit with cofinal resets. One upper
+  family works for every compatible continuous projection.
 * `Jensen.MorassTwo.bounded_in_L_derives_iff` reduces the existence
   statement to one using proper stages and bounded pieces.
 
