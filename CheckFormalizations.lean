@@ -5500,4 +5500,18 @@ example {X} {Z : A.N.Domain} (s : A.SmallFamily Z) (v : A.N.MemberSubset Z (A.e 
 #print axioms Joint.consistent_open_tests
 #print axioms Joint.Mixed.capture
 end
+
+-- One genuine Sacks step after the two sign tables and the graph have appeared.
+section
+open Cubical.Ramsey.Relative.Alternating Object CountableModels.SetForcing
+open InfinitaryCombinatorics.CountableSupport
+variable {M : Structure.{1}} (A : Joint.Mixed M) {K L : M.Domain} {c d : A.N.Domain}
+example (m : SmallSet_d (pairing A.P.z) A.length K) (u : A.GroundTests L)
+    (h : A.Signed K L c d) :
+    Thin_d (pairing A.map.zfc) d (A.e A.P.X) (A.e A.length) c := A.select m u h
+#print axioms Last.thin
+#print axioms Last.perfect
+#print axioms Joint.Mixed.Stage.SacksStep.many
+#print axioms Joint.Mixed.signed_colors
+end
 end InfinitaryCombinatorics.Formalizations.CHBracket
