@@ -504,6 +504,23 @@ $m$ 送到新标记 $g$。要求 $g∘t=m∘f$，两幅像只在这些共同标�
   用有内部图的序数嵌入双向表达相交与跳跃等式。此处处理一条链上一个移动层，
   未同时构造不同分支。
 
+### 在同一张塔中同时实现整条比较链
+
+[输入](../Jensen/MorassTwoOrdinalPlan.lean)是长度 $Γ≤κ$ 的序数系统，
+各行宽度小于 $κ$。每对严格递增的指标给出唯一的保序嵌入，复合相容，
+到每个非零极限行的像共同覆盖该行。另给一个带初始标记的有根塔。
+
+* [递归](../InfinitaryCombinatorics/Constructible/MorassTwoSiteRun.lean)在
+  ZFC 中以及 ZF 的 $L$ 内构造同一个序列，同时记录所有早期比较。
+  每个极限处取[第一个到达指定高度的阶段](../Jensen/MorassTwoSiteCeiling.lean)，
+  补齐跳过的层。由先前数据直接构造[比较锥](../Jensen/MorassTwoSiteCone.lean)。
+* [长度达到 $κ$ 时](../Jensen/MorassTwoSiteLaw.lean)，整条链给出共用的上下两张表，
+  所选阶段和坐标分别共尾，全部比较仍由表中的真实嵌入实现。
+* [原生序数表述](../InfinitaryCombinatorics/Principles/MorassTwo/OrdinalDiagram.lean)
+  与[内部编码](../InfinitaryCombinatorics/Constructible/MorassTwoSiteDecode.lean)
+  的对应以模型中的表为准。[同一组标记](../InfinitaryCombinatorics/Constructible/MorassTwoNativeSites.lean)
+  对所有比较给出精确的交和跳跃集。这一步处理单链，多分支的相容构造仍待证明。
+
 ### 哪些初段不能用
 
 [行宽分离](../Jensen/MorassTwoWidthGap.lean)给出 ZFC 中的必要条件。
@@ -1161,6 +1178,27 @@ $m$ to be the image under $f$ of the gap set of $t$.
   expresses the intersections and gap equality in both directions for
   internally represented ordinal embeddings. The result concerns one
   moving level on a chain. Simultaneous branching remains separate.
+
+### Realizing an entire chain of comparisons in one tower
+
+The [input](../Jensen/MorassTwoOrdinalPlan.lean) is a system of ordinals
+of length $Γ≤κ$ and widths below $κ$. Each ordered pair of stages has a
+unique increasing comparison. These compose, and their images cover each
+nonzero limit row. Supply a rooted tower with a marking at the initial stage.
+
+* The [recursion](../InfinitaryCombinatorics/Constructible/MorassTwoSiteRun.lean)
+  works in ZFC and in $L$ over ZF. At a limit it fills skipped levels
+  using the [first site reaching each level](../Jensen/MorassTwoSiteCeiling.lean)
+  and constructs the [comparison cone](../Jensen/MorassTwoSiteCone.lean)
+  from the previous states.
+* [At length $κ$](../Jensen/MorassTwoSiteLaw.lean) the resulting lower
+  and upper tables carry all comparisons. The selected stages and lower
+  coordinates are both cofinal.
+* The [native ordinal system](../InfinitaryCombinatorics/Principles/MorassTwo/OrdinalDiagram.lean)
+  and the [internal plan](../InfinitaryCombinatorics/Constructible/MorassTwoSiteDecode.lean)
+  correspond for a table in the model. [One family of markings](../InfinitaryCombinatorics/Constructible/MorassTwoNativeSites.lean)
+  satisfies the exact intersection and gap laws for every pair. A common
+  realization for branching diagrams remains open here.
 
 ### Obstruction to a shared initial segment
 

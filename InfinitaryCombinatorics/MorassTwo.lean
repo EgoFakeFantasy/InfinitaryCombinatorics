@@ -29,6 +29,7 @@ import InfinitaryCombinatorics.Constructible.MorassTwoNativeExposure
 import InfinitaryCombinatorics.Constructible.MorassTwoLinkedDrawing
 import InfinitaryCombinatorics.Constructible.MorassTwoNativeShift
 import InfinitaryCombinatorics.Constructible.MorassTwoNativeChange
+import InfinitaryCombinatorics.Constructible.MorassTwoNativeSites
 import InfinitaryCombinatorics.Principles.MorassTwo.WidthGap
 import InfinitaryCombinatorics.Principles.MorassTwo.Slide
 import MorassTwoFinite
@@ -139,6 +140,8 @@ import MorassTwoFinite
   the horizontal test from pairwise shifts in a small open tower.
 * `changeLaw_in_L_derives` and `changeLimitLaw_in_L_derives` realize
   small marked comparisons at successors and close a covered cone at a limit.
+* `siteLaw_in_L_derives` realizes a continuous chain of marked orders
+  from its initial site in one tower, with a common pair of tables at length κ.
 * `Jensen.MorassTwo.bounded_in_L_derives_iff` reduces the existence
   statement to one using proper stages and bounded pieces.
 

@@ -2329,6 +2329,87 @@ example : Derives ZF (Jensen.Thinning.inL Jensen.MorassTwo.changeLimitLaw) :=
 #print axioms InfinitaryCombinatorics.Constructible.Ordinals.Represents.mark_change
 #print axioms InfinitaryCombinatorics.Constructible.Ordinals.change_iff
 
+open YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project in
+example : Derives ZFC Jensen.MorassTwo.siteLaw :=
+  Jensen.MorassTwo.siteLaw_derives
+
+open YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project in
+example : Derives ZF (Jensen.Thinning.inL Jensen.MorassTwo.siteLaw) :=
+  Jensen.MorassTwo.siteLaw_in_L_derives
+
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.OrdinalPlan_d.rows
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.OrdinalPlan_d.small
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.OrdinalPlan_d.leg
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.OrdinalPlan_d.unique
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.OrdinalPlan_d.arrow
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.OrdinalPlan_d.product
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.OrdinalPlan_d.covers
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.site_code
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.SiteAt_d.eq
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.SiteAt_d.index
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.SiteAt_d.restrict
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.SiteAt_d.extend
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.SiteSequence_d.run
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.SiteRun.state
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.SiteRun.tower
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.SiteRun.link
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.SiteRun.same_time
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.SiteRun.strict
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.SiteState_d.label
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.SiteLink_d.compose
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.ChangeBridge_d.next
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.SiteRun.clock
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.SiteClock.inside
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.SiteClock.ord
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.SiteClock.limit
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.SiteClock.small
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.SiteClock.dominates
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.SiteClock.full
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.FirstSite_d.mono
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.FirstSite_d.unique
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.SiteRun.first
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.SiteClock.ceiling
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.SiteFill_d.eq
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.SiteFill_d.tower
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.SiteFill_d.keeps
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.SiteClock.fill
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.SiteClock.towers
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.SiteClock.gather
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.SiteClock.short
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.SiteClock.finish
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.SiteUnion.keeps
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.SiteUnion.root
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.SiteUnion.moves
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.SiteUnion.point
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.SiteUnion.below
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.SiteUnion.increasing
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.SiteUnion.order
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.SiteUnion.higher
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.SiteUnion.index
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.SiteUnion.mark
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.SiteUnion.change
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.SiteUnion.preserve
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.SiteIndex.hit
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.SiteIndex.climb
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.SiteIndex.shift
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.SiteLeg_d.eq
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.SiteIndex.leg
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.SiteIndex.graph
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.SiteIndex.cone
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.SiteIndex.close
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.SiteSequence_d.read
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.site_choice
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.SiteRun.complete
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.OrdinalPlan_d.realize
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.siteLaw_derives
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.siteLaw_in_L_derives
+#print axioms InfinitaryCombinatorics.Constructible.Ordinals.ReadsPlan.cell
+#print axioms InfinitaryCombinatorics.Constructible.Ordinals.ReadsPlan.represents
+#print axioms InfinitaryCombinatorics.Constructible.Ordinals.ReadsPlan.plan
+#print axioms InfinitaryCombinatorics.Constructible.Ordinals.ordinalPlan_iff
+#print axioms InfinitaryCombinatorics.Constructible.Ordinals.ReadsPlan.placed
+#print axioms InfinitaryCombinatorics.Constructible.Ordinals.ReadsPlan.realize
+
 #print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TraceComparison.club
 #print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TraceComparison.width_gap
 #print axioms InfinitaryCombinatorics.Jensen.MorassTwo.System_d.width_gap
