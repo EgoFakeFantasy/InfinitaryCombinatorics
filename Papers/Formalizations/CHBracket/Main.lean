@@ -58,6 +58,7 @@ import Formalizations.CHBracket.StrongEquivalence
 import Formalizations.CHBracket.MeasurableRelative
 import Formalizations.CHBracket.StrongPointwise
 import Formalizations.CHBracket.ForkCriterion
+import Formalizations.CHBracket.RankedTests
 
 /-!
 # The square-bracket question at the second uncountable cardinal

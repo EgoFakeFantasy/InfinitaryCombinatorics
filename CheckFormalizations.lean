@@ -6217,4 +6217,21 @@ example : Fork ZFC ↔ Consistent negative := zfc_fork_iff
 #print axioms strong_fork_iff
 #print axioms zfc_fork_iff
 end
+
+-- Reflection and graded fronts under countable closure.
+section
+open Object Object.Joint CountableModels.SetForcing
+open YesMetaZFC YesMetaZFC.SetTheory
+
+example {M : Structure.{1}} (A : Mixed M) : A.RankedTests := A.ranked_tests
+
+example (h : Consistent countableTheory) :
+    ∃ (G : Structure.{1}) (A : Mixed G), G.Models countableTheory ∧
+      GenericExtension G A.N ∧ A.N.Models common ∧ A.RankedTests :=
+  countable_ranked h
+
+#print axioms Mixed.Setup.Product.countable_reflection
+#print axioms Mixed.Setup.Product.reflected_of_index
+#print axioms countable_ranked
+end
 end InfinitaryCombinatorics.Formalizations.CHBracket

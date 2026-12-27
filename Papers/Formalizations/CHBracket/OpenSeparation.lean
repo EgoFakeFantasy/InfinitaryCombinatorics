@@ -98,20 +98,26 @@ theorem separates (g : P.Columns H Y D)
   have l := (t.T.W.internal _ w).2 _ j
   exact h i j (P.actual_mark o l m u) (P.actual_mark o l n v)
 
+theorem separated_of_refinement (cl : t.Ranked) (h : P.Graph H)
+    (y : M.mem Y t.T.A.U) (ref : Refines_d (S := A.N) (A.e A.length) P.Q
+      (A.e t.T.first.R) Z (A.e Y)) :
+    ∃ J, P.OpenColumns H Z J ∧
+      Separates_d (S := A.N) (A.e A.length) (A.e t.T.W.D) P.Q (A.e t.T.first.R) Z J := by
+  obtain ⟨D,g⟩ := P.columns_ranked cl h y
+  obtain ⟨J,l⟩ := marking A.map.zfc (A.e A.length) P.G (A.e D.val)
+  refine ⟨J,⟨Cuts.Reading.reflect P.sq.factors A.regular.1.1.transitive
+    t.measure_values ref (P.recovered g) l g.2.1,?_⟩,P.separates g ref l⟩
+  intro r m
+  obtain ⟨X,B,_,f,u,w,v'⟩ := g.2.2 _ m
+  exact ⟨X,B,u,fun _ h' => (w _ h').trans (l _ h' _ (A.mem_iff.mpr m)).symm,
+    fun _ _ => P.rectangle ref m f,v'⟩
+
 theorem separated_columns (cl : t.Closed) (h : P.Graph H)
     (b : Basic_d (S := A.N) (A.e A.length) P.Q Z) (v : A.SmallFamily Z) :
     ∃ J, P.OpenColumns H Z J ∧
       Separates_d (S := A.N) (A.e A.length) (A.e t.T.W.D) P.Q (A.e t.T.first.R) Z J := by
   obtain ⟨Y,y,ref⟩ := P.generators cl b v
-  obtain ⟨D,g⟩ := P.columns cl h y
-  obtain ⟨J,l⟩ := marking A.map.zfc (A.e A.length) P.G (A.e D.val)
-  have s := (t.large_sets cl).1
-  refine ⟨J,⟨Cuts.Reading.reflect P.sq.factors A.regular.1.1.transitive
-    (fun _ y => (s _ y).1) ref (P.recovered g) l g.2.1,?_⟩,P.separates g ref l⟩
-  intro r m
-  obtain ⟨X,B,_,f,u,w,v'⟩ := g.2.2 _ m
-  exact ⟨X,B,u,fun _ h' => (w _ h').trans (l _ h' _ (A.mem_iff.mpr m)).symm,
-    fun _ _ => P.rectangle ref m f,v'⟩
+  exact P.separated_of_refinement cl.ranked h y ref
 
 end Product
 end Setup

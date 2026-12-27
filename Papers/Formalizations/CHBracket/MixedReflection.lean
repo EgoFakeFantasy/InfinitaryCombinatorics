@@ -1,4 +1,4 @@
-import Formalizations.CHBracket.ReflectInside
+import Formalizations.CHBracket.RankedReadings
 
 /-!
 # Reflection for a new list of up to aleph-one many open tests
@@ -32,7 +32,7 @@ variable {F β : M.Domain}
 open Palette Cuts.Reflection
 variable (D : t.T.M₀.X.Domain)
 
-theorem reflects (closed : t.Closed) :
+theorem reflects_ranked (closed : t.Ranked) :
     Reflects_d (pairing A.map.zfc) (A.e A.length) (A.e A.P.X) (A.e t.T.W.D)
       P.G P.Q (A.e t.T.first.R) (A.e D.val) (A.e (t.T.A.j D).val) := by
   intro H L sub sm m p k v
@@ -41,15 +41,18 @@ theorem reflects (closed : t.Closed) :
   obtain ⟨X,x,h⟩ := A.small_bound sub sm
   have a := SmallSet_d.ordinal A.P.z x
   obtain ⟨β,F,b,e,w⟩ := P.short_reading a H
-  have f := t.T.M₀.short_relation closed.source A.ready.2.1 a (SmallSet_d.ordinal A.P.z b)
-    (fun _ u => t.T.W.small (t.T.W.ord.transitive _ x _ u))
-    (fun _ u => t.T.W.small (t.T.W.ord.transitive _ b _ u)) e
+  have f := closed.ordinal_relation x b e
   obtain ⟨i,r,q⟩ := P.L.reflect (A := D) (F := ⟨_,f⟩) t.gen l x b g
     (fun j y c => P.demands D v ((w j y).mpr c))
   refine ⟨_,A.mem_iff.mpr r,(P.accepts D h).mpr ?_⟩
   intro j y
   have n := A.mem_iff.mp (h _ y)
   exact q _ n ((w j n).mp y)
+
+theorem reflects (closed : t.Closed) :
+    Reflects_d (pairing A.map.zfc) (A.e A.length) (A.e A.P.X) (A.e t.T.W.D)
+      P.G P.Q (A.e t.T.first.R) (A.e D.val) (A.e (t.T.A.j D).val) :=
+  P.reflects_ranked D closed.ranked
 
 theorem select (closed : t.Closed) {U B : A.N.Domain}
     (sub : A.N.MemberSubset H (A.e A.length)) (sm : A.SmallFamily H)

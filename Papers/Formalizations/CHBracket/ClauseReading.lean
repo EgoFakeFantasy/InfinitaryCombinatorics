@@ -71,19 +71,11 @@ def Reads (Z : A.N.Domain) (N β : M.Domain) (F : t.T.M₀.X.Domain) :=
       ∃ q, M.mem q β ∧ t.G q ∧ Option_d (S := M) F.val r k i a q)
 
 include P in
-theorem read_options (h : t.Closed) (m : M.mem N A.length) (Z : A.N.Domain) :
+theorem read_options_ranked (h : t.Ranked) (m : M.mem N A.length) (Z : A.N.Domain) :
     ∃ β, M.mem β A.length ∧ ∃ F, Reads (t := t) Z N β F := by
   obtain ⟨W,s,w⟩ := small_boxes A.P.z A.ready.2.1 m t.table.dk
-  have sub : M.MemberSubset W t.T.M₀.U := by
-    intro z u
-    obtain ⟨r,f,k,g,i,j,a,b,_,_,x,_,y,_,p,e,c⟩ := (w z).mp u
-    have l := t.T.W.ord.transitive _ m
-    exact t.T.M₀.pair_mem (t.T.M₀.pair_mem (t.T.W.small (l _ f)) (t.T.W.small (l _ g)) e)
-      (t.T.M₀.pair_mem (t.T.W.small (l _ j))
-        (t.T.W.small (t.T.W.ord.transitive _ t.table.dk _ b)) c) p
   obtain ⟨β,F,v,y,q⟩ := P.short_reading s Z
-  have f := t.T.M₀.short_relation h.source A.ready.2.1 s (SmallSet_d.ordinal A.P.z v)
-    sub (fun _ e => t.T.W.small (t.T.W.ord.transitive _ v _ e)) y
+  have f := h.box_relation m v w y
   refine ⟨β,v,⟨F,f⟩,fun r k i a u l e o => ?_⟩
   obtain ⟨z,b⟩ := box A.ground_kp r k i a
   have g := (w z).mpr ⟨r,u,k,l,i,e,a,o,b⟩
@@ -91,6 +83,11 @@ theorem read_options (h : t.Closed) (m : M.mem N A.length) (Z : A.N.Domain) :
   refine exists_congr fun p => and_congr_right fun _ => and_congr_right fun _ => ?_
   rw [option_iff]
   exact ⟨fun t => ⟨z,b,t⟩,fun ⟨_,c,t⟩ => (box_unique A.P.z.1 c b) ▸ t⟩
+
+include P in
+theorem read_options (h : t.Closed) (m : M.mem N A.length) (Z : A.N.Domain) :
+    ∃ β, M.mem β A.length ∧ ∃ F, Reads (t := t) Z N β F :=
+  P.read_options_ranked h.ranked m Z
 
 end Product
 end Setup

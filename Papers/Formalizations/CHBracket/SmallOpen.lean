@@ -77,9 +77,8 @@ variable {J : Cuts.TransitiveModel M}
 open Cuts.Reading
 variable {W₀ F₀ : M.Domain}
 
-theorem generator_name (h : t.Closed) (z : Basic_d (S := A.N) (A.e A.length) P.Q Z)
-    (a : A.SmallFamily Z) :
-    ∃ D W β F, SmallName (t := t) t.T.M₁ D Z W β F := by
+theorem generator_domain (z : Basic_d (S := A.N) (A.e A.length) P.Q Z) :
+    ∃ D, M.MemberSubset D t.T.M₁.U ∧ (∃ p, M.mem p D) ∧ A.N.MemberSubset Z (A.e D) := by
   obtain ⟨D,b⟩ := KP.kprod_exists_l A.ground_kp A.length t.T.first.B
   have ok : M.MemberSubset D t.T.M₁.U := by
     intro p m
@@ -97,13 +96,17 @@ theorem generator_name (h : t.Closed) (z : Basic_d (S := A.N) (A.e A.length) P.Q
     obtain ⟨y,l⟩ := (pairing A.P.z).total x s
     have e := kpair_unique_l _ A.map.zfc.1 (A.pair_iff.mp l) k
     exact e ▸ A.mem_iff.mpr ((b _).mpr ⟨_,u,_,P.L.one.has v,l⟩)
+  exact ⟨D,ok,ne,sub⟩
+
+theorem generator_name (h : t.Closed) (z : Basic_d (S := A.N) (A.e A.length) P.Q Z)
+    (a : A.SmallFamily Z) :
+    ∃ D W β F, SmallName (t := t) t.T.M₁ D Z W β F := by
+  obtain ⟨D,ok,ne,sub⟩ := P.generator_domain z
   exact ⟨D,P.small_name h.first (fun _ => t.T.M₁.down t.T.A.contains) ok ne sub a⟩
 
-theorem generators (h : t.Closed) (z : Basic_d (S := A.N) (A.e A.length) P.Q Z)
-    (a : A.SmallFamily Z) :
+theorem generators_of_name {D W β F} (f : SmallName (t := t) t.T.M₁ D Z W β F) :
     ∃ Y, M.mem Y t.T.A.U ∧ Refines_d (S := A.N) (A.e A.length) P.Q
       (A.e t.T.first.R) Z (A.e Y) := by
-  obtain ⟨D,W,β,F,f⟩ := P.generator_name h z a
   obtain ⟨Y,k,u⟩ := t.T.M₁.generators ⟨_,t.T.A.contains⟩ (t.T.A.j t.T.B)
     (t.T.A.j t.T.R) ⟨W,f.domain⟩ ⟨β,t.T.M₁.down t.T.A.contains f.bound⟩ ⟨F,f.table⟩
   refine ⟨Y,k,fun r v p w => ?_⟩
@@ -125,6 +128,13 @@ theorem generators (h : t.Closed) (z : Basic_d (S := A.N) (A.e A.length) P.Q Z)
   have ps := t.T.first.trans (P.L.one.has w) hx (P.L.one.has n) px (A.entry_iff.mpr sx)
   exact ⟨_,P.tail.read.mpr w,A.entry_iff.mp px,A.entry_iff.mp ((u _ _ l (P.L.one.has w)).mpr
     ⟨q',k,y,P.L.one.has n,A.pair_iff.mpr c,ps,g,e,t.T.on_ground (t.gen.proper _ tg).1,rg,pg⟩)⟩
+
+theorem generators (h : t.Closed) (z : Basic_d (S := A.N) (A.e A.length) P.Q Z)
+    (a : A.SmallFamily Z) :
+    ∃ Y, M.mem Y t.T.A.U ∧ Refines_d (S := A.N) (A.e A.length) P.Q
+      (A.e t.T.first.R) Z (A.e Y) := by
+  obtain ⟨D,W,β,F,f⟩ := P.generator_name h z a
+  exact P.generators_of_name f
 
 end Product
 end Setup

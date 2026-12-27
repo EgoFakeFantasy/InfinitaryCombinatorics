@@ -50,13 +50,17 @@ def Columns (H : A.N.Domain) (Y : M.Domain) (X : t.T.M₀.X.Domain) :=
     ∀ K U, A.N.MemberSubset K (A.e d) → Independent.Join_d (S := A.N) P.B P.V H K U →
       ∃ E, M.MemberSubset E d ∧ A.e E = K ∧ P.Effective B R E U
 
-theorem columns (closed : t.Closed) (g : P.Graph H) (v : M.mem Y t.T.A.U) :
+theorem columns_ranked (closed : t.Ranked) (g : P.Graph H) (v : M.mem Y t.T.A.U) :
     ∃ X, P.Columns H Y X := by
   obtain ⟨X,h⟩ := t.T.labels v
   have f : Family (t := t) Y X := fun r p m u => h _ _ m (t.T.first.small u)
-  refine ⟨X,f,P.clauses X closed,fun r m => ?_⟩
+  refine ⟨X,f,P.clauses_ranked X closed,fun r m => ?_⟩
   obtain ⟨R,B,k,w,l,s,a⟩ := P.column X f m v
   exact ⟨R,B,k,w,s,a,fun _ _ => P.effective g l⟩
+
+theorem columns (closed : t.Closed) (g : P.Graph H) (v : M.mem Y t.T.A.U) :
+    ∃ X, P.Columns H Y X :=
+  P.columns_ranked closed.ranked g v
 
 theorem all_clauses (closed : t.Closed) :
     ∃ H, P.Transfers H ∧ ∀ Y, M.mem Y t.T.A.U → ∃ X, P.Columns H Y X := by

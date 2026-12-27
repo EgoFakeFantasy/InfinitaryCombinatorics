@@ -346,6 +346,15 @@
 
 [ForkCriterion](ForkCriterion.lean) 的 `fork_iff` 证明，对任意扩张 ZFC 的理论 $T$，存在满足 $T$ 的可数基模型及其正反两个泛型扩张，当且仅当 $T$ 加上反面结论的可强迫性是一致的。[CohenEmpty](CohenEmpty.lean) 用空指标集上的单点强迫在给定条件以下作第二步，把该条件强迫的句子变成整个偏序强迫的句子。一般判据允许平凡扩张。强 Ramsey 情形另外有上文指定迭代和两个检查名的结论。这里没有从反面结论推出强 Ramsey 基数的一致性。
 
+### 反射步骤所用的封闭性
+
+[RankedTests](RankedTests.lean) 的 `countable_ranked` 假设含可数封闭源模型的供给理论一致。在相应混合扩张中，对每个新有限染色，同一个源模型给出两个超幂、全部分级表和前沿，并能同时处理下列两种反射请求。
+
+* [RankedReadings](RankedReadings.lean) 将顶点请求与选项表的名字压到 $V_\kappa$。对扩张中的可数生成族，[IndexedNames](IndexedNames.lean) 用 proper 性找到旧可数覆盖。
+* 对至多 $\aleph_1$ 个生成元，只要它们都来自第一次超幂里一张以 $\kappa$ 为指标的表，[IndexedBounds](IndexedBounds.lean) 就能截出较短的内部覆盖。[RankedRelations](RankedRelations.lean) 把读名关系拉回有界序数，再在超幂中解码。[IndexedOpen](IndexedOpen.lean) 同时反射开集测试及其不相容性。
+
+这一结果本身没有为任意 $\aleph_1$ 个测度一集合提供共同下界。上文完整的句法相对一致性证明使用强 Ramsey 假设。
+
 ### 仅用可数封闭性
 
 [LocalMeasures](LocalMeasures.lean) 中的 `Ramsey.SectionNine` 对每个 $a\in H(\kappa^+)$ 要求一个大小为 $\kappa$、包含 $a,\kappa,V_\kappa$ 的传递模型。它满足含收集的 $\mathsf{ZFC}^-$ 和良序原则，对外部 $\omega$ 序列封闭，并带有非主、内部 $\kappa$ 完备、内部正规且弱顺从的测度。[ModelMeasure](ModelMeasure.lean) 要求每个测度一集合属于源模型。完备性和取迹只对图属于源模型的序列量化。[LocalResult](LocalResult.lean) 给出 `Object.Unordered.sectionNine`、`sectionNine_independence` 和 `local_exists`。
@@ -714,6 +723,15 @@ In [EmbeddingEquivalence](EmbeddingEquivalence.lean), `derive_equivalence` prove
 [PositiveZFC](PositiveZFC.lean) proves `positive_in_zfc`. ZFC alone derives the forceability of the positive answer with $2^{\aleph_0}=\aleph_2$. [CohenPreparation](CohenPreparation.lean) forces CH and decides which ground ordinal becomes the second uncountable cardinal. [CohenCapacity](CohenCapacity.lean) adds Cohen reals indexed by ordered pairs of vertices on that ordinal. CH gives $(\aleph_2)^{\aleph_0}=\aleph_2$, the reading codes bound the new continuum from above and the reals on the diagonal give the lower bound.
 
 For any theory $T$ extending ZFC, `fork_iff` in [ForkCriterion](ForkCriterion.lean) shows that a countable model of $T$ with generic extensions giving both answers exists exactly when $T$ together with the negative forcing prediction is consistent. [CohenEmpty](CohenEmpty.lean) uses a one-point second step below a given condition to pass from forcing a sentence at that condition to an order forcing it everywhere. The general criterion allows trivial extensions. The strongly Ramsey construction also identifies the iteration and the two check names. No consistency lower bound for the large cardinal is claimed.
+
+### Closure used for reflection
+
+[RankedTests](RankedTests.lean) proves `countable_ranked` from the consistency of the theory supplying countably closed sources. For each new finite colouring in the mixed extension one source yields the two ultrapowers, the grading tables and the fronts, with the following reflection properties.
+
+* [RankedReadings](RankedReadings.lean) places the names of vertex requests and option tables in $V_\kappa$. For a countable family of generators in the extension, [IndexedNames](IndexedNames.lean) uses properness to obtain a countable ground cover.
+* For at most $\aleph_1$ generators drawn from one $\kappa$-indexed table in the first ultrapower, [IndexedBounds](IndexedBounds.lean) gives a shorter internal cover. [RankedRelations](RankedRelations.lean) pulls the reading relation back to bounded ordinals and decodes it in the ultrapower. [IndexedOpen](IndexedOpen.lean) reflects open tests together with their incompatibility.
+
+This result alone gives no common lower bound for arbitrary families of $\aleph_1$ measure-one sets. The complete syntactic relative consistency proof above uses strong Ramseyness.
 
 ### Countably closed sources
 

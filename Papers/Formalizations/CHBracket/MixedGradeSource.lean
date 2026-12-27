@@ -1,7 +1,7 @@
 import Formalizations.CHBracket.MixedGrading
 
 /-!
-# Choosing a strongly Ramsey witness containing the grading
+# Choosing a source containing the grading
 
 Haoxuan Ye
 
@@ -41,10 +41,16 @@ def history {g : t.GradingData} (h : t.Coded g) :
 
 end Setup
 
-theorem graded_setup (h : A.Strong) {d c} (i : A.N.mem d (A.e A.P.ω))
+theorem graded_under (extra : M.Domain → Prop)
+    (supply : ∀ {B R L F}, Presentation (pairing A.P.z) A.length A.D A.V A.P.F B R L F →
+      ∀ {y}, Light_d (pairing A.P.z) A.length y →
+      ∃ T : Lifted M A.length A.P.ω, M.mem y T.W.U ∧
+        T.ground.B = B ∧ T.ground.R = R ∧ T.ground.L = L ∧
+        extra T.W.U ∧ ∃ V, V_d (pairing A.P.z) A.length V ∧ M.mem V T.W.U)
+    {d c} (i : A.N.mem d (A.e A.P.ω))
     (a : ∃ n, A.N.mem n d) (u : Paint_d (pairing A.map.zfc) d (A.e A.length) c)
     {X} (l : Light_d (pairing A.P.z) A.length X) :
-    ∃ e, A.e e = d ∧ ∃ t : A.Setup e c, M.mem X t.T.W.U ∧ t.Closed ∧
+    ∃ e, A.e e = d ∧ ∃ t : A.Setup e c, M.mem X t.T.W.U ∧ extra t.T.W.U ∧ t.Ranked ∧
       ∃ g : t.GradingData, t.Coded g := by
   obtain ⟨e,k,rfl⟩ := (A.map.full _ _).mp i
   obtain ⟨_,j⟩ := a
@@ -52,12 +58,12 @@ theorem graded_setup (h : A.Strong) {d c} (i : A.N.mem d (A.e A.P.ω))
   obtain ⟨B,R,L,F,p⟩ := A.P.presentation A.ready.2.1 A.last
   obtain ⟨W,w,v,r⟩ := Palette.normalize A.P A.last A.gen A.map A.ready k b u p
   obtain ⟨E,U,N,le,lu,ln,marked,kids,grades⟩ := make_grades A.P.z A.ready A.P.F A.P.G F A.P.b
-  obtain ⟨Y,y,q,x,m⟩ := together A.P.z h.1 w l
-  obtain ⟨S,s,su,sn,z⟩ := together A.P.z h.1 lu ln
-  obtain ⟨J,j₀,je,js,t⟩ := together A.P.z h.1 le (transitive_light A.P.z h.1 s z)
-  obtain ⟨K,a₀,ky,kj,d₀⟩ := together A.P.z h.1 (transitive_light A.P.z h.1 y m)
-    (transitive_light A.P.z h.1 j₀ t)
-  obtain ⟨T,p₀,rfl,rfl,rfl,o,z₀⟩ := A.P.short_lift h A.last p (transitive_light A.P.z h.1 a₀ d₀)
+  obtain ⟨Y,y,q,x,m⟩ := together A.P.z A.ready.1 w l
+  obtain ⟨S,s,su,sn,z⟩ := together A.P.z A.ready.1 lu ln
+  obtain ⟨J,j₀,je,js,t⟩ := together A.P.z A.ready.1 le (transitive_light A.P.z A.ready.1 s z)
+  obtain ⟨K,a₀,ky,kj,d₀⟩ := together A.P.z A.ready.1 (transitive_light A.P.z A.ready.1 y m)
+    (transitive_light A.P.z A.ready.1 j₀ t)
+  obtain ⟨T,p₀,rfl,rfl,rfl,o,z₀⟩ := supply p (transitive_light A.P.z A.ready.1 a₀ d₀)
   have my := T.W.down p₀ ky
   have mj := T.W.down p₀ kj
   have ms := T.W.down mj js
@@ -70,7 +76,27 @@ theorem graded_setup (h : A.Strong) {d c} (i : A.N.mem d (A.e A.P.ω))
   let gr : Grading T.ground A.P F E U N := ⟨A.D,A.V,A.last,p,marked,kids,grades⟩
   let data : t₀.GradingData := ⟨⟨E,T.W.down mj je⟩,⟨U,T.W.down ms su⟩,⟨N,T.W.down ms sn⟩,
     gr.gradeSystem A.count A.ready.2.1.2.1.isLimitOrdinal T.wk⟩
-  exact ⟨e,rfl,t₀,T.W.down my x,t₀.closed o z₀,data,marked,kids,grades⟩
+  exact ⟨e,rfl,t₀,T.W.down my x,o,z₀,data,marked,kids,grades⟩
+
+theorem graded_setup (h : A.Strong) {d c} (i : A.N.mem d (A.e A.P.ω))
+    (a : ∃ n, A.N.mem n d) (u : Paint_d (pairing A.map.zfc) d (A.e A.length) c)
+    {X} (l : Light_d (pairing A.P.z) A.length X) :
+    ∃ e, A.e e = d ∧ ∃ t : A.Setup e c, M.mem X t.T.W.U ∧ t.Closed ∧
+      ∃ g : t.GradingData, t.Coded g := by
+  obtain ⟨e,j,t,m,o,v,r⟩ := A.graded_under (fun U => Short_d M U A.length)
+    (fun p => A.P.short_lift h A.last p) i a u l
+  exact ⟨e,j,t,m,t.closed o v,r⟩
+
+theorem ranked_setup {d c} (i : A.N.mem d (A.e A.P.ω))
+    (a : ∃ n, A.N.mem n d) (u : Paint_d (pairing A.map.zfc) d (A.e A.length) c)
+    {X} (l : Light_d (pairing A.P.z) A.length X) :
+    ∃ e, A.e e = d ∧ ∃ t : A.Setup e c, M.mem X t.T.W.U ∧ t.Ranked ∧
+      ∃ g : t.GradingData, t.Coded g := by
+  obtain ⟨e,j,t,m,_,v,r⟩ := A.graded_under (fun _ => True) (by
+    intro B R L F p y f
+    obtain ⟨T,x,r,s,t,v⟩ := A.P.lift_codes A.ready A.last p f
+    exact ⟨T,x,r,s,t,True.intro,v⟩) i a u l
+  exact ⟨e,j,t,m,v,r⟩
 
 def GradedTests :=
   ∀ d, A.N.mem d (A.e A.P.ω) → (∃ n, A.N.mem n d) →

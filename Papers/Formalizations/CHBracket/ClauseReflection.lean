@@ -55,20 +55,25 @@ theorem dense_clauses (s : A.N.MemberSubset H (A.e N))
   exact ⟨_,P.tail.read.mpr g,A.entry_iff.mp le,_,P.tail.read.mpr g,
     A.entry_iff.mp (t.T.first.refl yy),A.cell_iff.mp c'⟩
 
-theorem clauses (X : t.T.M₀.X.Domain) (closed : t.Closed) :
+theorem clauses_ranked (X : t.T.M₀.X.Domain) (closed : t.Ranked) :
     ClauseReflection_d (pairing A.map.zfc) (A.e A.length) (A.e d) c (A.e t.T.W.D)
       P.G P.Q (A.e t.T.first.R) (A.e X.val) (A.e (t.T.A.j X).val) (A.e t.table.first) := by
   intro I m H Z s L l p k v
   obtain ⟨N,n,rfl⟩ := (A.map.full _ _).mp m
-  obtain ⟨β,b,f,u⟩ := P.read_options closed n Z
+  obtain ⟨β,b,f,u⟩ := P.read_options_ranked closed n Z
   obtain ⟨D,lo,hi⟩ := t.T.index_both t.table X n b f
   have a : A.SmallFamily H := le_comp (ZFC.models_zf_l A.map.zfc)
     (ZF.exists_inclusionInjection (ZFC.models_zf_l A.map.zfc) (pairing A.map.zfc) s) (A.collapsed m)
   have y : A.N.MemberSubset H (A.e A.length) :=
     fun i j => A.regular.1.1.transitive _ m _ (s i j)
-  obtain ⟨i,w,e⟩ := P.reflects D closed H L y a l p k (P.dense_clauses n b u hi s v)
-  obtain ⟨j,o,rfl⟩ := (A.map.full _ _).mp (((t.large_sets closed).1 L l).1 i w)
+  obtain ⟨i,w,e⟩ := P.reflects_ranked D closed H L y a l p k (P.dense_clauses n b u hi s v)
+  obtain ⟨j,o,rfl⟩ := (A.map.full _ _).mp (t.measure_values L l i w)
   exact ⟨_,w,P.result n u lo s o e⟩
+
+theorem clauses (X : t.T.M₀.X.Domain) (closed : t.Closed) :
+    ClauseReflection_d (pairing A.map.zfc) (A.e A.length) (A.e d) c (A.e t.T.W.D)
+      P.G P.Q (A.e t.T.first.R) (A.e X.val) (A.e (t.T.A.j X).val) (A.e t.table.first) :=
+  P.clauses_ranked X closed.ranked
 
 theorem vertex (X : t.T.M₀.X.Domain) (closed : t.Closed)
     {I U B : A.N.Domain} (m : A.N.mem I (A.e A.length))
