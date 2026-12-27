@@ -2212,6 +2212,49 @@ example : Derives ZF (Jensen.Thinning.inL Jensen.MorassTwo.foldLift) :=
 #print axioms InfinitaryCombinatorics.Constructible.Drawing.reads_columns_iff
 #print axioms InfinitaryCombinatorics.Constructible.Drawing.linked
 
+open YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project in
+example : Derives ZFC Jensen.MorassTwo.shiftLaw :=
+  Jensen.MorassTwo.shiftLaw_derives
+
+open YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project in
+example : Derives ZF (Jensen.Thinning.inL Jensen.MorassTwo.shiftLaw) :=
+  Jensen.MorassTwo.shiftLaw_in_L_derives
+
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.SingleGap_d.no_drop
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.SingleGap_d.unique
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.SingleGap_d.compose
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.MovesOne_d.read
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.MovesOne_d.product
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.SingleMotion_d.transport
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.selected_row
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.selected_legs
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.motion_table
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.SingleMotion_d.step
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.SingleMotion_d.guide
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Tall_d.no_fixed_past_reset
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Transport.bounds_of_later_fixed
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.SingleMotion_d.bounds
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.SingleMotion_d.below
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.SingleMotion_d.terminal
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.SingleMotion_d.finish
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.SingleMotion_d.complete
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.ShiftLeg_d.pivot
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Shift_d.motion
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.SingleMotion_d.shift
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.OpenTower_d.shift_front
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.ShiftArrow_d.leg
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.shift_table
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Climb_d.source
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.ShiftArrow_d.rise
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.ShiftArrow_d.product
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Shift_d.row_transport
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Shift_d.fold
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.OpenTower_d.shift_test
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.shiftLaw_derives
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.shiftLaw_in_L_derives
+#print axioms InfinitaryCombinatorics.Constructible.Drawing.shifts_iff
+#print axioms InfinitaryCombinatorics.Constructible.Drawing.terminal_shift
+
 #print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TraceComparison.club
 #print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TraceComparison.width_gap
 #print axioms InfinitaryCombinatorics.Jensen.MorassTwo.System_d.width_gap

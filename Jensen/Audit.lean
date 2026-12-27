@@ -30,6 +30,7 @@ import MorassTwoRoomLaw
 import MorassTwoGuideLimit
 import MorassTwoExposureTest
 import MorassTwoFoldLift
+import MorassTwoShiftLaw
 import MorassTwoCriterion
 import MorassTwoExtension
 import MorassTwoFinite
@@ -1532,6 +1533,35 @@ run_elab do
     `InfinitaryCombinatorics.Jensen.MorassTwo.SmallLift_d.linked,
     `InfinitaryCombinatorics.Jensen.MorassTwo.foldLaw_derives,
     `InfinitaryCombinatorics.Jensen.MorassTwo.foldLaw_in_L_derives,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.SingleGap_d.no_drop,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.SingleGap_d.unique,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.SingleGap_d.compose,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.MovesOne_d.read,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.MovesOne_d.product,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.SingleMotion_d.transport,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.selected_row,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.selected_legs,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.motion_table,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.SingleMotion_d.step,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.SingleMotion_d.guide,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.Tall_d.no_fixed_past_reset,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.Transport.bounds_of_later_fixed,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.SingleMotion_d.bounds,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.SingleMotion_d.below,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.SingleMotion_d.terminal,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.SingleMotion_d.finish,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.SingleMotion_d.complete,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.ShiftLeg_d.pivot,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.Shift_d.motion,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.SingleMotion_d.shift,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.OpenTower_d.shift_front,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.ShiftArrow_d.leg,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.shift_table,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.Climb_d.source,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.ShiftArrow_d.rise,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.ShiftArrow_d.product,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.Shift_d.row_transport,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.Shift_d.fold,
     `InfinitaryCombinatorics.Jensen.MorassTwo.prepare_derives,
     `InfinitaryCombinatorics.Jensen.MorassTwo.prepare_in_L_derives,
     `InfinitaryCombinatorics.Jensen.MorassTwo.levelTest_derives,
