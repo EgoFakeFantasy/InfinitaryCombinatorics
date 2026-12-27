@@ -785,6 +785,16 @@ private def requiredCHBracket : Array Lean.Name := #[
     `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.Mixed.trim,
     `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.Mixed.select,
     `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.Mixed.signed_colors,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Cubical.Ramsey.Relative.Alternating.Run.alternative,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Cubical.Ramsey.Relative.Alternating.Run.decompose,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Cubical.Ramsey.Relative.Alternating.Run.factors,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Cubical.Ramsey.Relative.Alternating.Run.carry,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Cubical.Ramsey.Relative.Alternating.Factor.bound,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Cubical.Ramsey.Relative.Alternating.Factor.localize,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Cubical.Ramsey.Relative.Alternating.Run.bounding,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Cubical.Ramsey.Relative.Alternating.Run.laver,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Cubical.Ramsey.Relative.Alternating.Run.sacks_property,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.Mixed.Stage.sacks_property,
     `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.answer]
 
 private def requiredUniversalNull : Array Lean.Name := #[

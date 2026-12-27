@@ -5514,4 +5514,16 @@ example (m : SmallSet_d (pairing A.P.z) A.length K) (u : A.GroundTests L)
 #print axioms Joint.Mixed.Stage.SacksStep.many
 #print axioms Joint.Mixed.signed_colors
 end
+
+-- Narrow traces for new functions on the internal omega.
+section
+open Cubical.Ramsey.Relative.Alternating Object CountableModels.SetForcing
+open InfinitaryCombinatorics.CountableSupport
+variable {M : Structure.{1}} {A : Joint.Mixed M} {Y i : M.Domain} (t : A.Stage i)
+example (s : Narrow.Stock_d (pairing A.P.z) A.P.ω Y) :
+    Narrow.Traces_d (pairing t.map.zfc) (t.e A.P.ω) (t.e Y) := t.sacks_property s
+#print axioms Run.decompose
+#print axioms Run.sacks_property
+#print axioms Joint.Mixed.Stage.sacks_property
+end
 end InfinitaryCombinatorics.Formalizations.CHBracket

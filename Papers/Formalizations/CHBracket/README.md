@@ -207,6 +207,10 @@
 
 [LastCut](LastCut.lean) 同时捕获正负要求和允许边的逆像。由 [LastAbsolute](LastAbsolute.lean) 的有界公式把这些性质带回较早模型。[LastPerfect](LastPerfect.lean) 在其中证明稠密性和兼容性，再由 [LastSelection](LastSelection.lean) 在最终模型内部用分离得到无界指标集，证明顶点像的基数与颜色结论。这里使用 [PrefixSacks](PrefixSacks.lean) 给出的实际迭代泛型。此步保留 `GroundTests` 和 `Signed` 两项输入，顶点序列本身无需提前出现。
 
+### 混合迭代的 Sacks 性质
+
+[RowSacksProperty](RowSacksProperty.lean) 对每一个阶段证明 Sacks 性质，允许预先指定趋于无穷的正宽度。扩张中的每个自然数函数都逐点落入一个符合宽度的地模型窄集序列。[RowFactorization](RowFactorization.lean) 和 [RowTransport](RowTransport.lean) 在后继步证明保持原地模型参数的二步分解。Sacks 步使用库中的二叉树局部化证明，坍缩步使用可数闭性与不增加可数序列。极限步调用可变因子的可数支撑保持定理。
+
 ### 仅用可数封闭性
 
 [LocalMeasures](LocalMeasures.lean) 中的 `Ramsey.SectionNine` 对每个 $a\in H(\kappa^+)$ 要求一个大小为 $\kappa$、包含 $a,\kappa,V_\kappa$ 的传递模型。它满足含收集的 $\mathsf{ZFC}^-$ 和良序原则，对外部 $\omega$ 序列封闭，并带有非主、内部 $\kappa$ 完备、内部正规且弱顺从的测度。[ModelMeasure](ModelMeasure.lean) 要求每个测度一集合属于源模型。完备性和取迹只对图属于源模型的序列量化。[LocalResult](LocalResult.lean) 给出 `Object.Unordered.sectionNine`、`sectionNine_independence` 和 `local_exists`。
@@ -436,6 +440,10 @@ The hypothesis of `via_selection` in [ColorReduction](ColorReduction.lean) asks 
 [MixedLast](MixedLast.lean) proves §8 from the ground tests of §2 and a signed sequence as in §7. A positive answer puts a whole level of the tree inside the test. A negative answer avoids it. For tests consisting of words at one level these are the two cylinder constraints. Each target family supports the requests of unboundedly many rows. Whenever distinct rows do not request opposite answers, the color of their actual edge must be one of the two chosen colors.
 
 [LastCut](LastCut.lean) captures both signs and the pullback of the allowed graph. [LastAbsolute](LastAbsolute.lean) transfers the bounded requirements back to the earlier model, where [LastPerfect](LastPerfect.lean) proves density and compatibility. [LastSelection](LastSelection.lean) forms the unbounded set by separation in the final model and proves the size and color conclusions for its image. It uses the actual generic from [PrefixSacks](PrefixSacks.lean). The inputs are `GroundTests` and `Signed`. The enumeration of vertices itself need not occur early.
+
+### The Sacks property for the mixed iteration
+
+[RowSacksProperty](RowSacksProperty.lean) proves the Sacks property at every row, for any prescribed positive ground width tending to infinity. Every new function on the naturals is captured pointwise by a ground slalom of the given width. [RowFactorization](RowFactorization.lean) and [RowTransport](RowTransport.lean) decompose a successor over the original ground parameters. The Sacks step uses binary-tree localization. The countably closed collapse adds no new functions on the naturals. The varying-factor countable-support preservation theorems handle limit rows.
 
 ### Countably closed sources
 

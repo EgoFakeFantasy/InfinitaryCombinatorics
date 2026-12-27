@@ -23,6 +23,7 @@ import Formalizations.CHBracket.MixedReflection
 import Formalizations.CHBracket.MixedClauses
 import Formalizations.CHBracket.PrefixCapture
 import Formalizations.CHBracket.MixedLast
+import Formalizations.CHBracket.RowSacksProperty
 
 /-!
 # The square-bracket question at the second uncountable cardinal
