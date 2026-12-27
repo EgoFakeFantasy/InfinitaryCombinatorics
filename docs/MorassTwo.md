@@ -703,6 +703,26 @@ $$ B(e',f')=d[B(e,f)],\qquad d[G(e)]\subseteq G(e'). $$
   两者都有 ZF 中相对化到 L 的推导。[双向读法](../InfinitaryCombinatorics/Constructible/MorassTwoBranchEquivalence.lean)
   固定水平映射的编码，在原生序数上使用同一个点映射。
 
+### 一条水平映射能容纳多长的空隙序列
+
+固定正则不可数的 $κ$，记 $θ=κ^+$。对每个 $γ<θ$，可以构造一座在
+上层时刻 $κ$ 收口的塔、下图坐标 $κ<ξ<θ$、一条水平映射
+$d\in G_{κξ}$ 和严格递增的 $g:γ\to φ_κ$，使每个 $g(i)$
+都是 $d$ 的空隙输入。第二列标记正好是 $d\circ g$。
+反过来，行宽界给出 $γ<θ$。
+
+* [起点](../InfinitaryCombinatorics/Constructible/MorassTwoAnchorStart.lean)
+  固定一条水平映射。在[后继步](../Jensen/MorassTwoDelayedGaps.lean)
+  用第二次移动在每个旧标记处开出空隙。辅助标记只负责选择这些切口，
+  [递归](../InfinitaryCombinatorics/Constructible/MorassTwoAnchorBuild.lean)
+  保留的标记是第一列标记与水平映射的复合。
+* [任意极限](../Jensen/MorassTwoAnchorLimit.lean)上的每个标记都在较早一行出现。
+  从该行再走一步就有空隙，之后由首次分开定理保持。
+  [终点](../Jensen/MorassTwoAnchorClosure.lean)的同一条水平映射在每个早期时刻都有代表。
+* [ZFC 构造和 ZF 中相对化到 L 的推导](../InfinitaryCombinatorics/Constructible/MorassTwoAnchorLaw.lean)
+  可直接使用给定的连续序数图。[序数读法](../InfinitaryCombinatorics/Constructible/MorassTwoNativeAnchor.lean)
+  保留两个坐标及三张函数图。这里先给定 $γ$ 再选塔。
+
 ### 哪些初段不能用
 
 [行宽分离](../Jensen/MorassTwoWidthGap.lean)给出 ZFC 中的必要条件。
@@ -1605,6 +1625,28 @@ $$ B(e',f')=d[B(e,f)],\qquad d[G(e)]\subseteq G(e'). $$
   a tower with a last row. Both have proofs over ZF relativized to L.
   The [equivalence](../InfinitaryCombinatorics/Constructible/MorassTwoBranchEquivalence.lean)
   on native ordinals keeps the horizontal graph codes and the same point map.
+
+### Order types of gaps on one horizontal map
+
+Fix an uncountable regular $κ$ and put $θ=κ^+$. For every $γ<θ$
+there is a tower ending at upper time $κ$ with lower coordinates
+$κ<ξ<θ$, a horizontal map $d\in G_{κξ}$ and an order embedding
+$g:γ\to φ_κ$ whose range consists of gap inputs of $d$.
+The second mark is exactly $d\circ g$. The width bound gives the
+converse $γ<θ$.
+
+* [Start](../InfinitaryCombinatorics/Constructible/MorassTwoAnchorStart.lean)
+  with a distinguished horizontal map. At a [successor](../Jensen/MorassTwoDelayedGaps.lean)
+  the second move opens a gap at every old mark. Its auxiliary mark
+  chooses the cuts. The [recursion](../InfinitaryCombinatorics/Constructible/MorassTwoAnchorBuild.lean)
+  keeps the composite of the first mark with the horizontal map.
+* At [any limit](../Jensen/MorassTwoAnchorLimit.lean) each input has
+  appeared at an earlier stage. The next step opens a gap and the first
+  difference theorem preserves it. The [same terminal map](../Jensen/MorassTwoAnchorClosure.lean)
+  has representatives at every earlier site.
+* The [ZFC construction and its relativization to L over ZF](../InfinitaryCombinatorics/Constructible/MorassTwoAnchorLaw.lean)
+  accept a prescribed continuous ordinal diagram. The [native reading](../InfinitaryCombinatorics/Constructible/MorassTwoNativeAnchor.lean)
+  retains both coordinates and the three graphs. The tower can depend on $γ$.
 
 ### Obstruction to a shared initial segment
 

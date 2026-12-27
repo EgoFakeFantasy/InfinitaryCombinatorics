@@ -2897,6 +2897,56 @@ example : Derives ZF (Jensen.Thinning.inL Jensen.MorassTwo.towerBranchLaw) :=
 #print axioms InfinitaryCombinatorics.Constructible.Universe.tower_branches_in_L_iff
 #print axioms InfinitaryCombinatorics.Constructible.Universe.tower_branches_in_L
 
+open YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project in
+example : Derives ZFC Jensen.MorassTwo.anchorLaw :=
+  Jensen.MorassTwo.anchorLaw_derives
+
+open YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project in
+example : Derives ZF (Jensen.Thinning.inL Jensen.MorassTwo.anchorLaw) :=
+  Jensen.MorassTwo.anchorLaw_in_L_derives
+
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TwinBridge_d.next_mark
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.MarkPullback_d.paste
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.mark_triangle_iff
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.AnchorLeg_d.unique
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.AnchorLeg_d.advance
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.AnchorLeg_d.carry
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.AnchorLeg_d.copy
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.AnchorState_d.copy
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.AnchorState_d.place
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.AnchorSites_d.read
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.anchor_choice
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.MarkedSquare_d.product_at
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.RowMark_d.along
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.AnchorEnd.read
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.AnchorEnd.leg
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.AnchorEnd.compare
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.AnchorEnd.product
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.AnchorEnd.all_gaps
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.AnchorEnd.at_limit
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.SingleWitness_d.post
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TwinStart_d.horizontal
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TwinStart_d.opens
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.MarkedSquare_d.remark
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TwinBridge_d.anchor_step
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.AnchorSites_d.limit_gaps
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.PairCap_d.anchor_path
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.AnchoredDiagram_d.top
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Tower_d.twin_window_stages
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.PairRun.limit_rule
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Tower_d.open_every_input
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.OrdinalPlan_d.anchor_start
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.PairRun.anchor_next
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.OrdinalPlan_d.anchor_run
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TerminalPlan_d.anchor
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.anchor_top_iff
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.anchorLaw_derives
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.anchorLaw_in_L_derives
+#print axioms InfinitaryCombinatorics.Constructible.Ordinals.Represents.mark_gaps
+#print axioms InfinitaryCombinatorics.Constructible.Ordinals.anchor_iff
+#print axioms InfinitaryCombinatorics.Constructible.Ordinals.anchor_spectrum
+#print axioms InfinitaryCombinatorics.Constructible.Universe.anchor_in_L_iff
+
 #print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TraceComparison.club
 #print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TraceComparison.width_gap
 #print axioms InfinitaryCombinatorics.Jensen.MorassTwo.System_d.width_gap
