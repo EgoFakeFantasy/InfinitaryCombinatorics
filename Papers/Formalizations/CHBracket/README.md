@@ -80,6 +80,18 @@
 
 [RamseySharpness](RamseySharpness.lean) 的 `Object.Unordered.ramsey_independence`、`Object.Unordered.ramsey_counterexample` 和 `Object.Unordered.ramsey_iteration` 直接处理无序对上的函数，并在同一扩张中给出整类模三遗漏。
 
+### 同一地模型的两个泛型扩张
+
+[StrongSentence](StrongSentence.lean) 中的 `Object.Joint.ground_and_extensions` 从一个 strongly Ramsey 基数构造三个可数传递集合模型。地模型 $G$ 满足 $\mathsf{ZFC}$ 和单个句子 `hasStronglyRamsey`。两个扩张分别满足 [JointModels](JointModels.lean) 的 `positive` 和 `negative`。三者有完全相同的序数。两个扩张都满足 $2^{\aleph_0}=\aleph_2$。正侧存在全谱着色，反侧有最优的两色界，并在一个大集上同时遗漏整个模三剩余类。所有基数和着色都在各自模型中解释。
+
+[CountablePosets](CountablePosets.lean) 中的 `SetForcing.Extends` 要求偏序的载体与序关系属于地模型，滤子交到地模型里的每个稠密子集，扩张恰为地模型中所有遗传力迫名字的求值所成的集合。[CountableEdges](CountableEdges.lean) 对每对名字加入一个稠密集，保证真隶属可以沿名字树的一条边见证。[SameOrdinals](SameOrdinals.lean) 用删去权值的树给出秩上界。[GenericValuation](GenericValuation.lean) 核对一般名字和布尔名字的求值。[GenericSeparation](GenericSeparation.lean) 允许在两个代数中分别预先指定非零条件。
+
+[WorldSentence](WorldSentence.lean) 的 `model_iff` 用一阶公式识别本文的传递模型。七条固定公理由 YesMetaZFC 的相对化给出。分离和收集用两个外部集合编码，分别存放可定义的一元谓词和偏函数图。[CertificateTruth](CertificateTruth.lean) 对对象语言公式归纳，验证带任意参数的实例。[SetSequences](SetSequences.lean) 和 [MeasureSentence](MeasureSentence.lean) 核对短序列封闭性、内部正规性、完备性和弱顺从性。`Object.Joint.stronglyRamsey_sentence` 证明新句子在完整小图宇宙中的真值与原嵌入定义等价。
+
+[TwoCritical](TwoCritical.lean)、[ProductPower](ProductPower.lean)、[ProductRange](ProductRange.lean) 和 [ProductMeasure](ProductMeasure.lean) 计算两次超幂、两个临界点、二重测度的 Łoś 定理和两个种子。[FailureTable](FailureTable.lean) 允许第二个测试的参数只在 $M_1$ 中。[HullOrdinals](HullOrdinals.lean) 把力迫所用的坐标对应到 $j(\kappa)$ 以下的序数。[SharedSource](SharedSource.lean) 的 `Supply.shared` 允许至多 $\kappa$ 个有限着色名字共用一个源模型。各名字可以有不同的调色板、加强条件和见证集。
+
+`Object.Joint.strong_answer` 以完整小图宇宙满足大基数句子为前提，给出上述泛型扩张、一致性和不可导性。单从 $\mathrm{Con}(\mathsf{ZFC}+\mathrm{SR})$ 出发的证明还须处理可能非良基、自然数非标准的地模型。完整宇宙中的等价式本身不能替代这一步。
+
 ### 仅用可数封闭性
 
 [LocalMeasures](LocalMeasures.lean) 中的 `Ramsey.SectionNine` 对每个 $a\in H(\kappa^+)$ 要求一个大小为 $\kappa$、包含 $a,\kappa,V_\kappa$ 的传递模型。它满足含收集的 $\mathsf{ZFC}^-$ 和良序原则，对外部 $\omega$ 序列封闭，并带有非主、内部 $\kappa$ 完备、内部正规且弱顺从的测度。[ModelMeasure](ModelMeasure.lean) 要求每个测度一集合属于源模型。完备性和取迹只对图属于源模型的序列量化。[LocalResult](LocalResult.lean) 给出 `Object.Unordered.sectionNine`、`sectionNine_independence` 和 `local_exists`。
@@ -182,6 +194,18 @@ The Lean supplement uses the single-parameter formulation of Gitman's [Ramsey-li
 The [parameter](RamseyParameter.lean) encodes many [graphs](RamseyGraphs.lean) at once. Power-set preservation supplies the [trace](RamseyTrace.lean) needed for the local measures in [RamseyHulls](RamseyHulls.lean). In [FiniteColors](FiniteColors.lean) the model is chosen after the colouring name is fixed. The theorem [Object.ramsey_independence](RamseyResult.lean) recovers all three rows. The same hypothesis yields `Object.ramsey_iteration`, `Object.ramsey_full` and `Object.ramsey_finite_splits`. [RamseySharpness](RamseySharpness.lean) proves sharpness and the versions using the biconditional and the built-in CH sentence. The linked manuscripts present the measurable-cardinal version.
 
 For functions on unordered pairs, `Object.Unordered.ramsey_independence`, `Object.Unordered.ramsey_counterexample` and `Object.Unordered.ramsey_iteration` in [RamseySharpness](RamseySharpness.lean) give the same independence results and omission of a whole residue class.
+
+### Two generic extensions of a common ground
+
+[StrongSentence](StrongSentence.lean) proves `Object.Joint.ground_and_extensions`. Given a strongly Ramsey cardinal, it constructs three countable transitive set models with exactly the same ordinals. The ground $G$ satisfies $\mathsf{ZFC}$ and the single sentence `hasStronglyRamsey`. The extensions satisfy the theories `positive` and `negative` of [JointModels](JointModels.lean), respectively. Both have continuum $\aleph_2$. One has a full-spectrum colouring. The other has the sharp bound of two and omission of a whole residue class modulo three on one large set. All cardinalities and colourings are interpreted in the respective models.
+
+In [CountablePosets](CountablePosets.lean), `SetForcing.Extends` requires a partial order with both carrier and relation in the ground, a filter meeting every dense subset in the ground, and equality of the extension with the evaluations of all hereditary ground names. [CountableEdges](CountableEdges.lean) meets one dense set per pair of names to witness true membership by an actual child. [SameOrdinals](SameOrdinals.lean) bounds ranks by forgetting the weights of a tree. [GenericValuation](GenericValuation.lean) compares ordinary names with Boolean names. [GenericSeparation](GenericSeparation.lean) allows a prescribed nonzero condition in each algebra.
+
+The theorem `model_iff` in [WorldSentence](WorldSentence.lean) recognizes the transitive models used here by one first-order formula. The seven fixed axioms use YesMetaZFC relativization. Two external sets of definable unary predicates and partial graphs code the separation and collection schemes. [CertificateTruth](CertificateTruth.lean) proves the required instances by induction on formulas with arbitrary parameters. [SetSequences](SetSequences.lean) and [MeasureSentence](MeasureSentence.lean) handle closure under short sequences, internal normality and completeness, and weak amenability. The theorem `Object.Joint.stronglyRamsey_sentence` identifies truth in the full small-graph universe with the original embedding definition.
+
+[TwoCritical](TwoCritical.lean), [ProductPower](ProductPower.lean), [ProductRange](ProductRange.lean) and [ProductMeasure](ProductMeasure.lean) give the two ultrapowers, the critical points, Łoś's theorem for the product, and the two seeds. In [FailureTable](FailureTable.lean) the second test can have parameters belonging only to $M_1$. [HullOrdinals](HullOrdinals.lean) identifies the forcing coordinates with the ordinals below $j(\kappa)$. The theorem `Supply.shared` in [SharedSource](SharedSource.lean) gives a common source for at most $\kappa$ finite colouring names, allowing separate palettes, conditions and witnesses.
+
+The hypothesis of `Object.Joint.strong_answer` is truth of the large-cardinal sentence in the full small-graph universe. It yields the generic extensions, consistency and nonderivability. A transfer starting solely from $\mathrm{Con}(\mathsf{ZFC}+\mathrm{SR})$ must handle grounds with possibly ill-founded membership and nonstandard natural numbers. The equivalence in the full universe alone does not give such a transfer.
 
 ### Countably closed sources
 

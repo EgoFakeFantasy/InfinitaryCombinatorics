@@ -5,11 +5,16 @@ import Formalizations.CHBracket.EdgeImages
 import Formalizations.CHBracket.JointModels
 import Formalizations.CHBracket.ObjectGround
 import Formalizations.CHBracket.CohenObject
+import Formalizations.CHBracket.StrongSentence
 
 /-!
 # The square-bracket question at the second uncountable cardinal
 
 Author: Haoxuan Ye
+
+For the strongly Ramsey supplement see `Object.Joint.strong_answer`,
+`Object.Joint.ground_and_extensions` and
+`Object.Joint.stronglyRamsey_presentations`.
 
 For functions on two-element subsets, start at `EdgeImages.question_on_pairs`.
 The same two models witness `Object.Joint.measurable`. In the negative case

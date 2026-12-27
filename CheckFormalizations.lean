@@ -5074,4 +5074,54 @@ example {κ : Cardinal.{0}} [OrderBot (Stage κ)] (m : MeasureAt κ)
 #print axioms Object.Joint.all_presentations
 #print axioms Object.Joint.measurable
 #print axioms Object.Joint.answer
+
+-- One source and two actual set-generic extensions with the same ordinals.
+section
+open CountableModels CountableModels.SetForcing Cubical.Ramsey
+open Cubical.Ramsey.Axiomatization Object
+
+example {κ : Cardinal.{0}} : IsStronglyRamsey κ ↔ StrongMeasure κ :=
+  stronglyRamsey_iff_measure
+
+example {κ : Cardinal.{0}} : IsStronglyRamsey κ ↔ Supply κ (ClosedBelow κ) :=
+  stronglyRamsey_iff_supply
+
+example (U : ZFSet.{0}) : Model_d CountableModels.sets U ↔ ∃ W : World, W.U = U :=
+  model_iff U
+
+example : InfinitaryCombinatorics.Constructible.Universe.V.{0}.SatisfiesSentence
+    hasStronglyRamsey ↔ ∃ κ : Cardinal.{0}, IsStronglyRamsey κ := Joint.stronglyRamsey_sentence
+
+example {κ : Cardinal.{0}} (h : IsStronglyRamsey κ) :
+    ∃ G M N : TransitiveModel, G.model.Models ZFC ∧
+      G.model.Models (add hasStronglyRamsey ZFC) ∧
+      Extends G M ∧ Extends G N ∧ Over G M ∧ Over G N ∧
+      M.model.Models Joint.positive ∧ N.model.Models Joint.negative ∧
+      ∀ x : ZFSet.{0}, x.IsOrdinal → (x ∈ M.V ↔ x ∈ N.V) := Joint.ground_and_extensions h
+
+example {κ : Cardinal.{0}} (h : IsStronglyRamsey κ) :
+    Consistent Joint.positive ∧ Consistent Joint.negative ∧
+      Object.Splits Joint.common Unordered.strong ∧ Object.Splits ZFC Unordered.question := Joint.stronglyRamsey h
+
+example {κ : Cardinal.{0}} (h : SectionNine κ) :
+    Joint.Extensions ZFC := Joint.generic_sectionNine h
+
+open Forcing.Boolean in
+example {κ : Cardinal.{0}} [OrderBot (Stage κ)] (m : IsStronglyRamsey κ)
+    (T : System.{0} (WithTop (Stage κ))) (it : CS.Iterates T (@Chip (Stage κ) _)) :
+    Unordered.Bound κ (T.BA ⊤) ∧ (∀ φ, Joint.negative φ → Forcing.Boolean.sentence (T.BA ⊤) φ = ⊤) ∧
+      ∀ b : T.BA ⊤, b ≠ ⊥ →
+        ∃ U : Point (T.BA ⊤), U.holds b ∧ U.model.Models Joint.negative :=
+  Joint.stronglyRamsey_presentations T it m
+
+#print axioms InternalPower.Source.diagram
+#print axioms InternalPower.Source.product_los
+#print axioms InternalPower.Source.transfer
+#print axioms Realized.stages
+#print axioms Supply.shared
+#print axioms CountableModels.SetForcing.Linked.extends_ground
+#print axioms Joint.stronglyRamsey_sentence
+#print axioms Joint.ground_and_extensions
+#print axioms Joint.strong_answer
+end
 end InfinitaryCombinatorics.Formalizations.CHBracket
