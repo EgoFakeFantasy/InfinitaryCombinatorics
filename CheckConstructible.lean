@@ -2947,6 +2947,55 @@ example : Derives ZF (Jensen.Thinning.inL Jensen.MorassTwo.anchorLaw) :=
 #print axioms InfinitaryCombinatorics.Constructible.Ordinals.anchor_spectrum
 #print axioms InfinitaryCombinatorics.Constructible.Universe.anchor_in_L_iff
 
+open YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project in
+example : Derives ZF Jensen.MorassTwo.universalLegLaw :=
+  Jensen.MorassTwo.universalLegLaw_derives
+
+open YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project in
+example : Derives ZFC Jensen.MorassTwo.universalLaw :=
+  Jensen.MorassTwo.universalLaw_derives
+
+open YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project in
+example : Derives ZF (Jensen.Thinning.inL Jensen.MorassTwo.universalLaw) :=
+  Jensen.MorassTwo.universalLaw_in_L_derives
+
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.RankSlice_d.pull_rank
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.SliceRestriction_d.make
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.SliceRestriction_d.unique
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.SliceRestriction_d.square
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.SliceRestriction_d.last
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.SliceViewEntry_d.read
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.SliceViewEntry_d.unique
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.SliceTable.view
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.full_plan
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.ArrowGap_d.first_slot
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.FirstSlot_d.missed
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.MarkGaps_d.slots
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.switch_mark
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.SwitchMark_d.between
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.BetweenMarks_d.read
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.BetweenMarks_d.arrow
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.SwitchMark_d.pullback
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.MarkPullback_d.recover
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.GapSlots_d.realize
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.MarkGaps_d.every
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Display_d.unique
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Display_d.reflect
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.universalLegLaw_derives
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.UniversalRow_d.view
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.AnchorTop_d.universal
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.universal_row_iff
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.universalLaw_derives
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.universalLaw_in_L_derives
+#print axioms InfinitaryCombinatorics.Constructible.Ordinals.Represents.switched
+#print axioms InfinitaryCombinatorics.Constructible.Ordinals.Represents.display_iff
+#print axioms InfinitaryCombinatorics.Constructible.Ordinals.Represents.gap_slot
+#print axioms InfinitaryCombinatorics.Constructible.Ordinals.Represents.first_slot
+#print axioms InfinitaryCombinatorics.Constructible.Ordinals.Represents.fills_gaps
+#print axioms InfinitaryCombinatorics.Constructible.Ordinals.Represents.common_iff
+#print axioms InfinitaryCombinatorics.Constructible.Ordinals.common_row_iff
+#print axioms InfinitaryCombinatorics.Constructible.Universe.universal_row_in_L_iff
+
 #print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TraceComparison.club
 #print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TraceComparison.width_gap
 #print axioms InfinitaryCombinatorics.Jensen.MorassTwo.System_d.width_gap
