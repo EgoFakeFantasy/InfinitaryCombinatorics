@@ -19,8 +19,8 @@ namespace Relative
 
 variable {S : Structure.{1}} {κ U D : S.Domain}
 
-namespace Source
-variable (W : Source (S := S) κ)
+namespace Frame
+variable (W : Frame (S := S) κ)
 
 theorem square_iff (a x b f : W.X.Domain) :
     Oc_square_d a x b f ↔ Oc_square_d a.val x.val b.val f.val := by
@@ -37,7 +37,7 @@ theorem square :
   have s := (W.square_iff _ _ _ _).mp c
   exact ⟨X,Y,F,c,s,square_initial W.zf W.start s⟩
 
-end Source
+end Frame
 
 theorem grid_iff (k : S.Models KP) {X} (h : Oc_grid_d κ X) (p : S.Domain) :
     S.mem p X ↔ ∃ a, S.mem a κ ∧ ∃ b, S.mem b κ ∧ KPair_d S p a b :=

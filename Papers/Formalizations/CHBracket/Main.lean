@@ -8,6 +8,7 @@ import Formalizations.CHBracket.CohenObject
 import Formalizations.CHBracket.StrongSentence
 import Formalizations.CHBracket.SyntacticTransfer
 import Formalizations.CHBracket.SupplyModels
+import Formalizations.CHBracket.DiagramModels
 
 /-!
 # The square-bracket question at the second uncountable cardinal

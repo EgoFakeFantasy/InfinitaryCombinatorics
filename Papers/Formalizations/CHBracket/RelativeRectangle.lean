@@ -25,8 +25,8 @@ set_predicate Bit_d / bit_m (κ D R i) in S :=
 set_predicate Side_d / side_m (κ D R i C) in S :=
   ⟪∀ x, x ∈ C ↔ x ∈ κ ∧ (rd_entry0_sat_l(x,i,R) ↔ bit_sat_l(κ,D,R,i))⟫
 
-namespace Source
-variable (W : Source (S := S) κ)
+namespace Frame
+variable (W : Frame (S := S) κ)
 
 theorem side {R i} (r : S.mem R W.U) (m : S.mem i κ) :
     ∃ C, S.mem C W.D ∧ Side_d (S := S) κ W.D R i C := by
@@ -40,6 +40,11 @@ theorem side {R i} (r : S.mem R W.U) (m : S.mem i κ) :
   refine ⟨C,c,fun x => (f x).trans (and_congr_right fun k => ?_)⟩
   rw [t x,and_iff_right k]
   simp [b]
+
+end Frame
+
+namespace Source
+variable (W : Source (S := S) κ)
 
 theorem block {R a} (r : S.mem R W.U) (m : S.mem a κ) :
     ∃ C, S.mem C W.D ∧ ∀ x, S.mem x C → ∀ i, S.mem i a →
@@ -60,6 +65,11 @@ theorem block {R a} (r : S.mem R W.U) (m : S.mem a κ) :
   obtain ⟨B,_,e⟩ := ff.2.2 i hi
   exact ((((spec _ _).mp e).2 x).mp (((k _).mp hx).2 _ hi _ e)).2
 
+end Source
+
+namespace Frame
+variable (W : Frame (S := S) κ)
+
 theorem two_points {C} (c : S.mem C W.D) :
     ∃ x y, S.mem x C ∧ S.mem y C ∧ x ≠ y := by
   obtain ⟨x,m⟩ := W.positive c
@@ -69,7 +79,7 @@ theorem two_points {C} (c : S.mem C W.D) :
   obtain ⟨b,d⟩ := (g y).mp t
   exact ⟨_,_,m,b,((f _).mp d).2.symm⟩
 
-end Source
+end Frame
 end Relative
 end InfinitaryCombinatorics.Formalizations.CHBracket.Cubical.Ramsey
 end

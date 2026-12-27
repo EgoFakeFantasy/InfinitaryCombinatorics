@@ -110,6 +110,14 @@
 
 因此，若要继续证明纯句法推论，`via_supply` 给出一个具体的充分步骤。在 $\mathsf{ZFC}+\texttt{hasSupply}$ 中推出 `forceable noGoal` 即可。现有 `supply_forces` 证明的是该蕴涵在完整小图宇宙中成立。
 
+### 任意地模型中的二重超幂
+
+[DiagramModels](DiagramModels.lean) 的 `Object.Joint.consistent_diagrams` 从 $\mathrm{Con}(\mathsf{ZFC}+\mathrm{SR})$ 得到一个可枚举的一阶模型。它保留两个大基数句子。对其中每个 $H_{\kappa^+}$ 参数，它自身都能构造第九节的两个传递超幂、坍塌图以及四张初等映射图。较弱假设对应 `countable_diagrams`。
+
+* [RelativeTowerSentence](RelativeTowerSentence.lean) 的 `derive_towers` 是一条 ZFC 推导。它对每个可数封闭源模型及其测度断言两次坍塌存在，指定代表集合、成员关系、坐标和映射图，并断言交换性、临界点和 $\mathcal P(\kappa)$ 的保存。另由 [RelativeDiagram](RelativeDiagram.lean) 对所有实际公式及任意参数证明初等性。
+* [RelativeChoice](RelativeChoice.lean) 只用源模型自己的收集、分离和良序选出见证图。[RelativeComplete](RelativeComplete.lean) 和 [RelativeWellFounded](RelativeWellFounded.lean) 在地模型中排除长度为其自身 $\omega$ 的下降序列，因而允许非标准自然数。良基性在地模型内部解释。
+* [RelativeProductLos](RelativeProductLos.lean) 按先行内、再行间的次序读取二重测度。[RelativeWideTrace](RelativeWideTrace.lean) 压缩二元测试的指标，[RelativeRowChoice](RelativeRowChoice.lean) 在源模型中同时选出回归行的值。[RelativeCritical](RelativeCritical.lean) 由此识别第二坐标 $j(\kappa)$，证明 $k$ 固定其下的每个序数并移动它，且 $\sigma(\kappa)=j(\kappa)$。[RelativeSubsets](RelativeSubsets.lean) 则通过转置关系证明 $M_0$ 与 $M_1$ 有完全相同的 $\kappa$ 子集。
+
 ### 仅用可数封闭性
 
 [LocalMeasures](LocalMeasures.lean) 中的 `Ramsey.SectionNine` 对每个 $a\in H(\kappa^+)$ 要求一个大小为 $\kappa$、包含 $a,\kappa,V_\kappa$ 的传递模型。它满足含收集的 $\mathsf{ZFC}^-$ 和良序原则，对外部 $\omega$ 序列封闭，并带有非主、内部 $\kappa$ 完备、内部正规且弱顺从的测度。[ModelMeasure](ModelMeasure.lean) 要求每个测度一集合属于源模型。完备性和取迹只对图属于源模型的序列量化。[LocalResult](LocalResult.lean) 给出 `Object.Unordered.sectionNine`、`sectionNine_independence` 和 `local_exists`。
@@ -242,6 +250,14 @@ The hypothesis of `Object.Joint.strong_answer` is truth of the large-cardinal se
 * [StandardSupply](StandardSupply.lean) identifies the new sentence with the original `SectionNine`. In the full universe the parameterized local measures already imply inaccessibility. In [SupplyModels](SupplyModels.lean), `same_ground` retains both large-cardinal sentences and both forcing predictions in the same countable transitive ground.
 
 The theorem `via_supply` isolates one sufficient step for a purely syntactic transfer. It suffices to derive `forceable noGoal` in $\mathsf{ZFC}+\texttt{hasSupply}$. The theorem `supply_forces` establishes the implication in the full small-graph universe.
+
+### The double ultrapower in an arbitrary ground
+
+[DiagramModels](DiagramModels.lean) proves `Object.Joint.consistent_diagrams`. Starting with $\mathrm{Con}(\mathsf{ZFC}+\mathrm{SR})$ it gives an enumerated model retaining both large-cardinal sentences. For each of its $H_{\kappa^+}$ parameters, this model constructs the two transitive ultrapowers of Section 9, the collapse graphs and all four elementary maps. The weaker hypothesis gives `countable_diagrams`.
+
+* [RelativeTowerSentence](RelativeTowerSentence.lean) derives `towers` in ZFC. For every countably closed source and its measure the sentence specifies the representatives, membership relations, collapses, coordinates and map graphs. It asserts commutation, the critical point calculations and preservation of $\mathcal P(\kappa)$. [RelativeDiagram](RelativeDiagram.lean) proves elementarity separately for every actual formula with arbitrary parameters.
+* [RelativeChoice](RelativeChoice.lean) uses collection, separation and well-orders in the source to choose witness graphs. [RelativeComplete](RelativeComplete.lean) and [RelativeWellFounded](RelativeWellFounded.lean) exclude descents indexed by the ground's own $\omega$. Well-foundedness is internal throughout, even with nonstandard natural numbers.
+* [RelativeProductLos](RelativeProductLos.lean) reads the measure within each row first. [RelativeWideTrace](RelativeWideTrace.lean) compresses the two indices of the tests. [RelativeRowChoice](RelativeRowChoice.lean) selects the regressive row values simultaneously inside the source. [RelativeCritical](RelativeCritical.lean) identifies the second coordinate with $j(\kappa)$, proves that $k$ fixes every ordinal below it and moves it, and obtains $\sigma(\kappa)=j(\kappa)$. [RelativeSubsets](RelativeSubsets.lean) transposes a relation to prove that $M_0$ and $M_1$ have the same subsets of $\kappa$.
 
 ### Countably closed sources
 

@@ -5205,4 +5205,34 @@ example {κ : Cardinal.{0}} (h : IsStronglyRamsey κ) :
 #print axioms Joint.supply_forces
 #print axioms Joint.same_ground
 end
+
+-- The ground builds both transitive ultrapowers and all four maps.
+section
+open Cubical.Ramsey.Relative Cubical.Ramsey.Axiomatization
+open Object CountableModels.SetForcing
+
+example : Derives ZFC towers := derive_towers
+
+example {M : Structure.{1}} {k w : M.Domain} (W : Frame (S := M) k)
+    (o : M.IsOmega w) (c : OmegaClosed_d (S := M) W.U w) :
+    ∃ A : Power W.single, ∃ B : Power W.double, A.Diagram B := W.diagram o c
+
+example {M : Structure.{1}} {k : M.Domain} {W : Frame (S := M) k}
+    (A : Power W.single) (B : Power W.double) :
+    B.secondSeed = A.firstImage ∧
+    (∀ X, M.MemberSubset X k → (M.mem X W.U ↔ M.mem X A.U)) :=
+  ⟨A.second_eq B,fun _ m => A.same_subsets m⟩
+
+example (h : Consistent Joint.strongTheory) :
+    ∃ M : Structure.{1}, M.Models Joint.strongTheory ∧ M.Models Joint.countableTheory ∧
+      Enumerated M ∧ Diagrams M := Joint.consistent_diagrams h
+
+#print axioms Frame.both_wf
+#print axioms Index.los
+#print axioms Power.product_los
+#print axioms Power.same_subsets
+#print axioms Power.diagram
+#print axioms derive_towers
+#print axioms Joint.consistent_diagrams
+end
 end InfinitaryCombinatorics.Formalizations.CHBracket

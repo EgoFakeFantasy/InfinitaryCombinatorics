@@ -15,29 +15,35 @@ namespace Relative
 
 variable {S : Structure.{1}} {κ U D : S.Domain}
 
-structure Source (κ : S.Domain) where
+structure Frame (κ : S.Domain) where
   zfc : S.Models ZFC
   start : Start_d S κ
   U : S.Domain
   D : S.Domain
-  src : Source_d S U κ
+  basic : Model_d S U ∧ Orders_d S U ∧ SameSize_d S U κ ∧ S.mem κ U
   meas : Measure_d S κ U D
+
+structure Source (κ : S.Domain) extends Frame (S := S) κ where
+  short : Short_d S U κ
+
+theorem Source.src (W : Source (S := S) κ) : Source_d S W.U κ :=
+  ⟨W.basic.1,W.basic.2.1,W.basic.2.2.1,W.basic.2.2.2,W.short⟩
 
 theorem choose_source (z : S.Models ZFC) (h : StrongAt_d S κ)
     {A} (a : S.MemberSubset A κ) : ∃ W : Source (S := S) κ, S.mem A W.U := by
   obtain ⟨U,D,b,m,n⟩ := h.2 _ a
-  exact ⟨⟨z,h.1,U,D,b,n⟩,m⟩
+  exact ⟨⟨⟨z,h.1,U,D,⟨b.1,b.2.1,b.2.2.1,b.2.2.2.1⟩,n⟩,b.2.2.2.2⟩,m⟩
 
-namespace Source
-variable (W : Source (S := S) κ)
+namespace Frame
+variable (W : Frame (S := S) κ)
 
 abbrev zf := ZFC.models_zf_l W.zfc
 abbrev kp := ZF.modelsKP W.zf
 abbrev card := cardinal W.kp W.start
 abbrev ord := W.card.1
-abbrev tr := W.src.1.1.1
-abbrev mem := W.src.2.2.2.1
-abbrev short := W.src.2.2.2.2
+abbrev tr := W.basic.1.1.1
+abbrev mem := W.basic.2.2.2
+abbrev orders := W.basic.2.1
 abbrev internal := W.meas.1
 abbrev ultrafilter := W.meas.2.1
 abbrev complete := W.meas.2.2.1
@@ -46,7 +52,7 @@ abbrev normal := W.meas.2.2.2.2
 
 abbrev X := part S W.U ⟨κ,W.mem⟩
 abbrev K : W.X.Domain := ⟨κ,W.mem⟩
-abbrev theory : W.X.Models ZFCMinus := minus_of_model W.zfc.1 W.src.1 ⟨κ,W.mem⟩
+abbrev theory : W.X.Models ZFCMinus := minus_of_model W.zfc.1 W.basic.1 ⟨κ,W.mem⟩
 abbrev base : W.X.Models KP := ZFCMinus.models_kp_l W.theory
 abbrev forget (x : W.X.Domain) : S.Domain := x.val
 
@@ -89,7 +95,7 @@ theorem function_iff (x y f : W.X.Domain) : Fn0_d x y f ↔ Fn0_d x.val y.val f.
   exact (fn0_sat_l W.base.1 ρ (.bound 0) (.bound 1) (.bound 2)).symm.trans
     ((W.delta (fn0_delta_l _ _ _) ρ).trans (fn0_sat_l W.zfc.1 _ _ _ _))
 
-end Source
+end Frame
 end Relative
 end InfinitaryCombinatorics.Formalizations.CHBracket.Cubical.Ramsey
 end

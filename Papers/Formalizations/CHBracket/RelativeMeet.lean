@@ -29,11 +29,16 @@ theorem sequence {a b f : S.Domain} (h : Fn0_d a b f) :
   obtain ⟨y,k,t⟩ := h.2.1 _ hx
   exact ⟨_,link.mpr t,fun _ r => h.2.2 _ hx _ k _ (h.bound_l (link.mp r)).2 t (link.mp r)⟩
 
-namespace Source
-variable (W : Source (S := S) κ)
+namespace Frame
+variable (W : Frame (S := S) κ)
 
 theorem down {a b} (m : S.mem a W.U) (t : S.mem b a) : S.mem b W.U := W.tr _ m _ t
 theorem small {a} (h : S.mem a κ) : S.mem a W.U := W.down W.mem h
+
+end Frame
+
+namespace Source
+variable (W : Source (S := S) κ)
 
 theorem closed {a b f} (m : S.mem a κ) (h : Fn0_d a b f) (s : S.MemberSubset b W.U) :
     S.mem f W.U :=
@@ -47,6 +52,11 @@ theorem meet {a f} (m : S.mem a κ) (h : Fn0_d a W.D f) :
   exact ⟨C,t,fun x => (q x).trans (and_congr_right fun _ =>
     forall_congr' fun _ => imp_congr_right fun _ =>
       forall_congr' fun _ => imp_congr link Iff.rfl)⟩
+
+end Source
+
+namespace Frame
+variable (W : Frame (S := S) κ)
 
 theorem positive {A} (t : S.mem A W.D) : ∃ x, S.mem x A :=
   (W.ultrafilter.2.1 _ t).imp fun _ p => p.1
@@ -74,7 +84,7 @@ theorem omit_point {i} (m : S.mem i κ) :
   · exact False.elim (W.ultrafilter.2.2.2.2.2 i m _ p t)
   exact ⟨A,u,fun x => (q x).trans (and_congr Iff.rfl (not_congr (t x)))⟩
 
-end Source
+end Frame
 end Relative
 end InfinitaryCombinatorics.Formalizations.CHBracket.Cubical.Ramsey
 end

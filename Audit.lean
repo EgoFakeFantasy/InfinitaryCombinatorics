@@ -529,6 +529,17 @@ private def requiredCHBracket : Array Lean.Name := #[
     `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.supply_forces,
     `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.supply_answer,
     `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.same_ground,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Cubical.Ramsey.Relative.Frame.both_wf,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Cubical.Ramsey.Relative.Frame.wide_trace,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Cubical.Ramsey.Relative.Frame.row_pressing,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Cubical.Ramsey.Relative.Index.los,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Cubical.Ramsey.Relative.Power.product_los,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Cubical.Ramsey.Relative.Power.same_subsets,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Cubical.Ramsey.Relative.Frame.diagram,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Cubical.Ramsey.Relative.derive_towers,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Cubical.Ramsey.Relative.diagrams,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.consistent_diagrams,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.countable_diagrams,
     `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.answer]
 
 private def requiredUniversalNull : Array Lean.Name := #[

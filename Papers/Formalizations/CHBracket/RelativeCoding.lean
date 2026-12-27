@@ -50,8 +50,8 @@ theorem relation_source (z : S.Models ZFC) (h : StrongAt_d S κ) {R}
     exact (reads x ((b x).mp m).1).mpr m
   exact ⟨W,eq.symm ▸ B.property⟩
 
-namespace Source
-variable (W : Source (S := S) κ)
+namespace Frame
+variable (W : Frame (S := S) κ)
 
 theorem column {R i} (r : S.mem R W.U) (m : S.mem i κ) :
     ∃ A, S.mem A W.U ∧ ∀ x, S.mem x A ↔ S.mem x κ ∧ Rd_entry_d x i R := by
@@ -70,7 +70,7 @@ theorem column {R i} (r : S.mem R W.U) (m : S.mem i κ) :
   let u : W.X.Domain := ⟨_,W.small t⟩
   exact (b u).mpr ⟨t,(W.entry_iff u a f).mpr q⟩
 
-end Source
+end Frame
 end Relative
 end InfinitaryCombinatorics.Formalizations.CHBracket.Cubical.Ramsey
 end
