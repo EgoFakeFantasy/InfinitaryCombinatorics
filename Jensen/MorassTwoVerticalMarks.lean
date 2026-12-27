@@ -1,4 +1,4 @@
-import MorassTwoTwinWindow
+import MorassTwoTwinClose
 import MorassTwoMarkedSites
 
 /-! # Markings on vertical point actions
@@ -38,18 +38,15 @@ set_predicate VerticalMarks_d / morassTwoVerticalMarks_m (D U J P A δ) in M :=
     ∀ i j x y σ β f g b c, MarkSite_d(P,A,i,x,σ,f,b) → MarkSite_d(P,A,j,y,β,g,c) →
       i ∈ j → ∃ t, Arrow_d(σ,β,t) ∧ Product_d(t,c,b) ∧ VerticalArc_d(D,U,i,x,f,j,y,g,t)⟫
 
+theoremₛ TwinArc_d.actions (a : TwinArc_d D U i j x y z w f g p q s t) :
+    VerticalArc_d D U i x f j y g s ∧ VerticalArc_d D U i z p j w q t := by
+  obtain ⟨_,_,_,_,_,_,_,_,l,_,_,⟨_,u,b⟩,_,v,c⟩ := a
+  exact ⟨⟨_,_,l,u,b⟩,_,_,l,v,c⟩
+
 theoremₛ TwinChange_d.arcs (h₀ : TwinChange_d D U i j x y z w f g p q s t)
     (ctx : UpperDiagram Z D N U H) (jh : M.mem j H) :
-    VerticalArc_d D U i x f j y g s ∧ VerticalArc_d D U i z p j w q t := by
-  obtain ⟨k,_,_,_,e,d,_,v,_,_,one,_,next,joint,pg,_,_,_,a,b⟩ := h₀
-  have kh := ctx.ord.transitive _ jh _ next.1.1
-  have yn := one.action.dest ctx kh
-  have leg := one.2.1
-  obtain ⟨_,_,cx⟩ := ctx.low.cell (ctx.low.down yn leg.1)
-  obtain ⟨_,_,cy⟩ := ctx.low.cell yn
-  obtain ⟨l,r,_,_,_,_,_,_,_,m,h,_⟩ := joint
-  exact ⟨⟨e,d,l,⟨m.level h.2.2.2.1,r,_,_,_,_,cx,cy,ctx.low.arrow yn cx cy leg⟩,a.1,a.2.1⟩,
-    e,v,l,pg,b.1⟩
+    VerticalArc_d D U i x f j y g s ∧ VerticalArc_d D U i z p j w q t :=
+  (h₀.arc ctx jh).actions
 
 theoremₛ VerticalMarks_d.data (h₀ : VerticalMarks_d D U J P A δ)
     (a₀ : MarkSite_d P A i x σ f b) :

@@ -2664,6 +2664,37 @@ example : Derives ZF (Jensen.Thinning.inL Jensen.MorassTwo.windowLaw) :=
 #print axioms InfinitaryCombinatorics.Constructible.Ordinals.vertical_arc_iff
 #print axioms InfinitaryCombinatorics.Constructible.Ordinals.window_extension
 
+open YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project in
+example : Derives ZFC Jensen.MorassTwo.twinLimitLaw :=
+  Jensen.MorassTwo.twinLimitLaw_derives
+
+open YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project in
+example : Derives ZF (Jensen.Thinning.inL Jensen.MorassTwo.twinLimitLaw) :=
+  Jensen.MorassTwo.twinLimitLaw_in_L_derives
+
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TwinArc_d.actions
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TwinArc_d.link
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TwinChange_d.arc
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.ColumnLabels_d.rank_order
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.ColumnLabels_d.rank_eq
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.ColumnLabels_d.make_mark
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.VerticalMarks_d.covers
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.VerticalMarks_d.reflect_rank
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.VerticalMarks_d.limit_mark
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.PanelRow.terminal_point
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.PanelRow.terminal_iff
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.PanelRow.row_mark
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.PanelRow.terminal_pullback
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TwinFront_d.terminal_arc
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TwinFront_d.close
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TwinFront_d.finish
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.OpenTower_d.twin_limit
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.twinLimitLaw_derives
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.twinLimitLaw_in_L_derives
+#print axioms InfinitaryCombinatorics.Constructible.Ordinals.carries_mark_iff
+#print axioms InfinitaryCombinatorics.Constructible.Ordinals.twin_arc_iff
+#print axioms InfinitaryCombinatorics.Constructible.Ordinals.closed_pair
+
 #print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TraceComparison.club
 #print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TraceComparison.width_gap
 #print axioms InfinitaryCombinatorics.Jensen.MorassTwo.System_d.width_gap

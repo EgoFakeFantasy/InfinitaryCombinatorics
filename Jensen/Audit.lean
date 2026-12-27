@@ -38,6 +38,7 @@ import MorassTwoCrownLaw
 import MorassTwoTwinLaw
 import MorassTwoTwinShiftLaw
 import MorassTwoWindowLaw
+import MorassTwoClosedLaw
 import MorassTwoCriterion
 import MorassTwoExtension
 import MorassTwoFinite
@@ -1841,6 +1842,22 @@ run_elab do
     `InfinitaryCombinatorics.Jensen.MorassTwo.TwinMarked_d.minimum,
     `InfinitaryCombinatorics.Jensen.MorassTwo.LastPivot_d.match_action,
     `InfinitaryCombinatorics.Jensen.MorassTwo.TwinStart_d.window,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.TwinArc_d.actions,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.TwinArc_d.link,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.TwinChange_d.arc,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.ColumnLabels_d.rank_order,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.ColumnLabels_d.rank_eq,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.ColumnLabels_d.make_mark,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.VerticalMarks_d.covers,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.VerticalMarks_d.reflect_rank,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.VerticalMarks_d.limit_mark,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.PanelRow.terminal_point,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.PanelRow.terminal_iff,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.PanelRow.row_mark,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.PanelRow.terminal_pullback,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.TwinFront_d.terminal_arc,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.TwinFront_d.close,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.TwinFront_d.finish,
     `InfinitaryCombinatorics.Jensen.MorassTwo.prepare_derives,
     `InfinitaryCombinatorics.Jensen.MorassTwo.prepare_in_L_derives,
     `InfinitaryCombinatorics.Jensen.MorassTwo.levelTest_derives,
