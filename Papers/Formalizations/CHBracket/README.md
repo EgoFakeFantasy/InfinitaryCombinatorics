@@ -355,6 +355,14 @@
 
 这一结果本身没有为任意 $\aleph_1$ 个测度一集合提供共同下界。上文完整的句法相对一致性证明使用强 Ramsey 假设。
 
+### 统一编号下的对角交与顶点递归
+
+[DiagonalRows](DiagonalRows.lean) 和 [DiagonalBase](DiagonalBase.lean) 给出比逐次有界交更强的结论。对源模型或第一次超幂中一张以 $\kappa$ 为指标的表，先将未被测度接受的行补成全集，再取对角交。所有包含这个对角交的某个尾段的旧测度一集合组成一个族。这个族保留了表里所有被接受的行，并在扩张里满足 `LargeSets_d`，包括新选的至多 $\aleph_1$ 个成员的共同下界。
+
+[RankEnumeration](RankEnumeration.lean) 把 $V_\kappa$ 的编号加入源模型，并在第一次超幂中恢复该编号。[DiagonalConflicts](DiagonalConflicts.lean) 统一处理列冲突，[DiagonalTransfer](DiagonalTransfer.lean) 统一处理已经编号的有限模式。两个对角交的交集同时适用于所有顶点步骤。[ListedCharts](ListedCharts.lean) 的 `Decoded.signed` 在这个族上完成带符号的顶点递归。
+
+[ListedSelection](ListedSelection.lean) 的 `derive_listed` 仍有一个显式前提。要只从可数封闭的供给理论推出可强迫性，还需构造状态系统，使开集生成元和回答所用的有限模式分别可由第一次超幂内的表统一编号。这个前提只用于弱化假设的路线。
+
 ### 仅用可数封闭性
 
 [LocalMeasures](LocalMeasures.lean) 中的 `Ramsey.SectionNine` 对每个 $a\in H(\kappa^+)$ 要求一个大小为 $\kappa$、包含 $a,\kappa,V_\kappa$ 的传递模型。它满足含收集的 $\mathsf{ZFC}^-$ 和良序原则，对外部 $\omega$ 序列封闭，并带有非主、内部 $\kappa$ 完备、内部正规且弱顺从的测度。[ModelMeasure](ModelMeasure.lean) 要求每个测度一集合属于源模型。完备性和取迹只对图属于源模型的序列量化。[LocalResult](LocalResult.lean) 给出 `Object.Unordered.sectionNine`、`sectionNine_independence` 和 `local_exists`。
@@ -732,6 +740,14 @@ For any theory $T$ extending ZFC, `fork_iff` in [ForkCriterion](ForkCriterion.le
 * For at most $\aleph_1$ generators drawn from one $\kappa$-indexed table in the first ultrapower, [IndexedBounds](IndexedBounds.lean) gives a shorter internal cover. [RankedRelations](RankedRelations.lean) pulls the reading relation back to bounded ordinals and decodes it in the ultrapower. [IndexedOpen](IndexedOpen.lean) reflects open tests together with their incompatibility.
 
 This result alone gives no common lower bound for arbitrary families of $\aleph_1$ measure-one sets. The complete syntactic relative consistency proof above uses strong Ramseyness.
+
+### Diagonal intersections and the vertex recursion with internal lists
+
+[DiagonalRows](DiagonalRows.lean) and [DiagonalBase](DiagonalBase.lean) start with an internal list of length $\kappa$ in either the source or the first ultrapower. Pad rejected rows by the whole cardinal and take the diagonal intersection. Keep the old measure sets containing some tail of this intersection. This family includes every accepted row, and satisfies `LargeSets_d` in the extension even for newly selected families of size at most $\aleph_1$.
+
+[RankEnumeration](RankEnumeration.lean) adds an enumeration of $V_\kappa$ to the source parameters and recovers it in the first ultrapower. [DiagonalConflicts](DiagonalConflicts.lean) treats all column conflicts at once. [DiagonalTransfer](DiagonalTransfer.lean) does the same for listed finite patterns. The intersection of the two diagonals works at every vertex. [ListedCharts](ListedCharts.lean) proves the signed recursion in `Decoded.signed`.
+
+[ListedSelection](ListedSelection.lean) keeps one explicit hypothesis in `derive_listed`. The route from just the countably closed supply theory still needs a state system with internal lists for both its open generators and the finite patterns used by its replies. The strongly Ramsey derivation above is independent of this hypothesis.
 
 ### Countably closed sources
 

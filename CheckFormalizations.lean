@@ -6234,4 +6234,22 @@ example (h : Consistent countableTheory) :
 #print axioms Mixed.Setup.Product.reflected_of_index
 #print axioms countable_ranked
 end
+
+-- Uniform diagonals for two internally listed families.
+section
+open Object Object.Joint CountableModels.SetForcing
+open YesMetaZFC YesMetaZFC.SetTheory
+
+example {M : Structure.{1}} (A : Mixed M) {d c} (t : A.Setup d c) {X F}
+    (h : t.T.M₁.Indexed A.length X F) : ∃ D, t.Restricted (A.e X) D :=
+  t.power_base h
+
+example (u : ListedSelection) : Derives countableTheory (forceable noGoal) :=
+  derive_listed u
+
+#print axioms Mixed.Setup.power_base
+#print axioms Mixed.Setup.Product.Decoded.signed
+#print axioms Mixed.catalogue_setup
+#print axioms derive_listed
+end
 end InfinitaryCombinatorics.Formalizations.CHBracket

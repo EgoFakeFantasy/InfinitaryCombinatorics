@@ -56,10 +56,15 @@ variable {T} {C : T.Tables} (P : C.Roots)
     (gen : Generic_d S T.ground.B T.ground.R T.ground.B G)
 include gen
 
-theorem separate (m : S.mem r κ) (n : S.mem s κ)
+theorem separate_using (D : S.Domain → Prop)
+    (keep : ∀ g, T.ground.Has g →
+      T.W.single.Big (fun i => ¬ Overlap_d (S := S) T.ground.B T.ground.R X.val g i r s) →
+      ∃ W, D W ∧ ∀ i, S.mem i W →
+        ¬ Overlap_d (S := S) T.ground.B T.ground.R X.val g i r s)
+    (m : S.mem r κ) (n : S.mem s κ)
     (disjoint : ∀ p, P.Tail G p → Cuts.Reflection.Hit_d (S := S) T.first.B T.first.R (T.A.j X).val κ r p →
       ¬ Cuts.Reflection.Hit_d (S := S) T.first.B T.first.R (T.A.j X).val κ s p) :
-    ∃ W, S.mem W T.W.D ∧ ∀ i, S.mem i W →
+    ∃ W, D W ∧ ∀ i, S.mem i W →
       (∃ p, G p ∧ Cell_d (S := S) X.val i r r p) →
       ¬ ∃ q, G q ∧ Cell_d (S := S) X.val i s s q := by
   have Z := T.W.zf
@@ -72,12 +77,12 @@ theorem separate (m : S.mem r κ) (n : S.mem s κ)
     obtain ⟨_,u,v⟩ := (f _).mp a
     exact disjoint _ t u v)
   have mg := (gen.proper _ k).1
-  obtain ⟨W,w,e⟩ := T.separate_pair (X := X) m n mg (by
+  obtain ⟨W,w,e⟩ := keep g mg (T.separate_pair (X := X) m n mg (by
     rintro ⟨p,l,b,c⟩
     obtain ⟨a,u⟩ := P.one.total l
     obtain ⟨_,t⟩ := (P.single _ _).mp u
     exact h _ ((f _).mpr ⟨l,c⟩) ⟨a,u,(T.lower_order ((T.lower _).mpr t.1) mg).mpr
-      (t.2.2 _ (T.on_ground mg) ((T.lower _).mp mg) b)⟩)
+      (t.2.2 _ (T.on_ground mg) ((T.lower _).mp mg) b)⟩))
   refine ⟨W,w,?_⟩
   rintro i z ⟨p,a,b⟩ ⟨q,v,t⟩
   obtain ⟨x,y,l,u⟩ := gen.directed _ _ a v
@@ -86,6 +91,14 @@ theorem separate (m : S.mem r κ) (n : S.mem s κ)
     T.ground.trans (gen.proper _ j).1 (gen.proper _ y).1 m
   exact e _ z ⟨o,(gen.proper _ j).1,c,⟨p,(gen.proper _ a).1,
     trans (gen.proper _ a).1 d l,b⟩,q,(gen.proper _ v).1,trans (gen.proper _ v).1 d u,t⟩
+
+theorem separate (m : S.mem r κ) (n : S.mem s κ)
+    (disjoint : ∀ p, P.Tail G p → Cuts.Reflection.Hit_d (S := S) T.first.B T.first.R (T.A.j X).val κ r p →
+      ¬ Cuts.Reflection.Hit_d (S := S) T.first.B T.first.R (T.A.j X).val κ s p) :
+    ∃ W, S.mem W T.W.D ∧ ∀ i, S.mem i W →
+      (∃ p, G p ∧ Cell_d (S := S) X.val i r r p) →
+      ¬ ∃ q, G q ∧ Cell_d (S := S) X.val i s s q :=
+  P.separate_using gen (fun W => S.mem W T.W.D) (fun _ _ h => h) m n disjoint
 
 end Tables.Roots
 end Lifted
