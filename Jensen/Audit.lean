@@ -34,6 +34,7 @@ import MorassTwoShiftLaw
 import MorassTwoChangeLimit
 import MorassTwoSiteLaw
 import MorassTwoForestLaw
+import MorassTwoCrownLaw
 import MorassTwoCriterion
 import MorassTwoExtension
 import MorassTwoFinite
@@ -1707,6 +1708,39 @@ run_elab do
     `InfinitaryCombinatorics.Jensen.MorassTwo.SiteRun.endpoints,
     `InfinitaryCombinatorics.Jensen.MorassTwo.SiteRun.through,
     `InfinitaryCombinatorics.Jensen.MorassTwo.SiteRun.forest,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.RankSlice_d.make,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.RankSlice_d.unique,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.RankSlice_d.sub,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.RankSlice_d.narrow,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.RankSlice_d.all,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.SliceArrow_d.make,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.SliceArrow_d.read,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.SliceArrow_d.arrow,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.SliceArrow_d.unique,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.SliceArrow_d.product,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.SliceMaps_d.make,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.SliceMaps_d.unique,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.SliceTable.make,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.SliceTable.maps,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.SliceTable.leg,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.SliceTable.covers,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.SliceTable.plan,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.SliceTable.below,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.SliceTable.terminal,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.terminal_plan,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.light_above,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.TowerAt_d.above,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.ProperTables_d.openAbove,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.SiteRun.above,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.SiteIndex.above,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.TerminalPlan_d.small,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.Crown_d.mark,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.MarkAtKappa_d.width,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.MarkAtKappa_d.small,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.SiteTable_d.index,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.Crown_d.change,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.Crown_d.rule,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.Crown_d.record,
     `InfinitaryCombinatorics.Jensen.MorassTwo.prepare_derives,
     `InfinitaryCombinatorics.Jensen.MorassTwo.prepare_in_L_derives,
     `InfinitaryCombinatorics.Jensen.MorassTwo.levelTest_derives,

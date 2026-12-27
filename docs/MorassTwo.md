@@ -539,6 +539,24 @@ $m$ 送到新标记 $g$。要求 $g∘t=m∘f$，两幅像只在这些共同标�
   对每条指定边满足交和跳跃集等式。
 * 这里尚未构造 $κ^{++}$ 条共用一张窄图的路径。
 
+### 第 κ 行可容纳哪些标记
+
+固定 $θ=κ^+$。在上层指标和所选下层坐标都等于 $κ$、新行宽度小于 $θ$ 的塔中，
+序数 $δ$ 能嵌入所选的下层行，当且仅当 $δ<θ$。允许随 $δ$ 选择不同的塔。
+
+* 从模型内任意单射 $r:δ→κ$ 出发，[坍缩各个初段的原像](../Jensen/MorassTwoRankSlice.lean)。
+  同一个元素的两个序号确定[比较映射](../Jensen/MorassTwoSliceComparison.lean)。
+  [极限处的覆盖](../Jensen/MorassTwoSlicePlan.lean)给出一条在 $κ$ 处以 $δ$ 为终点的连续链。
+* [提升大小界](../Jensen/MorassTwoSiteGrowth.lean)时保留原来的表。
+  [对象推导](../InfinitaryCombinatorics/Constructible/MorassTwoCrown.lean)
+  还允许从任意这样的内部方案及其已实现的真初段出发，保留先前每次比较，
+  将所有终端比较接到同一个标记。真初段继续满足 $κ$ 界。
+* [原生锥](../InfinitaryCombinatorics/Principles/MorassTwo/OrdinalCone.lean)
+  与[内部方案](../InfinitaryCombinatorics/Constructible/MorassTwoCrownEncode.lean)
+  按同一张表双向对应。[在 L 中](../InfinitaryCombinatorics/Constructible/MorassTwoCrownL.lean)
+  对最终塔上的所有指定比较同时得到精确交和跳跃集等式。
+  这里的 $δ$ 是嵌入一行的序型，整个下图的终行路径数仍待解决。
+
 ### 哪些初段不能用
 
 [行宽分离](../Jensen/MorassTwoWidthGap.lean)给出 ZFC 中的必要条件。
@@ -1239,6 +1257,31 @@ images cover the vertex.
   [One family of markings](../InfinitaryCombinatorics/Constructible/MorassTwoBranchRealize.lean)
   satisfies the intersection and gap equalities for all requested edges.
 * The construction of $κ^{++}$ paths sharing a narrow diagram remains open.
+
+### Which orders can be marked at row κ?
+
+Let $θ=κ^+$. When the upper index and the distinguished lower coordinate
+are both $κ$ and the new widths are below $θ$, the orders embeddable in
+that lower row are exactly the ordinals $δ<θ$. The tower can depend on $δ$.
+
+* Starting with any internal injection $r:δ→κ$,
+  [collapse the preimages of initial segments](../Jensen/MorassTwoRankSlice.lean).
+  Two ranks of a single element determine the
+  [comparison map](../Jensen/MorassTwoSliceComparison.lean).
+  [Coverage at limits](../Jensen/MorassTwoSlicePlan.lean) yields a continuous
+  chain with last order $δ$ at $κ$.
+* [Raising the bound](../Jensen/MorassTwoSiteGrowth.lean) keeps the tables.
+  The [object proofs](../InfinitaryCombinatorics/Constructible/MorassTwoCrown.lean)
+  also start from any such internal plan with a realized proper part, retain
+  every earlier comparison, and realize all terminal maps at one marking.
+  The proper rows still satisfy the original $κ$ bounds.
+* The [native cone](../InfinitaryCombinatorics/Principles/MorassTwo/OrdinalCone.lean)
+  and the [internal plan](../InfinitaryCombinatorics/Constructible/MorassTwoCrownEncode.lean)
+  correspond in both directions on the same table.
+  [In L](../InfinitaryCombinatorics/Constructible/MorassTwoCrownL.lean) all requested
+  comparisons satisfy the intersection and gap equalities on the final tower.
+  This determines the order types embedded in one row. The terminal path
+  count for the full lower diagram remains open.
 
 ### Obstruction to a shared initial segment
 
