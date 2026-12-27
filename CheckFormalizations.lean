@@ -5804,4 +5804,22 @@ example (hw : S.IsOmega w) (sq : Independent.Square (S := S) τ.Q π.R B V)
 #print axioms Cuts.Arrays.decide_pair
 #print axioms Cuts.Arrays.read_level
 end
+
+-- An internal continuous coloring and the quotient tree witnessing its decisions.
+section
+open Cubical.Ramsey.Relative.Alternating Object CountableModels.SetForcing
+variable {M : Structure.{1}} {A : Joint.Mixed M} {d : M.Domain} {c H : A.N.Domain}
+
+example {t : A.Setup d c} (P : t.Product) (g : t.GradingData) (u : t.Coded g)
+    (e : P.Complete H) :
+    ∃ p K T C, Cuts.Arrays.ReadingTree P.system g.actual H p K T ∧
+      Cuts.Arrays.Represents (S := A.N) (A.e A.P.ω) (A.e A.length) H K T C ∧
+      Cuts.Arrays.Continuous (S := A.N) (A.e A.P.ω) (A.e A.length) K (A.e d) C :=
+  P.continuous_reading u e
+
+#print axioms Cuts.Arrays.Series.changes
+#print axioms Cuts.Arrays.ReadingTree.comparable
+#print axioms Cuts.Arrays.ReadingTree.coherent
+#print axioms Joint.Mixed.Setup.Product.continuous_reading
+end
 end InfinitaryCombinatorics.Formalizations.CHBracket

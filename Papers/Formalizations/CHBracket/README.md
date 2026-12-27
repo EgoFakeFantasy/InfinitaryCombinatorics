@@ -267,6 +267,8 @@
 
 [ArrayReading](ArrayReading.lean) 证明乘积着色在任一内部有限层上的同时读名。每条历史是一组取值为 1 的位置，同一坐标允许重复出现。若两个历史在某阶段以前相同，对应条件在该阶段的投影也相同。`refine_pair` 先在泛滤子中统一两个指定加强条件的根，再按最早分歧坐标传播每次修改。由此 `read_level` 对首坐标上取值不同的全部有序历史对同时决定颜色。归纳在模型内部进行，因而也适用于外部非标准的有限层。
 
+[MixedReadingTree](MixedReadingTree.lean) 在混合迭代的扩张内，从商乘积的划分构造一棵二叉树和一个连续着色。每层在指定坐标作规范分裂并同时决定颜色。模型内部的调度使首坐标、所有已用坐标以及各节点支撑中的每个活跃尾坐标都无界次出现。相容节点的历史按前缀可比。有序地址对的定义域恰为首坐标不同的部分，每个颜色都有一对决定它的有限前缀，在矩形内任意加深两个节点仍落在同一格中。此处验证了第 5 节的连续读名部分。将剪枝后的子树实现为单个商条件，以及第 6 节的两色选择，仍须另证。
+
 ### 仅用可数封闭性
 
 [LocalMeasures](LocalMeasures.lean) 中的 `Ramsey.SectionNine` 对每个 $a\in H(\kappa^+)$ 要求一个大小为 $\kappa$、包含 $a,\kappa,V_\kappa$ 的传递模型。它满足含收集的 $\mathsf{ZFC}^-$ 和良序原则，对外部 $\omega$ 序列封闭，并带有非主、内部 $\kappa$ 完备、内部正规且弱顺从的测度。[ModelMeasure](ModelMeasure.lean) 要求每个测度一集合属于源模型。完备性和取迹只对图属于源模型的序列量化。[LocalResult](LocalResult.lean) 给出 `Object.Unordered.sectionNine`、`sectionNine_independence` 和 `local_exists`。
@@ -556,6 +558,8 @@ In [MixedFronts](MixedFronts.lean), `signed_of_fronts` proves the signed sequenc
 **Finite fronts from pointwise density.** [FrontGather](FrontGather.lean) groups repeated splits at the same coordinate, giving strictly increasing cut indices in [FrontPattern](FrontPattern.lean). [FrontDecision](FrontDecision.lean) simultaneously meets a downward closed dense requirement on every protected branch in the quotient. [FrontNeighborhoods](FrontNeighborhoods.lean) combines finitely many neighborhoods and [FrontPullback](FrontPullback.lean) returns the finite tree to the ground model. The remaining input `DenseSelection` in [FrontDensity](FrontDensity.lean) asks for open labels with common refinements and pointwise density at each address.
 
 [ArrayReading](ArrayReading.lean) proves simultaneous product reading at any internally finite level. A history records the positions of its one bits. Coordinates may recur. Agreement below a stage entails equality of the projections there. Given two prescribed refinements, `refine_pair` first reconciles their roots in the generic filter and propagates each change up to the first differing coordinate. Then `read_level` decides the colors of all ordered pairs that differ at the first coordinate. The induction takes place inside the model and applies to externally nonstandard levels as well.
+
+[MixedReadingTree](MixedReadingTree.lean) constructs a binary tree and a continuous coloring inside the mixed extension from the quotient product partition. Each level splits canonically at the scheduled coordinate and decides the colors simultaneously. The first coordinate, all previously used coordinates, and all active tail coordinates in the supports of nodes recur cofinally. Compatible nodes have comparable histories. The coloring is defined exactly for ordered pairs of addresses with different first coordinates. A pair of finite prefixes decides the cell, and all deeper nodes of the rectangle stay in that cell. This proves the continuous reading part of Section 5. Realizing pruned trees by single quotient conditions and selecting two colors in Section 6 remain separate steps.
 
 ### Countably closed sources
 
