@@ -2410,6 +2410,58 @@ example : Derives ZF (Jensen.Thinning.inL Jensen.MorassTwo.siteLaw) :=
 #print axioms InfinitaryCombinatorics.Constructible.Ordinals.ReadsPlan.placed
 #print axioms InfinitaryCombinatorics.Constructible.Ordinals.ReadsPlan.realize
 
+open YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project in
+example : Derives ZFC Jensen.MorassTwo.forestLaw :=
+  Jensen.MorassTwo.forestLaw_derives
+
+open YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project in
+example : Derives ZF (Jensen.Thinning.inL Jensen.MorassTwo.forestLaw) :=
+  Jensen.MorassTwo.forestLaw_in_L_derives
+
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.SiteRun.record
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.SiteLeg_d.eqOnForest
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.IncomingSites.leg
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.IncomingSites.graph
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.IncomingSites.cone
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.IncomingSites.close
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.ForestPlan_d.rows
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.ForestPlan_d.small
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.ForestPlan_d.unique
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.ForestPlan_d.arrow
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.ForestPlan_d.factor
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.ForestPlan_d.parent
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.ForestPlan_d.often
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.ForestPlan_d.covers
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.OrdinalPlan_d.forest
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.SiteIndex.incoming
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.IncomingSites.hit
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.SiteIndex.next_incoming
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.SiteIndex.prune
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.SingleGap_d.shorten
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.ShiftLeg_d.wait
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.ShiftAction_d.wait
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Change_d.wait
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.SiteRun.before
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.SiteRun.old_mark
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.LastParent_d.convey
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.ChangeBridge_d.fork
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.SiteRun.endpoints
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.SiteRun.through
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.SiteRun.forest
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.rooted_mark
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.ForestPlan_d.initial
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.ForestPlan_d.realize
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.ForestPlan_d.build
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.forestLaw_derives
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.forestLaw_in_L_derives
+#print axioms InfinitaryCombinatorics.Constructible.Ordinals.ReadsForest.cell
+#print axioms InfinitaryCombinatorics.Constructible.Ordinals.ReadsForest.represents
+#print axioms InfinitaryCombinatorics.Constructible.Ordinals.ReadsForest.plan
+#print axioms InfinitaryCombinatorics.Constructible.Ordinals.forestPlan_iff
+#print axioms InfinitaryCombinatorics.Constructible.Ordinals.ReadsForest.placed
+#print axioms InfinitaryCombinatorics.Constructible.Ordinals.ReadsForest.realize
+#print axioms InfinitaryCombinatorics.Constructible.Ordinals.place_at
+
 #print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TraceComparison.club
 #print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TraceComparison.width_gap
 #print axioms InfinitaryCombinatorics.Jensen.MorassTwo.System_d.width_gap

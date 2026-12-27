@@ -26,11 +26,11 @@ variable {D' U' V' L' R' E' F' A' B' C' T' W' : M.Domain}
 
 variable {Γ Λ Δ Ω χ ρ π Q' P' H' N' S' X' Y' : M.Domain}
 
-namespace SiteIndex
-variable (ctx : SiteIndex Z κ B P Γ H E N T J Y)
+namespace IncomingSites
+variable (ctx : IncomingSites Z κ B P Γ H E N T J Y)
 include ctx
 
-theoremₛ close (plan : OrdinalPlan_d κ Λ B) (gl : M.mem Γ Λ) (cg : Cell_d B Γ δ C)
+theoremₛ close (plan : ForestPlan_d κ Λ B) (gl : M.mem Γ Λ) (cg : Cell_d B Γ δ C)
     (s : SiteGraph_d P B Γ Y L) (done : ChangeLimit_d (pairs Z) κ E N T H Y L δ F W g) :
     SiteRule_d (pairs Z) κ B D' U' i' x' f' P Γ F W H N g := by
   obtain ⟨top,pt,low,up,mk,act⟩ := done
@@ -48,6 +48,17 @@ theoremₛ close (plan : OrdinalPlan_d κ Λ B) (gl : M.mem Γ Λ) (cg : Cell_d 
     obtain ⟨_,_,cl⟩ := plan.rows.cell (plan.1.transitive _ gl _ lh)
     exact act _ _ _ _ _ ((s.2 _ _ _ _ _).mpr ⟨_,_,_,_,q,cl,m⟩)
   exact fun _ _ kh => (ctx.height _).mp kh
+
+end IncomingSites
+
+namespace SiteIndex
+variable (ctx : SiteIndex Z κ B P Γ H E N T J Y)
+include ctx
+
+theoremₛ close (plan : OrdinalPlan_d κ Λ B) (gl : M.mem Γ Λ) (cg : Cell_d B Γ δ C)
+    (s : SiteGraph_d P B Γ Y L) (done : ChangeLimit_d (pairs Z) κ E N T H Y L δ F W g) :
+    SiteRule_d (pairs Z) κ B D' U' i' x' f' P Γ F W H N g :=
+  (ctx.incoming plan gl).close (plan.forest Z) gl cg s done
 
 end SiteIndex
 

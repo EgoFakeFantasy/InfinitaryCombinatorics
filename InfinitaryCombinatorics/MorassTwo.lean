@@ -30,6 +30,7 @@ import InfinitaryCombinatorics.Constructible.MorassTwoLinkedDrawing
 import InfinitaryCombinatorics.Constructible.MorassTwoNativeShift
 import InfinitaryCombinatorics.Constructible.MorassTwoNativeChange
 import InfinitaryCombinatorics.Constructible.MorassTwoNativeSites
+import InfinitaryCombinatorics.Constructible.MorassTwoBranchRealize
 import InfinitaryCombinatorics.Principles.MorassTwo.WidthGap
 import InfinitaryCombinatorics.Principles.MorassTwo.Slide
 import MorassTwoFinite
@@ -142,6 +143,8 @@ import MorassTwoFinite
   small marked comparisons at successors and close a covered cone at a limit.
 * `siteLaw_in_L_derives` realizes a continuous chain of marked orders
   from its initial site in one tower, with a common pair of tables at length κ.
+* `forestLaw_in_L_derives` builds a common tower for a branching diagram
+  of at most κ vertices and supplies the initial marking.
 * `Jensen.MorassTwo.bounded_in_L_derives_iff` reduces the existence
   statement to one using proper stages and bounded pieces.
 

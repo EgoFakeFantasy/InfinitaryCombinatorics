@@ -33,6 +33,7 @@ import MorassTwoFoldLift
 import MorassTwoShiftLaw
 import MorassTwoChangeLimit
 import MorassTwoSiteLaw
+import MorassTwoForestLaw
 import MorassTwoCriterion
 import MorassTwoExtension
 import MorassTwoFinite
@@ -1676,6 +1677,36 @@ run_elab do
     `InfinitaryCombinatorics.Jensen.MorassTwo.SiteSequence_d.read,
     `InfinitaryCombinatorics.Jensen.MorassTwo.site_choice,
     `InfinitaryCombinatorics.Jensen.MorassTwo.SiteRun.complete,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.SiteRun.record,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.SiteLeg_d.eqOnForest,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.IncomingSites.leg,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.IncomingSites.graph,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.IncomingSites.cone,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.IncomingSites.close,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.ForestPlan_d.rows,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.ForestPlan_d.small,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.ForestPlan_d.unique,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.ForestPlan_d.arrow,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.ForestPlan_d.factor,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.ForestPlan_d.parent,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.ForestPlan_d.often,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.ForestPlan_d.covers,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.OrdinalPlan_d.forest,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.SiteIndex.incoming,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.IncomingSites.hit,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.SiteIndex.next_incoming,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.SiteIndex.prune,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.SingleGap_d.shorten,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.ShiftLeg_d.wait,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.ShiftAction_d.wait,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.Change_d.wait,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.SiteRun.before,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.SiteRun.old_mark,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.LastParent_d.convey,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.ChangeBridge_d.fork,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.SiteRun.endpoints,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.SiteRun.through,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.SiteRun.forest,
     `InfinitaryCombinatorics.Jensen.MorassTwo.prepare_derives,
     `InfinitaryCombinatorics.Jensen.MorassTwo.prepare_in_L_derives,
     `InfinitaryCombinatorics.Jensen.MorassTwo.levelTest_derives,
