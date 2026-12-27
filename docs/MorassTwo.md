@@ -204,6 +204,21 @@ $\kappa$ 和任意内部请求表 $P$，同时构造长度为 $\kappa$ 的下表
   [所得塔](../InfinitaryCombinatorics/Constructible/MorassTwoSmallLift.lean)能继续下一次指定入口的后继步。
   这里没有假设所有可数共尾极限自动通过良序检验。
 
+### 沿给定层投影的递归
+
+- [后继行](../Jensen/MorassTwoMatchStep.lean)保留指定的下层入口。旧宽度与分裂点
+  [唯一决定右支的层映射和目标宽度](../Jensen/MorassTwoShift.lean)。
+  [三角形的两个方向](../Jensen/MorassTwoMatchTriangle.lean)给出所有早行的精确投影。
+- [任意请求关系](../Jensen/MorassTwoRequestPlan.lean)都可在给定分裂点上使用。
+  有合法请求就选其中一条，否则用该分裂点上的包含映射。
+- 在普通图的每个相关极限都有共尾重置且各行宽度小于 κ 时，
+  [内部递归](../Jensen/MorassTwoAlignedRun.lean)给出[两种可能](../InfinitaryCombinatorics/Constructible/MorassTwoRoute.lean)。
+  或者同一对表覆盖所有真级，或者某个相容前缀在可数共尾极限的宽度跳跃里
+  出现[首个不良基列](../Jensen/MorassTwoColumnGap.lean)。
+  若宽度在所有可数共尾极限连续，第二项不可能发生。
+  [原生读写](../InfinitaryCombinatorics/Constructible/MorassTwoRouted.lean)保留具体入口与投影。
+  某次选择失败不能排除其他选择成功。递归本身还没有给出 κ 处的两层末行。
+
 ### 哪些初段不能用
 
 [行宽分离](../Jensen/MorassTwoWidthGap.lean)给出 ZFC 中的必要条件。
@@ -506,6 +521,23 @@ uses both branches. With first width one, `projectionLaw_derives` gives an ordin
   preserves the same projection. The [output tower](../InfinitaryCombinatorics/Constructible/MorassTwoSmallLift.lean)
   accepts another prescribed successor step. Well-ordering at countable cofinality remains
   a separate obligation.
+
+### Recursion over a prescribed projection
+
+- The [successor step](../Jensen/MorassTwoMatchStep.lean) keeps the given lower entrance.
+  The old width and split [determine the shifted graph and new width](../Jensen/MorassTwoShift.lean).
+  [Both triangle laws](../Jensen/MorassTwoMatchTriangle.lean) give exact projection for every earlier row.
+- [Arbitrary requests](../Jensen/MorassTwoRequestPlan.lean) are filtered at the prescribed split.
+  A legal request wins if one exists. Otherwise the inclusion at that split is used.
+- Assume the ordinary diagram has widths below κ and cofinal resets at the relevant limits.
+  [Internal recursion](../Jensen/MorassTwoAlignedRun.lean) yields
+  [an alternative](../InfinitaryCombinatorics/Constructible/MorassTwoRoute.lean).
+  A single pair of tables covers all proper stages, or some coherent prefix has a
+  [first ill-founded column](../Jensen/MorassTwoColumnGap.lean) in a width jump at a limit
+  of countable cofinality. Continuity at those limits rules out the second case.
+  The [native equivalence](../InfinitaryCombinatorics/Constructible/MorassTwoRouted.lean)
+  retains the entrances and projection. A failed prefix leaves other choices open.
+  These statements do not supply the two terminal rows.
 
 ### Obstruction to a shared initial segment
 

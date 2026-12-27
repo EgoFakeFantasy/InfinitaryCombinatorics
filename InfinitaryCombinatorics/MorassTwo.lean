@@ -11,6 +11,7 @@ import InfinitaryCombinatorics.Constructible.MorassTwoColumns
 import InfinitaryCombinatorics.Constructible.MorassTwoPanels
 import InfinitaryCombinatorics.Constructible.MorassTwoMarks
 import InfinitaryCombinatorics.Constructible.MorassTwoReducedLift
+import InfinitaryCombinatorics.Constructible.MorassTwoRouted
 import InfinitaryCombinatorics.Principles.MorassTwo.WidthGap
 import InfinitaryCombinatorics.Principles.MorassTwo.Slide
 import MorassTwoFinite
@@ -64,6 +65,9 @@ import MorassTwoFinite
 * `resetLaw_derives` preserves the exact ordinary projection through
   a limit with cofinal resets. `smallLiftLaw_in_L_derives` returns a
   small tower after selecting one terminal code per action.
+* `matchStep_in_L_derives` lifts a prescribed successor. For a fixed
+  ordinary diagram with cofinal resets, `routeLaw_in_L_derives` gives
+  all proper stages or a first ill-founded column at a width jump.
 * `Jensen.MorassTwo.bounded_in_L_derives_iff` reduces the existence
   statement to one using proper stages and bounded pieces.
 
