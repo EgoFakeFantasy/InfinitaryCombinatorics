@@ -17,6 +17,7 @@ import InfinitaryCombinatorics.Constructible.MorassTwoJumpOrder
 import InfinitaryCombinatorics.Constructible.MorassTwoIndividualRank
 import InfinitaryCombinatorics.Constructible.MorassTwoRankFilter
 import InfinitaryCombinatorics.Constructible.MorassTwoEndpointPresentation
+import InfinitaryCombinatorics.Constructible.MorassTwoCutWitness
 import InfinitaryCombinatorics.Principles.MorassTwo.WidthGap
 import InfinitaryCombinatorics.Principles.MorassTwo.Slide
 import MorassTwoFinite
@@ -93,6 +94,9 @@ import MorassTwoFinite
   The induced row at x has width x+1. The identity path has rank θ = κ⁺,
   and all ranks through θ occur in one diagram. The completed system
   has last width θ+1, the ordinal successor.
+* `finiteEntrances_in_L_derives` realizes any internally finite set
+  of input gaps on one right entrance. `cutBlocks_in_L_derives` also
+  preserves an ordinary projection with matching resets and final cut.
 * `Jensen.MorassTwo.bounded_in_L_derives_iff` reduces the existence
   statement to one using proper stages and bounded pieces.
 
