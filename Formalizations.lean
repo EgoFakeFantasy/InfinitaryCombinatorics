@@ -11,5 +11,7 @@ import Formalizations.A2.Paper
 import Formalizations.FIMAD
 import Formalizations.UniversalNull
 import Formalizations.CHBracket
+import Formalizations.MeetingMADSeriesFull
+import Formalizations.MeetingMADSeries.Checks
 
 /-! Umbrella import for all formalization projects built on the base library. -/

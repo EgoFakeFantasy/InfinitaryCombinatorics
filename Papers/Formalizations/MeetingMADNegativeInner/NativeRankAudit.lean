@@ -1,0 +1,10 @@
+import Formalizations.MeetingMADNegativeInner.NativePacketRankGeneric
+open Formalizations.MeetingMADNegativeInner
+#print axioms packet_rank_table_exists
+#print axioms packet_branch_rank_map
+#print axioms packet_image_ground_restriction
+#print axioms packet_checked_finite_rank_match
+#print axioms packet_checked_prefix
+#print axioms packet_checked_small_receipt
+#print axioms packet_rank_before_zero
+#print axioms packet_generic_uniform_rank_receipts

@@ -1,0 +1,10 @@
+import Formalizations.MeetingMADNegativeInner.NativePacketGridOrdered
+import Formalizations.MeetingMADNegativeInner.NativePacketUniformCone
+open Formalizations.MeetingMADNegativeInner
+#print axioms packet_grid_map_ordered
+#print axioms packet_scaled_subset
+#print axioms packet_intermediate_prefix
+#print axioms packet_uniform_small_node
+#print axioms packet_uniform_small_cone
+#print axioms packet_uniform_branch_small
+#print axioms packet_uniform_small_dense

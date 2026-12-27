@@ -30,7 +30,22 @@ try {
     $icDependency = (Resolve-Path -LiteralPath (Join-Path $icRoot '.lake/build/lib/lean')).Path
     $icLocal = (New-Item -ItemType Directory -Force -Path '.lake/build/lib/lean').FullName
     $env:LEAN_PATH = $icDependency + [IO.Path]::PathSeparator + $icLocal
-    foreach ($name in $targets) {
+    # Lake resolves imports for a normal build. Direct Lean invocations
+    # need that dependency order even when defaultTargets lists peers first.
+    $icPending = [Collections.Generic.HashSet[string]]::new([string[]]$targets)
+    $icActive = [Collections.Generic.HashSet[string]]::new()
+    $icOrder = [Collections.Generic.List[string]]::new()
+    function Add-JensenTarget([string]$name) {
+      if (-not $icPending.Contains($name)) { return }
+      if (-not $icActive.Add($name)) { throw "Cyclic Jensen import at $name" }
+      $imports = Select-String -LiteralPath "$name.lean" -Pattern '^(?:(?:public|private|meta|all)\s+)*import\s+([A-Za-z0-9_.]+)'
+      foreach ($hit in $imports) { Add-JensenTarget $hit.Matches[0].Groups[1].Value }
+      [void]$icActive.Remove($name)
+      [void]$icPending.Remove($name)
+      $icOrder.Add($name)
+    }
+    foreach ($name in $targets) { Add-JensenTarget $name }
+    foreach ($name in $icOrder) {
       & lean -o "$icLocal/$name.olean" "$name.lean"
       if ($LASTEXITCODE -ne 0) { throw "$name build failed" }
     }

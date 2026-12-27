@@ -1,0 +1,341 @@
+53 distinct final successful source/root sections; 127 standard axiom records. Earlier failed migration trials are not verification receipts.
+[ActualFront] exit=0
+'Formalizations.MeetingMADNegative.FrontWitness.graft_actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADNegative.BudgetTree.budgeted_dense_front' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegative.BudgetTree.budgeted_finite_front' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+[ActualFusion] exit=0
+'Formalizations.MeetingMADNegative.BudgetFusionSchedule.final_reach' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegative.BudgetFusionSchedule.fusion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegative.BudgetFusionSchedule.fusion_stronger' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+[BooleanBlocks] exit=0
+'Formalizations.MeetingMADNegative.blockName_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADNegative.BudgetTree.laver_localize' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[BooleanKatetovMap] exit=0
+'Formalizations.MeetingMADNegative.packetMapName_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADNegative.tailRowName_eq_sourceRowCell' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegative.tailRowSummable_eq_source' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[BooleanLaver] exit=0
+'Formalizations.MeetingMADNegative.BudgetTree.read_all_prefixes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegative.BudgetTree.localize_bounded' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+[BooleanMenuPoison] exit=0
+'Formalizations.MeetingMADNegative.BudgetTree.poison_menu_name' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+[BooleanOldBudget] exit=0
+'Formalizations.MeetingMADNegative.packetPoint_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADNegative.genericPrefix_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADNegative.old_actor_forced_summable' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[BooleanPacket] exit=0
+'Formalizations.MeetingMADNegative.genericPacket_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADNegative.BudgetTree.pure_decide_finite' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegative.BudgetTree.pure_decide_prefix' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+[BooleanPoison] exit=0
+'Formalizations.MeetingMADNegative.new_actor_forced_summable' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[BooleanRows] exit=0
+'Formalizations.MeetingMADNegative.BudgetTree.laver_localize_finite' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegative.rowHitName_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[BooleanSummableIdeal] exit=0
+'Formalizations.MeetingMADNegative.sourceSummable_union_region' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegative.tailRowSummable_union_region' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+[Budget] exit=0
+'Formalizations.MeetingMADNegative.preimageCost_eq_tsum_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADNegative.rowCost_le_card_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADNegative.anchor_budget_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADNegative.tsum_lt_top_of_eventual_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegative.finite_preimageCost_of_eventual_hits' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+[BudgetCondition] exit=0
+'Formalizations.MeetingMADNegative.BudgetTree.restrictStem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADNegative.BudgetTree.sameBudgetPrune' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegative.BudgetTree.uniform_restriction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegative.BudgetTree.dense_front' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[BudgetFusion] exit=0
+'Formalizations.MeetingMADNegative.fusion_cost_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADNegative.charge_le_postfront' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADNegative.fusion_finite_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[BudgetGraft] exit=0
+'Formalizations.MeetingMADNegative.BudgetTree.graft' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADNegative.BudgetTree.graft_stronger' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[BudgetLaverProperty] exit=0
+'Formalizations.MeetingMADNegative.BudgetTree.laver_property' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[BudgetPoisonTree] exit=0
+'Formalizations.MeetingMADNegative.BudgetTree.poison_refinement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+[BudgetSize] exit=0
+'Formalizations.MeetingMADNegative.BudgetTree.card_le_continuum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+[CountablePoison] exit=0
+'Formalizations.MeetingMADNegative.Spacing.restrict_floor' does not depend on any axioms
+'Formalizations.MeetingMADNegative.countable_literal_poison' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[CountablePredense] exit=0
+'Formalizations.MeetingMADNegative.BudgetTree.countable_predense_leaves' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegative.LevelReceipt.countable_predense' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+[ExhTransfer] exit=0
+'Formalizations.MeetingMADNegative.summable_below_tall_exh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADNegative.all_summable_reductions_to_exh' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+[FiniteMenus] exit=0
+'Formalizations.MeetingMADNegative.finite_menu_representatives' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegative.anchor_high_menu' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADNegative.anchor_high_menu_set' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADNegative.anchor_uniform_mass_menu' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[FixedSourcePackage] exit=0
+'Formalizations.MeetingMADNegative.fixed_source_package_CH' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADNegative.FixedSourcePackage.permanent_actor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegative.FixedSourcePackage.permanent_actor_ground_laver' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegative.FixedSourcePackage.wholeMap_partition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+[FixedWeightRows] exit=0
+'Formalizations.MeetingMADNegative.interval_sigma_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADNegative.fixed_weight_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[FrontPredense] exit=0
+'Formalizations.MeetingMADNegative.BudgetTree.predense_of_branch_leaf' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegative.GraftedFront.predense' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADNegative.LevelReceipt.predense' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[GeneratedIdealName] exit=0
+'Formalizations.MeetingMADNegative.finiteNamedUnion_summable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADNegative.FixedSourcePackage.generated_ideal_reduction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+[GroundLaverBridge] exit=0
+'Formalizations.MeetingMADNegative.groundFiniteLaver_of_laverAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegative.relativeFiniteLaver_of_laverAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+[InitialCondition] exit=0
+'Formalizations.MeetingMADNegative.BudgetTree.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADNegative.BudgetTree.exists_branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADNegative.BudgetTree.branch_packet_card' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+[LevelRead] exit=0
+'Formalizations.MeetingMADNegative.BudgetTree.level_pure_refinement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+[LevelRefinement] exit=0
+'Formalizations.MeetingMADNegative.BudgetTree.level_dense_refinement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegative.LevelReceipt.cost_receipt' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[MeetingMADNegative] exit=0
+
+[MenuReceipt] exit=0
+'Formalizations.MeetingMADNegative.finite_preimageCost_of_menu_receipt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegative.final_actors_menu_receipts' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegative.generated_ideal_preimageCost' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+[NativeKatetov] exit=0
+'Formalizations.MeetingMADNegative.native_mad_unbounded_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADNegative.native_katetov_of_weight_receipts' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+[OldActorBudget] exit=0
+'Formalizations.MeetingMADNegative.BudgetTree.avoid_old_actor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+[OrderedInsertion] exit=0
+'Formalizations.MeetingMADNegative.GapRoom.mono' depends on axioms: [propext]
+'Formalizations.MeetingMADNegative.Spacing.mono' depends on axioms: [propext]
+'Formalizations.MeetingMADNegative.GapRoom.pop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADNegative.insert_marked_positions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADNegative.Interleaves.marked_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADNegative.Interleaves.free_sublist' does not depend on any axioms
+'Formalizations.MeetingMADNegative.gapRoom_of_finset' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[PoisonPreservation] exit=0
+'Formalizations.MeetingMADNegative.hits_mem_pullMenu' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADNegative.eventual_hits_le_of_poison' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegative.finite_preimageCost_of_poison' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegative.final_actor_preimageCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[ProperBudget] exit=0
+'Formalizations.MeetingMADNegative.BudgetTree.proper_on_club' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[RankFront] exit=0
+'Formalizations.MeetingMADNegative.FrontWitness.finite_outcome' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegative.front_of_same_budget_density' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegative.FrontWitness.homogeneous_value' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+[ReadFusion] exit=0
+'Formalizations.MeetingMADNegative.BudgetTree.all_node_reads' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[RelativeFiniteLaverInterface] exit=0
+'Formalizations.MeetingMADNegative.relativeFiniteLaver_of_ground' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+[RichHomogenization] exit=0
+'Formalizations.MeetingMADNegative.rich_high_position_mask' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADNegative.rich_homogeneous_pattern' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[RichLift] exit=0
+'Formalizations.MeetingMADNegative.RawBase.card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADNegative.Interleaves.mem_free_or_anchor' depends on axioms: [propext, Quot.sound]
+'Formalizations.MeetingMADNegative.literal_rich_rewrite' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[RichMinimum] exit=0
+'Formalizations.MeetingMADNegative.richAt_exists_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADNegative.minRich_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADNegative.rich_same_budget_color' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADNegative.minRich_same_budget_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADNegative.rich_packet_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[SelectiveCarrier] exit=0
+'Formalizations.MeetingMADNegative.selective_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADNegative.selective_pseudointersection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegative.selective_list_ramsey' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADNegative.selective_gap_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[SelectiveSlalom] exit=0
+'Formalizations.MeetingMADNegative.selective_base_slalom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADNegative.selective_rich_slalom' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[SelectiveSpacing] exit=0
+'Formalizations.MeetingMADNegative.gapRoom_unbounded' depends on axioms: [propext, Quot.sound]
+'Formalizations.MeetingMADNegative.gapRoom_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADNegative.selective_all_spacing' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[SelectiveSupply] exit=0
+'Formalizations.MeetingMADNegative.countable_positive_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADNegative.selective_supply_of_bookkeeping' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegative.selective_supply_CH' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[StemBudget] exit=0
+'Formalizations.MeetingMADNegative.BudgetTree.stem_step_after' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegative.BudgetTree.UniformBudget.stem_partial_charges' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+[TailAllActors] exit=0
+'Formalizations.MeetingMADNegative.equalOld_sum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADNegative.final_actor_forced_summable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+[TailOldActor] exit=0
+'Formalizations.MeetingMADNegative.old_actor_row_forced_summable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegative.old_actor_tail_forced_summable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+[TailPoison] exit=0
+'Formalizations.MeetingMADNegative.projected_tree_condition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADNegative.new_actor_tail_forced_summable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+[TailRows] exit=0
+'Formalizations.MeetingMADNegative.positive_decide_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADNegative.tailRowName_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADNegative.positive_decide_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[TreeBudget] exit=0
+'Formalizations.MeetingMADNegative.nested_packet_branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADNegative.uniform_tail_budget' depends on axioms: [propext, Classical.choice, Quot.sound]

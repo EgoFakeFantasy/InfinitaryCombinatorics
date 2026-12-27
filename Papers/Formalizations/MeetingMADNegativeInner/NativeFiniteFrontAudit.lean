@@ -1,0 +1,5 @@
+import Formalizations.MeetingMADNegativeInner.NativeFiniteFront
+open Formalizations.MeetingMADNegativeInner
+#print axioms native_good_any_rich_choice
+#print axioms native_finite_front_prune
+#print axioms native_finite_front_dense

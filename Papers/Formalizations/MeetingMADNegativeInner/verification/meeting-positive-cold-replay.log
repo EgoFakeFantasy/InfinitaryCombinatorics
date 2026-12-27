@@ -1,0 +1,960 @@
+Source 119168b4d26070546c9a5cf04a013b24ec563f64
+[Formalizations.MeetingMAD.Core] exit=0
+<workspace>\ic-meeting-mad-integrated-437\Papers\Formalizations\MeetingMAD\Core.lean:1:0: warning: 
+'Mathlib.Data.Set.Lattice' has been deprecated: please replace this import by
+
+import Mathlib.Data.Set.Lattice.Bounded
+import Mathlib.Data.Set.Lattice.Disjoint
+import Mathlib.Data.Set.Lattice.Image
+import Mathlib.Data.Set.Lattice.Indexed
+import Mathlib.Data.Set.Lattice.Order
+<workspace>\ic-meeting-mad-integrated-437\Papers\Formalizations\MeetingMAD\Core.lean:197:5: warning: Variable name `hD` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hD
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+[Formalizations.MeetingMAD.GlobalSchedule] exit=0
+<workspace>\ic-meeting-mad-integrated-437\Papers\Formalizations\MeetingMAD\GlobalSchedule.lean:112:37: warning: `WellFounded.min_le` has been deprecated: Use `WellFoundedLT.min_le` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.min_le` to `WellFoundedLT.min_le x`).
+<workspace>\ic-meeting-mad-integrated-437\Papers\Formalizations\MeetingMAD\GlobalSchedule.lean:116:35: warning: `WellFounded.min_le` has been deprecated: Use `WellFoundedLT.min_le` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.min_le` to `WellFoundedLT.min_le x`).
+<workspace>\ic-meeting-mad-integrated-437\Papers\Formalizations\MeetingMAD\GlobalSchedule.lean:210:8: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d痰i痰f痰_痰p痰o痰s痰d滩i滩t滩e滩_滩e滩q滩_滩l滩e滩f滩t滩
+<workspace>\ic-meeting-mad-integrated-437\Papers\Formalizations\MeetingMAD\GlobalSchedule.lean:213:8: warning: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d痰i痰f痰_痰n痰e痰g痰d滩i滩t滩e滩_滩e滩q滩_滩r滩i滩g滩h滩t滩
+<workspace>\ic-meeting-mad-integrated-437\Papers\Formalizations\MeetingMAD\GlobalSchedule.lean:222:6: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d痰i痰f痰_痰p痰o痰s痰d滩i滩t滩e滩_滩e滩q滩_滩l滩e滩f滩t滩
+<workspace>\ic-meeting-mad-integrated-437\Papers\Formalizations\MeetingMAD\GlobalSchedule.lean:339:19: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d痰i痰f痰_痰p痰o痰s痰d滩i滩t滩e滩_滩e滩q滩_滩l滩e滩f滩t滩
+<workspace>\ic-meeting-mad-integrated-437\Papers\Formalizations\MeetingMAD\GlobalSchedule.lean:341:19: warning: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d痰i痰f痰_痰n痰e痰g痰d滩i滩t滩e滩_滩e滩q滩_滩r滩i滩g滩h滩t滩
+<workspace>\ic-meeting-mad-integrated-437\Papers\Formalizations\MeetingMAD\GlobalSchedule.lean:344:17: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d痰i痰f痰_痰p痰o痰s痰d滩i滩t滩e滩_滩e滩q滩_滩l滩e滩f滩t滩
+<workspace>\ic-meeting-mad-integrated-437\Papers\Formalizations\MeetingMAD\GlobalSchedule.lean:363:17: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d痰i痰f痰_痰p痰o痰s痰d滩i滩t滩e滩_滩e滩q滩_滩l滩e滩f滩t滩
+<workspace>\ic-meeting-mad-integrated-437\Papers\Formalizations\MeetingMAD\GlobalSchedule.lean:366:19: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d痰i痰f痰_痰p痰o痰s痰d滩i滩t滩e滩_滩e滩q滩_滩l滩e滩f滩t滩
+<workspace>\ic-meeting-mad-integrated-437\Papers\Formalizations\MeetingMAD\GlobalSchedule.lean:368:19: warning: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d痰i痰f痰_痰n痰e痰g痰d滩i滩t滩e滩_滩e滩q滩_滩r滩i滩g滩h滩t滩
+[Formalizations.MeetingMADBoundary.FiniteFork] exit=0
+[Formalizations.MeetingMADInner.CardinalConditions] exit=0
+'Formalizations.MeetingMADInner.countableCof_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADInner.good_stages_unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADInner.exceptional_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADInner.exceptional_injection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADInner.regular_local_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+[Formalizations.MeetingMAD.Clique] exit=0
+<workspace>\ic-meeting-mad-integrated-437\Papers\Formalizations\MeetingMAD\Clique.lean:51:29: warning: Variable name `X` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _X
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+[Formalizations.MeetingMAD.Cone] exit=0
+[Formalizations.MeetingMAD.GlobalCalendarAlgebra] exit=0
+[Formalizations.MeetingMAD.GlobalConstruction] exit=0
+<workspace>\ic-meeting-mad-integrated-437\Papers\Formalizations\MeetingMAD\GlobalConstruction.lean:118:60: warning: `WellFounded.min_le` has been deprecated: Use `WellFoundedLT.min_le` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.min_le` to `WellFoundedLT.min_le x`).
+[Formalizations.MeetingMAD.Safe] exit=0
+[Formalizations.MeetingMAD.Width] exit=0
+[Formalizations.MeetingMADBoundary.FirstExit] exit=0
+[Formalizations.MeetingMADInner.NativePrerequisites] exit=0
+'Formalizations.MeetingMADInner.weakSquare_of_noInnerMeasurable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADInner.countableCover_of_noInnerMeasurable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADInner.meeting_of_noInnerMeasurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADInner.pr_of_noInnerMeasurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADInner.innerMeasurable_of_no_pr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADInner.pr_all_predecessors_of_noInnerMeasurable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADInner.prop91Inputs_of_noInnerMeasurable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADInner.innerMeasurable_of_bad_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+[Formalizations.MeetingMAD.GlobalCalendarRecursion] exit=0
+[Formalizations.MeetingMAD.LinkCap] exit=0
+[Formalizations.MeetingMAD.Ramsey] exit=0
+<workspace>\ic-meeting-mad-integrated-437\Papers\Formalizations\MeetingMAD\Ramsey.lean:34:4: warning: Try this: 
+  letI痰
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+<workspace>\ic-meeting-mad-integrated-437\Papers\Formalizations\MeetingMAD\Ramsey.lean:88:19: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d痰i痰f痰_痰p痰o痰s痰d滩i滩t滩e滩_滩e滩q滩_滩l滩e滩f滩t滩
+<workspace>\ic-meeting-mad-integrated-437\Papers\Formalizations\MeetingMAD\Ramsey.lean:88:30: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d痰i痰f痰_痰p痰o痰s痰d滩i滩t滩e滩_滩e滩q滩_滩l滩e滩f滩t滩
+<workspace>\ic-meeting-mad-integrated-437\Papers\Formalizations\MeetingMAD\Ramsey.lean:90:19: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d痰i痰f痰_痰p痰o痰s痰d滩i滩t滩e滩_滩e滩q滩_滩l滩e滩f滩t滩
+<workspace>\ic-meeting-mad-integrated-437\Papers\Formalizations\MeetingMAD\Ramsey.lean:90:30: warning: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d痰i痰f痰_痰n痰e痰g痰d滩i滩t滩e滩_滩e滩q滩_滩r滩i滩g滩h滩t滩
+<workspace>\ic-meeting-mad-integrated-437\Papers\Formalizations\MeetingMAD\Ramsey.lean:95:19: warning: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d痰i痰f痰_痰n痰e痰g痰d滩i滩t滩e滩_滩e滩q滩_滩r滩i滩g滩h滩t滩
+<workspace>\ic-meeting-mad-integrated-437\Papers\Formalizations\MeetingMAD\Ramsey.lean:95:30: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d痰i痰f痰_痰p痰o痰s痰d滩i滩t滩e滩_滩e滩q滩_滩l滩e滩f滩t滩
+<workspace>\ic-meeting-mad-integrated-437\Papers\Formalizations\MeetingMAD\Ramsey.lean:100:19: warning: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d痰i痰f痰_痰n痰e痰g痰d滩i滩t滩e滩_滩e滩q滩_滩r滩i滩g滩h滩t滩
+<workspace>\ic-meeting-mad-integrated-437\Papers\Formalizations\MeetingMAD\Ramsey.lean:100:30: warning: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d痰i痰f痰_痰n痰e痰g痰d滩i滩t滩e滩_滩e滩q滩_滩r滩i滩g滩h滩t滩
+<workspace>\ic-meeting-mad-integrated-437\Papers\Formalizations\MeetingMAD\Ramsey.lean:110:4: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [f, hxN]
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+[Formalizations.MeetingMADBoundary.Destruction] exit=0
+[Formalizations.MeetingMADBoundary.Search] exit=0
+[Formalizations.MeetingMADInner.ReaderInput] exit=0
+'Formalizations.MeetingMADInner.splitting_cof_gt_omega' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADInner.reader_sequences_of_countableCoverFormula' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADInner.reader_sequences_of_noInnerMeasurable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+[Formalizations.MeetingMAD.Collapse] exit=0
+<workspace>\ic-meeting-mad-integrated-437\Papers\Formalizations\MeetingMAD\Collapse.lean:277:49: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i痰f痰_痰n痰e痰g痰i滩t滩e滩_滩e滩q滩_滩r滩i滩g滩h滩t滩
+<workspace>\ic-meeting-mad-integrated-437\Papers\Formalizations\MeetingMAD\Collapse.lean:284:20: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i痰f痰_痰p痰o痰s痰i滩t滩e滩_滩e滩q滩_滩l滩e滩f滩t滩
+[Formalizations.MeetingMAD.GlobalLimitFrame] exit=0
+<workspace>\ic-meeting-mad-integrated-437\Papers\Formalizations\MeetingMAD\GlobalLimitFrame.lean:41:29: warning: `Set.nonempty_iff_ne_empty` has been deprecated: Use `Set.ne_empty_iff_nonempty` instead
+
+Note: The updated constant has a different type:
+  鈭€ {伪 : Type u} {s : Set 伪}, s 鈮?鈭?鈫?s.Nonempty
+instead of
+  鈭€ {伪 : Type u} {s : Set 伪}, s.Nonempty 鈫?s 鈮?鈭?<workspace>\ic-meeting-mad-integrated-437\Papers\Formalizations\MeetingMAD\GlobalLimitFrame.lean:127:4: warning: Unused tactic linter: `change physicalRank Y x < 蟻.val` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+<workspace>\ic-meeting-mad-integrated-437\Papers\Formalizations\MeetingMAD\GlobalLimitFrame.lean:443:2: warning: Try this: 
+  letI痰
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+[Formalizations.MeetingMADBoundary.Completed] exit=0
+[Formalizations.MeetingMADInner.BlockReaders] exit=0
+'Formalizations.MeetingMADInner.initialOrder_type' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADInner.countable_reuse_at_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADInner.blockPrefix_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADInner.blockPrefix_reuse_at_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADInner.reader_sequences_on_set' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADInner.blockReader_of_noInnerMeasurable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADInner.finite_channels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADInner.blocks_with_reader_channels' depends on axioms: [propext, Classical.choice, Quot.sound]
+[Formalizations.MeetingMAD.OrderedParts] exit=0
+<workspace>\ic-meeting-mad-integrated-437\Papers\Formalizations\MeetingMAD\OrderedParts.lean:221:30: warning: This simp argument is unused:
+  PartsSubset
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [partsUnion]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[Formalizations.MeetingMADBoundary.FinBW] exit=0
+[Formalizations.MeetingMADBoundary.Nwd] exit=0
+[Formalizations.MeetingMADBoundary.SmallHeight] exit=0
+[Formalizations.MeetingMADInner.CoherentReaders] exit=0
+'Formalizations.MeetingMADInner.chartCoords_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADInner.chartCoords_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADInner.chartReader_of_noInnerMeasurable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADInner.nested_countable_reuse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADInner.coherent_chart_reuse' depends on axioms: [propext, Classical.choice, Quot.sound]
+[Formalizations.MeetingMAD.Boxes] exit=0
+<workspace>\ic-meeting-mad-integrated-437\Papers\Formalizations\MeetingMAD\Boxes.lean:213:2: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [f, hxN]
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+[Formalizations.MeetingMADBoundary.FinBWPlus] exit=0
+[Formalizations.MeetingMADInner.SquareChartSource] exit=0
+'Formalizations.MeetingMADInner.plankRoots_initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADInner.rootIndex_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADInner.initial_channel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADInner.indexSquare_of_noInnerMeasurable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADInner.SquareTag.predecessors_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADInner.squareTagsAt_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADInner.readerLevels_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADInner.gradedSeeds_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADInner.indexed_channels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADInner.squareTag_slots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADInner.squareChartBook_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+[Formalizations.MeetingMAD.SquareGeometry] exit=0
+[Formalizations.MeetingMADBoundary.FinBWActual] exit=0
+[Formalizations.MeetingMADInner.RelativeBlockReaders] exit=0
+'Formalizations.MeetingMADInner.sectionReader_of_noInnerMeasurable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADInner.relativeBlockReader_of_noInnerMeasurable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADInner.relativePrefix_reuse_at_uncountable_root' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADInner.countable_root_prefix_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+[Formalizations.MeetingMADInner.SquareLimitReaders] exit=0
+'Formalizations.MeetingMADInner.earlierTag_pred' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADInner.tagCut_cof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADInner.limitCoords_covered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADInner.limitCoords_below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADInner.singular_limit_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+[Formalizations.MeetingMAD.PrefixGeometry] exit=0
+[Formalizations.MeetingMAD.Square] exit=0
+<workspace>\ic-meeting-mad-integrated-437\Papers\Formalizations\MeetingMAD\Square.lean:393:28: warning: Variable name `x` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _x
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+<workspace>\ic-meeting-mad-integrated-437\Papers\Formalizations\MeetingMAD\Square.lean:393:30: warning: Variable name `hx` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hx
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+<workspace>\ic-meeting-mad-integrated-437\Papers\Formalizations\MeetingMAD\Square.lean:393:33: warning: Variable name `y` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _y
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+[Formalizations.MeetingMADInner.SingularCompletedReaders] exit=0
+'Formalizations.MeetingMADInner.initialCut_convex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADInner.initialCut_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADInner.singular_slab_cuts_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADInner.singularCompletedCoords_union' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADInner.singularCompletedReader' depends on axioms: [propext, Classical.choice, Quot.sound]
+[Formalizations.MeetingMAD.PrefixGrammar] exit=0
+[Formalizations.MeetingMAD.Tagged] exit=0
+<workspace>\ic-meeting-mad-integrated-437\Papers\Formalizations\MeetingMAD\Tagged.lean:19:6: warning: Variable name `n` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _n
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+<workspace>\ic-meeting-mad-integrated-437\Papers\Formalizations\MeetingMAD\Tagged.lean:19:8: warning: Variable name `a` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _a
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+<workspace>\ic-meeting-mad-integrated-437\Papers\Formalizations\MeetingMAD\Tagged.lean:23:6: warning: Variable name `n` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _n
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+[Formalizations.MeetingMADInner.SuccessorFrameGeometry] exit=0
+'Formalizations.MeetingMADInner.slab_convex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADInner.earlier_part_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADInner.noEarlierPrefix_at_empty_index' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+[Formalizations.MeetingMAD.FixedSlots] exit=0
+<workspace>\ic-meeting-mad-integrated-437\Papers\Formalizations\MeetingMAD\FixedSlots.lean:60:32: warning: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i痰f痰_痰t痰r痰u痰e痰i滩t滩e滩_滩t滩r滩u滩e滩
+<workspace>\ic-meeting-mad-integrated-437\Papers\Formalizations\MeetingMAD\FixedSlots.lean:83:60: warning: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i痰f痰_痰t痰r痰u痰e痰i滩t滩e滩_滩t滩r滩u滩e滩
+<workspace>\ic-meeting-mad-integrated-437\Papers\Formalizations\MeetingMAD\FixedSlots.lean:121:59: warning: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i痰f痰_痰t痰r痰u痰e痰i滩t滩e滩_滩t滩r滩u滩e滩
+<workspace>\ic-meeting-mad-integrated-437\Papers\Formalizations\MeetingMAD\FixedSlots.lean:206:75: warning: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i痰f痰_痰t痰r痰u痰e痰i滩t滩e滩_滩t滩r滩u滩e滩
+<workspace>\ic-meeting-mad-integrated-437\Papers\Formalizations\MeetingMAD\FixedSlots.lean:225:31: warning: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i痰f痰_痰t痰r痰u痰e痰i滩t滩e滩_滩t滩r滩u滩e滩
+<workspace>\ic-meeting-mad-integrated-437\Papers\Formalizations\MeetingMAD\FixedSlots.lean:240:32: warning: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i痰f痰_痰t痰r痰u痰e痰i滩t滩e滩_滩t滩r滩u滩e滩
+[Formalizations.MeetingMAD.PrefixCoordinate] exit=0
+<workspace>\ic-meeting-mad-integrated-437\Papers\Formalizations\MeetingMAD\PrefixCoordinate.lean:140:61: warning: Variable name `y` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _y
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+[Formalizations.MeetingMAD.SquareIdeal] exit=0
+<workspace>\ic-meeting-mad-integrated-437\Papers\Formalizations\MeetingMAD\SquareIdeal.lean:44:26: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  S痰e痰t痰.痰m痰e痰m痰_痰s痰e痰t痰O痰f痰_痰e痰q痰m滩e滩m滩_滩o滩f滩P滩r滩e滩d滩_滩e滩q滩
+[Formalizations.MeetingMADInner.SuccessorFrames] exit=0
+'Formalizations.MeetingMADInner.successorFrame_uncountable_cof' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADInner.successorFrame_countable_cof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADInner.successorFrame_of_noInnerMeasurable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+[Formalizations.MeetingMAD.GrammarReserve] exit=0
+[Formalizations.MeetingMAD.PositiveDiagonal] exit=0
+<workspace>\ic-meeting-mad-integrated-437\Papers\Formalizations\MeetingMAD\PositiveDiagonal.lean:79:9: warning: Variable name `K` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _K
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+<workspace>\ic-meeting-mad-integrated-437\Papers\Formalizations\MeetingMAD\PositiveDiagonal.lean:79:11: warning: Variable name `L` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _L
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+<workspace>\ic-meeting-mad-integrated-437\Papers\Formalizations\MeetingMAD\PositiveDiagonal.lean:79:13: warning: Variable name `n` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _n
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+<workspace>\ic-meeting-mad-integrated-437\Papers\Formalizations\MeetingMAD\PositiveDiagonal.lean:79:15: warning: Variable name `A` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _A
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+<workspace>\ic-meeting-mad-integrated-437\Papers\Formalizations\MeetingMAD\PositiveDiagonal.lean:134:27: warning: `Set.diff_eq_empty` has been deprecated: Use `Set.sdiff_eq_empty` instead
+
+Hint: Replace the deprecated name:
+  S痰e痰t痰.痰s滩diff_eq_empty
+[Formalizations.MeetingMAD.SquareBorel] exit=0
+[Formalizations.MeetingMADInner.NativeCalendar] exit=0
+'Formalizations.MeetingMADInner.readerSupplyOnRegular_of_noInnerMeasurable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADInner.localFrame_of_noInnerMeasurable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADInner.readerCalendar_of_noInnerMeasurable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+[Formalizations.MeetingMADNamed.NamedClique] exit=0
+<workspace>\ic-meeting-mad-integrated-437\Papers\Formalizations\MeetingMADNamed\NamedClique.lean:144:22: warning: This simp argument is unused:
+  h
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[Formalizations.MeetingMAD.FiniteDetectorBase] exit=0
+<workspace>\ic-meeting-mad-integrated-437\Papers\Formalizations\MeetingMAD\FiniteDetectorBase.lean:64:39: warning: `Set.Infinite.diff` has been deprecated: Use `Set.Infinite.sdiff` instead
+
+Hint: Replace the deprecated name:
+  s滩diff
+<workspace>\ic-meeting-mad-integrated-437\Papers\Formalizations\MeetingMAD\FiniteDetectorBase.lean:65:4: warning: Try this: 
+  letI痰
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+<workspace>\ic-meeting-mad-integrated-437\Papers\Formalizations\MeetingMAD\FiniteDetectorBase.lean:107:39: warning: `Set.Infinite.diff` has been deprecated: Use `Set.Infinite.sdiff` instead
+
+Hint: Replace the deprecated name:
+  s滩diff
+[Formalizations.MeetingMAD.GrammarIdeal] exit=0
+[Formalizations.MeetingMAD.Par] exit=0
+[Formalizations.MeetingMADNamed.NamedEDFin] exit=0
+[Formalizations.MeetingMADNamed.NamedGraph] exit=0
+<workspace>\ic-meeting-mad-integrated-437\Papers\Formalizations\MeetingMADNamed\NamedGraph.lean:108:4: warning: Try this: intro e he x hx y hy hxy
+
+Note: This linter can be disabled with `set_option linter.tacticAnalysis.introMerge false`
+<workspace>\ic-meeting-mad-integrated-437\Papers\Formalizations\MeetingMADNamed\NamedGraph.lean:135:10: warning: Variable name `S` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _S
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+[Formalizations.MeetingMADNamed.TreeRank] exit=0
+[Formalizations.MeetingMAD.FiniteDetectorPrep] exit=0
+[Formalizations.MeetingMAD.GrammarCarrier] exit=0
+<workspace>\ic-meeting-mad-integrated-437\Papers\Formalizations\MeetingMAD\GrammarCarrier.lean:17:31: warning: Variable name `n` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _n
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+[Formalizations.MeetingMAD.GrammarEncoding] exit=0
+<workspace>\ic-meeting-mad-integrated-437\Papers\Formalizations\MeetingMAD\GrammarEncoding.lean:47:4: warning: `push Not` made no progress at `h鉁漙
+[Formalizations.MeetingMAD.SmallClique] exit=0
+<workspace>\ic-meeting-mad-integrated-437\Papers\Formalizations\MeetingMAD\SmallClique.lean:12:7: warning: `Set.Infinite.diff` has been deprecated: Use `Set.Infinite.sdiff` instead
+
+Hint: Replace the deprecated name:
+  s滩diff
+[Formalizations.MeetingMADNamed.NamedMatrixBase] exit=0
+<workspace>\ic-meeting-mad-integrated-437\Papers\Formalizations\MeetingMADNamed\NamedMatrixBase.lean:103:10: warning: This simp argument is unused:
+  Function.comp_def
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [List.take_take, min_eq_left hdk]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[Formalizations.MeetingMADNamed.NamedSolecki] exit=0
+<workspace>\ic-meeting-mad-integrated-437\Papers\Formalizations\MeetingMADNamed\NamedSolecki.lean:69:48: warning: This simp argument is unused:
+  hi
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hj]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<workspace>\ic-meeting-mad-integrated-437\Papers\Formalizations\MeetingMADNamed\NamedSolecki.lean:69:51: warning: This simp argument is unused:
+  hj
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hi]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<workspace>\ic-meeting-mad-integrated-437\Papers\Formalizations\MeetingMADNamed\NamedSolecki.lean:90:10: warning: This simp argument is unused:
+  Fintype.card_fun
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<workspace>\ic-meeting-mad-integrated-437\Papers\Formalizations\MeetingMADNamed\NamedSolecki.lean:138:2: warning: Try this: 
+  letI痰
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+[Formalizations.MeetingMAD.FiniteDetector] exit=0
+<workspace>\ic-meeting-mad-integrated-437\Papers\Formalizations\MeetingMAD\FiniteDetector.lean:8:42: warning: Variable name `x` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _x
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+[Formalizations.MeetingMAD.GrammarBorel] exit=0
+[Formalizations.MeetingMAD.GrammarFiniteMap] exit=0
+[Formalizations.MeetingMAD.SmallSquare] exit=0
+[Formalizations.MeetingMADNamed.NamedFiniteBorel] exit=0
+<workspace>\ic-meeting-mad-integrated-437\Papers\Formalizations\MeetingMADNamed\NamedFiniteBorel.lean:92:43: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  S痰e痰t痰.痰m痰e痰m痰_痰s痰e痰t痰O痰f痰_痰e痰q痰m滩e滩m滩_滩o滩f滩P滩r滩e滩d滩_滩e滩q滩
+<workspace>\ic-meeting-mad-integrated-437\Papers\Formalizations\MeetingMADNamed\NamedFiniteBorel.lean:135:47: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  S痰e痰t痰.痰m痰e痰m痰_痰s痰e痰t痰O痰f痰_痰e痰q痰m滩e滩m滩_滩o滩f滩P滩r滩e滩d滩_滩e滩q滩
+[Formalizations.MeetingMADNamed.NamedMatrixMap] exit=0
+<workspace>\ic-meeting-mad-integrated-437\Papers\Formalizations\MeetingMADNamed\NamedMatrixMap.lean:32:18: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d痰i痰f痰_痰p痰o痰s痰d滩i滩t滩e滩_滩e滩q滩_滩l滩e滩f滩t滩
+[Formalizations.MeetingMAD.GrammarPreserve] exit=0
+[Formalizations.MeetingMAD.SquareDetector] exit=0
+[Formalizations.MeetingMADNamed.NamedConsequences] exit=0
+[Formalizations.MeetingMADNamed.NamedSmallness] exit=0
+[Formalizations.MeetingMAD.GrammarMax] exit=0
+<workspace>\ic-meeting-mad-integrated-437\Papers\Formalizations\MeetingMAD\GrammarMax.lean:16:18: warning: This simp argument is unused:
+  Nat.lt_succ_iff
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [fitLevels]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<workspace>\ic-meeting-mad-integrated-437\Papers\Formalizations\MeetingMAD\GrammarMax.lean:50:50: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+<workspace>\ic-meeting-mad-integrated-437\Papers\Formalizations\MeetingMAD\GrammarMax.lean:50:50: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+[Formalizations.MeetingMAD.SquareMap] exit=0
+[Formalizations.MeetingMADNamed.NamedAudit] exit=0
+'Formalizations.MeetingMAD.krIdeal_proper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMAD.krIdeal_actual_escape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMAD.krIdeal_katetov_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMAD.krIdeal_Fsigma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMAD.krIdeal_tall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMAD.krOne_small_iff_edFin_preimage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMAD.edFin_katetov_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMAD.edFinIdeal_tall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMAD.graphBC_katetov_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMAD.graphFC_katetov_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMAD.finite_crossing_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMAD.solecki_katetov_graphFC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMAD.solecki_katetov_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMAD.halfClopen_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMAD.soleckiIdeal_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMAD.regularTree_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMAD.matrix_katetov_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMAD.matrixOmega_katetov_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMAD.matrixIdeal_Fsigma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMAD.matrixOmegaIdeal_Fsigma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMAD.matrixIdeal_tall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMAD.matrixOmegaIdeal_tall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMAD.same_mad_all_named_of_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+[Formalizations.MeetingMADNamed.NamedDescriptive] exit=0
+<workspace>\ic-meeting-mad-integrated-437\Papers\Formalizations\MeetingMADNamed\NamedDescriptive.lean:33:2: warning: Try this: 
+  haveI痰
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+<workspace>\ic-meeting-mad-integrated-437\Papers\Formalizations\MeetingMADNamed\NamedDescriptive.lean:174:4: warning: Try this: 
+  letI痰
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+<workspace>\ic-meeting-mad-integrated-437\Papers\Formalizations\MeetingMADNamed\NamedDescriptive.lean:256:4: warning: Try this: 
+  letI痰
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+[Formalizations.MeetingMADNamed.TreeEmbedding] exit=0
+<workspace>\ic-meeting-mad-integrated-437\Papers\Formalizations\MeetingMADNamed\TreeEmbedding.lean:113:26: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d痰i痰f痰_痰p痰o痰s痰d滩i滩t滩e滩_滩e滩q滩_滩l滩e滩f滩t滩
+<workspace>\ic-meeting-mad-integrated-437\Papers\Formalizations\MeetingMADNamed\TreeEmbedding.lean:113:38: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d痰i痰f痰_痰p痰o痰s痰d滩i滩t滩e滩_滩e滩q滩_滩l滩e滩f滩t滩
+[Formalizations.MeetingMAD.GlobalDetectorAdapter] exit=0
+[Formalizations.MeetingMAD.GrammarUniformPrep] exit=0
+[Formalizations.MeetingMAD.UniversalConsequences] exit=0
+[Formalizations.MeetingMADNamed.DescriptiveAudit] exit=0
+'Formalizations.MeetingMAD.halfClopen_countable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMAD.halfClopen_isClopen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMAD.clopen_exists_finite_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMAD.globalCliqueIdeal_Fsigma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMAD.graphFCIdeal_Fsigma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMAD.soleckiIdeal_Fsigma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMAD.edFinIdeal_Fsigma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMAD.krPoint_countable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMAD.globalEdge_countable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMAD.edFinPoint_countable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMAD.matrixPoint_countable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMAD.matrixOmegaPoint_countable' depends on axioms: [propext, Classical.choice, Quot.sound]
+[Formalizations.MeetingMADNamed.GlobalGraphTall] exit=0
+<workspace>\ic-meeting-mad-integrated-437\Papers\Formalizations\MeetingMADNamed\GlobalGraphTall.lean:60:14: warning: This simp argument is unused:
+  hne
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [c, Ne.symm hne] at hxy
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<workspace>\ic-meeting-mad-integrated-437\Papers\Formalizations\MeetingMADNamed\GlobalGraphTall.lean:61:18: warning: This simp argument is unused:
+  Ne.symm hne
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [c, hne] at hxy
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[Formalizations.MeetingMADNamed.MatrixUniform] exit=0
+[Formalizations.MeetingMADNamed.SoleckiMeasure] exit=0
+<workspace>\ic-meeting-mad-integrated-437\Papers\Formalizations\MeetingMADNamed\SoleckiMeasure.lean:30:35: warning: `MeasureTheory.Measure.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+
+Hint: Replace the deprecated name:
+  M痰e痰a痰s痰u痰r痰e痰.痰s痰m痰u痰l痰_痰a痰p痰p痰l痰y痰s滩m滩u滩l滩_滩a滩p滩p滩l滩y滩
+<workspace>\ic-meeting-mad-integrated-437\Papers\Formalizations\MeetingMADNamed\SoleckiMeasure.lean:30:35: warning: `MeasureTheory.Measure.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+
+Hint: Replace the deprecated name:
+  M痰e痰a痰s痰u痰r痰e痰.痰s痰m痰u痰l痰_痰a痰p痰p痰l痰y痰s滩m滩u滩l滩_滩a滩p滩p滩l滩y滩
+<workspace>\ic-meeting-mad-integrated-437\Papers\Formalizations\MeetingMADNamed\SoleckiMeasure.lean:30:35: warning: This simp argument is unused:
+  Measure.smul_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [fairBitMeasure]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[Formalizations.MeetingMAD.GlobalEndpoint] exit=0
+[Formalizations.MeetingMAD.GrammarUniform] exit=0
+[Formalizations.MeetingMAD.UniformReceiver] exit=0
+[Formalizations.MeetingMADNamed.GraphTallAudit] exit=0
+'Formalizations.MeetingMAD.graphFC_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMAD.graphBC_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMAD.exists_infinite_matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMAD.graphFCIdeal_tall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMAD.graphBCIdeal_tall' depends on axioms: [propext, Classical.choice, Quot.sound]
+[Formalizations.MeetingMADNamed.MeasureAudit] exit=0
+'Formalizations.MeetingMAD.fairCantor_single_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMAD.fairCantor_finite_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMAD.halfClopen_carrier_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMAD.soleckiIdeal_tall' depends on axioms: [propext, Classical.choice, Quot.sound]
+[Formalizations.MeetingMADNamed.NamedReceiver] exit=0
+[Formalizations.MeetingMAD.GlobalAudit] exit=0
+'Formalizations.MeetingMAD.GlobalJob.eval_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMAD.exists_global_cell_schedule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMAD.exists_short_global_head_schedule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMAD.readerCover_of_sequences' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMAD.exists_joint_closed_schedule_with_base' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMAD.ReaderCalendar.schedule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMAD.global_directed_of_closed_head_chunk' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMAD.globalFreshAddress' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMAD.globalFirstExit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMAD.globalEscapingTag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMAD.globalSound_history' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMAD.globalPrefixEscape_of_chunks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMAD.global_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMAD.global_run_mad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMAD.GlobalSchedule.actualDetectorTables' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMAD.GlobalSchedule.squareFullSplit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMAD.GlobalSchedule.headFullSplit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMAD.GlobalSchedule.squareReceiver' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMAD.square_mad_of_timetable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMAD.square_mad_small_height_from_readers' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMAD.square_mad_from_calendar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMAD.exists_role_channels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMAD.RoleChannels.localizedInitial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMAD.ReaderLocalFrame.join' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMAD.reader_fragment_by_cardinal_recursion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMAD.reader_calendar_of_frames' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMAD.ReaderChunk.chunkable_downward_cover' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMAD.actualCardinalRoot_type' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMAD.limitChild_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMAD.limitChild_initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMAD.exists_limit_chunks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMAD.reader_limit_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMAD.local_frames_of_regular_and_successor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMAD.square_mad_from_ordinal_inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+[Formalizations.MeetingMAD.GrammarReceiver] exit=0
+[Formalizations.MeetingMAD.GrammarTall] exit=0
+[Formalizations.MeetingMADBoundary.NwdDowncone] exit=0
+[Formalizations.MeetingMADInner.NativeOrdinalInputs] exit=0
+'Formalizations.MeetingMADInner.successorFrameSupply_of_noInnerMeasurable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADInner.square_mad_of_no_inner_measurable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADInner.inner_measurable_of_no_square_mad' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+[Formalizations.MeetingMADNamed] exit=0
+[Formalizations.MeetingMADNamed.ReceiverAudit] exit=0
+'Formalizations.MeetingMAD.exists_treeMapData' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMAD.matrix_Kuniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMAD.matrixOmega_Kuniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMAD.directed_escape_via_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMAD.matrix_actual_escape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMAD.matrixOmega_actual_escape' depends on axioms: [propext, Classical.choice, Quot.sound]
+[Formalizations.MeetingMAD.GrammarHull] exit=0
+[Formalizations.MeetingMADBoundary] exit=0
+[Formalizations.MeetingMADInner] exit=0
+[Formalizations.MeetingMADSeries.Positive] exit=0
+[Formalizations.MeetingMAD.PBoundary] exit=0
+[Formalizations.MeetingMADBoundary.Audit] exit=0
+'Formalizations.MeetingMADBoundary.ForkTree.compatible_branch_subsingleton' depends on axioms: [propext, Quot.sound]
+'Formalizations.MeetingMADBoundary.clear_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADBoundary.fork_tree_unique_visits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADBoundary.Label.first_disagree_of_incompatible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADBoundary.ActualForkTree.held_opposite_small' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADBoundary.ActualForkTree.terminal_not_prefix' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADBoundary.ActualForkTree.support_small' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADBoundary.ActualForkTree.charge_first_disagreement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADBoundary.actual_fork_unique_visits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADBoundary.continueBits_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADBoundary.next_split_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADBoundary.buildActualForkTree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADBoundary.unique_visits_destroys' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADBoundary.actual_fork_by_new_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADBoundary.actual_fork_sacks_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADBoundary.completed_unique_visits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADBoundary.completed_by_new_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADBoundary.completed_by_new_real_step_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADBoundary.completed_destroys' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADBoundary.ActualForkTree.children_agree_before_split' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADBoundary.ActualForkTree.literal_children_disjoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADBoundary.BinaryCells.adversarial_injection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADBoundary.BinaryCells.preimage_cell_modFinite' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADBoundary.BinaryCells.follower_converges' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADBoundary.non_hfinbw_blocks_actual_followers' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADBoundary.universal_actual_follower_implies_hfinbw' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADBoundary.positive_pseudointersections_hfinbw' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADBoundary.ordinary_nofork_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADBoundary.fork_both_update' depends on axioms: [propext, Quot.sound]
+'Formalizations.MeetingMADBoundary.fork_unique_update' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADBoundary.ActualForkTree.cohort_small_of_interval' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADBoundary.fullDetector_of_small_branch_splits' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADBoundary.small_height_by_new_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADBoundary.actual_nofork_pulled_small' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADBoundary.actual_fork_both_pulled_update' depends on axioms: [propext, Quot.sound]
+'Formalizations.MeetingMADBoundary.actual_fork_unique_pulled_update' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADBoundary.actual_pulled_path_invariant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADBoundary.actual_side_follower_cells' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADBoundary.non_hfinbw_blocks_actual_side_followers' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADBoundary.build_literal_children' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADBoundary.completed_literal_children' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADBoundary.non_hfinbw_blocks_completed_followers' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADBoundary.nodeCode_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADBoundary.nodeCode_dense' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADBoundary.visits_subsingleton_avoiding' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADBoundary.avoiding_marked_patch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADBoundary.avoiding_image_nowhere_dense' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADBoundary.nodeNwd_admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADBoundary.dense_subspace_nwd_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADBoundary.nodePoint_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADBoundary.nodeNwd_small_iff_relative' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADBoundary.one_visit_bank_katetov_nwd' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADBoundary.completed_katetov_nwd' depends on axioms: [propext, Classical.choice, Quot.sound]
+[Formalizations.MeetingMADSeries.Hull] exit=0
+[Formalizations.MeetingMAD] exit=0
+[Formalizations.MeetingMADSeries.Audit] exit=0
+'Formalizations.MeetingMADInner.square_mad_of_no_inner_measurable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADInner.inner_measurable_of_no_square_mad' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMAD.squareConeMAD_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMAD.one_mad_all_square_cone_of_no_inner_measurable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMAD.one_mad_all_named_and_covered_of_no_inner_measurable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMAD.inner_measurable_of_no_MAD_below_square' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMAD.inner_measurable_of_no_grammar_MAD' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMAD.inner_measurable_of_no_edFin_MAD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMAD.inner_measurable_of_no_clique_MAD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMAD.inner_measurable_of_no_bounded_clique_MAD' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMAD.inner_measurable_of_no_finite_chromatic_MAD' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMAD.inner_measurable_of_no_solecki_MAD' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMAD.inner_measurable_of_no_matrix_MAD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMAD.inner_measurable_of_no_diagonal_matrix_MAD' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMAD.grammarIdeal_Kuniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMAD.grammarIdeal_positive_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMAD.grammarIdeal_tall_iff_essential' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMAD.actual_grammar_robust_escape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMAD.actual_grammar_small_family_escape' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMAD.GlobalSchedule.receiver_of_square_uniform' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMAD.squareHull_Fsigma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMAD.katetov_square_iff_actual_hull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMAD.inner_measurable_of_no_MAD_with_actual_hull' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMAD.one_mad_all_actual_hulls_of_no_inner_measurable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMAD.no_tall_pIdeal_below_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMAD.no_tall_pIdeal_actual_square_hull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADBoundary.square_cantor_finBW' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADBoundary.square_downcone_finBW' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADBoundary.square_uniform_source_hereditary_finBW' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADBoundary.nodeNwd_not_katetov_square' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+[Formalizations.MeetingMAD.Audit] exit=0
+'Formalizations.MeetingMAD.safe_chain_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMAD.safe_dense_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMAD.finite_ramsey' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMAD.cone_link_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMAD.lower_survival_of_denseHit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMAD.clique_no_survival' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMAD.canonical_clique_derivative_collapse' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMAD.clique_directed_escape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMAD.clique_robust_directed_escape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMAD.groupedMap_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMAD.mixed_box_robust_directed_escape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMAD.square_reserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMAD.selected_square_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMAD.square_robust_directed_escape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMAD.squareSmall_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMAD.squareIdeal_proper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMAD.squareIdeal_tall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMAD.squareIdeal_Fsigma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMAD.actual_clique_robust_escape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMAD.actual_square_robust_escape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMAD.actual_square_positive_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMAD.square_countable_chunk_escape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMAD.prefixPossible_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMAD.prefixBox_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMAD.prefixLevel_downward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMAD.prefixLevel_downward_requires_excess' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMAD.bounded_positive_excess_obstruction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMAD.finite_box_ramsey_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMAD.par_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMAD.clique_small_family_escape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMAD.actual_square_small_family_escape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMAD.finite_full_detector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMAD.square_fixed_depth_detector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMAD.square_full_detector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMAD.square_map_positive_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMAD.square_map_finite_fibers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMAD.square_map_small_escape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMAD.square_map_directed_escape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMAD.square_map_head_capture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMAD.grammar_project_slots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMAD.grammar_two_color' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMAD.grammarSmall_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMAD.grammarReserve_of_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMAD.grammarIdeal_proper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMAD.squareGrammar_ideal_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMAD.grammarIdeal_Fsigma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMAD.GrammarEncoding.preserves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMAD.grammarIdeal_katetov_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+[Formalizations.MeetingMADSeries] exit=0

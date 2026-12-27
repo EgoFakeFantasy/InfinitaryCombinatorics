@@ -1,0 +1,13 @@
+# Native positive series verification
+
+Lean 4.37.1; upstream main 5f1c69f44a5ff3585319354e6fc090ec63c01f9e.
+Exact mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf; YesMetaZFC 7c3c00a3e12d30cc6026a53c7613f764ed708cc8.
+
+* Cold replay of the complete positive core, named ideal, ordinal, and category boundary sources at 119168b4d26070546c9a5cf04a013b24ec563f64: 107/107 successful source elaborations, 281 printed declarations, zero nonstandard axioms.
+  Log SHA256 838532E480DBB94071881FDE6DDE3082286E272FCC685CFF64A19B4E73BAB6C8.
+* Incremental cold replay into the same fresh output directory of the additive, gradual, arithmetic, new Series bridge and final combined Series entry/Audit: 36/36 successful source elaborations, 186 axiom dumps, zero nonstandard axioms.
+  Log SHA256 7D7C1D9ED22E0EFBA7840189ACF4BA3C0C96EC83B8A234DA5AEA111CADB72631.
+* All printed axioms subsets of {propext, Classical.choice, Quot.sound}; no admitted proofs.
+* Earlier full Lake root builds passed for the local MeetingMAD source (6927 jobs at 9cd9da94) and the named/category boundary roots (8023 jobs). Full combined Lake rebuilding the large pinned upstream YesMetaZFC dependency IR graph encountered Windows allocation errors; the whole new positive folder was instead independently elaborated sequentially against the exact pinned native dependency objects, as the two receipts above attest.
+
+The native endpoint is square_mad_of_no_inner_measurable, with no abstract ordinal or detector hypotheses. The arithmetic and category statements are genuine method boundaries, not nonexistence of arithmetic or Cohen-indestructible MAD. The additive and gradual dichotomies only classify their stated presentations. Negative forcing constructions are separately scoped.

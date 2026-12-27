@@ -1,0 +1,175 @@
+Final finite maximum additive extension: cold output root of previous independent 12-module replay.
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+warningAsError=true
+PASS FiniteMax
+PASS umbrella
+PASS all 13 proof modules (12 previous independent builds + new cold leaf), 96 named entries in full Audit.
+All 96 named entries independently checked contain only propext, Classical.choice, Quot.sound.
+Full final axiom output follows:
+PASS FiniteMax
+PASS umbrella
+'Formalizations.MeetingMADAdditive.rowMass_eq_part' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADAdditive.rowMass_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADAdditive.rowMass_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADAdditive.point_weight_le_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADAdditive.additive_small_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADAdditive.additive_proper_iff_unbounded' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADAdditive.additive_singleton' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADAdditive.bounded_weights_tall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADAdditive.unbounded_weights_katetov_fin' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADAdditive.additive_tall_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADAdditive.fin_katetov_edFin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADAdditive.high_unbounded_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADAdditive.high_positive_katetov_edFin' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADAdditive.threshold_tail_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADAdditive.band_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADAdditive.small_bands_row_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADAdditive.bandPlan_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADAdditive.BandPlan.slot_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADAdditive.BandPlan.label_inj_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADAdditive.tagWeight_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADAdditive.BandPlan.point_le_label' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADAdditive.tagWeight_tail_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADAdditive.tagWeight_summable_tall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADAdditive.BandPlan.rowMass_le_weight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADAdditive.BandPlan.katetov_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADAdditive.BandPlan.summable_proper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADAdditive.small_highs_summable_below' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADAdditive.edFin_small_weight_packet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADAdditive.tall_summable_not_katetov_edFin' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADAdditive.summableBelow_incompatible_edFin' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADAdditive.additive_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADAdditive.additive_edFin_iff_no_summable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADAdditive.additive_edFin_iff_no_any_tall_summable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADAdditive.additive_nontall_katetov_fin' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADAdditive.additive_tall_edFin_iff_positive_high' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADAdditive.additive_edFin_side_transfer' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADAdditive.additive_square_side_transfer' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADAdditive.additive_nontall_every_mad' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADAdditive.additive_summable_side_transfer' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADAdditive.rawRowMass_eq_tagged' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADAdditive.naturalAdditive_small_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADAdditive.natural_tagged_katetov' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADAdditive.tagged_natural_katetov' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADAdditive.natural_additive_dichotomy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADAdditive.tall_of_equiv_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADAdditive.natural_tall_iff_tagged' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADAdditive.natural_additive_tall_iff_bounded' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADAdditive.natural_additive_nontall_katetov_fin' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADAdditive.natural_additive_tall_edFin_iff_high' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADAdditive.natural_additive_edFin_iff_no_any_tall_summable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADAdditive.summableBelow_iff_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADAdditive.packetCylinder_isOpen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADAdditive.mem_packetCylinder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADAdditive.finite_row_mass_packet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADAdditive.boundCode_compl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADAdditive.boundCode_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADAdditive.additiveIdeal_Fsigma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADAdditive.naturalAdditiveIdeal_Fsigma' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADAdditive.rawPart_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADAdditive.rawPart_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADAdditive.rawPart_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADAdditive.pointNorm_at_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADAdditive.fragmented_small_point_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADAdditive.fragmented_tall_singleton_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADAdditive.gradual_finite_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADAdditive.gradual_width_schedule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADAdditive.rawPacketCylinder_isOpen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADAdditive.mem_rawPacketCylinder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADAdditive.finite_row_norm_packet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADAdditive.fragmentedBoundCode_compl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADAdditive.fragmentedBoundCode_closed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADAdditive.fragmentedIdeal_Fsigma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADAdditive.rowIndex_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADAdditive.rowIndex_eq_of_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADAdditive.rowWeight_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADAdditive.rowWeight_in_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADAdditive.rowIndex_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADAdditive.rowWeight_tail_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADAdditive.rowWeight_tall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADAdditive.rawPart_card_eq_filter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADAdditive.rowWeight_small_eventual_width' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADAdditive.gradually_fragmented_summable_subideal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADAdditive.gradually_fragmented_all_reductions' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADAdditive.fragmented_bounded_tall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADAdditive.fragmented_tall_iff_bounded' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADAdditive.fragmented_nontall_katetov_fin' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADAdditive.gradually_fragmented_tall_iff_summableBelow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADAdditive.gradually_fragmented_dichotomy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADAdditive.gradually_fragmented_edFin_iff_nontall' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADAdditive.rawRowMass_sumWeights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADAdditive.jointAdditive_small_iff_common_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADAdditive.jointAdditive_small_iff_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADAdditive.jointAdditive_katetov_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADAdditive.sum_katetov_jointAdditive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADAdditive.jointAdditive_Fsigma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADAdditive.joint_additive_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Audit (96 names)
