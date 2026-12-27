@@ -2695,6 +2695,72 @@ example : Derives ZF (Jensen.Thinning.inL Jensen.MorassTwo.twinLimitLaw) :=
 #print axioms InfinitaryCombinatorics.Constructible.Ordinals.twin_arc_iff
 #print axioms InfinitaryCombinatorics.Constructible.Ordinals.closed_pair
 
+open YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project in
+example : Derives ZFC Jensen.MorassTwo.pairLaw :=
+  Jensen.MorassTwo.pairLaw_derives
+
+open YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project in
+example : Derives ZF (Jensen.Thinning.inL Jensen.MorassTwo.pairLaw) :=
+  Jensen.MorassTwo.pairLaw_in_L_derives
+
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.SiteLeg_d.eqOnSchedule
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.SiteRun.build_graph
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.SiteIndex.plan_graph
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.MarkPullback_d.compose
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.CarriesMark_d.compose
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TwinGap_d.compose
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TwinArc_d.compose
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.CarriesMark_d.copy
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TwinArc_d.copy
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TwinWindow_d.copy
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.pair_code
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.SiteCode_d.eq
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.PairCode_d.eq
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.PairAt_d.eq
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.PairAt_d.index
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.PairState_d.second
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.PairSequence_d.run
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.PairRun.state
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.PairRun.link
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.PairRun.same_time
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.PairLink_d.compose
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TwinBridge_d.next_pair
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.PairSequence_d.read
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.pair_choice
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.PairRun.tracks
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.PairTracks.lower
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.PairTracks.upper
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.width_profile
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.SiteState_d.profile
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.PairRun.schedule
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.PairSchedule.firstRun
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.PairSchedule.secondRun
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.PairUnion.sndUnion
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.PairUnion.keeps
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.PairUnion.record
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.PairUnion.window
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.PairUnion.index
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.PairIndex.read
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.PairIndex.hit
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.PairIndex.shift
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.SiteIndex.vertical_cone
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.PairIndex.cones
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.SiteClock.interval
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.PairIndex.windows
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.PairIndex.marked
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.PairIndex.close_limit
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.PairRun.record
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.PairSchedule.full
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.PairRun.tables
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.rooted_pair
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.OrdinalPlan_d.initial_pair
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.OrdinalPlan_d.realize_pair
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.OrdinalPlan_d.build_pair
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.pairLaw_derives
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.pairLaw_in_L_derives
+#print axioms InfinitaryCombinatorics.Constructible.Ordinals.ReadsPlan.place_pair
+#print axioms InfinitaryCombinatorics.Constructible.Ordinals.ReadsPlan.realize_pair
+
 #print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TraceComparison.club
 #print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TraceComparison.width_gap
 #print axioms InfinitaryCombinatorics.Jensen.MorassTwo.System_d.width_gap
