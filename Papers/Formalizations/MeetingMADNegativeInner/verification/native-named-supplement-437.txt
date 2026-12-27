@@ -1,0 +1,316 @@
+Independent integrated Lean 4.37.1 supplemental source replay.
+The already checked core objects were reused; all 29 new source modules compiled from their exact source.
+Initial external dependency object lookup and an aggregate namespace elaboration error were corrected;
+only successful final source and entry checks are reproduced below. No unchecked results are counted in this receipt.
+All printed axiom records are standard Lean axioms (or subsets).
+
+[Formalizations.MeetingMADNegativeGlobal.NativeDyadicDensityTail] exit=0
+'Formalizations.MeetingMADNegativeInner.singleton_power_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeInner.physical_prefix_into_rank_tail' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeInner.dyadic_small_prefix_tail_null' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+[Formalizations.MeetingMADNegativeInner.NativeGridPrefixes] exit=0
+'Formalizations.MeetingMADNegativeInner.grid_prefix_le_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADNegativeInner.grid_prefix_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+[Formalizations.MeetingMADNegativeInner.NativeTraceNullBase] exit=0
+'Formalizations.MeetingMADNegativeInner.trace_decode_book' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADNegativeInner.trace_tail_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADNegativeInner.trace_tail_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+[Formalizations.MeetingMADNegativeGlobal.NativeDensityArithmetic] exit=0
+'Formalizations.MeetingMADNegativeInner.two_step_power_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADNegativeInner.scaled_prefix_absorb_exists' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+[Formalizations.MeetingMADNegativeInner.NativeGridOrder] exit=0
+'Formalizations.MeetingMADNegativeInner.grid_lex_wellorder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADNegativeInner.grid_flatten' depends on axioms: [propext, Classical.choice, Quot.sound]
+[Formalizations.MeetingMADNegativeInner.NativeReciprocalSmall] exit=0
+'Formalizations.MeetingMADNegativeInner.harmonic_weight_exists' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeInner.reciprocal_small_mono' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeInner.reciprocal_small_scaled' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+[Formalizations.MeetingMADNegativeInner.NativeTraceTailTokens] exit=0
+'Formalizations.MeetingMADNegativeInner.trace_clip_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADNegativeInner.trace_rank_clip_code' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADNegativeInner.trace_small_tail_tokens' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+[Formalizations.MeetingMADNegativeInner.NativeDyadicReciprocal] exit=0
+'Formalizations.MeetingMADNegativeInner.dyadic_denominator_book_exists' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeInner.power_merge_injection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeInner.direct_dyadic_mass_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeInner.direct_dyadic_section' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+[Formalizations.MeetingMADNegativeInner.NativeGridImages] exit=0
+'Formalizations.MeetingMADNegativeInner.grid_image_equinumerous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeInner.grid_flat_previous_row_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeInner.grid_flat_row_threshold' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeInner.grid_flat_through_row_upper' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+[Formalizations.MeetingMADNegativeInner.NativeTraceTokenInjection] exit=0
+'Formalizations.MeetingMADNegativeInner.trace_words_token_injection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+[Formalizations.MeetingMADNegativeInner.NativeDensityZeroSentence] exit=0
+'Formalizations.MeetingMADNegativeInner.no_z_mad_sentence_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeInner.density_zero_reduction_of_grid' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+[Formalizations.MeetingMADNegativeInner.NativeReciprocalPieces] exit=0
+'Formalizations.MeetingMADNegativeInner.tagged_section_product_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeInner.section_product_compare' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+[Formalizations.MeetingMADNegativeInner.NativeTraceNullCost] exit=0
+'Formalizations.MeetingMADNegativeInner.trace_small_open_tail' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeInner.dyadic_small_trace_null' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+[Formalizations.MeetingMADNegativeInner.NativeDensityZeroTransfer] exit=0
+'Formalizations.MeetingMADNegativeInner.dyadic_grid_image_density_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeInner.fixed_dyadic_implies_no_z_mad' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeInner.no_z_mad_no_inner_measurable_consistency' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+[Formalizations.MeetingMADNegativeInner.NativeDyadicReciprocalEquiv] exit=0
+'Formalizations.MeetingMADNegativeInner.finite_grid_row_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeInner.reciprocal_to_source_budget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeInner.source_budget_to_reciprocal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeInner.dyadic_small_iff_reciprocal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+[Formalizations.MeetingMADNegativeInner.NativeTraceNodeMap] exit=0
+'Formalizations.MeetingMADNegativeInner.trace_node_space_exists' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeInner.trace_decode_map_exists' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeInner.trace_preimage_of_small' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+[Formalizations.MeetingMADNegativeInner.NativeNoTraceNullSentence] exit=0
+'Formalizations.MeetingMADNegativeInner.trace_null_reduction_of_dyadic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeInner.fixed_dyadic_implies_no_trace_null_mad' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeInner.no_trace_null_mad_no_inner_measurable_consistency' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+[Formalizations.MeetingMADNegativeInner.NativeReciprocalRelabel] exit=0
+'Formalizations.MeetingMADNegativeInner.reciprocal_rekey' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADNegativeInner.reciprocal_small_relabel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+[Formalizations.MeetingMADNegativeInner.NativeHarmonicFlatten] exit=0
+'Formalizations.MeetingMADNegativeInner.harmonic_dyadic_denominator_compare' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeInner.dyadic_harmonic_flatten_equivalence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+[Formalizations.MeetingMADNegativeInner.NativeHarmonicNegative] exit=0
+'Formalizations.MeetingMADNegativeInner.harmonic_reduction_from_dyadic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeInner.fixed_dyadic_implies_harmonic_all_mad' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+[Formalizations.MeetingMADNegativeInner.NativeHarmonicRelativeConsistency] exit=0
+'Formalizations.MeetingMADNegativeInner.exists_harmonic_negative_no_inner_measurable_model' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeInner.harmonic_no_inner_measurable_consistency' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+[Formalizations.MeetingMADNegativeInner.NativeRandomPoset] exit=0
+'Formalizations.MeetingMADNegativeInner.native_random_poset_exists' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeInner.native_random_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADNegativeInner.native_random_prefix_dense' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+[Formalizations.MeetingMADNegativeInner.NativeRandomGeneric] exit=0
+'Formalizations.MeetingMADNegativeInner.native_random_tail_dense' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeInner.native_random_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADNegativeInner.native_random_real_in_extension' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+[Formalizations.MeetingMADNegativeInner.NativeRandomGridRead] exit=0
+'Formalizations.MeetingMADNegativeInner.random_grid_read_exists' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeInner.random_grid_read_pull' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeInner.random_grid_read_avoids' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+[Formalizations.MeetingMADNegativeInner.NativeRandomFiniteRead] exit=0
+'Formalizations.MeetingMADNegativeInner.native_grid_initial_values_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeInner.native_actor_ideal_small' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeInner.native_finite_initial_ideal_small' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+[Formalizations.MeetingMADNegativeInner.NativeRandomDestruction] exit=0
+'Formalizations.MeetingMADNegativeInner.native_random_destroys_dyadic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+[Formalizations.MeetingMADNegativeInner.NativeNoRandomMadSentence] exit=0
+'Formalizations.MeetingMADNegativeInner.no_random_mad_in_countable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeInner.fixed_dyadic_implies_no_random_indestructible_mad' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeInner.no_random_indestructible_mad_no_inner_measurable_consistency' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+[Formalizations.MeetingMADNegativeInner.NamedNegativeConsistency] exit=0
+'Formalizations.MeetingMADNegativeInner.exists_named_negative_no_inner_measurable_model' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeInner.named_negative_no_inner_measurable_consistency' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+[Formalizations.MeetingMADNegativeInner.NativeRandomPresentation] exit=0
+'Formalizations.MeetingMADNegativeInner.native_random_compatible_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeInner.native_random_separative_order' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeInner.native_random_closed_dense' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+[Formalizations.MeetingMADSeriesFull] exit=0
+[Formalizations.MeetingMADNegativeInner.FinalAudit] exit=0
+'Formalizations.MeetingMADInner.square_mad_of_no_inner_measurable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADInner.inner_measurable_of_no_square_mad' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMAD.one_mad_all_square_cone_of_no_inner_measurable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMAD.one_mad_all_named_and_covered_of_no_inner_measurable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeGlobal.StageFactor.weighted_history_final' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeGlobal.reflected_rich_factor_reduction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeInner.packet_fixed_width_capture' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeInner.native_packet_menu_poison' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeInner.packet_generic_old_actor_small' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeInner.exists_negative_mad_no_inner_measurable_model_of_consistency' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeInner.fixed_dyadic_no_inner_measurable_consistency' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeInner.no_laflamme_no_inner_measurable_consistency' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeInner.fixed_dyadic_implies_harmonic_all_mad' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeInner.harmonic_no_inner_measurable_consistency' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeInner.fixed_dyadic_implies_no_z_mad' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeInner.no_z_mad_no_inner_measurable_consistency' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeInner.fixed_dyadic_implies_no_trace_null_mad' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeInner.no_trace_null_mad_no_inner_measurable_consistency' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeInner.fixed_dyadic_implies_no_random_indestructible_mad' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeInner.no_random_indestructible_mad_no_inner_measurable_consistency' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeInner.exists_named_negative_no_inner_measurable_model' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeInner.named_negative_no_inner_measurable_consistency' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeInner.native_random_compatible_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeInner.native_random_separative_order' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeInner.native_random_closed_dense' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+Supplement source checks: 29
+Supplement source axiom records: 75
+Named final root checks: 2
+Named final root axiom records: 25

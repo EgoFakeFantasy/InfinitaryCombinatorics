@@ -1,0 +1,121 @@
+Cold independent 4.37.1 boundary-module replay; official pinned dependencies and unchanged native base cache read only.
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+warningAsError=true
+PASS FiniteFork
+PASS FirstExit
+PASS Search
+PASS Destruction
+PASS Completed
+PASS FinBW
+PASS FinBWPlus
+PASS SmallHeight
+PASS FinBWActual
+PASS Nwd
+PASS umbrella
+'Formalizations.MeetingMADBoundary.ForkTree.compatible_branch_subsingleton' depends on axioms: [propext, Quot.sound]
+'Formalizations.MeetingMADBoundary.clear_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADBoundary.fork_tree_unique_visits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADBoundary.Label.first_disagree_of_incompatible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADBoundary.ActualForkTree.held_opposite_small' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADBoundary.ActualForkTree.terminal_not_prefix' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADBoundary.ActualForkTree.support_small' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADBoundary.ActualForkTree.charge_first_disagreement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADBoundary.actual_fork_unique_visits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADBoundary.continueBits_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADBoundary.next_split_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADBoundary.buildActualForkTree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADBoundary.unique_visits_destroys' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADBoundary.actual_fork_by_new_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADBoundary.actual_fork_sacks_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADBoundary.completed_unique_visits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADBoundary.completed_by_new_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADBoundary.completed_by_new_real_step_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADBoundary.completed_destroys' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADBoundary.ActualForkTree.children_agree_before_split' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADBoundary.ActualForkTree.literal_children_disjoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADBoundary.BinaryCells.adversarial_injection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADBoundary.BinaryCells.preimage_cell_modFinite' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADBoundary.BinaryCells.follower_converges' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADBoundary.non_hfinbw_blocks_actual_followers' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADBoundary.universal_actual_follower_implies_hfinbw' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADBoundary.positive_pseudointersections_hfinbw' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADBoundary.ordinary_nofork_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADBoundary.fork_both_update' depends on axioms: [propext, Quot.sound]
+'Formalizations.MeetingMADBoundary.fork_unique_update' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADBoundary.ActualForkTree.cohort_small_of_interval' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADBoundary.fullDetector_of_small_branch_splits' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADBoundary.small_height_by_new_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADBoundary.actual_nofork_pulled_small' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADBoundary.actual_fork_both_pulled_update' depends on axioms: [propext, Quot.sound]
+'Formalizations.MeetingMADBoundary.actual_fork_unique_pulled_update' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADBoundary.actual_pulled_path_invariant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADBoundary.actual_side_follower_cells' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADBoundary.non_hfinbw_blocks_actual_side_followers' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADBoundary.build_literal_children' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADBoundary.completed_literal_children' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADBoundary.non_hfinbw_blocks_completed_followers' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADBoundary.nodeCode_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADBoundary.nodeCode_dense' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADBoundary.visits_subsingleton_avoiding' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADBoundary.avoiding_marked_patch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADBoundary.avoiding_image_nowhere_dense' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADBoundary.nodeNwd_admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADBoundary.dense_subspace_nwd_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADBoundary.nodePoint_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADBoundary.nodeNwd_small_iff_relative' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADBoundary.one_visit_bank_katetov_nwd' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADBoundary.completed_katetov_nwd' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,4 @@
+import Formalizations.MeetingMADNegativeGlobal.NativeGroundClub
+open Formalizations.MeetingMADNegativeGlobal
+#print axioms tall_image
+#print axioms cc_club_ground

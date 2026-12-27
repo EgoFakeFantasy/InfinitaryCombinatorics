@@ -1,0 +1,20 @@
+import Formalizations.MeetingMADNegativeInner.NativePacketGrid
+import Formalizations.MeetingMADNegativeInner.NativePacketTrunk
+import Formalizations.MeetingMADNegativeInner.NativePacketGroundBranch
+open Formalizations.MeetingMADNegativeInner
+#print axioms dyadic_mass_exists
+#print axioms dyadic_zero_budget
+#print axioms packet_rank_unique
+#print axioms packetBudget_mono_same_rank
+#print axioms packet_full_row
+#print axioms packet_poset_exists
+#print axioms packet_cone_above
+#print axioms packet_cone_at
+#print axioms packet_levels
+#print axioms packet_decide_dense
+#print axioms packet_branch_in_each
+#print axioms packet_generic_in_extension
+#print axioms packet_grid_map
+#print axioms packet_trunk_le
+#print axioms packet_branch_from_strict_serial
+#print axioms packet_ground_branch_through

@@ -1,0 +1,54 @@
+import Formalizations.MeetingMADSeries.Gradual
+import Formalizations.MeetingMADArithmetic
+import Formalizations.MeetingMADSeries.Hull
+import Formalizations.MeetingMAD.GrammarTall
+import Formalizations.MeetingMAD.PBoundary
+import Formalizations.MeetingMADBoundary.NwdDowncone
+
+open Formalizations.MeetingMAD
+open Formalizations.MeetingMADInner
+
+#print axioms square_mad_of_no_inner_measurable
+#print axioms inner_measurable_of_no_square_mad
+#print axioms squareConeMAD_iff
+#print axioms one_mad_all_square_cone_of_no_inner_measurable
+#print axioms one_mad_all_named_and_covered_of_no_inner_measurable
+#print axioms inner_measurable_of_no_MAD_below_square
+#print axioms inner_measurable_of_no_grammar_MAD
+#print axioms inner_measurable_of_no_edFin_MAD
+#print axioms inner_measurable_of_no_clique_MAD
+#print axioms inner_measurable_of_no_bounded_clique_MAD
+#print axioms inner_measurable_of_no_finite_chromatic_MAD
+#print axioms inner_measurable_of_no_solecki_MAD
+#print axioms inner_measurable_of_no_matrix_MAD
+#print axioms inner_measurable_of_no_diagonal_matrix_MAD
+#print axioms grammarIdeal_Kuniform
+#print axioms grammarIdeal_positive_diagonal
+#print axioms grammarIdeal_tall_iff_essential
+#print axioms actual_grammar_robust_escape
+#print axioms actual_grammar_small_family_escape
+#print axioms GlobalSchedule.receiver_of_square_uniform
+#print axioms squareHull_Fsigma
+#print axioms katetov_square_iff_actual_hull
+#print axioms inner_measurable_of_no_MAD_with_actual_hull
+#print axioms one_mad_all_actual_hulls_of_no_inner_measurable
+
+#print axioms no_tall_pIdeal_below_square
+#print axioms no_tall_pIdeal_actual_square_hull
+
+#print axioms Formalizations.MeetingMADBoundary.square_cantor_finBW
+#print axioms Formalizations.MeetingMADBoundary.square_downcone_finBW
+#print axioms Formalizations.MeetingMADBoundary.square_uniform_source_hereditary_finBW
+#print axioms Formalizations.MeetingMADBoundary.nodeNwd_not_katetov_square
+
+#print axioms Formalizations.MeetingMADSeries.additive_square_iff_edFin
+#print axioms Formalizations.MeetingMADSeries.natural_additive_square_iff_no_tall_summable
+#print axioms Formalizations.MeetingMADSeries.inner_measurable_of_no_positive_additive_MAD
+#print axioms Formalizations.MeetingMADSeries.gradually_fragmented_square_iff_nontall
+#print axioms Formalizations.MeetingMADSeries.fragmented_nontall_every_mad
+#print axioms Formalizations.MeetingMADArithmetic.no_katetov_square_of_AP
+#print axioms Formalizations.MeetingMADArithmetic.no_katetov_square_of_cube
+#print axioms Formalizations.MeetingMADArithmetic.no_katetov_square_of_Folkman
+#print axioms Formalizations.MeetingMADArithmetic.no_katetov_of_CE_AP
+#print axioms Formalizations.MeetingMADArithmetic.no_katetov_of_CE_cube
+#print axioms Formalizations.MeetingMADArithmetic.no_katetov_of_CE_Folkman

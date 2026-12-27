@@ -1,0 +1,1194 @@
+Verified pinned Lean 4.37.1 core native integration.
+Native 190/190 own source re-elaborations: first run had a disconnected
+executor after 52 successful objects. The resume retained those
+unchanged source artifacts, then strictly compiled the remaining 138.
+The final 5 source/root checks all succeeded; the first unified entry
+attempt encountered a missing positive object due search-root shadowing.
+An overlay copied 141 exact positive and 53 ambient validated proof
+objects from the independent cold outputs, then entry and FinalAudit
+both passed without source change. All 358 printed axiom records below
+are subsets of propext, Classical.choice, Quot.sound (no sorryAx).
+native cold replay 2026-12-27T07:16:10.6095686+11:00 95c291e5346e771717906a38da0879c6384ffa06 modules=163
+[1/163] Formalizations.MeetingMADNegativeGlobal.NativeTallImage
+[2/163] Formalizations.MeetingMADNegativeGlobal.NativeVaryingPreservation
+'InfinitaryCombinatorics.CountableSupport.actual_successor_over' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InfinitaryCombinatorics.CountableSupport.actual_decode_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InfinitaryCombinatorics.CountableSupport.actual_ordered_factor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InfinitaryCombinatorics.CountableSupport.Narrow.actual_successor_capture' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InfinitaryCombinatorics.CountableSupport.Narrow.actual_varying_iteration_capture' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InfinitaryCombinatorics.CountableSupport.Narrow.actual_varying_iteration_with_capture' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+[3/163] Formalizations.MeetingMADNegativeGlobal.SupportEval
+'Formalizations.MeetingMADNegativeGlobal.actual_eval_support_agree' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeGlobal.actual_eval_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+[4/163] Formalizations.MeetingMADNegativeInner.MinimalGround
+<workspace>\ic-meeting-mad-native-integration-437\Papers\Formalizations\MeetingMADNegativeInner\MinimalGround.lean:81:4: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+[5/163] Formalizations.MeetingMADNegativeInner.NativeDyadic
+[6/163] Formalizations.MeetingMADNegativeInner.NativePackedTable
+[7/163] Formalizations.MeetingMADNegativeInner.NativePrune
+'Formalizations.MeetingMADNegativeInner.native_prune_avoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADNegativeInner.native_child_contains' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+[8/163] Formalizations.MeetingMADNegativeInner.NativeReadInterface
+[9/163] Formalizations.MeetingMADNegativeInner.PositiveSupport
+'Formalizations.MeetingMADNegativeInner.ideal_small_iff_finite_support' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeInner.positive_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+[10/163] Formalizations.MeetingMADNegativeInner.RichRow
+[11/163] Formalizations.MeetingMADNegativeGlobal.AcceptedEq
+'Formalizations.MeetingMADNegativeGlobal.equality_book_exists' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeGlobal.accepted_eq_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+[12/163] Formalizations.MeetingMADNegativeGlobal.NativeGroundClub
+[13/163] Formalizations.MeetingMADNegativeGlobal.NativeVaryingDensity
+<workspace>\ic-meeting-mad-native-integration-437\Papers\Formalizations\MeetingMADNegativeGlobal\NativeVaryingDensity.lean:20:13: warning: Variable name `st` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _st
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+<workspace>\ic-meeting-mad-native-integration-437\Papers\Formalizations\MeetingMADNegativeGlobal\NativeVaryingDensity.lean:22:29: warning: Variable name `gen` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _gen
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'InfinitaryCombinatorics.CountableSupport.actual_sep_next' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InfinitaryCombinatorics.CountableSupport.actual_row_separative' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InfinitaryCombinatorics.CountableSupport.actual_successor_basis_for' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InfinitaryCombinatorics.CountableSupport.actual_density_of_rows' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InfinitaryCombinatorics.CountableSupport.actual_countable_density' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InfinitaryCombinatorics.CountableSupport.actual_varying_two_model' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+[14/163] Formalizations.MeetingMADNegativeInner.ClippedTower
+'Formalizations.MeetingMADNegativeInner.clipped_tower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADNegativeInner.finite_prefix_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+[15/163] Formalizations.MeetingMADNegativeInner.FiniteIncreasingEnumeration
+[16/163] Formalizations.MeetingMADNegativeInner.FixedDyadicSource
+[17/163] Formalizations.MeetingMADNegativeInner.MinimalGroundForcing
+<workspace>\ic-meeting-mad-native-integration-437\Papers\Formalizations\MeetingMADNegativeInner\MinimalGroundForcing.lean:28:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+'Formalizations.MeetingMADNegativeInner.exists_l_ground_preserving_no_inner_measurable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeInner.minimal_extension_no_inner_measurable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeInner.extension_same_height' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeInner.exists_minimal_constructible_world' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeInner.no_inner_measurable_of_minimal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeInner.measurable_has_lower_world' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+[18/163] Formalizations.MeetingMADNegativeInner.NativeBlockRecoding
+[19/163] Formalizations.MeetingMADNegativeInner.NativeDyadicOne
+[20/163] Formalizations.MeetingMADNegativeInner.NativeGraft
+'Formalizations.MeetingMADNegativeInner.native_siblings' depends on axioms: [propext, Quot.sound]
+'Formalizations.MeetingMADNegativeInner.native_graft' depends on axioms: [propext, Classical.choice, Quot.sound]
+[21/163] Formalizations.MeetingMADNegativeInner.NativePacketTree
+[22/163] Formalizations.MeetingMADNegativeInner.PositiveCuts
+'Formalizations.MeetingMADNegativeInner.positive_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADNegativeInner.positive_modfinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+[23/163] Formalizations.MeetingMADNegativeInner.RichColor
+[24/163] Formalizations.MeetingMADNegativeGlobal.EvalComparison
+'Formalizations.MeetingMADNegativeGlobal.eval_quotient_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+[25/163] Formalizations.MeetingMADNegativeGlobal.NativeClubAudit
+'Formalizations.MeetingMADNegativeGlobal.tall_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADNegativeGlobal.cc_club_ground' depends on axioms: [propext, Classical.choice, Quot.sound]
+[26/163] Formalizations.MeetingMADNegativeGlobal.NativeIndexedStep
+<workspace>\ic-meeting-mad-native-integration-437\Papers\Formalizations\MeetingMADNegativeGlobal\NativeIndexedStep.lean:121:26: warning: Variable name `sys` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _sys
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'InfinitaryCombinatorics.CountableSupport.IndexedFactor.successor_denote' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InfinitaryCombinatorics.CountableSupport.IndexedFactor.order_rule_for' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InfinitaryCombinatorics.CountableSupport.IndexedFactor.rules' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InfinitaryCombinatorics.CountableSupport.IndexedFactor.decode_row' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+[27/163] Formalizations.MeetingMADNegativeInner.DiamondGround
+'Formalizations.MeetingMADNegativeInner.internal_diamond_omega2' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeInner.exists_l_diamond_ground_preserving_no_inner_measurable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+[28/163] Formalizations.MeetingMADNegativeInner.DyadicTokenIdeal
+[29/163] Formalizations.MeetingMADNegativeInner.NativeDyadicInflate
+[30/163] Formalizations.MeetingMADNegativeInner.NativeDyadicSplice
+[31/163] Formalizations.MeetingMADNegativeInner.NativeGraftBranch
+'Formalizations.MeetingMADNegativeInner.native_graft_branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+[32/163] Formalizations.MeetingMADNegativeInner.NativePacketCone
+[33/163] Formalizations.MeetingMADNegativeInner.NativePacketTop
+[34/163] Formalizations.MeetingMADNegativeInner.PersistentActors
+'Formalizations.MeetingMADNegativeInner.omega_injection_of_not_finite' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeInner.persistent_support_infinite' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+[35/163] Formalizations.MeetingMADNegativeInner.RichInsert
+[36/163] Formalizations.MeetingMADNegativeGlobal.GenericEmbedding
+<workspace>\ic-meeting-mad-native-integration-437\Papers\Formalizations\MeetingMADNegativeGlobal\GenericEmbedding.lean:32:6: warning: Variable name `t` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _t
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+<workspace>\ic-meeting-mad-native-integration-437\Papers\Formalizations\MeetingMADNegativeGlobal\GenericEmbedding.lean:32:11: warning: Variable name `s` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _s
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+<workspace>\ic-meeting-mad-native-integration-437\Papers\Formalizations\MeetingMADNegativeGlobal\GenericEmbedding.lean:32:13: warning: Variable name `p` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _p
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'Formalizations.MeetingMADNegativeGlobal.generic_full_embedding' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeGlobal.accepted_set_image' depends on axioms: [propext, Quot.sound]
+[37/163] Formalizations.MeetingMADNegativeGlobal.NativeIndexedPreservation
+<workspace>\ic-meeting-mad-native-integration-437\Papers\Formalizations\MeetingMADNegativeGlobal\NativeIndexedPreservation.lean:28:5: warning: Variable name `succ` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _succ
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'InfinitaryCombinatorics.CountableSupport.IndexedFactor.iteration_capture' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InfinitaryCombinatorics.CountableSupport.IndexedFactor.iterate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+[38/163] Formalizations.MeetingMADNegativeInner.ConstructibleAbsolute
+'Formalizations.MeetingMADNegativeInner.jh_value_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADNegativeInner.constructible_image_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeInner.constructible_iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+[39/163] Formalizations.MeetingMADNegativeInner.DyadicIdealClosure
+[40/163] Formalizations.MeetingMADNegativeInner.FiniteRamseyBasics
+'Formalizations.MeetingMADNegativeInner.finite_ordinal_rep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADNegativeInner.erase_successor_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADNegativeInner.free_member_cofinal' depends on axioms: [propext, Classical.choice, Quot.sound]
+[41/163] Formalizations.MeetingMADNegativeInner.NativeDyadicTailSupport
+[42/163] Formalizations.MeetingMADNegativeInner.NativeGraftRank
+'Formalizations.MeetingMADNegativeInner.packet_rank_of_desc_equal' depends on axioms: [propext, Quot.sound]
+'Formalizations.MeetingMADNegativeInner.native_graft_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+[43/163] Formalizations.MeetingMADNegativeInner.NativePacketCountable
+'Formalizations.MeetingMADNegativeInner.native_packet_countable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+[44/163] Formalizations.MeetingMADNegativeInner.NativePacketLevels
+[45/163] Formalizations.MeetingMADNegativeInner.NoTransitiveModel
+'Formalizations.MeetingMADNegativeInner.transitiveZfc_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADNegativeInner.transitiveZfc_minimal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeInner.exists_noTransitiveZfc_from_model' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeInner.exists_l_noTransitiveZfc_from_model' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+[46/163] Formalizations.MeetingMADNegativeInner.PositiveGrid
+'Formalizations.MeetingMADNegativeInner.positive_countable_tower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+[47/163] Formalizations.MeetingMADNegativeInner.PositiveSparse
+'Formalizations.MeetingMADNegativeInner.grid_column_cofinal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADNegativeInner.positive_sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+[48/163] Formalizations.MeetingMADNegativeInner.RichMenu
+[49/163] Formalizations.MeetingMADNegativeInner.StrongLimitDown
+'Formalizations.MeetingMADNegativeInner.image_strong_limit_down' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+[50/163] Formalizations.MeetingMADNegativeGlobal.FactorIntoFinal
+<workspace>\ic-meeting-mad-native-integration-437\Papers\Formalizations\MeetingMADNegativeGlobal\FactorIntoFinal.lean:35:8: warning: Variable name `small` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _small
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'Formalizations.MeetingMADNegativeGlobal.factor_extension_into_final' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+[51/163] Formalizations.MeetingMADNegativeGlobal.NativeIndexedDensity
+<workspace>\ic-meeting-mad-native-integration-437\Papers\Formalizations\MeetingMADNegativeGlobal\NativeIndexedDensity.lean:22:17: warning: Variable name `sys` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _sys
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+<workspace>\ic-meeting-mad-native-integration-437\Papers\Formalizations\MeetingMADNegativeGlobal\NativeIndexedDensity.lean:23:33: warning: Variable name `hb` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hb
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+<workspace>\ic-meeting-mad-native-integration-437\Papers\Formalizations\MeetingMADNegativeGlobal\NativeIndexedDensity.lean:23:56: warning: Variable name `hr` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hr
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+<workspace>\ic-meeting-mad-native-integration-437\Papers\Formalizations\MeetingMADNegativeGlobal\NativeIndexedDensity.lean:25:29: warning: Variable name `gen` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _gen
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'InfinitaryCombinatorics.CountableSupport.IndexedFactor.sep_next' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InfinitaryCombinatorics.CountableSupport.IndexedFactor.row_separative' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InfinitaryCombinatorics.CountableSupport.IndexedFactor.successor_basis_for' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InfinitaryCombinatorics.CountableSupport.IndexedFactor.density_of_rows' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InfinitaryCombinatorics.CountableSupport.IndexedFactor.countable_density' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InfinitaryCombinatorics.CountableSupport.IndexedFactor.two_model_with_density' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+[52/163] Formalizations.MeetingMADNegativeGlobal.NativeLaverMenus
+'InfinitaryCombinatorics.CountableSupport.PacketMenus.codeBook_exists' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InfinitaryCombinatorics.CountableSupport.PacketMenus.decoded_unique' depends on axioms: [propext, Quot.sound]
+'InfinitaryCombinatorics.CountableSupport.PacketMenus.code_value' depends on axioms: [propext, Quot.sound]
+'InfinitaryCombinatorics.CountableSupport.PacketMenus.menu_decode' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InfinitaryCombinatorics.CountableSupport.PacketMenus.image_decode' depends on axioms: [propext, Quot.sound]
+'InfinitaryCombinatorics.CountableSupport.PacketMenus.image_menu' depends on axioms: [propext, Quot.sound]
+'InfinitaryCombinatorics.CountableSupport.PacketMenus.reflect_decode' depends on axioms: [propext, Quot.sound]
+'InfinitaryCombinatorics.CountableSupport.PacketMenus.capture_packet_menu' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+[53/163] Formalizations.MeetingMADNegativeInner.ArbitraryGroundForcing
+RESUME native cold replay 2026-12-27T07:24:37.8839437+11:00 43c81487cecb7520c5b5fe1293fd7ae340b4249a modules=190 previous=52
+[53/190] Formalizations.MeetingMADNegativeGlobal.NativeDyadicArithmetic
+'Formalizations.MeetingMADNegativeGlobal.summable_laver_width_exists' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeGlobal.successor_laver_budget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeGlobal.successor_width_exists' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeGlobal.successor_dyadic_budget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeGlobal.image_finite_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADNegativeGlobal.image_dyadic_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADNegativeGlobal.image_dyadic_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+[54/190] Formalizations.MeetingMADNegativeGlobal.NativeReflectionClub
+'InfinitaryCombinatorics.CountableSupport.reflecting_schema_club' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InfinitaryCombinatorics.CountableSupport.EnumTrace.batch_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InfinitaryCombinatorics.CountableSupport.EnumTrace.reflection_club' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+[55/190] Formalizations.MeetingMADNegativeInner.ArbitraryGroundForcing
+<workspace>\ic-meeting-mad-native-integration-437\Papers\Formalizations\MeetingMADNegativeInner\ArbitraryGroundForcing.lean:68:24: warning: Variable name `vl` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _vl
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'Formalizations.MeetingMADNegativeInner.transitiveZfc_of_inaccessible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeInner.l_transitiveZfc_of_measurable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeInner.l_into_constructible_ground' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeInner.no_inner_measurable_of_constructible_ground' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeInner.l_ground_forcing_no_inner_measurable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+[56/190] Formalizations.MeetingMADNegativeInner.ConsistencyGround
+'Formalizations.MeetingMADNegativeInner.noTransitiveZfc_sentence_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeInner.arbitrary_zfc_model_of_consistency' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeInner.countable_l_noTransitiveZfc_of_consistency' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+[57/190] Formalizations.MeetingMADNegativeInner.DyadicFiniteBudget
+[58/190] Formalizations.MeetingMADNegativeInner.NativeCHCardinal
+[59/190] Formalizations.MeetingMADNegativeInner.NativeDyadicTail
+[60/190] Formalizations.MeetingMADNegativeInner.NativePacketGeneric
+[61/190] Formalizations.MeetingMADNegativeInner.NativePacketSerialBranch
+[62/190] Formalizations.MeetingMADNegativeInner.PositiveColorCuts
+'Formalizations.MeetingMADNegativeInner.positive_color_cutoffs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+[63/190] Formalizations.MeetingMADNegativeInner.RichAnchorRank
+[64/190] Formalizations.MeetingMADNegativeInner.RichTwo
+[65/190] Formalizations.MeetingMADNegativeGlobal.NativeCoefficientBook
+'InfinitaryCombinatorics.CountableSupport.Submatrix.functional_table_in' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InfinitaryCombinatorics.CountableSupport.Submatrix.functional_pack_in' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InfinitaryCombinatorics.CountableSupport.CoefficientBook.row_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InfinitaryCombinatorics.CountableSupport.CoefficientBook.column_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InfinitaryCombinatorics.CountableSupport.CoefficientBook.coefficient_club' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InfinitaryCombinatorics.CountableSupport.CoefficientBook.normalize_with_book' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+[66/190] Formalizations.MeetingMADNegativeGlobal.NativeDyadicImage
+'Formalizations.MeetingMADNegativeGlobal.image_finite_arity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADNegativeGlobal.image_dyadic_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADNegativeGlobal.hit_sections_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADNegativeGlobal.captured_hit_menu' depends on axioms: [propext, Classical.choice, Quot.sound]
+[67/190] Formalizations.MeetingMADNegativeInner.DyadicRowSplit
+[68/190] Formalizations.MeetingMADNegativeInner.NativeDyadicSlice
+[69/190] Formalizations.MeetingMADNegativeInner.NativePacketArity
+[70/190] Formalizations.MeetingMADNegativeInner.NativePacketGroundBranch
+[71/190] Formalizations.MeetingMADNegativeInner.NativePacketTailTools
+[72/190] Formalizations.MeetingMADNegativeInner.NativePacketTrunk
+[73/190] Formalizations.MeetingMADNegativeInner.PositiveRamseyReceiver
+'Formalizations.MeetingMADNegativeInner.positive_ramsey_of_sparse' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+[74/190] Formalizations.MeetingMADNegativeInner.RelativeConsistencySource
+'Formalizations.MeetingMADNegativeInner.exists_countable_l_diamond_ground_preserving_no_inner_measurable_of_consistency' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+[75/190] Formalizations.MeetingMADNegativeInner.RichIndexedMenu
+[76/190] Formalizations.MeetingMADNegativeGlobal.NativeMADReflection
+'InfinitaryCombinatorics.CountableSupport.MADReflection.meetsInf_iff' does not depend on any axioms
+'InfinitaryCombinatorics.CountableSupport.MADReflection.omega_le_of_not_finite' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InfinitaryCombinatorics.CountableSupport.MADReflection.card_omega_reflect' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InfinitaryCombinatorics.CountableSupport.MADReflection.enumerate_family' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InfinitaryCombinatorics.CountableSupport.MADReflection.section_range_exists' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InfinitaryCombinatorics.CountableSupport.MADReflection.section_exists' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InfinitaryCombinatorics.CountableSupport.MADReflection.graph_exists' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InfinitaryCombinatorics.CountableSupport.MADReflection.seed_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InfinitaryCombinatorics.CountableSupport.MADReflection.witness_club' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InfinitaryCombinatorics.CountableSupport.MADReflection.candidate_mad' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InfinitaryCombinatorics.CountableSupport.MADReflection.simple_checked_mem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InfinitaryCombinatorics.CountableSupport.MADReflection.graph_bits' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InfinitaryCombinatorics.CountableSupport.MADReflection.section_transport' depends on axioms: [propext, Quot.sound]
+'InfinitaryCombinatorics.CountableSupport.MADReflection.section_range_image' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InfinitaryCombinatorics.CountableSupport.MADReflection.reflected_candidate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+[77/190] Formalizations.MeetingMADNegativeGlobal.NativePoisonTransport
+'Formalizations.MeetingMADNegativeGlobal.menu_poison_actor_small' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeGlobal.capture_every_final_actor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeGlobal.packet_preimage_exists' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeGlobal.packet_preimage_unique' does not depend on any axioms
+'Formalizations.MeetingMADNegativeGlobal.image_packet_preimage' depends on axioms: [propext, Quot.sound]
+'Formalizations.MeetingMADNegativeGlobal.image_dyadic_section' depends on axioms: [propext, Quot.sound]
+'Formalizations.MeetingMADNegativeGlobal.image_dyadic_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADNegativeGlobal.image_row_split' depends on axioms: [propext, Quot.sound]
+'Formalizations.MeetingMADNegativeGlobal.image_actor_hit' depends on axioms: [propext, Quot.sound]
+'Formalizations.MeetingMADNegativeGlobal.image_menu_poison' depends on axioms: [propext, Classical.choice, Quot.sound]
+[78/190] Formalizations.MeetingMADNegativeInner.DyadicTallIdeal
+[79/190] Formalizations.MeetingMADNegativeInner.NativeDyadicGeometric
+[80/190] Formalizations.MeetingMADNegativeInner.NativeFactorSize
+'Formalizations.MeetingMADNegativeInner.native_packet_separative' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeInner.native_packet_size_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+[81/190] Formalizations.MeetingMADNegativeInner.NativePacketGrid
+[82/190] Formalizations.MeetingMADNegativeInner.NativePacketUniformNode
+[83/190] Formalizations.MeetingMADNegativeInner.ObjectNoMeasurable
+'Formalizations.MeetingMADNegativeInner.exists_countable_l_diamond_ground_with_object_preservation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeInner.noTransitiveZfcInL_sentence_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeInner.noInnerMeasurable_of_object_sentence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeInner.object_sentence_after_set_forcing' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeInner.joint_consistency_of_model' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+[84/190] Formalizations.MeetingMADNegativeInner.PairCodeClub
+'Formalizations.MeetingMADNegativeInner.exists_pairCode_club' depends on axioms: [propext, Classical.choice, Quot.sound]
+[85/190] Formalizations.MeetingMADNegativeInner.SelectiveDiagonal
+'Formalizations.MeetingMADNegativeInner.selective_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+[86/190] Formalizations.MeetingMADNegativeInner.SelectiveTower
+'Formalizations.MeetingMADNegativeInner.positive_ramsey' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADNegativeInner.selective_tower' depends on axioms: [propext, Classical.choice, Quot.sound]
+[87/190] Formalizations.MeetingMADNegativeGlobal.NativeRankBudgetSplit
+'Formalizations.MeetingMADNegativeGlobal.dyadic_budget_of_arbitrary_rank_split' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeGlobal.dyadic_budget_of_rank_split' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+[88/190] Formalizations.MeetingMADNegativeInner.CanonicalDense
+'Formalizations.MeetingMADNegativeInner.canonDense_of_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADNegativeInner.canonDense_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+[89/190] Formalizations.MeetingMADNegativeInner.DyadicKatetovSentence
+[90/190] Formalizations.MeetingMADNegativeInner.DyadicProperIdeal
+[91/190] Formalizations.MeetingMADNegativeInner.FiniteRamsey
+'Formalizations.MeetingMADNegativeInner.finite_ramsey_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADNegativeInner.finite_ramsey_all_ordinals' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeInner.raw_hom_finite_of_selective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+[92/190] Formalizations.MeetingMADNegativeInner.NativeDyadicFusion
+[93/190] Formalizations.MeetingMADNegativeInner.NativePacketAudit
+'Formalizations.MeetingMADNegativeInner.dyadic_mass_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADNegativeInner.dyadic_zero_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADNegativeInner.packet_rank_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADNegativeInner.packetBudget_mono_same_rank' depends on axioms: [propext, Quot.sound]
+'Formalizations.MeetingMADNegativeInner.packet_full_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADNegativeInner.packet_poset_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADNegativeInner.packet_cone_above' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADNegativeInner.packet_cone_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADNegativeInner.packet_levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADNegativeInner.packet_decide_dense' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADNegativeInner.packet_branch_in_each' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeInner.packet_generic_in_extension' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeInner.packet_grid_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADNegativeInner.packet_trunk_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADNegativeInner.packet_branch_from_strict_serial' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeInner.packet_ground_branch_through' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+[94/190] Formalizations.MeetingMADNegativeInner.NativePacketGridOrdered
+[95/190] Formalizations.MeetingMADNegativeInner.NativePacketUniformCone
+[96/190] Formalizations.MeetingMADNegativeInner.SelectiveSupplyNative
+'Formalizations.MeetingMADNegativeInner.tail_to_finite_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADNegativeInner.selective_supply_CH_native' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+[97/190] Formalizations.MeetingMADNegativeGlobal.NativeFixedReduction
+'Formalizations.MeetingMADNegativeGlobal.image_grid_row_injective' depends on axioms: [propext, Quot.sound]
+'Formalizations.MeetingMADNegativeGlobal.fixed_reduction_from_captured_poison' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+[98/190] Formalizations.MeetingMADNegativeInner.DyadicFSigma
+<workspace>\ic-meeting-mad-native-integration-437\Papers\Formalizations\MeetingMADNegativeInner\DyadicFSigma.lean:99:5: warning: Variable name `map` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _map
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+[99/190] Formalizations.MeetingMADNegativeInner.NativeFrontCode
+'Formalizations.MeetingMADNegativeInner.native_branch_restriction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeInner.native_trunk_on_branch' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeInner.native_front_stop' depends on axioms: [propext, Classical.choice, Quot.sound]
+[100/190] Formalizations.MeetingMADNegativeInner.NativePacketRankTable
+[101/190] Formalizations.MeetingMADNegativeInner.NativeSelectiveSpacing
+[102/190] Formalizations.MeetingMADNegativeInner.NativeUniformAudit
+'Formalizations.MeetingMADNegativeInner.packet_grid_map_ordered' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeInner.packet_scaled_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADNegativeInner.packet_intermediate_prefix' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeInner.packet_uniform_small_node' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeInner.packet_uniform_small_cone' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeInner.packet_uniform_branch_small' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeInner.packet_uniform_small_dense' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+[103/190] Formalizations.MeetingMADNegativeInner.OccurrencePool
+'Formalizations.MeetingMADNegativeInner.occurrencePool_dense' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADNegativeInner.occSlot_history_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+[104/190] Formalizations.MeetingMADNegativeInner.SlalomFinite
+'Formalizations.MeetingMADNegativeInner.erase_finite_equinumerous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeInner.common_erase_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADNegativeInner.selective_finite_alphabet' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+[105/190] Formalizations.MeetingMADNegativeGlobal.FactorReceipts
+'Formalizations.MeetingMADNegativeGlobal.fixed_reduction_via_factor_receipts' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+[106/190] Formalizations.MeetingMADNegativeInner.DiamondDecode
+[107/190] Formalizations.MeetingMADNegativeInner.NativeFrontChildren
+'Formalizations.MeetingMADNegativeInner.native_front_child_choice' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeInner.native_front_join' depends on axioms: [propext, Classical.choice, Quot.sound]
+[108/190] Formalizations.MeetingMADNegativeInner.NativeFrontPredense
+'Formalizations.MeetingMADNegativeInner.native_front_predense' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+[109/190] Formalizations.MeetingMADNegativeInner.NativeLevel
+'Formalizations.MeetingMADNegativeInner.native_rank_child' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADNegativeInner.native_extend_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+[110/190] Formalizations.MeetingMADNegativeInner.NativeNoLaflammeSentence
+[111/190] Formalizations.MeetingMADNegativeInner.NativeOrderedMatch
+[112/190] Formalizations.MeetingMADNegativeInner.NativePacketRankReceipt
+[113/190] Formalizations.MeetingMADNegativeInner.RichMask
+'Formalizations.MeetingMADNegativeInner.homogeneous_indexed_menu_mask' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+[114/190] Formalizations.MeetingMADNegativeInner.SlalomSlices
+<workspace>\ic-meeting-mad-native-integration-437\Papers\Formalizations\MeetingMADNegativeInner\SlalomSlices.lean:52:39: warning: Variable name `hw` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hw
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'Formalizations.MeetingMADNegativeInner.selective_one_slice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADNegativeInner.selective_slice_table' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeInner.selected_slice_unique' depends on axioms: [propext, Quot.sound]
+[115/190] Formalizations.MeetingMADNegativeGlobal.ReflectedFactorReduction
+<workspace>\ic-meeting-mad-native-integration-437\Papers\Formalizations\MeetingMADNegativeGlobal\ReflectedFactorReduction.lean:49:48: warning: Variable name `gen` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _gen
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'Formalizations.MeetingMADNegativeGlobal.reflected_factor_reduction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+[116/190] Formalizations.MeetingMADNegativeInner.DiamondExact
+'Formalizations.MeetingMADNegativeInner.diamond_prefix_name_exact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+[117/190] Formalizations.MeetingMADNegativeInner.NativeFrontPrune
+'Formalizations.MeetingMADNegativeInner.native_front_prune' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADNegativeInner.native_front_dense' depends on axioms: [propext, Classical.choice, Quot.sound]
+[118/190] Formalizations.MeetingMADNegativeInner.NativeGapMatch
+[119/190] Formalizations.MeetingMADNegativeInner.NativeLevelUnion
+'Formalizations.MeetingMADNegativeInner.native_domain_subset' depends on axioms: [propext, Quot.sound]
+'Formalizations.MeetingMADNegativeInner.native_len_child_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADNegativeInner.native_level_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+[120/190] Formalizations.MeetingMADNegativeInner.NativePacketRankGeneric
+[121/190] Formalizations.MeetingMADNegativeInner.RichMaskRank
+'Formalizations.MeetingMADNegativeInner.parallel_erase_finite' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeInner.mask_remaining_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADNegativeInner.raised_rank_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+[122/190] Formalizations.MeetingMADNegativeInner.SlalomCuts
+'Formalizations.MeetingMADNegativeInner.selective_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADNegativeInner.selective_cut_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+[123/190] Formalizations.MeetingMADNegativeInner.StageDecode
+'Formalizations.MeetingMADNegativeInner.decodedName_exists_unique' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeInner.diamondBook_exact' does not depend on any axioms
+[124/190] Formalizations.MeetingMADNegativeGlobal.NativeReceiptBudget
+'Formalizations.MeetingMADNegativeGlobal.product_insert_fixed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeGlobal.final_budget_from_receipts' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+[125/190] Formalizations.MeetingMADNegativeInner.NativeActorRowBound
+'Formalizations.MeetingMADNegativeInner.actor_overlap_from_raw' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeInner.actor_overlap_subrow' depends on axioms: [propext, Classical.choice, Quot.sound]
+[126/190] Formalizations.MeetingMADNegativeInner.NativeBudgetReplace
+'Formalizations.MeetingMADNegativeInner.native_replace_budget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+[127/190] Formalizations.MeetingMADNegativeInner.NativeLevelBranch
+'Formalizations.MeetingMADNegativeInner.native_level_branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADNegativeInner.native_level_post' depends on axioms: [propext, Classical.choice, Quot.sound]
+[128/190] Formalizations.MeetingMADNegativeInner.NativePacketCompletion
+[129/190] Formalizations.MeetingMADNegativeInner.NativeRankAudit
+'Formalizations.MeetingMADNegativeInner.packet_rank_table_exists' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeInner.packet_branch_rank_map' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeInner.packet_image_ground_restriction' depends on axioms: [propext, Quot.sound]
+'Formalizations.MeetingMADNegativeInner.packet_checked_finite_rank_match' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeInner.packet_checked_prefix' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeInner.packet_checked_small_receipt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeInner.packet_rank_before_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeInner.packet_generic_uniform_rank_receipts' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+[130/190] Formalizations.MeetingMADNegativeInner.RichCommonAnchors
+'Formalizations.MeetingMADNegativeInner.selective_family_pseudo' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeInner.selective_shared_anchor_actor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+[131/190] Formalizations.MeetingMADNegativeInner.SlalomMenus
+<workspace>\ic-meeting-mad-native-integration-437\Papers\Formalizations\MeetingMADNegativeInner\SlalomMenus.lean:139:28: warning: Variable name `hw` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hw
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+<workspace>\ic-meeting-mad-native-integration-437\Papers\Formalizations\MeetingMADNegativeInner\SlalomMenus.lean:141:5: warning: Variable name `ff` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _ff
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'Formalizations.MeetingMADNegativeInner.listing_index_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADNegativeInner.listing_prefix_injection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeInner.slalom_menu_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADNegativeInner.slalom_menu_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+[132/190] Formalizations.MeetingMADNegativeInner.StageInput
+'Formalizations.MeetingMADNegativeInner.stageInput_exists_unique' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeInner.diamond_hit_three_clubs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeInner.stageInput_at_guess' depends on axioms: [propext, Classical.choice, Quot.sound]
+[133/190] Formalizations.MeetingMADNegativeInner.NativeFiniteFront
+[134/190] Formalizations.MeetingMADNegativeInner.NativeLevelGraft
+'Formalizations.MeetingMADNegativeInner.native_level_graft' depends on axioms: [propext, Classical.choice, Quot.sound]
+[135/190] Formalizations.MeetingMADNegativeInner.NativePacketGenericBudget
+'Formalizations.MeetingMADNegativeInner.packet_rank_budget_for_uniform' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeInner.packet_generic_rank_budget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeInner.packet_generic_budget_in_extension' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+[136/190] Formalizations.MeetingMADNegativeInner.RichPoisonRow
+'Formalizations.MeetingMADNegativeInner.native_poison_mask_row' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+[137/190] Formalizations.MeetingMADNegativeInner.SimpleDecoded
+'Formalizations.MeetingMADNegativeInner.simple_of_checked_entries' does not depend on any axioms
+[138/190] Formalizations.MeetingMADNegativeInner.SlalomNative
+'Formalizations.MeetingMADNegativeInner.selective_base_slalom_native' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+[139/190] Formalizations.MeetingMADNegativeGlobal.NativeDiamondReflection
+'InfinitaryCombinatorics.CountableSupport.IndexedFactor.diamond_reflection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+[140/190] Formalizations.MeetingMADNegativeInner.NativeFiniteFrontAudit
+'Formalizations.MeetingMADNegativeInner.native_good_any_rich_choice' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeInner.native_finite_front_prune' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeInner.native_finite_front_dense' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+[141/190] Formalizations.MeetingMADNegativeInner.NativeLevelFront
+'Formalizations.MeetingMADNegativeInner.native_front_base' depends on axioms: [propext, Quot.sound]
+'Formalizations.MeetingMADNegativeInner.native_level_choice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADNegativeInner.native_level_front' depends on axioms: [propext, Classical.choice, Quot.sound]
+[142/190] Formalizations.MeetingMADNegativeInner.SlalomRichNative
+'Formalizations.MeetingMADNegativeInner.selective_rich_slalom_native' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+[143/190] Formalizations.MeetingMADNegativeGlobal.NativeCanonicalFactor
+'Formalizations.MeetingMADNegativeGlobal.jensen_least_schema' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADNegativeGlobal.StageFactor.force_names' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeGlobal.StageFactor.candidates_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeGlobal.StageFactor.least_names_exists' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeGlobal.StageFactor.least_names_unique' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+[144/190] Formalizations.MeetingMADNegativeInner.NativeLevelDense
+'Formalizations.MeetingMADNegativeInner.native_splice_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADNegativeInner.native_level_dense_front' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+[145/190] Formalizations.MeetingMADNegativeInner.NativeLevelLabels
+'Formalizations.MeetingMADNegativeInner.native_level_front_with_labels' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+[146/190] Formalizations.MeetingMADNegativeGlobal.NativeStageNames
+'Formalizations.MeetingMADNegativeGlobal.StageFactor.selector_read' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeGlobal.StageFactor.stage_selected' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeGlobal.StageFactor.stage_names_exist_unique' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+[147/190] Formalizations.MeetingMADNegativeInner.NativeFusionCode
+'Formalizations.MeetingMADNegativeInner.native_fusion_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADNegativeInner.native_fusion_intersection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeInner.native_fusion_row_stable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+[148/190] Formalizations.MeetingMADNegativeInner.NativeReadLevel
+'Formalizations.MeetingMADNegativeInner.native_read_label_choice' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeInner.native_read_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+[149/190] Formalizations.MeetingMADNegativeGlobal.NativeFactorValidity
+'Formalizations.MeetingMADNegativeGlobal.force_from_all_actual_generics' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeGlobal.StageFactor.evaluate_stage' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+[150/190] Formalizations.MeetingMADNegativeInner.NativeIndexedRun
+'Formalizations.MeetingMADNegativeInner.native_indexed_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+[151/190] Formalizations.MeetingMADNegativeInner.NativeRankSequence
+'Formalizations.MeetingMADNegativeInner.native_restriction_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeInner.native_rank_sequence_exists' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeInner.native_rank_sequence_read' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeInner.native_rank_sequence_budget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+[152/190] Formalizations.MeetingMADNegativeGlobal.NativeActualSelector
+'Formalizations.MeetingMADNegativeGlobal.StageFactor.indexed_proper' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeGlobal.StageFactor.indexed_laver' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeGlobal.StageFactor.indexed_separative' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeGlobal.StageFactor.indexed_realSized' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+[153/190] Formalizations.MeetingMADNegativeInner.NativeFusionRanks
+'Formalizations.MeetingMADNegativeInner.native_fusion_ranks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADNegativeInner.native_fusion_stage_functions' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeInner.native_fusion_rank_agrees' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+[154/190] Formalizations.MeetingMADNegativeGlobal.NativeRichFallback
+'Formalizations.MeetingMADNegativeGlobal.StageFactor.fallback_exists' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeGlobal.StageFactor.fallback_valid' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeGlobal.StageFactor.preferred_valid' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeGlobal.StageFactor.preferred_rich_of_available' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+[155/190] Formalizations.MeetingMADNegativeInner.NativeTailTransfer
+'Formalizations.MeetingMADNegativeInner.dyadic_tail_transfer' depends on axioms: [propext, Quot.sound]
+'Formalizations.MeetingMADNegativeInner.packet_branch_desc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADNegativeInner.native_tail_rank_agree' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+[156/190] Formalizations.MeetingMADNegativeInner.NativeFusionReceipt
+'Formalizations.MeetingMADNegativeInner.native_front_tail_receipt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+[157/190] Formalizations.MeetingMADNegativeInner.NativeFusionComplete
+'Formalizations.MeetingMADNegativeInner.native_budget_fusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+[158/190] Formalizations.MeetingMADNegativeInner.NativeRowPrune
+'Formalizations.MeetingMADNegativeInner.native_prune_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADNegativeInner.native_prune_rows_same' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+[159/190] Formalizations.MeetingMADNegativeInner.NativeStopSet
+'Formalizations.MeetingMADNegativeInner.native_late_small_dense' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeInner.native_stop_dense' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADNegativeInner.native_stop_receipt' depends on axioms: [propext, Classical.choice, Quot.sound]
+[160/190] Formalizations.MeetingMADNegativeInner.NativeActorTreeBound
+'Formalizations.MeetingMADNegativeInner.actor_clip_tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+[161/190] Formalizations.MeetingMADNegativeInner.NativeNodeReadTable
+<workspace>\ic-meeting-mad-native-integration-437\Papers\Formalizations\MeetingMADNegativeInner\NativeNodeReadTable.lean:32:5: warning: Variable name `space` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _space
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+<workspace>\ic-meeting-mad-native-integration-437\Papers\Formalizations\MeetingMADNegativeInner\NativeNodeReadTable.lean:38:5: warning: Variable name `hx` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hx
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'Formalizations.MeetingMADNegativeInner.node_packet_read_table' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+[162/190] Formalizations.MeetingMADNegativeInner.NativeProperReady
+'Formalizations.MeetingMADNegativeInner.native_reply_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADNegativeInner.native_ready_club' depends on axioms: [propext, Classical.choice, Quot.sound]
+[163/190] Formalizations.MeetingMADNegativeInner.NativeReadReply
+'Formalizations.MeetingMADNegativeInner.native_read_reply' depends on axioms: [propext, Classical.choice, Quot.sound]
+[164/190] Formalizations.MeetingMADNegativeInner.NativeVectorFront
+'Formalizations.MeetingMADNegativeInner.native_vector_front' depends on axioms: [propext, Classical.choice, Quot.sound]
+[165/190] Formalizations.MeetingMADNegativeInner.RichPoisonChoose
+'Formalizations.MeetingMADNegativeInner.native_poison_choose_rows' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+[166/190] Formalizations.MeetingMADNegativeInner.NativeActorUniform
+'Formalizations.MeetingMADNegativeInner.packet_rank_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADNegativeInner.actor_tree_bound_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADNegativeInner.actor_uniform_condition_dense' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+[167/190] Formalizations.MeetingMADNegativeInner.NativeLocalRowMenu
+'Formalizations.MeetingMADNegativeInner.local_row_menu_exists' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+[168/190] Formalizations.MeetingMADNegativeInner.NativeProperRun
+'Formalizations.MeetingMADNegativeInner.native_proper_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+[169/190] Formalizations.MeetingMADNegativeInner.NativeReadRun
+'Formalizations.MeetingMADNegativeInner.native_read_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+[170/190] Formalizations.MeetingMADNegativeInner.NativeTreePoison
+'Formalizations.MeetingMADNegativeInner.native_tree_poison' depends on axioms: [propext, Classical.choice, Quot.sound]
+[171/190] Formalizations.MeetingMADNegativeInner.NativeActorTransfer
+'Formalizations.MeetingMADNegativeInner.packet_checked_append' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeInner.packet_checked_actor_overlap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeInner.actor_grid_section_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+[172/190] Formalizations.MeetingMADNegativeInner.NativeAllReads
+'Formalizations.MeetingMADNegativeInner.native_all_node_reads' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+[173/190] Formalizations.MeetingMADNegativeInner.NativeLocalMenusPrune
+'Formalizations.MeetingMADNegativeInner.local_row_menus_prune' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+[174/190] Formalizations.MeetingMADNegativeInner.NativeMenuCost
+'Formalizations.MeetingMADNegativeInner.menu_cost_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+[175/190] Formalizations.MeetingMADNegativeInner.NativeMenuRows
+'Formalizations.MeetingMADNegativeInner.native_menu_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+[176/190] Formalizations.MeetingMADNegativeInner.NativePoisonHitImage
+'Formalizations.MeetingMADNegativeInner.native_image_poison_hit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+[177/190] Formalizations.MeetingMADNegativeInner.NativePoisonMenuAdapter
+'Formalizations.MeetingMADNegativeInner.native_tree_poison_menus' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+[178/190] Formalizations.MeetingMADNegativeInner.NativeProper
+'Formalizations.MeetingMADNegativeInner.native_packet_master' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Formalizations.MeetingMADNegativeInner.native_packet_proper' depends on axioms: [propext, Classical.choice, Quot.sound]
+[179/190] Formalizations.MeetingMADNegativeInner.NativeActorSmall
+'Formalizations.MeetingMADNegativeInner.packet_generic_old_actor_small' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+[180/190] Formalizations.MeetingMADNegativeInner.NativeAllReadsActual
+'Formalizations.MeetingMADNegativeInner.native_all_node_reads_actual' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+[181/190] Formalizations.MeetingMADNegativeInner.NativeEarlyMenu
+<workspace>\ic-meeting-mad-native-integration-437\Papers\Formalizations\MeetingMADNegativeInner\NativeEarlyMenu.lean:22:33: warning: Variable name `hw` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hw
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+<workspace>\ic-meeting-mad-native-integration-437\Papers\Formalizations\MeetingMADNegativeInner\NativeEarlyMenu.lean:25:5: warning: Variable name `pow` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _pow
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'Formalizations.MeetingMADNegativeInner.early_menu_union_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+[182/190] Formalizations.MeetingMADNegativeInner.NativeUniformPoison
+'Formalizations.MeetingMADNegativeInner.native_poison_uniform_cone' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeInner.native_uniform_poison_dense' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+[183/190] Formalizations.MeetingMADNegativeInner.NativeAddressCrossing
+<workspace>\ic-meeting-mad-native-integration-437\Papers\Formalizations\MeetingMADNegativeInner\NativeAddressCrossing.lean:21:5: warning: Variable name `space` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _space
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+<workspace>\ic-meeting-mad-native-integration-437\Papers\Formalizations\MeetingMADNegativeInner\NativeAddressCrossing.lean:83:5: warning: Variable name `ht` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _ht
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'Formalizations.MeetingMADNegativeInner.branch_address_function' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeInner.branch_address_crossing' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+[184/190] Formalizations.MeetingMADNegativeInner.NativeGenericMapBundle
+'Formalizations.MeetingMADNegativeInner.native_ordered_grid_row_inj' depends on axioms: [propext, Quot.sound]
+'Formalizations.MeetingMADNegativeInner.native_packet_generic_map_bundle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+[185/190] Formalizations.MeetingMADNegativeInner.NativeGenericPoison
+'Formalizations.MeetingMADNegativeInner.native_packet_menu_poison' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+[186/190] Formalizations.MeetingMADNegativeGlobal.ReflectedRichFactorReduction
+'Formalizations.MeetingMADNegativeGlobal.reflected_rich_factor_reduction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+[187/190] Formalizations.MeetingMADNegativeInner.NativePacketLocalize
+'Formalizations.MeetingMADNegativeInner.packet_localize_from_reads' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeInner.packet_fixed_width_capture' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+[188/190] Formalizations.MeetingMADNegativeInner.NativePacketCapture
+'Formalizations.MeetingMADNegativeInner.native_packet_capture' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+[189/190] Formalizations.MeetingMADNegativeGlobal.NativeWeightedChoice
+'Formalizations.MeetingMADNegativeGlobal.StageFactor.weighted_table_capture' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeGlobal.StageFactor.actual_weighted_selector_valid' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeGlobal.StageFactor.actual_selective_iff' depends on axioms: [propext, Quot.sound]
+'Formalizations.MeetingMADNegativeGlobal.StageFactor.weightedRich_read' depends on axioms: [propext, Quot.sound]
+'Formalizations.MeetingMADNegativeGlobal.StageFactor.packet_order_top' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeGlobal.StageFactor.weighted_rich_available' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeGlobal.StageFactor.weighted_rich_valid' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeGlobal.StageFactor.weighted_selector_valid' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+[190/190] Formalizations.MeetingMADNegativeGlobal.NativeChosenRichStage
+'Formalizations.MeetingMADNegativeGlobal.StageFactor.chosen_rich_stage' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ALL STRICT 190 of 190 2026-12-27T07:38:01.3901349+11:00
+
+Core final roots 2026-12-27T07:38:12.4825129+11:00 commit c70901151eefd0f3dee49a7d14b7c4916b64fd74
+[Formalizations.MeetingMADNegativeGlobal.NativeWeightedHistory] exit=0
+'Formalizations.MeetingMADNegativeGlobal.StageFactor.restriction_eq' depends on axioms: [propext, Quot.sound]
+'Formalizations.MeetingMADNegativeGlobal.StageFactor.weighted_history_final' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+[Formalizations.MeetingMADNegativeInner.GroundCHObject] exit=0
+'Formalizations.MeetingMADNegativeInner.ground_ch_object' depends on axioms: [propext, Classical.choice, Quot.sound]
+[Formalizations.MeetingMADNegativeInner.NativeFinalRelativeConsistency] exit=0
+'Formalizations.MeetingMADNegativeInner.exists_negative_mad_no_inner_measurable_model_of_consistency' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeInner.fixed_dyadic_no_inner_measurable_consistency' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeInner.no_laflamme_no_inner_measurable_consistency' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+[Formalizations.MeetingMADSeriesFull] exit=1
+<workspace>\ic-meeting-mad-native-integration-437\Papers\Formalizations\MeetingMADSeriesFull.lean:1:0: error: object file '<workspace>\ic-meeting-mad-native-integration-437\.lake\native-cold\Formalizations\MeetingMADSeries.olean' of module Formalizations.MeetingMADSeries does not exist
+Resume full entry after exact positive/ambient object overlay 2026-12-27T07:39:37.7907719+11:00
+[Formalizations.MeetingMADSeriesFull] exit=0
+[Formalizations.MeetingMADNegativeInner.FinalAudit] exit=0
+'Formalizations.MeetingMADInner.square_mad_of_no_inner_measurable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADInner.inner_measurable_of_no_square_mad' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMAD.one_mad_all_square_cone_of_no_inner_measurable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMAD.one_mad_all_named_and_covered_of_no_inner_measurable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeGlobal.StageFactor.weighted_history_final' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeGlobal.reflected_rich_factor_reduction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeInner.packet_fixed_width_capture' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeInner.native_packet_menu_poison' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeInner.packet_generic_old_actor_small' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeInner.exists_negative_mad_no_inner_measurable_model_of_consistency' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeInner.fixed_dyadic_no_inner_measurable_consistency' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Formalizations.MeetingMADNegativeInner.no_laflamme_no_inner_measurable_consistency' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
