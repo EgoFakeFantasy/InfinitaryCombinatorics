@@ -12,6 +12,7 @@ import InfinitaryCombinatorics.Constructible.MorassTwoPanels
 import InfinitaryCombinatorics.Constructible.MorassTwoMarks
 import InfinitaryCombinatorics.Constructible.MorassTwoReducedLift
 import InfinitaryCombinatorics.Constructible.MorassTwoRouted
+import InfinitaryCombinatorics.Constructible.MorassTwoDirectPresentation
 import InfinitaryCombinatorics.Principles.MorassTwo.WidthGap
 import InfinitaryCombinatorics.Principles.MorassTwo.Slide
 import MorassTwoFinite
@@ -68,6 +69,11 @@ import MorassTwoFinite
 * `matchStep_in_L_derives` lifts a prescribed successor. For a fixed
   ordinary diagram with cofinal resets, `routeLaw_in_L_derives` gives
   all proper stages or a first ill-founded column at a width jump.
+* `minimumLaw_derives` handles arbitrary limit cofinalities when the
+  positive entrances are inclusions. `directConstruction_in_L_derives`
+  realizes the upper diagram through its top over a prescribed projection
+  with cofinal resets. The direct lower end has width κ⁺. A gap-two
+  morass needs width κ⁺⁺ there.
 * `Jensen.MorassTwo.bounded_in_L_derives_iff` reduces the existence
   statement to one using proper stages and bounded pieces.
 

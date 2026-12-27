@@ -219,6 +219,24 @@ $\kappa$ 和任意内部请求表 $P$，同时构造长度为 $\kappa$ 的下表
   [原生读写](../InfinitaryCombinatorics/Constructible/MorassTwoRouted.lean)保留具体入口与投影。
   某次选择失败不能排除其他选择成功。递归本身还没有给出 κ 处的两层末行。
 
+### 可数共尾处的列与直接并
+
+- [水平箭头的跳跃](../Jensen/MorassTwoArrowGaps.lean)是指某个输入的值与此前的像之间有空隙。
+  [区间反射](../Jensen/MorassTwoGapReflection.lean)和[上层归纳](../Jensen/MorassTwoUpperGaps.lean)
+  把像箭头的跳跃拉回源箭头。后继处只要求右支在非零分裂点保留标号，零分裂处可自由选取入口。
+- [最小列定理](../Jensen/MorassTwoMinimum.lean)在 ZF 中对任意极限共尾数成立。
+  若某列序不良基，取无最小元的[末段](../Jensen/MorassTwoFinalCut.lean)。
+  [行内最小值首次严格下降](../Jensen/MorassTwoFirstDrop.lean)只能发生在后继步。
+  [连续读值](../Jensen/MorassTwoReadDrop.lean)与[列下降](../Jensen/MorassTwoReadDescent.lean)
+  将失败传到更低的投影坐标，与最小性矛盾。最小性始终在模型内部检验。
+- [零分裂请求](../Jensen/MorassTwoZeroPlan.lean)在有合法请求时选取其中一条。
+  在 ZFC 中，对有共尾重置的指定普通 morass，构造可一直推进到上层末行，允许可数共尾处跳跃。
+  [在 L 中](../InfinitaryCombinatorics/Constructible/MorassTwoDirectSystem.lean)先取一个这样的普通 morass，
+  再对每个请求关系给出实际两层图。上层末行仍投影到指定图，且任何保留全部下层真行的合法末行扩展都能配上新的上层末行。
+- [双向读写](../InfinitaryCombinatorics/Constructible/MorassTwoDirectPresentation.lean)使用同一个上层表。
+  对 θ = (κ⁺)ᴸ，[直接并的末宽](../Jensen/MorassTwoDirectWidth.lean)精确为 θ。
+  `System_d κ θ θ` 与所求的 `System_d κ θ (θ⁺)ᴸ` 有不同的末宽。仍需构造足够多的相容分支。
+
 ### 哪些初段不能用
 
 [行宽分离](../Jensen/MorassTwoWidthGap.lean)给出 ZFC 中的必要条件。
@@ -538,6 +556,27 @@ uses both branches. With first width one, `projectionLaw_derives` gives an ordin
   The [native equivalence](../InfinitaryCombinatorics/Constructible/MorassTwoRouted.lean)
   retains the entrances and projection. A failed prefix leaves other choices open.
   These statements do not supply the two terminal rows.
+
+### Columns at countable cofinality and the direct union
+
+- A [gap in a horizontal arrow](../Jensen/MorassTwoArrowGaps.lean) skips a point below its value
+  and above every earlier value. [Interval reflection](../Jensen/MorassTwoGapReflection.lean)
+  and [upper induction](../Jensen/MorassTwoUpperGaps.lean) pull such gaps back.
+  The right branch preserves labels at positive splits. The zero entrance is free.
+- The [minimum theorem](../Jensen/MorassTwoMinimum.lean) works in ZF at every limit cofinality.
+  A failure gives a [final segment](../Jensen/MorassTwoFinalCut.lean) with no least member.
+  The [first strict drop](../Jensen/MorassTwoFirstDrop.lean) of its row minima occurs at a successor.
+  A [continuous reading](../Jensen/MorassTwoReadDrop.lean) and [column descent](../Jensen/MorassTwoReadDescent.lean)
+  force failure at a smaller projected point. All minima are internal.
+- At a [zero split](../Jensen/MorassTwoZeroPlan.lean) a legal request is honored whenever available.
+  ZFC lifts a given ordinary morass with cofinal resets through the last upper row, even at jumps
+  of countable cofinality. [In L](../InfinitaryCombinatorics/Constructible/MorassTwoDirectSystem.lean)
+  one ordinary morass works for every request relation. The projection includes its last row.
+  Every alternative horizontal end preserving the proper rows also admits an upper end.
+- The [native equivalence](../InfinitaryCombinatorics/Constructible/MorassTwoDirectPresentation.lean)
+  uses the same upper codes. For θ = (κ⁺)ᴸ the [direct union](../Jensen/MorassTwoDirectWidth.lean)
+  has terminal width exactly θ. The gap-two goal requires (θ⁺)ᴸ. Constructing sufficiently many
+  compatible paths remains open in this development.
 
 ### Obstruction to a shared initial segment
 
