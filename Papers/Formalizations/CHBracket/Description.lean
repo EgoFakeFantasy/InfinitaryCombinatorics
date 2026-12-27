@@ -92,8 +92,8 @@ theorem same_description {s : ℕ → Λ} {t : ℕ → Γ} (a : Controls p (rang
   rw [← hm,rel]
   exact ((pay (x ∘ s) n ν m).mp hm.symm).symm
 
-namespace MeasureAt
-variable {κ : Cardinal.{0}} (M : MeasureAt κ)
+namespace Hull
+variable {κ : Cardinal.{0}} (M : Hull κ)
 
 include M in
 theorem prod_small {X Y : Type} (x : #X < κ) (y : #Y < κ) : #(X × Y) < κ := by
@@ -113,7 +113,7 @@ theorem description_small : #Description < κ := by
     M.prod_small (M.power_small a a)
       (M.power_small a (M.power_small n (M.power_small k (M.power_small n b))))
 
-end MeasureAt
+end Hull
 
 end
 end InfinitaryCombinatorics.Formalizations.CHBracket.Cubical

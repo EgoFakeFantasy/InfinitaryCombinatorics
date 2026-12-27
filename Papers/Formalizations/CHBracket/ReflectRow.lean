@@ -16,11 +16,13 @@ noncomputable section
 variable {Λ : Type} [LinearOrder Λ]
 open Cardinal
 
-namespace MeasureAt
-variable {κ : Cardinal.{0}} (M : MeasureAt κ) [OrderBot (Stage κ)]
+namespace Hull
+variable {κ : Cardinal.{0}} (M : Hull κ) [OrderBot (Stage κ)]
 
 open HistoryBlock Family
 variable {M} {η : OmegaOne}
+
+variable [M.Prepared] [M.Replacements] [M.Levels]
 
 namespace Game
 variable (G : Game M)
@@ -43,6 +45,8 @@ theorem held {q : M.Star} {W : G.Post} {v : G.V}
       (u.restrict hy ay (aw.trans (base_mono e)))
   exact ⟨_,(rebase_le aw).trans k,(cone_mono below).trans hit⟩
 
+variable [HasHulls κ] [M.Basic] [M.Signals] [M.EdgeMap] [M.Logic]
+
 theorem reflect_one {q : M.Star} {W : G.Post} {v : G.V}
     (sub : q ≤ G.p) (u : Below W q) (h : G.answersAll v W) :
     ∀ᶠ i in M.U, ∀ x ∈ v.parts, x.2 < i ∧
@@ -52,11 +56,19 @@ theorem reflect_one {q : M.Star} {W : G.Post} {v : G.V}
     refine (M.high x.val.2).and ?_
     let A := fun _ : Stage κ => cone x.val.1
     let D := fun i => cone (M.sample q i)
-    refine (M.reflects (v := A ⊓ D) (w := G.pair x.val.2)).mp ?_
+    refine (M.reflects (v := A ⊓ D) (w := G.pair x.val.2)
+      (Basic.inf (M.fixed _) (Basic.cone (M.sample_good q)))
+      ((edges_grid G.p G.K G.grid).row x.val.2)).mp ?_
     rw [InfHomClass.map_inf,show M.H D = _ from M.represented q,
       show M.H A = _ from M.constant_event _,inf_comm]
     exact G.held sub u h _ x.property
-  exact (M.meet (M.block_small v) each).mono fun _ t x m => t ⟨x,m⟩
+  obtain ⟨a,ha⟩ := boundStage M.regular (M.block_small v) (fun x => x.val.2)
+  have d := (Logic.enumB (M := M)).constants (fun x : v.parts => cone x.val.1)
+  have u := d.map₂ (g := (· ⊓ ·)) (Basic.cone (M.sample_good q)).repeated (Basic.inf (M := M))
+  have w := (edges_grid G.p G.K G.grid).listed.subst (fun x : v.parts => x.val.2)
+  have l := (u.map₂ (g := (· ≤ ·)) w (Logic.leB (M := M))).inter (M.block_small v) fun x =>
+    (each x).mono fun _ e => e.2
+  exact ((M.high a).and l).mono fun _ t x m => ⟨(ha ⟨x,m⟩).trans t.1,t.2 ⟨x,m⟩⟩
 
 theorem reflect {H : Past η G.Post} {W : G.Pre}
     (r : Ready η H (G.starts η) W) (past : Past η G.V)
@@ -75,14 +87,14 @@ theorem reflect {H : Past η G.Post} {W : G.Pre}
     have pre := M.all_countable fun i =>
       G.reflect_one hq ((u.before i).down (Family.rebase_le f)) (old i)
     obtain ⟨i,⟨⟨⟨a,sub⟩,active⟩,target⟩,e⟩ := ((((many.and (M.over_base q)).and
-      (M.order.mp hq)).and ((M.read _ _).mp ht)).and pre).exists
+      (M.order.mp hq)).and ((M.read q (G.goals.good η)).mp ht)).and pre).exists
     exact ⟨(M.sample q i,i),sub.trans k,⟨cone_mono active,target⟩,e,a⟩
   obtain ⟨v,hv⟩ := Block.build dense
   exact ⟨v,fun _ h => (hv _ h).1,fun i x hx _ hy => (hv _ hy).2.1 i x hx,
     fun _ h => (hv _ h).2.2⟩
 
 end Game
-end MeasureAt
+end Hull
 
 end
 end InfinitaryCombinatorics.Formalizations.CHBracket.Cubical

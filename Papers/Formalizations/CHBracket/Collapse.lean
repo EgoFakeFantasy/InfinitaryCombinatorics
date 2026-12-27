@@ -69,15 +69,15 @@ theorem no_countable_enum [OrderBot Λ] [WellFoundedLT Λ] {Y : Type}
     exact event_of_compatible (T := (· ∈ S)) hv nz (h n)
   exact big.not_ge ((mk_univ (α := Y)).ge.trans (le_aleph0_iff_set_countable.mpr (c.mono all)))
 
-namespace MeasureAt
-variable {κ : Cardinal.{0}} (M : MeasureAt κ) [OrderBot (Stage κ)]
+namespace Hull
+variable {κ : Cardinal.{0}} (M : Hull κ) [OrderBot (Stage κ)]
 
 include M
 
 omit [OrderBot (Stage κ)] in
 theorem embed_chip {Y : Type} (size : #Y < κ) : ∃ i : Stage κ, Nonempty (Y ↪ Chip i) := by
   obtain ⟨e⟩ := size.le.trans_eq (mk_ord_toType κ).symm
-  obtain ⟨i,h⟩ := (M.meet size (P := fun y i => e y < i) (fun _ => M.high _)).exists
+  obtain ⟨i,h⟩ := boundStage M.regular size e
   exact ⟨i,⟨⟨fun y => ⟨e y,(h y).le⟩,fun _ _ v => e.injective (congrArg Chip.val v)⟩⟩⟩
 
 theorem often {Y : Type} [Nonempty Y] (size : #Y < κ) :
@@ -104,7 +104,7 @@ theorem often {Y : Type} [Nonempty Y] (size : #Y < κ) :
   refine top_unique ((collapse_high _ i (e y) ct).ge.trans (iSup_mono fun ν => iSup_mono fun _ => ?_))
   exact le_iSup_of_le (e y) (le_iSup_of_le (Function.leftInverse_invFun e.injective y) le_rfl)
 
-end MeasureAt
+end Hull
 
 end
 end InfinitaryCombinatorics.Formalizations.CHBracket.Cubical

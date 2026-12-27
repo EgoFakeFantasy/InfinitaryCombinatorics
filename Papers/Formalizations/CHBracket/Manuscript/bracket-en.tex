@@ -518,6 +518,27 @@ Let $S$ denote the existence of the strong coloring in Question 10.1 and let $T=
 Both models have the same size of the continuum and satisfy $\neg\CH$. Under the same consistency hypothesis, $S$ is also independent of $\ZFC+\neg\CH$. Since both models satisfy $\neg\CH$, they disagree on the implication $\neg\CH\Rightarrow S$ itself. Thus $\ZFC$ proves neither the implication nor its negation.
 
 \clearpage
+\section*{The countable support iteration in Lean}
+The formal proof works with two presentations of the forcing of Section~2. Here is how the comparison deals with new names at successor stages and arbitrary Boolean conditions at limits.
+
+\paragraph{Addresses.}
+Write $X=2^\omega$. A condition up to a cut $\delta$ gives a continuous injection on a product of copies of $X$. Agreement of the inputs through any coordinate is equivalent to agreement of the outputs through that coordinate. At $\gamma<\delta$, with earlier inputs fixed, the first $n$ input bits determine the first $n$ output bits. There is also a countable set of slots $(\gamma,\nu)$ with $\nu<\omega_1$. At such a slot the value in $\gamma+1$ is locally constant and depends only on inputs through $\gamma$. Both the set of slots and the support of the map are countable. A refinement may reparametrize the image and must preserve all old slot values along the change of parameter.
+
+\paragraph{The successor comparison.}
+A name for a perfect tree over a condition $p$ assigns a Boolean value $b_u$ to each finite word. The value at the empty word is the regular open cone of $p$. Values decrease under extension and satisfy
+\[
+ b_u\ \le\ \bigvee_{v,w}\bigl(b_v\wedge b_w\bigr),
+\]
+where $v,w$ range over incompatible strict extensions of $u$. Fusion reads, for each $u$, either its absence or one such pair on a neighbourhood of each earlier address. Starting from the root, the chosen pairs give a continuous injection of $X$ into the branches. The lengths increase by at least one per choice. Conversely, the image of a continuous family of such injections meets a fixed cylinder on a clopen set of earlier addresses. Openness follows by retaining one witness and closedness by compactness. Inclusion of all these trees recovers inclusion of the images.
+
+At the second step even the countable domain can be new. Read a name enumerating a cover of the domain. Each entry now has finite range by compactness, so the union of the ranges is a countable ground set. Read the values on that set, assigning a default where the name is undefined. These two dense comparisons give \texttt{Plan.nextIso}, which preserves the embedding of the old algebra.
+
+\paragraph{Limits and the final assertion.}
+For a limit cut $\delta$ use nonzero threads $(b_\xi)_{\xi<\delta}$ with $\pr_{\xi,\eta}(b_\eta)=b_\xi$ whenever $\xi\le\eta<\delta$. At countable cofinality, follow a cofinal sequence, choose a continuation on every protected face, amalgamate and fuse. At uncountable cofinality use only threads induced from one earlier cut, as every countable support is bounded. The resulting isomorphism recovers $b_\xi$ as the projection of the thread cone at $\xi$ (\texttt{Plan.limit\_projects}).
+
+The theorem \texttt{CS.compatibleIso} compares any two systems satisfying this recursion at all cuts simultaneously. Transporting the Boolean interpretation fixes checked ordinals. Thus \texttt{Object.iteration\_result} identifies the old $\omega_1$ and $\kappa$ with the first and second uncountable cardinals, computes the continuum and proves the finite bound for every presentation satisfying the recursion.
+
+\clearpage
 \section*{Guide to checking the argument}
 The proof of Theorem~\ref{thm:main} ends in Section~\ref{sec:last}. Here are the main dependencies.
 \begin{itemize}
@@ -528,10 +549,13 @@ The proof of Theorem~\ref{thm:main} ends in Section~\ref{sec:last}. Here are the
 \end{itemize}
 
 \paragraph{Scope of the formalization.}
-The companion module \texttt{Formalizations.CHBracket} uses Lean 4.
-Its hypothesis supplies an actual nonprincipal $\kappa$-complete ultrafilter on an uncountable $\kappa$ in the ambient universe. The proof constructs a forcing from continuous addresses and countable partial collapse maps. The theorem \texttt{MeasureAt.two} handles arbitrary names for colorings with a fixed nonempty finite palette. Reduction modulo three omits a whole residue class. On the other side we take the product of a countably closed collapse and a finite-condition coloring forcing, so the Lean proof needs no ambient $\CH$.
+The Lean 4 module \texttt{Formalizations.CHBracket} assumes an actual nonprincipal $\kappa$-complete ultrafilter on an uncountable $\kappa$ in the ambient universe. The sentence \texttt{Object.twoColors} quantifies over every nonempty finite palette inside a model. The theorem \texttt{Object.finite\_imp\_zf} derives the failure of $S$ from this sentence in $\mathsf{ZF}$ by retracting $\omega$ onto its first three elements. For functions on unordered pairs, \texttt{Object.Unordered.finite\_imp\_class} derives omission of an entire residue class modulo three on the same set in $\mathsf{ZF}$.
 
-The theorem \texttt{Object.independence} constructs consistency proofs for both signs and proves both nonderivability statements using the YesMetaZFC calculus. It does this for $S$ over each of $T$ and $\ZFC+\neg\CH$, and for $\neg\CH\Rightarrow S$ over $\ZFC$. The equivalence of the concrete forcing with the named iteration above and the syntactic reduction of consistency in \eqref{eq:con} are outside this formalization.
+The theorem \texttt{Object.Unordered.independence} uses actual set functions on $[\omega_2]^2$. In the full graph universe, \texttt{Native.literal} and \texttt{Native.measurable\_iff} identify the question and the measurable hypothesis with their native Lean formulations.
+
+The proof of Erd\H os--Rado in \texttt{Object.ch\_homogeneous} takes place inside each model. Thus $\ZFC$ proves $S\Rightarrow\neg\CH$, and \texttt{Object.equivalence\_splits} gives independence for the biconditional as well. For two colors, \texttt{Object.binary\_iff\_notCH} proves the biconditional in $\ZFC$. It uses finite binary prefixes to count a monotone set. This verifies sharpness in the same countermodel.
+
+The positive model uses a countably closed collapse times a finite-condition coloring forcing, avoiding any ambient $\CH$ assumption. In the YesMetaZFC calculus, \texttt{Object.independence} proves consistency of both signs and both nonderivability statements for $S$ over $T$ and $\ZFC+\neg\CH$, and for $\neg\CH\Rightarrow S$ over $\ZFC$. The syntactic consistency reduction in \eqref{eq:con} is a separate metamathematical argument and remains outside the formalization.
 
 \begin{thebibliography}{9}\small
 \bibitem{TZ} S. Todor\v cevi\'c and J. Zhang, \emph{Stepping up to higher dimensions}, 2026, \href{https://arxiv.org/abs/2611.35292}{arXiv:2611.35292v1}, Sections 8 and 10.

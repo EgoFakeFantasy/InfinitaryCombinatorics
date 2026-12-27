@@ -51,7 +51,9 @@ variable [Countable I]
 
 theorem joint_fusion (p : Full D) (v : ∀ j, Varying (fun x => (F x).a j))
     (h : LocalProtection F) (used : ∀ a, Flat fun x => ∃ j, a ∈ ((F x).a j).dom) :
-    ∃ r : Family D E ⊤, r.base = p ∧ ∀ x (q : Full E) g,
+    ∃ r : Family D E ⊤, r.base = p ∧
+      (∀ R : Restriction E, (∀ x j, R.Holds ((F x).a j)) → ∀ x, R.Holds (r.tail x)) ∧
+      ∀ x (q : Full E) g,
       (∀ᶠ j in atTop, Pure g q ((F x).a j)) → Pure g q (r.tail x) := by
   have sm : (⋃ x, (F x).fusion.supp).Countable := by
     change (⋃ x, ⋃ j, ((F x).a j).supp).Countable
@@ -61,9 +63,9 @@ theorem joint_fusion (p : Full D) (v : ∀ j, Varying (fun x => (F x).a j))
     change (⋃ x, ⋃ j, ((F x).a j).dom).Countable
     rw [iUnion_comm]
     exact countable_iUnion fun j => (v j).dom.countable_union (fun _ => Plan.count _)
-  obtain ⟨r,e,k⟩ := Family.complete p (fun x => (F x).fusion) sm ct (joint F v h)
+  obtain ⟨r,e,k,d⟩ := Family.complete_restricted p (fun x => (F x).fusion) sm ct (joint F v h)
     (joint_pay F v h used)
-  exact ⟨r,e,fun x _ g u => ((F x).retain u).trans (k x g)⟩
+  exact ⟨r,e,fun R g => d R (fun x => (F x).preserves_support (g x)),fun x _ g u => ((F x).retain u).trans (k x g)⟩
 
 end Sequence
 

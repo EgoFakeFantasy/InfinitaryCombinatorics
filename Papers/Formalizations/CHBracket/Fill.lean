@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.RelativePaste
+import Formalizations.CHBracket.FusionSupport
 
 /-!
 # Completing a family to uniform domains
@@ -23,11 +24,12 @@ open Plan
 variable {n : ℕ} {S T : Finset Γ} {g : Guard Γ} {p q r : Family D E ⊤}
   {w v : Γ → Word n} {k : Γ}
 
-theorem complete (a : Full D) (t : A Λ → Full E)
+theorem complete_restricted (a : Full D) (t : A Λ → Full E)
     (small : (⋃ x, (t x).supp).Countable) (count : (⋃ x, (t x).dom).Countable)
     (co : Continuous fun z : A Λ × A Γ => (t z.1).f z.2)
     (fl : ∀ i ν, Flat fun z : A Λ × A Γ => (t z.1).pay i ν z.2) :
-    ∃ p : Family D E ⊤, p.base = a ∧ ∀ x, ∀ g, Plan.Pure g (t x) (p.tail x) := by
+    ∃ p : Family D E ⊤, p.base = a ∧ (∀ x, ∀ g, Plan.Pure g (t x) (p.tail x)) ∧
+      ∀ R : Restriction E, (∀ x, R.Holds (t x)) → (∀ x, R.Holds (p.tail x)) := by
   let w (x) : Full E :=
     { t x with
       supp := ⋃ y, (t y).supp
@@ -43,10 +45,20 @@ theorem complete (a : Full D) (t : A Λ → Full E)
       unused := fun i ν h => (t x).unused i ν (fun u => h (mem_iUnion_of_mem x u)) }
   have l (x) : w x ≤ t x :=
     ⟨subset_iUnion (fun y => (t y).supp) x,subset_iUnion (fun y => (t y).dom) x,fun y => ⟨y,rfl,fun _ _ _ => rfl⟩⟩
+  have ok (R : Restriction E) (h : ∀ x, R.Holds (t x)) (x) : R.Holds (w x) :=
+    ⟨iUnion_subset (fun y => (h y).subset),(h x).outputs,(h x).payments,(h x).values⟩
   refine ⟨⟨a,w,fun _ _ => rfl,fun _ _ => rfl,co,fl⟩,rfl,fun x g =>
-    ⟨l x,fun y i _ => ?_⟩⟩
+    ⟨l x,fun y i _ => ?_⟩,ok⟩
   have e : Plan.pull (l x) y = y := (t x).chart.inj (Plan.apply_pull (l x) y)
   rw [e]
+
+theorem complete (a : Full D) (t : A Λ → Full E)
+    (small : (⋃ x, (t x).supp).Countable) (count : (⋃ x, (t x).dom).Countable)
+    (co : Continuous fun z : A Λ × A Γ => (t z.1).f z.2)
+    (fl : ∀ i ν, Flat fun z : A Λ × A Γ => (t z.1).pay i ν z.2) :
+    ∃ p : Family D E ⊤, p.base = a ∧ ∀ x, ∀ g, Plan.Pure g (t x) (p.tail x) := by
+  obtain ⟨p,h,u,_⟩ := complete_restricted a t small count co fl
+  exact ⟨p,h,u⟩
 
 theorem select (p q : Family D E ⊤) (a : Full D)
     {f g : A Λ → A Λ} (hf : Continuous f) (hg : Continuous g) {B : A Λ → Prop}

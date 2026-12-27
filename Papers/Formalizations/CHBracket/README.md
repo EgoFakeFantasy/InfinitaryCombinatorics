@@ -8,9 +8,9 @@
 
 ### 与公开稿的对应
 
-[《A Two-Color Bound for Pairs at the Second Uncountable Cardinal》](https://hexagonmath.org/2612.08403v1) 的定理 1.1 从可测基数出发。在具体偏序的布尔完备化中，配套证明对任意有限着色名字给出两色界，再对可数着色名字推出模三遗漏。在宿主可测基数假设下，`Object.independence` 证明了强着色句相对于 ZFC 加“连续统为 ℵ₂”的独立性。本目录另附可测基数版本的中英文稿。公开稿第 9 节将假设减弱为 strongly Ramsey 基数，这一步尚未形式化。
+[《A Two-Color Bound for Pairs at the Second Uncountable Cardinal》](https://hexagonmath.org/2612.08403v1) 的定理 1.1 从可测基数出发。这里收录该版本的 Lean 证明和中英文稿，覆盖论文所述迭代、所有有限着色名字的两色界和可数着色的模三遗漏。Lean 附录进一步形式化了公开稿第 9 节中从 strongly Ramsey 基数出发和只要求可数封闭性的两个版本。
 
-原问题见 Todorčević 与 Zhang 的 [Stepping up to higher dimensions](https://arxiv.org/abs/2611.35292) 第 10 节，问题 10.1。令 $R$ 表示存在一个着色 $c:[\omega_2]^2\to\omega$，使每个势为 $\aleph_1$ 的子集都出现所有自然数颜色。问题问 $\neg\mathrm{CH}\Rightarrow R$ 是否成立。
+原问题见 Todorčević 与 Zhang 的 [Stepping up to higher dimensions](https://arxiv.org/abs/2611.35292) 第 10 节，问题 10.1。用 $R$（论文中记为 $S$）表示存在一个着色 $c:[\omega_2]^2\to\omega$，使每个势为 $\aleph_1$ 的子集都出现所有自然数颜色。问题问 $\neg\mathrm{CH}\Rightarrow R$ 是否成立。
 
 [Independence.lean](Independence.lean) 的 `Object.independence` 在 Lean 的环境宇宙中假设存在一个不可数基数 $\kappa$，其初始序数上有非主的 $\kappa$ 完备超滤子。结论同时包含以下三项。每项都给出正反两种扩展的一致性，以及对应句子及其否定均不可导。
 
@@ -22,9 +22,106 @@
 
 [QuestionSentence.lean](QuestionSentence.lean) 用纯集合论语言写出 `strong`、`ch` 和 `question`。颜色关系在不同顶点上对称且唯一，子集和颜色均在模型内量化。[Statement.lean](Statement.lean) 的 `question_iff` 另行核对基础库的方括号记号。用环境宇宙中的大基数构造模型与在弱元理论中从一个一致性命题推出另一个一致性命题是两个不同目标。这里证明前者。
 
+### 原题的函数写法
+
+从 [PairResult](PairResult.lean) 的 `Object.Unordered.independence` 可以直接读出上表三项，第二项使用 YesMetaZFC 自带的 `ZFC_not_CH`。在这一写法中，着色是模型内的集合函数 $F:E\to d$，其中 $E$ 恰好由 $\omega_2$ 的二元子集组成。$A$ 见到颜色 $n$ 的条件是存在 $u\in E$ 使 $u\subseteq A$ 且 $F(u)=n$。
+
+* [PairSpace](PairSpace.lean) 和 [FunctionGraph](FunctionGraph.lean) 由对称关系得到该函数。[OrderedGraph](OrderedGraph.lean) 反向构造关系，给对角线填入任意指定颜色。[PairSpectrum](PairSpectrum.lean) 证明两种构造在每个子集上保留全部实际出现的颜色。[PairSentences](PairSentences.lean) 在 ZF 中推导出相应语句的等价性。
+* [PairIteration](PairIteration.lean) 的 `Object.Unordered.iteration` 在同一布尔代数中固定地模型 $\omega_1$ 和 $\kappa$ 的名字，处理所有有限着色函数、二色全谱和可数全谱的失败。
+* [GraphSpectrum](GraphSpectrum.lean) 的 `Native.literal` 将原题语句在 YesMetaZFC 完整小图宇宙中的真值与 [Statement](Statement.lean) 的 `Question` 对应。[GraphFinite](GraphFinite.lean) 覆盖所有 `Fin n`，[GraphStatements](GraphStatements.lean) 检查连续统和二色版本。这里用的是所有子集和所有图，见 [GraphPaint](GraphPaint.lean)。
+* [GraphMeasure](GraphMeasure.lean) 的 `Native.measurable_iff` 在同一宇宙中把 `MeasureAt` 的存在性与 YesMetaZFC 的 `Measurable_d` 逐个基数对应。`Native.independence` 可直接接受该宇宙满足“存在可测基数”的证明。
+* [RemainderMap](RemainderMap.lean) 和 [MissingClass](MissingClass.lean) 在 ZF 中对着色函数逐值取余。先固定一个 $A$ 和 $r<3$，再对模型中的每个 $q\in\omega$ 证明 $3q+r$ 没有出现。[GraphResidues](GraphResidues.lean) 的 `Native.literal_residues` 核对这个量词次序。[ExactCounterexample](ExactCounterexample.lean) 的 `Object.Unordered.counterexample` 汇总同一模型中的连续统、二色全谱、有限着色两色界、模三遗漏和可数全谱的失败。
+
+### 直接核对原题和两个模型
+
+[EdgeImages](EdgeImages.lean) 将 $[X]^2$ 写成 `{p : Set X // p.encard = 2}`，$[A]^2$ 是其中满足 $p\subseteq A$ 的元素。用 `EdgeImages.question_on_pairs` 可以直接读出 $f[[A]^2]=\omega$。`uncountable_iff` 对同一个 $f$ 证明，只检验大小为 $\aleph_1$ 的集合等价于检验全部不可数集合。`finite_on_pairs` 将两色界写成像集的扩展基数不超过 $2$。
+
+[JointModels](JointModels.lean) 的 `Object.Joint.measurable` 用同一对模型证明独立性。两边都满足 YesMetaZFC 内置的非 CH 和 $2^{\aleph_0}=\aleph_2$。负面模型同时满足两色上界、二色全谱、可数全谱的失败以及模三遗漏。`Object.Joint.all_presentations` 将这些语句全部赋值为布尔代数的顶元。给定任一非零条件，可取包含它的布尔点，所得商模型满足整个负面理论。
+
+### CH 的反向推导与两色界的最优性
+
+[HartogsCH](HartogsCH.lean) 在 ZF 中证明本项目的 CH 与 YesMetaZFC 用 Hartogs 数定义的 CH 等价。可直接用 `Object.native_notCH_splits` 得到 `ZFC_not_CH kpair_convention_l` 上的独立性。
+
+* [HomogeneousSet](HomogeneousSet.lean) 在模型内证明 Erdős–Rado 定理的所需实例。对每个终点递归选取此前与它颜色相符的点。如果每份记录都可数，[HistoryRigid](HistoryRigid.lean) 证明终点由一个实数编码唯一确定。在 CH 下编码数不够，于是有一份不可数记录。固定朝向终点的颜色并选出恰好 $\aleph_1$ 个点便得到齐性集。
+* [ReverseCH](ReverseCH.lean) 的 `Object.strong_imp_notCH` 给出 $\mathrm{ZFC}\vdash R\Rightarrow\neg\mathrm{CH}$。`Object.equivalence_splits` 在可测基数假设下给出 $\neg\mathrm{CH}\Leftrightarrow R$ 在 ZFC 上的独立性。
+* 若将颜色限制为两个，结论改变。[BinarySpectrum](BinarySpectrum.lean) 的 `Object.binary_iff_notCH` 在 ZFC 中证明 $\omega_2\nrightarrow[\omega_1]^2_2$ 等价于 $\neg\mathrm{CH}$。着色比较两个二进制序列的字典序。[CutCounts](CutCounts.lean) 用有限前缀证明每个单调集可数。因此 [Object.measurable_sharp](Sharpness.lean) 在同一模型中得到二色全谱、任意有限着色的两色界及可数全谱的失败。
+
+[OverZFC](OverZFC.lean) 的 `Object.over_zfc` 只用 YesMetaZFC 的 CH 模型与本项目的乘积力迫模型，就能分别证明 $R$、有限着色的两色界和二色全谱在 ZFC 上的独立性。上表前两行额外固定了连续统的条件，此时 CH 模型不再适用。`Object.positive_background` 和 `Object.positive_question` 单列了无需大基数的结论。
+
+### 在模型内量化所有有限着色
+
+令 $F$ 表示对每个非零 $d\in\omega$，每个 $[\omega_2]^2\to d$ 的着色都有一个势为 $\aleph_1$ 的集合，其边至多使用两种颜色。
+
+* [TwoSentence](TwoSentence.lean) 的 `Object.twoColors` 用同一条纯成员关系语句表达 $F$。两个颜色可以相等。[TwoInternal](TwoInternal.lean) 先逐个验证标准数词，再用布尔值语义的全称量词规则处理内部自然数，包括可能的非标准元素。
+* [TwoModel](TwoModel.lean) 的 `Object.measurable_full` 在上述可测基数假设下给出 $\mathrm{ZFC}+2^{\aleph_0}=\aleph_2+F+\neg R$ 的一致性。
+* [Compress](Compress.lean) 和 [ThreeColors](ThreeColors.lean) 在任意 ZF 模型中用分离公理构造三色着色。原来的前三色保持不变，其余颜色都送到零。每个原先见到所有颜色的大集仍见到三色。[Consequences](Consequences.lean) 的 `Object.finite_imp_zf` 由完备性得到 $\mathrm{ZF}\vdash F\Rightarrow\neg R$。 `Object.measurable_finite_splits` 给出 $F$ 在表中三个理论下的独立性。
+
+### 论文第 2 节的迭代
+
+[IterationResult](IterationResult.lean) 的 `Object.iteration_result` 给出论文定理 1.1 的布尔值结论。参数是可测基数上的测度和任意满足下列递归规则的系统。`Object.iteration_exists` 同时给出一个实际满足规则的系统。
+
+| 截点 | 所用规则 | 比较定理 |
+| --- | --- | --- |
+| 初始 | 平凡力迫 | [CS.charts](NamedIteration.lean) |
+| $\gamma+1$ | 先取完美树名字，再取从 $\omega_1$ 到 $\gamma+1$ 的可数部分函数名字 | [Plan.nextIso 和 next_commutes](NextEquivalence.lean) |
+| 可数共尾的非零极限 | 取所有在正则投影下相容的非零布尔值列 | [Plan.limitIso 和 limit_projects](LimitEquivalence.lean) |
+| 其余非零极限 | 仅取来自某个有界初段的列 | [Plan.Threads](CutThreads.lean) |
+
+* [SacksComparison](SacksComparison.lean) 允许完美树随早先泛型变化。[CollapseComparison](CollapseComparison.lean) 也允许可数定义域是新集合。先在加强条件下逐项读取覆盖定义域的枚举，再用紧性把所有可能的值合成地模型里的一个可数集。
+* [IterationIso](IterationIso.lean) 的 `CS.compatibleIso` 同时比较所有截点的布尔完备化，保持初段的完全嵌入。[PinnedOrdinals](PinnedOrdinals.lean) 用两个固定参数核对原来的 $\omega_1$ 与 $\kappa$ 在扩张中分别成为 $\omega_1$ 和 $\omega_2$，并且 $2^{\aleph_0}=\kappa$。形式化采用布尔名字和正则投影来比较布尔完备化。
+
+### 从 strongly Ramsey 基数出发
+
+本节对应公开稿第 9 节。采用 Gitman 的 [Ramsey-like cardinals](https://arxiv.org/abs/0801.4723) 定义 1.4 的单参数表述。[RamseyEmbedding](RamseyEmbedding.lean) 对每一个 $A\subseteq\kappa$ 要求一个包含 $A$ 的传递 $\kappa$ 模型和一个临界点为 $\kappa$、保持 $\kappa$ 的幂集的初等嵌入。源模型在外部对长度小于 $\kappa$ 的序列封闭。[World](World.lean) 列出不含幂集的公理和收集模式，源模型另有良序原则。
+
+[RamseyParameter](RamseyParameter.lean) 和 [RamseyGraphs](RamseyGraphs.lean) 把所需函数图统一编码到一个子集里。[RamseyTrace](RamseyTrace.lean) 用幂集保持取回测度的迹。[RamseyHulls](RamseyHulls.lean) 得到足够多的局部测度。对每个具体着色名字，[FiniteColors](FiniteColors.lean) 选取能同时处理所需测试的一个模型。模型可以随名字变化。
+
+[RamseyResult](RamseyResult.lean) 的 `Object.ramsey_independence` 证明上表中的三项结论。`Object.ramsey_iteration`、`Object.ramsey_full` 和 `Object.ramsey_finite_splits` 分别给出迭代定理、联合反例的一致性和两色界的独立性。[RamseySharpness](RamseySharpness.lean) 同时证明了反例中的两色界最优，并给出等价式和内置 CH 语句下的独立性。
+
+[RamseySharpness](RamseySharpness.lean) 的 `Object.Unordered.ramsey_independence`、`Object.Unordered.ramsey_counterexample` 和 `Object.Unordered.ramsey_iteration` 直接处理无序对上的函数，并在同一扩张中给出整类模三遗漏。
+
+### 仅用可数封闭性
+
+[LocalMeasures](LocalMeasures.lean) 中的 `Ramsey.SectionNine` 对每个 $a\in H(\kappa^+)$ 要求一个大小为 $\kappa$、包含 $a,\kappa,V_\kappa$ 的传递模型。它满足含收集的 $\mathsf{ZFC}^-$ 和良序原则，对外部 $\omega$ 序列封闭，并带有非主、内部 $\kappa$ 完备、内部正规且弱顺从的测度。[ModelMeasure](ModelMeasure.lean) 要求每个测度一集合属于源模型。完备性和取迹只对图属于源模型的序列量化。[LocalResult](LocalResult.lean) 给出 `Object.Unordered.sectionNine`、`sectionNine_independence` 和 `local_exists`。
+
+证明还给出较弱的充分条件 `Ramsey.LocalMeasures`。保留强不可达性、参数、传递性、公理、可数封闭性和弱顺从的内部完备测度。证明不使用源模型的大小、$V_\kappa$ 的成员资格、额外的良序原则或正规性。
+
+1. [CountableWorld](CountableWorld.lean) 把可数序列封闭性用于任意可数序型。[InternalRows](InternalRows.lean) 用收集把内部二元关系的截面排成序列。[MeasureRows](MeasureRows.lean) 把取迹与完备性应用到这些序列上。
+2. [MeasuredTables](MeasuredTables.lean) 先在模型内标记表中所有测度一的行。对于外部选定的少于 $\kappa$ 行，正则性给出行号的共同上界。只交这个界以下所有已标记的行就够了。
+3. [RowFamilies](RowFamilies.lean) 区分逐点等式与模测度相等。后者可以在内层提升前代换。外层取交使用逐点相等的行。[StarTables](StarTables.lean) 把统一的代表元表和共同的坐标集联系起来。[OfferTests](OfferTests.lean) 验证外层的精确判定表。
+4. [FusionSupport](FusionSupport.lean)、[HistoryFusion](HistoryFusion.lean) 在极限步保持共同的坐标限制。[DiagonalGround](DiagonalGround.lean) 对每个实际阶段的全部未结束目标同时保持这个性质。[HitTables](HitTables.lean) 和 [Hits](Hits.lean) 用同一张表处理所有命中下界。
+
+### 第 9.1 节的参数与 $\omega_1$-Ramsey 表述
+
+[RankParameter](RankParameter.lean) 的 `sectionNine_of_strong` 从 Gitman 的 strongly Ramsey 假设推出第 9.1 节的全部条件。不可达性给出 $|V_\kappa|=\kappa$，故可把 $a$ 和 $V_\kappa$ 一起编码。[HereditaryParameter](HereditaryParameter.lean) 用 $\kappa$ 到传递覆盖的满射把成员关系编码成一个子集。[CollectCollapse](CollectCollapse.lean) 和 [WorldCollapse](WorldCollapse.lean) 在不假定幂集公理的源模型内收集部分递归的图，恢复指定元素。
+
+[Holy 与 Schlicht 的论文](https://arxiv.org/abs/1710.10043) 给出了 $\alpha$-Ramsey 的若干等价表述。下表列出这里用于 $\alpha=\omega_1$ 的两个版本。每个版本都在任意高处选取正则 $\theta$，对该高度的所有 $A\subseteq\kappa$ 使用同一个 $H(\theta)$。每个 $A$ 都属于某个大小为 $\kappa$ 的初等子模型 $M$，其中 $\kappa+1\subseteq M$，且 $M$ 对外部 $\omega$ 序列封闭。允许 $M$ 不传递。
+
+| 入口 | 见证 |
+| --- | --- |
+| [OmegaOneRamsey](PartEmbedding.lean) | 采用定义 5.1 的传递目标表述。初等嵌入固定 $\kappa$ 以下的序数，移动 $\kappa$，源与目标拥有相同的 $\kappa$ 子集。 |
+| [OmegaOneRamseyFilter](HolySchlicht.lean) | 采用定理 5.5(b) 中的正规滤子条件。弱顺从性只取具有模型内满射的族。良基性在内部函数的代表元上检查，见 [FilterUltrapower](FilterUltrapower.lean)。 |
+
+[OmegaEquivalence](OmegaEquivalence.lean) 的 `omegaOne_iff_filter` 证明表中两种形式等价。它的范围限于表中给出的条件。
+
+1. [PartWorld](PartWorld.lean)、[PartClosure](PartClosure.lean) 构造传递坍缩，检验可数封闭性。[HostPairing](HostPairing.lean) 从 $H(\theta)$ 转移配对公式的真值。[HostOrders](HostOrders.lean) 转移良序。
+2. 从嵌入出发，[SeedMeasure](SeedMeasure.lean) 在传递模型上取种子 $\kappa$ 导出的测度。[ReturnFilter](ReturnFilter.lean) 将正规滤子和弱顺从性传回原来的 $M$。
+3. 从滤子出发，[FamilyMeasure](FamilyMeasure.lean) 得到传递坍缩上的测度。[InternalSelection](InternalSelection.lean) 用收集和内部良序选取见证。[PowerLos](PowerLos.lean) 验证受限超幂的 Łoś 定理。[PowerFixed](PowerFixed.lean) 和 [PowerTrace](PowerTrace.lean) 分别验证临界点与幂集保持。
+4. [ParameterNine](ParameterNine.lean) 分别从表中的假设推出第 9.1 节的条件。[OmegaResult](OmegaResult.lean) 的 `Object.Unordered.omegaOne_iteration`、`omegaOne_independence`、`filter_iteration` 和 `filter_independence` 给出无序对上的迭代和独立性结论。
+
+[MeasureToOmega](MeasureToOmega.lean) 从可测性构造上述两种见证。[RamseyComparison](RamseyComparison.lean) 的 `Cubical.IsMeasurable.all_sources` 汇总同一基数上的各项推论。这里没有比较 strongly Ramsey 与 $\omega_1$-Ramsey 两个假设的相对强度。
+
+### 从可测性得到嵌入
+
+[MeasureToRamsey](MeasureToRamsey.lean) 的 `Cubical.IsMeasurable.stronglyRamsey` 证明同一个可测基数满足上面的嵌入定义。更一般地，`MeasureAt.reflect` 允许把 $H(\kappa^+)$ 的任意一个元素作为参数。此处只证明这一方向。
+
+1. [HereditaryTheory](HereditaryTheory.lean) 在 $H(\kappa^+)$ 中验证公理。[Samples](Samples.lean) 同时闭合源模型的元素和超幂的代表函数，每个函数在 $\kappa$ 上的迹都放回源模型。
+2. [RestrictedLos](RestrictedLos.lean) 对 YesMetaZFC 的公式作归纳。[DiagonalEmbedding](DiagonalEmbedding.lean) 把结果分别用于常值代表和一般代表，得到初等嵌入。
+3. [MeasuredCollapse](MeasuredCollapse.lean) 用可数完备性排除无穷下降链。[CriticalPoint](CriticalPoint.lean) 选择像中最小的非常值序数代表，因此不要求测度正规。[PowerPreservation](PowerPreservation.lean) 用分离和预先闭合的迹证明两个模型在 $\kappa$ 上的子集完全相同。
+
 ### 证明导航
 
-* [Measure](Measure.lean)、[Chain](Chain.lean)、[Collapse](Collapse.lean) 和 [NewContinuum](NewContinuum.lean) 处理基数、链条件、坍缩与连续统。[Plan](Plan.lean) 和 [Family](Bundle.lean) 使用连续地址和可数支撑直接定义偏序。证明只需该偏序自身的性质。此处未形式化它与手稿第 2 节所述迭代的等价性。
+* [Measure](Measure.lean)、[Chain](Chain.lean)、[Collapse](Collapse.lean) 和 [NewContinuum](NewContinuum.lean) 处理基数、链条件、坍缩与连续统。[Plan](Plan.lean) 和 [Family](Bundle.lean) 使用连续地址和可数支撑直接定义偏序。
 * [PureTransfer](PureTransfer.lean)、[Palette](Palette.lean)、[Limits](Limits.lean) 和 [Graph](Graph.lean) 将两次提升得到的有限约束化为匹配历史上的两色界。[HistoryFusion](HistoryFusion.lean)、[Play](Play.lean) 和 [Hits](Hits.lean) 处理长为 $\omega_1$ 的构造、融合与选择。
 * [FiniteColors](FiniteColors.lean) 和 [Residues](Residues.lean) 在布尔完备化中对任意有限着色名字给出两色界，再对可数着色在同一大集上省去一个完整的模三剩余类。[MeasurableModel](MeasurableModel.lean) 将遗漏颜色的结论送入 YesMetaZFC。
 * [ProductModel](ProductModel.lean) 以可数闭坍缩和有限条件着色的乘积得到 $R$。这一侧无需大基数或环境宇宙的 CH 假设。[SentenceModels](SentenceModels.lean) 把两个构造放到同一语句下比较。
@@ -33,13 +130,97 @@
 
 ### Relation to the public preprint
 
-The companion manuscripts here cover the measurable-cardinal argument in [*A Two-Color Bound for Pairs at the Second Uncountable Cardinal*](https://hexagonmath.org/2612.08403v1). For the measurable-cardinal case of §1, the Lean development proves the two-colour bound for all finite colouring names in the Boolean completion of a concrete forcing and derives omission of a residue class for countable colourings. The object-language statements concern the continuum and the strong colouring relation. The reduction to a strongly Ramsey cardinal in §9 of the public preprint remains unformalized.
+The companion manuscripts here cover the measurable-cardinal argument in [*A Two-Color Bound for Pairs at the Second Uncountable Cardinal*](https://hexagonmath.org/2612.08403v1). For the measurable-cardinal case of §1, the Lean development proves the two-colour bound for all finite colouring names in the Boolean completion of a concrete forcing and derives omission of a residue class for countable colourings. The comparison covers every stage of the iteration. The object language quantifies over all internal finite palettes and all colourings. The Lean supplement below covers the strongly Ramsey and countably closed cases of §9.
 
-Todorčević and Zhang ask in [Stepping up to higher dimensions](https://arxiv.org/abs/2611.35292), §10, Question 10.1, whether failure of CH implies that a single colouring of pairs from $\omega_2$ by natural numbers takes every colour on every subset of size $\aleph_1$. Write $R$ for the existence of such a colouring.
+Todorčević and Zhang ask in [Stepping up to higher dimensions](https://arxiv.org/abs/2611.35292), §10, Question 10.1, whether failure of CH implies that a single colouring of pairs from $\omega_2$ by natural numbers takes every colour on every subset of size $\aleph_1$. Write $R$ for the existence of such a colouring, denoted by $S$ in the paper.
 
 Assuming an uncountable cardinal carrying a nonprincipal cardinal-complete ultrafilter in the ambient Lean universe, `Object.independence` gives consistency of each sign and nonderivability of both signs for each row of the table above. The first two rows concern $R$ and the last concerns the implication. The project uses the actual YesMetaZFC derivation relation. The hypothesis supplies a measure in the metatheory. A proof from the syntactic consistency of a large-cardinal theory alone would require a further formalization.
 
-The negative model uses a countably supported forcing of continuous charts and countable partial collapse maps. The argument establishes its required properties directly. The equivalence of this presentation to the iteration in §2 of the manuscript lies outside the Lean development. Two lifts, finite decisions, fusion, and the closed-graph selection argument bound every finite colouring name by two colours on a set of size $\aleph_1$. Reduction modulo three omits a whole residue class for countably many colours. The positive model uses a countably closed collapse times a finite-condition colouring. It requires no ambient CH assumption. Both models satisfy $2^{\aleph_0}=\aleph_2$.
+The negative model uses a countably supported forcing of continuous charts and countable partial collapse maps. The argument establishes its required properties directly. Two lifts, finite decisions, fusion, and the closed-graph selection argument bound every finite colouring name by two colours on a set of size $\aleph_1$. Reduction modulo three omits a whole residue class for countably many colours. The positive model uses a countably closed collapse times a finite-condition colouring. It requires no ambient CH assumption. Both models satisfy $2^{\aleph_0}=\aleph_2$.
+
+### Functions on unordered pairs
+
+[Object.Unordered.independence](PairResult.lean) gives the three rows for actual set functions in the model, using YesMetaZFC's `ZFC_not_CH` for the second row. The domain $E$ consists of exactly the two-element subsets of $\omega_2$. A set $A$ sees colour $n$ if some $u\in E$ satisfies $u\subseteq A$ and $F(u)=n$.
+
+* [FunctionGraph](FunctionGraph.lean) constructs the function from the symmetric relation. [OrderedGraph](OrderedGraph.lean) goes in the other direction, filling the diagonal with a chosen colour. [PairSpectrum](PairSpectrum.lean) checks the colours on every subset. [PairSentences](PairSentences.lean) proves the equivalences in ZF.
+* [Object.Unordered.iteration](PairIteration.lean) fixes the check names for $\omega_1$ and $\kappa$ and treats all finite colouring functions, the binary spectrum and failure of the countable spectrum in one Boolean algebra.
+* In YesMetaZFC's full small graph universe, [Native.literal](GraphSpectrum.lean) identifies the question sentence with `Question` from [Statement](Statement.lean). The comparison covers [all maps](GraphPaint.lean), all subsets, [every finite palette](GraphFinite.lean), [the continuum and the binary case](GraphStatements.lean). [Native.measurable_iff](GraphMeasure.lean) identifies `IsMeasurable` with YesMetaZFC's `Measurable_d` in that universe, cardinal by cardinal. `Native.independence` takes truth of the measurable-cardinal sentence in this full universe as its hypothesis.
+* [RemainderMap](RemainderMap.lean) and [MissingClass](MissingClass.lean) derive omission of an entire residue class in ZF. They fix one $A$ and one $r<3$ before quantifying over $q\in\omega$ in the model. [Native.literal_residues](GraphResidues.lean) checks that every $3q+r$ is absent on that set. [Object.Unordered.counterexample](ExactCounterexample.lean) puts this conclusion, the continuum value, the binary spectrum, the finite bound and failure of the countable spectrum in one model.
+
+### Checking the original quantifiers and the joint theories
+
+[EdgeImages](EdgeImages.lean) uses `{p : Set X // p.encard = 2}` for $[X]^2$. The domain $[A]^2$ consists of those pairs contained in $A$. In `EdgeImages.question_on_pairs` the spectrum is the ordinary image $f[[A]^2]$. For each fixed $f$, `uncountable_iff` proves that testing sets of size $\aleph_1$ suffices to test every uncountable set. In `finite_on_pairs` the extended cardinality of the image is at most $2$.
+
+[JointModels](JointModels.lean) proves `Object.Joint.measurable` with the same two models for both separations. Both satisfy the built-in negation of CH and $2^{\aleph_0}=\aleph_2$. The negative theory includes the finite bound, binary sharpness, failure of the countable spectrum and omission of an entire residue class. By `Object.Joint.all_presentations` each sentence of this theory has Boolean value one. Every nonzero condition belongs to a Boolean point whose quotient satisfies the entire theory.
+
+### The reverse implication and sharpness
+
+[HartogsCH](HartogsCH.lean) proves in ZF that our CH agrees with the Hartogs formulation in YesMetaZFC. Use `Object.native_notCH_splits` for the result over `ZFC_not_CH kpair_convention_l`.
+
+* [HomogeneousSet](HomogeneousSet.lean) proves the required instance of Erdős–Rado internally. For each terminal vertex, recursively select earlier vertices agreeing with its colours on previous selections. If all histories are countable, a real code [determines the terminal vertex](HistoryRigid.lean). Under CH there are too few codes. In an uncountable history, fix a colour towards the terminal and take exactly $\aleph_1$ vertices in that fibre.
+* [ReverseCH](ReverseCH.lean) obtains $\mathrm{ZFC}\vdash R\Rightarrow\neg\mathrm{CH}$ in `Object.strong_imp_notCH`. Under the measurable hypothesis, `Object.equivalence_splits` gives independence of the biconditional $\neg\mathrm{CH}\Leftrightarrow R$ over ZFC.
+* For two colours, [Object.binary_iff_notCH](BinarySpectrum.lean) proves in ZFC that $\omega_2\nrightarrow[\omega_1]^2_2$ is equivalent to $\neg\mathrm{CH}$. The colouring compares binary sequences in lexicographic order. [CutCounts](CutCounts.lean) uses finite prefixes to show that every monotone set is countable. [Object.measurable_sharp](Sharpness.lean) obtains the binary spectrum, the bound of two for every finite palette and the failure of the countable spectrum in one model.
+
+Over ZFC alone, [Object.over_zfc](OverZFC.lean) uses the CH model from YesMetaZFC and the product model to prove independence of each of $R$, the finite two-colour bound and the binary spectrum. The first two rows of the table impose a background that rules out the CH model. See `Object.positive_background` and `Object.positive_question` for the remaining conclusions that need no large cardinal.
+
+### The finite bound in the object language
+
+Write $F$ for the assertion that every colouring of $[\omega_2]^2$ with any nonzero finite number of colours admits a subset of size $\aleph_1$ using at most two colours. The witnesses may coincide. [TwoSentence](TwoSentence.lean) encodes $F$ as a single sentence, `Object.twoColors`. [TwoInternal](TwoInternal.lean) uses the Boolean semantics of bounded quantification to pass from the individual numerals to every internal natural number. Under the measurable hypothesis, [TwoModel](TwoModel.lean) proves consistency of $\mathrm{ZFC}+2^{\aleph_0}=\aleph_2+F+\neg R$ in `Object.measurable_full`.
+
+Within any model of ZF, [Compress](Compress.lean) constructs the graph of a retraction to the first three colours by separation. A set witnessing all colours still sees all three. [Consequences](Consequences.lean) uses [completeness](LargeModels.lean) to obtain $\mathrm{ZF}\vdash F\Rightarrow\neg R$ in `Object.finite_imp_zf`. Thus the model of $R$ also refutes $F$. The theorem `Object.measurable_finite_splits` proves independence of $F$ over each of the three background theories in the table.
+
+### Comparing the iteration in §2
+
+[IterationResult](IterationResult.lean) proves the Boolean version of Theorem 1.1 for **every** system satisfying [CS.Iterates](NamedIteration.lean), and supplies a witness to those rules. The first forcing is trivial. At a successor, [Plan.nextIso](NextEquivalence.lean) compares the chart algebra with the two-step construction using all perfect-tree names and then all names for countable partial maps from $\omega_1$ to $\gamma+1$. Both the [tree](SacksComparison.lean) and the [domain](CollapseComparison.lean) may be new. At limits, [Plan.limit_projects](LimitEquivalence.lean) recovers the coordinates of a thread by regular projection. At countable cofinality all coherent nonzero threads are allowed. At other nonzero limits we take those induced from a bounded stage.
+
+[CS.compatibleIso](IterationIso.lean) compares all the Boolean completions simultaneously and respects their complete embeddings. [PinnedOrdinals](PinnedOrdinals.lean) fixes the check names of the old $\omega_1$ and $\kappa$ under this comparison. The theorem `Object.iteration_result` proves that these ordinals are the first and second uncountable cardinals, that $2^{\aleph_0}=\kappa$, and that the two-colour bound holds. It gives both the bound on arbitrary names with a fixed finite palette and the single internal sentence quantifying over all nonempty finite palettes.
+
+### A strongly Ramsey starting point
+
+The Lean supplement uses the single-parameter formulation of Gitman's [Ramsey-like cardinals](https://arxiv.org/abs/0801.4723), Definition 1.4. For each subset of $\kappa$, [RamseyEmbedding](RamseyEmbedding.lean) requires a transitive $\kappa$-model containing that subset and an elementary embedding with critical point $\kappa$ preserving the subsets of $\kappa$. The source is closed under external sequences of every ordinal length below $\kappa$. [World](World.lean) lists the axioms, including collection and full separation. The source also satisfies the well-order principle.
+
+The [parameter](RamseyParameter.lean) encodes many [graphs](RamseyGraphs.lean) at once. Power-set preservation supplies the [trace](RamseyTrace.lean) needed for the local measures in [RamseyHulls](RamseyHulls.lean). In [FiniteColors](FiniteColors.lean) the model is chosen after the colouring name is fixed. The theorem [Object.ramsey_independence](RamseyResult.lean) recovers all three rows. The same hypothesis yields `Object.ramsey_iteration`, `Object.ramsey_full` and `Object.ramsey_finite_splits`. [RamseySharpness](RamseySharpness.lean) proves sharpness and the versions using the biconditional and the built-in CH sentence. The linked manuscripts present the measurable-cardinal version.
+
+For functions on unordered pairs, `Object.Unordered.ramsey_independence`, `Object.Unordered.ramsey_counterexample` and `Object.Unordered.ramsey_iteration` in [RamseySharpness](RamseySharpness.lean) give the same independence results and omission of a whole residue class.
+
+### Countably closed sources
+
+The predicate `Ramsey.SectionNine` in [LocalMeasures](LocalMeasures.lean) requests, for every $a\in H(\kappa^+)$, a transitive model of size $\kappa$ containing $a,\kappa,V_\kappa$. It satisfies $\mathsf{ZFC}^-$ with collection and the well-order principle. It is closed under external $\omega$-sequences and carries a nonprincipal, internally $\kappa$-complete, internally normal, weakly amenable measure. The positive sets in [ModelMeasure](ModelMeasure.lean) belong to the source. Completeness and the trace operation quantify only over sequences whose graphs belong to the source. See `Object.Unordered.sectionNine`, `sectionNine_independence` and `local_exists` in [LocalResult](LocalResult.lean).
+
+The weaker sufficient condition `Ramsey.LocalMeasures` retains inaccessibility, the parameter, transitivity, the axioms, countable closure and the weakly amenable internally complete measure. The proof dispenses with the size of the source, the presence of $V_\kappa$, the extra well-order principle and normality.
+
+1. [CountableWorld](CountableWorld.lean) handles all countable order types. [InternalRows](InternalRows.lean) uses collection to code the sections of an internal binary relation as a sequence. [MeasureRows](MeasureRows.lean) applies the measure laws to these sequences.
+2. [MeasuredTables](MeasuredTables.lean) marks the positive rows internally. Regularity bounds the indices of fewer than $\kappa$ externally selected rows. Intersecting all marked rows below that bound suffices.
+3. [RowFamilies](RowFamilies.lean) distinguishes pointwise equality from equality modulo the measure. The latter suffices before the inner lift. The outer intersection needs exact rows. [StarTables](StarTables.lean) relates uniform representatives to common coordinate sets. [OfferTests](OfferTests.lean) proves the exact statement for the outer tests.
+4. [FusionSupport](FusionSupport.lean) and [HistoryFusion](HistoryFusion.lean) preserve common coordinate restrictions at limits. [DiagonalGround](DiagonalGround.lean) maintains them for all remaining targets at each stage. [HitTables](HitTables.lean) and [Hits](Hits.lean) treat all bounds on hits by one table.
+
+### Hereditary parameters and the $\omega_1$-Ramsey hypotheses
+
+The theorem `sectionNine_of_strong` in [RankParameter](RankParameter.lean) gives all three conditions of §9.1 from Gitman's strongly Ramsey hypothesis. Inaccessibility gives $|V_\kappa|=\kappa$, so one can encode $a$ and $V_\kappa$ together. [HereditaryParameter](HereditaryParameter.lean) codes membership on a transitive cover by one subset of $\kappa$. [CollectCollapse](CollectCollapse.lean) and [WorldCollapse](WorldCollapse.lean) recover its elements by collecting partial recursion graphs inside the source without using power set.
+
+[Holy and Schlicht](https://arxiv.org/abs/1710.10043) give several characterizations of $\alpha$-Ramseyness. The two versions used here specialize to $\alpha=\omega_1$. For arbitrarily large regular $\theta$, one host $H(\theta)$ works for all $A\subseteq\kappa$. Each $A$ belongs to an elementary submodel $M$ of size $\kappa$ containing $\kappa+1$ as a subset and closed under external $\omega$-sequences. The source may be nontransitive.
+
+| Entry | Witness |
+| --- | --- |
+| [OmegaOneRamsey](PartEmbedding.lean) | The transitive-target formulation of Definition 5.1. The elementary embedding fixes the ordinals below $\kappa$, moves $\kappa$ and preserves the subsets of $\kappa$. |
+| [OmegaOneRamseyFilter](HolySchlicht.lean) | The normal filter condition from Theorem 5.5(b). Weak amenability is restricted to families equipped with an internal surjection. [FilterUltrapower](FilterUltrapower.lean) checks well-foundedness on representatives. |
+
+The theorem `omegaOne_iff_filter` in [OmegaEquivalence](OmegaEquivalence.lean) proves equivalence for these two formulations.
+
+1. [PartWorld](PartWorld.lean) and [PartClosure](PartClosure.lean) construct the transitive collapse and verify countable closure. [HostPairing](HostPairing.lean) transfers the pairing test from $H(\theta)$. [HostOrders](HostOrders.lean) transfers well-orders.
+2. Starting with an embedding, [SeedMeasure](SeedMeasure.lean) derives a measure using the seed $\kappa$. [ReturnFilter](ReturnFilter.lean) transports normality and weak amenability to the original $M$.
+3. Starting with a filter, [FamilyMeasure](FamilyMeasure.lean) gives a measure on the collapse. [InternalSelection](InternalSelection.lean) uses collection and a well-order in the source to select witnesses. [PowerLos](PowerLos.lean) proves Łoś for the restricted ultrapower. [PowerFixed](PowerFixed.lean) and [PowerTrace](PowerTrace.lean) verify the critical point and power-set preservation.
+4. [ParameterNine](ParameterNine.lean) derives the hypotheses in §9.1 separately from each formulation. See `Object.Unordered.omegaOne_iteration`, `omegaOne_independence`, `filter_iteration` and `filter_independence` in [OmegaResult](OmegaResult.lean) for the iteration and independence statements on unordered pairs.
+
+[MeasureToOmega](MeasureToOmega.lean) constructs both kinds of witnesses from a measurable cardinal. The theorem `Cubical.IsMeasurable.all_sources` in [RamseyComparison](RamseyComparison.lean) collects the implications at a single cardinal. This development makes no comparison between strongly Ramsey and $\omega_1$-Ramsey cardinals.
+
+### From a measure to an embedding
+
+[MeasureToRamsey](MeasureToRamsey.lean) proves `Cubical.IsMeasurable.stronglyRamsey` at the same cardinal. More generally, `MeasureAt.reflect` lets the source contain any prescribed member of $H(\kappa^+)$. This proves one implication between the hypotheses.
+
+1. [HereditaryTheory](HereditaryTheory.lean) checks the axioms in $H(\kappa^+)$. [Samples](Samples.lean) closes the source and a family of representatives together, putting the trace of each representative back in the source.
+2. [RestrictedLos](RestrictedLos.lean) proves Łoś's theorem for these families by induction on the YesMetaZFC formulas. [DiagonalEmbedding](DiagonalEmbedding.lean) applies it to both families to prove elementarity.
+3. [MeasuredCollapse](MeasuredCollapse.lean) rules out infinite descent by countable completeness. [CriticalPoint](CriticalPoint.lean) selects a minimal nonconstant ordinal representative, without assuming normality. [PowerPreservation](PowerPreservation.lean) uses separation and the traces to prove that the two models have the same subsets of $\kappa$.
 
 ## 检验 / Verification
 

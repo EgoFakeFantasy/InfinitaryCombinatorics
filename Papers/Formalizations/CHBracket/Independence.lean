@@ -50,6 +50,13 @@ theorem split_theories (neg : ∃ M : Structure.{1}, Setting M ∧ ¬ M.Satisfie
     split_of_models m.zfc n.zfc ((question_iff_at M.nonempty.some).mpr fun _ => yes)
       (fun h => no ((question_iff_at N.nonempty.some).mp h n.larger))⟩
 
+theorem hull_independence {κ : Cardinal.{0}} (h : HasHulls κ) :
+    Splits (add continuumTwo ZFC) strong ∧ Splits (add notCH ZFC) strong ∧
+    Splits ZFC question := by
+  obtain ⟨M⟩ := h.witness
+  let := M.botStructure
+  exact split_theories (negative_model (hull_truth M))
+
 theorem independence {κ : Cardinal.{0}} (h : IsMeasurable κ) :
     Splits (add continuumTwo ZFC) strong ∧ Splits (add notCH ZFC) strong ∧
     Splits ZFC question := split_theories (no_model h)

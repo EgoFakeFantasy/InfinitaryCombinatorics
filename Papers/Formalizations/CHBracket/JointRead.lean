@@ -68,8 +68,8 @@ theorem Coordinates.pattern_view [OrderBot Λ] (K : Coordinates Λ) {U : Finset 
   funext i
   exact congrArg _ (K.put_view _ _ (h i.property))
 
-namespace MeasureAt
-variable {κ : Cardinal.{0}} (M : MeasureAt κ) [OrderBot (Stage κ)]
+namespace Hull
+variable {κ : Cardinal.{0}} (M : Hull κ) [OrderBot (Stage κ)]
 
 namespace Record
 variable {M} {V : C → M.SquareB} (d : M.Record V) (K : Coordinates M.Later)
@@ -130,7 +130,7 @@ theorem uses (inc : ∀ n, ↑(d.guard n) ⊆ K.support)
   exact (d.decides n _ _ _ diff).choose_spec
 
 end Record
-end MeasureAt
+end Hull
 
 end
 end InfinitaryCombinatorics.Formalizations.CHBracket.Cubical

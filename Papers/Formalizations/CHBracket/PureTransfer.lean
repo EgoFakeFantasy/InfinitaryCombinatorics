@@ -35,8 +35,8 @@ theorem face_le (p : Family D E ⊤) (a : Assignment S n) : p.face S a ≤ p :=
 
 end Family
 
-namespace MeasureAt
-variable {κ : Cardinal.{0}} (M : MeasureAt κ) [OrderBot (Stage κ)]
+namespace Hull
+variable {κ : Cardinal.{0}} (M : Hull κ) [OrderBot (Stage κ)]
 
 variable {n : ℕ} {S : Finset M.Later}
 
@@ -44,8 +44,10 @@ def Accomplishes (q : M.Star) (b : Assignment S n → Stage κ → M.C)
     (i : Stage κ) (p : P κ) : Prop :=
   ∃ t : M.Star, t.base = p ∧ Family.Pure (S,n) q t ∧ ∀ a, cone (t.face S a) ≤ b a i
 
+variable [M.Prepared] [M.Basic] [M.Replacements] [M.Levels]
+
 theorem pure_transfer (q : M.Star) (b : Assignment S n → Stage κ → M.C)
-    (r : M.Star) (eq : r.base = q.base)
+    (good : ∀ a, M.CodedEvent (b a)) (r : M.Star) (eq : r.base = q.base)
     (h : ∀ a, cone (⟨r,q.face S a,eq⟩ : M.Square ⊤) ≤ M.second (b a)) :
     cone r ≤ M.H (fun i => certified (M.Accomplishes q b i)) := by
   obtain ⟨F,leaves,finish⟩ := Family.assemble q S (n := n) (stamp S)
@@ -59,7 +61,7 @@ theorem pure_transfer (q : M.Star) (b : Assignment S n → Stage κ → M.C)
       Sync.ext rfl (Family.face_stamp q w).symm
     rw [same]
     exact h _
-  refine (M.transfer F b r e ready).trans (M.reflects.mpr (Eventually.of_forall fun i => ?_))
+  refine (M.transfer F b good r e ready).trans (M.respects (Eventually.of_forall fun i => ?_))
   refine iSup_le fun p => iSup_le fun h => certify (D := M.Accomplishes q b i) ?_
   obtain ⟨y,hy,u⟩ := h
   obtain ⟨t,l,ey,all⟩ := finish (fun a => b a i) y u
@@ -68,7 +70,7 @@ theorem pure_transfer (q : M.Star) (b : Assignment S n → Stage κ → M.C)
   rw [stamp_full] at ok
   exact ok
 
-end MeasureAt
+end Hull
 
 end
 end InfinitaryCombinatorics.Formalizations.CHBracket.Cubical

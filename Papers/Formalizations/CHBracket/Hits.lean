@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.Targets
+import Formalizations.CHBracket.HitTables
 import Formalizations.CHBracket.Incidence
 import Formalizations.CHBracket.LiftGraph
 import Formalizations.CHBracket.DiagonalGround
@@ -18,12 +19,14 @@ noncomputable section
 variable {Λ : Type} [LinearOrder Λ]
 open Cardinal
 
-namespace MeasureAt
-variable {κ : Cardinal.{0}} (M : MeasureAt κ) [OrderBot (Stage κ)]
+namespace Hull
+variable {κ : Cardinal.{0}} (M : Hull κ) [OrderBot (Stage κ)]
 open Forcing.Boolean Family Plan
 
 variable {M} (p : M.Star) (K : Coordinates M.Later) (L : Layout K.schedule)
   (w : OmegaOne → Vertex (κ := κ) p.base)
+
+variable [M.Prepared]
 
 def hit (z : Bits (B κ)) (η : OmegaOne) : B κ :=
   ⨆ x : (w η).parts, cone x.val.1 ⊓ meetsGraph (M.label p K x.val.2) z (sheet L)
@@ -35,6 +38,8 @@ variable (v : OmegaOne → Tests → B κ)
 
 def realizes : Prop :=
   ∀ η, ∀ x ∈ (w η).parts, cone x.1 ≤ target p K L v η x.2
+
+variable [M.Basic] [M.Signals] [M.ClosedEvents]
 
 theorem past_bound (hv : PartitionName v)
     (often : ∀ V ν, (⨆ η : Ici ν, v η.val V) = ⊤)
@@ -57,21 +62,35 @@ theorem past_bound (hv : PartitionName v)
   have part : cone r ≤ M.H (fun _ => cone x.1) := by
     rw [M.constant_event,M.base_iff,e]
     exact cone_mono (dc.trans cx)
-  refine ⟨r,rq.trans k,(M.lift_and part meets).trans (M.reflects.mpr
+  refine ⟨r,rq.trans k,(M.lift_and part meets).trans (M.respects
     (Eventually.of_forall fun i => le_iSup_of_le η ?_))⟩
   exact le_iSup_of_le (⟨x,hx⟩ : (w η.val).parts) le_rfl
+
+variable [HasHulls κ] [M.Incidences]
+
+omit [M.ClosedEvents] in
+theorem listed_hits :
+    M.Listed (fun ν i => ⨆ η : Ici ν, hit p K L w (M.selector K i) η.val) := by
+  let I (ν : OmegaOne) := Σ η : Ici ν, ↥(w η.val).parts
+  have small (ν : OmegaOne) : #(I ν) < κ := by
+    rw [show #(I ν) = _ from mk_sigma (fun η : Ici ν => ↥(w η.val).parts)]
+    exact sum_lt_of_isRegular M.regular ((mk_subtype_le _).trans_lt (size_one.trans_lt M.large))
+      fun η => M.block_small (w η.val)
+  let f (ν : OmegaOne) (x : I ν) := (cone x.2.val.1,M.label p K x.2.val.2)
+  have u := M.listed_incidence small f (sheet L) (M.selector_good K)
+  simpa only [I,iSup_sigma,f,hit] using u
 
 theorem one_selector (hv : PartitionName v)
     (often : ∀ V ν, (⨆ η : Ici ν, v η.val V) = ⊤)
     (aim : realizes p K L w v) :
     ∃ d ≤ p.base, ∃ i, cone d ≤ cofinalHits p K L w (M.selector K i) := by
-  let u (ν : OmegaOne) (i) := ⨆ η : Ici ν, hit p K L w (M.selector K i) η.val
   have small : #OmegaOne < κ := size_one.trans_lt M.large
   have allHits : cone (M.plain p.base) ≤ M.H (fun i => cofinalHits p K L w (M.selector K i)) :=
-    (le_iInf (past_bound p K L w v hv often aim)).trans_eq (M.presentation.meet small u).symm
+    (le_iInf (past_bound p K L w v hv often aim)).trans_eq (M.meet_rows small
+      (listed_hits p K L w)).symm
   exact cone_le_iSup_iff.mp (M.reflects_at _ _ allHits) p.base le_rfl
 
-end MeasureAt
+end Hull
 
 end
 end InfinitaryCombinatorics.Formalizations.CHBracket.Cubical

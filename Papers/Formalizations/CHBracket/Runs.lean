@@ -83,7 +83,9 @@ theorem local_protection {F : Iio η → A Λ → Full E} (le : η ≤ goal)
 theorem run_fusion [WellFoundedLT Γ] [WellFoundedLT Λ] [OrderBot Λ]
     (p : Full D) (le : η ≤ goal) {F : Iio η → A Λ → Full E}
     (v : ∀ i, Varying (F i)) (run : ∀ x, Run goal (fun i => F i x)) :
-    ∃ r : Family D E ⊤, ∃ l : r.base ≤ p, ∀ x (q : Full E) g,
+    ∃ r : Family D E ⊤, ∃ l : r.base ≤ p,
+      (∀ R : Restriction E, (∀ x j, R.Holds (F j x)) → ∀ x, R.Holds (r.tail x)) ∧
+      ∀ x (q : Full E) g,
       (∀ᶠ i in atTop, Pure g q (F i (pull l x))) → Pure g q (r.tail x) := by
   have : Countable (Iio η) := (pred_countable η).to_subtype
   obtain ⟨a,k,used,dom⟩ := stabilize p v
@@ -95,8 +97,8 @@ theorem run_fusion [WellFoundedLT Γ] [WellFoundedLT Λ] [OrderBot Λ]
     ⟨fun i => W i x,(runs x).desc,fun i n => by
       obtain ⟨j,e⟩ := loc x i n
       exact ⟨W j x,e.self_of_nhds⟩⟩
-  obtain ⟨r,h,u⟩ := Sequence.joint_fusion Z a change loc dom
-  refine ⟨r,h.le.trans k,fun x q g e => u x q g ?_⟩
+  obtain ⟨r,h,d,u⟩ := Sequence.joint_fusion Z a change loc dom
+  refine ⟨r,h.le.trans k,fun R b => d R (fun x i => b (pull k x) i),fun x q g e => u x q g ?_⟩
   rw [Family.pull_eq h _ k x] at e
   exact e
 

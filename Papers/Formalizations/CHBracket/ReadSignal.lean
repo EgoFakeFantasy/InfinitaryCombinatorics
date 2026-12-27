@@ -55,7 +55,7 @@ theorem read_signal [OrderBot Λ] [WellFoundedLT Λ] (p : Full D)
     have nz : cone r ⊓ nearZ v a n ≠ ⊥ :=
       fun eq => o.bot (o.mono ((o.inf _ _).mpr ⟨e,(nearZ_iff _ _ _ _).mpr (.refl _ _)⟩) eq.le)
     obtain ⟨_,⟨t,rfl⟩,k⟩ := cone_dense.2 _ nz
-    obtain ⟨q,l,u⟩ := MeasureAt.refine_below (k.trans inf_le_left)
+    obtain ⟨q,l,u⟩ := Hull.refine_below (k.trans inf_le_left)
     exact ⟨q,u,a,(cone_mono l).trans (k.trans inf_le_right)⟩
   obtain ⟨q,l,S,mono,d⟩ := continuous_decisions p R
     (fun _ _ _ h ⟨a,k⟩ => ⟨a,(cone_mono h).trans k⟩) dense

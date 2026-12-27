@@ -11,8 +11,8 @@ noncomputable section
 variable {Λ : Type} [LinearOrder Λ]
 open Cardinal
 
-namespace MeasureAt
-variable {κ : Cardinal.{0}} (M : MeasureAt κ) [OrderBot (Stage κ)]
+namespace Hull
+variable {κ : Cardinal.{0}} (M : Hull κ) [OrderBot (Stage κ)]
 
 def combined (r : M.Star) (z : A M.W) : A M.W :=
   M.weave (r.base.f (M.pre z)) ((r.tail (M.pre z)).f (M.post z))
@@ -127,7 +127,7 @@ theorem assemble (r : M.Star) : ∃ p, M.Link r p := by
   intro i ν x y
   rw [v,joint_late,pre_weave,post_weave]
 
-end MeasureAt
+end Hull
 
 end
 end InfinitaryCombinatorics.Formalizations.CHBracket.Cubical

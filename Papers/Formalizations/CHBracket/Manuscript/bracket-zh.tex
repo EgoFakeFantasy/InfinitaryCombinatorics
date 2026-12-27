@@ -5,6 +5,7 @@
 \setsansfont{Latin Modern Sans}
 \setCJKmainfont{Noto Serif CJK SC}[BoldFont={Noto Serif CJK SC Bold}]
 \setCJKsansfont{Noto Sans CJK SC}[BoldFont={Noto Sans CJK SC Bold}]
+\setCJKmonofont{Noto Sans Mono CJK SC}
 \usepackage{mathtools,amssymb,amsthm,enumitem,booktabs}
 \usepackage{xcolor,fancyhdr}
 \definecolor{ink}{HTML}{15344B}
@@ -591,6 +592,27 @@ $\DD_\xi$ 按分量排序。取并时公共初段只用一次。因为 $r$ 加�
 这两个模型的连续统大小相同，且它们都满足 $\neg\CH$。相同的相对一致性前提下，全色着色的存在性也独立于 $\ZFC+\neg\CH$。由于两边都满足 $\neg\CH$，原蕴含 $\neg\CH\Rightarrow S$ 在这两个模型中的真值不同。因此 $\ZFC$ 既不能证明该蕴含，也不能证明其否定。
 
 \clearpage
+\section*{Lean 中的可数支撑迭代}
+形式化使用第 2 节迭代的两种表示。下面说明后继阶段怎样处理新名字，以及极限阶段怎样从布尔值恢复条件。
+
+\lead{地址与条件}
+记 $X=2^\omega$。截点 $\delta$ 以下的条件给出若干个 $X$ 的乘积上的连续单射。输入在任一坐标及其以前一致，当且仅当输出在该段一致。固定 $\gamma$ 以前的输入后，第 $\gamma$ 个输入的前 $n$ 位决定该坐标输出的前 $n$ 位。条件还指定可数多个位置 $(\gamma,\nu)$，其中 $\gamma<\delta$ 且 $\nu<\omega_1$。每个位置的值属于 $\gamma+1$，局部常值，只依赖到 $\gamma$ 为止的输入。映射的支撑也可数。加强条件时可以重新参数化像集，但须沿参数变换保持原来各位置的取值。
+
+\lead{后继阶段}
+条件 $p$ 上的完美树名字给每个有限字 $u$ 指定布尔值 $b_u$。空字的值为 $p$ 的正则开锥，延长有限字时布尔值递减，且
+\[
+ b_u\ \le\ \bigvee_{v,w}\bigl(b_v\wedge b_w\bigr),
+\]
+其中 $v,w$ 遍历 $u$ 的互不相容的真延伸。一次融合同时处理所有 $u$。在每个早先地址的某个邻域上，或者判定 $u$ 不在树中，或者选定一对这样的延伸。从根出发，每步按一个输入位选择延伸，字长至少增加一，得到从 $X$ 到分支集的连续单射。反过来，连续单射族的像与一个固定柱集相交的那些早先地址组成开闭集。保留一个见证即得开性，紧性给出闭性。逐个比较这些树就能恢复像集的包含关系。
+
+坍缩步骤中的可数定义域也可能是新集合。先读取覆盖定义域的一个枚举名字。由紧性，每项的值域有限，取并就得到地模型里的可数集合。再读取该集合上各个位置的值，未定义处任选默认值。两次稠密比较合成同构 \texttt{Plan.nextIso}，且保持原布尔代数的嵌入。
+
+\lead{极限阶段和最终结论}
+在极限截点 $\delta$，取非零布尔值列 $(b_\xi)_{\xi<\delta}$，要求任意 $\xi\le\eta<\delta$ 都满足 $\pr_{\xi,\eta}(b_\eta)=b_\xi$。当共尾数可数时，沿共尾序列在每个受保护的有限分支上选取后续条件，拼合后再融合。当共尾数不可数时，可数支撑必有界，只取由某一较早截点诱导的列。\texttt{Plan.limit\_projects} 证明，在所得同构下，把这列的锥投影到 $\xi$ 处恰好得到 $b_\xi$。
+
+\texttt{CS.compatibleIso} 对任意两个满足这些递归规则的系统，同时给出所有截点上彼此相容的同构。沿同构搬运布尔值解释时，地模型序数的标准名字保持不变。因此 \texttt{Object.iteration\_result} 对每一种满足该递归的表示都证明了原来的 $\omega_1$ 和 $\kappa$ 分别成为第一和第二个不可数基数，同时给出连续统大小和有限着色的两色界。
+
+\clearpage
 \section*{核查索引}
 定理 \ref{thm:main} 的可测基数版本在第 8 节已证完。核查主证明时，可依次看以下四处。
 \begin{itemize}
@@ -601,9 +623,15 @@ $\DD_\xi$ 按分量排序。取并时公共初段只用一次。因为 $r$ 加�
 \end{itemize}
 
 \lead{形式化范围}
-配套的 Lean 4 模块 \texttt{Formalizations.CHBracket} 在环境宇宙中假设不可数基数 $\kappa$ 上存在非主的 $\kappa$ 完备超滤子。证明用连续地址和可数部分坍缩函数直接构造偏序。\texttt{MeasureAt.two} 对每个固定的非空有限色集，处理所有着色名字。模三归约在同一个大集上漏掉整个剩余类。另一侧将可数闭坍缩与有限条件着色取乘积，因而无需在 Lean 环境中假设 $\CH$。
+Lean 4 模块 \texttt{Formalizations.CHBracket} 在环境宇宙中假设不可数基数 $\kappa$ 上存在非主的 $\kappa$ 完备超滤子。语句 \texttt{Object.twoColors} 在模型内量化所有非空有限色集。把 $\omega$ 收缩到前三个自然数，\texttt{Object.finite\_imp\_zf} 便在 $\mathsf{ZF}$ 中从该语句推出 $\neg S$。对无序对上的函数，\texttt{Object.Unordered.finite\_imp\_class} 在 $\mathsf{ZF}$ 中进一步推出同一大集上漏掉一个完整的模三剩余类。
 
-\texttt{Object.independence} 在 YesMetaZFC 的推导系统中，证明两种取值各自的一致性和正反两向的不可证性。它分别处理 $T$ 和 $\ZFC+\neg\CH$ 上的 $S$，以及 $\ZFC$ 上的 $\neg\CH\Rightarrow S$。具体偏序与文中具名迭代的等价性，以及式 \eqref{eq:con} 所写的纯句法一致性归约，均在此形式化范围之外。
+\texttt{Object.Unordered.independence} 直接使用定义域为 $[\omega_2]^2$ 的集合函数。在完整图宇宙中，\texttt{Native.literal} 和 \texttt{Native.measurable\_iff} 分别把原题和可测基数假设与 Lean 基础库的写法对应起来。
+
+\texttt{Object.ch\_homogeneous} 在模型内证明 Erd\H os--Rado 定理所需的实例，得到 $\ZFC\vdash S\Rightarrow\neg\CH$。因此 \texttt{Object.equivalence\_splits} 也给出双向等价式的独立性。若只用两种颜色，\texttt{Object.binary\_iff\_notCH} 在 $\ZFC$ 中证明了双向等价。该证明用有限二进制前缀对单调集计数，从而在同一个反例模型内验证两色界的最优性。
+
+另一侧将可数闭坍缩与有限条件着色取乘积，无需在环境宇宙中假设 $\CH$。
+
+\texttt{Object.independence} 在 YesMetaZFC 推导系统中证明两种取值各自的一致性和正反两向的不可证性。它分别处理 $T$ 和 $\ZFC+\neg\CH$ 上的 $S$，以及 $\ZFC$ 上的 $\neg\CH\Rightarrow S$。式 \eqref{eq:con} 中的纯句法一致性归约是单独的元数学论证，尚未形式化。
 
 \begin{thebibliography}{9}\small
 \bibitem{TZ} S. Todorčević and J. Zhang, \emph{Stepping up to higher dimensions}, 2026, \href{https://arxiv.org/abs/2611.35292}{arXiv:2611.35292v1}，第 8、10 节。

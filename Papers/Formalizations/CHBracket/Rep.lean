@@ -1,4 +1,4 @@
-import Formalizations.CHBracket.Description
+import Formalizations.CHBracket.LocalConditions
 
 /-!
 # Countable support commutes with the ultrapower
@@ -16,8 +16,8 @@ noncomputable section
 variable {Λ : Type} [LinearOrder Λ]
 open Cardinal
 
-namespace MeasureAt
-variable {κ : Cardinal.{0}} (M : MeasureAt κ) [OrderBot (Stage κ)]
+namespace Hull
+variable {κ : Cardinal.{0}} (M : Hull κ) [OrderBot (Stage κ)]
 
 theorem component_place {S : Set M.W} (ct : S.Countable) :
     ∀ᶠ i in M.U, Place S (M.component i) := by
@@ -59,23 +59,52 @@ theorem Represents.identical (a : M.Represents p f) (b : M.Represents q f) : p =
 
 variable (M)
 
-theorem has_family (p : Iter M.W) : ∃ v, M.Represents p v := by
-  obtain ⟨S,ct,h⟩ := Controls.exists_countable p
-  let v (i) := if l : Place S (M.component i) then (l.move h).choose else ⊤
-  refine ⟨v,S,ct,(M.component_place ct).mono fun i l => ?_⟩
-  simp only [v,dite_eq_left l]
-  exact (l.move h).choose_spec
+variable [M.Prepared]
 
-theorem has_up (f : Stage κ → Iter (Stage κ)) : ∃ p, M.Represents p f := by
+omit [M.Prepared] in
+theorem representative_on (p : Iter M.W) (a : ℕ → M.W) (h : Controls p (range a)) :
+    ∃ (r : P κ) (s : ℕ → Stage κ),
+      M.Represents p (fun i => relocate r s (M.component i ∘ a)) := by
+  let t (i) := M.component i ∘ a
+  have ct := countable_range a
+  obtain ⟨j,l⟩ := (M.component_place ct).exists
+  obtain ⟨r,u⟩ := l.move h
+  let d := Function.invFunOn (M.component j) (range a)
+  have inv : LeftInvOn d (M.component j) (range a) := l.inj.leftInvOn_invFunOn
+  let v (i) := relocate r (t j) (t i)
+  refine ⟨r,t j,range a,ct,(M.component_place ct).mono fun i k => ?_⟩
+  obtain ⟨q,m⟩ := k.move h
+  have eq : v i = q := by
+    apply transported
+    refine ⟨M.component i ∘ d,?_,fun n => congrArg (M.component i) (inv (mem_range_self n))⟩
+    rw [show range (t j) = M.component j '' range a from range_comp _ _]
+    apply (u.reverse inv).compose
+    rwa [← image_comp,inv.eqOn.image_eq,image_id]
+  change Moves p (v i) (range a) (M.component i)
+  rwa [eq]
+
+theorem has_family (p : Iter M.W) : ∃ v, M.Good v ∧ M.Represents p v := by
+  obtain ⟨r,s,h⟩ := M.representative_on p (listOf p) (recorded p)
+  exact ⟨_,Prepared.movePlan r s (fun n i => M.component i (listOf p n))
+    (fun _ => M.component_good _),h⟩
+
+def listedAt (f : Stage κ → Iter (Stage κ)) (good : M.Good f) (n : ℕ) : M.W :=
+  M.form (fun i => listOf (f i) n) ((Prepared.stage _).mp (Prepared.lists n good))
+
+theorem up_control (f : Stage κ → Iter (Stage κ)) (good : M.Good f) :
+    ∃ p, Controls p (range (M.listedAt f good)) ∧ M.Represents p f := by
   let a (i) := listOf (f i)
-  let b (n : ℕ) := M.form (fun i => a i n)
-  obtain ⟨d,desc⟩ := M.constant M.description_small (fun i => describe (f i) (a i))
+  have mem (n) : (fun i => a i n) ∈ M.S :=
+    (Prepared.stage _).mp (Prepared.lists n good)
+  let b (n : ℕ) := M.form _ (mem n)
+  obtain ⟨d,desc⟩ := M.constant M.description_small (Prepared.descriptions good)
   have rows : ∀ᶠ i in M.U, ∀ n, M.component i (b n) = a i n :=
-    M.all_countable (fun n => M.proj_form (fun i => a i n))
+    M.all_countable (fun n => M.proj_form _ (mem n))
   have zero : ⊥ ∈ range b := by
-    obtain ⟨n,hn⟩ := M.one (mk_nat.trans_lt M.unc) (P := fun n i => a i n = ⊥)
+    obtain ⟨n,hn⟩ := M.one (P := fun n i => a i n = ⊥)
+      (fun n => M.same (g := fun _ => ⊥) (mem n) (M.const_mem _))
       (Eventually.of_forall fun i => (recorded (f i)).zero)
-    exact ⟨n,M.form_eq.mpr hn⟩
+    exact ⟨n,(M.form_eq (b := M.const_mem ⊥)).mpr hn⟩
   obtain ⟨j,⟨dj,rj⟩,l⟩ := ((desc.and rows).and (M.component_place (countable_range b))).exists
   let e := Function.invFunOn (M.component j) (range b)
   have inv : LeftInvOn e (M.component j) (range b) := l.inj.leftInvOn_invFunOn
@@ -93,7 +122,7 @@ theorem has_up (f : Stage κ → Iter (Stage κ)) : ∃ p, M.Represents p f := b
   have rev : Moves p (f j) (range b) (M.component j) := eq ▸ mp.reverse pinv
   have seteq : M.component j '' range b = range (a j) := by
     rw [← range_comp,show M.component j ∘ b = a j from funext rj]
-  refine ⟨p,range b,countable_range _,(desc.and rows).mono fun i h => ?_⟩
+  refine ⟨p,rev.src,range b,countable_range _,(desc.and rows).mono fun i h => ?_⟩
   have step : Moves (f j) (f i) (range (a j)) (M.component i ∘ e) :=
     same_description (recorded _) (recorded _) (dj.trans h.1.symm) (fun n => by
       change M.component i (e (a j n)) = a i n
@@ -101,7 +130,12 @@ theorem has_up (f : Stage κ → Iter (Stage κ)) : ∃ p, M.Represents p f := b
   rw [← seteq] at step
   exact (rev.compose step).congr (fun _ hu => congrArg (M.component i) (inv hu))
 
-end MeasureAt
+theorem has_up (f : Stage κ → Iter (Stage κ)) (good : M.Good f) :
+    ∃ p, M.Represents p f := by
+  obtain ⟨p,_,h⟩ := M.up_control f good
+  exact ⟨p,h⟩
+
+end Hull
 
 end
 end InfinitaryCombinatorics.Formalizations.CHBracket.Cubical

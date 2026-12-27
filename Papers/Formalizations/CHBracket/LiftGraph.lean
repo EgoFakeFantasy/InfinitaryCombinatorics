@@ -15,9 +15,11 @@ noncomputable section
 variable {Λ : Type} [LinearOrder Λ]
 open Cardinal
 
-namespace MeasureAt
-variable {κ : Cardinal.{0}} (M : MeasureAt κ) [OrderBot (Stage κ)]
+namespace Hull
+variable {κ : Cardinal.{0}} (M : Hull κ) [OrderBot (Stage κ)]
 open Forcing.Boolean Family Plan
+
+variable [M.Prepared] [M.Basic] [M.Signals] [M.ClosedEvents]
 
 theorem lift_graph {r : M.Star} {v : Signal (B κ)} {a : P κ} {J : A (Stage κ) → Z}
     (K : Coordinates M.Later) (read : ReadsSignal a v J) (eq : r.base = a)
@@ -26,8 +28,8 @@ theorem lift_graph {r : M.Star} {v : Signal (B κ)} {a : P κ} {J : A (Stage κ)
   subst a
   let w (n : ℕ) (i) := touchPair v (M.selector K i) F n
   refine le_trans (b := M.H (fun i => ⨅ n, w n i)) ?_
-    (M.reflects.mpr (Eventually.of_forall fun _ => touches_pair cl))
-  rw [M.inf_lift w]
+    (M.respects (Eventually.of_forall fun _ => touches_pair cl))
+  rw [M.inf_lift w (fun n => ClosedEvents.pair v F n (M.selector_good K))]
   refine le_iInf fun n => cone_le_of_dense fun t l => ?_
   let x : A (Stage κ) := default
   let y : A M.Later := default
@@ -53,11 +55,11 @@ theorem lift_graph {r : M.Star} {v : Signal (B κ)} {a : P κ} {J : A (Stage κ)
     rw [M.constant_event,M.base_iff]
     exact bot
   refine ⟨q,k,(M.lift_and (M.local_selector K _ _ _ top) le).trans
-    (M.reflects.mpr (Eventually.of_forall fun i => le_solid fun o d => ?_))⟩
+    (M.respects (Eventually.of_forall fun i => le_solid fun o d => ?_))⟩
   obtain ⟨u,t⟩ := (o.inf _ _).mp d
   exact ⟨_,mem,(nearX_iff _ _ _ _).mp u,(nearZ_iff _ _ _ _).mp t⟩
 
-end MeasureAt
+end Hull
 
 end
 end InfinitaryCombinatorics.Formalizations.CHBracket.Cubical

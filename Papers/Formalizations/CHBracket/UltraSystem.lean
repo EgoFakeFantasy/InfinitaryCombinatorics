@@ -1,12 +1,12 @@
-import Formalizations.CHBracket.First
+import Formalizations.CHBracket.ExactRows
 import Formalizations.CHBracket.Shape
 
 /-!
-# Exact systems modulo a κ-complete ultrafilter
+# Exact systems on the represented rows
 
-Given prescribed restrictions of a family, exactness is applied at
-the indices where the inequalities hold. No completeness of the
-comparison homomorphism is needed.
+The carrier retains the actual rows and uses the eventual preorder.
+This makes it possible to transfer equality of restrictions at every
+index and inequalities almost everywhere.
 -/
 
 namespace InfinitaryCombinatorics.Formalizations.CHBracket.Cubical
@@ -16,60 +16,58 @@ noncomputable section
 variable {Λ : Type} [LinearOrder Λ]
 open Cardinal
 
-namespace MeasureAt
-variable {κ : Cardinal.{0}} (M : MeasureAt κ)
-  {I : Type} [LinearOrder I] (S : System.{0} I) {i j : I}
+namespace Hull
+variable {κ : Cardinal.{0}} (M : Hull κ) [OrderBot (Stage κ)]
+open Family Plan
 
-abbrev UStage (i : I) := Germ M.U (S.P i)
+variable [M.Prepared] {s t : WithTop M.Later}
 
-def proj (l : i ≤ j) (p : M.UStage S j) : M.UStage S i := p.map (S.cut l)
+@[ext]
+structure UStage (M : Hull κ) [OrderBot (Stage κ)] [M.Prepared] (s : WithTop M.Later) where
+  row : Stage κ → M.Step s
+  coded : M.Coded row
 
-theorem proj_apply (l : i ≤ j) (f : Stage κ → S.P j) :
-    M.proj S l (f : M.UStage S j) = (fun a => S.cut l (f a) : M.UStage S i) := rfl
+instance (s) : Preorder (M.UStage s) where
+  le p q := ∀ᶠ i in M.U, p.row i ≤ q.row i
+  le_refl _ := Eventually.of_forall fun _ => le_rfl
+  le_trans _ _ _ l k := (Eventually.and l k).mono fun _ e => e.1.trans e.2
 
-theorem proj_mono (l : i ≤ j) : Monotone (M.proj S l) := by
-  intro p q
-  refine Germ.inductionOn₂ p q (fun f g h => ?_)
-  exact Germ.coe_le.mpr ((Germ.coe_le.mp h).mono fun _ h => (S.proj l).mono h)
+theorem row_le {p q : M.UStage s} : p ≤ q ↔ ∀ᶠ i in M.U, p.row i ≤ q.row i := Iff.rfl
 
-theorem exact (ex : S.Exact) (l : i ≤ j) (p : M.UStage S j) (q : M.UStage S i)
-    (h : q ≤ M.proj S l p) : ∃ t ≤ p, M.proj S l t = q := by
-  obtain ⟨f,rfl⟩ := M.representatives p
-  obtain ⟨g,rfl⟩ := M.representatives q
-  rw [M.proj_apply,Germ.coe_le] at h
-  have aux (a) : ∃ t ≤ f a, g a ≤ S.cut l (f a) → S.cut l t = g a := by
-    by_cases ok : g a ≤ S.cut l (f a)
-    · obtain ⟨t,le,e⟩ := ex l _ _ ok
-      exact ⟨t,le,fun _ => e⟩
-    exact ⟨f a,le_rfl,fun e => (ok e).elim⟩
-  choose t le cut using aux
-  exact ⟨(t : M.UStage S j),Germ.coe_le.mpr (Eventually.of_forall le),
-    Germ.coe_eq.mpr (h.mono cut)⟩
+def upperTable : Presentation M (M.UStage ⊤) M.Star where
+  row := UStage.row
+  order := Iff.rfl
 
-def upper (ex : S.Exact) : System.{0} I where
-  P := M.UStage S
+variable [M.Levels]
+
+def proj (_ : s ≤ t) (p : M.UStage t) : M.UStage s :=
+  ⟨_,p.coded.cut s⟩
+
+theorem proj_mono (l : s ≤ t) : Monotone (M.proj l) :=
+  fun _ _ e => (M.row_le.mp e).mono fun _ h => Family.cut_mono h s
+
+theorem exact (l : s ≤ t) (p : M.UStage t) (q : M.UStage s)
+    (h : q ≤ M.proj l p) : ∃ z ≤ p, M.proj l z = q := by
+  obtain ⟨r,d,u,e⟩ := M.exact_rows l p.coded q.coded h
+  exact ⟨⟨r,d⟩,u,UStage.ext (funext e)⟩
+
+def Upper : System.{0} (WithTop M.Later) where
+  P := M.UStage
   ord _ := inferInstance
-  cut l := M.proj S l
+  cut l := M.proj l
   proj := by
     intro i j l
-    refine ⟨M.proj_mono S l,fun q => ?_,fun p q h => ?_⟩
-    · obtain ⟨g,rfl⟩ := M.representatives q
-      choose f hf using fun a => (S.proj l).dense (g a)
-      exact ⟨(f : M.UStage S j),Germ.coe_le.mpr (Eventually.of_forall hf)⟩
-    obtain ⟨s,le,k⟩ := M.exact S ex l p q h
-    exact ⟨s,le,k.le⟩
-  refl := by
-    intro i p
-    obtain ⟨f,rfl⟩ := M.representatives p
-    exact Germ.coe_eq.mpr (Eventually.of_forall fun a => S.refl (f a))
-  comp := by
-    intro i j k l m p
-    obtain ⟨f,rfl⟩ := M.representatives p
-    exact Germ.coe_eq.mpr (Eventually.of_forall fun a => S.comp l m (f a))
+    refine ⟨M.proj_mono l,fun q => ?_,fun p q h => ?_⟩
+    · refine ⟨⟨_,q.coded.cut j⟩,M.row_le.mpr (Eventually.of_forall fun a => ?_)⟩
+      exact (((q.row a).cut_cut l).trans (q.row a).cut_self).le
+    obtain ⟨r,k,u⟩ := M.exact l p q h
+    exact ⟨r,k,u.le⟩
+  refl := fun p => UStage.ext (funext fun i => (p.row i).cut_self)
+  comp := fun l _ p => UStage.ext (funext fun i => (p.row i).cut_cut l)
 
-theorem upper_exact (ex : S.Exact) : (M.upper S ex).Exact := M.exact S ex
+theorem upper_exact : M.Upper.Exact := M.exact
 
-end MeasureAt
+end Hull
 
 end
 end InfinitaryCombinatorics.Formalizations.CHBracket.Cubical

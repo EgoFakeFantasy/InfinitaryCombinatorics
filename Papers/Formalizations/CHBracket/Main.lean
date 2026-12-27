@@ -1,4 +1,8 @@
-import Formalizations.CHBracket.Independence
+import Formalizations.CHBracket.RamseyComparison
+import Formalizations.CHBracket.RamseySharpness
+import Formalizations.CHBracket.OverZFC
+import Formalizations.CHBracket.EdgeImages
+import Formalizations.CHBracket.JointModels
 import Formalizations.CHBracket.ObjectGround
 import Formalizations.CHBracket.CohenObject
 
@@ -7,7 +11,38 @@ import Formalizations.CHBracket.CohenObject
 
 Author: Haoxuan Ye
 
-The principal conclusion is `Object.independence`. The two internal
-sentences are separated from the host cardinal arithmetic in
-`Statement`. See the project README for the hypotheses and proof map.
+For functions on two-element subsets, start at `EdgeImages.question_on_pairs`.
+The same two models witness `Object.Joint.measurable`. In the negative case
+`Object.Joint.all_presentations` gives the Boolean statement at every nonzero
+condition of every presentation of the specified iteration.
+
+The omega-one Ramsey formulations yield those same conditions in
+`Cubical.Ramsey.OmegaOneRamsey.sectionNine` and
+`Cubical.Ramsey.OmegaOneRamseyFilter.sectionNine`. Their equivalence
+is `Cubical.Ramsey.omegaOne_iff_filter`. The result for the iteration
+is `Object.Unordered.omegaOne_iteration`. For the original starting
+hypothesis see `Cubical.IsMeasurable.all_sources`.
+
+The three conditions of §9.1 are stated in `Cubical.Ramsey.SectionNine`.
+See `Object.Unordered.sectionNine` for the countable-support iteration,
+`Object.Unordered.sectionNine_independence` for the model statements,
+and `Object.Unordered.local_iteration` for the reduced hypotheses.
+
+The strongly Ramsey version of §9 appears in
+`Object.Unordered.ramsey_independence`, `Object.Unordered.ramsey_counterexample`
+and `Object.Unordered.ramsey_iteration`. The implication between the
+hypotheses is `Cubical.IsMeasurable.stronglyRamsey`.
+
+The independence theorem for functions on unordered pairs is
+`Object.Unordered.independence`. The relation version is
+`Object.independence`. Their equivalence in ZF appears in
+`Object.Unordered.conversions`. See `Native.literal` and
+`Native.measure_sentence` for the comparison with the graph universe.
+`Object.Unordered.counterexample` includes the single-set omission
+of a whole residue class checked in `Native.literal_residues`.
+
+`Object.iteration_result` and `Cubical.CS.compareCharts` compare
+the forcings at every cut. The reverse implication and the optimal
+finite bound are checked in `Object.strong_imp_notCH` and
+`Object.measurable_sharp`. See the project README for the proof map.
 -/

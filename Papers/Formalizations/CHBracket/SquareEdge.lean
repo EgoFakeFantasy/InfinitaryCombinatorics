@@ -30,17 +30,31 @@ theorem edge_box {x y : Z} {n : ℕ}
   obtain ⟨l,t⟩ := h _ _ e.1.1 e.1.2
   exact ⟨l,fun a => o.mono e.2 (ite_eq_left (t.mp a)).le⟩
 
-namespace MeasureAt
-variable {κ : Cardinal.{0}} (M : MeasureAt κ) [OrderBot (Stage κ)]
+namespace Hull
+variable {κ : Cardinal.{0}} (M : Hull κ) [OrderBot (Stage κ)]
 open Forcing.Boolean Family Plan
 
 variable {M} {p : M.Star} {K : Coordinates M.Later}
     {b : Stage κ → Stage κ → Cubical.B κ}
 
-def Edges (p : M.Star) (K : Coordinates M.Later) (b : Stage κ → Stage κ → Cubical.B κ)
+def Edges [M.Prepared] (p : M.Star) (K : Coordinates M.Later) (b : Stage κ → Stage κ → Cubical.B κ)
     (i j : Stage κ) : Cubical.B κ := edge (M.label p K i) (M.label p K j) (b i j)
 
-theorem Palette.edges (pal : Palette p K (M.twice b)) (z : M.Square ⊤)
+class EdgeMap (M : Hull κ) [OrderBot (Stage κ)] : Prop where
+  edge : M.Allows₃ (Cubical.edge (B := Cubical.B κ))
+
+theorem edgeMap (M : Hull κ) [HasHulls κ] :
+    ∀ᶠ N in fine M.inaccessible, N.EdgeMap (κ := κ) :=
+  (fine_map₃ M.inaccessible M.signal_size M.signal_size M.algebra_size edge).mono
+    fun _ h => ⟨h⟩
+
+theorem edges_grid [M.Prepared] [M.Basic] [M.Signals] [M.EdgeMap]
+    (p : M.Star) (K : Coordinates M.Later) (u : M.Grid b) : M.Grid (Edges p K b) :=
+  EdgeMap.edge.grid (M.label_good p K).firstCol (M.label_good p K).secondCol u
+
+variable [M.Prepared] [M.Basic] [M.Replacements] [M.Levels]
+
+theorem Palette.edges [M.Signals] (pal : Palette p K (M.twice b)) (z : M.Square ⊤)
     (l : z.left ≤ p) (k : z.right ≤ p) : cone z ≤ M.twice (Edges p K b) := by
   refine cone_le_of_dense fun w u => ?_
   have wl := (Sync.left_le u).trans l
@@ -55,7 +69,7 @@ theorem Palette.edges (pal : Palette p K (M.twice b)) (z : M.Square ⊤)
   let A := fun i (_ : Stage κ) => nearZ (M.label p K i) x n
   let D := fun (_ : Stage κ) j => nearZ (M.label p K j) y n
   let E := if Match x y then b else ⊤
-  have left : cone r ≤ M.twice A := M.early r (M.local_label K rl x n a)
+  have left : cone r ≤ M.twice A := M.early r (Signals.near x n (M.label_good p K)) (M.local_label K rl x n a)
   have right : cone r ≤ M.twice D := M.late r (M.local_label K rk y n d)
   have pair : cone r ≤ M.twice E := by
     unfold E
@@ -73,7 +87,7 @@ theorem Palette.edges (pal : Palette p K (M.twice b)) (z : M.Square ⊤)
   rw [InfHomClass.map_inf,InfHomClass.map_inf]
   exact le_inf (le_inf left right) pair
 
-end MeasureAt
+end Hull
 
 end
 end InfinitaryCombinatorics.Formalizations.CHBracket.Cubical

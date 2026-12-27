@@ -56,6 +56,10 @@ theorem bracket_of_boolean_three (h : BooleanTwo I B (Fin 3)) : BooleanBracket I
   obtain ⟨d,l,k,w,r,avoid⟩ := residue_avoided h v b nz
   exact ⟨d,l,k,w,_,avoid 0⟩
 
+theorem Hull.bracket {κ : Cardinal.{0}} [HasHulls κ] [OrderBot (Stage κ)] (M : Hull κ) :
+    BooleanBracket (Stage κ) (Cubical.B κ) :=
+  bracket_of_boolean_three M.two
+
 namespace MeasureAt
 variable {κ : Cardinal.{0}} (M : MeasureAt κ) [OrderBot (Stage κ)]
 include M

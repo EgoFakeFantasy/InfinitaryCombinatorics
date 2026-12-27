@@ -16,10 +16,10 @@ open InfinitaryCombinatorics.Forcing InfinitaryCombinatorics.Forcing.Boolean
 open Cardinal
 
 open Cubical
-variable {κ : Cardinal.{0}} [OrderBot (Stage κ)] (M : MeasureAt κ)
+variable {κ : Cardinal.{0}} [OrderBot (Stage κ)] (M : Hull κ)
 include M
 
-theorem iteration_continuum : LongContinuumValue (B κ) κ := by
+theorem iteration_continuum [HasHulls κ] : LongContinuumValue (B κ) κ := by
   refine ⟨fun _ h _ hv => no_countable_enum hv h,
     fun _ _ l k _ hv => M.chain.noCollapse M.regular l k hv,
     ⟨realRow (@Chip (Stage κ) _),realRow_name _,realRow_distinct _⟩,
@@ -65,7 +65,7 @@ theorem iteration_next : NextValue (B κ) κ := by
     rfl
   · exact fun V _ g size => small_cardinal M V g size
 
-theorem iteration_consistent_of_bracket (h : BooleanBracket (Stage κ) (B κ)) :
+theorem iteration_consistent_of_bracket [HasHulls κ] (h : BooleanBracket (Stage κ) (B κ)) :
     Consistent (YesMetaZFC.SetTheory.Theory.insert missing ZFC) :=
   missing_consistent M.large (iteration_continuum M) (iteration_next M) h
 

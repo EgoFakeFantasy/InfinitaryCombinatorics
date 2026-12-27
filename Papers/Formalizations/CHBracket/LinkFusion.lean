@@ -15,8 +15,8 @@ noncomputable section
 variable {Λ : Type} [LinearOrder Λ]
 open Cardinal
 
-namespace MeasureAt
-variable {κ : Cardinal.{0}} (M : MeasureAt κ) [OrderBot (Stage κ)]
+namespace Hull
+variable {κ : Cardinal.{0}} (M : Hull κ) [OrderBot (Stage κ)]
 
 open Plan
 
@@ -96,7 +96,7 @@ theorem record (V : C → M.SquareB) (tot : (⨆ e, V e) = ⊤) (r : M.Star) :
     ⟨i,hi,(M.mem_late _ _).mpr ((info 0).1 (by simp))⟩,ok⟩,
     (M.separated p).reflect (M.joined_link r) l⟩
 
-end MeasureAt
+end Hull
 
 end
 end InfinitaryCombinatorics.Formalizations.CHBracket.Cubical
