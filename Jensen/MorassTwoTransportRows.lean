@@ -38,12 +38,12 @@ set_predicate TransportRows_d / morassTwoTransportRows_m () in M using I :=
     Transport_d(D,θ,S,R) → FrozenGaps_d(S,R) → RowBounds_d(D,S,R) →
     Formula.satisfies_isSuccessor_iff(J,θ) → ∃ F U, TransportEnd_d(κ,D,θ,S,R,J,F,U)⟫
 
-theoremₛ Transport.realize (ctx : Transport Z D θ S R) (base : Base Z ω κ)
-    (tk : M.mem θ κ) (width : NarrowLevels_d D θ κ) (freeze : FrozenGaps_d S R)
+theoremₛ Transport.realize_of_minimum (ctx : Transport Z D θ S R) (base : Base Z ω κ)
+    (tk : M.mem θ κ) (width : NarrowLevels_d D θ κ) (least : CarrierMin_d D θ S R)
     (bounds : RowBounds_d D S R) (jt : M.SuccessorOf J θ) :
     ∃ F U, TransportEnd_d κ D θ S R J F U := by
   obtain ⟨P,c⟩ := carriers_ex Z D θ S R
-  obtain ⟨T,w,num⟩ := (ctx.line freeze c).enumerate
+  obtain ⟨T,w,num⟩ := (ctx.line_of_minimum least c).enumerate
   have small := ctx.small c base tk width
   have wk := num.small_width base tk width small (fun _ a => a) (fun p h => ⟨p,h,.inl rfl⟩)
   have e : Extension Z D θ P T w := ⟨num,ctx.room_at_marks bounds c⟩
@@ -52,6 +52,12 @@ theoremₛ Transport.realize (ctx : Transport Z D θ S R) (base : Base Z ω κ)
     ⟨ctx,bounds,c,num,top,jt.predecessor_mem,add,read⟩
   obtain ⟨U,reg⟩ := transport_registry Z D θ S R T A
   exact ⟨F,U,⟨jt,top.diag,add.1,n⟩,row.arrows reg,P,T,w,A,c,enum,add,reg,read⟩
+
+theoremₛ Transport.realize (ctx : Transport Z D θ S R) (base : Base Z ω κ)
+    (tk : M.mem θ κ) (width : NarrowLevels_d D θ κ) (freeze : FrozenGaps_d S R)
+    (bounds : RowBounds_d D S R) (jt : M.SuccessorOf J θ) :
+    ∃ F U, TransportEnd_d κ D θ S R J F U :=
+  ctx.realize_of_minimum base tk width (fun _ => ctx.minimum freeze) bounds jt
 
 def transportRows : Sentence := ⟨morassTwoTransportRows_m,morassTwoTransportRows_m_freeClosed⟩
 
