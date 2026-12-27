@@ -368,6 +368,23 @@ $\kappa$ 和任意内部请求表 $P$，同时构造长度为 $\kappa$ 的下表
 [上层映射](../InfinitaryCombinatorics/Constructible/MorassTwoGrowingLift.lean)可在选定入口族前统一选好。
 [原生读法](../InfinitaryCombinatorics/Constructible/MorassTwoGrowingArrows.lean)在同一张图上双向解释这个并集等式。
 
+### 在有根塔上实现任意内部缺口集合
+
+给定一座有根的真初段塔、低于其水平末行的源行 $i$ 和模型内的任意标签子集 $X$，
+[入口定理](../InfinitaryCombinatorics/Constructible/MorassTwoAllEntrances.lean)给出较晚右支上的一条入口箭头，
+其缺口集合恰为 $X$。这座塔随后仍能按任意请求表延长到全部真阶段。
+有限集合的原定理保留，无需有根条件。
+
+1. [递归记录](../Jensen/MorassTwoTrackRule.lean)保留原来的两张表，同时记下末行和入口。
+   [投影到塔链](../Jensen/MorassTwoTrackTowers.lean)后直接使用原有的并塔定理。
+2. 在每个真极限，[两侧的共尾性](../Jensen/MorassTwoTrackMoves.lean)使上节的
+   [共同延长](../InfinitaryCombinatorics/Constructible/MorassTwoTrackClosure.lean)适用。
+3. 若始终未完成，则[超限依赖选择](../Jensen/MorassTwoTrackChoice.lean)产生长 $κ$ 的记录。
+   [最小未满足请求](../Jensen/MorassTwoTrackBounds.lean)将活跃阶段单射入 $X$，
+   与[源行宽度小于 $κ$](../Jensen/MorassTwoTrackStops.lean)矛盾。
+4. [原生见证](../InfinitaryCombinatorics/Constructible/MorassTwoNativeEntrances.lean)沿用同一内部编码。
+   结论允许为不同请求另选延长，尚未给出在同一终图上实现全部请求的结论。
+
 ### 哪些初段不能用
 
 [行宽分离](../Jensen/MorassTwoWidthGap.lean)给出 ZFC 中的必要条件。
@@ -861,6 +878,26 @@ are exactly the union of the earlier gaps. All requests may now be satisfied.
 For a rooted tower with cofinally many bottom moves, the [upper panels](../InfinitaryCombinatorics/Constructible/MorassTwoGrowingLift.lean)
 can be chosen before the family of entrances. The [native reading](../InfinitaryCombinatorics/Constructible/MorassTwoGrowingArrows.lean)
 gives both directions of this union formula on a single diagram.
+
+### Realizing an arbitrary internal gap set on a rooted tower
+
+Take a rooted tower at a proper stage, a source row $i$ below the horizontal endpoint
+and any internal set $X$ of labels there. The [entrance theorem](../InfinitaryCombinatorics/Constructible/MorassTwoAllEntrances.lean)
+produces an entrance on a later right branch with gap set exactly $X$.
+The tower can then follow any further request table through all proper stages.
+The original finite theorem still applies without rootedness.
+
+1. The [recursive records](../Jensen/MorassTwoTrackRule.lean) store an endpoint and entrance alongside
+   the two original tables. [Projection to the tower chain](../Jensen/MorassTwoTrackTowers.lean)
+   lets us use the same union construction.
+2. At every proper limit, [cofinality on both sides](../Jensen/MorassTwoTrackMoves.lean) supplies
+   the hypotheses for [joint completion](../InfinitaryCombinatorics/Constructible/MorassTwoTrackClosure.lean).
+3. If no stage finishes, [transfinite dependent choice](../Jensen/MorassTwoTrackChoice.lean)
+   produces a run of length $κ$. The [least outstanding request](../Jensen/MorassTwoTrackBounds.lean)
+   injects the active stages into $X$, contradicting the [width bound](../Jensen/MorassTwoTrackStops.lean).
+4. The [native witness](../InfinitaryCombinatorics/Constructible/MorassTwoNativeEntrances.lean)
+   uses the same internal code. Different requests can give different extensions.
+   Simultaneous realization in a single terminal diagram is a separate issue.
 
 ### Obstruction to a shared initial segment
 

@@ -50,19 +50,26 @@ set_predicate CutBlocksLaw_d / morassTwoCutBlocksLaw_m () in M using I :=
 
 end
 
-theoremₛ Tower_d.finite_entrance (src : Tower_d (pairs Z) κ D N U H j a) (base : Base Z ω κ)
-    (ia : M.mem i a) (fin : Finite_d (pairs Z) ω X) (labels : EntranceLabels_d D i X) :
-    ∃ F K W R k l b c t n, CutWitness_d (pairs Z) κ D U j a i X F K W R k l b c t n := by
-  obtain ⟨E,A,T,L,k,b,t,jk,mid,keep,leg,gaps⟩ := src.later_cut_set base ia fin labels
+theoremₛ Tower_d.install_cuts (src : Tower_d (pairs Z) κ D N U H j a) (base : Base Z ω κ)
+    (ia : M.mem i a) (jk : M.mem j k) (mid : Tower_d (pairs Z) κ E A T L k b)
+    (keep : Keeps_d D U j E T) (leg : Map_d E i b t) (gaps : ExactCuts_d X t) :
+    ∃ F K W R l c n, CutWitness_d (pairs Z) κ D U j a i X F K W R k l b c t n := by
   obtain ⟨_,_,_,_,_,_,step⟩ := mid.step base leg
   obtain ⟨_,cj⟩ := src.2.2.2.2.2.2.2.1
   obtain ⟨_,ck⟩ := mid.2.2.2.2.2.2.2.1
   have lk := mid.2.2.2.2.2.1
   have more := step.keeps mid
-  exact ⟨_,_,_,_,_,_,_,_,_,_,jk,lk,step.2.2.2,
+  exact ⟨_,_,_,_,_,_,_,jk,lk,step.2.2.2,
     keep.compose more (mid.at_index base.ord) (.inr jk),
     ⟨_,(more.1 _ (.inl rfl) _ _).mpr ck⟩,
     step.install mid base jk ((keep.1 _ (.inl rfl) _ _).mpr cj) ia leg,gaps⟩
+
+theoremₛ Tower_d.finite_entrance (src : Tower_d (pairs Z) κ D N U H j a) (base : Base Z ω κ)
+    (ia : M.mem i a) (fin : Finite_d (pairs Z) ω X) (labels : EntranceLabels_d D i X) :
+    ∃ F K W R k l b c t n, CutWitness_d (pairs Z) κ D U j a i X F K W R k l b c t n := by
+  obtain ⟨E,A,T,L,k,b,t,jk,mid,keep,leg,gaps⟩ := src.later_cut_set base ia fin labels
+  obtain ⟨_,_,_,_,_,_,_,w⟩ := src.install_cuts base ia jk mid keep leg gaps
+  exact ⟨_,_,_,_,_,_,_,_,_,_,w⟩
 
 def finiteEntrances : Sentence :=
   ⟨morassTwoFiniteEntrancesLaw_m,morassTwoFiniteEntrancesLaw_m_freeClosed⟩
