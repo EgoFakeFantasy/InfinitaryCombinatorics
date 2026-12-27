@@ -149,6 +149,14 @@
 
 [MixedContinuum](MixedContinuum.lean) 的 `consistent_continuum` 从 $\mathrm{Con}(\mathsf{ZFC}+\mathrm{SR})$ 构造满足共同背景的具体泛型扩张。`derive_of_colors` 精确标出剩下的组合步骤，需要对同一扩张的每个内部有限非空调色板证明 $\aleph_1$ 大小的至多两色集存在。
 
+### 同一迭代的两次像与公共根乘积
+
+[MixedCuts](MixedCuts.lean) 的 `consistent_cuts` 在上述同一个地模型中实现第 3 节的偏序构造。任给一个遗传大小至多 $\kappa$ 的额外参数，都能在选取局部测度时把它和原迭代的编码、$V_\kappa$ 一起放进 $M_0$。
+
+* [OrdinalCodes](OrdinalCodes.lean) 按互相加强取商，以序数编码条件。[OrdinalProjections](OrdinalProjections.lean) 验证限制和拼接，[OrdinalSupports](OrdinalSupports.lean) 从原支撑提取可数序列。[OrdinalCritical](OrdinalCritical.lean) 用各前段的统一界及临界点处的可数有界性证明初段相等。
+* [LiftedCuts](LiftedCuts.lean) 证明 $P^1_\kappa=P$ 和 $P^2_{\kappa_1}=P^1$，同时保留原序。[LiftedSigma](LiftedSigma.lean) 证明 $\sigma(s)\restriction\kappa_1=s\restriction\kappa$，这里使用与 $k$ 不同的第二张映射。
+* [CutTables](CutTables.lean) 给出地模型中的乘积、层次及标记映射图。[CutMarking](CutMarking.lean) 证明 $d=(r,s)\mapsto r\wedge\sigma(s)$ 保序，与各截面的投影交换，且在首个截面是序同构。
+
 ### 仅用可数封闭性
 
 [LocalMeasures](LocalMeasures.lean) 中的 `Ramsey.SectionNine` 对每个 $a\in H(\kappa^+)$ 要求一个大小为 $\kappa$、包含 $a,\kappa,V_\kappa$ 的传递模型。它满足含收集的 $\mathsf{ZFC}^-$ 和良序原则，对外部 $\omega$ 序列封闭，并带有非主、内部 $\kappa$ 完备、内部正规且弱顺从的测度。[ModelMeasure](ModelMeasure.lean) 要求每个测度一集合属于源模型。完备性和取迹只对图属于源模型的序列量化。[LocalResult](LocalResult.lean) 给出 `Object.Unordered.sectionNine`、`sectionNine_independence` 和 `local_exists`。
@@ -320,6 +328,14 @@ In [MixedModels](MixedModels.lean), `Object.Joint.consistent_mixed` starts with 
 * [RowRealCodes](RowRealCodes.lean) takes the union of the old power sets $\mathcal P(E\times\omega)$ for the earlier sets of representatives $E$. [RowReadCode](RowReadCode.lean) decodes reals using only the terminal generic. [RowContinuum](RowContinuum.lean) proves the full continuum equality.
 
 In [MixedContinuum](MixedContinuum.lean), `consistent_continuum` constructs a generic extension satisfying the common background from $\mathrm{Con}(\mathsf{ZFC}+\mathrm{SR})$. The remaining combinatorial premise of `derive_of_colors` asks for a set of size $\aleph_1$ seeing at most two colors for every coloring with an internally finite nonempty palette in this extension.
+
+### Two images of the same iteration and the product over the root
+
+[MixedCuts](MixedCuts.lean) proves `consistent_cuts` in the ground used above. The choice of the local measure in §9 can accommodate an arbitrary extra parameter of hereditary size at most $\kappa$ alongside the coded iteration and $V_\kappa$.
+
+* [OrdinalCodes](OrdinalCodes.lean) identifies conditions exactly up to mutual extension and codes the classes by ordinals. [OrdinalProjections](OrdinalProjections.lean) treats restriction and splicing. [OrdinalSupports](OrdinalSupports.lean) obtains countable sequences from actual supports. [OrdinalCritical](OrdinalCritical.lean) uses the bound on each short row and countable boundedness at the critical point.
+* [LiftedCuts](LiftedCuts.lean) identifies $P^1_\kappa=P$ and $P^2_{\kappa_1}=P^1$ with their orders. [LiftedSigma](LiftedSigma.lean) proves $\sigma(s)\restriction\kappa_1=s\restriction\kappa$ using the other factor map.
+* [CutTables](CutTables.lean) codes the product, levels and marking by ground sets. [CutMarking](CutMarking.lean) proves that $d=(r,s)\mapsto r\wedge\sigma(s)$ preserves order, commutes with all initial projections and is an order isomorphism at the first cut.
 
 ### Countably closed sources
 

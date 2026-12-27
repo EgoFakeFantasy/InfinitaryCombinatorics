@@ -5334,4 +5334,27 @@ example : (∀ {M : Structure.{1}} (A : Joint.Mixed M), A.Colors) →
 #print axioms Joint.consistent_continuum
 #print axioms Joint.via_colors
 end
+
+-- Two different copies of the first forcing inside the second one.
+section
+open Cubical.Ramsey.Relative Cubical.Ramsey.Relative.Alternating
+open Object CountableModels.SetForcing
+variable {M : Structure.{1}} {k w : M.Domain} (T : Cuts.Lifted M k w)
+example (p : M.Domain) : T.ground.Has p ↔ T.first.Level k p := T.lower p
+example (p : M.Domain) : T.first.Has p ↔ T.second.Level T.κ₁ p := T.upper p
+example {p a} (m : T.first.Has p) (g : T.first.Cut k p a) :
+    T.second.Cut T.κ₁ (T.σ p) a := T.σ_restrict m g
+example (C : T.Tables) : C.marking.Identifies k := C.identifies
+example (A : Joint.Mixed M) : A.Marked := A.marked
+example : Consistent Joint.strongTheory →
+    ∃ (N : Structure.{1}) (A : Joint.Mixed N), N.Models Joint.strongTheory ∧
+      N.Models Joint.preparedTheory ∧ GenericExtension N A.N ∧ A.N.Models Joint.common ∧
+      A.Marked := Joint.consistent_cuts
+
+#print axioms Run.lifted
+#print axioms Cuts.Lifted.σ_restrict
+#print axioms Cuts.Lifted.hat_cut
+#print axioms Cuts.Lifted.Tables.marking
+#print axioms Joint.consistent_cuts
+end
 end InfinitaryCombinatorics.Formalizations.CHBracket
