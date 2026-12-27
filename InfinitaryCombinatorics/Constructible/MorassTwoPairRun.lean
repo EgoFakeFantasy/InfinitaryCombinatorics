@@ -27,6 +27,21 @@ variable {D' U' V' L' R' E' F' A' B' C' T' W' : M.Domain}
 
 variable {Γ : M.Domain}
 
+theoremₛ PairRun.limit_rule (ctx : PairRun Z κ B C P h)
+    (base : Base Z ω κ) (one : OrdinalPlan_d κ Γ B) (two : OrdinalPlan_d κ Γ C)
+    (hg : M.mem h Γ) (lim : M.IsLimitOrdinal h) (ch : Cell_d B h β G) (dh : Cell_d C h γ Y) :
+    ∃ E V j y g w q, PairRule_d (pairs Z) κ B C a P h E V j y g w q := by
+  obtain ⟨R,S,X,Y,r⟩ := ctx.schedule one two (one.1.transitive _ hg)
+  obtain ⟨H,clock,_⟩ := r.firstRun.clock base.ord lim
+  obtain ⟨E,N,T,op,v⟩ := clock.short base (one.2.1 _ hg)
+  have union : PairUnion Z κ B C P h R S X Y H E N T := ⟨r,v⟩
+  obtain ⟨_,_,_,idx⟩ := union.index
+  obtain ⟨_,s⟩ := idx.first.plan_graph one hg
+  obtain ⟨_,t⟩ := idx.second.plan_graph two hg
+  obtain ⟨marked,first,second⟩ := idx.marked one two hg ch dh s t
+  obtain ⟨_,_,_,_,_,done⟩ := op.twin_limit base v.root v.moves marked first second
+  exact ⟨_,_,_,_,_,_,_,idx.close_limit one two hg ch dh s t done⟩
+
 theoremₛ OrdinalPlan_d.realize_pair (one : OrdinalPlan_d κ Γ B)
     (two : OrdinalPlan_d κ Γ C) (base : Base Z ω κ)
     (init : InitialPair_d (pairs Z) κ B C Γ a) :
@@ -52,16 +67,7 @@ theoremₛ OrdinalPlan_d.realize_pair (one : OrdinalPlan_d κ Γ B)
         (one.small hg ch) (two.small hg dh) (v.1.2.2.2 _ _ cl) (v.2.2.2 _ _ dl)
         (one.arrow hg cl ch s) (two.arrow hg dl dh t)
       exact ⟨_,_,_,_,_,_,_,step.next_pair base.ord one two hg ctx hl p ci ch dh s t w⟩
-    obtain ⟨R,S,X,Y,r⟩ := ctx.schedule one two (one.1.transitive _ hg)
-    obtain ⟨H,clock,_⟩ := r.firstRun.clock base.ord lim
-    obtain ⟨E,N,T,op,v⟩ := clock.short base (one.2.1 _ hg)
-    have union : PairUnion Z κ B C P h R S X Y H E N T := ⟨r,v⟩
-    obtain ⟨_,_,_,idx⟩ := union.index
-    obtain ⟨_,s⟩ := idx.first.plan_graph one hg
-    obtain ⟨_,t⟩ := idx.second.plan_graph two hg
-    obtain ⟨marked,first,second⟩ := idx.marked one two hg ch dh s t
-    obtain ⟨_,_,_,_,_,done⟩ := op.twin_limit base v.root v.moves marked first second
-    exact ⟨_,_,_,_,_,_,_,idx.close_limit one two hg ch dh s t done⟩
+    exact ctx.limit_rule base one two hg lim ch dh
   have z : ∀ t, ¬ M.mem t h := fun _ m => ne ⟨_,m⟩
   obtain ⟨_,_,_,_,_,_,_,k,t⟩ := init _ hg z
   exact ⟨_,_,_,_,_,_,_,t,⟨fun _ m => (z _ m).elim,

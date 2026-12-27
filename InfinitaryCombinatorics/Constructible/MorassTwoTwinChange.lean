@@ -25,13 +25,16 @@ variable {Z : M.Models ZF}
 
 variable {D' U' V' L' R' E' F' A' B' C' T' W' : M.Domain}
 
-theoremₛ Tower_d.twin_window (src : Tower_d (pairs Z) κ D N U H i a)
+/-- Keep the two actual moves. This permits a later use of the second
+cut on the image of a horizontal map from the first move. -/
+theoremₛ Tower_d.twin_window_stages (src : Tower_d (pairs Z) κ D N U H i a)
     (base : Base Z ω κ) (root : Rooted_d U H) (xz : M.mem x z) (za : M.mem z a)
     (os : M.IsOrdinal σ) (ot : M.IsOrdinal τ) (bk : M.mem β κ) (gk : M.mem γ κ)
     (mf : RowMark_d D x σ f) (mp : RowMark_d D z τ p)
     (as' : Arrow_d σ β s) (at' : Arrow_d τ γ t) :
     ∃ F W k y w g q, TwinBridge_d (pairs Z) κ D U i a x z f p β γ s t F W k y w g q ∧
-      TwinWindow_d F W i k x y z w f p := by
+      TwinWindow_d F W i k x y z w f p ∧
+      ∃ j r h, TwinStart_d F W i j x y z r f g p h s ∧ Change_d F W j r h k w q t := by
   have xa := (base.ord.mem src.1).transitive _ za _ xz
   obtain ⟨E,V,j,y,g,one,_,a₀⟩ := src.change_last base root xa os bk mf as'
   obtain ⟨r,h,carry,mh⟩ := one.carry base.ord src xz za mp
@@ -50,9 +53,21 @@ theoremₛ Tower_d.twin_window (src : Tower_d (pairs Z) κ D N U H i a)
   have rn := ctx.low.down (ctx.bound _ jh _ _ cj) rb
   have zn := (src.upper base.ord).low.down src.2.1.predecessor_mem za
   have kept := built.2.2.2.2.1.copies src
-  exact (carry.copy ctx jh cp.1 cp.2).window (dst.upper base.ord) kh xz
+  have first := carry.copy ctx jh cp.1 cp.2
+  refine ⟨?_,j,r,h,first,two.2.2.2.2.2.2.2⟩
+  exact first.window (dst.upper base.ord) kh xz
     (mp.copy kept.1 zn) (mh.copy cp.1 rn) two.2.2.2.2.2.2.2
     (a₀.copy ctx jh cp.1 cp.2) b₀
+
+theoremₛ Tower_d.twin_window (src : Tower_d (pairs Z) κ D N U H i a)
+    (base : Base Z ω κ) (root : Rooted_d U H) (xz : M.mem x z) (za : M.mem z a)
+    (os : M.IsOrdinal σ) (ot : M.IsOrdinal τ) (bk : M.mem β κ) (gk : M.mem γ κ)
+    (mf : RowMark_d D x σ f) (mp : RowMark_d D z τ p)
+    (as' : Arrow_d σ β s) (at' : Arrow_d τ γ t) :
+    ∃ F W k y w g q, TwinBridge_d (pairs Z) κ D U i a x z f p β γ s t F W k y w g q ∧
+      TwinWindow_d F W i k x y z w f p := by
+  obtain ⟨_,_,_,_,_,_,_,v,w,_⟩ := src.twin_window_stages base root xz za os ot bk gk mf mp as' at'
+  exact ⟨_,_,_,_,_,_,_,v,w⟩
 
 theoremₛ Tower_d.twin (src : Tower_d (pairs Z) κ D N U H i a)
     (base : Base Z ω κ) (root : Rooted_d U H) (xz : M.mem x z) (za : M.mem z a)

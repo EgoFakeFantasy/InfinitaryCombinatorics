@@ -40,6 +40,7 @@ import InfinitaryCombinatorics.Constructible.MorassTwoNativePair
 import InfinitaryCombinatorics.Constructible.MorassTwoPairEndpointL
 import InfinitaryCombinatorics.Constructible.MorassTwoRungL
 import InfinitaryCombinatorics.Constructible.MorassTwoBranchL
+import InfinitaryCombinatorics.Constructible.MorassTwoAnchorL
 import InfinitaryCombinatorics.Principles.MorassTwo.WidthGap
 import InfinitaryCombinatorics.Principles.MorassTwo.Slide
 import MorassTwoFinite
@@ -172,6 +173,8 @@ import MorassTwoFinite
   between the two terminal coordinates from their unique earlier histories.
 * `towerBranchLaw_in_L_derives` computes the first difference of two
   horizontal maps after transport, and shows that every old gap survives.
+* `anchorLaw_in_L_derives` puts marks of any prescribed order type
+  below the successor cardinal inside the gaps of a single horizontal map.
 * `Jensen.MorassTwo.bounded_in_L_derives_iff` reduces the existence
   statement to one using proper stages and bounded pieces.
 

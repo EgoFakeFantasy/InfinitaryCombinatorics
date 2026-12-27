@@ -27,16 +27,19 @@ variable {D' U' V' L' R' E' F' A' B' C' T' W' : M.Domain}
 
 variable {Γ Λ Δ Ω χ ρ π Q' P' H' N' S' X' Y' : M.Domain}
 
-theoremₛ TwinBridge_d.next_pair (step :
-    TwinBridge_d (pairs Z) κ D U i a x z f p β γ s t F W k y w g q)
+/-- The same physical window may carry a different upper mark if its
+pullback and the prescribed comparison have already been verified. -/
+theoremₛ TwinBridge_d.next_mark (step :
+    TwinBridge_d (pairs Z) κ D U i a x z f p β τ s u F W k y w g v)
     (ok : M.IsOrdinal κ) (one : OrdinalPlan_d κ Γ B) (two : OrdinalPlan_d κ Γ C)
     (hg : M.mem h Γ) (ctx : PairRun Z κ B C P h) (hl : M.SuccessorOf h l)
     (old : PairAt_d P l D U i x f z p) (ci : Cell_d U i a A)
     (ch : Cell_d B h β G) (dh : Cell_d C h γ Y)
     (m : Map_d B l h s) (n : Map_d C l h t)
-    (win : TwinWindow_d F W i k x y z w f p) :
+    (win : TwinWindow_d F W i k x y z w f p)
+    (mk' : RowMark_d F w γ q) (arc : TwinArc_d F W i k x y z w f g p q s t) :
     PairRule_d (pairs Z) κ B C b P h F W k y g w q := by
-  obtain ⟨ik,ay,yw,top,keep,⟨_,_,ck,wc⟩,reset,mk,mk',change⟩ := step
+  obtain ⟨ik,ay,yw,top,keep,⟨_,_,ck,wc⟩,reset,mk,_,_⟩ := step
   have mid := (ctx.state old).1
   have lh := hl.predecessor_mem
   have root := keep.1.rooted mid.1.2.1 Z ok (mid.1.1.small ok) ok
@@ -55,7 +58,7 @@ theoremₛ TwinBridge_d.next_pair (step :
     intro _ _ e d
     obtain rfl := one.unique hg m e
     obtain rfl := two.unique hg n d
-    exact change.arc up kh
+    exact arc
   refine ⟨last,⟨?_,?_⟩,fun empty => (empty _ lh).elim⟩
   · intro r rh E V j u d v e a₀
     rcases pred_cases Z hl rh with rfl|rl
@@ -64,5 +67,19 @@ theoremₛ TwinBridge_d.next_pair (step :
     exact (ctx.link a₀ old rl).compose link ok one two hg rl lh mid last
   intro lim
   exact (Fine.no_succ Z lim hl).elim
+
+theoremₛ TwinBridge_d.next_pair (step :
+    TwinBridge_d (pairs Z) κ D U i a x z f p β γ s t F W k y w g q)
+    (ok : M.IsOrdinal κ) (one : OrdinalPlan_d κ Γ B) (two : OrdinalPlan_d κ Γ C)
+    (hg : M.mem h Γ) (ctx : PairRun Z κ B C P h) (hl : M.SuccessorOf h l)
+    (old : PairAt_d P l D U i x f z p) (ci : Cell_d U i a A)
+    (ch : Cell_d B h β G) (dh : Cell_d C h γ Y)
+    (m : Map_d B l h s) (n : Map_d C l h t)
+    (win : TwinWindow_d F W i k x y z w f p) :
+    PairRule_d (pairs Z) κ B C b P h F W k y g w q := by
+  obtain ⟨_,_,_,dst,_⟩ := step.2.2.2.1
+  obtain ⟨_,_,_,_,_,_,_,_,mk,change⟩ := id step
+  exact step.next_mark ok one two hg ctx hl old ci ch dh m n win mk
+    (change.arc (dst.upper ok) dst.2.2.2.2.2.1.predecessor_mem)
 
 end InfinitaryCombinatorics.Jensen.MorassTwo

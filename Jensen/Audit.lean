@@ -43,6 +43,7 @@ import MorassTwoPairLaw
 import MorassTwoPairTopLaw
 import MorassTwoRailLaw
 import MorassTwoBranchLaw
+import MorassTwoAnchorLaw
 import MorassTwoCriterion
 import MorassTwoExtension
 import MorassTwoFinite
@@ -1979,6 +1980,33 @@ run_elab do
     `InfinitaryCombinatorics.Jensen.MorassTwo.branchLaw_in_L_derives,
     `InfinitaryCombinatorics.Jensen.MorassTwo.towerBranchLaw_derives,
     `InfinitaryCombinatorics.Jensen.MorassTwo.towerBranchLaw_in_L_derives,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.TwinBridge_d.next_mark,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.MarkPullback_d.paste,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.mark_triangle_iff,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.AnchorLeg_d.unique,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.AnchorLeg_d.advance,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.AnchorLeg_d.carry,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.AnchorLeg_d.copy,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.AnchorState_d.copy,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.AnchorState_d.place,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.AnchorSites_d.read,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.anchor_choice,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.MarkedSquare_d.product_at,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.RowMark_d.along,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.AnchorEnd.read,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.AnchorEnd.leg,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.AnchorEnd.compare,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.AnchorEnd.product,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.AnchorEnd.all_gaps,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.AnchorEnd.at_limit,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.SingleWitness_d.post,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.TwinStart_d.horizontal,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.TwinStart_d.opens,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.MarkedSquare_d.remark,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.TwinBridge_d.anchor_step,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.AnchorSites_d.limit_gaps,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.PairCap_d.anchor_path,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.AnchoredDiagram_d.top,
     `InfinitaryCombinatorics.Jensen.MorassTwo.prepare_derives,
     `InfinitaryCombinatorics.Jensen.MorassTwo.prepare_in_L_derives,
     `InfinitaryCombinatorics.Jensen.MorassTwo.levelTest_derives,
