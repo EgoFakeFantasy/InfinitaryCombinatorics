@@ -5473,4 +5473,19 @@ example (t : A.Setup d c) (P : t.Product) (h : t.Closed) (D : t.T.M₀.X.Domain)
 #print axioms Joint.Mixed.Setup.Product.reflects
 #print axioms Joint.Mixed.Setup.Product.select
 end
+
+-- Open clauses with arbitrary new alternatives involving the actual edge colors.
+section
+open Cubical.Ramsey.Relative.Alternating Object CountableModels.SetForcing
+variable {M : Structure.{1}} {A : Joint.Mixed M} {d : M.Domain} {c : A.N.Domain}
+example (t : A.Setup d c) (P : t.Product) (h : t.Closed) :
+    ∃ H, P.Transfers H ∧ ∀ Y, M.mem Y t.T.A.U → ∃ X, P.Columns H Y X := P.all_clauses h
+example : Consistent Joint.strongTheory →
+    ∃ (N : Structure.{1}) (B : Joint.Mixed N), N.Models Joint.strongTheory ∧
+      GenericExtension N B.N ∧ B.N.Models Joint.common ∧ B.Strong ∧ B.Clauses :=
+  Joint.consistent_clauses
+#print axioms Cuts.Lifted.labels
+#print axioms Joint.Mixed.Setup.Product.vertex
+#print axioms Joint.consistent_clauses
+end
 end InfinitaryCombinatorics.Formalizations.CHBracket

@@ -191,6 +191,10 @@
 
 [MixedReflection](MixedReflection.lean) 证明第 7 节反射所需的同时选点原理。每个源模型表给出按顶点和测试编号索引的开放条件。要求满足的测试清单可以在扩张里新选，大小至多为第一不可数基数。若在种子处有一个尾部条件对每个测试都给出稠密的见证，便能在实际泛型中找到一个满足整张清单的顶点。`Product.select` 还允许同时指定测度一集和顶点下界。[ShortReading](ShortReading.lean) 证明新参数可以用有界的根条件编号读取。[ReflectGround](ReflectGround.lean) 将反射失败化为一个根条件，再由 [ReflectRoot](ReflectRoot.lean) 在同一个泛型上导出矛盾。
 
+### 反射包含实际边颜色的要求
+
+[MixedClauses](MixedClauses.lean) 同时处理一整族标签测试。给定第一超幂中任意测试关系，一张源模型表就能在种子处逐列恢复它。每一列都可用于有限约束的转移。在扩张中，每一项开放要求都可以是任意多个备选项的析取，每个备选项指定一个标签测试、一个先前顶点和一种边颜色。[ClauseReflection](ClauseReflection.lean) 的 `Product.vertex` 在同一实际着色上同步反射这些要求，同时满足共同测度和顶点下界。剩下的工作包括用融合与完美集构造提供这些开放要求的见证。
+
 ### 仅用可数封闭性
 
 [LocalMeasures](LocalMeasures.lean) 中的 `Ramsey.SectionNine` 对每个 $a\in H(\kappa^+)$ 要求一个大小为 $\kappa$、包含 $a,\kappa,V_\kappa$ 的传递模型。它满足含收集的 $\mathsf{ZFC}^-$ 和良序原则，对外部 $\omega$ 序列封闭，并带有非主、内部 $\kappa$ 完备、内部正规且弱顺从的测度。[ModelMeasure](ModelMeasure.lean) 要求每个测度一集合属于源模型。完备性和取迹只对图属于源模型的序列量化。[LocalResult](LocalResult.lean) 给出 `Object.Unordered.sectionNine`、`sectionNine_independence` 和 `local_exists`。
@@ -404,6 +408,10 @@ The hypothesis of `via_selection` in [ColorReduction](ColorReduction.lean) asks 
 ### Reflecting open tests in the extension
 
 [MixedReflection](MixedReflection.lean) proves the simultaneous vertex principle used for reflection in Section 7. Each source table gives open requirements indexed by vertex and test number. The requested list may be new in the extension, of size at most the first uncountable cardinal. If one tail condition at the seed has dense witnesses for each test, the actual generic supplies a vertex meeting the whole list. `Product.select` simultaneously allows measure requirements and lower bounds on the vertex. [ShortReading](ShortReading.lean) reads new parameters using bounded root codes. [ReflectGround](ReflectGround.lean) reduces failure to one root condition and [ReflectRoot](ReflectRoot.lean) obtains the contradiction over the same generic.
+
+### Reflecting requirements involving the actual edge colors
+
+[MixedClauses](MixedClauses.lean) treats an entire family of label tests at once. One source table recovers any given first-power relation column by column at the seed. Each column is available for finite transfer. In the extension each open requirement may be an arbitrary disjunction of alternatives specifying a label test, an earlier vertex and an edge color. `Product.vertex` in [ClauseReflection](ClauseReflection.lean) reflects these requirements for the actual coloring, with common measure constraints and bounds on the vertex. Producing witnesses by fusion and the perfect-set construction remains a separate step.
 
 ### Countably closed sources
 

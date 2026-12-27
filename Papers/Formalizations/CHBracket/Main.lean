@@ -20,6 +20,7 @@ import Formalizations.CHBracket.MixedQuotient
 import Formalizations.CHBracket.MixedTransfer
 import Formalizations.CHBracket.MeasureAbove
 import Formalizations.CHBracket.MixedReflection
+import Formalizations.CHBracket.MixedClauses
 
 /-!
 # The square-bracket question at the second uncountable cardinal
