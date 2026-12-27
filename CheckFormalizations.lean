@@ -5767,4 +5767,23 @@ example {t : A.Setup d c} (P : t.Product) (g : t.GradingData) (h : t.Coded g)
 #print axioms Joint.derive_finite
 #print axioms Joint.via_finite
 end
+
+-- A pointwise density test suffices for all protected front requests.
+section
+open Cubical.Ramsey.Relative.Alternating Object CountableModels.SetForcing
+variable {M : Structure.{1}} {A : Joint.Mixed M} {d K L : M.Domain} {c H : A.N.Domain}
+
+example {t : A.Setup d c} (P : t.Product) (g : t.GradingData) (u : t.Coded g)
+    (l : P.DenseLabels H K L) : P.FiniteFronts g H K L :=
+  P.finite_of_dense u l
+
+example (e : Joint.DenseSelection) (h : Consistent Joint.strongTheory) : Joint.Separation :=
+  Joint.via_dense e h
+
+#print axioms Cuts.Grades.Branches.Numbering.Diagram.grafts
+#print axioms Cuts.TailSystem.resolve
+#print axioms Joint.Mixed.Setup.Product.terminal_pattern
+#print axioms Joint.derive_dense
+#print axioms Joint.via_dense
+end
 end InfinitaryCombinatorics.Formalizations.CHBracket

@@ -263,6 +263,8 @@
 
 **选点所用的分级序。** [TailGraded](TailGraded.lean) 以商条件和逐行有限的保护表为状态，证明分级序的融合公理。每行在相应步数后固定，极限条件的新增坐标可安排在指定行之后。[MixedTailBoard](MixedTailBoard.lean) 将状态任意一步的保护要求化为地模型的有限集合。[TailReduction](TailReduction.lean) 的 `derive_finite` 和 `via_finite` 仍以 `FiniteSelection` 为前提。该前提要求选定双色及开集标签，且能对每个有限保护要求给出相应的前沿与矩形。
 
+**有限前沿与逐点稠密性。** [FrontGather](FrontGather.lean) 把同一坐标的连续二分合并，使 [FrontPattern](FrontPattern.lean) 中的传递图式沿边严格增大截断序数。[FrontDecision](FrontDecision.lean) 对商中任意向下封闭的稠密要求同时加强所有保护分支。[FrontNeighborhoods](FrontNeighborhoods.lean) 合并有限多个邻域，[FrontPullback](FrontPullback.lean) 把扩张里的有限树拉回地模型。[FrontDensity](FrontDensity.lean) 将剩余的 `DenseSelection` 化为开集标签及其逐地址的共同细化和稠密性要求。该输入尚待构造。
+
 ### 仅用可数封闭性
 
 [LocalMeasures](LocalMeasures.lean) 中的 `Ramsey.SectionNine` 对每个 $a\in H(\kappa^+)$ 要求一个大小为 $\kappa$、包含 $a,\kappa,V_\kappa$ 的传递模型。它满足含收集的 $\mathsf{ZFC}^-$ 和良序原则，对外部 $\omega$ 序列封闭，并带有非主、内部 $\kappa$ 完备、内部正规且弱顺从的测度。[ModelMeasure](ModelMeasure.lean) 要求每个测度一集合属于源模型。完备性和取迹只对图属于源模型的序列量化。[LocalResult](LocalResult.lean) 给出 `Object.Unordered.sectionNine`、`sectionNine_independence` 和 `local_exists`。
@@ -548,6 +550,8 @@ In [MixedFronts](MixedFronts.lean), `signed_of_fronts` proves the signed sequenc
 **Quotient fusion in the extension.** [TailComposition](TailComposition.lean) proves composition and the interval property for protected comparisons modulo the root. [MixedTailRead](MixedTailRead.lean) reads a new sequence from a ground table and pulls finite budgets back to the ground model. In [MixedTailFusion](MixedTailFusion.lean), `Product.quotient_fusion` derives `P.system.Fusion g.actual` from the coded history for all descending, stabilizing sequences internal to the extension.
 
 **The graded order for choosing vertices.** [TailGraded](TailGraded.lean) pairs a quotient representative with a schedule of finite rows and proves graded fusion. Each row stabilizes by its index. Extra support of a limit representative can be scheduled after the distinguished row. [MixedTailBoard](MixedTailBoard.lean) reduces each graded move to a finite ground budget. In [TailReduction](TailReduction.lean), `derive_finite` and `via_finite` still take `FiniteSelection` as an input. It asks for two colors and open labels, with a front and rectangles for each finite protection requirement.
+
+**Finite fronts from pointwise density.** [FrontGather](FrontGather.lean) groups repeated splits at the same coordinate, giving strictly increasing cut indices in [FrontPattern](FrontPattern.lean). [FrontDecision](FrontDecision.lean) simultaneously meets a downward closed dense requirement on every protected branch in the quotient. [FrontNeighborhoods](FrontNeighborhoods.lean) combines finitely many neighborhoods and [FrontPullback](FrontPullback.lean) returns the finite tree to the ground model. The remaining input `DenseSelection` in [FrontDensity](FrontDensity.lean) asks for open labels with common refinements and pointwise density at each address.
 
 ### Countably closed sources
 

@@ -1053,6 +1053,18 @@ private def requiredCHBracket : Array Lean.Name := #[
     `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.graded_of_finite,
     `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.derive_finite,
     `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.via_finite,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Cubical.Ramsey.Relative.Alternating.Cuts.Grades.Branches.gather,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Cubical.Ramsey.Relative.Alternating.Cuts.Grades.Branches.Numbering.Diagram.grafts,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Cubical.Ramsey.Relative.Alternating.Cuts.Lifted.Tables.layout,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Cubical.Ramsey.Relative.Alternating.Cuts.TailSystem.decide_on,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Cubical.Ramsey.Relative.Alternating.Cuts.TailSystem.neighborhood,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Cubical.Ramsey.Relative.Alternating.Cuts.TailSystem.resolve,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.Mixed.Setup.Product.expansion,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.Mixed.Setup.Product.terminal_pattern,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.Mixed.Setup.Product.finite_of_dense,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.finite_of_dense,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.derive_dense,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.via_dense,
     `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.answer]
 
 private def requiredUniversalNull : Array Lean.Name := #[
