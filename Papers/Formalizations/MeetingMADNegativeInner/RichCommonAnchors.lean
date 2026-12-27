@@ -61,7 +61,7 @@ theoremₛ selective_family_pseudo {w A U F : M.Domain}
   exact ⟨x,uf.1.1 H hU x xH,fun y hy xy =>
     (read x I).mp (gLaw x I xi) i ix V iv y (diag x xH y hy xy I xi)⟩
 
-/-- Countably many native homogeneous carriers admit one OLD actor
+/-- Countably many native homogeneous carriers share one ground-model actor
 with infinitely many common-tail anchor points and a selective set
 outside it, with eventual gaps of every internal finite size. -/
 theoremₛ selective_shared_anchor_actor {w A U F : M.Domain}

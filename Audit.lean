@@ -11362,7 +11362,15 @@ private def requiredNames17 : Array Lean.Name := #[
 open Lean Elab Command in
 run_elab do
   let env ← getEnv
+  let requiredMeetingMAD : Array Name := #[
+    `Formalizations.MeetingMAD.one_mad_all_square_cone_of_no_inner_measurable,
+    `Formalizations.MeetingMAD.one_mad_all_named_and_covered_of_no_inner_measurable,
+    `Formalizations.MeetingMADInner.inner_measurable_of_no_square_mad,
+    `Formalizations.MeetingMADNegativeInner.fixed_dyadic_no_inner_measurable_consistency,
+    `Formalizations.MeetingMADNegativeInner.exists_named_negative_no_inner_measurable_model,
+    `Formalizations.MeetingMADNegativeInner.named_negative_no_inner_measurable_consistency]
   let required : Array Name :=
+    requiredMeetingMAD ++
     requiredCHBracket ++
     requiredUniversalNull ++
     requiredNullForcing1 ++
@@ -11402,7 +11410,8 @@ run_elab do
   for (name, info) in env.constants.toList do
     -- Also include private declarations and generated structure eliminators.
     let components := name.toString.splitOn "."
-    if components.contains "InfinitaryCombinatorics" || components.contains "R0" || components.contains "PcfProject" then
+    if components.contains "InfinitaryCombinatorics" || components.contains "Formalizations" ||
+        components.contains "R0" || components.contains "PcfProject" then
       declarations := declarations + 1
       if info.isTheorem then
         theorems := theorems + 1

@@ -1,0 +1,23 @@
+import Formalizations.MeetingMADNegativeGlobal
+import Formalizations.MeetingMADNegativeInner
+import Formalizations.MeetingMAD.Audit
+import Formalizations.MeetingMAD.GlobalAudit
+import Formalizations.MeetingMADAdditive.Audit
+import Formalizations.MeetingMADArithmetic.Audit
+import Formalizations.MeetingMADArithmetic.GeneralAudit
+import Formalizations.MeetingMADBoundary.Audit
+import Formalizations.MeetingMADNamed.DescriptiveAudit
+import Formalizations.MeetingMADNamed.GraphTallAudit
+import Formalizations.MeetingMADNamed.MeasureAudit
+import Formalizations.MeetingMADNamed.NamedAudit
+import Formalizations.MeetingMADNamed.ReceiverAudit
+import Formalizations.MeetingMADNegativeGlobal.NativeClubAudit
+import Formalizations.MeetingMADNegativeInner.FinalAudit
+import Formalizations.MeetingMADNegativeInner.NativeFiniteFrontAudit
+import Formalizations.MeetingMADNegativeInner.NativePacketAudit
+import Formalizations.MeetingMADNegativeInner.NativeRankAudit
+import Formalizations.MeetingMADNegativeInner.NativeUniformAudit
+import Formalizations.MeetingMADSeries.Audit
+
+/-! Combined endpoint checks for the Meeting MAD series. The individual paper
+entry points remain usable independently of these axiom reports. -/

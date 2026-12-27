@@ -79,6 +79,12 @@ the positive downcone and the arithmetic/category boundaries are
 separate proved theorems.
 
 The source manifest records exact pre-integration Git blob IDs.
+It refers to [the 418 archived Lean files](https://github.com/EgoFakeFantasy/InfinitaryCombinatorics/tree/78727b12a30679e28900f92eaafa0d370d2252d2/Papers/Formalizations).
+The live tree rewords four comments and trims three trailing spaces.
+The repository audit includes the additional entry points and checks.
+
+冻结清单记录合入前的 418 个 Lean 文件。接入主库时仅改写四处注释、删除三处行尾空格。
+新增的导入入口和检查模块由主库统一审计。
 No public release or submission is performed by this archive.
 
 ## Named negative consequences in one model

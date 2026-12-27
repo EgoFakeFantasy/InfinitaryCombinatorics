@@ -131,7 +131,7 @@ theorem rowWeight_small_eventual_width {C : RowSystem} (P : NaturalPartition C)
   rw [rawPart_card_eq_filter]
   exact_mod_cast hcard
 
-/-- All proper tall gradually fragmented ideals admit a LITERAL
+/-- All proper tall gradually fragmented ideals contain a
 proper tall summable subideal on the original naturals. -/
 theorem gradually_fragmented_summable_subideal {C : RowSystem} (P : NaturalPartition C)
     {φ : FragmentedNorm C} (hp : (fragmentedIdeal φ).IsProper)

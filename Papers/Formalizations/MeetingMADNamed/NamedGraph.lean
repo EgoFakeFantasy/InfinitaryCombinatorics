@@ -2,7 +2,7 @@ import Formalizations.MeetingMADNamed.NamedClique
 import Mathlib.Data.Nat.Pairing
 import Mathlib.Data.Set.Card
 
-/-! 
+/-!
 # Global bounded-clique and finite-chromatic ideals
 
 These are on the actual domain of finite edges of prescribed cardinality.

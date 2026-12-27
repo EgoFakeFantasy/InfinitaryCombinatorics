@@ -100,7 +100,7 @@ theorem sqNorm_le_cost (H : Finset ℤ) (v : ℤ → ℤ) :
   | empty => simp [sqNorm]
   | @insert z H hz ih =>
     rw [sqNorm, Finset.sum_insert hz, Finset.sum_insert hz]
-    change (v z)^2 + sqNorm H v ≤ _ 
+    change (v z)^2 + sqNorm H v ≤ _
     rw [Nat.cast_add]
     have hp : 0 ≤ ((v z).natAbs : ℤ) := by omega
     have hq : 0 ≤ ((∑ z ∈ H, (v z).natAbs : ℕ) : ℤ) := by omega

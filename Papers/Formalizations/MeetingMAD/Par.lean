@@ -25,7 +25,7 @@ theorem countable_product_small {ι : Type} {κ : Cardinal.{0}}
   rw [mk_prod,lift_id,lift_id,mk_nat]
   exact mul_lt_of_lt hκ.le hι hκ
 
-/-- Fewer than s two-valued maps admit one infinite subset on which each
+/-- Fewer than s two-valued maps have a common infinite subset on which each
 map is eventually constant. -/
 theorem unary_common_tail {ι : Type} (hι : #ι < R0.splittingNumber)
     (Y : Set ℕ) (hY : Y.Infinite) (v : ι → ℕ → Bool) :

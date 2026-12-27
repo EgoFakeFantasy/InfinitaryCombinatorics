@@ -9,7 +9,7 @@ import Mathlib.Tactic
 These lemmas formalize the analytic cost bookkeeping for the fixed
 summable-source construction. The source is the actual dependent sum
 of finite rows; there is no uniform-size or disjoint-target hypothesis.
--/ 
+-/
 namespace Formalizations.MeetingMADNegative
 
 open scoped BigOperators ENNReal
