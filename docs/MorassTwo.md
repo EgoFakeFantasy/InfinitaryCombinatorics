@@ -252,6 +252,20 @@ $\kappa$ 和任意内部请求表 $P$，同时构造长度为 $\kappa$ 的下表
   [在 L 中](../InfinitaryCombinatorics/Constructible/MorassTwoJumpOrder.lean)，
   用列秩将内部判据与外部 `WellFounded` 双向转换，再读成原生的诱导极限。该步骤没有增加末行宽度。
 
+### 每个序号可以各用一张图
+
+- 固定 θ = κ⁺、μ = θ⁺。[三种关联](../Jensen/MorassTwoIncidenceCode.lean)把 κ 以下的下层边、竖向点作用和投影矩形
+  记为 κ 的一个子集。[顶行刚性](../Jensen/MorassTwoSharedTop.lean)和[路径搬运](../Jensen/MorassTwoSharedPaths.lean)
+  表明，同一编码的诱导极限具有相同的完整路径。[序号](../Jensen/MorassTwoPathBook.lean)计入模型内的全部前驱。
+  同一路径在两张图里的序号[相同](../Jensen/MorassTwoSharedRank.lean)。
+- 在 2^κ ≤ θ 下，超过 θ 条分别可实现的路径中，[超过 θ 条可以同时实现](../Jensen/MorassTwoConcentration.lean)。
+  也可以只要求对每个 ξ < μ，某张图上某一条路径的序号至少为 ξ。
+  [集中序号](../Jensen/MorassTwoCollectRanks.lean)给出一张具有超过 θ 条路径的诱导极限图。反推无需幂集界。
+- [对象推导](../InfinitaryCombinatorics/Constructible/MorassTwoRankCompletion.lean)用 L 内的幂集界消去基数算术前提，
+  并由此判据推出完整系统。[原生序同构](../InfinitaryCombinatorics/Constructible/MorassTwoPosition.lean)只比较在 L 有编码的前驱。
+  [双向接口](../InfinitaryCombinatorics/Constructible/MorassTwoIndividualRank.lean)使用 L 内计算的两次后继。
+  仍需构造序号任意高的路径。未断言每个完整系统都来自这种诱导极限。
+
 ### 哪些初段不能用
 
 [行宽分离](../Jensen/MorassTwoWidthGap.lean)给出 ZFC 中的必要条件。
@@ -609,6 +623,23 @@ uses both branches. With first width one, `projectionLaw_derives` gives an ordin
   histories open. [In L](../InfinitaryCombinatorics/Constructible/MorassTwoJumpOrder.lean) column ranks
   identify the internal test with external `WellFounded` and hence with the native induced limit.
   The test does not enlarge the terminal width.
+
+### A separate diagram for each rank
+
+- Write θ = κ⁺ and μ = θ⁺. [Three relations](../Jensen/MorassTwoIncidenceCode.lean) record lower edges,
+  vertical point actions and projected rectangles below κ in a subset of κ.
+  [Rigidity at the top](../Jensen/MorassTwoSharedTop.lean) and [path transport](../Jensen/MorassTwoSharedPaths.lean)
+  give the same full paths on all induced limits with a common code. Their [ranks](../Jensen/MorassTwoPathBook.lean)
+  count all predecessors in the model and [agree](../Jensen/MorassTwoSharedRank.lean) across these diagrams.
+- Assume 2^κ ≤ θ. From more than θ individually realizable paths one can
+  [realize more than θ together](../Jensen/MorassTwoConcentration.lean). It also suffices that for each
+  ξ < μ some diagram admits one path of rank at least ξ. [Concentrating the ranks](../Jensen/MorassTwoCollectRanks.lean)
+  gives a single induced limit with more than θ paths. The converse needs no power bound.
+- The [object proof](../InfinitaryCombinatorics/Constructible/MorassTwoRankCompletion.lean) discharges the
+  power bound in L and derives a full system from this criterion. The [native order isomorphism](../InfinitaryCombinatorics/Constructible/MorassTwoPosition.lean)
+  uses only predecessors coded in L. The [two-way interface](../InfinitaryCombinatorics/Constructible/MorassTwoIndividualRank.lean)
+  computes both successors in L. Constructing paths of unbounded rank remains open here.
+  We do not assert that every full system arises from an induced limit.
 
 ### Obstruction to a shared initial segment
 

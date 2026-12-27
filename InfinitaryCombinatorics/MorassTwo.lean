@@ -14,6 +14,7 @@ import InfinitaryCombinatorics.Constructible.MorassTwoReducedLift
 import InfinitaryCombinatorics.Constructible.MorassTwoRouted
 import InfinitaryCombinatorics.Constructible.MorassTwoDirectPresentation
 import InfinitaryCombinatorics.Constructible.MorassTwoJumpOrder
+import InfinitaryCombinatorics.Constructible.MorassTwoIndividualRank
 import InfinitaryCombinatorics.Principles.MorassTwo.WidthGap
 import InfinitaryCombinatorics.Principles.MorassTwo.Slide
 import MorassTwoFinite
@@ -79,6 +80,9 @@ import MorassTwoFinite
   rows over a projection with limit lower height. In L,
   `Universe.induced_iff_wellFoundedJumps_in_L` reads this as external
   well-foundedness of the jump relations on the same codes.
+* `rankCriterion_in_L_derives` reduces existence to arbitrarily high
+  single path ranks, even with different projections for different
+  ranks. `Universe.individualRanks_iff_joint` counts coded predecessors.
 * `Jensen.MorassTwo.bounded_in_L_derives_iff` reduces the existence
   statement to one using proper stages and bounded pieces.
 
