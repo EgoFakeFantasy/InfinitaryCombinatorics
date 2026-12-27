@@ -32,6 +32,7 @@ import InfinitaryCombinatorics.Constructible.MorassTwoNativeChange
 import InfinitaryCombinatorics.Constructible.MorassTwoNativeSites
 import InfinitaryCombinatorics.Constructible.MorassTwoBranchRealize
 import InfinitaryCombinatorics.Constructible.MorassTwoCrownL
+import InfinitaryCombinatorics.Constructible.MorassTwoTwinPlacement
 import InfinitaryCombinatorics.Principles.MorassTwo.WidthGap
 import InfinitaryCombinatorics.Principles.MorassTwo.Slide
 import MorassTwoFinite
@@ -148,6 +149,8 @@ import MorassTwoFinite
   of at most κ vertices and supplies the initial marking.
 * `crownLaw_in_L_derives` reaches the critical row κ with every marking
   order below the internal κ⁺ and proves the converse bound.
+* `twinLaw_in_L_derives` realizes two prescribed comparisons on one
+  upper embedding, including the jumps inherited at the later row.
 * `Jensen.MorassTwo.bounded_in_L_derives_iff` reduces the existence
   statement to one using proper stages and bounded pieces.
 

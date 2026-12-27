@@ -35,6 +35,7 @@ import MorassTwoChangeLimit
 import MorassTwoSiteLaw
 import MorassTwoForestLaw
 import MorassTwoCrownLaw
+import MorassTwoTwinLaw
 import MorassTwoCriterion
 import MorassTwoExtension
 import MorassTwoFinite
@@ -1741,6 +1742,30 @@ run_elab do
     `InfinitaryCombinatorics.Jensen.MorassTwo.Crown_d.change,
     `InfinitaryCombinatorics.Jensen.MorassTwo.Crown_d.rule,
     `InfinitaryCombinatorics.Jensen.MorassTwo.Crown_d.record,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.arrow_product,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.MarkChange_d.pull,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.MarkChange_d.transport,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.TransportedChange_d.exact_iff,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.Embedding_d.point_graph,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.PointGraph_d.arrow,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.PointGraph_d.copy,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.ShiftAction_d.witness,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.SingleWitness_d.action,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.SingleWitness_d.at_rows,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.SingleWitness_d.copy,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.SingleGap_d.gap,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.SingleGap_d.double,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.SingleWitness_d.join,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.PointGraph_d.push,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.SingleWitness_d.later,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.RangeBound_d.precompose,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.TwinLeg_d.second,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.ChangeBridge_d.carry,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.TwinStart_d.copy,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.TwinStart_d.finish,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.TwinChange_d.first,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.TwinChange_d.level,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.ChangeBridge_d.twin,
     `InfinitaryCombinatorics.Jensen.MorassTwo.prepare_derives,
     `InfinitaryCombinatorics.Jensen.MorassTwo.prepare_in_L_derives,
     `InfinitaryCombinatorics.Jensen.MorassTwo.levelTest_derives,
