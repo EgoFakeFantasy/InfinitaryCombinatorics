@@ -68,11 +68,8 @@ theorem reconstruct (y : E.S) :
   apply E.same
   exact ((E.U.eq _ _).mpr (E.U.mono E.U.top (recode y.val).symm.le)).symm
 
-include h in
-theorem extends_ground : Extends G.result E.result := by
-  refine ⟨h.order.poset E.U,filterSet G E.U,h.order.generic E.U h.generic,?_,?_⟩
-  · exact ZFSet.mem_range.mpr ⟨⟨_,h.dot⟩,generic_value E h.conditions h.dot⟩
-  intro x
+theorem range_iff (x : 𝕍) :
+    x ∈ E.result.V ↔ ∃ z ∈ G.result.V, IsName h.order.P z ∧ value (filterSet G E.U) z = x := by
   constructor
   · intro t
     obtain ⟨y,rfl⟩ := ZFSet.mem_range.mp t
@@ -82,6 +79,11 @@ theorem extends_ground : Extends G.result E.result := by
   rintro ⟨z,t,_,rfl⟩
   obtain ⟨y,rfl⟩ := ZFSet.mem_range.mp t
   exact ZFSet.mem_range.mpr ⟨_,h.commute y⟩
+
+include h in
+theorem extends_ground : Extends G.result E.result := by
+  refine ⟨h.order.poset E.U,filterSet G E.U,h.order.generic E.U h.generic,?_,h.range_iff⟩
+  · exact ZFSet.mem_range.mpr ⟨⟨_,h.dot⟩,generic_value E h.conditions h.dot⟩
 
 end Linked
 end SetForcing

@@ -5124,4 +5124,43 @@ example {κ : Cardinal.{0}} [OrderBot (Stage κ)] (m : IsStronglyRamsey κ)
 #print axioms Joint.ground_and_extensions
 #print axioms Joint.strong_answer
 end
+
+-- The forcing relation, order witnesses and syntactic transfers.
+section
+open CountableModels CountableModels.SetForcing Cubical.Ramsey
+open Cubical.Ramsey.Axiomatization Object Forcing.Boolean
+
+example {A : Type} [CompleteBooleanAlgebra A] (s : Sentence) (p : A) (n : p ≠ ⊥) :
+    YesMetaZFC.Model.Forcing.Internal.Forces_d CountableModels.sets
+      (SetForcing.carrier A) (SetForcing.order A) (SetForcing.carrier A) s.formula
+      ⟨Fin.elim0,fun _ => SetForcing.carrier A⟩ (labels A p) ↔ p ≤ Forcing.Boolean.sentence A s :=
+  force_iff s n
+
+example (s : Sentence) : Consistent (add (forceable s) ZFC) → Consistent (add s ZFC) :=
+  SetForcing.consistency
+
+example : InfinitaryCombinatorics.Constructible.Universe.V.{0}.SatisfiesSentence
+    (implies hasStronglyRamsey (Joint.both
+      (forceable (Joint.both continuumTwo Unordered.strong))
+      (forceable (Joint.both continuumTwo Unordered.finite)))) := Joint.strong_forces
+
+example (h : Consistent (add (forceable (Joint.both continuumTwo Unordered.finite)) ZFC)) :
+    Consistent Joint.positive ∧ Consistent Joint.negative ∧
+      Object.Splits Joint.common Unordered.strong ∧ Object.Splits ZFC Unordered.question :=
+  Joint.syntactic h
+
+example {κ : Cardinal.{0}} (h : IsStronglyRamsey κ) :
+    Consistent (add Joint.alternatives Joint.strongTheory) ∧
+    (∃ G Y N : Structure.{1}, (∃ e : ℕ → G.Domain, Function.Surjective e) ∧
+      G.Models Joint.strongTheory ∧ G.Models ZFC ∧ GenericExtension G Y ∧ GenericExtension G N ∧
+      Y.Models Joint.positive ∧ N.Models Joint.negative) ∧ Joint.Separation :=
+  Joint.strong_fork h
+
+#print axioms SetForcing.Poset.comparison
+#print axioms SetForcing.force_iff
+#print axioms SetForcing.consistency
+#print axioms Joint.strong_forces
+#print axioms Joint.syntactic
+#print axioms Joint.strong_fork
+end
 end InfinitaryCombinatorics.Formalizations.CHBracket

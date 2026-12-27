@@ -92,6 +92,14 @@
 
 `Object.Joint.strong_answer` 以完整小图宇宙满足大基数句子为前提，给出上述泛型扩张、一致性和不可导性。单从 $\mathrm{Con}(\mathsf{ZFC}+\mathrm{SR})$ 出发的证明还须处理可能非良基、自然数非标准的地模型。完整宇宙中的等价式本身不能替代这一步。
 
+### 与 YesMetaZFC 内部力迫的比较
+
+[ForcingAgreement](ForcingAgreement.lean) 的 `SetForcing.force_iff` 适用于每个完备布尔代数 $A$、非零条件 $p$ 和纯集合论句子 $s$。在完整集合宇宙中，把 $A$ 的正锥编码为集合偏序后，YesMetaZFC 定义的 $p\Vdash s$ 等价于 $p\le\lVert s\rVert_A$。[InternalFilter](InternalFilter.lean) 把全局稠密集条件转成局部条件，[InternalNames](InternalNames.lean) 识别内部支撑所定义的名字，[InternalComparison](InternalComparison.lean) 把名字商与普通泛型扩张对应起来。再用 [CollapseForce](CollapseForce.lean) 反射带条件参数的力迫公式。
+
+[ForceableSentence](ForceableSentence.lean) 的 `forceable s` 是一个纯集合论句子，要求存在非空条件序，其每个条件都力迫 $s$。[StrongForcing](StrongForcing.lean) 的 `strong_forces` 证明完整小图宇宙满足从 strongly Ramsey 假设到两侧可力迫性的蕴涵。证明针对原迭代和正侧乘积的正锥，分别给出整个理论的同一个偏序见证。
+
+[ArbitraryGround](ArbitraryGround.lean) 证明 $\mathrm{Con}(\mathsf{ZFC}+\texttt{forceable}(s))\Rightarrow\mathrm{Con}(\mathsf{ZFC}+s)$。这里允许非标准地模型。[JointGoals](JointGoals.lean) 把反侧全部结论归结为 $2^{\aleph_0}=\aleph_2$ 和有限着色两色界的合取。[SyntacticTransfer](SyntacticTransfer.lean) 的 `syntactic` 只要求 $\mathsf{ZFC}$ 加上该合取的可力迫性一致。`strong_forces` 证明的完整宇宙真值本身不提供从任意 $\mathsf{ZFC}+\mathrm{SR}$ 模型出发的这个输入。
+
 ### 仅用可数封闭性
 
 [LocalMeasures](LocalMeasures.lean) 中的 `Ramsey.SectionNine` 对每个 $a\in H(\kappa^+)$ 要求一个大小为 $\kappa$、包含 $a,\kappa,V_\kappa$ 的传递模型。它满足含收集的 $\mathsf{ZFC}^-$ 和良序原则，对外部 $\omega$ 序列封闭，并带有非主、内部 $\kappa$ 完备、内部正规且弱顺从的测度。[ModelMeasure](ModelMeasure.lean) 要求每个测度一集合属于源模型。完备性和取迹只对图属于源模型的序列量化。[LocalResult](LocalResult.lean) 给出 `Object.Unordered.sectionNine`、`sectionNine_independence` 和 `local_exists`。
@@ -206,6 +214,14 @@ The theorem `model_iff` in [WorldSentence](WorldSentence.lean) recognizes the tr
 [TwoCritical](TwoCritical.lean), [ProductPower](ProductPower.lean), [ProductRange](ProductRange.lean) and [ProductMeasure](ProductMeasure.lean) give the two ultrapowers, the critical points, Łoś's theorem for the product, and the two seeds. In [FailureTable](FailureTable.lean) the second test can have parameters belonging only to $M_1$. [HullOrdinals](HullOrdinals.lean) identifies the forcing coordinates with the ordinals below $j(\kappa)$. The theorem `Supply.shared` in [SharedSource](SharedSource.lean) gives a common source for at most $\kappa$ finite colouring names, allowing separate palettes, conditions and witnesses.
 
 The hypothesis of `Object.Joint.strong_answer` is truth of the large-cardinal sentence in the full small-graph universe. It yields the generic extensions, consistency and nonderivability. A transfer starting solely from $\mathrm{Con}(\mathsf{ZFC}+\mathrm{SR})$ must handle grounds with possibly ill-founded membership and nonstandard natural numbers. The equivalence in the full universe alone does not give such a transfer.
+
+### Comparison with internal forcing in YesMetaZFC
+
+[ForcingAgreement](ForcingAgreement.lean) proves `SetForcing.force_iff` for every complete Boolean algebra $A$, nonzero condition $p$ and pure set-theory sentence $s$. In the full set universe the YesMetaZFC forcing relation $p\Vdash s$ for the coded positive cone is equivalent to $p\le\lVert s\rVert_A$. [InternalFilter](InternalFilter.lean) passes from global to local density, [InternalNames](InternalNames.lean) identifies names with internal supports, and [InternalComparison](InternalComparison.lean) identifies the name quotient with the ordinary generic extension. [CollapseForce](CollapseForce.lean) reflects the forcing formula with the condition as a parameter.
+
+[ForceableSentence](ForceableSentence.lean) defines `forceable s` by asking for a nonempty forcing order all of whose conditions force $s$. [StrongForcing](StrongForcing.lean) proves `strong_forces` in the full small-graph universe. Under the strongly Ramsey hypothesis, the positive cones of the original iteration and the product each supply one order forcing all sentences of the corresponding theory.
+
+[ArbitraryGround](ArbitraryGround.lean) proves $\mathrm{Con}(\mathsf{ZFC}+\texttt{forceable}(s))\Rightarrow\mathrm{Con}(\mathsf{ZFC}+s)$ even for nonstandard grounds. [JointGoals](JointGoals.lean) reduces the entire negative theory over ZFC to $2^{\aleph_0}=\aleph_2$ and the two-colour bound for finite colourings. In [SyntacticTransfer](SyntacticTransfer.lean), `syntactic` needs only consistency of ZFC with the forceability of this conjunction. Obtaining that input from mere consistency of the strongly Ramsey theory requires more than the truth of `strong_forces` in the full universe.
 
 ### Countably closed sources
 
