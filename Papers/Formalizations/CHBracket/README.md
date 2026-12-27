@@ -277,6 +277,8 @@
 
 [MixedConfigurations](MixedConfigurations.lean) 在读名树固定之后，对任一输入调度选出一个非空的尾地址类。在该类保留共同首坐标分裂的同时，任意内部有限的同步配置若在某个活跃尾坐标及以前都一致，就能选出第二份配置，保留指定长度的各自前缀及所有同步要求，在该坐标前与原配置一致，在该坐标上取另一个共同值。证明用极大链为任意两条删除记录提供可比较的见证。给定较早坐标后，每个类和有限规格至多排除一个值，沿坐标递归对可数多个规格作对角化即可保住一个点。
 
+[MixedGoodTree](MixedGoodTree.lean) 在混合扩张里构造了有序的双色子树。输入调度可以在读名树选定后指定，只要各坐标都在原调度中出现过。若两段等长的输入历史按时间首次不同的那一位分配给首坐标，则对应的两个有向矩形在输出层已经决定颜色，分别取固定的 $a,b$，允许二者相同。同步配置按截至当前坐标的历史分组，每组统一确定两份副本的方向。模型内部的递归同时保持所有旧前缀、逐坐标次序和先前的颜色决定。任意从原调度到输入调度的有序剪枝再与此子树复合，都可用商强迫融合得到相应条件。
+
 ### 仅用可数封闭性
 
 [LocalMeasures](LocalMeasures.lean) 中的 `Ramsey.SectionNine` 对每个 $a\in H(\kappa^+)$ 要求一个大小为 $\kappa$、包含 $a,\kappa,V_\kappa$ 的传递模型。它满足含收集的 $\mathsf{ZFC}^-$ 和良序原则，对外部 $\omega$ 序列封闭，并带有非主、内部 $\kappa$ 完备、内部正规且弱顺从的测度。[ModelMeasure](ModelMeasure.lean) 要求每个测度一集合属于源模型。完备性和取迹只对图属于源模型的序列量化。[LocalResult](LocalResult.lean) 给出 `Object.Unordered.sectionNine`、`sectionNine_independence` 和 `local_exists`。
@@ -576,6 +578,8 @@ In [MixedFronts](MixedFronts.lean), `signed_of_fronts` proves the signed sequenc
 [MixedUniform](MixedUniform.lean) covers the tail addresses by countably many classes. Each class fixes a first-address cylinder and an ordered color pair. In every smaller cylinder a single pair of first addresses realizes both colors for any internally finite list of tails from the class. The proof takes a maximal filter base of sets of ordered first-address pairs meeting every cylinder and applies finite induction to the palette. Then `Selection.rectangles` chooses one depth at which finite rectangles in the reading tree decide both directed colors for the whole list.
 
 [MixedConfigurations](MixedConfigurations.lean) fixes the reading tree before the input schedule. For each schedule a nonempty class of tails retains common first-coordinate splits and admits synchronized copies. An internally finite configuration agreeing through a used tail coordinate has a second realization preserving the prescribed finite prefixes and all synchronization constraints. It agrees with the first below that coordinate and takes a different common value there. A maximal chain gives comparable witnesses for any two deletion records. With the lower coordinates fixed, each class and finite specification forbids at most one value. Diagonalization along the coordinates leaves a surviving point.
+
+[MixedGoodTree](MixedGoodTree.lean) constructs an ordered two-color subtree in the mixed extension. The input schedule can be chosen after the reading tree, using any coordinates occurring in the original schedule. If two equal-length input histories first differ in time at the first coordinate, the two directed rectangles at the image level already decide fixed colors $a,b$, possibly equal. Histories agreeing through the current coordinate share the orientation of the two copies. The internal recursion preserves every old prefix, the order on each axis and all earlier color decisions. Quotient fusion realizes the composite with any ordered pruning from the original schedule into the input schedule.
 
 ### Countably closed sources
 

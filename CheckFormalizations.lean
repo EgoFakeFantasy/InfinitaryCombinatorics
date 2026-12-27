@@ -5897,4 +5897,27 @@ example {t : A.Setup d c} (P : t.Product) (g₀ : t.GradingData) (u : t.Coded g�
 #print axioms Cuts.Arrays.Selection.Specifications.rich
 #print axioms Joint.Mixed.Setup.Product.configurations
 end
+
+-- Both directions are decided in a fixed pair of colors at every first-axis divergence.
+section
+open Cubical.Ramsey.Relative.Alternating Object CountableModels.SetForcing
+open Cuts.Arrays Cuts.Arrays.Selection
+variable {M : Structure.{1}} {A : Joint.Mixed M} {d : M.Domain} {c H : A.N.Domain}
+
+example {t : A.Setup d c} (P : t.Product) (g₀ : t.GradingData) (u : t.Coded g₀)
+    (e : P.Complete H) :
+    ∃ p K T, ReadingTree P.system g₀.actual H p K T ∧
+      ∀ D, Cuts.Arrays.Selection.Input (S := A.N) (A.e A.P.ω) t.successorOrder.k D K →
+        ∃ a b Z, A.N.mem a (A.e d) ∧ A.N.mem b (A.e d) ∧
+          GoodTree (S := A.N) t.successorOrder.k (A.e A.P.ω) (A.e A.length) H K T D Z a b ∧
+          ∀ F, Pruning (S := A.N) t.successorOrder.k (A.e A.P.ω) K D F →
+            ∃ U r, Composition (S := A.N) F Z U ∧ Cuts.Arrays.Inside P.system (A.e A.P.ω) T U r ∧
+              t.successorOrder.Le r p :=
+  P.good_tree u e
+
+#print axioms Cuts.Arrays.Selection.tail_step
+#print axioms Cuts.Arrays.Selection.head_step
+#print axioms Cuts.Arrays.Selection.construct
+#print axioms Joint.Mixed.Setup.Product.good_tree
+end
 end InfinitaryCombinatorics.Formalizations.CHBracket

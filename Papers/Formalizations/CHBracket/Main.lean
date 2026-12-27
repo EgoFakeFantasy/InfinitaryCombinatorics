@@ -45,6 +45,7 @@ import Formalizations.CHBracket.MixedArrayFusion
 import Formalizations.CHBracket.MixedPruning
 import Formalizations.CHBracket.SelectionRectangles
 import Formalizations.CHBracket.MixedConfigurations
+import Formalizations.CHBracket.MixedGoodTree
 
 /-!
 # The square-bracket question at the second uncountable cardinal
