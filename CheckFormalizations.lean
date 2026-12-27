@@ -6109,4 +6109,37 @@ example (h : Consistent (add hasEmbedding ZFC)) :
 #print axioms embedding_counter
 #print axioms embedding_relative
 end
+
+-- Internal Łoś applies to all formula codes, even in a nonstandard ground.
+section
+open Object Object.Joint CountableModels.SetForcing
+open Cubical.Ramsey.Axiomatization Cubical.Ramsey.Relative
+open Cubical.Ramsey.Relative.Embeddings
+open YesMetaZFC YesMetaZFC.SetTheory
+
+example {M : Structure.{1}} (z : M.Models ZFC) (k : M.Domain) :
+    Gitman_d (InfinitaryCombinatorics.CountableSupport.pairing z) k ↔ StrongAt_d M k :=
+  gitman_iff z
+
+example : Derives ZFC Embeddings.equivalence := derive_equivalence
+example : Derives ZFC (implies hasStronglyRamsey hasEmbedding) := derive_embedding
+
+example (p : Sentence) : Derives (add hasEmbedding ZFC) p ↔ Derives strongTheory p :=
+  embedding_derives_iff p
+
+example : Consistent (add hasEmbedding ZFC) ↔ Consistent strongTheory :=
+  embedding_consistent_iff
+
+example : Consistent strongTheory ↔
+    ∃ G : Structure.{1}, Enumerated G ∧ G.Models strongTheory ∧ G.Models embeddingTheory ∧
+      Diagram G := common_diagram_iff
+
+#print axioms Programs.Comparison.los
+#print axioms Programs.elementary
+#print axioms derive_equivalence
+#print axioms derive_embedding
+#print axioms embedding_derives_iff
+#print axioms embedding_consistent_iff
+#print axioms common_diagram_iff
+end
 end InfinitaryCombinatorics.Formalizations.CHBracket

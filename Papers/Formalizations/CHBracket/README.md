@@ -320,6 +320,12 @@
 
 [EmbeddingSource](EmbeddingSource.lean) 的 `hasEmbedding` 对每个 $A\subseteq\kappa$ 要求一个含 $A$ 的传递 $\kappa$ 模型、一个传递目标和一个临界点为 $\kappa$、保持 $\mathcal P(\kappa)$ 的初等嵌入。这里用 YesMetaZFC 的 `Smap_d` 在地模型内部量化全部公式码和赋值。[EmbeddingFilter](EmbeddingFilter.lean) 由 $\kappa\in j(X)$ 定义测度。[EmbeddingCompleteness](EmbeddingCompleteness.lean) 和 [EmbeddingMeasure](EmbeddingMeasure.lean) 证明完备性、正规性和弱顺从性。因此 ZFC 证明这个句子推出 `hasStronglyRamsey`。[EmbeddingAlternatives](EmbeddingAlternatives.lean) 从嵌入版理论的一致性得到同一地模型的两个扩张和原题的独立性。
 
+### ZFC 内逐个基数的等价性
+
+[ProgramLos](ProgramLos.lean) 在地模型中对公式程序的行作归纳，证明内部 Łoś 定理。这个归纳包含可能非标准的程序长度。[ProgramTests](ProgramTests.lean) 将每一行的真值表示为源模型中可分离的关系。[ProgramChoice](ProgramChoice.lean) 和 [ProgramWitness](ProgramWitness.lean) 在源模型中收集并选取存在量词的见证。[ProgramMap](ProgramMap.lean) 把定理应用于常值代表元，得到对角嵌入满足完整的 `Smap_d`。
+
+[EmbeddingEquivalence](EmbeddingEquivalence.lean) 的 `derive_equivalence` 证明 ZFC 可推出 $\forall\kappa\,(\mathrm{Gitman}(\kappa)\leftrightarrow\mathrm{StrongAt}(\kappa))$。两个方向均保留源模型及指定的 $A\subseteq\kappa$。[StrongEquivalence](StrongEquivalence.lean) 给出两个理论对任意句子的推导等价性及等一致性，`common_diagram_iff` 同时在同一个地模型中实现两种表述。
+
 ### 仅用可数封闭性
 
 [LocalMeasures](LocalMeasures.lean) 中的 `Ramsey.SectionNine` 对每个 $a\in H(\kappa^+)$ 要求一个大小为 $\kappa$、包含 $a,\kappa,V_\kappa$ 的传递模型。它满足含收集的 $\mathsf{ZFC}^-$ 和良序原则，对外部 $\omega$ 序列封闭，并带有非主、内部 $\kappa$ 完备、内部正规且弱顺从的测度。[ModelMeasure](ModelMeasure.lean) 要求每个测度一集合属于源模型。完备性和取迹只对图属于源模型的序列量化。[LocalResult](LocalResult.lean) 给出 `Object.Unordered.sectionNine`、`sectionNine_independence` 和 `local_exists`。
@@ -662,6 +668,12 @@ Add Cohen reals on $\omega_2\times\omega_2$ and read the first one in the increa
 ### Starting with an internally coded elementary embedding
 
 In [EmbeddingSource](EmbeddingSource.lean), `hasEmbedding` asks for each $A\subseteq\kappa$ for a transitive $\kappa$-model containing $A$ and an elementary embedding into a transitive target with critical point $\kappa$ preserving $\mathcal P(\kappa)$. YesMetaZFC's `Smap_d` quantifies over all internal formula codes and assignments. [EmbeddingFilter](EmbeddingFilter.lean) defines the measure by $\kappa\in j(X)$. [EmbeddingCompleteness](EmbeddingCompleteness.lean) and [EmbeddingMeasure](EmbeddingMeasure.lean) prove completeness, normality and weak amenability. Thus ZFC proves that this sentence implies `hasStronglyRamsey`. In [EmbeddingAlternatives](EmbeddingAlternatives.lean), consistency of the embedding theory yields the two extensions over a single ground and independence of the original implication.
+
+### Pointwise equivalence in ZFC
+
+[ProgramLos](ProgramLos.lean) proves internal Łoś by induction on the rows of a formula program in the ground, allowing nonstandard lengths. [ProgramTests](ProgramTests.lean) presents each row's truth test as a relation admitting separation in the source. [ProgramChoice](ProgramChoice.lean) and [ProgramWitness](ProgramWitness.lean) collect and choose witnesses in the source. [ProgramMap](ProgramMap.lean) applies the theorem to constant representatives to obtain the full `Smap_d` predicate for the diagonal embedding.
+
+In [EmbeddingEquivalence](EmbeddingEquivalence.lean), `derive_equivalence` proves that ZFC derives $\forall\kappa\,(\mathrm{Gitman}(\kappa)\leftrightarrow\mathrm{StrongAt}(\kappa))$. Both directions keep the source and the prescribed $A\subseteq\kappa$. [StrongEquivalence](StrongEquivalence.lean) proves equivalence of derivability for every sentence and equiconsistency. The theorem `common_diagram_iff` realizes both formulations in the same ground.
 
 ### Countably closed sources
 

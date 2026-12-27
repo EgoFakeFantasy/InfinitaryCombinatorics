@@ -1293,6 +1293,21 @@ private def requiredCHBracket : Array Lean.Name := #[
     `InfinitaryCombinatorics.Formalizations.CHBracket.Cubical.Ramsey.Relative.Embeddings.Arrow.measure,
     `InfinitaryCombinatorics.Formalizations.CHBracket.Cubical.Ramsey.Relative.Embeddings.to_strong,
     `InfinitaryCombinatorics.Formalizations.CHBracket.Cubical.Ramsey.Relative.Embeddings.derive_measure,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.embedding_iff_measure,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.embedding_derives_iff,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.embedding_consistent_iff,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.common_diagram_iff,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Cubical.Ramsey.Relative.Programs.Tests.all_rows,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Cubical.Ramsey.Relative.Programs.representative,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Cubical.Ramsey.Relative.Programs.Source.witness,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Cubical.Ramsey.Relative.Programs.Comparison.los,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Cubical.Ramsey.Relative.Programs.diagonal_tuple,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Cubical.Ramsey.Relative.Programs.elementary,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Cubical.Ramsey.Relative.Embeddings.map_of_power,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Cubical.Ramsey.Relative.Embeddings.of_strong,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Cubical.Ramsey.Relative.Embeddings.gitman_iff,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Cubical.Ramsey.Relative.Embeddings.derive_equivalence,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Cubical.Ramsey.Relative.Embeddings.derive_embedding,
     `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.answer]
 
 private def requiredUniversalNull : Array Lean.Name := #[
