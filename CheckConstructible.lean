@@ -2761,6 +2761,31 @@ example : Derives ZF (Jensen.Thinning.inL Jensen.MorassTwo.pairLaw) :=
 #print axioms InfinitaryCombinatorics.Constructible.Ordinals.ReadsPlan.place_pair
 #print axioms InfinitaryCombinatorics.Constructible.Ordinals.ReadsPlan.realize_pair
 
+open YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project in
+example : Derives ZFC Jensen.MorassTwo.pairTopLaw :=
+  Jensen.MorassTwo.pairTopLaw_derives
+
+open YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project in
+example : Derives ZF (Jensen.Thinning.inL Jensen.MorassTwo.pairTopLaw) :=
+  Jensen.MorassTwo.pairTopLaw_in_L_derives
+
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.PairRun.above
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.PairIndex.above
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.PairTable_d.index
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.PairCap_d.top
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.PairCap_d.arc
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.PairTop_d.small
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TerminalPlan_d.finish_pair
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TerminalPlan_d.build_pair
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.pair_top_iff
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.pairTopLaw_derives
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.pairTopLaw_in_L_derives
+#print axioms InfinitaryCombinatorics.Constructible.Ordinals.criticalPair_iff
+#print axioms InfinitaryCombinatorics.Constructible.Ordinals.critical_pair_spectrum
+#print axioms InfinitaryCombinatorics.Constructible.Ordinals.ReadsCone.realize_pair
+#print axioms InfinitaryCombinatorics.Constructible.Universe.critical_pair_in_L_iff
+#print axioms InfinitaryCombinatorics.Constructible.Universe.critical_cones_in_L_iff
+
 #print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TraceComparison.club
 #print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TraceComparison.width_gap
 #print axioms InfinitaryCombinatorics.Jensen.MorassTwo.System_d.width_gap

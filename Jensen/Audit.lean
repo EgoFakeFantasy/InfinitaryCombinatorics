@@ -40,6 +40,7 @@ import MorassTwoTwinShiftLaw
 import MorassTwoWindowLaw
 import MorassTwoClosedLaw
 import MorassTwoPairLaw
+import MorassTwoPairTopLaw
 import MorassTwoCriterion
 import MorassTwoExtension
 import MorassTwoFinite
@@ -1908,6 +1909,12 @@ run_elab do
     `InfinitaryCombinatorics.Jensen.MorassTwo.PairRun.record,
     `InfinitaryCombinatorics.Jensen.MorassTwo.PairSchedule.full,
     `InfinitaryCombinatorics.Jensen.MorassTwo.PairRun.tables,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.PairRun.above,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.PairIndex.above,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.PairTable_d.index,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.PairCap_d.top,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.PairCap_d.arc,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.PairTop_d.small,
     `InfinitaryCombinatorics.Jensen.MorassTwo.prepare_derives,
     `InfinitaryCombinatorics.Jensen.MorassTwo.prepare_in_L_derives,
     `InfinitaryCombinatorics.Jensen.MorassTwo.levelTest_derives,
