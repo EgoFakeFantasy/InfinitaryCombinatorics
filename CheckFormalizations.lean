@@ -5687,4 +5687,19 @@ example {t : A.Setup d c} (g : t.GradingData) :
 #print axioms Joint.derive_graded
 #print axioms Joint.via_graded
 end
+
+-- Internal fusion in all three filtrations, with sequences quantified in M.
+section
+open Object Cubical.Ramsey.Relative.Alternating
+variable {M : Structure.{1}} {A : Joint.Mixed M} {d : M.Domain} {c : A.N.Domain}
+
+example {t : A.Setup d c} (g : t.GradingData) (h : t.Coded g) :
+    t.T.first.Counted A.P.ω ∧ g.source.Fusion ∧ g.first.Fusion ∧ g.second.Fusion :=
+  ⟨(t.fusing h).support₁,(t.fusing h).base,(t.fusing h).first,(t.fusing h).second⟩
+
+#print axioms Blend.Transition.sacks_bound
+#print axioms Blend.collapse_transition
+#print axioms Cuts.Grading.fusion
+#print axioms Joint.Mixed.Setup.fusing
+end
 end InfinitaryCombinatorics.Formalizations.CHBracket
