@@ -249,6 +249,8 @@
 
 **模型内的 Sacks 融合。** [TreeProtection](TreeProtection.lean) 用至多 $m$ 个标签覆盖到某个分裂点为止的分裂祖先（含自身），据此定义保留前 $m$ 级分裂。[TreeStable](TreeStable.lean) 证明逐级稳定的下降序列的交仍是完美树，且保留每个已经稳定的级数。这里的有限长度和序列都取自模型自己的 $ω$。[TreeSide](TreeSide.lean) 在第一个分裂点给出唯一的有序二分。[TreeGrades](TreeGrades.lean) 和 [TreeGradesTop](TreeGradesTop.lean) 证明对左右子树分别保留 $m$ 级再取上确界，等价于对原树保留 $m+1$ 级。
 
+**后继行的分级关系。** [FactorGrades](FactorGrades.lean) 中的 `Duo_d` 和 `Guard_d` 是原模型的两个公式。[FactorLocal](FactorLocal.lean) 证明它们等价于在每个经过指定前缀的泛型扩张中检查规范二分和保护级数。[FactorOrdered](FactorOrdered.lean) 选择前缀不变的两个实际子条件。[FactorAscend](FactorAscend.lean) 给出双向递推和指定子条件的合并，[FactorCover](FactorCover.lean) 证明替换前缀保留每个级数，也可在两个投影预稠密的分支上分别检验。[FactorIdentity](FactorIdentity.lean) 从原始迭代记录中唯一恢复这些公式使用的顶元名。
+
 ### 仅用可数封闭性
 
 [LocalMeasures](LocalMeasures.lean) 中的 `Ramsey.SectionNine` 对每个 $a\in H(\kappa^+)$ 要求一个大小为 $\kappa$、包含 $a,\kappa,V_\kappa$ 的传递模型。它满足含收集的 $\mathsf{ZFC}^-$ 和良序原则，对外部 $\omega$ 序列封闭，并带有非主、内部 $\kappa$ 完备、内部正规且弱顺从的测度。[ModelMeasure](ModelMeasure.lean) 要求每个测度一集合属于源模型。完备性和取迹只对图属于源模型的序列量化。[LocalResult](LocalResult.lean) 给出 `Object.Unordered.sectionNine`、`sectionNine_independence` 和 `local_exists`。
@@ -520,6 +522,8 @@ In [MixedFronts](MixedFronts.lean), `signed_of_fronts` proves the signed sequenc
 **Simultaneous strengthening at the first new coordinate.** [TreeBranches](TreeBranches.lean) proves predensity and minimality of the tree union in the Sacks factor. [FactorJoin](FactorJoin.lean) and [FactorSplit](FactorSplit.lean) use generic tests and the internal maximum principle to recover joins and splitting in the original successor row. [CutFirstSplit](CutFirstSplit.lean) transfers the bounded law at limit indices to the critical point. [MixedBranches](MixedBranches.lean) embeds two arbitrary prescribed extensions into a single live quotient condition when the branches are separated at the first new coordinate. Graded representatives are compared in the separative modification of the quotient. [MixedRootOrder](MixedRootOrder.lean) proves that restricting to a prefix in the root generic preserves this equivalence class.
 
 **Sacks fusion inside the model.** [TreeProtection](TreeProtection.lean) counts splitting ancestors up to and including a node by covering them with at most $m$ labels. [TreeStable](TreeStable.lean) proves that the intersection of a decreasing sequence stabilizing at every grade is perfect and retains every stabilized grade. All finite lengths and the indexing sequence use the model's own $ω$. [TreeSide](TreeSide.lean) gives the unique ordered decomposition at the first split. [TreeGrades](TreeGrades.lean) and [TreeGradesTop](TreeGradesTop.lean) prove that keeping grade $m$ on each side and taking the join is equivalent to keeping grade $m+1$ on the parent.
+
+**Graded relations on successor rows.** [FactorGrades](FactorGrades.lean) gives ground formulas `Duo_d` and `Guard_d`. [FactorLocal](FactorLocal.lean) identifies them with the canonical pair and preservation in every generic extension through the indicated prefix. [FactorOrdered](FactorOrdered.lean) chooses the two actual children with unchanged prefix. [FactorAscend](FactorAscend.lean) proves the recursion law and assembles prescribed refinements. [FactorCover](FactorCover.lean) proves preservation under a change of prefix and permits checking a grade on two refinements whose projections are predense. [FactorIdentity](FactorIdentity.lean) uniquely recovers the top name used in these tests from the original history.
 
 ### Countably closed sources
 

@@ -30,17 +30,18 @@ variable {α β γ δ η i j a b c d e f g k m n p q r s t u v w x y z
   D V W F G L H N J K T U O E : S.Domain}
 open CountableModels.SetForcing
 
-theorem tree_transition {P : Run S κ} (count : Enumerated S)
+theorem named_tree_transition {P : Run S κ} (count : Enumerated S)
     (d : P.Row γ B R) (h : P.Row δ D V) (succ : S.SuccessorOf δ γ)
     (step : P.TreeStep γ B R D V) :
-    ∃ J₀ : Transition S γ B R D V, J₀.SacksFiber := by
+    ∃ J₀ : Transition S γ B R D V, J₀.SacksFiber ∧ J₀.b = P.b ∧
+      names (Definable.nameSchema Sacks.formula) (Definable.nilEnv P.ω) B R P.b J₀.A J₀.T J₀.t := by
   obtain ⟨A,T,t,raw,W,C,H,pool,two,code⟩ := step
   obtain ⟨nt,_,nu,_,_,_,_,_,force⟩ :=
     (Definable.decode P.z Sacks.formula _ _ _ _ _ _ _).mp raw
   have link := P.linked d h (fun i hi => (succ i).mpr (.inl hi))
   let J₀ : Transition S γ B R D V := ⟨P.z,count,P.b,A,T,t,W,C,H,(P.stable d).1,
     (P.stable h).1.order,link,nt,pool,two,code⟩
-  refine ⟨J₀,?_⟩
+  refine ⟨J₀,?_,rfl,raw⟩
   intro U gen Q' T' vQ vT
   obtain ⟨u,vu⟩ := name_value_l (R := R) (z := B) (U := U) nu
   let η : Env (P.ext B R U) 3 := (((Definable.nilEnv Q').push T').push Q').push u
@@ -55,6 +56,13 @@ theorem tree_transition {P : Run S κ} (count : Enumerated S)
   obtain ⟨w,hw,tr⟩ := (TreeFactor.formula_iff z Sacks.test η).mp sat
   obtain ⟨X,pos⟩ := BinaryTree.sacks_order z tr
   exact ⟨w,X,u,hw,pos⟩
+
+theorem tree_transition {P : Run S κ} (count : Enumerated S)
+    (d : P.Row γ B R) (h : P.Row δ D V) (succ : S.SuccessorOf δ γ)
+    (step : P.TreeStep γ B R D V) :
+    ∃ J₀ : Transition S γ B R D V, J₀.SacksFiber := by
+  obtain ⟨J₀,f,_⟩ := named_tree_transition count d h succ step
+  exact ⟨J₀,f⟩
 
 end Blend
 end Alternating

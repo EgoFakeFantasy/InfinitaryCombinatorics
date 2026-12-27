@@ -46,21 +46,15 @@ theorem Upper_formula : ∃ φ, Defines φ Upper := by
   exact (φ.denote_iff η v).trans (Cuts.branchJoin_sat_l h (η.push v) (.bound 4) (.bound 3)
     (.bound 2) (.bound 1) .newest)
 
-theorem join (sacks : J₀.SacksFiber) (f : J₀.Cell x s p) (g : J₀.Cell x t q)
-    (ap : Apart_d (S := S) D V p q) :
-    ∃ r, S.mem r D ∧ S.IsRestrictionOf I x r γ ∧ Cuts.Join_d (S := S) D V p q r := by
-  obtain ⟨φ,d⟩ := Upper_formula
-  have good : ∀ U, Generic_d S B R B U → U x → ∀ Q' T' a' b',
-      Qval_d S B R B U J₀.A Q' → Qval_d S B R B U J₀.T T' →
-      Qval_d S B R B U s a' → Qval_d S B R B U t b' →
-      ∃ c', (J₀.extension U).mem c' Q' ∧ Upper (J₀.extension U) Q' T' a' b' c' := by
+theorem join_of_holds (f : J₀.Cell x s p) (g : J₀.Cell x t q) (h : J₀.Cell x z r)
+    (u : J₀.Holds Upper x s t z) : Cuts.Join_d (S := S) D V p q r := by
+  have ap : Apart_d (S := S) D V p q := by
+    apply f.apart_of_values g
     intro U gen gx Q' T' a' b' vQ vT vs vt
-    obtain ⟨w,X,L,hw,o⟩ := sacks U gen _ _ vQ vT
-    exact tree_join (preserves_zfc_l J₀.start.order J₀.z gen) hw o (f.member gen gx vQ vs)
-      (g.member gen gx vQ vt) (f.apart g ap gen gx vQ vT vs vt)
-  obtain ⟨z,r,h,u⟩ := J₀.select _ d f.pre f.name g.name good
+    obtain ⟨c',vz⟩ := name_value_l (R := R) (z := B) (U := U) h.name
+    exact (u U gen gx _ _ _ _ _ vQ vT vs vt vz).1.2.2.1
   have xx := J₀.start.order.refl _ f.pre
-  refine ⟨r,h.row,h.cut,⟨f.test h xx ?_,g.test h xx ?_,ap,?_⟩,?_⟩
+  refine ⟨⟨f.test h xx ?_,g.test h xx ?_,ap,?_⟩,?_⟩
   · intro U gen gx T' a' c' vT vs vz
     obtain ⟨Q',vQ⟩ := name_value_l (R := R) (z := B) (U := U) J₀.domain_name
     obtain ⟨b',vt⟩ := name_value_l (R := R) (z := B) (U := U) g.name
@@ -96,6 +90,27 @@ theorem join (sacks : J₀.SacksFiber) (f : J₀.Cell x s p) (g : J₀.Cell x t 
   obtain ⟨b',vt⟩ := name_value_l (R := R) (z := B) (U := U) g.name
   exact (u U gen gx _ _ _ _ _ vQ vT vs vt vz).2 _ (k.member gen gy vQ vv)
     (f.le k pw gen gx vT vs vv) (g.le k qw gen gx vT vt vv)
+
+theorem join_witness (sacks : J₀.SacksFiber) (f : J₀.Cell x s p) (g : J₀.Cell x t q)
+    (ap : Apart_d (S := S) D V p q) :
+    ∃ z r, J₀.Cell x z r ∧ J₀.Holds Upper x s t z ∧ Cuts.Join_d (S := S) D V p q r := by
+  obtain ⟨φ,d⟩ := Upper_formula
+  have good : ∀ U, Generic_d S B R B U → U x → ∀ Q' T' a' b',
+      Qval_d S B R B U J₀.A Q' → Qval_d S B R B U J₀.T T' →
+      Qval_d S B R B U s a' → Qval_d S B R B U t b' →
+      ∃ c', (J₀.extension U).mem c' Q' ∧ Upper (J₀.extension U) Q' T' a' b' c' := by
+    intro U gen gx Q' T' a' b' vQ vT vs vt
+    obtain ⟨w,X,L,hw,o⟩ := sacks U gen _ _ vQ vT
+    exact tree_join (preserves_zfc_l J₀.start.order J₀.z gen) hw o (f.member gen gx vQ vs)
+      (g.member gen gx vQ vt) (f.apart g ap gen gx vQ vT vs vt)
+  obtain ⟨z,r,h,u⟩ := J₀.select _ d f.pre f.name g.name good
+  exact ⟨z,r,h,u,J₀.join_of_holds f g h u⟩
+
+theorem join (sacks : J₀.SacksFiber) (f : J₀.Cell x s p) (g : J₀.Cell x t q)
+    (ap : Apart_d (S := S) D V p q) :
+    ∃ r, S.mem r D ∧ S.IsRestrictionOf I x r γ ∧ Cuts.Join_d (S := S) D V p q r := by
+  obtain ⟨z,r,h,_,j⟩ := J₀.join_witness sacks f g ap
+  exact ⟨r,h.row,h.cut,j⟩
 
 end Transition
 end Blend

@@ -5650,4 +5650,22 @@ example (hw : S.IsOmega w) (o : BinaryTree.Order (pairing Z) w B X A T false)
 #print axioms Protected.ascend_join
 #print axioms Protected.glue
 end
+
+-- Successor rows over an arbitrary enumerated ground.
+section
+open Cubical.Ramsey.Relative.Alternating
+variable {S : Structure.{1}} {i B R D V m n p q r p' q' r' : S.Domain}
+variable (J : Blend.Transition S i B R D V)
+
+example (sacks : J.SacksFiber) (d : S.SuccessorOf n m)
+    (l : J.Duo p q r) (k : J.Duo p' q' r') :
+    J.Guard n p p' ↔ J.Guard m q q' ∧ J.Guard m r r' :=
+  J.guard_succ sacks d l k
+
+#print axioms Blend.Transition.ordered
+#print axioms Blend.Transition.restore
+#print axioms Blend.Transition.guard_succ
+#print axioms Blend.Transition.guard_cover
+#print axioms Blend.layer
+end
 end InfinitaryCombinatorics.Formalizations.CHBracket
