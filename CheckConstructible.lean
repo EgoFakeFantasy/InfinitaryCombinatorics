@@ -2150,6 +2150,68 @@ example : Derives ZF (Jensen.Thinning.inL Jensen.MorassTwo.exposureTest) :=
 #print axioms InfinitaryCombinatorics.Constructible.Drawing.gap_limit_iff
 #print axioms InfinitaryCombinatorics.Constructible.Drawing.exposed_iff
 
+open YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project in
+example : Derives ZF Jensen.MorassTwo.foldLaw :=
+  Jensen.MorassTwo.foldLaw_derives
+
+open YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project in
+example : Derives ZFC Jensen.MorassTwo.foldLift :=
+  Jensen.MorassTwo.foldLift_derives
+
+open YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project in
+example : Derives ZF (Jensen.Thinning.inL Jensen.MorassTwo.foldLift) :=
+  Jensen.MorassTwo.foldLift_in_L_derives
+
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Fold.line
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Fold.sub
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Fold.mark
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Fold.pair
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Fold.follow
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.LinkedColumn_d.carried
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Fold.from_column
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Fold.from_path
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Fold.later
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Fold.common
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Fold.comparison
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Fold.same_column
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Fold.same_path
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Fold.path_minimum
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Fold.column_minimum
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Fold.minimum_iff
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Fold.guide_iff
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Fold.index
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Fold.index_eq
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Fold.point
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Fold.read
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.FoldLimit.chain
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.FoldLimit.nt
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.FoldLimit.earlier_level
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.FoldLimit.higher_row
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.FoldLimit.smaller
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.FoldLimit.fixed_old
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.FoldLimit.late_pair
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.FoldLimit.late_graph
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.FoldLimit.old_value
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Fold.index_numbered
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.FoldLimit.number
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.IndexedFold.column_rank
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.IndexedFold.label_read
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.IndexedFold.to_gate
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.IndexedFold.panel_of_view
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.IndexedFold.from_gate
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.IndexedFold.entries
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.IndexedFold.append
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.IndexedFold.registry
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.LimitProjection.linked
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.SmallLift_d.linked
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.foldLaw_derives
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.foldLaw_in_L_derives
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.SmallStart_d.fold_lift_iff
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.foldLift_derives
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.foldLift_in_L_derives
+#print axioms InfinitaryCombinatorics.Constructible.Drawing.reads_columns_iff
+#print axioms InfinitaryCombinatorics.Constructible.Drawing.linked
+
 #print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TraceComparison.club
 #print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TraceComparison.width_gap
 #print axioms InfinitaryCombinatorics.Jensen.MorassTwo.System_d.width_gap
