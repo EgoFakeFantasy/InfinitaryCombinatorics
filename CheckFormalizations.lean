@@ -5877,4 +5877,24 @@ example {t : A.Setup d c} (P : t.Product) (g : t.GradingData) (u : t.Coded g)
 #print axioms Cuts.Arrays.Selection.rectangles
 #print axioms Joint.Mixed.Setup.Product.uniform_cover
 end
+
+-- The same class supports both common first-coordinate splits and synchronized tail copies.
+section
+open Cubical.Ramsey.Relative.Alternating Object CountableModels.SetForcing
+open Cuts.Arrays.Selection
+variable {M : Structure.{1}} {A : Joint.Mixed M} {d : M.Domain} {c H : A.N.Domain}
+
+example {t : A.Setup d c} (P : t.Product) (g₀ : t.GradingData) (u : t.Coded g₀)
+    (e : P.Complete H) :
+    ∃ p K T C X Y, Cuts.Arrays.ReadingTree P.system g₀.actual H p K T ∧
+      Cuts.Arrays.Represents (S := A.N) (A.e A.P.ω) (A.e A.length) H K T C ∧
+      ∀ D, ∃ R n s a b, A.N.mem a (A.e d) ∧ A.N.mem b (A.e d) ∧
+        RichSplits A.map.zfc (A.e A.P.ω) t.successorOrder.k (A.e A.length) D K X Y C R n s a b :=
+  P.configurations u e
+
+#print axioms Cuts.Arrays.Selection.saturate
+#print axioms Cuts.Arrays.Selection.Coordinates.avoid_all
+#print axioms Cuts.Arrays.Selection.Specifications.rich
+#print axioms Joint.Mixed.Setup.Product.configurations
+end
 end InfinitaryCombinatorics.Formalizations.CHBracket

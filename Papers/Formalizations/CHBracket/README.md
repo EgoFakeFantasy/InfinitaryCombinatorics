@@ -275,6 +275,8 @@
 
 [MixedUniform](MixedUniform.lean) 将全部尾地址分成可数覆盖中的类。每类固定一个首地址邻域和一对有向颜色。在这个邻域的任一基本子邻域内，对于类中任意内部有限多个尾地址，都能选到同一对首地址，沿两个方向同时实现这两个颜色。证明直接在有序首地址对上取与每个基本邻域相交的极大滤子基，用有限归纳处理整个调色板。`Selection.rectangles` 再选取一个统一深度，使每对颜色都由读名树上的有限矩形决定。
 
+[MixedConfigurations](MixedConfigurations.lean) 在读名树固定之后，对任一输入调度选出一个非空的尾地址类。在该类保留共同首坐标分裂的同时，任意内部有限的同步配置若在某个活跃尾坐标及以前都一致，就能选出第二份配置，保留指定长度的各自前缀及所有同步要求，在该坐标前与原配置一致，在该坐标上取另一个共同值。证明用极大链为任意两条删除记录提供可比较的见证。给定较早坐标后，每个类和有限规格至多排除一个值，沿坐标递归对可数多个规格作对角化即可保住一个点。
+
 ### 仅用可数封闭性
 
 [LocalMeasures](LocalMeasures.lean) 中的 `Ramsey.SectionNine` 对每个 $a\in H(\kappa^+)$ 要求一个大小为 $\kappa$、包含 $a,\kappa,V_\kappa$ 的传递模型。它满足含收集的 $\mathsf{ZFC}^-$ 和良序原则，对外部 $\omega$ 序列封闭，并带有非主、内部 $\kappa$ 完备、内部正规且弱顺从的测度。[ModelMeasure](ModelMeasure.lean) 要求每个测度一集合属于源模型。完备性和取迹只对图属于源模型的序列量化。[LocalResult](LocalResult.lean) 给出 `Object.Unordered.sectionNine`、`sectionNine_independence` 和 `local_exists`。
@@ -572,6 +574,8 @@ In [MixedFronts](MixedFronts.lean), `signed_of_fronts` proves the signed sequenc
 [MixedPruning](MixedPruning.lean) combines continuous reading and realization in `product_reading`. A pruning sends histories to deeper levels while preserving prefixes, agreement below each ordinal cut, and the order of the two branches at their first differing coordinate. Two prunings can compose through a different intermediate schedule. Even if a larger coordinate separates earlier in time, `divergence` extracts the required fork from the common projection. For each internal pruning returning to the original schedule, `force_image` gives one condition below which every image level is predense. This expresses membership in the closed image via its finite approximations.
 
 [MixedUniform](MixedUniform.lean) covers the tail addresses by countably many classes. Each class fixes a first-address cylinder and an ordered color pair. In every smaller cylinder a single pair of first addresses realizes both colors for any internally finite list of tails from the class. The proof takes a maximal filter base of sets of ordered first-address pairs meeting every cylinder and applies finite induction to the palette. Then `Selection.rectangles` chooses one depth at which finite rectangles in the reading tree decide both directed colors for the whole list.
+
+[MixedConfigurations](MixedConfigurations.lean) fixes the reading tree before the input schedule. For each schedule a nonempty class of tails retains common first-coordinate splits and admits synchronized copies. An internally finite configuration agreeing through a used tail coordinate has a second realization preserving the prescribed finite prefixes and all synchronization constraints. It agrees with the first below that coordinate and takes a different common value there. A maximal chain gives comparable witnesses for any two deletion records. With the lower coordinates fixed, each class and finite specification forbids at most one value. Diagonalization along the coordinates leaves a surviving point.
 
 ### Countably closed sources
 
