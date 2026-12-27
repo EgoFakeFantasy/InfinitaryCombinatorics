@@ -51,6 +51,7 @@ import Formalizations.CHBracket.MixedEscape
 import Formalizations.CHBracket.MixedRegisters
 import Formalizations.CHBracket.StrongRelative
 import Formalizations.CHBracket.StrongSplits
+import Formalizations.CHBracket.CohenStep
 
 /-!
 # The square-bracket question at the second uncountable cardinal

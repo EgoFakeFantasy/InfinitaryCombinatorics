@@ -6033,4 +6033,26 @@ example (h : Consistent (add hasStronglyRamsey ZFC)) :
 #print axioms relative_pairs
 #print axioms relative_sharp
 end
+
+-- A second forcing over the negative model switches the answer at fixed continuum.
+section
+open Object Object.Joint CountableModels.SetForcing
+open Cubical.Ramsey.Axiomatization
+open YesMetaZFC.SetTheory
+
+example : Derives (add continuumTwo ZFC) (forceable (both continuumTwo Unordered.strong)) :=
+  continuum_positive
+
+example : Derives negative (forceable yesGoal) := negative_positive
+
+example (h : Consistent (add hasStronglyRamsey ZFC)) :
+    ∃ G N Y : Structure.{1}, Enumerated G ∧ Enumerated N ∧ Enumerated Y ∧
+      G.Models strongTheory ∧ GenericExtension G N ∧ N.Models negative ∧
+      GenericExtension N Y ∧ Y.Models positive :=
+  relative_chain h
+
+#print axioms continuum_positive
+#print axioms negative_positive
+#print axioms relative_chain
+end
 end InfinitaryCombinatorics.Formalizations.CHBracket

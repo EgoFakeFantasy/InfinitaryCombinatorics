@@ -303,6 +303,12 @@
 
 [StrongWitness](StrongWitness.lean) 的 `counter_in_zfc` 将大基数假设移入公式，在 ZFC 的一阶推导关系中证明存在能同时力迫反侧全部结论的偏序。`uniform_negative` 对同一个可枚举地模型的同一偏序，给出每条反侧公理的力迫见证，并核对所有泛型扩张。[StrongSplits](StrongSplits.lean) 仅从原理论的一致性推出无序对和对称关系两种写法的独立性。即使固定连续统为第二不可数基数，所有有限着色的两色界与整类模三遗漏也分别独立。
 
+### 固定连续统后改变答案
+
+[CohenStep](CohenStep.lean) 的 `continuum_positive` 在 ZFC 加 $2^\omega=\aleph_2$ 中证明正侧可以力迫得到。特别地，`relative_chain` 从强 Ramsey 理论的一致性给出三个可枚举模型 $G\subseteq N\subseteq Y$（沿标准地模型嵌入）。$N$ 是 $G$ 的反例扩张，$Y$ 又是 $N$ 的正侧扩张，两者中连续统都是 $\aleph_2$。
+
+在 $\omega_2\times\omega_2$ 上添加 Cohen 实数，按递增方向读第一个 1 的位置。[CohenFreePair](CohenFreePair.lean) 在扩张内部为任意新出现的不可数集选取自由对。[CohenCertificates](CohenCertificates.lean) 用名字的成员关系表回到地模型选取相容条件。[CohenWord](CohenWord.lean) 在模型内部写出任意指定长度的零串再补一个 1。[CohenHits](CohenHits.lean) 借助泛性得到所需的边，[CohenPositive](CohenPositive.lean) 验证无序对语句。
+
 ### 仅用可数封闭性
 
 [LocalMeasures](LocalMeasures.lean) 中的 `Ramsey.SectionNine` 对每个 $a\in H(\kappa^+)$ 要求一个大小为 $\kappa$、包含 $a,\kappa,V_\kappa$ 的传递模型。它满足含收集的 $\mathsf{ZFC}^-$ 和良序原则，对外部 $\omega$ 序列封闭，并带有非主、内部 $\kappa$ 完备、内部正规且弱顺从的测度。[ModelMeasure](ModelMeasure.lean) 要求每个测度一集合属于源模型。完备性和取迹只对图属于源模型的序列量化。[LocalResult](LocalResult.lean) 给出 `Object.Unordered.sectionNine`、`sectionNine_independence` 和 `local_exists`。
@@ -628,6 +634,12 @@ In [MixedFronts](MixedFronts.lean), `signed_of_fronts` proves the signed sequenc
 **Completing the relative consistency proof.** [GradedFocus](GradedFocus.lean) restricts the states to those whose projections can answer every depth request. Each seed has an initial state. Strengthening in the separative order preserves this property, so fusion bounds stay in the restriction. [MixedSelection](MixedSelection.lean) applies the finite request theorem at each such state and pulls the protected front back to the ground. This gives `HasFronts` without a common root satisfying all depth requests. [StrongRelative](StrongRelative.lean) proves `graded_selection`, then `strong_derivation` and `relative_independence`.
 
 [StrongWitness](StrongWitness.lean) gives a single ZFC derivation, `counter_in_zfc`, with the large-cardinal hypothesis inside the formula. The same forcing gives all the conclusions of the counterexample at once. The theorem `uniform_negative` gives a forcing witness for each axiom of the negative theory on one poset of an enumerated ground and checks every generic extension. [StrongSplits](StrongSplits.lean) obtains independence for both unordered pairs and symmetric relations from consistency alone. The finite two-color bound and omission of a residue class are each independent even at the fixed continuum.
+
+### Changing the answer at fixed continuum
+
+In [CohenStep](CohenStep.lean), `continuum_positive` derives forceability of the positive answer over ZFC with $2^\omega=\aleph_2$. In particular, `relative_chain` obtains three enumerated models from consistency of the strongly Ramsey theory. The negative model is a generic extension of the ground. It in turn has a positive generic extension. Both extensions have continuum $\aleph_2$.
+
+Add Cohen reals on $\omega_2\times\omega_2$ and read the first one in the increasing orientation. [CohenFreePair](CohenFreePair.lean) selects a free pair inside the extension, including for new sets of size $\aleph_1$. [CohenCertificates](CohenCertificates.lean) uses a table for the name to recover compatible ground conditions. [CohenWord](CohenWord.lean) writes a string of zeros of any internal natural length followed by a one. [CohenHits](CohenHits.lean) uses genericity to obtain the required edge. [CohenPositive](CohenPositive.lean) verifies the unordered sentence.
 
 ### Countably closed sources
 

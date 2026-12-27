@@ -1244,6 +1244,22 @@ private def requiredCHBracket : Array Lean.Name := #[
     `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.relative_pairs,
     `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.relative_relations,
     `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.relative_sharp,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Cubical.Ramsey.Relative.Alternating.Cohen.Board.size,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Cubical.Ramsey.Relative.Alternating.Cohen.View.background,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Cubical.Ramsey.Relative.Alternating.Cohen.neighbors,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Cubical.Ramsey.Relative.Alternating.Cohen.free_pair,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Cubical.Ramsey.Relative.Alternating.Cohen.fresh_pair,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Cubical.Ramsey.Relative.Alternating.Cohen.View.certified,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Cubical.Ramsey.Relative.Alternating.Cohen.Board.write,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Cubical.Ramsey.Relative.Alternating.Cohen.View.hits,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Cubical.Ramsey.Relative.Alternating.Cohen.paint,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Cubical.Ramsey.Relative.Alternating.Cohen.View.rainbow,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Cubical.Ramsey.Relative.Alternating.Cohen.all_positive,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.square_forcing,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.continuum_positive,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.negative_positive,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.switch,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.relative_chain,
     `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.answer]
 
 private def requiredUniversalNull : Array Lean.Name := #[
