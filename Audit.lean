@@ -1120,6 +1120,18 @@ private def requiredCHBracket : Array Lean.Name := #[
     `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.Mixed.Setup.Product.joins,
     `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.Mixed.Setup.Product.realize_tree,
     `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.Mixed.Setup.Product.realize_reading,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Cubical.Ramsey.Relative.Alternating.Cuts.Arrays.before_or_after,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Cubical.Ramsey.Relative.Alternating.Cuts.Arrays.cut_fork,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Cubical.Ramsey.Relative.Alternating.Cuts.Arrays.ReadingTree.divergence,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Cubical.Ramsey.Relative.Alternating.Cuts.Arrays.composition,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Cubical.Ramsey.Relative.Alternating.Cuts.Arrays.compose,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Cubical.Ramsey.Relative.Alternating.Cuts.Arrays.ReadingTree.copy,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Cubical.Ramsey.Relative.Alternating.Cuts.Arrays.ReadingTree.subtree,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Cubical.Ramsey.Relative.Alternating.Cuts.Arrays.ReadingTree.prune,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Cubical.Ramsey.Relative.Alternating.Cuts.Arrays.ReadingTree.force_image,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Cubical.Ramsey.Relative.Alternating.Cuts.Arrays.ReadingTree.force_composite,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.Mixed.Setup.Product.force_image,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.Mixed.Setup.Product.product_reading,
     `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.answer]
 
 private def requiredUniversalNull : Array Lean.Name := #[

@@ -5839,4 +5839,21 @@ example {t : A.Setup d c} (P : t.Product) (g : t.GradingData) (u : t.Coded g)
 #print axioms Cuts.Arrays.SplittingTree.realize
 #print axioms Joint.Mixed.Setup.Product.realize_tree
 end
+
+-- A single condition realizes all depths of any internal order-preserving pruning.
+section
+open Cubical.Ramsey.Relative.Alternating Object CountableModels.SetForcing
+variable {M : Structure.{1}} {A : Joint.Mixed M} {d : M.Domain} {c H : A.N.Domain}
+
+example {t : A.Setup d c} (P : t.Product) (g : t.GradingData) (u : t.Coded g)
+    {p K T Z} (v : Cuts.Arrays.ReadingTree P.system g.actual H p K T)
+    (h : Cuts.Arrays.Pruning (S := A.N) t.successorOrder.k (A.e A.P.ω) K K Z) :
+    ∃ r, Cuts.Arrays.Inside P.system (A.e A.P.ω) T Z r ∧ t.successorOrder.Le r p :=
+  P.force_image u v h
+
+#print axioms Cuts.Arrays.ReadingTree.divergence
+#print axioms Cuts.Arrays.ReadingTree.subtree
+#print axioms Cuts.Arrays.ReadingTree.force_composite
+#print axioms Joint.Mixed.Setup.Product.product_reading
+end
 end InfinitaryCombinatorics.Formalizations.CHBracket

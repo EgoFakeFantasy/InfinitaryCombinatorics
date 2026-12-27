@@ -42,6 +42,7 @@ import Formalizations.CHBracket.FrontDensity
 import Formalizations.CHBracket.ArrayReading
 import Formalizations.CHBracket.MixedReadingTree
 import Formalizations.CHBracket.MixedArrayFusion
+import Formalizations.CHBracket.MixedPruning
 
 /-!
 # The square-bracket question at the second uncountable cardinal

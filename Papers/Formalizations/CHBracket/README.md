@@ -271,6 +271,8 @@
 
 [MixedArrayFusion](MixedArrayFusion.lean) 证明 `SplittingTree` 的所有有限层在同一个商条件以下预稠密。允许子节点落在任意共同规范分裂的两侧以下。先按前缀构造每个有限叶族的最小上界，用投影相容性把兄弟上界合并。对重复出现的坐标，每次回访可多保护一级。对从未出现的坐标，从叶子向根反向归纳，证明任意级别均保留。最后应用商融合，并把合并条件的预稠密性转入实际的商序。此结果适用于读名树自身，也适用于满足相同分裂及支撑条件的子树。
 
+[MixedPruning](MixedPruning.lean) 将连续读名与剪枝实现合并为 `product_reading`。剪枝映射按层把历史送到更深的历史，保留前缀、每个序数截面以前的一致性，以及第一个不同坐标上两支的次序。允许两次剪枝通过不同的中间调度复合。即使更大的坐标先在时间上分开，`divergence` 仍从共同投影读出指定坐标上的分裂。对每个回到原调度的内部剪枝，`force_image` 构造一个条件，使所有像层在它以下预稠密。这里用像层的预稠密性表达落入闭集。
+
 ### 仅用可数封闭性
 
 [LocalMeasures](LocalMeasures.lean) 中的 `Ramsey.SectionNine` 对每个 $a\in H(\kappa^+)$ 要求一个大小为 $\kappa$、包含 $a,\kappa,V_\kappa$ 的传递模型。它满足含收集的 $\mathsf{ZFC}^-$ 和良序原则，对外部 $\omega$ 序列封闭，并带有非主、内部 $\kappa$ 完备、内部正规且弱顺从的测度。[ModelMeasure](ModelMeasure.lean) 要求每个测度一集合属于源模型。完备性和取迹只对图属于源模型的序列量化。[LocalResult](LocalResult.lean) 给出 `Object.Unordered.sectionNine`、`sectionNine_independence` 和 `local_exists`。
@@ -564,6 +566,8 @@ In [MixedFronts](MixedFronts.lean), `signed_of_fronts` proves the signed sequenc
 [MixedReadingTree](MixedReadingTree.lean) constructs a binary tree and a continuous coloring inside the mixed extension from the quotient product partition. Each level splits canonically at the scheduled coordinate and decides the colors simultaneously. The first coordinate, all previously used coordinates, and all active tail coordinates in the supports of nodes recur cofinally. Compatible nodes have comparable histories. The coloring is defined exactly for ordered pairs of addresses with different first coordinates. A pair of finite prefixes decides the cell, and all deeper nodes of the rectangle stay in that cell. This proves the continuous reading part of Section 5. Realizing pruned trees by single quotient conditions and selecting two colors in Section 6 remain separate steps.
 
 [MixedArrayFusion](MixedArrayFusion.lean) realizes all finite levels of a `SplittingTree` as predense families below one quotient condition. Children may lie below the two sides of any common canonical fork. The proof forms least upper bounds of finite families of leaves and uses synchronization to join sibling bounds. Each return to a coordinate protects another level. At a coordinate that never occurs, backward induction from the leaves proves preservation of every grade. Quotient fusion and transfer of predensity to the live order finish the argument. This applies to the reading tree and to subtrees satisfying the same splitting and support hypotheses.
+
+[MixedPruning](MixedPruning.lean) combines continuous reading and realization in `product_reading`. A pruning sends histories to deeper levels while preserving prefixes, agreement below each ordinal cut, and the order of the two branches at their first differing coordinate. Two prunings can compose through a different intermediate schedule. Even if a larger coordinate separates earlier in time, `divergence` extracts the required fork from the common projection. For each internal pruning returning to the original schedule, `force_image` gives one condition below which every image level is predense. This expresses membership in the closed image via its finite approximations.
 
 ### Countably closed sources
 
