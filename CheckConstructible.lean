@@ -2786,6 +2786,65 @@ example : Derives ZF (Jensen.Thinning.inL Jensen.MorassTwo.pairTopLaw) :=
 #print axioms InfinitaryCombinatorics.Constructible.Universe.critical_pair_in_L_iff
 #print axioms InfinitaryCombinatorics.Constructible.Universe.critical_cones_in_L_iff
 
+open YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project in
+example : Derives ZF Jensen.MorassTwo.railLaw :=
+  Jensen.MorassTwo.railLaw_derives
+
+open YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project in
+example : Derives ZF (Jensen.Thinning.inL Jensen.MorassTwo.railLaw) :=
+  Jensen.MorassTwo.railLaw_in_L_derives
+
+open YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project in
+example : Derives ZFC Jensen.MorassTwo.horizontalLimitLaw :=
+  Jensen.MorassTwo.horizontalLimitLaw_derives
+
+open YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project in
+example : Derives ZF (Jensen.Thinning.inL Jensen.MorassTwo.horizontalLimitLaw) :=
+  Jensen.MorassTwo.horizontalLimitLaw_in_L_derives
+
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Embedding_d.point_inj
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Embedding_d.pull_point
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.PointGraph_d.read
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.PointGraph_d.eq_of_first
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Embedding_d.natural_square
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Embedding_d.image_inj
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TwinLink_d.rail
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Rail_d.src
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Rail_d.bounds
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Rail_d.target
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Rail_d.source_eq
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Rail_d.through
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Rail_d.carry
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Rung_d.image
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Rung_d.unique
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Rung_d.injective
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Rung_d.pullback
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Rung_d.compose
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.UpperDiagram.rung_origin
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Rung_d.factor
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Rung_d.at_later
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TwinGap_d.first_moves
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TwinArc_d.square
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.RungCone.origin
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.RungCone.unique
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.RungCone.next
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.RungCone.history
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.RungTail_d.index
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.RungTail_d.unique
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.RungCone.book
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.PairRun.rungs
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.PairCap_d.rungs
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.PairTable_d.rungs
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.railLaw_derives
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.railLaw_in_L_derives
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TerminalPlan_d.horizontal_limit
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.horizontalLimitLaw_derives
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.horizontalLimitLaw_in_L_derives
+#print axioms InfinitaryCombinatorics.Constructible.Ordinals.horizontal_square
+#print axioms InfinitaryCombinatorics.Constructible.Ordinals.reads_horizontal_limit
+#print axioms InfinitaryCombinatorics.Constructible.Ordinals.ReadsCone.horizontal_limit
+#print axioms InfinitaryCombinatorics.Constructible.Universe.horizontal_limit_in_L_iff
+
 #print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TraceComparison.club
 #print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TraceComparison.width_gap
 #print axioms InfinitaryCombinatorics.Jensen.MorassTwo.System_d.width_gap

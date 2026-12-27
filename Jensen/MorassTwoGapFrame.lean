@@ -64,36 +64,57 @@ theoremₛ lift_point (q : SquareLeg_d D a m i j u v f g)
     (xy : Rd_entry_d x y f) (xr : Point_d m i x r) (ys : Point_d m j y s) :
     Rd_entry_d r s g := ctx.em.2.2.2 _ _ _ _ _ _ _ _ q.1 q.2.1 xy q.2.2.2.2 xr ys
 
-theoremₛ point_inj (ia : Le_d i a) (x₀ : Label_d D i x) (y₀ : Label_d D i y)
+end GapFrame
+
+/- These two facts do not use a limit height. In particular they apply
+to a closed tower whose lower table ends just after its last level. -/
+theoremₛ Embedding_d.point_inj (em : Embedding_d D a b m) (st : Stage Z D N)
+    (an' : M.mem a N) (ia : Le_d i a) (x₀ : Label_d D i x) (y₀ : Label_d D i y)
     (xz : Point_d m i x z) (yz : Point_d m i y z) : x = y := by
   have ir := KP.mem_irrefl_d (ZF.modelsKP Z) z
-  have l := ctx.em.2.1.2.2.1
-  have in' := ctx.source ia
-  obtain ⟨_,_,ci⟩ := ctx.low.cell in'
-  rcases (ctx.low.row in' ci).1.compare_eq_l Z.1
-      (ctx.low.point in' ci x₀) (ctx.low.point in' ci y₀) with eq|lt|lt
+  have l := em.2.1.2.2.1
+  have in' := ia.inside st.ord an'
+  obtain ⟨_,_,ci⟩ := st.cell in'
+  rcases (st.row in' ci).1.compare_eq_l Z.1
+      (st.point in' ci x₀) (st.point in' ci y₀) with eq|lt|lt
   · exact eq
   · exact (ir (l _ _ _ _ _ ia x₀ y₀ lt xz yz)).elim
   exact (ir (l _ _ _ _ _ ia y₀ x₀ lt yz xz)).elim
 
-theoremₛ pull (q : SquareLeg_d D a m i j u v f g)
+theoremₛ Embedding_d.pull_point (em : Embedding_d D a b m) (st : Stage Z D N)
+    (an' : M.mem a N) (bn : M.mem b N) (q : SquareLeg_d D a m i j u v f g)
     (rs : Rd_entry_d r s g) (y₀ : Label_d D j y) (ys : Point_d m j y s) :
     ∃ x, Label_d D i x ∧ Point_d m i x r ∧ Rd_entry_d x y f := by
-  have jn := ctx.source q.1
-  have vn := ctx.target q.1 q.2.2.2.1
-  have ia : Le_d i a := .inr (ctx.old q)
-  obtain ⟨x,h,p,xy⟩ := ctx.low.reaches jn _ q.2.1.1 _ y₀
-  have l := (ctx.low.bounds jn p xy).1
-  obtain ⟨_,_,xr,_⟩ := ctx.em.fn.point ia q.2.2.1 l
-  obtain ⟨k,d,im,_⟩ := ctx.em.fn.image q.1 q.2.2.1 q.2.2.2.1 p
-  have edge := ctx.em.2.2.2 _ _ _ _ _ _ _ _ q.1 p xy im xr ys
-  obtain rfl := ctx.low.uniq vn ⟨_,ctx.image q,rs⟩ ⟨_,d,edge⟩
-  obtain ⟨_,xz⟩ := ctx.low.get jn q.2.1 l
-  have l' := (ctx.low.bounds jn q.2.1 xz).2
-  obtain ⟨_,_,zs,_⟩ := ctx.em.fn.point q.1 q.2.2.2.1 l'
-  obtain rfl := ctx.low.value vn (ctx.image q) (ctx.lift_point q xz xr zs) rs
-  obtain rfl := ctx.point_inj q.1 l' y₀ zs ys
+  have jn := q.1.inside st.ord an'
+  have vn := (em.le q.1 q.2.2.2.1).inside st.ord bn
+  have ia : Le_d i a := .inr (q.1.below (st.ord.mem an') q.2.1.1)
+  have img := em.leg q.1 q.2.2.1 q.2.2.2.1 q.2.1 q.2.2.2.2
+  obtain ⟨x,h,p,xy⟩ := st.reaches jn _ q.2.1.1 _ y₀
+  have l := (st.bounds jn p xy).1
+  obtain ⟨_,_,xr,_⟩ := em.fn.point ia q.2.2.1 l
+  obtain ⟨k,d,im,_⟩ := em.fn.image q.1 q.2.2.1 q.2.2.2.1 p
+  have edge := em.2.2.2 _ _ _ _ _ _ _ _ q.1 p xy im xr ys
+  obtain rfl := st.uniq vn ⟨_,img,rs⟩ ⟨_,d,edge⟩
+  obtain ⟨_,xz⟩ := st.get jn q.2.1 l
+  have l' := (st.bounds jn q.2.1 xz).2
+  obtain ⟨_,_,zs,_⟩ := em.fn.point q.1 q.2.2.2.1 l'
+  have hit := em.2.2.2 _ _ _ _ _ _ _ _ q.1 q.2.1 xz q.2.2.2.2 xr zs
+  obtain rfl := st.value vn img hit rs
+  obtain rfl := em.point_inj st an' q.1 l' y₀ zs ys
   exact ⟨x,l,xr,xz⟩
+
+namespace GapFrame
+variable (ctx : GapFrame Z D N a b m)
+include ctx
+
+theoremₛ point_inj (ia : Le_d i a) (x₀ : Label_d D i x) (y₀ : Label_d D i y)
+    (xz : Point_d m i x z) (yz : Point_d m i y z) : x = y :=
+  ctx.em.point_inj ctx.low ctx.src ia x₀ y₀ xz yz
+
+theoremₛ pull (q : SquareLeg_d D a m i j u v f g)
+    (rs : Rd_entry_d r s g) (y₀ : Label_d D j y) (ys : Point_d m j y s) :
+    ∃ x, Label_d D i x ∧ Point_d m i x r ∧ Rd_entry_d x y f :=
+  ctx.em.pull_point ctx.low ctx.src ctx.dst q rs y₀ ys
 
 end GapFrame
 
