@@ -42,6 +42,7 @@ import MorassTwoClosedLaw
 import MorassTwoPairLaw
 import MorassTwoPairTopLaw
 import MorassTwoRailLaw
+import MorassTwoBranchLaw
 import MorassTwoCriterion
 import MorassTwoExtension
 import MorassTwoFinite
@@ -1951,6 +1952,33 @@ run_elab do
     `InfinitaryCombinatorics.Jensen.MorassTwo.PairTable_d.rungs,
     `InfinitaryCombinatorics.Jensen.MorassTwo.railLaw_derives,
     `InfinitaryCombinatorics.Jensen.MorassTwo.railLaw_in_L_derives,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.DifferAt_d.first,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.FirstDifference_d.unique,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.FirstDifference_d.gap,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.GapFrame.differ_iff,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.GapFrame.before,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.GapFrame.fixed_hit,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.GapFrame.right_differences,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.TracksDifference_d.congr,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.UpperDiagram.branch_successor,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.Through.difference_hit,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.Through.tracks_difference,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.UpperDiagram.branch_limit,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.UpperDiagram.branch_step,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.UpperDiagram.tracks,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.GapFrame.first_iff,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.GapFrame.first_preimage,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.Alternate_d.first_difference,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.GapFrame.push_gap,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.UpperDiagram.branch_action,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.Rail_d.copy,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.Rung_d.copy,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.BranchAction_d.restrict,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.TowerAt_d.branch_action,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.branchLaw_derives,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.branchLaw_in_L_derives,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.towerBranchLaw_derives,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.towerBranchLaw_in_L_derives,
     `InfinitaryCombinatorics.Jensen.MorassTwo.prepare_derives,
     `InfinitaryCombinatorics.Jensen.MorassTwo.prepare_in_L_derives,
     `InfinitaryCombinatorics.Jensen.MorassTwo.levelTest_derives,
