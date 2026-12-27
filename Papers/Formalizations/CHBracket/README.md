@@ -273,6 +273,8 @@
 
 [MixedPruning](MixedPruning.lean) 将连续读名与剪枝实现合并为 `product_reading`。剪枝映射按层把历史送到更深的历史，保留前缀、每个序数截面以前的一致性，以及第一个不同坐标上两支的次序。允许两次剪枝通过不同的中间调度复合。即使更大的坐标先在时间上分开，`divergence` 仍从共同投影读出指定坐标上的分裂。对每个回到原调度的内部剪枝，`force_image` 构造一个条件，使所有像层在它以下预稠密。这里用像层的预稠密性表达落入闭集。
 
+[MixedUniform](MixedUniform.lean) 将全部尾地址分成可数覆盖中的类。每类固定一个首地址邻域和一对有向颜色。在这个邻域的任一基本子邻域内，对于类中任意内部有限多个尾地址，都能选到同一对首地址，沿两个方向同时实现这两个颜色。证明直接在有序首地址对上取与每个基本邻域相交的极大滤子基，用有限归纳处理整个调色板。`Selection.rectangles` 再选取一个统一深度，使每对颜色都由读名树上的有限矩形决定。
+
 ### 仅用可数封闭性
 
 [LocalMeasures](LocalMeasures.lean) 中的 `Ramsey.SectionNine` 对每个 $a\in H(\kappa^+)$ 要求一个大小为 $\kappa$、包含 $a,\kappa,V_\kappa$ 的传递模型。它满足含收集的 $\mathsf{ZFC}^-$ 和良序原则，对外部 $\omega$ 序列封闭，并带有非主、内部 $\kappa$ 完备、内部正规且弱顺从的测度。[ModelMeasure](ModelMeasure.lean) 要求每个测度一集合属于源模型。完备性和取迹只对图属于源模型的序列量化。[LocalResult](LocalResult.lean) 给出 `Object.Unordered.sectionNine`、`sectionNine_independence` 和 `local_exists`。
@@ -568,6 +570,8 @@ In [MixedFronts](MixedFronts.lean), `signed_of_fronts` proves the signed sequenc
 [MixedArrayFusion](MixedArrayFusion.lean) realizes all finite levels of a `SplittingTree` as predense families below one quotient condition. Children may lie below the two sides of any common canonical fork. The proof forms least upper bounds of finite families of leaves and uses synchronization to join sibling bounds. Each return to a coordinate protects another level. At a coordinate that never occurs, backward induction from the leaves proves preservation of every grade. Quotient fusion and transfer of predensity to the live order finish the argument. This applies to the reading tree and to subtrees satisfying the same splitting and support hypotheses.
 
 [MixedPruning](MixedPruning.lean) combines continuous reading and realization in `product_reading`. A pruning sends histories to deeper levels while preserving prefixes, agreement below each ordinal cut, and the order of the two branches at their first differing coordinate. Two prunings can compose through a different intermediate schedule. Even if a larger coordinate separates earlier in time, `divergence` extracts the required fork from the common projection. For each internal pruning returning to the original schedule, `force_image` gives one condition below which every image level is predense. This expresses membership in the closed image via its finite approximations.
+
+[MixedUniform](MixedUniform.lean) covers the tail addresses by countably many classes. Each class fixes a first-address cylinder and an ordered color pair. In every smaller cylinder a single pair of first addresses realizes both colors for any internally finite list of tails from the class. The proof takes a maximal filter base of sets of ordered first-address pairs meeting every cylinder and applies finite induction to the palette. Then `Selection.rectangles` chooses one depth at which finite rectangles in the reading tree decide both directed colors for the whole list.
 
 ### Countably closed sources
 

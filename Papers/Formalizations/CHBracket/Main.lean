@@ -43,6 +43,7 @@ import Formalizations.CHBracket.ArrayReading
 import Formalizations.CHBracket.MixedReadingTree
 import Formalizations.CHBracket.MixedArrayFusion
 import Formalizations.CHBracket.MixedPruning
+import Formalizations.CHBracket.SelectionRectangles
 
 /-!
 # The square-bracket question at the second uncountable cardinal

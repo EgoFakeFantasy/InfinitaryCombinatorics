@@ -5856,4 +5856,25 @@ example {t : A.Setup d c} (P : t.Product) (g : t.GradingData) (u : t.Coded g)
 #print axioms Cuts.Arrays.ReadingTree.force_composite
 #print axioms Joint.Mixed.Setup.Product.product_reading
 end
+
+-- One ordered color pair works simultaneously on any finite sublist of one class.
+section
+open Cubical.Ramsey.Relative.Alternating Object CountableModels.SetForcing
+open Cuts.Arrays.Selection
+variable {M : Structure.{1}} {A : Joint.Mixed M} {d : M.Domain} {c H : A.N.Domain}
+
+example {t : A.Setup d c} (P : t.Product) (g : t.GradingData) (u : t.Coded g)
+    (e : P.Complete H) :
+    ∃ p K T C X Y J G, Cuts.Arrays.ReadingTree P.system g.actual H p K T ∧
+      Cuts.Arrays.Represents (S := A.N) (A.e A.P.ω) (A.e A.length) H K T C ∧
+      Cuts.Arrays.Continuous (S := A.N) (A.e A.P.ω) (A.e A.length) K (A.e d) C ∧
+      Cuts.Arrays.Selection.Coordinates (S := A.N) (A.e A.P.ω) t.successorOrder.k (A.e A.length) K X Y ∧
+      UniformTails A.map.zfc (A.e A.P.ω) X Y K (A.e A.length) (A.e d) C J G :=
+  P.uniform_cover u e
+
+#print axioms Cuts.Arrays.Selection.Maximal.finite_cover
+#print axioms Cuts.Arrays.Selection.Maximal.simultaneous
+#print axioms Cuts.Arrays.Selection.rectangles
+#print axioms Joint.Mixed.Setup.Product.uniform_cover
+end
 end InfinitaryCombinatorics.Formalizations.CHBracket
