@@ -1194,6 +1194,18 @@ private def requiredCHBracket : Array Lean.Name := #[
     `InfinitaryCombinatorics.Formalizations.CHBracket.Cubical.Ramsey.Relative.Alternating.Cuts.Arrays.Testing.TestTree.dichotomy,
     `InfinitaryCombinatorics.Formalizations.CHBracket.Cubical.Ramsey.Relative.Alternating.Cuts.Arrays.Testing.TestTree.divergence,
     `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.Mixed.Setup.Product.seeds,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Cubical.Ramsey.Relative.Alternating.Protected.high_side,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Cubical.Ramsey.Relative.Alternating.Protected.tall_pair,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Cubical.Ramsey.Relative.Alternating.Protected.high_meet,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Cubical.Ramsey.Relative.Alternating.Blend.Transition.rank_pair,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Cubical.Ramsey.Relative.Alternating.Blend.Transition.bound,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Cubical.Ramsey.Relative.Alternating.Blend.Transition.tall_below,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Cubical.Ramsey.Relative.Alternating.Cuts.Heights.table,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Cubical.Ramsey.Relative.Alternating.Cuts.Heights.Slice.rank,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Cubical.Ramsey.Relative.Alternating.Cuts.Heights.barrier,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Cubical.Ramsey.Relative.Alternating.Cuts.Heights.quotient,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.Mixed.Setup.exists_heights,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.Mixed.Setup.Product.escape_control,
     `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.answer]
 
 private def requiredUniversalNull : Array Lean.Name := #[

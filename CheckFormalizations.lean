@@ -5941,4 +5941,20 @@ example {t : A.Setup d c} (P : t.Product) (g₀ : t.GradingData) (u : t.Coded g�
 #print axioms Cuts.Arrays.Testing.TestTree.uses
 #print axioms Joint.Mixed.Setup.Product.seeds
 end
+
+-- One bound, independent of the height of the history to come.
+section
+open Cubical.Ramsey.Relative.Alternating Object CountableModels.SetForcing
+open InfinitaryCombinatorics.CountableSupport
+variable {M : Structure.{1}} {A : Joint.Mixed M} {d : M.Domain} {c : A.N.Domain}
+
+example {t : A.Setup d c} (P : t.Product) (g : t.GradingData) (u : t.Coded g) :
+    ∃ j H, Cuts.Heights.Control P.system g.actual j H :=
+  P.escape_control u
+
+#print axioms Protected.high_meet
+#print axioms Cuts.Heights.barrier
+#print axioms Cuts.Heights.quotient
+#print axioms Joint.Mixed.Setup.Product.escape_control
+end
 end InfinitaryCombinatorics.Formalizations.CHBracket
