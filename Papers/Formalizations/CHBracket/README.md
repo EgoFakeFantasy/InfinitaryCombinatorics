@@ -316,6 +316,10 @@
 
 [CohenFactors](CohenFactors.lean) 将两步力迫的泛型分解。[MixedCohen](MixedCohen.lean) 把这一步接在原混合迭代之后。在每个可枚举的 $T$ 模型里，`uniform_fork` 同时给出两种偏序。第二种偏序的每个泛型都投影到第一种偏序的泛型。对应的第一步扩张满足反侧，合成扩张满足正侧。[StrongDiagram](StrongDiagram.lean) 证明两步扩张与合成扩张在原地模型上同构，且两条路径都没有新增序数。
 
+### 从模型内部的初等嵌入出发
+
+[EmbeddingSource](EmbeddingSource.lean) 的 `hasEmbedding` 对每个 $A\subseteq\kappa$ 要求一个含 $A$ 的传递 $\kappa$ 模型、一个传递目标和一个临界点为 $\kappa$、保持 $\mathcal P(\kappa)$ 的初等嵌入。这里用 YesMetaZFC 的 `Smap_d` 在地模型内部量化全部公式码和赋值。[EmbeddingFilter](EmbeddingFilter.lean) 由 $\kappa\in j(X)$ 定义测度。[EmbeddingCompleteness](EmbeddingCompleteness.lean) 和 [EmbeddingMeasure](EmbeddingMeasure.lean) 证明完备性、正规性和弱顺从性。因此 ZFC 证明这个句子推出 `hasStronglyRamsey`。[EmbeddingAlternatives](EmbeddingAlternatives.lean) 从嵌入版理论的一致性得到同一地模型的两个扩张和原题的独立性。
+
 ### 仅用可数封闭性
 
 [LocalMeasures](LocalMeasures.lean) 中的 `Ramsey.SectionNine` 对每个 $a\in H(\kappa^+)$ 要求一个大小为 $\kappa$、包含 $a,\kappa,V_\kappa$ 的传递模型。它满足含收集的 $\mathsf{ZFC}^-$ 和良序原则，对外部 $\omega$ 序列封闭，并带有非主、内部 $\kappa$ 完备、内部正规且弱顺从的测度。[ModelMeasure](ModelMeasure.lean) 要求每个测度一集合属于源模型。完备性和取迹只对图属于源模型的序列量化。[LocalResult](LocalResult.lean) 给出 `Object.Unordered.sectionNine`、`sectionNine_independence` 和 `local_exists`。
@@ -654,6 +658,10 @@ Add Cohen reals on $\omega_2\times\omega_2$ and read the first one in the increa
 ### Two forcings over the same ground
 
 [CohenFactors](CohenFactors.lean) factors generics for the two-step order. [MixedCohen](MixedCohen.lean) appends it to the mixed iteration. For every enumerated model of $T$, `uniform_fork` gives two posets at once. Every generic for the second projects to a generic for the first. The intermediate extension satisfies the negative theory and the combined extension satisfies the positive theory. [StrongDiagram](StrongDiagram.lean) identifies the iterated and combined extensions up to isomorphism over the original ground. Neither path adds ordinals.
+
+### Starting with an internally coded elementary embedding
+
+In [EmbeddingSource](EmbeddingSource.lean), `hasEmbedding` asks for each $A\subseteq\kappa$ for a transitive $\kappa$-model containing $A$ and an elementary embedding into a transitive target with critical point $\kappa$ preserving $\mathcal P(\kappa)$. YesMetaZFC's `Smap_d` quantifies over all internal formula codes and assignments. [EmbeddingFilter](EmbeddingFilter.lean) defines the measure by $\kappa\in j(X)$. [EmbeddingCompleteness](EmbeddingCompleteness.lean) and [EmbeddingMeasure](EmbeddingMeasure.lean) prove completeness, normality and weak amenability. Thus ZFC proves that this sentence implies `hasStronglyRamsey`. In [EmbeddingAlternatives](EmbeddingAlternatives.lean), consistency of the embedding theory yields the two extensions over a single ground and independence of the original implication.
 
 ### Countably closed sources
 

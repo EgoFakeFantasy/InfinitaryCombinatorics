@@ -1277,6 +1277,22 @@ private def requiredCHBracket : Array Lean.Name := #[
     `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.OverGround.compose,
     `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.diagram,
     `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.relative_diagram,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.measure_model,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.embedding_alternatives,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.embedding_in_zfc,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.embedding_counter,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.embedding_relative,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Cubical.Ramsey.Relative.Embeddings.arrow,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Cubical.Ramsey.Relative.Embeddings.Arrow.target,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Cubical.Ramsey.Relative.Embeddings.Arrow.derived,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Cubical.Ramsey.Relative.Embeddings.Arrow.filter,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Cubical.Ramsey.Relative.Embeddings.Arrow.lookup,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Cubical.Ramsey.Relative.Embeddings.Arrow.complete,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Cubical.Ramsey.Relative.Embeddings.Arrow.normal,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Cubical.Ramsey.Relative.Embeddings.Arrow.amenable,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Cubical.Ramsey.Relative.Embeddings.Arrow.measure,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Cubical.Ramsey.Relative.Embeddings.to_strong,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Cubical.Ramsey.Relative.Embeddings.derive_measure,
     `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.answer]
 
 private def requiredUniversalNull : Array Lean.Name := #[

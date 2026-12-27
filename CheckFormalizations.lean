@@ -6086,4 +6086,27 @@ example (h : Consistent (add hasStronglyRamsey ZFC)) :
 #print axioms relative_fork
 #print axioms relative_diagram
 end
+
+-- The embedding axiom quantifies over all formula codes in the ground.
+section
+open Object Object.Joint CountableModels.SetForcing
+open Cubical.Ramsey.Axiomatization Cubical.Ramsey.Relative.Embeddings
+open YesMetaZFC.SetTheory
+
+example : Derives ZFC (implies hasEmbedding hasStronglyRamsey) := derive_measure
+
+example : Derives ZFC (implies hasEmbedding
+    (both (forceable (both continuumTwo Unordered.strong))
+      (forceable (both continuumTwo Unordered.finite)))) := embedding_in_zfc
+
+example (h : Consistent (add hasEmbedding ZFC)) :
+    Consistent strongTheory ∧ Fork embeddingTheory ∧ Separation ∧
+      ∃ G : Structure.{1}, Enumerated G ∧ G.Models embeddingTheory ∧ Diagram G :=
+  embedding_relative h
+
+#print axioms derive_measure
+#print axioms embedding_alternatives
+#print axioms embedding_counter
+#print axioms embedding_relative
+end
 end InfinitaryCombinatorics.Formalizations.CHBracket

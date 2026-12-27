@@ -53,6 +53,7 @@ import Formalizations.CHBracket.StrongRelative
 import Formalizations.CHBracket.StrongSplits
 import Formalizations.CHBracket.CohenStep
 import Formalizations.CHBracket.StrongDiagram
+import Formalizations.CHBracket.EmbeddingAlternatives
 
 /-!
 # The square-bracket question at the second uncountable cardinal
