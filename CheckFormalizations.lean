@@ -5702,4 +5702,21 @@ example {t : A.Setup d c} (g : t.GradingData) (h : t.Coded g) :
 #print axioms Cuts.Grading.fusion
 #print axioms Joint.Mixed.Setup.fusing
 end
+
+-- A finite predense decision preserving every specified splitting level.
+section
+open Cubical.Ramsey.Relative.Alternating
+open Object
+variable {M : Structure.{1}} {A : Joint.Mixed M} {d : M.Domain} {c : A.N.Domain}
+
+example {t : A.Setup d c} (g : t.GradingData) (h : t.Coded g) :
+    g.first.Intervals ∧ g.actual.Intervals :=
+  t.intervals h
+
+#print axioms Protected.interval
+#print axioms Cuts.Grades.mask_induction
+#print axioms Cuts.Grades.save_up
+#print axioms Joint.Mixed.Setup.decide
+#print axioms Joint.Mixed.Setup.patch_root
+end
 end InfinitaryCombinatorics.Formalizations.CHBracket
