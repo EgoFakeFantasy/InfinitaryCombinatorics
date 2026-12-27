@@ -2462,6 +2462,64 @@ example : Derives ZF (Jensen.Thinning.inL Jensen.MorassTwo.forestLaw) :=
 #print axioms InfinitaryCombinatorics.Constructible.Ordinals.ReadsForest.realize
 #print axioms InfinitaryCombinatorics.Constructible.Ordinals.place_at
 
+open YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project in
+example : Derives ZFC Jensen.MorassTwo.crownLaw :=
+  Jensen.MorassTwo.crownLaw_derives
+
+open YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project in
+example : Derives ZF (Jensen.Thinning.inL Jensen.MorassTwo.crownLaw) :=
+  Jensen.MorassTwo.crownLaw_in_L_derives
+
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.RankSlice_d.make
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.RankSlice_d.unique
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.RankSlice_d.sub
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.RankSlice_d.narrow
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.RankSlice_d.all
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.SliceArrow_d.make
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.SliceArrow_d.read
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.SliceArrow_d.arrow
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.SliceArrow_d.unique
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.SliceArrow_d.product
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.SliceMaps_d.make
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.SliceMaps_d.unique
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.SliceTable.make
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.SliceTable.maps
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.SliceTable.leg
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.SliceTable.covers
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.SliceTable.plan
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.SliceTable.below
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.SliceTable.terminal
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.terminal_plan
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.light_above
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TowerAt_d.above
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.ProperTables_d.openAbove
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.SiteRun.above
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.SiteIndex.above
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TerminalPlan_d.small
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Crown_d.mark
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.MarkAtKappa_d.width
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.MarkAtKappa_d.small
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.SiteTable_d.index
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Crown_d.change
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Crown_d.rule
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Crown_d.record
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TerminalPlan_d.finish
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TerminalPlan_d.build
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.mark_at_kappa_iff
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.crownLaw_derives
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.crownLaw_in_L_derives
+#print axioms InfinitaryCombinatorics.Constructible.Ordinals.criticalMark_iff
+#print axioms InfinitaryCombinatorics.Constructible.Ordinals.critical_spectrum
+#print axioms InfinitaryCombinatorics.Constructible.Ordinals.ReadsCone.cell
+#print axioms InfinitaryCombinatorics.Constructible.Ordinals.ReadsCone.represents
+#print axioms InfinitaryCombinatorics.Constructible.Ordinals.read_cone
+#print axioms InfinitaryCombinatorics.Constructible.Ordinals.ReadsCone.plan
+#print axioms InfinitaryCombinatorics.Constructible.Ordinals.terminalPlan_iff
+#print axioms InfinitaryCombinatorics.Constructible.Ordinals.ReadsCone.compare
+#print axioms InfinitaryCombinatorics.Constructible.Ordinals.ReadsCone.realize
+#print axioms InfinitaryCombinatorics.Constructible.Universe.critical_mark_in_L_iff
+#print axioms InfinitaryCombinatorics.Constructible.Universe.critical_cone_in_L_iff
+
 #print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TraceComparison.club
 #print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TraceComparison.width_gap
 #print axioms InfinitaryCombinatorics.Jensen.MorassTwo.System_d.width_gap
