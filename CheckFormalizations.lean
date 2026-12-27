@@ -5748,4 +5748,23 @@ example {t : A.Setup d c} (P : t.Product) (g : t.GradingData) (h : t.Coded g) :
 #print axioms Joint.Mixed.Setup.Product.sequence_table
 #print axioms Joint.Mixed.Setup.Product.quotient_fusion
 end
+
+-- Unconditional construction of the graded order, followed by a conditional reduction.
+section
+open Cubical.Ramsey.Relative.Alternating Object CountableModels.SetForcing
+open InfinitaryCombinatorics.CountableSupport
+variable {M : Structure.{1}} {A : Joint.Mixed M} {d : M.Domain} {c : A.N.Domain}
+
+example {t : A.Setup d c} (P : t.Product) (g : t.GradingData) (h : t.Coded g)
+    {B} (m : A.N.mem B P.Q) :
+    ∃ Q R H, P.system.Board g.actual B Q R H ∧
+      Pool.Graded (pairing A.map.zfc) (A.e A.P.ω) Q R :=
+  P.graded_states h m
+
+#print axioms Cuts.TailSystem.Board.graded
+#print axioms Joint.Mixed.Setup.Product.state_budget
+#print axioms Joint.Mixed.Setup.Product.has_fronts
+#print axioms Joint.derive_finite
+#print axioms Joint.via_finite
+end
 end InfinitaryCombinatorics.Formalizations.CHBracket

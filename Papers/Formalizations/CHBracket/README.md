@@ -261,6 +261,8 @@
 
 **扩张中的商融合。** [TailComposition](TailComposition.lean) 验证了商序和保级关系的复合与区间性质。[MixedTailRead](MixedTailRead.lean) 给扩张里的新序列取地模型读名表，并将有限保护集拉回地模型。[MixedTailFusion](MixedTailFusion.lean) 的 `Product.quotient_fusion` 由编码的迭代历史推出 `P.system.Fusion g.actual`，适用于扩张内任意满足下降和稳定条件的序列。
 
+**选点所用的分级序。** [TailGraded](TailGraded.lean) 以商条件和逐行有限的保护表为状态，证明分级序的融合公理。每行在相应步数后固定，极限条件的新增坐标可安排在指定行之后。[MixedTailBoard](MixedTailBoard.lean) 将状态任意一步的保护要求化为地模型的有限集合。[TailReduction](TailReduction.lean) 的 `derive_finite` 和 `via_finite` 仍以 `FiniteSelection` 为前提。该前提要求选定双色及开集标签，且能对每个有限保护要求给出相应的前沿与矩形。
+
 ### 仅用可数封闭性
 
 [LocalMeasures](LocalMeasures.lean) 中的 `Ramsey.SectionNine` 对每个 $a\in H(\kappa^+)$ 要求一个大小为 $\kappa$、包含 $a,\kappa,V_\kappa$ 的传递模型。它满足含收集的 $\mathsf{ZFC}^-$ 和良序原则，对外部 $\omega$ 序列封闭，并带有非主、内部 $\kappa$ 完备、内部正规且弱顺从的测度。[ModelMeasure](ModelMeasure.lean) 要求每个测度一集合属于源模型。完备性和取迹只对图属于源模型的序列量化。[LocalResult](LocalResult.lean) 给出 `Object.Unordered.sectionNine`、`sectionNine_independence` 和 `local_exists`。
@@ -544,6 +546,8 @@ In [MixedFronts](MixedFronts.lean), `signed_of_fronts` proves the signed sequenc
 **Fusion modulo the initial generic.** [StageFusion](StageFusion.lean) schedules finite protection for every change in the supports encountered along a recursion in the ground model. [StageUniform](StageUniform.lean) uses separation there to localize descent and coordinatewise stabilization at a single root. [StageTop](StageTop.lean) proves `RootFilter.fuse` for such a chain read from any ground table. Its common lower bound in the quotient preserves the designated finite tail requirements of a given term in the original order. The model's natural numbers need not be externally standard.
 
 **Quotient fusion in the extension.** [TailComposition](TailComposition.lean) proves composition and the interval property for protected comparisons modulo the root. [MixedTailRead](MixedTailRead.lean) reads a new sequence from a ground table and pulls finite budgets back to the ground model. In [MixedTailFusion](MixedTailFusion.lean), `Product.quotient_fusion` derives `P.system.Fusion g.actual` from the coded history for all descending, stabilizing sequences internal to the extension.
+
+**The graded order for choosing vertices.** [TailGraded](TailGraded.lean) pairs a quotient representative with a schedule of finite rows and proves graded fusion. Each row stabilizes by its index. Extra support of a limit representative can be scheduled after the distinguished row. [MixedTailBoard](MixedTailBoard.lean) reduces each graded move to a finite ground budget. In [TailReduction](TailReduction.lean), `derive_finite` and `via_finite` still take `FiniteSelection` as an input. It asks for two colors and open labels, with a front and rectangles for each finite protection requirement.
 
 ### Countably closed sources
 
