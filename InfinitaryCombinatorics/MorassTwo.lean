@@ -44,6 +44,7 @@ import InfinitaryCombinatorics.Constructible.MorassTwoAnchorL
 import InfinitaryCombinatorics.Constructible.MorassTwoUniversalL
 import InfinitaryCombinatorics.Constructible.MorassTwoIntervalL
 import InfinitaryCombinatorics.Constructible.MorassTwoLateL
+import InfinitaryCombinatorics.Constructible.MorassTwoClockL
 import InfinitaryCombinatorics.Principles.MorassTwo.WidthGap
 import InfinitaryCombinatorics.Principles.MorassTwo.Slide
 import MorassTwoFinite
@@ -184,6 +185,8 @@ import MorassTwoFinite
   comparisons at late jumps, including at countable cofinality.
 * `lateGapLaw_in_L_derives` gives one terminal arrow with arbitrarily late
   factorizations and permanently skipped marks of cofinality κ.
+* `clockLaw_in_L_derives` realizes all coded continuous plans of length κ
+  and fixed terminal width γ over one tower, with pullbacks at every pair of levels.
 * `Jensen.MorassTwo.bounded_in_L_derives_iff` reduces the existence
   statement to one using proper stages and bounded pieces.
 
