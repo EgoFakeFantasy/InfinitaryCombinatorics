@@ -5431,4 +5431,18 @@ example : Consistent Joint.strongTheory →
 #print axioms Lifted.Tables.Roots.test
 #print axioms Joint.consistent_quotients
 end
+
+-- A single ground measure set for simultaneous finite constraints.
+section
+open Cubical.Ramsey.Relative.Alternating.Cuts Object CountableModels.SetForcing
+variable {M : Structure.{1}} {A : Joint.Mixed M} {d : M.Domain} {c : A.N.Domain}
+example (t : A.Setup d c) (P : t.Product) : ∃ H, P.Transfers H := P.transfers
+example : Consistent Joint.strongTheory →
+    ∃ (N : Structure.{1}) (X : Joint.Mixed N), N.Models Joint.strongTheory ∧
+      N.Models Joint.preparedTheory ∧ GenericExtension N X.N ∧ X.N.Models Joint.common ∧
+      X.Transfer := Joint.consistent_transfer
+#print axioms Lifted.Tables.Pattern.all_nodes
+#print axioms Lifted.Tables.Pattern.single
+#print axioms Joint.consistent_transfer
+end
 end InfinitaryCombinatorics.Formalizations.CHBracket

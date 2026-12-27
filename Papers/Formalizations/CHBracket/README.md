@@ -179,6 +179,10 @@
 
 [MixedQuotient](MixedQuotient.lean) 用根限制落在泛型中的地条件表示商。同步根的条件在两个独立商的乘积中稠密，并反映相容性。`QuotientInside` 和 `QuotientActual` 在扩张内部构造乘积、分割和任意颜色子集的布尔并，`QuotientFinite` 将扩张中新选取的内部有限参数拉回地模型。`Product.comparison` 对每族由地集合给出的矩形给出充要条件，可用同一个泛型根条件同时作地模型比较。这一步使用商的稠密表示，后续还需要尾段上的分裂与融合构造。
 
+### 同时转移有限组约束
+
+[MixedTransfer](MixedTransfer.lean) 把两个超幂上的公式检验用于商乘积里的颜色并。每个第一超幂标签都可在源模型中用一张表表示。固定这个表示后，在实际扩张里选颜色子集和有限的分支要求，得到对整组要求通用的一个基模型测度一集。对其中命中标签的每个顶点，第一超幂内都有一张延续表。子节点的延续可以在同一个早期泛型上取得，指定的叶节点满足颜色限制。无保护坐标时，`Product.one` 直接给出商中的加强条件。有保护坐标时，还须将这些延续拼成一个保留分裂层的条件。
+
 ### 仅用可数封闭性
 
 [LocalMeasures](LocalMeasures.lean) 中的 `Ramsey.SectionNine` 对每个 $a\in H(\kappa^+)$ 要求一个大小为 $\kappa$、包含 $a,\kappa,V_\kappa$ 的传递模型。它满足含收集的 $\mathsf{ZFC}^-$ 和良序原则，对外部 $\omega$ 序列封闭，并带有非主、内部 $\kappa$ 完备、内部正规且弱顺从的测度。[ModelMeasure](ModelMeasure.lean) 要求每个测度一集合属于源模型。完备性和取迹只对图属于源模型的序列量化。[LocalResult](LocalResult.lean) 给出 `Object.Unordered.sectionNine`、`sectionNine_independence` 和 `local_exists`。
@@ -380,6 +384,10 @@ The hypothesis of `via_selection` in [ColorReduction](ColorReduction.lean) asks 
 ### Quotient products in the actual extension
 
 [MixedQuotient](MixedQuotient.lean) presents a quotient by ground conditions with root in the generic. The synchronized pairs are dense in the product of two independent quotients and reflect compatibility. `QuotientInside` and `QuotientActual` construct the square, the partition and its subjoins in the extension. `QuotientFinite` pulls back internally finite parameters selected in the extension. `Product.comparison` gives a ground criterion for each family of rectangles indexed by ground sets, with one root condition working for the entire family. The quotient presentation still needs splitting and fusion on the tail.
+
+### Transferring finite constraints simultaneously
+
+[MixedTransfer](MixedTransfer.lean) applies the two ultrapower tests to joins of colors in the quotient product. Every first-power label has a table in the source. With that representation fixed, a choice of colors and a finite pattern in the extension admit one ground measure-one set for the whole pattern. Each vertex in that set meeting the label has a continuation table in the first ultrapower. Children admit continuations over the same earlier generic, and designated leaves satisfy the color restriction. With no protected coordinates, `Product.one` produces an actual stronger condition in the quotient. The protected case still needs to combine the continuations into one condition preserving the splitting levels.
 
 ### Countably closed sources
 
