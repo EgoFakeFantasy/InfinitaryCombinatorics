@@ -5976,4 +5976,30 @@ example {t : A.Setup d c} (P : t.Product) (g₀ : t.GradingData) (u : t.Coded g�
 #print axioms Testing.Tables.small
 #print axioms Joint.Mixed.Setup.Product.registers
 end
+
+-- The hypothesis below is syntactic consistency of one first-order theory.
+section
+open Object Object.Joint CountableModels.SetForcing
+open Cubical.Ramsey.Axiomatization
+open YesMetaZFC.SetTheory
+
+example : GradedSelection := graded_selection
+example : Derives (add hasStronglyRamsey ZFC) (forceable (both continuumTwo Unordered.finite)) :=
+  strong_derivation
+example (h : Consistent (add hasStronglyRamsey ZFC)) :
+    ∃ G N : Structure.{1}, Enumerated G ∧ G.Models strongTheory ∧
+      GenericExtension G N ∧ N.Models negative :=
+  relative_extension h
+example (h : Consistent (add hasStronglyRamsey ZFC)) :
+    Consistent positive ∧ Consistent negative ∧
+      Object.Splits common Unordered.strong ∧ Object.Splits ZFC Unordered.question :=
+  relative_independence h
+
+#print axioms Mixed.Setup.Product.selection_fronts
+#print axioms graded_selection
+#print axioms strong_derivation
+#print axioms relative_extension
+#print axioms strong_relative
+#print axioms relative_independence
+end
 end InfinitaryCombinatorics.Formalizations.CHBracket

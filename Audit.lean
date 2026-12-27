@@ -1219,6 +1219,20 @@ private def requiredCHBracket : Array Lean.Name := #[
     `InfinitaryCombinatorics.Formalizations.CHBracket.Cubical.Ramsey.Relative.Alternating.Cuts.Arrays.Testing.Tables.small,
     `InfinitaryCombinatorics.Formalizations.CHBracket.Cubical.Ramsey.Relative.Alternating.Cuts.Arrays.Testing.cover,
     `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.Mixed.Setup.Product.registers,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Cubical.Ramsey.Relative.Alternating.Pool.Graded.restrict,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Cubical.Ramsey.Relative.Alternating.Pool.preserve_preliminary,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Cubical.Ramsey.Relative.Alternating.Pool.focus,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.Mixed.Setup.Product.focus,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.Mixed.Setup.Product.focus_states,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.Mixed.Setup.Product.focus_displays,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.Mixed.Setup.Product.selection_fronts,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.graded_selection,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.Mixed.strong_colors,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.Mixed.negative_model,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.strong_derivation,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.relative_extension,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.strong_relative,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.relative_independence,
     `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.answer]
 
 private def requiredUniversalNull : Array Lean.Name := #[

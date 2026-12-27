@@ -49,13 +49,19 @@ import Formalizations.CHBracket.MixedGoodTree
 import Formalizations.CHBracket.MixedSeeds
 import Formalizations.CHBracket.MixedEscape
 import Formalizations.CHBracket.MixedRegisters
+import Formalizations.CHBracket.StrongRelative
 
 /-!
 # The square-bracket question at the second uncountable cardinal
 
 Author: Haoxuan Ye
 
-For the strongly Ramsey supplement see `Object.Joint.strong_answer`,
+For the first-order forcing derivation and relative consistency from
+syntactic consistency alone see `Object.Joint.strong_derivation`,
+`Object.Joint.relative_extension` and `Object.Joint.relative_independence`
+in `StrongRelative`. The graded selection theorem is `Object.Joint.graded_selection`.
+
+For the strongly Ramsey supplement with an ambient cardinal see `Object.Joint.strong_answer`,
 `Object.Joint.ground_and_extensions` and
 `Object.Joint.stronglyRamsey_presentations`.
 

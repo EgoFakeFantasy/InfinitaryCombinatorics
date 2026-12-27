@@ -20,7 +20,21 @@
 | $\mathrm{ZFC}+\neg\mathrm{CH}$ | $R$ |
 | $\mathrm{ZFC}$ | $\neg\mathrm{CH}\Rightarrow R$ |
 
-[QuestionSentence.lean](QuestionSentence.lean) 用纯集合论语言写出 `strong`、`ch` 和 `question`。颜色关系在不同顶点上对称且唯一，子集和颜色均在模型内量化。[Statement.lean](Statement.lean) 的 `question_iff` 另行核对基础库的方括号记号。用环境宇宙中的大基数构造模型与在弱元理论中从一个一致性命题推出另一个一致性命题是两个不同目标。这里证明前者。
+[QuestionSentence.lean](QuestionSentence.lean) 用纯集合论语言写出 `strong`、`ch` 和 `question`。颜色关系在不同顶点上对称且唯一，子集和颜色均在模型内量化。[Statement.lean](Statement.lean) 的 `question_iff` 另行核对基础库的方括号记号。下节从 strongly Ramsey 理论的句法一致性出发，处理无序对上的函数。
+
+### 只假设强 Ramsey 理论一致
+
+[StrongRelative](StrongRelative.lean) 是第 9 节相对一致性证明的入口。记 $T=\mathsf{ZFC}+$“存在 strongly Ramsey 基数”。[StrongSentence](StrongSentence.lean) 定义了单个一阶句子 `hasStronglyRamsey`，并在完整小图宇宙中核对其与 Gitman 嵌入定义的等价性。
+
+| `Object.Joint` 下的定理 | 结论 |
+| --- | --- |
+| `strong_derivation` | $T$ 证明存在一个集合力迫，使 $2^{\aleph_0}=\aleph_2$ 且每个有限着色都有 $\aleph_1$ 大小的至多两色集。 |
+| `relative_extension` | 从 $\mathrm{Con}(T)$ 得到一个可枚举的 $T$ 模型和满足 `negative` 的泛型扩张。 |
+| `relative_independence` | 从 $\mathrm{Con}(T)$ 得到正反理论各自的一致性、固定连续统时 $R$ 的独立性，以及原题蕴涵在 ZFC 上的独立性。 |
+
+这里 `Consistent` 和 `Derives` 是 YesMetaZFC 的一阶句法谓词。正侧使用 [JointModels](JointModels.lean) 的 `positive_model_exists`。反侧允许地模型外部非良基，读名、有限历史和融合均按模型自己的自然数进行。两个扩张共享传递地模型的加强版见下文 `ground_and_extensions`。
+
+按依赖逆向阅读，可从 `strong_derivation` 到 `graded_selection`，再看 [MixedSelection](MixedSelection.lean) 的 `selection_fronts` 和 [MixedRegisters](MixedRegisters.lean) 的 `registers`。仓库根目录的 `CheckFormalizations.lean` 单独检查这些声明的类型与公理依赖。
 
 ### 原题的函数写法
 
@@ -90,7 +104,7 @@
 
 [TwoCritical](TwoCritical.lean)、[ProductPower](ProductPower.lean)、[ProductRange](ProductRange.lean) 和 [ProductMeasure](ProductMeasure.lean) 计算两次超幂、两个临界点、二重测度的 Łoś 定理和两个种子。[FailureTable](FailureTable.lean) 允许第二个测试的参数只在 $M_1$ 中。[HullOrdinals](HullOrdinals.lean) 把力迫所用的坐标对应到 $j(\kappa)$ 以下的序数。[SharedSource](SharedSource.lean) 的 `Supply.shared` 允许至多 $\kappa$ 个有限着色名字共用一个源模型。各名字可以有不同的调色板、加强条件和见证集。
 
-`Object.Joint.strong_answer` 以完整小图宇宙满足大基数句子为前提，给出上述泛型扩张、一致性和不可导性。单从 $\mathrm{Con}(\mathsf{ZFC}+\mathrm{SR})$ 出发的证明还须处理可能非良基、自然数非标准的地模型。完整宇宙中的等价式本身不能替代这一步。
+`Object.Joint.strong_answer` 以完整小图宇宙满足大基数句子为前提，给出上述泛型扩张、一致性和不可导性。从 $\mathrm{Con}(\mathsf{ZFC}+\mathrm{SR})$ 出发的 `relative_extension` 允许地模型外部非良基、自然数非标准。
 
 ### 与 YesMetaZFC 内部力迫的比较
 
@@ -98,7 +112,7 @@
 
 [ForceableSentence](ForceableSentence.lean) 的 `forceable s` 是一个纯集合论句子，要求存在非空条件序，其每个条件都力迫 $s$。[StrongForcing](StrongForcing.lean) 的 `strong_forces` 证明完整小图宇宙满足从 strongly Ramsey 假设到两侧可力迫性的蕴涵。证明针对原迭代和正侧乘积的正锥，分别给出整个理论的同一个偏序见证。
 
-[ArbitraryGround](ArbitraryGround.lean) 证明 $\mathrm{Con}(\mathsf{ZFC}+\texttt{forceable}(s))\Rightarrow\mathrm{Con}(\mathsf{ZFC}+s)$。这里允许非标准地模型。[JointGoals](JointGoals.lean) 把反侧全部结论归结为 $2^{\aleph_0}=\aleph_2$ 和有限着色两色界的合取。[SyntacticTransfer](SyntacticTransfer.lean) 的 `syntactic` 只要求 $\mathsf{ZFC}$ 加上该合取的可力迫性一致。`strong_forces` 证明的完整宇宙真值本身不提供从任意 $\mathsf{ZFC}+\mathrm{SR}$ 模型出发的这个输入。
+[ArbitraryGround](ArbitraryGround.lean) 证明 $\mathrm{Con}(\mathsf{ZFC}+\texttt{forceable}(s))\Rightarrow\mathrm{Con}(\mathsf{ZFC}+s)$。这里允许非标准地模型。[JointGoals](JointGoals.lean) 把反侧全部结论归结为 $2^{\aleph_0}=\aleph_2$ 和有限着色两色界的合取。[SyntacticTransfer](SyntacticTransfer.lean) 的 `syntactic` 只要求 $\mathsf{ZFC}$ 加上该合取的可力迫性一致。[StrongRelative](StrongRelative.lean) 的 `strong_derivation` 从强 Ramsey 理论推出上述可力迫性。
 
 ### 第九节的大基数归约在 ZFC 中的推导
 
@@ -127,7 +141,7 @@
 * [RelativeArrays](RelativeArrays.lean) 把 $M_1$ 中整列 $\kappa$ 子集读回 $M_0$。[RelativeIntersection](RelativeIntersection.lean) 的 `bounded_array` 只对界以下被测度接受的行取交。哪几行入选也由同一个模型中的集合编码。
 * [RelativeTestTransfer](RelativeTestTransfer.lean) 的 `test_collision` 对两个任意公式给出双向判定。把条件编号到 $\kappa$，第一个测试的参数在 $M_0$，第二个只要求在 $M_1$。测度一多个指标有共同见证，当且仅当提升后的测试在 $\kappa$ 处有同一个小于 $j(\kappa)$ 的见证。`test_transfer` 给出精确的失败投影补集。
 
-`via_prepared` 标出纯句法相对一致性还需的力迫步骤。当前推导已经在任意地模型里验证上述局部计算。由地模型构造迭代并证明它力迫反侧目标的完整论证，见前面以环境宇宙中存在大基数为前提的版本。
+`via_prepared` 把准备好的局部测度与力迫步骤分开。以下各节在可枚举模型中构造迭代。[StrongRelative](StrongRelative.lean) 用同一个强 Ramsey 基数处理迭代和所有着色。
 
 ### 在可枚举地模型中构造原迭代
 
@@ -147,7 +161,7 @@
 * [RowChain](RowChain.lean) 把整条反链反射进一个严格前段。各前段的稠密度界可以不同。[RowCover](RowCover.lean) 用地模型的小集覆盖短函数的值域，[RowPreservation](RowPreservation.lean) 由此证明正则性。
 * [RowRealCodes](RowRealCodes.lean) 取早期代表元集 $E$ 对应的旧幂集 $\mathcal P(E\times\omega)$ 的并。[RowReadCode](RowReadCode.lean) 只用终段泛型解码实数。[RowContinuum](RowContinuum.lean) 给出完整的连续统等式。
 
-[MixedContinuum](MixedContinuum.lean) 的 `consistent_continuum` 从 $\mathrm{Con}(\mathsf{ZFC}+\mathrm{SR})$ 构造满足共同背景的具体泛型扩张。`derive_of_colors` 精确标出剩下的组合步骤，需要对同一扩张的每个内部有限非空调色板证明 $\aleph_1$ 大小的至多两色集存在。
+[MixedContinuum](MixedContinuum.lean) 的 `consistent_continuum` 从 $\mathrm{Con}(\mathsf{ZFC}+\mathrm{SR})$ 构造满足共同背景的具体泛型扩张。`Mixed.strong_colors` 为同一扩张的每个内部有限非空调色板给出 $\aleph_1$ 大小的至多两色集。
 
 ### 同一迭代的两次像与公共根乘积
 
@@ -167,25 +181,25 @@
 
 ### 同一较早泛型上的有限赋值
 
-[MixedAssignments](MixedAssignments.lean) 将第 3 节同时延续论证的布尔部分接入相对一致性构造。树、后继集和有限交都在地模型中解释，允许模型内部有限而外部无限的赋值树。`CutBackward` 与 `CutSmaller` 证明反向归纳及所得值对第二个超幂模型的封闭性，`CutCommonGeneric` 在同一较早泛型上为每个子节点取得满足要求的延续。根节点的第一坐标也有相应结论。把各锥上的延续拼回一个保持分裂层的 Sacks 条件仍是另一步。
+[MixedAssignments](MixedAssignments.lean) 将第 3 节同时延续论证的布尔部分接入相对一致性构造。树、后继集和有限交都在地模型中解释，允许模型内部有限而外部无限的赋值树。`CutBackward` 与 `CutSmaller` 证明反向归纳及所得值对第二个超幂模型的封闭性，`CutCommonGeneric` 在同一较早泛型上为每个子节点取得满足要求的延续。根节点的第一坐标也有相应结论。[MixedCombine](MixedCombine.lean) 和 [GradeAssemble](GradeAssemble.lean) 处理分支合并与分裂层保护。
 
 ### 从扩张内的染色到乘积上的布尔分割
 
 [MixedPalette](MixedPalette.lean) 的 `consistent_palettes` 从强 Ramsey 理论的一致性出发，在同一个满足连续统等式的泛型扩张中处理每个内部有限非空调色板和每个对称染色。`ColorNormalize` 将任意名字化为地模型中的小决定表，并在原泛型上逐边恢复染色。`ColorSeed` 在双超幂的 $(\kappa,\kappa_1)$ 处取值。`ColorFiniteJoin` 只用内部有限交及补证明投影保持有限并。`ColorFamily` 把乘积分割编码为一个集合，`ColorContinuations` 对选中的终端赋值施加颜色约束。
 
-[ColorReduction](ColorReduction.lean) 的 `via_selection` 将余下目标归结到在该扩张内部选出 $\aleph_1$ 个顶点。该定理仍有选点前提。上述分割和延续尚未给出 Sacks 拼合、融合或最后的选点构造。
+[ColorReduction](ColorReduction.lean) 的 `via_selection` 解释如何在该扩张内部选出 $\aleph_1$ 个顶点。最终证明对带有分级表的源模型使用 [GradedReduction](GradedReduction.lean)。
 
 ### 实际扩张中的商乘积
 
-[MixedQuotient](MixedQuotient.lean) 用根限制落在泛型中的地条件表示商。同步根的条件在两个独立商的乘积中稠密，并反映相容性。`QuotientInside` 和 `QuotientActual` 在扩张内部构造乘积、分割和任意颜色子集的布尔并，`QuotientFinite` 将扩张中新选取的内部有限参数拉回地模型。`Product.comparison` 对每族由地集合给出的矩形给出充要条件，可用同一个泛型根条件同时作地模型比较。这一步使用商的稠密表示，后续还需要尾段上的分裂与融合构造。
+[MixedQuotient](MixedQuotient.lean) 用根限制落在泛型中的地条件表示商。同步根的条件在两个独立商的乘积中稠密，并反映相容性。`QuotientInside` 和 `QuotientActual` 在扩张内部构造乘积、分割和任意颜色子集的布尔并，`QuotientFinite` 将扩张中新选取的内部有限参数拉回地模型。`Product.comparison` 对每族由地集合给出的矩形给出充要条件，可用同一个泛型根条件同时作地模型比较。尾段上的分裂和融合见 [MixedSplit](MixedSplit.lean) 和 [MixedTailFusion](MixedTailFusion.lean)。
 
 ### 同时转移有限组约束
 
-[MixedTransfer](MixedTransfer.lean) 把两个超幂上的公式检验用于商乘积里的颜色并。每个第一超幂标签都可在源模型中用一张表表示。固定这个表示后，在实际扩张里选颜色子集和有限的分支要求，得到对整组要求通用的一个基模型测度一集。对其中命中标签的每个顶点，第一超幂内都有一张延续表。子节点的延续可以在同一个早期泛型上取得，指定的叶节点满足颜色限制。无保护坐标时，`Product.one` 直接给出商中的加强条件。有保护坐标时，还须将这些延续拼成一个保留分裂层的条件。
+[MixedTransfer](MixedTransfer.lean) 把两个超幂上的公式检验用于商乘积里的颜色并。每个第一超幂标签都可在源模型中用一张表表示。固定这个表示后，在实际扩张里选颜色子集和有限的分支要求，得到对整组要求通用的一个基模型测度一集。对其中命中标签的每个顶点，第一超幂内都有一张延续表。子节点的延续可以在同一个早期泛型上取得，指定的叶节点满足颜色限制。无保护坐标时，`Product.one` 直接给出商中的加强条件。有保护坐标时，下面的有限前沿构造同时处理所有分支。
 
 ### 扩张中的共同测度一集
 
-[MixedMeasure](MixedMeasure.lean) 在同一个 strongly Ramsey 基数上选取迭代和每个着色的源模型，并保留源模型及两个超幂对长度小于 \(\kappa\) 的序列的封闭性。[MeasureAbove](MeasureAbove.lean) 在扩张中证明第 4 节 (iii)。至多 \(\aleph_1\) 个旧测度一集组成的新族，有一个共同的旧测度一子集，且能要求它高于至多 \(\aleph_1\) 个先前顶点。基模型测度不必测量所有新子集。若只假设可数封闭，`Mixed.array_bound` 仍适用于第一超幂同一数组中的条目。`Joint.derive_closed` 给出从余下选点步骤到可迫性语句的推导。
+[MixedMeasure](MixedMeasure.lean) 在同一个 strongly Ramsey 基数上选取迭代和每个着色的源模型，并保留源模型及两个超幂对长度小于 \(\kappa\) 的序列的封闭性。[MeasureAbove](MeasureAbove.lean) 在扩张中证明第 4 节 (iii)。至多 \(\aleph_1\) 个旧测度一集组成的新族，有一个共同的旧测度一子集，且能要求它高于至多 \(\aleph_1\) 个先前顶点。基模型测度不必测量所有新子集。若只假设可数封闭，`Mixed.array_bound` 仍适用于第一超幂同一数组中的条目。`Joint.derive_closed` 给出从选点假设到可迫性语句的推导。
 
 ### 在扩张里反射开放测试
 
@@ -193,7 +207,7 @@
 
 ### 反射包含实际边颜色的要求
 
-[MixedClauses](MixedClauses.lean) 同时处理一整族标签测试。给定第一超幂中任意测试关系，一张源模型表就能在种子处逐列恢复它。每一列都可用于有限约束的转移。在扩张中，每一项开放要求都可以是任意多个备选项的析取，每个备选项指定一个标签测试、一个先前顶点和一种边颜色。[ClauseReflection](ClauseReflection.lean) 的 `Product.vertex` 在同一实际着色上同步反射这些要求，同时满足共同测度和顶点下界。剩下的工作包括用融合与完美集构造提供这些开放要求的见证。
+[MixedClauses](MixedClauses.lean) 同时处理一整族标签测试。给定第一超幂中任意测试关系，一张源模型表就能在种子处逐列恢复它。每一列都可用于有限约束的转移。在扩张中，每一项开放要求都可以是任意多个备选项的析取，每个备选项指定一个标签测试、一个先前顶点和一种边颜色。[ClauseReflection](ClauseReflection.lean) 的 `Product.vertex` 在同一实际着色上同步反射这些要求，同时满足共同测度和顶点下界。后文用融合和完美集构造给出见证。
 
 ### 扩张中新选的开集与有界阶段
 
@@ -217,7 +231,7 @@
 
 这里给出第 2 节测试引理的另一种证明。[FanWide](FanWide.lean) 在模型自身的自然数上归纳，使旧层每个节点的后继数超过有限任务数。[FanTrace](FanTrace.lean) 用逐点上界固定新层高度，再用 Sacks 性质同时捕获实际层的编码。[FanSplit](FanSplit.lean) 对每个旧节点和每个足够大的候选，给每个符号各留两个后继，所有选择互异。[FanOrbit](FanOrbit.lean) 从零开始依次使用上一轮输出高度。[FanPerfect](FanPerfect.lean) 取满足此前要求的节点的全部初段，逐点验证完美性和每项答案。
 
-[GroundTestReduction](GroundTestReduction.lean) 的 `consistent_tests` 只以强 Ramsey 理论的一致性为前提。`derive_signed` 和 `via_signed` 还需要 `SignedSelection`，即从商乘积和开集读名构造两个符号表与顶点序列。
+[GroundTestReduction](GroundTestReduction.lean) 的 `consistent_tests` 只以强 Ramsey 理论的一致性为前提。`SignedSelection` 表述两个符号表与顶点序列所需的性质。最终证明使用 `Product.signed_of_fronts` 逐个着色构造它们。
 
 ### 第 7 节的顶点递归
 
@@ -233,7 +247,7 @@
 
 [PoolCoherence](PoolCoherence.lean) 对所有标签对取一个共同大集。[PoolDemands](PoolDemands.lean) 把种子标签、地址测试和先前顶点分别编入三类互不相交的行。[PoolReflection](PoolReflection.lean) 反射出一个满足所有要求的顶点，并证明它的符号适配指定的地模型测试族。
 
-[MixedStates](MixedStates.lean) 对实际商强迫验证反射所需的颜色稠密性并给出全部反射输入。剩余假设 `StateSelection` 要求构造带保护的条件、相应标签以及满足单个新顶点约束的加强。
+[MixedStates](MixedStates.lean) 对实际商强迫验证反射所需的颜色稠密性并给出全部反射输入。中间条件 `StateSelection` 要求构造带保护的条件、相应标签以及满足单个新顶点约束的加强。
 
 ### 有限树上的逆向归纳与单顶点约束
 
@@ -241,9 +255,9 @@
 
 [PoolFaces](PoolFaces.lean) 在终端节点处理两种情形。符号冲突允许任意颜色，其余节点使用乘积上的双色并。[PoolCharts](PoolCharts.lean) 把每个相容地址上的局部结果交给 [PoolLocal](PoolLocal.lean)，按标签选择大集，先于顶点取交。这样无需对所有顶点作枚举。
 
-[MixedFronts](MixedFronts.lean) 的 `signed_of_fronts` 给出从上述局部合并规则和带符号的双色矩形到递增序列的证明。`FrontSelection` 仍需在具体迭代中构造保护融合、局部合并与覆盖各地址的矩形。
+[MixedFronts](MixedFronts.lean) 的 `signed_of_fronts` 给出从上述局部合并规则和带符号的双色矩形到递增序列的证明。[MixedSelection](MixedSelection.lean) 的 `selection_fronts` 对带分级表的迭代构造所需的前沿。
 
-**在交替迭代中合并两条分支。** [RowAmalgamation](RowAmalgamation.lean) 的 `Blend.amalgamate` 从指定切口下互不相容且预稠密的两个前缀出发，在原名字库中混合后继坐标，并在极限阶段取模型内相容前缀图的并。整条递归的支撑限制在三个原支撑的并中。新条件的限制恰为指定前缀，两条分支在其下预稠密，切回任一前缀即可恢复对应分支。[MixedCombine](MixedCombine.lean) 将有界的合并命题传至两份超幂，证明切口处给定的分支上确界可提升到整个条件的上确界。这一步尚需切口处的上确界作为输入。
+**在交替迭代中合并两条分支。** [RowAmalgamation](RowAmalgamation.lean) 的 `Blend.amalgamate` 从指定切口下互不相容且预稠密的两个前缀出发，在原名字库中混合后继坐标，并在极限阶段取模型内相容前缀图的并。整条递归的支撑限制在三个原支撑的并中。新条件的限制恰为指定前缀，两条分支在其下预稠密，切回任一前缀即可恢复对应分支。[MixedCombine](MixedCombine.lean) 将有界的合并命题传至两份超幂，证明切口处给定的分支上确界可提升到整个条件的上确界。该引理以切口处的上确界作为输入。
 
 **首个新坐标上的同时加强。** [TreeBranches](TreeBranches.lean) 在 Sacks 因子中用树并证明预稠密性和上确界性质。[FactorJoin](FactorJoin.lean) 和 [FactorSplit](FactorSplit.lean) 通过泛型扩张中的检验与模型内最大值原理把分裂和合并带回原后继行。[CutFirstSplit](CutFirstSplit.lean) 沿初等嵌入将极限指标处的有界规律用于临界点。[MixedBranches](MixedBranches.lean) 证明在首个新坐标已分开的两分支上，可将任意两个指定加强同时嵌入一个实际商条件。分级状态的代表按商的可分离化比较，[MixedRootOrder](MixedRootOrder.lean) 证明沿泛型根作限制保持这个等价类。
 
@@ -251,9 +265,9 @@
 
 **后继行的分级关系。** [FactorGrades](FactorGrades.lean) 中的 `Duo_d` 和 `Guard_d` 是原模型的两个公式。[FactorLocal](FactorLocal.lean) 证明它们等价于在每个经过指定前缀的泛型扩张中检查规范二分和保护级数。[FactorOrdered](FactorOrdered.lean) 选择前缀不变的两个实际子条件。[FactorAscend](FactorAscend.lean) 给出双向递推和指定子条件的合并，[FactorCover](FactorCover.lean) 证明替换前缀保留每个级数，也可在两个投影预稠密的分支上分别检验。[FactorIdentity](FactorIdentity.lean) 从原始迭代记录中唯一恢复这些公式使用的顶元名。
 
-**分级关系随超幂转移。** [GradeTables](GradeTables.lean) 把标记的 Sacks 指标集、规范子条件和分级保护存为三个遗传大小至多 $κ$ 的集合。[GradeChildren](GradeChildren.lean) 和 [GradePrefix](GradePrefix.lean) 在序数编码上证明唯一性、合并和前缀规律。[GradeLift](GradeLift.lean) 与 [MixedGrading](MixedGrading.lean) 把这些有界公式转至两个超幂和原迭代扩张，其中临界点是标记指标。[MixedGradeSource](MixedGradeSource.lean) 证明可以同时捕获颜色表与分级表。[GradedReduction](GradedReduction.lean) 的 `consistent_graded` 只以原理论的一致性为前提，结论提供带这些表与读名的模型。要由此推出否定答案，`derive_graded` 与 `via_graded` 还要求在这样的模型中构造 `GradedSelection` 所述的受保护前沿和双色矩形。
+**分级关系随超幂转移。** [GradeTables](GradeTables.lean) 把标记的 Sacks 指标集、规范子条件和分级保护存为三个遗传大小至多 $κ$ 的集合。[GradeChildren](GradeChildren.lean) 和 [GradePrefix](GradePrefix.lean) 在序数编码上证明唯一性、合并和前缀规律。[GradeLift](GradeLift.lean) 与 [MixedGrading](MixedGrading.lean) 把这些有界公式转至两个超幂和原迭代扩张，其中临界点是标记指标。[MixedGradeSource](MixedGradeSource.lean) 证明可以同时捕获颜色表与分级表。[GradedReduction](GradedReduction.lean) 的 `consistent_graded` 只以原理论的一致性为前提，结论提供带这些表与读名的模型。[StrongRelative](StrongRelative.lean) 的 `graded_selection` 实现 `GradedSelection`，由 `derive_graded` 推出反侧可力迫性。
 
-**原模型中的分级融合。** [SequenceNames](SequenceNames.lean) 至 [SequenceFusion](SequenceFusion.lean) 在共同前缀下读出整条序列，用 Sacks 树交或塌缩的可数封闭性构造后继行下界。[FusionChanges](FusionChanges.lean) 与 [FusionUnion](FusionUnion.lean) 为所有发生变化的坐标给出共同的可数支撑界。[FusionRecursion](FusionRecursion.lean) 递归得到整条迭代的下界，并逐项保留从该项起稳定的每个分裂级数。[FusionTop](FusionTop.lean) 的 `fusing` 对原序和两个超幂序均成立。这里序列的量词在原模型中解释，扩张中新出现的商序列还需要单独处理。
+**原模型中的分级融合。** [SequenceNames](SequenceNames.lean) 至 [SequenceFusion](SequenceFusion.lean) 在共同前缀下读出整条序列，用 Sacks 树交或塌缩的可数封闭性构造后继行下界。[FusionChanges](FusionChanges.lean) 与 [FusionUnion](FusionUnion.lean) 为所有发生变化的坐标给出共同的可数支撑界。[FusionRecursion](FusionRecursion.lean) 递归得到整条迭代的下界，并逐项保留从该项起稳定的每个分裂级数。[FusionTop](FusionTop.lean) 的 `fusing` 对原序和两个超幂序均成立。扩张中的新序列由下文的商融合处理。
 
 **有限保护与判定。** [GradeFork](GradeFork.lean) 将单行的规范二分沿投影拉回完整条件。[GradePeel](GradePeel.lean) 以最小内部基数排除反例，允许每次在最早的受保护坐标删除一级。[GradeAssemble](GradeAssemble.lean) 在两支之间双向传递任意有限保护。[GradeRectangle](GradeRectangle.lean) 的 `decide` 证明给定有限个坐标和深度，可以保留这些分裂级数，同时使稠密集中的一个有限子族在新条件下预稠密。[MixedGradePatch](MixedGradePatch.lean) 中 `patch_root` 还可保留指定的尾部级数，并把依赖根部的局部选择合并进一个条件。
 
@@ -261,13 +275,13 @@
 
 **扩张中的商融合。** [TailComposition](TailComposition.lean) 验证了商序和保级关系的复合与区间性质。[MixedTailRead](MixedTailRead.lean) 给扩张里的新序列取地模型读名表，并将有限保护集拉回地模型。[MixedTailFusion](MixedTailFusion.lean) 的 `Product.quotient_fusion` 由编码的迭代历史推出 `P.system.Fusion g.actual`，适用于扩张内任意满足下降和稳定条件的序列。
 
-**选点所用的分级序。** [TailGraded](TailGraded.lean) 以商条件和逐行有限的保护表为状态，证明分级序的融合公理。每行在相应步数后固定，极限条件的新增坐标可安排在指定行之后。[MixedTailBoard](MixedTailBoard.lean) 将状态任意一步的保护要求化为地模型的有限集合。[TailReduction](TailReduction.lean) 的 `derive_finite` 和 `via_finite` 仍以 `FiniteSelection` 为前提。该前提要求选定双色及开集标签，且能对每个有限保护要求给出相应的前沿与矩形。
+**选点所用的分级序。** [TailGraded](TailGraded.lean) 以商条件和逐行有限的保护表为状态，证明分级序的融合公理。每行在相应步数后固定，极限条件的新增坐标可安排在指定行之后。[MixedTailBoard](MixedTailBoard.lean) 将状态任意一步的保护要求化为地模型的有限集合。[TailReduction](TailReduction.lean) 给出以单个根为起点的充分条件 `FiniteSelection`。
 
-**有限前沿与逐点稠密性。** [FrontGather](FrontGather.lean) 把同一坐标的连续二分合并，使 [FrontPattern](FrontPattern.lean) 中的传递图式沿边严格增大截断序数。[FrontDecision](FrontDecision.lean) 对商中任意向下封闭的稠密要求同时加强所有保护分支。[FrontNeighborhoods](FrontNeighborhoods.lean) 合并有限多个邻域，[FrontPullback](FrontPullback.lean) 把扩张里的有限树拉回地模型。[FrontDensity](FrontDensity.lean) 将剩余的 `DenseSelection` 化为开集标签及其逐地址的共同细化和稠密性要求。该输入尚待构造。
+**有限前沿与逐点稠密性。** [FrontGather](FrontGather.lean) 把同一坐标的连续二分合并，使 [FrontPattern](FrontPattern.lean) 中的传递图式沿边严格增大截断序数。[FrontDecision](FrontDecision.lean) 对商中任意向下封闭的稠密要求同时加强所有保护分支。[FrontNeighborhoods](FrontNeighborhoods.lean) 合并有限多个邻域，[FrontPullback](FrontPullback.lean) 把扩张里的有限树拉回地模型。[FrontDensity](FrontDensity.lean) 的 `DenseSelection` 以共同根下的逐点稠密性为充分条件。最终证明对满足深度请求的状态逐一应用 [FrontOpen](FrontOpen.lean) 的 `resolve`。
 
 [ArrayReading](ArrayReading.lean) 证明乘积着色在任一内部有限层上的同时读名。每条历史是一组取值为 1 的位置，同一坐标允许重复出现。若两个历史在某阶段以前相同，对应条件在该阶段的投影也相同。`refine_pair` 先在泛滤子中统一两个指定加强条件的根，再按最早分歧坐标传播每次修改。由此 `read_level` 对首坐标上取值不同的全部有序历史对同时决定颜色。归纳在模型内部进行，因而也适用于外部非标准的有限层。
 
-[MixedReadingTree](MixedReadingTree.lean) 在混合迭代的扩张内，从商乘积的划分构造一棵二叉树和一个连续着色。每层在指定坐标作规范分裂并同时决定颜色。模型内部的调度使首坐标、所有已用坐标以及各节点支撑中的每个活跃尾坐标都无界次出现。相容节点的历史按前缀可比。有序地址对的定义域恰为首坐标不同的部分，每个颜色都有一对决定它的有限前缀，在矩形内任意加深两个节点仍落在同一格中。此处验证了第 5 节的连续读名部分。将剪枝后的子树实现为单个商条件，以及第 6 节的两色选择，仍须另证。
+[MixedReadingTree](MixedReadingTree.lean) 在混合迭代的扩张内，从商乘积的划分构造一棵二叉树和一个连续着色。每层在指定坐标作规范分裂并同时决定颜色。模型内部的调度使首坐标、所有已用坐标以及各节点支撑中的每个活跃尾坐标都无界次出现。相容节点的历史按前缀可比。有序地址对的定义域恰为首坐标不同的部分，每个颜色都有一对决定它的有限前缀，在矩形内任意加深两个节点仍落在同一格中。此处验证了第 5 节的连续读名部分。剪枝实现与双色选择见 [MixedPruning](MixedPruning.lean) 和 [MixedGoodTree](MixedGoodTree.lean)。
 
 [MixedArrayFusion](MixedArrayFusion.lean) 证明 `SplittingTree` 的所有有限层在同一个商条件以下预稠密。允许子节点落在任意共同规范分裂的两侧以下。先按前缀构造每个有限叶族的最小上界，用投影相容性把兄弟上界合并。对重复出现的坐标，每次回访可多保护一级。对从未出现的坐标，从叶子向根反向归纳，证明任意级别均保留。最后应用商融合，并把合并条件的预稠密性转入实际的商序。此结果适用于读名树自身，也适用于满足相同分裂及支撑条件的子树。
 
@@ -284,6 +298,8 @@
 [MixedEscape](MixedEscape.lean) 证明首个活跃坐标上的高度界。每次向 Sacks 树的任一侧分裂，最短分裂长度至少增加一。若一棵树同时与两侧相交，原树的分裂点也是它的分裂点。在 κ 模型内用分离构造高度表，借助实际的 Sacks 名字验证有界公式表达的避开性质，再沿第一次嵌入转移。在商偏序中给定任意条件，可以先固定一个高度界，之后对每个达到该高度的首坐标限制分别加强原条件使二者不相容。
 
 [MixedRegisters](MixedRegisters.lean) 在混合扩张内构造开集表、深度请求表和两张符号表。用自然数标记普通历史的长度，保留 ω 这一标记给测试族中的种子，合计至多 ω₁ 个标签。相容的普通历史按初段排列，符号相容。读名树的内部归纳保证每个给定高度最终在整层达到。从地址中取足够深的普通历史，先避开它，再响应一个更深的请求。由此得到相反符号或双色矩形，经有限前沿融合对整个地址统一选出一个标签。
+
+**完成相对一致性推导。** [GradedFocus](GradedFocus.lean) 把状态限制到投影能响应全部深度请求的部分。每个种子都有起始状态。分离序中的加强保留这一性质，融合下界也留在该部分。[MixedSelection](MixedSelection.lean) 在每个这样的状态上使用有限请求，将保护前沿拉回地模型。这样得到 `HasFronts`，不必要求所有种子共享一个满足全部深度请求的根。[StrongRelative](StrongRelative.lean) 据此证明 `graded_selection` 并推出 `strong_derivation` 与 `relative_independence`。
 
 ### 仅用可数封闭性
 
@@ -339,7 +355,21 @@ The companion manuscripts here cover the measurable-cardinal argument in [*A Two
 
 Todorčević and Zhang ask in [Stepping up to higher dimensions](https://arxiv.org/abs/2611.35292), §10, Question 10.1, whether failure of CH implies that a single colouring of pairs from $\omega_2$ by natural numbers takes every colour on every subset of size $\aleph_1$. Write $R$ for the existence of such a colouring, denoted by $S$ in the paper.
 
-Assuming an uncountable cardinal carrying a nonprincipal cardinal-complete ultrafilter in the ambient Lean universe, `Object.independence` gives consistency of each sign and nonderivability of both signs for each row of the table above. The first two rows concern $R$ and the last concerns the implication. The project uses the actual YesMetaZFC derivation relation. The hypothesis supplies a measure in the metatheory. A proof from the syntactic consistency of a large-cardinal theory alone would require a further formalization.
+Assuming an uncountable cardinal carrying a nonprincipal cardinal-complete ultrafilter in the ambient Lean universe, `Object.independence` gives consistency of each sign and nonderivability of both signs for each row of the table above. The first two rows concern $R$ and the last concerns the implication. The project uses the actual YesMetaZFC derivation relation. The next section gives the syntactic transfer for functions on unordered pairs.
+
+### Syntactic relative consistency from a strongly Ramsey cardinal
+
+Start with [StrongRelative](StrongRelative.lean). Write $T$ for ZFC plus “there is a strongly Ramsey cardinal”. [StrongSentence](StrongSentence.lean) defines the single first-order sentence `hasStronglyRamsey` and checks its equivalence to the embedding definition in the full small-graph universe.
+
+| Theorem in `Object.Joint` | Conclusion |
+| --- | --- |
+| `strong_derivation` | $T$ proves there is a set forcing which gives $2^{\aleph_0}=\aleph_2$ and, for every finite coloring, a set of size $\aleph_1$ seeing at most two colors. |
+| `relative_extension` | From $\mathrm{Con}(T)$ obtain an enumerated model of $T$ with a generic extension satisfying `negative`. |
+| `relative_independence` | From $\mathrm{Con}(T)$ obtain consistency of each side, independence of $R$ at the fixed continuum, and independence over ZFC of the implication in Question 10.1. |
+
+The predicates `Consistent` and `Derives` refer to first-order syntax in YesMetaZFC. The positive side uses `positive_model_exists` from [JointModels](JointModels.lean). On the negative side the ground may be externally ill-founded. Reading names, finite histories and fusion use its own natural numbers. See `ground_and_extensions` below for the stronger conclusion about two extensions of a common transitive ground.
+
+To trace the proof backwards, follow `strong_derivation` to `graded_selection`, then `selection_fronts` in [MixedSelection](MixedSelection.lean) and `registers` in [MixedRegisters](MixedRegisters.lean). The root file `CheckFormalizations.lean` checks the statements and their axiom dependencies.
 
 The negative model uses a countably supported forcing of continuous charts and countable partial collapse maps. The argument establishes its required properties directly. Two lifts, finite decisions, fusion, and the closed-graph selection argument bound every finite colouring name by two colours on a set of size $\aleph_1$. Reduction modulo three omits a whole residue class for countably many colours. The positive model uses a countably closed collapse times a finite-condition colouring. It requires no ambient CH assumption. Both models satisfy $2^{\aleph_0}=\aleph_2$.
 
@@ -398,7 +428,7 @@ The theorem `model_iff` in [WorldSentence](WorldSentence.lean) recognizes the tr
 
 [TwoCritical](TwoCritical.lean), [ProductPower](ProductPower.lean), [ProductRange](ProductRange.lean) and [ProductMeasure](ProductMeasure.lean) give the two ultrapowers, the critical points, Łoś's theorem for the product, and the two seeds. In [FailureTable](FailureTable.lean) the second test can have parameters belonging only to $M_1$. [HullOrdinals](HullOrdinals.lean) identifies the forcing coordinates with the ordinals below $j(\kappa)$. The theorem `Supply.shared` in [SharedSource](SharedSource.lean) gives a common source for at most $\kappa$ finite colouring names, allowing separate palettes, conditions and witnesses.
 
-The hypothesis of `Object.Joint.strong_answer` is truth of the large-cardinal sentence in the full small-graph universe. It yields the generic extensions, consistency and nonderivability. A transfer starting solely from $\mathrm{Con}(\mathsf{ZFC}+\mathrm{SR})$ must handle grounds with possibly ill-founded membership and nonstandard natural numbers. The equivalence in the full universe alone does not give such a transfer.
+The hypothesis of `Object.Joint.strong_answer` is truth of the large-cardinal sentence in the full small-graph universe. It yields the generic extensions, consistency and nonderivability. Starting solely from $\mathrm{Con}(\mathsf{ZFC}+\mathrm{SR})$, `relative_extension` also handles grounds with externally ill-founded membership and nonstandard natural numbers.
 
 ### Comparison with internal forcing in YesMetaZFC
 
@@ -406,7 +436,7 @@ The hypothesis of `Object.Joint.strong_answer` is truth of the large-cardinal se
 
 [ForceableSentence](ForceableSentence.lean) defines `forceable s` by asking for a nonempty forcing order all of whose conditions force $s$. [StrongForcing](StrongForcing.lean) proves `strong_forces` in the full small-graph universe. Under the strongly Ramsey hypothesis, the positive cones of the original iteration and the product each supply one order forcing all sentences of the corresponding theory.
 
-[ArbitraryGround](ArbitraryGround.lean) proves $\mathrm{Con}(\mathsf{ZFC}+\texttt{forceable}(s))\Rightarrow\mathrm{Con}(\mathsf{ZFC}+s)$ even for nonstandard grounds. [JointGoals](JointGoals.lean) reduces the entire negative theory over ZFC to $2^{\aleph_0}=\aleph_2$ and the two-colour bound for finite colourings. In [SyntacticTransfer](SyntacticTransfer.lean), `syntactic` needs only consistency of ZFC with the forceability of this conjunction. Obtaining that input from mere consistency of the strongly Ramsey theory requires more than the truth of `strong_forces` in the full universe.
+[ArbitraryGround](ArbitraryGround.lean) proves $\mathrm{Con}(\mathsf{ZFC}+\texttt{forceable}(s))\Rightarrow\mathrm{Con}(\mathsf{ZFC}+s)$ even for nonstandard grounds. [JointGoals](JointGoals.lean) reduces the entire negative theory over ZFC to $2^{\aleph_0}=\aleph_2$ and the two-colour bound for finite colourings. In [SyntacticTransfer](SyntacticTransfer.lean), `syntactic` needs only consistency of ZFC with the forceability of this conjunction. The theorem `strong_derivation` in [StrongRelative](StrongRelative.lean) supplies the forcing derivation.
 
 ### The large-cardinal reduction of Section 9 in ZFC
 
@@ -435,7 +465,7 @@ The theorem `via_supply` isolates one sufficient step for a purely syntactic tra
 * [RelativeArrays](RelativeArrays.lean) brings an entire list of subsets of $\kappa$ from $M_1$ to $M_0$. In [RelativeIntersection](RelativeIntersection.lean), `bounded_array` intersects precisely the rows below a given bound accepted by the measure. The set of accepted indices is itself internal.
 * [RelativeTestTransfer](RelativeTestTransfer.lean) proves `test_collision` for two arbitrary formulas on conditions indexed by $\kappa$. The first parameter list is in $M_0$, the second in $M_1$. The rows having a common witness form a measure-one set exactly when the two lifted tests at $\kappa$ have the same witness below $j(\kappa)$. The conclusion of `test_transfer` gives the exact complement of the projection of the failures.
 
-For syntactic relative consistency, `via_prepared` identifies the remaining forcing step. The local calculations above hold in arbitrary grounds. The complete construction of the iteration forcing the negative conclusion uses the ambient large-cardinal hypothesis described earlier.
+The theorem `via_prepared` separates the local measure assumptions from the forcing argument. The following sections construct the iteration in an enumerated ground. [StrongRelative](StrongRelative.lean) uses the same strongly Ramsey cardinal for the iteration and all colorings.
 
 ### The original iteration over an enumerated ground
 
@@ -445,7 +475,7 @@ In [MixedModels](MixedModels.lean), `Object.Joint.consistent_mixed` starts with 
 * [AlternatingExtension](AlternatingExtension.lean) proves that the check maps preserve $\omega_1$ and commute with prefix embeddings. [AlternatingReal](AlternatingReal.lean) gives a Baire real missing from each strict prefix. Every final real has a name from a strict prefix, and the continuum is at least the final cofinality of the old length.
 * [AlternatingCollapse](AlternatingCollapse.lean) recovers a collapse generic over the intermediate model. [AlternatingUnion](AlternatingUnion.lean) takes its union in the final model to obtain a surjection. [AlternatingCardinal](AlternatingCardinal.lean) bounds each ordinal below the old length by $\aleph_1$.
 
-`Run.second` assumes the length stays a cardinal. `Run.continuum` also assumes regularity and an upper bound for the continuum. The remaining premise of `via_mixed` is that this specific generic extension satisfies `noGoal`.
+`Run.second` assumes the length stays a cardinal. `Run.continuum` also assumes regularity and an upper bound for the continuum. The theorem `via_mixed` reduces the problem to obtaining `noGoal` in this extension.
 
 ### A first-order proof of the chain condition and the continuum value
 
@@ -455,7 +485,7 @@ In [MixedModels](MixedModels.lean), `Object.Joint.consistent_mixed` starts with 
 * [RowChain](RowChain.lean) reflects an entire antichain into one strict prefix. The density bounds may vary with the prefix. [RowCover](RowCover.lean) covers the range of a short function by a small old set and [RowPreservation](RowPreservation.lean) deduces regularity.
 * [RowRealCodes](RowRealCodes.lean) takes the union of the old power sets $\mathcal P(E\times\omega)$ for the earlier sets of representatives $E$. [RowReadCode](RowReadCode.lean) decodes reals using only the terminal generic. [RowContinuum](RowContinuum.lean) proves the full continuum equality.
 
-In [MixedContinuum](MixedContinuum.lean), `consistent_continuum` constructs a generic extension satisfying the common background from $\mathrm{Con}(\mathsf{ZFC}+\mathrm{SR})$. The remaining combinatorial premise of `derive_of_colors` asks for a set of size $\aleph_1$ seeing at most two colors for every coloring with an internally finite nonempty palette in this extension.
+In [MixedContinuum](MixedContinuum.lean), `consistent_continuum` constructs a generic extension satisfying the common background from $\mathrm{Con}(\mathsf{ZFC}+\mathrm{SR})$. For every coloring with an internally finite nonempty palette, `Mixed.strong_colors` gives a set of size $\aleph_1$ seeing at most two colors.
 
 ### Two images of the same iteration and the product over the root
 
@@ -475,25 +505,25 @@ In [MixedContinuum](MixedContinuum.lean), `consistent_continuum` constructs a ge
 
 ### Finite assignments over one earlier generic
 
-[MixedAssignments](MixedAssignments.lean) connects the Boolean part of the simultaneous extension argument in Section 3 to the consistency construction. Trees, successor sets and finite meets are interpreted in the ground model, including trees that are internally finite but externally infinite. `CutBackward` and `CutSmaller` prove the backward induction and closure of its values in the second ultrapower. `CutCommonGeneric` supplies a continuation for each child over the same earlier generic, with a corresponding statement at the first coordinate of the root. Amalgamating the continuations on Sacks cones while preserving splitting levels is a separate step.
+[MixedAssignments](MixedAssignments.lean) connects the Boolean part of the simultaneous extension argument in Section 3 to the consistency construction. Trees, successor sets and finite meets are interpreted in the ground model, including trees that are internally finite but externally infinite. `CutBackward` and `CutSmaller` prove the backward induction and closure of its values in the second ultrapower. `CutCommonGeneric` supplies a continuation for each child over the same earlier generic, with a corresponding statement at the first coordinate of the root. [MixedCombine](MixedCombine.lean) and [GradeAssemble](GradeAssemble.lean) treat branch amalgamation and protection of splitting levels.
 
 ### From an internal colouring to a product partition
 
 [MixedPalette](MixedPalette.lean) proves `consistent_palettes` from consistency of the strongly Ramsey theory, for every internally finite nonempty palette and every symmetric colouring in a single extension satisfying the continuum equation. `ColorNormalize` reduces arbitrary names to small ground tables and recovers every edge over the original generic. `ColorSeed` evaluates at $(\kappa,\kappa_1)$ in the double ultrapower. `ColorFiniteJoin` uses internally finite meets and complements to preserve finite joins through the projection. `ColorFamily` codes the product partition by one set. `ColorContinuations` imposes a colour constraint on selected terminal assignments.
 
-The hypothesis of `via_selection` in [ColorReduction](ColorReduction.lean) asks for an internal selection of $\aleph_1$ vertices in this extension. The partition and continuations leave the Sacks amalgamation, fusion and vertex construction to be supplied.
+The hypothesis of `via_selection` in [ColorReduction](ColorReduction.lean) asks for an internal selection of $\aleph_1$ vertices in this extension. The final proof uses [GradedReduction](GradedReduction.lean) for sources carrying the graded tables.
 
 ### Quotient products in the actual extension
 
-[MixedQuotient](MixedQuotient.lean) presents a quotient by ground conditions with root in the generic. The synchronized pairs are dense in the product of two independent quotients and reflect compatibility. `QuotientInside` and `QuotientActual` construct the square, the partition and its subjoins in the extension. `QuotientFinite` pulls back internally finite parameters selected in the extension. `Product.comparison` gives a ground criterion for each family of rectangles indexed by ground sets, with one root condition working for the entire family. The quotient presentation still needs splitting and fusion on the tail.
+[MixedQuotient](MixedQuotient.lean) presents a quotient by ground conditions with root in the generic. The synchronized pairs are dense in the product of two independent quotients and reflect compatibility. `QuotientInside` and `QuotientActual` construct the square, the partition and its subjoins in the extension. `QuotientFinite` pulls back internally finite parameters selected in the extension. `Product.comparison` gives a ground criterion for each family of rectangles indexed by ground sets, with one root condition working for the entire family. For splitting and fusion in the tail see [MixedSplit](MixedSplit.lean) and [MixedTailFusion](MixedTailFusion.lean).
 
 ### Transferring finite constraints simultaneously
 
-[MixedTransfer](MixedTransfer.lean) applies the two ultrapower tests to joins of colors in the quotient product. Every first-power label has a table in the source. With that representation fixed, a choice of colors and a finite pattern in the extension admit one ground measure-one set for the whole pattern. Each vertex in that set meeting the label has a continuation table in the first ultrapower. Children admit continuations over the same earlier generic, and designated leaves satisfy the color restriction. With no protected coordinates, `Product.one` produces an actual stronger condition in the quotient. The protected case still needs to combine the continuations into one condition preserving the splitting levels.
+[MixedTransfer](MixedTransfer.lean) applies the two ultrapower tests to joins of colors in the quotient product. Every first-power label has a table in the source. With that representation fixed, a choice of colors and a finite pattern in the extension admit one ground measure-one set for the whole pattern. Each vertex in that set meeting the label has a continuation table in the first ultrapower. Children admit continuations over the same earlier generic, and designated leaves satisfy the color restriction. With no protected coordinates, `Product.one` produces an actual stronger condition in the quotient. The finite-front construction below handles the protected case.
 
 ### Common measure sets in the extension
 
-[MixedMeasure](MixedMeasure.lean) takes the iteration and the source for each coloring at the same strongly Ramsey cardinal. The source and both ultrapowers retain closure under sequences shorter than \(\kappa\). [MeasureAbove](MeasureAbove.lean) proves Section 4 (iii) inside the extension. A new family of at most \(\aleph_1\) old measure-one sets contains a common old measure-one subset in its intersection. It can be taken above at most \(\aleph_1\) earlier vertices. The measure need not decide new subsets. With only countable closure, `Mixed.array_bound` still works for entries from one array in the first ultrapower. `Joint.derive_closed` reduces the derivation of forceability to the remaining selection step.
+[MixedMeasure](MixedMeasure.lean) takes the iteration and the source for each coloring at the same strongly Ramsey cardinal. The source and both ultrapowers retain closure under sequences shorter than \(\kappa\). [MeasureAbove](MeasureAbove.lean) proves Section 4 (iii) inside the extension. A new family of at most \(\aleph_1\) old measure-one sets contains a common old measure-one subset in its intersection. It can be taken above at most \(\aleph_1\) earlier vertices. The measure need not decide new subsets. With only countable closure, `Mixed.array_bound` still works for entries from one array in the first ultrapower. `Joint.derive_closed` reduces the derivation of forceability to a vertex selection hypothesis.
 
 ### Reflecting open tests in the extension
 
@@ -501,7 +531,7 @@ The hypothesis of `via_selection` in [ColorReduction](ColorReduction.lean) asks 
 
 ### Reflecting requirements involving the actual edge colors
 
-[MixedClauses](MixedClauses.lean) treats an entire family of label tests at once. One source table recovers any given first-power relation column by column at the seed. Each column is available for finite transfer. In the extension each open requirement may be an arbitrary disjunction of alternatives specifying a label test, an earlier vertex and an edge color. `Product.vertex` in [ClauseReflection](ClauseReflection.lean) reflects these requirements for the actual coloring, with common measure constraints and bounds on the vertex. Producing witnesses by fusion and the perfect-set construction remains a separate step.
+[MixedClauses](MixedClauses.lean) treats an entire family of label tests at once. One source table recovers any given first-power relation column by column at the seed. Each column is available for finite transfer. In the extension each open requirement may be an arbitrary disjunction of alternatives specifying a label test, an earlier vertex and an edge color. `Product.vertex` in [ClauseReflection](ClauseReflection.lean) reflects these requirements for the actual coloring, with common measure constraints and bounds on the vertex. Fusion and the perfect-set construction below supply the witnesses.
 
 ### New open sets and bounded stages
 
@@ -525,7 +555,7 @@ The hypothesis of `via_selection` in [ColorReduction](ColorReduction.lean) asks 
 
 This proof of the tests lemma of §2 uses [FanWide](FanWide.lean) to make every old node have more extensions than the finite number of requests. [FanTrace](FanTrace.lean) bounds the new heights in the ground and captures codes of the actual levels by the Sacks property. [FanSplit](FanSplit.lean) reserves two descendants per sign for every old node and sufficiently large candidate, with all choices distinct. [FanOrbit](FanOrbit.lean) starts at zero and uses each output height as the next input. [FanPerfect](FanPerfect.lean) takes all prefixes of nodes satisfying the preceding tests and verifies perfection and every answer.
 
-In [GroundTestReduction](GroundTestReduction.lean), `consistent_tests` assumes only consistency of the strongly Ramsey theory. The theorems `derive_signed` and `via_signed` also require `SignedSelection`, the construction of the sign tables and vertices from the quotient product and open readings.
+In [GroundTestReduction](GroundTestReduction.lean), `consistent_tests` assumes only consistency of the strongly Ramsey theory. The predicate `SignedSelection` specifies the sign tables and vertex sequence. The final proof obtains them for each coloring by `Product.signed_of_fronts`.
 
 ### The vertex recursion in §7
 
@@ -541,7 +571,7 @@ In [GroundTestReduction](GroundTestReduction.lean), `consistent_tests` assumes o
 
 [PoolCoherence](PoolCoherence.lean) takes one common large set for all pairs of labels. [PoolDemands](PoolDemands.lean) uses disjoint rows for the seed label, address tests and earlier vertices. [PoolReflection](PoolReflection.lean) reflects to one vertex meeting all requirements and proves that its signs fit the designated ground family.
 
-[MixedStates](MixedStates.lean) proves color density and supplies all reflection inputs for the actual quotient. The remaining hypothesis `StateSelection` asks for the protected conditions, their labels and refinements meeting a single new vertex constraint.
+[MixedStates](MixedStates.lean) proves color density and supplies all reflection inputs for the actual quotient. The intermediate condition `StateSelection` asks for the protected conditions, their labels and refinements meeting a single new vertex constraint.
 
 ### Backwards induction and the one-vertex constraint
 
@@ -549,7 +579,7 @@ In [GroundTestReduction](GroundTestReduction.lean), `consistent_tests` assumes o
 
 [PoolFaces](PoolFaces.lean) permits all colors at a sign conflict and uses the two-color join in the product at the other terminal nodes. [PoolCharts](PoolCharts.lean) passes the local results at coherent addresses to [PoolLocal](PoolLocal.lean). Uniformization over the successful marks gives a common large set before choosing the vertex.
 
-In [MixedFronts](MixedFronts.lean), `signed_of_fronts` proves the signed sequence from the local gluing rules and signed two-color rectangles. The remaining hypothesis `FrontSelection` requires constructing the protected fusion, local gluing and covering rectangles in the specific iteration.
+In [MixedFronts](MixedFronts.lean), `signed_of_fronts` proves the signed sequence from the local gluing rules and signed two-color rectangles. [MixedSelection](MixedSelection.lean) supplies these fronts for the iteration with its graded tables.
 
 **Amalgamating two branches of the alternating iteration.** In [RowAmalgamation](RowAmalgamation.lean), `Blend.amalgamate` starts with two incompatible prefixes predense below a specified prefix. It mixes successor coordinates in the original name pools and takes internal unions of coherent rows at limits. The union of three original supports bounds the support throughout. The new condition has exactly the specified prefix. The branches are predense below it and are recovered by imposing their respective prefixes. [MixedCombine](MixedCombine.lean) transfers the bounded amalgamation law to both ultrapowers. Given the join at a cut it lifts the join to full conditions.
 
@@ -559,9 +589,9 @@ In [MixedFronts](MixedFronts.lean), `signed_of_fronts` proves the signed sequenc
 
 **Graded relations on successor rows.** [FactorGrades](FactorGrades.lean) gives ground formulas `Duo_d` and `Guard_d`. [FactorLocal](FactorLocal.lean) identifies them with the canonical pair and preservation in every generic extension through the indicated prefix. [FactorOrdered](FactorOrdered.lean) chooses the two actual children with unchanged prefix. [FactorAscend](FactorAscend.lean) proves the recursion law and assembles prescribed refinements. [FactorCover](FactorCover.lean) proves preservation under a change of prefix and permits checking a grade on two refinements whose projections are predense. [FactorIdentity](FactorIdentity.lean) uniquely recovers the top name used in these tests from the original history.
 
-**Transfer of graded relations.** [GradeTables](GradeTables.lean) codes the set of marked Sacks indices, the canonical children and the preservation tests by three sets of hereditary size at most $κ$. [GradeChildren](GradeChildren.lean) and [GradePrefix](GradePrefix.lean) prove uniqueness, assembly and prefix laws on ordinal codes. [GradeLift](GradeLift.lean) and [MixedGrading](MixedGrading.lean) transport the bounded laws to both ultrapowers and the original iteration extension, with the critical point marked. [MixedGradeSource](MixedGradeSource.lean) captures the grading together with the coloring. In [GradedReduction](GradedReduction.lean), `consistent_graded` requires only consistency of the starting theory and provides a model with these tables and readings. The negative conclusion in `derive_graded` and `via_graded` still needs the protected fronts and two-color rectangles specified by `GradedSelection` in such models.
+**Transfer of graded relations.** [GradeTables](GradeTables.lean) codes the set of marked Sacks indices, the canonical children and the preservation tests by three sets of hereditary size at most $κ$. [GradeChildren](GradeChildren.lean) and [GradePrefix](GradePrefix.lean) prove uniqueness, assembly and prefix laws on ordinal codes. [GradeLift](GradeLift.lean) and [MixedGrading](MixedGrading.lean) transport the bounded laws to both ultrapowers and the original iteration extension, with the critical point marked. [MixedGradeSource](MixedGradeSource.lean) captures the grading together with the coloring. In [GradedReduction](GradedReduction.lean), `consistent_graded` requires only consistency of the starting theory and provides a model with these tables and readings. In [StrongRelative](StrongRelative.lean), `graded_selection` proves `GradedSelection` and `derive_graded` gives the forcing derivation.
 
-**Graded fusion in the ground model.** [SequenceNames](SequenceNames.lean) through [SequenceFusion](SequenceFusion.lean) read an entire sequence over a common prefix and construct a successor bound by tree intersection or countable closure. [FusionChanges](FusionChanges.lean) and [FusionUnion](FusionUnion.lean) give a common countable support for all changes. [FusionRecursion](FusionRecursion.lean) constructs a lower bound in the full iteration retaining every splitting grade stable from each term. In [FusionTop](FusionTop.lean), `fusing` applies to the ground order and both ultrapower orders. The sequences are quantified in the ground model. New sequences in the quotient extension require a separate argument.
+**Graded fusion in the ground model.** [SequenceNames](SequenceNames.lean) through [SequenceFusion](SequenceFusion.lean) read an entire sequence over a common prefix and construct a successor bound by tree intersection or countable closure. [FusionChanges](FusionChanges.lean) and [FusionUnion](FusionUnion.lean) give a common countable support for all changes. [FusionRecursion](FusionRecursion.lean) constructs a lower bound in the full iteration retaining every splitting grade stable from each term. In [FusionTop](FusionTop.lean), `fusing` applies to the ground order and both ultrapower orders. The sequences are quantified in the ground model. Quotient fusion below treats new sequences in the extension.
 
 **Finite protection and decisions.** [GradeFork](GradeFork.lean) pulls canonical binary splits back to full conditions. [GradePeel](GradePeel.lean) uses a least internal size of a counterexample to remove a level at the first protected coordinate. [GradeAssemble](GradeAssemble.lean) transports the remaining finite requirements in both directions. In [GradeRectangle](GradeRectangle.lean), `decide` preserves the specified depth at any internally finite set of coordinates while making a finite subset of a dense set predense below the new condition. In [MixedGradePatch](MixedGradePatch.lean), `patch_root` amalgamates choices depending on the root while also preserving specified tail grades.
 
@@ -569,13 +599,13 @@ In [MixedFronts](MixedFronts.lean), `signed_of_fronts` proves the signed sequenc
 
 **Quotient fusion in the extension.** [TailComposition](TailComposition.lean) proves composition and the interval property for protected comparisons modulo the root. [MixedTailRead](MixedTailRead.lean) reads a new sequence from a ground table and pulls finite budgets back to the ground model. In [MixedTailFusion](MixedTailFusion.lean), `Product.quotient_fusion` derives `P.system.Fusion g.actual` from the coded history for all descending, stabilizing sequences internal to the extension.
 
-**The graded order for choosing vertices.** [TailGraded](TailGraded.lean) pairs a quotient representative with a schedule of finite rows and proves graded fusion. Each row stabilizes by its index. Extra support of a limit representative can be scheduled after the distinguished row. [MixedTailBoard](MixedTailBoard.lean) reduces each graded move to a finite ground budget. In [TailReduction](TailReduction.lean), `derive_finite` and `via_finite` still take `FiniteSelection` as an input. It asks for two colors and open labels, with a front and rectangles for each finite protection requirement.
+**The graded order for choosing vertices.** [TailGraded](TailGraded.lean) pairs a quotient representative with a schedule of finite rows and proves graded fusion. Each row stabilizes by its index. Extra support of a limit representative can be scheduled after the distinguished row. [MixedTailBoard](MixedTailBoard.lean) reduces each graded move to a finite ground budget. [TailReduction](TailReduction.lean) gives a sufficient condition `FiniteSelection` with a single common root.
 
-**Finite fronts from pointwise density.** [FrontGather](FrontGather.lean) groups repeated splits at the same coordinate, giving strictly increasing cut indices in [FrontPattern](FrontPattern.lean). [FrontDecision](FrontDecision.lean) simultaneously meets a downward closed dense requirement on every protected branch in the quotient. [FrontNeighborhoods](FrontNeighborhoods.lean) combines finitely many neighborhoods and [FrontPullback](FrontPullback.lean) returns the finite tree to the ground model. The remaining input `DenseSelection` in [FrontDensity](FrontDensity.lean) asks for open labels with common refinements and pointwise density at each address.
+**Finite fronts from pointwise density.** [FrontGather](FrontGather.lean) groups repeated splits at the same coordinate, giving strictly increasing cut indices in [FrontPattern](FrontPattern.lean). [FrontDecision](FrontDecision.lean) simultaneously meets a downward closed dense requirement on every protected branch in the quotient. [FrontNeighborhoods](FrontNeighborhoods.lean) combines finitely many neighborhoods and [FrontPullback](FrontPullback.lean) returns the finite tree to the ground model. [FrontDensity](FrontDensity.lean) gives the sufficient condition `DenseSelection` below a common root. The final proof applies `resolve` of [FrontOpen](FrontOpen.lean) at each state satisfying the depth requests.
 
 [ArrayReading](ArrayReading.lean) proves simultaneous product reading at any internally finite level. A history records the positions of its one bits. Coordinates may recur. Agreement below a stage entails equality of the projections there. Given two prescribed refinements, `refine_pair` first reconciles their roots in the generic filter and propagates each change up to the first differing coordinate. Then `read_level` decides the colors of all ordered pairs that differ at the first coordinate. The induction takes place inside the model and applies to externally nonstandard levels as well.
 
-[MixedReadingTree](MixedReadingTree.lean) constructs a binary tree and a continuous coloring inside the mixed extension from the quotient product partition. Each level splits canonically at the scheduled coordinate and decides the colors simultaneously. The first coordinate, all previously used coordinates, and all active tail coordinates in the supports of nodes recur cofinally. Compatible nodes have comparable histories. The coloring is defined exactly for ordered pairs of addresses with different first coordinates. A pair of finite prefixes decides the cell, and all deeper nodes of the rectangle stay in that cell. This proves the continuous reading part of Section 5. Realizing pruned trees by single quotient conditions and selecting two colors in Section 6 remain separate steps.
+[MixedReadingTree](MixedReadingTree.lean) constructs a binary tree and a continuous coloring inside the mixed extension from the quotient product partition. Each level splits canonically at the scheduled coordinate and decides the colors simultaneously. The first coordinate, all previously used coordinates, and all active tail coordinates in the supports of nodes recur cofinally. Compatible nodes have comparable histories. The coloring is defined exactly for ordered pairs of addresses with different first coordinates. A pair of finite prefixes decides the cell, and all deeper nodes of the rectangle stay in that cell. This proves the continuous reading part of Section 5. For realization and two-color selection see [MixedPruning](MixedPruning.lean) and [MixedGoodTree](MixedGoodTree.lean).
 
 [MixedArrayFusion](MixedArrayFusion.lean) realizes all finite levels of a `SplittingTree` as predense families below one quotient condition. Children may lie below the two sides of any common canonical fork. The proof forms least upper bounds of finite families of leaves and uses synchronization to join sibling bounds. Each return to a coordinate protects another level. At a coordinate that never occurs, backward induction from the leaves proves preservation of every grade. Quotient fusion and transfer of predensity to the live order finish the argument. This applies to the reading tree and to subtrees satisfying the same splitting and support hypotheses.
 
@@ -592,6 +622,8 @@ In [MixedFronts](MixedFronts.lean), `signed_of_fronts` proves the signed sequenc
 [MixedEscape](MixedEscape.lean) bounds the height needed to escape at the first active coordinate. Passing to either side of a Sacks split increases the minimum splitting length by at least one. A tree meeting both sides splits at the original stem. Separation in the κ-model gives a height table. Interpreting Sacks names proves a bounded barrier statement that transfers with the table under the first embedding. In the quotient each condition has a single height bound. For every first-coordinate restriction reaching that bound there is a strengthening incompatible with that restriction.
 
 [MixedRegisters](MixedRegisters.lean) constructs the opens, depth requests and two sign tables inside the mixed extension. Natural depths label ordinary histories and the extra depth ω labels seeds, with at most ω₁ labels in total. Compatible ordinary histories are ordered by initial segment and agree on their signs. Internal induction on the reading tree gives an eventual height bound for whole levels. Escape one sufficiently deep ordinary history in an address and then answer a deeper request. This yields opposite signs or a two-color rectangle. Finite-front fusion selects a single label for the address.
+
+**Completing the relative consistency proof.** [GradedFocus](GradedFocus.lean) restricts the states to those whose projections can answer every depth request. Each seed has an initial state. Strengthening in the separative order preserves this property, so fusion bounds stay in the restriction. [MixedSelection](MixedSelection.lean) applies the finite request theorem at each such state and pulls the protected front back to the ground. This gives `HasFronts` without a common root satisfying all depth requests. [StrongRelative](StrongRelative.lean) proves `graded_selection`, then `strong_derivation` and `relative_independence`.
 
 ### Countably closed sources
 
