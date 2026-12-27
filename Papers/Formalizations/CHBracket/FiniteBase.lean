@@ -67,7 +67,7 @@ set_predicate Model_d / model_m (U) in M :=
 
 end
 
-theorem Certificate.models (C : Certificate) (s : C.M.SatisfiesSentence fixed) :
+theorem Certificate.models {S : Structure.{1}} (C : Certificate S) (s : C.M.SatisfiesSentence fixed) :
     C.M.Models Minus := by
   simp only [fixed,both_iff] at s
   obtain ⟨a,b,c,d,e,f,g⟩ := s
@@ -83,16 +83,18 @@ theorem Certificate.models (C : Certificate) (s : C.M.SatisfiesSentence fixed) :
   | separation p => exact C.separates p
   | collection p => exact C.collects p
 
+theorem models_minus {S : Structure.{1}} (e : Extensional S)
+    {U : S.Domain} (m : Model_d S U) (p : ∃ x, S.mem x U) :
+    (Inside.part S U p).Models Minus := by
+  obtain ⟨⟨t,_,b⟩,pairs,F,D,u,a,o,r⟩ := m
+  let C : Certificate S := ⟨e,U,t,p,pairs,F,D,u,a,o,r⟩
+  exact C.models b
+
 theorem world_of_model {U : Z} (m : Model_d sets U) : ∃ W : World, W.U = U := by
-  obtain ⟨⟨t,p,b⟩,pairs,F,D,u,a,o,r⟩ := m
-  have tr : U.IsTransitive := fun y h _ k => t y h _ k
+  have p := m.1.2.choose
+  have tr : U.IsTransitive := fun y h _ k => m.1.1 y h _ k
   have i : Nonempty ↥U := ⟨⟨_,p.choose_spec⟩⟩
-  have k : ∀ x ∈ U, ∀ y ∈ U, ZFSet.pair x y ∈ U := by
-    intro x hx y hy
-    obtain ⟨z,h,e⟩ := pairs x hx y hy
-    exact (kpair_iff _ _ _).mp e ▸ h
-  let C : Certificate := ⟨U,tr,i,k,F,D,u,a,o,r⟩
-  exact ⟨⟨U,tr,i,C.models b⟩,rfl⟩
+  exact ⟨⟨U,tr,i,models_minus sets_ext m p⟩,rfl⟩
 
 theorem world_fixed (W : World) : W.M.SatisfiesSentence fixed := by
   simp only [fixed,both_iff]

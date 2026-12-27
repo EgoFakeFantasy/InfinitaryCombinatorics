@@ -18,7 +18,7 @@ open InternalPower
 open CountableModels
 
 namespace Certificate
-variable {C : Certificate} {I : Type 1} {n : ℕ} {u : I → C.T}
+variable {S : Structure.{1}} {C : Certificate S} {I : Type 1} {n : ℕ} {u : I → C.T}
 
 def Coded (u : I → C.T) (ρ : I → Env C.M n) :=
   (∀ j, C.Maps u (fun i => (ρ i).bound j)) ∧ ∀ j, C.Maps u (fun i => (ρ i).free j)
@@ -37,16 +37,16 @@ theorem Coded.push {ρ : I → Env C.M n} (a : C.Coded u ρ) :
   | succ j => exact (a.1 j).shift
 
 theorem Maps.same {v w : I → C.T} (a : C.Maps u v) (b : C.Maps u w) :
-    C.TestSet u (fun i => ∀ x : C.T, x.val ∈ (v i).val ↔ x.val ∈ (w i).val) := by
+    C.TestSet u (fun i => ∀ x : C.T, S.mem x.val (v i).val ↔ S.mem x.val (w i).val) := by
   exact (a.atomic b).2.1.congr fun i =>
     ⟨fun e x => by rw [e],fun p => C.ext.eq_of_same_members _ _ p⟩
 
 theorem Maps.sub {v w : I → C.T} (a : C.Maps u v) (b : C.Maps u w) :
-    C.TestSet u (fun i => ∀ x : C.T, x.val ∈ (v i).val → x.val ∈ (w i).val) :=
-  (a.atomic b).2.2.congr fun i => ⟨fun s _ t => s t,fun p _ t =>
-    p ⟨_,C.trans _ (v i).property t⟩ t⟩
+    C.TestSet u (fun i => ∀ x : C.T, S.mem x.val (v i).val → S.mem x.val (w i).val) :=
+  (a.atomic b).2.2.congr fun i => ⟨fun s z t => s z.val t,fun p _ t =>
+    p ⟨_,C.trans _ (v i).property _ t⟩ t⟩
 
-def Represents (C : Certificate) (φ : Formula 1 n) :=
+def Represents (C : Certificate S) (φ : Formula 1 n) :=
   ∀ {I : Type 1} {u : I → C.T} {ρ : I → Env C.M n}, C.Coded u ρ →
     C.TestSet u (fun i => Formula.satisfies (ρ i) φ)
 
@@ -105,7 +105,7 @@ private theorem general {s : ℕ} (φ : Formula s n) (e : s = 1) :
     intro I u ρ a
     exact ((h a).iffE (k a)).congr fun _ => (Formula.satisfies_iff_iff _ _ _).symm
 
-theorem represents (C : Certificate) (φ : Formula 1 n) : C.Represents φ := general φ rfl
+theorem represents (C : Certificate S) (φ : Formula 1 n) : C.Represents φ := general φ rfl
 
 end Certificate
 end Axiomatization

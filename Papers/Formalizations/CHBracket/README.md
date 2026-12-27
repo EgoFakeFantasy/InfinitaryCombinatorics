@@ -100,6 +100,16 @@
 
 [ArbitraryGround](ArbitraryGround.lean) 证明 $\mathrm{Con}(\mathsf{ZFC}+\texttt{forceable}(s))\Rightarrow\mathrm{Con}(\mathsf{ZFC}+s)$。这里允许非标准地模型。[JointGoals](JointGoals.lean) 把反侧全部结论归结为 $2^{\aleph_0}=\aleph_2$ 和有限着色两色界的合取。[SyntacticTransfer](SyntacticTransfer.lean) 的 `syntactic` 只要求 $\mathsf{ZFC}$ 加上该合取的可力迫性一致。`strong_forces` 证明的完整宇宙真值本身不提供从任意 $\mathsf{ZFC}+\mathrm{SR}$ 模型出发的这个输入。
 
+### 第九节的大基数归约在 ZFC 中的推导
+
+[SupplyConsistency](SupplyConsistency.lean) 的 `Object.Joint.derive_supply` 在一阶推导演算中证明 $\mathsf{ZFC}+\mathrm{SR}\vdash\texttt{hasSupply}$。`consistent_supply` 给出对应的纯句法一致性转移。这里的模型可以非良基、自然数可以非标准。[RelativeSupply](RelativeSupply.lean) 的 `derive_reduction` 在同一个基数上先证明子集参数形式与任意 $H_{\kappa^+}$ 参数形式等价，再把短序列封闭性减弱为可数封闭性。
+
+* [RelativeRegular](RelativeRegular.lean) 和 [RelativeRectangle](RelativeRectangle.lean) 处理尾集和短序列交。[RelativeCoding](RelativeCoding.lean) 用规范序数配对把二元关系带入源模型。在假想的单射 $\kappa\to\mathcal P(\alpha)$ 的关联矩阵里，两行将完全相同。这给出 [RelativeInaccessible](RelativeInaccessible.lean) 的不可达性推导。
+* [RelativeParameters](RelativeParameters.lean) 把传递集上的成员关系搬到 $\kappa$，用内部 Mostowski 坍塌识别原来的每个值。[RelativeRank](RelativeRank.lean) 将 $V_\kappa$ 与指定参数一并放进源模型。
+* [StandardSupply](StandardSupply.lean) 把新句子与原来的 `SectionNine` 双向对应。在完整宇宙中，带任意参数的局部测度已经蕴含不可达性。[SupplyModels](SupplyModels.lean) 的 `same_ground` 在同一个可数传递地模型中同时保留两个大基数句子和两侧的可力迫性。
+
+因此，若要继续证明纯句法推论，`via_supply` 给出一个具体的充分步骤。在 $\mathsf{ZFC}+\texttt{hasSupply}$ 中推出 `forceable noGoal` 即可。现有 `supply_forces` 证明的是该蕴涵在完整小图宇宙中成立。
+
 ### 仅用可数封闭性
 
 [LocalMeasures](LocalMeasures.lean) 中的 `Ramsey.SectionNine` 对每个 $a\in H(\kappa^+)$ 要求一个大小为 $\kappa$、包含 $a,\kappa,V_\kappa$ 的传递模型。它满足含收集的 $\mathsf{ZFC}^-$ 和良序原则，对外部 $\omega$ 序列封闭，并带有非主、内部 $\kappa$ 完备、内部正规且弱顺从的测度。[ModelMeasure](ModelMeasure.lean) 要求每个测度一集合属于源模型。完备性和取迹只对图属于源模型的序列量化。[LocalResult](LocalResult.lean) 给出 `Object.Unordered.sectionNine`、`sectionNine_independence` 和 `local_exists`。
@@ -222,6 +232,16 @@ The hypothesis of `Object.Joint.strong_answer` is truth of the large-cardinal se
 [ForceableSentence](ForceableSentence.lean) defines `forceable s` by asking for a nonempty forcing order all of whose conditions force $s$. [StrongForcing](StrongForcing.lean) proves `strong_forces` in the full small-graph universe. Under the strongly Ramsey hypothesis, the positive cones of the original iteration and the product each supply one order forcing all sentences of the corresponding theory.
 
 [ArbitraryGround](ArbitraryGround.lean) proves $\mathrm{Con}(\mathsf{ZFC}+\texttt{forceable}(s))\Rightarrow\mathrm{Con}(\mathsf{ZFC}+s)$ even for nonstandard grounds. [JointGoals](JointGoals.lean) reduces the entire negative theory over ZFC to $2^{\aleph_0}=\aleph_2$ and the two-colour bound for finite colourings. In [SyntacticTransfer](SyntacticTransfer.lean), `syntactic` needs only consistency of ZFC with the forceability of this conjunction. Obtaining that input from mere consistency of the strongly Ramsey theory requires more than the truth of `strong_forces` in the full universe.
+
+### The large-cardinal reduction of Section 9 in ZFC
+
+[SupplyConsistency](SupplyConsistency.lean) proves $\mathsf{ZFC}+\mathrm{SR}\vdash\texttt{hasSupply}$ in the first-order calculus (`Object.Joint.derive_supply`) and gives the corresponding syntactic consistency implication (`consistent_supply`). The ground can be ill-founded and its natural numbers can be nonstandard. In [RelativeSupply](RelativeSupply.lean), `derive_reduction` first proves the equivalence of subset parameters and arbitrary $H_{\kappa^+}$ parameters at the same cardinal, then weakens closure under short sequences to countable closure.
+
+* [RelativeRegular](RelativeRegular.lean) and [RelativeRectangle](RelativeRectangle.lean) treat tails and short intersections. [RelativeCoding](RelativeCoding.lean) brings a binary relation into the source by canonical ordinal pairing. Two rows of the incidence matrix of a proposed injection $\kappa\to\mathcal P(\alpha)$ would agree everywhere. [RelativeInaccessible](RelativeInaccessible.lean) completes the derivation of inaccessibility.
+* [RelativeParameters](RelativeParameters.lean) transports membership on a transitive set to $\kappa$ and recovers each value by an internal Mostowski collapse. [RelativeRank](RelativeRank.lean) puts $V_\kappa$ and the given parameter into a single source.
+* [StandardSupply](StandardSupply.lean) identifies the new sentence with the original `SectionNine`. In the full universe the parameterized local measures already imply inaccessibility. In [SupplyModels](SupplyModels.lean), `same_ground` retains both large-cardinal sentences and both forcing predictions in the same countable transitive ground.
+
+The theorem `via_supply` isolates one sufficient step for a purely syntactic transfer. It suffices to derive `forceable noGoal` in $\mathsf{ZFC}+\texttt{hasSupply}$. The theorem `supply_forces` establishes the implication in the full small-graph universe.
 
 ### Countably closed sources
 

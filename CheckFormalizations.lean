@@ -5163,4 +5163,46 @@ example {κ : Cardinal.{0}} (h : IsStronglyRamsey κ) :
 #print axioms Joint.syntactic
 #print axioms Joint.strong_fork
 end
+
+-- Arbitrary ground models and the pure source hypotheses.
+section
+open Cubical.Ramsey Cubical.Ramsey.Axiomatization Cubical.Ramsey.Relative
+open Object CountableModels CountableModels.SetForcing
+
+example : Derives ZFC Relative.inaccessibleConsequence := derive_inaccessible
+example : Derives ZFC Relative.reduction := derive_reduction
+example : Derives (add hasStronglyRamsey ZFC) hasSupply := Joint.derive_supply
+example : Consistent (add hasStronglyRamsey ZFC) → Consistent (add hasSupply ZFC) :=
+  Joint.consistent_supply
+
+example {M : Structure.{1}} (z : M.Models ZFC) {k : M.Domain} (s : StrongAt_d M k) :
+    let I := YesMetaZFC.SetTheory.InnerModel.kp_pair_l (ZF.modelsKP (ZFC.models_zf_l z))
+    M.IsRegularCardinal I k ∧ M.IsStrongLimitCardinal I k ∧
+      CountableSupply_d I k ∧ (∀ x, Light_d I k x →
+        ∃ V, V_d I k V ∧ ∃ U D, Source_d M U k ∧ M.mem V U ∧ M.mem x U ∧ Measure_d M k U D) := by
+  refine ⟨Relative.regular z s,Relative.strong_limit z s,weaken z (rich z s),?_⟩
+  intro x h
+  obtain ⟨V,b,W,v,m⟩ := with_rank z s h
+  exact ⟨V,b,W.U,W.D,W.src,v,m,W.meas⟩
+
+example : InfinitaryCombinatorics.Constructible.Universe.V.{0}.SatisfiesSentence hasSupply ↔
+    ∃ κ : Cardinal.{0}, SectionNine κ := Joint.supply_sentence
+
+example {κ : Cardinal.{0}} (h : SectionNine κ) :
+    Joint.Extensions (add hasSupply ZFC) := Joint.supply_extensions h
+
+example {κ : Cardinal.{0}} (h : IsStronglyRamsey κ) :
+    Joint.Extensions (add hasSupply (add Joint.alternatives (add hasStronglyRamsey ZFC))) :=
+  Joint.same_ground h
+
+#print axioms Relative.derive_inaccessible
+#print axioms Relative.derive_reduction
+#print axioms Relative.cover
+#print axioms Relative.with_rank
+#print axioms Joint.derive_supply
+#print axioms Joint.consistent_supply
+#print axioms Joint.supply_sentence
+#print axioms Joint.supply_forces
+#print axioms Joint.same_ground
+end
 end InfinitaryCombinatorics.Formalizations.CHBracket
