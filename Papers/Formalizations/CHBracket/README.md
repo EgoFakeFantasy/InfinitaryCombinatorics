@@ -157,6 +157,14 @@
 * [LiftedCuts](LiftedCuts.lean) 证明 $P^1_\kappa=P$ 和 $P^2_{\kappa_1}=P^1$，同时保留原序。[LiftedSigma](LiftedSigma.lean) 证明 $\sigma(s)\restriction\kappa_1=s\restriction\kappa$，这里使用与 $k$ 不同的第二张映射。
 * [CutTables](CutTables.lean) 给出地模型中的乘积、层次及标记映射图。[CutMarking](CutMarking.lean) 证明 $d=(r,s)\mapsto r\wedge\sigma(s)$ 保序，与各截面的投影交换，且在首个截面是序同构。
 
+### 相容的布尔同态
+
+[MixedHom](MixedHom.lean) 的 `consistent_homomorphisms` 实现第 3 节的初段同态引理。两个完备化都用地模型内部的正则开集。单张函数图 $\pi$ 从 $\mathrm{RO}(P^2)$ 映到 $\mathrm{RO}(\mathbb D)$，保持顶、底、补和二元交，限制到各初段，满足 $d\le\pi(\widehat d)$，在首个初段与自然同构一致。这里不假定 $\pi$ 保持无穷并。
+
+* [InternalMaximal](InternalMaximal.lean) 用内部序数递归构造极大链。[MarkedExtension](MarkedExtension.lean) 将新决定加入与标记相容的滤子。[MarkedDecision](MarkedDecision.lean) 将阻碍投影到当前截面，导出补运算的精确等式。
+* [MarkedSequence](MarkedSequence.lean) 在地模型内同时选取相容的决定表，包括极限截面。[MarkedHom](MarkedHom.lean) 由其各列构造函数图。
+* [CutSubalgebra](CutSubalgebra.lean) 以取迹和逆像辨认初段子代数。[CutProjection](CutProjection.lean) 给出最小上投影的有界公式。[CutRestrictions](CutRestrictions.lean) 证明 $\mathrm{pr}(\pi(b))\le\pi(\mathrm{pr}(b))$，并给出向首个截面转移的判据。
+
 ### 仅用可数封闭性
 
 [LocalMeasures](LocalMeasures.lean) 中的 `Ramsey.SectionNine` 对每个 $a\in H(\kappa^+)$ 要求一个大小为 $\kappa$、包含 $a,\kappa,V_\kappa$ 的传递模型。它满足含收集的 $\mathsf{ZFC}^-$ 和良序原则，对外部 $\omega$ 序列封闭，并带有非主、内部 $\kappa$ 完备、内部正规且弱顺从的测度。[ModelMeasure](ModelMeasure.lean) 要求每个测度一集合属于源模型。完备性和取迹只对图属于源模型的序列量化。[LocalResult](LocalResult.lean) 给出 `Object.Unordered.sectionNine`、`sectionNine_independence` 和 `local_exists`。
@@ -336,6 +344,14 @@ In [MixedContinuum](MixedContinuum.lean), `consistent_continuum` constructs a ge
 * [OrdinalCodes](OrdinalCodes.lean) identifies conditions exactly up to mutual extension and codes the classes by ordinals. [OrdinalProjections](OrdinalProjections.lean) treats restriction and splicing. [OrdinalSupports](OrdinalSupports.lean) obtains countable sequences from actual supports. [OrdinalCritical](OrdinalCritical.lean) uses the bound on each short row and countable boundedness at the critical point.
 * [LiftedCuts](LiftedCuts.lean) identifies $P^1_\kappa=P$ and $P^2_{\kappa_1}=P^1$ with their orders. [LiftedSigma](LiftedSigma.lean) proves $\sigma(s)\restriction\kappa_1=s\restriction\kappa$ using the other factor map.
 * [CutTables](CutTables.lean) codes the product, levels and marking by ground sets. [CutMarking](CutMarking.lean) proves that $d=(r,s)\mapsto r\wedge\sigma(s)$ preserves order, commutes with all initial projections and is an order isomorphism at the first cut.
+
+### Coherent Boolean homomorphisms
+
+[MixedHom](MixedHom.lean) proves the initial-segment lemma of §3 in `consistent_homomorphisms`. Both completions use the ground's regular open sets. A single graph $\pi$ from $\mathrm{RO}(P^2)$ to $\mathrm{RO}(\mathbb D)$ respects top, bottom, complement and binary meet. It restricts to each initial algebra, satisfies $d\le\pi(\widehat d)$ and agrees with the canonical identification at the first cut. No preservation of infinite joins is assumed.
+
+* [InternalMaximal](InternalMaximal.lean) constructs maximal chains by internal ordinal recursion. [MarkedExtension](MarkedExtension.lean) adjoins a new decision to a filter compatible with the marks. [MarkedDecision](MarkedDecision.lean) projects an obstruction to the current cut to obtain the exact complement law.
+* [MarkedSequence](MarkedSequence.lean) chooses the coherent tables in the ground, including at limit cuts. [MarkedHom](MarkedHom.lean) turns their columns into the required function graph.
+* [CutSubalgebra](CutSubalgebra.lean) identifies the initial subalgebras by trace and inverse image. [CutProjection](CutProjection.lean) gives a bounded formula for the least upper projection. [CutRestrictions](CutRestrictions.lean) proves $\mathrm{pr}(\pi(b))\le\pi(\mathrm{pr}(b))$ and the transfer to the first cut.
 
 ### Countably closed sources
 

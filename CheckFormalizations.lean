@@ -5357,4 +5357,27 @@ example : Consistent Joint.strongTheory →
 #print axioms Cuts.Lifted.Tables.marking
 #print axioms Joint.consistent_cuts
 end
+
+-- Boolean maps with all their cuts in a single ground.
+section
+open Cubical.Ramsey.Relative.Alternating.Cuts Object CountableModels.SetForcing
+variable {M : Structure.{1}} {k w : M.Domain} (T : Lifted M k w) (C : T.Tables)
+example : Nonempty (Hom C.marking) := C.hom
+example (π : Hom C.marking) {d p X U V} (t : C.marking.Maps d p)
+    (a : C.source.Value d X) (b : C.target.Value p U) (u : π.Maps U V) :
+    M.MemberSubset X V := π.inequality t a b u
+example (π : Hom C.marking) {d p U V} (t : C.marking.Maps d p)
+    (a : π.Maps U V) (b : C.target.Early k U) : M.mem d V ↔ M.mem p U :=
+  π.initial C.begin_mem C.identifies t a b
+example (A : Joint.Mixed M) : A.Homomorphisms := A.homomorphisms
+example : Consistent Joint.strongTheory →
+    ∃ (N : Structure.{1}) (A : Joint.Mixed N), N.Models Joint.strongTheory ∧
+      N.Models Joint.preparedTheory ∧ GenericExtension N A.N ∧ A.N.Models Joint.common ∧
+      A.Homomorphisms := Joint.consistent_homomorphisms
+#print axioms Marking.coherent
+#print axioms Marking.hom
+#print axioms Hom.pr_inequality
+#print axioms Lifted.Tables.hom
+#print axioms Joint.consistent_homomorphisms
+end
 end InfinitaryCombinatorics.Formalizations.CHBracket

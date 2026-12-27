@@ -13,6 +13,7 @@ import Formalizations.CHBracket.PreparedModels
 import Formalizations.CHBracket.MixedModels
 import Formalizations.CHBracket.MixedContinuum
 import Formalizations.CHBracket.MixedCuts
+import Formalizations.CHBracket.MixedHom
 
 /-!
 # The square-bracket question at the second uncountable cardinal
