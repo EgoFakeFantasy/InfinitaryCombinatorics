@@ -1477,6 +1477,184 @@ example : Derives ZF (Jensen.Thinning.inL Jensen.MorassTwo.localCriterion) :=
 #print axioms InfinitaryCombinatorics.Constructible.Drawing.club_iff
 #print axioms InfinitaryCombinatorics.Constructible.Universe.compare_positions_in_L
 
+open YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project in
+example : Derives ZF Jensen.MorassTwo.capLiftLaw :=
+  Jensen.MorassTwo.capLiftLaw_derives
+
+open YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project in
+example : Derives ZFC Jensen.MorassTwo.endpointLaw :=
+  Jensen.MorassTwo.endpointLaw_derives
+
+open YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project in
+example : Derives ZFL Jensen.MorassTwo.endpointConstruction :=
+  Jensen.MorassTwo.endpointConstruction_derives
+
+open YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project in
+example : Derives ZF (Jensen.Thinning.inL Jensen.MorassTwo.endpointConstruction) :=
+  Jensen.MorassTwo.endpointConstruction_in_L_derives
+
+open YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project in
+example : Derives ZF (Jensen.Thinning.inL Jensen.MorassTwo.closedRanks) :=
+  Jensen.MorassTwo.closedRanks_in_L_derives
+
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.few_pairs
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.tip
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Tip_d.unique
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Tip_d.hit
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Tip_d.fix
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Tip_d.value
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Tip_d.input
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Tip_d.output
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Tip_d.lift_lt
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Tip_d.arrow
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Tip_d.compose
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.tip_cell
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TipCell_d.eq
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.tip_table
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TipRows.cell
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TipRows.row
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TipRows.leg
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TipRows.pick
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TipRows.triangle
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TipRows.fork
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TipRows.cover
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TipRows.factor_above
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TipRows.join
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TipRows.diagram
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TipRows.stage
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TipRows.low
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TipRows.label
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TipRows.arrow
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TipRows.critical
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.full_cap
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.CapValue_d.top
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.CapValue_d.proper
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Cap_d.get
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Cap_d.input
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Cap_d.output
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Cap_d.bound
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Cap_d.value
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Cap_d.strict
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Cap_d.mono
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Cap_d.reflect
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Cap_d.reflect_le
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Cap_d.under
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Space.cap_code
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.cap_graph_ext
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.CapCode_d.unique
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.CapCode_d.picture
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.CapImage_d.read
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Cap_d.send
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.CapCode_d.capped
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Capped.oa
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Capped.ob
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Capped.full
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Capped.below
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Capped.last
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Capped.endpoint
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Capped.point_below
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Capped.read
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Capped.functions
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Capped.order
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Capped.commute
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Capped.natural
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Capped.horizontal
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Capped.embedding
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.CapValue_d.compose
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Cap_d.product
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Capped.level_map
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Capped.equal
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Capped.vertical
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Capped.vertical_iff
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.cap_cell
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.CapCell_d.eq
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.cap_table
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.cap_rows
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.CapRows.old
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.CapRows.cell
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.CapRows.leg
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.CapRows.read
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.CapRows.put
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.CapRows.put_full
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.CapRows.projection
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.CapRows.maps
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.CapRows.compose
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.CapRows.light
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.CapRows.lights
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.cap_fixed
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Cap_d.fixed_bound
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Shift.start
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Shift.last
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Shift.preimage
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Shift.initial_value
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Capped.fixed
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Capped.first
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Capped.left
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Capped.left_leg
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Capped.right
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.CapRows.step
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.SeesCap.pull
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Cap_d.pull
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.cap_refine
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.CapLimit.oc
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.CapLimit.seen
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.CapLimit.adjoin
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.CapLimit.adjoin_two
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.CapRows.pull
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.CapRows.join
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.CapRows.later
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.CapRows.three
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.CapRows.cover_levels
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.CapRows.cover_points
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.CapRows.cover_arrows
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.CapRows.limit
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.CapRows.factor_last
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.CapRows.earlier
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.CapRows.triangles
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.CapRows.stages
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.CapRows.upper_bound
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.CapRows.as_projection
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.CapPanel.advance_point
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.CapPanel.lift_smaller
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.CapPanel.read_smaller
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.CapPanel.literal
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.CapPanel.endpoint
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.CapPanel.read_map
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.CapPanel.labels
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.CapPanel.width
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.CapPanel.narrow_rows
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.CapPanel.endpoints
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Position_d.same_path_rank
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.endpoint_reference
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.CapPanel.endpoint_path
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.CapPanel.spectrum
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.CapRows.lifted
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.endpoint_diagram
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.endpoint_system
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.EndpointDiagram_d.reachable
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.capLiftLaw_derives
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.endpoints
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.endpointLaw_derives
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.endpointConstruction_iff
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.closedRanks_iff
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.endpointConstruction_derives
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.endpointConstruction_in_L_derives
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.closedRanks_derives
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.closedRanks_in_L_derives
+#print axioms InfinitaryCombinatorics.Constructible.Drawing.ReadsPath.identity_iff
+#print axioms InfinitaryCombinatorics.Constructible.Drawing.endpoint_rows_iff
+#print axioms InfinitaryCombinatorics.Constructible.Universe.coded_position_iff
+#print axioms InfinitaryCombinatorics.Constructible.Universe.endpoint_spectrum_iff
+#print axioms InfinitaryCombinatorics.Constructible.Universe.endpoint_drawing_iff
+#print axioms InfinitaryCombinatorics.Constructible.Universe.endpoint_system_iff
+#print axioms InfinitaryCombinatorics.Constructible.Universe.endpoint_presentation_iff
+#print axioms InfinitaryCombinatorics.Constructible.Universe.endpoint_in_L_iff
+#print axioms InfinitaryCombinatorics.Constructible.Universe.endpoint_in_L
+#print axioms InfinitaryCombinatorics.Constructible.Universe.closedRanks_in_L_iff
+#print axioms InfinitaryCombinatorics.Constructible.Universe.closed_individualRank
+#print axioms InfinitaryCombinatorics.Constructible.Universe.first_individualRank
+#print axioms InfinitaryCombinatorics.Constructible.Universe.climbing_mark_in_L
+
 #print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TraceComparison.club
 #print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TraceComparison.width_gap
 #print axioms InfinitaryCombinatorics.Jensen.MorassTwo.System_d.width_gap

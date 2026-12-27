@@ -281,7 +281,21 @@ $\kappa$ 和任意内部请求表 $P$，同时构造长度为 $\kappa$ 的下表
   在 L 内取 θ = κ⁺，[对象推导](../InfinitaryCombinatorics/Constructible/MorassTwoLocalCompletion.lean)已实现这整个初段。
   [第一个界点](../Jensen/MorassTwoClimbing.lean) θ 本身要求一个能够容纳任意长于给定 ξ < θ 的列链的标记。
   [本地等价](../InfinitaryCombinatorics/Constructible/MorassTwoMeetsPath.lean)保留驻集和标记坐标。
-  尚须构造 θ 及以上直到 κ⁺⁺ 以下的见证。
+
+### 在一张图中实现闭区间 [0, θ]
+
+1. [水平图](../Jensen/MorassTwoTipDiagram.lean)在第 i 层取 i+1，固定 i 以下的点，允许端点 i 移到闭区间 [i,j] 内的任意点。
+   对普通箭头 f : a → b，给出一个严格界 t ≤ b 后，[提升](../Jensen/MorassTwoCapAction.lean)在层上把 a 送到 b，在点上把 a 送到 t。
+   [竖向乘积](../Jensen/MorassTwoCapProduct.lean)完全由普通乘积和端点的像决定。
+2. [投影](../Jensen/MorassTwoCapProjection.lean)恰好恢复原图。[计数](../Jensen/MorassTwoCapCount.lean)直接约束实际编码。
+   [后继层](../Jensen/MorassTwoCapStep.lean)的右支只能取 t = b。
+   在极限处[同时拉回两个端点](../Jensen/MorassTwoCapJoin.lean)，再用[三个目标值](../Jensen/MorassTwoCapUnion.lean)覆盖水平箭头。
+   [逐层分解](../Jensen/MorassTwoCapStages.lean)对任意序数高度成立。
+3. [列坍缩](../Jensen/MorassTwoCapPoint.lean)的值等于普通图的像。
+   θ = κ⁺ 时，[实际诱导图的谱](../Jensen/MorassTwoCapSpectrum.lean)恰为 [0, θ]，恒等路径的序号为 θ。
+   [对象推导](../Jensen/MorassTwoEndpointLaw.lean)给出 ZF 中的一般提升、ZFC 中从普通 morass 出发的构造及其在 L 内的无条件实例。
+   [双向读法](../InfinitaryCombinatorics/Constructible/MorassTwoEndpointPresentation.lean)对前驱路径保留 L 编码要求。
+   这里得到的完整表末宽是序数后继 θ+1。要达到 κ⁺⁺，仍须在 (θ, κ⁺⁺) 内实现共尾多的序号。
 
 ### 哪些初段不能用
 
@@ -676,7 +690,26 @@ uses both branches. With first width one, `projectionLaw_derives` gives an ordin
   at all i > ξ. For θ = κ⁺ in L, the [object proof](../InfinitaryCombinatorics/Constructible/MorassTwoLocalCompletion.lean)
   gives this whole initial interval. [Reaching θ](../Jensen/MorassTwoClimbing.lean) requires a mark
   supporting chains of unbounded length below θ. The [native equivalence](../InfinitaryCombinatorics/Constructible/MorassTwoMeetsPath.lean)
-  retains the stationary set and mark coordinates. Witnesses from θ up to κ⁺⁺ remain to be constructed.
+  retains the stationary set and mark coordinates.
+
+### Realizing [0, θ] in one diagram
+
+1. The [horizontal diagram](../Jensen/MorassTwoTipDiagram.lean) has row i+1 at i. Only i can move, to any point in [i,j].
+   Given an ordinary f : a → b and a strict bound t ≤ b on its range, the
+   [lift](../Jensen/MorassTwoCapAction.lean) sends a to b on levels and to t on points.
+   The ordinary product and the image of the endpoint determine the [vertical product](../Jensen/MorassTwoCapProduct.lean).
+2. [Projection](../Jensen/MorassTwoCapProjection.lean) recovers the original table. The
+   [fibre bound](../Jensen/MorassTwoCapCount.lean) counts actual codes.
+   At [successors](../Jensen/MorassTwoCapStep.lean) the right branch forces t = b.
+   At limits [pull back both endpoints together](../Jensen/MorassTwoCapJoin.lean) and use
+   [three values](../Jensen/MorassTwoCapUnion.lean) to cover a horizontal arrow.
+   [Factorization](../Jensen/MorassTwoCapStages.lean) works at arbitrary ordinal heights.
+3. The [column collapse](../Jensen/MorassTwoCapPoint.lean) reads the ordinary image literally.
+   At θ = κ⁺ the [induced spectrum](../Jensen/MorassTwoCapSpectrum.lean) is exactly [0, θ], with identity path at θ.
+   The [object proofs](../Jensen/MorassTwoEndpointLaw.lean) give the general lift in ZF, the construction
+   from a gap-one morass in ZFC and its unconditional instance in L.
+   The [native equivalences](../InfinitaryCombinatorics/Constructible/MorassTwoEndpointPresentation.lean) count predecessors coded in L.
+   The completed table has ordinal last width θ+1. Ranks cofinal in (θ, κ⁺⁺) are still needed.
 
 ### Obstruction to a shared initial segment
 
