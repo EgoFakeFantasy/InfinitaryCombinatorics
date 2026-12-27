@@ -1764,6 +1764,74 @@ example : Derives ZF (Jensen.Thinning.inL Jensen.MorassTwo.freeFrontLaw) :=
 #print axioms InfinitaryCombinatorics.Constructible.Coordinates.front_iff
 #print axioms InfinitaryCombinatorics.Constructible.Coordinates.NativeOpenTower.free_front
 
+open YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project in
+example : Derives ZF Jensen.MorassTwo.frozenOrder :=
+  Jensen.MorassTwo.frozenOrder_derives
+
+open YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project in
+example : Derives ZFC Jensen.MorassTwo.transportRows :=
+  Jensen.MorassTwo.transportRows_derives
+
+open YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project in
+example : Derives ZF Jensen.MorassTwo.transportBehavior :=
+  Jensen.MorassTwo.transportBehavior_derives
+
+open YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project in
+example : Derives ZF (Jensen.Thinning.inL Jensen.MorassTwo.transportLift) :=
+  Jensen.MorassTwo.transportLift_in_L_derives
+
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.transport_iff
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Transport.high
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Transport.unique
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Transport.follow
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Transport.carried
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Rider_d.later
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Rider_d.unique
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Rider_d.ray
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Rider_d.lower
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Rider_d.pull
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Rider_d.up_to
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Carried_d.compare
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Rider_d.under
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Rider_d.frozen
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Rider_d.captures
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Transport.segment
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Transport.minimum
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Carried_d.path
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.carriers_ex
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Transport.line
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Transport.small
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.frozenOrder_derives
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.frozenOrder_in_L_derives
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Rider_d.shadow
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Transport.room_at_marks
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Transport.record_gate
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.transport_registry
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TransportRow.record
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TransportRow.rank
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TransportRow.arrows
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Transport.realize
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.transportRows_derives
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.transportRows_in_L_derives
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TransportEnd_d.completed
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.CompletedTransport.last
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.CompletedTransport.marked
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.CompletedTransport.earlier_map
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.CompletedTransport.fixed
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.CompletedTransport.freezes
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.CompletedTransport.through_point
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.CompletedTransport.gap_iff
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.CompletedTransport.straight
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.CompletedTransport.incoming_gaps
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.CompletedTransport.behavior
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.transportBehavior_derives
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.transportBehavior_in_L_derives
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.CommonPanels_d.transport
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.transportLift_derives
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.transportLift_in_L_derives
+#print axioms InfinitaryCombinatorics.Constructible.Drawing.later_gap_iff
+#print axioms InfinitaryCombinatorics.Constructible.Drawing.terminal_gaps_iff
+
 #print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TraceComparison.club
 #print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TraceComparison.width_gap
 #print axioms InfinitaryCombinatorics.Jensen.MorassTwo.System_d.width_gap

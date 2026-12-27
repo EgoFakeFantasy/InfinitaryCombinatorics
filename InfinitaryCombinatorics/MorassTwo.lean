@@ -19,6 +19,7 @@ import InfinitaryCombinatorics.Constructible.MorassTwoRankFilter
 import InfinitaryCombinatorics.Constructible.MorassTwoEndpointPresentation
 import InfinitaryCombinatorics.Constructible.MorassTwoCutWitness
 import InfinitaryCombinatorics.Constructible.MorassTwoFlexibleTower
+import InfinitaryCombinatorics.Constructible.MorassTwoTransportArrows
 import InfinitaryCombinatorics.Principles.MorassTwo.WidthGap
 import InfinitaryCombinatorics.Principles.MorassTwo.Slide
 import MorassTwoFinite
@@ -102,6 +103,10 @@ import MorassTwoFinite
   `freeFrontLaw_in_L_derives` lifts any admissible last lower row
   over a rooted continuous limit with cofinal resets. One upper
   family works for every compatible continuous projection.
+* `frozenOrder_derives` well-orders the paths of a cofinal system
+  of maps fixing earlier omissions. With row bounds,
+  `transportLift_in_L_derives` constructs both limit rows and all
+  the commuting terminal arrows, with exactly the earlier gaps.
 * `Jensen.MorassTwo.bounded_in_L_derives_iff` reduces the existence
   statement to one using proper stages and bounded pieces.
 
