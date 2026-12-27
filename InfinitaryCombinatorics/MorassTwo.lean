@@ -35,6 +35,7 @@ import InfinitaryCombinatorics.Constructible.MorassTwoCrownL
 import InfinitaryCombinatorics.Constructible.MorassTwoTwinPlacement
 import InfinitaryCombinatorics.Constructible.MorassTwoNativeTwinShift
 import InfinitaryCombinatorics.Constructible.MorassTwoNativeWindow
+import InfinitaryCombinatorics.Constructible.MorassTwoNativeClosedMarks
 import InfinitaryCombinatorics.Principles.MorassTwo.WidthGap
 import InfinitaryCombinatorics.Principles.MorassTwo.Slide
 import MorassTwoFinite
@@ -157,6 +158,8 @@ import MorassTwoFinite
   and reduces lifting it to two columns.
 * `windowLaw_in_L_derives` lifts a cofinal marked run with two actual
   right splits per interval, including countable cofinality.
+* `twinLimitLaw_in_L_derives` constructs both terminal marks and puts
+  the two pullback squares on the same upper leg at every earlier site.
 * `Jensen.MorassTwo.bounded_in_L_derives_iff` reduces the existence
   statement to one using proper stages and bounded pieces.
 

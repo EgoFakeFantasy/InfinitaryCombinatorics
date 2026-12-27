@@ -610,6 +610,23 @@ $m$ 送到新标记 $g$。要求 $g∘t=m∘f$，两幅像只在这些共同标�
   双向读出点映射方块，并给出两个终值与新高度之间的严格序。
   该定理的输入仍包括整条相容的标记序列。它没有断言任意开塔都带有这样的序列。
 
+### 同一个上层嵌入上的两个极限标记
+
+[极限定理](../InfinitaryCombinatorics/Constructible/MorassTwoClosedWindow.lean)
+在上述双坐标运动中再要求每个目标标号都已在某一旧阶段出现。
+先固定两个极限标记，再对每一个旧阶段找到**同一个上层嵌入**，
+使两列点映射的方块同时为拉回。两列的标号序型可以不同。
+
+1. 用[带标号的列的秩](../Jensen/MorassTwoColumnMark.lean)定义极限标记。
+   对从不同阶段读出的同秩点，在共同的更晚阶段用单射性认同它们，
+   再把标号拉回原阶段。
+2. [终端嵌入的点映射](../Jensen/MorassTwoTerminalRead.lean)
+   在严格低于源高度的每一层都等于该列的秩映射。
+   这一步对实现给定层映射的每一个终端代表成立。
+3. 在[同一条终端边](../Jensen/MorassTwoCrownMarks.lean)上应用两次。
+   [原生接口](../InfinitaryCombinatorics/Constructible/MorassTwoNativeClosedMarks.lean)
+   双向读出两张方块，保留共用嵌入的量词。这里仍以相容的共尾运动为输入。
+
 ### 哪些初段不能用
 
 [行宽分离](../Jensen/MorassTwoWidthGap.lean)给出 ZFC 中的必要条件。
@@ -1400,6 +1417,26 @@ No column minimum assumption remains.
   reads point squares in both directions and locates the two terminal
   values below the new height. The coherent marked run is still an input.
   The theorem does not assert that an arbitrary open tower carries one.
+
+### Two terminal marks on the same upper embedding
+
+The [closure theorem](../InfinitaryCombinatorics/Constructible/MorassTwoClosedWindow.lean)
+assumes the preceding paired motion and that each desired label occurs
+at some old site. Fix both terminal marks first. For each old site there
+is **one upper embedding** making both point squares pullbacks.
+The label orders may be different.
+
+1. Define the terminal marks by [ranks of labelled columns](../Jensen/MorassTwoColumnMark.lean).
+   Compare two presentations of the same rank by injectivity at a common
+   later site, then pull the label back to the original site.
+2. On each level strictly below the source height, the
+   [point action of a terminal code](../Jensen/MorassTwoTerminalRead.lean)
+   agrees with the column rank. This holds for every terminal
+   representative of the prescribed level map.
+3. Apply the computation twice on [one terminal leg](../Jensen/MorassTwoCrownMarks.lean).
+   The [native interface](../InfinitaryCombinatorics/Constructible/MorassTwoNativeClosedMarks.lean)
+   reads both pullbacks in either direction, keeping the common embedding
+   outside the conjunction. A coherent cofinal motion remains an input.
 
 ### Obstruction to a shared initial segment
 
