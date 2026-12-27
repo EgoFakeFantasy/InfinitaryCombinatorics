@@ -22,6 +22,7 @@ import InfinitaryCombinatorics.Constructible.MorassTwoFlexibleTower
 import InfinitaryCombinatorics.Constructible.MorassTwoTransportArrows
 import InfinitaryCombinatorics.Constructible.MorassTwoGrowingArrows
 import InfinitaryCombinatorics.Constructible.MorassTwoNativeEntrances
+import InfinitaryCombinatorics.Constructible.MorassTwoDrawingInterpolation
 import InfinitaryCombinatorics.Principles.MorassTwo.WidthGap
 import InfinitaryCombinatorics.Principles.MorassTwo.Slide
 import MorassTwoFinite
@@ -115,6 +116,9 @@ import MorassTwoFinite
 * `allEntrances_in_L_derives` installs any internal set of gaps
   on one later right branch of a rooted tower. The partial tower
   can subsequently be extended through all proper stages.
+* `interpolationLaw_in_L_derives` factors an actual entrance as
+  $m = g ∘ t$ for a prescribed internal order embedding $t$,
+  with exactly the gaps of $t$.
 * `Jensen.MorassTwo.bounded_in_L_derives_iff` reduces the existence
   statement to one using proper stages and bounded pieces.
 

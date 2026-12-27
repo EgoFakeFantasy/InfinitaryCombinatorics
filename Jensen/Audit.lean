@@ -25,6 +25,7 @@ import MorassTwoCoherentFront
 import MorassTwoTransportLift
 import MorassTwoGrowingLaw
 import MorassTwoTrackLaw
+import MorassTwoInterpolationLaw
 import MorassTwoCriterion
 import MorassTwoExtension
 import MorassTwoFinite
@@ -1357,6 +1358,36 @@ run_elab do
     `InfinitaryCombinatorics.Jensen.MorassTwo.EntranceRun.initial,
     `InfinitaryCombinatorics.Jensen.MorassTwo.TrackExtension.continue_run,
     `InfinitaryCombinatorics.Jensen.MorassTwo.finish_of_limits,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.Alternate_d.post,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.ArrowGap_d.opposite,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.alternative_step,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.alternatives,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.alternate_iff,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.alternateLaw_derives,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.alternateLaw_in_L_derives,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.Stretch.reserve,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.Stretch.act,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.Stretch.ov,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.Stretch.ow,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.Stretch.fill_mem,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.Stretch.insert_mem,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.Stretch.insert,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.Stretch.insert_eq,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.Stretch.lower,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.Stretch.upper,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.Stretch.below_filler,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.Stretch.insert_lt,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.Stretch.insert_order,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.Stretch.interpolate,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.tail_space,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.row_dominates_index,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.Tower_d.wide_row,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.prefix_gap,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.Stretch.restrict,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.order_fill,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.Interpolates_d.copy,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.Interpolates_d.exact_cuts,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.Tower_d.install_interpolation,
     `InfinitaryCombinatorics.Jensen.MorassTwo.prepare_derives,
     `InfinitaryCombinatorics.Jensen.MorassTwo.prepare_in_L_derives,
     `InfinitaryCombinatorics.Jensen.MorassTwo.levelTest_derives,
