@@ -297,6 +297,25 @@ $\kappa$ 和任意内部请求表 $P$，同时构造长度为 $\kappa$ 的下表
    [双向读法](../InfinitaryCombinatorics/Constructible/MorassTwoEndpointPresentation.lean)对前驱路径保留 L 编码要求。
    这里得到的完整表末宽是序数后继 θ+1。要达到 κ⁺⁺，仍须在 (θ, κ⁺⁺) 内实现共尾多的序号。
 
+### 一条右支同时实现任意有限空隙集
+
+在任何已建塔上取旧行 $i<a$。给定该行中模型内部有限的点集 $X$，可以延长两张表，
+使某条后继右支在 $i$ 开始移动，入口箭头 $t$ 恰在 $X$ 的点处有空隙。
+这里 $x$ 处有空隙指存在 $y<t(x)$，使每个 $z<x$ 都满足 $t(z)<y$。
+
+1. [零切口](../Jensen/MorassTwoBottomPivot.lean)把下一次水平分裂放到指定像 $s(q)$。
+   [移动支](../Jensen/MorassTwoPush.lean)保留 $q$ 以下的读值，把 $q$ 送到旧行宽，
+   空隙集从原来的集合精确变成它与 $\{q\}$ 的并。
+2. [整段构造](../Jensen/MorassTwoRun.lean)能以任意旧箭头为起点，允许重复或乱序的请求。
+   每次实际分裂都能在[同一条末箭头的分解](../Jensen/MorassTwoReplays.lean)中找到。
+   [最后一步](../Jensen/MorassTwoCutBlock.lean)将它用作上层入口。若普通投影在这段先逐次重置、再在 $i$ 分裂，提升保持该投影。
+3. [有限集归纳](../Jensen/MorassTwoCutCalendar.lean)在模型内排定请求。从包含出发得到
+   [精确空隙定理](../Jensen/MorassTwoFiniteEntrances.lean)，包括空集。此后两表可保留到全部真阶段。
+   [原生读法](../InfinitaryCombinatorics/Constructible/MorassTwoCutWitness.lean)保留同一条右支与箭头的编码。
+   前接任何左支后，所有终止于 $i$ 的箭头都按同一个 $t$ 后复合。
+
+任意有限次操作都能实现，不推出可数列有共同延长。此处没有从有限逼近推断极限行的良序性。
+
 ### 哪些初段不能用
 
 [行宽分离](../Jensen/MorassTwoWidthGap.lean)给出 ZFC 中的必要条件。
@@ -710,6 +729,28 @@ uses both branches. With first width one, `projectionLaw_derives` gives an ordin
    from a gap-one morass in ZFC and its unconditional instance in L.
    The [native equivalences](../InfinitaryCombinatorics/Constructible/MorassTwoEndpointPresentation.lean) count predecessors coded in L.
    The completed table has ordinal last width θ+1. Ranks cofinal in (θ, κ⁺⁺) are still needed.
+
+### Arbitrary finite gap sets at a single entrance
+
+Fix a row $i<a$ in any tower and an internally finite set $X$ of its points.
+A later right branch starts moving at $i$ and has an entrance $t$ with gap set exactly $X$.
+A gap at $x$ means that some $y<t(x)$ strictly bounds all $t(z)$ with $z<x$.
+
+1. A [zero cut](../Jensen/MorassTwoBottomPivot.lean) puts the next horizontal fork at the selected image $s(q)$.
+   The [moving branch](../Jensen/MorassTwoPush.lean) preserves values below $q$, takes $q$ to the old width
+   and adds precisely $\{q\}$ to the set of gaps.
+2. A [run](../Jensen/MorassTwoRun.lean) starts from any old arrow and allows repetitions in any order.
+   Each fork occurs in a [factorization of the same final arrow](../Jensen/MorassTwoReplays.lean).
+   The [last step](../Jensen/MorassTwoCutBlock.lean) installs it as the entrance, preserving any ordinary
+   projection that resets throughout the run and then splits at $i$.
+3. [Finite-set induction](../Jensen/MorassTwoCutCalendar.lean) schedules the requests internally.
+   Starting with an inclusion gives the [exact gap theorem](../Jensen/MorassTwoFiniteEntrances.lean),
+   including the empty set. Both tables can be prolonged through the proper stages.
+   The [native equivalence](../InfinitaryCombinatorics/Constructible/MorassTwoCutWitness.lean)
+   keeps the codes of the branch and the arrow. After any earlier left branch,
+   all arrows into $i$ are postcomposed with the same $t$.
+
+Finite realizations alone do not imply a common extension of a countable sequence or well-foundedness at a limit.
 
 ### Obstruction to a shared initial segment
 

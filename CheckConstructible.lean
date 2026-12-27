@@ -1655,6 +1655,79 @@ example : Derives ZF (Jensen.Thinning.inL Jensen.MorassTwo.closedRanks) :=
 #print axioms InfinitaryCombinatorics.Constructible.Universe.first_individualRank
 #print axioms InfinitaryCombinatorics.Constructible.Universe.climbing_mark_in_L
 
+open YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project in
+example : Derives ZFC Jensen.MorassTwo.finiteEntrances :=
+  Jensen.MorassTwo.finiteEntrances_derives
+
+open YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project in
+example : Derives ZF (Jensen.Thinning.inL Jensen.MorassTwo.finiteEntrances) :=
+  Jensen.MorassTwo.finiteEntrances_in_L_derives
+
+open YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project in
+example : Derives ZF (Jensen.Thinning.inL Jensen.MorassTwo.cutBlocks) :=
+  Jensen.MorassTwo.cutBlocks_in_L_derives
+
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Shift.first_value
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Shift.push
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Shift.straight_push
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Tower_d.bottom
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.bottom_label
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.bottom_critical
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.bottom_map
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.RightExtension_d.pivot_at
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Critical_d.fork_choice
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TowerStep_d.fork_choice
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Tower_d.pad_move
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.PaddedMove_d.tower
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.PaddedMove_d.keeps
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.PaddedMove_d.later
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.PaddedMove_d.match_reset
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Pivot_d.carries
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Vertical_d.after_fixed
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Transition_d.common_entrance
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TowerStep_d.install
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.LowerCopy.fork_choice
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.ForkChoice_d.push_at
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.InRun_d.elim_self
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.ChosenCut_d.step
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.BeforeCuts_d.step
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.CutEffect_d.initial
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.CutEffect_d.next
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Reset_d.zero_split
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.RigidRun_d.earlier
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.PaddedMove_d.extend_run
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Postfactor_d.more
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Postfactor_d.copy
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Fired_d.more
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Fired_d.copy
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.PaddedMove_d.fired
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Replays_d.next
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.CutRun_d.start
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.CutRun_d.append
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.HasRun_d.step
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Tower_d.run
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TowerStep_d.match_block
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.CutRun_d.close
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Tower_d.block
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.write_pick
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.CutCalendar_d.insert
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.cut_calendar
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.CutEffect_d.exact_gaps
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Tower_d.cut_set
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Tower_d.later_cut_set
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Tower_d.finite_entrance
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.finiteEntrances_derives
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.finiteEntrances_in_L_derives
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.cutBlocks_derives
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.cutBlocks_in_L_derives
+#print axioms InfinitaryCombinatorics.MorassTwo.Embedding.Pivot.incoming
+#print axioms InfinitaryCombinatorics.MorassTwo.Embedding.Pivot.prepend
+#print axioms InfinitaryCombinatorics.Constructible.Drawing.arrow_gap_iff
+#print axioms InfinitaryCombinatorics.Constructible.Drawing.exact_cuts_iff
+#print axioms InfinitaryCombinatorics.Constructible.Drawing.ReadsFamily.installed_iff
+#print axioms InfinitaryCombinatorics.Constructible.Coordinates.cut_witness_iff
+#print axioms InfinitaryCombinatorics.Constructible.Coordinates.NativeTower.finite_entrance
+
 #print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TraceComparison.club
 #print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TraceComparison.width_gap
 #print axioms InfinitaryCombinatorics.Jensen.MorassTwo.System_d.width_gap
