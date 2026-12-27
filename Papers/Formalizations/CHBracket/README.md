@@ -227,6 +227,14 @@
 2. 给定一个可数初段，[PoolDensity](PoolDensity.lean) 在旧条件的并中验证每个旧要求都能在任意保护等级上达到。[PoolFusion](PoolFusion.lean) 沿模型的自然数一次融合所有旧要求。[PoolResponse](PoolResponse.lean) 再以单顶点引理为每个请求选大集，取共同大集后才反射出新顶点。
 3. [PoolSchedule](PoolSchedule.lean) 让每族测试无界多次出现。[PoolConstruction](PoolConstruction.lean) 用超限依赖选择建立整个序列。[PoolSigns](PoolSigns.lean) 沿顶点枚举拉回符号。给定分级融合、单顶点引理和反射等输入，$\omega_1$ 长递归和第 8 节的选取都已证明。
 
+### 第 7 节的反射引理
+
+[ColumnSeparation](ColumnSeparation.lean) 从根泛型中取得排除两个互斥标签的条件。若源模型的冲突集合属于测度，它在第一超幂中的像就会包含临界点，和该条件矛盾。[OpenSeparation](OpenSeparation.lean) 在同一张表上同时给出正的开放测试反射和这种互斥性。
+
+[PoolCoherence](PoolCoherence.lean) 对所有标签对取一个共同大集。[PoolDemands](PoolDemands.lean) 把种子标签、地址测试和先前顶点分别编入三类互不相交的行。[PoolReflection](PoolReflection.lean) 反射出一个满足所有要求的顶点，并证明它的符号适配指定的地模型测试族。
+
+[MixedStates](MixedStates.lean) 对实际商强迫验证反射所需的颜色稠密性并给出全部反射输入。剩余假设 `StateSelection` 要求构造带保护的条件、相应标签以及满足单个新顶点约束的加强。
+
 ### 仅用可数封闭性
 
 [LocalMeasures](LocalMeasures.lean) 中的 `Ramsey.SectionNine` 对每个 $a\in H(\kappa^+)$ 要求一个大小为 $\kappa$、包含 $a,\kappa,V_\kappa$ 的传递模型。它满足含收集的 $\mathsf{ZFC}^-$ 和良序原则，对外部 $\omega$ 序列封闭，并带有非主、内部 $\kappa$ 完备、内部正规且弱顺从的测度。[ModelMeasure](ModelMeasure.lean) 要求每个测度一集合属于源模型。完备性和取迹只对图属于源模型的序列量化。[LocalResult](LocalResult.lean) 给出 `Object.Unordered.sectionNine`、`sectionNine_independence` 和 `local_exists`。
@@ -476,6 +484,14 @@ In [GroundTestReduction](GroundTestReduction.lean), `consistent_tests` assumes o
 1. At each stage keep a pool of at most $\aleph_1$ conditions. For every seed or earlier pool member and every protection level, keep a refinement at that level. Every member meets all vertex requirements so far.
 2. For a countable prefix, [PoolDensity](PoolDensity.lean) proves density at each level within the union of earlier pools and the seeds. [PoolFusion](PoolFusion.lean) meets the earlier requirements by fusion along the model's natural numbers. [PoolResponse](PoolResponse.lean) uses the one-vertex hypothesis to choose a large set for each request. Take a common large set before reflecting to an actual vertex.
 3. [PoolSchedule](PoolSchedule.lean) makes each test family recur cofinally. [PoolConstruction](PoolConstruction.lean) runs transfinite dependent choice. [PoolSigns](PoolSigns.lean) pulls the signs back along the enumeration. Given the graded fusion, one-vertex and reflection inputs, this proves the recursion of length $\omega_1$ and connects it to the selection in §8.
+
+### Reflection in §7
+
+[ColumnSeparation](ColumnSeparation.lean) finds a condition in the root generic excluding a common witness for disjoint labels. If the conflict set in the source model belonged to the measure, its image would contain the critical point, contradicting this condition. [OpenSeparation](OpenSeparation.lean) obtains separation and positive reflection for the same table.
+
+[PoolCoherence](PoolCoherence.lean) takes one common large set for all pairs of labels. [PoolDemands](PoolDemands.lean) uses disjoint rows for the seed label, address tests and earlier vertices. [PoolReflection](PoolReflection.lean) reflects to one vertex meeting all requirements and proves that its signs fit the designated ground family.
+
+[MixedStates](MixedStates.lean) proves color density and supplies all reflection inputs for the actual quotient. The remaining hypothesis `StateSelection` asks for the protected conditions, their labels and refinements meeting a single new vertex constraint.
 
 ### Countably closed sources
 

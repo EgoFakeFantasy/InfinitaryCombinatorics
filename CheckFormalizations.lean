@@ -5559,4 +5559,24 @@ example (u : Joint.PoolSelection) (s : Consistent Joint.strongTheory) : Joint.Se
 #print axioms Pool.signed
 #print axioms Joint.derive_pools
 end
+
+-- Simultaneous reflection of sign constraints and edge colors for the actual quotient.
+section
+open Cubical.Ramsey.Relative.Alternating Object CountableModels.SetForcing
+open InfinitaryCombinatorics.CountableSupport
+variable {M : Structure.{1}} {A : Joint.Mixed M} {d K L : M.Domain} {c H : A.N.Domain}
+
+example (t : A.Setup d c) (P : t.Product) (h : t.Closed) (g : P.Graph H)
+    (b : Last.Base (pairing A.map.zfc) (A.e A.P.ω) (A.e A.P.X) (A.e K) (A.e L))
+    (s : P.HasStates H K L) : A.Signed K L c (A.e d) :=
+  t.signed_of_pools h b (P.pools_of_states h g b s)
+
+example (s : Joint.StateSelection) (h : Consistent Joint.strongTheory) : Joint.Separation :=
+  Joint.via_states s h
+
+#print axioms Joint.Mixed.Setup.Product.separated_columns
+#print axioms Pool.reflect
+#print axioms Pool.realize
+#print axioms Joint.derive_states
+end
 end InfinitaryCombinatorics.Formalizations.CHBracket
