@@ -436,6 +436,21 @@ $f(y)$（$y<x$），就把该路径纳入[跳点检验](../Jensen/MorassTwoGapMi
   [本地读出](../InfinitaryCombinatorics/Constructible/MorassTwoNativeGuide.lean)给出相应的序嵌入。
   这个判据处理一条已选出的链，整座塔仍须构造相容的链。
 
+### 用投影末箭头缩小极限检查范围
+
+考虑上层极限处的层投影，设原水平高度也是极限。若 $z$ 是第一个列序非良序的坐标，
+则 $z>0$，且对命中 $z$ 的**每一条**末箭头 $f$，任意区间 $(w,z]$（$w<z$）
+都包含 $f$ 的某个跳点像。旧图中较晚的一次跳跃，其支撑 $e$ 可能被 $f$ 略过。
+这时取第一个跨过它的输入，[所得跳点像在 $[e,z]$ 内](../Jensen/MorassTwoGapInterval.lean)。
+
+* [ZF 中的检验](../Jensen/MorassTwoExposedLaw.lean)只需检查满足上述条件的坐标。
+  更具体地，给每个坐标选一条经过它的箭头，设跳点像都在 $T$ 内。
+  只需检验 $T$ 内的正坐标及其从下方逼近的极限。上一节的极限标记图提供这样的覆盖。
+* 在小性和共尾重置等原有假设下，[提升定理](../InfinitaryCombinatorics/Constructible/MorassTwoSparseLift.lean)
+  给出相应的充要条件。若登记的末箭头只有一个可能的跳点像 $e$，且给定它的祖先路径，
+  则存在完整的这一步提升当且仅当该路径上的列良序。
+  [本地检验](../InfinitaryCombinatorics/Constructible/MorassTwoNativeExposure.lean)双向读取每条箭头上的区间条件。
+
 ### 哪些初段不能用
 
 [行宽分离](../Jensen/MorassTwoWidthGap.lean)给出 ZFC 中的必要条件。
@@ -1007,6 +1022,27 @@ a point below $f(x)$ strictly above all $f(y)$ for $y<x$.
   With full coverage the [native interface](../InfinitaryCombinatorics/Constructible/MorassTwoNativeGuide.lean)
   recovers an order embedding of the entire ordinal. Constructing the chains
   coherently across a tower is a separate step.
+
+### Restricting the column test using the terminal level maps
+
+Consider a limit of the upper projection with limit lower height. If $z$ is
+the first coordinate with an ill-ordered column order, then $z>0$ and for
+**every** terminal map $f$ reaching $z$, each interval $(w,z]$ with $w<z$
+contains a jump value of $f$. A support $e$ recorded later need not itself
+lie in the image. The [first crossing](../Jensen/MorassTwoGapInterval.lean)
+still gives a jump value in $[e,z]$.
+
+* The [ZF test](../Jensen/MorassTwoExposedLaw.lean) needs only the coordinates
+  just described. Alternatively, cover the row by terminal maps whose jump
+  values lie in $T$. Test the positive members of $T$ and their limits from
+  below. The preceding limit chart gives such a cover.
+* With the original smallness and cofinal reset assumptions the
+  [lift criterion](../InfinitaryCombinatorics/Constructible/MorassTwoSparseLift.lean)
+  is an equivalence. If the registered terminal arrows have just one possible
+  jump value $e$ and an ancestor path for $e$ is given, the lift exists iff
+  the columns on this single path are well-ordered. The
+  [native test](../InfinitaryCombinatorics/Constructible/MorassTwoNativeExposure.lean)
+  reads the interval condition in both directions.
 
 ### Obstruction to a shared initial segment
 
