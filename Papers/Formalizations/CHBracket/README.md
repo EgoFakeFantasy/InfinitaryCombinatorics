@@ -265,6 +265,8 @@
 
 **有限前沿与逐点稠密性。** [FrontGather](FrontGather.lean) 把同一坐标的连续二分合并，使 [FrontPattern](FrontPattern.lean) 中的传递图式沿边严格增大截断序数。[FrontDecision](FrontDecision.lean) 对商中任意向下封闭的稠密要求同时加强所有保护分支。[FrontNeighborhoods](FrontNeighborhoods.lean) 合并有限多个邻域，[FrontPullback](FrontPullback.lean) 把扩张里的有限树拉回地模型。[FrontDensity](FrontDensity.lean) 将剩余的 `DenseSelection` 化为开集标签及其逐地址的共同细化和稠密性要求。该输入尚待构造。
 
+[ArrayReading](ArrayReading.lean) 证明乘积着色在任一内部有限层上的同时读名。每条历史是一组取值为 1 的位置，同一坐标允许重复出现。若两个历史在某阶段以前相同，对应条件在该阶段的投影也相同。`refine_pair` 先在泛滤子中统一两个指定加强条件的根，再按最早分歧坐标传播每次修改。由此 `read_level` 对首坐标上取值不同的全部有序历史对同时决定颜色。归纳在模型内部进行，因而也适用于外部非标准的有限层。
+
 ### 仅用可数封闭性
 
 [LocalMeasures](LocalMeasures.lean) 中的 `Ramsey.SectionNine` 对每个 $a\in H(\kappa^+)$ 要求一个大小为 $\kappa$、包含 $a,\kappa,V_\kappa$ 的传递模型。它满足含收集的 $\mathsf{ZFC}^-$ 和良序原则，对外部 $\omega$ 序列封闭，并带有非主、内部 $\kappa$ 完备、内部正规且弱顺从的测度。[ModelMeasure](ModelMeasure.lean) 要求每个测度一集合属于源模型。完备性和取迹只对图属于源模型的序列量化。[LocalResult](LocalResult.lean) 给出 `Object.Unordered.sectionNine`、`sectionNine_independence` 和 `local_exists`。
@@ -552,6 +554,8 @@ In [MixedFronts](MixedFronts.lean), `signed_of_fronts` proves the signed sequenc
 **The graded order for choosing vertices.** [TailGraded](TailGraded.lean) pairs a quotient representative with a schedule of finite rows and proves graded fusion. Each row stabilizes by its index. Extra support of a limit representative can be scheduled after the distinguished row. [MixedTailBoard](MixedTailBoard.lean) reduces each graded move to a finite ground budget. In [TailReduction](TailReduction.lean), `derive_finite` and `via_finite` still take `FiniteSelection` as an input. It asks for two colors and open labels, with a front and rectangles for each finite protection requirement.
 
 **Finite fronts from pointwise density.** [FrontGather](FrontGather.lean) groups repeated splits at the same coordinate, giving strictly increasing cut indices in [FrontPattern](FrontPattern.lean). [FrontDecision](FrontDecision.lean) simultaneously meets a downward closed dense requirement on every protected branch in the quotient. [FrontNeighborhoods](FrontNeighborhoods.lean) combines finitely many neighborhoods and [FrontPullback](FrontPullback.lean) returns the finite tree to the ground model. The remaining input `DenseSelection` in [FrontDensity](FrontDensity.lean) asks for open labels with common refinements and pointwise density at each address.
+
+[ArrayReading](ArrayReading.lean) proves simultaneous product reading at any internally finite level. A history records the positions of its one bits. Coordinates may recur. Agreement below a stage entails equality of the projections there. Given two prescribed refinements, `refine_pair` first reconciles their roots in the generic filter and propagates each change up to the first differing coordinate. Then `read_level` decides the colors of all ordered pairs that differ at the first coordinate. The induction takes place inside the model and applies to externally nonstandard levels as well.
 
 ### Countably closed sources
 

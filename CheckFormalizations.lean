@@ -5786,4 +5786,22 @@ example (e : Joint.DenseSelection) (h : Consistent Joint.strongTheory) : Joint.S
 #print axioms Joint.derive_dense
 #print axioms Joint.via_dense
 end
+
+-- Simultaneous reading of the quotient product on an internal finite array.
+section
+open Cubical.Ramsey.Relative.Alternating Cuts Cuts.Arrays
+open InfinitaryCombinatorics.CountableSupport
+variable {S : Structure.{1}} {π : Filtration S} {τ : TailSystem π}
+variable {w B V d H X J F : S.Domain}
+
+example (hw : S.IsOmega w) (sq : Independent.Square (S := S) τ.Q π.R B V)
+    (e : Independent.Partition_d (S := S) d B V H) (axes : Axes τ X J) (h : Sync τ X J F)
+    (fin : Finite_d (pairing π.z) w X) :
+    ∃ G, Sync τ X J G ∧ Improves π F G ∧ Ready_d (S := S) τ.α H J G :=
+  read_level hw sq e axes h fin
+
+#print axioms Cuts.Arrays.refine_pair
+#print axioms Cuts.Arrays.decide_pair
+#print axioms Cuts.Arrays.read_level
+end
 end InfinitaryCombinatorics.Formalizations.CHBracket
