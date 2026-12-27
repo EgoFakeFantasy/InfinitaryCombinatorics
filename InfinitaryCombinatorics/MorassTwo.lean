@@ -45,6 +45,7 @@ import InfinitaryCombinatorics.Constructible.MorassTwoUniversalL
 import InfinitaryCombinatorics.Constructible.MorassTwoIntervalL
 import InfinitaryCombinatorics.Constructible.MorassTwoLateL
 import InfinitaryCombinatorics.Constructible.MorassTwoClockL
+import InfinitaryCombinatorics.Constructible.MorassTwoClockCutL
 import InfinitaryCombinatorics.Principles.MorassTwo.WidthGap
 import InfinitaryCombinatorics.Principles.MorassTwo.Slide
 import MorassTwoFinite
@@ -187,6 +188,8 @@ import MorassTwoFinite
   factorizations and permanently skipped marks of cofinality κ.
 * `clockLaw_in_L_derives` realizes all coded continuous plans of length κ
   and fixed terminal width γ over one tower, with pullbacks at every pair of levels.
+* `clockCutLaw_in_L_derives` reflects the original endpoints and their cofinalities
+  at every intermediate limit in the same realization.
 * `Jensen.MorassTwo.bounded_in_L_derives_iff` reduces the existence
   statement to one using proper stages and bounded pieces.
 

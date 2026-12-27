@@ -804,6 +804,24 @@ $$d(x)=t(j)\iff \exists i\ (p(i)=x\land m(i)=j).$$
   在 L 中量化的是 L 编码的计划。$p,t,R$ 可随计划改变，塔仍可随 $γ$ 改变。
   尚未构造出任意高的路径秩。
 
+### 将永久空隙反射到全部中间极限层
+
+固定上节的塔和计划。第一张表记录按首次出现选取的点，第二张表则追踪
+原标记 $q$ 的祖先。两张表共用时刻、物理层和各层的宽度。
+
+* [ZF 中的判据](../Jensen/MorassTwoCutFrontLaw.lean)适用于任意水平图。
+  设 $n:b\to c$ 把 $x$ 送到 $y$。从 $a<b$ 进入 $x$ 的箭头在原像处有空隙，
+  当且仅当从 $a$ 与 $y$ 一起读出的较小点有一个严格上界 $v<y$，
+  而 $v,y$ 能从 $b$ 一起读出。若能读出最小上界，其原像就是 $x$ 处的最小上界。
+* 若标签在 $i+1$ 已出现，则从 $p_i$ 求得的最小上界在之后各层都可见。
+  [任意搬动对应祖先的箭头](../Jensen/MorassTwoClockTrace.lean)都搬动这个切口。
+  沿时刻取的切口由此严格增长，并在极限处连续。
+* 在[每个极限时刻](../Jensen/MorassTwoClockProfile.lean) $j<κ$，第二张表中每个点
+  都有永久空隙，且与 $p_j$ 和 $j$ 同共尾性。这包括可数共尾的时刻。
+  [对象推导](../InfinitaryCombinatorics/Constructible/MorassTwoClockCutLaw.lean)和
+  [原生读法](../InfinitaryCombinatorics/Constructible/MorassTwoClockCutRead.lean)
+  使用同一张内部表。读到外部的是共尾性相等。这里仍只处理一个终宽 $γ<κ^+$。
+
 ### 哪些初段不能用
 
 [行宽分离](../Jensen/MorassTwoWidthGap.lean)给出 ZFC 中的必要条件。
@@ -1826,6 +1844,30 @@ of levels in $(κ,ξ)$, a final list $t$ and a single table $R$ of lifted lists.
   recovers the same table. In L the plans range over the codes in L. The
   witnesses $p,t,R$ can depend on the plan and the tower can still depend on
   $γ$. Existence of paths of arbitrarily high rank remains to be proved.
+
+### Reflecting permanent gaps at all intermediate limits
+
+Keep the tower and plan above. The first table records the points chosen
+at first appearance. The second follows ancestors of the original marks
+$q$. Both use the same times, physical levels and row widths.
+
+* The [ZF test](../Jensen/MorassTwoCutFrontLaw.lean) works on any horizontal
+  diagram. Suppose $n:b\to c$ takes $x$ to $y$. A map from $a<b$ hitting
+  $x$ has a gap at its preimage exactly when there is a strict bound $v<y$
+  for all smaller points read jointly with $y$ from $a$, with $v,y$ read
+  jointly from $b$. If the least bound is visible, its preimage is the
+  least bound at $x$.
+* If the label is present by $i+1$, the least bound at $p_i$ is visible
+  at all subsequent levels. [Every map carrying the corresponding ancestor](../Jensen/MorassTwoClockTrace.lean)
+  carries this cut. The cuts along the clock increase strictly from then on
+  and are continuous at limits.
+* At [each limit time](../Jensen/MorassTwoClockProfile.lean) $j<κ$ every
+  endpoint in the second table has a permanent gap and has the same
+  cofinality as $p_j$ and $j$, including at countable cofinality.
+  The [object derivation](../InfinitaryCombinatorics/Constructible/MorassTwoClockCutLaw.lean)
+  and the [native reading](../InfinitaryCombinatorics/Constructible/MorassTwoClockCutRead.lean)
+  share the same internal table. Equality of cofinalities transfers to
+  the outside. The target width $γ<κ^+$ is still fixed.
 
 ### Obstruction to a shared initial segment
 
