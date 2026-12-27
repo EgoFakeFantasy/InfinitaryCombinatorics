@@ -89,19 +89,19 @@ theorem cover_cone (L : Block a b) : cone a ≤ ⨆ x : L.parts, cone (b x.val) 
 
 end Block
 
-namespace MeasureAt
-variable {κ : Cardinal.{0}} (M : MeasureAt κ) [OrderBot (Stage κ)]
+namespace Hull
+variable {κ : Cardinal.{0}} (M : Hull κ) [OrderBot (Stage κ)]
 
 include M in
-theorem block_small {T : Type} {a : P κ} {b : T → P κ} (L : Block a b) :
+theorem block_small [HasHulls κ] {T : Type} {a : P κ} {b : T → P κ} (L : Block a b) :
     #L.parts < κ := by
   by_contra! big
   obtain ⟨g⟩ := ((mk_ord_toType κ).le.trans big : #(Stage κ) ≤ #L.parts)
-  obtain ⟨i,h⟩ := M.many_compatible (fun j => b (g j).val)
-  obtain ⟨j,k,ne⟩ := (h.and (M.free i)).exists
+  obtain ⟨N,i,h⟩ := M.pick (fun j => b (g j).val)
+  obtain ⟨j,k,ne⟩ := (h.and (N.free i)).exists
   exact ne (g.injective (Subtype.ext (L.unique _ (g i).property _ (g j).property k).symm))
 
-end MeasureAt
+end Hull
 
 end
 end InfinitaryCombinatorics.Formalizations.CHBracket.Cubical

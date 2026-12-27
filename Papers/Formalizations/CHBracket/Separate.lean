@@ -19,8 +19,8 @@ theorem slots_inj {Γ : Type} {e : Λ → Γ} (h : Function.Injective e) :
     Function.Injective (slots e) :=
   fun _ _ eq => Prod.ext (h (congrArg Prod.fst eq)) (congrArg (Prod.snd (α := Γ)) eq)
 
-namespace MeasureAt
-variable {κ : Cardinal.{0}} (M : MeasureAt κ) [OrderBot (Stage κ)]
+namespace Hull
+variable {κ : Cardinal.{0}} (M : Hull κ) [OrderBot (Stage κ)]
 
 variable (p : Iter M.W)
 
@@ -126,7 +126,7 @@ theorem separated : M.Link (M.separate p) p where
     exact (M.diag_down _ _).symm
   laterPay _ _ _ _ := rfl
 
-end MeasureAt
+end Hull
 
 end
 end InfinitaryCombinatorics.Formalizations.CHBracket.Cubical

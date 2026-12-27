@@ -1,4 +1,4 @@
-import Formalizations.CHBracket.Measure
+import Formalizations.CHBracket.LocalMaps
 
 /-!
 # The well-founded index of the first ultrapower
@@ -15,43 +15,73 @@ noncomputable section
 variable {Λ : Type} [LinearOrder Λ]
 open Cardinal
 
-namespace MeasureAt
-variable {κ : Cardinal.{0}} (M : MeasureAt κ)
+namespace Hull
+variable {κ : Cardinal.{0}} (M : Hull κ)
 
-abbrev W := Germ M.U (Stage κ)
+abbrev W := {x : Germ M.U (Stage κ) // ∃ f ∈ M.S, Germ.ofFun f = x}
 
-def diag : Stage κ → M.W := Germ.const
+def form (f : Stage κ → Stage κ) (a : f ∈ M.S) : M.W := ⟨Germ.ofFun f, f,a,rfl⟩
 
-def form (f : Stage κ → Stage κ) : M.W := Germ.ofFun f
+def diag (a : Stage κ) : M.W := M.form _ (M.const_mem a)
 
-theorem diag_lt {i j : Stage κ} : M.diag i < M.diag j ↔ i < j := Germ.const_lt_iff
-theorem diag_le {i j : Stage κ} : M.diag i ≤ M.diag j ↔ i ≤ j := Germ.const_le_iff
-theorem diag_inj : Function.Injective M.diag := fun _ _ e => Germ.const_inj.mp e
+theorem onto (x : M.W) : ∃ f, ∃ a : f ∈ M.S, M.form f a = x := by
+  obtain ⟨f,a,e⟩ := x.property
+  exact ⟨f,a,Subtype.ext e⟩
 
-theorem form_lt {f g : Stage κ → Stage κ} :
-    M.form f < M.form g ↔ ∀ᶠ i in M.U, f i < g i := Germ.coe_lt
+theorem form_le {f g : Stage κ → Stage κ} {a : f ∈ M.S} {b : g ∈ M.S} :
+    M.form f a ≤ M.form g b ↔ ∀ᶠ i in M.U, f i ≤ g i := Germ.coe_le
 
-theorem form_eq {f g : Stage κ → Stage κ} :
-    M.form f = M.form g ↔ ∀ᶠ i in M.U, f i = g i := Germ.coe_eq
+theorem form_eq {f g : Stage κ → Stage κ} {a : f ∈ M.S} {b : g ∈ M.S} :
+    M.form f a = M.form g b ↔ ∀ᶠ i in M.U, f i = g i := Subtype.ext_iff.trans Germ.coe_eq
 
-theorem onto : Function.Surjective M.form := fun x =>
-  Germ.inductionOn x (fun f => ⟨f,rfl⟩)
+instance instLinearOrder : LinearOrder M.W where
+  le_total := by
+    intro x y
+    obtain ⟨f,a,rfl⟩ := M.onto x
+    obtain ⟨g,b,rfl⟩ := M.onto y
+    rcases M.less a b with l|l
+    · exact Or.inl (M.form_le.mpr (l.mono fun _ e => e.le))
+    exact Or.inr (M.form_le.mpr l)
+  toDecidableLE := Classical.decRel _
+
+theorem form_lt {f g : Stage κ → Stage κ} {a : f ∈ M.S} {b : g ∈ M.S} :
+    M.form f a < M.form g b ↔ ∀ᶠ i in M.U, f i < g i := by
+  refine ⟨fun l => (M.less a b).resolve_right fun h => l.not_ge (M.form_le.mpr h),fun h => ?_⟩
+  refine lt_of_not_ge fun u => ?_
+  obtain ⟨i,e,l⟩ := (h.and (M.form_le.mp u)).exists
+  exact e.not_ge l
+
+theorem diag_lt {i j : Stage κ} : M.diag i < M.diag j ↔ i < j :=
+  M.form_lt.trans eventually_const
+theorem diag_le {i j : Stage κ} : M.diag i ≤ M.diag j ↔ i ≤ j :=
+  M.form_le.trans eventually_const
+theorem diag_inj : Function.Injective M.diag := fun _ _ e =>
+  le_antisymm (M.diag_le.mp e.le) (M.diag_le.mp e.ge)
+
+instance instOrderBot [OrderBot (Stage κ)] : OrderBot M.W where
+  bot := M.diag ⊥
+  bot_le x := by
+    obtain ⟨f,a,rfl⟩ := M.onto x
+    exact M.form_le.mpr (Eventually.of_forall fun _ => bot_le)
 
 def component (i : Stage κ) (x : M.W) : Stage κ := (M.onto x).choose i
 
-@[simp] theorem of_component (x : M.W) : M.form (fun i => M.component i x) = x :=
-  (M.onto x).choose_spec
+theorem component_mem (x : M.W) : (fun i => M.component i x) ∈ M.S :=
+  (M.onto x).choose_spec.choose
+
+@[simp] theorem of_component (x : M.W) : M.form _ (M.component_mem x) = x :=
+  (M.onto x).choose_spec.choose_spec
 
 theorem proj_diag (a : Stage κ) : ∀ᶠ i in M.U, M.component i (M.diag a) = a :=
-  (M.form_eq (g := fun _ => a)).mp (M.of_component _)
+  M.form_eq.mp (M.of_component (M.diag a))
 
-theorem proj_form (f : Stage κ → Stage κ) :
-    ∀ᶠ i in M.U, M.component i (M.form f) = f i :=
-  M.form_eq.mp (M.of_component _)
+theorem proj_form (f : Stage κ → Stage κ) (a : f ∈ M.S) :
+    ∀ᶠ i in M.U, M.component i (M.form f a) = f i :=
+  M.form_eq.mp (M.of_component (M.form f a))
 
 theorem proj_lt {a b : M.W} (lt : a < b) :
     ∀ᶠ i in M.U, M.component i a < M.component i b :=
-  M.form_lt.mp (by simpa using lt)
+  (M.form_lt (a := M.component_mem a) (b := M.component_mem b)).mp (by simpa using lt)
 
 theorem proj_compare (a b : M.W) :
     ∀ᶠ i in M.U, (M.component i a < M.component i b ↔ a < b) := by
@@ -69,16 +99,15 @@ instance instWellFounded : WellFoundedLT M.W := by
 
 theorem constant_below {x : M.W} {a : Stage κ} (l : x < M.diag a) :
     ∃ y : Stage κ, x = M.diag y := by
-  obtain ⟨f,rfl⟩ := M.onto x
+  obtain ⟨f,u,rfl⟩ := M.onto x
   have h : ∀ᶠ i in M.U, f i < a := M.form_lt.mp l
-  obtain ⟨y,e⟩ := M.one (initial a) (P := fun y i => f i = y.val)
-    (h.mono fun i u => ⟨⟨_,u⟩,rfl⟩)
-  exact ⟨y.val,M.form_eq.mpr e⟩
+  obtain ⟨y,e⟩ := M.boundedValue u a h
+  exact ⟨y,M.form_eq.mpr e⟩
 
 def beyond : Set M.W := {x | ∀ i, M.diag i < x}
 
 theorem long : M.beyond.Nonempty :=
-  ⟨M.form id,fun i => M.form_lt.mpr (M.high i)⟩
+  ⟨M.form id M.ident,fun i => M.form_lt.mpr (M.high i)⟩
 
 def first := wellFounded_lt.min M.beyond M.long
 
@@ -95,10 +124,9 @@ theorem before_iff (x : M.W) : x < M.first ↔ ∃ i, M.diag i = x := by
   exact ⟨j,hj.symm⟩
 
 theorem exists_later (x : M.W) : ∃ y, x < y := by
-  choose f hf using fun a : Stage κ => (M.high a).exists
-  exact ⟨M.form (fun i => f (M.component i x)),by
-    conv => lhs; rw [← M.of_component x]
-    exact M.form_lt.mpr (Eventually.of_forall fun _ => hf _)⟩
+  obtain ⟨f,d,hf⟩ := M.later
+  refine ⟨M.form _ (M.compose d (M.component_mem x)),?_⟩
+  exact (M.of_component x).symm.trans_lt (M.form_lt.mpr (Eventually.of_forall fun _ => hf _))
 
 @[instance_reducible] def botStructure : OrderBot (Stage κ) := by
   have h : (Set.univ : Set (Stage κ)).Nonempty := by
@@ -107,7 +135,7 @@ theorem exists_later (x : M.W) : ∃ y, x < y := by
   exact { bot := wellFounded_lt.min _ h, bot_le := fun a =>
     le_of_not_gt (wellFounded_lt.not_lt_min _ (Set.mem_univ a)) }
 
-end MeasureAt
+end Hull
 
 end
 end InfinitaryCombinatorics.Formalizations.CHBracket.Cubical

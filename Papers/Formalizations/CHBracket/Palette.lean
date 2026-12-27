@@ -15,8 +15,8 @@ noncomputable section
 variable {Λ : Type} [LinearOrder Λ]
 open Cardinal
 
-namespace MeasureAt
-variable {κ : Cardinal.{0}} (M : MeasureAt κ) [OrderBot (Stage κ)]
+namespace Hull
+variable {κ : Cardinal.{0}} (M : Hull κ) [OrderBot (Stage κ)]
 
 open Plan Family
 
@@ -95,7 +95,7 @@ theorem palette [Nonempty C] [Finite C] (V : C → M.SquareB) (tot : (⨆ i, V i
   obtain ⟨p,k,a,t⟩ := d.refine_color K (fun n => by rw [e]; exact inc n) sort
   exact ⟨p,k.trans l,K,a,t⟩
 
-end MeasureAt
+end Hull
 
 end
 end InfinitaryCombinatorics.Formalizations.CHBracket.Cubical

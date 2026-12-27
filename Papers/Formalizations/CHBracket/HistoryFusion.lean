@@ -28,13 +28,24 @@ variable {a : Full D}
 
 variable {p q r : Family D E ⊤} {H : Past η (Mix a E)}
 
+def Within (R : Restriction E) (r : Family D E ⊤) := ∀ x, R.Holds (r.tail x)
+
+theorem Within.rebase {R : Restriction E} (h : Within R r) {b : Full D} (l : b ≤ r.base) :
+    Within R (r.rebase l) := fun x => h (pull l x)
+
+def EarlierWithin (R : Restriction E) (H : Past η (Mix a E)) :=
+  ∀ j, ∀ t ∈ (H j).parts, Within R t
+
 theorem fuse [WellFoundedLT Λ] [OrderBot Λ] [WellFoundedLT Γ] [Nonempty (Iio η)]
     (le : η ≤ goal) (h : Legal goal H) {b : Full D} (ba : b ≤ a) :
-    ∃ r : Family D E ⊤, r.base ≤ b ∧ StageOK goal H r False := by
+    ∃ r : Family D E ⊤, r.base ≤ b ∧ (∀ R, EarlierWithin R H → Within R r) ∧
+      StageOK goal H r False := by
   have : Countable (Iio η) := (pred_countable η).to_subtype
   obtain ⟨c,cb,w⟩ := read_blocks H ba
-  obtain ⟨r,l,u⟩ := run_fusion c le (fun i => (w i).varying) (h.run w)
-  refine ⟨r,l.trans cb,fun j t ht d k e x => ?_,?_⟩
+  obtain ⟨r,l,d,u⟩ := run_fusion c le (fun i => (w i).varying) (h.run w)
+  have ctl (R) (t : EarlierWithin R H) : Within R r :=
+    d R (fun x j => t j _ ((w j).mem x) ((w j).arg x))
+  refine ⟨r,l.trans cb,ctl,fun j t ht d k e x => ?_,?_⟩
   · have y := pull_comp e l x
     have same := (w j).fibre_eq ht (e.trans l) k x
     rw [y] at same
@@ -59,13 +70,18 @@ def Guarded (goal : OmegaOne) (H : Past η (Mix a E)) (q : Family D E ⊤)
 
 theorem provide_guard (le : η ≤ goal) (H : Past η (Mix a E))
     (u : q.base ≤ a) :
-    ∃ d, ∃ l : d ≤ q.base, ∃ g, Guarded goal H (q.rebase l) g := by
+    ∃ d, ∃ l : d ≤ q.base, ∃ g : Guard Γ, (∀ R, EarlierWithin R H → ∀ i ∈ g.1, i ∈ R.support) ∧
+      Guarded goal H (q.rebase l) g := by
   obtain ⟨d,l,h⟩ := Block.finite_cover H (stages goal η) q.base u
   let m := Schedule.rank goal η
   let s := stages goal η
   choose t mem sub using fun i : s => h i i.property
   let g := s.attach.biUnion fun i => ((t i).tail default).listing m
-  refine ⟨d,l,(g,m),rfl,fun i hi p hp k => ?_⟩
+  have bound (R) (ok : EarlierWithin R H) : ∀ j ∈ g, j ∈ R.support := by
+    intro j e
+    obtain ⟨i,_,a⟩ := Finset.mem_biUnion.mp e
+    exact (ok _ _ (mem i) default).subset (((t i).tail default).in_list.mp a).choose
+  refine ⟨d,l,(g,m),bound,rfl,fun i hi p hp k => ?_⟩
   let v : s := ⟨i,stages_mem ((mem_Iio.mp i.property).trans_le le) hi⟩
   obtain ⟨b,bd,bp⟩ := k
   have eq : p = t v := (H i).unique _ hp _ (mem v) ⟨b,bp,bd.trans (sub v)⟩

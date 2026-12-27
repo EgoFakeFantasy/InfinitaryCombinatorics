@@ -14,8 +14,8 @@ noncomputable section
 variable {Λ : Type} [LinearOrder Λ]
 open Cardinal
 
-namespace MeasureAt
-variable {κ : Cardinal.{0}} (M : MeasureAt κ) [OrderBot (Stage κ)]
+namespace Hull
+variable {κ : Cardinal.{0}} (M : Hull κ) [OrderBot (Stage κ)]
 
 structure Link (r : M.Star) (p : Iter M.W) : Prop where
   old : ∀ i, M.diag i ∈ p.supp ↔ i ∈ r.base.supp
@@ -84,7 +84,7 @@ theorem le_iff (u : M.Link r p) (v : M.Link t q) : r ≤ t ↔ p ≤ q :=
   ⟨u.mono v,u.reflect v⟩
 
 end Link
-end MeasureAt
+end Hull
 
 end
 end InfinitaryCombinatorics.Formalizations.CHBracket.Cubical

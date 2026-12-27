@@ -15,11 +15,13 @@ noncomputable section
 variable {Λ : Type} [LinearOrder Λ]
 open Cardinal
 
-namespace MeasureAt
-variable {κ : Cardinal.{0}} (M : MeasureAt κ) [OrderBot (Stage κ)]
+namespace Hull
+variable {κ : Cardinal.{0}} (M : Hull κ) [OrderBot (Stage κ)]
 
 open HistoryBlock Family
 variable {M} {η : OmegaOne}
+
+variable [M.Prepared] [M.Replacements] [M.Levels]
 
 namespace Game
 variable (G : Game M)
@@ -35,42 +37,57 @@ structure Valid (G : Game M) (η : OmegaOne) (p : Past η G.Move) (w : G.Move) :
   link : ∀ i, G.linked (p i).vertex w.vertex
   update : ∀ j > η, G.answersAll w.vertex (w.post j) ∧
     ∀ r ∈ (w.post j).parts, G.starts j r ∧ StageOK j (G.history p j) r True
+  bounded : ∃ D, Covered D ∧ ∀ j > η, G.Placed D (w.post j)
 
-theorem pre {p : Past η G.Move} (old : ∀ i : Iio η, G.Valid i.val (CHBracket.earlier p i) (p i))
-    (j : OmegaOne) (le : η ≤ j) : ∃ W : G.Pre, Ready j (G.history p j) (G.starts j) W := by
+variable [M.Arrays] [M.Basic] [M.Requests]
+
+theorem pre {p : Past η G.Move} (old : ∀ i : Iio η, G.Valid i.val (CHBracket.earlier p i) (p i)) :
+    ∃ D, Covered D ∧ ⊥ ∈ D ∧ ∀ j ≥ η,
+      ∃ W : G.Pre, Ready j (G.history p j) (G.starts j) W ∧ G.Shielded D W := by
+  have : Countable (Iio η) := (pred_countable η).to_subtype
+  choose C c k using fun i => (old i).bounded
+  obtain ⟨B,b,u⟩ := bounded_goals G.p G.goals G.dense
+  let D : Set M.W := range M.diag ∪ (B ∪ ⋃ i, C i)
+  have diag : range M.diag ⊆ D := subset_union_left
+  have zero : (⊥ : M.W) ∈ D := diag (mem_range_self ⊥)
+  refine ⟨D,covered_diag.union (b.union (covered_union C c)),zero,fun j le => ?_⟩
   have lt (i : Iio η) := (mem_Iio.mp i.property).trans_le le
-  exact HistoryBlock.prepare le
-    (fun i r hr => ((old i).update j (lt i)).2 r hr |>.2)
-    (G.starts_down j) (G.dense j)
-    (fun i r hr => (((old i).update j (lt i)).2 r hr).1)
+  have bounds : EarlierWithin (tailSpec diag) (G.history p j) := by
+    intro i t ht
+    exact controlled_tail diag ((k i j (lt i) _ ht).enlarge
+      ((subset_iUnion C i).trans (subset_union_right.trans subset_union_right)))
+  have fixed (a) (l : a ≤ G.p.base) :
+      ∃ q : M.Star, q.base ≤ a ∧ G.starts j q ∧ Within (tailSpec diag) q := by
+    obtain ⟨q,e,y,d⟩ := u j a l
+    exact ⟨q,e,y,controlled_tail diag (d.enlarge (subset_union_left.trans subset_union_right))⟩
+  obtain ⟨W,h,r⟩ := HistoryBlock.prepare le
+    (fun i t ht => ((old i).update j (lt i)).2 t ht |>.2)
+    (G.starts_down j) bounds fixed
+    (fun i t ht => (((old i).update j (lt i)).2 t ht).1)
+  exact ⟨W,h,fun t m => ⟨controlled_join diag (r t m).1,(r t m).2⟩⟩
+
+variable [HasHulls κ] [M.Signals] [M.EdgeMap] [M.Logic] [M.FiniteLists] [M.Codes]
 
 theorem stage (η : OmegaOne) (p : Past η G.Move)
     (old : ∀ i : Iio η, G.Valid i.val (CHBracket.earlier p i) (p i)) : ∃ w, G.Valid η p w := by
-  have preAll (j : OmegaOne) : ∃ W : G.Pre, η ≤ j →
-      Ready j (G.history p j) (G.starts j) W := by
-    by_cases l : η ≤ j
-    · obtain ⟨W,e⟩ := G.pre old j l
-      exact ⟨W,fun _ => e⟩
-    have ne : Nonempty G.Pre := Block.one (t := (G.p,(∅,0))) rfl
-    exact ⟨ne.some,fun e => (l e).elim⟩
-  choose W hw using preAll
-  let L (j : OmegaOne) (i : Stage κ) := η < j → G.eligible (W j) i
-  have many (j) : ∀ᶠ i in M.U, L j i := by
-    by_cases l : η < j
-    · exact (G.lots (hw j l.le)).mono fun _ e _ => e
-    exact Eventually.of_forall fun _ h => (l h).elim
-  have size : #OmegaOne < κ := (mk_ord_toType ℵ₁).trans_lt M.large
-  obtain ⟨v,hit,link,e⟩ := G.reflect (hw η le_rfl) (fun i => (p i).vertex)
-    (fun i => ((old i).update η i.property).1) (M.meet size many)
-  have after (j : OmegaOne) : ∃ t : G.Post, η < j → G.answersAll v t ∧
+  obtain ⟨D,c,z,u⟩ := G.pre old
+  obtain ⟨A,ha,_⟩ := u η le_rfl
+  choose W ready shield using fun j : Ioi η => u j.val (mem_Ioi.mp j.property).le
+  have size : #(Ioi η) < κ :=
+    (mk_subtype_le _).trans_lt ((mk_ord_toType ℵ₁).trans_lt M.large)
+  obtain ⟨many,E,s,solve⟩ := G.lots size W c z shield fun j t ht => (ready j t ht).1.1
+  obtain ⟨v,hit,link,e⟩ := G.reflect ha (fun i => (p i).vertex)
+    (fun i => ((old i).update η i.property).1) many
+  have after (j : OmegaOne) : ∃ t : G.Post, η < j → G.Placed E t ∧ G.answersAll v t ∧
       ∀ r ∈ t.parts, G.starts j r ∧ StageOK j (G.history p j) r True := by
     by_cases l : η < j
-    · obtain ⟨t,h⟩ := G.advance (hw j l.le) hit (fun x m => e x m j l)
+    · let a : Ioi η := ⟨j,l⟩
+      obtain ⟨t,h⟩ := G.advance (ready a) hit (fun x m => e x m a) (solve a)
       exact ⟨t,fun _ => h⟩
     have ne : Nonempty G.Post := Block.one (t := G.p) rfl
     exact ⟨ne.some,fun h => (l h).elim⟩
-  choose t u using after
-  exact ⟨⟨v,t⟩,hit,link,u⟩
+  choose t w using after
+  exact ⟨⟨v,t⟩,hit,link,fun j l => (w j l).2,E,s,fun j l => (w j l).1⟩
 
 theorem sequence : ∃ v : OmegaOne → G.V, (∀ η, G.attained η (v η)) ∧
     ∀ i j, i < j → G.linked (v i) (v j) := by
@@ -82,7 +99,7 @@ theorem sequence : ∃ v : OmegaOne → G.V, (∀ η, G.attained η (v η)) ∧
     fun i j l => (h j).link ⟨i,l⟩⟩
 
 end Game
-end MeasureAt
+end Hull
 
 end
 end InfinitaryCombinatorics.Formalizations.CHBracket.Cubical

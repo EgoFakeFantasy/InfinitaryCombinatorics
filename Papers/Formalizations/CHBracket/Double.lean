@@ -15,9 +15,11 @@ noncomputable section
 variable {Λ : Type} [LinearOrder Λ]
 open Cardinal
 
-namespace MeasureAt
-variable {κ : Cardinal.{0}} (M : MeasureAt κ) [OrderBot (Stage κ)]
+namespace Hull
+variable {κ : Cardinal.{0}} (M : Hull κ) [OrderBot (Stage κ)]
 open Forcing.Boolean Family Plan
+
+variable [M.Prepared] [M.Replacements] [M.Levels]
 
 def twice : BoundedLatticeHom (Stage κ → Stage κ → B κ) M.SquareB where
   toFun v := M.second (fun i => M.H (v i))
@@ -38,18 +40,15 @@ def twice : BoundedLatticeHom (Stage κ → Stage κ → B κ) M.SquareB where
 
 theorem marked (z : M.Square ⊤) (v : Stage κ → M.C)
     (h : ∀ᶠ i in M.U, cone (M.replace z i) ≤ v i) : cone z ≤ M.second v := by
-  have le : cone (M.mark z) ≤ (M.germ M.Star).lift v := by
-    apply ((M.germ M.Star).read _ v).mpr
-    have e : ∀ᶠ i in M.U, (M.germ M.Star).row (M.mark z) i = M.replace z i :=
-      Germ.coe_eq.mp (M.germ_row (M.mark z))
-    exact (e.and h).mono fun _ u => (congrArg cone u.1).le.trans u.2
+  have le : cone (M.mark z) ≤ M.upperTable.lift v := M.upperTable.write h
   have tag : cone z ≤ M.tower.π ⊤ (cone (M.mark z)) := M.tower.tag (i := ⊤) z
   exact tag.trans (OrderHomClass.mono (M.tower.π ⊤) le)
 
-theorem early (z : M.Square ⊤) {v : Stage κ → B κ} (h : cone z.left ≤ M.H v) :
+theorem early [M.Basic] (z : M.Square ⊤) {v : Stage κ → B κ} (good : M.Good v)
+    (h : cone z.left ≤ M.H v) :
     cone z ≤ M.twice (fun i _ => v i) := by
   refine M.marked z (fun i => M.H (fun _ => v i)) ?_
-  filter_upwards [(M.read _ _).mp h,M.replace_base z] with i k e
+  filter_upwards [(M.read _ good).mp h,M.replace_base z] with i k e
   rw [M.constant_event,M.base_iff,e]
   exact k
 
@@ -58,7 +57,7 @@ theorem late (z : M.Square ⊤) {v : Stage κ → B κ} (h : cone z.right ≤ M.
   M.marked z (fun _ => M.H v) (Eventually.of_forall fun i =>
     (cone_mono (M.replace_le z i)).trans h)
 
-end MeasureAt
+end Hull
 
 end
 end InfinitaryCombinatorics.Formalizations.CHBracket.Cubical

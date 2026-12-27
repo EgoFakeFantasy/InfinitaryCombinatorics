@@ -17,8 +17,8 @@ noncomputable section
 variable {Λ : Type} [LinearOrder Λ]
 open Cardinal
 
-namespace MeasureAt
-variable {κ : Cardinal.{0}} (M : MeasureAt κ) [OrderBot (Stage κ)]
+namespace Hull
+variable {κ : Cardinal.{0}} (M : Hull κ) [OrderBot (Stage κ)]
 open Forcing.Boolean Family Plan
 
 variable {M} (p : M.Star) (K : Coordinates M.Later) (L : Layout K.schedule)
@@ -29,7 +29,7 @@ def chosenPairs (b : Stage κ → Stage κ → B κ) (a : P κ) :=
   ∃ u : SelectionName (Stage κ) (B κ), ∀ α β, α < β → ∀ i j,
     cone a ⊓ u.cell α i ⊓ u.cell β j ≤ b i j
 
-theorem chosen_of_hits (z : Bits (B κ)) {a : P κ}
+theorem chosen_of_hits [M.Prepared] (z : Bits (B κ)) {a : P κ}
     (h : cone a ≤ cofinalHits p K L w z)
     (prev : ∀ α β, α < β → ∀ x ∈ (w α).parts, ∀ y ∈ (w β).parts,
       x.2 < y.2 ∧ cone x.1 ⊓ cone y.1 ≤ Edges p K b x.2 y.2) : chosenPairs b a := by
@@ -53,16 +53,19 @@ theorem chosen_of_hits (z : Bits (B κ)) {a : P κ}
   exact (le_inf edge (inf_le_inf (hx.trans inf_le_right) (hy.trans inf_le_right))).trans
     (edge_meets L _ _ _ _)
 
-theorem Palette.chosen (pal : Palette p K (M.twice b)) : ∃ a ≤ p.base, chosenPairs b a := by
+theorem Palette.chosen [HasHulls κ] [M.Prepared] [M.Basic] [M.Replacements] [M.Levels]
+    [M.Signals] [M.EdgeMap] [M.Logic] [M.Requests] [M.ClosedEvents] [M.Incidences] [M.Targets]
+    [M.Arrays] [M.Codes] [M.FiniteLists]
+    (pal : Palette p K (M.twice b)) (good : M.Grid b) : ∃ a ≤ p.base, chosenPairs b a := by
   obtain ⟨L⟩ := layout_exists K.fair
   obtain ⟨v,hv,freq⟩ := M.test_partition
-  let G : Game M := ⟨p,K,b,target p K L v,pal,target_dense p K L v hv⟩
+  let G : Game M := ⟨p,K,b,target p K L v,good,target_rows p K L v,pal,target_dense p K L v hv⟩
   obtain ⟨u,targets,pairs⟩ := G.sequence
   have aim : realizes p K L u v := fun η x m => (targets η x m).2
   obtain ⟨a,l,i,h⟩ := one_selector p K L u v hv freq aim
   exact ⟨a,l,chosen_of_hits p K L u b _ h pairs⟩
 
-end MeasureAt
+end Hull
 
 end
 end InfinitaryCombinatorics.Formalizations.CHBracket.Cubical

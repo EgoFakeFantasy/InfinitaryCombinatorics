@@ -4518,4 +4518,1764 @@ example : Consistent (YesMetaZFC.SetTheory.Theory.insert Object.allColors ZFC) :
 #print axioms Object.ProductModel.consistent
 #print axioms Object.independence
 #print axioms Object.question_undecided
+
+-- The quantifiers over the number of colours, the relation, the
+-- large subset and both witnesses all live inside the same structure.
+example {M : Structure.{1}} (I : kpair_convention_l.Interpretation M)
+    (w k c : M.Domain) : Object.AllFinite_d I w k c ↔
+    ∀ d, M.mem d w → (∃ e, M.mem e d) → ∀ R, Object.Paint_d I d c R →
+      ∃ A, M.MemberSubset A c ∧ M.Equinumerous I k A ∧
+      ∃ a, M.mem a d ∧ ∃ b, M.mem b d ∧ ∀ x, M.mem x A → ∀ y, M.mem y A →
+        x ≠ y → Object.Edge_d I R x y a ∨ Object.Edge_d I R x y b := Iff.rfl
+
+example {κ : Cardinal.{0}} (h : Nonempty (MeasureAt κ)) :
+    Consistent (Object.add Object.twoColors
+      (Object.add (Object.negate Object.strong) (Object.add Object.continuumTwo ZFC))) :=
+  Object.measurable_full h
+
+example : Derives ZF
+    ⟨.imp Object.twoColors.formula (.neg Object.strong.formula),
+      Object.twoColors.freeClosed,Object.strong.freeClosed⟩ := Object.finite_imp_zf
+
+example : Derives ZF (Object.implies Object.continuumTwo Object.notCH) :=
+  Object.continuum_imp
+
+example {κ : Cardinal.{0}} (h : Nonempty (MeasureAt κ)) :
+    Object.Splits (Object.add Object.continuumTwo ZFC) Object.twoColors ∧
+    Object.Splits (Object.add Object.notCH ZFC) Object.twoColors ∧
+    Object.Splits ZFC Object.twoColors := Object.measurable_finite_splits h
+
+#print axioms Object.LargeModels.complete
+#print axioms Object.all_finite
+#print axioms Object.measurable_full
+#print axioms Object.finite_imp_zf
+#print axioms Object.continuum_imp
+#print axioms Object.measurable_finite_splits
+
+-- Compare arbitrary presentations of the same countable support
+-- recursion at every cut, including the complete embeddings.
+example {Λ : Type} [LinearOrder Λ] [WellFoundedLT Λ] [OrderBot Λ]
+    (D : Λ → Type) [∀ i, Inhabited (D i)] (T : System.{0} (WithTop Λ))
+    (h : CS.Iterates T D) :
+    ∃ e : ∀ t, Forcing.Completion (Plan D t) ≃o T.BA t,
+      ∀ s t, ∀ l : s ≤ t, ∀ x,
+        e t (Plan.includeAt D l x) = T.incl l (e s x) := CS.compareCharts h
+
+-- Both name forcings are explicit, in the stated order.
+example {Λ : Type} [LinearOrder Λ] [WellFoundedLT Λ] [OrderBot Λ]
+    (D : Λ → Type) [∀ i, Inhabited (D i)] {i : Λ} {t : WithTop Λ}
+    (h : NextCut i t) :
+    ∃ e : Forcing.Completion (CollapseStep (Trees.Step (Plan D (↑i : WithTop Λ)))
+        OmegaOne (D i)) ≃o Forcing.Completion (Plan D t),
+      ∀ b : Forcing.Completion (Plan D (↑i : WithTop Λ)),
+        e (CollapseStep.projection.embed (Trees.Step.projection.embed b)) =
+          Plan.includeAt D h.lt.le b := ⟨Plan.nextIso h,Plan.next_commutes h⟩
+
+example {Λ : Type} [LinearOrder Λ] [WellFoundedLT Λ] [OrderBot Λ]
+    (D : Λ → Type) [∀ i, Inhabited (D i)] {t : WithTop Λ} (h : Plan.LimitCut t) :
+    ∃ e : Forcing.Completion (Plan.Threads D t) ≃o Forcing.Completion (Plan D t),
+      ∀ (v : Plan.Threads D t) (i : Iio t),
+        Forcing.project (Plan.includeAt D (mem_Iio.mp i.property).le)
+          (e (Forcing.cone v)) = v.val i := ⟨Plan.limitIso h,Plan.limit_projects h⟩
+
+-- The actual check names of the ground ordinals are fixed.
+open Forcing.Boolean in
+example {κ : Cardinal.{0}} [OrderBot (Stage κ)] (m : MeasureAt κ)
+    (T : System.{0} (WithTop (Stage κ))) (h : CS.Iterates T (@Chip (Stage κ) _)) :
+    Nontrivial (T.BA ⊤) ∧
+    Object.atValue (A := T.BA ⊤) (ordName (ℵ₁ : Cardinal).ord) (ordName κ.ord) = ⊤ ∧
+    (∀ C : Type, Finite C → Nonempty C → BooleanTwo (Stage κ) (T.BA ⊤) C) ∧
+    sentence (T.BA ⊤) Object.fullCountermodel = ⊤ := Object.iteration_result m T h
+
+#print axioms Plan.next_commutes
+#print axioms Plan.limit_projects
+#print axioms CS.charts
+#print axioms CS.compatibleIso
+#print axioms Object.iteration_exists
+#print axioms Object.iteration_result
+
+-- The reverse direction uses an actual homogeneous subset of exact size.
+open Forcing.Boolean in
+example {M : Structure.{1}} (I : kpair_convention_l.Interpretation M)
+    (z : M.Models ZFC) {w k c R} (hw : M.IsOmega w) (hk : FirstUncountable_d I w k)
+    (hc : NextCard_d I k c) (h : Object.CH_d I) (paint : Object.Paint_d I w c R) :
+    ∃ A, M.MemberSubset A c ∧ M.Equinumerous I k A ∧ ∃ n, M.mem n w ∧
+      ∀ x, M.mem x A → ∀ y, M.mem y A → x ≠ y → Object.Edge_d I R x y n :=
+  Object.ch_homogeneous I z hw hk hc h paint
+
+example : Derives ZFC (Object.implies Object.strong Object.notCH) :=
+  Object.strong_imp_notCH
+example : Derives ZFC (Object.implies Object.ch Object.twoColors) :=
+  Object.ch_imp_finite
+example : Derives ZF
+    (Object.iffSentence Object.ch (ch_sentence_l kpair_convention_l)) :=
+  Object.native_ch_zf
+
+example {κ : Cardinal.{0}} (h : Nonempty (MeasureAt κ)) :
+    Object.Splits (ZFC_not_CH kpair_convention_l) Object.strong :=
+  Object.native_notCH_splits h
+
+example {κ : Cardinal.{0}} (h : Nonempty (MeasureAt κ)) :
+    Object.Splits ZFC (Object.iffSentence Object.notCH Object.strong) :=
+  Object.equivalence_splits h
+
+-- Sharpness uses a single colouring and exactly two distinct labels.
+open Forcing.Boolean in
+example {M : Structure.{1}} (I : kpair_convention_l.Interpretation M) :
+    Object.Binary_d I ↔ ∃ w k c, M.IsOmega w ∧ FirstUncountable_d I w k ∧
+      NextCard_d I k c ∧ ∃ d, M.mem d w ∧
+        (∃ a, M.mem a d ∧ ∃ b, M.mem b d ∧ a ≠ b ∧ ∀ n, M.mem n d → n = a ∨ n = b) ∧
+        ∃ R, Object.Paint_d I d c R ∧ ∀ A, M.MemberSubset A c →
+          M.Equinumerous I k A → ∀ n, M.mem n d →
+            ∃ x, M.mem x A ∧ ∃ y, M.mem y A ∧ x ≠ y ∧ Object.Edge_d I R x y n := Iff.rfl
+
+example : Derives ZFC (Object.iffSentence Object.binaryStrong Object.notCH) :=
+  Object.binary_iff_notCH
+
+example {κ : Cardinal.{0}} (h : Nonempty (MeasureAt κ)) :
+    Consistent (Object.add Object.binaryStrong (Object.add Object.twoColors
+      (Object.add (Object.negate Object.strong) (Object.add Object.continuumTwo ZFC)))) :=
+  Object.measurable_sharp h
+
+#print axioms Object.ch_homogeneous
+#print axioms Object.strong_imp_notCH
+#print axioms Object.ch_imp_finite
+#print axioms Object.native_ch_zf
+#print axioms Object.native_notCH_splits
+#print axioms Object.question_iff_equivalence
+#print axioms Object.equivalence_splits
+#print axioms Object.binary_iff_notCH
+#print axioms Object.measurable_sharp
+#print axioms Object.IterationConclusion.binary
+#print axioms Object.IterationConclusion.residues
+
+-- Over bare ZFC the CH model suffices for the opposite sign.
+-- None of the following statements has a large cardinal hypothesis.
+example : Object.Splits ZFC Object.strong ∧ Object.Splits ZFC Object.twoColors ∧
+    Object.Splits ZFC Object.binaryStrong := Object.over_zfc
+
+example : Consistent (Object.add Object.strong (ZFC_not_CH kpair_convention_l)) :=
+  Object.positive_background.2.1
+
+example : ¬ Derives ZFC (Object.negate Object.question) :=
+  Object.positive_question.2.1
+
+#print axioms Object.over_zfc
+#print axioms Object.positive_background
+#print axioms Object.positive_question
+
+-- A colouring is now an actual set function. Its domain is exactly
+-- the collection of unordered pairs of distinct vertices.
+open Forcing.Boolean in
+example {M : Structure.{1}} (I : kpair_convention_l.Interpretation M)
+    (d k c : M.Domain) : Object.Unordered.Spectrum_d I d k c ↔
+    ∃ E, (∀ u, M.mem u E ↔
+      ∃ x, M.mem x c ∧ ∃ y, M.mem y c ∧ x ≠ y ∧ ∀ z, M.mem z u ↔ z = x ∨ z = y) ∧
+      ∃ F, M.IsSetFunctionFromTo I F E d ∧
+        ∀ A, M.MemberSubset A c → M.Equinumerous I k A → ∀ n, M.mem n d →
+          ∃ u, M.mem u E ∧ M.MemberSubset u A ∧ M.PairMember I u n F := Iff.rfl
+
+example : Derives ZF
+    (Object.iffSentence Object.Unordered.question Object.question) :=
+  Object.Unordered.conversions.2.2.2
+
+example {κ : Cardinal.{0}} (h : Nonempty (MeasureAt κ)) :
+    Object.Splits (Object.add Object.continuumTwo ZFC) Object.Unordered.strong ∧
+    Object.Splits (ZFC_not_CH kpair_convention_l) Object.Unordered.strong ∧
+    Object.Splits ZFC (Object.implies (not_ch_sentence_l kpair_convention_l)
+      Object.Unordered.strong) := Object.Unordered.independence h
+
+example {κ : Cardinal.{0}} (h : Nonempty (MeasureAt κ)) :
+    Consistent (Object.add Object.Unordered.binary (Object.add Object.Unordered.finite
+      (Object.add (Object.negate Object.Unordered.strong)
+        (Object.add Object.continuumTwo ZFC)))) := Object.Unordered.sharp h
+
+open Forcing.Boolean in
+example {κ : Cardinal.{0}} [OrderBot (Stage κ)] (m : MeasureAt κ)
+    (T : System.{0} (WithTop (Stage κ))) (h : CS.Iterates T (@Chip (Stage κ) _)) :
+    Nontrivial (T.BA ⊤) ∧ Object.Unordered.atPairs (A := T.BA ⊤)
+      (ordName (ℵ₁ : Cardinal).ord) (ordName κ.ord) = ⊤ := Object.Unordered.iteration m T h
+
+#print axioms Object.Unordered.conversions
+#print axioms Object.Unordered.independence
+#print axioms Object.Unordered.sharp
+#print axioms Object.Unordered.iteration
+
+-- Exact agreement with the small graph universe. All native subsets
+-- and all native maps on the presented sets are represented there.
+open Constructible.Universe in
+example : V.{0}.SatisfiesSentence Object.Unordered.question ↔
+    (𝔠 ≠ (ℵ₁ : Cardinal.{0}) → ¬ BracketArrow.{0} (Order.succ ℵ₁) ℵ₁ ℵ₀) :=
+  Native.literal
+
+open Constructible.Universe in
+example : V.{0}.SatisfiesSentence Object.Unordered.finite ↔
+    ∀ d : ℕ, 0 < d → TwoBound OmegaTwo (Fin d) ℵ₁ :=
+  Native.literal_finite
+
+open Constructible.Universe in
+example : V.{0}.SatisfiesSentence Object.Unordered.binary ↔
+    ¬ BracketArrow.{0} (Order.succ ℵ₁) ℵ₁ 2 := Native.literal_binary
+
+open Constructible.Universe in
+example : V.{0}.SatisfiesSentence Object.continuumTwo ↔
+    (𝔠 : Cardinal.{0}) = Order.succ ℵ₁ := Native.continuum_two
+
+example (κ : Cardinal.{0}) :
+    YesMetaZFC.SetTheory.LargeCardinal.Measurable_d Native.I (Native.Measures.base κ) ↔
+      Nonempty (MeasureAt κ) := Native.measurable_iff κ
+
+open Constructible.Universe in
+example : V.{0}.SatisfiesSentence Native.hasMeasure ↔ ∃ κ, Nonempty (MeasureAt κ) :=
+  Native.measure_sentence
+
+#print axioms Native.literal
+#print axioms Native.literal_finite
+#print axioms Native.literal_binary
+#print axioms Native.binary_threshold
+#print axioms Native.measurable_iff
+#print axioms Native.independence
+
+-- The subset and the residue are chosen before the quotient.
+open Constructible.Universe in
+example : V.{0}.SatisfiesSentence Object.Unordered.missingClass ↔
+    ∀ f : PairColoring OmegaTwo ℕ, ∃ s : Set OmegaTwo, #s = ℵ₁ ∧
+      ∃ r : Fin 3, ∀ q : ℕ, f.Omits s (3*q+r.val) := Native.literal_residues
+
+example : Derives ZF (Object.implies Object.Unordered.finite Object.Unordered.missingClass) ∧
+    Derives ZF (Object.implies Object.Unordered.missingClass
+      (Object.negate Object.Unordered.strong)) :=
+  ⟨Object.Unordered.finite_imp_class,Object.Unordered.class_imp_negative⟩
+
+example : Derives ZFC (Object.implies Object.Unordered.strong
+      (not_ch_sentence_l kpair_convention_l)) ∧
+    Derives ZFC (Object.iffSentence Object.Unordered.binary
+      (not_ch_sentence_l kpair_convention_l)) :=
+  ⟨Object.Unordered.reverse_ch,Object.Unordered.threshold⟩
+
+example {κ : Cardinal.{0}} (h : Nonempty (MeasureAt κ)) :
+    Consistent (Object.add Object.Unordered.missingClass
+      (Object.add Object.Unordered.binary (Object.add Object.Unordered.finite
+        (Object.add (Object.negate Object.Unordered.strong)
+          (Object.add Object.continuumTwo ZFC))))) := Object.Unordered.counterexample h
+
+open Forcing.Boolean in
+example {κ : Cardinal.{0}} [OrderBot (Stage κ)] (m : MeasureAt κ)
+    (T : System.{0} (WithTop (Stage κ))) (h : CS.Iterates T (@Chip (Stage κ) _)) :
+    sentence (T.BA ⊤) Object.Unordered.missingClass = ⊤ :=
+  Object.Unordered.iteration_class (Object.iteration_result m T h)
+
+#print axioms Object.Unordered.finite_imp_class
+#print axioms Object.Unordered.class_imp_negative
+#print axioms Object.Unordered.reverse_ch
+#print axioms Object.Unordered.threshold
+#print axioms Object.Unordered.counterexample
+#print axioms Object.Unordered.iteration_class
+#print axioms Native.literal_residues
+
+-- A single subset parameter. Closure is for actual sequences of
+-- every shorter ordinal length, with literal agreement on subsets of κ.
+example {κ : Cardinal.{0}} : IsStronglyRamsey κ ↔
+    ℵ₀ < κ ∧ ∀ x : ZFSet.{0}, x ⊆ κ.ord.toZFSet →
+      ∃ C : Ramsey.Witness κ, x ∈ C.W.U := Iff.rfl
+
+example {κ : Cardinal.{0}} (C : Ramsey.Witness κ) :
+    C.W.U.card = κ ∧ κ.ord.toZFSet ∈ C.W.U ∧
+      (∀ (i : Stage κ) (f : Set.Iio i → ZFSet.{0}), (∀ a, f a ∈ C.W.U) →
+        ZFSet.range (fun a => ZFSet.pair (Ramsey.idx a.val) (f a)) ∈ C.W.U) ∧
+      (∀ i : Stage κ, C.e.j (Ramsey.idx i) = Ramsey.idx i) ∧
+      κ.ord.toZFSet ∈ C.e.j κ.ord.toZFSet ∧
+      ∀ x : ZFSet.{0}, x ⊆ κ.ord.toZFSet → (x ∈ C.W.U ↔ x ∈ C.V.U) :=
+  ⟨C.size,C.base,C.closed,C.fixed,C.moves,C.preserves⟩
+
+example {κ : Cardinal.{0}} (h : IsStronglyRamsey κ) :
+    κ.IsInaccessible ∧ ∀ D : Set (Operation κ), #D ≤ κ → ∃ M : Hull κ,
+      ∀ d ∈ D, ∀ f : ℕ → Stage κ → Stage κ, (∀ n, f n ∈ M.S) →
+        (fun i => d (fun n => f n i)) ∈ M.S :=
+  ⟨h.hasHulls.inaccessible,h.hasHulls.enough⟩
+
+example {κ : Cardinal.{0}} (h : IsStronglyRamsey κ) [OrderBot (Stage κ)]
+    {Y : Type} [Nonempty Y] [Finite Y] (v : ColorName (Stage κ) (B κ) Y)
+    (b : B κ) (hb : b ≠ ⊥) :
+    ∃ d ≤ b, d ≠ ⊥ ∧ ∃ u : SelectionName (Stage κ) (B κ), ∃ a c : Y,
+      ∀ α β, α ≠ β → ∀ i j,
+        d ⊓ u.cell α i ⊓ u.cell β j ≤ v.cell i j a ⊔ v.cell i j c :=
+  Object.ramsey_two h v b hb
+
+example {κ : Cardinal.{0}} (h : IsStronglyRamsey κ) :
+    ¬ Derives ZFC Object.question ∧
+    ¬ Derives ZFC ⟨.neg Object.question.formula,Object.question.freeClosed⟩ :=
+  Object.ramsey_undecided h
+
+example {κ : Cardinal.{0}} (h : IsStronglyRamsey κ) :
+    Object.Splits (Object.add Object.continuumTwo ZFC) Object.strong ∧
+    Object.Splits (Object.add Object.notCH ZFC) Object.strong ∧
+    Object.Splits ZFC Object.question :=
+  Object.ramsey_independence h
+
+#print axioms Cubical.Ramsey.graphs
+#print axioms Cubical.Ramsey.Measured.Prepared.trace
+#print axioms Cubical.IsStronglyRamsey.hasHulls
+#print axioms Object.ramsey_two
+#print axioms Object.ramsey_independence
+#print axioms Object.ramsey_undecided
+
+example {κ : Cardinal.{0}} (h : IsStronglyRamsey κ) :
+    Consistent (Object.add Object.twoColors
+      (Object.add (Object.negate Object.strong) (Object.add Object.continuumTwo ZFC))) :=
+  Object.ramsey_full h
+
+example {κ : Cardinal.{0}} (h : IsStronglyRamsey κ) :
+    Object.Splits (Object.add Object.continuumTwo ZFC) Object.twoColors ∧
+    Object.Splits (Object.add Object.notCH ZFC) Object.twoColors ∧
+    Object.Splits ZFC Object.twoColors := Object.ramsey_finite_splits h
+
+#print axioms Object.ramsey_full
+#print axioms Object.ramsey_finite_splits
+
+example {κ : Cardinal.{0}} [OrderBot (Stage κ)] (m : IsStronglyRamsey κ)
+    (T : System.{0} (WithTop (Stage κ))) (h : CS.Iterates T (@Chip (Stage κ) _)) :
+    Object.IterationConclusion κ (T.BA ⊤) := Object.ramsey_iteration m T h
+
+#print axioms Object.ramsey_iteration
+
+example {κ : Cardinal.{0}} (h : IsStronglyRamsey κ) :
+    Consistent (Object.add Object.binaryStrong (Object.add Object.twoColors
+      (Object.add (Object.negate Object.strong) (Object.add Object.continuumTwo ZFC)))) :=
+  Object.ramsey_sharp h
+
+example {κ : Cardinal.{0}} (h : IsStronglyRamsey κ) :
+    Object.Splits ZFC (Object.iffSentence Object.notCH Object.strong) :=
+  Object.ramsey_equivalence h
+
+example {κ : Cardinal.{0}} (h : IsStronglyRamsey κ) :
+    Object.Splits (ZFC_not_CH kpair_convention_l) Object.strong := Object.ramsey_native h
+
+#print axioms Object.ramsey_equivalence
+#print axioms Object.ramsey_sharp
+#print axioms Object.ramsey_native
+
+example {κ : Cardinal.{0}} (h : IsStronglyRamsey κ) :
+    Object.Splits (Object.add Object.continuumTwo ZFC) Object.Unordered.strong ∧
+    Object.Splits (ZFC_not_CH kpair_convention_l) Object.Unordered.strong ∧
+    Object.Splits ZFC Object.Unordered.question :=
+  Object.Unordered.ramsey_independence h
+
+example {κ : Cardinal.{0}} (h : IsStronglyRamsey κ) :
+    Consistent (Object.add Object.Unordered.missingClass
+      (Object.add Object.Unordered.binary (Object.add Object.Unordered.finite
+        (Object.add (Object.negate Object.Unordered.strong)
+          (Object.add Object.continuumTwo ZFC))))) := Object.Unordered.ramsey_counterexample h
+
+open Forcing.Boolean in
+example {κ : Cardinal.{0}} [OrderBot (Stage κ)] (m : IsStronglyRamsey κ)
+    (T : System.{0} (WithTop (Stage κ))) (h : CS.Iterates T (@Chip (Stage κ) _)) :
+    Nontrivial (T.BA ⊤) ∧ Object.Unordered.atPairs (A := T.BA ⊤)
+      (ordName (ℵ₁ : Cardinal).ord) (ordName κ.ord) = ⊤ ∧
+      sentence (T.BA ⊤) Object.Unordered.missingClass = ⊤ :=
+  Object.Unordered.ramsey_iteration m T h
+
+#print axioms Object.Unordered.ramsey_independence
+#print axioms Object.Unordered.ramsey_counterexample
+#print axioms Object.Unordered.ramsey_iteration
+
+-- The implication between the two hypotheses uses neither normality nor
+-- an elementary embedding supplied as an additional premise.
+example {κ : Cardinal.{0}} (h : IsMeasurable κ) :
+    ℵ₀ < κ ∧ ∀ x : ZFSet.{0}, x ⊆ κ.ord.toZFSet →
+      ∃ C : Ramsey.Witness κ, x ∈ C.W.U :=
+  h.stronglyRamsey
+
+example {κ : Cardinal.{0}} (m : MeasureAt κ) (x : ZFSet.{0})
+    (s : Set ZFSet.{0}) (size : #s ≤ Cardinal.lift.{1} κ)
+    (hx : x ∈ s) (trans : ∀ a ∈ s, ∀ b ∈ a, b ∈ s) :
+    ∃ C : Ramsey.Witness κ, x ∈ C.W.U :=
+  m.reflect x ⟨s,size,hx,trans⟩
+
+example {κ : Cardinal.{0}} (h : IsMeasurable κ) :
+    Consistent Object.Unordered.countertheory :=
+  Object.Unordered.ramsey_counterexample h.stronglyRamsey
+
+#print axioms Cubical.Ramsey.Reflection.Frame.los
+#print axioms Cubical.MeasureAt.reflect
+#print axioms Cubical.IsMeasurable.stronglyRamsey
+
+-- Only countable external closure and true internal sequences of subsets.
+example {κ : Cardinal.{0}} : Ramsey.SectionNine κ ↔
+    κ.IsInaccessible ∧ ∀ a : ZFSet.{0}, Ramsey.Reflection.Light κ a →
+      ∃ W : Ramsey.World, W.U.card = κ ∧ W.hasWellOrders ∧ a ∈ W.U ∧
+        κ.ord.toZFSet ∈ W.U ∧ ZFSet.vonNeumann κ.ord ∈ W.U ∧
+        (∀ f : ℕ → ZFSet.{0}, (∀ n, f n ∈ W.U) →
+          ZFSet.range (fun n : ℕ => ZFSet.pair (Ordinal.toZFSet n) (f n)) ∈ W.U) ∧
+        ∃ m : Ramsey.ModelMeasure W κ, m.Normal := Iff.rfl
+
+example {κ : Cardinal.{0}} {W : Ramsey.World} (m : Ramsey.ModelMeasure W κ) :
+    (∀ A ∈ m.large, Ramsey.subsetCode A ∈ W.U) ∧
+    (∀ (k : Stage κ) (v : Set.Iio k → Set (Stage κ)),
+      ZFSet.range (fun a => ZFSet.pair (Ramsey.idx a.val) (Ramsey.subsetCode (v a))) ∈ W.U →
+        (∀ i, v i ∈ m.large) → (⋂ i, v i) ∈ m.large) ∧
+    (∀ v : Stage κ → Set (Stage κ),
+      ZFSet.range (fun i => ZFSet.pair (Ramsey.idx i) (Ramsey.subsetCode (v i))) ∈ W.U →
+        Ramsey.subsetCode {i | v i ∈ m.large} ∈ W.U) :=
+  ⟨m.internal,m.complete,m.amenable⟩
+
+open Forcing.Boolean in
+example {κ : Cardinal.{0}} [OrderBot (Stage κ)] (a : Ramsey.SectionNine κ)
+    (T : System.{0} (WithTop (Stage κ))) (it : CS.Iterates T (@Chip (Stage κ) _)) :
+    (Nontrivial (T.BA ⊤) ∧ Object.exactValue (T.BA ⊤) κ = ⊤ ∧
+      (∀ C : Type, Finite C → Nonempty C → BooleanTwo (Stage κ) (T.BA ⊤) C) ∧
+      sentence (T.BA ⊤) Object.fullCountermodel = ⊤) ∧
+    Object.Unordered.atPairs (A := T.BA ⊤)
+      (ordName (ℵ₁ : Cardinal).ord) (ordName κ.ord) = ⊤ ∧
+    sentence (T.BA ⊤) Object.Unordered.missingClass = ⊤ :=
+  Object.Unordered.sectionNine a T it
+
+example {κ : Cardinal.{0}} (h : Ramsey.LocalMeasures κ) :
+    Consistent (Object.add Object.Unordered.missingClass
+      (Object.add Object.Unordered.binary (Object.add Object.Unordered.finite
+        (Object.add (Object.negate Object.Unordered.strong)
+          (Object.add Object.continuumTwo ZFC))))) := Object.Unordered.local_counterexample h
+
+example {κ : Cardinal.{0}} (h : Ramsey.SectionNine κ) :
+    Object.Splits (Object.add Object.continuumTwo ZFC) Object.Unordered.strong ∧
+    Object.Splits (ZFC_not_CH kpair_convention_l) Object.Unordered.strong ∧
+    Object.Splits ZFC Object.Unordered.question :=
+  (Object.Unordered.sectionNine_independence h).2
+
+#print axioms Cubical.Ramsey.SectionNine.hasHulls
+#print axioms Cubical.Ramsey.LocalMeasures.hasHulls
+#print axioms Object.Unordered.local_iteration
+#print axioms Object.Unordered.sectionNine_independence
+
+-- One common host at each chosen height and all subsets as parameters.
+example {κ : Cardinal.{0}} : Ramsey.OmegaOneRamsey κ ↔
+    ℵ₀ < κ ∧ ∀ ρ : Cardinal.{0}, ∃ θ > ρ, θ.IsRegular ∧
+      ∃ V : Ramsey.World, (∀ x, x ∈ V.U ↔ ∃ c < θ, Ramsey.Reflection.Light c x) ∧
+        ∀ A : ZFSet.{0}, A ⊆ κ.ord.toZFSet → ∃ M : Ramsey.Part V, M.X.card = κ ∧
+          M.Indexed κ ∧ A ∈ M.X ∧ M.closed ∧ Nonempty (M.Embedding κ) := Iff.rfl
+
+example {κ : Cardinal.{0}} {V : Ramsey.World} {M : Ramsey.Part V}
+    (s : M.Indexed κ) (J : M.Embedding κ) :
+    (∀ i : Stage κ, J.j (Ramsey.idx i) = Ramsey.idx i) ∧
+      κ.ord.toZFSet ∈ J.j κ.ord.toZFSet ∧
+    (∀ x : ZFSet.{0}, x ⊆ κ.ord.toZFSet → (x ∈ M.X ↔ x ∈ J.N.U)) ∧
+    (∀ x : ZFSet.{0}, x ⊆ κ.ord.toZFSet → (x ∈ M.W.U ↔ x ∈ J.N.U)) :=
+  ⟨J.fixed,J.moves,J.preserves,(J.seed s).preserves⟩
+
+example {κ : Cardinal.{0}} {V : Ramsey.World} {M : Ramsey.Part V}
+    (d : Ramsey.NormalFamily M.X κ) (s : M.Indexed κ) (u : ℵ₀ < κ) (c : M.closed) :
+    (d.measure s u).Normal ∧ WellFounded d.below ∧ M.W.omegaClosed :=
+  ⟨d.induced_normal s u,d.good s u c,s.omegaClosed u c⟩
+
+example {κ : Cardinal.{0}} (S : Ramsey.InternalPower.Source κ) :
+    S.world.M.Models Ramsey.Minus ∧
+    (∀ i : Stage κ, S.j (Ramsey.idx i) = Ramsey.idx i) ∧
+    S.collapse S.diag = κ.ord.toZFSet ∧ κ.ord.toZFSet ∈ S.j κ.ord.toZFSet ∧
+    ∀ x : ZFSet.{0}, x ⊆ κ.ord.toZFSet → (x ∈ S.W.U ↔ x ∈ S.world.U) :=
+  ⟨S.world.theory,S.fixed,S.diagonal,S.moves,S.seed.preserves⟩
+
+example {κ : Cardinal.{0}} :
+    (Ramsey.OmegaOneRamsey κ ↔ Ramsey.OmegaOneRamseyFilter κ) ∧
+    (Ramsey.OmegaOneRamseyFilter κ → Ramsey.SectionNine κ) ∧
+    (Ramsey.OmegaOneRamsey κ → Ramsey.SectionNine κ) ∧
+    (IsStronglyRamsey κ → Ramsey.SectionNine κ) :=
+  ⟨Ramsey.omegaOne_iff_filter,Ramsey.OmegaOneRamseyFilter.sectionNine,
+    Ramsey.OmegaOneRamsey.sectionNine,Ramsey.sectionNine_of_strong⟩
+
+example {κ : Cardinal.{0}} (h : IsMeasurable κ) :
+    IsStronglyRamsey κ ∧ Ramsey.OmegaOneRamsey κ ∧ Ramsey.OmegaOneRamseyFilter κ ∧
+      Ramsey.FilterReflection κ ∧ Ramsey.SectionNine κ ∧ Ramsey.LocalMeasures κ :=
+  h.all_sources
+
+open Forcing.Boolean in
+example {κ : Cardinal.{0}} [OrderBot (Stage κ)] (a : Ramsey.OmegaOneRamsey κ)
+    (T : System.{0} (WithTop (Stage κ))) (it : CS.Iterates T (@Chip (Stage κ) _)) :
+    (Nontrivial (T.BA ⊤) ∧ Object.exactValue (T.BA ⊤) κ = ⊤ ∧
+      (∀ C : Type, Finite C → Nonempty C → BooleanTwo (Stage κ) (T.BA ⊤) C) ∧
+      sentence (T.BA ⊤) Object.fullCountermodel = ⊤) ∧
+    Object.Unordered.atPairs (A := T.BA ⊤)
+      (ordName (ℵ₁ : Cardinal).ord) (ordName κ.ord) = ⊤ ∧
+    sentence (T.BA ⊤) Object.Unordered.missingClass = ⊤ :=
+  Object.Unordered.omegaOne_iteration a T it
+
+example {κ : Cardinal.{0}} (h : Ramsey.OmegaOneRamseyFilter κ) :
+    Consistent Object.Unordered.countertheory ∧
+    Object.Splits (Object.add Object.continuumTwo ZFC) Object.Unordered.strong ∧
+    Object.Splits (ZFC_not_CH kpair_convention_l) Object.Unordered.strong ∧
+    Object.Splits ZFC Object.Unordered.question :=
+  Object.Unordered.filter_independence h
+
+#print axioms Cubical.Ramsey.omegaOne_iff_filter
+#print axioms Cubical.Ramsey.InternalPower.Source.los
+#print axioms Cubical.Ramsey.sectionNine_of_strong
+#print axioms Cubical.Ramsey.OmegaOneRamsey.sectionNine
+#print axioms Cubical.IsMeasurable.all_sources
+#print axioms Native.all_sources
+#print axioms Object.Unordered.omegaOne_iteration
+#print axioms Object.Unordered.omegaOne_independence
+#print axioms Object.Unordered.filter_independence
+
+-- The domain consists of two-element sets and the spectrum is an ordinary image.
+open Constructible.Universe EdgeImages in
+example : V.{0}.SatisfiesSentence Object.Unordered.question ↔
+    (𝔠 ≠ (ℵ₁ : Cardinal.{0}) → ∃ f : {p : Set OmegaTwo // p.encard = 2} → ℕ,
+      ∀ A : Set OmegaTwo, #A = ℵ₁ → f '' {p | p.val ⊆ A} = Set.univ) :=
+  question_on_pairs
+
+open Constructible.Universe EdgeImages in
+example : V.{0}.SatisfiesSentence Object.Unordered.strong ↔
+    ∃ f : Edges OmegaTwo → ℕ, ∀ A : Set OmegaTwo, ¬ A.Countable →
+      f '' {p | p.val ⊆ A} = Set.univ :=
+  strong_on_uncountable
+
+open Constructible.Universe EdgeImages in
+example : V.{0}.SatisfiesSentence Object.Unordered.finite ↔
+    ∀ d : ℕ, 0 < d → ∀ f : Edges OmegaTwo → Fin d, ∃ A : Set OmegaTwo,
+      #A = ℵ₁ ∧ (f '' {p | p.val ⊆ A}).encard ≤ 2 :=
+  finite_on_pairs
+
+open Constructible.Universe EdgeImages in
+example : V.{0}.SatisfiesSentence Object.Unordered.binary ↔
+    ∃ f : Edges OmegaTwo → Bool, ∀ A : Set OmegaTwo,
+      #A = ℵ₁ → f '' {p | p.val ⊆ A} = Set.univ :=
+  binary_on_pairs
+
+open Constructible.Universe EdgeImages in
+example : V.{0}.SatisfiesSentence Object.Unordered.missingClass ↔
+    ∀ f : Edges OmegaTwo → ℕ, ∃ A : Set OmegaTwo, #A = ℵ₁ ∧
+      ∃ r : Fin 3, ∀ q : ℕ, 3*q+r.val ∉ f '' {p | p.val ⊆ A} :=
+  residues_on_pairs
+
+-- The two signs use the same two background assumptions.
+open Object in
+example {κ : Cardinal.{0}} (h : Nonempty (MeasureAt κ)) :
+    Consistent (add Unordered.question (add Unordered.strong
+      (add continuumTwo (ZFC_not_CH kpair_convention_l)))) ∧
+    Consistent (add (negate Unordered.question) (add Unordered.missingClass
+      (add Unordered.binary (add Unordered.finite (add (negate Unordered.strong)
+        (add continuumTwo (ZFC_not_CH kpair_convention_l))))))) ∧
+    Object.Splits (add continuumTwo (ZFC_not_CH kpair_convention_l)) Unordered.strong ∧
+    Object.Splits ZFC Unordered.question := Object.Joint.measurable h
+
+open Forcing.Boolean in
+example {κ : Cardinal.{0}} [OrderBot (Stage κ)] (m : MeasureAt κ)
+    (T : System.{0} (WithTop (Stage κ))) (it : CS.Iterates T (@Chip (Stage κ) _)) :
+    ∀ b : T.BA ⊤, b ≠ ⊥ →
+      ∃ U : Point (T.BA ⊤), U.holds b ∧ U.model.Models Object.Joint.negative :=
+  (Object.Joint.all_presentations m T it).2.2.2
+
+#print axioms EdgeImages.uncountable_iff
+#print axioms EdgeImages.question_on_pairs
+#print axioms EdgeImages.strong_on_uncountable
+#print axioms EdgeImages.finite_on_pairs
+#print axioms EdgeImages.binary_on_pairs
+#print axioms EdgeImages.residues_on_pairs
+#print axioms Object.Joint.every_point
+#print axioms Object.Joint.all_presentations
+#print axioms Object.Joint.measurable
+#print axioms Object.Joint.answer
+
+-- One source and two actual set-generic extensions with the same ordinals.
+section
+open CountableModels CountableModels.SetForcing Cubical.Ramsey
+open Cubical.Ramsey.Axiomatization Object
+
+example {κ : Cardinal.{0}} : IsStronglyRamsey κ ↔ StrongMeasure κ :=
+  stronglyRamsey_iff_measure
+
+example {κ : Cardinal.{0}} : IsStronglyRamsey κ ↔ Supply κ (ClosedBelow κ) :=
+  stronglyRamsey_iff_supply
+
+example (U : ZFSet.{0}) : Model_d CountableModels.sets U ↔ ∃ W : World, W.U = U :=
+  model_iff U
+
+example : InfinitaryCombinatorics.Constructible.Universe.V.{0}.SatisfiesSentence
+    hasStronglyRamsey ↔ ∃ κ : Cardinal.{0}, IsStronglyRamsey κ := Joint.stronglyRamsey_sentence
+
+example {κ : Cardinal.{0}} (h : IsStronglyRamsey κ) :
+    ∃ G M N : TransitiveModel, G.model.Models ZFC ∧
+      G.model.Models (add hasStronglyRamsey ZFC) ∧
+      Extends G M ∧ Extends G N ∧ Over G M ∧ Over G N ∧
+      M.model.Models Joint.positive ∧ N.model.Models Joint.negative ∧
+      ∀ x : ZFSet.{0}, x.IsOrdinal → (x ∈ M.V ↔ x ∈ N.V) := Joint.ground_and_extensions h
+
+example {κ : Cardinal.{0}} (h : IsStronglyRamsey κ) :
+    Consistent Joint.positive ∧ Consistent Joint.negative ∧
+      Object.Splits Joint.common Unordered.strong ∧ Object.Splits ZFC Unordered.question := Joint.stronglyRamsey h
+
+example {κ : Cardinal.{0}} (h : SectionNine κ) :
+    Joint.Extensions ZFC := Joint.generic_sectionNine h
+
+open Forcing.Boolean in
+example {κ : Cardinal.{0}} [OrderBot (Stage κ)] (m : IsStronglyRamsey κ)
+    (T : System.{0} (WithTop (Stage κ))) (it : CS.Iterates T (@Chip (Stage κ) _)) :
+    Unordered.Bound κ (T.BA ⊤) ∧ (∀ φ, Joint.negative φ → Forcing.Boolean.sentence (T.BA ⊤) φ = ⊤) ∧
+      ∀ b : T.BA ⊤, b ≠ ⊥ →
+        ∃ U : Point (T.BA ⊤), U.holds b ∧ U.model.Models Joint.negative :=
+  Joint.stronglyRamsey_presentations T it m
+
+#print axioms InternalPower.Source.diagram
+#print axioms InternalPower.Source.product_los
+#print axioms InternalPower.Source.transfer
+#print axioms Realized.stages
+#print axioms Supply.shared
+#print axioms CountableModels.SetForcing.Linked.extends_ground
+#print axioms Joint.stronglyRamsey_sentence
+#print axioms Joint.ground_and_extensions
+#print axioms Joint.strong_answer
+end
+
+-- The forcing relation, order witnesses and syntactic transfers.
+section
+open CountableModels CountableModels.SetForcing Cubical.Ramsey
+open Cubical.Ramsey.Axiomatization Object Forcing.Boolean
+
+example {A : Type} [CompleteBooleanAlgebra A] (s : Sentence) (p : A) (n : p ≠ ⊥) :
+    YesMetaZFC.Model.Forcing.Internal.Forces_d CountableModels.sets
+      (SetForcing.carrier A) (SetForcing.order A) (SetForcing.carrier A) s.formula
+      ⟨Fin.elim0,fun _ => SetForcing.carrier A⟩ (labels A p) ↔ p ≤ Forcing.Boolean.sentence A s :=
+  force_iff s n
+
+example (s : Sentence) : Consistent (add (forceable s) ZFC) → Consistent (add s ZFC) :=
+  SetForcing.consistency
+
+example : InfinitaryCombinatorics.Constructible.Universe.V.{0}.SatisfiesSentence
+    (implies hasStronglyRamsey (Joint.both
+      (forceable (Joint.both continuumTwo Unordered.strong))
+      (forceable (Joint.both continuumTwo Unordered.finite)))) := Joint.strong_forces
+
+example (h : Consistent (add (forceable (Joint.both continuumTwo Unordered.finite)) ZFC)) :
+    Consistent Joint.positive ∧ Consistent Joint.negative ∧
+      Object.Splits Joint.common Unordered.strong ∧ Object.Splits ZFC Unordered.question :=
+  Joint.syntactic h
+
+example {κ : Cardinal.{0}} (h : IsStronglyRamsey κ) :
+    Consistent (add Joint.alternatives Joint.strongTheory) ∧
+    (∃ G Y N : Structure.{1}, (∃ e : ℕ → G.Domain, Function.Surjective e) ∧
+      G.Models Joint.strongTheory ∧ G.Models ZFC ∧ GenericExtension G Y ∧ GenericExtension G N ∧
+      Y.Models Joint.positive ∧ N.Models Joint.negative) ∧ Joint.Separation :=
+  Joint.strong_fork h
+
+#print axioms SetForcing.Poset.comparison
+#print axioms SetForcing.force_iff
+#print axioms SetForcing.consistency
+#print axioms Joint.strong_forces
+#print axioms Joint.syntactic
+#print axioms Joint.strong_fork
+end
+
+-- Arbitrary ground models and the pure source hypotheses.
+section
+open Cubical.Ramsey Cubical.Ramsey.Axiomatization Cubical.Ramsey.Relative
+open Object CountableModels CountableModels.SetForcing
+
+example : Derives ZFC Relative.inaccessibleConsequence := derive_inaccessible
+example : Derives ZFC Relative.reduction := derive_reduction
+example : Derives (add hasStronglyRamsey ZFC) hasSupply := Joint.derive_supply
+example : Consistent (add hasStronglyRamsey ZFC) → Consistent (add hasSupply ZFC) :=
+  Joint.consistent_supply
+
+example {M : Structure.{1}} (z : M.Models ZFC) {k : M.Domain} (s : StrongAt_d M k) :
+    let I := YesMetaZFC.SetTheory.InnerModel.kp_pair_l (ZF.modelsKP (ZFC.models_zf_l z))
+    M.IsRegularCardinal I k ∧ M.IsStrongLimitCardinal I k ∧
+      CountableSupply_d I k ∧ (∀ x, Light_d I k x →
+        ∃ V, V_d I k V ∧ ∃ U D, Source_d M U k ∧ M.mem V U ∧ M.mem x U ∧ Measure_d M k U D) := by
+  refine ⟨Relative.regular z s,Relative.strong_limit z s,weaken z (rich z s),?_⟩
+  intro x h
+  obtain ⟨V,b,W,v,m⟩ := with_rank z s h
+  exact ⟨V,b,W.U,W.D,W.src,v,m,W.meas⟩
+
+example : InfinitaryCombinatorics.Constructible.Universe.V.{0}.SatisfiesSentence hasSupply ↔
+    ∃ κ : Cardinal.{0}, SectionNine κ := Joint.supply_sentence
+
+example {κ : Cardinal.{0}} (h : SectionNine κ) :
+    Joint.Extensions (add hasSupply ZFC) := Joint.supply_extensions h
+
+example {κ : Cardinal.{0}} (h : IsStronglyRamsey κ) :
+    Joint.Extensions (add hasSupply (add Joint.alternatives (add hasStronglyRamsey ZFC))) :=
+  Joint.same_ground h
+
+#print axioms Relative.derive_inaccessible
+#print axioms Relative.derive_reduction
+#print axioms Relative.cover
+#print axioms Relative.with_rank
+#print axioms Joint.derive_supply
+#print axioms Joint.consistent_supply
+#print axioms Joint.supply_sentence
+#print axioms Joint.supply_forces
+#print axioms Joint.same_ground
+end
+
+-- The ground builds both transitive ultrapowers and all four maps.
+section
+open Cubical.Ramsey.Relative Cubical.Ramsey.Axiomatization
+open Object CountableModels.SetForcing
+
+example : Derives ZFC towers := derive_towers
+
+example {M : Structure.{1}} {k w : M.Domain} (W : Frame (S := M) k)
+    (o : M.IsOmega w) (c : OmegaClosed_d (S := M) W.U w) :
+    ∃ A : Power W.single, ∃ B : Power W.double, A.Diagram B := W.diagram o c
+
+example {M : Structure.{1}} {k : M.Domain} {W : Frame (S := M) k}
+    (A : Power W.single) (B : Power W.double) :
+    B.secondSeed = A.firstImage ∧
+    (∀ X, M.MemberSubset X k → (M.mem X W.U ↔ M.mem X A.U)) :=
+  ⟨A.second_eq B,fun _ m => A.same_subsets m⟩
+
+example (h : Consistent Joint.strongTheory) :
+    ∃ M : Structure.{1}, M.Models Joint.strongTheory ∧ M.Models Joint.countableTheory ∧
+      Enumerated M ∧ Diagrams M := Joint.consistent_diagrams h
+
+#print axioms Frame.both_wf
+#print axioms Index.los
+#print axioms Power.product_los
+#print axioms Power.same_subsets
+#print axioms Power.diagram
+#print axioms derive_towers
+#print axioms Joint.consistent_diagrams
+end
+
+-- Inaccessibility, closure, internal arrays, and both failure tests.
+section
+open Cubical.Ramsey Cubical.Ramsey.Axiomatization Cubical.Ramsey.Relative
+open Object CountableModels.SetForcing
+
+example : Derives ZFC prepareAll := derive_preparation
+example : Derives ZFC readyIff := derive_ready_iff
+example : Derives Joint.strongTheory hasReady := Joint.strong_preparation
+example : Consistent Joint.countableTheory ↔ Consistent Joint.preparedTheory :=
+  Joint.consistent_ready_iff
+example : Consistent Joint.strongTheory → Consistent Joint.preparedTheory := Joint.consistent_ready
+
+example {M : Structure.{1}} {k w : M.Domain} {W : Frame (S := M) k}
+    (A : Power W.single) (B : Power W.double)
+    (o : M.IsOmega w) (c : OmegaClosed_d (S := M) W.U w) :
+    OmegaClosed_d (S := M) A.U w ∧ OmegaClosed_d (S := M) B.U w :=
+  A.both_countably_closed B o c
+
+example {M : Structure.{1}} {k : M.Domain} {W : Frame (S := M) k}
+    (A : Power W.single) (B : Power W.double) {n m : ℕ}
+    (p : BinarySchema n) (ρ : Env W.X n) (q : BinarySchema m) (η : Env A.X m)
+    (no : ∀ x, ∀ b : M.mem x A.firstImage, ¬ A.TestHit B p ρ q η x b) :
+    ∃ L, M.mem L W.D ∧ ∀ i, M.mem i L ↔ M.mem i k ∧ ¬ A.TestRow p ρ q η i :=
+  A.test_transfer B p ρ q η no
+
+example : InfinitaryCombinatorics.Constructible.Universe.V.{0}.SatisfiesSentence hasReady ↔
+    ∃ κ : Cardinal.{0}, SectionNine κ := Joint.prepared_sentence
+
+#print axioms LocalMeasures.inaccessible
+#print axioms Power.both_countably_closed
+#print axioms Power.bounded_array
+#print axioms Power.test_transfer
+#print axioms derive_preparation
+#print axioms derive_ready_iff
+#print axioms Joint.consistent_ready
+#print axioms Joint.prepared_extensions
+end
+
+-- The interleaved iteration, its actual quotients and its cardinal bounds.
+section
+open Cubical.Ramsey.Relative Cubical.Ramsey.Relative.Alternating
+open Object CountableModels.SetForcing InfinitaryCombinatorics.CountableSupport
+
+example : Derives ZFC allRows := derives_rows
+example : Consistent Joint.strongTheory →
+    ∃ M : Structure.{1}, M.Models Joint.strongTheory ∧ M.Models Joint.preparedTheory ∧
+      Nonempty (Joint.Mixed M) := Joint.consistent_mixed
+example : Consistent Joint.countableTheory →
+    ∃ M : Structure.{1}, M.Models Joint.countableTheory ∧ Nonempty (Joint.Mixed M) :=
+  Joint.countable_mixed
+example {M : Structure.{1}} (A : Joint.Mixed M) : GenericExtension M A.N := A.extension
+example {M : Structure.{1}} (A : Joint.Mixed M) :
+    A.N.IsHartogsNumber (pairing A.map.zfc) (A.e A.P.X) (A.e A.P.ω) := A.map.first
+example {M : Structure.{1}} (A : Joint.Mixed M) {a : A.N.Domain} (ha : a ∈ A.e A.length) :
+    A.N.CardinalLessOrEqual (pairing A.map.zfc) a (A.e A.P.X) := A.collapsed ha
+
+#print axioms Alternating.derives_rows
+#print axioms Run.block
+#print axioms Run.fresh
+#print axioms Run.lower
+#print axioms Run.surject
+#print axioms Run.second
+#print axioms Run.continuum
+#print axioms Joint.consistent_mixed
+#print axioms Joint.via_mixed
+end
+
+-- A ZFC proof at every inaccessible length. The coloring step is separate.
+section
+open Cubical.Ramsey.Relative Cubical.Ramsey.Relative.Alternating
+open Object CountableModels.SetForcing InfinitaryCombinatorics.CountableSupport
+
+example : Derives ZFC iteration := derives_iteration
+example : Derives Joint.preparedTheory (forceable continuumTwo) := Joint.prepared_continuum
+example : Derives Joint.strongTheory (forceable continuumTwo) := Joint.strong_continuum
+example : Consistent Joint.strongTheory →
+    ∃ (M : Structure.{1}) (A : Joint.Mixed M), M.Models Joint.strongTheory ∧
+      M.Models Joint.preparedTheory ∧ GenericExtension M A.N ∧ A.N.Models Joint.common :=
+  Joint.consistent_continuum
+example {M : Structure.{1}} (A : Joint.Mixed M) :
+    A.N.IsRegularCardinal (pairing A.map.zfc) (A.e A.length) := A.regular
+example {M : Structure.{1}} (A : Joint.Mixed M) :
+    A.N.IsHartogsNumber (pairing A.map.zfc) (A.e A.length) (A.e A.P.X) := A.second
+example {M : Structure.{1}} (A : Joint.Mixed M) : A.N.Models Joint.common := A.common_model
+example : (∀ {M : Structure.{1}} (A : Joint.Mixed M), A.Colors) →
+    Derives Joint.preparedTheory (forceable Joint.noGoal) := Joint.derive_of_colors
+
+#print axioms Run.short_rows
+#print axioms Run.chain
+#print axioms Run.cover
+#print axioms Run.omega_two
+#print axioms Run.values
+#print axioms derives_iteration
+#print axioms Run.every_generic
+#print axioms Joint.strong_continuum
+#print axioms Joint.consistent_continuum
+#print axioms Joint.via_colors
+end
+
+-- Two different copies of the first forcing inside the second one.
+section
+open Cubical.Ramsey.Relative Cubical.Ramsey.Relative.Alternating
+open Object CountableModels.SetForcing
+variable {M : Structure.{1}} {k w : M.Domain} (T : Cuts.Lifted M k w)
+example (p : M.Domain) : T.ground.Has p ↔ T.first.Level k p := T.lower p
+example (p : M.Domain) : T.first.Has p ↔ T.second.Level T.κ₁ p := T.upper p
+example {p a} (m : T.first.Has p) (g : T.first.Cut k p a) :
+    T.second.Cut T.κ₁ (T.σ p) a := T.σ_restrict m g
+example (C : T.Tables) : C.marking.Identifies k := C.identifies
+example (A : Joint.Mixed M) : A.Marked := A.marked
+example : Consistent Joint.strongTheory →
+    ∃ (N : Structure.{1}) (A : Joint.Mixed N), N.Models Joint.strongTheory ∧
+      N.Models Joint.preparedTheory ∧ GenericExtension N A.N ∧ A.N.Models Joint.common ∧
+      A.Marked := Joint.consistent_cuts
+
+#print axioms Run.lifted
+#print axioms Cuts.Lifted.σ_restrict
+#print axioms Cuts.Lifted.hat_cut
+#print axioms Cuts.Lifted.Tables.marking
+#print axioms Joint.consistent_cuts
+end
+
+-- Boolean maps with all their cuts in a single ground.
+section
+open Cubical.Ramsey.Relative.Alternating.Cuts Object CountableModels.SetForcing
+variable {M : Structure.{1}} {k w : M.Domain} (T : Lifted M k w) (C : T.Tables)
+example : Nonempty (Hom C.marking) := C.hom
+example (π : Hom C.marking) {d p X U V} (t : C.marking.Maps d p)
+    (a : C.source.Value d X) (b : C.target.Value p U) (u : π.Maps U V) :
+    M.MemberSubset X V := π.inequality t a b u
+example (π : Hom C.marking) {d p U V} (t : C.marking.Maps d p)
+    (a : π.Maps U V) (b : C.target.Early k U) : M.mem d V ↔ M.mem p U :=
+  π.initial C.begin_mem C.identifies t a b
+example (A : Joint.Mixed M) : A.Homomorphisms := A.homomorphisms
+example : Consistent Joint.strongTheory →
+    ∃ (N : Structure.{1}) (A : Joint.Mixed N), N.Models Joint.strongTheory ∧
+      N.Models Joint.preparedTheory ∧ GenericExtension N A.N ∧ A.N.Models Joint.common ∧
+      A.Homomorphisms := Joint.consistent_homomorphisms
+#print axioms Marking.coherent
+#print axioms Marking.hom
+#print axioms Hom.pr_inequality
+#print axioms Lifted.Tables.hom
+#print axioms Joint.consistent_homomorphisms
+end
+
+-- All internal finite assignment trees, over the same earlier generic.
+section
+open Cubical.Ramsey.Relative.Alternating.Cuts Object CountableModels.SetForcing
+variable {M : Structure.{1}} {k w : M.Domain} (T : Lifted M k w) (C : T.Tables)
+example : C.target.Closed T.D.U := C.target_closed
+example (π : Hom C.marking) : C.AllFiniteTrees π := C.all_finite_trees π
+example (A : Joint.Mixed M) : A.Assignments := A.assignments
+example : Consistent Joint.strongTheory →
+    ∃ (N : Structure.{1}) (A : Joint.Mixed N), N.Models Joint.strongTheory ∧
+      N.Models Joint.preparedTheory ∧ GenericExtension N A.N ∧ A.N.Models Joint.common ∧
+      A.Assignments := Joint.consistent_assignments
+#print axioms Hom.finite_meet
+#print axioms Lifted.Tables.common
+#print axioms Joint.consistent_assignments
+end
+
+-- From each internal colouring to an actual partition in the same ground.
+section
+open Cubical.Ramsey.Relative.Alternating.Cuts Object CountableModels.SetForcing
+variable {M : Structure.{1}} (A : Joint.Mixed M) {d : M.Domain} {c : A.N.Domain}
+example : A.Palettes := A.palettes
+example (t : A.Setup d c) : t.C.source.Partition d t.H := t.partition
+example (t : A.Setup d c) : t.Wins →
+    Thin_d (YesMetaZFC.SetTheory.InnerModel.kp_pair_l (ZF.modelsKP (ZFC.models_zf_l A.map.zfc))) (A.e d) (A.e A.P.X) (A.e A.length) c := t.thin
+example : Consistent Joint.strongTheory →
+    ∃ (N : Structure.{1}) (A : Joint.Mixed N), N.Models Joint.strongTheory ∧
+      N.Models Joint.preparedTheory ∧ GenericExtension N A.N ∧ A.N.Models Joint.common ∧
+      A.Palettes := Joint.consistent_palettes
+
+#print axioms Hom.finite_join
+#print axioms Lifted.Tables.continuations
+#print axioms Joint.consistent_palettes
+#print axioms Joint.derive_of_selection
+end
+
+-- Independent products of root quotients, as sets in the actual extension.
+section
+open Cubical.Ramsey.Relative.Alternating.Cuts Object CountableModels.SetForcing
+variable {M : Structure.{1}} {A : Joint.Mixed M} {d : M.Domain} {c : A.N.Domain}
+example (t : A.Setup d c) : ∃ P : t.Product, ∃ H, P.Complete H := t.quotient
+example (t : A.Setup d c) (P : t.Product) {H} (g : P.Graph H) :
+    Independent.Partition_d (S := A.N) (A.e d) P.B P.V H := P.partition g
+example : Consistent Joint.strongTheory →
+    ∃ (N : Structure.{1}) (X : Joint.Mixed N), N.Models Joint.strongTheory ∧
+      N.Models Joint.preparedTheory ∧ GenericExtension N X.N ∧ X.N.Models Joint.common ∧
+      X.Quotients := Joint.consistent_quotients
+#print axioms Lifted.Tables.Roots.compatible
+#print axioms Lifted.Tables.Roots.test
+#print axioms Joint.consistent_quotients
+end
+
+-- A single ground measure set for simultaneous finite constraints.
+section
+open Cubical.Ramsey.Relative.Alternating.Cuts Object CountableModels.SetForcing
+variable {M : Structure.{1}} {A : Joint.Mixed M} {d : M.Domain} {c : A.N.Domain}
+example (t : A.Setup d c) (P : t.Product) : ∃ H, P.Transfers H := P.transfers
+example : Consistent Joint.strongTheory →
+    ∃ (N : Structure.{1}) (X : Joint.Mixed N), N.Models Joint.strongTheory ∧
+      N.Models Joint.preparedTheory ∧ GenericExtension N X.N ∧ X.N.Models Joint.common ∧
+      X.Transfer := Joint.consistent_transfer
+#print axioms Lifted.Tables.Pattern.all_nodes
+#print axioms Lifted.Tables.Pattern.single
+#print axioms Joint.consistent_transfer
+end
+
+-- Internal closure and intersection with the same strongly Ramsey witness.
+section
+open Cubical.Ramsey.Relative.Alternating Object CountableModels.SetForcing
+variable {M : Structure.{1}} {A : Joint.Mixed M} {d : M.Domain} {c : A.N.Domain}
+example (t : A.Setup d c) (h : t.Closed) :
+    LargeSets_d (InfinitaryCombinatorics.CountableSupport.pairing A.map.zfc) (A.e A.length) (A.e A.P.X) (A.e t.T.W.D) := t.large_sets h
+example : Consistent Joint.strongTheory →
+    ∃ (N : Structure.{1}) (B : Joint.Mixed N), N.Models Joint.strongTheory ∧
+      GenericExtension N B.N ∧ B.N.Models Joint.common ∧ B.Strong ∧ B.FullTransfer :=
+  Joint.consistent_measure
+#print axioms Joint.Mixed.Setup.large_sets
+#print axioms Joint.Mixed.array_bound
+#print axioms Joint.consistent_measure
+#print axioms Joint.derive_closed
+end
+
+-- Reflection using a list chosen in the extension.
+section
+open Cubical.Ramsey.Relative.Alternating.Cuts Object InfinitaryCombinatorics.CountableSupport
+variable {M : Structure.{1}} {A : Joint.Mixed M} {d : M.Domain} {c : A.N.Domain}
+example (t : A.Setup d c) (P : t.Product) (h : t.Closed) (D : t.T.M₀.X.Domain) :
+    Cubical.Ramsey.Relative.Alternating.Cuts.Reflection.Reflects_d (pairing A.map.zfc) (A.e A.length) (A.e A.P.X) (A.e t.T.W.D)
+      P.G P.Q (A.e t.T.first.R) (A.e D.val) (A.e (t.T.A.j D).val) := P.reflects D h
+#print axioms Lifted.Tables.Roots.reflect
+#print axioms Joint.Mixed.Setup.Product.reflects
+#print axioms Joint.Mixed.Setup.Product.select
+end
+
+-- Open clauses with arbitrary new alternatives involving the actual edge colors.
+section
+open Cubical.Ramsey.Relative.Alternating Object CountableModels.SetForcing
+variable {M : Structure.{1}} {A : Joint.Mixed M} {d : M.Domain} {c : A.N.Domain}
+example (t : A.Setup d c) (P : t.Product) (h : t.Closed) :
+    ∃ H, P.Transfers H ∧ ∀ Y, M.mem Y t.T.A.U → ∃ X, P.Columns H Y X := P.all_clauses h
+example : Consistent Joint.strongTheory →
+    ∃ (N : Structure.{1}) (B : Joint.Mixed N), N.Models Joint.strongTheory ∧
+      GenericExtension N B.N ∧ B.N.Models Joint.common ∧ B.Strong ∧ B.Clauses :=
+  Joint.consistent_clauses
+#print axioms Cuts.Lifted.labels
+#print axioms Joint.Mixed.Setup.Product.vertex
+#print axioms Joint.consistent_clauses
+end
+
+-- New open generators and bounded capture in the original iteration.
+section
+open Cubical.Ramsey.Relative.Alternating Object CountableModels.SetForcing
+variable {M : Structure.{1}} {A : Joint.Mixed M} {d : M.Domain} {c : A.N.Domain}
+example (t : A.Setup d c) (P : t.Product) (h : t.Closed) : ∃ H, P.Readings H := P.readings h
+example {X} {Z : A.N.Domain} (s : A.SmallFamily Z) (v : A.N.MemberSubset Z (A.e X)) :
+    A.Early Z := A.small_data s v
+#print axioms Joint.Mixed.Setup.Product.generators
+#print axioms Joint.consistent_open_tests
+#print axioms Joint.Mixed.capture
+end
+
+-- One genuine Sacks step after the two sign tables and the graph have appeared.
+section
+open Cubical.Ramsey.Relative.Alternating Object CountableModels.SetForcing
+open InfinitaryCombinatorics.CountableSupport
+variable {M : Structure.{1}} (A : Joint.Mixed M) {K L : M.Domain} {c d : A.N.Domain}
+example (m : SmallSet_d (pairing A.P.z) A.length K) (u : A.GroundTests L)
+    (h : A.Signed K L c d) :
+    Thin_d (pairing A.map.zfc) d (A.e A.P.X) (A.e A.length) c := A.select m u h
+#print axioms Last.thin
+#print axioms Last.perfect
+#print axioms Joint.Mixed.Stage.SacksStep.many
+#print axioms Joint.Mixed.signed_colors
+end
+
+-- Narrow traces for new functions on the internal omega.
+section
+open Cubical.Ramsey.Relative.Alternating Object CountableModels.SetForcing
+open InfinitaryCombinatorics.CountableSupport
+variable {M : Structure.{1}} {A : Joint.Mixed M} {Y i : M.Domain} (t : A.Stage i)
+example (s : Narrow.Stock_d (pairing A.P.z) A.P.ω Y) :
+    Narrow.Traces_d (pairing t.map.zfc) (t.e A.P.ω) (t.e Y) := t.sacks_property s
+#print axioms Run.decompose
+#print axioms Run.sacks_property
+#print axioms Joint.Mixed.Stage.sacks_property
+end
+
+-- Ground tests for any bounded initial extension and the remaining sign tables.
+section
+open Cubical.Ramsey.Relative.Alternating Object CountableModels.SetForcing
+open InfinitaryCombinatorics.CountableSupport
+variable {M : Structure.{1}} (A : Joint.Mixed M)
+example : ∃ K L, SmallSet_d (pairing A.P.z) A.length K ∧ A.GroundTests L ∧
+    Last.Base (pairing A.map.zfc) (A.e A.P.ω) (A.e A.P.X) (A.e K) (A.e L) := A.tests
+#print axioms Fan.greedy
+#print axioms Fan.Schedule.subtree
+#print axioms Fan.Guest.tests
+#print axioms Joint.consistent_tests
+#print axioms Joint.via_signed
+end
+
+-- Vertex recursion in the extension. The graded order only needs fusion over its own ω.
+section
+open Cubical.Ramsey.Relative.Alternating Object CountableModels.SetForcing InfinitaryCombinatorics.CountableSupport
+variable {M : Structure.{1}} {A : Joint.Mixed M} {d K L : M.Domain} {c : A.N.Domain}
+
+example (t : A.Setup d c) (h : t.Closed)
+    (base : Last.Base (pairing A.map.zfc) (A.e A.P.ω) (A.e A.P.X) (A.e K) (A.e L))
+    (p : t.HasPools K L) : A.Signed K L c (A.e d) := t.signed_of_pools h base p
+
+example (u : Joint.PoolSelection) (s : Consistent Joint.strongTheory) : Joint.Separation :=
+  Joint.via_pools u s
+
+#print axioms Pool.solve
+#print axioms Pool.common
+#print axioms Pool.construct
+#print axioms Pool.signed
+#print axioms Joint.derive_pools
+end
+
+-- Simultaneous reflection of sign constraints and edge colors for the actual quotient.
+section
+open Cubical.Ramsey.Relative.Alternating Object CountableModels.SetForcing
+open InfinitaryCombinatorics.CountableSupport
+variable {M : Structure.{1}} {A : Joint.Mixed M} {d K L : M.Domain} {c H : A.N.Domain}
+
+example (t : A.Setup d c) (P : t.Product) (h : t.Closed) (g : P.Graph H)
+    (b : Last.Base (pairing A.map.zfc) (A.e A.P.ω) (A.e A.P.X) (A.e K) (A.e L))
+    (s : P.HasStates H K L) : A.Signed K L c (A.e d) :=
+  t.signed_of_pools h b (P.pools_of_states h g b s)
+
+example (s : Joint.StateSelection) (h : Consistent Joint.strongTheory) : Joint.Separation :=
+  Joint.via_states s h
+
+#print axioms Joint.Mixed.Setup.Product.separated_columns
+#print axioms Pool.reflect
+#print axioms Pool.realize
+#print axioms Joint.derive_states
+end
+
+-- Backwards induction and transfer for the one-vertex step.
+section
+open Cubical.Ramsey.Relative.Alternating Object CountableModels.SetForcing
+open InfinitaryCombinatorics.CountableSupport
+variable {M : Structure.{1}} {A : Joint.Mixed M} {d K L : M.Domain} {c H : A.N.Domain}
+
+example (t : A.Setup d c) (P : t.Product) (h : t.Closed) (g : P.Graph H)
+    (b : Last.Base (pairing A.map.zfc) (A.e A.P.ω) (A.e A.P.X) (A.e K) (A.e L))
+    (s : P.HasFronts H K L) : A.Signed K L c (A.e d) := P.signed_of_fronts h b g s
+
+example (s : Joint.FrontSelection) (h : Consistent Joint.strongTheory) : Joint.Separation :=
+  Joint.via_fronts s h
+
+#print axioms Cuts.Packing.build
+#print axioms Cuts.Lifted.Tables.Pattern.completed
+#print axioms Joint.Mixed.Setup.Product.step_of_charts
+#print axioms Joint.Mixed.Setup.Product.signed_of_fronts
+#print axioms Joint.derive_fronts
+end
+
+-- Amalgamation in the actual iteration and in both copies.
+section
+open Cubical.Ramsey.Relative.Alternating Object
+variable {M : Structure.{1}} {A : Joint.Mixed M} {d : M.Domain} {c : A.N.Domain}
+
+example (t : A.Setup d c) :
+    t.T.ground.Combines ∧ t.T.first.Combines ∧ t.T.second.Combines :=
+  t.amalgamation
+
+#print axioms Blend.amalgamate
+#print axioms Cuts.Presentation.combines
+#print axioms Cuts.Filtration.join_over
+#print axioms Joint.Mixed.Setup.join_over
+end
+
+-- The actual first Sacks split and simultaneous strengthening.
+section
+open Cubical.Ramsey.Relative.Alternating Object
+variable {M : Structure.{1}} {A : Joint.Mixed M} {d : M.Domain} {c : A.N.Domain}
+
+example (t : A.Setup d c) :
+    ∃ j, M.mem j t.T.κ₁ ∧ M.SuccessorOf j A.length ∧ t.T.first.Flexible A.length j :=
+  t.first_split
+
+#print axioms Blend.Transition.join
+#print axioms Cuts.Presentation.flexible
+#print axioms Joint.Mixed.Setup.first_split
+#print axioms Joint.Mixed.Setup.Product.two_extensions
+#print axioms Joint.Mixed.Setup.Product.root_equiv
+#print axioms Pool.realize
+end
+
+-- Internal Sacks fusion over the model's own natural numbers.
+section
+open Cubical.Ramsey.Relative.Alternating
+open InfinitaryCombinatorics.CountableSupport
+variable {S : Structure.{1}} (Z : S.Models ZFC) {w B X A T E : S.Domain}
+
+example (hw : S.IsOmega w) (o : BinaryTree.Order (pairing Z) w B X A T false)
+    (h : S.MemberSubset E A) (f : Protected.Stable_d (pairing Z) w B E) :
+    ∃ x, S.mem x A ∧ (∀ y, S.mem y x ↔ ∀ q, S.mem q E → S.mem y q) ∧
+      Protected.Limit_d (pairing Z) w B E x :=
+  Protected.fusion Z hw o h f
+
+#print axioms Protected.sequence
+#print axioms Protected.sides_unique
+#print axioms Protected.descend
+#print axioms Protected.ascend_join
+#print axioms Protected.glue
+end
+
+-- Successor rows over an arbitrary enumerated ground.
+section
+open Cubical.Ramsey.Relative.Alternating
+variable {S : Structure.{1}} {i B R D V m n p q r p' q' r' : S.Domain}
+variable (J : Blend.Transition S i B R D V)
+
+example (sacks : J.SacksFiber) (d : S.SuccessorOf n m)
+    (l : J.Duo p q r) (k : J.Duo p' q' r') :
+    J.Guard n p p' ↔ J.Guard m q q' ∧ J.Guard m r r' :=
+  J.guard_succ sacks d l k
+
+#print axioms Blend.Transition.ordered
+#print axioms Blend.Transition.restore
+#print axioms Blend.Transition.guard_succ
+#print axioms Blend.Transition.guard_cover
+#print axioms Blend.layer
+end
+
+-- The graded relations are captured together with the coloring.
+section
+open Object
+variable {M : Structure.{1}} {A : Joint.Mixed M} {d : M.Domain} {c : A.N.Domain}
+
+example (h : A.Strong) : A.GradedTests := A.graded_tests h
+
+example {t : A.Setup d c} (g : t.GradingData) :
+    ∃ j, A.N.mem j (A.e t.T.κ₁) ∧ A.N.SuccessorOf j (A.e A.length) ∧
+      g.actual.Rules (A.e A.length) j :=
+  g.first_successor
+
+#print axioms Cubical.Ramsey.Relative.Alternating.Cuts.Grading.gradeSystem
+#print axioms Joint.Mixed.graded_setup
+#print axioms Joint.consistent_graded
+#print axioms Joint.derive_graded
+#print axioms Joint.via_graded
+end
+
+-- Internal fusion in all three filtrations, with sequences quantified in M.
+section
+open Object Cubical.Ramsey.Relative.Alternating
+variable {M : Structure.{1}} {A : Joint.Mixed M} {d : M.Domain} {c : A.N.Domain}
+
+example {t : A.Setup d c} (g : t.GradingData) (h : t.Coded g) :
+    t.T.first.Counted A.P.ω ∧ g.source.Fusion ∧ g.first.Fusion ∧ g.second.Fusion :=
+  ⟨(t.fusing h).support₁,(t.fusing h).base,(t.fusing h).first,(t.fusing h).second⟩
+
+#print axioms Blend.Transition.sacks_bound
+#print axioms Blend.collapse_transition
+#print axioms Cuts.Grading.fusion
+#print axioms Joint.Mixed.Setup.fusing
+end
+
+-- A finite predense decision preserving every specified splitting level.
+section
+open Cubical.Ramsey.Relative.Alternating
+open Object
+variable {M : Structure.{1}} {A : Joint.Mixed M} {d : M.Domain} {c : A.N.Domain}
+
+example {t : A.Setup d c} (g : t.GradingData) (h : t.Coded g) :
+    g.first.Intervals ∧ g.actual.Intervals :=
+  t.intervals h
+
+#print axioms Protected.interval
+#print axioms Cuts.Grades.mask_induction
+#print axioms Cuts.Grades.save_up
+#print axioms Joint.Mixed.Setup.decide
+#print axioms Joint.Mixed.Setup.patch_root
+end
+
+-- Fusion of a sequence read modulo the initial generic.
+section
+open Cubical.Ramsey.Relative.Alternating Cuts Cuts.ReadingRows
+variable {M : Structure.{1}} {π : Filtration M} {w α F : M.Domain} {G : M.Domain → Prop}
+
+example {g : Grades π w} (f : RootFilter π α G) (h : Chain g α G F) :
+    ∃ a, G a ∧ Readout g α F a :=
+  f.readout h
+
+#print axioms Cuts.Grades.Agenda.fuse
+#print axioms Cuts.ReadingRows.Readout.bound
+#print axioms Cuts.ReadingRows.RootFilter.fuse
+end
+
+-- The extension may contain new sequences of representatives.
+section
+open Cubical.Ramsey.Relative.Alternating
+open Object
+variable {M : Structure.{1}} {A : Joint.Mixed M} {d : M.Domain} {c : A.N.Domain}
+
+example {t : A.Setup d c} (P : t.Product) (g : t.GradingData) (h : t.Coded g) :
+    P.system.Fusion g.actual :=
+  P.quotient_fusion h
+
+#print axioms Cuts.TailSystem.keep_interval
+#print axioms Joint.Mixed.Setup.Product.sequence_table
+#print axioms Joint.Mixed.Setup.Product.quotient_fusion
+end
+
+-- Unconditional construction of the graded order, followed by a conditional reduction.
+section
+open Cubical.Ramsey.Relative.Alternating Object CountableModels.SetForcing
+open InfinitaryCombinatorics.CountableSupport
+variable {M : Structure.{1}} {A : Joint.Mixed M} {d : M.Domain} {c : A.N.Domain}
+
+example {t : A.Setup d c} (P : t.Product) (g : t.GradingData) (h : t.Coded g)
+    {B} (m : A.N.mem B P.Q) :
+    ∃ Q R H, P.system.Board g.actual B Q R H ∧
+      Pool.Graded (pairing A.map.zfc) (A.e A.P.ω) Q R :=
+  P.graded_states h m
+
+#print axioms Cuts.TailSystem.Board.graded
+#print axioms Joint.Mixed.Setup.Product.state_budget
+#print axioms Joint.Mixed.Setup.Product.has_fronts
+#print axioms Joint.derive_finite
+#print axioms Joint.via_finite
+end
+
+-- A pointwise density test suffices for all protected front requests.
+section
+open Cubical.Ramsey.Relative.Alternating Object CountableModels.SetForcing
+variable {M : Structure.{1}} {A : Joint.Mixed M} {d K L : M.Domain} {c H : A.N.Domain}
+
+example {t : A.Setup d c} (P : t.Product) (g : t.GradingData) (u : t.Coded g)
+    (l : P.DenseLabels H K L) : P.FiniteFronts g H K L :=
+  P.finite_of_dense u l
+
+example (e : Joint.DenseSelection) (h : Consistent Joint.strongTheory) : Joint.Separation :=
+  Joint.via_dense e h
+
+#print axioms Cuts.Grades.Branches.Numbering.Diagram.grafts
+#print axioms Cuts.TailSystem.resolve
+#print axioms Joint.Mixed.Setup.Product.terminal_pattern
+#print axioms Joint.derive_dense
+#print axioms Joint.via_dense
+end
+
+-- Simultaneous reading of the quotient product on an internal finite array.
+section
+open Cubical.Ramsey.Relative.Alternating Cuts Cuts.Arrays
+open InfinitaryCombinatorics.CountableSupport
+variable {S : Structure.{1}} {π : Filtration S} {τ : TailSystem π}
+variable {w B V d H X J F : S.Domain}
+
+example (hw : S.IsOmega w) (sq : Independent.Square (S := S) τ.Q π.R B V)
+    (e : Independent.Partition_d (S := S) d B V H) (axes : Axes τ X J) (h : Sync τ X J F)
+    (fin : Finite_d (pairing π.z) w X) :
+    ∃ G, Sync τ X J G ∧ Improves π F G ∧ Ready_d (S := S) τ.α H J G :=
+  read_level hw sq e axes h fin
+
+#print axioms Cuts.Arrays.refine_pair
+#print axioms Cuts.Arrays.decide_pair
+#print axioms Cuts.Arrays.read_level
+end
+
+-- An internal continuous coloring and the quotient tree witnessing its decisions.
+section
+open Cubical.Ramsey.Relative.Alternating Object CountableModels.SetForcing
+variable {M : Structure.{1}} {A : Joint.Mixed M} {d : M.Domain} {c H : A.N.Domain}
+
+example {t : A.Setup d c} (P : t.Product) (g : t.GradingData) (u : t.Coded g)
+    (e : P.Complete H) :
+    ∃ p K T C, Cuts.Arrays.ReadingTree P.system g.actual H p K T ∧
+      Cuts.Arrays.Represents (S := A.N) (A.e A.P.ω) (A.e A.length) H K T C ∧
+      Cuts.Arrays.Continuous (S := A.N) (A.e A.P.ω) (A.e A.length) K (A.e d) C :=
+  P.continuous_reading u e
+
+#print axioms Cuts.Arrays.Series.changes
+#print axioms Cuts.Arrays.ReadingTree.comparable
+#print axioms Cuts.Arrays.ReadingTree.coherent
+#print axioms Joint.Mixed.Setup.Product.continuous_reading
+end
+
+-- Fusion realizes every synchronized splitting tree with recurrent support.
+section
+open Cubical.Ramsey.Relative.Alternating Object CountableModels.SetForcing
+variable {M : Structure.{1}} {A : Joint.Mixed M} {d : M.Domain} {c : A.N.Domain}
+
+example {t : A.Setup d c} (P : t.Product) (g : t.GradingData) (u : t.Coded g)
+    {K T o p} (tree : Cuts.Arrays.SplittingTree P.system g.actual K T)
+    (empty : ∀ z, ¬ A.N.mem z o) (start : Cuts.Arrays.Node_d (S := A.N) T o o p) :
+    ∃ q, Cuts.Arrays.Realizes P.system (A.e A.P.ω) T q ∧ t.successorOrder.Le q p :=
+  P.realize_tree u tree empty start
+
+#print axioms Cuts.Arrays.SplittingTree.stable_aggregate
+#print axioms Cuts.Arrays.SplittingTree.sequence
+#print axioms Cuts.Arrays.SplittingTree.realize
+#print axioms Joint.Mixed.Setup.Product.realize_tree
+end
+
+-- A single condition realizes all depths of any internal order-preserving pruning.
+section
+open Cubical.Ramsey.Relative.Alternating Object CountableModels.SetForcing
+variable {M : Structure.{1}} {A : Joint.Mixed M} {d : M.Domain} {c H : A.N.Domain}
+
+example {t : A.Setup d c} (P : t.Product) (g : t.GradingData) (u : t.Coded g)
+    {p K T Z} (v : Cuts.Arrays.ReadingTree P.system g.actual H p K T)
+    (h : Cuts.Arrays.Pruning (S := A.N) t.successorOrder.k (A.e A.P.ω) K K Z) :
+    ∃ r, Cuts.Arrays.Inside P.system (A.e A.P.ω) T Z r ∧ t.successorOrder.Le r p :=
+  P.force_image u v h
+
+#print axioms Cuts.Arrays.ReadingTree.divergence
+#print axioms Cuts.Arrays.ReadingTree.subtree
+#print axioms Cuts.Arrays.ReadingTree.force_composite
+#print axioms Joint.Mixed.Setup.Product.product_reading
+end
+
+-- One ordered color pair works simultaneously on any finite sublist of one class.
+section
+open Cubical.Ramsey.Relative.Alternating Object CountableModels.SetForcing
+open Cuts.Arrays.Selection
+variable {M : Structure.{1}} {A : Joint.Mixed M} {d : M.Domain} {c H : A.N.Domain}
+
+example {t : A.Setup d c} (P : t.Product) (g : t.GradingData) (u : t.Coded g)
+    (e : P.Complete H) :
+    ∃ p K T C X Y J G, Cuts.Arrays.ReadingTree P.system g.actual H p K T ∧
+      Cuts.Arrays.Represents (S := A.N) (A.e A.P.ω) (A.e A.length) H K T C ∧
+      Cuts.Arrays.Continuous (S := A.N) (A.e A.P.ω) (A.e A.length) K (A.e d) C ∧
+      Cuts.Arrays.Selection.Coordinates (S := A.N) (A.e A.P.ω) t.successorOrder.k (A.e A.length) K X Y ∧
+      UniformTails A.map.zfc (A.e A.P.ω) X Y K (A.e A.length) (A.e d) C J G :=
+  P.uniform_cover u e
+
+#print axioms Cuts.Arrays.Selection.Maximal.finite_cover
+#print axioms Cuts.Arrays.Selection.Maximal.simultaneous
+#print axioms Cuts.Arrays.Selection.rectangles
+#print axioms Joint.Mixed.Setup.Product.uniform_cover
+end
+
+-- The same class supports both common first-coordinate splits and synchronized tail copies.
+section
+open Cubical.Ramsey.Relative.Alternating Object CountableModels.SetForcing
+open Cuts.Arrays.Selection
+variable {M : Structure.{1}} {A : Joint.Mixed M} {d : M.Domain} {c H : A.N.Domain}
+
+example {t : A.Setup d c} (P : t.Product) (g₀ : t.GradingData) (u : t.Coded g₀)
+    (e : P.Complete H) :
+    ∃ p K T C X Y, Cuts.Arrays.ReadingTree P.system g₀.actual H p K T ∧
+      Cuts.Arrays.Represents (S := A.N) (A.e A.P.ω) (A.e A.length) H K T C ∧
+      ∀ D, ∃ R n s a b, A.N.mem a (A.e d) ∧ A.N.mem b (A.e d) ∧
+        RichSplits A.map.zfc (A.e A.P.ω) t.successorOrder.k (A.e A.length) D K X Y C R n s a b :=
+  P.configurations u e
+
+#print axioms Cuts.Arrays.Selection.saturate
+#print axioms Cuts.Arrays.Selection.Coordinates.avoid_all
+#print axioms Cuts.Arrays.Selection.Specifications.rich
+#print axioms Joint.Mixed.Setup.Product.configurations
+end
+
+-- Both directions are decided in a fixed pair of colors at every first-axis divergence.
+section
+open Cubical.Ramsey.Relative.Alternating Object CountableModels.SetForcing
+open Cuts.Arrays Cuts.Arrays.Selection
+variable {M : Structure.{1}} {A : Joint.Mixed M} {d : M.Domain} {c H : A.N.Domain}
+
+example {t : A.Setup d c} (P : t.Product) (g₀ : t.GradingData) (u : t.Coded g₀)
+    (e : P.Complete H) :
+    ∃ p K T, ReadingTree P.system g₀.actual H p K T ∧
+      ∀ D, Cuts.Arrays.Selection.Input (S := A.N) (A.e A.P.ω) t.successorOrder.k D K →
+        ∃ a b Z, A.N.mem a (A.e d) ∧ A.N.mem b (A.e d) ∧
+          GoodTree (S := A.N) t.successorOrder.k (A.e A.P.ω) (A.e A.length) H K T D Z a b ∧
+          ∀ F, Pruning (S := A.N) t.successorOrder.k (A.e A.P.ω) K D F →
+            ∃ U r, Composition (S := A.N) F Z U ∧ Cuts.Arrays.Inside P.system (A.e A.P.ω) T U r ∧
+              t.successorOrder.Le r p :=
+  P.good_tree u e
+
+#print axioms Cuts.Arrays.Selection.tail_step
+#print axioms Cuts.Arrays.Selection.head_step
+#print axioms Cuts.Arrays.Selection.construct
+#print axioms Joint.Mixed.Setup.Product.good_tree
+end
+
+-- The test tree is chosen before the infinite test family.
+section
+open Cubical.Ramsey.Relative.Alternating Object CountableModels.SetForcing
+open Cuts.Arrays Cuts.Arrays.Testing
+open InfinitaryCombinatorics.CountableSupport
+variable {M : Structure.{1}} {A : Joint.Mixed M} {d E L : M.Domain} {c H : A.N.Domain}
+
+example {t : A.Setup d c} (P : t.Product) (g₀ : t.GradingData) (u : t.Coded g₀)
+    (e : P.Complete H) (base : Last.Base (pairing A.map.zfc) (A.e A.P.ω) (A.e A.P.X) (A.e E) (A.e L)) :
+    ∃ p K T D R J a b, A.N.mem a (A.e d) ∧ A.N.mem b (A.e d) ∧
+      TestTree P.system g₀.actual H p K T (A.e E) D R J a b ∧
+      ∀ U, A.N.MemberSubset U (A.e E) → ¬ Finite_d (pairing A.map.zfc) (A.e A.P.ω) U →
+        ∃ q, Cuts.Arrays.Testing.Seed P.system (A.e A.P.ω) T D R J p U q :=
+  P.seeds u e base
+
+#print axioms Cuts.Arrays.Testing.Sequence.pruning
+#print axioms Cuts.Arrays.Testing.TestTree.divergence
+#print axioms Cuts.Arrays.Testing.TestTree.uses
+#print axioms Joint.Mixed.Setup.Product.seeds
+end
+
+-- One bound, independent of the height of the history to come.
+section
+open Cubical.Ramsey.Relative.Alternating Object CountableModels.SetForcing
+open InfinitaryCombinatorics.CountableSupport
+variable {M : Structure.{1}} {A : Joint.Mixed M} {d : M.Domain} {c : A.N.Domain}
+
+example {t : A.Setup d c} (P : t.Product) (g : t.GradingData) (u : t.Coded g) :
+    ∃ j H, Cuts.Heights.Control P.system g.actual j H :=
+  P.escape_control u
+
+#print axioms Protected.high_meet
+#print axioms Cuts.Heights.barrier
+#print axioms Cuts.Heights.quotient
+#print axioms Joint.Mixed.Setup.Product.escape_control
+end
+
+-- No external numbering of the words or the test families is used.
+section
+open Cubical.Ramsey.Relative.Alternating Object CountableModels.SetForcing
+open InfinitaryCombinatorics.CountableSupport
+open Cuts.Arrays
+variable {M : Structure.{1}} {A : Joint.Mixed M} {d E L : M.Domain} {c H : A.N.Domain}
+
+example {t : A.Setup d c} (P : t.Product) (g₀ : t.GradingData) (u : t.Coded g₀)
+    (e : P.Complete H) (base : Last.Base (pairing A.map.zfc) (A.e A.P.ω) (A.e A.P.X) (A.e E) (A.e L)) :
+    ∃ a b, A.N.mem a (A.e d) ∧ A.N.mem b (A.e d) ∧
+      ∃ p Z O F G, Testing.Cover P.system g₀.actual (A.e A.P.X) (A.e E) (A.e L) H p a b Z O F G :=
+  P.registers u e base
+
+#print axioms ReadingTree.reaches
+#print axioms Testing.Register.request
+#print axioms Testing.Tables.small
+#print axioms Joint.Mixed.Setup.Product.registers
+end
+
+-- The hypothesis below is syntactic consistency of one first-order theory.
+section
+open Object Object.Joint CountableModels.SetForcing
+open Cubical.Ramsey.Axiomatization
+open YesMetaZFC.SetTheory
+
+example : GradedSelection := graded_selection
+example : Derives (add hasStronglyRamsey ZFC) (forceable (both continuumTwo Unordered.finite)) :=
+  strong_derivation
+example (h : Consistent (add hasStronglyRamsey ZFC)) :
+    ∃ G N : Structure.{1}, Enumerated G ∧ G.Models strongTheory ∧
+      GenericExtension G N ∧ N.Models negative :=
+  relative_extension h
+example (h : Consistent (add hasStronglyRamsey ZFC)) :
+    Consistent positive ∧ Consistent negative ∧
+      Object.Splits common Unordered.strong ∧ Object.Splits ZFC Unordered.question :=
+  relative_independence h
+
+#print axioms Mixed.Setup.Product.selection_fronts
+#print axioms graded_selection
+#print axioms strong_derivation
+#print axioms relative_extension
+#print axioms strong_relative
+#print axioms relative_independence
+end
+
+-- The ordering is fixed before the generic and all the consequences.
+section
+open Object Object.Joint CountableModels.SetForcing
+open Cubical.Ramsey.Axiomatization
+open YesMetaZFC.SetTheory YesMetaZFC.Model.Forcing.Internal
+
+example : Derives ZFC (implies hasStronglyRamsey
+    (forceable (both (both continuumTwo Unordered.finite) (both Unordered.binary
+      (both Unordered.missingClass (both (negate Unordered.strong) (negate Unordered.question))))))) :=
+  counter_in_zfc
+
+example (h : Consistent (add hasStronglyRamsey ZFC)) :
+    ∃ M : Structure.{1}, Enumerated M ∧ M.Models strongTheory ∧
+      ∃ B R : M.Domain, (∀ t, negative t → Witness_d (M := M) t B R) ∧
+        (∃ U, Generic_d M B R B U) ∧
+        ∀ (zf : M.Models ZF) U, Generic_d M B R B U →
+          (extension_l M zf B R B U).Models negative :=
+  uniform_negative h
+
+example (h : Consistent (add hasStronglyRamsey ZFC)) :
+    Object.Splits (add continuumTwo ZFC) Unordered.strong ∧
+    Object.Splits (ZFC_not_CH kpair_convention_l) Unordered.strong ∧
+    Object.Splits ZFC Unordered.question :=
+  relative_pairs h
+
+#print axioms counter_in_zfc
+#print axioms uniform_negative
+#print axioms relative_pairs
+#print axioms relative_sharp
+end
+
+-- A second forcing over the negative model switches the answer at fixed continuum.
+section
+open Object Object.Joint CountableModels.SetForcing
+open Cubical.Ramsey.Axiomatization
+open YesMetaZFC.SetTheory
+
+example : Derives (add continuumTwo ZFC) (forceable (both continuumTwo Unordered.strong)) :=
+  continuum_positive
+
+example : Derives negative (forceable yesGoal) := negative_positive
+
+example (h : Consistent (add hasStronglyRamsey ZFC)) :
+    ∃ G N Y : Structure.{1}, Enumerated G ∧ Enumerated N ∧ Enumerated Y ∧
+      G.Models strongTheory ∧ GenericExtension G N ∧ N.Models negative ∧
+      GenericExtension N Y ∧ Y.Models positive :=
+  relative_chain h
+
+#print axioms continuum_positive
+#print axioms negative_positive
+#print axioms relative_chain
+end
+
+-- Both posets in a single ground, including the comparison over the ground.
+section
+open Object Object.Joint CountableModels.SetForcing
+open Cubical.Ramsey.Axiomatization
+open YesMetaZFC.SetTheory
+
+example : Derives (add hasStronglyRamsey ZFC)
+    (both (forceable (both continuumTwo Unordered.strong))
+      (forceable (both continuumTwo Unordered.finite))) := strong_alternatives
+
+example : Derives ZFC (implies hasStronglyRamsey alternatives) := alternatives_in_zfc
+
+example (h : Consistent (add hasStronglyRamsey ZFC)) :
+    Consistent (add alternatives strongTheory) ∧ Fork strongTheory ∧ Separation :=
+  relative_fork h
+
+example (h : Consistent (add hasStronglyRamsey ZFC)) :
+    ∃ G : Structure.{1}, Enumerated G ∧ G.Models strongTheory ∧
+      ∃ N Y : Structure.{1}, Enumerated N ∧ Enumerated Y ∧
+        GenericExtension G N ∧ N.Models negative ∧ GenericExtension N Y ∧ Y.Models positive ∧
+        ∃ (e : G.Domain → N.Domain) (j : N.Domain → Y.Domain),
+          OverGround G N e ∧ OverGround N Y j ∧ OverGround G Y (j ∘ e) :=
+  relative_diagram h
+
+#print axioms uniform_fork
+#print axioms strong_alternatives
+#print axioms alternatives_in_zfc
+#print axioms relative_fork
+#print axioms relative_diagram
+end
+
+-- The embedding axiom quantifies over all formula codes in the ground.
+section
+open Object Object.Joint CountableModels.SetForcing
+open Cubical.Ramsey.Axiomatization Cubical.Ramsey.Relative.Embeddings
+open YesMetaZFC.SetTheory
+
+example : Derives ZFC (implies hasEmbedding hasStronglyRamsey) := derive_measure
+
+example : Derives ZFC (implies hasEmbedding
+    (both (forceable (both continuumTwo Unordered.strong))
+      (forceable (both continuumTwo Unordered.finite)))) := embedding_in_zfc
+
+example (h : Consistent (add hasEmbedding ZFC)) :
+    Consistent strongTheory ∧ Fork embeddingTheory ∧ Separation ∧
+      ∃ G : Structure.{1}, Enumerated G ∧ G.Models embeddingTheory ∧ Diagram G :=
+  embedding_relative h
+
+#print axioms derive_measure
+#print axioms embedding_alternatives
+#print axioms embedding_counter
+#print axioms embedding_relative
+end
+
+-- Internal Łoś applies to all formula codes, even in a nonstandard ground.
+section
+open Object Object.Joint CountableModels.SetForcing
+open Cubical.Ramsey.Axiomatization Cubical.Ramsey.Relative
+open Cubical.Ramsey.Relative.Embeddings
+open YesMetaZFC YesMetaZFC.SetTheory
+
+example {M : Structure.{1}} (z : M.Models ZFC) (k : M.Domain) :
+    Gitman_d (InfinitaryCombinatorics.CountableSupport.pairing z) k ↔ StrongAt_d M k :=
+  gitman_iff z
+
+example : Derives ZFC Embeddings.equivalence := derive_equivalence
+example : Derives ZFC (implies hasStronglyRamsey hasEmbedding) := derive_embedding
+
+example (p : Sentence) : Derives (add hasEmbedding ZFC) p ↔ Derives strongTheory p :=
+  embedding_derives_iff p
+
+example : Consistent (add hasEmbedding ZFC) ↔ Consistent strongTheory :=
+  embedding_consistent_iff
+
+example : Consistent strongTheory ↔
+    ∃ G : Structure.{1}, Enumerated G ∧ G.Models strongTheory ∧ G.Models embeddingTheory ∧
+      Diagram G := common_diagram_iff
+
+#print axioms Programs.Comparison.los
+#print axioms Programs.elementary
+#print axioms derive_equivalence
+#print axioms derive_embedding
+#print axioms embedding_derives_iff
+#print axioms embedding_consistent_iff
+#print axioms common_diagram_iff
+end
+
+-- The measurable case starts with consistency of a single large cardinal sentence.
+section
+open Object Object.Joint CountableModels.SetForcing
+open Cubical.Ramsey.Axiomatization Cubical.Ramsey.Relative
+open YesMetaZFC YesMetaZFC.SetTheory YesMetaZFC.SetTheory.LargeCardinal
+
+example {M : Structure.{1}} (z : M.Models ZFC) (k : M.Domain)
+    (u : Measurable_d (InfinitaryCombinatorics.CountableSupport.pairing z) k) :
+    Embeddings.Gitman_d (InfinitaryCombinatorics.CountableSupport.pairing z) k :=
+  Measurables.to_embedding z u
+
+example : Derives ZFC (implies Native.hasMeasure hasStronglyRamsey) :=
+  Measurables.derive_strong
+
+example : Derives ZFC (implies Native.hasMeasure (forceable counterGoal)) :=
+  measurable_in_zfc
+
+example (h : Consistent (add Native.hasMeasure ZFC)) :
+    Consistent (add Unordered.strong (add continuumTwo ZFC)) ∧
+    Consistent (add (negate Unordered.strong) (add continuumTwo ZFC)) :=
+  measurable_con h
+
+example (h : Consistent (add Native.hasMeasure ZFC)) :
+    Consistent strongTheory ∧ Fork measurableTheory ∧ Separation ∧
+      ∃ G : Structure.{1}, Enumerated G ∧ G.Models measurableTheory ∧ Diagram G :=
+  measurable_relative h
+
+#print axioms Measurables.derive_pointwise
+#print axioms Measurables.derive_gitman
+#print axioms measurable_in_zfc
+#print axioms measurable_con
+#print axioms measurable_independence
+#print axioms measurable_relative
+end
+
+-- At every strongly Ramsey cardinal, for every presentation of the recursion.
+section
+open Object Object.Joint Cubical.Ramsey.Relative Cubical.Ramsey.Relative.Alternating
+open YesMetaZFC YesMetaZFC.SetTheory
+open InfinitaryCombinatorics.CountableSupport (pairing)
+
+example : Derives ZFC Object.Joint.pointwise := Object.Joint.derive_pointwise
+
+example {M : Structure.{1}} (z : M.Models ZFC) (k : M.Domain)
+    (h : Embeddings.Gitman_d (pairing z) k) : AtLength_d (pairing z) history k :=
+  pointwise_of_zfc z k (.inl h)
+
+#print axioms Object.Joint.derive_pointwise
+#print axioms prescribed_extension
+end
+
+-- The positive forcing works over any ZFC ground. Only the negative
+-- prediction needs to be added in the criterion for a pair of extensions.
+section
+open Object Object.Joint CountableModels.SetForcing
+open YesMetaZFC YesMetaZFC.SetTheory
+
+example : Derives ZFC (forceable yesGoal) := positive_in_zfc
+example : Derives ZFC (iffSentence alternatives (forceable noGoal)) :=
+  alternatives_iff_counter
+example : Derives ZFC (iffSentence (forceable noGoal) (forceable counterGoal)) :=
+  counter_equivalence
+example {T : YesMetaZFC.SetTheory.Theory} (inc : ∀ t, ZFC t → T t) :
+    Fork T ↔ Consistent (add (forceable noGoal) T) := fork_iff inc
+example : Fork strongTheory ↔ Consistent strongTheory := strong_fork_iff
+example : Fork ZFC ↔ Consistent negative := zfc_fork_iff
+
+#print axioms positive_in_zfc
+#print axioms positive_over
+#print axioms forceable_iff_generic
+#print axioms fork_iff
+#print axioms strong_fork_iff
+#print axioms zfc_fork_iff
+end
+
+-- Reflection and graded fronts under countable closure.
+section
+open Object Object.Joint CountableModels.SetForcing
+open YesMetaZFC YesMetaZFC.SetTheory
+
+example {M : Structure.{1}} (A : Mixed M) : A.RankedTests := A.ranked_tests
+
+example (h : Consistent countableTheory) :
+    ∃ (G : Structure.{1}) (A : Mixed G), G.Models countableTheory ∧
+      GenericExtension G A.N ∧ A.N.Models common ∧ A.RankedTests :=
+  countable_ranked h
+
+#print axioms Mixed.Setup.Product.countable_reflection
+#print axioms Mixed.Setup.Product.reflected_of_index
+#print axioms countable_ranked
+end
+
+-- Uniform diagonals for two internally listed families.
+section
+open Object Object.Joint CountableModels.SetForcing
+open YesMetaZFC YesMetaZFC.SetTheory
+
+example {M : Structure.{1}} (A : Mixed M) {d c} (t : A.Setup d c) {X F}
+    (h : t.T.M₁.Indexed A.length X F) : ∃ D, t.Restricted (A.e X) D :=
+  t.power_base h
+
+example (u : ListedSelection) : Derives countableTheory (forceable noGoal) :=
+  derive_listed u
+
+#print axioms Mixed.Setup.power_base
+#print axioms Mixed.Setup.Product.Decoded.signed
+#print axioms Mixed.catalogue_setup
+#print axioms derive_listed
+end
+
+-- Question 10.1 with the elementary embedding axiom as the only addition to ZFC.
+section
+open Object Cubical.Ramsey.Relative
+
+example (h : Consistent (add Embeddings.hasEmbedding ZFC)) :
+    Object.Splits (add continuumTwo ZFC) Unordered.strong ∧
+    Object.Splits (ZFC_not_CH kpair_convention_l) Unordered.strong ∧
+    Object.Splits ZFC Unordered.question :=
+  question_10_1_from_embeddings h
+
+example (h : Consistent (add Embeddings.hasEmbedding ZFC)) :
+    Consistent (add Unordered.question ZFC) ∧
+    Consistent (add (negate Unordered.question) ZFC) ∧
+    (¬ Derives ZFC Unordered.question) ∧
+    (¬ Derives ZFC (negate Unordered.question)) :=
+  question_10_1_expanded h
+
+example (h : Consistent (add Embeddings.hasEmbedding ZFC)) :
+    Consistent Unordered.countertheory :=
+  question_10_1_counterexample h
+
+#print axioms question_10_1_from_embeddings
+#print axioms question_10_1_expanded
+#print axioms question_10_1_counterexample
+end
 end InfinitaryCombinatorics.Formalizations.CHBracket

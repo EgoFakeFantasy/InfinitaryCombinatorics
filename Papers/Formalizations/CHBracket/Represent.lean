@@ -15,13 +15,13 @@ noncomputable section
 variable {Λ : Type} [LinearOrder Λ]
 open Cardinal
 
-namespace MeasureAt
-variable {κ : Cardinal.{0}} (M : MeasureAt κ) [OrderBot (Stage κ)]
+namespace Hull
+variable {κ : Cardinal.{0}} (M : Hull κ) [OrderBot (Stage κ)]
 
 def joined (r : M.Star) := (M.assemble r).choose
 theorem joined_link (r : M.Star) : M.Link r (M.joined r) := (M.assemble r).choose_spec
 
-theorem Link.unique {M : MeasureAt κ} {r : M.Star} {p q : Iter M.W}
+theorem Link.unique {M : Hull κ} {r : M.Star} {p q : Iter M.W}
     (a : M.Link r p) (b : M.Link r q) : p = q := by
   apply Plan.ext
   · ext j
@@ -40,17 +40,22 @@ theorem Link.unique {M : MeasureAt κ} {r : M.Star} {p q : Iter M.W}
   · exact Chip.ext ((a.oldPay _ _ _ _).trans (b.oldPay _ _ _ _).symm)
   rw [a.laterPay,b.laterPay]
 
+variable [M.Prepared]
+
 def sample (r : M.Star) : Stage κ → Iter (Stage κ) :=
   (M.has_family (M.joined r)).choose
 
+theorem sample_good (r : M.Star) : M.Good (M.sample r) :=
+  (M.has_family (M.joined r)).choose_spec.1
+
 theorem sample_rep (r : M.Star) : M.Represents (M.joined r) (M.sample r) :=
-  (M.has_family (M.joined r)).choose_spec
+  (M.has_family (M.joined r)).choose_spec.2
 
 theorem order {q r : M.Star} : q ≤ r ↔ ∀ᶠ i in M.U, M.sample q i ≤ M.sample r i :=
   ((M.joined_link q).le_iff (M.joined_link r)).trans ((M.sample_rep q).order (M.sample_rep r))
 
-theorem every (f : Stage κ → Iter (Stage κ)) : ∃ r, M.sample r =ᶠ[M.U] f := by
-  obtain ⟨p,rep⟩ := M.has_up f
+theorem every (f : Stage κ → Iter (Stage κ)) (good : M.Good f) : ∃ r, M.sample r =ᶠ[M.U] f := by
+  obtain ⟨p,rep⟩ := M.has_up f good
   refine ⟨M.separate p,(M.sample_rep _).unique ?_⟩
   rwa [(M.joined_link _).unique (M.separated p)]
 
@@ -101,7 +106,7 @@ theorem restricts {r : M.Star} {p : Iter (Stage κ)} :
 
 theorem over_base (r : M.Star) : ∀ᶠ i in M.U, M.sample r i ≤ r.base := M.restricts.mp le_rfl
 
-end MeasureAt
+end Hull
 
 end
 end InfinitaryCombinatorics.Formalizations.CHBracket.Cubical

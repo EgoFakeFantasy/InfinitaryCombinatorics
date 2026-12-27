@@ -12,8 +12,8 @@ noncomputable section
 variable {Λ : Type} [LinearOrder Λ]
 open Cardinal
 
-namespace MeasureAt
-variable {κ : Cardinal.{0}} (M : MeasureAt κ)
+namespace Hull
+variable {κ : Cardinal.{0}} (M : Hull κ)
 
 abbrev Later := Ici M.first
 
@@ -97,7 +97,7 @@ abbrev Pay (i : M.Later) := Chip i.val
 abbrev Step (s : WithTop M.Later) := Family (@Chip (Stage κ) _) M.Pay s
 abbrev Star := M.Step ⊤
 
-end MeasureAt
+end Hull
 
 end
 end InfinitaryCombinatorics.Formalizations.CHBracket.Cubical
