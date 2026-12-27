@@ -467,6 +467,23 @@ $f(y)$（$y<x$），就把该路径纳入[跳点检验](../Jensen/MorassTwoGapMi
   [本地读出](../InfinitaryCombinatorics/Constructible/MorassTwoLinkedDrawing.lean)直接使用提升所得图中的箭头。
   这里还需要给定投影末行与对应链。
 
+### 从一个移动坐标构造投影终行
+
+设 $H,N<κ$ 是开塔的两个极限高度，投影从根开始，底部移动共尾。
+在共尾多个上层阶段 $i$ 选出坐标 $x_i$，严格递增且在 $N$ 中共尾。
+[移动条件](../Jensen/MorassTwoSingleLevel.lean)只要求每对 $i<j$ 间有一个嵌入，
+使其真初段上的层映射固定 $x_i$ 以下，将 $x_i$ 送到 $x_j$，且跳跃只能发生在 $x_i$。
+
+* 这些层映射自动复合。[越过重置阶段的不动点](../Jensen/MorassTwoSingleBounds.lean)
+  给出像的界，一个标记足以[完成普通投影](../Jensen/MorassTwoSingleEnd.lean)。
+  [终行](../Jensen/MorassTwoSinglePoint.lean)把每个 $x_i$ 恰好送到 $N$。
+* 提取全部对应的[水平映射](../Jensen/MorassTwoShiftGraph.lean)。
+  上层嵌入在旧初段上的一致性给出[复合律](../Jensen/MorassTwoShiftTrace.lean)。
+* [提升判据](../InfinitaryCombinatorics/Constructible/MorassTwoProjectedShift.lean)
+  证明存在提升当且仅当这条水平链有序数标记。只在要求整行与水平完成一致时
+  才用到水平像有界。可按[原生序数映射](../InfinitaryCombinatorics/Constructible/MorassTwoNativeShift.lean)
+  双向读取移动条件。这里仍以旧塔和所选移动为前提。
+
 ### 哪些初段不能用
 
 [行宽分离](../Jensen/MorassTwoWidthGap.lean)给出 ZFC 中的必要条件。
@@ -1080,6 +1097,28 @@ on labels with the upper embeddings. See [FoldRows](../Jensen/MorassTwoFoldRows.
   The [linked lift](../InfinitaryCombinatorics/Constructible/MorassTwoLinkedLift.lean)
   then exists iff the horizontal guide exists. The [native reading](../InfinitaryCombinatorics/Constructible/MorassTwoLinkedDrawing.lean)
   uses the arrows of this lift. The projected terminal row and the matching chain are inputs here.
+
+### Constructing a projected terminal row from one moving coordinate
+
+Let $H,N<κ$ be the two limit heights of an open tower with a rooted
+projection and cofinally many bottom moves. On cofinally many upper
+stages choose coordinates $x_i$ increasing strictly and cofinally in $N$.
+The [shift condition](../Jensen/MorassTwoSingleLevel.lean) asks for an
+embedding for each selected pair $i<j$. On the proper initial segment
+its level map fixes the points below $x_i$, sends $x_i$ to $x_j$ and can
+jump only at $x_i$.
+
+* The level maps compose automatically. A [fixed point across a reset](../Jensen/MorassTwoSingleBounds.lean)
+  gives an image bound. A single mark suffices to [complete the projection](../Jensen/MorassTwoSingleEnd.lean).
+  Each $x_i$ goes [exactly to $N$](../Jensen/MorassTwoSinglePoint.lean).
+* Extract all the corresponding [horizontal arrows](../Jensen/MorassTwoShiftGraph.lean).
+  Agreement of upper embeddings gives the [product law](../Jensen/MorassTwoShiftTrace.lean).
+* The [lift criterion](../InfinitaryCombinatorics/Constructible/MorassTwoProjectedShift.lean)
+  equates existence of a lift with an ordinal guide on that horizontal
+  transport. The horizontal image bound is used only to identify the
+  entire new row with the horizontal completion. Read the shift in
+  [native coordinates](../InfinitaryCombinatorics/Constructible/MorassTwoNativeShift.lean)
+  in both directions. The old tower and its selected shifts are still inputs.
 
 ### Obstruction to a shared initial segment
 

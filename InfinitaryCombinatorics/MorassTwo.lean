@@ -27,6 +27,7 @@ import InfinitaryCombinatorics.Constructible.MorassTwoFactorMarks
 import InfinitaryCombinatorics.Constructible.MorassTwoNativeGuide
 import InfinitaryCombinatorics.Constructible.MorassTwoNativeExposure
 import InfinitaryCombinatorics.Constructible.MorassTwoLinkedDrawing
+import InfinitaryCombinatorics.Constructible.MorassTwoNativeShift
 import InfinitaryCombinatorics.Principles.MorassTwo.WidthGap
 import InfinitaryCombinatorics.Principles.MorassTwo.Slide
 import MorassTwoFinite
@@ -133,6 +134,8 @@ import MorassTwoFinite
   to one ancestor path when all terminal jump values agree.
 * `foldLift_in_L_derives` identifies the first new horizontal row
   of a projected lift with the completion of its matching path system.
+* `shiftLaw_in_L_derives` constructs the projected terminal row and
+  the horizontal test from pairwise shifts in a small open tower.
 * `Jensen.MorassTwo.bounded_in_L_derives_iff` reduces the existence
   statement to one using proper stages and bounded pieces.
 
