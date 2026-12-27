@@ -5526,4 +5526,18 @@ example (s : Narrow.Stock_d (pairing A.P.z) A.P.ω Y) :
 #print axioms Run.sacks_property
 #print axioms Joint.Mixed.Stage.sacks_property
 end
+
+-- Ground tests for any bounded initial extension and the remaining sign tables.
+section
+open Cubical.Ramsey.Relative.Alternating Object CountableModels.SetForcing
+open InfinitaryCombinatorics.CountableSupport
+variable {M : Structure.{1}} (A : Joint.Mixed M)
+example : ∃ K L, SmallSet_d (pairing A.P.z) A.length K ∧ A.GroundTests L ∧
+    Last.Base (pairing A.map.zfc) (A.e A.P.ω) (A.e A.P.X) (A.e K) (A.e L) := A.tests
+#print axioms Fan.greedy
+#print axioms Fan.Schedule.subtree
+#print axioms Fan.Guest.tests
+#print axioms Joint.consistent_tests
+#print axioms Joint.via_signed
+end
 end InfinitaryCombinatorics.Formalizations.CHBracket

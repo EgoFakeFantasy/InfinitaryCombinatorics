@@ -211,6 +211,14 @@
 
 [RowSacksProperty](RowSacksProperty.lean) 对每一个阶段证明 Sacks 性质，允许预先指定趋于无穷的正宽度。扩张中的每个自然数函数都逐点落入一个符合宽度的地模型窄集序列。[RowFactorization](RowFactorization.lean) 和 [RowTransport](RowTransport.lean) 在后继步证明保持原地模型参数的二步分解。Sacks 步使用库中的二叉树局部化证明，坍缩步使用可数闭性与不增加可数序列。极限步调用可变因子的可数支撑保持定理。
 
+### 基模型测试与直接构造的完美子树
+
+[MixedGroundTests](MixedGroundTests.lean) 消去第 8 节的基模型测试输入。给定原迭代任意有界初段扩张中的完美树，得到一个地模型中的无限测试族。对初段扩张中任意指定的正负答案，都存在实现所有答案的完美子树。测试是同一层的有限字集，因而定义开闭集。测试族由集合表示，所选各层的高度严格增加。
+
+这里给出第 2 节测试引理的另一种证明。[FanWide](FanWide.lean) 在模型自身的自然数上归纳，使旧层每个节点的后继数超过有限任务数。[FanTrace](FanTrace.lean) 用逐点上界固定新层高度，再用 Sacks 性质同时捕获实际层的编码。[FanSplit](FanSplit.lean) 对每个旧节点和每个足够大的候选，给每个符号各留两个后继，所有选择互异。[FanOrbit](FanOrbit.lean) 从零开始依次使用上一轮输出高度。[FanPerfect](FanPerfect.lean) 取满足此前要求的节点的全部初段，逐点验证完美性和每项答案。
+
+[GroundTestReduction](GroundTestReduction.lean) 的 `consistent_tests` 只以强 Ramsey 理论的一致性为前提。`derive_signed` 和 `via_signed` 还需要 `SignedSelection`，即从商乘积和开集读名构造两个符号表与顶点序列。
+
 ### 仅用可数封闭性
 
 [LocalMeasures](LocalMeasures.lean) 中的 `Ramsey.SectionNine` 对每个 $a\in H(\kappa^+)$ 要求一个大小为 $\kappa$、包含 $a,\kappa,V_\kappa$ 的传递模型。它满足含收集的 $\mathsf{ZFC}^-$ 和良序原则，对外部 $\omega$ 序列封闭，并带有非主、内部 $\kappa$ 完备、内部正规且弱顺从的测度。[ModelMeasure](ModelMeasure.lean) 要求每个测度一集合属于源模型。完备性和取迹只对图属于源模型的序列量化。[LocalResult](LocalResult.lean) 给出 `Object.Unordered.sectionNine`、`sectionNine_independence` 和 `local_exists`。
@@ -444,6 +452,14 @@ The hypothesis of `via_selection` in [ColorReduction](ColorReduction.lean) asks 
 ### The Sacks property for the mixed iteration
 
 [RowSacksProperty](RowSacksProperty.lean) proves the Sacks property at every row, for any prescribed positive ground width tending to infinity. Every new function on the naturals is captured pointwise by a ground slalom of the given width. [RowFactorization](RowFactorization.lean) and [RowTransport](RowTransport.lean) decompose a successor over the original ground parameters. The Sacks step uses binary-tree localization. The countably closed collapse adds no new functions on the naturals. The varying-factor countable-support preservation theorems handle limit rows.
+
+### Ground tests and a direct perfect-subtree construction
+
+[MixedGroundTests](MixedGroundTests.lean) discharges the ground-test input of §8. For any perfect tree in any bounded prefix extension there is an infinite ground family of tests. Every assignment of signs in the prefix extension is realized by a perfect subtree. Each selected test consists of finitely many words at a single height and defines a clopen. Heights strictly increase, so the tests may be indexed by the ground set of distinct codes.
+
+This proof of the tests lemma of §2 uses [FanWide](FanWide.lean) to make every old node have more extensions than the finite number of requests. [FanTrace](FanTrace.lean) bounds the new heights in the ground and captures codes of the actual levels by the Sacks property. [FanSplit](FanSplit.lean) reserves two descendants per sign for every old node and sufficiently large candidate, with all choices distinct. [FanOrbit](FanOrbit.lean) starts at zero and uses each output height as the next input. [FanPerfect](FanPerfect.lean) takes all prefixes of nodes satisfying the preceding tests and verifies perfection and every answer.
+
+In [GroundTestReduction](GroundTestReduction.lean), `consistent_tests` assumes only consistency of the strongly Ramsey theory. The theorems `derive_signed` and `via_signed` also require `SignedSelection`, the construction of the sign tables and vertices from the quotient product and open readings.
 
 ### Countably closed sources
 

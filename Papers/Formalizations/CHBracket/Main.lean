@@ -24,6 +24,7 @@ import Formalizations.CHBracket.MixedClauses
 import Formalizations.CHBracket.PrefixCapture
 import Formalizations.CHBracket.MixedLast
 import Formalizations.CHBracket.RowSacksProperty
+import Formalizations.CHBracket.GroundTestReduction
 
 /-!
 # The square-bracket question at the second uncountable cardinal
