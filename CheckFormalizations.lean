@@ -5719,4 +5719,18 @@ example {t : A.Setup d c} (g : t.GradingData) (h : t.Coded g) :
 #print axioms Joint.Mixed.Setup.decide
 #print axioms Joint.Mixed.Setup.patch_root
 end
+
+-- Fusion of a sequence read modulo the initial generic.
+section
+open Cubical.Ramsey.Relative.Alternating Cuts Cuts.ReadingRows
+variable {M : Structure.{1}} {π : Filtration M} {w α F : M.Domain} {G : M.Domain → Prop}
+
+example {g : Grades π w} (f : RootFilter π α G) (h : Chain g α G F) :
+    ∃ a, G a ∧ Readout g α F a :=
+  f.readout h
+
+#print axioms Cuts.Grades.Agenda.fuse
+#print axioms Cuts.ReadingRows.Readout.bound
+#print axioms Cuts.ReadingRows.RootFilter.fuse
+end
 end InfinitaryCombinatorics.Formalizations.CHBracket

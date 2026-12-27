@@ -257,6 +257,8 @@
 
 **有限保护与判定。** [GradeFork](GradeFork.lean) 将单行的规范二分沿投影拉回完整条件。[GradePeel](GradePeel.lean) 以最小内部基数排除反例，允许每次在最早的受保护坐标删除一级。[GradeAssemble](GradeAssemble.lean) 在两支之间双向传递任意有限保护。[GradeRectangle](GradeRectangle.lean) 的 `decide` 证明给定有限个坐标和深度，可以保留这些分裂级数，同时使稠密集中的一个有限子族在新条件下预稠密。[MixedGradePatch](MixedGradePatch.lean) 中 `patch_root` 还可保留指定的尾部级数，并把依赖根部的局部选择合并进一个条件。
 
+**商序列的融合。** [StageFusion](StageFusion.lean) 在地模型内递归安排保护集，覆盖每一步条件的所有变化坐标。[StageUniform](StageUniform.lean) 用地模型内可分离的集合统一读出泛型序列的下降和逐坐标稳定性。[StageTop](StageTop.lean) 的 `RootFilter.fuse` 证明，由任意地模型表读出的这种商序列有共同下界，且下界在原序中保留指定一项的有限尾部保护。证明允许模型内部的非标准自然数。
+
 ### 仅用可数封闭性
 
 [LocalMeasures](LocalMeasures.lean) 中的 `Ramsey.SectionNine` 对每个 $a\in H(\kappa^+)$ 要求一个大小为 $\kappa$、包含 $a,\kappa,V_\kappa$ 的传递模型。它满足含收集的 $\mathsf{ZFC}^-$ 和良序原则，对外部 $\omega$ 序列封闭，并带有非主、内部 $\kappa$ 完备、内部正规且弱顺从的测度。[ModelMeasure](ModelMeasure.lean) 要求每个测度一集合属于源模型。完备性和取迹只对图属于源模型的序列量化。[LocalResult](LocalResult.lean) 给出 `Object.Unordered.sectionNine`、`sectionNine_independence` 和 `local_exists`。
@@ -536,6 +538,8 @@ In [MixedFronts](MixedFronts.lean), `signed_of_fronts` proves the signed sequenc
 **Graded fusion in the ground model.** [SequenceNames](SequenceNames.lean) through [SequenceFusion](SequenceFusion.lean) read an entire sequence over a common prefix and construct a successor bound by tree intersection or countable closure. [FusionChanges](FusionChanges.lean) and [FusionUnion](FusionUnion.lean) give a common countable support for all changes. [FusionRecursion](FusionRecursion.lean) constructs a lower bound in the full iteration retaining every splitting grade stable from each term. In [FusionTop](FusionTop.lean), `fusing` applies to the ground order and both ultrapower orders. The sequences are quantified in the ground model. New sequences in the quotient extension require a separate argument.
 
 **Finite protection and decisions.** [GradeFork](GradeFork.lean) pulls canonical binary splits back to full conditions. [GradePeel](GradePeel.lean) uses a least internal size of a counterexample to remove a level at the first protected coordinate. [GradeAssemble](GradeAssemble.lean) transports the remaining finite requirements in both directions. In [GradeRectangle](GradeRectangle.lean), `decide` preserves the specified depth at any internally finite set of coordinates while making a finite subset of a dense set predense below the new condition. In [MixedGradePatch](MixedGradePatch.lean), `patch_root` amalgamates choices depending on the root while also preserving specified tail grades.
+
+**Fusion modulo the initial generic.** [StageFusion](StageFusion.lean) schedules finite protection for every change in the supports encountered along a recursion in the ground model. [StageUniform](StageUniform.lean) uses separation there to localize descent and coordinatewise stabilization at a single root. [StageTop](StageTop.lean) proves `RootFilter.fuse` for such a chain read from any ground table. Its common lower bound in the quotient preserves the designated finite tail requirements of a given term in the original order. The model's natural numbers need not be externally standard.
 
 ### Countably closed sources
 
