@@ -243,6 +243,8 @@
 
 [MixedFronts](MixedFronts.lean) 的 `signed_of_fronts` 给出从上述局部合并规则和带符号的双色矩形到递增序列的证明。`FrontSelection` 仍需在具体迭代中构造保护融合、局部合并与覆盖各地址的矩形。
 
+**在交替迭代中合并两条分支。** [RowAmalgamation](RowAmalgamation.lean) 的 `Blend.amalgamate` 从指定切口下互不相容且预稠密的两个前缀出发，在原名字库中混合后继坐标，并在极限阶段取模型内相容前缀图的并。整条递归的支撑限制在三个原支撑的并中。新条件的限制恰为指定前缀，两条分支在其下预稠密，切回任一前缀即可恢复对应分支。[MixedCombine](MixedCombine.lean) 将有界的合并命题传至两份超幂，证明切口处给定的分支上确界可提升到整个条件的上确界。这一步尚需切口处的上确界作为输入。
+
 ### 仅用可数封闭性
 
 [LocalMeasures](LocalMeasures.lean) 中的 `Ramsey.SectionNine` 对每个 $a\in H(\kappa^+)$ 要求一个大小为 $\kappa$、包含 $a,\kappa,V_\kappa$ 的传递模型。它满足含收集的 $\mathsf{ZFC}^-$ 和良序原则，对外部 $\omega$ 序列封闭，并带有非主、内部 $\kappa$ 完备、内部正规且弱顺从的测度。[ModelMeasure](ModelMeasure.lean) 要求每个测度一集合属于源模型。完备性和取迹只对图属于源模型的序列量化。[LocalResult](LocalResult.lean) 给出 `Object.Unordered.sectionNine`、`sectionNine_independence` 和 `local_exists`。
@@ -508,6 +510,8 @@ In [GroundTestReduction](GroundTestReduction.lean), `consistent_tests` assumes o
 [PoolFaces](PoolFaces.lean) permits all colors at a sign conflict and uses the two-color join in the product at the other terminal nodes. [PoolCharts](PoolCharts.lean) passes the local results at coherent addresses to [PoolLocal](PoolLocal.lean). Uniformization over the successful marks gives a common large set before choosing the vertex.
 
 In [MixedFronts](MixedFronts.lean), `signed_of_fronts` proves the signed sequence from the local gluing rules and signed two-color rectangles. The remaining hypothesis `FrontSelection` requires constructing the protected fusion, local gluing and covering rectangles in the specific iteration.
+
+**Amalgamating two branches of the alternating iteration.** In [RowAmalgamation](RowAmalgamation.lean), `Blend.amalgamate` starts with two incompatible prefixes predense below a specified prefix. It mixes successor coordinates in the original name pools and takes internal unions of coherent rows at limits. The union of three original supports bounds the support throughout. The new condition has exactly the specified prefix. The branches are predense below it and are recovered by imposing their respective prefixes. [MixedCombine](MixedCombine.lean) transfers the bounded amalgamation law to both ultrapowers. Given the join at a cut it lifts the join to full conditions.
 
 ### Countably closed sources
 

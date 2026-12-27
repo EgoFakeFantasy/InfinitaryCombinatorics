@@ -5599,4 +5599,19 @@ example (s : Joint.FrontSelection) (h : Consistent Joint.strongTheory) : Joint.S
 #print axioms Joint.Mixed.Setup.Product.signed_of_fronts
 #print axioms Joint.derive_fronts
 end
+
+-- Amalgamation in the actual iteration and in both copies.
+section
+open Cubical.Ramsey.Relative.Alternating Object
+variable {M : Structure.{1}} {A : Joint.Mixed M} {d : M.Domain} {c : A.N.Domain}
+
+example (t : A.Setup d c) :
+    t.T.ground.Combines ∧ t.T.first.Combines ∧ t.T.second.Combines :=
+  t.amalgamation
+
+#print axioms Blend.amalgamate
+#print axioms Cuts.Presentation.combines
+#print axioms Cuts.Filtration.join_over
+#print axioms Joint.Mixed.Setup.join_over
+end
 end InfinitaryCombinatorics.Formalizations.CHBracket
