@@ -45,6 +45,7 @@ import MorassTwoRailLaw
 import MorassTwoBranchLaw
 import MorassTwoAnchorLaw
 import MorassTwoUniversalLaw
+import MorassTwoRowIntervalLaw
 import MorassTwoCriterion
 import MorassTwoExtension
 import MorassTwoFinite
@@ -328,9 +329,8 @@ end
 
 /-! Retain the original theorem list as public interface checks and audit
 the transitive dependencies of all declarations in this project. -/
-open Lean Elab Command in
-run_elab do
-  let roots := #[
+-- Keep each array literal within the Lean code generator's recursion limit.
+private def jensenRoots1 : Array Lean.Name := #[
     `InfinitaryCombinatorics.Jensen.Diamond.statement_derives,
     `InfinitaryCombinatorics.Jensen.Diamond.statement_in_L_derives,
     `InfinitaryCombinatorics.Jensen.DiamondPlus.statement_derives,
@@ -780,7 +780,10 @@ run_elab do
     `InfinitaryCombinatorics.Jensen.MorassTwo.ArrowGap_d.adjacent,
     `InfinitaryCombinatorics.Jensen.MorassTwo.ArrowGap_d.earlier,
     `InfinitaryCombinatorics.Jensen.MorassTwo.GapFrame.source,
-    `InfinitaryCombinatorics.Jensen.MorassTwo.GapFrame.target,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.GapFrame.target
+  ]
+
+private def jensenRoots2 : Array Lean.Name := #[
     `InfinitaryCombinatorics.Jensen.MorassTwo.GapFrame.old,
     `InfinitaryCombinatorics.Jensen.MorassTwo.GapFrame.image,
     `InfinitaryCombinatorics.Jensen.MorassTwo.GapFrame.factors,
@@ -1230,7 +1233,10 @@ run_elab do
     `InfinitaryCombinatorics.Jensen.MorassTwo.Tower_d.finite_entrance,
     `InfinitaryCombinatorics.Jensen.MorassTwo.finiteEntrances_derives,
     `InfinitaryCombinatorics.Jensen.MorassTwo.finiteEntrances_in_L_derives,
-    `InfinitaryCombinatorics.Jensen.MorassTwo.cutBlocks_derives,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.cutBlocks_derives
+  ]
+
+private def jensenRoots3 : Array Lean.Name := #[
     `InfinitaryCombinatorics.Jensen.MorassTwo.cutBlocks_in_L_derives,
     `InfinitaryCombinatorics.Jensen.MorassTwo.BottomMove_d.copy,
     `InfinitaryCombinatorics.Jensen.MorassTwo.TowerStep_d.bottom_move,
@@ -1680,7 +1686,10 @@ run_elab do
     `InfinitaryCombinatorics.Jensen.MorassTwo.SiteIndex.hit,
     `InfinitaryCombinatorics.Jensen.MorassTwo.SiteIndex.climb,
     `InfinitaryCombinatorics.Jensen.MorassTwo.SiteIndex.shift,
-    `InfinitaryCombinatorics.Jensen.MorassTwo.SiteLeg_d.eq,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.SiteLeg_d.eq
+  ]
+
+private def jensenRoots4 : Array Lean.Name := #[
     `InfinitaryCombinatorics.Jensen.MorassTwo.SiteIndex.leg,
     `InfinitaryCombinatorics.Jensen.MorassTwo.SiteIndex.graph,
     `InfinitaryCombinatorics.Jensen.MorassTwo.SiteIndex.cone,
@@ -2033,6 +2042,33 @@ run_elab do
     `InfinitaryCombinatorics.Jensen.MorassTwo.universalLegLaw_derives,
     `InfinitaryCombinatorics.Jensen.MorassTwo.UniversalRow_d.view,
     `InfinitaryCombinatorics.Jensen.MorassTwo.AnchorTop_d.universal,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.LimitProjection.transfer_read,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.LimitProjection.across_unique,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.LimitProjection.column_ancestor,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.JointAt_d.below,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.LimitProjection.across_order,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.LimitProjection.minimum_across,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.ColumnLabels_d.clear,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.ColumnLabels_d.first_interval,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.IntervalVisit_d.pairs,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.IntervalVisit_d.least,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.IntervalCoverage_d.minimum,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.IntervalSource_d.below,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.ColumnLabels_d.endpoint,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.CoveredEnds_d.coverage,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.ChargedLeg_d.source,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.MarkChange_d.charge,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.source_of_dense_marks,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.CoveredEnds_d.high,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.EndpointCut.late_below,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.EndpointCut.first_end,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.LimitProjection.interval_min,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.BoundedRecords_d.high_iff,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.TailJumps_d.intervals,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.LimitProjection.all_intervals,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.LimitProjection.from_intervals,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.rowIntervalLaw_derives,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.rowIntervalLaw_in_L_derives,
     `InfinitaryCombinatorics.Jensen.MorassTwo.prepare_derives,
     `InfinitaryCombinatorics.Jensen.MorassTwo.prepare_in_L_derives,
     `InfinitaryCombinatorics.Jensen.MorassTwo.levelTest_derives,
@@ -2103,7 +2139,10 @@ run_elab do
     `InfinitaryCombinatorics.Jensen.Morass.Track_d.classify,
     `InfinitaryCombinatorics.Jensen.Morass.Track_d.strict,
     `InfinitaryCombinatorics.Jensen.Morass.Track_d.single,
-    `InfinitaryCombinatorics.Jensen.Morass.Track_d.restrict,
+    `InfinitaryCombinatorics.Jensen.Morass.Track_d.restrict
+  ]
+
+private def jensenRoots5 : Array Lean.Name := #[
     `InfinitaryCombinatorics.Jensen.Morass.Selection.trace_graph,
     `InfinitaryCombinatorics.Jensen.Morass.Selection.height_bound,
     `InfinitaryCombinatorics.Jensen.Morass.Selection.table,
@@ -2553,7 +2592,10 @@ run_elab do
     `InfinitaryCombinatorics.Jensen.Morass.RowBase.place,
     `InfinitaryCombinatorics.Jensen.Morass.Branching_d.lower_visit,
     `InfinitaryCombinatorics.Jensen.Morass.ClosedVisits_d.common,
-    `InfinitaryCombinatorics.Jensen.Morass.ClosedVisits_d.synchronize,
+    `InfinitaryCombinatorics.Jensen.Morass.ClosedVisits_d.synchronize
+  ]
+
+private def jensenRoots6 : Array Lean.Name := #[
     `InfinitaryCombinatorics.Jensen.Morass.ClosedVisits_d.last_source,
     `InfinitaryCombinatorics.Jensen.Morass.LastSource_d.cases,
     `InfinitaryCombinatorics.Jensen.Morass.OrdinaryRow_d.demand,
@@ -3007,7 +3049,14 @@ run_elab do
     `InfinitaryCombinatorics.Jensen.diamond_in_L,
     `InfinitaryCombinatorics.Jensen.diamond_relativized,
     `InfinitaryCombinatorics.Jensen.diamond_derives,
-    `InfinitaryCombinatorics.Jensen.diamond_in_L_derives]
+    `InfinitaryCombinatorics.Jensen.diamond_in_L_derives
+  ]
+
+open Lean Elab Command in
+run_elab do
+  let roots :=
+    jensenRoots1 ++ jensenRoots2 ++ jensenRoots3 ++
+    jensenRoots4 ++ jensenRoots5 ++ jensenRoots6
   for root in roots do
     for ax in ← collectAxioms root do
       unless #[`propext, `Classical.choice, `Quot.sound].contains ax do

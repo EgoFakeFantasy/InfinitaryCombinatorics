@@ -42,6 +42,7 @@ import InfinitaryCombinatorics.Constructible.MorassTwoRungL
 import InfinitaryCombinatorics.Constructible.MorassTwoBranchL
 import InfinitaryCombinatorics.Constructible.MorassTwoAnchorL
 import InfinitaryCombinatorics.Constructible.MorassTwoUniversalL
+import InfinitaryCombinatorics.Constructible.MorassTwoIntervalL
 import InfinitaryCombinatorics.Principles.MorassTwo.WidthGap
 import InfinitaryCombinatorics.Principles.MorassTwo.Slide
 import MorassTwoFinite
@@ -178,6 +179,8 @@ import MorassTwoFinite
   below the successor cardinal inside the gaps of a single horizontal map.
 * `universalLaw_in_L_derives` realizes every coded suborder of a chosen
   ordinal on one terminal horizontal map.
+* `rowIntervalLaw_in_L_derives` builds the induced limit from interval
+  comparisons at late jumps, including at countable cofinality.
 * `Jensen.MorassTwo.bounded_in_L_derives_iff` reduces the existence
   statement to one using proper stages and bounded pieces.
 
