@@ -22,9 +22,9 @@ variable {M : Structure.{v}} (E : Ordinals.{u,v} M)
 variable {α β : Ordinal.{u}} {κ : Cardinal.{u}}
 
 /-- The range of a coded cofinal sequence is cofinal on the native ordinal. -/
-theorem cof_le_card_of_sequence {f : M.Domain}
+theorem cof_eq_of_sequence {f : M.Domain}
     (s : M.IsCofinalOrdinalSequence (pairs E.zf) f (E.val α) (E.val β)) :
-    β.cof ≤ α.card := by
+    β.cof = α.cof := by
   have g := s.isIncreasing.1.1
   have total (x : α.ToType) : ∃ y : β.ToType, Rd_entry_d (E.point x) (E.point y) f := by
     obtain ⟨a,e⟩ := (g.2.2 _).mp (E.point_mem x)
@@ -39,8 +39,24 @@ theorem cof_le_card_of_sequence {f : M.Domain}
     obtain ⟨x,rfl⟩ := E.points ((g.2.2 _).mpr ⟨a,e⟩)
     have eq := g.2.1.2 _ _ _ e (read x)
     exact ⟨F x,⟨x,rfl⟩,(E.point_lt.mp (eq ▸ n)).le⟩
-  rw [← cof_toType,← mk_toType]
-  exact (Order.cof_le co).trans mk_range_le
+  have mono : StrictMono F := by
+    intro x y xy
+    exact E.point_lt.mp (s.isIncreasing.2 _ (E.point_mem x) _ (E.point_mem y)
+      (E.point_lt.mpr xy) _ _ (read x) (read y))
+  rw [← cof_toType,← cof_toType]
+  exact (Order.cof_congr_of_strictMono mono co).symm
+
+theorem cof_le_card_of_sequence {f : M.Domain}
+    (s : M.IsCofinalOrdinalSequence (pairs E.zf) f (E.val α) (E.val β)) :
+    β.cof ≤ α.card :=
+  (E.cof_eq_of_sequence s).le.trans (Ordinal.cof_le_card α)
+
+/-- A cofinality computed internally and the original ordinal have
+equal native cofinalities, even if internal cardinals have collapsed. -/
+theorem cof_eq_of_internal (h : M.IsCofinality (pairs E.zf) (E.val α) (E.val β)) :
+    β.cof = α.cof := by
+  obtain ⟨_,s⟩ := h.2.1
+  exact E.cof_eq_of_sequence s
 
 /-- Regularity descends along an exact coding of the ordinals. -/
 theorem regular (reg : κ.IsRegular) :

@@ -3048,6 +3048,78 @@ example : Derives ZF (Jensen.Thinning.inL Jensen.MorassTwo.intervalLiftLaw) :=
 #print axioms InfinitaryCombinatorics.Constructible.Drawing.interval_rows_iff
 #print axioms InfinitaryCombinatorics.Constructible.Universe.interval_induction_in_L
 
+open YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project in
+example : Derives ZF Jensen.MorassTwo.gapCofinalityLaw :=
+  Jensen.MorassTwo.gapCofinalityLaw_derives
+
+open YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project in
+example : Derives ZF (Jensen.Thinning.inL Jensen.MorassTwo.gapCofinalityLaw) :=
+  Jensen.MorassTwo.gapCofinalityLaw_in_L_derives
+
+open YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project in
+example : Derives ZFC Jensen.MorassTwo.lateGapLaw :=
+  Jensen.MorassTwo.lateGapLaw_derives
+
+open YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project in
+example : Derives ZF (Jensen.Thinning.inL Jensen.MorassTwo.lateGapLaw) :=
+  Jensen.MorassTwo.lateGapLaw_in_L_derives
+
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TwinStart_d.opens_after
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.PairCap_d.anchor_path_leg
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Rail_d.before_split
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.FreshGaps_d.copy
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.LateStep_d.of_predecessor
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.LateStep_d.of_limit
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.LateStep_d.of_zero
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.LateSites_d.read
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.late_choice
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Rung_d.before_rails
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.UpperDiagram.before_rails
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.SplitRail_d.above
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TailFactor_d.transport
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.SplitImage_d.gap
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.LateFactor_d.restrict
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.FreshGaps_d.late
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.AnchorEnd.fresh_across
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.AnchorEnd.late_after
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.AnchorEnd.clock_limit
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.AnchorEnd.recurrence
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.gap_from_later
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.LateFactor_d.gap
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.RecurringLeg_d.permanent
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.JointAt_d.later
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.joint_bound_iff
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.PermanentGap_d.cut
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.JointCut_d.le
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.JointCut_d.mono
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.JointCut_d.missed
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.PermanentGap_d.above
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.PermanentGap_d.limit
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.PermanentGap_d.cuts
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.PermanentGap_d.cofinality
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.AnchorEnd.right_gap
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.AnchorEnd.right_cofinality
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.PermanentGap_d.profile
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.gapCofinalityLaw_derives
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.gapCofinalityLaw_in_L_derives
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.AnchorEnd.long_marks
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.LateDiagram_d.top
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.PairRun.anchor_next_late
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.OrdinalPlan_d.anchor_run_late
+#print axioms InfinitaryCombinatorics.Constructible.Ordinals.cof_eq_of_sequence
+#print axioms InfinitaryCombinatorics.Constructible.Ordinals.cof_eq_of_internal
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TerminalPlan_d.anchor_late
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.late_top_iff
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.lateGapLaw_derives
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.lateGapLaw_in_L_derives
+#print axioms InfinitaryCombinatorics.Constructible.Ordinals.Represents.skipped_iff
+#print axioms InfinitaryCombinatorics.Constructible.Ordinals.Anchor.skipped_iff
+#print axioms InfinitaryCombinatorics.Constructible.Ordinals.LateAnchor.long_marks
+#print axioms InfinitaryCombinatorics.Constructible.Ordinals.LateAnchor.cofinalities
+#print axioms InfinitaryCombinatorics.Constructible.Ordinals.late_anchor_iff
+#print axioms InfinitaryCombinatorics.Constructible.Ordinals.late_anchor_spectrum
+#print axioms InfinitaryCombinatorics.Constructible.Universe.late_anchor_in_L_iff
+
 #print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TraceComparison.club
 #print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TraceComparison.width_gap
 #print axioms InfinitaryCombinatorics.Jensen.MorassTwo.System_d.width_gap

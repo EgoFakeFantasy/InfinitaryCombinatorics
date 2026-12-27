@@ -51,15 +51,15 @@ theoremₛ AnchorSites_d.limit_gaps (old : AnchorSites_d B a r P)
   have v := u.copy src top.2.2.2.2.2.1.predecessor_mem zn cp.1 cp.2
   exact v.unique ctx ih leg ▸ fin.all_gaps lim base u
 
-theoremₛ PairCap_d.anchor_path (cap : PairCap_d (pairs Z) κ θ B B P E T F V ξ g q)
+theoremₛ PairCap_d.anchor_path_leg (cap : PairCap_d (pairs Z) κ θ B B P E T F V ξ g q)
     (base : Base Z ω κ) (next : Base Z ω θ) (plan : TerminalPlan_d κ θ γ Γ B)
     (run : PairRun Z κ B B P κ) (old : AnchorSites_d B a r P) :
-    ∃ d, AnchorPath_d B P F V κ ξ g q d := by
+    ∃ d, AnchorLeg_d a r F V κ κ ξ d ∧ AnchorPath_d B P F V κ ξ g q d := by
   have fin : AnchorEnd Z κ θ B a r P κ Γ F V κ κ g ξ q :=
     ⟨base.ord,next.ord,plan.2.2.1,⟨κ,run,fun _ m => m⟩,old,plan.1.predecessor_mem,
       cap.2.2.2.1,cap.2.2.2.2⟩
   obtain ⟨_,d⟩ := fin.leg base.lim.2.1
-  refine ⟨_,d.1,fin.product base.lim d,fin.all_gaps base.lim next d,?_⟩
+  refine ⟨_,d,d.1,fin.product base.lim d,fin.all_gaps base.lim next d,?_⟩
   intro _ _ _ _ _ _ _ _ site
   have lk := site.index run.seq
   obtain ⟨_,s⟩ := plan.2.2.1.leg plan.1.predecessor_mem lk
@@ -69,5 +69,13 @@ theoremₛ PairCap_d.anchor_path (cap : PairCap_d (pairs Z) κ θ B B P E T F V 
   have ctx := top.upper next.ord
   have ih := ctx.ord.transitive _ top.2.2.2.2.2.1.predecessor_mem _ step.1
   exact ⟨_,carry,mul,gaps,fun lim => old.limit_gaps base plan.2.1 run site lim p step.2.1 ctx ih⟩
+
+
+theoremₛ PairCap_d.anchor_path (cap : PairCap_d (pairs Z) κ θ B B P E T F V ξ g q)
+    (base : Base Z ω κ) (next : Base Z ω θ) (plan : TerminalPlan_d κ θ γ Γ B)
+    (run : PairRun Z κ B B P κ) (old : AnchorSites_d B a r P) :
+    ∃ d, AnchorPath_d B P F V κ ξ g q d := by
+  obtain ⟨_,_,path⟩ := cap.anchor_path_leg base next plan run old
+  exact ⟨_,path⟩
 
 end InfinitaryCombinatorics.Jensen.MorassTwo

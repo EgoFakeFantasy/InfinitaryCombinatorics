@@ -43,6 +43,7 @@ import InfinitaryCombinatorics.Constructible.MorassTwoBranchL
 import InfinitaryCombinatorics.Constructible.MorassTwoAnchorL
 import InfinitaryCombinatorics.Constructible.MorassTwoUniversalL
 import InfinitaryCombinatorics.Constructible.MorassTwoIntervalL
+import InfinitaryCombinatorics.Constructible.MorassTwoLateL
 import InfinitaryCombinatorics.Principles.MorassTwo.WidthGap
 import InfinitaryCombinatorics.Principles.MorassTwo.Slide
 import MorassTwoFinite
@@ -181,6 +182,8 @@ import MorassTwoFinite
   ordinal on one terminal horizontal map.
 * `rowIntervalLaw_in_L_derives` builds the induced limit from interval
   comparisons at late jumps, including at countable cofinality.
+* `lateGapLaw_in_L_derives` gives one terminal arrow with arbitrarily late
+  factorizations and permanently skipped marks of cofinality κ.
 * `Jensen.MorassTwo.bounded_in_L_derives_iff` reduces the existence
   statement to one using proper stages and bounded pieces.
 

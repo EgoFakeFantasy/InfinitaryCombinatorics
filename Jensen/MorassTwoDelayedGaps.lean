@@ -1,4 +1,4 @@
-import MorassTwoMarkedTurn
+import MorassTwoSplitRail
 
 /-! # Opening horizontal gaps at all old marks
 
@@ -29,12 +29,12 @@ variable {Γ Λ Δ Ω χ ρ π Q' P' H' N' S' X' Y' : M.Domain}
 set_predicate OpensGaps_d / morassTwoOpensGaps_m (s g e) in M :=
   ⟪∀ a b x, rd_entry0_sat_l(a,b,s) → rd_entry0_sat_l(b,x,g) → ArrowGap_d(e,x)⟫
 
-theoremₛ TwinStart_d.opens (first : TwinStart_d D U i j x y z r f g p h s)
+theoremₛ TwinStart_d.opens_after (first : TwinStart_d D U i j x y z r f g p h s)
     (ctx : UpperDiagram Z D N U H) (kh : M.mem k H)
     (leg : Leg_d D x z e) (old : RowMark_d D x σ f) (new : RowMark_d D y β g)
     (as' : Arrow_d σ β s) (fe : Product_d f e p) (last : Change_d D U j r h k w q t)
     (all : ∀ a, M.mem a σ → ArrowGap_d t a) :
-    ∃ d, Rung_d D U i x z e k y w d ∧ OpensGaps_d s g d := by
+    ∃ d, Rung_d D U i x z e k y w d ∧ OpensGaps_d s g d ∧ FreshGaps_d D U i x z k y w d s g := by
   obtain ⟨_,act,_,ch⟩ := last
   obtain ⟨_,step⟩ := act.witness ctx kh
   obtain ⟨_,one,eq⟩ := first.horizontal ctx (ctx.ord.transitive _ kh _ step.1.1)
@@ -45,12 +45,26 @@ theoremₛ TwinStart_d.opens (first : TwinStart_d D U i j x y z r f g p h s)
   obtain ⟨_,_,cy⟩ := ctx.low.cell (ctx.low.down rn one.2.1.1)
   obtain ⟨_,_,cr⟩ := ctx.low.cell rn
   obtain ⟨_,_,cw⟩ := ctx.low.cell wn
-  refine ⟨_,one.compose two ctx kh,?_⟩
-  intro _ _ _ ab bx
-  obtain ⟨_,ay,xy⟩ := eq _ _ _ ab bx
-  have gap := ch.2.2.1 _ _ ay (all _ (as'.fn.bound_l ab).1)
-  exact gap.lift_last (ctx.low.arrow rn cy cr one.2.1) (ctx.low.arrow wn cr cw act.2.1)
-    (ctx.low.arrow wn cy cw two.2.1) mul xy
+  refine ⟨_,one.compose two ctx kh,?_,?_⟩
+  · intro _ _ _ ab bx
+    obtain ⟨_,ay,xy⟩ := eq _ _ _ ab bx
+    have gap := ch.2.2.1 _ _ ay (all _ (as'.fn.bound_l ab).1)
+    exact gap.lift_last (ctx.low.arrow rn cy cr one.2.1) (ctx.low.arrow wn cr cw act.2.1)
+      (ctx.low.arrow wn cy cw two.2.1) mul xy
+  obtain ⟨_,rail,_⟩ := one.2.2
+  refine ⟨_,_,_,rail.before_split step ctx kh,⟨one.2.1,act.2.1,mul⟩,?_⟩
+  intro _ _ _ _ ab bx xy
+  obtain ⟨_,ay,xv⟩ := eq _ _ _ ab bx
+  exact (ctx.low.value rn one.2.1 xv xy) ▸ ch.2.2.1 _ _ ay (all _ (as'.fn.bound_l ab).1)
+
+theoremₛ TwinStart_d.opens (first : TwinStart_d D U i j x y z r f g p h s)
+    (ctx : UpperDiagram Z D N U H) (kh : M.mem k H)
+    (leg : Leg_d D x z e) (old : RowMark_d D x σ f) (new : RowMark_d D y β g)
+    (as' : Arrow_d σ β s) (fe : Product_d f e p) (last : Change_d D U j r h k w q t)
+    (all : ∀ a, M.mem a σ → ArrowGap_d t a) :
+    ∃ d, Rung_d D U i x z e k y w d ∧ OpensGaps_d s g d := by
+  obtain ⟨d,carry,gaps,_⟩ := first.opens_after ctx kh leg old new as' fe last all
+  exact ⟨d,carry,gaps⟩
 
 theoremₛ MarkedSquare_d.remark (sq : MarkedSquare_d D U i j x y z w f g p q s t)
     (ctx : UpperDiagram Z D N U H) (jh : M.mem j H)
