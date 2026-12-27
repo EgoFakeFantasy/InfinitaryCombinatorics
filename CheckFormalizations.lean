@@ -5614,4 +5614,21 @@ example (t : A.Setup d c) :
 #print axioms Cuts.Filtration.join_over
 #print axioms Joint.Mixed.Setup.join_over
 end
+
+-- The actual first Sacks split and simultaneous strengthening.
+section
+open Cubical.Ramsey.Relative.Alternating Object
+variable {M : Structure.{1}} {A : Joint.Mixed M} {d : M.Domain} {c : A.N.Domain}
+
+example (t : A.Setup d c) :
+    ∃ j, M.mem j t.T.κ₁ ∧ M.SuccessorOf j A.length ∧ t.T.first.Flexible A.length j :=
+  t.first_split
+
+#print axioms Blend.Transition.join
+#print axioms Cuts.Presentation.flexible
+#print axioms Joint.Mixed.Setup.first_split
+#print axioms Joint.Mixed.Setup.Product.two_extensions
+#print axioms Joint.Mixed.Setup.Product.root_equiv
+#print axioms Pool.realize
+end
 end InfinitaryCombinatorics.Formalizations.CHBracket

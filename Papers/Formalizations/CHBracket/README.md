@@ -245,6 +245,8 @@
 
 **在交替迭代中合并两条分支。** [RowAmalgamation](RowAmalgamation.lean) 的 `Blend.amalgamate` 从指定切口下互不相容且预稠密的两个前缀出发，在原名字库中混合后继坐标，并在极限阶段取模型内相容前缀图的并。整条递归的支撑限制在三个原支撑的并中。新条件的限制恰为指定前缀，两条分支在其下预稠密，切回任一前缀即可恢复对应分支。[MixedCombine](MixedCombine.lean) 将有界的合并命题传至两份超幂，证明切口处给定的分支上确界可提升到整个条件的上确界。这一步尚需切口处的上确界作为输入。
 
+**首个新坐标上的同时加强。** [TreeBranches](TreeBranches.lean) 在 Sacks 因子中用树并证明预稠密性和上确界性质。[FactorJoin](FactorJoin.lean) 和 [FactorSplit](FactorSplit.lean) 通过泛型扩张中的检验与模型内最大值原理把分裂和合并带回原后继行。[CutFirstSplit](CutFirstSplit.lean) 沿初等嵌入将极限指标处的有界规律用于临界点。[MixedBranches](MixedBranches.lean) 证明在首个新坐标已分开的两分支上，可将任意两个指定加强同时嵌入一个实际商条件。分级状态的代表按商的可分离化比较，[MixedRootOrder](MixedRootOrder.lean) 证明沿泛型根作限制保持这个等价类。
+
 ### 仅用可数封闭性
 
 [LocalMeasures](LocalMeasures.lean) 中的 `Ramsey.SectionNine` 对每个 $a\in H(\kappa^+)$ 要求一个大小为 $\kappa$、包含 $a,\kappa,V_\kappa$ 的传递模型。它满足含收集的 $\mathsf{ZFC}^-$ 和良序原则，对外部 $\omega$ 序列封闭，并带有非主、内部 $\kappa$ 完备、内部正规且弱顺从的测度。[ModelMeasure](ModelMeasure.lean) 要求每个测度一集合属于源模型。完备性和取迹只对图属于源模型的序列量化。[LocalResult](LocalResult.lean) 给出 `Object.Unordered.sectionNine`、`sectionNine_independence` 和 `local_exists`。
@@ -512,6 +514,8 @@ In [GroundTestReduction](GroundTestReduction.lean), `consistent_tests` assumes o
 In [MixedFronts](MixedFronts.lean), `signed_of_fronts` proves the signed sequence from the local gluing rules and signed two-color rectangles. The remaining hypothesis `FrontSelection` requires constructing the protected fusion, local gluing and covering rectangles in the specific iteration.
 
 **Amalgamating two branches of the alternating iteration.** In [RowAmalgamation](RowAmalgamation.lean), `Blend.amalgamate` starts with two incompatible prefixes predense below a specified prefix. It mixes successor coordinates in the original name pools and takes internal unions of coherent rows at limits. The union of three original supports bounds the support throughout. The new condition has exactly the specified prefix. The branches are predense below it and are recovered by imposing their respective prefixes. [MixedCombine](MixedCombine.lean) transfers the bounded amalgamation law to both ultrapowers. Given the join at a cut it lifts the join to full conditions.
+
+**Simultaneous strengthening at the first new coordinate.** [TreeBranches](TreeBranches.lean) proves predensity and minimality of the tree union in the Sacks factor. [FactorJoin](FactorJoin.lean) and [FactorSplit](FactorSplit.lean) use generic tests and the internal maximum principle to recover joins and splitting in the original successor row. [CutFirstSplit](CutFirstSplit.lean) transfers the bounded law at limit indices to the critical point. [MixedBranches](MixedBranches.lean) embeds two arbitrary prescribed extensions into a single live quotient condition when the branches are separated at the first new coordinate. Graded representatives are compared in the separative modification of the quotient. [MixedRootOrder](MixedRootOrder.lean) proves that restricting to a prefix in the root generic preserves this equivalence class.
 
 ### Countably closed sources
 

@@ -29,6 +29,7 @@ import Formalizations.CHBracket.MixedPools
 import Formalizations.CHBracket.MixedStates
 import Formalizations.CHBracket.MixedFronts
 import Formalizations.CHBracket.MixedCombine
+import Formalizations.CHBracket.MixedRootOrder
 
 /-!
 # The square-bracket question at the second uncountable cardinal

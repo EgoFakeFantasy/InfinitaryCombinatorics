@@ -48,8 +48,10 @@ structure States (I : kpair_convention_l.Interpretation S)
     (w X K L B V Z₀ O F G Q R h : S.Domain) : Prop where
   graded : Graded I w Q R
   map : S.IsSetFunctionFromTo I h Q B
+  /-- Below in the separative modification of the quotient. This allows
+  representatives with different prefixes in the root generic. -/
   mono : ∀ p q t s, Rd_entry_d p t h → Rd_entry_d q s h → Le_d (S := S) w R q p →
-    Rd_entry_d s t V
+    ConeAt_d (S := S) B V t s
   preliminary : ∀ p t, Rd_entry_d p t h → Preliminary_d (S := S) X B V Z₀ O t
   seeds : ∀ U, S.mem U L → ∃ p, S.mem p Q ∧ Seed_d (S := S) X K B V Z₀ F G h U p
   separate : Separated X K B V Z₀ F G
@@ -58,6 +60,15 @@ def Step (w X κ D B V Z₀ d C K f g F G a b H Q R h : S.Domain) :=
   ∀ p, S.mem p Q → ∀ n, S.mem n w → ∃ W, S.mem W D ∧
     ∀ i, S.mem i W → S.mem i H → ∃ q, S.mem q Q ∧ Triple_d (S := S) R n q p ∧
       Won_d (S := S) X κ B V Z₀ d C K f g F G a b h i q
+
+theorem keep_response (pos : Poset_d (S := S) B V)
+    (le : ConeAt_d (S := S) B V t x)
+    (r : Respond_d (S := S) X κ B V Z₀ d C K f g F G a b i t) :
+    Respond_d (S := S) X κ B V Z₀ d C K f g F G a b i x := by
+  intro y hy yx
+  obtain ⟨z,hz,zy,zt⟩ := le _ hy yx
+  obtain ⟨v,hv,vz,s⟩ := r _ hz zt
+  exact ⟨v,hv,pos.2.1 _ hv _ hz _ hy vz zy,s⟩
 
 include Z
 
@@ -91,7 +102,7 @@ theoremₛ realize (data : ReflectionData pairs w X κ D B V Z₀ J d C c)
   · intro i p q _ m e n
     obtain ⟨k,_,t,v,a',c'⟩ := (l.2 _ _).mp n
     obtain ⟨x,y,z⟩ := st.map.2.2 q m
-    exact (l.2 _ _).mpr ⟨k,m,x,y,z,keep_answer data.pos v y (st.mono _ _ _ _ a' z e) c'⟩
+    exact (l.2 _ _).mpr ⟨k,m,x,y,z,keep_response data.pos (st.mono _ _ _ _ a' z e) c'⟩
   · intro p m n j
     obtain ⟨W,k,e⟩ := step _ m _ j
     refine ⟨W,k,fun i y z => ?_⟩
@@ -102,11 +113,12 @@ theoremₛ realize (data : ReflectionData pairs w X κ D B V Z₀ J d C c)
   refine ⟨p,k,?_⟩
   intro q z e E se eh sm ans W w'
   obtain ⟨x,d',b'⟩ := st.map.2.2 _ z
-  refine reflect Z data lab se eh sm w' d' r' (keep_open data.pos v d'
-    (st.mono _ _ _ _ y b' e) j) f' (st.preliminary _ _ b') ?_
+  obtain ⟨v',hv,vx,vt⟩ := st.mono _ _ _ _ y b' e _ d' (data.pos.1 _ d')
+  refine reflect Z data lab se eh sm w' hv r' (keep_open data.pos v hv vt j) f'
+    (fun _ m _ l k => st.preliminary _ _ b' _ m _ l (data.pos.2.1 _ l _ hv _ d' k vx)) ?_
   intro i t'
   obtain ⟨_,_,a',_,l',u'⟩ := (l.2 _ _).mp (ans i t')
-  exact st.map.1.2 _ _ _ l' b' ▸ u'
+  exact keep_answer data.pos d' hv vx (st.map.1.2 _ _ _ l' b' ▸ u')
 
 end Pool
 end Alternating
