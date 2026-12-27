@@ -1199,6 +1199,76 @@ example : Derives ZF (Jensen.Thinning.inL Jensen.MorassTwo.directConstruction) :
 #print axioms InfinitaryCombinatorics.MorassTwo.Stages.FixedEntrances.at_right
 #print axioms InfinitaryCombinatorics.MorassTwo.Stages.fixedEntrances_iff
 
+open YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project in
+example : Derives ZF Jensen.MorassTwo.jumpLaw :=
+  Jensen.MorassTwo.jumpLaw_derives
+
+open YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project in
+example : Derives ZFC Jensen.MorassTwo.jumpLiftLaw :=
+  Jensen.MorassTwo.jumpLiftLaw_derives
+
+open YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project in
+example : Derives ZF (Jensen.Thinning.inL Jensen.MorassTwo.jumpRouteLaw) :=
+  Jensen.MorassTwo.jumpRouteLaw_in_L_derives
+
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.FirstDrop.read_above_split
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.FinalCut.descend_later
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.ReadsCut_d.split
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.ReadsCut_d.product
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.ReadsCut_d.raise
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.GapFrame.read_tail
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.GapFrame.read_at_split
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.GapFrame.at_entrance
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.GapFrame.through_entrance
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.GapFrame.fixed_source
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Right_d.congr
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Transition_d.branch
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.GapFrame.read_crossing
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.GapFrame.read_successor
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.GapRecord_d.support
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.GapRecord_d.site
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Along.middle
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.EndpointCut.frame
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.EndpointCut.carry
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.EndpointCut.frame_label
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.EndpointCut.hit_floor
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Quiet.one
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.ReadingStart.ix
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.ReadingStart.through_next
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.ReadingStart.answer
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.ReadingStart.through_limit
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.ReadingStart.through
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Quiet.above
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Quiet.lower_read
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Quiet.read_bad
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Quiet.lower_bad
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.FirstDrop.split_gap
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Quiet.read_after
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Quiet.bad_below
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.EndpointCut.cofinal
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.ColumnMin_d.jumps
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.AllMin_d.jumps
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.EndpointCut.selection
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.FinalCut.after_drop
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.EndpointCut.last_record
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.EndpointCut.bad_test
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.LimitProjection.jump_iff
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.LimitProjection.jumps_iff
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.jumpLaw_derives
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.jumpLaw_in_L_derives
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.SmallStart_d.jump_lift_iff
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.BlockedRoute_d.failed_test
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.jump_route
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.jumpLiftLaw_derives
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.jumpLiftLaw_in_L_derives
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.jumpRouteLaw_derives
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.jumpRouteLaw_in_L_derives
+#print axioms InfinitaryCombinatorics.Constructible.RecordedJump.internal
+#print axioms InfinitaryCombinatorics.Constructible.RecordedJump.ranked
+#print axioms InfinitaryCombinatorics.Constructible.WellFoundedJumps.internal
+#print axioms InfinitaryCombinatorics.Constructible.Universe.wellFoundedJumps_in_L_iff
+#print axioms InfinitaryCombinatorics.Constructible.Universe.induced_iff_wellFoundedJumps_in_L
+
 #print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TraceComparison.club
 #print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TraceComparison.width_gap
 #print axioms InfinitaryCombinatorics.Jensen.MorassTwo.System_d.width_gap

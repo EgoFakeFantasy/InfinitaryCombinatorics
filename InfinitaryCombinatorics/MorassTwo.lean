@@ -13,6 +13,7 @@ import InfinitaryCombinatorics.Constructible.MorassTwoMarks
 import InfinitaryCombinatorics.Constructible.MorassTwoReducedLift
 import InfinitaryCombinatorics.Constructible.MorassTwoRouted
 import InfinitaryCombinatorics.Constructible.MorassTwoDirectPresentation
+import InfinitaryCombinatorics.Constructible.MorassTwoJumpOrder
 import InfinitaryCombinatorics.Principles.MorassTwo.WidthGap
 import InfinitaryCombinatorics.Principles.MorassTwo.Slide
 import MorassTwoFinite
@@ -74,6 +75,10 @@ import MorassTwoFinite
   realizes the upper diagram through its top over a prescribed projection
   with cofinal resets. The direct lower end has width κ⁺. A gap-two
   morass needs width κ⁺⁺ there.
+* `jumpLaw_derives` gives the exact jump criterion for all the point
+  rows over a projection with limit lower height. In L,
+  `Universe.induced_iff_wellFoundedJumps_in_L` reads this as external
+  well-foundedness of the jump relations on the same codes.
 * `Jensen.MorassTwo.bounded_in_L_derives_iff` reduces the existence
   statement to one using proper stages and bounded pieces.
 

@@ -43,6 +43,22 @@ theoremₛ not_fixed (ij : Le_d i j) (jx : Rd_entry_d j x p) (ky : Rd_entry_d k 
     ⟨_,_,c,(ctx.low.row (ctx.inside jx) c).1.transitive _ r _ (eq ▸ ctx.strict)⟩
   exact ctx.missing ij ⟨x,y,m,jx,ky,l,xy,vl,fix v vl⟩
 
+theoremₛ read_above_split (ln : M.IsLimitOrdinal N) (ij : Le_d i j)
+    (jx : Rd_entry_d j x p) (ky : Rd_entry_d k y p) (xa : M.mem x a)
+    (an' : M.mem a N) (bn : M.mem b N) (cx : M.mem c x)
+    (l : Leg_d U j k m) (xy : Level_d m x y) (em : Embedding_d D a b m)
+    (r : Right_d D a b c m) : ReadFloor_d D B k y := by
+  have ca := r.2.2.1.1
+  have ay := em.2.1.2.1 _ _ _ _ cx (.inr xa) ca xy
+  obtain ⟨s,g,leg,sv⟩ := ctx.low.reaches (ctx.inside ky) _ ay _ (ctx.label ctx.last.1 ky)
+  obtain ⟨f,cf,img⟩ := r.2.2.2.2 _ _ _ _ _ (.inl rfl) cx (.inr xa) ca xy leg
+  have frame : GapFrame Z D N a b m := ⟨ctx.low,ln,an',bn,em⟩
+  have q : SquareLeg_d D a m c x a y f g := ⟨.inr xa,cf,ca,xy,img⟩
+  refine ⟨a,g,s,v,leg,frame.read_missing q
+    (fun _ => frame.reflect_tail q r.2.2.1 (.inl rfl)) ?_ sv,ctx.last⟩
+  rintro ⟨d,lab,dv⟩
+  exact ctx.missing ij ⟨x,y,m,jx,ky,l,xy,lab,dv⟩
+
 theoremₛ read_right (ln : M.IsLimitOrdinal N) (ij : Le_d i j)
     (jx : Rd_entry_d j x p) (ky : Rd_entry_d k y p) (xa : M.mem x a)
     (an' : M.mem a N) (bn : M.mem b N) (pos : M.mem z x)
@@ -54,16 +70,7 @@ theoremₛ read_right (ln : M.IsLimitOrdinal N) (ij : Le_d i j)
       exact (ctx.not_fixed ij jx ky l xy (fix z pos)).elim
     · exact lt
     exact (ctx.not_fixed ij jx ky l xy (r.2.1.2.1 _ lt)).elim
-  have ca := r.2.2.1.1
-  have ay := em.2.1.2.1 _ _ _ _ cx (.inr xa) ca xy
-  obtain ⟨s,g,leg,sv⟩ := ctx.low.reaches (ctx.inside ky) _ ay _ (ctx.label ctx.last.1 ky)
-  obtain ⟨f,cf,img⟩ := r.2.2.2.2 _ _ _ _ _ (.inl rfl) cx (.inr xa) ca xy leg
-  have frame : GapFrame Z D N a b m := ⟨ctx.low,ln,an',bn,em⟩
-  have q : SquareLeg_d D a m c x a y f g := ⟨.inr xa,cf,ca,xy,img⟩
-  refine ⟨a,g,s,v,leg,frame.read_missing q
-    (fun _ => frame.reflect_tail q r.2.2.1 (.inl rfl)) ?_ sv,ctx.last⟩
-  rintro ⟨d,lab,dv⟩
-  exact ctx.missing ij ⟨x,y,m,jx,ky,l,xy,lab,dv⟩
+  exact ctx.read_above_split ln ij jx ky xa an' bn cx l xy em r
 
 theoremₛ read_step (ln : M.IsLimitOrdinal N) (good : GoodEntrances_d D U H)
     (s : M.SuccessorOf k j) (jx : Rd_entry_d j x p) (ky : Rd_entry_d k y p)
