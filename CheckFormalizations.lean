@@ -5822,4 +5822,21 @@ example {t : A.Setup d c} (P : t.Product) (g : t.GradingData) (u : t.Coded g)
 #print axioms Cuts.Arrays.ReadingTree.coherent
 #print axioms Joint.Mixed.Setup.Product.continuous_reading
 end
+
+-- Fusion realizes every synchronized splitting tree with recurrent support.
+section
+open Cubical.Ramsey.Relative.Alternating Object CountableModels.SetForcing
+variable {M : Structure.{1}} {A : Joint.Mixed M} {d : M.Domain} {c : A.N.Domain}
+
+example {t : A.Setup d c} (P : t.Product) (g : t.GradingData) (u : t.Coded g)
+    {K T o p} (tree : Cuts.Arrays.SplittingTree P.system g.actual K T)
+    (empty : ∀ z, ¬ A.N.mem z o) (start : Cuts.Arrays.Node_d (S := A.N) T o o p) :
+    ∃ q, Cuts.Arrays.Realizes P.system (A.e A.P.ω) T q ∧ t.successorOrder.Le q p :=
+  P.realize_tree u tree empty start
+
+#print axioms Cuts.Arrays.SplittingTree.stable_aggregate
+#print axioms Cuts.Arrays.SplittingTree.sequence
+#print axioms Cuts.Arrays.SplittingTree.realize
+#print axioms Joint.Mixed.Setup.Product.realize_tree
+end
 end InfinitaryCombinatorics.Formalizations.CHBracket
