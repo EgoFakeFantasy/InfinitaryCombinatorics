@@ -41,11 +41,15 @@ theoremₛ carriers_ex (Z : M.Models ZF) (D θ S R : M.Domain) :
   obtainₛ P, r := ⟪p ∈ W | Carried_d(D,θ,S,R,p)⟫
   exact ⟨P,fun p => (r _).trans ⟨And.right,fun a => ⟨(h p).mpr a.path,a⟩⟩⟩
 
+set_predicate CarrierMin_d / morassTwoCarrierMin_m (D θ S R) in M :=
+  ⟪∀ A, (∀ p ∈ A, Carried_d(D,θ,S,R,p)) → (∃ p, p ∈ A) →
+    ∃ p ∈ A, ∀ q ∈ A, UnderPath_d(D,p,q)⟫
+
 namespace Transport
 variable (ctx : Transport Z D θ S R)
 include ctx
 
-theoremₛ line (freeze : FrozenGaps_d S R) (c : Carriers_d D θ S R P) :
+theoremₛ line_of_minimum (least : CarrierMin_d D θ S R) (c : Carriers_d D θ S R P) :
     Line Z D θ P := by
   refine ⟨ctx.toLimit,?_,fun {_} h => ((c _).mp h).path,?_,?_,?_⟩
   · obtain ⟨_,lt⟩ := ctx.lim.2.1
@@ -60,7 +64,11 @@ theoremₛ line (freeze : FrozenGaps_d S R) (c : Carriers_d D θ S R P) :
     obtain ⟨_,_,_,r,_⟩ := h.under ctx hp l
     exact (c p).mpr ⟨_,r⟩
   · exact fun {_ _} a b => ((c _).mp a).compare ctx ((c _).mp b)
-  exact fun _ sub => ctx.minimum freeze (fun p d => (c p).mp (sub _ d))
+  exact fun _ sub => least _ (fun p d => (c p).mp (sub _ d))
+
+theoremₛ line (freeze : FrozenGaps_d S R) (c : Carriers_d D θ S R P) :
+    Line Z D θ P :=
+  ctx.line_of_minimum (fun _ => ctx.minimum freeze) c
 
 theoremₛ small (c : Carriers_d D θ S R P) (base : Base Z ω κ) (tk : M.mem θ κ)
     (width : NarrowLevels_d D θ κ) : Few_d (pairs Z) κ P := by

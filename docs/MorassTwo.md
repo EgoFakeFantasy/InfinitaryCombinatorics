@@ -418,6 +418,24 @@ $\kappa$ 和任意内部请求表 $P$，同时构造长度为 $\kappa$ 的下表
   [本地接口](../InfinitaryCombinatorics/Constructible/MorassTwoFactorMarks.lean)
   使用有内部图编码的序嵌入。这里固定了一行和一个长度界，还需要处理不同行的相容性与极限。
 
+### 极限行上的可移动标记
+
+给定一族共尾选出的行和沿这些行相容的映射，考虑从某行起沿选定映射前进的路径。
+如果路径在某个这样的阶段位于 $x$，而某条后续映射 $f$ 使 $f(x)$ 下方有一点严格高于所有
+$f(y)$（$y<x$），就把该路径纳入[跳点检验](../Jensen/MorassTwoGapMinimum.lean)。
+
+* [ZF 的判据](../Jensen/MorassTwoTransportCriterion.lean)给出三个等价条件。
+  全体路径按最终比较良序，只检验上述路径也良序，或存在来自同一序数的相容标记。
+  标记在各行保持并反映次序，随映射移动，覆盖每一处跳点，允许新标记中途加入。
+* 设 $κ$ 不可数正则，高度是 $κ$ 以下的极限序数，各行宽度小于 $κ$，
+  每个选定行在某个更晚的选定行中有有界像。
+  在 ZFC 中及 ZF 的 $L$ 中，上述条件等价于存在[一行共同的极限](../Jensen/MorassTwoGuideLimit.lean)，
+  对全部相容标记同时有效。没有共尾数限制。
+* [极限图](../Jensen/MorassTwoGuideFront.lean)的定义域恰为出现过的标记。
+  各步若还反映标记，极限箭头也反映。标记遍历整个序数时，
+  [本地读出](../InfinitaryCombinatorics/Constructible/MorassTwoNativeGuide.lean)给出相应的序嵌入。
+  这个判据处理一条已选出的链，整座塔仍须构造相容的链。
+
 ### 哪些初段不能用
 
 [行宽分离](../Jensen/MorassTwoWidthGap.lean)给出 ZFC 中的必要条件。
@@ -967,6 +985,28 @@ Each gap and the remaining tail contain a copy of $α$.
   Every applicable table entry factors this composite.
   The [ordinal interface](../InfinitaryCombinatorics/Constructible/MorassTwoFactorMarks.lean)
   uses internally represented embeddings. Coherence across different rows and limits is a further requirement.
+
+### Moving labels at limit rows
+
+Take a cofinal set of rows with coherent selected maps. Consider paths
+that follow the maps from some selected row on. The [gap test](../Jensen/MorassTwoGapMinimum.lean)
+keeps a path if at such a row it has value $x$ and some later map $f$ leaves
+a point below $f(x)$ strictly above all $f(y)$ for $y<x$.
+
+* [ZF proves](../Jensen/MorassTwoTransportCriterion.lean) that the eventual order
+  on these paths is a well-order iff it is so on the paths kept by the test,
+  equivalently iff ordinal labels can be assigned coherently.
+  The labels preserve and reflect order in each row, travel with the maps
+  and cover all jumps. New labels may appear at any stage.
+* Let $κ$ be uncountable regular. Suppose the limit height and row widths
+  are below $κ$ and each selected row has bounded image in some later selected row.
+  In ZFC and in $L$ over ZF the tests characterize the existence of
+  [one completion for all guides](../Jensen/MorassTwoGuideLimit.lean), even at countable cofinality.
+* The [limit chart](../Jensen/MorassTwoGuideFront.lean) uses exactly the labels
+  that occur. If the maps also reflect labels, the terminal maps do too.
+  With full coverage the [native interface](../InfinitaryCombinatorics/Constructible/MorassTwoNativeGuide.lean)
+  recovers an order embedding of the entire ordinal. Constructing the chains
+  coherently across a tower is a separate step.
 
 ### Obstruction to a shared initial segment
 

@@ -24,6 +24,7 @@ import InfinitaryCombinatorics.Constructible.MorassTwoGrowingArrows
 import InfinitaryCombinatorics.Constructible.MorassTwoNativeEntrances
 import InfinitaryCombinatorics.Constructible.MorassTwoDrawingInterpolation
 import InfinitaryCombinatorics.Constructible.MorassTwoFactorMarks
+import InfinitaryCombinatorics.Constructible.MorassTwoNativeGuide
 import InfinitaryCombinatorics.Principles.MorassTwo.WidthGap
 import InfinitaryCombinatorics.Principles.MorassTwo.Slide
 import MorassTwoFinite
@@ -123,6 +124,9 @@ import MorassTwoFinite
 * `roomLaw_in_L_derives` installs a single entrance and a table
   answering all compatible marked charts of bounded length,
   including the incoming arrows of the old endpoint.
+* `transportCriterion_derives` tests the order on paths that meet a gap.
+  `guideLimit_in_L_derives` completes a narrow chain once for all
+  compatible systems of moving ordinal labels.
 * `Jensen.MorassTwo.bounded_in_L_derives_iff` reduces the existence
   statement to one using proper stages and bounded pieces.
 

@@ -27,6 +27,7 @@ import MorassTwoGrowingLaw
 import MorassTwoTrackLaw
 import MorassTwoInterpolationLaw
 import MorassTwoRoomLaw
+import MorassTwoGuideLimit
 import MorassTwoCriterion
 import MorassTwoExtension
 import MorassTwoFinite
@@ -1438,6 +1439,39 @@ run_elab do
     `InfinitaryCombinatorics.Jensen.MorassTwo.Tower_d.install_room,
     `InfinitaryCombinatorics.Jensen.MorassTwo.CarriesAt_d.factors,
     `InfinitaryCombinatorics.Jensen.MorassTwo.CommonBranch_d.arrows,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.Transport.line_of_minimum,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.Transport.realize_of_minimum,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.GapRider_d.carried,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.CarrierMin_d.gaps,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.path_antisymm,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.Transport.floor_at,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.Transport.smaller,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.LeastRider_d.gap,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.Transport.gap_below,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.Transport.gap_minimum,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.Transport.gap_minimum_iff,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.TransportEnd_d.minimum,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.Transport.completion_iff,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.GapRider_d.rank,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.OrderGuide_d.later,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.Rider_d.strict_iff,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.OrderGuide_d.compare,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.OrderGuide_d.minimum,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.rank_guide,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.RankGuide_d.guide,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.Transport.guide_iff,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.OrderGuide_d.unique,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.CompletedTransport.lift_mark,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.CompletedTransport.common_marks,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.CompletedTransport.image_order,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.CompletedTransport.image_unique,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.CompletedTransport.pullback,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.CompletedTransport.mark_front,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.transportCriterion_derives,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.transportCriterion_in_L_derives,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.TransportEnd_d.marked,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.Transport.marked_iff,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.GuideFront_d.full,
     `InfinitaryCombinatorics.Jensen.MorassTwo.prepare_derives,
     `InfinitaryCombinatorics.Jensen.MorassTwo.prepare_in_L_derives,
     `InfinitaryCombinatorics.Jensen.MorassTwo.levelTest_derives,
