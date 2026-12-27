@@ -3120,6 +3120,105 @@ example : Derives ZF (Jensen.Thinning.inL Jensen.MorassTwo.lateGapLaw) :=
 #print axioms InfinitaryCombinatorics.Constructible.Ordinals.late_anchor_spectrum
 #print axioms InfinitaryCombinatorics.Constructible.Universe.late_anchor_in_L_iff
 
+open YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project in
+example : Derives ZF Jensen.MorassTwo.stemLaw :=
+  Jensen.MorassTwo.stemLaw_derives
+
+open YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project in
+example : Derives ZF (Jensen.Thinning.inL Jensen.MorassTwo.stemLaw) :=
+  Jensen.MorassTwo.stemLaw_in_L_derives
+
+open YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project in
+example : Derives ZFC Jensen.MorassTwo.clockLaw :=
+  Jensen.MorassTwo.clockLaw_derives
+
+open YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project in
+example : Derives ZF (Jensen.Thinning.inL Jensen.MorassTwo.clockLaw) :=
+  Jensen.MorassTwo.clockLaw_in_L_derives
+
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.leg_product_right
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.leg_product_left
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.leg_factor_above
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.JointAt_d.read_below
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.JointCut_d.eventually
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.JointCut_d.unique
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Timing.point
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Timing.cut
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Timing.request
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.short_time_bound
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Timing.piece
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.InPlan_d.index
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.InPlan_d.read
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.InPlan_d.later
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.FirstPlan_d.unique
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.FirstPlan_d.no_limit
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TerminalPlan_d.first_label
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Timing.join_after
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.clock_limit_point
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.ClockRun.fn
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.ClockRun.high
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.ClockRun.inc
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.ClockRun.advance
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.ClockRun.read
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Timing.clock_run
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.arrow_of_rise
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.ClockRun.arrow
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.ClockRun.clock
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Timing.clock
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.BirthCut_d.le
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.BirthCut_d.unique
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Timing.activate
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.JointAt_d.by_level
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.BirthCut_d.visible
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.BirthCut_d.original
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Timing.timed_fn
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.BirthCut_d.after
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Timing.timed
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.ExactImage_d.lift
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TimedMark_d.exact_image
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Stem_d.last
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Stem_d.le
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Stem_d.exists_at
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Stem_d.unique
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TailFactor_d.stem
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Stem_d.pull
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Stem_d.factor
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.StemLeg_d.compose
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.StemLeg_d.split
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Stem_d.absorb
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Stem_d.common
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.stem_family
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.stemLaw_derives
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.stemLaw_in_L_derives
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.StemLeg_d.hits
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.MarkPullback_d.same_row
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TimedMark_d.lift
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.ClockDiagram.unique
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.ClockDiagram.row
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.ClockDiagram.book
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.ClockDiagram.read
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.MarkPullback_d.cancel
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.ClockDiagram.link
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.SlotClock_d.below
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.SlotClock_d.unbounded
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.SlotClock_d.coverage
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.ClockDiagram.squares
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Timing.realize
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.LateTop_d.timing
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.LateTop_d.family
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.clock_tower_iff
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.clockLaw_derives
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.clockLaw_in_L_derives
+#print axioms InfinitaryCombinatorics.Constructible.Ordinals.Represents.level_sequence
+#print axioms InfinitaryCombinatorics.Constructible.Ordinals.ReadsClock.row
+#print axioms InfinitaryCombinatorics.Constructible.Ordinals.LateAnchor.read_clock
+#print axioms InfinitaryCombinatorics.Constructible.Ordinals.ReadsClock.faces_iff
+#print axioms InfinitaryCombinatorics.Constructible.Ordinals.ReadsClock.book
+#print axioms InfinitaryCombinatorics.Constructible.Ordinals.LateAnchor.plan_iff
+#print axioms InfinitaryCombinatorics.Constructible.Ordinals.clock_tower_read
+#print axioms InfinitaryCombinatorics.Constructible.Ordinals.clock_spectrum
+#print axioms InfinitaryCombinatorics.Constructible.Universe.clock_tower_in_L_iff
+
 #print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TraceComparison.club
 #print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TraceComparison.width_gap
 #print axioms InfinitaryCombinatorics.Jensen.MorassTwo.System_d.width_gap

@@ -781,6 +781,29 @@ $$d(x)=t(j)\iff \exists i\ (p(i)=x\land m(i)=j).$$
   外部无需假设 $κ$ 正则。这个谱刻画只涉及一座塔上的标记，
   尚未给出高度 $κ^{++}$ 的二阶 morass。
 
+### 固定一座塔后再选择连续图
+
+[时序定理](../InfinitaryCombinatorics/Constructible/MorassTwoClockLaw.lean)的量词顺序是
+先给 $γ<κ^+$，再取一座塔、两个标记和一条 $d:κ\to ξ$。
+此后给出任意一份终宽为 $γ$ 的连续计划，长 $κ$，各早期宽度小于 $κ$。
+可以在 $(κ,ξ)$ 中取严格递增、连续且共尾的层序列 $p$，并给出终端标记 $t$
+和同一张逐层标记表 $R$，满足以下结论。
+
+* [前缀](../Jensen/MorassTwoStemLaw.lean)是 $d$ 在中间层分解的第一因子。
+  它唯一。保持这些前缀的连接映射对复合和任意中间分解封闭。
+  这个结论在 ZF 中已成立。到极限行的任意两条箭头，经充分晚的每一层
+  都能分解出保持前缀的共同末段。
+* [标记的出现时刻](../Jensen/MorassTwoTimedCuts.lean)由最小联合上界控制。
+  从起点就出现的标签维持原值。其余标签首次出现于后继步，改用前一步的切口。
+  用 $\operatorname{cf}(ξ)=κ$ 同时满足一步内少于 $κ$ 个请求。
+* [表内任意两行](../Jensen/MorassTwoClockLinks.lean)以及任一行到终行，
+  所有保持前缀的连接映射都给出拉回方块。若计划的映射是 $m$、连接映射是 $n$，
+  则 $n(x)=R_j(y)$ 当且仅当存在 $z$ 使 $R_i(z)=x$ 且 $m(z)=y$。
+  [原生方块](../InfinitaryCombinatorics/Constructible/MorassTwoClockFaces.lean)与模型内的方块互推，
+  [反向构造](../InfinitaryCombinatorics/Constructible/MorassTwoClockPlan.lean)恢复原表。
+  在 L 中量化的是 L 编码的计划。$p,t,R$ 可随计划改变，塔仍可随 $γ$ 改变。
+  尚未构造出任意高的路径秩。
+
 ### 哪些初段不能用
 
 [行宽分离](../Jensen/MorassTwoWidthGap.lean)给出 ZFC 中的必要条件。
@@ -1776,6 +1799,33 @@ $d:κ\to ξ$ with $q=d\circ g$.
   internally. Externally the three ordinals have equal cofinality even
   when $κ$ loses regularity. This describes the spectrum of marks on one
   tower. A gap-two morass with top height $κ^{++}$ still requires a global construction.
+
+### Choosing a continuous diagram after fixing the tower
+
+The [clock theorem](../InfinitaryCombinatorics/Constructible/MorassTwoClockLaw.lean)
+first fixes $γ<κ^+$ and chooses a tower, two lists of marks and an arrow $d:κ\to ξ$.
+Then supply any continuous plan of length $κ$ with earlier widths below $κ$ and
+terminal width $γ$. There is a strictly increasing continuous cofinal sequence $p$
+of levels in $(κ,ξ)$, a final list $t$ and a single table $R$ of lifted lists.
+
+* The [prefix](../Jensen/MorassTwoStemLaw.lean) of $d$ at an intermediate level
+  is its unique first factor. All arrows preserving these prefixes are closed
+  under composition and arbitrary factorization. Already in ZF, any two arrows
+  into a limit row admit a common prefix-preserving last factor through each
+  sufficiently late level.
+* [First appearance](../Jensen/MorassTwoTimedCuts.lean) determines which cut to
+  use. Keep the marks visible from the start. For each new mark take the least
+  strict bound of its joint predecessors at the preceding stage. The equality
+  $\operatorname{cf}(ξ)=κ$ handles fewer than $κ$ requests simultaneously.
+* For [any two rows](../Jensen/MorassTwoClockLinks.lean), including the final
+  row, every prefix-preserving arrow gives a pullback. With plan map $m$ and
+  connecting map $n$, the equality $n(x)=R_j(y)$ holds precisely when
+  $R_i(z)=x$ and $m(z)=y$ for some $z$.
+  The [native squares](../InfinitaryCombinatorics/Constructible/MorassTwoClockFaces.lean)
+  are equivalent to the internal ones and the [reverse construction](../InfinitaryCombinatorics/Constructible/MorassTwoClockPlan.lean)
+  recovers the same table. In L the plans range over the codes in L. The
+  witnesses $p,t,R$ can depend on the plan and the tower can still depend on
+  $γ$. Existence of paths of arbitrarily high rank remains to be proved.
 
 ### Obstruction to a shared initial segment
 
