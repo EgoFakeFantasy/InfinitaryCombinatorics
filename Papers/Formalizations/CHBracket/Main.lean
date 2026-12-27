@@ -21,6 +21,7 @@ import Formalizations.CHBracket.MixedTransfer
 import Formalizations.CHBracket.MeasureAbove
 import Formalizations.CHBracket.MixedReflection
 import Formalizations.CHBracket.MixedClauses
+import Formalizations.CHBracket.PrefixCapture
 
 /-!
 # The square-bracket question at the second uncountable cardinal

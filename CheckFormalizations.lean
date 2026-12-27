@@ -5488,4 +5488,16 @@ example : Consistent Joint.strongTheory →
 #print axioms Joint.Mixed.Setup.Product.vertex
 #print axioms Joint.consistent_clauses
 end
+
+-- New open generators and bounded capture in the original iteration.
+section
+open Cubical.Ramsey.Relative.Alternating Object CountableModels.SetForcing
+variable {M : Structure.{1}} {A : Joint.Mixed M} {d : M.Domain} {c : A.N.Domain}
+example (t : A.Setup d c) (P : t.Product) (h : t.Closed) : ∃ H, P.Readings H := P.readings h
+example {X} {Z : A.N.Domain} (s : A.SmallFamily Z) (v : A.N.MemberSubset Z (A.e X)) :
+    A.Early Z := A.small_data s v
+#print axioms Joint.Mixed.Setup.Product.generators
+#print axioms Joint.consistent_open_tests
+#print axioms Joint.Mixed.capture
+end
 end InfinitaryCombinatorics.Formalizations.CHBracket

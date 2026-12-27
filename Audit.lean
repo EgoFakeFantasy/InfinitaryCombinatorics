@@ -748,6 +748,21 @@ private def requiredCHBracket : Array Lean.Name := #[
     `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.Mixed.Setup.Product.column_label,
     `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.Mixed.Setup.Product.all_clauses,
     `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.consistent_clauses,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Cubical.Ramsey.Relative.Alternating.Cuts.TransitiveModel.generators,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Cubical.Ramsey.Relative.Alternating.Cuts.Reading.reflect,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Cubical.Ramsey.Relative.Alternating.Run.contain_small,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.Mixed.Setup.Product.small_name,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.Mixed.Setup.Product.generators,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.Mixed.Setup.Product.open_columns,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.Mixed.Setup.Product.label_open,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.Mixed.Setup.Product.readings,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.consistent_open_tests,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.Mixed.bounded_reading,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.Mixed.stage,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.Mixed.Stage.contains_of_reading,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.Mixed.capture,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.Mixed.small_data,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.Mixed.both_early,
     `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.answer]
 
 private def requiredUniversalNull : Array Lean.Name := #[
