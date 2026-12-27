@@ -5396,4 +5396,23 @@ example : Consistent Joint.strongTheory →
 #print axioms Lifted.Tables.common
 #print axioms Joint.consistent_assignments
 end
+
+-- From each internal colouring to an actual partition in the same ground.
+section
+open Cubical.Ramsey.Relative.Alternating.Cuts Object CountableModels.SetForcing
+variable {M : Structure.{1}} (A : Joint.Mixed M) {d : M.Domain} {c : A.N.Domain}
+example : A.Palettes := A.palettes
+example (t : A.Setup d c) : t.C.source.Partition d t.H := t.partition
+example (t : A.Setup d c) : t.Wins →
+    Thin_d (YesMetaZFC.SetTheory.InnerModel.kp_pair_l (ZF.modelsKP (ZFC.models_zf_l A.map.zfc))) (A.e d) (A.e A.P.X) (A.e A.length) c := t.thin
+example : Consistent Joint.strongTheory →
+    ∃ (N : Structure.{1}) (A : Joint.Mixed N), N.Models Joint.strongTheory ∧
+      N.Models Joint.preparedTheory ∧ GenericExtension N A.N ∧ A.N.Models Joint.common ∧
+      A.Palettes := Joint.consistent_palettes
+
+#print axioms Hom.finite_join
+#print axioms Lifted.Tables.continuations
+#print axioms Joint.consistent_palettes
+#print axioms Joint.derive_of_selection
+end
 end InfinitaryCombinatorics.Formalizations.CHBracket

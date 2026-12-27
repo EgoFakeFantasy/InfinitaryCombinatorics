@@ -169,6 +169,12 @@
 
 [MixedAssignments](MixedAssignments.lean) 将第 3 节同时延续论证的布尔部分接入相对一致性构造。树、后继集和有限交都在地模型中解释，允许模型内部有限而外部无限的赋值树。`CutBackward` 与 `CutSmaller` 证明反向归纳及所得值对第二个超幂模型的封闭性，`CutCommonGeneric` 在同一较早泛型上为每个子节点取得满足要求的延续。根节点的第一坐标也有相应结论。把各锥上的延续拼回一个保持分裂层的 Sacks 条件仍是另一步。
 
+### 从扩张内的染色到乘积上的布尔分割
+
+[MixedPalette](MixedPalette.lean) 的 `consistent_palettes` 从强 Ramsey 理论的一致性出发，在同一个满足连续统等式的泛型扩张中处理每个内部有限非空调色板和每个对称染色。`ColorNormalize` 将任意名字化为地模型中的小决定表，并在原泛型上逐边恢复染色。`ColorSeed` 在双超幂的 $(\kappa,\kappa_1)$ 处取值。`ColorFiniteJoin` 只用内部有限交及补证明投影保持有限并。`ColorFamily` 把乘积分割编码为一个集合，`ColorContinuations` 对选中的终端赋值施加颜色约束。
+
+[ColorReduction](ColorReduction.lean) 的 `via_selection` 将余下目标归结到在该扩张内部选出 $\aleph_1$ 个顶点。该定理仍有选点前提。上述分割和延续尚未给出 Sacks 拼合、融合或最后的选点构造。
+
 ### 仅用可数封闭性
 
 [LocalMeasures](LocalMeasures.lean) 中的 `Ramsey.SectionNine` 对每个 $a\in H(\kappa^+)$ 要求一个大小为 $\kappa$、包含 $a,\kappa,V_\kappa$ 的传递模型。它满足含收集的 $\mathsf{ZFC}^-$ 和良序原则，对外部 $\omega$ 序列封闭，并带有非主、内部 $\kappa$ 完备、内部正规且弱顺从的测度。[ModelMeasure](ModelMeasure.lean) 要求每个测度一集合属于源模型。完备性和取迹只对图属于源模型的序列量化。[LocalResult](LocalResult.lean) 给出 `Object.Unordered.sectionNine`、`sectionNine_independence` 和 `local_exists`。
@@ -360,6 +366,12 @@ In [MixedContinuum](MixedContinuum.lean), `consistent_continuum` constructs a ge
 ### Finite assignments over one earlier generic
 
 [MixedAssignments](MixedAssignments.lean) connects the Boolean part of the simultaneous extension argument in Section 3 to the consistency construction. Trees, successor sets and finite meets are interpreted in the ground model, including trees that are internally finite but externally infinite. `CutBackward` and `CutSmaller` prove the backward induction and closure of its values in the second ultrapower. `CutCommonGeneric` supplies a continuation for each child over the same earlier generic, with a corresponding statement at the first coordinate of the root. Amalgamating the continuations on Sacks cones while preserving splitting levels is a separate step.
+
+### From an internal colouring to a product partition
+
+[MixedPalette](MixedPalette.lean) proves `consistent_palettes` from consistency of the strongly Ramsey theory, for every internally finite nonempty palette and every symmetric colouring in a single extension satisfying the continuum equation. `ColorNormalize` reduces arbitrary names to small ground tables and recovers every edge over the original generic. `ColorSeed` evaluates at $(\kappa,\kappa_1)$ in the double ultrapower. `ColorFiniteJoin` uses internally finite meets and complements to preserve finite joins through the projection. `ColorFamily` codes the product partition by one set. `ColorContinuations` imposes a colour constraint on selected terminal assignments.
+
+The hypothesis of `via_selection` in [ColorReduction](ColorReduction.lean) asks for an internal selection of $\aleph_1$ vertices in this extension. The partition and continuations leave the Sacks amalgamation, fusion and vertex construction to be supplied.
 
 ### Countably closed sources
 

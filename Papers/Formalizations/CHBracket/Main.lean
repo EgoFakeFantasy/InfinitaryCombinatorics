@@ -15,6 +15,7 @@ import Formalizations.CHBracket.MixedContinuum
 import Formalizations.CHBracket.MixedCuts
 import Formalizations.CHBracket.MixedHom
 import Formalizations.CHBracket.MixedAssignments
+import Formalizations.CHBracket.ColorReduction
 
 /-!
 # The square-bracket question at the second uncountable cardinal
