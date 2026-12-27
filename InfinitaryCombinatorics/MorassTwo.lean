@@ -20,6 +20,7 @@ import InfinitaryCombinatorics.Constructible.MorassTwoEndpointPresentation
 import InfinitaryCombinatorics.Constructible.MorassTwoCutWitness
 import InfinitaryCombinatorics.Constructible.MorassTwoFlexibleTower
 import InfinitaryCombinatorics.Constructible.MorassTwoTransportArrows
+import InfinitaryCombinatorics.Constructible.MorassTwoGrowingArrows
 import InfinitaryCombinatorics.Principles.MorassTwo.WidthGap
 import InfinitaryCombinatorics.Principles.MorassTwo.Slide
 import MorassTwoFinite
@@ -107,6 +108,9 @@ import MorassTwoFinite
   of maps fixing earlier omissions. With row bounds,
   `transportLift_in_L_derives` constructs both limit rows and all
   the commuting terminal arrows, with exactly the earlier gaps.
+* `growingLaw_in_L_derives` adds the least missing entrance gap
+  and completes cofinal chains of partial entrances, with one
+  upper construction and the exact union of earlier gap sets.
 * `Jensen.MorassTwo.bounded_in_L_derives_iff` reduces the existence
   statement to one using proper stages and bounded pieces.
 

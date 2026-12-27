@@ -353,6 +353,21 @@ $\kappa$ 和任意内部请求表 $P$，同时构造长度为 $\kappa$ 的下表
 [原生等价](../InfinitaryCombinatorics/Constructible/MorassTwoTransportArrows.lean)只对同一来源的指定箭头取并。
 以上定理不预设共尾性不可数，但要求已给出满足两项条件的映射族。
 
+### 沿同一入口逐步实现缺口
+
+固定源行 $i$ 与请求集合 $X$。当旧入口的缺口都在 $X$ 中且还有未实现的请求时，
+[后继步](../Jensen/MorassTwoGrowFork.lean)实现最小的未满足请求。
+这里要求当前水平末行的下方至少有两行。
+[比较映射](../Jensen/MorassTwoGrowingMap.lean)固定这个请求的像以下的点，
+并在余下请求的像以上、比较映射的值域所及范围内不留空隙。
+
+极限处只给定共尾多行的入口，要求每个入口仍有未满足的请求，且任意两行之间都存在这样的比较映射。
+[唯一性与复合](../Jensen/MorassTwoGrowComposition.lean)给出一族相容映射。
+[末行入口](../Jensen/MorassTwoMarkedLimit.lean)的缺口恰好是各旧入口缺口的并。
+末行允许恰好完成全部请求。若上层有根且共尾多次从底行移动，
+[上层映射](../InfinitaryCombinatorics/Constructible/MorassTwoGrowingLift.lean)可在选定入口族前统一选好。
+[原生读法](../InfinitaryCombinatorics/Constructible/MorassTwoGrowingArrows.lean)在同一张图上双向解释这个并集等式。
+
 ### 哪些初段不能用
 
 [行宽分离](../Jensen/MorassTwoWidthGap.lean)给出 ZFC 中的必要条件。
@@ -830,6 +845,22 @@ row with the upper construction under the preceding hypotheses.
 The [native equivalence](../InfinitaryCombinatorics/Constructible/MorassTwoTransportArrows.lean)
 takes the union only over the selected arrows from the same source. These theorems accept countable cofinality
 and require the indicated system of maps as input.
+
+### Adding gaps to a single entrance
+
+Fix a source row $i$ and a set $X$ of requested gaps. If every existing gap belongs to $X$
+and some label is still missing, the [successor step](../Jensen/MorassTwoGrowFork.lean)
+adds the least missing gap. The current horizontal endpoint must have at least two rows below it.
+The [comparison map](../Jensen/MorassTwoGrowingMap.lean) fixes the points below the image of this
+label and omits no point above the images of outstanding labels within the reach of its range.
+
+At a limit, start with entrances on cofinally many rows, each with an outstanding request.
+Assume a comparison exists between each pair. [Uniqueness and composition](../Jensen/MorassTwoGrowComposition.lean)
+yield a commuting family. The gaps of the [last entrance](../Jensen/MorassTwoMarkedLimit.lean)
+are exactly the union of the earlier gaps. All requests may now be satisfied.
+For a rooted tower with cofinally many bottom moves, the [upper panels](../InfinitaryCombinatorics/Constructible/MorassTwoGrowingLift.lean)
+can be chosen before the family of entrances. The [native reading](../InfinitaryCombinatorics/Constructible/MorassTwoGrowingArrows.lean)
+gives both directions of this union formula on a single diagram.
 
 ### Obstruction to a shared initial segment
 

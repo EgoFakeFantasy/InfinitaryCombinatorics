@@ -1832,6 +1832,61 @@ example : Derives ZF (Jensen.Thinning.inL Jensen.MorassTwo.transportLift) :=
 #print axioms InfinitaryCombinatorics.Constructible.Drawing.later_gap_iff
 #print axioms InfinitaryCombinatorics.Constructible.Drawing.terminal_gaps_iff
 
+open YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project in
+example : Derives ZFC Jensen.MorassTwo.growingLaw :=
+  Jensen.MorassTwo.growingLaw_derives
+
+open YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project in
+example : Derives ZF (Jensen.Thinning.inL Jensen.MorassTwo.growingLaw) :=
+  Jensen.MorassTwo.growingLaw_in_L_derives
+
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.next_gap
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Within_d.pending
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.NextGap_d.unique
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Gains_d.back
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Gains_d.strict
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Gains_d.then_gain
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Pushed_d.within
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.growingMap_iff
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.GrowingMap.copy
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.GrowingMap.unique
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.GrowingMap.freezes
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.GrowingMap.compose
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.GrowingMap.product
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TwoLevels_d.pass
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Right_d.space_after
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.width_point
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.bounded_before_row
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.shift_above_width
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Pushed_d.gains
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.shift_tail_growing
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.PaddedMove_d.growing
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Tower_d.grow_gap
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.ComparisonRow_d.eq
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.comparison_table
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.progressChain_iff
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.ProgressChain.comparisons
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Comparisons.mark
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Comparisons.read
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Comparisons.comparison
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Comparisons.transport
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Comparisons.freeze
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Comparisons.row_bounds
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Assembled.at_row
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Assembled.factor
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Assembled.product
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Assembled.common
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Assembled.union_iff
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Assembled.within
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Assembled.final_bound
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Assembled.final_comparison
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.ProgressChain.limit
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.CommonPanels_d.growing
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.growingLaw_derives
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.growingLaw_in_L_derives
+#print axioms InfinitaryCombinatorics.Constructible.Drawing.gap_union_iff
+#print axioms InfinitaryCombinatorics.Constructible.Drawing.growing_union
+
 #print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TraceComparison.club
 #print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TraceComparison.width_gap
 #print axioms InfinitaryCombinatorics.Jensen.MorassTwo.System_d.width_gap
