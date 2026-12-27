@@ -39,6 +39,7 @@ import InfinitaryCombinatorics.Constructible.MorassTwoNativeClosedMarks
 import InfinitaryCombinatorics.Constructible.MorassTwoNativePair
 import InfinitaryCombinatorics.Constructible.MorassTwoPairEndpointL
 import InfinitaryCombinatorics.Constructible.MorassTwoRungL
+import InfinitaryCombinatorics.Constructible.MorassTwoBranchL
 import InfinitaryCombinatorics.Principles.MorassTwo.WidthGap
 import InfinitaryCombinatorics.Principles.MorassTwo.Slide
 import MorassTwoFinite
@@ -169,6 +170,8 @@ import MorassTwoFinite
   computes their joint spectrum with respect to the successor cardinal in L.
 * `horizontalLimitLaw_in_L_derives` constructs all horizontal maps
   between the two terminal coordinates from their unique earlier histories.
+* `towerBranchLaw_in_L_derives` computes the first difference of two
+  horizontal maps after transport, and shows that every old gap survives.
 * `Jensen.MorassTwo.bounded_in_L_derives_iff` reduces the existence
   statement to one using proper stages and bounded pieces.
 

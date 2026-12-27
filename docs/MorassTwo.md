@@ -682,6 +682,27 @@ $m$ 送到新标记 $g$。要求 $g∘t=m∘f$，两幅像只在这些共同标�
   [原生读法](../InfinitaryCombinatorics/Constructible/MorassTwoRungL.lean)
   对模型内该族的全部成员量化。仍须另证大批不同路径能共用同一座塔。
 
+### 水平映射首次分开的点
+
+设 $e,f$ 是两列间的水平映射，$e',f'$ 是它们在同一对新坐标间的像，
+$d$ 是左列上的点映射。用 $B(e,f)$ 表示首次分开的点组成的集合
+（两映射相同时为空），用 $G(e)$ 表示有空隙的输入，即存在一个点在
+$e(x)$ 下方且严格高于所有 $e(y)$，其中 $y<x$。那么
+
+$$ B(e',f')=d[B(e,f)],\qquad d[G(e)]\subseteq G(e'). $$
+
+* [首次分开](../Jensen/MorassTwoFirstDifference.lean)时较大的值给出空隙。
+  [右移](../Jensen/MorassTwoBranchSource.lean)的入口下方输入不动，在尾段用区间空隙反射。
+  这里不要求入口是包含映射。
+* [上层极限](../Jensen/MorassTwoBranchLimit.lean)只需把首次分开的输入提到一条共同的末段映射。
+  由此得到首次分开位置的[精确等式](../Jensen/MorassTwoBranchHistory.lean)。
+  取原图的另一条水平映射作比较，即可[向上保持空隙](../Jensen/MorassTwoBranchGaps.lean)。
+  空隙反向包含不在结论中。
+* [对象句](../Jensen/MorassTwoBranchLaw.lean)对下图高度为极限的情形用 ZF。
+  对带末行的塔用 ZFC [延长再限制](../Jensen/MorassTwoBranchExtension.lean)。
+  两者都有 ZF 中相对化到 L 的推导。[双向读法](../InfinitaryCombinatorics/Constructible/MorassTwoBranchEquivalence.lean)
+  固定水平映射的编码，在原生序数上使用同一个点映射。
+
 ### 哪些初段不能用
 
 [行宽分离](../Jensen/MorassTwoWidthGap.lean)给出 ZFC 中的必要条件。
@@ -1559,6 +1580,31 @@ The resulting action is injective and respects composition.
   Both have proofs relativized to L over ZF. The [native reading](../InfinitaryCombinatorics/Constructible/MorassTwoRungL.lean)
   quantifies over every member of the coded family. Simultaneously realizing
   a large family of distinct paths on one tower remains a separate problem.
+
+### First differences of horizontal maps
+
+Let $e,f$ be two horizontal maps, $e',f'$ their images between the
+same two new coordinates, and $d$ the point map in the left column.
+Write $B(e,f)$ for the set of first differences, empty when the maps
+agree. An input $x$ belongs to $G(e)$ if some point below $e(x)$
+strictly bounds all $e(y)$ for $y<x$. Then
+
+$$ B(e',f')=d[B(e,f)],\qquad d[G(e)]\subseteq G(e'). $$
+
+* At the [first difference](../Jensen/MorassTwoFirstDifference.lean)
+  the larger value leaves a gap. A [right move](../Jensen/MorassTwoBranchSource.lean)
+  fixes inputs below the entrance and admits interval gap reflection on
+  its tail. The entrance map need not be an inclusion.
+* At an [upper limit](../Jensen/MorassTwoBranchLimit.lean) it suffices to catch
+  the first differing input in one common last factor. This gives an
+  [exact equality](../Jensen/MorassTwoBranchHistory.lean). Comparing with an
+  alternate horizontal map then [preserves gaps](../Jensen/MorassTwoBranchGaps.lean).
+  There is no reverse inclusion for gaps in this statement.
+* The [object sentences](../Jensen/MorassTwoBranchLaw.lean) use ZF for a
+  lower diagram of limit height and ZFC to [extend and restrict](../Jensen/MorassTwoBranchExtension.lean)
+  a tower with a last row. Both have proofs over ZF relativized to L.
+  The [equivalence](../InfinitaryCombinatorics/Constructible/MorassTwoBranchEquivalence.lean)
+  on native ordinals keeps the horizontal graph codes and the same point map.
 
 ### Obstruction to a shared initial segment
 

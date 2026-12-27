@@ -2845,6 +2845,58 @@ example : Derives ZF (Jensen.Thinning.inL Jensen.MorassTwo.horizontalLimitLaw) :
 #print axioms InfinitaryCombinatorics.Constructible.Ordinals.ReadsCone.horizontal_limit
 #print axioms InfinitaryCombinatorics.Constructible.Universe.horizontal_limit_in_L_iff
 
+open YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project in
+example : Derives ZF Jensen.MorassTwo.branchLaw :=
+  Jensen.MorassTwo.branchLaw_derives
+
+open YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project in
+example : Derives ZF (Jensen.Thinning.inL Jensen.MorassTwo.branchLaw) :=
+  Jensen.MorassTwo.branchLaw_in_L_derives
+
+open YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project in
+example : Derives ZFC Jensen.MorassTwo.towerBranchLaw :=
+  Jensen.MorassTwo.towerBranchLaw_derives
+
+open YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project in
+example : Derives ZF (Jensen.Thinning.inL Jensen.MorassTwo.towerBranchLaw) :=
+  Jensen.MorassTwo.towerBranchLaw_in_L_derives
+
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.DifferAt_d.first
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.FirstDifference_d.unique
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.FirstDifference_d.gap
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.GapFrame.differ_iff
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.GapFrame.before
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.GapFrame.fixed_hit
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.GapFrame.right_differences
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TracksDifference_d.congr
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.UpperDiagram.branch_successor
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Through.difference_hit
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Through.tracks_difference
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.UpperDiagram.branch_limit
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.UpperDiagram.branch_step
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.UpperDiagram.tracks
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.GapFrame.first_iff
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.GapFrame.first_preimage
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Alternate_d.first_difference
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.GapFrame.push_gap
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.UpperDiagram.branch_action
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Rail_d.copy
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Rung_d.copy
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.BranchAction_d.restrict
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TowerAt_d.branch_action
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.branchLaw_derives
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.branchLaw_in_L_derives
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.towerBranchLaw_derives
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.towerBranchLaw_in_L_derives
+#print axioms InfinitaryCombinatorics.Constructible.Ordinals.Represents.differs
+#print axioms InfinitaryCombinatorics.Constructible.Ordinals.Represents.first_diff
+#print axioms InfinitaryCombinatorics.Constructible.Ordinals.Represents.first_entry
+#print axioms InfinitaryCombinatorics.Constructible.Ordinals.branch_image
+#print axioms InfinitaryCombinatorics.Constructible.Ordinals.ReadsBranches.internal
+#print axioms InfinitaryCombinatorics.Constructible.Ordinals.branches_iff
+#print axioms InfinitaryCombinatorics.Constructible.Universe.tower_branches_in_L_iff
+#print axioms InfinitaryCombinatorics.Constructible.Universe.tower_branches_in_L
+
 #print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TraceComparison.club
 #print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TraceComparison.width_gap
 #print axioms InfinitaryCombinatorics.Jensen.MorassTwo.System_d.width_gap
