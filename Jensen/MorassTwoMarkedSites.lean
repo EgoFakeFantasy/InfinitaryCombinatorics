@@ -37,6 +37,15 @@ set_predicate MarkCone_d / morassTwoMarkCone_m (D N U H J P A δ) in M :=
       i ∈ j → ∃ t, Arrow_d(σ,β,t) ∧ Product_d(t,c,b) ∧ Change_d(D,U,i,x,f,j,y,g,t)) ∧
     ∀ z ∈ δ, ∃ i x σ f b d, MarkSite_d(P,A,i,x,σ,f,b) ∧ rd_entry0_sat_l(d,z,b)⟫
 
+theoremₛ MarkSite_d.unique (p₀ : Arrow_d J N P) (a : SingleValued_d A)
+    (a₀ : MarkSite_d P A i x σ f b) (b₀ : MarkSite_d P A i y β g c) :
+    x = y ∧ σ = β ∧ f = g ∧ b = c := by
+  obtain ⟨r,_,⟨_,u,v⟩,p⟩ := a₀
+  obtain ⟨s,_,⟨_,l,m⟩,q⟩ := b₀
+  obtain rfl := a _ _ _ u l
+  obtain ⟨e,rfl⟩ := kpair_injective_l M v m
+  exact ⟨p₀.eq r s,e,kpair_injective_l M p q⟩
+
 namespace MarkCone_d
 variable (cone : MarkCone_d D N U H J P A δ)
 include cone
@@ -47,12 +56,8 @@ theoremₛ site (e : Rd_entry_d i x P) : ∃ σ f b, MarkSite_d P A i x σ f b :
   exact ⟨_,_,_,s₀⟩
 
 theoremₛ eq (a₀ : MarkSite_d P A i x σ f b) (b₀ : MarkSite_d P A i y β g c) :
-    x = y ∧ σ = β ∧ f = g ∧ b = c := by
-  obtain ⟨r,_,⟨_,u,v⟩,p⟩ := a₀
-  obtain ⟨s,_,⟨_,l,m⟩,q⟩ := b₀
-  obtain rfl := cone.2.1 _ _ _ u l
-  obtain ⟨e,rfl⟩ := kpair_injective_l M v m
-  exact ⟨cone.1.1.eq r s,e,kpair_injective_l M p q⟩
+    x = y ∧ σ = β ∧ f = g ∧ b = c :=
+  MarkSite_d.unique cone.1.1 cone.2.1 a₀ b₀
 
 theoremₛ shift : Shift_d U H N J P := by
   refine ⟨cone.1,?_⟩

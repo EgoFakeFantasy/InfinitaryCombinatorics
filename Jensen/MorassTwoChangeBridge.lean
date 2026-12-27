@@ -31,14 +31,22 @@ set_predicate ChangeBridge_d / morassTwoChangeBridge_m
     Pt_d(W,l,y) ∧ (∃ r ∈ l, BottomMove_d(W,i,r)) ∧
     RowMark_d(F,y,β,g) ∧ Change_d(F,W,i,x,f,l,y,g,t)⟫
 
-theoremₛ CommonBranch_d.change (branch : CommonBranch_d (pairs Z)
+set_predicate ActiveSplit_d / morassTwoActiveSplit_m (D U i j x y m d) in M :=
+  ⟪Formula.satisfies_isSuccessor_iff(j,i) ∧ Leg_d(U,i,j,m) ∧ Map_d(D,x,y,d) ∧
+    First_d(D,x,d,m) ∧ ∃ A b B, Cell_d(U,i,y,A) ∧ Cell_d(U,j,b,B) ∧ Right_d(D,y,b,x,m)⟫
+
+set_predicate LastPivot_d / morassTwoLastPivot_m (D U i j x y d) in M :=
+  ⟪∃ k m, i ∈ k ∧ ActiveSplit_d(D,U,k,j,x,y,m,d)⟫
+
+theoremₛ CommonBranch_d.change_last (branch : CommonBranch_d (pairs Z)
       κ E V H b x u α X F K W R k l y c w m n)
     (base : Base Z ω κ) (src : Tower_d (pairs Z) κ D N U H i a)
     (mid : Tower_d (pairs Z) κ E B V L H b) (keep : Keeps_d D U i E V)
     (reset : BottomMove_d V i H) (xa : M.mem x a)
     (os : M.IsOrdinal σ) (ob : M.IsOrdinal β) (ba : M.mem β α)
     (oa : M.IsOrdinal α) (af : Arrow_d σ u f) (at' : Arrow_d σ β t)
-    (cuts : CutImage_d t f X) : ∃ g, ChangeBridge_d (pairs Z) κ D U i a x f β t F W l y g := by
+    (cuts : CutImage_d t f X) :
+    ∃ g, ChangeBridge_d (pairs Z) κ D U i a x f β t F W l y g ∧ LastPivot_d F W i l x y m := by
   obtain ⟨hk,lk,top,later,⟨_,ck⟩,⟨leg,⟨_,cy⟩,exact',room⟩,n₀,rt,first,_,all⟩ := branch
   have ctx := top.upper base.ord
   have lh := top.2.2.2.2.2.1.predecessor_mem
@@ -56,7 +64,19 @@ theoremₛ CommonBranch_d.change (branch : CommonBranch_d (pairs Z)
   obtain ⟨g,a₀,e⟩ := all.change os ob (fun _ l => oa.transitive _ ba _ l) af at' cuts exact'
   have ay := ctx.grow (ctx.ord.transitive _ lh _ lk.predecessor_mem) ik ci' ck
   have old := reset.copy (later.copies mid).2 (mid.2.2.2.2.1.transitive _ jh _ ih) jh
-  exact ⟨g,il,ay,top.at_index base.ord,p,act.1.at_rows.2.2,⟨H,hl,old⟩,
-    ⟨w,_,cy,a₀⟩,m,act,room.bounded ⟨β,ba⟩ cy,e⟩
+  exact ⟨g,⟨il,ay,top.at_index base.ord,p,act.1.at_rows.2.2,⟨H,hl,old⟩,
+    ⟨w,_,cy,a₀⟩,m,act,room.bounded ⟨β,ba⟩ cy,e⟩,
+    k,n,ik,lk,n₀,leg,first,_,_,_,ck,cl,rt⟩
+
+theoremₛ CommonBranch_d.change (branch : CommonBranch_d (pairs Z)
+      κ E V H b x u α X F K W R k l y c w m n)
+    (base : Base Z ω κ) (src : Tower_d (pairs Z) κ D N U H i a)
+    (mid : Tower_d (pairs Z) κ E B V L H b) (keep : Keeps_d D U i E V)
+    (reset : BottomMove_d V i H) (xa : M.mem x a)
+    (os : M.IsOrdinal σ) (ob : M.IsOrdinal β) (ba : M.mem β α)
+    (oa : M.IsOrdinal α) (af : Arrow_d σ u f) (at' : Arrow_d σ β t)
+    (cuts : CutImage_d t f X) : ∃ g, ChangeBridge_d (pairs Z) κ D U i a x f β t F W l y g := by
+  obtain ⟨g,h,_⟩ := branch.change_last base src mid keep reset xa os ob ba oa af at' cuts
+  exact ⟨g,h⟩
 
 end InfinitaryCombinatorics.Jensen.MorassTwo

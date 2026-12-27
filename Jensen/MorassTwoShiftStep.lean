@@ -50,10 +50,12 @@ theoremₛ SingleGap_d.after_fixed (s₀ : SingleGap_d g x y) (Z : M.Models ZF)
   · exact (a'.not_fixed Z af oa fix).elim
   exact s₀.2.2 _ b'
 
-theoremₛ UpperDiagram.right_shift (ctx : UpperDiagram Z D N U H)
+theoremₛ UpperDiagram.right_restrict (ctx : UpperDiagram Z D N U H)
     (lh : M.mem l H) (jk : M.mem j k) (cj : Cell_d U j a A)
     (ck : Cell_d U k b B) (cl : Cell_d U l c C) (n₀ : Leg_d U k l n)
-    (rt : Right_d D b c x n) (xa : M.mem x a) : ShiftLeg_d U j l x b := by
+    (rt : Right_d D b c x n) (xa : M.mem x a) :
+    ∃ r t, Leg_d U j l r ∧ LevelMap_d a c r t ∧ SingleGap_d t x b ∧
+      ∀ z y, M.mem z a → Rd_entry_d z y t → Level_d n z y := by
   have kh := ctx.ord.transitive _ lh _ n₀.1
   have jh := ctx.ord.transitive _ kh _ jk
   have row := ctx.stages.row lh cl
@@ -71,7 +73,18 @@ theoremₛ UpperDiagram.right_shift (ctx : UpperDiagram Z D N U H)
   obtain ⟨_,v⟩ := en.level_map Z ob oc
   obtain ⟨t,w⟩ := eq.level_map Z oa oc
   have s₀ := (rt.shift Z ob oc en v).single Z (v.entry en rt.1 rt.2.2.1.1)
-  exact ⟨a,A,c,C,r,t,cj,cl,q,w,s₀.after_fixed Z u.arrow v.arrow w.arrow oa oc xa
-    (fun _ l => u.entry ep l (fix.1 _ l)) (u.product v w eq mul)⟩
+  refine ⟨r,t,q,w,s₀.after_fixed Z u.arrow v.arrow w.arrow oa oc xa
+    (fun _ l => u.entry ep l (fix.1 _ l)) (u.product v w eq mul),?_⟩
+  intro z y za e
+  have zb := ob.transitive _ left.1 _ za
+  obtain ⟨_,_,p₀,_⟩ := en.fn.level (.inr zb)
+  exact eq.level_eq (.inr za) (mul.1 _ _ _ (.inr za) (fix.1 _ za) p₀) (w.level e) ▸ p₀
+
+theoremₛ UpperDiagram.right_shift (ctx : UpperDiagram Z D N U H)
+    (lh : M.mem l H) (jk : M.mem j k) (cj : Cell_d U j a A)
+    (ck : Cell_d U k b B) (cl : Cell_d U l c C) (n₀ : Leg_d U k l n)
+    (rt : Right_d D b c x n) (xa : M.mem x a) : ShiftLeg_d U j l x b := by
+  obtain ⟨_,_,leg,view,gap,_⟩ := ctx.right_restrict lh jk cj ck cl n₀ rt xa
+  exact ⟨_,_,_,_,_,_,cj,cl,leg,view,gap⟩
 
 end InfinitaryCombinatorics.Jensen.MorassTwo

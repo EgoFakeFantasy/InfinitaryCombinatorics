@@ -26,11 +26,12 @@ variable {Z : M.Models ZF}
 
 variable {D' U' V' L' R' E' F' A' B' C' T' W' : M.Domain}
 
-theoremₛ Tower_d.change (src : Tower_d (pairs Z) κ D N U H i a)
+theoremₛ Tower_d.change_last (src : Tower_d (pairs Z) κ D N U H i a)
     (base : Base Z ω κ) (root : Rooted_d U H) (xa : M.mem x a)
     (os : M.IsOrdinal σ) (bk : M.mem β κ)
     (mark : RowMark_d D x σ f) (at' : Arrow_d σ β t) :
-    ∃ F W l y g, ChangeBridge_d (pairs Z) κ D U i a x f β t F W l y g := by
+    ∃ F W l y g, ChangeBridge_d (pairs Z) κ D U i a x f β t F W l y g ∧
+      ∃ m, LastPivot_d F W i l x y m := by
   obtain ⟨E,B,V,L,b,mid,keep,ab,reset⟩ := src.reset_next base
   have oh := src.2.2.2.2.1
   have root' := keep.1.rooted root Z oh src.2.2.2.2.2.1.predecessor_mem mid.2.2.2.2.1
@@ -40,8 +41,16 @@ theoremₛ Tower_d.change (src : Tower_d (pairs Z) κ D N U H i a)
   obtain ⟨α,ak,ba⟩ := base.lim.2.2 _ bk
   have xb := (base.ord.mem mid.1).transitive _ ab _ xa
   obtain ⟨_,_,_,_,_,_,_,_,_,_,_,branch⟩ := mid.common_branch base root' (.inr xb) c ak sub
-  obtain ⟨_,p⟩ := branch.change base src mid keep reset xa os (base.ord.mem bk) ba
+  obtain ⟨_,p,q⟩ := branch.change_last base src mid keep reset xa os (base.ord.mem bk) ba
     (base.ord.mem ak) af at' cuts
+  exact ⟨_,_,_,_,_,p,_,q⟩
+
+theoremₛ Tower_d.change (src : Tower_d (pairs Z) κ D N U H i a)
+    (base : Base Z ω κ) (root : Rooted_d U H) (xa : M.mem x a)
+    (os : M.IsOrdinal σ) (bk : M.mem β κ)
+    (mark : RowMark_d D x σ f) (at' : Arrow_d σ β t) :
+    ∃ F W l y g, ChangeBridge_d (pairs Z) κ D U i a x f β t F W l y g := by
+  obtain ⟨_,_,_,_,_,p,_⟩ := src.change_last base root xa os bk mark at'
   exact ⟨_,_,_,_,_,p⟩
 
 theoremₛ changeLaw_models (h : M.Models ZFC) : M.SatisfiesSentence changeLaw := by

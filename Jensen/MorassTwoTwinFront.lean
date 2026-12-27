@@ -67,11 +67,10 @@ theoremₛ Approached_d.pair (h : Approached_d T z) (Z : M.Models ZF)
   · exact two _ v
   exact (KP.mem_irrefl_d (ZF.modelsKP Z) _ nv).elim
 
-theoremₛ LimitProjection.twin_iff (ctx : LimitProjection Z D N U V H L θ)
-    (ln : M.IsLimitOrdinal N) (arrows : LimitArrows_d V H J R K)
-    (end₀ : TwinEnd_d V H N P Q K θ ξ p q) :
-    AllMin_d D U V H θ ↔ ColumnMin_d D U p ∧ ColumnMin_d D U q := by
-  obtain ⟨_,nξ,l,ap,aq,_,_,legs⟩ := end₀
+theoremₛ LimitProjection.twin_targets (ctx : LimitProjection Z D N U V H L θ)
+    (arrows : LimitArrows_d V H J R K) (end₀ : TwinEnd_d V H N P Q K θ ξ p q) :
+    ∃ T, GapCover_d V H θ T ∧ ∀ z, Approached_d T z → z = N ∨ z = ξ := by
+  obtain ⟨_,nξ,l,_,_,_,_,legs⟩ := end₀
   obtainₛ T, pair := ⟪{N,ξ}⟫
   have cov : GapCover_d V H θ T := by
     apply ctx.terminal_cover arrows
@@ -82,11 +81,19 @@ theoremₛ LimitProjection.twin_iff (ctx : LimitProjection Z D N U V H L θ)
     rcases (t.2.2.2.2.2 _).mp gap with rfl|rfl
     · exact .inl (ctx.top.value ctx.hl m xy t.2.2.2.1)
     exact .inr (ctx.top.value ctx.hl m xy t.2.2.2.2.1)
+  exact ⟨T,cov,fun _ t => t.pair Z (ctx.target.mem l) nξ (fun _ => (pair _).mp)⟩
+
+theoremₛ LimitProjection.twin_iff (ctx : LimitProjection Z D N U V H L θ)
+    (ln : M.IsLimitOrdinal N) (arrows : LimitArrows_d V H J R K)
+    (end₀ : TwinEnd_d V H N P Q K θ ξ p q) :
+    AllMin_d D U V H θ ↔ ColumnMin_d D U p ∧ ColumnMin_d D U q := by
+  obtain ⟨_,cov,two⟩ := ctx.twin_targets arrows end₀
+  obtain ⟨_,nξ,l,ap,aq,_⟩ := end₀
   refine ⟨fun h => ⟨h _ (ctx.target.transitive _ l _ nξ) _ ap,h _ l _ aq⟩,?_⟩
   rintro ⟨hp,hq⟩
   apply (ctx.sparse_iff ln cov).mpr
   intro z _ t r a
-  rcases t.pair Z (ctx.target.mem l) nξ (fun _ => (pair _).mp) with rfl|rfl
+  rcases two _ t with rfl|rfl
   · exact a.eq ap ctx.top ctx.hl ▸ hp
   exact a.eq aq ctx.top ctx.hl ▸ hq
 
