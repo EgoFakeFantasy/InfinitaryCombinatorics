@@ -56,6 +56,7 @@ import Formalizations.CHBracket.StrongDiagram
 import Formalizations.CHBracket.EmbeddingAlternatives
 import Formalizations.CHBracket.StrongEquivalence
 import Formalizations.CHBracket.MeasurableRelative
+import Formalizations.CHBracket.StrongQuestion
 import Formalizations.CHBracket.StrongPointwise
 import Formalizations.CHBracket.ForkCriterion
 import Formalizations.CHBracket.RankedTests
@@ -65,6 +66,9 @@ import Formalizations.CHBracket.ListedSelection
 # The square-bracket question at the second uncountable cardinal
 
 Author: Haoxuan Ye
+
+For the original question with the elementary embedding hypothesis,
+see `question_10_1_from_embeddings` in `StrongQuestion`.
 
 For the first-order forcing derivation and relative consistency from
 syntactic consistency alone see `Object.Joint.strong_derivation`,

@@ -6,6 +6,8 @@
 
 ## 中文
 
+**强 Ramsey 版入口** · [StrongQuestion.lean](StrongQuestion.lean) 的 `question_10_1_from_embeddings` 只假设 ZFC 加上“存在一个 strongly Ramsey 基数”的一致性，采用 Gitman 的初等嵌入定义。`question_10_1_expanded` 直接列出原题及其否定在 ZFC 上的两个一致性和两个不可导结论。`question_10_1_counterexample` 给出连续统为 $\aleph_2$ 时的反例和最优两色界。
+
 ### 与公开稿的对应
 
 [《A Two-Color Bound for Pairs at the Second Uncountable Cardinal》](https://hexagonmath.org/2612.08403v1) 的定理 1.1 从可测基数出发。这里收录该版本的 Lean 证明和中英文稿，覆盖论文所述迭代、所有有限着色名字的两色界和可数着色的模三遗漏。Lean 附录进一步形式化了公开稿第 9 节中从 strongly Ramsey 基数出发和只要求可数封闭性的两个版本。
@@ -410,6 +412,8 @@
 * [ProductModel](ProductModel.lean) 以可数闭坍缩和有限条件着色的乘积得到 $R$。这一侧无需大基数或环境宇宙的 CH 假设。[SentenceModels](SentenceModels.lean) 把两个构造放到同一语句下比较。
 
 ## English
+
+**Strongly Ramsey theorem** · Start with [StrongQuestion.lean](StrongQuestion.lean). The only hypothesis of `question_10_1_from_embeddings` is the consistency of ZFC with a strongly Ramsey cardinal in Gitman's elementary embedding formulation. The theorem `question_10_1_expanded` spells out consistency and non-derivability for both signs of the question. The theorem `question_10_1_counterexample` gives the countermodel with continuum $\aleph_2$ and the optimal two-color bound.
 
 ### Relation to the public preprint
 

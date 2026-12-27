@@ -1405,6 +1405,9 @@ private def requiredCHBracket : Array Lean.Name := #[
     `InfinitaryCombinatorics.Formalizations.CHBracket.Cubical.Ramsey.Relative.Frame.diagonal_rows,
     `InfinitaryCombinatorics.Formalizations.CHBracket.Cubical.Ramsey.Relative.Frame.diagonal_list,
     `InfinitaryCombinatorics.Formalizations.CHBracket.Cubical.Ramsey.Relative.Power.diagonal_list,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.question_10_1_from_embeddings,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.question_10_1_expanded,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.question_10_1_counterexample,
     `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.answer]
 
 private def requiredUniversalNull : Array Lean.Name := #[

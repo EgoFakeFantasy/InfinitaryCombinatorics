@@ -6252,4 +6252,30 @@ example (u : ListedSelection) : Derives countableTheory (forceable noGoal) :=
 #print axioms Mixed.catalogue_setup
 #print axioms derive_listed
 end
+
+-- Question 10.1 with the elementary embedding axiom as the only addition to ZFC.
+section
+open Object Cubical.Ramsey.Relative
+
+example (h : Consistent (add Embeddings.hasEmbedding ZFC)) :
+    Object.Splits (add continuumTwo ZFC) Unordered.strong ∧
+    Object.Splits (ZFC_not_CH kpair_convention_l) Unordered.strong ∧
+    Object.Splits ZFC Unordered.question :=
+  question_10_1_from_embeddings h
+
+example (h : Consistent (add Embeddings.hasEmbedding ZFC)) :
+    Consistent (add Unordered.question ZFC) ∧
+    Consistent (add (negate Unordered.question) ZFC) ∧
+    (¬ Derives ZFC Unordered.question) ∧
+    (¬ Derives ZFC (negate Unordered.question)) :=
+  question_10_1_expanded h
+
+example (h : Consistent (add Embeddings.hasEmbedding ZFC)) :
+    Consistent Unordered.countertheory :=
+  question_10_1_counterexample h
+
+#print axioms question_10_1_from_embeddings
+#print axioms question_10_1_expanded
+#print axioms question_10_1_counterexample
+end
 end InfinitaryCombinatorics.Formalizations.CHBracket
