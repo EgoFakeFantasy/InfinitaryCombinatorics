@@ -43,13 +43,15 @@ set_predicate Tower_d / tower_m (k U D) in S :=
 namespace Power
 variable {W : Frame (S := S) κ}
 
-theorem tower {w} (h : S.IsOmega w) (c : OmegaClosed_d (S := S) W.U w)
-    (A : Power W.single) (B : Power W.double) : Tower_d (S := S) κ W.U W.D := by
-  obtain ⟨j,a⟩ := A.coded
-  obtain ⟨l,b⟩ := B.coded
-  obtain ⟨t,d⟩ := W.left.coded A B
-  obtain ⟨s,e⟩ := W.right.coded A B
-  refine ⟨A.U,B.U,j,l,t,s,?_,?_,?_,fun X m => A.same_subsets m⟩
+theorem graphs {w} (h : S.IsOmega w) (c : OmegaClosed_d (S := S) W.U w)
+    (A : Power W.single) (B : Power W.double) {j l t s}
+    (a : CodedMap (S := S) (A := W.U) (B := A.U) A.j j)
+    (b : CodedMap (S := S) (A := W.U) (B := B.U) B.j l)
+    (d : CodedMap (S := S) (A := A.U) (B := B.U) (A.k B) t)
+    (e : CodedMap (S := S) (A := A.U) (B := B.U) (A.sigma B) s) :
+    Witnesses_d (S := S) κ W.U W.D A.U B.U j l t s ∧ Cross_d (S := S) W.U j l t s ∧
+      Critical_d (S := S) κ j t s := by
+  refine ⟨?_,?_,?_⟩
   · exact ⟨W.box,W.second,W.single.functions,W.double.functions,A.π,B.π,
       W.double.raw W.left.coord,W.double.raw W.right.coord,
       ⟨W.box_iff,W.fubini_exists.choose_spec⟩,A.code h (W.single_meets h c),
@@ -75,6 +77,15 @@ theorem tower {w} (h : S.IsOmega w) (c : OmegaClosed_d (S := S) W.U w)
   have q := d.2 ⟨x,A.image_down u⟩
   change Rd_entry_d x (A.k B _).val t at q
   rwa [A.k_fixes B u] at q
+
+theorem tower {w} (h : S.IsOmega w) (c : OmegaClosed_d (S := S) W.U w)
+    (A : Power W.single) (B : Power W.double) : Tower_d (S := S) κ W.U W.D := by
+  obtain ⟨j,a⟩ := A.coded
+  obtain ⟨l,b⟩ := B.coded
+  obtain ⟨t,d⟩ := W.left.coded A B
+  obtain ⟨s,e⟩ := W.right.coded A B
+  obtain ⟨p,q,r⟩ := graphs h c A B a b d e
+  exact ⟨A.U,B.U,j,l,t,s,p,q,r,fun _ m => A.same_subsets m⟩
 
 end Power
 end Relative

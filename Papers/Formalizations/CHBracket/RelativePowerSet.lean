@@ -34,12 +34,13 @@ theorem incidence (f κ : S.Domain) :
   have h := (t a b).mp ⟨p,e,m⟩
   exact ⟨a,h.1,b,h.2.1,e⟩
 
-theorem no_injection (h : StrongAt_d S κ) {a P} (m : S.mem a κ) (p : S.IsPowerSetOf P a) :
+theorem no_injection_of_block {a P} (p : S.IsPowerSetOf P a) (m : S.mem a κ)
+    (block : ∀ R, GridSubset (S := S) κ R → ∃ W : Frame (S := S) κ, ∃ C, S.mem C W.D ∧
+      ∀ x, S.mem x C → ∀ i, S.mem i a → (Rd_entry_d x i R ↔ Bit_d (S := S) κ W.D R i)) :
     ¬ S.CardinalLessOrEqual J κ P := by
   rintro ⟨f,g⟩
   obtain ⟨R,r,b⟩ := incidence z f κ
-  obtain ⟨W,u⟩ := relation_source z h r
-  obtain ⟨C,c,v⟩ := W.block u m
+  obtain ⟨W,C,c,v⟩ := block _ r
   have rows (x : S.Domain) (t : S.mem x C) (y) (e : Rd_entry_d x y f) (i)
       (m' : S.mem i a) : S.mem i y ↔ Bit_d (S := S) κ W.D R i := by
     refine Iff.trans ?_ (v _ t i m')
@@ -56,6 +57,13 @@ theorem no_injection (h : StrongAt_d S κ) {a P} (m : S.mem a κ) (p : S.IsPower
     have same (a : S.mem d _) := (rows _ s _ q d a).trans (rows _ t _ w d a).symm
     exact ⟨fun k => (same ((p _).mp hx _ k)).mp k,fun k => (same ((p _).mp hy _ k)).mpr k⟩
   exact n (g.2 i j y (eq ▸ q) w)
+
+theorem no_injection (h : StrongAt_d S κ) {a P} (m : S.mem a κ) (p : S.IsPowerSetOf P a) :
+    ¬ S.CardinalLessOrEqual J κ P := by
+  apply no_injection_of_block z p m
+  intro R r
+  obtain ⟨W,u⟩ := relation_source z h r
+  exact ⟨W.toFrame,W.block u m⟩
 
 end Relative
 end InfinitaryCombinatorics.Formalizations.CHBracket.Cubical.Ramsey

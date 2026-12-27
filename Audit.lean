@@ -540,6 +540,21 @@ private def requiredCHBracket : Array Lean.Name := #[
     `InfinitaryCombinatorics.Formalizations.CHBracket.Cubical.Ramsey.Relative.diagrams,
     `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.consistent_diagrams,
     `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.countable_diagrams,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Cubical.Ramsey.Relative.Power.both_countably_closed,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Cubical.Ramsey.Relative.Power.same_square,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Cubical.Ramsey.Relative.Power.array,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Cubical.Ramsey.Relative.Power.bounded_array,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Cubical.Ramsey.Relative.Power.test_collision,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Cubical.Ramsey.Relative.Power.test_transfer,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Cubical.Ramsey.Relative.LocalMeasures.inaccessible,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Cubical.Ramsey.Relative.derive_ready_iff,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Cubical.Ramsey.Relative.derive_preparation,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.strong_preparation,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.consistent_ready_iff,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.consistent_ready,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.prepared_sentence,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.prepared_extensions,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.via_prepared,
     `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.answer]
 
 private def requiredUniversalNull : Array Lean.Name := #[

@@ -5235,4 +5235,42 @@ example (h : Consistent Joint.strongTheory) :
 #print axioms derive_towers
 #print axioms Joint.consistent_diagrams
 end
+
+-- Inaccessibility, closure, internal arrays, and both failure tests.
+section
+open Cubical.Ramsey Cubical.Ramsey.Axiomatization Cubical.Ramsey.Relative
+open Object CountableModels.SetForcing
+
+example : Derives ZFC prepareAll := derive_preparation
+example : Derives ZFC readyIff := derive_ready_iff
+example : Derives Joint.strongTheory hasReady := Joint.strong_preparation
+example : Consistent Joint.countableTheory ↔ Consistent Joint.preparedTheory :=
+  Joint.consistent_ready_iff
+example : Consistent Joint.strongTheory → Consistent Joint.preparedTheory := Joint.consistent_ready
+
+example {M : Structure.{1}} {k w : M.Domain} {W : Frame (S := M) k}
+    (A : Power W.single) (B : Power W.double)
+    (o : M.IsOmega w) (c : OmegaClosed_d (S := M) W.U w) :
+    OmegaClosed_d (S := M) A.U w ∧ OmegaClosed_d (S := M) B.U w :=
+  A.both_countably_closed B o c
+
+example {M : Structure.{1}} {k : M.Domain} {W : Frame (S := M) k}
+    (A : Power W.single) (B : Power W.double) {n m : ℕ}
+    (p : BinarySchema n) (ρ : Env W.X n) (q : BinarySchema m) (η : Env A.X m)
+    (no : ∀ x, ∀ b : M.mem x A.firstImage, ¬ A.TestHit B p ρ q η x b) :
+    ∃ L, M.mem L W.D ∧ ∀ i, M.mem i L ↔ M.mem i k ∧ ¬ A.TestRow p ρ q η i :=
+  A.test_transfer B p ρ q η no
+
+example : InfinitaryCombinatorics.Constructible.Universe.V.{0}.SatisfiesSentence hasReady ↔
+    ∃ κ : Cardinal.{0}, SectionNine κ := Joint.prepared_sentence
+
+#print axioms LocalMeasures.inaccessible
+#print axioms Power.both_countably_closed
+#print axioms Power.bounded_array
+#print axioms Power.test_transfer
+#print axioms derive_preparation
+#print axioms derive_ready_iff
+#print axioms Joint.consistent_ready
+#print axioms Joint.prepared_extensions
+end
 end InfinitaryCombinatorics.Formalizations.CHBracket

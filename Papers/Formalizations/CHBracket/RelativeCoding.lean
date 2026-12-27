@@ -19,10 +19,10 @@ namespace Relative
 
 variable {S : Structure.{1}} {κ U D : S.Domain}
 
-theorem relation_source (z : S.Models ZFC) (h : StrongAt_d S κ) {R}
-    (r : GridSubset (S := S) κ R) : ∃ W : Source (S := S) κ, S.mem R W.U := by
-  obtain ⟨A,k,v⟩ := grid_code (ZFC.models_zf_l z) h.1 R
-  obtain ⟨W,a⟩ := choose_source z h k
+theorem Frame.decode (W : Frame (S := S) κ) {R A}
+    (r : GridSubset (S := S) κ R) (a : S.mem A W.U)
+    (v : ∀ p i j c, S.mem i κ → S.mem j κ → KPair_d S p i j →
+      Oc_pair_d (kp_pair_l W.kp) i j c → (S.mem p R ↔ S.mem c A)) : S.mem R W.U := by
   obtain ⟨X,Y,F,c,t,_⟩ := W.square
   let u : W.X.Domain := ⟨_,a⟩
   have K := W.base
@@ -39,7 +39,7 @@ theorem relation_source (z : S.Models ZFC) (h : StrongAt_d S κ) {R}
     have eq := (fn0_function_l K c.2.2.2.1).1.2 _ _ _ l q
     exact (show W.X.mem d u from eq ▸ n)
   have eq : R = B.val := by
-    apply z.1.eq_of_same_members
+    apply W.zfc.1.eq_of_same_members
     intro p
     constructor
     · intro m
@@ -48,7 +48,14 @@ theorem relation_source (z : S.Models ZFC) (h : StrongAt_d S κ) {R}
     intro m
     let x : W.X.Domain := ⟨_,W.down B.property m⟩
     exact (reads x ((b x).mp m).1).mpr m
-  exact ⟨W,eq.symm ▸ B.property⟩
+  exact eq.symm ▸ B.property
+
+theorem relation_source (z : S.Models ZFC) (h : StrongAt_d S κ) {R}
+    (r : GridSubset (S := S) κ R) : ∃ W : Source (S := S) κ, S.mem R W.U := by
+  obtain ⟨A,k,v⟩ := grid_code (ZFC.models_zf_l z) h.1 R
+  obtain ⟨W,a⟩ := choose_source z h k
+  exact ⟨W,W.decode r a v⟩
+
 
 namespace Frame
 variable (W : Frame (S := S) κ)

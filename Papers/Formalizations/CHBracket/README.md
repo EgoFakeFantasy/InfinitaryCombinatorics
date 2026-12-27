@@ -118,6 +118,17 @@
 * [RelativeChoice](RelativeChoice.lean) 只用源模型自己的收集、分离和良序选出见证图。[RelativeComplete](RelativeComplete.lean) 和 [RelativeWellFounded](RelativeWellFounded.lean) 在地模型中排除长度为其自身 $\omega$ 的下降序列，因而允许非标准自然数。良基性在地模型内部解释。
 * [RelativeProductLos](RelativeProductLos.lean) 按先行内、再行间的次序读取二重测度。[RelativeWideTrace](RelativeWideTrace.lean) 压缩二元测试的指标，[RelativeRowChoice](RelativeRowChoice.lean) 在源模型中同时选出回归行的值。[RelativeCritical](RelativeCritical.lean) 由此识别第二坐标 $j(\kappa)$，证明 $k$ 固定其下的每个序数并移动它，且 $\sigma(\kappa)=j(\kappa)$。[RelativeSubsets](RelativeSubsets.lean) 则通过转置关系证明 $M_0$ 与 $M_1$ 有完全相同的 $\kappa$ 子集。
 
+### 可数封闭、失败表与有界交的一阶推导
+
+[PreparedModels](PreparedModels.lean) 的 `Object.Joint.strong_preparation` 证明 $\mathsf{ZFC}+\mathrm{SR}\vdash\texttt{hasReady}$，并由 `consistent_ready` 得到一致性转移。这个句子把不可达性、两次超幂、可数封闭、共用的二元关系、测度一集合的有界交和失败表转移都列出。由 [RelativePrepared](RelativePrepared.lean) 的 `derive_ready_iff`，在 ZFC 中它对每个固定基数等价于原来的可数封闭局部测度假设。
+
+* [RelativeWeakCardinal](RelativeWeakCardinal.lean) 用短共尾映射的图和幂集单射的关联矩阵，在较弱假设下也推出强不可达性。
+* [RelativeClosure](RelativeClosure.lean) 把一列代表转置为一个代表。对角嵌入逐点固定的长度，只要源模型对这种序列封闭，超幂也对它们封闭。两次超幂都覆盖地模型的全部可数序列。
+* [RelativeArrays](RelativeArrays.lean) 把 $M_1$ 中整列 $\kappa$ 子集读回 $M_0$。[RelativeIntersection](RelativeIntersection.lean) 的 `bounded_array` 只对界以下被测度接受的行取交。哪几行入选也由同一个模型中的集合编码。
+* [RelativeTestTransfer](RelativeTestTransfer.lean) 的 `test_collision` 对两个任意公式给出双向判定。把条件编号到 $\kappa$，第一个测试的参数在 $M_0$，第二个只要求在 $M_1$。测度一多个指标有共同见证，当且仅当提升后的测试在 $\kappa$ 处有同一个小于 $j(\kappa)$ 的见证。`test_transfer` 给出精确的失败投影补集。
+
+`via_prepared` 标出纯句法相对一致性还需的力迫步骤。当前推导已经在任意地模型里验证上述局部计算。由地模型构造迭代并证明它力迫反侧目标的完整论证，见前面以环境宇宙中存在大基数为前提的版本。
+
 ### 仅用可数封闭性
 
 [LocalMeasures](LocalMeasures.lean) 中的 `Ramsey.SectionNine` 对每个 $a\in H(\kappa^+)$ 要求一个大小为 $\kappa$、包含 $a,\kappa,V_\kappa$ 的传递模型。它满足含收集的 $\mathsf{ZFC}^-$ 和良序原则，对外部 $\omega$ 序列封闭，并带有非主、内部 $\kappa$ 完备、内部正规且弱顺从的测度。[ModelMeasure](ModelMeasure.lean) 要求每个测度一集合属于源模型。完备性和取迹只对图属于源模型的序列量化。[LocalResult](LocalResult.lean) 给出 `Object.Unordered.sectionNine`、`sectionNine_independence` 和 `local_exists`。
@@ -258,6 +269,17 @@ The theorem `via_supply` isolates one sufficient step for a purely syntactic tra
 * [RelativeTowerSentence](RelativeTowerSentence.lean) derives `towers` in ZFC. For every countably closed source and its measure the sentence specifies the representatives, membership relations, collapses, coordinates and map graphs. It asserts commutation, the critical point calculations and preservation of $\mathcal P(\kappa)$. [RelativeDiagram](RelativeDiagram.lean) proves elementarity separately for every actual formula with arbitrary parameters.
 * [RelativeChoice](RelativeChoice.lean) uses collection, separation and well-orders in the source to choose witness graphs. [RelativeComplete](RelativeComplete.lean) and [RelativeWellFounded](RelativeWellFounded.lean) exclude descents indexed by the ground's own $\omega$. Well-foundedness is internal throughout, even with nonstandard natural numbers.
 * [RelativeProductLos](RelativeProductLos.lean) reads the measure within each row first. [RelativeWideTrace](RelativeWideTrace.lean) compresses the two indices of the tests. [RelativeRowChoice](RelativeRowChoice.lean) selects the regressive row values simultaneously inside the source. [RelativeCritical](RelativeCritical.lean) identifies the second coordinate with $j(\kappa)$, proves that $k$ fixes every ordinal below it and moves it, and obtains $\sigma(\kappa)=j(\kappa)$. [RelativeSubsets](RelativeSubsets.lean) transposes a relation to prove that $M_0$ and $M_1$ have the same subsets of $\kappa$.
+
+### First-order derivations of closure, transfer and bounded intersection
+
+[PreparedModels](PreparedModels.lean) proves $\mathsf{ZFC}+\mathrm{SR}\vdash\texttt{hasReady}$ in `Object.Joint.strong_preparation`, with the consistency implication in `consistent_ready`. This sentence specifies inaccessibility, the two ultrapowers, countable closure, shared tables, bounded intersections and the transfer of failures. [RelativePrepared](RelativePrepared.lean) proves the equivalence to the countably closed source hypothesis at each cardinal in ZFC.
+
+* [RelativeWeakCardinal](RelativeWeakCardinal.lean) obtains strong inaccessibility using only the graph of a short cofinal map and the incidence matrix of a power-set injection.
+* [RelativeClosure](RelativeClosure.lean) transposes a sequence of representatives to one representative. Closure passes to the power at lengths which the diagonal map fixes pointwise, including the ground's own natural numbers in both powers.
+* [RelativeArrays](RelativeArrays.lean) brings an entire list of subsets of $\kappa$ from $M_1$ to $M_0$. In [RelativeIntersection](RelativeIntersection.lean), `bounded_array` intersects precisely the rows below a given bound accepted by the measure. The set of accepted indices is itself internal.
+* [RelativeTestTransfer](RelativeTestTransfer.lean) proves `test_collision` for two arbitrary formulas on conditions indexed by $\kappa$. The first parameter list is in $M_0$, the second in $M_1$. The rows having a common witness form a measure-one set exactly when the two lifted tests at $\kappa$ have the same witness below $j(\kappa)$. The conclusion of `test_transfer` gives the exact complement of the projection of the failures.
+
+For syntactic relative consistency, `via_prepared` identifies the remaining forcing step. The local calculations above hold in arbitrary grounds. The complete construction of the iteration forcing the negative conclusion uses the ambient large-cardinal hypothesis described earlier.
 
 ### Countably closed sources
 
