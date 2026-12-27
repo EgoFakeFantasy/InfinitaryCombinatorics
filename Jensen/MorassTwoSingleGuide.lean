@@ -28,31 +28,36 @@ theoremₛ SingleMotion_d.step (h : SingleMotion_d V H N J P)
     (ix : Rd_entry_d i x P) (jy : Rd_entry_d j y P) : SingleGap_d f x y :=
   ((tab _ (h.1.2.1 _ (h.1.1.fn.bound_l jy).1) _ _).mp m).read h.1.1 ix jy
 
-theoremₛ SingleMotion_d.guide (h : SingleMotion_d V H N J P)
-    (st : Limit Z V H) (tab : MotionTable_d V H P R) :
-    ∃ G, OrderGuide_d V J R H G := by
+theoremₛ tagged_graph (h : Arrow_d J N P) (Z : M.Models ZF) (e : M.Domain) :
+    ∃ G, ∀ i z x, Cell_d G i z x ↔ z = e ∧ Rd_entry_d i x P := by
   let I := pairs Z
-  obtain ⟨e,eh⟩ := st.lim.2.1
   obtainₛ X, _range, G, fn, graph := ⟪i ∈ J ↦ t |
     ∃ x, rd_entry0_sat_l(i,x,P) ∧ kpair_sat_l(t,e,x)⟫ using I
   case total =>
     intro i ij
-    obtain ⟨x,ix⟩ := h.1.1.get ij
+    obtain ⟨x,ix⟩ := h.get ij
     obtain ⟨t,k⟩ := I.total e x
     exact ⟨t,x,ix,k⟩
   case unique =>
     rintro _ _ _ _ ⟨_,p,a⟩ ⟨_,q,b⟩
-    obtain rfl := h.1.1.eq p q
+    obtain rfl := h.eq p q
     exact kpair_unique_l M Z.1 a b
-  have cell (i z x : M.Domain) : Cell_d G i z x ↔ z = e ∧ Rd_entry_d i x P := by
-    constructor
-    · rintro ⟨t,u,v⟩
-      obtain ⟨_,_,ix,k⟩ := (graph _ _).mp u
-      obtain ⟨rfl,rfl⟩ := kpair_injective_l M v k
-      exact ⟨rfl,ix⟩
-    rintro ⟨rfl,ix⟩
-    obtain ⟨t,k⟩ := I.total z x
-    exact ⟨t,(graph _ _).mpr ⟨(h.1.1.fn.bound_l ix).1,x,ix,k⟩,k⟩
+  refine ⟨G,?_⟩
+  intro i z x
+  constructor
+  · rintro ⟨t,u,v⟩
+    obtain ⟨_,_,ix,k⟩ := (graph _ _).mp u
+    obtain ⟨rfl,rfl⟩ := kpair_injective_l M v k
+    exact ⟨rfl,ix⟩
+  rintro ⟨rfl,ix⟩
+  obtain ⟨t,k⟩ := I.total z x
+  exact ⟨t,(graph _ _).mpr ⟨(h.fn.bound_l ix).1,x,ix,k⟩,k⟩
+
+theoremₛ SingleMotion_d.guide (h : SingleMotion_d V H N J P)
+    (st : Limit Z V H) (tab : MotionTable_d V H P R) :
+    ∃ G, OrderGuide_d V J R H G := by
+  obtain ⟨e,eh⟩ := st.lim.2.1
+  obtain ⟨G,cell⟩ := tagged_graph h.1.1 Z e
   refine ⟨G,st.ord,?_,?_,?_,?_⟩
   · intro i _ z x c
     obtain ⟨rfl,ix⟩ := (cell _ _ _).mp c

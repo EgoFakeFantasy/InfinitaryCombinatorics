@@ -36,6 +36,7 @@ import MorassTwoSiteLaw
 import MorassTwoForestLaw
 import MorassTwoCrownLaw
 import MorassTwoTwinLaw
+import MorassTwoTwinShiftLaw
 import MorassTwoCriterion
 import MorassTwoExtension
 import MorassTwoFinite
@@ -1766,6 +1767,39 @@ run_elab do
     `InfinitaryCombinatorics.Jensen.MorassTwo.TwinChange_d.first,
     `InfinitaryCombinatorics.Jensen.MorassTwo.TwinChange_d.level,
     `InfinitaryCombinatorics.Jensen.MorassTwo.ChangeBridge_d.twin,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.no_drop_at_gaps,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.RisingTrack.below,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.RisingTrack.terminal,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.SingleMotion_d.rising,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.tagged_graph,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.RisingTrack.bounds,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.OpenTower_d.reset_view,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.OpenTower_d.marked_view,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.Shift_d.pivots,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.PivotRun_d.row_transport,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.PivotRun_d.fold,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.TagStep_d.compose,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.TagBasis_d.unique,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.tag_table,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.TagBasis_d.transport,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.TagBasis_d.guide,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.tag_pair,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.TwinGap_d.tagged,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.TwinMotion_d.points,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.TwinMotion_d.basis,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.TwinMotion_d.select,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.TwinTrack.lower,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.TwinTrack.higher,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.TwinTrack.terminal,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.TwinTrack.finish,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.TwinMotion_d.complete,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.TwinChange_d.link,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.TwinShift_d.motion,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.TwinMotion_d.shift,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.TwinShift_d.pivots,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.OpenTower_d.twin_front,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.Approached_d.pair,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.LimitProjection.twin_iff,
     `InfinitaryCombinatorics.Jensen.MorassTwo.prepare_derives,
     `InfinitaryCombinatorics.Jensen.MorassTwo.prepare_in_L_derives,
     `InfinitaryCombinatorics.Jensen.MorassTwo.levelTest_derives,
