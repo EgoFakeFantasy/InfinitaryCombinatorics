@@ -1,5 +1,4 @@
-import InfinitaryCombinatorics.Constructible.MorassTwoAllEntrances
-import MorassTwoInterpolationLaw
+import InfinitaryCombinatorics.Constructible.MorassTwoWideSource
 
 /-! # Extending a tower to interpolate a prescribed order
 
@@ -36,25 +35,16 @@ theoremₛ Tower_d.interpolate (src : Tower_d (pairs Z) κ D N U H h a) (base : 
     (data : Arrow_d u α t) :
     ∃ E K T L k b m g, M.mem h k ∧ Tower_d (pairs Z) κ E K T L k b ∧
       Keeps_d D U h E T ∧ Interpolates_d E i b α t m g := by
-  obtain ⟨F,R,W,J,l,c,j,v,B,r,hl,mid,p,ij,jc,cj,tail⟩ := src.wide_row base ak ia ci
-  have ci' := ((p.copies src).1 _ ((src.upper base.ord).low.down src.2.1.predecessor_mem ia)
-    _ _).mpr ci
-  have st := (mid.upper base.ord).low
-  have jR := st.down mid.2.1.predecessor_mem jc
-  have uv := st.point jR cj (width_point st jR ij ci')
   obtain ⟨X,gaps⟩ := represented_cuts Z data
-  have labels : EntranceLabels_d F j X := by
-    intro x mem
-    obtain ⟨_,e,_⟩ := (gaps x).mpr mem
-    exact ⟨_,_,cj,(st.row jR cj).1.transitive _ uv _ (data.fn.bound_l e).1⟩
-  have root' := p.1.rooted root Z src.2.2.2.2.1 src.2.2.2.2.2.1.predecessor_mem mid.2.2.2.2.1
-  obtain ⟨E,K,T,L,k,b,f,lk,last,q,leg,exact'⟩ := mid.arbitrary_cut_set base root' jc labels
-  have cp := (q.copies mid).1
-  have same : SameGaps_d f t := fun x => (exact' x).trans (gaps x).symm
-  obtain ⟨m,g,out⟩ := order_fill (last.upper base.ord).low last.2.1.predecessor_mem ij
-    ((cp _ (st.down jR ij) _ _).mpr ci') ((cp _ jR _ _).mpr cj) leg (base.ord.mem ak)
-    data tail same
-  exact ⟨E,K,T,L,k,b,m,g,(last.at_index base.ord).ord.transitive _ lk _ hl,last,
-    p.compose q (mid.at_index base.ord) (.inr hl),out⟩
+  have sub : M.MemberSubset X u := by
+    intro x e
+    obtain ⟨_,a,_⟩ := (gaps x).mpr e
+    exact (data.fn.bound_l a).1
+  obtain ⟨_,_,_,_,_,_,_,_,_,_,_,hk,last,p,ij,ci',cj,tail,leg,exact'⟩ :=
+    src.shared_wide_row base root ia ci ak sub
+  have same : SameGaps_d _ t := fun x => (exact' x).trans (gaps x).symm
+  obtain ⟨_,_,out⟩ := order_fill (last.upper base.ord).low last.2.1.predecessor_mem ij
+    ci' cj leg (base.ord.mem ak) data tail same
+  exact ⟨_,_,_,_,_,_,_,_,hk,last,p,out⟩
 
 end InfinitaryCombinatorics.Jensen.MorassTwo

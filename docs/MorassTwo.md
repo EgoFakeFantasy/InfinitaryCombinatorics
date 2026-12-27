@@ -400,6 +400,24 @@ $\kappa$ 和任意内部请求表 $P$，同时构造长度为 $\kappa$ 的下表
    使用模型中有编码的输入，给出分解和缺口的双向翻译。这里每次给定一张图，
    尚未把所有图放入同一终层。
 
+### 在同一入口上同时实现有界长度的标记图
+
+在有根的真初段塔上固定源行 $i$，允许它就是原端行。记该行宽度为 $u$。
+给定 $α < κ$ 和 $X ⊆ u$，[共同入口定理](../InfinitaryCombinatorics/Constructible/MorassTwoCommonFactor.lean)
+先选好一座延长塔和入口 $m:u ↪ w$。缺口恰为 $X$。
+每个缺口及像集之后的尾段都容得下 $α$。
+
+* 给定两张内部标记 $f:σ ↪ u$、$t:σ ↪ β$，其中 $β ≤ α$，要求 $g ∘ t = m ∘ f$。
+  对 $t$ 遗漏的位置，将它放在下一标记对应的旧点之前、所有更早旧点之后。
+  没有下一标记时放在末尾。按这个约定，[充要条件](../Jensen/MorassTwoMarkOrder.lean)
+  是 $t$ 每个缺口的 $f$ 像都在 $X$ 中。两个像集恰在公共标记上相交。
+* [统一函数表](../Jensen/MorassTwoMarkTable.lean)在模型内同时给出所有相容请求的答案。
+  相同的物理切口和遗漏位置读出同一标签。这一步由 ZF 推出。
+* 取 $X=u$ 时，[同一个上嵌入](../Jensen/MorassTwoEarlierMarks.lean)把每条旧入箭头 $f$
+  送到实际复合 $m ∘ f$，表中每个相应答案都给出它的分解。
+  [本地接口](../InfinitaryCombinatorics/Constructible/MorassTwoFactorMarks.lean)
+  使用有内部图编码的序嵌入。这里固定了一行和一个长度界，还需要处理不同行的相容性与极限。
+
 ### 哪些初段不能用
 
 [行宽分离](../Jensen/MorassTwoWidthGap.lean)给出 ZFC 中的必要条件。
@@ -930,6 +948,25 @@ The factor $g$ need not be a horizontal arrow.
 3. The [native ordinal interface](../InfinitaryCombinatorics/Constructible/MorassTwoDrawingInterpolation.lean)
    takes an internally represented input and translates the two identities both ways.
    This realizes one prescribed chart at a time. A common terminal layer remains a separate problem.
+
+### One entrance for all marked charts of bounded length
+
+Fix a row $i$ of width $u$ in a rooted proper tower. This can be the old endpoint.
+Given $α < κ$ and $X ⊆ u$, the [common branch theorem](../InfinitaryCombinatorics/Constructible/MorassTwoCommonFactor.lean)
+chooses an extension and an entrance $m:u ↪ w$ with gap set $X$.
+Each gap and the remaining tail contain a copy of $α$.
+
+* For internal markings $f:σ ↪ u$ and $t:σ ↪ β$ with $β ≤ α$, require $g ∘ t = m ∘ f$.
+  Place an unmarked position before the old point at the next mark and above all earlier old points.
+  Use the tail if there is no next mark. With this convention the [exact criterion](../Jensen/MorassTwoMarkOrder.lean)
+  is that $f$ sends each gap of $t$ into $X$. The two images meet precisely at the shared marks.
+* The [single function table](../Jensen/MorassTwoMarkTable.lean) answers all compatible keys inside the model.
+  Equal physical cuts and equal omitted positions give equal values. This part holds in ZF.
+* For $X=u$ the [same upper embedding](../Jensen/MorassTwoEarlierMarks.lean)
+  sends each incoming arrow $f$ to the genuine composite $m ∘ f$.
+  Every applicable table entry factors this composite.
+  The [ordinal interface](../InfinitaryCombinatorics/Constructible/MorassTwoFactorMarks.lean)
+  uses internally represented embeddings. Coherence across different rows and limits is a further requirement.
 
 ### Obstruction to a shared initial segment
 

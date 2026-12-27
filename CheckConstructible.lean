@@ -1994,6 +1994,81 @@ example : Derives ZF (Jensen.Thinning.inL Jensen.MorassTwo.interpolationLaw) :=
 #print axioms InfinitaryCombinatorics.Constructible.Ordinals.Represents.factor_with_gaps
 #print axioms InfinitaryCombinatorics.Constructible.Ordinals.interpolate_on_branch
 
+open YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project in
+example : Derives ZF Jensen.MorassTwo.amalgamLaw :=
+  Jensen.MorassTwo.amalgamLaw_derives
+
+open YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project in
+example : Derives ZFC Jensen.MorassTwo.roomLaw :=
+  Jensen.MorassTwo.roomLaw_derives
+
+open YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project in
+example : Derives ZF (Jensen.Thinning.inL Jensen.MorassTwo.roomLaw) :=
+  Jensen.MorassTwo.roomLaw_in_L_derives
+
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.GapRoom_d.separate
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.GapRoom_d.missing
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.copy_in_room
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.widen_gaps
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.RoomValue_d.mem
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.SlotValue_d.room
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Roomy_d.slot
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.SlotValue_d.minimal
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.SlotValue_d.eq
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.SlotValue_d.strict
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.MarkSpan.bound
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.MarkSpan.mono
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.MarkSpan.unique
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.MarkSpan.gap
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.MarkSpan.before
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.MarkSpan.cut
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.MarkSpan.available
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Placing.pick
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Placing.value_mem
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Placing.single
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Placing.upper
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Placing.increasing
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Placing.order
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Placing.place
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.MarkSpan.required
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.MarkSpan.clean_iff
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.PlacedMarks_d.common
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.MarkSpan.placed_unique
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.MarkSpan.intersection
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.ReadyChart_d.marking
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.MarkSpan.source
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.chart_pool
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.ChartAnswer_d.key
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.ChartAnswer_d.read
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.ChartAnswer_d.unique
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.ChartKey_d.answer
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Roomy_d.table
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.MarkTable_d.get
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.MarkTable_d.shared
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Roomy_d.all_marks
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.amalgamLaw_derives
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.amalgamLaw_in_L_derives
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.UpperDiagram.room_pivot
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Tower_d.past_endpoint
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.RowRoom_d.copy
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.RowRoom_d.marks
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Tower_d.install_room
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.CarriesAt_d.factors
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.CommonBranch_d.arrows
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Tower_d.shared_wide_row
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Tower_d.roomy_entrance
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Tower_d.common_branch
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.roomLaw_derives
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.roomLaw_in_L_derives
+#print axioms InfinitaryCombinatorics.Constructible.Ordinals.Represents.fits_marks
+#print axioms InfinitaryCombinatorics.Constructible.Ordinals.Represents.marking
+#print axioms InfinitaryCombinatorics.Constructible.Ordinals.Represents.cut_anchor
+#print axioms InfinitaryCombinatorics.Constructible.Ordinals.Represents.below_mark_cut
+#print axioms InfinitaryCombinatorics.Constructible.Ordinals.Represents.clean_marks
+#print axioms InfinitaryCombinatorics.Constructible.Ordinals.Represents.only_marks
+#print axioms InfinitaryCombinatorics.Constructible.Ordinals.Represents.answers
+#print axioms InfinitaryCombinatorics.Constructible.Ordinals.common_marked_branch
+
 #print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TraceComparison.club
 #print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TraceComparison.width_gap
 #print axioms InfinitaryCombinatorics.Jensen.MorassTwo.System_d.width_gap
