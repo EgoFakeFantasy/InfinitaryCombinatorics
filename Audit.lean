@@ -3581,7 +3581,10 @@ private def requiredNames1 : Array Lean.Name := #[
     `InfinitaryCombinatorics.Constructible.Universe.diamond_of_V_eq_L,
     `InfinitaryCombinatorics.Constructible.Universe.diamondPlus_of_V_eq_L,
     `InfinitaryCombinatorics.Constructible.Universe.diamondStar_of_V_eq_L,
-    `InfinitaryCombinatorics.Constructible.Universe.square_with_diamondPlus_at_cardinal,
+    `InfinitaryCombinatorics.Constructible.Universe.square_with_diamondPlus_at_cardinal
+  ]
+
+private def requiredMorassTwo1 : Array Lean.Name := #[
     `InfinitaryCombinatorics.Jensen.MorassTwo.TraceComparison.club,
     `InfinitaryCombinatorics.Jensen.MorassTwo.TraceComparison.width_gap,
     `InfinitaryCombinatorics.Jensen.MorassTwo.System_d.width_gap,
@@ -4118,7 +4121,10 @@ private def requiredNames1 : Array Lean.Name := #[
     `InfinitaryCombinatorics.Jensen.MorassTwo.smallLiftLaw_derives,
     `InfinitaryCombinatorics.Jensen.MorassTwo.smallLiftLaw_in_L_derives,
     `InfinitaryCombinatorics.Constructible.Drawing.ReadsFamily.reduced_iff,
-    `InfinitaryCombinatorics.Constructible.Universe.small_lift_in_L_iff,
+    `InfinitaryCombinatorics.Constructible.Universe.small_lift_in_L_iff
+  ]
+
+private def requiredMorassTwo2 : Array Lean.Name := #[
     `InfinitaryCombinatorics.Constructible.Universe.small_lift_in_L,
     `InfinitaryCombinatorics.Jensen.MorassTwo.Shift.no_drop,
     `InfinitaryCombinatorics.Jensen.MorassTwo.Shift.value,
@@ -4706,7 +4712,10 @@ private def requiredNames1 : Array Lean.Name := #[
     `InfinitaryCombinatorics.Jensen.MorassTwo.finiteEntrances_derives,
     `InfinitaryCombinatorics.Jensen.MorassTwo.finiteEntrances_in_L_derives,
     `InfinitaryCombinatorics.Jensen.MorassTwo.cutBlocks_derives,
-    `InfinitaryCombinatorics.Jensen.MorassTwo.cutBlocks_in_L_derives,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.cutBlocks_in_L_derives
+  ]
+
+private def requiredMorassTwo3 : Array Lean.Name := #[
     `InfinitaryCombinatorics.MorassTwo.Embedding.Pivot.incoming,
     `InfinitaryCombinatorics.MorassTwo.Embedding.Pivot.prepend,
     `InfinitaryCombinatorics.Constructible.Drawing.arrow_gap_iff,
@@ -5296,7 +5305,10 @@ private def requiredNames1 : Array Lean.Name := #[
     `InfinitaryCombinatorics.Constructible.Ordinals.ReadsForest.realize,
     `InfinitaryCombinatorics.Constructible.Ordinals.place_at,
     `InfinitaryCombinatorics.Jensen.MorassTwo.RankSlice_d.make,
-    `InfinitaryCombinatorics.Jensen.MorassTwo.RankSlice_d.unique,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.RankSlice_d.unique
+  ]
+
+private def requiredMorassTwo4 : Array Lean.Name := #[
     `InfinitaryCombinatorics.Jensen.MorassTwo.RankSlice_d.sub,
     `InfinitaryCombinatorics.Jensen.MorassTwo.RankSlice_d.narrow,
     `InfinitaryCombinatorics.Jensen.MorassTwo.RankSlice_d.all,
@@ -5568,7 +5580,10 @@ private def requiredNames1 : Array Lean.Name := #[
     `InfinitaryCombinatorics.Jensen.MorassTwo.Panels.atlas,
     `InfinitaryCombinatorics.Jensen.MorassTwo.extension_in_L_derives,
     `InfinitaryCombinatorics.Jensen.MorassTwo.finite_derives,
-    `InfinitaryCombinatorics.MorassTwo.Atlas.criterion,
+    `InfinitaryCombinatorics.MorassTwo.Atlas.criterion
+  ]
+
+private def requiredAfterMorassTwo : Array Lean.Name := #[
     `InfinitaryCombinatorics.Constructible.two_code_iff,
     `InfinitaryCombinatorics.Constructible.Universe.native_morass_two_in_L_iff,
     `InfinitaryCombinatorics.Constructible.Universe.complete_proper_in_L,
@@ -12796,6 +12811,11 @@ run_elab do
     requiredNullForcing9 ++
     requiredNullForcing10 ++
     requiredNames1 ++
+    requiredMorassTwo1 ++
+    requiredMorassTwo2 ++
+    requiredMorassTwo3 ++
+    requiredMorassTwo4 ++
+    requiredAfterMorassTwo ++
     requiredNames2 ++
     requiredNames3 ++
     requiredNames4 ++
