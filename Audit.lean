@@ -1331,6 +1331,15 @@ private def requiredCHBracket : Array Lean.Name := #[
     `InfinitaryCombinatorics.Formalizations.CHBracket.Cubical.Ramsey.Relative.Measurables.derive_pointwise,
     `InfinitaryCombinatorics.Formalizations.CHBracket.Cubical.Ramsey.Relative.Measurables.derive_strong,
     `InfinitaryCombinatorics.Formalizations.CHBracket.Cubical.Ramsey.Relative.Measurables.derive_gitman,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.Mixed.checked_result,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.Mixed.pins,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.Pins_d.read,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.presentation_exists,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.every_presentation,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.at_length,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.derive_pointwise,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.pointwise_of_zfc,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.prescribed_extension,
     `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.answer]
 
 private def requiredUniversalNull : Array Lean.Name := #[

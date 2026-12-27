@@ -6177,4 +6177,20 @@ example (h : Consistent (add Native.hasMeasure ZFC)) :
 #print axioms measurable_independence
 #print axioms measurable_relative
 end
+
+-- At every strongly Ramsey cardinal, for every presentation of the recursion.
+section
+open Object Object.Joint Cubical.Ramsey.Relative Cubical.Ramsey.Relative.Alternating
+open YesMetaZFC YesMetaZFC.SetTheory
+open InfinitaryCombinatorics.CountableSupport (pairing)
+
+example : Derives ZFC Object.Joint.pointwise := Object.Joint.derive_pointwise
+
+example {M : Structure.{1}} (z : M.Models ZFC) (k : M.Domain)
+    (h : Embeddings.Gitman_d (pairing z) k) : AtLength_d (pairing z) history k :=
+  pointwise_of_zfc z k (.inl h)
+
+#print axioms Object.Joint.derive_pointwise
+#print axioms prescribed_extension
+end
 end InfinitaryCombinatorics.Formalizations.CHBracket

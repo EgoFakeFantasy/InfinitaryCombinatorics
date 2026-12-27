@@ -338,6 +338,8 @@
 * [HullSlice](HullSlice.lean) 将所得参数集与 $H(\kappa^+)$ 相交，得到含给定 $A\subseteq\kappa$ 的传递部分。[HullCertificate](HullCertificate.lean) 同时给出分离和收集公理模式的见证。
 * [HullAmenability](HullAmenability.lean) 将正规测度限制到传递部分。在建链时要求对每个 $\kappa$ 长的集合序列收进测度一项的索引集，由此得到弱顺从性。[MeasurableSource](MeasurableSource.lean) 完成两个强 Ramsey 结论。
 
+[StrongPointwise](StrongPointwise.lean) 的 `Object.Joint.derive_pointwise` 将指定基数与完整迭代写入同一句 ZFC 定理。对每个满足嵌入版、局部测度版强 Ramsey 条件或可测条件的 $\kappa$，[MixedPresentations](MixedPresentations.lean) 给出的可数支撑递归有解。对任意满足递归的表示，所有阶段的 proper 性和末阶段的强迫结论都是推论。[MixedPositions](MixedPositions.lean) 在同一强迫关系中用旧 $\omega_1$ 与该 $\kappa$ 的检查名代入 `AtCardinals_d`。旧 $\omega_1$ 保持不变，$\kappa=\omega_2=2^{\aleph_0}$，有限调色板的两色上界成立，且不存在见证负方括号关系的可数染色。`prescribed_extension` 适用于任意有相应泛型的基模型。
+
 ### 仅用可数封闭性
 
 [LocalMeasures](LocalMeasures.lean) 中的 `Ramsey.SectionNine` 对每个 $a\in H(\kappa^+)$ 要求一个大小为 $\kappa$、包含 $a,\kappa,V_\kappa$ 的传递模型。它满足含收集的 $\mathsf{ZFC}^-$ 和良序原则，对外部 $\omega$ 序列封闭，并带有非主、内部 $\kappa$ 完备、内部正规且弱顺从的测度。[ModelMeasure](ModelMeasure.lean) 要求每个测度一集合属于源模型。完备性和取迹只对图属于源模型的序列量化。[LocalResult](LocalResult.lean) 给出 `Object.Unordered.sectionNine`、`sectionNine_independence` 和 `local_exists`。
@@ -698,6 +700,8 @@ In [EmbeddingEquivalence](EmbeddingEquivalence.lean), `derive_equivalence` prove
 * [HullChain](HullChain.lean) and [HullLimit](HullLimit.lean) construct a chain of length $\kappa$ inside the ground. Each stage includes the earlier short subsets and the required outputs. Inaccessibility bounds the size of each stage and regularity bounds the stages needed for a short sequence.
 * [HullSlice](HullSlice.lean) intersects the parameter set with $H(\kappa^+)$, producing a transitive part containing the prescribed $A\subseteq\kappa$. [HullCertificate](HullCertificate.lean) supplies the separation and collection schemes.
 * [HullAmenability](HullAmenability.lean) restricts a normal measure to the transitive part. For each internal sequence of length $\kappa$, including the index set of its measure-one entries in the closure requirements gives weak amenability. [MeasurableSource](MeasurableSource.lean) concludes both strongly Ramsey assertions.
+
+[StrongPointwise](StrongPointwise.lean) proves `Object.Joint.derive_pointwise` in ZFC. For each $\kappa$ satisfying either strongly Ramsey predicate or the measurable predicate, there exists a presentation of the countable support recursion in [MixedPresentations](MixedPresentations.lean). Every such presentation is proper at all stages and forces the counterexample at the last stage. [MixedPositions](MixedPositions.lean) evaluates `AtCardinals_d` on the check names of the old $\omega_1$ and this very $\kappa$. The old $\omega_1$ is preserved, $\kappa=\omega_2=2^{\aleph_0}$, the two-colour bound holds for all finite palettes, and no countable colouring witnesses the negative square-bracket relation. The theorem `prescribed_extension` applies to any ground model for which a generic is given.
 
 ### Countably closed sources
 
