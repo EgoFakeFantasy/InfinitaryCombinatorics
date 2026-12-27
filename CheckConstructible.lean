@@ -1887,6 +1887,61 @@ example : Derives ZF (Jensen.Thinning.inL Jensen.MorassTwo.growingLaw) :=
 #print axioms InfinitaryCombinatorics.Constructible.Drawing.gap_union_iff
 #print axioms InfinitaryCombinatorics.Constructible.Drawing.growing_union
 
+open YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project in
+example : Derives ZFC Jensen.MorassTwo.allEntrances :=
+  Jensen.MorassTwo.allEntrances_derives
+
+open YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project in
+example : Derives ZF (Jensen.Thinning.inL Jensen.MorassTwo.allEntrances) :=
+  Jensen.MorassTwo.allEntrances_in_L_derives
+
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Tower_d.install_cuts
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.track_code
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TrackCode_d.eq
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TrackAt_d.eq
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TrackAt_d.restrict
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.EntranceRun.rule
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.EntranceRun.start
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.EntranceRun.previous
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.EntranceRun.read
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.track_choice
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.EntranceRun.towers
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.EntranceRun.distinct
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.EntranceRun.active_bound
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.EntranceRun.impossible
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.EntranceRun.gather
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TrackLimit.lim
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TrackLimit.low
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TrackLimit.stages
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TrackLimit.spans
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TrackLimit.cof
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TrackLimit.later
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TrackLimit.cell
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.EntranceRun.rows
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TrackLimit.index_le
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TrackLimit.upper_cell
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TrackLimit.labels
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TrackLimit.compare
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Through_d.rooted
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TrackLimit.high
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TrackLimit.chain
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TrackLimit.moves
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TrackLimit.through
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TrackLimit.advance
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.EntranceRun.successor
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.EntranceRun.initial
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TrackExtension.continue_run
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.finish_of_limits
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TrackLimit.close
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Tower_d.finish_track
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Tower_d.prescribe
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Tower_d.arbitrary_cut_set
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Tower_d.all_entrances
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.allEntrances_derives
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.allEntrances_in_L_derives
+#print axioms InfinitaryCombinatorics.Constructible.Coordinates.NativeCutWitness.extend_all
+#print axioms InfinitaryCombinatorics.Constructible.Coordinates.NativeTower.all_entrances
+
 #print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TraceComparison.club
 #print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TraceComparison.width_gap
 #print axioms InfinitaryCombinatorics.Jensen.MorassTwo.System_d.width_gap

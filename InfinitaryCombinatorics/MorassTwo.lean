@@ -21,6 +21,7 @@ import InfinitaryCombinatorics.Constructible.MorassTwoCutWitness
 import InfinitaryCombinatorics.Constructible.MorassTwoFlexibleTower
 import InfinitaryCombinatorics.Constructible.MorassTwoTransportArrows
 import InfinitaryCombinatorics.Constructible.MorassTwoGrowingArrows
+import InfinitaryCombinatorics.Constructible.MorassTwoNativeEntrances
 import InfinitaryCombinatorics.Principles.MorassTwo.WidthGap
 import InfinitaryCombinatorics.Principles.MorassTwo.Slide
 import MorassTwoFinite
@@ -111,6 +112,9 @@ import MorassTwoFinite
 * `growingLaw_in_L_derives` adds the least missing entrance gap
   and completes cofinal chains of partial entrances, with one
   upper construction and the exact union of earlier gap sets.
+* `allEntrances_in_L_derives` installs any internal set of gaps
+  on one later right branch of a rooted tower. The partial tower
+  can subsequently be extended through all proper stages.
 * `Jensen.MorassTwo.bounded_in_L_derives_iff` reduces the existence
   statement to one using proper stages and bounded pieces.
 
