@@ -24,23 +24,37 @@ variable {B : M.Domain} {d : OrdinalDiagram κ Γ}
 
 variable {b : OrdinalDiagram κ κ} {P D U J Y : M.Domain}
 
-def PlacedMark (E : Ordinals.{u,v} M) (P D : M.Domain) (b : OrdinalDiagram κ κ)
-    (l i x : κ.ToType) (w : Ordinal.{u}) (p : (b.width l).ToType ↪o w.ToType) : Prop :=
+variable {σ : Ordinal.{u}}
+
+/-- A common interpretation for vertices of a chain or a branching plan. -/
+def MarkedAt (E : Ordinals.{u,v} M) (P D : M.Domain) (l : Γ.ToType)
+    (i x : κ.ToType) (w : Ordinal.{u}) (p : σ.ToType ↪o w.ToType) : Prop :=
   w < κ ∧ ∃ F V f A, SiteAt_d P (E.point l) F V (E.point i) (E.point x) f ∧
     Cell_d D (E.point x) (E.val w) A ∧ E.Represents f p
+
+theorem place_at {l : Γ.ToType} {C : M.Domain}
+    (run : SiteRun E.zf (E.val κ) B P (E.val Γ))
+    (v : ProperTables_d (pairs E.zf) (E.val κ) D U) (r : ForestRecord_d B P D U)
+    (c : Cell_d B (E.point l) (E.val σ) C) :
+    ∃ i x : κ.ToType, ∃ w : Ordinal.{u}, ∃ p : σ.ToType ↪o w.ToType,
+      E.MarkedAt P D l i x w p := by
+  obtain ⟨_,_,_,_,_,e,old,_⟩ := run.atSite _ (E.point_mem l)
+  obtain ⟨i,rfl⟩ := E.points (old.1.small (E.ordinal κ))
+  obtain ⟨x,rfl⟩ := E.points (old.label (E.ordinal κ))
+  obtain ⟨_,_,a,f⟩ := (r.1 _ _ _ _ _ _ e).2.2 _ _ c
+  obtain ⟨w,wk,rfl⟩ := (E.members κ _).mp (v.2.1 _ (E.point_mem x) _ _ a)
+  obtain ⟨p,u⟩ := represents_iff.mpr f
+  exact ⟨i,x,w,p,wk,_,_,_,_,e,a,u⟩
+
+def PlacedMark (E : Ordinals.{u,v} M) (P D : M.Domain) (b : OrdinalDiagram κ κ)
+    (l i x : κ.ToType) (w : Ordinal.{u}) (p : (b.width l).ToType ↪o w.ToType) : Prop :=
+  E.MarkedAt P D l i x w p
 
 theorem ReadsPlan.placed (a : E.ReadsPlan B b) (run : SiteRun E.zf (E.val κ) B P (E.val κ))
     (v : SiteTable_d (pairs E.zf) (E.val κ) B P D U J Y) (l : κ.ToType) :
     ∃ i x : κ.ToType, ∃ w : Ordinal.{u}, ∃ p, E.PlacedMark P D b l i x w p := by
-  obtain ⟨_,_,_,_,_,e,old,_⟩ := run.atSite _ (E.point_mem l)
-  obtain ⟨i,rfl⟩ := E.points (old.1.small (E.ordinal κ))
-  obtain ⟨x,rfl⟩ := E.points (old.label (E.ordinal κ))
   obtain ⟨_,c⟩ := a.width l
-  obtain ⟨_,_,_,_,_,row,_⟩ := id v
-  obtain ⟨_,_,r,f⟩ := (row _ _ _ _ _ _ e).2.2 _ _ c
-  obtain ⟨w,wk,rfl⟩ := (E.members κ _).mp (v.1.2.1 _ (E.point_mem x) _ _ r)
-  obtain ⟨p,u⟩ := represents_iff.mpr f
-  exact ⟨i,x,w,p,wk,_,_,_,_,e,r,u⟩
+  exact place_at run v.1 v.2.2.2.2.2 c
 
 end Ordinals
 end InfinitaryCombinatorics.Constructible

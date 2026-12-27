@@ -521,6 +521,24 @@ $m$ 送到新标记 $g$。要求 $g∘t=m∘f$，两幅像只在这些共同标�
   的对应以模型中的表为准。[同一组标记](../InfinitaryCombinatorics/Constructible/MorassTwoNativeSites.lean)
   对所有比较给出精确的交和跳跃集。这一步处理单链，多分支的相容构造仍待证明。
 
+### 在同一座塔上实现分支比较
+
+[分支方案](../Jensen/MorassTwoForestPlan.lean)每个指标放一个节点，长度 $Γ≤κ$。
+指向同一目标的比较必须经较晚的前驱分解。后继节点有最后一个前驱，
+可以跳过中间节点。每个非零极限节点的前驱在其下共尾，比较的像覆盖该节点。
+
+* [初始标记](../InfinitaryCombinatorics/Constructible/MorassTwoForestStart.lean)
+  由空序上的嵌入构造。[后继步](../Jensen/MorassTwoForestNext.lean)从当前塔顶
+  取回旧父节点的标记。极限步[只保留实际前驱](../Jensen/MorassTwoForestClimb.lean)
+  以形成共尾比较锥。
+* [对象推导](../InfinitaryCombinatorics/Constructible/MorassTwoForest.lean)同时给出
+  ZFC 版和 ZF 中的 $L$ 版。整条链的构造是这个递归的特例。
+  [原生分支方案](../InfinitaryCombinatorics/Principles/MorassTwo/OrdinalForest.lean)
+  与[模型内的表](../InfinitaryCombinatorics/Constructible/MorassTwoBranchDecode.lean)双向对应。
+  [同一批标记](../InfinitaryCombinatorics/Constructible/MorassTwoBranchRealize.lean)
+  对每条指定边满足交和跳跃集等式。
+* 这里尚未构造 $κ^{++}$ 条共用一张窄图的路径。
+
 ### 哪些初段不能用
 
 [行宽分离](../Jensen/MorassTwoWidthGap.lean)给出 ZFC 中的必要条件。
@@ -1199,6 +1217,28 @@ nonzero limit row. Supply a rooted tower with a marking at the initial stage.
   correspond for a table in the model. [One family of markings](../InfinitaryCombinatorics/Constructible/MorassTwoNativeSites.lean)
   satisfies the exact intersection and gap laws for every pair. A common
   realization for branching diagrams remains open here.
+
+### Realizing branching comparisons in one tower
+
+A [branching plan](../Jensen/MorassTwoForestPlan.lean) has one vertex per
+index, with length $Γ≤κ$. Maps to a common vertex factor through the later
+predecessor. A successor vertex has a last predecessor, possibly far below it.
+At a nonzero limit vertex the predecessors are cofinal below it and their
+images cover the vertex.
+
+* The [first marking](../InfinitaryCombinatorics/Constructible/MorassTwoForestStart.lean)
+  is constructed from a map out of the empty order. A
+  [successor step](../Jensen/MorassTwoForestNext.lean) reads the old parent's
+  marking at the current top. A limit step
+  [retains just the actual predecessors](../Jensen/MorassTwoForestClimb.lean)
+  for the cofinal comparison cone.
+* The [object proofs](../InfinitaryCombinatorics/Constructible/MorassTwoForest.lean)
+  give both ZFC and $L$ over ZF. The chain construction now uses this recursion.
+  The [native forests](../InfinitaryCombinatorics/Principles/MorassTwo/OrdinalForest.lean)
+  correspond to [tables in the model](../InfinitaryCombinatorics/Constructible/MorassTwoBranchDecode.lean).
+  [One family of markings](../InfinitaryCombinatorics/Constructible/MorassTwoBranchRealize.lean)
+  satisfies the intersection and gap equalities for all requested edges.
+* The construction of $κ^{++}$ paths sharing a narrow diagram remains open.
 
 ### Obstruction to a shared initial segment
 

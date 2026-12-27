@@ -25,11 +25,11 @@ variable {D' U' V' L' R' E' F' A' B' C' T' W' : M.Domain}
 
 variable {Γ Λ Δ Ω χ ρ π Q' P' H' N' S' X' Y' : M.Domain}
 
-namespace SiteIndex
-variable (ctx : SiteIndex Z κ B P Γ H E N T J Y)
+namespace IncomingSites
+variable (ctx : IncomingSites Z κ B P Γ H E N T J Y)
 include ctx
 
-theoremₛ graph (plan : OrdinalPlan_d κ Λ B) (gl : M.mem Γ Λ) :
+theoremₛ graph (plan : ForestPlan_d κ Λ B) (gl : M.mem Γ Λ) :
     ∃ L, SiteGraph_d P B Γ Y L := by
   let I := pairs Z
   obtainₛ X, _range, L, fn, read := ⟪i ∈ J ↦ z | ∃ x σ f b r,
@@ -42,7 +42,7 @@ theoremₛ graph (plan : OrdinalPlan_d κ Λ B) (gl : M.mem Γ Λ) :
     exact ⟨_,x,σ,f,b,r,v,k,p⟩
   case unique =>
     rintro _ _ _ _ ⟨_,_,_,_,_,a,c,p⟩ ⟨_,_,_,_,_,d,e,q⟩
-    obtain ⟨_,rfl,rfl,rfl⟩ := p.eq q ctx.toSiteRun plan gl
+    obtain ⟨_,rfl,rfl,rfl⟩ := p.eqOnForest q ctx.toSiteRun plan gl
     obtain rfl := kpair_unique_l M Z.1 c e
     exact kpair_unique_l M Z.1 a d
   refine ⟨L,fun _ _ _ => fn.1.2 _ _ _,?_⟩
@@ -52,14 +52,24 @@ theoremₛ graph (plan : OrdinalPlan_d κ Λ B) (gl : M.mem Γ Λ) :
     obtain ⟨_,_,_,_,_,_,a,c,p⟩ := (read _ _).mp iz
     obtain ⟨rfl,rfl⟩ := kpair_injective_l M v a
     obtain ⟨rfl,rfl⟩ := kpair_injective_l M k c
-    obtain ⟨_,_,_,_,e,_⟩ := id p
-    exact ctx.arrow.eq (ctx.hit e) ix ▸ p
+    obtain ⟨_,_,_,_,e,_,t⟩ := id p
+    exact ctx.climb.1.eq (ctx.hit e t) ix ▸ p
   intro p
-  obtain ⟨_,_,_,_,e,_⟩ := id p
-  have ij := (ctx.arrow.fn.bound_l (ctx.hit e)).1
+  obtain ⟨_,_,_,_,e,_,t⟩ := id p
+  have ij := (ctx.climb.1.fn.bound_l (ctx.hit e t)).1
   obtain ⟨r,k⟩ := I.total f b
   obtain ⟨_,v⟩ := I.total σ r
-  exact ⟨ctx.hit e,r,⟨_,(read _ _).mpr ⟨ij,x,σ,f,b,r,v,k,p⟩,v⟩,k⟩
+  exact ⟨ctx.hit e t,r,⟨_,(read _ _).mpr ⟨ij,x,σ,f,b,r,v,k,p⟩,v⟩,k⟩
+
+end IncomingSites
+
+namespace SiteIndex
+variable (ctx : SiteIndex Z κ B P Γ H E N T J Y)
+include ctx
+
+theoremₛ graph (plan : OrdinalPlan_d κ Λ B) (gl : M.mem Γ Λ) :
+    ∃ L, SiteGraph_d P B Γ Y L :=
+  (ctx.incoming plan gl).graph (plan.forest Z) gl
 
 end SiteIndex
 

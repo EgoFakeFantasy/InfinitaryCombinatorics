@@ -1,4 +1,4 @@
-import InfinitaryCombinatorics.Constructible.MorassTwoLimitChange
+import InfinitaryCombinatorics.Constructible.MorassTwoForest
 import MorassTwoSiteLaw
 
 /-! # Transfinite realization of marked ordinal diagrams
@@ -30,34 +30,8 @@ variable {Γ Λ : M.Domain}
 
 theoremₛ OrdinalPlan_d.realize (plan : OrdinalPlan_d κ Γ B) (base : Base Z ω κ)
     (init : InitialSite_d (pairs Z) κ B Γ D U i x f) :
-    ∃ P, SiteSequence_d (pairs Z) κ B D U i x f Γ P := by
-  apply site_choice base plan.1
-  intro h P hg ctx
-  by_cases ne : ∃ l, M.mem l h
-  · obtain ⟨β,C,ch⟩ := plan.rows.cell hg
-    have bk := plan.small hg ch
-    rcases Fine.ordinal_step Z ctx.seq.1 ne with ⟨l,lh,hl⟩|lim
-    · obtain ⟨R,_,_,_,_,p,v,_⟩ := ctx.atSite _ lh
-      obtain ⟨_,_,c,ya⟩ := v.2.2.1
-      obtain ⟨_,_,src,_⟩ := v.1.top c
-      have root := (Keeps_d.ident R _ _).1.rooted v.2.1 Z base.ord
-        (v.1.small base.ord) src.2.2.2.2.1
-      have lg := plan.1.transitive _ hg _ lh
-      obtain ⟨_,_,cl⟩ := plan.rows.cell lg
-      obtain ⟨_,m⟩ := plan.leg hg lh
-      obtain ⟨_,_,_,_,_,step⟩ := src.change base root ya (base.ord.mem (plan.small lg cl))
-        bk (v.2.2.2 _ _ cl) (plan.arrow hg cl ch m)
-      exact ⟨_,_,_,_,_,step.next base.ord plan hg ctx hl p c ch m⟩
-    obtain ⟨_,clock,_⟩ := ctx.clock base.ord lim
-    obtain ⟨_,_,_,op,a⟩ := clock.short base (plan.2.1 _ hg)
-    obtain ⟨_,_,s⟩ := a.index
-    obtain ⟨_,r⟩ := s.graph plan hg
-    obtain ⟨_,_,_,done⟩ := op.change_limit base a.root a.moves (base.ord.mem bk)
-      (s.cone plan hg ch r)
-    exact ⟨_,_,_,_,_,s.close plan hg ch r done⟩
-  have z : ∀ t, ¬ M.mem t h := fun _ m => ne ⟨_,m⟩
-  exact ⟨D,U,i,x,f,init _ hg z,⟨fun _ m => (z _ m).elim,
-    fun lim => (ne lim.2.1).elim⟩,fun _ => ⟨rfl,rfl,rfl,rfl,rfl⟩⟩
+    ∃ P, SiteSequence_d (pairs Z) κ B D U i x f Γ P :=
+  (plan.forest Z).realize base init
 
 theoremₛ siteLaw_models (h : M.Models ZFC) : M.SatisfiesSentence siteLaw := by
   let Z := ZFC.models_zf_l h
