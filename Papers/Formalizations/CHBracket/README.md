@@ -279,6 +279,8 @@
 
 [MixedGoodTree](MixedGoodTree.lean) 在混合扩张里构造了有序的双色子树。输入调度可以在读名树选定后指定，只要各坐标都在原调度中出现过。若两段等长的输入历史按时间首次不同的那一位分配给首坐标，则对应的两个有向矩形在输出层已经决定颜色，分别取固定的 $a,b$，允许二者相同。同步配置按截至当前坐标的历史分组，每组统一确定两份副本的方向。模型内部的递归同时保持所有旧前缀、逐坐标次序和先前的颜色决定。任意从原调度到输入调度的有序剪枝再与此子树复合，都可用商强迫融合得到相应条件。
 
+[MixedSeeds](MixedSeeds.lean) 为每个原位置和测试预留任意晚的配对位置，前一位作为首坐标上的开关。从任意无限测试集取互异测试，按原顺序选择配对位置，开启相应开关并写入数据。这给出有序剪枝及其融合条件。每个与该条件相容的有限历史只启用指定集合中的测试。两个不可比较的合法历史或者有同一测试上的相反符号，或者对应矩形的颜色落入固定的双色集合。整个构造在混合扩张内部进行，树和颜色先于无限测试集选定。
+
 ### 仅用可数封闭性
 
 [LocalMeasures](LocalMeasures.lean) 中的 `Ramsey.SectionNine` 对每个 $a\in H(\kappa^+)$ 要求一个大小为 $\kappa$、包含 $a,\kappa,V_\kappa$ 的传递模型。它满足含收集的 $\mathsf{ZFC}^-$ 和良序原则，对外部 $\omega$ 序列封闭，并带有非主、内部 $\kappa$ 完备、内部正规且弱顺从的测度。[ModelMeasure](ModelMeasure.lean) 要求每个测度一集合属于源模型。完备性和取迹只对图属于源模型的序列量化。[LocalResult](LocalResult.lean) 给出 `Object.Unordered.sectionNine`、`sectionNine_independence` 和 `local_exists`。
@@ -580,6 +582,8 @@ In [MixedFronts](MixedFronts.lean), `signed_of_fronts` proves the signed sequenc
 [MixedConfigurations](MixedConfigurations.lean) fixes the reading tree before the input schedule. For each schedule a nonempty class of tails retains common first-coordinate splits and admits synchronized copies. An internally finite configuration agreeing through a used tail coordinate has a second realization preserving the prescribed finite prefixes and all synchronization constraints. It agrees with the first below that coordinate and takes a different common value there. A maximal chain gives comparable witnesses for any two deletion records. With the lower coordinates fixed, each class and finite specification forbids at most one value. Diagonalization along the coordinates leaves a surviving point.
 
 [MixedGoodTree](MixedGoodTree.lean) constructs an ordered two-color subtree in the mixed extension. The input schedule can be chosen after the reading tree, using any coordinates occurring in the original schedule. If two equal-length input histories first differ in time at the first coordinate, the two directed rectangles at the image level already decide fixed colors $a,b$, possibly equal. Histories agreeing through the current coordinate share the orientation of the two copies. The internal recursion preserves every old prefix, the order on each axis and all earlier color decisions. Quotient fusion realizes the composite with any ordered pruning from the original schedule into the input schedule.
+
+[MixedSeeds](MixedSeeds.lean) reserves arbitrarily late positions for each original slot and test, with a flag on the first axis immediately before each task. Distinct tests from any infinite subset yield an ordered pruning and a fusion condition by writing the data at the chosen positions in order. Every compatible finite history uses only tests from that subset. Two incomparable legal histories either give opposite signs to one test or determine a rectangle in the fixed two-color palette. The tree and colors are chosen before the infinite subset, all internally in the mixed extension.
 
 ### Countably closed sources
 

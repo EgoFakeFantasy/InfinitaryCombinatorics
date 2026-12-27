@@ -5920,4 +5920,25 @@ example {t : A.Setup d c} (P : t.Product) (g₀ : t.GradingData) (u : t.Coded g�
 #print axioms Cuts.Arrays.Selection.construct
 #print axioms Joint.Mixed.Setup.Product.good_tree
 end
+
+-- The test tree is chosen before the infinite test family.
+section
+open Cubical.Ramsey.Relative.Alternating Object CountableModels.SetForcing
+open Cuts.Arrays Cuts.Arrays.Testing
+open InfinitaryCombinatorics.CountableSupport
+variable {M : Structure.{1}} {A : Joint.Mixed M} {d E L : M.Domain} {c H : A.N.Domain}
+
+example {t : A.Setup d c} (P : t.Product) (g₀ : t.GradingData) (u : t.Coded g₀)
+    (e : P.Complete H) (base : Last.Base (pairing A.map.zfc) (A.e A.P.ω) (A.e A.P.X) (A.e E) (A.e L)) :
+    ∃ p K T D R J a b, A.N.mem a (A.e d) ∧ A.N.mem b (A.e d) ∧
+      TestTree P.system g₀.actual H p K T (A.e E) D R J a b ∧
+      ∀ U, A.N.MemberSubset U (A.e E) → ¬ Finite_d (pairing A.map.zfc) (A.e A.P.ω) U →
+        ∃ q, Cuts.Arrays.Testing.Seed P.system (A.e A.P.ω) T D R J p U q :=
+  P.seeds u e base
+
+#print axioms Cuts.Arrays.Testing.Sequence.pruning
+#print axioms Cuts.Arrays.Testing.TestTree.divergence
+#print axioms Cuts.Arrays.Testing.TestTree.uses
+#print axioms Joint.Mixed.Setup.Product.seeds
+end
 end InfinitaryCombinatorics.Formalizations.CHBracket
