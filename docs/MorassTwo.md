@@ -557,6 +557,23 @@ $m$ 送到新标记 $g$。要求 $g∘t=m∘f$，两幅像只在这些共同标�
   对最终塔上的所有指定比较同时得到精确交和跳跃集等式。
   这里的 $δ$ 是嵌入一行的序型，整个下图的终行路径数仍待解决。
 
+### 同一条上层嵌入同时移动两个坐标
+
+给定塔顶以下两个坐标 $x<z$，在两行上分别给出标记和任意保序比较。
+[双坐标延拓](../InfinitaryCombinatorics/Constructible/MorassTwoTwinChange.lean)
+构造同一条上层嵌入，把两个坐标送到原塔顶之上的两个新坐标。
+[层映射](../Jensen/MorassTwoTwinLeg.lean)的跳跃集恰为 $\{x,z\}$。
+
+* 第一次移动按指定方式改变 $x$ 行，同时在 $z$ 行诱导一个保序映射 $u$。
+  [第二次移动](../Jensen/MorassTwoTwinFirst.lean)使用经 $u$ 搬运的标记，
+  保持第一处已经实现的全部点作用。
+* 在 $z$ 行，若 $p$ 是旧标记，$t$ 是指定比较，$v$ 是合成后的点作用，
+  则[精确公式](../Jensen/MorassTwoMarkSurplus.lean)为
+  $G(v)=G(u)∪p[G(t)]$。两个方块都满足精确交等式。
+  [原生接口](../InfinitaryCombinatorics/Constructible/MorassTwoTwinRead.lean)
+  双向保留同一批内部见证。要去掉第一项，需要 $G(u)⊆p[G(t)]$。
+* 这是两次移动的一次共同延拓。沿共尾多次双坐标移动取极限还需要控制继承的跳跃。
+
 ### 哪些初段不能用
 
 [行宽分离](../Jensen/MorassTwoWidthGap.lean)给出 ZFC 中的必要条件。
@@ -1282,6 +1299,25 @@ that lower row are exactly the ordinals $δ<θ$. The tower can depend on $δ$.
   comparisons satisfy the intersection and gap equalities on the final tower.
   This determines the order types embedded in one row. The terminal path
   count for the full lower diagram remains open.
+
+### Moving two coordinates on a single upper embedding
+
+Choose $x<z$ below the tower top and an arbitrary marking and comparison
+at each row. The [joint extension](../InfinitaryCombinatorics/Constructible/MorassTwoTwinChange.lean)
+gives one upper embedding carrying the two coordinates beyond the old top.
+Its [level map](../Jensen/MorassTwoTwinLeg.lean) has jump set exactly $\{x,z\}$.
+
+* The first move realizes the requested change at $x$ and induces an
+  increasing map $u$ at $z$. The [second move](../Jensen/MorassTwoTwinFirst.lean)
+  acts on the marking transported by $u$ and leaves the first point action intact.
+* At $z$, let $p$ be the original marking, $t$ the requested comparison, and
+  $v$ the composite point action. The [jump set](../Jensen/MorassTwoMarkSurplus.lean)
+  is $G(v)=G(u)∪p[G(t)]$. Both squares are pullbacks.
+  The [native equivalence](../InfinitaryCombinatorics/Constructible/MorassTwoTwinRead.lean)
+  keeps the same internal witnesses. Omitting the first term is valid exactly
+  when $G(u)⊆p[G(t)]$.
+* This gives a single joint extension. Limits of cofinally many such moves
+  still require control of the inherited jumps.
 
 ### Obstruction to a shared initial segment
 

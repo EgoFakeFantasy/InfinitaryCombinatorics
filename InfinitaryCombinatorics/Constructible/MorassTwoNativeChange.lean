@@ -1,6 +1,7 @@
 import InfinitaryCombinatorics.Constructible.MorassTwoFactorMarks
 import InfinitaryCombinatorics.Constructible.MorassTwoLimitChange
 import InfinitaryCombinatorics.Constructible.MorassTwoNativeShift
+import MorassTwoMarkPullback
 
 /-! # Exact comparison squares in native ordinal coordinates
 
@@ -31,31 +32,21 @@ def ExactComparison (p : σ.ToType ↪o δ.ToType) (q : σ.ToType ↪o β.ToType
     (r : δ.ToType ↪o ν.ToType) (s : β.ToType ↪o ν.ToType) : Prop :=
   (∀ x y, r x = s y ↔ ∃ i, p i = x ∧ q i = y) ∧ orderGaps r = p '' orderGaps q
 
-theorem Represents.mark_change (a : E.Represents f p) (b : E.Represents t q)
+theorem Represents.mark_pullback (a : E.Represents f p) (b : E.Represents t q)
     (d : E.Represents m r) (e : E.Represents g s) :
-    MarkChange_d t f g m ↔ ExactComparison p q r s := by
+    MarkPullback_d t f g m ↔ ∀ x y, r x = s y ↔ ∃ i, p i = x ∧ q i = y := by
   constructor
-  · intro h
+  · intro h x y
     constructor
-    · intro x y
-      constructor
-      · intro eq
-        obtain ⟨_,ix,iy⟩ := h.2.1 _ _ _ (d.2 x)
-          (show Rd_entry_d (E.point y) (E.point (r x)) g by rw [eq]; exact e.2 _)
-        obtain ⟨i,rfl,u⟩ := a.pair ix
-        exact ⟨i,E.point_inj u.symm,E.point_inj (b.arrow.eq (b.2 i) iy)⟩
-      rintro ⟨i,rfl,rfl⟩
-      exact E.point_inj (e.arrow.eq (h.1 _ _ _ _ (a.2 i) (b.2 i) (d.2 _)) (e.2 _))
-    apply Set.Subset.antisymm
-    · intro x hx
-      obtain ⟨_,ix,jump⟩ := h.2.2.2 _ ((d.order_gaps _).mpr hx)
+    · intro eq
+      obtain ⟨_,ix,iy⟩ := h.2 _ _ _ (d.2 x)
+        (show Rd_entry_d (E.point y) (E.point (r x)) g by rw [eq]; exact e.2 _)
       obtain ⟨i,rfl,u⟩ := a.pair ix
-      exact ⟨i,(b.order_gaps _).mp jump,E.point_inj u.symm⟩
-    rintro _ ⟨i,l,rfl⟩
-    exact (a.fits_marks b d).mp h.2.2.1 _ l
-  rintro ⟨sq,gaps⟩
-  refine ⟨?_,?_,(a.fits_marks b d).mpr (fun i l => gaps.symm ▸
-    (show p i ∈ p '' orderGaps q from ⟨i,l,rfl⟩)),?_⟩
+      exact ⟨i,E.point_inj u.symm,E.point_inj (b.arrow.eq (b.2 i) iy)⟩
+    rintro ⟨i,rfl,rfl⟩
+    exact E.point_inj (e.arrow.eq (h.1 _ _ _ _ (a.2 i) (b.2 i) (d.2 _)) (e.2 _))
+  intro sq
+  constructor
   · intro _ _ _ _ ix iz xy
     obtain ⟨i,rfl,rfl⟩ := a.pair ix
     rw [b.arrow.eq iz (b.2 _),d.arrow.eq xy (d.2 _),(sq _ _).mpr ⟨i,rfl,rfl⟩]
@@ -65,6 +56,24 @@ theorem Represents.mark_change (a : E.Represents f p) (b : E.Represents t q)
     obtain ⟨z,rfl,l⟩ := e.pair zy
     obtain ⟨i,rfl,rfl⟩ := (sq _ _).mp (E.point_inj l)
     exact ⟨_,a.2 i,b.2 i⟩
+
+theorem Represents.mark_change (a : E.Represents f p) (b : E.Represents t q)
+    (d : E.Represents m r) (e : E.Represents g s) :
+    MarkChange_d t f g m ↔ ExactComparison p q r s := by
+  constructor
+  · intro h
+    refine ⟨(a.mark_pullback b d e).mp ⟨h.1,h.2.1⟩,?_⟩
+    apply Set.Subset.antisymm
+    · intro x hx
+      obtain ⟨_,ix,jump⟩ := h.2.2.2 _ ((d.order_gaps _).mpr hx)
+      obtain ⟨i,rfl,u⟩ := a.pair ix
+      exact ⟨i,(b.order_gaps _).mp jump,E.point_inj u.symm⟩
+    rintro _ ⟨i,l,rfl⟩
+    exact (a.fits_marks b d).mp h.2.2.1 _ l
+  rintro ⟨sq,gaps⟩
+  have k := (a.mark_pullback b d e).mpr sq
+  refine ⟨k.1,k.2,(a.fits_marks b d).mpr (fun i l => gaps.symm ▸
+    (show p i ∈ p '' orderGaps q from ⟨i,l,rfl⟩)),?_⟩
   intro _ jump
   obtain ⟨_,xy,_⟩ := id jump
   obtain ⟨x,rfl,_⟩ := d.pair xy

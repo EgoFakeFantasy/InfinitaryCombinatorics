@@ -2520,6 +2520,47 @@ example : Derives ZF (Jensen.Thinning.inL Jensen.MorassTwo.crownLaw) :=
 #print axioms InfinitaryCombinatorics.Constructible.Universe.critical_mark_in_L_iff
 #print axioms InfinitaryCombinatorics.Constructible.Universe.critical_cone_in_L_iff
 
+open YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project in
+example : Derives ZFC Jensen.MorassTwo.twinLaw :=
+  Jensen.MorassTwo.twinLaw_derives
+
+open YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project in
+example : Derives ZF (Jensen.Thinning.inL Jensen.MorassTwo.twinLaw) :=
+  Jensen.MorassTwo.twinLaw_in_L_derives
+
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.arrow_product
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.MarkChange_d.pull
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.MarkChange_d.transport
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TransportedChange_d.exact_iff
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Embedding_d.point_graph
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.PointGraph_d.arrow
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.PointGraph_d.copy
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.ShiftAction_d.witness
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.SingleWitness_d.action
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.SingleWitness_d.at_rows
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.SingleWitness_d.copy
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.SingleGap_d.gap
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.SingleGap_d.double
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.SingleWitness_d.join
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.PointGraph_d.push
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.SingleWitness_d.later
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.RangeBound_d.precompose
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TwinLeg_d.second
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.ChangeBridge_d.carry
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TwinStart_d.copy
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TwinStart_d.finish
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TwinChange_d.first
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TwinChange_d.level
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.ChangeBridge_d.twin
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Tower_d.twin
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.twinLaw_derives
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.twinLaw_in_L_derives
+#print axioms InfinitaryCombinatorics.Constructible.Ordinals.Represents.transported_change
+#print axioms InfinitaryCombinatorics.Constructible.Ordinals.TransportedComparison.exact_iff
+#print axioms InfinitaryCombinatorics.Constructible.Ordinals.jointComparison_iff
+#print axioms InfinitaryCombinatorics.Constructible.Ordinals.joint_extension
+#print axioms InfinitaryCombinatorics.Constructible.Ordinals.Represents.mark_pullback
+
 #print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TraceComparison.club
 #print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TraceComparison.width_gap
 #print axioms InfinitaryCombinatorics.Jensen.MorassTwo.System_d.width_gap
