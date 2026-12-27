@@ -283,6 +283,8 @@
 
 [MixedEscape](MixedEscape.lean) 证明首个活跃坐标上的高度界。每次向 Sacks 树的任一侧分裂，最短分裂长度至少增加一。若一棵树同时与两侧相交，原树的分裂点也是它的分裂点。在 κ 模型内用分离构造高度表，借助实际的 Sacks 名字验证有界公式表达的避开性质，再沿第一次嵌入转移。在商偏序中给定任意条件，可以先固定一个高度界，之后对每个达到该高度的首坐标限制分别加强原条件使二者不相容。
 
+[MixedRegisters](MixedRegisters.lean) 在混合扩张内构造开集表、深度请求表和两张符号表。用自然数标记普通历史的长度，保留 ω 这一标记给测试族中的种子，合计至多 ω₁ 个标签。相容的普通历史按初段排列，符号相容。读名树的内部归纳保证每个给定高度最终在整层达到。从地址中取足够深的普通历史，先避开它，再响应一个更深的请求。由此得到相反符号或双色矩形，经有限前沿融合对整个地址统一选出一个标签。
+
 ### 仅用可数封闭性
 
 [LocalMeasures](LocalMeasures.lean) 中的 `Ramsey.SectionNine` 对每个 $a\in H(\kappa^+)$ 要求一个大小为 $\kappa$、包含 $a,\kappa,V_\kappa$ 的传递模型。它满足含收集的 $\mathsf{ZFC}^-$ 和良序原则，对外部 $\omega$ 序列封闭，并带有非主、内部 $\kappa$ 完备、内部正规且弱顺从的测度。[ModelMeasure](ModelMeasure.lean) 要求每个测度一集合属于源模型。完备性和取迹只对图属于源模型的序列量化。[LocalResult](LocalResult.lean) 给出 `Object.Unordered.sectionNine`、`sectionNine_independence` 和 `local_exists`。
@@ -588,6 +590,8 @@ In [MixedFronts](MixedFronts.lean), `signed_of_fronts` proves the signed sequenc
 [MixedSeeds](MixedSeeds.lean) reserves arbitrarily late positions for each original slot and test, with a flag on the first axis immediately before each task. Distinct tests from any infinite subset yield an ordered pruning and a fusion condition by writing the data at the chosen positions in order. Every compatible finite history uses only tests from that subset. Two incomparable legal histories either give opposite signs to one test or determine a rectangle in the fixed two-color palette. The tree and colors are chosen before the infinite subset, all internally in the mixed extension.
 
 [MixedEscape](MixedEscape.lean) bounds the height needed to escape at the first active coordinate. Passing to either side of a Sacks split increases the minimum splitting length by at least one. A tree meeting both sides splits at the original stem. Separation in the κ-model gives a height table. Interpreting Sacks names proves a bounded barrier statement that transfers with the table under the first embedding. In the quotient each condition has a single height bound. For every first-coordinate restriction reaching that bound there is a strengthening incompatible with that restriction.
+
+[MixedRegisters](MixedRegisters.lean) constructs the opens, depth requests and two sign tables inside the mixed extension. Natural depths label ordinary histories and the extra depth ω labels seeds, with at most ω₁ labels in total. Compatible ordinary histories are ordered by initial segment and agree on their signs. Internal induction on the reading tree gives an eventual height bound for whole levels. Escape one sufficiently deep ordinary history in an address and then answer a deeper request. This yields opposite signs or a two-color rectangle. Finite-front fusion selects a single label for the address.
 
 ### Countably closed sources
 

@@ -5957,4 +5957,23 @@ example {t : A.Setup d c} (P : t.Product) (g : t.GradingData) (u : t.Coded g) :
 #print axioms Cuts.Heights.quotient
 #print axioms Joint.Mixed.Setup.Product.escape_control
 end
+
+-- No external numbering of the words or the test families is used.
+section
+open Cubical.Ramsey.Relative.Alternating Object CountableModels.SetForcing
+open InfinitaryCombinatorics.CountableSupport
+open Cuts.Arrays
+variable {M : Structure.{1}} {A : Joint.Mixed M} {d E L : M.Domain} {c H : A.N.Domain}
+
+example {t : A.Setup d c} (P : t.Product) (g₀ : t.GradingData) (u : t.Coded g₀)
+    (e : P.Complete H) (base : Last.Base (pairing A.map.zfc) (A.e A.P.ω) (A.e A.P.X) (A.e E) (A.e L)) :
+    ∃ a b, A.N.mem a (A.e d) ∧ A.N.mem b (A.e d) ∧
+      ∃ p Z O F G, Testing.Cover P.system g₀.actual (A.e A.P.X) (A.e E) (A.e L) H p a b Z O F G :=
+  P.registers u e base
+
+#print axioms ReadingTree.reaches
+#print axioms Testing.Register.request
+#print axioms Testing.Tables.small
+#print axioms Joint.Mixed.Setup.Product.registers
+end
 end InfinitaryCombinatorics.Formalizations.CHBracket
