@@ -22,23 +22,18 @@ variable {ω κ θ α β γ δ ξ η ζ ι τ σ μ ν a b c d e f g h i j k l m
 variable {Z : M.Models ZF}
 
 
-theoremₛ large_key_fibre (base : Base Z ω κ) (ht : M.IsHartogsNumber (pairs Z) θ κ)
-    (hu : M.IsHartogsNumber (pairs Z) μ θ) (large : ¬ M.CardinalLessOrEqual (pairs Z) Q θ)
-    (each : ∀ p, M.mem p Q → ∃ k, M.mem k κ ∧ StationaryKey_d D V κ R J θ S k p) :
-    ∃ k, M.mem k κ ∧ ∃ B, ¬ M.CardinalLessOrEqual (pairs Z) B θ ∧
-      ∀ p, M.mem p B → M.mem p Q ∧ StationaryKey_d D V κ R J θ S k p := by
-  obtain ⟨kt,b⟩ := base.next ht
+theoremₛ large_fibre {n : Nat} {holds : M.Domain → M.Domain → Prop}
+    (b : Base Z ω θ) (hu : M.IsHartogsNumber (pairs Z) μ θ)
+    (bound : M.CardinalLessOrEqual (pairs Z) P θ) (large : ¬ M.CardinalLessOrEqual (pairs Z) Q θ)
+    (φ : BinarySchema n) (ρ : Env M n) (read : ∀ k p, φ.denote ρ k p ↔ holds k p)
+    (each : ∀ p, M.mem p Q → ∃ k, M.mem k P ∧ holds k p) :
+    ∃ k, M.mem k P ∧ ∃ B, ¬ M.CardinalLessOrEqual (pairs Z) B θ ∧
+      ∀ p, M.mem p B → M.mem p Q ∧ holds k p := by
   obtain ⟨tm,c⟩ := b.next hu
   apply Classical.byContradiction
   intro no
-  let ρ : Env M 7 := (⟨fun _ => D,fun _ => D⟩ : Env M 1) |>.push V |>.push κ
-    |>.push R |>.push J |>.push θ |>.push S
-  let φ : BinarySchema 7 :=
-    {code := closedₛ morassTwoStationaryKey_m (.bound 8) (.bound 7) (.bound 6) (.bound 5) (.bound 4) (.bound 3) (.bound 2) (.bound 1) .newest}
-  have read k p : φ.denote ρ k p ↔ StationaryKey_d D V κ R J θ S k p :=
-    readₛ morassTwoStationaryKey_sat_l Z.1 ..
   have small : Few_d (pairs Z) μ Q := by
-    apply c.cover φ ρ (few_mem Z (c.ord.transitive _ tm _ kt))
+    apply c.cover φ ρ ⟨θ,tm,bound⟩
     · intro k l B cut
       refine ⟨θ,tm,Classical.byContradiction fun big => no ⟨k,l,B,big,?_⟩⟩
       exact fun p h => ((cut p).mp h).imp id (read _ _).mp
@@ -47,6 +42,21 @@ theoremₛ large_key_fibre (base : Base Z ω κ) (ht : M.IsHartogsNumber (pairs 
     exact ⟨k,l,(read _ _).mpr v⟩
   obtain ⟨_,m,v⟩ := small
   exact large (smaller Z v ((hu.2 _ (c.ord.mem m)).mp m))
+
+theoremₛ large_key_fibre (base : Base Z ω κ) (ht : M.IsHartogsNumber (pairs Z) θ κ)
+    (hu : M.IsHartogsNumber (pairs Z) μ θ) (large : ¬ M.CardinalLessOrEqual (pairs Z) Q θ)
+    (each : ∀ p, M.mem p Q → ∃ k, M.mem k κ ∧ StationaryKey_d D V κ R J θ S k p) :
+    ∃ k, M.mem k κ ∧ ∃ B, ¬ M.CardinalLessOrEqual (pairs Z) B θ ∧
+      ∀ p, M.mem p B → M.mem p Q ∧ StationaryKey_d D V κ R J θ S k p := by
+  obtain ⟨kt,b⟩ := base.next ht
+  let ρ : Env M 7 := (⟨fun _ => D,fun _ => D⟩ : Env M 1) |>.push V |>.push κ
+    |>.push R |>.push J |>.push θ |>.push S
+  let φ : BinarySchema 7 :=
+    {code := closedₛ morassTwoStationaryKey_m (.bound 8) (.bound 7) (.bound 6) (.bound 5) (.bound 4) (.bound 3) (.bound 2) (.bound 1) .newest}
+  have read k p : φ.denote ρ k p ↔ StationaryKey_d D V κ R J θ S k p :=
+    readₛ morassTwoStationaryKey_sat_l Z.1 ..
+  exact large_fibre b hu (ZF.exists_inclusionInjection Z (pairs Z) (ht.1.transitive _ kt))
+    large φ ρ read each
 
 theoremₛ large_nonempty (Z : M.Models ZF) (big : ¬ M.CardinalLessOrEqual (pairs Z) B θ) :
     ∃ p, M.mem p B := by
