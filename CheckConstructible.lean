@@ -2118,6 +2118,38 @@ example : Derives ZF (Jensen.Thinning.inL Jensen.MorassTwo.guideLimit) :=
 #print axioms InfinitaryCombinatorics.Jensen.MorassTwo.guideLimit_in_L_derives
 #print axioms InfinitaryCombinatorics.Constructible.Ordinals.full_guide
 
+open YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project in
+example : Derives ZF Jensen.MorassTwo.exposedLaw :=
+  Jensen.MorassTwo.exposedLaw_derives
+
+open YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project in
+example : Derives ZFC Jensen.MorassTwo.exposureTest :=
+  Jensen.MorassTwo.exposureTest_derives
+
+open YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project in
+example : Derives ZF (Jensen.Thinning.inL Jensen.MorassTwo.exposureTest) :=
+  Jensen.MorassTwo.exposureTest_in_L_derives
+
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.ArrowGap_d.crossing
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Right_d.level_gap
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.GapRecord_d.terminal
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.GapRecord_d.interval
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.LimitProjection.exposed
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.LimitProjection.exposed_iff
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Exposed_d.approached
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Approached_d.only
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.LimitProjection.sparse_iff
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.LimitProjection.terminal_cover
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.LimitProjection.guide_cover
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.LimitProjection.single_iff
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.exposedLaw_derives
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.exposedLaw_in_L_derives
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.SmallStart_d.single_lift_iff
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.exposureTest_derives
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.exposureTest_in_L_derives
+#print axioms InfinitaryCombinatorics.Constructible.Drawing.gap_limit_iff
+#print axioms InfinitaryCombinatorics.Constructible.Drawing.exposed_iff
+
 #print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TraceComparison.club
 #print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TraceComparison.width_gap
 #print axioms InfinitaryCombinatorics.Jensen.MorassTwo.System_d.width_gap

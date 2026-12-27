@@ -25,6 +25,7 @@ import InfinitaryCombinatorics.Constructible.MorassTwoNativeEntrances
 import InfinitaryCombinatorics.Constructible.MorassTwoDrawingInterpolation
 import InfinitaryCombinatorics.Constructible.MorassTwoFactorMarks
 import InfinitaryCombinatorics.Constructible.MorassTwoNativeGuide
+import InfinitaryCombinatorics.Constructible.MorassTwoNativeExposure
 import InfinitaryCombinatorics.Principles.MorassTwo.WidthGap
 import InfinitaryCombinatorics.Principles.MorassTwo.Slide
 import MorassTwoFinite
@@ -127,6 +128,8 @@ import MorassTwoFinite
 * `transportCriterion_derives` tests the order on paths that meet a gap.
   `guideLimit_in_L_derives` completes a narrow chain once for all
   compatible systems of moving ordinal labels.
+* `exposureTest_in_L_derives` reduces the small limit lift
+  to one ancestor path when all terminal jump values agree.
 * `Jensen.MorassTwo.bounded_in_L_derives_iff` reduces the existence
   statement to one using proper stages and bounded pieces.
 

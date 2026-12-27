@@ -28,6 +28,7 @@ import MorassTwoTrackLaw
 import MorassTwoInterpolationLaw
 import MorassTwoRoomLaw
 import MorassTwoGuideLimit
+import MorassTwoExposureTest
 import MorassTwoCriterion
 import MorassTwoExtension
 import MorassTwoFinite
@@ -1472,6 +1473,20 @@ run_elab do
     `InfinitaryCombinatorics.Jensen.MorassTwo.TransportEnd_d.marked,
     `InfinitaryCombinatorics.Jensen.MorassTwo.Transport.marked_iff,
     `InfinitaryCombinatorics.Jensen.MorassTwo.GuideFront_d.full,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.ArrowGap_d.crossing,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.Right_d.level_gap,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.GapRecord_d.terminal,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.GapRecord_d.interval,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.LimitProjection.exposed,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.LimitProjection.exposed_iff,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.Exposed_d.approached,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.Approached_d.only,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.LimitProjection.sparse_iff,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.LimitProjection.terminal_cover,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.LimitProjection.guide_cover,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.LimitProjection.single_iff,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.exposedLaw_derives,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.exposedLaw_in_L_derives,
     `InfinitaryCombinatorics.Jensen.MorassTwo.prepare_derives,
     `InfinitaryCombinatorics.Jensen.MorassTwo.prepare_in_L_derives,
     `InfinitaryCombinatorics.Jensen.MorassTwo.levelTest_derives,
