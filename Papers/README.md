@@ -8,7 +8,7 @@
 
 | 论文 | Lean 入口 | 证明范围 |
 | --- | --- | --- |
-| [Meeting Principles, MAD Families, and the Katětov Order](Formalizations/MeetingMADSeries/README.md) | [Formalizations.MeetingMADSeriesFull](Formalizations/MeetingMADSeriesFull.lean) | 统一可测内模型下界、固定 dyadic 理想的相对一致性与同一模型中的命名否定结论；详见[验证范围](Formalizations/MeetingMADNegativeInner/README.md)。 |
+| [Meeting Principles, MAD Families, and the Katětov Order](Formalizations/MeetingMADSeries/README.md) · [hexagon:2612.08935v1](https://hexagonmath.org/2612.08935) | [Formalizations.MeetingMADSeriesFull](Formalizations/MeetingMADSeriesFull.lean) | 统一可测内模型下界、固定 dyadic 理想的相对一致性与同一模型中的命名否定结论；任意 tall analytic P-ideal 的一般一致性结果尚未完成 Lean 形式化。详见[验证范围](Formalizations/MeetingMADNegativeInner/README.md)。 |
 | [连续统与方括号划分](Formalizations/CHBracket/README.md) | [Formalizations.CHBracket](Formalizations/CHBracket.lean) | 假设 Lean 环境中有可测基数，证明 YesMetaZFC 的 ZFC 对原蕴含双向不可证。即使固定 $2^{\aleph_0}=\aleph_2$，全色着色的存在性仍然独立。 |
 | [普遍零测集的加性](Formalizations/UniversalNull/README.md) | [Formalizations.UniversalNull](Formalizations/UniversalNull.lean) | [严格分离的布尔值证明](Formalizations/UniversalNull/MATHLIB_SEPARATION.md)及 Lean 元理论中的一致性定理。[完整基数配置](Formalizations/UniversalNull/PRODUCT.md)无需地模算术假设。 |
 | [R0 · Replacement, traces and extensions](Formalizations/R0/README.md) | [Formalizations.R0](Formalizations/R0.lean) | [论文对应表](Formalizations/R0/PAPER_COVERAGE.md)列出规模谱、替换、迹集和扩张定理。[原始快照](Formalizations/R0/Snapshot/)与论文放在一起。 |
@@ -30,7 +30,7 @@ All five papers use the root Lake project. Run `./verify.ps1` there to check sta
 
 | Paper | Entry and scope |
 |---|---|
-| [Meeting Principles, MAD Families, and the Katětov Order](Formalizations/MeetingMADSeries/README.md) | [Lean entry](Formalizations/MeetingMADSeriesFull.lean): native uniform measurable-inner-model lower bounds, fixed-dyadic relative consistency with named negative consequences in one model, and explicit method boundaries. [Verification scope](Formalizations/MeetingMADNegativeInner/README.md). |
+| [Meeting Principles, MAD Families, and the Katětov Order](Formalizations/MeetingMADSeries/README.md) · [hexagon:2612.08935v1](https://hexagonmath.org/2612.08935) | [Lean entry](Formalizations/MeetingMADSeriesFull.lean): native uniform measurable-inner-model lower bounds, fixed-dyadic relative consistency with named negative consequences in one model, and explicit method boundaries. The arbitrary tall analytic P-ideal consistency result remains a mathematical proof. [Verification scope](Formalizations/MeetingMADNegativeInner/README.md). |
 | [The continuum and square-bracket partitions](Formalizations/CHBracket/README.md) | [Lean entry](Formalizations/CHBracket.lean). Assuming a measurable cardinal in the metatheory, YesMetaZFC leaves the strong colouring undecided even at $2^{\aleph_0}=\aleph_2$. |
 | [Additivity of universal nullity](Formalizations/UniversalNull/README.md) | [Lean entry](Formalizations/UniversalNull.lean). [Boolean-valued proof of strict separation](Formalizations/UniversalNull/MATHLIB_SEPARATION.md) and consistency in Lean’s metatheory. The [full spectrum](Formalizations/UniversalNull/PRODUCT.md) uses no ground arithmetic hypotheses. |
 | [R0](Formalizations/R0/README.md) | [Paper](Formalizations/R0/Paper.lean) covers the spectrum, replacement, traces and extension. See the [snapshot](Formalizations/R0/Snapshot/) and [expanded R0 checks](Formalizations/R0/CheckR0.lean). |
