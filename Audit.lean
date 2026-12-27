@@ -822,6 +822,20 @@ private def requiredCHBracket : Array Lean.Name := #[
     `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.Mixed.colors_of_signed,
     `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.derive_signed,
     `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.via_signed,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Cubical.Ramsey.Relative.Alternating.Pool.path,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Cubical.Ramsey.Relative.Alternating.Pool.solve,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Cubical.Ramsey.Relative.Alternating.Pool.common,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Cubical.Ramsey.Relative.Alternating.Pool.schedule,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Cubical.Ramsey.Relative.Alternating.Pool.past,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Cubical.Ramsey.Relative.Alternating.Pool.dense,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Cubical.Ramsey.Relative.Alternating.Pool.advance,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Cubical.Ramsey.Relative.Alternating.Pool.construct,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Cubical.Ramsey.Relative.Alternating.Pool.read_vertices,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Cubical.Ramsey.Relative.Alternating.Pool.signed,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.Mixed.Setup.signed_of_pools,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.signed_of_pool_selection,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.derive_pools,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.via_pools,
     `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.answer]
 
 private def requiredUniversalNull : Array Lean.Name := #[

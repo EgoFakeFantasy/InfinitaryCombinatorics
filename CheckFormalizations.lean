@@ -5540,4 +5540,23 @@ example : ∃ K L, SmallSet_d (pairing A.P.z) A.length K ∧ A.GroundTests L ∧
 #print axioms Joint.consistent_tests
 #print axioms Joint.via_signed
 end
+
+-- Vertex recursion in the extension. The graded order only needs fusion over its own ω.
+section
+open Cubical.Ramsey.Relative.Alternating Object CountableModels.SetForcing InfinitaryCombinatorics.CountableSupport
+variable {M : Structure.{1}} {A : Joint.Mixed M} {d K L : M.Domain} {c : A.N.Domain}
+
+example (t : A.Setup d c) (h : t.Closed)
+    (base : Last.Base (pairing A.map.zfc) (A.e A.P.ω) (A.e A.P.X) (A.e K) (A.e L))
+    (p : t.HasPools K L) : A.Signed K L c (A.e d) := t.signed_of_pools h base p
+
+example (u : Joint.PoolSelection) (s : Consistent Joint.strongTheory) : Joint.Separation :=
+  Joint.via_pools u s
+
+#print axioms Pool.solve
+#print axioms Pool.common
+#print axioms Pool.construct
+#print axioms Pool.signed
+#print axioms Joint.derive_pools
+end
 end InfinitaryCombinatorics.Formalizations.CHBracket

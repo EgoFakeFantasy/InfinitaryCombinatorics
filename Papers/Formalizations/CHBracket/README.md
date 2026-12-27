@@ -219,6 +219,14 @@
 
 [GroundTestReduction](GroundTestReduction.lean) 的 `consistent_tests` 只以强 Ramsey 理论的一致性为前提。`derive_signed` 和 `via_signed` 还需要 `SignedSelection`，即从商乘积和开集读名构造两个符号表与顶点序列。
 
+### 第 7 节的顶点递归
+
+[MixedPools](MixedPools.lean) 在任意 ZFC 模型中从 [Pool.Inputs](PoolConstruction.lean) 构造带符号的递增序列。这里使用一个只需沿 $\omega$ 融合的变体。
+
+1. 每一步保存至多 $\aleph_1$ 个条件。对初始条件或任一更早步的条件以及每个保护等级，本步都保存一个达到该等级的加强。每个保留的条件都满足截至本步的全部顶点要求。
+2. 给定一个可数初段，[PoolDensity](PoolDensity.lean) 在旧条件的并中验证每个旧要求都能在任意保护等级上达到。[PoolFusion](PoolFusion.lean) 沿模型的自然数一次融合所有旧要求。[PoolResponse](PoolResponse.lean) 再以单顶点引理为每个请求选大集，取共同大集后才反射出新顶点。
+3. [PoolSchedule](PoolSchedule.lean) 让每族测试无界多次出现。[PoolConstruction](PoolConstruction.lean) 用超限依赖选择建立整个序列。[PoolSigns](PoolSigns.lean) 沿顶点枚举拉回符号。给定分级融合、单顶点引理和反射等输入，$\omega_1$ 长递归和第 8 节的选取都已证明。
+
 ### 仅用可数封闭性
 
 [LocalMeasures](LocalMeasures.lean) 中的 `Ramsey.SectionNine` 对每个 $a\in H(\kappa^+)$ 要求一个大小为 $\kappa$、包含 $a,\kappa,V_\kappa$ 的传递模型。它满足含收集的 $\mathsf{ZFC}^-$ 和良序原则，对外部 $\omega$ 序列封闭，并带有非主、内部 $\kappa$ 完备、内部正规且弱顺从的测度。[ModelMeasure](ModelMeasure.lean) 要求每个测度一集合属于源模型。完备性和取迹只对图属于源模型的序列量化。[LocalResult](LocalResult.lean) 给出 `Object.Unordered.sectionNine`、`sectionNine_independence` 和 `local_exists`。
@@ -460,6 +468,14 @@ The hypothesis of `via_selection` in [ColorReduction](ColorReduction.lean) asks 
 This proof of the tests lemma of §2 uses [FanWide](FanWide.lean) to make every old node have more extensions than the finite number of requests. [FanTrace](FanTrace.lean) bounds the new heights in the ground and captures codes of the actual levels by the Sacks property. [FanSplit](FanSplit.lean) reserves two descendants per sign for every old node and sufficiently large candidate, with all choices distinct. [FanOrbit](FanOrbit.lean) starts at zero and uses each output height as the next input. [FanPerfect](FanPerfect.lean) takes all prefixes of nodes satisfying the preceding tests and verifies perfection and every answer.
 
 In [GroundTestReduction](GroundTestReduction.lean), `consistent_tests` assumes only consistency of the strongly Ramsey theory. The theorems `derive_signed` and `via_signed` also require `SignedSelection`, the construction of the sign tables and vertices from the quotient product and open readings.
+
+### The vertex recursion in §7
+
+[MixedPools](MixedPools.lean) builds an increasing signed sequence from [Pool.Inputs](PoolConstruction.lean) over any model of ZFC. This variant uses fusion only along $\omega$.
+
+1. At each stage keep a pool of at most $\aleph_1$ conditions. For every seed or earlier pool member and every protection level, keep a refinement at that level. Every member meets all vertex requirements so far.
+2. For a countable prefix, [PoolDensity](PoolDensity.lean) proves density at each level within the union of earlier pools and the seeds. [PoolFusion](PoolFusion.lean) meets the earlier requirements by fusion along the model's natural numbers. [PoolResponse](PoolResponse.lean) uses the one-vertex hypothesis to choose a large set for each request. Take a common large set before reflecting to an actual vertex.
+3. [PoolSchedule](PoolSchedule.lean) makes each test family recur cofinally. [PoolConstruction](PoolConstruction.lean) runs transfinite dependent choice. [PoolSigns](PoolSigns.lean) pulls the signs back along the enumeration. Given the graded fusion, one-vertex and reflection inputs, this proves the recursion of length $\omega_1$ and connects it to the selection in §8.
 
 ### Countably closed sources
 
