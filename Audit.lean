@@ -707,6 +707,22 @@ private def requiredCHBracket : Array Lean.Name := #[
     `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.Mixed.Setup.Product.effective,
     `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.Mixed.Setup.Product.transfers,
     `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.consistent_transfer,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Cubical.Ramsey.Relative.Alternating.pad,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Cubical.Ramsey.Relative.Alternating.meet_family,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Cubical.Ramsey.Relative.Alternating.short_tables,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Cubical.Ramsey.Relative.Alternating.Run.short_lift,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.Mixed.small_cover,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.Mixed.small_bound,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.Mixed.intersects,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.Mixed.array_bound,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.Mixed.closed_setup,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.Mixed.full_transfer,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.Mixed.strong_of_model,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.Mixed.common_above,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.Mixed.Setup.large_sets,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.consistent_measure,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.derive_closed,
+    `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.via_closed,
     `InfinitaryCombinatorics.Formalizations.CHBracket.Object.Joint.answer]
 
 private def requiredUniversalNull : Array Lean.Name := #[

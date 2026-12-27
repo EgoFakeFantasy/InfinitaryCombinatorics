@@ -183,6 +183,10 @@
 
 [MixedTransfer](MixedTransfer.lean) 把两个超幂上的公式检验用于商乘积里的颜色并。每个第一超幂标签都可在源模型中用一张表表示。固定这个表示后，在实际扩张里选颜色子集和有限的分支要求，得到对整组要求通用的一个基模型测度一集。对其中命中标签的每个顶点，第一超幂内都有一张延续表。子节点的延续可以在同一个早期泛型上取得，指定的叶节点满足颜色限制。无保护坐标时，`Product.one` 直接给出商中的加强条件。有保护坐标时，还须将这些延续拼成一个保留分裂层的条件。
 
+### 扩张中的共同测度一集
+
+[MixedMeasure](MixedMeasure.lean) 在同一个 strongly Ramsey 基数上选取迭代和每个着色的源模型，并保留源模型及两个超幂对长度小于 \(\kappa\) 的序列的封闭性。[MeasureAbove](MeasureAbove.lean) 在扩张中证明第 4 节 (iii)。至多 \(\aleph_1\) 个旧测度一集组成的新族，有一个共同的旧测度一子集，且能要求它高于至多 \(\aleph_1\) 个先前顶点。基模型测度不必测量所有新子集。若只假设可数封闭，`Mixed.array_bound` 仍适用于第一超幂同一数组中的条目。`Joint.derive_closed` 给出从余下选点步骤到可迫性语句的推导。
+
 ### 仅用可数封闭性
 
 [LocalMeasures](LocalMeasures.lean) 中的 `Ramsey.SectionNine` 对每个 $a\in H(\kappa^+)$ 要求一个大小为 $\kappa$、包含 $a,\kappa,V_\kappa$ 的传递模型。它满足含收集的 $\mathsf{ZFC}^-$ 和良序原则，对外部 $\omega$ 序列封闭，并带有非主、内部 $\kappa$ 完备、内部正规且弱顺从的测度。[ModelMeasure](ModelMeasure.lean) 要求每个测度一集合属于源模型。完备性和取迹只对图属于源模型的序列量化。[LocalResult](LocalResult.lean) 给出 `Object.Unordered.sectionNine`、`sectionNine_independence` 和 `local_exists`。
@@ -388,6 +392,10 @@ The hypothesis of `via_selection` in [ColorReduction](ColorReduction.lean) asks 
 ### Transferring finite constraints simultaneously
 
 [MixedTransfer](MixedTransfer.lean) applies the two ultrapower tests to joins of colors in the quotient product. Every first-power label has a table in the source. With that representation fixed, a choice of colors and a finite pattern in the extension admit one ground measure-one set for the whole pattern. Each vertex in that set meeting the label has a continuation table in the first ultrapower. Children admit continuations over the same earlier generic, and designated leaves satisfy the color restriction. With no protected coordinates, `Product.one` produces an actual stronger condition in the quotient. The protected case still needs to combine the continuations into one condition preserving the splitting levels.
+
+### Common measure sets in the extension
+
+[MixedMeasure](MixedMeasure.lean) takes the iteration and the source for each coloring at the same strongly Ramsey cardinal. The source and both ultrapowers retain closure under sequences shorter than \(\kappa\). [MeasureAbove](MeasureAbove.lean) proves Section 4 (iii) inside the extension. A new family of at most \(\aleph_1\) old measure-one sets contains a common old measure-one subset in its intersection. It can be taken above at most \(\aleph_1\) earlier vertices. The measure need not decide new subsets. With only countable closure, `Mixed.array_bound` still works for entries from one array in the first ultrapower. `Joint.derive_closed` reduces the derivation of forceability to the remaining selection step.
 
 ### Countably closed sources
 

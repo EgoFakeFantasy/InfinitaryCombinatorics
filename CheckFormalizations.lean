@@ -5445,4 +5445,20 @@ example : Consistent Joint.strongTheory →
 #print axioms Lifted.Tables.Pattern.single
 #print axioms Joint.consistent_transfer
 end
+
+-- Internal closure and intersection with the same strongly Ramsey witness.
+section
+open Cubical.Ramsey.Relative.Alternating Object CountableModels.SetForcing
+variable {M : Structure.{1}} {A : Joint.Mixed M} {d : M.Domain} {c : A.N.Domain}
+example (t : A.Setup d c) (h : t.Closed) :
+    LargeSets_d (InfinitaryCombinatorics.CountableSupport.pairing A.map.zfc) (A.e A.length) (A.e A.P.X) (A.e t.T.W.D) := t.large_sets h
+example : Consistent Joint.strongTheory →
+    ∃ (N : Structure.{1}) (B : Joint.Mixed N), N.Models Joint.strongTheory ∧
+      GenericExtension N B.N ∧ B.N.Models Joint.common ∧ B.Strong ∧ B.FullTransfer :=
+  Joint.consistent_measure
+#print axioms Joint.Mixed.Setup.large_sets
+#print axioms Joint.Mixed.array_bound
+#print axioms Joint.consistent_measure
+#print axioms Joint.derive_closed
+end
 end InfinitaryCombinatorics.Formalizations.CHBracket
