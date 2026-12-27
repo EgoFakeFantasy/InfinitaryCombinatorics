@@ -5415,4 +5415,20 @@ example : Consistent Joint.strongTheory →
 #print axioms Joint.consistent_palettes
 #print axioms Joint.derive_of_selection
 end
+
+-- Independent products of root quotients, as sets in the actual extension.
+section
+open Cubical.Ramsey.Relative.Alternating.Cuts Object CountableModels.SetForcing
+variable {M : Structure.{1}} {A : Joint.Mixed M} {d : M.Domain} {c : A.N.Domain}
+example (t : A.Setup d c) : ∃ P : t.Product, ∃ H, P.Complete H := t.quotient
+example (t : A.Setup d c) (P : t.Product) {H} (g : P.Graph H) :
+    Independent.Partition_d (S := A.N) (A.e d) P.B P.V H := P.partition g
+example : Consistent Joint.strongTheory →
+    ∃ (N : Structure.{1}) (X : Joint.Mixed N), N.Models Joint.strongTheory ∧
+      N.Models Joint.preparedTheory ∧ GenericExtension N X.N ∧ X.N.Models Joint.common ∧
+      X.Quotients := Joint.consistent_quotients
+#print axioms Lifted.Tables.Roots.compatible
+#print axioms Lifted.Tables.Roots.test
+#print axioms Joint.consistent_quotients
+end
 end InfinitaryCombinatorics.Formalizations.CHBracket

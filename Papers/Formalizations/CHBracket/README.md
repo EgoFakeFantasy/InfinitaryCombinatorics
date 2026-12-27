@@ -175,6 +175,10 @@
 
 [ColorReduction](ColorReduction.lean) 的 `via_selection` 将余下目标归结到在该扩张内部选出 $\aleph_1$ 个顶点。该定理仍有选点前提。上述分割和延续尚未给出 Sacks 拼合、融合或最后的选点构造。
 
+### 实际扩张中的商乘积
+
+[MixedQuotient](MixedQuotient.lean) 用根限制落在泛型中的地条件表示商。同步根的条件在两个独立商的乘积中稠密，并反映相容性。`QuotientInside` 和 `QuotientActual` 在扩张内部构造乘积、分割和任意颜色子集的布尔并，`QuotientFinite` 将扩张中新选取的内部有限参数拉回地模型。`Product.comparison` 对每族由地集合给出的矩形给出充要条件，可用同一个泛型根条件同时作地模型比较。这一步使用商的稠密表示，后续还需要尾段上的分裂与融合构造。
+
 ### 仅用可数封闭性
 
 [LocalMeasures](LocalMeasures.lean) 中的 `Ramsey.SectionNine` 对每个 $a\in H(\kappa^+)$ 要求一个大小为 $\kappa$、包含 $a,\kappa,V_\kappa$ 的传递模型。它满足含收集的 $\mathsf{ZFC}^-$ 和良序原则，对外部 $\omega$ 序列封闭，并带有非主、内部 $\kappa$ 完备、内部正规且弱顺从的测度。[ModelMeasure](ModelMeasure.lean) 要求每个测度一集合属于源模型。完备性和取迹只对图属于源模型的序列量化。[LocalResult](LocalResult.lean) 给出 `Object.Unordered.sectionNine`、`sectionNine_independence` 和 `local_exists`。
@@ -372,6 +376,10 @@ In [MixedContinuum](MixedContinuum.lean), `consistent_continuum` constructs a ge
 [MixedPalette](MixedPalette.lean) proves `consistent_palettes` from consistency of the strongly Ramsey theory, for every internally finite nonempty palette and every symmetric colouring in a single extension satisfying the continuum equation. `ColorNormalize` reduces arbitrary names to small ground tables and recovers every edge over the original generic. `ColorSeed` evaluates at $(\kappa,\kappa_1)$ in the double ultrapower. `ColorFiniteJoin` uses internally finite meets and complements to preserve finite joins through the projection. `ColorFamily` codes the product partition by one set. `ColorContinuations` imposes a colour constraint on selected terminal assignments.
 
 The hypothesis of `via_selection` in [ColorReduction](ColorReduction.lean) asks for an internal selection of $\aleph_1$ vertices in this extension. The partition and continuations leave the Sacks amalgamation, fusion and vertex construction to be supplied.
+
+### Quotient products in the actual extension
+
+[MixedQuotient](MixedQuotient.lean) presents a quotient by ground conditions with root in the generic. The synchronized pairs are dense in the product of two independent quotients and reflect compatibility. `QuotientInside` and `QuotientActual` construct the square, the partition and its subjoins in the extension. `QuotientFinite` pulls back internally finite parameters selected in the extension. `Product.comparison` gives a ground criterion for each family of rectangles indexed by ground sets, with one root condition working for the entire family. The quotient presentation still needs splitting and fusion on the tail.
 
 ### Countably closed sources
 
