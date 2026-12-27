@@ -1,5 +1,6 @@
 import InfinitaryCombinatorics.Constructible.MorassTwoChange
 import MorassTwoTwinLaw
+import MorassTwoWindowStep
 
 /-! # Moving two coordinates together in a morass tower
 
@@ -24,21 +25,43 @@ variable {Z : M.Models ZF}
 
 variable {D' U' V' L' R' E' F' A' B' C' T' W' : M.Domain}
 
+theoremₛ Tower_d.twin_window (src : Tower_d (pairs Z) κ D N U H i a)
+    (base : Base Z ω κ) (root : Rooted_d U H) (xz : M.mem x z) (za : M.mem z a)
+    (os : M.IsOrdinal σ) (ot : M.IsOrdinal τ) (bk : M.mem β κ) (gk : M.mem γ κ)
+    (mf : RowMark_d D x σ f) (mp : RowMark_d D z τ p)
+    (as' : Arrow_d σ β s) (at' : Arrow_d τ γ t) :
+    ∃ F W k y w g q, TwinBridge_d (pairs Z) κ D U i a x z f p β γ s t F W k y w g q ∧
+      TwinWindow_d F W i k x y z w f p := by
+  have xa := (base.ord.mem src.1).transitive _ za _ xz
+  obtain ⟨E,V,j,y,g,one,_,a₀⟩ := src.change_last base root xa os bk mf as'
+  obtain ⟨r,h,carry,mh⟩ := one.carry base.ord src xz za mp
+  obtain ⟨_,_,cj,rb⟩ := carry.2.2.1
+  obtain ⟨_,_,mid,_⟩ := one.2.2.1.top cj
+  have root' := one.2.2.2.1.1.rooted root Z src.2.2.2.2.1
+    src.2.2.2.2.2.1.predecessor_mem mid.2.2.2.2.1
+  obtain ⟨F,W,k,w,q,two,_,b₀⟩ := mid.change_last base root' rb ot gk mh at'
+  have built := one.twin base.ord src xz za mp mid carry mh two
+  refine ⟨F,W,k,y,w,g,q,built,?_⟩
+  obtain ⟨_,_,_,dst,_⟩ := two.2.2.1
+  have jh := mid.2.2.2.2.2.1.predecessor_mem
+  have kh := dst.2.2.2.2.2.1.predecessor_mem
+  have ctx := mid.upper base.ord
+  have cp := two.2.2.2.1.copies mid
+  have rn := ctx.low.down (ctx.bound _ jh _ _ cj) rb
+  have zn := (src.upper base.ord).low.down src.2.1.predecessor_mem za
+  have kept := built.2.2.2.2.1.copies src
+  exact (carry.copy ctx jh cp.1 cp.2).window (dst.upper base.ord) kh xz
+    (mp.copy kept.1 zn) (mh.copy cp.1 rn) two.2.2.2.2.2.2.2
+    (a₀.copy ctx jh cp.1 cp.2) b₀
+
 theoremₛ Tower_d.twin (src : Tower_d (pairs Z) κ D N U H i a)
     (base : Base Z ω κ) (root : Rooted_d U H) (xz : M.mem x z) (za : M.mem z a)
     (os : M.IsOrdinal σ) (ot : M.IsOrdinal τ) (bk : M.mem β κ) (gk : M.mem γ κ)
     (mf : RowMark_d D x σ f) (mp : RowMark_d D z τ p)
     (as' : Arrow_d σ β s) (at' : Arrow_d τ γ t) :
     ∃ F W k y w g q, TwinBridge_d (pairs Z) κ D U i a x z f p β γ s t F W k y w g q := by
-  have xa := (base.ord.mem src.1).transitive _ za _ xz
-  obtain ⟨E,V,j,y,g,one⟩ := src.change base root xa os bk mf as'
-  obtain ⟨r,h,carry,mh⟩ := one.carry base.ord src xz za mp
-  obtain ⟨_,_,cj,rb⟩ := carry.2.2.1
-  obtain ⟨_,_,mid,_⟩ := one.2.2.1.top cj
-  have root' := one.2.2.2.1.1.rooted root Z src.2.2.2.2.1
-    src.2.2.2.2.2.1.predecessor_mem mid.2.2.2.2.1
-  obtain ⟨F,W,k,w,q,two⟩ := mid.change base root' rb ot gk mh at'
-  exact ⟨F,W,k,y,w,g,q,one.twin base.ord src xz za mp mid carry mh two⟩
+  obtain ⟨_,_,_,_,_,_,_,p₀,_⟩ := src.twin_window base root xz za os ot bk gk mf mp as' at'
+  exact ⟨_,_,_,_,_,_,_,p₀⟩
 
 theoremₛ twinLaw_models (h : M.Models ZFC) : M.SatisfiesSentence twinLaw := by
   let Z := ZFC.models_zf_l h

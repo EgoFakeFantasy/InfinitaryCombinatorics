@@ -592,6 +592,24 @@ $m$ 送到新标记 $g$。要求 $g∘t=m∘f$，两幅像只在这些共同标�
   第一列可直接检查水平链上的保序标号，第二列仍须证明竖向直极限良序。
   这里给出的是指定投影的充要条件，未假定或推出任意一对轨迹都能提升。
 
+### 让两次分裂穿过极限
+
+[两步构造](../InfinitaryCombinatorics/Constructible/MorassTwoTwinChange.lean)
+保留两次右分裂发生的实际后继阶段。给定共尾的双坐标轨迹，若每条轨迹的
+标记由相容的保序方块搬运，且指标尾段被这样的两步区间覆盖，
+[提升定理](../InfinitaryCombinatorics/Constructible/MorassTwoWindowLift.lean)
+直接给出窄塔延拓。结论包括可数共尾极限，没有额外的列良序假设。
+
+* 在首个坏列中，没有最小元的上段在任意晚的阶段之后仍有行最小值上的高支撑跳跃。
+  [有序标号](../Jensen/MorassTwoTailJumps.lean)使其中带标号的列有最小元。
+  先取更小的一列，再取足够晚的高支撑跳跃就得到矛盾。
+* [分裂区间](../Jensen/MorassTwoTwinWindow.lean)中，第一步可能在第二条轨迹上
+  产生额外点跳跃，但对应分裂记录的支撑恰为第一条轨迹的终值 $N$。
+  第二列只须控制支撑严格大于 $N$ 的记录。这些记录由第二步的原标记读出。
+* [原生接口](../InfinitaryCombinatorics/Constructible/MorassTwoNativeWindow.lean)
+  双向读出点映射方块，并给出两个终值与新高度之间的严格序。
+  该定理的输入仍包括整条相容的标记序列。它没有断言任意开塔都带有这样的序列。
+
 ### 哪些初段不能用
 
 [行宽分离](../Jensen/MorassTwoWidthGap.lean)给出 ZFC 中的必要条件。
@@ -1358,6 +1376,30 @@ constructs a narrow final row in ZFC and in L, including countable cofinality.
   by an order guide on the horizontal chain. The second still needs a
   well-founded vertical limit. This is an equivalence for the chosen
   projection. It does not assert that every pair of tracks lifts.
+
+### Lifting two successive splits through a limit
+
+The [joint extension](../InfinitaryCombinatorics/Constructible/MorassTwoTwinChange.lean)
+retains the actual successors of the two right splits. Consider a cofinal
+two-track motion with compatible marked squares on each track and a
+tail covered by such two-move intervals. The
+[lift theorem](../InfinitaryCombinatorics/Constructible/MorassTwoWindowLift.lean)
+constructs a narrow tower extension, including at countable cofinality.
+No column minimum assumption remains.
+
+* In a first bad column, a final segment without a least element has
+  arbitrarily late high-support jumps at row minima. Its labelled columns
+  have a [least one](../Jensen/MorassTwoTailJumps.lean). Take a smaller
+  column in the segment and then a sufficiently late high jump to contradict this.
+* The first move in an [interval](../Jensen/MorassTwoTwinWindow.lean)
+  may introduce additional point jumps on the second track. The corresponding
+  split records have support exactly the first terminal value $N$.
+  On the second track only records supported strictly above $N$ need
+  labels. These come from the original marks for the second move.
+* The [native interface](../InfinitaryCombinatorics/Constructible/MorassTwoNativeWindow.lean)
+  reads point squares in both directions and locates the two terminal
+  values below the new height. The coherent marked run is still an input.
+  The theorem does not assert that an arbitrary open tower carries one.
 
 ### Obstruction to a shared initial segment
 

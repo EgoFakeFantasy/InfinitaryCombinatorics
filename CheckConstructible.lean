@@ -2608,6 +2608,62 @@ example : Derives ZF (Jensen.Thinning.inL Jensen.MorassTwo.twinShiftLaw) :=
 #print axioms InfinitaryCombinatorics.Constructible.Drawing.shiftsTwo_iff
 #print axioms InfinitaryCombinatorics.Constructible.Drawing.terminal_two
 
+open YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project in
+example : Derives ZFC Jensen.MorassTwo.windowLaw :=
+  Jensen.MorassTwo.windowLaw_derives
+
+open YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project in
+example : Derives ZF (Jensen.Thinning.inL Jensen.MorassTwo.windowLaw) :=
+  Jensen.MorassTwo.windowLaw_in_L_derives
+
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.LimitProjection.twin_targets
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.UpperDiagram.right_restrict
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.CommonBranch_d.change_last
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.MarkSite_d.unique
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.ColumnLabels_d.bound
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.ColumnLabels_d.order
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.ColumnLabels_d.least
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.EndpointCut.marked_floor
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.EndpointCut.no_labelled_descent
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.LimitProjection.high_min
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.LimitProjection.twin_min
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Along.nondecreasing
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Along.between
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Along.stable
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.GapRecord_d.moves
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.GapRecord_d.outside
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.GapRecord_d.at_last
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.ActiveSplit_d.previous
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.ActiveSplit_d.record
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.ActiveSplit_d.copy
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.LastPivot_d.copy
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.ActiveSplit_d.restrict
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.LastPivot_d.critical
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.LastPivot_d.support
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.SingleWitness_d.locked
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TwinWindow_d.lower
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TwinWindow_d.higher
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TwinChange_d.arcs
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.VerticalMarks_d.data
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.VerticalMarks_d.codes
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.VerticalMarks_d.code
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.VerticalMarks_d.carry
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.VerticalMarks_d.pull
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.VerticalMarks_d.guide
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TwinEnd_d.rect
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TwinWindows_d.lower
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TwinWindows_d.higher
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TwinMarked_d.minimum
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.LastPivot_d.match_action
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TwinStart_d.window
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Tower_d.change_last
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Tower_d.twin_window
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.OpenTower_d.window_lift
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.windowLaw_derives
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.windowLaw_in_L_derives
+#print axioms InfinitaryCombinatorics.Constructible.Ordinals.vertical_arc_iff
+#print axioms InfinitaryCombinatorics.Constructible.Ordinals.window_extension
+
 #print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TraceComparison.club
 #print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TraceComparison.width_gap
 #print axioms InfinitaryCombinatorics.Jensen.MorassTwo.System_d.width_gap
