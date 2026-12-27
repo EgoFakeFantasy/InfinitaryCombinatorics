@@ -48,6 +48,7 @@ import MorassTwoUniversalLaw
 import MorassTwoRowIntervalLaw
 import MorassTwoLateGapLaw
 import MorassTwoClockLaw
+import MorassTwoClockCutLaw
 import MorassTwoCriterion
 import MorassTwoExtension
 import MorassTwoFinite
@@ -2181,6 +2182,38 @@ private def jensenRoots4 : Array Lean.Name := #[
     `InfinitaryCombinatorics.Jensen.MorassTwo.Timing.realize,
     `InfinitaryCombinatorics.Jensen.MorassTwo.LateTop_d.timing,
     `InfinitaryCombinatorics.Jensen.MorassTwo.LateTop_d.family,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.joint_bound_image,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.JointCut_d.pull,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.JointCut_d.visible_iff,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.JointCut_d.opens,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.JointAt_d.earlier,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.JointCut_d.continuous,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.JointCut_d.rises,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.seen_bound_iff,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.permanent_iff_bounds,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.cutFrontLaw_derives,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.cutFrontLaw_in_L_derives,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.InPlan_d.before_limit,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.SlotClock_d.seen,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.SlotClock_d.cut_at,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.SlotClock_d.cofinal_bounds,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.SlotClock_d.permanent,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.SlotClock_d.section_seq,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.SlotClock_d.section_cf,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.JointCut_d.between,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.JointCut_d.trace,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.SlotClock_d.traces,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.EndpointList_d.unique,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.endpoint_list,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.EndpointList_d.read,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.EndpointList_d.between,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.ClockEndpoints.read,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.ClockEndpoints.unique,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.ClockEndpoints.row,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.ClockEndpoints.table,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.ClockEndpoints.long_marks,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.ClockEndpoints.profiles,
+    `InfinitaryCombinatorics.Jensen.MorassTwo.LateTop_d.refine_clock,
     `InfinitaryCombinatorics.Jensen.MorassTwo.prepare_derives,
     `InfinitaryCombinatorics.Jensen.MorassTwo.prepare_in_L_derives,
     `InfinitaryCombinatorics.Jensen.MorassTwo.levelTest_derives,
