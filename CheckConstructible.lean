@@ -1006,6 +1006,71 @@ example : Derives ZF (Jensen.Thinning.inL Jensen.MorassTwo.smallLiftLaw) :=
 #print axioms InfinitaryCombinatorics.Constructible.Universe.small_lift_in_L_iff
 #print axioms InfinitaryCombinatorics.Constructible.Universe.small_lift_in_L
 
+open YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project in
+example : Derives ZF Jensen.MorassTwo.requestLaw :=
+  Jensen.MorassTwo.requestLaw_derives
+
+open YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project in
+example : Derives ZF (Jensen.Thinning.inL Jensen.MorassTwo.matchStep) :=
+  Jensen.MorassTwo.matchStep_in_L_derives
+
+open YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project in
+example : Derives ZFC Jensen.MorassTwo.routeLaw :=
+  Jensen.MorassTwo.routeLaw_derives
+
+open YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project in
+example : Derives ZF (Jensen.Thinning.inL Jensen.MorassTwo.routeLaw) :=
+  Jensen.MorassTwo.routeLaw_in_L_derives
+
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Shift.no_drop
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Shift.value
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Shift.sub
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Shift.unique
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Right_d.shift
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.from_predecessor
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.split_index
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.SplitIndex_d.branches
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Left_d.level_graph
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TwoBranches.match_step
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.graph_product_unique
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Matches.triangle
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Projects_d.before_append
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Matches.append
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TowerStep_d.matches
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.MatchedTower_d.advance
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.matchStep_derives
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.matchStep_in_L_derives
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.SplitPlan_d.split
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Follows_d.copy
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.SeenThrough_d.at_succ
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.seen_zero
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.seen_next
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Aligned.projects
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Aligned.follows
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Aligned.successor
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Aligned.keep_limit
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Aligned.read
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Aligned.recursion
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Aligned.finish
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.LimitProjection.old_min
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.LimitProjection.failure
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.BlockedRoute_d.discontinuous
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Aligned.problem
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.Aligned.resume
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.request_plan
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.RequestPlan_d.eligible
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.requestLaw_derives
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.requestLaw_in_L_derives
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.route
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.route_continuous
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.routeLaw_derives
+#print axioms InfinitaryCombinatorics.Jensen.MorassTwo.routeLaw_in_L_derives
+#print axioms InfinitaryCombinatorics.Constructible.Drawing.ReadsFamily.follows_iff
+#print axioms InfinitaryCombinatorics.Constructible.Coordinates.routed_iff
+#print axioms InfinitaryCombinatorics.Constructible.Coordinates.NativeTower.match_step
+#print axioms InfinitaryCombinatorics.Constructible.Universe.routed_in_L
+#print axioms InfinitaryCombinatorics.Constructible.Universe.routed_requests_in_L
+
 #print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TraceComparison.club
 #print axioms InfinitaryCombinatorics.Jensen.MorassTwo.TraceComparison.width_gap
 #print axioms InfinitaryCombinatorics.Jensen.MorassTwo.System_d.width_gap
