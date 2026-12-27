@@ -10,6 +10,7 @@ import Formalizations.CHBracket.SyntacticTransfer
 import Formalizations.CHBracket.SupplyModels
 import Formalizations.CHBracket.DiagramModels
 import Formalizations.CHBracket.PreparedModels
+import Formalizations.CHBracket.MixedModels
 
 /-!
 # The square-bracket question at the second uncountable cardinal

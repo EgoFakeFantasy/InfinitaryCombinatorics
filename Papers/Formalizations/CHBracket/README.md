@@ -129,6 +129,16 @@
 
 `via_prepared` 标出纯句法相对一致性还需的力迫步骤。当前推导已经在任意地模型里验证上述局部计算。由地模型构造迭代并证明它力迫反侧目标的完整论证，见前面以环境宇宙中存在大基数为前提的版本。
 
+### 在可枚举地模型中构造原迭代
+
+[MixedModels](MixedModels.lean) 的 `Object.Joint.consistent_mixed` 以 $\mathrm{Con}(\mathsf{ZFC}+\mathrm{SR})$ 为前提，给出同一个可枚举地模型、准备好的局部测度、迭代及其实际泛型扩张。`countable_mixed` 只需第九节可数封闭假设的一致性。这里允许地模型的自然数和序数对外部而言非标准。
+
+* [AlternatingRule](AlternatingRule.lean) 和 [AlternatingSteps](AlternatingSteps.lean) 实现原文的两个连续坐标。$2\gamma$ 处加 Sacks 实数，$2\gamma+1$ 处在刚得到的模型里重新取从旧 $\omega_1$ 到 $\gamma+1$ 的可数部分函数。[AlternatingDerivation](AlternatingDerivation.lean) 在一阶 ZFC 中推导可数支撑迭代存在及逐阶段 proper 性。
+* [AlternatingExtension](AlternatingExtension.lean) 证明检查映射保持 $\omega_1$，并与前段嵌入交换。[AlternatingReal](AlternatingReal.lean) 给出每个严格前段都遗漏的 Baire 实数。每个终段实数都有严格前段的名称，连续统至少达到旧长度在终段中的共尾数。
+* [AlternatingCollapse](AlternatingCollapse.lean) 从终段泛型恢复中间模型上的坍缩泛型。[AlternatingUnion](AlternatingUnion.lean) 在终段取并，得到真正的满射。[AlternatingCardinal](AlternatingCardinal.lean) 证明旧长度以下各序数都至多有 $\aleph_1$ 大小。
+
+`Run.second` 的前提包括旧长度仍为基数，`Run.continuum` 还需要正则性和连续统上界。`via_mixed` 将纯句法的一致性问题归约到这个具体泛型扩张满足 `noGoal`。
+
 ### 仅用可数封闭性
 
 [LocalMeasures](LocalMeasures.lean) 中的 `Ramsey.SectionNine` 对每个 $a\in H(\kappa^+)$ 要求一个大小为 $\kappa$、包含 $a,\kappa,V_\kappa$ 的传递模型。它满足含收集的 $\mathsf{ZFC}^-$ 和良序原则，对外部 $\omega$ 序列封闭，并带有非主、内部 $\kappa$ 完备、内部正规且弱顺从的测度。[ModelMeasure](ModelMeasure.lean) 要求每个测度一集合属于源模型。完备性和取迹只对图属于源模型的序列量化。[LocalResult](LocalResult.lean) 给出 `Object.Unordered.sectionNine`、`sectionNine_independence` 和 `local_exists`。
@@ -280,6 +290,16 @@ The theorem `via_supply` isolates one sufficient step for a purely syntactic tra
 * [RelativeTestTransfer](RelativeTestTransfer.lean) proves `test_collision` for two arbitrary formulas on conditions indexed by $\kappa$. The first parameter list is in $M_0$, the second in $M_1$. The rows having a common witness form a measure-one set exactly when the two lifted tests at $\kappa$ have the same witness below $j(\kappa)$. The conclusion of `test_transfer` gives the exact complement of the projection of the failures.
 
 For syntactic relative consistency, `via_prepared` identifies the remaining forcing step. The local calculations above hold in arbitrary grounds. The complete construction of the iteration forcing the negative conclusion uses the ambient large-cardinal hypothesis described earlier.
+
+### The original iteration over an enumerated ground
+
+In [MixedModels](MixedModels.lean), `Object.Joint.consistent_mixed` starts with $\mathrm{Con}(\mathsf{ZFC}+\mathrm{SR})$ and obtains a single enumerated ground, the prepared local measures, the iteration and its actual generic extension. The variant `countable_mixed` uses consistency of the countably closed hypothesis of Section 9. The ground may have externally nonstandard natural numbers and ordinals.
+
+* [AlternatingRule](AlternatingRule.lean) and [AlternatingSteps](AlternatingSteps.lean) implement both coordinates. At $2\gamma$ add a Sacks real. At $2\gamma+1$ compute the countable partial functions from the old $\omega_1$ to $\gamma+1$ in that intermediate model. [AlternatingDerivation](AlternatingDerivation.lean) derives existence and properness of every row of the countable-support iteration in first-order ZFC.
+* [AlternatingExtension](AlternatingExtension.lean) proves that the check maps preserve $\omega_1$ and commute with prefix embeddings. [AlternatingReal](AlternatingReal.lean) gives a Baire real missing from each strict prefix. Every final real has a name from a strict prefix, and the continuum is at least the final cofinality of the old length.
+* [AlternatingCollapse](AlternatingCollapse.lean) recovers a collapse generic over the intermediate model. [AlternatingUnion](AlternatingUnion.lean) takes its union in the final model to obtain a surjection. [AlternatingCardinal](AlternatingCardinal.lean) bounds each ordinal below the old length by $\aleph_1$.
+
+`Run.second` assumes the length stays a cardinal. `Run.continuum` also assumes regularity and an upper bound for the continuum. The remaining premise of `via_mixed` is that this specific generic extension satisfies `noGoal`.
 
 ### Countably closed sources
 

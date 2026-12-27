@@ -5273,4 +5273,33 @@ example : InfinitaryCombinatorics.Constructible.Universe.V.{0}.SatisfiesSentence
 #print axioms Joint.consistent_ready
 #print axioms Joint.prepared_extensions
 end
+
+-- The interleaved iteration, its actual quotients and its cardinal bounds.
+section
+open Cubical.Ramsey.Relative Cubical.Ramsey.Relative.Alternating
+open Object CountableModels.SetForcing InfinitaryCombinatorics.CountableSupport
+
+example : Derives ZFC allRows := derives_rows
+example : Consistent Joint.strongTheory →
+    ∃ M : Structure.{1}, M.Models Joint.strongTheory ∧ M.Models Joint.preparedTheory ∧
+      Nonempty (Joint.Mixed M) := Joint.consistent_mixed
+example : Consistent Joint.countableTheory →
+    ∃ M : Structure.{1}, M.Models Joint.countableTheory ∧ Nonempty (Joint.Mixed M) :=
+  Joint.countable_mixed
+example {M : Structure.{1}} (A : Joint.Mixed M) : GenericExtension M A.N := A.extension
+example {M : Structure.{1}} (A : Joint.Mixed M) :
+    A.N.IsHartogsNumber (pairing A.map.zfc) (A.e A.P.X) (A.e A.P.ω) := A.map.first
+example {M : Structure.{1}} (A : Joint.Mixed M) {a : A.N.Domain} (ha : a ∈ A.e A.length) :
+    A.N.CardinalLessOrEqual (pairing A.map.zfc) a (A.e A.P.X) := A.collapsed ha
+
+#print axioms Alternating.derives_rows
+#print axioms Run.block
+#print axioms Run.fresh
+#print axioms Run.lower
+#print axioms Run.surject
+#print axioms Run.second
+#print axioms Run.continuum
+#print axioms Joint.consistent_mixed
+#print axioms Joint.via_mixed
+end
 end InfinitaryCombinatorics.Formalizations.CHBracket
