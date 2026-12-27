@@ -15,6 +15,7 @@ import InfinitaryCombinatorics.Constructible.MorassTwoRouted
 import InfinitaryCombinatorics.Constructible.MorassTwoDirectPresentation
 import InfinitaryCombinatorics.Constructible.MorassTwoJumpOrder
 import InfinitaryCombinatorics.Constructible.MorassTwoIndividualRank
+import InfinitaryCombinatorics.Constructible.MorassTwoRankFilter
 import InfinitaryCombinatorics.Principles.MorassTwo.WidthGap
 import InfinitaryCombinatorics.Principles.MorassTwo.Slide
 import MorassTwoFinite
@@ -83,6 +84,10 @@ import MorassTwoFinite
 * `rankCriterion_in_L_derives` reduces existence to arbitrarily high
   single path ranks, even with different projections for different
   ranks. `Universe.individualRanks_iff_joint` counts coded predecessors.
+* `rankOrderLaw_derives` compares full path ranks by stationary
+  coordinate comparisons, even across different narrow diagrams.
+  `initialRanks_in_L_derives` realizes every rank below κ⁺.
+  `firstBoundary_derives` tests κ⁺ by a single climbing mark.
 * `Jensen.MorassTwo.bounded_in_L_derives_iff` reduces the existence
   statement to one using proper stages and bounded pieces.
 

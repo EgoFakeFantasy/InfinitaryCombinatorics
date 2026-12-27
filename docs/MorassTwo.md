@@ -266,6 +266,23 @@ $\kappa$ 和任意内部请求表 $P$，同时构造长度为 $\kappa$ 的下表
   [双向接口](../InfinitaryCombinatorics/Constructible/MorassTwoIndividualRank.lean)使用 L 内计算的两次后继。
   仍需构造序号任意高的路径。未断言每个完整系统都来自这种诱导极限。
 
+### 用驻集上的单个标记检验序号
+
+- 在不可数正则高度 θ，[读出前驱](../Jensen/MorassTwoRankTrace.lean)得到连续递增的迹。
+  [在 club 上比较](../Jensen/MorassTwoRankClub.lean)只用到较小序号所在图的行宽界。
+  对两张窄图，[序号比较](../Jensen/MorassTwoRankOrder.lean)等价于驻集上逐点比较，也等价于 club 上逐点比较。
+  两侧都在模型中量化 club。[原生接口](../InfinitaryCombinatorics/Constructible/MorassTwoRankFilter.lean)保留这个限制。
+- 普通 morass 的[顶点祖先路径](../Jensen/MorassTwoReferenceRank.lean)在全部路径中的序号等于顶点坐标。
+  对任意给定驻集 S 和任意一个参考序号，找一个[旧标记](../Jensen/MorassTwoStationaryMark.lean)，使其在 S 的某个驻子集上
+  两两相容，并在每个选中高度容纳不短于参考值的[列链](../Jensen/MorassTwoTallMark.lean)。
+  [充要性](../Jensen/MorassTwoReferenceTests.lean)在 ZFC 中证明。不同序号可以各换图、标记和驻子集。
+  [外部递增链](../InfinitaryCombinatorics/Constructible/MorassTwoColumnChain.lean)无须在 L 内成集，链的每一列都要有 L 编码。
+- [直接末行](../Jensen/MorassTwoInitialRanks.lean)给出每个 ξ < θ 的路径，在所有 i > ξ 处取值 ξ。
+  在 L 内取 θ = κ⁺，[对象推导](../InfinitaryCombinatorics/Constructible/MorassTwoLocalCompletion.lean)已实现这整个初段。
+  [第一个界点](../Jensen/MorassTwoClimbing.lean) θ 本身要求一个能够容纳任意长于给定 ξ < θ 的列链的标记。
+  [本地等价](../InfinitaryCombinatorics/Constructible/MorassTwoMeetsPath.lean)保留驻集和标记坐标。
+  尚须构造 θ 及以上直到 κ⁺⁺ 以下的见证。
+
 ### 哪些初段不能用
 
 [行宽分离](../Jensen/MorassTwoWidthGap.lean)给出 ZFC 中的必要条件。
@@ -640,6 +657,26 @@ uses both branches. With first width one, `projectionLaw_derives` gives an ordin
   uses only predecessors coded in L. The [two-way interface](../InfinitaryCombinatorics/Constructible/MorassTwoIndividualRank.lean)
   computes both successors in L. Constructing paths of unbounded rank remains open here.
   We do not assert that every full system arises from an induced limit.
+
+### Testing each rank on one stationary set of readings
+
+- At regular uncountable height θ, the [predecessor traces](../Jensen/MorassTwoRankTrace.lean)
+  are increasing and continuous. [Club inclusion](../Jensen/MorassTwoRankClub.lean) uses narrowness only
+  on the side of the smaller rank. For two narrow diagrams [rank comparison](../Jensen/MorassTwoRankOrder.lean)
+  is equivalent to pointwise comparison on a stationary set, hence on a club.
+  The [native interface](../InfinitaryCombinatorics/Constructible/MorassTwoRankFilter.lean) quantifies over the clubs of L.
+- The [ancestor path](../Jensen/MorassTwoReferenceRank.lean) of a top point of an ordinary morass
+  has that point's rank among all paths. For a prescribed stationary S and one such reference,
+  find a [single old mark](../Jensen/MorassTwoStationaryMark.lean) coherent on a stationary subset
+  of S, carrying [chains of columns](../Jensen/MorassTwoTallMark.lean) at least as long as the reference values there.
+  [Both directions](../Jensen/MorassTwoReferenceTests.lean) hold in ZFC. Each reference can use its own
+  diagram, mark and stationary subset. [External chains](../InfinitaryCombinatorics/Constructible/MorassTwoColumnChain.lean)
+  may be used as long as their individual columns are coded in L.
+- The [direct row](../Jensen/MorassTwoInitialRanks.lean) realizes each ξ < θ by a path equal to ξ
+  at all i > ξ. For θ = κ⁺ in L, the [object proof](../InfinitaryCombinatorics/Constructible/MorassTwoLocalCompletion.lean)
+  gives this whole initial interval. [Reaching θ](../Jensen/MorassTwoClimbing.lean) requires a mark
+  supporting chains of unbounded length below θ. The [native equivalence](../InfinitaryCombinatorics/Constructible/MorassTwoMeetsPath.lean)
+  retains the stationary set and mark coordinates. Witnesses from θ up to κ⁺⁺ remain to be constructed.
 
 ### Obstruction to a shared initial segment
 

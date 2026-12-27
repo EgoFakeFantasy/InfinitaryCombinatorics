@@ -24,7 +24,7 @@ variable {Z : M.Models ZF}
 
 /-- The model's set of regressive inputs supplies the induction.
 No evaluation of an external function on its ordinals is needed. -/
-private theoremₛ compare_traces (Z : M.Models ZF) (oa : M.IsOrdinal a) (ob : M.IsOrdinal b)
+theoremₛ compare_traces (Z : M.Models ZF) (oa : M.IsOrdinal a) (ob : M.IsOrdinal b)
     {P : M.Domain → M.Domain → Prop}
     (read : ∀ x, M.mem x F ↔ M.mem x a ∧ ∃ y, M.mem y x ∧ M.mem y b ∧ P x y)
     (total : ∀ x, M.mem x a → ∃ y, M.mem y b ∧ P x y)
