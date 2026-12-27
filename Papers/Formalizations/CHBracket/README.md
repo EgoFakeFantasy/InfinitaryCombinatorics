@@ -340,6 +340,12 @@
 
 [StrongPointwise](StrongPointwise.lean) 的 `Object.Joint.derive_pointwise` 将指定基数与完整迭代写入同一句 ZFC 定理。对每个满足嵌入版、局部测度版强 Ramsey 条件或可测条件的 $\kappa$，[MixedPresentations](MixedPresentations.lean) 给出的可数支撑递归有解。对任意满足递归的表示，所有阶段的 proper 性和末阶段的强迫结论都是推论。[MixedPositions](MixedPositions.lean) 在同一强迫关系中用旧 $\omega_1$ 与该 $\kappa$ 的检查名代入 `AtCardinals_d`。旧 $\omega_1$ 保持不变，$\kappa=\omega_2=2^{\aleph_0}$，有限调色板的两色上界成立，且不存在见证负方括号关系的可数染色。`prescribed_extension` 适用于任意有相应泛型的基模型。
 
+### 正面方向和共同基模型的判据
+
+[PositiveZFC](PositiveZFC.lean) 的 `positive_in_zfc` 证明 ZFC 自身可以推出正面结论的可强迫性，其中包含 $2^{\aleph_0}=\aleph_2$。[CohenPreparation](CohenPreparation.lean) 先强迫 CH，再决定哪个旧序数将成为第二不可数基数。[CohenCapacity](CohenCapacity.lean) 在这个序数的有序对上添加 Cohen 实数。CH 给出 $(\aleph_2)^{\aleph_0}=\aleph_2$，读名编码控制新连续统的上界，对角线上的新实数给出下界。
+
+[ForkCriterion](ForkCriterion.lean) 的 `fork_iff` 证明，对任意扩张 ZFC 的理论 $T$，存在满足 $T$ 的可数基模型及其正反两个泛型扩张，当且仅当 $T$ 加上反面结论的可强迫性是一致的。[CohenEmpty](CohenEmpty.lean) 用空指标集上的单点强迫在给定条件以下作第二步，把该条件强迫的句子变成整个偏序强迫的句子。一般判据允许平凡扩张。强 Ramsey 情形另外有上文指定迭代和两个检查名的结论。这里没有从反面结论推出强 Ramsey 基数的一致性。
+
 ### 仅用可数封闭性
 
 [LocalMeasures](LocalMeasures.lean) 中的 `Ramsey.SectionNine` 对每个 $a\in H(\kappa^+)$ 要求一个大小为 $\kappa$、包含 $a,\kappa,V_\kappa$ 的传递模型。它满足含收集的 $\mathsf{ZFC}^-$ 和良序原则，对外部 $\omega$ 序列封闭，并带有非主、内部 $\kappa$ 完备、内部正规且弱顺从的测度。[ModelMeasure](ModelMeasure.lean) 要求每个测度一集合属于源模型。完备性和取迹只对图属于源模型的序列量化。[LocalResult](LocalResult.lean) 给出 `Object.Unordered.sectionNine`、`sectionNine_independence` 和 `local_exists`。
@@ -702,6 +708,12 @@ In [EmbeddingEquivalence](EmbeddingEquivalence.lean), `derive_equivalence` prove
 * [HullAmenability](HullAmenability.lean) restricts a normal measure to the transitive part. For each internal sequence of length $\kappa$, including the index set of its measure-one entries in the closure requirements gives weak amenability. [MeasurableSource](MeasurableSource.lean) concludes both strongly Ramsey assertions.
 
 [StrongPointwise](StrongPointwise.lean) proves `Object.Joint.derive_pointwise` in ZFC. For each $\kappa$ satisfying either strongly Ramsey predicate or the measurable predicate, there exists a presentation of the countable support recursion in [MixedPresentations](MixedPresentations.lean). Every such presentation is proper at all stages and forces the counterexample at the last stage. [MixedPositions](MixedPositions.lean) evaluates `AtCardinals_d` on the check names of the old $\omega_1$ and this very $\kappa$. The old $\omega_1$ is preserved, $\kappa=\omega_2=2^{\aleph_0}$, the two-colour bound holds for all finite palettes, and no countable colouring witnesses the negative square-bracket relation. The theorem `prescribed_extension` applies to any ground model for which a generic is given.
+
+### Positive forcing and the common ground criterion
+
+[PositiveZFC](PositiveZFC.lean) proves `positive_in_zfc`. ZFC alone derives the forceability of the positive answer with $2^{\aleph_0}=\aleph_2$. [CohenPreparation](CohenPreparation.lean) forces CH and decides which ground ordinal becomes the second uncountable cardinal. [CohenCapacity](CohenCapacity.lean) adds Cohen reals indexed by ordered pairs of vertices on that ordinal. CH gives $(\aleph_2)^{\aleph_0}=\aleph_2$, the reading codes bound the new continuum from above and the reals on the diagonal give the lower bound.
+
+For any theory $T$ extending ZFC, `fork_iff` in [ForkCriterion](ForkCriterion.lean) shows that a countable model of $T$ with generic extensions giving both answers exists exactly when $T$ together with the negative forcing prediction is consistent. [CohenEmpty](CohenEmpty.lean) uses a one-point second step below a given condition to pass from forcing a sentence at that condition to an order forcing it everywhere. The general criterion allows trivial extensions. The strongly Ramsey construction also identifies the iteration and the two check names. No consistency lower bound for the large cardinal is claimed.
 
 ### Countably closed sources
 

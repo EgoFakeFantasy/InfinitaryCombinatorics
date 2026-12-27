@@ -6193,4 +6193,28 @@ example {M : Structure.{1}} (z : M.Models ZFC) (k : M.Domain)
 #print axioms Object.Joint.derive_pointwise
 #print axioms prescribed_extension
 end
+
+-- The positive forcing works over any ZFC ground. Only the negative
+-- prediction needs to be added in the criterion for a pair of extensions.
+section
+open Object Object.Joint CountableModels.SetForcing
+open YesMetaZFC YesMetaZFC.SetTheory
+
+example : Derives ZFC (forceable yesGoal) := positive_in_zfc
+example : Derives ZFC (iffSentence alternatives (forceable noGoal)) :=
+  alternatives_iff_counter
+example : Derives ZFC (iffSentence (forceable noGoal) (forceable counterGoal)) :=
+  counter_equivalence
+example {T : YesMetaZFC.SetTheory.Theory} (inc : ∀ t, ZFC t → T t) :
+    Fork T ↔ Consistent (add (forceable noGoal) T) := fork_iff inc
+example : Fork strongTheory ↔ Consistent strongTheory := strong_fork_iff
+example : Fork ZFC ↔ Consistent negative := zfc_fork_iff
+
+#print axioms positive_in_zfc
+#print axioms positive_over
+#print axioms forceable_iff_generic
+#print axioms fork_iff
+#print axioms strong_fork_iff
+#print axioms zfc_fork_iff
+end
 end InfinitaryCombinatorics.Formalizations.CHBracket
