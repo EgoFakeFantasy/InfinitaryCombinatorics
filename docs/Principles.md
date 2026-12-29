@@ -58,6 +58,20 @@ Under ◇(S), [simultaneous columns](../InfinitaryCombinatorics/Principles/Diamo
 
 假设 ◇(S)，可用[同时猜测的各列](../InfinitaryCombinatorics/Principles/DiamondColumns.lean)分别记录分块标号、club 和任意给定的 λ 的子集。[联合猜测](../InfinitaryCombinatorics/Principles/DiamondClubGuessing.lean)也适用于 λ = κ⁺。固定分拆、club 序列和子集猜测序列后，任给目标 club 和子集，每一块中都有驻集多行同时猜中整行和相应初段。在 S 中任何包含至少一整块的子域上，两种[失败理想恰在 2^λ < μ 时 μ 饱和](../InfinitaryCombinatorics/Principles/DiamondClubSaturation.lean)。
 
+### 直接后继上的弱 club 猜测 / Weak club guessing at a direct successor
+
+若 κ 不可数正则、τ > κ 正则，S 是 τ 中共尾数为 κ 的驻集，就能**先固定**每个 δ ∈ S 上序型为 κ 的 club 枚举 fδ。对任意目标 club E ⊆ τ，有驻集多个 δ ∈ S 满足 {i < κ | fδ(i+1) ∈ E} 在 κ 中驻定。允许 τ = κ⁺。τ = κ⁺ 时对应 [Soukup–Soukup 定理 2.1](https://arxiv.org/abs/1003.4670)。整行包含的旧定理仍要求 κ⁺ < τ。
+
+Let κ be uncountable regular and τ > κ regular. On any stationary S of points of cofinality κ in τ, fix club enumerations fδ of order type κ. For **every** club E in τ, stationarily many δ in S have a stationary set of i in κ with fδ(i+1) in E. The case τ = κ⁺ recovers Shelah's theorem as presented by Soukup and Soukup. Full-row guessing retains its separate cardinal gap.
+
+1. [ClubEnumeration](../InfinitaryCombinatorics/Principles/ClubEnumeration.lean) → [ClubCuts](../InfinitaryCombinatorics/Principles/ClubCuts.lean) → [ClubGapDescent](../InfinitaryCombinatorics/Principles/ClubGapDescent.lean) → [StationaryGaps](../InfinitaryCombinatorics/Principles/StationaryGaps.lean). Thin and re-enumerate at club indices. A common cut and pressing down rule out indefinite refinement. / 在 club 指标上细化并重新枚举，用共同截点和压低引理排除无限次失败。
+2. [ClubGapSelection](../InfinitaryCombinatorics/Principles/ClubGapSelection.lean) + [ClubSuccessors](../InfinitaryCombinatorics/Principles/ClubSuccessors.lean) → [WeakClubGuessing](../InfinitaryCombinatorics/Principles/WeakClubGuessing.lean). Fix one point in each half-open gap, then move the successor entries. / 每个半开区间预先选一点，替换后继项并证明新值域仍然闭且共尾。入口为 `shelah_weak_club_guessing` 和 `weak_club_guessing_succ`。
+3. [SuccessorGuessingIdeal](../InfinitaryCombinatorics/Principles/SuccessorGuessingIdeal.lean) → [PartitionedSuccessorGuessing](../InfinitaryCombinatorics/Principles/PartitionedSuccessorGuessing.lean). The failure ideal is normal. A single sequence works on all cells of a stationary partition, with quotient cardinality 2^τ. / 失败理想正规。对一个驻集分割，能令所有块共用同一枚举族。商的势为 2^τ。
+
+`diagonal_hits` 给出长度 τ 的 club 序列版本。在正多行上，每行有同一驻集指标集，使得对每个 i < δ，沿这组指标最终命中第 i 个 club。`separate_full` 在每个正限制中找到一个仍为正的子族，其中各行经过同一个固定点，因而整行猜测失败。
+
+For a sequence of τ clubs, `diagonal_hits` yields a positive set of rows. Each has a stationary set of indices along which it eventually meets every target indexed below δ. In every positive restriction, `separate_full` gives a positive subfamily whose rows share one fixed point, precluding full-row guessing there.
+
 ## Minimal walks · 最小行走
 
 1. [WalkRows and ClubSequence](../InfinitaryCombinatorics/Principles/WalkRows.lean) use cofinal rows below their indices. Club sequences have closed cofinal limit rows and singleton successor rows. [Ordinal ladders](../InfinitaryCombinatorics/Principles/LadderWalks.lean) reuse `CSequence κ` on `κ.ToType`. 共尾行已足够定义最小步。一般 club 序列在极限层取闭共尾集，后继层取前驱单点集。原有 ω-阶梯通过 `CSequence.toClubSequence` 接入。
