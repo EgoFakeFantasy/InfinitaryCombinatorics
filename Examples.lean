@@ -7107,3 +7107,17 @@ example {J : SetIdeal ℕ} {A H E : Set (Set ℕ)} {Z : Set ℕ}
       {k | b k = true}.Finite :=
   code.small_iff_finite hs sub he b
 end InfinitaryCombinatorics.MADTheory
+
+namespace InfinitaryCombinatorics.MADTheory
+open SetIdeal
+example {ι : Type} {K : ι → SetIdeal ℕ} {J : SetIdeal ℕ} {T : Set ℕ} {θ : Cardinal.{0}}
+    {p : ℕ → ℕ} (hj : Admissible J) (orth : OrthogonalIdeals K)
+    (hk : ∀ i, PIdeal (K i)) (hp : FiniteToOne p) :
+    PositiveSelection (fun i => (K i).restrictAlong p) J T θ ↔
+      ¬ TraceObstruction K ((J.localize (· ∈ T)).pushforward p) (p '' T) θ :=
+  positiveSelection_restrictAlong_iff hj orth hk hp
+
+example : TraceActive (chainPIdeal Triangular.A) (blockWidth Triangular.C) Set.univ ∧
+    ¬ HasTraceMaximum (chainPIdeal Triangular.A) (blockWidth Triangular.C) Set.univ :=
+  ⟨Triangular.active,Triangular.no_maximum⟩
+end InfinitaryCombinatorics.MADTheory
