@@ -244,3 +244,42 @@ remains positive modulo the **whole** old family.
 单射限制。若这样的迹只有有限多个，删去它们后用分量的稠密性控制纤维宽度。
 在单射限制上，推前恰保留块检验。应用时只需计数并指派在当前域上有正迹的旧成员，
 选出的集合对于**整个旧族**生成的理想仍然为正。
+
+## A strict triangular upper bound / 三角形理想的严格上界
+
+[Ideal](../InfinitaryCombinatorics/MAD/TriangleIdeal.lean) →
+[Placement](../InfinitaryCombinatorics/MAD/TrianglePlacement.lean) →
+[Reduction](../InfinitaryCombinatorics/MAD/TriangleReduction.lean) →
+[Comparisons](../InfinitaryCombinatorics/MAD/TriangleSpectrum.lean)
+
+On the coded pairs (k,i) with i ≤ k, adjoin sets finite in each column i
+to the ideal of bounded row width. Points outside the triangle are ignored.
+The resulting `Triangular.W` is proper. A set belongs to it exactly when
+the width loss along the column tails has a uniform eventual bound.
+
+在编码的三角形 i ≤ k 上，从每行 k 宽度一致有界的理想出发，加入每列 i
+都只含有限点的集合。三角形外的点不影响检验。所得的 `Triangular.W` 是真理想，
+其成员恰为沿列尾序列满足统一最终宽度损失界的集合。
+
+For an ordinary AD family of size below 𝔞 and 𝔰, every positive restriction
+of disjoint finite-block width plus the family is **strictly below** W.
+The forward comparison even has a bijective witness. In the reverse
+direction there is no Katětov map, since W cannot reduce to any admissible
+P⁺ ideal. For Fin plus an ordinary family, the bound below 𝔞 alone suffices.
+
+普通 AD 族大小小于 𝔞 和 𝔰 时，把该族加入不交有限块的有界宽度理想后，
+所得理想的每个正限制都在 Katětov 序中严格低于 W。正向甚至可以用双射，
+反向不存在 Katětov 映射，因为 W 无法归约到任何容许 P⁺ 理想。
+若底理想是 Fin，则只需小于 𝔞。
+
+[Products](../InfinitaryCombinatorics/MAD/TriangleProduct.lean) →
+[Selection test](../InfinitaryCombinatorics/MAD/TriangleTest.lean).
+For orthogonal chains below both cardinal bounds, universal selection
+follows if every injective placement of the triangle gives one chain
+whose levels all have W-positive preimages. It suffices that the same
+product of two free ultrafilters reads every level for that placement.
+The product and the chain can depend on the placement.
+
+对两两正交的链，在上述两个基数界下，若三角形的每种单射放置都能找到一条链，
+使其所有级的原像均为 W 正集，就能推出普遍正选择。一个充分条件是对每种放置，
+有一对自由超滤的乘积同时包含所选链的各级原像。乘积和链都允许依赖放置。

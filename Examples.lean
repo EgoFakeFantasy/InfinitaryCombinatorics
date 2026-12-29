@@ -7148,3 +7148,25 @@ example {ι : Type} {K : ι → SetIdeal ℕ} {θ : Cardinal.{0}}
     ∃ Z ⊆ T, Positive (generatedMod (blockWidth C) A) Z ∧ p '' Z ∈ componentSets K :=
   (none.universal orth hk size split).width hp hc dis ha small assigned pos
 end InfinitaryCombinatorics.MADTheory
+
+namespace InfinitaryCombinatorics.MADTheory
+open SetIdeal Cardinal
+example {A : Set (Set ℕ)} {C : ℕ → Set ℕ} {Y : Set ℕ}
+    (ha : ADFamily A) (size : #A < almostDisjointnessNumber) (split : #A < R0.splittingNumber)
+    (hc : ∀ n, (C n).Finite) (dis : Pairwise (fun i j => Disjoint (C i) (C j)))
+    (pos : Positive (generatedMod (blockWidth C) A) Y) :
+    let L := (generatedMod (blockWidth C) A).localize (· ∈ Y)
+    KatetovBlass L Triangular.W ∧ ¬ Katetov Triangular.W L := by
+  obtain ⟨embed,strict⟩ := strict_triangle_width ha size split hc dis pos
+  exact ⟨embed.kb,strict⟩
+
+example {ι : Type} {A : ι → ℕ → Set ℕ} {θ : Cardinal.{0}}
+    (dec : ∀ i, Antitone (A i))
+    (orth : OrthogonalIdeals (fun i => chainPIdeal (A i)))
+    (size : θ < almostDisjointnessNumber) (split : θ < R0.splittingNumber)
+    (test : ∀ u : ℕ → ℕ, Triangular.support.InjOn u →
+      ∃ i, ∀ n, Positive Triangular.W (u ⁻¹' A i n)) :
+    UniversalSelection (fun i => chainPIdeal (A i)) θ :=
+  (noWidthObstruction_of_triangle dec orth size split test).universal
+    orth (fun i => chainPIdeal_pIdeal _) size split
+end InfinitaryCombinatorics.MADTheory
