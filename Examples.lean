@@ -7030,3 +7030,23 @@ example {A : Set (Set ℕ)} {C : ℕ → Set ℕ}
   ha.closed_rat_adCodes hi (blockWidth_presentation hc hl) (blockWidth_admissible hj)
 
 end InfinitaryCombinatorics.MADTheory
+
+namespace InfinitaryCombinatorics.MADTheory
+open SetIdeal MeasureTheory
+
+-- Analytic sources have the same Katětov comparisons with these two ideals.
+-- The extension itself cannot reduce to the base.
+example :
+    ∃ A : Set (Set ℕ), #A = 𝔠 ∧ MaximalMod dyadicWidth A ∧
+      ¬ Katetov (generatedMod dyadicWidth A) dyadicWidth ∧
+      ∀ I : SetIdeal ℕ, AnalyticSet I.codes →
+        (Katetov I (generatedMod dyadicWidth A) ↔ Katetov I dyadicWidth) := by
+  obtain ⟨A,size,ma,_,_,_,_,_,strict,spec⟩ := dyadic_strict_extension
+  exact ⟨A,size,ma,strict,fun I an => (spec I an).1⟩
+
+example {A : Set (Set ℕ)} (ha : ADFamily A) {Z : Set ℕ} (hz : ¬ InIdeal A Z)
+    {K : SetIdeal ℕ} (hk : Admissible K) (an : AnalyticSet K.codes) (tall : Tall K) :
+    ¬ Katetov K ((generatedIdeal A).localize (· ∈ Z)) :=
+  fun m => (analytic_predecessors_of_ad ha hz hk an).1.mp m tall
+
+end InfinitaryCombinatorics.MADTheory
