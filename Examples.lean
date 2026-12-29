@@ -7456,3 +7456,14 @@ example {s : Set ℕ} {A : Set (Set ℕ)} (ha : ADMod (ideal s) A)
     ha.weighted_not_pIdeal fin dis (pos s) hy⟩
 
 end InfinitaryCombinatorics.MADTheory
+
+namespace InfinitaryCombinatorics.MADTheory
+open Set SetIdeal Cardinal Invariants
+
+example (gap : boundingNumber < sigma.ord.cof) :
+    ∃ J : SetIdeal ℕ, Admissible J ∧ Tall J ∧ FSigma J ∧
+      SmallProductsPositiveLimits FirstCountableCountablyCompactT2 sigma J univ :=
+  (small_products_seqCompact_iff_tall_fsigma gap).mp
+    (smallProductsSeqCompact_iff_le_sigma.mpr le_rfl)
+
+end InfinitaryCombinatorics.MADTheory
