@@ -96,3 +96,13 @@ For χ ≥ ℵ₁ assume the countable cover formula and failure of Pr(χ⁺, �
 
 `ForcesJoint.truth` 要求给定包含该条件的泛滤子。这里只传递已有的局部失败。
 `ForcesJoint.truth` takes a generic containing the condition. An initial failure of Pr remains a hypothesis throughout.
+
+## Completely separable MAD families / 完全可分 MAD 族
+
+The meeting tables below use ordinary subsets of ℕ. They do not identify the classical MAD invariant with a minimum taken modulo an arbitrary ideal. / 本节使用 ℕ 上的普通几乎不交族，保留经典 𝔞 和模一般理想下极小势的区别。
+
+- [MeetingMasks](../InfinitaryCombinatorics/MAD/MeetingMasks.lean) turns a countable meeting set of arbitrary order type into at most 𝔟 rows of order type ω. / 把任意可数序型的猜测集转为至多 𝔟 个序型恰为 ω 的行。
+- [AlephPlanks](../InfinitaryCombinatorics/MAD/AlephPlanks.lean) → [MeetingBracket](../InfinitaryCombinatorics/MAD/MeetingBracket.lean) → [ParallelRows](../InfinitaryCombinatorics/MAD/ParallelRows.lean) → [MeetingSchedule](../InfinitaryCombinatorics/MAD/MeetingSchedule.lean). At each step the block is at least as large as its prefix but smaller than the order being decomposed. This handles singular sizes and leaves an actual row below the test supremum. / 每块大小至少是它之前的初段大小，又严格小于当前分解的基数。递归包括奇异基数，安排出的行严格早于测试集上确界。
+- [CompleteSSH](../InfinitaryCombinatorics/MAD/CompleteSSH.lean). Fix θ < 𝔟. If H(θ,κ) holds for every 𝔟 ≤ κ < 𝔰, each countable infinite AD seed extends to a completely separable MAD of size 𝔠. In particular SSH, or just its countable covering formula, suffices when ℵ₁ < 𝔟. No upper bound on 𝔰 is required. / 固定 θ < 𝔟。只要每个 𝔟 ≤ κ < 𝔰 都满足 H(θ,κ)，每个可数无限 AD 族都可扩张为大小 𝔠 的完全可分 MAD 族。特别地，当 ℵ₁ < 𝔟 时，SSH 或仅其可数覆盖公式就够了，无需给出 𝔰 的上界。
+
+Under SSH, failure of such an extension forces 𝔟 = ℵ₁, 𝔞 < 𝔰, 𝔰 ≥ ℵ_(ω+1) and failure of P(𝔟,𝔰). This implication does not assert that failure is consistent. / 若在 SSH 下扩张失败，则必有 𝔟 = ℵ₁、𝔞 < 𝔰、𝔰 ≥ ℵ_(ω+1) 且 P(𝔟,𝔰) 失败。该逆否方向未断言这种失败的一致性。
