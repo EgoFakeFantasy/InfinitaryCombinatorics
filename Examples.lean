@@ -7554,3 +7554,15 @@ example {J K L : SetIdeal ℕ} {A B : Set (Set ℕ)} {U : Set ℕ}
   (h.maximal ha hb).infinite_of_proper ok
 
 end InfinitaryCombinatorics.MADTheory
+
+namespace InfinitaryCombinatorics.SetIdeal.weightedWidth.Spectrum
+open Set Cardinal MADTheory
+
+-- The Fσ codes distinguish all maximal extensions in the same realization.
+example : ∃ A B, (∀ s, MaximalMod (ideal s) (family A B s) ∧ #(family A B s) = 𝔠) ∧
+    ∀ s t, Katetov (ideal s) (extension A B t) ↔ Katetov (extension A B s) (extension A B t) := by
+  obtain ⟨A,B,h⟩ := maximal_spectrum
+  exact ⟨A,B,fun s => ⟨h.maximal s,h.card s⟩,fun s t =>
+    (h.orders s t).2.2.2.symm.trans (h.orders s t).2.2.1⟩
+
+end InfinitaryCombinatorics.SetIdeal.weightedWidth.Spectrum

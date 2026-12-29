@@ -98,19 +98,11 @@ theorem le_of_almostSubset (sub : AlmostSubset s t) : PcfProject.Ideal.Le (ideal
     simpa only [allowance,ite_eq_right m] using lower t n
   exact (cap n).trans (Nat.mul_le_mul (le_max_right _ _) inc)
 
-theorem almostSubset_of_katetov (map : Katetov (ideal s) (ideal t)) :
-    AlmostSubset s t := by
-  obtain ⟨k,_,test⟩ := (katetov_iff fin fin dis dis (pos s) (pos t)).mp map
-  refine almostSubset_iff_eventually.mpr ⟨k,fun j late mem => ?_⟩
-  by_contra out
-  have gap : k * scale j < scale (j+1) := by
-    rw [scale]
-    exact Nat.mul_lt_mul_of_pos_right (by omega) (scale_pos j)
-  have high : scale j * (k * allowance t j) < (rows j).ncard := by
-    rw [len,show allowance t j = scale j by simp [allowance,out]]
-    exact Nat.mul_lt_mul_of_pos_left gap (scale_pos _)
-  obtain ⟨i,_,small,hit⟩ := test j (scale j) (scale_pos j) high
-  rw [show allowance t j = scale j by simp [allowance,out]] at small
+theorem no_fit {s : Set ℕ} {j t : ℕ} (mem : j ∈ s) (gap : t < scale (j+1)) :
+    ¬ Fits rows (allowance s) 0 t (rows j).ncard := by
+  intro h
+  obtain ⟨i,_,small,hit⟩ := h (scale j) (scale_pos j)
+    (by rw [len]; exact Nat.mul_lt_mul_of_pos_left gap (scale_pos _))
   have earlier : i < j := by
     rcases lt_trichotomy i j with lt | eq | gt
     · exact lt
@@ -122,6 +114,18 @@ theorem almostSubset_of_katetov (map : Katetov (ideal s) (ideal t)) :
   rw [len,mul_comm (scale i)] at hit
   exact hit.not_ge (Nat.mul_le_mul
     (scale_mono.monotone (Nat.succ_le_of_lt earlier)) (lower s i))
+
+theorem almostSubset_of_katetov (map : Katetov (ideal s) (ideal t)) :
+    AlmostSubset s t := by
+  obtain ⟨k,_,test⟩ := (katetov_iff fin fin dis dis (pos s) (pos t)).mp map
+  refine almostSubset_iff_eventually.mpr ⟨k,fun j late mem => ?_⟩
+  by_contra out
+  have gap : k * scale j < scale (j+1) := by
+    rw [scale]
+    exact Nat.mul_lt_mul_of_pos_right (by omega) (scale_pos j)
+  have h := test j
+  rw [show allowance t j = scale j by simp [allowance,out]] at h
+  exact no_fit mem gap h
 
 theorem comparisons (s t : Set ℕ) :
     (AlmostSubset s t ↔ PcfProject.Ideal.Le (ideal s) (ideal t)) ∧
