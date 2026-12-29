@@ -7311,3 +7311,17 @@ example (gap : boundingNumber < R0.splittingNumber.ord.cof) :
   sigma_eq_splittingNumber_iff_products.trans (small_products_seqCompact_iff_finite gap)
 
 end InfinitaryCombinatorics.MADTheory
+
+namespace InfinitaryCombinatorics.MADTheory.ShelahPlate
+open PCF Invariants
+
+-- No covering computation is needed at or above the splitting number.
+example (bounds : ∀ ρ : Cardinal.{0}, ρ.IsSingular → ρ.ord.cof = ℵ₀ →
+      Order.succ ρ < R0.splittingNumber → countableCof ρ = Order.succ ρ)
+    (b : ℵ₁ < boundingNumber) {B : Set (Set ℕ)}
+    (hb : R0.AlmostDisjoint B) (hc : B.Countable) :
+    ∃ A, B ⊆ A ∧ CompletelySeparable A ∧ MAD A ∧ #A = 𝔠 :=
+  extension_of_local_covers (fun ρ hs cf lt =>
+    (bounds ρ hs cf lt).trans_le (le_max_right _ _)) b hb hc
+
+end InfinitaryCombinatorics.MADTheory.ShelahPlate
