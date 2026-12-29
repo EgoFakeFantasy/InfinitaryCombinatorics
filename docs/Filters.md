@@ -185,3 +185,26 @@ the Katětov reductions to the localized generated ideal.
 用这些最大元即可构造反例。给定有限对一映射时，像端以局部化后的推前理想保留重数，
 对 θ 无额外限制。若预先指定旧族，则失败等价于同一映射同时见证各分量到局部生成理想的
 Katětov 归约。
+
+## Stable block widths / 块宽度稳定化
+
+[Rows](../InfinitaryCombinatorics/MAD/BlockRows.lean) →
+[Profiles](../InfinitaryCombinatorics/MAD/ResidualProfiles.lean) →
+[Positive step](../InfinitaryCombinatorics/MAD/ResidualStep.lean) →
+[Diagonal](../InfinitaryCombinatorics/MAD/ResidualDiagonal.lean) →
+[Stable widths](../InfinitaryCombinatorics/MAD/StableWidths.lean)
+
+Let C consist of disjoint finite blocks, A be an ordinary almost disjoint
+family and Y be positive modulo bounded width plus A. If |A| < 𝔞,
+`BlockRows.residual_rows` selects infinitely many blocks on which the
+width of Y tends to infinity after deleting **any** finite subfamily of A.
+Every infinite thinning therefore still gives a positive domain.
+If also |A| < 𝔰, `BlockRows.stable_widths` simultaneously makes the
+trace of each member either uniformly bounded or divergent to infinity.
+The bound in the first case may depend on the member.
+
+设 C 由两两不交的有限块组成，A 是普通几乎不交族，Y 在有界宽度理想添加 A 后仍为正。
+若 |A| < 𝔞，能选出无穷多个块，使得从 Y 中删去 A 的任意有限子族的并后，
+余下宽度仍趋于无穷。因此再取任意无限子列都能保留正性。若还有 |A| < 𝔰，
+可以同时让每个旧成员与 Y 的交在所选块上的宽度或者一致有界，或者趋于无穷。
+前一种情形的界可以依成员而变。
