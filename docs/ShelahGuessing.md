@@ -84,3 +84,15 @@ The ZFC derivations put the countable and full inclusion formulas in separate an
 [ccc 应用](../InfinitaryCombinatorics/InnerModel/Guessing/CCC/LadderFailure.lean)中，地模型的 ¬G 直接给出强制 ¬Pr。连续统界只在地模型把强 AD 梯系转为 ¬G 时使用。对每个 ccc 偏序，[同一个表示](../InfinitaryCombinatorics/InnerModel/Guessing/CCC/Applications.lean)同时适用于所有满足假设的 χ、所有正条件和 ¬G、¬Pr 两种目标。每个条件下，五个检查名在两个结论之前一次选定。这里没有声称扩张仍满足原来的连续统界或保留了原梯系的全部性质。
 
 In the ccc application, ground-model ¬G suffices to force ¬Pr. Only the step from strong AD ladders to ¬G uses the ground continuum bound. One presentation of each ccc preorder works simultaneously for all eligible χ, all positive conditions and both negative targets. At each condition the same five check names witness both targets. The conclusion concerns the forcing predicate for ¬G and ¬Pr. It does not require the extension to retain the ground continuum bound or the full ladder property.
+
+## 同一组名字上的排除结论 / Joint exclusions at the checked ordinals
+
+取 χ ≥ ℵ₁。若地模型满足可数覆盖公式且 Pr(χ⁺, ℵ₁) 失败，每个 ccc 偏序的每个条件都强迫同一个五元公式。五个名字依次表示 ω、χ、χ⁺、ω₁ 和 cf(χ)。扩张里仍有可数覆盖公式及 H(ℵ₁,χ)，而 Pr、G、W、晚列表、相干列表和弱平方都失败。χ > ℵ₁ 时还推出 cf(χ) < χ 以及存在有可测基数的内模型。强 AD 梯系只在**扩张中**满足 2^ℵ₀ < χ⁺ 时推出。
+
+For χ ≥ ℵ₁ assume the countable cover formula and failure of Pr(χ⁺, ℵ₁) in the ground model. Every ccc condition forces a single formula at the checked ω, χ, χ⁺, ω₁ and cf(χ). The countable cover law supplies a meeting family again in the extension. This rules out new witnesses to Pr, G, W, late lists, coherent lists and weak square. For χ > ℵ₁ the formula also gives singularity and an inner model with a measurable cardinal. The sufficient bound 2^ℵ₀ < χ⁺ for strong AD ladders is tested **in the extension**.
+
+- [Exclusions](../InfinitaryCombinatorics/InnerModel/Guessing/CCC/Exclusions.lean) → [ExclusionForce](../InfinitaryCombinatorics/InnerModel/Guessing/CCC/ExclusionForce.lean) · 原核推导 / kernel derivations `countable_exclusions_derives`, `inclusion_exclusions_derives`.
+- [NativeExclusions](../InfinitaryCombinatorics/InnerModel/Guessing/CCC/NativeExclusions.lean) → [ExclusionApplications](../InfinitaryCombinatorics/InnerModel/Guessing/CCC/ExclusionApplications.lean) · `exclusions_native_iff`, `ForcesJoint.truth`, `ccc_joint_preservation`, `boolean_joint_preservation`, `random_joint_preservation`.
+
+`ForcesJoint.truth` 要求给定包含该条件的泛滤子。这里只传递已有的局部失败。
+`ForcesJoint.truth` takes a generic containing the condition. An initial failure of Pr remains a hypothesis throughout.
