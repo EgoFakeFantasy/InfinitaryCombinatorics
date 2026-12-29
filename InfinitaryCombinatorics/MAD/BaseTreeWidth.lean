@@ -1,3 +1,4 @@
+import InfinitaryCombinatorics.Foundations.Representatives
 import InfinitaryCombinatorics.MAD.PsiForcingAxiom
 import InfinitaryCombinatorics.MAD.PositiveDiagonal
 import InfinitaryCombinatorics.Invariants.Cofinality
@@ -95,7 +96,7 @@ theorem splitting_rows :
     · rfl
   · rintro (_|_)
     · exact hxa
-    · exact hxb.mono (inter_subset_inter_left _ diff_subset)
+    · exact hxb.mono (inter_subset_inter_left _ sdiff_subset)
 
 
 /-- A common bound for a countable list of levels. -/
@@ -186,29 +187,7 @@ requirement on the continuum. -/
 theorem representatives {ι : Type} [Nonempty ι] (hi : #ι ≤ 𝔠)
     {L : ι → Set (Set ℕ)} (hl : ∀ i, #(L i) = 𝔠) :
     ∃ f : ι → Set ℕ, Function.Injective f ∧ ∀ i, f i ∈ L i := by
-  classical
-  obtain ⟨e,he⟩ := continuum_schedule ι hi
-  have pick (i : CIndex) (s : Iio i → Set ℕ) : ∃ x ∈ L (e i), x ∉ range s := by
-    by_contra! h
-    have hle : #(L (e i)) ≤ #(range s) := mk_le_mk_of_subset (fun x hx => h x hx)
-    exact (smaller i).not_ge ((hl (e i)).ge.trans (hle.trans mk_range_le))
-  let b : CIndex → Set ℕ :=
-    wellFounded_lt.fix fun i v => (pick i fun t => v t.val t.property).choose
-  have ok (i : CIndex) : b i ∈ L (e i) ∧ b i ∉ range (fun t : Iio i => b t.val) := by
-    have eq : b i = (pick i (fun t => b t.val)).choose := WellFounded.fix_eq _ _ _
-    rw [eq]
-    exact (pick i _).choose_spec
-  have hne {i j : CIndex} (lt : i < j) : b i ≠ b j :=
-    fun h => (ok j).2 ⟨⟨i,lt⟩,h⟩
-  have inj : Function.Injective b := by
-    intro i j h
-    rcases lt_trichotomy i j with lt|eq|gt
-    · exact (hne lt h).elim
-    · exact eq
-    · exact (hne gt h.symm).elim
-  choose g hg using he
-  refine ⟨b ∘ g, inj.comp (show Function.LeftInverse e g from hg).injective,fun i => ?_⟩
-  simpa only [Function.comp_apply,hg] using (ok (g i)).1
+  exact distinct_representatives L fun i => hi.trans_eq (hl i).symm
 
 /-- Allocate a different row member to each condition and each color.
 One row per condition suffices for all colors at once. -/
@@ -230,7 +209,7 @@ theorem allocation :
   obtain ⟨f,hf,hm⟩ := representatives (L := fun p =>
       {b ∈ B (j p.1) | (s p.1 ∩ b).Infinite}) m (fun p => hj p.1)
   refine ⟨B,j,f,hb,hf,fun X hx z => ?_⟩
-  simpa only [s,if_pos hx] using! hm (X,z)
+  simpa only [s,ite_eq_left hx] using! hm (X,z)
 
 /-- A filter meeting the color requirements picks distinct levels.
 Thus FA at the continuum entails full distributivity below it. -/
