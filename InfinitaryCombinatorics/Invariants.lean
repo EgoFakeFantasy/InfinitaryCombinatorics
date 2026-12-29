@@ -7,6 +7,7 @@ import InfinitaryCombinatorics.Invariants.BoundingScale
 import InfinitaryCombinatorics.Invariants.CompactPartition
 import InfinitaryCombinatorics.Invariants.Generalized
 import InfinitaryCombinatorics.Invariants.Independence
+import InfinitaryCombinatorics.Invariants.SmallPowers
 import InfinitaryCombinatorics.Invariants.Permutations
 import InfinitaryCombinatorics.Invariants.PredictionBounds
 import InfinitaryCombinatorics.Invariants.Slaloms
