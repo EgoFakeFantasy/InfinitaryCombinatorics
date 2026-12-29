@@ -124,6 +124,8 @@ import InfinitaryCombinatorics.MAD.CommonProjectionBound
 import InfinitaryCombinatorics.MAD.SimultaneousPIdeal
 import InfinitaryCombinatorics.MAD.WeightCopies
 import InfinitaryCombinatorics.MAD.WeightSpectra
+import InfinitaryCombinatorics.MAD.WeightedProducts
+import InfinitaryCombinatorics.MAD.ProductCofinality
 import InfinitaryCombinatorics.MAD.DyadicWidthSpectrum
 import InfinitaryCombinatorics.MAD.NowhereSS
 import InfinitaryCombinatorics.MAD.LaflammeGame

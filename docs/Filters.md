@@ -395,3 +395,11 @@ If W(C,h) is proper and g tends to infinity, ≤K already gives ≤KB. When h te
 On a single partition of ℕ, the family J(s) realizes almost inclusion simultaneously as ordinary ideal inclusion, Katětov–Blass reducibility and Katětov reducibility. Each J(s) is tall, admissible, Fσ and P⁺. No positive restriction is a P-ideal. The last two conclusions remain true after adjoining an arbitrary family almost disjoint modulo J(s). / 在同一个自然数分块上，J(s) 同时用理想包含、Katětov–Blass 归约和 Katětov 归约精确刻画模有限包含。每个 J(s) 都是容许的高 Fσ 理想，具 P⁺ 性，任一正集限制都不是 P-理想。后两个结论在加入任意模 J(s) 几乎不交族后仍成立。
 
 More generally, for an AD family A modulo an admissible J and a J-positive X, the restriction of J+A to X is a P-ideal iff X has finite support in A and the restriction of J to X minus the union of that support is a P-ideal. / 更一般地，设 J 容许、A 模 J 几乎不交且 X 是 J 正集。J+A 在 X 上的限制是 P-理想，当且仅当 X 在 A 中的支撑有限，且从 X 中删去该支撑之并后，J 在余集上的限制是 P-理想。
+
+### Positive subsequences in small products / 小乘积中的正集子列
+
+[WeightedRows](../InfinitaryCombinatorics/MAD/WeightedRows.lean) → [WeightedProducts](../InfinitaryCombinatorics/MAD/WeightedProducts.lean) → [DenseProducts](../InfinitaryCombinatorics/MAD/DenseProducts.lean) → [ProductCofinality](../InfinitaryCombinatorics/MAD/ProductCofinality.lean)
+
+Assume 𝔟 < cf κ. Sequential compactness of all products of < κ factors in a prescribed class is equivalent to the existence of one tall admissible Fσ ideal J for which all these products admit convergent subsequences with J-positive index sets for every sequence. Equivalently, for each positive integer weight h, choose lengths l(n) ≥ (n+1)²h(n) before choosing the factors, sequence, domain Y and blocks C. If |Y ∩ Cₙ| ≥ l(n) for every n, the index set can lie in Y and have unbounded relative width. Overlaps are allowed. / 设 𝔟 < cf κ。给定一类空间，其不足 κ 个因子的任意乘积都序列紧，当且仅当存在同一个容许的高 Fσ 理想 J，使所有这些乘积中的每个序列都有指标集为 J 正集的收敛子列。等价地，给定正整数权 h，先选长度 l(n) ≥ (n+1)²h(n)，再任取因子、序列、定义域 Y 与块 C。若逐行有 |Y ∩ Cₙ| ≥ l(n)，则可使指标集落在 Y 中且相对宽度无界。允许块重叠。
+
+If a product with more than one factor fails sequential compactness but every subproduct of smaller cardinality succeeds, the number of factors has cofinality at least 𝔥. In particular 𝔥 ≤ cf σ, cf σK, cf 𝔰. This argument has no hypothesis on 𝔟. / 若一个多于一个因子的乘积不序列紧，而所有因子数严格更小的子乘积都序列紧，则其因子数的共尾数至少为 𝔥。特别地，cf σ、cf σK 和 cf 𝔰 都不小于 𝔥。这部分无需关于 𝔟 的假设。
