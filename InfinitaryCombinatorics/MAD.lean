@@ -45,6 +45,7 @@ import InfinitaryCombinatorics.MAD.FranklinSquare
 import InfinitaryCombinatorics.MAD.SpectrumLimits
 import InfinitaryCombinatorics.MAD.SummableAntichain
 import InfinitaryCombinatorics.MAD.SummableChains
+import InfinitaryCombinatorics.MAD.PairedSpectrum
 import InfinitaryCombinatorics.MAD.PsiQSet
 import InfinitaryCombinatorics.MAD.KatetovDescent
 import InfinitaryCombinatorics.MAD.MillerAvoid

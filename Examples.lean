@@ -6841,3 +6841,29 @@ example {κ τ : Cardinal.{u}} (hk : κ.IsRegular) (hu : ℵ₀ < κ) (ht : τ.I
   simpa only [Point,mk_ord_toType] using (guess.partition_size hc hp hits).1
 
 end
+
+namespace InfinitaryCombinatorics.SetIdeal
+open MADTheory
+
+-- No exceptions among the rows. A change of complexity can take place
+-- inside one Katětov–Blass degree even though the P-ideal property survives.
+example (e : ℕ ≃ ℕ × ℕ) {J : SetIdeal ℕ} (ha : Admissible J) (hf : FSigma J)
+    (hp : PIdeal J) :
+    PIdeal (rowPower e J) ∧ RudinBlass J (rowPower e J) ∧
+    KatetovBlass (rowPower e J) J ∧ ¬ RudinKeisler (rowPower e J) J ∧
+    ¬ ∃ H : ℕ → ℕ → Set (ℕ → Bool), (∀ i n, IsOpen (H i n)) ∧
+      codes (rowPower e J) = ⋃ i, ⋂ n, H i n :=
+  ⟨rowPower_pIdeal e hp,rowPower_rb e ha,rowPower_kb e J,
+   rowPower_not_rk e ha hf,rowPower_not_gdelta_sigma e hf ha⟩
+
+-- Despite the lack of positive pseudointersections, each member is
+-- incomparable with the convergence ideal, in both directions.
+example : ∃ G : Set (SetIdeal ℕ), #G = 𝔠 ∧ IsAntichain Katetov G ∧
+    ∀ J ∈ G, Tall J ∧ PIdeal J ∧ ¬ PositivePseudointersections J ∧
+      ¬ Katetov J Conv.ideal ∧ ¬ Katetov Conv.ideal J := by
+  obtain ⟨G,size,anti,spec⟩ := rowPower_antichain_continuum Nat.pairEquiv.symm
+  refine ⟨G,size,anti,fun J hJ => ?_⟩
+  obtain ⟨ha,ht,hp,_,hw,no,_⟩ := spec J hJ
+  exact ⟨ht,hp,no,hp.not_katetov_conv ha ht,(hw.cantorFinBW ha.1).not_conv ha⟩
+
+end InfinitaryCombinatorics.SetIdeal

@@ -8,6 +8,9 @@ import InfinitaryCombinatorics.Filters.Density
 import InfinitaryCombinatorics.Filters.Borel
 import InfinitaryCombinatorics.Filters.FrechetClassification
 import InfinitaryCombinatorics.Filters.FrechetRepresentation
+import InfinitaryCombinatorics.Filters.FiniteCodes
+import InfinitaryCombinatorics.Filters.RowPowerReductions
+import InfinitaryCombinatorics.Filters.RowPowerPIdeal
 import InfinitaryCombinatorics.Filters.TukeyProduct
 import InfinitaryCombinatorics.Filters.UltrafilterNumber
 
