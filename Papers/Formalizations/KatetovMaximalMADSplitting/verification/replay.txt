@@ -1,0 +1,267 @@
+Native public source closure text matched: 121 modules
+[1/32] Formalizations.KatetovMaximalMADSplitting.Algebra: EXIT 0
+Papers\Formalizations\KatetovMaximalMADSplitting\Algebra.lean:368:24: warning: `Set.Infinite.diff` has been deprecated: Use `Set.Infinite.sdiff` instead
+
+Hint: Replace the deprecated name:
+  s̲diff
+[2/32] Formalizations.KatetovMaximalMADSplitting.MapClasses: EXIT 0
+[3/32] Formalizations.KatetovMaximalMADSplitting.Blocks: EXIT 0
+[4/32] Formalizations.KatetovMaximalMADSplitting.NormalForms: EXIT 0
+[5/32] Formalizations.KatetovMaximalMADSplitting.RightGCD: EXIT 0
+[6/32] Formalizations.KatetovMaximalMADSplitting.Selection: EXIT 0
+[7/32] Formalizations.KatetovMaximalMADSplitting.Labels: EXIT 0
+[8/32] Formalizations.KatetovMaximalMADSplitting.Nodes: EXIT 0
+[9/32] Formalizations.KatetovMaximalMADSplitting.TreeHistory: EXIT 0
+[10/32] Formalizations.KatetovMaximalMADSplitting.LedgerJobs: EXIT 0
+[11/32] Formalizations.KatetovMaximalMADSplitting.SparseSelection: EXIT 0
+[12/32] Formalizations.KatetovMaximalMADSplitting.StageState: EXIT 0
+[13/32] Formalizations.KatetovMaximalMADSplitting.FreshBranch: EXIT 0
+[14/32] Formalizations.KatetovMaximalMADSplitting.BranchRead: EXIT 0
+[15/32] Formalizations.KatetovMaximalMADSplitting.TailAvoid: EXIT 0
+[16/32] Formalizations.KatetovMaximalMADSplitting.StageSetExtension: EXIT 0
+[17/32] Formalizations.KatetovMaximalMADSplitting.SingleChoice: EXIT 0
+[18/32] Formalizations.KatetovMaximalMADSplitting.RowChoice: EXIT 0
+[19/32] Formalizations.KatetovMaximalMADSplitting.StageRowExtension: EXIT 0
+[20/32] Formalizations.KatetovMaximalMADSplitting.FinalRecursionLimits: EXIT 0
+[21/32] Formalizations.KatetovMaximalMADSplitting.FinalRecursionInitial: EXIT 0
+[22/32] Formalizations.KatetovMaximalMADSplitting.FinalRecursionCardinal: EXIT 0
+[23/32] Formalizations.KatetovMaximalMADSplitting.FinalRecursionSchedule: EXIT 0
+Papers\Formalizations\KatetovMaximalMADSplitting\FinalRecursionSchedule.lean:52:10: warning: Variable name `a` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _a
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Papers\Formalizations\KatetovMaximalMADSplitting\FinalRecursionSchedule.lean:53:10: warning: Variable name `i` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _i
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Papers\Formalizations\KatetovMaximalMADSplitting\FinalRecursionSchedule.lean:54:8: warning: Variable name `i` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _i
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Papers\Formalizations\KatetovMaximalMADSplitting\FinalRecursionSchedule.lean:57:7: warning: Variable name `i` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _i
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Papers\Formalizations\KatetovMaximalMADSplitting\FinalRecursionSchedule.lean:57:9: warning: Variable name `a` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _a
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Papers\Formalizations\KatetovMaximalMADSplitting\FinalRecursionSchedule.lean:57:11: warning: Variable name `b` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _b
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Papers\Formalizations\KatetovMaximalMADSplitting\FinalRecursionSchedule.lean:108:4: warning: Try this:
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Papers\Formalizations\KatetovMaximalMADSplitting\FinalRecursionSchedule.lean:155:10: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+[24/32] Formalizations.KatetovMaximalMADSplitting.Steps: EXIT 0
+[25/32] Formalizations.KatetovMaximalMADSplitting.SmallRefinement: EXIT 0
+Papers\Formalizations\KatetovMaximalMADSplitting\SmallRefinement.lean:19:25: warning: `Set.diff_eq` has been deprecated: Use `Set.sdiff_eq` instead
+
+Hint: Replace the deprecated name:
+  S̲e̲t̲.̲s̲diff_eq
+Papers\Formalizations\KatetovMaximalMADSplitting\SmallRefinement.lean:59:22: warning: `Set.diff_subset` has been deprecated: Use `Set.sdiff_subset` instead
+
+Hint: Replace the deprecated name:
+  s̲diff_subset
+Papers\Formalizations\KatetovMaximalMADSplitting\SmallRefinement.lean:59:41: warning: `Set.Infinite.diff` has been deprecated: Use `Set.Infinite.sdiff` instead
+
+Hint: Replace the deprecated name:
+  s̲diff
+Papers\Formalizations\KatetovMaximalMADSplitting\SmallRefinement.lean:127:45: warning: `Set.Infinite.diff` has been deprecated: Use `Set.Infinite.sdiff` instead
+
+Hint: Replace the deprecated name:
+  s̲diff
+Papers\Formalizations\KatetovMaximalMADSplitting\SmallRefinement.lean:128:34: warning: `Set.diff_subset` has been deprecated: Use `Set.sdiff_subset` instead
+
+Hint: Replace the deprecated name:
+  s̲diff_subset
+Papers\Formalizations\KatetovMaximalMADSplitting\SmallRefinement.lean:141:36: warning: `Set.diff_subset_diff_left` has been deprecated: Use `Set.sdiff_subset_sdiff_left` instead
+
+Hint: Replace the deprecated name:
+  s̲diff_subset_s̲diff_left
+Papers\Formalizations\KatetovMaximalMADSplitting\SmallRefinement.lean:194:33: warning: `Set.diff_subset_diff_left` has been deprecated: Use `Set.sdiff_subset_sdiff_left` instead
+
+Hint: Replace the deprecated name:
+  s̲diff_subset_s̲diff_left
+Papers\Formalizations\KatetovMaximalMADSplitting\SmallRefinement.lean:255:24: warning: `Set.diff_subset` has been deprecated: Use `Set.sdiff_subset` instead
+
+Hint: Replace the deprecated name:
+  s̲diff_subset
+'InfinitaryCombinatorics.Formalizations.KatetovMaximalMADSplitting.small_refine_raw' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InfinitaryCombinatorics.Formalizations.KatetovMaximalMADSplitting.small_refine_rows' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InfinitaryCombinatorics.Formalizations.KatetovMaximalMADSplitting.wholeBlockBank_of_b_eq_s' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InfinitaryCombinatorics.Formalizations.KatetovMaximalMADSplitting.simultaneous_block_selection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InfinitaryCombinatorics.Formalizations.KatetovMaximalMADSplitting.simultaneous_raw_split' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InfinitaryCombinatorics.Formalizations.KatetovMaximalMADSplitting.simultaneous_row_split' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+[26/32] Formalizations.KatetovMaximalMADSplitting.HighBranchRead: EXIT 0
+Papers\Formalizations\KatetovMaximalMADSplitting\HighBranchRead.lean:156:21: warning: Variable name `q` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _q
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Papers\Formalizations\KatetovMaximalMADSplitting\HighBranchRead.lean:405:41: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Papers\Formalizations\KatetovMaximalMADSplitting\HighBranchRead.lean:408:43: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+'InfinitaryCombinatorics.Formalizations.KatetovMaximalMADSplitting.HighNode.widen' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InfinitaryCombinatorics.Formalizations.KatetovMaximalMADSplitting.HighNode.split_pair' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InfinitaryCombinatorics.Formalizations.KatetovMaximalMADSplitting.HighNode.process' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InfinitaryCombinatorics.Formalizations.KatetovMaximalMADSplitting.Stage.highRead_exists' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+[27/32] Formalizations.KatetovMaximalMADSplitting.HighReadAdapters: EXIT 0
+Papers\Formalizations\KatetovMaximalMADSplitting\HighReadAdapters.lean:122:34: warning: `Set.diff_subset` has been deprecated: Use `Set.sdiff_subset` instead
+
+Hint: Replace the deprecated name:
+  s̲diff_subset
+Papers\Formalizations\KatetovMaximalMADSplitting\HighReadAdapters.lean:139:23: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Papers\Formalizations\KatetovMaximalMADSplitting\HighReadAdapters.lean:341:18: warning: `Set.diff_subset` has been deprecated: Use `Set.sdiff_subset` instead
+
+Hint: Replace the deprecated name:
+  s̲diff_subset
+'InfinitaryCombinatorics.Formalizations.KatetovMaximalMADSplitting.Stage.highRawBranchRead_exists' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InfinitaryCombinatorics.Formalizations.KatetovMaximalMADSplitting.rowHighConditions' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InfinitaryCombinatorics.Formalizations.KatetovMaximalMADSplitting.Stage.highRowBranchRead_exists' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+[28/32] Formalizations.KatetovMaximalMADSplitting.Construction: EXIT 0
+[29/32] Formalizations.KatetovMaximalMADSplitting.FinalRecursion: EXIT 0
+[30/32] Formalizations.KatetovMaximalMADSplitting.FinalRecursionTrim: EXIT 0
+Papers\Formalizations\KatetovMaximalMADSplitting\FinalRecursionTrim.lean:104:4: warning: Try this:
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+[31/32] Formalizations.KatetovMaximalMADSplitting.FinalRecursionSize: EXIT 0
+Papers\Formalizations\KatetovMaximalMADSplitting\FinalRecursionSize.lean:19:28: warning: `Set.Infinite.diff` has been deprecated: Use `Set.Infinite.sdiff` instead
+
+Hint: Replace the deprecated name:
+  s̲diff
+[32/32] Formalizations.KatetovMaximalMADSplitting: EXIT 0
+AUDIT EXIT 0
+'InfinitaryCombinatorics.Formalizations.KatetovMaximalMADSplitting.katetov_maximal_of_s_eq_aleph_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InfinitaryCombinatorics.Formalizations.KatetovMaximalMADSplitting.katetov_maximal_of_s_eq_b' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InfinitaryCombinatorics.Formalizations.KatetovMaximalMADSplitting.exists_katetov_maximal_splitting' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InfinitaryCombinatorics.Formalizations.KatetovMaximalMADSplitting.splitting_eq_aleph_one_of_countable_exceptions' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InfinitaryCombinatorics.Formalizations.KatetovMaximalMADSplitting.katetov_maximal_of_countable_exceptions' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InfinitaryCombinatorics.Formalizations.KatetovMaximalMADSplitting.cohen_name_countable_exceptions' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InfinitaryCombinatorics.Formalizations.KatetovMaximalMADSplitting.cohen_splitting_value' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InfinitaryCombinatorics.Formalizations.KatetovMaximalMADSplitting.countableStepInterface' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InfinitaryCombinatorics.Formalizations.KatetovMaximalMADSplitting.highStepInterface' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InfinitaryCombinatorics.Formalizations.KatetovMaximalMADSplitting.continuum_recursion_endpoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InfinitaryCombinatorics.Formalizations.KatetovMaximalMADSplitting.singleChoice_exists' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InfinitaryCombinatorics.Formalizations.KatetovMaximalMADSplitting.highSingleChoice_exists' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InfinitaryCombinatorics.Formalizations.KatetovMaximalMADSplitting.row_seed_from_read' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InfinitaryCombinatorics.Formalizations.KatetovMaximalMADSplitting.rowRead_exists' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InfinitaryCombinatorics.Formalizations.KatetovMaximalMADSplitting.highRowRead_exists' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InfinitaryCombinatorics.Formalizations.KatetovMaximalMADSplitting.Stage.highRawBranchRead_exists' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InfinitaryCombinatorics.Formalizations.KatetovMaximalMADSplitting.Stage.highRowBranchRead_exists' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InfinitaryCombinatorics.Formalizations.KatetovMaximalMADSplitting.extended_seedIndependent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InfinitaryCombinatorics.Formalizations.KatetovMaximalMADSplitting.extendedGCD_old' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InfinitaryCombinatorics.Formalizations.KatetovMaximalMADSplitting.reducedFamily_ad' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InfinitaryCombinatorics.Formalizations.KatetovMaximalMADSplitting.reducedFamily_preimage' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InfinitaryCombinatorics.Formalizations.KatetovMaximalMADSplitting.BranchRead.seed_image_tail' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+Full project-namespace audit and unfolded statement checks: EXIT 0
+SECOND PROJECT FULL AUDIT: 1350 declarations, 874 theorem constants; axioms [propext, Classical.choice, Quot.sound]
+'InfinitaryCombinatorics.Formalizations.KatetovMaximalMADSplitting.weaklyTight_member_witness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

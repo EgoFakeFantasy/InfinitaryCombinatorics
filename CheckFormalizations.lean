@@ -6279,3 +6279,19 @@ example (h : Consistent (add Embeddings.hasEmbedding ZFC)) :
 #print axioms question_10_1_counterexample
 end
 end InfinitaryCombinatorics.Formalizations.CHBracket
+
+/-! The Katětov-maximal construction has two separate hypotheses. These
+checks use the native ideal/MAD predicates rather than the result alias. -/
+open InfinitaryCombinatorics InfinitaryCombinatorics.MADTheory in
+example (h : R0.splittingNumber = ℵ₁) :
+    ∃ A : Set (Set ℕ), MAD A ∧ CompletelySeparable A ∧ WeaklyTight A ∧
+      KatetovUniform A ∧ KatetovMaximal A ∧ #A = 𝔠 :=
+  InfinitaryCombinatorics.Formalizations.KatetovMaximalMADSplitting.exists_katetov_maximal_splitting
+    (Or.inl h)
+
+open InfinitaryCombinatorics InfinitaryCombinatorics.MADTheory InfinitaryCombinatorics.Invariants in
+example (h : R0.splittingNumber = boundingNumber) :
+    ∃ A : Set (Set ℕ), MAD A ∧ CompletelySeparable A ∧ WeaklyTight A ∧
+      KatetovUniform A ∧ KatetovMaximal A ∧ #A = 𝔠 :=
+  InfinitaryCombinatorics.Formalizations.KatetovMaximalMADSplitting.exists_katetov_maximal_splitting
+    (Or.inr h)

@@ -14,5 +14,6 @@ import Formalizations.CHBracket
 import Formalizations.MeetingMADSeriesFull
 import Formalizations.MeetingMADSeries.Checks
 import Formalizations.PullbackSpectrumMAD
+import Formalizations.KatetovMaximalMADSplitting
 
 /-! Umbrella import for all formalization projects built on the base library. -/

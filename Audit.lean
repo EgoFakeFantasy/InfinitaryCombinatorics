@@ -14515,7 +14515,15 @@ run_elab do
     `Formalizations.MeetingMADNegativeInner.fixed_dyadic_no_inner_measurable_consistency,
     `Formalizations.MeetingMADNegativeInner.exists_named_negative_no_inner_measurable_model,
     `Formalizations.MeetingMADNegativeInner.named_negative_no_inner_measurable_consistency]
+  let requiredKatetovMaximalMAD : Array Name := #[
+    `InfinitaryCombinatorics.Formalizations.KatetovMaximalMADSplitting.katetov_maximal_of_s_eq_aleph_one,
+    `InfinitaryCombinatorics.Formalizations.KatetovMaximalMADSplitting.katetov_maximal_of_s_eq_b,
+    `InfinitaryCombinatorics.Formalizations.KatetovMaximalMADSplitting.exists_katetov_maximal_splitting,
+    `InfinitaryCombinatorics.Formalizations.KatetovMaximalMADSplitting.katetov_maximal_of_countable_exceptions,
+    `InfinitaryCombinatorics.Formalizations.KatetovMaximalMADSplitting.cohen_splitting_value,
+    `InfinitaryCombinatorics.Formalizations.KatetovMaximalMADSplitting.continuum_recursion_endpoint]
   let required : Array Name :=
+    requiredKatetovMaximalMAD ++
     requiredMeetingMAD ++
     requiredCHBracket ++
     requiredUniversalNull ++
