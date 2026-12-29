@@ -585,3 +585,27 @@ example {X : Type} [MeasurableSpace X] (μ : MeasureTheory.Measure X)
   Guessing.CCC.ccc_ladder_obstructions (InfinitaryCombinatorics.Forcing.Random.ccc μ)
 
 end
+
+section
+open InfinitaryCombinatorics.DoddJensen.Guessing InfinitaryCombinatorics.ShelahGuessing
+
+example : Derives ZFC (implication countableFormula Guessing.CCC.forcesExclusions) :=
+  Guessing.CCC.countable_exclusions_derives
+
+example : Derives ZFC (implication inclusion Guessing.CCC.forcesExclusions) :=
+  Guessing.CCC.inclusion_exclusions_derives
+
+-- One presentation works for all conditions and all eligible predecessors.
+example {P : Type u} [Preorder P] (ccc : InfinitaryCombinatorics.Forcing.CCC P)
+    (cov : PCF.CountableCoverFormula.{u}) :
+    ∃ a : Presents P (ordinals.val (#P).ord), ∀ p, ∀ χ : Cardinal.{u}, ℵ₁ ≤ χ →
+      ¬ Pr (Order.succ χ) ℵ₁ → Guessing.CCC.ForcesJoint a p χ χ.ord.cof := by
+  obtain ⟨a,applyCov,_⟩ := Guessing.CCC.ccc_joint_preservation ccc
+  exact ⟨a,applyCov cov⟩
+
+example {X : Type} [MeasurableSpace X] (μ : MeasureTheory.Measure X)
+    [MeasureTheory.IsFiniteMeasure μ] :
+    Guessing.CCC.JointPreservation (InfinitaryCombinatorics.Forcing.Random.Poset μ) :=
+  Guessing.CCC.random_joint_preservation μ
+
+end
