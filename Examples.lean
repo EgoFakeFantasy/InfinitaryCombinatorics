@@ -7272,3 +7272,16 @@ example (tables : ∀ ρ : Cardinal.{0}, ρ.IsSingular → ρ.ord.cof = ℵ₀ �
   extension_of_countable_formula (countable_formula_iff_double_successors.mpr tables) b hb hc
 
 end InfinitaryCombinatorics.MADTheory.ShelahPlate
+
+namespace InfinitaryCombinatorics
+open PCF
+
+-- The original guessing ideal retains a full-size Boolean quotient from a positive subdomain.
+example {τ : Cardinal} {K I : Type} [LinearOrder K] [SuccOrder K] [WellFoundedLT K]
+    {hc : Order.cof (Point τ) ≠ ℵ₀} {S T : Set (Point τ)}
+    {p : Point τ → Set (Point τ)} {f : Point τ → K → Point τ} {c : K → I}
+    (hp : FixedColorPartition hc S T p f c) :
+    #(Filter.Germ (coloredGuessIdeal hc S f c).dual Prop) = 2 ^ τ := by
+  simpa [Point] using hp.positive.quotient_card
+
+end InfinitaryCombinatorics

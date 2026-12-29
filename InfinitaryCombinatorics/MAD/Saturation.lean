@@ -1,3 +1,4 @@
+import InfinitaryCombinatorics.Foundations.Representatives
 import InfinitaryCombinatorics.MAD.Abundance
 import InfinitaryCombinatorics.MAD.Partition
 
@@ -7,29 +8,6 @@ separability. The two formulations are nevertheless equivalent for existence. -/
 
 namespace InfinitaryCombinatorics.MADTheory
 open Set Cardinal
-
-private theorem distinct_choices {I X : Type} (D : I → Set X) (h : ∀ i, #I ≤ #(D i)) :
-    ∃ f : I → X, Function.Injective f ∧ ∀ i, f i ∈ D i := by
-  classical
-  obtain ⟨_, _, ord⟩ := exists_ord_eq_type_lt I
-  have pick (i : I) (v : ∀ j, j < i → X) :
-      ∃ x ∈ D i, ∀ j hj, v j hj ≠ x := by
-    let past := range (fun j : Iio i => v j.val j.property)
-    have sm : #past < #(D i) := (mk_range_le.trans_lt (mk_Iio_lt i ord)).trans_le (h i)
-    obtain ⟨x, hx, hn⟩ := Set.not_subset.mp
-      (show ¬ D i ⊆ past from fun inc => sm.not_ge (mk_le_mk_of_subset inc))
-    exact ⟨x, hx, fun j hj eq => hn ⟨⟨j, hj⟩, eq⟩⟩
-  let f : I → X := wellFounded_lt.fix (fun i v => (pick i v).choose)
-  have ok (i) : f i ∈ D i ∧ ∀ j, j < i → f j ≠ f i := by
-    have eq : f i = (pick i (fun j _ => f j)).choose := WellFounded.fix_eq _ _ _
-    rw [eq]
-    exact (pick i (fun j _ => f j)).choose_spec
-  refine ⟨f, ?_, fun i => (ok i).1⟩
-  intro i j eq
-  rcases lt_trichotomy i j with less | same | more
-  · exact ((ok j).2 _ less eq).elim
-  · exact same
-  · exact ((ok i).2 _ more eq.symm).elim
 
 variable {A : Set (Set ℕ)} {s : Set ℕ}
 
@@ -46,7 +24,7 @@ theorem positive_antichain (ha : MAD A) (hs : ¬ InIdeal A s) :
   let a (n : ℕ) := (e n).val
   have hinj : Function.Injective a := Subtype.val_injective.comp e.injective
   have hi (n) : (a n ∩ s).Infinite := (e n).property.2
-  obtain ⟨φ, hφ, mem⟩ := distinct_choices (fun p : ℕ × ℕ => a p.1 ∩ s)
+  obtain ⟨φ, hφ, mem⟩ := distinct_representatives (fun p : ℕ × ℕ => a p.1 ∩ s)
     (fun p => (mk_le_aleph0_iff.mpr inferInstance).trans
       (aleph0_le_mk_iff.mpr (hi p.1).to_subtype))
   let piece (t : Set ℕ) := φ '' {p : ℕ × ℕ | p.2 ∈ t ∧ p.1 ≤ p.2}
@@ -61,7 +39,7 @@ theorem positive_antichain (ha : MAD A) (hs : ¬ InIdeal A s) :
     refine ⟨(e n).property.1, ?_⟩
     have inj : Function.Injective (fun k : ℕ => φ (n, k)) :=
       fun _ _ eq => congrArg Prod.snd (hφ eq)
-    apply (((hm.1.2.1 _ t.property).diff (finite_lt_nat n)).image inj.injOn).mono
+    apply (((hm.1.2.1 _ t.property).sdiff (finite_lt_nat n)).image inj.injOn).mono
     rintro _ ⟨k, hk, rfl⟩
     exact ⟨(mem (n, k)).1, (n, k), ⟨hk.1, le_of_not_gt hk.2⟩, rfl⟩
   · intro t u ne
@@ -167,7 +145,7 @@ theorem ShelahSaturated.rectify (ha : ShelahSaturated A) (R : Set (Set ℕ)) (hr
       exact Or.inl ⟨h, mem⟩
     exact (add_lt_of_lt aleph0_lt_continuum.le bad hr).not_ge
       ((ha.many i.property).ge.trans ((mk_le_mk_of_subset inc).trans (mk_union_le _ _)))
-  obtain ⟨u, inj, hu⟩ := distinct_choices D big
+  obtain ⟨u, inj, hu⟩ := distinct_representatives D big
   let f (a : A) := if h : ∃ i, u i = a.val then a.val ∩ h.choose.val else a.val
   have hf (a : A) : AlmostEqual (f a) a.val := by
     dsimp [f]
@@ -180,7 +158,7 @@ theorem ShelahSaturated.rectify (ha : ShelahSaturated A) (R : Set (Set ℕ)) (hr
     · exact AlmostEqual.refl _
   refine ⟨f, hf, ?_, finite_change_ideal f hf, (finite_change_mad ha.1 f hf).1.1, ?_⟩
   · intro a mem
-    exact dif_neg (show ¬ ∃ i, u i = a.val from fun ⟨i, eq⟩ => (hu i).2 (eq.symm ▸ mem))
+    exact dite_eq_right (show ¬ ∃ i, u i = a.val from fun ⟨i, eq⟩ => (hu i).2 (eq.symm ▸ mem))
   · intro x hx
     let i : I := ⟨x, mt (finite_change_ideal f hf x).mpr hx⟩
     let a : A := ⟨u i, (hu i).1.1⟩
@@ -188,7 +166,7 @@ theorem ShelahSaturated.rectify (ha : ShelahSaturated A) (R : Set (Set ℕ)) (hr
     have h : ∃ j, u j = a.val := ⟨i, rfl⟩
     have eq : h.choose = i := inj h.choose_spec
     dsimp [f]
-    rw [dif_pos h, eq]
+    rw [dite_eq_left h, eq]
     exact inter_subset_right
 
 theorem exists_shelahSaturated_iff :
