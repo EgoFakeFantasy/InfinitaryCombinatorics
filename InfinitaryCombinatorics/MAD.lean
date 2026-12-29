@@ -141,6 +141,7 @@ import InfinitaryCombinatorics.MAD.CommonPositiveTrace
 import InfinitaryCombinatorics.MAD.CommonPacketThreshold
 import InfinitaryCombinatorics.MAD.AdaptiveGDelta
 import InfinitaryCombinatorics.MAD.LocalOmegaOne
+import InfinitaryCombinatorics.MAD.SmallCostTest
 import InfinitaryCombinatorics.MAD.DyadicWidthSpectrum
 import InfinitaryCombinatorics.MAD.NowhereSS
 import InfinitaryCombinatorics.MAD.LaflammeGame
