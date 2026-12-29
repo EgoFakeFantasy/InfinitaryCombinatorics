@@ -7662,3 +7662,17 @@ example {I R : Type} {J : I → SetIdeal ℕ} {A : I → Set (Set ℕ)}
   exact ⟨Z,h⟩
 
 end InfinitaryCombinatorics.MADTheory
+
+namespace InfinitaryCombinatorics.MADTheory
+open Set Cardinal SetIdeal Invariants
+
+-- One family, every member positive for every designated ideal.
+example {I : Type} [Nonempty I] {J : I → SetIdeal ℕ}
+    (pc : pseudoIntersectionNumber = 𝔠) (size : #I < 𝔠)
+    (ad : ∀ i, Admissible (J i)) (fs : ∀ i, FSigma (J i)) :
+    ∃ A, MAD A ∧ #A = 𝔠 ∧ (∀ i, MaximalMod (J i) A) ∧
+      ∀ L : SetIdeal ℕ, Admissible L → FSigma L → MaximalMod L {a ∈ A | Positive L a} := by
+  obtain ⟨A,_,mad,num,_,all,other⟩ := exists_common_positive_family pc size ad fs
+  exact ⟨A,mad,num,all,other⟩
+
+end InfinitaryCombinatorics.MADTheory
