@@ -7190,3 +7190,21 @@ example (bound : min dominatingNumber (SetIdeal.uniformity Cichon.category) ≤ 
   exact step (Order.lt_succ _) (by simpa using bound) ℕ hs hS
 
 end InfinitaryCombinatorics
+
+namespace InfinitaryCombinatorics.MADTheory
+open SetIdeal Invariants Cardinal
+
+-- Choose the tests before the Fσ base, generators, map and positive domain.
+example {D : ℕ → Set ℕ} (dec : Antitone D)
+    (gap : ∀ n, ∃ m > n, (D n \ D m).Infinite) :
+    ∃ C : Set (Set ℕ), #C = boundingNumber ∧
+      ∀ (J : SetIdeal ℕ) (A : Set (Set ℕ)) (p : ℕ → ℕ) (Y : Set ℕ),
+        Admissible J → FSigma J → ADMod J A → FiniteToOne p →
+        ((∃ Z ⊆ Y, Positive (generatedMod J A) Z ∧
+          FreeUltra.shadow (p '' Z) ⊆ FreeUltra.chainLocus D) ↔
+          ∃ c ∈ C, Positive (generatedMod J A) (Y ∩ p ⁻¹' c)) := by
+  obtain ⟨C,test,size⟩ := (universal_detection_minimum dec gap).2
+  refine ⟨C,size,?_⟩
+  simp only [FreeUltra.shadow_subset_chainLocus]
+  exact test.2
+end InfinitaryCombinatorics.MADTheory
