@@ -12,6 +12,7 @@
 
 | 项目 | 数学内容 | Lean 入口 | 状态 |
 | --- | --- | --- | --- |
+| [MAD 拉回谱](../Papers/Formalizations/PullbackSpectrumMAD/README.md) | 普通 MAD 的 Katětov 自约化与精确谱 | [Formalizations.PullbackSpectrumMAD](../Papers/Formalizations/PullbackSpectrumMAD.lean) | 双塔、固定映射、ADS/Chang 组合接口均形式化；大基数与力迫 theorem 为外部输入。 |
 | [Meeting MAD](../Papers/Formalizations/MeetingMADSeries/README.md) · [预印本 2612.08935v1](https://hexagonmath.org/2612.08935) | Meeting 原则、Katětov 序、MAD 族的可测内模型下界及相对一致性 | [Formalizations.MeetingMADSeriesFull](../Papers/Formalizations/MeetingMADSeriesFull.lean) | 已形式化统一可测内模型下界及固定 dyadic 理想的同一模型否定结论；任意 tall analytic P-ideal 的一般相对一致性仍为论文中的数学证明。详见[验证范围](../Papers/Formalizations/MeetingMADNegativeInner/README.md)。 |
 | [CHBracket](../Papers/Formalizations/CHBracket/README.md) | 连续统假设与第二个不可数基数上的方括号划分关系 | [Formalizations.CHBracket](../Papers/Formalizations/CHBracket.lean) | 在 Lean 环境的可测基数假设下，证明原蕴含在 YesMetaZFC 中双向不可证。 |
 | [UniversalNull](../Papers/Formalizations/UniversalNull/README.md) | 普遍零测集的加性 | [Formalizations.UniversalNull](../Papers/Formalizations/UniversalNull.lean) | [单个强迫上的严格分离](../Papers/Formalizations/UniversalNull/MATHLIB_SEPARATION.md)，Lean 元理论中的一致性。[完整基数配置](../Papers/Formalizations/UniversalNull/PRODUCT.md)无需地模算术假设。一阶内部推导仍待完成。 |
@@ -65,6 +66,7 @@ These applications import the public library. Each directory gives its mathemati
 
 | Project | Results and entry points |
 |---|---|
+| [MAD pullback spectrum](../Papers/Formalizations/PullbackSpectrumMAD/README.md) | Exact simultaneous Katětov self-reduction profile | [Formalizations.PullbackSpectrumMAD](../Papers/Formalizations/PullbackSpectrumMAD.lean) | Actual tower, fixed maps, index equivalences and coordinate return checked; deep large-cardinal and forcing theorems are external inputs. |
 | [Meeting MAD](../Papers/Formalizations/MeetingMADSeries/README.md) · [Preprint 2612.08935v1](https://hexagonmath.org/2612.08935) | [Unified entry](../Papers/Formalizations/MeetingMADSeriesFull.lean). Native uniform measurable-inner-model lower bounds and fixed-dyadic relative consistency with named negative consequences in one model; the arbitrary tall analytic P-ideal result is a paper-level mathematical proof. [Verification scope](../Papers/Formalizations/MeetingMADNegativeInner/README.md). |
 | [CHBracket](../Papers/Formalizations/CHBracket/README.md) | [Entry](../Papers/Formalizations/CHBracket.lean). Independence of the square-bracket question at ℵ₂ in YesMetaZFC, assuming a measurable cardinal in the Lean universe. |
 | [UniversalNull](../Papers/Formalizations/UniversalNull/README.md) | [Entry](../Papers/Formalizations/UniversalNull.lean) and [Boolean proof of strict separation](../Papers/Formalizations/UniversalNull/MATHLIB_SEPARATION.md). The consistency result uses Lean’s metatheory. The [full spectrum](../Papers/Formalizations/UniversalNull/PRODUCT.md) uses no ground arithmetic assumptions. The first-order derivation remains incomplete. |
