@@ -7234,3 +7234,18 @@ example {X : Type*} [TopologicalSpace X] {A : Set (Set ℕ)} {C : ℕ → Set �
       ∀ V ∈ 𝓝 x, AlmostSubset Z (u ⁻¹' V) :=
   (ha.width_converges_iff (h.imp_left Bisequential.countableUltraApprox)).mpr visits
 end InfinitaryCombinatorics.MADTheory
+
+namespace InfinitaryCombinatorics.MADTheory
+open SetIdeal FreeUltra
+
+-- The pieces may overlap and the map is arbitrary.
+example {ι : Type*} {D : ι → Set FreeUltra} {A : Set (Set ℕ)}
+    {C : ℕ → Set ℕ} {Y : Set ℕ} (p : ℕ → ℕ)
+    (hd : Dense (⋃ i, D i)) (hc : IsCountablyCompact (⋃ i, D i))
+    (cl : ∀ i, IsClosed (D i)) (gd : ∀ i, IsGδ (D i))
+    (ha : ADMod (blockWidth C) A) (hy : Positive (generatedMod (blockWidth C) A) Y) :
+    (∃ b, Positive (generatedMod (blockWidth C) A) (Y ∩ p ⁻¹' {b})) ∨
+    ∃ i, ∃ Z ⊆ Y, Positive (generatedMod (blockWidth C) A) Z ∧
+      ∀ q : FreeUltra, p '' Z ∈ q.val → q ∈ D i := by
+  exact ha.fiber_or_closed_gdelta hd hc cl gd p hy
+end InfinitaryCombinatorics.MADTheory
