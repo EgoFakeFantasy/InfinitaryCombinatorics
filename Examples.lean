@@ -7566,3 +7566,12 @@ example : ∃ A B, (∀ s, MaximalMod (ideal s) (family A B s) ∧ #(family A B 
     (h.orders s t).2.2.2.symm.trans (h.orders s t).2.2.1⟩
 
 end InfinitaryCombinatorics.SetIdeal.weightedWidth.Spectrum
+
+namespace InfinitaryCombinatorics.SetIdeal.weightedWidth.Spectrum
+open Set MADTheory
+
+example {s : Set ℕ} {A : Set (Set ℕ)} (ha : MaximalMod (ideal s) A)
+    (inf : s.Infinite) (t : Set ℕ) : ¬ Katetov (generatedMod (ideal s) A) (ideal t) :=
+  fun map => inf (generated_extremes ha map).1
+
+end InfinitaryCombinatorics.SetIdeal.weightedWidth.Spectrum
