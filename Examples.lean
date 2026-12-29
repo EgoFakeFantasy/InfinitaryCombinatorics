@@ -7340,3 +7340,15 @@ example (pc : pseudoIntersectionNumber = 𝔠) {B : Set (Set ℕ)}
   exact ⟨A,sub,st,ss,fun _ hj hf => ⟨h.maximal hj hf,fun _ => h.many hj hf⟩⟩
 
 end InfinitaryCombinatorics.MADTheory
+
+namespace InfinitaryCombinatorics.MADTheory
+
+-- Choose the cone before testing any enlargement, including the original family.
+example {T : Set (Set ℕ)} (split : R0.Splitting T)
+    (baire : ∀ D : Set ℕ, D.Infinite →
+      ∀ F : Set (adCodes {s ∈ T | D ⊆ s}), IsClosed F → BaireSpace F) :
+    ∃ D : Set ℕ, D.Infinite ∧ #{s ∈ T | D ⊆ s} = 𝔠 := by
+  obtain ⟨D,inf,large⟩ := full_trace_cone_of_closed_baire split
+  exact ⟨D,inf,large T Subset.rfl (baire D inf)⟩
+
+end InfinitaryCombinatorics.MADTheory
