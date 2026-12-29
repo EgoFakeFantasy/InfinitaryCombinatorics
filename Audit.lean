@@ -14570,7 +14570,7 @@ run_elab do
     -- Also include private declarations and generated structure eliminators.
     let components := name.toString.splitOn "."
     if components.contains "InfinitaryCombinatorics" || components.contains "Formalizations" ||
-        components.contains "R0" || components.contains "PcfProject" then
+        components.contains "R0" || components.contains "PcfProject" || components.contains "PullbackSpectrumMAD" then
       declarations := declarations + 1
       if info.isTheorem then
         theorems := theorems + 1

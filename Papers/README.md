@@ -8,6 +8,7 @@
 
 | 论文 | Lean 入口 | 证明范围 |
 | --- | --- | --- |
+| [MAD 拉回谱](Formalizations/PullbackSpectrumMAD/README.md) | [Formalizations.PullbackSpectrumMAD](Formalizations/PullbackSpectrumMAD.lean) | 实际双塔构造、固定共轭映射、精确 P/Q 谱及 ADS/Chang 接口；核心模型覆盖与力迫一致性为显式外部输入。 |
 | [Katětov maximal MAD families from the splitting number](Formalizations/KatetovMaximalMADSplitting/README.md) | [Formalizations.KatetovMaximalMADSplitting](Formalizations/KatetovMaximalMADSplitting.lean) | 在 𝔰=ℵ₁ 或 𝔰=𝔟 下，构造连续统大小、完全可分、弱紧、Katětov-uniform 且 Katětov 极大的 MAD 族；两条组合证明均已形式化。Cohen 名层与宿主组合结论的范围见说明。 |
 | [Meeting Principles, MAD Families, and the Katětov Order](Formalizations/MeetingMADSeries/README.md) · [hexagon:2612.08935v1](https://hexagonmath.org/2612.08935) | [Formalizations.MeetingMADSeriesFull](Formalizations/MeetingMADSeriesFull.lean) | 统一可测内模型下界、固定 dyadic 理想的相对一致性与同一模型中的命名否定结论；任意 tall analytic P-ideal 的一般一致性结果尚未完成 Lean 形式化。详见[验证范围](Formalizations/MeetingMADNegativeInner/README.md)。 |
 | [连续统与方括号划分](Formalizations/CHBracket/README.md) | [Formalizations.CHBracket](Formalizations/CHBracket.lean) | 假设 Lean 环境中有可测基数，证明 YesMetaZFC 的 ZFC 对原蕴含双向不可证。即使固定 $2^{\aleph_0}=\aleph_2$，全色着色的存在性仍然独立。 |
@@ -31,6 +32,7 @@ The papers use the root Lake project. Run `./verify.ps1` there to check statemen
 
 | Paper | Entry and scope |
 |---|---|
+| [Countably many Katětov self-reductions of a MAD family](Formalizations/PullbackSpectrumMAD/README.md) | [Lean entry](Formalizations/PullbackSpectrumMAD.lean): actual two-tower realization, fixed conjugate maps, exact profile, ADS and Chang interfaces; deep inner-model and forcing consistency results are external inputs. |
 | [Katětov maximal MAD families from the splitting number](Formalizations/KatetovMaximalMADSplitting/README.md) | [Lean entry](Formalizations/KatetovMaximalMADSplitting.lean): continuum-sized completely separable, weakly tight, Katětov-uniform and Katětov-maximal MAD under either 𝔰=ℵ₁ or 𝔰=𝔟. Both combinatorial constructions are checked; see the README for the exact Cohen-name scope. |
 | [Meeting Principles, MAD Families, and the Katětov Order](Formalizations/MeetingMADSeries/README.md) · [hexagon:2612.08935v1](https://hexagonmath.org/2612.08935) | [Lean entry](Formalizations/MeetingMADSeriesFull.lean): native uniform measurable-inner-model lower bounds, fixed-dyadic relative consistency with named negative consequences in one model, and explicit method boundaries. The arbitrary tall analytic P-ideal consistency result remains a mathematical proof. [Verification scope](Formalizations/MeetingMADNegativeInner/README.md). |
 | [The continuum and square-bracket partitions](Formalizations/CHBracket/README.md) | [Lean entry](Formalizations/CHBracket.lean). Assuming a measurable cardinal in the metatheory, YesMetaZFC leaves the strong colouring undecided even at $2^{\aleph_0}=\aleph_2$. |
