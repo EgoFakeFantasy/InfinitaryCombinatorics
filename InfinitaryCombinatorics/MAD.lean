@@ -30,6 +30,9 @@ import InfinitaryCombinatorics.MAD.SacksNewReal
 import InfinitaryCombinatorics.MAD.SacksTraceKB
 import InfinitaryCombinatorics.MAD.SacksFork
 import InfinitaryCombinatorics.MAD.CantorFinBW
+import InfinitaryCombinatorics.MAD.CantorDecisions
+import InfinitaryCombinatorics.MAD.CantorCompact
+import InfinitaryCombinatorics.MAD.PositiveExhaustion
 import InfinitaryCombinatorics.MAD.BorelMED
 import InfinitaryCombinatorics.MAD.ClosedMED
 import InfinitaryCombinatorics.MAD.WeakTight
@@ -80,6 +83,10 @@ import InfinitaryCombinatorics.MAD.ConvLabels
 import InfinitaryCombinatorics.MAD.ConvTrace
 import InfinitaryCombinatorics.MAD.Conv
 import InfinitaryCombinatorics.MAD.ConvRows
+import InfinitaryCombinatorics.MAD.ConvCoding
+import InfinitaryCombinatorics.MAD.ConvFinBW
+import InfinitaryCombinatorics.MAD.ConvPIdeal
+import InfinitaryCombinatorics.MAD.ConvComparisons
 import InfinitaryCombinatorics.MAD.ConvEscape
 import InfinitaryCombinatorics.MAD.ResidualLayout
 import InfinitaryCombinatorics.MAD.ResidualPackets

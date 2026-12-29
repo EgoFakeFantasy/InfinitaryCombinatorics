@@ -6738,3 +6738,18 @@ example {J : Type u} {τ ζ : Cardinal.{u}}
   exact ⟨F β,mem_image_of_mem _ hβ,hc⟩
 
 end InfinitaryCombinatorics.PCF.OriginalLawAudit
+
+namespace InfinitaryCombinatorics.SetIdeal
+open MADTheory Forcing.Random
+
+-- Reuse the weights, properness and tallness from the random-real construction.
+example : ¬ Katetov Harmonic.ideal Conv.ideal ∧ ¬ Katetov Conv.ideal Harmonic.ideal :=
+  summable_incomparable_conv ((summable_proper Harmonic.mass).mp Harmonic.admissible.1)
+    Harmonic.tall
+
+-- Even a positive restriction of density zero admits a bijective reduction.
+example {Q : Set ℕ} (hQ : Positive densityZero Q) :
+    ∃ e : ℕ ≃ Conv.Point, KatetovMap Conv.ideal (densityZero.localize (· ∈ Q)) e :=
+  (conv_strict_densityZero_local hQ).1
+
+end InfinitaryCombinatorics.SetIdeal

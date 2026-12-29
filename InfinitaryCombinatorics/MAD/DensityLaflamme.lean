@@ -1,33 +1,31 @@
 import InfinitaryCombinatorics.MAD.DensityPackets
-import InfinitaryCombinatorics.MAD.FSigmaDiagonal
-import InfinitaryCombinatorics.MAD.Katetov
+import InfinitaryCombinatorics.MAD.CantorDecisions
 
 /-!
-# Density-zero AD extensions against Fσ ideals
+# Density-zero AD extensions from ordinary positive convergence
 
 Brendle–Guzmán–Hrušák–Raghavan, *Combinatorial properties of MAD families*,
-Corollary 52. Use binary decisions on preimages of all arithmetic
-progressions, in the same Fσ diagonal as the countable orthogonality
-requirements. In particular no injectivity of the Katětov candidate
-is needed; even an infinite positive fibre is allowed.
+Corollary 52. The simultaneous decisions needed by the proof follow from
+Cantor FinBW. The Fσ statements at the end retain the original API.
+Even an infinite positive fibre of the proposed Katětov map is allowed.
 -/
 namespace InfinitaryCombinatorics.SetIdeal
 open Set MADTheory
 
 variable {J : SetIdeal ℕ} {A : Set (Set ℕ)}
 
-namespace FSigma
+namespace CantorFinBW
 
 /-- One simultaneous positive set. The image can be finite if a
 singleton already refutes the proposed reduction. -/
-theorem sparse_image (h : FSigma J) (hj : Admissible J) (f : ℕ → ℕ)
+theorem sparse_image (h : CantorFinBW J) (hj : Admissible J) (f : ℕ → ℕ)
     (hc : A.Countable) (hs : ∀ a ∈ A, J.Small (· ∈ (f ⁻¹' a : Set ℕ))) :
     ∃ b : Set ℕ, densityZero.Small (· ∈ b) ∧ b ∈ Orthogonal A ∧ Positive J (f ⁻¹' b) := by
   classical
   choose P sp cov using fun n => SparsePackets.rows (Nat.succ_pos n)
   let R (n i : ℕ) := P n ⟨i % (n+1),Nat.mod_lt _ n.succ_pos⟩
   let D := fun x : ℕ => f ⁻¹' R x.unpair.1 x.unpair.2
-  obtain ⟨s,hp,ho,hd⟩ := h.decide_avoiding hj.1 D (hc.image (fun a => f ⁻¹' a))
+  obtain ⟨s,hp,ho,hd⟩ := h.decide_avoiding hj D (hc.image (fun a => f ⁻¹' a))
     (by rintro _ ⟨a,ha,rfl⟩;exact hs a ha)
   refine ⟨f '' s,SparsePackets.zero ?_,?_,fun b => hp (J.subset_small b
     (fun i hi => show f i ∈ f '' s from ⟨i,hi,rfl⟩))⟩
@@ -64,13 +62,13 @@ theorem sparse_image (h : FSigma J) (hj : Admissible J) (f : ℕ → ℕ)
   rintro _ ⟨⟨i,hi,rfl⟩,m⟩
   exact ⟨i,⟨hi,m⟩,rfl⟩
 
-theorem not_densityZero (h : FSigma J) (hj : Admissible J) : ¬ Katetov densityZero J := by
+theorem not_densityZero (h : CantorFinBW J) (hj : Admissible J) : ¬ Katetov densityZero J := by
   rintro ⟨f,sub⟩
   obtain ⟨b,sm,_,pos⟩ := h.sparse_image hj f (countable_empty (α := Set ℕ)) (by simp)
   exact pos (sub b sm)
 
-/-- Corollary 52, with the same f and the given seed. -/
-theorem density_extension (h : FSigma J) (hj : Admissible J) (f : ℕ → ℕ)
+/-- The extension step, with the same f and the given seed. -/
+theorem density_extension (h : CantorFinBW J) (hj : Admissible J) (f : ℕ → ℕ)
     (ha : ADFamily A) (hc : A.Countable) (hs : SmallFamily densityZero A) :
     ∃ B, A ⊆ B ∧ B.Countable ∧ ADFamily B ∧ SmallFamily densityZero B ∧
       ∃ b : Set ℕ, InIdeal B b ∧ Positive J (f ⁻¹' b) := by
@@ -84,6 +82,24 @@ theorem density_extension (h : FSigma J) (hj : Admissible J) (f : ℕ → ℕ)
   push Not at old
   obtain ⟨a,ha',bad⟩ := old
   exact ⟨A,Subset.rfl,hc,ha,hs,a,inIdeal_of_mem ha',bad⟩
+
+end CantorFinBW
+
+namespace FSigma
+
+theorem sparse_image (h : FSigma J) (hj : Admissible J) (f : ℕ → ℕ)
+    (hc : A.Countable) (hs : ∀ a ∈ A, J.Small (· ∈ (f ⁻¹' a : Set ℕ))) :
+    ∃ b : Set ℕ, densityZero.Small (· ∈ b) ∧ b ∈ Orthogonal A ∧ Positive J (f ⁻¹' b) :=
+  (h.cantorFinBW hj.1).sparse_image hj f hc hs
+
+theorem not_densityZero (h : FSigma J) (hj : Admissible J) : ¬ Katetov densityZero J :=
+  (h.cantorFinBW hj.1).not_densityZero hj
+
+theorem density_extension (h : FSigma J) (hj : Admissible J) (f : ℕ → ℕ)
+    (ha : ADFamily A) (hc : A.Countable) (hs : SmallFamily densityZero A) :
+    ∃ B, A ⊆ B ∧ B.Countable ∧ ADFamily B ∧ SmallFamily densityZero B ∧
+      ∃ b : Set ℕ, InIdeal B b ∧ Positive J (f ⁻¹' b) :=
+  (h.cantorFinBW hj.1).density_extension hj f ha hc hs
 
 end FSigma
 end InfinitaryCombinatorics.SetIdeal

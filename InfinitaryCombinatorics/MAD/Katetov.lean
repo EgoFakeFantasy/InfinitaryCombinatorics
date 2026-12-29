@@ -80,7 +80,7 @@ theorem generated_weakP_local (ha : ADFamily A) (hs : ¬ InIdeal A s) :
     WeakPIdeal ((generatedIdeal A).localize (· ∈ s)) := by
   intro r hr
   let Q (n : ℕ) := s \ r ⁻¹' Iic n
-  have hq : Antitone Q := fun _ _ h => diff_subset_diff_right
+  have hq : Antitone Q := fun _ _ h => sdiff_subset_sdiff_right
     (preimage_mono (Iic_subset_Iic.mpr h))
   have hp (n : ℕ) : ¬ InIdeal A (Q n) := by
     have hi : InIdeal A ((r ⁻¹' Iic n) ∩ s) := small_finite_fibers hr (finite_Iic n)
@@ -145,14 +145,13 @@ theorem mad_sandwich (ha : MAD A) :
   ⟨(generated_admissible ha.1).fin_copy,(mad_iff_not_katetov_fin ha.1).mp ha,
     generated_copy_finiteSquare ha.1,finiteSquare_not_katetov_generated ha.1⟩
 
-/-- An uncluttered criterion for arbitrary reductions from a generated
-ideal: include the singleton tests when the family need not cover ω. -/
-theorem katetovMap_generated_iff {Y : Type} {I : SetIdeal Y} {f : Y → ℕ} :
-    KatetovMap (generatedIdeal A) I f ↔
-      (∀ n, I.Small (· ∈ {y | f y = n})) ∧ ∀ a ∈ A, I.Small (· ∈ (f ⁻¹' a : Set Y)) := by
-  refine ⟨fun h => ⟨fun n => h {n} (inIdeal_of_finite _ (finite_singleton n)),
-    fun a ha => h a (inIdeal_of_mem ha)⟩,?_⟩
-  rintro ⟨hr,ha⟩ b ⟨F,hF,hsub,hcov⟩
+/-- The two tests for a generated ideal work on any carrier. In
+particular the generators need not be subsets of the naturals. -/
+theorem katetovMap_generated_of_finite {X Y : Type} {B : Set (Set X)}
+    {I : SetIdeal Y} {f : Y → X}
+    (hr : ∀ u : Set X, u.Finite → I.Small (· ∈ (f ⁻¹' u : Set Y)))
+    (ha : ∀ a ∈ B, I.Small (· ∈ (f ⁻¹' a : Set Y))) : KatetovMap (generatedIdeal B) I f := by
+  rintro b ⟨F,hF,hsub,hcov⟩
   let U := ⋃ a ∈ F, a
   have hu : I.Small (· ∈ (f ⁻¹' U : Set Y)) := by
     unfold U
@@ -162,9 +161,18 @@ theorem katetovMap_generated_iff {Y : Type} {I : SetIdeal Y} {f : Y → ℕ} :
     | @insert a F _ _ ih =>
       rw [biUnion_insert,preimage_union]
       exact I.union_small (ha a (hsub (mem_insert _ _))) (ih ((subset_insert _ _).trans hsub))
-  have hd : I.Small (· ∈ (f ⁻¹' (b \ U) : Set Y)) := small_finite_fibers hr hcov
+  have hd : I.Small (· ∈ (f ⁻¹' (b \ U) : Set Y)) := hr _ hcov
   exact I.subset_small (I.union_small hu hd) fun y hy =>
     or_iff_not_imp_left.mpr fun hn => ⟨hy,hn⟩
+
+/-- An uncluttered criterion for arbitrary reductions from a generated
+ideal: include the singleton tests when the family need not cover ω. -/
+theorem katetovMap_generated_iff {Y : Type} {I : SetIdeal Y} {f : Y → ℕ} :
+    KatetovMap (generatedIdeal A) I f ↔
+      (∀ n, I.Small (· ∈ {y | f y = n})) ∧ ∀ a ∈ A, I.Small (· ∈ (f ⁻¹' a : Set Y)) := by
+  refine ⟨fun h => ⟨fun n => h {n} (inIdeal_of_finite _ (finite_singleton n)),
+    fun a ha => h a (inIdeal_of_mem ha)⟩,?_⟩
+  exact fun ⟨hr,ha⟩ => katetovMap_generated_of_finite (fun _ => small_finite_fibers hr) ha
 
 theorem generated_below_of_small {I : SetIdeal ℕ} (hi : Admissible I)
     (hs : SmallFamily I A) : KatetovMap (generatedIdeal A) I id :=
