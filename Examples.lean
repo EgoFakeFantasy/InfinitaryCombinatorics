@@ -7543,3 +7543,14 @@ example (b : boundingNumber = ℵ₁) (large : ℵ₁ < sigmaK) (cuts : BinaryCu
   ((selectsOmegaOne_iff_lt_sigmaK b.le).mpr large).hasFollower cuts
 
 end InfinitaryCombinatorics.MADTheory.History
+
+namespace InfinitaryCombinatorics.MADTheory
+open Set SetIdeal
+
+example {J K L : SetIdeal ℕ} {A B : Set (Set ℕ)} {U : Set ℕ}
+    (h : Pasted J K L U) (ha : MaximalMod J A) (hb : MaximalMod K B)
+    (ok : (generatedMod L (pasteMod J K A B U)).IsProper) :
+    (pasteMod J K A B U).Infinite :=
+  (h.maximal ha hb).infinite_of_proper ok
+
+end InfinitaryCombinatorics.MADTheory
