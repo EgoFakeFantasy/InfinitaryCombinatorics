@@ -136,3 +136,35 @@ rectangle with this bound on its entire spectrum.
 对每项为 (ℵ₁, κ] 内正则基数的有限多列，能同时保留不可数多行，
 使任意可数支撑上的可能共尾数都不超过 κ。再取可数无限多行，
 就得到整个谱都受此界控制的子矩阵。
+
+## From a club to countable meeting tables / 从闭无界集到可数命中表
+
+[Cut reading](../InfinitaryCombinatorics/PCF/SimultaneousCountableCuts.lean) →
+[Refinement](../InfinitaryCombinatorics/PCF/CellRefinement.lean) →
+[Layers](../InfinitaryCombinatorics/PCF/MeetingLayers.lean) →
+[Meeting](../InfinitaryCombinatorics/PCF/MeetingThrough.lean) →
+[MAD extensions](../InfinitaryCombinatorics/MAD/StationarySSH.lean)
+
+For ℵ₁ ≤ κ, `QuietThrough.meeting_tables` fixes at most κ countably infinite
+tables on any set of size at most κ. Every uncountable subset meets some
+table infinitely. The proof first selects candidates for each possible
+domain. At each step of the descent it reads one common cut on at most ℵ₁
+requested domains, using finite unions of agreement sets on each countable
+support. The layers are chosen before the points are known.
+`stationary_high_of_not_meeting` gives a stationary obstruction to
+H(ℵ₁, ρ) at some L ≤ ρ. No uncountable set has to be contained in a table.
+
+给定 ℵ₁ ≤ κ 且满足上述局部非驻集条件，对任意大小不超过 κ 的底集，
+可预选至多 κ 张可数无限表，使每个不可数子集与某张表有无穷交。
+构造先为每个可能的子域选出候选函数，再对实际需要的至多 ℵ₁ 个子域同步取界，
+在每个可数支撑上用有限个一致集恢复信息。所有层均在目标点给出之前选定。
+若 H(ℵ₁, ρ) 失败，则某个 L ≤ ρ 处有上述高伪幂驻集。
+
+With ℵ₁ < 𝔟, local nonstationarity just for L < 𝔰 suffices to extend every
+countably infinite almost disjoint family on ω to a completely separable
+MAD family of size 𝔠. The proof goes through the existing meeting schedule.
+The case 𝔟 = ℵ₁ remains outside this implication.
+
+在 ℵ₁ < 𝔟 下，只检查 L < 𝔰 的局部非驻集条件，即可沿用既有命中表调度，
+把任意可数无限几乎不交族扩张为大小为 𝔠 的完全可分 MAD 族。
+此推论保留严格不等式，未覆盖 𝔟 = ℵ₁。

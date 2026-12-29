@@ -151,6 +151,7 @@ import InfinitaryCombinatorics.PCF.CutPseudopowers
 import InfinitaryCombinatorics.PCF.PrescribedPpCuts
 import InfinitaryCombinatorics.PCF.FiniteColumnThinning
 import InfinitaryCombinatorics.PCF.CountablePcfGenerators
+import InfinitaryCombinatorics.PCF.MeetingThrough
 import InfinitaryCombinatorics.PCF.PpStrata
 import InfinitaryCombinatorics.PCF.OrdinaryCutoff
 import InfinitaryCombinatorics.PCF.DiagonalPpCutoff

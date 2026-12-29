@@ -7069,3 +7069,23 @@ example {X Y : Type u} [Finite Y] {a : X × Y → Cardinal.{u}} {κ : Cardinal.{
   h.countable_rows many hr hl hb
 
 end InfinitaryCombinatorics.PCF
+
+namespace InfinitaryCombinatorics.PCF
+universe u
+example {κ ρ : Cardinal.{u}} (h : QuietThrough κ) (lo : ℵ₁ ≤ ρ) (hi : ρ ≤ κ) :
+    ShelahGuessing.H ℵ₁ ρ := h.meeting lo hi
+
+example {ρ : Cardinal.{u}} (lo : ℵ₁ ≤ ρ) (fail : ¬ ShelahGuessing.H ℵ₁ ρ) :
+    ∃ L ≤ ρ, L.IsSingular ∧ L.ord.cof = ℵ₁ ∧ IsStationary (highCountablePp L) :=
+  stationary_high_of_not_meeting lo fail
+end InfinitaryCombinatorics.PCF
+
+namespace InfinitaryCombinatorics.MADTheory.ShelahPlate
+open PCF Invariants
+example {B : Set (Set ℕ)} (hb : R0.AlmostDisjoint B) (hc : B.Countable)
+    (b : ℵ₁ < boundingNumber)
+    (quiet : ∀ L < R0.splittingNumber, L.IsSingular → L.ord.cof = ℵ₁ →
+      ¬ IsStationary (highCountablePp L)) :
+    ∃ A, B ⊆ A ∧ CompletelySeparable A ∧ MAD A ∧ #A = 𝔠 :=
+  extension_of_nonstationary_pp quiet b hb hc
+end InfinitaryCombinatorics.MADTheory.ShelahPlate
