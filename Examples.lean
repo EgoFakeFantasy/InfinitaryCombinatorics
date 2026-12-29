@@ -6753,3 +6753,12 @@ example {Q : Set ℕ} (hQ : Positive densityZero Q) :
   (conv_strict_densityZero_local hQ).1
 
 end InfinitaryCombinatorics.SetIdeal
+
+-- At countable cofinality the simultaneous guessing sequence is almost disjoint.
+example {τ : Cardinal.{u}} (ht : τ.IsRegular) (gap : ℵ₁ < τ) :
+    ∃ p C, PartitionedClubGuessing (CofinalityPoints (PCF.Point τ) ℵ₀) ℵ₀ p C ∧
+      (CofinalityPoints (PCF.Point τ) ℵ₀).Pairwise (fun a b => (C a ∩ C b).Finite) := by
+  have hs := cofinalityPoints_stationary isRegular_aleph0 ht (aleph0_lt_aleph_one.trans gap)
+  obtain ⟨p,C,h⟩ := shelah_partitioned_club_guessing isRegular_aleph0 ht
+    (by rwa [succ_aleph0]) hs Subset.rfl
+  exact ⟨p,C,h,fun _ ha _ hb ne => mk_set_lt_aleph0_iff.mp (h.intersections ha hb ne)⟩

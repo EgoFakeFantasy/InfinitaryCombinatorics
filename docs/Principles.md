@@ -44,6 +44,14 @@ For infinite regular κ and λ with κ⁺ < λ, let S be any stationary subset o
 
 [Inamdar & Rinot, A club guessing toolbox I](https://www.cambridge.org/core/journals/bulletin-of-symbolic-logic/article/club-guessing-toolbox-i/CD84F40098D0B3A2BD43560A4067751A).
 
+[CofinalitySplitting](../InfinitaryCombinatorics/Principles/CofinalitySplitting.lean) splits a stationary set in a regular λ into λ disjoint stationary pieces if its cofinalities are bounded by a fixed κ < λ. This step allows λ = κ⁺. With κ regular and κ⁺ < λ, [PartitionedClubGuessing](../InfinitaryCombinatorics/Principles/PartitionedClubGuessing.lean) gives one sequence on S as above. In **each** piece, stationarily many rows lie in every member of any given family of fewer than λ clubs. Distinct rows intersect in fewer than κ points, hence finitely many when κ = ℵ₀.
+
+[共尾度有界时的驻集分拆](../InfinitaryCombinatorics/Principles/CofinalitySplitting.lean)把正则 λ 上共尾度均不超过某个固定 κ < λ 的驻集分成 λ 个两两不交的驻集。这一步允许 λ = κ⁺。当 κ 正则且 κ⁺ < λ 时，[分块猜测](../InfinitaryCombinatorics/Principles/PartitionedClubGuessing.lean)在上面的 S 上给出同一条序列。任给少于 λ 个 club，**每一块**中都有驻集多行同时包含于所有这些 club。两条不同行的交小于 κ，故 κ = ℵ₀ 时交有限。
+
+For rows cofinal below their indices, both failure ideals extend NS and are closed under unions of fewer than λ small sets. [Full guessing](../InfinitaryCombinatorics/Principles/ClubGuessingIdeal.lean) requires Cδ ⊆ E. Its ideal is nonnormal on every positive restriction. [Tail guessing](../InfinitaryCombinatorics/Principles/TailGuessingIdeal.lean) allows a cutoff below δ depending on E and δ. Its ideal is normal. Every tail-positive set contains a tail-positive subset small for full guessing. For the partitioned sequence, the [disjoint positive pieces](../InfinitaryCombinatorics/Filters/DisjointPositive.lean) witness failure of λ-saturation and give quotient cardinality 2^λ for both ideals.
+
+当各行在自己的指标下共尾时，两种失败理想都包含非驻理想，都对少于 λ 个小集的并封闭。[整行猜测](../InfinitaryCombinatorics/Principles/ClubGuessingIdeal.lean)要求 Cδ ⊆ E，其理想在任何正限制上都不正规。[尾段猜测](../InfinitaryCombinatorics/Principles/TailGuessingIdeal.lean)允许按 E、δ 选择小于 δ 的截点，其理想正规。每个尾段正集都包含一个仍为尾段正集、但对整行理想为小的子集。分块序列的[两两不交正集](../InfinitaryCombinatorics/Filters/DisjointPositive.lean)同时见证两个理想都不 λ 饱和，且两个商的基数均为 2^λ。
+
 ## Minimal walks · 最小行走
 
 1. [WalkRows and ClubSequence](../InfinitaryCombinatorics/Principles/WalkRows.lean) use cofinal rows below their indices. Club sequences have closed cofinal limit rows and singleton successor rows. [Ordinal ladders](../InfinitaryCombinatorics/Principles/LadderWalks.lean) reuse `CSequence κ` on `κ.ToType`. 共尾行已足够定义最小步。一般 club 序列在极限层取闭共尾集，后继层取前驱单点集。原有 ω-阶梯通过 `CSequence.toClubSequence` 接入。

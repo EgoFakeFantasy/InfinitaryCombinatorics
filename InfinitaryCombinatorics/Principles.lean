@@ -11,6 +11,7 @@ import InfinitaryCombinatorics.Principles.Approachability
 import InfinitaryCombinatorics.Principles.SquareApproachability
 import InfinitaryCombinatorics.Principles.Guessing
 import InfinitaryCombinatorics.Principles.ClubGuessing
+import InfinitaryCombinatorics.Principles.PartitionedClubGuessing
 import InfinitaryCombinatorics.Principles.NSSaturation
 import InfinitaryCombinatorics.Principles.SimplifiedMorass
 import InfinitaryCombinatorics.Principles.MorassTwo.WidthGap
