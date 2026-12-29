@@ -6920,3 +6920,30 @@ example {ν τ : Cardinal} (hν : ℵ₀ ≤ ν) (ht : τ.IsRegular)
   shelah_finite_successor_colors hν ht lt 2 (by decide) hs hS
 
 end InfinitaryCombinatorics
+
+namespace InfinitaryCombinatorics.MADTheory
+open SetIdeal Invariants
+
+-- Under CH the base ideal need not be a P-ideal.
+example {J : SetIdeal ℕ} (hj : Admissible J) (hf : FSigma J)
+    (ch : (𝔠 : Cardinal.{0}) = ℵ₁) :
+    ∃ A, CompletelySeparableMod J A ∧
+      ∀ X, Positive (generatedMod J A) X → #{a ∈ A | a ⊆ X} = 𝔠 := by
+  obtain ⟨A,cs,_⟩ := completelySeparableMod_of_ch hf hj ch
+  exact ⟨A,cs,fun _ hx => cs.many hj hx⟩
+
+-- For admissible P-ideals the two sides of the dichotomy have different sizes.
+example {J : SetIdeal ℕ} (hj : Admissible J) (hp : PIdeal J) :
+    (∃ A : Set (Set ℕ), A.Countable ∧ A.Infinite ∧ A.Pairwise Disjoint ∧ MaximalMod J A) ∨
+      ∀ A : Set (Set ℕ), MaximalMod J A → A.Infinite → boundingNumber ≤ #A := by
+  by_cases h : PositivePseudointersections J
+  · exact Or.inr fun _ ha hi => ha.boundingNumber_le hi hj hp h
+  exact Or.inl ((not_pPlus_iff_countable_disjoint_maximalMod hj hp).mp h)
+
+-- Preserve a single Katětov witness after thinning the generator family.
+example {J K : SetIdeal ℕ} {A : Set (Set ℕ)} {f : ℕ → ℕ} (ha : ADMod J A)
+    (hp : PIdeal K) (hf : KatetovMap K (generatedMod J A) f) :
+    ∃ F : Set (Set ℕ), F.Countable ∧ F ⊆ A ∧ KatetovMap K (generatedMod J F) f :=
+  (ha.katetovMap_countable_iff hp).mp hf
+
+end InfinitaryCombinatorics.MADTheory
