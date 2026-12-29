@@ -142,3 +142,46 @@ extension over the same base ideal.
 族中都有一个成员与它的交在底理想外。有限输入得到命中族的实际成员。
 每个无限输入选出的块并都与同一批无穷多个生成元相交，且每个交集都在底理想外。
 在同一底理想上任意扩张几乎不交族后，这个映射在 Z 上仍给出精确原像。
+
+## Obstructions to positive selection / 正选择的障碍
+
+[Chains](../InfinitaryCombinatorics/MAD/ChainPIdeal.lean) →
+[Width loss](../InfinitaryCombinatorics/MAD/WidthLoss.lean) →
+[Maximum](../InfinitaryCombinatorics/MAD/ChainWidthMaximum.lean) →
+[Counterexample](../InfinitaryCombinatorics/MAD/TriangularMaximum.lean)
+
+For a decreasing sequence the P-ideal of pseudointersections has an
+active trace on T modulo an admissible P⁺ ideal iff every level meets T
+positively. For locally finite finite blocks, existence of a maximum
+trace modulo bounded width is exactly `WidthLoss`. There must be one
+stage and one bound for all later stages. Only the initial segment of
+ignored blocks can vary. In the triangular example all ultrafilters
+avoiding the width ideal contain all levels, yet no maximum exists.
+
+递减序列的伪交构成 P-理想。以容许 P⁺ 理想为底，其在 T 上的迹活跃当且仅当
+每一级与 T 的交都在底理想外。对局部有限的有限块族，在模有界宽度的意义下有最大迹
+当且仅当满足 `WidthLoss`。起始级与宽度界必须对所有后续级统一，忽略的块初段可以变化。
+三角形例子中，所有避开宽度理想的超滤都包含各级，仍然没有最大迹。
+
+[Small traces](../InfinitaryCombinatorics/MAD/TraceMaximumLemma.lean) →
+[Obstruction](../InfinitaryCombinatorics/MAD/TraceObstruction.lean) →
+[Pullback](../InfinitaryCombinatorics/MAD/TracePullback.lean) →
+[Selection maps](../InfinitaryCombinatorics/MAD/SelectionMaps.lean)
+
+Fix an admissible base J, pairwise orthogonal P-ideals, a domain T and
+a size bound θ. Each J-positive member of the old AD family must belong
+to some component. `positiveSelection_iff` characterizes failure for
+some such family of size at most θ. The domain survives adding all
+component sets to J, at most θ components are active and each active
+trace has a maximum. The maxima give an explicit counterexample.
+For a fixed finite-to-one map the exact target test uses the localized
+pushforward, retaining multiplicities. No restriction on θ is needed.
+For a prescribed old family, failure means the same map witnesses all
+the Katětov reductions to the localized generated ideal.
+
+固定容许底理想 J、两两正交的 P-理想族、域 T 及大小上界 θ。要求普通 AD 族中
+每个 J 正的旧成员属于某个分量。对某个大小至多 θ 的此类旧族，正选择失败当且仅当
+把所有分量加入 J 后 T 仍为正、活跃分量至多 θ 个、每个活跃迹都有最大元。
+用这些最大元即可构造反例。给定有限对一映射时，像端以局部化后的推前理想保留重数，
+对 θ 无额外限制。若预先指定旧族，则失败等价于同一映射同时见证各分量到局部生成理想的
+Katětov 归约。

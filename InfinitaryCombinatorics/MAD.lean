@@ -95,6 +95,8 @@ import InfinitaryCombinatorics.MAD.OrdinaryAvoidance
 import InfinitaryCombinatorics.MAD.ClosedTraceAvoidance
 import InfinitaryCombinatorics.MAD.ClosedRationalMAD
 import InfinitaryCombinatorics.MAD.CantorTraceMAD
+import InfinitaryCombinatorics.MAD.TriangularMaximum
+import InfinitaryCombinatorics.MAD.SelectionMaps
 import InfinitaryCombinatorics.MAD.DyadicWidthSpectrum
 import InfinitaryCombinatorics.MAD.NowhereSS
 import InfinitaryCombinatorics.MAD.LaflammeGame
