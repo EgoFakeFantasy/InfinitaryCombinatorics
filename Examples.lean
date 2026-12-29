@@ -7208,3 +7208,15 @@ example {D : ℕ → Set ℕ} (dec : Antitone D)
   simp only [FreeUltra.shadow_subset_chainLocus]
   exact test.2
 end InfinitaryCombinatorics.MADTheory
+
+namespace InfinitaryCombinatorics.MADTheory
+open SetIdeal FreeUltra Invariants
+
+-- Selection survives for every size bound although the union fails countable compactness.
+example (hb : boundingNumber = ℵ₁) :
+    ∃ A : ℕ ⊕ boundingNumber.ord.ToType → ℕ → Set ℕ,
+      (∀ θ, UniversalSelection (fun i => chainPIdeal (A i)) θ) ∧
+      Dense (⋃ i, chainLocus (A i)) ∧ ¬ IsCountablyCompact (⋃ i, chainLocus (A i)) := by
+  obtain ⟨A,_,_,dense,_,fail,_,sel,_⟩ := selecting_noncover hb
+  exact ⟨A,sel.universal,dense,fail⟩
+end InfinitaryCombinatorics.MADTheory
