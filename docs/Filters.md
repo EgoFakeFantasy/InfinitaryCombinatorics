@@ -451,3 +451,11 @@ Keep positive intersections with each side of a cut and combine the two families
 Choose two maximal families once, then paste them along the rows of each code s. In ZFC each resulting family is maximal modulo J(s) and has size 𝔠. Its generated ideal L(s) is tall and P⁺, nowhere P on positive sets and strictly between the same two tall summable ideals. Under 𝔭 = 𝔠 one can additionally require pairwise finite intersections and complete separability modulo J(s) for every s. / 先固定两族极大家族，再沿每个编码 s 的行拼接。在 ZFC 下每个拼接族都模 J(s) 极大且大小为 𝔠。生成理想 L(s) 是高的 P⁺ 理想，任一正集限制都不是 P-理想，并严格落在同一对高可和理想之间。若 𝔭 = 𝔠，还能对每个 s 同时要求两两交有限以及模 J(s) 完全可分。
 
 For all s,t, almost inclusion s ⊆* t is equivalent to each of L(s) ⊆ L(t), L(s) ≤KB L(t), L(s) ≤K L(t) and J(s) ≤K L(t). In particular the original Fσ ideals already separate the enlarged degrees. The construction supplies a Katětov antichain of size 𝔠 among the extensions. / 对所有 s,t，s ⊆* t 分别等价于 L(s) ⊆ L(t)、L(s) ≤KB L(t)、L(s) ≤K L(t) 及 J(s) ≤K L(t)。因而单用原来的 Fσ 理想作测试就能区分扩张后的度。扩张理想中也有大小为 𝔠 的 Katětov 反链。
+
+### Reverse comparisons / 反向比较
+
+[WeightDiagonal](../InfinitaryCombinatorics/MAD/WeightDiagonal.lean) → [WeightJump](../InfinitaryCombinatorics/MAD/WeightJump.lean) → [WeightFibres](../InfinitaryCombinatorics/MAD/WeightFibres.lean) → [WeightExtremes](../InfinitaryCombinatorics/MAD/WeightExtremes.lean) → [WeightReverse](../InfinitaryCombinatorics/MAD/WeightReverse.lean)
+
+For any A maximal modulo J(s), J(s)+A is strictly above J(s) in Katětov order. More generally, J(s)+A ≤K J(t) forces s finite and t cofinite. The proof bounds the pullback off the nearby rows before using maximality on the remaining image. / 对任意模 J(s) 极大的族 A，J(s)+A 的 Katětov 度严格大于 J(s)。更一般地，J(s)+A ≤K J(t) 蕴含 s 有限且 t 余有限。证明先控制邻近行以外的逆像，再对剩余的像使用极大性。
+
+For the simultaneous L(s) above, that necessary condition suffices for L(s) ⊆ J(t), and hence for both reductions. Equivalently it characterizes when **some** maximal extension of J(s) reduces to J(t). Sufficiency is not asserted for every choice of A. / 对上面同时构造的 L(s)，该必要条件已足以得到 L(s) ⊆ J(t)，因而也给出两种归约。它还恰好刻画何时**存在**某个 J(s) 的极大扩张可归约到 J(t)。充分性限于上述构造或存在量词。
