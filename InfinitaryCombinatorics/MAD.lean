@@ -77,6 +77,8 @@ import InfinitaryCombinatorics.MAD.AnalyticCover
 import InfinitaryCombinatorics.MAD.FinIntersectionExtension
 import InfinitaryCombinatorics.MAD.PseudocompactExtension
 import InfinitaryCombinatorics.MAD.Modulo
+import InfinitaryCombinatorics.MAD.ModuloBlocks
+import InfinitaryCombinatorics.MAD.ModuloKatetov
 import InfinitaryCombinatorics.MAD.NowhereSS
 import InfinitaryCombinatorics.MAD.LaflammeGame
 import InfinitaryCombinatorics.MAD.LaflammeSelection

@@ -6875,3 +6875,19 @@ example {φ : Set ℕ → ℝ≥0∞} (h : IsSubmeasure φ) (hl : LowerSC φ) (h
   (h.exh_pPlus_iff_fsigma hl).trans (h.frechet_exh_fsigma_iff_gdelta_sigma hl hf)
 
 end InfinitaryCombinatorics.SetIdeal
+
+namespace InfinitaryCombinatorics.MADTheory
+open SetIdeal
+
+-- A map between two generated ideals can be tested on the base and the generators.
+example {J K : SetIdeal ℕ} {A B : Set (Set ℕ)} {f : ℕ → ℕ} (h : MaximalMod J A)
+    (base : KatetovMap K J f) (test : ∀ b ∈ B, (supportMod J A (f ⁻¹' b)).Finite) :
+    KatetovMap (generatedMod K B) (generatedMod J A) f := by
+  apply h.katetovMap_between_generatedMod_iff.mpr
+  exact ⟨fun s hs => (h.generatedMod_small_iff _).mp (le_generatedMod J A _ (base s hs)),test⟩
+
+example {J : SetIdeal ℕ} (hf : FSigma J) (hj : Admissible J) :
+    ∃ A : Set (Set ℕ), MaximalMod J A ∧ #A = 𝔠 :=
+  exists_continuum_maximalMod_of_fsigma hf hj
+
+end InfinitaryCombinatorics.MADTheory
