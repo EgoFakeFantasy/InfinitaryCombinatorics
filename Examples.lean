@@ -7089,3 +7089,21 @@ example {B : Set (Set ℕ)} (hb : R0.AlmostDisjoint B) (hc : B.Countable)
     ∃ A, B ⊆ A ∧ CompletelySeparable A ∧ MAD A ∧ #A = 𝔠 :=
   extension_of_nonstationary_pp quiet b hb hc
 end InfinitaryCombinatorics.MADTheory.ShelahPlate
+
+namespace InfinitaryCombinatorics.MADTheory
+open SetIdeal
+example {A : Set (Set ℕ)} (ha : MAD A) :
+    ∃ Φ : (ℕ → Bool) → ℕ → Bool, Continuous Φ ∧ Function.Injective Φ ∧
+      ∀ b : ℕ → Bool, (Φ b ∈ adCodes A ↔ {k | b k = true}.Finite) ∧
+        (InIdeal A {i | Φ b i = true} ↔ {k | b k = true}.Finite) :=
+  cantor_test_of_mad ha
+
+-- A single code works for all extensions E of the original family.
+example {J : SetIdeal ℕ} {A H E : Set (Set ℕ)} {Z : Set ℕ}
+    {V : ℕ → Set ℕ} {Φ : (ℕ → Bool) → ℕ → Bool} (code : TraceCode J A Z H V Φ)
+    (hs : ∀ s ∈ H, (generatedMod J A).Small (· ∈ (s ∩ Z : Set ℕ)))
+    (sub : A ⊆ E) (he : ADMod J E) (b : ℕ → Bool) :
+    (generatedMod J E).Small (· ∈ ({i | Φ b i = true} ∩ Z : Set ℕ)) ↔
+      {k | b k = true}.Finite :=
+  code.small_iff_finite hs sub he b
+end InfinitaryCombinatorics.MADTheory

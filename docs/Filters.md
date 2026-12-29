@@ -111,3 +111,34 @@ For ideals I and J, a map witnessing I ≤K J pulls each I-small set back to a J
 - [Analytic pullbacks](../InfinitaryCombinatorics/MAD/AnalyticTraceAvoidance.lean) → [Localization](../InfinitaryCombinatorics/MAD/AnalyticSpectrum.lean). A reduction of an analytic ideal to a positive restriction of J + A works with the same map on a further positive restriction of J. For the block presentations above, an analytic family almost disjoint modulo J always has a positive orthogonal refinement on any (J + A)-positive set. / 对上述块测试理想，解析理想到 J + A 的正限制的归约，可保持原映射，在进一步正限制上把目标换成 J。若几乎不交族本身可解析编码，每个生成理想正集都有与全族模 J 正交的正细化。
 - [Separation](../InfinitaryCombinatorics/MAD/BlockSpectrumSeparation.lean) → [Maximality](../InfinitaryCombinatorics/MAD/BlockMaximality.lean). A maximal extension of a locally finite bounded-width ideal does not reduce to any proper width ideal on finite blocks. For disjoint blocks and a proper base, nonmaximality even gives a bijective reduction to the base. / 局部有限块宽度理想加入极大模几乎不交族后，不能 Katětov 归约到任何由有限块给出的真宽度理想。若块两两不交且底理想为真，族不极大时甚至存在回到底理想的双射归约。
 - [Spectrum](../InfinitaryCombinatorics/MAD/BlockAnalyticSpectrum.lean) → [Dyadic example](../InfinitaryCombinatorics/MAD/DyadicWidthSpectrum.lean). For disjoint finite blocks, the proper extension and all its positive restrictions have the same analytic predecessors as the base for Katětov, Katětov–Blass and bijective reductions. In the case of Fin, analytic admissible Katětov predecessors of a positive restriction of an ordinary AD ideal are precisely the non-tall ones. The intervals [n,2n] give a concrete strict extension of a tall Fσ ideal, with 𝔠 generators, preserving P⁺ and all three analytic comparisons. / 对两两不交的有限块，真扩张及其正限制在 Katětov、Katětov–Blass 和双射归约下都与底理想有相同的解析前驱。对普通 AD 理想的正限制，可容许的解析 Katětov 前驱恰是非高理想。区间 [n,2n] 给出高 Fσ 理想的一个严格扩张，有 𝔠 个生成元，保持 P⁺ 和三种解析前驱比较。
+
+## Exact Cantor tests / Cantor 空间中的精确原像
+
+[Kernel](../InfinitaryCombinatorics/MAD/TraceKernel.lean) →
+[Common block tests](../InfinitaryCombinatorics/MAD/CommonBlockTests.lean) →
+[Selection](../InfinitaryCombinatorics/MAD/TraceSelection.lean) →
+[Coding](../InfinitaryCombinatorics/MAD/ExactTraceCoding.lean) →
+[MAD](../InfinitaryCombinatorics/MAD/CantorTraceMAD.lean)
+
+For every ordinary MAD family on ω, `cantor_test_of_mad` gives one continuous
+injection of Cantor space into itself. The inverse images of the family and
+of its generated ideal are both exactly the finite supports. The same holds
+for an infinite maximal family modulo an admissible base with a
+`BlockPresentation`, including bounded width on locally finite blocks.
+
+对 ω 上任意 MAD 族，`cantor_test_of_mad` 给出从 Cantor 空间到自身的连续单射，
+原族与其生成理想的原像都恰为有限支撑集。对具有局部有限块检验表示的容许底理想，
+模该理想的无限极大族也有此结论，包括有界块宽度的情形。
+
+The local form `ADMod.traceCode_of_hits` only needs a family whose traces
+on a positive Z are small in the generated ideal and meet every positive
+refinement of Z positively for the base. Finite inputs give actual members
+of this hitting family. For all infinite inputs the selected finite blocks
+meet the same infinitely many generators positively. By
+`TraceCode.small_iff_finite`, one map works on Z for every almost disjoint
+extension over the same base ideal.
+
+局部版本只要求命中族在正集 Z 上的迹属于生成理想，且对 Z 的任意正子集，
+族中都有一个成员与它的交在底理想外。有限输入得到命中族的实际成员。
+每个无限输入选出的块并都与同一批无穷多个生成元相交，且每个交集都在底理想外。
+在同一底理想上任意扩张几乎不交族后，这个映射在 Z 上仍给出精确原像。
