@@ -70,3 +70,17 @@ WeakSquare → CoherentLists → W ───────────────
 - Strong AD ladders are cofinal of order type ω₁ at stationary many points, with pairwise finite intersections. They yield ¬G under 2^ω < μ. The converse uses μ^ω = μ and ω₁^ω < μ. GCH supplies those bounds and H.
 - `global_derives`, `weak_with_meeting_derives` and `gch_ladders_derives` put their hypotheses inside the ZFC sentences. `above_derives` and `local_derives` use `noMeasurableTheory`, which also excludes an inner model with a measurable cardinal.
 - The ccc proof treats countable and unrestricted infinite widths separately. Reflection of G uses one ground graph covering the entire new sequence at the same indices. Preservation of ¬G needs no SSH. Preservation of ¬Pr uses only H at χ in the ground model. Native applications conclude the internal forcing predicate at each condition, using check names for ω, χ, χ⁺, ω₁ and cf χ.
+
+## 可数覆盖、强 AD 梯系与下界 / Countable covers, strong AD ladders and a lower bound
+
+设 χ ≥ ℵ₁，μ = χ⁺，且 2^ω < μ。[可数覆盖公式](../InfinitaryCombinatorics/PCF/ShelahGuessingLadders.lean)给出每个不可数正则 ρ 上的 ρ^ω = max(ρ, 2^ω)。分别取 ρ = μ 和 ρ = ℵ₁，再用已有的 H ℵ₁ χ，就得到 **StrongADLadders χ ↔ ¬Pr(μ, ℵ₁)**。pp-SSH 蕴含这里用到的覆盖公式。等价本身没有断言两侧成立。
+
+Let χ ≥ ℵ₁, μ = χ⁺ and 2^ω < μ. Under the countable covering formula, ρ^ω = max(ρ, 2^ω) for each uncountable regular ρ. Apply it at μ and ℵ₁ and use H ℵ₁ χ to obtain **StrongADLadders χ ↔ ¬Pr(μ, ℵ₁)**. The countable covering hypothesis follows from pp-SSH. The equivalence leaves existence open.
+
+[对象推导](../InfinitaryCombinatorics/InnerModel/Guessing/CountableLadders.lean)在 ZFC 句内分别保留可数覆盖公式或全宽度包含公式。[双向读回](../InfinitaryCombinatorics/InnerModel/Guessing/NativeCountableLadders.lean)只在全图宇宙中把后者解释为 pp-SSH。若再有 **χ > ℵ₁**，则在上述连续统界下，强 AD 梯系本身就[推出存在含可测基数的内模型](../InfinitaryCombinatorics/InnerModel/Guessing/LadderBound.lean)。这一步用 Dodd–Jensen 的后继猜测结论消去覆盖假设。
+
+The ZFC derivations put the countable and full inclusion formulas in separate antecedents. Their full-graph readings identify the latter with pp-SSH. For **χ > ℵ₁**, the same continuum bound and strong AD ladders alone imply the existence of an inner model with a measurable cardinal. This lower bound uses the Dodd–Jensen successor theorem and requires no covering assumption.
+
+[ccc 应用](../InfinitaryCombinatorics/InnerModel/Guessing/CCC/LadderFailure.lean)中，地模型的 ¬G 直接给出强制 ¬Pr。连续统界只在地模型把强 AD 梯系转为 ¬G 时使用。对每个 ccc 偏序，[同一个表示](../InfinitaryCombinatorics/InnerModel/Guessing/CCC/Applications.lean)同时适用于所有满足假设的 χ、所有正条件和 ¬G、¬Pr 两种目标。每个条件下，五个检查名在两个结论之前一次选定。这里没有声称扩张仍满足原来的连续统界或保留了原梯系的全部性质。
+
+In the ccc application, ground-model ¬G suffices to force ¬Pr. Only the step from strong AD ladders to ¬G uses the ground continuum bound. One presentation of each ccc preorder works simultaneously for all eligible χ, all positive conditions and both negative targets. At each condition the same five check names witness both targets. The conclusion concerns the forcing predicate for ¬G and ¬Pr. It does not require the extension to retain the ground continuum bound or the full ladder property.

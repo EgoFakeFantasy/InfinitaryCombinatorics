@@ -41,6 +41,15 @@ theorem ccc_preservation (h : InfinitaryCombinatorics.Forcing.CCC P) : Preserves
   have hc := aleph_one_le_iff.mpr (cf.symm.trans_lt hs.cof_ord_lt)
   simpa only [cf] using forces_not_pr_of_countable a p h cov hc bad
 
+/-- A single presentation for all ground ladder systems, both targets
+and every positive condition, with no cofinality restriction on χ. -/
+theorem ccc_ladder_obstructions (h : InfinitaryCombinatorics.Forcing.CCC P) :
+    ∃ a : Presents P (ordinals.val (#P).ord),
+      ∀ χ : Cardinal.{u}, ℵ₁ ≤ χ → 2 ^ (ℵ₀ : Cardinal.{u}) < Order.succ χ →
+        StrongADLadders χ → ∀ p, ForcesBoth a p χ χ.ord.cof := by
+  obtain ⟨a⟩ := Presents.exists_ordinal P
+  exact ⟨a,fun _ hc small ad p => forces_both_from_ladders a p h hc small ad⟩
+
 theorem boolean_preservation {A : Type u} [CompleteBooleanAlgebra A]
     (h : InfinitaryCombinatorics.Forcing.ChainCondition ℵ₁ A) :
     Preserves {b : A // b ≠ ⊥} :=

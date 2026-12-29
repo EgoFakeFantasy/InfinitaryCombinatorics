@@ -1,5 +1,8 @@
 import InfinitaryCombinatorics.InnerModel.Guessing.CCC.NativeOrder
 import InfinitaryCombinatorics.InnerModel.Guessing.CCC.Sentence
+import InfinitaryCombinatorics.InnerModel.Guessing.CCC.LadderFailure
+import InfinitaryCombinatorics.InnerModel.Guessing.NativeLadders
+import InfinitaryCombinatorics.InnerModel.Guessing.NativeGCH
 import InfinitaryCombinatorics.InnerModel.Guessing.NativeSystems
 import InfinitaryCombinatorics.InnerModel.Guessing.NativeGlobal
 
@@ -61,6 +64,20 @@ def ForcesFailure (pr : Bool) (χ d : Cardinal.{u}) : Prop :=
     Forces_d V B (relation a) B (target_m pr)
       ⟨fun i => [x,c,m,n,e].get i,fun _ => B⟩ (a.code p)
 
+/-- Both forcing predicates evaluated with one tuple of five names.
+The quantifier over the target is inside the quantifiers over names. -/
+def ForcesBoth (χ d : Cardinal.{u}) : Prop :=
+  ∃ x c m n e, Checks (a.code p) (ordinals.val (ℵ₀ : Cardinal.{u}).ord) (ordinals.val χ.ord)
+    (ordinals.val (Order.succ χ).ord) (ordinals.val (ℵ₁ : Cardinal.{u}).ord)
+    (ordinals.val d.ord) x c m n e ∧
+    ∀ pr : Bool, Forces_d V B (relation a) B (target_m pr)
+      ⟨fun i => [x,c,m,n,e].get i,fun _ => B⟩ (a.code p)
+
+theorem ForcesBoth.single {a : Presents P B} {p : P} {χ d : Cardinal.{u}}
+    (h : ForcesBoth a p χ d) (pr : Bool) : ForcesFailure a p pr χ d := by
+  obtain ⟨x,c,m,n,e,ck,both⟩ := h
+  exact ⟨x,c,m,n,e,ck,both pr⟩
+
 /-- Only countably infinite sets occur in the covering sentence. -/
 def ForcesCountableCover : Prop :=
   Forces_d V B (relation a) B countableLaw_m ⟨Fin.elim0,fun _ => B⟩ (a.code p)
@@ -118,6 +135,32 @@ theorem forces_not_g (hc : ℵ₁ ≤ χ) (bad : ¬ G χ) :
     ForcesFailure a p false χ χ.ord.cof :=
   forces_failure a p h false hc
     (FirstOrderSemantics.sound_l sg_project_zfc not_g_preservation_derives) bad
+
+private theorem read_both_at
+    (law : ForcesBothAt (pairs zf) (ordinals.val (ℵ₀ : Cardinal.{u}).ord) (ordinals.val χ.ord)
+      (ordinals.val (Order.succ χ).ord) (ordinals.val (ℵ₁ : Cardinal.{u}).ord)
+      (ordinals.val χ.ord.cof.ord)) :
+    ForcesBoth a p χ χ.ord.cof := by
+  obtain ⟨x,c,m,n,e,ck,left,right⟩ := law _ _ _ (order a)
+    ((ccc_iff a).mpr h) _ (a.point p) (positive a p)
+  exact ⟨x,c,m,n,e,ck,(checked_both_iff zf _ _ _ _ _ _ _ _ _).mp ⟨left,right⟩⟩
+
+/-- No meeting family is needed to start from failure of G. -/
+theorem forces_both_from_not_g (hc : ℵ₁ ≤ χ) (bad : ¬ G χ) :
+    ForcesBoth a p χ χ.ord.cof := by
+  have law := (forcesBothFromNotG_iff zf).mp
+    (FirstOrderSemantics.sound_l sg_project_zfc forces_both_from_not_g_derives)
+  exact read_both_at a p h (law _ _ _ _ _ ((parameters_native_iff hc χ.ord.cof).mpr rfl)
+    (fun g => bad ((g_native_iff (aleph0_lt_aleph_one.le.trans hc)).mp g)))
+
+/-- The continuum bound is tested only in the ground universe. -/
+theorem forces_both_from_ladders (hc : ℵ₁ ≤ χ)
+    (small : 2 ^ (ℵ₀ : Cardinal.{u}) < Order.succ χ) (ad : StrongADLadders χ) :
+    ForcesBoth a p χ χ.ord.cof := by
+  have law := (forcesLadderFailure_iff zf).mp
+    (FirstOrderSemantics.sound_l sg_project_zfc forces_ladder_failure_derives)
+  exact read_both_at a p h (law _ _ _ _ _ ((parameters_native_iff hc χ.ord.cof).mpr rfl)
+    (smallContinuum_iff.mpr small) ((ladders_native_iff (aleph0_lt_aleph_one.le.trans hc)).mpr ad))
 
 theorem forces_not_pr_of_ssh (ssh : PCF.ShelahStrong.{u}) (hc : ℵ₁ ≤ χ)
     (bad : ¬ Pr (Order.succ χ) ℵ₁) : ForcesFailure a p true χ χ.ord.cof :=
