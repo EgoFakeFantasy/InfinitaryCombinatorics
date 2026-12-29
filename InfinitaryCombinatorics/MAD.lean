@@ -87,6 +87,8 @@ import InfinitaryCombinatorics.MAD.ModuloPMap
 import InfinitaryCombinatorics.MAD.SupportSharp
 import InfinitaryCombinatorics.MAD.SupportMany
 import InfinitaryCombinatorics.MAD.ModuloAnalyticMap
+import InfinitaryCombinatorics.MAD.ModuloClosedRelation
+import InfinitaryCombinatorics.MAD.SupportReflection
 import InfinitaryCombinatorics.MAD.NowhereSS
 import InfinitaryCombinatorics.MAD.LaflammeGame
 import InfinitaryCombinatorics.MAD.LaflammeSelection
