@@ -7298,3 +7298,16 @@ example {J K : SetIdeal ℕ} {A : Set (Set ℕ)} {Z : Set ℕ} (f : ℕ → ℕ)
   ha.localize_calibre_map hj hf.positivePseudointersections pos cal map
 
 end InfinitaryCombinatorics.MADTheory
+
+namespace InfinitaryCombinatorics.MADTheory
+open Invariants
+
+-- Choose the lengths before choosing the factors and the finite arrays.
+example (gap : boundingNumber < R0.splittingNumber.ord.cof) :
+    sigma = R0.splittingNumber ↔
+      ∀ h : ℕ → ℕ, (∀ n, 0 < h n) →
+        ∃ l : ℕ → ℕ, (∀ n, (n+1)^2 * h n ≤ l n) ∧
+          SmallProductsFiniteRows FirstCountableCountablyCompactT2 R0.splittingNumber h l :=
+  sigma_eq_splittingNumber_iff_products.trans (small_products_seqCompact_iff_finite gap)
+
+end InfinitaryCombinatorics.MADTheory
