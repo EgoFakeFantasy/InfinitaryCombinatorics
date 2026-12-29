@@ -13,6 +13,7 @@ import InfinitaryCombinatorics.Principles.Guessing
 import InfinitaryCombinatorics.Principles.ClubGuessing
 import InfinitaryCombinatorics.Principles.PartitionedClubGuessing
 import InfinitaryCombinatorics.Principles.PartitionedSuccessorGuessing
+import InfinitaryCombinatorics.Principles.PartitionedColors
 import InfinitaryCombinatorics.Principles.DiamondClubSaturation
 import InfinitaryCombinatorics.Principles.NSSaturation
 import InfinitaryCombinatorics.Principles.SimplifiedMorass
