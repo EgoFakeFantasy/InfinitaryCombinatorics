@@ -7352,3 +7352,26 @@ example {T : Set (Set ℕ)} (split : R0.Splitting T)
   exact ⟨D,inf,large T Subset.rfl (baire D inf)⟩
 
 end InfinitaryCombinatorics.MADTheory
+
+namespace InfinitaryCombinatorics.MADTheory
+open Set Cardinal Invariants
+
+/-- The same path gives a missing trace and a selector positive on every
+large set. The original family is allowed to be nonmaximal. -/
+example {C : FinSequence ℕ} {A : Set (Set ℕ)} {I : Set ℕ} (ha : ADFamily A)
+    (inf : I.Infinite) (split : ∀ Z ⊆ I, Z.Infinite → ∃ b ∈ A, R0.Splits (R0.trace C b) Z)
+    (size : #A < dominatingNumber) :
+    ∃ (P : MarkedSelectorData C A I (fun _ => false)) (p : FreeUltra),
+      P.D ∈ p.val ∧ ∀ H : Set (Set ℕ), #H < 𝔠 → ∃ Q : SelectorCopies P p A H,
+        ∀ i, ∀ x ∉ FiniteOnes, P.indices (Q.path i x) ∉ (fun b => I ∩ R0.trace C b) '' A ∧
+          ∀ V ∈ p.val, ¬ InIdeal A
+            ((fun n : P.D => (P.selected (Q.path i x) n).val) '' {n | n.val ∈ V}) := by
+  obtain ⟨P,p,large,copies⟩ := selector_copies_of_relative_splitting ha Subset.rfl
+    (fun _ => false) inf split ((mk_le_mk_of_subset (sep_subset _ _)).trans_lt size)
+    (fun _ _ => (mk_le_mk_of_subset (sep_subset _ _)).trans_lt
+      (size.trans_le dominating_le_continuum))
+  refine ⟨P,p,large,fun H few => ?_⟩
+  obtain ⟨Q⟩ := copies H few
+  exact ⟨Q,fun i x hx => ⟨fun h => hx ((Q.old_trace_iff i x).mp h),Q.selected_positive i x hx⟩⟩
+
+end InfinitaryCombinatorics.MADTheory
