@@ -22,7 +22,8 @@ theorem cofinal_ADS_receiver
     ∃ W : SpectrumWitness ℕ,
       (∀ μ : Cardinal, ℵ₀<μ → μ<𝔠 → μ.ord.cof=ℵ₀ → SeparatedAt W.r μ) ∧
       (∀ n, W.r.f n = (fixedANat : ℕ→ℕ)^[n] ∘ fixedBNat ∘
-        (fixedANat.symm : ℕ→ℕ)^[n]) :=
+        (fixedANat.symm : ℕ→ℕ)^[n]) ∧
+      Set.image fixedANat '' W.A = W.A :=
   spectrum_separated_of_allADS (allIndexADS_of_cofinal h)
 
 /-- Actual equality of the image family under the fixed permutation,

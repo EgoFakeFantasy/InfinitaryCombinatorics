@@ -43,7 +43,8 @@ theorem spectrum_and_separated_under_core_ADS (HasWoodinInnerModel : Prop)
     ∃ W : SpectrumWitness ℕ,
       (∀ μ : Cardinal, ℵ₀<μ → μ<𝔠 → μ.ord.cof=ℵ₀ → SeparatedAt W.r μ) ∧
       (∀ n, W.r.f n = (fixedANat : ℕ→ℕ)^[n] ∘ fixedBNat ∘
-        (fixedANat.symm : ℕ→ℕ)^[n]) :=
+        (fixedANat.symm : ℕ→ℕ)^[n]) ∧
+      Set.image fixedANat '' W.A = W.A :=
   spectrum_separated_of_allADS (JensenSteelMatet hNo)
 
 /-- The actual countable-coordinate consequence of two-cardinal Chang
@@ -137,5 +138,31 @@ theorem spectrum_from_coordinate_tests
   intro μ hμ hc hf
   obtain ⟨T,ht,hT⟩ := hlower μ hμ hc hf
   exact indexS_of_coordinate_capture hμ (hc.le.trans_eq hcard.symm) hupper ht hT
+
+/-- A single constant pool attains the profile for every proper filter and
+every diverging coordinate at once. This makes the manuscript's quantifier
+order explicit: the witness is chosen from W.maxima, before U and h. -/
+theorem SpectrumWitness.coordinate_return_uniform (W : SpectrumWitness ℕ)
+    {θ : Cardinal} (hθ : ℵ₀≤θ) (hc : θ≤𝔠) :
+    ∃ D : Set W.A, #D=θ ∧
+      ∀ (U : Filter ℕ), U.NeBot → ∀ (h : ℕ→ℕ),
+        (∀ k, ∀ᶠ m in U, k≤h m) →
+        #{a | CoordinateCapture U Subtype.val (fun m => W.r.f (h m)) (fun _ => D) a}
+          = spectrumF θ := by
+  obtain ⟨D,hD,hP,hQ⟩ := W.maxima θ hθ hc
+  refine ⟨D,hD,?_⟩
+  intro U hU h hH
+  letI : U.NeBot := hU
+  apply le_antisymm
+  · exact (W.coordinate_return hH hθ hc).1 (fun _ => D)
+      (Eventually.of_forall (fun _ => hD.le))
+  · rw [← hP]
+    refine Cardinal.mk_le_mk_of_subset (s := AllHits W.r D) ?_
+    intro a ha
+    apply Eventually.of_forall
+    intro m
+    exact (generatedIdeal_iff_support
+      (fun b c hne => W.mad.2.1.2 _ b.property _ c.property (fun e => hne (Subtype.ext e)))
+      (W.r.infinite (h m) a) (W.r.contained (h m) a)).mpr (ha (h m))
 
 end PullbackSpectrumMAD

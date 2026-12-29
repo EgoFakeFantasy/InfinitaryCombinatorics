@@ -11,6 +11,7 @@ import Lean
 #check PullbackSpectrumMAD.cofinal_ADS_receiver
 #check PullbackSpectrumMAD.spectrum_from_coordinate_tests
 #check PullbackSpectrumMAD.SpectrumWitness.coordinate_return
+#check PullbackSpectrumMAD.SpectrumWitness.coordinate_return_uniform
 #check PullbackSpectrumMAD.SpectrumWitness.not_weakTight_at_jump
 #check PullbackSpectrumMAD.SpectrumWitness.no_positive_powers_at_jump
 #check PullbackSpectrumMAD.standard_support_wellFounded
@@ -33,6 +34,7 @@ import Lean
 #print axioms PullbackSpectrumMAD.cofinal_ADS_receiver
 #print axioms PullbackSpectrumMAD.spectrum_from_coordinate_tests
 #print axioms PullbackSpectrumMAD.SpectrumWitness.coordinate_return
+#print axioms PullbackSpectrumMAD.SpectrumWitness.coordinate_return_uniform
 #print axioms PullbackSpectrumMAD.SpectrumWitness.not_weakTight_at_jump
 #print axioms PullbackSpectrumMAD.SpectrumWitness.no_positive_powers_at_jump
 #print axioms PullbackSpectrumMAD.indexS_alephOmega_iff_not_compression

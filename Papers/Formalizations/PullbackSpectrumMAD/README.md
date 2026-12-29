@@ -13,10 +13,10 @@
 | 稿件结果 | Lean 核验的端点与范围 |
 |---|---|
 | A、E | `fixed_b_KB`：真实双塔和外层移位构造，自然数上的 MAD、连续统大小、每个无限 θ≤c 的 P/Q 同时最大值 F(θ)、最终分离、统一有限坐标标签；固定置换 a 将族映到自身且满射，固定单射 b 保持生成理想，拉回由共轭 aⁿba⁻ⁿ 给出。输入是所有相关奇异基数的 IndexS。 |
-| A、C | `cofinal_ADS_receiver`：同一个谱见证满足每个相关奇异基数处的遗传逐点分离跳跃；`separatedAt_iff_cofinalADS` 给出单个奇异基数处的共尾 ADS 形式与实际 MAD 配置的等价。 |
+| A、C | `cofinal_ADS_receiver`：同一个谱见证满足每个相关奇异基数处的遗传逐点分离跳跃，且固定 a 置换该族到自身；`separatedAt_iff_cofinalADS` 给出单个奇异基数处的共尾 ADS 形式与实际 MAD 配置的等价。 |
 | B | `woodin_lower_interface`：以 Jensen–Steel 核心模型及 Matet 的 square* 到 ADS 接口为显式外部前提，非存在推出 Woodin 内模型；`chang_no_spectrum`：在 c≥ℵω+1 且 Chang 的可数组合反射接收条件下不能存在目标谱族。 |
 | D | `spectrum_iff_allIndexS`：全谱的 ZFC 精确组合判据；`indexS_alephOmega_iff_not_compression`：第一跳的稀疏/压缩等价。可数覆盖保持的组合步骤单独核验，而非完整力迫模型形式化。 |
-| F | `spectrum_from_coordinate_tests` 与 `SpectrumWitness.coordinate_return`：在真实坐标语义下核验常量上界、可变池下界、标准支撑提取和反向最大值。适用于每个非主超滤与任意趋向无穷的指标序列。 |
+| F | `spectrum_from_coordinate_tests` 与 `SpectrumWitness.coordinate_return`：在真实坐标语义下核验常量上界、可变池下界、标准支撑提取和反向最大值。适用于每个非主超滤与任意趋向无穷的指标序列；coordinate_return_uniform 先选定同一个标准池 D，再对所有超滤与指标序列成立。 |
 | 额外边界 | `SpectrumWitness.not_weakTight_at_jump`、`SpectrumWitness.no_positive_powers_at_jump`：有真正跳跃时排除弱紧致 MAD 和单一映射正幂方案。 |
 | 非标准扩张接口 | `standard_support_wellFounded`、`indexS_of_stage_support`、`stage_profile_max` 对任意良基阶段的标准支撑/有限证书推理作条件化核验。不是对所有任意指标超幂的完整模型构造。 |
 
@@ -41,11 +41,11 @@ The full spectrum is represented by `SpectrumWitness`. Its `r` is a genuine sequ
 | Result | Checked theorem |
 |---|---|
 | A/E: full actual existence with one fixed permutation and one fixed injection | `fixed_b_KB` (from `AllIndexS`) |
-| A/C: full profile and all hereditary separated jumps in one family | `cofinal_ADS_receiver` (from standard cofinal ADS at the eligible cardinals) |
+| A/C: full profile, all hereditary separated jumps and literal permutation onto the same family | `cofinal_ADS_receiver` (from standard cofinal ADS at the eligible cardinals) |
 | C: single-jump equivalence with cofinal ADS | `separatedAt_iff_cofinalADS` |
 | D: exact index criterion; first jump compression threshold | `spectrum_iff_allIndexS`; `indexS_alephOmega_iff_not_compression` |
 | B: Woodin lower interface; Chang nonexistence | `woodin_lower_interface`; `chang_no_spectrum` |
-| F: standard return and converse in coordinate semantics | `spectrum_from_coordinate_tests`; `SpectrumWitness.coordinate_return` |
+| F: standard return and converse in coordinate semantics (one common constant pool before every filter and diverging sequence) | `spectrum_from_coordinate_tests`; `SpectrumWitness.coordinate_return_uniform` |
 | §6.2 and §8.3 method boundaries | `SpectrumWitness.not_weakTight_at_jump`; `SpectrumWitness.no_positive_powers_at_jump` |
 
 The inner-model premise in `woodin_lower_interface` is explicitly the external statement that absence of a proper class inner model with a Woodin cardinal implies the relevant cofinal ADS instances (Jensen–Steel core model successor correctness and square, followed by Matet). It is a supplied premise, **not** a new Lean axiom and **not** a formalized core model existence theorem. Likewise, `ChangForCountableMaps` is the countable-coordinate reflection consequence of the indicated two-cardinal Chang conjecture, from which the negative combinatorial conclusion is proved. No relative consistency or model-theoretic forcing construction is claimed as kernel-checked here. The separate `standard_support_wellFounded` and stage-certificate theorems verify the specified return interfaces; they do not assert an unconditional general support theorem for arbitrary external index ultrapowers. The countable-cover results are explicit combinatorial receivers, not a forcing metatheory proof of ccc absoluteness.

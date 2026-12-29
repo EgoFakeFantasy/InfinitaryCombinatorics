@@ -152,7 +152,8 @@ theorem spectrum_separated_of_allADS (h : AllIndexADS) :
     ∃ W : SpectrumWitness ℕ,
       (∀ μ : Cardinal, ℵ₀<μ → μ<𝔠 → μ.ord.cof=ℵ₀ → SeparatedAt W.r μ) ∧
       (∀ n, W.r.f n = (fixedANat : ℕ→ℕ)^[n] ∘ fixedBNat ∘
-        (fixedANat.symm : ℕ→ℕ)^[n]) := by
+        (fixedANat.symm : ℕ→ℕ)^[n]) ∧
+      Set.image fixedANat '' W.A = W.A := by
   obtain ⟨T,hT⟩ := spectrumTable_of_all_ADS h
   obtain ⟨l⟩ := realCode_embedding T.L T.label_le
   obtain ⟨s⟩ := realCode_embedding T.I T.index_le
@@ -171,7 +172,7 @@ theorem spectrum_separated_of_allADS (h : AllIndexADS) :
       obtain ⟨b,hb⟩ := T.finiteTest
       exact ⟨O.labActor eS eT b,O.profile_finiteCommon eS eT hb⟩ }
   let e := fixedOuterEquiv
-  refine ⟨W.transport e,?_,?_⟩
+  refine ⟨W.transport e,?_,?_,?_⟩
   · intro μ hμ hc hcf
     obtain ⟨D,hD,X,hX,hP,hsep⟩ := hT μ hμ hc hcf
     exact separatedAt_transport e W.r (O.separatedAt_of_index eS eT D hD X hX hP hsep)
@@ -195,5 +196,28 @@ theorem spectrum_separated_of_allADS (h : AllIndexADS) :
     simp only [Function.comp_apply]
     rw [← h2,← h1]
     simp [fixedBNat,e]
+  · have ha (a : Set ℕ) (ha : a ∈ (W.transport e).A) :
+        fixedANat '' a ∈ (W.transport e).A ∧ fixedANat.symm '' a ∈ (W.transport e).A := by
+      obtain ⟨b,hb,rfl⟩ := ha
+      constructor
+      · refine ⟨outerA fixedTargetEquiv 1 '' b,O.a_image_mem eS eT 1 hb,?_⟩
+        rw [image_image,image_image]
+        congr 1
+        funext x
+        simp [fixedANat,fixedAOuter,outerAEquiv,e]
+      · refine ⟨outerA fixedTargetEquiv (-1) '' b,O.a_image_mem eS eT (-1) hb,?_⟩
+        rw [image_image,image_image]
+        congr 1
+        funext x
+        simp [fixedANat,fixedAOuter,outerAEquiv,e]
+    ext a
+    constructor
+    · rintro ⟨b,hb,rfl⟩
+      exact (ha b hb).1
+    · intro h
+      refine ⟨fixedANat.symm '' a,(ha a h).2,?_⟩
+      rw [image_image]
+      have he : (fun x => fixedANat (fixedANat.symm x))=id := funext fixedANat.apply_symm_apply
+      rw [he,image_id]
 
 end PullbackSpectrumMAD
