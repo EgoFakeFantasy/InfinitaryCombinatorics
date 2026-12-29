@@ -283,3 +283,13 @@ The product and the chain can depend on the placement.
 对两两正交的链，在上述两个基数界下，若三角形的每种单射放置都能找到一条链，
 使其所有级的原像均为 W 正集，就能推出普遍正选择。一个充分条件是对每种放置，
 有一对自由超滤的乘积同时包含所选链的各级原像。乘积和链都允许依赖放置。
+
+### Detecting positive choices along decreasing chains / 递减链上正选择的检测
+
+[PositivePackets](../InfinitaryCombinatorics/MAD/PositivePackets.lean) → [ChainDetection](../InfinitaryCombinatorics/MAD/ChainDetection.lean) → [UniversalDetection](../InfinitaryCombinatorics/MAD/UniversalDetection.lean).
+
+Fix a family of pseudointersections of D before choosing the admissible Fσ base J, the almost disjoint family modulo J, the finite-to-one map p and the domain Y. A positive Z ⊆ Y with p[Z] almost contained in every level must exist exactly when some test has positive pullback inside Y. If every level loses infinitely many points at a later level, the least possible size of such a family is 𝔟. A single level suffices when the chain stabilizes modulo finite sets. / 给定递减链 D，测试集是 D 的伪交。先选定测试族，再任取容许 Fσ 理想 J、模 J 几乎不交族、有限对一映射 p 和域 Y。存在生成理想的正集 Z ⊆ Y 使 p[Z] 几乎包含于每一级，当且仅当某测试集在 Y 上的逆像为正。若每一级在某个后级都丢失无穷多点，则最小测试族大小恰为 𝔟。若链最终模有限稳定，一个层级即可。
+
+[ChainUltrafilter](../InfinitaryCombinatorics/MAD/ChainUltrafilter.lean) → [LayerLocus](../InfinitaryCombinatorics/MAD/LayerLocus.lean) → [UniformChainRefinement](../InfinitaryCombinatorics/MAD/UniformChainRefinement.lean).
+
+Under 𝔟 = ℵ₁, choose one increasing family modulo finite errors. For any system of pairwise disjoint chain loci in ω*, the first layers of these tests are disjoint closed Gδ sets. They preserve the existence of positive selections separately inside each parent for all the inputs above. Empty layers are allowed. No covering of all parent points or cofinality assertion for the chain ideal is needed. / 在 𝔟 = ℵ₁ 下先固定同一列模有限递增的函数。对 ω* 中任意两两不交的链轨迹，按首次命中得到不交的闭 Gδ 层，对每条母链分别保持上述所有输入的正选择存在性。允许空层，不要求覆盖母链的全部点，也不预设链理想的共尾数。
