@@ -7631,3 +7631,15 @@ example (hp : ℵ₁ < pseudoIntersectionNumber)
   exact ⟨sigmaEq,sizes J A ad fs inf hm⟩
 
 end InfinitaryCombinatorics.MADTheory
+
+namespace InfinitaryCombinatorics.MADTheory
+open Set SetIdeal
+
+example {L : SetIdeal ℕ} (ad : Admissible L) (tall : Tall L) (pi : PIdeal L)
+    {C : ℕ → Set ℕ} {A : Set (Set ℕ)} (ha : ADMod (blockWidth C) A)
+    (p : ℕ → ℕ) {X : Set ℕ} (live : Positive (generatedMod (blockWidth C) A) X) :
+    ∃ Y ⊆ X, Positive (generatedMod (blockWidth C) A) Y ∧
+      (L.restrictAlong p).Small (· ∈ Y) :=
+  ha.width_small_image ad tall pi p X live
+
+end InfinitaryCombinatorics.MADTheory
