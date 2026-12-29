@@ -91,6 +91,8 @@ import InfinitaryCombinatorics.MAD.ModuloClosedRelation
 import InfinitaryCombinatorics.MAD.SupportReflection
 import InfinitaryCombinatorics.MAD.BlockWidthAvoidance
 import InfinitaryCombinatorics.MAD.OrdinaryAvoidance
+import InfinitaryCombinatorics.MAD.ClosedTraceAvoidance
+import InfinitaryCombinatorics.MAD.ClosedRationalMAD
 import InfinitaryCombinatorics.MAD.NowhereSS
 import InfinitaryCombinatorics.MAD.LaflammeGame
 import InfinitaryCombinatorics.MAD.LaflammeSelection

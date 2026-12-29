@@ -7013,3 +7013,20 @@ example {X : Type} [TopologicalSpace X] [SecondCountableTopology X]
       ((continuous_apply n).comp hd)) hs
 
 end InfinitaryCombinatorics.MADTheory
+
+namespace InfinitaryCombinatorics.MADTheory
+open SetIdeal
+
+-- W is closed relative to the family of codes.
+example {A : Set (Set ℕ)} (ha : MAD A) :
+    ∃ W : Set (adCodes A), IsClosed W ∧ Nonempty (W ≃ₜ ℚ) :=
+  closed_rat_adCodes ha
+
+example {A : Set (Set ℕ)} {C : ℕ → Set ℕ}
+    (hc : ∀ n, (C n).Finite) (hl : ∀ i, {n | i ∈ C n}.Finite)
+    (hj : (blockWidth C).IsProper)
+    (hi : A.Infinite) (ha : MaximalMod (blockWidth C) A) :
+    ∃ W : Set (adCodes A), IsClosed W ∧ Nonempty (W ≃ₜ ℚ) :=
+  ha.closed_rat_adCodes hi (blockWidth_presentation hc hl) (blockWidth_admissible hj)
+
+end InfinitaryCombinatorics.MADTheory
