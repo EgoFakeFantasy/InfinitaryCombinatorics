@@ -7423,3 +7423,23 @@ example {ν : Cardinal.{0}} (hn : ℵ₀ ≤ ν)
   exact ⟨f,c,guess,hit⟩
 
 end InfinitaryCombinatorics
+
+namespace InfinitaryCombinatorics.MADTheory
+open Set Filter SetIdeal
+
+/-- The repetitions have the same Katětov degree. One direction of the
+comparison is lost when maps are required to have finite fibers. -/
+example {h l : ℕ → ℕ} (pos : ∀ n, 0 < h n) (lim : Tendsto h atTop atTop)
+    (growth : ∀ n, (n+1)^2 * h n ≤ l n) :
+    ∃ J : SetIdeal ℕ, Admissible J ∧ Tall J ∧ FSigma J ∧
+      Katetov (weightedWidth (rowBlocks l) h) J ∧
+      KatetovBlass J (weightedWidth (rowBlocks l) h) ∧
+      ¬ KatetovBlass (weightedWidth (rowBlocks l) h) J := by
+  have hp := positive_row_lengths pos growth
+  have live (n) : 0 < (rowBlocks l n).ncard := by rw [rowBlocks_ncard]; exact hp n
+  have ok := (weighted_rowBlocks_ideal pos growth).1.1
+  obtain ⟨ad,tall,fs⟩ := weightedWidth.copy_ideal (rowBlocks_finite l) pos live ok
+  exact ⟨_,ad,tall,fs,weightedWidth.copy_separation (rowBlocks_finite l)
+    (rowBlocks_disjoint hp) pos live ok lim⟩
+
+end InfinitaryCombinatorics.MADTheory
