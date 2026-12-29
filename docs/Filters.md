@@ -208,3 +208,39 @@ The bound in the first case may depend on the member.
 余下宽度仍趋于无穷。因此再取任意无限子列都能保留正性。若还有 |A| < 𝔰，
 可以同时让每个旧成员与 Y 的交在所选块上的宽度或者一致有界，或者趋于无穷。
 前一种情形的界可以依成员而变。
+
+## Universal selection / 普遍正选择
+
+[Density](../InfinitaryCombinatorics/MAD/WidthDensity.lean) →
+[Positive refinement](../InfinitaryCombinatorics/MAD/InjectiveRefinement.lean) →
+[Transport](../InfinitaryCombinatorics/MAD/ObstructionTransfer.lean) →
+[Equivalence](../InfinitaryCombinatorics/MAD/UniversalSelection.lean) →
+[Local use](../InfinitaryCombinatorics/MAD/LocalSelection.lean)
+
+Let the components be pairwise orthogonal P-ideals on ω, with θ < 𝔞
+and θ < 𝔰. By `universalSelection_iff`, absence of the three-part
+obstruction for **ordinary disjoint finite blocks on the target** is
+equivalent to positive selection along every finite-to-one map, for
+both Fin and disjoint finite-block width on the source. Necessity uses
+only the identity map. For decreasing sequences,
+`universalSelection_chains_iff` replaces maxima by the uniform width
+loss test. The blocks may omit points.
+
+设分量为 ω 上两两正交的 P-理想，θ < 𝔞 且 θ < 𝔰。仅在**目标端的两两不交有限块**上
+检验三项障碍，就能刻画对所有有限对一映射的普遍正选择。源端底理想可以是 Fin，
+也可以是两两不交有限块的有界宽度理想。必要性只用恒等映射。递减链的版本可直接
+使用统一宽度损失判据。块族不必覆盖底集。
+
+The proof first replaces the old members by the maximal traces.
+Infinitely many growing traces give an injective positive restriction
+by taking distinct images across the retained rows. With only finitely
+many, remove them and use component density to bound fiber widths.
+On an injective restriction, pushing forward preserves the block test
+exactly. `UniversalSelection.width` counts and assigns only the old
+members with positive trace on the present domain. The selected set
+remains positive modulo the **whole** old family.
+
+先用最大迹替换旧族。若无穷多个迹的宽度趋于无穷，跨块选择不同的像即可得到正的
+单射限制。若这样的迹只有有限多个，删去它们后用分量的稠密性控制纤维宽度。
+在单射限制上，推前恰保留块检验。应用时只需计数并指派在当前域上有正迹的旧成员，
+选出的集合对于**整个旧族**生成的理想仍然为正。
