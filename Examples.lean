@@ -7403,3 +7403,23 @@ example {I : Type} (J : I → SetIdeal ℕ) (X : I → Set ℕ)
     (fun i => (ad i).localize_positive (pos i)) (fun i => (fs i).localize (X i))
 
 end InfinitaryCombinatorics.MADTheory
+
+namespace InfinitaryCombinatorics
+open Set Cardinal PCF Invariants
+
+/-- Countably many colors at the very next cardinal, with no
+local meeting or covering assumption. -/
+example {ν : Cardinal.{0}} (hn : ℵ₀ ≤ ν)
+    (bound : min dominatingNumber (SetIdeal.uniformity Cichon.category) ≤ Order.succ ν)
+    {S : Set (Point (Order.succ (Order.succ ν)))} (hs : Stationary S)
+    (hS : S ⊆ CofinalityPoints (Point (Order.succ (Order.succ ν))) (Order.succ ν)) :
+    ∃ (f : Point (Order.succ (Order.succ ν)) → Point (Order.succ ν) →
+        Point (Order.succ (Order.succ ν))) (c : Point (Order.succ ν) → ℕ),
+      GuessesSuccessors S f ∧
+      ∀ E, IsClub E → Stationary {δ ∈ S | ColoredSuccessorHits (f δ) c E} := by
+  have hν := hn.trans (Order.le_succ ν)
+  obtain ⟨f,c,guess,_,_,hit⟩ := shelah_small_palette_guessing hn (isRegular_succ hν)
+    (Order.lt_succ _) ℕ (Or.inl ⟨inferInstance,by simpa only [Cardinal.lift_id] using bound.trans_lt (Order.lt_succ _)⟩) hs hS
+  exact ⟨f,c,guess,hit⟩
+
+end InfinitaryCombinatorics
