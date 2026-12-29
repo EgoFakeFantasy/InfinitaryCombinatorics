@@ -7220,3 +7220,17 @@ example (hb : boundingNumber = ℵ₁) :
   obtain ⟨A,_,_,dense,_,fail,_,sel,_⟩ := selecting_noncover hb
   exact ⟨A,sel.universal,dense,fail⟩
 end InfinitaryCombinatorics.MADTheory
+
+namespace InfinitaryCombinatorics.MADTheory
+open SetIdeal Topology
+
+-- The point is prescribed. No countable compactness is needed for this direction.
+example {X : Type*} [TopologicalSpace X] {A : Set (Set ℕ)} {C : ℕ → Set ℕ}
+    {u : ℕ → X} {x : X} {Y : Set ℕ}
+    (h : Bisequential X ∨ CountableFiniteNetSelection X)
+    (ha : ADMod (blockWidth C) A)
+    (visits : ∀ V ∈ 𝓝 x, Positive (generatedMod (blockWidth C) A) (Y ∩ u ⁻¹' V)) :
+    ∃ Z ⊆ Y, Positive (generatedMod (blockWidth C) A) Z ∧
+      ∀ V ∈ 𝓝 x, AlmostSubset Z (u ⁻¹' V) :=
+  (ha.width_converges_iff (h.imp_left Bisequential.countableUltraApprox)).mpr visits
+end InfinitaryCombinatorics.MADTheory

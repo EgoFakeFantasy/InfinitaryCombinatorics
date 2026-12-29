@@ -106,6 +106,8 @@ import InfinitaryCombinatorics.MAD.UniformChainRefinement
 import InfinitaryCombinatorics.MAD.UniversalDetection
 import InfinitaryCombinatorics.MAD.ColumnNoncover
 import InfinitaryCombinatorics.MAD.ClopenSelectionBound
+import InfinitaryCombinatorics.MAD.PositiveLimits
+import InfinitaryCombinatorics.MAD.ClusterCriterion
 import InfinitaryCombinatorics.MAD.DyadicWidthSpectrum
 import InfinitaryCombinatorics.MAD.NowhereSS
 import InfinitaryCombinatorics.MAD.LaflammeGame
