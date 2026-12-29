@@ -7375,3 +7375,16 @@ example {C : FinSequence ℕ} {A : Set (Set ℕ)} {I : Set ℕ} (ha : ADFamily A
   exact ⟨Q,fun i x hx => ⟨fun h => hx ((Q.old_trace_iff i x).mp h),Q.selected_positive i x hx⟩⟩
 
 end InfinitaryCombinatorics.MADTheory
+
+namespace InfinitaryCombinatorics.MADTheory
+open Cardinal Invariants
+
+-- The bound can be checked on the active family after choosing the ultrafilter.
+example {C : FinSequence ℕ} {U A H : Set (Set ℕ)} {I : Set ℕ}
+    (P : MarkedSelectorData C U I (fun _ => false)) (inc : U ⊆ A) (ha : ADFamily A)
+    (p : FreeUltra) (large : P.D ∈ p.val)
+    (small : #{b ∈ A | R0.trace C b ∈ p.val} < boundingNumber) (few : #H < 𝔠) :
+    Nonempty (SelectorCopies P p A H) :=
+  P.copies_fixed_of_few_active inc ha p large (small.trans_le boundingNumber_le_covDfin) few
+
+end InfinitaryCombinatorics.MADTheory
