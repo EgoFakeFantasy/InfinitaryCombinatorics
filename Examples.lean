@@ -7575,3 +7575,17 @@ example {s : Set ℕ} {A : Set (Set ℕ)} (ha : MaximalMod (ideal s) A)
   fun map => inf (generated_extremes ha map).1
 
 end InfinitaryCombinatorics.SetIdeal.weightedWidth.Spectrum
+
+namespace InfinitaryCombinatorics
+open Set Cardinal PCF
+
+-- The prescribed stationary sets may overlap, even coincide.
+example {ν τ : Cardinal.{0}} (hn : ℵ₀ ≤ ν) (reg : τ.IsRegular) (gap : Order.succ ν < τ)
+    (S : Bool → Set (Point τ)) (hs : ∀ i, Stationary (S i))
+    (band : ∀ i, S i ⊆ CofinalityPoints (Point τ) (Order.succ ν)) :
+    ∃ (f : Point τ → Point (Order.succ ν) → Point τ) (c : Point (Order.succ ν) → Bool),
+      ∀ i E, IsClub E → Stationary {δ ∈ S i | ColoredSuccessorHits (f δ) c E} := by
+  obtain ⟨f,c,_,_,hit⟩ := shelah_shared_finite_colors hn reg gap hs band Bool
+  exact ⟨f,c,hit⟩
+
+end InfinitaryCombinatorics
