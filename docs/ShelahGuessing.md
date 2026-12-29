@@ -196,3 +196,11 @@ At χ⁺ with χ singular of countable cofinality, cover countable subsets of on
 [MeetingObstruction](../InfinitaryCombinatorics/PCF/MeetingObstruction.lean) → [CompleteLocalCovers](../InfinitaryCombinatorics/MAD/CompleteLocalCovers.lean).
 
 For ℵ₁ < 𝔟 it suffices to bound cof([ρ]^{ℵ₀}, ⊆) by max(𝔟, ℵ_{ω₁}, ρ⁺) at singulars of countable cofinality with ρ⁺ < 𝔰. Every countably infinite AD seed then extends to a completely separable MAD of size 𝔠. A failed extension supplies one common failed meeting instance with both a stationary high-pp witness and a first covering obstruction. / 当 ℵ₁ < 𝔟，只需在共尾数为 ω 且 ρ⁺ < 𝔰 的奇异 ρ 处要求 cof([ρ]^{ℵ₀}, ⊆) ≤ max(𝔟, ℵ_{ω₁}, ρ⁺)，即可把任意可数无限 AD 种子扩张为大小 𝔠 的完全可分 MAD。若扩张失败，则同一个命中失败实例兼有驻集高伪幂见证和首个覆盖障碍。
+
+### The successor of the first singular cardinal / 首个奇异基数的后继
+
+[ParallelSegments](../InfinitaryCombinatorics/MAD/ParallelSegments.lean) → [TimedPlate](../InfinitaryCombinatorics/MAD/TimedPlate.lean) → [GapPlate](../InfinitaryCombinatorics/MAD/GapPlate.lean) → [FirstLimitPlate](../InfinitaryCombinatorics/MAD/FirstLimitPlate.lean)
+
+For 𝔰 ≤ ℵ_{ω+1}, every countably infinite ordinary AD family extends to a completely separable MAD family of size 𝔠 provided G(ℵ_ω) holds in the single case 𝔞 < 𝔰, 𝔟 = ℵ₁, 𝔰 = ℵ_{ω+1}. At 𝔟 = ℵ₁ and 𝔰 = ℵ_{ω+1}, HasP is equivalent to G(ℵ_ω) and to Pr(𝔰,ℵ₁). The equivalence concerns the guessing principles. The MAD conclusion uses the forward construction. / 当 𝔰 ≤ ℵ_{ω+1}，每个可数无限普通 AD 族都能扩张成大小为 𝔠 的完全可分 MAD 族，只在 𝔞 < 𝔰、𝔟 = ℵ₁、𝔰 = ℵ_{ω+1} 同时成立时要求 G(ℵ_ω)。在后两个等式下，HasP、G(ℵ_ω) 和 Pr(𝔰,ℵ₁) 等价。等价仅针对猜测原则，MAD 的结论由正向构造得到。
+
+Weak square at ℵ_ω, coherent lists, W and the stated approachability condition each suffice. Even the choice of a narrow approximation scheme can vary below each cut on a club. Failure gives a stationary set of cuts of cofinality ℵ₁ escaping all earlier schemes, for each sequence of schemes. / ℵ_ω 上的弱平方、相干列、W 或文中的可逼近性条件分别足够。还可在一条闭无界集上逐截点选取编号更早的窄近似方案。若扩张失败，则对每列方案，驻集多个共尾数为 ℵ₁ 的截点同时逃出其前全部方案。

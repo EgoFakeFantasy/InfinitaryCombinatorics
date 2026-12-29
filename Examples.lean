@@ -7467,3 +7467,15 @@ example (gap : boundingNumber < sigma.ord.cof) :
     (smallProductsSeqCompact_iff_le_sigma.mpr le_rfl)
 
 end InfinitaryCombinatorics.MADTheory
+
+namespace InfinitaryCombinatorics.MADTheory.ShelahPlate
+open Set Cardinal
+open scoped Ordinal
+
+example (s : R0.splittingNumber ≤ Order.succ (ℵ_ ω))
+    (sq : WeakSquare (ℵ_ (ω : Ordinal.{0})))
+    {B : Set (Set ℕ)} (hb : R0.AlmostDisjoint B) (hc : B.Countable) :
+    ∃ A, B ⊆ A ∧ CompletelySeparable A ∧ MAD A ∧ #A = 𝔠 :=
+  extension_of_first_limit_lists s (.of_weakSquare sq) hb hc
+
+end InfinitaryCombinatorics.MADTheory.ShelahPlate
