@@ -7479,3 +7479,18 @@ example (s : R0.splittingNumber ≤ Order.succ (ℵ_ ω))
   extension_of_first_limit_lists s (.of_weakSquare sq) hb hc
 
 end InfinitaryCombinatorics.MADTheory.ShelahPlate
+
+namespace InfinitaryCombinatorics.MADTheory
+open Set SetIdeal Cardinal Invariants Filter
+
+/-- For a single prescribed filter, a list shorter than the cofinality of
+that particular ultrapower can always be handled inside the positive set. -/
+example {J : SetIdeal ℕ} {A : Set (Set ℕ)} {Y : Set ℕ} (ha : ADMod J A)
+    (hj : Admissible J) (fs : FSigma J) (pos : Positive (generatedMod J A) Y)
+    (p : FreeUltra) {I : Type} (f : I → ℕ → ℕ)
+    (size : #I < Order.cof (Germ (p.val : Filter ℕ) ℕ)) :
+    IntervalSolution (generatedMod J A) Y (fun _ => p) f := by
+  by_contra fail
+  exact size.not_ge ((ha.cof_germ_isLeast_interval_failure hj fs pos p).2 ⟨I,f,rfl,fail⟩)
+
+end InfinitaryCombinatorics.MADTheory
