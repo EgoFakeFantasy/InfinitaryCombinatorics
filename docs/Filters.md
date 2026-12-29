@@ -419,3 +419,11 @@ On each such Y the least number of tests that can fail is cov(𝒟_fin). For a p
 For sequences u in K and v(y) in V(y), build 𝔟 coordinates in advance. If u converges to y on an infinite S and every auxiliary coordinate converges there, some coordinate reports (y,t), all nonempty reports agree and v(y) converges to t on the very same S. Each nonempty report already certifies both limits. / 对 K 中的序列 u 和依赖于 y 的 V(y) 中的序列 v(y)，预先构造 𝔟 个坐标。若 u 在无限集 S 上收敛到 y 且所有辅助坐标在 S 上都收敛，则某个坐标给出 (y,t)，所有非空读数一致，v(y) 在同一个 S 上收敛到 t。每个非空读数本身都能验证这两个极限。
 
 The spaces are first countable Hausdorff. If the base and every fibre are countably compact, compact or zero dimensional, the new factors have the corresponding property. / 各空间满足第一可数和 Hausdorff 条件。若基空间与所有纤维都可数紧、紧致或零维，则新因子分别保留相应性质。
+
+### A common strict interval between summable ideals / 两个固定可和理想之间的严格区间
+
+[WeightSummableTest](../InfinitaryCombinatorics/MAD/WeightSummableTest.lean) → [WeightSummableBounds](../InfinitaryCombinatorics/MAD/WeightSummableBounds.lean) → [WeightSummableLower](../InfinitaryCombinatorics/MAD/WeightSummableLower.lean) → [WeightSummableUpper](../InfinitaryCombinatorics/MAD/WeightSummableUpper.lean) → [WeightSummableInterval](../InfinitaryCombinatorics/MAD/WeightSummableInterval.lean) → [WeightSummableSpectrum](../InfinitaryCombinatorics/MAD/WeightSummableSpectrum.lean) → [WeightEnvelope](../InfinitaryCombinatorics/MAD/WeightEnvelope.lean)
+
+Let C be a partition into finite nonempty blocks and h a positive integral allowance tending to infinity. If ∑ h(n)/|Cₙ| is finite, the summable ideal with point weights 1/h(n) on Cₙ is strictly below W(C,h), which is strictly below the ideal for 1/|Cₙ|. Forward maps are finite-to-one and both reverse Katětov reductions fail. Even without growth, inclusion in the upper ideal is equivalent to finiteness of ∑ min(h(n),|Cₙ|)/|Cₙ|. / 设 C 是有限非空块构成的分划，正整数权 h 趋于无穷且 ∑ h(n)/|Cₙ| 收敛。每行点权为 1/h(n) 的可和理想严格低于 W(C,h)，后者严格低于点权为 1/|Cₙ| 的可和理想。正向映射有限对一，两个反向 Katětov 归约都不成立。即使不假定权增长，包含于上端理想也恰好等价于 ∑ min(h(n),|Cₙ|)/|Cₙ| 收敛。
+
+One fixed pair of tall summable ideals works for every J(s) and every intermediate ideal between J(∅) and the enlarged upper width `ceilingWidth`. This interval contains a Katětov antichain of size 𝔠 consisting of tall Fσ ideals. / 同一对高可和理想适用于所有 J(s)，也适用于包含 J(∅) 且包含于放大后的 `ceilingWidth` 的每个理想。这个严格区间里有大小为 𝔠 的高 Fσ 理想 Katětov 反链。

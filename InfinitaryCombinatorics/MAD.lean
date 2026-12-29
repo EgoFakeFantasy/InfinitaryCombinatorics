@@ -130,6 +130,7 @@ import InfinitaryCombinatorics.MAD.WeightedProducts
 import InfinitaryCombinatorics.MAD.ProductCofinality
 import InfinitaryCombinatorics.MAD.IntervalSelection
 import InfinitaryCombinatorics.MAD.ReportStep
+import InfinitaryCombinatorics.MAD.WeightEnvelope
 import InfinitaryCombinatorics.MAD.DyadicWidthSpectrum
 import InfinitaryCombinatorics.MAD.NowhereSS
 import InfinitaryCombinatorics.MAD.LaflammeGame
