@@ -7285,3 +7285,16 @@ example {τ : Cardinal} {K I : Type} [LinearOrder K] [SuccOrder K] [WellFoundedL
   simpa [Point] using hp.positive.quotient_card
 
 end InfinitaryCombinatorics
+
+namespace InfinitaryCombinatorics.MADTheory
+open SetIdeal
+
+-- Keep the given map and positivity modulo the full family, regardless of its size.
+example {J K : SetIdeal ℕ} {A : Set (Set ℕ)} {Z : Set ℕ} (f : ℕ → ℕ)
+    (ha : ADMod J A) (hj : Admissible J) (hf : FSigma J)
+    (pos : Positive (generatedMod J A) Z) (cal : ModFinCalibre K ℵ₁)
+    (map : KatetovMap K ((generatedMod J A).localize (· ∈ Z)) f) :
+    ∃ U ⊆ Z, Positive (generatedMod J A) U ∧ KatetovMap K (J.localize (· ∈ U)) f :=
+  ha.localize_calibre_map hj hf.positivePseudointersections pos cal map
+
+end InfinitaryCombinatorics.MADTheory
