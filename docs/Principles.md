@@ -88,3 +88,13 @@ For prescribed disjoint stationary cells the coloring is fixed within each cell 
 4. [WalkTraces](../InfinitaryCombinatorics/Principles/WalkTraces.lean) connects the same path to the word and tape used in the special-tree construction. It also gives an example attaining the target at a limit cut. 新旧行走共用同一个最小步。特殊树使用的字长等于上迹长度，记录的截段与上迹逐项对应。
 
 [Consumer examples](../Examples.lean) include colouring pairs by the length of the upper trace. [使用示例](../Examples.lean)包括以上迹长度着色及有限截段下迹的严格上界。
+
+### Countable colors and the first singular barrier / 可数多色与第一个可能的奇异基数障碍
+
+[CountableColors](../InfinitaryCombinatorics/Invariants/CountableColors.lean) → [MeetingColors](../InfinitaryCombinatorics/Principles/MeetingColors.lean) → [CountableSuccessorGuessing](../InfinitaryCombinatorics/Principles/CountableSuccessorGuessing.lean) → [ColorInitialSegment](../InfinitaryCombinatorics/Principles/ColorInitialSegment.lean).
+
+For κ = ν⁺ as above, replace the exponentiation bound by H(ℵ₁,κ) and min(𝔡, non(𝓜)) ≤ κ. For any nonempty countable palette one coloring works at every club, including at τ = κ⁺. A dominating or nonmeagre family colors the meeting tables. The Ulam matrix transfers this to stationary sets of positions. / 沿用上节的 κ = ν⁺，把幂界换成 H(ℵ₁,κ) 和 min(𝔡, non(𝓜)) ≤ κ。对任意非空可数调色板，都能预先选定对所有 club 有效的着色，允许 τ = κ⁺。先用支配族或非贫族给相遇表着色，再用 Ulam 矩阵转成位置上的驻集着色。
+
+[ColoredGuessIdeal](../InfinitaryCombinatorics/Principles/ColoredGuessIdeal.lean) gives a proper normal ideal for the simultaneous hits. For any sequence of clubs and any positive set of rows, positively many of its rows admit a single stationary set of positions for each color. For each earlier club one cutoff works for all colors on that row. / 同时命中的理想是真正规理想。给定一列 club 和任意正行集，正多行上每色可以固定同一组驻集位置，且对每个较早的 club，行内所有颜色共用一个截断指标。
+
+[LocalGuessingObstruction](../InfinitaryCombinatorics/PCF/LocalGuessingObstruction.lean) supplies the meeting hypothesis if SSH holds, or just if ν < ℵ_{ω₁}. It also gives Pr(μ,κ) for ℵ₁ < κ < μ ≤ ℵ_{ω₁} with cf(κ) > ω, allowing singular μ. In [CompleteInitialSegment](../InfinitaryCombinatorics/MAD/CompleteInitialSegment.lean), ℵ₁ < 𝔟 and 𝔰 ≤ ℵ_{ω₁} suffice to extend every countably infinite AD seed to a completely separable MAD family of size 𝔠. / SSH 或 ν < ℵ_{ω₁} 均可给出所需的相遇族。当 ℵ₁ < κ < μ ≤ ℵ_{ω₁} 且 cf(κ) > ω 时，得到 Pr(μ,κ)，允许奇异 μ。应用到普通 MAD，ℵ₁ < 𝔟 且 𝔰 ≤ ℵ_{ω₁} 就足以将每个可数无限 AD 种子扩张为大小为 𝔠 的完全可分 MAD。

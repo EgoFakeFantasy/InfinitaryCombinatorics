@@ -7170,3 +7170,23 @@ example {ι : Type} {A : ι → ℕ → Set ℕ} {θ : Cardinal.{0}}
   (noWidthObstruction_of_triangle dec orth size split test).universal
     orth (fun i => chainPIdeal_pIdeal _) size split
 end InfinitaryCombinatorics.MADTheory
+
+namespace InfinitaryCombinatorics
+open PCF Invariants
+
+-- ω₁-long rows at ω₂. The coloring does not depend on the club.
+example (bound : min dominatingNumber (SetIdeal.uniformity Cichon.category) ≤ ℵ₁)
+    {S : Set (Point (Order.succ (ℵ₁ : Cardinal.{0})))} (hs : Stationary S)
+    (hS : S ⊆ CofinalityPoints (Point (Order.succ ℵ₁)) ℵ₁) :
+    ∃ (f : Point (Order.succ ℵ₁) → Point ℵ₁ → Point (Order.succ ℵ₁)) (c : Point ℵ₁ → ℕ),
+      GuessesSuccessors S f ∧ ∀ E, IsClub E →
+        Stationary {δ ∈ S | ColoredSuccessorHits (f δ) c E} := by
+  have h : QuietThrough (ℵ₀ : Cardinal.{0}) := by
+    intro L le _ cf _
+    exact aleph0_lt_aleph_one.not_ge (cf.symm.trans_le ((Ordinal.cof_le_card L.ord).trans
+      ((card_ord L).le.trans le)))
+  have step := h.countable_colors le_rfl (isRegular_succ aleph0_lt_aleph_one.le)
+  rw [succ_aleph0] at step
+  exact step (Order.lt_succ _) (by simpa using bound) ℕ hs hS
+
+end InfinitaryCombinatorics
