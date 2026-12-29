@@ -7522,3 +7522,15 @@ example (ssh : ShelahStrong.{0})
   extension_of_ssh_lists ssh (fun χ lt sing cf => .of_weakSquare (sq χ lt sing cf)) hb hc
 
 end InfinitaryCombinatorics.MADTheory.ShelahPlate
+
+namespace InfinitaryCombinatorics.SetIdeal.weightedWidth.Spectrum
+
+-- The two summable bounds apply to every intermediate extension.
+example {K : SetIdeal ℕ} {s : Set ℕ}
+    (base : PcfProject.Ideal.Le (ideal s) K) (bound : PcfProject.Ideal.Le K ceilingWidth) :
+    ¬ Katetov K (summableIdeal lowerRate) ∧ ¬ Katetov (summableIdeal upperRate) K := by
+  have le := le_of_almostSubset (almostSubset_of_subset (Set.empty_subset s))
+  obtain ⟨_,a,_,b⟩ := envelope K (fun _ m => base _ (le _ m)) bound
+  exact ⟨a,b⟩
+
+end InfinitaryCombinatorics.SetIdeal.weightedWidth.Spectrum
