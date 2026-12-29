@@ -7509,3 +7509,16 @@ example {K : Type} [TopologicalSpace K] [FirstCountableTopology K] [T2Space K]
   exact ⟨p.1,first,t,second⟩
 
 end InfinitaryCombinatorics.MADTheory
+
+namespace InfinitaryCombinatorics.MADTheory.ShelahPlate
+open Set Cardinal PCF
+
+-- No restriction on the splitting number. Use weak square only at
+-- countable-cofinality singulars strictly below it.
+example (ssh : ShelahStrong.{0})
+    (sq : ∀ χ < R0.splittingNumber, χ.IsSingular → χ.ord.cof = ℵ₀ → WeakSquare χ)
+    {B : Set (Set ℕ)} (hb : R0.AlmostDisjoint B) (hc : B.Countable) :
+    ∃ A, B ⊆ A ∧ CompletelySeparable A ∧ MAD A ∧ #A = 𝔠 :=
+  extension_of_ssh_lists ssh (fun χ lt sing cf => .of_weakSquare (sq χ lt sing cf)) hb hc
+
+end InfinitaryCombinatorics.MADTheory.ShelahPlate
