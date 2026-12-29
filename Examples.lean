@@ -6947,3 +6947,25 @@ example {J K : SetIdeal ℕ} {A : Set (Set ℕ)} {f : ℕ → ℕ} (ha : ADMod J
   (ha.katetovMap_countable_iff hp).mp hf
 
 end InfinitaryCombinatorics.MADTheory
+
+namespace InfinitaryCombinatorics.MADTheory
+open SetIdeal Invariants
+
+-- A single subset of Z works for all parameters. Only the traces on Z must be small.
+example {P : Type} [TopologicalSpace P] [PolishSpace P]
+    {J : SetIdeal ℕ} (hf : FSigma J) (hj : Admissible J)
+    {A : Set (Set ℕ)} (ha : ADMod J A) {Z : Set ℕ} (hz : Positive (generatedMod J A) Z)
+    (few : #(supportMod J A Z) < compactPartitionNumber)
+    {d : P → ℕ → Bool} (hd : Continuous d)
+    (hs : ∀ p, (generatedMod J A).Small (· ∈ ({n | d p n = true} ∩ Z : Set ℕ))) :
+    ∃ Y ⊆ Z, Positive J Y ∧ ∀ p, J.Small (· ∈ (Y ∩ {n | d p n = true} : Set ℕ)) := by
+  obtain ⟨Y,sub,pos,hit,_⟩ := ha.avoid_polish hj hf hz few hd hs
+  exact ⟨Y,sub,pos,hit⟩
+
+example {J K : SetIdeal ℕ} {f : ℕ → ℕ} {A : Set (Set ℕ)}
+    (ha : ADMod J A) (hf : FSigma J) (hk : MeasureTheory.AnalyticSet K.codes)
+    (few : #A < compactPartitionNumber) (map : KatetovMap K (generatedMod J A) f) :
+    ∃ F : Set (Set ℕ), F.Countable ∧ F ⊆ A ∧ KatetovMap K (generatedMod J F) f :=
+  (ha.katetovMap_analytic_countable_iff hf hk few).mp map
+
+end InfinitaryCombinatorics.MADTheory
