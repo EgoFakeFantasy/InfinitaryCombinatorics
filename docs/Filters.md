@@ -411,3 +411,11 @@ If a product with more than one factor fails sequential compactness but every su
 Let Y be positive modulo J+A for J admissible Fσ and A almost disjoint modulo J. Given tests (pᵢ, fᵢ) with fewer than 𝔠 distinct free ultrafilters, a positive X ⊆ Y misses [n,fᵢ(n)] for pᵢ-many n for each i iff one function bounds fᵢ modulo pᵢ for every i. Only the number of distinct filters is restricted here. / 设 J 是容许的 Fσ 理想，A 模 J 几乎不交，Y 是 J+A 正集。给定测试 (pᵢ, fᵢ)，其中不同的自由超滤子不足 𝔠 个。存在正集 X ⊆ Y 使得对每个 i 都有 pᵢ 多个 n 满足 X 避开 [n,fᵢ(n)]，当且仅当有一个函数同时模各 pᵢ 界定 fᵢ。这里仅限制不同超滤子的数量。
 
 On each such Y the least number of tests that can fail is cov(𝒟_fin). For a prescribed single p it is cf(ω^ω/p). The same unrestricted threshold holds if the only demand on X is infinitude. / 每个这样的 Y 上，使选择失败的最小测试数均为 cov(𝒟_fin)。若固定单个 p，则为 cf(ω^ω/p)。只要求 X 无限时，一般测试的临界值仍然相同。
+
+### Reading the next limit / 在原指标集上读取下一步的极限
+
+[ReportSpace](../InfinitaryCombinatorics/MAD/ReportSpace.lean) → [ReportConvergence](../InfinitaryCombinatorics/MAD/ReportConvergence.lean) → [ReportCompactness](../InfinitaryCombinatorics/MAD/ReportCompactness.lean) → [ReportSoundness](../InfinitaryCombinatorics/MAD/ReportSoundness.lean) → [ReportCoordinates](../InfinitaryCombinatorics/MAD/ReportCoordinates.lean) → [ReportStep](../InfinitaryCombinatorics/MAD/ReportStep.lean)
+
+For sequences u in K and v(y) in V(y), build 𝔟 coordinates in advance. If u converges to y on an infinite S and every auxiliary coordinate converges there, some coordinate reports (y,t), all nonempty reports agree and v(y) converges to t on the very same S. Each nonempty report already certifies both limits. / 对 K 中的序列 u 和依赖于 y 的 V(y) 中的序列 v(y)，预先构造 𝔟 个坐标。若 u 在无限集 S 上收敛到 y 且所有辅助坐标在 S 上都收敛，则某个坐标给出 (y,t)，所有非空读数一致，v(y) 在同一个 S 上收敛到 t。每个非空读数本身都能验证这两个极限。
+
+The spaces are first countable Hausdorff. If the base and every fibre are countably compact, compact or zero dimensional, the new factors have the corresponding property. / 各空间满足第一可数和 Hausdorff 条件。若基空间与所有纤维都可数紧、紧致或零维，则新因子分别保留相应性质。

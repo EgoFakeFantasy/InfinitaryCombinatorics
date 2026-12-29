@@ -7494,3 +7494,18 @@ example {J : SetIdeal ℕ} {A : Set (Set ℕ)} {Y : Set ℕ} (ha : ADMod J A)
   exact size.not_ge ((ha.cof_germ_isLeast_interval_failure hj fs pos p).2 ⟨I,f,rfl,fail⟩)
 
 end InfinitaryCombinatorics.MADTheory
+
+namespace InfinitaryCombinatorics.MADTheory
+open Set
+
+-- Both answers hold on exactly the set of indices supplied to the fixed product.
+example {K : Type} [TopologicalSpace K] [FirstCountableTopology K] [T2Space K]
+    {V : K → Type} [∀ y, TopologicalSpace (V y)] [∀ y, T2Space (V y)]
+    (u : ℕ → K) (v : ∀ y, ℕ → V y) {S : Set ℕ} (inf : S.Infinite)
+    (conv : ∃ p, S ∈ convergenceClass ((ReportFamily.forSequence u).joint v) p) :
+    ∃ y, S ∈ convergenceClass u y ∧ ∃ t, S ∈ convergenceClass (v y) t := by
+  obtain ⟨p,lim⟩ := conv
+  obtain ⟨first,t,second,_⟩ := (ReportFamily.forSequence u).read_joint v inf lim
+  exact ⟨p.1,first,t,second⟩
+
+end InfinitaryCombinatorics.MADTheory
