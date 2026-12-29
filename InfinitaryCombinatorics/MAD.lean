@@ -99,6 +99,8 @@ import InfinitaryCombinatorics.MAD.TriangularMaximum
 import InfinitaryCombinatorics.MAD.SelectionMaps
 import InfinitaryCombinatorics.MAD.StableWidths
 import InfinitaryCombinatorics.MAD.LocalSelection
+import InfinitaryCombinatorics.MAD.TriangleSpectrum
+import InfinitaryCombinatorics.MAD.TriangleTest
 import InfinitaryCombinatorics.MAD.DyadicWidthSpectrum
 import InfinitaryCombinatorics.MAD.NowhereSS
 import InfinitaryCombinatorics.MAD.LaflammeGame
