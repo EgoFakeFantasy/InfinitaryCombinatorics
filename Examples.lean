@@ -7121,3 +7121,15 @@ example : TraceActive (chainPIdeal Triangular.A) (blockWidth Triangular.C) Set.u
     ¬ HasTraceMaximum (chainPIdeal Triangular.A) (blockWidth Triangular.C) Set.univ :=
   ⟨Triangular.active,Triangular.no_maximum⟩
 end InfinitaryCombinatorics.MADTheory
+
+namespace InfinitaryCombinatorics.MADTheory.BlockRows
+open SetIdeal Cardinal
+example {A : Set (Set ℕ)} {C : ℕ → Set ℕ} {Y : Set ℕ}
+    (ha : ADFamily A) (size : #A < almostDisjointnessNumber)
+    (hc : ∀ n, (C n).Finite) (dis : Pairwise (fun i j => Disjoint (C i) (C j)))
+    (pos : Positive (generatedMod (blockWidth C) A) Y) :
+    ∃ S : Set ℕ, S.Infinite ∧ ∀ E ⊆ S, E.Infinite →
+      Positive (generatedMod (blockWidth C) A) (domain C Y E) := by
+  obtain ⟨S,_,inf,res⟩ := residual_rows ha size hc dis (domain_univ_positive pos)
+  exact ⟨S,inf,fun _ sub hi => res.positive sub hi hc⟩
+end InfinitaryCombinatorics.MADTheory.BlockRows
