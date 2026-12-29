@@ -6891,3 +6891,18 @@ example {J : SetIdeal ℕ} (hf : FSigma J) (hj : Admissible J) :
   exists_continuum_maximalMod_of_fsigma hf hj
 
 end InfinitaryCombinatorics.MADTheory
+
+namespace InfinitaryCombinatorics.MADTheory.ShelahPlate
+open Invariants PCF
+
+-- The countable covering formula suffices on its own once ℵ₁ < 𝔟.
+example (h : CountableCoverFormula.{0}) (b : ℵ₁ < boundingNumber)
+    {B : Set (Set ℕ)} (hb : R0.AlmostDisjoint B) (hc : B.Countable) :
+    ∃ A, B ⊆ A ∧ CompletelySeparable A ∧ MAD A ∧ #A = 𝔠 :=
+  extension_of_countable_formula h b hb hc
+
+example (h : ShelahStrong.{0}) (b : ℵ₁ < boundingNumber) :
+    ∃ A, CompletelySeparable A ∧ MAD A ∧ #A = 𝔠 :=
+  family_of_ssh h b
+
+end InfinitaryCombinatorics.MADTheory.ShelahPlate
