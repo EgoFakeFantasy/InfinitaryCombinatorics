@@ -37,3 +37,15 @@ For a lower semicontinuous submeasure φ, the orthogonal of Exh(φ) consists of 
 For Fréchet Exh ideals, Fσ is also equivalent to countable generation of the ideal itself. With admissibility it is equivalent to each of the library's positive-tree and FIN-selectivity properties. / 对 Fréchet 型 Exh 理想，Fσ 也等价于理想本身可数生成。若理想真且包含所有有限集，还分别等价于库中的正树性质和 FIN 选择性。
 
 These equivalences use a supplied or constructed Exh presentation. They require no general representation theorem for analytic P-ideals. / 这里的 Exh 表示由假设给出或由分块构造，未用一般解析 P 理想表示定理。
+
+## Summable ideals in the Katětov order / 可和理想的 Katětov 谱
+
+[Theorem 1 and Corollary 1 of Guzmán-González and Meza-Alcántara](https://www.matmor.unam.mx/~oguzman/Katetovstructural.pdf#page=2) concern the order of tall summable ideals. The map here takes a class in 𝒫(ω)/Fin to a proper tall summable ideal. The same map reflects inclusion, Katětov–Blass and Katětov reducibility. In particular all parameters work, including the bottom and top classes.
+
+同一个映射把 𝒫(ω)/Fin 嵌入真且高的可和理想。它同时保持和反映理想包含、Katětov–Blass 归约与 Katětov 归约。即使输入是最小元或最大元，也得到严格正、非增、趋零且总和发散的权重。
+
+- [SummableComparison](../InfinitaryCombinatorics/Filters/SummableComparison.lean) · `summable_uniform_fiber_tail` bounds all fibres after a single truncation. / 删去同一有限初段，统一控制归约映射的全部纤维。
+- [SummableScale](../InfinitaryCombinatorics/Filters/SummableScale.lean) → [SummableCoding](../InfinitaryCombinatorics/Filters/SummableCoding.lean) → [SummableSpectrum](../InfinitaryCombinatorics/Filters/SummableSpectrum.lean). Odd blocks encode the set, even blocks guarantee divergence. On a block coded differently, split the image at the left endpoint. The short part has a uniform pullback bound, and all the long parts fit into one small set. / 奇数块编码集合，偶数块保证发散。按块的左端点切开像集，低处的原像有统一估计，高处的像合起来仍属同一小集。
+- [SummableQuotient](../InfinitaryCombinatorics/Filters/SummableQuotient.lean) → [SummableLattice](../InfinitaryCombinatorics/Filters/SummableLattice.lean). The ideal descends to the germ quotient. Binary meets and joins are preserved for **inclusion**. / 在商上定义理想，并证明按**包含序**保持二元交与生成并。
+- [DominationQuotient](../InfinitaryCombinatorics/Filters/DominationQuotient.lean) → [SummableChains](../InfinitaryCombinatorics/MAD/SummableChains.lean). Subgraphs and their complements carry the existing increasing envelope to strict chains of length 𝔟 in both directions. / 函数下图及其补集把已有递增包络送到长度为 𝔟 的严格升链和降链。
+- [SummableAntichain](../InfinitaryCombinatorics/MAD/SummableAntichain.lean) · `summable_antichain_of_ad` preserves the cardinality of any almost disjoint family, giving an antichain of size 𝔠. / 任意几乎不交族给出等势的 Katětov 反链，特别地可取连续统大小。
