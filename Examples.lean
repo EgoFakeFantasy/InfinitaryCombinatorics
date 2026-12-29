@@ -7443,3 +7443,16 @@ example {h l : ℕ → ℕ} (pos : ∀ n, 0 < h n) (lim : Tendsto h atTop atTop)
     (rowBlocks_disjoint hp) pos live ok lim⟩
 
 end InfinitaryCombinatorics.MADTheory
+
+namespace InfinitaryCombinatorics.MADTheory
+open Set SetIdeal SetIdeal.weightedWidth.Spectrum
+
+-- Arbitrarily many almost disjoint generators may be added to a spectrum code.
+example {s : Set ℕ} {A : Set (Set ℕ)} (ha : ADMod (ideal s) A)
+    {Y : Set ℕ} (hy : Positive (generatedMod (ideal s) A) Y) :
+    PositivePseudointersections (generatedMod (ideal s) A) ∧
+      ¬ PIdeal ((generatedMod (ideal s) A).localize (· ∈ Y)) :=
+  ⟨ha.weighted_pPlus (pos s) (properties s).1.1,
+    ha.weighted_not_pIdeal fin dis (pos s) hy⟩
+
+end InfinitaryCombinatorics.MADTheory
