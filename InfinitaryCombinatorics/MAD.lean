@@ -114,6 +114,9 @@ import InfinitaryCombinatorics.MAD.ConvergenceChecks
 import InfinitaryCombinatorics.MAD.CalibreExamples
 import InfinitaryCombinatorics.MAD.FiniteRowProducts
 import InfinitaryCombinatorics.MAD.StoneFilters
+import InfinitaryCombinatorics.MAD.SimultaneousFSigmaSeed
+import InfinitaryCombinatorics.MAD.SimultaneousFSigmaSpectrum
+import InfinitaryCombinatorics.MAD.SimultaneousFSigmaStrong
 import InfinitaryCombinatorics.MAD.DyadicWidthSpectrum
 import InfinitaryCombinatorics.MAD.NowhereSS
 import InfinitaryCombinatorics.MAD.LaflammeGame
