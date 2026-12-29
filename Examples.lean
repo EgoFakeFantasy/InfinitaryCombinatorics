@@ -7259,3 +7259,16 @@ example {ν : Cardinal} (reg : ν.IsRegular) (lim : Order.IsSuccLimit ν) (high 
   TimedG.of_approachabilitySmall reg lim high (fun L lt => h L lt.le) ap
 
 end InfinitaryCombinatorics.PCF
+
+namespace InfinitaryCombinatorics.MADTheory.ShelahPlate
+open PCF Invariants
+
+-- Only the double successors of singulars of countable cofinality are tested.
+example (tables : ∀ ρ : Cardinal.{0}, ρ.IsSingular → ρ.ord.cof = ℵ₀ →
+      EarlyCofinalTables (Order.succ (Order.succ ρ)))
+    (b : ℵ₁ < boundingNumber) {B : Set (Set ℕ)}
+    (hb : R0.AlmostDisjoint B) (hc : B.Countable) :
+    ∃ A, B ⊆ A ∧ CompletelySeparable A ∧ MAD A ∧ #A = 𝔠 :=
+  extension_of_countable_formula (countable_formula_iff_double_successors.mpr tables) b hb hc
+
+end InfinitaryCombinatorics.MADTheory.ShelahPlate
