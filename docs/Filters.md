@@ -403,3 +403,11 @@ More generally, for an AD family A modulo an admissible J and a J-positive X, th
 Assume 𝔟 < cf κ. Sequential compactness of all products of < κ factors in a prescribed class is equivalent to the existence of one tall admissible Fσ ideal J for which all these products admit convergent subsequences with J-positive index sets for every sequence. Equivalently, for each positive integer weight h, choose lengths l(n) ≥ (n+1)²h(n) before choosing the factors, sequence, domain Y and blocks C. If |Y ∩ Cₙ| ≥ l(n) for every n, the index set can lie in Y and have unbounded relative width. Overlaps are allowed. / 设 𝔟 < cf κ。给定一类空间，其不足 κ 个因子的任意乘积都序列紧，当且仅当存在同一个容许的高 Fσ 理想 J，使所有这些乘积中的每个序列都有指标集为 J 正集的收敛子列。等价地，给定正整数权 h，先选长度 l(n) ≥ (n+1)²h(n)，再任取因子、序列、定义域 Y 与块 C。若逐行有 |Y ∩ Cₙ| ≥ l(n)，则可使指标集落在 Y 中且相对宽度无界。允许块重叠。
 
 If a product with more than one factor fails sequential compactness but every subproduct of smaller cardinality succeeds, the number of factors has cofinality at least 𝔥. In particular 𝔥 ≤ cf σ, cf σK, cf 𝔰. This argument has no hypothesis on 𝔟. / 若一个多于一个因子的乘积不序列紧，而所有因子数严格更小的子乘积都序列紧，则其因子数的共尾数至少为 𝔥。特别地，cf σ、cf σK 和 cf 𝔰 都不小于 𝔥。这部分无需关于 𝔟 的假设。
+
+### Avoiding intervals below positive sets / 正集之下同时避开区间
+
+[IntervalPackets](../InfinitaryCombinatorics/MAD/IntervalPackets.lean) → [IntervalAvoidance](../InfinitaryCombinatorics/MAD/IntervalAvoidance.lean) → [IntervalThreshold](../InfinitaryCombinatorics/MAD/IntervalThreshold.lean) → [IntervalSelection](../InfinitaryCombinatorics/MAD/IntervalSelection.lean)
+
+Let Y be positive modulo J+A for J admissible Fσ and A almost disjoint modulo J. Given tests (pᵢ, fᵢ) with fewer than 𝔠 distinct free ultrafilters, a positive X ⊆ Y misses [n,fᵢ(n)] for pᵢ-many n for each i iff one function bounds fᵢ modulo pᵢ for every i. Only the number of distinct filters is restricted here. / 设 J 是容许的 Fσ 理想，A 模 J 几乎不交，Y 是 J+A 正集。给定测试 (pᵢ, fᵢ)，其中不同的自由超滤子不足 𝔠 个。存在正集 X ⊆ Y 使得对每个 i 都有 pᵢ 多个 n 满足 X 避开 [n,fᵢ(n)]，当且仅当有一个函数同时模各 pᵢ 界定 fᵢ。这里仅限制不同超滤子的数量。
+
+On each such Y the least number of tests that can fail is cov(𝒟_fin). For a prescribed single p it is cf(ω^ω/p). The same unrestricted threshold holds if the only demand on X is infinitude. / 每个这样的 Y 上，使选择失败的最小测试数均为 cov(𝒟_fin)。若固定单个 p，则为 cf(ω^ω/p)。只要求 X 无限时，一般测试的临界值仍然相同。
