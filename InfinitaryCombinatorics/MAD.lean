@@ -67,6 +67,7 @@ import InfinitaryCombinatorics.MAD.StationaryTraces
 import InfinitaryCombinatorics.MAD.ShelahMeeting
 import InfinitaryCombinatorics.MAD.BelowFirstLimit
 import InfinitaryCombinatorics.MAD.CompleteSSH
+import InfinitaryCombinatorics.MAD.StationarySSH
 import InfinitaryCombinatorics.MAD.NoPEnvelope
 import InfinitaryCombinatorics.MAD.RandomVersusMiller
 import InfinitaryCombinatorics.MAD.StrongHarmonic
