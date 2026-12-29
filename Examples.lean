@@ -6990,3 +6990,26 @@ example {P : Type} [TopologicalSpace P] [MetrizableSpace P] [SecondCountableTopo
   ha.avoid_closed_relation hj hf (.of_closed_baire hp) hz small hr hs
 
 end InfinitaryCombinatorics.MADTheory
+
+namespace InfinitaryCombinatorics.MADTheory
+open SetIdeal TopologicalSpace
+
+-- The intersection bound can depend on the output. The domain Y is fixed.
+example {X : Type} [TopologicalSpace X] [SecondCountableTopology X]
+    (hb : ∀ F : Set X, IsClosed F → BaireSpace F)
+    {A : Set (Set ℕ)} (ha : ADFamily A) {C : ℕ → Set ℕ}
+    (hc : ∀ n, (C n).Finite) (disj : Pairwise (fun i j => Disjoint (C i) (C j)))
+    {Z : Set ℕ} (hz : Positive (generatedMod (blockWidth C) A) Z)
+    {d : X → ℕ → Bool} (hd : Continuous d)
+    (hs : ∀ p, (generatedMod (blockWidth C) A).Small
+      (· ∈ ({i | d p i = true} ∩ Z : Set ℕ))) :
+    ∃ Y ⊆ Z, Positive (generatedMod (blockWidth C) A) Y ∧
+      ∀ p, ∃ k : ℕ, ∀ n, (Y ∩ {i | d p i = true} ∩ C n).encard ≤ k := by
+  have hl (i : ℕ) : {n | i ∈ C n}.Finite := Set.Subsingleton.finite (by
+    intro m hm n hn
+    exact Classical.byContradiction fun ne => disjoint_left.mp (disj ne) hm hn)
+  exact avoid_block_width (D := fun p => {i | d p i = true}) ha hc hl hb hz
+    (fun n => (isOpen_discrete ({true} : Set Bool)).preimage
+      ((continuous_apply n).comp hd)) hs
+
+end InfinitaryCombinatorics.MADTheory
