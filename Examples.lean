@@ -7133,3 +7133,18 @@ example {A : Set (Set ℕ)} {C : ℕ → Set ℕ} {Y : Set ℕ}
   obtain ⟨S,_,inf,res⟩ := residual_rows ha size hc dis (domain_univ_positive pos)
   exact ⟨S,inf,fun _ sub hi => res.positive sub hi hc⟩
 end InfinitaryCombinatorics.MADTheory.BlockRows
+
+namespace InfinitaryCombinatorics.MADTheory
+open SetIdeal Cardinal
+example {ι : Type} {K : ι → SetIdeal ℕ} {θ : Cardinal.{0}}
+    (orth : OrthogonalIdeals K) (hk : ∀ i, PIdeal (K i))
+    (size : θ < almostDisjointnessNumber) (split : θ < R0.splittingNumber)
+    (none : NoWidthObstruction K θ)
+    {p : ℕ → ℕ} (hp : FiniteToOne p) {C : ℕ → Set ℕ}
+    (hc : ∀ n, (C n).Finite) (dis : Pairwise (fun i j => Disjoint (C i) (C j)))
+    {T : Set ℕ} {A : Set (Set ℕ)} (ha : ADFamily A) (small : #{a ∈ A | Positive (blockWidth C) (a ∩ T)} ≤ θ)
+    (assigned : ∀ a ∈ A, Positive (blockWidth C) (a ∩ T) → p '' (a ∩ T) ∈ componentSets K)
+    (pos : Positive (generatedMod (blockWidth C) A) T) :
+    ∃ Z ⊆ T, Positive (generatedMod (blockWidth C) A) Z ∧ p '' Z ∈ componentSets K :=
+  (none.universal orth hk size split).width hp hc dis ha small assigned pos
+end InfinitaryCombinatorics.MADTheory
