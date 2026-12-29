@@ -7325,3 +7325,18 @@ example (bounds : ∀ ρ : Cardinal.{0}, ρ.IsSingular → ρ.ord.cof = ℵ₀ �
     (bounds ρ hs cf lt).trans_le (le_max_right _ _)) b hb hc
 
 end InfinitaryCombinatorics.MADTheory.ShelahPlate
+
+namespace InfinitaryCombinatorics.MADTheory
+open Set SetIdeal Cardinal Invariants
+
+/-- Choose the family before the ideal and before the positive trace. -/
+example (pc : pseudoIntersectionNumber = 𝔠) {B : Set (Set ℕ)}
+    (hb : R0.AlmostDisjoint B) (size : #B < 𝔠) :
+    ∃ A, B ⊆ A ∧ StronglyTight (generatedIdeal A) ∧ SS A ∧
+      ∀ J : SetIdeal ℕ, Admissible J → FSigma J →
+        MaximalMod J {a ∈ A | Positive J a} ∧
+        ∀ X, (supportMod J A X).Infinite → #{a ∈ A | Positive J a ∧ a ⊆ X} = 𝔠 := by
+  obtain ⟨A,sub,h,_,_,_,_,st,ss,_⟩ := simultaneous_fsigma_strong pc hb size
+  exact ⟨A,sub,st,ss,fun _ hj hf => ⟨h.maximal hj hf,fun _ => h.many hj hf⟩⟩
+
+end InfinitaryCombinatorics.MADTheory
