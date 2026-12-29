@@ -52,6 +52,12 @@ For rows cofinal below their indices, both failure ideals extend NS and are clos
 
 当各行在自己的指标下共尾时，两种失败理想都包含非驻理想，都对少于 λ 个小集的并封闭。[整行猜测](../InfinitaryCombinatorics/Principles/ClubGuessingIdeal.lean)要求 Cδ ⊆ E，其理想在任何正限制上都不正规。[尾段猜测](../InfinitaryCombinatorics/Principles/TailGuessingIdeal.lean)允许按 E、δ 选择小于 δ 的截点，其理想正规。每个尾段正集都包含一个仍为尾段正集、但对整行理想为小的子集。分块序列的[两两不交正集](../InfinitaryCombinatorics/Filters/DisjointPositive.lean)同时见证两个理想都不 λ 饱和，且两个商的基数均为 2^λ。
 
+### Diamond and the immediate successor · 钻石与直接后继
+
+Under ◇(S), [simultaneous columns](../InfinitaryCombinatorics/Principles/DiamondColumns.lean) guess a cell label, a club and a further subset of λ. [DiamondClubGuessing](../InfinitaryCombinatorics/Principles/DiamondClubGuessing.lean) works also at λ = κ⁺. One partition, one club sequence and one sequence of subset guesses suffice. In each cell, stationarily many rows guess any prescribed club in full and get the subset's initial segment right at the same time. On any subdomain of S containing a whole cell, each of the two [failure ideals is μ-saturated exactly when 2^λ < μ](../InfinitaryCombinatorics/Principles/DiamondClubSaturation.lean).
+
+假设 ◇(S)，可用[同时猜测的各列](../InfinitaryCombinatorics/Principles/DiamondColumns.lean)分别记录分块标号、club 和任意给定的 λ 的子集。[联合猜测](../InfinitaryCombinatorics/Principles/DiamondClubGuessing.lean)也适用于 λ = κ⁺。固定分拆、club 序列和子集猜测序列后，任给目标 club 和子集，每一块中都有驻集多行同时猜中整行和相应初段。在 S 中任何包含至少一整块的子域上，两种[失败理想恰在 2^λ < μ 时 μ 饱和](../InfinitaryCombinatorics/Principles/DiamondClubSaturation.lean)。
+
 ## Minimal walks · 最小行走
 
 1. [WalkRows and ClubSequence](../InfinitaryCombinatorics/Principles/WalkRows.lean) use cofinal rows below their indices. Club sequences have closed cofinal limit rows and singleton successor rows. [Ordinal ladders](../InfinitaryCombinatorics/Principles/LadderWalks.lean) reuse `CSequence κ` on `κ.ToType`. 共尾行已足够定义最小步。一般 club 序列在极限层取闭共尾集，后继层取前驱单点集。原有 ω-阶梯通过 `CSequence.toClubSequence` 接入。

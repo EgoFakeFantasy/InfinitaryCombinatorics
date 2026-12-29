@@ -1,5 +1,6 @@
 import InfinitaryCombinatorics.Constructible
 import InfinitaryCombinatorics.Principles.SpecialTree
+import InfinitaryCombinatorics.Principles.DiamondClubSaturation
 import InfinitaryCombinatorics.PCF.Reflection
 
 /-! Public consumers of the constructibility bridge. -/
@@ -3251,3 +3252,13 @@ example : Derives ZF (Jensen.Thinning.inL Jensen.MorassTwo.clockLaw) :=
 #print axioms InfinitaryCombinatorics.Constructible.Universe.prepared_in_L
 #print axioms InfinitaryCombinatorics.Constructible.Universe.prepared_pair
 #print axioms InfinitaryCombinatorics.Constructible.Universe.marked_of_successors
+
+-- The ambient V = L hypothesis supplies diamond on this stationary domain.
+open YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project in
+example (vl : V.{u}.SatisfiesSentence Axioms.vl_axiom) (reg : κ.IsRegular) :
+    ∃ p C d, DiamondClubGuessing
+      (CofinalityPoints (PCF.Point (Order.succ κ)) κ) κ p C d := by
+  have ht := isRegular_succ reg.aleph0_le
+  have hu := reg.aleph0_le.trans_lt (Order.lt_succ κ)
+  have hs := cofinalityPoints_stationary reg ht (Order.lt_succ κ)
+  exact (diamond_of_V_eq_L vl hu ht hs).club_guessing_at ht hu reg.aleph0_le Subset.rfl
