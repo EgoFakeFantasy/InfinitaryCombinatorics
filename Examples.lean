@@ -6783,3 +6783,29 @@ example (r : ℕ → ℕ) :
   ⟨finiteByRows_pIdeal r,finiteByRows_pPlus_iff⟩
 
 end InfinitaryCombinatorics.SetIdeal
+
+namespace InfinitaryCombinatorics.SetIdeal
+open scoped NNReal
+
+-- The same map of the quotient reflects the unrestricted relation and both finer ones.
+example : ∃ e : RelEmbedding (α := ModFin) (β := SetIdeal ℕ) (· ≤ ·) Katetov,
+    ∀ x y, (PcfProject.Ideal.Le (e x) (e y) ↔ x ≤ y) ∧
+      (KatetovBlass (e x) (e y) ↔ x ≤ y) := by
+  obtain ⟨e,_,reflects⟩ := summable_quotient_embedding
+  exact ⟨e,reflects⟩
+
+example : ∃ F : Set (SetIdeal ℕ), #F = 𝔠 ∧ IsAntichain Katetov F ∧
+    ∀ J ∈ F, J.IsProper ∧ Tall J ∧ ∃ w : ℕ → ℝ≥0, J = summableIdeal w := by
+  obtain ⟨F,size,anti,tall⟩ := MADTheory.summable_antichain_continuum
+  refine ⟨F,size,anti,fun J hJ => ?_⟩
+  obtain ⟨hp,ht,w,_,_,_,eq⟩ := tall J hJ
+  exact ⟨hp,ht,w,eq⟩
+
+-- The order comparison is exact in both directions at every pair of stages.
+example : ∃ f : PCF.Point Invariants.boundingNumber → SetIdeal ℕ,
+    (∀ i, (f i).IsProper ∧ Tall (f i)) ∧ ∀ i j, Katetov (f i) (f j) ↔ j ≤ i := by
+  obtain ⟨S,A,h⟩ := MADTheory.summable_chains_boundingNumber
+  exact ⟨fun i => summableIdeal (S.code (A i)ᶜ),
+    fun _ => ⟨S.code_proper _,S.code_tall _⟩,fun i j => (h i j).2⟩
+
+end InfinitaryCombinatorics.SetIdeal

@@ -2,6 +2,8 @@ import InfinitaryCombinatorics.Filters.Reductions
 import InfinitaryCombinatorics.Filters.Preservation
 import InfinitaryCombinatorics.Filters.DisjointPositive
 import InfinitaryCombinatorics.Filters.Summable
+import InfinitaryCombinatorics.Filters.SummableLattice
+import InfinitaryCombinatorics.Filters.DominationQuotient
 import InfinitaryCombinatorics.Filters.Density
 import InfinitaryCombinatorics.Filters.Borel
 import InfinitaryCombinatorics.Filters.FrechetClassification
