@@ -23,3 +23,17 @@ Properness is a separate predicate. The converse representation of every analyti
 真性是独立谓词。将任意解析 P 理想表示成 Exh 的逆向定理、特殊超滤子的存在性仍待证明。
 
 [Blass](https://www.math.cmu.edu/~eschimme/Appalachian/BLASS.pdf) · [Ultrafilters and the Katětov order](https://matmor.unam.mx/~oguzman/ultrasurvey.pdf) · [Cardinal characteristics / 基数不变量](Invariants.md).
+
+## Fréchet exhaustion ideals / Fréchet 型耗竭理想
+
+For a lower semicontinuous submeasure φ, the orthogonal of Exh(φ) consists of the sets on which singleton masses are bounded away from zero outside a finite set. Its double orthogonal contains exactly the sets on which those masses tend to zero. A summable subideal built from the same singleton masses has the same orthogonal.
+
+对下半连续次测度 φ，Exh(φ) 的正交理想由单点质量除有限例外外有正下界的集合组成。双正交理想中的集合恰好使单点质量在其上趋于零。用这些质量构造的可和子理想具有相同的正交理想。
+
+- [ExhaustionOrthogonal](../InfinitaryCombinatorics/Filters/ExhaustionOrthogonal.lean) → [FrechetRows](../InfinitaryCombinatorics/Filters/FrechetRows.lean) → [FrechetRepresentation](../InfinitaryCombinatorics/Filters/FrechetRepresentation.lean). For a Fréchet ideal J on ω, admitting an Exh presentation is equivalent to being finite on each fibre of some map r from ω to ω. The reverse construction uses weights 1/(r(i)+1). / 对 ω 上的 Fréchet 理想，具有 Exh 表示等价于小集恰好是与某个分块的每一行交有限的集合。反向构造取每行权重的上确界。
+- [FrechetBasis](../InfinitaryCombinatorics/MAD/FrechetBasis.lean). The same condition is equivalent to J⊥ having a countable basis for inclusion. In the row presentation J⊥ consists of sets supported on finitely many rows. / 这也等价于正交理想 J⊥ 按包含关系有可数基。分块表示下，J⊥ 正是能被有限多行覆盖的集合。
+- [FrechetClassification](../InfinitaryCombinatorics/Filters/FrechetClassification.lean) → [FrechetFSigma](../InfinitaryCombinatorics/MAD/FrechetFSigma.lean). Finitely many infinite rows give the Fσ case, a restriction of Fin. Infinitely many give an actual bijection with the ideal on ω × ω of sets finite in every row. The latter fails P⁺, witnessed by the decreasing row tails. / 只有有限多行无限时，所得理想是 Fin 的局部化，属于 Fσ。若有无限多行无限，则通过实际双射得到 ω × ω 上逐行有限的理想，递减的行尾序列见证 P⁺ 失败。
+
+For Fréchet Exh ideals, Fσ is also equivalent to countable generation of the ideal itself. With admissibility it is equivalent to each of the library's positive-tree and FIN-selectivity properties. / 对 Fréchet 型 Exh 理想，Fσ 也等价于理想本身可数生成。若理想真且包含所有有限集，还分别等价于库中的正树性质和 FIN 选择性。
+
+These equivalences use a supplied or constructed Exh presentation. They require no general representation theorem for analytic P-ideals. / 这里的 Exh 表示由假设给出或由分块构造，未用一般解析 P 理想表示定理。

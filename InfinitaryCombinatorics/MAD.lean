@@ -33,6 +33,7 @@ import InfinitaryCombinatorics.MAD.CantorFinBW
 import InfinitaryCombinatorics.MAD.CantorDecisions
 import InfinitaryCombinatorics.MAD.CantorCompact
 import InfinitaryCombinatorics.MAD.PositiveExhaustion
+import InfinitaryCombinatorics.MAD.FrechetFSigma
 import InfinitaryCombinatorics.MAD.BorelMED
 import InfinitaryCombinatorics.MAD.ClosedMED
 import InfinitaryCombinatorics.MAD.WeakTight
@@ -130,6 +131,7 @@ import InfinitaryCombinatorics.MAD.TightGrid
 import InfinitaryCombinatorics.MAD.SquareNotTight
 import InfinitaryCombinatorics.MAD.AnalyticCodingTree
 import InfinitaryCombinatorics.MAD.AnalyticPositiveTrees
+import InfinitaryCombinatorics.MAD.FrechetBasis
 import InfinitaryCombinatorics.MAD.AnalyticCofinality
 import InfinitaryCombinatorics.MAD.PsiCells
 import InfinitaryCombinatorics.MAD.PsiSeparator

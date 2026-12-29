@@ -6762,3 +6762,24 @@ example {τ : Cardinal.{u}} (ht : τ.IsRegular) (gap : ℵ₁ < τ) :
   obtain ⟨p,C,h⟩ := shelah_partitioned_club_guessing isRegular_aleph0 ht
     (by rwa [succ_aleph0]) hs Subset.rfl
   exact ⟨p,C,h,fun _ ha _ hb ne => mk_set_lt_aleph0_iff.mp (h.intersections ha hb ne)⟩
+
+namespace InfinitaryCombinatorics.SetIdeal
+open scoped ENNReal
+open PcfProject.Ideal
+
+-- The basis here is for literal inclusion.
+example (J : SetIdeal ℕ) (hf : Frechet J) :
+    J.orthogonal.dual.IsCountablyGenerated ↔ ∃ r : ℕ → ℕ, J = finiteByRows r := by
+  rw [countablyGenerated_orthogonal_iff_finiteByRows,(frechet_iff_double J).mp hf]
+
+example {φ : Set ℕ → ℝ≥0∞} (h : IsSubmeasure φ) (hl : LowerSC φ) (hf : Frechet h.exh) :
+    ¬ FSigma h.exh ↔
+      ∃ e : ℕ ≃ ℕ × ℕ, h.exh.pushforward e = product (emptyOnly ℕ) (finiteSet ℕ) :=
+  h.frechet_exh_not_fsigma_iff_equiv_product hl hf
+
+example (r : ℕ → ℕ) :
+    PIdeal (finiteByRows r) ∧
+      (PositivePseudointersections (finiteByRows r) ↔ (infiniteRowIndices r).Finite) :=
+  ⟨finiteByRows_pIdeal r,finiteByRows_pPlus_iff⟩
+
+end InfinitaryCombinatorics.SetIdeal
