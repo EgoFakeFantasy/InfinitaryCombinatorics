@@ -7534,3 +7534,12 @@ example {K : SetIdeal ℕ} {s : Set ℕ}
   exact ⟨a,b⟩
 
 end InfinitaryCombinatorics.SetIdeal.weightedWidth.Spectrum
+
+namespace InfinitaryCombinatorics.MADTheory.History
+open Invariants Cardinal
+
+example (b : boundingNumber = ℵ₁) (large : ℵ₁ < sigmaK) (cuts : BinaryCuts) :
+    HasFollower cuts :=
+  ((selectsOmegaOne_iff_lt_sigmaK b.le).mpr large).hasFollower cuts
+
+end InfinitaryCombinatorics.MADTheory.History
