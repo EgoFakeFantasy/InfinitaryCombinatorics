@@ -2,6 +2,7 @@ import InfinitaryCombinatorics.Invariants.Cichon
 import InfinitaryCombinatorics.Invariants.PseudoIntersection
 import InfinitaryCombinatorics.Invariants.PseudoTower
 import InfinitaryCombinatorics.Invariants.Groupwise
+import InfinitaryCombinatorics.Invariants.CountableColors
 import InfinitaryCombinatorics.Invariants.CompactPartition
 import InfinitaryCombinatorics.Invariants.Generalized
 import InfinitaryCombinatorics.Invariants.Independence
