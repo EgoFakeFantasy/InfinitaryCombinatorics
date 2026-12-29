@@ -135,6 +135,7 @@ import InfinitaryCombinatorics.MAD.HistorySelection
 import InfinitaryCombinatorics.MAD.WeightDensity
 import InfinitaryCombinatorics.MAD.PastedSeparation
 import InfinitaryCombinatorics.MAD.PastedRows
+import InfinitaryCombinatorics.MAD.WeightedMaximalSpectrum
 import InfinitaryCombinatorics.MAD.DyadicWidthSpectrum
 import InfinitaryCombinatorics.MAD.NowhereSS
 import InfinitaryCombinatorics.MAD.LaflammeGame
