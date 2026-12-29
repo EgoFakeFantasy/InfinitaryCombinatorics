@@ -7388,3 +7388,18 @@ example {C : FinSequence ℕ} {U A H : Set (Set ℕ)} {I : Set ℕ}
   P.copies_fixed_of_few_active inc ha p large (small.trans_le boundingNumber_le_covDfin) few
 
 end InfinitaryCombinatorics.MADTheory
+
+namespace InfinitaryCombinatorics.MADTheory
+open Set SetIdeal Cardinal Invariants
+
+-- Even after positive restrictions the colors can be chosen simultaneously.
+example {I : Type} (J : I → SetIdeal ℕ) (X : I → Set ℕ)
+    (size : #I < min dominatingNumber reapingNumber)
+    (ad : ∀ i, Admissible (J i)) (fs : ∀ i, FSigma (J i))
+    (pos : ∀ i, Positive (J i) (X i)) :
+    ∃ c : ℕ → ℕ, ∀ i n, Positive (J i) (c ⁻¹' {n} ∩ X i) :=
+  common_partition_of_fsigma (fun i => (J i).localize (· ∈ X i))
+    (lt_min_iff.mp size).1 (lt_min_iff.mp size).2
+    (fun i => (ad i).localize_positive (pos i)) (fun i => (fs i).localize (X i))
+
+end InfinitaryCombinatorics.MADTheory
