@@ -6906,3 +6906,17 @@ example (h : ShelahStrong.{0}) (b : ℵ₁ < boundingNumber) :
   family_of_ssh h b
 
 end InfinitaryCombinatorics.MADTheory.ShelahPlate
+
+namespace InfinitaryCombinatorics
+open PCF Ordinal
+
+-- One binary coloring, chosen before the target club.
+example {ν τ : Cardinal} (hν : ℵ₀ ≤ ν) (ht : τ.IsRegular)
+    (lt : Order.succ ν < τ) {S : Set (Point τ)} (hs : Stationary S)
+    (hS : S ⊆ CofinalityPoints (Point τ) (Order.succ ν)) :
+    ∃ (f : Point τ → Point (Order.succ ν) → Point τ) (c : Point (Order.succ ν) → Fin 2),
+      GuessesSuccessors S f ∧ ∀ E, IsClub E →
+        Stationary {δ ∈ S | ∀ i, Stationary {j | f δ (Order.succ j) ∈ E ∧ c j = i}} :=
+  shelah_finite_successor_colors hν ht lt 2 (by decide) hs hS
+
+end InfinitaryCombinatorics

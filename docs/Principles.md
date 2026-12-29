@@ -72,6 +72,14 @@ Let κ be uncountable regular and τ > κ regular. On any stationary S of points
 
 For a sequence of τ clubs, `diagonal_hits` yields a positive set of rows. Each has a stationary set of indices along which it eventually meets every target indexed below δ. In every positive restriction, `separate_full` gives a positive subfamily whose rows share one fixed point, precluding full-row guessing there.
 
+## Coloring successor hits / 给猜中的后继位置着色
+
+[Splitting](../InfinitaryCombinatorics/Principles/Splitting.lean) → [StationaryColors](../InfinitaryCombinatorics/Principles/StationaryColors.lean) → [ColoredSuccessorGuessing](../InfinitaryCombinatorics/Principles/ColoredSuccessorGuessing.lean) → [PartitionedColors](../InfinitaryCombinatorics/Principles/PartitionedColors.lean).
+
+Let κ = ν⁺ for infinite ν, τ > κ regular, and S stationary in the points of cofinality κ of τ. If 0 < |I| ≤ κ and κ^|I| < τ, one coloring works for every club E. On stationarily many rows in S, every color occurs at stationarily many indices j whose successor entry lies in E. Finite palettes work even at τ = κ⁺. / 设 ν 无限，κ = ν⁺，τ > κ 正则，S 是 τ 中共尾数为 κ 的点组成的驻子集。若 0 < |I| ≤ κ 且 κ^|I| < τ，可预先选定适用于所有 club E 的着色。驻集多行上，每种颜色都有驻集多个指标 j 使该行第 j+1 项落在 E 中。非空有限色时无需另加幂界，τ = κ⁺ 时也适用。
+
+For prescribed disjoint stationary cells the coloring is fixed within each cell and may vary between cells. The successful rows in each cell are positive for the guessing ideal on the entire domain. / 若指定两两不交的驻集片，每片内使用统一着色，不同片允许不同着色。每片的成功行集相对于全域的猜测理想仍为正。
+
 ## Minimal walks · 最小行走
 
 1. [WalkRows and ClubSequence](../InfinitaryCombinatorics/Principles/WalkRows.lean) use cofinal rows below their indices. Club sequences have closed cofinal limit rows and singleton successor rows. [Ordinal ladders](../InfinitaryCombinatorics/Principles/LadderWalks.lean) reuse `CSequence κ` on `κ.ToType`. 共尾行已足够定义最小步。一般 club 序列在极限层取闭共尾集，后继层取前驱单点集。原有 ω-阶梯通过 `CSequence.toClubSequence` 接入。
