@@ -6809,3 +6809,35 @@ example : ∃ f : PCF.Point Invariants.boundingNumber → SetIdeal ℕ,
     fun _ => ⟨S.code_proper _,S.code_tall _⟩,fun i j => (h i j).2⟩
 
 end InfinitaryCombinatorics.SetIdeal
+
+section
+open PCF SetIdeal Ordinal
+
+-- The test club is chosen after the enumerations, even for τ = κ⁺.
+example {κ : Cardinal.{u}} (hk : κ.IsRegular) (hu : ℵ₀ < κ)
+    {S : Set (Point (Order.succ κ))} (hs : Stationary S)
+    (hS : S ⊆ CofinalityPoints (Point (Order.succ κ)) κ) :
+    ∃ f : Point (Order.succ κ) → Point κ → Point (Order.succ κ),
+      (∀ δ ∈ S, StrictMono (f δ) ∧ ClubBelow (range (f δ)) δ ∧
+        typeLT (range (f δ)) = κ.ord) ∧
+      ∀ E, IsClub E → Stationary {δ ∈ S | Stationary {i | f δ (Order.succ i) ∈ E}} := by
+  obtain ⟨f,h⟩ := weak_club_guessing_succ hk hu hs hS
+  exact ⟨f,fun δ hδ =>
+    ⟨(h.rows δ hδ).strict,(h.rows δ hδ).club,(h.rows δ hδ).order_type⟩,h.guesses⟩
+
+-- A normal guessing ideal whose quotient already has the maximum cardinality.
+example {κ τ : Cardinal.{u}} (hk : κ.IsRegular) (hu : ℵ₀ < κ) (ht : τ.IsRegular)
+    (lt : κ < τ) (hc : Order.cof (Point τ) ≠ ℵ₀) :
+    ∃ f : Point τ → Point κ → Point τ,
+      let J := successorGuessIdeal hc (CofinalityPoints (Point τ) κ) f
+      J.IsProper ∧ SetIdeal.Normal J ∧ #(Filter.Germ (dual J) Prop) = 2 ^ τ := by
+  obtain ⟨p,f,hp,guess,hits⟩ := shelah_partitioned_successor_guessing hk hu ht lt
+    (cofinalityPoints_stationary hk ht lt) Subset.rfl
+  have ck : Order.cof (Point κ) = κ := (Ordinal.cof_toType _).trans hk.cof_ord
+  have small (x : Point τ) : #(Iic x) < Order.cof (Point τ) :=
+    Cardinal.lift_lt.mp (PcfProject.smallInitialSegments_ord_toType_of_isRegular ht x)
+  refine ⟨f,(successorGuessIdeal.proper_iff hc guess.rows).mpr guess,
+    successorGuessIdeal.normal hc guess.rows (hu.trans_eq ck.symm).ne' small,?_⟩
+  simpa only [Point,mk_ord_toType] using (guess.partition_size hc hp hits).1
+
+end
