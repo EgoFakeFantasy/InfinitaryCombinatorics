@@ -139,6 +139,7 @@ import InfinitaryCombinatorics.MAD.WeightedMaximalSpectrum
 import InfinitaryCombinatorics.MAD.WeightReverse
 import InfinitaryCombinatorics.MAD.CommonPositiveTrace
 import InfinitaryCombinatorics.MAD.CommonPacketThreshold
+import InfinitaryCombinatorics.MAD.AdaptiveGDelta
 import InfinitaryCombinatorics.MAD.DyadicWidthSpectrum
 import InfinitaryCombinatorics.MAD.NowhereSS
 import InfinitaryCombinatorics.MAD.LaflammeGame

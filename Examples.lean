@@ -7602,3 +7602,18 @@ example {I : Type} (J : I → SetIdeal ℕ) (A : I → Set (Set ℕ))
   two_diagonals dec size fun i => (ha i).diagonal_packets (ad i) (fs i) dec (pos i)
 
 end InfinitaryCombinatorics.MADTheory
+
+namespace InfinitaryCombinatorics.MADTheory
+open Set SetIdeal Invariants Cardinal
+
+-- Even if an initial positive trace is fixed, no bound on the
+-- number of almost disjoint generators is needed here.
+example {I : Type} (size : #I < pseudoIntersectionNumber)
+    {J : SetIdeal ℕ} {A : Set (Set ℕ)} {Y : Set ℕ} (ha : ADMod J A)
+    (hj : Admissible J) (hf : FSigma J) (T : I → Set ℕ)
+    (center : ∀ F : Set I, F.Finite →
+      Positive (generatedMod J A) {k ∈ Y | ∀ i ∈ F, k ∈ T i}) :
+    ∃ Z ⊆ Y, Positive (generatedMod J A) Z ∧ ∀ i, AlmostSubset Z (T i) :=
+  ha.positive_pseudo_of_lt_p hj hf size T center
+
+end InfinitaryCombinatorics.MADTheory
