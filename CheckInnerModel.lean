@@ -552,3 +552,36 @@ example (h : Derives ZFC inaccessibleFailure)
 #print axioms InfinitaryCombinatorics.DoddJensen.Guessing.CCC.random_preservation
 
 end GuessingExamples
+
+section
+open InfinitaryCombinatorics.DoddJensen.Guessing InfinitaryCombinatorics.ShelahGuessing
+
+example : Derives ZFC (implication countableFormula smallContinuumLadders) :=
+  countable_ladders_derives
+
+example : Derives ZFC (implication (negated noHighLadders) innerMeasurable) :=
+  high_ladders_lower_bound
+
+example (ssh : PCF.ShelahStrong.{u}) {χ : Cardinal.{u}} (hc : ℵ₁ ≤ χ)
+    (small : 2 ^ (ℵ₀ : Cardinal.{u}) < Order.succ χ) :
+    ¬ Pr (Order.succ χ) ℵ₁ ↔ StrongADLadders χ :=
+  ladders_of_ssh_from_derivation ssh χ hc small
+
+example {χ : Cardinal.{u}} (hc : ℵ₁ < χ)
+    (small : 2 ^ (ℵ₀ : Cardinal.{u}) < Order.succ χ) (ad : StrongADLadders χ) :
+    HasInnerMeasurable.{u} :=
+  inner_measurable_of_ladders hc small ad
+
+example : Derives ZFC Guessing.CCC.forcesLadderFailure :=
+  Guessing.CCC.forces_ladder_failure_derives
+
+-- One random forcing presentation for both failures at every relevant predecessor.
+example {X : Type} [MeasurableSpace X] (μ : MeasureTheory.Measure X)
+    [MeasureTheory.IsFiniteMeasure μ] :
+    ∃ a : Presents (InfinitaryCombinatorics.Forcing.Random.Poset μ)
+        (ordinals.val (#(InfinitaryCombinatorics.Forcing.Random.Poset μ)).ord),
+      ∀ χ : Cardinal.{0}, ℵ₁ ≤ χ → 2 ^ (ℵ₀ : Cardinal.{0}) < Order.succ χ →
+        StrongADLadders χ → ∀ p, Guessing.CCC.ForcesBoth a p χ χ.ord.cof :=
+  Guessing.CCC.ccc_ladder_obstructions (InfinitaryCombinatorics.Forcing.Random.ccc μ)
+
+end
