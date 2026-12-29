@@ -111,6 +111,8 @@ import InfinitaryCombinatorics.MAD.ClusterCriterion
 import InfinitaryCombinatorics.MAD.GeometricSelection
 import InfinitaryCombinatorics.MAD.ConvergenceChecks
 import InfinitaryCombinatorics.MAD.CalibreExamples
+import InfinitaryCombinatorics.MAD.FiniteRowProducts
+import InfinitaryCombinatorics.MAD.StoneFilters
 import InfinitaryCombinatorics.MAD.DyadicWidthSpectrum
 import InfinitaryCombinatorics.MAD.NowhereSS
 import InfinitaryCombinatorics.MAD.LaflammeGame
