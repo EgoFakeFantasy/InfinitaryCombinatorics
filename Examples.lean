@@ -7249,3 +7249,13 @@ example {ι : Type*} {D : ι → Set FreeUltra} {A : Set (Set ℕ)}
       ∀ q : FreeUltra, p '' Z ∈ q.val → q ∈ D i := by
   exact ha.fiber_or_closed_gdelta hd hc cl gd p hy
 end InfinitaryCombinatorics.MADTheory
+
+namespace InfinitaryCombinatorics.PCF
+
+-- A single list, and the successful table is indexed strictly before the request.
+example {ν : Cardinal} (reg : ν.IsRegular) (lim : Order.IsSuccLimit ν) (high : ℵ₁ < ν)
+    (h : QuietThrough ν) (ap : ApproachabilitySmall {γ : Point ν | Order.cof (Iio γ) = ℵ₁}) :
+    TimedG ν :=
+  TimedG.of_approachabilitySmall reg lim high (fun L lt => h L lt.le) ap
+
+end InfinitaryCombinatorics.PCF

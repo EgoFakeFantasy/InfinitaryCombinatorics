@@ -168,3 +168,13 @@ The case 𝔟 = ℵ₁ remains outside this implication.
 在 ℵ₁ < 𝔟 下，只检查 L < 𝔰 的局部非驻集条件，即可沿用既有命中表调度，
 把任意可数无限几乎不交族扩张为大小为 𝔠 的完全可分 MAD 族。
 此推论保留严格不等式，未覆盖 𝔟 = ℵ₁。
+
+### Early meeting tables at regular limits / 正则极限处的提前命中表
+
+[EarlyCutReading](../InfinitaryCombinatorics/PCF/EarlyCutReading.lean) → [TimedLabels](../InfinitaryCombinatorics/PCF/TimedLabels.lean), [TimedRefinement](../InfinitaryCombinatorics/PCF/TimedRefinement.lean) → [TimedChains](../InfinitaryCombinatorics/PCF/TimedChains.lean) → [TimedGuessing](../InfinitaryCombinatorics/PCF/TimedGuessing.lean).
+
+Let ν > ℵ₁ be a regular limit cardinal. Assume that for each singular L < ν of cofinality ℵ₁ the singulars of countable cofinality below L with pp above L form a nonstationary set in L. Fix a table E with at most ℵ₁ candidates per entry. There is one list D of countably infinite sets and a club C. If γ ∈ C admits a cofinal map of length ζ < γ whose every countable restriction is covered pointwise by some E-row before γ, every uncountable subset of γ meets some Dᵢ infinitely with i < γ. The approximating row may depend on the restriction. / 设 ν > ℵ₁ 为正则极限基数。对每个共尾数为 ℵ₁ 的奇异 L < ν，假定 L 以下共尾数为 ω 且 pp 超过 L 的奇异基数集在 L 中非驻。给定每格至多 ℵ₁ 个候选的表 E，可统一取可数无限集列 D 和 club C。若 γ ∈ C 有长度 ζ < γ 的共尾映射，且它在每个可数位置集上的值可由 γ 之前的某行 E 逐点覆盖，则 γ 的每个不可数子集都与某个 i < γ 的 Dᵢ 有无限交。不同的可数限制可用不同行。
+
+[TimedPrefixes](../InfinitaryCombinatorics/PCF/TimedPrefixes.lean) → [TimedLevels](../InfinitaryCombinatorics/PCF/TimedLevels.lean) → [TimedApproachability](../InfinitaryCombinatorics/PCF/TimedApproachability.lean) → [TimedGraphs](../InfinitaryCombinatorics/PCF/TimedGraphs.lean).
+
+For cofinal tests of order type ω₁, approachability on that cofinality class, suitably short coherent rows or locally small families of prefix graphs supply the approximation. Failure under the same PCF hypothesis forces stationary failure for each fixed scheme. The stationary set can depend on the scheme. At χ⁺ the definition of `TimedG` agrees with `ShelahGuessing.G χ`. The regular-limit proof does not apply to successors. / 对序型 ω₁ 的共尾检验，可由该共尾类上的可逼近性、足够短的相干行或局部小的前缀图族提供近似。同一 PCF 假设下，若局部猜测失败，每个固定的方案都在驻集上失效，驻集可以依赖方案。在 χ⁺ 上 `TimedG` 就是 `ShelahGuessing.G χ`，此处正则极限的证明不适用于后继基数。
