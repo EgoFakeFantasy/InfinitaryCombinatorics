@@ -24,7 +24,8 @@ private theorem edge_tendsto (x : ℝ) : Tendsto (edge x) atTop (𝓝 x) := by
     (tendsto_const_nhds (x := x)).add
       (tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ))
 
-private theorem row {x y : ℝ} (hx : 0 < x) (hy : x < y) (h1 : y ≤ 1) :
+/-- An infinite rational row above a prescribed centre, inside the chosen interval. -/
+theorem row {x y : ℝ} (hx : 0 < x) (hy : x < y) (h1 : y ≤ 1) :
     ∃ u : ℕ → Point, (range u).Infinite ∧ Tendsto (val ∘ u) atTop (𝓝 x) ∧
       ∀ m, x < val (u m) ∧ val (u m) < y := by
   have aux (m : ℕ) : ∃ p : Point, x < val p ∧ val p < y ∧ val p < edge x m := by

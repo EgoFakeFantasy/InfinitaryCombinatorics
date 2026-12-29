@@ -786,6 +786,14 @@ Boolean 覆盖不必是逐点覆盖；每一层漏掉的点单独证为至多可
 
 在 CH 下，把渐近密度零理想中的任意可数无限 AD 族扩为同一个满足可数列相继块 SS 判据、紧、非 Canjar 且非 SS 的 MAD。由二进区间与所有初段的密度比较、重块的稀疏横截集、近满块选择的整数补偿与单次打包证明。只作定理 66(2)，不将此视为泛扩张中的结论。
 
+### P⁺、正集收敛与 conv 的 Katětov 比较
+
+[PositiveExhaustion](../InfinitaryCombinatorics/MAD/PositiveExhaustion.lean) 证明每个 Fσ 理想都有正伪交。对给定的下半连续次测度 φ，`Exh(φ)` 具有 P⁺ 性质，当且仅当它是 Fσ，也等价于存在 ε > 0 使每个正集 S 都满足 φ(S) > ε。这里的 P⁺ 要求递减正集列有正伪交，P-理想则要求小集列有小的模有限上界。
+
+[CantorDecisions](../InfinitaryCombinatorics/MAD/CantorDecisions.lean) 把 Cantor 空间中正集上的通常收敛等价地写为同时决定可数多个集合。[CantorCompact](../InfinitaryCombinatorics/MAD/CantorCompact.lean) 将结论推广到第二可数紧空间。[ConvCoding](../InfinitaryCombinatorics/MAD/ConvCoding.lean) 把任意 Cantor 序列编码成互异有理点，使标签子列的收敛推出原子列的收敛。
+
+对 ω 上包含所有有限集的真理想 J，[ConvFinBW](../InfinitaryCombinatorics/MAD/ConvFinBW.lean) 证明 `CantorFinBW J ↔ conv ≰ₖ J`。失败时有双射见证。遗传版本逐个检验 J 的所有正限制。[ConvPIdeal](../InfinitaryCombinatorics/MAD/ConvPIdeal.lean) 处理反方向，证明对 ω 上的 P-理想 J，有 `J ≰ₖ conv ↔ J 高`。[ConvComparisons](../InfinitaryCombinatorics/MAD/ConvComparisons.lean) 因而得到所有高的可和真理想与 conv 不可比，且 conv 严格低于密度零理想的每个正限制。
+
 ### ConvTrace
 
 [ConvLabels](../InfinitaryCombinatorics/MAD/ConvLabels.lean) → [ConvTrace](../InfinitaryCombinatorics/MAD/ConvTrace.lean)
@@ -1760,6 +1768,14 @@ Use the front construction for the positive-reservoir order, not the dual filter
 [DyadicDensity](../InfinitaryCombinatorics/MAD/DyadicDensity.lean) → [DyadicTransversal](../InfinitaryCombinatorics/MAD/DyadicTransversal.lean) → [DyadicSelection](../InfinitaryCombinatorics/MAD/DyadicSelection.lean) → [DyadicPacking](../InfinitaryCombinatorics/MAD/DyadicPacking.lean) → [DyadicCH](../InfinitaryCombinatorics/MAD/DyadicCH.lean)
 
 [Brendle–Guzmán–Hrušák–Raghavan, §5, Lemmas 63, 65 and the selection step of Lemma 64, Theorem 66(2)](https://arxiv.org/pdf/2206.14936#page=20). Work with the ordinary ideal of asymptotic density zero. At dyadic row n, remove one common pseudounion of old members where possible. A sparse transversal hits all heavy blocks. For finite Canjar selections take one more point than the largest missing complement, including at row zero. Either a permanent blocker is available or a single orthogonal density-zero set contains infinitely many entries of **each** sequence. Under CH this extends any prescribed countably infinite AD seed in that ideal to a tight MAD satisfying the countable block test but neither Canjar nor Shelah–Steprāns. This is the ground construction, not the forcing statement of part (1).
+
+### Positive pseudointersections, positive convergence and the Katětov degree of conv
+
+[PositiveExhaustion](../InfinitaryCombinatorics/MAD/PositiveExhaustion.lean) proves P⁺ for every Fσ ideal. For a lower semicontinuous submeasure φ, the following are equivalent for `Exh(φ)` — P⁺, being Fσ, and the existence of ε > 0 with φ(S) > ε for every positive S. P⁺ concerns positive pseudointersections of decreasing positive sets. The P-ideal property concerns pseudounions of small sets.
+
+[CantorDecisions](../InfinitaryCombinatorics/MAD/CantorDecisions.lean) characterizes ordinary convergence on positive sets in Cantor space by simultaneous decisions of countably many sets. [CantorCompact](../InfinitaryCombinatorics/MAD/CantorCompact.lean) extends positive convergence to second-countable compact spaces. [ConvCoding](../InfinitaryCombinatorics/MAD/ConvCoding.lean) assigns distinct rational labels to any Cantor sequence so that every convergent subsequence of labels recovers a convergent subsequence at the same indices.
+
+For a proper ideal J on ω containing Fin, [ConvFinBW](../InfinitaryCombinatorics/MAD/ConvFinBW.lean) proves `CantorFinBW J ↔ conv ≰ₖ J`. Failure gives a bijective witness. The hereditary test runs over every positive restriction of J. In the opposite direction, [ConvPIdeal](../InfinitaryCombinatorics/MAD/ConvPIdeal.lean) proves that a P-ideal J of this kind is tall exactly when `J ≰ₖ conv`. [ConvComparisons](../InfinitaryCombinatorics/MAD/ConvComparisons.lean) shows that conv is incomparable with every proper tall summable ideal and lies strictly below every positive restriction of density zero.
 
 ### Separate the convergent-sequence ideal from the Sacks trace in the Katětov order
 
