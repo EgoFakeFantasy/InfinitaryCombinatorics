@@ -7643,3 +7643,22 @@ example {L : SetIdeal ℕ} (ad : Admissible L) (tall : Tall L) (pi : PIdeal L)
   ha.width_small_image ad tall pi p X live
 
 end InfinitaryCombinatorics.MADTheory
+
+namespace InfinitaryCombinatorics.MADTheory
+open Set Cardinal SetIdeal Invariants
+
+-- The domains and maps are independent. Only the index answer is common.
+example {I R : Type} {J : I → SetIdeal ℕ} {A : I → Set (Set ℕ)}
+    {Y : I → Set ℕ} {p : I → ℕ → ℕ} {T : R → Set ℕ}
+    (si : #I < pseudoIntersectionNumber) (sr : #R < pseudoIntersectionNumber)
+    (ad : ∀ i, Admissible (J i)) (fs : ∀ i, FSigma (J i))
+    (ha : ∀ i, ADMod (J i) (A i))
+    (center : ∀ i, ∀ s : Set R, s.Finite → Positive (generatedMod (J i) (A i))
+      (Y i ∩ p i ⁻¹' {k | ∀ r ∈ s, k ∈ T r})) :
+    ∃ Z, (∀ r, AlmostSubset Z (T r)) ∧
+      ∀ i, Positive (generatedMod (J i) (A i)) (Y i ∩ p i ⁻¹' Z) := by
+  obtain ⟨Z,_,h⟩ := joint_positive_traces (Y := Y) (p := p) (T := T) (X := univ)
+    si sr ad fs ha (by simpa using center)
+  exact ⟨Z,h⟩
+
+end InfinitaryCombinatorics.MADTheory
