@@ -7589,3 +7589,16 @@ example {ν τ : Cardinal.{0}} (hn : ℵ₀ ≤ ν) (reg : τ.IsRegular) (gap : 
   exact ⟨f,c,hit⟩
 
 end InfinitaryCombinatorics
+
+namespace InfinitaryCombinatorics.MADTheory
+open Set SetIdeal Invariants Cardinal
+
+example {I : Type} (J : I → SetIdeal ℕ) (A : I → Set (Set ℕ))
+    (ad : ∀ i, Admissible (J i)) (fs : ∀ i, FSigma (J i))
+    (ha : ∀ i, ADMod (J i) (A i)) {D : ℕ → Set ℕ} (dec : Antitone D)
+    (pos : ∀ i n, Positive (generatedMod (J i) (A i)) (D n))
+    (size : #I < min dominatingNumber reapingNumber) :
+    TwoDiagonals (fun i => generatedMod (J i) (A i)) D :=
+  two_diagonals dec size fun i => (ha i).diagonal_packets (ad i) (fs i) dec (pos i)
+
+end InfinitaryCombinatorics.MADTheory
