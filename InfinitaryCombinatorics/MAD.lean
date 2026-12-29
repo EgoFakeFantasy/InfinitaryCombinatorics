@@ -132,6 +132,9 @@ import InfinitaryCombinatorics.MAD.IntervalSelection
 import InfinitaryCombinatorics.MAD.ReportStep
 import InfinitaryCombinatorics.MAD.WeightEnvelope
 import InfinitaryCombinatorics.MAD.HistorySelection
+import InfinitaryCombinatorics.MAD.WeightDensity
+import InfinitaryCombinatorics.MAD.PastedSeparation
+import InfinitaryCombinatorics.MAD.PastedRows
 import InfinitaryCombinatorics.MAD.DyadicWidthSpectrum
 import InfinitaryCombinatorics.MAD.NowhereSS
 import InfinitaryCombinatorics.MAD.LaflammeGame
