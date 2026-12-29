@@ -1,5 +1,5 @@
 import InfinitaryCombinatorics.MAD.SupportThreshold
-import InfinitaryCombinatorics.MAD.ModuloRefinement
+import InfinitaryCombinatorics.MAD.ModuloPPlus
 import InfinitaryCombinatorics.MAD.ModuloKatetov
 
 /-!
@@ -7,7 +7,7 @@ import InfinitaryCombinatorics.MAD.ModuloKatetov
 
 Only the traces on Z need to be small in the generated ideal. Each
 output has a finite support there. A bound below the compact partition
-number makes their union countable, so a single positive subset of Z
+number makes their union countable, so a single subset positive for the generated ideal on Z
 meets every one of the outputs in a J-small set.
 -/
 
@@ -22,19 +22,15 @@ theorem supportMod_mono {s t : Set ℕ} (h : s ⊆ t) :
 
 /-- A single diagonal for all traces. Neither topology nor maximality is
 needed once the union of the supports is countable. -/
-theorem ADMod.avoid_countable_support (ha : ADMod J A) (hj : Admissible J)
+theorem ADMod.avoid_countable_support_positive (ha : ADMod J A) (hj : Admissible J)
     (hp : PositivePseudointersections J) (hz : Positive (generatedMod J A) Z)
     (D : P → Set ℕ) (small : ∀ p, (generatedMod J A).Small (· ∈ (D p ∩ Z : Set ℕ)))
     (hc : (⋃ p, supportMod J A (D p ∩ Z)).Countable) :
-    ∃ Y ⊆ Z, Positive J Y ∧ (∀ p, J.Small (· ∈ (Y ∩ D p : Set ℕ))) ∧
+    ∃ Y ⊆ Z, Positive (generatedMod J A) Y ∧ (∀ p, J.Small (· ∈ (Y ∩ D p : Set ℕ))) ∧
       ∀ p, ∀ a ∈ supportMod J A (D p ∩ Z), (Y ∩ a).Finite := by
   let B := ⋃ p, supportMod J A (D p ∩ Z)
   have hB : B ⊆ A := iUnion_subset fun _ _ m => m.1
-  have pos : Positive (generatedMod J B) Z := by
-    intro h
-    obtain ⟨F,hf,hFB,m⟩ := (generatedMod_small J B Z).mp h
-    exact hz ((generatedMod_small J A Z).mpr ⟨F,hf,hFB.trans hB,m⟩)
-  obtain ⟨Y,y,hy,thin⟩ := refine_fin_inter_of_countable hj hp hc pos
+  obtain ⟨Y,y,hy,thin⟩ := refine_generated_positive_of_countable ha hj hp hz hc hB
   refine ⟨Y,y,hy,?_,fun p a m => thin a (mem_iUnion.mpr ⟨p,m⟩)⟩
   intro p
   have sub : Y ∩ D p ⊆ D p ∩ Z := fun _ m => ⟨m.2,y m.1⟩
@@ -46,6 +42,15 @@ theorem ADMod.avoid_countable_support (ha : ADMod J A) (hj : Admissible J)
   rintro ⟨a,m,_⟩
   have mem : a ∈ B := mem_iUnion.mpr ⟨p,supportMod_mono sub m⟩
   exact m.2 (hj.finite_small ((thin a mem).subset (fun _ h => ⟨h.1.1,h.2⟩)))
+
+theorem ADMod.avoid_countable_support (ha : ADMod J A) (hj : Admissible J)
+    (hp : PositivePseudointersections J) (hz : Positive (generatedMod J A) Z)
+    (D : P → Set ℕ) (small : ∀ p, (generatedMod J A).Small (· ∈ (D p ∩ Z : Set ℕ)))
+    (hc : (⋃ p, supportMod J A (D p ∩ Z)).Countable) :
+    ∃ Y ⊆ Z, Positive J Y ∧ (∀ p, J.Small (· ∈ (Y ∩ D p : Set ℕ))) ∧
+      ∀ p, ∀ a ∈ supportMod J A (D p ∩ Z), (Y ∩ a).Finite := by
+  obtain ⟨Y,y,pos,thin,fin⟩ := ha.avoid_countable_support_positive hj hp hz D small hc
+  exact ⟨Y,y,fun h => pos (le_generatedMod J A _ h),thin,fin⟩
 
 /-- Coding restriction on the output side, with the same parameter space. -/
 theorem continuous_trace_code [TopologicalSpace P]
@@ -78,15 +83,15 @@ theorem ADMod.compactPartitionNumber_le_total_support [PolishSpace P]
   · exact supportMod_hit_isGδ hf hd h
   · simp [supportMod,h,IsGδ.empty]
 
-theorem ADMod.avoid_polish [PolishSpace P]
+theorem ADMod.avoid_polish_positive [PolishSpace P]
     (ha : ADMod J A) (hj : Admissible J) (hf : FSigma J)
     (hz : Positive (generatedMod J A) Z)
     (bound : #(supportMod J A Z) < compactPartitionNumber)
     {d : P → ℕ → Bool} (hd : Continuous d)
     (small : ∀ p, (generatedMod J A).Small (· ∈ ({n | d p n = true} ∩ Z : Set ℕ))) :
-    ∃ Y ⊆ Z, Positive J Y ∧ (∀ p, J.Small (· ∈ (Y ∩ {n | d p n = true} : Set ℕ))) ∧
+    ∃ Y ⊆ Z, Positive (generatedMod J A) Y ∧ (∀ p, J.Small (· ∈ (Y ∩ {n | d p n = true} : Set ℕ))) ∧
       ∀ p, ∀ a ∈ supportMod J A ({n | d p n = true} ∩ Z), (Y ∩ a).Finite := by
-  refine ha.avoid_countable_support hj hf.positivePseudointersections hz
+  refine ha.avoid_countable_support_positive hj hf.positivePseudointersections hz
     (fun p => {n | d p n = true}) small ?_
   obtain ⟨c,hc,eq⟩ := continuous_trace_code hd Z
   have hsmall (p : P) : (generatedMod J A).Small (fun n => c p n = true) := by
@@ -102,5 +107,16 @@ theorem ADMod.avoid_polish [PolishSpace P]
     exact supportMod_mono inter_subset_right
   exact bound.not_ge ((ha.compactPartitionNumber_le_total_support hf hc hsmall many).trans
     (mk_le_mk_of_subset sub))
+
+theorem ADMod.avoid_polish [PolishSpace P]
+    (ha : ADMod J A) (hj : Admissible J) (hf : FSigma J)
+    (hz : Positive (generatedMod J A) Z)
+    (bound : #(supportMod J A Z) < compactPartitionNumber)
+    {d : P → ℕ → Bool} (hd : Continuous d)
+    (small : ∀ p, (generatedMod J A).Small (· ∈ ({n | d p n = true} ∩ Z : Set ℕ))) :
+    ∃ Y ⊆ Z, Positive J Y ∧ (∀ p, J.Small (· ∈ (Y ∩ {n | d p n = true} : Set ℕ))) ∧
+      ∀ p, ∀ a ∈ supportMod J A ({n | d p n = true} ∩ Z), (Y ∩ a).Finite := by
+  obtain ⟨Y,y,pos,thin,fin⟩ := ha.avoid_polish_positive hj hf hz bound hd small
+  exact ⟨Y,y,fun h => pos (le_generatedMod J A _ h),thin,fin⟩
 
 end InfinitaryCombinatorics.MADTheory

@@ -6969,3 +6969,24 @@ example {J K : SetIdeal ℕ} {f : ℕ → ℕ} {A : Set (Set ℕ)}
   (ha.katetovMap_analytic_countable_iff hf hk few).mp map
 
 end InfinitaryCombinatorics.MADTheory
+
+namespace InfinitaryCombinatorics.MADTheory
+open SetIdeal Invariants TopologicalSpace
+
+example {J : SetIdeal ℕ} {A : Set (Set ℕ)} (ha : ADMod J A)
+    (hj : Admissible J) (hp : PositivePseudointersections J) :
+    PositivePseudointersections (generatedMod J A) :=
+  ha.generatedMod_pPlus hj hp
+
+-- The parameters may have many outputs. The same Y works for all of them.
+example {P : Type} [TopologicalSpace P] [MetrizableSpace P] [SecondCountableTopology P]
+    {J : SetIdeal ℕ} (hf : FSigma J) (hj : Admissible J) (hp : ∀ D : Set P, IsClosed D → BaireSpace D)
+    {A : Set (Set ℕ)} (ha : ADMod J A) {Z : Set ℕ} (hz : Positive (generatedMod J A) Z)
+    (small : #(supportMod J A Z) < dominatingNumber)
+    {R : Set (P × (ℕ → Bool))} (hr : IsClosed R)
+    (hs : ∀ r ∈ R, (generatedMod J A).Small (· ∈ ({n | r.2 n = true} ∩ Z : Set ℕ))) :
+    ∃ Y ⊆ Z, Positive (generatedMod J A) Y ∧
+      ∀ p d, (p,d) ∈ R → J.Small (· ∈ (Y ∩ {n | d n = true} : Set ℕ)) :=
+  ha.avoid_closed_relation hj hf (.of_closed_baire hp) hz small hr hs
+
+end InfinitaryCombinatorics.MADTheory
