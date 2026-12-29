@@ -7617,3 +7617,17 @@ example {I : Type} (size : #I < pseudoIntersectionNumber)
   ha.positive_pseudo_of_lt_p hj hf size T center
 
 end InfinitaryCombinatorics.MADTheory
+
+namespace InfinitaryCombinatorics.MADTheory
+open Set SetIdeal Invariants Cardinal
+
+example (hp : ℵ₁ < pseudoIntersectionNumber)
+    (hc : 𝔠 = Order.succ (ℵ₁ : Cardinal.{0}))
+    {J : SetIdeal ℕ} {A : Set (Set ℕ)} (ad : Admissible J) (fs : FSigma J)
+    (inf : A.Infinite) (hm : MaximalMod J A) :
+    sigmaK = 𝔠 ∧ #A = 𝔠 := by
+  obtain ⟨sigmaEq,_,_,sizes⟩ :=
+    (omegaOneOrthogonalSelection_of_lt_p hp).continuum_equalities hc
+  exact ⟨sigmaEq,sizes J A ad fs inf hm⟩
+
+end InfinitaryCombinatorics.MADTheory
