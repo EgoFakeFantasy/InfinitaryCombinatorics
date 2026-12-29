@@ -119,6 +119,7 @@ import InfinitaryCombinatorics.MAD.SimultaneousFSigmaSpectrum
 import InfinitaryCombinatorics.MAD.SimultaneousFSigmaStrong
 import InfinitaryCombinatorics.MAD.TraceConeDichotomy
 import InfinitaryCombinatorics.MAD.SelectorFamilies
+import InfinitaryCombinatorics.MAD.SelectorCofinality
 import InfinitaryCombinatorics.MAD.DyadicWidthSpectrum
 import InfinitaryCombinatorics.MAD.NowhereSS
 import InfinitaryCombinatorics.MAD.LaflammeGame
