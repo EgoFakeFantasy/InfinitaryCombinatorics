@@ -6866,4 +6866,12 @@ example : ∃ G : Set (SetIdeal ℕ), #G = 𝔠 ∧ IsAntichain Katetov G ∧
   obtain ⟨ha,ht,hp,_,hw,no,_⟩ := spec J hJ
   exact ⟨ht,hp,no,hp.not_katetov_conv ha ht,(hw.cantorFinBW ha.1).not_conv ha⟩
 
+-- On the Fréchet side a Gδσ presentation is enough for P⁺.
+open scoped ENNReal in
+example {φ : Set ℕ → ℝ≥0∞} (h : IsSubmeasure φ) (hl : LowerSC φ) (hf : Frechet h.exh) :
+    PositivePseudointersections h.exh ↔
+      ∃ H : ℕ → ℕ → Set (ℕ → Bool), (∀ i n, IsOpen (H i n)) ∧
+        codes h.exh = ⋃ i, ⋂ n, H i n :=
+  (h.exh_pPlus_iff_fsigma hl).trans (h.frechet_exh_fsigma_iff_gdelta_sigma hl hf)
+
 end InfinitaryCombinatorics.SetIdeal
