@@ -4,6 +4,8 @@ import InfinitaryCombinatorics.Filters.DisjointPositive
 import InfinitaryCombinatorics.Filters.Summable
 import InfinitaryCombinatorics.Filters.Density
 import InfinitaryCombinatorics.Filters.Borel
+import InfinitaryCombinatorics.Filters.FrechetClassification
+import InfinitaryCombinatorics.Filters.FrechetRepresentation
 import InfinitaryCombinatorics.Filters.TukeyProduct
 import InfinitaryCombinatorics.Filters.UltrafilterNumber
 
