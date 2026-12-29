@@ -7050,3 +7050,22 @@ example {A : Set (Set ℕ)} (ha : ADFamily A) {Z : Set ℕ} (hz : ¬ InIdeal A Z
   fun m => (analytic_predecessors_of_ad ha hz hk an).1.mp m tall
 
 end InfinitaryCombinatorics.MADTheory
+
+namespace InfinitaryCombinatorics.PCF
+universe u
+
+-- For each bounded part of a countable spectrum only local nonstationarity is needed.
+example {I : Type u} {a : I → Cardinal.{u}} {κ : Cardinal.{u}}
+    (hs : ∀ L ≤ κ, L.IsSingular → L.ord.cof = ℵ₁ → (highCountablePp L).Countable)
+    (hi : #I ≤ ℵ₀) (hr : ∀ i, (a i).IsRegular) (hl : ∀ i, ℵ₁ < a i) :
+    {τ | Possible a τ ∧ τ ≤ κ}.Countable :=
+  (quietThrough_of_countable hs).spectrum hi hr hl
+
+-- The same set of rows works for all columns and all possible cofinalities.
+example {X Y : Type u} [Finite Y] {a : X × Y → Cardinal.{u}} {κ : Cardinal.{u}}
+    (h : QuietThrough κ) (many : ¬ (Set.univ : Set X).Countable)
+    (hr : ∀ i, (a i).IsRegular) (hl : ∀ i, ℵ₁ < a i) (hb : ∀ i, a i ≤ κ) :
+    ∃ S : Set X, S.Countable ∧ S.Infinite ∧ ∀ τ, OnSupport a (S ×ˢ Set.univ) τ → τ ≤ κ :=
+  h.countable_rows many hr hl hb
+
+end InfinitaryCombinatorics.PCF

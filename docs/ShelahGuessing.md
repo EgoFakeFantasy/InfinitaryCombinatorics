@@ -106,3 +106,33 @@ The meeting tables below use ordinary subsets of ℕ. They do not identify the c
 - [CompleteSSH](../InfinitaryCombinatorics/MAD/CompleteSSH.lean). Fix θ < 𝔟. If H(θ,κ) holds for every 𝔟 ≤ κ < 𝔰, each countable infinite AD seed extends to a completely separable MAD of size 𝔠. In particular SSH, or just its countable covering formula, suffices when ℵ₁ < 𝔟. No upper bound on 𝔰 is required. / 固定 θ < 𝔟。只要每个 𝔟 ≤ κ < 𝔰 都满足 H(θ,κ)，每个可数无限 AD 族都可扩张为大小 𝔠 的完全可分 MAD 族。特别地，当 ℵ₁ < 𝔟 时，SSH 或仅其可数覆盖公式就够了，无需给出 𝔰 的上界。
 
 Under SSH, failure of such an extension forces 𝔟 = ℵ₁, 𝔞 < 𝔰, 𝔰 ≥ ℵ_(ω+1) and failure of P(𝔟,𝔰). This implication does not assert that failure is consistent. / 若在 SSH 下扩张失败，则必有 𝔟 = ℵ₁、𝔞 < 𝔰、𝔰 ≥ ℵ_(ω+1) 且 P(𝔟,𝔰) 失败。该逆否方向未断言这种失败的一致性。
+
+## Countable spectra and stationary high points / 可数乘积的谱与高伪幂驻集
+
+[Club thinning](../InfinitaryCombinatorics/PCF/CountablePcfClub.lean) · [Spectrum](../InfinitaryCombinatorics/PCF/CountablePcfObstruction.lean) · [Generators](../InfinitaryCombinatorics/PCF/CountablePcfGenerators.lean) · [Finite columns](../InfinitaryCombinatorics/PCF/FiniteColumnThinning.lean)
+
+For a countable family of regular cardinals above ℵ₁, an uncountable part
+of its PCF spectrum at or below κ forces a singular L ≤ κ of cofinality ℵ₁
+with stationarily many singular μ < L of cofinality ω satisfying pp(μ) > L.
+Stationarity is taken on the initial ordinal of L. `QuietThrough κ` excludes
+these stationary sets. SSH at countable cofinality below κ suffices, as does
+countability of each exceptional set. Neither an exponent bound on the factors
+nor a bound by the first fixed point is required.
+
+对任意可数个大于 ℵ₁ 的正则基数，若其 PCF 谱中不超过 κ 的部分不可数，
+则在某个共尾数为 ℵ₁ 的奇异基数 L ≤ κ 处，满足 cf(μ) = ω 且 pp(μ) > L
+的奇异基数 μ < L 在 L 的初始序数中成驻集。`QuietThrough κ` 排除这些驻集。
+只需在 κ 以下的可数共尾数奇异基数处假设 SSH，或要求各例外集可数。
+不需要指数下界或首个不动点限制。
+
+Under this local assumption `QuietThrough.countable_generators` gives an
+inclusion-cofinal countable family in the cut ideal at κ⁺. For a finite
+number of columns with regular entries in (ℵ₁, κ], `QuietThrough.finite_columns`
+retains uncountably many rows on which every countably supported cofinality
+is at most κ. `QuietThrough.countable_rows` extracts one countably infinite
+rectangle with this bound on its entire spectrum.
+
+在该局部假设下，κ⁺ 处的截断理想有可数个按包含关系共尾的生成集。
+对每项为 (ℵ₁, κ] 内正则基数的有限多列，能同时保留不可数多行，
+使任意可数支撑上的可能共尾数都不超过 κ。再取可数无限多行，
+就得到整个谱都受此界控制的子矩阵。
