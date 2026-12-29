@@ -71,6 +71,7 @@ import InfinitaryCombinatorics.MAD.StationarySSH
 import InfinitaryCombinatorics.MAD.CompleteLocalCovers
 import InfinitaryCombinatorics.MAD.FirstLimitPlate
 import InfinitaryCombinatorics.MAD.CompleteSingularGuesses
+import InfinitaryCombinatorics.MAD.CriticalObstruction
 import InfinitaryCombinatorics.MAD.CompleteInitialSegment
 import InfinitaryCombinatorics.MAD.NoPEnvelope
 import InfinitaryCombinatorics.MAD.RandomVersusMiller
