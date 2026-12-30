@@ -7676,3 +7676,14 @@ example {I : Type} [Nonempty I] {J : I → SetIdeal ℕ}
   exact ⟨A,mad,num,all,other⟩
 
 end InfinitaryCombinatorics.MADTheory
+
+namespace InfinitaryCombinatorics.MADTheory.ShelahPlate
+open Set Cardinal Invariants PCF
+
+example (b : ℵ₁ < boundingNumber)
+    (ok : ∀ χ < R0.splittingNumber, χ.IsSingular → χ.ord.cof = ℵ₁ → ¬ LowerCoverGap χ)
+    {B : Set (Set ℕ)} (hb : R0.AlmostDisjoint B) (hc : B.Countable) :
+    ∃ A, B ⊆ A ∧ CompletelySeparable A ∧ MAD A ∧ #A = 𝔠 :=
+  extension_of_critical_meeting b (fun χ lt hs cf gap => (ok χ lt hs cf gap).elim) hb hc
+
+end InfinitaryCombinatorics.MADTheory.ShelahPlate
