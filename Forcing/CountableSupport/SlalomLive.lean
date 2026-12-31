@@ -22,14 +22,15 @@ variable {α β γ B R C S δ F K N X E L A τ a m y₀ : M.Domain} {U : M.Domai
 local_alias "later" => extension_l M zf B R B U
 local_alias "atRow" => Miller.CheckedAt Z Property ω Y₀ b
 
-variable (M : Structure.{u}) in
+variable (M)
 set_predicate Live_d / live_m (ω B D V H q g) in M :=
   ⟪∀ t ∈ B, cmp_sat_l(D,V,D,q,t) → ∀ k ∈ ω, ∃ r ∈ D,
     entry_sat_l(r,q,V) ∧ entry_sat_l(r,t,V) ∧ hit_sat_l(H,k,r,g)⟫
 
-variable (M : Structure.{u}) in
 set_predicate Initial_d / initial_m (V H p g k r) in M :=
   ⟪entry_sat_l(r,p,V) ∧ hit_sat_l(H,k,r,g)⟫
+
+variable {M}
 
 /-- Densely below p there is a ground predictor that works for
 every finite length and every compatible condition of the prefix. -/

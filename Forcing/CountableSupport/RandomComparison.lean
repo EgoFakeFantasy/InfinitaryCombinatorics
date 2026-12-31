@@ -1,4 +1,5 @@
 import RandomOver
+import RandomAbsolute
 
 /-! Comparing old tests and reading a new test in a member-full extension. -/
 namespace InfinitaryCombinatorics.CountableSupport

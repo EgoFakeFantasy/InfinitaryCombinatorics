@@ -1,4 +1,4 @@
-import BoundCutoff
+import BoundTable
 
 /-! A single ground table for a proposed new bound on a checked family. -/
 namespace InfinitaryCombinatorics.CountableSupport
@@ -13,7 +13,6 @@ local_alias "kp" => ZF.modelsKP (ZFC.models_zf_l Z)
 
 
 namespace WeakBounding
-open YesMetaZFC.SetTheory.Combinatorics
 variable {w X N b B R D V F K H G L p f g k n δ γ α : M.Domain}
 
 variable {U : M.Domain → Prop}

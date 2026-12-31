@@ -1,4 +1,5 @@
 import SacksUnion
+import BinaryFront
 
 /-! The internal transition and answer tables for a Sacks fusion. -/
 namespace InfinitaryCombinatorics.CountableSupport

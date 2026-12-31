@@ -1,4 +1,5 @@
 import HullLarger
+import HullSchedule
 
 /-! Construct all nine auxiliary cardinals under only the target hypotheses. -/
 namespace InfinitaryCombinatorics.CountableSupport

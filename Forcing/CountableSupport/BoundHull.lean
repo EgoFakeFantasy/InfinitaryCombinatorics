@@ -1,4 +1,5 @@
 import BoundSelectors
+import HullDecode
 
 /-! Ground traces of the two choices in a generic prefix extension. -/
 namespace InfinitaryCombinatorics.CountableSupport

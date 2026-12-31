@@ -1,4 +1,6 @@
 import PreliminaryBand
+import ConeFour
+import PreliminaryCover
 
 /-! Recover all three ground indices from data in arbitrary generic extensions. -/
 namespace InfinitaryCombinatorics.CountableSupport

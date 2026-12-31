@@ -14,27 +14,24 @@ local_alias "kp" => ZF.modelsKP (ZFC.models_zf_l Z)
 
 namespace RowQuotient
 
+variable (M)
 /- A request is just a finite set of positive bits. This avoids
 choosing values at positions outside the proposed homogeneous set.
 T relates a candidate q to its possible continuation sets C. -/
-variable (M : Structure.{u}) in
 set_predicate Covers_d / covers_m (V H p Z₀ q) in M :=
   ⟪entry_sat_l(q, p, V) ∧ ∀ i ∈ Z₀, entry_sat_l(i, q, H)⟫
 
-variable (M : Structure.{u}) in
 set_predicate Match_d / match_m (A Q V H p T W Z₀) in M :=
   ⟪(∃ q ∈ Q, covers_sat_l(V, H, p, Z₀, q)) →
     ∃ q ∈ Q, covers_sat_l(V, H, p, Z₀, q) ∧ ∃ C ∈ A, entry_sat_l(q, C, T) ∧ W ⊆ C⟫
 
-variable (M : Structure.{u}) in
 set_predicate Pool_d / pool_m (A Q V H p T L) in M :=
   ⟪∃ W ∈ A, ∀ Z₀ ∈ L, match_sat_l(A, Q, V, H, p, T, W, Z₀)⟫
 
-variable (M : Structure.{u}) in
 set_predicate Window_d / window_m (A Q V H p T n W) in M :=
   ⟪∀ Z₀, Z₀ ⊆ n → match_sat_l(A, Q, V, H, p, T, W, Z₀)⟫
 
-variable {ω A Q V H p T : M.Domain}
+variable {M} {ω A Q V H p T : M.Domain}
 
 theorem narrow {W X U} (good : Match_d M A Q V H p T W U) (sub : M.MemberSubset X W) :
     Match_d M A Q V H p T X U := by

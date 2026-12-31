@@ -1,4 +1,5 @@
 import CategoryTrace
+import TraceMeeting
 
 /-! One old witness for all rows, obtained in the given generic. -/
 namespace InfinitaryCombinatorics.CountableSupport

@@ -15,19 +15,21 @@ namespace Miller
 open YesMetaZFC.SetTheory.Descriptive
 variable {ω A T S : M.Domain}
 
-variable (I : kpair_convention_l.Interpretation M) in
+variable (I : kpair_convention_l.Interpretation M)
 set_predicate Forecast_d / forecast_m (ω A N H P Y) in M using I :=
   ⟪∃ t ∈ P, split_sat_l(ω, P, t) ∧ predict_sat_l(ω, A, N, H, P, t, Y)⟫
 
-variable (M : Structure.{u}) in
+variable (M)
 set_predicate Colour_d / colour_m (A H C x Q) in M :=
   ⟪(x ∈ C → mark_sat_l(A, H, x, Q)) ∧ (¬ x ∈ C → off_sat_l(A, H, x, Q))⟫
 
-variable (M : Structure.{u}) in
 set_predicate Block_d / block_m (A H B C k i Q) in M :=
   ⟪∀ x ∈ B, k ∈ x → ¬ i ∈ x → colour_sat_l(A, H, C, x, Q)⟫
 
-variable (I : kpair_convention_l.Interpretation M) in
+set_predicate Beyond_d / beyond_m (k x) in M := ⟪k ∈ x⟫
+
+variable {M}
+
 set_predicate Preferred_d / preferred_m (ω A N H B C P t k) in M using I :=
   ⟪t ∈ P ∧ split_sat_l(ω, P, t) ∧
     ∀ i ∈ ω, ∃ m ∈ ω, i ∈ m ∧ ∃ w ∈ P, fseq_end_sat_l(ω, w, t, m) ∧
@@ -73,9 +75,6 @@ structure Reservoir (I : kpair_convention_l.Interpretation M) (ω D : M.Domain) 
     ∃ X, M.mem X D ∧ M.MemberSubset X B ∧ (∀ z, M.mem z X → M.mem k z) ∧
       ∀ b, M.mem b ω → ∃ x, M.mem x ω ∧ M.mem b x ∧
         ∀ z, M.mem z X → M.mem x z → ∀ a, Entry_d M x a f → M.mem a z
-
-variable (M : Structure.{u}) in
-set_predicate Beyond_d / beyond_m (k x) in M := ⟪k ∈ x⟫
 
 theorem sparse_tail (hw : M.IsOmega ω) (big : InfiniteReal_d M ω B) {k f} (hk : M.mem k ω)
     (fn : M.IsSetFunctionFromTo pairs f ω ω) :

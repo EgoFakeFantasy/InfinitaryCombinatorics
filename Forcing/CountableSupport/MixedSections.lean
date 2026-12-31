@@ -1,4 +1,5 @@
-import MixedColumn
+import BookkeepingSections
+import MixedFrame
 
 /-! Identify the exact stock in the prefix by uniqueness of the scheduled name. Every member of the new family occurs in its image. -/
 namespace InfinitaryCombinatorics.CountableSupport

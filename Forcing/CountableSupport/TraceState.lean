@@ -1,4 +1,5 @@
 import TraceSchedule
+import QuotientStep
 
 namespace InfinitaryCombinatorics.CountableSupport
 
@@ -14,14 +15,13 @@ namespace RowQuotient
 
 open YesMetaZFC.SetTheory.Internal
 
-variable (I : kpair_convention_l.Interpretation M) in
+variable (I : kpair_convention_l.Interpretation M)
 set_predicate TraceInterval_d / traceInterval_m (α B R b D V N W) in M using I :=
   ⟪∀ p τ K, traceMaster_sat_l(B, R, N, W, p) → row_quot_sat_l(α, B, b, D, N, K) →
     name_sat_l(B, τ) → mem_force_sat_l(B, R, B, p, τ, K) →
     ∃ q, traceMaster_sat_l(D, V, N, W, q) ∧ Formula.satisfies_isRestriction_iff(p, q, α) ∧
       row_quot_lower_sat_l(α, B, R, b, D, V, N, τ, p, q)⟫
 
-variable (I : kpair_convention_l.Interpretation M) in
 set_predicate TraceState_d / traceState_m (F T b D N A W i y) in M using I :=
   ⟪∃ α B R m τ, entry_sat_l(i, α, A) ∧ entry_sat_l(α, B, F) ∧ entry_sat_l(α, R, T) ∧
     row_pr_state_sat_l(α, B, R, b, D, N, y) ∧ kpair_sat_l(y, m, τ) ∧ traceMaster_sat_l(B, R, N, W, m)⟫

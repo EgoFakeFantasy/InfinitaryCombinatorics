@@ -1,4 +1,5 @@
 import WidthSupport
+import InternalTukey
 
 /-! Actual internal Tukey morphisms, one via finite words,
 the other via singletons on the increasing positive support. -/

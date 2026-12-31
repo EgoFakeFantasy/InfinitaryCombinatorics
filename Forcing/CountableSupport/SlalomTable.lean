@@ -1,5 +1,5 @@
-import SlalomPrefix
-import BoundPrediction
+import BoundTable
+import SlalomBudget
 
 /-! Restrict the existing name tables to arbitrary ground finite alphabets. -/
 namespace InfinitaryCombinatorics.CountableSupport

@@ -1,5 +1,5 @@
-import WidthMaps
 import YesMetaZFC.SetTheory.Combinatorics.IntervalWindow
+import CanonicalNames
 
 /-! Regroup coordinates to compare localization systems of different widths. -/
 namespace InfinitaryCombinatorics.CountableSupport

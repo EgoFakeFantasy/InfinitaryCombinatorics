@@ -23,12 +23,11 @@ local_alias "ord" => Order pairs ω B S A T b
 
 variable {D X L : M.Domain}
 
-variable (I : kpair_convention_l.Interpretation M) in
+variable (I : kpair_convention_l.Interpretation M)
 set_predicate Handles_d / handles_m (A n p D q) in M using I :=
   ⟪q ∈ A ∧ keeps_sat_l(n,p,q) ∧ ∀ s ∈ q,
     Formula.satisfies_isSequenceOfLength_iff(s,n) → ∃ d, Laver.covers_sat_l(A,s,q,D,d)⟫
 
-variable (I : kpair_convention_l.Interpretation M) in
 set_predicate Partial_d / partial_m (A n p D X) in M using I :=
   ⟪(∀ s ∈ X, s ∈ p ∧ Formula.satisfies_isSequenceOfLength_iff(s,n)) →
     ∃ q ∈ A, keeps_sat_l(n,p,q) ∧ ∀ s ∈ X, ∃ d, Laver.covers_sat_l(A,s,q,D,d)⟫
@@ -81,16 +80,13 @@ theoremₛ handles (hw : M.IsOmega ω) (pos : ord) (hp : M.mem p A) (hn : M.mem 
   obtain_dep ⟨q,hq,kq,above⟩ := graft Z hw pos hu hr.1 sr ls (fun t ht => ((cut t).mp (rv t ht)).1)
   exact ⟨q,hq,kq,r,hr.1,rd,above⟩
 
-variable (I : kpair_convention_l.Interpretation M) in
 set_predicate Fork_d / fork_m (ω B p s k) in M using I :=
   ⟪∃ t ∈ p, s ⊆ t ∧ (∃ m ∈ k, Formula.satisfies_isSequenceOfLength_iff(t,m)) ∧
     ∀ a ∈ B, ∃ v ∈ p, fseq_end_sat_l(ω,v,t,a)⟫
 
-variable (I : kpair_convention_l.Interpretation M) in
 set_predicate Raise_d / raise_m (ω B p n k) in M using I :=
   ⟪n ∈ k ∧ ∀ s ∈ p, Formula.satisfies_isSequenceOfLength_iff(s,n) → fork_sat_l(ω,B,p,s,k)⟫
 
-variable (I : kpair_convention_l.Interpretation M) in
 set_predicate Heights_d / heights_m (ω B p n X) in M using I :=
   ⟪X ⊆ p → ∃ k ∈ ω, n ∈ k ∧ ∀ s ∈ X, fork_sat_l(ω,B,p,s,k)⟫
 

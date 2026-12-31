@@ -1,7 +1,7 @@
 import SilverSplitter
-import BinaryValues
 import FiniteReading
-import Reaping
+import SplitTransport
+import BinaryProper
 
 /-! A single later Silver coordinate splits even a new small family at the limit. -/
 namespace InfinitaryCombinatorics.CountableSupport

@@ -1,4 +1,6 @@
 import SubmatrixRules
+import MatrixTail
+import SuborderClosure
 
 /-! Build a fixed operation for a definable family of small-set requests. -/
 namespace InfinitaryCombinatorics.CountableSupport

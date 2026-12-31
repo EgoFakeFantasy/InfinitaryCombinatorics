@@ -1,4 +1,5 @@
 import RestrictedRandomTail
+import HullCounting
 
 /-! Only countably many tail complements per prescribed code are needed besides the clopens. -/
 namespace InfinitaryCombinatorics.CountableSupport
@@ -30,12 +31,10 @@ local_alias "large" => extension_l M zf D V D Ω
 variable {A' B' R' V' C' D' P' Q' S' T' F' G' X' Y' N' : M.Domain}
 local_alias "prod" => M.IsCartesianProduct pairs
 local_alias "fin" => Finite_d pairs
-open FilterZF Stem.Limit
+open FilterZF
 local_alias "mark" => Bounding.Mark_d M
 local_alias "key" => Matrix.Triple_d M
 local_alias "word" => Stem.Sequence pairs
-open Prediction
-open DiagramCodes InternalRelation
 open CantorMass
 theoremₛ basis (hw : M.IsOmega w) (py : M.IsPowerSetOf T w)
     (alpha : RandomCode.Alphabet_d pairs w E)

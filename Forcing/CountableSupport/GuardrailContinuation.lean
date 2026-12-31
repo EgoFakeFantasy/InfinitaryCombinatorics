@@ -1,4 +1,5 @@
 import GuardrailRecord
+import GuardrailLedger
 
 /-! The successor rule is needed only on the prefixes that already implement the same specification. -/
 namespace InfinitaryCombinatorics.CountableSupport

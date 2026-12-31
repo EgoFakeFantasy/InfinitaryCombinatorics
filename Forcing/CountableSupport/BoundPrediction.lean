@@ -16,13 +16,14 @@ namespace Bounding
 
 variable {ω W D V b p q r s f g h i j x y n k H Y : M.Domain}
 
-variable (M : Structure.{u}) in
+variable (M)
 set_predicate Step_d / step_m (ω V H i p q) in M :=
   ⟪entry_sat_l(q,p,V) ∧ answers_sat_l(ω,H,i,q)⟫
 
-variable (M : Structure.{u}) in
 set_predicate Chosen_d / chosen_m (F H i x) in M :=
   ⟪∃ j q, Formula.satisfies_isSuccessor_iff(j,i) ∧ entry_sat_l(j,q,F) ∧ mark_sat_l(H,i,x,q)⟫
+
+variable {M}
 
 /-- Make one internal descending sequence and a real whose every
 finite restriction can be realized below the starting condition. -/

@@ -1,4 +1,5 @@
 import BoundSerial
+import CheckedZero
 
 /-! The proper countable-support bounding theorem throughout the internal history. -/
 namespace InfinitaryCombinatorics.CountableSupport

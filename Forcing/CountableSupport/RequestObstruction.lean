@@ -1,4 +1,5 @@
 import RequestGraph
+import RequestDensity
 
 namespace InfinitaryCombinatorics.CountableSupport
 

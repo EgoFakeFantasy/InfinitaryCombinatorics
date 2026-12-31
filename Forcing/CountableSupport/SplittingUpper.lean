@@ -10,23 +10,23 @@ local_alias "zf" => ZFC.models_zf_l Z
 local_alias "pairs" => kpair_interpretation_l M (And.left Z) (KP.exists_pair (ZF.modelsKP zf))
 local_alias "kp" => ZF.modelsKP (ZFC.models_zf_l Z)
 
-variable (M : Structure.{u}) in
+variable (M)
 set_predicate Skip_d / skip_m (g x y) in M :=
   ⟪x ∈ y ∧ (∀ u, entry_sat_l(x, u, g) → u ∈ y ∧ (∀ v, entry_sat_l(u, v, g) → v ∈ y))⟫
 
-variable (M : Structure.{u}) in
 set_predicate Advance_d / advance_m (g i x y) in M :=
   ⟪i ∈ y ∧ skip_sat_l(g, x, y)⟫
 
-variable (M : Structure.{u}) in
 set_predicate Stripe_d / stripe_m (g S a) in M :=
   ⟪∃ i x u, entry_sat_l(i, x, S) ∧ entry_sat_l(x, u, g) ∧ x ∈ a ∧ a ∈ u⟫
 
-variable (M : Structure.{u}) in
 set_predicate Split_d / split_m (w Y X) in M :=
   ⟪∀ n ∈ w, (∃ a ∈ Y, n ∈ a ∧ a ∈ X) ∧ (∃ b ∈ Y, n ∈ b ∧ ¬ b ∈ X)⟫
 
-variable (I : kpair_convention_l.Interpretation M) in
+set_predicate InfiniteReal_d / infiniteReal_m (w Y) in M :=
+  ⟪Y ⊆ w ∧ (∀ n ∈ w, ∃ m ∈ Y, n ∈ m)⟫
+
+variable {M} (I : kpair_convention_l.Interpretation M)
 set_predicate Cutter_d / cutter_m (w g X) in M using I :=
   ⟪X ⊆ w ∧ ∀ f Y, Formula.satisfies_isFunctionFromTo_iff(f, w, w) →
     strict_sat_l(w, f, g) → (∀ i v, entry_sat_l(i, v, f) → i ∈ v ∧ v ∈ Y) → split_sat_l(w, Y, X)⟫
@@ -134,11 +134,6 @@ theorem cutter (hw : M.IsOmega w) (fn : M.IsSetFunctionFromTo pairs g w w) :
   · have tx := ((gap j i y x ji jy ix).2 t yt).1
     exact no (tb t (tb x (tb u bu x ux) t tx) b bt)
 
-variable (M : Structure.{u}) in
-set_predicate InfiniteReal_d / infiniteReal_m (w Y) in M :=
-  ⟪Y ⊆ w ∧ (∀ n ∈ w, ∃ m ∈ Y, n ∈ m)⟫
-
-variable (I : kpair_convention_l.Interpretation M) in
 set_predicate LaterPoint_d / laterPoint_m (w Y f) in M using I :=
   ⟪Formula.satisfies_isFunctionFromTo_iff(f, w, w) ∧
     (∀ i v, entry_sat_l(i, v, f) → i ∈ v ∧ v ∈ Y)⟫

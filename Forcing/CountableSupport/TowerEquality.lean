@@ -1,4 +1,5 @@
 import TowerAsymmetric
+import TowerGap
 
 /-! The pseudointersection and tower numbers agree in ZFC.
 

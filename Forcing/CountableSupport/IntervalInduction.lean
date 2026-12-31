@@ -1,4 +1,4 @@
-import EnrichedThread
+import FamilyReading
 
 /-! Composition and transfinite induction for strengthened masters. -/
 namespace InfinitaryCombinatorics.CountableSupport

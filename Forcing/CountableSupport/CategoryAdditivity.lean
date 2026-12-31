@@ -1,4 +1,5 @@
 import CategoryResponse
+import CategoryExistence
 
 /-! The additivity identity for category, including the lower bound. -/
 namespace InfinitaryCombinatorics.CountableSupport

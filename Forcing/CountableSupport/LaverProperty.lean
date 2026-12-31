@@ -1,6 +1,6 @@
 import LaverCapture
-import LaverProper
 import SlalomSentence
+import WeakIteration
 
 /-! Object-theory Laver property for Laver forcing and its iterations. -/
 namespace InfinitaryCombinatorics.CountableSupport

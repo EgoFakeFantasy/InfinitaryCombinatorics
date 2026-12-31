@@ -1,4 +1,5 @@
 import RandomInitial
+import RandomSafe
 
 /-! The single-step master theorem for countable sequences of random tests. -/
 namespace InfinitaryCombinatorics.CountableSupport

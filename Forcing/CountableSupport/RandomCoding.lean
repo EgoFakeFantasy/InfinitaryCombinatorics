@@ -1,4 +1,4 @@
-import RandomComparison
+import RandomOver
 
 /-! The random-test characterization in the object calculus. -/
 namespace InfinitaryCombinatorics.CountableSupport

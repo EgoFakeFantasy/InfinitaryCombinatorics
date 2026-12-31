@@ -1,5 +1,4 @@
 import SplitReadSeed
-import RequestGraph
 
 /-! One internal schedule for masterhood and splitting. -/
 namespace InfinitaryCombinatorics.CountableSupport

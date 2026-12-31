@@ -1,5 +1,5 @@
 import NaturalPrefix
-import ClassicalModels
+import PrefixContinuum
 
 /-! In the ED iteration, every family smaller than the cofinality
 of the length in the final extension is avoided by one function.

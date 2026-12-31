@@ -1,5 +1,4 @@
 import StemCentered
-import ChainResult
 
 /-! The σ-centered prefix theorem and its application to the covering number of the null ideal. -/
 namespace InfinitaryCombinatorics.CountableSupport

@@ -1,4 +1,5 @@
 import CategoryWords
+import StemAgreement
 
 /-! An explicit Cohen projection for the two high-tail forcings. -/
 namespace InfinitaryCombinatorics.CountableSupport
@@ -18,14 +19,15 @@ variable {w θ U Q O I N z d l h g c κ A C L B S D V T X Y R E J F K H G i j k 
 open Stem Localization
 variable {C₁ R₁ : BinarySchema 1}
 
-variable (M : Structure.{u}) (R₁ : BinarySchema 1) in
+section
+variable (M : Structure.{u}) (R₁ : BinarySchema 1)
 set_predicate Paint_d / paint_m (w F h t i a) in M using R₁ :=
   ⟪(∃ x, entry_sat_l(i,x,t) ∧ entry_sat_l(a,x,h)) ∧
     ∀ v, kpair_sat_l(v,i,a) → ∀ f ∈ F, binary_pred_anchor_l(rowₛ[w],v,f,w)⟫
 
-variable (M : Structure.{u}) (R₁ : BinarySchema 1) in
 set_predicate Fill_d / fill_m (w F h t s n i a) in M using R₁ :=
   ⟪entry_sat_l(i,a,s) ∨ (¬ i ∈ n ∧ paint_sat_l(w,F,h,t,i,a))⟫
+end
 
 variable (M : Structure.{u}) in
 set_predicate Projects_d / projects_m (S D h k q) in M :=

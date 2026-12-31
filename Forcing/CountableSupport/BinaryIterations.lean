@@ -21,24 +21,21 @@ set_predicate Two_d / two_m (B) in M :=
   ⟪∃ o i, Formula.satisfies_isEmpty_iff(o) ∧ Formula.satisfies_isSuccessor_iff(i,o) ∧
     Formula.satisfies_isSuccessor_iff(B,i)⟫
 
-variable (I : kpair_convention_l.Interpretation M) in
+variable (I : kpair_convention_l.Interpretation M)
 set_predicate Perfect_d / perfect_m (ω B S p) in M using I :=
   ⟪two_sat_l(B) ∧ fseq_space_sat_l(ω,B,S) ∧ tree_sat_l(S,p) ∧
     (∃ o ∈ p, Formula.satisfies_isEmpty_iff(o)) ∧
     ∀ t ∈ p, ∃ u ∈ p, t ⊆ u ∧ ∀ a ∈ B, ∃ v ∈ p, fseq_end_sat_l(ω,v,u,a)⟫
 
-variable (I : kpair_convention_l.Interpretation M) in
 set_predicate Uniform_d / uniform_m (ω B p) in M using I :=
   ⟪∀ n ∈ ω, ∀ s ∈ p, ∀ t ∈ p,
     Formula.satisfies_isSequenceOfLength_iff(s,n) →
     Formula.satisfies_isSequenceOfLength_iff(t,n) →
     ∀ a ∈ B, (∃ v ∈ p, fseq_end_sat_l(ω,v,s,a)) → ∃ u ∈ p, fseq_end_sat_l(ω,u,t,a)⟫
 
-variable (I : kpair_convention_l.Interpretation M) in
 set_predicate Sacks_d / sacks_m (ω S p) in M using I :=
   ⟪∃ B, Perfect_d(ω,B,S,p)⟫
 
-variable (I : kpair_convention_l.Interpretation M) in
 set_predicate Silver_d / silver_m (ω S p) in M using I :=
   ⟪∃ B, Perfect_d(ω,B,S,p) ∧ Uniform_d(ω,B,p)⟫
 

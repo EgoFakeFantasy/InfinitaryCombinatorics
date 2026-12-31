@@ -1,4 +1,6 @@
 import CantorImage
+import SlalomSize
+import MadBlockImage
 
 /-! A cover by closed null sets from the Laver property alone. -/
 namespace InfinitaryCombinatorics.CountableSupport

@@ -1,4 +1,6 @@
 import GuardrailSeparate
+import SubmatrixRules
+import HullCounting
 
 /-! Compress a partial assignment into a table on the traces. -/
 namespace InfinitaryCombinatorics.CountableSupport

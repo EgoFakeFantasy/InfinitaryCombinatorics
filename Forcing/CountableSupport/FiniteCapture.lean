@@ -44,14 +44,15 @@ theoremₛ binary_capture (hw : M.IsOmega ω) {B S silver}
   obtain_dep ⟨Y,fin,ye,_,hit⟩ := meet E (sub E ((ins E).mpr (.inl he))) dense
   exact ⟨Y,fin,ye,hit⟩
 
-variable (M : Structure.{u}) in
+variable (M)
 set_predicate Answers_d / answers_m (ω H i q) in M :=
   ⟪∃ x ∈ ω, mark_sat_l(H,i,x,q)⟫
 
-variable (M : Structure.{u}) in
 set_predicate Ceiling_d / ceiling_m (D V H q i y) in M :=
   ⟪∀ r ∈ D, entry_sat_l(r,q,V) → ∃ t ∈ D, entry_sat_l(t,r,V) ∧
     ∃ x ∈ y, mark_sat_l(H,i,x,t)⟫
+
+variable {M}
 
 theoremₛ ceiling (hw : M.IsOmega ω) (T : Table M ω D V H) (fin : Finite_d pairs ω Y)
     (answers : ∀ p, M.mem p Y → M.mem p D ∧ Answers_d M ω H i p)

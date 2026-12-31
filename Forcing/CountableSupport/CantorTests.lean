@@ -26,14 +26,15 @@ set_predicate Test_d / test_m (w P f F) in M using J :=
     ∀ i U, entry_sat_l(i,U,F) → clopen_sat_l(w,P,U) ∧
       ∀ k, entry_sat_l(i,k,f) → tiny_sat_l(w,k,U)⟫
 
-variable (M : Structure.{u}) in
+variable (M)
 set_predicate Payment_d / payment_m (w P H i C) in M :=
   ⟪∃ j R S, Formula.satisfies_isSuccessor_iff(j,i) ∧ entry_sat_l(i,R,H) ∧
     entry_sat_l(j,S,H) ∧ move_sat_l(w,P,i,R,S,C)⟫
 
-variable (M : Structure.{u}) in
 set_predicate Infinitely_d / infinitely_m (w F X) in M :=
   ⟪∀ x ∈ X, ∀ k ∈ w, tail_sat_l(w,F,k,x)⟫
+
+variable {M}
 
 /-- A clopen limsup cover with any prescribed sequence of precision
 exponents. Neither monotonicity nor divergence is needed here. -/

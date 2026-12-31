@@ -1,4 +1,6 @@
 import SacksFrames
+import BinaryFusion
+import PPointPlay
 
 /-! Selection and fusion for one fixed side of a Sacks name. -/
 namespace InfinitaryCombinatorics.CountableSupport

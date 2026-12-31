@@ -1,4 +1,4 @@
-import WeakIteration
+import MillerSuccessor
 
 /-! Generic object-level transfer for two checked parameters in support iterations. -/
 namespace InfinitaryCombinatorics.CountableSupport
@@ -11,21 +11,17 @@ local_alias "zf" => ZFC.models_zf_l Z
 local_alias "pairs" => kpair_interpretation_l M (And.left Z) (KP.exists_pair (ZF.modelsKP zf))
 local_alias "kp" => ZF.modelsKP (ZFC.models_zf_l Z)
 
-
 namespace CheckedLaw
 variable {w X b D V F K δ γ : M.Domain}
 variable (θ : UnarySchema 2) (ψ : BinarySchema 0)
 
-section
-variable (cs : Bool)
+variable (cs : Bool) (χ : BinarySchema 0)
 
 section
-variable (χ : BinarySchema 0)
-
+variable (M : Structure.{u})
 /- The formula defining the ground tests need not agree with the
 property of their images. In particular the ground reals are no
 longer all the reals after a real-adding step. -/
-variable (M : Structure.{u}) in
 set_predicate Between_d / between_m () bound in M :=
   ⟪∀ ω W b δ F K i D V w x, Formula.satisfies_isOmega_iff(ω) →
     binary_pred_anchor_l[χ] (rowₛ[],ω,W,ω) →
@@ -34,12 +30,31 @@ set_predicate Between_d / between_m () bound in M :=
     check_sat_l(b,ω,w) → check_sat_l(b,W,x) →
     force_all_anchor_sat_l[⟨ψ.code.erase,ψ.code.closed⟩] (rowₛ[x,w],D,V,D)⟫
 
-noncomputable def between : Sentence :=
-  ⟨between_m θ ψ cs χ,between_m_freeClosed _ _ _ _⟩
+set_predicate AtStages_d / atStages_m () bound in M :=
+  ⟪∀ ω W b δ F K i D V w x, Formula.satisfies_isOmega_iff(ω) →
+    binary_pred_anchor_l[ψ] (rowₛ[],ω,W,ω) →
+    binary_pred_anchor_l[Definable.history θ cs] (rowₛ[δ,b,ω],F,K,ω) →
+    entry_sat_l(i,D,F) → entry_sat_l(i,V,K) →
+    check_sat_l(b,ω,w) → check_sat_l(b,W,x) →
+    force_all_anchor_sat_l[⟨ψ.code.erase,ψ.code.closed⟩] (rowₛ[x,w],D,V,D)⟫
+
+/- The finite support presentation keeps its original formula. -/
+set_predicate Forced_d / forced_m () bound in M :=
+  ⟪∀ ω W b δ F K i D V w x, Formula.satisfies_isOmega_iff(ω) →
+    binary_pred_anchor_l[ψ] (rowₛ[],ω,W,ω) →
+    binary_pred_anchor_l[Definable.history θ false] (rowₛ[δ,b,ω],F,K,ω) →
+    entry_sat_l(i,D,F) → entry_sat_l(i,V,K) →
+    check_sat_l(b,ω,w) → check_sat_l(b,W,x) →
+    force_all_anchor_sat_l[⟨ψ.code.erase,ψ.code.closed⟩] (rowₛ[x,w],D,V,D)⟫
+
+end
 
 variable (P : ∀ N : Structure.{u}, N.Models ZFC → N.Domain → N.Domain → Prop)
     (read : ∀ (N : Structure.{u}) (C : N.Models ZFC) (η : Env N 2),
       Formula.satisfies η ψ.code.erase ↔ P N C (η.bound 1) (η.bound 0))
+
+noncomputable def between : Sentence :=
+  ⟨between_m θ ψ cs χ,between_m_freeClosed _ _ _ _⟩
 
 variable (R : ∀ N : Structure.{u}, N.Models ZFC → N.Domain → N.Domain → Prop)
     (input : ∀ (N : Structure.{u}) (C : N.Models ZFC) (η : Env N 2),
@@ -119,23 +134,8 @@ theoremₛ preserves_transfer (proof : Derives ZFC (between θ ψ cs χ))
     (Fin.cases (chk W x cx) (Fin.cases (chk ω w cw) (fun i => Fin.elim0 i)))).mp ⟨p,gp,force⟩
   exact ⟨ez,e,chk,(read _ ez ξ).mp truth⟩
 
-end
-
-variable (M : Structure.{u}) in
-set_predicate AtStages_d / atStages_m () bound in M :=
-  ⟪∀ ω W b δ F K i D V w x, Formula.satisfies_isOmega_iff(ω) →
-    binary_pred_anchor_l[ψ] (rowₛ[],ω,W,ω) →
-    binary_pred_anchor_l[Definable.history θ cs] (rowₛ[δ,b,ω],F,K,ω) →
-    entry_sat_l(i,D,F) → entry_sat_l(i,V,K) →
-    check_sat_l(b,ω,w) → check_sat_l(b,W,x) →
-    force_all_anchor_sat_l[⟨ψ.code.erase,ψ.code.closed⟩] (rowₛ[x,w],D,V,D)⟫
-
 noncomputable def atStages : Sentence :=
   ⟨atStages_m θ ψ cs,atStages_m_freeClosed _ _ _⟩
-
-variable (P : ∀ N : Structure.{u}, N.Models ZFC → N.Domain → N.Domain → Prop)
-    (read : ∀ (N : Structure.{u}) (C : N.Models ZFC) (η : Env N 2),
-      Formula.satisfies η ψ.code.erase ↔ P N C (η.bound 1) (η.bound 0))
 
 def CountableGrounds : Prop :=
   ∀ (N : Structure.{u}) (C : N.Models ZFC) (enum : Nat → N.Domain), Function.Surjective enum →
@@ -167,24 +167,8 @@ theoremₛ preserves_support (proof : Derives ZFC (atStages θ ψ cs))
     Miller.CheckedAt Z P ω W b D V U :=
   preserves_transfer Z θ ψ cs ψ P read P read proof hw initial it hd hv gen
 
-end
-
-/- The finite support presentation keeps its original formula. -/
-variable (M : Structure.{u}) in
-set_predicate Forced_d / forced_m () bound in M :=
-  ⟪∀ ω W b δ F K i D V w x, Formula.satisfies_isOmega_iff(ω) →
-    binary_pred_anchor_l[ψ] (rowₛ[],ω,W,ω) →
-    binary_pred_anchor_l[Definable.history θ false] (rowₛ[δ,b,ω],F,K,ω) →
-    entry_sat_l(i,D,F) → entry_sat_l(i,V,K) →
-    check_sat_l(b,ω,w) → check_sat_l(b,W,x) →
-    force_all_anchor_sat_l[⟨ψ.code.erase,ψ.code.closed⟩] (rowₛ[x,w],D,V,D)⟫
-
 noncomputable def forced : Sentence :=
   ⟨forced_m θ ψ,forced_m_freeClosed _ _⟩
-
-variable (P : ∀ N : Structure.{u}, N.Models ZFC → N.Domain → N.Domain → Prop)
-    (read : ∀ (N : Structure.{u}) (C : N.Models ZFC) (η : Env N 2),
-      Formula.satisfies η ψ.code.erase ↔ P N C (η.bound 1) (η.bound 0))
 
 def AllRows : Prop :=
   ∀ (N : Structure.{u}) (C : N.Models ZFC) {w X b δ F K i D V : N.Domain} {G : N.Domain → Prop},

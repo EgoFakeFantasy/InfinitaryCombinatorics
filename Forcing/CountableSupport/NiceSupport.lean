@@ -1,4 +1,5 @@
 import SubmatrixPoints
+import NiceNames
 
 /-! Recover the actual coefficient support of every small name in a trace. -/
 namespace InfinitaryCombinatorics.CountableSupport

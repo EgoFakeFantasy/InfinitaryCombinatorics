@@ -1,4 +1,5 @@
-import MixedValue
+import ConeCover
+import HullTargets
 
 /-! Keep the regularity of every comparison cardinal inside each prefix of the mixed iteration. -/
 namespace InfinitaryCombinatorics.CountableSupport
@@ -31,7 +32,6 @@ variable {A' B' R' V' C' D' P' Q' S' T' F' G' X' Y' N' : M.Domain}
 local_alias "prod" => M.IsCartesianProduct pairs
 local_alias "fin" => Finite_d pairs
 variable {π ℓ ν₀ ν₁ ν₂ ν₃ θ₀ θ₁ θ₂ θ₃ θ₄ θ₅ θ₆ θ₇ : M.Domain}
-open Bookkeeping
 local_alias "key" => Matrix.Triple_d M
 variable {P₀ R₀ T₀ B₀ A₀ Q₀ F₀ V₀ D₀ G₀ S₀ W₀ U₀ J₀ K₀ X₀ Y₀ L₀ H₀ N₀ E₀ : M.Domain}
 variable (O : order D V D) (gen : Generic_d M D V D Ω) (gb : Ω b)

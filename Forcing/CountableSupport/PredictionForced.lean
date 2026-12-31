@@ -1,4 +1,4 @@
-import PredictionRow
+import PredictionSuccessor
 
 /-! Internalize the response condition on the actual order name, in both directions. -/
 namespace InfinitaryCombinatorics.CountableSupport

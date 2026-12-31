@@ -1,4 +1,5 @@
 import NiceRows
+import NiceNames
 
 /-! Construct a small name and verify that it always reads a subset. -/
 namespace InfinitaryCombinatorics.CountableSupport

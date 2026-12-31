@@ -1,6 +1,5 @@
-import MatrixDensity
-import DenseCodes
 import YesMetaZFC.SetTheory.Card.ChoiceCardinality
+import CanonicalNames
 
 /-! Cardinal arithmetic for the continuum of a Cohen matrix with arbitrary infinite length. -/
 namespace InfinitaryCombinatorics.CountableSupport

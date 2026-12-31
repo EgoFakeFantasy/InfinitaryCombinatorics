@@ -40,12 +40,11 @@ theoremₛ sample (hw : M.IsOmega w) (p : Plan pairs w J H)
   obtain_dep ⟨a,ta⟩ := (fu.2.1 t).mp ht
   exact ⟨a,ta,(rel t a).mp (law t a ta)⟩
 
-variable (I : kpair_convention_l.Interpretation M) in
+variable (I : kpair_convention_l.Interpretation M)
 set_predicate Word_d / word_m (w E J H h f i x) in M using I :=
   ⟪∃ k ∈ w, entry_sat_l(i,k,h) ∧ ∃ u, Formula.satisfies_isFunctionFromTo_iff(u,k,w) ∧
     entry_sat_l(u,x,E) ∧ ∀ t ∈ k, ∃ a, entry_sat_l(t,a,u) ∧ sample_sat_l(w,J,H,f,i,t,a)⟫
 
-variable (I : kpair_convention_l.Interpretation M) in
 set_predicate Project_d / project_m (w E J H h f g) in M using I :=
   ⟪∀ i ∈ w, ∀ x, entry_sat_l(i,x,g) → word_sat_l(w,E,J,H,h,f,i,x)⟫
 

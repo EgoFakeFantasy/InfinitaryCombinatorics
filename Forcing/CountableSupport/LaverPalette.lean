@@ -30,11 +30,10 @@ set_predicate Colour_d / colour_m (ω A H X i q) in M :=
   ⟪(∃ k ∈ ω, ends_sat_l(ω,A,H,k,q)) ∨
     ∃ n ∈ ω, i ∈ n ∧ n ∈ X ∧ assures_sat_l(A,H,n,q)⟫
 
-variable (I : kpair_convention_l.Interpretation M) in
+variable (I : kpair_convention_l.Interpretation M)
 set_predicate Stop_d / stop_m (ω A H p t k q) in M using I :=
   ⟪q ∈ A ∧ q ⊆ p ∧ trunk_sat_l(ω,q,t) ∧ ends_sat_l(ω,A,H,k,q)⟫
 
-variable (I : kpair_convention_l.Interpretation M) in
 set_predicate Start_d / start_m (ω A H p t n q) in M using I :=
   ⟪q ∈ A ∧ q ⊆ p ∧ trunk_sat_l(ω,q,t) ∧ assures_sat_l(A,H,n,q)⟫
 

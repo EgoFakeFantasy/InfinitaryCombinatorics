@@ -1,4 +1,5 @@
 import MatrixContinuum
+import MatrixDensity
 
 /-! Exact computation of the continuum in the extension by an infinite Cohen matrix. -/
 namespace InfinitaryCombinatorics.CountableSupport

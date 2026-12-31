@@ -1,4 +1,5 @@
 import SubmatrixChoice
+import SuborderComplete
 
 /-! Closure operations ensuring that the intersection with a forcing is a complete suborder. -/
 namespace InfinitaryCombinatorics.CountableSupport
@@ -28,10 +29,19 @@ local_alias "small" => extension_l M zf B R B (fun a => M.mem a B ∧ Ω a)
 local_alias "large" => extension_l M zf D V D Ω
 
 variable {A' B' R' V' C' D' P' Q' S' T' F' G' X' Y' N' : M.Domain}
-variable (I : kpair_convention_l.Interpretation M) (hE : Extensional M) in
+section
+variable (I : kpair_convention_l.Interpretation M) (hE : Extensional M)
 set_predicate RegularPart_d / regularPart_m (ν D V B R) in M using I, hE :=
   ⟪Restrict_d(D,V,B,R) ∧ cond_order_sat_l(B,R,B) ∧
     ccc_sat_l(ν,B,R,B) ∧ Complete_d(B,R,D,V)⟫
+
+set_predicate OrderRule_d / orderRule_m () in M using I, hE :=
+  ⟪∀ w ν D V, Formula.satisfies_isOmega_iff(w) →
+    Formula.satisfies_isInfiniteCardinal_iff(w,ν) →
+    cond_order_sat_l(D,V,D) → ccc_sat_l(ν,D,V,D) →
+    ∃ F, Rule_d(ν,F) ∧ ∀ H, Stable_d(ν,F,H) →
+      ∀ B, Trace_d(D,H,B) → ∃ R, RegularPart_d(ν,D,V,B,R)⟫
+end
 
 /-- One operation suffices for all future suborders of a fixed
 forcing, including intersections of independently chosen hulls. -/
@@ -63,14 +73,6 @@ theoremₛ order_rule (hw : M.IsOmega w) (inf : M.IsInfiniteCardinal pairs w ν)
   have chain' : ChainAt_d pairs κ D V :=
     fun A a => (short_iff Z next inf.1.1).mpr (cc A a)
   exact ⟨R,rest,order_of Z O rest,ccc Z cc rest cl.1,complete Z O chain' rest cl⟩
-
-variable (I : kpair_convention_l.Interpretation M) (hE : Extensional M) in
-set_predicate OrderRule_d / orderRule_m () in M using I, hE :=
-  ⟪∀ w ν D V, Formula.satisfies_isOmega_iff(w) →
-    Formula.satisfies_isInfiniteCardinal_iff(w,ν) →
-    cond_order_sat_l(D,V,D) → ccc_sat_l(ν,D,V,D) →
-    ∃ F, Rule_d(ν,F) ∧ ∀ H, Stable_d(ν,F,H) →
-      ∀ B, Trace_d(D,H,B) → ∃ R, RegularPart_d(ν,D,V,B,R)⟫
 
 noncomputable def orderRule : Sentence := ⟨orderRule_m,orderRule_m_freeClosed⟩
 

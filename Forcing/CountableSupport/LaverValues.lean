@@ -1,6 +1,4 @@
-import DominatingRows
 import LaverDomination
-import Density
 import ValueSentences
 
 namespace InfinitaryCombinatorics.CountableSupport

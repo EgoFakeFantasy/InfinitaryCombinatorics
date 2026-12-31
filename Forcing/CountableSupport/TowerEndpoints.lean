@@ -1,4 +1,5 @@
 import TowerPaths
+import TowerRead
 
 /-! From coherent tables to the two sides of a cut in finite linear orders. -/
 namespace InfinitaryCombinatorics.CountableSupport
@@ -30,10 +31,15 @@ local_alias "along" => Along pairs w
 local_alias "sub" => M.MemberSubset
 
 namespace Tables
-variable (M : Structure.{u}) in
+variable (M)
 set_predicate Endpoint_d / endpoint_m (H A B v i n x) in M :=
   ⟪∃ h a f, entry_sat_l(n,h,H) ∧ seen_sat_l(A,i,n,a) ∧ entry_sat_l(n,f,v) ∧ x ∈ h ∧
     run_sat_l(B,i,a,x,f) ∧ ∀ y ∈ h, run_sat_l(B,i,a,y,f) → y ⊆ x⟫
+
+private set_predicate Evaluate_d / evaluate_m (v d n x) in M :=
+  ⟪∀ f k y, entry_sat_l(n,f,v) → entry_sat_l(n,k,d) → entry_sat_l(k,y,f) → y = x⟫
+
+variable {M}
 
 private theoremₛ unique (mark : Markers pairs w p A H) (fill : Filled pairs w p H A B s v)
     (a : Endpoint_d M H A B v i n x) (b : Endpoint_d M H A B v i n y) : x = y := by
@@ -76,10 +82,6 @@ theoremₛ endpoints (hw : M.IsOmega w) (hs : inf s)
     exact fun _ => id
   exact ⟨b,x,bi,(read j n x hj).mpr
     ⟨h,a,f,nh,aj,nf,sub' x hx,((cut x).mp hx).2,high⟩,high b bh run⟩
-
-variable (M : Structure.{u}) in
-private set_predicate Evaluate_d / evaluate_m (v d n x) in M :=
-  ⟪∀ f k y, entry_sat_l(n,f,v) → entry_sat_l(n,k,d) → entry_sat_l(k,y,f) → y = x⟫
 
 /-- Evaluate an interpolating column. At irrelevant coordinates there
 may be no column or no table; the default value is never used on a

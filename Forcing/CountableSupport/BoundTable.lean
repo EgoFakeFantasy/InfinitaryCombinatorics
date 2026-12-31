@@ -16,22 +16,27 @@ namespace Bounding
 
 variable {ω W D V b p q r s f g h i j x y n k H Y : M.Domain}
 
-variable (M : Structure.{u}) in
+variable (M)
 set_predicate Mark_d / mark_m (H i x q) in M :=
   ⟪∃ a, kpair_sat_l(a,i,x) ∧ entry_sat_l(a,q,H)⟫
 
-variable (M : Structure.{u}) in
 set_predicate Capped_d / capped_m (H i q g) in M :=
   ⟪∃ x y, entry_sat_l(i,y,g) ∧ x ∈ y ∧ mark_sat_l(H,i,x,q)⟫
 
-variable (M : Structure.{u}) in
 set_predicate Hit_d / hit_m (H k q g) in M :=
   ⟪∀ i ∈ k, capped_sat_l(H,i,q,g)⟫
 
-variable (M : Structure.{u}) in
 set_predicate Controls_d / controls_m (ω D V H g q) in M :=
   ⟪∀ i ∈ ω, ∀ r ∈ D, entry_sat_l(r,q,V) →
     ∃ t ∈ D, entry_sat_l(t,r,V) ∧ capped_sat_l(H,i,t,g)⟫
+
+set_predicate NoAnswer_d / noAnswer_m (ω D V J i p) in M :=
+  ⟪¬ ∃ q ∈ D, entry_sat_l(q,p,V) ∧ ∃ x ∈ ω, mark_sat_l(J,i,x,q)⟫
+
+set_predicate Fill_d / fill_m (ω D V J a p) in M :=
+  ⟪entry_sat_l(a,p,J) ∨ ∃ i x, kpair_sat_l(a,i,x) ∧ noAnswer_sat_l(ω,D,V,J,i,p)⟫
+
+variable {M}
 
 /-- A total monotone table can have several answers at a condition.
 Only the interpretation of a function name in the actual generic
@@ -62,14 +67,6 @@ theorem hit_lt (hw : M.IsOmega ω)
   obtain_dep ⟨x,y,iy,xy,m⟩ := hit i hi
   obtain_dep ⟨z,hz,iz⟩ := fh.2.2 i (fg.input_mem_of_pairMember iy)
   exact ⟨x,z,iz,((hw.isOrdinal kp).mem hz).transitive y (lt i y z iy iz) x xy,m⟩
-
-variable (M : Structure.{u}) in
-set_predicate NoAnswer_d / noAnswer_m (ω D V J i p) in M :=
-  ⟪¬ ∃ q ∈ D, entry_sat_l(q,p,V) ∧ ∃ x ∈ ω, mark_sat_l(J,i,x,q)⟫
-
-variable (M : Structure.{u}) in
-set_predicate Fill_d / fill_m (ω D V J a p) in M :=
-  ⟪entry_sat_l(a,p,J) ∨ ∃ i x, kpair_sat_l(a,i,x) ∧ noAnswer_sat_l(ω,D,V,J,i,p)⟫
 
 /-- Read an arbitrary name as a total table. Away from the generics
 where it is total, permit all answers at a coordinate once none are

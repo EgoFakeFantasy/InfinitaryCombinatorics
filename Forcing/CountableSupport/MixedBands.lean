@@ -1,4 +1,6 @@
 import MixedTails
+import MixedColumn
+import MixedBounds
 
 /-! Read the four bands in the final mixed extension. -/
 namespace InfinitaryCombinatorics.CountableSupport

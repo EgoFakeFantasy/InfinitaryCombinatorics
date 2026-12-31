@@ -1,4 +1,6 @@
 import MixedModes
+import MixedFrame
+import MixedValue
 
 /-! Read the selected order in an arbitrary intermediate extension before applying the corresponding goodness theorem. -/
 namespace InfinitaryCombinatorics.CountableSupport

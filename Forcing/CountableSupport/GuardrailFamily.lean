@@ -1,4 +1,5 @@
 import GuardrailDecode
+import HullClosure
 
 /-! A small family of total guardrails covering all small partial assignments. -/
 namespace InfinitaryCombinatorics.CountableSupport

@@ -1,4 +1,5 @@
 import BinaryPatch
+import BinaryCone
 
 namespace InfinitaryCombinatorics.CountableSupport
 

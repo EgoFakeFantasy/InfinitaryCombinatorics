@@ -10,15 +10,14 @@ local_alias "zf" => ZFC.models_zf_l Z
 local_alias "pairs" => kpair_interpretation_l M (And.left Z) (KP.exists_pair (ZF.modelsKP zf))
 local_alias "kp" => ZF.modelsKP (ZFC.models_zf_l Z)
 
-variable (M : Structure.{u}) in
+variable (M)
 set_predicate EvalSlot_d / evalSlot_m (J n i v) in M :=
   ⟪∀ f, entry_sat_l(f, i, J) → entry_sat_l(n, v, f)⟫
 
-variable (M : Structure.{u}) in
 set_predicate Diag_d / diag_m (J n y) in M :=
   ⟪∀ f i x, entry_sat_l(f, i, J) → i ∈ n → entry_sat_l(n, x, f) → x ∈ y⟫
 
-variable {w k : M.Domain}
+variable {M} {w k : M.Domain}
 
 /-- For each n, bound the n-th values of all graphs assigned slots below n.
 The slot injection need not be onto, even for an empty family. -/
@@ -59,7 +58,7 @@ theorem countable_bounds (hw : M.IsOmega w) (one : M.IsHartogsNumber pairs k w) 
 
 namespace Mathias
 
-variable (M : Structure.{u}) in
+variable (M) in
 set_predicate HomStep_d / homStep_m (J i p q) in M :=
   ⟪thin_sat_l(p, q) ∧ ∀ X, entry_sat_l(X, i, J) → pure_sat_l(X, q)⟫
 

@@ -1,4 +1,5 @@
 import SubmatrixList
+import NicePacking
 
 /-! One function in the extension for the entire indexed family of names. -/
 namespace InfinitaryCombinatorics.CountableSupport

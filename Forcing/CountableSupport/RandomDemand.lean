@@ -1,4 +1,4 @@
-import RandomFront
+import RandomBoard
 
 /-! A single internal schedule handles dense sets and name tables. -/
 namespace InfinitaryCombinatorics.CountableSupport
@@ -13,7 +13,7 @@ local_alias "kp" => ZF.modelsKP (ZFC.models_zf_l Z)
 
 
 namespace RandomTree
-open RandomCode CantorMass RowQuotient RandomGame YesMetaZFC.SetTheory.Internal YesMetaZFC.SetTheory.Descriptive
+open CantorMass RandomGame YesMetaZFC.SetTheory.Internal YesMetaZFC.SetTheory.Descriptive
 variable {w A B C D E F G H I J K L P Q R S T U V W X Y Z' t r s u v p q x y z a b c d e f g h k l m n i j α β γ δ ν N χ o σ τ η ι ε ξ ζ : M.Domain}
 local_alias "card" => M.CardinalLessOrEqual pairs
 local_alias "prod" => M.IsCartesianProduct pairs

@@ -1,4 +1,5 @@
 import GuardrailBank
+import GuardrailAmalgam
 
 /-! From simultaneous limits in a prefix extension to the precise ground successor test. -/
 namespace InfinitaryCombinatorics.CountableSupport

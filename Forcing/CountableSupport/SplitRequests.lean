@@ -1,5 +1,6 @@
-import RequestObstruction
 import MillerRowMarks
+import QuotientBits
+import RequestGraph
 
 namespace InfinitaryCombinatorics.CountableSupport
 
@@ -15,21 +16,19 @@ namespace RowQuotient
 
 open Miller
 
-variable (M : Structure.{u}) in
+variable (M)
 set_predicate RowHit_d / rowHit_m (H j m r) in M :=
   ⟪∃ a, kpair_sat_l(a, j, m) ∧ entry_sat_l(a, r, H)⟫
 
-variable (M : Structure.{u}) in
 set_predicate SplitTask_d / splitTask_m (ω H V p X J k r) in M :=
   ⟪entry_sat_l(r, p, V) ∧ ∀ j i, index_sat_l(J, j, i, k) →
     (∃ m ∈ ω, i ∈ m ∧ m ∈ X ∧ rowHit_sat_l(H, j, m, r)) ∧
     (∃ m ∈ ω, i ∈ m ∧ ¬ m ∈ X ∧ rowHit_sat_l(H, j, m, r))⟫
 
-variable (M : Structure.{u}) in
 set_predicate Unsplit_d / unsplit_m (ω A Y) in M :=
   ⟪manyRows_sat_l(ω, Y) ∧ ∀ X ∈ A, ¬ rowColours_sat_l(ω, Y, X)⟫
 
-variable {ω A b δ F T γ D V H K p J X W : M.Domain}
+variable {M} {ω A b δ F T γ D V H K p J X W : M.Domain}
 
 theorem split_graph (ω D H V p X J : M.Domain) :
     ∃ E C, M.IsSetFunctionFromTo pairs E ω C ∧

@@ -1,5 +1,4 @@
-import MixedVictory
-import FactorAt
+import MixedFrame
 
 /-! Use the existing successor generic theorem for the actual name picked by the adaptive plan. -/
 namespace InfinitaryCombinatorics.CountableSupport

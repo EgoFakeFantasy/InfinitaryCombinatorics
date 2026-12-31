@@ -1,5 +1,6 @@
 import BaseAdvance
 import BaseStart
+import UniformMoves
 
 namespace InfinitaryCombinatorics.CountableSupport
 

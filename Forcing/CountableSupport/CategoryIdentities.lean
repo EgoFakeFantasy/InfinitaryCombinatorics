@@ -1,5 +1,7 @@
 import CategoryAdditivity
 import CategoryCofinality
+import StemDifference
+import CategoryLaws
 
 /-! The ZFC identities add(ℳ) = min{𝔟,cov(ℳ)} and cof(ℳ) = max{𝔡,non(ℳ)}. -/
 namespace InfinitaryCombinatorics.CountableSupport

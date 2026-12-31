@@ -1,5 +1,6 @@
 import BookkeepingDecode
 import BookkeepingPrefix
+import DiagramGraphs
 
 /-! A task captures every member of a small terminal family, even if neither the family nor its indexing injection was in the ground. -/
 namespace InfinitaryCombinatorics.CountableSupport

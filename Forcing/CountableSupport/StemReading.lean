@@ -1,5 +1,4 @@
 import StemDecision
-import TwoSeparative
 
 /-! Decide the stem by reading a finite word in an actual prefix extension. -/
 namespace InfinitaryCombinatorics.CountableSupport

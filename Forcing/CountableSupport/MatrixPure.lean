@@ -1,4 +1,4 @@
-import MatrixCohenLCU
+import RectangleFamily
 
 /-! Dense checked conditions at every column of a constant product. -/
 namespace InfinitaryCombinatorics.CountableSupport

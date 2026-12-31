@@ -1,4 +1,5 @@
 import VerticalSets
+import MatrixSources
 
 /-! Bounding vertical supports by an arbitrary infinite ground cardinal. -/
 namespace InfinitaryCombinatorics.CountableSupport

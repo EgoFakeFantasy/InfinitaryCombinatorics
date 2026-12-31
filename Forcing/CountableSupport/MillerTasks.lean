@@ -15,15 +15,14 @@ namespace Miller
 open YesMetaZFC.SetTheory.Descriptive
 variable {ω A T S : M.Domain}
 
-variable (M : Structure.{u}) in
+variable (M)
 set_predicate Pass_d / pass_m (N E i Q) in M :=
   ⟪Q ∈ N → entry_sat_l(i, Q, E)⟫
 
-variable (M : Structure.{u}) in
 set_predicate RowTask_d / rowTask_m (A N E i D) in M :=
   ⟪∀ Q, Q ∈ D ↔ Q ∈ A ∧ pass_sat_l(N, E, i, Q)⟫
 
-variable {E N p : M.Domain}
+variable {M} {E N p : M.Domain}
 
 /-- All requirements are local to the selected set of labels. A task at
 i can be met above each node, without making N closed under arbitrary

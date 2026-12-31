@@ -16,13 +16,12 @@ local_alias "pairs" => kpair_interpretation_l M (And.left Z) (KP.exists_pair (ZF
 namespace Miller
 open YesMetaZFC.SetTheory.Descriptive
 
-variable (I : kpair_convention_l.Interpretation M) in
+variable (I : kpair_convention_l.Interpretation M)
 set_predicate MillerTree_d / millerTree_m (ω S P) in M using I :=
   ⟪tree_sat_l(S, P) ∧ (∃ o ∈ P, Formula.satisfies_isEmpty_iff(o)) ∧
     (∀ s ∈ P, ∃ t ∈ P, s ⊆ t ∧ (∀ n ∈ ω, ∃ m ∈ ω, n ∈ m ∧
       (∃ u ∈ P, fseq_end_sat_l(ω, u, t, m))))⟫
 
-variable (I : kpair_convention_l.Interpretation M) in
 set_predicate Poset_d / poset_m (ω A T S) in M using I :=
   ⟪fseq_space_sat_l(ω, ω, S) ∧
     (∀ p, p ∈ A ↔ MillerTree_d(ω, S, p)) ∧

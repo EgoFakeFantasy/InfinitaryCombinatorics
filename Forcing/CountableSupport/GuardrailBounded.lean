@@ -1,4 +1,5 @@
-import GuardrailSuccessor
+import GuardrailSparse
+import GuardrailStamps
 
 /-! Bound the supports used at a fixed trial, including at countable cofinality. -/
 namespace InfinitaryCombinatorics.CountableSupport
@@ -30,7 +31,7 @@ local_alias "large" => extension_l M zf D V D Ω
 variable {A' B' R' V' C' D' P' Q' S' T' F' G' X' Y' N' : M.Domain}
 local_alias "prod" => M.IsCartesianProduct pairs
 local_alias "fin" => Finite_d pairs
-open FilterZF Stem.Limit
+open FilterZF
 variable (M : Structure.{u}) in
 set_predicate Limited_d / limited_m (α J k y H) in M :=
   ⟪∀ a, kpair_sat_l(a,y,k) → ∀ i ∈ α, ∀ z, Letter_d(J,i,a,z) → i ∈ H⟫

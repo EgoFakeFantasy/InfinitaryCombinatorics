@@ -20,9 +20,16 @@ variable {w h E L J H s i t f A y j X k : M.Domain}
 
 variable {U D g : M.Domain}
 
-variable (M : Structure.{u}) in
+variable (M)
 set_predicate Positive_d / positive_m (w h) in M :=
   ⟪∀ m ∈ w, ∃ j ∈ w, m ∈ j ∧ ∃ k, entry_sat_l(j,k,h) ∧ ¬ Formula.satisfies_isEmpty_iff(k)⟫
+
+set_predicate Spread_d / spread_m (D f s) in M :=
+  ⟪∀ i j x, entry_sat_l(i,j,D) → (entry_sat_l(i,x,f) ↔ entry_sat_l(j,x,s))⟫
+
+set_predicate Pull_d / pull_m (D g f) in M := ⟪spread_sat_l(D,f,g)⟫
+
+variable {M}
 
 def Enumeration (I : kpair_convention_l.Interpretation M) (w h U D : M.Domain) : Prop :=
   InfiniteReal_d M w U ∧
@@ -46,13 +53,6 @@ theoremₛ enumeration (hw : M.IsOmega w) (pos : Positive_d M w h) :
   refine ⟨U,D,inf,fun j hj => ?_,bij,inc⟩
   obtain_dep ⟨_,k,jk,non⟩ := (law j).mp hj
   exact ⟨k,jk,Classical.byContradiction fun no => non (fun a ha => no ⟨a,ha⟩)⟩
-
-variable (M : Structure.{u}) in
-set_predicate Spread_d / spread_m (D f s) in M :=
-  ⟪∀ i j x, entry_sat_l(i,j,D) → (entry_sat_l(i,x,f) ↔ entry_sat_l(j,x,s))⟫
-
-variable (M : Structure.{u}) in
-set_predicate Pull_d / pull_m (D g f) in M := ⟪spread_sat_l(D,f,g)⟫
 
 theoremₛ spread (seq : Enumeration pairs w h U D) (fn : M.IsSetFunctionFromTo pairs f w w) :
     ∃ s, M.IsSetFunctionFromTo pairs s U w ∧ Spread_d M D f s := by

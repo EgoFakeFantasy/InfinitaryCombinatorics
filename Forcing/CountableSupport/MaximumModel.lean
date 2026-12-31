@@ -1,4 +1,5 @@
 import MaximumExtension
+import MaximumReduction
 
 /-! The strict model and syntactic consistency transfer from the preliminary input. -/
 namespace InfinitaryCombinatorics.CountableSupport

@@ -17,17 +17,15 @@ local_alias "kp" => ZF.modelsKP (ZFC.models_zf_l Z)
 namespace Random
 open BinaryTree YesMetaZFC.SetTheory.Descriptive
 
-variable (I : kpair_convention_l.Interpretation M) in
+variable (I : kpair_convention_l.Interpretation M)
 set_predicate Level_d / level_m (p n L) in M using I :=
   ⟪∀ x, x ∈ L ↔ x ∈ p ∧ Formula.satisfies_isSequenceOfLength_iff(x,n)⟫
 
-variable (I : kpair_convention_l.Interpretation M) in
 set_predicate Positive_d / positive_m (ω S p) in M using I :=
   ⟪∃ k ∈ ω, (∃ u, u ∈ k) ∧ ∀ n ∈ ω, ∃ L K D,
     Level_d(S,n,L) ∧ Level_d(p,n,K) ∧ Formula.satisfies_isCartesianProduct_iff(D,k,K) ∧
     Formula.satisfies_cardinalLessOrEqual_iff(L,D)⟫
 
-variable (I : kpair_convention_l.Interpretation M) in
 set_predicate Condition_d / condition_m (ω S p) in M using I :=
   ⟪(∃ B, two_sat_l(B) ∧ fseq_space_sat_l(ω,B,S)) ∧ tree_sat_l(S,p) ∧ Positive_d(ω,S,p)⟫
 

@@ -1,5 +1,5 @@
-import GuardrailInduction
 import MatrixPure
+import GuardrailProject
 
 /-! Read exact conditions via one-coordinate comparisons, using the row splice meet. -/
 namespace InfinitaryCombinatorics.CountableSupport
@@ -14,7 +14,7 @@ local_alias "kp" => ZF.modelsKP (ZFC.models_zf_l Z)
 
 
 namespace Guardrail
-open Matrix Submatrix
+open Matrix
 open YesMetaZFC.SetTheory.Internal
 variable {w A B C D E F G H I J K L P Q R S T U V W X Y Z' t r s u v p q x y z a b c d e f g h k l m n i j α β γ δ ν N χ o ω μ θ κ ψ ρ σ τ η ι ε ξ ζ : M.Domain}
 local_alias "card" => M.CardinalLessOrEqual pairs
@@ -31,7 +31,7 @@ local_alias "large" => extension_l M zf D V D Ω
 variable {A' B' R' V' C' D' P' Q' S' T' F' G' X' Y' N' : M.Domain}
 local_alias "prod" => M.IsCartesianProduct pairs
 local_alias "fin" => Finite_d pairs
-open FilterZF Stem.Limit
+open FilterZF
 section
 variable (M : Structure.{u})
 

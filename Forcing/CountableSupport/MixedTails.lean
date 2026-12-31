@@ -1,4 +1,4 @@
-import MixedBounds
+import MixedVictory
 
 /-! Extract the remaining LCU witnesses on the same initial Cohen block, with different size thresholds. -/
 namespace InfinitaryCombinatorics.CountableSupport

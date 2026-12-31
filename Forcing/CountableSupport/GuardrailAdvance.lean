@@ -1,4 +1,5 @@
 import GuardrailCoordinate
+import GuardrailCommon
 
 /-! Read the compatible coordinate and simultaneous old hits back into the ground order. -/
 namespace InfinitaryCombinatorics.CountableSupport

@@ -1,4 +1,5 @@
 import BlockTrace
+import PrefixContinuum
 
 /-! Each trace of an exceptional subfamily is countable. -/
 namespace InfinitaryCombinatorics.CountableSupport

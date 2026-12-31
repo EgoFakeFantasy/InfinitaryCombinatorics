@@ -1,4 +1,4 @@
-import CategoryWitness
+import CategoryTrace
 
 /-! Reading a name for an arbitrary sequence of dense open sets. -/
 namespace InfinitaryCombinatorics.CountableSupport

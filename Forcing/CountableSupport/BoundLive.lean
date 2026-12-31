@@ -39,9 +39,18 @@ theoremₛ compatible (O : Cond_order_d M D V D) (link : Row_link_d pairs α B R
   exact ⟨r,⟨hr,fun e => KP.mem_irrefl_d kp D (e ▸ hr),rp⟩,
     O.trans r t s hr (link.mem t ht) (link.mem s hs) rt ((link.order t s ht hs).mpr ts)⟩
 
-variable (M : Structure.{u}) in
+variable (M)
 set_predicate Miss_d / miss_m (ω D V J s) in M :=
   ⟪∃ k ∈ ω, ¬ ∃ p ∈ D, entry_sat_l(k,p,J) ∧ cmp_sat_l(D,V,D,p,s)⟫
+
+set_predicate Live_d / live_m (ω B D V H q g) in M :=
+  ⟪∀ t ∈ B, cmp_sat_l(D,V,D,q,t) → ∀ k ∈ ω, ∃ r ∈ D,
+    entry_sat_l(r,q,V) ∧ entry_sat_l(r,t,V) ∧ hit_sat_l(H,k,r,g)⟫
+
+set_predicate Initial_d / initial_m (V H p g k r) in M :=
+  ⟪entry_sat_l(r,p,V) ∧ hit_sat_l(H,k,r,g)⟫
+
+variable {M}
 
 /-- Simultaneous reflection of a family of open requirements.
 The generic decides the *existence* of a missing index. Intersecting
@@ -70,15 +79,6 @@ theoremₛ reflect_family {m} (φ : BinarySchema m) (ρ : Env M m)
   refine neg t ⟨ht,fun e => KP.mem_irrefl_d kp B (e ▸ ht),ta⟩ ⟨i,hi,?_⟩
   rintro ⟨p,hp,ip,cmp⟩
   exact no ⟨p,hp,(read i p).mp ((graph i p).mp ip).2.2,cmp⟩
-
-variable (M : Structure.{u}) in
-set_predicate Live_d / live_m (ω B D V H q g) in M :=
-  ⟪∀ t ∈ B, cmp_sat_l(D,V,D,q,t) → ∀ k ∈ ω, ∃ r ∈ D,
-    entry_sat_l(r,q,V) ∧ entry_sat_l(r,t,V) ∧ hit_sat_l(H,k,r,g)⟫
-
-variable (M : Structure.{u}) in
-set_predicate Initial_d / initial_m (V H p g k r) in M :=
-  ⟪entry_sat_l(r,p,V) ∧ hit_sat_l(H,k,r,g)⟫
 
 /-- Densely below p there is a ground predictor that works for
 every finite length and every compatible condition of the prefix. -/

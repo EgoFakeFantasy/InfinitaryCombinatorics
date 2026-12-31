@@ -16,24 +16,21 @@ local_alias "kp" => ZF.modelsKP (ZFC.models_zf_l Z)
 namespace Mad
 open Miller
 
-variable (M : Structure.{u}) in
+variable (M)
 set_predicate RowMember_d / rowMember_m (J j k) in M :=
   ⟪∃ i, index_sat_l(J, j, i, k)⟫
 
-variable (M : Structure.{u}) in
 set_predicate Row_d / row_m (w J j x) in M :=
   ⟪∀ k, k ∈ x ↔ k ∈ w ∧ rowMember_sat_l(J, j, k)⟫
 
-variable (M : Structure.{u}) in
 set_predicate Eligible_d / eligible_m (w J x) in M :=
   ⟪(∃ j ∈ w, row_sat_l(w, J, j, x)) ∨
     ∀ j ∈ w, ∀ y, row_sat_l(w, J, j, y) → ¬ meetsInf_sat_l(w, y, x)⟫
 
-variable (M : Structure.{u}) in
 set_predicate Refines_d / refines_m (x y) in M :=
   ⟪x ⊆ y⟫
 
-variable {w J j x y Q : M.Domain}
+variable {M} {w J j x y Q : M.Domain}
 
 include Z in
 private theorem row_exists (J j : M.Domain) : ∃ x, Row_d M w J j x := by

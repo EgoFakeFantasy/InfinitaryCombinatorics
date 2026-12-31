@@ -1,5 +1,5 @@
 import CantorAllowance
-import LocalReduction
+import WidthRows
 
 /-! The clopen union read from an arbitrary bounded row of a slalom. -/
 namespace InfinitaryCombinatorics.CountableSupport
@@ -21,14 +21,15 @@ local_alias "fin" => Finite_d pairs w
 local_alias "pow" => M.IsPowerSetOf
 local_alias "ent" => Entry_d M
 
-variable (J : kpair_convention_l.Interpretation M) in
+section
+variable (J : kpair_convention_l.Interpretation M)
 set_predicate Batch_d / batch_m (w B f E s i I) in M using J :=
   ⟪∀ C, C ∈ I ↔ C ∈ B ∧ (∃ a, entry_sat_l(C,a,E) ∧ entry_sat_l(i,a,s)) ∧
     ∀ m, entry_sat_l(i,m,f) → tiny_sat_l(w,m,C)⟫
 
-variable (J : kpair_convention_l.Interpretation M) in
 set_predicate Aggregate_d / aggregate_m (w B f E s i U) in M using J :=
   ⟪∃ I, batch_sat_l(w,B,f,E,s,i,I) ∧ Formula.satisfies_isUnion_iff(U,I)⟫
+end
 
 theoremₛ aggregate (book' : Book_d M w P B) (qp : pow Q P) (f E s i : M.Domain) :
     ∃ U, M.mem U Q ∧ Aggregate_d pairs w B f E s i U := by

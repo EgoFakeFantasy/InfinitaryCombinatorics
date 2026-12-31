@@ -36,10 +36,14 @@ local_alias "key" => Matrix.Triple_d M
 local_alias "word" => Stem.Sequence pairs
 open Escape
 local_alias "says" => Escape.Says_d M
-variable (M : Structure.{u}) in
+variable (M)
 set_predicate Options_d / options_m (w κ b t P L D V A f d n X) in M :=
   ⟪antichain_sat_l(D,V,D,X) ∧ ∀ p ∈ D, Move_d(w,κ,b,t,P,L,D,V,A,f,d,n,p) →
     ∃ q ∈ X, cmp_sat_l(D,V,D,p,q) ∧ Move_d(w,κ,b,t,P,L,D,V,A,f,d,n,q)⟫
+
+set_predicate Stage_d / stage_m (F p i) in M := ⟪∃ B, entry_sat_l(i,B,F) ∧ p ∈ B⟫
+
+variable {M}
 
 theoremₛ options (hw : M.IsOmega w) (O : order D V D) (cc : Ccc_d M pairs w D V D)
     (control : Controls_d M w κ b t P L D V A f d k) :
@@ -80,9 +84,6 @@ theoremₛ options (hw : M.IsOmega w) (O : order D V D) (cc : Ccc_d M pairs w D 
     ⟨s,⟨sr.1,sr.2.1,O.trans _ _ _ sr.1 hr hp sr.2.2 rp⟩,sq⟩,hit⟩
 
 def Long (w γ : M.Domain) : Prop := ∀ X, card X w → ¬ Often_d M γ X
-
-variable (M : Structure.{u}) in
-set_predicate Stage_d / stage_m (F p i) in M := ⟪∃ B, entry_sat_l(i,B,F) ∧ p ∈ B⟫
 
 variable (hw : M.IsOmega w) (sys : Row_system_d pairs δ F G b)
     (fs : Row_system_supp_d pairs false w F) (lim : M.IsLimitOrdinal γ)

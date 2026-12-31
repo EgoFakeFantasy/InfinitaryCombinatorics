@@ -1,4 +1,5 @@
 import MathiasDecision
+import PureLetters
 
 /-! Mathias pure decisions for bounded name tables. -/
 namespace InfinitaryCombinatorics.CountableSupport

@@ -1,4 +1,6 @@
-import PredictionWidthImage
+import DiagramLocalization
+import PredictionTransfer
+import PredictionRows
 
 /-! Escape from the family of amplified widths implies escape from each original slalom. -/
 namespace InfinitaryCombinatorics.CountableSupport

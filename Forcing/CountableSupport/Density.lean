@@ -11,12 +11,11 @@ local_alias "zf" => ZFC.models_zf_l Z
 local_alias "pairs" => kpair_interpretation_l M (And.left Z) (KP.exists_pair (ZF.modelsKP zf))
 local_alias "kp" => ZF.modelsKP (ZFC.models_zf_l Z)
 
-variable (I : kpair_convention_l.Interpretation M) in
+variable (I : kpair_convention_l.Interpretation M)
 set_predicate GroundCH_d / groundCH_m (ω κ γ P) in M using I :=
   ⟪Formula.satisfies_isOmega_iff(ω) ∧ hartogs_sat_l(κ, ω) ∧ hartogs_sat_l(γ, κ) ∧
     Formula.satisfies_isPowerSet_iff(P, ω) ∧ Formula.satisfies_isCardinalOf_iff(κ, P)⟫
 
-variable (I : kpair_convention_l.Interpretation M) in
 set_predicate AllBases_d / allBases_m (γ F K κ) in M using I :=
   ⟪∀ i B R, i ∈ γ → entry_sat_l(i, B, F) → entry_sat_l(i, R, K) → hasBasis_sat_l(B, R, κ)⟫
 

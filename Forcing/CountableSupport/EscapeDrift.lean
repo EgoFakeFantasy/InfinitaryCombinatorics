@@ -1,4 +1,5 @@
 import EscapeIndices
+import EscapeDigit
 
 /-! Disjoint petals permit simultaneous changes even though the order at later coordinates can be a name. -/
 namespace InfinitaryCombinatorics.CountableSupport

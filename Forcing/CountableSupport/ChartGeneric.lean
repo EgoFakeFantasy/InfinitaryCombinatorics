@@ -1,5 +1,4 @@
-import ChartValue
-import SuccessorOver
+import SuccessorGeneric
 
 /-! Exact recovery of the successor filter by YesMetaZFC two-step factorization. -/
 namespace InfinitaryCombinatorics.CountableSupport

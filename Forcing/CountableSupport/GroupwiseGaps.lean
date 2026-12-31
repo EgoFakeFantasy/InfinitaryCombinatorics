@@ -1,4 +1,5 @@
 import GroupwisePairs
+import GroupwisePackets
 
 /-! Simultaneous gaps against an arbitrary family of size less than 𝔡. -/
 namespace InfinitaryCombinatorics.CountableSupport

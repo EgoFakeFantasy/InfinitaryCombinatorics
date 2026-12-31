@@ -1,4 +1,4 @@
-import CategoryMoves
+import SplittingUpper
 
 /-! Internal bounds on states reached by a predicted sequence of moves. -/
 namespace InfinitaryCombinatorics.CountableSupport

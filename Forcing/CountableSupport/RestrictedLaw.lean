@@ -1,4 +1,5 @@
 import RestrictedGeneric
+import EDForcing
 
 /-! Object ZFC certifies both factors, the dense size bounds, and their forced conclusions on the checked list. -/
 namespace InfinitaryCombinatorics.CountableSupport

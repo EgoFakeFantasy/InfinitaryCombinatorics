@@ -1,5 +1,6 @@
 import SlalomSacks
 import BinarySlaloms
+import FrechetPreservation
 
 /-! Sacks property for arbitrary ordinal iterations, in the original deduction kernel. -/
 namespace InfinitaryCombinatorics.CountableSupport

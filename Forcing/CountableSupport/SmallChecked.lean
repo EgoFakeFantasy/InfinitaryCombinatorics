@@ -1,5 +1,5 @@
 import SmallAbsolute
-import SmallStage
+import SmallHandles
 
 /-! A specified ground σ-linked factor can use the very same checked names throughout the iteration. Its colouring is absolute. -/
 namespace InfinitaryCombinatorics.CountableSupport

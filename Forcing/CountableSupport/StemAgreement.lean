@@ -23,9 +23,18 @@ def Colors (I : kpair_convention_l.Interpretation M) (ω h : M.Domain) : Prop :=
   M.IsSetFunctionFromTo I h ω ω ∧
     ∀ x, M.mem x ω → ∃ Y, InfiniteReal_d M ω Y ∧ ∀ a, M.mem a Y → Entry_d M a x h
 
-variable (M : Structure.{u}) in
+variable (M)
 set_predicate Decode_d / decode_m (J a x) in M :=
   ⟪∀ y, Mad.rowMember_sat_l(J,y,a) → Formula.satisfies_extensionalEq_iff_eq(x,y)⟫
+
+set_predicate MatchDigit_d / matchDigit_m (ω h f m q) in M :=
+  ⟪∃ t F i a x, kpair_sat_l(q,t,F) ∧ i ∈ ω ∧ m ∈ i ∧
+    entry_sat_l(i,a,t) ∧ entry_sat_l(i,x,f) ∧ entry_sat_l(a,x,h)⟫
+
+set_predicate Matches_d / matches_m (ω g f) in M :=
+  ⟪∀ m ∈ ω, ∃ i ∈ ω, m ∈ i ∧ ∃ x ∈ ω, entry_sat_l(i,x,g) ∧ entry_sat_l(i,x,f)⟫
+
+variable {M}
 
 theoremₛ colors (hw : M.IsOmega ω) : ∃ h, Colors pairs ω h := by
   obtain_dep ⟨J,sch⟩ := Miller.schedule Z hw
@@ -49,11 +58,6 @@ theoremₛ colors (hw : M.IsOmega ω) : ∃ h, Colors pairs ω h := by
   obtain_dep ⟨y,ay⟩ := (fn.2.1 a).mp (inf.1 a ha)
   exact ((rel a y).mp (law a y ay) x ((row a).mp ha).2) ▸ ay
 
-variable (M : Structure.{u}) in
-set_predicate MatchDigit_d / matchDigit_m (ω h f m q) in M :=
-  ⟪∃ t F i a x, kpair_sat_l(q,t,F) ∧ i ∈ ω ∧ m ∈ i ∧
-    entry_sat_l(i,a,t) ∧ entry_sat_l(i,x,f) ∧ entry_sat_l(a,x,h)⟫
-
 theoremₛ match_digit (hw : M.IsOmega ω) (pos : Order_d C R pairs ω A T b)
     (side : HighSide pairs C R ω) (gen : Generic_d M A T A U)
     {h f} (col : Colors pairs ω h) (ff : M.IsSetFunctionFromTo pairs f ω ω)
@@ -75,10 +79,6 @@ theoremₛ match_digit (hw : M.IsOmega ω) (pos : Order_d C R pairs ω A T b)
     exact ⟨q,hq,le,(rel q).mpr ⟨t,F,i,a,x,qt,hi,mi,ia,ix,ax⟩⟩)
   obtain_dep ⟨t,F,i,a,x,qt,hi,mi,ia,ix,ax⟩ := (rel q).mp hits
   exact ⟨i,a,x,hi,mi,⟨q,t,F,hq,qt,ia⟩,ix,ax⟩
-
-variable (M : Structure.{u}) in
-set_predicate Matches_d / matches_m (ω g f) in M :=
-  ⟪∀ m ∈ ω, ∃ i ∈ ω, m ∈ i ∧ ∃ x ∈ ω, entry_sat_l(i,x,g) ∧ entry_sat_l(i,x,f)⟫
 
 /-- Postcompose the generic by the ground coloring. This real can be
 used against a whole old family, even when the original real is

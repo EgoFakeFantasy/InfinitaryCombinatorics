@@ -1,4 +1,6 @@
 import CategoryResponse
+import EventualNumbers
+import CategoryExistence
 
 /-! The cofinality identity for category, including the upper bound. -/
 namespace InfinitaryCombinatorics.CountableSupport

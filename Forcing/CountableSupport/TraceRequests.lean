@@ -1,4 +1,4 @@
-import BasePreservation
+import CanonicalNames
 
 namespace InfinitaryCombinatorics.CountableSupport
 
@@ -12,16 +12,15 @@ local_alias "kp" => ZF.modelsKP (ZFC.models_zf_l Z)
 
 namespace RowQuotient
 
-variable (M : Structure.{u}) in
+variable (M)
 set_predicate TraceDense_d / traceDense_m (B R N E) in M :=
   ⟪∀ p ∈ B, p ∈ N → ∃ q ∈ B, q ∈ N ∧ q ∈ E ∧ entry_sat_l(q, p, R)⟫
 
-variable (M : Structure.{u}) in
 set_predicate TraceMaster_d / traceMaster_m (B R N W m) in M :=
   ⟪m ∈ B ∧ ∀ E ∈ W, traceDense_sat_l(B, R, N, E) →
     ∀ r, below_sat_l(B, R, B, r, m) → ∃ q ∈ B, q ∈ N ∧ q ∈ E ∧ cmp_sat_l(B, R, B, r, q)⟫
 
-variable {ω B R N W E m : M.Domain}
+variable {M} {ω B R N W E m : M.Domain}
 
 include Z in
 theorem trace_generic {U} (gen : Generic_d M B R B U) (gm : U m)

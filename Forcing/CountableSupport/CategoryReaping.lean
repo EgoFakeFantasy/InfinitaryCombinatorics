@@ -1,4 +1,5 @@
 import CategorySplitting
+import CategoryOrder
 
 /-! The category incidence system reduces to reaping. -/
 namespace InfinitaryCombinatorics.CountableSupport

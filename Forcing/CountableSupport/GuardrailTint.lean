@@ -30,7 +30,7 @@ local_alias "large" => extension_l M zf D V D Ω
 variable {A' B' R' V' C' D' P' Q' S' T' F' G' X' Y' N' : M.Domain}
 local_alias "prod" => M.IsCartesianProduct pairs
 local_alias "fin" => Finite_d pairs
-open FilterZF Stem.Limit
+open FilterZF
 theoremₛ tint (rows : Rows_d pairs w b P δ E) (Y C : M.Domain) :
     ∃ T Q, Tint_d M b P E Y C T Q := by
   obtainₛ W,un := ⟪E ∪ δ⟫

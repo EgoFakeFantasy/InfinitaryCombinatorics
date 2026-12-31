@@ -1,4 +1,5 @@
 import BlockTests
+import FrechetLinked
 
 /-! Countable ground exceptions for each interval name over a σ-Fréchet-linked order. -/
 namespace InfinitaryCombinatorics.CountableSupport

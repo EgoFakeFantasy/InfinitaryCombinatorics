@@ -1,4 +1,5 @@
 import TowerCoinitial
+import TowerTables
 
 /-! Interpolation for a last right endpoint and for equal lengths. -/
 namespace InfinitaryCombinatorics.CountableSupport
@@ -63,13 +64,14 @@ theoremₛ finite_end (hw : M.IsOmega w) (pn : PAt_d pairs w p)
     exact fun _ => id
   exact le_trans Z hw paths (e'.le l m b a lm lb ma) bj
 
-variable (M : Structure.{u}) in
+variable (M)
 private set_predicate Inside_d / inside_m (A R e i n x) in M :=
   ⟪∃ j a b, entry_sat_l(i,j,e) ∧ seen_sat_l(A,i,n,a) ∧ node_sat_l(R,j,n,b) ∧ a ⊆ x ∧ x ⊆ b⟫
 
-variable (M : Structure.{u}) in
 private set_predicate IntervalCode_d / intervalCode_m (A R e H s E j k) in M :=
   ⟪∃ n ∈ s, ∃ x, tag_sat_l(H,E,k,n,x) ∧ inside_sat_l(A,R,e,j,n,x)⟫
+
+variable {M}
 
 /-- When both sides have length p, the closed intervals already form
 a descending chain modulo finite. The alphabet at n is H(n) itself. -/

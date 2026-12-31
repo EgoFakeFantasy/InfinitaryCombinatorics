@@ -1,6 +1,7 @@
 import MadBlockTest
 import YesMetaZFC.SetTheory.Card.SmallEnumeration
 import YesMetaZFC.Model.Forcing.Ground.TreeShift
+import FrechetPreservation
 
 /-! Finite blocks, gap tests and full embeddings. -/
 namespace InfinitaryCombinatorics.CountableSupport

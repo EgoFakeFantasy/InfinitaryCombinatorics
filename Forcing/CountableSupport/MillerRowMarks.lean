@@ -14,23 +14,23 @@ namespace Miller
 open YesMetaZFC.SetTheory.Descriptive
 variable {ω A T S : M.Domain}
 
-variable (M : Structure.{u}) in
+variable (M)
 set_predicate RowMark_d / rowMark_m (A H j m Q) in M :=
   ⟪∃ P ∈ A, Q ⊆ P ∧ ∃ a, kpair_sat_l(a, j, m) ∧ entry_sat_l(a, P, H)⟫
 
-variable (M : Structure.{u}) in
 set_predicate Far_d / far_m (ω A H j i P Q) in M :=
   ⟪Q ⊆ P ∧ ∃ m ∈ ω, i ∈ m ∧ rowMark_sat_l(A, H, j, m, Q)⟫
 
-variable (M : Structure.{u}) in
 set_predicate Index_d / index_m (J j i k) in M :=
   ⟪∃ a, kpair_sat_l(a, j, i) ∧ entry_sat_l(a, k, J)⟫
 
-variable (M : Structure.{u}) in
 set_predicate PickRow_d / pickRow_m (ω A H J k P Q) in M :=
   ⟪∀ j i, index_sat_l(J, j, i, k) → far_sat_l(ω, A, H, j, i, P, Q)⟫
 
-variable {N H p J : M.Domain}
+set_predicate Available_d / available_m (A N H a m) in M :=
+  ⟪∃ P j, kpair_sat_l(a, P, j) ∧ ∃ Q ∈ N, Q ⊆ P ∧ rowMark_sat_l(A, H, j, m, Q)⟫
+
+variable {M} {N H p J : M.Domain}
 
 def Schedule (M : Structure.{u}) (ω J : M.Domain) : Prop :=
   (∀ j i, M.mem j ω → M.mem i ω → ∃ k, M.mem k ω ∧ Index_d M J j i k) ∧
@@ -81,10 +81,6 @@ theorem row_options (hw : M.IsOmega ω) (pos : Poset_d pairs ω A T S)
   obtain_dep ⟨k, hk, ji⟩ := sch.1 j i hj hi
   obtain_dep ⟨Q, qn, hq⟩ := pick P hP k hk
   exact ⟨Q, qn, (mark k P Q).mp hq j i ji⟩
-
-variable (M : Structure.{u}) in
-set_predicate Available_d / available_m (A N H a m) in M :=
-  ⟪∃ P j, kpair_sat_l(a, P, j) ∧ ∃ Q ∈ N, Q ⊆ P ∧ rowMark_sat_l(A, H, j, m, Q)⟫
 
 /-- The old family supplies one colour set for every label and row.
 The possibilities are computed in the ground model before fusion. -/

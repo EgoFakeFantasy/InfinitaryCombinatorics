@@ -1,5 +1,4 @@
 import PPointLift
-import MillerSuccessor
 
 namespace InfinitaryCombinatorics.CountableSupport
 

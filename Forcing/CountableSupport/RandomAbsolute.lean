@@ -1,4 +1,5 @@
 import RandomLetters
+import RandomFinite
 
 /-! Absoluteness of finite codes, the dyadic price and membership at checked points. -/
 namespace InfinitaryCombinatorics.CountableSupport

@@ -1,4 +1,7 @@
-import MixedInput
+import BookkeepingTasks
+import RestrictedSolution
+import RestrictedRandomOffer
+import MixedTag
 
 /-! Define the mixed iteration rule on partial histories and identify the free coordinates. -/
 namespace InfinitaryCombinatorics.CountableSupport

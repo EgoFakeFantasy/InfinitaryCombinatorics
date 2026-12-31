@@ -1,5 +1,6 @@
 import MadBlockCode
 import BlockLimit
+import MadBlockImage
 
 /-! Uniform gaps at limit stages of finite support iterations. -/
 namespace InfinitaryCombinatorics.CountableSupport

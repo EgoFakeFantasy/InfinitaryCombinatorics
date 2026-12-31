@@ -1,4 +1,5 @@
 import BoundAbsoluteness
+import HullContext
 
 /-! Two maximum-principle selectors, first for a common tail bound and then for a compatible prediction. -/
 namespace InfinitaryCombinatorics.CountableSupport
@@ -23,33 +24,30 @@ local_alias "atRow" => Miller.CheckedAt Z Property ω W b
 open YesMetaZFC.SetTheory.Internal
 variable {l t G P χ I J : M.Domain}
 
-variable (M : Structure.{u}) in
+variable (M)
 set_predicate Tail_d / tail_m (ω l f h) in M :=
   ⟪∀ i ∈ ω, (l ∈ i ∨ l = i) → ∀ x y, entry_sat_l(i,x,f) → entry_sat_l(i,y,h) → x ∈ y⟫
 
-variable (M : Structure.{u}) in
 set_predicate Available_d / available_m (ω B C D V H W q g G l f) in M :=
   ⟪∃ r, option_sat_l(ω,C,D,V,H,W,q,g,l,r,f) ∧ accepted_sat_l(B,V,G,r)⟫
 
-variable (M : Structure.{u}) in
 set_predicate Envelope_d / envelope_m (ω B C D V H W q g G h) in M :=
   ⟪h ∈ W ∧ ∀ l ∈ ω, ∃ f, available_sat_l(ω,B,C,D,V,H,W,q,g,G,l,f) ∧ tail_sat_l(ω,l,f,h)⟫
 
-variable (M : Structure.{u}) in
 set_predicate PairAt_d / pairAt_m (ω B C D V H W q g G h l z) in M :=
   ⟪∃ r f, kpair_sat_l(z,r,f) ∧ option_sat_l(ω,C,D,V,H,W,q,g,l,r,f) ∧
     accepted_sat_l(B,V,G,r) ∧ tail_sat_l(ω,l,f,h)⟫
 
-variable (M : Structure.{u}) in
 set_predicate SelectEnv_d / selectEnv_m (t G h) in M :=
   ⟪∃ ω B C D V H W q g, context_sat_l(t,ω,B,C,D,V,H,W,q,g) ∧
     envelope_sat_l(ω,B,C,D,V,H,W,q,g,G,h)⟫
 
-variable (M : Structure.{u}) in
 set_predicate SelectPair_d / selectPair_m (t G z) in M :=
   ⟪∃ a h l, triple_sat_l(t,a,h,l) ∧
     ∃ ω B C D V H W q g, context_sat_l(a,ω,B,C,D,V,H,W,q,g) ∧
     pairAt_sat_l(ω,B,C,D,V,H,W,q,g,G,h,l,z)⟫
+
+variable {M}
 
 noncomputable def envSchema : UnarySchema 2 := { code := closedₛ selectEnv_m (.bound 2) (.bound 1) .newest }
 noncomputable def pairSchema : UnarySchema 2 := { code := closedₛ selectPair_m (.bound 2) (.bound 1) .newest }

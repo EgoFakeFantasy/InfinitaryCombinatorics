@@ -1,4 +1,4 @@
-import ConeChoice
+import VerticalSmall
 
 /-! The small-set closure needed for intersections with a chain-condition forcing. -/
 namespace InfinitaryCombinatorics.CountableSupport

@@ -1,5 +1,6 @@
 import MillerMad
 import MillerArbitraryGround
+import MadTightCH
 
 namespace InfinitaryCombinatorics.CountableSupport
 

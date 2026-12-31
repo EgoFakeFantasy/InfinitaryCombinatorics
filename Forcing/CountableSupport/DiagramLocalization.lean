@@ -1,4 +1,5 @@
 import DiagramFunctions
+import DiagramAbsolute
 
 /-! Localization codes present the null ideal under inclusion for every divergent width. -/
 namespace InfinitaryCombinatorics.CountableSupport

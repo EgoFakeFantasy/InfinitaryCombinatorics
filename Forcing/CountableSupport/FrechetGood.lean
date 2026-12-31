@@ -1,5 +1,4 @@
 import FrechetLinked
-import SplittingUpper
 
 /-! A uniform escape test for names over a countable Fréchet-linked cover. -/
 namespace InfinitaryCombinatorics.CountableSupport

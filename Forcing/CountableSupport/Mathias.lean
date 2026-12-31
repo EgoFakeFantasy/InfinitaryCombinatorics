@@ -14,7 +14,7 @@ local_alias "pairs" => kpair_interpretation_l M (And.left Z) (KP.exists_pair (ZF
 
 namespace Mathias
 
-variable (I : kpair_convention_l.Interpretation M) in
+variable (I : kpair_convention_l.Interpretation M)
 set_predicate StemPool_d / stemPool_m (ω s a) in M using I :=
   ⟪s ⊆ ω ∧ a ⊆ ω ∧ finite_sat_l(ω, s) ∧ (∀ n ∈ ω, ∃ m ∈ a, n ∈ m) ∧
     (∀ i ∈ s, ∀ j ∈ a, i ∈ j)⟫
@@ -24,7 +24,6 @@ set_predicate Stronger_d / stronger_m (p q) in M :=
   ⟪∃ s a r c, kpair_sat_l(p, s, a) ∧ kpair_sat_l(q, r, c) ∧
     r ⊆ s ∧ a ⊆ c ∧ (∀ n ∈ s, n ∈ r ∨ n ∈ c)⟫
 
-variable (I : kpair_convention_l.Interpretation M) in
 set_predicate Poset_d / poset_m (ω A T t) in M using I :=
   ⟪(∀ p, p ∈ A ↔ (∃ s a, kpair_sat_l(p, s, a) ∧ StemPool_d(ω, s, a))) ∧
     (∀ v ∈ T, ∃ p q, kpair_sat_l(v, p, q)) ∧

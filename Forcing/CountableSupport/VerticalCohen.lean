@@ -27,12 +27,19 @@ local_alias "cut" => fun a => M.mem a B ∧ Ω a
 local_alias "small" => extension_l M zf B R B (fun a => M.mem a B ∧ Ω a)
 local_alias "large" => extension_l M zf D V D Ω
 
-variable (I : kpair_convention_l.Interpretation M) (hE : Extensional M) in
+section
+variable (I : kpair_convention_l.Interpretation M) (hE : Extensional M)
 set_predicate SupportedProducts_d / supportedProducts_m (w γ P Q r) in M using I, hE :=
   ⟪∃ b δ A T t S X L, (∀ x, ¬ x ∈ b) ∧ Formula.satisfies_isSuccessor_iff(δ,γ) ∧
     check_sat_l(b,P,A) ∧ check_sat_l(b,Q,T) ∧ check_sat_l(b,r,t) ∧ Constant_d(S,γ,A,T,t) ∧
     Formula.satisfies_isPowerSet_iff(X,S) ∧ Grid_d(w,b,δ,X,L) ∧ Executed_d(w,b,δ,L) ∧
     SupportsMaps_d(w,b,S,L)⟫
+
+set_predicate CohenSupport_d / cohenSupport_m () in M using I, hE :=
+  ⟪∀ γ, Formula.satisfies_isOrdinal_iff(γ) → ∃ w P Q r, Formula.satisfies_isOmega_iff(w) ∧
+    cohen_sat_l(w,P,Q) ∧ top_sat_l(P,Q,r) ∧
+    SupportedProducts_d(w,γ,P,Q,r)⟫
+end
 
 theoremₛ supported_products (enum : Nat → M.Domain) (onto : Function.Surjective enum)
     (hw : M.IsOmega w) (pr : Products_d pairs w γ P Q r) :
@@ -40,12 +47,6 @@ theoremₛ supported_products (enum : Nat → M.Domain) (onto : Function.Surject
   rcases pr with ⟨b,δ,A,T,t,S,X,L,hb,hd,ca,ct,cy,c,power,mat,exec,_⟩
   exact ⟨b,δ,A,T,t,S,X,L,hb,hd,ca,ct,cy,c,power,mat,exec,
     bound_maps Z enum onto hw power mat exec⟩
-
-variable (I : kpair_convention_l.Interpretation M) (hE : Extensional M) in
-set_predicate CohenSupport_d / cohenSupport_m () in M using I, hE :=
-  ⟪∀ γ, Formula.satisfies_isOrdinal_iff(γ) → ∃ w P Q r, Formula.satisfies_isOmega_iff(w) ∧
-    cohen_sat_l(w,P,Q) ∧ top_sat_l(P,Q,r) ∧
-    SupportedProducts_d(w,γ,P,Q,r)⟫
 
 noncomputable def cohenSupport : Sentence := ⟨cohenSupport_m,cohenSupport_m_freeClosed⟩
 

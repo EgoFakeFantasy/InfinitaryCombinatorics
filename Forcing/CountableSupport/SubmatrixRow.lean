@@ -1,4 +1,5 @@
 import SubmatrixRecord
+import NiceValues
 
 /-! Selecting a nice name for a value of the generic cone. -/
 namespace InfinitaryCombinatorics.CountableSupport

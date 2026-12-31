@@ -1,4 +1,5 @@
 import CategoryReaping
+import CategoryEquality
 
 /-! An upper witness for simultaneous splitting of size non(ℳ). -/
 namespace InfinitaryCombinatorics.CountableSupport

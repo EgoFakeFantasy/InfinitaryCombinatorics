@@ -20,9 +20,14 @@ local_alias "fin" => Finite_d pairs w
 local_alias "pow" => M.IsPowerSetOf
 local_alias "ent" => Entry_d M
 
-variable (M : Structure.{u}) in
+variable (M)
 set_predicate All_d / all_m (H U n) in M :=
   ⟪∀ x ∈ U, entry_sat_l(n,x,H)⟫
+
+set_predicate Layer_d / layer_m (P X n B) in M :=
+  ⟪∀ y, y ∈ B ↔ y ∈ P ∧ inside_sat_l(P,X,n,y)⟫
+
+variable {M}
 
 include Z in
 /-- Bound a locally available index on a compact piece. The sections
@@ -75,10 +80,6 @@ theoremₛ sweep_formula (hw : M.IsOmega w) (power : pow P w) (cl : Clopen_d M w
   intro x hx
   obtain_dep ⟨n,hn,h⟩ := bound x hx
   exact ⟨n,hn,((edge n x).mp h).2.2⟩
-
-variable (M : Structure.{u}) in
-set_predicate Layer_d / layer_m (P X n B) in M :=
-  ⟪∀ y, y ∈ B ↔ y ∈ P ∧ inside_sat_l(P,X,n,y)⟫
 
 include Z in
 theoremₛ layer (P X n : M.Domain) : ∃ B, Layer_d M P X n B := by

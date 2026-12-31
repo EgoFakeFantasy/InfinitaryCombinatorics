@@ -1,4 +1,5 @@
 import RectanglePull
+import MatrixChain
 
 /-! Outside coordinates through the common row and regular embeddings. -/
 namespace InfinitaryCombinatorics.CountableSupport

@@ -1,5 +1,6 @@
 import CategoryReading
 import CheckedLaw
+import CategoryWitness
 
 /-! Nonmeager sets survive countable support iterations with lifted traces. -/
 namespace InfinitaryCombinatorics.CountableSupport

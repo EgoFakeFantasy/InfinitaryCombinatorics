@@ -1,4 +1,4 @@
-import StemValues
+import AntiHigh
 
 /-! Inserting arbitrary old slaloms without increasing the stem.
 The singleton specialization respects the identity width at zero. -/

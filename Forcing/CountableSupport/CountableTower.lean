@@ -34,13 +34,14 @@ theorem tail_infinite (hw : M.IsOmega ω) {X Y} (big : InfiniteReal_d M ω X)
 
 namespace Mathias
 
-variable (M : Structure.{u}) in
+variable (M)
 set_predicate Tracks_d / tracks_m (ω L o p) in M :=
   ⟪∃ a, kpair_sat_l(p, o, a) ∧ ∀ X ∈ L, ∃ Y ∈ L, tailSub_sat_l(ω, Y, a)⟫
 
-variable (M : Structure.{u}) in
 set_predicate IntersectStep_d / intersectStep_m (J i p q) in M :=
   ⟪thin_sat_l(p, q) ∧ ∀ X, entry_sat_l(X, i, J) → ∃ s b, kpair_sat_l(q, s, b) ∧ b ⊆ X⟫
+
+variable {M}
 
 /-- Every countable chain of infinite reals modulo finite has an infinite
 pseudointersection. The empty chain is allowed. -/

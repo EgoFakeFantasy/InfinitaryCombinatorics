@@ -1,4 +1,4 @@
-import MadIdealTrace
+import MillerMadPreservation
 
 namespace InfinitaryCombinatorics.CountableSupport
 

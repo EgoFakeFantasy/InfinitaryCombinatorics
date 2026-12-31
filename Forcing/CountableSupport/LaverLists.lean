@@ -1,6 +1,6 @@
 import LaverFiniteCover
-import StemAgreement
 import SlalomSize
+import LaverLetters
 
 /-! Finite lists for a slow Laver fusion, starting with a single trunk. -/
 namespace InfinitaryCombinatorics.CountableSupport

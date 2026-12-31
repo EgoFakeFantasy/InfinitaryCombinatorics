@@ -1,6 +1,4 @@
 import FinitePatterns
-import StemChain
-import CenteredValue
 
 /-! Finite support rows with a predetermined natural stem at every active coordinate. -/
 namespace InfinitaryCombinatorics.CountableSupport
@@ -22,7 +20,7 @@ local_alias "fin" => Finite_d pairs w
 local_alias "pow" => M.IsPowerSetOf
 local_alias "ent" => Entry_d M
 
-variable (M : Structure.{u}) in
+variable (M)
 set_predicate Label_d / label_m (x s) in M :=
   ⟪∃ F, kpair_sat_l(x,s,F)⟫
 
@@ -31,10 +29,11 @@ noncomputable def first : Formula 1 2 := label_m (.bound 1) .newest
 theorem first_closed : first.FreeClosed := label_m_freeClosed _ _ rfl rfl
 
 attribute [local simp] first_closed in
-variable (M : Structure.{u}) in
 set_predicate Known_d / known_m (B R b a x s) in M
     using (2 : Nat), first, first_closed :=
   ⟪∃ z, check_sat_l(b,s,z) ∧ force_at_anchor_sat_l(rowₛ[z,x],B,R,B,a,x)⟫
+
+variable {M}
 
 section
 variable (J : kpair_convention_l.Interpretation M)

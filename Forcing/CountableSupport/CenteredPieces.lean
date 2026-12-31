@@ -1,5 +1,5 @@
-import FrechetPreservation
-import CantorSplitting
+import FiniteMass
+import BoundTable
 
 /-! Internal σ-centeredness and possible readings of a bounded name. -/
 namespace InfinitaryCombinatorics.CountableSupport

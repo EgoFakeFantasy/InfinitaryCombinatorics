@@ -1,5 +1,4 @@
 import SplitReply
-import HullPreparation
 
 /-! Uniform preparation of table readings and two-colour replies. -/
 namespace InfinitaryCombinatorics.CountableSupport

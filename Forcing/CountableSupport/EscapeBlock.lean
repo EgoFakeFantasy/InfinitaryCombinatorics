@@ -1,4 +1,6 @@
 import EscapeGain
+import GuardrailAssembly
+import GuardrailBooks
 
 /-! A checked initial block is linearly unbounded in every later column of the same guardrail iteration. -/
 namespace InfinitaryCombinatorics.CountableSupport

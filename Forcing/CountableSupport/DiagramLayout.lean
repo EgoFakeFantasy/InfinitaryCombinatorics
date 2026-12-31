@@ -1,6 +1,4 @@
-import DiagramAvoidance
-import CategoryIdentities
-import CategoryEquality
+import RandomComparison
 
 /-! Fix graph domains, a random alphabet and a divergent slalom width across extensions. -/
 namespace InfinitaryCombinatorics.CountableSupport
@@ -15,7 +13,6 @@ local_alias "kp" => ZF.modelsKP (ZFC.models_zf_l Z)
 
 
 namespace DiagramCodes
-open Submatrix
 open YesMetaZFC.SetTheory.Internal
 variable {w A B D E F G H I J L P Q R S T U V W X Y Z' t r s u v p q x y z a b c d e f g h k l m n i j α β γ δ ν N χ o ω μ θ κ ψ ρ σ τ η ι ε ξ ζ : M.Domain}
 local_alias "card" => M.CardinalLessOrEqual pairs

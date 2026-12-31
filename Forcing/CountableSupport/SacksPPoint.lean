@@ -1,6 +1,7 @@
 import SacksDecisions
 import MillerAllBases
 import CheckedLaw
+import BinaryProper
 
 /-! P-point preservation for Sacks iterations of arbitrary internal length. -/
 namespace InfinitaryCombinatorics.CountableSupport

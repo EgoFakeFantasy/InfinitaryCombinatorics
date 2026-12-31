@@ -14,19 +14,20 @@ namespace Miller
 open YesMetaZFC.SetTheory.Descriptive
 variable {ω A T S : M.Domain}
 
-variable (M : Structure.{u}) in
+variable (M)
 set_predicate Settled_d / settled_m (A H C X k P) in M :=
   ⟪∀ x ∈ X, ¬ k ∈ x → colour_sat_l(A, H, C, x, P)⟫
+
+set_predicate Homogeneous_d / homogeneous_m (ω A H C X q) in M :=
+  ⟪infiniteReal_sat_l(ω, X) ∧
+    ∀ i ∈ X, ∀ r ∈ A, r ⊆ q → ∃ L ∈ A, L ⊆ r ∧ colour_sat_l(A, H, C, i, L)⟫
+
+variable {M}
 
 variable (I : kpair_convention_l.Interpretation M) in
 set_predicate Ready_d / ready_m (ω A N H B C R X t P) in M using I :=
   ⟪P ⊆ R ∧ ∃ k ∈ ω, preferred_sat_l(ω, A, N, H, B, C, P, t, k) ∧
     settled_sat_l(A, H, C, X, k, P)⟫
-
-variable (M : Structure.{u}) in
-set_predicate Homogeneous_d / homogeneous_m (ω A H C X q) in M :=
-  ⟪infiniteReal_sat_l(ω, X) ∧
-    ∀ i ∈ X, ∀ r ∈ A, r ⊆ q → ∃ L ∈ A, L ⊆ r ∧ colour_sat_l(A, H, C, i, L)⟫
 
 variable {N H B C R p : M.Domain}
 

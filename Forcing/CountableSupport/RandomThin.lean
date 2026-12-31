@@ -1,4 +1,5 @@
 import RandomDemand
+import RandomFront
 
 /-! Use the existing Miller thinning theorem for one labelled step. -/
 namespace InfinitaryCombinatorics.CountableSupport

@@ -14,17 +14,16 @@ namespace Miller
 open YesMetaZFC.SetTheory.Descriptive
 variable {ω A T S : M.Domain}
 
-variable (M : Structure.{u}) in
+variable (M)
 set_predicate Both_d / both_m (ω A H X i Q) in M :=
   ⟪(∃ m ∈ ω, i ∈ m ∧ m ∈ X ∧ mark_sat_l(A, H, m, Q)) ∧
     (∃ m ∈ ω, i ∈ m ∧ ¬ m ∈ X ∧ mark_sat_l(A, H, m, Q))⟫
 
-variable (M : Structure.{u}) in
 set_predicate Resolved_d / resolved_m (ω A H q) in M :=
   ⟪(∃ i ∈ ω, ¬ ∃ Q ∈ A, laterMark_sat_l(ω, A, H, i, q, Q)) ∨
     (∃ X, X ⊆ ω ∧ ∀ i ∈ ω, ∀ r ∈ A, r ⊆ q → ∃ Q ∈ A, Q ⊆ r ∧ both_sat_l(ω, A, H, X, i, Q))⟫
 
-variable {H X p : M.Domain}
+variable {M} {H X p : M.Domain}
 
 theorem both_down {i Q r} (sub : M.MemberSubset r Q)
     (h : Both_d M ω A H X i Q) : Both_d M ω A H X i r := by

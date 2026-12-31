@@ -1,5 +1,4 @@
-import StemAgreement
-import InternalTukey
+import CanonicalNames
 
 /-! The finite coding argument for anti-localization. A slot of
 width k selects at most k finite tuples. Give each tuple a different
@@ -16,7 +15,6 @@ local_alias "kp" => ZF.modelsKP (ZFC.models_zf_l Z)
 
 
 namespace WidthCoding
-open Miller
 variable {w h E L J H s i t f A y j X k : M.Domain}
 
 def Codes (I : kpair_convention_l.Interpretation M) (w E : M.Domain) : Prop :=

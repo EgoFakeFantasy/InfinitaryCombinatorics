@@ -11,19 +11,19 @@ local_alias "zf" => ZFC.models_zf_l Z
 local_alias "pairs" => kpair_interpretation_l M (And.left Z) (KP.exists_pair (ZF.modelsKP zf))
 local_alias "kp" => ZF.modelsKP (ZFC.models_zf_l Z)
 
-variable (M : Structure.{u}) in
+variable (M)
 set_predicate Bits_d / bits_m (w H p Y) in M :=
   ⟪∀ i, i ∈ Y ↔ i ∈ w ∧ entry_sat_l(i, p, H)⟫
 
-variable (M : Structure.{u}) in
 set_predicate Slot_d / slot_m (w H J E i a) in M :=
   ⟪∃ p ∈ E, ∃ Y, kpair_sat_l(a, p, Y) ∧ bits_sat_l(w, H, p, Y) ∧
     (∀ q, entry_sat_l(q, i, J) → Formula.satisfies_extensionalEq_iff_eq(q, p))⟫
 
-variable (M : Structure.{u}) in
 set_predicate ReadCode_d / readCode_m (w G X F) in M :=
   ⟪∀ i ∈ w, i ∈ X ↔ ∃ n ∈ w, ∃ a, entry_sat_l(n, a, F) ∧
     ∃ p ∈ G, ∃ Y, kpair_sat_l(a, p, Y) ∧ i ∈ Y⟫
+
+variable {M}
 
 /-- Countably many dense conditions, each paired with the real of
 positive decisions at that condition. Unused slots repeat valid rows. -/

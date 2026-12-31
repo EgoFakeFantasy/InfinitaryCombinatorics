@@ -33,7 +33,7 @@ set_predicate Mapping_d / mapping_m (N W g) in M using I :=
 noncomputable def mapBody : Formula 1 3 := mapping_m (.bound 1) (.bound 2) .newest
 theorem mapClosed : mapBody.FreeClosed := mapping_m_freeClosed _ _ _ rfl rfl rfl
 
-variable (M : Structure.{u}) in
+variable (M)
 attribute [local simp] mapClosed in
 set_predicate MapCheck_d / mapCheck_m (B R b A T t) in M
     using (3 : Nat), mapBody, mapClosed satisfies mapCheck_read_l :=
@@ -48,13 +48,12 @@ theoremₛ mapCheck_sat_l (M : Structure.{u}) (hE : Extensional M) {n}
   apply forces_env_l hE mapBody mapClosed
   exact Fin.cases rfl (Fin.cases rfl (Fin.cases rfl (fun i => Fin.elim0 i)))
 
-variable (M : Structure.{u}) in
 set_predicate MapReader_d / mapReader_m (Y L i b D V f N) in M :=
   ⟪∃ U ∈ Y, ∃ H K B R r, Cell_d(L,U,H,K) ∧ entry_sat_l(i,B,H) ∧ entry_sat_l(i,R,K) ∧
     name_sat_l(B,r) ∧ ∀ p ∈ D, ∀ W c d, check_sat_l(b,N,c) → check_sat_l(b,W,d) →
       mapCheck_sat_l(D,V,p,c,d,f) → eq_force_sat_l(D,V,D,p,f,r)⟫
 
-variable (mat : Grid_d pairs w b δ X L) (crown : Cell_d M L S F G) (cover : Cover_d M S X Y)
+variable {M} (mat : Grid_d pairs w b δ X L) (crown : Cell_d M L S F G) (cover : Cover_d M S X Y)
 include mat crown cover
 variable (hd : ent i D F) (hv : ent i V G)
 variable (directed : Direct_d M Y L F G i) (nf : Name_d M D f)

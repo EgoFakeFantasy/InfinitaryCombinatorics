@@ -1,4 +1,4 @@
-import RectangleCapture
+import CanonicalNames
 
 /-! Encoding natural numbers by unary words in fresh rows of the upstream Cohen poset. -/
 namespace InfinitaryCombinatorics.CountableSupport

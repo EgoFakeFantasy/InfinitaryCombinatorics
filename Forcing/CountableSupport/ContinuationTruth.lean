@@ -1,4 +1,5 @@
 import QuotientGeneric
+import QuotientDenial
 
 namespace InfinitaryCombinatorics.CountableSupport
 

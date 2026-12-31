@@ -1,4 +1,4 @@
-import PreliminaryCover
+import ConeStock
 
 /-! Check the two ordinal orders and turn a semantic cone into a forcing assertion. -/
 namespace InfinitaryCombinatorics.CountableSupport

@@ -1,4 +1,11 @@
 import PredictionDefeat
+import EDLaw
+import EDStageLaw
+import SmallGeneric
+import SmallStage
+import SmallCohen
+import EscapeLaw
+import PredictionLaw
 
 /-! Orders with a small dense set preserve prediction for any alphabet. -/
 namespace InfinitaryCombinatorics.CountableSupport

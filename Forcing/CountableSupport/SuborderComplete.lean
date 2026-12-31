@@ -1,4 +1,5 @@
 import SuborderClosure
+import PrefixContinuum
 
 /-! Reflected small obstructions yield complete suborders and preserve the chain condition. -/
 namespace InfinitaryCombinatorics.CountableSupport

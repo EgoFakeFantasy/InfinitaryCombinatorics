@@ -1,4 +1,4 @@
-import SmallGeneric
+import SmallPullback
 
 /-! Lift a dense countable union of centered pieces, preserving the internally finite common lower bound requirement. -/
 namespace InfinitaryCombinatorics.CountableSupport

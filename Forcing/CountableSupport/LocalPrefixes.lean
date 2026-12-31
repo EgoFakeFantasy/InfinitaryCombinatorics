@@ -1,4 +1,5 @@
 import LocalBlocks
+import WidthRows
 
 /-! Finite word coding and coordinatewise decoding on the chosen blocks. -/
 namespace InfinitaryCombinatorics.CountableSupport
@@ -29,6 +30,13 @@ private set_predicate PrefixAt_d / prefixAt_m (E L f j y) in M :=
 
 set_predicate ReadsDigit_d / readsDigit_m (E i x y) in M :=
   ⟪∃ u, entry_sat_l(u,y,E) ∧ entry_sat_l(i,x,u)⟫
+
+set_predicate Decoded_d / decoded_m (E J s i x) in M :=
+  ⟪∃ j, entry_sat_l(i,j,J) ∧ (∃ a, a ∈ j) ∧
+      ∃ y, entry_sat_l(j,y,s) ∧ ReadsDigit_d(E,i,x,y)⟫
+
+set_predicate Unpack_d / unpack_m (w E J s r) in M :=
+  ⟪∀ i ∈ w, ∀ x ∈ w, entry_sat_l(i,x,r) ↔ Decoded_d(E,J,s,i,x)⟫
 end
 
 /-- A finite word is a function. In particular a digit at a fixed
@@ -65,16 +73,6 @@ theoremₛ code_prefixes (hw : M.IsOmega w) (code : Codes pairs w E)
     subst a
     exact ⟨u,uy,fun i hi x ix => (cut.2 i x).mpr ⟨hi,ix⟩⟩)
   exact ⟨g,fg,fun j v y jv jy => (rel j y).mp (law j y jy) v jv⟩
-
-section
-variable (M : Structure.{u})
-set_predicate Decoded_d / decoded_m (E J s i x) in M :=
-  ⟪∃ j, entry_sat_l(i,j,J) ∧ (∃ a, a ∈ j) ∧
-      ∃ y, entry_sat_l(j,y,s) ∧ ReadsDigit_d(E,i,x,y)⟫
-
-set_predicate Unpack_d / unpack_m (w E J s r) in M :=
-  ⟪∀ i ∈ w, ∀ x ∈ w, entry_sat_l(i,x,r) ↔ Decoded_d(E,J,s,i,x)⟫
-end
 
 /-- Select the output relation by separation on ω × ω. -/
 theoremₛ unpack (E J s : M.Domain) :

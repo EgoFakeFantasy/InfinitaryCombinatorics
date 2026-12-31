@@ -1,4 +1,5 @@
-import MixedAnswers
+import RestrictedGeneric
+import MixedSections
 
 /-! Factor the localization bound through the identity width. The existing Tukey reduction then works for every divergent width. -/
 namespace InfinitaryCombinatorics.CountableSupport

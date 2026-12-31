@@ -1,4 +1,5 @@
 import PredictionMeasured
+import PredictionSample
 
 /-! A single response bounds all digits whose labels have a positive intersection. -/
 namespace InfinitaryCombinatorics.CountableSupport

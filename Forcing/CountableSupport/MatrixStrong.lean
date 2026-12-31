@@ -1,4 +1,5 @@
 import MatrixMatches
+import RectangleCapture
 
 /-! Strong eventual-difference unboundedness from a vertical family of coordinate readings. -/
 namespace InfinitaryCombinatorics.CountableSupport

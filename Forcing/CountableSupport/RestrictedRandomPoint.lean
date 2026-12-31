@@ -1,4 +1,6 @@
 import RestrictedRandomRead
+import PredictionFamily
+import RestrictedRandomDense
 
 /-! Read a new Cantor real and reflect each alleged hit to an old point in an avoiding condition. -/
 namespace InfinitaryCombinatorics.CountableSupport

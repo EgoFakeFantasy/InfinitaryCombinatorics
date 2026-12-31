@@ -1,5 +1,4 @@
 import RandomProjection
-import SplittingUpper
 
 /-! Find a later label in a refinement without assuming that internal naturals are standard. -/
 namespace InfinitaryCombinatorics.CountableSupport

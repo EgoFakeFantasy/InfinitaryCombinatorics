@@ -1,4 +1,5 @@
 import InitialMaster
+import UniformMoves
 
 namespace InfinitaryCombinatorics.CountableSupport
 

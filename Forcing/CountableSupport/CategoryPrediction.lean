@@ -1,5 +1,6 @@
 import CategoryEnvelope
 import LocalPrefixes
+import CategoryMoves
 
 /-! Reading a guide from a single real that agrees with its prefix codes infinitely often. -/
 namespace InfinitaryCombinatorics.CountableSupport

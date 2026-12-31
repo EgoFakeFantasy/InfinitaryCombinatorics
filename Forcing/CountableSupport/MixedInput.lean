@@ -1,4 +1,6 @@
 import MixedTag
+import RestrictedSolution
+import RestrictedRandomOffer
 
 /-! Instantiate the three small forcing requests in every prefix extension using the scheduled family. -/
 namespace InfinitaryCombinatorics.CountableSupport

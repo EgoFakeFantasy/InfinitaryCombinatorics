@@ -30,13 +30,14 @@ local_alias "along" => Along pairs w
 local_alias "sub" => M.MemberSubset
 
 namespace Tables
-variable (M : Structure.{u}) in
+variable (M)
 private set_predicate Continue_d / continue_m (A F i n v) in M :=
   ⟪∃ f a, seen_sat_l(F,i,n,f) ∧ seen_sat_l(A,i,n,a) ∧ copy_sat_l(a,f,v)⟫
 
-variable (M : Structure.{u}) in
 private set_predicate ContinueCode_d / continueCode_m (A F D s E j k) in M :=
   ⟪∃ n ∈ s, ∃ x, tag_sat_l(D,E,k,n,x) ∧ continue_sat_l(A,F,j,n,x)⟫
+
+variable {M}
 
 private theoremₛ continuation (hw : M.IsOmega w) (pn : PAt_d pairs w p)
     (closed : Closed pairs w p) (spaces : Fibres pairs w D) (hs : inf s)

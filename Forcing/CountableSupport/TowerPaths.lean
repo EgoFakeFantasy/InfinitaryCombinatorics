@@ -1,4 +1,4 @@
-import TowerRead
+import TowerDiagram
 
 /-! Partial paths, comparisons and interpolation on infinite supports. -/
 namespace InfinitaryCombinatorics.CountableSupport

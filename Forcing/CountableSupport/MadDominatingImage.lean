@@ -1,4 +1,4 @@
-import MathiasMadForced
+import MathiasMad
 
 namespace InfinitaryCombinatorics.CountableSupport
 
@@ -12,7 +12,6 @@ local_alias "kp" => ZF.modelsKP (ZFC.models_zf_l Z)
 
 namespace Mad
 
-open RowQuotient
 variable {w A J a f : M.Domain}
 
 /-- Overlap bounds transport along a transitive image. The displayed

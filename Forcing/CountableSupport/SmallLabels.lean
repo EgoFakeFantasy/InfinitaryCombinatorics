@@ -1,4 +1,4 @@
-import EDStageLaw
+import EDKit
 
 /-! The auxiliary colour codes the conditions of a small factor. An empty stem is reserved for its top. Nonempty one-digit stems realize all codes. -/
 namespace InfinitaryCombinatorics.CountableSupport

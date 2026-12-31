@@ -23,13 +23,14 @@ local_alias "ent" => Entry_d M
 
 open InternalRelation WidthCoding
 
-variable (M : Structure.{u}) in
+variable (M)
 private set_predicate Point_d / point_m (x X) in M :=
   ⟪∀ y, y ∈ X ↔ Formula.satisfies_extensionalEq_iff_eq(y,x)⟫
 
-variable (M : Structure.{u}) in
 private set_predicate Outside_d / outside_m (X x) in M :=
   ⟪x ∉ X⟫
+
+variable {M}
 
 theoremₛ incidence (hw : M.IsOmega w) (power : pow P w) :
     (membership pairs w P).Reduces (inclusion pairs w P) pairs := by

@@ -1,4 +1,4 @@
-import SplitColours
+import SplitHull
 
 /-! Replacing a name of a real by a table with dense tails. -/
 namespace InfinitaryCombinatorics.CountableSupport

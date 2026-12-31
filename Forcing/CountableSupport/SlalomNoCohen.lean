@@ -1,4 +1,5 @@
 import SlalomDifference
+import SlalomSentence
 
 /-! No real can hit every old real even once under the Laver property. -/
 namespace InfinitaryCombinatorics.CountableSupport

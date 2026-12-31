@@ -13,15 +13,17 @@ local_alias "kp" => ZF.modelsKP (ZFC.models_zf_l Z)
 
 namespace Mathias
 
-variable (M : Structure.{u}) in
+variable (M)
 set_predicate Long_d / long_m (n p) in M :=
   ⟪∃ s a, kpair_sat_l(p, s, a) ∧ ∃ m ∈ s, n ∈ m⟫
 
-variable (M : Structure.{u}) in
 set_predicate Pure_d / pure_m (X p) in M :=
   ⟪∃ s a, kpair_sat_l(p, s, a) ∧ (a ⊆ X ∨ (∀ i ∈ a, ¬ i ∈ X))⟫
 
-variable {ω A T top : M.Domain} {G : M.Domain → Prop}
+set_predicate InStem_d / inStem_m (H i) in M :=
+  ⟪∃ p ∈ H, ∃ s a, kpair_sat_l(p, s, a) ∧ i ∈ s⟫
+
+variable {M} {ω A T top : M.Domain} {G : M.Domain → Prop}
 
 include Z in
 /-- Meet an internally definable dense class of conditions. -/
@@ -130,10 +132,6 @@ theorem pure (hw : M.IsOmega ω) (pos : Poset_d pairs ω A T top)
   have hq := (pos.1 q).mpr ⟨s, b, qs, hb⟩
   exact ⟨q, hq, (pos.2.2.1 q p).mpr ⟨hq, hp, s, b, s, a, qs, ps, fun _ h => h, ba,
     fun _ h => Or.inl h⟩, (read q).mpr ⟨s, b, qs, h⟩⟩
-
-variable (M : Structure.{u}) in
-set_predicate InStem_d / inStem_m (H i) in M :=
-  ⟪∃ p ∈ H, ∃ s a, kpair_sat_l(p, s, a) ∧ i ∈ s⟫
 
 /-- Membership in the generic union is witnessed by a stem. Every
 generic condition controls the tail of that union by its reservoir. -/

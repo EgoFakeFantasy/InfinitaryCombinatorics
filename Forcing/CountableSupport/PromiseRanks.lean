@@ -1,5 +1,4 @@
-import PromiseFilter
-import AntiHigh
+import StemChain
 
 /-! Rank the promises of any internal sequence with a common stem and a finite bound. -/
 namespace InfinitaryCombinatorics.CountableSupport
@@ -18,11 +17,10 @@ open FilterZF
 variable {w X N b B A T s t m p q f g i j a k n y v u r Y F G H J L U E P S : M.Domain}
 variable {C R : BinarySchema 1}
 
-variable (I : kpair_convention_l.Interpretation M) in
+variable (I : kpair_convention_l.Interpretation M)
 set_predicate Piece_d / piece_m (m s p) in M using I :=
   ⟪∃ F, kpair_sat_l(p,s,F) ∧ Formula.satisfies_cardinalLessOrEqual_iff(F,m)⟫
 
-variable (I : kpair_convention_l.Interpretation M) in
 private set_predicate Assign_d / assign_m (J s m k r) in M using I :=
   ⟪∃ p F, entry_sat_l(k,p,J) ∧ kpair_sat_l(p,s,F) ∧
     Formula.satisfies_isInjectionFromTo_iff(r,F,m)⟫

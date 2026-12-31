@@ -1,5 +1,5 @@
-import FrechetPreservation
 import YesMetaZFC.SetTheory.Card.CountableUnion
+import CofinalBounds
 
 /-! A uniform interval test for strong splitting families inside a ZFC model. -/
 namespace InfinitaryCombinatorics.CountableSupport

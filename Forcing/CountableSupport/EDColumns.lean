@@ -1,4 +1,5 @@
 import EDPalette
+import GuardrailLine
 
 /-! At each slot of a monochromatic sequence, read the entire column before allocating the new index. -/
 namespace InfinitaryCombinatorics.CountableSupport

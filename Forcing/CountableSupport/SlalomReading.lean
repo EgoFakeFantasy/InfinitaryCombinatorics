@@ -1,4 +1,7 @@
 import SlalomTable
+import RequestDensity
+import BoundPrediction
+import SlalomPrefix
 
 /-! The internal table criterion implies the full extension statement. -/
 namespace InfinitaryCombinatorics.CountableSupport

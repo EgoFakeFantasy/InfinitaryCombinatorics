@@ -74,14 +74,15 @@ theoremₛ answers (st : Stack pairs w P D B G R F)
   obtain_dep ⟨h,pair⟩ := pairs.total L V
   exact ⟨h,k,u,p,C,b,Y,L,V,tag,code,kb,pY,pair,good⟩
 
-variable (M : Structure.{u}) in
+variable (M)
 set_predicate AllLabels_d / allLabels_m (w P F T V) in M :=
   ⟪∀ x, x ∈ V ↔ x ∈ P ∧ ∀ k ∈ w, ∀ p b Y,
     entry_sat_l(k,p,T) → entry_sat_l(k,b,F) → entry_sat_l(p,Y,b) → x ∈ Y⟫
 
-variable (M : Structure.{u}) in
 set_predicate Outside_d / outside_m (b x p) in M :=
   ⟪∃ Y, entry_sat_l(p,Y,b) ∧ x ∉ Y⟫
+
+variable {M}
 
 /-- The intersection of the exceptional sets for a sequence of
 starts is null, with no independence or monotonicity hypothesis. -/

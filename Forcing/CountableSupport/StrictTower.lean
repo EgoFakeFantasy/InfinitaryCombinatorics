@@ -1,4 +1,3 @@
-import DenseSpectrum
 import DenseBounding
 
 /-! Strict towers in the object language. Taking first occurrences modulo finite

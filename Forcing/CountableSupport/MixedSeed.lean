@@ -1,9 +1,5 @@
-import BookkeepingLaw
-import EDStageLaw
-import RestrictedLaw
-import RestrictedRandomLaw
-import SmallStage
-import SmallCohen
+import SubmatrixChoiceName
+import BookkeepingDecode
 
 /-! Use the maximum principle once to select a name reading every valid section of the scheduled code. -/
 namespace InfinitaryCombinatorics.CountableSupport

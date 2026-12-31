@@ -1,5 +1,7 @@
 import PredictionImage
 import CenteredReading
+import PredictionTransfer
+import PredictionCompact
 
 /-! Finite choices suffice to predict arbitrarily long binary prefixes. -/
 namespace InfinitaryCombinatorics.CountableSupport

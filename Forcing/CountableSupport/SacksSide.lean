@@ -1,5 +1,5 @@
-import PPointPlay
-import BinaryProper
+import BinaryCone
+import QuotientApproximation
 
 /-! One side of a name and all the possible answers below a Sacks condition. -/
 namespace InfinitaryCombinatorics.CountableSupport
@@ -37,14 +37,15 @@ theoremₛ side (hw : M.IsOmega w) (base : PBase_d pairs w D)
   obtain_dep ⟨r,ha,rq,marks⟩ := hit i hi
   exact ⟨r,ha,bits.trans r q R ha hq hr rq qr,marks⟩
 
-variable (M : Structure.{u}) in
+variable (M)
 set_predicate Response_d / response_m (H p X i s r) in M :=
   ⟪r ⊆ p ∧ s ∈ r ∧ (∀ t ∈ r, Miller.cone_sat_l(s,t)) ∧
     ∀ x ∈ i, x ∈ X → entry_sat_l(x,r,H)⟫
 
-variable (M : Structure.{u}) in
 set_predicate Offers_d / offers_m (w A H p s X) in M :=
   ⟪∀ i ∈ w, ∃ r ∈ A, response_sat_l(H,p,X,i,s,r)⟫
+
+variable {M}
 
 theoremₛ offer (hw : M.IsOmega w) (pos : poset)
     (same : ∀ q, M.mem q A → Entry_d M q R T → ∃ X, M.mem X D ∧ Possible_d M w A T H q X)

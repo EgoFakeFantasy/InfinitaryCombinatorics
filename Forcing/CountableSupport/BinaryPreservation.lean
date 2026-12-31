@@ -1,6 +1,8 @@
 import MadTraceValue
 import BinaryTrace
 import CategoryMiller
+import StemDifference
+import WeakIteration
 
 /-! Sacks and Silver preservation over arbitrary countable support histories. -/
 namespace InfinitaryCombinatorics.CountableSupport

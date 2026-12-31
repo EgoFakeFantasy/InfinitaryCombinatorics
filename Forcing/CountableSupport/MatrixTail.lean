@@ -1,5 +1,4 @@
 import MatrixStrong
-import ValueSentences
 
 /-! Bounding exceptions on initial segments of a matrix family. -/
 namespace InfinitaryCombinatorics.CountableSupport

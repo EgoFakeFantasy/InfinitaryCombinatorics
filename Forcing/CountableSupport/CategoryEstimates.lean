@@ -1,5 +1,5 @@
 import CategoryCapture
-import StemDifference
+import CategoryIdentities
 
 /-! From common matches and eventual bounds to additivity and covering. -/
 namespace InfinitaryCombinatorics.CountableSupport

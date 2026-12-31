@@ -1,4 +1,5 @@
 import WidthRows
+import StemAgreement
 
 /-! Flatten the row tests using a schedule and an infinite-fiber
 coloring. Every address for (i,t) lies strictly above i. This lets a
@@ -26,9 +27,14 @@ theoremₛ plan (hw : M.IsOmega w) : ∃ J H, Plan pairs w J H := by
   obtain_dep ⟨H,col⟩ := Stem.colors Z hw
   exact ⟨J,H,sch,col⟩
 
-variable (M : Structure.{u}) in
+variable (M)
 set_predicate Address_d / address_m (J H i t j) in M :=
   ⟪i ∈ j ∧ ∃ v, entry_sat_l(j,v,H) ∧ index_sat_l(J,i,t,v)⟫
+
+set_predicate Copy_d / copy_m (J H R j a) in M :=
+  ⟪∀ i t, address_sat_l(J,H,i,t,j) → ∀ r, entry_sat_l(i,r,R) → entry_sat_l(t,a,r)⟫
+
+variable {M}
 
 theoremₛ address (p : Plan pairs w J H) (hi : M.mem i w) (ht : M.mem t w) :
     ∃ j, M.mem j w ∧ Address_d M J H i t j := by
@@ -44,10 +50,6 @@ theoremₛ decode_address (p : Plan pairs w J H) (a : Address_d M J H i t j) :
   refine ⟨hi,ht,?_⟩
   rintro l u ⟨_,v',jv',idx'⟩
   exact law l u ((p.2.1.1.2 j v' v jv' jv) ▸ idx')
-
-variable (M : Structure.{u}) in
-set_predicate Copy_d / copy_m (J H R j a) in M :=
-  ⟪∀ i t, address_sat_l(J,H,i,t,j) → ∀ r, entry_sat_l(i,r,R) → entry_sat_l(t,a,r)⟫
 
 theoremₛ flatten (hw : M.IsOmega w) (p : Plan pairs w J H)
     (space : M.IsFunctionSpace pairs X w w) {R} (rows : M.IsSetFunctionFromTo pairs R w X) :

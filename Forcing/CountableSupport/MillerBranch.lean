@@ -14,23 +14,23 @@ local_alias "kp" => ZF.modelsKP (ZFC.models_zf_l Z)
 namespace Miller
 open YesMetaZFC.SetTheory.Descriptive
 
-variable (M : Structure.{u}) in
+variable (M)
 set_predicate Reached_d / reached_m (P i) in M :=
   ⟪∃ s ∈ P, ∃ x, entry_sat_l(i, x, s)⟫
 
-variable (M : Structure.{u}) in
 set_predicate Fixes_d / fixes_m (P i x) in M :=
   ⟪∀ s ∈ P, ∀ y, entry_sat_l(i, y, s) → Formula.satisfies_extensionalEq_iff_eq(y, x)⟫
 
-variable (M : Structure.{u}) in
 set_predicate Decides_d / decides_m (w i P) in M :=
   ⟪∃ x ∈ w, fixes_sat_l(P, i, x)⟫
 
-variable (M : Structure.{u}) in
 set_predicate Beats_d / beats_m (w f n P) in M :=
   ⟪∃ i ∈ w, n ∈ i ∧ ∃ x y, entry_sat_l(i, x, f) ∧ x ∈ y ∧ fixes_sat_l(P, i, y)⟫
 
-variable {ω A T S P : M.Domain} {G : M.Domain → Prop}
+set_predicate Possible_d / possible_m (H i x) in M :=
+  ⟪∀ p ∈ H, ∃ s ∈ p, entry_sat_l(i, x, s)⟫
+
+variable {M} {ω A T S P : M.Domain} {G : M.Domain → Prop}
 
 /-- Every level is reached, by induction in the model. -/
 theorem levels (hw : M.IsOmega ω) (pos : Poset_d pairs ω A T S) (hp : M.mem P A) :
@@ -139,10 +139,6 @@ theorem beat_dense (hw : M.IsOmega ω) (pos : Poset_d pairs ω A T S)
   subst k
   obtain_dep ⟨q, hq, qp, fix⟩ := decide Z hw pos hp hu last.last_value
   exact ⟨q, hq, qp, (read q).mpr ⟨i, hi, ni, x, y, ix, xy, fix⟩⟩
-
-variable (M : Structure.{u}) in
-set_predicate Possible_d / possible_m (H i x) in M :=
-  ⟪∀ p ∈ H, ∃ s ∈ p, entry_sat_l(i, x, s)⟫
 
 include Z in
 /- Form the generic branch by choosing values supported by every tree

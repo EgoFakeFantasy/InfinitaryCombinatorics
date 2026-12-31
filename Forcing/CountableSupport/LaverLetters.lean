@@ -1,4 +1,3 @@
-import LaverPure
 import PureLetters
 
 /-! Pure decision for internal Laver trees using the same barriers as the properness proof. -/

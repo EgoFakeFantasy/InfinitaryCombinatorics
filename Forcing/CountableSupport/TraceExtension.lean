@@ -1,4 +1,4 @@
-import TraceDenseStep
+import PrefixContinuum
 
 namespace InfinitaryCombinatorics.CountableSupport
 

@@ -1,4 +1,4 @@
-import SubmatrixOrder
+import SubmatrixRules
 
 /-! Singleton inputs, function values and collection of small objects. -/
 namespace InfinitaryCombinatorics.CountableSupport

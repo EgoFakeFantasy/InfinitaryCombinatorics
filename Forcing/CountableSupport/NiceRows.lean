@@ -1,4 +1,7 @@
-import NiceNames
+import YesMetaZFC.Model.Forcing.Check.BoundedName
+import YesMetaZFC.Model.Forcing.Stage.AntichainChoice
+import MatrixSuborder
+import CofinalBounds
 
 /-! Antichain decisions on every point of a small set. -/
 namespace InfinitaryCombinatorics.CountableSupport

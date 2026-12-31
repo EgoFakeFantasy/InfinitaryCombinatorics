@@ -1,4 +1,4 @@
-import RequestDensity
+import CanonicalNames
 
 namespace InfinitaryCombinatorics.CountableSupport
 

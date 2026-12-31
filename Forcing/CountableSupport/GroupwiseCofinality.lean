@@ -1,4 +1,5 @@
 import GroupwiseGaps
+import DominatingCofinality
 
 /-! Groupwise density is at most the cofinality of the dominating number. -/
 namespace InfinitaryCombinatorics.CountableSupport

@@ -1,4 +1,5 @@
 import TraceExtension
+import TraceDenseStep
 
 namespace InfinitaryCombinatorics.CountableSupport
 

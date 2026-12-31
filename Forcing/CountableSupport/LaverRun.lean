@@ -19,12 +19,11 @@ local_alias "aux" => Miller.Poset_d pairs ω B R S
 
 variable {N J L K o : M.Domain}
 
-variable (I : kpair_convention_l.Interpretation M) in
+variable (I : kpair_convention_l.Interpretation M)
 set_predicate Direct_d / direct_m (ω S A T J i L v Q) in M using I :=
   ⟪Miller.branchAt_sat_l(ω,L,v) ∧
     ∀ D, Miller.task_sat_l(A,T,J,i,D) → barrier_sat_l(S,A,D,Q)⟫
 
-variable (I : kpair_convention_l.Interpretation M) in
 set_predicate Step_d / step_m (ω S A T B R o J i L K) in M using I :=
   ⟪Miller.advance_sat_l(ω,B,R,o,i,L,K) ∧
     ∀ v Q, entry_sat_l(v,Q,K) → direct_sat_l(ω,S,A,T,J,i,L,v,Q)⟫

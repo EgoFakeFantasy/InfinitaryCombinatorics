@@ -1,4 +1,5 @@
 import PredictionSuccessor
+import PredictionLimit
 
 /-! Induct on the internal row ordinal. Only stages on or after the initial block must satisfy the local response theorem. -/
 namespace InfinitaryCombinatorics.CountableSupport

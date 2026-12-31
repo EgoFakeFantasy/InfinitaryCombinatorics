@@ -1,4 +1,4 @@
-import BlockPreservation
+import BlockTests
 
 /-! Collecting the portions of a name seen in the cofinal rows. -/
 namespace InfinitaryCombinatorics.CountableSupport

@@ -1,4 +1,5 @@
 import CenteredGuess
+import CantorNumbers
 
 /-! Prefix guesses give geometric null tests in the ambient Cantor space. -/
 namespace InfinitaryCombinatorics.CountableSupport

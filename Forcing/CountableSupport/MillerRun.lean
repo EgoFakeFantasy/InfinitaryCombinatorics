@@ -16,14 +16,15 @@ variable {ω A T S : M.Domain}
 
 variable {N J L K X H p q : M.Domain}
 
-variable (M : Structure.{u}) in
+variable (M)
 set_predicate Refines_d / refines_m (L K) in M :=
   ⟪(∀ t P, entry_sat_l(t, P, L) → (∃ v Q, entry_sat_l(v, Q, K) ∧ t ⊆ v)) ∧
     (∀ v Q, entry_sat_l(v, Q, K) → (∃ t P, entry_sat_l(t, P, L) ∧ t ⊆ v ∧ Q ⊆ P))⟫
 
-variable (M : Structure.{u}) in
 set_predicate InTree_d / inTree_m (H x) in M :=
   ⟪∃ i L t P, entry_sat_l(i, L, H) ∧ entry_sat_l(t, P, L) ∧ x ⊆ t⟫
+
+variable {M}
 
 /-- The entire system of fronts is one set of the ground model. -/
 structure Run (I : kpair_convention_l.Interpretation M) (ω A T N J X H p : M.Domain) : Prop where

@@ -1,6 +1,5 @@
 import GuardrailKnaster
 import FrechetPreservation
-import MatrixLCU
 
 /-! A cofinal set of obstructions to linear unboundedness contradicts Fréchet–Knaster. -/
 namespace InfinitaryCombinatorics.CountableSupport

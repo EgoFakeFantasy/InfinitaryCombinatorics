@@ -1,4 +1,4 @@
-import GuardrailChoice
+import GuardrailSchedule
 
 /-! Expose adaptive schedules in the object language. The extra binary schema may examine the entire earlier plan. -/
 namespace InfinitaryCombinatorics.CountableSupport

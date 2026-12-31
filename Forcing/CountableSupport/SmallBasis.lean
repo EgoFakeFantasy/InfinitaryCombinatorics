@@ -12,12 +12,11 @@ local_alias "kp" => ZF.modelsKP (ZFC.models_zf_l Z)
 
 variable {ω D V E P κ : M.Domain}
 
-variable (I : kpair_convention_l.Interpretation M) in
+variable (I : kpair_convention_l.Interpretation M)
 set_predicate Basis_d / basis_m (D V κ E) in M using I :=
   ⟪E ⊆ D ∧ Formula.satisfies_cardinalLessOrEqual_iff(E, κ) ∧
     (∀ p ∈ D, ∃ q, below_sat_l(D, V, D, q, p) ∧ q ∈ E)⟫
 
-variable (I : kpair_convention_l.Interpretation M) in
 set_predicate HasBasis_d / hasBasis_m (D V κ) in M using I :=
   ⟪∃ E, basis_sat_l(D, V, κ, E)⟫
 
@@ -60,7 +59,6 @@ variable (M : Structure.{u}) in
 set_predicate FirstRange_d / firstRange_m (Y F) in M :=
   ⟪∀ x, x ∈ Y ↔ ∃ n a t, entry_sat_l(n, a, F) ∧ kpair_sat_l(a, x, t)⟫
 
-variable (I : kpair_convention_l.Interpretation M) in
 set_predicate SmallNonempty_d / smallNonempty_m (ω Y) in M using I :=
   ⟪Formula.satisfies_cardinalLessOrEqual_iff(Y, ω) ∧ (∃ x, x ∈ Y)⟫
 

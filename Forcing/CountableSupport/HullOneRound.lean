@@ -1,4 +1,4 @@
-import HullSimultaneous
+import HullThinning
 
 /-! The single-round theorem for arbitrary internal families of orders. -/
 namespace InfinitaryCombinatorics.CountableSupport

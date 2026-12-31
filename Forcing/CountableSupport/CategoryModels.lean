@@ -1,6 +1,7 @@
 import JointResults
 import CategoryLimit
 import CategoryMinima
+import StemDifference
 
 /-! Both category minima are exactly the continuum in the two stem models. -/
 namespace InfinitaryCombinatorics.CountableSupport

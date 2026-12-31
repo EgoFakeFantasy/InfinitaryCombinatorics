@@ -1,5 +1,6 @@
 import MaximumBuild
 import YesMetaZFC.Model.SetTheory.CountableGround
+import MaximumModel
 
 /-! Cichoń’s maximum. Model existence and syntax-level consistency in the YesMetaZFC proof system. -/
 namespace InfinitaryCombinatorics.CountableSupport

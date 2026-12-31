@@ -25,11 +25,22 @@ theoremₛ liminf (w P F : M.Domain) : ∃ A, Liminf_d M w P F A := by
   obtainₛ A,cut := ⟪x ∈ P | ∃ n ∈ w, stable_sat_l(w,F,n,x)⟫
   exact ⟨A,cut⟩
 
-variable (J : kpair_convention_l.Interpretation M) in
+section
+variable (J : kpair_convention_l.Interpretation M)
 set_predicate CofinalCost_d / cofinalCost_m (w P F k) in M using J :=
   ⟪∀ n i, n ∈ w → i ∈ w → ∃ j ∈ w, n ∈ j ∧
     ∃ X U V, entry_sat_l(j,X,F) ∧ error_sat_l(w,P,i,U) ∧ error_sat_l(w,P,k,V) ∧
       ∀ x ∈ X, x ∉ U → x ∈ V⟫
+
+set_predicate Fatou_d / fatou_m () bound in M using J :=
+  ⟪∀ w P I F, Formula.satisfies_isOmega_iff(w) → Formula.satisfies_isPowerSet_iff(P,w) →
+    Formula.satisfies_cardinalLessOrEqual_iff(I,w) → (∀ X ∈ I, meas_sat_l(w,P,X)) →
+    (∀ i ∈ w, ∀ X, entry_sat_l(i,X,F) → X ∈ I) →
+    ∃ A, liminf_sat_l(w,P,F,A) ∧ meas_sat_l(w,P,A) ∧
+      (∀ k ∈ w, cofinalCost_sat_l(w,P,F,k) → bound_sat_l(w,P,k,A)) ∧
+      ∀ Y, Y ⊆ P → ∀ n ∈ w, (∀ i ∈ w, n ∈ i → ∀ X, entry_sat_l(i,X,F) →
+        almost_sat_l(w,P,Y,X)) → almost_sat_l(w,P,Y,A)⟫
+end
 
 /-- The index relation may have gaps and more than one value at a
 given index. A good estimate at one value arbitrarily far out suffices
@@ -152,16 +163,6 @@ theoremₛ liminf_mono (hw : M.IsOmega w) (py : pow P w)
   obtain_dep ⟨X,ix,h⟩ := le i Y hi iy
   exact almost_trans Z hw py (almost_incl Z hw P (fun x e =>
     ((eq x).mp e).2 i hi ni X ix)) h
-
-variable (J : kpair_convention_l.Interpretation M) in
-set_predicate Fatou_d / fatou_m () bound in M using J :=
-  ⟪∀ w P I F, Formula.satisfies_isOmega_iff(w) → Formula.satisfies_isPowerSet_iff(P,w) →
-    Formula.satisfies_cardinalLessOrEqual_iff(I,w) → (∀ X ∈ I, meas_sat_l(w,P,X)) →
-    (∀ i ∈ w, ∀ X, entry_sat_l(i,X,F) → X ∈ I) →
-    ∃ A, liminf_sat_l(w,P,F,A) ∧ meas_sat_l(w,P,A) ∧
-      (∀ k ∈ w, cofinalCost_sat_l(w,P,F,k) → bound_sat_l(w,P,k,A)) ∧
-      ∀ Y, Y ⊆ P → ∀ n ∈ w, (∀ i ∈ w, n ∈ i → ∀ X, entry_sat_l(i,X,F) →
-        almost_sat_l(w,P,Y,X)) → almost_sat_l(w,P,Y,A)⟫
 
 noncomputable def fatou : Sentence := ⟨fatou_m,fatou_m_freeClosed⟩
 

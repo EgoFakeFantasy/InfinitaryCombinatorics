@@ -10,33 +10,32 @@ local_alias "zf" => ZFC.models_zf_l Z
 local_alias "pairs" => kpair_interpretation_l M (And.left Z) (KP.exists_pair (ZF.modelsKP zf))
 local_alias "kp" => ZF.modelsKP (ZFC.models_zf_l Z)
 
-variable (M : Structure.{u}) in
+variable (M)
 set_predicate MeetsInf_d / meetsInf_m (w x y) in M :=
   ⟪∀ n ∈ w, ∃ m ∈ x, m ∈ y ∧ n ∈ m⟫
 
+set_predicate OverlapCut_d / overlapCut_m (J a i t) in M :=
+  ⟪∀ b, entry_sat_l(i, b, J) → ¬ Formula.satisfies_extensionalEq_iff_eq(a, b) →
+    ∀ m ∈ a, m ∈ b → ¬ t ∈ m⟫
+
+set_predicate BeyondRow_d / beyondRow_m (J h i x) in M :=
+  ⟪i ∈ x ∧ (∀ b, entry_sat_l(i, b, J) → x ∈ b) ∧
+    ∀ t, entry_sat_l(i, t, h) → t ∈ x⟫
+
+variable {M}
+
 /- An *infinite* maximal almost disjoint family on the model's own ω.
 The first conjunct excludes all finite maximal partitions. -/
-variable (I : kpair_convention_l.Interpretation M) in
+variable (I : kpair_convention_l.Interpretation M)
 set_predicate MadFamily_d / madFamily_m (w A) in M using I :=
   ⟪Formula.satisfies_cardinalLessOrEqual_iff(w, A) ∧
     (∀ x ∈ A, infiniteReal_sat_l(w, x)) ∧
     (∀ x ∈ A, ∀ y ∈ A, meetsInf_sat_l(w, x, y) → Formula.satisfies_extensionalEq_iff_eq(x, y)) ∧
     ∀ X, infiniteReal_sat_l(w, X) → ∃ y ∈ A, meetsInf_sat_l(w, X, y)⟫
 
-variable (M : Structure.{u}) in
-set_predicate OverlapCut_d / overlapCut_m (J a i t) in M :=
-  ⟪∀ b, entry_sat_l(i, b, J) → ¬ Formula.satisfies_extensionalEq_iff_eq(a, b) →
-    ∀ m ∈ a, m ∈ b → ¬ t ∈ m⟫
-
-variable (I : kpair_convention_l.Interpretation M) in
 set_predicate OverlapGraph_d / overlapGraph_m (w J a f) in M using I :=
   ⟪Formula.satisfies_isFunctionFromTo_iff(f, w, w) ∧
     ∀ i t, entry_sat_l(i, t, f) → overlapCut_sat_l(J, a, i, t)⟫
-
-variable (M : Structure.{u}) in
-set_predicate BeyondRow_d / beyondRow_m (J h i x) in M :=
-  ⟪i ∈ x ∧ (∀ b, entry_sat_l(i, b, J) → x ∈ b) ∧
-    ∀ t, entry_sat_l(i, t, h) → t ∈ x⟫
 
 namespace Mad
 variable {w A J : M.Domain}

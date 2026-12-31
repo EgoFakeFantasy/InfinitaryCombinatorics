@@ -1,4 +1,4 @@
-import GuardrailPacking
+import GuardrailPetals
 
 /-! A bounded subfamily uses only a small union of petals. -/
 namespace InfinitaryCombinatorics.CountableSupport

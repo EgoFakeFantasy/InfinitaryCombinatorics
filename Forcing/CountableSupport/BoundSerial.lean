@@ -1,5 +1,4 @@
 import BoundState
-import RequestDensity
 
 /-! Fusion at an internal limit of countable cofinality. -/
 namespace InfinitaryCombinatorics.CountableSupport

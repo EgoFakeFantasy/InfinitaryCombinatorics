@@ -1,5 +1,4 @@
 import SplitPadding
-import MillerSplitter
 
 /-! Reading an infinite real by an old table with dense tails. -/
 namespace InfinitaryCombinatorics.CountableSupport

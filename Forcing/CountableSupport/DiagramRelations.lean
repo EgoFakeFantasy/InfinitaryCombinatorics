@@ -1,4 +1,5 @@
 import DiagramNull
+import DiagramSlots
 
 /-! Four object formulas on power sets. Invalid challenges are harmless and invalid answers cannot handle a valid challenge. -/
 namespace InfinitaryCombinatorics.CountableSupport

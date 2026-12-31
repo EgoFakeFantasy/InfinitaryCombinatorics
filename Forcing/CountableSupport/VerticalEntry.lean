@@ -1,4 +1,4 @@
-import MatrixProducts
+import MatrixIterand
 
 /-! Replacing a mixed suffix by an entry of a common iterand name. -/
 namespace InfinitaryCombinatorics.CountableSupport

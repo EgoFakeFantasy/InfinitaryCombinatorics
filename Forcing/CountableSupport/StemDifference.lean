@@ -1,6 +1,7 @@
 import StemAgreement
 import AntiDifferent
 import EventuallyDifferentValues
+import StemValues
 
 /-! Simultaneous witnesses for each small family, first at the
 cofinality of any suitable length and then at the continuum. -/
@@ -24,7 +25,7 @@ local_alias "iter" => Row_iteration_d pairs false ω b (successor (Definable.nam
 
 open EventuallyDifferent
 
-variable (I : kpair_convention_l.Interpretation M) in
+variable (I : kpair_convention_l.Interpretation M)
 set_predicate TwoWays_d / twoWays_m (w c) in M using I :=
   ⟪∀ μ ∈ c, ∀ X, Formula.satisfies_cardinalLessOrEqual_iff(X,μ) →
     (∀ f ∈ X, Formula.satisfies_isFunctionFromTo_iff(f,w,w)) →
@@ -67,7 +68,6 @@ theoremₛ two_ways (spec : Definable.IsCCC.{u} (formula C R)) (high : HighFacto
   obtain ⟨y,rfl⟩ := old f hf
   exact all y (reflect_graph h.zfc ez j h.injective h.full (family _ hf))
 
-variable (I : kpair_convention_l.Interpretation M) in
 set_predicate Difference_d / difference_m () bound in M using I :=
   ⟪∃ w k c P, Values.baseValues_sat_l(w,k,c,P) ∧ Values.domLeast_sat_l(w,c) ∧
     Values.reapLeast_sat_l(w,c) ∧ twoWays_sat_l(w,c)⟫

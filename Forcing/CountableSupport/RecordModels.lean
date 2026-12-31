@@ -1,6 +1,5 @@
 import RecordIteration
-import ChainResult
-import Density
+import StemDifference
 
 /-! The groupwise density number in countable support Miller and Laver iterations over CH. -/
 namespace InfinitaryCombinatorics.CountableSupport

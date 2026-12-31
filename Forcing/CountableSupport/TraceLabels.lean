@@ -1,4 +1,4 @@
-import TraceState
+import CanonicalNames
 
 namespace InfinitaryCombinatorics.CountableSupport
 
@@ -16,14 +16,15 @@ open YesMetaZFC.SetTheory.Internal
 
 variable {ω α B R b A T t L C S D V N W E f H m : M.Domain}
 
-variable (M : Structure.{u}) in
+variable (M)
 set_predicate LabelEdge_d / labelEdge_m (α t Y s a) in M :=
   ⟪∃ r ∈ Y, row_append_sat_l(α, t, a, s, r)⟫
 
-variable (M : Structure.{u}) in
 set_predicate Labels_d / labels_m (α t B L E i h) in M :=
   ⟪name_sat_l(B, h) ∧ ∃ Y, entry_sat_l(i, Y, E) ∧
     ∀ s a, entry_sat_l(s, a, h) ↔ s ∈ L ∧ a ∈ B ∧ labelEdge_sat_l(α, t, Y, s, a)⟫
+
+variable {M}
 
 /-- A single name for all task sets. A last-coordinate name is
 activated exactly by the prefix of its row in the original task. -/

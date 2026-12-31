@@ -1,5 +1,4 @@
 import BoundLive
-import HullDecode
 
 /-! Switching prediction at two successive cuts of the cofinal sequence. -/
 namespace InfinitaryCombinatorics.CountableSupport
@@ -21,16 +20,17 @@ variable {α β γ B R C S δ F K N X E L A τ a m y₀ : M.Domain} {U : M.Domai
 local_alias "later" => extension_l M zf B R B U
 local_alias "atRow" => Miller.CheckedAt Z Property ω W b
 
+variable (M)
 /- Replace the first l coordinates of a new predictor by g.
 All refinements of r inherit those first l answers. -/
-variable (M : Structure.{u}) in
 set_predicate Agrees_d / agrees_m (l g f) in M :=
   ⟪∀ i ∈ l, ∀ x, entry_sat_l(i,x,g) → entry_sat_l(i,x,f)⟫
 
-variable (M : Structure.{u}) in
 set_predicate Option_d / option_m (ω C D V H W q g l r f) in M :=
   ⟪r ∈ D ∧ f ∈ W ∧ entry_sat_l(r,q,V) ∧ hit_sat_l(H,l,r,g) ∧
     agrees_sat_l(l,g,f) ∧ live_sat_l(ω,C,D,V,H,r,f)⟫
+
+variable {M}
 
 theoremₛ splice_prediction (hw : M.IsOmega ω) (space : M.IsFunctionSpace pairs W ω ω)
     (T : Table M ω D V H) (hr : M.mem r D) (hg : M.mem g W)

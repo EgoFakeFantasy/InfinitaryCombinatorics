@@ -1,4 +1,4 @@
-import RandomFinite
+import CantorBook
 
 /-! Code each clopen set by a natural length and a finite set of words at that length. -/
 namespace InfinitaryCombinatorics.CountableSupport

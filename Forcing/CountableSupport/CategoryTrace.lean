@@ -1,4 +1,5 @@
 import CategoryOffers
+import TraceSeed
 
 /-! Realizing the chosen old real by dense trace requests. -/
 namespace InfinitaryCombinatorics.CountableSupport

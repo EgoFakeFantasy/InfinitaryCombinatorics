@@ -1,5 +1,4 @@
 import LaverSplitRows
-import ClassicalIteration
 
 /-! The one-step ω-splitting theorem in the original derivation kernel. -/
 namespace InfinitaryCombinatorics.CountableSupport

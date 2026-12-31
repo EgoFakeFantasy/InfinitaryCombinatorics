@@ -1,4 +1,4 @@
-import EDOrder
+import EDColumns
 
 /-! Merge internally finite lists of promises, allowing repetitions and nonstandard lengths. -/
 namespace InfinitaryCombinatorics.CountableSupport

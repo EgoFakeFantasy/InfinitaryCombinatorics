@@ -19,9 +19,13 @@ variable (I : kpair_convention_l.Interpretation M) in
 set_predicate Split_d / split_m (ω P t) in M using I :=
   ⟪∀ n ∈ ω, ∃ m ∈ ω, n ∈ m ∧ (∃ u ∈ P, fseq_end_sat_l(ω, u, t, m))⟫
 
-variable (M : Structure.{u}) in
+variable (M)
 set_predicate Narrow_d / narrow_m (P w Q) in M :=
   ⟪Q ⊆ P ∧ ∀ x ∈ Q, x ⊆ w ∨ w ⊆ x⟫
+
+set_predicate Cone_d / cone_m (w s) in M := ⟪s ⊆ w ∨ w ⊆ s⟫
+
+variable {M}
 
 theorem go {s t u : M.Domain} (a : M.MemberSubset s t) (b : M.MemberSubset t u) :
     M.MemberSubset s u := fun i hi => b i (a i hi)
@@ -98,9 +102,6 @@ theorem reaches (hw : M.IsOmega ω) (pos : Poset_d pairs ω A T S)
       exact (KP.mem_irrefl_d kp b (eq ▸ ab)).elim
     · exact down v hv w hwS wv
   · exact down u hu w hwS wu
-
-variable (M : Structure.{u}) in
-set_predicate Cone_d / cone_m (w s) in M := ⟪s ⊆ w ∨ w ⊆ s⟫
 
 theorem cone_exact (hw : M.IsOmega ω) (pos : Poset_d pairs ω A T S)
     {P w} (hp : M.mem P A) (wp : M.mem w P) :

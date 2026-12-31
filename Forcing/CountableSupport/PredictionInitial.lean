@@ -1,4 +1,5 @@
 import PredictionLimit
+import EscapeRead
 
 /-! Free digits at fresh coordinates defeat every legal prediction at the end of the initial block. -/
 namespace InfinitaryCombinatorics.CountableSupport

@@ -33,11 +33,10 @@ set_predicate Barrier_d / barrier_m (S A D q) in M :=
   ⟪∀ r, r ⊆ q → tallTree_sat_l(S,r) → ∃ v ∈ r, ∃ d, covers_sat_l(A,v,q,D,d)⟫
 end
 
-variable (I : kpair_convention_l.Interpretation M) in
+variable (I : kpair_convention_l.Interpretation M)
 set_predicate Pure_d / pure_m (ω S A D t p q) in M using I :=
   ⟪q ∈ A ∧ q ⊆ p ∧ trunk_sat_l(ω,q,t) ∧ barrier_sat_l(S,A,D,q)⟫
 
-variable (I : kpair_convention_l.Interpretation M) in
 set_predicate Good_d / good_m (ω S A D t p) in M using I :=
   ⟪∃ q, pure_sat_l(ω,S,A,D,t,p,q)⟫
 
@@ -66,7 +65,6 @@ theoremₛ descendants (hr : TallTree_d M S r) (vz : M.mem v r) :
   obtain_dep ⟨z,hz,yz,zt⟩ := hr.2 y yr t ht
   exact ⟨z,(law z).mpr ⟨hz,go vy yz⟩,yz,zt⟩
 
-variable (I : kpair_convention_l.Interpretation M) in
 set_predicate Piece_d / piece_m (ω A D p u q) in M using I :=
   ⟪q ∈ A ∧ q ⊆ p ∧ trunk_sat_l(ω,q,u) ∧ q ∈ D⟫
 

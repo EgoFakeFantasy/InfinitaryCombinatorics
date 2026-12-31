@@ -1,4 +1,5 @@
 import BoundWitnesses
+import BoundCutoff
 
 /-! Prefix witnesses and bounded domains at a finite support direct limit. -/
 namespace InfinitaryCombinatorics.CountableSupport

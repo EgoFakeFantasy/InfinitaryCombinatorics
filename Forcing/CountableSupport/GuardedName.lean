@@ -1,4 +1,4 @@
-import LaverLiftedClub
+import LaverSplitBase
 
 /-! One name witnessing masterhood and protection of all real tables. -/
 namespace InfinitaryCombinatorics.CountableSupport

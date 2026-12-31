@@ -1,4 +1,5 @@
 import GuardrailFamily
+import GuardrailSize
 
 /-! The internal Engelking–Karłowicz theorem and the version for a successor length. -/
 namespace InfinitaryCombinatorics.CountableSupport

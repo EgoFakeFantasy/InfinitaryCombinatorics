@@ -1,4 +1,6 @@
 import CantorMatches
+import StemDifference
+import CantorMiddle
 
 /-! Two cross inequalities by internal prefix coding. -/
 namespace InfinitaryCombinatorics.CountableSupport

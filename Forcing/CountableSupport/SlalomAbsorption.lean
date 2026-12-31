@@ -16,14 +16,15 @@ local_alias "kp" => ZF.modelsKP (ZFC.models_zf_l Z)
 namespace Narrow
 variable {w θ U Q O I z d l h g c κ A L B S D V T X Y R E J F K H G i j k m n a b s x y p q r u v f t P W γ δ α : M.Domain}
 
-variable (I : kpair_convention_l.Interpretation M) in
+section
+variable (I : kpair_convention_l.Interpretation M)
 set_predicate Send_d / send_m (a u E s i y) in M using I :=
   ⟪∃ k m t, entry_sat_l(i,k,u) ∧ entry_sat_l(i,m,a) ∧ entry_sat_l(t,y,E) ∧
     lists_sat_l(i,s,k,m,t)⟫
 
-variable (I : kpair_convention_l.Interpretation M) in
 private set_predicate SendBelow_d / sendBelow_m (a u E s b i y) in M using I :=
   ⟪send_sat_l(a,u,E,s,i,y) ∧ ∀ d, entry_sat_l(i,d,b) → y ∈ d⟫
+end
 
 /-- Choose a code independently at each coordinate in the new model.
 The bound b and the finite word dictionary can come from the old one. -/

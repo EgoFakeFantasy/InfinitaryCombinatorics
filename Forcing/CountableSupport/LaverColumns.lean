@@ -34,15 +34,13 @@ set_predicate Ends_d / ends_m (ω A H k q) in M :=
   ⟪∀ n ∈ ω, k ∈ n → ∀ r ∈ A, r ⊆ q → ¬ marks_sat_l(A,H,n,r)⟫
 end
 
-variable (I : kpair_convention_l.Interpretation M) in
+variable (I : kpair_convention_l.Interpretation M)
 set_predicate Trail_d / trail_m (ω A H p t n) in M using I :=
   ⟪∃ q ∈ A, q ⊆ p ∧ trunk_sat_l(ω,q,t) ∧ assures_sat_l(A,H,n,q)⟫
 
-variable (I : kpair_convention_l.Interpretation M) in
 set_predicate Further_d / further_m (ω A H p t i n) in M using I :=
   ⟪∃ a ∈ ω, i ∈ a ∧ ∃ v ∈ p, fseq_end_sat_l(ω,v,t,a) ∧ trail_sat_l(ω,A,H,p,v,n)⟫
 
-variable (I : kpair_convention_l.Interpretation M) in
 set_predicate Options_d / options_m (ω A H p t i Y) in M using I :=
   ⟪∀ n, n ∈ Y ↔ n ∈ ω ∧ further_sat_l(ω,A,H,p,t,i,n)⟫
 
@@ -80,7 +78,6 @@ theoremₛ trail_child (hw : M.IsOmega ω) (pos : order) (m : aux)
   have rq : M.MemberSubset r q := fun x hx => ((cut x).mp hx).1
   exact ⟨a,ha,ia,u,qp u hu,ext,r,hr,go rq qp,tr,fun s hs sr => dense s hs (go sr rq)⟩
 
-variable (I : kpair_convention_l.Interpretation M) in
 set_predicate Stable_d / stable_m (ω A H p t j) in M using I :=
   ⟪∃ i ∈ ω, ∀ n ∈ j, further_sat_l(ω,A,H,p,t,i,n) → trail_sat_l(ω,A,H,p,t,n)⟫
 

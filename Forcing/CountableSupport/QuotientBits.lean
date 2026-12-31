@@ -27,13 +27,14 @@ structure Bits (M : Structure.{u}) (ω Q V H K : M.Domain) : Prop where
   decide : ∀ p, M.mem p Q → ∀ x, M.mem x ω → ∃ q, M.mem q Q ∧
     Entry_d M q p V ∧ (Entry_d M x q H ∨ Entry_d M x q K)
 
-variable (M : Structure.{u}) in
+variable (M)
 set_predicate Answer_d / answer_m (H K x q) in M :=
   ⟪entry_sat_l(x, q, H) ∨ entry_sat_l(x, q, K)⟫
 
-variable (M : Structure.{u}) in
 set_predicate Negative_d / negative_m (Q V H x p) in M :=
   ⟪∀ q ∈ Q, entry_sat_l(q, p, V) → ¬ entry_sat_l(x, q, H)⟫
+
+variable {M}
 
 /-- Two ground tables for a name, with the same semantics in every
 generic accepting the common top. No assumption on the name's type. -/

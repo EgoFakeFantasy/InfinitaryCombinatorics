@@ -1,4 +1,6 @@
 import PredictionTrail
+import GuardrailSettling
+import PredictionRead
 
 /-! Lift compatibility in the prefix extension to one ground refinement of both slots and a prefix decision. -/
 namespace InfinitaryCombinatorics.CountableSupport

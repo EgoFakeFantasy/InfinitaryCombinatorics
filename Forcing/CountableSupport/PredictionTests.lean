@@ -1,4 +1,4 @@
-import EscapeLaw
+import EscapeDigit
 
 /-! A uniform finite-support test for eventual difference, bounded matches and localization. No closure of the choices under new countable sequences is required. -/
 namespace InfinitaryCombinatorics.CountableSupport

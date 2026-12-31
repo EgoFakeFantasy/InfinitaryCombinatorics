@@ -1,4 +1,6 @@
 import MathiasDenseTrace
+import TraceReflection
+import DenseDiagonal
 
 /-! One Mathias real diagonalizes all sections reflected at its stage. -/
 namespace InfinitaryCombinatorics.CountableSupport

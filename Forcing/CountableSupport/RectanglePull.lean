@@ -1,4 +1,5 @@
 import RectangleEmbedding
+import RectangleGeneric
 
 /-! Mutual genericity survives restriction to a regular subforcing of either side. -/
 namespace InfinitaryCombinatorics.CountableSupport

@@ -1,5 +1,6 @@
 import CheckedLaw
-import FrechetPreservation
+import CheckedIteration
+import FrechetLinked
 
 /-! Using the same two-parameter preservation proof at every stage. -/
 namespace InfinitaryCombinatorics.CountableSupport

@@ -2,6 +2,7 @@ import CategoryMiller
 import CategoryMembership
 import WeakValue
 import OldReals
+import StemDifference
 
 /-! Uniformity of the meager ideal from an old positive set. -/
 namespace InfinitaryCombinatorics.CountableSupport

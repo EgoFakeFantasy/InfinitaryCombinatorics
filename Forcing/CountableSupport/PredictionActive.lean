@@ -1,4 +1,4 @@
-import PredictionInitial
+import PredictionTests
 
 /-! A cofinal indexed relation of conditions has cofinally many active indices in some generic. Enumeration is only used to pass through the designated condition. -/
 namespace InfinitaryCombinatorics.CountableSupport

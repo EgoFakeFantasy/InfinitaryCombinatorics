@@ -1,4 +1,5 @@
 import VerticalEntry
+import MatrixChain
 
 /-! A directed vertical cover by schedules and the union of their conditions. -/
 namespace InfinitaryCombinatorics.CountableSupport

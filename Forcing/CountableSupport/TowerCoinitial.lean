@@ -1,4 +1,5 @@
 import TowerComparison
+import TowerFusion
 
 /-! A decreasing coinitial sequence for the right side of a putative gap. -/
 namespace InfinitaryCombinatorics.CountableSupport

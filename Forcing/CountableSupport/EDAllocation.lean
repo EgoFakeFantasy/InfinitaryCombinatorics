@@ -1,4 +1,6 @@
-import GuardrailChoiceLaw
+import BoundTable
+import HullClosure
+import GuardrailCofinal
 
 /-! Reserve the first γ indices for input reals. Limit indices strictly exceed every operand of the coded countable list. -/
 namespace InfinitaryCombinatorics.CountableSupport
@@ -30,7 +32,7 @@ local_alias "large" => extension_l M zf D V D Ω
 variable {A' B' R' V' C' D' P' Q' S' T' F' G' X' Y' N' : M.Domain}
 local_alias "prod" => M.IsCartesianProduct pairs
 local_alias "fin" => Finite_d pairs
-open FilterZF Stem.Limit
+open FilterZF
 local_alias "mark" => Bounding.Mark_d M
 variable (M : Structure.{u}) in
 set_predicate Room_d / room_m (μ γ I x j) in M :=

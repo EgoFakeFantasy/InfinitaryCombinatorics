@@ -1,4 +1,6 @@
 import MillerTraceData
+import TracePreservation
+import TraceSuccessor
 
 namespace InfinitaryCombinatorics.CountableSupport
 

@@ -1,5 +1,4 @@
 import TowerRecursion
-import ClassicalIteration
 
 /-! The ZFC bounds 𝔭 ≤ 𝔱 ≤ 𝔥 for strict towers, including existence. -/
 namespace InfinitaryCombinatorics.CountableSupport

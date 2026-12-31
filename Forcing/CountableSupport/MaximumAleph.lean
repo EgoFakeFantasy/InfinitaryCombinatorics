@@ -1,5 +1,4 @@
-import MaximumModel
-import HartogsPreservation
+import MaximumExtension
 
 /-! Choose the successive targets for Cichoń’s maximum, including the strict gap above ℵ₁. -/
 namespace InfinitaryCombinatorics.CountableSupport

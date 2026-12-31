@@ -24,14 +24,15 @@ variable (M : Structure.{u}) in
 set_predicate Move_d / move_m (w P i R S C) in M :=
   ⟪∃ b ∈ w, i ⊆ b ∧ layer_sat_l(P,R,b,C) ∧ ∀ y ∈ R, y ∉ C → y ∈ S⟫
 
-variable (J : kpair_convention_l.Interpretation M) in
+section
+variable (J : kpair_convention_l.Interpretation M)
 set_predicate Ready_d / ready_m (w P X f i R) in M using J :=
   ⟪open_sat_l(w,P,R) ∧ X ⊆ R ∧ ∀ k, entry_sat_l(i,k,f) → light_sat_l(w,P,k,R)⟫
 
-variable (J : kpair_convention_l.Interpretation M) in
 set_predicate Pass_d / pass_m (w P X f i R S) in M using J :=
   ⟪∀ j ∈ w, Formula.satisfies_isSuccessor_iff(j,i) → ready_sat_l(w,P,X,f,i,R) →
     ready_sat_l(w,P,X,f,j,S) ∧ ∃ C, move_sat_l(w,P,i,R,S,C)⟫
+end
 
 theoremₛ begin_cover (small : Null_d pairs w P X) (ff : M.IsSetFunctionFromTo pairs f w w)
     (hi : M.mem i w) : ∃ R, Ready_d pairs w P X f i R := by

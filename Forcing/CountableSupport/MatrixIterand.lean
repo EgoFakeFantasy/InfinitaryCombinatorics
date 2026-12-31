@@ -29,7 +29,7 @@ local_alias "large" => extension_l M zf D V D Ω
 noncomputable def topBody : Formula 1 3 := top_m (.bound 1) (.bound 2) .newest
 theorem topClosed : topBody.FreeClosed := top_m_freeClosed _ _ _ rfl rfl rfl
 
-variable (M : Structure.{u}) in
+variable (M)
 attribute [local simp] topClosed in
 set_predicate TopCheck_d / topCheck_m (B R b A T t) in M
     using (3 : Nat), topBody, topClosed satisfies topCheck_read_l :=
@@ -44,10 +44,11 @@ theoremₛ topCheck_sat_l (M : Structure.{u}) (hE : Extensional M) {n}
   apply forces_env_l hE topBody topClosed
   exact Fin.cases rfl (Fin.cases rfl (Fin.cases rfl (fun i => Fin.elim0 i)))
 
-variable (M : Structure.{u}) in
 set_predicate Named_d / named_m (B R b A T t) in M :=
   ⟪name_sat_l(B,A) ∧ name_sat_l(B,T) ∧ name_sat_l(B,t) ∧
     preCheck_sat_l(B,R,b,A,T) ∧ topCheck_sat_l(B,R,b,A,T,t)⟫
+
+variable {M}
 
 include Z in
 theoremₛ image_top {L : Structure.{u}} (z : L.Models ZFC) (ι : M.Domain → L.Domain)

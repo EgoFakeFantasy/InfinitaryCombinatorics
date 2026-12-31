@@ -1,4 +1,5 @@
 import MatchCodes
+import DenseMinima
 
 /-! Pseudointersections of the internal cofinal-agreement trials. -/
 namespace InfinitaryCombinatorics.CountableSupport

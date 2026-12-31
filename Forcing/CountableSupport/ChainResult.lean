@@ -62,7 +62,7 @@ theoremₛ Result.forces {θ : UnarySchema 2} {τ : Sentence} {cs} (proof : Resu
   intro U gen _ ξ _
   exact proof G z enum onto ground it hd hv gen ξ
 
-variable (I : kpair_convention_l.Interpretation M) in
+variable (I : kpair_convention_l.Interpretation M)
 set_predicate ChainResult_d / chainResult_m () bound in M using I :=
   ⟪∀ ω κ γ P, groundCH_sat_l(ω,κ,γ,P) →
     ∃ δ b F K D V, Formula.satisfies_isSuccessor_iff(δ,γ) ∧
@@ -86,7 +86,6 @@ theoremₛ derives_chain_result (spec : IsCCC.{0} θ) (proof : Result.{0} θ τ 
     chain z θ spec ground.1 it,?_⟩
   exact proof.forces z enum onto ground it hd hv
 
-variable (I : kpair_convention_l.Interpretation M) in
 set_predicate ProperResult_d / properResult_m () bound in M using I :=
   ⟪∀ ω κ γ P, groundCH_sat_l(ω,κ,γ,P) →
     ∃ δ b F K D V, Formula.satisfies_isSuccessor_iff(δ,γ) ∧
