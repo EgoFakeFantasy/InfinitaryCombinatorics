@@ -23,6 +23,7 @@ variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
   {Y : Set (Point δ)} {F : Set ℕ} {s : ℕ → ℕ}
   {L' M : Set (Point δ)} {w : ℕ → Cardinal.{u}}
   {q r₀ : ℕ} {B B' : Set (Point δ)}
+
 /-- A gate is above the original input station. It need not be the
 first station of its colour witnessing generator membership. -/
 def observerGate (k : Point δ → Cardinal.{u}) (G : Cardinal.{u} → Set (Point δ × ℕ))
@@ -46,31 +47,10 @@ theorem ObserverAtlas.cover_cells (h : ObserverAtlas k μ G E S H d) :
   exact ⟨_,(Nat.find_spec he).1,hj,(Nat.find_spec he).2,
     fun _ hq hg => Nat.find_min' he ⟨hq,hg⟩⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# An intrinsic finite partition of the eligible row after a bounded part
+## An intrinsic finite partition of the eligible row after a bounded part
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j : Point δ} {E Q T S A C D H : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {g : Point δ → Point δ}
-  {n m r d : ℕ} {p : ℕ → ℕ} {P : ℕ → Set (Point δ)}
-  {x : ℕ → Point δ} {L : Ideal (ULift.{u} ℕ)} {Z : Set ℕ}
-  {W : Ideal (Point δ × ℕ)} {y : Point δ × ℕ} {X : Set (Point δ)}
-  {z : Point δ → ℕ → Point δ × ℕ}
-  {l t : Point δ} {a : ℕ → Point δ} {r' : Point δ × ℕ}
-  {I : Type u} {K : Ideal I} {e : I → Point δ} {d' : I → ℕ}
-  {R : Set (Point δ × ℕ)}
-  {J : Ideal I}
-  {Y : Set (Point δ)} {F : Set ℕ} {s : ℕ → ℕ}
-  {L' M : Set (Point δ)} {w : ℕ → Cardinal.{u}}
-  {q r₀ : ℕ} {B B' : Set (Point δ)}
 theorem observerCell_unique (hm : m ∈ observedHeights k G E S n)
     (hq : q ∈ observedHeights k G E S n)
     (hj : j ∈ observerCell k G E S H n m) (hj' : j ∈ observerCell k G E S H n q) :
@@ -89,31 +69,10 @@ def GatesBelow (k : Point δ → Cardinal.{u}) (G : Cardinal.{u} → Set (Point 
   ∀ n m : ℕ, ∀ j < i, observerGate k G H n m j →
     ∃ l ∈ H, l < i ∧ (j,n+1) ∈ G (finStep (k l) (m+1))
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Closing every gate on a common club
+## Closing every gate on a common club
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j : Point δ} {E Q T S A C D H : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {g : Point δ → Point δ}
-  {n m r d : ℕ} {p : ℕ → ℕ} {P : ℕ → Set (Point δ)}
-  {x : ℕ → Point δ} {L : Ideal (ULift.{u} ℕ)} {Z : Set ℕ}
-  {W : Ideal (Point δ × ℕ)} {y : Point δ × ℕ} {X : Set (Point δ)}
-  {z : Point δ → ℕ → Point δ × ℕ}
-  {l t : Point δ} {a : ℕ → Point δ} {r' : Point δ × ℕ}
-  {I : Type u} {K : Ideal I} {e : I → Point δ} {d' : I → ℕ}
-  {R : Set (Point δ × ℕ)}
-  {J : Ideal I}
-  {Y : Set (Point δ)} {F : Set ℕ} {s : ℕ → ℕ}
-  {L' M : Set (Point δ)} {w : ℕ → Cardinal.{u}}
-  {q r₀ : ℕ} {B B' : Set (Point δ)}
 theorem gatesBelow_club (k : Point δ → Cardinal.{u}) (G : Cardinal.{u} → Set (Point δ × ℕ))
     (H : Set (Point δ)) (hd : δ.IsRegular) (hu : ℵ₀ < δ) :
     ∃ M : Set (Point δ), IsClub M ∧ ∀ i ∈ M, GatesBelow k G H i := by
@@ -145,31 +104,10 @@ theorem ObserverAtlas.at_gate (h : ObserverAtlas k μ G E S H d)
   obtain ⟨l,hl,hli,he⟩ := hg n m j hji hj
   exact h.observer.system.transitive _ (l,m+1) (h.nested n hn m hm i hi l hl hli) he
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Force a prescribed observer response onto its own disjoint cell
+## Force a prescribed observer response onto its own disjoint cell
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j : Point δ} {E Q T S A C D H : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {g : Point δ → Point δ}
-  {n m r d : ℕ} {p : ℕ → ℕ} {P : ℕ → Set (Point δ)}
-  {x : ℕ → Point δ} {L : Ideal (ULift.{u} ℕ)} {Z : Set ℕ}
-  {W : Ideal (Point δ × ℕ)} {y : Point δ × ℕ} {X : Set (Point δ)}
-  {z : Point δ → ℕ → Point δ × ℕ}
-  {l t : Point δ} {a : ℕ → Point δ} {r' : Point δ × ℕ}
-  {I : Type u} {K : Ideal I} {e : I → Point δ} {d' : I → ℕ}
-  {R : Set (Point δ × ℕ)}
-  {J : Ideal I}
-  {Y : Set (Point δ)} {F : Set ℕ} {s : ℕ → ℕ}
-  {L' M : Set (Point δ)} {w : ℕ → Cardinal.{u}}
-  {q r₀ : ℕ} {B B' : Set (Point δ)}
 theorem ObserverAtlas.avoid_lower (h : ObserverAtlas k μ G E S H d)
     (hk : ∀ j, ℵ₀ ≤ k j) (hp : ∀ j, #(Point δ) < k j)
     (hn : d < n) (hi : i ∈ H) (hg : GatesBelow k G H i)
@@ -214,31 +152,10 @@ theorem ObserverAtlas.concentrate (h : ObserverAtlas k μ G E S H d)
   exact ⟨⟨hj.1.1,⟨i,hi,hj.1.2,hj.2.1⟩,fun q hq hgate =>
     le_of_not_gt fun hlt => hj.2.2 q hlt hlt hq hgate⟩,hj.1.2⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Realize and detect the cell colour on the observer core
+## Realize and detect the cell colour on the observer core
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j : Point δ} {E Q T S A C D H : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {g : Point δ → Point δ}
-  {n m r d : ℕ} {p : ℕ → ℕ} {P : ℕ → Set (Point δ)}
-  {x : ℕ → Point δ} {L : Ideal (ULift.{u} ℕ)} {Z : Set ℕ}
-  {W : Ideal (Point δ × ℕ)} {y : Point δ × ℕ} {X : Set (Point δ)}
-  {z : Point δ → ℕ → Point δ × ℕ}
-  {l t : Point δ} {a : ℕ → Point δ} {r' : Point δ × ℕ}
-  {I : Type u} {K : Ideal I} {e : I → Point δ} {d' : I → ℕ}
-  {R : Set (Point δ × ℕ)}
-  {J : Ideal I}
-  {Y : Set (Point δ)} {F : Set ℕ} {s : ℕ → ℕ}
-  {L' M : Set (Point δ)} {w : ℕ → Cardinal.{u}}
-  {q r₀ : ℕ} {B B' : Set (Point δ)}
 theorem ObserverAtlas.colour_at (h : ObserverAtlas k μ G E S H d)
     (hk : ∀ j, ℵ₀ ≤ k j) (hp : ∀ j, #(Point δ) < k j)
     (hn : d < n) (hm : m ∈ observedHeights k G E S n)
@@ -260,31 +177,10 @@ theorem ObserverAtlas.detect (h : ObserverAtlas k μ G E S H d)
     (fun _ hj => hne (observerCell_unique hm hq hj.1.1 hj.2.1))
     (U.eventually_and hU.sites hv.sites)
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Read out the maximum of the individual cell at every closed cut
+## Read out the maximum of the individual cell at every closed cut
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j : Point δ} {E Q T S A C D H : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {g : Point δ → Point δ}
-  {n m r d : ℕ} {p : ℕ → ℕ} {P : ℕ → Set (Point δ)}
-  {x : ℕ → Point δ} {L : Ideal (ULift.{u} ℕ)} {Z : Set ℕ}
-  {W : Ideal (Point δ × ℕ)} {y : Point δ × ℕ} {X : Set (Point δ)}
-  {z : Point δ → ℕ → Point δ × ℕ}
-  {l t : Point δ} {a : ℕ → Point δ} {r' : Point δ × ℕ}
-  {I : Type u} {K : Ideal I} {e : I → Point δ} {d' : I → ℕ}
-  {R : Set (Point δ × ℕ)}
-  {J : Ideal I}
-  {Y : Set (Point δ)} {F : Set ℕ} {s : ℕ → ℕ}
-  {L' M : Set (Point δ)} {w : ℕ → Cardinal.{u}}
-  {q r₀ : ℕ} {B B' : Set (Point δ)}
 /-- A maximum on a complete cell prefix, with cofinal attainment. -/
 structure CellMaximum (k : Point δ → Cardinal.{u}) (X : Set (Point δ))
     (n : ℕ) (i : Point δ) (ν : Cardinal.{u}) : Prop where
@@ -321,31 +217,10 @@ theorem ObserverAtlas.cell_cofinal (h : ObserverAtlas k μ G E S H d)
   exact hU.ultra.1.not_eventually_of_forall_not
     (fun a ha => hneg ⟨a,ha.1.1,ha.2.le⟩) (U.eventually_and hU.sites (hU.finalSeg j (hjl.trans_le hli)))
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Every cofinal refinement of a cell has the same response
+## Every cofinal refinement of a cell has the same response
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j : Point δ} {E Q T S A C D H : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {g : Point δ → Point δ}
-  {n m r d : ℕ} {p : ℕ → ℕ} {P : ℕ → Set (Point δ)}
-  {x : ℕ → Point δ} {L : Ideal (ULift.{u} ℕ)} {Z : Set ℕ}
-  {W : Ideal (Point δ × ℕ)} {y : Point δ × ℕ} {X : Set (Point δ)}
-  {z : Point δ → ℕ → Point δ × ℕ}
-  {l t : Point δ} {a : ℕ → Point δ} {r' : Point δ × ℕ}
-  {I : Type u} {K : Ideal I} {e : I → Point δ} {d' : I → ℕ}
-  {R : Set (Point δ × ℕ)}
-  {J : Ideal I}
-  {Y : Set (Point δ)} {F : Set ℕ} {s : ℕ → ℕ}
-  {L' M : Set (Point δ)} {w : ℕ → Cardinal.{u}}
-  {q r₀ : ℕ} {B B' : Set (Point δ)}
 /-- The club witnessing persistence may depend on the actual
 refinement. Nothing is assumed about its cardinality of choices. -/
 theorem ObserverAtlas.persistent (h : ObserverAtlas k μ G E S H d)
@@ -368,31 +243,10 @@ theorem ObserverAtlas.persistent (h : ObserverAtlas k μ G E S H d)
     ((hpeak i ⟨h.sub hi,hiL⟩).1.mono hy)
   exact he.symm ▸ hq
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# At external cuts every individual response is a genuine maximum
+## At external cuts every individual response is a genuine maximum
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j : Point δ} {E Q T S A C D H : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {g : Point δ → Point δ}
-  {n m r d : ℕ} {p : ℕ → ℕ} {P : ℕ → Set (Point δ)}
-  {x : ℕ → Point δ} {L : Ideal (ULift.{u} ℕ)} {Z : Set ℕ}
-  {W : Ideal (Point δ × ℕ)} {y : Point δ × ℕ} {X : Set (Point δ)}
-  {z : Point δ → ℕ → Point δ × ℕ}
-  {l t : Point δ} {a : ℕ → Point δ} {r' : Point δ × ℕ}
-  {I : Type u} {K : Ideal I} {e : I → Point δ} {d' : I → ℕ}
-  {R : Set (Point δ × ℕ)}
-  {J : Ideal I}
-  {Y : Set (Point δ)} {F : Set ℕ} {s : ℕ → ℕ}
-  {L' M : Set (Point δ)} {w : ℕ → Cardinal.{u}}
-  {q r₀ : ℕ} {B B' : Set (Point δ)}
 /-- This is for each individual colour, not just the one maximizing
 the external value. No monotonicity of external responses is used. -/
 theorem ObserverCut.cell_maximum (h : ObserverCut k μ G E S H d t i τ)
@@ -412,31 +266,10 @@ theorem ObserverCut.cell_maximum (h : ObserverCut k μ G E S H d t i τ)
   obtain ⟨l,hl,hli,hmem⟩ := hM i hi n m j hj'.2 hj'.1.2.1
   exact h.absorb hk hp hn hm (hU.enlarge inter_subset_left) ht hl hli hmem
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# A persistent finite partition independent of the external cut
+## A persistent finite partition independent of the external cut
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j : Point δ} {E Q T S A C D H : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {g : Point δ → Point δ}
-  {n m r d : ℕ} {p : ℕ → ℕ} {P : ℕ → Set (Point δ)}
-  {x : ℕ → Point δ} {L : Ideal (ULift.{u} ℕ)} {Z : Set ℕ}
-  {W : Ideal (Point δ × ℕ)} {y : Point δ × ℕ} {X : Set (Point δ)}
-  {z : Point δ → ℕ → Point δ × ℕ}
-  {l t : Point δ} {a : ℕ → Point δ} {r' : Point δ × ℕ}
-  {I : Type u} {K : Ideal I} {e : I → Point δ} {d' : I → ℕ}
-  {R : Set (Point δ × ℕ)}
-  {J : Ideal I}
-  {Y : Set (Point δ)} {F : Set ℕ} {s : ℕ → ℕ}
-  {L' M : Set (Point δ)} {w : ℕ → Cardinal.{u}}
-  {q r₀ : ℕ} {B B' : Set (Point δ)}
 /-- The cells themselves do not depend on a cut, a law, or a further
 refinement. The persistence statement is for each cofinal subset,
 not a common club for arbitrarily many subsets. -/

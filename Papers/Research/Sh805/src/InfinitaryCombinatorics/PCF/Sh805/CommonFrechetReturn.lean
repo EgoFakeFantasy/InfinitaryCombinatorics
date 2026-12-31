@@ -73,39 +73,9 @@ theorem OrderedCutSpine.all_lengths (w : OrderedCutSpine k μ S i a R e x q B)
   | zero => exact (hp j hj).actual 0
   | succ n => exact (hp j hj).screen.actual n
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Two different products over the same thinned owner ladder
+## Two different products over the same thinned owner ladder
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν ρ σ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i t : Point δ} {C S : Set (Point δ)} {K U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a d : ℕ}
-  {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}} {L : Ideal (ULift.{u} ℕ)}
-  {V : ULift.{u} ℕ → Ideal (Point δ)}
-  {f : ℕ → Point δ} {b : ℕ → Cardinal.{u}} {m n R : ℕ}
-  {x : Point δ → ℕ → Point δ} {q : Point δ → Point δ}
-  {v : Point δ → ℕ → Point δ → Cardinal.{u}} {H : Point δ → Point δ → ℕ}
-  {h : Point δ → ℕ}
-  {M : Point δ → ℕ}
-  {g : Point δ → ℕ}
-  {P : Ideal (Point δ × ℕ)}
-  {y : ℕ → Point δ → Cardinal.{u}} {A : Point δ → ℕ}
-  {V' : Ideal (Point δ × ℕ)}
-  {Z : Point δ → ℕ → Point δ → Ordinal.{u}}
-  {D : Point δ → Cardinal.{u}} {B : Point δ → ℕ → Cardinal.{u}}
-  {R' : ℕ} {T : Set (Point δ)}
-  {s : ∀ j, Point (D j) → Section (fun l => finStep (k l) (a+n+1))}
-  {Y : Point τ → Section D}
-  {F : Point τ → Section (fun l => finStep (k l) (a+n+1))}
-  {α : Point τ} {z : Section D} {g' : Point δ → Ordinal.{u}} {r l : ℕ}
-  {d' : ℕ → Cardinal.{u}} {L' : ℕ → Point δ → Cardinal.{u}}
-  {J : Ideal (Point δ)}
 
 theorem ReturnedCutSpine.thin (w : ReturnedCutSpine k μ S T i t a R e x q B b)
     (h : CutRowData k μ G C) :
@@ -130,39 +100,9 @@ theorem ReturnedCutSpine.thin (w : ReturnedCutSpine k μ S T i t a R e x q B b)
   obtain ⟨Φ,hΦ⟩ := hw.order hr hs (fun j hj => hx j hj n)
   exact (hΦ.tcf hk hw.proper_flat hr hs).mp (ht (.inl n))
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Common fixed readings under every proper extension, with no disintegration
+## Common fixed readings under every proper extension, with no disintegration
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν ρ σ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i t : Point δ} {C S : Set (Point δ)} {K U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a d : ℕ}
-  {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}} {L : Ideal (ULift.{u} ℕ)}
-  {V : ULift.{u} ℕ → Ideal (Point δ)}
-  {f : ℕ → Point δ} {b : ℕ → Cardinal.{u}} {m n R : ℕ}
-  {x : Point δ → ℕ → Point δ} {q : Point δ → Point δ}
-  {v : Point δ → ℕ → Point δ → Cardinal.{u}} {H : Point δ → Point δ → ℕ}
-  {h : Point δ → ℕ}
-  {M : Point δ → ℕ}
-  {g : Point δ → ℕ}
-  {P : Ideal (Point δ × ℕ)}
-  {y : ℕ → Point δ → Cardinal.{u}} {A : Point δ → ℕ}
-  {V' : Ideal (Point δ × ℕ)}
-  {Z : Point δ → ℕ → Point δ → Ordinal.{u}}
-  {D : Point δ → Cardinal.{u}} {B : Point δ → ℕ → Cardinal.{u}}
-  {R' : ℕ} {T : Set (Point δ)}
-  {s : ∀ j, Point (D j) → Section (fun l => finStep (k l) (a+n+1))}
-  {Y : Point τ → Section D}
-  {F : Point τ → Section (fun l => finStep (k l) (a+n+1))}
-  {α : Point τ} {z : Section D} {g' : Point δ → Ordinal.{u}} {r l : ℕ}
-  {d' : ℕ → Cardinal.{u}} {L' : ℕ → Point δ → Cardinal.{u}}
-  {J : Ideal (Point δ)}
 
 /-- Even a law not presented as a Fubini sum has the same
 flattened values. Its pushforward has the separately recorded
@@ -181,39 +121,9 @@ theorem FullReturnProducts.extension (z : FullReturnProducts k e f x c d')
     horizontalRow_extension ha (Ideal.finiteSet_isProper.pushforward f)
       (hu.pushforward q) hp (z.direct n)⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Genuine high readings for the double Fréchet ideal itself
+## Genuine high readings for the double Fréchet ideal itself
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν ρ σ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i t : Point δ} {C S : Set (Point δ)} {K U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a d : ℕ}
-  {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}} {L : Ideal (ULift.{u} ℕ)}
-  {V : ULift.{u} ℕ → Ideal (Point δ)}
-  {f : ℕ → Point δ} {b : ℕ → Cardinal.{u}} {m n R : ℕ}
-  {x : Point δ → ℕ → Point δ} {q : Point δ → Point δ}
-  {v : Point δ → ℕ → Point δ → Cardinal.{u}} {H : Point δ → Point δ → ℕ}
-  {h : Point δ → ℕ}
-  {M : Point δ → ℕ}
-  {g : Point δ → ℕ}
-  {P : Ideal (Point δ × ℕ)}
-  {y : ℕ → Point δ → Cardinal.{u}} {A : Point δ → ℕ}
-  {V' : Ideal (Point δ × ℕ)}
-  {Z : Point δ → ℕ → Point δ → Ordinal.{u}}
-  {D : Point δ → Cardinal.{u}} {B : Point δ → ℕ → Cardinal.{u}}
-  {R' : ℕ} {T : Set (Point δ)}
-  {s : ∀ j, Point (D j) → Section (fun l => finStep (k l) (a+n+1))}
-  {Y : Point τ → Section D}
-  {F : Point τ → Section (fun l => finStep (k l) (a+n+1))}
-  {α : Point τ} {z : Section D} {g' : Point δ → Ordinal.{u}} {r l : ℕ}
-  {d' : ℕ → Cardinal.{u}} {L' : ℕ → Point δ → Cardinal.{u}}
-  {J : Ideal (Point δ)}
 
 /-- The positive threshold and all readings are chosen before any
 extension. Sums of nonprincipal ultra laws are not needed. -/
@@ -258,39 +168,9 @@ theorem ReturnedCutSpine.lock (w : ReturnedCutSpine k μ S T i t a R e x q B b)
   obtain ⟨u,d,p⟩ := w.layers j hj'
   exact (Ideal.finiteSet ℕ).eventually_of_forall p.singular
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# The original late inner schedule works for every proper owner law
+## The original late inner schedule works for every proper owner law
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν ρ σ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i t : Point δ} {C S : Set (Point δ)} {K U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a d : ℕ}
-  {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}} {L : Ideal (ULift.{u} ℕ)}
-  {V : ULift.{u} ℕ → Ideal (Point δ)}
-  {f : ℕ → Point δ} {b : ℕ → Cardinal.{u}} {m n R : ℕ}
-  {x : Point δ → ℕ → Point δ} {q : Point δ → Point δ}
-  {v : Point δ → ℕ → Point δ → Cardinal.{u}} {H : Point δ → Point δ → ℕ}
-  {h : Point δ → ℕ}
-  {M : Point δ → ℕ}
-  {g : Point δ → ℕ}
-  {P : Ideal (Point δ × ℕ)}
-  {y : ℕ → Point δ → Cardinal.{u}} {A : Point δ → ℕ}
-  {V' : Ideal (Point δ × ℕ)}
-  {Z : Point δ → ℕ → Point δ → Ordinal.{u}}
-  {D : Point δ → Cardinal.{u}} {B : Point δ → ℕ → Cardinal.{u}}
-  {R' : ℕ} {T : Set (Point δ)}
-  {s : ∀ j, Point (D j) → Section (fun l => finStep (k l) (a+n+1))}
-  {Y : Point τ → Section D}
-  {F : Point τ → Section (fun l => finStep (k l) (a+n+1))}
-  {α : Point τ} {z : Section D} {g' : Point δ → Ordinal.{u}} {r l : ℕ}
-  {d' : ℕ → Cardinal.{u}} {L' : ℕ → Point δ → Cardinal.{u}}
-  {J : Ideal (Point δ)}
 
 /-- Use the original length function, including its already chosen
 values off the support. No dependence on the selected outer law. -/
@@ -317,39 +197,9 @@ theorem ReturnedCutSpine.locked_length (w : ReturnedCutSpine k μ S T i t a R e 
     ((finStep_strictMono_base _) (h.strict w.self.later)).le.trans (z.late n).1,
     true_length_regular hs hw.proper_flat hu⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# All positive-row exclusions persist on arbitrary extensions of the double ideal
+## All positive-row exclusions persist on arbitrary extensions of the double ideal
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν ρ σ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i t : Point δ} {C S : Set (Point δ)} {K U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a d : ℕ}
-  {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}} {L : Ideal (ULift.{u} ℕ)}
-  {V : ULift.{u} ℕ → Ideal (Point δ)}
-  {f : ℕ → Point δ} {b : ℕ → Cardinal.{u}} {m n R : ℕ}
-  {x : Point δ → ℕ → Point δ} {q : Point δ → Point δ}
-  {v : Point δ → ℕ → Point δ → Cardinal.{u}} {H : Point δ → Point δ → ℕ}
-  {h : Point δ → ℕ}
-  {M : Point δ → ℕ}
-  {g : Point δ → ℕ}
-  {P : Ideal (Point δ × ℕ)}
-  {y : ℕ → Point δ → Cardinal.{u}} {A : Point δ → ℕ}
-  {V' : Ideal (Point δ × ℕ)}
-  {Z : Point δ → ℕ → Point δ → Ordinal.{u}}
-  {D : Point δ → Cardinal.{u}} {B : Point δ → ℕ → Cardinal.{u}}
-  {R' : ℕ} {T : Set (Point δ)}
-  {s : ∀ j, Point (D j) → Section (fun l => finStep (k l) (a+n+1))}
-  {Y : Point τ → Section D}
-  {F : Point τ → Section (fun l => finStep (k l) (a+n+1))}
-  {α : Point τ} {z : Section D} {g' : Point δ → Ordinal.{u}} {r l : ℕ}
-  {d' : ℕ → Cardinal.{u}} {L' : ℕ → Point δ → Cardinal.{u}}
-  {J : Ideal (Point δ)}
 
 theorem LockedReadings.forbid (z : LockedReadings k i t a R' e f x c d')
     (ha : ∀ l, ℵ₀ ≤ k l) (hr : R' ≤ r)
@@ -361,39 +211,9 @@ theorem LockedReadings.forbid (z : LockedReadings k i t a R' e f x c d')
   fun ht => z.excluded r hr m (unique_tcf _
     (horizontalRow_extension ha z.proper hu hl (z.flat (m+1))) ht)
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Actual low cofinalities for arbitrary extensions of the flattened Fréchet law
+## Actual low cofinalities for arbitrary extensions of the flattened Fréchet law
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν ρ σ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i t : Point δ} {C S : Set (Point δ)} {K U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a d : ℕ}
-  {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}} {L : Ideal (ULift.{u} ℕ)}
-  {V : ULift.{u} ℕ → Ideal (Point δ)}
-  {f : ℕ → Point δ} {b : ℕ → Cardinal.{u}} {m n R : ℕ}
-  {x : Point δ → ℕ → Point δ} {q : Point δ → Point δ}
-  {v : Point δ → ℕ → Point δ → Cardinal.{u}} {H : Point δ → Point δ → ℕ}
-  {h : Point δ → ℕ}
-  {M : Point δ → ℕ}
-  {g : Point δ → ℕ}
-  {P : Ideal (Point δ × ℕ)}
-  {y : ℕ → Point δ → Cardinal.{u}} {A : Point δ → ℕ}
-  {V' : Ideal (Point δ × ℕ)}
-  {Z : Point δ → ℕ → Point δ → Ordinal.{u}}
-  {D : Point δ → Cardinal.{u}} {B : Point δ → ℕ → Cardinal.{u}}
-  {R' : ℕ} {T : Set (Point δ)}
-  {s : ∀ j, Point (D j) → Section (fun l => finStep (k l) (a+n+1))}
-  {Y : Point τ → Section D}
-  {F : Point τ → Section (fun l => finStep (k l) (a+n+1))}
-  {α : Point τ} {z : Section D} {g' : Point δ → Ordinal.{u}} {r l : ℕ}
-  {d' : ℕ → Cardinal.{u}} {L' : ℕ → Point δ → Cardinal.{u}}
-  {J : Ideal (Point δ)}
 
 /-- The scale may be given directly over J. We neither decompose J
 nor ask it to be an ultrafilter. The same lower threshold works
@@ -423,39 +243,9 @@ theorem LockedReadings.low (z : LockedReadings k i t a R' e f x c d')
     (U.eventually_mono hg fun _ hj => le_of_not_gt hj)
   exact z.forbid ha hr hu.1 he l ht
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Simultaneous stationary landings over proper owner laws, including Fréchet
+## Simultaneous stationary landings over proper owner laws, including Fréchet
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν ρ σ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i t : Point δ} {C S : Set (Point δ)} {K U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a d : ℕ}
-  {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}} {L : Ideal (ULift.{u} ℕ)}
-  {V : ULift.{u} ℕ → Ideal (Point δ)}
-  {f : ℕ → Point δ} {b : ℕ → Cardinal.{u}} {m n R : ℕ}
-  {x : Point δ → ℕ → Point δ} {q : Point δ → Point δ}
-  {v : Point δ → ℕ → Point δ → Cardinal.{u}} {H : Point δ → Point δ → ℕ}
-  {h : Point δ → ℕ}
-  {M : Point δ → ℕ}
-  {g : Point δ → ℕ}
-  {P : Ideal (Point δ × ℕ)}
-  {y : ℕ → Point δ → Cardinal.{u}} {A : Point δ → ℕ}
-  {V' : Ideal (Point δ × ℕ)}
-  {Z : Point δ → ℕ → Point δ → Ordinal.{u}}
-  {D : Point δ → Cardinal.{u}} {B : Point δ → ℕ → Cardinal.{u}}
-  {R' : ℕ} {T : Set (Point δ)}
-  {s : ∀ j, Point (D j) → Section (fun l => finStep (k l) (a+n+1))}
-  {Y : Point τ → Section D}
-  {F : Point τ → Section (fun l => finStep (k l) (a+n+1))}
-  {α : Point τ} {z : Section D} {g' : Point δ → Ordinal.{u}} {r l : ℕ}
-  {d' : ℕ → Cardinal.{u}} {L' : ℕ → Point δ → Cardinal.{u}}
-  {J : Ideal (Point δ)}
 
 theorem ReturnedCutSpine.locked_landing (w : ReturnedCutSpine k μ S T i t a R e x q B b)
     (z₀ : LockedReadings k i t a R' e f x c d')
@@ -481,39 +271,9 @@ theorem ReturnedCutSpine.locked_landing (w : ReturnedCutSpine k μ S T i t a R e
   exact ⟨g,z,hc,hb,hf,z₀.low h.aleph hr hl hF hc.cut
     (hc.ambient _ p.law.proper_flat (fun _ h => h)).1⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# The return threshold precedes the stationary choice of cut and of every law
+## The return threshold precedes the stationary choice of cut and of every law
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν ρ σ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i t : Point δ} {C S : Set (Point δ)} {K U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a d : ℕ}
-  {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}} {L : Ideal (ULift.{u} ℕ)}
-  {V : ULift.{u} ℕ → Ideal (Point δ)}
-  {f : ℕ → Point δ} {b : ℕ → Cardinal.{u}} {m n R : ℕ}
-  {x : Point δ → ℕ → Point δ} {q : Point δ → Point δ}
-  {v : Point δ → ℕ → Point δ → Cardinal.{u}} {H : Point δ → Point δ → ℕ}
-  {h : Point δ → ℕ}
-  {M : Point δ → ℕ}
-  {g : Point δ → ℕ}
-  {P : Ideal (Point δ × ℕ)}
-  {y : ℕ → Point δ → Cardinal.{u}} {A : Point δ → ℕ}
-  {V' : Ideal (Point δ × ℕ)}
-  {Z : Point δ → ℕ → Point δ → Ordinal.{u}}
-  {D : Point δ → Cardinal.{u}} {B : Point δ → ℕ → Cardinal.{u}}
-  {R' : ℕ} {T : Set (Point δ)}
-  {s : ∀ j, Point (D j) → Section (fun l => finStep (k l) (a+n+1))}
-  {Y : Point τ → Section D}
-  {F : Point τ → Section (fun l => finStep (k l) (a+n+1))}
-  {α : Point τ} {z : Section D} {g' : Point δ → Ordinal.{u}} {r l : ℕ}
-  {d' : ℕ → Cardinal.{u}} {L' : ℕ → Point δ → Cardinal.{u}}
-  {J : Ideal (Point δ)}
 
 theorem FiniteRowClub.stationary_locked (hf : FiniteRowClub k μ)
     (hm : μ.IsSingular) (hd : δ.IsRegular) (hu : ℵ₀ < δ)

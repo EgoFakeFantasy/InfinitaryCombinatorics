@@ -23,6 +23,7 @@ variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
   {J : Ideal I}
   {Y : Set (Point δ)} {F : Set ℕ} {s : ℕ → ℕ}
   {L' M : Set (Point δ)} {w : ℕ → Cardinal.{u}}
+
 /-- The actual input to column n. All sites of E that have already
 entered their own terminal generator for good are retained. -/
 def observedHeights (k : Point δ → Cardinal.{u}) (G : Cardinal.{u} → Set (Point δ × ℕ))
@@ -58,30 +59,10 @@ theorem ObserverAtlas.grid (h : ObserverAtlas k μ G E S H d)
   · exact fun n τ ht ho => h.observer.plateau.rows n τ ht (ho.mono h.sub)
   exact fun i hi j hj hji r => h.nested _ (hl r) _ (hs r) i hi j hj hji
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Realize the observer atlas from the unshifted tower
+## Realize the observer atlas from the unshifted tower
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j : Point δ} {E Q T S A C D H : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {g : Point δ → Point δ}
-  {n m r d : ℕ} {p : ℕ → ℕ} {P : ℕ → Set (Point δ)}
-  {x : ℕ → Point δ} {L : Ideal (ULift.{u} ℕ)} {Z : Set ℕ}
-  {W : Ideal (Point δ × ℕ)} {y : Point δ × ℕ} {X : Set (Point δ)}
-  {z : Point δ → ℕ → Point δ × ℕ}
-  {l t : Point δ} {a : ℕ → Point δ} {r' : Point δ × ℕ}
-  {I : Type u} {K : Ideal I} {e : I → Point δ} {d' : I → ℕ}
-  {R : Set (Point δ × ℕ)}
-  {J : Ideal I}
-  {Y : Set (Point δ)} {F : Set ℕ} {s : ℕ → ℕ}
-  {L' M : Set (Point δ)} {w : ℕ → Cardinal.{u}}
 theorem RecurrentPrefixTower.observer_atlas (h : RecurrentPrefixTower k μ G E Q T V b)
     {f r : ℕ → ℕ} (hd : δ.IsRegular) (hu : ℵ₀ < δ)
     (hk : ∀ j, δ < k j) (hg : StrictMono k) (hc : ContinuousBelow k)
@@ -109,30 +90,10 @@ theorem RecurrentPrefixTower.observer_atlas (h : RecurrentPrefixTower k μ G E Q
   simpa only [inter_assoc,observedHeights] using
     simultaneous_observed_capture hd hu hk' hp hg hc ho hcol (hL.inter hcf hF)
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Close one club under the actual capturing stations for every input
+## Close one club under the actual capturing stations for every input
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j : Point δ} {E Q T S A C D H : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {g : Point δ → Point δ}
-  {n m r d : ℕ} {p : ℕ → ℕ} {P : ℕ → Set (Point δ)}
-  {x : ℕ → Point δ} {L : Ideal (ULift.{u} ℕ)} {Z : Set ℕ}
-  {W : Ideal (Point δ × ℕ)} {y : Point δ × ℕ} {X : Set (Point δ)}
-  {z : Point δ → ℕ → Point δ × ℕ}
-  {l t : Point δ} {a : ℕ → Point δ} {r' : Point δ × ℕ}
-  {I : Type u} {K : Ideal I} {e : I → Point δ} {d' : I → ℕ}
-  {R : Set (Point δ × ℕ)}
-  {J : Ideal I}
-  {Y : Set (Point δ)} {F : Set ℕ} {s : ℕ → ℕ}
-  {L' M : Set (Point δ)} {w : ℕ → Cardinal.{u}}
 /-- Reduction to an intermediate observer still below the cut. -/
 def CapturedInside (k : Point δ → Cardinal.{u})
     (G : Cardinal.{u} → Set (Point δ × ℕ)) (E S H : Set (Point δ))
@@ -169,30 +130,10 @@ theorem ObserverAtlas.close_captures (h : ObserverAtlas k μ G E S H d)
   obtain ⟨hl,m,hm,ha⟩ := hf n j hn hj htj
   exact ⟨m,hm,f n j,hl,hh n i (mem_iInter.mp hi.2 n) j hji,ha⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Observer cuts carrying the actual terminal value of the original tower
+## Observer cuts carrying the actual terminal value of the original tower
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j : Point δ} {E Q T S A C D H : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {g : Point δ → Point δ}
-  {n m r d : ℕ} {p : ℕ → ℕ} {P : ℕ → Set (Point δ)}
-  {x : ℕ → Point δ} {L : Ideal (ULift.{u} ℕ)} {Z : Set ℕ}
-  {W : Ideal (Point δ × ℕ)} {y : Point δ × ℕ} {X : Set (Point δ)}
-  {z : Point δ → ℕ → Point δ × ℕ}
-  {l t : Point δ} {a : ℕ → Point δ} {r' : Point δ × ℕ}
-  {I : Type u} {K : Ideal I} {e : I → Point δ} {d' : I → ℕ}
-  {R : Set (Point δ × ℕ)}
-  {J : Ideal I}
-  {Y : Set (Point δ)} {F : Set ℕ} {s : ℕ → ℕ}
-  {L' M : Set (Point δ)} {w : ℕ → Cardinal.{u}}
 /-- The bound on earlier self sites is a consequence of the original
 tower's interleaving. It does not constrain the late input points. -/
 structure ObserverCut (k : Point δ → Cardinal.{u}) (μ : Cardinal.{u})
@@ -235,30 +176,10 @@ theorem ObserverCut.values (h : ObserverCut k μ G E S H d t i τ)
     (fun j => finStep_regular (hk j) m) hu.ultra
   exact ⟨U,hu,w,hw⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Lift fixed colours back to the source and catch the entire late source prefix
+## Lift fixed colours back to the source and catch the entire late source prefix
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j : Point δ} {E Q T S A C D H : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {g : Point δ → Point δ}
-  {n m r d : ℕ} {p : ℕ → ℕ} {P : ℕ → Set (Point δ)}
-  {x : ℕ → Point δ} {L : Ideal (ULift.{u} ℕ)} {Z : Set ℕ}
-  {W : Ideal (Point δ × ℕ)} {y : Point δ × ℕ} {X : Set (Point δ)}
-  {z : Point δ → ℕ → Point δ × ℕ}
-  {l t : Point δ} {a : ℕ → Point δ} {r' : Point δ × ℕ}
-  {I : Type u} {K : Ideal I} {e : I → Point δ} {d' : I → ℕ}
-  {R : Set (Point δ × ℕ)}
-  {J : Ideal I}
-  {Y : Set (Point δ)} {F : Set ℕ} {s : ℕ → ℕ}
-  {L' M : Set (Point δ)} {w : ℕ → Cardinal.{u}}
 /-- Every permitted response really is attained on the original
 input floor at the external cut, with an actual tail law. -/
 theorem ObserverCut.attain (h : ObserverCut k μ G E S H d t i τ)
@@ -293,30 +214,10 @@ theorem ObserverCut.late_cover (h : ObserverCut k μ G E S H d t i τ)
   obtain ⟨m,hm,l,hl,hli,he⟩ := h.inside n hn j hj htj hji
   exact ⟨m,hm,h.absorb hk hp hn hm hU (hw m) hl hli he⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Domination in the actual generators, including every non-tail law
+## Domination in the actual generators, including every non-tail law
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j : Point δ} {E Q T S A C D H : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {g : Point δ → Point δ}
-  {n m r d : ℕ} {p : ℕ → ℕ} {P : ℕ → Set (Point δ)}
-  {x : ℕ → Point δ} {L : Ideal (ULift.{u} ℕ)} {Z : Set ℕ}
-  {W : Ideal (Point δ × ℕ)} {y : Point δ × ℕ} {X : Set (Point δ)}
-  {z : Point δ → ℕ → Point δ × ℕ}
-  {l t : Point δ} {a : ℕ → Point δ} {r' : Point δ × ℕ}
-  {I : Type u} {K : Ideal I} {e : I → Point δ} {d' : I → ℕ}
-  {R : Set (Point δ × ℕ)}
-  {J : Ideal I}
-  {Y : Set (Point δ)} {F : Set ℕ} {s : ℕ → ℕ}
-  {L' M : Set (Point δ)} {w : ℕ → Cardinal.{u}}
 /-- Either the actual law reads below the cut or a *single* permissible
 peak generator catches its input almost everywhere. The small part is
 bounded by an earlier self site's terminal value. -/
@@ -375,30 +276,10 @@ theorem ObserverCut.label_cover (h : ObserverCut k μ G E S H d t i τ)
       (raw_height_iff hk hp hJ (fun _ => n) ν).mpr ht⟩
   exact ⟨m,hm,hv,hr ▸ hG.transitive _ (x,n+1) ((hG.closed _).subset hmem)⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Exact maxima on the whole original eligible prefix
+## Exact maxima on the whole original eligible prefix
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j : Point δ} {E Q T S A C D H : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {g : Point δ → Point δ}
-  {n m r d : ℕ} {p : ℕ → ℕ} {P : ℕ → Set (Point δ)}
-  {x : ℕ → Point δ} {L : Ideal (ULift.{u} ℕ)} {Z : Set ℕ}
-  {W : Ideal (Point δ × ℕ)} {y : Point δ × ℕ} {X : Set (Point δ)}
-  {z : Point δ → ℕ → Point δ × ℕ}
-  {l t : Point δ} {a : ℕ → Point δ} {r' : Point δ × ℕ}
-  {I : Type u} {K : Ideal I} {e : I → Point δ} {d' : I → ℕ}
-  {R : Set (Point δ × ℕ)}
-  {J : Ideal I}
-  {Y : Set (Point δ)} {F : Set ℕ} {s : ℕ → ℕ}
-  {L' M : Set (Point δ)} {w : ℕ → Cardinal.{u}}
 /-- The upper bound is over the entire prefix, not just the cut laws.
 The attainment certificate is a tail law on that very same source. -/
 structure ObservedMaximum (k : Point δ → Cardinal.{u})
@@ -430,30 +311,10 @@ theorem ObserverCut.maximum (h : ObserverCut k μ G E S H d t i τ)
   obtain ⟨q,hq,hq',_⟩ := h.label_cover h0 hp hn hU hw hs hξ
   exact hq'.trans (hmax q hq)
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Select the maximizing external readings, without assuming numerical monotonicity
+## Select the maximizing external readings, without assuming numerical monotonicity
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j : Point δ} {E Q T S A C D H : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {g : Point δ → Point δ}
-  {n m r d : ℕ} {p : ℕ → ℕ} {P : ℕ → Set (Point δ)}
-  {x : ℕ → Point δ} {L : Ideal (ULift.{u} ℕ)} {Z : Set ℕ}
-  {W : Ideal (Point δ × ℕ)} {y : Point δ × ℕ} {X : Set (Point δ)}
-  {z : Point δ → ℕ → Point δ × ℕ}
-  {l t : Point δ} {a : ℕ → Point δ} {r' : Point δ × ℕ}
-  {I : Type u} {K : Ideal I} {e : I → Point δ} {d' : I → ℕ}
-  {R : Set (Point δ × ℕ)}
-  {J : Ideal I}
-  {Y : Set (Point δ)} {F : Set ℕ} {s : ℕ → ℕ}
-  {L' M : Set (Point δ)} {w : ℕ → Cardinal.{u}}
 structure ObservedEnvelope (k : Point δ → Cardinal.{u}) (μ : Cardinal.{u})
     (G : Cardinal.{u} → Set (Point δ × ℕ)) (E S H : Set (Point δ)) (d : ℕ)
     (i : Point δ) (τ : Cardinal.{u}) (p : ℕ → ℕ) (x : ℕ → Point δ) : Prop where
@@ -487,30 +348,10 @@ theorem ObserverCut.envelope (h : ObserverCut k μ G E S H d t i τ)
     ⟨W,hW.ultra,fun hh => (hW.ultra.small_iff_not_eventually _).mp hh
       (W.eventually_mono hW.sites fun _ hj => hj.1),ht⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# A tower of maxima of the original eligible prefixes
+## A tower of maxima of the original eligible prefixes
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j : Point δ} {E Q T S A C D H : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {g : Point δ → Point δ}
-  {n m r d : ℕ} {p : ℕ → ℕ} {P : ℕ → Set (Point δ)}
-  {x : ℕ → Point δ} {L : Ideal (ULift.{u} ℕ)} {Z : Set ℕ}
-  {W : Ideal (Point δ × ℕ)} {y : Point δ × ℕ} {X : Set (Point δ)}
-  {z : Point δ → ℕ → Point δ × ℕ}
-  {l t : Point δ} {a : ℕ → Point δ} {r' : Point δ × ℕ}
-  {I : Type u} {K : Ideal I} {e : I → Point δ} {d' : I → ℕ}
-  {R : Set (Point δ × ℕ)}
-  {J : Ideal I}
-  {Y : Set (Point δ)} {F : Set ℕ} {s : ℕ → ℕ}
-  {L' M : Set (Point δ)} {w : ℕ → Cardinal.{u}}
 /-- In the unshifted branch, the full eligible prefix maxima are
 themselves a Fréchet representation of the original tower value.
 The maxima are chosen anew at each cut; no address shift is imposed. -/

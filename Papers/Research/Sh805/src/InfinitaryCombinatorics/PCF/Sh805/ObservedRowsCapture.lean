@@ -22,6 +22,7 @@ variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
   {R : Set (Point δ × ℕ)}
   {J : Ideal I}
   {Y : Set (Point δ)} {F : Set ℕ} {s : ℕ → ℕ}
+
 /-- S is used for observations, X for input. An input need not be a self
 address or even a limit point, and X may fail to be stationary. -/
 structure ObservedColumn (k : Point δ → Cardinal.{u}) (μ : Cardinal.{u})
@@ -56,29 +57,10 @@ theorem TailRowLevel.mono (h : TailRowLevel k Y i n m)
   obtain ⟨U,hU,ht⟩ := h
   exact ⟨U,hU.enlarge hy,ht⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Finite ceilings on arbitrary source prefixes, without a stationary source
+## Finite ceilings on arbitrary source prefixes, without a stationary source
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j : Point δ} {E Q T S A C D H : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {g : Point δ → Point δ}
-  {n m r d : ℕ} {p : ℕ → ℕ} {P : ℕ → Set (Point δ)}
-  {x : ℕ → Point δ} {L : Ideal (ULift.{u} ℕ)} {Z : Set ℕ}
-  {W : Ideal (Point δ × ℕ)} {y : Point δ × ℕ} {X : Set (Point δ)}
-  {z : Point δ → ℕ → Point δ × ℕ}
-  {l t : Point δ} {a : ℕ → Point δ} {r' : Point δ × ℕ}
-  {I : Type u} {K : Ideal I} {e : I → Point δ} {d' : I → ℕ}
-  {R : Set (Point δ × ℕ)}
-  {J : Ideal I}
-  {Y : Set (Point δ)} {F : Set ℕ} {s : ℕ → ℕ}
 theorem ObservedColumn.exists_height (h : ObservedColumn k μ G S X d n)
     (hk : ∀ j, ℵ₀ ≤ k j) (hp : ∀ j, #(Point δ) < k j)
     (hg : StrictMono k) (hc : ContinuousBelow k)
@@ -114,29 +96,10 @@ theorem ObservedColumn.ceiling (h : ObservedColumn k μ G S X d n)
   exact ⟨r,fun s hy => Nat.le_of_succ_le_succ
     ((finStep_strictMono _).le_iff_le.mp ((hmax _ (hs hy)).trans_eq heq))⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Synchronizing the maximum response to one cofinal input
+## Synchronizing the maximum response to one cofinal input
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j : Point δ} {E Q T S A C D H : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {g : Point δ → Point δ}
-  {n m r d : ℕ} {p : ℕ → ℕ} {P : ℕ → Set (Point δ)}
-  {x : ℕ → Point δ} {L : Ideal (ULift.{u} ℕ)} {Z : Set ℕ}
-  {W : Ideal (Point δ × ℕ)} {y : Point δ × ℕ} {X : Set (Point δ)}
-  {z : Point δ → ℕ → Point δ × ℕ}
-  {l t : Point δ} {a : ℕ → Point δ} {r' : Point δ × ℕ}
-  {I : Type u} {K : Ideal I} {e : I → Point δ} {d' : I → ℕ}
-  {R : Set (Point δ × ℕ)}
-  {J : Ideal I}
-  {Y : Set (Point δ)} {F : Set ℕ} {s : ℕ → ℕ}
 /-- Use the original row of height m on the observers but substitute
 the actual n-row witnesses on X. No exclusion of points of X outside S. -/
 theorem ObservedColumn.substitute (h : ObservedColumn k μ G S X d n)
@@ -200,29 +163,10 @@ theorem ObservedColumn.peak (h : ObservedColumn k μ G S X d n)
   obtain ⟨r,hmr,he⟩ := h.lift_response hk hp hg hc hj hm.1 (ha m hm.2 hj')
   exact ⟨le_antisymm (hle _ (hm.1.trans hmr) he) hmr ▸ he,hle⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# The observed maximum fixes its own row on observers
+## The observed maximum fixes its own row on observers
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j : Point δ} {E Q T S A C D H : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {g : Point δ → Point δ}
-  {n m r d : ℕ} {p : ℕ → ℕ} {P : ℕ → Set (Point δ)}
-  {x : ℕ → Point δ} {L : Ideal (ULift.{u} ℕ)} {Z : Set ℕ}
-  {W : Ideal (Point δ × ℕ)} {y : Point δ × ℕ} {X : Set (Point δ)}
-  {z : Point δ → ℕ → Point δ × ℕ}
-  {l t : Point δ} {a : ℕ → Point δ} {r' : Point δ × ℕ}
-  {I : Type u} {K : Ideal I} {e : I → Point δ} {d' : I → ℕ}
-  {R : Set (Point δ × ℕ)}
-  {J : Ideal I}
-  {Y : Set (Point δ)} {F : Set ℕ} {s : ℕ → ℕ}
 /-- The true value is fixed for the original ideal U, so the observer
 may later be restricted without changing the value. -/
 theorem ObservedColumn.fixed (h : ObservedColumn k μ G S X d n)
@@ -255,29 +199,10 @@ theorem ObservedPeak.mono_height (hd : δ.IsRegular) (hu : ℵ₀ < δ)
   obtain ⟨i,hi,hdi,hei⟩ := stationary_meets_club hs (hD.inter hcf hE)
   exact (hq i ⟨hi,hei⟩).2 m h.1 ((hp i ⟨hi,hdi⟩).1.mono hy)
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Finitely many possible maximum responses to all cofinal source refinements
+## Finitely many possible maximum responses to all cofinal source refinements
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j : Point δ} {E Q T S A C D H : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {g : Point δ → Point δ}
-  {n m r d : ℕ} {p : ℕ → ℕ} {P : ℕ → Set (Point δ)}
-  {x : ℕ → Point δ} {L : Ideal (ULift.{u} ℕ)} {Z : Set ℕ}
-  {W : Ideal (Point δ × ℕ)} {y : Point δ × ℕ} {X : Set (Point δ)}
-  {z : Point δ → ℕ → Point δ × ℕ}
-  {l t : Point δ} {a : ℕ → Point δ} {r' : Point δ × ℕ}
-  {I : Type u} {K : Ideal I} {e : I → Point δ} {d' : I → ℕ}
-  {R : Set (Point δ × ℕ)}
-  {J : Ideal I}
-  {Y : Set (Point δ)} {F : Set ℕ} {s : ℕ → ℕ}
 theorem ObservedColumn.palette (h : ObservedColumn k μ G S X d n)
     (hd : δ.IsRegular) (hu : ℵ₀ < δ)
     (hk : ∀ j, ℵ₀ ≤ k j) (hp : ∀ j, #(Point δ) < k j)
@@ -307,29 +232,10 @@ theorem ObservedSchedule.thin (h : ObservedSchedule k S X D n)
   exact ⟨hE,h.finite,h.active,h.lower,fun m hm _ hi => h.read m hm _ (ha hi),
     fun m hm _ hi U hU => h.fixed m hm _ (ha hi) U (hU.enlarge ha)⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Fix the whole finite palette on a single observer club
+## Fix the whole finite palette on a single observer club
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j : Point δ} {E Q T S A C D H : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {g : Point δ → Point δ}
-  {n m r d : ℕ} {p : ℕ → ℕ} {P : ℕ → Set (Point δ)}
-  {x : ℕ → Point δ} {L : Ideal (ULift.{u} ℕ)} {Z : Set ℕ}
-  {W : Ideal (Point δ × ℕ)} {y : Point δ × ℕ} {X : Set (Point δ)}
-  {z : Point δ → ℕ → Point δ × ℕ}
-  {l t : Point δ} {a : ℕ → Point δ} {r' : Point δ × ℕ}
-  {I : Type u} {K : Ideal I} {e : I → Point δ} {d' : I → ℕ}
-  {R : Set (Point δ × ℕ)}
-  {J : Ideal I}
-  {Y : Set (Point δ)} {F : Set ℕ} {s : ℕ → ℕ}
 theorem ObservedColumn.schedule (h : ObservedColumn k μ G S X d n)
     (hd : δ.IsRegular) (hu : ℵ₀ < δ)
     (hk : ∀ j, ℵ₀ ≤ k j) (hp : ∀ j, #(Point δ) < k j)
@@ -362,29 +268,10 @@ theorem ObservedColumn.schedule (h : ObservedColumn k μ G S X d n)
   rintro m ⟨_,_,_,hl,_⟩
   exact hl
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Coverage of the input by the finite response palette
+## Coverage of the input by the finite response palette
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j : Point δ} {E Q T S A C D H : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {g : Point δ → Point δ}
-  {n m r d : ℕ} {p : ℕ → ℕ} {P : ℕ → Set (Point δ)}
-  {x : ℕ → Point δ} {L : Ideal (ULift.{u} ℕ)} {Z : Set ℕ}
-  {W : Ideal (Point δ × ℕ)} {y : Point δ × ℕ} {X : Set (Point δ)}
-  {z : Point δ → ℕ → Point δ × ℕ}
-  {l t : Point δ} {a : ℕ → Point δ} {r' : Point δ × ℕ}
-  {I : Type u} {K : Ideal I} {e : I → Point δ} {d' : I → ℕ}
-  {R : Set (Point δ × ℕ)}
-  {J : Ideal I}
-  {Y : Set (Point δ)} {F : Set ℕ} {s : ℕ → ℕ}
 /-- The capturing observer must lie *strictly after* the given source.
 The height belongs to the finite set picked before testing any source. -/
 def CapturedByPeak (k : Point δ → Cardinal.{u})
@@ -419,29 +306,10 @@ theorem ObservedColumn.capture (h : ObservedColumn k μ G S X d n)
   exact ⟨t,fun j hj htl => Classical.byContradiction
     fun hf => htl.not_ge (ht (show j ∈ Y from ⟨hj,hf⟩))⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# All original eligible sites at once, on the unshifted tower branch
+## All original eligible sites at once, on the unshifted tower branch
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j : Point δ} {E Q T S A C D H : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {g : Point δ → Point δ}
-  {n m r d : ℕ} {p : ℕ → ℕ} {P : ℕ → Set (Point δ)}
-  {x : ℕ → Point δ} {L : Ideal (ULift.{u} ℕ)} {Z : Set ℕ}
-  {W : Ideal (Point δ × ℕ)} {y : Point δ × ℕ} {X : Set (Point δ)}
-  {z : Point δ → ℕ → Point δ × ℕ}
-  {l t : Point δ} {a : ℕ → Point δ} {r' : Point δ × ℕ}
-  {I : Type u} {K : Ideal I} {e : I → Point δ} {d' : I → ℕ}
-  {R : Set (Point δ × ℕ)}
-  {J : Ideal I}
-  {Y : Set (Point δ)} {F : Set ℕ} {s : ℕ → ℕ}
 /-- Unlike the observer set S, the input includes every eligible
 point in E, the original domain of the prefix maximum. -/
 theorem RecurrentPrefixTower.observed (h : RecurrentPrefixTower k μ G E Q T V b)
@@ -493,29 +361,10 @@ theorem RecurrentPrefixTower.observer_family (h : RecurrentPrefixTower k μ G E 
   obtain ⟨col,hsub⟩ := h.observed hR hq he ha hs ho hn
   exact ⟨col,hsub,(hl n hn).thin (iInter_subset _ n) hi⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# One threshold for every eligible late finite input
+## One threshold for every eligible late finite input
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j : Point δ} {E Q T S A C D H : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {g : Point δ → Point δ}
-  {n m r d : ℕ} {p : ℕ → ℕ} {P : ℕ → Set (Point δ)}
-  {x : ℕ → Point δ} {L : Ideal (ULift.{u} ℕ)} {Z : Set ℕ}
-  {W : Ideal (Point δ × ℕ)} {y : Point δ × ℕ} {X : Set (Point δ)}
-  {z : Point δ → ℕ → Point δ × ℕ}
-  {l t : Point δ} {a : ℕ → Point δ} {r' : Point δ × ℕ}
-  {I : Type u} {K : Ideal I} {e : I → Point δ} {d' : I → ℕ}
-  {R : Set (Point δ × ℕ)}
-  {J : Ideal I}
-  {Y : Set (Point δ)} {F : Set ℕ} {s : ℕ → ℕ}
 /-- A single station threshold works simultaneously at all late
 heights, with a choice from the previously fixed finite set.
 The threshold may depend on the further club L. -/

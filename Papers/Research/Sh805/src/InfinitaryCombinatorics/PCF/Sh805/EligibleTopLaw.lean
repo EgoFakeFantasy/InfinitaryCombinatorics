@@ -25,6 +25,7 @@ variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
   {L' M : Set (Point δ)} {w : ℕ → Cardinal.{u}}
   {q r₀ : ℕ} {B B' : Set (Point δ)}
   {ρ ξ : Cardinal.{u}} {γ : ℕ → Cardinal.{u}}
+
 theorem ObserverAtlas.lift_support (h : ObserverAtlas k μ G E S H d)
     (hd : δ.IsRegular) (hu : ℵ₀ < δ)
     (hk : ∀ j, ℵ₀ ≤ k j) (hp : ∀ j, #(Point δ) < k j)
@@ -49,32 +50,10 @@ theorem ObserverAtlas.lift_support (h : ObserverAtlas k μ G E S H d)
   exact hG.transitive ν (i,m+1) ((hG.closed _).subset hv)
     (h.nested n hn m hm _ hi l hl (hll'.trans_le hli))
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# An arbitrary generator sees a cofinal part of the cell iff it contains the whole observer colour
+## An arbitrary generator sees a cofinal part of the cell iff it contains the whole observer colour
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j : Point δ} {E Q T S A C D H : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {g : Point δ → Point δ}
-  {n m r d : ℕ} {p : ℕ → ℕ} {P : ℕ → Set (Point δ)}
-  {x : ℕ → Point δ} {L : Ideal (ULift.{u} ℕ)} {Z : Set ℕ}
-  {W : Ideal (Point δ × ℕ)} {y : Point δ × ℕ} {X : Set (Point δ)}
-  {z : Point δ → ℕ → Point δ × ℕ}
-  {l t : Point δ} {a : ℕ → Point δ} {r' : Point δ × ℕ}
-  {I : Type u} {K : Ideal I} {e : I → Point δ} {d' : I → ℕ}
-  {R : Set (Point δ × ℕ)}
-  {J : Ideal I}
-  {Y : Set (Point δ)} {F : Set ℕ} {s : ℕ → ℕ}
-  {L' M : Set (Point δ)} {w : ℕ → Cardinal.{u}}
-  {q r₀ : ℕ} {B B' : Set (Point δ)}
-  {ρ ξ : Cardinal.{u}} {γ : ℕ → Cardinal.{u}}
 theorem ObserverAtlas.cell_saturation (h : ObserverAtlas k μ G E S H d)
     (hd : δ.IsRegular) (hu : ℵ₀ < δ)
     (hk : ∀ j, ℵ₀ ≤ k j) (hp : ∀ j, #(Point δ) < k j)
@@ -105,32 +84,10 @@ theorem ObserverAtlas.cell_total (h : ObserverAtlas k μ G E S H d)
   obtain ⟨l,hl,_,hgate⟩ := hj.2.1
   exact h.observer.system.transitive _ (l,m+1) (hrow l hl) hgate
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Cofinal hits in an eligible column force an observer response
+## Cofinal hits in an eligible column force an observer response
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j : Point δ} {E Q T S A C D H : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {g : Point δ → Point δ}
-  {n m r d : ℕ} {p : ℕ → ℕ} {P : ℕ → Set (Point δ)}
-  {x : ℕ → Point δ} {L : Ideal (ULift.{u} ℕ)} {Z : Set ℕ}
-  {W : Ideal (Point δ × ℕ)} {y : Point δ × ℕ} {X : Set (Point δ)}
-  {z : Point δ → ℕ → Point δ × ℕ}
-  {l t : Point δ} {a : ℕ → Point δ} {r' : Point δ × ℕ}
-  {I : Type u} {K : Ideal I} {e : I → Point δ} {d' : I → ℕ}
-  {R : Set (Point δ × ℕ)}
-  {J : Ideal I}
-  {Y : Set (Point δ)} {F : Set ℕ} {s : ℕ → ℕ}
-  {L' M : Set (Point δ)} {w : ℕ → Cardinal.{u}}
-  {q r₀ : ℕ} {B B' : Set (Point δ)}
-  {ρ ξ : Cardinal.{u}} {γ : ℕ → Cardinal.{u}}
 theorem ObserverAtlas.cofinal_hit (h : ObserverAtlas k μ G E S H d)
     (hd : δ.IsRegular) (hu : ℵ₀ < δ)
     (hk : ∀ j, ℵ₀ ≤ k j) (hp : ∀ j, #(Point δ) < k j)
@@ -157,32 +114,10 @@ theorem ObserverAtlas.missed_column (h : ObserverAtlas k μ G E S H d)
     (Nat.lt_of_succ_le ((le_max_left _ _).trans hn)) hcof
   exact hb m (((le_max_right _ _).trans hn).trans hm) (he i hi)
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# A uniform last hit for every generator missing an observer terminal
+## A uniform last hit for every generator missing an observer terminal
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j : Point δ} {E Q T S A C D H : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {g : Point δ → Point δ}
-  {n m r d : ℕ} {p : ℕ → ℕ} {P : ℕ → Set (Point δ)}
-  {x : ℕ → Point δ} {L : Ideal (ULift.{u} ℕ)} {Z : Set ℕ}
-  {W : Ideal (Point δ × ℕ)} {y : Point δ × ℕ} {X : Set (Point δ)}
-  {z : Point δ → ℕ → Point δ × ℕ}
-  {l t : Point δ} {a : ℕ → Point δ} {r' : Point δ × ℕ}
-  {I : Type u} {K : Ideal I} {e : I → Point δ} {d' : I → ℕ}
-  {R : Set (Point δ × ℕ)}
-  {J : Ideal I}
-  {Y : Set (Point δ)} {F : Set ℕ} {s : ℕ → ℕ}
-  {L' M : Set (Point δ)} {w : ℕ → Cardinal.{u}}
-  {q r₀ : ℕ} {B B' : Set (Point δ)}
-  {ρ ξ : Cardinal.{u}} {γ : ℕ → Cardinal.{u}}
 /-- The use of uncountable cofinality is at the top of the original
 diagram. Countable local cuts are not subsumed. -/
 theorem ObserverAtlas.missed_tail (h : ObserverAtlas k μ G E S H d)
@@ -210,32 +145,10 @@ theorem ObserverAtlas.missed_tail (h : ObserverAtlas k μ G E S H d)
   exact ⟨l,a,fun n hn j hj hlj => ht n hn j hj
     ((show t n ≤ l from mem_iInter.mp hl n).trans_lt hlj)⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Pass to and from the true terminal coordinate on every original site
+## Pass to and from the true terminal coordinate on every original site
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j : Point δ} {E Q T S A C D H : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {g : Point δ → Point δ}
-  {n m r d : ℕ} {p : ℕ → ℕ} {P : ℕ → Set (Point δ)}
-  {x : ℕ → Point δ} {L : Ideal (ULift.{u} ℕ)} {Z : Set ℕ}
-  {W : Ideal (Point δ × ℕ)} {y : Point δ × ℕ} {X : Set (Point δ)}
-  {z : Point δ → ℕ → Point δ × ℕ}
-  {l t : Point δ} {a : ℕ → Point δ} {r' : Point δ × ℕ}
-  {I : Type u} {K : Ideal I} {e : I → Point δ} {d' : I → ℕ}
-  {R : Set (Point δ × ℕ)}
-  {J : Ideal I}
-  {Y : Set (Point δ)} {F : Set ℕ} {s : ℕ → ℕ}
-  {L' M : Set (Point δ)} {w : ℕ → Cardinal.{u}}
-  {q r₀ : ℕ} {B B' : Set (Point δ)}
-  {ρ ξ : Cardinal.{u}} {γ : ℕ → Cardinal.{u}}
 theorem eligible_entry (hk : ∀ j, ℵ₀ ≤ k j) (hp : ∀ j, #(Point δ) < k j)
     (hw : ∀ j, pseudopower (omegaStep (k j)) = Order.succ (omegaStep (k j)))
     (hs : JechSystem (rowArray k) G) (hj : j ∈ E) :
@@ -272,32 +185,10 @@ theorem ObserverAtlas.hit_terminal (h : ObserverAtlas k μ G E S H d)
     (ht n (Nat.lt_of_succ_le (le_max_left _ _)) j
       (hb n ((le_max_right _ _).trans (le_max_right _ _))) htj)
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# The cofinal observer test is total
+## The cofinal observer test is total
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j : Point δ} {E Q T S A C D H : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {g : Point δ → Point δ}
-  {n m r d : ℕ} {p : ℕ → ℕ} {P : ℕ → Set (Point δ)}
-  {x : ℕ → Point δ} {L : Ideal (ULift.{u} ℕ)} {Z : Set ℕ}
-  {W : Ideal (Point δ × ℕ)} {y : Point δ × ℕ} {X : Set (Point δ)}
-  {z : Point δ → ℕ → Point δ × ℕ}
-  {l t : Point δ} {a : ℕ → Point δ} {r' : Point δ × ℕ}
-  {I : Type u} {K : Ideal I} {e : I → Point δ} {d' : I → ℕ}
-  {R : Set (Point δ × ℕ)}
-  {J : Ideal I}
-  {Y : Set (Point δ)} {F : Set ℕ} {s : ℕ → ℕ}
-  {L' M : Set (Point δ)} {w : ℕ → Cardinal.{u}}
-  {q r₀ : ℕ} {B B' : Set (Point δ)}
-  {ρ ξ : Cardinal.{u}} {γ : ℕ → Cardinal.{u}}
 theorem ObserverAtlas.missed_terminal (h : ObserverAtlas k μ G E S H d)
     (hd : δ.IsRegular) (hu : ℵ₀ < δ)
     (hk : ∀ j, ℵ₀ ≤ k j) (hp : ∀ j, #(Point δ) < k j)
@@ -332,32 +223,10 @@ theorem ObserverAtlas.cofinal_iff (h : ObserverAtlas k μ G E S H d)
   obtain ⟨j,hj,ht⟩ := stationary_isCofinal h.stationary t
   exact ⟨j,⟨hsub hj,hx j hj⟩,ht⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# A unique terminal generator threshold at the uncountable top
+## A unique terminal generator threshold at the uncountable top
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j : Point δ} {E Q T S A C D H : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {g : Point δ → Point δ}
-  {n m r d : ℕ} {p : ℕ → ℕ} {P : ℕ → Set (Point δ)}
-  {x : ℕ → Point δ} {L : Ideal (ULift.{u} ℕ)} {Z : Set ℕ}
-  {W : Ideal (Point δ × ℕ)} {y : Point δ × ℕ} {X : Set (Point δ)}
-  {z : Point δ → ℕ → Point δ × ℕ}
-  {l t : Point δ} {a : ℕ → Point δ} {r' : Point δ × ℕ}
-  {I : Type u} {K : Ideal I} {e : I → Point δ} {d' : I → ℕ}
-  {R : Set (Point δ × ℕ)}
-  {J : Ideal I}
-  {Y : Set (Point δ)} {F : Set ℕ} {s : ℕ → ℕ}
-  {L' M : Set (Point δ)} {w : ℕ → Cardinal.{u}}
-  {q r₀ : ℕ} {B B' : Set (Point δ)}
-  {ρ ξ : Cardinal.{u}} {γ : ℕ → Cardinal.{u}}
 /-- No restriction to labels below μ. The top threshold must not be
 confused with a deficient prefix value. -/
 structure ObserverValue (G : Cardinal.{u} → Set (Point δ × ℕ)) (H : Set (Point δ))
@@ -387,32 +256,10 @@ theorem ObserverValue.above (h : ObserverValue G H τ)
     (ha.observer.system.generates τ).le (rowArray_regular hk) (h.accept j hj)
   exact ((hi.trans_le (hg.monotone hij)).trans (base_lt_horizontalRow k 0 j)).not_ge hv
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Recover the top threshold from a genuine end law
+## Recover the top threshold from a genuine end law
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j : Point δ} {E Q T S A C D H : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {g : Point δ → Point δ}
-  {n m r d : ℕ} {p : ℕ → ℕ} {P : ℕ → Set (Point δ)}
-  {x : ℕ → Point δ} {L : Ideal (ULift.{u} ℕ)} {Z : Set ℕ}
-  {W : Ideal (Point δ × ℕ)} {y : Point δ × ℕ} {X : Set (Point δ)}
-  {z : Point δ → ℕ → Point δ × ℕ}
-  {l t : Point δ} {a : ℕ → Point δ} {r' : Point δ × ℕ}
-  {I : Type u} {K : Ideal I} {e : I → Point δ} {d' : I → ℕ}
-  {R : Set (Point δ × ℕ)}
-  {J : Ideal I}
-  {Y : Set (Point δ)} {F : Set ℕ} {s : ℕ → ℕ}
-  {L' M : Set (Point δ)} {w : ℕ → Cardinal.{u}}
-  {q r₀ : ℕ} {B B' : Set (Point δ)}
-  {ρ ξ : Cardinal.{u}} {γ : ℕ → Cardinal.{u}}
 /-- The ideal of sets bounded on X. No closedness of X is imposed. -/
 def observerEnd (X : Set (Point δ)) [Nonempty (Point δ)] : Ideal (Point δ) where
   Small P := ∃ t, ∀ j ∈ X, t < j → ¬ P j
@@ -461,32 +308,10 @@ theorem ObserverAtlas.top_value (h : ObserverAtlas k μ G E S H d)
   exact hU.1.not_eventually_of_forall_not (fun j hj => hn ⟨j,hj.1,hj.2⟩)
     (U.eventually_and hs (ha.2 ν hν))
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# True cofinality for all prescribed eligible laws on the original domain
+## True cofinality for all prescribed eligible laws on the original domain
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j : Point δ} {E Q T S A C D H : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {g : Point δ → Point δ}
-  {n m r d : ℕ} {p : ℕ → ℕ} {P : ℕ → Set (Point δ)}
-  {x : ℕ → Point δ} {L : Ideal (ULift.{u} ℕ)} {Z : Set ℕ}
-  {W : Ideal (Point δ × ℕ)} {y : Point δ × ℕ} {X : Set (Point δ)}
-  {z : Point δ → ℕ → Point δ × ℕ}
-  {l t : Point δ} {a : ℕ → Point δ} {r' : Point δ × ℕ}
-  {I : Type u} {K : Ideal I} {e : I → Point δ} {d' : I → ℕ}
-  {R : Set (Point δ × ℕ)}
-  {J : Ideal I}
-  {Y : Set (Point δ)} {F : Set ℕ} {s : ℕ → ℕ}
-  {L' M : Set (Point δ)} {w : ℕ → Cardinal.{u}}
-  {q r₀ : ℕ} {B B' : Set (Point δ)}
-  {ρ ξ : Cardinal.{u}} {γ : ℕ → Cardinal.{u}}
 theorem ObserverAtlas.top_terminal (h : ObserverAtlas k μ G E S H d)
     (hd : δ.IsRegular) (hu : ℵ₀ < δ)
     (hk : ∀ j, ℵ₀ ≤ k j) (hp : ∀ j, #(Point δ) < k j)
@@ -527,32 +352,10 @@ theorem ObserverAtlas.top_raw (h : ObserverAtlas k μ G E S H d)
   exact K.eventually_mono (K.eventually_and he (K.eventually_and (hco j) (hd' a)))
     fun _ hh => hj _ hh.2.2.le _ hh.1 hh.2.1
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# A single true value above μ, including the original terminal product modulo bounded sets
+## A single true value above μ, including the original terminal product modulo bounded sets
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j : Point δ} {E Q T S A C D H : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {g : Point δ → Point δ}
-  {n m r d : ℕ} {p : ℕ → ℕ} {P : ℕ → Set (Point δ)}
-  {x : ℕ → Point δ} {L : Ideal (ULift.{u} ℕ)} {Z : Set ℕ}
-  {W : Ideal (Point δ × ℕ)} {y : Point δ × ℕ} {X : Set (Point δ)}
-  {z : Point δ → ℕ → Point δ × ℕ}
-  {l t : Point δ} {a : ℕ → Point δ} {r' : Point δ × ℕ}
-  {I : Type u} {K : Ideal I} {e : I → Point δ} {d' : I → ℕ}
-  {R : Set (Point δ × ℕ)}
-  {J : Ideal I}
-  {Y : Set (Point δ)} {F : Set ℕ} {s : ℕ → ℕ}
-  {L' M : Set (Point δ)} {w : ℕ → Cardinal.{u}}
-  {q r₀ : ℕ} {B B' : Set (Point δ)}
-  {ρ ξ : Cardinal.{u}} {γ : ℕ → Cardinal.{u}}
 /-- The same top value works for the original terminal product on E
 and *every* eligible diverging raw array. This says nothing about
 a cut of countable cofinality inside the diagram. -/

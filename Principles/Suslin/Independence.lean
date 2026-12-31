@@ -19,8 +19,7 @@ noncomputable def diamondImpliesNegSH : Sentence :=
     exact ⟨diamond_m_freeClosed, sh_m_freeClosed kpair_convention_l⟩⟩
 
 theorem diamond_implies_negSH : Derives ZFC diamondImpliesNegSH := by
-  apply FirstOrderSemantics.complete_l
-    (YesMetaZFC.Logic.FirstOrder.Derives.theory_axiom ⟨Axioms.extensionality, .zf .extensionality, rfl⟩)
+  apply of_models (.zf .extensionality)
   intro M C f
   let ρ : Env M 0 := ⟨Fin.elim0, f⟩
   apply (Formula.satisfies_imp_iff ρ diamond_m (.neg (sh_m kpair_convention_l))).mpr
@@ -30,8 +29,7 @@ theorem diamond_implies_negSH : Derives ZFC diamondImpliesNegSH := by
       ((diamond_sat (ZFC.models_zf_l C) ρ).mp h)) f
 
 theorem constructible_negSH : Derives ZFL negSH := by
-  apply FirstOrderSemantics.complete_l
-    (YesMetaZFC.Logic.FirstOrder.Derives.theory_axiom ⟨Axioms.extensionality, .zf .extensionality, rfl⟩)
+  apply of_models (.zf .extensionality)
   intro M h
   have z : M.Models ZF := ⟨h.1, fun s hs => h.2 s (.zf hs)⟩
   exact negSH_of_diamond (js_zfc_l z (h.2 _ .constructible)) (diamond_zfl h)

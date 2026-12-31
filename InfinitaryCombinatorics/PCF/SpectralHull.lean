@@ -65,6 +65,41 @@ theorem spectralHull_split (a : I → Cardinal.{u}) (b : X → Cardinal.{u})
   exact or_iff_not_imp_left.mpr fun he =>
     subset_spectralHull ⟨Or.inr ⟨x,⟨U,hu,h,ht⟩,hi⟩,he⟩
 
+theorem spectralExpansion_empty : spectralExpansion a b B ∅ ⊆ (∅ : Set I) := by
+  rintro i ⟨x, ⟨U, _, hu, _⟩, _⟩
+  exact (hu U.empty_small).elim
+
+/-- 在支撑谱的最大值 μ 处取生成元 T，容许混入一个低于 μ⁺ 的误差 H。
+从 S ∪ H 扣除 T 后，余部低于 μ，可直接降阶。闭包、固定路径和
+逐点选择的路径都用这次归纳，不要求 F 保持并集或单调。 -/
+theorem small_of_generator_split {F : Set I → Set I}
+    (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i) (empty : F ∅ ⊆ ∅)
+    (cut : ∀ μ, Possible a μ → ∃ T H : Set I, Generates a μ T ∧
+      (belowIdeal a (Order.succ μ)).Small (· ∈ H) ∧
+      ∀ S, F S ⊆ T ∪ F ((S ∪ H) \ T))
+    (hs : (belowIdeal a τ).Small (· ∈ S)) :
+    (belowIdeal a τ).Small (· ∈ F S) := by
+  induction τ using (wellFounded_lt : WellFounded (α := Cardinal.{u}) (· < ·)).induction
+      generalizing S with
+  | h τ ih =>
+    rcases S.eq_empty_or_nonempty with rfl | hn
+    · exact (belowIdeal a τ).subset_small (belowIdeal a τ).empty_small empty
+    obtain ⟨μ,hm,hmax,_⟩ := support_maximum hr hp hn
+    have hlt := (below_iff_onSupport hr).mp hs μ hm
+    have hμ : Possible a μ := by
+      have hreg := ((possible_restrict_iff hr S).mpr hm).1
+      obtain ⟨U,hu,_,hc⟩ := hm
+      exact ⟨hreg,U,hu,hc⟩
+    obtain ⟨T, H, ht, hex, split⟩ := cut μ hμ
+    have hs' : (belowIdeal a (Order.succ μ)).Small (· ∈ S) :=
+      (below_iff_onSupport hr).mpr fun ν hv => Order.lt_succ_iff.mpr (hmax ν hv)
+    have hrest := ih μ hlt ((ht (S ∪ H)).mp
+      ((belowIdeal a _).union_small hs' hex))
+    exact (belowIdeal a _).subset_small
+      ((belowIdeal a _).union_small
+        (below_mono a (Order.succ_le_iff.mpr hlt) _ ht.small)
+        (below_mono a hlt.le _ hrest)) (split S)
+
 /-- In particular, the minimum stable hull preserves every smallness
 threshold. Neither the labels nor the collection of their incidences
 are assumed to be progressive. -/
@@ -72,29 +107,11 @@ theorem SpectralExpansionBound.hull_small (h : SpectralExpansionBound a b B)
     (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i)
     (hs : (belowIdeal a τ).Small (· ∈ S)) :
     (belowIdeal a τ).Small (· ∈ (spectralHull a b B S)) := by
-  induction τ using (wellFounded_lt : WellFounded (α := Cardinal.{u}) (· < ·)).induction
-      generalizing S with
-  | h τ ih =>
-    rcases S.eq_empty_or_nonempty with rfl | hn
-    · refine (belowIdeal a _).subset_small (belowIdeal a _).empty_small
-        (spectralHull_least Subset.rfl ?_)
-      rintro i ⟨x,⟨U,_,hu,_⟩,_⟩
-      exact (hu U.empty_small).elim
-    obtain ⟨μ,hm,hmax,_⟩ := support_maximum hr hp hn
-    have hlt := (below_iff_onSupport hr).mp hs μ hm
-    have hμ : Possible a μ := by
-      have hreg := ((possible_restrict_iff hr S).mpr hm).1
-      obtain ⟨U,hu,_,hc⟩ := hm
-      exact ⟨hreg,U,hu,hc⟩
-    obtain ⟨T,ht,hex⟩ := h μ hμ
-    have hs' : (belowIdeal a (Order.succ μ)).Small (· ∈ S) :=
-      (below_iff_onSupport hr).mpr fun ν hv => Order.lt_succ_iff.mpr (hmax ν hv)
-    have hrest := ih μ hlt ((ht (S ∪ spectralExpansion a b B T)).mp
-      ((belowIdeal a _).union_small hs' hex))
-    exact (belowIdeal a _).subset_small
-      ((belowIdeal a _).union_small
-        (below_mono a (Order.succ_le_iff.mpr hlt) _ ht.small)
-        (below_mono a hlt.le _ hrest)) (spectralHull_split a b B S T)
+  refine small_of_generator_split (F := spectralHull a b B) hr hp
+    (spectralHull_least Subset.rfl spectralExpansion_empty) ?_ hs
+  intro μ hμ
+  obtain ⟨T, ht, hex⟩ := h μ hμ
+  exact ⟨T, _, ht, hex, fun S => spectralHull_split a b B S T⟩
 
 /-- The same hull works for every label, including external labels. -/
 theorem SpectralExpansionBound.system (h : SpectralExpansionBound a b B)
@@ -104,7 +121,7 @@ theorem SpectralExpansionBound.system (h : SpectralExpansionBound a b B)
     SpectralSystem a b (fun x => spectralHull a b B (B x)) := by
   refine ⟨fun x => (hg x).replace ?_ (h.hull_small hr hp (hg x).small),?_,
     fun _ _ hxy => spectralHull_nested hxy⟩
-  · rw [diff_eq_empty.mpr subset_spectralHull]
+  · rw [sdiff_eq_empty.mpr subset_spectralHull]
     exact (belowIdeal a _).empty_small
   intro x
   refine Subset.antisymm ?_ (subset_pcfClosure hr _)

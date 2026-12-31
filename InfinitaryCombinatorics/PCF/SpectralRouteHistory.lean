@@ -11,22 +11,22 @@ namespace InfinitaryCombinatorics.PCF
 open Cardinal Set PcfProject
 universe u
 variable {I X : Type u} {a : I → Cardinal.{u}} {b : X → Cardinal.{u}}
-    {R : X → X → Prop} {C : X → Set X} {S T H : Set I} {μ ν θ δ : Cardinal.{u}}
+    {C : X → Set X} {δ : Cardinal.{u}}
 
-/-- A light graph of support reductions on the whole spectrum pays
-for its closure, without prior transfer on its lower vertices. -/
-theorem SpectralRoute.control (route : SpectralRoute a b (fun y x => x ∈ C y))
-    (hr : ∀ i, (a i).IsRegular) (hd : δ.IsRegular) (hi : #I < δ)
-    (hp : ∀ i, δ < a i) (hb : ∀ x, Possible a (b x))
+/-- 已选定生成元和一套共同读码后，取一个逐行余大的筛选，
+使保留的边在每个阈值都有界。这里不需要指定路径如何终止。 -/
+theorem LightIncidence.control_filter (light : LightIncidence b C)
+    (hr : ∀ i, (a i).IsRegular) (prog : ∀ i, #I < a i) (hb : ∀ x, Possible a (b x))
     (all : ∀ ν, Possible a ν → ν ∈ range b) (inj : Function.Injective b)
-    (sep : SeparatedRanks b) (light : LightIncidence b C) :
-    ∃ R, SpectralRoute a b R ∧ RouteControl a b R := by
+    (sep : SeparatedRanks b) {V : X → Set I} (hv : ∀ y, Generates a (b y) (V y))
+    (e : ∀ x, Point (b x) → Section a)
+    (read : ∀ g : Section a, ∃ c : Section a, (∀ i, g i < c i) ∧ ∀ x, ∃ p,
+      ((belowIdeal a (b x)).localize (· ∈ V x)).Eventually fun i => e x p i = c i) :
+    ∃ W : X → Set I, (∀ y, ((belowIdeal a (b y)).localize (· ∈ V y)).Eventually (· ∈ W y)) ∧
+      RouteControl a b (fun y x => x ∈ C y ∧ OnSupport a (W y) (b x)) := by
   classical
-  have prog (i) := hi.trans (hp i)
-  choose V hv using fun y => progressive_generator hr prog (hb y)
   let J (y) := (belowIdeal a (b y)).localize (· ∈ (V y))
   choose A eq congr using fun y => spectral_selector a (J y)
-  obtain ⟨e,read⟩ := sep.read hr hd hi hp inj hb hv
   choose F bound using fun z p => light.relay_bound hr prog hb inj sep
     (fun y => A y (e z p))
   obtain ⟨g,diag⟩ := sep.diagonal hr prog inj hb F
@@ -34,7 +34,7 @@ theorem SpectralRoute.control (route : SpectralRoute a b (fun y x => x ∈ C y))
   let W (y : X) := {i | g i < A y c i}
   have vis (y) : (J y).Eventually (· ∈ (W y)) :=
     (J y).eventually_mono (eq y c) fun i p => (high i).trans_eq p.symm
-  refine ⟨_,route.select hr prog hv vis,?_⟩
+  refine ⟨W, vis, ?_⟩
   intro ν live
   obtain ⟨z,rfl⟩ := all _ live
   obtain ⟨p,agree⟩ := code z
@@ -52,5 +52,20 @@ theorem SpectralRoute.control (route : SpectralRoute a b (fun y x => x ∈ C y))
   have e' := congr y _ _ (same _ (hy.mono ts) _ (hv y))
   rw [← e'] at ac
   exact ac.relay_mono (bound z p y x hx)
+
+/-- A light graph of support reductions on the whole spectrum pays
+for its closure, without prior transfer on its lower vertices. -/
+theorem SpectralRoute.control (route : SpectralRoute a b (fun y x => x ∈ C y))
+    (hr : ∀ i, (a i).IsRegular) (hd : δ.IsRegular) (hi : #I < δ)
+    (hp : ∀ i, δ < a i) (hb : ∀ x, Possible a (b x))
+    (all : ∀ ν, Possible a ν → ν ∈ range b) (inj : Function.Injective b)
+    (sep : SeparatedRanks b) (light : LightIncidence b C) :
+    ∃ R, SpectralRoute a b R ∧ RouteControl a b R := by
+  classical
+  have prog (i) := hi.trans (hp i)
+  choose V hv using fun y => progressive_generator hr prog (hb y)
+  obtain ⟨e,read⟩ := sep.read hr hd hi hp inj hb hv
+  obtain ⟨W, vis, h⟩ := light.control_filter hr prog hb all inj sep hv e read
+  exact ⟨_, route.select hr prog hv vis, h⟩
 
 end InfinitaryCombinatorics.PCF

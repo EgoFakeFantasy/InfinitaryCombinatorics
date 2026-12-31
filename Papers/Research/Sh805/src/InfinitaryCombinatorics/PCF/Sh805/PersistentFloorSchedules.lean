@@ -22,6 +22,7 @@ variable {δ μ τ ν γ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
   {s₀ : ℕ → Point δ} {κ : Cardinal.{u}} {R₀ : Set (Point δ)}
   {J : Point δ → ℕ → Point δ → Ideal (Point δ)}
   {M : Point δ → ℕ} {Z₀ : Point δ → Ideal (Point δ)}
+
 /-- We restrict the *query* to labels below μ, not the product. The
 index n=0 denotes the terminal row. -/
 def SiteQuery (μ : Cardinal.{u}) (B : Cardinal.{u} → Set (Point δ × ℕ))
@@ -44,30 +45,10 @@ theorem TerminalPanel.anchor_law_spaces (h : TerminalPanel k μ B (⋂ l, Y₀ l
   U.eventually_mono (h.reflecting_sites hk hw hB) fun j hj =>
     ⟨V j,fun l => hj.enlarge (iInter_subset _ l)⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Saturate independently at each anchor, with no prescribed defect label
+## Saturate independently at each anchor, with no prescribed defect label
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν γ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j : Point δ} {C E T R D : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {n d N : ℕ}
-  {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ} {V : Point δ → Ideal (Point δ)}
-  {b : Point δ → Cardinal.{u}} {s : Point δ → ULift.{u} ℕ → Cardinal.{u}}
-  {F : Set Cardinal.{u}} {Z Y : Set ℕ} {L : Ideal (ULift.{u} ℕ)}
-  {K : Ideal (Point δ × ℕ)}
-  {A X : Set (Point δ)} {W : Ideal (Point δ)} {a : ULift.{u} ℕ → Cardinal.{u}}
-  {x : ℕ → Point δ} {z : ℕ → Set ℕ} {q : ℕ → Cardinal.{u}}
-  {Y₀ : ℕ → Set (Point δ)} {a₀ : ℕ → Cardinal.{u}} {d₀ : ℕ}
-  {H : ℕ → Point δ → Ideal (Point δ)} {c : ℕ → Point δ → Cardinal.{u}}
-  {s₀ : ℕ → Point δ} {κ : Cardinal.{u}} {R₀ : Set (Point δ)}
-  {J : Point δ → ℕ → Point δ → Ideal (Point δ)}
-  {M : Point δ → ℕ} {Z₀ : Point δ → Ideal (Point δ)}
 structure SaturatedSiteLaw (μ : Cardinal.{u}) (B : Cardinal.{u} → Set (Point δ × ℕ))
     (Y₀ : ℕ → Set (Point δ)) (i j : Point δ) (W : Ideal (Point δ)) : Prop where
   legal : W ∈ AnchorLawSpace μ B Y₀ i j
@@ -93,30 +74,10 @@ theorem SaturatedSiteLaw.hits (h : SaturatedSiteLaw μ B Y₀ i j W)
     (h.legal 0).cut.ultra.small_iff_not_eventually] at hs
   exact not_iff_not.mp hs
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# A return under any universal kernel preserves the emitting site's maximal profile
+## A return under any universal kernel preserves the emitting site's maximal profile
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν γ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j : Point δ} {C E T R D : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {n d N : ℕ}
-  {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ} {V : Point δ → Ideal (Point δ)}
-  {b : Point δ → Cardinal.{u}} {s : Point δ → ULift.{u} ℕ → Cardinal.{u}}
-  {F : Set Cardinal.{u}} {Z Y : Set ℕ} {L : Ideal (ULift.{u} ℕ)}
-  {K : Ideal (Point δ × ℕ)}
-  {A X : Set (Point δ)} {W : Ideal (Point δ)} {a : ULift.{u} ℕ → Cardinal.{u}}
-  {x : ℕ → Point δ} {z : ℕ → Set ℕ} {q : ℕ → Cardinal.{u}}
-  {Y₀ : ℕ → Set (Point δ)} {a₀ : ℕ → Cardinal.{u}} {d₀ : ℕ}
-  {H : ℕ → Point δ → Ideal (Point δ)} {c : ℕ → Point δ → Cardinal.{u}}
-  {s₀ : ℕ → Point δ} {κ : Cardinal.{u}} {R₀ : Set (Point δ)}
-  {J : Point δ → ℕ → Point δ → Ideal (Point δ)}
-  {M : Point δ → ℕ} {Z₀ : Point δ → Ideal (Point δ)}
 theorem SaturatedSiteLaw.step (h : SaturatedSiteLaw μ B Y₀ i j W)
     (hv : UniversalAnchorKernel μ B Y₀ i V) :
     SaturatedSiteLaw μ B Y₀ i j (W.fubini V) ∧
@@ -133,30 +94,10 @@ theorem SaturatedSiteLaw.step (h : SaturatedSiteLaw μ B Y₀ i j W)
   exact ⟨⟨ha,fun L hl hL => (h.maximal L hl (hs.trans hL)).trans hs⟩,
     Subset.antisymm hr hs⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Different kernels may be chosen at successive steps
+## Different kernels may be chosen at successive steps
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν γ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j : Point δ} {C E T R D : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {n d N : ℕ}
-  {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ} {V : Point δ → Ideal (Point δ)}
-  {b : Point δ → Cardinal.{u}} {s : Point δ → ULift.{u} ℕ → Cardinal.{u}}
-  {F : Set Cardinal.{u}} {Z Y : Set ℕ} {L : Ideal (ULift.{u} ℕ)}
-  {K : Ideal (Point δ × ℕ)}
-  {A X : Set (Point δ)} {W : Ideal (Point δ)} {a : ULift.{u} ℕ → Cardinal.{u}}
-  {x : ℕ → Point δ} {z : ℕ → Set ℕ} {q : ℕ → Cardinal.{u}}
-  {Y₀ : ℕ → Set (Point δ)} {a₀ : ℕ → Cardinal.{u}} {d₀ : ℕ}
-  {H : ℕ → Point δ → Ideal (Point δ)} {c : ℕ → Point δ → Cardinal.{u}}
-  {s₀ : ℕ → Point δ} {κ : Cardinal.{u}} {R₀ : Set (Point δ)}
-  {J : Point δ → ℕ → Point δ → Ideal (Point δ)}
-  {M : Point δ → ℕ} {Z₀ : Point δ → Ideal (Point δ)}
 def anchorWalk (H : ℕ → Point δ → Ideal (Point δ)) (W : Ideal (Point δ)) :
     ℕ → Ideal (Point δ) := Nat.rec W (fun m Z => Z.fubini (H m))
 
@@ -183,30 +124,10 @@ theorem SaturatedSiteLaw.walk_hits (h : SaturatedSiteLaw μ B Y₀ i j W)
        (W.Eventually fun t => (t,n) ∈ B γ) :=
   h.hits (h.walk hh m).1.legal (h.walk hh m).2 n hγ
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Site-dependent walk lengths and site-dependent kernels
+## Site-dependent walk lengths and site-dependent kernels
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν γ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j : Point δ} {C E T R D : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {n d N : ℕ}
-  {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ} {V : Point δ → Ideal (Point δ)}
-  {b : Point δ → Cardinal.{u}} {s : Point δ → ULift.{u} ℕ → Cardinal.{u}}
-  {F : Set Cardinal.{u}} {Z Y : Set ℕ} {L : Ideal (ULift.{u} ℕ)}
-  {K : Ideal (Point δ × ℕ)}
-  {A X : Set (Point δ)} {W : Ideal (Point δ)} {a : ULift.{u} ℕ → Cardinal.{u}}
-  {x : ℕ → Point δ} {z : ℕ → Set ℕ} {q : ℕ → Cardinal.{u}}
-  {Y₀ : ℕ → Set (Point δ)} {a₀ : ℕ → Cardinal.{u}} {d₀ : ℕ}
-  {H : ℕ → Point δ → Ideal (Point δ)} {c : ℕ → Point δ → Cardinal.{u}}
-  {s₀ : ℕ → Point δ} {κ : Cardinal.{u}} {R₀ : Set (Point δ)}
-  {J : Point δ → ℕ → Point δ → Ideal (Point δ)}
-  {M : Point δ → ℕ} {Z₀ : Point δ → Ideal (Point δ)}
 /-- Both the duration and the sequence of kernels can vary with the
 emitting site. There is no common finite upper bound on durations. -/
 def scheduledReturn (V : Point δ → Ideal (Point δ))
@@ -234,30 +155,10 @@ theorem SaturatedEmission.join (h : SaturatedEmission μ B Y₀ i U V)
     fun t ht => (Ideal.fubini_eventually_iff U V _).mpr
       (U.eventually_of_forall fun j => (h.law j l).finalSeg t ht)⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Build the emission after a separate reflection into the common club
+## Build the emission after a separate reflection into the common club
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν γ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j : Point δ} {C E T R D : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {n d N : ℕ}
-  {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ} {V : Point δ → Ideal (Point δ)}
-  {b : Point δ → Cardinal.{u}} {s : Point δ → ULift.{u} ℕ → Cardinal.{u}}
-  {F : Set Cardinal.{u}} {Z Y : Set ℕ} {L : Ideal (ULift.{u} ℕ)}
-  {K : Ideal (Point δ × ℕ)}
-  {A X : Set (Point δ)} {W : Ideal (Point δ)} {a : ULift.{u} ℕ → Cardinal.{u}}
-  {x : ℕ → Point δ} {z : ℕ → Set ℕ} {q : ℕ → Cardinal.{u}}
-  {Y₀ : ℕ → Set (Point δ)} {a₀ : ℕ → Cardinal.{u}} {d₀ : ℕ}
-  {H : ℕ → Point δ → Ideal (Point δ)} {c : ℕ → Point δ → Cardinal.{u}}
-  {s₀ : ℕ → Point δ} {κ : Cardinal.{u}} {R₀ : Set (Point δ)}
-  {J : Point δ → ℕ → Point δ → Ideal (Point δ)}
-  {M : Point δ → ℕ} {Z₀ : Point δ → Ideal (Point δ)}
 /-- Use one panel on the actual intersection before taking any law limits.
 No countable intersection of ultrafilter-large sets is used. -/
 theorem TerminalPanel.saturated_emission (h : TerminalPanel k μ B (⋂ l, Y₀ l) i U V b)
@@ -280,30 +181,10 @@ theorem SaturatedEmission.reflect (h : SaturatedEmission μ B Y₀ i U V)
   U.eventually_mono (U.eventually_and h.emit ((Ideal.fubini_eventually_iff U V _).mp he))
     fun _ hj => (hj.1.legal 0).reflect n γ hγ hj.2
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# All allowed emissions preserve the true original terminal defect
+## All allowed emissions preserve the true original terminal defect
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν γ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j : Point δ} {C E T R D : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {n d N : ℕ}
-  {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ} {V : Point δ → Ideal (Point δ)}
-  {b : Point δ → Cardinal.{u}} {s : Point δ → ULift.{u} ℕ → Cardinal.{u}}
-  {F : Set Cardinal.{u}} {Z Y : Set ℕ} {L : Ideal (ULift.{u} ℕ)}
-  {K : Ideal (Point δ × ℕ)}
-  {A X : Set (Point δ)} {W : Ideal (Point δ)} {a : ULift.{u} ℕ → Cardinal.{u}}
-  {x : ℕ → Point δ} {z : ℕ → Set ℕ} {q : ℕ → Cardinal.{u}}
-  {Y₀ : ℕ → Set (Point δ)} {a₀ : ℕ → Cardinal.{u}} {d₀ : ℕ}
-  {H : ℕ → Point δ → Ideal (Point δ)} {c : ℕ → Point δ → Cardinal.{u}}
-  {s₀ : ℕ → Point δ} {κ : Cardinal.{u}} {R₀ : Set (Point δ)}
-  {J : Point δ → ℕ → Point δ → Ideal (Point δ)}
-  {M : Point δ → ℕ} {Z₀ : Point δ → Ideal (Point δ)}
 theorem SaturatedEmission.defect (h : SaturatedEmission μ B Y₀ i U V)
     (hk : ∀ j, ℵ₀ ≤ k j) (hp : ∀ j, #(Point δ) < k j) (hB : JechSystem (rowArray k) B)
     (hr : Y₀ 0 ⊆ E) (htop : PrefixTop k E i τ)
@@ -324,30 +205,10 @@ theorem SaturatedEmission.same_site_hits (h : SaturatedEmission μ B Y₀ i U V)
         ((V j).Eventually fun t => (t,n) ∈ B γ) :=
   U.eventually_mono h.emit fun j hj n _ hγ => hj.walk_hits (hh j) (M j) n hγ
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Recover the true inner value at a row indexed by the emitting site
+## Recover the true inner value at a row indexed by the emitting site
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν γ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j : Point δ} {C E T R D : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {n d N : ℕ}
-  {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ} {V : Point δ → Ideal (Point δ)}
-  {b : Point δ → Cardinal.{u}} {s : Point δ → ULift.{u} ℕ → Cardinal.{u}}
-  {F : Set Cardinal.{u}} {Z Y : Set ℕ} {L : Ideal (ULift.{u} ℕ)}
-  {K : Ideal (Point δ × ℕ)}
-  {A X : Set (Point δ)} {W : Ideal (Point δ)} {a : ULift.{u} ℕ → Cardinal.{u}}
-  {x : ℕ → Point δ} {z : ℕ → Set ℕ} {q : ℕ → Cardinal.{u}}
-  {Y₀ : ℕ → Set (Point δ)} {a₀ : ℕ → Cardinal.{u}} {d₀ : ℕ}
-  {H : ℕ → Point δ → Ideal (Point δ)} {c : ℕ → Point δ → Cardinal.{u}}
-  {s₀ : ℕ → Point δ} {κ : Cardinal.{u}} {R₀ : Set (Point δ)}
-  {J : Point δ → ℕ → Point δ → Ideal (Point δ)}
-  {M : Point δ → ℕ} {Z₀ : Point δ → Ideal (Point δ)}
 /-- On one set of emitting sites (chosen before the schedule or row),
 the low value of any requested row survives. -/
 theorem SaturatedEmission.site_readings (h : SaturatedEmission μ B Y₀ i U V)
@@ -378,30 +239,10 @@ theorem SaturatedEmission.return_law (h : SaturatedEmission μ B Y₀ i U V)
     TerminalDefect k μ (U.fubini (scheduledReturn V J M)) τ :=
   (h.schedule hh M).defect hk hp hB hr htop hu ht
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Stationary schedule data with a genuine common source
+## Stationary schedule data with a genuine common source
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν γ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j : Point δ} {C E T R D : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {n d N : ℕ}
-  {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ} {V : Point δ → Ideal (Point δ)}
-  {b : Point δ → Cardinal.{u}} {s : Point δ → ULift.{u} ℕ → Cardinal.{u}}
-  {F : Set Cardinal.{u}} {Z Y : Set ℕ} {L : Ideal (ULift.{u} ℕ)}
-  {K : Ideal (Point δ × ℕ)}
-  {A X : Set (Point δ)} {W : Ideal (Point δ)} {a : ULift.{u} ℕ → Cardinal.{u}}
-  {x : ℕ → Point δ} {z : ℕ → Set ℕ} {q : ℕ → Cardinal.{u}}
-  {Y₀ : ℕ → Set (Point δ)} {a₀ : ℕ → Cardinal.{u}} {d₀ : ℕ}
-  {H : ℕ → Point δ → Ideal (Point δ)} {c : ℕ → Point δ → Cardinal.{u}}
-  {s₀ : ℕ → Point δ} {κ : Cardinal.{u}} {R₀ : Set (Point δ)}
-  {J : Point δ → ℕ → Point δ → Ideal (Point δ)}
-  {M : Point δ → ℕ} {Z₀ : Point δ → Ideal (Point δ)}
 /-- The source is concentrated on the actual intersection and the
 admissible kernel class is nonempty. -/
 structure SiteScheduleWitness (k : Point δ → Cardinal.{u}) (μ : Cardinal.{u})
@@ -435,30 +276,10 @@ theorem PanelStack.site_schedule (h : PanelStack k μ B R Y₀)
   exact ⟨Z,hu,ht,h.universal_kernel hk hw hB h0,hz,fun _ hj =>
     hz.return_law hk hp hB ((h.sub 0).trans hr) htop hu.ultra ht hj⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Stationary many true source laws admitting arbitrary site schedules
+## Stationary many true source laws admitting arbitrary site schedules
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν γ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j : Point δ} {C E T R D : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {n d N : ℕ}
-  {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ} {V : Point δ → Ideal (Point δ)}
-  {b : Point δ → Cardinal.{u}} {s : Point δ → ULift.{u} ℕ → Cardinal.{u}}
-  {F : Set Cardinal.{u}} {Z Y : Set ℕ} {L : Ideal (ULift.{u} ℕ)}
-  {K : Ideal (Point δ × ℕ)}
-  {A X : Set (Point δ)} {W : Ideal (Point δ)} {a : ULift.{u} ℕ → Cardinal.{u}}
-  {x : ℕ → Point δ} {z : ℕ → Set ℕ} {q : ℕ → Cardinal.{u}}
-  {Y₀ : ℕ → Set (Point δ)} {a₀ : ℕ → Cardinal.{u}} {d₀ : ℕ}
-  {H : ℕ → Point δ → Ideal (Point δ)} {c : ℕ → Point δ → Cardinal.{u}}
-  {s₀ : ℕ → Point δ} {κ : Cardinal.{u}} {R₀ : Set (Point δ)}
-  {J : Point δ → ℕ → Point δ → Ideal (Point δ)}
-  {M : Point δ → ℕ} {Z₀ : Point δ → Ideal (Point δ)}
 theorem ReceiverData.stationary_schedules (h : ReceiverData k μ C D B P r f)
     (hf : FiniteRowClub k μ) (hm : μ.IsSingular) (hd : δ.IsRegular) (hu : ℵ₀ < δ)
     (hk : ∀ j, δ < k j) (hg : StrictMono k) (hc : ContinuousBelow k)
@@ -484,30 +305,10 @@ theorem ReceiverData.stationary_schedules (h : ReceiverData k μ C D B P r f)
     (τ := τ) ⟨hlo,hn,hτ⟩ Subset.rfl hv
   exact ⟨hT hit,U,τ,Z,hz⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Exact uncapped iterated products at site-dependent heights on a persistent floor
+## Exact uncapped iterated products at site-dependent heights on a persistent floor
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν γ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j : Point δ} {C E T R D : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {n d N : ℕ}
-  {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ} {V : Point δ → Ideal (Point δ)}
-  {b : Point δ → Cardinal.{u}} {s : Point δ → ULift.{u} ℕ → Cardinal.{u}}
-  {F : Set Cardinal.{u}} {Z Y : Set ℕ} {L : Ideal (ULift.{u} ℕ)}
-  {K : Ideal (Point δ × ℕ)}
-  {A X : Set (Point δ)} {W : Ideal (Point δ)} {a : ULift.{u} ℕ → Cardinal.{u}}
-  {x : ℕ → Point δ} {z : ℕ → Set ℕ} {q : ℕ → Cardinal.{u}}
-  {Y₀ : ℕ → Set (Point δ)} {a₀ : ℕ → Cardinal.{u}} {d₀ : ℕ}
-  {H : ℕ → Point δ → Ideal (Point δ)} {c : ℕ → Point δ → Cardinal.{u}}
-  {s₀ : ℕ → Point δ} {κ : Cardinal.{u}} {R₀ : Set (Point δ)}
-  {J : Point δ → ℕ → Point δ → Ideal (Point δ)}
-  {M : Point δ → ℕ} {Z₀ : Point δ → Ideal (Point δ)}
 def SiteValues (k : Point δ → Cardinal.{u}) (M : Point δ → ℕ)
     (V : Point δ → Ideal (Point δ)) (b : Point δ → Cardinal.{u}) : Prop :=
   ∀ j, HasTrueCofinality (frame (pairedRow k (fun _ => M j)) (V j)) (length (b j))
@@ -557,30 +358,10 @@ theorem SiteScheduleWitness.floor_product (h : SiteScheduleWitness k μ B Y₀ i
   exact tcf_of_eventual_eq hreg ((h.emission.schedule hh M).values_regular hk hb')
     h.source.ultra.1 (unique_tcf _ hσ' hρ ▸ hσ) he hρ
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# On a persistent floor the scheduled construction occurs at stationarily many cuts
+## On a persistent floor the scheduled construction occurs at stationarily many cuts
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν γ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j : Point δ} {C E T R D : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {n d N : ℕ}
-  {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ} {V : Point δ → Ideal (Point δ)}
-  {b : Point δ → Cardinal.{u}} {s : Point δ → ULift.{u} ℕ → Cardinal.{u}}
-  {F : Set Cardinal.{u}} {Z Y : Set ℕ} {L : Ideal (ULift.{u} ℕ)}
-  {K : Ideal (Point δ × ℕ)}
-  {A X : Set (Point δ)} {W : Ideal (Point δ)} {a : ULift.{u} ℕ → Cardinal.{u}}
-  {x : ℕ → Point δ} {z : ℕ → Set ℕ} {q : ℕ → Cardinal.{u}}
-  {Y₀ : ℕ → Set (Point δ)} {a₀ : ℕ → Cardinal.{u}} {d₀ : ℕ}
-  {H : ℕ → Point δ → Ideal (Point δ)} {c : ℕ → Point δ → Cardinal.{u}}
-  {s₀ : ℕ → Point δ} {κ : Cardinal.{u}} {R₀ : Set (Point δ)}
-  {J : Point δ → ℕ → Point δ → Ideal (Point δ)}
-  {M : Point δ → ℕ} {Z₀ : Point δ → Ideal (Point δ)}
 theorem PersistentFloor.schedules (h : PersistentFloor k μ B R d)
     (hr : ReceiverData k μ C D B P r f)
     (hd : δ.IsRegular) (hu : ℵ₀ < δ) (hk : ∀ j, δ < k j) (hg : StrictMono k)

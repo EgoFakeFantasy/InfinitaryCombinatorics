@@ -50,6 +50,9 @@ def select(paths, base):
             objects.add(project)
             if project == "Jensen":
                 roots.add("constructible")
+                # Suslin 只导入 Jensen.lean 的钻石证明。
+                if name == "Jensen.lean":
+                    objects.add("Principles/Suslin")
             if project == "Forcing/CountableSupport":
                 roots.add("boolean")
         elif path == "CheckConstructible.lean" or re.fullmatch(

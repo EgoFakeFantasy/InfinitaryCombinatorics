@@ -26,8 +26,7 @@ noncomputable def ZFC_lineSH : YesMetaZFC.SetTheory.Theory := fun s => ZFC s ∨
 noncomputable def ZFC_negLineSH : YesMetaZFC.SetTheory.Theory := fun s => ZFC s ∨ s = negLineSH
 
 theorem tree_iff_line : Derives ZFC treeIffLine := by
-  apply FirstOrderSemantics.complete_l
-    (YesMetaZFC.Logic.FirstOrder.Derives.theory_axiom ⟨Axioms.extensionality, .zf .extensionality, rfl⟩)
+  apply InfinitaryCombinatorics.Jensen.of_models (.zf .extensionality)
   intro M C f
   let I := kpair_interpretation_l M C.1 (KP.exists_pair (ZF.modelsKP (ZFC.models_zf_l C)))
   let ρ : Env M 0 := ⟨Fin.elim0, f⟩

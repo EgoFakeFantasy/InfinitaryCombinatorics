@@ -41,31 +41,10 @@ theorem clearsScreen_eventually_iff (hu : U.IsUltrafilterDual) :
       (fun γ hγ => (hu.eventually_or_eventually_not _).resolve_left (hb γ hγ))
     exact U.eventually_mono ht fun _ hj => ⟨ha,hj⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Decode the first successful test at the receiving site
+## Decode the first successful test at the receiving site
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν γ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j : Point δ} {C E T R D : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {n d N : ℕ}
-  {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ} {V : Point δ → Ideal (Point δ)}
-  {b : Point δ → Cardinal.{u}} {s : Point δ → ULift.{u} ℕ → Cardinal.{u}}
-  {F : Set Cardinal.{u}} {Z Y : Set ℕ} {L : Ideal (ULift.{u} ℕ)}
-  {K : Ideal (Point δ × ℕ)}
-  {A X : Set (Point δ)} {W : Ideal (Point δ)} {a : ULift.{u} ℕ → Cardinal.{u}}
-  {x : ℕ → Point δ} {z : ℕ → Set ℕ} {q : ℕ → Cardinal.{u}}
-  {Y₀ : ℕ → Set (Point δ)} {a₀ : ℕ → Cardinal.{u}} {d₀ : ℕ}
-  {H : ℕ → Point δ → Ideal (Point δ)} {c : ℕ → Point δ → Cardinal.{u}}
-  {s₀ : ℕ → Point δ} {κ : Cardinal.{u}} {R₀ : Set (Point δ)}
-  {J : Point δ → ℕ → Point δ → Ideal (Point δ)}
-  {M : Point δ → ℕ} {Z₀ : Point δ → Ideal (Point δ)}
-  {N₀ : Point δ → ℕ} {F₀ : Finset Cardinal.{u}} {e : ℕ → ℕ}
 /-- Use the floor as total fallback only when no height works. -/
 noncomputable def screenHeight (B : Cardinal.{u} → Set (Point δ × ℕ))
     (F₀ : Finset Cardinal.{u}) (d : ℕ) (j : Point δ) : ℕ := by
@@ -100,31 +79,9 @@ theorem law_first_screen_height (hu : U.IsUltrafilterDual)
   exact U.eventually_mono (U.eventually_and h hs) fun _ ht =>
     first_screen_height ht.1 fun _ hm => ht.2 _ (Finset.mem_range.mpr hm)
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# An omitted terminal coordinate forces a finite exit within every anchored law
+## An omitted terminal coordinate forces a finite exit within every anchored law
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν γ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j : Point δ} {C E T R D : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {n d N : ℕ}
-  {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ} {V : Point δ → Ideal (Point δ)}
-  {b : Point δ → Cardinal.{u}} {s : Point δ → ULift.{u} ℕ → Cardinal.{u}}
-  {F : Set Cardinal.{u}} {Z Y : Set ℕ} {L : Ideal (ULift.{u} ℕ)}
-  {K : Ideal (Point δ × ℕ)}
-  {A X : Set (Point δ)} {W : Ideal (Point δ)} {a : ULift.{u} ℕ → Cardinal.{u}}
-  {x : ℕ → Point δ} {z : ℕ → Set ℕ} {q : ℕ → Cardinal.{u}}
-  {Y₀ : ℕ → Set (Point δ)} {a₀ : ℕ → Cardinal.{u}} {d₀ : ℕ}
-  {H : ℕ → Point δ → Ideal (Point δ)} {c : ℕ → Point δ → Cardinal.{u}}
-  {s₀ : ℕ → Point δ} {κ : Cardinal.{u}} {R₀ : Set (Point δ)}
-  {J : Point δ → ℕ → Point δ → Ideal (Point δ)}
-  {M : Point δ → ℕ} {Z₀ : Point δ → Ideal (Point δ)}
-  {N₀ : Point δ → ℕ} {F₀ : Finset Cardinal.{u}} {e : ℕ → ℕ}
 
 theorem ReflectingSiteLaw.clear (h : ReflectingSiteLaw μ B C i j W)
     (hf : ∀ γ ∈ F₀, γ < μ) (he : clearsScreen B F₀ d n j) :
@@ -132,31 +89,10 @@ theorem ReflectingSiteLaw.clear (h : ReflectingSiteLaw μ B C i j W)
   (clearsScreen_eventually_iff h.cut.ultra).mpr
     ⟨he.1,fun γ hγ hh => he.2 γ hγ (h.reflect _ _ (hf γ hγ) hh)⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# One finite exit code for all walks based at an emitting site
+## One finite exit code for all walks based at an emitting site
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν γ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j : Point δ} {C E T R D : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {n d N : ℕ}
-  {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ} {V : Point δ → Ideal (Point δ)}
-  {b : Point δ → Cardinal.{u}} {s : Point δ → ULift.{u} ℕ → Cardinal.{u}}
-  {F : Set Cardinal.{u}} {Z Y : Set ℕ} {L : Ideal (ULift.{u} ℕ)}
-  {K : Ideal (Point δ × ℕ)}
-  {A X : Set (Point δ)} {W : Ideal (Point δ)} {a : ULift.{u} ℕ → Cardinal.{u}}
-  {x : ℕ → Point δ} {z : ℕ → Set ℕ} {q : ℕ → Cardinal.{u}}
-  {Y₀ : ℕ → Set (Point δ)} {a₀ : ℕ → Cardinal.{u}} {d₀ : ℕ}
-  {H : ℕ → Point δ → Ideal (Point δ)} {c : ℕ → Point δ → Cardinal.{u}}
-  {s₀ : ℕ → Point δ} {κ : Cardinal.{u}} {R₀ : Set (Point δ)}
-  {J : Point δ → ℕ → Point δ → Ideal (Point δ)}
-  {M : Point δ → ℕ} {Z₀ : Point δ → Ideal (Point δ)}
-  {N₀ : Point δ → ℕ} {F₀ : Finset Cardinal.{u}} {e : ℕ → ℕ}
 def ExitAt (B : Cardinal.{u} → Set (Point δ × ℕ)) (F₀ : Finset Cardinal.{u})
     (d n : ℕ) (W : Ideal (Point δ)) : Prop :=
   W.Eventually fun t => screenHeight B F₀ d t = n ∧ clearsScreen B F₀ d n t
@@ -189,31 +125,10 @@ theorem SaturatedSiteLaw.decode (h : SaturatedSiteLaw μ B Y₀ i j W)
   exact (anchorWalk H W p).eventually_and
     (law_first_screen_height hu hd fun _ hl h' => hn _ hl ((hs _).mp h')) hd
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Decode every low finite screen after the source-law choice
+## Decode every low finite screen after the source-law choice
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν γ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j : Point δ} {C E T R D : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {n d N : ℕ}
-  {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ} {V : Point δ → Ideal (Point δ)}
-  {b : Point δ → Cardinal.{u}} {s : Point δ → ULift.{u} ℕ → Cardinal.{u}}
-  {F : Set Cardinal.{u}} {Z Y : Set ℕ} {L : Ideal (ULift.{u} ℕ)}
-  {K : Ideal (Point δ × ℕ)}
-  {A X : Set (Point δ)} {W : Ideal (Point δ)} {a : ULift.{u} ℕ → Cardinal.{u}}
-  {x : ℕ → Point δ} {z : ℕ → Set ℕ} {q : ℕ → Cardinal.{u}}
-  {Y₀ : ℕ → Set (Point δ)} {a₀ : ℕ → Cardinal.{u}} {d₀ : ℕ}
-  {H : ℕ → Point δ → Ideal (Point δ)} {c : ℕ → Point δ → Cardinal.{u}}
-  {s₀ : ℕ → Point δ} {κ : Cardinal.{u}} {R₀ : Set (Point δ)}
-  {J : Point δ → ℕ → Point δ → Ideal (Point δ)}
-  {M : Point δ → ℕ} {Z₀ : Point δ → Ideal (Point δ)}
-  {N₀ : Point δ → ℕ} {F₀ : Finset Cardinal.{u}} {e : ℕ → ℕ}
 def DecodedHeight (μ : Cardinal.{u}) (B : Cardinal.{u} → Set (Point δ × ℕ))
     (Y₀ : ℕ → Set (Point δ)) (i : Point δ) (U : Ideal (Point δ))
     (V : Point δ → Ideal (Point δ)) (g : Point δ → ℕ) : Prop :=
@@ -244,31 +159,10 @@ theorem SiteScheduleWitness.decode (h : SiteScheduleWitness k μ B Y₀ i τ U V
   rintro j ⟨n,_,hv,_⟩
   exact (V j).eventually_mono hv fun t ht => by rw [ht.1]; exact ht.2
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Transport generator hits on a receiving site's own height graph
+## Transport generator hits on a receiving site's own height graph
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν γ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j : Point δ} {C E T R D : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {n d N : ℕ}
-  {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ} {V : Point δ → Ideal (Point δ)}
-  {b : Point δ → Cardinal.{u}} {s : Point δ → ULift.{u} ℕ → Cardinal.{u}}
-  {F : Set Cardinal.{u}} {Z Y : Set ℕ} {L : Ideal (ULift.{u} ℕ)}
-  {K : Ideal (Point δ × ℕ)}
-  {A X : Set (Point δ)} {W : Ideal (Point δ)} {a : ULift.{u} ℕ → Cardinal.{u}}
-  {x : ℕ → Point δ} {z : ℕ → Set ℕ} {q : ℕ → Cardinal.{u}}
-  {Y₀ : ℕ → Set (Point δ)} {a₀ : ℕ → Cardinal.{u}} {d₀ : ℕ}
-  {H : ℕ → Point δ → Ideal (Point δ)} {c : ℕ → Point δ → Cardinal.{u}}
-  {s₀ : ℕ → Point δ} {κ : Cardinal.{u}} {R₀ : Set (Point δ)}
-  {J : Point δ → ℕ → Point δ → Ideal (Point δ)}
-  {M : Point δ → ℕ} {Z₀ : Point δ → Ideal (Point δ)}
-  {N₀ : Point δ → ℕ} {F₀ : Finset Cardinal.{u}} {e : ℕ → ℕ}
 theorem hit_at_constant_height {g : Point δ → ℕ}
     (he : W.Eventually fun t => g t = n) :
     (W.Eventually fun t => (t,e (g t)+1) ∈ B γ) ↔
@@ -296,31 +190,10 @@ theorem DecodedHeight.graph_hits {g : Point δ → ℕ} (h : DecodedHeight μ B 
   exact ⟨fun ht => U.eventually_mono (U.eventually_and he ht) (fun _ h' => h'.1.mp h'.2),
     fun ht => U.eventually_mono (U.eventually_and he ht) (fun _ h' => h'.1.mpr h'.2)⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# A late graph on a floor has its true value below the same terminal bound
+## A late graph on a floor has its true value below the same terminal bound
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν γ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j : Point δ} {C E T R D : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {n d N : ℕ}
-  {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ} {V : Point δ → Ideal (Point δ)}
-  {b : Point δ → Cardinal.{u}} {s : Point δ → ULift.{u} ℕ → Cardinal.{u}}
-  {F : Set Cardinal.{u}} {Z Y : Set ℕ} {L : Ideal (ULift.{u} ℕ)}
-  {K : Ideal (Point δ × ℕ)}
-  {A X : Set (Point δ)} {W : Ideal (Point δ)} {a : ULift.{u} ℕ → Cardinal.{u}}
-  {x : ℕ → Point δ} {z : ℕ → Set ℕ} {q : ℕ → Cardinal.{u}}
-  {Y₀ : ℕ → Set (Point δ)} {a₀ : ℕ → Cardinal.{u}} {d₀ : ℕ}
-  {H : ℕ → Point δ → Ideal (Point δ)} {c : ℕ → Point δ → Cardinal.{u}}
-  {s₀ : ℕ → Point δ} {κ : Cardinal.{u}} {R₀ : Set (Point δ)}
-  {J : Point δ → ℕ → Point δ → Ideal (Point δ)}
-  {M : Point δ → ℕ} {Z₀ : Point δ → Ideal (Point δ)}
-  {N₀ : Point δ → ℕ} {F₀ : Finset Cardinal.{u}} {e : ℕ → ℕ}
 theorem TracePlateau.graph_le (h : TracePlateau k μ B E d)
     (hk : ∀ j, ℵ₀ ≤ k j) (hp : ∀ j, #(Point δ) < k j)
     (hB : JechSystem (rowArray k) B) (hc : CutLaw E i W)
@@ -351,31 +224,10 @@ theorem DecodedHeight.preserve {g : Point δ → ℕ} (h : DecodedHeight μ B Y�
     ((h.graph_hits hs hh M e (hle.trans_lt hl)).mp (pairedRow_generator hk hp hB h1 hρ))
   exact le_antisymm hle hge ▸ hρ
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Exact graph values for all schedules and all recodings of a decoded mark
+## Exact graph values for all schedules and all recodings of a decoded mark
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν γ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j : Point δ} {C E T R D : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {n d N : ℕ}
-  {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ} {V : Point δ → Ideal (Point δ)}
-  {b : Point δ → Cardinal.{u}} {s : Point δ → ULift.{u} ℕ → Cardinal.{u}}
-  {F : Set Cardinal.{u}} {Z Y : Set ℕ} {L : Ideal (ULift.{u} ℕ)}
-  {K : Ideal (Point δ × ℕ)}
-  {A X : Set (Point δ)} {W : Ideal (Point δ)} {a : ULift.{u} ℕ → Cardinal.{u}}
-  {x : ℕ → Point δ} {z : ℕ → Set ℕ} {q : ℕ → Cardinal.{u}}
-  {Y₀ : ℕ → Set (Point δ)} {a₀ : ℕ → Cardinal.{u}} {d₀ : ℕ}
-  {H : ℕ → Point δ → Ideal (Point δ)} {c : ℕ → Point δ → Cardinal.{u}}
-  {s₀ : ℕ → Point δ} {κ : Cardinal.{u}} {R₀ : Set (Point δ)}
-  {J : Point δ → ℕ → Point δ → Ideal (Point δ)}
-  {M : Point δ → ℕ} {Z₀ : Point δ → Ideal (Point δ)}
-  {N₀ : Point δ → ℕ} {F₀ : Finset Cardinal.{u}} {e : ℕ → ℕ}
 structure ScheduledGraphValue (k : Point δ → Cardinal.{u}) (μ : Cardinal.{u})
     (B : Cardinal.{u} → Set (Point δ × ℕ)) (Y₀ : ℕ → Set (Point δ)) (i : Point δ)
     (U : Ideal (Point δ)) (V : Point δ → Ideal (Point δ))
@@ -402,31 +254,10 @@ theorem SiteScheduleWitness.graph_orbit (h : SiteScheduleWitness k μ B Y₀ i �
   exact ⟨ν,hl,hv,fun _ hj M => hd.preserve h.emission hk hp hB hu hj M
     (hl.trans_lt ht.below) hv⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# One graph avoiding a complete prescribed finite family of low generators
+## One graph avoiding a complete prescribed finite family of low generators
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν γ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j : Point δ} {C E T R D : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {n d N : ℕ}
-  {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ} {V : Point δ → Ideal (Point δ)}
-  {b : Point δ → Cardinal.{u}} {s : Point δ → ULift.{u} ℕ → Cardinal.{u}}
-  {F : Set Cardinal.{u}} {Z Y : Set ℕ} {L : Ideal (ULift.{u} ℕ)}
-  {K : Ideal (Point δ × ℕ)}
-  {A X : Set (Point δ)} {W : Ideal (Point δ)} {a : ULift.{u} ℕ → Cardinal.{u}}
-  {x : ℕ → Point δ} {z : ℕ → Set ℕ} {q : ℕ → Cardinal.{u}}
-  {Y₀ : ℕ → Set (Point δ)} {a₀ : ℕ → Cardinal.{u}} {d₀ : ℕ}
-  {H : ℕ → Point δ → Ideal (Point δ)} {c : ℕ → Point δ → Cardinal.{u}}
-  {s₀ : ℕ → Point δ} {κ : Cardinal.{u}} {R₀ : Set (Point δ)}
-  {J : Point δ → ℕ → Point δ → Ideal (Point δ)}
-  {M : Point δ → ℕ} {Z₀ : Point δ → Ideal (Point δ)}
-  {N₀ : Point δ → ℕ} {F₀ : Finset Cardinal.{u}} {e : ℕ → ℕ}
 /-- The finite screen is arbitrary, but the same emission and the same
 stationary cut work for all such screens. -/
 structure ScreenGraphMenu (k : Point δ → Cardinal.{u}) (μ : Cardinal.{u})
@@ -457,31 +288,10 @@ theorem SiteScheduleWitness.menu (h : SiteScheduleWitness k μ B Y₀ i τ U V)
     (h := screenHeight B F₀ d) hv.initial
     ((U.fubini V).eventually_mono hc fun _ ht => ht.2 _ hn) rfl
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# A stationary family of full receiving-site graph menus
+## A stationary family of full receiving-site graph menus
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν γ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j : Point δ} {C E T R D : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {n d N : ℕ}
-  {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ} {V : Point δ → Ideal (Point δ)}
-  {b : Point δ → Cardinal.{u}} {s : Point δ → ULift.{u} ℕ → Cardinal.{u}}
-  {F : Set Cardinal.{u}} {Z Y : Set ℕ} {L : Ideal (ULift.{u} ℕ)}
-  {K : Ideal (Point δ × ℕ)}
-  {A X : Set (Point δ)} {W : Ideal (Point δ)} {a : ULift.{u} ℕ → Cardinal.{u}}
-  {x : ℕ → Point δ} {z : ℕ → Set ℕ} {q : ℕ → Cardinal.{u}}
-  {Y₀ : ℕ → Set (Point δ)} {a₀ : ℕ → Cardinal.{u}} {d₀ : ℕ}
-  {H : ℕ → Point δ → Ideal (Point δ)} {c : ℕ → Point δ → Cardinal.{u}}
-  {s₀ : ℕ → Point δ} {κ : Cardinal.{u}} {R₀ : Set (Point δ)}
-  {J : Point δ → ℕ → Point δ → Ideal (Point δ)}
-  {M : Point δ → ℕ} {Z₀ : Point δ → Ideal (Point δ)}
-  {N₀ : Point δ → ℕ} {F₀ : Finset Cardinal.{u}} {e : ℕ → ℕ}
 theorem PersistentFloor.graph_menus (h : PersistentFloor k μ B R d₀)
     (hr : ReceiverData k μ C D B P r f)
     (hd : δ.IsRegular) (hu : ℵ₀ < δ) (hk : ∀ j, δ < k j) (hg : StrictMono k)
@@ -499,31 +309,10 @@ theorem PersistentFloor.graph_menus (h : PersistentFloor k μ B R d₀)
     (fun j => (hu.trans (hk j)).le) (fun j => (mk_ord_toType δ).trans_lt (hk j))
     hw hr.system hf hm⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Actual labels read by the canonical first-exit graphs
+## Actual labels read by the canonical first-exit graphs
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν γ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j : Point δ} {C E T R D : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {n d N : ℕ}
-  {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ} {V : Point δ → Ideal (Point δ)}
-  {b : Point δ → Cardinal.{u}} {s : Point δ → ULift.{u} ℕ → Cardinal.{u}}
-  {F : Set Cardinal.{u}} {Z Y : Set ℕ} {L : Ideal (ULift.{u} ℕ)}
-  {K : Ideal (Point δ × ℕ)}
-  {A X : Set (Point δ)} {W : Ideal (Point δ)} {a : ULift.{u} ℕ → Cardinal.{u}}
-  {x : ℕ → Point δ} {z : ℕ → Set ℕ} {q : ℕ → Cardinal.{u}}
-  {Y₀ : ℕ → Set (Point δ)} {a₀ : ℕ → Cardinal.{u}} {d₀ : ℕ}
-  {H : ℕ → Point δ → Ideal (Point δ)} {c : ℕ → Point δ → Cardinal.{u}}
-  {s₀ : ℕ → Point δ} {κ : Cardinal.{u}} {R₀ : Set (Point δ)}
-  {J : Point δ → ℕ → Point δ → Ideal (Point δ)}
-  {M : Point δ → ℕ} {Z₀ : Point δ → Ideal (Point δ)}
-  {N₀ : Point δ → ℕ} {F₀ : Finset Cardinal.{u}} {e : ℕ → ℕ}
 /-- Only the canonical finite-screen decoders are used. A label of
 an arbitrary graph is not included merely because it is attainable. -/
 def orbitGraphLabels (k : Point δ → Cardinal.{u}) (μ : Cardinal.{u})
@@ -548,31 +337,10 @@ theorem SiteScheduleWitness.screen_top (h : SiteScheduleWitness k μ B Y₀ i τ
     fun t ht' => hB.transitive _ (t,0) ht'.2
       (hY.tail t ht'.1.1 _ (hd.trans (floor_le_screenHeight t)))
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Every auxiliary generator system recovers the terminal label from the graph menu
+## Every auxiliary generator system recovers the terminal label from the graph menu
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν γ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j : Point δ} {C E T R D : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {n d N : ℕ}
-  {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ} {V : Point δ → Ideal (Point δ)}
-  {b : Point δ → Cardinal.{u}} {s : Point δ → ULift.{u} ℕ → Cardinal.{u}}
-  {F : Set Cardinal.{u}} {Z Y : Set ℕ} {L : Ideal (ULift.{u} ℕ)}
-  {K : Ideal (Point δ × ℕ)}
-  {A X : Set (Point δ)} {W : Ideal (Point δ)} {a : ULift.{u} ℕ → Cardinal.{u}}
-  {x : ℕ → Point δ} {z : ℕ → Set ℕ} {q : ℕ → Cardinal.{u}}
-  {Y₀ : ℕ → Set (Point δ)} {a₀ : ℕ → Cardinal.{u}} {d₀ : ℕ}
-  {H : ℕ → Point δ → Ideal (Point δ)} {c : ℕ → Point δ → Cardinal.{u}}
-  {s₀ : ℕ → Point δ} {κ : Cardinal.{u}} {R₀ : Set (Point δ)}
-  {J : Point δ → ℕ → Point δ → Ideal (Point δ)}
-  {M : Point δ → ℕ} {Z₀ : Point δ → Ideal (Point δ)}
-  {N₀ : Point δ → ℕ} {F₀ : Finset Cardinal.{u}} {e : ℕ → ℕ}
 /-- Change the generator system *after* fixing the graph menu. The resulting
 union still carries the terminal value. This is an assertion on the union
 of generators, not yet a computation of the spectrum of the labels. -/

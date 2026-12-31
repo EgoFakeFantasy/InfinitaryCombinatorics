@@ -24,7 +24,7 @@
 
 **正侧。** [Cone](Cone.lean) 在与某层完全不相容的节点中取极大反链，给每个反链成员选一层，再用 ω₁ 的正则性取严格上界。选取该高度的节点后，其下每个条件都与每一层相容，原树允许有终端节点。[Branch](Branch.lean) 在模型内收集至多 ℵ₁ 个稠密集，用 MA 得到滤子并取前驱闭包。[Extension](Extension.lean) 在 L 中用 GCH，调用 [MA 准备力迫](https://github.com/lanxinge/YesMetaZFC/blob/7c3c00a3e12d30cc6026a53c7613f764ed708cc8/YesMetaZFC/SetTheory/Pmax/Prep/MAPrepRel.lean) 构造泛型扩张。
 
-**反侧。** [Diamond](Diamond.lean) 将[已有钻石证明](../../Jensen/Jensen.lean)适配到当前依赖的闭公式接口。[Levels](Levels.lean) 用 ω₁ × ω 为节点集，递归选择每层的前驱记录。[Sequences](Sequences.lean) 和 [Rows](Rows.lean) 在模型内用依赖选择构造穿过所有旧层的链。每个旧节点有两个不同的延伸。[Construction](Construction.lean) 用内部序数归纳验证每一步均满足选层要求。[Sealing](Sealing.lean) 给稠密集中的延伸见证的高度与编码同时取界。在界函数的闭点，钻石猜中的初段仍然稠密。[Countermodel](Countermodel.lean) 用这一性质将每条反链限制在可数初段，并用避开假定共尾枝的稠密集排除共尾枝。
+**反侧。** [Diamond](Diamond.lean) 直接导入同仓的 [Jensen 钻石证明](../../Jensen/Jensen.lean)，与构造宇宙子工程共用闭句、模型语义和推导。[Levels](Levels.lean) 用 ω₁ × ω 为节点集，递归选择每层的前驱记录。[Sequences](Sequences.lean) 和 [Rows](Rows.lean) 在模型内用依赖选择构造穿过所有旧层的链。每个旧节点有两个不同的延伸。[Construction](Construction.lean) 用内部序数归纳验证每一步均满足选层要求。[Sealing](Sealing.lean) 给稠密集中的延伸见证的高度与编码同时取界。在界函数的闭点，钻石猜中的初段仍然稠密。[Countermodel](Countermodel.lean) 用这一性质将每条反链限制在可数初段，并用避开假定共尾枝的稠密集排除共尾枝。
 
 两条条件蕴涵经小模型完备性进入对象推导。两侧模型由上游 `countable_ground_l` 实例化，Lean 元理论中由可靠性得到一致性和不可推导性。表中的 SH 采用树表述。
 
@@ -42,7 +42,7 @@
 
 **Positive side.** [Cone](Cone.lean) allows terminal nodes. A maximal antichain of nodes incompatible with an entire level yields a countable set of missed levels. Below a node at a strict bound on those levels, each condition is compatible with some member of every level. [Branch](Branch.lean) collects at most ℵ₁ dense sets inside the model, applies MA and closes the filter under predecessors. [Extension](Extension.lean) uses GCH in L and the upstream MA preparation.
 
-**Negative side.** [Diamond](Diamond.lean) adapts the [Jensen proof](../../Jensen/Jensen.lean) to the pinned closed-formula interface. [Levels](Levels.lean) chooses predecessor records recursively on ω₁ × ω. [Sequences](Sequences.lean) and [Rows](Rows.lean) use internal dependent choice to meet all earlier levels and give every old node distinct extensions. [Construction](Construction.lean) verifies the recursion by internal ordinal induction. [Sealing](Sealing.lean) bounds both heights and codes of witnesses to density. At a closure point, a correct guess is still dense in the initial tree. [Countermodel](Countermodel.lean) bounds each antichain by a countable initial segment and excludes a cofinal branch using a dense set avoiding it.
+**Negative side.** [Diamond](Diamond.lean) imports the [Jensen proof](../../Jensen/Jensen.lean) from the local Lake package. Both projects use the same sentence, model semantics and derivations. [Levels](Levels.lean) chooses predecessor records recursively on ω₁ × ω. [Sequences](Sequences.lean) and [Rows](Rows.lean) use internal dependent choice to meet all earlier levels and give every old node distinct extensions. [Construction](Construction.lean) verifies the recursion by internal ordinal induction. [Sealing](Sealing.lean) bounds both heights and codes of witnesses to density. At a closure point, a correct guess is still dense in the initial tree. [Countermodel](Countermodel.lean) bounds each antichain by a countable initial segment and excludes a cofinal branch using a dense set avoiding it.
 
 Small-model completeness gives both object implications. Instantiating the models via `countable_ground_l` and applying soundness gives consistency and non-derivability in Lean's metatheory. SH in the table denotes the tree formulation.
 
