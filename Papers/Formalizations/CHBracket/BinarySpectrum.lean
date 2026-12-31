@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.BothColours
+import Formalizations.CHBracket.FiniteHomogeneous
 
 /-!
 # Sierpiński's theorem in the original language

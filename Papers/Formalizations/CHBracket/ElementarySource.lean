@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.ElementaryTest
+import Formalizations.CHBracket.ElementaryPart
 
 /-!
 # Full elementarity of the selected submodel

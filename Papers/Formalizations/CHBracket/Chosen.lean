@@ -1,6 +1,7 @@
 import Formalizations.CHBracket.Hits
 import Formalizations.CHBracket.BlockName
 import Formalizations.CHBracket.Subsequence
+import Formalizations.CHBracket.DiagonalGround
 
 /-!
 # Extracting a single sequence from the simultaneous graph hits

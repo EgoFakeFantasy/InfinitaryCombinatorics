@@ -1,5 +1,4 @@
-import Formalizations.CHBracket.WorldSentence
-import Formalizations.CHBracket.Matching
+import Formalizations.CHBracket.TestAlgebra
 
 /-!
 # Initial ordinals and internal well-orderings

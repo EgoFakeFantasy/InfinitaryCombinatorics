@@ -1,4 +1,5 @@
-import Formalizations.CHBracket.ExtendIso
+import Formalizations.CHBracket.Address
+import Formalizations.CHBracket.Tower
 
 /-!
 # Dependent choice of a compatible family along a well-order

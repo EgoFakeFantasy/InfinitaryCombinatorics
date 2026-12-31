@@ -1,5 +1,7 @@
 import Formalizations.CHBracket.WitnessedHull
 import Formalizations.CHBracket.Weave
+import Formalizations.CHBracket.TwoCritical
+import Formalizations.CHBracket.ProductPower
 
 /-!
 # The forcing index is exactly the initial segment below j(κ)

@@ -1,7 +1,8 @@
-import Formalizations.CHBracket.PairIteration
 import YesMetaZFC.SetTheory.Ord.Arithmetic.Comparison
 import YesMetaZFC.SetTheory.Ord.Natural
 import YesMetaZFC.Model.SetTheory.Nonstandard.StandardCut.Numeral
+import Formalizations.CHBracket.ObjectStatement
+import Formalizations.CHBracket.World
 
 /-!
 # Reducing a countable colouring modulo a positive integer

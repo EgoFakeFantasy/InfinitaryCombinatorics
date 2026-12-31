@@ -1,4 +1,4 @@
-import Formalizations.CHBracket.SeedCalculation
+import Formalizations.CHBracket.CommonTables
 
 /-!
 # Projecting an internal table and selecting witnesses

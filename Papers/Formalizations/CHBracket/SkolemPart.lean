@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.ElementarySource
+import Formalizations.CHBracket.SkolemClosure
 
 /-!
 # Producing an elementary submodel from Skolem closure

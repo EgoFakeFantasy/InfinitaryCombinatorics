@@ -1,4 +1,6 @@
-import Formalizations.CHBracket.GraphResidues
+import Formalizations.CHBracket.PairIteration
+import Formalizations.CHBracket.ExactCounterexample
+import Formalizations.CHBracket.GraphMeasure
 
 /-!
 # Joint theories at a fixed value of the continuum

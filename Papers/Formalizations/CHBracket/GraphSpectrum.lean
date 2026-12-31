@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.GraphPaint
+import Formalizations.CHBracket.PairSentences
 
 /-!
 # Exact size, distinct endpoints and the full spectrum

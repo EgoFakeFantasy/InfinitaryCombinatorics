@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.IndexedGraphs
+import Formalizations.CHBracket.PowerEvaluation
 
 /-!
 # Closure in the first and subsequent ultrapowers

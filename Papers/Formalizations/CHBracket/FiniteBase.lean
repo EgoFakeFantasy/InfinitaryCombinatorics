@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.TransitiveRestriction
+import Formalizations.CHBracket.CertificateInstances
 
 /-!
 # The seven fixed axioms and the two schemes in one formula

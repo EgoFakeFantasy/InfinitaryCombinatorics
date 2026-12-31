@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.HostClosure
+import Formalizations.CHBracket.HereditaryHost
 
 /-!
 # A small elementary submodel in an arbitrarily large successor host

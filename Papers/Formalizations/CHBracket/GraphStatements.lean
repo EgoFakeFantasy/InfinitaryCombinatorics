@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.GraphMeasure
+import Formalizations.CHBracket.GraphSpectrum
 
 /-!
 # Reading both background theories and the two-colour threshold

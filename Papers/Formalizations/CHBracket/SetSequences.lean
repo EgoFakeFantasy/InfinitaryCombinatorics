@@ -1,4 +1,6 @@
 import Formalizations.CHBracket.InitialSet
+import Formalizations.CHBracket.StrongSource
+import Formalizations.CHBracket.WorldSentence
 
 /-!
 # Coding functions and arbitrary ordinal-length sequences

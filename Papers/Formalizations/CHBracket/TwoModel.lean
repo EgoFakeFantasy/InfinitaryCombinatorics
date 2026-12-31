@@ -1,5 +1,9 @@
 import Formalizations.CHBracket.PinnedOrdinals
-import Formalizations.CHBracket.RamseyResult
+import Formalizations.CHBracket.SentenceModels
+import Formalizations.CHBracket.ObjectCardinal
+import Formalizations.CHBracket.RamseyHulls
+import Formalizations.CHBracket.Residues
+import Formalizations.CHBracket.TwoInternal
 
 /-!
 # The finite bound and the failure of the full spectrum in one model

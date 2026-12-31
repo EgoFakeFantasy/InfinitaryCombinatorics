@@ -1,5 +1,7 @@
 import Formalizations.CHBracket.GraphMaximal
 import Formalizations.CHBracket.GraphComplete
+import Formalizations.CHBracket.PairResult
+import Formalizations.CHBracket.GraphCardinals
 
 /-!
 # The measurable hypothesis in the same set-theoretic language

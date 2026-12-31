@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.InternalMatrix
+import Formalizations.CHBracket.FirstFactor
 
 /-!
 # The ordered product of the model measure

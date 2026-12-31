@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.CollapseOrder
+import Formalizations.CHBracket.DenseLink
 
 /-!
 # Equivalence of the final quotient with the partial function forcing

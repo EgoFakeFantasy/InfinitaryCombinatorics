@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.CoherentChoice
+import Formalizations.CHBracket.ExtendIso
 
 /-!
 # Forcing equivalence for any two presentations of the iteration

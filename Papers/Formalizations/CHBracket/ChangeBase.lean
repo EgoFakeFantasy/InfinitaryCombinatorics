@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.CollapseStep
+import Formalizations.CHBracket.DenseLink
 
 /-!
 # Transport of a countable partial map name

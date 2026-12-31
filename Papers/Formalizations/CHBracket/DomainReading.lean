@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.CollapseStep
+import Formalizations.CHBracket.SegmentReading
 
 /-!
 # Ground support for a name of a countable partial function

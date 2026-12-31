@@ -1,5 +1,6 @@
-import Formalizations.CHBracket.FiniteHomogeneous
 import YesMetaZFC.SetTheory.CumulativeOmega
+import Formalizations.CHBracket.ObjectStatement
+import Formalizations.CHBracket.World
 
 /-!
 # Internal binary expansion and lexicographic comparison

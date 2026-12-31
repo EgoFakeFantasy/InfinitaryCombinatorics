@@ -1,7 +1,7 @@
-import Formalizations.CHBracket.StrongSentence
 import YesMetaZFC.Model.Forcing.Order.GlobalDense
 import YesMetaZFC.Model.Forcing.Truth.ClosedTruth
 import YesMetaZFC.Model.Forcing.Extension.Generic
+import Formalizations.CHBracket.CountablePosets
 
 /-!
 # Reading a set poset in the language of internal forcing

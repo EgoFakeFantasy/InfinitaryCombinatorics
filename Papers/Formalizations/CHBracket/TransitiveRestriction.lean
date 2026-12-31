@@ -1,5 +1,7 @@
-import Formalizations.CHBracket.CertificateInstances
 import YesMetaZFC.Model.SetTheory.LevyReflection.Relativization
+import Formalizations.CHBracket.SentenceModels
+import Formalizations.CHBracket.CountableClubs
+import Formalizations.CHBracket.DefRelation
 
 /-!
 # Relativization to a transitive member of any structure

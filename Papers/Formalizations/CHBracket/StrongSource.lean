@@ -1,4 +1,4 @@
-import Formalizations.CHBracket.FailureTable
+import Formalizations.CHBracket.PowerTrace
 
 /-!
 # Two characterizations of the starting hypothesis

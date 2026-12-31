@@ -1,5 +1,5 @@
 import Formalizations.CHBracket.StrongSource
-import Formalizations.CHBracket.Index
+import Formalizations.CHBracket.CommonTables
 
 /-!
 # Choosing one source for all the operations requested by a name

@@ -1,5 +1,5 @@
-import Formalizations.CHBracket.OmegaEquivalence
 import Formalizations.CHBracket.HereditaryTheory
+import Formalizations.CHBracket.HostPairing
 
 /-!
 # Actual sets H(θ) at successor heights

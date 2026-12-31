@@ -1,4 +1,4 @@
-import Formalizations.CHBracket.Segments
+import Formalizations.CHBracket.Plan
 
 /-!
 # Stopping between the Sacks real and its collapse

@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.SacksStep
+import Formalizations.CHBracket.SegmentReading
 
 /-!
 # Reading splits and choosing a nested sequence of words

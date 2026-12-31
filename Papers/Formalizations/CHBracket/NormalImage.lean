@@ -1,5 +1,4 @@
-import Formalizations.CHBracket.HereditaryHost
-import Formalizations.CHBracket.SkolemClosure
+import Formalizations.CHBracket.World
 
 /-!
 # A normal image of the given measure
