@@ -7,7 +7,9 @@ def papers : Array Lean.Name :=
     `Classics.Guzman.plus_ramsey_mad,
     `Classics.Guzman.extend_countable,
     `Classics.Guzman.in_tall_ideal,
-    `Classics.Guzman.simultaneous_separation
+    `Classics.Guzman.simultaneous_separation,
+    `Classics.Psi.mad_iff_open_cluster,
+    `Classics.Psi.tbe_open_iff
   ].map (`InfinitaryCombinatorics.Formalizations ++ ·)
 
 end Checks.Names

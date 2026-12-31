@@ -948,7 +948,15 @@ private def mad3 : Array Lean.Name :=
     `Grouping.project_closed,
     `Grouping.project_binary,
     `Grouping.identical_ideal,
-    `Grouping.binary_matching
+    `Grouping.binary_matching,
+    `MdSeed.simultaneous,
+    `MdSeed.tail_blocks,
+    `MdSeed.extend,
+    `MdSeed.extend_CH,
+    `spectrum_refine,
+    `spectrum_countable_sup,
+    `spectrum_max,
+    `spectrum_min
   ].map (`InfinitaryCombinatorics.MADTheory ++ ·)
 
 def mad : Array Lean.Name :=

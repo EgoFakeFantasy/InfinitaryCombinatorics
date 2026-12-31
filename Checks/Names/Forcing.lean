@@ -757,7 +757,21 @@ private def forcing3 : Array Lean.Name :=
     `MadMiller.miller_trace_iff,
     `MadMiller.bounding_preserves_trace,
     `MadMiller.destroy_reduced,
-    `IdealEscape.bits_name
+    `IdealEscape.bits_name,
+    `IdealEscape.Witness.fresh,
+    `IdealEscape.Destroyed.fresh,
+    `IdealEscape.recode,
+    `IdealEscape.recode_admissible,
+    `Sacks.trace_tall,
+    `Sacks.sacks_trace_iff,
+    `Sacks.trace_of_tall,
+    `Sacks.mad_destroyed_iff,
+    `Sacks.trace_as_visits,
+    `Sacks.uniform_kb,
+    `Sacks.uniform_kb_iff,
+    `StemIteration.ground_for_all_ed,
+    `StemIteration.ed_values_with_mad,
+    `StemIteration.ed_aleph_two_mad
   ].map (`InfinitaryCombinatorics.Forcing ++ ·)
 
 def forcing : Array Lean.Name :=

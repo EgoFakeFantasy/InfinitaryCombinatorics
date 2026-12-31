@@ -198,7 +198,8 @@ def principles : Array Lean.Name :=
     `lt_novakOmegaStar_iff,
     `modFinFA_iff_lt_novak,
     `ModFinDense.maximal,
-    `centered_free_extension
+    `centered_free_extension,
+    `LevelTree.not_suslin_of_martin
   ].map (`InfinitaryCombinatorics ++ ·)
 
 end Checks.Names

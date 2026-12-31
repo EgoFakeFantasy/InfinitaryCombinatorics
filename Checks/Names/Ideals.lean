@@ -217,7 +217,14 @@ def topology : Array Lean.Name :=
     `PsiSpace.grouped_partitioner,
     `PsiSpace.connected_of_wide,
     `PsiSpace.exists_binary_image,
-    `PsiSpace.exists_mrowka_image
+    `PsiSpace.exists_mrowka_image,
+    `PsiSpace.compact_closure_iff,
+    `PsiSpace.tight_iff_compact,
+    `splitting_eq,
+    `SystemDiamond.on_stationary,
+    `DiamondStar.on_stationary,
+    `BinarySouslinTree.suslin,
+    `BinarySouslinTree.not_martin
   ].map (`InfinitaryCombinatorics.TBE ++ ·)
 
 def ideals : Array Lean.Name :=
@@ -500,7 +507,20 @@ def ideals : Array Lean.Name :=
     `borel_positiveTrees_iff,
     `finSelective_of_small_basis,
     `analytic_cov_le_cof,
-    `borel_cov_le_cof
+    `borel_cov_le_cof,
+    `VisitTrace.schedule,
+    `VisitTrace.reads_of_continuous,
+    `VisitTrace.restrict_eq,
+    `VisitTrace.Schedule.reads,
+    `VisitTrace.Schedule.transfer,
+    `VisitTrace.realize,
+    `VisitTrace.finite_level,
+    `VisitTrace.Schedule.finiteToOne,
+    `VisitTrace.reduce,
+    `VisitTrace.reduce_finite,
+    `VisitTrace.continuous_katetov,
+    `VisitTrace.full_visits,
+    `VisitTrace.full_visits_finite
   ].map (`InfinitaryCombinatorics.SetIdeal ++ ·)
 
 end Checks.Names
