@@ -8,6 +8,7 @@ import Checks.Names.Papers
 import Checks.Names.Principles
 import Checks.Names.RandomColumn
 import Checks.Names.RandomExtension
+import Checks.Names.Sh805Laws
 import Checks.Names.UniversalNull
 import JensenMorassTwoNames
 import JensenPrincipleNames
@@ -34,6 +35,7 @@ def required : Array Lean.Name :=
   ideals ++
   forcing ++
   papers ++
-  compatibility
+  compatibility ++
+  rowLaws
 
 end Checks.Names
