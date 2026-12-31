@@ -19,6 +19,8 @@ import JensenPrincipleNames
 namespace Checks.Names
 
 def required : Array Lean.Name :=
+  katetovMaximalMAD ++
+  meetingMAD ++
   morassTwoBridge ++
   principleBridge ++
   jointPrinciples ++
@@ -38,6 +40,7 @@ def required : Array Lean.Name :=
   papers ++
   compatibility ++
   rowLaws ++
-  rowSpectra
+  rowSpectra ++
+  covering
 
 end Checks.Names

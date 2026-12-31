@@ -224,7 +224,12 @@ def topology : Array Lean.Name :=
     `SystemDiamond.on_stationary,
     `DiamondStar.on_stationary,
     `BinarySouslinTree.suslin,
-    `BinarySouslinTree.not_martin
+    `BinarySouslinTree.not_martin,
+    `PsiSpace.Stars.star_menger_iff,
+    `PsiSpace.Stars.star_hurewicz_iff,
+    `PsiSpace.Stars.gap_cofinality,
+    `PsiSpace.Stars.tsaban_2_6,
+    `PsiSpace.Stars.table_product_iff
   ].map (`InfinitaryCombinatorics.TBE ++ ·)
 
 def ideals : Array Lean.Name :=

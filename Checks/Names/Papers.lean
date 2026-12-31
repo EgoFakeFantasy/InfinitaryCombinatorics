@@ -117,4 +117,24 @@ def compatibility : Array Lean.Name :=
     `R0.nonFinIntersectingNumber_eq_splittingNumber
   ]
 
+def meetingMAD : Array Lean.Name :=
+  #[
+    `MeetingMAD.one_mad_all_square_cone_of_no_inner_measurable,
+    `MeetingMAD.one_mad_all_named_and_covered_of_no_inner_measurable,
+    `MeetingMADInner.inner_measurable_of_no_square_mad,
+    `MeetingMADNegativeInner.fixed_dyadic_no_inner_measurable_consistency,
+    `MeetingMADNegativeInner.exists_named_negative_no_inner_measurable_model,
+    `MeetingMADNegativeInner.named_negative_no_inner_measurable_consistency
+  ].map (`Formalizations ++ ·)
+
+def katetovMaximalMAD : Array Lean.Name :=
+  #[
+    `katetov_maximal_of_s_eq_aleph_one,
+    `katetov_maximal_of_s_eq_b,
+    `exists_katetov_maximal_splitting,
+    `katetov_maximal_of_countable_exceptions,
+    `cohen_splitting_value,
+    `continuum_recursion_endpoint
+  ].map (`InfinitaryCombinatorics.Formalizations.KatetovMaximalMADSplitting ++ ·)
+
 end Checks.Names

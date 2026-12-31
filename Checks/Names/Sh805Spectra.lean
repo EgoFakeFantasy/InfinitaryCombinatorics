@@ -1180,7 +1180,11 @@ private def rowSpectra4 : Array Lean.Name :=
     `WholeMenu.profiles,
     `WholeMenu.global_disjoint,
     `WholeMenu.unbounded,
-    `SharedCutWitness.whole_menu
+    `SharedCutWitness.whole_menu,
+    `RowScale.stationary_projection,
+    `FiniteRowClub.omega_of_projected_caps,
+    `StationaryProjection.cut_eq_length_iff,
+    `StationaryProjection.cut_low_iff_sparse_indices
   ].map (`InfinitaryCombinatorics.PCF ++ ·)
 
 def rowSpectra : Array Lean.Name :=
