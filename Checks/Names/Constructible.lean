@@ -62,7 +62,16 @@ def constructible : Array Lean.Name :=
     `Jensen.Square.square_derives,
     `Jensen.Square.square_in_L_derives,
     `Jensen.Square.ranked_in_L_derives,
-    `Jensen.Square.weak_in_L_derives
+    `Jensen.Square.weak_in_L_derives,
+    `MorassDiagram.kurepa,
+    `MorassDiagram.agree,
+    `MorassDiagram.Edge.pi_eq,
+    `MorassDiagram.Edge.pi_comp,
+    `MorassDiagram.Edge.pi_restrict,
+    `MorassDiagram.pi_cover,
+    `MorassDiagram.mixed,
+    `MorassDiagram.finite_cover,
+    `MorassDiagram.Simplified.kurepa
   ].map (`InfinitaryCombinatorics ++ ·)
 
 private def constructibleBridge1 : Array Lean.Name :=

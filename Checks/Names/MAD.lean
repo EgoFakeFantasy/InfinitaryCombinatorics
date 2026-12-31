@@ -956,7 +956,29 @@ private def mad3 : Array Lean.Name :=
     `spectrum_refine,
     `spectrum_countable_sup,
     `spectrum_max,
-    `spectrum_min
+    `spectrum_min,
+    `ADMod.extend,
+    `restrict_maximal,
+    `mad_iff_tall,
+    `nowhereMAD_iff_frechet,
+    `adCodes_analytic_iff_closed_projection,
+    `Analytic.closed_core,
+    `Analytic.large_inter,
+    `Analytic.dense_infinite_inter,
+    `Analytic.polish_enveloped,
+    `Analytic.escape,
+    `analytic_countable_envelopes,
+    `analytic_nowhereMAD,
+    `analytic_frechet,
+    `not_mad_of_analytic,
+    `not_mad_of_borel,
+    `WeaklyTight.mad,
+    `refinement_ad,
+    `refinement_orthogonal,
+    `refinement_mad,
+    `finite_cover_maximalOn,
+    `finite_refinement_card,
+    `countable_completion
   ].map (`InfinitaryCombinatorics.MADTheory ++ ·)
 
 def mad : Array Lean.Name :=

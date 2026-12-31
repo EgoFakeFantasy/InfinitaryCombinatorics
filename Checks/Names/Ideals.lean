@@ -520,7 +520,15 @@ def ideals : Array Lean.Name :=
     `VisitTrace.reduce_finite,
     `VisitTrace.continuous_katetov,
     `VisitTrace.full_visits,
-    `VisitTrace.full_visits_finite
+    `VisitTrace.full_visits_finite,
+    `positive_iff_ultra,
+    `dual_ofFilter,
+    `product_ultra,
+    `completeBelow_iff_add,
+    `normal_pairPartition,
+    `Katetov.cov_le,
+    `Katetov.non_le,
+    `frequently_dual
   ].map (`InfinitaryCombinatorics.SetIdeal ++ ·)
 
 end Checks.Names

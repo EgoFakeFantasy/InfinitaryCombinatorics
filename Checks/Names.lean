@@ -33,6 +33,7 @@ def required : Array Lean.Name :=
   mad ++
   ideals ++
   forcing ++
-  papers
+  papers ++
+  compatibility
 
 end Checks.Names
