@@ -4,6 +4,7 @@ import Checks.Names.Forcing
 import Checks.Names.Ideals
 import Checks.Names.MAD
 import Checks.Names.PCF
+import Checks.Names.Papers
 import Checks.Names.Principles
 import Checks.Names.RandomColumn
 import Checks.Names.RandomExtension
@@ -31,6 +32,7 @@ def required : Array Lean.Name :=
   topology ++
   mad ++
   ideals ++
-  forcing
+  forcing ++
+  papers
 
 end Checks.Names
