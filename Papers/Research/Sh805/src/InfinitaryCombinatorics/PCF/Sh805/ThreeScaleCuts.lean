@@ -8,11 +8,13 @@ namespace InfinitaryCombinatorics.PCF
 open Cardinal Set PcfProject
 universe u
 
+section
+
 open OrdinalProduct
 variable {I X : Type u} {J : Ideal I} {D : I → Ideal X} {E : Set I} {π : X → I}
-  {a : I → Cardinal.{u}} {b : X → Cardinal.{u}}
-  {s : ∀ i, Point (a i) → Section b} {τ ν χ : Cardinal.{u}}
-  {f : Point τ → Section a} {α : Point τ} {z : Section a} {g : X → Ordinal.{u}}
+  {a : I → Cardinal.{u}} {b : X → Cardinal.{u}} {s : ∀ i, Point (a i) → Section b}
+  {τ : Cardinal.{u}} {f : Point τ → Section a} {α : Point τ} {z : Section a}
+  {g : X → Ordinal.{u}}
 
 /-- A prescribed outer cut together with genuine inner cuts at
 its coordinate values suffices, without replacing any scale. -/
@@ -47,21 +49,9 @@ theorem SplitScales.assemble_exact (w : SplitScales J D E π s)
       (J.eventually_mono he fun _ h => h.2)
   exact ⟨v,hf.trans ((w.compare y (f v.val)).mpr hv)⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Exact landing equivalence and uniqueness at the original outer cut
+## Exact landing equivalence and uniqueness at the original outer cut
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-open OrdinalProduct
-variable {I X : Type u} {J : Ideal I} {D : I → Ideal X} {E : Set I} {π : X → I}
-  {a : I → Cardinal.{u}} {b : X → Cardinal.{u}}
-  {s : ∀ i, Point (a i) → Section b} {τ ν χ : Cardinal.{u}}
-  {f : Point τ → Section a} {α : Point τ} {z : Section a} {g : X → Ordinal.{u}}
 
 theorem SplitScales.cut_iff [Nonempty (Iio α)]
     (w : SplitScales J D E π s) (p : RowScale J f) :
@@ -89,35 +79,22 @@ theorem SplitScales.prescribed [Nonempty (Iio α)]
   have he : y i = z i := Ordinal.ToType.mk.symm.injective (Subtype.ext hi)
   exact he ▸ ht
 
-end InfinitaryCombinatorics.PCF
+end
 
 /-!
-# Original supports and tails of the split law
+## Original supports and tails of the split law
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
+section
 
-variable {δ μ τ ν ρ σ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i t : Point δ} {C S : Set (Point δ)} {K U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a d : ℕ}
-  {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}} {L : Ideal (ULift.{u} ℕ)}
-  {V : ULift.{u} ℕ → Ideal (Point δ)}
-  {f : ℕ → Point δ} {b : ℕ → Cardinal.{u}} {m n R : ℕ}
-  {x : Point δ → ℕ → Point δ} {q : Point δ → Point δ}
-  {v : Point δ → ℕ → Point δ → Cardinal.{u}} {H : Point δ → Point δ → ℕ}
-  {h : Point δ → ℕ}
-  {M : Point δ → ℕ}
-  {g : Point δ → ℕ}
-  {P : Ideal (Point δ × ℕ)}
-  {y : ℕ → Point δ → Cardinal.{u}} {A : Point δ → ℕ}
-  {V' : Ideal (Point δ × ℕ)}
-  {Z : Point δ → ℕ → Point δ → Ordinal.{u}}
-  {D : Point δ → Cardinal.{u}} {B : Point δ → ℕ → Cardinal.{u}}
-  {R' : ℕ} {T : Set (Point δ)}
-  {s : ∀ j, Point (D j) → Section (fun l => finStep (k l) (a+n+1))}
-  {Y : Point τ → Section D}
+variable {δ μ τ ν ρ : Cardinal.{u}} {k : Point δ → Cardinal.{u}} {i t : Point δ}
+  {C S : Set (Point δ)} {K : Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
+  {a d : ℕ} {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}} {V : ULift.{u} ℕ → Ideal (Point δ)}
+  {b : ℕ → Cardinal.{u}} {m n R : ℕ} {x : Point δ → ℕ → Point δ} {q : Point δ → Point δ}
+  {v : Point δ → ℕ → Point δ → Cardinal.{u}} {h g : Point δ → ℕ}
+  {y : ℕ → Point δ → Cardinal.{u}} {D : Point δ → Cardinal.{u}}
+  {B : Point δ → ℕ → Cardinal.{u}} {T : Set (Point δ)}
+  {s : ∀ j, Point (D j) → Section (fun l => finStep (k l) (a+n+1))} {Y : Point τ → Section D}
   {F : Point τ → Section (fun l => finStep (k l) (a+n+1))}
 
 theorem OrderedCutSpine.split (w : OrderedCutSpine k μ S i a R e x q B)
@@ -156,36 +133,9 @@ theorem OrderedCutSpine.flat_limit (w : OrderedCutSpine k μ S i a R e x q B)
   exact (K.fubini (innerCutLaw x)).eventually_mono (w.flat_tail he j hj)
     fun l hl => (hj'.trans (h.strict hl)).trans (lt_finStep_succ _ _)
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# The actual inner lengths at all owners on the original row
+## The actual inner lengths at all owners on the original row
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν ρ σ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i t : Point δ} {C S : Set (Point δ)} {K U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a d : ℕ}
-  {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}} {L : Ideal (ULift.{u} ℕ)}
-  {V : ULift.{u} ℕ → Ideal (Point δ)}
-  {f : ℕ → Point δ} {b : ℕ → Cardinal.{u}} {m n R : ℕ}
-  {x : Point δ → ℕ → Point δ} {q : Point δ → Point δ}
-  {v : Point δ → ℕ → Point δ → Cardinal.{u}} {H : Point δ → Point δ → ℕ}
-  {h : Point δ → ℕ}
-  {M : Point δ → ℕ}
-  {g : Point δ → ℕ}
-  {P : Ideal (Point δ × ℕ)}
-  {y : ℕ → Point δ → Cardinal.{u}} {A : Point δ → ℕ}
-  {V' : Ideal (Point δ × ℕ)}
-  {Z : Point δ → ℕ → Point δ → Ordinal.{u}}
-  {D : Point δ → Cardinal.{u}} {B : Point δ → ℕ → Cardinal.{u}}
-  {R' : ℕ} {T : Set (Point δ)}
-  {s : ∀ j, Point (D j) → Section (fun l => finStep (k l) (a+n+1))}
-  {Y : Point τ → Section D}
-  {F : Point τ → Section (fun l => finStep (k l) (a+n+1))}
 
 theorem OrderedCutSpine.schedule (w : OrderedCutSpine k μ S i a R e x q B)
     (h : CutRowData k μ G C) (n : ℕ) :
@@ -225,36 +175,9 @@ structure SplitRowLength (k : Point δ → Cardinal.{u}) (i : Point δ) (a n : �
   bound : finStep (k i) (a+n+1) ≤ τ
   total : τ.IsRegular
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# The finite-row club forces room at the actual composite length
+## The finite-row club forces room at the actual composite length
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν ρ σ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i t : Point δ} {C S : Set (Point δ)} {K U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a d : ℕ}
-  {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}} {L : Ideal (ULift.{u} ℕ)}
-  {V : ULift.{u} ℕ → Ideal (Point δ)}
-  {f : ℕ → Point δ} {b : ℕ → Cardinal.{u}} {m n R : ℕ}
-  {x : Point δ → ℕ → Point δ} {q : Point δ → Point δ}
-  {v : Point δ → ℕ → Point δ → Cardinal.{u}} {H : Point δ → Point δ → ℕ}
-  {h : Point δ → ℕ}
-  {M : Point δ → ℕ}
-  {g : Point δ → ℕ}
-  {P : Ideal (Point δ × ℕ)}
-  {y : ℕ → Point δ → Cardinal.{u}} {A : Point δ → ℕ}
-  {V' : Ideal (Point δ × ℕ)}
-  {Z : Point δ → ℕ → Point δ → Ordinal.{u}}
-  {D : Point δ → Cardinal.{u}} {B : Point δ → ℕ → Cardinal.{u}}
-  {R' : ℕ} {T : Set (Point δ)}
-  {s : ∀ j, Point (D j) → Section (fun l => finStep (k l) (a+n+1))}
-  {Y : Point τ → Section D}
-  {F : Point τ → Section (fun l => finStep (k l) (a+n+1))}
 
 theorem OrderedCutSpine.flat_bound (w : OrderedCutSpine k μ S i a R e x q B)
     (h : CutRowData k μ G C) (hs : S ⊆ C)
@@ -291,36 +214,9 @@ theorem OrderedCutSpine.lengths (w : OrderedCutSpine k μ S i a R e x q B)
   have hW := (hΦ.tcf hk.1 hw.proper_flat hD ha).mp ht
   exact ⟨D,τ,hw,hb,hD,hd,ht,hW,w.flat_bound h hs hk.1 he hW,hr⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Witnesses for all three scale parameters
+## Witnesses for all three scale parameters
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν ρ σ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i t : Point δ} {C S : Set (Point δ)} {K U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a d : ℕ}
-  {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}} {L : Ideal (ULift.{u} ℕ)}
-  {V : ULift.{u} ℕ → Ideal (Point δ)}
-  {f : ℕ → Point δ} {b : ℕ → Cardinal.{u}} {m n R : ℕ}
-  {x : Point δ → ℕ → Point δ} {q : Point δ → Point δ}
-  {v : Point δ → ℕ → Point δ → Cardinal.{u}} {H : Point δ → Point δ → ℕ}
-  {h : Point δ → ℕ}
-  {M : Point δ → ℕ}
-  {g : Point δ → ℕ}
-  {P : Ideal (Point δ × ℕ)}
-  {y : ℕ → Point δ → Cardinal.{u}} {A : Point δ → ℕ}
-  {V' : Ideal (Point δ × ℕ)}
-  {Z : Point δ → ℕ → Point δ → Ordinal.{u}}
-  {D : Point δ → Cardinal.{u}} {B : Point δ → ℕ → Cardinal.{u}}
-  {R' : ℕ} {T : Set (Point δ)}
-  {s : ∀ j, Point (D j) → Section (fun l => finStep (k l) (a+n+1))}
-  {Y : Point τ → Section D}
-  {F : Point τ → Section (fun l => finStep (k l) (a+n+1))}
 
 theorem SplitRowLength.scales (h : SplitRowLength k i a n e x q B K D τ)
     (hr : ∀ l, ℵ₀ ≤ k l) :
@@ -339,36 +235,9 @@ theorem SplitRowLength.nu_lt (h : SplitRowLength k i a n e x q B K D τ)
     (m : ℕ) (hm : m < a+n) : finStep (k i) (m+1) < τ :=
   ((finStep_strictMono _) (Nat.succ_lt_succ hm)).trans_le h.bound
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Triple landing on every legal intermediate cofinality
+## Triple landing on every legal intermediate cofinality
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν ρ σ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i t : Point δ} {C S : Set (Point δ)} {K U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a d : ℕ}
-  {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}} {L : Ideal (ULift.{u} ℕ)}
-  {V : ULift.{u} ℕ → Ideal (Point δ)}
-  {f : ℕ → Point δ} {b : ℕ → Cardinal.{u}} {m n R : ℕ}
-  {x : Point δ → ℕ → Point δ} {q : Point δ → Point δ}
-  {v : Point δ → ℕ → Point δ → Cardinal.{u}} {H : Point δ → Point δ → ℕ}
-  {h : Point δ → ℕ}
-  {M : Point δ → ℕ}
-  {g : Point δ → ℕ}
-  {P : Ideal (Point δ × ℕ)}
-  {y : ℕ → Point δ → Cardinal.{u}} {A : Point δ → ℕ}
-  {V' : Ideal (Point δ × ℕ)}
-  {Z : Point δ → ℕ → Point δ → Ordinal.{u}}
-  {D : Point δ → Cardinal.{u}} {B : Point δ → ℕ → Cardinal.{u}}
-  {R' : ℕ} {T : Set (Point δ)}
-  {s : ∀ j, Point (D j) → Section (fun l => finStep (k l) (a+n+1))}
-  {Y : Point τ → Section D}
-  {F : Point τ → Section (fun l => finStep (k l) (a+n+1))}
 
 /-- All scales and the law are supplied before choosing the
 stationary set. It depends on the desired cofinality. -/
@@ -393,36 +262,9 @@ theorem OrderedCutSpine.landing (w : OrderedCutSpine k μ S i a R e x q B)
   exact hw.common_landing hY hF (fun l => finStep_regular (h.aleph l) (a+n)) p.total
     hm (h.size i) (w.flat_limit h he hi n) hv hg hl
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Original stationary spines with every late fixed row inside the club
+## Original stationary spines with every late fixed row inside the club
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν ρ σ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i t : Point δ} {C S : Set (Point δ)} {K U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a d : ℕ}
-  {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}} {L : Ideal (ULift.{u} ℕ)}
-  {V : ULift.{u} ℕ → Ideal (Point δ)}
-  {f : ℕ → Point δ} {b : ℕ → Cardinal.{u}} {m n R : ℕ}
-  {x : Point δ → ℕ → Point δ} {q : Point δ → Point δ}
-  {v : Point δ → ℕ → Point δ → Cardinal.{u}} {H : Point δ → Point δ → ℕ}
-  {h : Point δ → ℕ}
-  {M : Point δ → ℕ}
-  {g : Point δ → ℕ}
-  {P : Ideal (Point δ × ℕ)}
-  {y : ℕ → Point δ → Cardinal.{u}} {A : Point δ → ℕ}
-  {V' : Ideal (Point δ × ℕ)}
-  {Z : Point δ → ℕ → Point δ → Ordinal.{u}}
-  {D : Point δ → Cardinal.{u}} {B : Point δ → ℕ → Cardinal.{u}}
-  {R' : ℕ} {T : Set (Point δ)}
-  {s : ∀ j, Point (D j) → Section (fun l => finStep (k l) (a+n+1))}
-  {Y : Point τ → Section D}
-  {F : Point τ → Section (fun l => finStep (k l) (a+n+1))}
 
 /-- Work inside the actual finite-row club *before* taking either
 ladder. This is the hypothesis needed by the lower bound on the true
@@ -452,5 +294,7 @@ theorem FiniteRowClub.stationary_three_scales (hf : FiniteRowClub k μ)
   rintro i ⟨hi,hrest⟩
   exact ⟨hi,isSuccLimit_of_mem_strictLimitPoints_univ
     (strictLimitPoints_mono (subset_univ T) hi),hrest⟩
+
+end
 
 end InfinitaryCombinatorics.PCF

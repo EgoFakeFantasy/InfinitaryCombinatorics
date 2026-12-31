@@ -8,10 +8,11 @@ namespace InfinitaryCombinatorics.PCF
 open Cardinal Set PcfProject
 universe u
 
-variable {I X : Type u} {J : Ideal I} {U : Ideal X} {E : Set I} {D : I → Ideal X}
-  {π : X → I} {g : X → ℕ} {M : I → ℕ} {τ : Cardinal.{u}}
-  {A : I × ℕ → Cardinal.{u}} {B : ℕ → X → Cardinal.{u}}
-  {s : ∀ i r, Point (A (i,r)) → Section (B r)}
+section
+
+variable {I X : Type u} {J : Ideal I} {U : Ideal X} {E : Set I} {D : I → Ideal X} {π : X → I}
+  {g : X → ℕ} {M : I → ℕ} {τ : Cardinal.{u}} {A : I × ℕ → Cardinal.{u}}
+  {B : ℕ → X → Cardinal.{u}} {s : ∀ i r, Point (A (i,r)) → Section (B r)}
 
 /-- hwidth is one finite bound *per outer site*. It does not give
 a graph on those sites; even within a fibre the selector can vary. -/
@@ -48,20 +49,9 @@ theorem RowScale.sign_iff {a : X → Cardinal.{u}} {f : Point τ → Section a}
     exact U.eventually_of_forall fun _ => iff_of_false (lt_irrefl _) (lt_irrefl _)
   exact U.eventually_mono (p.inc h) fun _ h' => iff_of_false (not_lt_of_ge h.le) (not_lt_of_ge h'.le)
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Preservation and reflection of the strict order on varying cells
+## Preservation and reflection of the strict order on varying cells
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {I X : Type u} {J : Ideal I} {U : Ideal X} {E : Set I} {D : I → Ideal X}
-  {π : X → I} {g : X → ℕ} {M : I → ℕ} {τ : Cardinal.{u}}
-  {A : I × ℕ → Cardinal.{u}} {B : ℕ → X → Cardinal.{u}}
-  {s : ∀ i r, Point (A (i,r)) → Section (B r)}
 
 def widthImage (π : X → I) (g : X → ℕ)
     (s : ∀ i r, Point (A (i,r)) → Section (B r)) (y : Section A) :
@@ -79,20 +69,9 @@ theorem SplitLaw.width_strict (w : SplitLaw J D E π)
   exact ⟨fun h => U.eventually_mono (U.eventually_and hp h) fun _ h => h.1.mp h.2,
     fun h => U.eventually_mono (U.eventually_and hp h) fun _ h => h.1.mpr h.2⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Cofinal image without selecting a representative in each fibre
+## Cofinal image without selecting a representative in each fibre
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {I X : Type u} {J : Ideal I} {U : Ideal X} {E : Set I} {D : I → Ideal X}
-  {π : X → I} {g : X → ℕ} {M : I → ℕ} {τ : Cardinal.{u}}
-  {A : I × ℕ → Cardinal.{u}} {B : ℕ → X → Cardinal.{u}}
-  {s : ∀ i r, Point (A (i,r)) → Section (B r)}
 
 theorem SplitLaw.width_cofinal (w : SplitLaw J D E π)
     (hle : (J.fubini D).Le U) (hwidth : U.Eventually fun x => g x ≤ M (π x))
@@ -116,20 +95,9 @@ theorem SplitLaw.width_cofinal (w : SplitLaw J D E π)
   intro x hx
   simpa only [piece,dif_pos rfl,widthImage] using hx
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Variable finite selectors over arbitrary proper extensions
+## Variable finite selectors over arbitrary proper extensions
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {I X : Type u} {J : Ideal I} {U : Ideal X} {E : Set I} {D : I → Ideal X}
-  {π : X → I} {g : X → ℕ} {M : I → ℕ} {τ : Cardinal.{u}}
-  {A : I × ℕ → Cardinal.{u}} {B : ℕ → X → Cardinal.{u}}
-  {s : ∀ i r, Point (A (i,r)) → Section (B r)}
 
 /-- The extension itself need not be a Fubini law. The comparison
 uses the exact pushforward of U on pairs, not a second choice of U. -/
@@ -152,20 +120,9 @@ theorem SplitLaw.width_tcf (w : SplitLaw J D E π)
     ⟨w.width_strict hle hwidth hs,w.width_cofinal hle hwidth ha hb hs⟩
   exact hx.tcf (hu.pushforward _) hu ha (fun x => hb (g x) x)
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Projection over extensions that need not split
+## Projection over extensions that need not split
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {I X : Type u} {J : Ideal I} {U : Ideal X} {E : Set I} {D : I → Ideal X}
-  {π : X → I} {g : X → ℕ} {M : I → ℕ} {τ : Cardinal.{u}}
-  {A : I × ℕ → Cardinal.{u}} {B : ℕ → X → Cardinal.{u}}
-  {s : ∀ i r, Point (A (i,r)) → Section (B r)}
 
 /-- Discard the auxiliary zero coordinate using an explicit
 cofinal map of products. No progressivity assumption is needed. -/
@@ -191,26 +148,18 @@ theorem SplitLaw.extension_iff (w : SplitLaw J D E π)
       hu hle (U.eventually_of_forall fun _ => le_rfl) (fun p => ha p.1)
       (fun _ => hb) (fun i hi _ => ht i hi))
 
-end InfinitaryCombinatorics.PCF
+end
 
 /-!
-# The original two-axis assignment and the low selector on the same domain
+## The original two-axis assignment and the low selector on the same domain
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
+section
 
-variable {δ μ τ ν ρ σ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i t : Point δ} {C S : Set (Point δ)} {K U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a d : ℕ}
-  {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}} {L : Ideal (ULift.{u} ℕ)}
-  {V : ULift.{u} ℕ → Ideal (Point δ)}
-  {f : ℕ → Point δ} {b : ℕ → Cardinal.{u}} {m n R : ℕ}
-  {x : Point δ → ℕ → Point δ} {q : Point δ → Point δ}
-  {v : Point δ → ℕ → Point δ → Cardinal.{u}} {H : Point δ → Point δ → ℕ}
-  {h : Point δ → ℕ}
-  {M : Point δ → ℕ}
+variable {δ μ τ : Cardinal.{u}} {k : Point δ → Cardinal.{u}} {i : Point δ}
+  {C S : Set (Point δ)} {K U : Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
+  {a : ℕ} {e : ℕ → Point δ} {m R : ℕ} {x : Point δ → ℕ → Point δ} {q : Point δ → Point δ}
+  {v : Point δ → ℕ → Point δ → Cardinal.{u}} {H : Point δ → Point δ → ℕ} {h M : Point δ → ℕ}
 
 noncomputable section
 
@@ -249,26 +198,9 @@ theorem LowCutAssembly.extension_iff (z : LowCutAssembly k S i R e x v H q)
   (z.split hj he).extension_iff hu hle
     (fun j => rowArray_regular hk (j,aboveSlot R (h j) j)) (fun l => (z.bound h l).1) (z.inner h)
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Same-law equivalence before and after finite-width lowering
+## Same-law equivalence before and after finite-width lowering
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν ρ σ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i t : Point δ} {C S : Set (Point δ)} {K U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a d : ℕ}
-  {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}} {L : Ideal (ULift.{u} ℕ)}
-  {V : ULift.{u} ℕ → Ideal (Point δ)}
-  {f : ℕ → Point δ} {b : ℕ → Cardinal.{u}} {m n R : ℕ}
-  {x : Point δ → ℕ → Point δ} {q : Point δ → Point δ}
-  {v : Point δ → ℕ → Point δ → Cardinal.{u}} {H : Point δ → Point δ → ℕ}
-  {h : Point δ → ℕ}
-  {M : Point δ → ℕ}
 
 /-- The two products have unequal coordinates on the relevant
 support. They nonetheless have the same true cofinalities on U,
@@ -306,5 +238,7 @@ theorem LowCutAssembly.separated (z : LowCutAssembly k S i R e x v H q)
   intro l hl
   exact ⟨((z.layers (q l) (z.addr l)).bound (h l) l).2,
     hg (hl.1.trans_eq hl.2.1.symm),base_lt_horizontalRow k _ _⟩
+
+end
 
 end InfinitaryCombinatorics.PCF

@@ -8,8 +8,10 @@ namespace InfinitaryCombinatorics.PCF
 open Cardinal Set PcfProject
 universe u
 
-variable {I X : Type u} {J : Ideal I} {U : Ideal X} {E : Set I} {D : I → Ideal X}
-  {π : X → I} {g : X → ℕ} {Z : Set X}
+section
+
+variable {I X : Type u} {J : Ideal I} {U : Ideal X} {E : Set I} {D : I → Ideal X} {π : X → I}
+  {g : X → ℕ} {Z : Set X}
 
 /-- On each fibre intersect the available tests with the height cap
 and the filter of height tails. Improper fibres are allowed here. -/
@@ -41,18 +43,9 @@ theorem escapeGate_diverges (L : Ideal X) (g : X → ℕ) (Z : Set X) :
     HeightDiverges (escapeGate L g Z) g :=
   fun n => ⟨n,L.eventually_of_forall fun _ h _ hn => hn h⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Compatibility of ownerwise divergence with arbitrary extensions
+## Compatibility of ownerwise divergence with arbitrary extensions
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {I X : Type u} {J : Ideal I} {U : Ideal X} {E : Set I} {D : I → Ideal X}
-  {π : X → I} {g : X → ℕ} {Z : Set X}
 
 theorem SplitLaw.project_le (w : SplitLaw J D E π)
     (hle : (J.fubini D).Le U) : J.Le (U.pushforward π) := by
@@ -91,18 +84,9 @@ theorem SplitLaw.escape_le (w : SplitLaw J D E π)
     (U.eventually_and hP (U.eventually_and (hg M) hz))) fun _ ha h =>
       h.1 h.2.1 h.2.2.1 h.2.2.2 ha
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Honest inner products at almost all owners
+## Honest inner products at almost all owners
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {I X : Type u} {J : Ideal I} {U : Ideal X} {E : Set I} {D : I → Ideal X}
-  {π : X → I} {g : X → ℕ} {Z : Set X}
 
 /-- Improper gated fibres disappear under the actual projected ideal;
 no disintegration of the extension is needed. -/
@@ -130,27 +114,19 @@ theorem SplitLaw.escape_split (w : SplitLaw J D E π)
   · have hall : (F j).Small (fun _ => True) := not_not.mp hp
     exact (F j).subset_small hall fun _ _ => trivial
 
-end InfinitaryCombinatorics.PCF
+end
 
 /-!
-# The low diagonal on genuine owner-escaping extensions
+## The low diagonal on genuine owner-escaping extensions
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
+section
 
-variable {δ μ τ ν ρ σ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i t : Point δ} {C S : Set (Point δ)} {K U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a d : ℕ}
-  {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}} {L : Ideal (ULift.{u} ℕ)}
-  {V : ULift.{u} ℕ → Ideal (Point δ)}
-  {f : ℕ → Point δ} {b : ℕ → Cardinal.{u}} {m n R : ℕ}
-  {x : Point δ → ℕ → Point δ} {q : Point δ → Point δ}
-  {v : Point δ → ℕ → Point δ → Cardinal.{u}} {H : Point δ → Point δ → ℕ}
-  {h : Point δ → ℕ}
-  {M : Point δ → ℕ}
-  {g : Point δ → ℕ}
+variable {δ μ τ : Cardinal.{u}} {k : Point δ → Cardinal.{u}} {i t : Point δ}
+  {C S : Set (Point δ)} {K U : Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
+  {a : ℕ} {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}} {m R : ℕ} {x : Point δ → ℕ → Point δ}
+  {q : Point δ → Point δ} {v : Point δ → ℕ → Point δ → Cardinal.{u}}
+  {H : Point δ → Point δ → ℕ} {h M g : Point δ → ℕ}
 
 theorem LowCutAssembly.escape_low (z : LowCutAssembly k S i R e x v H q)
     (hk : ∀ j, ℵ₀ ≤ k j) (hj : K.IsProper)
@@ -181,27 +157,9 @@ theorem LowCutAssembly.escape_low (z : LowCutAssembly k S i R e x v H q)
   exact tcf_of_eventual_eq (fun l => y.rows.regular (g l) l) hb hj'.2 (ha j)
     ((D j).eventually_mono hc fun l h' => congrArg (fun p => v p (g l) l) h'.symm) ht
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Ownerwise divergence recovers the genuine high terminal reading
+## Ownerwise divergence recovers the genuine high terminal reading
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν ρ σ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i t : Point δ} {C S : Set (Point δ)} {K U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a d : ℕ}
-  {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}} {L : Ideal (ULift.{u} ℕ)}
-  {V : ULift.{u} ℕ → Ideal (Point δ)}
-  {f : ℕ → Point δ} {b : ℕ → Cardinal.{u}} {m n R : ℕ}
-  {x : Point δ → ℕ → Point δ} {q : Point δ → Point δ}
-  {v : Point δ → ℕ → Point δ → Cardinal.{u}} {H : Point δ → Point δ → ℕ}
-  {h : Point δ → ℕ}
-  {M : Point δ → ℕ}
-  {g : Point δ → ℕ}
 
 /-- No formal low product is used here: the original pp at each
 owner's omega block fixes every signed generator test on the high side. -/
@@ -233,27 +191,9 @@ theorem CutRowData.escape_rows (hr : CutRowData k μ G C)
     fun ξ hξ => U.eventually_mono (U.eventually_and (h' ξ) (hh.2 ξ hξ))
       fun _ h ht => h.2 (h.1.mp ht)⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Exact recovery at the height of the terminal on every escaping extension
+## Exact recovery at the height of the terminal on every escaping extension
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν ρ σ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i t : Point δ} {C S : Set (Point δ)} {K U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a d : ℕ}
-  {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}} {L : Ideal (ULift.{u} ℕ)}
-  {V : ULift.{u} ℕ → Ideal (Point δ)}
-  {f : ℕ → Point δ} {b : ℕ → Cardinal.{u}} {m n R : ℕ}
-  {x : Point δ → ℕ → Point δ} {q : Point δ → Point δ}
-  {v : Point δ → ℕ → Point δ → Cardinal.{u}} {H : Point δ → Point δ → ℕ}
-  {h : Point δ → ℕ}
-  {M : Point δ → ℕ}
-  {g : Point δ → ℕ}
 
 /-- Positive slots above all owner bounds have the actual terminal
 value, on both sides of the strict descent. -/
@@ -273,27 +213,9 @@ theorem LowCutAssembly.escape_value {T : Set (Point δ)}
       (fun A hA => (z.split hj he).project_le hle A (he A hA)) 0
   exact ⟨(hr.escape_rows hu hg).mpr ht, (z.escape_low hr.aleph hj he hu hle hz hg).mp ht⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# All height selections under the calibrated cap on one ultrafilter
+## All height selections under the calibrated cap on one ultrafilter
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν ρ σ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i t : Point δ} {C S : Set (Point δ)} {K U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a d : ℕ}
-  {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}} {L : Ideal (ULift.{u} ℕ)}
-  {V : ULift.{u} ℕ → Ideal (Point δ)}
-  {f : ℕ → Point δ} {b : ℕ → Cardinal.{u}} {m n R : ℕ}
-  {x : Point δ → ℕ → Point δ} {q : Point δ → Point δ}
-  {v : Point δ → ℕ → Point δ → Cardinal.{u}} {H : Point δ → Point δ → ℕ}
-  {h : Point δ → ℕ}
-  {M : Point δ → ℕ}
-  {g : Point δ → ℕ}
 
 theorem LowCutAssembly.positive_iff (z : LowCutAssembly k S i R e x v H q)
     (hr : CutRowData k μ G C) (hj : K.IsProper)
@@ -343,5 +265,7 @@ theorem LowCutAssembly.capped_iff (z : LowCutAssembly k S i R e x v H q)
   have hb := co (fun l m => cutProfile (v (q l)) (H (q l)) m l)
     (fun l m => ((z.layers (q l) (z.addr l)).bound m l).1)
   exact ha.trans ((z.positive_iff hr hj he hu hle hy).trans hb.symm)
+
+end
 
 end InfinitaryCombinatorics.PCF

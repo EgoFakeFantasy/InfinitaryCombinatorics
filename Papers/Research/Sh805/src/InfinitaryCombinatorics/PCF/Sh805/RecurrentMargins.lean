@@ -8,9 +8,8 @@ namespace InfinitaryCombinatorics.PCF
 open Cardinal Set PcfProject
 universe u
 
-variable {δ τ ν : Cardinal.{u}} {i : Point δ} {T : Set (Point δ)}
-  {e f : ℕ → Point δ} {x : Point δ → ℕ → Point δ} {q : Point δ → Point δ}
-  {A B : Point δ → ℕ → Cardinal.{u}}
+variable {δ τ ν : Cardinal.{u}} {i : Point δ} {T : Set (Point δ)} {e f : ℕ → Point δ}
+  {x : Point δ → ℕ → Point δ} {q : Point δ → Point δ} {A B : Point δ → ℕ → Cardinal.{u}}
   {K : Ideal (Point δ)} {P : ℕ → Point δ → Point δ → Prop}
 
 /-- At station i, a source l < i with the first N tests at i
@@ -43,20 +42,9 @@ theorem margin_returns_club (hd : δ.IsRegular) (hu : ℵ₀ < δ)
   have h := hw n l ⟨i,hi.1,hl,hp⟩
   exact ⟨w n l,h.1,h.2.1,hcl n i (mem_iInter.mp hi.2 n) l hl,h.2.2⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Interleave the original witnesses with returned owners on one strict ladder
+## Interleave the original witnesses with returned owners on one strict ladder
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ τ ν : Cardinal.{u}} {i : Point δ} {T : Set (Point δ)}
-  {e f : ℕ → Point δ} {x : Point δ → ℕ → Point δ} {q : Point δ → Point δ}
-  {A B : Point δ → ℕ → Cardinal.{u}}
-  {K : Ideal (Point δ)} {P : ℕ → Point δ → Point δ → Prop}
 
 /-- Owners interlace a subsequence of the original source points.
 Their first n requirements are paid by that very source. -/
@@ -117,20 +105,11 @@ theorem MarginReturns.pairs (h : MarginReturns T P i)
     fun m => (hp m).2.1,fun m => (p m).2.property,fun m => (hp m).2.2.1,
     fun m => (hw (m+1) (p m).2).2.1,fun m => (hp m).2.2.2⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Literal pushback to the original finite-exception ideal
+## Literal pushback to the original finite-exception ideal
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ τ ν : Cardinal.{u}} {i : Point δ} {T : Set (Point δ)}
-  {e f : ℕ → Point δ} {x : Point δ → ℕ → Point δ} {q : Point δ → Point δ}
-  {A B : Point δ → ℕ → Cardinal.{u}}
-  {K : Ideal (Point δ)} {P : ℕ → Point δ → Point δ → Prop}
+section
 
 variable {y : ℕ → Point δ}
 
@@ -172,20 +151,11 @@ theorem MarginPairs.tails (p : MarginPairs T P i f e y)
   exact (Ideal.finiteSet ℕ).eventually_mono h fun m hm =>
     (hm.trans_eq (hq m)).trans (p.lower m)
 
-end InfinitaryCombinatorics.PCF
+end
 
 /-!
-# Same-law lower transfer over two fixed coordinate selectors
+## Same-law lower transfer over two fixed coordinate selectors
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ τ ν : Cardinal.{u}} {i : Point δ} {T : Set (Point δ)}
-  {e f : ℕ → Point δ} {x : Point δ → ℕ → Point δ} {q : Point δ → Point δ}
-  {A B : Point δ → ℕ → Cardinal.{u}}
-  {K : Ideal (Point δ)} {P : ℕ → Point δ → Point δ → Prop}
 
 /-- The first product is on the literal pushed law. Neither map
 is required to be injective. -/
@@ -209,20 +179,9 @@ theorem JechSystem.margin_le {I X Z : Type u}
   exact (hu.pushforward q).not_small_and_compl_small _ ⟨he,U.eventually_mono
     (U.eventually_and ht hp) fun i hh => h.transitive _ (g i) hh.1 hh.2⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Source sites, indexed readings and the common returned margin
+## Source sites, indexed readings and the common returned margin
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ τ ν : Cardinal.{u}} {i : Point δ} {T : Set (Point δ)}
-  {e f : ℕ → Point δ} {x : Point δ → ℕ → Point δ} {q : Point δ → Point δ}
-  {A B : Point δ → ℕ → Cardinal.{u}}
-  {K : Ideal (Point δ)} {P : ℕ → Point δ → Point δ → Prop}
 
 /-- Independent of the arithmetic of the input rows. The lengths
 need not be coordinates of the input, or lie below its supremum. -/
@@ -246,20 +205,9 @@ structure ReturnedMargins (T : Set (Point δ)) (B : Point δ → ℕ → Cardina
     ((Ideal.finiteSet ℕ).pushforward e).Le K → ∀ n τ,
     HasTrueCofinality (frame (fun j => B j n) K) (length τ) → B i n ≤ τ
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# One progressive array of the original factors and the actual inner lengths
+## One progressive array of the original factors and the actual inner lengths
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ τ ν : Cardinal.{u}} {i : Point δ} {T : Set (Point δ)}
-  {e f : ℕ → Point δ} {x : Point δ → ℕ → Point δ} {q : Point δ → Point δ}
-  {A B : Point δ → ℕ → Cardinal.{u}}
-  {K : Ideal (Point δ)} {P : ℕ → Point δ → Point δ → Prop}
 
 abbrev MarginIndex (δ : Cardinal.{u}) := (Point δ × ℕ) ⊕ (Point δ × ℕ)
 
@@ -286,20 +234,11 @@ def marginTest (B : Point δ → ℕ → Cardinal.{u})
     (G : Cardinal.{u} → Set (MarginIndex δ)) (n : ℕ) (i l : Point δ) : Prop :=
   Sum.inl (l,n) ∈ G (B i n)
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Preserve every inner row lower bound for every extension of the new owner ladder
+## Preserve every inner row lower bound for every extension of the new owner ladder
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ τ ν : Cardinal.{u}} {i : Point δ} {T : Set (Point δ)}
-  {e f : ℕ → Point δ} {x : Point δ → ℕ → Point δ} {q : Point δ → Point δ}
-  {A B : Point δ → ℕ → Cardinal.{u}}
-  {K : Ideal (Point δ)} {P : ℕ → Point δ → Point δ → Prop}
+section
 
 variable {G : Cardinal.{u} → Set (MarginIndex δ)}
 
@@ -335,20 +274,11 @@ theorem MarginInput.reflect (h : MarginInput T A B x)
     (q := q) (fun z => (h.reg z).1) hm hm hk (he _ (hp n))
     (h.reads i hi _ (hk.pushforward q) hf' n) ht
 
-end InfinitaryCombinatorics.PCF
+end
 
 /-!
-# A simultaneous recurrence theorem for true inner readings
+## A simultaneous recurrence theorem for true inner readings
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ τ ν : Cardinal.{u}} {i : Point δ} {T : Set (Point δ)}
-  {e f : ℕ → Point δ} {x : Point δ → ℕ → Point δ} {q : Point δ → Point δ}
-  {A B : Point δ → ℕ → Cardinal.{u}}
-  {K : Ideal (Point δ)} {P : ℕ → Point δ → Point δ → Prop}
 
 /-- The input may have arbitrarily many stations. Each selected owner
 ladder works uniformly for all rows and all of its tail ultrafilters,

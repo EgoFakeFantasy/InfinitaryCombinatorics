@@ -8,35 +8,20 @@ namespace InfinitaryCombinatorics.PCF
 open Cardinal Set PcfProject
 universe u
 
-variable {δ μ τ ν κ : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j : Point δ} {E Q T S C : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {n m : ℕ} {D : Set (Iio i)} {I : Type u} {K : Ideal I} {e : I → Point δ} {v : I → ℕ}
-  {F : Cardinal.{u} → Cardinal.{u}}
-  {A H : Set (Point δ)} {g : Point δ → Point δ} {w : Point κ → Point δ}
-  {d : ℕ} {X Y : Set (Point δ)} {l : Point δ} {r : I → Point δ × ℕ}
+variable {δ μ ν κ : Cardinal.{u}} {k b : Point δ → Cardinal.{u}} {i j : Point δ}
+  {E Q T S C : Set (Point δ)} {U : Ideal (Point δ)} {V : Point δ → Ideal (Point δ)}
+  {G : Cardinal.{u} → Set (Point δ × ℕ)} {n : ℕ} {D : Set (Iio i)} {I : Type u} {K : Ideal I}
+  {v : I → ℕ} {g : Point δ → Point δ} {w : Point κ → Point δ} {d : ℕ} {X Y : Set (Point δ)}
+  {l : Point δ} {r : I → Point δ × ℕ}
 
 theorem RawCutStripe.disjoint (p : RawCutStripe k G i X d) (f : FrozenTrace k G C i D) :
     Disjoint X (cutSlice C i D) :=
   Set.disjoint_left.mpr fun l hx hl => p.terminal l hx 0 (f.read l hl 0)
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Actual upper and lower readings for arbitrary product laws on the stripe
+## Actual upper and lower readings for arbitrary product laws on the stripe
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν κ : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j : Point δ} {E Q T S C : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {n m : ℕ} {D : Set (Iio i)} {I : Type u} {K : Ideal I} {e : I → Point δ} {v : I → ℕ}
-  {F : Cardinal.{u} → Cardinal.{u}}
-  {A H : Set (Point δ)} {g : Point δ → Point δ} {w : Point κ → Point δ}
-  {d : ℕ} {X Y : Set (Point δ)} {l : Point δ} {r : I → Point δ × ℕ}
 theorem RawCutStripe.interval (p : RawCutStripe k G i X d)
     (q : RecurrentPrefixTower k μ G E Q T V b) (h : CutRowData k μ G C)
     (f : FrozenTrace k G C i D) (hX : X ⊆ E)
@@ -68,23 +53,10 @@ theorem RawCutStripe.select (p : RawCutStripe k G i X d)
     (PeakReadings.point_size h.aleph h.size) (hU.stripe hv) hv'
   exact ⟨ν,hν,hy.1,hy.2,hv'⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Every fixed late positive row lands inside a genuine address gap
+## Every fixed late positive row lands inside a genuine address gap
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν κ : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j : Point δ} {E Q T S C : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {n m : ℕ} {D : Set (Iio i)} {I : Type u} {K : Ideal I} {e : I → Point δ} {v : I → ℕ}
-  {F : Cardinal.{u} → Cardinal.{u}}
-  {A H : Set (Point δ)} {g : Point δ → Point δ} {w : Point κ → Point δ}
-  {d : ℕ} {X Y : Set (Point δ)} {l : Point δ} {r : I → Point δ × ℕ}
 theorem RawCutStripe.gap_row (p : RawCutStripe k G i X d)
     (q : RecurrentPrefixTower k μ G E Q T V b) (h : CutRowData k μ G C)
     (f : FrozenTrace k G C i D) (hX : X ⊆ E) (hc : X ⊆ C)
@@ -121,23 +93,10 @@ theorem RawCutStripe.gap_row (p : RawCutStripe k G i X d)
   exact ⟨t,h.strict.lt_iff_lt.mp ((lt_omegaStep _).trans_le hm),hm,
     omegaStep_le ht' (omegaStep_singular (h.aleph (g j))),hl,hu,hv⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# An escaping family of raw inputs simultaneously visible below a split cut
+## An escaping family of raw inputs simultaneously visible below a split cut
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν κ : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j : Point δ} {E Q T S C : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {n m : ℕ} {D : Set (Iio i)} {I : Type u} {K : Ideal I} {e : I → Point δ} {v : I → ℕ}
-  {F : Cardinal.{u} → Cardinal.{u}}
-  {A H : Set (Point δ)} {g : Point δ → Point δ} {w : Point κ → Point δ}
-  {d : ℕ} {X Y : Set (Point δ)} {l : Point δ} {r : I → Point δ × ℕ}
 /-- The receiver club still has all the unshifted and shifted laws.
 The stripe need only be cofinal, never claimed measure one. -/
 theorem SplitAtGap.raw_family (hx : SplitAtGap k b G C Q T S g V i)

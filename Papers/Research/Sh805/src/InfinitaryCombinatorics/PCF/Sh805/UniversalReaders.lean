@@ -8,8 +8,9 @@ namespace InfinitaryCombinatorics.PCF
 open Cardinal Set PcfProject
 universe u
 
-variable {X I : Type u} {D : Ideal X} {Z : X → ℕ}
-  {τ : Cardinal.{u}} {a : X → Cardinal.{u}}
+section
+
+variable {X : Type u} {D : Ideal X} {Z : X → ℕ}
 
 /-- A fixed-row test and its diagonal version for every escaping choice
 on every extension imply simultaneous tests all the way up to the cap. -/
@@ -46,27 +47,18 @@ theorem capped_saturation {P : ℕ → X → Prop}
   exact hv.1.not_eventually_false (V.eventually_mono (V.eventually_and hy
     (hs V hv hd g he (V.eventually_mono hy fun _ h' => h'.1))) fun _ hp => hp.1.2 hp.2)
 
-end InfinitaryCombinatorics.PCF
+end
 
 /-!
-# All low rows escape every chosen owner floor at once
+## All low rows escape every chosen owner floor at once
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
+section
 
-variable {δ μ τ ν ρ σ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i t : Point δ} {C S : Set (Point δ)} {K U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a d : ℕ}
-  {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}} {L : Ideal (ULift.{u} ℕ)}
-  {V : ULift.{u} ℕ → Ideal (Point δ)}
-  {f : ℕ → Point δ} {b : ℕ → Cardinal.{u}} {m n R : ℕ}
-  {x : Point δ → ℕ → Point δ} {q : Point δ → Point δ}
-  {v : Point δ → ℕ → Point δ → Cardinal.{u}} {H : Point δ → Point δ → ℕ}
-  {h : Point δ → ℕ}
-  {M : Point δ → ℕ}
-  {g : Point δ → ℕ}
+variable {δ : Cardinal.{u}} {k : Point δ → Cardinal.{u}} {i : Point δ} {S : Set (Point δ)}
+  {K : Ideal (Point δ)} {a : ℕ} {e : ℕ → Point δ} {V : ULift.{u} ℕ → Ideal (Point δ)}
+  {m n R : ℕ} {x : Point δ → ℕ → Point δ} {q : Point δ → Point δ}
+  {v : Point δ → ℕ → Point δ → Cardinal.{u}} {H : Point δ → Point δ → ℕ} {M g : Point δ → ℕ}
   {P : Ideal (Point δ × ℕ)}
 
 theorem LowCutLayer.capped_floor {y : ℕ → Point δ → Cardinal.{u}} {A : Point δ → ℕ}
@@ -107,18 +99,15 @@ theorem LowCutAssembly.owner_floor (z : LowCutAssembly k S i R e x v H q)
   rw [hl.1.1]
   exact hl.2
 
-end InfinitaryCombinatorics.PCF
+end
 
 /-!
-# True cofinality reflected from extensions for almost progressive products
+## True cofinality reflected from extensions for almost progressive products
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
+section
 
-variable {X I : Type u} {D : Ideal X} {Z : X → ℕ}
-  {τ : Cardinal.{u}} {a : X → Cardinal.{u}}
+variable {X : Type u} {D : Ideal X} {τ : Cardinal.{u}} {a : X → Cardinal.{u}}
 
 /-- Reflection only needs progressivity on a large set. The conclusion is
 about the original factors, not a modification on exceptional sites. -/
@@ -161,27 +150,19 @@ theorem tcf_iff_on_extensions (hr : ∀ x, (a x).IsRegular)
       (hle _ (D.eventually_mono he fun _ h' => h'.symm)) t
   exact tcf_of_eventual_eq hb hr hd (true_length_regular hb hd ht) he ht
 
-end InfinitaryCombinatorics.PCF
+end
 
 /-!
-# All capped selectors retain the exact proper ideal
+## All capped selectors retain the exact proper ideal
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
+section
 
-variable {δ μ τ ν ρ σ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i t : Point δ} {C S : Set (Point δ)} {K U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a d : ℕ}
-  {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}} {L : Ideal (ULift.{u} ℕ)}
-  {V : ULift.{u} ℕ → Ideal (Point δ)}
-  {f : ℕ → Point δ} {b : ℕ → Cardinal.{u}} {m n R : ℕ}
+variable {δ μ τ : Cardinal.{u}} {k : Point δ → Cardinal.{u}} {i : Point δ}
+  {C S : Set (Point δ)} {K U : Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
+  {a d : ℕ} {e : ℕ → Point δ} {V : ULift.{u} ℕ → Ideal (Point δ)} {m n R : ℕ}
   {x : Point δ → ℕ → Point δ} {q : Point δ → Point δ}
-  {v : Point δ → ℕ → Point δ → Cardinal.{u}} {H : Point δ → Point δ → ℕ}
-  {h : Point δ → ℕ}
-  {M : Point δ → ℕ}
-  {g : Point δ → ℕ}
+  {v : Point δ → ℕ → Point δ → Cardinal.{u}} {H : Point δ → Point δ → ℕ} {h : Point δ → ℕ}
   {P : Ideal (Point δ × ℕ)}
 
 theorem LowCutAssembly.proper_capped_iff (z : LowCutAssembly k S i R e x v H q)
@@ -209,28 +190,9 @@ theorem LowCutAssembly.proper_capped_iff (z : LowCutAssembly k S i R e x v H q)
   exact forall_congr' fun V => forall_congr' fun hv => forall_congr' fun hv' =>
     z.capped_iff hr hj he hv (fun _ h' => hv' _ (hle _ h')) (hv' _ hz)
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# One colouring fixed before the two-axis ideal is chosen
+## One colouring fixed before the two-axis ideal is chosen
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν ρ σ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i t : Point δ} {C S : Set (Point δ)} {K U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a d : ℕ}
-  {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}} {L : Ideal (ULift.{u} ℕ)}
-  {V : ULift.{u} ℕ → Ideal (Point δ)}
-  {f : ℕ → Point δ} {b : ℕ → Cardinal.{u}} {m n R : ℕ}
-  {x : Point δ → ℕ → Point δ} {q : Point δ → Point δ}
-  {v : Point δ → ℕ → Point δ → Cardinal.{u}} {H : Point δ → Point δ → ℕ}
-  {h : Point δ → ℕ}
-  {M : Point δ → ℕ}
-  {g : Point δ → ℕ}
-  {P : Ideal (Point δ × ℕ)}
 
 noncomputable section
 
@@ -274,28 +236,9 @@ theorem LowCutAssembly.colour (z : LowCutAssembly k S i R e x v H q)
   rw [hm.1,Function.leftInverse_invFun y.increasing.injective _,Nat.unpair_pair]
   exact congrArg (fun n => (j,n)) (min_eq_left (hm.2.le.trans (Nat.le_succ _)))
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Every allowed two-axis law has an exact lift
+## Every allowed two-axis law has an exact lift
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν ρ σ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i t : Point δ} {C S : Set (Point δ)} {K U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a d : ℕ}
-  {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}} {L : Ideal (ULift.{u} ℕ)}
-  {V : ULift.{u} ℕ → Ideal (Point δ)}
-  {f : ℕ → Point δ} {b : ℕ → Cardinal.{u}} {m n R : ℕ}
-  {x : Point δ → ℕ → Point δ} {q : Point δ → Point δ}
-  {v : Point δ → ℕ → Point δ → Cardinal.{u}} {H : Point δ → Point δ → ℕ}
-  {h : Point δ → ℕ}
-  {M : Point δ → ℕ}
-  {g : Point δ → ℕ}
-  {P : Ideal (Point δ × ℕ)}
 
 /-- The paired projection constraint is literal equality of ideals.
 We impose no independence between the two axes. -/
@@ -318,28 +261,9 @@ theorem LowCutAssembly.colour_lift (z : LowCutAssembly k S i R e x v H q)
     (show P.Eventually fun p => (innerCutLaw x p.1).Small A from hA)
     fun p h' => ownerSlice_le x p A h'
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Read assigned heights via the literal paired projection
+## Read assigned heights via the literal paired projection
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν ρ σ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i t : Point δ} {C S : Set (Point δ)} {K U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a d : ℕ}
-  {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}} {L : Ideal (ULift.{u} ℕ)}
-  {V : ULift.{u} ℕ → Ideal (Point δ)}
-  {f : ℕ → Point δ} {b : ℕ → Cardinal.{u}} {m n R : ℕ}
-  {x : Point δ → ℕ → Point δ} {q : Point δ → Point δ}
-  {v : Point δ → ℕ → Point δ → Cardinal.{u}} {H : Point δ → Point δ → ℕ}
-  {h : Point δ → ℕ}
-  {M : Point δ → ℕ}
-  {g : Point δ → ℕ}
-  {P : Ideal (Point δ × ℕ)}
 
 theorem CutRowData.paired_iff (hr : CutRowData k μ G C)
     (hu : U.IsProper) (q : Point δ → Point δ) (h : Point δ → ℕ) :
@@ -355,28 +279,9 @@ theorem CutRowData.paired_iff (hr : CutRowData k μ G C)
   exact (hr.system.readout_iff ha hp hp (hu.pushforward p) r).trans
     (hr.system.readout_iff ha hp hi hu (r ∘ p)).symm
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# One and the same low table for every original two-axis input
+## One and the same low table for every original two-axis input
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν ρ σ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i t : Point δ} {C S : Set (Point δ)} {K U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a d : ℕ}
-  {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}} {L : Ideal (ULift.{u} ℕ)}
-  {V : ULift.{u} ℕ → Ideal (Point δ)}
-  {f : ℕ → Point δ} {b : ℕ → Cardinal.{u}} {m n R : ℕ}
-  {x : Point δ → ℕ → Point δ} {q : Point δ → Point δ}
-  {v : Point δ → ℕ → Point δ → Cardinal.{u}} {H : Point δ → Point δ → ℕ}
-  {h : Point δ → ℕ}
-  {M : Point δ → ℕ}
-  {g : Point δ → ℕ}
-  {P : Ideal (Point δ × ℕ)}
 
 /-- The low reader is fixed before choosing P. The projected equality
 holds for all proper P and the cofinality equivalence also holds for
@@ -394,28 +299,9 @@ theorem LowCutAssembly.paired_tcf (z : LowCutAssembly k S i R e x v H q)
   exact h'.trans (z.proper_capped_iff hr (hp.pushforward _) he hu hle
     (U.eventually_of_forall fun _ => min_le_right _ _))
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# One low reader reflects the exact spectrum in every prescribed outer cone
+## One low reader reflects the exact spectrum in every prescribed outer cone
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν ρ σ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i t : Point δ} {C S : Set (Point δ)} {K U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a d : ℕ}
-  {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}} {L : Ideal (ULift.{u} ℕ)}
-  {V : ULift.{u} ℕ → Ideal (Point δ)}
-  {f : ℕ → Point δ} {b : ℕ → Cardinal.{u}} {m n R : ℕ}
-  {x : Point δ → ℕ → Point δ} {q : Point δ → Point δ}
-  {v : Point δ → ℕ → Point δ → Cardinal.{u}} {H : Point δ → Point δ → ℕ}
-  {h : Point δ → ℕ}
-  {M : Point δ → ℕ}
-  {g : Point δ → ℕ}
-  {P : Ideal (Point δ × ℕ)}
 
 /-- At every prescribed outer ideal the spectrum is not merely included
 in the spectrum of the low table: the projected law reads back every
@@ -442,28 +328,9 @@ theorem LowCutAssembly.reader_spectrum (z : LowCutAssembly k S i R e x v H q)
   exact ⟨U.pushforward (fun l => (q l,a l)),hu.pushforward _,
     (z.split hj he).project_le hle, (hr.paired_iff hu q a).mpr (hh.mpr ht)⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Universal strict lowering of a whole two-axis true-cofinality problem
+## Universal strict lowering of a whole two-axis true-cofinality problem
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν ρ σ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i t : Point δ} {C S : Set (Point δ)} {K U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a d : ℕ}
-  {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}} {L : Ideal (ULift.{u} ℕ)}
-  {V : ULift.{u} ℕ → Ideal (Point δ)}
-  {f : ℕ → Point δ} {b : ℕ → Cardinal.{u}} {m n R : ℕ}
-  {x : Point δ → ℕ → Point δ} {q : Point δ → Point δ}
-  {v : Point δ → ℕ → Point δ → Cardinal.{u}} {H : Point δ → Point δ → ℕ}
-  {h : Point δ → ℕ}
-  {M : Point δ → ℕ}
-  {g : Point δ → ℕ}
-  {P : Ideal (Point δ × ℕ)}
 
 theorem LowCutAssembly.universal_reader (z : LowCutAssembly k S i R e x v H q)
     (hr : CutRowData k μ G C) :
@@ -488,5 +355,7 @@ theorem LowCutAssembly.universal_reader (z : LowCutAssembly k S i R e x v H q)
   intro m
   exact hle _ (((V.pushforward Prod.fst).fubini (innerCutLaw x)).eventually_mono
     (z.owner_floor hr.strict he m) fun l h' => h' (a l) (min_le_right _ _))
+
+end
 
 end InfinitaryCombinatorics.PCF

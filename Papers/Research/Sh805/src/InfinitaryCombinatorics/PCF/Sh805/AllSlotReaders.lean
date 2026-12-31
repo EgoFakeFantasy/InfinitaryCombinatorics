@@ -8,19 +8,12 @@ namespace InfinitaryCombinatorics.PCF
 open Cardinal Set PcfProject
 universe u
 
-variable {δ μ τ ν ρ σ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i t : Point δ} {C S : Set (Point δ)} {K U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a d : ℕ}
-  {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}} {L : Ideal (ULift.{u} ℕ)}
-  {V : ULift.{u} ℕ → Ideal (Point δ)}
-  {f : ℕ → Point δ} {b : ℕ → Cardinal.{u}} {m n R : ℕ}
+variable {δ μ τ ν ρ : Cardinal.{u}} {k : Point δ → Cardinal.{u}} {i : Point δ}
+  {C S : Set (Point δ)} {K U : Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
+  {a : ℕ} {e : ℕ → Point δ} {V : ULift.{u} ℕ → Ideal (Point δ)} {f : ℕ → Point δ} {m n R : ℕ}
   {x : Point δ → ℕ → Point δ} {q : Point δ → Point δ}
   {v : Point δ → ℕ → Point δ → Cardinal.{u}} {H : Point δ → Point δ → ℕ}
-  {h : Point δ → ℕ}
-  {M : Point δ → ℕ}
-  {g : Point δ → ℕ}
-  {P : Ideal (Point δ × ℕ)}
-  {y : ℕ → Point δ → Cardinal.{u}} {A : Point δ → ℕ}
+  {h M g : Point δ → ℕ} {y : ℕ → Point δ → Cardinal.{u}} {A : Point δ → ℕ}
 
 def clipCut (y : ℕ → Point δ → Cardinal.{u}) (A : Point δ → ℕ)
     (r : ℕ) (l : Point δ) : Cardinal.{u} := y (min r (A l)) l
@@ -46,29 +39,9 @@ theorem LowCutLayer.clip_rows (p : LowCutLayer k S i R e y A) :
     (true_length_regular (p.rows.regular r) hj (p.rows.actual r)) (p.clip_eq r)
     (p.rows.actual r)
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Identical scale and identical proper cuts after normalization
+## Identical scale and identical proper cuts after normalization
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν ρ σ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i t : Point δ} {C S : Set (Point δ)} {K U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a d : ℕ}
-  {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}} {L : Ideal (ULift.{u} ℕ)}
-  {V : ULift.{u} ℕ → Ideal (Point δ)}
-  {f : ℕ → Point δ} {b : ℕ → Cardinal.{u}} {m n R : ℕ}
-  {x : Point δ → ℕ → Point δ} {q : Point δ → Point δ}
-  {v : Point δ → ℕ → Point δ → Cardinal.{u}} {H : Point δ → Point δ → ℕ}
-  {h : Point δ → ℕ}
-  {M : Point δ → ℕ}
-  {g : Point δ → ℕ}
-  {P : Ideal (Point δ × ℕ)}
-  {y : ℕ → Point δ → Cardinal.{u}} {A : Point δ → ℕ}
 
 /-- Choose a full family of representatives on the initially supplied
 scale; the new family changes each of the same cuts only on a small set. -/
@@ -83,29 +56,9 @@ theorem normalized_cut_reps {Y : Point δ → Cardinal.{u}} {s : Point τ → Se
       congrArg (fun n => f n l) (min_eq_left h'.le).symm
   exact ⟨fun r => OrdinalProduct.ExactUpper.congr (ht r) (he r),he⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Normalized representatives still form an authentic low layer
+## Normalized representatives still form an authentic low layer
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν ρ σ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i t : Point δ} {C S : Set (Point δ)} {K U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a d : ℕ}
-  {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}} {L : Ideal (ULift.{u} ℕ)}
-  {V : ULift.{u} ℕ → Ideal (Point δ)}
-  {f : ℕ → Point δ} {b : ℕ → Cardinal.{u}} {m n R : ℕ}
-  {x : Point δ → ℕ → Point δ} {q : Point δ → Point δ}
-  {v : Point δ → ℕ → Point δ → Cardinal.{u}} {H : Point δ → Point δ → ℕ}
-  {h : Point δ → ℕ}
-  {M : Point δ → ℕ}
-  {g : Point δ → ℕ}
-  {P : Ideal (Point δ × ℕ)}
-  {y : ℕ → Point δ → Cardinal.{u}} {A : Point δ → ℕ}
 
 theorem LowCutLayer.normalized (p : LowCutLayer k S i R e y A) :
     LowCutLayer k S i R e (clipCut y A) A := by
@@ -125,29 +78,9 @@ theorem LowCutLayer.normalized (p : LowCutLayer k S i R e y A) :
   funext l
   exact congrFun (hf (min r (A l))).2.2 l
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# A simultaneous assembly on the very same inner and outer ladders
+## A simultaneous assembly on the very same inner and outer ladders
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν ρ σ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i t : Point δ} {C S : Set (Point δ)} {K U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a d : ℕ}
-  {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}} {L : Ideal (ULift.{u} ℕ)}
-  {V : ULift.{u} ℕ → Ideal (Point δ)}
-  {f : ℕ → Point δ} {b : ℕ → Cardinal.{u}} {m n R : ℕ}
-  {x : Point δ → ℕ → Point δ} {q : Point δ → Point δ}
-  {v : Point δ → ℕ → Point δ → Cardinal.{u}} {H : Point δ → Point δ → ℕ}
-  {h : Point δ → ℕ}
-  {M : Point δ → ℕ}
-  {g : Point δ → ℕ}
-  {P : Ideal (Point δ × ℕ)}
-  {y : ℕ → Point δ → Cardinal.{u}} {A : Point δ → ℕ}
 
 theorem LowCutAssembly.normalized (z : LowCutAssembly k S i R e x v H q) :
     LowCutAssembly k S i R e x (fun j => clipCut (v j) (H j)) H q :=
@@ -168,29 +101,9 @@ theorem widthProfile_clip :
   funext l
   exact cutProfile_clip _ _
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Genuine signed address tests agree through ownerwise truncation
+## Genuine signed address tests agree through ownerwise truncation
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν ρ σ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i t : Point δ} {C S : Set (Point δ)} {K U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a d : ℕ}
-  {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}} {L : Ideal (ULift.{u} ℕ)}
-  {V : ULift.{u} ℕ → Ideal (Point δ)}
-  {f : ℕ → Point δ} {b : ℕ → Cardinal.{u}} {m n R : ℕ}
-  {x : Point δ → ℕ → Point δ} {q : Point δ → Point δ}
-  {v : Point δ → ℕ → Point δ → Cardinal.{u}} {H : Point δ → Point δ → ℕ}
-  {h : Point δ → ℕ}
-  {M : Point δ → ℕ}
-  {g : Point δ → ℕ}
-  {P : Ideal (Point δ × ℕ)}
-  {y : ℕ → Point δ → Cardinal.{u}} {A : Point δ → ℕ}
 
 theorem LowCutAssembly.cap_above (z : LowCutAssembly k S i R e x v H q)
     (he : ((Ideal.finiteSet ℕ).pushforward e).Le K) (M : Point δ → ℕ) :
@@ -224,29 +137,9 @@ theorem LowCutAssembly.clip_test (z : LowCutAssembly k S i R e x v H q)
     exact (hM (q l) (q l) rfl (R + r) (by omega)).trans
       (hM (q l) (q l) rfl (R + H (q l) l) (by omega)).symm
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Truncating a raw address preserves true cofinality without changing the law
+## Truncating a raw address preserves true cofinality without changing the law
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν ρ σ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i t : Point δ} {C S : Set (Point δ)} {K U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a d : ℕ}
-  {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}} {L : Ideal (ULift.{u} ℕ)}
-  {V : ULift.{u} ℕ → Ideal (Point δ)}
-  {f : ℕ → Point δ} {b : ℕ → Cardinal.{u}} {m n R : ℕ}
-  {x : Point δ → ℕ → Point δ} {q : Point δ → Point δ}
-  {v : Point δ → ℕ → Point δ → Cardinal.{u}} {H : Point δ → Point δ → ℕ}
-  {h : Point δ → ℕ}
-  {M : Point δ → ℕ}
-  {g : Point δ → ℕ}
-  {P : Ideal (Point δ × ℕ)}
-  {y : ℕ → Point δ → Cardinal.{u}} {A : Point δ → ℕ}
 
 theorem LowCutAssembly.clip_iff (z : LowCutAssembly k S i R e x v H q)
     (hr : CutRowData k μ G C)
@@ -276,29 +169,9 @@ theorem LowCutAssembly.clip_iff (z : LowCutAssembly k S i R e x v H q)
     fun ξ hξ => U.eventually_mono (U.eventually_and (h' ξ) (hh.2 ξ hξ))
       fun _ hl ht => hl.2 (hl.1.mp ht)⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Unrestricted height sections on arbitrary extensions with exact cut representatives
+## Unrestricted height sections on arbitrary extensions with exact cut representatives
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν ρ σ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i t : Point δ} {C S : Set (Point δ)} {K U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a d : ℕ}
-  {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}} {L : Ideal (ULift.{u} ℕ)}
-  {V : ULift.{u} ℕ → Ideal (Point δ)}
-  {f : ℕ → Point δ} {b : ℕ → Cardinal.{u}} {m n R : ℕ}
-  {x : Point δ → ℕ → Point δ} {q : Point δ → Point δ}
-  {v : Point δ → ℕ → Point δ → Cardinal.{u}} {H : Point δ → Point δ → ℕ}
-  {h : Point δ → ℕ}
-  {M : Point δ → ℕ}
-  {g : Point δ → ℕ}
-  {P : Ideal (Point δ × ℕ)}
-  {y : ℕ → Point δ → Cardinal.{u}} {A : Point δ → ℕ}
 
 /-- Fix the representatives once, before choosing the outer ideal, the
 extension and the height. There is no guard on the height. -/
