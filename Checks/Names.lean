@@ -1,4 +1,10 @@
 import Checks.Names.CHBracket
+import Checks.Names.Constructible
+import Checks.Names.Forcing
+import Checks.Names.Ideals
+import Checks.Names.MAD
+import Checks.Names.PCF
+import Checks.Names.Principles
 import Checks.Names.RandomColumn
 import Checks.Names.RandomExtension
 import Checks.Names.UniversalNull
@@ -16,6 +22,15 @@ def required : Array Lean.Name :=
   bracket ++
   nullModels ++
   randomColumns ++
-  randomExtensions
+  randomExtensions ++
+  nullTransfer ++
+  constructible ++
+  constructibleBridge ++
+  principles ++
+  pcf ++
+  topology ++
+  mad ++
+  ideals ++
+  forcing
 
 end Checks.Names
