@@ -13,14 +13,13 @@ open InfinitaryCombinatorics.CountableSupport.Values
 
 open Characteristics
 
-variable {M : Structure.{1}} (I : kpair_convention_l.Interpretation M) in
+variable {M : Structure.{1}} (I : kpair_convention_l.Interpretation M)
 set_predicate SeparatedValues_d / separatedValues_m (w k c P) in M using I :=
   ⟪stemBase_sat_l(w,k,c,P) ∧ nextCard_sat_l(k,c) ∧
     boundAt_sat_l(w,k) ∧ pAt_sat_l(w,k) ∧ hAt_sat_l(w,k) ∧
     ultraAt_sat_l(w,c) ∧ indepAt_sat_l(w,c) ∧ diffBound_sat_l(w,c) ∧
     diffDom_sat_l(w,c) ∧ antiAll_sat_l(w,c)⟫
 
-variable {M : Structure.{1}} (I : kpair_convention_l.Interpretation M) in
 set_predicate SeparatedTwo_d / separatedTwo_m () bound in M using I :=
   ⟪∃ w k c P, separatedValues_sat_l(w,k,c,P)⟫
 
