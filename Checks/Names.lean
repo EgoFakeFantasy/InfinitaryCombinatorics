@@ -1,3 +1,4 @@
+import Checks.Names.CHBracket
 import JensenMorassTwoNames
 import JensenPrincipleNames
 
@@ -8,6 +9,7 @@ namespace Checks.Names
 def required : Array Lean.Name :=
   morassTwoBridge ++
   principleBridge ++
-  jointPrinciples
+  jointPrinciples ++
+  bracket
 
 end Checks.Names
