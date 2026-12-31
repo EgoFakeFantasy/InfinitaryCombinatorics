@@ -33,7 +33,7 @@ theorem regularClosed_iff_nat_closure (ha : ∀ a ∈ A, a.Infinite) :
           (show nat n ∈ S from interior_subset m)))
       apply (point_mem_closure_iff (s := nat ⁻¹' S) a).2
       have oi : IsOpen (interior S) := isOpen_interior
-      apply ((ha _ a.property).diff (oi a m)).mono
+      apply ((ha _ a.property).sdiff (oi a m)).mono
       intro n hn
       have m' : nat n ∈ interior S := not_not.mp fun bad => hn.2 ⟨hn.1,bad⟩
       exact ⟨(show nat n ∈ S from interior_subset m'),hn.1⟩
@@ -44,31 +44,6 @@ theorem regularClosed_iff_nat_closure (ha : ∀ a ∈ A, a.Infinite) :
       cases eq
     exact Subset.antisymm (closure_mono (interior_maximal subset_closure ho))
       (closure_minimal interior_subset isClosed_closure)
-
-theorem clopen_between_partitioned (hs : IsClosed S) (ht : IsClosed T) (hd : Disjoint S T)
-    {D : Set ℕ} (hD : Partitions (point ⁻¹' S) D) :
-    ∃ U, IsClopen U ∧ S ⊆ U ∧ T ⊆ Uᶜ := by
-  let E := (D ∪ nat ⁻¹' S) \ (nat ⁻¹' T)
-  refine ⟨region (point ⁻¹' S) E,region_clopen_iff.mpr ⟨?_,?_⟩,?_,?_⟩
-  · intro a ha
-    have hf := ht.isOpen_compl a (Set.disjoint_left.mp hd ha)
-    apply ((hD.1 a ha).union hf).subset
-    rintro n ⟨hn,he⟩
-    by_cases m : n ∈ D
-    · exact Or.inr ⟨hn,fun hn' => he ⟨Or.inl m,hn'⟩⟩
-    · exact Or.inl ⟨hn,m⟩
-  · intro a ha
-    have hf := hs.isOpen_compl a ha
-    apply ((hD.2 a ha).union hf).subset
-    rintro n ⟨hn,(m|m),_⟩
-    · exact Or.inl ⟨hn,m⟩
-    · exact Or.inr ⟨hn,fun hn' => hn' m⟩
-  · rintro (n|a) h
-    · exact ⟨Or.inr h,Set.disjoint_left.mp hd h⟩
-    · exact h
-  · rintro (n|a) h he
-    · exact he.2 h
-    · exact Set.disjoint_left.mp hd he h
 
 theorem almostNormal_iff (ha : ∀ a ∈ A, a.Infinite) :
     AlmostNormal A ↔ ∀ C : Set ℕ, ∃ D, Partitions (selected A C) D := by

@@ -40,6 +40,20 @@ theorem SpectralExpansionBound.transfer (h : SpectralExpansionBound a b B)
   exact (hu.small_iff_not_eventually _).mp hn
     (U.eventually_mono (U.eventually_and hs he) fun i hi => ⟨p i,hi.1,hi.2⟩)
 
+/-- 逐行判别生成元。扩张界保证该行在标签的后继处小，
+因此只需排除在其补集上仍能实现同一标签的超滤子。 -/
+theorem SpectralExpansionBound.generates_iff (bound : SpectralExpansionBound a b B)
+    (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i)
+    {x : X} (hx : Possible a (b x)) :
+    Generates a (b x) (B x) ↔ ¬ OnSupport a (B x)ᶜ (b x) := by
+  refine ⟨fun g => g.not_on_compl hr hp, fun hit => ?_⟩
+  obtain ⟨T, ht, ex⟩ := bound _ hx
+  apply generator_of_ultra hr hp ((belowIdeal a _).subset_small ex ?_)
+  · intro U hu hc bad
+    exact hit ⟨U, hu, fun sm => hu.not_small_and_compl_small _ ⟨bad, sm⟩, hc⟩
+  obtain ⟨_, U, hu, hc⟩ := hx
+  exact fun _ e => ⟨x, ⟨U, hu, ultra_generator hr hp ht hu hc, hc⟩, e⟩
+
 /-- The testing support may live on a different domain. Only the chosen
 labels on that support have to occur in the test product. -/
 theorem SpectralTransfer.cross_small {J : Type u} {c : J → Cardinal.{u}}

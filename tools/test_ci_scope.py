@@ -9,6 +9,7 @@ from check_bridge import scoped_audit
 class ScopeTest(unittest.TestCase):
     def test_project_boundaries(self):
         cases = [
+            (["Jensen/Jensen.lean"], ("constructible", True, False, True)),
             (["Jensen/Row.lean"], ("constructible", True, False, False)),
             (["Forcing/CountableSupport/R.lean"], ("boolean", False, True, False)),
             (["Principles/Suslin/Line.lean"], ("sources", False, False, True)),

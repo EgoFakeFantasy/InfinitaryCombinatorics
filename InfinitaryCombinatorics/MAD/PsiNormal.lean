@@ -45,18 +45,17 @@ theorem Partitions.traces (ha : ADFamily A) (h : Partitions B D) :
     exact hi ((h.2 _ hn).subset fun _ hx => ⟨hx.2,hx.1⟩)
   · rintro ⟨a,hm,rfl⟩
     refine ⟨a.property,?_⟩
-    apply ((ha.1 _ a.property).diff (h.1 a hm)).mono
+    apply ((ha.1 _ a.property).sdiff (h.1 a hm)).mono
     exact fun _ hx => ⟨Classical.byContradiction fun hn => hx.2 ⟨hx.1,hn⟩,hx.1⟩
 
-/-- A separator on the nonisolated points can be corrected on isolated
-points to separate any two given closed sets, still by a clopen set. -/
-theorem clopen_between (h : ∀ B : Set A, ∃ D, Partitions B D)
-    {S T : Set (PsiSpace A)} (hs : IsClosed S) (ht : IsClosed T) (hd : Disjoint S T) :
+/-- 只需把第一个闭集中的非孤立点分出来。再在孤立点上补入 S、删去 T，
+即可得到分离这两个闭集的开闭集。 -/
+theorem clopen_between_partitioned {S T : Set (PsiSpace A)}
+    (hs : IsClosed S) (ht : IsClosed T) (hd : Disjoint S T)
+    {D : Set ℕ} (hD : Partitions (point ⁻¹' S) D) :
     ∃ U, IsClopen U ∧ S ⊆ U ∧ T ⊆ Uᶜ := by
-  let B := point ⁻¹' S
-  obtain ⟨D,hD⟩ := h B
   let E := (D ∪ nat ⁻¹' S) \ (nat ⁻¹' T)
-  refine ⟨region B E,region_clopen_iff.mpr ⟨?_,?_⟩,?_,?_⟩
+  refine ⟨region (point ⁻¹' S) E,region_clopen_iff.mpr ⟨?_,?_⟩,?_,?_⟩
   · intro a ha
     have hf := ht.isOpen_compl a (Set.disjoint_left.mp hd ha)
     apply ((hD.1 a ha).union hf).subset
@@ -76,6 +75,12 @@ theorem clopen_between (h : ∀ B : Set A, ∃ D, Partitions B D)
   · rintro (n|a) h he
     · exact he.2 h
     · exact Set.disjoint_left.mp hd he h
+
+theorem clopen_between (h : ∀ B : Set A, ∃ D, Partitions B D)
+    {S T : Set (PsiSpace A)} (hs : IsClosed S) (ht : IsClosed T) (hd : Disjoint S T) :
+    ∃ U, IsClopen U ∧ S ⊆ U ∧ T ⊆ Uᶜ := by
+  obtain ⟨D, hD⟩ := h (point ⁻¹' S)
+  exact clopen_between_partitioned hs ht hd hD
 
 theorem normal_iff_partitioners :
     NormalSpace (PsiSpace A) ↔ ∀ B : Set A, ∃ D, Partitions B D := by
@@ -121,7 +126,7 @@ theorem Partitions.local_positive (ha : ADFamily A) (h : Partitions B D)
   apply hb
   refine ((ideal_traces_finite ha small).preimage Subtype.val_injective.injOn).subset ?_
   intro a hm
-  refine ⟨a.property,((hit a hm).diff (h.1 _ hm)).mono ?_⟩
+  refine ⟨a.property,((hit a hm).sdiff (h.1 _ hm)).mono ?_⟩
   intro n hn
   exact ⟨⟨hn.1.1,Classical.byContradiction fun h => hn.2 ⟨hn.1.2,h⟩⟩,hn.1.2⟩
 
