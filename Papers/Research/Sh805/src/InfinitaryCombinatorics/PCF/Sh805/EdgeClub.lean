@@ -11,8 +11,12 @@ namespace InfinitaryCombinatorics.PCF
 open Cardinal Set PcfProject
 universe u
 
-variable {δ μ τ ν θ χ ξ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i : Point δ} {C : Set (Point δ)} {U : Ideal (Point δ)}
+variable {δ μ : Cardinal.{u}}
+
+section
+
+variable {τ ν θ χ ξ : Cardinal.{u}} {k : Point δ → Cardinal.{u}} {i : Point δ}
+  {C : Set (Point δ)} {U : Ideal (Point δ)}
 
 theorem intermediate_omegaStep (hχ : χ < ξ) (hl : Order.IsSuccLimit ξ)
     (m : ℕ) (hm : ξ ≤ omegaStep^[m] χ) :
@@ -43,22 +47,13 @@ theorem omegaStep_cof_eq (hχ : ℵ₀ ≤ χ) :
   exact le_antisymm (by simpa only [mk_uLift,mk_nat,lift_aleph0] using hb.cof_le)
     (isRegular_cof (isSuccLimit_ord hs)).aleph0_le
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# The limit of the actual missing-height labels
+## The limit of the actual missing-height labels
 
 The labels are indexed by the cofinality of the missing cut, not
 by the cofinality of all height graphs. Their limit below the cap
 forces that index to be countable.
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν θ χ ξ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i : Point δ} {C : Set (Point δ)} {U : Ideal (Point δ)}
 
 theorem height_labels_in_blocks {b : Point θ → Cardinal.{u}}
     (hθ : θ.IsRegular) (ht : τ.IsRegular) (hk : ℵ₀ ≤ χ)
@@ -111,22 +106,13 @@ theorem Factors.edge_representation {b : Point θ → Cardinal.{u}}
     hb.regular hb.below hj (complete_aleph0 _)
     (fun ρ hρ => tail_eventually_iff.mpr (hb.tend ρ hρ)) ht h
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# A nonstandard boundary inside the square has an unnamed ω-limit
+## A nonstandard boundary inside the square has an unnamed ω-limit
 
 The heights are read by the given U. Both the actual strictly
 increasing sequence of cofinalities and its true tail product are
 retained; the intermediate limit cannot be a prescribed ω-block.
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν θ χ ξ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i : Point δ} {C : Set (Point δ)} {U : Ideal (Point δ)}
 
 /-- An ordered cofinal sequence of misses with a true tail product.
 Its label limit sits at a block endpoint missing from the *entire*
@@ -175,21 +161,12 @@ theorem CutLaw.unnamed_edge (h : CutLaw C i U)
     fun x => ⟨hl x,(hv x).1,ht x⟩,hfull⟩
   exact Nat.pos_of_ne_zero (fun ez => hi' i (by simpa [ez] using he.symm))
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# A genuine fixed-row transpose skips the whole ω² interval
+## A genuine fixed-row transpose skips the whole ω² interval
 
 The escape condition for a fixed site excludes every site in its
 ω-block. We need only finitely many such exclusions at a time.
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν θ χ ξ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i : Point δ} {C : Set (Point δ)} {U : Ideal (Point δ)}
 
 theorem FiniteRowTranspose.past (h : FiniteRowTranspose k U τ)
     (hχ : ℵ₀ ≤ χ)
@@ -226,22 +203,13 @@ theorem FiniteRowTranspose.past (h : FiniteRowTranspose k U τ)
   exact (hr _ (le_max_right _ _) j hj).trans_lt
     (((lt_finStep_succ _ _).trans_eq hj).trans hlt)
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# A genuine last miss or an unnamed intermediate block
+## A genuine last miss or an unnamed intermediate block
 
 Every height test below is on the original ultrafilter. In particular
 a last miss gives equality at *every* strictly higher height, not only
 at the adjacent successor. No selectivity assumption is made.
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν θ χ ξ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i : Point δ} {C : Set (Point δ)} {U : Ideal (Point δ)}
 
 def SameLawLast (k : Point δ → Cardinal.{u}) (U : Ideal (Point δ))
     (χ τ : Cardinal.{u}) : Prop :=
@@ -300,20 +268,19 @@ theorem CutLaw.last_of_double (h : CutLaw C i U)
   subst l
   exact (hx.not_ge (hm.trans_eq he.symm)).elim
 
-end InfinitaryCombinatorics.PCF
+end
 
 /-!
-# The same-law edge at stationary terminal failures
+## The same-law edge at stationary terminal failures
 
 This implication uses the original quantifiers in the premise.
 Only a bad value in the low branch is assigned the edge alternative;
 larger escapes are not excluded.
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-variable {δ μ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
+section
+
+variable {k : Point δ → Cardinal.{u}}
 
 theorem FiniteRowClub.stationary_edge_of_failure (hf : FiniteRowClub k μ)
     (hm : μ.IsSingular) (hd : δ.IsRegular) (hu : ℵ₀ < δ)
@@ -360,5 +327,7 @@ theorem FiniteRowClub.stationary_edge_of_failure (hf : FiniteRowClub k μ)
   obtain ⟨m,hml⟩ := regular_below_square hreg ((h0 i).trans_lt hlt) hs'
   exact (hU.same_law_edge h0 hp hc hg hx hs hw hr' ht hτ hn hml).imp_right
     (fun he' => ⟨m,hml,he'⟩)
+
+end
 
 end InfinitaryCombinatorics.PCF

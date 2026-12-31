@@ -49,21 +49,15 @@ theorem SplitLaw.ultra_refinement {I X : Type u} {L : Ideal I} {K : Ideal X}
   intro x hx
   exact or_iff_not_imp_left.mpr fun hn hiff => hn (hiff.mp hx)
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Disjoint forward gaps selected before any owner law
+## Disjoint forward gaps selected before any owner law
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
+section
 
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {C S E : Set (Point δ)} {J U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {d : ℕ}
-  {V : Point δ → Ideal (Point δ)} {q y : Point δ → Point δ}
-  {r : Point δ → ℕ} {i j : Point δ}
+variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}} {C S E : Set (Point δ)}
+  {J U : Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)} {d : ℕ}
+  {V : Point δ → Ideal (Point δ)} {q y : Point δ → Point δ} {r : Point δ → ℕ} {i j : Point δ}
 
 /-- Owners are stationary. Their open right gaps are disjoint.
 The inner laws live in those gaps and reflect all positive heights
@@ -105,21 +99,9 @@ theorem strict_owner_gaps (hd : δ.IsRegular) (hs : PcfProject.Stationary E) :
     (le_of_not_gt fun hj' => hly.not_ge ((hmin j _ he hj').trans hl.le))
     (le_of_not_gt fun hj' => hu.not_ge ((hmin _ _ hj hj').trans hjl.le))
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Actual stationary anchor gaps yield split ultra fibres
+## Actual stationary anchor gaps yield split ultra fibres
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {C S E : Set (Point δ)} {J U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {d : ℕ}
-  {V : Point δ → Ideal (Point δ)} {q y : Point δ → Point δ}
-  {r : Point δ → ℕ} {i j : Point δ}
 
 theorem FiniteRowClub.stationary_gap_relay (hf : FiniteRowClub k μ)
     (hd : δ.IsRegular) (hu : ℵ₀ < δ) (hk : ∀ i, δ < k i)
@@ -160,21 +142,9 @@ theorem OrderedGap.refine (w : OrderedGap k μ G C E d y q V)
     J.Le (U.pushforward q) ∧ U = (U.pushforward q).fubini V :=
   (w.split hj he).ultra_refinement (fun j _ => w.ultra j) hle
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Owner-dependent generator tests, including the terminal address
+## Owner-dependent generator tests, including the terminal address
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {C S E : Set (Point δ)} {J U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {d : ℕ}
-  {V : Point δ → Ideal (Point δ)} {q y : Point δ → Point δ}
-  {r : Point δ → ℕ} {i j : Point δ}
 
 theorem OrderedGap.lift_test (w : OrderedGap k μ G C E d y q V)
     (ha : ∀ j, ℵ₀ ≤ k j)
@@ -224,21 +194,9 @@ theorem OrderedGap.transfer (w : OrderedGap k μ G C E d y q V)
     hle _ (w.pointwise ha hw hG he r (fun _ => τ))
   exact U.eventually_mono (U.eventually_and hp h) fun _ hl => hl.1 hτ hl.2
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Owner values exclude every lower actual generator on a forward gap
+## Owner values exclude every lower actual generator on a forward gap
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {C S E : Set (Point δ)} {J U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {d : ℕ}
-  {V : Point δ → Ideal (Point δ)} {q y : Point δ → Point δ}
-  {r : Point δ → ℕ} {i j : Point δ}
 
 /-- The height at a raw station is the height chosen by its
 owner. Zero is the terminal row; positive numbers are literal
@@ -280,21 +238,9 @@ theorem OrderedGap.common_iff (w : OrderedGap k μ G C E d y q V)
   exact ⟨fun ht' => (h.mp ht').1,fun hh => h.mpr ⟨hh,
     fun _ hlt => w.raw_lower ha hp hw hG he hu hle ht (hlt.trans_le hn) hlt⟩⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Same-law order from the full original row table
+## Same-law order from the full original row table
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {C S E : Set (Point δ)} {J U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {d : ℕ}
-  {V : Point δ → Ideal (Point δ)} {q y : Point δ → Point δ}
-  {r : Point δ → ℕ} {i j : Point δ}
 
 theorem OrderedGap.owner_compare (w : OrderedGap k μ G C E d y q V)
     (ha : ∀ j, ℵ₀ ≤ k j) (hp : ∀ j, #(Point δ) < k j)
@@ -330,21 +276,9 @@ theorem OrderedGap.stations (w : OrderedGap k μ G C E d y q V)
   rw [hl.2.2.2.1]
   exact ⟨hj.1,hl.2.1,hl.2.2.1.trans hy,hl.1,hl.2.2.2.2⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Forward comparison on every actual refinement, before choosing the owner height
+## Forward comparison on every actual refinement, before choosing the owner height
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {C S E : Set (Point δ)} {J U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {d : ℕ}
-  {V : Point δ → Ideal (Point δ)} {q y : Point δ → Point δ}
-  {r : Point δ → ℕ} {i j : Point δ}
 
 /-- A true value fixed on the original owner law persists on
 the projection, and bounds every actual readout on the lifted row
@@ -371,5 +305,7 @@ theorem OrderedGap.ordered (w : OrderedGap k μ G C E d y q V)
   have h := hz.mpr ⟨hp' _ hm,fun x hx => hp' _ (hn x hx)⟩
   exact ⟨h,fun _ => w.owner_compare (r := r) ha hp hw hG he hu hle h,
     w.common_iff (r := r) ha hp hw hG he hu hle h⟩
+
+end
 
 end InfinitaryCombinatorics.PCF

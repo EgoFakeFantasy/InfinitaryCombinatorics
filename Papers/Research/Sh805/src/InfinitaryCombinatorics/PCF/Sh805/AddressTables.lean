@@ -12,15 +12,12 @@ namespace InfinitaryCombinatorics.PCF
 open Cardinal Set PcfProject
 universe u
 
-section LateCutKernel
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {C E D T S : Set (Point δ)}
-  {U V J : Ideal (Point δ)} {P : Point δ → Set (Ideal (Point δ))}
-  {i j : Point δ} {d a b n : ℕ} {hd : δ.IsRegular} {hu : ℵ₀ < δ}
-  {K : Ideal (CutFiber P)} {x : CutFiber P}
-  {L : Type u} {c : Point δ → L} {R : Set (Point δ) → Set (Point δ)}
+variable {δ μ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
+  {G : Cardinal.{u} → Set (Point δ × ℕ)} {C E D T S : Set (Point δ)} {U V : Ideal (Point δ)}
+  {i j : Point δ} {d a n : ℕ} {hd : δ.IsRegular} {hu : ℵ₀ < δ}
   {W : Point δ → Ideal (Point δ)} {s : ℕ → Point δ → Point δ} {l : ℕ}
+
+section LateCutKernel
 
 structure LateCutKernel (k : Point δ → Cardinal.{u}) (E T : Set (Point δ))
     (a : ℕ) (W : Point δ → Ideal (Point δ)) : Prop where
@@ -49,14 +46,6 @@ theorem lateFront.kernel (hd : δ.IsRegular) (hu : ℵ₀ < δ)
 end LateCutKernel
 
 section LateCutFlatten
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {C E D T S : Set (Point δ)}
-  {U V J : Ideal (Point δ)} {P : Point δ → Set (Ideal (Point δ))}
-  {i j : Point δ} {d a b n : ℕ} {hd : δ.IsRegular} {hu : ℵ₀ < δ}
-  {K : Ideal (CutFiber P)} {x : CutFiber P}
-  {L : Type u} {c : Point δ → L} {R : Set (Point δ) → Set (Point δ)}
-  {W : Point δ → Ideal (Point δ)} {s : ℕ → Point δ → Point δ} {l : ℕ}
 
 theorem LateCutKernel.sum (v : LateCutKernel k E T a W) (w : CutLaw T i U) :
     CutLaw E i (U.fubini W) := by
@@ -93,14 +82,6 @@ end LateCutFlatten
 
 section OriginalAddressTable
 
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {C E D T S : Set (Point δ)}
-  {U V J : Ideal (Point δ)} {P : Point δ → Set (Ideal (Point δ))}
-  {i j : Point δ} {d a b n : ℕ} {hd : δ.IsRegular} {hu : ℵ₀ < δ}
-  {K : Ideal (CutFiber P)} {x : CutFiber P}
-  {L : Type u} {c : Point δ → L} {R : Set (Point δ) → Set (Point δ)}
-  {W : Point δ → Ideal (Point δ)} {s : ℕ → Point δ → Point δ} {l : ℕ}
-
 def ActualAddressTable (k : Point δ → Cardinal.{u}) (μ : Cardinal.{u}) (T : Set (Point δ))
     (W : Point δ → Ideal (Point δ)) (s : ℕ → Point δ → Point δ) : Prop :=
   ∀ n j, j ∈ T → ∀ γ < μ, HasTrueCofinality (frame (horizontalRow k (n+1)) (W j))
@@ -128,14 +109,6 @@ theorem LateCutKernel.table (v : LateCutKernel k E T a W)
 end OriginalAddressTable
 
 section OriginalAddressClosure
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {C E D T S : Set (Point δ)}
-  {U V J : Ideal (Point δ)} {P : Point δ → Set (Ideal (Point δ))}
-  {i j : Point δ} {d a b n : ℕ} {hd : δ.IsRegular} {hu : ℵ₀ < δ}
-  {K : Ideal (CutFiber P)} {x : CutFiber P}
-  {L : Type u} {c : Point δ → L} {R : Set (Point δ) → Set (Point δ)}
-  {W : Point δ → Ideal (Point δ)} {s : ℕ → Point δ → Point δ} {l : ℕ}
 
 def ClosedAddresses (s : ℕ → Point δ → Point δ) (i : Point δ) : Prop :=
   ∀ n j, j < i → s n j < i

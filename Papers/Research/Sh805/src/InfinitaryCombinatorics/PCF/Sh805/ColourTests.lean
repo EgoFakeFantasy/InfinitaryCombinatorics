@@ -13,13 +13,11 @@ namespace InfinitaryCombinatorics.PCF
 open Cardinal Set PcfProject
 universe u
 
+variable {δ μ : Cardinal.{u}}
+
 section CountableSiteRows
 
-variable {δ μ τ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {C E : Set (Point δ)} {V : Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {d a n : ℕ} {P : Point δ → Set (Ideal (Point δ))} {K : Ideal (CutFiber P)}
-  {x : CutFiber P} {m : CutFiber P → ℕ}
-  {D : Set (Point δ)}
+variable {n : ℕ}
 
 theorem site_sequence (hj : Order.cof (Iio j) = ℵ₀) :
     ∃ c : ℕ → Point δ, (∀ n, c n < j) ∧ ∀ y < j, ∃ n, y ≤ c n := by
@@ -36,14 +34,14 @@ theorem site_sequence (hj : Order.cof (Iio j) = ℵ₀) :
 
 end CountableSiteRows
 
-section RowColorRanks
+section
 
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {C E D T S : Set (Point δ)}
-  {U V J : Ideal (Point δ)} {P : Point δ → Set (Ideal (Point δ))}
-  {i j : Point δ} {d a b n : ℕ} {hd : δ.IsRegular} {hu : ℵ₀ < δ}
-  {K : Ideal (CutFiber P)} {x : CutFiber P}
-  {L : Type u} {c : Point δ → L} {R : Set (Point δ) → Set (Point δ)}
+variable {k : Point δ → Cardinal.{u}} {G : Cardinal.{u} → Set (Point δ × ℕ)}
+  {C E D T S : Set (Point δ)} {U : Ideal (Point δ)} {P : Point δ → Set (Ideal (Point δ))}
+  {i j : Point δ} {d a n : ℕ} {hd : δ.IsRegular} {hu : ℵ₀ < δ} {x : CutFiber P} {L : Type u}
+  {c : Point δ → L} {R : Set (Point δ) → Set (Point δ)}
+
+section RowColorRanks
 
 def rowColors (c : Point δ → L) (S : Set (Point δ)) : Set L :=
   {t | PcfProject.Stationary {i ∈ S | c i = t}}
@@ -77,13 +75,6 @@ end RowColorRanks
 
 section CutColorFailure
 
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {C E D T S : Set (Point δ)}
-  {U V J : Ideal (Point δ)} {P : Point δ → Set (Ideal (Point δ))}
-  {i j : Point δ} {d a b n : ℕ} {hd : δ.IsRegular} {hu : ℵ₀ < δ}
-  {K : Ideal (CutFiber P)} {x : CutFiber P}
-  {L : Type u} {c : Point δ → L} {R : Set (Point δ) → Set (Point δ)}
-
 theorem CutColorEdge.escape [Fintype L] (hd : δ.IsRegular) (hu : ℵ₀ < δ)
     (hD : IsClub D) (c : Point δ → L)
     (hc : ¬∃ x : CutFiber P, x.site ∈ D ∧ x.law.Eventually (fun j => j ∈ D ∧ c j = c x.site))
@@ -113,13 +104,6 @@ theorem CutColorEdge.escape [Fintype L] (hd : δ.IsRegular) (hu : ℵ₀ < δ)
 end CutColorFailure
 
 section SecondCutDifference
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {C E D T S : Set (Point δ)}
-  {U V J : Ideal (Point δ)} {P : Point δ → Set (Ideal (Point δ))}
-  {i j : Point δ} {d a b n : ℕ} {hd : δ.IsRegular} {hu : ℵ₀ < δ}
-  {K : Ideal (CutFiber P)} {x : CutFiber P}
-  {L : Type u} {c : Point δ → L} {R : Set (Point δ) → Set (Point δ)}
 
 def HasSecondCutDifference (k : Point δ → Cardinal.{u}) (E T : Set (Point δ)) : Prop :=
   ∀ S ⊆ T, PcfProject.Stationary S → PcfProject.Stationary (lateFront k S \ lateFront k E)
@@ -153,5 +137,7 @@ theorem FiniteRowClub.second_difference (hf : FiniteRowClub k μ)
   exact ⟨C,E,G,d,T,h,q,hT,hst,ht⟩
 
 end SecondCutDifference
+
+end
 
 end InfinitaryCombinatorics.PCF

@@ -10,13 +10,12 @@ namespace InfinitaryCombinatorics.PCF
 open Cardinal Set PcfProject
 universe u
 
+variable {δ μ τ : Cardinal.{u}}
+
 section ClubContact
 
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {C E H S T X Y D Z : Set (Point δ)} {J U V : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a m n r d : ℕ}
-  {i p j : Point δ} {P Q : Point δ → Set (Ideal (Point δ))}
-  {𝒜 : Set (Ideal (Point δ))}
+variable {k : Point δ → Cardinal.{u}} {E : Set (Point δ)} {U : Ideal (Point δ)} {a n : ℕ}
+  {i : Point δ}
 
 theorem HighContact.mono (h : a ≤ n) : HighContact k E a i ⊆ HighContact k E n i := by
   rintro U ⟨hu,hcf,τ,ht,hb,hh⟩
@@ -24,13 +23,12 @@ theorem HighContact.mono (h : a ≤ n) : HighContact k E a i ⊆ HighContact k E
 
 end ClubContact
 
-section MovingReadout
+section
 
-variable {δ μ τ : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {C E S T : Set (Point δ)} {V : Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {d a n : ℕ} {P : Point δ → Set (Ideal (Point δ))}
-  {J Y : Type u} {r : Point δ → ℕ} {H : J → Point δ → ℕ}
-  {D : Ideal Y} {ν : J → Cardinal.{u}}
+variable {k : Point δ → Cardinal.{u}} {C E : Set (Point δ)}
+  {G : Cardinal.{u} → Set (Point δ × ℕ)} {d n : ℕ}
+
+section MovingReadout
 
 theorem TracePlateau.small_entry (q : TracePlateau k μ G E d)
     (h : CutRowData k μ G C) (hd : δ.IsRegular) (x : Point δ × ℕ) : rowArray k x < μ := by
@@ -48,12 +46,6 @@ end MovingReadout
 
 section PrescribedClubRead
 
-variable {δ μ τ : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {C E S T : Set (Point δ)} {V : Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {d a n : ℕ} {P : Point δ → Set (Ideal (Point δ))}
-  {J Y : Type u} {r : Point δ → ℕ} {H : J → Point δ → ℕ}
-  {D : Ideal Y} {ν : J → Cardinal.{u}}
-
 theorem CutRowData.pair_small (h : CutRowData k μ G C) :
     #(Point δ × ℕ) ≤ δ := by
   simp only [mk_prod,mk_nat,lift_uzero,lift_aleph0,Point,mk_ord_toType]
@@ -61,12 +53,16 @@ theorem CutRowData.pair_small (h : CutRowData k μ G C) :
 
 end PrescribedClubRead
 
-section CutHatUnion
+end
 
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {C E D T S : Set (Point δ)}
-  {U V J : Ideal (Point δ)} {P : Point δ → Set (Ideal (Point δ))}
-  {i j : Point δ} {d a b n : ℕ} {hd : δ.IsRegular} {hu : ℵ₀ < δ}
+section
+
+variable {ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
+  {G : Cardinal.{u} → Set (Point δ × ℕ)} {C E : Set (Point δ)} {U : Ideal (Point δ)}
+  {P : Point δ → Set (Ideal (Point δ))} {i j : Point δ} {d a n : ℕ} {hd : δ.IsRegular}
+  {hu : ℵ₀ < δ}
+
+section CutHatUnion
 
 def cutHats (k : Point δ → Cardinal.{u}) (G : Cardinal.{u} → Set (Point δ × ℕ))
     (i : Point δ) : Set (Point δ × ℕ) :=
@@ -91,11 +87,6 @@ theorem CutRowData.hats_ceiling (h : CutRowData k μ G C) (hu : U.IsUltrafilterD
 end CutHatUnion
 
 section CutHatLevel
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {C E D T S : Set (Point δ)}
-  {U V J : Ideal (Point δ)} {P : Point δ → Set (Ideal (Point δ))}
-  {i j : Point δ} {d a b n : ℕ} {hd : δ.IsRegular} {hu : ℵ₀ < δ}
 
 theorem CutRowData.short_level (h : CutRowData k μ G C) (q : TracePlateau k μ G E d)
     (hd : δ.IsRegular) (w : CutLaw E i U)
@@ -125,11 +116,6 @@ end CutHatLevel
 
 section CutHatDuality
 
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {C E D T S : Set (Point δ)}
-  {U V J : Ideal (Point δ)} {P : Point δ → Set (Ideal (Point δ))}
-  {i j : Point δ} {d a b n : ℕ} {hd : δ.IsRegular} {hu : ℵ₀ < δ}
-
 theorem CutRowData.jump_hat_iff (h : CutRowData k μ G C)
     (q : TracePlateau k μ G E d) (hd : δ.IsRegular) (w : CutLaw E i U)
     (hn : 0 < n)
@@ -153,11 +139,6 @@ theorem CutRowData.jump_hat_iff (h : CutRowData k μ G C)
 end CutHatDuality
 
 section CutHatContact
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {C E D T S : Set (Point δ)}
-  {U V J : Ideal (Point δ)} {P : Point δ → Set (Ideal (Point δ))}
-  {i j : Point δ} {d a b n : ℕ} {hd : δ.IsRegular} {hu : ℵ₀ < δ}
 
 theorem CutRowData.full_iff (h : CutRowData k μ G C)
     (q : TracePlateau k μ G E d) (hd : δ.IsRegular)
@@ -186,5 +167,7 @@ theorem CutRowData.full_iff (h : CutRowData k μ G C)
     (omegaStep_singular ((h.aleph i).trans (lt_omegaStep _).le)).not_isRegular (he.symm ▸ hτ)
 
 end CutHatContact
+
+end
 
 end InfinitaryCombinatorics.PCF

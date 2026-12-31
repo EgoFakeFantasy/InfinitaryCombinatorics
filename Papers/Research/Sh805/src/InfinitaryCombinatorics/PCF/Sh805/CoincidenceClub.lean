@@ -13,10 +13,13 @@ namespace InfinitaryCombinatorics.PCF
 open Cardinal Set PcfProject
 universe u
 
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i : Point δ} {C E T : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {d e : ℕ} {D : Set (Point δ)}
-  {P : ℕ → Set (Point δ)} {r : ℕ → ℕ}
+variable {δ μ : Cardinal.{u}}
+
+section
+
+variable {τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}} {i : Point δ}
+  {C E : Set (Point δ)} {U : Ideal (Point δ)} {B : Cardinal.{u} → Set (Point δ × ℕ)}
+  {d e : ℕ} {D : Set (Point δ)} {P : ℕ → Set (Point δ)} {r : ℕ → ℕ}
 
 theorem TracePlateau.overshoot (h : TracePlateau k μ B E d)
     (hm : μ.IsSingular) (hu : ℵ₀ < δ) (hk : ∀ j, δ < k j) (hb : ∀ j, k j < μ)
@@ -54,24 +57,15 @@ theorem TracePlateau.overshoot (h : TracePlateau k μ B E d)
     exact fun j hj => (hx j ⟨hj.1.1.1,hj.1.2⟩).finalSeg t hj.2
   exact hl.not_ge (h.lower hm hu hk hb hg hc hB hi hsum (fubini_tcf hr hp V hV ht' hU.ultra ht))
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# From one actual terminal law to systems of escaping laws
+## From one actual terminal law to systems of escaping laws
 
 The overshooting case stays at the same cut. In the undershooting
 case the receiving cuts are large for the original ultrafilter.
 The larger level used to receive them is selected before that law.
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i : Point δ} {C E T : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {d e : ℕ} {D : Set (Point δ)}
-  {P : ℕ → Set (Point δ)} {r : ℕ → ℕ}
+section
 
 variable {f : ℕ → ℕ}
 
@@ -121,26 +115,13 @@ theorem ReceiverTests.lower_sites (h : ReceiverTests k B P r f D)
     hj.2 V (hv.enlarge (hP.mono (hf d)))
   exact ⟨hj.1.1.1,hj.1.1.2,hj.1.2,hj.2,(h j hj.1.1.1 d).resolve_left (fun hh => hh.2 hx)⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# A single refinement for all original tail laws
+## A single refinement for all original tail laws
 
 Both traces and the threshold map are fixed before choosing any
 tail law on the refined club. The level traces come from the
 ambient club, not necessarily from its final refinement.
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i : Point δ} {C E T : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {d e : ℕ} {D : Set (Point δ)}
-  {P : ℕ → Set (Point δ)} {r : ℕ → ℕ}
-
-variable {f : ℕ → ℕ}
 
 def LinkedReceivers (k : Point δ → Cardinal.{u}) (D : Set (Point δ))
     (P : ℕ → Set (Point δ)) (r f : ℕ → ℕ)
@@ -160,10 +141,12 @@ theorem ReceiverData.linked (h : ReceiverData k μ C D B P r f)
     fun hl => h.tests.lower_sites hm hu hk hb hg hc h.system h.levels
       h.enlarged h.limits hi hU ht hl⟩
 
-end InfinitaryCombinatorics.PCF
+end
+
+end
 
 /-!
-# Tying both signs of a missing terminal value to actual high jumps
+## Tying both signs of a missing terminal value to actual high jumps
 
 A structural consequence of failure of Gitik–Schindler–Shelah,
 Sh:805, Theorem 2.7. An overshoot entails high values at the
@@ -172,11 +155,9 @@ original law. No assertion identifies a high value with the
 missing one or places the high value below the ambient singular.
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
+section
 
-variable {δ μ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
+variable {k : Point δ → Cardinal.{u}}
 
 theorem FiniteRowClub.stationary_linked_receivers (hf : FiniteRowClub k μ)
     (hm : μ.IsSingular) (hd : δ.IsRegular) (hu : ℵ₀ < δ)
@@ -206,5 +187,7 @@ theorem FiniteRowClub.stationary_linked_receivers (hf : FiniteRowClub k μ)
     (strictLimitPoints_mono hQ hi)
   exact ⟨hiD,hs,S,hsub.trans hQ,hS,hx,τ,ht,hn,hlt,hmin,U,hU,hτ,
     h.linked hm hu hk hb hg hc hiD (hU.enlarge (hsub.trans hQ)) hτ,hedge,hcase⟩
+
+end
 
 end InfinitaryCombinatorics.PCF

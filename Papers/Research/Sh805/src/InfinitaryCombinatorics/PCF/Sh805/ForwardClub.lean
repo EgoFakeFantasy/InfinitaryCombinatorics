@@ -13,9 +13,12 @@ namespace InfinitaryCombinatorics.PCF
 open Cardinal Set PcfProject
 universe u
 
-variable {δ μ τ ν : Cardinal.{u}} {k a : Point δ → Cardinal.{u}}
-  {i q : Point δ} {C X T Y : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ)}
+variable {δ μ : Cardinal.{u}}
+
+section
+
+variable {τ ν : Cardinal.{u}} {k a : Point δ → Cardinal.{u}} {i q : Point δ}
+  {C X T Y : Set (Point δ)} {U : Ideal (Point δ)} {B : Cardinal.{u} → Set (Point δ)}
 
 theorem AtTail.mono (h : AtTail a C i ν) (hs : C ⊆ X) : AtTail a X i ν := by
   obtain ⟨V,hv,ht⟩ := h
@@ -56,22 +59,12 @@ theorem OnSupport.tailImage_lift (h : OnSupport a (tailImage a C i) ν)
     exact (Ideal.fubini_eventually_iff V W _).mpr
       (V.eventually_of_forall fun l => (hw l).finalSeg j hj)
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Delete all generators over an inactive tail in one step
+## Delete all generators over an inactive tail in one step
 
 Compactness is used in the original product. Simply taking
 the intersection of arbitrarily many large sets would not work.
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k a : Point δ → Cardinal.{u}}
-  {i q : Point δ} {C X T Y : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ)}
 
 /-- Keep away from every higher-address generator, and also from
 the one possible terminal value of an earlier address just above
@@ -114,24 +107,14 @@ theorem pruneSites.excludes (hr : ∀ j, (a j).IsRegular)
   intro t ht' hν
   exact hn (U.subset_small he fun j hj hm => hm.1 t ht' (hν.symm ▸ hj))
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# The actual cut, its kernel, and the forward terminal spectrum
+## The actual cut, its kernel, and the forward terminal spectrum
 
 Start with an actual least illegal label on the trace C and one
 realizing tail law. The kernel X is a large subset of C below
 the cut. Every possible value in its tail image is still realized
 on X. This also keeps the original μ-bound.
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k a : Point δ → Cardinal.{u}}
-  {i q : Point δ} {C X T Y : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ)}
 
 structure TailKernel (a : Point δ → Cardinal.{u}) (C X : Set (Point δ))
     (i : Point δ) (U : Ideal (Point δ)) (τ : Cardinal.{u})
@@ -175,23 +158,13 @@ theorem TailKernel.strict (h : TailKernel a C X i U τ B)
     {j} (hj : j ∈ tailImage a X i) : a j < τ :=
   lt_of_le_of_ne (h.status hj).1 (fun he => h.newLabel ⟨j,he⟩)
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# A rightmost cut for a missing value
+## A rightmost cut for a missing value
 
 Take the least site whose final segment can no longer read τ.
 Every strict interval up to it still reads τ. Neither a choice of
 a normal filter nor a cardinal bound on all of PCF is needed.
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k a : Point δ → Cardinal.{u}}
-  {i q : Point δ} {C X T Y : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ)}
 
 structure RightmostCut (a : Point δ → Cardinal.{u}) (T : Set (Point δ))
     (τ : Cardinal.{u}) (q : Point δ) : Prop where
@@ -232,22 +205,12 @@ theorem RightmostCut.unbounded (h : RightmostCut a T τ q)
   obtain ⟨s,hs,_⟩ := (h.active _ hj).lower hr
   exact ⟨s,hs.1.1,hs.2,hs.1.2⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# A true terminal scale on a cofinal support below a specified cut
+## A true terminal scale on a cofinal support below a specified cut
 
 The underlying sites are unchanged. In particular the scale is for
 the entire bounded ideal on that support, not just an ultrafilter.
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k a : Point δ → Cardinal.{u}}
-  {i q : Point δ} {C X T Y : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ)}
 
 def StableTerminal (k : Point δ → Cardinal.{u}) (Y : Set (Point δ))
     (q : Point δ) (τ : Cardinal.{u}) : Prop :=
@@ -269,23 +232,13 @@ theorem StableTerminal.make (hr : ∀ j, (horizontalRow k 0 j).IsRegular)
     ht V (cutWindow.law hu hl (show Y ⊆ Y ∩ Iio q from fun _ hy => ⟨hy,hs hy⟩)).1
   exact ⟨hs,h,h.1,hp',tcf_of_all_extensions hr hp hp' hv,hv⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Value on the pruned cut
+## Value on the pruned cut
 
 All earlier addresses have terminal label at most the immediate
 successor of the cut. Purging just this one exceptional label
 is necessary: the base singular can itself be an ω-limit.
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k a : Point δ → Cardinal.{u}}
-  {i q : Point δ} {C X T Y : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ)}
 
 theorem TailKernel.on_pruned
     (h : TailKernel (horizontalRow k 0) C X i U τ B)
@@ -335,23 +288,13 @@ theorem TailKernel.isolate
   exact h.on_pruned hc hg hi hs hv (fun _ ht =>
     AtTail.mono ⟨V,hv,ht⟩ inter_subset_left) inter_subset_right
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Prune on the actual rightmost terminal cut
+## Prune on the actual rightmost terminal cut
 
 If no original large set isolates the value, the later support
 is made of actual terminal cofinalities from the first cut.
 The name and the realizing law are not interchangeable.
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k a : Point δ → Cardinal.{u}}
-  {i q : Point δ} {C X T Y : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ)}
 
 theorem TailKernel.advance
     (h : TailKernel (horizontalRow k 0) C X i U τ B)
@@ -396,24 +339,14 @@ structure ForwardRealization (k : Point δ → Cardinal.{u}) (C : Set (Point δ)
     ρ ≤ τ ∧ AtTail (horizontalRow k 0) C i ρ ∧ (ρ < τ → ρ ∈ range (horizontalRow k 0))
   rightmost : ¬ OnSupport (horizontalRow k 0) (tailImage (horizontalRow k 0) C i ∩ Ici q) τ
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# An original-law or later-support dichotomy
+## An original-law or later-support dichotomy
 
 For a least illegal terminal value, obtained at a true cut, we
 retain the law on its own large set whenever possible. Otherwise
 there is an exact scale for that same value on a later interval
 of actual lower labels, all read cofinally on the original cut.
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k a : Point δ → Cardinal.{u}}
-  {i q : Point δ} {C X T Y : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ)}
 
 theorem CutLaw.terminal_forward (h : CutLaw C i U)
     (hu : ℵ₀ < δ) (hk : ∀ j, δ < k j)
@@ -448,23 +381,13 @@ theorem CutLaw.terminal_forward (h : CutLaw C i U)
   obtain ⟨Y,hY,he,hs⟩ := hX.isolate hc hg ha (hc.singular hg ha hu (hk i)) hx.1 hT
   exact Or.inl ⟨Y,hY.trans (hX.inside.trans inter_subset_left),he,hs⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# No preceding ω-block reaches a stable illegal cut
+## No preceding ω-block reaches a stable illegal cut
 
 If one did, the terminal row would be eventually constant there.
 This point matters even when the terminal values at distinct sites
 have repetitions.
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k a : Point δ → Cardinal.{u}}
-  {i q : Point δ} {C X T Y : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ)}
 
 theorem StableTerminal.gap (h : StableTerminal k Y q τ)
     (hu : ℵ₀ < δ) (hk : ∀ j, δ < k j) (hg : StrictMono k) (hs : (k q).IsSingular)
@@ -500,23 +423,13 @@ theorem StableTerminal.iterate (h : StableTerminal k Y q τ)
     rw [Function.iterate_succ_apply']
     exact (omegaStep_monotone hlt.le).trans_lt (h.gap hu hk hg hs hn j hj)
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Ordinary pseudopower at the final stable cut
+## Ordinary pseudopower at the final stable cut
 
 Sample exactly the cofinality of the base cardinal. The original
 stable scale identifies the value sampled, while the product
 calculation proves representability before taking the supremum.
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k a : Point δ → Cardinal.{u}}
-  {i q : Point δ} {C X T Y : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ)}
 
 theorem StableTerminal.representable (h : StableTerminal k Y q τ)
     (hu : ℵ₀ < δ) (hk : ∀ j, δ < k j) (hg : StrictMono k) (hc : ContinuousBelow k)
@@ -564,24 +477,14 @@ theorem StableTerminal.representable (h : StableTerminal k Y q τ)
   obtain ⟨t,ht'⟩ := hf.tend _ hξ
   exact V.eventually_mono (he t) ht'
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Quantitative forward gap for terminal laws
+## Quantitative forward gap for terminal laws
 
 The alternative at the original cut really respects the given law.
 Otherwise the same value is represented at a strictly later cut,
 above every finite iterate of the ω-block operation on the original
 base. The later cut may lie outside the common club.
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k a : Point δ → Cardinal.{u}}
-  {i q : Point δ} {C X T Y : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ)}
 
 def ExactTerminalAt (k : Point δ → Cardinal.{u}) (Y : Set (Point δ))
     (q : Point δ) (τ : Cardinal.{u}) : Prop :=
@@ -624,21 +527,19 @@ theorem TerminalAlternative.near (h : TerminalAlternative k C i U τ)
   · exact h
   exact (hle.not_gt ((hg n).trans he.2.2.2.1)).elim
 
-end InfinitaryCombinatorics.PCF
+end
 
 /-!
-# Forward realization at stationarily many genuine cuts
+## Forward realization at stationarily many genuine cuts
 
 The original trace and its positive finite rows are preserved.
 For the new, later sites we assert transfer of the terminal
 spectrum only, not transfer of the pure finite-row bounds.
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
+section
 
-variable {δ μ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
+variable {k : Point δ → Cardinal.{u}}
 
 theorem FiniteRowClub.stationary_forward_of_failure (hf : FiniteRowClub k μ)
     (hm : μ.IsSingular) (hd : δ.IsRegular) (hu : ℵ₀ < δ)
@@ -665,5 +566,7 @@ theorem FiniteRowClub.stationary_forward_of_failure (hf : FiniteRowClub k μ)
   rintro i ⟨hi,hs,S,hsub,hS,hx,τ,ht,hn,hlt,hmin,U,hU,hτ,hcase⟩
   exact ⟨hi,hs,S,hsub,hS,hx,τ,ht,hn,hlt,hmin,U,hU,hτ,
     hU.terminal_alternative hu hk hc hg hx (he _ ht) hτ hn hmin,hcase⟩
+
+end
 
 end InfinitaryCombinatorics.PCF

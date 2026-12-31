@@ -13,8 +13,10 @@ namespace InfinitaryCombinatorics.PCF
 open Cardinal Set PcfProject
 universe u
 
-variable {I : Type u} {k : I → Cardinal.{u}}
-  {U : Ideal I} {τ χ : Cardinal.{u}} {B : Cardinal.{u} → Set (I × ℕ)}
+section
+
+variable {I : Type u} {k : I → Cardinal.{u}} {U : Ideal I} {τ χ : Cardinal.{u}}
+  {B : Cardinal.{u} → Set (I × ℕ)}
 
 theorem HeightTrap.pure_block_exit
     (h : HeightTrap (rowArray k) (fun i n => (i,n+1)) U B τ)
@@ -39,21 +41,12 @@ theorem HeightTrap.pure_block_exit
   exact U.eventually_mono h.enter fun _ _ =>
     ⟨m,fun n hn t hτ _ hχ => hτ.not_gt (hm n hn _ (ht'.trans_eq hχ.symm))⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Excluding any finite run of contiguous ω-blocks
+## Excluding any finite run of contiguous ω-blocks
 
 Only the ω-blocks met by the original sequence require a pp
 calculation. At an empty block the exclusion is automatic.
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {I : Type u} {k : I → Cardinal.{u}}
-  {U : Ideal I} {τ χ : Cardinal.{u}} {B : Cardinal.{u} → Set (I × ℕ)}
 
 theorem HeightTrap.pure_iterate_exit
     (h : HeightTrap (rowArray k) (fun i n => (i,n+1)) U B τ)
@@ -92,22 +85,23 @@ theorem HeightTrap.pure_iterate_exit
     exact hd' n ((le_max_right _ _).trans hle) t hv hb
       (le_antisymm (omegaStep_le hlt (omegaStep_singular hα)) (omegaStep_monotone hm))
 
-end InfinitaryCombinatorics.PCF
+end
 
 /-!
-# Actual pure rows over all final laws on the retained sites
+## Actual pure rows over all final laws on the retained sites
 
 Both sides use the same row generator. The pure cofinality
 need not equal the terminal cofinality.
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
+section
 
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i : Point δ} {C X : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)}
+variable {δ μ : Cardinal.{u}}
+
+section
+
+variable {τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}} {i : Point δ}
+  {C X : Set (Point δ)} {U : Ideal (Point δ)} {B : Cardinal.{u} → Set (Point δ × ℕ)}
 
 def BlockScreen (k : Point δ → Cardinal.{u})
     (B : Cardinal.{u} → Set (Point δ × ℕ)) (τ χ α : Cardinal.{u})
@@ -142,23 +136,13 @@ theorem CutLaw.read_screen (h : CutLaw X i U)
   exact U.eventually_mono (U.eventually_and he' (pairedRow_generator hk hp hB h.ultra ht))
     fun j hj => hn ((he j hj.1).2 t hti (ht'.trans_le hle) (ht'.symm ▸ hj.2))
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Arbitrarily distant recipients of actual constant-height rows
+## Arbitrarily distant recipients of actual constant-height rows
 
 The cofinal source set and its height threshold can depend on
 the finite number of ω-blocks to clear. The strict upper bound is
 the original illegal value, not the value of a changed terminal law.
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i : Point δ} {C X : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)}
 
 def PureEscapeWindow (k : Point δ → Cardinal.{u}) (C : Set (Point δ))
     (i : Point δ) (τ : Cardinal.{u}) (m : ℕ) : Prop :=
@@ -201,23 +185,13 @@ theorem CutLaw.pure_escape_window (h : CutLaw C i U)
   exact ⟨lt_of_le_of_ne hcap (fun e => hl n ((le_max_right _ _).trans hle) _ (heq.trans e)),
     t,ht',heq⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# A strict ω² lower bound for any nonterminal value
+## A strict ω² lower bound for any nonterminal value
 
 The only local assumption on the law is that it sees every tail
 below the uncountably cofinal cut. In particular the illegal
 value need not be least, or have a scale modulo bounded sets.
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i : Point δ} {C X : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)}
 
 theorem PureEscapeWindow.recipient {m : ℕ} (h : PureEscapeWindow k C i τ m)
     (hk : ∀ j, ℵ₀ ≤ k j) :
@@ -258,22 +232,12 @@ theorem CutLaw.omegaSquare_lt (h : CutLaw C i U)
   exact lt_of_le_of_lt (ciSup_le fun n =>
     le_ciSup (f := a) Cardinal.bddAbove_of_small (ULift.up n)) hsup
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# At all remaining low cuts the original law has a stable support
+## At all remaining low cuts the original law has a stable support
 
 The least illegal value is needed only to keep a large set
 for the original law, not for the cofinality conclusion.
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i : Point δ} {C X : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)}
 
 theorem CutLaw.small_value (h : CutLaw C i U)
     (hk : ∀ j, ℵ₀ ≤ k j) (hp : ∀ j, #(Point δ) < k j)
@@ -293,21 +257,19 @@ theorem CutLaw.small_value (h : CutLaw C i U)
   · exact h'
   exact (he.2.2.2.1.not_ge (hle.trans (ciSup_le fun n => (hg' n).le))).elim
 
-end InfinitaryCombinatorics.PCF
+end
 
 /-!
-# An ω² divide at stationary source cuts
+## An ω² divide at stationary source cuts
 
 No global conclusion is asserted. In the low case we keep
 the actual sites and the original law; in the uncountable
 case the cofinal pure windows may change with the bound.
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
+section
 
-variable {δ μ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
+variable {k : Point δ → Cardinal.{u}}
 
 theorem FiniteRowClub.stationary_square_of_failure (hf : FiniteRowClub k μ)
     (hm : μ.IsSingular) (hd : δ.IsRegular) (hu : ℵ₀ < δ)
@@ -345,5 +307,9 @@ theorem FiniteRowClub.stationary_square_of_failure (hf : FiniteRowClub k μ)
     hU.small_value h0 hp hc hg hx hs hw hr' ht hτ hn ha,
     fun hcf => ⟨hU.omegaSquare_lt h0 hp hc hg hx hs hw hr' hcf ht hτ hn,
       hU.pure_escape_window h0 hp hc hg hx hs hw hr' hcf ht hτ hn⟩,hcase⟩
+
+end
+
+end
 
 end InfinitaryCombinatorics.PCF

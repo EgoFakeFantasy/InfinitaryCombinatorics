@@ -10,13 +10,13 @@ namespace InfinitaryCombinatorics.PCF
 open Cardinal Set PcfProject
 universe u
 
-section CutFiber
+variable {δ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
 
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {C E H S T X Y D Z : Set (Point δ)} {J U V : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a m n r d : ℕ}
-  {i p j : Point δ} {P Q : Point δ → Set (Ideal (Point δ))}
-  {𝒜 : Set (Ideal (Point δ))}
+section
+
+variable {S T D : Set (Point δ)} {P : Point δ → Set (Ideal (Point δ))}
+
+section CutFiber
 
 abbrev CutFiber (P : Point δ → Set (Ideal (Point δ))) :=
   {x : Point δ × Ideal (Point δ) // x.2 ∈ P x.1}
@@ -37,12 +37,6 @@ end CutFiber
 
 section CutFiberIdeal
 
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {C E H S T X Y D Z : Set (Point δ)} {J U V : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a m n r d : ℕ}
-  {i p j : Point δ} {P Q : Point δ → Set (Ideal (Point δ))}
-  {𝒜 : Set (Ideal (Point δ))}
-
 def cutFiberIdeal (P : Point δ → Set (Ideal (Point δ))) (hd : δ.IsRegular)
     (hu : ℵ₀ < δ) : Ideal (CutFiber P) where
   Small A := ∃ D, IsClub D ∧ ∀ x ∈ fiberRegion P D, ¬ A x
@@ -61,13 +55,15 @@ def cutFiberIdeal (P : Point δ → Set (Ideal (Point δ))) (hd : δ.IsRegular)
 
 end CutFiberIdeal
 
-section CutColorEdge
+end
 
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {C E D T S : Set (Point δ)}
-  {U V J : Ideal (Point δ)} {P : Point δ → Set (Ideal (Point δ))}
-  {i j : Point δ} {d a b n : ℕ} {hd : δ.IsRegular} {hu : ℵ₀ < δ}
-  {K : Ideal (CutFiber P)} {x : CutFiber P}
+section
+
+variable {E D T S : Set (Point δ)} {U : Ideal (Point δ)}
+  {P : Point δ → Set (Ideal (Point δ))} {i j : Point δ} {a : ℕ} {hd : δ.IsRegular}
+  {hu : ℵ₀ < δ} {K : Ideal (CutFiber P)} {x : CutFiber P}
+
+section CutColorEdge
 
 def CutSelfReturn (P : Point δ → Set (Ideal (Point δ))) (hd : δ.IsRegular) (hu : ℵ₀ < δ) : Prop :=
   ∃ K : Ideal (CutFiber P), K.IsUltrafilterDual ∧ (cutFiberIdeal P hd hu).Le K ∧
@@ -95,12 +91,6 @@ theorem CutSelfReturn.edge (h : CutSelfReturn P hd hu) : CutColorEdge P := by
 end CutColorEdge
 
 section CutColorTest
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {C E D T S : Set (Point δ)}
-  {U V J : Ideal (Point δ)} {P : Point δ → Set (Ideal (Point δ))}
-  {i j : Point δ} {d a b n : ℕ} {hd : δ.IsRegular} {hu : ℵ₀ < δ}
-  {K : Ideal (CutFiber P)} {x : CutFiber P}
 
 def cutMismatch (P : Point δ → Set (Ideal (Point δ))) (T : Set (Point δ)) (x : CutFiber P) : Prop :=
   ¬ (x.site ∈ T ↔ x.law.Eventually (· ∈ T))
@@ -131,12 +121,6 @@ end CutColorTest
 
 section CutColorReturn
 
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {C E D T S : Set (Point δ)}
-  {U V J : Ideal (Point δ)} {P : Point δ → Set (Ideal (Point δ))}
-  {i j : Point δ} {d a b n : ℕ} {hd : δ.IsRegular} {hu : ℵ₀ < δ}
-  {K : Ideal (CutFiber P)} {x : CutFiber P}
-
 theorem cutSelfReturn_iff (h : ∀ x : CutFiber P, x.law.IsUltrafilterDual)
     (hd : δ.IsRegular) (hu : ℵ₀ < δ) : CutSelfReturn P hd hu ↔ CutColorEdge P := by
   refine ⟨CutSelfReturn.edge,fun he => ?_⟩
@@ -159,13 +143,6 @@ theorem cutSelfReturn_iff (h : ∀ x : CutFiber P, x.law.IsUltrafilterDual)
 end CutColorReturn
 
 section LateCutFront
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {C E D T S : Set (Point δ)}
-  {U V J : Ideal (Point δ)} {P : Point δ → Set (Ideal (Point δ))}
-  {i j : Point δ} {d a b n : ℕ} {hd : δ.IsRegular} {hu : ℵ₀ < δ}
-  {K : Ideal (CutFiber P)} {x : CutFiber P}
-  {L : Type u} {c : Point δ → L} {R : Set (Point δ) → Set (Point δ)}
 
 def allLateCuts (k : Point δ → Cardinal.{u}) (i : Point δ) : Set (Ideal (Point δ)) :=
   {U | ∃ a, U ∈ HighContact k univ a i}
@@ -195,5 +172,7 @@ theorem ClubReservoir.late (w : ClubReservoir E (HighContact k E a)) :
   exact lateFront.mem_iff.mpr ⟨U,a,hU⟩
 
 end LateCutFront
+
+end
 
 end InfinitaryCombinatorics.PCF

@@ -12,16 +12,13 @@ namespace InfinitaryCombinatorics.PCF
 open Cardinal Set PcfProject
 universe u
 
-section OuterLeafLadder
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {C E H S T X Y : Set (Point δ)} {J U K : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a m n r R : ℕ}
-  {i j : Point δ} {e f : ℕ → Point δ} {x : Point δ → ℕ → Point δ}
-  {q : Point δ → Point δ} {b c : ℕ → Cardinal.{u}}
-  {L : ℕ → Point δ → Cardinal.{u}}
-  {P : ℕ × ℕ → Point δ → Prop} {z : ℕ × ℕ → Prop}
+variable {δ μ τ : Cardinal.{u}} {k : Point δ → Cardinal.{u}} {C E H S T X Y : Set (Point δ)}
+  {J U K : Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)} {a m n r R : ℕ}
+  {i j : Point δ} {e f : ℕ → Point δ} {x : Point δ → ℕ → Point δ} {q : Point δ → Point δ}
+  {b c : ℕ → Cardinal.{u}} {L : ℕ → Point δ → Cardinal.{u}} {z : ℕ × ℕ → Prop}
   {D : Set (Point δ)} {d N : ℕ}
+
+section OuterLeafLadder
 
 theorem StrictBlockLadder.without_first (w : StrictBlockLadder k E i a f c) :
     i ∈ StrictLimitPoints (range (fun s => f (s+1))) := by
@@ -73,15 +70,6 @@ end OuterLeafLadder
 
 section OuterHatTests
 
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {C E H S T X Y : Set (Point δ)} {J U K : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a m n r R : ℕ}
-  {i j : Point δ} {e f : ℕ → Point δ} {x : Point δ → ℕ → Point δ}
-  {q : Point δ → Point δ} {b c : ℕ → Cardinal.{u}}
-  {L : ℕ → Point δ → Cardinal.{u}}
-  {P : ℕ × ℕ → Point δ → Prop} {z : ℕ × ℕ → Prop}
-  {D : Set (Point δ)} {d N : ℕ}
-
 /-- The test for a fixed n can be imposed on every inner ladder. The
 index s is a genuine incident edge of the previously selected ladder f. -/
 def priorHatTest (k : Point δ → Cardinal.{u}) (G : Cardinal.{u} → Set (Point δ × ℕ))
@@ -119,15 +107,6 @@ theorem StrictBlockLadder.prior_pool (w : StrictBlockLadder k (E ∩ D) i a f c)
 end OuterHatTests
 
 section OuterLeafPool
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {C E H S T X Y : Set (Point δ)} {J U K : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a m n r R : ℕ}
-  {i j : Point δ} {e f : ℕ → Point δ} {x : Point δ → ℕ → Point δ}
-  {q : Point δ → Point δ} {b c : ℕ → Cardinal.{u}}
-  {L : ℕ → Point δ → Cardinal.{u}}
-  {P : ℕ × ℕ → Point δ → Prop} {z : ℕ × ℕ → Prop}
-  {D : Set (Point δ)} {d N : ℕ}
 
 theorem StrictBlockLadder.outer_pool (w : StrictBlockLadder k (E ∩ D) i a f c)
     (h : CutRowData k μ G C) (hp : TracePlateau k μ G E d)
@@ -167,15 +146,6 @@ theorem StrictBlockLadder.outer_pool (w : StrictBlockLadder k (E ∩ D) i a f c)
 end OuterLeafPool
 
 section OuterLeafRows
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {C E H S T X Y : Set (Point δ)} {J U K : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a m n r R : ℕ}
-  {i j : Point δ} {e f : ℕ → Point δ} {x : Point δ → ℕ → Point δ}
-  {q : Point δ → Point δ} {b c : ℕ → Cardinal.{u}}
-  {L : ℕ → Point δ → Cardinal.{u}}
-  {P : ℕ × ℕ → Point δ → Prop} {z : ℕ × ℕ → Prop}
-  {D : Set (Point δ)} {d N : ℕ}
 
 def SharedOuterLeaves (k : Point δ → Cardinal.{u})
     (G : Cardinal.{u} → Set (Point δ × ℕ)) (E : Set (Point δ))
@@ -218,15 +188,6 @@ end OuterLeafRows
 
 section OuterLeafStation
 
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {C E H S T X Y : Set (Point δ)} {J U K : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a m n r R : ℕ}
-  {i j : Point δ} {e f : ℕ → Point δ} {x : Point δ → ℕ → Point δ}
-  {q : Point δ → Point δ} {b c : ℕ → Cardinal.{u}}
-  {L : ℕ → Point δ → Cardinal.{u}}
-  {P : ℕ × ℕ → Point δ → Prop} {z : ℕ × ℕ → Prop}
-  {D : Set (Point δ)} {d N : ℕ}
-
 theorem TracePlateau.outer_stationary (q : TracePlateau k μ G E d)
     (h : CutRowData k μ G C) (hd : δ.IsRegular)
     (hc : ∀ i ∈ E, Order.cof (Iio i) = ℵ₀) (hf : FiniteRowClub k μ)
@@ -262,15 +223,6 @@ theorem TracePlateau.outer_stationary (q : TracePlateau k μ G E d)
 end OuterLeafStation
 
 section SharedCutFlattening
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {C E H S T X Y : Set (Point δ)} {J U K : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a m n r R : ℕ}
-  {i j : Point δ} {e f : ℕ → Point δ} {x : Point δ → ℕ → Point δ}
-  {q : Point δ → Point δ} {b c : ℕ → Cardinal.{u}}
-  {L : ℕ → Point δ → Cardinal.{u}}
-  {P : ℕ × ℕ → Point δ → Prop} {z : ℕ × ℕ → Prop}
-  {D : Set (Point δ)} {d N : ℕ}
 
 /-- Both statements use one trace plateau and one generator system.
 Their two stationary sets of cuts, supports, ladders, lengths and

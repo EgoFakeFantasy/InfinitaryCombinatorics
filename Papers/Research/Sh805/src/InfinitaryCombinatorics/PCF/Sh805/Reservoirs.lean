@@ -12,13 +12,12 @@ namespace InfinitaryCombinatorics.PCF
 open Cardinal Set PcfProject
 universe u
 
-section ClubReading
-
 variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {C E H S T X Y D Z : Set (Point δ)} {J U V : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a m n r d : ℕ}
-  {i p j : Point δ} {P Q : Point δ → Set (Ideal (Point δ))}
-  {𝒜 : Set (Ideal (Point δ))}
+  {C E S T Y D : Set (Point δ)} {U V : Ideal (Point δ)}
+  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a n d : ℕ} {i p j : Point δ}
+  {P : Point δ → Set (Ideal (Point δ))} {𝒜 : Set (Ideal (Point δ))}
+
+section ClubReading
 
 /-- One row to be scored; it does not have to be the terminal. -/
 structure ClubReading (b : Point δ → Cardinal.{u}) : Prop where
@@ -47,12 +46,6 @@ end ClubReading
 
 section ClubPressure
 
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {C E H S T X Y D Z : Set (Point δ)} {J U V : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a m n r d : ℕ}
-  {i p j : Point δ} {P Q : Point δ → Set (Ideal (Point δ))}
-  {𝒜 : Set (Ideal (Point δ))}
-
 def clubWindow (P : Point δ → Set (Ideal (Point δ))) (D : Set (Point δ)) (i : Point δ) :
     Set (Ideal (Point δ)) := {U ∈ P i | U.Eventually (· ∈ D)}
 
@@ -72,13 +65,6 @@ end ClubPressure
 
 section ClubStabilize
 
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {C E H S T X Y D Z : Set (Point δ)} {J U V : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a m n r d : ℕ}
-  {i p j : Point δ} {P Q : Point δ → Set (Ideal (Point δ))}
-  {𝒜 : Set (Ideal (Point δ))}
-variable {f : Set (Point δ) → Point δ → Cardinal.{u}}
-
 theorem cut_countable_club (hd : δ.IsRegular) (hu : ℵ₀ < δ)
     {A : ℕ → Set (Point δ)} (ha : ∀ n, IsClub (A n)) : IsClub (⋂ n, A n) := by
   letI := Cardinal.noMaxOrder hd.aleph0_le
@@ -91,12 +77,6 @@ theorem cut_countable_club (hd : δ.IsRegular) (hu : ℵ₀ < δ)
 end ClubStabilize
 
 section ClubContact
-
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {C E H S T X Y D Z : Set (Point δ)} {J U V : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a m n r d : ℕ}
-  {i p j : Point δ} {P Q : Point δ → Set (Ideal (Point δ))}
-  {𝒜 : Set (Ideal (Point δ))}
 
 def HighContact (k : Point δ → Cardinal.{u}) (E : Set (Point δ)) (a : ℕ) (i : Point δ) :
     Set (Ideal (Point δ)) :=
@@ -116,12 +96,6 @@ theorem LawCluster.has_law (h : LawCluster 𝒜 U) : 𝒜.Nonempty := by
 end ClubContact
 
 section ClubAnchorRefinement
-
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {C E H S T X Y D Z : Set (Point δ)} {J U V : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a m n r d : ℕ}
-  {i p j : Point δ} {P Q : Point δ → Set (Ideal (Point δ))}
-  {𝒜 : Set (Ideal (Point δ))}
 
 theorem TracePlateau.contact_cluster (q : TracePlateau k μ G E d)
     (h : CutRowData k μ G C) (ha : d ≤ a)
@@ -147,12 +121,6 @@ end ClubAnchorRefinement
 
 section AnchorStock
 
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {C E H S T X Y D Z : Set (Point δ)} {J U V : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a m n r d : ℕ}
-  {i p j : Point δ} {P Q : Point δ → Set (Ideal (Point δ))}
-  {𝒜 : Set (Ideal (Point δ))}
-
 theorem SharedCutAnchor.enlarge (w : SharedCutAnchor k μ G T p i a)
     (he : T ⊆ E) : SharedCutAnchor k μ G E p i a := by
   obtain ⟨K,hK,hp⟩ := w.anchor
@@ -172,12 +140,6 @@ def anchorStock (k : Point δ → Cardinal.{u}) (μ : Cardinal.{u})
 end AnchorStock
 
 section AnchorStationaryStock
-
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {C E H S T X Y D Z : Set (Point δ)} {J U V : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a m n r d : ℕ}
-  {i p j : Point δ} {P Q : Point δ → Set (Ideal (Point δ))}
-  {𝒜 : Set (Ideal (Point δ))}
 
 theorem TracePlateau.stock (q : TracePlateau k μ G E d)
     (h : CutRowData k μ G C) (hc : IsClub C) (hd : δ.IsRegular)
@@ -202,12 +164,6 @@ end AnchorStationaryStock
 
 section AnchorStockTrace
 
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {C E H S T X Y D Z : Set (Point δ)} {J U V : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a m n r d : ℕ}
-  {i p j : Point δ} {P Q : Point δ → Set (Ideal (Point δ))}
-  {𝒜 : Set (Ideal (Point δ))}
-
 /-- Neither the threshold nor the ambient generator system depends on the
 stationary subtrace. The chosen anchor can depend on it. -/
 theorem TracePlateau.subtrace (q : TracePlateau k μ G E d)
@@ -229,12 +185,6 @@ theorem TracePlateau.subtrace (q : TracePlateau k μ G E d)
 end AnchorStockTrace
 
 section ClubReservoir
-
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {C E H S T X Y D Z : Set (Point δ)} {J U V : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a m n r d : ℕ}
-  {i p j : Point δ} {P Q : Point δ → Set (Ideal (Point δ))}
-  {𝒜 : Set (Ideal (Point δ))}
 
 structure ClubReservoir (E : Set (Point δ)) (P : Point δ → Set (Ideal (Point δ)))
     : Prop extends ClubPressure E P where
@@ -262,12 +212,6 @@ theorem TracePlateau.reservoir (q : TracePlateau k μ G E d)
 end ClubReservoir
 
 section ClubReservoirSupply
-
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {C E H S T X Y D Z : Set (Point δ)} {J U V : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a m n r d : ℕ}
-  {i p j : Point δ} {P Q : Point δ → Set (Ideal (Point δ))}
-  {𝒜 : Set (Ideal (Point δ))}
 
 theorem FiniteRowClub.reservoir (hf : FiniteRowClub k μ)
     (hm : μ.IsSingular) (hd : δ.IsRegular) (hu : ℵ₀ < δ)

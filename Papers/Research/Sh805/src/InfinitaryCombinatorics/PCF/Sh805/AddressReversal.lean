@@ -13,15 +13,12 @@ namespace InfinitaryCombinatorics.PCF
 open Cardinal Set PcfProject
 universe u
 
-section FixedAddressPullback
-
 variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {C E D T S : Set (Point δ)}
-  {U V J : Ideal (Point δ)} {P : Point δ → Set (Ideal (Point δ))}
+  {G : Cardinal.{u} → Set (Point δ × ℕ)} {C E D T S : Set (Point δ)} {U : Ideal (Point δ)}
   {i j : Point δ} {d a b n : ℕ} {hd : δ.IsRegular} {hu : ℵ₀ < δ}
-  {K : Ideal (CutFiber P)} {x : CutFiber P}
-  {L : Type u} {c : Point δ → L} {R : Set (Point δ) → Set (Point δ)}
-  {W : Point δ → Ideal (Point δ)} {s : ℕ → Point δ → Point δ} {l : ℕ}
+  {W : Point δ → Ideal (Point δ)} {s : ℕ → Point δ → Point δ}
+
+section FixedAddressPullback
 
 theorem ClubReading.compose {f : Point δ → Cardinal.{u}} (h : ClubReading f)
     (s : Point δ → Point δ) : ClubReading (f ∘ s) :=
@@ -56,14 +53,6 @@ end FixedAddressPullback
 
 section DelayedReading
 
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {C E D T S : Set (Point δ)}
-  {U V J : Ideal (Point δ)} {P : Point δ → Set (Ideal (Point δ))}
-  {i j : Point δ} {d a b n : ℕ} {hd : δ.IsRegular} {hu : ℵ₀ < δ}
-  {K : Ideal (CutFiber P)} {x : CutFiber P}
-  {L : Type u} {c : Point δ → L} {R : Set (Point δ) → Set (Point δ)}
-  {W : Point δ → Ideal (Point δ)} {s : ℕ → Point δ → Point δ} {l : ℕ}
-
 structure DelayedReading (k : Point δ → Cardinal.{u})
     (W : Point δ → Ideal (Point δ)) (s : ℕ → Point δ → Point δ)
     (i : Point δ) (U : Ideal (Point δ)) (n r : ℕ) (ν : Cardinal.{u}) : Prop where
@@ -80,14 +69,6 @@ structure DelayedReading (k : Point δ → Cardinal.{u})
 end DelayedReading
 
 section DelayedReadingTransfer
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {C E D T S : Set (Point δ)}
-  {U V J : Ideal (Point δ)} {P : Point δ → Set (Ideal (Point δ))}
-  {i j : Point δ} {d a b n : ℕ} {hd : δ.IsRegular} {hu : ℵ₀ < δ}
-  {K : Ideal (CutFiber P)} {x : CutFiber P}
-  {L : Type u} {c : Point δ → L} {R : Set (Point δ) → Set (Point δ)}
-  {W : Point δ → Ideal (Point δ)} {s : ℕ → Point δ → Point δ} {l : ℕ}
 
 theorem LateCutKernel.reverse (v : LateCutKernel k E T a W)
     (h : CutRowData k μ G C) (q : TracePlateau k μ G E d)
@@ -115,14 +96,6 @@ end DelayedReadingTransfer
 
 section ReversalSystem
 
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {C E D T S : Set (Point δ)}
-  {U V J : Ideal (Point δ)} {P : Point δ → Set (Ideal (Point δ))}
-  {i j : Point δ} {d a b n : ℕ} {hd : δ.IsRegular} {hu : ℵ₀ < δ}
-  {K : Ideal (CutFiber P)} {x : CutFiber P}
-  {L : Type u} {c : Point δ → L} {R : Set (Point δ) → Set (Point δ)}
-  {W : Point δ → Ideal (Point δ)} {s : ℕ → Point δ → Point δ} {l : ℕ}
-
 structure ReversalSystem (k : Point δ → Cardinal.{u}) (μ : Cardinal.{u})
     (E T D : Set (Point δ)) (a : ℕ) (W : Point δ → Ideal (Point δ))
     (s : ℕ → Point δ → Point δ) : Prop where
@@ -149,14 +122,6 @@ theorem ReversalSystem.witness (v : ReversalSystem k μ E T D a W s)
 end ReversalSystem
 
 section ReversalAlternatives
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {C E D T S : Set (Point δ)}
-  {U V J : Ideal (Point δ)} {P : Point δ → Set (Ideal (Point δ))}
-  {i j : Point δ} {d a b n : ℕ} {hd : δ.IsRegular} {hu : ℵ₀ < δ}
-  {K : Ideal (CutFiber P)} {x : CutFiber P}
-  {L : Type u} {c : Point δ → L} {R : Set (Point δ) → Set (Point δ)}
-  {W : Point δ → Ideal (Point δ)} {s : ℕ → Point δ → Point δ} {l : ℕ}
 
 theorem FiniteRowClub.reversal_alternatives (hf : FiniteRowClub k μ)
     (hm : μ.IsSingular) (hd : δ.IsRegular) (hu : ℵ₀ < δ)

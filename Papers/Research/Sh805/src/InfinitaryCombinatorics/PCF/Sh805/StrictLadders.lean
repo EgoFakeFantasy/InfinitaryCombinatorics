@@ -11,13 +11,12 @@ namespace InfinitaryCombinatorics.PCF
 open Cardinal Set PcfProject
 universe u
 
-section SquareReadings
-
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j t : Point δ} {E Q T X C : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
+variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}} {i j t : Point δ}
+  {T X C : Set (Point δ)} {U : Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
   {n m : ℕ} {e : ℕ → Point δ} {M : ℕ → Point δ → Prop} {v : ℕ → Point δ → ℕ}
-  {β c : ℕ → Cardinal.{u}} {s : ℕ → ℕ} {L : Set ℕ} {A : Set (Point δ)}
+  {β c : ℕ → Cardinal.{u}} {L : Set ℕ}
+
+section SquareReadings
 
 theorem StationRowLadder.regular_over (p : StationRowLadder k X i M v e c)
     (h : CutRowData k μ G C) (n : ℕ) : (c n).IsRegular ∧ k i < c n := by
@@ -44,12 +43,6 @@ def SquareReadings (L : Cardinal.{u}) (β c : ℕ → Cardinal.{u}) : Prop :=
 end SquareReadings
 
 section SquareLawLadder
-
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j t : Point δ} {E Q T X C : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {n m : ℕ} {e : ℕ → Point δ} {M : ℕ → Point δ → Prop} {v : ℕ → Point δ → ℕ}
-  {β c : ℕ → Cardinal.{u}} {s : ℕ → ℕ} {L : Set ℕ} {A : Set (Point δ)}
 
 theorem CutLaw.square_rows (hU : CutLaw X i U) (h : CutRowData k μ G C)
     (hi : Order.cof (Iio i) = ℵ₀) (hM : ∀ n, U.Eventually (M n))
@@ -80,12 +73,6 @@ end SquareLawLadder
 
 section SquareAboveLadder
 
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j t : Point δ} {E Q T X C : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {n m : ℕ} {e : ℕ → Point δ} {M : ℕ → Point δ → Prop} {v : ℕ → Point δ → ℕ}
-  {β c : ℕ → Cardinal.{u}} {s : ℕ → ℕ} {L : Set ℕ} {A : Set (Point δ)}
-
 /-- Slot zero is the terminal value. Slot n+1 is the actual input
 row of successor height a+n+1. -/
 def aboveSlot (a n : ℕ) (_ : Point δ) : ℕ :=
@@ -95,14 +82,11 @@ def aboveSlot (a n : ℕ) (_ : Point δ) : ℕ :=
 
 end SquareAboveLadder
 
-section StrictBlockLadder
+section
 
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j t : Point δ} {E Q T X C : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {n m : ℕ} {e : ℕ → Point δ} {M : ℕ → Point δ → Prop} {v : ℕ → Point δ → ℕ}
-  {β c : ℕ → Cardinal.{u}} {s : ℕ → ℕ} {L : Set ℕ} {A : Set (Point δ)}
-  {D : Set (Iio i)} {a d : ℕ} {S : Set (Point δ)}
+variable {a d : ℕ} {S : Set (Point δ)}
+
+section StrictBlockLadder
 
 /-- Slot zero is terminal, slot n+1 is the positive row of
 successor height a+n+1. Every slot uses the same Fréchet law. -/
@@ -121,13 +105,6 @@ theorem StrictBlockLadder.monotone (p : StrictBlockLadder k T i a e c) (h : T �
 end StrictBlockLadder
 
 section StrictBlockRise
-
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j t : Point δ} {E Q T X C : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {n m : ℕ} {e : ℕ → Point δ} {M : ℕ → Point δ → Prop} {v : ℕ → Point δ → ℕ}
-  {β c : ℕ → Cardinal.{u}} {s : ℕ → ℕ} {L : Set ℕ} {A : Set (Point δ)}
-  {D : Set (Iio i)} {a d : ℕ} {S : Set (Point δ)}
 
 /-- The upper comparison is **recomputed** on the ladder. In
 particular this does not use any putative monotonicity of the map
@@ -166,13 +143,6 @@ end StrictBlockRise
 
 section StrictBlockTransfer
 
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j t : Point δ} {E Q T X C : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {n m : ℕ} {e : ℕ → Point δ} {M : ℕ → Point δ → Prop} {v : ℕ → Point δ → ℕ}
-  {β c : ℕ → Cardinal.{u}} {s : ℕ → ℕ} {L : Set ℕ} {A : Set (Point δ)}
-  {D : Set (Iio i)} {a d : ℕ} {S : Set (Point δ)}
-
 /-- Any prescribed stationary S supplies the actual ladder entries.
 The cut need not belong to S and the ladder need not be large for
 the law used to construct it. -/
@@ -203,5 +173,7 @@ theorem FiniteRowClub.stationary_strict_ladders (hf : FiniteRowClub k μ)
     (hc.cof_eq_at hg hl).trans hi,e,c,w.monotone hsub⟩
 
 end StrictBlockTransfer
+
+end
 
 end InfinitaryCombinatorics.PCF

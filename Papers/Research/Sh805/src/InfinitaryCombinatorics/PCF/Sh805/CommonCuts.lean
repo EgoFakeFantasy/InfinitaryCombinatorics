@@ -11,12 +11,11 @@ namespace InfinitaryCombinatorics.PCF
 open Cardinal Set PcfProject
 universe u
 
-section CutBatchSelection
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {C D E S H T X : Set (Point δ)} {U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {d a m n : ℕ}
+variable {δ μ τ : Cardinal.{u}} {k : Point δ → Cardinal.{u}} {C E H T X : Set (Point δ)}
+  {U : Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)} {d a m n : ℕ}
   {i p j : Point δ}
+
+section CutBatchSelection
 
 /-- Enumerate all cut / lower-bound requests. At step s only the
 first s tests are imposed. Each fixed test fails at finitely many
@@ -96,11 +95,6 @@ end CutBatchSelection
 
 section SharedCutFilter
 
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {C D E S H T X : Set (Point δ)} {U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {d a m n : ℕ}
-  {i p j : Point δ}
-
 theorem shared_cut_support (h : CutRowData k μ G C)
     (ht : T ⊆ {i | SharedCutAnchor k μ G E p i a})
     (hn : T.Nonempty) (hs : T.Countable) :
@@ -122,11 +116,6 @@ theorem shared_cut_support (h : CutRowData k μ G C)
 end SharedCutFilter
 
 section SharedCutFamily
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {C D E S H T X : Set (Point δ)} {U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {d a m n : ℕ}
-  {i p j : Point δ}
 
 /-- X is chosen once after the whole countable T is specified.
 The cofinality witnesses of its tail laws need not be the same. -/

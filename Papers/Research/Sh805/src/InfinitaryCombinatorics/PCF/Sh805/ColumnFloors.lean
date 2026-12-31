@@ -9,11 +9,15 @@ namespace InfinitaryCombinatorics.PCF
 open Cardinal Set PcfProject
 universe u
 
+variable {δ μ τ : Cardinal.{u}}
+
+section
+
+variable {ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
+
 section TailImage
 
-variable {δ μ τ ν : Cardinal.{u}} {k a : Point δ → Cardinal.{u}}
-  {i q : Point δ} {C X T Y : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ)}
+variable {a : Point δ → Cardinal.{u}} {i : Point δ} {C : Set (Point δ)}
 
 /-- The source law contains each strict tail below i. -/
 def AtTail (a : Point δ → Cardinal.{u}) (C : Set (Point δ)) (i : Point δ)
@@ -24,11 +28,9 @@ end TailImage
 
 section TerminalSquareCertificate
 
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j t : Point δ} {E Q T X C : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {n m : ℕ} {e : ℕ → Point δ} {M : ℕ → Point δ → Prop} {v : ℕ → Point δ → ℕ}
-  {β c : ℕ → Cardinal.{u}} {s : ℕ → ℕ} {L : Set ℕ} {A : Set (Point δ)}
+variable {i j : Point δ} {X C : Set (Point δ)} {U : Ideal (Point δ)}
+  {G : Cardinal.{u} → Set (Point δ × ℕ)} {n : ℕ} {e : ℕ → Point δ} {M : ℕ → Point δ → Prop}
+  {v : ℕ → Point δ → ℕ} {β c : ℕ → Cardinal.{u}}
 
 /-- Both the Fréchet ladder and the ordinary-width representation
 are recorded. In particular the former still lies on X below i. -/
@@ -55,13 +57,11 @@ theorem CutLaw.square_terminal (hU : CutLaw X i U) (h : CutRowData k μ G C)
 
 end TerminalSquareCertificate
 
+end
+
 section CountableSiteRows
 
-variable {δ μ τ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {C E : Set (Point δ)} {V : Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {d a n : ℕ} {P : Point δ → Set (Ideal (Point δ))} {K : Ideal (CutFiber P)}
-  {x : CutFiber P} {m : CutFiber P → ℕ}
-  {D : Set (Point δ)}
+variable {E : Set (Point δ)} {n : ℕ}
 
 theorem station_constant_nat (hd : δ.IsRegular) (hu : ℵ₀ < δ)
     (hs : PcfProject.Stationary E) (A : Point δ → ℕ → Prop)
@@ -81,12 +81,13 @@ theorem station_constant_nat (hd : δ.IsRegular) (hu : ℵ₀ < δ)
 
 end CountableSiteRows
 
-section CutHatLevel
+section
 
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {C E D T S : Set (Point δ)}
-  {U V J : Ideal (Point δ)} {P : Point δ → Set (Ideal (Point δ))}
-  {i j : Point δ} {d a b n : ℕ} {hd : δ.IsRegular} {hu : ℵ₀ < δ}
+variable {ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
+  {G : Cardinal.{u} → Set (Point δ × ℕ)} {C E D T : Set (Point δ)} {U : Ideal (Point δ)}
+  {P : Point δ → Set (Ideal (Point δ))} {i j : Point δ} {d a b n : ℕ} {hd : δ.IsRegular}
+
+section CutHatLevel
 
 theorem CutRowData.single_hat_of_short (h : CutRowData k μ G C)
     (q : TracePlateau k μ G E d) (hd : δ.IsRegular) (w : CutLaw E i U)
@@ -102,11 +103,6 @@ end CutHatLevel
 
 section CutHatDuality
 
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {C E D T S : Set (Point δ)}
-  {U V J : Ideal (Point δ)} {P : Point δ → Set (Ideal (Point δ))}
-  {i j : Point δ} {d a b n : ℕ} {hd : δ.IsRegular} {hu : ℵ₀ < δ}
-
 theorem CutRowData.short_hat_iff (h : CutRowData k μ G C)
     (q : TracePlateau k μ G E d) (hd : δ.IsRegular) (w : CutLaw E i U)
     (hn : 0 < n)
@@ -121,16 +117,11 @@ theorem CutRowData.short_hat_iff (h : CutRowData k μ G C)
 
 end CutHatDuality
 
-section FirstBlockExit
+section
 
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {C E D T S : Set (Point δ)}
-  {U V J : Ideal (Point δ)} {P : Point δ → Set (Ideal (Point δ))}
-  {i j : Point δ} {d a b n : ℕ} {hd : δ.IsRegular} {hu : ℵ₀ < δ}
-  {K : Ideal (CutFiber P)} {x : CutFiber P}
-  {L : Type u} {c : Point δ → L} {R : Set (Point δ) → Set (Point δ)}
-  {V₁ V₂ : Point δ → Ideal (Point δ)} {p q : Point δ → Cardinal.{u}}
-  {H F : Set (Point δ)} {A : Point δ → Cardinal.{u}}
+variable {x : CutFiber P} {V₁ : Point δ → Ideal (Point δ)} {p q : Point δ → Cardinal.{u}}
+
+section FirstBlockExit
 
 structure FirstBlockExit (k : Point δ → Cardinal.{u}) (i j : Point δ) : Prop where
   exits : omegaStep (k i) ≤ k j
@@ -155,15 +146,6 @@ theorem FirstBlockExit.above (w : FirstBlockExit k i j) (h : CutRowData k μ G C
 end FirstBlockExit
 
 section TerminalExitFloor
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {C E D T S : Set (Point δ)}
-  {U V J : Ideal (Point δ)} {P : Point δ → Set (Ideal (Point δ))}
-  {i j : Point δ} {d a b n : ℕ} {hd : δ.IsRegular} {hu : ℵ₀ < δ}
-  {K : Ideal (CutFiber P)} {x : CutFiber P}
-  {L : Type u} {c : Point δ → L} {R : Set (Point δ) → Set (Point δ)}
-  {V₁ V₂ : Point δ → Ideal (Point δ)} {p q : Point δ → Cardinal.{u}}
-  {H F : Set (Point δ)} {A : Point δ → Cardinal.{u}}
 
 theorem FirstBlockExit.terminal_floor (w : FirstBlockExit k i j)
     (h : CutRowData k μ G C) (q : TracePlateau k μ G E d)
@@ -192,15 +174,6 @@ end TerminalExitFloor
 
 section TerminalExitCertificate
 
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {C E D T S : Set (Point δ)}
-  {U V J : Ideal (Point δ)} {P : Point δ → Set (Ideal (Point δ))}
-  {i j : Point δ} {d a b n : ℕ} {hd : δ.IsRegular} {hu : ℵ₀ < δ}
-  {K : Ideal (CutFiber P)} {x : CutFiber P}
-  {L : Type u} {c : Point δ → L} {R : Set (Point δ) → Set (Point δ)}
-  {V₁ V₂ : Point δ → Ideal (Point δ)} {p q : Point δ → Cardinal.{u}}
-  {H F : Set (Point δ)} {A : Point δ → Cardinal.{u}}
-
 theorem TraceColumn.certificate (z : TraceColumn k E V₁ p)
     (w : NestedTrace k μ G E d) (h : CutRowData k μ G C)
     (hi : i ∈ StrictLimitPoints E) (hω : Order.cof (Iio i) = ℵ₀) :
@@ -216,15 +189,6 @@ end TerminalExitCertificate
 
 section TerminalColumnPair
 
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {C E D T S : Set (Point δ)}
-  {U V J : Ideal (Point δ)} {P : Point δ → Set (Ideal (Point δ))}
-  {i j : Point δ} {d a b n : ℕ} {hd : δ.IsRegular} {hu : ℵ₀ < δ}
-  {K : Ideal (CutFiber P)} {x : CutFiber P}
-  {L : Type u} {c : Point δ → L} {R : Set (Point δ) → Set (Point δ)}
-  {V₁ V₂ : Point δ → Ideal (Point δ)} {p q : Point δ → Cardinal.{u}}
-  {H F : Set (Point δ)} {A : Point δ → Cardinal.{u}}
-
 theorem TerminalColumnPair.swap (z : TerminalColumnPair k μ G E T D d b p q) :
     TerminalColumnPair k μ G T E D b d q p :=
   ⟨z.right,z.left,z.right_read,z.left_read,z.club,
@@ -234,15 +198,6 @@ theorem TerminalColumnPair.swap (z : TerminalColumnPair k μ G E T D d b p q) :
 end TerminalColumnPair
 
 section ColumnPairReadings
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {C E D T S : Set (Point δ)}
-  {U V J : Ideal (Point δ)} {P : Point δ → Set (Ideal (Point δ))}
-  {i j : Point δ} {d a b n : ℕ} {hd : δ.IsRegular} {hu : ℵ₀ < δ}
-  {K : Ideal (CutFiber P)} {x : CutFiber P}
-  {L : Type u} {c : Point δ → L} {R : Set (Point δ) → Set (Point δ)}
-  {V₁ V₂ : Point δ → Ideal (Point δ)} {p q : Point δ → Cardinal.{u}}
-  {H F : Set (Point δ)} {A : Point δ → Cardinal.{u}}
 
 theorem TerminalColumnPair.exact (z : TerminalColumnPair k μ G E T D d b p q)
     (h : CutRowData k μ G C) (hi : i ∈ T ∩ D) :
@@ -257,5 +212,9 @@ theorem TerminalColumnPair.exact (z : TerminalColumnPair k μ G E T D d b p q)
     fun _ hj => x.exit_floor z.left h (z.forward hi) hj⟩
 
 end ColumnPairReadings
+
+end
+
+end
 
 end InfinitaryCombinatorics.PCF

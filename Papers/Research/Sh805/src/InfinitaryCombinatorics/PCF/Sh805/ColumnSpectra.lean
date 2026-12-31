@@ -8,11 +8,11 @@ namespace InfinitaryCombinatorics.PCF
 open Cardinal Set PcfProject
 universe u
 
+variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
+
 section TailImage
 
-variable {δ μ τ ν : Cardinal.{u}} {k a : Point δ → Cardinal.{u}}
-  {i q : Point δ} {C X T Y : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ)}
+variable {a : Point δ → Cardinal.{u}} {i : Point δ} {C : Set (Point δ)}
 
 theorem AtTail.onSupport (h : AtTail a C i ν) : OnSupport a C ν := by
   obtain ⟨V,hv,ht⟩ := h
@@ -21,16 +21,14 @@ theorem AtTail.onSupport (h : AtTail a C i ν) : OnSupport a C ν := by
 
 end TailImage
 
-section RelativeFirstCut
+section
 
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {C E D T S : Set (Point δ)}
-  {U V J : Ideal (Point δ)} {P : Point δ → Set (Ideal (Point δ))}
-  {i j : Point δ} {d a b n : ℕ} {hd : δ.IsRegular} {hu : ℵ₀ < δ}
-  {K : Ideal (CutFiber P)} {x : CutFiber P}
-  {L : Type u} {c : Point δ → L} {R : Set (Point δ) → Set (Point δ)}
-  {V₁ V₂ : Point δ → Ideal (Point δ)} {p q : Point δ → Cardinal.{u}}
-  {H F : Set (Point δ)} {A : Point δ → Cardinal.{u}}
+variable {G : Cardinal.{u} → Set (Point δ × ℕ)} {C E D T S : Set (Point δ)}
+  {U V : Ideal (Point δ)} {P : Point δ → Set (Ideal (Point δ))} {i j : Point δ} {d b : ℕ}
+  {hu : ℵ₀ < δ} {x : CutFiber P} {V₁ : Point δ → Ideal (Point δ)}
+  {p q A : Point δ → Cardinal.{u}}
+
+section RelativeFirstCut
 
 theorem OnSupport.relative_first_cut (ht : OnSupport A S τ)
     (h : CutRowData k μ G C)
@@ -72,15 +70,6 @@ end RelativeFirstCut
 
 section ColumnRelativeSpectrum
 
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {C E D T S : Set (Point δ)}
-  {U V J : Ideal (Point δ)} {P : Point δ → Set (Ideal (Point δ))}
-  {i j : Point δ} {d a b n : ℕ} {hd : δ.IsRegular} {hu : ℵ₀ < δ}
-  {K : Ideal (CutFiber P)} {x : CutFiber P}
-  {L : Type u} {c : Point δ → L} {R : Set (Point δ) → Set (Point δ)}
-  {V₁ V₂ : Point δ → Ideal (Point δ)} {p q : Point δ → Cardinal.{u}}
-  {H F : Set (Point δ)} {A : Point δ → Cardinal.{u}}
-
 theorem TraceColumn.lower (z : TraceColumn k E V₁ p)
     (w : NestedTrace k μ G E d) (h : CutRowData k μ G C)
     (hi : i ∈ StrictLimitPoints E) : horizontalRow k 0 i ≤ p i :=
@@ -107,15 +96,6 @@ theorem TraceColumn.spectrum (z : TraceColumn k E V₁ p)
 end ColumnRelativeSpectrum
 
 section ColumnPairSpacing
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {C E D T S : Set (Point δ)}
-  {U V J : Ideal (Point δ)} {P : Point δ → Set (Ideal (Point δ))}
-  {i j : Point δ} {d a b n : ℕ} {hd : δ.IsRegular} {hu : ℵ₀ < δ}
-  {K : Ideal (CutFiber P)} {x : CutFiber P}
-  {L : Type u} {c : Point δ → L} {R : Set (Point δ) → Set (Point δ)}
-  {V₁ V₂ : Point δ → Ideal (Point δ)} {p q : Point δ → Cardinal.{u}}
-  {H F : Set (Point δ)} {A : Point δ → Cardinal.{u}}
 
 theorem TraceColumn.spacing (z : TraceColumn k E V₁ p)
     (w : NestedTrace k μ G E d) (h : CutRowData k μ G C)
@@ -148,15 +128,6 @@ end ColumnPairSpacing
 
 section ColumnPairDisjoint
 
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {C E D T S : Set (Point δ)}
-  {U V J : Ideal (Point δ)} {P : Point δ → Set (Ideal (Point δ))}
-  {i j : Point δ} {d a b n : ℕ} {hd : δ.IsRegular} {hu : ℵ₀ < δ}
-  {K : Ideal (CutFiber P)} {x : CutFiber P}
-  {L : Type u} {c : Point δ → L} {R : Set (Point δ) → Set (Point δ)}
-  {V₁ V₂ : Point δ → Ideal (Point δ)} {p q : Point δ → Cardinal.{u}}
-  {H F : Set (Point δ)} {A : Point δ → Cardinal.{u}}
-
 theorem TerminalColumnPair.disjoint (z : TerminalColumnPair k μ G E T D d b p q)
     (h : CutRowData k μ G C) (he : ∀ ξ < μ, ∃ i, ξ < k i) (hl : τ < μ)
     (ht : OnSupport p D τ) : ¬ OnSupport q D τ := by
@@ -170,5 +141,7 @@ theorem TerminalColumnPair.disjoint (z : TerminalColumnPair k μ G E T D d b p q
   exact z.cross_ne h (hs hi) (hs hj) (hp.trans hq.symm)
 
 end ColumnPairDisjoint
+
+end
 
 end InfinitaryCombinatorics.PCF

@@ -12,8 +12,7 @@ universe u
 
 section SlabScreens
 
-variable {I A : Type u} {U : Ideal I} {g : I → ℕ} {χ τ : Cardinal.{u}}
-  {B : Cardinal.{u} → Set A} {P : I → Cardinal.{u} → Prop}
+variable {I : Type u} {U : Ideal I} {χ τ : Cardinal.{u}} {P : I → Cardinal.{u} → Prop}
 
 theorem eventually_below_finStep (h : ∀ ν < τ, U.Eventually fun j => P j ν) (m : ℕ) :
     U.Eventually fun j => ∀ n < m, finStep χ (n+1) < τ → P j (finStep χ (n+1)) := by
@@ -32,13 +31,13 @@ theorem eventually_below_finStep (h : ∀ ν < τ, U.Eventually fun j => P j ν)
 
 end SlabScreens
 
+section
+
+variable {δ : Cardinal.{u}}
+
 section FloorFibre
 
-variable {δ μ τ ν ρ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i t : Point δ} {C S : Set (Point δ)} {J K U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a n d : ℕ}
-  {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}} {f g : Point δ → ℕ}
-  {W : Ideal (Point δ × ℕ)}
+variable {J : Ideal (Point δ)} {a n : ℕ} {f : Point δ → ℕ}
 
 /-- The domain consists of all stations admitting a hit after the
 fixed cutoff. No arbitrary thinning or choice of a sparse subladder. -/
@@ -73,11 +72,12 @@ theorem first_floor_hit {Z : Set (Point δ × ℕ)} {b : ℕ}
 
 end FloorFibre
 
-section FloorMatrix
+section
 
-variable {δ χ τ ν : Cardinal.{u}} {I A : Type u} {K : Ideal I}
-  {u₀ : A → Cardinal.{u}} {B : Cardinal.{u} → Set A} {d : ℕ → A}
-  {p p' : I → A} {r : I → ℕ} {n m : ℕ}
+variable {χ τ ν : Cardinal.{u}} {I A : Type u} {K : Ideal I} {u₀ : A → Cardinal.{u}}
+  {B : Cardinal.{u} → Set A} {d : ℕ → A} {p : I → A} {r : I → ℕ} {n m : ℕ}
+
+section FloorMatrix
 
 /-- Every label in the first block occurs as a distinguished coordinate.
 No relation to an older smooth system is assumed. -/
@@ -112,10 +112,6 @@ end FloorMatrix
 
 section FloorVisit
 
-variable {δ χ τ ν : Cardinal.{u}} {I A : Type u} {K : Ideal I}
-  {u₀ : A → Cardinal.{u}} {B : Cardinal.{u} → Set A} {d : ℕ → A}
-  {p p' : I → A} {r : I → ℕ} {n m : ℕ}
-
 theorem FloorVisit.reject_low (v : FloorVisit χ u₀ B K r p)
     (w : FloorMatrix χ u₀ B d) (hn : ν < χ) :
     K.Eventually fun x => p x ∉ B ν :=
@@ -143,10 +139,6 @@ theorem FloorVisit.enters_terminal (v : FloorVisit χ u₀ B K r p)
 end FloorVisit
 
 section FloorRange
-
-variable {δ χ τ ν : Cardinal.{u}} {I A : Type u} {K : Ideal I}
-  {u₀ : A → Cardinal.{u}} {B : Cardinal.{u} → Set A} {d : ℕ → A}
-  {p p' : I → A} {r : I → ℕ} {n m : ℕ}
 
 theorem FloorVisit.reject_below (v : FloorVisit χ u₀ B K r p)
     (w : FloorMatrix χ u₀ B d) (hν : ν < Order.succ (omegaStep χ))
@@ -186,10 +178,6 @@ end FloorRange
 
 section FloorActual
 
-variable {δ χ τ ν : Cardinal.{u}} {I A : Type u} {K : Ideal I}
-  {u₀ : A → Cardinal.{u}} {B : Cardinal.{u} → Set A} {d : ℕ → A}
-  {p p' : I → A} {r : I → ℕ} {n m : ℕ}
-
 theorem FloorVisit.actual_fixed (v : FloorVisit χ u₀ B K r p)
     (w : FloorMatrix χ u₀ B d) (he : K.Eventually fun x => r x = n) :
     HasTrueCofinality (frame (u₀ ∘ p) K) (length (finStep χ (n+1))) := by
@@ -211,10 +199,6 @@ theorem FloorVisit.actual_divergent (v : FloorVisit χ u₀ B K r p)
 end FloorActual
 
 section FloorCharacter
-
-variable {δ χ τ ν : Cardinal.{u}} {I A : Type u} {K : Ideal I}
-  {u₀ : A → Cardinal.{u}} {B : Cardinal.{u} → Set A} {d : ℕ → A}
-  {p p' : I → A} {r : I → ℕ} {n m : ℕ}
 
 theorem FloorVisit.read_iff (v : FloorVisit χ u₀ B K r p)
     (w : FloorMatrix χ u₀ B d) :
@@ -251,15 +235,12 @@ theorem FloorVisit.read_iff (v : FloorVisit χ u₀ B K r p)
 
 end FloorCharacter
 
+end
+
 section ClubTrueLift
 
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {C E H S T X Y D Z : Set (Point δ)} {J U V : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a m n r d : ℕ}
-  {i p j : Point δ} {P Q : Point δ → Set (Ideal (Point δ))}
-  {𝒜 : Set (Ideal (Point δ))}
-  {s : ℕ → Point δ → Cardinal.{u}}
-  {W : ℕ → Point δ → Set (Ideal (Point δ))} {f : ℕ → Cardinal.{u}}
+variable {τ : Cardinal.{u}} {k b : Point δ → Cardinal.{u}} {Y : Set (Point δ)}
+  {U : Ideal (Point δ)} {i : Point δ}
 
 theorem ClubReading.sum (h : ClubReading k) (hb : ClubReading b)
     (hu : U.IsUltrafilterDual) {Y : Point δ → Ideal (Point δ)}
@@ -275,11 +256,12 @@ theorem ClubReading.sum (h : ClubReading k) (hb : ClubReading b)
 
 end ClubTrueLift
 
+end
+
 section InnerUpperTransfer
 
-variable {I X Z : Type u} {a : I → Cardinal.{u}} {b : Z → Cardinal.{u}}
-  {W : X → Ideal I} {K P : Ideal X} {U : Ideal I} {L : Ideal Z} {π : X → Z}
-  {τ σ : Cardinal.{u}}
+variable {I X : Type u} {a : I → Cardinal.{u}} {W : X → Ideal I} {K : Ideal X}
+  {τ : Cardinal.{u}}
 
 theorem inner_le_sum_reading (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i)
     (hu : ∀ x, (W x).IsUltrafilterDual) (hK : K.IsUltrafilterDual)
