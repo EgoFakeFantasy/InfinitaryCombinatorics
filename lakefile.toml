@@ -10,7 +10,7 @@ reservoir = true
 # Our umbrella imports use Lean's traditional visibility with modular Mathlib.
 # Declare this mix so Lake does not repeat the module-header warning on every import path.
 allowNonModules = true
-defaultTargets = ["InfinitaryCombinatorics", "Formalizations"]
+defaultTargets = ["InfinitaryCombinatorics", "Formalizations", "Checks"]
 
 [[lean_lib]]
 name = "InfinitaryCombinatorics"
@@ -37,6 +37,12 @@ name = "Sh805Research"
 srcDir = "Papers/Research/Sh805/src"
 roots = []
 globs = ["InfinitaryCombinatorics.PCF.Sh805.+"]
+
+# 验收模块只由检查入口导入。基础库和论文入口保持独立。
+[[lean_lib]]
+name = "Checks"
+roots = []
+globs = ["Checks.+"]
 
 [[require]]
 name = "mathlib"

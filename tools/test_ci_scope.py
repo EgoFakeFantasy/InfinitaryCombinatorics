@@ -18,6 +18,7 @@ class ScopeTest(unittest.TestCase):
             (["InfinitaryCombinatorics/InnerModel.lean"], ("inner-model", False, False, False)),
             (["InfinitaryCombinatorics/InnerModel/StarTests.lean"], ("inner-model", False, False, False)),
             (["CheckInnerModel.lean", "CheckBoolean.lean"], ("all", False, False, False)),
+            (["Checks/Names/MAD.lean"], ("all", False, False, False)),
             (["CheckConstructible.lean"], ("constructible", False, False, False)),
             (["InfinitaryCombinatorics/Forcing/Boolean/A.lean"], ("boolean", False, False, False)),
             (["README.en.md"], ("sources", False, False, False)),
@@ -54,6 +55,7 @@ class ScopeTest(unittest.TestCase):
     def test_audit_keeps_kernel_check(self):
         for bridge in ("constructible", "boolean", "inner-model"):
             src = scoped_audit(bridge)
+            self.assertIn("import Checks.Names\n", src)
             self.assertIn("collectAxioms name", src)
             self.assertIn("for name in selected do", src)
             self.assertNotIn("import Formalizations", src)
