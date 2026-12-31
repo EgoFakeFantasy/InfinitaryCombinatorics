@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.ArbitraryGround
+import Formalizations.CHBracket.JointModels
 
 /-!
 # The two targets in an arbitrary first-order model

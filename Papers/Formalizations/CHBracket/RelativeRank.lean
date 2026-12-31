@@ -1,6 +1,7 @@
 import Formalizations.CHBracket.RelativeParameters
 import YesMetaZFC.SetTheory.InaccessibleEnumeration
 import YesMetaZFC.SetTheory.Card.InfiniteBound
+import Formalizations.CHBracket.RelativeInaccessible
 
 /-!
 # Bringing Vκ and the given parameters into a single source

@@ -1,4 +1,4 @@
-import Formalizations.CHBracket.RelativeInaccessible
+import Formalizations.CHBracket.RelativeSquare
 
 /-!
 # A well-founded relation on the cardinal coding a transitive set

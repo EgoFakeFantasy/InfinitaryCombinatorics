@@ -1,4 +1,4 @@
-import Formalizations.CHBracket.RelativeRows
+import Formalizations.CHBracket.RelativeSource
 
 /-!
 # Large predicates over an arbitrary ground

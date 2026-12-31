@@ -1,4 +1,5 @@
-import Formalizations.CHBracket.RelativeSeed
+import Formalizations.CHBracket.RelativeDouble
+import Formalizations.CHBracket.RelativeTails
 
 /-!
 # Weak amenability for a square of tests

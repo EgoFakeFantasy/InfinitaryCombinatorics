@@ -1,4 +1,4 @@
-import Formalizations.CHBracket.SupplyModels
+import Formalizations.CHBracket.RelativeMeet
 
 /-!
 # Relations, graphs and choice in the small model

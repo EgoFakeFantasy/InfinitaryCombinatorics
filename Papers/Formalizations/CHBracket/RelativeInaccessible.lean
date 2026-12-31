@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.RelativePowerSet
+import Formalizations.CHBracket.RelativeRegular
 
 /-!
 # The strongly Ramsey assertion implies inaccessibility in ZFC

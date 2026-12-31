@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.JointGoals
+import Formalizations.CHBracket.StrongSentence
 
 /-!
 # Internal forceability of both sides

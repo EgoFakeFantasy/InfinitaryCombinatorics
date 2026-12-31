@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.RelativeRowValues
+import Formalizations.CHBracket.RelativeNormal
 
 /-!
 # Uniformizing the answers on a large set of rows

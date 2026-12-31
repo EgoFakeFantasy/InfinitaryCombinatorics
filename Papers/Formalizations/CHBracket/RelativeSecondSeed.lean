@@ -1,4 +1,6 @@
 import Formalizations.CHBracket.RelativeProductLos
+import Formalizations.CHBracket.RelativeCoordinates
+import Formalizations.CHBracket.RelativeFixed
 
 /-!
 # Exactly which elements lie below the second coordinate?

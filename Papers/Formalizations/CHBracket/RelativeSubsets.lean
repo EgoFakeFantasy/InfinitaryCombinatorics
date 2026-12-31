@@ -1,4 +1,4 @@
-import Formalizations.CHBracket.RelativeDiagram
+import Formalizations.CHBracket.RelativeSeed
 
 /-!
 # The first ultrapower has exactly the old subsets of the critical point

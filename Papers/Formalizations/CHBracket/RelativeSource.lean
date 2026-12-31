@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.RelativeBase
+import Formalizations.CHBracket.StrongSentence
 
 /-!
 # A source and its external measure in the ambient model

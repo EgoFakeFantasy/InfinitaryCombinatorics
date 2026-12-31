@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.AmbientOrder
+import Formalizations.CHBracket.CollapseForce
 
 /-!
 # Agreement at every nonzero condition

@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.RelativeRepresentatives
+import Formalizations.CHBracket.RelativeComplete
 
 /-!
 # Membership and descending comparisons on graphs

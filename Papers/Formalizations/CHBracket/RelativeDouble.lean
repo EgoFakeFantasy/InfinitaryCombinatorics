@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.RelativeFubini
+import Formalizations.CHBracket.RelativeRectangle
 
 /-!
 # The Fubini product measures the internal square

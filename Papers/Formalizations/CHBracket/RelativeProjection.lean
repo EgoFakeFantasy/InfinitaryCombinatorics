@@ -1,4 +1,4 @@
-import Formalizations.CHBracket.RelativeDiagonal
+import Formalizations.CHBracket.RelativeExtension
 
 /-!
 # Pulling back representatives along a projection of measured sets
