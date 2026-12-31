@@ -1,4 +1,5 @@
-import Formalizations.UniversalNull.QuotedIntegral
+import Formalizations.UniversalNull.VoterPrice
+import Formalizations.UniversalNull.FiniteAntichain
 
 /-! Strict positivity and order, at arbitrary internal precision. -/
 noncomputable section
@@ -22,7 +23,6 @@ local_alias "fin" => Finite_d pairs w
 local_alias "fn" => M.IsSetFunctionFromTo pairs
 open InfinitaryCombinatorics.Formalizations.UniversalNull.Samples
 open Mesh Birth
-open Samples.Disintegration
 open YesMetaZFC.SetTheory.Internal
 
 variable (hw : M.IsOmega w) (src : BooleanZF.Cba_d pairs B S z)

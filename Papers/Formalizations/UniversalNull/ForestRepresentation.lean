@@ -1,6 +1,5 @@
 import Formalizations.UniversalNull.ForestProductLaw
 import Formalizations.UniversalNull.LabelAction
-import Formalizations.UniversalNull.SpatialGroup
 
 /-! The whole group of ground prefix maps acts on the completed two-step forest, with its original indexing. -/
 noncomputable section

@@ -1,4 +1,4 @@
-import Formalizations.UniversalNull.RetainedChild
+import Formalizations.UniversalNull.PlantedChild
 
 /-! Split at the first outer mark. Everything lying later in the
 diagram has a distinguished base, even at a nested endpoint. -/

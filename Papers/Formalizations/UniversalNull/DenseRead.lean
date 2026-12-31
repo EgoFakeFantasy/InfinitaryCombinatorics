@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.FrontRectangle
+import Formalizations.UniversalNull.EventClosure
 
 /-! Lifting the simultaneous front and the positive restricted section
 back to a single condition of the actual two-step forcing. -/

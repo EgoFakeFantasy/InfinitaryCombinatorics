@@ -1,4 +1,4 @@
-import Formalizations.UniversalNull.RateTower
+import Formalizations.UniversalNull.PartExpectation
 
 /-! An integral of a named charge against an indicator, expressed entirely by ground sets. -/
 noncomputable section

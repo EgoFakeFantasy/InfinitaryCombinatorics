@@ -1,4 +1,4 @@
-import Formalizations.UniversalNull.PrefixPlacement
+import Formalizations.UniversalNull.PrefixTargets
 
 /-! Subdivide every selected cell, reserving the all-zero continuation
 in each. Every source is indexed by its canonical internal word. -/

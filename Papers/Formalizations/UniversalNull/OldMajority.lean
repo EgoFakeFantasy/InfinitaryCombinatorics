@@ -1,4 +1,3 @@
-import Formalizations.UniversalNull.BoxPartition
 import Formalizations.UniversalNull.HalfDensity
 import Formalizations.UniversalNull.TupleCenter
 

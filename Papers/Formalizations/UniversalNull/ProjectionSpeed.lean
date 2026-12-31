@@ -1,6 +1,5 @@
 import Formalizations.UniversalNull.AdjointProjection
-import Formalizations.UniversalNull.ReadAcross
-import Formalizations.UniversalNull.FastTransport
+import Formalizations.UniversalNull.Coordinates
 
 noncomputable section
 namespace InfinitaryCombinatorics.Formalizations.UniversalNull.Preparation

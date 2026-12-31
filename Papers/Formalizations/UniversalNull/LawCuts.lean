@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.LawOrder
+import Formalizations.UniversalNull.BorelLaw
 
 /-! For each threshold r, the open region is the union of all clopen cuts of mass strictly less than r. -/
 noncomputable section

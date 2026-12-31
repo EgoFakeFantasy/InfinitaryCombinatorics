@@ -1,6 +1,5 @@
 import Formalizations.UniversalNull.CheckedRating
 import Formalizations.UniversalNull.CrossMarks
-import Formalizations.UniversalNull.LargerRates
 
 noncomputable section
 namespace InfinitaryCombinatorics.Formalizations.UniversalNull.Preparation

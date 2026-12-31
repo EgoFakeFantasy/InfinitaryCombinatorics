@@ -1,4 +1,3 @@
-import Formalizations.UniversalNull.OpenColumns
 import Formalizations.UniversalNull.InputChange
 
 /-! A substitution fixing the base respects order on each generic fibre. Its kernel consists precisely of the sections missing the range on that fibre. -/

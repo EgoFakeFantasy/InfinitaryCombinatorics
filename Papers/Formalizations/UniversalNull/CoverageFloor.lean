@@ -1,5 +1,5 @@
 import Formalizations.UniversalNull.RemoveGap
-import Formalizations.UniversalNull.UniformFloors
+import Formalizations.UniversalNull.ProjectedFloor
 
 /-! Choose a base condition and an error bound before choosing a table. Every sufficiently large clopen union of slots then leaves a uniform positive mark over that condition. -/
 noncomputable section

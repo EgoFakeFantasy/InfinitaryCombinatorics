@@ -1,5 +1,6 @@
 import Formalizations.UniversalNull.SplitDynamics
 import Formalizations.UniversalNull.ReorderRows
+import Formalizations.UniversalNull.SplitExchange
 
 /-! Diagonal operation on the reading maps, including the naturality
 square for simultaneous injections on both sorts of indices. -/

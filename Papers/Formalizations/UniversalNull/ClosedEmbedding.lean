@@ -1,5 +1,4 @@
 import Formalizations.UniversalNull.ClosedAlgebra
-import Formalizations.UniversalNull.PartAdjunction
 import Formalizations.UniversalNull.OrbitProduct
 
 /-! Restriction of a complete Boolean embedding to closed subalgebras, together with the induced projection and section on their positive parts. -/

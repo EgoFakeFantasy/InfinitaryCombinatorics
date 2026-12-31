@@ -1,5 +1,5 @@
 import Formalizations.UniversalNull.GridSection
-import Formalizations.UniversalNull.GridFibreMap
+import Formalizations.UniversalNull.GridFibreRead
 
 noncomputable section
 namespace InfinitaryCombinatorics.Formalizations.UniversalNull.Preparation
@@ -30,7 +30,6 @@ variable {N₁ : Structure.{u}} (Z' : N₁.Models ZFC) (e : M.Domain → N₁.Do
     {P' Q' S' R' : N₁.Domain}
 local_alias "target" => kpair_interpretation_l N₁ Z'.1 (KP.exists_pair (ZF.modelsKP (ZFC.models_zf_l Z')))
 local_alias "edge" => image_entry_iff_l e inj full (KP.exists_pair kp) Z'.1
-open Samples
 local_alias "im" => image_member_l e inj full
 include inj full
 variable (od : Cond_order_d M D V D) (oc : Cond_order_d M C S C) (ou : Cond_order_d M U T U)

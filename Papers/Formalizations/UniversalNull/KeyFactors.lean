@@ -1,5 +1,7 @@
 import Formalizations.UniversalNull.KeySide
 import Formalizations.UniversalNull.KeySaturation
+import Formalizations.UniversalNull.CompressionProduct
+import Formalizations.UniversalNull.EarlyLabels
 
 /-! After taking the local fixed points, the two original factors still generate a dense family of rectangles. The second factor is transported by its own columns. -/
 noncomputable section

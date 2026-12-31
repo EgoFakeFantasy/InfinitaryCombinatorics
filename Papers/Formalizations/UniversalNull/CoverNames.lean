@@ -1,5 +1,5 @@
-import Formalizations.UniversalNull.CoverCoding
-import Formalizations.UniversalNull.LabelRows
+import Formalizations.UniversalNull.WideCover
+import Formalizations.UniversalNull.FinalFamilies
 
 /-! The relation supplied by an arbitrary name for a family cannot
 have both null rows and total union. The indexed test therefore
@@ -15,13 +15,7 @@ open scoped InfinitaryCombinatorics.Forcing
 open YesMetaZFC YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project
 open InfinitaryCombinatorics.Forcing.Boolean (Name Reads)
 
-
 open TopologicalSpace Cardinal SetIdeal Invariants
-
-open InfinitaryCombinatorics.CountableSupport
-open YesMetaZFC.Model.Forcing.Internal
-
-open YesMetaZFC.Model.Forcing
 
 variable {B : Type u} [CompleteBooleanAlgebra B] {K : Type}
 

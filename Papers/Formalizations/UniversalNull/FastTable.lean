@@ -1,4 +1,4 @@
-import Formalizations.UniversalNull.PreparationFamily
+import Formalizations.UniversalNull.PreparationReading
 
 noncomputable section
 namespace InfinitaryCombinatorics.Formalizations.UniversalNull.Preparation

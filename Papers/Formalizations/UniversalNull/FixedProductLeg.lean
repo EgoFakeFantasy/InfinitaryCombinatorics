@@ -1,4 +1,6 @@
 import Formalizations.UniversalNull.SectionPair
+import Formalizations.UniversalNull.FlatCommutation
+import Formalizations.UniversalNull.FixedTileLeg
 
 /-! The group action, full fixed range and compatibility of the two columns on two genuine completions of relative products. -/
 noncomputable section

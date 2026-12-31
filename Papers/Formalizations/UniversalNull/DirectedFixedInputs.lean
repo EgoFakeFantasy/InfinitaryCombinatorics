@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.UnionReading
+import Formalizations.UniversalNull.FixedFunctor
 
 /-! The two fixed readings at a directed limit. Both domains are
 constructed from the final algebras. The old isomorphisms determine

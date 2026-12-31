@@ -1,5 +1,4 @@
 import Formalizations.UniversalNull.InputWords
-import Formalizations.UniversalNull.GroundLimsup
 
 /-! The joint algebra uses the residual filter outside and the measure
 filter inside. Thus the common random point avoids every old null hull. -/

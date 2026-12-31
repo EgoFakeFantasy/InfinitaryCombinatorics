@@ -1,5 +1,6 @@
 import Formalizations.UniversalNull.MovedLeg
 import Formalizations.UniversalNull.ForestColumns
+import Formalizations.UniversalNull.LocalCompression
 
 /-! Lift a simultaneous compression through an equivariant leg, allowing a fixed second factor. -/
 noncomputable section

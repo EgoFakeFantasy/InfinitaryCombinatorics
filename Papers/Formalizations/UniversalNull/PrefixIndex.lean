@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.CutPrinting
+import Formalizations.UniversalNull.MergeTemplate
 
 /-! A prefix uses a literal restriction of the original serial domain and outer list. Its code stays in H(k) without increasing the support. -/
 noncomputable section

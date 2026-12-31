@@ -1,8 +1,5 @@
 import Formalizations.UniversalNull.CheckedFloor
 import Formalizations.UniversalNull.ForceSectionState
-import Formalizations.UniversalNull.ChangedInput
-import Formalizations.UniversalNull.ForceChargeHit
-import Formalizations.UniversalNull.RateAgreement
 
 /-! Integrate the random sections once in the extension carrying the table state. Support on every positive old digit bound passes to this single integral. -/
 noncomputable section

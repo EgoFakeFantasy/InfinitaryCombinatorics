@@ -1,5 +1,6 @@
 import Formalizations.UniversalNull.RandomExt
 import Formalizations.UniversalNull.StepIdentities
+import Formalizations.UniversalNull.SplitTuple
 
 /-! Swap two successive full random extensions, keeping track of both
 old subcolumns and the action on every joint event. -/

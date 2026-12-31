@@ -1,8 +1,4 @@
-import Formalizations.UniversalNull.StarFilterLeg
-import Formalizations.UniversalNull.FlatDigit
-import Formalizations.UniversalNull.LinkedMarginal
 import Formalizations.UniversalNull.NaturalIntegrals
-import Formalizations.UniversalNull.StateLift
 
 noncomputable section
 namespace InfinitaryCombinatorics.Formalizations.UniversalNull.Preparation

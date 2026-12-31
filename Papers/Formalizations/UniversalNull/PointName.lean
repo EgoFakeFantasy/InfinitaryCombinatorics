@@ -1,7 +1,4 @@
 import Formalizations.UniversalNull.GenericPoint
-import Formalizations.UniversalNull.NameChoice
-import Formalizations.UniversalNull.ForceCharge
-import Formalizations.UniversalNull.ForceChargeHit
 
 /-! The maximum principle fixes one name before the generic is chosen. Its positivity test is the original Boolean order. -/
 noncomputable section

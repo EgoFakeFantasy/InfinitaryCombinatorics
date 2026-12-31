@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.TrackMap
+import Formalizations.UniversalNull.RandomFubini
 
 /-! Existence, intrinsic uniqueness and first-coordinate reading of a track embedding. -/
 noncomputable section

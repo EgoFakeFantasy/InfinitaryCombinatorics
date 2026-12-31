@@ -1,6 +1,7 @@
 import Formalizations.UniversalNull.PoolRepresentative
 import Formalizations.UniversalNull.DiagonalTruth
 import Formalizations.UniversalNull.PriceImage
+import Formalizations.UniversalNull.PoolView
 
 noncomputable section
 namespace InfinitaryCombinatorics.Formalizations.UniversalNull.Preparation

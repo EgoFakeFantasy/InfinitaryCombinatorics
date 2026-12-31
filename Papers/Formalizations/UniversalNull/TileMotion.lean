@@ -1,8 +1,7 @@
-import Formalizations.UniversalNull.OrbitProduct
-import Formalizations.UniversalNull.ThreadMotion
 import Formalizations.UniversalNull.RebracketMotion
-import Formalizations.UniversalNull.OrbitLift
-import Formalizations.UniversalNull.GroupImage
+import Formalizations.UniversalNull.RightAction
+import Formalizations.UniversalNull.FixedMotion
+import Formalizations.UniversalNull.SharedColumns
 
 /-! Extend a group element on the first factor while leaving the second coordinate unchanged. Use the inverse raw action for the covariant action on opens. -/
 noncomputable section

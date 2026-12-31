@@ -1,5 +1,4 @@
 import Formalizations.UniversalNull.BoundReading
-import Formalizations.UniversalNull.CoverCoding
 
 /-! Any small dominating family would supply persistent fresh members
 of the union of its singletons. Capture excludes this. -/

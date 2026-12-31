@@ -1,5 +1,3 @@
-import Formalizations.UniversalNull.CoreComposition
-import Formalizations.UniversalNull.CoreSquare
 import Formalizations.UniversalNull.OldMasks
 import Formalizations.UniversalNull.ClopenTests
 

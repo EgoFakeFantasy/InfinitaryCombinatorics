@@ -2,7 +2,6 @@ import Formalizations.UniversalNull.DirectedSections
 import Formalizations.UniversalNull.ActualLive
 import Formalizations.UniversalNull.PayCharge
 import Formalizations.UniversalNull.PriceAgreement
-import Formalizations.UniversalNull.TruthDigits
 
 /-! The actual table is the truth table of a single named probability on old events, continuous on every old directed family. -/
 noncomputable section

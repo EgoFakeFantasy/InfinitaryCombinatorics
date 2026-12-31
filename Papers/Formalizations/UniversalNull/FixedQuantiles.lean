@@ -28,13 +28,14 @@ open Mesh
 local_alias "val" => UnitReal_d pairs w
 local_alias "bor" => Borel_d pairs w P
 
-variable (M : Structure.{u}) in
+variable (M)
 set_predicate Good_d / good_m (P h D) in M :=
   ⟪∀ x, x ∈ D ↔ x ∈ P ∧ entry_sat_l(x,x,h)⟫
 
-variable (M : Structure.{u}) in
 set_predicate Conull_d / conull_m (P μ D) in M :=
   ⟪∃ U, Laws.negligible_sat_l(μ,U) ∧ Laws.minus_sat_l(P,U,D)⟫
+
+variable {M}
 
 variable (ma : Law_d pairs w P μ) (mb : Law_d pairs w P ν)
     (cc : Cuts_d M w P C)

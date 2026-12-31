@@ -1,4 +1,4 @@
-import Formalizations.UniversalNull.BoundedReading
+import Formalizations.UniversalNull.ReadPoints
 
 /-! Local equality of names and substitution in null tests. All
 formulas here use Boolean values of the actual algebra. -/

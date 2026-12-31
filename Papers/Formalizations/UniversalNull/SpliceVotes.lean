@@ -1,5 +1,4 @@
 import Formalizations.UniversalNull.ReservoirReplay
-import Formalizations.UniversalNull.LabelOverlap
 import Formalizations.UniversalNull.InsertedMap
 
 /-! The insertion property quantifies over petal conditions and labels alone. It is independent of the matrix of point names and of the eventual test. -/

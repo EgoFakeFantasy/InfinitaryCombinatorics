@@ -1,5 +1,4 @@
 import Formalizations.UniversalNull.PartColumn
-import Formalizations.UniversalNull.RateIdentity
 
 /-! Every finitely additive probability admits a mean for the masked values read on the original algebra. -/
 noncomputable section

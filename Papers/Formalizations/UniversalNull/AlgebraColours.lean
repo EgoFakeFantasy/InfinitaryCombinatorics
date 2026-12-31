@@ -1,4 +1,4 @@
-import Formalizations.UniversalNull.CountableSelection
+import Formalizations.UniversalNull.MarkLayout
 
 /-! Code a small Boolean algebra by a labelled order. Only the
 carriers, operations and distinguished values are encoded. Equality

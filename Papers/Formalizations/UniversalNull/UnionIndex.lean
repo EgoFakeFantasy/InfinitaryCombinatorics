@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.MergeMarks
+import Formalizations.UniversalNull.MergeTemplate
 
 noncomputable section
 namespace InfinitaryCombinatorics.Formalizations.UniversalNull.Preparation

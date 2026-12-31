@@ -1,6 +1,4 @@
-import Formalizations.UniversalNull.RowTransport
-import Formalizations.UniversalNull.CellPass
-import Formalizations.UniversalNull.UnaryAdmissible
+import Formalizations.UniversalNull.KeyTube
 
 /-! Number the cells of an arbitrary internal finite table by precisely the first n keys. Their complement in the unary coding is the all-ones cylinder of length n. -/
 noncomputable section

@@ -39,7 +39,6 @@ theoremₛ positive_cell (hw : M.IsOmega w) (py : M.IsPowerSetOf P w)
   obtain_dep ⟨i,X,ix,bx⟩ := cover b hb
   exact ⟨X,(ran X).mpr ⟨i,ix⟩,bx⟩
 
-section
 variable (J : kpair_convention_l.Interpretation M)
 set_predicate Data_d / data_m (w P Q I R T b F W X) in M using J :=
   ⟪entry_sat_l(b,F,R) ∧ entry_sat_l(b,W,T) ∧ W ⊆ P ∧
@@ -53,7 +52,6 @@ set_predicate Large_d / large_m (w P Q I R T k b) in M using J :=
 set_predicate GoodList_d / goodList_m (w P Q I R T k l j G b) in M using J :=
   ⟪∃ F W X Y, Data_d(w,P,Q,I,R,T,b,F,W,X) ∧ ¬ CantorMass.bound_sat_l(w,P,k,X) ∧
     fits_sat_l(w,P,j,I,F,G) ∧ sectionMeet_sat_l(I,G,W,Y) ∧ ¬ CantorMass.bound_sat_l(w,P,l,Y)⟫
-end
 
 theoremₛ positive_gap (hw : M.IsOmega w) (py : M.IsPowerSetOf P w)
     (pow : M.IsPowerSetOf Q P) (sub : M.MemberSubset A P) (pos : ¬ Null_d pairs w P A)
@@ -88,15 +86,12 @@ set_predicate Allowed_d / allowed_m (O i H) in M :=
   ⟪∀ L, entry_sat_l(i,L,O) → H ∈ L⟫
 end
 
-section
-variable (J : kpair_convention_l.Interpretation M)
 set_predicate Candidate_d / candidate_m (w P j O F i H) in M using J :=
   ⟪allowed_sat_l(O,i,H) ∧ approx_sat_l(w,P,j,F,i,H)⟫
 
 set_predicate Available_d / available_m (w P Q I A R T O) in M using J :=
   ⟪∀ b ∈ A, ∀ F W X, data_sat_l(w,P,Q,I,R,T,b,F,W,X) → ∀ j ∈ w, ∀ i ∈ I,
     ∃ H, Candidate_d(w,P,j,O,F,i,H)⟫
-end
 
 variable {O : M.Domain}
 
@@ -124,8 +119,6 @@ theoremₛ restricted_choice (pow : M.IsPowerSetOf Q P)
   refine ⟨U,eu,fun x hx => (away x hx).trans ?_⟩
   exact ⟨fun h => ⟨H,ih,h⟩,fun ⟨Y,iy,hy⟩ => (fg.1.2 i Y H iy ih) ▸ hy⟩
 
-section
-variable (J : kpair_convention_l.Interpretation M)
 set_predicate RestrictedList_d / restrictedList_m () bound in M using J :=
   ⟪∀ w P Q I A R T O, Formula.satisfies_isOmega_iff(w) → Formula.satisfies_isPowerSet_iff(P,w) →
     Formula.satisfies_isPowerSet_iff(Q,P) → finite_sat_l(w,I) →
@@ -138,7 +131,6 @@ set_predicate RestrictedList_d / restrictedList_m () bound in M using J :=
         (∀ i H, entry_sat_l(i,H,G) → allowed_sat_l(O,i,H) ∧ CantorMass.clopen_sat_l(w,P,H)) ∧
         C ⊆ A ∧ ¬ CantorMass.null_sat_l(w,P,C) ∧
         ∀ b ∈ C, GoodList_d(w,P,Q,I,R,T,k,l,j,G,b)⟫
-end
 
 theoremₛ restricted_list_in_model : RestrictedList_d pairs := by
   intro w P Q I A R T O hw py pow fi sub pos good available
@@ -192,8 +184,6 @@ theoremₛ derives_restrictedList : Derives ZFC restrictedList := by
   let J := kpair_interpretation_l N z.1 (KP.exists_pair (ZF.modelsKP (ZFC.models_zf_l z)))
   exact fun f => (restrictedList_sat_l J z.1 (⟨Fin.elim0,f⟩ : Env N 0)).mpr (restricted_list_in_model z)
 
-section
-variable (J : kpair_convention_l.Interpretation M)
 set_predicate FixedList_d / fixedList_m () bound in M using J :=
   ⟪∀ w P Q I A R T, Formula.satisfies_isOmega_iff(w) → Formula.satisfies_isPowerSet_iff(P,w) →
     Formula.satisfies_isPowerSet_iff(Q,P) → finite_sat_l(w,I) →
@@ -205,7 +195,6 @@ set_predicate FixedList_d / fixedList_m () bound in M using J :=
         (∀ i H, entry_sat_l(i,H,G) → CantorMass.clopen_sat_l(w,P,H)) ∧
         C ⊆ A ∧ ¬ CantorMass.null_sat_l(w,P,C) ∧
         ∀ b ∈ C, GoodList_d(w,P,Q,I,R,T,k,l,j,G,b)⟫
-end
 
 theoremₛ fixed_list_in_model : FixedList_d pairs := by
   intro w P Q I A R T hw py pow fi sub pos good

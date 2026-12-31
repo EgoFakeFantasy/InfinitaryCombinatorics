@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.ExhaustiveMarginal
+import Formalizations.UniversalNull.ForcedDisintegration
 
 /-! A strictly positive joint state disintegrates over an exhaustive
 marginal. Independence preserves the prices of the prescribed events on

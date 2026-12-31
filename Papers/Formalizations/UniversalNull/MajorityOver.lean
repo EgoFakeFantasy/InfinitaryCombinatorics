@@ -1,5 +1,4 @@
 import Formalizations.UniversalNull.ImageMajority
-import Formalizations.UniversalNull.SectionExtension
 import Formalizations.UniversalNull.InputPath
 
 noncomputable section

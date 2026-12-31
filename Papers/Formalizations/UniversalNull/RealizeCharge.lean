@@ -1,6 +1,5 @@
-import Formalizations.UniversalNull.OneVoter
 import Formalizations.UniversalNull.CellName
-import Formalizations.UniversalNull.CheckedPrice
+import Formalizations.UniversalNull.PointCharge
 
 /-! Each charge in a particular extension is read from an everywhere valid charge name. Use a point mass off the event that the original name denotes a charge. -/
 noncomputable section
@@ -26,8 +25,8 @@ open YesMetaZFC.SetTheory.Internal
 variable {μ ν ξ η α β γ δ ρ σ τ E₂ X₂ Y₂ K₀ K₁ K₂ A₁ A₂ : M.Domain}
 variable {e e₀ e₁ d₀ d₁ t₀ t₁ s₀ s₁ p₀ p₁ q₀ q₁ r₀ r₁ : M.Domain}
 variable (hw : M.IsOmega w) (py : pow P w)
-open Samples Samples.Pricing Samples.Average Samples.Mesh Birth BooleanZF
-open Forest Insertion Samples.Disintegration RandomInput
+open Samples Samples.Pricing Samples.Mesh Birth BooleanZF
+open Forest Insertion RandomInput
 variable {θ χ Λ Δ Ψ Φ φ ε : M.Domain}
 variable (alg : Cba_d pairs B S z)
     (ord : Cond_order_d M D R D) (reg : Forest.Regular_d M D R B S z)

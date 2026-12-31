@@ -1,5 +1,4 @@
 import Formalizations.UniversalNull.PositiveCarrier
-import Formalizations.UniversalNull.PriceRestriction
 
 /-! Actual inclusions and inherited probability tables, with a common order relation and a common zero. -/
 noncomputable section

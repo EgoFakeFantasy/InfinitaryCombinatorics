@@ -1,7 +1,5 @@
 import Formalizations.UniversalNull.WeakLimit
-import Formalizations.UniversalNull.StateDisintegration
-import Formalizations.UniversalNull.ForceChargeHit
-import Formalizations.UniversalNull.CheckedBoolean
+import Formalizations.UniversalNull.ExhaustiveMarginal
 
 /-! Use an exhaustive strictly positive marginal to condition a joint charge. Positive mass is required only on the base, allowing kernels on the other side. -/
 noncomputable section
@@ -40,7 +38,7 @@ local_alias "valD" => Qval_d M D V D
 local_alias "ezD" => preserves_zfc_l od Z
 local_alias "chkD" => fun Ω (e : M.Domain → (atD Ω).Domain) =>
   ∀ x s, Check_d M b x s → Qval_d M D V D Ω s (e x)
-open Samples.Disintegration Samples.Average Birth Samples.Mesh
+open Samples.Disintegration Birth Samples.Mesh
 variable {Γ H' A' B' U' T' K' : M.Domain}
 variable (reg : Regular_d M D V B S z)
     (alg : BooleanZF.Cba_d pairs B S z) (big : BooleanZF.Cba_d pairs A R o)

@@ -1,7 +1,7 @@
-import Formalizations.UniversalNull.Paste
 import Formalizations.UniversalNull.LaneCompose
 import Formalizations.UniversalNull.PrefixSampledForest
 import YesMetaZFC.Tactic.Witness.Maps
+import Formalizations.UniversalNull.DiagonalName
 
 /-! Choose the constant top so every actual reindexing fixes the check
 anchor, even when the label order is not antisymmetric. -/

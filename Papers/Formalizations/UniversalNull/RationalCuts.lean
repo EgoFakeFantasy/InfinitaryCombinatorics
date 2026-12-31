@@ -1,4 +1,4 @@
-import Formalizations.UniversalNull.FiniteCoordinates
+import Formalizations.UniversalNull.WindowCode
 
 /-! The closed upper rationals of a real number in the unit interval.
 Two disjoint-sum inequalities on these cuts force exact additivity. -/

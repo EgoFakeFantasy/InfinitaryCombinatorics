@@ -1,5 +1,6 @@
 import Formalizations.UniversalNull.ExpansionTwice
 import Formalizations.UniversalNull.PoolImages
+import Formalizations.UniversalNull.FullSlot
 
 noncomputable section
 namespace InfinitaryCombinatorics.Formalizations.UniversalNull.Preparation

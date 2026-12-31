@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.PairedInputs
+import Formalizations.UniversalNull.FubiniThrough
 
 /-! Pack two successive full random filters over the same base. The output records every prescribed section whose closed core is met. -/
 noncomputable section

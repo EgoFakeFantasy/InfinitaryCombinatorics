@@ -1,5 +1,4 @@
 import Formalizations.UniversalNull.ProductNaturality
-import Formalizations.UniversalNull.SamplerArrow
 
 /-! The relative product operation on all finite position algebras.
 The parameter W is fixed and common to every component of the frame. -/

@@ -1,6 +1,7 @@
 import Formalizations.UniversalNull.CheckedMarks
 import Formalizations.UniversalNull.ComparePrices
 import Formalizations.UniversalNull.ActualTable
+import Formalizations.UniversalNull.CheckedPayoff
 
 /-! The checked table has actual generic realizations on the recomputed base. Its voter columns may therefore be formed on the same panel as the new ones. -/
 noncomputable section

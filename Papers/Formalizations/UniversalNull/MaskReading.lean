@@ -1,5 +1,4 @@
 import Formalizations.UniversalNull.MaskSupport
-import Formalizations.UniversalNull.CheckedBoolean
 
 noncomputable section
 namespace InfinitaryCombinatorics.Formalizations.UniversalNull.Preparation

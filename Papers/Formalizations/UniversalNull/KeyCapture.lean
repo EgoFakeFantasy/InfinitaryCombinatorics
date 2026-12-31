@@ -1,5 +1,6 @@
 import Formalizations.UniversalNull.KeyIdleRange
 import Formalizations.UniversalNull.SectionStabilizer
+import Formalizations.UniversalNull.InputRange
 
 /-! The earlier fixed algebra is recognized inside the next full random algebra. A pointwise stabilizer records exactly the intersection with the next local fixed algebra. -/
 noncomputable section

@@ -1,6 +1,7 @@
 import Formalizations.UniversalNull.AverageRate
 import Formalizations.UniversalNull.RatedInput
 import Formalizations.UniversalNull.SwitchGeneric
+import Formalizations.UniversalNull.CommonMasks
 
 /-! Forcing a ground mask and taking the corresponding core image in the base extension give precisely the same section. -/
 noncomputable section

@@ -1,5 +1,6 @@
 import Formalizations.UniversalNull.DiagonalSamplerData
 import Formalizations.UniversalNull.FullFixedProduct
+import Formalizations.UniversalNull.ProductSamplerData
 
 /-! Activation. The given sampler produces an actual new sampler on
 B ×_U A. The same right copy of A is the whole new fixed algebra, and

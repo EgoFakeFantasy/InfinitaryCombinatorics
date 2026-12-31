@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.MarkVote
+import Formalizations.UniversalNull.SamplerName
 
 noncomputable section
 namespace InfinitaryCombinatorics.Formalizations.UniversalNull.Preparation

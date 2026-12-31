@@ -1,5 +1,7 @@
 import Formalizations.UniversalNull.OrbitGrid
 import Formalizations.UniversalNull.FlattenProjection
+import Formalizations.UniversalNull.FaRestriction
+import Formalizations.UniversalNull.FaGrid
 
 /-! For the reverse projection, use the self-product over the fixed base, take the common product over the first copy, and then flatten. -/
 noncomputable section

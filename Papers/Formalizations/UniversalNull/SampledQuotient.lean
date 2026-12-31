@@ -1,4 +1,7 @@
 import Formalizations.UniversalNull.FiniteState
+import Formalizations.UniversalNull.Detection
+import Formalizations.UniversalNull.DrawPanel
+import Formalizations.UniversalNull.QuotientPanel
 
 /-! Simultaneous detection in the extension gives a positive panel
 on the completion of the old conditions surviving the common generic. -/

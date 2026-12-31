@@ -1,4 +1,5 @@
-import Formalizations.UniversalNull.RandomRows
+import Formalizations.UniversalNull.VoterPrice
+import Formalizations.UniversalNull.QuotedName
 
 /-! At a fixed precision, one generic reads both digits chosen by the
 same voter. This gives the product estimate without a distributional

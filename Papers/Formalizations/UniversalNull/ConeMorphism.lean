@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.DenseCone
+import Formalizations.UniversalNull.PathThread
 
 /-! Transport a system of projections and lifting squares to arbitrary
 concrete completions. Only the common tail is needed for a path. -/

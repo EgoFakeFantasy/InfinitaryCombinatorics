@@ -1,4 +1,4 @@
-import Formalizations.UniversalNull.ReadHulls
+import Formalizations.UniversalNull.ReadWindows
 
 /-! Extend a local choice of digits arbitrarily outside the zone.
 The associated null test has the prescribed value on the whole zone. -/

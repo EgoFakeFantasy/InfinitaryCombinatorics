@@ -1,5 +1,3 @@
-import Formalizations.UniversalNull.ColumnHom
-import Formalizations.UniversalNull.DirectLimits
 import Formalizations.UniversalNull.PositiveSection
 
 noncomputable section
@@ -25,7 +23,7 @@ open YesMetaZFC.SetTheory.Internal
 variable {μ ν ξ η α β γ δ ρ σ τ E₂ X₂ Y₂ K₀ K₁ K₂ A₁ A₂ : M.Domain}
 variable {e e₀ e₁ d₀ d₁ t₀ t₁ s₀ s₁ p₀ p₁ q₀ q₁ r₀ r₁ : M.Domain}
 variable (hw : M.IsOmega w) (py : pow P w)
-open Forest Insertion Samples
+open Forest Insertion
 variable {θ θ₀ θ₁ u₂ v₀ v₁ v₂ f₀ f₁ F₀ F₁ D₀ D₁ O₀ O₁ R₀ R₁ S₀ S₁ : M.Domain}
 variable {Δ Γ Λ Φ Ψ Ξ Θ z₀ z₁ : M.Domain}
 

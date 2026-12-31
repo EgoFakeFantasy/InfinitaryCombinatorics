@@ -1,5 +1,6 @@
 import Formalizations.UniversalNull.DigitCuts
-import Formalizations.UniversalNull.Charge
+import Formalizations.UniversalNull.ThresholdMean
+import Formalizations.UniversalNull.VoterColumn
 
 /-! Read a bounded real name against a finitely additive charge. Threshold prices approximate the result uniformly. -/
 noncomputable section

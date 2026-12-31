@@ -1,6 +1,4 @@
 import Formalizations.UniversalNull.MatchSums
-import Formalizations.UniversalNull.DeterminedBits
-import Formalizations.UniversalNull.PrefixRemainder
 
 /-! Only the all-zero continuation in the free block can escape the source cells. -/
 noncomputable section

@@ -1,6 +1,4 @@
-import Formalizations.UniversalNull.WeakLimit
 import Formalizations.UniversalNull.DenseTruth
-import Formalizations.UniversalNull.ChargeTruth
 
 /-! A hit of a finitely additive charge has a supporting Boolean state. Avoiding the complement below p therefore lets every hit below p be refined inside the event. -/
 noncomputable section
@@ -26,7 +24,7 @@ open YesMetaZFC.SetTheory.Internal
 variable {μ ν ξ η α β γ δ ρ σ τ E₂ X₂ Y₂ K₀ K₁ K₂ A₁ A₂ : M.Domain}
 variable {e e₀ e₁ d₀ d₁ t₀ t₁ s₀ s₁ p₀ p₁ q₀ q₁ r₀ r₁ : M.Domain}
 variable (hw : M.IsOmega w) (py : pow P w)
-open Forest Insertion Samples Samples.Pricing Samples.Disintegration Birth BooleanZF
+open Forest Insertion Samples Samples.Pricing Birth BooleanZF
 variable {Γ Ψ Φ : M.Domain}
 variable (od : Cond_order_d M D V D) (alg : Cba_d pairs A R z)
     (hb : M.mem b D) (top : ∀ p, M.mem p D → ent p b V)
@@ -38,7 +36,6 @@ local_alias "valD" => Qval_d M D V D
 local_alias "ezD" => preserves_zfc_l od Z
 local_alias "chkD" => fun Ω (e : M.Domain → (atD Ω).Domain) =>
   ∀ x s, Check_d M b x s → Qval_d M D V D Ω s (e x)
-open Samples.Average
 variable (nt : NamedCharge_d M w D V b A R z t)
 
 include hw in

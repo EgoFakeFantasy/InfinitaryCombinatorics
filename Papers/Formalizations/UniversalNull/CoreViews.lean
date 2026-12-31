@@ -1,4 +1,6 @@
 import Formalizations.UniversalNull.ChargeInjection
+import Formalizations.UniversalNull.CoreSection
+import Formalizations.UniversalNull.QuotedRows
 
 /-! Disjoint random classes have literally disjoint representatives.
 A single generic section tests all their ground presentations. -/

@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.TapeGeneration
+import Formalizations.UniversalNull.TapeChoice
 
 /-! The base and the one-coordinate clopen events generate every full random section. Internal induction and the two-input isomorphism also cover nonstandard finite tuples. -/
 noncomputable section

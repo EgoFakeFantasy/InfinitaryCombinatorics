@@ -1,6 +1,7 @@
 import Formalizations.UniversalNull.QuotientBits
 import Formalizations.UniversalNull.TwinSplit
 import Formalizations.UniversalNull.SlotSeparation
+import Formalizations.UniversalNull.QuotientDomain
 
 noncomputable section
 namespace InfinitaryCombinatorics.Formalizations.UniversalNull.Preparation

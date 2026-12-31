@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.GrovePoints
+import Formalizations.UniversalNull.GroveNaturality
 
 /-! Specializing to points that decide the tests on whole input keys
 suffices to compare continuous real-valued names. -/

@@ -1,6 +1,7 @@
 import Formalizations.UniversalNull.CoreHalf
 import Formalizations.UniversalNull.StageRead
 import Formalizations.UniversalNull.DominantCell
+import Formalizations.UniversalNull.Majority
 
 noncomputable section
 namespace InfinitaryCombinatorics.Formalizations.UniversalNull.Preparation

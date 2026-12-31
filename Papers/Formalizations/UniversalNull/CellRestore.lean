@@ -1,5 +1,5 @@
-import Formalizations.UniversalNull.PinChange
-import Formalizations.UniversalNull.ShrinkBox
+import Formalizations.UniversalNull.CellPaint
+import Formalizations.UniversalNull.TrackBox
 
 /-! Restore the original labels exactly on the part evacuated to the
 fresh key. The moved condition is the top label there. -/

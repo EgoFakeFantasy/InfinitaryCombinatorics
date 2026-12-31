@@ -1,4 +1,6 @@
 import Formalizations.UniversalNull.DoubleAverage
+import Formalizations.UniversalNull.EarlierChange
+import Formalizations.UniversalNull.LiftSymmetry
 
 /-! Both lifts and both swaps are arbitrary. The comparison needs no hypothesis of agreement on rectangles or of positivity of the original named charge. -/
 noncomputable section

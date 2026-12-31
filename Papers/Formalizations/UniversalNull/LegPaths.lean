@@ -1,5 +1,6 @@
 import Formalizations.UniversalNull.CarriedCut
 import Formalizations.UniversalNull.AmbientPaths
+import Formalizations.UniversalNull.PaidLeg
 
 /-! Transport every old cut under a single paid embedding, including its particular relative states. -/
 noncomputable section

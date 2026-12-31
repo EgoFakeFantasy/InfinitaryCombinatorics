@@ -1,6 +1,5 @@
 import Formalizations.UniversalNull.ImageSection
 import Formalizations.UniversalNull.CoreMajority
-import Formalizations.UniversalNull.MajoritySide
 
 noncomputable section
 namespace InfinitaryCombinatorics.Formalizations.UniversalNull.Preparation

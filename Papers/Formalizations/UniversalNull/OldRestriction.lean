@@ -1,5 +1,4 @@
-import Formalizations.UniversalNull.FibreRead
-import Formalizations.UniversalNull.Recompletion
+import Formalizations.UniversalNull.QuotientPanel
 
 noncomputable section
 namespace InfinitaryCombinatorics.Formalizations.UniversalNull.Preparation

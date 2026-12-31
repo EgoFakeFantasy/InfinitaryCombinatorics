@@ -1,5 +1,5 @@
-import Formalizations.UniversalNull.CheckedFloor
 import Formalizations.UniversalNull.ChangedInput
+import Formalizations.UniversalNull.FloorPrice
 
 /-! Using the full mask, a charged lower bound gives forcing conditions witnessing positivity for the original and the changed input names. -/
 noncomputable section

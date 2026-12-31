@@ -1,7 +1,6 @@
 import Formalizations.UniversalNull.ImageSection
 import Formalizations.UniversalNull.StageFilter
 import Formalizations.UniversalNull.CoreBridge
-import Formalizations.UniversalNull.PrincipalSections
 
 noncomputable section
 namespace InfinitaryCombinatorics.Formalizations.UniversalNull.Preparation

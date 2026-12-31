@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.OrbitPrice
+import Formalizations.UniversalNull.GridFibreMap
 
 /-! Adjoin an extra copy of the first cut over its fixed algebra. Any endpoint projecting to that cut already supplies the generic required by the orbit argument. -/
 noncomputable section

@@ -1,6 +1,5 @@
 import Formalizations.UniversalNull.GroveSampling
 import Formalizations.UniversalNull.TupleColumns
-import Formalizations.UniversalNull.SampleInjections
 
 /-! Sampling commutes with every injection of the random positions
 and with the inclusion of the common prefix. -/

@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.LiftedRateDigits
+import Formalizations.UniversalNull.LinkedMarginal
 
 noncomputable section
 namespace InfinitaryCombinatorics.Formalizations.UniversalNull.Preparation

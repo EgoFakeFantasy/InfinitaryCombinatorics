@@ -1,4 +1,5 @@
-import Formalizations.UniversalNull.PreparationStable
+import Formalizations.UniversalNull.PreparationZero
+import Formalizations.UniversalNull.ChargedIntervals
 
 /-! A dense presentation of the two stages by pairs with an
 actual nonzero element in the current top. The second coordinate

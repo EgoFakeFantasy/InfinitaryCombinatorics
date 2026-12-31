@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.ClassPayoff
+import Formalizations.UniversalNull.ConditionalName
 
 /-! A probability on the full completion of Q, pulled back along the
 quotient classes, satisfies the law needed for integration. -/

@@ -1,7 +1,6 @@
 import Formalizations.UniversalNull.AmbientInclusion
 import Formalizations.UniversalNull.ColumnPrices
 import Formalizations.UniversalNull.ChangedInput
-import Formalizations.UniversalNull.QuotientRatings
 
 /-! Absolute probabilities are extended separately for each incoming arrow. A reduction of the target uses its actual subalgebra and the restriction of the corresponding extension. -/
 noncomputable section

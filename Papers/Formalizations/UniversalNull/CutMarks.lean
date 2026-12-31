@@ -1,6 +1,5 @@
 import Formalizations.UniversalNull.CutSeparation
 import Formalizations.UniversalNull.MarkAgreement
-import Formalizations.UniversalNull.SlicePartition
 
 /-! Equality of masked means rules out incompatible digits on intersecting Boolean values. -/
 noncomputable section

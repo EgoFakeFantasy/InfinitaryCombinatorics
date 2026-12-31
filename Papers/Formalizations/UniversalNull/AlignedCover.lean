@@ -1,4 +1,7 @@
 import Formalizations.UniversalNull.AlignedInputs
+import Formalizations.UniversalNull.TapeSpanning
+import Formalizations.UniversalNull.FinitePacking
+import Formalizations.UniversalNull.PackedLocal
 
 /-! All fixedness and range comparisons are independent of the original choice of random presentation. -/
 noncomputable section

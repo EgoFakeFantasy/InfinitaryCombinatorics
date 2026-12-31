@@ -1,4 +1,6 @@
-import Formalizations.UniversalNull.WriteBorelLaw
+import Formalizations.UniversalNull.BorelLaw
+import Formalizations.UniversalNull.CantorWindows
+import Formalizations.UniversalNull.ReadRealSum
 
 /-! Read a completely arbitrary internal Borel law on the clopens.
 The mesh values have a standard real interpretation. Compactness of

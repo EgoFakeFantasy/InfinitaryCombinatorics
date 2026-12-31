@@ -1,5 +1,4 @@
 import Formalizations.UniversalNull.GridBound
-import Formalizations.UniversalNull.PrefixSampledForest
 
 /-! A positive late sample box under the simultaneous bound cannot see a majority at any target cylinder. -/
 noncomputable section

@@ -1,5 +1,4 @@
 import Formalizations.UniversalNull.TwoTranslates
-import Formalizations.UniversalNull.CheckedState
 import Formalizations.UniversalNull.SampleMixture
 
 /-! Pull the generic filter back along every translated map. The

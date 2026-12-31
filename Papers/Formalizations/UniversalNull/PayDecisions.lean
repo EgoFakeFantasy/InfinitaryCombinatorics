@@ -1,5 +1,5 @@
-import Formalizations.UniversalNull.BoundedCuts
-import Formalizations.UniversalNull.SampledTower
+import Formalizations.UniversalNull.PanelMarks
+import Formalizations.UniversalNull.LocalContinuity
 
 /-! A single voter extending the principal regular open pays all digits decided at a condition. A positive actual digit yields a condition forcing a hit. -/
 noncomputable section

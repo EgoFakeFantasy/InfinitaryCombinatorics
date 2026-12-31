@@ -32,7 +32,7 @@ variable {N₁ : Structure.{u}} (Z' : N₁.Models ZFC) (ι : M.Domain → N₁.D
 local_alias "target" => kpair_interpretation_l N₁ Z'.1 (KP.exists_pair (ZF.modelsKP (ZFC.models_zf_l Z')))
 local_alias "edge" => image_entry_iff_l ι inj full (KP.exists_pair kp) Z'.1
 local_alias "im" => image_member_l ι inj full
-open Samples Samples.Pricing Samples.Disintegration Birth Samples.Average Samples.Mesh
+open Samples Samples.Pricing Birth Samples.Mesh
 variable (ord : Cond_order_d M B R B)
     (hb : M.mem b B) (base : Regular_d M B R K H z)
     (alg : BooleanZF.Cba_d pairs K H z)

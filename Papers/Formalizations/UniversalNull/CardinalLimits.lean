@@ -1,5 +1,7 @@
 import Formalizations.UniversalNull.LimitProbability
 import Formalizations.UniversalNull.ThreadSize
+import Formalizations.UniversalNull.DirectLimits
+import Formalizations.UniversalNull.CompletedRates
 
 /-! Apply the path with lower endpoint two to obtain both the strictly positive probability and the size bound on the same completed algebra. -/
 noncomputable section

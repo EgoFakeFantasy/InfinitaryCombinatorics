@@ -1,4 +1,6 @@
 import Formalizations.UniversalNull.LiveCut
+import Formalizations.UniversalNull.EvaluationPoints
+import Formalizations.UniversalNull.MatchedSlots
 
 noncomputable section
 namespace InfinitaryCombinatorics.Formalizations.UniversalNull.Preparation

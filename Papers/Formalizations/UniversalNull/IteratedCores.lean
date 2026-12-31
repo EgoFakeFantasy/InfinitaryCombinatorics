@@ -1,4 +1,4 @@
-import Formalizations.UniversalNull.CoreMap
+import Formalizations.UniversalNull.ClosedCores
 
 /-! Direct interpretation of old closed pieces is contained in the iterated interpretation. The old set of points need not itself be closed in the middle model. -/
 noncomputable section
@@ -24,13 +24,12 @@ open YesMetaZFC.SetTheory.Internal
 variable {μ ν ξ η α β γ δ ρ σ τ E₂ X₂ Y₂ K₀ K₁ K₂ A₁ A₂ : M.Domain}
 variable {e e₀ e₁ d₀ d₁ t₀ t₁ s₀ s₁ p₀ p₁ q₀ q₁ r₀ r₁ : M.Domain}
 variable (hw : M.IsOmega w) (py : pow P w)
-open Forest Insertion YesMetaZFC.SetTheory.InnerModel
+open Forest YesMetaZFC.SetTheory.InnerModel
 variable {N₁ : Structure.{u}} (Z' : N₁.Models ZFC) (ι : M.Domain → N₁.Domain)
     (inj : Function.Injective ι) (full : ∀ q v, N₁.mem v (ι q) ↔ ∃ x, M.mem x q ∧ ι x = v)
 local_alias "target" => kpair_interpretation_l N₁ Z'.1 (KP.exists_pair (ZF.modelsKP (ZFC.models_zf_l Z')))
 local_alias "edge" => image_entry_iff_l ι inj full (KP.exists_pair kp) Z'.1
 local_alias "im" => image_member_l ι inj full
-open Samples Samples.Mesh Samples.Pricing Samples.Average Birth
 open RandomInput
 
 include Z in

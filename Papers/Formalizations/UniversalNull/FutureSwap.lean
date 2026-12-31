@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.SwapLaw
+import Formalizations.UniversalNull.SectionFubini
 
 /-! The actual coordinate permutation and its interchange law persist for all new finitely additive probabilities in every pointed forcing extension. -/
 noncomputable section

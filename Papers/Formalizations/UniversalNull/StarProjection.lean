@@ -1,5 +1,6 @@
 import Formalizations.UniversalNull.StarExtension
 import Formalizations.UniversalNull.FibreTest
+import Formalizations.UniversalNull.TaggedBranch
 
 noncomputable section
 namespace InfinitaryCombinatorics.Formalizations.UniversalNull.Preparation

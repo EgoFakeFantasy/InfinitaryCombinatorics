@@ -1,6 +1,5 @@
 import Formalizations.UniversalNull.DiagonalAction
 import Formalizations.UniversalNull.RandomRectTruth
-import Formalizations.UniversalNull.RandomForcedTrace
 
 /-! Read the spatial pullback on old clopen trees. The two actual
 conditions may both be new positive measurable sets. -/

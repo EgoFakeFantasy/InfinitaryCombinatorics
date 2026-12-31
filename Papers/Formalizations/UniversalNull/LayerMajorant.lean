@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.LayerPathTests
+import Formalizations.UniversalNull.BandMajorant
 
 /-! The integral on the masked left path is bounded by the section price on the right path. For each precision the common mark supplies the exceptional event. -/
 noncomputable section

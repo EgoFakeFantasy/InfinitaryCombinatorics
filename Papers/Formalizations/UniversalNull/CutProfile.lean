@@ -1,6 +1,5 @@
-import Formalizations.UniversalNull.VoteIndicator
-import Formalizations.UniversalNull.ChargeMean
-import Formalizations.UniversalNull.VoterPrice
+import Formalizations.UniversalNull.DigitEndpoints
+import Formalizations.UniversalNull.ProfileMean
 
 /-! Restrict a bounded profile to voters accepting a Boolean event. All restricted means can be chosen in the ground model. -/
 noncomputable section
@@ -26,9 +25,9 @@ open YesMetaZFC.SetTheory.Internal
 variable {μ ν ξ η α β γ δ ρ σ τ E₂ X₂ Y₂ K₀ K₁ K₂ A₁ A₂ : M.Domain}
 variable {e e₀ e₁ d₀ d₁ t₀ t₁ s₀ s₁ p₀ p₁ q₀ q₁ r₀ r₁ : M.Domain}
 variable (hw : M.IsOmega w) (py : pow P w)
-open Samples Samples.Pricing Samples.Average Samples.Mesh Birth BooleanZF
+open Samples Samples.Average Samples.Mesh Birth BooleanZF
 variable {α₀ β₀ γ₀ β₁ α₁ τ₀ τ₁ χ φ Ω : M.Domain}
-open Forest Insertion Samples.Disintegration RandomInput
+open Forest Insertion
 variable (tr : Trials_d pairs w J I H) (ultra : FilterZF.Maximal_d (ℳ := M) I H)
     (pf : Profile_d pairs w J f) (pg : Profile_d pairs w J g) (ph : Profile_d pairs w J h)
 variable (alg : Cba_d pairs B S z) (pan : Panel_d pairs B S z J F)

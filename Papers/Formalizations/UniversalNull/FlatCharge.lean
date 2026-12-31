@@ -1,6 +1,5 @@
 import Formalizations.UniversalNull.FlatStage
 import Formalizations.UniversalNull.StateImage
-import Formalizations.UniversalNull.ForceCharge
 
 /-! Charge values and strict positivity are read in the actual second generic, including new random conditions. -/
 noncomputable section

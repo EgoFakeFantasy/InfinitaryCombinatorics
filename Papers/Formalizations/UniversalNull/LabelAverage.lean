@@ -1,5 +1,5 @@
-import Formalizations.UniversalNull.StoneMixture
 import Formalizations.UniversalNull.RandomState
+import Formalizations.UniversalNull.StoneLabels
 
 /-! A finite iterated integral on point assignments, positive on every
 nonempty product of clopens. No Fubini theorem for charges is used. -/

@@ -1,6 +1,5 @@
-import Formalizations.UniversalNull.InputPath
 import Formalizations.UniversalNull.GridMotion
-import Formalizations.UniversalNull.LabelAction
+import Formalizations.UniversalNull.InputRigidity
 
 /-! Intertwining two input actions reduces to checking the columns and the clopen events. The equalizer is complete even for arbitrary new sections. -/
 noncomputable section

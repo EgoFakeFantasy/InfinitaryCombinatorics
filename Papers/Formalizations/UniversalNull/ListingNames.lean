@@ -1,5 +1,6 @@
 import Formalizations.UniversalNull.NoListing
 import Formalizations.UniversalNull.LabelRows
+import Formalizations.UniversalNull.CardinalConclusion
 
 /-! A putative injection in the Boolean quotient gives a matrix on
 the ground labels. Bounded quantification takes care of all mixed

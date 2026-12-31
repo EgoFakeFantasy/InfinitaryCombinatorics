@@ -1,5 +1,4 @@
 import Formalizations.UniversalNull.DominatingValues
-import Formalizations.UniversalNull.ListingNames
 
 /-! Apply the library's small-cover theorem even when no enumeration of
 the proposed dominating family was fixed in advance. -/

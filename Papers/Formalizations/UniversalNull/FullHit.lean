@@ -1,4 +1,5 @@
-import Formalizations.UniversalNull.ReplacementMap
+import Formalizations.UniversalNull.InsertedHit
+import Formalizations.UniversalNull.FullInsertion
 
 /-! The tree name is read at the whole top, with no restriction on
 its support. The positive condition and both images live in exactly

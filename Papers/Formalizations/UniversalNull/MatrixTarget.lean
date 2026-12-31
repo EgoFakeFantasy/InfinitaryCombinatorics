@@ -1,6 +1,6 @@
 import Formalizations.UniversalNull.OpenTestCode
 import Formalizations.UniversalNull.MatrixCapture
-import Formalizations.UniversalNull.ChartPersistence
+import Formalizations.UniversalNull.Decoding
 
 noncomputable section
 namespace InfinitaryCombinatorics.Formalizations.UniversalNull.Preparation

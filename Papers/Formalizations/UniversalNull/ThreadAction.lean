@@ -1,6 +1,7 @@
 import Formalizations.UniversalNull.CompletedLeg
 import Formalizations.UniversalNull.GroupImage
 import Formalizations.UniversalNull.RightAction
+import Formalizations.UniversalNull.ChainMaps
 
 noncomputable section
 namespace InfinitaryCombinatorics.Formalizations.UniversalNull.Preparation

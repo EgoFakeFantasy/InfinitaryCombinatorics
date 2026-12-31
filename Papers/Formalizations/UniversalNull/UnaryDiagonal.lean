@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.SampleInvariant
+import Formalizations.UniversalNull.JointGroup
 
 /-! The corrected diagonal action on the objects of singleInput. -/
 noncomputable section

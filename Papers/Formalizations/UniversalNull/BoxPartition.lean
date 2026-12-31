@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.TrackGrid
+import Formalizations.UniversalNull.TrackTail
 
 /-! Partition a separated clopen region without any external
 enumeration of the coordinates or the finite words. -/

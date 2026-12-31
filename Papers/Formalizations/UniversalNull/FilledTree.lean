@@ -1,4 +1,4 @@
-import Formalizations.UniversalNull.MassDecision
+import Formalizations.UniversalNull.ExtendedCylinder
 
 /-! A filled cylinder in a new positive condition contained in an old
 clopen tree can be chosen entirely inside the old clopen. -/

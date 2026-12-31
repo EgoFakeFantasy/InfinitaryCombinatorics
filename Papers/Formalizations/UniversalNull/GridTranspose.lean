@@ -28,15 +28,16 @@ open YesMetaZFC.SetTheory.Internal
 variable (p : Profiles_d pairs w I J G) (n : Mesh Z hw)
     (ei : M.MemberSubset E I) (dj : M.MemberSubset D J) (fe : fin E) (fd : fin D)
 
-variable (M : Structure.{u}) in
+variable (M)
 set_predicate Axes_d / axes_m (u v) in M :=
   ⟪∃ i j t x y, kpair_sat_l(u,i,x) ∧ kpair_sat_l(x,j,t) ∧
     kpair_sat_l(v,j,y) ∧ kpair_sat_l(y,i,t)⟫
 
-variable (M : Structure.{u}) in
 set_predicate Transposed_d / transposed_m (I J G H) in M :=
   ⟪∀ i ∈ I, ∀ j ∈ J, ∀ f g r, entry_sat_l(i,f,G) → entry_sat_l(j,g,H) →
     (entry_sat_l(j,r,f) ↔ entry_sat_l(i,r,g))⟫
+
+variable {M}
 
 theorem axes_symm (h : Axes_d M u v) : Axes_d M v u :=
   h.elim fun i ⟨j,t,x,y,ix,jt,jy,it⟩ => ⟨j,i,t,y,x,jy,it,ix,jt⟩

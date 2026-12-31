@@ -1,5 +1,5 @@
 import Formalizations.UniversalNull.HighMember
-import Formalizations.UniversalNull.WideCardinal
+import Formalizations.UniversalNull.EncodedUnions
 
 /-! Press once to keep the selected indices fixed. The existing
 capture proof then applies with its original label set, even for

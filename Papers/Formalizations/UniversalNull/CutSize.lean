@@ -1,5 +1,6 @@
 import Formalizations.UniversalNull.CutBirth
 import Formalizations.UniversalNull.CutChain
+import Formalizations.UniversalNull.SamplerSize
 
 /-! Cardinal bounds for the actual mark operations, using the path
 charge at the upper endpoint when it is needed. -/

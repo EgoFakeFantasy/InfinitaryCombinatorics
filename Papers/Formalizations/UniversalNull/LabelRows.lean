@@ -1,4 +1,5 @@
-import Formalizations.UniversalNull.SetConclusion
+import Formalizations.UniversalNull.IndexedRelations
+import Formalizations.UniversalNull.RationalNames
 
 /-! A small ground set carries a sequence at each point such that
 one of each pair appears on the other's list. The relation uses only
@@ -14,13 +15,7 @@ open scoped InfinitaryCombinatorics.Forcing
 open YesMetaZFC YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project
 open InfinitaryCombinatorics.Forcing.Boolean (Name Reads)
 
-
 open TopologicalSpace Cardinal SetIdeal Invariants
-
-open InfinitaryCombinatorics.CountableSupport
-open YesMetaZFC.Model.Forcing.Internal
-
-open YesMetaZFC.Model.Forcing
 
 variable {J : Type} {B : Type u} [CompleteBooleanAlgebra B]
 

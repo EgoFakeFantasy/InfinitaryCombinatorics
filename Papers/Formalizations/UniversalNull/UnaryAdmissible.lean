@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.UnaryRule
+import Formalizations.UniversalNull.LaneBound
 
 /-! Continuity and nonsingularity of the single-stream action, with
 no independent random coordinates. -/

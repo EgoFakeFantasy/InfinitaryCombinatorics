@@ -1,5 +1,5 @@
-import Formalizations.UniversalNull.BalancedClass
 import CantorBook
+import Formalizations.UniversalNull.OuterCost
 
 /-! Every internal open set is the directed union of a countable
 internal family of clopens. The count is the one from CantorBook. -/

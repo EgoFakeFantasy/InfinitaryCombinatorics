@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.PrefixPartition
+import Formalizations.UniversalNull.RandomCompletion
 
 /-! Interpret the finite partitions in the full random completion.
 A countable-union estimate proves the least-upper-bound property on

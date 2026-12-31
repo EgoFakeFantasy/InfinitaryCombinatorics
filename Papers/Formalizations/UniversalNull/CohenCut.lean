@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.CohenChart
+import Formalizations.UniversalNull.CohenDom
 
 noncomputable section
 namespace InfinitaryCombinatorics.Formalizations.UniversalNull.Preparation

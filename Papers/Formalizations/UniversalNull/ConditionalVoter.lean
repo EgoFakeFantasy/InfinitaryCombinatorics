@@ -1,4 +1,6 @@
 import Formalizations.UniversalNull.ReflectedSums
+import Formalizations.UniversalNull.PullDigits
+import Formalizations.UniversalNull.FiniteReadings
 
 /-! Every voter inherits the generic finite estimates. The witness generic depends on the voter and the mesh. -/
 noncomputable section

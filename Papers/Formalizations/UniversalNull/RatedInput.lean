@@ -1,5 +1,6 @@
-import Formalizations.UniversalNull.InputPrices
 import Formalizations.UniversalNull.MaskSquare
+import Formalizations.UniversalNull.TableChange
+import Formalizations.UniversalNull.ForcePriced
 
 /-! Fix one ground cell probability and two books before choosing any stages. The construction works simultaneously at all bases. -/
 noncomputable section

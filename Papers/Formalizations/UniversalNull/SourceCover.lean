@@ -1,6 +1,4 @@
 import Formalizations.UniversalNull.SourceGap
-import Formalizations.UniversalNull.MajoritySeed
-import Formalizations.UniversalNull.SideJoin
 
 /-! Decompose the retained part into the actual source cells of the prefix move. -/
 noncomputable section

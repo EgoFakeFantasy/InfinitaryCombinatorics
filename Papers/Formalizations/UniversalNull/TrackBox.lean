@@ -1,5 +1,4 @@
 import Formalizations.UniversalNull.KeyTube
-import Formalizations.UniversalNull.TensorRegular
 
 /-! Product boxes in the packed random input, and the restriction of a
 single coordinate. No global product measure is required. -/

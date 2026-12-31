@@ -1,5 +1,7 @@
 import Formalizations.UniversalNull.EdgeProduct
 import Formalizations.UniversalNull.EdgeRandom
+import Formalizations.UniversalNull.AbsolutePath
+import Formalizations.UniversalNull.CutSize
 
 /-! All paths in an ordered diagram. The index set includes the
 marks in child lists. A path stops at the outer top, or at the top

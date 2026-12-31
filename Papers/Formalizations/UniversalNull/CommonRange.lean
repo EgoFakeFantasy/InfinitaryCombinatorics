@@ -28,7 +28,7 @@ variable (hw : M.IsOmega w) (py : pow P w)
 variable {θ θ₀ θ₁ Δ Λ Γ Ψ Φ Ω Θ : M.Domain}
 variable (oc : M.IsOrdinal c) (sk : M.IsCardinalSuccessor pairs k a)
 variable {F₀ F₁ N₀ N₁ R₀ R₁ D₀ D₁ H₀ H₁ h₀ h₁ v₀ v₁ : M.Domain}
-open Forest RandomInput Insertion Samples
+open Forest Insertion Samples
 variable (src : BooleanZF.Cba_d pairs A R o)
     (alg : BooleanZF.Cba_d pairs B T z)
     (big : BooleanZF.Cba_d pairs U L z)

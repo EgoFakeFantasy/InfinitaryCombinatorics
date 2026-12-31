@@ -1,4 +1,5 @@
-import Formalizations.UniversalNull.GroveData
+import Formalizations.UniversalNull.RealSeparation
+import Formalizations.UniversalNull.GroveFrame
 
 /-! Identify the two-copy test for inequality of names with a dense
 open bit disagreement on pairs of labels over the common prefix. -/

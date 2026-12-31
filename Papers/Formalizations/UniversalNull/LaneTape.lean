@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.LaneModulus
+import Formalizations.UniversalNull.DiagonalLimit
 
 /-! Read two disjoint bit streams per coordinate of an arbitrary finite
 layout. Unused bit addresses are part of the ambient Cantor real. -/

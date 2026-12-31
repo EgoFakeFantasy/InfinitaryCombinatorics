@@ -1,5 +1,4 @@
 import Formalizations.UniversalNull.ExtendLabels
-import Formalizations.UniversalNull.GridMotion
 
 /-! Actual diagonal action, its equivariant column embedding, and compression on the next full random extension. -/
 noncomputable section

@@ -1,7 +1,8 @@
 import Formalizations.UniversalNull.LabelValues
 import Formalizations.UniversalNull.EmptyInput
-import Formalizations.UniversalNull.RandomSampling
 import Formalizations.UniversalNull.TemplateName
+import Formalizations.UniversalNull.ForcedSampler
+import Formalizations.UniversalNull.DenseRead
 
 /-! A single forest for all names, together with its full random extension
 and the complete Boolean injection induced by the sampled labels. -/

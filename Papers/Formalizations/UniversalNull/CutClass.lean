@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.IncreasingClass
+import Formalizations.UniversalNull.LexIntervals
 
 /-! The cut chain is closed under intersection. Two applications of the Dynkin argument pass this to its generated class. -/
 noncomputable section

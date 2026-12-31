@@ -1,4 +1,4 @@
-import Formalizations.UniversalNull.PreparationMeet
+import Formalizations.UniversalNull.PreparationOrder
 
 /-! A charge excludes a continuum of disjoint nonempty intervals
 in an increasing chain. -/

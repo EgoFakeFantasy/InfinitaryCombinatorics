@@ -1,4 +1,4 @@
-import Formalizations.UniversalNull.InternalScale
+import Formalizations.UniversalNull.WindowLanguage
 
 /-! First-order validity of a probability code. Its entries are
 the closed upper cuts of the clopen masses. The diffuse test says

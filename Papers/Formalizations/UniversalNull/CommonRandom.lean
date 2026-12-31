@@ -1,4 +1,7 @@
 import Formalizations.UniversalNull.StageSlot
+import Formalizations.UniversalNull.SquareColumns
+import Formalizations.UniversalNull.PlannedSquare
+import Formalizations.UniversalNull.CanRandomPlan
 
 noncomputable section
 namespace InfinitaryCombinatorics.Formalizations.UniversalNull.Preparation
@@ -33,7 +36,7 @@ variable {Φ Ψ Λ Φ₁ Ψ₁ Λ₁ Δ y₁ B₁ G₁ H₁ N₁ O₁ : M.Domain
     (lo : ∀ i, M.mem i a ↔ M.mem i H ∧ i ≠ z)
     (hi : ∀ i, M.mem i a₁ ↔ M.mem i H₁ ∧ i ≠ z)
 
-variable (I₀ : kpair_convention_l.Interpretation M) in
+variable (I₀ : kpair_convention_l.Interpretation M)
 set_predicate StableRandom_d / stableRandom_m
     (w D V b E J q C H O Φ Ψ X H₁ O₁ Φ₁ Ψ₁ z a a₁ F p I) in M using I₀ :=
   ⟪cond_order_sat_l(a,O,a) ∧ C ∈ a ∧ (∀ x ∈ a, entry_sat_l(x,C,O)) ∧
@@ -80,7 +83,6 @@ theoremₛ stable_random :
   obtain_dep ⟨u,_,xu⟩ := sc.1.2.2 _ xh
   exact square_columns Z od pr col reg lo oa oe pq ox pg ro hi row fl fr pp sc corr sec iv ix vy xu ▸ xu
 
-variable (I₀ : kpair_convention_l.Interpretation M) in
 set_predicate CommonRandom_d / commonRandom_m
     (w D V b E J q C H O Φ Ψ X H₁ O₁ Φ₁ Ψ₁ z a a₁ F p I) in M using I₀ :=
   ⟪cond_order_sat_l(a,O,a) ∧ C ∈ a ∧ (∀ x ∈ a, entry_sat_l(x,C,O)) ∧

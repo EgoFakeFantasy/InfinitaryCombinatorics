@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.CompletedRates
+import Formalizations.UniversalNull.DirectLimits
 
 /-! Complete the unions, with no state assumptions on the completed objects. The maps on each edge use the very completions selected for its endpoints. -/
 noncomputable section

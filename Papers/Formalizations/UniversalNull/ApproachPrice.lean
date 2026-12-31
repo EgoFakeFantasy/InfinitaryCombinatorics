@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.HighestDigit
+import Formalizations.UniversalNull.DirectedPrices
 
 /-! Old directed continuity yields a one-digit approximation, also at nonstandard precisions. -/
 noncomputable section

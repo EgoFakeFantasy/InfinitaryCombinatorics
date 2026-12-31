@@ -1,5 +1,4 @@
 import Formalizations.UniversalNull.PullIntegral
-import Formalizations.UniversalNull.RateAgreement
 import Formalizations.UniversalNull.LargerRates
 
 /-! An agreement with the recompleted base descends through a commuting square to the original checked charge. -/

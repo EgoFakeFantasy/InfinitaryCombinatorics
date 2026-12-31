@@ -1,6 +1,6 @@
 import Formalizations.UniversalNull.MapCharge
 import Formalizations.UniversalNull.PrescribedGeneric
-import Formalizations.UniversalNull.ChargeAgreement
+import Formalizations.UniversalNull.ForceChargeHit
 
 /-! Lift a prescribed generic through the given condition. Forced positivity then reflects exactly along a projection. -/
 noncomputable section
@@ -39,7 +39,7 @@ local_alias "Ω₀" => projected M D V f Ξ
 local_alias "smallExt" => atD (projected M D V f Ξ)
 local_alias "largeExt" => atC Ξ
 variable (hc : M.mem c C) (high : ∀ x, M.mem x C → ent x c S)
-open Samples Samples.Pricing
+open Samples
 variable (nt : NamedCharge_d M w D V b A R z t) (tv : Nmap_d M L t v)
     (enum : Nat → M.Domain) (onto : Function.Surjective enum)
 local_alias "zC" => preserves_zfc_l oc Z

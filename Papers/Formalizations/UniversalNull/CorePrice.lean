@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.ClopenTransport
+import Formalizations.UniversalNull.CoreMeasure
 
 /-! Absoluteness of the price of an old event under reinterpretation.
 Both charges live on their respective full random algebras. -/

@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.FibreInside
+import Formalizations.UniversalNull.QuotientExtension
 
 noncomputable section
 namespace InfinitaryCombinatorics.Formalizations.UniversalNull.Preparation

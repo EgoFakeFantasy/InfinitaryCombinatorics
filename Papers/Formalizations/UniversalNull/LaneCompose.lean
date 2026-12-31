@@ -1,5 +1,4 @@
-import Formalizations.UniversalNull.LaneAction
-import Formalizations.UniversalNull.DiagonalLaw
+import Formalizations.UniversalNull.LaneWindow
 
 /-! The chosen bounds for the composite and for its factors may differ.
 The stream action depends only on the map of the keyed space. -/

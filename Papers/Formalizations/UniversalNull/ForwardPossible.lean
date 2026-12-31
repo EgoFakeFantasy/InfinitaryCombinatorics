@@ -1,5 +1,6 @@
 import Formalizations.UniversalNull.ThinRegion
 import Formalizations.UniversalNull.BirthForward
+import Formalizations.UniversalNull.RekeyDensity
 
 /-! Forward possible positivity with the original quantifier order.
 The table and state family are fixed before the positive event,

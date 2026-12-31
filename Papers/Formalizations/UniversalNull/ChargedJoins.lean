@@ -1,5 +1,5 @@
-import Formalizations.UniversalNull.GroveProbes
 import InfinitaryCombinatorics.Forcing.ChainCondition
+import Formalizations.UniversalNull.SamplerData
 
 /-! A global strictly positive charge extends across a relative
 probability name. Countable support for joins uses finite additivity

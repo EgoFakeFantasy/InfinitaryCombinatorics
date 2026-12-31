@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.PrefixBox
+import Formalizations.UniversalNull.PrefixPlacement
 
 /-! The spatial part of forest compression. The chosen finite layout
 and a full cylinder box precede the tuple of targets. This result is

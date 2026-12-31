@@ -1,4 +1,4 @@
-import Formalizations.UniversalNull.ChildDiagram
+import Formalizations.UniversalNull.WrapMark
 
 /-! The square over an identity section is automatic. For the
 wrapper at a sampling mark check the additional paths through that

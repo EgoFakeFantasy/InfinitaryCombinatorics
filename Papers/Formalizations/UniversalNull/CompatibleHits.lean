@@ -1,4 +1,4 @@
-import Formalizations.UniversalNull.KeyRectangle
+import Formalizations.UniversalNull.TailHits
 
 /-! A common positive rectangle from the pullback of the two random columns. -/
 noncomputable section

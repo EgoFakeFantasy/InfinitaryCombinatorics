@@ -1,4 +1,5 @@
-import Formalizations.UniversalNull.SectionSum
+import Formalizations.UniversalNull.OccurrenceName
+import Formalizations.UniversalNull.SectionBase
 
 /-! Endpoint and cylinder identities for the integrated probability. -/
 noncomputable section
@@ -22,7 +23,6 @@ local_alias "fin" => Finite_d pairs w
 local_alias "fn" => M.IsSetFunctionFromTo pairs
 open InfinitaryCombinatorics.Formalizations.UniversalNull.Samples
 open Mesh Birth
-open Samples.Disintegration
 open YesMetaZFC.SetTheory.Internal
 open Forest Insertion Samples.Pricing
 variable (ord : Cond_order_d M B R B) (step : Two_step_d M B R B b A T W C S)

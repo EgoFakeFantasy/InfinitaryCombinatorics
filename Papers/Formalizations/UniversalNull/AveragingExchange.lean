@@ -1,4 +1,6 @@
 import Formalizations.UniversalNull.AveragedMoment
+import Formalizations.UniversalNull.LiftSymmetry
+import Formalizations.UniversalNull.SingleComparison
 
 /-! Lifting a forward average agrees with averaging the lifted state after the distinguished input is moved past the new one. -/
 noncomputable section

@@ -1,5 +1,4 @@
 import Formalizations.UniversalNull.LocalForestReads
-import Formalizations.UniversalNull.GenericBoolean
 import Formalizations.UniversalNull.OrbitProduct
 
 /-! A label seen at any key lies in the quotient by the actual first generic. Reflect that implication into the completed forest order. -/

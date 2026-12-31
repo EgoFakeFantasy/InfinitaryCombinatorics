@@ -1,4 +1,3 @@
-import Formalizations.UniversalNull.Paste
 import Formalizations.UniversalNull.QuotientDomain
 
 noncomputable section

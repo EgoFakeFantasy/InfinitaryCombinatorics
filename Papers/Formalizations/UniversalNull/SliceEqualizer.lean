@@ -1,6 +1,5 @@
 import Formalizations.UniversalNull.TapeGeneration
-import Formalizations.UniversalNull.SliceTransfer
-import Formalizations.UniversalNull.CompleteEqualizer
+import Formalizations.UniversalNull.SliceMap
 
 /-! Intertwining on columns and single-tape events determines the action on the whole interval. The comparison uses two unital complete maps into the interval. -/
 noncomputable section

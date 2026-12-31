@@ -1,5 +1,6 @@
 import Formalizations.UniversalNull.TupleInvariant
 import Formalizations.UniversalNull.SingleInput
+import Formalizations.UniversalNull.JointGroup
 
 /-! All finite nonempty input sets on the same two-step forcing.
 Every indexing of their bits gives a complete embedding of the

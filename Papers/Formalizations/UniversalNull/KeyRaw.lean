@@ -1,4 +1,4 @@
-import Formalizations.UniversalNull.KeyLifting
+import Formalizations.UniversalNull.KeyPath
 
 /-! Keep the full stage as well as the local fixed stage, using the same input and lifted action. -/
 noncomputable section

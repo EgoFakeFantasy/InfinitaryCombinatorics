@@ -1,5 +1,5 @@
-import Formalizations.UniversalNull.CorePrice
-import Formalizations.UniversalNull.SwitchExpectation
+import Formalizations.UniversalNull.FairProbability
+import Formalizations.UniversalNull.EventAccuracy
 
 /-! Two cell constructions for the same full random order give equivalent real values, even with different panels. -/
 noncomputable section

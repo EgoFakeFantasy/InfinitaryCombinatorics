@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.NullPromise
+import Formalizations.UniversalNull.JointTests
 
 /-! Continuity from above for random names is needed only on a
 countable family, modulo the residual filter on the lower algebra. -/

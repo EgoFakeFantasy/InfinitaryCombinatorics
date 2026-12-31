@@ -1,6 +1,5 @@
 import Formalizations.UniversalNull.FaForest
 import Formalizations.UniversalNull.ColumnCost
-import Formalizations.UniversalNull.PositiveColumn
 
 /-! Price the regular-open completion of the relative forest and retain its exact projection to the prefix. -/
 noncomputable section

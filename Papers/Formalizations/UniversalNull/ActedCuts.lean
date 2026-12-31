@@ -1,5 +1,5 @@
-import Formalizations.UniversalNull.SwitchedReading
-import Formalizations.UniversalNull.KernelMarks
+import Formalizations.UniversalNull.DigitCuts
+import Formalizations.UniversalNull.SwitchedMarks
 
 /-! Cutting the transformed digit function at each threshold sends the old cut to its Boolean image intersected with the mask. -/
 noncomputable section
@@ -26,7 +26,7 @@ variable {μ ν ξ η α β γ δ ρ σ τ E₂ X₂ Y₂ K₀ K₁ K₂ A₁ A�
 variable {e e₀ e₁ d₀ d₁ t₀ t₁ s₀ s₁ p₀ p₁ q₀ q₁ r₀ r₁ : M.Domain}
 variable (hw : M.IsOmega w) (py : pow P w)
 open Samples Samples.Pricing Samples.Average Samples.Mesh Birth BooleanZF
-open Forest Insertion Samples.Disintegration RandomInput
+open Forest Insertion
 variable (tab : Pricing.Table_d M w A B T) (hx : M.mem x A)
 
     (alg : Cba_d pairs B S z) (hom : Bh_d pairs B S z B S z h)

@@ -1,5 +1,4 @@
-import Formalizations.UniversalNull.CoreComposition
-import Formalizations.UniversalNull.SectionPrices
+import Formalizations.UniversalNull.CoreBridge
 
 /-! The sections of the constant random factor are exactly the images of its closed representatives. -/
 noncomputable section

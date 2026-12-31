@@ -1,6 +1,3 @@
-import Formalizations.UniversalNull.JointReading
-import Formalizations.UniversalNull.ReadPoints
-import Formalizations.UniversalNull.CaptureCriterion
 import Formalizations.UniversalNull.RenameFamilies
 
 /-! Old tags determine global Boolean values. A sequence of these

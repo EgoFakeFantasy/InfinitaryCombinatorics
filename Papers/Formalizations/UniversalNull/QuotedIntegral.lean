@@ -1,5 +1,6 @@
 import Formalizations.UniversalNull.QuotedVoter
 import Formalizations.UniversalNull.MeanTimes
+import Formalizations.UniversalNull.LiftProbability
 
 /-! Integrating the conditional law preserves both the old probability
 and every prescribed product identity. -/

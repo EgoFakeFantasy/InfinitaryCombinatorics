@@ -1,6 +1,7 @@
 import Formalizations.UniversalNull.BalancedPair
 import Formalizations.UniversalNull.RealizeCharge
-import Formalizations.UniversalNull.ForwardAverage
+import Formalizations.UniversalNull.AvailableSection
+import Formalizations.UniversalNull.PanelSwap
 
 /-! Evaluate the symmetric pair for any new charge on the checked algebra, without any countable additivity assumption on that charge. -/
 noncomputable section

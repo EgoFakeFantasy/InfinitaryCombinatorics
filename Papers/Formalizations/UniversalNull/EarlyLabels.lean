@@ -1,5 +1,4 @@
 import Formalizations.UniversalNull.KeyCollection
-import Formalizations.UniversalNull.FixedMotion
 
 /-! A dense family of equivariant complete embeddings supplies the early witnesses for compression, even before compression at the limit is known. -/
 noncomputable section

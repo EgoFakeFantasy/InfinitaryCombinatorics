@@ -1,4 +1,4 @@
-import Formalizations.UniversalNull.ScaleArithmetic
+import Formalizations.UniversalNull.RationalNames
 
 /-! The scale has all integer-denominator fractions and no extra
 elements. Each external instance first gives a Boolean truth,

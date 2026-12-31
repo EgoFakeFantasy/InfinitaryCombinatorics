@@ -1,5 +1,7 @@
 import Formalizations.UniversalNull.OrbitRows
 import Formalizations.UniversalNull.TraceRows
+import Formalizations.UniversalNull.DirectedPrice
+import Formalizations.UniversalNull.MaskedOrder
 
 /-! An extension containing one upper generic prices the old quotient over the fixed algebra, using countably many directed rows. -/
 noncomputable section

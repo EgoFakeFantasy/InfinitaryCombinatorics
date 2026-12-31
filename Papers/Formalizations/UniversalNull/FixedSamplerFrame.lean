@@ -1,5 +1,4 @@
 import Formalizations.UniversalNull.CrossColumn
-import Formalizations.UniversalNull.ProductFixedInputs
 
 /-! Adjoin a common fixed full random point to all finite positions and
 the ground. Every reading square is a commuting square of complete maps. -/

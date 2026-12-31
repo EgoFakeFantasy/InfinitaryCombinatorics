@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.MovingTiles
+import Formalizations.UniversalNull.RectangleGain
 
 /-! Preservation of possible positivity up to the group action for the reverse state. -/
 noncomputable section

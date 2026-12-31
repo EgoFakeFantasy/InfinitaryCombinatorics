@@ -1,6 +1,4 @@
-import Formalizations.UniversalNull.CompressionLoss
-import Formalizations.UniversalNull.UnaryAdmissible
-import Formalizations.UniversalNull.SourceTransfer
+import Formalizations.UniversalNull.LocalCompression
 
 /-! Read the payload following the chosen unary key. A sufficiently long
 raw cylinder meets this key in at most one short data cylinder. The all-ones

@@ -1,4 +1,5 @@
-import Formalizations.UniversalNull.SecondMinimum
+import Formalizations.UniversalNull.GuardLists
+import Formalizations.UniversalNull.HighCardinal
 
 /-! Three layers of pair lists give an upper bound for the continuum.
 Each layer is interpreted internally, including mixed labels. -/

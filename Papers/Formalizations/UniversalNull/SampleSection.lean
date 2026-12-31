@@ -1,6 +1,5 @@
 import Formalizations.UniversalNull.PrincipalSample
 import Formalizations.UniversalNull.PriceColumns
-import Formalizations.UniversalNull.PartAdjunction
 import Formalizations.UniversalNull.OrbitProduct
 
 /-! The actual sample values of positive labels form a section. Its complete extension has exactly the sample image. -/

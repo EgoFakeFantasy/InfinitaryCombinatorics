@@ -1,6 +1,6 @@
-import Formalizations.UniversalNull.UnaryDiagonal
 import Formalizations.UniversalNull.ThickKey
-import Formalizations.UniversalNull.CylinderTransport
+import Formalizations.UniversalNull.Branch
+import Formalizations.UniversalNull.CheckedPrefix
 
 /-! A cylinder replacement on old points reads the same tail on every
 new point. Work with the closed graph defining the spatial lift. -/
@@ -30,11 +30,10 @@ open InfinitaryCombinatorics.Formalizations.UniversalNull.Support
 open RandomInput Insertion
 variable {f₁ f₂ f₃ g₁ g₂ g₃ H₁ H₂ H₃ h₁ h₂ h₃ u₁ u₂ u₃ π ψ : M.Domain}
 variable {a₀ a₁ c₀ c₁ k₀ k₁ i₀ i₁ n₀ n₁ x₀ x₁ y₀ y₁ : M.Domain}
-variable (I₀ : kpair_convention_l.Interpretation M) in
+variable (I₀ : kpair_convention_l.Interpretation M)
 set_predicate Carries_d / carries_m (w P f k n a l m b) in M using I₀ :=
   ⟪∀ x ∈ P, ∀ y ∈ P, replaces_sat_l(w,P,n,a,m,b,x,y) → point_sat_l(f,k,x,l,y)⟫
 
-variable (I₀ : kpair_convention_l.Interpretation M) in
 set_predicate Filled_d / filled_m (w k n a r s) bound in M using I₀ :=
   ⟪∃ P U, Formula.satisfies_isPowerSet_iff(P,w) ∧ CantorMass.error_sat_l(w,P,r,U) ∧
     keyDensity_sat_l(w,P,s,k,n,a,U)⟫

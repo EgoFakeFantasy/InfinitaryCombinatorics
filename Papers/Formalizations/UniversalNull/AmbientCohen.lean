@@ -1,6 +1,5 @@
 import Formalizations.UniversalNull.LegPaths
 import Formalizations.UniversalNull.HereditaryCohen
-import Formalizations.UniversalNull.AmbientPrices
 
 /-! One hereditary Cohen extension preserves all existing priced paths at once, for the very same column embedding. -/
 noncomputable section

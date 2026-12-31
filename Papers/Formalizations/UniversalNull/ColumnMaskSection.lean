@@ -1,5 +1,5 @@
-import Formalizations.UniversalNull.CoreHitTransfer
-import Formalizations.UniversalNull.CommonMasks
+import Formalizations.UniversalNull.ImageSection
+import Formalizations.UniversalNull.LiftMasks
 
 /-! A ground random event has the same interpretation along the composite of two forcing extensions and along the direct map. -/
 noncomputable section

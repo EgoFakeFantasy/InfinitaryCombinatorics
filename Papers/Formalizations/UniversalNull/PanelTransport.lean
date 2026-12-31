@@ -1,6 +1,5 @@
 import Formalizations.UniversalNull.SectionTower
 import Formalizations.UniversalNull.ContinuousPull
-import Formalizations.UniversalNull.PullIntegral
 
 /-! Transport a single fixed panel through restriction and conditional integration. No strict positivity of the outer marginal is assumed. -/
 noncomputable section

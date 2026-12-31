@@ -1,6 +1,7 @@
 import Formalizations.UniversalNull.BoxConjugacy
 import Formalizations.UniversalNull.TensorStage
 import Formalizations.UniversalNull.FibreCompression
+import Formalizations.UniversalNull.SliceTransfer
 
 /-! On a genuine nonempty clopen of the original full random input, key-fixing invariance alone suffices for both density claims. -/
 noncomputable section

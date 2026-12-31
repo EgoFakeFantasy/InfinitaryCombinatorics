@@ -1,5 +1,5 @@
-import Formalizations.UniversalNull.ProjectedDigits
-import Formalizations.UniversalNull.MarkFloor
+import Formalizations.UniversalNull.MeshMap
+import Formalizations.UniversalNull.PayoffLaw
 
 /-! Pass from a positive digit to one greater than one before comparing prices across two tables. -/
 noncomputable section

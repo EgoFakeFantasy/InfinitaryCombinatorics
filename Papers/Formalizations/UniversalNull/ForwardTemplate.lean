@@ -1,4 +1,6 @@
 import Formalizations.UniversalNull.TemplateBirth
+import Formalizations.UniversalNull.ReplacementMap
+import Formalizations.UniversalNull.IndexedStack
 
 /-! Arbitrary extensions preserving the installed mark. Additional
 old marks can intervene before it. The earlier template is carried

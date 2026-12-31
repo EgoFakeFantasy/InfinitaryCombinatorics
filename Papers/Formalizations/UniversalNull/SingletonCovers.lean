@@ -1,4 +1,4 @@
-import Formalizations.UniversalNull.InternalFamilies
+import Formalizations.UniversalNull.CardinalLanguage
 
 /-! Singletons are small for every probability. The compact
 partition property used here is verified for all internal indices

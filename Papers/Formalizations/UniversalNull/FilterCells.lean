@@ -1,4 +1,6 @@
 import Formalizations.UniversalNull.StageRead
+import Formalizations.UniversalNull.TracePoint
+import Formalizations.UniversalNull.StageFilter
 
 /-! Read a stage clopen directly at the second random point via the principal condition. -/
 noncomputable section

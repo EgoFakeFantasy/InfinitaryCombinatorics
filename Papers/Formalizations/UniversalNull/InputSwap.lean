@@ -1,4 +1,6 @@
 import Formalizations.UniversalNull.RandomLayer
+import Formalizations.UniversalNull.SectionFubini
+import Formalizations.UniversalNull.ExchangeBack
 
 /-! Successive full random layers have an involutive interchange, with a projection and section on the positive orders. -/
 noncomputable section

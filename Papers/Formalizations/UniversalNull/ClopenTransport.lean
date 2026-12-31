@@ -1,4 +1,6 @@
 import Formalizations.UniversalNull.EventAccuracy
+import Formalizations.UniversalNull.DiagonalOldClopen
+import Formalizations.UniversalNull.FairProbability
 
 /-! Two fair charges on different Cantor spaces agree on corresponding
 clopens. The definition of the clopen in the extension may use new parameters. -/

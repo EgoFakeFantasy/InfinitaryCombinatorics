@@ -1,4 +1,4 @@
-import Formalizations.UniversalNull.CompressionLeg
+import Formalizations.UniversalNull.TailHits
 
 /-! Project the actual successful tails, including both the column and the
 clopen event. An arbitrary stronger condition downstairs lifts before the move. -/

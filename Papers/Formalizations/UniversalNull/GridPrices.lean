@@ -1,6 +1,5 @@
 import Formalizations.UniversalNull.GridFamily
 import Formalizations.UniversalNull.PricedColumn
-import Formalizations.UniversalNull.FaFirst
 import Formalizations.UniversalNull.FaGrid
 
 /-! The two columns have separate hypotheses for their relative and absolute state extension properties. -/

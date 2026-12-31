@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.WeakConditioning
+import Formalizations.UniversalNull.QuotientTrials
 
 noncomputable section
 namespace InfinitaryCombinatorics.Formalizations.UniversalNull.Preparation

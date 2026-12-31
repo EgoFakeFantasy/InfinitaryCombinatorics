@@ -1,4 +1,6 @@
 import Formalizations.UniversalNull.DenseMeets
+import Formalizations.UniversalNull.CompleteProjection
+import Formalizations.UniversalNull.ChargedProjection
 
 /-! Pass generic truth from the old common algebra to every element of the new one via the dense rectangular tests. -/
 noncomputable section

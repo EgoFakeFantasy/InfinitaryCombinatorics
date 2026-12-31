@@ -1,7 +1,7 @@
-import Formalizations.UniversalNull.AddressPull
 import InfinitaryCombinatorics.Principles.Stationary
 import InfinitaryCombinatorics.Principles.ClubGuessing
 import InfinitaryCombinatorics.PCF.RowCut
+import Formalizations.UniversalNull.FreshTagRoom
 
 /-! A regular index order wide enough to make the initial pieces
 of a support constant. The last clause gives simultaneous closure

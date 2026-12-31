@@ -1,5 +1,5 @@
-import Formalizations.UniversalNull.TwinGrid
-import Formalizations.UniversalNull.CompletionPull
+import YesMetaZFC.Model.Forcing.Boolean.PrincipalGraph
+import Formalizations.UniversalNull.Cylinder
 
 /-! Positive Boolean values labelled in a fibre. The principal graph is internal even when the rectangle order is not separative. -/
 noncomputable section

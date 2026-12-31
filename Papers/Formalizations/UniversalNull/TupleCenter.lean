@@ -1,4 +1,3 @@
-import Formalizations.UniversalNull.CheckedTape
 import Formalizations.UniversalNull.TapeSeparation
 import Formalizations.UniversalNull.KeyRefinement
 

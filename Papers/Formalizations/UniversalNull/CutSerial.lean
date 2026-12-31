@@ -1,6 +1,5 @@
-import Formalizations.UniversalNull.TagLift
 import Formalizations.UniversalNull.ImageSpeed
-import Formalizations.UniversalNull.PriceRestriction
+import Formalizations.UniversalNull.NumberTop
 
 /-! Keep the serial of every positive value in the image of a complete subalgebra. -/
 noncomputable section
@@ -31,7 +30,7 @@ variable (oc : M.IsOrdinal c) (sk : M.IsCardinalSuccessor pairs k a)
 variable {F₀ F₁ N₀ N₁ R₀ R₁ D₀ D₁ H₀ H₁ h₀ h₁ v₀ v₁ : M.Domain}
 variable (col : M.IsSetInjectionFromTo pairs Λ D k)
 variable (idx : ∀ i, M.mem i I ↔ Layout_d pairs c u Λ i)
-open Forest RandomInput Insertion Samples
+open Forest Insertion Samples
 variable (base : BooleanZF.Cba_d pairs B S o) (alg : BooleanZF.Cba_d pairs A T z)
     (hom : BooleanZF.Cbh_d pairs B S o A T z Φ)
     (inj : ∀ x y t, ent x t Φ → ent y t Φ → x = y)

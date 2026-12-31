@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.ClopenExtension
+import Formalizations.UniversalNull.FairProduct
 
 /-! Uniform finite-coordinate tests on Cantor space. A cylinder of
 depth k+1 is specified by coordinates zero through k, inclusive. -/

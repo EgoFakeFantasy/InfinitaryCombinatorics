@@ -2,7 +2,6 @@ import Formalizations.UniversalNull.TestedVotes
 import Formalizations.UniversalNull.AcrossBoxes
 import Formalizations.UniversalNull.MarginalSquare
 import Formalizations.UniversalNull.CommonMasks
-import Formalizations.UniversalNull.CoreBridge
 import Formalizations.UniversalNull.FactorRate
 
 noncomputable section

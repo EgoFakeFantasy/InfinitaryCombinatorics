@@ -1,4 +1,7 @@
 import Formalizations.UniversalNull.ColumnRoute
+import Formalizations.UniversalNull.FlatColumns
+import Formalizations.UniversalNull.OrbitProduct
+import Formalizations.UniversalNull.TileFixed
 
 /-! Complete the map to the lower product, identify its image with the fixed algebra and check both input paths. -/
 noncomputable section

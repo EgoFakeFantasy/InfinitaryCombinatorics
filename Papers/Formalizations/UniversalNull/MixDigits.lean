@@ -1,4 +1,4 @@
-import Formalizations.UniversalNull.CaptureObstruction
+import Formalizations.UniversalNull.NameFamily
 
 /-! Mixing gives a single null test below the supremum of all
 conditions on which some test covers the family. -/

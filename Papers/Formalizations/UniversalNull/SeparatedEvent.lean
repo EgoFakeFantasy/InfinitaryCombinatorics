@@ -1,8 +1,8 @@
-import Formalizations.UniversalNull.BoxWitness
 import Formalizations.UniversalNull.StageSlot
 import Formalizations.UniversalNull.RejectedSlots
 import Formalizations.UniversalNull.DominantCell
-import Formalizations.UniversalNull.SliceTransfer
+import Formalizations.UniversalNull.LabelAction
+import Formalizations.UniversalNull.OmittedBits
 
 /-! Every positive event meets a separated clopen. Compute the separated majority inside a first-stage generic extension and lift a common condition back to the original two-step order. -/
 noncomputable section

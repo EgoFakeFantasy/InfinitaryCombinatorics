@@ -1,4 +1,4 @@
-import Formalizations.UniversalNull.KeyColumnCut
+import Formalizations.UniversalNull.KeyPath
 
 /-! A pointwise fixed family of conditions remains so under the column map and the restricted action. -/
 noncomputable section

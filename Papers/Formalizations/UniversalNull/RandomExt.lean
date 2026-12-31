@@ -1,5 +1,5 @@
 import Formalizations.UniversalNull.DisjointInputStep
-import Formalizations.UniversalNull.SplitTuple
+import Formalizations.UniversalNull.CompleteRekey
 
 /-! Equality of complete maps out of a random extension is determined
 by the old algebra and the input tests. Product rectangles need not be

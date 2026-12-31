@@ -1,4 +1,4 @@
-import Formalizations.UniversalNull.LimitRule
+import Formalizations.UniversalNull.QuotientRatings
 
 /-! An internal chain uses one table for the vertical projections and one for pairs of horizontal sections. The names are chosen later. -/
 noncomputable section

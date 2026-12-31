@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.PetalInsertion
+import Formalizations.UniversalNull.EscapeSample
 
 /-! A single measure code and one fixed countable part suffice for
 all subsequent compact tests. The test, positive condition and

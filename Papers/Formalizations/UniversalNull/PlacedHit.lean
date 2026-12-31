@@ -1,4 +1,6 @@
 import Formalizations.UniversalNull.ForwardTemplate
+import Formalizations.UniversalNull.FullHit
+import Formalizations.UniversalNull.PlacedInsertion
 
 /-! Hit on actual placements, after adding arbitrary marks before
 and after the sampler. The new test uses the very same diagram as

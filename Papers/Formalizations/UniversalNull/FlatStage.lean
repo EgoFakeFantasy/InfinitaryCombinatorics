@@ -1,5 +1,7 @@
 import Formalizations.UniversalNull.FlatTransport
 import Formalizations.UniversalNull.PointMaps
+import Formalizations.UniversalNull.FactorFilter
+import Formalizations.UniversalNull.CompletionPoints
 
 /-! A code for lifting a name over a full random factor to its positive Boolean completion. -/
 noncomputable section

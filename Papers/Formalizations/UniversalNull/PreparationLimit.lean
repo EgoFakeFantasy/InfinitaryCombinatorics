@@ -1,4 +1,7 @@
 import Formalizations.UniversalNull.PreparationDensity
+import Formalizations.UniversalNull.GrowingCompatible
+import Formalizations.UniversalNull.GrowingDensity
+import Formalizations.UniversalNull.TagLimit
 
 /-! Actual upper cones of coherent continuous histories in the
 preparation preorder, with the density clauses for continuing the

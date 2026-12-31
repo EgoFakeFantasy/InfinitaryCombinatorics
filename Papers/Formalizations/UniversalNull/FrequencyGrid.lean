@@ -1,5 +1,5 @@
-import Formalizations.UniversalNull.QuotientPanel
 import YesMetaZFC.Model.SetTheory.Multiverse.UltrafilterExtension
+import Formalizations.UniversalNull.SampleChain
 
 /-! A rational r/s lies in the cell k of the mesh 1/n exactly
 when k is the greatest integer at most n*r/s. Products are compared

@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.PrefixChart
+import Formalizations.UniversalNull.TableMovement
 
 /-! The complement chart for a table indexed by any finite set. The prescription also works for the empty table and covers the exceptional all-ones sequence. -/
 noncomputable section

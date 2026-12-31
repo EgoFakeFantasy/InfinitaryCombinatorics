@@ -1,4 +1,6 @@
-import Formalizations.UniversalNull.JointPositive
+import Formalizations.UniversalNull.AvailableSection
+import Formalizations.UniversalNull.PanelSwap
+import Formalizations.UniversalNull.PayDecisions
 
 /-! Choose a base voter below the prescribed condition, then calculate the two random section averages on that same panel. The resulting probe pays every joint digit already decided there. -/
 noncomputable section

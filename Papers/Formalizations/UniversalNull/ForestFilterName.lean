@@ -1,4 +1,5 @@
-import Formalizations.UniversalNull.EventPoint
+import Formalizations.UniversalNull.RandomClopens
+import Formalizations.UniversalNull.OccurrenceName
 
 /-! A name for the forest generic in the Boolean completion. It depends
 only on the first-coordinate projection, not on any chosen label name. -/

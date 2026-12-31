@@ -1,4 +1,7 @@
 import Formalizations.UniversalNull.SampleSup
+import Formalizations.UniversalNull.DiagonalRectangle
+import Formalizations.UniversalNull.LaneForest
+import Formalizations.UniversalNull.KeyRefinement
 
 /-! The tag travels contravariantly on both components. In particular
 the all-one input can never be a point of a tagged clopen. -/

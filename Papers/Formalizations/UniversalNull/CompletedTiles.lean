@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.SharedColumns
+import Formalizations.UniversalNull.ColumnTiles
 
 /-! The rectangle test holds for arbitrary elements of the completed product, with no identification of a condition with a pair. -/
 noncomputable section

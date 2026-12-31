@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.MarkSchedule
+import Formalizations.UniversalNull.DiagramPull
 
 /-! An increasing system of diagrams. The shape at a stage consists
 of precisely the marks that have appeared by then. The arrows agree

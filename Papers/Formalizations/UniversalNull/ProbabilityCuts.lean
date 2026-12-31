@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.RationalCuts
+import Formalizations.UniversalNull.FiniteCoordinates
 
 /-! Only countably many tests occur in the code, including the
 uniform certificate of diffuseness. No ambient measure is a parameter

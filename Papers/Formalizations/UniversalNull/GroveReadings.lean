@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.GroveColumns
+import Formalizations.UniversalNull.TupleAmalgam
 
 /-! Read the pinned and moving positions in the random extension of
 the actual relative product. This uses the full product fixed-input theorem. -/

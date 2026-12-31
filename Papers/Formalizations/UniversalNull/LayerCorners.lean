@@ -1,4 +1,4 @@
-import Formalizations.UniversalNull.LayerMajorant
+import Formalizations.UniversalNull.LayerPathTests
 
 /-! Intersect a common element with an old random mask before following either path. -/
 noncomputable section

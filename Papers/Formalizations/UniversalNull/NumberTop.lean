@@ -1,4 +1,5 @@
-import Formalizations.UniversalNull.LayoutArrows
+import Formalizations.UniversalNull.PlacedTemplate
+import Formalizations.UniversalNull.TaggedTop
 
 noncomputable section
 namespace InfinitaryCombinatorics.Formalizations.UniversalNull.Preparation
@@ -28,7 +29,7 @@ variable (oc : M.IsOrdinal c) (sk : M.IsCardinalSuccessor pairs k a)
 variable {F₀ F₁ N₀ N₁ R₀ R₁ D₀ D₁ H₀ H₁ h₀ h₁ v₀ v₁ : M.Domain}
 variable (col : M.IsSetInjectionFromTo pairs Λ D k)
 variable (idx : ∀ i, M.mem i I ↔ Layout_d pairs c u Λ i)
-open Forest RandomInput Insertion Samples
+open Forest Insertion Samples
 
 variable (M : Structure.{u}) in
 set_predicate NamesTop_d / namesTop_m (X A z N) in M :=

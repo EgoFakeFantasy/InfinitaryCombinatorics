@@ -1,5 +1,6 @@
 import Formalizations.UniversalNull.FindOpponent
 import Formalizations.UniversalNull.NoOpposition
+import Formalizations.UniversalNull.EventClosure
 
 /-! The regular values of sample conditions are dense below
 the nonzero fixed elements of the joint action. -/

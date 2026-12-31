@@ -1,4 +1,6 @@
 import Formalizations.UniversalNull.IdleMotion
+import Formalizations.UniversalNull.GroupImage
+import Formalizations.UniversalNull.RandomReplies
 
 noncomputable section
 namespace InfinitaryCombinatorics.Formalizations.UniversalNull.Preparation

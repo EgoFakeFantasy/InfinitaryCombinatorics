@@ -1,5 +1,4 @@
 import Formalizations.UniversalNull.ReadingColours
-import Formalizations.UniversalNull.MatrixCapture
 
 /-! One template index and copies below it, avoiding any later small collection of positions. The structural colour is independent of the given matrix. -/
 noncomputable section

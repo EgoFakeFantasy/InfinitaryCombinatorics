@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.ReadWindows
+import Formalizations.UniversalNull.ReadPoints
 
 /-! Capture an entire small family of final null set codes. The
 approximations on the small top satisfy all budget, separation and

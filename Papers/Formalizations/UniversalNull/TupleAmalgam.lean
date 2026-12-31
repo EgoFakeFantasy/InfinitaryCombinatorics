@@ -1,5 +1,4 @@
 import Formalizations.UniversalNull.TupleSingle
-import Formalizations.UniversalNull.ProductReading
 
 /-! Concatenation of two finite tuples presents the completed relative
 product over the prefix. The coordinates in either tuple need not be

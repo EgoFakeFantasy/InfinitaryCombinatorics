@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.FiniteState
+import Formalizations.UniversalNull.SampleExtension
 
 /-! Preservation of the *same* grid codes across a dense embedding.
 The input includes the ultrafilter realizing the old probability. -/

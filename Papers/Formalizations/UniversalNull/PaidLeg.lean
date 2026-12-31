@@ -1,4 +1,3 @@
-import Formalizations.UniversalNull.CutAdjoints
 import Formalizations.UniversalNull.ColumnCost
 
 /-! A relative price for a specified complete embedding, indexed by actual positive carriers. -/

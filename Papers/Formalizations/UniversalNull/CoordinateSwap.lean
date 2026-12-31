@@ -1,5 +1,6 @@
-import Formalizations.UniversalNull.SectionRectangle
-import Formalizations.UniversalNull.InputRigidity
+import Formalizations.UniversalNull.PriceColumns
+import Formalizations.UniversalNull.RandomSwap
+import Formalizations.UniversalNull.SectionView
 
 /-! Extend the flip identities from positive conditions and clopen tests to both complete copies, including their zero elements. -/
 noncomputable section

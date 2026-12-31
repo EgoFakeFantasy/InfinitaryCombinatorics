@@ -1,4 +1,4 @@
-import Formalizations.UniversalNull.DenseTiles
+import Formalizations.UniversalNull.PositiveColumn
 
 /-! Equality of the two columns over the common base follows pointwise on the raw grid. -/
 noncomputable section

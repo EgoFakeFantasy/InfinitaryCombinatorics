@@ -1,4 +1,4 @@
-import Formalizations.UniversalNull.SectionBoolean
+import Formalizations.UniversalNull.SectionChoice
 
 /-! Section membership detects the order. For each initial condition it suffices to compare on one generic through that condition, which will allow the generic to come from a larger model. -/
 noncomputable section

@@ -1,6 +1,8 @@
-import Formalizations.UniversalNull.BooleanLimits
 import Formalizations.UniversalNull.FaUnit
 import Formalizations.UniversalNull.RatingOnOpens
+import Formalizations.UniversalNull.FaExtension
+import Formalizations.UniversalNull.ThreadRates
+import Formalizations.UniversalNull.OpenPart
 
 /-! For the path starting at two, the lower positive parts are singletons. Directedness suffices, even before passing to completions. -/
 noncomputable section

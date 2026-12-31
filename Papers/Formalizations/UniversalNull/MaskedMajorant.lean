@@ -1,4 +1,6 @@
 import Formalizations.UniversalNull.DominatedMaskHit
+import Formalizations.UniversalNull.LayerMajorant
+import Formalizations.UniversalNull.LayerCorners
 
 /-! Pass the section estimate through a common mask on both sides. The inequality now concerns actual masked moments in the forcing extension. -/
 noncomputable section

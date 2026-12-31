@@ -1,4 +1,4 @@
-import Formalizations.UniversalNull.FullHit
+import Formalizations.UniversalNull.PathEndpoints
 
 /-! A concrete completion of a Boolean chain, possibly obtained
 from a larger index set. Each pair of marks in a growing diagram

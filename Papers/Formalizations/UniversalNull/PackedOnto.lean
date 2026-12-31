@@ -1,5 +1,6 @@
 import Formalizations.UniversalNull.PackedActions
 import Formalizations.UniversalNull.CompletePreimage
+import Formalizations.UniversalNull.PackedHom
 
 /-! The complete image contains the entire first-stage column algebra and every second-stage clopen. -/
 noncomputable section

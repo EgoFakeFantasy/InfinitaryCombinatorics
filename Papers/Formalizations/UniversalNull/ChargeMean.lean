@@ -1,8 +1,4 @@
-import Formalizations.UniversalNull.Charge
-import Formalizations.UniversalNull.VoterPrice
-import Formalizations.UniversalNull.ProfileIntegral
-import Formalizations.UniversalNull.SampleMixture
-import Formalizations.UniversalNull.CoupledQuotient
+import Formalizations.UniversalNull.ProfileMean
 
 /-! Normalized finitely additive states may vanish on positive events. Average them before imposing strict positivity. -/
 noncomputable section
@@ -29,7 +25,7 @@ variable {μ ν ξ η α β γ δ ρ σ τ E₂ X₂ Y₂ K₀ K₁ K₂ A₁ A�
 variable {e e₀ e₁ d₀ d₁ t₀ t₁ s₀ s₁ p₀ p₁ q₀ q₁ r₀ r₁ : M.Domain}
 variable (hw : M.IsOmega w) (py : pow P w)
 open Forest Insertion Samples
-open Samples.Pricing Samples.Disintegration Birth Samples.Average Samples.Mesh
+open Birth Samples.Average Samples.Mesh
 
 section
 variable (I₀ : kpair_convention_l.Interpretation M)

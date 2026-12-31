@@ -1,5 +1,4 @@
-import Formalizations.UniversalNull.DataBoth
-import Formalizations.UniversalNull.SamplerArrow
+import Formalizations.UniversalNull.SamplerFrame
 
 /-! Move the new diagonal input past a block of pinned positions. -/
 noncomputable section

@@ -1,5 +1,5 @@
-import Formalizations.UniversalNull.RateDigits
-import Formalizations.UniversalNull.FlatCharge
+import Formalizations.UniversalNull.FlatStage
+import Formalizations.UniversalNull.TestedVotes
 
 noncomputable section
 namespace InfinitaryCombinatorics.Formalizations.UniversalNull.Preparation

@@ -1,5 +1,5 @@
-import Formalizations.UniversalNull.LabelOverlap
-import Formalizations.UniversalNull.LiftProbability
+import Formalizations.UniversalNull.KeyTube
+import Formalizations.UniversalNull.MarkVote
 
 /-! The old mark, the sampled petal and a clopen input are three Boolean values. A nonzero intersection descends through any complete Boolean homomorphism by the adjoint. -/
 noncomputable section

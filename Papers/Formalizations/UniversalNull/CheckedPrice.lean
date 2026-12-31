@@ -1,7 +1,5 @@
 import Formalizations.UniversalNull.Charge
 import Formalizations.UniversalNull.MeshReflection
-import Formalizations.UniversalNull.FiniteState
-import Formalizations.UniversalNull.CheckedState
 
 /-! Transport a finitely additive probability along a full ground embedding. The new function space may be larger. -/
 noncomputable section

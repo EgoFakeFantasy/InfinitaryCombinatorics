@@ -1,4 +1,6 @@
 import Formalizations.UniversalNull.CoreOrder
+import Formalizations.UniversalNull.RandomRows
+import Formalizations.UniversalNull.QuotedIntegral
 
 /-! The law on rectangles gives the old random marginal even when the
 probability on the first forcing is only finitely additive. -/

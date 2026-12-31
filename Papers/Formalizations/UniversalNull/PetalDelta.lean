@@ -25,7 +25,7 @@ variable {μ ν ξ η α β γ δ ρ σ τ E₂ X₂ Y₂ K₀ K₁ K₂ A₁ A�
 variable {e e₀ e₁ d₀ d₁ t₀ t₁ s₀ s₁ p₀ p₁ q₀ q₁ r₀ r₁ : M.Domain}
 variable (hw : M.IsOmega w) (py : pow P w)
 
-variable (L₀ : kpair_convention_l.Interpretation M) in
+variable (L₀ : kpair_convention_l.Interpretation M)
 set_predicate Reservoir_d / reservoir_m (a S L δ R b) in M using L₀ :=
   ⟪entry_sat_l(δ,b,L) ∧ (∃ Y, entry_sat_l(δ,Y,S) ∧ ∀ x, x ∈ R ↔ x ∈ δ ∧ x ∈ Y) ∧
     ∀ A, A ⊆ δ → Formula.satisfies_cardinalLessOrEqual_iff(A,a) →
@@ -72,7 +72,6 @@ theoremₛ petal_reservoir (hw : M.IsOmega w) (ia : M.IsInfiniteCardinal pairs w
   exact ⟨q,qd,fun x hx => eq x ((join x).mpr (.inl hx)),i,od.transitive p pd i ip,nq,ib,
     X,ix,fun x hx => od.transitive p pd x (low X ix x hx),prefix'⟩
 
-variable (L₀ : kpair_convention_l.Interpretation M) in
 set_predicate PetalDelta_d / petalDelta_m () bound in M using L₀ :=
   ⟪∀ w a k c W S L, Formula.satisfies_isOmega_iff(w) →
     Formula.satisfies_isCardinal_iff(a) → Formula.satisfies_cardinalLessOrEqual_iff(w,a) →

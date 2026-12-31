@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.TagPair
+import Formalizations.UniversalNull.PetalRanges
 
 /-! The chain-condition amalgam with all tags. Roles in the
 common root are kept. Noncommon tags of the second petal come

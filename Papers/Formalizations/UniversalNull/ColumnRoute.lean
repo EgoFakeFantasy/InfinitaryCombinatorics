@@ -1,5 +1,5 @@
-import Formalizations.UniversalNull.TileFixed
-import Formalizations.UniversalNull.ProductPaths
+import Formalizations.UniversalNull.CompleteProjection
+import Formalizations.UniversalNull.OrbitTiles
 
 /-! The embedding of the lower product commutes with the inclusion of the old fixed algebra, pointwise on the original grid. -/
 noncomputable section

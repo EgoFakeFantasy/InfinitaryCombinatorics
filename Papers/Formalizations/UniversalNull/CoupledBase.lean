@@ -1,4 +1,4 @@
-import Formalizations.UniversalNull.RandomEvents
+import Formalizations.UniversalNull.ForestEvents
 
 /-! Transfer a complete event isomorphism through a random coordinate.
 The disjoint union of the two bases carries the sigma algebra of pairs
@@ -6,7 +6,7 @@ on which the given isomorphism agrees. Both inclusions induce the full
 original sigma algebras. No pointwise inverse between bases is required. -/
 noncomputable section
 namespace InfinitaryCombinatorics.Formalizations.UniversalNull.ConcreteForest
-open MeasureTheory Set Filter SamplerState
+open MeasureTheory Set Filter
 open scoped ENNReal
 universe u v
 
@@ -48,14 +48,11 @@ theorem Matches.unions {s : ℕ → Set X} {t : ℕ → Set Y} (h : ∀ n, Match
     exact forall_congr' fun n => by rw [e.le_symm_apply,(h n).eq]
   exact le_antisymm ((l _).mpr le_rfl) ((l _).mp le_rfl)
 
-variable (e)
-
 inductive Coupled (e : events L ≃o events K) where
   | left (x : X)
   | right (y : Y)
 
 namespace Coupled
-variable {e}
 
 instance space : MeasurableSpace (Coupled e) where
   MeasurableSet' S := Matches e (left ⁻¹' S) (right ⁻¹' S)

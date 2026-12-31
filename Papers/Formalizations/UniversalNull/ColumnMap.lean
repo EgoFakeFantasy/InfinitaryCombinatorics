@@ -1,5 +1,4 @@
 import Formalizations.UniversalNull.LabelExtension
-import Formalizations.UniversalNull.CompleteImage
 
 noncomputable section
 namespace InfinitaryCombinatorics.Formalizations.UniversalNull.Preparation

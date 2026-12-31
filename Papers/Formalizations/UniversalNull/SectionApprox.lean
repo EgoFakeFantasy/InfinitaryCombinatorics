@@ -29,7 +29,6 @@ set_predicate SectionMeet_d / sectionMeet_m (I F W X) in M :=
   ⟪∀ x, x ∈ X ↔ x ∈ W ∧ ∀ i ∈ I, Slice_d(F,i,x)⟫
 end
 
-section
 variable (J : kpair_convention_l.Interpretation M)
 set_predicate Fits_d / fits_m (w P j I F G) in M using J :=
   ⟪∀ i ∈ I, ∃ U, CantorMass.error_sat_l(w,P,j,U) ∧
@@ -43,7 +42,6 @@ set_predicate Precision_d / precision_m (w P I) in M using J :=
 set_predicate Approx_d / approx_m (w P j F i H) in M using J :=
   ⟪CantorMass.clopen_sat_l(w,P,H) ∧ ∃ U, CantorMass.error_sat_l(w,P,j,U) ∧
     ∀ x, x ∉ U → (slice_sat_l(F,i,x) ↔ x ∈ H)⟫
-end
 
 theoremₛ finite_precision (hw : M.IsOmega w) (py : M.IsPowerSetOf P w)
     (fi : Finite_d pairs w I) : Precision_d pairs w P I := by
@@ -113,8 +111,6 @@ theoremₛ transfer_bound (hw : M.IsOmega w) (py : M.IsPowerSetOf P w)
   · exact .inl xu
   exact .inr (cover x (away x xu hx) xv)
 
-section
-variable (J : kpair_convention_l.Interpretation M)
 set_predicate Thresholds_d / thresholds_m (w P Q I k l m j) in M using J :=
   ⟪(∀ F, Formula.satisfies_isFunctionFromTo_iff(F,I,Q) →
       (∀ i X, entry_sat_l(i,X,F) → CantorMass.meas_sat_l(w,P,X)) →
@@ -132,7 +128,6 @@ set_predicate SectionApprox_d / sectionApprox_m () bound in M using J :=
     Formula.satisfies_isPowerSet_iff(Q,P) → finite_sat_l(w,I) →
     ∀ k ∈ w, ∃ l ∈ w, ∃ m ∈ w, ∃ j ∈ w, k ∈ l ∧ l ∈ m ∧ m ⊆ j ∧
       Thresholds_d(w,P,Q,I,k,l,m,j)⟫
-end
 
 /-- The event in the middle depends only on the clopen list and W.
 Its lower bound survives replacing the input family by any other one

@@ -1,5 +1,6 @@
 import Formalizations.UniversalNull.SpatialBook
 import Formalizations.UniversalNull.LaneForest
+import Formalizations.UniversalNull.DiagonalLaw
 
 /-! Simultaneous automorphisms for any system of admissible maps
 realizing the composition of the prefix permutations. -/

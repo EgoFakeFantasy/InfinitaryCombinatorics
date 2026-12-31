@@ -1,5 +1,6 @@
 import Formalizations.UniversalNull.TensorBook
 import Formalizations.UniversalNull.KeyMovement
+import Formalizations.UniversalNull.DiagonalStage
 
 /-! Realize the full diagonal action for all tapes in the given random stage, including its values on clopens and old columns. -/
 noncomputable section

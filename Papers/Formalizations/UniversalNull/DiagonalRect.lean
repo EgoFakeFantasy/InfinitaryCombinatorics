@@ -1,4 +1,5 @@
-import Formalizations.UniversalNull.DiagonalTree
+import Formalizations.UniversalNull.DiagonalTruth
+import Formalizations.UniversalNull.RandomRectTruth
 
 /-! Transport a rectangular test through a base automorphism. The moved
 factor name need not be literally equal to its original name. -/

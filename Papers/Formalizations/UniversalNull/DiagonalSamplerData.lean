@@ -1,6 +1,8 @@
 import Formalizations.UniversalNull.DiagonalPossible
 import Formalizations.UniversalNull.PinPaths
 import Formalizations.UniversalNull.TripleReading
+import Formalizations.UniversalNull.FixedSamplerData
+import Formalizations.UniversalNull.DiagonalFrame
 
 /-! Preservation of the full sampler under one diagonal input. The
 forward law rekeys the new coordinate. The reverse law instead interchanges

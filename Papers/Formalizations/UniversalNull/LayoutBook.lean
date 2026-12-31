@@ -1,6 +1,5 @@
 import Formalizations.UniversalNull.LayoutNames
 import Formalizations.UniversalNull.IndexedSystem
-import Formalizations.UniversalNull.DenseProbability
 
 noncomputable section
 namespace InfinitaryCombinatorics.Formalizations.UniversalNull.Preparation

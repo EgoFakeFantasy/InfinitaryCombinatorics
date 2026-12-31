@@ -1,5 +1,4 @@
-import Formalizations.UniversalNull.SaturatedSquare
-import Formalizations.UniversalNull.LegPaths
+import Formalizations.UniversalNull.CutAdjoints
 
 /-! Transport a quotient projection to the image of its section using the two inherited orders. -/
 noncomputable section

@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.LayerValues
+import Formalizations.UniversalNull.DiffuseNames
 
 /-! Full semantic transfer of the two notions of nullity. In the
 universal direction the probability is a variable of the quotient

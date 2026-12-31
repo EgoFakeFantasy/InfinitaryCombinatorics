@@ -1,5 +1,5 @@
-import Formalizations.UniversalNull.SectionRepresentative
-import Formalizations.UniversalNull.BooleanSplit
+import Formalizations.UniversalNull.SectionJoin
+import Formalizations.UniversalNull.RandomStage
 
 noncomputable section
 namespace InfinitaryCombinatorics.Formalizations.UniversalNull.Preparation

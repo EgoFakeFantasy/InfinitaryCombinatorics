@@ -1,4 +1,6 @@
 import Formalizations.UniversalNull.MoveTags
+import Formalizations.UniversalNull.JointMotion
+import Formalizations.UniversalNull.LabelValues
 
 /-! Every element of the complete sample image is fixed by the unary
 diagonal group, including infinite joins represented in the ground. -/

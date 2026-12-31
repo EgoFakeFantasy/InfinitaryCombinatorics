@@ -1,5 +1,4 @@
-import Formalizations.UniversalNull.GroveProbability
-import Formalizations.UniversalNull.InitialReverse
+import Formalizations.UniversalNull.FreeColumns
 
 /-! A Boolean substitution on the completed relative product. The
 orbit test uses the common support in the prefix algebra. -/

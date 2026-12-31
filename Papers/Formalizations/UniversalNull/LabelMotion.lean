@@ -1,6 +1,5 @@
 import Formalizations.UniversalNull.LabelAction
 import Formalizations.UniversalNull.IdleMotion
-import Formalizations.UniversalNull.SpatialBook
 
 /-! Covariant action on a full random extension. Pullback on the base uses inverse moves, while the spatial maps compose in the order of the labels. -/
 noncomputable section

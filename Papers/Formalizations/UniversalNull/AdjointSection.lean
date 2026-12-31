@@ -1,4 +1,4 @@
-import Formalizations.UniversalNull.ProjectionEvent
+import Formalizations.UniversalNull.Coordinates
 
 noncomputable section
 namespace InfinitaryCombinatorics.Formalizations.UniversalNull.Preparation

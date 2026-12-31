@@ -1,5 +1,6 @@
 import Formalizations.UniversalNull.LowFactor
 import Formalizations.UniversalNull.PrefixIndex
+import Formalizations.UniversalNull.LayoutLift
 
 /-! The labelled truncation theorem. Admission of a truncated unlabelled body is used only when taking its index. -/
 noncomputable section

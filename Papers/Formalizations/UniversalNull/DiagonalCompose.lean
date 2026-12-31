@@ -1,4 +1,4 @@
-import Formalizations.UniversalNull.DiagonalEvent
+import Formalizations.UniversalNull.DiagonalRealization
 
 /-! The graph closures of two ground maps compose on all new reals.
 Only uniform continuity of the outer ground map is used here. -/

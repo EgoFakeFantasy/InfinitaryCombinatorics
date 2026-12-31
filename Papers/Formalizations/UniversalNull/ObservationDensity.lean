@@ -1,5 +1,4 @@
 import Formalizations.UniversalNull.ColourProjection
-import Formalizations.UniversalNull.FixedLimitColumn
 
 /-! Every basic relative forest condition is an event at a finite
 observation level. Apply the full fixed-input limit theorem at this union. -/

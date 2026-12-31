@@ -1,4 +1,6 @@
 import Formalizations.UniversalNull.HartogsComparison
+import Formalizations.UniversalNull.LabelSize
+import Formalizations.UniversalNull.CoverData
 
 /-! The continuum is the Hartogs number of the middle index set. The
 covering number equals it, and it is at least the third uncountable cardinal. -/

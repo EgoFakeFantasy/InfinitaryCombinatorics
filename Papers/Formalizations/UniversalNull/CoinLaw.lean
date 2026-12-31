@@ -1,4 +1,6 @@
 import Formalizations.UniversalNull.CoinCountable
+import Formalizations.UniversalNull.FairProbability
+import Formalizations.UniversalNull.LawZero
 
 /-! Construct the fair-coin Borel probability. Its clopen values are the prescribed fractions of finite words, and its Borel null sets are exactly those defined by the library's open covers. -/
 noncomputable section

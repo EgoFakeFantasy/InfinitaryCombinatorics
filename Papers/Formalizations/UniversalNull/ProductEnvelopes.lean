@@ -22,6 +22,7 @@ variable {C D : Type} [CompleteBooleanAlgebra C] [CompleteBooleanAlgebra D]
     {S R : Type} [Preorder S] [Preorder R]
 variable (f : Boxes C D S R) {a b : C} {t u : S} {r l : R} {x y : D}
 
+section
 variable {f} {A : CutTable C} {X : RealFamily D}
 
 theorem Boxes.Uniform.down_null (h : f.Uniform) (d : A.Valid ⊤)
@@ -65,17 +66,12 @@ theorem Boxes.Uniform.down_haar (h : f.Uniform)
   rw [← f.push_haar] at m
   rw [← CutTable.fixed_bounds]
   exact h.down_null (CutTable.fixed_valid C cantorHaar) e m
-
 end
 
 /-! To lift one old null hull, it suffices to cover the lower
 sections of the new family on all subrectangles. The uniform reading
 lemma supplies an old real name wherever the inclusion is tested. -/
 section
-variable {C D : Type} [CompleteBooleanAlgebra C] [CompleteBooleanAlgebra D]
-    {S R : Type} [Preorder S] [Preorder R]
-variable (f : Boxes C D S R) {a b : C} {t u : S} {r l : R} {x y : D}
-
 variable {f} {A : CutTable C} {T : CutTable D} {X : RealFamily D} {B : RealFamily C}
 
 theorem Boxes.Uniform.up_null (h : f.Uniform) (da : A.Valid ⊤) (d : T.Valid ⊤) (v : f.LawAt a t r T A)
@@ -110,17 +106,12 @@ theorem Boxes.ReadRow.envelope {Y : ℕ → Window → D} {Z : ℕ → Window �
   change a ⊓ (⨆ u : Iic t, (f.partAt u.val l X).val w) ≤ _
   rw [inf_iSup_eq]
   exact iSup_le fun u => (e j).cover k (m j) u.property q w
-
 end
 
 /-! An existential choice can require a refinement of both side
 conditions. Consequently we take the union of all smaller sections,
 without commuting a right adjoint with an arbitrary supremum. -/
 section
-variable {C D : Type} [CompleteBooleanAlgebra C] [CompleteBooleanAlgebra D]
-    {S R : Type} [Preorder S] [Preorder R]
-variable (f : Boxes C D S R) {a b : C} {t u : S} {r l : R} {x y : D}
-
 variable {I : Type}
 
 theorem Boxes.below_join (F : I → D) (k : ∀ i, ∀ u ≤ t, ∀ l ≤ r, f.below u l (F i) ≤ a) :
@@ -147,7 +138,7 @@ theorem Boxes.envelope_cover (X : I → RealFamily D) (t : S) (r : R) (w : ℕ �
       (RealFamily.union fun j : (I × Iic r) × Iic t =>
         f.partAt j.2.val j.1.2.val (X j.1.1)).val w :=
   iSup_le fun i => iSup_le fun u => le_iSup_of_le (i,u) le_rfl
-
+end
 end
 
 /-! Each input contributes at most one old null set per small

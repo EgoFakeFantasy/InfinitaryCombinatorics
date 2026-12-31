@@ -1,6 +1,7 @@
 import Formalizations.UniversalNull.CheckedSums
 import Formalizations.UniversalNull.ChainAgreement
-import Formalizations.UniversalNull.MeshReflection
+import Formalizations.UniversalNull.CheckBands
+import Formalizations.UniversalNull.MeanComparison
 
 /-! A bounded expectation is preserved by a full check map even if the representing panel is replaced in the extension. -/
 noncomputable section

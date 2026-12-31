@@ -1,6 +1,5 @@
 import Formalizations.UniversalNull.RandomCompression
-import Formalizations.UniversalNull.CompressionTransfer
-import Formalizations.UniversalNull.TransportedReverse
+import Formalizations.UniversalNull.FixedRandomColumn
 
 /-! Old rectangles for both kinds of diagram. At a directed union the
 fixed mask is top. In a product the index is a singleton and the mask

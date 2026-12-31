@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.TreeSupport
+import Formalizations.UniversalNull.BirthCode
 
 /-! The local compact hit in the actual expanded endpoint. The code P
 was chosen at birth. The old condition q and every node of K can use

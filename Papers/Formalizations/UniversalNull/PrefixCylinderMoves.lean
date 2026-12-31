@@ -1,4 +1,4 @@
-import Formalizations.UniversalNull.PrefixCover
+import Formalizations.UniversalNull.PrefixTests
 
 /-! Transport the given moves to the embedded forest algebra. These are
 graphs on the cylinder subalgebra, the exact domain needed to move q.

@@ -1,4 +1,4 @@
-import Formalizations.UniversalNull.CutPoint
+import Formalizations.UniversalNull.Main
 
 /-! An internal Dynkin class uses differences of nested sets and increasing countable unions. -/
 noncomputable section

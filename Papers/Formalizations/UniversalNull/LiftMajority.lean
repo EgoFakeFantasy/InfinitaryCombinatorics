@@ -1,6 +1,7 @@
 import Formalizations.UniversalNull.MajorityOver
 import Formalizations.UniversalNull.WitnessApart
 import Formalizations.UniversalNull.OrbitProduct
+import Formalizations.UniversalNull.BitSplit
 
 /-! Lift a majority through an arbitrary projected base change and cut
 the event by the chosen target column. Only the projected condition is tested below. -/

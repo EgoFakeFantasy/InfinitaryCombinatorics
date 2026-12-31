@@ -1,4 +1,4 @@
-import Formalizations.UniversalNull.SectionPrices
+import Formalizations.UniversalNull.QuotedRows
 
 /-! Uniform choice of conditional payoffs preserving a prescribed list
 of mixed prices. Use the maximum principle once for the whole list. -/

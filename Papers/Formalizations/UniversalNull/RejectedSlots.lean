@@ -1,6 +1,6 @@
 import Formalizations.UniversalNull.SpanEvent
-import Formalizations.UniversalNull.DominantCell
-import Formalizations.UniversalNull.MajorityCone
+import Formalizations.UniversalNull.HalfCover
+import Formalizations.UniversalNull.MajoritySide
 
 /-! A rejected step lies inside a dyadic input cell on which its prefix rules out a majority for the target event. -/
 noncomputable section

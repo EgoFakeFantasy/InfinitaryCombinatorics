@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.AlignBoxes
+import Formalizations.UniversalNull.RowTransport
 
 /-! The side forced on a pinned box is determined by the labels of
 its cells. Any tagged box below the same row must agree with it. -/

@@ -1,5 +1,5 @@
-import Formalizations.UniversalNull.SwitchedVotes
-import Formalizations.UniversalNull.ConditionalEstimate
+import Formalizations.UniversalNull.ProfileCompare
+import Formalizations.UniversalNull.SwitchedMarks
 
 /-! Switching a digit table preserves its readings inside the mask and makes all digits vanish outside. -/
 noncomputable section
@@ -26,7 +26,7 @@ variable {μ ν ξ η α β γ δ ρ σ τ E₂ X₂ Y₂ K₀ K₁ K₂ A₁ A�
 variable {e e₀ e₁ d₀ d₁ t₀ t₁ s₀ s₁ p₀ p₁ q₀ q₁ r₀ r₁ : M.Domain}
 variable (hw : M.IsOmega w) (py : pow P w)
 open Samples Samples.Pricing Samples.Average Samples.Mesh Birth BooleanZF
-open Forest Insertion Samples.Disintegration RandomInput
+open Forest Insertion
 variable (tab : Pricing.Table_d M w A B T) (hx : M.mem x A)
     (sw : SwitchedTable_d pairs w A B S z W T Q) (st : State_d pairs B S z U)
     (rd : Reading_d pairs w Q U x r)

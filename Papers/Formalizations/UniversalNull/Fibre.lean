@@ -1,4 +1,4 @@
-import Formalizations.UniversalNull.CorrectSquare
+import Formalizations.UniversalNull.Cylinder
 
 /-! Work in the model containing the filter on the common factor.
 Forgetting that coordinate is dense and reflects compatibility on

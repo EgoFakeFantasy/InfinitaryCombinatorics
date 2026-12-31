@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.PartAverage
+import Formalizations.UniversalNull.RateIdentity
 
 /-! A single threshold comparison for commuting a changed lift with the next section average. -/
 noncomputable section

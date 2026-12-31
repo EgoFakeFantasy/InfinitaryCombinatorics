@@ -1,5 +1,4 @@
 import Formalizations.UniversalNull.NaturalLift
-import Formalizations.UniversalNull.PartAdjunction
 
 /-! Transport a lifted probability along a complete embedding of its naming forcing and a compatible square of the measured algebras. -/
 noncomputable section

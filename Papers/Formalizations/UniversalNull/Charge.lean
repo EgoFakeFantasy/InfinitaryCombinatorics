@@ -1,4 +1,3 @@
-import Formalizations.UniversalNull.FiniteState
 import Formalizations.UniversalNull.ValuePositive
 
 /-! Finite additivity without strict positivity. Individual components of the sampler mixture can have a nontrivial kernel. -/

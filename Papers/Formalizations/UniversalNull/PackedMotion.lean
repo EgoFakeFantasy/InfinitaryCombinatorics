@@ -1,5 +1,5 @@
-import Formalizations.UniversalNull.BlockRectangle
-import Formalizations.UniversalNull.TapeSpanning
+import Formalizations.UniversalNull.TapeGeneration
+import Formalizations.UniversalNull.KeyPacking
 
 /-! An action on a packed random input is tested on base columns and the clopens of each tape separately. -/
 noncomputable section

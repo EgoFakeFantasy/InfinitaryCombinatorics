@@ -1,5 +1,6 @@
 import Formalizations.UniversalNull.GroveMass
 import Formalizations.UniversalNull.BorelMasks
+import Formalizations.UniversalNull.TupleIdentity
 
 /-! The table identity over an arbitrary prefix, with arbitrary
 joint events and all Borel masks on the remaining positions. -/

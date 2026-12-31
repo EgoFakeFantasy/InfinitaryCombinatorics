@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.AtlasSections
+import Formalizations.UniversalNull.ColourProjection
 
 /-! Lift a sampled rectangle selected on one component of the finite
 observation to a joint event cutting out exactly that component. -/

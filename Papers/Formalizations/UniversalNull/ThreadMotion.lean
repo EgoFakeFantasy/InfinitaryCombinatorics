@@ -1,5 +1,6 @@
 import Formalizations.UniversalNull.ThreadAction
 import Formalizations.UniversalNull.GridMotion
+import Formalizations.UniversalNull.ThreadMap
 
 /-! Lift the direct-limit action covariantly. The map on regular opens takes inverse images under the inverse permutation. -/
 noncomputable section

@@ -1,5 +1,5 @@
-import Formalizations.UniversalNull.ForestSamplingChain
 import Formalizations.UniversalNull.SampleCountable
+import Formalizations.UniversalNull.ForestChain
 
 /-! A single strictly positive probability on the forest completion.
 For each positive open set a condition in it determines a witnessing

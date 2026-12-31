@@ -1,6 +1,5 @@
-import Formalizations.UniversalNull.ConeExtension
 import Formalizations.UniversalNull.GenericBoolean
-import Formalizations.UniversalNull.IntervalKernel
+import Formalizations.UniversalNull.ConeGeneric
 
 /-! The generic obtained through the injective interval sees precisely the preimage of the target generic, including events outside the interval. -/
 noncomputable section

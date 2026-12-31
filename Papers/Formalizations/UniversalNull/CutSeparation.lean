@@ -1,5 +1,4 @@
 import Formalizations.UniversalNull.CutGenerators
-import Formalizations.UniversalNull.ChargeOrder
 
 /-! A fixed digit gap on a mask with reversed integral inequality forces that mask to be zero. The amplifying mesh ranges over the internal naturals. -/
 noncomputable section

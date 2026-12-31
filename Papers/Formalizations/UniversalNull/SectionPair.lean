@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.ProductStage
+import Formalizations.UniversalNull.OrbitProduct
 
 /-! Restrict two copies of a common algebra along the very same section. -/
 noncomputable section

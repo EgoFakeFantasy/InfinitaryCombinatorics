@@ -1,4 +1,4 @@
-import Formalizations.UniversalNull.BirthCode
+import Formalizations.UniversalNull.StonePull
 
 /-! Boolean truth of membership in a compact tree. No pruning
 hypothesis is needed. Both the code and the real may be names. -/

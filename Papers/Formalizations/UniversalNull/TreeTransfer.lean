@@ -1,6 +1,5 @@
 import Formalizations.UniversalNull.MissedTrees
 import Formalizations.UniversalNull.TreeCover
-import Formalizations.UniversalNull.TupleCenter
 import Formalizations.UniversalNull.CoreErrors
 
 /-! Transfer predensity by finite closed refinements, with no chain condition or probability assumption on the prefix. The exceptional open covers are transported by their old cylinder codes. -/
@@ -27,7 +26,7 @@ open YesMetaZFC.SetTheory.Internal
 variable {μ ν ξ η α β γ δ ρ σ τ E₂ X₂ Y₂ K₀ K₁ K₂ A₁ A₂ : M.Domain}
 variable {e e₀ e₁ d₀ d₁ t₀ t₁ s₀ s₁ p₀ p₁ q₀ q₁ r₀ r₁ : M.Domain}
 variable (hw : M.IsOmega w) (py : pow P w)
-open Forest Insertion Samples
+open Forest Insertion
 open RandomInput Prefix
 local_alias "nul" => Null_d pairs w P
 local_alias "ball" => fun x T => InTree_d M w T x

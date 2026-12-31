@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.TwinReading
+import Formalizations.UniversalNull.VoteWindow
 
 noncomputable section
 namespace InfinitaryCombinatorics.Formalizations.UniversalNull.Preparation

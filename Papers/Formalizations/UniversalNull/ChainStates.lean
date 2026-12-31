@@ -1,4 +1,5 @@
-import Formalizations.UniversalNull.ChainSamplerFrame
+import Formalizations.UniversalNull.ChainProbability
+import Formalizations.UniversalNull.SamplerChain
 
 /-! The four families of states at the same completion. The target for
 the reverse state is the full final random algebra. -/

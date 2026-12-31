@@ -1,5 +1,5 @@
 import Formalizations.UniversalNull.ImageSpeed
-import Formalizations.UniversalNull.BooleanArrows
+import YesMetaZFC.Model.Forcing.Boolean.QuotientProjection
 
 noncomputable section
 namespace InfinitaryCombinatorics.Formalizations.UniversalNull.Preparation

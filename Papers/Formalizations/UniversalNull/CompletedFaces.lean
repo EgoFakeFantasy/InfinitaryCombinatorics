@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.CompletedLeg
+import Formalizations.UniversalNull.StackFaces
 
 noncomputable section
 namespace InfinitaryCombinatorics.Formalizations.UniversalNull.Preparation

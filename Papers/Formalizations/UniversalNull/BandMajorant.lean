@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.MeanMajorant
+import Formalizations.UniversalNull.CheckedBand
 
 /-! A masked section with digit control outside a locally null part of the mask is dominated by the comparison price. -/
 noncomputable section

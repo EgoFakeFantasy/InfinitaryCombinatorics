@@ -18,7 +18,6 @@ local_alias "kp" => ZF.modelsKP (ZFC.models_zf_l Z)
 local_alias "fn" => M.IsSetFunctionFromTo pairs
 variable {w P X T R b D V k l m n i j p q r f g h x y a c d s t : M.Domain}
 variable {I U J F G H K A S z B E Y W L Q : M.Domain}
-open RandomInput
 variable {N O C e o u v : M.Domain}
 local_alias "plus" => M.IsOrdinalAddition pairs
 local_alias "pow" => M.IsPowerSetOf

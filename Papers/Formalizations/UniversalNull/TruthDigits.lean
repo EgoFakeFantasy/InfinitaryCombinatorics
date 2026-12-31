@@ -1,5 +1,6 @@
 import Formalizations.UniversalNull.StateDigits
 import Formalizations.UniversalNull.ForceChargeHit
+import Formalizations.UniversalNull.ExhaustiveMarginal
 
 noncomputable section
 namespace InfinitaryCombinatorics.Formalizations.UniversalNull.Preparation
@@ -62,16 +63,17 @@ variable (prof : Profile_d pairs w J h)
       (Samples.Vote_d M G Y j ↔ Samples.Vote_d M F y j))
 variable (nt : NamedCharge_d M w D V b A R o t)
 
-variable (M : Structure.{u}) in
+variable (M)
 set_predicate DigitTest_d / digitTest_m (v Γ x n k Y) bound in M :=
   ⟪(∃ r, entry_sat_l(x,r,v) ∧ entry_sat_l(n,k,r)) ↔ ∃ p ∈ Γ, p ∈ Y⟫
 
-variable (M : Structure.{u}) in
 set_predicate TruthDigits_d / truthDigits_m (w D V b t A B T) in M :=
   ⟪Pricing.table_sat_l(w,A,B,T) ∧ ∃ G, gname_sat_l(D,b,G) ∧
     ∀ x ∈ A, ∀ n ∈ w, ∀ k ∈ w, ∀ Y, Pricing.mark_sat_l(T,x,n,k,Y) →
     ∃ a i j W, check_sat_l(b,x,a) ∧ check_sat_l(b,n,i) ∧ check_sat_l(b,k,j) ∧ check_sat_l(b,Y,W) ∧
       force_all_anchor_sat_l[⟨digitTest_m,digitTest_m_freeClosed⟩] (rowₛ[t,G,a,i,j,W],D,V,D)⟫
+
+variable {M}
 
 include od hb top tab digits nt onto in
 theoremₛ force_digits : TruthDigits_d M w D V b t A B T := by

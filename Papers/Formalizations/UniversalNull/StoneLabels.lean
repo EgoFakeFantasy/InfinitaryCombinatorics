@@ -1,5 +1,5 @@
-import Formalizations.UniversalNull.ForestStepForcing
 import Formalizations.UniversalNull.ChargeIntegral
+import Formalizations.UniversalNull.ForestBoxes
 
 /-! Recover precisely the original Boolean algebra as the clopen labels.
 Use the same space of points as for charge integration. -/

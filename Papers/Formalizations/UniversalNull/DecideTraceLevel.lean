@@ -1,4 +1,4 @@
-import Formalizations.UniversalNull.ForestRepresentation
+import Formalizations.UniversalNull.ForestNames
 
 /-! One refinement decides a uniform finite level on all old points, for all subsequent prefix generics. -/
 noncomputable section

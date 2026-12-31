@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.RigidCovers
+import Formalizations.UniversalNull.RigidLaws
 
 /-! The two decoded predicates quantify over the full power set and
 every atomless Borel probability, with ordinary outer measure. -/

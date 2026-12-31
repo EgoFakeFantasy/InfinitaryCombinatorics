@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.RatedName
+import Formalizations.UniversalNull.ForcePriced
 
 /-! The maximum principle selects one rate name before either generic is known. -/
 noncomputable section

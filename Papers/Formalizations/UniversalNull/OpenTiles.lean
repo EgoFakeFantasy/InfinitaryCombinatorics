@@ -1,5 +1,5 @@
-import Formalizations.UniversalNull.ClopenSections
-import Formalizations.UniversalNull.OverlapTrace
+import Formalizations.UniversalNull.DiagonalOldClopen
+import Formalizations.UniversalNull.RandomStage
 
 noncomputable section
 namespace InfinitaryCombinatorics.Formalizations.UniversalNull.Preparation
@@ -26,7 +26,7 @@ variable {e e₀ e₁ d₀ d₁ t₀ t₁ s₀ s₁ p₀ p₁ q₀ q₁ r₀ r�
 variable (hw : M.IsOmega w) (py : pow P w)
 open RandomInput
 variable {Φ Ψ Λ Ξ Δ Θ Φ₁ Ψ₁ Λ₁ Δ₁ y₁ B₁ G₁ H₁ N₁ O₁ : M.Domain}
-open Forest Insertion Samples.Pricing
+open Forest Insertion
 variable (ord : Cond_order_d M B R B) (step : Two_step_d M B R B b A T W C S)
     (big : Cond_order_d M C S C) (reg : Forest.Regular_d M C S D V z)
     (alg : BooleanZF.Cba_d pairs D V z)

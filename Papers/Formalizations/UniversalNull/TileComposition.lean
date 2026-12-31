@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.TileMotion
+import Formalizations.UniversalNull.ActionGeneration
 
 /-! The two coordinates determine the raw action. Membership in the completion then determines the lifted action and its composition law. -/
 noncomputable section

@@ -1,6 +1,6 @@
-import Formalizations.UniversalNull.SmallDigit
-import Formalizations.UniversalNull.FiniteRequirements
 import YesMetaZFC.Model.Forcing.Stage.AntichainDense
+import Formalizations.UniversalNull.QuotientPanel
+import Formalizations.UniversalNull.BooleanSplit
 
 /-! A finite union of pieces of a Boolean antichain is available
 in any family closed under disjoint binary joins. The pieces are
@@ -25,8 +25,7 @@ local_alias "prod" => M.IsCartesianProduct pairs
 local_alias "fin" => Finite_d pairs w
 local_alias "fn" => M.IsSetFunctionFromTo pairs
 open InfinitaryCombinatorics.Formalizations.UniversalNull.Samples
-open Mesh Birth
-open Samples.Disintegration
+open Birth
 open YesMetaZFC.SetTheory.Internal
 
 variable (K₀ : kpair_convention_l.Interpretation M) in

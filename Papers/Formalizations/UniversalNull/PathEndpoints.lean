@@ -1,4 +1,5 @@
-import Formalizations.UniversalNull.CutSize
+import Formalizations.UniversalNull.ChargedJoins
+import Formalizations.UniversalNull.CutBirth
 
 /-! Complete inclusions used in the ordered diagrams. A path is strict
 when the upper algebra carries a strictly positive quotient probability

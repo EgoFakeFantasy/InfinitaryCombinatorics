@@ -1,4 +1,7 @@
 import Formalizations.UniversalNull.AveragingExchange
+import Formalizations.UniversalNull.EarlierChange
+import Formalizations.UniversalNull.DoubleAverage
+import Formalizations.UniversalNull.InputSwap
 
 /-! Reordering an ordinary input and the coordinate used for the forward average, for any choices of the two probability names. -/
 noncomputable section

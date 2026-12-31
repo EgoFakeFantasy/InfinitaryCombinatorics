@@ -1,5 +1,4 @@
 import Formalizations.UniversalNull.TwinSupport
-import Formalizations.UniversalNull.Front
 import Formalizations.UniversalNull.QuotientDomain
 
 noncomputable section

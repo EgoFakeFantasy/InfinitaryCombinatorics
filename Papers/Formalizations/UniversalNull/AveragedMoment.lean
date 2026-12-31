@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.PartMoment
+import Formalizations.UniversalNull.BoxMean
 
 /-! Average the distinguished coordinate after lifting. On a masked test this lowers to a moment of the double average. -/
 noncomputable section

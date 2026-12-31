@@ -25,7 +25,6 @@ open InfinitaryCombinatorics.Formalizations.UniversalNull.Forest
 variable {N O e o : M.Domain}
 
 
-open InfinitaryCombinatorics.Formalizations.UniversalNull.RandomInput
 variable {a' b' x' y' i' j' u' v' : M.Domain}
 variable (hw : M.IsOmega w) (py : pow P w) (prod : M.IsCartesianProduct pairs X w P)
     (hN : M.mem N w) (pieces : Pieces_d pairs w P X N f)

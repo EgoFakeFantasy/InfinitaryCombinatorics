@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.DirectedRates
+import Formalizations.UniversalNull.PasteRates
 
 /-! One charge on the completion from a directed family of coherently priced dense fragments. -/
 noncomputable section

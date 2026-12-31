@@ -1,6 +1,5 @@
 import Formalizations.UniversalNull.SectionRestrict
 import Formalizations.UniversalNull.ProjectedDigits
-import Formalizations.UniversalNull.ProjectPanel
 import Formalizations.UniversalNull.AccurateColumns
 
 /-! The voter comparison needs only inclusion for the order on opens and the pullback implication. Both survive when a completion ceases to be complete. -/

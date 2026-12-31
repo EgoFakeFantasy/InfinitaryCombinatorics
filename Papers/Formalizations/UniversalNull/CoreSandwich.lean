@@ -1,4 +1,6 @@
+import Batteries.Tactic.Init
 import Formalizations.UniversalNull.CoreErrors
+import Formalizations.UniversalNull.RandomForcedTrace
 
 /-! Avoiding a reinterpreted open error means that arbitrarily long
 prefixes have old witnesses outside the error. A clopen test on these
@@ -22,9 +24,7 @@ local_alias "card" => M.CardinalLessOrEqual pairs
 local_alias "prod" => M.IsCartesianProduct pairs
 local_alias "fin" => Finite_d pairs w
 local_alias "fn" => M.IsSetFunctionFromTo pairs
-open InfinitaryCombinatorics.Formalizations.UniversalNull.Samples
-open Mesh Birth
-open Samples.Disintegration
+open Birth
 open YesMetaZFC.SetTheory.Internal
 
 variable {N₀ : Structure.{u}} (Z' : N₀.Models ZFC) (ι : M.Domain → N₀.Domain)

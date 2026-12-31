@@ -1,6 +1,5 @@
-import Formalizations.UniversalNull.NullValues
-import Formalizations.UniversalNull.SmallIntersection
 import Formalizations.UniversalNull.SimultaneousReading
+import Formalizations.UniversalNull.CoverCoding
 
 /-! # Transport probability tables and open covers on a rectangle -/
 
@@ -64,13 +63,8 @@ theorem set_covered_at {I J : Type} [Nonempty I] [Nonempty J]
   have eq : (A.rename e.symm).rename e = A := CutTable.rename_inv e.symm _
   rwa [inv,eq,e.apply_symm_apply] at w
 
-end
-
 /-! Lower sections of arbitrary sets of reals. A restriction
 puts no descriptive-set-theoretic hypothesis on the set itself. -/
-section
-variable {C D : Type} [CompleteBooleanAlgebra C] [CompleteBooleanAlgebra D]
-    {S R : Type} [Preorder S] [Preorder R]
 variable (f : Boxes C D S R) {a b : C} {t u : S} {r l : R} {x y : D}
 
 def Boxes.partAt (t : S) (r : R) (X : RealFamily D) : RealFamily C where
@@ -107,16 +101,10 @@ theorem Boxes.Uniform.detect {f : Boxes C D S R} (h : f.Uniform)
   exact f.pos o u l (bot_unique ((le_inf ((le_inf flip i).trans (Y.change _ _))
     (m.trans inf_le_right)).trans inf_compl_eq_bot.le))
 
-end
-
 /-! Read a new probability through its countably many rational
 comparisons. Validity descends on the old piece because this particular
 residual assertion has a Boolean representative. -/
 section
-variable {C D : Type} [CompleteBooleanAlgebra C] [CompleteBooleanAlgebra D]
-    {S R : Type} [Preorder S] [Preorder R]
-variable (f : Boxes C D S R) {a b : C} {t u : S} {r l : R} {x y : D}
-
 def Boxes.pushLaw (A : CutTable C) : CutTable D :=
   ⟨fun W q => f.emb (A.val W q)⟩
 
@@ -168,17 +156,12 @@ theorem Boxes.Uniform.read_law (h : f.Uniform) (v : T.Valid ⊤) (n : a ≠ ⊥)
   unfold Local
   rw [← f.add_base,eq, f.add_base]
   exact d W z
-
 end
 
 /-! A row can be read above the side conditions where it will
 be used. In particular the old set of reals being covered may be
 specified as a union over many subsequent refinements. -/
 section
-variable {C D : Type} [CompleteBooleanAlgebra C] [CompleteBooleanAlgebra D]
-    {S R : Type} [Preorder S] [Preorder R]
-variable (f : Boxes C D S R) {a b : C} {t u : S} {r l : R} {x y : D}
-
 def Boxes.ReadRow (a : C) (t : S) (r : R) (Y : Window → D) (Z : Window → C) :=
   ∀ W, f.Local a t r (Y W) (Z W)
 
@@ -216,7 +199,7 @@ theorem Boxes.ReadRow.cover (e : f.ReadRow a t r Y Z) (k : f.rect a t r ≤ x)
     (f.step inf_le_right le_rfl q).trans ((f.part_member X w).mp le_rfl)
   have z := (le_inf (le.trans (sub.trans k)) mem).trans (h.cover (f.emb ∘ w))
   exact (le_inf le z).trans (((e.hit w).narrow sub).le.trans inf_le_right)
-
+end
 end
 
 end InfinitaryCombinatorics.Formalizations.UniversalNull.ConcreteForest.RandomColumn

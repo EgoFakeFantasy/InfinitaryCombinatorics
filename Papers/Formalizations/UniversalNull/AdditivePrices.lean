@@ -1,5 +1,4 @@
-import Formalizations.UniversalNull.DenseDifferences
-import Formalizations.UniversalNull.PriceDifference
+import Formalizations.UniversalNull.LawOrder
 
 /-! Cancellation for box-restricted integrals of arbitrary equal total mass, including zero. -/
 noncomputable section
@@ -25,19 +24,18 @@ open YesMetaZFC.SetTheory.Internal
 variable {μ ν ξ η α β γ δ ρ σ τ E₂ X₂ Y₂ K₀ K₁ K₂ A₁ A₂ : M.Domain}
 variable {e e₀ e₁ d₀ d₁ t₀ t₁ s₀ s₁ p₀ p₁ q₀ q₁ r₀ r₁ : M.Domain}
 variable (hw : M.IsOmega w) (py : pow P w)
-open BooleanZF Compression Birth Samples RandomInput
+open BooleanZF Compression Birth Samples
 variable (hw : M.IsOmega w) (alg : Cba_d pairs B S z)
 local_alias "meetB" => Meet_d pairs B S
 local_alias "negB" => fun x => Imp_d pairs B S x z
 local_alias "supB" => Bsup_d pairs B S
-open Samples.Mesh Samples.Pricing Forest Insertion
+open Samples.Mesh Forest Insertion
 variable {N₀ : Structure.{u}} (Z' : N₀.Models ZFC) (ι : M.Domain → N₀.Domain)
     (inj : Function.Injective ι) (all : ∀ q v, N₀.mem v (ι q) ↔ ∃ x, M.mem x q ∧ ι x = v)
     (nat : N₀.IsOmega (ι w)) {f' g' s' t' : N₀.Domain}
 local_alias "tar" => kpair_interpretation_l N₀ (And.left Z') (KP.exists_pair (ZF.modelsKP (ZFC.models_zf_l Z')))
 local_alias "edge" => image_entry_iff_l ι inj all (KP.exists_pair kp) Z'.1
 local_alias "im" => image_member_l ι inj all
-open Samples.Average
 local_alias "arr" => Entry_d N₀
 
 /-- A charge restricted to a box has total mass at most one. Only sums of

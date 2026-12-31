@@ -24,7 +24,7 @@ variable {μ ν ξ η α β γ δ ρ σ τ E₂ X₂ Y₂ K₀ K₁ K₂ A₁ A�
 variable {e e₀ e₁ d₀ d₁ t₀ t₁ s₀ s₁ p₀ p₁ q₀ q₁ r₀ r₁ : M.Domain}
 variable (hw : M.IsOmega w) (py : pow P w)
 open Samples Samples.Pricing Samples.Average Samples.Mesh Birth BooleanZF
-open Forest Insertion Samples.Disintegration RandomInput
+open Forest Insertion
 variable (alg : Cba_d pairs B S z) (tab : Pricing.Table_d M w A B T) (wb : M.mem W B)
     (hx : M.mem x A) (st : State_d pairs B S z U)
 variable (reg : Forest.Regular_d M D R B S z) (xb : M.mem X B)

@@ -1,4 +1,4 @@
-import Formalizations.UniversalNull.PlacedHit
+import Formalizations.UniversalNull.PlacedArrow
 
 /-! Membership in a lower cut as seen from the whole top. This is
 the property of a tag needed for promises. -/

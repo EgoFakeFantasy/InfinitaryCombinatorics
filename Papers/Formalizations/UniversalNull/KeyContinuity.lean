@@ -1,4 +1,3 @@
-import Formalizations.UniversalNull.KeyStep
 import Formalizations.UniversalNull.KeyDensity
 
 /-! One random input with a prescribed key preserves directed density. The range of each transported section is specified in the ambient random algebra. -/

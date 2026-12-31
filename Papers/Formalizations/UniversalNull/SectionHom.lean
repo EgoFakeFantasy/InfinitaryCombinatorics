@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.SectionDetection
+import Formalizations.UniversalNull.CheckedBoolean
 
 /-! Boolean equations descend from all first-stage section maps. The source need only be a Boolean algebra. -/
 noncomputable section

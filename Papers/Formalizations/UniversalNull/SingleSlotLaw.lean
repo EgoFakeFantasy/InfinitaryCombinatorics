@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.SamplerData
+import Formalizations.UniversalNull.SinglePin
 
 /-! Evaluation of one pinned input extracted from a larger tuple.
 The choice of the rekeying on the other coordinates disappears. -/

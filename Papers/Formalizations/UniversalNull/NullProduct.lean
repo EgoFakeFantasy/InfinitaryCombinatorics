@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.NullPromise
+import Formalizations.UniversalNull.ProductMap
 
 /-! The projection promise is preserved by any correct square with
 dense rectangles. It needs neither a quotient probability nor the

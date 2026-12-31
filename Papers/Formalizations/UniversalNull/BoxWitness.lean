@@ -1,7 +1,6 @@
 import Formalizations.UniversalNull.SelectBox
 import Formalizations.UniversalNull.ResetPins
 import Formalizations.UniversalNull.SameRow
-import Formalizations.UniversalNull.CompatibleRead
 
 /-! Extract a positive row of labels and test genuine refinements of
 a tagged rectangle against it. The two sections may be unrelated names. -/

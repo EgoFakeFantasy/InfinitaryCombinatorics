@@ -1,6 +1,6 @@
 import Formalizations.UniversalNull.ConditionalChoice
 import Formalizations.UniversalNull.RateAgreement
-import Formalizations.UniversalNull.Coordinates
+import Formalizations.UniversalNull.ForceChargeHit
 
 noncomputable section
 namespace InfinitaryCombinatorics.Formalizations.UniversalNull.Preparation

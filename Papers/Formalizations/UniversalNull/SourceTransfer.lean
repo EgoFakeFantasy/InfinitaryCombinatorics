@@ -1,5 +1,4 @@
 import Formalizations.UniversalNull.TubeMotion
-import Formalizations.UniversalNull.MoveSide
 import Formalizations.UniversalNull.QuietMove
 import Formalizations.UniversalNull.SourceMajority
 

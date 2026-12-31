@@ -1,6 +1,5 @@
 import Formalizations.UniversalNull.CoupledValues
 import Formalizations.UniversalNull.RandomIntegrals
-import Formalizations.UniversalNull.JointKernel
 
 /-! A bounded real name in the random extension is determined by its
 integrals on fixed input tests. No simultaneous exceptional set over

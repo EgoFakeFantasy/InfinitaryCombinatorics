@@ -1,6 +1,5 @@
 import Formalizations.UniversalNull.MarkFloor
 import Formalizations.UniversalNull.SectionIntegral
-import Formalizations.UniversalNull.NamedCharge
 
 /-! A charge need only see the lower-bound region. The algebra of old opens need not remain complete. -/
 noncomputable section

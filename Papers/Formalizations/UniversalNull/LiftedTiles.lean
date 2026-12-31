@@ -1,4 +1,5 @@
-import Formalizations.UniversalNull.FixedProduct
+import Formalizations.UniversalNull.ColumnTiles
+import Formalizations.UniversalNull.CompleteProjection
 
 /-! Lift the finite-rectangle test through any square with the two commutation laws of a full random extension. No density of product rectangles in the upper right corner is used. -/
 noncomputable section

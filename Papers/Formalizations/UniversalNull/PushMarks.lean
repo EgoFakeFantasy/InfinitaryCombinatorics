@@ -1,5 +1,6 @@
 import Formalizations.UniversalNull.PushTags
 import Formalizations.UniversalNull.AppendedRank
+import Formalizations.UniversalNull.DiagramMarks
 
 /-! Transport each old lower algebra on serials and append the image of the whole old top as the final lower algebra. -/
 noncomputable section

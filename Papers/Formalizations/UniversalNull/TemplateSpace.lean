@@ -1,4 +1,6 @@
 import Formalizations.UniversalNull.SupportRoot
+import Formalizations.UniversalNull.DiagramColours
+import Formalizations.UniversalNull.SupportLayout
 
 /-! Count the tables in a fixed universe, recording the point, its
 countable subfamily and the values of all common tags. A larger

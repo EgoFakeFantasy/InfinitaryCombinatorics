@@ -1,5 +1,4 @@
 import Formalizations.UniversalNull.FullChart
-import Formalizations.UniversalNull.CompressionLoss
 
 /-! Every positive event meets a ground tube at each prescribed internal length. No positive clopen subset of the event is required. -/
 noncomputable section

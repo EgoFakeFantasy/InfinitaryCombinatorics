@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.CompareSections
+import Formalizations.UniversalNull.SectionBoolean
 
 /-! The section maps on either side of a ground extension form a commuting square with the closed-core embedding. Equality of the enlarged events reflects equality of the original sections. -/
 noncomputable section

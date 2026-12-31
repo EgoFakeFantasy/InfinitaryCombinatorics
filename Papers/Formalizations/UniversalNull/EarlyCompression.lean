@@ -1,5 +1,5 @@
 import Formalizations.UniversalNull.RefineColumns
-import Formalizations.UniversalNull.CompressionProduct
+import Formalizations.UniversalNull.CompressionLeg
 
 /-! Move the seed to an early stage and absorb the final base column by directedness. -/
 noncomputable section

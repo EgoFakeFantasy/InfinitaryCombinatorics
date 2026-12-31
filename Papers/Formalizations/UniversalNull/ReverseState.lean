@@ -1,7 +1,6 @@
 import Formalizations.UniversalNull.ProductEvaluation
 import Formalizations.UniversalNull.BooleanReading
 import Formalizations.UniversalNull.OrbitTiles
-import Formalizations.UniversalNull.MovingTiles
 
 /-! Reverse birth over a nontrivial prefix. Project a positive sample to the forest, move only the first coordinate, then use the same Boolean evaluation for the whole product. -/
 noncomputable section

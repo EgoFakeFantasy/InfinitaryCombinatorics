@@ -25,7 +25,7 @@ local_alias "card" => M.CardinalLessOrEqual pairs
 open InfinitaryCombinatorics.Formalizations.UniversalNull.Forest
 variable {N O e o : M.Domain}
 
-variable (K₀ : kpair_convention_l.Interpretation M) in
+variable (K₀ : kpair_convention_l.Interpretation M)
 set_predicate UniformForest_d / uniformForest_m () bound in M using K₀ :=
   ⟪∀ w P X T R b D V A S z F G r, Formula.satisfies_isOmega_iff(w) →
     Formula.satisfies_isPowerSet_iff(P,w) → system_sat_l(w,P,X,T,R,b,D,V) →
@@ -40,7 +40,6 @@ set_predicate UniformForest_d / uniformForest_m () bound in M using K₀ :=
         (∀ E, near_sat_l(P,C,I,a,E) → targets_sat_l(P,j,C,E)) ∧
         uniform_sat_l(w,P,A,S,F,G,r,q,C,I,a,W)⟫
 
-variable (K₀ : kpair_convention_l.Interpretation M) in
 set_predicate UniformRun_d / uniformRun_m (w P A S F G r q W n) in M using K₀ :=
   ⟪∀ L ∈ w, ∀ j ∈ w, n ⊆ j → ∀ Y, selected_sat_l(P,L,j,Y) → ∀ d ∈ w,
       ∃ s ∈ w, d ∈ s ∧ ∃ m ∈ w, Formula.satisfies_isOrdinalAddition_iff(m,j,s) ∧ j ∈ m ∧

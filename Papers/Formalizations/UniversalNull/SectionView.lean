@@ -1,5 +1,4 @@
 import Formalizations.UniversalNull.IteratedValue
-import Formalizations.UniversalNull.ForceCharge
 
 /-! When the outer charge is defined by section integration in the generic extension, every one of its truth tables reads that conditional value. -/
 noncomputable section

@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.PathQuotients
+import Formalizations.UniversalNull.GeneralQuotients
 
 /-! A fresh copy of the first upper algebra is a common base. No strict
 state on its quotient over the old fixed algebra is assumed. -/

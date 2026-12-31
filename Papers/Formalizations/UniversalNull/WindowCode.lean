@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.NullAlphabet
+import Formalizations.UniversalNull.GroveDigits
 
 /-! Open null hulls given by increasing clopen approximations. A level
 uses a summable budget. The final covering code is a single clopen per

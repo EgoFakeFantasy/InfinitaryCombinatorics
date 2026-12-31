@@ -1,4 +1,4 @@
-import Formalizations.UniversalNull.DiffuseNames
+import Formalizations.UniversalNull.ProbabilityLanguage
 
 /-! A set of reals is outer null when for every precision it is
 covered by a finite-union closed system of clopens, all below

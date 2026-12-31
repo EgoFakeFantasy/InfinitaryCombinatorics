@@ -1,5 +1,5 @@
-import Formalizations.UniversalNull.MarkedFront
 import Formalizations.UniversalNull.PrescribedGeneric
+import Formalizations.UniversalNull.MarkRelation
 
 noncomputable section
 namespace InfinitaryCombinatorics.Formalizations.UniversalNull.Preparation

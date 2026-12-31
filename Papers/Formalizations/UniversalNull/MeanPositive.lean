@@ -1,5 +1,4 @@
 import Formalizations.UniversalNull.MeanOrder
-import Formalizations.UniversalNull.ValuePositive
 
 /-! A fixed positive lower estimate on a positive Boolean event suffices
 for strict positivity of the mean. -/

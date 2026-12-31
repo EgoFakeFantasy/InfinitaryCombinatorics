@@ -1,5 +1,4 @@
 import Formalizations.UniversalNull.PrincipalSections
-import Formalizations.UniversalNull.RandomPrincipal
 import Formalizations.UniversalNull.RejectedSlots
 
 noncomputable section

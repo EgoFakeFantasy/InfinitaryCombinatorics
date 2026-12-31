@@ -24,7 +24,7 @@ open YesMetaZFC.SetTheory.Internal
 variable {μ ν ξ η α β γ δ ρ σ τ E₂ X₂ Y₂ K₀ K₁ K₂ A₁ A₂ : M.Domain}
 variable {e e₀ e₁ d₀ d₁ t₀ t₁ s₀ s₁ p₀ p₁ q₀ q₁ r₀ r₁ : M.Domain}
 variable (hw : M.IsOmega w) (py : pow P w)
-open Forest RandomInput Insertion
+open Forest Insertion
 variable {Φ Ψ Λ Φ' Ψ' Λ' Z₀ Z₁ : M.Domain}
 variable (alg : BooleanZF.Cba_d pairs D V z) (big : BooleanZF.Boolean_d pairs A S o)
     (hom : BooleanZF.Cbh_d pairs D V z A S o F)

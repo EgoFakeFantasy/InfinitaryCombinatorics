@@ -1,4 +1,6 @@
-import Formalizations.UniversalNull.CrossEstimate
+import Formalizations.UniversalNull.MarkAgreement
+import Formalizations.UniversalNull.SwitchedVotes
+import Formalizations.UniversalNull.SwitchedReading
 
 /-! A common mask may be tested on a projected panel. The corresponding mean is unchanged. -/
 noncomputable section
@@ -25,7 +27,7 @@ variable {μ ν ξ η α β γ δ ρ σ τ E₂ X₂ Y₂ K₀ K₁ K₂ A₁ A�
 variable {e e₀ e₁ d₀ d₁ t₀ t₁ s₀ s₁ p₀ p₁ q₀ q₁ r₀ r₁ : M.Domain}
 variable (hw : M.IsOmega w) (py : pow P w)
 open Samples Samples.Pricing Samples.Average Samples.Mesh Birth BooleanZF
-open Forest Insertion Samples.Disintegration RandomInput
+open Forest Insertion Samples.Disintegration
 
 variable (reg : Forest.Regular_d M D R B S z)
     (tab : Pricing.Table_d M w A B T) (hx : M.mem x A)

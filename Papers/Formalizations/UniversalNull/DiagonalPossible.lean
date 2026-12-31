@@ -1,5 +1,5 @@
-import Formalizations.UniversalNull.FixedSamplerData
-import Formalizations.UniversalNull.DiagonalFrame
+import Formalizations.UniversalNull.SinglePin
+import Formalizations.UniversalNull.LiftedState
 
 /-! Possible positivity at a fresh diagonal input. The table is chosen
 after shrinking the requested region and before transferring the mass

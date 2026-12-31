@@ -1,4 +1,6 @@
 import Formalizations.UniversalNull.TableKeys
+import Formalizations.UniversalNull.UnaryAdmissible
+import Formalizations.UniversalNull.RowTransport
 
 /-! The same prefix permutation carries a whole finite row onto the prescribed row in both directions. -/
 noncomputable section

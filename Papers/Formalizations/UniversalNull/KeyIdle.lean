@@ -1,5 +1,4 @@
-import Formalizations.UniversalNull.KeyProduct
-import Formalizations.UniversalNull.FixedInput
+import Formalizations.UniversalNull.KeyPath
 
 /-! If the spatial label fixes the input key pointwise, its lift is determined by the old motion and the fixed clopen events. -/
 noncomputable section

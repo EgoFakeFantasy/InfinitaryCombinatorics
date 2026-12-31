@@ -1,4 +1,6 @@
 import Formalizations.UniversalNull.QuotedRows
+import Formalizations.UniversalNull.SectionLaw
+import Formalizations.UniversalNull.CoreSection
 
 /-! The same first-stage name can price all mixed rectangles. No
 generic-dependent choice is made in the ground list of requirements. -/

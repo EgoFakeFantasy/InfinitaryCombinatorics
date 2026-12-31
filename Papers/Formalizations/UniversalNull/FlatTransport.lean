@@ -1,6 +1,5 @@
-import Formalizations.UniversalNull.FactorFilter
-import Formalizations.UniversalNull.CompletionPoints
 import YesMetaZFC.Model.Forcing.TwoStep.Flatten.Value
+import Formalizations.UniversalNull.OpenPart
 
 /-! Evaluate a single flattened name in both generics and in the positive completion, keeping every ground parameter fixed. -/
 noncomputable section

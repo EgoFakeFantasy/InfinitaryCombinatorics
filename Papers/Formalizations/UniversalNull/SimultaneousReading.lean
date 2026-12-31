@@ -1,8 +1,6 @@
 import Formalizations.UniversalNull.ProductSections
 import Formalizations.UniversalNull.SideStabilization
-import Formalizations.UniversalNull.JointReading
-import Formalizations.UniversalNull.ChargeThresholds
-import Formalizations.UniversalNull.CaptureCriterion
+import Formalizations.UniversalNull.SetForcing
 
 /-! # Read many countable rows below one common condition -/
 
@@ -22,6 +20,7 @@ open Cardinal
 closed side coordinate. They can be made constant on a whole zone,
 including after every further refinement of that coordinate. -/
 section
+variable {I : Type}
 variable {D : Type} [CompleteBooleanAlgebra D] {S R : Type} [Preorder S] [Preorder R]
     (f : Boxes SetAlgebra D S R)
     {p q : Prep fairLaw SetOrder} {t u : S} {r l : R} {x : D}
@@ -58,14 +57,10 @@ theorem Boxes.steady_many (closed : ChainBounds S 𝔠)
   obtain ⟨b,l,v,m,z,w⟩ := g (i,r)
   exact ⟨(Prep.up l).map z,fun a y => (w a (y.trans m)).up l⟩
 
-end
-
 /-! A monotone map from a countably closed order to a charged
 algebra is constant on some cone below any given condition. Decide
 countably many rational tests of one strictly positive charge. -/
 section
-variable {I S : Type} [Preorder S] {s : CutLaw} {Ω : Type} [LinearOrder Ω]
-
 theorem ChainBounds.meet_countable (h : ChainBounds S ℵ₀) [Countable I]
     {U : I → S → Prop} (dense : ∀ i t, ∃ u ≤ t, U i u)
     (t : S) : ∃ v ≤ t, ∀ i, ∃ u, v ≤ u ∧ U i u := by
@@ -115,11 +110,6 @@ end
 
 /-! Once both sections stabilize the old value is an exact reading.
 The small side condition needed for one event depends on that event. -/
-section
-variable {D : Type} [CompleteBooleanAlgebra D] {S R : Type} [Preorder S] [Preorder R]
-    (f : Boxes SetAlgebra D S R)
-    {p q : Prep fairLaw SetOrder} {t u : S} {r l : R} {x : D}
-
 theorem Boxes.of_constant {c : SetAlgebra}
     (h : ∀ u ≤ t, ∀ l ≤ r, c ⊓ f.below u l x ≤ f.below t r x) :
     f.Local c t r x (f.below t r x) := by

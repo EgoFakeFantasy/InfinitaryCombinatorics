@@ -1,6 +1,7 @@
 import Formalizations.UniversalNull.TupleCenter
 import Formalizations.UniversalNull.TupleFront
 import Formalizations.UniversalNull.FrontRectangle
+import Formalizations.UniversalNull.TupleTag
 
 /-! A simultaneous old rectangle inside a positive section defined
 after adjoining the generic forest. The front is chosen before the

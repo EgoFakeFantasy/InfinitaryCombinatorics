@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.CoupledTests
+import Formalizations.UniversalNull.RandomEvents
 
 /-! Naturality of product transfer under maps respecting both
 presentations. Measurability is proved on the paired sigma algebra. -/

@@ -1,4 +1,5 @@
-import Formalizations.UniversalNull.DirectedPrices
+import Formalizations.UniversalNull.BandReal
+import Formalizations.UniversalNull.Charge
 
 /-! Coordinatewise maxima of digits give a single upper test real. The maximizing event may depend on the mesh. -/
 noncomputable section
@@ -24,7 +25,7 @@ open YesMetaZFC.SetTheory.Internal
 variable {μ ν ξ η α β γ δ ρ σ τ E₂ X₂ Y₂ K₀ K₁ K₂ A₁ A₂ : M.Domain}
 variable {e e₀ e₁ d₀ d₁ t₀ t₁ s₀ s₁ p₀ p₁ q₀ q₁ r₀ r₁ : M.Domain}
 variable (hw : M.IsOmega w) (py : pow P w)
-open Samples Samples.Pricing Samples.Average Samples.Mesh Birth BooleanZF
+open Samples Samples.Mesh Birth BooleanZF
 variable {α₀ β₀ γ₀ β₁ α₁ τ₀ τ₁ χ φ Ω : M.Domain}
 
 theoremₛ highest_digit (hw : M.IsOmega w) (ch : Charge_d pairs w A E o f) (sub : M.MemberSubset I A)

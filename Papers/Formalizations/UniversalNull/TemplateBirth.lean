@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.PrefixBirth
+import Formalizations.UniversalNull.RetainedChild
 
 /-! The entire template, with its common prefix, has a map into
 the replacement diagram. This also identifies its Boolean reading

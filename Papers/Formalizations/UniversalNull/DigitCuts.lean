@@ -1,5 +1,4 @@
-import Formalizations.UniversalNull.VoterColumn
-import Formalizations.UniversalNull.ThresholdMean
+import Formalizations.UniversalNull.PayoffTable
 
 /-! The threshold of a digit is a Boolean event. Only order and binary meets are needed to recognize it after forcing. -/
 noncomputable section

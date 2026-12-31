@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.ValuedPull
+import Formalizations.UniversalNull.QuotientPanel
 
 /-! The fibre equivalence carries the probability supplied on the
 old quotient to the actual relative product, preserving each value. -/

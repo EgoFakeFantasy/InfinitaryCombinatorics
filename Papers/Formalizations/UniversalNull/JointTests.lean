@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.CompactTruth
+import Formalizations.UniversalNull.SamplerActivation
 
 /-! A representation of joint events closed under the countable
 operations used for names of closed sets and their membership tests. -/

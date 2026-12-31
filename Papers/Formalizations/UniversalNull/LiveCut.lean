@@ -1,6 +1,4 @@
-import Formalizations.UniversalNull.PoolPlan
-import Formalizations.UniversalNull.PlannedSquare
-import Formalizations.UniversalNull.FibreInside
+import Formalizations.UniversalNull.MaskedOrder
 
 noncomputable section
 namespace InfinitaryCombinatorics.Formalizations.UniversalNull.Preparation

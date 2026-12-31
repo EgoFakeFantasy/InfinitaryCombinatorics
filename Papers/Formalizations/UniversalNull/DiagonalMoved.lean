@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.DiagonalCompose
+import Formalizations.UniversalNull.DiagonalName
 
 /-! Transport the whole forced realization, including the pullback graph.
 Movement fixes the checked spatial parameter and moves the carrier name. -/

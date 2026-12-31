@@ -1,4 +1,4 @@
-import Formalizations.UniversalNull.JointComparison
+import Formalizations.UniversalNull.RatedInput
 
 /-! The old mask algebra supplies every clopen of a random input, including its reinterpretation on the new reals of the extension. -/
 noncomputable section

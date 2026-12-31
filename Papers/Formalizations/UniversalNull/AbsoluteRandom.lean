@@ -1,5 +1,4 @@
 import Formalizations.UniversalNull.AbsoluteRectangle
-import Formalizations.UniversalNull.OccurrenceName
 import Formalizations.UniversalNull.IndependentInjection
 
 /-! The old full-random algebra embeds completely and independently of the first coordinate. -/

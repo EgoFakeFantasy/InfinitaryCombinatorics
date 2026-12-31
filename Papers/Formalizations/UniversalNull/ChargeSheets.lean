@@ -27,7 +27,7 @@ variable {e e₀ e₁ d₀ d₁ t₀ t₁ s₀ s₁ p₀ p₁ q₀ q₁ r₀ r�
 variable (hw : M.IsOmega w) (py : pow P w)
 open Forest Insertion Samples Samples.Pricing Samples.Disintegration Birth BooleanZF
 variable {Γ Ψ Φ : M.Domain}
-open Samples.Average Samples.Mesh
+open Samples.Mesh
 variable (alg : Boolean_d pairs A R z)
 
 include hw in

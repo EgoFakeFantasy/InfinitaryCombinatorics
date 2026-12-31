@@ -1,5 +1,4 @@
-import Formalizations.UniversalNull.CohenGrid
-import Formalizations.UniversalNull.ActionGeneration
+import Formalizations.UniversalNull.Swap
 
 noncomputable section
 namespace InfinitaryCombinatorics.Formalizations.UniversalNull.Preparation
@@ -24,7 +23,7 @@ open YesMetaZFC.SetTheory.Internal
 variable {μ ν ξ η α β γ δ ρ σ τ E₂ X₂ Y₂ K₀ K₁ K₂ A₁ A₂ : M.Domain}
 variable {e e₀ e₁ d₀ d₁ t₀ t₁ s₀ s₁ p₀ p₁ q₀ q₁ r₀ r₁ : M.Domain}
 variable (hw : M.IsOmega w) (py : pow P w)
-open Forest Insertion
+open Forest
 variable (strings : ∀ p, M.mem p F ↔ Fn_d pairs w w Y p)
     (ext : ∀ p q, ent p q J ↔ M.mem p F ∧ M.mem q F ∧ M.MemberSubset q p)
     (sw : Swap_d pairs w σ)

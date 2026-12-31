@@ -1,6 +1,5 @@
 import Formalizations.UniversalNull.RegularBase
-import Formalizations.UniversalNull.SquareChain
-import Formalizations.UniversalNull.ClosedEmbedding
+import Formalizations.UniversalNull.MappedRates
 
 /-! Chain state-preserving maps through a dense lower presentation. A reverse projection to the raw forcing need not exist. -/
 noncomputable section

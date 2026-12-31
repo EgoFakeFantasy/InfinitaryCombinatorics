@@ -1,6 +1,5 @@
 import Formalizations.UniversalNull.ReadActual
 import Formalizations.UniversalNull.CompareSections
-import Formalizations.UniversalNull.CorePrice
 
 /-! The two actual section payoffs agree as reals. No restriction to the rectangle subalgebra is needed. -/
 noncomputable section

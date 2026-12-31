@@ -1,6 +1,5 @@
 import Formalizations.UniversalNull.ShortJoin
 import Formalizations.UniversalNull.OrdinaryUnion
-import Formalizations.UniversalNull.EncodedUnions
 
 /-! Above every ordinal a fresh member of a hypothetical cover can be
 selected without changing the initial positive Boolean test. A

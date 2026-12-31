@@ -1,4 +1,5 @@
-import Formalizations.UniversalNull.WrapArrow
+import Formalizations.UniversalNull.DiagramStack
+import Formalizations.UniversalNull.WrapMark
 
 /-! A small initial diagram, and appending a null list to the actual
 outer endpoint, without any assumptions about its earlier marks. -/

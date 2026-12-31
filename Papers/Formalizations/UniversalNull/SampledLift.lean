@@ -1,4 +1,6 @@
 import Formalizations.UniversalNull.NameMoment
+import Formalizations.UniversalNull.ActualCharge
+import Formalizations.UniversalNull.RateIdentity
 
 /-! The data needed at a single sampling step. The lift is an actual flattened name with a rate in every extension. All test moments are derived below. -/
 noncomputable section

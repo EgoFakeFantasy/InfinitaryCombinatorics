@@ -1,4 +1,4 @@
-import Formalizations.UniversalNull.RandomUniformCells
+import Formalizations.UniversalNull.RandomOrder
 
 /-! Remove the open error from each word cylinder. Keep only positive
 remainders. Their union covers the complement of the error modulo null. -/
@@ -24,11 +24,9 @@ local_alias "card" => M.CardinalLessOrEqual pairs
 open InfinitaryCombinatorics.Formalizations.UniversalNull.Forest
 variable {N O e o : M.Domain}
 
-open InfinitaryCombinatorics.Formalizations.UniversalNull.Insertion
 open Guardrail.Prediction
 open YesMetaZFC.SetTheory.Internal
 
-open InfinitaryCombinatorics.Formalizations.UniversalNull.Samples
 variable {Q M' E' I' J' L' U' V' W' Y' : M.Domain}
 
 section

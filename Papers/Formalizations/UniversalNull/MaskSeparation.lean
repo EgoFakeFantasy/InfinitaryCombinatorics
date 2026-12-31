@@ -1,5 +1,4 @@
 import Formalizations.UniversalNull.MaskedMoment
-import Formalizations.UniversalNull.WeakLimit
 import Formalizations.UniversalNull.BoundedTower
 
 /-! Equality of integrals on a generating family implies forced equality of the original prices. Different masks may use different auxiliary algebras and panels. -/
@@ -52,7 +51,7 @@ variable (nc : NamedCharge_d M w D R b C L c v)
     (ta : TruthDigits_d M w D R b t A B T)
     (tb : TruthDigits_d M w D R b v C B U) (hy : M.mem y C)
 
-variable (Λ : kpair_convention_l.Interpretation M) in
+variable (Λ : kpair_convention_l.Interpretation M)
 set_predicate TestAlgebra_d / testAlgebra_m (B S z Q) in M using Λ :=
   ⟪Q ⊆ B ∧ stableMeets_sat_l(B,S,Q) ∧
     (∀ H, Compression.old_sat_l(B,S,z,H) → Q ⊆ H → B ⊆ H) ∧
@@ -89,7 +88,6 @@ theoremₛ masked_uniqueness (pr : Probability_d pairs w B S z σ)
   exact eq_chain Z hw hp (real_moment Z right) hq
     (eq_chain Z hw hp (real_moment Z left) (real_moment Z right) l eq) ⟨j.2,j.1⟩
 
-variable (Λ : kpair_convention_l.Interpretation M) in
 set_predicate MaskSeparation_d / maskSeparation_m () bound in M using Λ :=
   ⟪∀ w D R b B S z σ Q A E o t C L c v x y, Formula.satisfies_isOmega_iff(w) →
     cond_order_sat_l(D,R,D) → b ∈ D → (∀ p ∈ D, entry_sat_l(p,b,R)) →

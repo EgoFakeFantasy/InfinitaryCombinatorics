@@ -1,5 +1,5 @@
 import Formalizations.UniversalNull.MountedPoints
-import Formalizations.UniversalNull.InitialBoth
+import Formalizations.UniversalNull.RowInjections
 
 /-! The single slot is the given complete algebra, including its zero.
 Identify both copies at once, without changing the relative product. -/

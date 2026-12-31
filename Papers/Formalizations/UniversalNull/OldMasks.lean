@@ -1,4 +1,3 @@
-import Formalizations.UniversalNull.ClopenTests
 import Formalizations.UniversalNull.RandomPrincipal
 import Formalizations.UniversalNull.Reopening
 import Formalizations.UniversalNull.CheckedRow
@@ -40,11 +39,12 @@ variable {Λ Δ χ : M.Domain}
     (book : ClosedBook_d M w P Λ) (code : MaskBook_d pairs w P D B Δ)
     (enum : Nat → M.Domain) (onto : Function.Surjective enum)
 
-variable (M : Structure.{u}) in
+variable (M)
 set_predicate CoversClopens_d / coversClopens_m (w B Λ Δ) bound in M :=
   ⟪∀ P, Formula.satisfies_isPowerSet_iff(P,w) → ∀ X, CantorMass.clopen_sat_l(w,P,X) →
     ∃ a ∈ B, ∃ Y, entry_sat_l(a,Y,Δ) ∧ cores_sat_l(w,P,Λ,Y,X)⟫
 
+variable {M} in
 include Z hw py rand reg book code in
 theoremₛ covers_after {N₀ : Structure.{u}} (Z' : N₀.Models ZFC) (ι : M.Domain → N₀.Domain)
     (inj : Function.Injective ι) (all : ∀ q v, N₀.mem v (ι q) ↔ ∃ x, M.mem x q ∧ ι x = v) :
@@ -71,11 +71,11 @@ theoremₛ covers_after {N₀ : Structure.{u}} (Z' : N₀.Models ZFC) (ι : M.Do
 
 attribute [local simp] ck_force_at_closed_l
 
-variable (M : Structure.{u}) in
 set_predicate FutureClopens_d / futureClopens_m (w B Λ Δ) in M :=
   ⟪∀ A V a, cond_order_sat_l(A,V,A) → a ∈ A →
     checkedRow_sat_l[⟨coversClopens_m,coversClopens_m_freeClosed⟩] (rowₛ[w,B,Λ,Δ],A,V,a)⟫
 
+variable {M}
 include Z hw py rand reg book code onto in
 theoremₛ future_clopens : FutureClopens_d M w B Λ Δ := by
   intro A V a od ha

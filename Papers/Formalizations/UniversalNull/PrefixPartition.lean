@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.PrefixEvent
+import Formalizations.UniversalNull.PrefixUniform
 
 /-! A box at depth a is the union of the internally finite family
 of its refinements at any depth m at least a. The indices are ordinary

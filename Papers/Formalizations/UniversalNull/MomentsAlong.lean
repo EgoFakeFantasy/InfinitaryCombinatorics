@@ -1,5 +1,5 @@
-import Formalizations.UniversalNull.SampledTower
-import Formalizations.UniversalNull.JointComparison
+import Formalizations.UniversalNull.PartAverage
+import Formalizations.UniversalNull.NameMoment
 
 /-! Agreement of two names compares any two masked means, regardless of their truth tables and panels. -/
 noncomputable section

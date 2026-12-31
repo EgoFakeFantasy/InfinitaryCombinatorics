@@ -1,6 +1,5 @@
-import Formalizations.UniversalNull.CheckedPrice
 import Formalizations.UniversalNull.CheckedBoolean
-import Formalizations.UniversalNull.WeakExtension
+import Formalizations.UniversalNull.NamedCharge
 
 /-! Absolute tests for old positive values and Boolean inclusions in a larger universe. -/
 noncomputable section

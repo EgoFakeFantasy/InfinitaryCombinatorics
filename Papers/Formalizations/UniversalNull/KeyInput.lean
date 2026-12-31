@@ -1,7 +1,6 @@
 import Formalizations.UniversalNull.SpatialInputs
-import Formalizations.UniversalNull.FibreDescent
-import Formalizations.UniversalNull.Substage
-import Formalizations.UniversalNull.SingleTrack
+import Formalizations.UniversalNull.RestrictLabels
+import Formalizations.UniversalNull.CompressionLeg
 
 /-! Local input step for the induction on the number of distinct key fibres. -/
 noncomputable section

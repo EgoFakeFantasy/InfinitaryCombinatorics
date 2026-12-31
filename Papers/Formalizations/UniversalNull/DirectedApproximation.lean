@@ -1,4 +1,4 @@
-import Formalizations.UniversalNull.AccurateColumns
+import Formalizations.UniversalNull.AccurateMarks
 
 /-! Ground approximation data for each directed join and precision. Only the local estimates, not completeness of the old algebra, are transported. -/
 noncomputable section

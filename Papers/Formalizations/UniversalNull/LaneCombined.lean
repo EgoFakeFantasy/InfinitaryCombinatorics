@@ -1,4 +1,6 @@
 import Formalizations.UniversalNull.LaneForest
+import Formalizations.UniversalNull.DiagonalLaw
+import Formalizations.UniversalNull.LaneAction
 
 /-! A single diagonal map exists for each prefix replacement. On the whole
 completion the product agrees with the composite keyed replacement. -/

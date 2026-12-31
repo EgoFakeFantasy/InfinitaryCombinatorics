@@ -1,4 +1,5 @@
-import Formalizations.UniversalNull.UnboundedWitness
+import Formalizations.UniversalNull.CountableSelection
+import Formalizations.UniversalNull.Address
 
 /-! Reindex a diagram on a prefix and a petal, and read the
 escape at the corresponding abstract petal position. -/

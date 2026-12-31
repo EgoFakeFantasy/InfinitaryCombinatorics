@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.CompressionUp
+import Formalizations.UniversalNull.LocalDensity
 
 /-! The same equivariant rectangle argument both preserves compression and yields local density. -/
 noncomputable section

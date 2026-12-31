@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.StagePath
+import Formalizations.UniversalNull.InputRange
 
 /-! Recover the exact intersection with the old algebra from the commuting projection. Clopens and the old cut generate the entire range. -/
 noncomputable section

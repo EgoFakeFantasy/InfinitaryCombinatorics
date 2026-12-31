@@ -1,5 +1,4 @@
 import Formalizations.UniversalNull.RelativeNames
-import Formalizations.UniversalNull.RandomProjection
 
 noncomputable section
 namespace InfinitaryCombinatorics.Formalizations.UniversalNull.Preparation

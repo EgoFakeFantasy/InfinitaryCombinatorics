@@ -1,7 +1,5 @@
-import Formalizations.UniversalNull.CheckedBand
 import Formalizations.UniversalNull.ProjectedDigits
-import Formalizations.UniversalNull.StageColumnsSection
-import Formalizations.UniversalNull.PriceColumns
+import Formalizations.UniversalNull.MaskedBand
 
 /-! A generic base condition pays its principal column at full value. On that principal region, projected marks differ by at most one digit. -/
 noncomputable section

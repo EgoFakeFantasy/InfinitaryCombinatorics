@@ -1,4 +1,4 @@
-import Formalizations.UniversalNull.GrowingGood
+import Formalizations.UniversalNull.GrowingArrows
 
 /-! Extensionality at precisely the coordinates used by composition.
 The other components are proof fields. -/

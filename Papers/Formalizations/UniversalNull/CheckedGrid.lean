@@ -1,5 +1,5 @@
-import Formalizations.UniversalNull.QuotientTransfer
 import YesMetaZFC.Model.Forcing.Ground.CheckPool
+import Formalizations.UniversalNull.Fixed
 
 /-! Check the entire relative product order before forming its fibre.
 No preservation of arbitrary suprema under the check map is needed. -/
@@ -19,10 +19,8 @@ variable {w P X T R b D V k l m n i j p q r f g h x y a c d s t : M.Domain}
 
 open InfinitaryCombinatorics.Formalizations.UniversalNull.Insertion
 open InfinitaryCombinatorics.Formalizations.UniversalNull.Support
-open InfinitaryCombinatorics.Formalizations.UniversalNull.Birth
 variable {A B C E H J K Y U G S z F L W O : M.Domain}
 
-open InfinitaryCombinatorics.Formalizations.UniversalNull.Samples
 variable {I Q u v : M.Domain}
 
 variable {N : Structure.{u}} (L₀ : N.Models ZFC) (e : M.Domain → N.Domain)

@@ -1,5 +1,4 @@
-import Formalizations.UniversalNull.RandomProbability
-import Formalizations.UniversalNull.StateDisintegration
+import Formalizations.UniversalNull.MeshOrder
 
 /-! Read a dyadic cost at the specified decision level. Refining
 both the tested set and the whole cube creates the same number of
@@ -25,7 +24,6 @@ local_alias "fin" => Finite_d pairs w
 local_alias "fn" => M.IsSetFunctionFromTo pairs
 open InfinitaryCombinatorics.Formalizations.UniversalNull.Samples
 open Mesh Forest Birth
-open Samples.Disintegration
 open YesMetaZFC.SetTheory.Internal
 
 variable (hw : M.IsOmega w)

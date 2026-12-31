@@ -1,4 +1,4 @@
-import Formalizations.UniversalNull.FactorBridge
+import Formalizations.UniversalNull.OccurrenceName
 
 /-! Recover a two-step generic from every generic of its completion.
 The principal-value graph is the occurrence map of the inverse order. -/
@@ -21,7 +21,6 @@ variable {C O N u v d α β γ : M.Domain}
 local_alias "down" => Below_d M C S C
 local_alias "cmp" => Cmp_d M C S C
 local_alias "properC" => Insertion.proper Z
-open RandomInput Guardrail.Prediction
 variable {o ξ η θ r₀ r₁ a₀ a₁ : M.Domain}
 local_alias "low" => Below_d M D V D
 local_alias "full" => M.IsPowerSetOf

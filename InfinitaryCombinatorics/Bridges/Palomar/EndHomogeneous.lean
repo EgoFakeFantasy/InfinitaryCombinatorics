@@ -32,7 +32,6 @@ theorem ehmr_partitionTree_card_lower {κ : Cardinal.{u}}
   calc Order.succ ((2 : Cardinal.{u}) ^ κ) = Cardinal.mk (Source κ) := (mk_source κ).symm
     _ ≤ Cardinal.mk ι := Cardinal.mk_le_of_injective hinj
 
-
 /-! ### Tuple utilities: appending a strict upper bound to an `(n+1)`-tuple -/
 
 section TupleUtils
@@ -177,6 +176,9 @@ Nodes at level `β` are recorded-color assignments to prefix `(n+1)`-tuples
 `(Fin (n+1) ↪o β.ToType) → C`; reps are chosen minima of successor sets by well-founded
 recursion on the length, exactly as in `Tools` — only the node domain changes. -/
 
+section
+variable {lam : Cardinal.{u}} {C : Type u} {n : ℕ}
+
 section TreeSkeleton
 
 /-- A node at level `β`: the recorded colors at the prefix-position `(n+1)`-tuples of
@@ -191,8 +193,6 @@ noncomputable def NodeAt.restrict {C : Type u} {n : ℕ} {β : Ordinal.{u}} (h :
   haveI : IsWellOrder β.ToType (· < ·) := isWellOrder_lt
   haveI : IsWellOrder δ.ToType (· < ·) := isWellOrder_lt
   fun τ => h (τ.trans (initialSegOfLe hδβ).toOrderEmbedding)
-
-variable {lam : Cardinal.{u}} {C : Type u} {n : ℕ}
 
 /-- Restriction is transitive (initial segments compose). -/
 theorem NodeAt.restrict_trans {β : Ordinal.{u}} (h : NodeAt C n β)
@@ -221,6 +221,9 @@ theorem level_card_le (hlam : Cardinal.aleph0 ≤ lam) (hC : Cardinal.mk C ≤ l
     Cardinal.mk (NodeAt C n β) ≤ (2 : Cardinal.{u}) ^ lam :=
   mk_tupleNode_le hC hlam n hβ
 
+end TreeSkeleton
+
+section
 variable [Nonempty C]
 
 /-- The color of the tuple `r ⌢ y` when `r` is strictly monotone and bounded by `y`
@@ -357,8 +360,6 @@ theorem live_level_small (hlam : Cardinal.aleph0 ≤ lam) (hC : Cardinal.mk C �
     Cardinal.mk {h : NodeAt C n β // nodeLive G h} ≤ (2 : Cardinal.{u}) ^ lam :=
   (Cardinal.mk_subtype_le _).trans (level_card_le hlam hC hβ)
 
-end TreeSkeleton
-
 /-! ### Coverage — the canonical `y`-path
 
 As in `Tools`, the whole `y`-path is defined at once: `yNode G y β` is the length-`β`
@@ -367,8 +368,6 @@ of the path so far (junk once a rep is no longer `< y`, or the reps fail monoton
 both absorbed by `colorAbove`). -/
 
 section YPath
-
-variable {lam : Cardinal.{u}} {C : Type u} {n : ℕ} [Nonempty C]
 
 /-- The chosen rep of the canonical `y`-path at level `γ`, by well-founded recursion:
 the chosen min of the node recording `colorAbove` of `y` over the earlier path reps. -/
@@ -510,8 +509,6 @@ end YPath
 
 section EndHomogeneity
 
-variable {lam : Cardinal.{u}} {C : Type u} {n : ℕ} [Nonempty C]
-
 /-- The reps of a restriction agree with the parent's reps at the lifted positions. -/
 theorem nodeRep_restrict (G : (Fin (n + 2) ↪o Source lam) → C) {β : Ordinal.{u}}
     (h : NodeAt C n β) {δ : Ordinal.{u}} (hδ : δ ≤ β) (x : δ.ToType) :
@@ -642,8 +639,6 @@ the initial segment yields a `Branch`. -/
 
 section BranchExtraction
 
-variable {lam : Cardinal.{u}} {C : Type u} {n : ℕ} [Nonempty C]
-
 /-- **`Branch G`**: a strictly increasing `(succ lam).ord.ToType`-indexed family of reps
 together with the recorded tuple colors — end-homogeneity holds along it: the appended
 color of `{rep ∘ τ, rep q}` is `nodeFn τ` for every position tuple `τ` and every level `q`
@@ -740,12 +735,11 @@ theorem tree_has_branch (hlam : Cardinal.aleph0 ≤ lam) (hC : Cardinal.mk C ≤
   exact ⟨branchOfLive G h hβ hlive⟩
 
 end BranchExtraction
+end
 
 /-! ### The endgame: end-homogeneity read directly off the branch -/
 
 section Endgame
-
-variable {lam : Cardinal.{u}} {C : Type u} {n : ℕ}
 
 /-- **[CONCRETE HEADLINE]** End-homogenization over `Source lam`: there is a
 `(succ lam).ord`-indexed suborder on which the color of `s ⌢ x` depends only on the
@@ -854,6 +848,7 @@ theorem exists_endHomogeneous_of_large
     _ = G (appendLastOE s y hy) := e2
 
 end Endgame
+end
 
 /-! ### Regression: the pair theorem's exact conclusion from the `n = 0` engine -/
 

@@ -1,4 +1,6 @@
 import Formalizations.UniversalNull.TensorTape
+import Formalizations.UniversalNull.LaneBound
+import Formalizations.UniversalNull.LaneUniform
 
 /-! Coordinatewise prefix motion has a uniform modulus. Away from
 finitely many addresses every bit is a copy, locally in the input.

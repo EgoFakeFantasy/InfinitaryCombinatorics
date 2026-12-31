@@ -1,4 +1,6 @@
 import Formalizations.UniversalNull.GroveReverse
+import Formalizations.UniversalNull.RowIdentity
+import Formalizations.UniversalNull.TupleAmalgam
 
 /-! Extension from finite clopen tuple tests to arbitrary joint events
 of the completed relative power. -/

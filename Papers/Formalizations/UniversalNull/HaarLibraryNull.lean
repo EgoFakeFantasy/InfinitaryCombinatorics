@@ -1,5 +1,6 @@
 import Formalizations.UniversalNull.HaarFiniteCount
 import Formalizations.UniversalNull.ModelGap
+import Formalizations.UniversalNull.OpenTraceMass
 
 /-! The existing library uses the bound 2⁻ᵏ on all clopen subsets of
 an open set. The comparison tables start at k = 1. The omitted test at

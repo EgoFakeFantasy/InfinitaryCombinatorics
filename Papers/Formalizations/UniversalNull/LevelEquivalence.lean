@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.LevelReading
+import Formalizations.UniversalNull.EncodedUnions
 
 /-! Exact conversion of the Boolean open-cover criterion into
 the hull used by the forcing argument. -/

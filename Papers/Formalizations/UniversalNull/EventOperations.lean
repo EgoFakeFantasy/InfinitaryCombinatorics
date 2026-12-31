@@ -1,4 +1,4 @@
-import Formalizations.UniversalNull.CoreMeasure
+import Formalizations.UniversalNull.MissingCover
 
 /-! Boolean operations on represented random events. -/
 noncomputable section

@@ -1,11 +1,11 @@
-import Formalizations.UniversalNull.FixedFunctor
+import Formalizations.UniversalNull.ForestProductCompletion
 
 /-! Coherent readings on two directed unions determine a unique
 order isomorphism of the completions. Compatibility is checked by
 taking both arguments to one further stage. -/
 noncomputable section
 namespace InfinitaryCombinatorics.Formalizations.UniversalNull.ConcreteForest.RandomColumn
-open MeasureTheory Filter Set SamplerState InfinitaryCombinatorics.Forcing
+open MeasureTheory Filter Set InfinitaryCombinatorics.Forcing
 open scoped ENNReal Topology
 universe u
 open KeyFiltration DiagonalDensity

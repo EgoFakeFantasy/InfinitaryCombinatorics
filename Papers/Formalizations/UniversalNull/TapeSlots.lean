@@ -1,5 +1,6 @@
 import Formalizations.UniversalNull.RowFront
 import Formalizations.UniversalNull.ExtendedCylinder
+import Formalizations.UniversalNull.TapeSeparation
 
 /-! A tuple separated at depth m selects distinct forest slots at
 every depth n at least m. -/

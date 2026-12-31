@@ -1,6 +1,4 @@
 import Formalizations.UniversalNull.ForestRead
-import Formalizations.UniversalNull.Ordinary
-import Formalizations.UniversalNull.Generic
 
 /-! The two readings here use the two projected filters of one ordinary
 product generic. Even on a square with identical labels neither copy

@@ -1,5 +1,4 @@
-import Formalizations.UniversalNull.CoupledQuotient
-import Formalizations.UniversalNull.DenseRates
+import Formalizations.UniversalNull.QuotientClass
 
 noncomputable section
 namespace InfinitaryCombinatorics.Formalizations.UniversalNull.Preparation
@@ -26,7 +25,7 @@ variable {e e₀ e₁ d₀ d₁ t₀ t₁ s₀ s₁ p₀ p₁ q₀ q₁ r₀ r�
 variable (hw : M.IsOmega w) (py : pow P w)
 open Forest Insertion Samples
 
-open Samples.Pricing Samples.Disintegration Samples.Mesh
+open Samples.Pricing
 variable (base : Birth.Algebra_d pairs A R o) (loc : Locus_d pairs A R o U Q)
     (res : Restricted_d M Q R V)
 

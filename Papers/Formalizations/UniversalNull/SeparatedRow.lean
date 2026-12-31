@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.SeparatedEvent
+import Formalizations.UniversalNull.BoxPartition
 
 /-! The finite partition of a separated clopen by disjoint key cells has at least one member meeting the original event. -/
 noncomputable section

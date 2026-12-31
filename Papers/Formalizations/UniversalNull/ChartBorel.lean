@@ -1,5 +1,4 @@
 import Formalizations.UniversalNull.Decoding
-import Formalizations.UniversalNull.Hulls
 import GuardrailPacking
 
 /-! Borel operations for the chart definition. The family of inverse images

@@ -1,4 +1,6 @@
 import Formalizations.UniversalNull.WindowNull
+import Formalizations.UniversalNull.NullProduct
+import Formalizations.UniversalNull.NullRandom
 
 /-! One common digit sequence for the entire list. Only the applications
 to real names and unboundedness are required by the separation argument. -/

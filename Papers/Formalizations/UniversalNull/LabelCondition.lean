@@ -1,5 +1,4 @@
-import Formalizations.UniversalNull.BitWindow
-import Formalizations.UniversalNull.FactorBridge
+import Formalizations.UniversalNull.Forest
 
 noncomputable section
 namespace InfinitaryCombinatorics.Formalizations.UniversalNull.Preparation
@@ -24,7 +23,7 @@ open YesMetaZFC.SetTheory.Internal
 variable {μ ν ξ η α β γ δ ρ σ τ E₂ X₂ Y₂ K₀ K₁ K₂ A₁ A₂ : M.Domain}
 variable {e e₀ e₁ d₀ d₁ t₀ t₁ s₀ s₁ p₀ p₁ q₀ q₁ r₀ r₁ : M.Domain}
 variable (hw : M.IsOmega w) (py : pow P w)
-open Forest RandomInput Insertion
+open Forest
 variable (ord : Cond_order_d M v L v) (step : Two_step_d M v L v d A T U C K)
     (dst : Cond_order_d M C K C) (nt : Name_d M v T)
     {Ψ : M.Domain → Prop} (cg : Generic_d M C K C Ψ)

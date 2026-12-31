@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.BoxMean
+import Formalizations.UniversalNull.SwapBoxes
 
 /-! Symmetry of the averaged law implies symmetry on every two-coordinate box. -/
 noncomputable section

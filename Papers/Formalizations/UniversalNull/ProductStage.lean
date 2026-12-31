@@ -1,4 +1,5 @@
-import Formalizations.UniversalNull.FixedTileLeg
+import Formalizations.UniversalNull.TiledProduct
+import Formalizations.UniversalNull.DenseMeets
 
 /-! Keep the actual projection functions for transporting actions and the two dense families needed by the state argument. -/
 noncomputable section

@@ -1,5 +1,6 @@
 import Formalizations.UniversalNull.CompatibleHits
 import Formalizations.UniversalNull.FocusedMoves
+import Formalizations.UniversalNull.KeyRectangle
 
 /-! Local compression at a key and its rectangle consequence for a fixed extra factor. -/
 noncomputable section

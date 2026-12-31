@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.AtCut
+import Formalizations.UniversalNull.RetainedChild
 
 /-! The two occurrences of the child list in the insertion theorem.
 The retained occurrence receives the diagonal input followed by the

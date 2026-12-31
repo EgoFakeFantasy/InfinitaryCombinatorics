@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.FixedRectangleColumn
+import Formalizations.UniversalNull.FamilyOrbit
 
 /-! A canonical presentation of the fixed algebra, obtained with the
 existing forcing completion. The projection is orbit saturation. -/

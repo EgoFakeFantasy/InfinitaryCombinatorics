@@ -1,4 +1,4 @@
-import Formalizations.UniversalNull.GroveAction
+import Formalizations.UniversalNull.CategoryAction
 
 /-! Disjoint open components of ordinary forests. A restriction to one
 component is a complete homomorphism, even when it has a kernel. -/

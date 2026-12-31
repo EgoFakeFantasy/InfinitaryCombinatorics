@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.BirthDense
+import Formalizations.UniversalNull.RegularOccurrence
 
 /-! The sampled map of the original petal, with its dense-set and old-input properties, in the ground model of the relative forest. -/
 noncomputable section

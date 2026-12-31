@@ -1,5 +1,5 @@
 import Formalizations.UniversalNull.SelectSectionState
-import Formalizations.UniversalNull.TableRadonNikodym
+import Formalizations.UniversalNull.BoundedTower
 
 /-! The section table supplied by an arbitrary full input works at every later state, including names with a new range of values. -/
 noncomputable section

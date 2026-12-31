@@ -1,5 +1,5 @@
 import Formalizations.UniversalNull.LegSquare
-import Formalizations.UniversalNull.PaidLeg
+import Formalizations.UniversalNull.CutAdjoints
 
 /-! An exact copy of the smaller algebra suffices. Test equalities of projections on its whole image. -/
 noncomputable section

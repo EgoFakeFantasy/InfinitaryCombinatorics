@@ -1,5 +1,6 @@
 import Formalizations.UniversalNull.RatingOnOpens
 import Formalizations.UniversalNull.RandomFibre
+import Formalizations.UniversalNull.ChooseRating
 
 /-! A single name for the conditional charge in the common random extension, matching the entire old table. -/
 noncomputable section

@@ -1,6 +1,6 @@
-import Formalizations.UniversalNull.ExpectedSections
-import Formalizations.UniversalNull.CheckBands
 import Formalizations.UniversalNull.CheckedMarks
+import Formalizations.UniversalNull.MeshReflection
+import Formalizations.UniversalNull.DigitCuts
 
 /-! Transport the finite estimates by a full check embedding. Neither a new supremum nor maximality of the old trial filter is required. -/
 noncomputable section

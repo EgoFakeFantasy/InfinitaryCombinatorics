@@ -1,5 +1,5 @@
-import Formalizations.UniversalNull.RelativeStrict
 import Formalizations.UniversalNull.QuotientTruth
+import Formalizations.UniversalNull.StrictName
 
 /-! Countable mixtures of state names with the exact Boolean support. -/
 noncomputable section

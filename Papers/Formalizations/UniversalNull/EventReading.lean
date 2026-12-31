@@ -1,11 +1,12 @@
-import Formalizations.UniversalNull.NameLimit
+import Formalizations.UniversalNull.BaireReading
+import Formalizations.UniversalNull.StoneLabels
 
 /-! Realize names on the Stone space by a single system of ultrafilters.
 The extension kills every small set of the original filter, including
 nonmeasurable ones. Each finite equation can hold on its own large set. -/
 noncomputable section
 namespace InfinitaryCombinatorics.Formalizations.UniversalNull.ConcreteForest
-open Set Filter SamplerState InfinitaryCombinatorics.Forcing
+open Set Filter SamplerState
 open scoped ENNReal Topology
 universe u
 
@@ -91,6 +92,5 @@ theorem charge {A : Type*} [BooleanAlgebra A] (p : X → A → ℝ≥0∞)
     (((c a).add (c b)).congr' (((add a b d).filter_mono (U.fine x)).mono fun _ h => h.symm))
 
 end Reading
-
 
 end InfinitaryCombinatorics.Formalizations.UniversalNull.ConcreteForest

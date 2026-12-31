@@ -1,6 +1,5 @@
 import Formalizations.UniversalNull.MappedMeans
 import Formalizations.UniversalNull.ExpectedSections
-import Formalizations.UniversalNull.QuotientRatings
 
 /-! Pull an arbitrary expected value back across the marginal, even on the old incomplete algebras. The result keeps the same real code. -/
 noncomputable section

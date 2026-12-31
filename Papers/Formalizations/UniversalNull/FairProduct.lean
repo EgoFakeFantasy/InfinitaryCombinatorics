@@ -1,4 +1,5 @@
-import Formalizations.UniversalNull.OrdinaryUnion
+import Formalizations.UniversalNull.CutMark
+import Formalizations.UniversalNull.HullComplement
 
 /-! Fix the fair coin and the countable positive law. The product
 on Cantor space is invariant under every coordinatewise xor. -/

@@ -1,6 +1,5 @@
 import Formalizations.UniversalNull.StateCoherence
 import Formalizations.UniversalNull.NameLimit
-import Formalizations.UniversalNull.RegularSupport
 
 /-! State transport and the two reading identities at a continuous
 limit. Only the source column of the identity needs a dense union.

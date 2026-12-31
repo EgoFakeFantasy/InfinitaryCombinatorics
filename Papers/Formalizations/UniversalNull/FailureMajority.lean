@@ -1,6 +1,4 @@
 import Formalizations.UniversalNull.TailFailure
-import Formalizations.UniversalNull.ProtectTube
-import Formalizations.UniversalNull.ImageSpeed
 
 /-! If no positive event meets every tail, failures form a dense directed
 family after the random swap. Some failure must occupy a majority of the test box. -/

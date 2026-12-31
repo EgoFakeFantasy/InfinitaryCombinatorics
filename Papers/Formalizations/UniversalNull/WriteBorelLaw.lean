@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.PriceGraph
+import Formalizations.UniversalNull.BorelPrice
 
 /-! Each coded atomless probability has an actual graph on all the
 Borel sets of the model. The target is the pre-existing Law_d, with

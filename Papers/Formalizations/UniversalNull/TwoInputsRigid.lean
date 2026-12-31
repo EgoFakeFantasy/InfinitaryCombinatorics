@@ -1,5 +1,4 @@
-import Formalizations.UniversalNull.SwapBoxes
-import Formalizations.UniversalNull.ChartSquare
+import Formalizations.UniversalNull.RatedInput
 
 /-! Two complete maps out of the double extension coincide if they agree on both single-input copies. -/
 noncomputable section

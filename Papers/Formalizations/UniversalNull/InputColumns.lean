@@ -1,4 +1,4 @@
-import Formalizations.UniversalNull.TrivialInput
+import Formalizations.UniversalNull.IdleGenerators
 
 /-! On positive conditions the complete column map agrees with the stage's principal columns. -/
 noncomputable section

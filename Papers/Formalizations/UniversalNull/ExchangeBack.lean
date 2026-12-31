@@ -1,5 +1,5 @@
-import Formalizations.UniversalNull.ChartExchange
 import Formalizations.UniversalNull.PositiveCarrier
+import Formalizations.UniversalNull.TwoInputsRigid
 
 /-! The coordinate exchange is an involution also at regular opens with arbitrary names. -/
 noncomputable section

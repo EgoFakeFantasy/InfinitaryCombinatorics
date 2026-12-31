@@ -1,6 +1,6 @@
 import Formalizations.UniversalNull.RandomBudget
-import Formalizations.UniversalNull.AmbientProduct
 import Formalizations.UniversalNull.SmallCohen
+import Formalizations.UniversalNull.ProductStage
 
 /-! A uniform CH bound for the algebra of a priced relative product or a full random extension. Names need not themselves be small. -/
 noncomputable section

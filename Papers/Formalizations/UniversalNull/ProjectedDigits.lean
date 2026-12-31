@@ -1,6 +1,4 @@
 import Formalizations.UniversalNull.LiftedDigits
-import Formalizations.UniversalNull.InputPath
-import Formalizations.UniversalNull.SectionExtension
 
 /-! Comparison of the two ground price tables along a projection, without choosing compatible representatives. -/
 noncomputable section

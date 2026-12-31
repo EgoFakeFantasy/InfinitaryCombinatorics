@@ -1,6 +1,6 @@
-import Formalizations.UniversalNull.FineTube
-import Formalizations.UniversalNull.CellChart
-import Formalizations.UniversalNull.LaneKey
+import Formalizations.UniversalNull.KeyTube
+import Formalizations.UniversalNull.RandomStage
+import Formalizations.UniversalNull.ActualTable
 
 /-! Every cylinder avoiding the all-ones path fixes an entire unary key. -/
 noncomputable section

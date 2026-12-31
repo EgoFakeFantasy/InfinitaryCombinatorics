@@ -1,4 +1,3 @@
-import Formalizations.UniversalNull.CompressionFixed
 import Formalizations.UniversalNull.RestrictLabels
 import Formalizations.UniversalNull.KeySubaction
 

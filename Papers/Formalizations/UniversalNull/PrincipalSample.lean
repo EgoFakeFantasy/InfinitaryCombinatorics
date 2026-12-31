@@ -1,4 +1,4 @@
-import Formalizations.UniversalNull.SampleSup
+import Formalizations.UniversalNull.LabelValues
 
 /-! The two presentations of the sample agree on conditions.
 The principal regular open of a label maps to its occurrence value. -/
@@ -21,7 +21,6 @@ variable {C O N u v d α β γ : M.Domain}
 local_alias "down" => Below_d M C S C
 local_alias "cmp" => Cmp_d M C S C
 local_alias "properC" => Insertion.proper Z
-open RandomInput Guardrail.Prediction
 variable {o ξ η θ r₀ r₁ a₀ a₁ : M.Domain}
 local_alias "low" => Below_d M D V D
 local_alias "full" => M.IsPowerSetOf

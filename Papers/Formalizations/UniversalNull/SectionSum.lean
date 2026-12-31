@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.SectionBase
+import Formalizations.UniversalNull.SectionJoin
 
 /-! Transport disjoint sums of ground events to the second factor. -/
 noncomputable section

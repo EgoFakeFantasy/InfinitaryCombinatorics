@@ -25,44 +25,6 @@ theorem Jump.possible {S : Set I} (h : Jump a S θ) (hr : ∀ i, (a i).IsRegular
   exact h.1 hs
 
 section
-variable [Infinite I] (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, 2 ^ #I < a i)
-include hr hp
-
-theorem possible_iff_jump : Possible a θ ↔ ∃ S, Jump a S θ := by
-  constructor
-  · intro h
-    obtain ⟨S, hg, hn, _⟩ := generator_indexed hr hp h
-    refine ⟨S, hn, (hg S).mpr ?_⟩
-    rw [diff_self]
-    exact (belowIdeal a θ).empty_small
-  · rintro ⟨S, hs⟩
-    exact hs.possible hr
-
-/-- A same-universe enumeration, with repetition allowed, and a family
-of generators on precisely that domain. -/
-theorem spectrum_enumeration :
-    ∃ (k : Set I → Cardinal.{u}) (b : Set I → Set I),
-      (∀ θ, Possible a θ ↔ θ ∈ range k) ∧
-      ∀ S, Generates a (k S) (b S) ∧ ¬ (belowIdeal a (k S)).Small (· ∈ b S) := by
-  classical
-  let i := Classical.choice (inferInstance : Nonempty I)
-  let k := fun S => if h : ∃ θ, Jump a S θ then Classical.choose h else a i
-  have hk (S) : Possible a (k S) := by
-    unfold k
-    split
-    · exact (Classical.choose_spec ‹∃ θ, Jump a S θ›).possible hr
-    · exact possible_coordinate a hr i
-  obtain ⟨b, hb⟩ := generators_for hr hp k
-  refine ⟨k, b, fun θ => ⟨fun h => ?_, ?_⟩, fun S => ⟨(hb S).1, (hb S).2.mp (hk S)⟩⟩
-  · obtain ⟨S, hs⟩ := (possible_iff_jump hr hp).mp h
-    have he : ∃ μ, Jump a S μ := ⟨θ, hs⟩
-    exact ⟨S, (dif_pos he).trans ((Classical.choose_spec he).unique hs)⟩
-  · rintro ⟨S, rfl⟩
-    exact hk S
-
-end
-
-section
 variable (hr : ∀ i, (a i).IsRegular)
 include hr
 
@@ -98,6 +60,38 @@ end
 
 variable [Infinite I] (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, 2 ^ #I < a i)
 include hr hp
+
+theorem possible_iff_jump : Possible a θ ↔ ∃ S, Jump a S θ := by
+  constructor
+  · intro h
+    obtain ⟨S, hg, hn, _⟩ := generator_indexed hr hp h
+    refine ⟨S, hn, (hg S).mpr ?_⟩
+    rw [diff_self]
+    exact (belowIdeal a θ).empty_small
+  · rintro ⟨S, hs⟩
+    exact hs.possible hr
+
+/-- A same-universe enumeration, with repetition allowed, and a family
+of generators on precisely that domain. -/
+theorem spectrum_enumeration :
+    ∃ (k : Set I → Cardinal.{u}) (b : Set I → Set I),
+      (∀ θ, Possible a θ ↔ θ ∈ range k) ∧
+      ∀ S, Generates a (k S) (b S) ∧ ¬ (belowIdeal a (k S)).Small (· ∈ b S) := by
+  classical
+  let i := Classical.choice (inferInstance : Nonempty I)
+  let k := fun S => if h : ∃ θ, Jump a S θ then Classical.choose h else a i
+  have hk (S) : Possible a (k S) := by
+    unfold k
+    split
+    · exact (Classical.choose_spec ‹∃ θ, Jump a S θ›).possible hr
+    · exact possible_coordinate a hr i
+  obtain ⟨b, hb⟩ := generators_for hr hp k
+  refine ⟨k, b, fun θ => ⟨fun h => ?_, ?_⟩, fun S => ⟨(hb S).1, (hb S).2.mp (hk S)⟩⟩
+  · obtain ⟨S, hs⟩ := (possible_iff_jump hr hp).mp h
+    have he : ∃ μ, Jump a S μ := ⟨θ, hs⟩
+    exact ⟨S, (dif_pos he).trans ((Classical.choose_spec he).unique hs)⟩
+  · rintro ⟨S, rfl⟩
+    exact hk S
 
 theorem maximum_possible :
     ∃ μ, Possible a μ ∧ ∀ θ, Possible a θ → θ ≤ μ :=

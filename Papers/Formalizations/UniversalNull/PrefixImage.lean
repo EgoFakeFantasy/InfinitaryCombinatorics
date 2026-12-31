@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.PrefixCompose
+import Formalizations.UniversalNull.PrefixAction
 
 /-! The action map itself belongs to the model. Its range consists
 exactly of the regular-open lifts and is internally countable. -/

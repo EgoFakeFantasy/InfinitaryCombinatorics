@@ -1,4 +1,4 @@
-import Formalizations.UniversalNull.InternalWindows
+import Formalizations.UniversalNull.NamedRelations
 
 /-! The internal scale is the ordered additive group of the rationals
 with its distinguished unit. Integer multiples are read by induction

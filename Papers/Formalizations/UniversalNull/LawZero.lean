@@ -1,4 +1,4 @@
-import Formalizations.UniversalNull.QuantilePush
+import Formalizations.UniversalNull.LawCuts
 
 /-! Borel sets of probability zero form a sigma ideal for any law in the model. -/
 noncomputable section

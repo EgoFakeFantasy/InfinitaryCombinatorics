@@ -30,13 +30,14 @@ variable (col : M.IsSetInjectionFromTo pairs Λ D k)
 variable (idx : ∀ i, M.mem i I ↔ Layout_d pairs c u Λ i)
 open Forest RandomInput Insertion Samples
 
-variable (M : Structure.{u}) in
+variable (M)
 set_predicate TagValue_d / tagValue_m (r h f α x) in M :=
   ⟪∃ p n, entry_sat_l(p,x,f) ∧ entry_sat_l(p,n,h) ∧ entry_sat_l(α,n,r)⟫
 
-variable (M : Structure.{u}) in
 set_predicate KeepsTags_d / keepsTags_m (r h f s l g Φ) in M :=
   ⟪∀ α x y, tagValue_sat_l(r,h,f,α,x) → entry_sat_l(x,y,Φ) → tagValue_sat_l(s,l,g,α,y)⟫
+
+variable {M}
 
 variable (bk : LayoutBook_d pairs a c u Λ I J O H)
     (atI : Placed_d pairs c u Λ i d X θ r E v h W)

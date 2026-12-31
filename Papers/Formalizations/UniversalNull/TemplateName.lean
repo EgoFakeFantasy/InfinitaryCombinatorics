@@ -1,4 +1,4 @@
-import Formalizations.UniversalNull.ForcedSampler
+import Formalizations.UniversalNull.TwinForcing
 
 /-! Use the library's positive and negative decision tables of an actual
 forcing name. The equality with the value is forced simultaneously for

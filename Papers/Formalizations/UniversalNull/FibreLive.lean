@@ -1,6 +1,5 @@
 import Formalizations.UniversalNull.CorrectSquare
 import Formalizations.UniversalNull.TwinProjection
-import Formalizations.UniversalNull.TraceConditional
 
 noncomputable section
 namespace InfinitaryCombinatorics.Formalizations.UniversalNull.Preparation

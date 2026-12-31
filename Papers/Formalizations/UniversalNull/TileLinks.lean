@@ -1,5 +1,4 @@
 import Formalizations.UniversalNull.CellTiles
-import Formalizations.UniversalNull.FreshTransport
 
 /-! Pair the tiles of one box, after moving their keys to fresh
 coordinates, with the tiles of the other box. -/

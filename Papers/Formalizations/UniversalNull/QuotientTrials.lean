@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.CheckTrials
+import Formalizations.UniversalNull.TraceConditional
 
 /-! The conditional samples concentrate on each member of the base
 filter. Their positive frequencies cover the entire actual quotient. -/

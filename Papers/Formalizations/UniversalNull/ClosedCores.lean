@@ -1,6 +1,4 @@
-import Formalizations.UniversalNull.FairProbability
-import Formalizations.UniversalNull.DiagonalOldClopen
-import Formalizations.UniversalNull.RandomForcedTrace
+import Formalizations.UniversalNull.ClosedDecision
 
 /-! Canonical interpretation of a ground measurable event: take the
 union of the closed sets coded by its ground compact subsets. The order
@@ -24,9 +22,6 @@ local_alias "card" => M.CardinalLessOrEqual pairs
 local_alias "prod" => M.IsCartesianProduct pairs
 local_alias "fin" => Finite_d pairs w
 local_alias "fn" => M.IsSetFunctionFromTo pairs
-open InfinitaryCombinatorics.Formalizations.UniversalNull.Samples
-open Mesh Birth
-open Samples.Disintegration
 open YesMetaZFC.SetTheory.Internal
 
 section

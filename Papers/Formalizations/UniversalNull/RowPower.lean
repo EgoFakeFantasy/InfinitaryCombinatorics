@@ -1,5 +1,4 @@
-import Formalizations.UniversalNull.ForestSeparation
-import Formalizations.UniversalNull.TapeSeparation
+import Formalizations.UniversalNull.SlotSeparation
 
 /-! The actual forcing power of the label order, with compatibility
 calculated coordinatewise using an internal choice function. -/
@@ -26,7 +25,7 @@ local_alias "prod" => M.IsCartesianProduct pairs
 local_alias "fin" => Finite_d pairs w
 open InfinitaryCombinatorics.Formalizations.UniversalNull.Forest
 open InfinitaryCombinatorics.Formalizations.UniversalNull.Support
-open RandomInput Insertion
+open Insertion
 variable {f₁ f₂ f₃ g₁ g₂ g₃ H₁ H₂ H₃ h₁ h₂ h₃ u₁ u₂ u₃ π ψ : M.Domain}
 variable {a₀ a₁ c₀ c₁ k₀ k₁ i₀ i₁ n₀ n₁ x₀ x₁ y₀ y₁ : M.Domain}
 

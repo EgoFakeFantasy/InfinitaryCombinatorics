@@ -1,6 +1,4 @@
 import Formalizations.UniversalNull.OccurrenceHom
-import Formalizations.UniversalNull.DenseRead
-import Formalizations.UniversalNull.CompleteImage
 
 /-! Injective complete Boolean map from the completion of the label order.
 Both its condition values and its generic name use the same rectangles. -/
@@ -23,7 +21,6 @@ variable {C O N u v d α β γ : M.Domain}
 local_alias "down" => Below_d M C S C
 local_alias "cmp" => Cmp_d M C S C
 local_alias "properC" => Insertion.proper Z
-open RandomInput Guardrail.Prediction
 variable {o ξ η θ r₀ r₁ a₀ a₁ : M.Domain}
 local_alias "low" => Below_d M D V D
 local_alias "full" => M.IsPowerSetOf

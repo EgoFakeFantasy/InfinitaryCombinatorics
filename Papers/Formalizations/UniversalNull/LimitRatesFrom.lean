@@ -2,7 +2,6 @@ import Formalizations.UniversalNull.LimitRestriction
 import Formalizations.UniversalNull.PricedRestriction
 import Formalizations.UniversalNull.MappedRates
 import Formalizations.UniversalNull.MaskedOrder
-import Formalizations.UniversalNull.OldRestriction
 
 /-! Read an early state name in the final lower generic extension. Recompletion accounts for new regular opens before the finite tests are used. -/
 noncomputable section

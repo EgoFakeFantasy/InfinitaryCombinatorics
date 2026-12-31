@@ -1,5 +1,4 @@
 import Formalizations.UniversalNull.ActualCharge
-import Formalizations.UniversalNull.SectionPrices
 
 /-! Masking by a base event keeps the exact digit on its positive side, because both read the same section in one actual table. -/
 noncomputable section

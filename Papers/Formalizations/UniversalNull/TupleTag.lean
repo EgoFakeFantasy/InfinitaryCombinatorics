@@ -1,4 +1,6 @@
 import Formalizations.UniversalNull.SlotDepth
+import Formalizations.UniversalNull.TensorRegular
+import Formalizations.UniversalNull.TapeSlots
 
 /-! A common clopen test implies each coordinate test on the old
 Cantor space. It can be used for the whole forced random section. -/

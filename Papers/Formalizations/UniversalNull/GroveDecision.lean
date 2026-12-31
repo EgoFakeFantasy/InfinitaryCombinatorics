@@ -1,4 +1,6 @@
 import Formalizations.UniversalNull.GroveSeparation
+import Formalizations.UniversalNull.ForestReal
+import Formalizations.UniversalNull.GroveLocal
 
 /-! Residual decision in the total space. A residual fact in one
 fibre is used to find a point in each open set. Compact keys then

@@ -1,4 +1,4 @@
-import Formalizations.UniversalNull.MountedColumns
+import Formalizations.UniversalNull.TupleLocalMoves
 
 /-! Normalized cylinder laws, tuple rekeying and the joint law used in
 the forward identity. The proof works also for empty tuples. -/
@@ -9,7 +9,6 @@ open scoped ENNReal Topology
 universe u
 open KeyFiltration DiagonalDensity
 
-open Birth
 open scoped InfinitaryCombinatorics.Forcing
 variable {Z : Type u} [TopologicalSpace Z] {I J K : Type}
 

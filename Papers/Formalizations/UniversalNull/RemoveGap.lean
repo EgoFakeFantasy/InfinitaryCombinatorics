@@ -1,7 +1,4 @@
-import Formalizations.UniversalNull.MarkFloor
-import Formalizations.UniversalNull.FillHalf
-import Formalizations.UniversalNull.ClopenSections
-import Formalizations.UniversalNull.PrincipalSections
+import Formalizations.UniversalNull.MarkedPrice
 
 /-! An arbitrary section covered after restriction to a clopen is covered on the whole space at the cost of the omitted clopen. All the calculations take place in the base forcing extension. -/
 noncomputable section

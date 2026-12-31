@@ -1,4 +1,3 @@
-import Formalizations.UniversalNull.PrefixReindex
 import Formalizations.UniversalNull.RandomTrace
 
 /-! A prefix permutation defined on a dense set acts on every finite-level forest, even when the domain has grown. -/

@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.ThreadRaise
+import Formalizations.UniversalNull.RateHistory
 
 noncomputable section
 namespace InfinitaryCombinatorics.Formalizations.UniversalNull.Preparation

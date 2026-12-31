@@ -1,5 +1,4 @@
-import Formalizations.UniversalNull.PositiveColumn
-import Formalizations.UniversalNull.CohenVertex
+import Formalizations.UniversalNull.CompleteLeg
 
 /-! The canonical column occupies the specified closed subalgebra, independently of the presentation of the lower completion. -/
 noncomputable section
@@ -25,7 +24,7 @@ open YesMetaZFC.SetTheory.Internal
 variable {μ ν ξ η α β γ δ ρ σ τ E₂ X₂ Y₂ K₀ K₁ K₂ A₁ A₂ : M.Domain}
 variable {e e₀ e₁ d₀ d₁ t₀ t₁ s₀ s₁ p₀ p₁ q₀ q₁ r₀ r₁ : M.Domain}
 variable (hw : M.IsOmega w) (py : pow P w)
-open Forest Insertion Samples BooleanZF Compression Support
+open Forest Insertion BooleanZF Compression Support
 variable (base : Cba_d pairs K L o) (part : PositivePart_d M K L o D V)
     (oc : Cond_order_d M C S C) (pr : Projection_d pairs C S D V f)
     (reg : Regular_d M C S A R z) (alg : Cba_d pairs A R z)

@@ -1,4 +1,4 @@
-import Formalizations.UniversalNull.DiagonalEvent
+import Formalizations.UniversalNull.DiagonalHomeo
 
 /-! Local coordinate copies on Cantor space. The input bits determining
 the rule and the exceptional output bits have independent bounds. -/

@@ -1,6 +1,6 @@
 import Formalizations.UniversalNull.LocalGenerators
 import Formalizations.UniversalNull.CutSeparation
-import Formalizations.UniversalNull.MeshReflection
+import Formalizations.UniversalNull.LocalContinuity
 
 /-! A positive event admits arbitrarily large digits after strengthening. On such a decision the local probes preclude a fixed gap. -/
 noncomputable section

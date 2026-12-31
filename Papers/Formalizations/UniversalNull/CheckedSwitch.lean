@@ -1,5 +1,5 @@
-import Formalizations.UniversalNull.MappedMoment
-import Formalizations.UniversalNull.SwitchedVotes
+import Formalizations.UniversalNull.CheckedMarks
+import Formalizations.UniversalNull.SwitchedMarks
 
 /-! The digit switch is finitary. It also works for new ultrafilters on the checked algebra. -/
 noncomputable section
@@ -26,7 +26,7 @@ variable {μ ν ξ η α β γ δ ρ σ τ E₂ X₂ Y₂ K₀ K₁ K₂ A₁ A�
 variable {e e₀ e₁ d₀ d₁ t₀ t₁ s₀ s₁ p₀ p₁ q₀ q₁ r₀ r₁ : M.Domain}
 variable (hw : M.IsOmega w) (py : pow P w)
 open Forest Insertion YesMetaZFC.SetTheory.InnerModel
-open Samples Samples.Pricing Samples.Average Samples.Disintegration Birth BooleanZF
+open Samples Samples.Pricing Samples.Average Birth BooleanZF
 variable {N₁ : Structure.{u}} (Z' : N₁.Models ZFC) (ι : M.Domain → N₁.Domain)
     (inj : Function.Injective ι) (full : ∀ q v, N₁.mem v (ι q) ↔ ∃ x, M.mem x q ∧ ι x = v)
 local_alias "tar" => kpair_interpretation_l N₁ Z'.1 (KP.exists_pair (ZF.modelsKP (ZFC.models_zf_l Z')))

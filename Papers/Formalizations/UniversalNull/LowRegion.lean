@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.LawCuts
+import Formalizations.UniversalNull.CutCompact
 
 noncomputable section
 namespace InfinitaryCombinatorics.Formalizations.UniversalNull.Laws

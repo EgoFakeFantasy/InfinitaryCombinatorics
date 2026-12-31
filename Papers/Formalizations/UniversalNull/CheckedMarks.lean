@@ -1,6 +1,5 @@
-import Formalizations.UniversalNull.OldOpen
-import Formalizations.UniversalNull.ReadActual
-import Formalizations.UniversalNull.CheckedPayoff
+import Formalizations.UniversalNull.CheckedOpen
+import Formalizations.UniversalNull.PayoffLaw
 
 /-! Reading a checked truth table uses its old marks, even when the base completion has new elements. -/
 noncomputable section

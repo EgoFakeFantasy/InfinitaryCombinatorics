@@ -1,6 +1,7 @@
 import Formalizations.UniversalNull.FixedRange
 import Formalizations.UniversalNull.Substage
 import Formalizations.UniversalNull.StableRandomRule
+import Formalizations.UniversalNull.TrivialInput
 
 /-! A genuine full two-step presentation of the invariant algebra. The projected upper stage can be chosen before any state name is supplied. -/
 noncomputable section

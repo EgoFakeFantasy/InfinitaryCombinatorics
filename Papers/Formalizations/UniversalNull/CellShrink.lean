@@ -1,4 +1,3 @@
-import Formalizations.UniversalNull.CylinderTransport
 import Formalizations.UniversalNull.CellPass
 
 /-! Use a fresh key as temporary space to expand one subcell to the

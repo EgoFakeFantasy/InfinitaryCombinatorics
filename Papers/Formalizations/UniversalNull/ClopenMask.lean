@@ -1,5 +1,4 @@
-import Formalizations.UniversalNull.QuietCell
-import Formalizations.UniversalNull.PackedTree
+import Formalizations.UniversalNull.PackedTable
 
 /-! Two ground clopens agreeing on a clopen mask have equal restrictions in the full random stage. Interpret the mask on all new branches. -/
 noncomputable section

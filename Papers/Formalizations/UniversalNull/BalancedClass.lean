@@ -1,4 +1,5 @@
-import Formalizations.UniversalNull.InternalContinuity
+import Formalizations.UniversalNull.BalancedSets
+import Formalizations.UniversalNull.RationalPrices
 
 /-! The class used for Borel induction must itself be a set of the
 model. Rational tests for the two strict upper cuts give that set by

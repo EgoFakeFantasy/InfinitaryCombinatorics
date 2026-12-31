@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.Address
+import Formalizations.UniversalNull.PreparationOrder
 
 /-! Attach actual positions to an abstract diagram. A placement
 with matching positions and tags yields a genuine strengthening

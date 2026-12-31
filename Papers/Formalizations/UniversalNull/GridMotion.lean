@@ -1,5 +1,4 @@
-import Formalizations.UniversalNull.CorrectSquare
-import Formalizations.UniversalNull.KeyGroup
+import Formalizations.UniversalNull.Cylinder
 
 /-! Equivariant projections support a coordinatewise action on the actual
 relative product. Alignment is preserved in both directions, including

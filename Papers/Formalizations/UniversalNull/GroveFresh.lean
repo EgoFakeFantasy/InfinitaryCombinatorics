@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.NullPromise
+import Formalizations.UniversalNull.PrefixBase
 
 /-! Reuse the forest over a prefix for a null mark. Fix an entire
 unused key to any symbol having full projection. A basic open in the

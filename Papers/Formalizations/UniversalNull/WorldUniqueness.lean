@@ -1,4 +1,4 @@
-import Formalizations.UniversalNull.NaturalCodes
+import Formalizations.UniversalNull.StandardWindows
 
 /-! A world carries no extra choice of points or measurable tests.
 Its structure determines the window family and the two null tests. -/

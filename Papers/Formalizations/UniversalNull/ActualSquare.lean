@@ -1,6 +1,8 @@
 import Formalizations.UniversalNull.RatedInput
 import Formalizations.UniversalNull.RatedSquare
 import Formalizations.UniversalNull.PanelSwap
+import Formalizations.UniversalNull.ChartSquare
+import Formalizations.UniversalNull.ColumnSquare
 
 /-! Construct all data needed by natural_lift directly from two random stages over a base arrow. -/
 noncomputable section

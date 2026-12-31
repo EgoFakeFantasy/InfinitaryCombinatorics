@@ -1,6 +1,7 @@
 import Formalizations.UniversalNull.AppendCompression
 import Formalizations.UniversalNull.FineMajority
 import Formalizations.UniversalNull.LaneShield
+import Formalizations.UniversalNull.CompressionLoss
 
 /-! Compression after adding a diagonally acted-on full random input.
 Choose the cylinder before the supported moves, then restore the deleted region. -/

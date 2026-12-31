@@ -1,4 +1,6 @@
 import Formalizations.UniversalNull.KeyPacking
+import Formalizations.UniversalNull.KeyBlockStep
+import Formalizations.UniversalNull.PackedColumns
 
 /-! Insert a new key in both the full and fixed representations. The same isomorphism carries columns, component actions, earlier sections and the prescribed second factor. -/
 noncomputable section

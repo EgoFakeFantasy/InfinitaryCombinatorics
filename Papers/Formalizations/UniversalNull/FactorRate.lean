@@ -1,5 +1,4 @@
-import Formalizations.UniversalNull.InputPrices
-import Formalizations.UniversalNull.FlatCharge
+import Formalizations.UniversalNull.PricedReopening
 
 /-! Choose the charge on the reopened random algebra for the given input, retaining all its masked integrals. -/
 noncomputable section

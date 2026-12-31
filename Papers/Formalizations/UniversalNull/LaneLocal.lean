@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.LaneUniform
+import Formalizations.UniversalNull.LaneCopy
 
 /-! One global selector depth suffices. On each selector cell all but
 boundedly many output addresses copy input bits. -/

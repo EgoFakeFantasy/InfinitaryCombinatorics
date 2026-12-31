@@ -1,5 +1,4 @@
 import Formalizations.UniversalNull.FlatOccurrence
-import Formalizations.UniversalNull.SectionMap
 
 noncomputable section
 namespace InfinitaryCombinatorics.Formalizations.UniversalNull.Preparation

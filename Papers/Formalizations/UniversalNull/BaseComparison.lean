@@ -1,5 +1,4 @@
 import Formalizations.UniversalNull.LiftTwoStep
-import Formalizations.UniversalNull.OldOpen
 import Formalizations.UniversalNull.SectionBase
 
 /-! The section comparison on old events commutes with the two base embeddings. The reverse order is obtained on complements. -/

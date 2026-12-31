@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.CoherentHistory
+import Formalizations.UniversalNull.PreparationLimit
 
 /-! Continuity transfers from incoming records to the actual chain.
 The resulting cone is a permissible new record at a limit. -/

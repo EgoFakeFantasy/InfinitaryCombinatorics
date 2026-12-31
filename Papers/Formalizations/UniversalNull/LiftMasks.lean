@@ -1,5 +1,6 @@
 import Formalizations.UniversalNull.CoreSquare
 import Formalizations.UniversalNull.BaseComparison
+import Formalizations.UniversalNull.CoreComposition
 
 /-! The comparison of old two-step events commutes with the constant random factor, for every measurable mask. -/
 noncomputable section

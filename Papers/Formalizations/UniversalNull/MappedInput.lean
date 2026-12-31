@@ -1,6 +1,5 @@
 import Formalizations.UniversalNull.FlatCharge
 import Formalizations.UniversalNull.StageColumnsSection
-import Formalizations.UniversalNull.SectionExtension
 
 /-! The projection of the joint random filter is the prescribed first generic. Evaluate all column names along that projection. -/
 noncomputable section

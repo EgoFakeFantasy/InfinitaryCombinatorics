@@ -1,5 +1,6 @@
 import Formalizations.UniversalNull.OneTop
-import Formalizations.UniversalNull.DiagramPayload
+import Formalizations.UniversalNull.DiagramMarks
+import Formalizations.UniversalNull.FaUnit
 
 /-! A single ordinal carries the support, the only active serial and its name at the initial condition. -/
 noncomputable section

@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.CoincidentColumns
+import Formalizations.UniversalNull.DoubleMasks
 
 /-! Swapping the independent inputs exchanges the masks and fixes the full ground regular open. -/
 noncomputable section

@@ -174,7 +174,6 @@ theorem IsPointwiseStrictExactUpperBound.localize
         exact hk.1
       exact this)
 
-
 /-! A finitely compatible family of coordinatewise comparison sets can be
     defeated in one ultrafilter-dual extension of the frame's ideal.  The
     compactness/Zorn construction lives in `IdealProduct`; here its fixed
@@ -357,9 +356,9 @@ theorem ReducedProductFrame.eventuallyLt_of_eventually_pointwiseStrict
       exact hi.1.2 hi.2)
   exact hProper.not_eventually_false hFalse
 
-namespace PointwiseStrictScale
-
 variable {F : ReducedProductFrame.{u, v}} {L : ScaleLength.{w}}
+
+namespace PointwiseStrictScale
 
 /-! A pointwise-strict cofinal scale over a proper ideal cannot have one
 common pointwise-strict upper bound. -/
@@ -423,8 +422,6 @@ def HasTrueCofinality
 
 namespace HasTrueCofinality
 
-variable {F : ReducedProductFrame.{u, v}} {L : ScaleLength.{w}}
-
 theorem hasScaleWitness
     (h : HasTrueCofinality F L) :
     HasScaleWitness F L :=
@@ -441,8 +438,6 @@ theorem cardinal_le_of_cofinalFamily
 end HasTrueCofinality
 
 namespace Scale
-
-variable {F : ReducedProductFrame.{u, v}} {L : ScaleLength.{w}}
 
 theorem eventuallyLe_of_lt
     (s : Scale F L)

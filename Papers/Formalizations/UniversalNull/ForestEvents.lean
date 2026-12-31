@@ -2,6 +2,7 @@ import Formalizations.UniversalNull.ForestSuprema
 import Mathlib.Order.Sublattice
 import Mathlib.Order.Filter.Germ.Basic
 import Mathlib.Order.CompleteBooleanAlgebra
+import Formalizations.UniversalNull.ForestZones
 
 /-! Measurable events modulo a filter, and the Boolean completion for forest sections. -/
 noncomputable section

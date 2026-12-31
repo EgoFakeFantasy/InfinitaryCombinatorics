@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.ChargedIntervals
+import Formalizations.UniversalNull.PreparationMeet
 
 /-! Stabilization for coherent increasing assignments. The common
 top after a play is charged, even if the charges chosen along the

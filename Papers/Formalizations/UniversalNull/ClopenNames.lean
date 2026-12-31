@@ -1,4 +1,4 @@
-import Formalizations.UniversalNull.IndexedRelations
+import Formalizations.UniversalNull.ArchivedSets
 
 /-! Clopen membership has a pointwise reading at every quotient
 point. In particular the names of two distinct clopens are separated

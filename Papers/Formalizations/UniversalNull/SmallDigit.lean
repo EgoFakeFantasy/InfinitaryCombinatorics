@@ -1,4 +1,6 @@
 import Formalizations.UniversalNull.RareTrial
+import Formalizations.UniversalNull.RandomResidualPanel
+import Formalizations.UniversalNull.FactorTrials
 
 /-! The strict random state has a uniform absolute continuity bound
 on every measurable event, using the actual internal modulus of the

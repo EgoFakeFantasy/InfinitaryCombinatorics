@@ -1,5 +1,4 @@
 import Formalizations.UniversalNull.PositiveCarrier
-import Formalizations.UniversalNull.Evaluation
 
 /-! Rules for an embedded column. Lower bounds on a column and its complements force exact agreement even for an incomplete evaluation. -/
 noncomputable section

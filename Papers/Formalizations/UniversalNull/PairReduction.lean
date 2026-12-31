@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.SharedSerial
+import Formalizations.UniversalNull.TagLift
 
 /-! Placed copies either have a simultaneous extension by tags or have an initial petal mark above every common tag. -/
 noncomputable section

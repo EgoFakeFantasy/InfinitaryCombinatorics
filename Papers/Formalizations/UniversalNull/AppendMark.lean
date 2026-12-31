@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.DiagramPayload
+import Formalizations.UniversalNull.PrintExtensions
 
 /-! Add a final mark over the old top, with the complete embedding prescribed before any positions are chosen. -/
 noncomputable section

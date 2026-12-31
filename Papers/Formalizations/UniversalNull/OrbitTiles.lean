@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.TileAction
+import Formalizations.UniversalNull.GridRebracket
 
 /-! A translate of the first coordinate can be made compatible below its fixed projection. Refine the second coordinate to restore the equality at the base. -/
 noncomputable section

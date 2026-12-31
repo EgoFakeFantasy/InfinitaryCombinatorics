@@ -1,5 +1,5 @@
-import Formalizations.UniversalNull.DrawPanel
 import Formalizations.UniversalNull.SampleExtension
+import Formalizations.UniversalNull.Coordinates
 
 /-! Dense conditions in the quotient carry a family of directed
 bases. Extend each base at once to the regular-open completion. -/

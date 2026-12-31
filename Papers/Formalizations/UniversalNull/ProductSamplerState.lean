@@ -1,5 +1,5 @@
-import Formalizations.UniversalNull.ProductSamplerFrame
 import Formalizations.UniversalNull.DataBoth
+import Formalizations.UniversalNull.SamplerRoot
 
 /-! The two existing identities determine the states on the common
 ground. This makes the product extensions of the states possible. -/

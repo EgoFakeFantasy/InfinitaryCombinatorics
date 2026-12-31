@@ -1,5 +1,5 @@
 import Formalizations.UniversalNull.DominatedPrices
-import Formalizations.UniversalNull.DynkinAlgebra
+import Formalizations.UniversalNull.VoteIndicator
 
 /-! Every restricted mean is dominated by the mass of its supporting event. -/
 noncomputable section

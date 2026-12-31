@@ -33,7 +33,6 @@ set_predicate Runs_d / runs_m (B S G I q r) in M :=
     entry_sat_l(r,b,S)⟫
 end
 
-section
 variable (J : kpair_convention_l.Interpretation M)
 set_predicate Old_d / old_m (A S z B) in M using J :=
   ⟪B ⊆ A ∧ (∀ D, D ⊆ B → ∀ s, BooleanZF.bsup_sat_l(A,S,D,s) → s ∈ B) ∧
@@ -49,7 +48,6 @@ set_predicate Extension_d / extension_m () bound in M using J :=
     (∀ d ∈ A, entry_sat_l(d,q,S) → entry_sat_l(d,v,S) → entry_sat_l(d,p,S)) →
     ∃ t, BooleanZF.meet_sat_d(A,S,r,v,t) ∧ ¬ Formula.satisfies_extensionalEq_iff_eq(t,z) ∧
       runs_sat_l(A,S,G,I,p,t)⟫
-end
 
 variable {A S z B G U I q r v u p t : M.Domain}
 
@@ -127,8 +125,6 @@ theoremₛ derives_extension : Derives ZFC extension := by
   let J := kpair_interpretation_l N z.1 (KP.exists_pair (ZF.modelsKP (ZFC.models_zf_l z)))
   exact fun f => (extension_sat_l J z.1 (⟨Fin.elim0,f⟩ : Env N 0)).mpr (extension_in_model z)
 
-section
-variable (J : kpair_convention_l.Interpretation M)
 set_predicate Works_d / works_m (B S z G T q) in M using J :=
   ⟪∃ I ∈ T, (∃ R, R ∈ I) ∧ ∃ r ∈ B, ¬ Formula.satisfies_extensionalEq_iff_eq(r,z) ∧
     runs_sat_l(B,S,G,I,q,r)⟫
@@ -143,7 +139,6 @@ set_predicate Preservation_d / preservation_m () bound in M using J :=
     ∀ d, BooleanZF.meet_sat_d(A,S,q,v,d) →
     ¬ Formula.satisfies_extensionalEq_iff_eq(d,z) → entry_sat_l(d,p,S) →
     Works_d(A,S,z,G,T,p)⟫
-end
 
 theoremₛ reverse_neg (alg : BooleanZF.Cba_d pairs A S z)
     {x y n l : M.Domain} (hx : M.mem x A) (hy : M.mem y A)

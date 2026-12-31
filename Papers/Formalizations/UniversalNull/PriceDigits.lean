@@ -1,5 +1,4 @@
-import Formalizations.UniversalNull.BorelPrice
-import Formalizations.UniversalNull.ReadRealSum
+import Formalizations.UniversalNull.RationalPrices
 
 /-! Choose the canonical integer part at each denominator. All
 comparisons use the strict rational cut of the outer price. -/

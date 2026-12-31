@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.LawAgreement
+import Formalizations.UniversalNull.BorelHulls
 
 /-! The absence of atoms also holds outside the countable trace.
 Compactness inside the model promotes pointwise small neighbourhoods

@@ -1,4 +1,5 @@
-import Formalizations.UniversalNull.TapeMotion
+import Formalizations.UniversalNull.KeyTapes
+import Formalizations.UniversalNull.OtherTracks
 
 /-! A closed algebra containing the single-coordinate tests contains the first factor of each binary split. -/
 noncomputable section

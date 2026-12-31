@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.PairedMasks
+import Formalizations.UniversalNull.PartColumn
 
 /-! Sample the two names on coupled panels. Each vote below a common marked event records both of the prescribed digits. -/
 noncomputable section

@@ -1,5 +1,6 @@
 import Formalizations.UniversalNull.PrincipalAgreement
 import Formalizations.UniversalNull.FloorHit
+import Formalizations.UniversalNull.ChangedReopening
 
 /-! Use one reopened algebra for all charges on the original Boolean algebra. Both names agree along its actual column map. -/
 noncomputable section

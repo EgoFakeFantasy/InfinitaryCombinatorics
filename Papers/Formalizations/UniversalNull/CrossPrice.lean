@@ -1,4 +1,6 @@
-import Formalizations.UniversalNull.BoxPrices
+import Formalizations.UniversalNull.PayoffTable
+import Formalizations.UniversalNull.NamedCharge
+import Formalizations.UniversalNull.BoxArrow
 
 /-! Equality of the two prices at possibly different events and in different algebras. -/
 noncomputable section
@@ -29,7 +31,7 @@ variable {α₀ β₀ γ₀ β₁ α₁ τ₀ τ₁ χ φ Ω : M.Domain}
 variable (alg : Cba_d pairs B S z) (tab : Pricing.Table_d M w A B T)
     (hx : M.mem x A) (n : Mesh Z hw)
 
-open Forest Insertion Samples.Disintegration
+open Forest Insertion
 variable (ord : Cond_order_d M D R D) (reg : Forest.Regular_d M D R B S z)
     (enum : Nat → M.Domain) (onto : Function.Surjective enum)
     (hb : M.mem b D) (top : ∀ p, M.mem p D → ent p b R)
@@ -51,14 +53,15 @@ local_alias "viewAlong" => NamedCompositeView Z (D := D) (V := R) b t j
 variable (bg : Cba_d pairs C L c) (nv : NamedCharge_d M w D R b C L c v)
     (back : Bh_d pairs B S z C L c k) (hp : M.mem p C) (test : BoxArrow_d pairs B C L k p i)
 
-variable (M : Structure.{u}) in
+variable (M)
 set_predicate CrossTest_d / crossTest_m (t v x y) bound in M :=
   ⟪∀ r s, entry_sat_l(x,r,t) → entry_sat_l(y,s,v) → valueEq_sat_l(r,s)⟫
 
-variable (M : Structure.{u}) in
 set_predicate CrossPrice_d / crossPrice_m (D R b t v x y) in M :=
   ⟪∃ a c, check_sat_l(b,x,a) ∧ check_sat_l(b,y,c) ∧
     force_all_anchor_sat_l[⟨crossTest_m,crossTest_m_freeClosed⟩] (rowₛ[t,v,a,c],D,R,D)⟫
+
+variable {M}
 
 def CrossAgreement (b t v x y : M.Domain) : Prop :=
   ∀ Γ, Generic_d M D R D Γ → ∀ e : M.Domain → (atD Γ).Domain, chkD Γ e →

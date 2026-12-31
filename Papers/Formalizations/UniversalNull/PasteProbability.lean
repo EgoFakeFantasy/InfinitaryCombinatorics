@@ -1,4 +1,6 @@
 import Formalizations.UniversalNull.CommonRates
+import Formalizations.UniversalNull.CarryPattern
+import Formalizations.UniversalNull.PatchProbability
 
 noncomputable section
 namespace InfinitaryCombinatorics.Formalizations.UniversalNull.Preparation

@@ -1,5 +1,3 @@
-import Formalizations.UniversalNull.SampleSupport
-import Formalizations.UniversalNull.CompatibleRead
 import Formalizations.UniversalNull.RandomClopens
 
 noncomputable section

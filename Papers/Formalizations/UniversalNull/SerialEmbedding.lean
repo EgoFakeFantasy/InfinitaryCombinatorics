@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.BooleanFibres
+import Formalizations.UniversalNull.StageValues
 
 noncomputable section
 namespace InfinitaryCombinatorics.Formalizations.UniversalNull.Preparation
@@ -23,7 +24,7 @@ open YesMetaZFC.SetTheory.Internal
 variable {μ ν ξ η α β γ δ ρ σ τ E₂ X₂ Y₂ K₀ K₁ K₂ A₁ A₂ : M.Domain}
 variable {e e₀ e₁ d₀ d₁ t₀ t₁ s₀ s₁ p₀ p₁ q₀ q₁ r₀ r₁ : M.Domain}
 variable (hw : M.IsOmega w) (py : pow P w)
-open Forest RandomInput Insertion
+open Forest Insertion
 variable {Φ Ψ Λ Φ' Ψ' Λ' Z₀ Z₁ : M.Domain}
 variable (inh : ∀ i, M.mem i I → ∃ x, M.mem x a ∧ ent i x J)
     (domain : ∀ p, M.mem p B ↔ ∃ i, M.mem i I ∧ ∃ x, M.mem x a ∧ ent i x J ∧ KPair_d M p i x)

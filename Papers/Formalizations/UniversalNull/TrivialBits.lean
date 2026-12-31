@@ -1,5 +1,4 @@
-import Formalizations.UniversalNull.OrdinaryIdeals
-import Formalizations.UniversalNull.IndexedSeparation
+import Formalizations.UniversalNull.ClopenNames
 
 /-! On the two-element algebra every bit sequence and every subset of
 Cantor space have a name, and all names are recovered exactly. -/

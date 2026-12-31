@@ -1,4 +1,5 @@
-import Formalizations.UniversalNull.InsertionPrefix
+import Formalizations.UniversalNull.DiagramStack
+import Formalizations.UniversalNull.PetalBase
 
 /-! The first mark of a nonempty petal exposes the whole earlier
 diagram at its lower endpoint. A lower cut need not have a strictly

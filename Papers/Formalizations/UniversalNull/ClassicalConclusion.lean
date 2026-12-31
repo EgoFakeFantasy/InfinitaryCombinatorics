@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.FamilyLift
+import Formalizations.UniversalNull.RigidWindows
 
 /-! Exact interpretation of the closed set-theory sentence, in both
 directions, on the two-element Boolean algebra. The reverse direction

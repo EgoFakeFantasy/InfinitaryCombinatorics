@@ -1,5 +1,4 @@
 import Formalizations.UniversalNull.MountForest
-import Formalizations.UniversalNull.SamplerDensity
 
 /-! Construction of one sampler for an arbitrary matrix of pairwise distinct names. The diagram hypotheses do not mention the matrix, its names or any measure test. -/
 noncomputable section

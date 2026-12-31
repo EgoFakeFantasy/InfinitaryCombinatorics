@@ -1,5 +1,6 @@
 import Formalizations.UniversalNull.FilledTree
 import Formalizations.UniversalNull.OpposingSection
+import Formalizations.UniversalNull.MassDecision
 
 /-! Below a tagged rectangle, keep the same section name and
 strengthen the forest until relative density is decided. -/

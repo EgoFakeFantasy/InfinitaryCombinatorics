@@ -1,4 +1,4 @@
-import Formalizations.UniversalNull.ZoneMeasure
+import Formalizations.UniversalNull.DiffuseBounds
 
 /-! Leave room for a positive compact complement even after
 removing one open level from each of countably many hulls. -/

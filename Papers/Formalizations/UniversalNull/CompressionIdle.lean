@@ -1,6 +1,5 @@
 import Formalizations.UniversalNull.AppendCompression
 import Formalizations.UniversalNull.FineMajority
-import Formalizations.UniversalNull.FixedInput
 
 /-! The group obtained by the fixed-input construction retains compression.
 The map on spatial labels is its ordinary composite with the old map. -/

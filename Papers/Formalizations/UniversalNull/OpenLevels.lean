@@ -1,4 +1,4 @@
-import Formalizations.UniversalNull.EncodedUnions
+import Formalizations.UniversalNull.MeasureName
 
 /-! A cover at one precision is a set of clopens containing the
 empty set and closed under binary unions. Every member of the set

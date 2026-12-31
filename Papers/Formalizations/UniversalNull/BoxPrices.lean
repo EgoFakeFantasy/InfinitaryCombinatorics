@@ -1,4 +1,6 @@
 import Formalizations.UniversalNull.PriceComposite
+import Formalizations.UniversalNull.ContinuousPull
+import Formalizations.UniversalNull.SqueezeNames
 
 /-! Restriction to a box preserves finite additivity, and preserves directed continuity on the complete side. -/
 noncomputable section
@@ -29,7 +31,7 @@ variable {α₀ β₀ γ₀ β₁ α₁ τ₀ τ₁ χ φ Ω : M.Domain}
 variable (alg : Cba_d pairs B S z) (tab : Pricing.Table_d M w A B T)
     (hx : M.mem x A) (n : Mesh Z hw)
 
-open Forest Insertion Samples.Disintegration
+open Forest Insertion
 variable (ord : Cond_order_d M D R D) (reg : Forest.Regular_d M D R B S z)
     (enum : Nat → M.Domain) (onto : Function.Surjective enum)
     (hb : M.mem b D) (top : ∀ p, M.mem p D → ent p b R)

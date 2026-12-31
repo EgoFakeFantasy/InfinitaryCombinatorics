@@ -1,5 +1,4 @@
 import Formalizations.UniversalNull.CountableSelection
-import Formalizations.UniversalNull.CaptureCriterion
 
 /-! An arbitrary join can be reduced locally to a countable subjoin.
 Stabilize the supremum of the inner approximations together. There

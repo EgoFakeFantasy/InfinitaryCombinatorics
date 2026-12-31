@@ -1,4 +1,4 @@
-import Formalizations.UniversalNull.MixDigits
+import Formalizations.UniversalNull.DiffuseBounds
 
 /-! At a digit keep its clopen only on the condition where its
 mass comparison succeeds. Otherwise the selected window is empty. -/

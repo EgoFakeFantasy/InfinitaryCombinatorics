@@ -1,4 +1,6 @@
 import Formalizations.UniversalNull.ProbabilityLanguage
+import Formalizations.UniversalNull.ResidualReading
+import Formalizations.UniversalNull.RationalNames
 
 /-! Read and write the rational comparison tables as sets of
 ordered pairs in the full name hierarchy. -/

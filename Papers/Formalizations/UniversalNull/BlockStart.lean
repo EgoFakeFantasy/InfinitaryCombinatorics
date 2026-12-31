@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.BlockTests
+import Formalizations.UniversalNull.KeyCapture
 
 /-! The singleton input gives the initial fixed image and both families of comparisons in the original random algebra. -/
 noncomputable section

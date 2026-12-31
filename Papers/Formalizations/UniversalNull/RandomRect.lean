@@ -32,15 +32,12 @@ section
 variable (M : Structure.{u})
 set_predicate InsideTree_d / insideTree_m (A w U s) in M :=
   ⟪s ∈ A ∧ ∀ x ∈ s, inTree_sat_l(w,U,x)⟫
-end
 
 def insideTree : UnarySchema 3 := {
   code := closedₛ insideTree_m (.bound 3) (.bound 2) (.bound 1) .newest }
 
 theorem insideClosed : insideTree.code.erase.FreeClosed := insideTree.code.closed
 
-section
-variable (M : Structure.{u})
 attribute [local simp] insideClosed in
 set_predicate Rect_d / rect_m (B R A k u p s) in M using (4 : Nat), insideTree.code.erase, insideClosed :=
   ⟪force_at_anchor_sat_l(rowₛ[s,u,k,A],B,R,B,p,B)⟫

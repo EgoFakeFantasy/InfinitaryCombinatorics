@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.PushedFit
+import Formalizations.UniversalNull.MergeTemplate
 
 /-! The support ranks, serials and mark rows can be packed together with any small diagram record. -/
 noncomputable section

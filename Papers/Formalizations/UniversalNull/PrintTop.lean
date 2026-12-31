@@ -1,5 +1,6 @@
 import Formalizations.UniversalNull.NumberTop
 import YesMetaZFC.SetTheory.HereditaryAlgebra
+import Formalizations.UniversalNull.LayoutArrows
 
 /-! Reindex an arbitrary small complete algebra on its positive elements. Every ordinal tag, including repeated names of the same element, is recovered exactly. -/
 noncomputable section

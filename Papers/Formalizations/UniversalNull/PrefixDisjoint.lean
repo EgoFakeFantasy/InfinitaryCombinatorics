@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.PrefixTargets
+import Formalizations.UniversalNull.PrefixStabilizer
 
 /-! Disjointness of sources and sufficiently deep target cylinders
 gives a simultaneous involution, without choosing a partition of a leftover set. -/

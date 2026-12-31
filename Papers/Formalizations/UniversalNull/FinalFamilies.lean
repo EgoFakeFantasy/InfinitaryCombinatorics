@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.IndexedSeparation
+import Formalizations.UniversalNull.InternalScale
 
 /-! Transfer the witnesses to one quotient model. The universal
 premise is evaluated on its entire Boolean truth value. This permits

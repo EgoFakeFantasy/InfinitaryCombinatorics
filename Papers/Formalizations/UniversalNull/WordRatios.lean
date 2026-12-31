@@ -1,4 +1,4 @@
-import Formalizations.UniversalNull.ExhaustiveProbability
+import Formalizations.UniversalNull.LevelCounts
 
 /-! The ratio of word counts is unchanged on every refinement. -/
 noncomputable section
@@ -22,7 +22,6 @@ local_alias "fin" => Finite_d pairs w
 local_alias "fn" => M.IsSetFunctionFromTo pairs
 open InfinitaryCombinatorics.Formalizations.UniversalNull.Samples
 open Mesh Birth
-open Samples.Disintegration
 open YesMetaZFC.SetTheory.Internal
 
 variable (hw : M.IsOmega w) (py : pow P w)

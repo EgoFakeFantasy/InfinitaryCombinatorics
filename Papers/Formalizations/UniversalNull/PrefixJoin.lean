@@ -1,5 +1,4 @@
 import Formalizations.UniversalNull.PrefixRandom
-import Formalizations.UniversalNull.Preservation
 
 /-! Transport the refinement join along a complete Boolean homomorphism.
 Only finite patterns from the model index the join. -/

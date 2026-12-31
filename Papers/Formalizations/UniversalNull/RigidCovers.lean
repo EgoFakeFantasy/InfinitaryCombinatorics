@@ -1,4 +1,6 @@
-import Formalizations.UniversalNull.RigidLaws
+import Formalizations.UniversalNull.PlainSubsets
+import Formalizations.UniversalNull.ScaleBudgets
+import Formalizations.UniversalNull.ScaleTranslation
 
 /-! The rows of an internal cover are tested only on genuine clopens.
 In the two-valued setting every external row can also be lifted. -/

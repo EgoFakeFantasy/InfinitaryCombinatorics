@@ -1,5 +1,4 @@
 import Formalizations.UniversalNull.SectionPair
-import Formalizations.UniversalNull.GenericBoolean
 
 /-! Two regular sections pointwise ordered in a complete Boolean algebra agree, since one projected generic cannot properly contain the other. -/
 noncomputable section

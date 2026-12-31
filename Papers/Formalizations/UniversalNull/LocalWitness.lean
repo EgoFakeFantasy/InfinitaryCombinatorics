@@ -1,5 +1,6 @@
 import Formalizations.UniversalNull.NameFamily
-import Formalizations.UniversalNull.EscapeSample
+import Formalizations.UniversalNull.BoundedReading
+import Formalizations.UniversalNull.EscapingCut
 
 /-! Pass from a family in the final completion to an escape name
 in a single small top. The original condition and the entire list

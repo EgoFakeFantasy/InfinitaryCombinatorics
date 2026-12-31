@@ -1,5 +1,6 @@
 import Formalizations.UniversalNull.PanelMarks
 import Formalizations.UniversalNull.CrossMarks
+import Formalizations.UniversalNull.PanelTransport
 
 /-! Test equality of named charges in every generic extension using only scalar comparisons on constant panels in the ground. -/
 noncomputable section

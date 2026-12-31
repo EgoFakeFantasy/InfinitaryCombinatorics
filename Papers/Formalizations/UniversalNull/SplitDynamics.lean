@@ -1,6 +1,4 @@
-import Formalizations.UniversalNull.DataBoth
-import Formalizations.UniversalNull.SplitExchange
-import Formalizations.UniversalNull.ProductFixedInputs
+import Formalizations.UniversalNull.SinglePin
 
 /-! The unit-coordinate action and the disjoint-sum reassociation.
 All maps are complete on arbitrary random events. -/

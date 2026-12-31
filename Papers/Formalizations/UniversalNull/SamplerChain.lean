@@ -1,5 +1,4 @@
-import Formalizations.UniversalNull.ChainProbability
-import Formalizations.UniversalNull.ChainFixedInputs
+import Formalizations.UniversalNull.ChainAction
 
 /-! A directed system of specified sampler maps. Correctness of the
 projection squares is derived from coherence of the quotient states. -/

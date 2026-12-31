@@ -2,7 +2,6 @@ import Formalizations.UniversalNull.AcceptedMeets
 import Formalizations.UniversalNull.RelativeStep
 import Formalizations.UniversalNull.FaStep
 import Formalizations.UniversalNull.FibreInside
-import Formalizations.UniversalNull.FibreRead
 
 /-! In the prefix extension, price the forest on precisely the surviving labels. Descend that price to the two-step projection. -/
 noncomputable section

@@ -1,5 +1,4 @@
 import Formalizations.UniversalNull.CompletionFace
-import Formalizations.UniversalNull.PositiveColumn
 
 /-! A commuting raw square gives the required path on the actual column of the completed forcing. -/
 noncomputable section

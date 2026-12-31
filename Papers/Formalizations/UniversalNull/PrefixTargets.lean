@@ -1,5 +1,5 @@
-import Formalizations.UniversalNull.PrefixStabilizer
 import FiniteSeparation
+import Formalizations.UniversalNull.PrefixMatching
 
 /-! A finite family of disjoint source cylinders and a tuple of
 points in the remainders of their respective cells. One threshold works

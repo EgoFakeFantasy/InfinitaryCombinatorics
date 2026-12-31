@@ -1,4 +1,4 @@
-import Formalizations.UniversalNull.MatrixValue
+import Formalizations.UniversalNull.DiagonalOldClopen
 
 /-! Agreement of the two ground maps on the internal naturals suffices
 for a sample read through the inserted stage. No external well-foundedness

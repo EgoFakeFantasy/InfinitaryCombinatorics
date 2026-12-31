@@ -1,4 +1,3 @@
-import Formalizations.UniversalNull.ProductReading
 import Formalizations.UniversalNull.SamplerData
 
 /-! A map over the common algebra induces a complete map on the actual

@@ -33,12 +33,11 @@ variable (M : Structure.{u}) in
 set_predicate Template_d / template_m (d θ E v h W) in M :=
   ⟪∃ p q t, kpair_sat_l(d,θ,p) ∧ kpair_sat_l(p,E,q) ∧ kpair_sat_l(q,v,t) ∧ kpair_sat_l(t,h,W)⟫
 
-variable (I₀ : kpair_convention_l.Interpretation M) in
+variable (I₀ : kpair_convention_l.Interpretation M)
 set_predicate Placed_d / placed_m (c u Λ i d X θ r E v h W) in M using I₀ :=
   ⟪(∃ b, kpair_sat_l(i,b,X) ∧ entry_sat_l(d,b,Λ)) ∧ X ⊆ c ∧ u ∈ X ∧
     template_sat_l(d,θ,E,v,h,W) ∧ or_subset_rank_sat_l(X,θ,r)⟫
 
-variable (I₀ : kpair_convention_l.Interpretation M) in
 set_predicate Layout_d / layout_m (c u Λ i) in M using I₀ :=
   ⟪∃ d X θ r E v h W, placed_sat_l(c,u,Λ,i,d,X,θ,r,E,v,h,W)⟫
 

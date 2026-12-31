@@ -1,6 +1,5 @@
 import Formalizations.UniversalNull.StageRoom
 import Formalizations.UniversalNull.PositiveCarrier
-import Formalizations.UniversalNull.Rectangles
 
 /-! A small set of representatives suffices for all inherited positive orders and all graphs between small carriers. -/
 noncomputable section

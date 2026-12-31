@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.GroveMesh
+import Formalizations.UniversalNull.PairGrid
 
 /-! The two-copy hypothesis forces simultaneous separation of every
 pair of different input branches on a residual set of forests. -/

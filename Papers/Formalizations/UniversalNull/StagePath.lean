@@ -1,4 +1,6 @@
 import Formalizations.UniversalNull.StageRange
+import Formalizations.UniversalNull.RangeFace
+import Formalizations.UniversalNull.StageColumnsSection
 
 /-! Use a stable random square over a cut as a map of actual subalgebras of the two ambient Boolean algebras. -/
 noncomputable section

@@ -1,5 +1,6 @@
 import Formalizations.UniversalNull.CompleteEqualizer
 import Formalizations.UniversalNull.InputColumns
+import Formalizations.UniversalNull.TrivialInput
 
 /-! A complete map out of a full random extension is determined by the old columns and the clopen tests. -/
 noncomputable section

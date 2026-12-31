@@ -1,4 +1,4 @@
-import Formalizations.UniversalNull.LocalSurvivors
+import Formalizations.UniversalNull.QuotientRatings
 
 noncomputable section
 namespace InfinitaryCombinatorics.Formalizations.UniversalNull.Preparation

@@ -1,7 +1,7 @@
-import Formalizations.UniversalNull.ObservationDensity
-import Formalizations.UniversalNull.InitialSampling
 import Formalizations.UniversalNull.InputNaturality
-import Formalizations.UniversalNull.ProductFixedInputs
+import Formalizations.UniversalNull.RandomCompression
+import Formalizations.UniversalNull.PresentationMaps
+import Formalizations.UniversalNull.ForestAtlas
 
 /-! Inverse images of arbitrary joint Borel sections under open maps.
 The section on each open component detects order in the whole extension. -/
@@ -21,7 +21,6 @@ variable {X Y Z : Type u} [TopologicalSpace X] [TopologicalSpace Y] [Topological
 open MeasurableSpace
 variable {Ω : Type} [MeasurableSpace Ω] [CountablyGenerated Ω]
     (μ : Measure Ω) [IsProbabilityMeasure μ]
-
 
 abbrev sections (X : Type u) [TopologicalSpace X] [MeasurableSpace X] [BorelSpace X] [BaireSpace X] :=
   onSpace (catIso X) μ
@@ -84,22 +83,18 @@ theorem Atlas.joint_le (v w : Extension μ (CatBA (Atlas C)))
   rw [InfHomClass.map_inf,map_compl',← disjoint_iff,disjoint_compl_right_iff]
   exact h i
 
+variable (μ)
 
-
-variable (μ) in
 theorem catJoint_empty {E : Set (X × Ω)} (m : MeasurableSet E) (h : ∀ x, x ∉ E) :
     catJoint μ m = ⊥ := by
   obtain rfl := Set.eq_empty_iff_forall_notMem.mpr h
   exact (sections μ X).injective ((joint_val μ _).trans (BotHomClass.map_bot _).symm)
 
-variable (μ) in
 theorem catJoint_eq {E F : Set (X × Ω)} (m : MeasurableSet E) (n : MeasurableSet F) (e : E = F) :
     catJoint μ m = catJoint μ n := by subst F; rfl
 
-variable (μ) in
 theorem catJoint_inter {E F : Set (X × Ω)} (m : MeasurableSet E) (n : MeasurableSet F) :
     catJoint μ (m.inter n) = catJoint μ m ⊓ catJoint μ n :=
   InfHomClass.map_inf (sections μ X).symm (event _ E m) (event _ F n)
-
 
 end InfinitaryCombinatorics.Formalizations.UniversalNull.ConcreteForest.RandomColumn

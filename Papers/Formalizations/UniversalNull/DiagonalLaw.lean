@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.DiagonalProduct
+import Formalizations.UniversalNull.DiagonalAction
 
 /-! The Boolean actions compose on the entire two-step completion. This
 uses arbitrary matched conditions, without a density claim for old boxes. -/

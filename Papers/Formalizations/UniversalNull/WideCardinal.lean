@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.WideOrder
+import Formalizations.UniversalNull.AlgebraColours
 
 /-! The successor of a suitable power set suffices. No cardinal
 arithmetic hypothesis is imposed on the ground model. -/

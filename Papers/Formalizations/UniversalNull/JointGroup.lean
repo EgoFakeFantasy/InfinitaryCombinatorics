@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.JointMotion
+import Formalizations.UniversalNull.DiagonalEvent
 
 /-! Countable simultaneous action and its two restrictions. -/
 noncomputable section

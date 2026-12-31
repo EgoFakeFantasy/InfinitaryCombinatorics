@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.ScaleLanguage
+import Formalizations.UniversalNull.InternalWindows
 
 /-! Canonical names for the order, addition graph, and dyadic
 precisions. Every graph is an ordinary set in the Boolean model. -/

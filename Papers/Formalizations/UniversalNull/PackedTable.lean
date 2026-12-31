@@ -1,5 +1,4 @@
-import Formalizations.UniversalNull.PackPositive
-import Formalizations.UniversalNull.StageNormal
+import Formalizations.UniversalNull.PairedInputs
 
 /-! The value of a packed clopen is the internal supremum of the corresponding two-stage rectangles. -/
 noncomputable section

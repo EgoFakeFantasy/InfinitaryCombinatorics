@@ -1,6 +1,5 @@
-import Formalizations.UniversalNull.VaryingOccurrence
-import Formalizations.UniversalNull.WeakRecompletion
-import Formalizations.UniversalNull.ChargeInjection
+import Formalizations.UniversalNull.ExhaustiveProbability
+import Formalizations.UniversalNull.CoreMeasure
 
 /-! The canonical finite Boolean map between two random completions starts with the old graph of all measurable representatives. Reopening by closed cores is independent of the representative. -/
 noncomputable section

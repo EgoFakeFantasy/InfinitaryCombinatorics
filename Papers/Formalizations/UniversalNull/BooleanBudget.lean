@@ -1,5 +1,5 @@
-import Formalizations.UniversalNull.SmallCompletion
-import Formalizations.UniversalNull.ClosedAlgebra
+import YesMetaZFC.SetTheory.Boolean.CompleteSyntax
+import Formalizations.UniversalNull.SmallSubsets
 
 /-! In one step close a small family under all its countable suprema, binary meets and complements. CH is needed for the first bound. -/
 noncomputable section
@@ -25,8 +25,7 @@ open YesMetaZFC.SetTheory.Internal
 variable {μ ν ξ η α β γ δ ρ σ τ E₂ X₂ Y₂ K₀ K₁ K₂ A₁ A₂ : M.Domain}
 variable {e e₀ e₁ d₀ d₁ t₀ t₁ s₀ s₁ p₀ p₁ q₀ q₁ r₀ r₁ : M.Domain}
 variable (hw : M.IsOmega w) (py : pow P w)
-open Forest Insertion Samples BooleanZF Compression Support
-open RandomInput
+open BooleanZF
 variable (alg : Cba_d pairs B S z) (cc : Ccc_d M pairs w B S z)
     (ia : M.IsInfiniteCardinal pairs w a) (sa : Ground.Level_d pairs w a)
     (reg : M.IsRegularCardinal pairs a)

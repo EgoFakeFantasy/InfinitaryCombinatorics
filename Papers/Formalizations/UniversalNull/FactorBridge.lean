@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.InsideExtension
+import Formalizations.UniversalNull.OccurrenceName
 
 /-! Factor a generic for the regular-open completion through the original
 two-step filter and locate the second generic in the *same* extension. -/

@@ -1,7 +1,6 @@
 import Formalizations.UniversalNull.LiftMeets
 import Formalizations.UniversalNull.FailureMajority
 import Formalizations.UniversalNull.RandomSwap
-import Formalizations.UniversalNull.StageColumnsSection
 
 /-! A positive limsup follows by testing the directed family of tail
 failures on one box. The swap restores the requested order of the two inputs. -/

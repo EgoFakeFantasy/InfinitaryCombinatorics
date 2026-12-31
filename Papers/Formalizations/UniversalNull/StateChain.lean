@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.StateLevels
+import Formalizations.UniversalNull.StateSummand
 
 /-! Only successive squares are required to extend states. At nonzero limits the upper union is dense. Coherence makes every tail dense too. -/
 noncomputable section

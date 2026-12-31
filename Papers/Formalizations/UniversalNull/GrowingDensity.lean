@@ -1,4 +1,4 @@
-import Formalizations.UniversalNull.GrowingCompatible
+import Formalizations.UniversalNull.GrowingArrows
 
 /-! Explicit density in the top and the local algebras. These are
 the continuity conditions one needs when using a limit as the next

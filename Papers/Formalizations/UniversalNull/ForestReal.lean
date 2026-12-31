@@ -1,5 +1,6 @@
 import Formalizations.UniversalNull.RealSeparation
 import Formalizations.UniversalNull.Transport
+import Formalizations.UniversalNull.TableDecisions
 
 /-! Continuous Cantor-valued sample names. For a name splitting below
 every condition we obtain simultaneous injectivity on all inputs in a

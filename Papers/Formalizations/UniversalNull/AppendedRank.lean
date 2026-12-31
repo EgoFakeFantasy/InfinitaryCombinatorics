@@ -29,7 +29,7 @@ variable (oc : M.IsOrdinal c) (sk : M.IsCardinalSuccessor pairs k a)
 variable {F₀ F₁ N₀ N₁ R₀ R₁ D₀ D₁ H₀ H₁ h₀ h₁ v₀ v₁ : M.Domain}
 variable (col : M.IsSetInjectionFromTo pairs Λ D k)
 variable (idx : ∀ i, M.mem i I ↔ Layout_d pairs c u Λ i)
-open Forest RandomInput Insertion Samples
+open Forest Insertion Samples
 variable (ia : M.IsInfiniteCardinal pairs w a) (sc : M.IsCardinalSuccessor pairs c k)
     (sub : M.MemberSubset X c) (xs : card X a)
 variable (ob : M.IsOrdinal β) (xb : M.MemberSubset X β)

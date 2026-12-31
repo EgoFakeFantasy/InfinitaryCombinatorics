@@ -1,5 +1,4 @@
 import Formalizations.UniversalNull.FactorRate
-import Formalizations.UniversalNull.SectionChoice
 
 /-! Select one witness name at the top condition. The rate formula has five name parameters and twenty ground parameters. -/
 noncomputable section

@@ -1,4 +1,6 @@
 import Formalizations.UniversalNull.FairProduct
+import Formalizations.UniversalNull.UniversalUnions
+import Formalizations.UniversalNull.OrdinaryUnion
 
 /-! The two witnesses in a single explicit forcing completion.
 The index set is the ground continuum, with no requirement that

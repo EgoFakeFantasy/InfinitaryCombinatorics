@@ -1,5 +1,4 @@
 import Formalizations.UniversalNull.DirectedPrices
-import Formalizations.UniversalNull.SectionMap
 import Formalizations.UniversalNull.SectionSup
 import Formalizations.UniversalNull.ExhaustiveContinuity
 

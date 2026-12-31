@@ -1,5 +1,5 @@
-import Formalizations.UniversalNull.LegMotion
 import Formalizations.UniversalNull.PositivePresentation
+import Formalizations.UniversalNull.AdjointSection
 
 /-! A positive trace on a complete stage has a largest member. This member is fixed by every stage automorphism that preserves the trace. -/
 noncomputable section

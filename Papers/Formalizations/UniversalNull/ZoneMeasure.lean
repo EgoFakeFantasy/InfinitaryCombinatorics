@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.DiffuseBounds
+import Formalizations.UniversalNull.BoundedReading
 
 /-! Pull a terminal Stone point back on a preparation zone.
 Residual statements pull back even though the local map takes

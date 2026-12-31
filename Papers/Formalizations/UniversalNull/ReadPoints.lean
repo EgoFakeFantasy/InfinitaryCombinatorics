@@ -1,5 +1,4 @@
 import Formalizations.UniversalNull.ReadOperations
-import Formalizations.UniversalNull.CompactTruth
 
 /-! Arbitrary real names, countable trees, and their actual Boolean
 membership values can be read in one small top. -/

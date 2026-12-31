@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.MarkedScale
+import Formalizations.UniversalNull.ChangeControl
 
 /-! One positive mark below the chart range yields one scale working simultaneously at all intersecting marks of the transformed event. -/
 noncomputable section

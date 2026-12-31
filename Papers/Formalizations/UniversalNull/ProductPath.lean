@@ -1,5 +1,6 @@
-import Formalizations.UniversalNull.FlatCommutation
-import Formalizations.UniversalNull.RebracketMotion
+import Formalizations.UniversalNull.GridMotion
+import Formalizations.UniversalNull.StateSquare
+import Formalizations.UniversalNull.FlatColumns
 
 /-! The same product path transports states, and its coordinate description intertwines any compatible pair motions. -/
 noncomputable section

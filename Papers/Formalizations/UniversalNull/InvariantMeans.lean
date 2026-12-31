@@ -1,4 +1,5 @@
-import Formalizations.UniversalNull.PanelTransport
+import Formalizations.UniversalNull.PullIntegral
+import Formalizations.UniversalNull.PriceAgreement
 
 /-! Invariance of the name implies invariance of every ground mean taken on the same panel. -/
 noncomputable section

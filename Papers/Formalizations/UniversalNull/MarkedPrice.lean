@@ -1,7 +1,7 @@
 import Formalizations.UniversalNull.ActualTable
 import Formalizations.UniversalNull.CheckedMarks
-import Formalizations.UniversalNull.CoveredDigit
-import Formalizations.UniversalNull.ChangeControl
+import Formalizations.UniversalNull.ReadActual
+import Formalizations.UniversalNull.InputChange
 
 /-! A ground mark hit by the base generic measures the actual section for the full random algebra. -/
 noncomputable section

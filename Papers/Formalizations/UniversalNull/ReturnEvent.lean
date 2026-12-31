@@ -1,6 +1,5 @@
 import Formalizations.UniversalNull.RegionalBound
-import Formalizations.UniversalNull.InputMotion
-import Formalizations.UniversalNull.RandomFunctor
+import Formalizations.UniversalNull.ThinRegion
 
 /-! A single-region form of compression. The limsup is a joint Borel
 event, with a common level and move for all the target points. -/

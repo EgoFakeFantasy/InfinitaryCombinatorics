@@ -1,4 +1,6 @@
-import Formalizations.UniversalNull.SectionJoin
+import Formalizations.UniversalNull.CorrectSquare
+import Formalizations.UniversalNull.ConditionalName
+import Formalizations.UniversalNull.FiberRegular
 
 /-! Cylinders become zero or one in the fibre. A supported event
 has a nonempty section by genericity below its projected value. -/
@@ -23,7 +25,6 @@ local_alias "fin" => Finite_d pairs w
 local_alias "fn" => M.IsSetFunctionFromTo pairs
 open InfinitaryCombinatorics.Formalizations.UniversalNull.Samples
 open Mesh Birth
-open Samples.Disintegration
 open YesMetaZFC.SetTheory.Internal
 open Forest Insertion Samples.Pricing
 variable (ord : Cond_order_d M B R B) (step : Two_step_d M B R B b A T W C S)

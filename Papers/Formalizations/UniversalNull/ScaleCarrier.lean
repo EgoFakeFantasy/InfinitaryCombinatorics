@@ -1,5 +1,4 @@
-import Formalizations.UniversalNull.UnitFractions
-import Formalizations.UniversalNull.FiniteRows
+import Formalizations.UniversalNull.StandardWorld
 
 /-! Decode an arbitrary witness of the scale axioms in a model with
 standard natural numbers. The carrier and both operations come from that witness. -/

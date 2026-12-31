@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.PathQuotients
+import Formalizations.UniversalNull.SamplerActivation
 
 /-! A path endpoint above a mark. Insertion uses the presentation
 (star H) ×_U A at every endpoint, with actual full random sections. -/

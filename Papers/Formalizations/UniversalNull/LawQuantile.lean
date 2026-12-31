@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.CutMass
+import Formalizations.UniversalNull.CutPoint
 
 /-! An internal quantile map between two atomless laws. The endpoint case assigns the full cut to every source point, even at total mass one. -/
 noncomputable section
