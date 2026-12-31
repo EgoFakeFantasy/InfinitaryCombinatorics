@@ -16,11 +16,11 @@ namespace InfinitaryCombinatorics.PCF
 open Cardinal Set PcfProject
 universe u
 
-section TracePlateau
+variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}} {i : Point δ}
+  {C E T : Set (Point δ)} {U : Ideal (Point δ)} {B : Cardinal.{u} → Set (Point δ × ℕ)}
+  {d : ℕ}
 
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i : Point δ} {C E T : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {d : ℕ}
+section TracePlateau
 
 /-- A stationary trace on which the late finite addresses fall
 into their own terminal generator, uniformly in the site. -/
@@ -71,10 +71,6 @@ theorem TracePlateau.restrict (h : TracePlateau k μ B E d)
 end TracePlateau
 
 section TraceReflection
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i : Point δ} {C E T : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {d : ℕ}
 
 /-- A stationary supply of intermediate cuts suffices. The target
 cut may lie outside C; even the source j need not pass a packet test. -/
@@ -127,10 +123,6 @@ theorem stationary_packet_reflection
 end TraceReflection
 
 section TraceTransfer
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i : Point δ} {C E T : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {d : ℕ}
 
 theorem TracePlateau.transfer (h : TracePlateau k μ B C d)
     (hm : μ.IsSingular) (hd : δ.IsRegular) (hu : ℵ₀ < δ)
@@ -198,10 +190,6 @@ end TraceTransfer
 
 section TraceEscapes
 
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i : Point δ} {C E T : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {d : ℕ}
-
 /-- At every site of this stationary set of cuts the finite-row
 escapes occur at arbitrarily large heights on the same trace E. -/
 theorem TracePlateau.stationary_escapes (h : TracePlateau k μ B E d)
@@ -262,9 +250,6 @@ end TraceEscapes
 
 section TraceLimit
 
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i : Point δ} {C E T : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {d : ℕ}
 variable {A : ℕ → Ideal (Point δ)}
 
 theorem EscapingLaws.proper (h : EscapingLaws k E i d A) :
@@ -319,10 +304,6 @@ theorem TracePlateau.terminal_limit (h : TracePlateau k μ B E d)
 end TraceLimit
 
 section StationaryTailClub
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i : Point δ} {C E T : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {d : ℕ}
 
 /-- A sequence of actual finite-row jumps, together with control
 of every site-law extension of its cofinite lower limit. -/

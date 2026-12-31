@@ -12,8 +12,18 @@ horizontal Fubini product with the given ultrafilter on the heights.
 namespace InfinitaryCombinatorics.PCF
 open Cardinal Set PcfProject
 universe u
-variable {I : Type u} {U : Ideal I} {D : Ideal ℕ} {W : Ideal (I × ℕ)}
-  {P : I → ℕ → Prop}
+
+section
+
+variable {I : Type u}
+
+section
+
+variable {U : Ideal I}
+
+section
+
+variable {D : Ideal ℕ} {W : Ideal (I × ℕ)} {P : I → ℕ → Prop}
 
 /-- A joint law at arbitrarily late levels, even relative to
 the horizontal coordinate. -/
@@ -111,10 +121,10 @@ theorem recurrentAlong_iff (hu : U.IsUltrafilterDual) (hd : D.IsUltrafilterDual)
   exact hle _ ⟨univ,hall,U.eventually_of_forall fun _ =>
     ⟨0,fun _ _ _ hp hn => hn hp⟩⟩
 
-end InfinitaryCombinatorics.PCF
+end
 
 /-!
-# A graph coupling when the first marginal is countably supported
+## A graph coupling when the first marginal is countably supported
 
 Disjoint cofinal subtraces can be chosen at countably many sites.
 This produces a height ultrafilter, not in general the one specified
@@ -122,10 +132,9 @@ in advance. Every original site test is then exactly recoverable
 by projection from the heights.
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-variable {I : Type u} {U : Ideal I} {A : Set I} {H : I → Set ℕ}
+section
+
+variable {A : Set I} {H : I → Set ℕ}
 
 /-- Assign disjoint witnesses without replacing any of the
 prescribed cofinal sets by a common subsequence. -/
@@ -215,10 +224,12 @@ theorem countable_of_pushforward_nat {D : Ideal ℕ} {r : ℕ → I}
   rw [← hr]
   exact D.eventually_of_forall fun n => mem_range_self n
 
-end InfinitaryCombinatorics.PCF
+end
+
+end
 
 /-!
-# Two products over the same ultrafilter on sites and heights
+## Two products over the same ultrafilter on sites and heights
 
 A scale on the horizontal trace transfers simultaneously to the
 original positive rows and to the compressed rows. In particular,
@@ -226,13 +237,14 @@ even if the replacements are strictly larger, the two true
 cofinalities still coincide for this very coupling.
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-variable {I : Type u} {k : I → Cardinal.{u}} {τ : Cardinal.{u}}
-  {C : Set I} {B : Cardinal.{u} → Set (I × ℕ)}
-  {F : ℕ → Set I} {p : I → ℕ → I} {U : Ideal I}
-  {D : Ideal ℕ} {W : Ideal (I × ℕ)}
+section
+
+variable {k : I → Cardinal.{u}} {τ : Cardinal.{u}}
+
+section
+
+variable {C : Set I} {B : Cardinal.{u} → Set (I × ℕ)} {F : ℕ → Set I} {p : I → ℕ → I}
+  {U : Ideal I} {D : Ideal ℕ} {W : Ideal (I × ℕ)}
 
 /-- Coordinate pullback after applying a horizontal slalom. The
 progressiveness requirement here concerns the possibly repeated
@@ -290,23 +302,26 @@ theorem FinitePacketMap.coupled_tcf (h : FinitePacketMap k C τ B F p)
   have ho := rowTail_tcf hk hp hw hB hu ht he hh
   exact hj.tcf ha hpr ho.1 ho.2
 
-end InfinitaryCombinatorics.PCF
+end
 
 /-!
-# Couple a prescribed horizontal witness with a prescribed height law
+## Couple a prescribed horizontal witness with a prescribed height law
 
 Each height ultrafilter is chosen *after* the cut. No countable
 completeness of the horizontal witness is assumed. The joint witness
 need not be a product of its two projections.
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-variable {I : Type u} {k : I → Cardinal.{u}} {τ χ : Cardinal.{u}}
-  {C : Set I} {B : Cardinal.{u} → Set (I × ℕ)}
-  {F : ℕ → Set I} {p : I → ℕ → I} {U : Ideal I}
-  {R : Set ℕ} {D : Ideal ℕ} {W : Ideal (I × ℕ)}
+section
+
+variable {χ : Cardinal.{u}} {C : Set I} {B : Cardinal.{u} → Set (I × ℕ)} {F : ℕ → Set I}
+  {p : I → ℕ → I} {U : Ideal I} {R : Set ℕ} {D : Ideal ℕ}
+
+section
+
+variable {W : Ideal (I × ℕ)}
+
+section
 
 theorem RecurrentPacket.along (h : RecurrentPacket k p U R χ)
     (hd : D.IsProper) (he : D.Eventually (· ∈ R)) (htail : ∀ m, D.Eventually fun n => m ≤ n) :
@@ -386,23 +401,15 @@ theorem CoupledPacket.ordered (h : CoupledPacket k F p U D χ τ W)
       (hB.generates _).small _ ho)
   exact hg.le_iff_le.mp ((finStep_strictMono_base _).le_iff_le.mp hi)
 
-end InfinitaryCombinatorics.PCF
+end
 
 /-!
-# When a single choice per height suffices
+## When a single choice per height suffices
 
 The condition tests every large set of heights before using the
 horizontal ultrafilter. A finite union of graphs already suffices,
 but a union of finite sections of unbounded size is not substituted.
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-variable {I : Type u} {k : I → Cardinal.{u}} {τ χ : Cardinal.{u}}
-  {C : Set I} {B : Cardinal.{u} → Set (I × ℕ)}
-  {F : ℕ → Set I} {p : I → ℕ → I} {U : Ideal I}
-  {R : Set ℕ} {D : Ideal ℕ} {W : Ideal (I × ℕ)}
 
 /-- Projection on one prescribed graph at the same finite height.
 The image ideal rather than a relabelling of the cardinal universe
@@ -478,23 +485,15 @@ theorem UniformPacketCut.selector_iff (h : UniformPacketCut k p U R χ)
   exact (hj.ultra.small_iff_not_eventually _).mp hsm
     (W.eventually_mono hz fun _ hx => hx.2)
 
-end InfinitaryCombinatorics.PCF
+end
 
 /-!
-# The alternative to a selector over the prescribed height ultrafilter
+## The alternative to a selector over the prescribed height ultrafilter
 
 Failure of a suitable graph forces escape from every prescribed
 bounded list on a large set of heights. This is a statement before
 choosing any particular coupling.
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-variable {I : Type u} {k : I → Cardinal.{u}} {τ χ : Cardinal.{u}}
-  {C : Set I} {B : Cardinal.{u} → Set (I × ℕ)}
-  {F : ℕ → Set I} {p : I → ℕ → I} {U : Ideal I}
-  {R : Set ℕ} {D : Ideal ℕ}
 
 /-- The avoidance is uniform in every fixed finite list. The
 cutoff may depend on the horizontal site. -/
@@ -564,24 +563,14 @@ theorem UniformPacketCut.project_or_escape (h : UniformPacketCut k p U R χ)
     (not_not.mp (mt (selectorEscape_iff hu).mpr ha))
   exact Or.inl ⟨W,hj,q,hq,hj.project hk hp q hq⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Exact graph lifting over every thinning of the chosen heights
+## Exact graph lifting over every thinning of the chosen heights
 
 For a countably supported horizontal witness there is no need for a
 uniform bound on list lengths. We may choose the height ultrafilter
 within any common cofinal thinning, obtaining both the original and
 the replacement coordinate from a single height.
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-variable {I : Type u} {k : I → Cardinal.{u}} {τ χ : Cardinal.{u}}
-  {C : Set I} {B : Cardinal.{u} → Set (I × ℕ)}
-  {F : ℕ → Set I} {p : I → ℕ → I} {U : Ideal I}
-  {R : Set ℕ} {D : Ideal ℕ}
 
 /-- The exact same pair of products as on a coupling, with both
 sites obtained deterministically from a single natural number. -/
@@ -631,10 +620,14 @@ theorem GraphPacket.read {r : ℕ → I} (h : GraphPacket k F p U D χ τ r)
       (D.pushforward fun n => (p (r n) n,n+1))) (length τ) :=
   ⟨h.2.2.above,h.2.2.project hk hp (fun n => p (r n) n) (D.eventually_of_forall fun _ => rfl)⟩
 
-end InfinitaryCombinatorics.PCF
+end
+
+end
+
+end
 
 /-!
-# An obstruction involving two prescribed marginals
+## An obstruction involving two prescribed marginals
 
 The height ultrafilter can be prescribed independently after fixing
 the recurrent cut. For countable support, including all cuts below
@@ -642,9 +635,8 @@ the recurrent cut. For countable support, including all cuts below
 This does not assume the tcf of an arbitrary initial segment.
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
+section
+
 variable {δ μ : Cardinal.{u}} {b : Point δ → Cardinal.{u}}
 
 /-- The order of choices is club, bad label, finite sets and map;
@@ -688,5 +680,7 @@ theorem FiniteRowClub.coupling_of_failure (hf : FiniteRowClub b μ)
   have ha := hj.toSlalomCoupling.slalom (P := fun i n => n ∈ R → j < p i n) (hgt j hjt)
   rw [← hj.right] at hr
   exact W.eventually_mono (W.eventually_and ha hr) fun _ hz => hz.1 hz.2
+
+end
 
 end InfinitaryCombinatorics.PCF

@@ -12,12 +12,11 @@ namespace InfinitaryCombinatorics.PCF
 open Cardinal Set PcfProject
 universe u
 
-section TailJumpForcing
+variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}} {i j : Point δ}
+  {C : Set (Point δ)} {U : Ideal (Point δ)} {B : Cardinal.{u} → Set (Point δ × ℕ)}
+  {d m n : ℕ} {D : Set (Point δ)}
 
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j ε : Point δ} {C E T : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {d m n w : ℕ}
-  {S : ℕ → Set (Point δ)} {p q : ℕ → ℕ} {A R D X : Set (Point δ)} {γ : Cardinal.{u}}
+section TailJumpForcing
 
 theorem RowAnchor.jump (h : RowAnchor μ B j U)
     (hk : ∀ j, ℵ₀ ≤ k j) (hp : ∀ j, #(Point δ) < k j)
@@ -53,11 +52,6 @@ def FullRowsOn (k : Point δ → Cardinal.{u}) (U : Ideal (Point δ))
 end TailJumpForcing
 
 section PureAnchorEscape
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j ε : Point δ} {C E T : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {d m n w : ℕ}
-  {S : ℕ → Set (Point δ)} {p q : ℕ → ℕ} {A R D X : Set (Point δ)} {γ : Cardinal.{u}}
 
 theorem RowAnchor.all_late (h : RowAnchor μ B j U)
     (hk : ∀ j, ℵ₀ ≤ k j) (hp : ∀ j, #(Point δ) < k j)
@@ -106,11 +100,6 @@ theorem missing_anchor_of_jump (hk : ∀ j, ℵ₀ ≤ k j) (hp : ∀ j, #(Point
 end PureAnchorEscape
 
 section StationaryFullRows
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j ε : Point δ} {C E T : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {d m n w : ℕ}
-  {S : ℕ → Set (Point δ)} {p q : ℕ → ℕ} {A R D X : Set (Point δ)} {γ : Cardinal.{u}}
 
 theorem TracePlateau.stationary_full_rows (hC : TracePlateau k μ B C d)
     (hf : FiniteRowClub k μ) (hm : μ.IsSingular) (hd : δ.IsRegular) (hu : ℵ₀ < δ)
@@ -171,11 +160,6 @@ theorem TracePlateau.stationary_full_rows (hC : TracePlateau k μ B C d)
 end StationaryFullRows
 
 section FullRowTransfer
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j ε : Point δ} {C E T : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {d m n w : ℕ}
-  {S : ℕ → Set (Point δ)} {p q : ℕ → ℕ} {A R D X : Set (Point δ)} {γ : Cardinal.{u}}
 
 theorem FiniteRowClub.stationary_full_rows (hf : FiniteRowClub k μ)
     (hm : μ.IsSingular) (hd : δ.IsRegular) (hu : ℵ₀ < δ)

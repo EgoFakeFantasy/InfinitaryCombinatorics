@@ -11,15 +11,16 @@ namespace InfinitaryCombinatorics.PCF
 open Cardinal Set PcfProject
 universe u
 
-section RawCutStripe
+variable {δ μ τ ν : Cardinal.{u}}
 
-variable {δ μ τ ν κ : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j : Point δ} {E Q T S C : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {n m : ℕ} {D : Set (Iio i)} {I : Type u} {K : Ideal I} {e : I → Point δ} {v : I → ℕ}
-  {F : Cardinal.{u} → Cardinal.{u}}
-  {A H : Set (Point δ)} {g : Point δ → Point δ} {w : Point κ → Point δ}
+section
+
+variable {κ : Cardinal.{u}} {k : Point δ → Cardinal.{u}} {i j : Point δ}
+  {S C : Set (Point δ)} {U : Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
+  {n m : ℕ} {D : Set (Iio i)} {I : Type u} {K : Ideal I} {v : I → ℕ} {w : Point κ → Point δ}
   {d : ℕ} {X Y : Set (Point δ)} {l : Point δ} {r : I → Point δ × ℕ}
+
+section RawCutStripe
 
 /-- On X all late original positive rows and the terminal row avoid
 every local row test of i. Each retained pair stays inside the
@@ -45,14 +46,6 @@ theorem RawCutStripe.pairs (p : RawCutStripe k G i X d) (h : CutRowData k μ G C
 end RawCutStripe
 
 section RawCutSource
-
-variable {δ μ τ ν κ : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j : Point δ} {E Q T S C : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {n m : ℕ} {D : Set (Iio i)} {I : Type u} {K : Ideal I} {e : I → Point δ} {v : I → ℕ}
-  {F : Cardinal.{u} → Cardinal.{u}}
-  {A H : Set (Point δ)} {g : Point δ → Point δ} {w : Point κ → Point δ}
-  {d : ℕ} {X Y : Set (Point δ)} {l : Point δ} {r : I → Point δ × ℕ}
 
 /-- We do not assert that X belongs to U. The output is cofinal, and
 can be placed inside any one preassigned U-large set. -/
@@ -91,14 +84,6 @@ end RawCutSource
 
 section RawArrayFloor
 
-variable {δ μ τ ν κ : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j : Point δ} {E Q T S C : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {n m : ℕ} {D : Set (Iio i)} {I : Type u} {K : Ideal I} {e : I → Point δ} {v : I → ℕ}
-  {F : Cardinal.{u} → Cardinal.{u}}
-  {A H : Set (Point δ)} {g : Point δ → Point δ} {w : Point κ → Point δ}
-  {d : ℕ} {X Y : Set (Point δ)} {l : Point δ} {r : I → Point δ × ℕ}
-
 /-- The first-coordinate marginal goes up to j from below, and
 each pair on the given large set belongs to the retained stripe. -/
 structure StripeLaw (X : Set (Point δ)) (d : ℕ) (j : Point δ)
@@ -136,14 +121,6 @@ end RawArrayFloor
 
 section RawCutBounds
 
-variable {δ μ τ ν κ : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j : Point δ} {E Q T S C : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {n m : ℕ} {D : Set (Iio i)} {I : Type u} {K : Ideal I} {e : I → Point δ} {v : I → ℕ}
-  {F : Cardinal.{u} → Cardinal.{u}}
-  {A H : Set (Point δ)} {g : Point δ → Point δ} {w : Point κ → Point δ}
-  {d : ℕ} {X Y : Set (Point δ)} {l : Point δ} {r : I → Point δ × ℕ}
-
 /-- Include i itself separately: the local club lives strictly below i. -/
 def StripeStation (C : Set (Point δ)) (i : Point δ) (D : Set (Iio i)) (j : Point δ) : Prop :=
   j = i ∨ j ∈ cutSlice C i D
@@ -173,14 +150,6 @@ end RawCutBounds
 
 section RawCutAccumulation
 
-variable {δ μ τ ν κ : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j : Point δ} {E Q T S C : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {n m : ℕ} {D : Set (Iio i)} {I : Type u} {K : Ideal I} {e : I → Point δ} {v : I → ℕ}
-  {F : Cardinal.{u} → Cardinal.{u}}
-  {A H : Set (Point δ)} {g : Point δ → Point δ} {w : Point κ → Point δ}
-  {d : ℕ} {X Y : Set (Point δ)} {l : Point δ} {r : I → Point δ × ℕ}
-
 /-- No stationarity of X is assumed. Its accumulation points are
 taken in the original order, and then restricted to the cut. -/
 theorem RawCutStripe.local_acc (p : RawCutStripe k G i X d)
@@ -209,14 +178,15 @@ theorem RawCutStripe.local_acc (p : RawCutStripe k G i X d)
 
 end RawCutAccumulation
 
-section StripeFullJump
+end
 
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j t : Point δ} {E Q T X C : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {n m : ℕ} {e : ℕ → Point δ} {M : ℕ → Point δ → Prop} {v : ℕ → Point δ → ℕ}
-  {β c : ℕ → Cardinal.{u}} {s : ℕ → ℕ} {L : Set ℕ} {A : Set (Point δ)}
-  {D : Set (Iio i)} {a d : ℕ} {S : Set (Point δ)}
+section
+
+variable {k b : Point δ → Cardinal.{u}} {i j t : Point δ} {E T X C : Set (Point δ)}
+  {U : Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)} {n m : ℕ}
+  {v : ℕ → Point δ → ℕ} {A : Set (Point δ)} {D : Set (Iio i)} {a d : ℕ}
+
+section StripeFullJump
 
 /-- A fixed row escaping the first block must get beyond the
 corresponding successor of its endpoint. We use the original
@@ -275,13 +245,6 @@ end StripeFullJump
 
 section CountableFullRows
 
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j t : Point δ} {E Q T X C : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {n m : ℕ} {e : ℕ → Point δ} {M : ℕ → Point δ → Prop} {v : ℕ → Point δ → ℕ}
-  {β c : ℕ → Cardinal.{u}} {s : ℕ → ℕ} {L : Set ℕ} {A : Set (Point δ)}
-  {D : Set (Iio i)} {a d : ℕ} {S : Set (Point δ)}
-
 /-- Uncountable source cuts descend to countable ones by intersecting
 a frozen local club with the accumulation points of a cofinal stripe.
 This does not intersect stationary sets, nor assume the stripe belongs
@@ -331,5 +294,7 @@ theorem TracePlateau.countable_full_rows (p : TracePlateau k μ G T d)
   exact ⟨(hE hl).1,(show g l = b from heq hl) ▸ hw l (hE hl)⟩
 
 end CountableFullRows
+
+end
 
 end InfinitaryCombinatorics.PCF

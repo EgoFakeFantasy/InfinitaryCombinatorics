@@ -13,8 +13,7 @@ universe u
 
 section BoundedRowLabels
 
-variable {δ μ τ ρ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {E : Set (Point δ)}
+variable {δ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
 
 /-- The terminal row is indexed by zero here, as in rowArray. -/
 noncomputable def horizontalRow (k : Point δ → Cardinal.{u}) (n : ℕ) (i : Point δ) :=
@@ -30,8 +29,7 @@ end BoundedRowLabels
 
 section GeneratorLaw
 
-variable {A X : Type u} {a : A → Cardinal.{u}} {B : Cardinal.{u} → Set A}
-  {D : Ideal X} {V : X → Ideal A} {τ : Cardinal.{u}}
+variable {A : Type u} {a : A → Cardinal.{u}} {B : Cardinal.{u} → Set A} {τ : Cardinal.{u}}
 
 theorem JechSystem.tcf_le_of_mem {U : Ideal A} {ν : Cardinal.{u}}
     (hB : JechSystem a B)
@@ -44,11 +42,13 @@ theorem JechSystem.tcf_le_of_mem {U : Ideal A} {ν : Cardinal.{u}}
 
 end GeneratorLaw
 
+section
+
+variable {I : Type u}
+
 section HeightCone
 
-variable {I A : Type u} {a : A → Cardinal.{u}} {B : Cardinal.{u} → Set A}
-  {κ θ τ : Cardinal.{u}} {U : Ideal I} {P : (I → ℕ) → Prop}
-  {r : I → ℕ → A} {T : Set A}
+variable {A : Type u} {a : A → Cardinal.{u}} {U : Ideal I} {r : I → ℕ → A}
 
 /-- Evaluate a graph without changing the law on the sites. -/
 def heightLaw (U : Ideal I) (r : I → ℕ → A) (g : I → ℕ) : Ideal A :=
@@ -58,10 +58,7 @@ end HeightCone
 
 section GraphReadout
 
-variable {I J A : Type u} {a : A → Cardinal.{u}} {B : Cardinal.{u} → Set A}
-  {T : Set I} {W : Ideal (I × ℕ)} {R : Set (I × ℕ)}
-  {Z : J → Set (I × ℕ)}
-  {P : (I → ℕ) → Prop}
+variable {A : Type u} {a : A → Cardinal.{u}}
 
 theorem readout_tcf_iff {U : Ideal I} (r : I → A)
     (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i)
@@ -77,8 +74,7 @@ end GraphReadout
 
 section RawHeightSwitch
 
-variable {I : Type u} {k : I → Cardinal.{u}} {μ τ : Cardinal.{u}}
-  {B : Cardinal.{u} → Set (I × ℕ)} {U : Ideal I} {E : Set I}
+variable {k : I → Cardinal.{u}} {U : Ideal I}
 
 theorem raw_height_iff (hk : ∀ i, ℵ₀ ≤ k i) (hp : ∀ i, #I < k i)
     (hu : U.IsUltrafilterDual) (g : I → ℕ) (ν : Cardinal.{u}) :
@@ -95,8 +91,7 @@ end RawHeightSwitch
 
 section AdjacentEnvelope
 
-variable {I : Type u} {U : Ideal I}
-  {k : I → Cardinal.{u}} {B : Cardinal.{u} → Set (I × ℕ)} {h : I → ℕ}
+variable {U : Ideal I} {k : I → Cardinal.{u}} {B : Cardinal.{u} → Set (I × ℕ)} {h : I → ℕ}
   {ν ρ : Cardinal.{u}}
 
 /-- The positive finite successor at the indicated height. -/
@@ -121,10 +116,17 @@ theorem pairedRow_le_of_generator (hk : ∀ i, ℵ₀ ≤ k i) (hp : ∀ i, #I <
 
 end AdjacentEnvelope
 
-section TerminalCutLaw
+end
 
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i : Point δ} {C X : Set (Point δ)} {U : Ideal (Point δ)}
+section
+
+variable {δ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
+
+section
+
+variable {i : Point δ} {C X : Set (Point δ)} {U : Ideal (Point δ)}
+
+section TerminalCutLaw
 
 /-- A legal tail law at i, concentrated on the prescribed sites. -/
 structure CutLaw (C : Set (Point δ)) (i : Point δ) (U : Ideal (Point δ)) : Prop where
@@ -150,9 +152,6 @@ end TerminalCutLaw
 
 section CutWindow
 
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i : Point δ} {C X : Set (Point δ)} {U : Ideal (Point δ)}
-
 /-- Small means bounded on X below i. Retain the ambient coordinates. -/
 def cutWindow (X : Set (Point δ)) (i : Point δ) (hi : ∃ t, t < i) : Ideal (Point δ) where
   Small P := ∃ t < i, ∀ j ∈ X, t < j → ¬ P j
@@ -177,11 +176,11 @@ theorem cutWindow.law {hi : ∃ t, t < i} (hu : U.IsUltrafilterDual)
 
 end CutWindow
 
+end
+
 section StableTerminal
 
-variable {δ μ τ ν : Cardinal.{u}} {k a : Point δ → Cardinal.{u}}
-  {i q : Point δ} {C X T Y : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ)}
+variable {i q : Point δ} {C Y : Set (Point δ)} {U : Ideal (Point δ)}
 
 theorem strict_cut_proper (h : q ∈ StrictLimitPoints Y) :
     (cutWindow Y q h.1).IsProper := by
@@ -200,5 +199,7 @@ theorem CutLaw.accumulates (h : CutLaw C i U)
     (h.finalSeg t ht)) fun j hj => hn ⟨j,hj.1.1,hj.2,hj.1.2.2⟩
 
 end StableTerminal
+
+end
 
 end InfinitaryCombinatorics.PCF

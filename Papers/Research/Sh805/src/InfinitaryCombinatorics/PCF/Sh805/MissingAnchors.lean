@@ -12,8 +12,7 @@ universe u
 
 section LawCluster
 
-variable {I : Type u} {J : Type*} {𝒜 : Set (Ideal I)} {𝒰 : Ideal I}
-  {Q : J → I → Prop} {G : J → Set (Ideal I)}
+variable {I : Type u} {𝒜 : Set (Ideal I)} {𝒰 : Ideal I}
 
 /-- An ultrafilter retaining all the tests common to the given laws. -/
 structure LawCluster (𝒜 : Set (Ideal I)) (𝒰 : Ideal I) : Prop where
@@ -26,19 +25,13 @@ theorem LawCluster.retain (h : LawCluster 𝒜 𝒰) {E : I → Prop}
 
 end LawCluster
 
+section
+
+variable {δ μ τ ν : Cardinal.{u}}
+
 section DefectLawClosure
 
-variable {δ μ τ ν γ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j : Point δ} {C E T R D : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {n d N : ℕ}
-  {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ} {V : Point δ → Ideal (Point δ)}
-  {b : Point δ → Cardinal.{u}} {s : Point δ → ULift.{u} ℕ → Cardinal.{u}}
-  {F : Set Cardinal.{u}} {Z Y : Set ℕ} {L : Ideal (ULift.{u} ℕ)}
-  {K : Ideal (Point δ × ℕ)}
-  {A X : Set (Point δ)} {W : Ideal (Point δ)} {a : ULift.{u} ℕ → Cardinal.{u}}
-  {x : ℕ → Point δ} {z : ℕ → Set ℕ} {q : ℕ → Cardinal.{u}}
-  {Y₀ : ℕ → Set (Point δ)} {a₀ : ℕ → Cardinal.{u}} {d₀ : ℕ}
-  {H : ℕ → Point δ → Ideal (Point δ)} {c : ℕ → Point δ → Cardinal.{u}}
+variable {i j : Point δ} {C : Set (Point δ)} {U W : Ideal (Point δ)}
 
 theorem LawCluster.cut {𝒜 : Set (Ideal (Point δ))} (h : LawCluster 𝒜 U)
     (hc : ∀ W ∈ 𝒜, CutLaw C i W) : CutLaw C i U :=
@@ -47,12 +40,12 @@ theorem LawCluster.cut {𝒜 : Set (Ideal (Point δ))} (h : LawCluster 𝒜 U)
 
 end DefectLawClosure
 
-section SharedCutAnchor
+section
 
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {C D E S H T X : Set (Point δ)} {U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {d a m n : ℕ}
-  {i p j : Point δ}
+variable {k : Point δ → Cardinal.{u}} {C E X : Set (Point δ)} {U : Ideal (Point δ)}
+  {G : Cardinal.{u} → Set (Point δ × ℕ)} {d a m n : ℕ} {i p j : Point δ}
+
+section SharedCutAnchor
 
 /-- The same p works at all i. In particular the law at i can be
 tested against destinations other than i. -/
@@ -89,11 +82,6 @@ theorem TracePlateau.common_floor (q : TracePlateau k μ G E d)
 end SharedCutAnchor
 
 section OmittedCutAnchor
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {C D E S H T X : Set (Point δ)} {U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {d a m n : ℕ}
-  {i p j : Point δ}
 
 theorem TracePlateau.shared_anchor (q : TracePlateau k μ G E d)
     (h : CutRowData k μ G C) (hc : IsClub C) (hd : δ.IsRegular)
@@ -140,11 +128,6 @@ end OmittedCutAnchor
 
 section SharedCutFilter
 
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {C D E S H T X : Set (Point δ)} {U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {d a m n : ℕ}
-  {i p j : Point δ}
-
 /-- j and i vary independently. No countable completeness of K
 is used; each test is a separate eventual assertion. -/
 theorem SharedCutAnchor.cross (z : SharedCutAnchor k μ G E p j a)
@@ -160,11 +143,6 @@ theorem SharedCutAnchor.cross (z : SharedCutAnchor k μ G E p j a)
 end SharedCutFilter
 
 section SharedCutOmission
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {C D E S H T X : Set (Point δ)} {U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {d a m n : ℕ}
-  {i p j : Point δ}
 
 /-- Retain the original range, including labels based at successor
 addresses after i. Only m ≥ n is needed in the first block. -/
@@ -195,11 +173,6 @@ end SharedCutOmission
 
 section SharedCutValues
 
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {C D E S H T X : Set (Point δ)} {U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {d a m n : ℕ}
-  {i p j : Point δ}
-
 theorem SharedCutAnchor.values (z : SharedCutAnchor k μ G E p i a)
     (h : CutRowData k μ G C) (q : TracePlateau k μ G E d) (ha : d ≤ a)
     (hx : X ⊆ E) (hu : CutLaw X i U)
@@ -224,5 +197,9 @@ theorem SharedCutAnchor.values (z : SharedCutAnchor k μ G E p i a)
     (Nat.succ_le_succ (le_max_right a n))).trans hν).trans hv)
 
 end SharedCutValues
+
+end
+
+end
 
 end InfinitaryCombinatorics.PCF

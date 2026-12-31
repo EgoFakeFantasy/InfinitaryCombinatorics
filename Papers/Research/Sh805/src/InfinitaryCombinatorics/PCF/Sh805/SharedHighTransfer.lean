@@ -8,10 +8,12 @@ namespace InfinitaryCombinatorics.PCF
 open Cardinal Set PcfProject
 universe u
 
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {C D E S H T X : Set (Point δ)} {U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {d a m n : ℕ}
-  {i p j : Point δ}
+variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}} {C : Set (Point δ)}
+
+section
+
+variable {E S H : Set (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)} {d a m n : ℕ}
+  {i j : Point δ}
 
 /-- No local tcf or unique address is assumed. A hypothetical cofinal
 part supplies its own tail law. The original global spectrum bound
@@ -37,20 +39,9 @@ theorem CutRowData.no_cofinal_earlier_row (h : CutRowData k μ G C)
     i ∉ StrictLimitPoints {j ∈ C | (j,n+1) ∈ G (finStep (k i) m)} :=
   h.no_cofinal_low_hat (finStep_strictMono _ hm)
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# The shared-cut lemma with one countable support and every original tail ultrafilter
+## The shared-cut lemma with one countable support and every original tail ultrafilter
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {C D E S H T X : Set (Point δ)} {U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {d a m n : ℕ}
-  {i p j : Point δ}
 
 theorem FiniteRowClub.shared_cut_family (hf : FiniteRowClub k μ)
     (hm : μ.IsSingular) (hd : δ.IsRegular) (hu : ℵ₀ < δ)
@@ -69,23 +60,18 @@ theorem FiniteRowClub.shared_cut_family (hf : FiniteRowClub k μ)
   obtain ⟨E,hE,d,q⟩ := hf.trace_plateau hd hu hk hg hc hw h.system hS
   exact ⟨E,hE,q.stationary,q.singular,q.rows,q.shared_family h hd L.ambient hf he hbad⟩
 
-end InfinitaryCombinatorics.PCF
+end
 
 /-!
-# Force low endpoint cofinalities on the original filter, not only on product laws
+## Force low endpoint cofinalities on the original filter, not only on product laws
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
+section
 
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {C E H S T X Y : Set (Point δ)} {J U K : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a m n r R : ℕ}
-  {i j : Point δ} {e f : ℕ → Point δ} {x : Point δ → ℕ → Point δ}
-  {q : Point δ → Point δ} {b c : ℕ → Cardinal.{u}}
-  {L : ℕ → Point δ → Cardinal.{u}}
-  {P : ℕ × ℕ → Point δ → Prop} {z : ℕ × ℕ → Prop}
+variable {E H S T X Y : Set (Point δ)} {J : Ideal (Point δ)}
+  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a m n r R : ℕ} {i j : Point δ} {e : ℕ → Point δ}
+  {x : Point δ → ℕ → Point δ} {q : Point δ → Point δ} {b c : ℕ → Cardinal.{u}}
+  {L : ℕ → Point δ → Cardinal.{u}} {P : ℕ × ℕ → Point δ → Prop} {z : ℕ × ℕ → Prop}
 
 /-- Only cofinality of the supplied profile and its pointwise bound
 are used. The ultra extension tests a putative positive set. The
@@ -143,23 +129,9 @@ theorem OmitsFirstBlock.low_endpoint (p : OmitsFirstBlock k Y i R)
   · rwa [endpointCofs_actual h] at hh
   exact (lt_of_not_ge h).trans_le (ha l)
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Retain all actual high reads on the chosen Fréchet laws and their proper extensions
+## Retain all actual high reads on the chosen Fréchet laws and their proper extensions
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {C E H S T X Y : Set (Point δ)} {J U K : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a m n r R : ℕ}
-  {i j : Point δ} {e f : ℕ → Point δ} {x : Point δ → ℕ → Point δ}
-  {q : Point δ → Point δ} {b c : ℕ → Cardinal.{u}}
-  {L : ℕ → Point δ → Cardinal.{u}}
-  {P : ℕ × ℕ → Point δ → Prop} {z : ℕ × ℕ → Prop}
 
 theorem SharedCutSpine.inner_high (w : SharedCutSpine k E H T X i a P e x q L b c z)
     (ha : ∀ j, ℵ₀ ≤ k j) (hj : j ∈ range e) :
@@ -182,23 +154,9 @@ theorem SharedCutSpine.flat_high (w : SharedCutSpine k E H T X i a P e x q L b c
     (fun _ hu he => w.leaf_tail hu (fun _ h => he _ (hl _ h)))
     (fun n => horizontalRow_extension ha p.proper hp hl (p.flat n))
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Stationary shared cuts and genuine two-level leaves: the inner-high alternative
+## Stationary shared cuts and genuine two-level leaves: the inner-high alternative
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {C E H S T X Y : Set (Point δ)} {J U K : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a m n r R : ℕ}
-  {i j : Point δ} {e f : ℕ → Point δ} {x : Point δ → ℕ → Point δ}
-  {q : Point δ → Point δ} {b c : ℕ → Cardinal.{u}}
-  {L : ℕ → Point δ → Cardinal.{u}}
-  {P : ℕ × ℕ → Point δ → Prop} {z : ℕ × ℕ → Prop}
 
 theorem FiniteRowClub.stationary_shared_leaves (hf : FiniteRowClub k μ)
     (hm : μ.IsSingular) (hd : δ.IsRegular) (hu : ℵ₀ < δ)
@@ -218,5 +176,7 @@ theorem FiniteRowClub.stationary_shared_leaves (hf : FiniteRowClub k μ)
   obtain ⟨a,H,hH,_,hc',w⟩ := Q.shared_family h hd L.ambient hf he hbad
   obtain ⟨R,hR⟩ := w.stationary_leaves h hd Q.singular hH hc'
   exact ⟨E,hE,Q.stationary,Q.singular,a,H,_,R,hH,w,h.system,hR⟩
+
+end
 
 end InfinitaryCombinatorics.PCF

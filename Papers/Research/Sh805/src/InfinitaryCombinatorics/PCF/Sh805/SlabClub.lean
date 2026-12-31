@@ -13,8 +13,17 @@ namespace InfinitaryCombinatorics.PCF
 open Cardinal Set PcfProject
 universe u
 
-variable {I A : Type u} {r : I → ℕ → A} {K U : Ideal I}
-  {d g : I → ℕ} {P : I → Prop}
+section
+
+variable {I : Type u}
+
+section
+
+variable {A : Type u} {r : I → ℕ → A} {K : Ideal I}
+
+section
+
+variable {U : Ideal I} {d g : I → ℕ} {P : I → Prop}
 
 /-- The final segment of each column above d, modulo K-small sets of sites. -/
 def heightSlab (K : Ideal I) (r : I → ℕ → A) (d : I → ℕ) : Ideal A where
@@ -77,10 +86,10 @@ theorem heightSlab.select {Z : Set A} (he : ¬ (heightSlab K r d).Small (· ∈ 
   exact ⟨V,g,hv,hl,V.eventually_mono hH fun _ hi => (hg _ hi).1,
     V.eventually_mono hH fun _ hi => (hg _ hi).2⟩
 
-end InfinitaryCombinatorics.PCF
+end
 
 /-!
-# The least active label above any specified cutoff
+## The least active label above any specified cutoff
 
 Activity means that the entire slab sees a generator on a
 positive set. It can be tested by an actual graph. In particular,
@@ -88,13 +97,9 @@ if there is no tail scale, every lower screen in the argument
 is itself a true cofinality, not merely an upper estimate.
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
+section
 
-variable {I A : Type u} {r : I → ℕ → A} {K : Ideal I}
-  {a : A → Cardinal.{u}} {B : Cardinal.{u} → Set A}
-  {τ ν : Cardinal.{u}} {d g : I → ℕ}
+variable {a : A → Cardinal.{u}} {B : Cardinal.{u} → Set A} {τ ν : Cardinal.{u}} {d g : I → ℕ}
 
 structure SlabBasis (a : A → Cardinal.{u}) (r : I → ℕ → A)
     (K : Ideal I) (B : Cardinal.{u} → Set A) (τ : Cardinal.{u}) : Prop where
@@ -154,23 +159,15 @@ theorem SlabMinimum.mono {ρ : Cardinal.{u}} (h : SlabMinimum K r B d ν)
     (h' : SlabMinimum K r B g ρ) (hl : K.Eventually fun i => d i ≤ g i) : ν ≤ ρ :=
   le_of_not_gt fun hn => h'.active (heightSlab.mono hl _ (h.least ρ hn))
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# A monotone system of genuine graph values below the missing slab scale
+## A monotone system of genuine graph values below the missing slab scale
 
 The lower end of the search is an arbitrary function on sites.
 The extension V may depend on this function; the original site
 ideal K and the ambient array a remain fixed.
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {I A : Type u} {r : I → ℕ → A} {K : Ideal I}
-  {a : A → Cardinal.{u}} {B : Cardinal.{u} → Set A}
-  {τ ν : Cardinal.{u}} {d g : I → ℕ}
+section
 
 /-- `b d` is the least active label on the entire slab above
 `d ⊔ floor`. A graph with that cofinality is chosen on a legal
@@ -230,23 +227,17 @@ theorem SlabAscent.regular (h : SlabAscent a r K B τ b V f) (d : I → ℕ) :
     ((h.ultra d).pushforward (fun i => r i (f d i)))
   exact unique_tcf _ ht (h.realises d) ▸ hν
 
-end InfinitaryCombinatorics.PCF
+end
 
 /-!
-# Recovering the terminal value from every dominating subfamily
+## Recovering the terminal value from every dominating subfamily
 
 The quantifier is over cofinal sets for the original partial order
 modulo K. A cofinal set of values alone is not assumed to dominate
 in the order on functions.
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {I A : Type u} {r : I → ℕ → A} {K : Ideal I}
-  {a : A → Cardinal.{u}} {B : Cardinal.{u} → Set A}
-  {τ ν : Cardinal.{u}} {d g : I → ℕ}
+section
 
 variable {b : (I → ℕ) → Cardinal.{u}} {V : (I → ℕ) → Ideal I} {f : (I → ℕ) → I → ℕ}
   {κ : Cardinal.{u}} {T : Set A}
@@ -275,22 +266,23 @@ theorem SlabAscent.captures (h : SlabAscent a r K B τ b V f)
     h.basis.generates (V := U) (fun d => (h.ultra d).pushforward _)
     h.realises hu h.visible hl (fun _ => 0)).mono fun _ hi => hi.1
 
-end InfinitaryCombinatorics.PCF
+end
+
+end
+
+end
 
 /-!
-# Cofinality of the slab minima
+## Cofinality of the slab minima
 
 A monotone cofinal image of the order of thresholds modulo a
 Fréchet ladder has regular cofinality in [𝔟,𝔡]. The two classical
 invariants are lifted from the universe of the real numbers.
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
+section
 
-variable {I : Type u} {e : ℕ → I} {θ : Cardinal.{u}}
-  {b : (I → ℕ) → Cardinal.{u}} {v : Point θ → I → ℕ}
+variable {e : ℕ → I} {θ : Cardinal.{u}} {b : (I → ℕ) → Cardinal.{u}} {v : Point θ → I → ℕ}
 
 theorem ladder_height_le (he : Function.Injective e) (g : I → ℕ) (f : ℕ → ℕ)
     (hg : Invariants.EventuallyLE (g ∘ e) f) :
@@ -332,26 +324,21 @@ theorem ladder_width_bounds (he : Function.Injective e)
   rw [← hD]
   exact ((Ordinal.cof_toType _).trans hθ.cof_ord).symm.trans_le ((Order.cof_le hco).trans hl)
 
-end InfinitaryCombinatorics.PCF
+end
 
 /-!
-# A cofinal family of lower true cofinalities
+## A cofinal family of lower true cofinalities
 
 Every value is witnessed by an actual graph over a legal
 extension of the same Fréchet trace. Only these extensions,
 not the definition of the array, may vary along the sequence.
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
+section
 
-variable {I A : Type u} {r : I → ℕ → A} {K : Ideal I}
-  {a : A → Cardinal.{u}} {B : Cardinal.{u} → Set A}
-  {τ ν : Cardinal.{u}} {d g : I → ℕ}
-
-variable {b : (I → ℕ) → Cardinal.{u}} {V : (I → ℕ) → Ideal I} {f : (I → ℕ) → I → ℕ}
-  {e : ℕ → I}
+variable {A : Type u} {r : I → ℕ → A} {a : A → Cardinal.{u}} {B : Cardinal.{u} → Set A}
+  {τ ν : Cardinal.{u}} {d : I → ℕ} {b : (I → ℕ) → Cardinal.{u}} {V : (I → ℕ) → Ideal I}
+  {f : (I → ℕ) → I → ℕ} {e : ℕ → I}
 
 theorem SlabAscent.cut
     (h : SlabAscent a r ((Ideal.finiteSet ℕ).pushforward e) B τ b V f)
@@ -379,21 +366,23 @@ theorem SlabAscent.cut
   obtain ⟨i,hi⟩ := hu ν hν
   exact ⟨i,fun j hj => hi.trans_le (hs.monotone hj)⟩
 
-end InfinitaryCombinatorics.PCF
+end
+
+end
 
 /-!
-# The smaller countably cofinal cuts generated by a cofinal screen
+## The smaller countably cofinal cuts generated by a cofinal screen
 
 The graph cofinalities are not assumed monotone on a list of sites,
 and their total number can exceed the progressive width. Only a
 countably supported subfamily is used for each local computation.
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
+section
 
 variable {X : Type u} {c : X → Cardinal.{u}} {τ χ ξ : Cardinal.{u}} {S : Set X}
+
+section
 
 /-- Countably supported cofinality witnesses below a limit of
 uncountable cofinality force an ordinary pp computation strictly
@@ -466,10 +455,12 @@ theorem SlabAscent.singulars (h : SlabAscent a r K B τ b V f)
   obtain ⟨d,hd,hd'⟩ := hlim.2 _ hζ
   exact ⟨⟨d.val,d.property.1⟩,hd,hd'⟩
 
-end InfinitaryCombinatorics.PCF
+end
+
+end
 
 /-!
-# The whole-slab alternative on a synchronized terminal ladder
+## The whole-slab alternative on a synchronized terminal ladder
 
 All rows here are genuine finite successors, not just formal
 coordinates of a progressive array. Every dominating family
@@ -477,12 +468,10 @@ of cutoffs detects singulars with the actual terminal value in
 their countable representation spectrum.
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
+section
 
-variable {I : Type u} {k : I → Cardinal.{u}} {τ : Cardinal.{u}}
-  {e : ℕ → I} {B : Cardinal.{u} → Set (I × ℕ)}
+variable {I : Type u} {k : I → Cardinal.{u}} {τ : Cardinal.{u}} {e : ℕ → I}
+  {B : Cardinal.{u} → Set (I × ℕ)}
 
 /-- Either the whole slab has a τ-scale modulo finite sites, or
 there is a cofinal family of genuine lower values, of cofinality
@@ -540,22 +529,24 @@ theorem rawSlab_of_trace (hk : ∀ i, ℵ₀ ≤ k i) (hp : ∀ i, #I < k i)
       ⟨h.captures le_rfl hwide hT ht S hS,
         fun _ hξ => h.singulars hwide hT ht hc' hχ hf hco hξ S hS⟩⟩
 
-end InfinitaryCombinatorics.PCF
+end
 
 /-!
-# Many genuinely mixed cofinalities on a countable grid
+## Many genuinely mixed cofinalities on a countable grid
 
 If no slab carries the target value, the obstruction occurs on
 the *same* countable grid and cannot be explained by reading
 other original rows at later stations of the presentation.
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
+section
 
-variable {δ μ τ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {e : ℕ → Point δ} {B : Cardinal.{u} → Set (Point δ × ℕ)}
+variable {δ μ : Cardinal.{u}}
+
+section
+
+variable {τ : Cardinal.{u}} {k : Point δ → Cardinal.{u}} {e : ℕ → Point δ}
+  {B : Cardinal.{u} → Set (Point δ × ℕ)}
 
 /-- The local spectrum counts only positive finite rows over the
 selected sites and discards every value of *any* original fixed
@@ -598,10 +589,10 @@ theorem RawSlabAlternative.mixed (h : RawSlabAlternative k e B τ)
   rw [Cardinal.lift_id'.{u,u+1}] at hl
   simpa using (Cardinal.lift_le.mpr (hlo.trans hw)).trans hl
 
-end InfinitaryCombinatorics.PCF
+end
 
 /-!
-# Slabs or a large mixed spectrum at the same least terminal obstruction
+## Slabs or a large mixed spectrum at the same least terminal obstruction
 
 The ladder is inside an arbitrary prescribed large set, and its
 pure rows still satisfy the previous exact spectral traces. This
@@ -609,11 +600,9 @@ is a reduction of Sh:805 Theorem 2.7 at length ω₁, not a proof of
 the desired club conclusion.
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
+section
 
-variable {δ μ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
+variable {k : Point δ → Cardinal.{u}}
 
 theorem FiniteRowClub.slab_of_failure (hf : FiniteRowClub k μ)
     (hδ : δ = Order.succ ℵ₀) (hd : δ.IsRegular) (hu : ℵ₀ < δ) (hk : ∀ i, δ < k i)
@@ -645,5 +634,9 @@ theorem FiniteRowClub.slab_of_failure (hf : FiniteRowClub k μ)
   rw [hb,horizontalFloor,if_pos ht] at h0
   exact ⟨e,hx,hz,hs',rawSlab_of_trace (fun i => (hu.trans (hk i)).le)
     (fun i => (mk_ord_toType δ).trans_lt (hk i)) hw hB hx.injective h0⟩
+
+end
+
+end
 
 end InfinitaryCombinatorics.PCF

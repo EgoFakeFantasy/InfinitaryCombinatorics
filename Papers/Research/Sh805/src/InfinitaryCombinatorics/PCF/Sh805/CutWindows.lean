@@ -13,8 +13,8 @@ universe u
 
 section TerminalCutLaw
 
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i : Point δ} {C X : Set (Point δ)} {U : Ideal (Point δ)}
+variable {δ μ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}} {i : Point δ}
+  {C : Set (Point δ)} {U : Ideal (Point δ)}
 
 theorem CutLaw.pure (h : CutLaw C i U) (hm : μ.IsSingular)
     (hk : ∀ j, ℵ₀ ≤ k j) (hb : ∀ j, k j < μ)
@@ -39,8 +39,8 @@ end TerminalCutLaw
 
 section FiniteBandTest
 
-variable {I : Type u} {a : I → Cardinal.{u}} {B : Cardinal.{u} → Set I}
-  {χ ν : Cardinal.{u}} {U : Ideal I}
+variable {I : Type u} {a : I → Cardinal.{u}} {B : Cardinal.{u} → Set I} {χ ν : Cardinal.{u}}
+  {U : Ideal I}
 
 /-- No generator from the first m positive successors of χ hits x. -/
 def aboveFiniteBand (B : Cardinal.{u} → Set I) (χ : Cardinal.{u}) (m : ℕ) (x : I) : Prop :=
@@ -74,8 +74,8 @@ end FiniteBandTest
 
 section CutWindow
 
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i : Point δ} {C X : Set (Point δ)} {U : Ideal (Point δ)}
+variable {δ τ : Cardinal.{u}} {k : Point δ → Cardinal.{u}} {i : Point δ}
+  {C X : Set (Point δ)} {U : Ideal (Point δ)}
 
 theorem cutWindow.positive {hi : ∃ t, t < i} (hu : CutLaw C i U) (hx : U.Eventually (· ∈ X)) :
     (cutWindow X i hi).IsProper := by
@@ -123,8 +123,8 @@ end CutWindow
 
 section UpperBarrier
 
-variable {I : Type u} {κ ν : Cardinal.{u}} {k : I → Cardinal.{u}}
-  {K U : Ideal I} {N m : ℕ} {g : I → ℕ}
+variable {I : Type u} {κ ν : Cardinal.{u}} {k : I → Cardinal.{u}} {K : Ideal I} {N m : ℕ}
+  {g : I → ℕ}
 
 structure FiniteWindow (k : I → Cardinal.{u}) (K : Ideal I)
     (κ : Cardinal.{u}) (m : ℕ) : Prop where
@@ -195,11 +195,12 @@ theorem FiniteWindow.barrier (h : FiniteWindow k K κ m) (hN : m < N) :
 
 end UpperBarrier
 
-section CutHeightLaw
+section
 
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i : Point δ} {C X : Set (Point δ)} {U : Ideal (Point δ)} {m n : ℕ}
-variable {hi : ∃ t, t < i}
+variable {δ μ : Cardinal.{u}} {k : Point δ → Cardinal.{u}} {i : Point δ}
+  {C X : Set (Point δ)} {U : Ideal (Point δ)} {m n : ℕ} {hi : ∃ t, t < i}
+
+section CutHeightLaw
 
 theorem CutLaw.finiteWindow (h : CutLaw C i U) (hm : μ.IsSingular)
     (hk : ∀ j, ℵ₀ ≤ k j) (hp : ∀ j, #(Point δ) < k j) (hb : ∀ j, k j < μ)
@@ -246,10 +247,6 @@ theorem cutWindow.countable_presentation (hp : (cutWindow X i hi).IsProper)
 end CutHeightLaw
 
 section BarrierLadder
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i : Point δ} {C X : Set (Point δ)} {U : Ideal (Point δ)} {m n : ℕ}
-variable {hi : ∃ t, t < i}
 
 theorem cutWindow.cof (hp : (cutWindow X i hi).IsProper) (hx : i ∈ StrictLimitPoints C)
     {g : Point δ → ℕ} (hd : HeightDiverges (cutWindow X i hi) g) :
@@ -310,11 +307,14 @@ theorem cutWindow.cofinal_ladder {e : ℕ → Point δ}
 
 end BarrierLadder
 
-section BarrierValues
+end
 
-variable {I : Type u} {κ ν : Cardinal.{u}} {k : I → Cardinal.{u}}
-  {K U : Ideal I} {N m : ℕ} {g : I → ℕ}
-variable {W : Ideal I} {b c : ℕ → Cardinal.{u}} {p : ℕ → I → ℕ}
+section
+
+variable {I : Type u} {κ : Cardinal.{u}} {k : I → Cardinal.{u}} {K : Ideal I} {m : ℕ}
+  {W : Ideal I} {b c : ℕ → Cardinal.{u}} {p : ℕ → I → ℕ}
+
+section BarrierValues
 
 /-- Actual values at the barriers and at their immediate successors,
 over W and every further ultrafilter. -/
@@ -372,10 +372,6 @@ end BarrierValues
 
 section BarrierTurn
 
-variable {I : Type u} {κ ν : Cardinal.{u}} {k : I → Cardinal.{u}}
-  {K U : Ideal I} {N m : ℕ} {g : I → ℕ}
-variable {W : Ideal I} {b c : ℕ → Cardinal.{u}} {p : ℕ → I → ℕ}
-
 theorem BarrierValues.turn (h : BarrierValues k K W κ m p b c) (hk : ℵ₀ ≤ κ)
     (hw : pseudopower (omegaStep κ) = Order.succ (omegaStep κ)) :
     (∃ n, c n < omegaStep κ ∧ Order.succ (omegaStep κ) ≤ b n) ∨
@@ -413,10 +409,19 @@ theorem BarrierValues.turn (h : BarrierValues k K W κ m p b c) (hk : ℵ₀ ≤
 
 end BarrierTurn
 
+end
+
+section
+
+variable {δ μ : Cardinal.{u}}
+
+section
+
+variable {k : Point δ → Cardinal.{u}} {i : Point δ} {C X : Set (Point δ)}
+  {U : Ideal (Point δ)} {m n : ℕ}
+
 section BarrierTrace
 
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i : Point δ} {C X : Set (Point δ)} {U : Ideal (Point δ)} {m n : ℕ}
 variable {hi : ∃ t, t < i}
 
 theorem FiniteWindow.trace (h : FiniteWindow k (cutWindow X i hi) (k i) m)
@@ -452,9 +457,6 @@ end BarrierTrace
 
 section TerminalStair
 
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i : Point δ} {C X : Set (Point δ)} {U : Ideal (Point δ)} {m n : ℕ}
-
 def TerminalStair (k : Point δ → Cardinal.{u}) (C : Set (Point δ))
     (i : Point δ) (U : Ideal (Point δ)) (m : ℕ) : Prop :=
   Order.cof (Iio i) = ℵ₀ ∧ ∃ (hi : ∃ t, t < i) (X : Set (Point δ)),
@@ -487,9 +489,11 @@ theorem CutLaw.stair (h : CutLaw C i U) (hm : μ.IsSingular)
 
 end TerminalStair
 
+end
+
 section TerminalStairClub
 
-variable {δ μ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
+variable {k : Point δ → Cardinal.{u}}
 
 /-- At a cut of uncountable cofinality, the terminal value cannot
 undershoot its prescribed successor. No absence of upward escapes
@@ -523,5 +527,7 @@ theorem CutLaw.lower_terminal_of_uncountable
   exact hi (h.stair (m := m.val) hm h0 hp hb hc hg hx hs hw hr (hm' ▸ ht)).1
 
 end TerminalStairClub
+
+end
 
 end InfinitaryCombinatorics.PCF

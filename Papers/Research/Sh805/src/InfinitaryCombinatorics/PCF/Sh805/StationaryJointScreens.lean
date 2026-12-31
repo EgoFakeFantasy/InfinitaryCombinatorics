@@ -8,9 +8,12 @@ namespace InfinitaryCombinatorics.PCF
 open Cardinal Set PcfProject
 universe u
 
+section
+
 variable {A X L J : Type u} {a : A → Cardinal.{u}} {B : Cardinal.{u} → Set A}
-  {κ : Cardinal.{u}} {S : L → Set X} {V : J → X → Ideal A}
-  {T : J → Set A} {τ : J → Cardinal.{u}}
+  {κ : Cardinal.{u}} {S : L → Set X} {V : J → X → Ideal A} {T : J → Set A}
+  {τ : J → Cardinal.{u}}
+
 /-- A common family and law for all the coordinates, not a separate
 compression chosen once a coordinate has been fixed. -/
 theorem sized_joint_localization [Nonempty L]
@@ -61,19 +64,10 @@ theorem sized_joint_localization [Nonempty L]
     (fun F => (hD F).fubini _ (fun _ => hu j _))
     (E.eventually_mono (hm j) fun F hjF => ht F j hjF)
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Reading the individual label products of the common law
+## Reading the individual label products of the common law
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {A X L J : Type u} {a : A → Cardinal.{u}} {B : Cardinal.{u} → Set A}
-  {κ : Cardinal.{u}} {S : L → Set X} {V : J → X → Ideal A}
-  {T : J → Set A} {τ : J → Cardinal.{u}}
 /-- Reverse direction for an existing flattened true cofinality:
 the intermediate factor values are read at exactly the same outer law. -/
 theorem labels_of_fubini_value {D : Ideal X} {W : X → Ideal A}
@@ -90,36 +84,26 @@ theorem labels_of_fubini_value {D : Ideal X} {W : X → Ideal A}
   obtain ⟨ρ,_,hρ⟩ := ultra_tcf_indexed hb hD
   exact unique_tcf _ (fubini_tcf hr hp W hu ht hD hρ) hc ▸ hρ
 
-end InfinitaryCombinatorics.PCF
+end
 
 /-!
-# Independent refinements of one finite low screen
+## Independent refinements of one finite low screen
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
+section
 
-variable {δ μ τ ν γ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j : Point δ} {C E T R D : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {n d N : ℕ}
-  {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ} {V : Point δ → Ideal (Point δ)}
-  {b : Point δ → Cardinal.{u}} {s : Point δ → ULift.{u} ℕ → Cardinal.{u}}
-  {F : Set Cardinal.{u}} {Z Y : Set ℕ} {L : Ideal (ULift.{u} ℕ)}
-  {K : Ideal (Point δ × ℕ)}
-  {A X : Set (Point δ)} {W : Ideal (Point δ)} {a : ULift.{u} ℕ → Cardinal.{u}}
-  {x : ℕ → Point δ} {z : ℕ → Set ℕ} {q : ℕ → Cardinal.{u}}
-  {Y₀ : ℕ → Set (Point δ)} {a₀ : ℕ → Cardinal.{u}} {d₀ : ℕ}
-  {H : ℕ → Point δ → Ideal (Point δ)} {c : ℕ → Point δ → Cardinal.{u}}
-  {s₀ : ℕ → Point δ} {κ : Cardinal.{u}} {R₀ : Set (Point δ)}
-  {J : Point δ → ℕ → Point δ → Ideal (Point δ)}
-  {M : Point δ → ℕ} {Z₀ : Point δ → Ideal (Point δ)}
-  {N₀ : Point δ → ℕ} {F₀ : Finset Cardinal.{u}} {e : ℕ → ℕ}
-  {X₀ : Type u} {A₀ : Set (Point δ × ℕ)} {t₀ : X₀ → Cardinal.{u}}
-  {G₀ : X₀ → Finset Cardinal.{u}} {L₀ : Ideal X₀}
-  {d₁ : X₀ → ℕ} {H₀ : Finset Cardinal.{u} → ℕ}
-  {Λ : Type u} {H₁ : Λ → Finset Cardinal.{u} → ℕ} {w : Λ → X₀ → Cardinal.{u}}
-  {p : Λ → Finset Cardinal.{u} → Finset Cardinal.{u}}
+variable {δ μ τ γ : Cardinal.{u}} {k : Point δ → Cardinal.{u}} {i j : Point δ}
+  {C E T R D : Set (Point δ)} {U : Ideal (Point δ)} {B : Cardinal.{u} → Set (Point δ × ℕ)}
+  {d : ℕ} {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ} {V : Point δ → Ideal (Point δ)}
+  {s : Point δ → ULift.{u} ℕ → Cardinal.{u}} {F : Set Cardinal.{u}} {Y : Set ℕ}
+  {L : Ideal (ULift.{u} ℕ)} {A X : Set (Point δ)} {W : Ideal (Point δ)}
+  {a : ULift.{u} ℕ → Cardinal.{u}} {x : ℕ → Point δ} {z : ℕ → Set ℕ} {Y₀ : ℕ → Set (Point δ)}
+  {d₀ : ℕ} {H : ℕ → Point δ → Ideal (Point δ)} {κ : Cardinal.{u}}
+  {J : Point δ → ℕ → Point δ → Ideal (Point δ)} {M : Point δ → ℕ} {F₀ : Finset Cardinal.{u}}
+  {e : ℕ → ℕ} {X₀ : Type u} {G₀ : X₀ → Finset Cardinal.{u}} {L₀ : Ideal X₀} {d₁ : X₀ → ℕ}
+  {H₀ : Finset Cardinal.{u} → ℕ} {Λ : Type u} {H₁ : Λ → Finset Cardinal.{u} → ℕ}
+  {w : Λ → X₀ → Cardinal.{u}} {p : Λ → Finset Cardinal.{u} → Finset Cardinal.{u}}
+
 /-- A refinement may depend on the entire common finite list. Only
 containment of the union on the actual array is required. -/
 structure ScreenProgram (B : Cardinal.{u} → Set (Point δ × ℕ)) (τ : Cardinal.{u})
@@ -143,36 +127,10 @@ def programSignal (B : Cardinal.{u} → Set (Point δ × ℕ)) (τ : Cardinal.{u
 
 end
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# One compressed law avoids all relevant low generators simultaneously
+## One compressed law avoids all relevant low generators simultaneously
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν γ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j : Point δ} {C E T R D : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {n d N : ℕ}
-  {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ} {V : Point δ → Ideal (Point δ)}
-  {b : Point δ → Cardinal.{u}} {s : Point δ → ULift.{u} ℕ → Cardinal.{u}}
-  {F : Set Cardinal.{u}} {Z Y : Set ℕ} {L : Ideal (ULift.{u} ℕ)}
-  {K : Ideal (Point δ × ℕ)}
-  {A X : Set (Point δ)} {W : Ideal (Point δ)} {a : ULift.{u} ℕ → Cardinal.{u}}
-  {x : ℕ → Point δ} {z : ℕ → Set ℕ} {q : ℕ → Cardinal.{u}}
-  {Y₀ : ℕ → Set (Point δ)} {a₀ : ℕ → Cardinal.{u}} {d₀ : ℕ}
-  {H : ℕ → Point δ → Ideal (Point δ)} {c : ℕ → Point δ → Cardinal.{u}}
-  {s₀ : ℕ → Point δ} {κ : Cardinal.{u}} {R₀ : Set (Point δ)}
-  {J : Point δ → ℕ → Point δ → Ideal (Point δ)}
-  {M : Point δ → ℕ} {Z₀ : Point δ → Ideal (Point δ)}
-  {N₀ : Point δ → ℕ} {F₀ : Finset Cardinal.{u}} {e : ℕ → ℕ}
-  {X₀ : Type u} {A₀ : Set (Point δ × ℕ)} {t₀ : X₀ → Cardinal.{u}}
-  {G₀ : X₀ → Finset Cardinal.{u}} {L₀ : Ideal X₀}
-  {d₁ : X₀ → ℕ} {H₀ : Finset Cardinal.{u} → ℕ}
-  {Λ : Type u} {H₁ : Λ → Finset Cardinal.{u} → ℕ} {w : Λ → X₀ → Cardinal.{u}}
-  {p : Λ → Finset Cardinal.{u} → Finset Cardinal.{u}}
 theorem SiteScheduleWitness.joint_cone
     (h : SiteScheduleWitness k μ B Y₀ i τ U V)
     (hY : TracePlateau k μ B (Y₀ 0) d₀)
@@ -202,36 +160,10 @@ theorem SiteScheduleWitness.joint_cone
     (fun r x => screenCarrier_conull hu (screenHeight B (p r x.labels) (H₁ r (p r x.labels))))
     (fun r x => h.screen_top hY hk hp hB ((hP r).threshold _ x.low) _) hl x₀
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Reading and rescheduling a fixed compressed cone
+## Reading and rescheduling a fixed compressed cone
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν γ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j : Point δ} {C E T R D : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {n d N : ℕ}
-  {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ} {V : Point δ → Ideal (Point δ)}
-  {b : Point δ → Cardinal.{u}} {s : Point δ → ULift.{u} ℕ → Cardinal.{u}}
-  {F : Set Cardinal.{u}} {Z Y : Set ℕ} {L : Ideal (ULift.{u} ℕ)}
-  {K : Ideal (Point δ × ℕ)}
-  {A X : Set (Point δ)} {W : Ideal (Point δ)} {a : ULift.{u} ℕ → Cardinal.{u}}
-  {x : ℕ → Point δ} {z : ℕ → Set ℕ} {q : ℕ → Cardinal.{u}}
-  {Y₀ : ℕ → Set (Point δ)} {a₀ : ℕ → Cardinal.{u}} {d₀ : ℕ}
-  {H : ℕ → Point δ → Ideal (Point δ)} {c : ℕ → Point δ → Cardinal.{u}}
-  {s₀ : ℕ → Point δ} {κ : Cardinal.{u}} {R₀ : Set (Point δ)}
-  {J : Point δ → ℕ → Point δ → Ideal (Point δ)}
-  {M : Point δ → ℕ} {Z₀ : Point δ → Ideal (Point δ)}
-  {N₀ : Point δ → ℕ} {F₀ : Finset Cardinal.{u}} {e : ℕ → ℕ}
-  {X₀ : Type u} {A₀ : Set (Point δ × ℕ)} {t₀ : X₀ → Cardinal.{u}}
-  {G₀ : X₀ → Finset Cardinal.{u}} {L₀ : Ideal X₀}
-  {d₁ : X₀ → ℕ} {H₀ : Finset Cardinal.{u} → ℕ}
-  {Λ : Type u} {H₁ : Λ → Finset Cardinal.{u} → ℕ} {w : Λ → X₀ → Cardinal.{u}}
-  {p : Λ → Finset Cardinal.{u} → Finset Cardinal.{u}}
 theorem SiteScheduleWitness.screen_reading
     (h : SiteScheduleWitness k μ B Y₀ i τ U V)
     (hY : TracePlateau k μ B (Y₀ 0) d₀)
@@ -277,36 +209,10 @@ structure JointScreenFamily (k : Point δ → Cardinal.{u}) (μ : Cardinal.{u})
   ultra : L₀.IsUltrafilterDual
   run : ∀ r, ReturnedHeightFamily k μ B Y₀ i U V τ F₀ (H₁ r) (p r ∘ G₀) (w r) L₀
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Simultaneously schedule a cut-width family of screen refinements
+## Simultaneously schedule a cut-width family of screen refinements
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν γ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j : Point δ} {C E T R D : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {n d N : ℕ}
-  {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ} {V : Point δ → Ideal (Point δ)}
-  {b : Point δ → Cardinal.{u}} {s : Point δ → ULift.{u} ℕ → Cardinal.{u}}
-  {F : Set Cardinal.{u}} {Z Y : Set ℕ} {L : Ideal (ULift.{u} ℕ)}
-  {K : Ideal (Point δ × ℕ)}
-  {A X : Set (Point δ)} {W : Ideal (Point δ)} {a : ULift.{u} ℕ → Cardinal.{u}}
-  {x : ℕ → Point δ} {z : ℕ → Set ℕ} {q : ℕ → Cardinal.{u}}
-  {Y₀ : ℕ → Set (Point δ)} {a₀ : ℕ → Cardinal.{u}} {d₀ : ℕ}
-  {H : ℕ → Point δ → Ideal (Point δ)} {c : ℕ → Point δ → Cardinal.{u}}
-  {s₀ : ℕ → Point δ} {κ : Cardinal.{u}} {R₀ : Set (Point δ)}
-  {J : Point δ → ℕ → Point δ → Ideal (Point δ)}
-  {M : Point δ → ℕ} {Z₀ : Point δ → Ideal (Point δ)}
-  {N₀ : Point δ → ℕ} {F₀ : Finset Cardinal.{u}} {e : ℕ → ℕ}
-  {X₀ : Type u} {A₀ : Set (Point δ × ℕ)} {t₀ : X₀ → Cardinal.{u}}
-  {G₀ : X₀ → Finset Cardinal.{u}} {L₀ : Ideal X₀}
-  {d₁ : X₀ → ℕ} {H₀ : Finset Cardinal.{u} → ℕ}
-  {Λ : Type u} {H₁ : Λ → Finset Cardinal.{u} → ℕ} {w : Λ → X₀ → Cardinal.{u}}
-  {p : Λ → Finset Cardinal.{u} → Finset Cardinal.{u}}
 theorem SiteScheduleWitness.common_screens
     (h : SiteScheduleWitness k μ B Y₀ i τ U V)
     (hY : TracePlateau k μ B (Y₀ 0) d₀)
@@ -337,36 +243,10 @@ theorem SiteScheduleWitness.common_screens
     (fun x => (hP r).threshold _ (hl x)) (ht r)
   exact ⟨X,G,v,L,hX,hl,hr,hL,hv⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Adaptive choices from finitely many programs
+## Adaptive choices from finitely many programs
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν γ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j : Point δ} {C E T R D : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {n d N : ℕ}
-  {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ} {V : Point δ → Ideal (Point δ)}
-  {b : Point δ → Cardinal.{u}} {s : Point δ → ULift.{u} ℕ → Cardinal.{u}}
-  {F : Set Cardinal.{u}} {Z Y : Set ℕ} {L : Ideal (ULift.{u} ℕ)}
-  {K : Ideal (Point δ × ℕ)}
-  {A X : Set (Point δ)} {W : Ideal (Point δ)} {a : ULift.{u} ℕ → Cardinal.{u}}
-  {x : ℕ → Point δ} {z : ℕ → Set ℕ} {q : ℕ → Cardinal.{u}}
-  {Y₀ : ℕ → Set (Point δ)} {a₀ : ℕ → Cardinal.{u}} {d₀ : ℕ}
-  {H : ℕ → Point δ → Ideal (Point δ)} {c : ℕ → Point δ → Cardinal.{u}}
-  {s₀ : ℕ → Point δ} {κ : Cardinal.{u}} {R₀ : Set (Point δ)}
-  {J : Point δ → ℕ → Point δ → Ideal (Point δ)}
-  {M : Point δ → ℕ} {Z₀ : Point δ → Ideal (Point δ)}
-  {N₀ : Point δ → ℕ} {F₀ : Finset Cardinal.{u}} {e : ℕ → ℕ}
-  {X₀ : Type u} {A₀ : Set (Point δ × ℕ)} {t₀ : X₀ → Cardinal.{u}}
-  {G₀ : X₀ → Finset Cardinal.{u}} {L₀ : Ideal X₀}
-  {d₁ : X₀ → ℕ} {H₀ : Finset Cardinal.{u} → ℕ}
-  {Λ : Type u} {H₁ : Λ → Finset Cardinal.{u} → ℕ} {w : Λ → X₀ → Cardinal.{u}}
-  {p : Λ → Finset Cardinal.{u} → Finset Cardinal.{u}}
 /-- After the family and its outer law are fixed, use an arbitrary
 finite list of programs and choose between those at each support
 index. This does not assume that the law is countably complete. -/
@@ -404,36 +284,10 @@ theorem JointScreenFamily.switch
     (d₁ := fun x => H₁ (e x) (p (e x) (G₀ x))) (fun x => (h.run (e x)).value x)
     hk hp hs.emission hs.source.ultra hpX h.ultra ho J hh M
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Stationarily many cuts with common outer laws
+## Stationarily many cuts with common outer laws
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν γ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j : Point δ} {C E T R D : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {n d N : ℕ}
-  {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ} {V : Point δ → Ideal (Point δ)}
-  {b : Point δ → Cardinal.{u}} {s : Point δ → ULift.{u} ℕ → Cardinal.{u}}
-  {F : Set Cardinal.{u}} {Z Y : Set ℕ} {L : Ideal (ULift.{u} ℕ)}
-  {K : Ideal (Point δ × ℕ)}
-  {A X : Set (Point δ)} {W : Ideal (Point δ)} {a : ULift.{u} ℕ → Cardinal.{u}}
-  {x : ℕ → Point δ} {z : ℕ → Set ℕ} {q : ℕ → Cardinal.{u}}
-  {Y₀ : ℕ → Set (Point δ)} {a₀ : ℕ → Cardinal.{u}} {d₀ : ℕ}
-  {H : ℕ → Point δ → Ideal (Point δ)} {c : ℕ → Point δ → Cardinal.{u}}
-  {s₀ : ℕ → Point δ} {κ : Cardinal.{u}} {R₀ : Set (Point δ)}
-  {J : Point δ → ℕ → Point δ → Ideal (Point δ)}
-  {M : Point δ → ℕ} {Z₀ : Point δ → Ideal (Point δ)}
-  {N₀ : Point δ → ℕ} {F₀ : Finset Cardinal.{u}} {e : ℕ → ℕ}
-  {X₀ : Type u} {A₀ : Set (Point δ × ℕ)} {t₀ : X₀ → Cardinal.{u}}
-  {G₀ : X₀ → Finset Cardinal.{u}} {L₀ : Ideal X₀}
-  {d₁ : X₀ → ℕ} {H₀ : Finset Cardinal.{u} → ℕ}
-  {Λ : Type u} {H₁ : Λ → Finset Cardinal.{u} → ℕ} {w : Λ → X₀ → Cardinal.{u}}
-  {p : Λ → Finset Cardinal.{u} → Finset Cardinal.{u}}
 theorem PersistentFloor.joint_screens (h : PersistentFloor k μ B R d₀)
     (hr : ReceiverData k μ C D B P r f)
     (hd : δ.IsRegular) (hu : ℵ₀ < δ) (hk : ∀ j, δ < k j) (hg : StrictMono k)
@@ -454,5 +308,7 @@ theorem PersistentFloor.joint_screens (h : PersistentFloor k μ B R d₀)
   exact ⟨hi,U,τ,V,hv,fun _ hf _ hj _ _ hm => hv.common_screens (hY.plateau 0) hu
     (fun j => (hu.trans (hk j)).le) (fun j => (mk_ord_toType δ).trans_lt (hk j))
     hw hr.system hf hj hm⟩
+
+end
 
 end InfinitaryCombinatorics.PCF

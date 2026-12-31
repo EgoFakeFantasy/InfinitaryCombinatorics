@@ -12,7 +12,14 @@ be used as a well ordered index set.
 namespace InfinitaryCombinatorics.PCF
 open Cardinal Set PcfProject
 universe u
-variable {I : Type u} {U : Ideal I} {τ : Cardinal.{u}}
+
+section
+
+variable {I : Type u}
+
+section
+
+variable {U : Ideal I} {τ : Cardinal.{u}}
 
 /-- A strictly increasing sequence cofinal in the specified family,
 not necessarily in the full product. -/
@@ -56,8 +63,6 @@ theorem cofinal_minima {Y : Type u} [Nonempty Y] (m : Y → Cardinal.{u})
   rw [hv]
   exact ((hlt _ _).mpr hz).trans_le hi
 
-end InfinitaryCombinatorics.PCF
-
 /-!
 ## Simultaneous rise of graph heights and cofinality labels
 
@@ -66,11 +71,6 @@ The family of heights is specified by a relation with labels below
 minima are cofinal in the height order of that family. The resulting
 index need not be the cofinality of the full product of naturals.
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-variable {I : Type u} {U : Ideal I} {τ : Cardinal.{u}}
 
 theorem rising_on_height_cut (hu : U.IsUltrafilterDual)
     {R : (I → ℕ) → Cardinal.{u} → Prop} (hne : ∃ g ν, R g ν)
@@ -120,21 +120,14 @@ theorem rising_on_height_cut (hu : U.IsUltrafilterDual)
     fun _ p => p.1.trans_lt p.2
   exact ⟨x,U.eventually_mono (U.eventually_and hh (hge (v x))) fun _ p => p.1.trans_le p.2⟩
 
-end InfinitaryCombinatorics.PCF
+end
 
 /-!
-# Last hits on finite fibres of a height array
+## Last hits on finite fibres of a height array
 
 A bound on all hits must itself be a hit when one exists.
 A mere external height bound would not work inside the cut.
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-variable {I : Type u} {U : Ideal I}
-
-end InfinitaryCombinatorics.PCF
 
 /-!
 ## The final bad graph, or bounds internal to the bad graphs
@@ -145,11 +138,17 @@ to have a last bad graph puts a strict internal bound on every
 uniformly forbidden set with finite fibres modulo U.
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-variable {I A : Type u} {a : A → Cardinal.{u}} {r : I → ℕ → A}
-  {τ : Cardinal.{u}} {U : Ideal I}
+section
+
+variable {A : Type u}
+
+section
+
+variable {a : A → Cardinal.{u}} {r : I → ℕ → A}
+
+section
+
+variable {τ : Cardinal.{u}} {U : Ideal I}
 
 def MissingHeight (a : A → Cardinal.{u}) (r : I → ℕ → A)
     (U : Ideal I) (τ : Cardinal.{u}) (g : I → ℕ) : Prop :=
@@ -181,7 +180,7 @@ theorem internal_height_bound (hn : ¬ ∃ g, LastMissingHeight a r U τ g)
   obtain ⟨z,hz⟩ := he
   exact ⟨z,hz,fun g hg => (hs ⟨g,hg⟩).elim⟩
 
-end InfinitaryCombinatorics.PCF
+end
 
 /-!
 ## Internal bounds for the complement of the top generator
@@ -192,11 +191,9 @@ first remove this bounded part of the missing cut. All bounds in
 the remaining argument are chosen at genuinely lower true values.
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-variable {I A : Type u} {a : A → Cardinal.{u}} {r : I → ℕ → A}
-  {B : Cardinal.{u} → Set A} {τ : Cardinal.{u}} {U : Ideal I}
+section
+
+variable {B : Cardinal.{u} → Set A} {τ : Cardinal.{u}} {U : Ideal I}
 
 theorem HeightTrap.enter_bound (h : HeightTrap a r U B τ)
     (hn : ¬ ∃ g, LastMissingHeight a r U τ g)
@@ -229,22 +226,14 @@ theorem HeightTrap.avoid_bound (h : HeightTrap a r U B τ)
   exact h.ultra.1.not_eventually_false (U.eventually_mono (U.eventually_and hg (hb _ hx))
     fun _ p => p.1.not_ge p.2.le)
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# An actual cofinal chain inside the missing cut
+## An actual cofinal chain inside the missing cut
 
 The greatest value in the cut can be genuinely higher than the
 target, so no global upper bound is built into the definition of
 a bad graph. With no last bad graph, the cofinal chain may be
 chosen entirely among lower values.
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-variable {I A : Type u} {a : A → Cardinal.{u}} {r : I → ℕ → A}
-  {B : Cardinal.{u} → Set A} {τ : Cardinal.{u}} {U : Ideal I}
 
 theorem HeightTrap.missing_cofinal (h : HeightTrap a r U B τ)
     (hn : ¬ ∃ g, LastMissingHeight a r U τ g)
@@ -293,22 +282,26 @@ theorem HeightTrap.missing_cofinal (h : HeightTrap a r U B τ)
   obtain ⟨x,hx⟩ := hf.exceeds z hz
   exact ⟨x,U.eventually_mono (U.eventually_and hz' hx) fun _ p => p.1.trans p.2⟩
 
-end InfinitaryCombinatorics.PCF
+end
+
+end
 
 /-!
-# Approach the boundary of the bad graphs from either side
+## Approach the boundary of the bad graphs from either side
 
 An ultra-limit of graphs strictly above every bad graph gives the target.
 The approximating graphs need not already give the target. Only
 cofinality in the bad cut, not in the whole height product, is needed.
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-variable {I A X : Type u} {a : A → Cardinal.{u}} {r : I → ℕ → A}
-  {B : Cardinal.{u} → Set A} {τ : Cardinal.{u}} {U : Ideal I}
-  {V : Ideal X} {f : X → I → ℕ}
+section
+
+variable {X : Type u}
+
+section
+
+variable {a : A → Cardinal.{u}} {r : I → ℕ → A} {B : Cardinal.{u} → Set A} {τ : Cardinal.{u}}
+  {U : Ideal I} {V : Ideal X} {f : X → I → ℕ}
 
 theorem HeightTrap.tcf_at_boundary (h : HeightTrap a r U B τ)
     (hv : V.IsUltrafilterDual)
@@ -346,7 +339,7 @@ theorem HeightTrap.tcf_at_boundary (h : HeightTrap a r U B τ)
       (fun g hg ht => ultra_generator h.regular h.prog (h.generates.generates _)
         (h.ultra.pushforward _) ht (U.subset_small hg fun _ p q => q p))
 
-end InfinitaryCombinatorics.PCF
+end
 
 /-!
 ## A genuine transposed true cofinality at the missing cut
@@ -355,13 +348,11 @@ The width bound applies to the outer index only. No monotonicity of
 the actual true cofinalities of the inner products is required.
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-variable {I A X : Type u} [LinearOrder X] [Nonempty X]
-  {a : A → Cardinal.{u}} {r : I → ℕ → A}
-  {B : Cardinal.{u} → Set A} {τ : Cardinal.{u}} {U : Ideal I}
-  {b : X → Cardinal.{u}} {f : X → I → ℕ}
+section
+
+variable [LinearOrder X] [Nonempty X] {a : A → Cardinal.{u}} {r : I → ℕ → A}
+  {B : Cardinal.{u} → Set A} {τ : Cardinal.{u}} {U : Ideal I} {b : X → Cardinal.{u}}
+  {f : X → I → ℕ}
 
 theorem HeightTrap.transpose (h : HeightTrap a r U B τ)
     (hw : ∀ y, #X < a y)
@@ -395,7 +386,9 @@ theorem HeightTrap.transpose (h : HeightTrap a r U B τ)
   exact ⟨V,hv,fun hn => (hv.small_iff_not_eventually _).mp hn hh,
     unique_tcf _ hf he ▸ hν⟩
 
-end InfinitaryCombinatorics.PCF
+end
+
+end
 
 /-!
 ## The actual horizontal values when no divergent bad graph exists
@@ -405,11 +398,10 @@ not be monotone. Its scale will be modulo the Fréchet ideal, not
 just a fresh ultrafilter on the row numbers.
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-variable {I A : Type u} {a : A → Cardinal.{u}} {r : I → ℕ → A}
-  {B : Cardinal.{u} → Set A} {τ : Cardinal.{u}} {U : Ideal I}
+section
+
+variable {a : A → Cardinal.{u}} {r : I → ℕ → A} {B : Cardinal.{u} → Set A} {τ : Cardinal.{u}}
+  {U : Ideal I}
 
 theorem HeightDiverges.of_last_bad
     (hs : ∃ m : ℕ, ∀ n ≥ m, MissingHeight a r U τ (fun _ => n))
@@ -474,20 +466,20 @@ theorem HeightTrap.standard_avoid (h : HeightTrap a r U B τ)
   exact ⟨0,fun n _ => ((h.ultra.pushforward _).small_iff_not_eventually _).mpr
     fun h' => he ⟨n,h'⟩⟩
 
-end InfinitaryCombinatorics.PCF
+end
+
+end
+
+end
 
 /-!
-# A uniform bound independent of the starting base
+## A uniform bound independent of the starting base
 
 For a fixed ξ, the height at which a finite row passes ξ can
 be bounded simultaneously for every base whose ω-block ends
 above ξ. This uses finite predecessor depth, not a cardinal
 bound on the number of such bases.
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
 
 theorem uniform_finStep_cross (ξ : Cardinal.{u}) :
     ∃ m : ℕ, ∀ n ≥ m, ∀ κ : Cardinal.{u}, ξ < omegaStep κ → ξ < finStep κ (n+1) := by
@@ -505,8 +497,6 @@ theorem uniform_finStep_cross (ξ : Cardinal.{u}) :
   exact hz.not_ge (((finStep_strictMono κ).monotone
     (Nat.succ_le_succ (le_max_left z n))).trans (hb _ (le_max_right _ _)))
 
-end InfinitaryCombinatorics.PCF
-
 /-!
 ## The actual finite rows satisfy the height hypotheses
 
@@ -515,11 +505,13 @@ segment. The generator at the terminal value of an individual
 site contains that site's high finite successors by minimal pp.
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-variable {I : Type u} {k : I → Cardinal.{u}} {μ τ : Cardinal.{u}}
-  {B : Cardinal.{u} → Set (I × ℕ)} {U : Ideal I} {E : Set I}
+section
+
+variable {I : Type u} {k : I → Cardinal.{u}}
+
+section
+
+variable {μ τ : Cardinal.{u}} {U : Ideal I} {E : Set I}
 
 theorem constants_missing (hk : ∀ i, ℵ₀ ≤ k i) (hp : ∀ i, #I < k i)
     (hrow : ∀ n : ℕ, ∀ ν < μ, OnSupport (fun i => finStep (k i) (n+1)) E ν →
@@ -533,7 +525,7 @@ theorem constants_missing (hk : ∀ i, ℵ₀ ≤ k i) (hp : ∀ i, #I < k i)
     (hu.small_iff_not_eventually (· ∈ E)).mp hs he,(raw_height_iff hk hp hu _ _).mp ht⟩
   exact hm n hn _ hi
 
-end InfinitaryCombinatorics.PCF
+end
 
 /-!
 ## Failure of recurrence at any minimal-pp block
@@ -544,11 +536,10 @@ labels. This is a statement about the genuine U-values of the
 unmodified rows, not an arbitrary finite cover by generators.
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-variable {I : Type u} {k : I → Cardinal.{u}} {χ τ : Cardinal.{u}}
-  {B : Cardinal.{u} → Set (I × ℕ)} {U : Ideal I} {b : ℕ → Cardinal.{u}}
+section
+
+variable {χ τ : Cardinal.{u}} {B : Cardinal.{u} → Set (I × ℕ)} {U : Ideal I}
+  {b : ℕ → Cardinal.{u}}
 
 theorem HeightTrap.block_escape (h : HeightTrap (rowArray k) (fun i n => (i,n+1)) U B τ)
     (hn : ¬ ∃ g, HeightDiverges U g ∧
@@ -581,5 +572,9 @@ theorem HeightTrap.block_escape (h : HeightTrap (rowArray k) (fun i n => (i,n+1)
   exact ⟨max m d,fun n hmn j hj hx =>
     (hd n ((le_max_right _ _).trans hmn)).not_ge
       ((hm n ((le_max_left _ _).trans hmn) _ (ht'.trans_eq hx.symm)).trans_eq hj).le⟩
+
+end
+
+end
 
 end InfinitaryCombinatorics.PCF
