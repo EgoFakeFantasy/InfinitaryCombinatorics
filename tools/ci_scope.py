@@ -68,7 +68,7 @@ def select(paths, base):
         ):
             roots.add("boolean")
         elif path.endswith(".lean") and (
-            path.startswith(("InfinitaryCombinatorics/", "Papers/", "Formalizations/"))
+            path.startswith(("InfinitaryCombinatorics/", "Papers/", "Formalizations/", "Checks/"))
             or "/" not in path
         ):
             roots.add("all")

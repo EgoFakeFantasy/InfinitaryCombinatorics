@@ -27,7 +27,7 @@ def scoped_audit(scope):
     filtered = f"""  let selected := required.filter fun name => {belongs}
   if selected.isEmpty then throwError "No required bridge names"
   for name in selected do"""
-    return f"import {module}\nimport Lean\n" + text.replace(loop, filtered)
+    return f"import {module}\nimport Checks.Names\nimport Lean\n" + text.replace(loop, filtered)
 
 
 def main(scope):
@@ -35,7 +35,7 @@ def main(scope):
     imports = re.findall(r"^import ([\w.]+)$", Path(check).read_text(encoding="utf8"), re.M)
     if not imports:
         raise ValueError(f"No module imports in {check}")
-    subprocess.run(["lake", "build", *("+" + m for m in imports)], check=True)
+    subprocess.run(["lake", "build", "+Checks.Names:olean", *("+" + m for m in imports)], check=True)
     lock = json.loads(Path("lake-manifest.json").read_text(encoding="utf8"))
     for package in lock["packages"]:
         if package["name"] in {"mathlib", "YesMetaZFC"}:

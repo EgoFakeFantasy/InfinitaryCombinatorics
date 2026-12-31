@@ -10,7 +10,7 @@ foreach ($icSource in $icReport.source_hashes) {
   $icHash = (Get-FileHash -LiteralPath (Join-Path $PSScriptRoot $icSource.path) -Algorithm SHA256).Hash.ToLowerInvariant()
   if ($icHash -ne $icSource.sha256) { throw "Source changed since verification: $($icSource.path)" }
 }
-foreach ($icSource in (Get-ChildItem -LiteralPath (Join-Path $PSScriptRoot 'InfinitaryCombinatorics'),(Join-Path $PSScriptRoot 'Papers'),(Join-Path $PSScriptRoot 'Formalizations') -Filter '*.lean' -Recurse)) {
+foreach ($icSource in (Get-ChildItem -LiteralPath (Join-Path $PSScriptRoot 'InfinitaryCombinatorics'),(Join-Path $PSScriptRoot 'Papers'),(Join-Path $PSScriptRoot 'Formalizations'),(Join-Path $PSScriptRoot 'Checks') -Filter '*.lean' -Recurse)) {
   $icRelative = $icSource.FullName.Substring($PSScriptRoot.Length + 1).Replace('\','/')
   if (-not $icChecked.Contains($icRelative)) { throw "New unaudited module: $icRelative" }
 }

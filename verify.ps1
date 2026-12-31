@@ -41,8 +41,19 @@ try {
     @(Get-IcLibrarySources)
   $icArchiveFiles = @(Get-ChildItem -LiteralPath $icSnapshotRoot -Filter '*.lean' -Recurse |
     ForEach-Object { $_.FullName.Substring($PSScriptRoot.Length + 1).Replace('\','/') })
-  $icFiles = $icLibraryFiles + $icArchiveFiles + @('Examples.lean','CheckBoolean.lean','CheckConstructible.lean','CheckInnerModel.lean',$icR0Check,
-    'CheckFormalizations.lean','Audit.lean','CheckArchitecture.lean','CheckCompatibility.lean',
+  # 每个检查模块都要由原入口或另一个检查模块导入。Lake 同时排除环。
+  $icCheckEntries = @('Examples.lean','CheckConstructible.lean','CheckFormalizations.lean','Audit.lean')
+  $icCheckFiles = @(Get-ChildItem -LiteralPath 'Checks' -Filter '*.lean' -Recurse |
+    ForEach-Object { $_.FullName.Substring($PSScriptRoot.Length + 1).Replace('\','/') })
+  $icCheckImports = @(Select-String -LiteralPath ($icCheckEntries + $icCheckFiles) -Pattern '^import (Checks\.[A-Za-z0-9_.]+)$' |
+    ForEach-Object { $_.Matches[0].Groups[1].Value })
+  foreach ($icCheck in $icCheckFiles) {
+    if ($icCheck.Replace('/','.').Replace('.lean','') -cnotin $icCheckImports) {
+      throw "Unreferenced check module: $icCheck"
+    }
+  }
+  $icFiles = $icLibraryFiles + $icArchiveFiles + $icCheckFiles + $icCheckEntries +
+    @('CheckBoolean.lean','CheckInnerModel.lean',$icR0Check,'CheckArchitecture.lean','CheckCompatibility.lean',
     'tools/replay-r0.py','tools/check-architecture-links.py','docs/r0-source-hashes.json')
   $icForbidden = '\b(sorry|admit|sorryAx|native_decide|unsafe)\b|(?m)^\s*(axiom|constant)\s'
   foreach ($icFile in $icFiles) {
@@ -67,7 +78,7 @@ try {
     'Formalizations/README.md',
     'docs/MorassTwo.md','docs/ShelahGuessing.md','docs/StrongGuessing.md',
     'InfinitaryCombinatorics/Principles/MorassTwo/README.md',
-    'Forcing/CountableSupport/README.md','Forcing/CountableSupport/verify.sh',
+    'Jensen/verify.ps1','Forcing/CountableSupport/README.md','Forcing/CountableSupport/verify.sh',
     'Principles/Suslin/LICENSE-YesMetaZFC','Principles/Suslin/NOTICE-YesMetaZFC',
     'tools/ci_scope.py','tools/test_ci_scope.py','tools/check_bridge.py',
     'verify.sh','verify.ps1','package.ps1','verification/README.md','.github/workflows/lean.yml')
@@ -124,6 +135,7 @@ try {
           $icObjectModules.Contains($icImport))) {
         throw "Native module $icModule imports object language: $icImport"
       }
+      if ($icImport -match '^Checks(\.|$)') { throw "Library imports checks: $icModule" }
       if ($icModules.ContainsKey($icImport)) { $icQueue.Enqueue($icImport) }
     }
   }
@@ -181,12 +193,17 @@ try {
   if ($LASTEXITCODE -ne 0) { throw 'Independent frozen R0 snapshot replay failed' }
   & lake env lean CheckFormalizations.lean 2>&1 | Tee-Object -FilePath 'verification/formalizations-statements.log'
   if ($LASTEXITCODE -ne 0) { throw 'Formalization statement checks failed' }
-  & lake env lean Audit.lean 2>&1 | Tee-Object -FilePath 'verification/axiom-audit.log'
-  if ($LASTEXITCODE -ne 0) { throw 'Axiom audit failed' }
+  # 每条定理的完整公理记录直接写入日志。避免 PowerShell 逐行转发到 CI 控制台。
+  & lake env lean Audit.lean > 'verification/axiom-audit.log'
+  if ($LASTEXITCODE -ne 0) {
+    Get-Content -LiteralPath 'verification/axiom-audit.log' -Tail 80
+    throw 'Axiom audit failed'
+  }
   $icAudit = Get-Content -LiteralPath 'verification/axiom-audit.log' -Raw
   if ($icAudit -notmatch 'Kernel audit passed: (\d+) declarations, (\d+) theorem constants') {
     throw 'Missing successful audit summary'
   }
+  Write-Output $Matches[0]
   $icDeclarations = [int]$Matches[1]
   $icTheorems = [int]$Matches[2]
   $icManifest = Get-Content -LiteralPath 'lake-manifest.json' -Raw | ConvertFrom-Json
