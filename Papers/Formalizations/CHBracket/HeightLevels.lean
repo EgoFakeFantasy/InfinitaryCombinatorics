@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.MixedEscape
+import Formalizations.CHBracket.ArrayStability
 
 /-!
 # Eventual height of all nodes in a reading tree

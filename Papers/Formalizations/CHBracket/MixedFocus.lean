@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.GradedFocus
+import Formalizations.CHBracket.RegisterCover
 
 /-!
 # Preliminary states in the mixed tail

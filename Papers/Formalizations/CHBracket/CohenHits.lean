@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.CohenWord
+import Formalizations.CHBracket.CohenCertificates
 
 /-!
 # Every new uncountable set sees all prescribed words

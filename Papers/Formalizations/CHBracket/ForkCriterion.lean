@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.CohenEmpty
+import Formalizations.CHBracket.StrongAlternatives
 
 /-!
 # Exactly when there is a common ground for the two answers

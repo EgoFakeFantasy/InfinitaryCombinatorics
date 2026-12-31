@@ -1,4 +1,4 @@
-import Formalizations.CHBracket.CohenContinuum
+import Formalizations.CHBracket.AlternatingRule
 
 /-!
 # Finite incidence at a fixed vertex

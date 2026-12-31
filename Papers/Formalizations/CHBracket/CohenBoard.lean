@@ -1,9 +1,10 @@
-import Formalizations.CHBracket.StrongSplits
 import YesMetaZFC.SetTheory.Pmax.Prep.MAContinuumUpper
 import YesMetaZFC.SetTheory.Card.FiniteFamilySpace
 import YesMetaZFC.Model.Forcing.Applications.Cohen.TwoStep
 import YesMetaZFC.Model.Forcing.TwoStep.FactorExtension
 import YesMetaZFC.Model.Forcing.Ground.FiniteSetImage
+import Formalizations.CHBracket.RelativeBound
+import Formalizations.CHBracket.AlternatingRule
 
 /-!
 # Cohen conditions indexed by pairs of ordinals

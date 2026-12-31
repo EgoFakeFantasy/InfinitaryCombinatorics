@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.MixedPositions
+import Formalizations.CHBracket.StrongWitness
 
 /-!
 # Every presentation at a prescribed strongly Ramsey cardinal

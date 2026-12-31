@@ -1,4 +1,6 @@
 import Formalizations.CHBracket.ProgramMap
+import Formalizations.CHBracket.RelativeSubsets
+import Formalizations.CHBracket.EmbeddingMeasure
 
 /-!
 # Equivalence of the two strongly Ramsey predicates in ZFC

@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.CohenNeighbors
+import Formalizations.CHBracket.RelativeBound
 
 /-!
 # A free pair for a definable map with finite values

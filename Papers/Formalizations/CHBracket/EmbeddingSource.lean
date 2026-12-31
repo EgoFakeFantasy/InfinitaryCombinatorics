@@ -1,6 +1,7 @@
-import Formalizations.CHBracket.StrongDiagram
 import YesMetaZFC.Model.SetTheory.Embedding.PredicateTrace
 import YesMetaZFC.Model.SetTheory.Internal.Hereditary
+import Formalizations.CHBracket.RelativeDiagonal
+import Formalizations.CHBracket.AlternatingRule
 
 /-!
 # An internal elementary embedding with critical point κ

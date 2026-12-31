@@ -1,4 +1,4 @@
-import Formalizations.CHBracket.HullOrders
+import Formalizations.CHBracket.HullLayer
 
 /-!
 # Union and choice in the transitive part

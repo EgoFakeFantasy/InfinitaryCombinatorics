@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.RegisterRead
+import Formalizations.CHBracket.RegisterDensity
 
 /-!
 # One small family for all seed and edge requirements

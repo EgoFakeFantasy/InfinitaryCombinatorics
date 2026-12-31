@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.ProgramTests
+import Formalizations.CHBracket.RelativeExtension
 
 /-!
 # Choosing witnesses for internal tests

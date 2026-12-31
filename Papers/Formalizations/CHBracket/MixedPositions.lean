@@ -1,4 +1,4 @@
-import Formalizations.CHBracket.MeasurableRelative
+import Formalizations.CHBracket.StrongRelative
 
 /-!
 # The two checked ordinals in the mixed extension

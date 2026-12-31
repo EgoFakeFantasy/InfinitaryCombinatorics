@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.EmbeddingEquivalence
+import Formalizations.CHBracket.EmbeddingAlternatives
 
 /-!
 # Interchanging the two presentations of the ground theory

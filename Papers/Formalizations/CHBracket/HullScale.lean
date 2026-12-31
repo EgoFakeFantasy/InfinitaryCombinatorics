@@ -1,6 +1,7 @@
-import Formalizations.CHBracket.StrongEquivalence
 import YesMetaZFC.SetTheory.HereditaryClosure
 import YesMetaZFC.SetTheory.Card.Cofinality.RangeBound
+import Formalizations.CHBracket.RelativeRank
+import Formalizations.CHBracket.RowCardinality
 
 /-!
 # Cardinal bounds for constructing the source of a measure

@@ -1,5 +1,6 @@
 import Formalizations.CHBracket.OrdinalListings
-import Formalizations.CHBracket.RankedTests
+import Formalizations.CHBracket.IndexProduct
+import Formalizations.CHBracket.MixedGradeSource
 
 /-!
 # Listing the ground rank in the first ultrapower

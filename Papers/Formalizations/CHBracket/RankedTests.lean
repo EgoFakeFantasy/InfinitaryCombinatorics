@@ -1,5 +1,5 @@
 import Formalizations.CHBracket.IndexedOpen
-import Formalizations.CHBracket.ForkCriterion
+import Formalizations.CHBracket.MixedSelection
 
 /-!
 # Graded fronts and reflection from countably closed sources

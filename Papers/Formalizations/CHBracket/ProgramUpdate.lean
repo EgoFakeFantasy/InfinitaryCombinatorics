@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.ProgramAtoms
+import Formalizations.CHBracket.RelativeTables
 
 /-!
 # Extending a table by one bound variable

@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.RegisterSigns
+import Formalizations.CHBracket.FrontNeighborhoods
 
 /-!
 # Monotonicity of requests along a coherent address

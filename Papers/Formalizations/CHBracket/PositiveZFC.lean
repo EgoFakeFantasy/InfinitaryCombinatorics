@@ -1,4 +1,8 @@
 import Formalizations.CHBracket.CohenPreparation
+import Formalizations.CHBracket.StrongForcing
+import Formalizations.CHBracket.RowSentence
+import Formalizations.CHBracket.CohenFactors
+import Formalizations.CHBracket.CohenCapacity
 
 /-!
 # The positive direction is forceable over ZFC

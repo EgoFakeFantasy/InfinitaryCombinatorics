@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.RegisterAddress
+import Formalizations.CHBracket.TestingDivergence
 
 /-!
 # Turning a divergence into a terminal request

@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.StrongAlternatives
+import Formalizations.CHBracket.CohenStep
 
 /-!
 # The two paths agree over the ground

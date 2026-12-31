@@ -1,4 +1,5 @@
-import Formalizations.CHBracket.CohenCertificates
+import Formalizations.CHBracket.CohenBoard
+import Formalizations.CHBracket.CohenNeighbors
 
 /-!
 # Writing an internal natural number along one edge

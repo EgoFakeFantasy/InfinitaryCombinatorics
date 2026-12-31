@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.CohenHits
+import Formalizations.CHBracket.RelativeTables
 
 /-!
 # Decoding a symmetric coloring

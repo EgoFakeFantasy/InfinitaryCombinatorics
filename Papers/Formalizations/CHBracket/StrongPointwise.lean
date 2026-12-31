@@ -1,4 +1,6 @@
 import Formalizations.CHBracket.MixedPresentations
+import Formalizations.CHBracket.StrongDiagram
+import Formalizations.CHBracket.MeasurableSource
 
 /-!
 # The full mixed forcing theorem as one sentence of ZFC
