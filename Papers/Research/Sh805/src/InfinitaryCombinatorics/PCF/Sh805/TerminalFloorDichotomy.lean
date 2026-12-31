@@ -8,17 +8,14 @@ namespace InfinitaryCombinatorics.PCF
 open Cardinal Set PcfProject
 universe u
 
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j ε : Point δ} {C E T : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {d m n w : ℕ}
-  {S : ℕ → Set (Point δ)} {p q : ℕ → ℕ} {A R D X : Set (Point δ)} {γ : Cardinal.{u}}
+variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}} {i j : Point δ}
+  {C E T : Set (Point δ)} {U : Ideal (Point δ)} {B : Cardinal.{u} → Set (Point δ × ℕ)}
+  {d m n : ℕ} {q : ℕ → ℕ} {A R D : Set (Point δ)} {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ}
+  {V : Point δ → Ideal (Point δ)} {g : Point δ → Point δ} {l : Point δ}
+  {F G : ℕ → Set (Point δ)} {Z L : Set ℕ} {H : Ideal (Point δ × ℕ)}
+  {W : Point δ × ℕ → Ideal (Point δ)} {c : Point δ × ℕ → Cardinal.{u}}
+  {L' : Set (Point δ × ℕ)} {N : ℕ}
 
-  {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ} {V : Point δ → Ideal (Point δ)}
-  {b : Point δ → Cardinal.{u}} {g : Point δ → Point δ} {l : Point δ}
-
-  {F G : ℕ → Set (Point δ)} {y z : Point δ → ℕ → Point δ} {Z L : Set ℕ}
-  {H : Ideal (Point δ × ℕ)} {W : Point δ × ℕ → Ideal (Point δ)} {c : Point δ × ℕ → Cardinal.{u}}
-  {L' : Set (Point δ × ℕ)} {b' : Point δ × ℕ → Cardinal.{u}} {N : ℕ}
 def addressSlab (k : Point δ → Cardinal.{u}) (B : Cardinal.{u} → Set (Point δ × ℕ))
     (R : Set (Point δ)) (i : Point δ) (d : ℕ) : Set (Point δ × ℕ) :=
   {x | ∃ n ≥ d, ∃ s, x = (s,n+1) ∧ TailAddress k (terminalFloor k B R d) i n s}
@@ -55,27 +52,10 @@ theorem FloorCover.bounds_slab (h : FloorCover k B (terminalFloor k B R d) i τ 
   have hs' := h.finite.mem_toFinset.mp hs
   exact ⟨s,hs',hB.tcf_le_of_mem hH ht hh,(h.label _ hs').1⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# No alternative address witnesses on bounded floors for maximal tests
+## No alternative address witnesses on bounded floors for maximal tests
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j ε : Point δ} {C E T : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {d m n w : ℕ}
-  {S : ℕ → Set (Point δ)} {p q : ℕ → ℕ} {A R D X : Set (Point δ)} {γ : Cardinal.{u}}
-
-  {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ} {V : Point δ → Ideal (Point δ)}
-  {b : Point δ → Cardinal.{u}} {g : Point δ → Point δ} {l : Point δ}
-
-  {F G : ℕ → Set (Point δ)} {y z : Point δ → ℕ → Point δ} {Z L : Set ℕ}
-  {H : Ideal (Point δ × ℕ)} {W : Point δ × ℕ → Ideal (Point δ)} {c : Point δ × ℕ → Cardinal.{u}}
-  {L' : Set (Point δ × ℕ)} {b' : Point δ × ℕ → Cardinal.{u}} {N : ℕ}
 def AllSlabsLow (k : Point δ → Cardinal.{u}) (B : Cardinal.{u} → Set (Point δ × ℕ))
     (R : Set (Point δ)) (i : Point δ) (τ : Cardinal.{u}) : Prop :=
   ∀ d, ∃ A, FloorCover k B (terminalFloor k B R d) i τ A ∧
@@ -102,27 +82,10 @@ theorem AllSlabsLow.avoid (h : AllSlabsLow k B R i τ)
     (hu.small_iff_not_eventually _).mp hx hm,ht⟩
   exact hlt.not_ge hle
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Simultaneous deletion of all alternative bounded-floor addresses
+## Simultaneous deletion of all alternative bounded-floor addresses
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j ε : Point δ} {C E T : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {d m n w : ℕ}
-  {S : ℕ → Set (Point δ)} {p q : ℕ → ℕ} {A R D X : Set (Point δ)} {γ : Cardinal.{u}}
-
-  {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ} {V : Point δ → Ideal (Point δ)}
-  {b : Point δ → Cardinal.{u}} {g : Point δ → Point δ} {l : Point δ}
-
-  {F G : ℕ → Set (Point δ)} {y z : Point δ → ℕ → Point δ} {Z L : Set ℕ}
-  {H : Ideal (Point δ × ℕ)} {W : Point δ × ℕ → Ideal (Point δ)} {c : Point δ × ℕ → Cardinal.{u}}
-  {L' : Set (Point δ × ℕ)} {b' : Point δ × ℕ → Cardinal.{u}} {N : ℕ}
 theorem AllSlabsLow.delete (h : AllSlabsLow k B R i τ)
     (ht : OnSupport (rowArray k) L' τ) (d : ℕ) :
     OnSupport (rowArray k) (L' \ addressSlab k B R i d) τ := by
@@ -148,27 +111,10 @@ theorem AllSlabsLow.late (h : AllSlabsLow k B R i τ)
     exact ⟨n,hn'.1,s,rfl,hn'.2 s hs⟩))
   exact hlt.not_ge hle
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# A club-level alternative before choosing any defect law
+## A club-level alternative before choosing any defect law
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j ε : Point δ} {C E T : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {d m n w : ℕ}
-  {S : ℕ → Set (Point δ)} {p q : ℕ → ℕ} {A R D X : Set (Point δ)} {γ : Cardinal.{u}}
-
-  {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ} {V : Point δ → Ideal (Point δ)}
-  {b : Point δ → Cardinal.{u}} {g : Point δ → Point δ} {l : Point δ}
-
-  {F G : ℕ → Set (Point δ)} {y z : Point δ → ℕ → Point δ} {Z L : Set ℕ}
-  {H : Ideal (Point δ × ℕ)} {W : Point δ × ℕ → Ideal (Point δ)} {c : Point δ × ℕ → Cardinal.{u}}
-  {L' : Set (Point δ × ℕ)} {b' : Point δ × ℕ → Cardinal.{u}} {N : ℕ}
 def PersistentFloor (k : Point δ → Cardinal.{u}) (μ : Cardinal.{u})
     (B : Cardinal.{u} → Set (Point δ × ℕ)) (R : Set (Point δ)) (d : ℕ) : Prop :=
   ∀ Y ⊆ R, IsClub Y → ∃ i U τ, CutLaw (terminalFloor k B Y d) i U ∧ TerminalDefect k μ U τ
@@ -211,27 +157,10 @@ theorem PersistentFloor.stationary (h : PersistentFloor k μ B R d)
   exact hU.ultra.1.not_eventually_false
     (U.eventually_mono hU.sites fun t hx => ha t hx.1.1.2 ⟨hx.1.1.1,hx.1.2⟩)
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Reflecting at a defect carried by exactly the persistent floor
+## Reflecting at a defect carried by exactly the persistent floor
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j ε : Point δ} {C E T : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {d m n w : ℕ}
-  {S : ℕ → Set (Point δ)} {p q : ℕ → ℕ} {A R D X : Set (Point δ)} {γ : Cardinal.{u}}
-
-  {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ} {V : Point δ → Ideal (Point δ)}
-  {b : Point δ → Cardinal.{u}} {g : Point δ → Point δ} {l : Point δ}
-
-  {F G : ℕ → Set (Point δ)} {y z : Point δ → ℕ → Point δ} {Z L : Set ℕ}
-  {H : Ideal (Point δ × ℕ)} {W : Point δ × ℕ → Ideal (Point δ)} {c : Point δ × ℕ → Cardinal.{u}}
-  {L' : Set (Point δ × ℕ)} {b' : Point δ × ℕ → Cardinal.{u}} {N : ℕ}
 theorem PersistentFloor.reflected (h : PersistentFloor k μ B R d)
     (hd : δ.IsRegular) (hu : ℵ₀ < δ) (hk : ∀ j, δ < k j)
     (hB : JechSystem (rowArray k) B) (hT : T ⊆ R)
@@ -258,27 +187,10 @@ theorem PersistentFloor.reflected (h : PersistentFloor k μ B R d)
   exact ⟨_,Subset.rfl,d,hx,ha t (hY _ ht').1 j
     ⟨⟨hj'.1.1.1,hj'.1.2⟩,hj'.1.1.2⟩ hjt⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Persistent bounded floors give a guarded edge inside that very floor
+## Persistent bounded floors give a guarded edge inside that very floor
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j ε : Point δ} {C E T : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {d m n w : ℕ}
-  {S : ℕ → Set (Point δ)} {p q : ℕ → ℕ} {A R D X : Set (Point δ)} {γ : Cardinal.{u}}
-
-  {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ} {V : Point δ → Ideal (Point δ)}
-  {b : Point δ → Cardinal.{u}} {g : Point δ → Point δ} {l : Point δ}
-
-  {F G : ℕ → Set (Point δ)} {y z : Point δ → ℕ → Point δ} {Z L : Set ℕ}
-  {H : Ideal (Point δ × ℕ)} {W : Point δ × ℕ → Ideal (Point δ)} {c : Point δ × ℕ → Cardinal.{u}}
-  {L' : Set (Point δ × ℕ)} {b' : Point δ × ℕ → Cardinal.{u}} {N : ℕ}
 theorem PersistentFloor.edge (h : PersistentFloor k μ B R d)
     (hrec : ReceiverData k μ C D B P r f)
     (hd : δ.IsRegular) (hu : ℵ₀ < δ) (hk : ∀ j, δ < k j)
@@ -313,27 +225,10 @@ theorem PersistentFloor.edge (h : PersistentFloor k μ B R d)
       hW.margin h0 hp hrec.system FloorSchedule.diagonal hAE htop hu' hs hv',
       hW.profile h0 hp hrec.system FloorSchedule.diagonal hAE htop hc' hu' hs hv'⟩⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# A single numerical threshold separates every fixed high row from the diagonal
+## A single numerical threshold separates every fixed high row from the diagonal
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j ε : Point δ} {C E T : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {d m n w : ℕ}
-  {S : ℕ → Set (Point δ)} {p q : ℕ → ℕ} {A R D X : Set (Point δ)} {γ : Cardinal.{u}}
-
-  {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ} {V : Point δ → Ideal (Point δ)}
-  {b : Point δ → Cardinal.{u}} {g : Point δ → Point δ} {l : Point δ}
-
-  {F G : ℕ → Set (Point δ)} {y z : Point δ → ℕ → Point δ} {Z L : Set ℕ}
-  {H : Ideal (Point δ × ℕ)} {W : Point δ × ℕ → Ideal (Point δ)} {c : Point δ × ℕ → Cardinal.{u}}
-  {L' : Set (Point δ × ℕ)} {b' : Point δ × ℕ → Cardinal.{u}} {N : ℕ}
 theorem fixed_rows_strict (hk : ∀ j, ℵ₀ ≤ k j) (hp : ∀ j, #(Point δ) < k j)
     (hB : JechSystem (rowArray k) B)
     (ht : τ < μ)
@@ -359,27 +254,10 @@ theorem fixed_rows_strict (hk : ∀ j, ℵ₀ ≤ k j) (hp : ∀ j, #(Point δ) 
   rw [hs]
   exact hν
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# The same outer test reads each fixed cross-section below the diagonal
+## The same outer test reads each fixed cross-section below the diagonal
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j ε : Point δ} {C E T : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {d m n w : ℕ}
-  {S : ℕ → Set (Point δ)} {p q : ℕ → ℕ} {A R D X : Set (Point δ)} {γ : Cardinal.{u}}
-
-  {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ} {V : Point δ → Ideal (Point δ)}
-  {b : Point δ → Cardinal.{u}} {g : Point δ → Point δ} {l : Point δ}
-
-  {F G : ℕ → Set (Point δ)} {y z : Point δ → ℕ → Point δ} {Z L : Set ℕ}
-  {H : Ideal (Point δ × ℕ)} {W : Point δ × ℕ → Ideal (Point δ)} {c : Point δ × ℕ → Cardinal.{u}}
-  {L' : Set (Point δ × ℕ)} {b' : Point δ × ℕ → Cardinal.{u}} {N : ℕ}
 def StrictSections (k : Point δ → Cardinal.{u}) (W : Point δ × ℕ → Ideal (Point δ))
     (τ : Cardinal.{u}) (a : ℕ) : Prop :=
   ∀ n ≥ a, ∃ g : Point δ × ℕ → Point δ,
@@ -409,27 +287,10 @@ theorem GuardedReadout.strict_sections
     W (fun x => (h.law x).ultra) hg hu hν
   exact ⟨s,hs,unique_tcf _ hf hv ▸ hν,hv⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# In every subclub a single floor carries the full mixed value, but no late cross-section does
+## In every subclub a single floor carries the full mixed value, but no late cross-section does
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j ε : Point δ} {C E T : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {d m n w : ℕ}
-  {S : ℕ → Set (Point δ)} {p q : ℕ → ℕ} {A R D X : Set (Point δ)} {γ : Cardinal.{u}}
-
-  {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ} {V : Point δ → Ideal (Point δ)}
-  {b : Point δ → Cardinal.{u}} {g : Point δ → Point δ} {l : Point δ}
-
-  {F G : ℕ → Set (Point δ)} {y z : Point δ → ℕ → Point δ} {Z L : Set ℕ}
-  {H : Ideal (Point δ × ℕ)} {W : Point δ × ℕ → Ideal (Point δ)} {c : Point δ × ℕ → Cardinal.{u}}
-  {L' : Set (Point δ × ℕ)} {b' : Point δ × ℕ → Cardinal.{u}} {N : ℕ}
 theorem GuardedEdge.slab (h : GuardedEdge k B (terminalFloor k B T d) i τ q G l Z) :
     OnSupport (rowArray k) (addressSlab k B T i d) τ := by
   have hc : IsCofinal (Ici d : Set ℕ) :=
@@ -466,27 +327,10 @@ theorem PersistentFloor.fixed (h : PersistentFloor k μ B R d)
     (fun n ν hν ho => hrec.rows n ν hν (ho.mono (hT.trans (hRE.trans (hED.trans hrec.sub))))) d
   exact ⟨i,hi,U,τ,hU,hv,hg'.slab,G,l,Z,hg',a,hle,fun W hW => hW.strict_sections h0 hp ha⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Persistent fixed-floor slabs or unavoidable escape on all bounded floors
+## Persistent fixed-floor slabs or unavoidable escape on all bounded floors
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j ε : Point δ} {C E T : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {d m n w : ℕ}
-  {S : ℕ → Set (Point δ)} {p q : ℕ → ℕ} {A R D X : Set (Point δ)} {γ : Cardinal.{u}}
-
-  {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ} {V : Point δ → Ideal (Point δ)}
-  {b : Point δ → Cardinal.{u}} {g : Point δ → Point δ} {l : Point δ}
-
-  {F G : ℕ → Set (Point δ)} {y z : Point δ → ℕ → Point δ} {Z L : Set ℕ}
-  {H : Ideal (Point δ × ℕ)} {W : Point δ × ℕ → Ideal (Point δ)} {c : Point δ × ℕ → Cardinal.{u}}
-  {L' : Set (Point δ × ℕ)} {b' : Point δ × ℕ → Cardinal.{u}} {N : ℕ}
 def EscapingEdges (k : Point δ → Cardinal.{u}) (μ : Cardinal.{u})
     (B : Cardinal.{u} → Set (Point δ × ℕ)) (R : Set (Point δ)) : Prop :=
   ∃ T ⊆ R, IsClub T ∧ EscapingFloors k μ B T ∧

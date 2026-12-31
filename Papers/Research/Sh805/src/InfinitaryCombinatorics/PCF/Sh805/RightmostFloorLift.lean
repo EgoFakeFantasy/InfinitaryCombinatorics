@@ -8,18 +8,15 @@ namespace InfinitaryCombinatorics.PCF
 open Cardinal Set PcfProject
 universe u
 
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j ε : Point δ} {C E T : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {d m n w : ℕ}
-  {S : ℕ → Set (Point δ)} {p q : ℕ → ℕ} {A R D X : Set (Point δ)} {γ : Cardinal.{u}}
-
+variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}} {i j : Point δ}
+  {C E T : Set (Point δ)} {U : Ideal (Point δ)} {B : Cardinal.{u} → Set (Point δ × ℕ)}
+  {d m n : ℕ} {S : ℕ → Set (Point δ)} {q : ℕ → ℕ} {A R D : Set (Point δ)}
   {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ} {V : Point δ → Ideal (Point δ)}
-  {b : Point δ → Cardinal.{u}} {g : Point δ → Point δ} {l : Point δ}
-
-  {F G : ℕ → Set (Point δ)} {y z : Point δ → ℕ → Point δ} {Z L : Set ℕ}
-  {H : Ideal (Point δ × ℕ)} {W : Point δ × ℕ → Ideal (Point δ)} {c : Point δ × ℕ → Cardinal.{u}}
-  {L' : Set (Point δ × ℕ)} {b' : Point δ × ℕ → Cardinal.{u}} {N : ℕ}
+  {g : Point δ → Point δ} {l : Point δ} {F G : ℕ → Set (Point δ)}
+  {y z : Point δ → ℕ → Point δ} {Z : Set ℕ} {H : Ideal (Point δ × ℕ)}
+  {W : Point δ × ℕ → Ideal (Point δ)} {c : Point δ × ℕ → Cardinal.{u}}
   {y' : Point δ × ℕ → Point δ} {α β ρ : Point δ}
+
 noncomputable section
 
 def floorImage (k : Point δ → Cardinal.{u}) (B : Cardinal.{u} → Set (Point δ × ℕ))
@@ -61,28 +58,10 @@ theorem FloorAtlas.raise_image (h : FloorAtlas k B R T i τ F)
     exact ⟨j,fun hx => (hj hx).elim⟩
   exact Classical.axiomOfChoice aux
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# No hidden support above the rightmost cut of the countable atlas
+## No hidden support above the rightmost cut of the countable atlas
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j ε : Point δ} {C E T : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {d m n w : ℕ}
-  {S : ℕ → Set (Point δ)} {p q : ℕ → ℕ} {A R D X : Set (Point δ)} {γ : Cardinal.{u}}
-
-  {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ} {V : Point δ → Ideal (Point δ)}
-  {b : Point δ → Cardinal.{u}} {g : Point δ → Point δ} {l : Point δ}
-
-  {F G : ℕ → Set (Point δ)} {y z : Point δ → ℕ → Point δ} {Z L : Set ℕ}
-  {H : Ideal (Point δ × ℕ)} {W : Point δ × ℕ → Ideal (Point δ)} {c : Point δ × ℕ → Cardinal.{u}}
-  {L' : Set (Point δ × ℕ)} {b' : Point δ × ℕ → Cardinal.{u}} {N : ℕ}
-  {y' : Point δ × ℕ → Point δ} {α β ρ : Point δ}
 theorem FloorAtlas.rightmost_full (h : FloorAtlas k B R T i τ F)
     (hk : ∀ j, ℵ₀ ≤ k j) (hp : ∀ j, #(Point δ) < k j)
     (hB : JechSystem (rowArray k) B) (hRE : R ⊆ E) (htop : PrefixTop k E i τ)
@@ -114,28 +93,10 @@ theorem FloorAtlas.rightmost_full (h : FloorAtlas k B R T i τ F)
       hB.transitive _ (g j,0) hj.2 (hg' _ hj.1.1).2.1)
   exact hr.inactive (le_antisymm hlo hhi ▸ hon)
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# An actual tail cofinality at the rightmost active ordinal
+## An actual tail cofinality at the rightmost active ordinal
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j ε : Point δ} {C E T : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {d m n w : ℕ}
-  {S : ℕ → Set (Point δ)} {p q : ℕ → ℕ} {A R D X : Set (Point δ)} {γ : Cardinal.{u}}
-
-  {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ} {V : Point δ → Ideal (Point δ)}
-  {b : Point δ → Cardinal.{u}} {g : Point δ → Point δ} {l : Point δ}
-
-  {F G : ℕ → Set (Point δ)} {y z : Point δ → ℕ → Point δ} {Z L : Set ℕ}
-  {H : Ideal (Point δ × ℕ)} {W : Point δ × ℕ → Ideal (Point δ)} {c : Point δ × ℕ → Cardinal.{u}}
-  {L' : Set (Point δ × ℕ)} {b' : Point δ × ℕ → Cardinal.{u}} {N : ℕ}
-  {y' : Point δ × ℕ → Point δ} {α β ρ : Point δ}
 theorem RightmostCut.at_tail {a : Point δ → Cardinal.{u}}
     (h : RightmostCut a A τ β) (hr : ∀ j, (a j).IsRegular)
     (hp : ∀ j, #(Point δ) < a j) (ht : τ.IsRegular) (hi : i < β) :
@@ -171,28 +132,10 @@ theorem RightmostCut.at_tail {a : Point δ → Cardinal.{u}}
     (V.eventually_mono (V.eventually_and hvr.sites (hvr.finalSeg j hj)) fun t ht' =>
       (D t).eventually_mono (ha t ht'.1.2) fun _ hx => ht'.2.trans (mem_Ioi.mp hx.2))
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# The countable atlas and the entire floor image have one last terminal cut
+## The countable atlas and the entire floor image have one last terminal cut
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j ε : Point δ} {C E T : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {d m n w : ℕ}
-  {S : ℕ → Set (Point δ)} {p q : ℕ → ℕ} {A R D X : Set (Point δ)} {γ : Cardinal.{u}}
-
-  {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ} {V : Point δ → Ideal (Point δ)}
-  {b : Point δ → Cardinal.{u}} {g : Point δ → Point δ} {l : Point δ}
-
-  {F G : ℕ → Set (Point δ)} {y z : Point δ → ℕ → Point δ} {Z L : Set ℕ}
-  {H : Ideal (Point δ × ℕ)} {W : Point δ × ℕ → Ideal (Point δ)} {c : Point δ × ℕ → Cardinal.{u}}
-  {L' : Set (Point δ × ℕ)} {b' : Point δ × ℕ → Cardinal.{u}} {N : ℕ}
-  {y' : Point δ × ℕ → Point δ} {α β ρ : Point δ}
 structure LastFloorCut (k : Point δ → Cardinal.{u}) (μ : Cardinal.{u})
     (B : Cardinal.{u} → Set (Point δ × ℕ)) (R : Set (Point δ))
     (i : Point δ) (τ : Cardinal.{u}) (β : Point δ) : Prop where
@@ -241,28 +184,10 @@ theorem FloorAtlas.maximum (h : FloorAtlas k B R T i τ F)
       hV.lower hc hg hlim hs' hreg (base_lt_horizontalRow k 0) hv'⟩,
     hy,V,hV,hv'⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Reading the exact terminal address of each active entry
+## Reading the exact terminal address of each active entry
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j ε : Point δ} {C E T : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {d m n w : ℕ}
-  {S : ℕ → Set (Point δ)} {p q : ℕ → ℕ} {A R D X : Set (Point δ)} {γ : Cardinal.{u}}
-
-  {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ} {V : Point δ → Ideal (Point δ)}
-  {b : Point δ → Cardinal.{u}} {g : Point δ → Point δ} {l : Point δ}
-
-  {F G : ℕ → Set (Point δ)} {y z : Point δ → ℕ → Point δ} {Z L : Set ℕ}
-  {H : Ideal (Point δ × ℕ)} {W : Point δ × ℕ → Ideal (Point δ)} {c : Point δ × ℕ → Cardinal.{u}}
-  {L' : Set (Point δ × ℕ)} {b' : Point δ × ℕ → Cardinal.{u}} {N : ℕ}
-  {y' : Point δ × ℕ → Point δ} {α β ρ : Point δ}
 structure GuardedNames (k : Point δ → Cardinal.{u}) (B : Cardinal.{u} → Set (Point δ × ℕ))
     (R : Set (Point δ)) (i : Point δ) (τ : Cardinal.{u}) (G : ℕ → Set (Point δ))
     (W : Point δ × ℕ → Ideal (Point δ)) (y : Point δ × ℕ → Point δ) : Prop where
@@ -298,28 +223,10 @@ theorem GuardedEdge.names (h : GuardedEdge k B R i τ q G l Z)
   choose! y hy using aux
   exact ⟨y,⟨hy⟩⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# The driving filter reads the same ordinal through the inner terminal names
+## The driving filter reads the same ordinal through the inner terminal names
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j ε : Point δ} {C E T : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {d m n w : ℕ}
-  {S : ℕ → Set (Point δ)} {p q : ℕ → ℕ} {A R D X : Set (Point δ)} {γ : Cardinal.{u}}
-
-  {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ} {V : Point δ → Ideal (Point δ)}
-  {b : Point δ → Cardinal.{u}} {g : Point δ → Point δ} {l : Point δ}
-
-  {F G : ℕ → Set (Point δ)} {y z : Point δ → ℕ → Point δ} {Z L : Set ℕ}
-  {H : Ideal (Point δ × ℕ)} {W : Point δ × ℕ → Ideal (Point δ)} {c : Point δ × ℕ → Cardinal.{u}}
-  {L' : Set (Point δ × ℕ)} {b' : Point δ × ℕ → Cardinal.{u}} {N : ℕ}
-  {y' : Point δ × ℕ → Point δ} {α β ρ : Point δ}
 theorem GuardedNames.transfer (hy : GuardedNames k B R i τ G W y')
     (h : GuardedEdge k B R i τ q G l Z) (hW : GuardedReadout k B R i q G W)
     (hk : ∀ j, ℵ₀ ≤ k j) (hp : ∀ j, #(Point δ) < k j)
@@ -347,28 +254,10 @@ theorem GuardedLabels.countable_packet (h : GuardedLabels k B R i τ q G) :
   exact Set.countable_iUnion fun n => Set.countable_iUnion fun _ =>
     ((h.finite n).image _).countable
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Every true guarded projection has a countable cut between the two endpoints
+## Every true guarded projection has a countable cut between the two endpoints
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j ε : Point δ} {C E T : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {d m n w : ℕ}
-  {S : ℕ → Set (Point δ)} {p q : ℕ → ℕ} {A R D X : Set (Point δ)} {γ : Cardinal.{u}}
-
-  {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ} {V : Point δ → Ideal (Point δ)}
-  {b : Point δ → Cardinal.{u}} {g : Point δ → Point δ} {l : Point δ}
-
-  {F G : ℕ → Set (Point δ)} {y z : Point δ → ℕ → Point δ} {Z L : Set ℕ}
-  {H : Ideal (Point δ × ℕ)} {W : Point δ × ℕ → Ideal (Point δ)} {c : Point δ × ℕ → Cardinal.{u}}
-  {L' : Set (Point δ × ℕ)} {b' : Point δ × ℕ → Cardinal.{u}} {N : ℕ}
-  {y' : Point δ × ℕ → Point δ} {α β ρ : Point δ}
 theorem GuardedNames.site_cut (hy : GuardedNames k B R i τ G W y')
     (h : GuardedEdge k B R i τ q G l Z) (hW : GuardedReadout k B R i q G W)
     (hm : LastFloorCut k μ B R i τ β)
@@ -413,28 +302,10 @@ theorem GuardedNames.site_cut (hy : GuardedNames k B R i τ G W y')
       fun _ hx => ⟨hx.1,hx.2.le⟩
   exact hm.full.inactive ⟨_,hD,fun hn => (hD.small_iff_not_eventually _).mp hn hz,hv.value⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Two successive receiver gaps are either zero or at least an omega-square block
+## Two successive receiver gaps are either zero or at least an omega-square block
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j ε : Point δ} {C E T : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {d m n w : ℕ}
-  {S : ℕ → Set (Point δ)} {p q : ℕ → ℕ} {A R D X : Set (Point δ)} {γ : Cardinal.{u}}
-
-  {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ} {V : Point δ → Ideal (Point δ)}
-  {b : Point δ → Cardinal.{u}} {g : Point δ → Point δ} {l : Point δ}
-
-  {F G : ℕ → Set (Point δ)} {y z : Point δ → ℕ → Point δ} {Z L : Set ℕ}
-  {H : Ideal (Point δ × ℕ)} {W : Point δ × ℕ → Ideal (Point δ)} {c : Point δ × ℕ → Cardinal.{u}}
-  {L' : Set (Point δ × ℕ)} {b' : Point δ × ℕ → Cardinal.{u}} {N : ℕ}
-  {y' : Point δ × ℕ → Point δ} {α β ρ : Point δ}
 structure JointFloorCuts (k : Point δ → Cardinal.{u}) (μ : Cardinal.{u})
     (B : Cardinal.{u} → Set (Point δ × ℕ)) (R : Set (Point δ))
     (i : Point δ) (τ : Cardinal.{u}) (l α β : Point δ) (V : Ideal (Point δ)) : Prop where
@@ -471,28 +342,10 @@ theorem GuardedNames.joint (hy : GuardedNames k B R i τ G W y')
   have hdef : TerminalDefect k μ V τ := ⟨hm.bounded.1,hm.bounded.2,hv'⟩
   exact Or.inr (ciSup_le (fun m => (hV.terminal_bands hu hk hc hg hsing hdef hb' m).le))
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# A universal bound before the guarded schedule or the arbitrary free height law
+## A universal bound before the guarded schedule or the arbitrary free height law
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j ε : Point δ} {C E T : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {d m n w : ℕ}
-  {S : ℕ → Set (Point δ)} {p q : ℕ → ℕ} {A R D X : Set (Point δ)} {γ : Cardinal.{u}}
-
-  {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ} {V : Point δ → Ideal (Point δ)}
-  {b : Point δ → Cardinal.{u}} {g : Point δ → Point δ} {l : Point δ}
-
-  {F G : ℕ → Set (Point δ)} {y z : Point δ → ℕ → Point δ} {Z L : Set ℕ}
-  {H : Ideal (Point δ × ℕ)} {W : Point δ × ℕ → Ideal (Point δ)} {c : Point δ × ℕ → Cardinal.{u}}
-  {L' : Set (Point δ × ℕ)} {b' : Point δ × ℕ → Cardinal.{u}} {N : ℕ}
-  {y' : Point δ × ℕ → Point δ} {α β ρ : Point δ}
 structure BoundedGuardedEdge (k : Point δ → Cardinal.{u}) (μ : Cardinal.{u})
     (B : Cardinal.{u} → Set (Point δ × ℕ)) (R : Set (Point δ)) (i : Point δ)
     (τ : Cardinal.{u}) (β : Point δ) (q : ℕ → ℕ) (G : ℕ → Set (Point δ))
@@ -535,28 +388,10 @@ theorem BoundedGuardedEdge.joint_lift (h : BoundedGuardedEdge k μ B R i τ β q
   obtain ⟨α,hα⟩ := ht H hH ((hp' univ).mpr (J.eventually_of_forall fun _ => trivial)) hh hv
   exact ⟨(hj W hW).1,(hj W hW).2,y,α,hy,hα⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# The terminal image of all bounded floors has one attained countable upper cut
+## The terminal image of all bounded floors has one attained countable upper cut
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j ε : Point δ} {C E T : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {d m n w : ℕ}
-  {S : ℕ → Set (Point δ)} {p q : ℕ → ℕ} {A R D X : Set (Point δ)} {γ : Cardinal.{u}}
-
-  {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ} {V : Point δ → Ideal (Point δ)}
-  {b : Point δ → Cardinal.{u}} {g : Point δ → Point δ} {l : Point δ}
-
-  {F G : ℕ → Set (Point δ)} {y z : Point δ → ℕ → Point δ} {Z L : Set ℕ}
-  {H : Ideal (Point δ × ℕ)} {W : Point δ × ℕ → Ideal (Point δ)} {c : Point δ × ℕ → Cardinal.{u}}
-  {L' : Set (Point δ × ℕ)} {b' : Point δ × ℕ → Cardinal.{u}} {N : ℕ}
-  {y' : Point δ × ℕ → Point δ} {α β ρ : Point δ}
 theorem ReceiverData.last_floor (h : ReceiverData k μ C D B P r f)
     (hd : δ.IsRegular) (hu : ℵ₀ < δ) (hk : ∀ j, δ < k j)
     (hc : ContinuousBelow k) (hg : StrictMono k) (he : ∀ ξ < μ, ∃ j, ξ < k j)
