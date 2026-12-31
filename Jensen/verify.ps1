@@ -11,6 +11,24 @@ try {
   $expected = @('Audit.lean') + $modules
   $actual = @(Get-ChildItem -File -Filter '*.lean' | ForEach-Object { $_.Name })
   if (Compare-Object $expected $actual) { throw 'Jensen source coverage mismatch' }
+  # 从验收入口遍历依赖。编译顺序和公理审计必须覆盖同一组模块。
+  $icPending = [Collections.Generic.HashSet[string]]::new([string[]]$targets)
+  [void]$icPending.Add('Audit')
+  $icActive = [Collections.Generic.HashSet[string]]::new()
+  $icOrder = [Collections.Generic.List[string]]::new()
+  function Add-JensenTarget([string]$name) {
+    if (-not $icPending.Contains($name)) { return }
+    if (-not $icActive.Add($name)) { throw "Cyclic Jensen import at $name" }
+    $imports = Select-String -LiteralPath "$name.lean" -Pattern '^(?:(?:public|private|meta|all)\s+)*import\s+([A-Za-z0-9_.]+)'
+    foreach ($hit in $imports) { Add-JensenTarget $hit.Matches[0].Groups[1].Value }
+    [void]$icActive.Remove($name)
+    [void]$icPending.Remove($name)
+    if ($name -ne 'Audit') { $icOrder.Add($name) }
+  }
+  Add-JensenTarget 'Audit'
+  if ($icPending.Count) {
+    throw "Jensen modules missing from Audit.lean: $($icPending -join ', ')"
+  }
   if ($YesMetaPath) {
     $icRoot = (Resolve-Path -LiteralPath $YesMetaPath).Path
     if ((git -C $icRoot rev-parse HEAD) -ne $icPin) { throw 'Unexpected YesMetaZFC revision' }
@@ -30,21 +48,6 @@ try {
     $icDependency = (Resolve-Path -LiteralPath (Join-Path $icRoot '.lake/build/lib/lean')).Path
     $icLocal = (New-Item -ItemType Directory -Force -Path '.lake/build/lib/lean').FullName
     $env:LEAN_PATH = $icDependency + [IO.Path]::PathSeparator + $icLocal
-    # Lake resolves imports for a normal build. Direct Lean invocations
-    # need that dependency order even when defaultTargets lists peers first.
-    $icPending = [Collections.Generic.HashSet[string]]::new([string[]]$targets)
-    $icActive = [Collections.Generic.HashSet[string]]::new()
-    $icOrder = [Collections.Generic.List[string]]::new()
-    function Add-JensenTarget([string]$name) {
-      if (-not $icPending.Contains($name)) { return }
-      if (-not $icActive.Add($name)) { throw "Cyclic Jensen import at $name" }
-      $imports = Select-String -LiteralPath "$name.lean" -Pattern '^(?:(?:public|private|meta|all)\s+)*import\s+([A-Za-z0-9_.]+)'
-      foreach ($hit in $imports) { Add-JensenTarget $hit.Matches[0].Groups[1].Value }
-      [void]$icActive.Remove($name)
-      [void]$icPending.Remove($name)
-      $icOrder.Add($name)
-    }
-    foreach ($name in $targets) { Add-JensenTarget $name }
     foreach ($name in $icOrder) {
       & lean -o "$icLocal/$name.olean" "$name.lean"
       if ($LASTEXITCODE -ne 0) { throw "$name build failed" }
