@@ -12,15 +12,13 @@ namespace InfinitaryCombinatorics.PCF
 open Cardinal Set PcfProject
 universe u
 
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j ε : Point δ} {C E T : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {d m n w : ℕ}
-  {S : ℕ → Set (Point δ)} {p q : ℕ → ℕ} {A R D X : Set (Point δ)} {γ : Cardinal.{u}}
-
+variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}} {i j : Point δ}
+  {C E T : Set (Point δ)} {U : Ideal (Point δ)} {B : Cardinal.{u} → Set (Point δ × ℕ)}
+  {d m n : ℕ} {S : ℕ → Set (Point δ)} {A R D X : Set (Point δ)} {γ : Cardinal.{u}}
   {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ} {V : Point δ → Ideal (Point δ)}
-  {b : Point δ → Cardinal.{u}} {g : Point δ → Point δ} {l : Point δ}
+  {b : Point δ → Cardinal.{u}} {l : Point δ} {F G : ℕ → Set (Point δ)}
+  {y z : Point δ → ℕ → Point δ} {Z L : Set ℕ}
 
-  {F G : ℕ → Set (Point δ)} {y z : Point δ → ℕ → Point δ} {Z L : Set ℕ}
 def TailAddress (k : Point δ → Cardinal.{u}) (R : Set (Point δ))
     (i : Point δ) (n : ℕ) (t : Point δ) : Prop :=
   AtTail (pairedRow k (fun _ => n)) R i (finStep (k t) (n+1))
@@ -84,25 +82,10 @@ theorem tail_address_cover (hk : ∀ j, ℵ₀ ≤ k j) (hp : ∀ j, #(Point δ)
   obtain ⟨s,hs,hs'⟩ := hW.ultra.exists_eventually_of_finset_cover (P := Q) A hcov
   exact ⟨s.val,⟨s,hs,rfl⟩,hs'⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Strictly lower tail addresses on every late row
+## Strictly lower tail addresses on every late row
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j ε : Point δ} {C E T : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {d m n w : ℕ}
-  {S : ℕ → Set (Point δ)} {p q : ℕ → ℕ} {A R D X : Set (Point δ)} {γ : Cardinal.{u}}
-
-  {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ} {V : Point δ → Ideal (Point δ)}
-  {b : Point δ → Cardinal.{u}} {g : Point δ → Point δ} {l : Point δ}
-
-  {F G : ℕ → Set (Point δ)} {y z : Point δ → ℕ → Point δ} {Z L : Set ℕ}
 theorem TailAddress.prefix (h : TailAddress k R i n j) :
     OnSupport (fun t => finStep (k t) (n+1)) (R ∩ Iio i) (finStep (k j) (n+1)) := by
   obtain ⟨W,hW,hw⟩ := h
@@ -135,28 +118,13 @@ theorem tailWindow_exists (hk : ∀ j, ℵ₀ ≤ k j) (hp : ∀ j, #(Point δ) 
   obtain ⟨s,hs,hev⟩ := hc n W hW he
   exact ⟨s,⟨hs,hn⟩,hev⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Select the actual tail addresses first
+## Select the actual tail addresses first
 
 Only use a fallback on pairs where no single address reads
 both the outer site and its assigned inner tail law.
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j ε : Point δ} {C E T : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {d m n w : ℕ}
-  {S : ℕ → Set (Point δ)} {p q : ℕ → ℕ} {A R D X : Set (Point δ)} {γ : Cardinal.{u}}
-
-  {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ} {V : Point δ → Ideal (Point δ)}
-  {b : Point δ → Cardinal.{u}} {g : Point δ → Point δ} {l : Point δ}
-
-  {F G : ℕ → Set (Point δ)} {y z : Point δ → ℕ → Point δ} {Z L : Set ℕ}
 def PanelRequest (k : Point δ → Cardinal.{u}) (B : Cardinal.{u} → Set (Point δ × ℕ))
     (G : ℕ → Set (Point δ)) (V : Point δ → Ideal (Point δ))
     (j : Point δ) (n : ℕ) (t : Point δ) : Prop :=
@@ -187,28 +155,13 @@ theorem TailWindow.preference (h : TailWindow k B R i τ G)
     exact ⟨.inl (ha n hn).1,(ha n hn).2⟩
   exact ⟨.inr he.1,he.2.1⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Every late height sees an actual request on almost all sites
+## Every late height sees an actual request on almost all sites
 
 The height threshold may vary with the assigned trace plateau.
 The inner law stays on the original R below i.
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j ε : Point δ} {C E T : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {d m n w : ℕ}
-  {S : ℕ → Set (Point δ)} {p q : ℕ → ℕ} {A R D X : Set (Point δ)} {γ : Cardinal.{u}}
-
-  {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ} {V : Point δ → Ideal (Point δ)}
-  {b : Point δ → Cardinal.{u}} {g : Point δ → Point δ} {l : Point δ}
-
-  {F G : ℕ → Set (Point δ)} {y z : Point δ → ℕ → Point δ} {Z L : Set ℕ}
 theorem TerminalPanel.requests (h : TerminalPanel k μ B R i U V b)
     (hB : JechSystem (rowArray k) B) (hτ : τ < μ)
     (hdom : ∀ t ∈ R, t < i → (t,0) ∈ B τ)
@@ -243,28 +196,13 @@ theorem TerminalPanel.packet (h : TerminalPanel k μ B R i U V b)
     let ⟨a,ha⟩ := hj
     ⟨a,fun n hn => hy j n (ha _ hn)⟩⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# The same chosen address dominates the actual inner cofinality
+## The same chosen address dominates the actual inner cofinality
 
 No height-dependent replacement of the inner law is used.
 The comparison transfers every block test separately.
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j ε : Point δ} {C E T : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {d m n w : ℕ}
-  {S : ℕ → Set (Point δ)} {p q : ℕ → ℕ} {A R D X : Set (Point δ)} {γ : Cardinal.{u}}
-
-  {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ} {V : Point δ → Ideal (Point δ)}
-  {b : Point δ → Cardinal.{u}} {g : Point δ → Point δ} {l : Point δ}
-
-  {F G : ℕ → Set (Point δ)} {y z : Point δ → ℕ → Point δ} {Z L : Set ℕ}
 theorem PanelPacket.growth (h : PanelPacket k B R i U τ G V F y)
     (hk : ∀ j, ℵ₀ ≤ k j) (hp : ∀ j, #(Point δ) < k j)
     (hB : JechSystem (rowArray k) B) (hx : ExactPanel k μ B R i U τ V b)
@@ -292,29 +230,14 @@ theorem PanelPacket.above (h : PanelPacket k B R i U τ G V F y)
   obtain ⟨n,⟨_,hln⟩,hge⟩ := hz a
   exact hn (((ha n hge).2.trans_lt (lt_finStep_succ (k (y j n)) n)).trans hln)
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Discard all fallback addresses without losing the true value
+## Discard all fallback addresses without losing the true value
 
 We do this inside the very same row-tail sum. The set of
 heights on which an extra predicate holds need only be
 cofinal at almost all outer sites.
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j ε : Point δ} {C E T : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {d m n w : ℕ}
-  {S : ℕ → Set (Point δ)} {p q : ℕ → ℕ} {A R D X : Set (Point δ)} {γ : Cardinal.{u}}
-
-  {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ} {V : Point δ → Ideal (Point δ)}
-  {b : Point δ → Cardinal.{u}} {g : Point δ → Point δ} {l : Point δ}
-
-  {F G : ℕ → Set (Point δ)} {y z : Point δ → ℕ → Point δ} {Z L : Set ℕ}
 theorem PanelPacket.support (h : PanelPacket k B R i U τ G V F y)
     (hk : ∀ j, ℵ₀ ≤ k j) (hp : ∀ j, #(Point δ) < k j)
     (hw : ∀ j, pseudopower (omegaStep (k j)) = Order.succ (omegaStep (k j)))
@@ -349,29 +272,14 @@ theorem PanelPacket.finite_rows (h : PanelPacket k B R i U τ G V F y)
   obtain ⟨n,hn,hge⟩ := hs m
   exact ⟨n,⟨hn,trivial⟩,hge⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# One finite tail family survives every cofinal thinning
+## One finite tail family survives every cofinal thinning
 
 These labels come from genuine original-height tail products.
 There is no free choice of a different label family for a
 thinning or for a lower bound.
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j ε : Point δ} {C E T : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {d m n w : ℕ}
-  {S : ℕ → Set (Point δ)} {p q : ℕ → ℕ} {A R D X : Set (Point δ)} {γ : Cardinal.{u}}
-
-  {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ} {V : Point δ → Ideal (Point δ)}
-  {b : Point δ → Cardinal.{u}} {g : Point δ → Point δ} {l : Point δ}
-
-  {F G : ℕ → Set (Point δ)} {y z : Point δ → ℕ → Point δ} {Z L : Set ℕ}
 theorem PanelPacket.persistent (h : PanelPacket k B R i U τ G V F y)
     (hk : ∀ j, ℵ₀ ≤ k j) (hp : ∀ j, #(Point δ) < k j)
     (hw : ∀ j, pseudopower (omegaStep (k j)) = Order.succ (omegaStep (k j)))
@@ -395,29 +303,14 @@ structure TailReceiver (k : Point δ → Cardinal.{u}) (i : Point δ) (τ : Card
   persistent : PersistentPacket k G Z (k l) τ
   dense : ∀ ξ < k l, ∃ a : ℕ, ∀ n ∈ Z, a ≤ n → ∃ j ∈ G n, ξ < k j ∧ j < l
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# A countable cofinality receiver strictly beyond the defective cut
+## A countable cofinality receiver strictly beyond the defective cut
 
 The finite family consists only of true tail addresses. Fallback
 labels from bounded prefixes are not retained in either the
 persistent packet or its density statement.
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j ε : Point δ} {C E T : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {d m n w : ℕ}
-  {S : ℕ → Set (Point δ)} {p q : ℕ → ℕ} {A R D X : Set (Point δ)} {γ : Cardinal.{u}}
-
-  {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ} {V : Point δ → Ideal (Point δ)}
-  {b : Point δ → Cardinal.{u}} {g : Point δ → Point δ} {l : Point δ}
-
-  {F G : ℕ → Set (Point δ)} {y z : Point δ → ℕ → Point δ} {Z L : Set ℕ}
 theorem PanelPacket.receiver (h : PanelPacket k B R i U τ G V F y)
     (hk : ∀ j, ℵ₀ ≤ k j) (hp : ∀ j, #(Point δ) < k j)
     (hg : StrictMono k) (hc : ContinuousBelow k) (he : ∀ ξ < μ, ∃ j, ξ < k j)
@@ -445,10 +338,8 @@ theorem TailReceiver.true_hits (h : TailReceiver k i τ G l Z)
   obtain ⟨j,hj,hx,hl⟩ := ha n hn hge
   exact ⟨j,hl,hx,(hw.labels n j hj).2⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# True tail packets in both branches of the dominant alternative
+## True tail packets in both branches of the dominant alternative
 
 The original law on the refined club is arbitrary. Its terminal
 value is not replaced. The finite windows may be fixed before
@@ -456,19 +347,6 @@ choosing the reflected panel; the resulting countable cut does
 not have to belong to the club.
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j ε : Point δ} {C E T : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {d m n w : ℕ}
-  {S : ℕ → Set (Point δ)} {p q : ℕ → ℕ} {A R D X : Set (Point δ)} {γ : Cardinal.{u}}
-
-  {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ} {V : Point δ → Ideal (Point δ)}
-  {b : Point δ → Cardinal.{u}} {g : Point δ → Point δ} {l : Point δ}
-
-  {F G : ℕ → Set (Point δ)} {y z : Point δ → ℕ → Point δ} {Z L : Set ℕ}
 def TailPacketsAt (k : Point δ → Cardinal.{u}) (μ : Cardinal.{u})
     (B : Cardinal.{u} → Set (Point δ × ℕ)) (R : Set (Point δ))
     (i : Point δ) (U : Ideal (Point δ)) (τ : Cardinal.{u}) : Prop :=

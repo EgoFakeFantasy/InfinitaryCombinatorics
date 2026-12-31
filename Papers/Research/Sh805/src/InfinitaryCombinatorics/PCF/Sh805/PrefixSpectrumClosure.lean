@@ -8,10 +8,10 @@ namespace InfinitaryCombinatorics.PCF
 open Cardinal Set PcfProject
 universe u
 
-variable {δ μ τ : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j : Point δ} {E Q T S A : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {g : Point δ → Point δ}
+variable {δ μ τ : Cardinal.{u}} {k b : Point δ → Cardinal.{u}} {i j : Point δ}
+  {E Q T S A : Set (Point δ)} {U : Ideal (Point δ)} {V : Point δ → Ideal (Point δ)}
+  {G : Cardinal.{u} → Set (Point δ × ℕ)} {g : Point δ → Point δ}
+
 /-- Here the support can be arbitrary and the law is fixed in advance.
 No continuity of the regular labels is required. -/
 theorem RecurrentPrefixTower.law_cut (h : RecurrentPrefixTower k μ G E Q T V b)
@@ -47,20 +47,10 @@ theorem RecurrentPrefixTower.law_cut (h : RecurrentPrefixTower k μ G E Q T V b)
     exact fun hn => hm l (U.eventually_mono hn fun _ p => le_of_not_gt p) hl'
   exact Or.inr ⟨i,hc.strict_limit,hc⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# The bounded spectrum on an arbitrary subfamily is exactly its order closure
+## The bounded spectrum on an arbitrary subfamily is exactly its order closure
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j : Point δ} {E Q T S A : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {g : Point δ → Point δ}
 theorem RecurrentPrefixTower.tail (h : RecurrentPrefixTower k μ G E Q T V b)
     (hk : ∀ j, ℵ₀ ≤ k j) (hp : ∀ j, #(Point δ) < k j)
     (hG : JechSystem (rowArray k) G) (hq : Q ⊆ E)
@@ -113,20 +103,10 @@ theorem RecurrentPrefixTower.resolve_law (h : RecurrentPrefixTower k μ G E Q T 
   · exact principal_tcf b (fun j => (h.table.progressive hk hp j).1) i
   exact h.tail hk hp hG hq hS hc
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Legal tower labels and the locations of their original addresses
+## Legal tower labels and the locations of their original addresses
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j : Point δ} {E Q T S A : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {g : Point δ → Point δ}
 /-- Only the original terminal row is used. At a tower limit the
 address cannot precede its level. -/
 theorem RecurrentPrefixTower.address_le (h : RecurrentPrefixTower k μ G E Q T V b)
@@ -178,20 +158,10 @@ theorem RecurrentPrefixTower.addresses (h : RecurrentPrefixTower k μ G E Q T V 
   exact ⟨g,hst,hv,fun j hj => h.address_le hu hk hg hc (hs hj) (hv _ hj),
     fun _ hj _ hi ht => h.address_lt hg (hst hj) hi ht (hv _ hj)⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Order closure and the pullback of the actual terminal law
+## Order closure and the pullback of the actual terminal law
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j : Point δ} {E Q T S A : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {g : Point δ → Point δ}
 theorem TowerAddresses.restrict (p : TowerAddresses k b T S g) (hs : A ⊆ S) :
     TowerAddresses k b T A g :=
   ⟨hs.trans p.sub,fun _ hj => p.value _ (hs hj),fun _ hj => p.lower _ (hs hj),
@@ -247,20 +217,10 @@ theorem TowerAddresses.pull (p : TowerAddresses k b T S g)
     hrs.not_ge (p.strict.monotoneOn hs hr hsr)
   exact htr.trans (p.upper r hr s (p.sub hs) hlt)
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Exact transfer to original terminal coordinates, including all tail laws
+## Exact transfer to original terminal coordinates, including all tail laws
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j : Point δ} {E Q T S A : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {g : Point δ → Point δ}
 theorem TowerAddresses.support (p : TowerAddresses k b T S g)
     (h : RecurrentPrefixTower k μ G E Q T V b)
     (hk : ∀ j, ℵ₀ ≤ k j) (hp : ∀ j, #(Point δ) < k j) :
@@ -304,20 +264,10 @@ theorem TowerAddresses.bounded (p : TowerAddresses k b T S g)
   intro Z hZ hz
   exact p.terminal h hk hp hG hq (cutWindow.law hZ hz Subset.rfl).1
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Unavoidable original terminal failures under every cofinal thinning of an address family
+## Unavoidable original terminal failures under every cofinal thinning of an address family
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j : Point δ} {E Q T S A : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {g : Point δ → Point δ}
 theorem TowerAddresses.spectrum (p : TowerAddresses k b T S g)
     (h : RecurrentPrefixTower k μ G E Q T V b)
     (hk : ∀ j, ℵ₀ ≤ k j) (hp : ∀ j, #(Point δ) < k j)
@@ -354,20 +304,10 @@ theorem TowerAddresses.off_club (p : TowerAddresses k b T S g)
   rintro _ ⟨j,hj,rfl⟩ ht
   exact (lt_irrefl _ (p.upper j hj _ ht (hmove j hj)))
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# A club-sized omitted spectrum or a stationary terminal realization
+## A club-sized omitted spectrum or a stationary terminal realization
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j : Point δ} {E Q T S A : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {g : Point δ → Point δ}
 /-- The first option is an interleaved sequence on a club all of whose
 bounded spectra miss the original terminal range. In the other option
 the original addresses are either fixed on a stationary set or sit

@@ -11,15 +11,12 @@ namespace InfinitaryCombinatorics.PCF
 open Cardinal Set PcfProject
 universe u
 
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j ε : Point δ} {C E T : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {d m n w : ℕ}
-  {S : ℕ → Set (Point δ)} {p q : ℕ → ℕ} {A R D X : Set (Point δ)} {γ : Cardinal.{u}}
+variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}} {i j : Point δ}
+  {C E T : Set (Point δ)} {U : Ideal (Point δ)} {B : Cardinal.{u} → Set (Point δ × ℕ)}
+  {d m n w : ℕ} {A R D X : Set (Point δ)} {γ : Cardinal.{u}} {P : ℕ → Set (Point δ)}
+  {r f : ℕ → ℕ} {g : Point δ → Point δ} {l : Point δ} {F : ℕ → Set (Point δ)}
+  {Y : Set (Point δ)}
 
-  {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ} {V : Point δ → Ideal (Point δ)}
-  {b : Point δ → Cardinal.{u}} {g : Point δ → Point δ} {l : Point δ}
-
-  {F : ℕ → Set (Point δ)} {Y : Set (Point δ)}
 def terminalFloor (k : Point δ → Cardinal.{u}) (B : Cardinal.{u} → Set (Point δ × ℕ))
     (R : Set (Point δ)) (d : ℕ) : Set (Point δ) :=
   {x ∈ R | ∀ n ≥ d, (x,n+1) ∈ B (horizontalRow k 0 x)}
@@ -48,29 +45,14 @@ theorem OnOneFloor.bounded (h : OnOneFloor k B R i τ)
     (W.eventually_mono (W.eventually_and hw.sites he)
       fun t ht => hB.transitive _ (t,0) ht.2 (ht.1.1.2 _ hn))
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Compress one whole terminal tail space to finitely many of its own labels
+## Compress one whole terminal tail space to finitely many of its own labels
 
 All witnesses must concentrate on the stated trace and contain
 every strict tail below i. A finite cover from arbitrary earlier
 support is insufficient.
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j ε : Point δ} {C E T : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {d m n w : ℕ}
-  {S : ℕ → Set (Point δ)} {p q : ℕ → ℕ} {A R D X : Set (Point δ)} {γ : Cardinal.{u}}
-
-  {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ} {V : Point δ → Ideal (Point δ)}
-  {b : Point δ → Cardinal.{u}} {g : Point δ → Point δ} {l : Point δ}
-
-  {F : ℕ → Set (Point δ)} {Y : Set (Point δ)}
 def TerminalTest (k : Point δ → Cardinal.{u}) (B : Cardinal.{u} → Set (Point δ × ℕ))
     (s t : Point δ) : Prop :=
   (t,0) ∈ B (horizontalRow k 0 s)
@@ -113,25 +95,10 @@ theorem compact_terminal_cover (hk : ∀ j, ℵ₀ ≤ k j) (hp : ∀ j, #(Point
   obtain ⟨s,hs,hs'⟩ := hW.ultra.exists_eventually_of_finset_cover (P := Q) A hcov
   exact ⟨s.val,⟨s,hs,rfl⟩,hs'⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Order the finite covers by genuine terminal generator membership
+## Order the finite covers by genuine terminal generator membership
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j ε : Point δ} {C E T : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {d m n w : ℕ}
-  {S : ℕ → Set (Point δ)} {p q : ℕ → ℕ} {A R D X : Set (Point δ)} {γ : Cardinal.{u}}
-
-  {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ} {V : Point δ → Ideal (Point δ)}
-  {b : Point δ → Cardinal.{u}} {g : Point δ → Point δ} {l : Point δ}
-
-  {F : ℕ → Set (Point δ)} {Y : Set (Point δ)}
 theorem FloorCover.refine (h : FloorCover k B C i τ Y)
     (h' : FloorCover k B X i τ A)
     (hk : ∀ j, ℵ₀ ≤ k j) (hp : ∀ j, #(Point δ) < k j)
@@ -178,29 +145,14 @@ theorem DominantTrace.floors (h : DominantTrace k μ B E R)
     exact hn ⟨d,he ▸ hv⟩
   exact ⟨lt_of_le_of_ne hh.1 hne,hh.2 (lt_of_le_of_ne hh.1 hne)⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# A countable atlas above the entire reflected prefix
+## A countable atlas above the entire reflected prefix
 
 No ultrafilter is fixed when covering the sites of T below i.
 At each station the resulting test can be passed at every
 sufficiently high floor, not merely on infinitely many floors.
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j ε : Point δ} {C E T : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {d m n w : ℕ}
-  {S : ℕ → Set (Point δ)} {p q : ℕ → ℕ} {A R D X : Set (Point δ)} {γ : Cardinal.{u}}
-
-  {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ} {V : Point δ → Ideal (Point δ)}
-  {b : Point δ → Cardinal.{u}} {g : Point δ → Point δ} {l : Point δ}
-
-  {F : ℕ → Set (Point δ)} {Y : Set (Point δ)}
 structure FloorAtlas (k : Point δ → Cardinal.{u}) (B : Cardinal.{u} → Set (Point δ × ℕ))
     (R T : Set (Point δ)) (i : Point δ) (τ : Cardinal.{u}) (F : ℕ → Set (Point δ)) : Prop where
   cover : ∀ d, FloorCover k B (terminalFloor k B R d) i τ (F d)
@@ -228,25 +180,10 @@ theorem FloorAtlas.nested (h : FloorAtlas k B R T i τ F)
     ∃ t ∈ F n, TerminalTest k B t j :=
   (h.cover _).refine (h.cover _) hk hp hB (terminalFloor_mono hn) hj
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Choose once on the whole prefix, independently of the law
+## Choose once on the whole prefix, independently of the law
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j ε : Point δ} {C E T : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {d m n w : ℕ}
-  {S : ℕ → Set (Point δ)} {p q : ℕ → ℕ} {A R D X : Set (Point δ)} {γ : Cardinal.{u}}
-
-  {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ} {V : Point δ → Ideal (Point δ)}
-  {b : Point δ → Cardinal.{u}} {g : Point δ → Point δ} {l : Point δ}
-
-  {F : ℕ → Set (Point δ)} {Y : Set (Point δ)}
 def AtlasMap (k : Point δ → Cardinal.{u}) (B : Cardinal.{u} → Set (Point δ × ℕ))
     (T : Set (Point δ)) (i : Point δ) (F : ℕ → Set (Point δ))
     (g : Point δ → Point δ) : Prop :=
@@ -273,29 +210,14 @@ theorem FloorAtlas.true_value (h : FloorAtlas k B R T i τ F) (ht : j ∈ ⋃ n,
   obtain ⟨hl,ha⟩ := (h.cover d).label _ hd
   exact ⟨hl,ha.mono (show terminalFloor k B R d ⊆ R from fun _ h => h.1)⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Simultaneous spectral comparison on every original tail law
+## Simultaneous spectral comparison on every original tail law
 
 The comparison comes from actual generator membership. No
 general monotonicity of true cofinality under pointwise
 increase of the regular factors would be valid here.
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j ε : Point δ} {C E T : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {d m n w : ℕ}
-  {S : ℕ → Set (Point δ)} {p q : ℕ → ℕ} {A R D X : Set (Point δ)} {γ : Cardinal.{u}}
-
-  {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ} {V : Point δ → Ideal (Point δ)}
-  {b : Point δ → Cardinal.{u}} {g : Point δ → Point δ} {l : Point δ}
-
-  {F : ℕ → Set (Point δ)} {Y : Set (Point δ)}
 theorem AtlasMap.large (h : AtlasMap k B T i F g) (hu : CutLaw T i U) :
     (U.pushforward g).Eventually (· ∈ (⋃ n, F n : Set (Point δ))) :=
   U.eventually_mono hu.sites fun j hj => (h j hj).1
@@ -324,25 +246,10 @@ theorem FloorAtlas.read (h : FloorAtlas k B R T i τ F)
   obtain ⟨W,hW,hv⟩ := he
   exact ht.2 _ ((hW.enlarge hr).on_prefix hv)
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Every allowed projection preserves the original terminal defect
+## Every allowed projection preserves the original terminal defect
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j ε : Point δ} {C E T : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {d m n w : ℕ}
-  {S : ℕ → Set (Point δ)} {p q : ℕ → ℕ} {A R D X : Set (Point δ)} {γ : Cardinal.{u}}
-
-  {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ} {V : Point δ → Ideal (Point δ)}
-  {b : Point δ → Cardinal.{u}} {g : Point δ → Point δ} {l : Point δ}
-
-  {F : ℕ → Set (Point δ)} {Y : Set (Point δ)}
 theorem FloorAtlas.preserve (h : FloorAtlas k B R T i τ F) (hs : AtlasMap k B T i F g)
     (hk : ∀ j, ℵ₀ ≤ k j) (hp : ∀ j, #(Point δ) < k j)
     (hB : JechSystem (rowArray k) B) (hr : R ⊆ E) (ht : PrefixTop k E i τ)
@@ -368,25 +275,10 @@ theorem FloorAtlas.beyond (h : FloorAtlas k B R T i τ F)
   obtain ⟨t,ht,hjt,hti⟩ := hW.strict_limit.2 _ hn
   exact hlt.not_ge (Order.succ_le_iff.mpr ((omegaStep_le (hg hjt) (hr _ ht)).trans_lt (hg hti)))
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# A terminal law concentrated on a countable list has a countable cut
+## A terminal law concentrated on a countable list has a countable cut
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j ε : Point δ} {C E T : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {d m n w : ℕ}
-  {S : ℕ → Set (Point δ)} {p q : ℕ → ℕ} {A R D X : Set (Point δ)} {γ : Cardinal.{u}}
-
-  {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ} {V : Point δ → Ideal (Point δ)}
-  {b : Point δ → Cardinal.{u}} {g : Point δ → Point δ} {l : Point δ}
-
-  {F : ℕ → Set (Point δ)} {Y : Set (Point δ)}
 theorem CutLaw.countable_trace (h : CutLaw C i U) (hS : Y.Countable)
     (hy : U.Eventually (· ∈ Y)) : Order.cof (Iio i) = ℵ₀ := by
   have hx := h.accumulates h.strict_limit.1 hy
@@ -433,25 +325,10 @@ theorem CutLaw.terminal_bands (h : CutLaw C l U)
     rw [Function.iterate_succ_apply']
     exact (omegaStep_monotone hlt.le).trans_lt (h.terminal_gap hu hk hg hs ht hj)
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Apply a single preselected map to any law realizing the defect
+## Apply a single preselected map to any law realizing the defect
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j ε : Point δ} {C E T : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {d m n w : ℕ}
-  {S : ℕ → Set (Point δ)} {p q : ℕ → ℕ} {A R D X : Set (Point δ)} {γ : Cardinal.{u}}
-
-  {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ} {V : Point δ → Ideal (Point δ)}
-  {b : Point δ → Cardinal.{u}} {g : Point δ → Point δ} {l : Point δ}
-
-  {F : ℕ → Set (Point δ)} {Y : Set (Point δ)}
 def CountableProjection (k : Point δ → Cardinal.{u}) (μ : Cardinal.{u})
     (i : Point δ) (U : Ideal (Point δ)) (τ : Cardinal.{u})
     (g : Point δ → Point δ) : Prop :=
@@ -483,29 +360,14 @@ theorem FloorAtlas.project (h : FloorAtlas k B R T i τ F) (hs : AtlasMap k B T 
     hx.lower hc hg hl hsing (fun t => rowArray_regular h0 (t,0))
       (base_lt_horizontalRow k 0) hd.value⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Either one floor realizes the value or a whole countable atlas works
+## Either one floor realizes the value or a whole countable atlas works
 
 At a cut of the refined club choose the finite covers and the
 thresholds before quantifying over the original terminal laws.
 The latter may still have different target cuts.
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j ε : Point δ} {C E T : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {d m n w : ℕ}
-  {S : ℕ → Set (Point δ)} {p q : ℕ → ℕ} {A R D X : Set (Point δ)} {γ : Cardinal.{u}}
-
-  {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ} {V : Point δ → Ideal (Point δ)}
-  {b : Point δ → Cardinal.{u}} {g : Point δ → Point δ} {l : Point δ}
-
-  {F : ℕ → Set (Point δ)} {Y : Set (Point δ)}
 def UniformAtlas (k : Point δ → Cardinal.{u}) (μ : Cardinal.{u})
     (B : Cardinal.{u} → Set (Point δ × ℕ)) (R T : Set (Point δ))
     (i : Point δ) (τ : Cardinal.{u}) : Prop :=

@@ -9,16 +9,14 @@ namespace InfinitaryCombinatorics.PCF
 open Cardinal Set PcfProject
 universe u
 
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j ε : Point δ} {C E T : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {d m n w : ℕ}
-  {S : ℕ → Set (Point δ)} {p q : ℕ → ℕ} {A R D X : Set (Point δ)} {γ : Cardinal.{u}}
+variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}} {i j : Point δ}
+  {C E T : Set (Point δ)} {U : Ideal (Point δ)} {B : Cardinal.{u} → Set (Point δ × ℕ)}
+  {d m n : ℕ} {S : ℕ → Set (Point δ)} {p q : ℕ → ℕ} {A R D X : Set (Point δ)}
+  {γ : Cardinal.{u}} {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ} {V : Point δ → Ideal (Point δ)}
+  {l : Point δ} {G : ℕ → Set (Point δ)} {z : Point δ → ℕ → Point δ} {Z : Set ℕ}
+  {H : Ideal (Point δ × ℕ)} {W : Point δ × ℕ → Ideal (Point δ)}
+  {c : Point δ × ℕ → Cardinal.{u}}
 
-  {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ} {V : Point δ → Ideal (Point δ)}
-  {b : Point δ → Cardinal.{u}} {g : Point δ → Point δ} {l : Point δ}
-
-  {F G : ℕ → Set (Point δ)} {y z : Point δ → ℕ → Point δ} {Z L : Set ℕ}
-  {H : Ideal (Point δ × ℕ)} {W : Point δ × ℕ → Ideal (Point δ)} {c : Point δ × ℕ → Cardinal.{u}}
 def FloorSchedule (q : ℕ → ℕ) : Prop :=
   (∀ n, q n ≤ n) ∧ ∀ d, ∃ a, ∀ n ≥ a, d ≤ q n
 
@@ -55,26 +53,10 @@ theorem GuardedLabels.exists_cover (hk : ∀ j, ℵ₀ ≤ k j) (hp : ∀ j, #(P
   obtain ⟨s,hs,hev⟩ := hc n W hW he
   exact ⟨s,⟨hs,hn⟩,hev⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Reflecting the scheduled covers to the original prefix
+## Reflecting the scheduled covers to the original prefix
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j ε : Point δ} {C E T : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {d m n w : ℕ}
-  {S : ℕ → Set (Point δ)} {p q : ℕ → ℕ} {A R D X : Set (Point δ)} {γ : Cardinal.{u}}
-
-  {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ} {V : Point δ → Ideal (Point δ)}
-  {b : Point δ → Cardinal.{u}} {g : Point δ → Point δ} {l : Point δ}
-
-  {F G : ℕ → Set (Point δ)} {y z : Point δ → ℕ → Point δ} {Z L : Set ℕ}
-  {H : Ideal (Point δ × ℕ)} {W : Point δ × ℕ → Ideal (Point δ)} {c : Point δ × ℕ → Cardinal.{u}}
 theorem GuardedLabels.catches (h : GuardedLabels k B R i τ q G)
     (hB : JechSystem (rowArray k) B) (ht : τ < μ) (hq : FloorSchedule q)
     (hdom : ∀ t ∈ R, t < i → (t,0) ∈ B τ)
@@ -93,26 +75,10 @@ theorem GuardedLabels.catches (h : GuardedLabels k B R i τ q G)
   obtain ⟨s,hs',hv⟩ := hc n (max_le_iff.mp hn).2 _ (hV.enlarge hs) he
   exact ⟨s,hs',hread n _ ((h.labels n s hs').2.1.trans ht) hv⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Finite packet support by compression on every cofinal height set
+## Finite packet support by compression on every cofinal height set
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j ε : Point δ} {C E T : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {d m n w : ℕ}
-  {S : ℕ → Set (Point δ)} {p q : ℕ → ℕ} {A R D X : Set (Point δ)} {γ : Cardinal.{u}}
-
-  {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ} {V : Point δ → Ideal (Point δ)}
-  {b : Point δ → Cardinal.{u}} {g : Point δ → Point δ} {l : Point δ}
-
-  {F G : ℕ → Set (Point δ)} {y z : Point δ → ℕ → Point δ} {Z L : Set ℕ}
-  {H : Ideal (Point δ × ℕ)} {W : Point δ × ℕ → Ideal (Point δ)} {c : Point δ × ℕ → Cardinal.{u}}
 theorem GuardedLabels.packet_bound (h : GuardedLabels k B R i τ q G) (S : Set ℕ) :
     packetIndex G S ⊆ B τ := by
   intro x hx
@@ -141,26 +107,10 @@ theorem GuardedLabels.support (h : GuardedLabels k B R i τ q G)
   exact hB.compress (rowArray_regular hk) (rowArray_progressive hk hp) he
     (h.packet_bound S) (fun _ hx => hx)
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# All scheduled addresses stay at or above the source cut
+## All scheduled addresses stay at or above the source cut
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j ε : Point δ} {C E T : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {d m n w : ℕ}
-  {S : ℕ → Set (Point δ)} {p q : ℕ → ℕ} {A R D X : Set (Point δ)} {γ : Cardinal.{u}}
-
-  {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ} {V : Point δ → Ideal (Point δ)}
-  {b : Point δ → Cardinal.{u}} {g : Point δ → Point δ} {l : Point δ}
-
-  {F G : ℕ → Set (Point δ)} {y z : Point δ → ℕ → Point δ} {Z L : Set ℕ}
-  {H : Ideal (Point δ × ℕ)} {W : Point δ × ℕ → Ideal (Point δ)} {c : Point δ × ℕ → Cardinal.{u}}
 theorem GuardedLabels.after (h : GuardedLabels k B R i τ q G)
     (hk : ∀ j, ℵ₀ ≤ k j) (hg : StrictMono k) (hc : ContinuousBelow k)
     (hi : Order.IsSuccLimit i) (hs : (k i).IsSingular) (hj : j ∈ G n) : i ≤ j := by
@@ -188,26 +138,10 @@ theorem GuardedLabels.all_bands (h : GuardedLabels k B R i τ q G)
     rw [Function.iterate_succ_apply']
     exact (omegaStep_monotone hlo.le).trans_lt hup
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# A later countable-cofinal receiver for every guard schedule
+## A later countable-cofinal receiver for every guard schedule
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j ε : Point δ} {C E T : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {d m n w : ℕ}
-  {S : ℕ → Set (Point δ)} {p q : ℕ → ℕ} {A R D X : Set (Point δ)} {γ : Cardinal.{u}}
-
-  {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ} {V : Point δ → Ideal (Point δ)}
-  {b : Point δ → Cardinal.{u}} {g : Point δ → Point δ} {l : Point δ}
-
-  {F G : ℕ → Set (Point δ)} {y z : Point δ → ℕ → Point δ} {Z L : Set ℕ}
-  {H : Ideal (Point δ × ℕ)} {W : Point δ × ℕ → Ideal (Point δ)} {c : Point δ × ℕ → Cardinal.{u}}
 theorem GuardedLabels.receiver (h : GuardedLabels k B R i τ q G)
     (hk : ∀ j, ℵ₀ ≤ k j) (hp : ∀ j, #(Point δ) < k j)
     (hg : StrictMono k) (hc : ContinuousBelow k) (he : ∀ ξ < μ, ∃ j, ξ < k j)
@@ -224,26 +158,10 @@ theorem GuardedLabels.receiver (h : GuardedLabels k B R i τ q G)
     ⟨ciSup_le (fun n => (hband n).le),hrep.2.1,hrep.le_pp.trans_eq (ppGammaStrict_cof hrep.1)⟩,
     hR,hden⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Choosing address witnesses with the gate on the selected row
+## Choosing address witnesses with the gate on the selected row
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j ε : Point δ} {C E T : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {d m n w : ℕ}
-  {S : ℕ → Set (Point δ)} {p q : ℕ → ℕ} {A R D X : Set (Point δ)} {γ : Cardinal.{u}}
-
-  {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ} {V : Point δ → Ideal (Point δ)}
-  {b : Point δ → Cardinal.{u}} {g : Point δ → Point δ} {l : Point δ}
-
-  {F G : ℕ → Set (Point δ)} {y z : Point δ → ℕ → Point δ} {Z L : Set ℕ}
-  {H : Ideal (Point δ × ℕ)} {W : Point δ × ℕ → Ideal (Point δ)} {c : Point δ × ℕ → Cardinal.{u}}
 structure GuardedReadout (k : Point δ → Cardinal.{u}) (B : Cardinal.{u} → Set (Point δ × ℕ))
     (R : Set (Point δ)) (i : Point δ) (q : ℕ → ℕ) (G : ℕ → Set (Point δ))
     (W : Point δ × ℕ → Ideal (Point δ)) : Prop where
@@ -273,26 +191,10 @@ theorem GuardedReadout.join (h : GuardedReadout k B R i q G W)
   exact (Ideal.fubini_eventually_iff H W _).mpr
     (H.eventually_of_forall fun j => (h.law j).finalSeg _ ht)
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# The complete Fubini margin dominates the packet, without a common low cover
+## The complete Fubini margin dominates the packet, without a common low cover
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j ε : Point δ} {C E T : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {d m n w : ℕ}
-  {S : ℕ → Set (Point δ)} {p q : ℕ → ℕ} {A R D X : Set (Point δ)} {γ : Cardinal.{u}}
-
-  {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ} {V : Point δ → Ideal (Point δ)}
-  {b : Point δ → Cardinal.{u}} {g : Point δ → Point δ} {l : Point δ}
-
-  {F G : ℕ → Set (Point δ)} {y z : Point δ → ℕ → Point δ} {Z L : Set ℕ}
-  {H : Ideal (Point δ × ℕ)} {W : Point δ × ℕ → Ideal (Point δ)} {c : Point δ × ℕ → Cardinal.{u}}
 theorem GuardedReadout.reflect (h : GuardedReadout k B R i q G W)
     (hk : ∀ j, ℵ₀ ≤ k j) (hp : ∀ j, #(Point δ) < k j)
     (hB : JechSystem (rowArray k) B) (hq : FloorSchedule q)
@@ -322,26 +224,10 @@ theorem GuardedReadout.sandwich (h : GuardedReadout k B R i q G W)
     (terminal_generator_large hk hp hB (h.join hu).ultra hv)),
     htop.2 _ (((h.join hu).enlarge hRE).on_prefix hv)⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Reading the same terminal value for all outer tests of maximal packet value
+## Reading the same terminal value for all outer tests of maximal packet value
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j ε : Point δ} {C E T : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {d m n w : ℕ}
-  {S : ℕ → Set (Point δ)} {p q : ℕ → ℕ} {A R D X : Set (Point δ)} {γ : Cardinal.{u}}
-
-  {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ} {V : Point δ → Ideal (Point δ)}
-  {b : Point δ → Cardinal.{u}} {g : Point δ → Point δ} {l : Point δ}
-
-  {F G : ℕ → Set (Point δ)} {y z : Point δ → ℕ → Point δ} {Z L : Set ℕ}
-  {H : Ideal (Point δ × ℕ)} {W : Point δ × ℕ → Ideal (Point δ)} {c : Point δ × ℕ → Cardinal.{u}}
 theorem GuardedReadout.margin (h : GuardedReadout k B R i q G W)
     (hk : ∀ j, ℵ₀ ≤ k j) (hp : ∀ j, #(Point δ) < k j)
     (hB : JechSystem (rowArray k) B) (hq : FloorSchedule q)
@@ -372,26 +258,10 @@ theorem GuardedReadout.profile (h : GuardedReadout k B R i q G W)
     W (fun x => (h.law x).ultra) hv hu hρ
   exact unique_tcf _ hf (h.margin hk hp hB hq hRE htop hu hs ht) ▸ hρ
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# The measured height pushforward and its entire family of inner profiles
+## The measured height pushforward and its entire family of inner profiles
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j ε : Point δ} {C E T : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {d m n w : ℕ}
-  {S : ℕ → Set (Point δ)} {p q : ℕ → ℕ} {A R D X : Set (Point δ)} {γ : Cardinal.{u}}
-
-  {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ} {V : Point δ → Ideal (Point δ)}
-  {b : Point δ → Cardinal.{u}} {g : Point δ → Point δ} {l : Point δ}
-
-  {F G : ℕ → Set (Point δ)} {y z : Point δ → ℕ → Point δ} {Z L : Set ℕ}
-  {H : Ideal (Point δ × ℕ)} {W : Point δ × ℕ → Ideal (Point δ)} {c : Point δ × ℕ → Cardinal.{u}}
 structure GuardedEdge (k : Point δ → Cardinal.{u}) (B : Cardinal.{u} → Set (Point δ × ℕ))
     (R : Set (Point δ)) (i : Point δ) (τ : Cardinal.{u}) (q : ℕ → ℕ)
     (G : ℕ → Set (Point δ)) (l : Point δ) (Z : Set ℕ) : Prop where
@@ -427,26 +297,10 @@ theorem GuardedEdge.lift (h : GuardedEdge k B R i τ q G l Z)
   obtain ⟨ha,hb,_⟩ := hc H hH ((hpush univ).mpr (J.eventually_of_forall fun _ => trivial)) hv
   exact ⟨ha,hb⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Lifting all prescribed height laws back to the source terminal row
+## Lifting all prescribed height laws back to the source terminal row
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j ε : Point δ} {C E T : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {d m n w : ℕ}
-  {S : ℕ → Set (Point δ)} {p q : ℕ → ℕ} {A R D X : Set (Point δ)} {γ : Cardinal.{u}}
-
-  {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ} {V : Point δ → Ideal (Point δ)}
-  {b : Point δ → Cardinal.{u}} {g : Point δ → Point δ} {l : Point δ}
-
-  {F G : ℕ → Set (Point δ)} {y z : Point δ → ℕ → Point δ} {Z L : Set ℕ}
-  {H : Ideal (Point δ × ℕ)} {W : Point δ × ℕ → Ideal (Point δ)} {c : Point δ × ℕ → Cardinal.{u}}
 theorem ReceiverData.guarded_edges (h : ReceiverData k μ C D B P r f)
     (hd : δ.IsRegular) (hu : ℵ₀ < δ) (hk : ∀ j, δ < k j)
     (hc : ContinuousBelow k) (hg : StrictMono k) (he : ∀ ξ < μ, ∃ j, ξ < k j)

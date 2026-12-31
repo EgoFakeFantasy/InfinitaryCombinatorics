@@ -10,18 +10,14 @@ namespace InfinitaryCombinatorics.PCF
 open Cardinal Set PcfProject
 universe u
 
-variable {δ μ χ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {C E H S T X Y : Set (Point δ)} {J U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a m n R : ℕ}
-  {i j : Point δ} {e f : ℕ → Point δ} {x : Point δ → ℕ → Point δ}
-  {q : Point δ → Point δ} {b c : ℕ → Cardinal.{u}}
-  {L : ℕ → Point δ → Cardinal.{u}}
-  {P : ℕ × ℕ → Point δ → Prop} {z : ℕ × ℕ → Prop}
-  {Z : Set (Point δ)} {N : ℕ}
-  {r : ℕ → ℕ} {h t : Point δ → ℕ} {g : ℕ → Point δ → Ordinal.{u}}
-  {p y y' : Point δ → Cardinal.{u}} {D : Point δ → Ideal (Point δ)}
-  {d : ℕ → ProfileRequest k e x L c a R}
-  {η : ℕ → Point δ → Cardinal.{u}} {u : Point δ → ℕ}
+variable {δ μ : Cardinal.{u}}
+
+section
+
+variable {k : Point δ → Cardinal.{u}} {a m n R : ℕ} {j : Point δ} {e : ℕ → Point δ}
+  {x : Point δ → ℕ → Point δ} {q : Point δ → Point δ} {c : ℕ → Cardinal.{u}}
+  {L : ℕ → Point δ → Cardinal.{u}} {Z : Set (Point δ)} {g : ℕ → Point δ → Ordinal.{u}}
+  {d : ℕ → ProfileRequest k e x L c a R} {η : ℕ → Point δ → Cardinal.{u}}
 
 theorem OwnerTest.not_original (w : OwnerTest d g η Z q m n j) :
     η m j ≠ L n j ∧ ∀ l ∈ ownerPacket Z q j, η m j ≠ horizontalRow k n l := by
@@ -29,21 +25,18 @@ theorem OwnerTest.not_original (w : OwnerTest d g η Z q m n j) :
   rw [w.raw] at hx
   exact ⟨fun he => hx (Or.inl he),fun l hl he => hx (Or.inr ⟨l,hl,he.symm⟩)⟩
 
-end InfinitaryCombinatorics.PCF
+end
 
 /-!
-# Compactness tests for true cofinality on arbitrary closed families of laws
+## Compactness tests for true cofinality on arbitrary closed families of laws
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
+section
 
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {C E H S T X Y D Z : Set (Point δ)} {J U V : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a m n r d : ℕ}
-  {i p j : Point δ} {P Q : Point δ → Set (Ideal (Point δ))}
-  {𝒜 : Set (Ideal (Point δ))}
+variable {τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
+  {C E H S T X Y D : Set (Point δ)} {U V : Ideal (Point δ)}
+  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a m n d : ℕ} {i p j : Point δ}
+  {P Q : Point δ → Set (Ideal (Point δ))} {𝒜 : Set (Ideal (Point δ))}
 
 theorem ClubReading.closed (h : ClubReading b) (hc : LawCluster 𝒜 U)
     (hv : ∀ V ∈ 𝒜, V.IsUltrafilterDual)
@@ -56,21 +49,9 @@ theorem ClubReading.closed (h : ClubReading b) (hc : LawCluster 𝒜 U)
   exact ⟨hc.retain fun V hm => (hw V hm).1,
     fun _ h' => hc.retain fun V hm => (hw V hm).2 _ h'⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# The maximum over a closed family is an actual ultrafilter reading
+## The maximum over a closed family is an actual ultrafilter reading
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {C E H S T X Y D Z : Set (Point δ)} {J U V : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a m n r d : ℕ}
-  {i p j : Point δ} {P Q : Point δ → Set (Ideal (Point δ))}
-  {𝒜 : Set (Ideal (Point δ))}
 
 def ClubScores (b : Point δ → Cardinal.{u}) (𝒜 : Set (Ideal (Point δ))) :
     Set Cardinal.{u} := {τ | ∃ U ∈ 𝒜, HasTrueCofinality (frame b U) (length τ)}
@@ -98,21 +79,9 @@ theorem ClubReading.greatest (h : ClubReading b) (hne : 𝒜.Nonempty)
   exact ⟨τ,⟨U,hu,ht⟩,fun ν hn => h.closed_above (hU ⟨ν,hn⟩)
     (fun _ hw => hv _ hw.1) (fun _ hw => hw.2) ht⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# A closed family of genuine cut laws surviving every global club
+## A closed family of genuine cut laws surviving every global club
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {C E H S T X Y D Z : Set (Point δ)} {J U V : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a m n r d : ℕ}
-  {i p j : Point δ} {P Q : Point δ → Set (Ideal (Point δ))}
-  {𝒜 : Set (Ideal (Point δ))}
 
 theorem ClubPressure.window (v : ClubPressure E P) (hc : LawCluster (clubWindow P D i) U) :
     U ∈ clubWindow P D i :=
@@ -122,26 +91,16 @@ theorem ClubPressure.top (v : ClubPressure E P) (h : ClubReading b) (hi : i ∈ 
     ∃ τ, IsGreatest (ClubScores b (clubWindow P D i)) τ :=
   h.greatest hi (fun _ h' => (v.cut _ _ h'.1).ultra) (fun _ hc => v.window hc)
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Scores are regular, progressive, and monotone on nonempty restrictions
+## Scores are regular, progressive, and monotone on nonempty restrictions
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {C E H S T X Y D Z : Set (Point δ)} {J U V : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a m n r d : ℕ}
-  {i p j : Point δ} {P Q : Point δ → Set (Ideal (Point δ))}
-  {𝒜 : Set (Ideal (Point δ))}
 
 structure ClubPeakMap (P : Point δ → Set (Ideal (Point δ))) (b : Point δ → Cardinal.{u})
     (f : Set (Point δ) → Point δ → Cardinal.{u}) : Prop where
   valid : ∀ D, ClubReading (f D)
   greatest : ∀ D i, i ∈ clubSites P D → IsGreatest (ClubScores b (clubWindow P D i)) (f D i)
+
+section
 
 variable {f : Set (Point δ) → Point δ → Cardinal.{u}}
 
@@ -174,23 +133,9 @@ theorem ClubPressure.peaks (v : ClubPressure E P) (h : ClubReading b) :
   choose f hr hp hf using aux
   exact ⟨f,fun D => ⟨hr D,hp D⟩,hf⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# A peak score stable on stationary sets under every subsequent club thinning
+## A peak score stable on stationary sets under every subsequent club thinning
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {C E H S T X Y D Z : Set (Point δ)} {J U V : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a m n r d : ℕ}
-  {i p j : Point δ} {P Q : Point δ → Set (Ideal (Point δ))}
-  {𝒜 : Set (Ideal (Point δ))}
-
-variable {f : Set (Point δ) → Point δ → Cardinal.{u}}
 
 theorem ClubPeakMap.stable (w : ClubPeakMap P b f) (v : ClubPressure E P)
     (hd : δ.IsRegular) (hu : ℵ₀ < δ) :
@@ -231,21 +176,11 @@ theorem ClubPeakMap.stable (w : ClubPeakMap P b f) (v : ClubPressure E P)
     (range fun n => f (D n) i) ⟨_,0,rfl⟩
   exact hmin _ ⟨n+1,rfl⟩ (aux n)
 
-end InfinitaryCombinatorics.PCF
+end
 
 /-!
-# Scoring one more actual product retains the full club-survival property
+## Scoring one more actual product retains the full club-survival property
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {C E H S T X Y D Z : Set (Point δ)} {J U V : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a m n r d : ℕ}
-  {i p j : Point δ} {P Q : Point δ → Set (Ideal (Point δ))}
-  {𝒜 : Set (Ideal (Point δ))}
 
 theorem ClubPressure.score (v : ClubPressure E P) (h : ClubReading b)
     (hd : δ.IsRegular) (hu : ℵ₀ < δ) :
@@ -269,21 +204,9 @@ theorem ClubPressure.score (v : ClubPressure E P) (h : ClubReading b)
   exact ⟨U,⟨clubWindow_mono inter_subset_left hm,hw⟩,
     U.eventually_mono hm.2 fun _ h' => h'.2⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# All club restrictions define a single family of large sets of receiving cuts
+## All club restrictions define a single family of large sets of receiving cuts
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {C E H S T X Y D Z : Set (Point δ)} {J U V : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a m n r d : ℕ}
-  {i p j : Point δ} {P Q : Point δ → Set (Ideal (Point δ))}
-  {𝒜 : Set (Ideal (Point δ))}
 
 def clubStress (P : Point δ → Set (Ideal (Point δ))) (D : Set (Point δ)) : Set (Point δ) :=
   D ∩ clubSites P D
@@ -303,21 +226,9 @@ theorem ClubPressure.diagonal (v : ClubPressure E P)
 def StressSmall (P : Point δ → Set (Ideal (Point δ))) (s : Point δ → Prop) : Prop :=
   ∃ D, IsClub D ∧ ∀ i ∈ clubStress P D, ¬s i
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# The dual ideal of persistent scores is proper and contains the nonstationary ideal
+## The dual ideal of persistent scores is proper and contains the nonstationary ideal
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {C E H S T X Y D Z : Set (Point δ)} {J U V : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a m n r d : ℕ}
-  {i p j : Point δ} {P Q : Point δ → Set (Ideal (Point δ))}
-  {𝒜 : Set (Ideal (Point δ))}
 
 def pressureIdeal (P : Point δ → Set (Ideal (Point δ))) (hd : δ.IsRegular) (hu : ℵ₀ < δ) :
     Ideal (Point δ) where
@@ -346,21 +257,9 @@ theorem pressureIdeal.stress (P : Point δ → Set (Ideal (Point δ)))
     (pressureIdeal P hd hu).Eventually (· ∈ (clubStress P D)) :=
   ⟨D,hD,fun _ h hn => hn h⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Normality and inclusion for nested families of cut laws
+## Normality and inclusion for nested families of cut laws
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {C E H S T X Y D Z : Set (Point δ)} {J U V : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a m n r d : ℕ}
-  {i p j : Point δ} {P Q : Point δ → Set (Ideal (Point δ))}
-  {𝒜 : Set (Ideal (Point δ))}
 
 theorem ClubPressure.normal (v : ClubPressure E P) (hd : δ.IsRegular) (hu : ℵ₀ < δ) :
     IsNormalIdeal (pressureIdeal P hd hu) := by
@@ -386,21 +285,9 @@ theorem pressureIdeal.mono (hd : δ.IsRegular) (hu : ℵ₀ < δ)
   rintro i ⟨hi,U,hU,hU'⟩
   exact hA i ⟨hi,U,h i hU,hU'⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Survival under any single club thinning of the original source
+## Survival under any single club thinning of the original source
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {C E H S T X Y D Z : Set (Point δ)} {J U V : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a m n r d : ℕ}
-  {i p j : Point δ} {P Q : Point δ → Set (Ideal (Point δ))}
-  {𝒜 : Set (Ideal (Point δ))}
 
 theorem TracePlateau.contact_many (q : TracePlateau k μ G E d)
     (h : CutRowData k μ G C) (hd : δ.IsRegular) (hC : IsClub C)
@@ -420,21 +307,9 @@ theorem TracePlateau.contact_many (q : TracePlateau k μ G E d)
     hc i hi,hv i (mem_singleton i) U hU⟩,?_⟩
   exact U.eventually_mono hU.sites fun _ h' => (hX h'.1).2
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Fix the finite-row threshold before the global clubs and all outer laws
+## Fix the finite-row threshold before the global clubs and all outer laws
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {C E H S T X Y D Z : Set (Point δ)} {J U V : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a m n r d : ℕ}
-  {i p j : Point δ} {P Q : Point δ → Set (Ideal (Point δ))}
-  {𝒜 : Set (Ideal (Point δ))}
 
 theorem TracePlateau.contact_pressure (q : TracePlateau k μ G E d)
     (h : CutRowData k μ G C) (hd : δ.IsRegular) (hC : IsClub C)
@@ -457,21 +332,9 @@ theorem TracePlateau.contact_pressure (q : TracePlateau k μ G E d)
   rintro i ⟨U,hU⟩
   exact ⟨U,clubWindow_mono (iInter_subset D a) hU⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# High simultaneous club pressure from the original failure, on any prescribed stationary trace
+## High simultaneous club pressure from the original failure, on any prescribed stationary trace
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {C E H S T X Y D Z : Set (Point δ)} {J U V : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a m n r d : ℕ}
-  {i p j : Point δ} {P Q : Point δ → Set (Ideal (Point δ))}
-  {𝒜 : Set (Ideal (Point δ))}
 
 theorem FiniteRowClub.high_pressure (hf : FiniteRowClub k μ)
     (hm : μ.IsSingular) (hd : δ.IsRegular) (hu : ℵ₀ < δ)
@@ -488,23 +351,14 @@ theorem FiniteRowClub.high_pressure (hf : FiniteRowClub k μ)
   obtain ⟨a,ha,hp⟩ := q.contact_pressure h hd L.ambient hf he hbad
   exact ⟨C,E,G,d,a,hE,h,q,ha,hp⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# One nested system of cuts for all finite initial lists of products
+## One nested system of cuts for all finite initial lists of products
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
+section
 
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {C E H S T X Y D Z : Set (Point δ)} {J U V : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a m n r d : ℕ}
-  {i p j : Point δ} {P Q : Point δ → Set (Ideal (Point δ))}
-  {𝒜 : Set (Ideal (Point δ))}
-  {s : ℕ → Point δ → Cardinal.{u}}
-  {W : ℕ → Point δ → Set (Ideal (Point δ))} {f : ℕ → Cardinal.{u}}
+variable {s : ℕ → Point δ → Cardinal.{u}} {W : ℕ → Point δ → Set (Ideal (Point δ))}
+  {f : ℕ → Cardinal.{u}}
 
 /-- The values for any finite initial list are realized jointly by
 every law in the corresponding stage, not by a row-dependent law. -/
@@ -539,23 +393,9 @@ theorem ClubScoreTower.nested (w : ClubScoreTower k E P s W)
   | refl => exact Subset.rfl
   | step _ ih => exact (w.shrink _ i).trans ih
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# The union of finite-stage normal ideals is proper
+## The union of finite-stage normal ideals is proper
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {C E H S T X Y D Z : Set (Point δ)} {J U V : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a m n r d : ℕ}
-  {i p j : Point δ} {P Q : Point δ → Set (Ideal (Point δ))}
-  {𝒜 : Set (Ideal (Point δ))}
-  {s : ℕ → Point δ → Cardinal.{u}}
-  {W : ℕ → Point δ → Set (Ideal (Point δ))} {f : ℕ → Cardinal.{u}}
 
 theorem ClubScoreTower.increasing (w : ClubScoreTower k E P s W)
     (hd : δ.IsRegular) (hu : ℵ₀ < δ) (hm : m ≤ n) :
@@ -586,23 +426,9 @@ theorem ClubScoreTower.stage (w : ClubScoreTower k E P s W)
     (pressureIdeal (W n) hd hu).Le (w.join hd hu) :=
   fun _ h => ⟨n,h⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Transfer true cofinalities through an explicit sum with an almost-everywhere inner profile
+## Transfer true cofinalities through an explicit sum with an almost-everywhere inner profile
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {C E H S T X Y D Z : Set (Point δ)} {J U V : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a m n r d : ℕ}
-  {i p j : Point δ} {P Q : Point δ → Set (Ideal (Point δ))}
-  {𝒜 : Set (Ideal (Point δ))}
-  {s : ℕ → Point δ → Cardinal.{u}}
-  {W : ℕ → Point δ → Set (Ideal (Point δ))} {f : ℕ → Cardinal.{u}}
 
 /-- Each finite-stage solution extends any prescribed club and sees
 the prescribed stationary source. The incoming ultrafilter need not
@@ -628,23 +454,9 @@ theorem ClubPressure.lift (v : ClubPressure E P) (hd : δ.IsRegular) (hu : ℵ�
   exact (Y i).eventually_mono ((Y i).eventually_and (v.cut _ _ hl.1).sites hl.2)
     fun _ hx => ⟨hx.1.1,hx.2⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# One marginal law per finite list of score equations and prescribed club
+## One marginal law per finite list of score equations and prescribed club
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {C E H S T X Y D Z : Set (Point δ)} {J U V : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a m n r d : ℕ}
-  {i p j : Point δ} {P Q : Point δ → Set (Ideal (Point δ))}
-  {𝒜 : Set (Ideal (Point δ))}
-  {s : ℕ → Point δ → Cardinal.{u}}
-  {W : ℕ → Point δ → Set (Ideal (Point δ))} {f : ℕ → Cardinal.{u}}
 
 def ClubScoreTest (k : Point δ → Cardinal.{u}) (E : Set (Point δ))
     (f : ℕ → Cardinal.{u}) (n : ℕ) (D : Set (Point δ)) :
@@ -667,23 +479,9 @@ theorem ClubScoreTest.mono (hle : m ≤ n) (h : D ⊆ T) :
   rintro V ⟨hv,he,ht⟩
   exact ⟨hv,V.eventually_mono he fun _ hi => ⟨hi.1,h hi.2⟩,fun _ hn => ht _ (hn.trans_le hle)⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Retain all the clubs and all the scores in one original law
+## Retain all the clubs and all the scores in one original law
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {C E H S T X Y D Z : Set (Point δ)} {J U V : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a m n r d : ℕ}
-  {i p j : Point δ} {P Q : Point δ → Set (Ideal (Point δ))}
-  {𝒜 : Set (Ideal (Point δ))}
-  {s : ℕ → Point δ → Cardinal.{u}}
-  {W : ℕ → Point δ → Set (Ideal (Point δ))} {f : ℕ → Cardinal.{u}}
 
 structure GlobalScoreLaw (k : Point δ → Cardinal.{u}) (E : Set (Point δ))
     (V : Ideal (Point δ)) (f : ℕ → Cardinal.{u}) : Prop where
@@ -715,5 +513,9 @@ theorem global_score_law (h : CutRowData k μ G C) (hd : δ.IsRegular)
   intro n
   exact (h.reading n).closed (hV (n+1,p₀.2)) (fun _ hu => hu.1)
     (fun _ hu => hu.2.2 n (lt_add_one _))
+
+end
+
+end
 
 end InfinitaryCombinatorics.PCF

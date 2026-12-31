@@ -9,10 +9,9 @@ open Cardinal Set PcfProject
 universe u
 
 variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {C E H S T X Y D Z : Set (Point δ)} {J U V : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a m n r d : ℕ}
-  {i p j : Point δ} {P Q : Point δ → Set (Ideal (Point δ))}
-  {𝒜 : Set (Ideal (Point δ))}
+  {C E S T D Z : Set (Point δ)} {U V : Ideal (Point δ)}
+  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a n r : ℕ} {i j : Point δ}
+  {P : Point δ → Set (Ideal (Point δ))}
 
 /-- Impose all large-set requirements of the target before choosing the
 outer ultrafilter. No width restriction is needed for this part. -/
@@ -37,21 +36,9 @@ theorem sumDemand.above {I Z : Type u} (L : Ideal I) (F : I → Ideal Z)
   exact ⟨fun _ => True,V.eventually_of_forall fun _ => trivial,
     L.subset_small h fun _ hi => hi.1⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Exact lifting through a fixed directed family of inner laws
+## Exact lifting through a fixed directed family of inner laws
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {C E H S T X Y D Z : Set (Point δ)} {J U V : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a m n r d : ℕ}
-  {i p j : Point δ} {P Q : Point δ → Set (Ideal (Point δ))}
-  {𝒜 : Set (Ideal (Point δ))}
 
 theorem sumDemand.proper {I Z : Type u} {L : Ideal I} {F : I → Ideal Z}
     {V : Ideal Z} (hF : ∀ i, (F i).IsUltrafilterDual)
@@ -78,40 +65,16 @@ theorem sumDemand.lift {I Z : Type u} {L : Ideal I} {F : I → Ideal Z}
   exact (hv.small_or_compl_small S).resolve_right fun hn =>
     (hK.fubini F hF).not_small_and_compl_small S ⟨hs,hle' _ hn⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# The domain of genuine indexed cut laws
+## The domain of genuine indexed cut laws
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {C E H S T X Y D Z : Set (Point δ)} {J U V : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a m n r d : ℕ}
-  {i p j : Point δ} {P Q : Point δ → Set (Ideal (Point δ))}
-  {𝒜 : Set (Ideal (Point δ))}
 
 theorem CutFiber.cut (x : CutFiber P) (w : ClubPressure E P) :
     CutLaw E x.site x.law := w.cut _ _ x.valid
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# The joint club filter on law-coded fibers
+## The joint club filter on law-coded fibers
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {C E H S T X Y D Z : Set (Point δ)} {J U V : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a m n r d : ℕ}
-  {i p j : Point δ} {P Q : Point δ → Set (Ideal (Point δ))}
-  {𝒜 : Set (Ideal (Point δ))}
 
 theorem cutFiberIdeal.site (P : Point δ → Set (Ideal (Point δ))) (hd : δ.IsRegular)
     (hu : ℵ₀ < δ) :
@@ -124,21 +87,9 @@ theorem cutFiberIdeal.site (P : Point δ → Set (Ideal (Point δ))) (hd : δ.Is
   rintro ⟨D,hD,h⟩
   exact ⟨D,hD,fun x hx => h x.site ⟨hx.1,x.law,x.valid,hx.2⟩⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# The full inner marginal is exactly the localized nonstationary ideal
+## The full inner marginal is exactly the localized nonstationary ideal
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {C E H S T X Y D Z : Set (Point δ)} {J U V : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a m n r d : ℕ}
-  {i p j : Point δ} {P Q : Point δ → Set (Ideal (Point δ))}
-  {𝒜 : Set (Ideal (Point δ))}
 
 theorem ClubReservoir.law (w : ClubReservoir E P) (hd : δ.IsRegular)
     (hu : ℵ₀ < δ) :
@@ -165,21 +116,9 @@ theorem ClubReservoir.law (w : ClubReservoir E P) (hd : δ.IsRegular)
   exact x.law.subset_small (x.law.eventually_and hx.2 (x.cut w.toClubPressure).sites)
     fun j hj hh => h j hh.1 ⟨hj,hh.2.1⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Lifting any prescribed original club law without changing it
+## Lifting any prescribed original club law without changing it
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {C E H S T X Y D Z : Set (Point δ)} {J U V : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a m n r d : ℕ}
-  {i p j : Point δ} {P Q : Point δ → Set (Ideal (Point δ))}
-  {𝒜 : Set (Ideal (Point δ))}
 
 /-- The index consists of a cut and a genuine inner law, not merely a cut.
 There is no assertion that every preassigned pair law disintegrates. -/
@@ -193,21 +132,9 @@ theorem ClubReservoir.lift_source (w : ClubReservoir E P) (hd : δ.IsRegular)
   obtain ⟨K,hK,h,hv'⟩ := sumDemand.lift (fun x => (x.cut w.toClubPressure).ultra) hv he
   exact ⟨K,hK,h,cutFiberIdeal.site P hd hu ▸ Ideal.pushforward_mono h CutFiber.site,hv'⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Compressing the lifted source law to the actual two-coordinate carrier
+## Compressing the lifted source law to the actual two-coordinate carrier
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {C E H S T X Y D Z : Set (Point δ)} {J U V : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a m n r d : ℕ}
-  {i p j : Point δ} {P Q : Point δ → Set (Ideal (Point δ))}
-  {𝒜 : Set (Ideal (Point δ))}
 
 def fiberTriangle (P : Point δ → Set (Ideal (Point δ))) (K : Ideal (CutFiber P)) :
     Ideal (Point δ × Point δ) := K.fubini fun x => x.law.pushforward fun j => (x.site,j)
@@ -236,21 +163,9 @@ theorem fiberTriangle.mono {L K : Ideal (CutFiber P)} (hl : L.Le K) :
     (fiberTriangle P L).Le (fiberTriangle P K) :=
   fun _ h => hl _ h
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Both normal projections of one thin relation
+## Both normal projections of one thin relation
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {C E H S T X Y D Z : Set (Point δ)} {J U V : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a m n r d : ℕ}
-  {i p j : Point δ} {P Q : Point δ → Set (Ideal (Point δ))}
-  {𝒜 : Set (Ideal (Point δ))}
 
 def clubTriangle (P : Point δ → Set (Ideal (Point δ))) (hd : δ.IsRegular)
     (hu : ℵ₀ < δ) : Ideal (Point δ × Point δ) :=
@@ -275,21 +190,9 @@ theorem ClubReservoir.proper_triangle (w : ClubReservoir E P) (hd : δ.IsRegular
   rw [← (w.projections hd hu).1] at hp
   exact hp
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Exact prescribed marginals, separately in both directions
+## Exact prescribed marginals, separately in both directions
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {C E H S T X Y D Z : Set (Point δ)} {J U V : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a m n r d : ℕ}
-  {i p j : Point δ} {P Q : Point δ → Set (Ideal (Point δ))}
-  {𝒜 : Set (Ideal (Point δ))}
 
 theorem ClubReservoir.source_triangle (w : ClubReservoir E P) (hd : δ.IsRegular)
     (hu : ℵ₀ < δ) (hv : V.IsUltrafilterDual)
@@ -327,21 +230,9 @@ theorem ClubReservoir.site_triangle (w : ClubReservoir E P) (hd : δ.IsRegular)
   rw [← (w.projections hd hu).2]
   exact Ideal.pushforward_mono (fiberTriangle.mono h) _
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Marginal tail and generator tests against arbitrary cut-dependent assignments
+## Marginal tail and generator tests against arbitrary cut-dependent assignments
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {C E H S T X Y D Z : Set (Point δ)} {J U V : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a m n r d : ℕ}
-  {i p j : Point δ} {P Q : Point δ → Set (Ideal (Point δ))}
-  {𝒜 : Set (Ideal (Point δ))}
 
 theorem clubTriangle.eventually (hd : δ.IsRegular) (hu : ℵ₀ < δ)
     {A : Point δ × Point δ → Prop} (h : ∀ i, ∀ U ∈ P i, U.Eventually fun j => A (i,j)) :
@@ -369,21 +260,9 @@ theorem CutRowData.negative (h : CutRowData k μ G C) (hv : V.IsUltrafilterDual)
   exact ((h.system.readout_iff (rowArray_regular h.aleph)
     (rowArray_progressive h.aleph h.size) hp hv.1 (fun j => (j,n))).mp ht).2 ν hm
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Moving-height negatives on one triangular carrier
+## Moving-height negatives on one triangular carrier
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {C E H S T X Y D Z : Set (Point δ)} {J U V : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a m n r d : ℕ}
-  {i p j : Point δ} {P Q : Point δ → Set (Ideal (Point δ))}
-  {𝒜 : Set (Ideal (Point δ))}
 
 theorem CutRowData.triangle_terminal (h : CutRowData k μ G C)
     (hd : δ.IsRegular) (a : ℕ) (E : Set (Point δ)) (b : Point δ → Cardinal.{u})
@@ -405,21 +284,9 @@ theorem CutRowData.triangle_pure (h : CutRowData k μ G C)
   obtain ⟨ν,_,ht,hg⟩ := hh (r i) (hr i)
   exact h.negative (n := r i+1) hU.ultra ht ((hb i).trans_le hg)
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Preserving a prescribed proper source law before taking ultrafilters
+## Preserving a prescribed proper source law before taking ultrafilters
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {C E H S T X Y D Z : Set (Point δ)} {J U V : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a m n r d : ℕ}
-  {i p j : Point δ} {P Q : Point δ → Set (Ideal (Point δ))}
-  {𝒜 : Set (Ideal (Point δ))}
 
 theorem sumDemand.exact {I Z : Type u} {L : Ideal I} {F : I → Ideal Z}
     {V : Ideal Z} (hF : ∀ i, (F i).IsUltrafilterDual)
@@ -445,21 +312,9 @@ theorem sumDemand.proper_left {I Z : Type u} {L : Ideal I} {F : I → Ideal Z}
   rw [← sumDemand.exact hF he] at hv
   exact fun hh => hv ((sumDemand L F V).subset_small hh fun _ _ => trivial)
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Proper-law lift, with no disintegration assumption
+## Proper-law lift, with no disintegration assumption
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {C E H S T X Y D Z : Set (Point δ)} {J U V : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a m n r d : ℕ}
-  {i p j : Point δ} {P Q : Point δ → Set (Ideal (Point δ))}
-  {𝒜 : Set (Ideal (Point δ))}
 
 theorem ClubReservoir.proper_source (w : ClubReservoir E P) (hd : δ.IsRegular)
     (hu : ℵ₀ < δ) (hv : V.IsProper) (he : ((pointNS hd hu).localize (· ∈ E)).Le V) :
@@ -484,21 +339,9 @@ theorem ClubReservoir.proper_source_triangle (w : ClubReservoir E P) (hd : δ.Is
   rw [fiberTriangle.fst w.toClubPressure]
   exact hh
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Exact true cofinalities on either projection of the two-coordinate carrier
+## Exact true cofinalities on either projection of the two-coordinate carrier
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {C E H S T X Y D Z : Set (Point δ)} {J U V : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a m n r d : ℕ}
-  {i p j : Point δ} {P Q : Point δ → Set (Ideal (Point δ))}
-  {𝒜 : Set (Ideal (Point δ))}
 
 theorem ClubReading.pair (h : ClubReading b) (hu : ℵ₀ < δ)
     {L : Ideal (Point δ × Point δ)} (hl : L.IsProper)
@@ -519,21 +362,9 @@ theorem ClubReservoir.triangle_source_read (w : ClubReservoir E P)
       HasTrueCofinality (frame b ((pointNS hd hu).localize (· ∈ E))) (length τ) := by
   rw [h.pair hu (w.proper_triangle hd hu),(w.projections hd hu).2]
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Simultaneous moving obstructions with an arbitrary prescribed original marginal
+## Simultaneous moving obstructions with an arbitrary prescribed original marginal
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {C E H S T X Y D Z : Set (Point δ)} {J U V : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a m n r d : ℕ}
-  {i p j : Point δ} {P Q : Point δ → Set (Ideal (Point δ))}
-  {𝒜 : Set (Ideal (Point δ))}
 
 /-- All moving tests on one proper two-coordinate law. No intersection
 of the tests is taken. The row index can be any function of the cut,
@@ -557,21 +388,9 @@ theorem MovingTriangle.preserves {L : Ideal (Point δ × Point δ)}
       HasTrueCofinality (frame b V) (length τ) := by
   rw [h.pair hu w.proper,w.source]
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Realizing all signed tests on the same law, before or after an ultra extension
+## Realizing all signed tests on the same law, before or after an ultra extension
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {C E H S T X Y D Z : Set (Point δ)} {J U V : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a m n r d : ℕ}
-  {i p j : Point δ} {P Q : Point δ → Set (Ideal (Point δ))}
-  {𝒜 : Set (Ideal (Point δ))}
 
 theorem ClubReservoir.moving (w : ClubReservoir E (HighContact k E a))
     (h : CutRowData k μ G C) (hd : δ.IsRegular)

@@ -8,10 +8,9 @@ namespace InfinitaryCombinatorics.PCF
 open Cardinal Set PcfProject
 universe u
 
-variable {δ μ τ κ : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j : Point δ} {S T E Q : Set (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {V : Point δ → Ideal (Point δ)}
-  {F : Cardinal.{u} → Cardinal.{u}} {w : Point κ → Point δ}
+variable {δ μ κ : Cardinal.{u}} {k b : Point δ → Cardinal.{u}} {i j : Point δ}
+  {S T E Q : Set (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
+  {V : Point δ → Ideal (Point δ)} {F : Cardinal.{u} → Cardinal.{u}} {w : Point κ → Point δ}
 
 theorem NormalHeight.blocks (n : ℕ) :
     NormalHeight (fun x : Cardinal.{u} => omegaStep^[n] x) := by
@@ -23,20 +22,10 @@ theorem NormalHeight.blocks (n : ℕ) :
 theorem NormalHeight.square : NormalHeight (omegaSquareStep.{u}) :=
   NormalHeight.sup (D := fun n x => omegaStep^[n] x) NormalHeight.blocks
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# An actual reflected law at a tower cut
+## An actual reflected law at a tower cut
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ κ : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j : Point δ} {S T E Q : Set (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {V : Point δ → Ideal (Point δ)}
-  {F : Cardinal.{u} → Cardinal.{u}} {w : Point κ → Point δ}
 /-- Keep the law on the full original index type. Its pushforward
 contains every tail below the same cut and has the indicated upper
 bound. The chosen subset need not contain a club. -/
@@ -78,20 +67,10 @@ theorem RecurrentPrefixTower.reflected_law (h : RecurrentPrefixTower k μ G E Q 
     (fun j => (mk_subtype_le (fun t => w t = j)).trans_lt
       ((mk_ord_toType _).trans_lt (hlt.trans (hb j).2))) hW.1 hν hval
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Compare a normal witness to the original bounded-ideal recursion
+## Compare a normal witness to the original bounded-ideal recursion
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ κ : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j : Point δ} {S T E Q : Set (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {V : Point δ → Ideal (Point δ)}
-  {F : Cardinal.{u} → Cardinal.{u}} {w : Point κ → Point δ}
 theorem RecurrentPrefixTower.reflected_bound (h : RecurrentPrefixTower k μ G E Q T V b)
     (hF : NormalHeight F) (hu : ℵ₀ < δ) (hp : ∀ j, #(Point δ) < k j)
     (hg : StrictMono k) (hc : ContinuousBelow k)
@@ -122,20 +101,10 @@ theorem RecurrentPrefixTower.reflects_above (h : RecurrentPrefixTower k μ G E Q
   obtain ⟨D,hD,hnot⟩ := (not_stationary_iff_exists_club_avoids _).mp no
   exact ⟨D,hD,fun j hj ht => lt_of_not_ge fun hl => hnot j hj ⟨ht,hl⟩⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Missing tower labels force local clubs of large prefix maxima
+## Missing tower labels force local clubs of large prefix maxima
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ κ : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j : Point δ} {S T E Q : Set (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {V : Point δ → Ideal (Point δ)}
-  {F : Cardinal.{u} → Cardinal.{u}} {w : Point κ → Point δ}
 /-- An omission at a cut of uncountable cofinality is never a
 reflection point of the tower sites of height at most ω². In
 particular all genuine self-addresses are excluded at once. -/
