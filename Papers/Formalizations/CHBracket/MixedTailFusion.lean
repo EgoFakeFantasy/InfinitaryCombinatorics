@@ -1,4 +1,6 @@
 import Formalizations.CHBracket.MixedTailChain
+import Formalizations.CHBracket.FusionTop
+import Formalizations.CHBracket.StageTop
 
 /-!
 # Protected quotient fusion for arbitrary internal sequences

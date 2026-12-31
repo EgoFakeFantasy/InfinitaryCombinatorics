@@ -1,4 +1,4 @@
-import Formalizations.CHBracket.ArrayAggregation
+import Formalizations.CHBracket.ArrayBounds
 
 /-!
 # Grades across a pair of successive finite joins

@@ -1,4 +1,5 @@
-import Formalizations.CHBracket.SelectionSlots
+import Formalizations.CHBracket.QuotientSquare
+import Formalizations.CHBracket.ArrayAgreement
 
 /-!
 # Countable exclusions above each coordinate prefix

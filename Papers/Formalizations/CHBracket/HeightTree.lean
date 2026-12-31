@@ -1,4 +1,4 @@
-import Formalizations.CHBracket.MixedSeeds
+import Formalizations.CHBracket.ArrayHistories
 
 /-!
 # Height bounds on the first split of a Sacks tree

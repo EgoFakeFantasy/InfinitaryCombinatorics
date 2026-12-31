@@ -1,4 +1,6 @@
 import Formalizations.CHBracket.TestingDivergence
+import Formalizations.CHBracket.MixedGroundTests
+import Formalizations.CHBracket.MixedGoodTree
 
 /-!
 # A single test tree with a seed for each infinite test family

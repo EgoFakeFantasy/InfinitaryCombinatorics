@@ -1,4 +1,4 @@
-import Formalizations.CHBracket.MixedGradePatch
+import Formalizations.CHBracket.GradePatch
 
 /-!
 # Separating the grades before and after a cut

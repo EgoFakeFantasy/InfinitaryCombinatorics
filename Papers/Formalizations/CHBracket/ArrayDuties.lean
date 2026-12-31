@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.ArrayTickets
+import Formalizations.CHBracket.ArrayLayers
 
 /-!
 # Choosing a tail coordinate from an earlier layer

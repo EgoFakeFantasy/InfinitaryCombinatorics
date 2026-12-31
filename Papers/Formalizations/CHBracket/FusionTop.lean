@@ -1,4 +1,6 @@
 import Formalizations.CHBracket.FusionLift
+import Formalizations.CHBracket.MixedGradeSource
+import Formalizations.CHBracket.FusionRecursion
 
 /-!
 # Fusion in the ground model of the graded tests

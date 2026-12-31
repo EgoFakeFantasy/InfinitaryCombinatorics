@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.FrontNeighborhoods
+import Formalizations.CHBracket.FrontDecision
 
 /-!
 # Downward closure of terminal tests on the actual product

@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.FusionUnion
+import Formalizations.CHBracket.FusionLaws
 
 /-!
 # The invariant for the recursion through all stages

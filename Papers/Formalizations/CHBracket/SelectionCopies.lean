@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.SelectionSpecifications
+import Formalizations.CHBracket.SelectionConfigurations
 
 /-!
 # Duplication of a synchronized configuration

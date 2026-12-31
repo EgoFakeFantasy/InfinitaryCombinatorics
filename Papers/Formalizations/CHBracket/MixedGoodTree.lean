@@ -1,4 +1,6 @@
 import Formalizations.CHBracket.SelectionGoodTree
+import Formalizations.CHBracket.MixedArrayFusion
+import Formalizations.CHBracket.ArrayImages
 
 /-!
 # The two-color tree and its further prunings in the mixed extension

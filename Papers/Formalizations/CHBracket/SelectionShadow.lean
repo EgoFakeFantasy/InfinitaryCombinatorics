@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.SelectionConstruction
+import Formalizations.CHBracket.ArrayComposition
 
 /-!
 # Finite images cut from the sequence of full addresses

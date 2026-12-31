@@ -1,4 +1,4 @@
-import Formalizations.CHBracket.FrontDecision
+import Formalizations.CHBracket.FrontTargets
 
 /-!
 # One neighborhood for a finite expansion

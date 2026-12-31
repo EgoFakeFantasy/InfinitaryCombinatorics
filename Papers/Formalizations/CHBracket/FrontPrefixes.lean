@@ -1,4 +1,4 @@
-import Formalizations.CHBracket.FrontGrowth
+import Formalizations.CHBracket.FrontIndex
 
 /-!
 # Aligning the initial segments of branch representatives

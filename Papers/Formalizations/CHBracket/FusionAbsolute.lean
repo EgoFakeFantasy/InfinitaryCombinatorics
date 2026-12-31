@@ -1,4 +1,5 @@
-import Formalizations.CHBracket.FusionRecursion
+import Formalizations.CHBracket.FusionLaws
+import Formalizations.CHBracket.FusionChanges
 
 /-!
 # Absoluteness of internal fusion and of the strict support bound

@@ -1,4 +1,7 @@
 import Formalizations.CHBracket.GradePatch
+import Formalizations.CHBracket.MixedCombine
+import Formalizations.CHBracket.MixedGradeSource
+import Formalizations.CHBracket.GradeRectangle
 
 /-!
 # Finite protection and changes of prefix in the mixed model

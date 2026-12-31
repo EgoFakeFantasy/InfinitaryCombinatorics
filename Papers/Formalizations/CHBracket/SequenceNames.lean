@@ -1,4 +1,4 @@
-import Formalizations.CHBracket.GradedReduction
+import Formalizations.CHBracket.FactorLocal
 
 /-!
 # A single name for the last coordinates of a ground sequence

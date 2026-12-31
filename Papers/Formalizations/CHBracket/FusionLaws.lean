@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.SequenceFusion
+import Formalizations.CHBracket.GradeLift
 
 /-!
 # Stabilization and fusion on the full filtration

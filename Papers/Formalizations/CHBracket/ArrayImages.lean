@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.ArraySubtree
+import Formalizations.CHBracket.ArrayPredensity
 
 /-!
 # Forcing the address into a pruned tree

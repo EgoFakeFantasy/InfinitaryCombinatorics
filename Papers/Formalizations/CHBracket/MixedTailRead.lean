@@ -1,5 +1,6 @@
 import Formalizations.CHBracket.MixedTail
 import Formalizations.CHBracket.TailSequences
+import MadBlockImage
 
 /-!
 # Reading a new sequence by a ground table

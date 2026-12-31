@@ -1,4 +1,5 @@
-import Formalizations.CHBracket.TailRefine
+import Formalizations.CHBracket.PoolPath
+import Formalizations.CHBracket.TailSchedule
 
 /-!
 # A set of representatives with their protection schedules

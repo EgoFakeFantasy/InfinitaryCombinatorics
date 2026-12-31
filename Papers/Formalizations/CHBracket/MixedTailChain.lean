@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.MixedTailRead
+import Formalizations.CHBracket.StageChain
 
 /-!
 # Descent and stabilization of the interpreted ground table

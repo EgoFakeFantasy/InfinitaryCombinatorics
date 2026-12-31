@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.ArrayOrientation
+import Formalizations.CHBracket.ArraySplitting
 
 /-!
 # Reading a common fork from a first disagreement

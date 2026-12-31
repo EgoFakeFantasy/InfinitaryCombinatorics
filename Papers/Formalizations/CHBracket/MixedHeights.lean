@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.HeightTransfer
+import Formalizations.CHBracket.MixedGradeSource
 
 /-!
 # Heights in the image iteration and its checked copy

@@ -1,4 +1,6 @@
 import Formalizations.CHBracket.SequenceValues
+import Formalizations.CHBracket.FactorTests
+import Formalizations.CHBracket.TreeStable
 
 /-!
 # Eventual preservation in all fibers of a common prefix

@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.ArrayHistories
+import Formalizations.CHBracket.ArrayLevels
 
 /-!
 # A finite schedule of active tail coordinates

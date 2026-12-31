@@ -1,4 +1,6 @@
-import Formalizations.CHBracket.FrontPattern
+import Formalizations.CHBracket.PackingFinite
+import Formalizations.CHBracket.MixedTailRead
+import Formalizations.CHBracket.FrontBranches
 
 /-!
 # Returning a finite expansion to the ground model

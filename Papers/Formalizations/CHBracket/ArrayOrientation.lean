@@ -1,4 +1,5 @@
-import Formalizations.CHBracket.MixedArrayFusion
+import Formalizations.CHBracket.ArrayLevels
+import Formalizations.CHBracket.ArrayHistories
 
 /-!
 # The first differing bit at a chosen coordinate

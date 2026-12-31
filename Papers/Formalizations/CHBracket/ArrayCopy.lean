@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.ArrayComposition
+import Formalizations.CHBracket.ArrayNodes
 
 /-!
 # Pulling the node conditions back along an internal level map

@@ -1,4 +1,6 @@
 import Formalizations.CHBracket.MixedTailBoard
+import Formalizations.CHBracket.PoolStates
+import Formalizations.CHBracket.PackingFinite
 
 /-!
 # Reducing the state-space requirements to one anchor

@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.GradeRebase
+import Formalizations.CHBracket.GradeMasks
 
 /-!
 # Density with respect to changes of the prefix only

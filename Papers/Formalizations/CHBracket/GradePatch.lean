@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.GradeRootDense
+import Formalizations.CHBracket.GradeSynchronize
 
 /-!
 # Amalgamating choices made over the root

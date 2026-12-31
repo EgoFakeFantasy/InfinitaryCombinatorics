@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.TailComposition
+import Formalizations.CHBracket.MixedGradePatch
 
 /-!
 # The checked successor order and its quotient in the intermediate extension

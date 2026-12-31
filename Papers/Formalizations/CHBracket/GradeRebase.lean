@@ -1,4 +1,4 @@
-import Formalizations.CHBracket.GradeRectangle
+import Formalizations.CHBracket.GradeFork
 
 /-!
 # Strengthening only the prefix at a fixed cut

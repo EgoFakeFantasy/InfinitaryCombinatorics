@@ -1,4 +1,4 @@
-import Formalizations.CHBracket.FusionTop
+import Formalizations.CHBracket.TreeProtection
 
 /-!
 # Preservation passes to intermediate trees

@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.ArrayLevels
+import Formalizations.CHBracket.FrontPrefixes
 
 /-!
 # Propagating a refinement through an array

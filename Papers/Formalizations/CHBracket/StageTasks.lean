@@ -1,4 +1,6 @@
-import Formalizations.CHBracket.StagePromote
+import Formalizations.CHBracket.GradeRootDense
+import Formalizations.CHBracket.StageLine
+import Formalizations.CHBracket.StageStable
 
 /-!
 # Coding local representatives as a single ground set of tasks

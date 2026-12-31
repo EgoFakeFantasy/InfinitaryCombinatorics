@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.ArrayGrades
+import Formalizations.CHBracket.ArrayAggregation
 
 /-!
 # Propagating protection backwards through the earlier levels

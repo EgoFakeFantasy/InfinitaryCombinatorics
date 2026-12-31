@@ -1,4 +1,5 @@
-import Formalizations.CHBracket.StageLower
+import Formalizations.CHBracket.LiftedCuts
+import Formalizations.CHBracket.StageLabels
 
 /-!
 # A generic on one level of the filtration

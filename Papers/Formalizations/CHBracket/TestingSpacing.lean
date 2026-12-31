@@ -1,4 +1,4 @@
-import Formalizations.CHBracket.MixedGoodTree
+import Formalizations.CHBracket.SelectionDepth
 
 /-!
 # Choosing separated positions for successive tests

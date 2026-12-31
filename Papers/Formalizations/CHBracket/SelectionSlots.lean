@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.SelectionSaturation
+import Formalizations.CHBracket.ArrayReturns
 
 /-!
 # Fresh bits at a recurrent coordinate

@@ -1,4 +1,4 @@
-import Formalizations.CHBracket.SelectionVisibility
+import Formalizations.CHBracket.SelectionAlignment
 
 /-!
 # Old and new first differences

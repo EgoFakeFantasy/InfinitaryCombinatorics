@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.TailFronts
+import Formalizations.CHBracket.GradedReduction
 
 /-!
 # A reduction with no further fusion or state-space assumptions

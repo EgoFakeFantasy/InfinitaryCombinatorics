@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.StageStable
+import Formalizations.CHBracket.StageFusion
 
 /-!
 # A common threshold for an internally finite budget

@@ -1,4 +1,6 @@
 import Formalizations.CHBracket.ArrayContinuity
+import Formalizations.CHBracket.PackingFinite
+import Formalizations.CHBracket.MixedTailBoard
 
 /-!
 # Continuous product reading in the mixed extension

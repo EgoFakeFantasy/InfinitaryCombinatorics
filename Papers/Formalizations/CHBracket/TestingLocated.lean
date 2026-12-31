@@ -1,4 +1,5 @@
-import Formalizations.CHBracket.TestingCoherence
+import Formalizations.CHBracket.ArrayPruning
+import Formalizations.CHBracket.SelectionStages
 
 /-!
 # Reading a finite history from its image

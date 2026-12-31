@@ -1,4 +1,5 @@
-import Formalizations.CHBracket.SelectionConfigurations
+import Formalizations.CHBracket.QuotientSquare
+import Formalizations.CHBracket.TailOrder
 
 /-!
 # Countably many finite specifications

@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.FactorInterval
+import Formalizations.CHBracket.FusionLaws
 
 /-!
 # Restricting a preservation statement to an interval of conditions

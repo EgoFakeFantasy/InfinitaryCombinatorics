@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.ArrayDescent
+import Formalizations.CHBracket.ArrayReading
 
 /-!
 # One more level of the product reading tree

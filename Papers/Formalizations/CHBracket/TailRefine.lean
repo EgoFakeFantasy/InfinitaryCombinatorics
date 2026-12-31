@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.TailDelay
+import Formalizations.CHBracket.TailComposition
 
 /-!
 # The graded refinements of scheduled conditions

@@ -1,4 +1,4 @@
-import Formalizations.CHBracket.FusionSuccessor
+import Formalizations.CHBracket.FusionSpine
 
 /-!
 # Limits in the fusion recursion

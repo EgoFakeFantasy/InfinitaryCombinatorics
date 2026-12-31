@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.TestingJobs
+import Formalizations.CHBracket.SelectionStages
 
 /-!
 # The test schedule is supported by the reading tree

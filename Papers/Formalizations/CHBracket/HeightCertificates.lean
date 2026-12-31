@@ -1,4 +1,4 @@
-import Formalizations.CHBracket.HeightMeet
+import Formalizations.CHBracket.StageLabels
 
 /-!
 # Split height as a relation with finite witnesses

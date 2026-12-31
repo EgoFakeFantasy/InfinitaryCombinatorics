@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.SequenceStable
+import Formalizations.CHBracket.FactorChoice
 
 /-!
 # Simultaneous choice of a lower bound over the earlier part

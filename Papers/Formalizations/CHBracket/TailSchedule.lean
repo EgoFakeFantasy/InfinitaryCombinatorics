@@ -1,4 +1,6 @@
 import Formalizations.CHBracket.TailChanges
+import Formalizations.CHBracket.GradePatch
+import Formalizations.CHBracket.StageDemand
 
 /-!
 # Schedules of finite tail protection

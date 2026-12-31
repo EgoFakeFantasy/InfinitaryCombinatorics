@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.SelectionDepth
+import Formalizations.CHBracket.SelectionPairs
 
 /-!
 # Simultaneous decisions in both directions

@@ -1,4 +1,4 @@
-import Formalizations.CHBracket.TailReduction
+import Formalizations.CHBracket.TailRefine
 
 /-!
 # Grouping all protected levels at their first active coordinate

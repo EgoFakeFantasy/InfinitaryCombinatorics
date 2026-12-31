@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.StageFinal
+import Formalizations.CHBracket.StageThreshold
 
 /-!
 # A single readout for an interpreted chain

@@ -1,4 +1,4 @@
-import Formalizations.CHBracket.FrontDensity
+import Formalizations.CHBracket.TailOrder
 
 /-!
 # The first coordinate at which two histories disagree

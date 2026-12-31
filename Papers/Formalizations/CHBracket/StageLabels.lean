@@ -1,4 +1,4 @@
-import Formalizations.CHBracket.StageFusion
+import Formalizations.CHBracket.GradeRebase
 
 /-!
 # A table of root decisions for a sequence of tail conditions

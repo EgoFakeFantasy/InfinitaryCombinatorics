@@ -1,4 +1,4 @@
-import Formalizations.CHBracket.GradeAssemble
+import Formalizations.CHBracket.GradeDivision
 
 /-!
 # Finite predense subfamilies under a single condition

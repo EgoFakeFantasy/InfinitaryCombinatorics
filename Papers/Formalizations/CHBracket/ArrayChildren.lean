@@ -1,4 +1,6 @@
 import Formalizations.CHBracket.ArrayForks
+import Formalizations.CHBracket.FrontPrefixes
+import Formalizations.CHBracket.ArraySchedule
 
 /-!
 # Splitting a whole synchronized level in one coordinate

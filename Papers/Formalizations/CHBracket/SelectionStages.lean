@@ -1,4 +1,7 @@
 import Formalizations.CHBracket.SelectionComparisons
+import Formalizations.CHBracket.ArrayBackward
+import Formalizations.CHBracket.SelectionMovement
+import Formalizations.CHBracket.SelectionVisibility
 
 /-!
 # Finite stages of the two-color pruning

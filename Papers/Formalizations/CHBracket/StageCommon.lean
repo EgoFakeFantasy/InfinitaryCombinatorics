@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.StageThreshold
+import Formalizations.CHBracket.GradePatch
 
 /-!
 # Simultaneous retention of all requested tail grades

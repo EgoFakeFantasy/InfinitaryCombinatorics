@@ -1,4 +1,7 @@
 import Formalizations.CHBracket.ArrayPredensity
+import Formalizations.CHBracket.PackingFinite
+import Formalizations.CHBracket.MixedBranches
+import Formalizations.CHBracket.MixedTailFusion
 
 /-!
 # Realizing splitting trees in the mixed quotient
