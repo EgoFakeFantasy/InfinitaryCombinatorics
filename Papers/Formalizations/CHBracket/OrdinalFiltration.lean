@@ -1,4 +1,4 @@
-import Formalizations.CHBracket.OrdinalCritical
+import Formalizations.CHBracket.OrdinalLaws
 
 /-!
 # Including the terminal cut

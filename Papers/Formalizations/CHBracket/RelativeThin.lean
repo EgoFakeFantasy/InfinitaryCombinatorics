@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.RelativeTestTransfer
+import Formalizations.CHBracket.RelativeIntersection
 
 /-!
 # Simultaneous agreement without closure under all short sequences

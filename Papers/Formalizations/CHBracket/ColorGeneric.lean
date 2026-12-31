@@ -1,4 +1,4 @@
-import Formalizations.CHBracket.ColorLaws
+import Formalizations.CHBracket.OrdinalPresentation
 
 /-!
 # The generic on the ordinal presentation

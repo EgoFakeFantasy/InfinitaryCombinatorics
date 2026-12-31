@@ -1,4 +1,6 @@
 import Formalizations.CHBracket.RelativeTableFormula
+import Formalizations.CHBracket.RelativeArrays
+import Formalizations.CHBracket.RelativeFailure
 
 /-!
 # Transfer for two arbitrary tests on enumerated conditions

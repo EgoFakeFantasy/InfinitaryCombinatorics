@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.RelativeTowerSentence
+import Formalizations.CHBracket.SupplyConsistency
 
 /-!
 # A common enumerated ground with the exact Section 9 diagrams

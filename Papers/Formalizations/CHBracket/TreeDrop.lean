@@ -1,4 +1,4 @@
-import Formalizations.CHBracket.TreeStem
+import Formalizations.CHBracket.TreeProtection
 
 /-!
 # Removing one label when descending through a split

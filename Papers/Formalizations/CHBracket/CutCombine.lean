@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.CutBranches
+import Formalizations.CHBracket.LiftedFiltration
 
 /-! # Binary amalgamation in both lifted filtrations -/
 noncomputable section

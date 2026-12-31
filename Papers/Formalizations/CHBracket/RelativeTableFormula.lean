@@ -1,4 +1,4 @@
-import Formalizations.CHBracket.RelativeFailure
+import Formalizations.CHBracket.RelativeDiagonal
 
 /-!
 # Transporting a bounded truth table with arbitrary parameters

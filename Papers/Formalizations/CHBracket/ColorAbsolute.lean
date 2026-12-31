@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.ColorNormalize
+import Formalizations.CHBracket.CutAbsolute
 
 /-!
 # Bounded colour tests in the three models

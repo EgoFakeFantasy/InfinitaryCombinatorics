@@ -1,4 +1,4 @@
-import Formalizations.CHBracket.CutSimultaneous
+import Formalizations.CHBracket.CutAbsolute
 
 /-!
 # Entering a projected value over the very same generic

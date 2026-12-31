@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.RowFactorBounds
+import Formalizations.CHBracket.RowLimitBound
 
 /-!
 # Internal induction on the strict prefixes

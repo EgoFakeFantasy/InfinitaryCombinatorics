@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.RelativePrepared
+import Formalizations.CHBracket.SupplyModels
 
 /-!
 # Consistency with the prepared ground

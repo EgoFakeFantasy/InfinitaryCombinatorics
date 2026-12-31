@@ -1,7 +1,7 @@
-import Formalizations.CHBracket.AlternatingDerivation
 import FreshRows
 import BinaryReal
 import FactorAt
+import Formalizations.CHBracket.AlternatingHistory
 
 /-!
 # Ground maps and the first uncountable in each extension

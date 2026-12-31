@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.TreeTransition
+import Formalizations.CHBracket.CutJoin
 
 /-!
 # Passing a local join to a later row

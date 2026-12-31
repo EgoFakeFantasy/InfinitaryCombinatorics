@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.CutChildren
+import Formalizations.CHBracket.CutBackward
 
 /-!
 # Coherent requirements on a tree of assignments

@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.RowLine
+import Formalizations.CHBracket.RowCatalog
 
 /-!
 # The initial part of the amalgamation recursion

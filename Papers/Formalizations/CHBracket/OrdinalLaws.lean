@@ -1,4 +1,4 @@
-import Formalizations.CHBracket.OrdinalPresentation
+import Formalizations.CHBracket.AlternatingRule
 
 /-!
 # Bounded formulas for the initial-segment operations

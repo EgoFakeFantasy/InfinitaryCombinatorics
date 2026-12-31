@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.CutGeneric
+import Formalizations.CHBracket.CutSimultaneous
 
 /-!
 # Continuations for every successor over one earlier generic

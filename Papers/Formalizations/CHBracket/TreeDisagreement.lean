@@ -1,4 +1,4 @@
-import Formalizations.CHBracket.TreeStable
+import Formalizations.CHBracket.TreeBranches
 
 /-!
 # A first disagreement of two finite words

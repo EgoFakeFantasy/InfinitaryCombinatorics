@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.OrdinalAbsoluteness
+import Formalizations.CHBracket.RelativeDiagonal
 
 /-!
 # Transport of the forcing presentation

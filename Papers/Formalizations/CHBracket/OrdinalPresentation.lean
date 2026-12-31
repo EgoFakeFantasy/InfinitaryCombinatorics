@@ -1,4 +1,6 @@
 import Formalizations.CHBracket.OrdinalCodes
+import Formalizations.CHBracket.RelativeTables
+import Formalizations.CHBracket.IterationZFC
 
 /-!
 # Two tables for the actual forcing

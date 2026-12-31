@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.RowSentence
+import Formalizations.CHBracket.AlternatingDerivation
 
 /-!
 # The mixed iteration theorem in the pure language of membership

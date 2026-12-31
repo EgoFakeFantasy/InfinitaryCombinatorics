@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.RelativeThin
+import Formalizations.CHBracket.RelativeTowerSentence
 
 /-!
 # Inaccessibility from the weaker parameter hypothesis

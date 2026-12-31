@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.FactorChoice
+import Formalizations.CHBracket.TreeBranches
 
 /-!
 # Joining two incompatible conditions over the same prefix

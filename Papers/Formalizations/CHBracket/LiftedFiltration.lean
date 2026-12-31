@@ -1,4 +1,7 @@
 import Formalizations.CHBracket.OrdinalGlue
+import Formalizations.CHBracket.RelativeClosure
+import Formalizations.CHBracket.RelativeTestTransfer
+import Formalizations.CHBracket.OrdinalCritical
 
 /-!
 # The two images of a coded filtration

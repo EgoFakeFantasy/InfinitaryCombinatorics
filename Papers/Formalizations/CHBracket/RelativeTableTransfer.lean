@@ -1,4 +1,6 @@
-import Formalizations.CHBracket.RelativeClosure
+import Formalizations.CHBracket.RelativeSeed
+import Formalizations.CHBracket.RelativeWideTrace
+import Formalizations.CHBracket.RelativeEvaluation
 
 /-!
 # Reading a binary relation from the first power in the source

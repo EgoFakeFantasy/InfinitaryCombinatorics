@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.ColorTable
+import Formalizations.CHBracket.OrdinalPresentation
 
 /-!
 # Bounded laws of a table of decisions

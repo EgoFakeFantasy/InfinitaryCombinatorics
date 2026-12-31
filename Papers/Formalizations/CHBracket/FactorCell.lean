@@ -1,5 +1,5 @@
-import Formalizations.CHBracket.TreeBranches
-import Formalizations.CHBracket.MixedModels
+import Formalizations.CHBracket.ArbitraryGround
+import Formalizations.CHBracket.RowPatch
 
 /-!
 # The two coordinates of a successor condition

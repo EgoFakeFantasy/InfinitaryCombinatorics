@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.RelativeTranspose
+import Formalizations.CHBracket.RelativeCollapse
 
 /-!
 # Choosing a sequence of representatives in the ground

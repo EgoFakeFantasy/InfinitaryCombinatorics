@@ -1,4 +1,6 @@
 import Formalizations.CHBracket.RowStepCode
+import Formalizations.CHBracket.ArbitraryGround
+import Formalizations.CHBracket.AlternatingExtension
 
 /-!
 # Equality of successor codes implies comparison

@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.AlternatingCardinal
+import Formalizations.CHBracket.PreparedModels
 
 /-!
 # An actual mixed generic from syntactic consistency

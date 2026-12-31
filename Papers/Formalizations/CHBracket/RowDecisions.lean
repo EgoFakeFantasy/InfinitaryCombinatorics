@@ -1,4 +1,4 @@
-import Formalizations.CHBracket.RowChain
+import Formalizations.CHBracket.RowCardinality
 
 /-!
 # Sets of possible values under the κ-chain condition

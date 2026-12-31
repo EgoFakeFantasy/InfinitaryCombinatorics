@@ -1,4 +1,4 @@
-import Formalizations.CHBracket.RowLimitBound
+import Formalizations.CHBracket.AlternatingRule
 
 /-!
 # Coding names by positive membership decisions

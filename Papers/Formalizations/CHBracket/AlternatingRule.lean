@@ -1,7 +1,8 @@
-import Formalizations.CHBracket.PreparedModels
 import BinaryProper
 import YesMetaZFC.Model.Forcing.Collapse.Iteration
 import YesMetaZFC.SetTheory.Ord.Code.Parity
+import Formalizations.CHBracket.GroundEntries
+import Formalizations.CHBracket.RelativeBase
 
 /-!
 # The two successive forcings at a stage of the paper

@@ -1,4 +1,4 @@
-import Formalizations.CHBracket.MarkedBoolean
+import Formalizations.CHBracket.MarkedMaximal
 
 /-!
 # Partial sequences of decisions along the cuts

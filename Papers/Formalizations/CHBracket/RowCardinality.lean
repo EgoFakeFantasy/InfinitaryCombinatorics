@@ -1,5 +1,6 @@
-import Formalizations.CHBracket.MixedModels
 import YesMetaZFC.SetTheory.Card.RegularSmallUnion
+import Formalizations.CHBracket.RelativeInaccessible
+import Formalizations.CHBracket.AlternatingRule
 
 /-!
 # Bounds strictly below the length

@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.OrdinalLaws
+import Formalizations.CHBracket.OrdinalPresentation
 
 /-!
 # Boundedness and order on traces of the iteration
