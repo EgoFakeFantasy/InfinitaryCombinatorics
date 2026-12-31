@@ -1,7 +1,6 @@
 import Formalizations.UniversalNull.KeyDecoding
 import Formalizations.UniversalNull.RowTransport
 import Formalizations.UniversalNull.BoxMotion
-import Formalizations.UniversalNull.KeyTube
 
 /-! The prescribed-key box itself is a row of disjoint cells. Existing finite row transport moves any separated box inside it with a single label. -/
 noncomputable section
@@ -27,7 +26,7 @@ open YesMetaZFC.SetTheory.Internal
 variable {μ ν ξ η α β γ δ ρ σ τ E₂ X₂ Y₂ K₀ K₁ K₂ A₁ A₂ : M.Domain}
 variable {e e₀ e₁ d₀ d₁ t₀ t₁ s₀ s₁ p₀ p₁ q₀ q₁ r₀ r₁ : M.Domain}
 variable (hw : M.IsOmega w) (py : pow P w)
-open Forest Insertion Samples
+open Forest Insertion
 open RandomInput BooleanZF
 variable {Φ Ψ Δ Θ Φ₁ Ψ₁ Δ₁ Θ₁ H₁ N₁ B₁ : M.Domain}
     {b₂ H₂ T₂ t₂ W₂ C₂ S₂ c₂ f₂ D₂ V₂ F₂ k₂ Ψ₂ Φ₂ z₂ I₂ J₂ : M.Domain}

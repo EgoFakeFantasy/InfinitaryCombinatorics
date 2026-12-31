@@ -1,5 +1,4 @@
 import Formalizations.UniversalNull.LocalCompression
-import Formalizations.UniversalNull.PrefixRemainder
 
 noncomputable section
 namespace InfinitaryCombinatorics.Formalizations.UniversalNull.Preparation

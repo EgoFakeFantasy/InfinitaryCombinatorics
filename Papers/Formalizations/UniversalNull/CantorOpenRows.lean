@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.CantorWindows
+import Formalizations.UniversalNull.CodedOpen
 
 /-! Read an internal family of clopens as an open set, and recover
 all its internal points. Conversely every internal open has such a

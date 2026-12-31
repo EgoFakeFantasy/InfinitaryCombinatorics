@@ -1,5 +1,6 @@
 import Formalizations.UniversalNull.AgreementClass
 import Formalizations.UniversalNull.RectangleGenerators
+import Formalizations.UniversalNull.SectionRectangle
 
 /-! In every extension by the original base the iterated probability is invariant under interchanging the two random coordinates on the entire completion. -/
 noncomputable section

@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.CoordinateSwap
+import Formalizations.UniversalNull.DynkinAlgebra
 
 /-! The intersections of the two complete coordinate images form a meet-closed family generating the whole second completion. -/
 noncomputable section

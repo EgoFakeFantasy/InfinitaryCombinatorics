@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.PlacedArrow
+import Formalizations.UniversalNull.FullInsertion
 
 /-! Both diagram arrows witness placement into the very same diagram.
 The new indices are disjoint apart from the common prefix. -/

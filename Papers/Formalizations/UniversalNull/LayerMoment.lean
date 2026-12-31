@@ -1,5 +1,4 @@
 import Formalizations.UniversalNull.PositiveMoment
-import Formalizations.UniversalNull.PullDigits
 
 /-! The base part of a rectangular mask selects either its random section or the empty event. -/
 noncomputable section

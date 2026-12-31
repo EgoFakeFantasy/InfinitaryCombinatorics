@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.MarkLayout
+import Formalizations.UniversalNull.BirthTags
 
 /-! A small set of ordinal positions, each carrying one immutable
 layout. Restriction of the global routes to the active occurrences

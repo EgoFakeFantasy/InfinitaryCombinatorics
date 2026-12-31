@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.NamedRelations
+import Formalizations.UniversalNull.PackedNames
 
 /-! Writing a table as an actual set of names. The condition on
 equal indices permits arbitrary Boolean mixtures in the arguments. -/

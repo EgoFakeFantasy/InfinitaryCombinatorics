@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.SingletonCovers
+import Formalizations.UniversalNull.InternalFamilies
 
 /-! Scatter a family along an internal injection. Empty fibers are
 allowed. Internal cardinal comparisons and unions are used throughout. -/

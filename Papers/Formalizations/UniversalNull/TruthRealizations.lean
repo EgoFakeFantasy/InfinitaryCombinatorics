@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.FiniteReadings
+import Formalizations.UniversalNull.PullDigits
 
 /-! Recover the payoff law directly from any truth table of the given name, independent of how the table was constructed. -/
 noncomputable section

@@ -1,5 +1,5 @@
 import Formalizations.UniversalNull.FineRow
-import Formalizations.UniversalNull.TablePositivity
+import Formalizations.UniversalNull.UniformFloors
 
 /-! Choose the base condition and the reduced region before the old sampler chooses a table. -/
 noncomputable section

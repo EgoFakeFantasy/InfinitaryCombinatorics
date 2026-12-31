@@ -1,4 +1,5 @@
-import Formalizations.UniversalNull.CaptureCriterion
+import Formalizations.UniversalNull.StoneCodes
+import Formalizations.UniversalNull.WindowBound
 
 /-! A name for the comparisons with the dyadic budgets. Nullity
 only needs these countably many comparisons, even for a new law.

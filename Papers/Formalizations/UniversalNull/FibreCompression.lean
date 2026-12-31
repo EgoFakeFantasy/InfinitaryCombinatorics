@@ -1,5 +1,5 @@
-import Formalizations.UniversalNull.FiniteLocal
 import Formalizations.UniversalNull.FibreBases
+import Formalizations.UniversalNull.AlignedCover
 
 /-! Compression at a limit or product follows from its earlier stages. A finite block only needs invariance under key-preserving labels. -/
 noncomputable section

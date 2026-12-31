@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.CodedOpen
+import Formalizations.UniversalNull.RigidLaws
 
 /-! Every code satisfying the probability predicate realizes exactly
 one actual atomless Borel probability. All codes and all covering rows

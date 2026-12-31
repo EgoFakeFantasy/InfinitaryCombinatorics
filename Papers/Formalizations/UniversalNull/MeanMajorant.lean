@@ -1,7 +1,5 @@
 import Formalizations.UniversalNull.ConcentratedMean
-import Formalizations.UniversalNull.CheckedBand
-import Formalizations.UniversalNull.ChargeKernel
-import Formalizations.UniversalNull.DominatedHit
+import Formalizations.UniversalNull.WeakLimit
 
 /-! The exceptional set may depend on the precision. The charge on that set need only be zero, with no countable additivity assumption. -/
 noncomputable section
@@ -29,7 +27,7 @@ variable {e e₀ e₁ d₀ d₁ t₀ t₁ s₀ s₁ p₀ p₁ q₀ q₁ r₀ r�
 variable (hw : M.IsOmega w) (py : pow P w)
 open Samples Samples.Pricing Samples.Average Samples.Mesh Birth BooleanZF
 variable {α₀ β₀ γ₀ β₁ α₁ τ₀ τ₁ χ φ Ω : M.Domain}
-open Forest Insertion Samples.Disintegration RandomInput
+open Forest Insertion
 variable (ba : Boolean_d pairs B S z) (ch : Charge_d pairs w B S z σ)
     (tr : Trials_d pairs w J I H) (ultra : FilterZF.Maximal_d (ℳ := M) I H)
 

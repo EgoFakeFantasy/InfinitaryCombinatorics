@@ -1,5 +1,4 @@
 import Formalizations.UniversalNull.FreshEscape
-import Formalizations.UniversalNull.PlantedSample
 
 /-! The first copy is a lower real relative to every main cut in
 the second copy. A single escape certificate therefore suffices for

@@ -1,5 +1,5 @@
-import Formalizations.UniversalNull.ClopenCovers
 import InfinitaryCombinatorics.Invariants.Ideal
+import Formalizations.UniversalNull.KeyExchange
 
 /-! The repository's cardinal invariant is the minimum cardinal of
 a family of small sets with positive union. This comparison uses
@@ -7,12 +7,11 @@ one arbitrary index set. No regularity or preservation of its
 cardinality is needed. -/
 noncomputable section
 namespace InfinitaryCombinatorics.Formalizations.UniversalNull.ConcreteForest.RandomColumn
-open MeasureTheory Filter Set SamplerState InfinitaryCombinatorics.Forcing
+open MeasureTheory Filter Set
 open scoped ENNReal Topology
 universe u
 open KeyFiltration DiagonalDensity
 
-open scoped InfinitaryCombinatorics.Forcing
 open TopologicalSpace
 variable {M : Type u} [CompleteBooleanAlgebra M] {μ : Measure Bits}
 

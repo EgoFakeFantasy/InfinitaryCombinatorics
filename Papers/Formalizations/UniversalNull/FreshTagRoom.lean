@@ -1,4 +1,4 @@
-import Formalizations.UniversalNull.OriginalTags
+import Formalizations.UniversalNull.TagSupply
 
 /-! Supplies of fresh tags from cofinality alone. No cardinal
 arithmetic beyond the bound on the size of a small diagram enters

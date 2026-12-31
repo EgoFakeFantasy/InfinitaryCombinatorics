@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.UniformHits
+import Formalizations.UniversalNull.LocalCompression
 
 /-! Compression at every clopen region of one key in the initial forest. -/
 noncomputable section

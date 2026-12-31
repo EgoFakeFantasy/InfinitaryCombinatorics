@@ -1,4 +1,6 @@
 import Formalizations.UniversalNull.ScaleGroup
+import Formalizations.UniversalNull.UnitFractions
+import Formalizations.UniversalNull.FiniteRows
 
 /-! The least closed relation defining repeated sums cannot contain
 extra values. At row n we impose only the first n+1 entries. -/

@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.SectionTower
+import Formalizations.UniversalNull.CheckedRow
 
 /-! Apply the maximum principle once for the entire second state. All eight old parameters are checked together. -/
 noncomputable section

@@ -1,6 +1,5 @@
 import Formalizations.UniversalNull.FlatDigit
 import Formalizations.UniversalNull.SwitchedVotes
-import Formalizations.UniversalNull.PositivePresentation
 
 /-! Read digits of a name forced over positive elements directly as events in the original Boolean algebra. -/
 noncomputable section

@@ -1,4 +1,4 @@
-import Formalizations.UniversalNull.RandomTiles
+import Formalizations.UniversalNull.ColumnTiles
 
 noncomputable section
 namespace InfinitaryCombinatorics.Formalizations.UniversalNull.Preparation

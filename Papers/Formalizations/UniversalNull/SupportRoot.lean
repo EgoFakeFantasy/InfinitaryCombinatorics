@@ -1,4 +1,6 @@
 import Formalizations.UniversalNull.WideCardinal
+import Formalizations.UniversalNull.PreparationOrder
+import Formalizations.UniversalNull.SupportSplit
 
 /-! Press down the low positions of the whole support, keeping
 the layout of each mark as well as the tag domain. -/

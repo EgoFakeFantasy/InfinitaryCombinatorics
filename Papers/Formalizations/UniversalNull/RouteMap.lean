@@ -1,4 +1,5 @@
-import Formalizations.UniversalNull.GrowingDensity
+import Formalizations.UniversalNull.DiagramPull
+import Formalizations.UniversalNull.DiagramRandom
 
 /-! Maps of incidences. Reindexing a list of null promises and the
 mark occurrences leaves the underlying algebras unchanged. Composition

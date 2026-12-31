@@ -1,5 +1,5 @@
-import Formalizations.UniversalNull.PriceDifference
-import Formalizations.UniversalNull.SectionIteration
+import Formalizations.UniversalNull.DirectedPrices
+import Formalizations.UniversalNull.NamedCharge
 
 /-! The equality locus is a ground set even though its test ranges over generic extensions. The two directions use truth and completeness of forcing. -/
 noncomputable section
@@ -30,7 +30,7 @@ variable {α₀ β₀ γ₀ β₁ α₁ τ₀ τ₁ χ φ Ω : M.Domain}
 variable (alg : Cba_d pairs B S z) (tab : Pricing.Table_d M w A B T)
     (hx : M.mem x A) (n : Mesh Z hw)
 
-open Forest Insertion Samples.Disintegration
+open Forest Insertion
 variable (ord : Cond_order_d M D R D) (reg : Forest.Regular_d M D R B S z)
     (enum : Nat → M.Domain) (onto : Function.Surjective enum)
     (hb : M.mem b D) (top : ∀ p, M.mem p D → ent p b R)
@@ -47,14 +47,15 @@ local_alias "chkD" => fun Ω (e : M.Domain → (atD Ω).Domain) =>
   ∀ x s, Check_d M b x s → Qval_d M D R D Ω s (e x)
 open Compression
 
-variable (M : Structure.{u}) in
+variable (M)
 set_predicate PriceTest_d / priceTest_m (t u x) bound in M :=
   ⟪equalPrice_sat_l(t,u,x)⟫
 
-variable (M : Structure.{u}) in
 set_predicate SamePrice_d / samePrice_m (D R b t u x) in M :=
   ⟪∃ a, check_sat_l(b,x,a) ∧
     force_all_anchor_sat_l[⟨priceTest_m,priceTest_m_freeClosed⟩] (rowₛ[t,u,a],D,R,D)⟫
+
+variable {M}
 
 def PriceAgreement (b t u x : M.Domain) : Prop :=
   ∀ Γ, Generic_d M D R D Γ → ∀ e : M.Domain → (atD Γ).Domain, chkD Γ e →

@@ -1,4 +1,6 @@
 import Formalizations.UniversalNull.InputSwap
+import Formalizations.UniversalNull.PanelSwap
+import Formalizations.UniversalNull.SampledLift
 
 /-! Every initial probability name, including a non-strict one, has a lift through an arbitrary pair of full random layers. -/
 noncomputable section

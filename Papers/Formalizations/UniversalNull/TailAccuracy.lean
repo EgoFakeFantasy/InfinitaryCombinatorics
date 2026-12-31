@@ -1,6 +1,7 @@
 import Formalizations.UniversalNull.ApproachPrice
 import Formalizations.UniversalNull.SectionJoin
 import Formalizations.UniversalNull.PriceAgreement
+import Formalizations.UniversalNull.TruthDigits
 
 /-! Use an eventual two-unit bound so the family of good regions is directed without accumulating rounding error on finite joins. -/
 noncomputable section

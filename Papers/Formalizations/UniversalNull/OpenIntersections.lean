@@ -1,5 +1,5 @@
-import Formalizations.UniversalNull.OpenTraceMass
 import Mathlib.MeasureTheory.Measure.Continuity
+import Formalizations.UniversalNull.CantorOpenCompact
 
 /-! Coded opens are closed under finite intersections. Compactness
 takes care of the points outside the model. This gives continuity

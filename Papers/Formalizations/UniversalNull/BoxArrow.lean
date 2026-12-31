@@ -1,5 +1,4 @@
-import Formalizations.UniversalNull.ContinuousPull
-import Formalizations.UniversalNull.SqueezeNames
+import Formalizations.UniversalNull.PriceRestriction
 
 /-! Intersect the image with a fixed event. Disjoint sums survive even if this restriction loses all the mass. -/
 noncomputable section
@@ -25,7 +24,7 @@ open YesMetaZFC.SetTheory.Internal
 variable {μ ν ξ η α β γ δ ρ σ τ E₂ X₂ Y₂ K₀ K₁ K₂ A₁ A₂ : M.Domain}
 variable {e e₀ e₁ d₀ d₁ t₀ t₁ s₀ s₁ p₀ p₁ q₀ q₁ r₀ r₁ : M.Domain}
 variable (hw : M.IsOmega w) (py : pow P w)
-open BooleanZF Compression Birth Samples RandomInput
+open BooleanZF Compression Birth Samples
 variable (hw : M.IsOmega w) (alg : Cba_d pairs B S z)
 local_alias "meetB" => Meet_d pairs B S
 local_alias "negB" => fun x => Imp_d pairs B S x z

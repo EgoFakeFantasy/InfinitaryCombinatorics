@@ -1,5 +1,6 @@
-import Formalizations.UniversalNull.ChartSquare
-import Formalizations.UniversalNull.AdjointSection
+import Formalizations.UniversalNull.PriceColumns
+import Formalizations.UniversalNull.InputPath
+import Formalizations.UniversalNull.OrbitProduct
 
 /-! The identification of a Boolean algebra with the regular opens of its positive order commutes with the cylinder of a projection. -/
 noncomputable section

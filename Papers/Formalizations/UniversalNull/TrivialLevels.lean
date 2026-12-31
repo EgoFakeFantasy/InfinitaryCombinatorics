@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.TrivialBits
+import Formalizations.UniversalNull.ClopenCovers
 
 /-! The clopen cover test in the two-element Boolean algebra agrees
 with classical outer measure even on nonmeasurable sets. -/

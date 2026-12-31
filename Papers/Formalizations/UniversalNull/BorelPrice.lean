@@ -1,4 +1,6 @@
 import Formalizations.UniversalNull.OpenBasis
+import Formalizations.UniversalNull.InternalContinuity
+import Formalizations.UniversalNull.BalancedClass
 
 /-! Internal Borel sets split the outer mass of every internal test.
 Combined with the directed-union bound this gives a countably additive

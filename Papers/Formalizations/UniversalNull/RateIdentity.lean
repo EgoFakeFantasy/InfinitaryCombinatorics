@@ -1,5 +1,4 @@
 import Formalizations.UniversalNull.RateCondition
-import Formalizations.UniversalNull.SwitchExpectation
 
 /-! Integrating the changed lift over the full random extension reduces a rectangular test to its ground average. -/
 noncomputable section

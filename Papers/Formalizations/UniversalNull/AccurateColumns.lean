@@ -1,6 +1,6 @@
-import Formalizations.UniversalNull.AccurateMarks
-import Formalizations.UniversalNull.CheckedFloor
 import Formalizations.UniversalNull.ConcentratedMean
+import Formalizations.UniversalNull.FloorPrice
+import Formalizations.UniversalNull.TailAccuracy
 
 /-! A common lower bound of three votes is enough. No completeness assumption on the old algebra in the new model is used. -/
 noncomputable section

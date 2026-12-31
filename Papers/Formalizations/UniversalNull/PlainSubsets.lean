@@ -1,4 +1,7 @@
 import Formalizations.UniversalNull.WindowClosure
+import Formalizations.UniversalNull.WindowValues
+import Formalizations.UniversalNull.TrivialBits
+import Formalizations.UniversalNull.PlainGraphs
 
 /-! Every internal subset of the real space in the ordinary quotient
 is recovered from its trace on the actual bit sequences and conversely. -/

@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.SampledExists
+import Formalizations.UniversalNull.ActualLiftSymmetry
 
 /-! The exchange law for arbitrary chosen lifts through successive random layers. -/
 noncomputable section

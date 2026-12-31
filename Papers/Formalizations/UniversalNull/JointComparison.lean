@@ -1,4 +1,7 @@
 import Formalizations.UniversalNull.JointProbes
+import Formalizations.UniversalNull.ContinuousSection
+import Formalizations.UniversalNull.ComparisonAgreement
+import Formalizations.UniversalNull.JointPositive
 
 /-! A comparison on two successive random inputs. The continuous joint conditional charge, its supporting conditions and all the local probes are constructed here. -/
 noncomputable section

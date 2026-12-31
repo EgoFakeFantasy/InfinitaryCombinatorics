@@ -1,4 +1,5 @@
-import Formalizations.UniversalNull.PlacedInsertion
+import Formalizations.UniversalNull.PetalArrows
+import Formalizations.UniversalNull.SafeStack
 
 /-! Adjoining a petal after the common prefix. Even when the bottom
 of the petal has no strict quotient over its lower cut, every actual

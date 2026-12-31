@@ -1,4 +1,4 @@
-import Formalizations.UniversalNull.AcrossSection
+import Formalizations.UniversalNull.MixedPrice
 
 noncomputable section
 namespace InfinitaryCombinatorics.Formalizations.UniversalNull.Preparation

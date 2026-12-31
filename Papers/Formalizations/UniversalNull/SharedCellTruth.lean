@@ -1,6 +1,5 @@
 import Formalizations.UniversalNull.SampledTruthBound
 import Formalizations.UniversalNull.FullChart
-import Formalizations.UniversalNull.InputRigidity
 import Formalizations.UniversalNull.SampledExists
 
 /-! Truth on a masked cell survives the adjunction of a shared full random coordinate, including all new events in the common algebra. -/

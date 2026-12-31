@@ -1,6 +1,5 @@
-import Formalizations.UniversalNull.DoubleMasks
-import Formalizations.UniversalNull.StageColumnsSection
 import Formalizations.UniversalNull.ColumnTrace
+import Formalizations.UniversalNull.MaskClopens
 
 /-! The two paths agree on the base algebra and send an old random event to the corresponding fresh input. -/
 noncomputable section

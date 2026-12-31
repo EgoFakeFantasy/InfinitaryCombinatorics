@@ -1,6 +1,6 @@
 import Formalizations.UniversalNull.ForcePriced
 import Formalizations.UniversalNull.TableRadonNikodym
-import Formalizations.UniversalNull.TableCoverage
+import Formalizations.UniversalNull.RowFloor
 
 /-! One ground table over the original algebra. Its two conditional charges and the positivity tests work for every later base charge. -/
 noncomputable section

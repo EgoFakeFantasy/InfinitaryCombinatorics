@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.LawRestriction
+import Formalizations.UniversalNull.WriteBorelLaw
 
 /-! Directed continuity bounds the value of an internal open set by
 its clopen approximations. Outer approximation and complements then

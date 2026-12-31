@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.DiagramIndex
+import Formalizations.UniversalNull.CombinePetals
 
 /-! Reindexing a concatenation component by component. The exact
 identity of diagrams allows any previously constructed arrow to be

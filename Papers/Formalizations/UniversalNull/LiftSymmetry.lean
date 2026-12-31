@@ -1,6 +1,7 @@
 import Formalizations.UniversalNull.BoxComparison
 import Formalizations.UniversalNull.SymmetricAverage
 import Formalizations.UniversalNull.SectionFubini
+import Formalizations.UniversalNull.JointComparison
 
 /-! Two lifted states agree after exchange if the averaged law and both families of masks do. -/
 noncomputable section

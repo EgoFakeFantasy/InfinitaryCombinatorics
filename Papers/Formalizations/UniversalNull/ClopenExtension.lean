@@ -1,17 +1,16 @@
-import Formalizations.UniversalNull.BooleanSeparation
 import Mathlib.MeasureTheory.OuterMeasure.OfAddContent
+import Formalizations.UniversalNull.NullAlphabet
 
 /-! On Cantor space every nonnegative normalized additive function
 on the clopens extends to a Borel probability. The premeasure step
 uses compactness for decreasing closed sets. -/
 noncomputable section
 namespace InfinitaryCombinatorics.Formalizations.UniversalNull.ConcreteForest.RandomColumn
-open MeasureTheory Filter Set SamplerState InfinitaryCombinatorics.Forcing
+open MeasureTheory Filter Set
 open scoped ENNReal Topology
 universe u
 open KeyFiltration DiagonalDensity
 
-open scoped InfinitaryCombinatorics.Forcing
 open TopologicalSpace
 variable {M : Type u} [CompleteBooleanAlgebra M] {μ : Measure Bits}
 

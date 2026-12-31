@@ -1,5 +1,5 @@
-import Formalizations.UniversalNull.KeyBlockStep
-import Formalizations.UniversalNull.TrackMap
+import Formalizations.UniversalNull.ClosedEmbedding
+import Formalizations.UniversalNull.InputRange
 
 /-! The canonical lift of a Boolean isomorphism to the two full random extensions is onto by generation from columns and clopens. -/
 noncomputable section

@@ -1,6 +1,8 @@
 import Formalizations.UniversalNull.ColumnDigit
 import Formalizations.UniversalNull.ContinuousSection
 import Formalizations.UniversalNull.RandomSwap
+import Formalizations.UniversalNull.PriceColumns
+import Formalizations.UniversalNull.CheckedBand
 
 /-! Over the original generic, the two coordinate copies have independent prices on arbitrary old events. The full region used at precision m is the principal column of a condition deciding that digit. -/
 noncomputable section

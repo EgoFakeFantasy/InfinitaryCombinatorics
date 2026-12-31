@@ -1,5 +1,5 @@
 import Formalizations.UniversalNull.OldMasks
-import Formalizations.UniversalNull.ChangedInput
+import Formalizations.UniversalNull.ClopenTests
 
 /-! Compare arbitrary changes of input using only the two ground section integrals on old boxes. Their names and the partial Boolean algebras may be different. -/
 noncomputable section

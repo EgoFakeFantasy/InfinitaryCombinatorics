@@ -1,4 +1,4 @@
-import Formalizations.UniversalNull.StateColours
+import Formalizations.UniversalNull.MarkedDiagram
 
 /-! A commuting square whose two change-of-coordinates maps are
 onto transports every strictly positive state. -/

@@ -1,7 +1,5 @@
 import Formalizations.UniversalNull.SharedCellTruth
-import Formalizations.UniversalNull.InputPaths
 import Formalizations.UniversalNull.LiftSymmetry
-import Formalizations.UniversalNull.PartAdjunction
 
 /-! The same pair of lifted maps works for every cell and for ordinary, unmasked truth. -/
 noncomputable section

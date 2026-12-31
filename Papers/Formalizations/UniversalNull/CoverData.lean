@@ -1,5 +1,5 @@
 import Formalizations.UniversalNull.CoverWindow
-import Formalizations.UniversalNull.FirstMinimum
+import Formalizations.UniversalNull.ProjectSentence
 
 /-! Convert arbitrary small families into indexed relations in the extension.
 Empty rows introduced by scattering are contained in any member of the cover. -/

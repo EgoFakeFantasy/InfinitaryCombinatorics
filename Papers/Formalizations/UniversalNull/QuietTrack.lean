@@ -1,5 +1,5 @@
 import Formalizations.UniversalNull.QuietCell
-import Formalizations.UniversalNull.GridAvoid
+import Formalizations.UniversalNull.TrackMap
 
 /-! Use the adjoint of the complete track embedding to extract a tail bound over any surviving condition. -/
 noncomputable section

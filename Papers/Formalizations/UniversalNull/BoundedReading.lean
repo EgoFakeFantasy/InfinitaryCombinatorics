@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.ReadDigits
+import Formalizations.UniversalNull.ReadHulls
 
 /-! Read both an array of open approximations and its varying mass
 constraints in the very same preparation condition. -/

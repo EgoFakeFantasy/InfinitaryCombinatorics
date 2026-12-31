@@ -1,4 +1,6 @@
 import Formalizations.UniversalNull.ReadBorelLaw
+import Formalizations.UniversalNull.ModelProbabilities
+import Formalizations.UniversalNull.NaturalScale
 
 /-! The recovered probability has an internal clopen comparison
 table. Testing every mesh lower endpoint is enough to compare a

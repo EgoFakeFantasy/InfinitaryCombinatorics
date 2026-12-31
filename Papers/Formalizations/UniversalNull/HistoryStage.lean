@@ -1,4 +1,4 @@
-import Formalizations.UniversalNull.PreparationLimit
+import Formalizations.UniversalNull.PreparationDensity
 
 /-! A point in a strategic construction remembers all incoming
 arrows. Extension between two such points requires exact agreement

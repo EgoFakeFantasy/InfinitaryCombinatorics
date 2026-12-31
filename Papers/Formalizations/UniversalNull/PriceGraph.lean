@@ -1,5 +1,6 @@
 import Formalizations.UniversalNull.PriceDigits
 import Formalizations.UniversalNull.AllProbabilities
+import Formalizations.UniversalNull.ReadRealSum
 
 /-! Uniformize the price code over the entire internal Borel family.
 This produces an actual set in the model. Its domain contains every

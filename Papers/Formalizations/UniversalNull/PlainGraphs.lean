@@ -1,4 +1,4 @@
-import Formalizations.UniversalNull.TrivialSeparation
+import Formalizations.UniversalNull.ClopenNames
 
 /-! In the two-element quotient a family indexed in Type 0 has its
 ordinary range. This also builds exact graphs for arbitrary small lists

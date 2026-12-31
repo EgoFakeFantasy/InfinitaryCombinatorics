@@ -1,4 +1,5 @@
-import Formalizations.UniversalNull.LiftSymmetry
+import Formalizations.UniversalNull.SectionFubini
+import Formalizations.UniversalNull.SymmetricAverage
 
 /-! For any prescribed swap over a Boolean base construct symmetric two-stage averages. -/
 noncomputable section

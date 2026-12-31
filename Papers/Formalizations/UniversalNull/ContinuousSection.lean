@@ -1,6 +1,7 @@
 import Formalizations.UniversalNull.IntegralContinuity
 import Formalizations.UniversalNull.ActualCharge
 import Formalizations.UniversalNull.ContinuousPull
+import Formalizations.UniversalNull.AvailableSection
 
 /-! Use an actual table after arbitrary forcing. Every new marginal continuous on old directed joins admits a single named integral with the same continuity. -/
 noncomputable section

@@ -1,6 +1,5 @@
 import Formalizations.UniversalNull.TableCapacity
 import Formalizations.UniversalNull.SmallTables
-import Formalizations.UniversalNull.SlotHit
 import Mathlib.Tactic.DeriveCountable
 
 /-! Bound each parameter of the stationary thinning. In particular a

@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.TrivialLevels
+import Formalizations.UniversalNull.OrdinaryIdeals
 
 /-! Tests at true agree with each of the two classical ideals.
 The other Boolean condition has a vacuous cover requirement. -/

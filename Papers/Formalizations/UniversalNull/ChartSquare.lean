@@ -1,6 +1,5 @@
 import Formalizations.UniversalNull.InputConjugacy
 import Formalizations.UniversalNull.TableChange
-import Formalizations.UniversalNull.InputPath
 import Formalizations.UniversalNull.PriceColumns
 
 /-! A possibly noninvertible change of random input commutes with base extension. Columns and clopen sets suffice by complete generation. -/

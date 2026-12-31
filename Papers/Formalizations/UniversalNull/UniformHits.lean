@@ -1,5 +1,6 @@
 import Formalizations.UniversalNull.ForestColumns
-import Formalizations.UniversalNull.ResponseFixed
+import Formalizations.UniversalNull.FocusedMoves
+import Formalizations.UniversalNull.TailHits
 
 /-! The forest's simultaneous replacement theorem supplies genuine late hits in a full random stage. -/
 noncomputable section

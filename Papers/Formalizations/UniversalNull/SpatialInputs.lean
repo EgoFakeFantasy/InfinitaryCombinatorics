@@ -1,6 +1,5 @@
 import Formalizations.UniversalNull.KeyBook
-import Formalizations.UniversalNull.DiagonalStage
-import Formalizations.UniversalNull.KeySubaction
+import Formalizations.UniversalNull.CompressionDiagonal
 
 /-! The unary and key actions required for diagonal compression exist, and restriction to the key-preserving subgroup retains every local compression witness. -/
 noncomputable section

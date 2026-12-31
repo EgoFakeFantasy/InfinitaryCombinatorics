@@ -1,5 +1,4 @@
-import Formalizations.UniversalNull.BalancedSets
-import Formalizations.UniversalNull.BudgetSum
+import Formalizations.UniversalNull.OuterCost
 
 /-! A finite subfamily can be enlarged simultaneously without paying
 for overlaps more than once. The errors at distinct late indices are

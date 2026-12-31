@@ -1,4 +1,6 @@
 import Formalizations.UniversalNull.BlockColumns
+import Formalizations.UniversalNull.KeyDensity
+import Formalizations.UniversalNull.KeyFactors
 
 /-! Both density assertions are carried along one and the same embedding. They remain indexed by the original stages or factors. -/
 noncomputable section

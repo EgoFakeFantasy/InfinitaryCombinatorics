@@ -1,6 +1,5 @@
 import Formalizations.UniversalNull.KeyDescent
 import Formalizations.UniversalNull.FixedSection
-import Formalizations.UniversalNull.FixedClosed
 import Formalizations.UniversalNull.ClosedAlgebra
 
 /-! Use the literal inclusion of the fixed algebra. For every disjoint

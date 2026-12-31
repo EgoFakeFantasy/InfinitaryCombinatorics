@@ -1,5 +1,6 @@
 import Formalizations.UniversalNull.TapeExtension
 import Formalizations.UniversalNull.BlockStart
+import Formalizations.UniversalNull.KeyRaw
 
 /-! A packed presentation records the full action, its compressed fixed subalgebra and how the original family of sections or a fixed factor sits in it. -/
 noncomputable section

@@ -1,6 +1,4 @@
 import Formalizations.UniversalNull.ClosedMatchings
-import Formalizations.UniversalNull.ProductSections
-import Formalizations.UniversalNull.TagLists
 import Formalizations.UniversalNull.PairTable
 
 /-! # Transport a table through an injection named by the forcing -/
@@ -21,6 +19,7 @@ open scoped InfinitaryCombinatorics.Forcing
 open Cardinal
 variable {I J L : Type} {m : Cardinal.{0}}
 
+section
 variable {B D : Type} [CompleteBooleanAlgebra B] [CompleteBooleanAlgebra D]
 
 structure Numbering (B I J : Type) [CompleteBooleanAlgebra B] where
@@ -77,19 +76,12 @@ def matchNumbering (I : Type) (h : ℵ₀ ≤ m) (d : m < #J) :
   col j i k n := by
     by_contra bad
     exact n ((matchValue.unique bad).mpr rfl)
-
 end
 
 /-! Transport a ground enumeration across the injection name.
 The output is single-valued, and each pair is listed in at least one
 direction. A row may omit an index outside the range of the injection. -/
 section
-open Relative
-open scoped InfinitaryCombinatorics.Forcing
-
-open Cardinal
-variable {I J L : Type} {m : Cardinal.{0}}
-
 variable {B : Type} [CompleteBooleanAlgebra B]
 
 structure WeightedRows (B I L : Type) [CompleteBooleanAlgebra B] where
@@ -125,7 +117,7 @@ def Numbering.rows (e : Numbering B I J) {g : J → L → J} (k : PairLists g) :
       exact le_iSup_of_le n (le_sup_of_le_left (le_iSup_of_le a le_rfl))
     subst a
     exact le_iSup_of_le n (le_sup_of_le_right (le_iSup_of_le b (inf_comm _ _).le))
-
+end
 end
 
 /-! Turn the weighted graph into a name for the original
@@ -136,11 +128,6 @@ open YesMetaZFC YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project
 open InfinitaryCombinatorics.Forcing.Boolean (Name Reads)
 
 open TopologicalSpace Cardinal SetIdeal Invariants
-
-open InfinitaryCombinatorics.CountableSupport
-open YesMetaZFC.Model.Forcing.Internal
-
-open YesMetaZFC.Model.Forcing
 
 variable {I L : Type} {B : Type} [CompleteBooleanAlgebra B]
     (e : WeightedRows B I L) {π : L → Name B}

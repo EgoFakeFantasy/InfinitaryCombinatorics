@@ -1,4 +1,4 @@
-import Formalizations.UniversalNull.ModelProbabilities
+import Formalizations.UniversalNull.ScaleRecover
 
 /-! Decode rational comparisons without relying on a particular copy
 of the rationals. The natural triple (n,m,k), for positive n, determines

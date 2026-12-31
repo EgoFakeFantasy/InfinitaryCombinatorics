@@ -1,5 +1,4 @@
 import Formalizations.UniversalNull.ExpectedSections
-import Formalizations.UniversalNull.PanelSwap
 
 /-! Interchange of the two section integrals is independent of the representatives of all three scalar charges. -/
 noncomputable section

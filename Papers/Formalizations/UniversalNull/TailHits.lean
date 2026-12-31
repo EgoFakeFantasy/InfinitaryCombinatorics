@@ -1,5 +1,4 @@
 import Formalizations.UniversalNull.QuietMove
-import Formalizations.UniversalNull.PrefixCylinderMoves
 
 /-! Read a compression test on the actual Boolean columns and clopen events. -/
 noncomputable section

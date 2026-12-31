@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.OpenLevels
+import Formalizations.UniversalNull.TailWindows
 
 /-! Enumerate the accepted windows and take increasing finite
 unions. A Boolean condition can restrict every hypothesis in the

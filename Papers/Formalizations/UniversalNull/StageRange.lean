@@ -1,6 +1,5 @@
-import Formalizations.UniversalNull.RangeFace
-import Formalizations.UniversalNull.StageColumnsSection
-import Formalizations.UniversalNull.InputRange
+import Formalizations.UniversalNull.CommonRandom
+import Formalizations.UniversalNull.PathMap
 
 /-! Positive elements of a lifted cut are exactly the image of the stable random section. -/
 noncomputable section

@@ -1,6 +1,5 @@
-import Formalizations.UniversalNull.CoverData
-import Formalizations.UniversalNull.LabelSize
 import YesMetaZFC.SetTheory.Card.BoundedComparison
+import Formalizations.UniversalNull.ModelAdditivity
 
 /-! Cardinal comparisons inside the same extension. -/
 noncomputable section

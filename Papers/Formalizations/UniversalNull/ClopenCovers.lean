@@ -1,4 +1,4 @@
-import Formalizations.UniversalNull.FairUniqueness
+import Formalizations.UniversalNull.ProbabilityCuts
 
 /-! Classical interpretation of the internal open-cover test.
 The set X may be completely arbitrary. The measure on X denotes

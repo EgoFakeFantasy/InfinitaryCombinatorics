@@ -1,6 +1,5 @@
-import Formalizations.UniversalNull.KeyArrow
-import Formalizations.UniversalNull.Density
 import Formalizations.UniversalNull.InputRange
+import Formalizations.UniversalNull.KeyPath
 
 /-! The next section has the canonical range of fixed lifted events. This range is independent of all choices of representatives. -/
 noncomputable section

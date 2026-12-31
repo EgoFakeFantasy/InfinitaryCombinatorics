@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.PricedEvent
+import Formalizations.UniversalNull.ChartExchange
 
 /-! Interchanging both masks and arguments interchanges the surviving events in the target algebra. -/
 noncomputable section

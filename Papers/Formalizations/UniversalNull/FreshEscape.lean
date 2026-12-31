@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.EscapingCut
+import Formalizations.UniversalNull.FreshDigits
 
 /-! Pad the escape name outside its condition using the same
 unbounded digit sequence. The full name cannot agree, even locally,

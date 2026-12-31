@@ -1,4 +1,4 @@
-import Formalizations.UniversalNull.AverageLift
+import Formalizations.UniversalNull.LayerAverageExchange
 
 /-! The two coordinates may be changed by different maps. This includes exchanging a common fixed input with a table input. -/
 noncomputable section

@@ -1,6 +1,4 @@
-import Formalizations.UniversalNull.ImageSection
 import Formalizations.UniversalNull.MarkedPrice
-import Formalizations.UniversalNull.CorePrice
 
 /-! Digits of section prices on an input embedding agree to one mesh unit, in a pair of linked generic extensions. -/
 noncomputable section

@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.StandardBits
+import Formalizations.UniversalNull.WindowClosure
 
 /-! The window family decodes to exactly the clopens. An internal
 subset determined by a prefix extends to the union of the corresponding

@@ -1,4 +1,4 @@
-import Formalizations.UniversalNull.FreshTagRoom
+import Formalizations.UniversalNull.WrapMark
 
 /-! A fixed set of slots for the descendants of a single outer
 mark. In the preparation its address consists of the location,

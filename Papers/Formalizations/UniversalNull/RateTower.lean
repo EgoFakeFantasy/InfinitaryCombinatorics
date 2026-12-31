@@ -1,4 +1,6 @@
 import Formalizations.UniversalNull.RateThreshold
+import Formalizations.UniversalNull.ActedSection
+import Formalizations.UniversalNull.ThresholdPair
 
 /-! A changed Radon–Nikodym lift commutes under integration with the following section average, including every base and random mask. -/
 noncomputable section

@@ -1,5 +1,7 @@
 import Formalizations.UniversalNull.HighDigit
 import Formalizations.UniversalNull.ActualLive
+import Formalizations.UniversalNull.MarkFloor
+import Formalizations.UniversalNull.ProjectedDigits
 
 /-! A positive lower bound survives every lifted input path on the inverse image of the original open. -/
 noncomputable section

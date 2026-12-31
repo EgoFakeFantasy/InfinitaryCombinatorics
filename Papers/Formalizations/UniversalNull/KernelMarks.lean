@@ -1,6 +1,7 @@
 import Formalizations.UniversalNull.KernelDigits
 import Formalizations.UniversalNull.MaskDigits
 import Formalizations.UniversalNull.SwitchGeneric
+import Formalizations.UniversalNull.MarkAgreement
 
 /-! The pricing square transports digits of section probabilities. Intersecting with a base event switches the transported table by that event. -/
 noncomputable section

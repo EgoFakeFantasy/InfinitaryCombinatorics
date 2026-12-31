@@ -1,5 +1,6 @@
 import Formalizations.UniversalNull.ReopenedMask
 import Formalizations.UniversalNull.SectionView
+import Formalizations.UniversalNull.KernelMarks
 
 /-! For an arbitrary forcing base, section averaging after a change and a mask can be read using the original thresholds. -/
 noncomputable section

@@ -1,4 +1,6 @@
 import Formalizations.UniversalNull.LabelSize
+import Formalizations.UniversalNull.FinalFamilies
+import Formalizations.UniversalNull.SetForcing
 
 /-! The additional first-order assertion records countable lists on
 the actual index of the ordinary counterexample. Only this extra

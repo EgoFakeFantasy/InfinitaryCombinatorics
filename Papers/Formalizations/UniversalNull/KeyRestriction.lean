@@ -1,5 +1,4 @@
-import Formalizations.UniversalNull.KeyCapture
-import Formalizations.UniversalNull.SectionPair
+import Formalizations.UniversalNull.KeyPath
 
 /-! Regard a section into the fixed positives as the same graph into the ambient positives, retaining its adjoint and equivariance. -/
 noncomputable section

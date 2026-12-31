@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.SampledLift
+import Formalizations.UniversalNull.RateTower
 
 /-! Tower law for a lifted conditional probability followed by a free random input. Both observations are taken against the same underlying charge and arbitrary rectangular masks. -/
 noncomputable section

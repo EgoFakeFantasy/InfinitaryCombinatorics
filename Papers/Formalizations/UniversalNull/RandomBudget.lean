@@ -1,5 +1,6 @@
 import Formalizations.UniversalNull.CccGenerated
-import Formalizations.UniversalNull.AmbientRandom
+import Formalizations.UniversalNull.InputRigidity
+import Formalizations.UniversalNull.StageRange
 
 /-! Bound the full random completion by its generators. No cardinal bound on the pool of names is assumed. -/
 noncomputable section

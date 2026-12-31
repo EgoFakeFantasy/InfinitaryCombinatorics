@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.TwoInputsRigid
+import Formalizations.UniversalNull.ChartSquare
 
 /-! Conjugation transports even a noninjective chart to the earlier coordinate. It fixes every fresh random event. -/
 noncomputable section

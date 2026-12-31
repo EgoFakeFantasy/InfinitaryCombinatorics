@@ -1,5 +1,4 @@
 import Formalizations.UniversalNull.SwapGround
-import Formalizations.UniversalNull.FreeTracks
 
 /-! The same coordinate interchange works simultaneously for all initial charges and every choice of the iterated integrals of two actual random tables. -/
 noncomputable section

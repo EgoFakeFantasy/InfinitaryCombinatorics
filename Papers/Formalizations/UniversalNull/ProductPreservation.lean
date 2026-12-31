@@ -1,8 +1,6 @@
 import Formalizations.UniversalNull.ProductEnvelopes
 import Formalizations.UniversalNull.GuardPositive
-import Formalizations.UniversalNull.BoundCoding
 import Formalizations.UniversalNull.BoundCodes
-import Formalizations.UniversalNull.NoListing
 
 /-! # Preserve the array, cover obstruction and domination lower bound -/
 
@@ -21,12 +19,10 @@ open Cardinal
 /-! The old ordinary witness can be replaced by its null hulls
 before lifting. Positivity for the entire lifted array is preserved by
 reading each proposed new hull as a lower section. -/
-section
 variable {C D : Type} [CompleteBooleanAlgebra C] [CompleteBooleanAlgebra D]
     {S R : Type} [Preorder S] [Preorder R]
-variable (f : Boxes C D S R) {a b : C} {t u : S} {r l : R} {x y : D}
-
-variable {f} {J : Type}
+section
+variable {f : Boxes C D S R} {a b : C} {t u : S} {r l : R} {x y : D} {I J : Type}
 
 theorem Boxes.Uniform.positive (h : f.Uniform) (d : PositiveArray C J) :
     PositiveArray D J := by
@@ -70,17 +66,8 @@ theorem Boxes.Uniform.indexed {g : Boxes SetAlgebra D S R} [Nonempty S] [Nonempt
     IndexedSeparation D (Set ℕ) :=
   ⟨g.proper set_proper,h.ordinary set_indexed,fun _ _ => h.universal small large⟩
 
-end
-
 /-! The earlier obstruction to small covers applies to all lower
 sections at once. The old list of names is still exhaustive locally. -/
-section
-variable {C D : Type} [CompleteBooleanAlgebra C] [CompleteBooleanAlgebra D]
-    {S R : Type} [Preorder S] [Preorder R]
-variable (f : Boxes C D S R) {a b : C} {t u : S} {r l : R} {x y : D}
-
-variable {f} {I J : Type}
-
 theorem Boxes.Uniform.reads (h : f.Uniform) (d : ReadsEveryReal C I) : ReadsEveryReal D I := by
   obtain ⟨z,k⟩ := d
   refine ⟨fun i => f.emb ∘ z i,fun w => top_unique ?_⟩
@@ -130,16 +117,11 @@ theorem Boxes.Uniform.excludes [Nonempty S] [Nonempty R] [Nonempty J] (h : f.Uni
   intro i s g u v
   exact le_iSup_of_le (i,⟨s,g⟩,⟨u,v⟩) le_rfl
 
-end
-
 /-! For each new real use all of its coordinatewise lower
 sections as candidates for old real names. Whenever a new real has a
 local old reading, one of those candidates agrees on that piece. -/
 section
-variable {C D : Type} [CompleteBooleanAlgebra C] [CompleteBooleanAlgebra D]
-    {S R : Type} [Preorder S] [Preorder R]
-variable (f : Boxes C D S R) {a b : C} {t u : S} {r l : R} {x y : D}
-
+variable (f) in
 theorem Boxes.canonical (e : f.Local a t r x b) : f.Local a t r x (f.below t r x) := by
   refine le_antisymm (le_inf inf_le_left ?_) (le_inf inf_le_left ?_)
   · rw [show f.rect a t r ⊓ x = _ from e,← f.add_base]
@@ -154,8 +136,6 @@ theorem Digits.major_up (d : Digits C) (i : CompleteLatticeHom C D) (w : ℕ →
     i (d.major.val w) = (d.up i).major.val (i ∘ w) := by
   simp only [Digits.major,RealFamily.diff,_root_.map_iSup,_root_.map_iInf,
     InfHomClass.map_inf,map_compl',Digits.jump_up,Function.comp_apply]
-
-variable {f} {I J : Type}
 
 theorem NoDom.smaller [Nonempty I] (d : NoDom C J) (size : #I ≤ #J) :
     NoDom C I := by
@@ -186,15 +166,13 @@ theorem Boxes.Uniform.no_dom [Nonempty S] [Nonempty R] [Nonempty J]
     exact (le_inf eq (p.trans inf_le_right)).trans ((z.up f.emb).major.change _ _)
   exact u (bot_unique ((le_inf (major.trans (le_iSup (fun i => z.major.val (L i)) j))
     (v.trans inf_le_right)).trans inf_compl_eq_bot.le))
-
+end
 end
 
 /-! A positive array cannot be listed by an index set over which
 the universal ideal is closed. A partial single-valued listing is
 sufficient for the contradiction. -/
 section
-variable {C D : Type} [CompleteBooleanAlgebra C] [CompleteBooleanAlgebra D]
-    {S R : Type} [Preorder S] [Preorder R]
 
 variable {I J K : Type}
 

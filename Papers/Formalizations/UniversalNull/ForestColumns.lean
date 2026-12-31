@@ -1,7 +1,5 @@
-import Formalizations.UniversalNull.LocalDensity
 import Formalizations.UniversalNull.InputColumns
-import Formalizations.UniversalNull.ColumnHom
-import Formalizations.UniversalNull.PrefixSampledForest
+import Formalizations.UniversalNull.LiftedTiles
 
 /-! Use the existing principal-column embedding to read the forest sampling theorem on any random stage. -/
 noncomputable section

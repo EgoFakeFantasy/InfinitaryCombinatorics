@@ -1,5 +1,7 @@
 import Formalizations.UniversalNull.MatchedMean
 import Formalizations.UniversalNull.ColumnTrace
+import Formalizations.UniversalNull.PartColumn
+import Formalizations.UniversalNull.CrossEstimate
 
 /-! Comparing a masked truth table on regular opens with the reading on the underlying positive part requires only agreement of the two charges. -/
 noncomputable section

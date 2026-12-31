@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.ScaleTranslation
+import Formalizations.UniversalNull.ScaleBudgets
 
 /-! Probability and fair-product tests for a scale supplied by an
 arbitrary witness of the closed sentence. No regularity of the tested

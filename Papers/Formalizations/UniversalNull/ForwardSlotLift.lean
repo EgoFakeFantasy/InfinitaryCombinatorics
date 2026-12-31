@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.SwappedCell
+import Formalizations.UniversalNull.AverageLift
 
 /-! A simultaneous random extension preserves a table's forward slot test, using the transposed section on its left. -/
 noncomputable section

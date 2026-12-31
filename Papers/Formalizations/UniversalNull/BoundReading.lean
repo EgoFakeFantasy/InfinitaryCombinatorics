@@ -1,5 +1,4 @@
 import Formalizations.UniversalNull.BoundCodes
-import Formalizations.UniversalNull.WideCover
 
 /-! Reading an eventual bound on one small top. The nonempty old list
 ensures persistence under all later maps of cuts. -/

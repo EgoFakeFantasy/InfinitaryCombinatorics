@@ -1,4 +1,3 @@
-import Formalizations.UniversalNull.FlatMoment
 import Formalizations.UniversalNull.BalancedPair
 import Formalizations.UniversalNull.ForwardAverage
 

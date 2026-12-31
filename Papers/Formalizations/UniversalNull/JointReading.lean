@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.JointEmbedding
+import Formalizations.UniversalNull.PreparationStable
 
 /-! The greatest local event contained in a final Boolean value
 increases under extension. Stability implies equality on the entire

@@ -1,5 +1,5 @@
 import Formalizations.UniversalNull.MaskedConditional
-import Formalizations.UniversalNull.ActedSection
+import Formalizations.UniversalNull.PartExpectation
 
 /-! Panel representations of the two masked means can be independent. Only the expectations of corresponding threshold events must agree. -/
 noncomputable section

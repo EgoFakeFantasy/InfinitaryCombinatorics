@@ -1,4 +1,6 @@
 import Formalizations.UniversalNull.TemplateSpace
+import Formalizations.UniversalNull.UnboundedWitness
+import Formalizations.UniversalNull.AddressPull
 
 /-! Put an individual escape on a fixed prefix and an abstract
 tail. The prefix uses fixed real addresses. Only the tail addresses

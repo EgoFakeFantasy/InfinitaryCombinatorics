@@ -1,5 +1,3 @@
-import Formalizations.UniversalNull.PointCharge
-import Formalizations.UniversalNull.PanelTransport
 import Formalizations.UniversalNull.ChangedInput
 
 /-! A panel repeating a single ultrafilter reads each digit from that ultrafilter. The construction works for internally nonstandard grids. -/

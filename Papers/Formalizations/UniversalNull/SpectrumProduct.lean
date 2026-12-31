@@ -1,8 +1,5 @@
-import Formalizations.UniversalNull.ClosedMatchings
 import Formalizations.UniversalNull.ProductPreservation
-import Formalizations.UniversalNull.SplitCompletion
 import Formalizations.UniversalNull.WeightedEnumeration
-import Formalizations.UniversalNull.GuardLists
 import Formalizations.UniversalNull.PaperExtension
 
 /-! # Calculate the cardinal invariants in the product -/

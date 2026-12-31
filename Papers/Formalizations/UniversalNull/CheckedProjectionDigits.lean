@@ -1,5 +1,4 @@
 import Formalizations.UniversalNull.ProjectedDigits
-import Formalizations.UniversalNull.CheckedMarks
 import Formalizations.UniversalNull.CheckedHom
 
 /-! Projection comparison and the action on regular opens are preserved by the check map. -/

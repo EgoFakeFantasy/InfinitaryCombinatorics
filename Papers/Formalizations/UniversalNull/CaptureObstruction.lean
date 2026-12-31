@@ -1,4 +1,6 @@
 import Formalizations.UniversalNull.MeasureName
+import Formalizations.UniversalNull.CaptureCriterion
+import Formalizations.UniversalNull.ZoneMeasure
 
 /-! Countably many universal-nullity assertions are incompatible
 with the capture property. Read their hulls for the sampler law,

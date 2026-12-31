@@ -1,5 +1,6 @@
 import Formalizations.UniversalNull.ChangeColumns
 import Formalizations.UniversalNull.CellChart
+import Formalizations.UniversalNull.InputChange
 
 /-! Choose the table chart before the base or the random stage. Every such stage realizes the same chart, fixes the old complete algebra and detects its exact kernel. The cell chart uses the unaltered fair tail. -/
 noncomputable section

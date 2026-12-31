@@ -1,5 +1,6 @@
-import Formalizations.UniversalNull.ActualLiftSymmetry
 import Formalizations.UniversalNull.RandomCut
+import Formalizations.UniversalNull.FlatStage
+import Formalizations.UniversalNull.RatedInput
 
 /-! A full random extension with its actual section table and a fixed presentation of both positive orders. -/
 noncomputable section

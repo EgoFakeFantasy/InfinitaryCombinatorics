@@ -1,5 +1,4 @@
 import Formalizations.UniversalNull.TailHits
-import Formalizations.UniversalNull.ChargeSupremum
 
 noncomputable section
 namespace InfinitaryCombinatorics.Formalizations.UniversalNull.Preparation

@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.IsomorphicPath
+import Formalizations.UniversalNull.StateColours
 
 /-! A table over fixed labels for one mark including all its
 finite input algebras, all sampling maps and every specified state.

@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.HeightWindow
+import Formalizations.UniversalNull.SecondMinimum
 
 /-! The strict inequality at the first possible cardinals, expressed
 by a single first-order sentence over the original measure predicates. -/

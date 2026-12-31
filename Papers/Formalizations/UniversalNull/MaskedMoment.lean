@@ -1,6 +1,5 @@
 import Formalizations.UniversalNull.MaskedVote
 import Formalizations.UniversalNull.ExpectedSections
-import Formalizations.UniversalNull.PullIntegral
 
 /-! A masked moment may be presented on a different algebra and computed with a different panel. Recover its value on one common panel. -/
 noncomputable section

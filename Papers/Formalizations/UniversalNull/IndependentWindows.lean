@@ -1,4 +1,4 @@
-import Formalizations.UniversalNull.UniversalUnions
+import Formalizations.UniversalNull.WindowBound
 
 /-! For the ordinary ideal use countably many disjoint blocks of
 coordinates. Each copy of the same clopen event has the original

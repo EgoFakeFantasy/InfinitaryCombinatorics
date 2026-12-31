@@ -1,5 +1,4 @@
 import Formalizations.UniversalNull.ArchivedSets
-import Formalizations.UniversalNull.LevelEquivalence
 
 /-! Changing Boolean coordinates transports arbitrary real families,
 including the names on which they are evaluated. The two algebras may

@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.CutTable
+import Formalizations.UniversalNull.BooleanSeparation
 
 /-! For the internal application, require each input to be null
 only for codes that actually supply all rational comparisons.

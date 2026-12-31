@@ -1,5 +1,6 @@
 import Formalizations.UniversalNull.CubeKey
 import Formalizations.UniversalNull.CompressionLoss
+import Formalizations.UniversalNull.FineTube
 
 /-! A row on an internal finite ordinal. The only discarded cylinder contains the all-ones path. -/
 noncomputable section

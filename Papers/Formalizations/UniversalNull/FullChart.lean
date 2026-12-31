@@ -1,5 +1,6 @@
-import Formalizations.UniversalNull.MarkFloor
 import Formalizations.UniversalNull.SelectedEvents
+import Formalizations.UniversalNull.PrefixChart
+import Formalizations.UniversalNull.ActualTable
 
 /-! An admissible homeomorphism is a chart with empty prefix and full range. -/
 noncomputable section

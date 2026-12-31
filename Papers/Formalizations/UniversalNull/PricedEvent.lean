@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.ExchangeBack
+import Formalizations.UniversalNull.CoincidentColumns
 
 /-! The event left after taking two conditional means can be written with both masks outside the change of chart. -/
 noncomputable section

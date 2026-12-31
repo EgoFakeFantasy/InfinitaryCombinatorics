@@ -1,6 +1,5 @@
 import Formalizations.UniversalNull.DecideTraceLevel
 import Formalizations.UniversalNull.ForestFixed
-import Formalizations.UniversalNull.ForestCompression
 
 /-! A single raw condition and one prefix depth suffice for every local compression request over the same event. -/
 noncomputable section

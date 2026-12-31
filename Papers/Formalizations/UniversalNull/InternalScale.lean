@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.InternalFractions
+import Formalizations.UniversalNull.ScaleArithmetic
 
 /-! The Archimedean property applies to arbitrary subsets in the
 quotient. Iteration from zero uses a standard finite witness separately

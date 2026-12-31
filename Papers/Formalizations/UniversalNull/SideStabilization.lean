@@ -1,5 +1,5 @@
 import Formalizations.UniversalNull.PreparationMeet
-import Formalizations.UniversalNull.PreparationStable
+import Formalizations.UniversalNull.ChargedIntervals
 
 /-! # Play the preparation strategy with a closed auxiliary order -/
 
@@ -21,6 +21,7 @@ have lower bounds. -/
 section
 variable {I S : Type} [Preorder S] {s : CutLaw} {Ω : Type} [LinearOrder Ω]
 
+section
 def ChainBounds (S : Type) [Preorder S] (k : Cardinal.{0}) :=
   ∀ {A : Type} [LinearOrder A], #A ≤ k → ∀ w : A → S,
     Antitone w → ∃ t, ∀ j, t ≤ w j
@@ -59,15 +60,11 @@ theorem History.side_step (n : #I ≤ 𝔠) (room : Room Ω)
   have vr : v = r := Subtype.ext (le_antisymm (last _ v.property) (eq j a))
   subst v
   exact k
-
 end
 
 /-! Follow the full history of arrows, keeping the extra coordinate
 antitone. The selected dense requirements may depend on both current
 conditions. -/
-section
-variable {I S : Type} [Preorder S] {s : CutLaw} {Ω : Type} [LinearOrder Ω]
-
 theorem Prep.side_thread [LinearOrder I] [WellFoundedLT I] (n : #I ≤ 𝔠) (room : Room Ω)
     (closed : ChainBounds S 𝔠)
     {W : I → Prep s Ω → S → Prep s Ω → S → Prop}
@@ -115,13 +112,8 @@ theorem Prep.side_thread [LinearOrder I] [WellFoundedLT I] (n : #I ≤ 𝔠) (ro
   · subst j; exact le_rfl
   exact (r i (m _) j a).2.1
 
-end
-
 /-! Distributivity of the preparation with the larger of the two
 collapses. The smaller collapse will be handled by a countable argument. -/
-section
-variable {I S : Type} [Preorder S] {s : CutLaw} {Ω : Type} [LinearOrder Ω]
-
 theorem Prep.side_play [LinearOrder I] [WellFoundedLT I] (n : #I ≤ 𝔠) (room : Room Ω)
     (closed : ChainBounds S 𝔠)
     {W : I → Prep s Ω → S → Prep s Ω → S → Prop}
@@ -156,14 +148,9 @@ theorem Prep.side_meet (n : #I ≤ 𝔠) (room : Room Ω) (closed : ChainBounds 
   obtain ⟨v,_,_,b⟩ := a j
   exact ⟨X v,d le_top,w v,e le_top,b⟩
 
-end
-
 /-! Stabilization under simultaneous refinement of the preparation
 and a closed side order. Strict growth of the local values would give
 uncountably many disjoint positive elements on a single top. -/
-section
-variable {I S : Type} [Preorder S] {s : CutLaw} {Ω : Type} [LinearOrder Ω]
-
 theorem Prep.side_stable (size : #I = 𝔠) (room : Room Ω) (closed : ChainBounds S 𝔠)
     (f : ∀ p : Prep s Ω, S → p.Q)
     (mono : ∀ {p q} (h : q ≤ p) {t u} (_ : u ≤ t), (Prep.up h).map (f p t) ≤ f q u)
@@ -195,7 +182,6 @@ theorem Prep.side_stable (size : #I = 𝔠) (room : Room Ω) (closed : ChainBoun
     (mono (d step) (g step))
   rw [Prep.up_apply] at o
   exact o
-
 end
 
 end InfinitaryCombinatorics.Formalizations.UniversalNull.ConcreteForest.RandomColumn

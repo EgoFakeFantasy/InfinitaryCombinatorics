@@ -1,6 +1,6 @@
-import Formalizations.UniversalNull.LocalCompression
-import Formalizations.UniversalNull.FixedMotion
-import Formalizations.UniversalNull.GridMotion
+import Formalizations.UniversalNull.BitSplit
+import Formalizations.UniversalNull.InputPath
+import Formalizations.UniversalNull.StageColumnsSection
 
 /-! Equivariance on the positive parts suffices to transport a rectangle below a given condition. -/
 noncomputable section

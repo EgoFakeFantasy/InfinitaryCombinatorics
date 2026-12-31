@@ -1,6 +1,6 @@
-import Formalizations.UniversalNull.SetForcing
-import Formalizations.UniversalNull.BitAgreement
 import InfinitaryCombinatorics.Forcing.ProductProjection
+import Mathlib.Order.Heyting.Hom
+import Formalizations.UniversalNull.CompactTruth
 
 /-! # Read a product event on a rectangle -/
 
@@ -11,7 +11,6 @@ open MeasureTheory Filter Set SamplerState InfinitaryCombinatorics.Forcing
 open scoped ENNReal Topology
 open KeyFiltration DiagonalDensity
 
-open Relative
 open scoped InfinitaryCombinatorics.Forcing
 
 open Cardinal
@@ -65,14 +64,9 @@ def productBoxes (P S R : Type) [Preorder P] [Preorder S] [Preorder R]
     obtain ⟨p,⟨t,q⟩,v,l⟩ := product_refinement (P := P) (Q := S × R) (b := (s,r)) h k
     exact ⟨cone p,cone_pos p,t,v.1,q,v.2,l⟩
 
-end
-
 /-! Products reflect all order comparisons of old Boolean values
 on nonzero rectangles. The lower section is the right adjoint for
 restriction to a fixed pair of side conditions. -/
-section
-variable {C D : Type} [CompleteBooleanAlgebra C] [CompleteBooleanAlgebra D]
-    {S R : Type} [Preorder S] [Preorder R]
 variable (f : Boxes C D S R) {a b : C} {t u : S} {r l : R} {x y : D}
 
 def Boxes.rect (c : C) (t : S) (r : R) := f.emb c ⊓ f.side t r
@@ -127,15 +121,9 @@ theorem Boxes.below_mono (h : t ≤ u) (k : r ≤ l) (e : x ≤ y) :
     f.below u l x ≤ f.below t r y :=
   f.le_below.mpr ((f.step le_rfl h k).trans ((f.below_spec u l x).trans e))
 
-end
-
 /-! The equations used to read names only have to hold on the
 chosen rectangle. Their right sides are old Boolean values. -/
 section
-variable {C D : Type} [CompleteBooleanAlgebra C] [CompleteBooleanAlgebra D]
-    {S R : Type} [Preorder S] [Preorder R]
-variable (f : Boxes C D S R) {a b : C} {t u : S} {r l : R} {x y : D}
-
 def Boxes.Local (c : C) (s : S) (r : R) (x : D) (a : C) :=
   f.rect c s r ⊓ x = f.rect c s r ⊓ f.emb a
 
@@ -187,7 +175,7 @@ theorem Boxes.Local.lift (h : f.Local c t r x a) (k : f.Local c t r y b)
   rw [show f.rect c t r ⊓ x = _ from h,← f.add_base]
   exact (le_inf (f.step inf_le_left le_rfl le_rfl) ((f.reflect _ _).mpr e)).trans
     (k.ge.trans inf_le_right)
-
+end
 end
 
 end InfinitaryCombinatorics.Formalizations.UniversalNull.ConcreteForest.RandomColumn

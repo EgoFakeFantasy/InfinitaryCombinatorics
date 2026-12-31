@@ -1,4 +1,5 @@
-import Formalizations.UniversalNull.RoomRandom
+import Formalizations.UniversalNull.RoomOperations
+import Formalizations.UniversalNull.AmbientSize
 
 /-! The same collection of representatives contains the full relative product and both embedding graphs. -/
 noncomputable section

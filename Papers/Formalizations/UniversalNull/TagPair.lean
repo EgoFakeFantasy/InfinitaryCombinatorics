@@ -1,4 +1,4 @@
-import Formalizations.UniversalNull.TagLimit
+import Formalizations.UniversalNull.TagSupply
 
 /-! Two partially named diagrams into one algebra. Check low values
 on one side and on the fresh tags of the other. -/

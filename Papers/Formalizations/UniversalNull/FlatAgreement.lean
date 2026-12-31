@@ -1,6 +1,5 @@
 import Formalizations.UniversalNull.MappedInput
 import Formalizations.UniversalNull.CopiedCharge
-import Formalizations.UniversalNull.ChainAgreement
 
 /-! The actual charge, including its real-valued entries, agrees on the old column. Only internal naturals and old arguments need to agree under the two embeddings. -/
 noncomputable section

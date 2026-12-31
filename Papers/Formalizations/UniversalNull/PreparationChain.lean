@@ -1,4 +1,5 @@
-import Formalizations.UniversalNull.PreparationZero
+import Formalizations.UniversalNull.GrowingDiagram
+import Formalizations.UniversalNull.PreparationOrder
 
 /-! Chains in the preparation use actual compatible arrows. The
 absolute and the local continuity clauses are expressed by density

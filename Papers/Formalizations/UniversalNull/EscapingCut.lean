@@ -1,4 +1,4 @@
-import Formalizations.UniversalNull.FreshDigits
+import Formalizations.UniversalNull.BitAgreement
 
 /-! An escape is a point in the union of the listed hulls lying
 outside the one null test at the cut. Any lower real is excluded

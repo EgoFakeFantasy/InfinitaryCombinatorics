@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.TailAccuracy
+import Formalizations.UniversalNull.PullDigits
 
 /-! Below an arbitrary condition take a generic maximizing digit, then use overlapping marks to control all larger approximants in every other generic. -/
 noncomputable section

@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.PackedRigidity
+import Formalizations.UniversalNull.BlockRectangle
 
 /-! Local density in the packed algebra itself. The action in the fixedness test exists and is unique on every event. -/
 noncomputable section

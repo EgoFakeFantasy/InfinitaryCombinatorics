@@ -1,5 +1,5 @@
 import Formalizations.UniversalNull.GuardTags
-import Formalizations.UniversalNull.TagEnumeration
+import Formalizations.UniversalNull.SetForcing
 
 /-! Any fixed array of disjoint blocks of tags of size greater than the
 ground continuum names a set of positive Haar outer measure. -/

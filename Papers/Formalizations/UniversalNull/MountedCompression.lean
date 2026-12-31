@@ -1,5 +1,6 @@
 import Formalizations.UniversalNull.MountedRun
 import Formalizations.UniversalNull.KeyInput
+import Formalizations.UniversalNull.ForestCompression
 
 /-! The installed action has the required compression estimates for every subsequent first random layer. -/
 noncomputable section

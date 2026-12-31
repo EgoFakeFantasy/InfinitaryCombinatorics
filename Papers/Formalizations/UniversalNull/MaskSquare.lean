@@ -1,6 +1,5 @@
 import Formalizations.UniversalNull.ColumnMaskSection
-import Formalizations.UniversalNull.ProjectedDigits
-import Formalizations.UniversalNull.ColumnSquare
+import Formalizations.UniversalNull.InputPath
 
 /-! The entire ground measure algebra, including non-clopen masks, is transported by the input map. -/
 noncomputable section

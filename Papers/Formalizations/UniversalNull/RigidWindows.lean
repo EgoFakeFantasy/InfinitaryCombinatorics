@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.PlainSubsets
+import Formalizations.UniversalNull.InternalWindows
 
 /-! Uniqueness of the real space, the family of windows and the empty
 window for an arbitrary witness in the ordinary interpretation. -/

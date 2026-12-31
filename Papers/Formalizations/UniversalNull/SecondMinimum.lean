@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.GuardWindow
+import Formalizations.UniversalNull.HighExtension
 
 /-! The same second uncountable cardinal is the least size of a positive
 set and the least size of a family breaking universal nullity. -/

@@ -1,7 +1,7 @@
 import Formalizations.UniversalNull.TailSwap
 import Formalizations.UniversalNull.MotionMajority
-import Formalizations.UniversalNull.CompressionUp
-import Formalizations.UniversalNull.SampleChannels
+import Formalizations.UniversalNull.LocalCompression
+import Formalizations.UniversalNull.ForestColumns
 
 noncomputable section
 namespace InfinitaryCombinatorics.Formalizations.UniversalNull.Preparation

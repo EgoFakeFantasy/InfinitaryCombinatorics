@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.TapeMotion
+import Formalizations.UniversalNull.PackedAppend
 
 /-! Following a cylinder through the packed isomorphism agrees with the old column on previous tapes and with the new random event on the last tape. -/
 noncomputable section

@@ -14,13 +14,7 @@ open scoped InfinitaryCombinatorics.Forcing
 open YesMetaZFC YesMetaZFC.SetTheory YesMetaZFC.SetTheory.Definitional.Project
 open InfinitaryCombinatorics.Forcing.Boolean (Name Reads)
 
-
 open TopologicalSpace Cardinal SetIdeal Invariants
-
-open InfinitaryCombinatorics.CountableSupport
-open YesMetaZFC.Model.Forcing.Internal
-
-open YesMetaZFC.Model.Forcing
 
 variable {J K : Type} {B : Type u} [CompleteBooleanAlgebra B]
 

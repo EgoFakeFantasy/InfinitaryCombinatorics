@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.LimsupHull
+import Formalizations.UniversalNull.CaptureObstruction
 
 /-! Lower half of the separation in the terminal Boolean algebra:
 every family indexed by the ground labels, under an arbitrary

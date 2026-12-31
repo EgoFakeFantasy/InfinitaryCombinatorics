@@ -1,7 +1,5 @@
-import Formalizations.UniversalNull.SharedRandomTruth
-import Formalizations.UniversalNull.AverageLift
 import Formalizations.UniversalNull.CellAgreement
-import Formalizations.UniversalNull.SectionPair
+import Formalizations.UniversalNull.SharedTruth
 
 /-! Transport the old clopen slot through the swap after the common-input lift. -/
 noncomputable section

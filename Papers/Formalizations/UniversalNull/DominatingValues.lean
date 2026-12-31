@@ -1,5 +1,5 @@
-import Formalizations.UniversalNull.BoundCoding
 import InfinitaryCombinatorics.Forcing.Boolean.BaireValues
+import Formalizations.UniversalNull.BoundCodes
 
 /-! Mix a single escaping partition name and use the library Boolean
 value of eventual domination. This step needs no chain condition. -/

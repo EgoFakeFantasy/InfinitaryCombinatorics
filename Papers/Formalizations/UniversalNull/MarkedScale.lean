@@ -1,5 +1,5 @@
 import Formalizations.UniversalNull.MarkedPrice
-import Formalizations.UniversalNull.MeshReflection
+import Formalizations.UniversalNull.CoveredDigit
 
 /-! Read uniform open-cover tests from ground truth values, including internally nonstandard scales. -/
 noncomputable section

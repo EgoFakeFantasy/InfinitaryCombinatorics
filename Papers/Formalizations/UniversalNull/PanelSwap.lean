@@ -1,5 +1,7 @@
 import Formalizations.UniversalNull.PanelAgreement
-import Formalizations.UniversalNull.SectionFubini
+import Formalizations.UniversalNull.PriceColumns
+import Formalizations.UniversalNull.OpenPart
+import Formalizations.UniversalNull.ActualLive
 
 /-! Lift the scalar interchange law to an arbitrary forcing name. Evaluate both orders of integration on the same ground panel. -/
 noncomputable section

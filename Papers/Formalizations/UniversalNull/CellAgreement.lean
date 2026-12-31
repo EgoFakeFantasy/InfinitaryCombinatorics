@@ -1,5 +1,4 @@
 import Formalizations.UniversalNull.CellTruth
-import Formalizations.UniversalNull.ForcedChargeOrder
 
 /-! Transport a masked truth test along an injective Boolean map preserving the two named charges. -/
 noncomputable section

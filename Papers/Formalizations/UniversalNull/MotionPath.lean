@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.KeyMovement
+import Formalizations.UniversalNull.InputConjugacy
 
 /-! The natural complete map on appended random inputs intertwines lifted actions whenever the base map intertwines the original ones and the spatial chart is shared. -/
 noncomputable section

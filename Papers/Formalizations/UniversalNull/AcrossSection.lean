@@ -1,5 +1,4 @@
 import Formalizations.UniversalNull.AlignedIntegrals
-import Formalizations.UniversalNull.CheckedExpectation
 import Formalizations.UniversalNull.PanelSwap
 
 noncomputable section

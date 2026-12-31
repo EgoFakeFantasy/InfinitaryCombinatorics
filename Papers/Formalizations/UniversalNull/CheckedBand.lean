@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.BandPrice
+import Formalizations.UniversalNull.CheckedFloor
 
 /-! A new marginal in an extension can use the old masked bounds at all internal precisions. -/
 noncomputable section

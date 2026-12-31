@@ -1,7 +1,5 @@
-import Formalizations.UniversalNull.Growth
 import Formalizations.UniversalNull.SmallIntersection
 import Formalizations.UniversalNull.TagEnumeration
-import Formalizations.UniversalNull.CardinalConclusion
 
 /-! One name per candidate upper bound. The totality test need only hold
 on the piece where the given code is selected. -/

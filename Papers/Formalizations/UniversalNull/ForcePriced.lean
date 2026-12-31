@@ -1,7 +1,6 @@
 import Formalizations.UniversalNull.MapCheckedRow
 import Formalizations.UniversalNull.PricedReopening
 import Formalizations.UniversalNull.ForceFloor
-import Formalizations.UniversalNull.ForceChange
 
 /-! Transport the random input theorem in the same forcing extension as the given base charge. -/
 noncomputable section

@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.PetalRanges
+import Formalizations.UniversalNull.PlacedHit
 
 /-! Common tags in the two-step argument. First express the template
 arrow on the original lower cut. Then take an arbitrary later arrow

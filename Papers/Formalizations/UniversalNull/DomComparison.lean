@@ -1,5 +1,5 @@
-import Formalizations.UniversalNull.LowerDom
-import Formalizations.UniversalNull.MinimumConclusion
+import InfinitaryCombinatorics.Forcing.Boolean.BaireValues
+import Formalizations.UniversalNull.LabelSize
 
 /-! The full family of tag lists injects all reals. If the index set of
 those lists had size below aleph two, the continuum could not be aleph three. -/

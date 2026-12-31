@@ -1,4 +1,6 @@
 import Formalizations.UniversalNull.DirectedApproximation
+import Formalizations.UniversalNull.CheckedFloor
+import Formalizations.UniversalNull.AccurateColumns
 
 /-! An iterated integral is continuous on old directed joins provided the first marginal is continuous there and the second table has ground approximation data. -/
 noncomputable section

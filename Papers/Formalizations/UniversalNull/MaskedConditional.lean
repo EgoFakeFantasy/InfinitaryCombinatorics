@@ -1,5 +1,5 @@
 import Formalizations.UniversalNull.SwitchedReading
-import Formalizations.UniversalNull.PartExpectation
+import Formalizations.UniversalNull.ConditionalRows
 
 /-! Conditional expectation with a common indicator on both sides. No normalization by the mass of the mask is used. -/
 noncomputable section

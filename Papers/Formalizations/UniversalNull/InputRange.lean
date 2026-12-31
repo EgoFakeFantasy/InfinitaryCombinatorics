@@ -1,7 +1,5 @@
 import Formalizations.UniversalNull.CompletePreimage
-import Formalizations.UniversalNull.CompleteImage
-import Formalizations.UniversalNull.InputRigidity
-import Formalizations.UniversalNull.CompressionLeg
+import Formalizations.UniversalNull.MovedLeg
 
 /-! Identify each early input image intrinsically so choices of intermediate random presentations do not matter. -/
 noncomputable section

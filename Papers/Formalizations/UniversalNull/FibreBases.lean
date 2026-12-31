@@ -1,4 +1,3 @@
-import Formalizations.UniversalNull.SpatialInputs
 import Formalizations.UniversalNull.KeyFactors
 
 /-! Restriction to any subgroup containing the local motions preserves compression, early sections and the specified rectangular factors. -/

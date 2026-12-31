@@ -1,5 +1,4 @@
-import Formalizations.UniversalNull.KeyStep
-import Formalizations.UniversalNull.InputConjugacy
+import Formalizations.UniversalNull.KeyInput
 
 /-! Actual action on the generators for a key input. A chart is determined by the label independently of the ground algebra. -/
 noncomputable section

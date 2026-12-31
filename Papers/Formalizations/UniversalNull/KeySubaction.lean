@@ -1,6 +1,5 @@
 import Formalizations.UniversalNull.DisjointKeys
 import Formalizations.UniversalNull.CompressionFixed
-import Formalizations.UniversalNull.ResponseFixed
 
 /-! The remaining keys commute with the image of the local subgroup, including for nonfaithful actions. -/
 noncomputable section

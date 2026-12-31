@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.TagSupply
+import Formalizations.UniversalNull.GrowingGood
 
 /-! Capture at the limit of a growing chain. Any one old tag and
 any one old mark occur together by a common later stage. -/

@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.NaturalTables
+import Formalizations.UniversalNull.ModelProbabilities
 
 /-! A canonical coding of Borel measures by clopens and natural
 numbers alone. The definition uses neither the rational carrier nor its

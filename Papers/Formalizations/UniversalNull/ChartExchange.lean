@@ -1,4 +1,4 @@
-import Formalizations.UniversalNull.EarlierChange
+import Formalizations.UniversalNull.TwoInputsRigid
 
 /-! The same change on each coordinate commutes with the interchange on the whole random completion. -/
 noncomputable section

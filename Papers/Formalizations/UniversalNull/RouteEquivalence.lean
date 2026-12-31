@@ -1,4 +1,4 @@
-import Formalizations.UniversalNull.DiagramColours
+import Formalizations.UniversalNull.PlacedArrow
 
 /-! Relabelling the positions of a diagram never changes a promise
 index. The following equalities address the dependency of an index

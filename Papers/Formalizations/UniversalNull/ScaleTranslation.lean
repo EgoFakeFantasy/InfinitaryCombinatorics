@@ -1,5 +1,5 @@
-import Formalizations.UniversalNull.ScaleBudgets
 import Formalizations.UniversalNull.StandardCells
+import Formalizations.UniversalNull.ScaleRecover
 
 /-! Bounded quantification with an arbitrary scale and a standard
 omega. For the two-element interpretation every external law has a

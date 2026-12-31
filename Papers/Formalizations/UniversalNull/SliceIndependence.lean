@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.OmittedBits
+import Formalizations.UniversalNull.FreeTracks
 
 /-! A nonzero event on the retained bits meets every nonempty clopen constraint on the omitted bits. This uses the full random forcing in the intermediate extension. -/
 noncomputable section

@@ -1,4 +1,6 @@
 import Formalizations.UniversalNull.CheckedSwitch
+import Formalizations.UniversalNull.MappedMoment
+import Formalizations.UniversalNull.SwitchedVotes
 
 /-! A masked moment on the full random algebra is an ordinary expectation of a switched column on the source algebra. No division by the mass of the mask is used. -/
 noncomputable section

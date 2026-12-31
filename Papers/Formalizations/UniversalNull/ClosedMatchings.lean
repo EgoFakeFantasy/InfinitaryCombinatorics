@@ -1,5 +1,3 @@
-import Formalizations.UniversalNull.SideStabilization
-import Formalizations.UniversalNull.WideCardinal
 import Formalizations.UniversalNull.ProductMeasures
 import Formalizations.UniversalNull.GuardPositive
 
@@ -64,13 +62,9 @@ theorem PartialMatching.fresh {A B : Type} {G : Set A}
   rw [eq,mk_univ] at s
   exact k.not_ge s
 
-end
-
 /-! Both the domain and the range requirements are dense. Each
 individual extension uses only one extra pair. -/
 section
-variable {I J L : Type} {m : Cardinal.{0}}
-
 variable (p : PartialMatching m I J)
 
 theorem PartialMatching.extend (h : ℵ₀ ≤ m) (i : I) (j : J)
@@ -111,15 +105,11 @@ theorem PartialMatching.range_dense (h : ℵ₀ ≤ m) (n : m < #I) (j : J) :
     subst v
     exact b ⟨u,a⟩)
   exact ⟨q,d,i,k⟩
-
 end
 
 /-! Count the two side orders in the initial universe. The big
 order has size at most the ground power of the continuum. The small
 one has size at most the ground continuum. -/
-section
-variable {I J L : Type} {m : Cardinal.{0}}
-
 theorem PartialMatching.bound {κ : Cardinal.{0}} (a : 𝔠 ≤ κ) (x : #I ≤ κ) (y : #J ≤ κ)
     (n : #L = m) (h : ℵ₀ ≤ m) (k : κ ^ m ≤ κ) :
     #(PartialMatching m I J) ≤ κ := by
@@ -168,7 +158,6 @@ theorem large_side_size : #LargeSide ≤ #CoverIndex := by
     le_rfl guard_le_cover mk_set_nat aleph0_le_continuum
   rw [cover_size]
   exact (small_wide fairLaw).power
-
 end
 
 end InfinitaryCombinatorics.Formalizations.UniversalNull.ConcreteForest.RandomColumn

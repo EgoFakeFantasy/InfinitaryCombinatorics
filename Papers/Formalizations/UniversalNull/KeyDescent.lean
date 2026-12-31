@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.ProjectTail
+import Formalizations.UniversalNull.LocalCompression
 
 /-! Compression for a single remaining key descends through a complete
 inclusion. The same spatial labels and the same moves work on the fixed subalgebra. -/

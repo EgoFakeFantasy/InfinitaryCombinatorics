@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.PackingInsert
+import Formalizations.UniversalNull.TapeChoice
 
 /-! Induction in the object's own natural numbers on a finite nonempty set of distinct keys. Every normalized partition of the bit positions admits the same two density comparisons. -/
 noncomputable section
@@ -53,10 +54,21 @@ variable {Ξ Ξ₁ Ξ₂ Λ Θ Ω : M.Domain}
 variable {r' ι κ ζ θ θ' ℓ Λ₀ Λ₀' Γ₀' G₀' Θ₁ Λ₁ Ξ' : M.Domain}
 variable {Ω₀ Ω₁ Ω₂ Ω₃ κ₀ κ₁ κ₂ κ₃ ρ₀ ρ₁ G₅ Γ₅ : M.Domain}
 
-variable (Λ : kpair_convention_l.Interpretation M) in
+section
+variable (Λ : kpair_convention_l.Interpretation M)
 set_predicate PacksKeys_d / packsKeys_m (E w P X U F₀ z B R b Γ) bound in M using Λ :=
   ⟪E ⊆ w → (∃ k, k ∈ E) → ∀ J, keyTapes_sat_l(w,E,J) →
     keyPacking_sat_l(w,P,X,U,F₀,z,B,R,b,Γ,E,J)⟫
+
+set_predicate FinitePacking_d / finitePacking_m () bound in M using Λ :=
+  ⟪∀ w P X U F F₀ Y L z B R b G Γ, Formula.satisfies_isOmega_iff(w) → Formula.satisfies_isPowerSet_iff(P,w) →
+    Formula.satisfies_isCartesianProduct_iff(X,w,P) → Prefix.family_sat_l(w,P,X,F) →
+    autGroup_sat_l(X,U,F₀) → F₀ ⊆ F → (∀ σ ∈ F₀, fixesKeys_sat_l(σ)) →
+    compressedBase_sat_l(w,P,F₀,Y,L,z,B,R,b,G,Γ) →
+    ∀ E, finite_sat_l(w,E) → E ⊆ w → (∃ k, k ∈ E) →
+      (∃ J, keyTapes_sat_l(w,E,J)) ∧ ∀ J, keyTapes_sat_l(w,E,J) →
+        keyPacking_sat_l(w,P,X,U,F₀,z,B,R,b,Γ,E,J)⟫
+end
 
 include hw py cart fam sub onto base grpX fix in
 theoremₛ packs_keys (small : fin E) : PacksKeys_d pairs E w P X U F₀ z B R b Γ := by
@@ -86,16 +98,6 @@ theoremₛ packs_keys (small : fin E) : PacksKeys_d pairs E w P X U F₀ z B R b
   have single a : M.mem a S ↔ a = i :=
     (add _).trans ⟨fun h => h.elim (fun ha => (ne ⟨a,ha⟩).elim) id,Or.inr⟩
   exact packing_singleton Z hw py cart fam sub enum onto base grpX fix hi single tapes
-
-variable (Λ : kpair_convention_l.Interpretation M) in
-set_predicate FinitePacking_d / finitePacking_m () bound in M using Λ :=
-  ⟪∀ w P X U F F₀ Y L z B R b G Γ, Formula.satisfies_isOmega_iff(w) → Formula.satisfies_isPowerSet_iff(P,w) →
-    Formula.satisfies_isCartesianProduct_iff(X,w,P) → Prefix.family_sat_l(w,P,X,F) →
-    autGroup_sat_l(X,U,F₀) → F₀ ⊆ F → (∀ σ ∈ F₀, fixesKeys_sat_l(σ)) →
-    compressedBase_sat_l(w,P,F₀,Y,L,z,B,R,b,G,Γ) →
-    ∀ E, finite_sat_l(w,E) → E ⊆ w → (∃ k, k ∈ E) →
-      (∃ J, keyTapes_sat_l(w,E,J)) ∧ ∀ J, keyTapes_sat_l(w,E,J) →
-        keyPacking_sat_l(w,P,X,U,F₀,z,B,R,b,Γ,E,J)⟫
 
 theoremₛ finite_packing (enum : Nat → M.Domain) (onto : Function.Surjective enum) :
     FinitePacking_d pairs := by

@@ -1,4 +1,4 @@
-import Formalizations.UniversalNull.OpenTraceMass
+import Formalizations.UniversalNull.StandardFinite
 
 /-! On finite sets the internal injection bound for the size of
 a product is the literal multiplication inequality on natural numbers. -/

@@ -1,4 +1,6 @@
 import Formalizations.UniversalNull.FamilyLanguage
+import Formalizations.UniversalNull.IndexedRelations
+import Formalizations.UniversalNull.NullValues
 
 /-! Internal sections and their full union. Using equality in
 the quotient avoids any choice of representatives for internal

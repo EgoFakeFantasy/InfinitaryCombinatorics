@@ -1,6 +1,7 @@
 import Formalizations.UniversalNull.CutProfile
 import Formalizations.UniversalNull.SqueezeBounds
 import Formalizations.UniversalNull.MeanSum
+import Formalizations.UniversalNull.VoterPrice
 
 /-! The restricted integral is finitely additive even when the panel is supported on non-generic ultrafilters. -/
 noncomputable section
@@ -28,7 +29,7 @@ variable {e e₀ e₁ d₀ d₁ t₀ t₁ s₀ s₁ p₀ p₁ q₀ q₁ r₀ r�
 variable (hw : M.IsOmega w) (py : pow P w)
 open Samples Samples.Pricing Samples.Average Samples.Mesh Birth BooleanZF
 variable {α₀ β₀ γ₀ β₁ α₁ τ₀ τ₁ χ φ Ω : M.Domain}
-open Forest Insertion Samples.Disintegration RandomInput
+open Forest Insertion RandomInput
 variable (tr : Trials_d pairs w J I H) (ultra : FilterZF.Maximal_d (ℳ := M) I H)
     (pf : Profile_d pairs w J f) (pg : Profile_d pairs w J g) (ph : Profile_d pairs w J h)
 variable (alg : Cba_d pairs B S z) (pan : Panel_d pairs B S z J F)

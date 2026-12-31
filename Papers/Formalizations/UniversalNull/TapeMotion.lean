@@ -1,6 +1,5 @@
-import Formalizations.UniversalNull.TapeChoice
-import Formalizations.UniversalNull.PackedColumns
-import Formalizations.UniversalNull.OtherTracks
+import Formalizations.UniversalNull.KeyTapes
+import Formalizations.UniversalNull.KeyPath
 
 /-! The isomorphism intertwines the original labels on base columns and the chart on each specified random coordinate. -/
 noncomputable section

@@ -1,5 +1,4 @@
-import Formalizations.UniversalNull.BoundedTower
-import Formalizations.UniversalNull.TransposeProfiles
+import Formalizations.UniversalNull.TruthDigits
 
 /-! One generic realizes every digit in an internally finite list, together with a prescribed event. No enumeration of the internal mesh is used. -/
 noncomputable section

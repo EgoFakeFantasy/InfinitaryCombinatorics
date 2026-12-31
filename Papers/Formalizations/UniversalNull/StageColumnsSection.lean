@@ -1,5 +1,5 @@
-import Formalizations.UniversalNull.LiftedTiles
-import Formalizations.UniversalNull.StableRandomRule
+import Formalizations.UniversalNull.StepSection
+import Formalizations.UniversalNull.FixedTileLeg
 
 /-! Recover the adjoint projection of the actual random-stage columns on the restricted positive part. -/
 noncomputable section

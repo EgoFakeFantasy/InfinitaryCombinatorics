@@ -1,5 +1,4 @@
 import Formalizations.UniversalNull.MappedExpectation
-import Formalizations.UniversalNull.PartExpectation
 
 /-! Replace the integrand on an old Boolean algebra of opens without assuming that it remains complete in the extension. -/
 noncomputable section

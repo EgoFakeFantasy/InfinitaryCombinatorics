@@ -1,5 +1,6 @@
 import Formalizations.UniversalNull.SpatialPullback
 import Formalizations.UniversalNull.TableChart
+import Formalizations.UniversalNull.PrefixRestriction
 
 /-! Realize a chart as a complete Boolean substitution on all sections. Columns are fixed and a section dies precisely when it misses the range. -/
 noncomputable section

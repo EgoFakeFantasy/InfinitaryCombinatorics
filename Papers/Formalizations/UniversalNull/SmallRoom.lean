@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.RoomProduct
+import Formalizations.UniversalNull.RoomRandom
 
 /-! Use a single injection into k for high-rank data at all diagrams. The displayed Boolean algebras are actual sets with their original order and zero. -/
 noncomputable section

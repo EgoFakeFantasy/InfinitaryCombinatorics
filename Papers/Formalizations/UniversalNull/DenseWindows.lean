@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.ThinWindow
+import Formalizations.UniversalNull.ChargedJoins
 
 /-! Diagonalize over all clopen windows, mass thresholds and
 starting indices. Countably many applications of Stone reading

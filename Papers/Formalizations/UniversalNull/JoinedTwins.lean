@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.PrefixPetal
+import Formalizations.UniversalNull.PlacedInsertion
 
 /-! Two separated copies with a whole prefix, placed in a single
 diagram. Both embeddings retain the original prefix data, even in

@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.RawLeg
+import Formalizations.UniversalNull.RangeSquare
 
 /-! Transfer both projection correctness and arbitrary quotient states to the inherited orders of a literal cut. -/
 noncomputable section

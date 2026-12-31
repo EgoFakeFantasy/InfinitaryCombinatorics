@@ -1,6 +1,6 @@
 import Formalizations.UniversalNull.DominatedGenerators
-import Formalizations.UniversalNull.CutGenerators
-import Formalizations.UniversalNull.MaskSeparation
+import Formalizations.UniversalNull.PullIntegral
+import Formalizations.UniversalNull.CutDomination
 
 /-! Indicator profiles turn an upper bound on clopen tests into a bound on the restricted means on every event. -/
 noncomputable section

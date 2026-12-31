@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.FiniteMassBound
+import Formalizations.UniversalNull.CantorWindows
 
 /-! Internal subsets of the numeral n are in bijection with all
 binary words of length n. The internal words of a clopen at a deciding

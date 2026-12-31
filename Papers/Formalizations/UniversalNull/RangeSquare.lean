@@ -1,6 +1,6 @@
 import Formalizations.UniversalNull.RangeSection
 import Formalizations.UniversalNull.RegularRates
-import Formalizations.UniversalNull.PathSquare
+import Formalizations.UniversalNull.LegSquare
 
 /-! Identify a diagram square on the raw positive orders with one on the literal image subalgebra. -/
 noncomputable section

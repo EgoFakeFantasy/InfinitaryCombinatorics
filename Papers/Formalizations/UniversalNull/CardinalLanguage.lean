@@ -1,6 +1,7 @@
-import Formalizations.UniversalNull.FamilyLanguage
-import Formalizations.UniversalNull.Main
 import DenseSpectrum
+import CantorBlocks
+import Formalizations.UniversalNull.ScaleLanguage
+import Formalizations.UniversalNull.OuterLanguage
 
 /-! The final sentence can also specify the two least cardinals
 directly. Families are sets of subsets and the union is the internal

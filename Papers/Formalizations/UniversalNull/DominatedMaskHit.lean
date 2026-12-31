@@ -1,5 +1,5 @@
-import Formalizations.UniversalNull.LayerCorners
-import Formalizations.UniversalNull.ChangeMoments
+import Formalizations.UniversalNull.DominatedHit
+import Formalizations.UniversalNull.OldMasks
 
 /-! Old mask codes still cover all clopen tests in the new model. -/
 noncomputable section

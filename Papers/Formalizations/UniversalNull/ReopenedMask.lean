@@ -1,5 +1,8 @@
 import Formalizations.UniversalNull.CheckedAgreement
 import Formalizations.UniversalNull.ActedCuts
+import Formalizations.UniversalNull.ReopenedColumns
+import Formalizations.UniversalNull.PartExpectation
+import Formalizations.UniversalNull.ReplaceMoment
 
 /-! Averages still transfer to transformed and masked digit tables after further forcing. -/
 noncomputable section

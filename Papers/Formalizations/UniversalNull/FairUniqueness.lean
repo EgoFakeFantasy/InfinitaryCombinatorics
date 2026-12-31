@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.ProbabilityCuts
+import Formalizations.UniversalNull.OrdinaryUnion
 
 /-! The fair predicate uses only upper bounds for cylinders. By
 finite additivity and normalization these determine the product

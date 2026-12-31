@@ -3,7 +3,6 @@ import Formalizations.UniversalNull.CheckedMaskLaw
 import Formalizations.UniversalNull.SectionRestrict
 import Formalizations.UniversalNull.CheckedExpectation
 import Formalizations.UniversalNull.MaskedMoment
-import Formalizations.UniversalNull.OpenInclusion
 
 noncomputable section
 namespace InfinitaryCombinatorics.Formalizations.UniversalNull.Preparation

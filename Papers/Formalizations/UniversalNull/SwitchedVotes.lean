@@ -1,4 +1,7 @@
 import Formalizations.UniversalNull.SwitchedMarks
+import Formalizations.UniversalNull.DigitCuts
+import Formalizations.UniversalNull.SlicePartition
+import Formalizations.UniversalNull.CutProfile
 
 noncomputable section
 namespace InfinitaryCombinatorics.Formalizations.UniversalNull.Preparation
@@ -24,7 +27,7 @@ variable {μ ν ξ η α β γ δ ρ σ τ E₂ X₂ Y₂ K₀ K₁ K₂ A₁ A�
 variable {e e₀ e₁ d₀ d₁ t₀ t₁ s₀ s₁ p₀ p₁ q₀ q₁ r₀ r₁ : M.Domain}
 variable (hw : M.IsOmega w) (py : pow P w)
 open Samples Samples.Pricing Samples.Average Samples.Mesh Birth BooleanZF
-open Forest Insertion Samples.Disintegration RandomInput
+open Forest Insertion Samples.Disintegration
 variable (alg : Cba_d pairs B S z) (tab : Pricing.Table_d M w A B T) (wb : M.mem W B)
     (hx : M.mem x A) (st : State_d pairs B S z U)
 variable (sw : SwitchedTable_d pairs w A B S z W T Q)

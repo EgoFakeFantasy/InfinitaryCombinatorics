@@ -1,5 +1,4 @@
 import Formalizations.UniversalNull.LiftHits
-import Formalizations.UniversalNull.StageColumnsSection
 
 /-! Use early compression above an arbitrary old rectangle in the larger extension. -/
 noncomputable section

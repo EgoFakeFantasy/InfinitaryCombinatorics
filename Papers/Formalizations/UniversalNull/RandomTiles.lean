@@ -1,4 +1,7 @@
 import Formalizations.UniversalNull.StageColumnsSection
+import Formalizations.UniversalNull.CommonRandom
+import Formalizations.UniversalNull.SectionPair
+import Formalizations.UniversalNull.LiftedTiles
 
 /-! The two actual full random stages over a product square satisfy the rectangle criterion, including for new random sections. -/
 noncomputable section

@@ -1,7 +1,5 @@
 import Formalizations.UniversalNull.MappedMarks
 import Formalizations.UniversalNull.CheckedMoment
-import Formalizations.UniversalNull.SampleExtension
-import Formalizations.UniversalNull.CheckedBoolean
 
 noncomputable section
 namespace InfinitaryCombinatorics.Formalizations.UniversalNull.Preparation

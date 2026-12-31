@@ -1,5 +1,5 @@
 import Formalizations.UniversalNull.CheckedExpectation
-import Formalizations.UniversalNull.ForceFloor
+import Formalizations.UniversalNull.CheckedRow
 
 /-! Forcing preserves the value even when the new representation and the codes of the old prices change. -/
 noncomputable section
@@ -39,7 +39,7 @@ open Forest Insertion
 variable (ord : Cond_order_d M D R D) (reg : Forest.Regular_d M D R B S z)
     (enum : Nat → M.Domain) (onto : Function.Surjective enum)
     (hb : M.mem b D) (top : ∀ p, M.mem p D → ent p b R)
-open RandomInput Samples.Disintegration YesMetaZFC.SetTheory.InnerModel
+open YesMetaZFC.SetTheory.InnerModel
 local_alias "ip" => fun {N : Structure.{u}} (zz : N.Models ZFC) =>
   kpair_interpretation_l N zz.1 (KP.exists_pair (ZF.modelsKP (ZFC.models_zf_l zz)))
 attribute [local simp] ck_force_at_closed_l

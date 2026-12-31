@@ -1,5 +1,5 @@
 import Formalizations.UniversalNull.LabelWitness
-import Formalizations.UniversalNull.ProjectConclusion
+import Formalizations.UniversalNull.ProjectSentence
 
 /-! The extra lists give the matching upper bound on Haar
 additivity. No preservation of an externally specified ordinal is

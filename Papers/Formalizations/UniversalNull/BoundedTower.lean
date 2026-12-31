@@ -1,6 +1,7 @@
 import Formalizations.UniversalNull.ForceExpectation
 import Formalizations.UniversalNull.ActualLive
 import Formalizations.UniversalNull.ForceChange
+import Formalizations.UniversalNull.ExpectedSections
 
 /-! The same finite threshold comparisons apply both to section integrals and to forced charges. The resulting expectation is independent of the representing panel. -/
 noncomputable section

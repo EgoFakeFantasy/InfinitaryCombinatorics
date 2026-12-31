@@ -1,4 +1,6 @@
 import Formalizations.UniversalNull.PayDecisions
+import Formalizations.UniversalNull.MappedMoment
+import Formalizations.UniversalNull.SwitchedVotes
 
 /-! Both cut means are calculated on one panel. Pulling back its votes along the symmetry preserves the represented charge. -/
 noncomputable section

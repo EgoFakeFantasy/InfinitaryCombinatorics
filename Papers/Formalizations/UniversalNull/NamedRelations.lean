@@ -1,5 +1,5 @@
-import Formalizations.UniversalNull.ResidualReading
 import YesMetaZFC.SetTheory.Foundation
+import Formalizations.UniversalNull.VisibleValues
 
 /-! A universe-polymorphic version of the library's graph reading.
 Natural numbers and clopens live below the universe of the final

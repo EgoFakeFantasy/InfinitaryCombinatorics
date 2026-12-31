@@ -1,5 +1,5 @@
-import Formalizations.UniversalNull.RangeSquare
 import Formalizations.UniversalNull.FlatColumns
+import Formalizations.UniversalNull.PositiveCarrier
 
 /-! Remove the restriction on the order graph while keeping exactly the same conditions and column. -/
 noncomputable section

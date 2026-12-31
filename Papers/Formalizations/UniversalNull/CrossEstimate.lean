@@ -1,5 +1,6 @@
-import Formalizations.UniversalNull.CrossMarks
-import Formalizations.UniversalNull.ThresholdPair
+import Formalizations.UniversalNull.RateAgreement
+import Formalizations.UniversalNull.PullDigits
+import Formalizations.UniversalNull.CrossPrice
 
 /-! Cross-price agreement bounds the discrepancy of any two digit tables for the names. -/
 noncomputable section

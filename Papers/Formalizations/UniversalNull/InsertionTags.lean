@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.TwinTags
+import Formalizations.UniversalNull.ArrivalAgreement
 
 /-! Tag constraints on the actual insertion. All old tags below a
 new mark occur below the sampler. Fresh petal tags need no test on

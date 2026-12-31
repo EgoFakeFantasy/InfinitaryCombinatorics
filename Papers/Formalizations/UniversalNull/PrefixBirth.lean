@@ -1,4 +1,6 @@
-import Formalizations.UniversalNull.JoinedTwins
+import Formalizations.UniversalNull.PlantedSample
+import Formalizations.UniversalNull.RouteMap
+import Formalizations.UniversalNull.PrefixPetal
 
 /-! A condition whose entire top is already named below the petal
 maps to the prefix enlarged by the sharp copy. Shrink the actual

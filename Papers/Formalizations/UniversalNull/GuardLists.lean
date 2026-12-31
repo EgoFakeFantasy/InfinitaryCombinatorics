@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.GuardPositive
+import Formalizations.UniversalNull.TagEnumeration
 
 /-! Lists of length the ground continuum cover all pairs of guard indices.
 The range of the array is no bigger than its index set even in the quotient. -/

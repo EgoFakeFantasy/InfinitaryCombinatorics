@@ -1,6 +1,5 @@
 import Formalizations.UniversalNull.ChangeSeed
 import Formalizations.UniversalNull.ChangeOpen
-import Formalizations.UniversalNull.JoinedBound
 
 /-! Reflect open bounds on the substituted section to the original section inside the chart range. Only a positive refinement is needed inside each clopen test. -/
 noncomputable section

@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.InputCopy
+import Formalizations.UniversalNull.SingleTrack
 
 /-! Append a random coordinate by splitting the original bit space and extending the old complete isomorphism. This identifies both sets of clopen events, including null columns. -/
 noncomputable section

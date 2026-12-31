@@ -1,5 +1,5 @@
 import Formalizations.UniversalNull.GuardLists
-import Formalizations.UniversalNull.HighExtension
+import Formalizations.UniversalNull.HighCardinal
 
 /-! A positive set in the extension, with two successive bounds on the
 sizes of the indexing sets. The first bound uses CH in the ground. -/
