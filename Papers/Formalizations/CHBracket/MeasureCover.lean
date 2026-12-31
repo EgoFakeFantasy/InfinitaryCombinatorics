@@ -1,4 +1,5 @@
-import Formalizations.CHBracket.MixedTransfer
+import Formalizations.CHBracket.RelativeTables
+import Formalizations.CHBracket.RowCardinality
 
 /-!
 # A common ground measure set for a small family

@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.LastAbsolute
+import Formalizations.CHBracket.LastGraph
 
 /-!
 # Bringing both signs of the test table into an initial segment

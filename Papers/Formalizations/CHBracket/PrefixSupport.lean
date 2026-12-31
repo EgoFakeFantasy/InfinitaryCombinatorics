@@ -1,4 +1,4 @@
-import Formalizations.CHBracket.MixedOpenTests
+import Formalizations.CHBracket.RowReflection
 
 /-!
 # One initial segment containing any small stock of conditions

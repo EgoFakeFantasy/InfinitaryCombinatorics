@@ -1,4 +1,6 @@
-import Formalizations.CHBracket.QuotientUniform
+import Formalizations.CHBracket.MixedModels
+import Formalizations.CHBracket.ColorGeneric
+import Formalizations.CHBracket.QuotientRoot
 
 /-!
 # Presenting the surviving conditions by sets in the actual extension

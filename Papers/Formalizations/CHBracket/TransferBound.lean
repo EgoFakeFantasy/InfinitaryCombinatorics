@@ -1,4 +1,6 @@
 import Formalizations.CHBracket.TransferSeed
+import Formalizations.CHBracket.ColorProjected
+import Formalizations.CHBracket.QuotientUniform
 
 /-!
 # A single comparison at the starting root

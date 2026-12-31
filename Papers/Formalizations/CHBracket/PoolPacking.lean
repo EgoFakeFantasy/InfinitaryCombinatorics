@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.PoolFaces
+import Formalizations.CHBracket.PoolLocal
 
 /-!
 # Using a common protected refinement of terminal conditions

@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.FanOrbit
+import Formalizations.CHBracket.FanBlocks
 
 /-!
 # The selected clopens form an infinite ground target

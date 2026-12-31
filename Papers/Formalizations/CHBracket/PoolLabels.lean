@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.PoolCoherence
+import Formalizations.CHBracket.PoolRows
 
 /-!
 # Signs carried by labels and their readings at actual vertices

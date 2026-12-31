@@ -1,4 +1,4 @@
-import Formalizations.CHBracket.ColorReduction
+import Formalizations.CHBracket.OrdinalLaws
 
 /-!
 # Quotients over a root generic

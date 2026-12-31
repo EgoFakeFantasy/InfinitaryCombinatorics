@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.FanJobs
+import Formalizations.CHBracket.RelativeTables
 
 /-!
 # One binary test splits every large cone in every listed level

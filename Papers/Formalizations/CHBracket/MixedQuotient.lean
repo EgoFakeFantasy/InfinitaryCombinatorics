@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.QuotientActual
+import Formalizations.CHBracket.QuotientUniform
 
 /-!
 # Quotient comparison for a family in the given extension

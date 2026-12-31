@@ -1,4 +1,6 @@
 import Formalizations.CHBracket.PoolSigns
+import Formalizations.CHBracket.GroundTestReduction
+import Formalizations.CHBracket.PoolConstruction
 
 /-!
 # From graded fusion, the one-vertex lemma and reflection to the signed sequence

@@ -1,4 +1,6 @@
 import Formalizations.CHBracket.ClauseBoxes
+import Formalizations.CHBracket.ShortReading
+import Formalizations.CHBracket.RankedReadings
 
 /-!
 # A bounded reading of an arbitrary new relation of options

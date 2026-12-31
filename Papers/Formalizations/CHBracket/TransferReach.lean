@@ -1,4 +1,6 @@
 import Formalizations.CHBracket.TransferPairing
+import Formalizations.CHBracket.CutSimultaneous
+import Formalizations.CHBracket.CutContinuation
 
 /-!
 # Reading the Boolean recursion as an internal density certificate

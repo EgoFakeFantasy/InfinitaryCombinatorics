@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.GradeTables
+import Formalizations.CHBracket.FactorWeaken
 
 /-!
 # Interpreting a marked stage of the numbered history

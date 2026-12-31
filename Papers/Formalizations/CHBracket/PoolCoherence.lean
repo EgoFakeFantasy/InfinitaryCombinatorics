@@ -1,4 +1,7 @@
 import Formalizations.CHBracket.OpenSeparation
+import Formalizations.CHBracket.LastCofinal
+import Formalizations.CHBracket.PoolSmall
+import Formalizations.CHBracket.PoolSchedule
 
 /-!
 # Making all marks coherent at a new vertex

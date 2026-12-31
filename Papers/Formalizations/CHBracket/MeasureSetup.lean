@@ -1,4 +1,6 @@
 import Formalizations.CHBracket.MeasureSource
+import Formalizations.CHBracket.MixedTransfer
+import Formalizations.CHBracket.MeasureExtension
 
 /-!
 # Strongly Ramsey setups for individual colorings

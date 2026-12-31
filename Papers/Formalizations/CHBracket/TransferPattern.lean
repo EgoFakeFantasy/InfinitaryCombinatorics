@@ -1,4 +1,5 @@
-import Formalizations.CHBracket.TransferAbsolute
+import Formalizations.CHBracket.CutTables
+import Formalizations.CHBracket.TransferTests
 
 /-!
 # A finite pattern of restrictions in the first copy

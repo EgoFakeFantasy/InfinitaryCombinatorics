@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.ColorFamily
+import Formalizations.CHBracket.CutFan
 
 /-!
 # Projecting the two-seed colouring

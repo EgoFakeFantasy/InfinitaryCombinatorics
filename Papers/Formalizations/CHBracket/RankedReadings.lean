@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.ReflectInside
+import Formalizations.CHBracket.MeasureSetup
 
 /-!
 # Reading the tests using only the initial rank

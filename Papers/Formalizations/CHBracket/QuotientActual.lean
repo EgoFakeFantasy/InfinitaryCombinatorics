@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.QuotientFinite
+import Formalizations.CHBracket.QuotientGraph
 
 /-!
 # The independent product partition inside the generic extension

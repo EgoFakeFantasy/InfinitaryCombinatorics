@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.ReflectImage
+import Formalizations.CHBracket.QuotientPair
 
 /-!
 # Reading a refusal over the same root generic

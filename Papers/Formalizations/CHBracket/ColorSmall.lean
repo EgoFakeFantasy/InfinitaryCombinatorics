@@ -1,4 +1,5 @@
-import Formalizations.CHBracket.ColorAbsolute
+import Formalizations.CHBracket.OrdinalCritical
+import Formalizations.CHBracket.ColorReading
 
 /-!
 # Every internally finite palette restriction is available

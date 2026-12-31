@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.LastCofinal
+import Formalizations.CHBracket.PrefixSacks
 
 /-!
 # Meeting all final requirements with one Sacks generic

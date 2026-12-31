@@ -1,4 +1,5 @@
-import Formalizations.CHBracket.QuotientGraph
+import Formalizations.CHBracket.MixedPalette
+import Formalizations.CHBracket.QuotientSets
 
 /-!
 # Pulling finite sets back to the ambient model

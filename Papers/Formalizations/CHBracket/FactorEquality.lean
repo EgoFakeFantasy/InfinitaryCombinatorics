@@ -1,4 +1,6 @@
 import Formalizations.CHBracket.FactorOrdered
+import Formalizations.CHBracket.FactorJoin
+import Formalizations.CHBracket.TreeGradesTop
 
 /-!
 # Comparing names by their values and recovering joins

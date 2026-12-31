@@ -1,5 +1,4 @@
-import Formalizations.CHBracket.TreeGradesTop
-import Formalizations.CHBracket.MixedRootOrder
+import Formalizations.CHBracket.TreeSide
 
 /-!
 # Closed formulas for the canonical split and its preservation

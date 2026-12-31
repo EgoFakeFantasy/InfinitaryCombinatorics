@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.PoolSmall
+import Formalizations.CHBracket.MeasureAbove
 
 /-!
 # Extending all the current pools at the same new vertex

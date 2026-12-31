@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.ClauseTests
+import Formalizations.CHBracket.OrdinalEmbeddings
 
 /-!
 # Absoluteness of the clause table and the extracted columns

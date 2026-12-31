@@ -1,4 +1,4 @@
-import Formalizations.CHBracket.MeasureAbove
+import Formalizations.CHBracket.TransferAbsolute
 
 /-!
 # Small sets in a short-sequence closed model

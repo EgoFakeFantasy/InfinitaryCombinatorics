@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.SmallOpen
+import Formalizations.CHBracket.ClauseSelection
 
 /-!
 # Open clauses in terms of a given family of quotient conditions

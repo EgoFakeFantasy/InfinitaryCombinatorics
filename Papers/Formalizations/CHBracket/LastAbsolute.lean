@@ -1,4 +1,6 @@
-import Formalizations.CHBracket.LastPerfect
+import Formalizations.CHBracket.PrefixStage
+import Formalizations.CHBracket.LastCofinal
+import Formalizations.CHBracket.LastTests
 
 /-!
 # The compatibility and repetition requirements are absolute at a cut

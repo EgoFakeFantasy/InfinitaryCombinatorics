@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.QuotientTrace
+import Formalizations.CHBracket.QuotientPartition
 
 /-!
 # A set in the extension indexing all quotient pieces

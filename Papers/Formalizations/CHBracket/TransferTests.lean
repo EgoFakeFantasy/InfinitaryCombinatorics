@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.TransferFinite
+import Formalizations.CHBracket.ColorAbsolute
 
 /-!
 # A first-order test for an entire family of continuations

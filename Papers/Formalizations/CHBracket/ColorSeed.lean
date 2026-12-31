@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.ColorSmall
+import Formalizations.CHBracket.ColorAbsolute
 
 /-!
 # The two images of a table

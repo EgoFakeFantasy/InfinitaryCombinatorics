@@ -1,4 +1,6 @@
 import Formalizations.CHBracket.RankedReadings
+import Formalizations.CHBracket.MeasureAbove
+import Formalizations.CHBracket.ShortReading
 
 /-!
 # Reflection for a new list of up to aleph-one many open tests

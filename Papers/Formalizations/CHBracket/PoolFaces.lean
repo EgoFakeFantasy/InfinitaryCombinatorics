@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.PoolLanding
+import Formalizations.CHBracket.MixedStates
 
 /-!
 # Reading the terminal cases of a transfer pattern

@@ -1,5 +1,6 @@
 import Formalizations.CHBracket.CutJoin
-import Formalizations.CHBracket.MixedFronts
+import Formalizations.CHBracket.MixedPalette
+import Formalizations.CHBracket.QuotientSquare
 
 /-! # Amalgamation for the precise presentations of the two copies -/
 noncomputable section

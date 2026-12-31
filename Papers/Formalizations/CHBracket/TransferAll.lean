@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.TransferBound
+import Formalizations.CHBracket.TransferCertificate
 
 /-!
 # Measure-one transfer for all nodes of a finite pattern

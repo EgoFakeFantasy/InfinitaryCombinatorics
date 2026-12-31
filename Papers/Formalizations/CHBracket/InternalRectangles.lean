@@ -1,4 +1,4 @@
-import Formalizations.CHBracket.RankedReadings
+import Formalizations.CHBracket.CutAbsolute
 
 /-!
 # Internal relations from ordinal indices

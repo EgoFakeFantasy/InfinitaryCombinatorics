@@ -1,4 +1,4 @@
-import Formalizations.CHBracket.FanBlocks
+import Formalizations.CHBracket.AlternatingRule
 
 /-!
 # Spacing the tests by the least closed set of heights

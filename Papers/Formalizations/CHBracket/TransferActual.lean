@@ -1,4 +1,6 @@
 import Formalizations.CHBracket.TransferLabels
+import Formalizations.CHBracket.QuotientTrace
+import Formalizations.CHBracket.TransferSingle
 
 /-!
 # Finite constraints for the independent square in the extension

@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.QuotientRectangle
+import Formalizations.CHBracket.ColorFamily
 
 /-!
 # The partition after quotienting

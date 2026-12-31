@@ -1,4 +1,7 @@
 import Formalizations.CHBracket.TransferSchemas
+import Formalizations.CHBracket.ColorSeed
+import Formalizations.CHBracket.TransferAbsolute
+import Formalizations.CHBracket.TransferPattern
 
 /-!
 # Evaluating the two tables at the two seeds

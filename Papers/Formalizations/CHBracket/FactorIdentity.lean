@@ -1,4 +1,4 @@
-import Formalizations.CHBracket.FactorCover
+import Formalizations.CHBracket.TreeTransition
 
 /-!
 # Recovering the canonical factor from the history

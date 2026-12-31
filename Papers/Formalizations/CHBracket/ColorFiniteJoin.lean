@@ -1,4 +1,4 @@
-import Formalizations.CHBracket.ColorSplit
+import Formalizations.CHBracket.CutFiniteMeet
 
 /-!
 # Finite joins through the homomorphism

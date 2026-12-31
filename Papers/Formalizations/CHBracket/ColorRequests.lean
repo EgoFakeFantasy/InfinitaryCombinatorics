@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.ColorProjected
+import Formalizations.CHBracket.CutRequirements
 
 /-!
 # From selected terminal assignments to a request at every node

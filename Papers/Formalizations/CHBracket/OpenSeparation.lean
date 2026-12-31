@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.ColumnSeparation
+import Formalizations.CHBracket.OpenColumns
 
 /-!
 # Reflecting disjointness together with the positive open tests

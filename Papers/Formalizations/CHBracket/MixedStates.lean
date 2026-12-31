@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.PoolStates
+import Formalizations.CHBracket.MixedPools
 
 /-!
 # Applying the open-test reflection theorem to the signed recursion

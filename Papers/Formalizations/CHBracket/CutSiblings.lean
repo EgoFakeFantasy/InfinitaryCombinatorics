@@ -1,4 +1,4 @@
-import Formalizations.CHBracket.CutFirstSplit
+import Formalizations.CHBracket.CutFlexible
 
 /-!
 # Splitting and reassembling full conditions

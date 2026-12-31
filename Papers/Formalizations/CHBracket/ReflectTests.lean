@@ -1,4 +1,5 @@
-import Formalizations.CHBracket.ShortReading
+import Formalizations.CHBracket.ColorReading
+import Formalizations.CHBracket.ColorBoxes
 
 /-!
 # A simultaneous failure test for vertex reflection

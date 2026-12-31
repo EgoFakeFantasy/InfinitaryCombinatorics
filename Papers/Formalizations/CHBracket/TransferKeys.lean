@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.ColumnTrials
+import Formalizations.CHBracket.IndexProduct
 
 /-!
 # Indices for a uniform transfer table

@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.PoolReflection
+import Formalizations.CHBracket.PoolConstruction
 
 /-!
 # Realizing the pool invariants by a graded system over the quotient

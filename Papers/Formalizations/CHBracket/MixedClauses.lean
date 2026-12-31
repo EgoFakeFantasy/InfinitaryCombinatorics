@@ -1,4 +1,6 @@
 import Formalizations.CHBracket.LabelColumns
+import Formalizations.CHBracket.LabelSeed
+import Formalizations.CHBracket.ClauseReflection
 
 /-!
 # Transfer and reflection of the same family of basic tests

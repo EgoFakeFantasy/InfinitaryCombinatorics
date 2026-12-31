@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.PackingRoot
+import Formalizations.CHBracket.PoolCharts
 
 /-!
 # From two-color rectangles and protected fronts to the one-vertex lemma

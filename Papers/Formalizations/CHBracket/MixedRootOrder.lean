@@ -1,4 +1,4 @@
-import Formalizations.CHBracket.MixedBranches
+import Formalizations.CHBracket.QuotientInside
 
 /-!
 # Changing the root of a quotient representative

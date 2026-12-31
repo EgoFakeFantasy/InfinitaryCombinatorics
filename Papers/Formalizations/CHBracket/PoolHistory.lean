@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.PoolSchedule
+import Formalizations.CHBracket.PoolSmall
 
 /-!
 # Projections of an internal sequence of pairs

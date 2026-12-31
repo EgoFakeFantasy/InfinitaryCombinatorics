@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.FanGrowth
+import Formalizations.CHBracket.RelativeBound
 
 /-!
 # Comparing the sizes of successive levels above each node

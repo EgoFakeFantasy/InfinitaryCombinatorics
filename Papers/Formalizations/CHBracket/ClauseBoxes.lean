@@ -1,4 +1,6 @@
-import Formalizations.CHBracket.ClauseIndex
+import Formalizations.CHBracket.LiftedFiltration
+import Formalizations.CHBracket.LabelCells
+import Formalizations.CHBracket.ClauseAbsolute
 
 /-!
 # Codes for the permitted alternatives of each open clause

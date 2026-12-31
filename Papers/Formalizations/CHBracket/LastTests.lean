@@ -1,4 +1,4 @@
-import Formalizations.CHBracket.LastSelection
+import Formalizations.CHBracket.AlternatingRule
 
 /-!
 # Binary tests on a perfect condition

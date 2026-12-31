@@ -1,6 +1,6 @@
 import Formalizations.CHBracket.DiagonalTransfer
 import Formalizations.CHBracket.DiagonalOpen
-import Formalizations.CHBracket.PackingRoot
+import Formalizations.CHBracket.PoolFaces
 
 /-!
 # Returning all the listed patterns on a common base

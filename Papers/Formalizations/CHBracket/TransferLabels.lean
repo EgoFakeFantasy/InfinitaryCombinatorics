@@ -1,4 +1,4 @@
-import Formalizations.CHBracket.TransferSingle
+import Formalizations.CHBracket.RelativeFailure
 
 /-!
 # Reading arbitrary first-power labels at the seed

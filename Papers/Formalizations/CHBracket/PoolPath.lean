@@ -1,5 +1,5 @@
-import Formalizations.CHBracket.GroundTestReduction
 import TowerRecursion
+import Formalizations.CHBracket.AlternatingRule
 
 /-!
 # Countable paths with a different transition relation at each step

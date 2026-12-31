@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.QuotientDense
+import Formalizations.CHBracket.CutFactors
 
 /-!
 # Two ground maps to the common root

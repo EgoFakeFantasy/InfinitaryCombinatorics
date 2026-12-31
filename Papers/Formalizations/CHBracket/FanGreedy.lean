@@ -1,4 +1,4 @@
-import Formalizations.CHBracket.FanWide
+import Formalizations.CHBracket.AlternatingRule
 
 /-!
 # Distinct representatives for a finite list of large sets

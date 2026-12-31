@@ -1,6 +1,7 @@
 import Formalizations.CHBracket.FanSplit
 import SlalomSize
 import MadBlockImage
+import Formalizations.CHBracket.RowCardinality
 
 /-!
 # A countable catalogue of tests and all its infinite subfamilies

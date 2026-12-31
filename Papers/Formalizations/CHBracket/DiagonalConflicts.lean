@@ -1,5 +1,5 @@
 import Formalizations.CHBracket.IndexRows
-import Formalizations.CHBracket.ColumnSeparation
+import Formalizations.CHBracket.ColumnOverlap
 
 /-!
 # One diagonal for the conflicts of all pairs of columns

@@ -1,6 +1,5 @@
-import Formalizations.CHBracket.DiagonalConflicts
-import Formalizations.CHBracket.TransferSingle
-import Formalizations.CHBracket.ClauseIndex
+import Formalizations.CHBracket.TransferSchemas
+import Formalizations.CHBracket.ClauseAbsolute
 
 /-!
 # Writing a column trial directly in the first ultrapower

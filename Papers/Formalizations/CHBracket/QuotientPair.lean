@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.QuotientMaps
+import Formalizations.CHBracket.CutMarking
 
 /-!
 # The diagonal-root quotient is dense in the independent product

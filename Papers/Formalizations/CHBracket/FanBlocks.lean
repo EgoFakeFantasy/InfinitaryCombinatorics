@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.FanCommon
+import Formalizations.CHBracket.FanTrace
 
 /-!
 # Tests chosen in the ground split every node of the actual tree

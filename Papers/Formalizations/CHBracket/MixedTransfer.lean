@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.TransferActual
+import Formalizations.CHBracket.MixedQuotient
 
 /-!
 # Transfer in arbitrary mixed extensions, including nonstandard finite systems

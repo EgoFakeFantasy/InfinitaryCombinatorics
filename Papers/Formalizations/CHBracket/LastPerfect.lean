@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.LastTests
+import Formalizations.CHBracket.LastGraph
 
 /-!
 # From repeated test requirements to a dense selection on the Sacks order

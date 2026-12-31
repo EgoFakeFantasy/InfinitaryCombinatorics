@@ -1,5 +1,7 @@
 import Formalizations.CHBracket.CutSiblings
 import Formalizations.CHBracket.MixedCombine
+import Formalizations.CHBracket.CutFirstSplit
+import Formalizations.CHBracket.QuotientInside
 
 /-!
 # The split directly above the generic root

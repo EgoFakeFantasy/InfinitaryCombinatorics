@@ -1,4 +1,4 @@
-import Formalizations.CHBracket.RankedRelations
+import Formalizations.CHBracket.InternalRectangles
 
 /-!
 # Bounding the indices of a small family

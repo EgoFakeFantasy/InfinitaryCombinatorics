@@ -1,4 +1,5 @@
-import Formalizations.CHBracket.ShortGround
+import Formalizations.CHBracket.RelativeTables
+import Formalizations.CHBracket.AlternatingRule
 
 /-!
 # A bounded reading of a subset of any small ground set

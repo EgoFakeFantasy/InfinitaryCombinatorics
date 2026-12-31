@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.ReflectVertex
+import Formalizations.CHBracket.QuotientInside
 
 /-!
 # The reflection assertion inside the actual extension

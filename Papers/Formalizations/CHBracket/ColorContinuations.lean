@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.ColorRequests
+import Formalizations.CHBracket.MixedAssignments
 
 /-!
 # Continuing into a prescribed set of colours

@@ -1,4 +1,5 @@
-import Formalizations.CHBracket.SmallNames
+import Formalizations.CHBracket.CutAbsolute
+import Formalizations.CHBracket.ColorReading
 
 /-!
 # Turning a reading relation into a name for open sets

@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.FanCatalogue
+import SlalomSacks
 
 /-!
 # Old levels and the downward transfer of a finite lower bound

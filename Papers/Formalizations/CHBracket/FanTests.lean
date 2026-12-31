@@ -1,4 +1,6 @@
 import Formalizations.CHBracket.FanPerfect
+import Formalizations.CHBracket.MixedLast
+import Formalizations.CHBracket.RowSacksProperty
 
 /-!
 # The ground-model tests lemma for the actual alternating iteration
