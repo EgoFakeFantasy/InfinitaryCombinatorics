@@ -11,10 +11,13 @@ namespace InfinitaryCombinatorics.PCF
 open Cardinal Set PcfProject
 universe u
 
+section
+
+variable {I : Type u}
+
 section ScaleCut
 
-variable {I : Type u} {J K : Ideal I} {A k : I → Cardinal.{u}}
-  {χ τ ν : Cardinal.{u}} {s : Point τ → Section A} {z : Point τ} {g : I → Ordinal.{u}}
+variable {J : Ideal I} {A : I → Cardinal.{u}} {τ : Cardinal.{u}} {s : Point τ → Section A}
 
 /-- Strictness here refers to the inequalities modulo J; the factors
 themselves are unchanged. -/
@@ -30,11 +33,13 @@ theorem row_scale_exists (hr : ∀ j, (A j).IsRegular) (hj : J.IsProper)
 
 end ScaleCut
 
-section SplitOrder
+section
 
-variable {I X : Type u} {J : Ideal I} {K : Ideal X}
-  {a : I → Cardinal.{u}} {b : X → Cardinal.{u}} {Φ : Section a → Section b}
-  {E : Set I} {D : I → Ideal X} {π : X → I} {τ : Cardinal.{u}}
+variable {X : Type u} {J : Ideal I} {K : Ideal X} {a : I → Cardinal.{u}}
+  {b : X → Cardinal.{u}} {Φ : Section a → Section b} {E : Set I} {D : I → Ideal X}
+  {π : X → I} {τ : Cardinal.{u}}
+
+section SplitOrder
 
 /-- Order on sections modulo the two ideals is both preserved and
 reflected. We require actual strict cofinality of the image. -/
@@ -63,10 +68,6 @@ theorem split_order_skip (ht : τ.IsRegular) (d : Point τ → Point τ) :
 end SplitOrder
 
 section SplitReflection
-
-variable {I X : Type u} {J : Ideal I} {K : Ideal X}
-  {a : I → Cardinal.{u}} {b : X → Cardinal.{u}} {Φ : Section a → Section b}
-  {E : Set I} {D : I → Ideal X} {π : X → I} {τ : Cardinal.{u}}
 
 theorem SplitOrder.tcf (w : SplitOrder J K a b Φ)
     (hj : J.IsProper) (hk : K.IsProper)
@@ -104,10 +105,6 @@ end SplitReflection
 
 section SplitLaw
 
-variable {I X : Type u} {J : Ideal I} {K : Ideal X}
-  {a : I → Cardinal.{u}} {b : X → Cardinal.{u}} {Φ : Section a → Section b}
-  {E : Set I} {D : I → Ideal X} {π : X → I} {τ : Cardinal.{u}}
-
 structure SplitLaw (J : Ideal I) (D : I → Ideal X) (E : Set I) (π : X → I) : Prop where
   proper : J.IsProper
   large : J.Eventually (· ∈ E)
@@ -122,10 +119,6 @@ theorem SplitLaw.proper_flat (w : SplitLaw J D E π) : (J.fubini D).IsProper :=
 end SplitLaw
 
 section SplitScale
-
-variable {I X : Type u} {J : Ideal I} {K : Ideal X}
-  {a : I → Cardinal.{u}} {b : X → Cardinal.{u}} {Φ : Section a → Section b}
-  {E : Set I} {D : I → Ideal X} {π : X → I} {τ : Cardinal.{u}}
 
 /-- No assumption that the outer law is an ultrafilter, and no
 uniform lower bound on the size of the coordinates. -/
@@ -177,17 +170,19 @@ theorem SplitLaw.order (w : SplitLaw J D E π)
 
 end SplitScale
 
-section LowCutOwner
+end
 
-variable {δ μ τ ν ρ σ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i t : Point δ} {C S : Set (Point δ)} {K U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a d : ℕ}
-  {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}} {L : Ideal (ULift.{u} ℕ)}
-  {V : ULift.{u} ℕ → Ideal (Point δ)}
-  {f : ℕ → Point δ} {b : ℕ → Cardinal.{u}} {m n R : ℕ}
+end
+
+section
+
+variable {δ τ : Cardinal.{u}} {k : Point δ → Cardinal.{u}} {i t : Point δ}
+  {K U : Ideal (Point δ)} {a d : ℕ} {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}}
+  {V : ULift.{u} ℕ → Ideal (Point δ)} {f : ℕ → Point δ} {b : ℕ → Cardinal.{u}} {m n : ℕ}
   {x : Point δ → ℕ → Point δ} {q : Point δ → Point δ}
-  {v : Point δ → ℕ → Point δ → Cardinal.{u}} {H : Point δ → Point δ → ℕ}
-  {h : Point δ → ℕ}
+  {v : Point δ → ℕ → Point δ → Cardinal.{u}} {h : Point δ → ℕ}
+
+section LowCutOwner
 
 /-- On each inner ladder the owner of a point is eventually the
 correct outer address; the outer addresses themselves drop out. -/
@@ -225,46 +220,18 @@ end LowCutOwner
 
 section LowCutAssembly
 
-variable {δ μ τ ν ρ σ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i t : Point δ} {C S : Set (Point δ)} {K U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a d : ℕ}
-  {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}} {L : Ideal (ULift.{u} ℕ)}
-  {V : ULift.{u} ℕ → Ideal (Point δ)}
-  {f : ℕ → Point δ} {b : ℕ → Cardinal.{u}} {m n R : ℕ}
-  {x : Point δ → ℕ → Point δ} {q : Point δ → Point δ}
-  {v : Point δ → ℕ → Point δ → Cardinal.{u}} {H : Point δ → Point δ → ℕ}
-  {h : Point δ → ℕ}
-
 noncomputable def innerCutLaw (x : Point δ → ℕ → Point δ) (j : Point δ) : Ideal (Point δ) :=
   (Ideal.finiteSet ℕ).pushforward (x j)
 
 end LowCutAssembly
 
-section LawOnSubladder
+section
 
-variable {δ μ τ ν ρ σ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i t : Point δ} {C S : Set (Point δ)} {K U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a d : ℕ}
-  {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}} {L : Ideal (ULift.{u} ℕ)}
-  {V : ULift.{u} ℕ → Ideal (Point δ)}
-  {f : ℕ → Point δ} {b : ℕ → Cardinal.{u}} {m n R : ℕ}
-  {x : Point δ → ℕ → Point δ} {q : Point δ → Point δ}
-  {v : Point δ → ℕ → Point δ → Cardinal.{u}} {H : Point δ → Point δ → ℕ}
-  {h : Point δ → ℕ}
-  {M : Point δ → ℕ}
-  {g : Point δ → ℕ}
-  {P : Ideal (Point δ × ℕ)}
-  {y : ℕ → Point δ → Cardinal.{u}} {A : Point δ → ℕ}
-  {V' : Ideal (Point δ × ℕ)}
-  {Z : Point δ → ℕ → Point δ → Ordinal.{u}}
-  {D : Point δ → Cardinal.{u}} {B : Point δ → ℕ → Cardinal.{u}}
-  {R' : ℕ} {T : Set (Point δ)}
-  {s : ∀ j, Point (D j) → Section (fun l => finStep (k l) (a+n+1))}
-  {Y : Point τ → Section D}
-  {F : Point τ → Section (fun l => finStep (k l) (a+n+1))}
-  {α : Point τ} {z : Section D} {g' : Point δ → Ordinal.{u}} {r l : ℕ}
-  {d' : ℕ → Cardinal.{u}} {L' : ℕ → Point δ → Cardinal.{u}}
+variable {P : Ideal (Point δ × ℕ)} {y : ℕ → Point δ → Cardinal.{u}} {A : Point δ → ℕ}
+  {D : Point δ → Cardinal.{u}} {Y : Point τ → Section D} {z : Section D} {l : ℕ}
   {J : Ideal (Point δ)}
+
+section LawOnSubladder
 
 /-- Choose the values only after the ladder is given. No restriction
 on the number of smaller possible values of a product. -/
@@ -312,30 +279,6 @@ end LawOnSubladder
 
 section FullReturnProducts
 
-variable {δ μ τ ν ρ σ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i t : Point δ} {C S : Set (Point δ)} {K U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a d : ℕ}
-  {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}} {L : Ideal (ULift.{u} ℕ)}
-  {V : ULift.{u} ℕ → Ideal (Point δ)}
-  {f : ℕ → Point δ} {b : ℕ → Cardinal.{u}} {m n R : ℕ}
-  {x : Point δ → ℕ → Point δ} {q : Point δ → Point δ}
-  {v : Point δ → ℕ → Point δ → Cardinal.{u}} {H : Point δ → Point δ → ℕ}
-  {h : Point δ → ℕ}
-  {M : Point δ → ℕ}
-  {g : Point δ → ℕ}
-  {P : Ideal (Point δ × ℕ)}
-  {y : ℕ → Point δ → Cardinal.{u}} {A : Point δ → ℕ}
-  {V' : Ideal (Point δ × ℕ)}
-  {Z : Point δ → ℕ → Point δ → Ordinal.{u}}
-  {D : Point δ → Cardinal.{u}} {B : Point δ → ℕ → Cardinal.{u}}
-  {R' : ℕ} {T : Set (Point δ)}
-  {s : ∀ j, Point (D j) → Section (fun l => finStep (k l) (a+n+1))}
-  {Y : Point τ → Section D}
-  {F : Point τ → Section (fun l => finStep (k l) (a+n+1))}
-  {α : Point τ} {z : Section D} {g' : Point δ → Ordinal.{u}} {r l : ℕ}
-  {d' : ℕ → Cardinal.{u}} {L' : ℕ → Point δ → Cardinal.{u}}
-  {J : Ideal (Point δ)}
-
 /-- Slot zero is the terminal row, positive slots are the actual
 finite successor rows.  c records the flattened readings and d the
 direct ones on the owners. No equality between them is assumed. -/
@@ -355,30 +298,6 @@ end FullReturnProducts
 
 section LockedReturn
 
-variable {δ μ τ ν ρ σ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i t : Point δ} {C S : Set (Point δ)} {K U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a d : ℕ}
-  {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}} {L : Ideal (ULift.{u} ℕ)}
-  {V : ULift.{u} ℕ → Ideal (Point δ)}
-  {f : ℕ → Point δ} {b : ℕ → Cardinal.{u}} {m n R : ℕ}
-  {x : Point δ → ℕ → Point δ} {q : Point δ → Point δ}
-  {v : Point δ → ℕ → Point δ → Cardinal.{u}} {H : Point δ → Point δ → ℕ}
-  {h : Point δ → ℕ}
-  {M : Point δ → ℕ}
-  {g : Point δ → ℕ}
-  {P : Ideal (Point δ × ℕ)}
-  {y : ℕ → Point δ → Cardinal.{u}} {A : Point δ → ℕ}
-  {V' : Ideal (Point δ × ℕ)}
-  {Z : Point δ → ℕ → Point δ → Ordinal.{u}}
-  {D : Point δ → Cardinal.{u}} {B : Point δ → ℕ → Cardinal.{u}}
-  {R' : ℕ} {T : Set (Point δ)}
-  {s : ∀ j, Point (D j) → Section (fun l => finStep (k l) (a+n+1))}
-  {Y : Point τ → Section D}
-  {F : Point τ → Section (fun l => finStep (k l) (a+n+1))}
-  {α : Point τ} {z : Section D} {g' : Point δ → Ordinal.{u}} {r l : ℕ}
-  {d' : ℕ → Cardinal.{u}} {L' : ℕ → Point δ → Cardinal.{u}}
-  {J : Ideal (Point δ)}
-
 theorem horizontalRow_extension (ha : ∀ j, ℵ₀ ≤ k j)
     (hJ : J.IsProper) (hK : K.IsProper) (he : J.Le K)
     (ht : HasTrueCofinality (frame (horizontalRow k n) J) (length τ)) :
@@ -391,5 +310,9 @@ theorem horizontalRow_extension (ha : ∀ j, ℵ₀ ≤ k j)
   exact ⟨i,he _ hi⟩
 
 end LockedReturn
+
+end
+
+end
 
 end InfinitaryCombinatorics.PCF

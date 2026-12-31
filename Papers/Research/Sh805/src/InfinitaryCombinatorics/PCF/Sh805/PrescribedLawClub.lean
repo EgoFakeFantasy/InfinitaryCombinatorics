@@ -11,8 +11,11 @@ The escape condition supplies the strict uncountability statement.
 
 namespace InfinitaryCombinatorics.PCF
 open Cardinal Set PcfProject
-open scoped Ordinal
 universe u
+
+section
+
+open scoped Ordinal
 variable {I : Type u} {U : Ideal I} {θ : Cardinal.{u}}
 
 /-- Height comparison is modulo U, including for strict inequalities. -/
@@ -73,10 +76,10 @@ theorem HeightCofinality.bound {Y : Type u} (ht : HeightCofinality U θ)
   exact ⟨f t,fun y => U.eventually_mono (U.eventually_and (hx y) (hf.strict (h y)))
     fun _ p => p.1.trans p.2⟩
 
-end InfinitaryCombinatorics.PCF
+end
 
 /-!
-# Coherent height growth with strictly increasing values
+## Coherent height growth with strictly increasing values
 
 Choose at a threshold the least still attainable value. The next
 threshold beats both this particular choice and the bound on its
@@ -84,10 +87,13 @@ whole fibre. At limits use the actual cofinality modulo U. No
 monotonicity of possible cofinalities in their factors is used.
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-variable {I : Type u} {U : Ideal I} {θ : Cardinal.{u}}
+section
+
+variable {I : Type u}
+
+section
+
+variable {U : Ideal I} {θ : Cardinal.{u}}
 
 /-- All targets are realized modulo the original site law. -/
 theorem HeightCofinality.rising (ht : HeightCofinality U θ) (hu : U.IsUltrafilterDual)
@@ -138,22 +144,20 @@ theorem HeightCofinality.rising (ht : HeightCofinality U θ) (hu : U.IsUltrafilt
   have e' : m (t x) = m (t y) := e
   exact hd (m (t x)) _ (e'.symm ▸ hg (t y)) (U.eventually_mono hxy fun _ p => p.2)
 
-end InfinitaryCombinatorics.PCF
+end
 
 /-!
-# Height cones and small captures on every cofinal subsequence
+## Height cones and small captures on every cofinal subsequence
 
 The site law is fixed. The smallness hypothesis is on the support
 inside the original progressive product, never on the number of
 graphs or on the cofinality of the reduced height order.
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-variable {I A : Type u} {a : A → Cardinal.{u}} {B : Cardinal.{u} → Set A}
-  {κ θ τ : Cardinal.{u}} {U : Ideal I} {P : (I → ℕ) → Prop}
-  {r : I → ℕ → A} {T : Set A}
+section
+
+variable {A : Type u} {a : A → Cardinal.{u}} {B : Cardinal.{u} → Set A}
+  {κ θ τ : Cardinal.{u}} {U : Ideal I} {P : (I → ℕ) → Prop} {r : I → ℕ → A} {T : Set A}
 
 def HeightCone (U : Ideal I) (P Q : (I → ℕ) → Prop) : Prop :=
   ∃ d : I → ℕ, ∀ g, P g → (U.Eventually fun i => d i < g i) → Q g
@@ -203,23 +207,14 @@ theorem HeightChain.captures {f : Point θ → I → ℕ} {b : Point θ → Card
     (fun x => (V x).eventually_mono (hbig x) fun _ h => h.1)
     (fun x => (V x).eventually_mono (hbig x) fun _ h => h.2) hl x).mono inter_subset_left
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Either a full cone on U, or a long increasing family on U
+## Either a full cone on U, or a long increasing family on U
 
 The height threshold depends on the site. The first branch works
 for every admissible graph above it. In the second branch a lower
 label can never be repeated cofinally, even for very sparse sets of
 allowed heights.
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-variable {I A : Type u} {a : A → Cardinal.{u}} {B : Cardinal.{u} → Set A}
-  {κ θ τ : Cardinal.{u}} {U : Ideal I} {P : (I → ℕ) → Prop}
-  {r : I → ℕ → A} {T : Set A}
 
 theorem height_dichotomy (ht : HeightCofinality U θ)
     (hu : U.IsUltrafilterDual) (hk : ℵ₀ ≤ κ) (hT : #T ≤ κ)
@@ -264,10 +259,10 @@ theorem height_dichotomy (ht : HeightCofinality U θ)
     wide,hgraph,hf.captures ht.regular hu hk hT hr hp ha hB (fun x => (hs x).1)
       (fun x => (hs x).2.1) hlo hgraph⟩
 
-end InfinitaryCombinatorics.PCF
+end
 
 /-!
-# From cofinal captures to a true scale on the same list of labels
+## From cofinal captures to a true scale on the same list of labels
 
 For a progressive list, appearance of τ on every cofinal set says
 exactly that lower generators are bounded and the τ-generator
@@ -275,11 +270,9 @@ contains a tail. A bounded initial part below the width is allowed.
 No flattening of a sum indexed by the entire list is invoked.
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-variable {I : Type u} [LinearOrder I] [Nonempty I] {a : I → Cardinal.{u}}
-  {τ : Cardinal.{u}}
+section
+
+variable [LinearOrder I] [Nonempty I] {a : I → Cardinal.{u}} {τ : Cardinal.{u}}
 
 theorem tail_tcf_of_capture (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i)
     (hc : ∀ S : Set I, IsCofinal S → OnSupport a S τ) :
@@ -338,10 +331,10 @@ theorem tail_tcf_of_eventual_capture (hr : ∀ i, (a i).IsRegular)
   obtain ⟨hτ,ht⟩ := tail_tcf_of_capture hb (fun i => hx _ (le_max_left _ i)) hcap
   exact ⟨hτ,tcf_of_eventual_eq hb hr hj hτ (tail_eventually_iff.mpr ⟨x,he⟩) ht⟩
 
-end InfinitaryCombinatorics.PCF
+end
 
 /-!
-# The new cut and its exact cofinality
+## The new cut and its exact cofinality
 
 When the new limit is above its own cofinality it is singular and
 the original list itself carries τ modulo bounded. A regular limit
@@ -350,11 +343,13 @@ Neither a bound for interval spectra nor a transitivity theorem at
 non-progressive width is used.
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-variable {I A : Type u} {a : A → Cardinal.{u}} {κ θ τ : Cardinal.{u}}
-  {U : Ideal I} {P : (I → ℕ) → Prop} {r : I → ℕ → A}
+section
+
+variable {A : Type u} {a : A → Cardinal.{u}}
+
+section
+
+variable {κ θ τ : Cardinal.{u}} {U : Ideal I} {P : (I → ℕ) → Prop} {r : I → ℕ → A}
   {f : Point θ → I → ℕ} {b : Point θ → Cardinal.{u}}
 
 /-- The limit records a genuine uncountable cut when U is countably
@@ -397,21 +392,19 @@ theorem RisingSpectrum.limit (h : RisingSpectrum a r U P κ θ τ f b) (hθ : θ
   exact ⟨lt,⟨hθ.aleph0_le.trans lt.le,(hc.trans_lt lt).ne⟩,
     hs.tail_lower hw hj (fun i => tail_eventually_iff.mpr ⟨i,fun _ h => h⟩) ht,ht⟩
 
-end InfinitaryCombinatorics.PCF
+end
 
 /-!
-# Countably supported captures force a whole gap of large pp
+## Countably supported captures force a whole gap of large pp
 
 The witnessing singulars below χ arise from actual countable
 subsets of the *original* increasing labels, one above every
 prescribed bound. No interval theorem for pcf is used.
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-variable {I A : Type u} {a : A → Cardinal.{u}} {θ τ χ : Cardinal.{u}}
-  {U : Ideal I} {P : (I → ℕ) → Prop} {r : I → ℕ → A}
+section
+
+variable {θ τ χ : Cardinal.{u}} {U : Ideal I} {P : (I → ℕ) → Prop} {r : I → ℕ → A}
   {f : Point θ → I → ℕ} {b : Point θ → Cardinal.{u}}
 
 /-- Countable width and the actual escape cofinality give ordinary
@@ -475,22 +468,25 @@ theorem heightCut_last_gap {δ μ : Cardinal.{u}} {k : Point δ → Cardinal.{u}
   rintro ν hlo hhi n ⟨i,rfl⟩
   exact hlo.not_ge (le_ciSup (Cardinal.bddAbove_of_small (s := range z)) ⟨(i,n),hhi⟩)
 
-end InfinitaryCombinatorics.PCF
+end
+
+end
 
 /-!
-# Convert simultaneous pointwise tails to cones at a fixed site law
+## Convert simultaneous pointwise tails to cones at a fixed site law
 
 All thresholds can depend on the site. A single height above the
 threshold in the reduced order suffices to read out the given tail.
 For finite packets the terminal law is never thinned or replaced.
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-variable {I : Type u} {k : I → Cardinal.{u}} {τ : Cardinal.{u}}
-  {C : Set I} {B : Cardinal.{u} → Set (I × ℕ)}
-  {F : ℕ → Set I} {p : I → ℕ → I} {U : Ideal I}
+section
+
+variable {k : I → Cardinal.{u}} {τ : Cardinal.{u}}
+
+section
+
+variable {B : Cardinal.{u} → Set (I × ℕ)} {F : ℕ → Set I} {p : I → ℕ → I} {U : Ideal I}
 
 theorem heightCone_of_eventual_tail {D : I → ℕ → Prop}
     (he : U.Eventually fun i => ∃ m : ℕ, ∀ n ≥ m, D i n) :
@@ -529,10 +525,10 @@ theorem raw_height_lower_cone (hk : ∀ i, ℵ₀ ≤ k i) (hp : ∀ i, #I < k i
     (rowTail_avoids (r := fun i n => (i,n+1)) hk hp hw hB hu ht hs hlt)
   exact ⟨d,fun g _ h => U.subset_small (hd g h) fun _ hi hh => hh hi⟩
 
-end InfinitaryCombinatorics.PCF
+end
 
 /-!
-# A fixed-law dichotomy for finite packets
+## A fixed-law dichotomy for finite packets
 
 The decision is made after both the law and the admissibility
 constraint are specified. Success gives every sufficiently high
@@ -541,12 +537,10 @@ sequence whose *actual* source cofinalities strictly increase.
 The packet map need not be readjusted in either case.
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-variable {I : Type u} {k : I → Cardinal.{u}} {τ θ κ : Cardinal.{u}}
-  {C T : Set I} {B : Cardinal.{u} → Set (I × ℕ)}
-  {F : ℕ → Set I} {p : I → ℕ → I} {U : Ideal I}
+section
+
+variable {θ κ : Cardinal.{u}} {C T : Set I} {B : Cardinal.{u} → Set (I × ℕ)} {F : ℕ → Set I}
+  {p : I → ℕ → I} {U : Ideal I}
 
 /-- The width is that of the prescribed support, not the
 cofinality of the height order. -/
@@ -596,10 +590,14 @@ theorem FinitePacketMap.prescribed_law (h : FinitePacketMap k C τ B F p)
         (U.eventually_mono h₁ fun _ p => ⟨p.2.2,p.2.1⟩)⟩
   exact Or.inr hbad
 
-end InfinitaryCombinatorics.PCF
+end
+
+end
+
+end
 
 /-!
-# The height escape at the first uncountable length
+## The height escape at the first uncountable length
 
 Under failure in Gitik–Schindler–Shelah, Theorem 2.7, specify an
 actual site ultrafilter U reading the bad terminal label, *then*
@@ -609,9 +607,8 @@ pp representations, opens between the original labels. This is
 an obstruction and not a proof of the unconditional club conclusion.
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
+section
+
 variable {δ μ : Cardinal.{u}} {c : Point δ → Cardinal.{u}}
 
 /-- The cut χ in the obstruction need not be an original site.
@@ -661,5 +658,7 @@ theorem FiniteRowClub.law_escape_of_failure (hf : FiniteRowClub c μ)
   obtain ⟨ξ,hξ,hg'⟩ := heightCut_last_gap hδ (hle.trans_lt ht) hu' hg he
   exact Or.inr ⟨f,b,h,χ,hc',hle,hs,hl,ξ,hξ,hg',fun _ hS _ hζ =>
     h.countable_cuts hu' hs hS _ (max_lt hξ hζ)⟩
+
+end
 
 end InfinitaryCombinatorics.PCF

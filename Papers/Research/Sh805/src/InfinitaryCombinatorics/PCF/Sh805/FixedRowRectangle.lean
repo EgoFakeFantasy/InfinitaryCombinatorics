@@ -9,12 +9,11 @@ namespace InfinitaryCombinatorics.PCF
 open Cardinal Set PcfProject
 universe u
 
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j : Point δ} {E Q T S A C D H : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {g : Point δ → Point δ}
-  {n m r d : ℕ} {p : ℕ → ℕ} {P : ℕ → Set (Point δ)}
+variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}} {i j : Point δ}
+  {E Q T S A C D H : Set (Point δ)} {U : Ideal (Point δ)} {V : Point δ → Ideal (Point δ)}
+  {G : Cardinal.{u} → Set (Point δ × ℕ)} {n m r d : ℕ} {p : ℕ → ℕ} {P : ℕ → Set (Point δ)}
   {x : ℕ → Point δ} {L : Ideal (ULift.{u} ℕ)} {Z : Set ℕ}
+
 structure PeakGeneratorGrid (k : Point δ → Cardinal.{u}) (μ : Cardinal.{u})
     (G : Cardinal.{u} → Set (Point δ × ℕ)) (H : Set (Point δ)) (p : ℕ → ℕ) : Prop where
   stationary : PcfProject.Stationary H
@@ -49,22 +48,10 @@ theorem CommonPeakRows.grid (h : CommonPeakRows k S A d p)
     (h.fixed i hi.1 n U hU)
     ((finStep_lt_omegaStep _ _).trans ((Order.lt_succ _).trans (hc.below _ (h.sub hi.1))))
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# An actual pure reading controls its entire earlier peak row
+## An actual pure reading controls its entire earlier peak row
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j : Point δ} {E Q T S A C D H : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {g : Point δ → Point δ}
-  {n m r d : ℕ} {p : ℕ → ℕ} {P : ℕ → Set (Point δ)}
-  {x : ℕ → Point δ} {L : Ideal (ULift.{u} ℕ)} {Z : Set ℕ}
 theorem PeakGeneratorGrid.cover (h : PeakGeneratorGrid k μ G H p)
     (hk : ∀ j, ℵ₀ ≤ k j) (hp : ∀ j, #(Point δ) < k j)
     (hu : CutLaw H i U) (n : ℕ)
@@ -96,22 +83,10 @@ theorem PeakGeneratorGrid.equal (h : PeakGeneratorGrid k μ G H p)
     (h.maximum hk hp hu n ht
       ⟨W,hw.ultra,fun hn => (hw.ultra.small_iff_not_eventually _).mp hn hw.sites,hv⟩)
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Pure row addresses at external accumulation cuts
+## Pure row addresses at external accumulation cuts
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j : Point δ} {E Q T S A C D H : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {g : Point δ → Point δ}
-  {n m r d : ℕ} {p : ℕ → ℕ} {P : ℕ → Set (Point δ)}
-  {x : ℕ → Point δ} {L : Ideal (ULift.{u} ℕ)} {Z : Set ℕ}
 /-- All rows keep the same original support H and the same upper
 terminal reading τ. The assigned address x n is a global one and is
 not asserted to equal i. -/
@@ -164,22 +139,10 @@ theorem PeakReadings.bounded (h : PeakReadings k μ G H p i τ x)
   intro W hW hw
   exact h.row n W ((cutWindow.law hW hw Subset.rfl).1.enlarge ha)
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Generator tests on the genuine mixed addresses
+## Generator tests on the genuine mixed addresses
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j : Point δ} {E Q T S A C D H : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {g : Point δ → Point δ}
-  {n m r d : ℕ} {p : ℕ → ℕ} {P : ℕ → Set (Point δ)}
-  {x : ℕ → Point δ} {L : Ideal (ULift.{u} ℕ)} {Z : Set ℕ}
 /-- The selected positions in the original matrix. -/
 def peakSites (p : ℕ → ℕ) (x : ℕ → Point δ) (n : ULift.{u} ℕ) : Point δ × ℕ :=
   (x n.down,p n.down + 1)
@@ -221,22 +184,10 @@ theorem PeakReadings.lower (h : PeakReadings k μ G H p i τ x)
   exact ha _ (hn'.1.trans (h.grid.grows n.down).le)
     (h.grid.system.transitive _ (peakSites p x n) hn'.2 hr)
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# A second true height limit on the original finite addresses
+## A second true height limit on the original finite addresses
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j : Point δ} {E Q T S A C D H : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {g : Point δ → Point δ}
-  {n m r d : ℕ} {p : ℕ → ℕ} {P : ℕ → Set (Point δ)}
-  {x : ℕ → Point δ} {L : Ideal (ULift.{u} ℕ)} {Z : Set ℕ}
 theorem peakSite_small (hk : ∀ j, ℵ₀ ≤ k j) (y : Point δ × ℕ) :
     #(ULift.{u} ℕ) < rowArray k y := by
   simp only [mk_uLift,mk_nat,lift_aleph0]
@@ -278,22 +229,10 @@ theorem PeakReadings.frechet (h : PeakReadings k μ G H p i τ x)
     (fun n => peakSite_small hk (peakSites p x n)) (heightFr_proper hz)
   exact fun _ hL he => h.height hk hp hw (freeHeights_of_extends hL he)
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Actual receiver heights avoid every smaller generator
+## Actual receiver heights avoid every smaller generator
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j : Point δ} {E Q T S A C D H : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {g : Point δ → Point δ}
-  {n m r d : ℕ} {p : ℕ → ℕ} {P : ℕ → Set (Point δ)}
-  {x : ℕ → Point δ} {L : Ideal (ULift.{u} ℕ)} {Z : Set ℕ}
 theorem PeakReadings.le (h : PeakReadings k μ G H p i τ x)
     (hk : ∀ j, ℵ₀ ≤ k j) (hp : ∀ j, #(Point δ) < k j)
     (n : ℕ) : finStep (k (x n)) (p n+1) ≤ τ := by
@@ -348,22 +287,10 @@ theorem PeakReadings.escape (h : PeakReadings k μ G H p i τ x)
   exact ⟨m,fun n hnm heq => (h.le hk hp n).not_gt
     (hm _ (hnm.trans (h.grid.grows n).le) _ (hlt.trans_eq heq.symm))⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Peak receivers stay within a single gap and escape each fixed block
+## Peak receivers stay within a single gap and escape each fixed block
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j : Point δ} {E Q T S A C D H : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {g : Point δ → Point δ}
-  {n m r d : ℕ} {p : ℕ → ℕ} {P : ℕ → Set (Point δ)}
-  {x : ℕ → Point δ} {L : Ideal (ULift.{u} ℕ)} {Z : Set ℕ}
 theorem PeakReadings.address_window (h : PeakReadings k μ G H p i τ x)
     (hu : ℵ₀ < δ) (hk : ∀ j, δ < k j) (hg : StrictMono k)
     (hc : ContinuousBelow k) (n : ℕ) : i ≤ x n ∧ ∀ j, τ < k j → x n < j := by
@@ -390,22 +317,10 @@ theorem PeakReadings.eventually_beyond (h : PeakReadings k μ G H p i τ x)
   exact ha n hna (le_antisymm (omegaStep_le hlt (omegaStep_singular (hu.trans (hk i)).le))
     (omegaStep_monotone (hg.monotone (h.address_window hu hk hg hc n).1)))
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# A single stationary grid with commuting bounded-ideal products at external cuts
+## A single stationary grid with commuting bounded-ideal products at external cuts
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j : Point δ} {E Q T S A C D H : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {g : Point δ → Point δ}
-  {n m r d : ℕ} {p : ℕ → ℕ} {P : ℕ → Set (Point δ)}
-  {x : ℕ → Point δ} {L : Ideal (ULift.{u} ℕ)} {Z : Set ℕ}
 /-- Under the self-address alternative, thin once for all peaks. At
 each external limit there is one tuple of genuine receiver addresses.
 Both products are on the original rows: horizontal limits use every

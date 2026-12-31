@@ -8,12 +8,10 @@ namespace InfinitaryCombinatorics.PCF
 open Cardinal Set PcfProject
 universe u
 
-variable {δ μ τ ν ρ σ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i t : Point δ} {C S : Set (Point δ)} {K U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a d : ℕ}
-  {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}} {L : Ideal (ULift.{u} ℕ)}
-  {V : ULift.{u} ℕ → Ideal (Point δ)}
-  {Z Y : Set ℕ} {χ : Cardinal.{u}} {s q : Point δ}
+variable {δ μ τ ν ρ σ : Cardinal.{u}} {k : Point δ → Cardinal.{u}} {i t : Point δ}
+  {C S : Set (Point δ)} {K U : Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
+  {a d : ℕ} {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}} {L : Ideal (ULift.{u} ℕ)} {Z : Set ℕ}
+  {χ : Cardinal.{u}} {s q : Point δ}
 
 /-- The limiting cardinal belongs to this law, not a further
 subsequence selected independently of it. -/
@@ -50,22 +48,9 @@ theorem DirectedHeightCut.base (r : DirectedHeightCut c L χ)
   exact hl.ultra.1.not_eventually_false (L.eventually_mono r.below
     fun n hh => hn (((lt_finStep_succ _ _).trans_le (p.lower n.down)).trans hh))
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Representing the prescribed reading at its own directed cut
+## Representing the prescribed reading at its own directed cut
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν ρ σ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i t : Point δ} {C S : Set (Point δ)} {K U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a d : ℕ}
-  {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}} {L : Ideal (ULift.{u} ℕ)}
-  {V : ULift.{u} ℕ → Ideal (Point δ)}
-  {Z Y : Set ℕ} {χ : Cardinal.{u}} {s q : Point δ}
 
 /-- The representation is restricted from this very law to the
 sites strictly below its limit, preserving both the tails and ν. -/
@@ -110,22 +95,9 @@ theorem DirectedHeightCut.accumulation (r : DirectedHeightCut c L χ)
   exact le_csSup (s := {ρ | Represented χ ℵ₀ ρ})
     ⟨χ ^ ℵ₀,fun _ hw' => (Represented.bounds hw').2⟩ hw
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# The support of a nonconstant block limit converges to one original cut
+## The support of a nonconstant block limit converges to one original cut
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν ρ σ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i t : Point δ} {C S : Set (Point δ)} {K U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a d : ℕ}
-  {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}} {L : Ideal (ULift.{u} ℕ)}
-  {V : ULift.{u} ℕ → Ideal (Point δ)}
-  {Z Y : Set ℕ} {χ : Cardinal.{u}} {s q : Point δ}
 
 /-- A finite-successor address is unique because both the original
 enumeration and each fixed finite shift are strictly increasing. -/
@@ -169,22 +141,9 @@ theorem DirectedHeightCut.addresses (r : DirectedHeightCut c L χ)
   exact ⟨s,hs,lt_of_not_ge fun hn => hω.not_ge (omegaStep_monotone
     (h.strict.monotone hn)),hk,he,hc _ hk⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Re-entry and cofinality of the actual address function on the unchanged law
+## Re-entry and cofinality of the actual address function on the unchanged law
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν ρ σ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i t : Point δ} {C S : Set (Point δ)} {K U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a d : ℕ}
-  {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}} {L : Ideal (ULift.{u} ℕ)}
-  {V : ULift.{u} ℕ → Ideal (Point δ)}
-  {Z Y : Set ℕ} {χ : Cardinal.{u}} {s q : Point δ}
 
 structure ReentryLaw (k : Point δ → Cardinal.{u}) (t q : Point δ) (a : ℕ)
     (c : ℕ → Cardinal.{u}) (ν : Cardinal.{u}) (L : Ideal (ULift.{u} ℕ)) : Prop extends
@@ -236,22 +195,9 @@ theorem DirectedHeightCut.reenters (r : DirectedHeightCut c L χ)
     (L.eventually_and (hl.tail b) (hu j hj))
     fun n h' => hn ⟨n.down,⟨trivial,h'.2⟩,h'.1⟩)
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Three cases for each actual free horizontal reading
+## Three cases for each actual free horizontal reading
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν ρ σ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i t : Point δ} {C S : Set (Point δ)} {K U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a d : ℕ}
-  {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}} {L : Ideal (ULift.{u} ℕ)}
-  {V : ULift.{u} ℕ → Ideal (Point δ)}
-  {Z Y : Set ℕ} {χ : Cardinal.{u}} {s q : Point δ}
 
 /-- This test concerns all heights and all free laws, not just the
 subtrace attaining the least value. -/
@@ -286,22 +232,9 @@ theorem FirstGapLadder.law_cases (p : FirstGapLadder k μ S i t a e c)
   by_contra hn
   exact hl.ultra.1.not_eventually_false (L.eventually_mono hv fun _ hh => hn (hh.1.trans_le hh.2))
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# A precise large-gap obstruction to decoding every height law
+## A precise large-gap obstruction to decoding every height law
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν ρ σ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i t : Point δ} {C S : Set (Point δ)} {K U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a d : ℕ}
-  {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}} {L : Ideal (ULift.{u} ℕ)}
-  {V : ULift.{u} ℕ → Ideal (Point δ)}
-  {Z Y : Set ℕ} {χ : Cardinal.{u}} {s q : Point δ}
 
 def DecodedHeights (k : Point δ → Cardinal.{u}) (t : Point δ) (a : ℕ)
     (c : ℕ → Cardinal.{u}) : Prop :=
@@ -347,22 +280,9 @@ theorem RowThreshold.decode_square (z : RowThreshold k t c σ)
   exact (hx.not_ge ((hm.trans_lt (squareCode_below (h.aleph t) (h.below t) h.singular
     (h.uncountable.trans_eq hδ.symm) m)).le)).elim
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Compactness forces finitely many actual terminal labels on the full height axis
+## Compactness forces finitely many actual terminal labels on the full height axis
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν ρ σ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i t : Point δ} {C S : Set (Point δ)} {K U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a d : ℕ}
-  {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}} {L : Ideal (ULift.{u} ℕ)}
-  {V : ULift.{u} ℕ → Ideal (Point δ)}
-  {Z Y : Set ℕ} {χ : Cardinal.{u}} {s q : Point δ}
 
 theorem DecodedHeights.cover (d : DecodedHeights k t a c)
     (p : FirstGapLadder k μ S i t a e c) (h : CutRowData k μ G C) :
@@ -400,22 +320,9 @@ theorem DecodedHeights.finite (d : DecodedHeights k t a c)
   obtain ⟨v,hv',hv''⟩ := hb n hn'
   exact ⟨v,hv',hv''.unique hn h.strict⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Exact monochromatic height scales, not just upper bounds
+## Exact monochromatic height scales, not just upper bounds
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν ρ σ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i t : Point δ} {C S : Set (Point δ)} {K U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a d : ℕ}
-  {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}} {L : Ideal (ULift.{u} ℕ)}
-  {V : ULift.{u} ℕ → Ideal (Point δ)}
-  {Z Y : Set ℕ} {χ : Cardinal.{u}} {s q : Point δ}
 
 theorem DecodedHeights.scale (d : DecodedHeights k t a c)
     (p : FirstGapLadder k μ S i t a e c) (h : CutRowData k μ G C)
@@ -456,22 +363,9 @@ theorem DecodedHeights.palette (d : DecodedHeights k t a c)
   obtain ⟨v,_,hv⟩ := hb n hn
   exact ⟨v.val,v.property,hv⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# A strict order gap separates any two recurrent height colours
+## A strict order gap separates any two recurrent height colours
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν ρ σ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i t : Point δ} {C S : Set (Point δ)} {K U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a d : ℕ}
-  {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}} {L : Ideal (ULift.{u} ℕ)}
-  {V : ULift.{u} ℕ → Ideal (Point δ)}
-  {Z Y : Set ℕ} {χ : Cardinal.{u}} {s q : Point δ}
 
 theorem LandsAt.below (hv : LandsAt k t a c ν d) : c (d+1) < ν := by
   obtain ⟨s,_,hs,he⟩ := hv
@@ -508,22 +402,9 @@ theorem HeightPalette.separated (w : HeightPalette k t a c)
   obtain ⟨_,_,s,_,hs,_⟩ := hb _ (le_of_max_le_left hn)
   exact hr _ (le_of_max_le_right hn) (hs.trans_lt (finStep_lt (h.below s) h.singular _))
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Opposite jumps between consecutive actual fixed-row readings on the same ladder
+## Opposite jumps between consecutive actual fixed-row readings on the same ladder
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν ρ σ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i t : Point δ} {C S : Set (Point δ)} {K U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a d : ℕ}
-  {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}} {L : Ideal (ULift.{u} ℕ)}
-  {V : ULift.{u} ℕ → Ideal (Point δ)}
-  {Z Y : Set ℕ} {χ : Cardinal.{u}} {s q : Point δ}
 
 def HeightCrossings (c : ℕ → Cardinal.{u}) (ν : Cardinal.{u}) : Prop :=
   IsCofinal {n | c (n+1) < ν ∧ ν < c (n+2)} ∧
@@ -577,22 +458,9 @@ theorem HeightPalette.least_or_cross (w : HeightPalette k t a c)
   have he : σ = ν := le_antisymm (z.least.2 hν) (le_of_not_gt fun hl => hv ⟨ν,hν,hl⟩)
   exact he.symm ▸ hh
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Sh:805, Theorem 2.7: all height laws on the entire axis, with no thinning
+## Sh:805, Theorem 2.7: all height laws on the entire axis, with no thinning
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν ρ σ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i t : Point δ} {C S : Set (Point δ)} {K U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a d : ℕ}
-  {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}} {L : Ideal (ULift.{u} ℕ)}
-  {V : ULift.{u} ℕ → Ideal (Point δ)}
-  {Z Y : Set ℕ} {χ : Cardinal.{u}} {s q : Point δ}
 
 def HeightDichotomy (k : Point δ → Cardinal.{u}) (t : Point δ) (a : ℕ)
     (c : ℕ → Cardinal.{u}) (σ : Cardinal.{u}) : Prop :=

@@ -8,15 +8,11 @@ namespace InfinitaryCombinatorics.PCF
 open Cardinal Set PcfProject
 universe u
 
-variable {δ μ τ ν ρ σ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i t : Point δ} {C S : Set (Point δ)} {K U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a d : ℕ}
-  {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}} {L : Ideal (ULift.{u} ℕ)}
-  {V : ULift.{u} ℕ → Ideal (Point δ)}
-  {f : ℕ → Point δ} {b : ℕ → Cardinal.{u}} {m n R : ℕ}
-  {x : Point δ → ℕ → Point δ} {q : Point δ → Point δ}
-  {v : Point δ → ℕ → Point δ → Cardinal.{u}} {H : Point δ → Point δ → ℕ}
-  {h : Point δ → ℕ}
+variable {δ μ τ : Cardinal.{u}} {k : Point δ → Cardinal.{u}} {i t : Point δ}
+  {C S : Set (Point δ)} {K : Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
+  {a d : ℕ} {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}} {f : ℕ → Point δ} {b : ℕ → Cardinal.{u}}
+  {m n R : ℕ} {x : Point δ → ℕ → Point δ} {q : Point δ → Point δ}
+  {v : Point δ → ℕ → Point δ → Cardinal.{u}} {H : Point δ → Point δ → ℕ} {h : Point δ → ℕ}
 
 /-- The zeroth row is the diagonal of the selected EUBs, the
 positive rows are their individual profiles. -/
@@ -61,25 +57,9 @@ theorem LowCutLayer.read {v : ℕ → Point δ → Cardinal.{u}} {H : Point δ �
   | zero => exact p.sweep.on_ladder
   | succ r => exact p.rows.actual r
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# A single assembly for all outer height selectors
+## A single assembly for all outer height selectors
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν ρ σ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i t : Point δ} {C S : Set (Point δ)} {K U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a d : ℕ}
-  {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}} {L : Ideal (ULift.{u} ℕ)}
-  {V : ULift.{u} ℕ → Ideal (Point δ)}
-  {f : ℕ → Point δ} {b : ℕ → Cardinal.{u}} {m n R : ℕ}
-  {x : Point δ → ℕ → Point δ} {q : Point δ → Point δ}
-  {v : Point δ → ℕ → Point δ → Cardinal.{u}} {H : Point δ → Point δ → ℕ}
-  {h : Point δ → ℕ}
 
 /-- All arrays and the address map are fixed before the laws or
 selectors. Each inner ladder is taken in the original stationary set. -/
@@ -111,34 +91,14 @@ theorem FirstGapLadder.assemble {T : Set (Point δ)}
   rintro _ ⟨m,rfl⟩
   exact hcell m
 
-noncomputable section
-
-end
-
 def cutSubstitute (v : Point δ → ℕ → Point δ → Cardinal.{u})
     (H : Point δ → Point δ → ℕ) (q : Point δ → Point δ)
     (m : Point δ → ℕ) (l : Point δ) : Cardinal.{u} :=
   cutProfile (v (q l)) (H (q l)) (m (q l)) l
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Readout and support of the same lowered product
+## Readout and support of the same lowered product
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν ρ σ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i t : Point δ} {C S : Set (Point δ)} {K U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a d : ℕ}
-  {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}} {L : Ideal (ULift.{u} ℕ)}
-  {V : ULift.{u} ℕ → Ideal (Point δ)}
-  {f : ℕ → Point δ} {b : ℕ → Cardinal.{u}} {m n R : ℕ}
-  {x : Point δ → ℕ → Point δ} {q : Point δ → Point δ}
-  {v : Point δ → ℕ → Point δ → Cardinal.{u}} {H : Point δ → Point δ → ℕ}
-  {h : Point δ → ℕ}
 
 theorem LowCutAssembly.bound (z : LowCutAssembly k S i R e x v H q)
     (h : Point δ → ℕ) (l) :
@@ -182,25 +142,9 @@ theorem LowCutAssembly.support (z : LowCutAssembly k S i R e x v H q)
   exact fun l hl => K.eventually_mono (K.eventually_and hr (he _ (z.cofinal l hl)))
     fun j h => (z.layers j h.1).finalSeg l h.2
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# True cofinality equivalence for arbitrary original height selectors
+## True cofinality equivalence for arbitrary original height selectors
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν ρ σ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i t : Point δ} {C S : Set (Point δ)} {K U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a d : ℕ}
-  {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}} {L : Ideal (ULift.{u} ℕ)}
-  {V : ULift.{u} ℕ → Ideal (Point δ)}
-  {f : ℕ → Point δ} {b : ℕ → Cardinal.{u}} {m n R : ℕ}
-  {x : Point δ → ℕ → Point δ} {q : Point δ → Point δ}
-  {v : Point δ → ℕ → Point δ → Cardinal.{u}} {H : Point δ → Point δ → ℕ}
-  {h : Point δ → ℕ}
 
 /-- Includes mixed, not necessarily divergent, selectors and the
 terminal. The law is fixed before any of these selectors. -/
@@ -230,25 +174,9 @@ theorem LowCutAssembly.actual {T : Set (Point δ)}
   have ht := p.toStationRowLadder.slot_extension hk hj he (R+n+1)
   simpa only [aboveSlot,show a+(R+n)+1 = R+(a+n)+1 by omega] using ht
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Stationary two-level lowering on actual original coordinates
+## Stationary two-level lowering on actual original coordinates
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν ρ σ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i t : Point δ} {C S : Set (Point δ)} {K U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a d : ℕ}
-  {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}} {L : Ideal (ULift.{u} ℕ)}
-  {V : ULift.{u} ℕ → Ideal (Point δ)}
-  {f : ℕ → Point δ} {b : ℕ → Cardinal.{u}} {m n R : ℕ}
-  {x : Point δ → ℕ → Point δ} {q : Point δ → Point δ}
-  {v : Point δ → ℕ → Point δ → Cardinal.{u}} {H : Point δ → Point δ → ℕ}
-  {h : Point δ → ℕ}
 
 /-- Apply the stationary result twice, not by intersecting stationary
 sets. The outer witnesses are still taken from the original source

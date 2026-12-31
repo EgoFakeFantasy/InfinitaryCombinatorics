@@ -8,15 +8,11 @@ namespace InfinitaryCombinatorics.PCF
 open Cardinal Set PcfProject
 universe u
 
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j : Point δ} {E Q T S A C D H : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {g : Point δ → Point δ}
-  {n m r d : ℕ} {p : ℕ → ℕ} {P : ℕ → Set (Point δ)}
-  {x : ℕ → Point δ} {L : Ideal (ULift.{u} ℕ)} {Z : Set ℕ}
-  {W : Ideal (Point δ × ℕ)} {y : Point δ × ℕ} {X : Set (Point δ)}
-  {z : Point δ → ℕ → Point δ × ℕ}
-  {l t : Point δ} {a : ℕ → Point δ} {r' : Point δ × ℕ}
+variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}} {i j : Point δ}
+  {A C H : Set (Point δ)} {U : Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
+  {n m r d : ℕ} {p : ℕ → ℕ} {x : ℕ → Point δ} {W : Ideal (Point δ × ℕ)} {y : Point δ × ℕ}
+  {X : Set (Point δ)} {l t : Point δ} {a : ℕ → Point δ}
+
 /-- The test is on the whole original admissible set C, not just
 on the stationary grid. A true label below μ has an address, and
 continuity puts that address at or above the cut. -/
@@ -48,25 +44,10 @@ theorem higher_row_not_covered (hm : μ.IsSingular)
   exact ((finStep_strictMono (k i)) (Nat.succ_lt_succ hij)).not_ge
     (((finStep_strictMono_base _).monotone (hg.monotone hit)).trans (heq.le.trans hv))
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# A single-height crossing against any grid upper station is bounded
+## A single-height crossing against any grid upper station is bounded
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j : Point δ} {E Q T S A C D H : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {g : Point δ → Point δ}
-  {n m r d : ℕ} {p : ℕ → ℕ} {P : ℕ → Set (Point δ)}
-  {x : ℕ → Point δ} {L : Ideal (ULift.{u} ℕ)} {Z : Set ℕ}
-  {W : Ideal (Point δ × ℕ)} {y : Point δ × ℕ} {X : Set (Point δ)}
-  {z : Point δ → ℕ → Point δ × ℕ}
-  {l t : Point δ} {a : ℕ → Point δ} {r' : Point δ × ℕ}
 /-- The upper station can vary with the tested point. Closing once
 under a choice of upper stations pushes all crossings back to the
 same lower generator at a stationary grid point. -/
@@ -95,25 +76,10 @@ theorem PeakGeneratorGrid.no_cofinal_cross (h : PeakGeneratorGrid k μ G H p)
   exact h.system.transitive _ (a j,p n+1)
     (h.nested _ hi.1 _ (ha j hj) (hf i hi.2.1 j hji) n) (he j hj)
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# One tail for all finite cross-height exclusions
+## One tail for all finite cross-height exclusions
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j : Point δ} {E Q T S A C D H : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {g : Point δ → Point δ}
-  {n m r d : ℕ} {p : ℕ → ℕ} {P : ℕ → Set (Point δ)}
-  {x : ℕ → Point δ} {L : Ideal (ULift.{u} ℕ)} {Z : Set ℕ}
-  {W : Ideal (Point δ × ℕ)} {y : Point δ × ℕ} {X : Set (Point δ)}
-  {z : Point δ → ℕ → Point δ × ℕ}
-  {l t : Point δ} {a : ℕ → Point δ} {r' : Point δ × ℕ}
 /-- High inputs are from the full ambient C. Only the upper caps
 are required to be the nested pure ones. No order assumption on
 the two station indices is made. -/
@@ -140,25 +106,10 @@ theorem PeakGeneratorGrid.separate (h : PeakGeneratorGrid k μ G H p)
   have hl' : j < a n m := ha n m hn j ⟨hj,l,hl,he⟩
   exact htj.not_ge ((hl'.trans (hs n ⟨m⟩)).trans (ht ⟨n⟩)).le
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Capture every low spectral label of a pure peak inside one cap
+## Capture every low spectral label of a pure peak inside one cap
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j : Point δ} {E Q T S A C D H : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {g : Point δ → Point δ}
-  {n m r d : ℕ} {p : ℕ → ℕ} {P : ℕ → Set (Point δ)}
-  {x : ℕ → Point δ} {L : Ideal (ULift.{u} ℕ)} {Z : Set ℕ}
-  {W : Ideal (Point δ × ℕ)} {y : Point δ × ℕ} {X : Set (Point δ)}
-  {z : Point δ → ℕ → Point δ × ℕ}
-  {l t : Point δ} {a : ℕ → Point δ} {r' : Point δ × ℕ}
 /-- A bounded spectral value of an original peak row is not merely
 numerically below some later cap. Its entire generator is contained
 in that cap, using the original range hypothesis and closure. -/
@@ -188,25 +139,10 @@ theorem PeakGeneratorGrid.low_contained (h : PeakGeneratorGrid k μ G H p)
   exact ⟨_,hz,fun hx => (hz.small_iff_not_eventually _).mp hx ha,
     (raw_height_iff hk hp hu (fun _ => p n) _).mpr ht⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Exclude entire higher-row spectra, not just coordinates
+## Exclude entire higher-row spectra, not just coordinates
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j : Point δ} {E Q T S A C D H : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {g : Point δ → Point δ}
-  {n m r d : ℕ} {p : ℕ → ℕ} {P : ℕ → Set (Point δ)}
-  {x : ℕ → Point δ} {L : Ideal (ULift.{u} ℕ)} {Z : Set ℕ}
-  {W : Ideal (Point δ × ℕ)} {y : Point δ × ℕ} {X : Set (Point δ)}
-  {z : Point δ → ℕ → Point δ × ℕ}
-  {l t : Point δ} {a : ℕ → Point δ} {r' : Point δ × ℕ}
 /-- The upper test can mix arbitrarily many source stations and any
 number of heights strictly above p(n). It need not be a graph. -/
 def pureAbove (C : Set (Point δ)) (t : Point δ) (d : ℕ) : Set (Point δ × ℕ) :=
@@ -232,25 +168,10 @@ theorem PeakSeparation.disjoint_spectrum (hs : PeakSeparation k G C H p t)
   exact W.subset_small ((hw.small_or_compl_small _).resolve_left hn)
     (fun _ hy hy' => hs.above hl hy' (he hy))
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# No ambient terminal label or even mixed high input can realize the same low value
+## No ambient terminal label or even mixed high input can realize the same low value
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j : Point δ} {E Q T S A C D H : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {g : Point δ → Point δ}
-  {n m r d : ℕ} {p : ℕ → ℕ} {P : ℕ → Set (Point δ)}
-  {x : ℕ → Point δ} {L : Ideal (ULift.{u} ℕ)} {Z : Set ℕ}
-  {W : Ideal (Point δ × ℕ)} {y : Point δ × ℕ} {X : Set (Point δ)}
-  {z : Point δ → ℕ → Point δ × ℕ}
-  {l t : Point δ} {a : ℕ → Point δ} {r' : Point δ × ℕ}
 /-- Terminal membership at a late point would force all of its
 sufficiently high finite entries back into this same cap. -/
 theorem PeakSeparation.not_terminal (hs : PeakSeparation k G C H p t)
@@ -301,25 +222,10 @@ theorem PeakSeparation.mixed (hs : PeakSeparation k G C H p t)
     exact hs.not_terminal h hk hp hw hl hj hjt n (he hy)
   exact hs.above (n := n) (y := (j,m)) hl ⟨hj,hjt,hm⟩ (he hy)
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Peak colours separate even when the two external cuts differ
+## Peak colours separate even when the two external cuts differ
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j : Point δ} {E Q T S A C D H : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {g : Point δ → Point δ}
-  {n m r d : ℕ} {p : ℕ → ℕ} {P : ℕ → Set (Point δ)}
-  {x : ℕ → Point δ} {L : Ideal (ULift.{u} ℕ)} {Z : Set ℕ}
-  {W : Ideal (Point δ × ℕ)} {y : Point δ × ℕ} {X : Set (Point δ)}
-  {z : Point δ → ℕ → Point δ × ℕ}
-  {l t : Point δ} {a : ℕ → Point δ} {r' : Point δ × ℕ}
 theorem PeakReadings.onsupport (h : PeakReadings k μ G H p i τ x) (n : ℕ) :
     OnSupport (pairedRow k (fun _ => p n)) H (finStep (k (x n)) (p n+1)) := by
   obtain ⟨U,hU⟩ := prefix_cut_exists h.limit

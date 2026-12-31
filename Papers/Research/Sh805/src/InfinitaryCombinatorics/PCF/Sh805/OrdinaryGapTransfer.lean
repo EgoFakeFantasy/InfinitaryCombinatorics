@@ -8,12 +8,12 @@ namespace InfinitaryCombinatorics.PCF
 open Cardinal Set PcfProject
 universe u
 
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j t : Point δ} {E Q T X C : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {n m : ℕ} {e : ℕ → Point δ} {M : ℕ → Point δ → Prop} {v : ℕ → Point δ → ℕ}
-  {β c : ℕ → Cardinal.{u}} {s : ℕ → ℕ} {L : Set ℕ} {A : Set (Point δ)}
-  {D : Set (Iio i)} {a d : ℕ} {S : Set (Point δ)}
+variable {δ μ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
+
+section
+
+variable {i j : Point δ} {T : Set (Point δ)} {n m : ℕ} {e : ℕ → Point δ}
+  {c : ℕ → Cardinal.{u}} {A : Set (Point δ)} {a : ℕ}
 
 theorem StrictBlockLadder.strict_pp (p : StrictBlockLadder k T i a e c) :
     omegaStep (omegaStep (k i)) < pseudopower (k i) :=
@@ -25,22 +25,9 @@ theorem StrictBlockLadder.full (p : StrictBlockLadder k T i a e c) :
   obtain ⟨n,rfl⟩ := Nat.exists_eq_add_of_le hm
   exact ⟨c (n+1),(p.late n).2,p.actual (n+1),(p.late n).1⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# A strict stationary two-block obstruction to the terminal transfer
+## A strict stationary two-block obstruction to the terminal transfer
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j t : Point δ} {E Q T X C : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {n m : ℕ} {e : ℕ → Point δ} {M : ℕ → Point δ → Prop} {v : ℕ → Point δ → ℕ}
-  {β c : ℕ → Cardinal.{u}} {s : ℕ → ℕ} {L : Set ℕ} {A : Set (Point δ)}
-  {D : Set (Iio i)} {a d : ℕ} {S : Set (Point δ)}
 
 /-- Ordinary pp, strictly above the second omega block, on a
 stationary set of cuts of countable cofinality. -/
@@ -77,20 +64,16 @@ theorem FiniteRowClub.omega_of_countable_two_block_cap (hf : FiniteRowClub k μ)
     stationary_meets_club (hf.stationary_strict_pp hm hd hu hk hb hg hc he hw hn) hA
   exact ht.not_ge (hcap _ ha hi hs hcf)
 
-end InfinitaryCombinatorics.PCF
+end
 
 /-!
-# Reading a whole late ladder across the first actual gap
+## Reading a whole late ladder across the first actual gap
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
+section
 
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i t : Point δ} {A T C S : Set (Point δ)} {U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a n : ℕ}
-  {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}}
+variable {i t : Point δ} {A T C S : Set (Point δ)} {U : Ideal (Point δ)}
+  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a n : ℕ} {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}}
   {Y : Type u} {K : Ideal Y} {r : Y → ℕ}
 
 /-- The first available base beyond the source omega block.
@@ -135,21 +118,9 @@ theorem FirstGapLadder.strict_gap (p : FirstGapLadder k μ S i t a e c) :
     omegaStep (k t) < pseudopower (k i) :=
   (Order.lt_succ _).trans_le (p.large.trans (p.width 0).2)
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Stationary gap ladders on any prescribed stationary trace
+## Stationary gap ladders on any prescribed stationary trace
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i t : Point δ} {A T C S : Set (Point δ)} {U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a n : ℕ}
-  {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}}
-  {Y : Type u} {K : Ideal Y} {r : Y → ℕ}
 
 /-- The same cut has countable cofinality and the ordinary-width
 representations for the terminal and every late row. -/
@@ -184,21 +155,9 @@ theorem FiniteRowClub.stationary_first_gap (hf : FiniteRowClub k μ)
     hm.isSuccLimit.succ_lt (hob t),p.first_gap h inter_subset_right inter_subset_left
       ⟨ht,fun x hx => le_of_not_gt (hmin x hx)⟩⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# The tight endpoint pins every late address to the same omega block
+## The tight endpoint pins every late address to the same omega block
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i t : Point δ} {A T C S : Set (Point δ)} {U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a n : ℕ}
-  {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}}
-  {Y : Type u} {K : Ideal Y} {r : Y → ℕ}
 
 theorem FirstGapLadder.tight (p : FirstGapLadder k μ S i t a e c)
     (hcap : pseudopower (k i) ≤ horizontalRow k 0 t) :
@@ -229,21 +188,9 @@ theorem FirstGapLadder.same_block (p : FirstGapLadder k μ S i t a e c)
   exact ⟨hlo,s,hst,hv',(congrArg Order.succ (le_antisymm (omegaStep_le hst' hsing)
     (omegaStep_monotone (hg.monotone hst)))).trans he.symm⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# The exact late-height product at the first gap
+## The exact late-height product at the first gap
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i t : Point δ} {A T C S : Set (Point δ)} {U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a n : ℕ}
-  {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}}
-  {Y : Type u} {K : Ideal Y} {r : Y → ℕ}
 
 theorem StationRowLadder.slot_extension {M : ℕ → Point δ → Prop}
     {v : ℕ → Point δ → ℕ} (p : StationRowLadder k S i M v e c)
@@ -282,21 +229,9 @@ theorem FirstGapLadder.height_product (p : FirstGapLadder k μ S i t a e c)
     (((finStep_strictMono (k t)).monotone (Nat.succ_le_succ
       (hy.trans ((Nat.le_succ _).trans (Nat.le_add_left _ a))))).trans (p.lower (r y+1)))
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Two true iterated products at the tight gap, calculated independently
+## Two true iterated products at the tight gap, calculated independently
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i t : Point δ} {A T C S : Set (Point δ)} {U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a n : ℕ}
-  {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}}
-  {Y : Type u} {K : Ideal Y} {r : Y → ℕ}
 
 /-- The two orders can have unrelated proper inner ideals extending
 the indicated tails. We calculate both tcf's rather than identify
@@ -337,21 +272,9 @@ theorem FirstGapLadder.two_orders (p : FirstGapLadder k μ S i t a e c)
     tcf_sumIdeal (a := horizontalRow k 0) (b := fun j y => finStep (k j) (a+r y+2))
       hu hL hreg hh hc0 hl (p.toStationRowLadder.slot_extension hk hu hle 0)⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Ordinary pp and the first available base in the original sequence
+## Ordinary pp and the first available base in the original sequence
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i t : Point δ} {A T C S : Set (Point δ)} {U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a n : ℕ}
-  {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}}
-  {Y : Type u} {K : Ideal Y} {r : Y → ℕ}
 
 /-- At every cut in the stationary conclusion, either even the first
 available terminal value is exceeded, or the actual ladder reads that
@@ -398,5 +321,7 @@ theorem FiniteRowClub.omega_of_ordinary_gap (hf : FiniteRowClub k μ)
   obtain ⟨_,hs⟩ := hf.stationary_first_gap hm hd hu hk hb hg hc he hw hn hS
   obtain ⟨i,⟨_,hi,hsi,hcf,t,_,_,_,p⟩,ha⟩ := stationary_meets_club hs hA
   exact p.strict_gap.not_ge (hgap i ha hi hsi hcf t p.later p.first)
+
+end
 
 end InfinitaryCombinatorics.PCF

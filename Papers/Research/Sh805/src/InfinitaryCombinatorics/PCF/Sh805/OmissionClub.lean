@@ -14,12 +14,10 @@ namespace InfinitaryCombinatorics.PCF
 open Cardinal Set PcfProject
 universe u
 
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i : Point δ} {C E T : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {d e : ℕ} {D : Set (Point δ)}
-  {P : ℕ → Set (Point δ)} {r : ℕ → ℕ}
-
-  {f : ℕ → ℕ} {l : Point δ} {A R : Set (Point δ)}
+variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}} {i : Point δ}
+  {C E T : Set (Point δ)} {U : Ideal (Point δ)} {B : Cardinal.{u} → Set (Point δ × ℕ)}
+  {d : ℕ} {D : Set (Point δ)} {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ} {l : Point δ}
+  {A R : Set (Point δ)}
 
 /-- Actual missing label at a tail law; the support is supplied separately. -/
 structure TerminalDefect (k : Point δ → Cardinal.{u}) (μ : Cardinal.{u})
@@ -59,26 +57,13 @@ theorem CutLaw.omission (h : CutLaw D i U)
     (h.finalSeg l hl)) (fun j hj => ⟨hj.1.1.1,hj.2,?_⟩)
   exact fun hlj => hn (hB.transitive _ (j,0) hj.1.2 hlj)
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Omissions which cannot be discarded by club thinning
+## Omissions which cannot be discarded by club thinning
 
 The marker, system and containing trace are fixed before the
 test club. The witnessing tail law, its cut and the missing
 label may depend on that club.
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i : Point δ} {C E T : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {d e : ℕ} {D : Set (Point δ)}
-  {P : ℕ → Set (Point δ)} {r : ℕ → ℕ}
-
-  {f : ℕ → ℕ} {l : Point δ} {A R : Set (Point δ)}
 
 def PersistentOmission (k : Point δ → Cardinal.{u}) (μ : Cardinal.{u})
     (B : Cardinal.{u} → Set (Point δ × ℕ)) (D : Set (Point δ))
@@ -106,26 +91,13 @@ theorem PersistentOmission.stationary (h : PersistentOmission k μ B D l)
   by_contra hn
   exact hu.ultra.1.not_eventually_of_forall_not (fun j hj => hn ⟨j,hj.1⟩) hu.sites
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Normal thinning for the full family of terminal omissions
+## Normal thinning for the full family of terminal omissions
 
 A separate club may exclude witnesses at each nonpersistent
 marker. Their diagonal intersection suffices: the law at i
 contains every final segment below i.
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i : Point δ} {C E T : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {d e : ℕ} {D : Set (Point δ)}
-  {P : ℕ → Set (Point δ)} {r : ℕ → ℕ}
-
-  {f : ℕ → ℕ} {l : Point δ} {A R : Set (Point δ)}
 
 theorem simultaneous_omissions (hd : δ.IsRegular) (hu : ℵ₀ < δ) (hD : IsClub D)
     (k : Point δ → Cardinal.{u}) (μ : Cardinal.{u})
@@ -153,27 +125,14 @@ theorem simultaneous_omissions (hd : δ.IsRegular) (hu : ℵ₀ < δ) (hD : IsCl
   exact U.eventually_mono (U.eventually_and hU.sites (hU.finalSeg l hl)) fun j hj =>
     ⟨⟨hj.1.1.1,diagonalInter_mem hj.1.1.2 hj.2⟩,hj.1.2⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# A stationary family of robust marked traces
+## A stationary family of robust marked traces
 
 A countable choice of levels is made on the markers, not on the
 support of an ultrafilter. Thus a single level works for stationarily
 many persistent markers *and* for every later test on all of each
 marked trace.
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i : Point δ} {C E T : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {d e : ℕ} {D : Set (Point δ)}
-  {P : ℕ → Set (Point δ)} {r : ℕ → ℕ}
-
-  {f : ℕ → ℕ} {l : Point δ} {A R : Set (Point δ)}
 
 def MarkedTrace (k : Point δ → Cardinal.{u}) (μ : Cardinal.{u})
     (B : Cardinal.{u} → Set (Point δ × ℕ)) (D : Set (Point δ))
@@ -211,26 +170,13 @@ theorem ReceiverData.marked (h : ReceiverData k μ C D B P r f)
     fun _ hj => h.tests.omission h.levels.mono hlp hj,
     fun _ ha => hp.laws h0 hp' h.system ha⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Lower test on a cofinal plateau
+## Lower test on a cofinal plateau
 
 Use a further refinement only to get another actual law on the
 earlier club. Its ultrafilter need not equal the original one.
 No step identifies the generator systems of two refinements.
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i : Point δ} {C E T : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {d e : ℕ} {D : Set (Point δ)}
-  {P : ℕ → Set (Point δ)} {r : ℕ → ℕ}
-
-  {f : ℕ → ℕ} {l : Point δ} {A R : Set (Point δ)}
 
 theorem TracePlateau.at_limit (h : TracePlateau k μ B E d)
     (hm : μ.IsSingular) (hu : ℵ₀ < δ) (hk : ∀ j, δ < k j)
@@ -256,26 +202,13 @@ theorem TailJumpSystem.realized (h : TailJumpSystem k E i d) :
   obtain ⟨V,hv,he⟩ := exists_ultrafilterDual_ideal_extending _ ha.proper
   exact ⟨V,hA V hv he⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# A dominant missing value on a whole prefix
+## A dominant missing value on a whole prefix
 
 The comparison is with *all* terminal laws on an ambient prefix,
 including bounded pieces. The law realizing the maximum is an
 original tail law on the smaller club.
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i : Point δ} {C E T : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {d e : ℕ} {D : Set (Point δ)}
-  {P : ℕ → Set (Point δ)} {r : ℕ → ℕ}
-
-  {f : ℕ → ℕ} {l : Point δ} {A R : Set (Point δ)}
 
 theorem ReceiverData.top_jump (h : ReceiverData k μ C D B P r f)
     (hm : μ.IsSingular) (hu : ℵ₀ < δ) (hk : ∀ j, δ < k j) (hb : ∀ j, k j < μ)
@@ -291,26 +224,13 @@ theorem ReceiverData.top_jump (h : ReceiverData k μ C D B P r f)
   obtain ⟨W,hw,σ,hσ,hvσ⟩ := (hd d le_rfl).realized
   exact hσ.trans_le (hmax.2 σ ((hw.enlarge ((h.levels.below _).trans hC)).on_prefix hvσ))
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Eliminate nonpersistent markers on a single club
+## Eliminate nonpersistent markers on a single club
 
 If the persistent markers are nonstationary, diagonal thinning gives
 an ambient club on which every missing value captures the entire
 earlier prefix. A nested refinement supplies the strict two-block gap.
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i : Point δ} {C E T : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {d e : ℕ} {D : Set (Point δ)}
-  {P : ℕ → Set (Point δ)} {r : ℕ → ℕ}
-
-  {f : ℕ → ℕ} {l : Point δ} {A R : Set (Point δ)}
 
 def DominantTrace (k : Point δ → Cardinal.{u}) (μ : Cardinal.{u})
     (B : Cardinal.{u} → Set (Point δ × ℕ)) (E R : Set (Point δ)) : Prop :=
@@ -350,26 +270,13 @@ theorem FiniteRowClub.dominant_of_nonstationary (hf : FiniteRowClub k μ)
   exact ⟨cover,top,h.top_jump hm hu hk hb hg hc hF hi.1 hi.2
     (hU.enlarge inter_subset_left) ht top⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Interleaving prefix maxima and ambient factors
+## Interleaving prefix maxima and ambient factors
 
 Uniqueness at a cut lets one close below a single function.
 The resulting separation is uniform in the witnessing ultrafilters
 and surviving subtraces.
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i : Point δ} {C E T : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {d e : ℕ} {D : Set (Point δ)}
-  {P : ℕ → Set (Point δ)} {r : ℕ → ℕ}
-
-  {f : ℕ → ℕ} {l : Point δ} {A R : Set (Point δ)}
 
 def SeparatedDefects (k : Point δ → Cardinal.{u}) (μ : Cardinal.{u})
     (R : Set (Point δ)) : Prop :=
@@ -395,26 +302,13 @@ theorem DominantTrace.separate (h : DominantTrace k μ B E R)
   exact fun i U τ hU ht j hj hlt =>
     (hbound i U τ (hU.enlarge inter_subset_left) ht).trans (hg (hcl j hj.2 i hlt))
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Club-persistent omissions or interleaved prefix maxima
+## Club-persistent omissions or interleaved prefix maxima
 
 A necessary alternative for a failure of Gitik–Schindler–Shelah,
 Sh:805 Theorem 2.7. Both conclusions concern the original terminal
 row and genuine missing labels. Neither is ruled out here.
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i : Point δ} {C E T : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {d e : ℕ} {D : Set (Point δ)}
-  {P : ℕ → Set (Point δ)} {r : ℕ → ℕ}
-
-  {f : ℕ → ℕ} {l : Point δ} {A R : Set (Point δ)}
 
 theorem FiniteRowClub.omissions_or_tops (hf : FiniteRowClub k μ)
     (hm : μ.IsSingular) (hd : δ.IsRegular) (hu : ℵ₀ < δ)

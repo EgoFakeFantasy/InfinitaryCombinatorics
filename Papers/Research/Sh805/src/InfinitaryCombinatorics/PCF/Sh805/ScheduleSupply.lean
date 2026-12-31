@@ -9,7 +9,13 @@ namespace InfinitaryCombinatorics.PCF
 open Cardinal Set PcfProject
 universe u
 
-variable {A X Y J : Type u} {a : A → Cardinal.{u}} {B : Cardinal.{u} → Set A}
+section
+
+variable {A X : Type u}
+
+section
+
+variable {Y J : Type u} {a : A → Cardinal.{u}} {B : Cardinal.{u} → Set A}
   {κ τ : Cardinal.{u}} {D : Ideal X} {U : Ideal Y} {V : X → Ideal A} {x : X} {i : A}
   {Z : Set X} {e : Y → X} {F : J → X → Ideal A} {R : J → Set X} {b : J → Cardinal.{u}}
 
@@ -38,19 +44,9 @@ theorem gateSignal.ultra (hu : ∀ x, (V x).IsUltrafilterDual)
 
 end
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Positive tests at every input without changing the chosen sum
+## Positive tests at every input without changing the chosen sum
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {A X Y J : Type u} {a : A → Cardinal.{u}} {B : Cardinal.{u} → Set A}
-  {κ τ : Cardinal.{u}} {D : Ideal X} {U : Ideal Y} {V : X → Ideal A} {x : X} {i : A}
-  {Z : Set X} {e : Y → X} {F : J → X → Ideal A} {R : J → Set X} {b : J → Cardinal.{u}}
 
 theorem gateSignal.positive
     (hi : i ∈ B τ) (hh : ∀ x ∈ Z, (V x).Eventually (· ∈ (B τ))) (x : X) :
@@ -75,19 +71,9 @@ theorem gateSignal.restrict_sum (D : Ideal X) (V : X → Ideal A)
   rw [gateSignal.eq_of_mem hx.2]
   exact hx.1
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# The exact high reading forces recovery of the original law
+## The exact high reading forces recovery of the original law
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {A X Y J : Type u} {a : A → Cardinal.{u}} {B : Cardinal.{u} → Set A}
-  {κ τ : Cardinal.{u}} {D : Ideal X} {U : Ideal Y} {V : X → Ideal A} {x : X} {i : A}
-  {Z : Set X} {e : Y → X} {F : J → X → Ideal A} {R : J → Set X} {b : J → Cardinal.{u}}
 
 theorem gateSignal.recover (hr : ∀ t, (a t).IsRegular) (hp : ∀ t, #A < a t)
     (hB : JechSystem a B) (hu : ∀ x, (V x).IsUltrafilterDual)
@@ -115,19 +101,9 @@ theorem gateSignal.recover (hr : ∀ t, (a t).IsRegular) (hp : ∀ t, #A < a t)
     rfl
   exact he ▸ ht
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Saturating a full-width collection of positive tests
+## Saturating a full-width collection of positive tests
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {A X Y J : Type u} {a : A → Cardinal.{u}} {B : Cardinal.{u} → Set A}
-  {κ τ : Cardinal.{u}} {D : Ideal X} {U : Ideal Y} {V : X → Ideal A} {x : X} {i : A}
-  {Z : Set X} {e : Y → X} {F : J → X → Ideal A} {R : J → Set X} {b : J → Cardinal.{u}}
 
 theorem JointPositive.compress (hk : ℵ₀ ≤ κ) (hj : #J ≤ κ) (ha : #A ≤ κ)
     (hr : ∀ t, (a t).IsRegular) (hp : ∀ t, κ < a t) (hB : JechSystem a B)
@@ -156,19 +132,9 @@ theorem JointPositive.compress (hk : ℵ₀ ≤ κ) (hj : #J ≤ κ) (ha : #A �
     hu (fun j x => (F j x).eventually_of_forall fun _ => trivial) hg hl l₀
   exact ⟨Y,e,U,hY,hU,h⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Full-width localization of unrestricted readings plus prescribed large sets
+## Full-width localization of unrestricted readings plus prescribed large sets
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {A X Y J : Type u} {a : A → Cardinal.{u}} {B : Cardinal.{u} → Set A}
-  {κ τ : Cardinal.{u}} {D : Ideal X} {U : Ideal Y} {V : X → Ideal A} {x : X} {i : A}
-  {Z : Set X} {e : Y → X} {F : J → X → Ideal A} {R : J → Set X} {b : J → Cardinal.{u}}
 
 /-- The large sets are arbitrary additional demands on the same indices.
 The low marker need only exist in the relevant positive generator. -/
@@ -197,19 +163,17 @@ theorem joint_signal_lift (hk : ℵ₀ ≤ κ) (hj : #J ≤ κ) (ha : #A ≤ κ)
   obtain ⟨hz,hh⟩ := gateSignal.recover (e := e) (Z := Z j) hr hprog hB (hu j) hU (hl j) (h j)
   exact ⟨U.eventually_mono hz fun _ hy => hy.1,hh⟩
 
-end InfinitaryCombinatorics.PCF
+end
 
 /-!
-# Low-coordinate markers at a true sum reading
+## Low-coordinate markers at a true sum reading
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
+section
 
-variable {A X I J : Type u} {a : A → Cardinal.{u}} {B : Cardinal.{u} → Set A}
-  {κ τ : Cardinal.{u}} {D : Ideal X} {V : X → Ideal I} {p : J → I → A}
-  {R : J → Set X} {b : J → Cardinal.{u}}
+variable {I J : Type u} {a : A → Cardinal.{u}} {B : Cardinal.{u} → Set A}
+  {κ τ : Cardinal.{u}} {D : Ideal X} {V : X → Ideal I} {p : J → I → A} {R : J → Set X}
+  {b : J → Cardinal.{u}}
 
 theorem JechSystem.marker (h : JechSystem a B)
     (hr : ∀ t, (a t).IsRegular) (hp : ∀ t, #A < a t)
@@ -227,19 +191,9 @@ theorem readout_sum (hr : ∀ t, (a t).IsRegular) (hi : ∀ t, #I < a t)
       HasTrueCofinality (frame (a ∘ r) (D.fubini V)) (length τ) :=
   readout_tcf_iff r hr hi (hD.fubini V hu) τ
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# One small sum for every requested product and every marked event
+## One small sum for every requested product and every marked event
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {A X I J : Type u} {a : A → Cardinal.{u}} {B : Cardinal.{u} → Set A}
-  {κ τ : Cardinal.{u}} {D : Ideal X} {V : X → Ideal I} {p : J → I → A}
-  {R : J → Set X} {b : J → Cardinal.{u}}
 
 theorem joint_law_sample (hk : ℵ₀ ≤ κ) (hj : #J ≤ κ) (ha : #A ≤ κ)
     (hi : #I ≤ κ) (hr : ∀ t, (a t).IsRegular) (hp : ∀ t, κ < a t)
@@ -260,20 +214,19 @@ theorem joint_law_sample (hk : ℵ₀ ≤ κ) (hj : #J ≤ κ) (ha : #A ≤ κ)
   exact ⟨Y,e,U,hY,hU,fun j => ⟨(hs j).1,
     (readout_sum (V := fun y => V (e y)) hr hv hU (fun y => hu (e y)) (p j)).mp (hs j).2⟩⟩
 
-end InfinitaryCombinatorics.PCF
+end
+
+end
 
 /-!
-# Real sections through an arbitrary positive event over a fixed marginal
+## Real sections through an arbitrary positive event over a fixed marginal
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
+section
 
-variable {X Z Y A I J : Type u} {D : Ideal X} {L : Ideal Z}
-  {π : X → Z} {U : Ideal Y} {V : X → Ideal I}
-  {a : A → Cardinal.{u}} {B : Cardinal.{u} → Set A}
-  {κ : Cardinal.{u}} {p : J → I → A} {R : J → Set X} {b : J → Cardinal.{u}}
+variable {X Z Y A I J : Type u} {D : Ideal X} {L : Ideal Z} {π : X → Z} {U : Ideal Y}
+  {V : X → Ideal I} {a : A → Cardinal.{u}} {B : Cardinal.{u} → Set A} {κ : Cardinal.{u}}
+  {p : J → I → A} {R : J → Set X} {b : J → Cardinal.{u}}
 
 abbrev LawSection (L : Ideal Z) (π : X → Z) :=
   {f : Z → X // L.Eventually (fun z => π (f z) = z)}
@@ -295,20 +248,9 @@ theorem LawSection.hit (hD : D.IsUltrafilterDual) (π : X → Z) {S : X → Prop
   exact ⟨⟨f, (D.pushforward π).eventually_mono ht fun z h => (hm z h).1⟩,
     (D.pushforward π).eventually_mono ht fun z h => (hm z h).2⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Express a large law by small sections with identical first marginal
+## Express a large law by small sections with identical first marginal
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {X Z Y A I J : Type u} {D : Ideal X} {L : Ideal Z}
-  {π : X → Z} {U : Ideal Y} {V : X → Ideal I}
-  {a : A → Cardinal.{u}} {B : Cardinal.{u} → Set A}
-  {κ : Cardinal.{u}} {p : J → I → A} {R : J → Set X} {b : J → Cardinal.{u}}
 
 theorem LawSection.lift (hD : D.IsUltrafilterDual) (π : X → Z) :
     ∃ K : Ideal (LawSection (D.pushforward π) π), K.IsUltrafilterDual ∧
@@ -326,20 +268,9 @@ theorem LawSection.lift (hD : D.IsUltrafilterDual) (π : X → Z) :
   obtain ⟨K,hK,_,hk⟩ := sumDemand.lift hu hD hl
   exact ⟨K,hK,hk⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Every small sum of sections preserves the entire marginal
+## Every small sum of sections preserves the entire marginal
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {X Z Y A I J : Type u} {D : Ideal X} {L : Ideal Z}
-  {π : X → Z} {U : Ideal Y} {V : X → Ideal I}
-  {a : A → Cardinal.{u}} {B : Cardinal.{u} → Set A}
-  {κ : Cardinal.{u}} {p : J → I → A} {R : J → Set X} {b : J → Cardinal.{u}}
 
 def sectionProduct (U : Ideal Y) (L : Ideal Z) : Ideal (Y × Z) :=
   U.fubini fun y => L.pushforward (Prod.mk y)
@@ -366,20 +297,9 @@ theorem sectionProduct.exact (hU : U.IsUltrafilterDual) (f : Y → LawSection L 
   intro z hz
   exact or_iff_not_imp_right.mpr fun he => not_not.mp he ▸ hz
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# One small law retains a full marginal together with all scheduled readings
+## One small law retains a full marginal together with all scheduled readings
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {X Z Y A I J : Type u} {D : Ideal X} {L : Ideal Z}
-  {π : X → Z} {U : Ideal Y} {V : X → Ideal I}
-  {a : A → Cardinal.{u}} {B : Cardinal.{u} → Set A}
-  {κ : Cardinal.{u}} {p : J → I → A} {R : J → Set X} {b : J → Cardinal.{u}}
 
 theorem joint_law_marginal (π : X → Z) (hz : #Z ≤ κ) (hk : ℵ₀ ≤ κ)
     (hj : #J ≤ κ) (ha : #A ≤ κ) (hi : #I ≤ κ)
@@ -412,21 +332,19 @@ theorem joint_law_marginal (π : X → Z) (hz : #Z ≤ κ) (hk : ℵ₀ ≤ κ)
   exact ⟨(Ideal.fubini_eventually_iff U (fun y => L.pushforward (Prod.mk y)) _).mpr
     (hy j).1,(hy j).2⟩
 
-end InfinitaryCombinatorics.PCF
+end
 
 /-!
-# Arbitrary original-coordinate schedules on a prescribed club law
+## Arbitrary original-coordinate schedules on a prescribed club law
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
+section
 
-variable {δ μ τ : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {C E S T : Set (Point δ)} {V : Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {d a n : ℕ} {P : Point δ → Set (Ideal (Point δ))} {K : Ideal (CutFiber P)}
-  {J Y : Type u} {r : Point δ → ℕ} {H : J → Point δ → ℕ}
-  {D : Ideal Y} {e : Y → CutFiber P} {ν : J → Cardinal.{u}}
+variable {δ μ τ : Cardinal.{u}} {k b : Point δ → Cardinal.{u}} {C E : Set (Point δ)}
+  {V : Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)} {d a n : ℕ}
+  {P : Point δ → Set (Ideal (Point δ))} {K : Ideal (CutFiber P)} {J Y : Type u}
+  {r : Point δ → ℕ} {H : J → Point δ → ℕ} {D : Ideal Y} {e : Y → CutFiber P}
+  {ν : J → Cardinal.{u}}
 
 noncomputable section
 
@@ -440,21 +358,9 @@ theorem CutRowData.scheduled (h : CutRowData k μ G C) (r : Point δ → ℕ) :
   ⟨fun j => rowArray_regular h.aleph (j,r j),
     fun j => (h.size j).trans (base_lt_horizontalRow k (r j) j)⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# A moving-row read at the top strictly dominates every real coordinate
+## A moving-row read at the top strictly dominates every real coordinate
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {C E S T : Set (Point δ)} {V : Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {d a n : ℕ} {P : Point δ → Set (Ideal (Point δ))} {K : Ideal (CutFiber P)}
-  {J Y : Type u} {r : Point δ → ℕ} {H : J → Point δ → ℕ}
-  {D : Ideal Y} {e : Y → CutFiber P} {ν : J → Cardinal.{u}}
 
 theorem CutRowData.scheduled_above (h : CutRowData k μ G C)
     (hd : δ.IsRegular) (he : ∀ ξ < μ, ∃ i, ξ < k i)
@@ -473,21 +379,9 @@ theorem CutRowData.scheduled_above (h : CutRowData k μ G C)
   exact hle.not_gt ((hj.trans_le (h.strict.monotone hl)).trans
     (base_lt_horizontalRow k (r l) l))
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Localize one chosen source simultaneously for all moving slots
+## Localize one chosen source simultaneously for all moving slots
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {C E S T : Set (Point δ)} {V : Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {d a n : ℕ} {P : Point δ → Set (Ideal (Point δ))} {K : Ideal (CutFiber P)}
-  {J Y : Type u} {r : Point δ → ℕ} {H : J → Point δ → ℕ}
-  {D : Ideal Y} {e : Y → CutFiber P} {ν : J → Cardinal.{u}}
 
 theorem ClubReservoir.sample (w : ClubReservoir E P)
     (h : CutRowData k μ G C) (hd : δ.IsRegular) (q : TracePlateau k μ G E d)
@@ -511,21 +405,9 @@ theorem ClubReservoir.sample (w : ClubReservoir E P)
   rw [hc]
   exact ht
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# One family of genuine local labels for the entire requested list
+## One family of genuine local labels for the entire requested list
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {C E S T : Set (Point δ)} {V : Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {d a n : ℕ} {P : Point δ → Set (Ideal (Point δ))} {K : Ideal (CutFiber P)}
-  {J Y : Type u} {r : Point δ → ℕ} {H : J → Point δ → ℕ}
-  {D : Ideal Y} {e : Y → CutFiber P} {ν : J → Cardinal.{u}}
 
 theorem CutRowData.sample_labels (h : CutRowData k μ G C)
     (w : ClubPressure E P) (hY : #Y ≤ δ) (hD : D.IsUltrafilterDual)
@@ -543,21 +425,9 @@ theorem CutRowData.sample_labels (h : CutRowData k μ G C)
     (fun i => hY.trans_lt ((h.large i).trans (base_lt_horizontalRow k (H j i) i)))
     hw (hu j) hD (ht j)
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Two exact simultaneous readings at a fixed source
+## Two exact simultaneous readings at a fixed source
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {C E S T : Set (Point δ)} {V : Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {d a n : ℕ} {P : Point δ → Set (Ideal (Point δ))} {K : Ideal (CutFiber P)}
-  {J Y : Type u} {r : Point δ → ℕ} {H : J → Point δ → ℕ}
-  {D : Ideal Y} {e : Y → CutFiber P} {ν : J → Cardinal.{u}}
 
 structure CoupledRead (k : Point δ → Cardinal.{u}) (V : Ideal (Point δ)) (D : Ideal Y)
     (e : Y → CutFiber P) (r : Point δ → ℕ) (z : Y → Cardinal.{u}) : Prop where
@@ -590,21 +460,9 @@ theorem ClubReservoir.coupled (w : ClubReservoir E P)
     exact ⟨fun u => unique_tcf _ (hg j).2 u ▸ ht j,
       fun u => unique_tcf _ (ht j) u ▸ (hg j).2⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Marked source events and owner clubs on one small index
+## Marked source events and owner clubs on one small index
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {C E S T : Set (Point δ)} {V : Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {d a n : ℕ} {P : Point δ → Set (Ideal (Point δ))} {K : Ideal (CutFiber P)}
-  {J Y : Type u} {r : Point δ → ℕ} {H : J → Point δ → ℕ}
-  {D : Ideal Y} {e : Y → CutFiber P} {ν : J → Cardinal.{u}}
 
 theorem ClubReservoir.region (w : ClubReservoir E P)
     (h : CutRowData k μ G C) (hd : δ.IsRegular) (q : TracePlateau k μ G E d)
@@ -626,21 +484,9 @@ theorem ClubReservoir.region (w : ClubReservoir E P)
   have hb : (K.fubini CutFiber.law).Eventually (· ∈ (B j)) := hc.symm ▸ hB j
   exact K.eventually_and hm ((Ideal.fubini_eventually_iff K CutFiber.law _).mp hb)
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# One common small lift, including all original rows and every owner tail
+## One common small lift, including all original rows and every owner tail
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {C E S T : Set (Point δ)} {V : Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {d a n : ℕ} {P : Point δ → Set (Ideal (Point δ))} {K : Ideal (CutFiber P)}
-  {J Y : Type u} {r : Point δ → ℕ} {H : J → Point δ → ℕ}
-  {D : Ideal Y} {e : Y → CutFiber P} {ν : J → Cardinal.{u}}
 
 structure ScheduledLift (k : Point δ → Cardinal.{u}) (V : Ideal (Point δ))
     (H : J → Point δ → ℕ) (F B : J → Set (Point δ))
@@ -663,21 +509,9 @@ theorem CutRowData.row_codes (h : CutRowData k μ G C) :
   have hi : Function.Injective c := fun _ _ h' => congrArg ULift.down (f.injective h')
   exact ⟨c,Function.invFun c,Function.leftInverse_invFun hi⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Simultaneous compression for club, tail and arbitrary row tests
+## Simultaneous compression for club, tail and arbitrary row tests
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {C E S T : Set (Point δ)} {V : Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {d a n : ℕ} {P : Point δ → Set (Ideal (Point δ))} {K : Ideal (CutFiber P)}
-  {J Y : Type u} {r : Point δ → ℕ} {H : J → Point δ → ℕ}
-  {D : Ideal Y} {e : Y → CutFiber P} {ν : J → Cardinal.{u}}
 
 theorem ClubReservoir.schedules_over (w : ClubReservoir E P)
     (h : CutRowData k μ G C) (hd : δ.IsRegular) (q : TracePlateau k μ G E d)
@@ -713,5 +547,7 @@ theorem ClubReservoir.schedules_over (w : ClubReservoir E P)
   intro m
   have hm : R (.inr (c m)) = (fun _ => m) := funext fun _ => hg m
   exact hm ▸ (ht (.inr (c m))).2
+
+end
 
 end InfinitaryCombinatorics.PCF

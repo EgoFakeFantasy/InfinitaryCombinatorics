@@ -80,19 +80,15 @@ theorem prefix_translation {L : Type*} [LinearOrder L] {f g : ℕ → L}
   · omega
   exact extend n (by omega) (all _ (by omega))
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# A missing reading forces a stationary family of genuinely low scale cuts
+## A missing reading forces a stationary family of genuinely low scale cuts
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
+section
 
 open OrdinalProduct
-variable {I : Type u} {J K : Ideal I} {A k : I → Cardinal.{u}}
-  {χ τ ν : Cardinal.{u}} {s : Point τ → Section A} {z : Point τ} {g : I → Ordinal.{u}}
+variable {I : Type u} {J K : Ideal I} {A k : I → Cardinal.{u}} {χ τ ν : Cardinal.{u}}
+  {s : Point τ → Section A} {z : Point τ} {g : I → Ordinal.{u}}
 
 /-- The universal clause is about every proper cut of every already
 chosen scale. The stationary clause supplies actual cuts, so low
@@ -153,20 +149,17 @@ theorem forced_low_cuts [Infinite I] {n : ℕ}
   rintro z ⟨hz,g,he,ha⟩
   exact ⟨hz,g,he,ha,all_low s p z hz g he⟩
 
-end InfinitaryCombinatorics.PCF
+end
 
 /-!
-# Actual addresses of an eventually translated row sequence
+## Actual addresses of an eventually translated row sequence
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
+section
 
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i t : Point δ} {C S : Set (Point δ)} {U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a n : ℕ}
-  {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}}
+variable {δ μ : Cardinal.{u}} {k : Point δ → Cardinal.{u}} {i t : Point δ}
+  {C S : Set (Point δ)} {U : Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
+  {a n : ℕ} {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}}
 
 /-- A *single* original station s accounts for all sufficiently late
 values. Its finite offset d from t is independent of n and the law. -/
@@ -227,20 +220,9 @@ theorem FirstGapLadder.prefix_omission (p : FirstGapLadder k μ S i t a e c)
   exact hn (p.anchor h (d := d) (b := b) fun n h' =>
     (hcg n).symm.trans (hb _ (h'.trans (Nat.le_add_left _ _))))
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Unbounded forced stationary defects at every extension of the original ladder
+## Unbounded forced stationary defects at every extension of the original ladder
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i t : Point δ} {C S : Set (Point δ)} {U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a n : ℕ}
-  {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}}
 
 /-- The law U is arbitrary and is not changed after the missing
 cofinality has been found. The original Fréchet readings remain in c. -/
@@ -271,20 +253,9 @@ theorem FirstGapLadder.rigidity (p : FirstGapLadder k μ S i t a e c)
     (finStep_regular (h.aleph t) r) ((h.strict p.later).trans (lt_finStep_succ _ _))
     hl (p.actual (n+1)) (p.stable U hu he (n+1)) ho⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# First-gap alternatives for the unmodified Sh:805 inputs
+## First-gap alternatives for the unmodified Sh:805 inputs
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i t : Point δ} {C S : Set (Point δ)} {U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a n : ℕ}
-  {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}}
 
 theorem FiniteRowClub.stationary_scale_rigidity (hf : FiniteRowClub k μ)
     (hm : μ.IsSingular) (hd : δ.IsRegular) (hu : ℵ₀ < δ)
@@ -310,5 +281,7 @@ theorem FiniteRowClub.stationary_scale_rigidity (hf : FiniteRowClub k μ)
   exact ⟨strictLimitPoints_mono ht hi,hi',hik,hcf,t,e,c,hl,
     ⟨p.toStrictBlockLadder.monotone ht,p.later,p.first,p.address,p.lower,p.large⟩,
     hmsh,hsing,p.rigidity h hsing⟩
+
+end
 
 end InfinitaryCombinatorics.PCF

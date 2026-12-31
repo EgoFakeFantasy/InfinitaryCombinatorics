@@ -9,11 +9,10 @@ open Cardinal Set PcfProject
 universe u
 
 universe u₀
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j t : Point δ} {E Q T X C : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {n m : ℕ} {e : ℕ → Point δ} {M : ℕ → Point δ → Prop} {v : ℕ → Point δ → ℕ}
-  {β c : ℕ → Cardinal.{u}} {s : ℕ → ℕ} {L : Set ℕ} {J : Type u₀}
+variable {δ μ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}} {i j t : Point δ}
+  {E Q T X C : Set (Point δ)} {U : Ideal (Point δ)} {V : Point δ → Ideal (Point δ)}
+  {G : Cardinal.{u} → Set (Point δ × ℕ)} {n m : ℕ} {e : ℕ → Point δ} {M : ℕ → Point δ → Prop}
+  {v : ℕ → Point δ → ℕ} {β c : ℕ → Cardinal.{u}} {s : ℕ → ℕ} {L : Set ℕ}
 
 /-- The alternative values must be witnessed on ladders realizing
 every other requested test and capped coordinate at the same time. -/
@@ -41,22 +40,9 @@ theorem CutLaw.station_width (hU : CutLaw X i U) (h : CutRowData k μ G C)
   push Not at hx
   exact Or.inr hx
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Exactness or genuinely many fixed-row alternatives in a scheduled family
+## Exactness or genuinely many fixed-row alternatives in a scheduled family
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-universe u₀
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j t : Point δ} {E Q T X C : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {n m : ℕ} {e : ℕ → Point δ} {M : ℕ → Point δ → Prop} {v : ℕ → Point δ → ℕ}
-  {β c : ℕ → Cardinal.{u}} {s : ℕ → ℕ} {L : Set ℕ} {J : Type u₀}
 
 def StationAgreement (k : Point δ → Cardinal.{u}) (μ : Cardinal.{u}) (X : Set (Point δ))
     (i : Point δ) (M : ℕ → Point δ → Prop) (v : ℕ → Point δ → ℕ)
@@ -83,22 +69,9 @@ def stationAddresses (k : Point δ → Cardinal.{u}) (X : Set (Point δ)) (i : P
   {t | i < t ∧ omegaStep (k i) ≤ k t ∧ horizontalRow k 0 i < horizontalRow k m t ∧
     horizontalRow k m t ∈ stationLows k X i M v β (s m)}
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Legal addresses for lower terminal and positive row readings
+## Legal addresses for lower terminal and positive row readings
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-universe u₀
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j t : Point δ} {E Q T X C : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {n m : ℕ} {e : ℕ → Point δ} {M : ℕ → Point δ → Prop} {v : ℕ → Point δ → ℕ}
-  {β c : ℕ → Cardinal.{u}} {s : ℕ → ℕ} {L : Set ℕ} {J : Type u₀}
 
 theorem RecurrentPrefixTower.lower_address (q : RecurrentPrefixTower k μ G E Q T V b)
     (h : CutRowData k μ G C) (hd : DominantTrace k μ G E Q)
@@ -143,22 +116,9 @@ theorem RecurrentPrefixTower.lower_address (q : RecurrentPrefixTower k μ G E Q 
   exact Or.inr ⟨t,⟨h.strict.lt_iff_lt.mp ((lt_omegaStep _).trans_le hle),hle,
     by rw [ht]; exact hhi,ht.symm ▸ hex⟩,ht⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Genuine uncountable width above the entire local successor block
+## Genuine uncountable width above the entire local successor block
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-universe u₀
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j t : Point δ} {E Q T X C : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {n m : ℕ} {e : ℕ → Point δ} {M : ℕ → Point δ → Prop} {v : ℕ → Point δ → ℕ}
-  {β c : ℕ → Cardinal.{u}} {s : ℕ → ℕ} {L : Set ℕ} {J : Type u₀}
 
 /-- If a low row cannot be retained under joint thinning, its many
 alternative readings occur at actual, strictly shifted, original
@@ -187,22 +147,9 @@ theorem stationAddresses.bounded (hg : StrictMono k) (hb : β (s m) ≤ k t) :
   exact ((base_lt_horizontalRow k m j).trans hj.2.2.2.1).not_ge
     (hb.trans (hg.monotone he))
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# All actual low fixed-row readings on one ladder at every countable tower cut
+## All actual low fixed-row readings on one ladder at every countable tower cut
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-universe u₀
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j t : Point δ} {E Q T X C : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {n m : ℕ} {e : ℕ → Point δ} {M : ℕ → Point δ → Prop} {v : ℕ → Point δ → ℕ}
-  {β c : ℕ → Cardinal.{u}} {s : ℕ → ℕ} {L : Set ℕ} {J : Type u₀}
 
 /-- In particular at ambient length ω₁, keep every low fixed-row
 reading, not just a globally minimal missing one. All additional mixed
@@ -238,22 +185,9 @@ theorem StationAgreement.terminal (p : StationAgreement k μ X i M v β s)
   rw [ha,he _ hb] at ht
   exact ⟨e,c,p,ht⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Pin down the particular terminal reading or obtain uncountably many below it
+## Pin down the particular terminal reading or obtain uncountably many below it
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-universe u₀
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j t : Point δ} {E Q T X C : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {n m : ℕ} {e : ℕ → Point δ} {M : ℕ → Point δ → Prop} {v : ℕ → Point δ → ℕ}
-  {β c : ℕ → Cardinal.{u}} {s : ℕ → ℕ} {L : Set ℕ} {J : Type u₀}
 
 /-- Failure of exactness for just the terminal gives real width
 inside this one address gap, not merely width in some other row. -/

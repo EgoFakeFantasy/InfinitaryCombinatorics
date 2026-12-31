@@ -8,9 +8,11 @@ namespace InfinitaryCombinatorics.PCF
 open Cardinal Set PcfProject
 universe u
 
+section
+
 open OrdinalProduct
-variable {I : Type u} {J : Ideal I} {A : I → Cardinal.{u}} {τ : Cardinal.{u}}
-  {F : Section A} {g : I → Ordinal.{u}}
+variable {I : Type u} {J : Ideal I} {A : I → Cardinal.{u}} {τ : Cardinal.{u}} {F : Section A}
+  {g : I → Ordinal.{u}}
 
 theorem interval_tail (ht : τ.IsRegular) (x : Point τ) :
     ∃ f : Point τ → Point τ, StrictMono f ∧ ∀ y, y < f y ∧ x < f y := by
@@ -33,19 +35,9 @@ theorem IntervalScale.cof (h : IntervalScale J F g τ) (hj : J.IsProper)
   obtain ⟨ht,_,s,hi,_,he⟩ := h
   exact he.tcf hj ht hi (fun i => (hr i).aleph0_le)
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Lifting true cofinality to a specified ordinal endpoint
+## Lifting true cofinality to a specified ordinal endpoint
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-open OrdinalProduct
-variable {I : Type u} {J : Ideal I} {A : I → Cardinal.{u}} {τ : Cardinal.{u}}
-  {F : Section A} {g : I → Ordinal.{u}}
 
 /-- For each coordinate take a genuine cofinal map, then run those
 maps along one true product scale. -/
@@ -78,19 +70,9 @@ theorem target_sequence (hj : J.IsProper) (hr : ∀ i, (g i).cof.IsRegular)
   exact ⟨y,J.eventually_mono (J.eventually_and hd hy) fun i h =>
     (hf i h.1).trans_lt (hq i h.2)⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Realization inside the original factors above an arbitrary baseline
+## Realization inside the original factors above an arbitrary baseline
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-open OrdinalProduct
-variable {I : Type u} {J : Ideal I} {A : I → Cardinal.{u}} {τ : Cardinal.{u}}
-  {F : Section A} {g : I → Ordinal.{u}}
 
 /-- Exact cofinality of the open interval in the original product.
 This does not assert that the sequence is a prefix of a given scale. -/
@@ -127,33 +109,21 @@ theorem intervalScale_iff (hj : J.IsProper) (hr : ∀ i, (g i).cof.IsRegular)
   exact ⟨y,J.eventually_mono (J.eventually_and (hy.trans (hi (hbound y).1)) (hd y))
     fun _ h => h.1.trans_eq h.2.symm⟩
 
-end InfinitaryCombinatorics.PCF
+end
 
 /-!
-# All joint readings as actual cofinalities of original intervals
+## All joint readings as actual cofinalities of original intervals
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
+section
 
-variable {δ μ τ ν ρ σ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i t : Point δ} {C S : Set (Point δ)} {K U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a d : ℕ}
-  {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}} {L : Ideal (ULift.{u} ℕ)}
-  {V : ULift.{u} ℕ → Ideal (Point δ)}
-  {f : ℕ → Point δ} {b : ℕ → Cardinal.{u}} {m n R : ℕ}
-  {x : Point δ → ℕ → Point δ} {q : Point δ → Point δ}
-  {v : Point δ → ℕ → Point δ → Cardinal.{u}} {H : Point δ → Point δ → ℕ}
-  {h : Point δ → ℕ}
-  {M : Point δ → ℕ}
-  {g : Point δ → ℕ}
-  {P : Ideal (Point δ × ℕ)}
-  {y : ℕ → Point δ → Cardinal.{u}} {A : Point δ → ℕ}
-  {V' : Ideal (Point δ × ℕ)}
-  {Z : Point δ → ℕ → Point δ → Ordinal.{u}}
-  {D : Point δ → Cardinal.{u}} {B : Point δ → ℕ → Cardinal.{u}}
-  {R' : ℕ} {T : Set (Point δ)}
+variable {δ μ τ : Cardinal.{u}} {k : Point δ → Cardinal.{u}} {i t : Point δ}
+  {C S : Set (Point δ)} {K U : Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
+  {d : ℕ} {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}} {L : Ideal (ULift.{u} ℕ)}
+  {b : ℕ → Cardinal.{u}} {m n R : ℕ} {x : Point δ → ℕ → Point δ} {q : Point δ → Point δ}
+  {v : Point δ → ℕ → Point δ → Cardinal.{u}} {H : Point δ → Point δ → ℕ} {h g : Point δ → ℕ}
+  {P : Ideal (Point δ × ℕ)} {y : ℕ → Point δ → Cardinal.{u}} {A : Point δ → ℕ}
+  {Z : Point δ → ℕ → Point δ → Ordinal.{u}} {D : Point δ → Cardinal.{u}} {T : Set (Point δ)}
   {s : ∀ j, Point (D j) → Section (fun l => finStep (k l) (n+1))}
   {F : Section (fun l => finStep (k l) (n+1))}
 
@@ -182,35 +152,9 @@ theorem IntervalScale.extend {I : Type u} {A : I → Cardinal.{u}}
   letI := point_nonempty ht
   exact ⟨ht,h _ hu,s,fun _ _ hy => h _ (hi hy),fun x => h _ (hf x),he.mono h⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Strict order between the original interior endpoints
+## Strict order between the original interior endpoints
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν ρ σ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i t : Point δ} {C S : Set (Point δ)} {K U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a d : ℕ}
-  {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}} {L : Ideal (ULift.{u} ℕ)}
-  {V : ULift.{u} ℕ → Ideal (Point δ)}
-  {f : ℕ → Point δ} {b : ℕ → Cardinal.{u}} {m n R : ℕ}
-  {x : Point δ → ℕ → Point δ} {q : Point δ → Point δ}
-  {v : Point δ → ℕ → Point δ → Cardinal.{u}} {H : Point δ → Point δ → ℕ}
-  {h : Point δ → ℕ}
-  {M : Point δ → ℕ}
-  {g : Point δ → ℕ}
-  {P : Ideal (Point δ × ℕ)}
-  {y : ℕ → Point δ → Cardinal.{u}} {A : Point δ → ℕ}
-  {V' : Ideal (Point δ × ℕ)}
-  {Z : Point δ → ℕ → Point δ → Ordinal.{u}}
-  {D : Point δ → Cardinal.{u}} {B : Point δ → ℕ → Cardinal.{u}}
-  {R' : ℕ} {T : Set (Point δ)}
-  {s : ∀ j, Point (D j) → Section (fun l => finStep (k l) (n+1))}
-  {F : Section (fun l => finStep (k l) (n+1))}
 
 /-- A finite induction at one coordinate, not an intersection of all
 positive-slot events. -/
@@ -243,35 +187,9 @@ theorem OrderedCutAssembly.endpoints
   exact ⟨cut_band_lt (d := fun u => Z j u l) hstep hr ht.le,
     cut_band_lt (d := fun u => Z j u l) hstep ht le_rfl⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# The terminal and every late outer reading inside one original row
+## The terminal and every late outer reading inside one original row
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν ρ σ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i t : Point δ} {C S : Set (Point δ)} {K U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a d : ℕ}
-  {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}} {L : Ideal (ULift.{u} ℕ)}
-  {V : ULift.{u} ℕ → Ideal (Point δ)}
-  {f : ℕ → Point δ} {b : ℕ → Cardinal.{u}} {m n R : ℕ}
-  {x : Point δ → ℕ → Point δ} {q : Point δ → Point δ}
-  {v : Point δ → ℕ → Point δ → Cardinal.{u}} {H : Point δ → Point δ → ℕ}
-  {h : Point δ → ℕ}
-  {M : Point δ → ℕ}
-  {g : Point δ → ℕ}
-  {P : Ideal (Point δ × ℕ)}
-  {y : ℕ → Point δ → Cardinal.{u}} {A : Point δ → ℕ}
-  {V' : Ideal (Point δ × ℕ)}
-  {Z : Point δ → ℕ → Point δ → Ordinal.{u}}
-  {D : Point δ → Cardinal.{u}} {B : Point δ → ℕ → Cardinal.{u}}
-  {R' : ℕ} {T : Set (Point δ)}
-  {s : ∀ j, Point (D j) → Section (fun l => finStep (k l) (n+1))}
-  {F : Section (fun l => finStep (k l) (n+1))}
 
 /-- These are real interval scales in one original product. The
 late horizontal values and the terminal use the same sequence of
@@ -301,35 +219,11 @@ theorem OrderedCutAssembly.outer_intervals
   obtain ⟨h₀,h₁⟩ := w.data.normalized.actual p ha hj he
   exact ⟨step 0 _ h₀,fun r => step (d+r+1) _ (h₁ r)⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# A strict common interpolant below the terminal endpoint
+## A strict common interpolant below the terminal endpoint
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν ρ σ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i t : Point δ} {C S : Set (Point δ)} {K U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a d : ℕ}
-  {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}} {L : Ideal (ULift.{u} ℕ)}
-  {V : ULift.{u} ℕ → Ideal (Point δ)}
-  {f : ℕ → Point δ} {b : ℕ → Cardinal.{u}} {m n R : ℕ}
-  {x : Point δ → ℕ → Point δ} {q : Point δ → Point δ}
-  {v : Point δ → ℕ → Point δ → Cardinal.{u}} {H : Point δ → Point δ → ℕ}
-  {h : Point δ → ℕ}
-  {M : Point δ → ℕ}
-  {g : Point δ → ℕ}
-  {P : Ideal (Point δ × ℕ)}
-  {y : ℕ → Point δ → Cardinal.{u}} {A : Point δ → ℕ}
-  {V' : Ideal (Point δ × ℕ)}
-  {Z : Point δ → ℕ → Point δ → Ordinal.{u}}
-  {D : Point δ → Cardinal.{u}} {B : Point δ → ℕ → Cardinal.{u}}
-  {R' : ℕ} {T : Set (Point δ)}
-  {s : ∀ j, Point (D j) → Section (fun l => finStep (k l) (n+1))}
-  {F : Section (fun l => finStep (k l) (n+1))}
+section
 
 open OrdinalProduct
 
@@ -377,5 +271,9 @@ theorem OrderedCutAssembly.separator (w : OrderedCutAssembly k S i R e x Z H q s
   have hyb : LtMod U (b r.down) (sectionOrd y) := hl _ (hy'' r)
   exact hu.not_eventually_false (U.eventually_mono (U.eventually_and hr hyb)
     fun _ h => h.1.not_ge h.2.le)
+
+end
+
+end
 
 end InfinitaryCombinatorics.PCF

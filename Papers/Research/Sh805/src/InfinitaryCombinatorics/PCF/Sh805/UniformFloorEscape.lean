@@ -8,17 +8,13 @@ namespace InfinitaryCombinatorics.PCF
 open Cardinal Set PcfProject
 universe u
 
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j ε : Point δ} {C E T : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {d m n w : ℕ}
-  {S : ℕ → Set (Point δ)} {p q : ℕ → ℕ} {A R D X : Set (Point δ)} {γ : Cardinal.{u}}
+variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}} {i j : Point δ}
+  {C E T : Set (Point δ)} {U : Ideal (Point δ)} {B : Cardinal.{u} → Set (Point δ × ℕ)}
+  {d m n w : ℕ} {S : ℕ → Set (Point δ)} {p : ℕ → ℕ} {A R D : Set (Point δ)}
+  {γ : Cardinal.{u}} {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ} {V : Point δ → Ideal (Point δ)}
+  {b : Point δ → Cardinal.{u}} {g : Point δ → Point δ} {l : Point δ} {a : ℕ → ℕ} {N : ℕ}
+  {Y : Ideal (Point δ)} {M : ℕ → Ideal (Point δ)} {F : Set (Point δ)} {β : Point δ}
 
-  {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ} {V : Point δ → Ideal (Point δ)}
-  {b : Point δ → Cardinal.{u}} {g : Point δ → Point δ} {l : Point δ}
-
-  {a : ℕ → ℕ} {N : ℕ} {Y : Ideal (Point δ)} {M : ℕ → Ideal (Point δ)}
-  {b' : ℕ → Cardinal.{u}} {g' : ℕ → ℕ → Point δ} {A' : ℕ → Set (Point δ)}
-  {F : Set (Point δ)} {β : Point δ}
 def MissFloor (k : Point δ → Cardinal.{u}) (B : Cardinal.{u} → Set (Point δ × ℕ))
     (F : Set (Point δ)) (j : Point δ) : Prop :=
   ∀ t ∈ F, (j,0) ∉ B (horizontalRow k 0 t)
@@ -52,27 +48,10 @@ theorem MissFloor.rows (h : MissFloor k B F j) (hf : F.Finite)
   obtain ⟨m,hm⟩ := (hf.image a).bddAbove
   exact ⟨m,fun n hn t ht => ha t ht n ((hm (mem_image_of_mem a ht)).trans hn)⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# The next law must avoid the entire old address spectrum
+## The next law must avoid the entire old address spectrum
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j ε : Point δ} {C E T : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {d m n w : ℕ}
-  {S : ℕ → Set (Point δ)} {p q : ℕ → ℕ} {A R D X : Set (Point δ)} {γ : Cardinal.{u}}
-
-  {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ} {V : Point δ → Ideal (Point δ)}
-  {b : Point δ → Cardinal.{u}} {g : Point δ → Point δ} {l : Point δ}
-
-  {a : ℕ → ℕ} {N : ℕ} {Y : Ideal (Point δ)} {M : ℕ → Ideal (Point δ)}
-  {b' : ℕ → Cardinal.{u}} {g' : ℕ → ℕ → Point δ} {A' : ℕ → Set (Point δ)}
-  {F : Set (Point δ)} {β : Point δ}
 theorem FloorCover.mem_cap (h : FloorCover k B (terminalFloor k B R d) i τ F)
     (hk : ∀ j, ℵ₀ ≤ k j) (hp : ∀ j, #(Point δ) < k j)
     (hB : JechSystem (rowArray k) B) {x : Point δ × ℕ}
@@ -105,27 +84,10 @@ theorem FloorCover.terminal_cap (h : FloorCover k B C i τ F)
   exact ⟨s,hs,(hB.closed _).subset ⟨_,hz,fun hn => (hz.small_iff_not_eventually _).mp hn he,
     (readout_tcf_iff (fun x => (x,0)) (rowArray_regular hk) hf hD.ultra _).mpr hv⟩⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# One anchored law handles every sufficiently high row
+## One anchored law handles every sufficiently high row
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j ε : Point δ} {C E T : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {d m n w : ℕ}
-  {S : ℕ → Set (Point δ)} {p q : ℕ → ℕ} {A R D X : Set (Point δ)} {γ : Cardinal.{u}}
-
-  {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ} {V : Point δ → Ideal (Point δ)}
-  {b : Point δ → Cardinal.{u}} {g : Point δ → Point δ} {l : Point δ}
-
-  {a : ℕ → ℕ} {N : ℕ} {Y : Ideal (Point δ)} {M : ℕ → Ideal (Point δ)}
-  {b' : ℕ → Cardinal.{u}} {g' : ℕ → ℕ → Point δ} {A' : ℕ → Set (Point δ)}
-  {F : Set (Point δ)} {β : Point δ}
 structure FloorDeparture (k : Point δ → Cardinal.{u}) (B : Cardinal.{u} → Set (Point δ × ℕ))
     (R : Set (Point δ)) (i : Point δ) (τ : Cardinal.{u}) (d m : ℕ) (α : Point δ)
     (w : ℕ) (Y : Ideal (Point δ)) (t : Point δ) : Prop where
@@ -153,27 +115,10 @@ theorem FloorDeparture.no_earlier (h : FloorDeparture k B R i τ d m β w Y j)
       (show (s,n+1) ∈ addressSlab k B R i d from
         ⟨n,(max_le_iff.mp hn).1,s,rfl,h'⟩))⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Escape through the anchor is preserved by the same law, not just its terminal name
+## Escape through the anchor is preserved by the same law, not just its terminal name
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j ε : Point δ} {C E T : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {d m n w : ℕ}
-  {S : ℕ → Set (Point δ)} {p q : ℕ → ℕ} {A R D X : Set (Point δ)} {γ : Cardinal.{u}}
-
-  {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ} {V : Point δ → Ideal (Point δ)}
-  {b : Point δ → Cardinal.{u}} {g : Point δ → Point δ} {l : Point δ}
-
-  {a : ℕ → ℕ} {N : ℕ} {Y : Ideal (Point δ)} {M : ℕ → Ideal (Point δ)}
-  {b' : ℕ → Cardinal.{u}} {g' : ℕ → ℕ → Point δ} {A' : ℕ → Set (Point δ)}
-  {F : Set (Point δ)} {β : Point δ}
 theorem RowAnchor.depart (ha : RowAnchor μ B j Y)
     (hk : ∀ j, ℵ₀ ≤ k j) (hp : ∀ j, #(Point δ) < k j)
     (hw : ∀ j, pseudopower (omegaStep (k j)) = Order.succ (omegaStep (k j)))
@@ -199,27 +144,10 @@ theorem RowAnchor.depart (ha : RowAnchor μ B j Y)
   exact hb' _ (max_le_iff.mp hn).2 t ht (hB.transitive _ (s,n+1) he
     (ha.at_value hk hp hB hy.ultra hv'' (hl.trans hlt)))
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# The original large sets supply departures above every earlier floor and cardinal bound
+## The original large sets supply departures above every earlier floor and cardinal bound
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j ε : Point δ} {C E T : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {d m n w : ℕ}
-  {S : ℕ → Set (Point δ)} {p q : ℕ → ℕ} {A R D X : Set (Point δ)} {γ : Cardinal.{u}}
-
-  {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ} {V : Point δ → Ideal (Point δ)}
-  {b : Point δ → Cardinal.{u}} {g : Point δ → Point δ} {l : Point δ}
-
-  {a : ℕ → ℕ} {N : ℕ} {Y : Ideal (Point δ)} {M : ℕ → Ideal (Point δ)}
-  {b' : ℕ → Cardinal.{u}} {g' : ℕ → ℕ → Point δ} {A' : ℕ → Set (Point δ)}
-  {F : Set (Point δ)} {β : Point δ}
 theorem ExactPanel.escape_names (h : ExactPanel k μ B R i U τ V b)
     (hu : ℵ₀ < δ) (hk : ∀ j, δ < k j) (hc : ContinuousBelow k) (hg : StrictMono k)
     (he : ∀ ξ < μ, ∃ j, ξ < k j) (hU : U.IsUltrafilterDual)
@@ -264,28 +192,14 @@ theorem ExactPanel.departures (h : ExactPanel k μ B R i U τ V b)
   refine ⟨hj,w,ha.depart h0 hp hw hB ht.below hs hp' hv hF hm ?_ hb hy.bounds.2 hr⟩
   exact hc' ▸ h.value j
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# A strict sequence of fixed laws inside any prescribed large set
+## A strict sequence of fixed laws inside any prescribed large set
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
+section
 
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j ε : Point δ} {C E T : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {d m n w : ℕ}
-  {S : ℕ → Set (Point δ)} {p q : ℕ → ℕ} {A R D X : Set (Point δ)} {γ : Cardinal.{u}}
+variable {x : ℕ → Point δ}
 
-  {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ} {V : Point δ → Ideal (Point δ)}
-  {b : Point δ → Cardinal.{u}} {g : Point δ → Point δ} {l : Point δ}
-
-  {a : ℕ → ℕ} {N : ℕ} {Y : Ideal (Point δ)} {M : ℕ → Ideal (Point δ)}
-  {b' : ℕ → Cardinal.{u}} {g' : ℕ → ℕ → Point δ} {A' : ℕ → Set (Point δ)}
-  {F : Set (Point δ)} {β : Point δ}
-  {x : ℕ → Point δ}
 structure EscapeLine (k : Point δ → Cardinal.{u}) (B : Cardinal.{u} → Set (Point δ × ℕ))
     (R : Set (Point δ)) (i : Point δ) (τ : Cardinal.{u}) (α : Point δ)
     (V : Point δ → Ideal (Point δ)) (g : Point δ → Point δ)
@@ -330,28 +244,10 @@ theorem ExactPanel.line (h : ExactPanel k μ B R i U τ V b)
   intro m
   exact (hn m (s m)).2.2.2.1.symm.trans_lt (hn (m+1) (s (m+1))).2.2.1
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Uniformly growing width, witnessed by the same laws across all late heights
+## Uniformly growing width, witnessed by the same laws across all late heights
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j ε : Point δ} {C E T : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {d m n w : ℕ}
-  {S : ℕ → Set (Point δ)} {p q : ℕ → ℕ} {A R D X : Set (Point δ)} {γ : Cardinal.{u}}
-
-  {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ} {V : Point δ → Ideal (Point δ)}
-  {b : Point δ → Cardinal.{u}} {g : Point δ → Point δ} {l : Point δ}
-
-  {a : ℕ → ℕ} {N : ℕ} {Y : Ideal (Point δ)} {M : ℕ → Ideal (Point δ)}
-  {b' : ℕ → Cardinal.{u}} {g' : ℕ → ℕ → Point δ} {A' : ℕ → Set (Point δ)}
-  {F : Set (Point δ)} {β : Point δ}
-  {x : ℕ → Point δ}
 theorem EscapeLine.terminals (h : EscapeLine k B R i τ α V g x a) :
     StrictMono fun m => horizontalRow k 0 (g (x m)) :=
   strictMono_nat_of_lt_succ fun m => (h.advance m).trans (base_lt_horizontalRow k 0 _)
@@ -395,28 +291,10 @@ theorem EscapeLine.width (h : EscapeLine k B R i τ α V g x a)
   · exact Fin.ext hl
   exact (h.separate hk hl (hh m).2 (ht r) (ht m) he.symm).elim
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# No cofinal set of uniformly narrow pure spectra at the original cut
+## No cofinal set of uniformly narrow pure spectra at the original cut
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j ε : Point δ} {C E T : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {d m n w : ℕ}
-  {S : ℕ → Set (Point δ)} {p q : ℕ → ℕ} {A R D X : Set (Point δ)} {γ : Cardinal.{u}}
-
-  {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ} {V : Point δ → Ideal (Point δ)}
-  {b : Point δ → Cardinal.{u}} {g : Point δ → Point δ} {l : Point δ}
-
-  {a : ℕ → ℕ} {N : ℕ} {Y : Ideal (Point δ)} {M : ℕ → Ideal (Point δ)}
-  {b' : ℕ → Cardinal.{u}} {g' : ℕ → ℕ → Point δ} {A' : ℕ → Set (Point δ)}
-  {F : Set (Point δ)} {β : Point δ}
-  {x : ℕ → Point δ}
 def ThinPureRows (k : Point δ → Cardinal.{u}) (R : Set (Point δ))
     (i : Point δ) (ν : Cardinal.{u}) : Prop :=
   ∃ M : ℕ, ∃ S : Set ℕ, IsCofinal S ∧ ∀ n ∈ S,
@@ -448,28 +326,10 @@ def CoherentWidth (k : Point δ → Cardinal.{u}) (μ : Cardinal.{u})
         ∃ x a, EscapeLine k B R i τ α V g x a ∧ a 0 = d ∧ ν < k (g (x 0)) ∧
           ∀ m, x m ∈ A ∩ (T ∩ Iio i)
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# A fixed-floor mixed obstruction or coherent escape with diverging true row width
+## A fixed-floor mixed obstruction or coherent escape with diverging true row width
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j ε : Point δ} {C E T : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {d m n w : ℕ}
-  {S : ℕ → Set (Point δ)} {p q : ℕ → ℕ} {A R D X : Set (Point δ)} {γ : Cardinal.{u}}
-
-  {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ} {V : Point δ → Ideal (Point δ)}
-  {b : Point δ → Cardinal.{u}} {g : Point δ → Point δ} {l : Point δ}
-
-  {a : ℕ → ℕ} {N : ℕ} {Y : Ideal (Point δ)} {M : ℕ → Ideal (Point δ)}
-  {b' : ℕ → Cardinal.{u}} {g' : ℕ → ℕ → Point δ} {A' : ℕ → Set (Point δ)}
-  {F : Set (Point δ)} {β : Point δ}
-  {x : ℕ → Point δ}
 theorem ReceiverData.wide_failure (h : ReceiverData k μ C D B P r f)
     (hd : δ.IsRegular) (hu : ℵ₀ < δ) (hk : ∀ j, δ < k j)
     (hc : ContinuousBelow k) (hg : StrictMono k) (he : ∀ ξ < μ, ∃ j, ξ < k j)
@@ -495,5 +355,7 @@ theorem ReceiverData.wide_failure (h : ReceiverData k μ C D B P r f)
   obtain ⟨x,a,hline,_⟩ := hp.line (A := univ) hg' hu hk hc hg hw h.system hU hv hl
     (U.eventually_of_forall (fun j => mem_univ j)) (hu.trans (hk α)) 0
   exact hline.not_thin (fun j => (hu.trans (hk j)).le) Subset.rfl le_rfl
+
+end
 
 end InfinitaryCombinatorics.PCF

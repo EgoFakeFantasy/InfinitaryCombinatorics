@@ -15,8 +15,14 @@ namespace InfinitaryCombinatorics.PCF
 open Cardinal Set PcfProject
 universe u
 
-variable {I A : Type u} {a : A → Cardinal.{u}} {r : I → ℕ → A}
-  {K : Ideal I} {B : Cardinal.{u} → Set A} {d : I → ℕ} {τ : Cardinal.{u}}
+section
+
+variable {I A : Type u}
+
+section
+
+variable {a : A → Cardinal.{u}} {r : I → ℕ → A} {K : Ideal I} {B : Cardinal.{u} → Set A}
+  {d : I → ℕ} {τ : Cardinal.{u}}
 
 theorem heightSlab.tcf_of_graphs (hr : ∀ x, (a x).IsRegular) (hp : ∀ x, #A < a x)
     (hk : K.IsProper) (hB : JechSystem a B)
@@ -36,10 +42,10 @@ theorem heightSlab.tcf_of_graphs (hr : ∀ x, (a x).IsRegular) (hp : ∀ x, #A <
   exact ultra_generator hr hp (hB.generates _) (hv.pushforward (fun i => r i (g i)))
     (ht V hv hl g hg) ((heightLaw V r g).subset_small he fun _ hb hh => hh hb)
 
-end InfinitaryCombinatorics.PCF
+end
 
 /-!
-# From all height graphs to a pointwise screen
+## From all height graphs to a pointwise screen
 
 For a given law the test quantifies over all functions, so that a
 single failing coordinate in each fibre of a positive set would
@@ -47,12 +53,9 @@ already give a failing graph. This step does not require an
 intersection of countably many large sets.
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
+section
 
-variable {I A : Type u} {U : Ideal I} {g : I → ℕ} {χ τ : Cardinal.{u}}
-  {B : Cardinal.{u} → Set A} {P : I → Cardinal.{u} → Prop}
+variable {U : Ideal I} {g : I → ℕ} {χ τ : Cardinal.{u}} {B : Cardinal.{u} → Set A}
 
 theorem above_graphs_eventually {D : I → ℕ → Prop}
     (h : ∀ f : I → ℕ, (U.Eventually fun j => g j < f j) →
@@ -74,23 +77,29 @@ actual cofinal support, not from the definition of the screen. -/
 def LabelScreen (B : Cardinal.{u} → Set A) (χ τ : Cardinal.{u}) (x : A) : Prop :=
   x ∈ B τ ∧ ∀ ν, χ < ν → ν < τ → x ∉ B ν
 
-end InfinitaryCombinatorics.PCF
+end
+
+end
 
 /-!
-# Simultaneous rejection of all lower labels in two blocks
+## Simultaneous rejection of all lower labels in two blocks
 
 A single higher generator covers all but finitely many first-block
 labels. The remaining tests are finite, even though the available
 law need not be countably complete.
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
+section
 
-variable {δ μ τ ν θ χ ξ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i : Point δ} {C X : Set (Point δ)} {K U V : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {g : Point δ → ℕ}
+variable {δ μ : Cardinal.{u}}
+
+section
+
+variable {τ ν χ ξ : Cardinal.{u}} {k : Point δ → Cardinal.{u}} {i : Point δ}
+  {C X : Set (Point δ)} {K U V : Ideal (Point δ)} {B : Cardinal.{u} → Set (Point δ × ℕ)}
+  {g : Point δ → ℕ}
+
+section
 
 variable {T : Type u} {J : Ideal T} {x : T → Point δ × ℕ}
 
@@ -144,23 +153,15 @@ theorem JechSystem.double_screen (hB : JechSystem (rowArray k) B)
   exact J.eventually_and he
     (eventually_lower_finStep (P := fun j ν => x j ∉ B ν) ha hτ')
 
-end InfinitaryCombinatorics.PCF
+end
 
 /-!
-# One screen for terminal sites and variable finite heights
+## One screen for terminal sites and variable finite heights
 
 The same test works for every tail law; its evaluation depends on
 the label and on the original site, but not on the law. The
 realized label of a failing graph is not assumed below the cap.
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν θ χ ξ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i : Point δ} {C X : Set (Point δ)} {K U V : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {g : Point δ → ℕ}
 
 theorem CutLaw.screen_iff (h : CutLaw C i U)
     (hk : ∀ j, ℵ₀ ≤ k j) (hp : ∀ j, #(Point δ) < k j)
@@ -210,22 +211,12 @@ theorem CutLaw.screen_iff (h : CutLaw C i U)
   exact (h.ultra.eventually_or_eventually_not (fun j => z j ∈ B ν)).resolve_left
     fun he => hl.not_ge (hB.tcf_le_of_mem hv ht' he)
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# A common large set on which the last failure is pointwise
+## A common large set on which the last failure is pointwise
 
 All heights strictly above g pass the screen simultaneously.
 The set is chosen once, before quantifying over other tail laws.
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν θ χ ξ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i : Point δ} {C X : Set (Point δ)} {K U V : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {g : Point δ → ℕ}
 
 def EdgeSites (B : Cardinal.{u} → Set (Point δ × ℕ))
     (χ τ : Cardinal.{u}) (g : Point δ → ℕ) (j : Point δ) : Prop :=
@@ -273,23 +264,13 @@ theorem CutLaw.of_edge_sites (h : CutLaw C i U)
   exact (raw_height_iff hk hp h.ultra _ _).mpr ((hr (fun j => f j+1)).mp
     (U.eventually_mono (U.eventually_and he hf) fun _ hj => hj.1.2.2 _ hj.2))
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# One cofinal support for all tail laws and all higher graphs
+## One cofinal support for all tail laws and all higher graphs
 
 The ideal in the slab includes all points of each vertical tail
 at all but boundedly many sites of the selected support. Neither a
 filter on one graph nor a product of two ultrafilters suffices.
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν θ χ ξ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i : Point δ} {C X : Set (Point δ)} {K U V : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {g : Point δ → ℕ}
 
 /-- One and the same g diverges modulo the bounded ideal on X and
 is the last miss on every extension. The whole region strictly above
@@ -349,23 +330,13 @@ theorem uniform_edge_of_sites
     (fun j => finStep_regular (hk j) (g j)) (fun j => lt_finStep_succ _ (g j)) ht'
   exact ⟨ν,hlo,fun heq => hmiss.1 ((raw_height_iff hk hp hv _ _).mpr (heq ▸ ht')),ht'⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# A maximal support and a common last height
+## A maximal support and a common last height
 
 Choose the support and heights once, before ranging over every tail
 law at the same cut. The support classifies all laws that read the
 specified terminal value. No minimality of the failure is needed.
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν θ χ ξ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i : Point δ} {C X : Set (Point δ)} {K U V : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {g : Point δ → ℕ}
 
 /-- A pointwise local witness determines the same last height at a
 site, regardless of the original law that may have supplied it. -/
@@ -424,23 +395,13 @@ theorem CutLaw.maximal_edge (h : CutLaw C i U)
   exact ⟨Y,g,hY,uniform_edge_of_sites hk hp hc hg hi hs (hw i) hB hτ hne hm
     hr hlt hY ha (fun _ hj => hj.2),he⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# The exact slab threshold and uniqueness of the support
+## The exact slab threshold and uniqueness of the support
 
 A true scale of the specified length on another cutoff forces that
 cutoff to lie strictly above the common last miss, modulo the
 bounded ideal. Conversely that inequality is sufficient.
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν θ χ ξ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i : Point δ} {C X : Set (Point δ)} {K U V : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {g : Point δ → ℕ}
 
 theorem UniformEdgeAt.slab_iff (h : UniformEdgeAt k X i g τ)
     (hk : ∀ j, ℵ₀ ≤ k j) (hp : ∀ j, #(Point δ) < k j)
@@ -501,20 +462,19 @@ theorem MaximalEdgeAt.edge_le {Y : Set (Point δ)} {f : Point δ → ℕ}
     fun he => hne (unique_tcf _ ht ((hY V hv hle).2 g
       (V.eventually_mono he fun _ hj => lt_of_not_ge hj)))
 
-end InfinitaryCombinatorics.PCF
+end
 
 /-!
-# Maximal last-height supports at stationary sources
+## Maximal last-height supports at stationary sources
 
 The support and last height in the two-block branch work for the
 whole class of tail laws with the offending value on the chosen
 subclub. The conclusion does not rule out that branch.
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-variable {δ μ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
+section
+
+variable {k : Point δ → Cardinal.{u}}
 
 theorem FiniteRowClub.stationary_slab_edge_of_failure (hf : FiniteRowClub k μ)
     (hm : μ.IsSingular) (hd : δ.IsRegular) (hu : ℵ₀ < δ)
@@ -556,5 +516,9 @@ theorem FiniteRowClub.stationary_slab_edge_of_failure (hf : FiniteRowClub k μ)
   intro hdouble
   obtain ⟨X,g,hX⟩ := hU.maximal_edge h0 hp hc hg hx hs hw hr' ht hτ hn hdouble
   exact ⟨X,g,hX,(hX.2.2 U hU).mpr hτ,hX.2.1.1.exact_at hu hk hg hc hs hn⟩
+
+end
+
+end
 
 end InfinitaryCombinatorics.PCF

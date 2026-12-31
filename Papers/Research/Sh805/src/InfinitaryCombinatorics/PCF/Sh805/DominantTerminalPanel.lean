@@ -12,11 +12,9 @@ namespace InfinitaryCombinatorics.PCF
 open Cardinal Set PcfProject
 universe u
 
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j ε : Point δ} {C E T : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {d m n w : ℕ}
-  {S : ℕ → Set (Point δ)} {p q : ℕ → ℕ} {A R D X : Set (Point δ)} {γ : Cardinal.{u}}
-
+variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}} {i j : Point δ}
+  {C E T : Set (Point δ)} {U : Ideal (Point δ)} {B : Cardinal.{u} → Set (Point δ × ℕ)}
+  {d m n : ℕ} {S : ℕ → Set (Point δ)} {A R D : Set (Point δ)} {γ : Cardinal.{u}}
   {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ} {V : Point δ → Ideal (Point δ)}
   {b : Point δ → Cardinal.{u}} {g : Point δ → Point δ} {l : Point δ}
 
@@ -53,27 +51,13 @@ theorem TerminalPanel.join (h : TerminalPanel k μ B R i U V b)
   exact (Ideal.fubini_eventually_iff U V _).mpr
     (U.eventually_of_forall fun j => (h.law j).finalSeg _ ht)
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# A reflected Fubini sum cannot lower a capped terminal value
+## A reflected Fubini sum cannot lower a capped terminal value
 
 The upper bound uses the *same* wider prefix. For the reverse
 bound, membership in a terminal generator reflects back at
 almost all sites. Neither law can be replaced independently.
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j ε : Point δ} {C E T : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {d m n w : ℕ}
-  {S : ℕ → Set (Point δ)} {p q : ℕ → ℕ} {A R D X : Set (Point δ)} {γ : Cardinal.{u}}
-
-  {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ} {V : Point δ → Ideal (Point δ)}
-  {b : Point δ → Cardinal.{u}} {g : Point δ → Point δ} {l : Point δ}
 
 theorem TerminalPanel.reflect (h : TerminalPanel k μ B R i U V b)
     (hk : ∀ j, ℵ₀ ≤ k j)
@@ -108,26 +92,12 @@ theorem TerminalPanel.regular (h : TerminalPanel k μ B R i U V b)
     (fun t => rowArray_regular hk (t,0)) (h.law j).ultra
   exact unique_tcf _ ht (h.value j) ▸ hρ
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# The same outer law reads exactly the same missing value
+## The same outer law reads exactly the same missing value
 
 The upper bound is the true prefix maximum. A smaller inner
 label is necessarily named, by uniqueness of this maximum.
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j ε : Point δ} {C E T : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {d m n w : ℕ}
-  {S : ℕ → Set (Point δ)} {p q : ℕ → ℕ} {A R D X : Set (Point δ)} {γ : Cardinal.{u}}
-
-  {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ} {V : Point δ → Ideal (Point δ)}
-  {b : Point δ → Cardinal.{u}} {g : Point δ → Point δ} {l : Point δ}
 
 theorem TerminalPanel.profile (h : TerminalPanel k μ B R i U V b)
     (hk : ∀ j, ℵ₀ ≤ k j) (hp : ∀ j, #(Point δ) < k j)
@@ -153,27 +123,13 @@ theorem TerminalPanel.named (h : TerminalPanel k μ B R i U V b)
   have hy : TerminalDefect k μ (V j) (b j) := ⟨hj.trans ht,hn,h.value j⟩
   exact hj.ne ((hd _ _ _ (h.law j) hy).2.1.unique htop)
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Uniformly chosen inner laws for all block tests
+## Uniformly chosen inner laws for all block tests
 
 The quantifier order is one panel V, then each block m, then
 almost all j and all sufficiently large n. No countable
 intersection is taken in U.
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j ε : Point δ} {C E T : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {d m n w : ℕ}
-  {S : ℕ → Set (Point δ)} {p q : ℕ → ℕ} {A R D X : Set (Point δ)} {γ : Cardinal.{u}}
-
-  {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ} {V : Point δ → Ideal (Point δ)}
-  {b : Point δ → Cardinal.{u}} {g : Point δ → Point δ} {l : Point δ}
 
 theorem TerminalPanel.screen (h : TerminalPanel k μ B R i U V b)
     (hu : ℵ₀ < δ) (hk : ∀ j, δ < k j) (hc : ContinuousBelow k) (hg : StrictMono k)
@@ -208,26 +164,12 @@ def PanelExits (k : Point δ → Cardinal.{u}) (U : Ideal (Point δ))
     (i : Point δ) (τ : Cardinal.{u}) (V : Point δ → Ideal (Point δ)) : Prop :=
   ∀ m : ℕ, U.Eventually fun j => BlockRowsBelow k i τ m (V j)
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Realize the profile on the original outer ultrafilter
+## Realize the profile on the original outer ultrafilter
 
 In the nonconstant case the profile can be read in the
 original terminal row, with one map defined before m.
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j ε : Point δ} {C E T : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {d m n w : ℕ}
-  {S : ℕ → Set (Point δ)} {p q : ℕ → ℕ} {A R D X : Set (Point δ)} {γ : Cardinal.{u}}
-
-  {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ} {V : Point δ → Ideal (Point δ)}
-  {b : Point δ → Cardinal.{u}} {g : Point δ → Point δ} {l : Point δ}
 
 structure ExactPanel (k : Point δ → Cardinal.{u}) (μ : Cardinal.{u})
     (B : Cardinal.{u} → Set (Point δ × ℕ)) (R : Set (Point δ))
@@ -271,26 +213,12 @@ theorem ExactPanel.selection (h : ExactPanel k μ B R i U τ V b)
   exact Or.inr ⟨f,U.eventually_mono hn fun j hj =>
     ⟨hf j hj,lt_of_le_of_ne (h.cap j) hj⟩⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Push the very same law along named upper coordinates
+## Push the very same law along named upper coordinates
 
 A single map serves all finite block thresholds. The original
 true cofinality survives pushforward, not just the upper bound.
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j ε : Point δ} {C E T : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {d m n w : ℕ}
-  {S : ℕ → Set (Point δ)} {p q : ℕ → ℕ} {A R D X : Set (Point δ)} {γ : Cardinal.{u}}
-
-  {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ} {V : Point δ → Ideal (Point δ)}
-  {b : Point δ → Cardinal.{u}} {g : Point δ → Point δ} {l : Point δ}
 
 theorem ExactPanel.push (h : ExactPanel k μ B R i U τ V b)
     (hk : ∀ j, ℵ₀ ≤ k j) (hp : ∀ j, #(Point δ) < k j)
@@ -324,27 +252,13 @@ theorem ExactPanel.constant_rows (h : ExactPanel k μ B R i U τ V b)
   U.eventually_mono (U.eventually_and he (h.exits m))
     fun j hj => ⟨hj.1 ▸ h.value j,hj.2⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# The first cut of a prescribed law, without changing it
+## The first cut of a prescribed law, without changing it
 
 Use the least bounded prefix carrying the ultrafilter itself.
 Taking the earliest cut in the spectrum would allow a different
 ultrafilter and would not give this conclusion.
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j ε : Point δ} {C E T : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {d m n w : ℕ}
-  {S : ℕ → Set (Point δ)} {p q : ℕ → ℕ} {A R D X : Set (Point δ)} {γ : Cardinal.{u}}
-
-  {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ} {V : Point δ → Ideal (Point δ)}
-  {b : Point δ → Cardinal.{u}} {g : Point δ → Point δ} {l : Point δ}
 
 theorem terminal_fixed_cut (hu : U.IsUltrafilterDual)
     (hk : ∀ j, ℵ₀ ≤ k j) (hg : StrictMono k) (he : ∀ ξ < μ, ∃ j, ξ < k j)
@@ -382,27 +296,13 @@ theorem CutLaw.strict_above (h : CutLaw C l U)
     (U.eventually_mono (U.eventually_and h.sites he) fun t ht =>
       hn (ht.2.trans (hg ht.1.2)))
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# A strictly later receiver for the same terminal defect
+## A strictly later receiver for the same terminal defect
 
 The projected cut need not lie in the input club. The named
 coordinates come from genuine inner laws at the first cut and
 escape every finite block measured from that cut.
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j ε : Point δ} {C E T : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {d m n w : ℕ}
-  {S : ℕ → Set (Point δ)} {p q : ℕ → ℕ} {A R D X : Set (Point δ)} {γ : Cardinal.{u}}
-
-  {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ} {V : Point δ → Ideal (Point δ)}
-  {b : Point δ → Cardinal.{u}} {g : Point δ → Point δ} {l : Point δ}
 
 structure NamedProjection (k : Point δ → Cardinal.{u}) (μ : Cardinal.{u})
     (i : Point δ) (U : Ideal (Point δ)) (τ : Cardinal.{u})
@@ -434,28 +334,14 @@ theorem ExactPanel.project (h : ExactPanel k μ B R i U τ V b)
     hx.lower hc hg hi (hc.singular hg hi hu (hk x))
       (fun t => rowArray_regular h0 (t,0)) (base_lt_horizontalRow k 0) ht'.value⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# A panel of true terminal cofinalities at a dominant defect
+## A panel of true terminal cofinalities at a dominant defect
 
 The outer law, missing value, and panel are fixed before choosing
 the block. Either almost all inner laws realize the very same
 defect or a single pushforward realizes it further on. This
 does not show that either alternative is impossible.
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j ε : Point δ} {C E T : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {d m n w : ℕ}
-  {S : ℕ → Set (Point δ)} {p q : ℕ → ℕ} {A R D X : Set (Point δ)} {γ : Cardinal.{u}}
-
-  {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ} {V : Point δ → Ideal (Point δ)}
-  {b : Point δ → Cardinal.{u}} {g : Point δ → Point δ} {l : Point δ}
 
 def PanelAt (k : Point δ → Cardinal.{u}) (μ : Cardinal.{u})
     (B : Cardinal.{u} → Set (Point δ × ℕ)) (R : Set (Point δ))

@@ -8,12 +8,13 @@ namespace InfinitaryCombinatorics.PCF
 open Cardinal Set PcfProject
 universe u
 
+section
+
 open OrdinalProduct
 variable {I X : Type u} {J : Ideal I} {D : I → Ideal X} {E : Set I} {π : X → I}
-  {a : I → Cardinal.{u}} {b : X → Cardinal.{u}}
-  {s : ∀ i, Point (a i) → Section b} {τ ν χ : Cardinal.{u}}
-  {f : Point τ → Section a} {α : Point τ} {z : Section a} {g : X → Ordinal.{u}}
-  {L : Ideal X} {p : Point τ → Section b} {ρ : Cardinal.{u}}
+  {a : I → Cardinal.{u}} {b : X → Cardinal.{u}} {s : ∀ i, Point (a i) → Section b}
+  {τ ν χ : Cardinal.{u}} {f : Point τ → Section a} {α : Point τ} {z : Section a}
+  {g : X → Ordinal.{u}} {p : Point τ → Section b}
 
 /-- The new family of scales here is only a comparison of the two
 actual cofinality products. The cut witnesses themselves have not
@@ -36,35 +37,21 @@ theorem SplitCutReadings.extensions (h : SplitCutReadings J D s f p α z g χ ν
     HasTrueCofinality (frame (endpointCofs g) V) (length ν) :=
   ⟨(h.outer U hu he).2,(h.ambient V hv hl).2⟩
 
-end InfinitaryCombinatorics.PCF
+end
 
 /-!
-# Stationary prescribed landings with all three true cofinality products
+## Stationary prescribed landings with all three true cofinality products
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
+section
 
-variable {δ μ τ ν ρ σ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i t : Point δ} {C S : Set (Point δ)} {K U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a d : ℕ}
-  {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}} {L : Ideal (ULift.{u} ℕ)}
-  {V : ULift.{u} ℕ → Ideal (Point δ)}
-  {f : ℕ → Point δ} {b : ℕ → Cardinal.{u}} {m n R : ℕ}
-  {x : Point δ → ℕ → Point δ} {q : Point δ → Point δ}
-  {v : Point δ → ℕ → Point δ → Cardinal.{u}} {H : Point δ → Point δ → ℕ}
-  {h : Point δ → ℕ}
-  {M : Point δ → ℕ}
-  {g : Point δ → ℕ}
-  {P : Ideal (Point δ × ℕ)}
-  {y : ℕ → Point δ → Cardinal.{u}} {A : Point δ → ℕ}
-  {V' : Ideal (Point δ × ℕ)}
-  {Z : Point δ → ℕ → Point δ → Ordinal.{u}}
-  {D : Point δ → Cardinal.{u}} {B : Point δ → ℕ → Cardinal.{u}}
-  {R' : ℕ} {T : Set (Point δ)}
-  {s : ∀ j, Point (D j) → Section (fun l => finStep (k l) (a+n+1))}
-  {Y : Point τ → Section D}
+variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}} {i t : Point δ}
+  {C S : Set (Point δ)} {K U : Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
+  {a d : ℕ} {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}} {f : ℕ → Point δ} {b : ℕ → Cardinal.{u}}
+  {m n R : ℕ} {x : Point δ → ℕ → Point δ} {q : Point δ → Point δ} {h g : Point δ → ℕ}
+  {P : Ideal (Point δ × ℕ)} {A : Point δ → ℕ} {D : Point δ → Cardinal.{u}}
+  {B : Point δ → ℕ → Cardinal.{u}} {R' : ℕ} {T : Set (Point δ)}
+  {s : ∀ j, Point (D j) → Section (fun l => finStep (k l) (a+n+1))} {Y : Point τ → Section D}
   {F : Point τ → Section (fun l => finStep (k l) (a+n+1))}
 
 theorem OrderedCutSpine.profiled_landing (w : OrderedCutSpine k μ S i a R e x q B)
@@ -84,37 +71,13 @@ theorem OrderedCutSpine.profiled_landing (w : OrderedCutSpine k μ S i a R e x q
   rintro α ⟨hα,g,z,hf,hc,ht,hb,ho,hx⟩
   exact ⟨hα,g,z,hw.profiled hY hF (h.uncountable.trans (h.large i)) hv hα hf ho hx ht,hb,hc⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# A uniform first-block exclusion for every finite set of flattened rows
+## A uniform first-block exclusion for every finite set of flattened rows
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
+section
 
-variable {δ μ τ ν ρ σ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i t : Point δ} {C S : Set (Point δ)} {K U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a d : ℕ}
-  {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}} {L : Ideal (ULift.{u} ℕ)}
-  {V : ULift.{u} ℕ → Ideal (Point δ)}
-  {f : ℕ → Point δ} {b : ℕ → Cardinal.{u}} {m n R : ℕ}
-  {x : Point δ → ℕ → Point δ} {q : Point δ → Point δ}
-  {v : Point δ → ℕ → Point δ → Cardinal.{u}} {H : Point δ → Point δ → ℕ}
-  {h : Point δ → ℕ}
-  {M : Point δ → ℕ}
-  {g : Point δ → ℕ}
-  {P : Ideal (Point δ × ℕ)}
-  {y : ℕ → Point δ → Cardinal.{u}} {A : Point δ → ℕ}
-  {V' : Ideal (Point δ × ℕ)}
-  {Z : Point δ → ℕ → Point δ → Ordinal.{u}}
-  {D : Point δ → Cardinal.{u}} {B : Point δ → ℕ → Cardinal.{u}}
-  {R' : ℕ} {T : Set (Point δ)}
-  {s : ∀ j, Point (D j) → Section (fun l => finStep (k l) (a+n+1))}
-  {Y : Point τ → Section D}
-  {F : Point τ → Section (fun l => finStep (k l) (a+n+1))}
-  {α : Point τ} {z : Section D} {g' : Point δ → Ordinal.{u}} {r l : ℕ}
+variable {α : Point τ} {z : Section D} {g' : Point δ → Ordinal.{u}} {r l : ℕ}
 
 /-- The number R' depends on the actual law but precedes all scales,
 cuts and requested first-block indices. It does not use a choice of
@@ -139,37 +102,9 @@ theorem early_flat_omission (k : Point δ → Cardinal.{u}) (i : Point δ)
   refine ⟨(Finset.range (a+1)).sup t,fun r hr l hl =>
     ht l r ((Finset.le_sup (f := t) (Finset.mem_range.mpr (Nat.lt_succ_of_le hl))).trans hr)⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# A non-low inner endpoint forces an actual earlier original row on the inner law
+## A non-low inner endpoint forces an actual earlier original row on the inner law
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν ρ σ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i t : Point δ} {C S : Set (Point δ)} {K U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a d : ℕ}
-  {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}} {L : Ideal (ULift.{u} ℕ)}
-  {V : ULift.{u} ℕ → Ideal (Point δ)}
-  {f : ℕ → Point δ} {b : ℕ → Cardinal.{u}} {m n R : ℕ}
-  {x : Point δ → ℕ → Point δ} {q : Point δ → Point δ}
-  {v : Point δ → ℕ → Point δ → Cardinal.{u}} {H : Point δ → Point δ → ℕ}
-  {h : Point δ → ℕ}
-  {M : Point δ → ℕ}
-  {g : Point δ → ℕ}
-  {P : Ideal (Point δ × ℕ)}
-  {y : ℕ → Point δ → Cardinal.{u}} {A : Point δ → ℕ}
-  {V' : Ideal (Point δ × ℕ)}
-  {Z : Point δ → ℕ → Point δ → Ordinal.{u}}
-  {D : Point δ → Cardinal.{u}} {B : Point δ → ℕ → Cardinal.{u}}
-  {R' : ℕ} {T : Set (Point δ)}
-  {s : ∀ j, Point (D j) → Section (fun l => finStep (k l) (a+n+1))}
-  {Y : Point τ → Section D}
-  {F : Point τ → Section (fun l => finStep (k l) (a+n+1))}
-  {α : Point τ} {z : Section D} {g' : Point δ → Ordinal.{u}} {r l : ℕ}
 
 theorem SimultaneousFirstBlock.earlier_true
     (p : SimultaneousFirstBlock k μ S i t a R e c b)
@@ -189,37 +124,9 @@ theorem SimultaneousFirstBlock.earlier_true
   rw [← he]
   exact p.screen.actual m
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Reflect an endpoint obstruction to one earlier row of the unextended flattened product
+## Reflect an endpoint obstruction to one earlier row of the unextended flattened product
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν ρ σ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i t : Point δ} {C S : Set (Point δ)} {K U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a d : ℕ}
-  {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}} {L : Ideal (ULift.{u} ℕ)}
-  {V : ULift.{u} ℕ → Ideal (Point δ)}
-  {f : ℕ → Point δ} {b : ℕ → Cardinal.{u}} {m n R : ℕ}
-  {x : Point δ → ℕ → Point δ} {q : Point δ → Point δ}
-  {v : Point δ → ℕ → Point δ → Cardinal.{u}} {H : Point δ → Point δ → ℕ}
-  {h : Point δ → ℕ}
-  {M : Point δ → ℕ}
-  {g : Point δ → ℕ}
-  {P : Ideal (Point δ × ℕ)}
-  {y : ℕ → Point δ → Cardinal.{u}} {A : Point δ → ℕ}
-  {V' : Ideal (Point δ × ℕ)}
-  {Z : Point δ → ℕ → Point δ → Ordinal.{u}}
-  {D : Point δ → Cardinal.{u}} {B : Point δ → ℕ → Cardinal.{u}}
-  {R' : ℕ} {T : Set (Point δ)}
-  {s : ∀ j, Point (D j) → Section (fun l => finStep (k l) (a+n+1))}
-  {Y : Point τ → Section D}
-  {F : Point τ → Section (fun l => finStep (k l) (a+n+1))}
-  {α : Point τ} {z : Section D} {g' : Point δ → Ordinal.{u}} {r l : ℕ}
 
 theorem OrderedCutSpine.earlier_read (w : OrderedCutSpine k μ S i a R e x q B)
     (ha : ∀ j, ℵ₀ ≤ k j) (hk : K.IsUltrafilterDual)
@@ -256,37 +163,9 @@ theorem OrderedCutSpine.earlier_read (w : OrderedCutSpine k μ S i a R e x q B)
   exact (hΦ.tcf hp.proper hp.proper_flat (endpointCofs_regular _) hr).mp
     (h.outer K hp.proper (fun _ hc => hc)).2
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Genuine reverse ordering on the same marginal law for every outer late row
+## Genuine reverse ordering on the same marginal law for every outer late row
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν ρ σ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i t : Point δ} {C S : Set (Point δ)} {K U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a d : ℕ}
-  {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}} {L : Ideal (ULift.{u} ℕ)}
-  {V : ULift.{u} ℕ → Ideal (Point δ)}
-  {f : ℕ → Point δ} {b : ℕ → Cardinal.{u}} {m n R : ℕ}
-  {x : Point δ → ℕ → Point δ} {q : Point δ → Point δ}
-  {v : Point δ → ℕ → Point δ → Cardinal.{u}} {H : Point δ → Point δ → ℕ}
-  {h : Point δ → ℕ}
-  {M : Point δ → ℕ}
-  {g : Point δ → ℕ}
-  {P : Ideal (Point δ × ℕ)}
-  {y : ℕ → Point δ → Cardinal.{u}} {A : Point δ → ℕ}
-  {V' : Ideal (Point δ × ℕ)}
-  {Z : Point δ → ℕ → Point δ → Ordinal.{u}}
-  {D : Point δ → Cardinal.{u}} {B : Point δ → ℕ → Cardinal.{u}}
-  {R' : ℕ} {T : Set (Point δ)}
-  {s : ∀ j, Point (D j) → Section (fun l => finStep (k l) (a+n+1))}
-  {Y : Point τ → Section D}
-  {F : Point τ → Section (fun l => finStep (k l) (a+n+1))}
-  {α : Point τ} {z : Section D} {g' : Point δ → Ordinal.{u}} {r l : ℕ}
 
 /-- The normalizations off the large set have no effect on the
 strict comparison. Coordinates are ordered one way; true cofinalities
@@ -324,37 +203,9 @@ theorem SimultaneousFirstBlock.above_terminal
   rw [h1]
   exact ((finStep_strictMono _) (show 0+1 < a+m+1 by omega)).trans_le (p.late m).1
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Prescribed cuts: either strictly low or aliased to an actual earlier late row
+## Prescribed cuts: either strictly low or aliased to an actual earlier late row
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν ρ σ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i t : Point δ} {C S : Set (Point δ)} {K U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a d : ℕ}
-  {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}} {L : Ideal (ULift.{u} ℕ)}
-  {V : ULift.{u} ℕ → Ideal (Point δ)}
-  {f : ℕ → Point δ} {b : ℕ → Cardinal.{u}} {m n R : ℕ}
-  {x : Point δ → ℕ → Point δ} {q : Point δ → Point δ}
-  {v : Point δ → ℕ → Point δ → Cardinal.{u}} {H : Point δ → Point δ → ℕ}
-  {h : Point δ → ℕ}
-  {M : Point δ → ℕ}
-  {g : Point δ → ℕ}
-  {P : Ideal (Point δ × ℕ)}
-  {y : ℕ → Point δ → Cardinal.{u}} {A : Point δ → ℕ}
-  {V' : Ideal (Point δ × ℕ)}
-  {Z : Point δ → ℕ → Point δ → Ordinal.{u}}
-  {D : Point δ → Cardinal.{u}} {B : Point δ → ℕ → Cardinal.{u}}
-  {R' : ℕ} {T : Set (Point δ)}
-  {s : ∀ j, Point (D j) → Section (fun l => finStep (k l) (a+n+1))}
-  {Y : Point τ → Section D}
-  {F : Point τ → Section (fun l => finStep (k l) (a+n+1))}
-  {α : Point τ} {z : Section D} {g' : Point δ → Ordinal.{u}} {r l : ℕ}
 
 /-- The alias uses the same inner law at every retained owner and the
 original flattened law, not a selected extension of the latter. -/
@@ -402,37 +253,9 @@ theorem OrderedCutSpine.low_or_alias (w : OrderedCutSpine k μ S i a R e x q B)
       (finStep_lt_omegaStep _ _) (p.outer K hk.1 (fun _ h => h)).2⟩
   exact K.eventually_mono (K.eventually_and ha ht) fun _ h => ⟨h.1.1,h.2⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Every stationary three-scale landing at a sufficiently late first-block index
+## Every stationary three-scale landing at a sufficiently late first-block index
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν ρ σ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i t : Point δ} {C S : Set (Point δ)} {K U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a d : ℕ}
-  {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}} {L : Ideal (ULift.{u} ℕ)}
-  {V : ULift.{u} ℕ → Ideal (Point δ)}
-  {f : ℕ → Point δ} {b : ℕ → Cardinal.{u}} {m n R : ℕ}
-  {x : Point δ → ℕ → Point δ} {q : Point δ → Point δ}
-  {v : Point δ → ℕ → Point δ → Cardinal.{u}} {H : Point δ → Point δ → ℕ}
-  {h : Point δ → ℕ}
-  {M : Point δ → ℕ}
-  {g : Point δ → ℕ}
-  {P : Ideal (Point δ × ℕ)}
-  {y : ℕ → Point δ → Cardinal.{u}} {A : Point δ → ℕ}
-  {V' : Ideal (Point δ × ℕ)}
-  {Z : Point δ → ℕ → Point δ → Ordinal.{u}}
-  {D : Point δ → Cardinal.{u}} {B : Point δ → ℕ → Cardinal.{u}}
-  {R' : ℕ} {T : Set (Point δ)}
-  {s : ∀ j, Point (D j) → Section (fun l => finStep (k l) (a+n+1))}
-  {Y : Point τ → Section D}
-  {F : Point τ → Section (fun l => finStep (k l) (a+n+1))}
-  {α : Point τ} {z : Section D} {g' : Point δ → Ordinal.{u}} {r l : ℕ}
 
 /-- The omitted small rows are fixed before all ambient positive rows
 and all three input scales. We need not assume r < a+n: any first-block
@@ -461,5 +284,9 @@ theorem OrderedCutSpine.stationary_low_or_alias
     (finStep_regular (h.aleph i) r) (lt_finStep_succ _ _) hl)
   rintro α ⟨_,g,z,hc,hb,hf⟩
   exact ⟨g,z,hc,hb,hf,w.low_or_alias o h hS hk he ho hr hs hc⟩
+
+end
+
+end
 
 end InfinitaryCombinatorics.PCF

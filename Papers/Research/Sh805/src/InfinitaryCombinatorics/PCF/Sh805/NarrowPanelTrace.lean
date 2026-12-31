@@ -9,13 +9,12 @@ namespace InfinitaryCombinatorics.PCF
 open Cardinal Set PcfProject
 universe u
 
-variable {δ μ τ ν γ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j : Point δ} {C E T R D : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {n d N : ℕ}
-  {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ} {V : Point δ → Ideal (Point δ)}
+variable {δ μ τ ν γ : Cardinal.{u}} {k : Point δ → Cardinal.{u}} {i j : Point δ}
+  {E R : Set (Point δ)} {U : Ideal (Point δ)} {B : Cardinal.{u} → Set (Point δ × ℕ)}
+  {n d N : ℕ} {P : ℕ → Set (Point δ)} {V : Point δ → Ideal (Point δ)}
   {b : Point δ → Cardinal.{u}} {s : Point δ → ULift.{u} ℕ → Cardinal.{u}}
   {F : Set Cardinal.{u}} {Z Y : Set ℕ} {L : Ideal (ULift.{u} ℕ)}
-  {K : Ideal (Point δ × ℕ)}
+
 /-- Actual labels, retaining the original address and the original cut law. -/
 def cleanLayer (k : Point δ → Cardinal.{u}) (B : Cardinal.{u} → Set (Point δ × ℕ))
     (R : Set (Point δ)) (i : Point δ) (τ : Cardinal.{u})
@@ -39,23 +38,10 @@ theorem ThinPureRows.bound_layers (h : ThinPureRows k R i τ)
   obtain ⟨z,hz⟩ := hz n hn
   exact ⟨z,fun _ hx => hz _ hx.2.2.1 hx.2.2.2⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# One low cap hitting a live layer removes a genuine slot
+## One low cap hitting a live layer removes a genuine slot
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν γ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j : Point δ} {C E T R D : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {n d N : ℕ}
-  {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ} {V : Point δ → Ideal (Point δ)}
-  {b : Point δ → Cardinal.{u}} {s : Point δ → ULift.{u} ℕ → Cardinal.{u}}
-  {F : Set Cardinal.{u}} {Z Y : Set ℕ} {L : Ideal (ULift.{u} ℕ)}
-  {K : Ideal (Point δ × ℕ)}
 def struckLayers (k : Point δ → Cardinal.{u}) (B : Cardinal.{u} → Set (Point δ × ℕ))
     (R : Set (Point δ)) (i : Point δ) (τ : Cardinal.{u}) (F : Set Cardinal.{u})
     (Z : Set ℕ) (ν : Cardinal.{u}) : Set ℕ :=
@@ -80,23 +66,10 @@ theorem LayerWidth.drop (h : LayerWidth k B R i τ F Z (N+1))
   obtain ⟨t,ht⟩ := Fin.exists_succAbove_eq hne
   exact ⟨t,(congrArg z ht).trans hd⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Purification of a cofinal set of narrow heights by finite descent
+## Purification of a cofinal set of narrow heights by finite descent
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν γ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j : Point δ} {C E T R D : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {n d N : ℕ}
-  {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ} {V : Point δ → Ideal (Point δ)}
-  {b : Point δ → Cardinal.{u}} {s : Point δ → ULift.{u} ℕ → Cardinal.{u}}
-  {F : Set Cardinal.{u}} {Z Y : Set ℕ} {L : Ideal (ULift.{u} ℕ)}
-  {K : Ideal (Point δ × ℕ)}
 structure PurifiedBand (k : Point δ → Cardinal.{u}) (B : Cardinal.{u} → Set (Point δ × ℕ))
     (R : Set (Point δ)) (i : Point δ) (τ : Cardinal.{u})
     (F : Set Cardinal.{u}) (Z : Set ℕ) : Prop where
@@ -135,23 +108,10 @@ theorem LayerWidth.purify (h : LayerWidth k B R i τ F Z N) (hg : StrictMono k)
     obtain ⟨n,ha,hn,x,hx,hx'⟩ := h' a
     exact ⟨n,⟨hn,x,hx,hx'⟩,ha⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# The true product over the entire surviving band, modulo bounded heights
+## The true product over the entire surviving band, modulo bounded heights
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν γ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j : Point δ} {C E T R D : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {n d N : ℕ}
-  {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ} {V : Point δ → Ideal (Point δ)}
-  {b : Point δ → Cardinal.{u}} {s : Point δ → ULift.{u} ℕ → Cardinal.{u}}
-  {F : Set Cardinal.{u}} {Z Y : Set ℕ} {L : Ideal (ULift.{u} ℕ)}
-  {K : Ideal (Point δ × ℕ)}
 /-- Ignore everything off the chosen band and every bounded set of heights.
 Do not choose a single address per height. -/
 def bandIdeal (k : Point δ → Cardinal.{u}) (B : Cardinal.{u} → Set (Point δ × ℕ))
@@ -179,23 +139,10 @@ theorem PurifiedBand.trace (h : PurifiedBand k B R i τ F Z)
   · exact ⟨0,fun _ _ _ _ hx hn => hn hx.1⟩
   exact fun ν hν _ => h.disjoint ν hν
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Avoid finitely many low caps with one anchor, and avoid them along its whole late column
+## Avoid finitely many low caps with one anchor, and avoid them along its whole late column
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν γ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j : Point δ} {C E T R D : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {n d N : ℕ}
-  {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ} {V : Point δ → Ideal (Point δ)}
-  {b : Point δ → Cardinal.{u}} {s : Point δ → ULift.{u} ℕ → Cardinal.{u}}
-  {F : Set Cardinal.{u}} {Z Y : Set ℕ} {L : Ideal (ULift.{u} ℕ)}
-  {K : Ideal (Point δ × ℕ)}
 def AvoidBand (B : Cardinal.{u} → Set (Point δ × ℕ)) (F : Set Cardinal.{u})
     (x : Point δ) : Prop :=
   ∃ d, ∀ n ≥ d, ∀ ν ∈ F, (x,n+1) ∉ B ν
@@ -240,23 +187,10 @@ theorem RowAnchor.low_omitted (h : RowAnchor μ B j U)
   exact hn (h n ν hl (U.eventually_mono he
     (fun _ hz => hB.transitive ν _ hx hz)))
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# The original panel still lands in every sufficiently high clean layer
+## The original panel still lands in every sufficiently high clean layer
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν γ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j : Point δ} {C E T R D : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {n d N : ℕ}
-  {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ} {V : Point δ → Ideal (Point δ)}
-  {b : Point δ → Cardinal.{u}} {s : Point δ → ULift.{u} ℕ → Cardinal.{u}}
-  {F : Set Cardinal.{u}} {Z Y : Set ℕ} {L : Ideal (ULift.{u} ℕ)}
-  {K : Ideal (Point δ × ℕ)}
 def SurvivesBand (k : Point δ → Cardinal.{u}) (B : Cardinal.{u} → Set (Point δ × ℕ))
     (R : Set (Point δ)) (i : Point δ) (τ : Cardinal.{u}) (F : Set Cardinal.{u})
     (a : ULift.{u} ℕ → Cardinal.{u}) : Prop :=
@@ -288,23 +222,10 @@ theorem ExactPanel.survives (h : ExactPanel k μ B R i U τ V b) (hs : PureProfi
   exact fun ν hν => ha.low_omitted hk hp hB hV hv ((hl ν hν).trans ht.below)
     (hm n (le_of_max_le_right (le_of_max_le_right hn)) ν hν)
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Free heights on a single trace, without choosing another subsequence
+## Free heights on a single trace, without choosing another subsequence
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν γ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j : Point δ} {C E T R D : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {n d N : ℕ}
-  {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ} {V : Point δ → Ideal (Point δ)}
-  {b : Point δ → Cardinal.{u}} {s : Point δ → ULift.{u} ℕ → Cardinal.{u}}
-  {F : Set Cardinal.{u}} {Z Y : Set ℕ} {L : Ideal (ULift.{u} ℕ)}
-  {K : Ideal (Point δ × ℕ)}
 def heightFr (Z : Set ℕ) : Ideal (ULift.{u} ℕ) where
   Small A := ∃ d, ∀ n ≥ d, n ∈ Z → ¬ A ⟨n⟩
   empty_small := ⟨0,fun _ _ _ h => h⟩
@@ -336,23 +257,10 @@ theorem SurvivesBand.proper {a : ULift.{u} ℕ → Cardinal.{u}}
   obtain ⟨x,hx,_⟩ := ht n (le_of_max_le_left he)
   exact hd n (le_of_max_le_right he) hn x hx trivial
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Every surviving pure profile on the same cofinal trace has true cofinality modulo finite
+## Every surviving pure profile on the same cofinal trace has true cofinality modulo finite
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν γ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j : Point δ} {C E T R D : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {n d N : ℕ}
-  {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ} {V : Point δ → Ideal (Point δ)}
-  {b : Point δ → Cardinal.{u}} {s : Point δ → ULift.{u} ℕ → Cardinal.{u}}
-  {F : Set Cardinal.{u}} {Z Y : Set ℕ} {L : Ideal (ULift.{u} ℕ)}
-  {K : Ideal (Point δ × ℕ)}
 theorem PureProfile.countable_lt (h : PureProfile k V s) (hk : ∀ j, ℵ₀ ≤ k j)
     (hv : (V j).IsUltrafilterDual) (n : ULift.{u} ℕ) :
     #(ULift.{u} ℕ) < s j n := by
@@ -399,23 +307,10 @@ theorem SurvivesBand.value (h : SurvivesBand k B R i τ F (s j))
   intro L hu hl γ hγ
   exact ⟨(unique_tcf _ (ht L hu hl) hγ).le,(unique_tcf _ hγ (ht L hu hl)).le⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# One outer large set of inner laws works for every free height law on the band
+## One outer large set of inner laws works for every free height law on the band
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν γ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j : Point δ} {C E T R D : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {n d N : ℕ}
-  {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ} {V : Point δ → Ideal (Point δ)}
-  {b : Point δ → Cardinal.{u}} {s : Point δ → ULift.{u} ℕ → Cardinal.{u}}
-  {F : Set Cardinal.{u}} {Z Y : Set ℕ} {L : Ideal (ULift.{u} ℕ)}
-  {K : Ideal (Point δ × ℕ)}
 def CommonCleanTrace (k : Point δ → Cardinal.{u}) (B : Cardinal.{u} → Set (Point δ × ℕ))
     (R : Set (Point δ)) (i : Point δ) (τ : Cardinal.{u}) (F : Set Cardinal.{u}) (Z : Set ℕ)
     (W : Ideal (Point δ)) (a : ULift.{u} ℕ → Cardinal.{u}) : Prop :=
@@ -453,23 +348,10 @@ theorem ExactPanel.clean_orders (h : ExactPanel k μ B R i U τ V b) (hs : PureP
   exact ⟨hb,hval L hL hle,hL'.sites hk hp hw hB (hV j) hb,
     hs.heights hk hp (hV j) hL' (hval L hL hle)⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Simultaneous true cofinality for the entire band and for all selected anchors
+## Simultaneous true cofinality for the entire band and for all selected anchors
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν γ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j : Point δ} {C E T R D : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {n d N : ℕ}
-  {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ} {V : Point δ → Ideal (Point δ)}
-  {b : Point δ → Cardinal.{u}} {s : Point δ → ULift.{u} ℕ → Cardinal.{u}}
-  {F : Set Cardinal.{u}} {Z Y : Set ℕ} {L : Ideal (ULift.{u} ℕ)}
-  {K : Ideal (Point δ × ℕ)}
 theorem ExactPanel.narrow_trace (h : ExactPanel k μ B R i U τ V b) (hs : PureProfile k V s)
     (hk : ∀ j, ℵ₀ ≤ k j) (hp : ∀ j, #(Point δ) < k j) (hg : StrictMono k)
     (hw : ∀ j, pseudopower (omegaStep (k j)) = Order.succ (omegaStep (k j)))

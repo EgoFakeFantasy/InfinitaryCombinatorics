@@ -8,11 +8,11 @@ namespace InfinitaryCombinatorics.PCF
 open Cardinal Set PcfProject
 universe u
 
-variable {δ μ τ ν κ : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j : Point δ} {E Q T S C : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {n m : ℕ} {D : Set (Iio i)} {I : Type u} {K : Ideal I} {e : I → Point δ} {v : I → ℕ}
-  {F : Cardinal.{u} → Cardinal.{u}}
+variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}} {i j : Point δ}
+  {E Q T S C : Set (Point δ)} {U : Ideal (Point δ)} {V : Point δ → Ideal (Point δ)}
+  {G : Cardinal.{u} → Set (Point δ × ℕ)} {n : ℕ} {D : Set (Iio i)} {I : Type u} {K : Ideal I}
+  {e : I → Point δ} {v : I → ℕ}
+
 theorem FrozenTrace.canonical (p : FrozenTrace k G C i D) (h : CutRowData k μ G C)
     (hU : CutLaw (cutSlice C i D) i U) (n : ℕ) :
     HasTrueCofinality (frame (horizontalRow k n) U) (length (horizontalRow k n i)) := by
@@ -41,21 +41,10 @@ theorem FrozenTrace.reflect_pair (p : FrozenTrace k G C i D) (h : CutRowData k �
   exact (readout_tcf_iff r (rowArray_regular h.aleph)
     (PeakReadings.point_size h.aleph h.size) hU.ultra _).mpr ht
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Synchronizing the full countable incidence vector for each label
+## Synchronizing the full countable incidence vector for each label
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν κ : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j : Point δ} {E Q T S C : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {n m : ℕ} {D : Set (Iio i)} {I : Type u} {K : Ideal I} {e : I → Point δ} {v : I → ℕ}
-  {F : Cardinal.{u} → Cardinal.{u}}
 /-- One threshold works for all rows simultaneously. It can depend on
 the tested generator, but not on a row selector or a product ideal. -/
 theorem FrozenTrace.synchronize (p : FrozenTrace k G C i D) (h : CutRowData k μ G C)
@@ -82,21 +71,10 @@ theorem FrozenTrace.synchronize (p : FrozenTrace k G C i D) (h : CutRowData k μ
     exact ht n j hj ((show (t n).val < x.val from hn).trans hj')
   exact fun hm => h.system.transitive _ _ hm (p.read j hj n)
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Arbitrary moving rows on the original proper ideal
+## Arbitrary moving rows on the original proper ideal
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν κ : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j : Point δ} {E Q T S C : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {n m : ℕ} {D : Set (Iio i)} {I : Type u} {K : Ideal I} {e : I → Point δ} {v : I → ℕ}
-  {F : Cardinal.{u} → Cardinal.{u}}
 /-- This is an equivalence on the *same* proper ideal, not just a
 cofinality bound or an assertion about possible ultrafilter values. -/
 theorem FrozenTrace.transport (p : FrozenTrace k G C i D) (h : CutRowData k μ G C)
@@ -116,21 +94,10 @@ theorem FrozenTrace.transport (p : FrozenTrace k G C i D) (h : CutRowData k μ G
   rw [Ideal.pushforward_id] at ht
   exact ht
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Low terminal and high relayed values from one and the same outer law
+## Low terminal and high relayed values from one and the same outer law
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν κ : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j : Point δ} {E Q T S C : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {n m : ℕ} {D : Set (Iio i)} {I : Type u} {K : Ideal I} {e : I → Point δ} {v : I → ℕ}
-  {F : Cardinal.{u} → Cardinal.{u}}
 /-- The two readings keep the actual outer law. The joined reading
 uses the original relay table and the original terminal factors. -/
 structure TerminalLawPair (k b : Point δ → Cardinal.{u})
@@ -157,21 +124,10 @@ theorem FrozenTrace.pair (p : FrozenTrace k G C i D) (h : CutRowData k μ G C)
   exact (hw.ultra.eventually_or_eventually_not _).resolve_left fun he =>
     hm.not_ge (terminal_le_of_mem h.aleph h.size h.system hw.ultra hb he)
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# A nonvacuous split at a genuinely omitted uncountable cut
+## A nonvacuous split at a genuinely omitted uncountable cut
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν κ : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j : Point δ} {E Q T S C : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {n m : ℕ} {D : Set (Iio i)} {I : Type u} {K : Ideal I} {e : I → Point δ} {v : I → ℕ}
-  {F : Cardinal.{u} → Cardinal.{u}}
 theorem FrozenTrace.on_reflection (p : FrozenTrace k G C i D)
     (ht : ReflectsAt T i) (hs : T ⊆ C) :
     ReflectsAt (T ∩ cutSlice C i D) i := by

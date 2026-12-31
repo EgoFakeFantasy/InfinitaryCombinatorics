@@ -10,16 +10,12 @@ namespace InfinitaryCombinatorics.PCF
 open Cardinal Set PcfProject
 universe u
 
-section NestedTraceIterate
+variable {δ μ τ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
+  {G : Cardinal.{u} → Set (Point δ × ℕ)} {C E D T S : Set (Point δ)} {U V : Ideal (Point δ)}
+  {i j : Point δ} {d a b : ℕ} {hd : δ.IsRegular} {hu : ℵ₀ < δ}
+  {V₁ V₂ : Point δ → Ideal (Point δ)} {p q : Point δ → Cardinal.{u}} {F : Set (Point δ)}
 
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {C E D T S : Set (Point δ)}
-  {U V J : Ideal (Point δ)} {P : Point δ → Set (Ideal (Point δ))}
-  {i j : Point δ} {d a b n : ℕ} {hd : δ.IsRegular} {hu : ℵ₀ < δ}
-  {K : Ideal (CutFiber P)} {x : CutFiber P}
-  {L : Type u} {c : Point δ → L} {R : Set (Point δ) → Set (Point δ)}
-  {V₁ V₂ : Point δ → Ideal (Point δ)} {p q : Point δ → Cardinal.{u}}
-  {H F : Set (Point δ)} {A : Point δ → Cardinal.{u}}
+section NestedTraceIterate
 
 theorem TraceColumn.iterate (z : TraceColumn k E V₁ p)
     (w : NestedTrace k μ G E d) (h : CutRowData k μ G C)
@@ -36,15 +32,6 @@ theorem TraceColumn.iterate (z : TraceColumn k E V₁ p)
 end NestedTraceIterate
 
 section NestedTraceSeparation
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {C E D T S : Set (Point δ)}
-  {U V J : Ideal (Point δ)} {P : Point δ → Set (Ideal (Point δ))}
-  {i j : Point δ} {d a b n : ℕ} {hd : δ.IsRegular} {hu : ℵ₀ < δ}
-  {K : Ideal (CutFiber P)} {x : CutFiber P}
-  {L : Type u} {c : Point δ → L} {R : Set (Point δ) → Set (Point δ)}
-  {V₁ V₂ : Point δ → Ideal (Point δ)} {p q : Point δ → Cardinal.{u}}
-  {H F : Set (Point δ)} {A : Point δ → Cardinal.{u}}
 
 theorem TraceColumn.equal_at (z : TraceColumn k E V₁ p)
     (w : NestedTrace k μ G E d) (h : CutRowData k μ G C)
@@ -92,15 +79,6 @@ end NestedTraceSeparation
 
 section NestedTraceCrossing
 
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {C E D T S : Set (Point δ)}
-  {U V J : Ideal (Point δ)} {P : Point δ → Set (Ideal (Point δ))}
-  {i j : Point δ} {d a b n : ℕ} {hd : δ.IsRegular} {hu : ℵ₀ < δ}
-  {K : Ideal (CutFiber P)} {x : CutFiber P}
-  {L : Type u} {c : Point δ → L} {R : Set (Point δ) → Set (Point δ)}
-  {V₁ V₂ : Point δ → Ideal (Point δ)} {p q : Point δ → Cardinal.{u}}
-  {H F : Set (Point δ)} {A : Point δ → Cardinal.{u}}
-
 theorem TraceColumn.off_front (z : TraceColumn k E V₁ p)
     (w : NestedTrace k μ G E d) (h : CutRowData k μ G C)
     (hd : δ.IsRegular) :
@@ -128,15 +106,6 @@ theorem TraceColumn.off_front (z : TraceColumn k E V₁ p)
 end NestedTraceCrossing
 
 section TerminalColumnPair
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {C E D T S : Set (Point δ)}
-  {U V J : Ideal (Point δ)} {P : Point δ → Set (Ideal (Point δ))}
-  {i j : Point δ} {d a b n : ℕ} {hd : δ.IsRegular} {hu : ℵ₀ < δ}
-  {K : Ideal (CutFiber P)} {x : CutFiber P}
-  {L : Type u} {c : Point δ → L} {R : Set (Point δ) → Set (Point δ)}
-  {V₁ V₂ : Point δ → Ideal (Point δ)} {p q : Point δ → Cardinal.{u}}
-  {H F : Set (Point δ)} {A : Point δ → Cardinal.{u}}
 
 structure TerminalColumnPair (k : Point δ → Cardinal.{u}) (μ : Cardinal.{u})
     (G : Cardinal.{u} → Set (Point δ × ℕ)) (E T D : Set (Point δ)) (d b : ℕ)
@@ -174,15 +143,6 @@ theorem NestedTrace.pair (w : NestedTrace k μ G E d) (r : NestedTrace k μ G T 
 end TerminalColumnPair
 
 section ColumnPairAlternative
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {C E D T S : Set (Point δ)}
-  {U V J : Ideal (Point δ)} {P : Point δ → Set (Ideal (Point δ))}
-  {i j : Point δ} {d a b n : ℕ} {hd : δ.IsRegular} {hu : ℵ₀ < δ}
-  {K : Ideal (CutFiber P)} {x : CutFiber P}
-  {L : Type u} {c : Point δ → L} {R : Set (Point δ) → Set (Point δ)}
-  {V₁ V₂ : Point δ → Ideal (Point δ)} {p q : Point δ → Cardinal.{u}}
-  {H F : Set (Point δ)} {A : Point δ → Cardinal.{u}}
 
 theorem FiniteRowClub.front_any (hf : FiniteRowClub k μ)
     (h : CutRowData k μ G C) (hd : δ.IsRegular) (he : ∀ ξ < μ, ∃ i, ξ < k i)

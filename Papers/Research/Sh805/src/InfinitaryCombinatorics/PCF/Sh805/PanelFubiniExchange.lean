@@ -8,18 +8,13 @@ namespace InfinitaryCombinatorics.PCF
 open Cardinal Set PcfProject
 universe u
 
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j ε : Point δ} {C E T : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {d m n w : ℕ}
-  {S : ℕ → Set (Point δ)} {p q : ℕ → ℕ} {A R D X : Set (Point δ)} {γ : Cardinal.{u}}
+variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}} {i j : Point δ}
+  {C E T : Set (Point δ)} {U : Ideal (Point δ)} {B : Cardinal.{u} → Set (Point δ × ℕ)}
+  {m n w : ℕ} {A R D : Set (Point δ)} {γ : Cardinal.{u}} {P : ℕ → Set (Point δ)}
+  {r f : ℕ → ℕ} {V : Point δ → Ideal (Point δ)} {b : Point δ → Cardinal.{u}} {N : ℕ}
+  {L : Ideal (ULift.{u} ℕ)} {J : Point δ → Ideal (ULift.{u} ℕ)} {c : Point δ → Cardinal.{u}}
+  {s : Point δ → ULift.{u} ℕ → Cardinal.{u}} {t : ℕ → Fin N → Cardinal.{u}}
 
-  {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ} {V : Point δ → Ideal (Point δ)}
-  {b : Point δ → Cardinal.{u}} {g : Point δ → Point δ} {l : Point δ}
-
-  {S' : Set ℕ} {N : ℕ} {X' : Ideal (Point δ)} {L : Ideal (ULift.{u} ℕ)}
-  {J : Point δ → Ideal (ULift.{u} ℕ)} {H : Point δ → Ideal (Point δ × ℕ)}
-  {c : Point δ → Cardinal.{u}} {s : Point δ → ULift.{u} ℕ → Cardinal.{u}}
-  {t : ℕ → Fin N → Cardinal.{u}}
 structure FreeHeights (L : Ideal (ULift.{u} ℕ)) : Prop where
   ultra : L.IsUltrafilterDual
   tail : ∀ n : ℕ, L.Eventually fun m => n ≤ m.down
@@ -63,28 +58,10 @@ theorem FreeHeights.row (h : FreeHeights L) (hk : ∀ j, ℵ₀ ≤ k j)
   exact L.eventually_mono ((Ideal.fubini_eventually_iff L (heightSlice U) _).mp he)
     (fun n hn => ha n.down ν hl hn)
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Vertical minimal pp gives the original terminal value for every free height law
+## Vertical minimal pp gives the original terminal value for every free height law
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j ε : Point δ} {C E T : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {d m n w : ℕ}
-  {S : ℕ → Set (Point δ)} {p q : ℕ → ℕ} {A R D X : Set (Point δ)} {γ : Cardinal.{u}}
-
-  {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ} {V : Point δ → Ideal (Point δ)}
-  {b : Point δ → Cardinal.{u}} {g : Point δ → Point δ} {l : Point δ}
-
-  {S' : Set ℕ} {N : ℕ} {X' : Ideal (Point δ)} {L : Ideal (ULift.{u} ℕ)}
-  {J : Point δ → Ideal (ULift.{u} ℕ)} {H : Point δ → Ideal (Point δ × ℕ)}
-  {c : Point δ → Cardinal.{u}} {s : Point δ → ULift.{u} ℕ → Cardinal.{u}}
-  {t : ℕ → Fin N → Cardinal.{u}}
 theorem FreeHeights.at_site (h : FreeHeights L) (hk : ∀ j, ℵ₀ ≤ k j)
     (hp : ∀ j, #(Point δ) < k j)
     (hw : ∀ j, pseudopower (omegaStep (k j)) = Order.succ (omegaStep (k j)))
@@ -118,28 +95,10 @@ theorem FreeHeights.sites (h : FreeHeights L) (hk : ∀ j, ℵ₀ ≤ k j)
   exact fubini_tcf (rowArray_regular hk) hs (siteColumn L)
     (fun _ => h.ultra.pushforward _) (h.at_site hk hp hw hB) hU ht
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Read the pure values of each fixed source law before choosing any height filters
+## Read the pure values of each fixed source law before choosing any height filters
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j ε : Point δ} {C E T : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {d m n w : ℕ}
-  {S : ℕ → Set (Point δ)} {p q : ℕ → ℕ} {A R D X : Set (Point δ)} {γ : Cardinal.{u}}
-
-  {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ} {V : Point δ → Ideal (Point δ)}
-  {b : Point δ → Cardinal.{u}} {g : Point δ → Point δ} {l : Point δ}
-
-  {S' : Set ℕ} {N : ℕ} {X' : Ideal (Point δ)} {L : Ideal (ULift.{u} ℕ)}
-  {J : Point δ → Ideal (ULift.{u} ℕ)} {H : Point δ → Ideal (Point δ × ℕ)}
-  {c : Point δ → Cardinal.{u}} {s : Point δ → ULift.{u} ℕ → Cardinal.{u}}
-  {t : ℕ → Fin N → Cardinal.{u}}
 def PureProfile (k : Point δ → Cardinal.{u}) (V : Point δ → Ideal (Point δ))
     (s : Point δ → ULift.{u} ℕ → Cardinal.{u}) : Prop :=
   ∀ j n, HasTrueCofinality (frame (pairedRow k (fun _ => n.down)) (V j)) (length (s j n))
@@ -171,28 +130,10 @@ theorem PureProfile.heights (h : PureProfile k V s) (hk : ∀ j, ℵ₀ ≤ k j)
     (fun _ => hv.pushforward _)
     (fun n => (raw_height_iff hk hp hv _ _).mpr (h j n)) hL.ultra ht
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# An anchored profile is capped by its own terminal value
+## An anchored profile is capped by its own terminal value
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j ε : Point δ} {C E T : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {d m n w : ℕ}
-  {S : ℕ → Set (Point δ)} {p q : ℕ → ℕ} {A R D X : Set (Point δ)} {γ : Cardinal.{u}}
-
-  {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ} {V : Point δ → Ideal (Point δ)}
-  {b : Point δ → Cardinal.{u}} {g : Point δ → Point δ} {l : Point δ}
-
-  {S' : Set ℕ} {N : ℕ} {X' : Ideal (Point δ)} {L : Ideal (ULift.{u} ℕ)}
-  {J : Point δ → Ideal (ULift.{u} ℕ)} {H : Point δ → Ideal (Point δ × ℕ)}
-  {c : Point δ → Cardinal.{u}} {s : Point δ → ULift.{u} ℕ → Cardinal.{u}}
-  {t : ℕ → Fin N → Cardinal.{u}}
 theorem TerminalPanel.heights_top (h : TerminalPanel k μ B R i U V b)
     (hk : ∀ j, ℵ₀ ≤ k j) (hp : ∀ j, #(Point δ) < k j)
     (hB : JechSystem (rowArray k) B) (hJ : ∀ j, FreeHeights (J j)) :
@@ -215,28 +156,10 @@ theorem TerminalPanel.heights_cap (h : TerminalPanel k μ B R i U V b)
   U.eventually_mono (h.heights_top hk hp hB hJ)
     fun j hj => hB.tcf_le_of_mem ((hJ j).left (h.law j).ultra) (hc j) hj
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Height laws may vary arbitrarily from one anchor to the next
+## Height laws may vary arbitrarily from one anchor to the next
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j ε : Point δ} {C E T : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {d m n w : ℕ}
-  {S : ℕ → Set (Point δ)} {p q : ℕ → ℕ} {A R D X : Set (Point δ)} {γ : Cardinal.{u}}
-
-  {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ} {V : Point δ → Ideal (Point δ)}
-  {b : Point δ → Cardinal.{u}} {g : Point δ → Point δ} {l : Point δ}
-
-  {S' : Set ℕ} {N : ℕ} {X' : Ideal (Point δ)} {L : Ideal (ULift.{u} ℕ)}
-  {J : Point δ → Ideal (ULift.{u} ℕ)} {H : Point δ → Ideal (Point δ × ℕ)}
-  {c : Point δ → Cardinal.{u}} {s : Point δ → ULift.{u} ℕ → Cardinal.{u}}
-  {t : ℕ → Fin N → Cardinal.{u}}
 theorem ExactPanel.transposed (h : ExactPanel k μ B R i U τ V b)
     (hk : ∀ j, ℵ₀ ≤ k j) (hp : ∀ j, #(Point δ) < k j)
     (hw : ∀ j, pseudopower (omegaStep (k j)) = Order.succ (omegaStep (k j)))
@@ -272,28 +195,10 @@ theorem ExactPanel.transposed (h : ExactPanel k μ B R i U τ V b)
     exact (hJ j).row hk hw hB (hle.trans_lt hτ.below) ha hj
   exact (le_antisymm hle hge) ▸ hv
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# The very same value for both orders and for the profile of the swapped inner products
+## The very same value for both orders and for the profile of the swapped inner products
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j ε : Point δ} {C E T : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {d m n w : ℕ}
-  {S : ℕ → Set (Point δ)} {p q : ℕ → ℕ} {A R D X : Set (Point δ)} {γ : Cardinal.{u}}
-
-  {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ} {V : Point δ → Ideal (Point δ)}
-  {b : Point δ → Cardinal.{u}} {g : Point δ → Point δ} {l : Point δ}
-
-  {S' : Set ℕ} {N : ℕ} {X' : Ideal (Point δ)} {L : Ideal (ULift.{u} ℕ)}
-  {J : Point δ → Ideal (ULift.{u} ℕ)} {H : Point δ → Ideal (Point δ × ℕ)}
-  {c : Point δ → Cardinal.{u}} {s : Point δ → ULift.{u} ℕ → Cardinal.{u}}
-  {t : ℕ → Fin N → Cardinal.{u}}
 structure JointOrders (k : Point δ → Cardinal.{u}) (U : Ideal (Point δ))
     (τ : Cardinal.{u}) (V : Point δ → Ideal (Point δ)) (b : Point δ → Cardinal.{u})
     (s : Point δ → ULift.{u} ℕ → Cardinal.{u}) (J : Point δ → Ideal (ULift.{u} ℕ))
@@ -331,28 +236,10 @@ theorem ExactPanel.exchange (h : ExactPanel k μ B R i U τ V b) (hs : PureProfi
     (fun j => (hJ j).left (hV j)) ht hu hγ
   exact unique_tcf _ hi hy ▸ hγ
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# A repeated finite slot for the same original height law
+## A repeated finite slot for the same original height law
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j ε : Point δ} {C E T : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {d m n w : ℕ}
-  {S : ℕ → Set (Point δ)} {p q : ℕ → ℕ} {A R D X : Set (Point δ)} {γ : Cardinal.{u}}
-
-  {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ} {V : Point δ → Ideal (Point δ)}
-  {b : Point δ → Cardinal.{u}} {g : Point δ → Point δ} {l : Point δ}
-
-  {S' : Set ℕ} {N : ℕ} {X' : Ideal (Point δ)} {L : Ideal (ULift.{u} ℕ)}
-  {J : Point δ → Ideal (ULift.{u} ℕ)} {H : Point δ → Ideal (Point δ × ℕ)}
-  {c : Point δ → Cardinal.{u}} {s : Point δ → ULift.{u} ℕ → Cardinal.{u}}
-  {t : ℕ → Fin N → Cardinal.{u}}
 /-- Only true cofinalities of actual cut laws count; a generator contact
 or a formal label is not an entry. A height can have fewer than N entries. -/
 def NarrowAlong (k : Point δ → Cardinal.{u}) (R : Set (Point δ))
@@ -395,28 +282,10 @@ theorem ExactPanel.narrow_slot (h : ExactPanel k μ B R i U τ V b)
   exact ⟨x,U.eventually_mono he fun _ hj =>
     L.eventually_mono (L.eventually_and hj hx) fun _ hv => hv.1.trans hv.2.symm⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Common height trace and the true inner value, not just a bound
+## Common height trace and the true inner value, not just a bound
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j ε : Point δ} {C E T : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {d m n w : ℕ}
-  {S : ℕ → Set (Point δ)} {p q : ℕ → ℕ} {A R D X : Set (Point δ)} {γ : Cardinal.{u}}
-
-  {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ} {V : Point δ → Ideal (Point δ)}
-  {b : Point δ → Cardinal.{u}} {g : Point δ → Point δ} {l : Point δ}
-
-  {S' : Set ℕ} {N : ℕ} {X' : Ideal (Point δ)} {L : Ideal (ULift.{u} ℕ)}
-  {J : Point δ → Ideal (ULift.{u} ℕ)} {H : Point δ → Ideal (Point δ × ℕ)}
-  {c : Point δ → Cardinal.{u}} {s : Point δ → ULift.{u} ℕ → Cardinal.{u}}
-  {t : ℕ → Fin N → Cardinal.{u}}
 theorem JointOrders.common (h : JointOrders k U τ V b s (fun _ => L) c)
     (hs : PureProfile k V s) (hk : ∀ j, ℵ₀ ≤ k j) (hp : ∀ j, #(Point δ) < k j)
     (hu : U.IsUltrafilterDual) (hv : ∀ j, (V j).IsUltrafilterDual)
@@ -439,28 +308,10 @@ theorem JointOrders.common (h : JointOrders k U τ V b s (fun _ => L) c)
     (constant_tcf (h.regular i) hm hu.1)
   exact U.eventually_mono hi fun _ hj => hj.trans hh.symm
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# The same inner value in both orders along narrow pure rows
+## The same inner value in both orders along narrow pure rows
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j ε : Point δ} {C E T : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {d m n w : ℕ}
-  {S : ℕ → Set (Point δ)} {p q : ℕ → ℕ} {A R D X : Set (Point δ)} {γ : Cardinal.{u}}
-
-  {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ} {V : Point δ → Ideal (Point δ)}
-  {b : Point δ → Cardinal.{u}} {g : Point δ → Point δ} {l : Point δ}
-
-  {S' : Set ℕ} {N : ℕ} {X' : Ideal (Point δ)} {L : Ideal (ULift.{u} ℕ)}
-  {J : Point δ → Ideal (ULift.{u} ℕ)} {H : Point δ → Ideal (Point δ × ℕ)}
-  {c : Point δ → Cardinal.{u}} {s : Point δ → ULift.{u} ℕ → Cardinal.{u}}
-  {t : ℕ → Fin N → Cardinal.{u}}
 /-- The outside law is fixed, and the inside height law is arbitrary
 but common. This is a statement about true products, not just labels. -/
 def SameInnerOrder (k : Point δ → Cardinal.{u}) (τ : Cardinal.{u})
@@ -487,28 +338,10 @@ theorem ExactPanel.common_law (h : ExactPanel k μ B R i U τ V b)
   have he : b j = τ := le_antisymm (h.cap j) (h1 ▸ h2)
   exact ⟨he ▸ h.value j,h1 ▸ hc.pure j,he ▸ hc.site j,h1 ▸ hc.height j⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Anchored exchange before any height-law choices on one reflected club
+## Anchored exchange before any height-law choices on one reflected club
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j ε : Point δ} {C E T : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {d m n w : ℕ}
-  {S : ℕ → Set (Point δ)} {p q : ℕ → ℕ} {A R D X : Set (Point δ)} {γ : Cardinal.{u}}
-
-  {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ} {V : Point δ → Ideal (Point δ)}
-  {b : Point δ → Cardinal.{u}} {g : Point δ → Point δ} {l : Point δ}
-
-  {S' : Set ℕ} {N : ℕ} {X' : Ideal (Point δ)} {L : Ideal (ULift.{u} ℕ)}
-  {J : Point δ → Ideal (ULift.{u} ℕ)} {H : Point δ → Ideal (Point δ × ℕ)}
-  {c : Point δ → Cardinal.{u}} {s : Point δ → ULift.{u} ℕ → Cardinal.{u}}
-  {t : ℕ → Fin N → Cardinal.{u}}
 /-- No width condition for the three-law exchange. The last assertion
 upgrades that conclusion to agreement at inner laws for narrow rows. -/
 theorem ReceiverData.fubini_exchange (h : ReceiverData k μ C D B P r f)

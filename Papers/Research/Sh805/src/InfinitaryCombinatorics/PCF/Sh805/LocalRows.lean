@@ -11,13 +11,15 @@ namespace InfinitaryCombinatorics.PCF
 open Cardinal Set PcfProject
 universe u
 
-section LocalRowInputs
+variable {δ μ ν : Cardinal.{u}}
 
-variable {δ μ τ ν κ : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j : Point δ} {E Q T S C : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {n m : ℕ} {D : Set (Iio i)} {I : Type u} {K : Ideal I} {e : I → Point δ} {v : I → ℕ}
-  {F : Cardinal.{u} → Cardinal.{u}}
+section
+
+variable {κ : Cardinal.{u}} {k b : Point δ → Cardinal.{u}} {i j : Point δ}
+  {S C : Set (Point δ)} {U : Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
+  {n m : ℕ} {D : Set (Iio i)} {I : Type u} {e : I → Point δ}
+
+section LocalRowInputs
 
 /-- Work on a common support, which need not itself be a club.
 The output addresses in the pure-row test range over the whole input. -/
@@ -43,12 +45,6 @@ theorem CutRowData.size (h : CutRowData k μ G C) (j : Point δ) :
 end LocalRowInputs
 
 section LocalRowBounds
-
-variable {δ μ τ ν κ : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j : Point δ} {E Q T S C : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {n m : ℕ} {D : Set (Iio i)} {I : Type u} {K : Ideal I} {e : I → Point δ} {v : I → ℕ}
-  {F : Cardinal.{u} → Cardinal.{u}}
 
 theorem CutRowData.below_cut (h : CutRowData k μ G C) (hi : ℵ₀ < Order.cof (Iio i))
     (hl : Order.IsSuccLimit i) (n : ℕ) (hj : j < i) :
@@ -81,12 +77,6 @@ end LocalRowBounds
 
 section LocalRowWitness
 
-variable {δ μ τ ν κ : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j : Point δ} {E Q T S C : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {n m : ℕ} {D : Set (Iio i)} {I : Type u} {K : Ideal I} {e : I → Point δ} {v : I → ℕ}
-  {F : Cardinal.{u} → Cardinal.{u}}
-
 noncomputable def cutRowHeight : ℕ → Cardinal.{u} → Cardinal.{u}
   | 0 => fun x => Order.succ (omegaStep x)
   | n+1 => fun x => finStep x (n+1)
@@ -116,12 +106,6 @@ theorem CutRowData.realize (h : CutRowData k μ G C) (hi : ℵ₀ < Order.cof (I
 end LocalRowWitness
 
 section LocalRowClub
-
-variable {δ μ τ ν κ : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j : Point δ} {E Q T S C : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {n m : ℕ} {D : Set (Iio i)} {I : Type u} {K : Ideal I} {e : I → Point δ} {v : I → ℕ}
-  {F : Cardinal.{u} → Cardinal.{u}}
 
 def cutSlice (C : Set (Point δ)) (i : Point δ) (D : Set (Iio i)) : Set (Point δ) :=
   {j ∈ C | ∃ h : j < i, (⟨j,h⟩ : Iio i) ∈ D}
@@ -157,14 +141,11 @@ theorem CutRowData.local_club (h : CutRowData k μ G C) (hi : ℵ₀ < Order.cof
 
 end LocalRowClub
 
-section InitialClubRestriction
+section
 
-variable {δ μ τ ν κ : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j : Point δ} {E Q T S C : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {n m : ℕ} {D : Set (Iio i)} {I : Type u} {K : Ideal I} {e : I → Point δ} {v : I → ℕ}
-  {F : Cardinal.{u} → Cardinal.{u}}
-  {A H : Set (Point δ)} {g : Point δ → Point δ} {w : Point κ → Point δ}
+variable {A : Set (Point δ)} {w : Point κ → Point δ}
+
+section InitialClubRestriction
 
 theorem initial_club_at_accumulation (hA : IsClub A) (ha : i ∈ StrictLimitPoints A) :
     IsClub {j : Iio i | j.val ∈ A} := by
@@ -204,13 +185,6 @@ end InitialClubRestriction
 
 section LocalCofinalSites
 
-variable {δ μ τ ν κ : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j : Point δ} {E Q T S C : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {n m : ℕ} {D : Set (Iio i)} {I : Type u} {K : Ideal I} {e : I → Point δ} {v : I → ℕ}
-  {F : Cardinal.{u} → Cardinal.{u}}
-  {A H : Set (Point δ)} {g : Point δ → Point δ} {w : Point κ → Point δ}
-
 theorem ContinuousCut.preserves_initial_cof (hw : ContinuousCut w i)
     {t : Point κ} (ht : Order.IsSuccLimit t) :
     Order.cof (Iio (w t)) = Order.cof (Iio t) := by
@@ -241,23 +215,18 @@ theorem countable_stations_reflect (hi : ℵ₀ < Order.cof (Iio i)) :
 
 end LocalCofinalSites
 
-section FiniteLowScreen
+end
 
-variable {δ μ τ ν γ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j : Point δ} {C E T R D : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {n d N : ℕ}
-  {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ} {V : Point δ → Ideal (Point δ)}
-  {b : Point δ → Cardinal.{u}} {s : Point δ → ULift.{u} ℕ → Cardinal.{u}}
-  {F : Set Cardinal.{u}} {Z Y : Set ℕ} {L : Ideal (ULift.{u} ℕ)}
-  {K : Ideal (Point δ × ℕ)}
-  {A X : Set (Point δ)} {W : Ideal (Point δ)} {a : ULift.{u} ℕ → Cardinal.{u}}
-  {x : ℕ → Point δ} {z : ℕ → Set ℕ} {q : ℕ → Cardinal.{u}}
-  {Y₀ : ℕ → Set (Point δ)} {a₀ : ℕ → Cardinal.{u}} {d₀ : ℕ}
-  {H : ℕ → Point δ → Ideal (Point δ)} {c : ℕ → Point δ → Cardinal.{u}}
-  {s₀ : ℕ → Point δ} {κ : Cardinal.{u}} {R₀ : Set (Point δ)}
-  {J : Point δ → ℕ → Point δ → Ideal (Point δ)}
-  {M : Point δ → ℕ} {Z₀ : Point δ → Ideal (Point δ)}
-  {N₀ : Point δ → ℕ} {F₀ : Finset Cardinal.{u}} {e : ℕ → ℕ}
+end
+
+section
+
+variable {γ : Cardinal.{u}} {k : Point δ → Cardinal.{u}} {j : Point δ} {U : Ideal (Point δ)}
+  {B : Cardinal.{u} → Set (Point δ × ℕ)} {n d : ℕ} {b : Point δ → Cardinal.{u}}
+  {F : Set Cardinal.{u}} {a : ULift.{u} ℕ → Cardinal.{u}} {x : ℕ → Point δ}
+  {F₀ : Finset Cardinal.{u}}
+
+section FiniteLowScreen
 
 theorem finite_site_tests {α : Type*} {F : Finset α} {P₁ : α → Point δ → Prop}
     (h : ∀ x ∈ F, U.Eventually (P₁ x)) :
@@ -282,22 +251,6 @@ end FiniteLowScreen
 
 section FirstScreenExit
 
-variable {δ μ τ ν γ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j : Point δ} {C E T R D : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {n d N : ℕ}
-  {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ} {V : Point δ → Ideal (Point δ)}
-  {b : Point δ → Cardinal.{u}} {s : Point δ → ULift.{u} ℕ → Cardinal.{u}}
-  {F : Set Cardinal.{u}} {Z Y : Set ℕ} {L : Ideal (ULift.{u} ℕ)}
-  {K : Ideal (Point δ × ℕ)}
-  {A X : Set (Point δ)} {W : Ideal (Point δ)} {a : ULift.{u} ℕ → Cardinal.{u}}
-  {x : ℕ → Point δ} {z : ℕ → Set ℕ} {q : ℕ → Cardinal.{u}}
-  {Y₀ : ℕ → Set (Point δ)} {a₀ : ℕ → Cardinal.{u}} {d₀ : ℕ}
-  {H : ℕ → Point δ → Ideal (Point δ)} {c : ℕ → Point δ → Cardinal.{u}}
-  {s₀ : ℕ → Point δ} {κ : Cardinal.{u}} {R₀ : Set (Point δ)}
-  {J : Point δ → ℕ → Point δ → Ideal (Point δ)}
-  {M : Point δ → ℕ} {Z₀ : Point δ → Ideal (Point δ)}
-  {N₀ : Point δ → ℕ} {F₀ : Finset Cardinal.{u}} {e : ℕ → ℕ}
-
 theorem missing_screen_tail (hk : ∀ j, ℵ₀ ≤ k j)
     (hw : ∀ j, pseudopower (omegaStep (k j)) = Order.succ (omegaStep (k j)))
     (hB : JechSystem (rowArray k) B) (h : ∀ γ ∈ F₀, (j,0) ∉ B γ) (d : ℕ) :
@@ -319,15 +272,12 @@ theorem missing_screen_tail (hk : ∀ j, ℵ₀ ≤ k j)
 
 end FirstScreenExit
 
+end
+
 section CutRowFiniteTest
 
-variable {δ μ τ ν κ : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j : Point δ} {E Q T S C : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {n m : ℕ} {D : Set (Iio i)} {I : Type u} {K : Ideal I} {e : I → Point δ} {v : I → ℕ}
-  {F : Cardinal.{u} → Cardinal.{u}}
-  {A H : Set (Point δ)} {g : Point δ → Point δ} {w : Point κ → Point δ}
-  {d : ℕ} {X Y : Set (Point δ)} {l : Point δ} {r : I → Point δ × ℕ}
+variable {k : Point δ → Cardinal.{u}} {i j : Point δ} {C : Set (Point δ)}
+  {G : Cardinal.{u} → Set (Point δ × ℕ)} {n m : ℕ} {I : Type u} {r : I → Point δ × ℕ}
 
 theorem CutRowData.cut_test (h : CutRowData k μ G C) (i : Point δ) :
     ∃ P : Finset Cardinal.{u}, (∀ γ ∈ P, γ ≤ horizontalRow k 0 i) ∧

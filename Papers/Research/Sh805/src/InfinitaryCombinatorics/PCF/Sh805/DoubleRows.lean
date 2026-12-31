@@ -12,15 +12,13 @@ namespace InfinitaryCombinatorics.PCF
 open Cardinal Set PcfProject
 universe u
 
-section SignedRowLadder
+variable {δ μ τ : Cardinal.{u}} {k : Point δ → Cardinal.{u}} {C E H T X : Set (Point δ)}
+  {J U K : Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)} {a m n r : ℕ}
+  {i j : Point δ} {e f : ℕ → Point δ} {x : Point δ → ℕ → Point δ} {q : Point δ → Point δ}
+  {b c : ℕ → Cardinal.{u}} {L : ℕ → Point δ → Cardinal.{u}} {P : ℕ × ℕ → Point δ → Prop}
+  {z : ℕ × ℕ → Prop}
 
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {C E H S T X Y : Set (Point δ)} {J U K : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a m n r R : ℕ}
-  {i j : Point δ} {e f : ℕ → Point δ} {x : Point δ → ℕ → Point δ}
-  {q : Point δ → Point δ} {b c : ℕ → Cardinal.{u}}
-  {L : ℕ → Point δ → Cardinal.{u}}
-  {P : ℕ × ℕ → Point δ → Prop} {z : ℕ × ℕ → Prop}
+section SignedRowLadder
 
 theorem signed_row_ladder (h : CutRowData k μ G C)
     (hi : i ∈ StrictLimitPoints X) (hc : Order.cof (Iio i) = ℵ₀)
@@ -57,14 +55,6 @@ end SignedRowLadder
 
 section LeafLengthTable
 
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {C E H S T X Y : Set (Point δ)} {J U K : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a m n r R : ℕ}
-  {i j : Point δ} {e f : ℕ → Point δ} {x : Point δ → ℕ → Point δ}
-  {q : Point δ → Point δ} {b c : ℕ → Cardinal.{u}}
-  {L : ℕ → Point δ → Cardinal.{u}}
-  {P : ℕ × ℕ → Point δ → Prop} {z : ℕ × ℕ → Prop}
-
 theorem leaf_length_table (h : CutRowData k μ G C)
     (ht : T ⊆ StrictLimitPoints X) (hn : T.Nonempty)
     (hc : ∀ i ∈ T, Order.cof (Iio i) = ℵ₀)
@@ -93,14 +83,6 @@ theorem leaf_length_table (h : CutRowData k μ G C)
 end LeafLengthTable
 
 section DoubleRowSource
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {C E H S T X Y : Set (Point δ)} {J U K : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a m n r R : ℕ}
-  {i j : Point δ} {e f : ℕ → Point δ} {x : Point δ → ℕ → Point δ}
-  {q : Point δ → Point δ} {b c : ℕ → Cardinal.{u}}
-  {L : ℕ → Point δ → Cardinal.{u}}
-  {P : ℕ × ℕ → Point δ → Prop} {z : ℕ × ℕ → Prop}
 
 /-- The owners e and leaves x are actual ladders, not just addresses
 of smaller factors in equivalent products. L, b and c are respectively
@@ -137,14 +119,6 @@ end DoubleRowSource
 
 section DoubleRowValues
 
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {C E H S T X Y : Set (Point δ)} {J U K : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a m n r R : ℕ}
-  {i j : Point δ} {e f : ℕ → Point δ} {x : Point δ → ℕ → Point δ}
-  {q : Point δ → Point δ} {b c : ℕ → Cardinal.{u}}
-  {L : ℕ → Point δ → Cardinal.{u}}
-  {P : ℕ × ℕ → Point δ → Prop} {z : ℕ × ℕ → Prop}
-
 theorem DoubleRowSource.products (w : DoubleRowSource k T X i P e x q L b c z)
     (ha : ∀ j, ℵ₀ ≤ k j) :
     FullReturnProducts k e e x c b := by
@@ -175,14 +149,6 @@ theorem DoubleRowSource.leaf_tail (w : DoubleRowSource k T X i P e x q L b c z)
 end DoubleRowValues
 
 section DoubleRowChoices
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {C E H S T X Y : Set (Point δ)} {J U K : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a m n r R : ℕ}
-  {i j : Point δ} {e f : ℕ → Point δ} {x : Point δ → ℕ → Point δ}
-  {q : Point δ → Point δ} {b c : ℕ → Cardinal.{u}}
-  {L : ℕ → Point δ → Cardinal.{u}}
-  {P : ℕ × ℕ → Point δ → Prop} {z : ℕ × ℕ → Prop}
 
 theorem double_row_choices (h : CutRowData k μ G C)
     (hi : i ∈ StrictLimitPoints T) (hci : Order.cof (Iio i) = ℵ₀)
@@ -228,14 +194,6 @@ theorem double_row_choices (h : CutRowData k μ G C)
 end DoubleRowChoices
 
 section SharedCutSpine
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {C E H S T X Y : Set (Point δ)} {J U K : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a m n r R : ℕ}
-  {i j : Point δ} {e f : ℕ → Point δ} {x : Point δ → ℕ → Point δ}
-  {q : Point δ → Point δ} {b c : ℕ → Cardinal.{u}}
-  {L : ℕ → Point δ → Cardinal.{u}}
-  {P : ℕ × ℕ → Point δ → Prop} {z : ℕ × ℕ → Prop}
 
 structure SharedCutSpine (k : Point δ → Cardinal.{u}) (E H T X : Set (Point δ))
     (i : Point δ) (a : ℕ) (P : ℕ × ℕ → Point δ → Prop)

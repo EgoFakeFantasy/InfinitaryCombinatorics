@@ -10,14 +10,15 @@ namespace InfinitaryCombinatorics.PCF
 open Cardinal Set PcfProject
 universe u
 
-section CutPanelTail
-
 variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {C E D T S : Set (Point δ)}
-  {U V J : Ideal (Point δ)} {P : Point δ → Set (Ideal (Point δ))}
+  {G : Cardinal.{u} → Set (Point δ × ℕ)} {C E D T S : Set (Point δ)} {U : Ideal (Point δ)}
   {i j : Point δ} {d a b n : ℕ} {hd : δ.IsRegular} {hu : ℵ₀ < δ}
-  {H : Point δ → ℕ → Point δ → Prop}
-  {R : Set (Point δ)} {l : Point δ} {s : Point δ → Point δ}
+
+section
+
+variable {H : Point δ → ℕ → Point δ → Prop} {l : Point δ}
+
+section CutPanelTail
 
 def cutPanel (E : Set (Point δ)) (H : Point δ → ℕ → Point δ → Prop)
     (a b : ℕ) (i : Point δ) : Set (Point δ) :=
@@ -69,13 +70,6 @@ end CutPanelTail
 
 section CutPanelFilter
 
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {C E D T S : Set (Point δ)}
-  {U V J : Ideal (Point δ)} {P : Point δ → Set (Ideal (Point δ))}
-  {i j : Point δ} {d a b n : ℕ} {hd : δ.IsRegular} {hu : ℵ₀ < δ}
-  {H : Point δ → ℕ → Point δ → Prop}
-  {R : Set (Point δ)} {l : Point δ} {s : Point δ → Point δ}
-
 def cutPanelIdeal (E : Set (Point δ)) (H : Point δ → ℕ → Point δ → Prop)
     (a : ℕ) (T : Set (Point δ)) (i : Point δ) (hi : ∃ l, l < i) : Ideal (Point δ) where
   Small A := ∃ b, ∃ l < i, ∀ j ∈ T, j ∈ cutPanel E H a b i → l < j → ¬ A j
@@ -111,13 +105,6 @@ end CutPanelFilter
 
 section CompletePanelSites
 
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {C E D T S : Set (Point δ)}
-  {U V J : Ideal (Point δ)} {P : Point δ → Set (Ideal (Point δ))}
-  {i j : Point δ} {d a b n : ℕ} {hd : δ.IsRegular} {hu : ℵ₀ < δ}
-  {H : Point δ → ℕ → Point δ → Prop}
-  {R : Set (Point δ)} {l : Point δ} {s : Point δ → Point δ}
-
 def missesHats (k : Point δ → Cardinal.{u})
     (G : Cardinal.{u} → Set (Point δ × ℕ)) (i : Point δ) (n : ℕ) (j : Point δ) : Prop :=
   (j,n+1) ∉ cutHats k G i
@@ -143,12 +130,9 @@ theorem CutRowData.contact_sites (h : CutRowData k μ G C)
 
 end CompletePanelSites
 
-section PanelCoupling
+end
 
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {C E D T S : Set (Point δ)}
-  {U V J : Ideal (Point δ)} {P : Point δ → Set (Ideal (Point δ))}
-  {i j : Point δ} {d a b n : ℕ} {hd : δ.IsRegular} {hu : ℵ₀ < δ}
+section PanelCoupling
 
 theorem CutRowData.panel_front_stationary (h : CutRowData k μ G C)
     (q : TracePlateau k μ G E d) (hd : δ.IsRegular) (ha : d ≤ a) (hp : 0 < a)
@@ -161,11 +145,6 @@ theorem CutRowData.panel_front_stationary (h : CutRowData k μ G C)
 end PanelCoupling
 
 section CutContactSupply
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {C E D T S : Set (Point δ)}
-  {U V J : Ideal (Point δ)} {P : Point δ → Set (Ideal (Point δ))}
-  {i j : Point δ} {d a b n : ℕ} {hd : δ.IsRegular} {hu : ℵ₀ < δ}
 
 theorem ClubReservoir.raise_contact (w : ClubReservoir E (HighContact k E a))
     (q : TracePlateau k μ G E d) (h : CutRowData k μ G C)
@@ -201,11 +180,6 @@ end CutContactSupply
 
 section CutPanelCap
 
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {C E D T S : Set (Point δ)}
-  {U V J : Ideal (Point δ)} {P : Point δ → Set (Ideal (Point δ))}
-  {i j : Point δ} {d a b n : ℕ} {hd : δ.IsRegular} {hu : ℵ₀ < δ}
-
 /-- Each listed subset of the original array has all its possible values
 bounded by the cut terminal. The lists can change from row to row. -/
 def LowArrayCap (k : Point δ → Cardinal.{u}) (i : Point δ)
@@ -231,11 +205,6 @@ theorem LowArrayCap.reject {B : Set (Point δ × ℕ)} (z : LowArrayCap k i B)
 end CutPanelCap
 
 section CutPanelFailure
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {C E D T S : Set (Point δ)}
-  {U V J : Ideal (Point δ)} {P : Point δ → Set (Ideal (Point δ))}
-  {i j : Point δ} {d a b n : ℕ} {hd : δ.IsRegular} {hu : ℵ₀ < δ}
 
 def PanelCover (k : Point δ → Cardinal.{u}) (E : Set (Point δ))
     (i : Point δ) (a : ℕ) : Prop :=

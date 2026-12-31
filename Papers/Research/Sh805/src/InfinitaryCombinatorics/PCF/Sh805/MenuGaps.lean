@@ -11,16 +11,13 @@ namespace InfinitaryCombinatorics.PCF
 open Cardinal Set PcfProject
 universe u
 
-section NestedCarrierCap
-
 variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {C E D T S : Set (Point δ)}
-  {U V J : Ideal (Point δ)} {P : Point δ → Set (Ideal (Point δ))}
-  {i j : Point δ} {d a b n : ℕ} {hd : δ.IsRegular} {hu : ℵ₀ < δ}
-  {K : Ideal (CutFiber P)} {x : CutFiber P}
-  {L : Type u} {c : Point δ → L} {R : Set (Point δ) → Set (Point δ)}
-  {V₁ V₂ : Point δ → Ideal (Point δ)} {p q : Point δ → Cardinal.{u}}
-  {H F : Set (Point δ)} {A : Point δ → Cardinal.{u}}
+  {G : Cardinal.{u} → Set (Point δ × ℕ)} {C E D T S : Set (Point δ)} {U V : Ideal (Point δ)}
+  {P : Point δ → Set (Ideal (Point δ))} {i j : Point δ} {d a b n : ℕ} {hd : δ.IsRegular}
+  {hu : ℵ₀ < δ} {x : CutFiber P} {p q : Point δ → Cardinal.{u}} {H F : Set (Point δ)}
+  {A : Point δ → Cardinal.{u}}
+
+section NestedCarrierCap
 
 theorem NestedTrace.carrier_cap (w : NestedTrace k μ G E d)
     (h : CutRowData k μ G C) (he : ∀ ξ < μ, ∃ i, ξ < k i)
@@ -53,15 +50,6 @@ end NestedCarrierCap
 
 section AllLateColumnGap
 
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {C E D T S : Set (Point δ)}
-  {U V J : Ideal (Point δ)} {P : Point δ → Set (Ideal (Point δ))}
-  {i j : Point δ} {d a b n : ℕ} {hd : δ.IsRegular} {hu : ℵ₀ < δ}
-  {K : Ideal (CutFiber P)} {x : CutFiber P}
-  {L : Type u} {c : Point δ → L} {R : Set (Point δ) → Set (Point δ)}
-  {V₁ V₂ : Point δ → Ideal (Point δ)} {p q : Point δ → Cardinal.{u}}
-  {H F : Set (Point δ)} {A : Point δ → Cardinal.{u}}
-
 theorem MissesColumn.all_late (v : MissesColumn k G S T a)
     (h : CutRowData k μ G C) (hd : δ.IsRegular)
     (w : NestedTrace k μ G E d) (r : NestedTrace k μ G T b)
@@ -93,15 +81,6 @@ end AllLateColumnGap
 
 section TwoSidedColumnGap
 
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {C E D T S : Set (Point δ)}
-  {U V J : Ideal (Point δ)} {P : Point δ → Set (Ideal (Point δ))}
-  {i j : Point δ} {d a b n : ℕ} {hd : δ.IsRegular} {hu : ℵ₀ < δ}
-  {K : Ideal (CutFiber P)} {x : CutFiber P}
-  {L : Type u} {c : Point δ → L} {R : Set (Point δ) → Set (Point δ)}
-  {V₁ V₂ : Point δ → Ideal (Point δ)} {p q : Point δ → Cardinal.{u}}
-  {H F : Set (Point δ)} {A : Point δ → Cardinal.{u}}
-
 structure ColumnGap (k : Point δ → Cardinal.{u}) (G : Cardinal.{u} → Set (Point δ × ℕ))
     (S T D : Set (Point δ)) (a : ℕ) (p : Point δ → Cardinal.{u}) : Prop where
   misses : MissesColumn k G S T a
@@ -130,15 +109,6 @@ end TwoSidedColumnGap
 
 section UniformColumnExchange
 
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {C E D T S : Set (Point δ)}
-  {U V J : Ideal (Point δ)} {P : Point δ → Set (Ideal (Point δ))}
-  {i j : Point δ} {d a b n : ℕ} {hd : δ.IsRegular} {hu : ℵ₀ < δ}
-  {K : Ideal (CutFiber P)} {x : CutFiber P}
-  {L : Type u} {c : Point δ → L} {R : Set (Point δ) → Set (Point δ)}
-  {V₁ V₂ : Point δ → Ideal (Point δ)} {p q : Point δ → Cardinal.{u}}
-  {H F : Set (Point δ)} {A : Point δ → Cardinal.{u}}
-
 theorem TerminalColumnPair.exchange (z : TerminalColumnPair k μ G E T D d b p q)
     (h : CutRowData k μ G C) (hd : δ.IsRegular)
     (hs : S ⊆ E) (hS : PcfProject.Stationary S)
@@ -164,15 +134,6 @@ theorem TerminalColumnPair.exchange (z : TerminalColumnPair k μ G E T D d b p q
 end UniformColumnExchange
 
 section CommonMenuSum
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {C E D T S : Set (Point δ)}
-  {U V J : Ideal (Point δ)} {P : Point δ → Set (Ideal (Point δ))}
-  {i j : Point δ} {d a b n : ℕ} {hd : δ.IsRegular} {hu : ℵ₀ < δ}
-  {K : Ideal (CutFiber P)} {x : CutFiber P}
-  {L : Type u} {c : Point δ → L} {R : Set (Point δ) → Set (Point δ)}
-  {V₁ V₂ : Point δ → Ideal (Point δ)} {p q : Point δ → Cardinal.{u}}
-  {H F : Set (Point δ)} {A : Point δ → Cardinal.{u}}
 
 theorem CutRowData.menu_sum (h : CutRowData k μ G C) (u : U.IsUltrafilterDual)
     (hA : ∀ j, OnSupport (rowArray k) (columnMenu S a) (A j))
@@ -214,15 +175,6 @@ theorem CutRowData.block_carrier (h : CutRowData k μ G C)
 end CommonMenuSum
 
 section CommonMenuBound
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {C E D T S : Set (Point δ)}
-  {U V J : Ideal (Point δ)} {P : Point δ → Set (Ideal (Point δ))}
-  {i j : Point δ} {d a b n : ℕ} {hd : δ.IsRegular} {hu : ℵ₀ < δ}
-  {K : Ideal (CutFiber P)} {x : CutFiber P}
-  {L : Type u} {c : Point δ → L} {R : Set (Point δ) → Set (Point δ)}
-  {V₁ V₂ : Point δ → Ideal (Point δ)} {p q : Point δ → Cardinal.{u}}
-  {H F : Set (Point δ)} {A : Point δ → Cardinal.{u}}
 
 theorem NestedTrace.common_cofinal (w : NestedTrace k μ G E d)
     (h : CutRowData k μ G C) (hd : δ.IsRegular)
@@ -268,15 +220,6 @@ theorem MissesColumn.common_bound (v : MissesColumn k G S T a)
 end CommonMenuBound
 
 section TerminalColumnStrong
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {C E D T S : Set (Point δ)}
-  {U V J : Ideal (Point δ)} {P : Point δ → Set (Ideal (Point δ))}
-  {i j : Point δ} {d a b n : ℕ} {hd : δ.IsRegular} {hu : ℵ₀ < δ}
-  {K : Ideal (CutFiber P)} {x : CutFiber P}
-  {L : Type u} {c : Point δ → L} {R : Set (Point δ) → Set (Point δ)}
-  {V₁ V₂ : Point δ → Ideal (Point δ)} {p q : Point δ → Cardinal.{u}}
-  {H F : Set (Point δ)} {A : Point δ → Cardinal.{u}}
 
 def MenuApart (k : Point δ → Cardinal.{u}) (S H : Set (Point δ)) (a b : ℕ)
     (μ : Cardinal.{u}) : Prop :=

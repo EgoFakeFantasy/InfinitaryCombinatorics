@@ -8,12 +8,9 @@ namespace InfinitaryCombinatorics.PCF
 open Cardinal Set PcfProject
 universe u
 
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {C E H S T X Y D Z : Set (Point δ)} {J U V : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a m n r d : ℕ}
-  {i p j : Point δ} {P Q : Point δ → Set (Ideal (Point δ))}
-  {𝒜 : Set (Ideal (Point δ))}
-  {s : ℕ → Point δ → Cardinal.{u}}
+variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}} {C E S D : Set (Point δ)}
+  {U V : Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)} {a m n r d : ℕ}
+  {i j : Point δ} {P Q : Point δ → Set (Ideal (Point δ))} {s : ℕ → Point δ → Cardinal.{u}}
   {W : ℕ → Point δ → Set (Ideal (Point δ))} {f : ℕ → Cardinal.{u}}
 
 theorem ClubScoreTower.source (w : ClubScoreTower k E P s W) (h : CutRowData k μ G C)
@@ -38,23 +35,9 @@ theorem ClubScoreTower.same (w : ClubScoreTower k E P s W) (h : CutRowData k μ 
     ⟨fun hr => unique_tcf _ (ht n) hr ▸ hV.actual n,
       fun hr => unique_tcf _ (hV.actual n) hr ▸ ht n⟩⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# All fixed finite rows on a club-extending law have the true global upper bound
+## All fixed finite rows on a club-extending law have the true global upper bound
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {C E H S T X Y D Z : Set (Point δ)} {J U V : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a m n r d : ℕ}
-  {i p j : Point δ} {P Q : Point δ → Set (Ideal (Point δ))}
-  {𝒜 : Set (Ideal (Point δ))}
-  {s : ℕ → Point δ → Cardinal.{u}}
-  {W : ℕ → Point δ → Set (Ideal (Point δ))} {f : ℕ → Cardinal.{u}}
 
 theorem GlobalScoreLaw.upper (v : GlobalScoreLaw k E V f) (h : CutRowData k μ G C)
     (hd : δ.IsRegular) (hm : μ.IsSingular) (he : ∀ ξ < μ, ∃ i, ξ < k i)
@@ -92,23 +75,9 @@ theorem GlobalScoreLaw.upper (v : GlobalScoreLaw k E V f) (h : CutRowData k μ G
   obtain ⟨m,hm,hh⟩ := hq j h₁
   exact h₂ m hm hm hh
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# The simultaneous source readings lie strictly above the singular limit
+## The simultaneous source readings lie strictly above the singular limit
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {C E H S T X Y D Z : Set (Point δ)} {J U V : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a m n r d : ℕ}
-  {i p j : Point δ} {P Q : Point δ → Set (Ideal (Point δ))}
-  {𝒜 : Set (Ideal (Point δ))}
-  {s : ℕ → Point δ → Cardinal.{u}}
-  {W : ℕ → Point δ → Set (Ideal (Point δ))} {f : ℕ → Cardinal.{u}}
 
 theorem GlobalScoreLaw.above (v : GlobalScoreLaw k E V f) (h : CutRowData k μ G C)
     (hm : μ.IsSingular) (he : ∀ ξ < μ, ∃ i, ξ < k i)
@@ -134,23 +103,9 @@ theorem GlobalScoreLaw.finite (v : GlobalScoreLaw k E V f) (h : CutRowData k μ 
   obtain ⟨m,hr⟩ := mem_finStep_interval (v.above h hm he (n+1)) (v.upper h hd hm he n)
   exact ⟨m.val,Nat.le_of_lt_succ m.isLt,hr⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# The same normal stage forces high local scores, before any outer ultrafilter
+## The same normal stage forces high local scores, before any outer ultrafilter
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {C E H S T X Y D Z : Set (Point δ)} {J U V : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a m n r d : ℕ}
-  {i p j : Point δ} {P Q : Point δ → Set (Ideal (Point δ))}
-  {𝒜 : Set (Ideal (Point δ))}
-  {s : ℕ → Point δ → Cardinal.{u}}
-  {W : ℕ → Point δ → Set (Ideal (Point δ))} {f : ℕ → Cardinal.{u}}
 
 theorem ClubScoreTower.high
     (w : ClubScoreTower k E (HighContact k E a) s W)
@@ -183,23 +138,9 @@ theorem ClubScoreTower.transfer_bound
   obtain ⟨V,f,v,ht⟩ := w.source h hd hU hj
   exact ⟨V,f,v,ht,v.above h hm he 0,v.finite h hd hm he⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# At a fixed finite stage no further strengthening of the outer ideal is needed
+## At a fixed finite stage no further strengthening of the outer ideal is needed
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {C E H S T X Y D Z : Set (Point δ)} {J U V : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a m n r d : ℕ}
-  {i p j : Point δ} {P Q : Point δ → Set (Ideal (Point δ))}
-  {𝒜 : Set (Ideal (Point δ))}
-  {s : ℕ → Point δ → Cardinal.{u}}
-  {W : ℕ → Point δ → Set (Ideal (Point δ))} {f : ℕ → Cardinal.{u}}
 
 theorem ClubScoreTower.finite_source (w : ClubScoreTower k E P s W)
     (h : CutRowData k μ G C) (hd : δ.IsRegular)
@@ -229,23 +170,9 @@ theorem ClubScoreTower.finite_source (w : ClubScoreTower k E P s W)
     (fun _ hl => hl.2.2 m hm)
   exact unique_tcf _ hr (hf m) ▸ hy m
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# The finite ordinal window holds for every extension of this very normal stage
+## The finite ordinal window holds for every extension of this very normal stage
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {C E H S T X Y D Z : Set (Point δ)} {J U V : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a m n r d : ℕ}
-  {i p j : Point δ} {P Q : Point δ → Set (Ideal (Point δ))}
-  {𝒜 : Set (Ideal (Point δ))}
-  {s : ℕ → Point δ → Cardinal.{u}}
-  {W : ℕ → Point δ → Set (Ideal (Point δ))} {f : ℕ → Cardinal.{u}}
 
 theorem ClubScoreTower.finite_band (w : ClubScoreTower k E P s W)
     (h : CutRowData k μ G C) (hd : δ.IsRegular) (hm : μ.IsSingular)
@@ -258,23 +185,9 @@ theorem ClubScoreTower.finite_band (w : ClubScoreTower k E P s W)
   exact ⟨V,f,hV,fun m hm => hf m (Nat.lt_succ_of_le hm),hV.above h hm he 0,
     fun m _ => hV.finite h hd hm he m⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# At the first positive stage all extending outer ultrafilters give the true successor
+## At the first positive stage all extending outer ultrafilters give the true successor
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {C E H S T X Y D Z : Set (Point δ)} {J U V : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a m n r d : ℕ}
-  {i p j : Point δ} {P Q : Point δ → Set (Ideal (Point δ))}
-  {𝒜 : Set (Ideal (Point δ))}
-  {s : ℕ → Point δ → Cardinal.{u}}
-  {W : ℕ → Point δ → Set (Ideal (Point δ))} {f : ℕ → Cardinal.{u}}
 
 theorem ClubScoreTower.first_true (w : ClubScoreTower k E P s W)
     (h : CutRowData k μ G C) (hd : δ.IsRegular) (hm : μ.IsSingular)
@@ -293,23 +206,9 @@ theorem ClubScoreTower.first_true (w : ClubScoreTower k E P s W)
     exact heq
   exact hx ▸ hf 1 le_rfl
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Sh:805 obstruction: a fixed score table before the club restrictions and the outer law
+## Sh:805 obstruction: a fixed score table before the club restrictions and the outer law
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {C E H S T X Y D Z : Set (Point δ)} {J U V : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a m n r d : ℕ}
-  {i p j : Point δ} {P Q : Point δ → Set (Ideal (Point δ))}
-  {𝒜 : Set (Ideal (Point δ))}
-  {s : ℕ → Point δ → Cardinal.{u}}
-  {W : ℕ → Point δ → Set (Ideal (Point δ))} {f : ℕ → Cardinal.{u}}
 
 /-- Finite stages carry genuine simultaneous cut laws above every
 individual club. Every ultrafilter over their union has a single original

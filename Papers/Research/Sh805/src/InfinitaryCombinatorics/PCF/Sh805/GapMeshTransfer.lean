@@ -59,22 +59,16 @@ theorem thick_cross_thinning (P : ℕ → ℕ → ℕ → Prop)
   · exact (hv hlt hx hi' hj).1
   exact (hv hlt hy hj' hi).2
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# A single stripe ideal on the original positive entries
+## A single stripe ideal on the original positive entries
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
+section
 
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i t : Point δ} {A T C S : Set (Point δ)} {U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a n : ℕ}
-  {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}}
-  {Y : Type u} {K : Ideal Y} {r : Y → ℕ}
-  {M N : Set ℕ} {d m : ℕ} {W : Ideal (Point δ × ℕ)}
+variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}} {i t : Point δ}
+  {A T C S : Set (Point δ)} {U : Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
+  {a n : ℕ} {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}} {Y : Type u} {r : Y → ℕ} {M N : Set ℕ}
+  {d m : ℕ} {W : Ideal (Point δ × ℕ)}
 
 /-- The two axes are subsets of the *original* station and height
 indices. Small means confined, on this mesh, to the union of one
@@ -105,22 +99,9 @@ theorem gapRectangle.eventual {P : Point δ × ℕ → Prop}
   obtain ⟨b,hb⟩ := h
   exact ⟨b,fun _ hx hl _ hy hr hh => hh (hb _ hx hl _ hy hr)⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Actual one-dimensional tests on a single first-gap ladder
+## Actual one-dimensional tests on a single first-gap ladder
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i t : Point δ} {A T C S : Set (Point δ)} {U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a n : ℕ}
-  {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}}
-  {Y : Type u} {K : Ideal Y} {r : Y → ℕ}
-  {M N : Set ℕ} {d m : ℕ} {W : Ideal (Point δ × ℕ)}
 
 theorem FirstGapLadder.slot_screen (p : FirstGapLadder k μ S i t a e c)
     (h : CutRowData k μ G C) (n : ℕ) :
@@ -144,22 +125,9 @@ theorem FirstGapLadder.upper_screen (p : FirstGapLadder k μ S i t a e c)
   exact h.system.transitive _ (e x,0) (hb x (le_of_max_le_left hx))
     (hs.tail _ (p.sites x).1 _ ((le_of_max_le_right hy).trans (Nat.le_add_left _ _)))
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Every low label passes the two section tests
+## Every low label passes the two section tests
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i t : Point δ} {A T C S : Set (Point δ)} {U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a n : ℕ}
-  {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}}
-  {Y : Type u} {K : Ideal Y} {r : Y → ℕ}
-  {M N : Set ℕ} {d m : ℕ} {W : Ideal (Point δ × ℕ)}
 
 /-- Late height, then late station: this is a true-row argument,
 not a comparison between different ultraproducts. -/
@@ -198,22 +166,9 @@ theorem FirstGapLadder.axes (p : FirstGapLadder k μ S i t a e c)
       fun _ => hv _ (le_of_max_le_right hy)⟩⟩
   exact ⟨0,fun _ _ => ⟨0,fun _ _ => ⟨fun h' => (hv h').elim,fun h' => (hv h').elim⟩⟩⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# One stripe bound per test after independently thinning both axes
+## One stripe bound per test after independently thinning both axes
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i t : Point δ} {A T C S : Set (Point δ)} {U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a n : ℕ}
-  {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}}
-  {Y : Type u} {K : Ideal Y} {r : Y → ℕ}
-  {M N : Set ℕ} {d m : ℕ} {W : Ideal (Point δ × ℕ)}
 
 /-- The screen includes a freely chosen list of additional labels.
 Only the actual generator tests are imposed. -/
@@ -246,22 +201,11 @@ theorem FirstGapLadder.mesh (p : FirstGapLadder k μ S i t a e c)
   obtain ⟨b,hb⟩ := hp q
   exact gapRectangle.eventual ⟨b,fun _ hx hxl _ hy hyl => hb _ hx hxl _ hy hyl hν⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Reading the full two-axis ideal and every ultrafilter above it
+## Reading the full two-axis ideal and every ultrafilter above it
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i t : Point δ} {A T C S : Set (Point δ)} {U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a n : ℕ}
-  {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}}
-  {Y : Type u} {K : Ideal Y} {r : Y → ℕ}
-  {M N : Set ℕ} {d m : ℕ} {W : Ideal (Point δ × ℕ)}
+section
 
 theorem FirstGapLadder.escaping (p : FirstGapLadder k μ S i t a e c)
     (h : CutRowData k μ G C) (hW : W.IsUltrafilterDual) (he : (gapRectangle e a M N).Le W)
@@ -306,22 +250,11 @@ theorem GapScreenMesh.bounds (z : GapScreenMesh k G i t a e (c 0) l M N)
     obtain ⟨n,hn⟩ := squareCode_of_regular (h.aleph i) hv (p.escaping h hW he ht) h'
     exact ⟨n,hn.symm⟩))),fun h' => hn (Or.inr h')⟩
 
-end InfinitaryCombinatorics.PCF
+end
 
 /-!
-# Thick rectangles over arbitrary stationary source sets in Sh:805, Theorem 2.7
+## Thick rectangles over arbitrary stationary source sets in Sh:805, Theorem 2.7
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i t : Point δ} {A T C S : Set (Point δ)} {U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a n : ℕ}
-  {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}}
-  {Y : Type u} {K : Ideal Y} {r : Y → ℕ}
-  {M N : Set ℕ} {d m : ℕ} {W : Ideal (Point δ × ℕ)}
 
 /-- A new mesh can be chosen after the additional countable screen.
 The lower bound is sharp throughout the square; at the first possible
@@ -380,5 +313,7 @@ theorem FiniteRowClub.stationary_thick_transfer (hf : FiniteRowClub k μ)
   rintro i ⟨hi,hi',hik,hcf,t,e,c,hl,p⟩
   refine ⟨strictLimitPoints_mono ht hi,hi',hik,hcf,t,e,c,hl,?_,p.thick_transfer h hs⟩
   exact ⟨p.toStrictBlockLadder.monotone ht,p.later,p.first,p.address,p.lower,p.large⟩
+
+end
 
 end InfinitaryCombinatorics.PCF

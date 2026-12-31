@@ -8,12 +8,14 @@ namespace InfinitaryCombinatorics.PCF
 open Cardinal Set PcfProject
 universe u
 
-section PlateauComparison
+variable {δ μ τ ν : Cardinal.{u}}
 
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i : Point δ} {C E T : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {d e : ℕ} {D : Set (Point δ)}
-  {P : ℕ → Set (Point δ)} {r : ℕ → ℕ}
+section
+
+variable {k : Point δ → Cardinal.{u}} {i : Point δ} {E : Set (Point δ)} {U : Ideal (Point δ)}
+  {B : Cardinal.{u} → Set (Point δ × ℕ)} {d : ℕ}
+
+section PlateauComparison
 
 theorem TracePlateau.lower (h : TracePlateau k μ B E d)
     (hm : μ.IsSingular) (hu : ℵ₀ < δ) (hk : ∀ j, δ < k j) (hb : ∀ j, k j < μ)
@@ -44,11 +46,6 @@ end PlateauComparison
 
 section NestedReceivers
 
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i : Point δ} {C E T : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {d e : ℕ} {D : Set (Point δ)}
-  {P : ℕ → Set (Point δ)} {r : ℕ → ℕ}
-
 theorem CutLaw.on_prefix (h : CutLaw E i U)
     (ht : HasTrueCofinality (frame (horizontalRow k 0) U) (length τ)) :
     OnSupport (horizontalRow k 0) (E ∩ Iio i) τ :=
@@ -57,11 +54,6 @@ theorem CutLaw.on_prefix (h : CutLaw E i U)
 end NestedReceivers
 
 section DominatingPrefix
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i : Point δ} {C E T : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {d e : ℕ} {D : Set (Point δ)}
-  {P : ℕ → Set (Point δ)} {r : ℕ → ℕ}
 
 def PrefixTop (k : Point δ → Cardinal.{u}) (E : Set (Point δ))
     (i : Point δ) (τ : Cardinal.{u}) : Prop :=
@@ -84,24 +76,12 @@ theorem CutLaw.prefix_top (h : CutLaw E i U)
 
 end DominatingPrefix
 
+end
+
 section DominantCutLabels
 
-variable {δ μ τ ν γ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j : Point δ} {C E T R D : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {n d N : ℕ}
-  {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ} {V : Point δ → Ideal (Point δ)}
-  {b : Point δ → Cardinal.{u}} {s : Point δ → ULift.{u} ℕ → Cardinal.{u}}
-  {F : Set Cardinal.{u}} {Z Y : Set ℕ} {L : Ideal (ULift.{u} ℕ)}
-  {K : Ideal (Point δ × ℕ)}
-  {A X : Set (Point δ)} {W : Ideal (Point δ)} {a : ULift.{u} ℕ → Cardinal.{u}}
-  {x : ℕ → Point δ} {z : ℕ → Set ℕ} {q : ℕ → Cardinal.{u}}
-  {Y₀ : ℕ → Set (Point δ)} {a₀ : ℕ → Cardinal.{u}} {d₀ : ℕ}
-  {H : ℕ → Point δ → Ideal (Point δ)} {c : ℕ → Point δ → Cardinal.{u}}
-  {s₀ : ℕ → Point δ} {κ : Cardinal.{u}} {R₀ : Set (Point δ)}
-  {J : Point δ → ℕ → Point δ → Ideal (Point δ)}
-  {M : Point δ → ℕ} {Z₀ : Point δ → Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {Q S A₁ D₁ E₁ : Set (Point δ)}
-  {A₀ : Set (Point δ × ℕ)}
+variable {k : Point δ → Cardinal.{u}} {j : Point δ} {U : Ideal (Point δ)} {n : ℕ}
+  {W : Ideal (Point δ)} {x : ℕ → Point δ} {z : ℕ → Set ℕ} {A₀ : Set (Point δ × ℕ)}
 
 theorem terminal_tcf_support
     (hk : ∀ j, ℵ₀ ≤ k j) (hp : ∀ j, #(Point δ) < k j)

@@ -8,16 +8,12 @@ namespace InfinitaryCombinatorics.PCF
 open Cardinal Set PcfProject
 universe u
 
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j : Point δ} {E Q T S A C D H : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {g : Point δ → Point δ}
-  {n m r d : ℕ} {p : ℕ → ℕ} {P : ℕ → Set (Point δ)}
-  {x : ℕ → Point δ} {L : Ideal (ULift.{u} ℕ)} {Z : Set ℕ}
-  {W : Ideal (Point δ × ℕ)} {y : Point δ × ℕ} {X : Set (Point δ)}
-  {z : Point δ → ℕ → Point δ × ℕ}
-  {l t : Point δ} {a : ℕ → Point δ} {r' : Point δ × ℕ}
-  {I : Type u} {K : Ideal I} {e : I → Point δ} {d' : I → ℕ}
+variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}} {j : Point δ}
+  {S A H : Set (Point δ)} {U : Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
+  {n r d : ℕ} {p : ℕ → ℕ} {Z : Set ℕ} {W : Ideal (Point δ × ℕ)} {y : Point δ × ℕ}
+  {X : Set (Point δ)} {l t : Point δ} {a : ℕ → Point δ} {I : Type u} {K : Ideal I}
+  {e : I → Point δ} {d' : I → ℕ}
+
 /-- Once the original terminal position has entered a generator, so
 has every corresponding peak. -/
 theorem PeakGeneratorGrid.down (h : PeakGeneratorGrid k μ G H p)
@@ -49,26 +45,10 @@ theorem PeakGeneratorGrid.terminal_initial (h : PeakGeneratorGrid k μ G H p)
   obtain ⟨d,hd⟩ := h.first_omission hk hw hj hn
   exact hd d le_rfl l hl hjl (h.down hl he d)
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# One eventual generator identity simultaneously at every retained station
+## One eventual generator identity simultaneously at every retained station
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j : Point δ} {E Q T S A C D H : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {g : Point δ → Point δ}
-  {n m r d : ℕ} {p : ℕ → ℕ} {P : ℕ → Set (Point δ)}
-  {x : ℕ → Point δ} {L : Ideal (ULift.{u} ℕ)} {Z : Set ℕ}
-  {W : Ideal (Point δ × ℕ)} {y : Point δ × ℕ} {X : Set (Point δ)}
-  {z : Point δ → ℕ → Point δ × ℕ}
-  {l t : Point δ} {a : ℕ → Point δ} {r' : Point δ × ℕ}
-  {I : Type u} {K : Ideal I} {e : I → Point δ} {d' : I → ℕ}
 /-- The threshold depends on the tested generator but on neither
 the station nor the law. Even generators above the ambient μ are
 included. No single threshold for every generator is asserted. -/
@@ -99,26 +79,10 @@ theorem PeakGeneratorGrid.same_trace (h : PeakGeneratorGrid k μ G H p)
   exact K.eventually_mono (K.eventually_and he (hd a))
     fun t ht => ha _ ht.2.le _ ht.1
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Transport of genuine cofinality by a single generator system
+## Transport of genuine cofinality by a single generator system
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j : Point δ} {E Q T S A C D H : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {g : Point δ → Point δ}
-  {n m r d : ℕ} {p : ℕ → ℕ} {P : ℕ → Set (Point δ)}
-  {x : ℕ → Point δ} {L : Ideal (ULift.{u} ℕ)} {Z : Set ℕ}
-  {W : Ideal (Point δ × ℕ)} {y : Point δ × ℕ} {X : Set (Point δ)}
-  {z : Point δ → ℕ → Point δ × ℕ}
-  {l t : Point δ} {a : ℕ → Point δ} {r' : Point δ × ℕ}
-  {I : Type u} {K : Ideal I} {e : I → Point δ} {d' : I → ℕ}
 /-- It is enough to transport each generator separately modulo the
 same proper ideal. No completeness or regularity of the law is used. -/
 theorem JechSystem.readout_transport {A J : Type u} {a : A → Cardinal.{u}}
@@ -142,26 +106,10 @@ theorem JechSystem.readout_transport {A J : Type u} {a : A → Cardinal.{u}}
       ((K.pushforward_eventually_iff e _).mp (h₂ ν hv)) (he ν))
       fun _ hh hm => hh.1 (hh.2.mp hm)⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Same-law transfer from divergent peaks to the original terminal row
+## Same-law transfer from divergent peaks to the original terminal row
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j : Point δ} {E Q T S A C D H : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {g : Point δ → Point δ}
-  {n m r d : ℕ} {p : ℕ → ℕ} {P : ℕ → Set (Point δ)}
-  {x : ℕ → Point δ} {L : Ideal (ULift.{u} ℕ)} {Z : Set ℕ}
-  {W : Ideal (Point δ × ℕ)} {y : Point δ × ℕ} {X : Set (Point δ)}
-  {z : Point δ → ℕ → Point δ × ℕ}
-  {l t : Point δ} {a : ℕ → Point δ} {r' : Point δ × ℕ}
-  {I : Type u} {K : Ideal I} {e : I → Point δ} {d' : I → ℕ}
 /-- Neither the terminal value nor an external cut has to be prescribed.
 The index law need not be an ultrafilter and need not be a product law. -/
 theorem PeakGeneratorGrid.marginal (h : PeakGeneratorGrid k μ G H p)
@@ -195,26 +143,10 @@ theorem PeakGeneratorGrid.fixed_column (h : PeakGeneratorGrid k μ G H p)
   intro ν
   exact W.eventually_mono he fun q hq => by simp only [hq]
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Refining an arbitrary site ultrafilter with a prescribed mixed support
+## Refining an arbitrary site ultrafilter with a prescribed mixed support
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j : Point δ} {E Q T S A C D H : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {g : Point δ → Point δ}
-  {n m r d : ℕ} {p : ℕ → ℕ} {P : ℕ → Set (Point δ)}
-  {x : ℕ → Point δ} {L : Ideal (ULift.{u} ℕ)} {Z : Set ℕ}
-  {W : Ideal (Point δ × ℕ)} {y : Point δ × ℕ} {X : Set (Point δ)}
-  {z : Point δ → ℕ → Point δ × ℕ}
-  {l t : Point δ} {a : ℕ → Point δ} {r' : Point δ × ℕ}
-  {I : Type u} {K : Ideal I} {e : I → Point δ} {d' : I → ℕ}
 theorem PeakGeneratorGrid.divergent_graph (h : PeakGeneratorGrid k μ G H p)
     (hk : ∀ j, ℵ₀ ≤ k j) (hp : ∀ j, #(Point δ) < k j)
     (hw : ∀ j, pseudopower (omegaStep (k j)) = Order.succ (omegaStep (k j)))
@@ -243,26 +175,10 @@ theorem lift_peak_support {R : Set (Point δ × ℕ)} (hu : U.IsUltrafilterDual)
     (rowRectangle.fst_le hle),fun a => ?_⟩
   exact hle _ ⟨a,U.eventually_of_forall fun _ _ h hn => hn h⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Exact mixed spectrum of every subrelation on the peak grid
+## Exact mixed spectrum of every subrelation on the peak grid
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j : Point δ} {E Q T S A C D H : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {g : Point δ → Point δ}
-  {n m r d : ℕ} {p : ℕ → ℕ} {P : ℕ → Set (Point δ)}
-  {x : ℕ → Point δ} {L : Ideal (ULift.{u} ℕ)} {Z : Set ℕ}
-  {W : Ideal (Point δ × ℕ)} {y : Point δ × ℕ} {X : Set (Point δ)}
-  {z : Point δ → ℕ → Point δ × ℕ}
-  {l t : Point δ} {a : ℕ → Point δ} {r' : Point δ × ℕ}
-  {I : Type u} {K : Ideal I} {e : I → Point δ} {d' : I → ℕ}
 /-- Any support on the grid splits into a fixed-height case and a
 terminal case. The latter uses one and the same site law at all thresholds. -/
 theorem PeakGeneratorGrid.mixed_spectrum (h : PeakGeneratorGrid k μ G H p)
@@ -310,26 +226,10 @@ theorem PeakGeneratorGrid.mixed_spectrum (h : PeakGeneratorGrid k μ G H p)
     (h.marginal hk hp hw (rowArray_progressive hk hp) hW.1 hj hd).mpr ?_⟩
   rwa [heq]
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# The exact spectrum of a cofinal peak rectangle
+## The exact spectrum of a cofinal peak rectangle
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j : Point δ} {E Q T S A C D H : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {g : Point δ → Point δ}
-  {n m r d : ℕ} {p : ℕ → ℕ} {P : ℕ → Set (Point δ)}
-  {x : ℕ → Point δ} {L : Ideal (ULift.{u} ℕ)} {Z : Set ℕ}
-  {W : Ideal (Point δ × ℕ)} {y : Point δ × ℕ} {X : Set (Point δ)}
-  {z : Point δ → ℕ → Point δ × ℕ}
-  {l t : Point δ} {a : ℕ → Point δ} {r' : Point δ × ℕ}
-  {I : Type u} {K : Ideal I} {e : I → Point δ} {d' : I → ℕ}
 /-- Arbitrary subfamilies of stations and arbitrary cofinal peak sets.
 No boundedness or cofinality assumption on the set of stations is needed. -/
 theorem PeakGeneratorGrid.rectangle_spectrum (h : PeakGeneratorGrid k μ G H p)

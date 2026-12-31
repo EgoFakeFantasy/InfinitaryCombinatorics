@@ -10,12 +10,15 @@ namespace InfinitaryCombinatorics.PCF
 open Cardinal Set PcfProject
 universe u
 
-section CrossRowPacket
+variable {δ μ τ ν : Cardinal.{u}}
 
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i : Point δ} {C E T : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {d e : ℕ} {D : Set (Point δ)}
+section
+
+variable {k : Point δ → Cardinal.{u}} {i : Point δ} {C E T : Set (Point δ)}
+  {U : Ideal (Point δ)} {B : Cardinal.{u} → Set (Point δ × ℕ)} {d e : ℕ} {D : Set (Point δ)}
   {P : ℕ → Set (Point δ)} {r : ℕ → ℕ}
+
+section CrossRowPacket
 
 theorem RowPacket.cross {Z : Set (Point δ)} {j ε : Point δ} {n s : ℕ}
     (hB : JechSystem (rowArray k) B)
@@ -89,11 +92,6 @@ end CrossRowPacket
 
 section TerraceTrace
 
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i : Point δ} {C E T : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {d e : ℕ} {D : Set (Point δ)}
-  {P : ℕ → Set (Point δ)} {r : ℕ → ℕ}
-
 structure TraceTerrace (k : Point δ → Cardinal.{u}) (μ : Cardinal.{u})
     (B : Cardinal.{u} → Set (Point δ × ℕ)) (C : Set (Point δ))
     (P : ℕ → Set (Point δ)) (r : ℕ → ℕ) : Prop where
@@ -137,11 +135,6 @@ theorem traceTerrace_of_club
 end TerraceTrace
 
 section RisingTest
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i : Point δ} {C E T : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {d e : ℕ} {D : Set (Point δ)}
-  {P : ℕ → Set (Point δ)} {r : ℕ → ℕ}
 
 theorem TracePlateau.jump_of_no_packets (h : TracePlateau k μ B E d)
     (hm : μ.IsSingular) (hd : δ.IsRegular) (hu : ℵ₀ < δ)
@@ -210,11 +203,6 @@ end RisingTest
 
 section PlateauComparison
 
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i : Point δ} {C E T : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {d e : ℕ} {D : Set (Point δ)}
-  {P : ℕ → Set (Point δ)} {r : ℕ → ℕ}
-
 /-- No choice of tail ultrafilter gives the cut's nominal value
 or anything smaller. This statement is about the specific E. -/
 def AboveTrace (k : Point δ → Cardinal.{u}) (E : Set (Point δ)) (i : Point δ) : Prop :=
@@ -225,11 +213,6 @@ def AboveTrace (k : Point δ → Cardinal.{u}) (E : Set (Point δ)) (i : Point �
 end PlateauComparison
 
 section ReceiverClub
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i : Point δ} {C E T : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {d e : ℕ} {D : Set (Point δ)}
-  {P : ℕ → Set (Point δ)} {r : ℕ → ℕ}
 
 theorem AboveTrace.not_captured (h : AboveTrace k E i)
     (hk : ∀ j, ℵ₀ ≤ k j) (hp : ∀ j, #(Point δ) < k j)
@@ -293,10 +276,6 @@ end ReceiverClub
 
 section ReceiverData
 
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i : Point δ} {C E T : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {d e : ℕ} {D : Set (Point δ)}
-  {P : ℕ → Set (Point δ)} {r : ℕ → ℕ}
 variable {f : ℕ → ℕ}
 
 structure ReceiverData (k : Point δ → Cardinal.{u}) (μ : Cardinal.{u})
@@ -346,13 +325,12 @@ theorem FiniteRowClub.receiver_data (hf : FiniteRowClub k μ)
 
 end ReceiverData
 
+end
+
 section LocalRowInputs
 
-variable {δ μ τ ν κ : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j : Point δ} {E Q T S C : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {n m : ℕ} {D : Set (Iio i)} {I : Type u} {K : Ideal I} {e : I → Point δ} {v : I → ℕ}
-  {F : Cardinal.{u} → Cardinal.{u}}
+variable {k : Point δ → Cardinal.{u}} {j : Point δ} {C : Set (Point δ)}
+  {G : Cardinal.{u} → Set (Point δ × ℕ)}
 
 theorem ReceiverData.cutRowData {A : Set (Point δ)} {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ}
     (R : ReceiverData k μ C A G P r f) (hm : μ.IsSingular) (hu : ℵ₀ < δ)

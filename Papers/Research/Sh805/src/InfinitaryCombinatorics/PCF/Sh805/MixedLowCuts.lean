@@ -8,8 +8,9 @@ namespace InfinitaryCombinatorics.PCF
 open Cardinal Set PcfProject
 universe u
 
-variable {X I : Type u} {D : Ideal I} {V : Ideal X}
-  {Z : I → ℕ} {p : X → I} {h : X → ℕ}
+section
+
+variable {X I : Type u} {D : Ideal I} {V : Ideal X} {Z : I → ℕ} {p : X → I} {h : X → ℕ}
   {τ : Cardinal.{u}} {a : I × ℕ → Cardinal.{u}}
 
 /-- The conclusion is for the original V. The auxiliary graph may
@@ -42,19 +43,9 @@ theorem capped_mixed_test {T : I → ℕ → Prop}
   exact hu.1.not_eventually_false (U.eventually_mono (U.eventually_and aux ht)
     fun _ hx => hx.1.2 hx.2)
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Lifting a common true cofinality from capped sections to arbitrary joint laws
+## Lifting a common true cofinality from capped sections to arbitrary joint laws
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {X I : Type u} {D : Ideal I} {V : Ideal X}
-  {Z : I → ℕ} {p : X → I} {h : X → ℕ}
-  {τ : Cardinal.{u}} {a : I × ℕ → Cardinal.{u}}
 
 /-- Ordinary progressivity is checked separately at the table, source,
 and target. The conclusion gives a true scale even when V is not ultra. -/
@@ -78,30 +69,18 @@ theorem mixed_capped_tcf (hr : ∀ z, (a z).IsRegular)
   exact ((hB.readout_iff hr hp hi hk (fun i => (i,g i))).mp
     (hs K hk he g hg hb)).2 ν hν
 
-end InfinitaryCombinatorics.PCF
+end
 
 /-!
-# A progressive copy of the low table away from small coordinates
+## A progressive copy of the low table away from small coordinates
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
+section
 
-variable {δ μ τ ν ρ σ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i t : Point δ} {C S : Set (Point δ)} {K U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a d : ℕ}
-  {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}} {L : Ideal (ULift.{u} ℕ)}
-  {V : ULift.{u} ℕ → Ideal (Point δ)}
-  {f : ℕ → Point δ} {b : ℕ → Cardinal.{u}} {m n R : ℕ}
-  {x : Point δ → ℕ → Point δ} {q : Point δ → Point δ}
-  {v : Point δ → ℕ → Point δ → Cardinal.{u}} {H : Point δ → Point δ → ℕ}
-  {h : Point δ → ℕ}
-  {M : Point δ → ℕ}
-  {g : Point δ → ℕ}
-  {P : Ideal (Point δ × ℕ)}
-  {y : ℕ → Point δ → Cardinal.{u}} {A : Point δ → ℕ}
-  {X : Type u} {D : Ideal X} {p : X → Point δ} {w : X → ℕ}
+variable {δ μ : Cardinal.{u}} {k : Point δ → Cardinal.{u}} {i : Point δ}
+  {C S : Set (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)} {e : ℕ → Point δ}
+  {b : ℕ → Cardinal.{u}} {m n R : ℕ} {g : Point δ → ℕ} {y : ℕ → Point δ → Cardinal.{u}}
+  {A : Point δ → ℕ} {X : Type u} {D : Ideal X} {p : X → Point δ} {w : X → ℕ}
 
 /-- Unlike pointwise agreement modulo the inner ideal at each fixed height,
 the last clause can be used on joint laws with varying height. -/
@@ -127,30 +106,9 @@ theorem LowCutLayer.raised_table (s : LowCutLayer k S i R e y A)
   intro l m hm
   exact max_eq_right (Order.succ_le_of_lt ((hr.large _).trans hm))
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Genuine low EUB profiles on every capped mixed law
+## Genuine low EUB profiles on every capped mixed law
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν ρ σ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i t : Point δ} {C S : Set (Point δ)} {K U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a d : ℕ}
-  {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}} {L : Ideal (ULift.{u} ℕ)}
-  {V : ULift.{u} ℕ → Ideal (Point δ)}
-  {f : ℕ → Point δ} {b : ℕ → Cardinal.{u}} {m n R : ℕ}
-  {x : Point δ → ℕ → Point δ} {q : Point δ → Point δ}
-  {v : Point δ → ℕ → Point δ → Cardinal.{u}} {H : Point δ → Point δ → ℕ}
-  {h : Point δ → ℕ}
-  {M : Point δ → ℕ}
-  {g : Point δ → ℕ}
-  {P : Ideal (Point δ × ℕ)}
-  {y : ℕ → Point δ → Cardinal.{u}} {A : Point δ → ℕ}
-  {X : Type u} {D : Ideal X} {p : X → Point δ} {w : X → ℕ}
 
 theorem LowCutLayer.mixed_sweep (s : LowCutLayer k S i R e y A)
     (hr : CutRowData k μ G C) (hx : #X ≤ δ)
@@ -176,30 +134,9 @@ theorem LowCutLayer.mixed_sweep (s : LowCutLayer k S i R e y A)
   exact tcf_of_eventual_eq hreg (fun z => s.rows.regular (w z) (p z)) hd
     (true_length_regular hreg hd hmix) (D.eventually_mono hf fun _ hz => hb' _ _ hz) hmix
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Normalized low cuts read the terminal value on every escaping joint law
+## Normalized low cuts read the terminal value on every escaping joint law
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν ρ σ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i t : Point δ} {C S : Set (Point δ)} {K U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a d : ℕ}
-  {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}} {L : Ideal (ULift.{u} ℕ)}
-  {V : ULift.{u} ℕ → Ideal (Point δ)}
-  {f : ℕ → Point δ} {b : ℕ → Cardinal.{u}} {m n R : ℕ}
-  {x : Point δ → ℕ → Point δ} {q : Point δ → Point δ}
-  {v : Point δ → ℕ → Point δ → Cardinal.{u}} {H : Point δ → Point δ → ℕ}
-  {h : Point δ → ℕ}
-  {M : Point δ → ℕ}
-  {g : Point δ → ℕ}
-  {P : Ideal (Point δ × ℕ)}
-  {y : ℕ → Point δ → Cardinal.{u}} {A : Point δ → ℕ}
-  {X : Type u} {D : Ideal X} {p : X → Point δ} {w : X → ℕ}
 
 /-- The cap is used to choose representatives, not to restrict the law.
 No selector or disintegration of D is assumed. -/
@@ -217,5 +154,7 @@ theorem LowCutLayer.mixed_read (s : LowCutLayer k S i R e y A)
       fun _ hz => lt_min hz.1 hz.2
   exact (s.mixed_sweep hr hx hd he hh
     (D.eventually_of_forall fun _ => min_le_right _ _)).2
+
+end
 
 end InfinitaryCombinatorics.PCF

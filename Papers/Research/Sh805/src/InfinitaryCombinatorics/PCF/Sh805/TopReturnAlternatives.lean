@@ -10,17 +10,13 @@ namespace InfinitaryCombinatorics.PCF
 open Cardinal Set PcfProject
 universe u
 
-variable {δ μ τ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {C E : Set (Point δ)} {V : Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {d a n : ℕ} {P : Point δ → Set (Ideal (Point δ))} {K : Ideal (CutFiber P)}
-  {x : CutFiber P} {m : CutFiber P → ℕ}
-  {D : Set (Point δ)} {p : CutFiber P → ℕ → AddressBook δ}
-  {p' : CutFiber (HighContact k E a) → ℕ → AddressBook δ}
-
+variable {δ μ τ : Cardinal.{u}} {k : Point δ → Cardinal.{u}} {C E : Set (Point δ)}
+  {V : Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)} {d a n : ℕ}
+  {P : Point δ → Set (Ideal (Point δ))} {K : Ideal (CutFiber P)} {x : CutFiber P}
+  {m : CutFiber P → ℕ} {D : Set (Point δ)} {p : CutFiber P → ℕ → AddressBook δ}
   {T S : Set (Point δ)} {j : Point δ} {r b : ℕ} {X : Type u} {L : Ideal X}
-  {z : X → Point δ × ℕ} {f : Point δ → ℕ} {ρ : Cardinal.{u}}
-  {hd : δ.IsRegular} {hu : ℵ₀ < δ} {u₀ : SlotMenu G μ E a}
-  {W : ULift.{u} ℕ → Ideal (CutFiber P)} {J : Ideal (ULift.{u} ℕ)}
+  {z : X → Point δ × ℕ} {f : Point δ → ℕ} {hd : δ.IsRegular} {hu : ℵ₀ < δ}
+  {u₀ : SlotMenu G μ E a} {W : ULift.{u} ℕ → Ideal (CutFiber P)} {J : Ideal (ULift.{u} ℕ)}
   {s : ULift.{u} ℕ}
 
 theorem slotValue.above (hm : μ.IsSingular) (hJ : FreeHeights J)
@@ -59,28 +55,9 @@ theorem SlotRealization.free (z₀ : SlotRealization u₀ hd hu f m W)
     le_antisymm hl (Order.succ_le_iff.mpr (slotValue.above h.singular hJ ht))
   exact he ▸ ht
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# One honest cofinite scale and the same value on all four products
+## One honest cofinite scale and the same value on all four products
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {C E : Set (Point δ)} {V : Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {d a n : ℕ} {P : Point δ → Set (Ideal (Point δ))} {K : Ideal (CutFiber P)}
-  {x : CutFiber P} {m : CutFiber P → ℕ}
-  {D : Set (Point δ)} {p : CutFiber P → ℕ → AddressBook δ}
-  {p' : CutFiber (HighContact k E a) → ℕ → AddressBook δ}
-
-  {T S : Set (Point δ)} {j : Point δ} {r b : ℕ} {X : Type u} {L : Ideal X}
-  {z : X → Point δ × ℕ} {f : Point δ → ℕ} {ρ : Cardinal.{u}}
-  {hd : δ.IsRegular} {hu : ℵ₀ < δ} {u₀ : SlotMenu G μ E a}
-  {W : ULift.{u} ℕ → Ideal (CutFiber P)} {J : Ideal (ULift.{u} ℕ)}
-  {s : ULift.{u} ℕ}
 
 theorem SlotRealization.cofinite (z₀ : SlotRealization u₀ hd hu f m W)
     (h : CutRowData k μ G C) (hc : ∀ ξ < μ, ∃ i, ξ < k i)
@@ -114,28 +91,9 @@ theorem SlotRealization.simultaneous (z₀ : SlotRealization u₀ hd hu f m W)
   exact ⟨p₀.total h hc q ((z₀.plain_quotient h hc w J).proper hJ) (z₀.source_le w J),
     he.1.mpr ht,he.2.mpr ht,ht⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# No scheduling choice can evade the successor ceiling on the residual trace
+## No scheduling choice can evade the successor ceiling on the residual trace
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {C E : Set (Point δ)} {V : Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {d a n : ℕ} {P : Point δ → Set (Ideal (Point δ))} {K : Ideal (CutFiber P)}
-  {x : CutFiber P} {m : CutFiber P → ℕ}
-  {D : Set (Point δ)} {p : CutFiber P → ℕ → AddressBook δ}
-  {p' : CutFiber (HighContact k E a) → ℕ → AddressBook δ}
-
-  {T S : Set (Point δ)} {j : Point δ} {r b : ℕ} {X : Type u} {L : Ideal X}
-  {z : X → Point δ × ℕ} {f : Point δ → ℕ} {ρ : Cardinal.{u}}
-  {hd : δ.IsRegular} {hu : ℵ₀ < δ} {u₀ : SlotMenu G μ E a}
-  {W : ULift.{u} ℕ → Ideal (CutFiber P)} {J : Ideal (ULift.{u} ℕ)}
-  {s : ULift.{u} ℕ}
 
 theorem AboveGlobalOmega.moving_ceiling (p₀ : AboveGlobalOmega k μ E hd hu)
     (h : CutRowData k μ G C) (hc : ∀ ξ < μ, ∃ i, ξ < k i)
@@ -184,28 +142,9 @@ theorem AboveGlobalOmega.address_ceiling (p₀ : AboveGlobalOmega k μ E hd hu)
   exact p₀.moving_ceiling h hc w q hQ hsub
     (((t.moving hD w.toClubPressure h hd m).extend hsub).ultra_iff hQ |>.mpr ht)
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# The full moving spectrum has at most one nonfinite return
+## The full moving spectrum has at most one nonfinite return
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {C E : Set (Point δ)} {V : Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {d a n : ℕ} {P : Point δ → Set (Ideal (Point δ))} {K : Ideal (CutFiber P)}
-  {x : CutFiber P} {m : CutFiber P → ℕ}
-  {D : Set (Point δ)} {p : CutFiber P → ℕ → AddressBook δ}
-  {p' : CutFiber (HighContact k E a) → ℕ → AddressBook δ}
-
-  {T S : Set (Point δ)} {j : Point δ} {r b : ℕ} {X : Type u} {L : Ideal X}
-  {z : X → Point δ × ℕ} {f : Point δ → ℕ} {ρ : Cardinal.{u}}
-  {hd : δ.IsRegular} {hu : ℵ₀ < δ} {u₀ : SlotMenu G μ E a}
-  {W : ULift.{u} ℕ → Ideal (CutFiber P)} {J : Ideal (ULift.{u} ℕ)}
-  {s : ULift.{u} ℕ}
 
 theorem AboveGlobalOmega.exact_spectrum (p₀ : AboveGlobalOmega k μ E hd hu)
     (h : CutRowData k μ G C) (hc : ∀ ξ < μ, ∃ i, ξ < k i)
@@ -233,28 +172,9 @@ theorem AboveGlobalOmega.exact_spectrum (p₀ : AboveGlobalOmega k μ E hd hu)
     (Order.succ_le_iff.mpr hν)
   exact he ▸ hv
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Finite terminal return or exact cofinite escape on an original reservoir
+## Finite terminal return or exact cofinite escape on an original reservoir
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {C E : Set (Point δ)} {V : Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {d a n : ℕ} {P : Point δ → Set (Ideal (Point δ))} {K : Ideal (CutFiber P)}
-  {x : CutFiber P} {m : CutFiber P → ℕ}
-  {D : Set (Point δ)} {p : CutFiber P → ℕ → AddressBook δ}
-  {p' : CutFiber (HighContact k E a) → ℕ → AddressBook δ}
-
-  {T S : Set (Point δ)} {j : Point δ} {r b : ℕ} {X : Type u} {L : Ideal X}
-  {z : X → Point δ × ℕ} {f : Point δ → ℕ} {ρ : Cardinal.{u}}
-  {hd : δ.IsRegular} {hu : ℵ₀ < δ} {u₀ : SlotMenu G μ E a}
-  {W : ULift.{u} ℕ → Ideal (CutFiber P)} {J : Ideal (ULift.{u} ℕ)}
-  {s : ULift.{u} ℕ}
 
 /-- This is a necessary alternative at the global top, not a solution of
 the below-μ part of Sh:805, Theorem 2.7. The proper-law, same-projection

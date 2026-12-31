@@ -9,10 +9,9 @@ namespace InfinitaryCombinatorics.PCF
 open Cardinal Set PcfProject
 universe u
 
-variable {δ μ τ ν ρ σ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i t : Point δ} {C S : Set (Point δ)} {K U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a d : ℕ}
-  {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}} {L : Ideal (ULift.{u} ℕ)}
+variable {δ μ τ ν ρ σ : Cardinal.{u}} {k : Point δ → Cardinal.{u}} {i t : Point δ}
+  {C S : Set (Point δ)} {K U : Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
+  {a d : ℕ} {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}} {L : Ideal (ULift.{u} ℕ)}
   {V : ULift.{u} ℕ → Ideal (Point δ)}
 
 def switchedRows (a : ℕ) (V : ULift.{u} ℕ → Ideal (Point δ)) (n : ULift.{u} ℕ) :=
@@ -63,21 +62,9 @@ theorem FirstGapLadder.switched_read (p : FirstGapLadder k μ S i t a e c)
   exact (raw_height_iff h.aleph h.size (hv n) (fun _ => a+n.down) _).mpr
     (p.stable _ (hv n) (he n) (n.down+1))
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# One intrinsic minimum of the actual fixed row values
+## One intrinsic minimum of the actual fixed row values
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν ρ σ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i t : Point δ} {C S : Set (Point δ)} {K U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a d : ℕ}
-  {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}} {L : Ideal (ULift.{u} ℕ)}
-  {V : ULift.{u} ℕ → Ideal (Point δ)}
 
 def lateValues (c : ℕ → Cardinal.{u}) : Set Cardinal.{u} :=
   {ξ | ∃ L : Ideal (ULift.{u} ℕ), FreeHeights L ∧
@@ -116,21 +103,9 @@ theorem FirstGapLadder.late_subset (p : FirstGapLadder k μ S i t a e c)
   exact ⟨_,hl.ultra.fubini _ (switchedRows.ultra hv a),
     hl.switched (fun _ => hw') a,p.switched_read h hl ht hv (fun _ => Ideal.le_trans he hw')⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# The threshold lives between the true receiver and terminal readings
+## The threshold lives between the true receiver and terminal readings
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν ρ σ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i t : Point δ} {C S : Set (Point δ)} {K U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a d : ℕ}
-  {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}} {L : Ideal (ULift.{u} ℕ)}
-  {V : ULift.{u} ℕ → Ideal (Point δ)}
 
 theorem FirstGapLadder.receiver_le_late (p : FirstGapLadder k μ S i t a e c)
     (h : CutRowData k μ G C) (hv : ν ∈ lateValues c) : horizontalRow k 0 t ≤ ν := by
@@ -169,21 +144,9 @@ theorem RectangleFloor.le_threshold (q : RectangleFloor k K ρ (c 0))
     (he : ((Ideal.finiteSet ℕ).pushforward e).Le K) (z : RowThreshold k t c σ) :
     ρ ≤ σ := q.minimum.2 (p.late_subset h q.proper he z.least.1)
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# A single row-adaptive Fubini test gives both signs on the original ladder
+## A single row-adaptive Fubini test gives both signs on the original ladder
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν ρ σ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i t : Point δ} {C S : Set (Point δ)} {K U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a d : ℕ}
-  {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}} {L : Ideal (ULift.{u} ℕ)}
-  {V : ULift.{u} ℕ → Ideal (Point δ)}
 
 theorem FirstGapLadder.switched_screen (p : FirstGapLadder k μ S i t a e c)
     (h : CutRowData k μ G C) (hl : FreeHeights L)
@@ -238,21 +201,9 @@ theorem RowThreshold.cofinal (z : RowThreshold k t c σ)
     (D.eventually_mono (D.eventually_and hh (hd.tail n))
       fun y hy => hn ⟨y.down,hy.1,hy.2⟩)
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# A full cofinal set of original heights attains the threshold modulo finite
+## A full cofinal set of original heights attains the threshold modulo finite
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν ρ σ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i t : Point δ} {C S : Set (Point δ)} {K U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a d : ℕ}
-  {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}} {L : Ideal (ULift.{u} ℕ)}
-  {V : ULift.{u} ℕ → Ideal (Point δ)}
 
 theorem RowThreshold.spectrum (z : RowThreshold k t c σ)
     (p : FirstGapLadder k μ S i t a e c) (h : CutRowData k μ G C) :
@@ -288,21 +239,9 @@ theorem RowThreshold.frechet (z : RowThreshold k t c σ)
       HasTrueCofinality (frame (fun n : ULift.{u} ℕ => c (n.down+1)) (heightFr Z)) (length σ) :=
   ⟨_,z.cofinal p h,(z.spectrum p h).2 rfl⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Below the common threshold both exterior jumps are forced
+## Below the common threshold both exterior jumps are forced
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν ρ σ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i t : Point δ} {C S : Set (Point δ)} {K U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a d : ℕ}
-  {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}} {L : Ideal (ULift.{u} ℕ)}
-  {V : ULift.{u} ℕ → Ideal (Point δ)}
 
 theorem RectangleFloor.threshold_dip (q : RectangleFloor k K ρ (c 0))
     (z : RowThreshold k t c σ) (p : FirstGapLadder k μ S i t a e c)
@@ -341,21 +280,9 @@ theorem RectangleFloor.threshold_wall (q : RectangleFloor k K σ (c 0))
   obtain ⟨g,hg,hw⟩ := divergent_last_fibre (D := fun j n => (j,n+1) ∈ G σ) hf hm hd
   exact ⟨g,q.right_wall h q.proper (fun _ h' => h') hg hw⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# A trichotomy over every prescribed station ideal, including the unanchored case
+## A trichotomy over every prescribed station ideal, including the unanchored case
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν ρ σ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i t : Point δ} {C S : Set (Point δ)} {K U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a d : ℕ}
-  {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}} {L : Ideal (ULift.{u} ℕ)}
-  {V : ULift.{u} ℕ → Ideal (Point δ)}
 
 /-- The threshold depends only on the fixed-height readings, not on K. -/
 def ThresholdStage (k : Point δ → Cardinal.{u}) (i : Point δ)
@@ -389,21 +316,9 @@ theorem RowThreshold.eq_of_block (z : RowThreshold k t c σ)
       (((Ideal.finiteSet ℕ).pushforward e).eventually_and
         (hb' (max b d) (le_max_left _ _)) (hd _ (le_max_right _ _))) fun _ hx => hx.2 hx.1)
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# A direct same-law consumer, with no exchange of the two Fubini limits
+## A direct same-law consumer, with no exchange of the two Fubini limits
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν ρ σ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i t : Point δ} {C S : Set (Point δ)} {K U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a d : ℕ}
-  {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}} {L : Ideal (ULift.{u} ℕ)}
-  {V : ULift.{u} ℕ → Ideal (Point δ)}
 
 def ThresholdResponse (k : Point δ → Cardinal.{u}) (i : Point δ)
     (U : Ideal (Point δ)) (σ τ : Cardinal.{u}) : Prop :=
@@ -452,21 +367,9 @@ theorem ThresholdStage.upward (z : ThresholdStage k i K σ τ)
   obtain ⟨V,ζ,hV⟩ := hh (fun _ h => h) hi le_rfl hw
   exact ⟨V,σ,ζ,g,hV⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Sh:805, Theorem 2.7: unanchored common threshold on the original ladder
+## Sh:805, Theorem 2.7: unanchored common threshold on the original ladder
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν ρ σ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i t : Point δ} {C S : Set (Point δ)} {K U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a d : ℕ}
-  {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}} {L : Ideal (ULift.{u} ℕ)}
-  {V : ULift.{u} ℕ → Ideal (Point δ)}
 
 /-- The minimum horizontal reading is fixed before the test ideal.
 No single receiver address or eventual stability of its block is needed. -/

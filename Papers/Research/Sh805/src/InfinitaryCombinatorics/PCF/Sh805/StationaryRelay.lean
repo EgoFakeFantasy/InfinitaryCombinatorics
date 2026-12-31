@@ -9,14 +9,11 @@ namespace InfinitaryCombinatorics.PCF
 open Cardinal Set PcfProject
 universe u
 
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {C S E : Set (Point δ)} {J U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {d : ℕ}
-  {V : Point δ → Ideal (Point δ)} {q y : Point δ → Point δ}
-  {r : Point δ → ℕ} {i j : Point δ}
-  {L : ℕ → Point δ → Cardinal.{u}} {g : ℕ → Point δ → Point δ}
-  {T : Set (Point δ)} {e f : ℕ → Point δ}
-  {n a R : ℕ} {c b z : ℕ → Cardinal.{u}} {t : Point δ}
+variable {δ μ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}} {C S E : Set (Point δ)}
+  {J : Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)} {d : ℕ}
+  {V : Point δ → Ideal (Point δ)} {q y : Point δ → Point δ} {r : Point δ → ℕ} {i j : Point δ}
+  {L : ℕ → Point δ → Cardinal.{u}} {g : ℕ → Point δ → Point δ} {T : Set (Point δ)}
+  {e f : ℕ → Point δ} {n a R : ℕ} {c b z : ℕ → Cardinal.{u}} {t : Point δ}
 
 /-- L n j is the true reading, on V j, of the original row n.
 No modification is made above the ambient cutoff. -/
@@ -56,24 +53,9 @@ theorem OrderedGap.readings (w : OrderedGap k μ G C E d y q V)
     ((hG.readout_iff (rowArray_regular ha) (rowArray_progressive ha hp)
       hi (w.ultra j).1 (fun l => (l,n))).mp (ht n j)).1
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Turn every low inner positive reading back into a genuine original address
+## Turn every low inner positive reading back into a genuine original address
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {C S E : Set (Point δ)} {J U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {d : ℕ}
-  {V : Point δ → Ideal (Point δ)} {q y : Point δ → Point δ}
-  {r : Point δ → ℕ} {i j : Point δ}
-  {L : ℕ → Point δ → Cardinal.{u}} {g : ℕ → Point δ → Point δ}
-  {T : Set (Point δ)} {e f : ℕ → Point δ}
-  {n a R : ℕ} {c b z : ℕ → Cardinal.{u}} {t : Point δ}
 
 /-- On overflow use y merely as a location. The address identity is
 required only for readings below μ. It will hold on a whole tail once
@@ -108,24 +90,9 @@ theorem GapReadings.addresses (p : GapReadings k μ G E y V L)
   have he := hval n j hj hl
   exact ⟨he,he.symm ▸ p.hit _ _ hj hl⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Close the owner set under every chosen height before selecting the source
+## Close the owner set under every chosen height before selecting the source
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {C S E : Set (Point δ)} {J U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {d : ℕ}
-  {V : Point δ → Ideal (Point δ)} {q y : Point δ → Point δ}
-  {r : Point δ → ℕ} {i j : Point δ}
-  {L : ℕ → Point δ → Cardinal.{u}} {g : ℕ → Point δ → Point δ}
-  {T : Set (Point δ)} {e f : ℕ → Point δ}
-  {n a R : ℕ} {c b z : ℕ → Cardinal.{u}} {t : Point δ}
 
 /-- One stationary set for every address. The heights are not
 chosen after fixing the two consecutive owners. -/
@@ -150,24 +117,9 @@ theorem RelayAddresses.interleave (p : RelayAddresses k μ G E y L g)
     f m < y (f m) ∧ y (f m) ≤ g n (f m) ∧ g n (f m) < f (m+1) :=
   ⟨(w.next _).2.1,p.right _ _,h _ (hs _) _ (hf (Nat.lt_succ_self m)) n⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# One Fréchet thinning synchronizes the entire true table and preserves the old owners
+## One Fréchet thinning synchronizes the entire true table and preserves the old owners
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {C S E : Set (Point δ)} {J U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {d : ℕ}
-  {V : Point δ → Ideal (Point δ)} {q y : Point δ → Point δ}
-  {r : Point δ → ℕ} {i j : Point δ}
-  {L : ℕ → Point δ → Cardinal.{u}} {g : ℕ → Point δ → Point δ}
-  {T : Set (Point δ)} {e f : ℕ → Point δ}
-  {n a R : ℕ} {c b z : ℕ → Cardinal.{u}} {t : Point δ}
 
 /-- A second Fréchet law on the owners reads all actual inner
 lengths. On the right gaps the sum reads those same values
@@ -202,24 +154,9 @@ theorem GapReadings.products (p : GapReadings k μ G E y V L)
   obtain ⟨Φ,hΦ⟩ := hq.order hr hr' (fun j _ => p.value n j)
   exact (hΦ.tcf hj hq.proper_flat hr hr').mp (ht n)
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Recover the actual triple generator chain for every sub-ambient positive reading
+## Recover the actual triple generator chain for every sub-ambient positive reading
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {C S E : Set (Point δ)} {J U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {d : ℕ}
-  {V : Point δ → Ideal (Point δ)} {q y : Point δ → Point δ}
-  {r : Point δ → ℕ} {i j : Point δ}
-  {L : ℕ → Point δ → Cardinal.{u}} {g : ℕ → Point δ → Point δ}
-  {T : Set (Point δ)} {e f : ℕ → Point δ}
-  {n a R : ℕ} {c b z : ℕ → Cardinal.{u}} {t : Point δ}
 
 theorem RelayProducts.inner_test (p : RelayProducts k V L e f z)
     (ha : ∀ j, ℵ₀ ≤ k j) (hp : ∀ j, #(Point δ) < k j)
@@ -264,24 +201,9 @@ theorem RelayProducts.chain (p : RelayProducts k V L e f z)
   exact ⟨_,hu,fun hn => (hu.small_iff_not_eventually _).mp hn hj.2,
     (readout_tcf_iff a (rowArray_regular ha) hf hv _).mpr (hL.value (n+1) j)⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# The interleaved original addresses themselves have the same true Fréchet reading
+## The interleaved original addresses themselves have the same true Fréchet reading
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {C S E : Set (Point δ)} {J U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {d : ℕ}
-  {V : Point δ → Ideal (Point δ)} {q y : Point δ → Point δ}
-  {r : Point δ → ℕ} {i j : Point δ}
-  {L : ℕ → Point δ → Cardinal.{u}} {g : ℕ → Point δ → Point δ}
-  {T : Set (Point δ)} {e f : ℕ → Point δ}
-  {n a R : ℕ} {c b z : ℕ → Cardinal.{u}} {t : Point δ}
 
 theorem RelayProducts.interleaved (p : RelayProducts k V L e f z)
     (w : OrderedGap k μ G C E d y q V)
@@ -303,24 +225,9 @@ theorem RelayProducts.interleaved (p : RelayProducts k V L e f z)
     (fun j => (mk_subtype_le (fun t => g n t = j)).trans_lt ((hp j).trans (base_lt_horizontalRow k (n+1) j)))
     hj ht h
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Same-cut comparison with all owner rows, plus exact displaced addresses
+## Same-cut comparison with all owner rows, plus exact displaced addresses
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {C S E : Set (Point δ)} {J U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {d : ℕ}
-  {V : Point δ → Ideal (Point δ)} {q y : Point δ → Point δ}
-  {r : Point δ → ℕ} {i j : Point δ}
-  {L : ℕ → Point δ → Cardinal.{u}} {g : ℕ → Point δ → Point δ}
-  {T : Set (Point δ)} {e f : ℕ → Point δ}
-  {n a R : ℕ} {c b z : ℕ → Cardinal.{u}} {t : Point δ}
 
 theorem RelayProducts.monotone (p : RelayProducts k V L e f z)
     (w : OrderedGap k μ G C E d y q V) (he : ∀ m, e m ∈ E)
@@ -385,24 +292,9 @@ theorem SimultaneousFirstBlock.relay (p : SimultaneousFirstBlock k μ T i t a R 
       ((finStep_lt_omegaStep (k t) (a+n+1)).trans ((Order.lt_succ _).trans hμ)).le
   exact fun _ h => ⟨u.interleaved w hL hg hE ha hp hG h,u.chain w hL hg hE ha hp hG h⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Stationarily many original first-gap ladders carrying the same forward relay
+## Stationarily many original first-gap ladders carrying the same forward relay
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {C S E : Set (Point δ)} {J U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {d : ℕ}
-  {V : Point δ → Ideal (Point δ)} {q y : Point δ → Point δ}
-  {r : Point δ → ℕ} {i j : Point δ}
-  {L : ℕ → Point δ → Cardinal.{u}} {g : ℕ → Point δ → Point δ}
-  {T : Set (Point δ)} {e f : ℕ → Point δ}
-  {n a R : ℕ} {c b z : ℕ → Cardinal.{u}} {t : Point δ}
 
 /-- The displaced addresses form a real ladder cofinal at the
 same i. They need not lie in the owner's stationary source. -/

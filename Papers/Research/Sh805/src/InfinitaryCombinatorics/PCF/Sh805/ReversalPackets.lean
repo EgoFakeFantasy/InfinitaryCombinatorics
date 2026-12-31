@@ -8,18 +8,14 @@ namespace InfinitaryCombinatorics.PCF
 open Cardinal Set PcfProject
 universe u
 
-section ReversePass
-
 variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {C E D T S : Set (Point δ)}
-  {U V J : Ideal (Point δ)} {P : Point δ → Set (Ideal (Point δ))}
-  {i j : Point δ} {d a b n : ℕ} {hd : δ.IsRegular} {hu : ℵ₀ < δ}
-  {K : Ideal (CutFiber P)} {x : CutFiber P}
-  {L : Type u} {c : Point δ → L} {R : Set (Point δ) → Set (Point δ)}
-  {W : Point δ → Ideal (Point δ)} {s : ℕ → Point δ → Point δ} {l : ℕ}
-  {A : Type u} {J' : Ideal A} {p : A → Point δ × ℕ}
-  {r m g : ℕ → ℕ} {z : Point δ → Point δ} {B : Point δ → ℕ}
-  {τ₀ : Cardinal.{u}} {r₀ : ℕ}
+  {G : Cardinal.{u} → Set (Point δ × ℕ)} {C E T : Set (Point δ)} {U : Ideal (Point δ)}
+  {P : Point δ → Set (Ideal (Point δ))} {i j : Point δ} {a b n : ℕ} {x : CutFiber P}
+  {W : Point δ → Ideal (Point δ)} {s : ℕ → Point δ → Point δ} {l : ℕ} {A : Type u}
+  {J' : Ideal A} {p : A → Point δ × ℕ} {r m g : ℕ → ℕ} {z : Point δ → Point δ}
+  {B : Point δ → ℕ} {r₀ : ℕ}
+
+section ReversePass
 
 theorem CutRowData.array_small (h : CutRowData k μ G C) (hA : #A ≤ δ)
     (y : Point δ × ℕ) : #A < rowArray k y :=
@@ -43,17 +39,6 @@ theorem CutRowData.row_floor_matrix (h : CutRowData k μ G C) (hs : (k i).IsSing
 end ReversePass
 
 section ReverseGate
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {C E D T S : Set (Point δ)}
-  {U V J : Ideal (Point δ)} {P : Point δ → Set (Ideal (Point δ))}
-  {i j : Point δ} {d a b n : ℕ} {hd : δ.IsRegular} {hu : ℵ₀ < δ}
-  {K : Ideal (CutFiber P)} {x : CutFiber P}
-  {L : Type u} {c : Point δ → L} {R : Set (Point δ) → Set (Point δ)}
-  {W : Point δ → Ideal (Point δ)} {s : ℕ → Point δ → Point δ} {l : ℕ}
-  {A : Type u} {J' : Ideal A} {p : A → Point δ × ℕ}
-  {r m g : ℕ → ℕ} {z : Point δ → Point δ} {B : Point δ → ℕ}
-  {τ₀ : Cardinal.{u}} {r₀ : ℕ}
 
 theorem CutLaw.packet_budget (w : CutLaw E i U) (hi : Order.cof (Iio i) = ℵ₀)
     (P₀ : ℕ → Point δ → Prop) (h : ∀ m, U.Eventually (P₀ m)) :
@@ -84,17 +69,6 @@ end ReverseGate
 
 section DoubleRejection
 
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {C E D T S : Set (Point δ)}
-  {U V J : Ideal (Point δ)} {P : Point δ → Set (Ideal (Point δ))}
-  {i j : Point δ} {d a b n : ℕ} {hd : δ.IsRegular} {hu : ℵ₀ < δ}
-  {K : Ideal (CutFiber P)} {x : CutFiber P}
-  {L : Type u} {c : Point δ → L} {R : Set (Point δ) → Set (Point δ)}
-  {W : Point δ → Ideal (Point δ)} {s : ℕ → Point δ → Point δ} {l : ℕ}
-  {A : Type u} {J' : Ideal A} {p : A → Point δ × ℕ}
-  {r m g : ℕ → ℕ} {z : Point δ → Point δ} {B : Point δ → ℕ}
-  {τ₀ : Cardinal.{u}} {r₀ : ℕ}
-
 def DoubleRejection (k : Point δ → Cardinal.{u}) (G : Cardinal.{u} → Set (Point δ × ℕ))
     (i : Point δ) (n : ℕ) (x : Point δ × ℕ) : Prop :=
   x ∉ cutHats k G i ∧ ∀ q < n, x ∉ G (finStep (omegaStep (k i)) (q+1))
@@ -119,17 +93,6 @@ theorem DelayedReading.centre {r₀ : ℕ} (v : DelayedReading k W s i U n r₀ 
 end DoubleRejection
 
 section DoubleRejectionBound
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {C E D T S : Set (Point δ)}
-  {U V J : Ideal (Point δ)} {P : Point δ → Set (Ideal (Point δ))}
-  {i j : Point δ} {d a b n : ℕ} {hd : δ.IsRegular} {hu : ℵ₀ < δ}
-  {K : Ideal (CutFiber P)} {x : CutFiber P}
-  {L : Type u} {c : Point δ → L} {R : Set (Point δ) → Set (Point δ)}
-  {W : Point δ → Ideal (Point δ)} {s : ℕ → Point δ → Point δ} {l : ℕ}
-  {A : Type u} {J' : Ideal A} {p : A → Point δ × ℕ}
-  {r m g : ℕ → ℕ} {z : Point δ → Point δ} {B : Point δ → ℕ}
-  {τ₀ : Cardinal.{u}} {r₀ : ℕ}
 
 theorem CutRowData.double_bound (h : CutRowData k μ G C)
     (hs : (k i).IsSingular) (hA : #A ≤ δ) (hp : J'.IsProper)
@@ -171,17 +134,6 @@ end DoubleRejectionBound
 
 section ReversalCell
 
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {C E D T S : Set (Point δ)}
-  {U V J : Ideal (Point δ)} {P : Point δ → Set (Ideal (Point δ))}
-  {i j : Point δ} {d a b n : ℕ} {hd : δ.IsRegular} {hu : ℵ₀ < δ}
-  {K : Ideal (CutFiber P)} {x : CutFiber P}
-  {L : Type u} {c : Point δ → L} {R : Set (Point δ) → Set (Point δ)}
-  {W : Point δ → Ideal (Point δ)} {s : ℕ → Point δ → Point δ} {l : ℕ}
-  {A : Type u} {J' : Ideal A} {p : A → Point δ × ℕ}
-  {r m g : ℕ → ℕ} {z : Point δ → Point δ} {B : Point δ → ℕ}
-  {τ₀ : Cardinal.{u}} {r₀ : ℕ}
-
 def ReversalCell (k : Point δ → Cardinal.{u}) (G : Cardinal.{u} → Set (Point δ × ℕ))
     (i : Point δ) (s : ℕ → Point δ → Point δ) (n r : ℕ) (l j : Point δ) : Prop :=
   l < j ∧ j < s n j ∧ s n j < i ∧ omegaStep (k j) ≤ k (s n j) ∧
@@ -207,17 +159,6 @@ theorem DelayedReading.cell (v : DelayedReading k W s i U n r₀ ν)
 end ReversalCell
 
 section ReverseSelector
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {C E D T S : Set (Point δ)}
-  {U V J : Ideal (Point δ)} {P : Point δ → Set (Ideal (Point δ))}
-  {i j : Point δ} {d a b n : ℕ} {hd : δ.IsRegular} {hu : ℵ₀ < δ}
-  {K : Ideal (CutFiber P)} {x : CutFiber P}
-  {L : Type u} {c : Point δ → L} {R : Set (Point δ) → Set (Point δ)}
-  {W : Point δ → Ideal (Point δ)} {s : ℕ → Point δ → Point δ} {l : ℕ}
-  {A : Type u} {J' : Ideal A} {p : A → Point δ × ℕ}
-  {r m g : ℕ → ℕ} {z : Point δ → Point δ} {B : Point δ → ℕ}
-  {τ₀ : Cardinal.{u}} {r₀ : ℕ}
 
 theorem LateCutKernel.selector (v : LateCutKernel k E T a W) (w : CutLaw T i U)
     (hi : Order.cof (Iio i) = ℵ₀) (P₀ : ℕ → Point δ → Point δ → Prop)
@@ -262,17 +203,7 @@ end ReverseSelector
 
 section ReversalPacket
 
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {C E D T S : Set (Point δ)}
-  {U V J : Ideal (Point δ)} {P : Point δ → Set (Ideal (Point δ))}
-  {i j : Point δ} {d a b n : ℕ} {hd : δ.IsRegular} {hu : ℵ₀ < δ}
-  {K : Ideal (CutFiber P)} {x : CutFiber P}
-  {L : Type u} {c : Point δ → L} {R : Set (Point δ) → Set (Point δ)}
-  {W : Point δ → Ideal (Point δ)} {s : ℕ → Point δ → Point δ} {l : ℕ}
-  {A : Type u} {J' : Ideal A} {p : A → Point δ × ℕ}
-  {r m g : ℕ → ℕ} {z : Point δ → Point δ} {B : Point δ → ℕ}
-  {τ₀ : Cardinal.{u}} {r₀ : ℕ}
-  {f : ℕ → Cardinal.{u}} {o : A → Point δ} {y : A → ℕ}
+variable {f : ℕ → Cardinal.{u}}
 
 structure ReversalPacket (k : Point δ → Cardinal.{u}) (G : Cardinal.{u} → Set (Point δ × ℕ))
     (E T : Set (Point δ)) (W : Point δ → Ideal (Point δ)) (s : ℕ → Point δ → Point δ)

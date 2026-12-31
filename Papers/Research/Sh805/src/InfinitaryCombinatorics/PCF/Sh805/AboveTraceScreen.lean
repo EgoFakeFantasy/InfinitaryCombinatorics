@@ -8,15 +8,12 @@ namespace InfinitaryCombinatorics.PCF
 open Cardinal Set PcfProject
 universe u
 
-variable {δ μ τ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {C E : Set (Point δ)} {V : Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {d a n : ℕ} {P : Point δ → Set (Ideal (Point δ))} {K : Ideal (CutFiber P)}
-  {x : CutFiber P} {m : CutFiber P → ℕ}
-  {D : Set (Point δ)} {p : CutFiber P → ℕ → AddressBook δ}
-  {p' : CutFiber (HighContact k E a) → ℕ → AddressBook δ}
-
-  {T S : Set (Point δ)} {j : Point δ} {r b : ℕ} {X : Type u} {L : Ideal X}
-  {z : X → Point δ × ℕ} {f : Point δ → ℕ} {ρ : Cardinal.{u}}
+variable {δ μ τ : Cardinal.{u}} {k : Point δ → Cardinal.{u}} {C E : Set (Point δ)}
+  {V : Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)} {d a n : ℕ}
+  {P : Point δ → Set (Ideal (Point δ))} {K : Ideal (CutFiber P)} {x : CutFiber P}
+  {m : CutFiber P → ℕ} {D : Set (Point δ)} {p : CutFiber P → ℕ → AddressBook δ}
+  {p' : CutFiber (HighContact k E a) → ℕ → AddressBook δ} {T : Set (Point δ)} {j : Point δ}
+  {r b : ℕ} {X : Type u} {L : Ideal X} {z : X → Point δ × ℕ} {f : Point δ → ℕ}
 
 theorem CutRowData.top_screen (h : CutRowData k μ G C)
     (hs : #X ≤ δ) (hl : L.IsProper)
@@ -44,25 +41,9 @@ theorem CutRowData.top_screen (h : CutRowData k μ G C)
     exact L.eventually_of_forall fun _ => notMem_empty _
   exact L.eventually_mono he fun _ hx => hx.2 _ hv hn
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Each fixed genuine hat agrees with its terminal test at late heights
+## Each fixed genuine hat agrees with its terminal test at late heights
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {C E : Set (Point δ)} {V : Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {d a n : ℕ} {P : Point δ → Set (Ideal (Point δ))} {K : Ideal (CutFiber P)}
-  {x : CutFiber P} {m : CutFiber P → ℕ}
-  {D : Set (Point δ)} {p : CutFiber P → ℕ → AddressBook δ}
-  {p' : CutFiber (HighContact k E a) → ℕ → AddressBook δ}
-
-  {T S : Set (Point δ)} {j : Point δ} {r b : ℕ} {X : Type u} {L : Ideal X}
-  {z : X → Point δ × ℕ} {f : Point δ → ℕ} {ρ : Cardinal.{u}}
 
 theorem CutRowData.hat_limit (h : CutRowData k μ G C) (j : Point δ) (ν : Cardinal.{u}) :
     ∃ d : ℕ, ∀ n ≥ d, (j,n+1) ∈ G ν ↔ (j,0) ∈ G ν := by
@@ -82,25 +63,9 @@ theorem CutRowData.hat_limit (h : CutRowData k μ G C) (j : Point δ) (ν : Card
   obtain ⟨d,hd⟩ := ha
   exact ⟨d,fun n hn => iff_of_false (hd n hn) he⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# At each site take a finite maximum of the necessary height floors
+## At each site take a finite maximum of the necessary height floors
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {C E : Set (Point δ)} {V : Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {d a n : ℕ} {P : Point δ → Set (Ideal (Point δ))} {K : Ideal (CutFiber P)}
-  {x : CutFiber P} {m : CutFiber P → ℕ}
-  {D : Set (Point δ)} {p : CutFiber P → ℕ → AddressBook δ}
-  {p' : CutFiber (HighContact k E a) → ℕ → AddressBook δ}
-
-  {T S : Set (Point δ)} {j : Point δ} {r b : ℕ} {X : Type u} {L : Ideal X}
-  {z : X → Point δ × ℕ} {f : Point δ → ℕ} {ρ : Cardinal.{u}}
 
 theorem CutRowData.hat_list (h : CutRowData k μ G C) (j : Point δ) (r : ℕ) :
     ∃ d : ℕ, ∀ n ≥ d, ∀ s < r,
@@ -127,25 +92,9 @@ theorem CutRowData.screen_limit (h : CutRowData k μ G C) (j : Point δ) (r : �
   obtain ⟨s,rfl⟩ := mem_finStep_interval hv (le_of_lt hu)
   exact not_congr (hd n hn s s.isLt)
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Same-law equivalence on arbitrary moving slots above a site-dependent floor
+## Same-law equivalence on arbitrary moving slots above a site-dependent floor
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {C E : Set (Point δ)} {V : Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {d a n : ℕ} {P : Point δ → Set (Ideal (Point δ))} {K : Ideal (CutFiber P)}
-  {x : CutFiber P} {m : CutFiber P → ℕ}
-  {D : Set (Point δ)} {p : CutFiber P → ℕ → AddressBook δ}
-  {p' : CutFiber (HighContact k E a) → ℕ → AddressBook δ}
-
-  {T S : Set (Point δ)} {j : Point δ} {r b : ℕ} {X : Type u} {L : Ideal X}
-  {z : X → Point δ × ℕ} {f : Point δ → ℕ} {ρ : Cardinal.{u}}
 
 def TerminalGate (G : Cardinal.{u} → Set (Point δ × ℕ))
     (μ : Cardinal.{u}) (r : ℕ) (f : Point δ → ℕ) : Prop :=
@@ -184,25 +133,9 @@ theorem TerminalGate.exchange (q : TerminalGate G μ r f) (h : CutRowData k μ G
     (show L.Eventually (fun x => LabelScreen G μ (finStep μ (r+1)) ((z x).1,0)) from hw))
       fun x hx => (he x hx.1).mpr hx.2
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Cofinal prescribed graphs suffice without changing the base law
+## Cofinal prescribed graphs suffice without changing the base law
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {C E : Set (Point δ)} {V : Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {d a n : ℕ} {P : Point δ → Set (Ideal (Point δ))} {K : Ideal (CutFiber P)}
-  {x : CutFiber P} {m : CutFiber P → ℕ}
-  {D : Set (Point δ)} {p : CutFiber P → ℕ → AddressBook δ}
-  {p' : CutFiber (HighContact k E a) → ℕ → AddressBook δ}
-
-  {T S : Set (Point δ)} {j : Point δ} {r b : ℕ} {X : Type u} {L : Ideal X}
-  {z : X → Point δ × ℕ} {f : Point δ → ℕ} {ρ : Cardinal.{u}}
 
 theorem TerminalGate.graph (q : TerminalGate G μ r f) (h : CutRowData k μ G C)
     (hv : V.IsProper) (hc : ∀ ξ < μ, V.Eventually fun j => ξ < k j)
@@ -226,25 +159,9 @@ theorem CutRowData.cofinal_graph_test (h : CutRowData k μ G C)
   obtain ⟨g,hg,ht⟩ := h' f
   exact (hf.graph h hv hc g hg).mp ht
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# One stationary trace, one common floor, one genuine finite successor
+## One stationary trace, one common floor, one genuine finite successor
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {C E : Set (Point δ)} {V : Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {d a n : ℕ} {P : Point δ → Set (Ideal (Point δ))} {K : Ideal (CutFiber P)}
-  {x : CutFiber P} {m : CutFiber P → ℕ}
-  {D : Set (Point δ)} {p : CutFiber P → ℕ → AddressBook δ}
-  {p' : CutFiber (HighContact k E a) → ℕ → AddressBook δ}
-
-  {T S : Set (Point δ)} {j : Point δ} {r b : ℕ} {X : Type u} {L : Ideal X}
-  {z : X → Point δ × ℕ} {f : Point δ → ℕ} {ρ : Cardinal.{u}}
 
 structure TerminalPlateau (G : Cardinal.{u} → Set (Point δ × ℕ)) (μ : Cardinal.{u})
     (T : Set (Point δ)) (r d : ℕ) : Prop where
@@ -285,25 +202,9 @@ theorem CutRowData.plateau (h : CutRowData k μ G C) (hd : δ.IsRegular)
   intro j hj n hn
   exact (hg j n ((show g j = d from hg' hj).trans_le hn)).mpr (hT hj).2
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Simultaneous truth on every cofinal proper law using only active slots
+## Simultaneous truth on every cofinal proper law using only active slots
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {C E : Set (Point δ)} {V : Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {d a n : ℕ} {P : Point δ → Set (Ideal (Point δ))} {K : Ideal (CutFiber P)}
-  {x : CutFiber P} {m : CutFiber P → ℕ}
-  {D : Set (Point δ)} {p : CutFiber P → ℕ → AddressBook δ}
-  {p' : CutFiber (HighContact k E a) → ℕ → AddressBook δ}
-
-  {T S : Set (Point δ)} {j : Point δ} {r b : ℕ} {X : Type u} {L : Ideal X}
-  {z : X → Point δ × ℕ} {f : Point δ → ℕ} {ρ : Cardinal.{u}}
 
 theorem TerminalPlateau.read (q : TerminalPlateau G μ T r d)
     (h : CutRowData k μ G C) (hs : #X ≤ δ) (hl : L.IsProper)
@@ -325,25 +226,9 @@ theorem TerminalPlateau.fixed (q : TerminalPlateau G μ T r d) (h : CutRowData k
     HasTrueCofinality (frame (horizontalRow k m) V) (length (finStep μ (r+1))) :=
   q.read (z := fun j => (j,m)) h (mk_ord_toType δ).le hv hc ht (V.eventually_of_forall fun _ => hm)
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Unbounded fixed-height agreement returns to the original terminal row
+## Unbounded fixed-height agreement returns to the original terminal row
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {C E : Set (Point δ)} {V : Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {d a n : ℕ} {P : Point δ → Set (Ideal (Point δ))} {K : Ideal (CutFiber P)}
-  {x : CutFiber P} {m : CutFiber P → ℕ}
-  {D : Set (Point δ)} {p : CutFiber P → ℕ → AddressBook δ}
-  {p' : CutFiber (HighContact k E a) → ℕ → AddressBook δ}
-
-  {T S : Set (Point δ)} {j : Point δ} {r b : ℕ} {X : Type u} {L : Ideal X}
-  {z : X → Point δ × ℕ} {f : Point δ → ℕ} {ρ : Cardinal.{u}}
 
 theorem CutRowData.return_of_screens (h : CutRowData k μ G C)
     (hv : V.IsProper) (hc : ∀ ξ < μ, V.Eventually fun j => ξ < k j)
@@ -372,25 +257,9 @@ theorem CutRowData.countable_return (h : CutRowData k μ G C)
   apply h.return_of_screens hv hc
   exact V.eventually_mono (hσ _ he) fun j hj n => ⟨g n j,hj n⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# The localized club law supplies the exact countable and cofinal interfaces
+## The localized club law supplies the exact countable and cofinal interfaces
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {C E : Set (Point δ)} {V : Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {d a n : ℕ} {P : Point δ → Set (Ideal (Point δ))} {K : Ideal (CutFiber P)}
-  {x : CutFiber P} {m : CutFiber P → ℕ}
-  {D : Set (Point δ)} {p : CutFiber P → ℕ → AddressBook δ}
-  {p' : CutFiber (HighContact k E a) → ℕ → AddressBook δ}
-
-  {T S : Set (Point δ)} {j : Point δ} {r b : ℕ} {X : Type u} {L : Ideal X}
-  {z : X → Point δ × ℕ} {f : Point δ → ℕ} {ρ : Cardinal.{u}}
 
 theorem global_trace_proper (hd : δ.IsRegular) (hu : ℵ₀ < δ)
     (ht : PcfProject.Stationary T) : ((pointNS hd hu).localize (· ∈ T)).IsProper :=
@@ -413,25 +282,9 @@ theorem global_trace_countable (hd : δ.IsRegular) (hu : ℵ₀ < δ) (T : Set (
   intro j hj hn
   exact hn.1 fun n => not_not.mp fun h' => hh n j (mem_iInter.mp hj n) ⟨h',hn.2⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# An exact finite-successor criterion using only cofinally many fixed original rows
+## An exact finite-successor criterion using only cofinally many fixed original rows
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {C E : Set (Point δ)} {V : Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {d a n : ℕ} {P : Point δ → Set (Ideal (Point δ))} {K : Ideal (CutFiber P)}
-  {x : CutFiber P} {m : CutFiber P → ℕ}
-  {D : Set (Point δ)} {p : CutFiber P → ℕ → AddressBook δ}
-  {p' : CutFiber (HighContact k E a) → ℕ → AddressBook δ}
-
-  {T S : Set (Point δ)} {j : Point δ} {r b : ℕ} {X : Type u} {L : Ideal X}
-  {z : X → Point δ × ℕ} {f : Point δ → ℕ} {ρ : Cardinal.{u}}
 
 theorem TerminalPlateau.over_trace (q : TerminalPlateau G μ T r d)
     (h : CutRowData k μ G C) (hd : δ.IsRegular) (hc : ∀ ξ < μ, ∃ j, ξ < k j)
@@ -470,25 +323,9 @@ theorem CutRowData.plateau_iff (h : CutRowData k μ G C) (hd : δ.IsRegular)
   exact ⟨V,hV,Ideal.le_trans hf he,
     (tcf_iff_on_extensions hw.regular (J.eventually_of_forall hw.prog) hp).mp ht V hV he⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Every compatible cut lift can be tested at the same positive source trace
+## Every compatible cut lift can be tested at the same positive source trace
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {C E : Set (Point δ)} {V : Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {d a n : ℕ} {P : Point δ → Set (Ideal (Point δ))} {K : Ideal (CutFiber P)}
-  {x : CutFiber P} {m : CutFiber P → ℕ}
-  {D : Set (Point δ)} {p : CutFiber P → ℕ → AddressBook δ}
-  {p' : CutFiber (HighContact k E a) → ℕ → AddressBook δ}
-
-  {T S : Set (Point δ)} {j : Point δ} {r b : ℕ} {X : Type u} {L : Ideal X}
-  {z : X → Point δ × ℕ} {f : Point δ → ℕ} {ρ : Cardinal.{u}}
 
 theorem ClubReservoir.trace_lift (w : ClubReservoir E P) (hd : δ.IsRegular) (hu : ℵ₀ < δ)
     (ht : T ⊆ E) (hs : PcfProject.Stationary T) :
@@ -506,25 +343,9 @@ theorem ClubReservoir.trace_sites (w : ClubReservoir E P)
   rw [w.law hd hu] at hl
   exact fun _ hh => hl _ (h.trace_cofinal hd hc E _ hh)
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Allow the row choice to depend on the entire site and inner law
+## Allow the row choice to depend on the entire site and inner law
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {C E : Set (Point δ)} {V : Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {d a n : ℕ} {P : Point δ → Set (Ideal (Point δ))} {K : Ideal (CutFiber P)}
-  {x : CutFiber P} {m : CutFiber P → ℕ}
-  {D : Set (Point δ)} {p : CutFiber P → ℕ → AddressBook δ}
-  {p' : CutFiber (HighContact k E a) → ℕ → AddressBook δ}
-
-  {T S : Set (Point δ)} {j : Point δ} {r b : ℕ} {X : Type u} {L : Ideal X}
-  {z : X → Point δ × ℕ} {f : Point δ → ℕ} {ρ : Cardinal.{u}}
 
 theorem TerminalPlateau.address (u : TerminalPlateau G μ T r d)
     (q : AddressTable k μ D p) (hD : IsClub D) (w : ClubReservoir E P)
@@ -553,25 +374,9 @@ theorem TerminalPlateau.fiber_terminal (u : TerminalPlateau G μ T r d)
       (fun x => (x.cut w.toClubPressure).ultra.1) hs
   exact u.fixed h hpro (w.trace_sites hd h.uncountable hl h hc) ht (Or.inl rfl)
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# A local reading supported on the plateau is below the global base or exactly the target
+## A local reading supported on the plateau is below the global base or exactly the target
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {C E : Set (Point δ)} {V : Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {d a n : ℕ} {P : Point δ → Set (Ideal (Point δ))} {K : Ideal (CutFiber P)}
-  {x : CutFiber P} {m : CutFiber P → ℕ}
-  {D : Set (Point δ)} {p : CutFiber P → ℕ → AddressBook δ}
-  {p' : CutFiber (HighContact k E a) → ℕ → AddressBook δ}
-
-  {T S : Set (Point δ)} {j : Point δ} {r b : ℕ} {X : Type u} {L : Ideal X}
-  {z : X → Point δ × ℕ} {f : Point δ → ℕ} {ρ : Cardinal.{u}}
 
 theorem TerminalPlateau.local_value (u : TerminalPlateau G μ T r d)
     (h : CutRowData k μ G C) (hv : V.IsProper) (he : V.Eventually (· ∈ T))
@@ -614,25 +419,9 @@ theorem TerminalPlateau.late_label (u : TerminalPlateau G μ T r d)
   have e := Nat.succ.inj ((finStep_strictMono μ).injective hs)
   exact Or.inr (e ▸ he)
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Either a genuine finite plateau or all terminal readings exceed the omega block
+## Either a genuine finite plateau or all terminal readings exceed the omega block
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {C E : Set (Point δ)} {V : Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {d a n : ℕ} {P : Point δ → Set (Ideal (Point δ))} {K : Ideal (CutFiber P)}
-  {x : CutFiber P} {m : CutFiber P → ℕ}
-  {D : Set (Point δ)} {p : CutFiber P → ℕ → AddressBook δ}
-  {p' : CutFiber (HighContact k E a) → ℕ → AddressBook δ}
-
-  {T S : Set (Point δ)} {j : Point δ} {r b : ℕ} {X : Type u} {L : Ideal X}
-  {z : X → Point δ × ℕ} {f : Point δ → ℕ} {ρ : Cardinal.{u}}
 
 def AboveGlobalOmega (k : Point δ → Cardinal.{u}) (μ : Cardinal.{u}) (E : Set (Point δ))
     (hd : δ.IsRegular) (hu : ℵ₀ < δ) : Prop :=
@@ -662,25 +451,9 @@ theorem CutRowData.top_alternatives (h : CutRowData k μ G C) (hd : δ.IsRegular
   obtain ⟨r,rfl⟩ := mem_finStep_interval hl hm.le
   exact he ⟨r.val,V,hV,hs,ht⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# One club deletes every finite top reading from terminal stations
+## One club deletes every finite top reading from terminal stations
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {C E : Set (Point δ)} {V : Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {d a n : ℕ} {P : Point δ → Set (Ideal (Point δ))} {K : Ideal (CutFiber P)}
-  {x : CutFiber P} {m : CutFiber P → ℕ}
-  {D : Set (Point δ)} {p : CutFiber P → ℕ → AddressBook δ}
-  {p' : CutFiber (HighContact k E a) → ℕ → AddressBook δ}
-
-  {T S : Set (Point δ)} {j : Point δ} {r b : ℕ} {X : Type u} {L : Ideal X}
-  {z : X → Point δ × ℕ} {f : Point δ → ℕ} {ρ : Cardinal.{u}}
 
 theorem AboveGlobalOmega.clear {hd : δ.IsRegular}
     (h : CutRowData k μ G C) (p₀ : AboveGlobalOmega k μ E hd h.uncountable) :

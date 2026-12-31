@@ -9,12 +9,9 @@ namespace InfinitaryCombinatorics.PCF
 open Cardinal Set PcfProject
 universe u
 
-variable {δ μ τ ν ρ σ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i t : Point δ} {C S : Set (Point δ)} {K U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a d : ℕ}
-  {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}} {L : Ideal (ULift.{u} ℕ)}
-  {V : ULift.{u} ℕ → Ideal (Point δ)}
-  {Z Y : Set ℕ} {χ : Cardinal.{u}} {s q : Point δ}
+variable {δ μ ν σ : Cardinal.{u}} {k : Point δ → Cardinal.{u}} {i t : Point δ}
+  {C S : Set (Point δ)} {K : Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)} {a : ℕ}
+  {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}} {Z Y : Set ℕ} {χ : Cardinal.{u}} {s q : Point δ}
 
 /-- A true single reading modulo the finite-height ideal, with the
 pointwise upper bound on all the chosen heights. -/
@@ -40,22 +37,9 @@ theorem ReachableHeights.restrict (r : ReachableHeights c σ Z)
   ⟨hc,fun n hn => r.cap n (hy hn),heightTrace_of_unique (p.late_regular h)
     (p.late_width h) hc fun _ hh => (hh.sub hy).eq_of_trace r.spectrum⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Low actual row values support an ordinary countable computation
+## Low actual row values support an ordinary countable computation
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν ρ σ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i t : Point δ} {C S : Set (Point δ)} {K U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a d : ℕ}
-  {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}} {L : Ideal (ULift.{u} ℕ)}
-  {V : ULift.{u} ℕ → Ideal (Point δ)}
-  {Z Y : Set ℕ} {χ : Cardinal.{u}} {s q : Point δ}
 
 /-- A fixed global label below μ cannot survive at unbounded finite
 successor depths. This also treats a possible equality with σ. -/
@@ -88,22 +72,9 @@ theorem ReachableHeights.small (r : ReachableHeights c σ Z)
   exact fun hs => (hd.small_iff_not_eventually _).mp hs
     (he _ ⟨0,fun _ _ hn hn' => hn' hn⟩)
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# A countably cofinal accumulation of actual labels with the same pseudopower witness
+## A countably cofinal accumulation of actual labels with the same pseudopower witness
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν ρ σ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i t : Point δ} {C S : Set (Point δ)} {K U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a d : ℕ}
-  {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}} {L : Ideal (ULift.{u} ℕ)}
-  {V : ULift.{u} ℕ → Ideal (Point δ)}
-  {Z Y : Set ℕ} {χ : Cardinal.{u}} {s q : Point δ}
 
 structure ReceiverAccumulation (c : ℕ → Cardinal.{u}) (σ χ : Cardinal.{u}) (Z : Set ℕ) : Prop where
   singular : χ.IsSingular
@@ -146,22 +117,9 @@ theorem ReachableHeights.accumulates (r : ReachableHeights c σ Z)
       exact ⟨n,⟨hn.1,hm'.2.1.trans hn.2.1,hn.2.2⟩,hn'.lt_of_ne hne⟩
     exact ⟨m,hm',hlt⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# A terminal block forced by an accumulation inside a single omega step
+## A terminal block forced by an accumulation inside a single omega step
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν ρ σ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i t : Point δ} {C S : Set (Point δ)} {K U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a d : ℕ}
-  {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}} {L : Ideal (ULift.{u} ℕ)}
-  {V : ULift.{u} ℕ → Ideal (Point δ)}
-  {Z Y : Set ℕ} {χ : Cardinal.{u}} {s q : Point δ}
 
 def ArrivesInBlock (k : Point δ → Cardinal.{u}) (t : Point δ) (a : ℕ)
     (c : ℕ → Cardinal.{u}) (σ : Cardinal.{u}) (Z : Set ℕ) : Prop :=
@@ -192,22 +150,9 @@ theorem ReceiverAccumulation.blocks (r : ReceiverAccumulation c σ χ Z)
   obtain ⟨q,hq,hc,ho⟩ := block m (max_lt_iff.mp hm.2.1).1 hm.2.2
   exact ⟨m,⟨hm.1,(max_lt_iff.mp hm.2.1).2,q,hq,hc,ho.trans he.symm⟩,hb⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Limit-of-blocks re-entry at an original countably cofinal station
+## Limit-of-blocks re-entry at an original countably cofinal station
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν ρ σ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i t : Point δ} {C S : Set (Point δ)} {K U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a d : ℕ}
-  {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}} {L : Ideal (ULift.{u} ℕ)}
-  {V : ULift.{u} ℕ → Ideal (Point δ)}
-  {Z Y : Set ℕ} {χ : Cardinal.{u}} {s q : Point δ}
 
 /-- The station is an actual member of the input enumeration; it is
 not asserted to belong to any particular witnessing club. -/
@@ -264,22 +209,9 @@ theorem ReceiverAccumulation.reentry (r : ReceiverAccumulation c σ χ Z)
   obtain ⟨n,hn,hb,hh⟩ := ha j hj b
   exact ⟨n,⟨hn,hh⟩,hb⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Exact three-way classification on each cofinal subtrace
+## Exact three-way classification on each cofinal subtrace
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν ρ σ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i t : Point δ} {C S : Set (Point δ)} {K U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a d : ℕ}
-  {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}} {L : Ideal (ULift.{u} ℕ)}
-  {V : ULift.{u} ℕ → Ideal (Point δ)}
-  {Z Y : Set ℕ} {χ : Cardinal.{u}} {s q : Point δ}
 
 /-- If cofinally many actual rows lie below μ, a countable
 cofinality must return at a single omega block or a genuine later
@@ -311,22 +243,9 @@ theorem ReachableHeights.arrival (r : ReachableHeights c σ Z)
   exact Or.inr (Or.inr ⟨(hb' n hn' hn).trans_le (r.cap _ hn),b,
     fun m hm hm' => ⟨hb' m hm hm',r.cap _ hm'⟩⟩)
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Without a later re-entry, one receiving block is forced on a whole tail
+## Without a later re-entry, one receiving block is forced on a whole tail
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν ρ σ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i t : Point δ} {C S : Set (Point δ)} {K U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a d : ℕ}
-  {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}} {L : Ideal (ULift.{u} ℕ)}
-  {V : ULift.{u} ℕ → Ideal (Point δ)}
-  {Z Y : Set ℕ} {χ : Cardinal.{u}} {s q : Point δ}
 
 def LandsAt (k : Point δ → Cardinal.{u}) (t : Point δ) (a : ℕ)
     (c : ℕ → Cardinal.{u}) (σ : Cardinal.{u}) (n : ℕ) : Prop :=
@@ -367,22 +286,9 @@ theorem ReachableHeights.rigidity (r : ReachableHeights c σ Z)
     exact ⟨n,⟨hy hn.1,hn.2⟩,hn'⟩
   exact (hu.1.not_ge hσ).elim
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Sharp landing through the omega-square of the actual receiver
+## Sharp landing through the omega-square of the actual receiver
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν ρ σ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i t : Point δ} {C S : Set (Point δ)} {K U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a d : ℕ}
-  {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}} {L : Ideal (ULift.{u} ℕ)}
-  {V : ULift.{u} ℕ → Ideal (Point δ)}
-  {Z Y : Set ℕ} {χ : Cardinal.{u}} {s q : Point δ}
 
 /-- The smallness condition is relative to the first receiver,
 not the original source station. -/
@@ -413,22 +319,9 @@ theorem PersistentLanding.receiver (w : PersistentLanding k t a c σ Z)
   obtain ⟨s,hs,_,he⟩ := hb n hn' hn
   exact ⟨s,hs,he.symm⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Sh:805, Theorem 2.7: the threshold returns at an actual block or a later original cut
+## Sh:805, Theorem 2.7: the threshold returns at an actual block or a later original cut
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν ρ σ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i t : Point δ} {C S : Set (Point δ)} {K U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a d : ℕ}
-  {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}} {L : Ideal (ULift.{u} ℕ)}
-  {V : ULift.{u} ℕ → Ideal (Point δ)}
-  {Z Y : Set ℕ} {χ : Cardinal.{u}} {s q : Point δ}
 
 /-- The traced subheights need not exhaust all the original heights.
 Every cofinal subset retains the same true value, with its own

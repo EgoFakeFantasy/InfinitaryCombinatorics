@@ -14,8 +14,15 @@ is attained by a small Fubini sum of members of the family.
 namespace InfinitaryCombinatorics.PCF
 open Cardinal Set PcfProject
 universe u
-variable {A X : Type u} {a : A → Cardinal.{u}} {b : X → Cardinal.{u}}
-  {κ τ : Cardinal.{u}} {T : Set A} {V : X → Ideal A} {S : Set X}
+
+section
+
+variable {A : Type u}
+
+section
+
+variable {X : Type u} {a : A → Cardinal.{u}} {b : X → Cardinal.{u}} {κ τ : Cardinal.{u}}
+  {T : Set A} {V : X → Ideal A} {S : Set X}
 
 /-- Keep the chosen inner ultrafilters, not just their possible cofinalities. -/
 theorem SmallOn.fubini (h : SmallOn b κ S τ)
@@ -81,10 +88,10 @@ theorem smallOn_of_generator_limit {B : Cardinal.{u} → Set A} {L : Type u}
   have hj' := (eq j (hj.trans inter_subset_left)).trans htop
   exact hj' ▸ (show SmallOn b κ (S j) (c j) from (hmax j).1).mono (hj.trans inter_subset_right)
 
-end InfinitaryCombinatorics.PCF
+end
 
 /-!
-# Turning an ideal limit into a small family of selectors
+## Turning an ideal limit into a small family of selectors
 
 The height lower bound may depend on the site. The same inner
 ultrafilter is used at every chosen graph. The outer ultrafilter
@@ -92,12 +99,10 @@ acts on a small index type; height and site quantifiers are not
 assumed to commute.
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-variable {A I X : Type u} {a : A → Cardinal.{u}} {U : Ideal I}
-  {κ τ : Cardinal.{u}} {T : Set A} {r : I → ℕ → A}
-  {H : I → Set ℕ} {V : Ideal X} {g : I → ℕ} {f : X → I → ℕ}
+section
+
+variable {I X : Type u} {a : A → Cardinal.{u}} {U : Ideal I} {κ τ : Cardinal.{u}} {T : Set A}
+  {r : I → ℕ → A} {H : I → Set ℕ} {V : Ideal X} {g : I → ℕ} {f : X → I → ℕ}
 
 /-- Take each selected height first as a function of the site. -/
 def heightSum (U : Ideal I) (r : I → ℕ → A) (f : X → I → ℕ)
@@ -168,10 +173,12 @@ theorem heightSum_of_generator_limit {B : Cardinal.{u} → Set A}
   exact ⟨Y,hc,fun w => w.val.val,W,fun w => b w.val,hW,
     fun w => ⟨hy w.property,w.val.property⟩,fun w => ⟨hb w.val,ht w.val⟩,h₁,h₂⟩
 
-end InfinitaryCombinatorics.PCF
+end
+
+end
 
 /-!
-# Countably many graphs over the very same horizontal witness
+## Countably many graphs over the very same horizontal witness
 
 The entries of a finite-row packet live on a countable support
 regardless of the number of horizontal sites. Localization thus
@@ -179,13 +186,15 @@ gives countably many height functions; the ideal on the sites need
 not be countably supported. Compare Sh:805, Theorem 2.7.
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-variable {I X : Type u} {k : I → Cardinal.{u}} {τ : Cardinal.{u}}
-  {C : Set I} {B : Cardinal.{u} → Set (I × ℕ)}
-  {F : ℕ → Set I} {p : I → ℕ → I} {U : Ideal I}
-  {H : I → Set ℕ} {g : I → ℕ} {f : X → I → ℕ} {V : Ideal X} {b : X → Cardinal.{u}}
+section
+
+variable {I X : Type u} {k : I → Cardinal.{u}}
+
+section
+
+variable {τ : Cardinal.{u}} {C : Set I} {B : Cardinal.{u} → Set (I × ℕ)} {F : ℕ → Set I}
+  {p : I → ℕ → I} {U : Ideal I} {H : I → Set ℕ} {g : I → ℕ} {f : X → I → ℕ} {V : Ideal X}
+  {b : X → Cardinal.{u}}
 
 /-- Countably many height graphs. Each graph is evaluated modulo
 the given U; only the choice among the graphs uses V. -/
@@ -240,22 +249,12 @@ theorem FinitePacketMap.graph_sum (h : FinitePacketMap k C τ B F p)
   exact ⟨Y,t,D,a,hY,hd,fun y => ⟨(hg y).1,U.eventually_mono (hg y).2 fun _ hx => hx.1⟩,
     ha,hc',hf⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# When can every graph be kept in the same finite windows?
+## When can every graph be kept in the same finite windows?
 
 Divergence is modulo the horizontal ultrafilter, and is equivalent
 to countable incompleteness. A common bound may vary by site.
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-variable {I X : Type u} {k : I → Cardinal.{u}} {τ : Cardinal.{u}}
-  {C : Set I} {B : Cardinal.{u} → Set (I × ℕ)}
-  {F : ℕ → Set I} {p : I → ℕ → I} {U : Ideal I}
-  {H : I → Set ℕ} {g : I → ℕ} {f : X → I → ℕ} {V : Ideal X} {b : X → Cardinal.{u}}
 
 /-- Countable incompleteness expressed as an unbounded natural. -/
 def HasHeightEscape (U : Ideal I) : Prop :=
@@ -311,21 +310,22 @@ theorem PacketGraphSum.window_iff (hs : PacketGraphSum k F p U H g τ f V b)
   obtain ⟨n,_,j,hj,rfl⟩ := mem_iUnion₂.mp hz
   exact (h.label n j hj).2.1.ne hz'
 
-end InfinitaryCombinatorics.PCF
+end
 
 /-!
-# Countable graph sums at a missing ω+1 label
+## Countable graph sums at a missing ω+1 label
 
 This is a consequence of failure in the setting of Sh:805, Theorem
 2.7, not an assertion that failure is possible or ruled out.
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-variable {I X : Type u} {k a : I → Cardinal.{u}} {τ : Cardinal.{u}}
-  {F : ℕ → Set I} {p : I → ℕ → I} {U : Ideal I}
-  {H : I → Set ℕ} {g : I → ℕ} {f : X → I → ℕ} {V : Ideal X} {b : X → Cardinal.{u}}
+section
+
+variable {a : I → Cardinal.{u}} {τ : Cardinal.{u}} {F : ℕ → Set I} {p : I → ℕ → I}
+  {U : Ideal I} {H : I → Set ℕ} {g : I → ℕ} {f : X → I → ℕ} {V : Ideal X}
+  {b : X → Cardinal.{u}}
+
+section
 
 /-- The inner values are actual true cofinalities over the initially
 specified horizontal ultrafilter, not just numbers from a larger spectrum. -/
@@ -412,5 +412,11 @@ theorem FiniteRowClub.graph_sums_of_failure (hf : FiniteRowClub c μ)
     (Order.le_of_lt_succ ((initial_small t).trans_eq hδ))
   exact (hs.window_iff hm h0 hU).mpr (HasHeightEscape.of_countable ht' hl
     (fun i => isRegular_succ ((h0 i).trans (lt_omegaStep _).le)) hU hτ hmiss)
+
+end
+
+end
+
+end
 
 end InfinitaryCombinatorics.PCF

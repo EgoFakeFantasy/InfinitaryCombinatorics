@@ -12,10 +12,9 @@ namespace InfinitaryCombinatorics.PCF
 open Cardinal Set PcfProject
 universe u
 
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j ε : Point δ} {C E T : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {d m n w : ℕ}
-  {S : ℕ → Set (Point δ)} {p q : ℕ → ℕ} {A R D X : Set (Point δ)} {γ : Cardinal.{u}}
+variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}} {i j : Point δ}
+  {C E T : Set (Point δ)} {U : Ideal (Point δ)} {B : Cardinal.{u} → Set (Point δ × ℕ)}
+  {d m n : ℕ} {S : ℕ → Set (Point δ)} {A R D X : Set (Point δ)} {γ : Cardinal.{u}}
 
 theorem RowAnchor.terminal (h : RowAnchor μ B j U)
     (hk : ∀ j, ℵ₀ ≤ k j)
@@ -31,25 +30,14 @@ theorem RowAnchor.terminal (h : RowAnchor μ B j U)
   exact U.eventually_mono (U.eventually_and hu.sites he) fun t ht =>
     hB.transitive _ (t,0) ht.2 (hC.tail t ht.1.1 _ (le_max_left _ _))
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Each sufficiently high row escapes on the anchored law
+## Each sufficiently high row escapes on the anchored law
 
 If a row value stayed below the indicated jump, its global
 address would be at finite height m ≥ n over the cut. The
 self-tail at i, reflection on the law and smoothness would
 force the forbidden input address into the terminal generator.
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j ε : Point δ} {C E T : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {d m n w : ℕ}
-  {S : ℕ → Set (Point δ)} {p q : ℕ → ℕ} {A R D X : Set (Point δ)} {γ : Cardinal.{u}}
 
 theorem FullRowsOn.escapes (h : FullRowsOn k U i d τ)
     (hk : ∀ j, ℵ₀ ≤ k j) (hu : CutLaw C i U) :
@@ -60,25 +48,16 @@ theorem FullRowsOn.escapes (h : FullRowsOn k U i d τ)
     (fun j => finStep_regular (hk j) n) hu.ultra
   exact ⟨ν,⟨unique_tcf _ hρ ht ▸ hr,U,hu.ultra,hu.sites,hu.finalSeg,ht⟩,hv⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# A common refinement of all stationary trace levels
+## A common refinement of all stationary trace levels
 
 Each level has stationary anchors. We intersect only clubs.
 The anchor j is not required to come from any fixed level.
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
+section
 
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j ε : Point δ} {C E T : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {d m n w : ℕ}
-  {S : ℕ → Set (Point δ)} {p q : ℕ → ℕ} {A R D X : Set (Point δ)} {γ : Cardinal.{u}}
-
-  {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ} {V : Ideal (Point δ)} {σ : Cardinal.{u}}
+variable {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ} {V : Ideal (Point δ)} {σ : Cardinal.{u}}
 
 /-- The inner law is allowed to vary with the pair, as is its threshold. -/
 def TerraceReflection (k : Point δ → Cardinal.{u}) (μ : Cardinal.{u})
@@ -119,25 +98,12 @@ theorem FiniteRowClub.terrace_reflection (hf : FiniteRowClub k μ)
   obtain ⟨S',hs,ht⟩ := hr i hi j hj hji
   exact ⟨S',hs.trans hY,ht⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Reading the block index at just one original station
+## Reading the block index at just one original station
 
 No common countable bound for the outer ultrafilter is used.
 Only the finite positive row at its original input height is read.
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j ε : Point δ} {C E T : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {d m n w : ℕ}
-  {S : ℕ → Set (Point δ)} {p q : ℕ → ℕ} {A R D X : Set (Point δ)} {γ : Cardinal.{u}}
-
-  {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ} {V : Ideal (Point δ)} {σ : Cardinal.{u}}
 
 theorem RowAnchor.screen_index (h : RowAnchor μ B j V)
     (hk : ∀ j, ℵ₀ ≤ k j) (hp : ∀ j, #(Point δ) < k j)
@@ -162,27 +128,14 @@ theorem RowAnchor.screen_index (h : RowAnchor μ B j V)
     (finStep_lt hti hs (n+1)).not_ge (hlo.le.trans_eq ht.symm)
   exact ⟨t,hex t hti (ht.trans_le hle) (ht.symm ▸ h.at_value hk hp hB hV.ultra hv hν),ht⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# A genuine terminal value and an eventual disjunction for the same law
+## A genuine terminal value and an eventual disjunction for the same law
 
 For every fixed block index m, almost all outer anchors have a
 witness. Its terminal value can exceed the original defect.
 When it does not, every sufficiently high input row has its
 actual address at or beyond the m-th block.
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j ε : Point δ} {C E T : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {d m n w : ℕ}
-  {S : ℕ → Set (Point δ)} {p q : ℕ → ℕ} {A R D X : Set (Point δ)} {γ : Cardinal.{u}}
-
-  {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ} {V : Ideal (Point δ)} {σ : Cardinal.{u}}
 
 /-- All row heights are read on V, as is the terminal value σ. -/
 def ScreenedRows (k : Point δ → Cardinal.{u}) (i : Point δ)
@@ -216,26 +169,13 @@ theorem RowAnchor.screened_rows (h : RowAnchor μ B j V)
   exact Or.inr ⟨lt_of_le_of_ne hle (fun e =>
     hl n ((le_max_left _ _).trans hla) _ (heq.trans e)),t,hlo,heq⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# One anchor suffices to read all late rows beyond a fixed block
+## One anchor suffices to read all late rows beyond a fixed block
 
 We use the actual outer law U, choose m first, and then an
 anchor. The construction also works at countable cofinality.
 It does not claim that V is U or that one V works for all m.
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j ε : Point δ} {C E T : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {d m n w : ℕ}
-  {S : ℕ → Set (Point δ)} {p q : ℕ → ℕ} {A R D X : Set (Point δ)} {γ : Cardinal.{u}}
-
-  {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ} {V : Ideal (Point δ)} {σ : Cardinal.{u}}
 
 theorem TerraceReflection.screens (h : TerraceReflection k μ B C D)
     (hu : ℵ₀ < δ) (hk : ∀ j, δ < k j) (hc : ContinuousBelow k) (hg : StrictMono k)
@@ -274,26 +214,13 @@ theorem ScreenedRows.above_of_short (h : ScreenedRows k i τ σ m V)
   obtain ⟨_,hlt',hle,_⟩ := all a le_rfl
   exact ⟨hlt'.trans_le hle,a,all⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Unconditional alternative for a small missing value
+## Unconditional alternative for a small missing value
 
 Either it overtops the specified block or one inner law
 overtops it simultaneously in the terminal row and all late
 positive rows. Both values are genuine true cofinalities.
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j ε : Point δ} {C E T : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {d m n w : ℕ}
-  {S : ℕ → Set (Point δ)} {p q : ℕ → ℕ} {A R D X : Set (Point δ)} {γ : Cardinal.{u}}
-
-  {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ} {V : Ideal (Point δ)} {σ : Cardinal.{u}}
 
 def AllRowsAbove (k : Point δ → Cardinal.{u}) (τ : Cardinal.{u})
     (V : Ideal (Point δ)) : Prop :=
@@ -332,26 +259,13 @@ theorem AllRowsAbove.not_top (h : AllRowsAbove k τ V) (hv : CutLaw E i V)
   obtain ⟨σ,hs,ht,_⟩ := h
   exact hs.not_ge (htop.2 _ (hv.on_prefix ht))
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# The square bound without uncountable cofinality at a dominant cut
+## The square bound without uncountable cofinality at a dominant cut
 
 The comparison cap needs only be an upper bound on the wider
 prefix; for a missing prefix maximum the cap is automatic.
 In addition the high row labels are strictly below the cap.
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j ε : Point δ} {C E T : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {d m n w : ℕ}
-  {S : ℕ → Set (Point δ)} {p q : ℕ → ℕ} {A R D X : Set (Point δ)} {γ : Cardinal.{u}}
-
-  {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ} {V : Ideal (Point δ)} {σ : Cardinal.{u}}
 
 def BlockRowsBelow (k : Point δ → Cardinal.{u}) (i : Point δ)
     (τ : Cardinal.{u}) (m : ℕ) (V : Ideal (Point δ)) : Prop :=
@@ -387,26 +301,13 @@ theorem TerraceReflection.prefix_square (h : TerraceReflection k μ B C D)
   rintro j ⟨W,hW,ha,σ,hσ⟩
   exact ⟨W,hW,ha,hσ.below (htop.2 _ ((hW.enlarge hsub).on_prefix hσ.1))⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# A simultaneous refinement of the original dominant branch
+## A simultaneous refinement of the original dominant branch
 
 Use exactly the same row generators. The auxiliary law is on
 the wider trace R whose terminal spectrum has the cap. The
 outer law is only asked to concentrate on the thinner trace.
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j ε : Point δ} {C E T : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {d m n w : ℕ}
-  {S : ℕ → Set (Point δ)} {p q : ℕ → ℕ} {A R D X : Set (Point δ)} {γ : Cardinal.{u}}
-
-  {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ} {V : Ideal (Point δ)} {σ : Cardinal.{u}}
 
 theorem ReceiverData.reflect_subclub (h : ReceiverData k μ C D B P r f)
     (hd : δ.IsRegular) (hu : ℵ₀ < δ) (hk : ∀ i, δ < k i)
@@ -436,26 +337,13 @@ theorem DominantTrace.sharp (h : DominantTrace k μ B E R)
   exact hr.prefix_square hu hk hc hg hw hB hi hU hτ hRE
     (h i U τ (hU.enlarge hTR) hτ).2.1
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Persistent omissions or a strict ω² bound on all missing tail values
+## Persistent omissions or a strict ω² bound on all missing tail values
 
 The wider trace and the subclub are chosen once, even for
 countably cofinal cuts. This is a necessary alternative under
 failure, not an unconditional proof of Sh:805, Theorem 2.7.
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j ε : Point δ} {C E T : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {d m n w : ℕ}
-  {S : ℕ → Set (Point δ)} {p q : ℕ → ℕ} {A R D X : Set (Point δ)} {γ : Cardinal.{u}}
-
-  {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ} {V : Ideal (Point δ)} {σ : Cardinal.{u}}
 
 theorem FiniteRowClub.omissions_or_square (hf : FiniteRowClub k μ)
     (hm : μ.IsSingular) (hd : δ.IsRegular) (hu : ℵ₀ < δ)
@@ -486,5 +374,7 @@ theorem FiniteRowClub.omissions_or_square (hf : FiniteRowClub k μ)
   exact ⟨strictLimitPoints_subset_of_dirSupClosed hc'.dirSupClosed
     (strictLimitPoints_mono hQ hi),U,τ,hcut,hdef,(hdom _ _ _ (hcut.enlarge hW) hdef).2.1,
     (hs _ _ _ hcut hdef).1⟩
+
+end
 
 end InfinitaryCombinatorics.PCF

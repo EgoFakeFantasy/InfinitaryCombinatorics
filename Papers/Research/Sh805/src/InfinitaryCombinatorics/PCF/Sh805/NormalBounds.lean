@@ -12,11 +12,16 @@ namespace InfinitaryCombinatorics.PCF
 open Cardinal Set PcfProject
 universe u
 
+variable {δ μ τ : Cardinal.{u}}
+
+section
+
+variable {ν : Cardinal.{u}}
+
 section CutBoundedTests
 
-variable {δ μ τ ν : Cardinal.{u}} {k a : Point δ → Cardinal.{u}}
-  {i q : Point δ} {C X T Y : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ)}
+variable {a : Point δ → Cardinal.{u}} {i : Point δ} {C X : Set (Point δ)}
+  {U : Ideal (Point δ)}
 
 theorem cofinal_bounded_test (hx : i ∈ StrictLimitPoints X) (hs : X ⊆ Iio i)
     (hcf : Order.cof (Iio i) ≠ ℵ₀) (g : Point δ → ℕ) :
@@ -55,22 +60,7 @@ end CutBoundedTests
 
 section PrefixCutProduct
 
-variable {δ μ τ ν γ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j : Point δ} {C E T R D : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {n d N : ℕ}
-  {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ} {V : Point δ → Ideal (Point δ)}
-  {b : Point δ → Cardinal.{u}} {s : Point δ → ULift.{u} ℕ → Cardinal.{u}}
-  {F : Set Cardinal.{u}} {Z Y : Set ℕ} {L : Ideal (ULift.{u} ℕ)}
-  {K : Ideal (Point δ × ℕ)}
-  {A X : Set (Point δ)} {W : Ideal (Point δ)} {a : ULift.{u} ℕ → Cardinal.{u}}
-  {x : ℕ → Point δ} {z : ℕ → Set ℕ} {q : ℕ → Cardinal.{u}}
-  {Y₀ : ℕ → Set (Point δ)} {a₀ : ℕ → Cardinal.{u}} {d₀ : ℕ}
-  {H : ℕ → Point δ → Ideal (Point δ)} {c : ℕ → Point δ → Cardinal.{u}}
-  {s₀ : ℕ → Point δ} {κ : Cardinal.{u}} {R₀ : Set (Point δ)}
-  {J : Point δ → ℕ → Point δ → Ideal (Point δ)}
-  {M : Point δ → ℕ} {Z₀ : Point δ → Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {Q S A₁ D₁ E₁ : Set (Point δ)}
-  {A₀ : Set (Point δ × ℕ)}
+variable {i j : Point δ} {W : Ideal (Point δ)} {S : Set (Point δ)}
 
 theorem prefix_cut_exists (hi : i ∈ StrictLimitPoints S) :
     ∃ W, CutLaw S i W := by
@@ -83,16 +73,13 @@ theorem prefix_cut_exists (hi : i ∈ StrictLimitPoints S) :
 
 end PrefixCutProduct
 
-section PeakBandSandwich
+section
 
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j : Point δ} {E Q T S A C D H : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {g : Point δ → Point δ}
-  {n m r d : ℕ} {p : ℕ → ℕ} {P : ℕ → Set (Point δ)}
-  {x : ℕ → Point δ} {L : Ideal (ULift.{u} ℕ)} {Z : Set ℕ}
-  {W : Ideal (Point δ × ℕ)} {y : Point δ × ℕ} {X : Set (Point δ)}
-  {z : Point δ → ℕ → Point δ × ℕ}
+variable {k : Point δ → Cardinal.{u}} {i j : Point δ} {S A : Set (Point δ)}
+  {V : Point δ → Ideal (Point δ)} {r d : ℕ} {P : ℕ → Set (Point δ)} {x : ℕ → Point δ}
+  {y : Point δ × ℕ}
+
+section PeakBandSandwich
 
 /-- All low generators are small on the original index domain.
 The arbitrary selector may repeat the same actual coordinate. -/
@@ -120,15 +107,6 @@ end PeakBandSandwich
 
 section PeakMeshReadout
 
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j : Point δ} {E Q T S A C D H : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {g : Point δ → Point δ}
-  {n m r d : ℕ} {p : ℕ → ℕ} {P : ℕ → Set (Point δ)}
-  {x : ℕ → Point δ} {L : Ideal (ULift.{u} ℕ)} {Z : Set ℕ}
-  {W : Ideal (Point δ × ℕ)} {y : Point δ × ℕ} {X : Set (Point δ)}
-  {z : Point δ → ℕ → Point δ × ℕ}
-
 theorem PeakReadings.point_size (hk : ∀ j, ℵ₀ ≤ k j) (hp : ∀ j, #(Point δ) < k j)
     (q : Point δ × ℕ) : #(Point δ) < rowArray k q :=
   (mk_le_of_injective (f := fun j : Point δ => (j,(0 : ℕ)))
@@ -136,18 +114,11 @@ theorem PeakReadings.point_size (hk : ∀ j, ℵ₀ ≤ k j) (hp : ∀ j, #(Poin
 
 end PeakMeshReadout
 
-section GeneratorReadoutTest
+section
 
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j : Point δ} {E Q T S A C D H : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {g : Point δ → Point δ}
-  {n m r d : ℕ} {p : ℕ → ℕ} {P : ℕ → Set (Point δ)}
-  {x : ℕ → Point δ} {L : Ideal (ULift.{u} ℕ)} {Z : Set ℕ}
-  {W : Ideal (Point δ × ℕ)} {y : Point δ × ℕ} {X : Set (Point δ)}
-  {z : Point δ → ℕ → Point δ × ℕ}
-  {l t : Point δ} {a : ℕ → Point δ} {r' : Point δ × ℕ}
-  {I : Type u} {K : Ideal I} {e : I → Point δ} {d' : I → ℕ}
+variable {l t : Point δ} {a : ℕ → Point δ} {I : Type u} {K : Ideal I}
+
+section GeneratorReadoutTest
 
 /-- No regularity premise needs to be added to the readout contract.
 Use the minimality part of true cofinality, not just a scale witness. -/
@@ -201,18 +172,7 @@ end GeneratorReadoutTest
 
 section PeakReadoutLimits
 
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j : Point δ} {E Q T S A C D H : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {g : Point δ → Point δ}
-  {n m r d : ℕ} {p : ℕ → ℕ} {P : ℕ → Set (Point δ)}
-  {x : ℕ → Point δ} {L : Ideal (ULift.{u} ℕ)} {Z : Set ℕ}
-  {W : Ideal (Point δ × ℕ)} {y : Point δ × ℕ} {X : Set (Point δ)}
-  {z : Point δ → ℕ → Point δ × ℕ}
-  {l t : Point δ} {a : ℕ → Point δ} {r' : Point δ × ℕ}
-  {I : Type u} {K : Ideal I} {e : I → Point δ} {d' : I → ℕ}
-  {R : Set (Point δ × ℕ)}
-  {J : Ideal I}
+variable {J : Ideal I}
 
 /-- Transfer along ideal extension, using the individual generator tests.
 The larger ideal need not be ultra. -/
@@ -227,12 +187,18 @@ theorem JechSystem.readout_extend {A : Type u} {a : A → Cardinal.{u}}
 
 end PeakReadoutLimits
 
-section NormalHeight
+end
 
-variable {δ μ τ κ : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j : Point δ} {S T E Q : Set (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {V : Point δ → Ideal (Point δ)}
-  {F : Cardinal.{u} → Cardinal.{u}} {w : Point κ → Point δ}
+end
+
+end
+
+section
+
+variable {κ : Cardinal.{u}} {k b : Point δ → Cardinal.{u}} {i j : Point δ}
+  {S : Set (Point δ)} {F : Cardinal.{u} → Cardinal.{u}} {w : Point κ → Point δ}
+
+section NormalHeight
 
 /-- Relative heights preserved by true cofinality over normal ideals.
 The ideal is arbitrary, not required to be saturated or prime. -/
@@ -273,11 +239,6 @@ theorem NormalHeight.succ (hF : NormalHeight F) :
 end NormalHeight
 
 section NormalHeightLimit
-
-variable {δ μ τ κ : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j : Point δ} {S T E Q : Set (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {V : Point δ → Ideal (Point δ)}
-  {F : Cardinal.{u} → Cardinal.{u}} {w : Point κ → Point δ}
 
 /-- A countable envelope can be tested on just one positive
 localization. This does not assert any countable intersection property
@@ -321,11 +282,6 @@ end NormalHeightLimit
 
 section NormalBlocks
 
-variable {δ μ τ κ : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j : Point δ} {S T E Q : Set (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {V : Point δ → Ideal (Point δ)}
-  {F : Cardinal.{u} → Cardinal.{u}} {w : Point κ → Point δ}
-
 theorem NormalHeight.finite (hF : NormalHeight F) (n : ℕ) :
     NormalHeight (fun x => finStep (F x) n) := by
   induction n with
@@ -340,11 +296,6 @@ theorem NormalHeight.block (hF : NormalHeight F) :
 end NormalBlocks
 
 section StationaryHeight
-
-variable {δ μ τ κ : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j : Point δ} {S T E Q : Set (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {V : Point δ → Ideal (Point δ)}
-  {F : Cardinal.{u} → Cardinal.{u}} {w : Point κ → Point δ}
 
 /-- Realize a low value on the given stationary trace. The original
 profile can have arbitrary regular values away from this trace. -/
@@ -404,11 +355,6 @@ end StationaryHeight
 
 section NormalInitialPath
 
-variable {δ μ τ κ : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j : Point δ} {S T E Q : Set (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {V : Point δ → Ideal (Point δ)}
-  {F : Cardinal.{u} → Cardinal.{u}} {w : Point κ → Point δ}
-
 /-- Produce a continuous path to this exact point, not just some
 point of the same cofinality. Smooth a fundamental sequence by taking
 the least strict upper bound of each proper initial segment. -/
@@ -445,11 +391,6 @@ end NormalInitialPath
 
 section StationaryPath
 
-variable {δ μ τ κ : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j : Point δ} {S T E Q : Set (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {V : Point δ → Ideal (Point δ)}
-  {F : Cardinal.{u} → Cardinal.{u}} {w : Point κ → Point δ}
-
 theorem ContinuousCut.reflected (hw : ContinuousCut w i)
     (hr : κ.IsRegular) (hs : ReflectsAt S i) :
     PcfProject.Stationary {t | w t ∈ S} := by
@@ -482,13 +423,12 @@ theorem ContinuousCut.pull_base (hw : ContinuousCut w i)
 
 end StationaryPath
 
+end
+
 section NormalReflectedRow
 
-variable {δ μ τ ν κ : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j : Point δ} {E Q T S C : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {n m : ℕ} {D : Set (Iio i)} {I : Type u} {K : Ideal I} {e : I → Point δ} {v : I → ℕ}
-  {F : Cardinal.{u} → Cardinal.{u}}
+variable {ν κ : Cardinal.{u}} {k b : Point δ → Cardinal.{u}} {i j : Point δ}
+  {S : Set (Point δ)} {U : Ideal (Point δ)} {F : Cardinal.{u} → Cardinal.{u}}
 
 /-- Realize the upper bound by a tail law on the given set.
 Only the part below the cut has to lie under the envelope. -/

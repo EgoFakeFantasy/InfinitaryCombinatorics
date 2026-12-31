@@ -8,12 +8,10 @@ namespace InfinitaryCombinatorics.PCF
 open Cardinal Set PcfProject
 universe u
 
-variable {δ μ τ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {C E : Set (Point δ)} {V : Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {d a n : ℕ} {P : Point δ → Set (Ideal (Point δ))} {K : Ideal (CutFiber P)}
-  {x : CutFiber P} {m : CutFiber P → ℕ}
-  {D : Set (Point δ)} {p : CutFiber P → ℕ → AddressBook δ}
-  {p' : CutFiber (HighContact k E a) → ℕ → AddressBook δ}
+variable {δ μ τ : Cardinal.{u}} {k : Point δ → Cardinal.{u}} {C E : Set (Point δ)}
+  {V : Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)} {a n : ℕ}
+  {P : Point δ → Set (Ideal (Point δ))} {K : Ideal (CutFiber P)} {x : CutFiber P}
+  {m : CutFiber P → ℕ} {D : Set (Point δ)} {p : CutFiber P → ℕ → AddressBook δ}
 
 theorem selectedRowLaw.fixed (h : K.Eventually (fun x => m x = n)) :
     K.fubini (selectedRowLaw m) =
@@ -40,22 +38,9 @@ theorem ClubReservoir.fixed_band (w : ClubReservoir E P)
   exact (readout_tcf_iff (fun j => (j,n+1)) (rowArray_regular h.aleph)
     (fun t => (h.size t.1).trans (base_lt_horizontalRow k t.2 t.1)) hu _).mpr ht
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Read only the finite exponent whose value is truly attained on a fixed height
+## Read only the finite exponent whose value is truly attained on a fixed height
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {C E : Set (Point δ)} {V : Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {d a n : ℕ} {P : Point δ → Set (Ideal (Point δ))} {K : Ideal (CutFiber P)}
-  {x : CutFiber P} {m : CutFiber P → ℕ}
-  {D : Set (Point δ)} {p : CutFiber P → ℕ → AddressBook δ}
-  {p' : CutFiber (HighContact k E a) → ℕ → AddressBook δ}
 
 noncomputable section
 
@@ -83,22 +68,9 @@ theorem hitHeights.codes {g : (FixedHeightLaw K m) → ULift.{u} ℕ}
   rintro ⟨Q,hQ,ht⟩
   exact ⟨⟨Q,hQ⟩,topHeight.injective μ (unique_tcf _ (hg ⟨Q,hQ⟩) ht)⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Exact spectrum of a mixed law via the finite heights hit over all slices
+## Exact spectrum of a mixed law via the finite heights hit over all slices
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {C E : Set (Point δ)} {V : Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {d a n : ℕ} {P : Point δ → Set (Ideal (Point δ))} {K : Ideal (CutFiber P)}
-  {x : CutFiber P} {m : CutFiber P → ℕ}
-  {D : Set (Point δ)} {p : CutFiber P → ℕ → AddressBook δ}
-  {p' : CutFiber (HighContact k E a) → ℕ → AddressBook δ}
 
 theorem ClubReservoir.mixed_range (w : ClubReservoir E P)
     (h : CutRowData k μ G C) (hd : δ.IsRegular) (hc : ∀ ξ < μ, ∃ i, ξ < k i)
@@ -133,22 +105,9 @@ theorem ClubReservoir.mixed_range (w : ClubReservoir E P)
   rw [hs,hitHeights.codes (m := m) (k := k) (μ := μ) hg] at hr
   exact hr
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Locate the possible escaped values without a top pseudopower hypothesis
+## Locate the possible escaped values without a top pseudopower hypothesis
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {C E : Set (Point δ)} {V : Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {d a n : ℕ} {P : Point δ → Set (Ideal (Point δ))} {K : Ideal (CutFiber P)}
-  {x : CutFiber P} {m : CutFiber P → ℕ}
-  {D : Set (Point δ)} {p : CutFiber P → ℕ → AddressBook δ}
-  {p' : CutFiber (HighContact k E a) → ℕ → AddressBook δ}
 
 theorem topHeight.nonprincipal {U : Ideal (ULift.{u} ℕ)} (h : U.IsUltrafilterDual)
     (hn : ∀ i, U ≠ Ideal.excludePoint i) (μ : Cardinal.{u}) :
@@ -185,22 +144,9 @@ theorem topHeight.classify (hm : ℵ₀ ≤ μ) {T : Set (ULift.{u} ℕ)}
     (fun r => finStep_lt_omegaStep μ (r.down+1)) hs'
   exact Or.inr ⟨hh.2.1,hh.le_pp.trans_eq (ppGammaStrict_cof ht'),hW⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# When the selected product itself has true cofinality
+## When the selected product itself has true cofinality
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {C E : Set (Point δ)} {V : Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {d a n : ℕ} {P : Point δ → Set (Ideal (Point δ))} {K : Ideal (CutFiber P)}
-  {x : CutFiber P} {m : CutFiber P → ℕ}
-  {D : Set (Point δ)} {p : CutFiber P → ℕ → AddressBook δ}
-  {p' : CutFiber (HighContact k E a) → ℕ → AddressBook δ}
 
 theorem ClubReservoir.fiber_proper (w : ClubReservoir E P)
     (hd : δ.IsRegular) (hu : ℵ₀ < δ) : (cutFiberIdeal P hd hu).IsProper := by
@@ -237,22 +183,9 @@ theorem ClubReservoir.mixed_true (w : ClubReservoir E P)
   obtain ⟨s,hs',_⟩ := hh.lower hr
   exact (hs'.2 (topHeight.injective μ ((hall s hs'.1).trans (hall r hr').symm))).elim
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# A reading above the first limit exists exactly for unbounded hit exponents
+## A reading above the first limit exists exactly for unbounded hit exponents
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {C E : Set (Point δ)} {V : Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {d a n : ℕ} {P : Point δ → Set (Ideal (Point δ))} {K : Ideal (CutFiber P)}
-  {x : CutFiber P} {m : CutFiber P → ℕ}
-  {D : Set (Point δ)} {p : CutFiber P → ℕ → AddressBook δ}
-  {p' : CutFiber (HighContact k E a) → ℕ → AddressBook δ}
 
 theorem topHeight.escape_iff (hm : ℵ₀ ≤ μ) (T : Set (ULift.{u} ℕ)) :
     (∃ τ, omegaStep μ < τ ∧ OnSupport (topHeight μ) T τ) ↔
@@ -280,22 +213,9 @@ theorem topHeight.escape_iff (hm : ℵ₀ ≤ μ) (T : Set (ULift.{u} ℕ)) :
   obtain ⟨τ,hτ,_,ht⟩ := cofinal_support_pp (omegaStep_singular hm) hr hs
   exact ⟨τ,Order.succ_le_iff.mp hτ,ht⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# The address projection computes both the mixed spectrum and its true-value test
+## The address projection computes both the mixed spectrum and its true-value test
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {C E : Set (Point δ)} {V : Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {d a n : ℕ} {P : Point δ → Set (Ideal (Point δ))} {K : Ideal (CutFiber P)}
-  {x : CutFiber P} {m : CutFiber P → ℕ}
-  {D : Set (Point δ)} {p : CutFiber P → ℕ → AddressBook δ}
-  {p' : CutFiber (HighContact k E a) → ℕ → AddressBook δ}
 
 theorem AddressTable.source (q : AddressTable k μ D p) (hD : IsClub D)
     (w : ClubReservoir E P) (h : CutRowData k μ G C) (hd : δ.IsRegular) (n : ℕ) :

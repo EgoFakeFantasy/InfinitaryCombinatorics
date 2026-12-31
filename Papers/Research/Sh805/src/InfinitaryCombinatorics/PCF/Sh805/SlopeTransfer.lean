@@ -8,11 +8,10 @@ namespace InfinitaryCombinatorics.PCF
 open Cardinal Set PcfProject
 universe u
 
-variable {δ μ τ ν χ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i t : Point δ} {C S : Set (Point δ)} {U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a n : ℕ}
-  {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}}
-  {r : Point δ → ℕ → Point δ × ℕ} {D : ℕ → ℕ}
+variable {δ μ τ ν χ : Cardinal.{u}} {k : Point δ → Cardinal.{u}} {i t : Point δ}
+  {C S : Set (Point δ)} {U : Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
+  {a n : ℕ} {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}} {r : Point δ → ℕ → Point δ × ℕ}
+  {D : ℕ → ℕ}
 
 def fastHeights (a : ℕ) (j : Point δ) (n : ℕ) : Point δ × ℕ := (j,a+n+1)
 
@@ -58,21 +57,11 @@ theorem slope_extension {X : Type u} {J K : Ideal X} {b : X → Cardinal.{u}}
   obtain ⟨x,hx⟩ := hco g
   exact ⟨x,hl _ hx⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# All old-law graphs in either wedge read the prescribed value
+## All old-law graphs in either wedge read the prescribed value
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν χ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i t : Point δ} {C S : Set (Point δ)} {U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a n : ℕ}
-  {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}}
-  {r : Point δ → ℕ → Point δ × ℕ} {D : ℕ → ℕ}
+section
 
 variable {g : Point δ → ℕ}
 
@@ -119,21 +108,11 @@ theorem SeparatedSlopes.graphs (hp : SeparatedSlopes k e a τ ν)
   · exact slopeIdeal.read h hw (heightSlab.graph he hg) hf
   exact slopeIdeal.read h hw (slopeIdeal.station_graph hi he hd hg) hs
 
-end InfinitaryCombinatorics.PCF
+end
 
 /-!
-# Both orientations use the actual station and height grid
+## Both orientations use the actual station and height grid
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν χ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i t : Point δ} {C S : Set (Point δ)} {U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a n : ℕ}
-  {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}}
-  {r : Point δ → ℕ → Point δ × ℕ} {D : ℕ → ℕ}
 
 def SlopeSite (e : ℕ → Point δ) (a : ℕ) (r : Point δ → ℕ → Point δ × ℕ) : Prop :=
   ∀ x y, r (e x) y = (e x,a+y+1) ∨ r (e x) y = (e y,a+x+1)
@@ -172,21 +151,9 @@ theorem SlopeSite.rectangle {g : Point δ → ℕ} (hs : SlopeSite e a r)
     exact hb _ (mem_univ _) (hx.trans hy) _ (mem_univ _) hx
   exact U.subset_small hn fun _ hx hh => hh hx
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Cofinal actual spectra on every unthinned graph tail
+## Cofinal actual spectra on every unthinned graph tail
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν χ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i t : Point δ} {C S : Set (Point δ)} {U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a n : ℕ}
-  {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}}
-  {r : Point δ → ℕ → Point δ × ℕ} {D : ℕ → ℕ}
 
 /-- Every proposed threshold still admits escaping laws reading cofinally
 many values strictly below the cut. The graph is over the original ladder
@@ -230,21 +197,9 @@ theorem SlopeLeak.above (hz : SlopeLeak k e a r χ)
   obtain ⟨_,_,_,_,hl,hu,_,_,he,ht⟩ := hz (fun n => n) 0 hp
   exact (p.escaping h (hu.pushforward _) he ht).trans hl
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# A genuine arithmetic obstruction to recovering a whole wedge
+## A genuine arithmetic obstruction to recovering a whole wedge
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν χ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i t : Point δ} {C S : Set (Point δ)} {U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a n : ℕ}
-  {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}}
-  {r : Point δ → ℕ → Point δ × ℕ} {D : ℕ → ℕ}
 
 structure SlopeFrontier (k : Point δ → Cardinal.{u}) (i t : Point δ)
     (e : ℕ → Point δ) (a : ℕ) (r : Point δ → ℕ → Point δ × ℕ)
@@ -313,21 +268,9 @@ theorem SlopeSite.alternative (hs : SlopeSite e a r)
   rw [hj] at hη
   exact hη'.not_ge (hχ.trans (hpp.trans (Order.succ_le_of_lt hη)))
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Obtaining both slab bases from the actual original rows
+## Obtaining both slab bases from the actual original rows
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν χ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i t : Point δ} {C S : Set (Point δ)} {U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a n : ℕ}
-  {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}}
-  {r : Point δ → ℕ → Point δ × ℕ} {D : ℕ → ℕ}
 
 /-- The high row readings are in the receiving omega block, without
 requiring a single receiving address or an extra pseudopower bound. -/
@@ -394,21 +337,9 @@ theorem FirstGapLadder.slow_basis (p : FirstGapLadder k μ S i t a e c)
   refine slope_tail ⟨b,fun x hx => ?_⟩
   simpa only [fastStations,Function.leftInverse_invFun p.increasing.injective x] using hb x hx
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# One increasing threshold for both alternatives
+## One increasing threshold for both alternatives
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν χ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i t : Point δ} {C S : Set (Point δ)} {U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a n : ℕ}
-  {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}}
-  {r : Point δ → ℕ → Point δ × ℕ} {D : ℕ → ℕ}
 
 theorem slope_majorant (u v : ℕ → ℕ) :
     ∃ F : ℕ → ℕ, StrictMono F ∧ (∀ x, x < F x) ∧ (∀ x, u x ≤ F x) ∧ ∀ x, v x ≤ F x := by
@@ -454,21 +385,9 @@ theorem FirstGapLadder.slopes (p : FirstGapLadder k μ S i t a e c)
     exact Or.inr (Or.inr h2)
   exact Or.inr (Or.inl h1)
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# No frontier fits inside the first two square windows
+## No frontier fits inside the first two square windows
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν χ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i t : Point δ} {C S : Set (Point δ)} {U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a n : ℕ}
-  {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}}
-  {r : Point δ → ℕ → Point δ × ℕ} {D : ℕ → ℕ}
 
 theorem SlopeFrontier.large_gap (z : SlopeFrontier k i t e a r τ χ)
     (hτ : τ ≤ omegaSquareStep (k t)) (p : FirstGapLadder k μ S i t a e c)
@@ -500,21 +419,9 @@ theorem FirstGapLadder.endpoint_slopes (p : FirstGapLadder k μ S i t a e c)
   have z := p.slopes h (p.block_of_endpoint h hb (Or.inl he))
   exact he.symm ▸ z.of_small_gaps p h.strict ht hc
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Sh:805, Theorem 2.7: stationary transfer to two full wedge products
+## Sh:805, Theorem 2.7: stationary transfer to two full wedge products
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν χ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i t : Point δ} {C S : Set (Point δ)} {U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a n : ℕ}
-  {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}}
-  {r : Point δ → ℕ → Point δ × ℕ} {D : ℕ → ℕ}
 
 /-- The same ladder, with all station coordinates retained, works in both
 orientations. The frontier or scale-cut alternatives have not been excluded. -/

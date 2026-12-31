@@ -8,11 +8,10 @@ namespace InfinitaryCombinatorics.PCF
 open Cardinal Set PcfProject
 universe u
 
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j : Point δ} {E Q T S A C D H : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {g : Point δ → Point δ}
-  {n m r d : ℕ} {p : ℕ → ℕ} {P : ℕ → Set (Point δ)}
+variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}} {i j : Point δ}
+  {E Q T S A C D : Set (Point δ)} {U : Ideal (Point δ)} {V : Point δ → Ideal (Point δ)}
+  {G : Cardinal.{u} → Set (Point δ × ℕ)} {n m r d : ℕ} {p : ℕ → ℕ} {P : ℕ → Set (Point δ)}
+
 /-- Both heights use the convention that zero is the first positive
 successor. Realization uses a genuine tail law on S below i. -/
 def TailRowLevel (k : Point δ → Cardinal.{u}) (S : Set (Point δ))
@@ -64,21 +63,10 @@ theorem SelfRowCap.law_height (h : SelfRowCap k μ G S d)
   exact hu.lower hc hg (h.limit _ hi) (h.plateau.singular _ hi)
     (fun t => finStep_regular (hk t) n) (fun _ => lt_finStep_succ _ n) ht
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# A finite upper bound on all realized heights, including at countable cuts
+## A finite upper bound on all realized heights, including at countable cuts
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j : Point δ} {E Q T S A C D H : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {g : Point δ → Point δ}
-  {n m r d : ℕ} {p : ℕ → ℕ} {P : ℕ → Set (Point δ)}
 theorem SelfRowCap.exists_height (h : SelfRowCap k μ G S d)
     (hk : ∀ j, ℵ₀ ≤ k j) (hp : ∀ j, #(Point δ) < k j)
     (hg : StrictMono k) (hc : ContinuousBelow k)
@@ -111,21 +99,10 @@ theorem SelfRowCap.height_ceiling (h : SelfRowCap k μ G S d)
   exact ⟨r,fun s hs => Nat.le_of_succ_le_succ
     ((finStep_strictMono _).le_iff_le.mp ((bound s hs).trans_eq he))⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Same-law substitution at a prescribed finite row height
+## Same-law substitution at a prescribed finite row height
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j : Point δ} {E Q T S A C D H : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {g : Point δ → Point δ}
-  {n m r d : ℕ} {p : ℕ → ℕ} {P : ℕ → Set (Point δ)}
 /-- Compose one genuine inner witness per supporting point, keeping the
 outer law exactly as given. The input support at each inner point is S,
 not the potentially much smaller outer support A. -/
@@ -163,21 +140,10 @@ theorem CutLaw.substitute_height (hU : CutLaw A i U)
   exact U.eventually_mono (U.eventually_and hU.sites (hU.finalSeg t hti)) fun j hj =>
     (hb j hj.1.1).1.finalSeg t hj.2
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Reflection on a single club for countably many realized row heights
+## Reflection on a single club for countably many realized row heights
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j : Point δ} {E Q T S A C D H : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {g : Point δ → Point δ}
-  {n m r d : ℕ} {p : ℕ → ℕ} {P : ℕ → Set (Point δ)}
 /-- On a single club, every retained label is accumulated at every
 point. Only clubs are intersected; the stationary fibres are not. -/
 theorem recurrent_height_club (hd : δ.IsRegular) (hu : ℵ₀ < δ)
@@ -214,21 +180,10 @@ theorem SelfRowCap.propagate (h : SelfRowCap k μ G S d)
   obtain ⟨r,hmr,hr⟩ := h.law_height hk hp hg hc hi (hn.trans_le hm) (hU.enlarge hsub) ht
   exact ⟨r,hmr,hr,W,hW,hr ▸ hv⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# The peak height is attained throughout one stationary trace
+## The peak height is attained throughout one stationary trace
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j : Point δ} {E Q T S A C D H : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {g : Point δ → Point δ}
-  {n m r d : ℕ} {p : ℕ → ℕ} {P : ℕ → Set (Point δ)}
 /-- m is the actual maximum of the realized tail heights, not an
 externally imposed height bound. -/
 def RowPeak (k : Point δ → Cardinal.{u}) (S : Set (Point δ))
@@ -274,21 +229,10 @@ theorem SelfRowCap.peak (h : SelfRowCap k μ G S d)
   obtain ⟨r,hmr,he⟩ := h.lift_height hk hp hg hc hj hn hm.1 (ha m hm.2 hj')
   exact ⟨le_antisymm (hle _ (hm.1.trans hmr) he) hmr ▸ he,hle⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Any tail law must fix a common peak
+## Any tail law must fix a common peak
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j : Point δ} {E Q T S A C D H : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {g : Point δ → Point δ}
-  {n m r d : ℕ} {p : ℕ → ℕ} {P : ℕ → Set (Point δ)}
 /-- At the maximal height, composing with earlier peak witnesses cannot
 increase the height and the original finite-row hypothesis prevents a
 decrease. This holds on a common thinning for arbitrary preassigned U. -/
@@ -319,21 +263,10 @@ theorem SelfRowCap.bounded_peak (h : SelfRowCap k μ G S d)
   intro W hW hw
   exact h.fixed_peak hk hp hg hc hi hn hm hj ha hpeak (cutWindow.law hW hw Subset.rfl).1
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# One stationary trace fixes unboundedly many row heights simultaneously
+## One stationary trace fixes unboundedly many row heights simultaneously
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j : Point δ} {E Q T S A C D H : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {g : Point δ → Point δ}
-  {n m r d : ℕ} {p : ℕ → ℕ} {P : ℕ → Set (Point δ)}
 /-- The input height is d+n+1, so every positive index beyond d is
 tested. The output p n need not equal that input. -/
 structure CommonPeakRows (k : Point δ → Cardinal.{u}) (S A : Set (Point δ))
@@ -375,21 +308,10 @@ theorem SelfRowCap.common_peaks (h : SelfRowCap k μ G S d)
   exact h.bounded_peak hk hp hg hc hi.1 (hl n) (hpn n) (hmix _ hi n)
     (hx.trans inter_subset_left) (fun _ hj => (hmix _ (hx hj) n).1) hX
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# A uniform platform cut from the unshifted terminal addresses
+## A uniform platform cut from the unshifted terminal addresses
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j : Point δ} {E Q T S A C D H : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {g : Point δ → Point δ}
-  {n m r d : ℕ} {p : ℕ → ℕ} {P : ℕ → Set (Point δ)}
 /-- Fixed terminal addresses are needed here. A right-shifted address
 need not have a finite height over its source coordinate. -/
 theorem RecurrentPrefixTower.self_cap (h : RecurrentPrefixTower k μ G E Q T V b)
@@ -424,21 +346,10 @@ theorem RecurrentPrefixTower.self_cap (h : RecurrentPrefixTower k μ G E Q T V b
   rw [heq]
   exact (h.table.active i (h.active (ha.sub hi.1))).cover _ (hAE hj.1) hji
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Genuine canonical finite rows with unbounded heights on the same stationary family
+## Genuine canonical finite rows with unbounded heights on the same stationary family
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j : Point δ} {E Q T S A C D H : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {g : Point δ → Point δ}
-  {n m r d : ℕ} {p : ℕ → ℕ} {P : ℕ → Set (Point δ)}
 /-- Simultaneous exact products at self sites and genuine terminal
 failure at stationary many external limits. The two sets of receiving
 cuts are deliberately not identified. -/

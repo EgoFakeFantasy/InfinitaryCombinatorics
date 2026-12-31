@@ -11,12 +11,14 @@ namespace InfinitaryCombinatorics.PCF
 open Cardinal Set PcfProject
 universe u
 
-section PlateauComparison
+variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}} {i : Point δ}
 
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i : Point δ} {C E T : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {d e : ℕ} {D : Set (Point δ)}
-  {P : ℕ → Set (Point δ)} {r : ℕ → ℕ}
+section
+
+variable {C E : Set (Point δ)} {U : Ideal (Point δ)} {B : Cardinal.{u} → Set (Point δ × ℕ)}
+  {d : ℕ}
+
+section PlateauComparison
 
 theorem TracePlateau.pure_le_terminal (h : TracePlateau k μ B E d)
     (hk : ∀ j, ℵ₀ ≤ k j) (hp : ∀ j, #(Point δ) < k j)
@@ -38,11 +40,6 @@ end PlateauComparison
 
 section ReceiverClub
 
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i : Point δ} {C E T : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {d e : ℕ} {D : Set (Point δ)}
-  {P : ℕ → Set (Point δ)} {r : ℕ → ℕ}
-
 theorem terminal_le_of_mem (hk : ∀ j, ℵ₀ ≤ k j) (hp : ∀ j, #(Point δ) < k j)
     (hB : JechSystem (rowArray k) B) (hu : U.IsUltrafilterDual)
     (ht : HasTrueCofinality (frame (horizontalRow k 0) U) (length τ))
@@ -59,23 +56,12 @@ end ReceiverClub
 
 section ActualReceivers
 
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i : Point δ} {C E T : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {d e : ℕ} {D : Set (Point δ)}
-  {P : ℕ → Set (Point δ)} {r : ℕ → ℕ}
-variable {f : ℕ → ℕ}
-
 theorem CutLaw.enlarge (h : CutLaw C i U) (hs : C ⊆ E) : CutLaw E i U :=
   ⟨h.ultra,U.eventually_mono h.sites (fun _ hj => ⟨hs hj.1,hj.2⟩),h.finalSeg⟩
 
 end ActualReceivers
 
 section TerminalFission
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i : Point δ} {C E T : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {d e : ℕ} {D : Set (Point δ)}
-  {P : ℕ → Set (Point δ)} {r : ℕ → ℕ}
 
 theorem CutLaw.strict_limit (h : CutLaw E i U) : i ∈ StrictLimitPoints E := by
   have hlt : ∃ j, j < i := by
@@ -85,12 +71,14 @@ theorem CutLaw.strict_limit (h : CutLaw E i U) : i ∈ StrictLimitPoints E := by
 
 end TerminalFission
 
-section PureTailSites
+end
 
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j ε : Point δ} {C E T : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {d m n w : ℕ}
-  {S : ℕ → Set (Point δ)} {p q : ℕ → ℕ} {A R D X : Set (Point δ)} {γ : Cardinal.{u}}
+section
+
+variable {j ε : Point δ} {C E T : Set (Point δ)} {U : Ideal (Point δ)}
+  {B : Cardinal.{u} → Set (Point δ × ℕ)} {n : ℕ} {D X : Set (Point δ)} {γ : Cardinal.{u}}
+
+section PureTailSites
 
 def TrueRowsAt (k : Point δ → Cardinal.{u})
     (B : Cardinal.{u} → Set (Point δ × ℕ)) (C : Set (Point δ))
@@ -132,11 +120,6 @@ theorem true_rows_on_tail (hk : ∀ j, ℵ₀ ≤ k j) (hp : ∀ j, #(Point δ) 
 end PureTailSites
 
 section TrueRowCover
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j ε : Point δ} {C E T : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {d m n w : ℕ}
-  {S : ℕ → Set (Point δ)} {p q : ℕ → ℕ} {A R D X : Set (Point δ)} {γ : Cardinal.{u}}
 
 def RowAnchor (μ : Cardinal.{u}) (B : Cardinal.{u} → Set (Point δ × ℕ))
     (j : Point δ) (U : Ideal (Point δ)) : Prop :=
@@ -193,11 +176,6 @@ end TrueRowCover
 
 section PureCoverReflection
 
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j ε : Point δ} {C E T : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {d m n w : ℕ}
-  {S : ℕ → Set (Point δ)} {p q : ℕ → ℕ} {A R D X : Set (Point δ)} {γ : Cardinal.{u}}
-
 theorem row_cover_reflect (hk : ∀ j, ℵ₀ ≤ k j) (hp : ∀ j, #(Point δ) < k j)
     (hB : JechSystem (rowArray k) B)
     (hr : ∀ τ < μ, OnSupport (fun t => finStep (k t) (n+1)) C τ →
@@ -225,11 +203,6 @@ theorem row_cover_reflect (hk : ∀ j, ℵ₀ ≤ k j) (hp : ∀ j, #(Point δ) 
 end PureCoverReflection
 
 section UniformPureReflection
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j ε : Point δ} {C E T : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {d m n w : ℕ}
-  {S : ℕ → Set (Point δ)} {p q : ℕ → ℕ} {A R D X : Set (Point δ)} {γ : Cardinal.{u}}
 
 theorem TrueRowsBelow.anchor (h : TrueRowsBelow k B C i j)
     (hk : ∀ j, ℵ₀ ≤ k j) (hp : ∀ j, #(Point δ) < k j)
@@ -263,11 +236,6 @@ end UniformPureReflection
 
 section ReflectedRowClub
 
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j ε : Point δ} {C E T : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {d m n w : ℕ}
-  {S : ℕ → Set (Point δ)} {p q : ℕ → ℕ} {A R D X : Set (Point δ)} {γ : Cardinal.{u}}
-
 theorem row_anchor_club (hd : δ.IsRegular) (hu : ℵ₀ < δ) (hk : ∀ j, δ < k j)
     (hB : JechSystem (rowArray k) B) (hC : PcfProject.Stationary C)
     (hr : ∀ n : ℕ, ∀ τ < μ, OnSupport (fun t => finStep (k t) (n+1)) C τ →
@@ -290,11 +258,6 @@ end ReflectedRowClub
 
 section ReflectedTerminalCover
 
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j ε : Point δ} {C E T : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {d m n w : ℕ}
-  {S : ℕ → Set (Point δ)} {p q : ℕ → ℕ} {A R D X : Set (Point δ)} {γ : Cardinal.{u}}
-
 theorem missing_pure_tail (hk : ∀ j, ℵ₀ ≤ k j)
     (hw : ∀ j, pseudopower (omegaStep (k j)) = Order.succ (omegaStep (k j)))
     (hB : JechSystem (rowArray k) B) (hn : (j,0) ∉ B γ) :
@@ -306,5 +269,7 @@ theorem missing_pure_tail (hk : ∀ j, ℵ₀ ≤ k j)
     (r := fun n => (j,n+1)) (fun _ => rfl) h
 
 end ReflectedTerminalCover
+
+end
 
 end InfinitaryCombinatorics.PCF

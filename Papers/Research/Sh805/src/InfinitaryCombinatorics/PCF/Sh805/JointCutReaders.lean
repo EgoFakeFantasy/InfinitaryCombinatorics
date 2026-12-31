@@ -8,9 +8,10 @@ namespace InfinitaryCombinatorics.PCF
 open Cardinal Set PcfProject
 universe u
 
-variable {I X : Type u} {J : Ideal I} {E : Set I} {D : I → Ideal X}
-  {L : Ideal X} {P : Ideal (X × ℕ)} {π : X → I}
-  {a : X → Cardinal.{u}} {δ τ : Cardinal.{u}}
+section
+
+variable {I X : Type u} {J : Ideal I} {E : Set I} {D : I → Ideal X} {L : Ideal X}
+  {P : Ideal (X × ℕ)} {π : X → I} {a : X → Cardinal.{u}} {δ τ : Cardinal.{u}}
 
 /-- A small family of stations may be discarded with all their slots.
 No smallness in the height direction is imposed. -/
@@ -43,19 +44,9 @@ theorem stationCylinder_project (L : Ideal X) :
 theorem stationCylinder_proper (h : L.IsProper) : (stationCylinder L).IsProper :=
   fun hh => h (L.subset_small hh fun _ _ => ⟨0,trivial⟩)
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Splitting by owner after adding a completely free height coordinate
+## Splitting by owner after adding a completely free height coordinate
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {I X : Type u} {J : Ideal I} {E : Set I} {D : I → Ideal X}
-  {L : Ideal X} {P : Ideal (X × ℕ)} {π : X → I}
-  {a : X → Cardinal.{u}} {δ τ : Cardinal.{u}}
 
 theorem SplitLaw.cylinder (w : SplitLaw J D E π) :
     SplitLaw J (fun i => stationCylinder (D i)) E (fun p => π p.1) := by
@@ -70,19 +61,9 @@ theorem split_cylinder_le (hl : (J.fubini D).Le (P.pushforward Prod.fst)) :
 theorem stationCylinder_push {U : Ideal (X × ℕ)} (hu : (stationCylinder L).Le U) :
     L.Le (U.pushforward Prod.fst) := stationCylinder_le.mp hu
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Extending each genuine inner scale to the cylinder of all slots
+## Extending each genuine inner scale to the cylinder of all slots
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {I X : Type u} {J : Ideal I} {E : Set I} {D : I → Ideal X}
-  {L : Ideal X} {P : Ideal (X × ℕ)} {π : X → I}
-  {a : X → Cardinal.{u}} {δ τ : Cardinal.{u}}
 
 theorem stationCylinder_read (hl : L.IsProper) (ha : ∀ x, (a x).IsRegular)
     (hi : ℵ₀ ≤ δ) (hx : #X ≤ δ)
@@ -116,30 +97,20 @@ theorem stationCylinder_read (hl : L.IsProper) (ha : ∀ x, (a x).IsRegular)
   exact (hB.readout_iff hb hp' (fun x => hX.trans_lt (hm x)) hc Prod.fst).mpr
     ⟨hq _ hy,fun _ h' => hq _ (hn _ h')⟩
 
-end InfinitaryCombinatorics.PCF
+end
 
 /-!
-# The two fixed tables on station-height pairs
+## The two fixed tables on station-height pairs
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
+section
 
-variable {δ μ τ ν ρ σ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i t : Point δ} {C S : Set (Point δ)} {K U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a d : ℕ}
-  {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}} {L : Ideal (ULift.{u} ℕ)}
-  {V : ULift.{u} ℕ → Ideal (Point δ)}
-  {f : ℕ → Point δ} {b : ℕ → Cardinal.{u}} {m n R : ℕ}
-  {x : Point δ → ℕ → Point δ} {q : Point δ → Point δ}
-  {v : Point δ → ℕ → Point δ → Cardinal.{u}} {H : Point δ → Point δ → ℕ}
-  {h : Point δ → ℕ}
-  {M : Point δ → ℕ}
-  {g : Point δ → ℕ}
-  {P : Ideal (Point δ × ℕ)}
+variable {δ μ τ : Cardinal.{u}} {k : Point δ → Cardinal.{u}} {i t : Point δ}
+  {C S : Set (Point δ)} {K : Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)} {a : ℕ}
+  {e : ℕ → Point δ} {V : ULift.{u} ℕ → Ideal (Point δ)} {n R : ℕ} {x : Point δ → ℕ → Point δ}
+  {q : Point δ → Point δ} {v : Point δ → ℕ → Point δ → Cardinal.{u}}
+  {H : Point δ → Point δ → ℕ} {h M g : Point δ → ℕ} {P : Ideal (Point δ × ℕ)}
   {y : ℕ → Point δ → Cardinal.{u}} {A : Point δ → ℕ}
-  {V' : Ideal (Point δ × ℕ)}
 
 noncomputable section
 
@@ -170,30 +141,9 @@ theorem LowCutAssembly.joint_progressive (z : LowCutAssembly k S i R e x v H q)
   rw [jointLow,cutProfile_clip]
   exact (hr.pair_small.trans_lt (hr.large _)).trans (hp _ (min_le_right _ _))
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Joint laws of finite width over each owner
+## Joint laws of finite width over each owner
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν ρ σ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i t : Point δ} {C S : Set (Point δ)} {K U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a d : ℕ}
-  {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}} {L : Ideal (ULift.{u} ℕ)}
-  {V : ULift.{u} ℕ → Ideal (Point δ)}
-  {f : ℕ → Point δ} {b : ℕ → Cardinal.{u}} {m n R : ℕ}
-  {x : Point δ → ℕ → Point δ} {q : Point δ → Point δ}
-  {v : Point δ → ℕ → Point δ → Cardinal.{u}} {H : Point δ → Point δ → ℕ}
-  {h : Point δ → ℕ}
-  {M : Point δ → ℕ}
-  {g : Point δ → ℕ}
-  {P : Ideal (Point δ × ℕ)}
-  {y : ℕ → Point δ → Cardinal.{u}} {A : Point δ → ℕ}
-  {V' : Ideal (Point δ × ℕ)}
 
 theorem LowCutAssembly.joint_width (z : LowCutAssembly k S i R e x v H q)
     (hr : CutRowData k μ G C) (hk : K.IsProper)
@@ -220,30 +170,9 @@ theorem LowCutAssembly.joint_width (z : LowCutAssembly k S i R e x v H q)
   exact stationCylinder_read hd (ha r) hr.uncountable.le (mk_ord_toType _).le hz
     (z.normalized.inner (fun _ => r) j hj)
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Escaping joint laws read the original terminal value over the owners
+## Escaping joint laws read the original terminal value over the owners
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν ρ σ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i t : Point δ} {C S : Set (Point δ)} {K U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a d : ℕ}
-  {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}} {L : Ideal (ULift.{u} ℕ)}
-  {V : ULift.{u} ℕ → Ideal (Point δ)}
-  {f : ℕ → Point δ} {b : ℕ → Cardinal.{u}} {m n R : ℕ}
-  {x : Point δ → ℕ → Point δ} {q : Point δ → Point δ}
-  {v : Point δ → ℕ → Point δ → Cardinal.{u}} {H : Point δ → Point δ → ℕ}
-  {h : Point δ → ℕ}
-  {M : Point δ → ℕ}
-  {g : Point δ → ℕ}
-  {P : Ideal (Point δ × ℕ)}
-  {y : ℕ → Point δ → Cardinal.{u}} {A : Point δ → ℕ}
-  {V' : Ideal (Point δ × ℕ)}
 
 theorem LowCutAssembly.joint_escape (z : LowCutAssembly k S i R e x v H q)
     (hr : CutRowData k μ G C) (hk : K.IsProper)
@@ -285,30 +214,9 @@ theorem LowCutAssembly.joint_escape (z : LowCutAssembly k S i R e x v H q)
   | succ n =>
     simp only [jointLow,hc',cutProfile,Nat.succ_sub_one]
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# The upper paired product with a height escaping every owner bound
+## The upper paired product with a height escaping every owner bound
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν ρ σ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i t : Point δ} {C S : Set (Point δ)} {K U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a d : ℕ}
-  {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}} {L : Ideal (ULift.{u} ℕ)}
-  {V : ULift.{u} ℕ → Ideal (Point δ)}
-  {f : ℕ → Point δ} {b : ℕ → Cardinal.{u}} {m n R : ℕ}
-  {x : Point δ → ℕ → Point δ} {q : Point δ → Point δ}
-  {v : Point δ → ℕ → Point δ → Cardinal.{u}} {H : Point δ → Point δ → ℕ}
-  {h : Point δ → ℕ}
-  {M : Point δ → ℕ}
-  {g : Point δ → ℕ}
-  {P : Ideal (Point δ × ℕ)}
-  {y : ℕ → Point δ → Cardinal.{u}} {A : Point δ → ℕ}
-  {V' : Ideal (Point δ × ℕ)}
 
 theorem CutRowData.joint_escape_top (hr : CutRowData k μ G C) (hp : P.IsProper)
     (hg : ∀ M : Point δ → ℕ, P.Eventually fun p => M (q p.1) < p.2) :
@@ -342,30 +250,9 @@ theorem CutRowData.joint_escape_top (hr : CutRowData k μ G C) (hp : P.IsProper)
     fun ξ hξ => P.eventually_mono (P.eventually_and (h' ξ) (h.2 ξ hξ))
       fun _ hx ht => hx.2 (hx.1.mp ht)⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Same-law comparison for every admissible joint ultrafilter
+## Same-law comparison for every admissible joint ultrafilter
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν ρ σ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i t : Point δ} {C S : Set (Point δ)} {K U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a d : ℕ}
-  {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}} {L : Ideal (ULift.{u} ℕ)}
-  {V : ULift.{u} ℕ → Ideal (Point δ)}
-  {f : ℕ → Point δ} {b : ℕ → Cardinal.{u}} {m n R : ℕ}
-  {x : Point δ → ℕ → Point δ} {q : Point δ → Point δ}
-  {v : Point δ → ℕ → Point δ → Cardinal.{u}} {H : Point δ → Point δ → ℕ}
-  {h : Point δ → ℕ}
-  {M : Point δ → ℕ}
-  {g : Point δ → ℕ}
-  {P : Ideal (Point δ × ℕ)}
-  {y : ℕ → Point δ → Cardinal.{u}} {A : Point δ → ℕ}
-  {V' : Ideal (Point δ × ℕ)}
 
 theorem CutRowData.joint_upper (hr : CutRowData k μ G C)
     (hp : P.IsProper) (q : Point δ → Point δ) :
@@ -392,30 +279,9 @@ theorem LowCutAssembly.joint_ultra (z : LowCutAssembly k S i R e x v H q)
       (fun p => p.2 ≤ M (q p.1))).resolve_left fun hm => h ⟨M,hm⟩) fun _ h' => not_le.mp h'
   exact (hr.joint_escape_top hp.1 hg).trans (z.joint_escape hr hk he hp.1 hl hg)
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# True cofinality on the same pair domain under arbitrary station-height couplings
+## True cofinality on the same pair domain under arbitrary station-height couplings
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν ρ σ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i t : Point δ} {C S : Set (Point δ)} {K U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a d : ℕ}
-  {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}} {L : Ideal (ULift.{u} ℕ)}
-  {V : ULift.{u} ℕ → Ideal (Point δ)}
-  {f : ℕ → Point δ} {b : ℕ → Cardinal.{u}} {m n R : ℕ}
-  {x : Point δ → ℕ → Point δ} {q : Point δ → Point δ}
-  {v : Point δ → ℕ → Point δ → Cardinal.{u}} {H : Point δ → Point δ → ℕ}
-  {h : Point δ → ℕ}
-  {M : Point δ → ℕ}
-  {g : Point δ → ℕ}
-  {P : Ideal (Point δ × ℕ)}
-  {y : ℕ → Point δ → Cardinal.{u}} {A : Point δ → ℕ}
-  {V' : Ideal (Point δ × ℕ)}
 
 /-- One fixed pair of tables, every genuine joint law extending the
 station guard. The height need not be a function of the station; no
@@ -445,5 +311,7 @@ theorem LowCutAssembly.joint_projected (z : LowCutAssembly k S i R e x v H q)
     HasTrueCofinality (frame (widthAssigned k R) (P.pushforward (pairOwner q))) (length τ) ↔
     HasTrueCofinality (frame (jointLow v H q) P) (length τ) :=
   (hr.joint_upper hp q).symm.trans (z.joint_iff hr hk he hp hl)
+
+end
 
 end InfinitaryCombinatorics.PCF

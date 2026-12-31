@@ -11,15 +11,13 @@ namespace InfinitaryCombinatorics.PCF
 open Cardinal Set PcfProject
 universe u
 
-section SignedTailCells
+variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}} {C E H T X Y : Set (Point δ)}
+  {J U : Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)} {a m n r R : ℕ}
+  {i j : Point δ} {e f : ℕ → Point δ} {x : Point δ → ℕ → Point δ} {q : Point δ → Point δ}
+  {b c : ℕ → Cardinal.{u}} {L : ℕ → Point δ → Cardinal.{u}} {P : ℕ × ℕ → Point δ → Prop}
+  {z : ℕ × ℕ → Prop}
 
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {C E H S T X Y : Set (Point δ)} {J U K : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a m n r R : ℕ}
-  {i j : Point δ} {e f : ℕ → Point δ} {x : Point δ → ℕ → Point δ}
-  {q : Point δ → Point δ} {b c : ℕ → Cardinal.{u}}
-  {L : ℕ → Point δ → Cardinal.{u}}
-  {P : ℕ × ℕ → Point δ → Prop} {z : ℕ × ℕ → Prop}
+section SignedTailCells
 
 /-- The implication inside the last conjunct is deliberate: at a
 particular owner, the eventual inner answer to a fixed test need not
@@ -64,14 +62,6 @@ end SignedTailCells
 
 section SignedTailLeaves
 
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {C E H S T X Y : Set (Point δ)} {J U K : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a m n r R : ℕ}
-  {i j : Point δ} {e f : ℕ → Point δ} {x : Point δ → ℕ → Point δ}
-  {q : Point δ → Point δ} {b c : ℕ → Cardinal.{u}}
-  {L : ℕ → Point δ → Cardinal.{u}}
-  {P : ℕ × ℕ → Point δ → Prop} {z : ℕ × ℕ → Prop}
-
 structure SignedTailLeaves (T X : Set (Point δ)) (i : Point δ)
     (P : ℕ × ℕ → Point δ → Prop) (e : ℕ → Point δ)
     (x : Point δ → ℕ → Point δ) (q : Point δ → Point δ)
@@ -115,14 +105,6 @@ theorem DoubleRowSource.trim (w : DoubleRowSource k T X i P e x q L b c z) :
 end SignedTailLeaves
 
 section SharedLeafOmissions
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {C E H S T X Y : Set (Point δ)} {J U K : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a m n r R : ℕ}
-  {i j : Point δ} {e f : ℕ → Point δ} {x : Point δ → ℕ → Point δ}
-  {q : Point δ → Point δ} {b c : ℕ → Cardinal.{u}}
-  {L : ℕ → Point δ → Cardinal.{u}}
-  {P : ℕ × ℕ → Point δ → Prop} {z : ℕ × ℕ → Prop}
 
 def firstHatTest (k : Point δ → Cardinal.{u}) (G : Cardinal.{u} → Set (Point δ × ℕ))
     (i : Point δ) (t : ℕ × ℕ) (l : Point δ) : Prop :=
@@ -174,14 +156,6 @@ end SharedLeafOmissions
 
 section SharedLeafLaws
 
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {C E H S T X Y : Set (Point δ)} {J U K : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a m n r R : ℕ}
-  {i j : Point δ} {e f : ℕ → Point δ} {x : Point δ → ℕ → Point δ}
-  {q : Point δ → Point δ} {b c : ℕ → Cardinal.{u}}
-  {L : ℕ → Point δ → Cardinal.{u}}
-  {P : ℕ × ℕ → Point δ → Prop} {z : ℕ × ℕ → Prop}
-
 theorem all_tail_to_frechet (hi : ∀ U, CutLaw X i U → ∃ τ, FullRowsOn k U i a τ)
     (ha : ∀ j, ℵ₀ ≤ k j) (hp : J.IsProper)
     (hu : ∀ U, U.IsUltrafilterDual → J.Le U → CutLaw X i U)
@@ -199,14 +173,6 @@ theorem all_tail_to_frechet (hi : ∀ U, CutLaw X i U → ∃ τ, FullRowsOn k U
 end SharedLeafLaws
 
 section SharedCutWitness
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {C E H S T X Y : Set (Point δ)} {J U K : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a m n r R : ℕ}
-  {i j : Point δ} {e f : ℕ → Point δ} {x : Point δ → ℕ → Point δ}
-  {q : Point δ → Point δ} {b c : ℕ → Cardinal.{u}}
-  {L : ℕ → Point δ → Cardinal.{u}}
-  {P : ℕ × ℕ → Point δ → Prop} {z : ℕ × ℕ → Prop}
 
 structure SharedCutWitness (k : Point δ → Cardinal.{u})
     (G : Cardinal.{u} → Set (Point δ × ℕ)) (E T X Y : Set (Point δ))
@@ -234,14 +200,6 @@ theorem SharedCutWitness.high (w : SharedCutWitness k G E T X Y i a R e x q L b 
 end SharedCutWitness
 
 section SharedCutStationarity
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {C E H S T X Y : Set (Point δ)} {J U K : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a m n r R : ℕ}
-  {i j : Point δ} {e f : ℕ → Point δ} {x : Point δ → ℕ → Point δ}
-  {q : Point δ → Point δ} {b c : ℕ → Cardinal.{u}}
-  {L : ℕ → Point δ → Cardinal.{u}}
-  {P : ℕ × ℕ → Point δ → Prop} {z : ℕ × ℕ → Prop}
 
 def SharedHighLeaves (k : Point δ → Cardinal.{u})
     (G : Cardinal.{u} → Set (Point δ × ℕ)) (E H : Set (Point δ))

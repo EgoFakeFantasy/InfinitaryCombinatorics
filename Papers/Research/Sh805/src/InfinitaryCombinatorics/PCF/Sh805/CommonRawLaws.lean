@@ -9,14 +9,13 @@ namespace InfinitaryCombinatorics.PCF
 open Cardinal Set PcfProject
 universe u
 
-variable {δ μ τ ν κ : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j : Point δ} {E Q T S C : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {n m : ℕ} {D : Set (Iio i)} {I : Type u} {K : Ideal I} {e : I → Point δ} {v : I → ℕ}
-  {F : Cardinal.{u} → Cardinal.{u}}
-  {A H : Set (Point δ)} {g : Point δ → Point δ} {w : Point κ → Point δ}
-  {d : ℕ} {X Y : Set (Point δ)} {l : Point δ} {r : I → Point δ × ℕ}
-  {P R : Finset Cardinal.{u}} {x : Point δ} {z : Point δ → ℕ}
+variable {δ μ τ ν κ : Cardinal.{u}} {k b : Point δ → Cardinal.{u}} {i j : Point δ}
+  {E Q T C : Set (Point δ)} {U : Ideal (Point δ)} {V : Point δ → Ideal (Point δ)}
+  {G : Cardinal.{u} → Set (Point δ × ℕ)} {n m : ℕ} {D : Set (Iio i)} {I : Type u}
+  {K : Ideal I} {v : I → ℕ} {A : Set (Point δ)} {w : Point κ → Point δ} {d : ℕ}
+  {Y : Set (Point δ)} {l : Point δ} {r : I → Point δ × ℕ} {P R : Finset Cardinal.{u}}
+  {x : Point δ} {z : Point δ → ℕ}
+
 /-- The anchor, not a choice of particular tail law, forces all
 later relays to carry the same Y. The height is allowed to vary
 with the raw input l. -/
@@ -52,24 +51,10 @@ theorem CutRowData.carrier (h : CutRowData k μ G C)
       (rowArray_progressive h.aleph h.size) rfl,hl.2⟩
   exact hz l hl.2 m (Nat.le_of_lt_succ (hn.resolve_left (Nat.succ_ne_zero _)))
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Add the entire finite cut test to any prescribed finite lower screen
+## Add the entire finite cut test to any prescribed finite lower screen
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν κ : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j : Point δ} {E Q T S C : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {n m : ℕ} {D : Set (Iio i)} {I : Type u} {K : Ideal I} {e : I → Point δ} {v : I → ℕ}
-  {F : Cardinal.{u} → Cardinal.{u}}
-  {A H : Set (Point δ)} {g : Point δ → Point δ} {w : Point κ → Point δ}
-  {d : ℕ} {X Y : Set (Point δ)} {l : Point δ} {r : I → Point δ × ℕ}
-  {P R : Finset Cardinal.{u}} {x : Point δ} {z : Point δ → ℕ}
 /-- Includes the countable-cofinality case. No regularity or membership
 of the user-supplied lower labels in the spectrum is required. -/
 theorem CutRowData.common_test (h : CutRowData k μ G C)
@@ -103,24 +88,10 @@ theorem CutRowData.common_test (h : CutRowData k μ G C)
   obtain ⟨γ,hγ,hs⟩ := hL n
   exact ⟨γ,Finset.mem_union_right _ hγ,hs⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# One anchor forces the whole carrier into every later relay law
+## One anchor forces the whole carrier into every later relay law
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν κ : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j : Point δ} {E Q T S C : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {n m : ℕ} {D : Set (Iio i)} {I : Type u} {K : Ideal I} {e : I → Point δ} {v : I → ℕ}
-  {F : Cardinal.{u} → Cardinal.{u}}
-  {A H : Set (Point δ)} {g : Point δ → Point δ} {w : Point κ → Point δ}
-  {d : ℕ} {X Y : Set (Point δ)} {l : Point δ} {r : I → Point δ × ℕ}
-  {P R : Finset Cardinal.{u}} {x : Point δ} {z : Point δ → ℕ}
 theorem RawRowCarrier.later (p : RawRowCarrier k G Q P x Y z) (h : CutRowData k μ G C)
     (hq : Q ⊆ E) (a : PrefixRelay k μ G E Q j U ν) (hx : x < j) :
     CutLaw Y j U := by
@@ -148,24 +119,10 @@ theorem RawRowCarrier.join (p : RawRowCarrier k G Q P x Y z) (h : CutRowData k �
   exact (V l).eventually_mono hw.sites
     fun t ht => ⟨ht.1,(show t < l from ht.2).trans (show l < j from hle)⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Values read over an admitted raw array relative to its actual terminal marginal
+## Values read over an admitted raw array relative to its actual terminal marginal
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν κ : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j : Point δ} {E Q T S C : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {n m : ℕ} {D : Set (Iio i)} {I : Type u} {K : Ideal I} {e : I → Point δ} {v : I → ℕ}
-  {F : Cardinal.{u} → Cardinal.{u}}
-  {A H : Set (Point δ)} {g : Point δ → Point δ} {w : Point κ → Point δ}
-  {d : ℕ} {X Y : Set (Point δ)} {l : Point δ} {r : I → Point δ × ℕ}
-  {P R : Finset Cardinal.{u}} {x : Point δ} {z : Point δ → ℕ}
 /-- A variable height, arbitrary multiplicities and a proper ideal.
 Every admitted second coordinate is large enough for its own first
 coordinate, or selects the terminal row. -/
@@ -197,24 +154,10 @@ theorem RawRowCarrier.marginal (p : RawRowCarrier k G Q P x Y z)
   intro l hl
   exact (p.rows _ hl.1.1.1 _ hl.1.2).2 ν hn hl.2
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# A single exclusion screen bounds all selected products above the local terminal
+## A single exclusion screen bounds all selected products above the local terminal
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν κ : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j : Point δ} {E Q T S C : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {n m : ℕ} {D : Set (Iio i)} {I : Type u} {K : Ideal I} {e : I → Point δ} {v : I → ℕ}
-  {F : Cardinal.{u} → Cardinal.{u}}
-  {A H : Set (Point δ)} {g : Point δ → Point δ} {w : Point κ → Point δ}
-  {d : ℕ} {X Y : Set (Point δ)} {l : Point δ} {r : I → Point δ × ℕ}
-  {P R : Finset Cardinal.{u}} {x : Point δ} {z : Point δ → ℕ}
 /-- At the cut itself one does not need uncountable cofinality. -/
 theorem RawRowCarrier.above (p : RawRowCarrier k G Q P x Y z)
     (h : CutRowData k μ G C) (hI : ∀ t, #I < rowArray k t)
@@ -242,24 +185,10 @@ theorem FrozenTrace.transfer_screen (f : FrozenTrace k G C i D) (h : CutRowData 
   obtain ⟨γ,hγ,hsub⟩ := hp n
   exact ⟨γ,hγ,(f.propagate h hj n).trans hsub⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Unchanged laws and all mixed height selectors on the common carrier
+## Unchanged laws and all mixed height selectors on the common carrier
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν κ : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j : Point δ} {E Q T S C : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {n m : ℕ} {D : Set (Iio i)} {I : Type u} {K : Ideal I} {e : I → Point δ} {v : I → ℕ}
-  {F : Cardinal.{u} → Cardinal.{u}}
-  {A H : Set (Point δ)} {g : Point δ → Point δ} {w : Point κ → Point δ}
-  {d : ℕ} {X Y : Set (Point δ)} {l : Point δ} {r : I → Point δ × ℕ}
-  {P R : Finset Cardinal.{u}} {x : Point δ} {z : Point δ → ℕ}
 structure FullCarrierLaw (k : Point δ → Cardinal.{u}) (Y : Set (Point δ))
     (z : Point δ → ℕ) (P : Finset Cardinal.{u}) (j : Point δ)
     (τ : Cardinal.{u}) (U : Ideal (Point δ)) : Prop where
@@ -285,24 +214,10 @@ theorem RawRowCarrier.full (p : RawRowCarrier k G Q P x Y z)
   have hz := p.marginal h hI hs ht hv
   exact ⟨ν,hν,p.above h hI hs hU.strict_limit hp hv,hz.1,hz.2,hv⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# The original law and every tower composition keep their exact terminal value
+## The original law and every tower composition keep their exact terminal value
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν κ : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j : Point δ} {E Q T S C : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {n m : ℕ} {D : Set (Iio i)} {I : Type u} {K : Ideal I} {e : I → Point δ} {v : I → ℕ}
-  {F : Cardinal.{u} → Cardinal.{u}}
-  {A H : Set (Point δ)} {g : Point δ → Point δ} {w : Point κ → Point δ}
-  {d : ℕ} {X Y : Set (Point δ)} {l : Point δ} {r : I → Point δ × ℕ}
-  {P R : Finset Cardinal.{u}} {x : Point δ} {z : Point δ → ℕ}
 def FullCarrierAt (k b : Point δ → Cardinal.{u}) (T Y : Set (Point δ))
     (z : Point δ → ℕ) (P : Finset Cardinal.{u}) (j : Point δ)
     (V : Point δ → Ideal (Point δ)) : Prop :=
@@ -322,24 +237,10 @@ theorem RawRowCarrier.active (p : RawRowCarrier k G Q P x Y z)
     V q.table.ultra q.table.value hU.ultra hb
   exact p.full h hp (p.join h hq q.table (hU.enlarge q.active) hx) ht
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# One pointwise gate for the genuine marginal and all composable terminal laws
+## One pointwise gate for the genuine marginal and all composable terminal laws
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν κ : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j : Point δ} {E Q T S C : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {n m : ℕ} {D : Set (Iio i)} {I : Type u} {K : Ideal I} {e : I → Point δ} {v : I → ℕ}
-  {F : Cardinal.{u} → Cardinal.{u}}
-  {A H : Set (Point δ)} {g : Point δ → Point δ} {w : Point κ → Point δ}
-  {d : ℕ} {X Y : Set (Point δ)} {l : Point δ} {r : I → Point δ × ℕ}
-  {P R : Finset Cardinal.{u}} {x : Point δ} {z : Point δ → ℕ}
 /-- No thinning or replacement of V. The stronger quantifiers over laws
 cost a height that can depend on the input site. A uniform height was
 obtained on a merely cofinal stripe, not on a set in all of these laws. -/

@@ -8,8 +8,9 @@ namespace InfinitaryCombinatorics.PCF
 open Cardinal Set PcfProject
 universe u
 
-variable {X : Type u} {J L K U : Ideal X}
-  {a b : X → Cardinal.{u}} {τ μ : Cardinal.{u}}
+section
+
+variable {X : Type u} {J L K U : Ideal X} {a b : X → Cardinal.{u}} {τ μ : Cardinal.{u}}
 
 /-- The least ideal containing both J (the excluded observations) and L
 (the intrinsic small sets). Explicit exceptional sets are retained. -/
@@ -37,18 +38,9 @@ theorem guardedIdeal_le : (guardedIdeal J L).Le U ↔ J.Le U ∧ L.Le U := by
   intro x hx
   exact or_iff_not_imp_left.mpr fun hn => ⟨hx,hn⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Testing a guarded ideal on all admissible ultrafilters
+## Testing a guarded ideal on all admissible ultrafilters
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {X : Type u} {J L K U : Ideal X}
-  {a b : X → Cardinal.{u}} {τ μ : Cardinal.{u}}
 
 theorem guardedIdeal_small_iff {S : X → Prop} :
     (guardedIdeal J L).Small S ↔
@@ -75,18 +67,9 @@ theorem guardedIdeal_eq_of_ultra
   intro hs V hv hj hl
   exact hs V hv hj ((h V hv hj).mp hl)
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Reading an absolute PCF threshold with only local progressivity
+## Reading an absolute PCF threshold with only local progressivity
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {X : Type u} {J L K U : Ideal X}
-  {a b : X → Cardinal.{u}} {τ μ : Cardinal.{u}}
 
 /-- The forward implication uses a generator on a progressive copy;
 its intersection with the agreement locus works for the actual table
@@ -132,18 +115,9 @@ theorem threshold_le_iff (ha : ∀ x, (a x).IsRegular)
     exact (cofBelow_iff a hval' _).mpr (hm.trans_le (Order.succ_le_of_lt hμ))
   exact (hu.small_iff_not_eventually S).mp (hl S hs) (U.eventually_and he hB')
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# All guarded thresholds are equivalent to same-law comparison
+## All guarded thresholds are equivalent to same-law comparison
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {X : Type u} {J L K U : Ideal X}
-  {a b : X → Cardinal.{u}} {τ μ : Cardinal.{u}}
 
 theorem guarded_threshold_eq_iff (ha : ∀ x, (a x).IsRegular)
     (hb : ∀ x, (b x).IsRegular)
@@ -171,30 +145,18 @@ theorem guarded_threshold_eq_iff (ha : ∀ x, (a x).IsRegular)
   exact (threshold_le_iff ha hv (hj _ hpa) hs).trans
     (threshold_le_iff hb hv (hj _ hpb) ((h V hv hj σ).mp hs)).symm
 
-end InfinitaryCombinatorics.PCF
+end
 
 /-!
-# The complete hierarchy of thresholds on the two original joint tables
+## The complete hierarchy of thresholds on the two original joint tables
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
+section
 
-variable {δ μ τ ν ρ σ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i t : Point δ} {C S : Set (Point δ)} {K U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a d : ℕ}
-  {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}} {L : Ideal (ULift.{u} ℕ)}
-  {V : ULift.{u} ℕ → Ideal (Point δ)}
-  {f : ℕ → Point δ} {b : ℕ → Cardinal.{u}} {m n R : ℕ}
-  {x : Point δ → ℕ → Point δ} {q : Point δ → Point δ}
+variable {δ μ τ : Cardinal.{u}} {k : Point δ → Cardinal.{u}} {i : Point δ}
+  {C S : Set (Point δ)} {K : Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
+  {e : ℕ → Point δ} {R : ℕ} {x : Point δ → ℕ → Point δ} {q : Point δ → Point δ}
   {v : Point δ → ℕ → Point δ → Cardinal.{u}} {H : Point δ → Point δ → ℕ}
-  {h : Point δ → ℕ}
-  {M : Point δ → ℕ}
-  {g : Point δ → ℕ}
-  {P : Ideal (Point δ × ℕ)}
-  {y : ℕ → Point δ → Cardinal.{u}} {A : Point δ → ℕ}
-  {V' : Ideal (Point δ × ℕ)}
 
 theorem LowCutAssembly.joint_thresholds (z : LowCutAssembly k S i R e x v H q)
     (hr : CutRowData k μ G C) (hk : K.IsProper)
@@ -215,18 +177,15 @@ theorem LowCutAssembly.joint_thresholds (z : LowCutAssembly k S i R e x v H q)
     (z.joint_progressive hr he hj)).mpr
       (fun _ hu hl _ => z.joint_ultra hr hk he hu (stationCylinder_le.mp hl)) τ
 
-end InfinitaryCombinatorics.PCF
+end
 
 /-!
-# The exceptional region can be discarded station by station, uniformly over slots
+## The exceptional region can be discarded station by station, uniformly over slots
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
+section
 
-variable {X : Type u} {J L K U : Ideal X}
-  {a b : X → Cardinal.{u}} {τ μ : Cardinal.{u}}
+variable {X : Type u} {J : Ideal X} {a : X → Cardinal.{u}} {τ : Cardinal.{u}}
 
 theorem cylinder_guard_small {Y : X × ℕ → Prop} {Q : Ideal (X × ℕ)} :
     (guardedIdeal (stationCylinder J) Q).Small Y ↔
@@ -249,30 +208,19 @@ theorem Generates.guarded {S : Set X} (h : Generates a τ S) (J : Ideal X) (T : 
   refine ⟨Z,hZ,(h {x | x ∈ T ∧ ¬ Z x}).mpr ?_⟩
   exact (belowIdeal a τ).subset_small hT fun _ hx => ⟨⟨hx.1.1,hx.2⟩,hx.1.2⟩
 
-end InfinitaryCombinatorics.PCF
+end
 
 /-!
-# High and low generators agree below the same threshold modulo one station exception
+## High and low generators agree below the same threshold modulo one station exception
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
+section
 
-variable {δ μ τ ν ρ σ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i t : Point δ} {C S : Set (Point δ)} {K U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a d : ℕ}
-  {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}} {L : Ideal (ULift.{u} ℕ)}
-  {V : ULift.{u} ℕ → Ideal (Point δ)}
-  {f : ℕ → Point δ} {b : ℕ → Cardinal.{u}} {m n R : ℕ}
-  {x : Point δ → ℕ → Point δ} {q : Point δ → Point δ}
-  {v : Point δ → ℕ → Point δ → Cardinal.{u}} {H : Point δ → Point δ → ℕ}
-  {h : Point δ → ℕ}
-  {M : Point δ → ℕ}
-  {g : Point δ → ℕ}
-  {P : Ideal (Point δ × ℕ)}
-  {y : ℕ → Point δ → Cardinal.{u}} {A : Point δ → ℕ}
-  {V' : Ideal (Point δ × ℕ)}
+variable {δ μ τ ρ : Cardinal.{u}} {k : Point δ → Cardinal.{u}} {i : Point δ}
+  {C S : Set (Point δ)} {K : Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)} {a : ℕ}
+  {e : ℕ → Point δ} {b : ℕ → Cardinal.{u}} {R : ℕ} {x : Point δ → ℕ → Point δ}
+  {q : Point δ → Point δ} {v : Point δ → ℕ → Point δ → Cardinal.{u}}
+  {H : Point δ → Point δ → ℕ} {h : Point δ → ℕ}
 
 /-- The generators may have been chosen independently on the two
 tables. There is a single exceptional set of stations for their entire
@@ -331,5 +279,7 @@ theorem LowCutAssembly.joint_system (z : LowCutAssembly k S i R e x v H q)
   intro ξ Y
   rw [← z.joint_thresholds hr hk he,← z.joint_thresholds hr hk he]
   exact (hB.generates ξ).guarded _ _
+
+end
 
 end InfinitaryCombinatorics.PCF

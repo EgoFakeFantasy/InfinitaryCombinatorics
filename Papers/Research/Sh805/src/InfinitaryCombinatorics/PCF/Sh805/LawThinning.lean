@@ -11,10 +11,11 @@ namespace InfinitaryCombinatorics.PCF
 open Cardinal Set PcfProject
 universe u v
 
+variable {I : Type u}
+
 section IncreasingTrace
 
-variable {I : Type u} [LinearOrder I] [WellFoundedLT I]
-  {U : Ideal I} {E : Set I}
+variable [LinearOrder I] [WellFoundedLT I] {U : Ideal I} {E : Set I}
 
 /-- A free ultrafilter on a well-order is concentrated on points
 whose strict final segments are large. -/
@@ -89,9 +90,8 @@ end IncreasingTrace
 
 section RowTailTransfer
 
-variable {I : Type u} {X : Type v} {a k : I → Cardinal.{u}} {τ : Cardinal.{u}}
-  {U : Ideal I} {q : I → ℕ → X} {H : I → Set ℕ}
-variable {B : Cardinal.{u} → Set (I × ℕ)} {r : I → ℕ → I × ℕ}
+variable {k : I → Cardinal.{u}} {τ : Cardinal.{u}} {U : Ideal I}
+  {B : Cardinal.{u} → Set (I × ℕ)} {r : I → ℕ → I × ℕ}
 
 /-- Once the old coordinate lies in the replacement generator
 eventually, the replacements avoid *each* lower generator eventually.
@@ -127,7 +127,7 @@ end RowTailTransfer
 
 section HeightCutBounds1
 
-variable {I : Type u} {U : Ideal I}
+variable {U : Ideal I}
 
 theorem last_height_hit {D : I → ℕ → Prop}
     (hh : U.Eventually fun i => ∃ m : ℕ, ∀ n ≥ m, ¬ D i n)
@@ -151,10 +151,12 @@ theorem last_height_hit {D : I → ℕ → Prop}
 
 end HeightCutBounds1
 
-section HeightCutBounds2
+section
 
-variable {I A : Type u} {a : A → Cardinal.{u}} {r : I → ℕ → A}
-  {B : Cardinal.{u} → Set A} {τ : Cardinal.{u}} {U : Ideal I}
+variable {A : Type u} {a : A → Cardinal.{u}} {r : I → ℕ → A} {B : Cardinal.{u} → Set A}
+  {τ : Cardinal.{u}} {U : Ideal I}
+
+section HeightCutBounds2
 
 /-- The statements on the vertical fibres hold for U-almost every
 site, separately for each generator. -/
@@ -171,18 +173,17 @@ end HeightCutBounds2
 
 section HeightTranspose
 
-variable {I A : Type u} {a : A → Cardinal.{u}} {r : I → ℕ → A}
-  {B : Cardinal.{u} → Set A} {τ : Cardinal.{u}} {U : Ideal I}
-
 def HeightDiverges (U : Ideal I) (g : I → ℕ) : Prop :=
   ∀ n : ℕ, U.Eventually fun i => n < g i
 
 end HeightTranspose
 
+end
+
 section RawHeightSwitch
 
-variable {I : Type u} {k : I → Cardinal.{u}} {μ τ : Cardinal.{u}}
-  {B : Cardinal.{u} → Set (I × ℕ)} {U : Ideal I} {E : Set I}
+variable {k : I → Cardinal.{u}} {τ : Cardinal.{u}} {B : Cardinal.{u} → Set (I × ℕ)}
+  {U : Ideal I}
 
 theorem raw_height_trap (hk : ∀ i, ℵ₀ ≤ k i) (hp : ∀ i, #I < k i)
     (hw : ∀ i, pseudopower (omegaStep (k i)) = Order.succ (omegaStep (k i)))
@@ -211,8 +212,8 @@ end RawHeightSwitch
 
 section LawThinning
 
-variable {I : Type u} {P : Ideal I → Prop} {S : Set I} {a : I → Cardinal.{u}}
-  {K : Ideal I} {τ : Cardinal.{u}}
+variable {P : Ideal I → Prop} {S : Set I} {a : I → Cardinal.{u}} {K : Ideal I}
+  {τ : Cardinal.{u}}
 
 /-- True cofinality on a proper ideal from agreement of all of its
 ultrafilter extensions. The original ideal is kept. -/
@@ -287,8 +288,7 @@ end LawThinning
 
 section FrechetMinima
 
-variable {I : Type u} [LinearOrder I] [WellFoundedLT I]
-  {X : Type v} [Countable X] {P : X → I → Prop}
+variable [LinearOrder I] [WellFoundedLT I] {X : Type v} [Countable X] {P : X → I → Prop}
   {E : Set I} {a : ℕ → I → Cardinal.{u}}
 
 /-- Every added product has a true value on the ladder itself.
@@ -339,9 +339,7 @@ end FrechetMinima
 
 section AdjacentEnvelope
 
-variable {I : Type u} {U : Ideal I}
-  {k : I → Cardinal.{u}} {B : Cardinal.{u} → Set (I × ℕ)} {h : I → ℕ}
-  {ν ρ : Cardinal.{u}}
+variable {U : Ideal I} {k : I → Cardinal.{u}} {h : I → ℕ}
 
 theorem HeightDiverges.mono_eventually {g : I → ℕ} (hd : HeightDiverges U g)
     (hle : U.Eventually fun i => g i ≤ h i) : HeightDiverges U h :=
@@ -380,8 +378,7 @@ end AdjacentEnvelope
 
 section HeightSlab
 
-variable {I A : Type u} {r : I → ℕ → A} {K U : Ideal I}
-  {d g : I → ℕ} {P : I → Prop}
+variable {K : Ideal I} {P : I → Prop}
 
 /-- Passing a statement down to the original filter is legitimate
 when it holds on *all* of its ultrafilter extensions. -/

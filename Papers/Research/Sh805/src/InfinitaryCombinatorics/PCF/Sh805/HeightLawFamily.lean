@@ -9,12 +9,13 @@ namespace InfinitaryCombinatorics.PCF
 open Cardinal Set PcfProject
 universe u
 
-variable {δ μ τ : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {C E S T : Set (Point δ)} {V : Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {d a n : ℕ} {P : Point δ → Set (Ideal (Point δ))} {K : Ideal (CutFiber P)}
-  {J Y : Type u} {r : Point δ → ℕ} {H : J → Point δ → ℕ}
-  {D : Ideal Y} {e : Y → CutFiber P} {ν : J → Cardinal.{u}}
-  {F B : J → Set (Point δ)} {z : J → Y → Cardinal.{u}} {s : ℕ → Y → Cardinal.{u}}
+section
+
+variable {δ μ τ : Cardinal.{u}} {k : Point δ → Cardinal.{u}} {C E : Set (Point δ)}
+  {V : Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)} {d a : ℕ}
+  {P : Point δ → Set (Ideal (Point δ))} {K : Ideal (CutFiber P)} {J Y : Type u}
+  {H : J → Point δ → ℕ} {D : Ideal Y} {e : Y → CutFiber P} {F B : J → Set (Point δ)}
+  {z : J → Y → Cardinal.{u}} {s : ℕ → Y → Cardinal.{u}}
   {e' : Y → CutFiber (HighContact k E a)}
 
 theorem ScheduledLift.high (t : ScheduledLift k V H F B e' D z s) (y : Y) :
@@ -30,23 +31,9 @@ theorem ScheduledLift.high (t : ScheduledLift k V H F B e' D z s) (y : Y) :
   have ht : θ = s (m+1) y := unique_tcf _ hv ((t.fixed (m+1)).inner y)
   exact ht ▸ And.intro hle hθ
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# User of the lift may reselect a slot separately on each sampled law
+## User of the lift may reselect a slot separately on each sampled law
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {C E S T : Set (Point δ)} {V : Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {d a n : ℕ} {P : Point δ → Set (Ideal (Point δ))} {K : Ideal (CutFiber P)}
-  {J Y : Type u} {r : Point δ → ℕ} {H : J → Point δ → ℕ}
-  {D : Ideal Y} {e : Y → CutFiber P} {ν : J → Cardinal.{u}}
-  {F B : J → Set (Point δ)} {z : J → Y → Cardinal.{u}} {s : ℕ → Y → Cardinal.{u}}
-  {e' : Y → CutFiber (HighContact k E a)}
 
 /-- The section here is chosen after the sample. The right-hand product
 is over these genuine laws, not over a previously fixed list of source schedules. -/
@@ -68,23 +55,9 @@ theorem ScheduledLift.reselect (t : ScheduledLift k V H F B e' D z s)
   exact ⟨fubini_tcf hr hh W hw ht t.ultra,
     labels_of_fubini_value hr hh hw ht t.ultra⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Fix a source law and one owner marginal before the whole list of requests
+## Fix a source law and one owner marginal before the whole list of requests
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {C E S T : Set (Point δ)} {V : Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {d a n : ℕ} {P : Point δ → Set (Ideal (Point δ))} {K : Ideal (CutFiber P)}
-  {J Y : Type u} {r : Point δ → ℕ} {H : J → Point δ → ℕ}
-  {D : Ideal Y} {e : Y → CutFiber P} {ν : J → Cardinal.{u}}
-  {F B : J → Set (Point δ)} {z : J → Y → Cardinal.{u}} {s : ℕ → Y → Cardinal.{u}}
-  {e' : Y → CutFiber (HighContact k E a)}
 
 /-- The operator keeps a chosen compatible owner marginal exactly.
 For the original source law only the requested events and products
@@ -103,19 +76,16 @@ theorem ClubReservoir.small_source (w : ClubReservoir E P)
   exact ⟨_,hK.pushforward CutFiber.site,hπ,
     fun {_} H hj _ _ hF hB => w.schedules_over h hd q he hv hs hK hl hc H hj hF hB⟩
 
-end InfinitaryCombinatorics.PCF
+end
 
 /-!
-# Readings indexed by a small alphabet over a possibly large family of inner laws
+## Readings indexed by a small alphabet over a possibly large family of inner laws
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
+section
 
-variable {I X Z : Type u} {a : I → Cardinal.{u}} {b : Z → Cardinal.{u}}
-  {W : X → Ideal I} {K P : Ideal X} {U : Ideal I} {L : Ideal Z} {π : X → Z}
-  {τ σ : Cardinal.{u}}
+variable {I X Z : Type u} {a : I → Cardinal.{u}} {b : Z → Cardinal.{u}} {W : X → Ideal I}
+  {K P : Ideal X} {U : Ideal I} {L : Ideal Z} {π : X → Z} {τ σ : Cardinal.{u}}
 
 structure LabelQuotient (a : I → Cardinal.{u}) (K : Ideal X) (W : X → Ideal I)
     (π : X → Z) (b : Z → Cardinal.{u}) : Prop where
@@ -136,19 +106,9 @@ theorem LabelQuotient.proper (q : LabelQuotient a K W π b) (h : K.IsProper) :
   fun hs => h.not_eventually_of_forall_not (P := fun x => (W x).Small (fun _ => True))
     (fun x => (q.ultra x).1) hs
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Read the true value on an actual section with this label law
+## Read the true value on an actual section with this label law
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {I X Z : Type u} {a : I → Cardinal.{u}} {b : Z → Cardinal.{u}}
-  {W : X → Ideal I} {K P : Ideal X} {U : Ideal I} {L : Ideal Z} {π : X → Z}
-  {τ σ : Cardinal.{u}}
 
 theorem LabelQuotient.along (q : LabelQuotient a K W π b)
     (hK : K.IsUltrafilterDual) (f : LawSection (K.pushforward π) π)
@@ -168,19 +128,9 @@ theorem LabelQuotient.along (q : LabelQuotient a K W π b)
   exact fubini_tcf q.regular q.width (fun z => W (f.val z))
     (fun z => q.ultra (f.val z)) hr hL ht'
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# No width bound on the full outer ultrafilter
+## No width bound on the full outer ultrafilter
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {I X Z : Type u} {a : I → Cardinal.{u}} {b : Z → Cardinal.{u}}
-  {W : X → Ideal I} {K P : Ideal X} {U : Ideal I} {L : Ideal Z} {π : X → Z}
-  {τ σ : Cardinal.{u}}
 
 theorem LabelQuotient.sum_of_label (q : LabelQuotient a K W π b)
     (hK : K.IsUltrafilterDual) (ht : HasTrueCofinality (frame b (K.pushforward π)) (length τ)) :
@@ -205,19 +155,9 @@ theorem LabelQuotient.ultra_iff (q : LabelQuotient a K W π b) (hK : K.IsUltrafi
   obtain ⟨ν,_,hn⟩ := ultra_tcf_indexed q.labels (hK.pushforward π)
   exact ⟨fun ht => unique_tcf _ (q.sum_of_label hK hn) ht ▸ hn,q.sum_of_label hK⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Lift an arbitrary ultrafilter extension through a small projection
+## Lift an arbitrary ultrafilter extension through a small projection
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {I X Z : Type u} {a : I → Cardinal.{u}} {b : Z → Cardinal.{u}}
-  {W : X → Ideal I} {K P : Ideal X} {U : Ideal I} {L : Ideal Z} {π : X → Z}
-  {τ σ : Cardinal.{u}}
 
 theorem sum_of_points (K : Ideal X) (π : X → Z) :
     (K.fubini fun x => Ideal.excludePoint (π x)) = K.pushforward π := by
@@ -239,19 +179,9 @@ theorem projection_lift (hL : L.IsUltrafilterDual) (he : (K.pushforward π).Le L
 theorem fubini_above (hl : K.Le P) (W : X → Ideal I) : (K.fubini W).Le (P.fubini W) :=
   fun _ hs => hl _ hs
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Reflect true cofinality itself for every proper strengthening
+## Reflect true cofinality itself for every proper strengthening
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {I X Z : Type u} {a : I → Cardinal.{u}} {b : Z → Cardinal.{u}}
-  {W : X → Ideal I} {K P : Ideal X} {U : Ideal I} {L : Ideal Z} {π : X → Z}
-  {τ σ : Cardinal.{u}}
 
 theorem LabelQuotient.proper_iff (q : LabelQuotient a K W π b) (hK : K.IsProper) :
     HasTrueCofinality (frame a (K.fubini W)) (length τ) ↔
@@ -275,19 +205,9 @@ theorem LabelQuotient.local_iff (q : LabelQuotient a K W π b)
       HasTrueCofinality (frame b ((K.localize T).pushforward π)) (length τ) :=
   (q.extend (K.le_localize T)).proper_iff (by simpa using ht)
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# The complete ultrafilter spectrum and all relative rank thresholds
+## The complete ultrafilter spectrum and all relative rank thresholds
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {I X Z : Type u} {a : I → Cardinal.{u}} {b : Z → Cardinal.{u}}
-  {W : X → Ideal I} {K P : Ideal X} {U : Ideal I} {L : Ideal Z} {π : X → Z}
-  {τ σ : Cardinal.{u}}
 
 def ReadingSet (a : I → Cardinal.{u}) (K : Ideal I) : Set Cardinal.{u} :=
   {ν | ∃ U : Ideal I, U.IsUltrafilterDual ∧ K.Le U ∧ HasTrueCofinality (frame a U) (length ν)}
@@ -312,19 +232,9 @@ theorem LabelQuotient.below (q : LabelQuotient a K W π b) (T : X → Prop) (σ 
       ReadingSet b ((K.localize T).pushforward π) ⊆ Iio σ := by
   rw [q.at_slice T]
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Uniform upper bounds pass to the actual inner laws on a large set
+## Uniform upper bounds pass to the actual inner laws on a large set
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {I X Z : Type u} {a : I → Cardinal.{u}} {b : Z → Cardinal.{u}}
-  {W : X → Ideal I} {K P : Ideal X} {U : Ideal I} {L : Ideal Z} {π : X → Z}
-  {τ σ : Cardinal.{u}}
 
 theorem inner_upper (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i)
     (hu : ∀ x, (W x).IsUltrafilterDual) (h : ReadingSet a (K.fubini W) ⊆ Iic σ) :
@@ -337,19 +247,17 @@ theorem inner_upper (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i)
   exact P.eventually_mono (inner_le_sum_reading hr hp hu hP ht) fun _ hx _ hv =>
     (hx _ hv).trans hn
 
-end InfinitaryCombinatorics.PCF
+end
 
 /-!
-# All true readings of a positive row on the prescribed source ideal
+## All true readings of a positive row on the prescribed source ideal
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
+section
 
-variable {δ μ τ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {C E : Set (Point δ)} {V : Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {d a n : ℕ} {P : Point δ → Set (Ideal (Point δ))} {K : Ideal (CutFiber P)}
+variable {δ μ τ : Cardinal.{u}} {k : Point δ → Cardinal.{u}} {C E : Set (Point δ)}
+  {V : Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)} {d a n : ℕ}
+  {P : Point δ → Set (Ideal (Point δ))}
 
 theorem CutRowData.source_band (h : CutRowData k μ G C)
     (hd : δ.IsRegular) (hc : ∀ ξ < μ, ∃ i, ξ < k i)
@@ -376,20 +284,13 @@ theorem ClubReservoir.row_upper (w : ClubReservoir E P) (h : CutRowData k μ G C
   obtain ⟨m,hm,rfl⟩ := (h.source_band hd hc hn).2
   exact (finStep_strictMono μ).monotone (Nat.succ_le_succ hm)
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Common alphabet of actual positive row addresses and top finite labels
+## Common alphabet of actual positive row addresses and top finite labels
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
+section
 
-variable {δ μ τ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {C E : Set (Point δ)} {V : Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {d a n : ℕ} {P : Point δ → Set (Ideal (Point δ))} {K : Ideal (CutFiber P)}
-  {x : CutFiber P} {m : CutFiber P → ℕ}
+variable {x : CutFiber P} {m : CutFiber P → ℕ}
 
 abbrev AddressBook (δ : Cardinal.{u}) := (Point δ × ℕ) ⊕ ULift.{u} ℕ
 
@@ -419,20 +320,9 @@ theorem CutRowData.book_large (h : CutRowData k μ G C) (hd : δ.IsRegular)
   let i := (point_nonempty hd).some
   exact ((h.large i).trans (h.below i)).trans (lt_finStep_succ _ _)
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Each active score is a real address or a specified top label
+## Each active score is a real address or a specified top label
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {C E : Set (Point δ)} {V : Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {d a n : ℕ} {P : Point δ → Set (Ideal (Point δ))} {K : Ideal (CutFiber P)}
-  {x : CutFiber P} {m : CutFiber P → ℕ}
 
 def RowAddress (n : ℕ) (z : AddressBook δ) : Prop :=
   (∃ j, z = .inl (j,n)) ∨ ∃ r ≤ n, z = .inr (ULift.up r)
@@ -451,20 +341,9 @@ theorem TracePlateau.address (q : TracePlateau k μ G E d) (h : CutRowData k μ 
   obtain ⟨r,hr⟩ := mem_finStep_interval hh hu
   exact ⟨.inr (ULift.up r.val),Or.inr ⟨r.val,Nat.le_of_lt_succ r.isLt,rfl⟩,hr.symm⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Countably many tests on a fiber ideal use a single club
+## Countably many tests on a fiber ideal use a single club
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {C E : Set (Point δ)} {V : Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {d a n : ℕ} {P : Point δ → Set (Ideal (Point δ))} {K : Ideal (CutFiber P)}
-  {x : CutFiber P} {m : CutFiber P → ℕ}
 
 theorem cutFiberIdeal.list (P : Point δ → Set (Ideal (Point δ))) (hd : δ.IsRegular)
     (hu : ℵ₀ < δ) (R : ℕ → CutFiber P → Prop)
@@ -480,20 +359,9 @@ theorem cutFiberIdeal.list (P : Point δ → Set (Ideal (Point δ))) (hd : δ.Is
   refine ⟨_,IsClub.iInter (hco.trans_ne hu.ne') hω hD,fun x hx n => ?_⟩
   exact not_not.mp (hR n x (fiberRegion.mono (iInter_subset D n) hx))
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# One table works for all heights and all laws meeting one club
+## One table works for all heights and all laws meeting one club
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {C E : Set (Point δ)} {V : Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {d a n : ℕ} {P : Point δ → Set (Ideal (Point δ))} {K : Ideal (CutFiber P)}
-  {x : CutFiber P} {m : CutFiber P → ℕ}
 
 def AddressTable (k : Point δ → Cardinal.{u}) (μ : Cardinal.{u})
     (D : Set (Point δ)) (p : CutFiber P → ℕ → AddressBook δ) : Prop :=
@@ -520,21 +388,13 @@ theorem ClubReservoir.address_table (w : ClubReservoir E P)
   choose p hp using hs
   exact ⟨D,p,hD,fun x hx n => hp x n hx⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# The receiving base of a late local reading is beyond the whole finite block
+## The receiving base of a late local reading is beyond the whole finite block
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
+section
 
-variable {δ μ τ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {C E : Set (Point δ)} {V : Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {d a n : ℕ} {P : Point δ → Set (Ideal (Point δ))} {K : Ideal (CutFiber P)}
-  {x : CutFiber P} {m : CutFiber P → ℕ}
-  {D : Set (Point δ)} {p : CutFiber P → ℕ → AddressBook δ}
+variable {D : Set (Point δ)} {p : CutFiber P → ℕ → AddressBook δ}
   {p' : CutFiber (HighContact k E a) → ℕ → AddressBook δ}
 
 theorem AddressTable.late (q : AddressTable k μ D p') (h : CutRowData k μ G C)
@@ -554,22 +414,9 @@ theorem AddressTable.late (q : AddressTable k μ D p') (h : CutRowData k μ G C)
     exact ⟨j,hj,h.strict.lt_iff_lt.mp ((lt_omegaStep _).trans_le hb),hb⟩
   exact Or.inr hr
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# A single positive row, with the source on its original domain
+## A single positive row, with the source on its original domain
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {C E : Set (Point δ)} {V : Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {d a n : ℕ} {P : Point δ → Set (Ideal (Point δ))} {K : Ideal (CutFiber P)}
-  {x : CutFiber P} {m : CutFiber P → ℕ}
-  {D : Set (Point δ)} {p : CutFiber P → ℕ → AddressBook δ}
-  {p' : CutFiber (HighContact k E a) → ℕ → AddressBook δ}
 
 theorem AddressTable.fixed (q : AddressTable k μ D p) (hD : IsClub D)
     (w : ClubPressure E P) (h : CutRowData k μ G C) (hd : δ.IsRegular) (n : ℕ) :
@@ -581,22 +428,9 @@ theorem AddressTable.fixed (q : AddressTable k μ D p) (hD : IsClub D)
     h.book_regular,fun z => h.book_size.trans_lt (h.book_large hd z),
     fun x => (x.cut w).ultra,⟨D,hD,fun x hx hn => hn (q x hx n).2⟩⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Post-selected positive rows on a common input index
+## Post-selected positive rows on a common input index
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {C E : Set (Point δ)} {V : Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {d a n : ℕ} {P : Point δ → Set (Ideal (Point δ))} {K : Ideal (CutFiber P)}
-  {x : CutFiber P} {m : CutFiber P → ℕ}
-  {D : Set (Point δ)} {p : CutFiber P → ℕ → AddressBook δ}
-  {p' : CutFiber (HighContact k E a) → ℕ → AddressBook δ}
 
 def selectedRowLaw (m : CutFiber P → ℕ) (x : CutFiber P) : Ideal (Point δ × ℕ) :=
   x.law.pushforward (fun j => (j,m x + 1))
@@ -617,19 +451,20 @@ theorem AddressTable.moving (q : AddressTable k μ D p) (hD : IsClub D)
   exact (readout_tcf_iff (fun j => (j,m x + 1)) hr
     (fun t => (mk_ord_toType _).trans_lt (hp t)) (x.cut w).ultra _).mpr (q x hx (m x)).2
 
-end InfinitaryCombinatorics.PCF
+end
+
+end
+
+end
 
 /-!
-# A full law on a set of witnesses reads exactly the PCF of its label image
+## A full law on a set of witnesses reads exactly the PCF of its label image
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
+section
 
-variable {I X Z : Type u} {a : I → Cardinal.{u}} {b : Z → Cardinal.{u}}
-  {W : X → Ideal I} {K P : Ideal X} {U : Ideal I} {L : Ideal Z} {π : X → Z}
-  {τ σ : Cardinal.{u}}
+variable {I X Z : Type u} {a : I → Cardinal.{u}} {b : Z → Cardinal.{u}} {W : X → Ideal I}
+  {K P : Ideal X} {L : Ideal Z} {π : X → Z} {τ : Cardinal.{u}}
 
 theorem empty_image_iff (π : X → Z) (b : Z → Cardinal.{u}) :
     τ ∈ ReadingSet b ((Ideal.emptyOnly X).pushforward π) ↔ OnSupport b (range π) τ := by
@@ -653,19 +488,9 @@ theorem uniform_image (hr : ∀ i, (a i).IsRegular) (hp : ∀ i, #I < a i)
   rw [q.spectrum]
   exact empty_image_iff π b
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Inner laws can be replaced on a null set of sites
+## Inner laws can be replaced on a null set of sites
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {I X Z : Type u} {a : I → Cardinal.{u}} {b : Z → Cardinal.{u}}
-  {W : X → Ideal I} {K P : Ideal X} {U : Ideal I} {L : Ideal Z} {π : X → Z}
-  {τ σ : Cardinal.{u}}
 
 theorem fubini_ae_congr {W' : X → Ideal I} (he : K.Eventually fun x => W x = W' x) :
     K.fubini W = K.fubini W' := by
@@ -687,20 +512,16 @@ theorem fixedHeight_pos {m : X → ℕ} {n : ℕ} {S : X → Prop}
   exact ⟨P,⟨hP,Ideal.le_trans (K.le_localize T) hp,n,
     P.eventually_mono he fun _ ht => ht.2⟩,P.eventually_mono he fun _ ht => ht.1⟩
 
-end InfinitaryCombinatorics.PCF
+end
 
 /-!
-# The full intersection of the fixed-height laws on the outer fiber domain
+## The full intersection of the fixed-height laws on the outer fiber domain
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
+section
 
-variable {δ μ τ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {C E : Set (Point δ)} {V : Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {d a n : ℕ} {P : Point δ → Set (Ideal (Point δ))} {K : Ideal (CutFiber P)}
-  {x : CutFiber P} {m : CutFiber P → ℕ}
+variable {δ : Cardinal.{u}} {n : ℕ} {P : Point δ → Set (Ideal (Point δ))} {x : CutFiber P}
+  {m : CutFiber P → ℕ}
 
 theorem cutFiberIdeal.by_height (P : Point δ → Set (Ideal (Point δ)))
     (hd : δ.IsRegular) (hu : ℵ₀ < δ) (m : CutFiber P → ℕ) :
@@ -720,5 +541,7 @@ theorem cutFiberIdeal.by_height (P : Point δ → Set (Ideal (Point δ)))
     exact ⟨D,hD,fun x hx hs => h x hx (m x) ⟨hs,rfl⟩⟩
   intro hs
   exact (Ideal.emptyOnly _).eventually_of_forall fun U => U.property.2.1 _ hs
+
+end
 
 end InfinitaryCombinatorics.PCF

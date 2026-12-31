@@ -12,11 +12,11 @@ namespace InfinitaryCombinatorics.PCF
 open Cardinal Set PcfProject
 universe u v
 
-section TerminalGap
+variable {δ μ τ ν : Cardinal.{u}}
 
-variable {δ μ τ ν : Cardinal.{u}} {k a : Point δ → Cardinal.{u}}
-  {i q : Point δ} {C X T Y : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ)}
+section
+
+section TerminalGap
 
 theorem omegaStep_monotone : Monotone (omegaStep : Cardinal.{u} → Cardinal.{u}) := by
   intro α β h
@@ -27,20 +27,17 @@ end TerminalGap
 
 section OmegaSquareCut
 
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i : Point δ} {C X : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)}
-
 /-- Supremum of the finite iterates of the ω-successor block. -/
 noncomputable def omegaSquareStep (χ : Cardinal.{u}) : Cardinal.{u} :=
   ⨆ n : ℕ, omegaStep^[n] χ
 
 end OmegaSquareCut
 
+end
+
 section SquareBlocks
 
-variable {δ μ τ ν θ χ ξ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i : Point δ} {C : Set (Point δ)} {U : Ideal (Point δ)}
+variable {χ : Cardinal.{u}}
 
 theorem le_iterate_omegaStep (χ : Cardinal.{u}) (n : ℕ) :
     χ ≤ omegaStep^[n] χ := by
@@ -61,13 +58,13 @@ theorem regular_below_square (ht : τ.IsRegular) (hω : ℵ₀ < τ)
 
 end SquareBlocks
 
-section StationRowLadder
+section
 
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j t : Point δ} {E Q T X C : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {n m : ℕ} {e : ℕ → Point δ} {M : ℕ → Point δ → Prop} {v : ℕ → Point δ → ℕ}
-  {β c : ℕ → Cardinal.{u}} {s : ℕ → ℕ} {L : Set ℕ} {J : Type v}
+variable {k : Point δ → Cardinal.{u}} {i j t : Point δ} {X C : Set (Point δ)}
+  {U : Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)} {n m : ℕ} {e : ℕ → Point δ}
+  {M : ℕ → Point δ → Prop} {v : ℕ → Point δ → ℕ} {β c : ℕ → Cardinal.{u}} {J : Type v}
+
+section StationRowLadder
 
 /-- All functions and laws remain on the original index domain. M can
 include countably many separate requirements on the chosen ladder. -/
@@ -100,12 +97,6 @@ theorem StationRowLadder.read (p : StationRowLadder k X i M v e c)
 end StationRowLadder
 
 section PrescribedStation
-
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j t : Point δ} {E Q T X C : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {n m : ℕ} {e : ℕ → Point δ} {M : ℕ → Point δ → Prop} {v : ℕ → Point δ → ℕ}
-  {β c : ℕ → Cardinal.{u}} {s : ℕ → ℕ} {L : Set ℕ} {J : Type v}
 
 theorem CutLaw.prescribed_station (hU : CutLaw X i U) (h : CutRowData k μ G C)
     (hi : Order.cof (Iio i) = ℵ₀) (hM : ∀ n, U.Eventually (M n))
@@ -144,12 +135,6 @@ end PrescribedStation
 
 section StationReadingCap
 
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j t : Point δ} {E Q T X C : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {n m : ℕ} {e : ℕ → Point δ} {M : ℕ → Point δ → Prop} {v : ℕ → Point δ → ℕ}
-  {β c : ℕ → Cardinal.{u}} {s : ℕ → ℕ} {L : Set ℕ} {J : Type v}
-
 /-- Every selected coordinate is bounded above by its actual value on U;
 the specified countable sets of strictly lower values are all avoided. -/
 theorem CutLaw.station_cap (hU : CutLaw X i U) (h : CutRowData k μ G C)
@@ -183,12 +168,11 @@ theorem CutLaw.station_cap (hU : CutLaw X i U) (h : CutRowData k μ G C)
 
 end StationReadingCap
 
+end
+
 section SquareLabelCode
 
-variable {δ μ τ ν κ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j t : Point δ} {A C E S : Set (Point δ)} {U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {n m : ℕ}
-  {w : Point κ → Point δ} {T : Set (Point κ)} {L : Cardinal.{u}}
+variable {n m : ℕ} {L : Cardinal.{u}}
 
 /-- No regular above the base and at most its ω² step is left out. -/
 noncomputable def squareCode (L : Cardinal.{u}) (n : ℕ) : Cardinal.{u} :=
@@ -212,13 +196,13 @@ theorem squareCode_of_regular (h : ℵ₀ ≤ L) (hr : τ.IsRegular)
 
 end SquareLabelCode
 
-section CutProductGap
+section
 
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j t : Point δ} {E Q T X C : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {n m : ℕ} {e : ℕ → Point δ} {M : ℕ → Point δ → Prop} {v : ℕ → Point δ → ℕ}
-  {β c : ℕ → Cardinal.{u}} {s : ℕ → ℕ} {L : Set ℕ} {A : Set (Point δ)}
+variable {k : Point δ → Cardinal.{u}} {i j t : Point δ} {X C : Set (Point δ)}
+  {U : Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)} {n m : ℕ} {e : ℕ → Point δ}
+  {M : ℕ → Point δ → Prop} {v : ℕ → Point δ → ℕ} {c : ℕ → Cardinal.{u}}
+
+section CutProductGap
 
 theorem CutLaw.gap_of_above (hU : CutLaw X i U) (h : CutRowData k μ G C)
     (ht : HasTrueCofinality (frame (horizontalRow k 0) U) (length τ))
@@ -252,12 +236,6 @@ theorem CutRowData.below_at_gap (h : CutRowData k μ G C) (hs : (k i).IsSingular
 end CutProductGap
 
 section LadderOrdinaryValue
-
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j t : Point δ} {E Q T X C : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {n m : ℕ} {e : ℕ → Point δ} {M : ℕ → Point δ → Prop} {v : ℕ → Point δ → ℕ}
-  {β c : ℕ → Cardinal.{u}} {s : ℕ → ℕ} {L : Set ℕ} {A : Set (Point δ)}
 
 /-- The upper bound on the factors is needed only along the
 ladder. Restrict to its range before applying the representation
@@ -301,5 +279,7 @@ theorem StationRowLadder.represented (p : StationRowLadder k X i M v e c)
     hrep.le_pp.trans_eq (ppGammaStrict_cof hs)⟩
 
 end LadderOrdinaryValue
+
+end
 
 end InfinitaryCombinatorics.PCF

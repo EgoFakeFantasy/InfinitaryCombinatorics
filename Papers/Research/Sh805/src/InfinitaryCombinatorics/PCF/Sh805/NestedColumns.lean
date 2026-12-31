@@ -10,14 +10,11 @@ namespace InfinitaryCombinatorics.PCF
 open Cardinal Set PcfProject
 universe u
 
-section NestedTerminalTrace
+variable {δ μ τ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
+  {G : Cardinal.{u} → Set (Point δ × ℕ)} {C E D T S : Set (Point δ)} {U V : Ideal (Point δ)}
+  {i j : Point δ} {d a n : ℕ} {hd : δ.IsRegular} {hu : ℵ₀ < δ}
 
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {C E D T S : Set (Point δ)}
-  {U V J : Ideal (Point δ)} {P : Point δ → Set (Ideal (Point δ))}
-  {i j : Point δ} {d a b n : ℕ} {hd : δ.IsRegular} {hu : ℵ₀ < δ}
-  {K : Ideal (CutFiber P)} {x : CutFiber P}
-  {L : Type u} {c : Point δ → L} {R : Set (Point δ) → Set (Point δ)}
+section NestedTerminalTrace
 
 structure NestedTrace (k : Point δ → Cardinal.{u}) (μ : Cardinal.{u})
     (G : Cardinal.{u} → Set (Point δ × ℕ)) (E : Set (Point δ))
@@ -40,13 +37,6 @@ theorem CutRowData.omission_front (h : CutRowData k μ G C)
 end NestedTerminalTrace
 
 section ColorNestedTrace
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {C E D T S : Set (Point δ)}
-  {U V J : Ideal (Point δ)} {P : Point δ → Set (Ideal (Point δ))}
-  {i j : Point δ} {d a b n : ℕ} {hd : δ.IsRegular} {hu : ℵ₀ < δ}
-  {K : Ideal (CutFiber P)} {x : CutFiber P}
-  {L : Type u} {c : Point δ → L} {R : Set (Point δ) → Set (Point δ)}
 
 theorem FiniteRowClub.nested_of_color (hf : FiniteRowClub k μ)
     (h : CutRowData k μ G C) (hd : δ.IsRegular) (hu : ℵ₀ < δ)
@@ -83,13 +73,6 @@ end ColorNestedTrace
 
 section NestedTraceMaximum
 
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {C E D T S : Set (Point δ)}
-  {U V J : Ideal (Point δ)} {P : Point δ → Set (Ideal (Point δ))}
-  {i j : Point δ} {d a b n : ℕ} {hd : δ.IsRegular} {hu : ℵ₀ < δ}
-  {K : Ideal (CutFiber P)} {x : CutFiber P}
-  {L : Type u} {c : Point δ → L} {R : Set (Point δ) → Set (Point δ)}
-
 theorem NestedTrace.capture (w : NestedTrace k μ G E d)
     (h : CutRowData k μ G C) (u : CutLaw E i U)
     (ht : HasTrueCofinality (frame (horizontalRow k 0) U) (length τ)) :
@@ -121,16 +104,11 @@ theorem NestedTrace.nominal (w : NestedTrace k μ G E d)
 
 end NestedTraceMaximum
 
-section NestedTraceColumn
+section
 
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {C E D T S : Set (Point δ)}
-  {U V J : Ideal (Point δ)} {P : Point δ → Set (Ideal (Point δ))}
-  {i j : Point δ} {d a b n : ℕ} {hd : δ.IsRegular} {hu : ℵ₀ < δ}
-  {K : Ideal (CutFiber P)} {x : CutFiber P}
-  {L : Type u} {c : Point δ → L} {R : Set (Point δ) → Set (Point δ)}
-  {V₁ V₂ : Point δ → Ideal (Point δ)} {p q : Point δ → Cardinal.{u}}
-  {H F : Set (Point δ)} {A : Point δ → Cardinal.{u}}
+variable {V₁ : Point δ → Ideal (Point δ)} {p : Point δ → Cardinal.{u}}
+
+section NestedTraceColumn
 
 structure TraceColumn (k : Point δ → Cardinal.{u}) (E : Set (Point δ))
     (V : Point δ → Ideal (Point δ)) (p : Point δ → Cardinal.{u}) : Prop where
@@ -168,15 +146,6 @@ end NestedTraceColumn
 
 section NestedTraceReadings
 
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {C E D T S : Set (Point δ)}
-  {U V J : Ideal (Point δ)} {P : Point δ → Set (Ideal (Point δ))}
-  {i j : Point δ} {d a b n : ℕ} {hd : δ.IsRegular} {hu : ℵ₀ < δ}
-  {K : Ideal (CutFiber P)} {x : CutFiber P}
-  {L : Type u} {c : Point δ → L} {R : Set (Point δ) → Set (Point δ)}
-  {V₁ V₂ : Point δ → Ideal (Point δ)} {p q : Point δ → Cardinal.{u}}
-  {H F : Set (Point δ)} {A : Point δ → Cardinal.{u}}
-
 theorem TraceColumn.read (z : TraceColumn k E V₁ p)
     (w : NestedTrace k μ G E d) (h : CutRowData k μ G C) (u : CutLaw E i U) :
     HasTrueCofinality (frame (horizontalRow k 0) U) (length (p i)) := by
@@ -205,5 +174,7 @@ theorem TraceColumn.join (z : TraceColumn k E V₁ p)
     fun j hj => (z.active j hj.1.1).finalSeg _ hj.2
 
 end NestedTraceReadings
+
+end
 
 end InfinitaryCombinatorics.PCF

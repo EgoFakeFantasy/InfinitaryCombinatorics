@@ -15,8 +15,15 @@ extension. No value of a bounded-ideal row product is assumed.
 namespace InfinitaryCombinatorics.PCF
 open Cardinal Set PcfProject
 universe u v
-variable {I : Type u} {X : Type v} {a k : I → Cardinal.{u}} {τ : Cardinal.{u}}
-  {U : Ideal I} {q : I → ℕ → X} {H : I → Set ℕ}
+
+variable {I : Type u}
+
+section
+
+variable {X : Type v} {a k : I → Cardinal.{u}} {τ : Cardinal.{u}} {U : Ideal I}
+  {q : I → ℕ → X} {H : I → Set ℕ}
+
+section
 
 /-- Fréchet along the surviving levels at each site, then the given
 outer ideal; the coordinates are the *values* of the prescribed map. -/
@@ -84,22 +91,26 @@ theorem rowTail_tcf (hk : ∀ i, ℵ₀ ≤ k i) (hp : ∀ i, #I < k i)
   rintro i ⟨m,hm⟩
   exact ⟨m,fun n hn _ => (hm n hn).1⟩
 
-end InfinitaryCombinatorics.PCF
+end
+
+end
 
 /-!
-# One finite list per level, all horizontal ultrafilters
+## One finite list per level, all horizontal ultrafilters
 
 The choice of replacement columns depends only on the prescribed club,
 top label and generator system, not on the horizontal ultrafilter or on
 the thinning at each site.
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-variable {I : Type u} {k : I → Cardinal.{u}} {τ μ : Cardinal.{u}}
-  {C : Set I} {B : Cardinal.{u} → Set (I × ℕ)}
-  {F : ℕ → Set I} {p : I → ℕ → I} {U : Ideal I}
+section
+
+variable {k : I → Cardinal.{u}} {τ : Cardinal.{u}}
+
+section
+
+variable {μ : Cardinal.{u}} {C : Set I} {B : Cardinal.{u} → Set (I × ℕ)} {F : ℕ → Set I}
+  {p : I → ℕ → I} {U : Ideal I}
 
 /-- Every replacement is taken at the very same finite successor
 height as its source. -/
@@ -192,21 +203,19 @@ theorem FinitePacketMap.tcf (h : FinitePacketMap k C τ B F p)
   rintro i ⟨m,hm⟩
   exact ⟨m,fun n hn => (hm n hn).2⟩
 
-end InfinitaryCombinatorics.PCF
+end
 
 /-!
-# Recovering the original horizontal cofinality after column choices
+## Recovering the original horizontal cofinality after column choices
 
 The ideal at a site can vary with the site. No reversal of the order
 of the two ideal quantifiers is made here.
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-variable {I : Type u} {k : I → Cardinal.{u}} {τ : Cardinal.{u}}
-  {C : Set I} {B : Cardinal.{u} → Set (I × ℕ)}
-  {F : ℕ → Set I} {p : I → ℕ → I} {U : Ideal I}
+section
+
+variable {C : Set I} {B : Cardinal.{u} → Set (I × ℕ)} {F : ℕ → Set I} {p : I → ℕ → I}
+  {U : Ideal I}
 
 /-- Choose any free ultrafilter separately at every site. Compute the
 true cofinality of the selected vertical product (in its original
@@ -275,10 +284,10 @@ theorem FinitePacketMap.interchange (h : FinitePacketMap k C τ B F p)
   have hx : ν = τ := unique_tcf _ (fubini_tcf hr hi V hv hs hu htν) hf
   exact hx ▸ htν
 
-end InfinitaryCombinatorics.PCF
+end
 
 /-!
-# A cut robust under common thinnings of the heights
+## A cut robust under common thinnings of the heights
 
 First minimise the bound for which *every* cofinal thinning of one
 set of levels returns cofinally often below the bound at almost all
@@ -286,11 +295,9 @@ sites. Quantification over the thinnings precedes the horizontal
 ultrafilter quantifier. Reversing these two would require a new argument.
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-variable {I : Type u} {k : I → Cardinal.{u}} {τ χ : Cardinal.{u}}
-  {C : Set I} {B : Cardinal.{u} → Set (I × ℕ)} {F : ℕ → Set I}
+section
+
+variable {χ : Cardinal.{u}} {C : Set I} {B : Cardinal.{u} → Set (I × ℕ)} {F : ℕ → Set I}
   {p : I → ℕ → I} {U : Ideal I} {R : Set ℕ}
 
 /-- A fixed upper cut which almost every site revisits cofinally
@@ -399,22 +406,13 @@ theorem FinitePacketMap.recurrent (h : FinitePacketMap k C τ B F p)
   obtain ⟨n,⟨hn,hlo⟩,hln⟩ := hi (max m z)
   exact ⟨n,⟨hT hn,hm _ (max_le_iff.mp hln).1 hn,hlo⟩,(max_le_iff.mp hln).2⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Simultaneous lower cuts on a single sequence of levels
+## Simultaneous lower cuts on a single sequence of levels
 
 The diagonal thinning uses only the countability of the actual packet
 support. The horizontal ideal is unchanged and is not assumed to be
 countably complete.
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-variable {I : Type u} {k : I → Cardinal.{u}} {τ χ : Cardinal.{u}}
-  {C : Set I} {B : Cardinal.{u} → Set (I × ℕ)} {F : ℕ → Set I}
-  {p : I → ℕ → I} {U : Ideal I} {R : Set ℕ}
 
 /-- Simultaneously meet countably many dense demands modulo bounded
 sets of levels. No closure of a demand under thinning is required. -/
@@ -496,21 +494,24 @@ theorem UniformPacketCut.limit (h : UniformPacketCut k p U R χ)
   rintro i ⟨m,hm⟩
   exact ⟨m,fun n hn hv => hm n hn (hs hv.1)⟩
 
-end InfinitaryCombinatorics.PCF
+end
+
+end
 
 /-!
-# A countable cut seen by the prescribed horizontal ultrafilter
+## A countable cut seen by the prescribed horizontal ultrafilter
 
 We obtain a statement in the order of the *original base indices*.
 The single packet map is fixed even before choosing that ultrafilter.
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-variable {I : Type u} [LinearOrder I] {k : I → Cardinal.{u}} {τ : Cardinal.{u}}
-  {C : Set I} {B : Cardinal.{u} → Set (I × ℕ)} {F : ℕ → Set I}
-  {p : I → ℕ → I} {U : Ideal I} {R : Set ℕ} {t : I}
+section
+
+variable [LinearOrder I] {k : I → Cardinal.{u}} {τ : Cardinal.{u}} {C : Set I}
+  {B : Cardinal.{u} → Set (I × ℕ)} {F : ℕ → Set I} {p : I → ℕ → I} {U : Ideal I} {R : Set ℕ}
+  {t : I}
+
+section
 
 /-- The cut simultaneously bounds the original sites, is approached
 by their finite replacements from below, and is revisited after every
@@ -602,5 +603,9 @@ theorem FiniteRowClub.prescribed_packet_of_failure (hf : FiniteRowClub b μ)
   exact ⟨R,t,hR,hcut,htlim,(hc.cof_eq_at hg htlim).symm.trans (hR.cof hm.finite h0 hp').2,
     hrep.1,hrep.2.1,hrep.le_pp.trans_eq (ppGammaStrict_cof hrep.1),
     hcut.sites hm hR h0 hp' hg hw hB hu' hE' ht' hb⟩
+
+end
+
+end
 
 end InfinitaryCombinatorics.PCF

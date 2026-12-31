@@ -9,11 +9,10 @@ namespace InfinitaryCombinatorics.PCF
 open Cardinal Set PcfProject
 universe u
 
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j t : Point δ} {E Q T X C : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {n m : ℕ} {e : ℕ → Point δ} {M : ℕ → Point δ → Prop} {v : ℕ → Point δ → ℕ}
-  {β c : ℕ → Cardinal.{u}} {s : ℕ → ℕ} {L : Set ℕ} {A : Set (Point δ)}
+variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}} {i j : Point δ}
+  {E X C : Set (Point δ)} {U : Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
+  {n : ℕ} {e : ℕ → Point δ} {M : ℕ → Point δ → Prop} {β c : ℕ → Cardinal.{u}}
+  {A : Set (Point δ)}
 
 theorem SquareReadings.exact_at (hr : SquareReadings μ β c)
     (hl : β n ≤ omegaSquareStep μ) : c n = β n :=
@@ -23,21 +22,9 @@ theorem SquareReadings.high_at (hr : SquareReadings μ β c)
     (hl : omegaSquareStep μ < β n) : omegaSquareStep μ < c n :=
   (hr n).2.elim (fun he => hl.trans_eq he.symm) id
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Realize every low missing reading exactly, or witness a strict square jump
+## Realize every low missing reading exactly, or witness a strict square jump
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j t : Point δ} {E Q T X C : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {n m : ℕ} {e : ℕ → Point δ} {M : ℕ → Point δ → Prop} {v : ℕ → Point δ → ℕ}
-  {β c : ℕ → Cardinal.{u}} {s : ℕ → ℕ} {L : Set ℕ} {A : Set (Point δ)}
 
 theorem SquareTall.certificate (hs : SquareTall k X i) (h : CutRowData k μ G C)
     (hi : Order.cof (Iio i) = ℵ₀) :
@@ -60,21 +47,9 @@ theorem CutLaw.exact_defect (hU : CutLaw X i U) (h : CutRowData k μ G C)
   obtain ⟨ν,hν,he,hcert⟩ := hU.square_terminal h hi ht.value hg
   exact (he.resolve_right fun hx => hx.not_ge (hν.trans hle)) ▸ hcert
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# All sufficiently late positive rows on a single higher ladder
+## All sufficiently late positive rows on a single higher ladder
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j t : Point δ} {E Q T X C : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {n m : ℕ} {e : ℕ → Point δ} {M : ℕ → Point δ → Prop} {v : ℕ → Point δ → ℕ}
-  {β c : ℕ → Cardinal.{u}} {s : ℕ → ℕ} {L : Set ℕ} {A : Set (Point δ)}
 
 structure SquareAboveLadder (k : Point δ → Cardinal.{u}) (C : Set (Point δ))
     (i : Point δ) (τ : Cardinal.{u}) (a : ℕ) (e : ℕ → Point δ)
@@ -115,21 +90,9 @@ theorem CutLaw.square_above_ladder (hU : CutLaw C i U) (h : CutRowData k μ G C)
   subst c
   exact ⟨a,e,β,⟨p,hσ,hle,fun n => ⟨hq n,hq' n⟩,hrep⟩,ht'⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# A pair of ordinary-width witnesses at a single low defective cut
+## A pair of ordinary-width witnesses at a single low defective cut
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j t : Point δ} {E Q T X C : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {n m : ℕ} {e : ℕ → Point δ} {M : ℕ → Point δ → Prop} {v : ℕ → Point δ → ℕ}
-  {β c : ℕ → Cardinal.{u}} {s : ℕ → ℕ} {L : Set ℕ} {A : Set (Point δ)}
 
 def SquareCompanion (k : Point δ → Cardinal.{u}) (μ : Cardinal.{u}) (C : Set (Point δ))
     (i : Point δ) (τ : Cardinal.{u}) : Prop :=
@@ -157,21 +120,9 @@ theorem TerraceReflection.square_companion {D : Set (Point δ)}
   obtain ⟨a,e,c,p,_⟩ := hW.square_above_ladder h hi hg hl hw
   exact hn ⟨a,e,c,p⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Applying the same-cut alternative within an arbitrary original club
+## Applying the same-cut alternative within an arbitrary original club
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j t : Point δ} {E Q T X C : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {n m : ℕ} {e : ℕ → Point δ} {M : ℕ → Point δ → Prop} {v : ℕ → Point δ → ℕ}
-  {β c : ℕ → Cardinal.{u}} {s : ℕ → ℕ} {L : Set ℕ} {A : Set (Point δ)}
 
 theorem FiniteRowClub.square_local_failure (hf : FiniteRowClub k μ)
     (hm : μ.IsSingular) (hd : δ.IsRegular) (hu : ℵ₀ < δ)
@@ -199,21 +150,9 @@ theorem FiniteRowClub.square_local_failure (hf : FiniteRowClub k μ)
   have hiD := strictLimitPoints_subset_of_dirSupClosed hD.dirSupClosed hV.strict_limit
   exact ⟨hi,ha i hia,τ,hr.square_companion h hDC hi hiD (ha i hia) hV ht⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Ordinary pseudopower certificates for the two countable-cofinality branches
+## Ordinary pseudopower certificates for the two countable-cofinality branches
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j t : Point δ} {E Q T X C : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {n m : ℕ} {e : ℕ → Point δ} {M : ℕ → Point δ → Prop} {v : ℕ → Point δ → ℕ}
-  {β c : ℕ → Cardinal.{u}} {s : ℕ → ℕ} {L : Set ℕ} {A : Set (Point δ)}
 
 /-- If the desired transfer fails, every initial club admits
 one good positive-row club witnessing one of these alternatives.

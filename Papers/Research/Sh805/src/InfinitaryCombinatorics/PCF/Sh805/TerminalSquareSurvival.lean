@@ -8,10 +8,9 @@ namespace InfinitaryCombinatorics.PCF
 open Cardinal Set PcfProject
 universe u
 
-variable {δ μ τ ν κ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j t : Point δ} {A C E S : Set (Point δ)} {U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {n m : ℕ}
-  {w : Point κ → Point δ} {T : Set (Point κ)} {L : Cardinal.{u}}
+variable {δ μ τ ν κ : Cardinal.{u}} {k : Point δ → Cardinal.{u}} {i j t : Point δ}
+  {A C E S : Set (Point δ)} {U : Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
+  {n m : ℕ} {w : Point κ → Point δ} {T : Set (Point κ)} {L : Cardinal.{u}}
 
 theorem squareCode_regular (h : ℵ₀ ≤ L) (n : ℕ) : (squareCode L n).IsRegular :=
   finStep_regular (h.trans (le_iterate_omegaStep _ _)) _
@@ -38,20 +37,9 @@ theorem squareCode_below (h : ℵ₀ ≤ L) (hl : L < μ) (hs : μ.IsSingular)
       exact hu.ne' hc
   exact finStep_lt (hx _) hs _
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# One auxiliary array protecting every possible inner square label
+## One auxiliary array protecting every possible inner square label
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν κ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j t : Point δ} {A C E S : Set (Point δ)} {U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {n m : ℕ}
-  {w : Point κ → Point δ} {T : Set (Point κ)} {L : Cardinal.{u}}
 
 /-- Slot zero is the original terminal product. Positive slots are
 auxiliary coordinates, not the original positive input rows. -/
@@ -90,20 +78,9 @@ theorem squareSample_hit (h : ∀ j, ℵ₀ ≤ k j) (hp : ∀ j, #(Point δ) < 
   have hg := (hG.generates τ).comap (fun j => (j,0)) (squareSample_regular h) hp'
   exact (hu.small_or_compl_small _).resolve_left (ultra_generator hr hp' hg hu ht)
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Finite protection on an original terminal tail, not just a selected support
+## Finite protection on an original terminal tail, not just a selected support
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν κ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j t : Point δ} {A C E S : Set (Point δ)} {U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {n m : ℕ}
-  {w : Point κ → Point δ} {T : Set (Point κ)} {L : Cardinal.{u}}
 
 theorem squareTailCover (hu : ℵ₀ < δ) (hk : ∀ j, δ < k j) (hg : StrictMono k)
     (hc : ContinuousBelow k) (hG : JechSystem (squareSample k) G)
@@ -137,20 +114,9 @@ theorem squareTailCover (hu : ℵ₀ < δ) (hk : ∀ j, δ < k j) (hg : StrictMo
   obtain ⟨n,hn,hn'⟩ := not_not.mp (hcover j ⟨hj,hj'⟩ hx)
   exact ⟨n.down,Nat.lt_succ_of_le (Finset.le_sup (f := ULift.down) hn),hn'⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Press down a genuine cutoff, then fix a finite menu on one stationary subset
+## Press down a genuine cutoff, then fix a finite menu on one stationary subset
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν κ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j t : Point δ} {A C E S : Set (Point δ)} {U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {n m : ℕ}
-  {w : Point κ → Point δ} {T : Set (Point κ)} {L : Cardinal.{u}}
 
 theorem ContinuousCut.squareMenu (hw : ContinuousCut w i) (hr : κ.IsRegular)
     (hh : ℵ₀ < κ) (hu : ℵ₀ < δ) (hk : ∀ j, δ < k j) (hg : StrictMono k)
@@ -192,20 +158,9 @@ theorem ContinuousCut.squareMenu (hw : ContinuousCut w i) (hr : κ.IsRegular)
   rw [← show f x = a from ha (hR hx),← show g x = N from he hx]
   exact hg' x (hs' (hR hx))
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# A normal-height witness captures one entire inner generator on stationary many cuts
+## A normal-height witness captures one entire inner generator on stationary many cuts
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν κ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j t : Point δ} {A C E S : Set (Point δ)} {U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {n m : ℕ}
-  {w : Point κ → Point δ} {T : Set (Point κ)} {L : Cardinal.{u}}
 
 theorem ContinuousCut.squareCapture (hw : ContinuousCut w i)
     (hr : κ.IsRegular) (hh : ℵ₀ < κ) (hκ : κ = Order.cof (Iio i))
@@ -243,20 +198,9 @@ theorem ContinuousCut.squareCapture (hw : ContinuousCut w i)
   exact (hW.small_iff_not_eventually _).mp
     (hns _ ((nonstationary_iff_not_stationary _).mpr hn)) (W.eventually_and ht ha)
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Capture finitely many coded generators on one common stationary subtrace
+## Capture finitely many coded generators on one common stationary subtrace
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν κ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j t : Point δ} {A C E S : Set (Point δ)} {U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {n m : ℕ}
-  {w : Point κ → Point δ} {T : Set (Point κ)} {L : Cardinal.{u}}
 
 /-- Select a new stationary subset for the next code. No
 intersection of independently produced stationary sets occurs. -/
@@ -280,20 +224,9 @@ theorem ContinuousCut.squareFinite (hw : ContinuousCut w i)
     obtain ⟨σ,hσ,hm⟩ := ha n hlt
     exact ⟨σ,hσ,fun x ht => hm x (hR' ht)⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Actual high terminal readings preclude reflection of all low cuts on the same trace
+## Actual high terminal readings preclude reflection of all low cuts on the same trace
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν κ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j t : Point δ} {A C E S : Set (Point δ)} {U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {n m : ℕ}
-  {w : Point κ → Point δ} {T : Set (Point κ)} {L : Cardinal.{u}}
 
 /-- No tower, uniqueness or marked-branch assumption. A single
 true high value at the upper cut is enough. -/
@@ -334,20 +267,9 @@ theorem SquareTall.local_club (h : SquareTall k C i)
     ((readout_tcf_iff z (squareSample_regular h₀) hp' hU.ultra τ).mpr ht) he
   exact hgt.not_ge (hle.trans (hv n (Finset.mem_range.mp hn)))
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Stationarily many actual high laws can be placed at countable cofinality
+## Stationarily many actual high laws can be placed at countable cofinality
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν κ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j t : Point δ} {A C E S : Set (Point δ)} {U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {n m : ℕ}
-  {w : Point κ → Point δ} {T : Set (Point κ)} {L : Cardinal.{u}}
 
 theorem stationary_countable_square (hd : δ.IsRegular) (hu : ℵ₀ < δ)
     (hk : ∀ j, δ < k j) (hg : StrictMono k) (hc : ContinuousBelow k)
@@ -370,20 +292,9 @@ theorem SquareTall.monotone (h : SquareTall k C i) (hs : C ⊆ E) : SquareTall k
   obtain ⟨τ,hτ,hU⟩ := h
   exact ⟨τ,hτ,hU.mono hs⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# At countable cofinality: a high terminal law or a low actual missing value
+## At countable cofinality: a high terminal law or a low actual missing value
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν κ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j t : Point δ} {A C E S : Set (Point δ)} {U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {n m : ℕ}
-  {w : Point κ → Point δ} {T : Set (Point κ)} {L : Cardinal.{u}}
 
 /-- An alternative on the very same club. The tall law may have a
 legal address. In the other case the cap applies to *all* terminal

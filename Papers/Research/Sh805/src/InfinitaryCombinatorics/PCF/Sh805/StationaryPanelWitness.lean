@@ -8,8 +8,10 @@ namespace InfinitaryCombinatorics.PCF
 open Cardinal Set PcfProject
 universe u
 
-variable {I : Type u} {J : Type*} {𝒜 : Set (Ideal I)} {𝒰 : Ideal I}
-  {Q : J → I → Prop} {G : J → Set (Ideal I)}
+section
+
+variable {I : Type u} {J : Type*} {𝒜 : Set (Ideal I)} {𝒰 : Ideal I} {Q : J → I → Prop}
+  {G : J → Set (Ideal I)}
 
 theorem LawCluster.enlarge (h : LawCluster 𝒜 𝒰)
     {𝒟 : Set (Ideal I)} (hd : 𝒜 ⊆ 𝒟) : LawCluster 𝒟 𝒰 :=
@@ -36,18 +38,10 @@ theorem law_cluster_of_directed (hn : Nonempty J)
   obtain ⟨W,hW,hle⟩ := exists_ultrafilterDual_ideal_extending _ hp
   exact ⟨W,fun j => ⟨hW,fun A hA => hle A ⟨j,hA⟩⟩⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# A minimal simultaneous profile for any family of tests
+## A minimal simultaneous profile for any family of tests
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {I : Type u} {J : Type*} {𝒜 : Set (Ideal I)} {𝒰 : Ideal I}
-  {Q : J → I → Prop} {G : J → Set (Ideal I)}
 /-- Rejection of a test, expressed using the dual ideal. -/
 def RejectedBy (Q : J → I → Prop) (𝒰 : Ideal I) : Set J :=
   {j | 𝒰.Small (Q j)}
@@ -83,27 +77,21 @@ theorem exists_maximal_rejection (Q : J → I → Prop) (hne : 𝒜.Nonempty)
   exact ⟨W,hw,fun V hv hV =>
     (hT.2 (show RejectedBy Q V ∈ P from ⟨V,hv,Subset.rfl⟩) (hW.trans hV)).trans hW⟩
 
-end InfinitaryCombinatorics.PCF
+end
 
 /-!
-# Exact defect values and tail laws pass to cluster laws
+## Exact defect values and tail laws pass to cluster laws
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
+section
 
-variable {δ μ τ ν γ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j : Point δ} {C E T R D : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {n d N : ℕ}
-  {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ} {V : Point δ → Ideal (Point δ)}
-  {b : Point δ → Cardinal.{u}} {s : Point δ → ULift.{u} ℕ → Cardinal.{u}}
-  {F : Set Cardinal.{u}} {Z Y : Set ℕ} {L : Ideal (ULift.{u} ℕ)}
-  {K : Ideal (Point δ × ℕ)}
+variable {δ μ τ ν γ : Cardinal.{u}} {k : Point δ → Cardinal.{u}} {i j : Point δ}
+  {C E R D : Set (Point δ)} {U : Ideal (Point δ)} {B : Cardinal.{u} → Set (Point δ × ℕ)}
+  {n d : ℕ} {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ} {V : Point δ → Ideal (Point δ)}
+  {b : Point δ → Cardinal.{u}} {s : Point δ → ULift.{u} ℕ → Cardinal.{u}} {Z Y : Set ℕ}
   {A X : Set (Point δ)} {W : Ideal (Point δ)} {a : ULift.{u} ℕ → Cardinal.{u}}
-  {x : ℕ → Point δ} {z : ℕ → Set ℕ} {q : ℕ → Cardinal.{u}}
-  {Y₀ : ℕ → Set (Point δ)} {a₀ : ℕ → Cardinal.{u}} {d₀ : ℕ}
-  {H : ℕ → Point δ → Ideal (Point δ)} {c : ℕ → Point δ → Cardinal.{u}}
+  {x : ℕ → Point δ} {z : ℕ → Set ℕ} {Y₀ : ℕ → Set (Point δ)}
+
 theorem LawCluster.defect {𝒜 : Set (Ideal (Point δ))}
     (h : LawCluster 𝒜 U) (hk : ∀ j, ℵ₀ ≤ k j) (hp : ∀ j, #(Point δ) < k j)
     (hB : JechSystem (rowArray k) B)
@@ -127,27 +115,10 @@ theorem LawCluster.defect {𝒜 : Set (Ideal (Point δ))}
       (fun he => hn.not_ge (terminal_le_of_mem hk hp hB (ht V hV).1 (ht V hV).2.value he))
   exact le_antisymm hle hge ▸ hv
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# A panel cannot introduce low-generator hits for the pure rows
+## A panel cannot introduce low-generator hits for the pure rows
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν γ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j : Point δ} {C E T R D : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {n d N : ℕ}
-  {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ} {V : Point δ → Ideal (Point δ)}
-  {b : Point δ → Cardinal.{u}} {s : Point δ → ULift.{u} ℕ → Cardinal.{u}}
-  {F : Set Cardinal.{u}} {Z Y : Set ℕ} {L : Ideal (ULift.{u} ℕ)}
-  {K : Ideal (Point δ × ℕ)}
-  {A X : Set (Point δ)} {W : Ideal (Point δ)} {a : ULift.{u} ℕ → Cardinal.{u}}
-  {x : ℕ → Point δ} {z : ℕ → Set ℕ} {q : ℕ → Cardinal.{u}}
-  {Y₀ : ℕ → Set (Point δ)} {a₀ : ℕ → Cardinal.{u}} {d₀ : ℕ}
-  {H : ℕ → Point δ → Ideal (Point δ)} {c : ℕ → Point δ → Cardinal.{u}}
 def PureQuery (μ : Cardinal.{u}) (B : Cardinal.{u} → Set (Point δ × ℕ))
     (p : ℕ × Cardinal.{u}) (t : Point δ) : Prop :=
   p.2 < μ ∧ (t,p.1+1) ∈ B p.2
@@ -179,27 +150,10 @@ theorem TerminalPanel.test_inclusion (h : TerminalPanel k μ B R i U V b)
   exact ((h.join hu).ultra.small_iff_not_eventually _).mpr
     (fun he => (hu.small_iff_not_eventually _).mp hp' (h.pure_reflect he))
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# One fixed extremal defect law for a countable stack of traces
+## One fixed extremal defect law for a countable stack of traces
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν γ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j : Point δ} {C E T R D : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {n d N : ℕ}
-  {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ} {V : Point δ → Ideal (Point δ)}
-  {b : Point δ → Cardinal.{u}} {s : Point δ → ULift.{u} ℕ → Cardinal.{u}}
-  {F : Set Cardinal.{u}} {Z Y : Set ℕ} {L : Ideal (ULift.{u} ℕ)}
-  {K : Ideal (Point δ × ℕ)}
-  {A X : Set (Point δ)} {W : Ideal (Point δ)} {a : ULift.{u} ℕ → Cardinal.{u}}
-  {x : ℕ → Point δ} {z : ℕ → Set ℕ} {q : ℕ → Cardinal.{u}}
-  {Y₀ : ℕ → Set (Point δ)} {a₀ : ℕ → Cardinal.{u}} {d₀ : ℕ}
-  {H : ℕ → Point δ → Ideal (Point δ)} {c : ℕ → Point δ → Cardinal.{u}}
 def RowLimitLaws (k : Point δ → Cardinal.{u}) (μ : Cardinal.{u})
     (Y₀ : ℕ → Set (Point δ)) (i : Point δ) (τ : Cardinal.{u}) :
     Set (Ideal (Point δ)) :=
@@ -228,27 +182,10 @@ theorem exists_saturated_panel_law (hk : ∀ j, ℵ₀ ≤ k j)
   obtain ⟨W,hw,hW⟩ := exists_maximal_rejection (PureQuery μ B) hne hu hc
   exact ⟨W,hw.1,hw.2,hW⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Pointwise eventual recovery for all competing anchor systems
+## Pointwise eventual recovery for all competing anchor systems
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν γ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j : Point δ} {C E T R D : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {n d N : ℕ}
-  {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ} {V : Point δ → Ideal (Point δ)}
-  {b : Point δ → Cardinal.{u}} {s : Point δ → ULift.{u} ℕ → Cardinal.{u}}
-  {F : Set Cardinal.{u}} {Z Y : Set ℕ} {L : Ideal (ULift.{u} ℕ)}
-  {K : Ideal (Point δ × ℕ)}
-  {A X : Set (Point δ)} {W : Ideal (Point δ)} {a : ULift.{u} ℕ → Cardinal.{u}}
-  {x : ℕ → Point δ} {z : ℕ → Set ℕ} {q : ℕ → Cardinal.{u}}
-  {Y₀ : ℕ → Set (Point δ)} {a₀ : ℕ → Cardinal.{u}} {d₀ : ℕ}
-  {H : ℕ → Point δ → Ideal (Point δ)} {c : ℕ → Point δ → Cardinal.{u}}
 /-- Occurrence at the chosen law becomes unavoidable at all sufficiently
 deep levels. The level can depend on the test, never on the competing law. -/
 theorem SaturatedPanelLaw.recovery (h : SaturatedPanelLaw k μ B Y₀ i τ U)
@@ -280,27 +217,10 @@ theorem SaturatedPanelLaw.recovery (h : SaturatedPanelLaw k μ B Y₀ i τ U)
   have hp' : p ∈ RejectedBy (PureQuery μ B) W := (hW 0).small _ (fun _ hv => hv.2.2.2)
   exact ((h.cut 0).ultra.small_iff_not_eventually _).mp (h.extremal W hw hs hp') he
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Read each fixed low pure row at the same law across all deep panels
+## Read each fixed low pure row at the same law across all deep panels
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν γ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j : Point δ} {C E T R D : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {n d N : ℕ}
-  {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ} {V : Point δ → Ideal (Point δ)}
-  {b : Point δ → Cardinal.{u}} {s : Point δ → ULift.{u} ℕ → Cardinal.{u}}
-  {F : Set Cardinal.{u}} {Z Y : Set ℕ} {L : Ideal (ULift.{u} ℕ)}
-  {K : Ideal (Point δ × ℕ)}
-  {A X : Set (Point δ)} {W : Ideal (Point δ)} {a : ULift.{u} ℕ → Cardinal.{u}}
-  {x : ℕ → Point δ} {z : ℕ → Set ℕ} {q : ℕ → Cardinal.{u}}
-  {Y₀ : ℕ → Set (Point δ)} {a₀ : ℕ → Cardinal.{u}} {d₀ : ℕ}
-  {H : ℕ → Point δ → Ideal (Point δ)} {c : ℕ → Point δ → Cardinal.{u}}
 /-- Output and input are identical below μ; values above the cutoff
 are not identified. The whole assertion is uniform over the competing
 panels at a given level. -/
@@ -352,27 +272,10 @@ theorem SaturatedPanelLaw.row_recovery (h : SaturatedPanelLaw k μ B Y₀ i τ U
   exact le_antisymm (hx.pure_lower_cap hk hp hB hu hr' hγ)
     (le_min (min_le_left _ _) ((min_le_left _ _).trans hle))
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# A countable descending stack of genuine panels with one fixed outer law
+## A countable descending stack of genuine panels with one fixed outer law
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν γ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j : Point δ} {C E T R D : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {n d N : ℕ}
-  {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ} {V : Point δ → Ideal (Point δ)}
-  {b : Point δ → Cardinal.{u}} {s : Point δ → ULift.{u} ℕ → Cardinal.{u}}
-  {F : Set Cardinal.{u}} {Z Y : Set ℕ} {L : Ideal (ULift.{u} ℕ)}
-  {K : Ideal (Point δ × ℕ)}
-  {A X : Set (Point δ)} {W : Ideal (Point δ)} {a : ULift.{u} ℕ → Cardinal.{u}}
-  {x : ℕ → Point δ} {z : ℕ → Set ℕ} {q : ℕ → Cardinal.{u}}
-  {Y₀ : ℕ → Set (Point δ)} {a₀ : ℕ → Cardinal.{u}} {d₀ : ℕ}
-  {H : ℕ → Point δ → Ideal (Point δ)} {c : ℕ → Point δ → Cardinal.{u}}
 structure PanelStack (k : Point δ → Cardinal.{u}) (μ : Cardinal.{u})
     (B : Cardinal.{u} → Set (Point δ × ℕ)) (R : Set (Point δ))
     (Y₀ : ℕ → Set (Point δ)) : Prop where
@@ -434,27 +337,10 @@ theorem ReceiverData.panel_stack (h : ReceiverData k μ C D B P r f)
     (z (l+1)).property.1.dirSupClosed hU.strict_limit
   exact (ha' (z l)).panel (fun j => (hu.trans (hk j)).le) hi (ha (z l)) hU
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Stationarily many actual pure-row saturation witnesses in the dominant case
+## Stationarily many actual pure-row saturation witnesses in the dominant case
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν γ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j : Point δ} {C E T R D : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {n d N : ℕ}
-  {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ} {V : Point δ → Ideal (Point δ)}
-  {b : Point δ → Cardinal.{u}} {s : Point δ → ULift.{u} ℕ → Cardinal.{u}}
-  {F : Set Cardinal.{u}} {Z Y : Set ℕ} {L : Ideal (ULift.{u} ℕ)}
-  {K : Ideal (Point δ × ℕ)}
-  {A X : Set (Point δ)} {W : Ideal (Point δ)} {a : ULift.{u} ℕ → Cardinal.{u}}
-  {x : ℕ → Point δ} {z : ℕ → Set ℕ} {q : ℕ → Cardinal.{u}}
-  {Y₀ : ℕ → Set (Point δ)} {a₀ : ℕ → Cardinal.{u}} {d₀ : ℕ}
-  {H : ℕ → Point δ → Ideal (Point δ)} {c : ℕ → Point δ → Cardinal.{u}}
 /-- Saturation is simultaneous over fixed tests. It is not a joint
 stage for all heights. The chosen law belongs to every level, which
 need not mean that it concentrates on their countable intersection. -/
@@ -476,5 +362,7 @@ theorem ReceiverData.stationary_stable_panels (h : ReceiverData k μ C D B P r f
   obtain ⟨W,hW⟩ := hy.stable hu hk hg hc hw h.system hRE hdm hcut hdef
   exact ⟨strictLimitPoints_subset_of_dirSupClosed hY.dirSupClosed
     (strictLimitPoints_mono hQ hi),W,τ,hW⟩
+
+end
 
 end InfinitaryCombinatorics.PCF
