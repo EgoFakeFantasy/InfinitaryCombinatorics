@@ -1,4 +1,5 @@
-import Formalizations.CHBracket.QuotientPair
+import Formalizations.CHBracket.CutCones
+import Formalizations.CHBracket.QuotientDense
 
 /-!
 # Comparison of Boolean values before and after taking the quotient

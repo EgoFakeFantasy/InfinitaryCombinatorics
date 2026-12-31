@@ -1,7 +1,9 @@
-import Formalizations.CHBracket.ReverseCH
 import YesMetaZFC.SetTheory.GeneralizedContinuum
 import YesMetaZFC.SetTheory.Card.ChoiceCardinality
 import YesMetaZFC.SetTheory.Card.Aleph.Recursion
+import Formalizations.CHBracket.Compress
+import Formalizations.CHBracket.World
+import Formalizations.CHBracket.Independence
 
 /-!
 # Agreement with YesMetaZFC's Hartogs formulation of CH

@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.CutCommonGeneric
+import Formalizations.CHBracket.MixedContinuum
 
 /-!
 # Finite simultaneous decisions over one earlier generic

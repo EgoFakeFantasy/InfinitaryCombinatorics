@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.RelativeSeedTests
+import Formalizations.CHBracket.RelativeTableTransfer
 
 /-!
 # A two-way test for a collision at the seeds

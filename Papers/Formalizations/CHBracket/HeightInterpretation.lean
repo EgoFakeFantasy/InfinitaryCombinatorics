@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.HeightTable
+import Formalizations.CHBracket.HeightBound
 
 /-!
 # Interpreting split certificates on a successor row

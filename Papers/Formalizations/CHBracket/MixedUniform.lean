@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.SelectionUniform
+import Formalizations.CHBracket.MixedReadingTree
 
 /-!
 # Simultaneous first-coordinate splits in the mixed extension

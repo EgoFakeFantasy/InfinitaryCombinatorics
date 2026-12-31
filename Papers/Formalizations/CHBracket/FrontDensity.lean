@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.FrontOpen
+import Formalizations.CHBracket.TailReduction
 
 /-!
 # From pointwise density to every finite protected front

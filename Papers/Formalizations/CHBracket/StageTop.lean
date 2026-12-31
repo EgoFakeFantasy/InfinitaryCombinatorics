@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.StageUniform
+import Formalizations.CHBracket.StageActual
 
 /-!
 # Protected fusion modulo a generic initial segment

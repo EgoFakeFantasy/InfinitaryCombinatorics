@@ -1,4 +1,4 @@
-import Formalizations.CHBracket.GradeOther
+import Formalizations.CHBracket.GradeSteps
 
 /-!
 # Finite sets of protection requirements

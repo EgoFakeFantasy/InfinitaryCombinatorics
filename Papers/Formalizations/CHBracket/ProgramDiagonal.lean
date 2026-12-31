@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.ProgramLos
+import Formalizations.CHBracket.RelativeDiagonal
 
 /-!
 # Diagonal assignments for arbitrary internal arities

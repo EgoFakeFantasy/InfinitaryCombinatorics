@@ -1,4 +1,6 @@
 import Formalizations.CHBracket.TransferKeys
+import Formalizations.CHBracket.TransferEvaluation
+import Formalizations.CHBracket.IndexRows
 
 /-!
 # One diagonal for every listed finite pattern

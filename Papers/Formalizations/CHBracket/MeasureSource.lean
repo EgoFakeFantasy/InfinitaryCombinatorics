@@ -1,4 +1,4 @@
-import Formalizations.CHBracket.MeasureExtension
+import Formalizations.CHBracket.LiftedFiltration
 
 /-!
 # Keeping the short-sequence hypothesis when choosing a presentation

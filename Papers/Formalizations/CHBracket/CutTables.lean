@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.CutSystem
+import Formalizations.CHBracket.LiftedProduct
 
 /-!
 # Coding the entire product and marked map at once

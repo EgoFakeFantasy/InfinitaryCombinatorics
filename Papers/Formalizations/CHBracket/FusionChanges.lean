@@ -1,4 +1,4 @@
-import Formalizations.CHBracket.FusionLaws
+import Formalizations.CHBracket.GradeLaws
 
 /-!
 # The strict support of a code

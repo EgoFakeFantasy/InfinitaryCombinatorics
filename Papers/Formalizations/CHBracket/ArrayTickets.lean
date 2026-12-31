@@ -1,4 +1,6 @@
 import Formalizations.CHBracket.ArrayWords
+import Formalizations.CHBracket.StageFusion
+import Formalizations.CHBracket.ArrayLevels
 
 /-!
 # Revisiting earlier support enumerations

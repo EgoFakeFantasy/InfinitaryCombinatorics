@@ -1,4 +1,6 @@
 import Formalizations.CHBracket.PairSpectrum
+import Formalizations.CHBracket.BinarySpectrum
+import Formalizations.CHBracket.OrderedGraph
 
 /-!
 # Function and relation versions agree in ZF

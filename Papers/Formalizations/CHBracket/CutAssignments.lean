@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.CutFiniteMeet
+import Formalizations.CHBracket.CutProjection
 
 /-!
 # Backwards assignment of Boolean values

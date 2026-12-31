@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.ColorFiniteJoin
+import Formalizations.CHBracket.ColorSplit
 
 /-!
 # The projected partition and its subjoins

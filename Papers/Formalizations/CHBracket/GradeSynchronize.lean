@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.GradePredense
+import Formalizations.CHBracket.GradeAssemble
 
 /-!
 # Synchronizing two branches while retaining later requirements

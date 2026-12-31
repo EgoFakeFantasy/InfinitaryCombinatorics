@@ -1,4 +1,5 @@
-import Formalizations.CHBracket.ArrayLayers
+import Formalizations.CHBracket.PoolSchedule
+import Formalizations.CHBracket.ArrayHistories
 
 /-!
 # Schedules with cofinal repetitions in the internal naturals

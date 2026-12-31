@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.StageChain
+import Formalizations.CHBracket.StageStable
 
 /-!
 # Uniformity of protected comparisons

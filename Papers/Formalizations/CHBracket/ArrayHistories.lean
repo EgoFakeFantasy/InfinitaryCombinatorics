@@ -1,4 +1,5 @@
-import Formalizations.CHBracket.ArrayReading
+import Formalizations.CHBracket.QuotientSquare
+import Formalizations.CHBracket.TailOrder
 
 /-!
 # Binary histories and truncation

@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.FactorLocal
+import Formalizations.CHBracket.FactorTests
 
 /-!
 # Choosing both canonical children over an unchanged prefix

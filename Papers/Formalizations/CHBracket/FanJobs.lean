@@ -1,4 +1,7 @@
 import Formalizations.CHBracket.FanGreedy
+import Formalizations.CHBracket.ColorReading
+import Formalizations.CHBracket.ColorBoxes
+import Formalizations.CHBracket.FanLevels
 
 /-!
 # Finite requests for a common clopen test

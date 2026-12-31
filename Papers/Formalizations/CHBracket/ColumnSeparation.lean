@@ -1,4 +1,6 @@
 import Formalizations.CHBracket.ColumnOverlap
+import Formalizations.CHBracket.QuotientPair
+import Formalizations.CHBracket.ReflectImage
 
 /-!
 # Incompatible columns are separated on a ground measure-one set

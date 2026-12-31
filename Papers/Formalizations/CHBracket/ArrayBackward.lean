@@ -1,4 +1,4 @@
-import Formalizations.CHBracket.MixedReadingTree
+import Formalizations.CHBracket.ArrayHistories
 
 /-!
 # Finite backward induction on internal depths

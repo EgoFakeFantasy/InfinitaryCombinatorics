@@ -1,5 +1,6 @@
 import Formalizations.CHBracket.IndexProduct
 import Formalizations.CHBracket.DiagonalRows
+import Formalizations.CHBracket.LiftedFiltration
 
 /-!
 # Diagonals for first-order tests with indexed parameters

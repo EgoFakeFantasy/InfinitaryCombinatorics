@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.RealBits
+import Formalizations.CHBracket.Compress
 
 /-!
 # The symmetric graph of the binary colouring

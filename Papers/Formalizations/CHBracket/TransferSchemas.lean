@@ -1,4 +1,4 @@
-import Formalizations.CHBracket.TransferCertificate
+import Formalizations.CHBracket.TransferTests
 
 /-!
 # The two formulas for the collision test

@@ -1,4 +1,4 @@
-import Formalizations.CHBracket.RowSacksProperty
+import Formalizations.CHBracket.AlternatingRule
 
 /-!
 # Growth of levels of a perfect tree

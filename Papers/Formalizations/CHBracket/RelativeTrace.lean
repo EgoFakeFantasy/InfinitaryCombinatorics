@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.RelativeIndex
+import Formalizations.CHBracket.RelativeRows
 
 /-!
 # Weak amenability and the outer quantifier

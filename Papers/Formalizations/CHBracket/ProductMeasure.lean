@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.ProductRange
+import Formalizations.CHBracket.TwoCritical
 
 /-!
 # The product measure and the two seeds

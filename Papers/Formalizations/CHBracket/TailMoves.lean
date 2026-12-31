@@ -1,4 +1,6 @@
 import Formalizations.CHBracket.TailBoard
+import Formalizations.CHBracket.PoolFusion
+import Formalizations.CHBracket.TailRefine
 
 /-!
 # Basic operations on the graded state space

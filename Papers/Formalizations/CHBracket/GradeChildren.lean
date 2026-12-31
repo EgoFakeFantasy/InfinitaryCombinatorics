@@ -1,4 +1,6 @@
 import Formalizations.CHBracket.GradeReading
+import Formalizations.CHBracket.CutRaise
+import Formalizations.CHBracket.FactorAscend
 
 /-!
 # The canonical pair is well defined on ordinal codes

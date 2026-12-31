@@ -1,5 +1,5 @@
-import Formalizations.CHBracket.InternalComparison
 import YesMetaZFC.Model.Forcing.TwoStep.Basic
+import Formalizations.CHBracket.GroundEntries
 
 /-!
 # Force a sentence using only the carrier, relation and condition

@@ -1,4 +1,4 @@
-import Formalizations.CHBracket.QuotientPartition
+import Formalizations.CHBracket.QuotientRectangle
 
 /-!
 # Simultaneous root comparison for rectangles

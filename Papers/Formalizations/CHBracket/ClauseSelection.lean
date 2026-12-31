@@ -1,4 +1,4 @@
-import Formalizations.CHBracket.ClauseReading
+import Formalizations.CHBracket.ClauseTests
 
 /-!
 # Colored alternatives, stated in the generic extension

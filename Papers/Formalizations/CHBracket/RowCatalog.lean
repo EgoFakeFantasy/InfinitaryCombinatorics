@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.RowRepresentatives
+import Formalizations.CHBracket.AlternatingHistory
 
 /-!
 # Simultaneous representatives for earlier rows

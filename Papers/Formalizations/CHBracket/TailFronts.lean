@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.MixedTailOpen
+import Formalizations.CHBracket.MixedFronts
 
 /-!
 # From protected ground fronts to the vertex construction

@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.ProgramWitness
+import Formalizations.CHBracket.RelativeCollapse
 
 /-!
 # Atomic rows in the internal ultrapower

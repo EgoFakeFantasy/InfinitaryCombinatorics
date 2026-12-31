@@ -1,4 +1,5 @@
-import Formalizations.CHBracket.RelativeSubsets
+import Formalizations.CHBracket.RelativeFactorGraph
+import Formalizations.CHBracket.RelativeCoordinates
 
 /-!
 # A first-order description of the actual two collapses

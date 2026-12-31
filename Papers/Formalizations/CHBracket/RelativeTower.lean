@@ -1,4 +1,6 @@
 import Formalizations.CHBracket.RelativePowerCode
+import Formalizations.CHBracket.RelativeDiagram
+import Formalizations.CHBracket.RelativeSubsets
 
 /-!
 # First-order critical point and commutation assertions

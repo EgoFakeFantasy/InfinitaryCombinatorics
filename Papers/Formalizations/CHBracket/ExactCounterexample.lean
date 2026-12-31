@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.MissingClass
+import Formalizations.CHBracket.IterationResult
 
 /-!
 # The measurable countermodel, including the entire missed class

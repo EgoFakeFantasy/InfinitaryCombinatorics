@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.ContinuumSize
+import Formalizations.CHBracket.ReverseCH
 
 /-!
 # Monochromatic sets for every nonempty finite palette under CH

@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.StageRoot
+import Formalizations.CHBracket.StageLower
 
 /-!
 # Meeting the sets of roots supplied by ground fusion

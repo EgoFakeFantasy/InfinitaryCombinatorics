@@ -1,4 +1,6 @@
 import Formalizations.CHBracket.ClauseActual
+import Formalizations.CHBracket.MixedReflection
+import Formalizations.CHBracket.ClauseIndex
 
 /-!
 # Reflecting simultaneous, newly selected disjunctions about the actual coloring

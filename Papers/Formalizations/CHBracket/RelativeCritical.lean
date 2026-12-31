@@ -1,4 +1,6 @@
 import Formalizations.CHBracket.RelativeSecondSeed
+import Formalizations.CHBracket.RelativeFactorGraph
+import Formalizations.CHBracket.RelativeSeed
 
 /-!
 # The two critical points and the commuting square

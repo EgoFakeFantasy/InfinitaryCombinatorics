@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.PoolDensity
+import Formalizations.CHBracket.PoolResponse
 
 /-!
 # Building all the vertices and their pools by transfinite dependent choice

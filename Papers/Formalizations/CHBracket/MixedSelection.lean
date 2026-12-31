@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.MixedFocus
+import Formalizations.CHBracket.MixedRegisters
 
 /-!
 # Finite fronts from the test tree in an arbitrary mixed extension

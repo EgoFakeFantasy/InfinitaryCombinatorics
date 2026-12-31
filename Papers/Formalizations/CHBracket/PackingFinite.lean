@@ -1,4 +1,4 @@
-import Formalizations.CHBracket.PoolCharts
+import Formalizations.CHBracket.TransferTests
 
 /-!
 # A finite family of dense requirements in an internal partial order

@@ -1,4 +1,6 @@
 import Formalizations.CHBracket.ArrayImages
+import Formalizations.CHBracket.MixedReadingTree
+import Formalizations.CHBracket.MixedArrayFusion
 
 /-!
 # Product reading with realization of pruned images

@@ -1,4 +1,6 @@
 import Formalizations.CHBracket.RowCover
+import Formalizations.CHBracket.AlternatingCardinal
+import Formalizations.CHBracket.RowChain
 
 /-!
 # Preservation of the length and identification of ω₂

@@ -1,4 +1,4 @@
-import Formalizations.CHBracket.TestingSequence
+import Formalizations.CHBracket.TestingGaps
 
 /-!
 # Encoding an input word at the selected positions

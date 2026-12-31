@@ -1,4 +1,5 @@
-import Formalizations.CHBracket.TransferAll
+import Formalizations.CHBracket.CutGeneric
+import Formalizations.CHBracket.TransferTests
 
 /-!
 # Interpreting the returned certificate over an earlier generic

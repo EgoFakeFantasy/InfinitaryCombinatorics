@@ -1,4 +1,6 @@
 import Formalizations.CHBracket.PrefixSupport
+import Formalizations.CHBracket.QuotientSets
+import Formalizations.CHBracket.ShortTrace
 
 /-!
 # Small data in the final extension are read by boundedly many conditions

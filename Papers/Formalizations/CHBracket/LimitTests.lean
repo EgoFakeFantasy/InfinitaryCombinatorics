@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.TableSelection
+import Formalizations.CHBracket.SeedCalculation
 
 /-!
 # Evaluating two-variable tests at the critical index

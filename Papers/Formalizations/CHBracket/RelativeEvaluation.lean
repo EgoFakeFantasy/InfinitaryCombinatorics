@@ -1,4 +1,4 @@
-import Formalizations.CHBracket.DiagramModels
+import Formalizations.CHBracket.RelativeCollapse
 
 /-!
 # Evaluating graph predicates in a transitive ultrapower

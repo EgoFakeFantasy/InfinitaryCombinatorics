@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.AlternatingExtension
+import Formalizations.CHBracket.AlternatingSteps
 
 /-!
 # The even coordinates add reals

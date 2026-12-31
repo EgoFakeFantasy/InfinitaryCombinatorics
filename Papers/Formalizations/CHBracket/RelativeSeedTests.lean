@@ -1,4 +1,5 @@
-import Formalizations.CHBracket.RelativeIntersection
+import Formalizations.CHBracket.RelativeCritical
+import Formalizations.CHBracket.RelativeEvaluation
 
 /-!
 # Reading the same witness in the two tests of Section 9

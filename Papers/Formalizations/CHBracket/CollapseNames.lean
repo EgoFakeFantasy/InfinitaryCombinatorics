@@ -1,4 +1,6 @@
 import Formalizations.CHBracket.CollapseStep
+import Formalizations.CHBracket.ClopenValue
+import Formalizations.CHBracket.HalfReading
 
 /-!
 # The Boolean name attached to the last collapse map

@@ -61,6 +61,9 @@ import Formalizations.CHBracket.StrongPointwise
 import Formalizations.CHBracket.ForkCriterion
 import Formalizations.CHBracket.RankedTests
 import Formalizations.CHBracket.ListedSelection
+import Formalizations.CHBracket.FailureTable
+import Formalizations.CHBracket.RamseyResult
+import Formalizations.CHBracket.SharpIteration
 
 /-!
 # The square-bracket question at the second uncountable cardinal

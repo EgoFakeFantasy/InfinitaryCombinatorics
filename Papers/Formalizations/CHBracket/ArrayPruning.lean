@@ -1,4 +1,4 @@
-import Formalizations.CHBracket.ArrayDivergence
+import Formalizations.CHBracket.ArrayOrientation
 
 /-!
 # Level maps preserving the order of the coordinate splittings

@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.TailSchedule
+import Formalizations.CHBracket.StageFusion
 
 /-!
 # Extending a schedule above any prescribed finite row

@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.TransferReach
+import Formalizations.CHBracket.ColorContinuations
 
 /-!
 # The certificate in the second ultrapower

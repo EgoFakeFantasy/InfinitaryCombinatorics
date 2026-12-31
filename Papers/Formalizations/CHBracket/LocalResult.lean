@@ -1,5 +1,7 @@
 import Formalizations.CHBracket.LocalMeasures
 import Formalizations.CHBracket.ExactCounterexample
+import Formalizations.CHBracket.PairResult
+import Formalizations.CHBracket.PairIteration
 
 /-!
 # The countably closed version of the two-colour theorem

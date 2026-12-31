@@ -1,4 +1,4 @@
-import Formalizations.CHBracket.PowerEvaluation
+import Formalizations.CHBracket.CountableWorld
 
 /-!
 # Indexed graphs in a transitive model without power set

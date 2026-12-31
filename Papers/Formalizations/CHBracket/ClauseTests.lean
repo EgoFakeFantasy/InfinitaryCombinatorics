@@ -1,4 +1,4 @@
-import Formalizations.CHBracket.LabelSeed
+import Formalizations.CHBracket.ReflectTests
 
 /-!
 # Open clauses combining label tests with colors

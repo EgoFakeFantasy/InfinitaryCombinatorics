@@ -1,4 +1,6 @@
 import Formalizations.CHBracket.SelectionCodes
+import Formalizations.CHBracket.ArrayLevels
+import Formalizations.CHBracket.ArrayHistories
 
 /-!
 # The space of specifications and its realizations

@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.RegisterCover
+import Formalizations.CHBracket.MixedSeeds
 
 /-!
 # All seed labels and finite requests in the mixed quotient

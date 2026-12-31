@@ -1,4 +1,6 @@
 import Formalizations.CHBracket.CohenFreePair
+import Formalizations.CHBracket.RowMembership
+import Formalizations.CHBracket.CohenContinuum
 
 /-!
 # Ground certificates for an arbitrary new set

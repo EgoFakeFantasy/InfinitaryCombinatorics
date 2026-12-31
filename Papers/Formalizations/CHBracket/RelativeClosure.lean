@@ -1,4 +1,6 @@
 import Formalizations.CHBracket.RelativeLiftSequence
+import Formalizations.CHBracket.RelativeDiagram
+import Formalizations.CHBracket.RelativeEvaluation
 
 /-!
 # Closure under the same ground sequences

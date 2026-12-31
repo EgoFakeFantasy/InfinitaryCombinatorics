@@ -1,4 +1,7 @@
 import Formalizations.CHBracket.SmallGenerators
+import Formalizations.CHBracket.MeasureSetup
+import Formalizations.CHBracket.ReflectRoot
+import Formalizations.CHBracket.SmallNames
 
 /-!
 # Lifting a small family of open generators in the actual quotient

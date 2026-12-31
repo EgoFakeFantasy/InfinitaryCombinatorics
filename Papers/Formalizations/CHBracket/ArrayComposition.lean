@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.ArrayPruning
+import Formalizations.CHBracket.ArrayWords
 
 /-!
 # Composing prunings inside the model

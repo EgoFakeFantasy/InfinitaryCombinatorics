@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.SelectionNested
+import Formalizations.CHBracket.ArrayContinuity
 
 /-!
 # Encoding both directed colors

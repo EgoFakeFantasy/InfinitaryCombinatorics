@@ -1,4 +1,6 @@
 import Formalizations.CHBracket.SelectionLastBit
+import Formalizations.CHBracket.SelectionJoined
+import Formalizations.CHBracket.SelectionClocks
 
 /-!
 # Preservation of every ordered comparison and both colors

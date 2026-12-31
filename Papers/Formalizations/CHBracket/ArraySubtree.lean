@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.ArrayCopy
+import Formalizations.CHBracket.ArrayDivergence
 
 /-!
 # Pullback of a reading tree by an ordered pruning

@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.ArrayPairs
+import Formalizations.CHBracket.QuotientActual
 
 /-!
 # Decisions on product rectangles

@@ -1,4 +1,4 @@
-import Formalizations.CHBracket.GradeHalves
+import Formalizations.CHBracket.FusionChanges
 
 /-!
 # Countable enumerations and finite protection sets

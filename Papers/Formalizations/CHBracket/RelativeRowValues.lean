@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.RelativeWideTrace
+import Formalizations.CHBracket.RelativeProjection
 
 /-!
 # Row functions and the simultaneous table of their large fibres

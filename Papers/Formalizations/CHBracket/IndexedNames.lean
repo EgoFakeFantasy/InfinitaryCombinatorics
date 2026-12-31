@@ -1,5 +1,6 @@
 import Formalizations.CHBracket.IndexedBounds
 import Formalizations.CHBracket.SmallOpen
+import Formalizations.CHBracket.RankedRelations
 
 /-!
 # Reading indexed and countable families of generators

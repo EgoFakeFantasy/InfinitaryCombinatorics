@@ -1,4 +1,6 @@
 import Formalizations.CHBracket.SelectionClocks
+import Formalizations.CHBracket.SelectionChoices
+import Formalizations.CHBracket.SelectionJoined
 
 /-!
 # One finite depth for all the new comparisons

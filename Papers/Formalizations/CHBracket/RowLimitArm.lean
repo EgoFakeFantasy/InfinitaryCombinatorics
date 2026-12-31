@@ -1,4 +1,4 @@
-import Formalizations.CHBracket.RowTrackUnion
+import Formalizations.CHBracket.RowTrack
 
 /-!
 # Recovering a branch at a limit

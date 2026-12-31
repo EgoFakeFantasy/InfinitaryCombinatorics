@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.ShortTrace
+import Formalizations.CHBracket.QuotientInside
 
 /-!
 # Reading small parameters using fixed root codes

@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.TreeDrop
+import Formalizations.CHBracket.TreeStem
 
 /-! # The two sides of the first split -/
 noncomputable section

@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.RegisterIndex
+import Formalizations.CHBracket.RegisterLabels
 
 /-!
 # The two types of rows in the register

@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.FanHeights
+import Formalizations.CHBracket.FanImages
 
 /-!
 # Capturing the codes of the actual levels by one ground slalom

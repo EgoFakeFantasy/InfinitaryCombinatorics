@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.HeightPrefixes
+import Formalizations.CHBracket.HeightInterpretation
 
 /-!
 # A uniform height barrier at every active successor

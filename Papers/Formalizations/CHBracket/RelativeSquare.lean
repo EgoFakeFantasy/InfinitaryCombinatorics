@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.RelativeBound
+import Formalizations.CHBracket.RelativeSource
 
 /-!
 # One canonical coding of pairs inside and outside the source

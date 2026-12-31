@@ -1,5 +1,6 @@
 import Formalizations.CHBracket.GraphStatements
 import Formalizations.CHBracket.ExactCounterexample
+import Formalizations.CHBracket.GraphFinite
 
 /-!
 # The arithmetic in the missed residue class

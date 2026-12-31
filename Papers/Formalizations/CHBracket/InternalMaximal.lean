@@ -1,5 +1,5 @@
-import Formalizations.CHBracket.CutMarking
 import YesMetaZFC.Model.Forcing.Stage.AntichainChoice
+import Formalizations.CHBracket.AlternatingRule
 
 /-!
 # The maximal principle for families of sets inside a ground

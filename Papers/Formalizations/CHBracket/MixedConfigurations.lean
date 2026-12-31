@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.SelectionCopies
+import Formalizations.CHBracket.MixedUniform
 
 /-!
 # A class with simultaneous splitting and duplication in the mixed extension

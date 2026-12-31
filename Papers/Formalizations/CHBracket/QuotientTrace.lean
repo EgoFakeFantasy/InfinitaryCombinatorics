@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.QuotientInside
+import Formalizations.CHBracket.QuotientRectangle
 
 /-!
 # Coding quotient Boolean values by Separation

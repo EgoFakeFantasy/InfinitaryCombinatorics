@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.RowDecisions
+import Formalizations.CHBracket.AlternatingExtension
 
 /-!
 # A ground cover for ranges of short functions

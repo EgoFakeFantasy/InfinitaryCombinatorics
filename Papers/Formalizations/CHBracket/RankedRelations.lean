@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.InternalRectangles
+import Formalizations.CHBracket.RankedReadings
 
 /-!
 # Recovering an indexed relation in the first ultrapower

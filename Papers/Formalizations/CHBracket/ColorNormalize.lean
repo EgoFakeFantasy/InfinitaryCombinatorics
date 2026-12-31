@@ -1,4 +1,6 @@
 import Formalizations.CHBracket.ColorGeneric
+import Formalizations.CHBracket.LiftedRun
+import Formalizations.CHBracket.ColorLaws
 
 /-!
 # Normalizing a colouring from the given generic extension

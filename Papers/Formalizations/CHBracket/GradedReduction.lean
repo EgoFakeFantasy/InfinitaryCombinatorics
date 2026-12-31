@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.MixedGradeSource
+import Formalizations.CHBracket.MixedFronts
 
 /-!
 # Reduction with the actual graded tables in the source

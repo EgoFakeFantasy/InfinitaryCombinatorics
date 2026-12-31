@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.Localize
+import Formalizations.CHBracket.Bounds
 
 /-!
 # Enough distinct outputs above every old input word

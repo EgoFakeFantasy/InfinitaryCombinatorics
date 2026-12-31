@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.PrefixStage
+import Formalizations.CHBracket.MeasureExtension
 
 /-!
 # Capturing small data below one stage

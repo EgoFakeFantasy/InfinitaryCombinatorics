@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.RegisterTables
+import Formalizations.CHBracket.RegisterPrefix
 
 /-!
 # Reading back ordinary and special rows

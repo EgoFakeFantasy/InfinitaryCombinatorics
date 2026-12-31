@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.StageBudget
+import Formalizations.CHBracket.PoolPath
 
 /-!
 # State records for a graded fusion construction

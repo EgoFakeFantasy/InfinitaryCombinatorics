@@ -1,4 +1,5 @@
-import Formalizations.CHBracket.CutFiniteTree
+import Formalizations.CHBracket.CutProjection
+import Formalizations.CHBracket.CutFiniteMeet
 
 /-!
 # Keeping the Boolean computation in the smaller universe

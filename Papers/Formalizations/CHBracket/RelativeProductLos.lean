@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.RelativeRowChoice
+import Formalizations.CHBracket.RelativeDiagonal
 
 /-!
 # The double ultrapower in iterated-quantifier form

@@ -1,4 +1,6 @@
 import Formalizations.CHBracket.TestingStamp
+import Formalizations.CHBracket.ArrayComposition
+import Formalizations.CHBracket.TestingSequence
 
 /-!
 # The test encoding is an ordered pruning

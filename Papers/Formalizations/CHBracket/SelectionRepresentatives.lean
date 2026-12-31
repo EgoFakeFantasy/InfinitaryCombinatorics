@@ -1,4 +1,4 @@
-import Formalizations.CHBracket.SelectionTailStep
+import Formalizations.CHBracket.SelectionAlignment
 
 /-!
 # First-coordinate representatives and pullback

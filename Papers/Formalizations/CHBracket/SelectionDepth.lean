@@ -1,4 +1,4 @@
-import Formalizations.CHBracket.MixedUniform
+import Formalizations.CHBracket.ArrayCylinders
 
 /-!
 # One depth for finitely many decisions

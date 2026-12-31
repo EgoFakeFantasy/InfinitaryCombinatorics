@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.RowLocalization
+import Formalizations.CHBracket.PrefixStage
 
 /-!
 # The Sacks property for every row of the mixed iteration

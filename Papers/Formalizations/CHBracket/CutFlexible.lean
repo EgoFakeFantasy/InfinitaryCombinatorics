@@ -1,4 +1,4 @@
-import Formalizations.CHBracket.CutRaise
+import Formalizations.CHBracket.CutJoin
 
 /-!
 # Splitting and joining at a successor cut

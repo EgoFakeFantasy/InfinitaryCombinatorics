@@ -1,4 +1,5 @@
-import Formalizations.CHBracket.MixedContinuum
+import Formalizations.CHBracket.RelativeBound
+import Formalizations.CHBracket.AlternatingRule
 
 /-!
 # Coding the iteration by ordinals

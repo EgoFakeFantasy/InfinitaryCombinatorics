@@ -1,4 +1,4 @@
-import Formalizations.CHBracket.StageTop
+import Formalizations.CHBracket.StageRoot
 
 /-!
 # The order modulo a root filter as a set-theoretic predicate

@@ -2,7 +2,7 @@ import Formalizations.CHBracket.Targets
 import Formalizations.CHBracket.HitTables
 import Formalizations.CHBracket.Incidence
 import Formalizations.CHBracket.LiftGraph
-import Formalizations.CHBracket.DiagonalGround
+import Formalizations.CHBracket.Play
 
 /-!
 # A fixed selector with cofinally many hits

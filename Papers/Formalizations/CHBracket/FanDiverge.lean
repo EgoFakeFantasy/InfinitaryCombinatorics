@@ -1,4 +1,4 @@
-import Formalizations.CHBracket.FanSchedule
+import Formalizations.CHBracket.AlternatingRule
 
 /-!
 # The longest common initial segment of two distinct words in a tree

@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.SelectionCoordinates
+import Formalizations.CHBracket.ArrayOrientation
 
 /-!
 # Common first-coordinate cylinders

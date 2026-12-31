@@ -1,4 +1,6 @@
 import Formalizations.CHBracket.FactorIdentity
+import Formalizations.CHBracket.ColorTable
+import Formalizations.CHBracket.FactorGrades
 
 /-!
 # Small tables of four ordinals

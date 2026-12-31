@@ -1,5 +1,5 @@
-import Formalizations.CHBracket.DenseLink
-import Formalizations.CHBracket.HalfReading
+import Formalizations.CHBracket.Address
+import InfinitaryCombinatorics.Forcing.OrderProjection
 
 /-!
 # Boolean names for the countable partial function forcing

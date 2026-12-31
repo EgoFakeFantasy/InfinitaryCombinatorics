@@ -1,4 +1,4 @@
-import Formalizations.CHBracket.CutCones
+import Formalizations.CHBracket.CutRegular
 
 /-!
 # Initial subalgebras as regular open sets of the short posets

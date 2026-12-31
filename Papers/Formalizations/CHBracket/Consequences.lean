@@ -1,5 +1,6 @@
 import Formalizations.CHBracket.ThreeColors
 import Formalizations.CHBracket.TwoModel
+import Formalizations.CHBracket.Independence
 
 /-!
 # Derivations and independence of the finite partition relation

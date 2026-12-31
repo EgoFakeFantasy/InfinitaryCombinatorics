@@ -1,4 +1,7 @@
-import Formalizations.CHBracket.PoolLocal
+import Formalizations.CHBracket.QuotientInside
+import Formalizations.CHBracket.TransferPattern
+import Formalizations.CHBracket.ReflectTests
+import Formalizations.CHBracket.SmallGenerators
 
 /-!
 # Dense terminal conditions in the quotient

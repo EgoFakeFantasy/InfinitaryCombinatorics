@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.FrontGrafts
+import Formalizations.CHBracket.TransferPattern
 
 /-!
 # Patterns for finite transfer with arbitrary designated leaves

@@ -1,4 +1,6 @@
 import Formalizations.CHBracket.RegisterLabels
+import Formalizations.CHBracket.PoolOptions
+import Formalizations.CHBracket.TestingExtensions
 
 /-!
 # Compatibility and seed restrictions for the two sign tables

@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.StageTasks
+import Formalizations.CHBracket.StagePromote
 
 /-!
 # Meeting every local task with one ground condition

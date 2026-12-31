@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.FanSigns
+import Formalizations.CHBracket.LastTests
 
 /-!
 # A perfect subtree for every assignment of answers

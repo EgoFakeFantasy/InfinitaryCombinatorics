@@ -1,4 +1,4 @@
-import Formalizations.CHBracket.Segments
+import Formalizations.CHBracket.Address
 
 /-!
 # Binary nodes and explicit splitting witnesses

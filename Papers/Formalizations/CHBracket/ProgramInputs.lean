@@ -1,4 +1,4 @@
-import Formalizations.CHBracket.EmbeddingAlternatives
+import Formalizations.CHBracket.AlternatingRule
 
 /-!
 # Decoding internal assignments with a separation certificate

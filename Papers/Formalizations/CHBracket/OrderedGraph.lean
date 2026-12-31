@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.ReadPairs
+import Formalizations.CHBracket.Compress
 
 /-!
 # The relation associated to a function on unordered pairs

@@ -1,5 +1,4 @@
-import Formalizations.CHBracket.DiagonalGround
-import Formalizations.CHBracket.TestStep
+import Formalizations.CHBracket.ContinuousDecisions
 
 /-!
 # Localizing discrete tables of a continuous ground family

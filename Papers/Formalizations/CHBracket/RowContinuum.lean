@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.RowReadCode
+import Formalizations.CHBracket.RowPreservation
 
 /-!
 # The continuum in the alternating extension

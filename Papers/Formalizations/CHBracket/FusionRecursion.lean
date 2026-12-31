@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.FusionLimit
+import Formalizations.CHBracket.FusionSuccessor
 
 /-!
 # One internal sequence of coherent bounds

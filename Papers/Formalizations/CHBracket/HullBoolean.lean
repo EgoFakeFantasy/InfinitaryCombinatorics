@@ -1,4 +1,4 @@
-import Formalizations.CHBracket.HullAtomic
+import Formalizations.CHBracket.HullSlice
 
 /-!
 # Boolean operations and projection of predicates

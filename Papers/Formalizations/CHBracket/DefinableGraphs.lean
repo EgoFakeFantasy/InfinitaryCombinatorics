@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.FiniteBase
+import Formalizations.CHBracket.DefConnectives
 
 /-!
 # Definable partial graphs for interpreting variables

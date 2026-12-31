@@ -1,4 +1,5 @@
-import Formalizations.CHBracket.IndexRows
+import Formalizations.CHBracket.LiftedFiltration
+import Formalizations.CHBracket.ColorReading
 
 /-!
 # Images of ordinal enumerations under a cut embedding

@@ -1,4 +1,7 @@
 import Formalizations.CHBracket.CohenFactors
+import Formalizations.CHBracket.MixedModels
+import Formalizations.CHBracket.RowSentence
+import Formalizations.CHBracket.CohenPositive
 
 /-!
 # A single extension over the original strongly Ramsey ground

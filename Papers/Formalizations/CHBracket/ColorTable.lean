@@ -1,4 +1,6 @@
 import Formalizations.CHBracket.ColorBoxes
+import Formalizations.CHBracket.RelativePrepared
+import Formalizations.CHBracket.ColorDefault
 
 /-!
 # A small ground table for an arbitrary name

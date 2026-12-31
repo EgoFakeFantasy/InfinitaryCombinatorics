@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.HullFixed
+import Formalizations.CHBracket.HullOrders
 
 /-!
 # Selecting variables in the hereditary layer

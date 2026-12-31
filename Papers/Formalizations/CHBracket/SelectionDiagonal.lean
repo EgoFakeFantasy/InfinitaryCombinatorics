@@ -1,4 +1,6 @@
 import Formalizations.CHBracket.SelectionExclusions
+import Formalizations.CHBracket.SelectionCoordinates
+import Formalizations.CHBracket.SelectionSlots
 
 /-!
 # Diagonal choice of a new value at one coordinate

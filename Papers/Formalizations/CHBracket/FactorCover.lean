@@ -1,4 +1,4 @@
-import Formalizations.CHBracket.FactorAscend
+import Formalizations.CHBracket.FactorWeaken
 
 /-!
 # Protection under prefix replacement and binary covers

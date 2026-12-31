@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.CutRequirements
+import Formalizations.CHBracket.CutFiniteTree
 
 /-!
 # The Boolean part of simultaneous extension

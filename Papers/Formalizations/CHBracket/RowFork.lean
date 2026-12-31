@@ -1,4 +1,4 @@
-import Formalizations.CHBracket.OrdinalGlue
+import Formalizations.CHBracket.AlternatingRule
 
 /-!
 # Two branches over a fixed cut

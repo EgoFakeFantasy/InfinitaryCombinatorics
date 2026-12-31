@@ -1,4 +1,6 @@
-import Formalizations.CHBracket.MixedPools
+import Formalizations.CHBracket.OrdinalEmbeddings
+import Formalizations.CHBracket.CutAbsolute
+import Formalizations.CHBracket.ReflectTests
 
 /-!
 # A bounded test for two label columns to have a common witness

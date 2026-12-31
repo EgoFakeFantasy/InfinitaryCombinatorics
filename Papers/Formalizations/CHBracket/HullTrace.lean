@@ -1,4 +1,5 @@
-import Formalizations.CHBracket.HullCertificate
+import Formalizations.CHBracket.HullPairs
+import Formalizations.CHBracket.HullBoolean
 
 /-!
 # Restricting the ambient normal measure

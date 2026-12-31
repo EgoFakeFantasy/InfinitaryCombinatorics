@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.HullShort
+import Formalizations.CHBracket.PoolSmall
 
 /-!
 # Combining binary closure requirements

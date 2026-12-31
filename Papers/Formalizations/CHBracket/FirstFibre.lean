@@ -1,5 +1,6 @@
 import Formalizations.CHBracket.Program
 import Formalizations.CHBracket.LocalChart
+import Formalizations.CHBracket.TrimFamily
 
 /-!
 # The selector is an actual raw Sacks real

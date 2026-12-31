@@ -1,4 +1,5 @@
-import Formalizations.CHBracket.OrderedGraph
+import Formalizations.CHBracket.TwoSentence
+import Formalizations.CHBracket.FunctionGraph
 
 /-!
 # Preservation of colours on every subset

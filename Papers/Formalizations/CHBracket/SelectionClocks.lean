@@ -1,4 +1,5 @@
-import Formalizations.CHBracket.SelectionMovement
+import Formalizations.CHBracket.SelectionDepth
+import Formalizations.CHBracket.SelectionAlignment
 
 /-!
 # Finite witnesses for ordered comparisons and colors

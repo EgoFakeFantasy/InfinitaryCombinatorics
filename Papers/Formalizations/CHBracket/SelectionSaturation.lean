@@ -1,4 +1,5 @@
-import Formalizations.CHBracket.SelectionRectangles
+import Formalizations.CHBracket.QuotientSquare
+import Formalizations.CHBracket.TailOrder
 
 /-!
 # Saturating a set of deletion rules by comparable witnesses

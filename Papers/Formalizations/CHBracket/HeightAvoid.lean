@@ -1,4 +1,4 @@
-import Formalizations.CHBracket.HeightInterpretation
+import Formalizations.CHBracket.StageLabels
 
 /-!
 # Local avoidance and common refinements

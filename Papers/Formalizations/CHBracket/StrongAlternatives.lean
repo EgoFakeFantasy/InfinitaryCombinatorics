@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.MixedCohen
+import Formalizations.CHBracket.StrongWitness
 
 /-!
 # Two forceability predictions in one ground theory

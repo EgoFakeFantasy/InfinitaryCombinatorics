@@ -1,4 +1,7 @@
 import Formalizations.CHBracket.ExactCounterexample
+import Formalizations.CHBracket.Sharpness
+import Formalizations.CHBracket.PairResult
+import Formalizations.CHBracket.PairIteration
 
 /-!
 # The equivalence and sharpness under the strongly Ramsey hypothesis

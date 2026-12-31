@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.FrontPrefixes
+import Formalizations.CHBracket.FrontGrowth
 
 /-!
 # Constructing finite expansions from the bottom up

@@ -1,4 +1,5 @@
-import Formalizations.CHBracket.MixedReflection
+import Formalizations.CHBracket.ColorReading
+import Formalizations.CHBracket.ColorBoxes
 
 /-!
 # Encoding open tests in a model with pairing and separation

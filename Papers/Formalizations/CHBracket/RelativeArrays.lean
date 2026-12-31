@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.RelativeTableTransfer
+import Formalizations.CHBracket.RelativeLiftSequence
 
 /-!
 # The whole list of sets transfers at once

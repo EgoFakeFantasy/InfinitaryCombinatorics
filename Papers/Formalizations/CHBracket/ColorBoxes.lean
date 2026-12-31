@@ -1,4 +1,4 @@
-import Formalizations.CHBracket.ColorDefault
+import Formalizations.CHBracket.AlternatingRule
 
 /-!
 # Four-place relations on ordinals

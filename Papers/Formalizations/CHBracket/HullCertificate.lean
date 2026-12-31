@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.HullBoolean
+import Formalizations.CHBracket.HullAtomic
 
 /-!
 # Realizing both schemes in a single small transitive model

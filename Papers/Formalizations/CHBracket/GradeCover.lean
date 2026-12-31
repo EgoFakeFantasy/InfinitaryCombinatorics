@@ -1,4 +1,6 @@
 import Formalizations.CHBracket.GradeDivision
+import Formalizations.CHBracket.FusionLaws
+import Formalizations.CHBracket.FusionChanges
 
 /-!
 # Checking a protected level by cases on an earlier coordinate

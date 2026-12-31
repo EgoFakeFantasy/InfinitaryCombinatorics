@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.TransferPattern
+import Formalizations.CHBracket.ColorRequests
 
 /-!
 # Pairing all nodes with one potential collision

@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.RelativeNormal
+import Formalizations.CHBracket.RelativeFactor
 
 /-!
 # Fixed initial segments of internally coded maps

@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.CutFan
+import Formalizations.CHBracket.CutAssignments
 
 /-!
 # Projecting every member of a finite family

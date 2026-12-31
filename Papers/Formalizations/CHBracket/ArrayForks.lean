@@ -1,4 +1,5 @@
-import Formalizations.CHBracket.ArraySchedule
+import Formalizations.CHBracket.QuotientSquare
+import Formalizations.CHBracket.TailOrder
 
 /-!
 # Canonical children commute with synchronized projections

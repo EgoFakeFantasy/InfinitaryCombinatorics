@@ -1,4 +1,5 @@
-import Formalizations.CHBracket.MixedPruning
+import Formalizations.CHBracket.QuotientSquare
+import Formalizations.CHBracket.TailOrder
 
 /-!
 # A maximal filter base meeting every cone

@@ -1,4 +1,4 @@
-import Formalizations.CHBracket.SelectionHeadStep
+import Formalizations.CHBracket.SelectionRepresentatives
 
 /-!
 # Combining representatives into one address

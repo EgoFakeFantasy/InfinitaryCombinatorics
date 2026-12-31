@@ -1,4 +1,6 @@
 import Formalizations.CHBracket.SelectionJoined
+import Formalizations.CHBracket.SelectionTailStep
+import Formalizations.CHBracket.SelectionHeadStep
 
 /-!
 # Moving all addresses to the next input level

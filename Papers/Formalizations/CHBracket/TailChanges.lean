@@ -1,4 +1,4 @@
-import Formalizations.CHBracket.TailSequences
+import Formalizations.CHBracket.TailOrder
 
 /-!
 # Support and elementary extension properties modulo the root

@@ -1,4 +1,7 @@
-import Formalizations.CHBracket.ClauseReflection
+import Formalizations.CHBracket.TransferActual
+import Formalizations.CHBracket.ReflectInside
+import Formalizations.CHBracket.ClauseIndex
+import Formalizations.CHBracket.ClauseSelection
 
 /-!
 # The same labeling for reflection and for the finite transfer argument

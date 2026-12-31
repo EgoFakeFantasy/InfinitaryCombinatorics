@@ -1,4 +1,6 @@
 import Formalizations.CHBracket.HeightQuotient
+import Formalizations.CHBracket.MixedTail
+import Formalizations.CHBracket.MixedHeights
 
 /-!
 # Escape at the first active coordinate of the mixed quotient

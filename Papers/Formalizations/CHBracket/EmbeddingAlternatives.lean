@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.EmbeddingMeasure
+import Formalizations.CHBracket.StrongDiagram
 
 /-!
 # Relative consistency from the elementary embedding axiom

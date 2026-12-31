@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.TreeDisagreement
+import Formalizations.CHBracket.TreeNearest
 
 /-! # The canonical first split of a perfect binary tree -/
 noncomputable section

@@ -1,4 +1,5 @@
-import Formalizations.CHBracket.TestingExtensions
+import Formalizations.CHBracket.TestingSignals
+import Formalizations.CHBracket.TestingLocated
 
 /-!
 # Labels for ordinary histories

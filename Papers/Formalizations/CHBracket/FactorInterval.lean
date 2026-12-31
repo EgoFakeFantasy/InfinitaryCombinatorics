@@ -1,4 +1,6 @@
 import Formalizations.CHBracket.GradeInterval
+import Formalizations.CHBracket.FactorTests
+import Formalizations.CHBracket.FactorLocal
 
 /-!
 # A preserved grade passes to the smaller interval

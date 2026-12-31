@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.RelativeSupply
+import Formalizations.CHBracket.SyntacticTransfer
 
 /-!
 # A syntactic relative consistency result for the source hypothesis

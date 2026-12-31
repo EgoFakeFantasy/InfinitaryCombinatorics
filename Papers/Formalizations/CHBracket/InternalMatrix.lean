@@ -1,4 +1,5 @@
-import Formalizations.CHBracket.TwoCritical
+import Formalizations.CHBracket.PowerEvaluation
+import Formalizations.CHBracket.IndexedGraphs
 
 /-!
 # Internal arrays for the product ultrapower

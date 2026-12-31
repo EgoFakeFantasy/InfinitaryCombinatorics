@@ -1,4 +1,4 @@
-import Formalizations.CHBracket.MixedAssignments
+import Formalizations.CHBracket.AlternatingExtension
 
 /-!
 # Reading a symmetric colouring in the chosen extension

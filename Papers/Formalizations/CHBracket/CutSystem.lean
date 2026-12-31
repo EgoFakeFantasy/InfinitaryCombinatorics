@@ -1,4 +1,4 @@
-import Formalizations.CHBracket.LiftedProduct
+import Formalizations.CHBracket.OrdinalLaws
 
 /-!
 # Two systems of posets for the regular open construction

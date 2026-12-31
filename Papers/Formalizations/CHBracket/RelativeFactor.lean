@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.RelativeProjection
+import Formalizations.CHBracket.RelativeDiagonal
 
 /-!
 # The map on collapsed powers induced by a projection

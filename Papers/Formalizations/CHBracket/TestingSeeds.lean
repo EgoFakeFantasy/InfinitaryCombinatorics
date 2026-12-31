@@ -1,4 +1,7 @@
 import Formalizations.CHBracket.TestingLocated
+import Formalizations.CHBracket.ArrayImages
+import Formalizations.CHBracket.SelectionGoodTree
+import Formalizations.CHBracket.TestingCoherence
 
 /-!
 # Seeds supported on an arbitrary infinite family of tests

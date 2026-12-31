@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.ArrayUnchanged
+import Formalizations.CHBracket.TailSequences
 
 /-!
 # Fusing the descending sequence of root aggregates

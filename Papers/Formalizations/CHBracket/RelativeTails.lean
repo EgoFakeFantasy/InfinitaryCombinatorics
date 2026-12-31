@@ -1,4 +1,5 @@
-import Formalizations.CHBracket.RelativeCoordinates
+import Formalizations.CHBracket.RelativeRows
+import Formalizations.CHBracket.RelativeIndex
 
 /-!
 # Final segments for an internally complete measure

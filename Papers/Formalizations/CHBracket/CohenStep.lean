@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.CohenPositive
+import Formalizations.CHBracket.StrongRelative
 
 /-!
 # Switching the answer while preserving the continuum

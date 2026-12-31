@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.PackingTarget
+import Formalizations.CHBracket.PoolPacking
 
 /-!
 # Returning the completed pattern through the root generic

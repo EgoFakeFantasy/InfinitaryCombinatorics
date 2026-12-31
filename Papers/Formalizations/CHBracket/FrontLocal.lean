@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.FrontTargets
+import Formalizations.CHBracket.TailFronts
 
 /-!
 # A local problem entirely in the extension

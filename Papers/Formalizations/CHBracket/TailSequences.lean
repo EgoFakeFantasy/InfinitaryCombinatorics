@@ -1,4 +1,6 @@
 import Formalizations.CHBracket.TailComposition
+import Formalizations.CHBracket.GradePatch
+import Formalizations.CHBracket.StageDemand
 
 /-!
 # Fusion for sequences internal to the extension

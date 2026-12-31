@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.SelectionFinite
+import Formalizations.CHBracket.PoolPath
 
 /-!
 # Common choices for internal finite lists of parameters

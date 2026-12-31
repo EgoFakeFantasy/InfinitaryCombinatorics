@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.IndexedBounds
+import Formalizations.CHBracket.OrdinalEmbeddings
 
 /-!
 # Products of internally indexed families

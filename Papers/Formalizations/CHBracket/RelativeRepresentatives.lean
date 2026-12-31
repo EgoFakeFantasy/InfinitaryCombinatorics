@@ -1,5 +1,6 @@
-import Formalizations.CHBracket.RelativeComplete
 import YesMetaZFC.SetTheory.LargeCardinal.Cardinals.NormalUltrapowerTruth
+import Formalizations.CHBracket.RelativeMeet
+import Formalizations.CHBracket.RelativeIndex
 
 /-!
 # The two readings of a representative

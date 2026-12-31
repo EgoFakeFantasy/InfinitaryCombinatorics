@@ -1,6 +1,7 @@
-import Formalizations.CHBracket.SyntacticTransfer
 import YesMetaZFC.SetTheory.Axioms.ZFCMinus
 import YesMetaZFC.SetTheory.Ord.Code.Admissible
+import Formalizations.CHBracket.FiniteBase
+import Formalizations.CHBracket.InitialSet
 
 /-!
 # The inner source as a ZFC⁻ model in an arbitrary ambient model

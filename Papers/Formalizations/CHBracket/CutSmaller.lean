@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.CutAbsolute
+import Formalizations.CHBracket.CutFactors
 
 /-!
 # The second ultrapower supplies the opens in the backwards computation

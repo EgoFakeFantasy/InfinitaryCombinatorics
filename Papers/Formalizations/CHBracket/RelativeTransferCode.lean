@@ -1,4 +1,7 @@
-import Formalizations.CHBracket.RelativeWeakCardinal
+import Formalizations.CHBracket.RelativeTower
+import Formalizations.CHBracket.RelativeClosure
+import Formalizations.CHBracket.RelativeIntersection
+import Formalizations.CHBracket.RelativeFailure
 
 /-!
 # The transfer and bounded intersection conclusions as first-order assertions

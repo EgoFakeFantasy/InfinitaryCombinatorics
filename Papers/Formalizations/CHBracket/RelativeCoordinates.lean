@@ -1,4 +1,4 @@
-import Formalizations.CHBracket.RelativeFactorGraph
+import Formalizations.CHBracket.RelativeProjection
 
 /-!
 # The two projections of the product filter

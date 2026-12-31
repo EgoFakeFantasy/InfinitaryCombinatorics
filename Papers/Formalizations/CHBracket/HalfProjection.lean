@@ -1,4 +1,6 @@
 import Formalizations.CHBracket.HalfStage
+import Formalizations.CHBracket.Cuts
+import InfinitaryCombinatorics.Forcing.OrderProjection
 
 /-!
 # Projecting away the collapse

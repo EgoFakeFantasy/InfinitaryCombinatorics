@@ -1,4 +1,4 @@
-import Formalizations.CHBracket.RelativeRegular
+import Formalizations.CHBracket.RelativeBase
 
 /-!
 # Small squares and the canonical well-order of pairs

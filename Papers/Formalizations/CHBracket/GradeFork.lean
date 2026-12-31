@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.GradeCover
+import Formalizations.CHBracket.GradeSteps
 
 /-!
 # Canonical binary splits of full conditions

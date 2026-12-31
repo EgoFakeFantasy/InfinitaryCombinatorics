@@ -1,4 +1,6 @@
 import Formalizations.CHBracket.RelativeCodeGraph
+import Formalizations.CHBracket.GroundEntries
+import Formalizations.CHBracket.RelativeCoding
 
 /-!
 # All parameters of hereditary size at most κ

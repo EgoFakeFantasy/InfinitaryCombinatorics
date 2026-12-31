@@ -1,4 +1,6 @@
 import Formalizations.CHBracket.CutFlexible
+import Formalizations.CHBracket.FactorSplit
+import Formalizations.CHBracket.CutRaise
 
 /-! # All the actual Sacks stages satisfy the bounded local law -/
 noncomputable section

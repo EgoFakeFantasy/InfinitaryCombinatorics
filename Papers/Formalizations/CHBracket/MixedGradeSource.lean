@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.MixedGrading
+import Formalizations.CHBracket.MixedOpenTests
 
 /-!
 # Choosing a source containing the grading

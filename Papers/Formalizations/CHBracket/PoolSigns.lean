@@ -1,4 +1,4 @@
-import Formalizations.CHBracket.PoolConstruction
+import Formalizations.CHBracket.PoolRows
 
 /-!
 # Pulling the two signs back along the increasing vertex enumeration

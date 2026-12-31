@@ -1,4 +1,5 @@
-import Formalizations.CHBracket.Sharpness
+import Formalizations.CHBracket.ObjectStatement
+import Formalizations.CHBracket.World
 
 /-!
 # The internal set of unordered pairs

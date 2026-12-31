@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.QuotientComparison
+import Formalizations.CHBracket.QuotientPair
 
 /-!
 # Testing a ground Boolean value in the product of two quotients

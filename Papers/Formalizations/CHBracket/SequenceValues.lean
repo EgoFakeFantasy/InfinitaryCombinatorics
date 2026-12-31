@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.SequenceNames
+import Formalizations.CHBracket.FactorValues
 
 /-!
 # Reading a decreasing sequence through a common earlier part

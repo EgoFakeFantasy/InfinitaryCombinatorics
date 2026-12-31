@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.FanDiverge
+import Formalizations.CHBracket.FanSchedule
 
 /-!
 # Correct answers along every accepted prefix

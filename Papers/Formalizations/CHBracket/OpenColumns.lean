@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.OpenReflection
+import Formalizations.CHBracket.MixedClauses
 
 /-!
 # Reading all columns of one name in the independent product

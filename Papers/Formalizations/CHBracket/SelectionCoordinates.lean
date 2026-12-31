@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.SelectionCover
+import Formalizations.CHBracket.ArrayProduct
 
 /-!
 # The first address and the remaining coordinates

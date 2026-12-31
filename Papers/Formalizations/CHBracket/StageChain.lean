@@ -1,4 +1,4 @@
-import Formalizations.CHBracket.StageActual
+import Formalizations.CHBracket.StageRoot
 
 /-!
 # Interpreted descending sequences and local comparisons

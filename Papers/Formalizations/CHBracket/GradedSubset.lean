@@ -1,4 +1,4 @@
-import Formalizations.CHBracket.MixedRegisters
+import Formalizations.CHBracket.PoolOptions
 
 /-!
 # Restricting graded fusion to a downward closed set of states

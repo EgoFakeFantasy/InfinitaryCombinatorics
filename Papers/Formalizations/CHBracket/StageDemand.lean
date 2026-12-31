@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.StageBook
+import Formalizations.CHBracket.GradeRectangle
 
 /-!
 # Every finite stage can meet all earlier support requests

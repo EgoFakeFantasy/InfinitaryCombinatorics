@@ -1,4 +1,6 @@
 import Formalizations.CHBracket.PoolHistory
+import Formalizations.CHBracket.LastCofinal
+import Formalizations.CHBracket.LastTests
 
 /-!
 # The row and pair invariants for the signed vertex recursion

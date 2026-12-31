@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.CutMarking
+import Formalizations.CHBracket.MixedContinuum
 
 /-!
 # The initial-segment construction over one ground

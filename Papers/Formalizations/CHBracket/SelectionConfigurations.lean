@@ -1,4 +1,6 @@
 import Formalizations.CHBracket.SelectionDeletion
+import Formalizations.CHBracket.SelectionUniform
+import Formalizations.CHBracket.SelectionAvoidance
 
 /-!
 # The configuration lemma for a countable family of specifications

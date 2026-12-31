@@ -1,4 +1,4 @@
-import Formalizations.CHBracket.FanTrace
+import Formalizations.CHBracket.FanCatalogue
 
 /-!
 # Choosing all ground tests at once from the localized levels

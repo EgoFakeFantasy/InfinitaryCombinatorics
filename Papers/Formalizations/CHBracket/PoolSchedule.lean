@@ -1,4 +1,6 @@
-import Formalizations.CHBracket.PoolResponse
+import Formalizations.CHBracket.RelativeBound
+import Formalizations.CHBracket.AlternatingRule
+import StrictTower
 
 /-!
 # Repeating each ground family cofinally often at the first uncountable ordinal

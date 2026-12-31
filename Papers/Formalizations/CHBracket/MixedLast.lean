@@ -1,4 +1,7 @@
 import Formalizations.CHBracket.LastCut
+import Formalizations.CHBracket.MixedContinuum
+import Formalizations.CHBracket.LastSelection
+import Formalizations.CHBracket.LastPerfect
 
 /-!
 # Turning the signed sequence into the required set of vertices

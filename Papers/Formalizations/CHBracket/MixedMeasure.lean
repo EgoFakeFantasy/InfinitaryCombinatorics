@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.MeasureSetup
+import Formalizations.CHBracket.ColorReduction
 
 /-!
 # Combining closed transfer with the exact strongly Ramsey ground theory

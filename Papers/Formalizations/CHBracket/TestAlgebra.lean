@@ -1,5 +1,5 @@
-import Formalizations.CHBracket.StrongSource
 import Formalizations.CHBracket.SetUniverse
+import Formalizations.CHBracket.DefRelation
 
 /-!
 # A finite first-order certificate for the two schemes

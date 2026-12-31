@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.GradeChildren
+import Formalizations.CHBracket.FactorCover
 
 /-!
 # Graded prefix replacement and a cover rule on ordinal codes

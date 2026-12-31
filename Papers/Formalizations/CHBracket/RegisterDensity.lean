@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.RegisterTerminal
+import Formalizations.CHBracket.FrontOpen
 
 /-!
 # Density of terminal answers below a preliminary condition

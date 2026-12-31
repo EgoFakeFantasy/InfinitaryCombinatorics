@@ -1,4 +1,4 @@
-import Formalizations.CHBracket.MixedQuotient
+import Formalizations.CHBracket.ColorSmall
 
 /-!
 # Finite assignment tables in the ultrapowers

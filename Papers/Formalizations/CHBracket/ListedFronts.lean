@@ -1,5 +1,6 @@
 import Formalizations.CHBracket.ListedCharts
 import Formalizations.CHBracket.RankEnumeration
+import Formalizations.CHBracket.PackingRoot
 
 /-!
 # Reducing the signed sequence to internally listed fronts

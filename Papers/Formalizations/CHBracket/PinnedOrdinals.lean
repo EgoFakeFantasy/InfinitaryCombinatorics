@@ -1,5 +1,5 @@
-import Formalizations.CHBracket.TwoInternal
 import InfinitaryCombinatorics.Forcing.Boolean.Reweight
+import Formalizations.CHBracket.TwoSentence
 
 /-!
 # The statement with the two ground ordinals fixed

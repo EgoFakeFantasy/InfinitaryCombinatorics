@@ -1,4 +1,4 @@
-import Formalizations.CHBracket.AlternatingCollapse
+import Formalizations.CHBracket.AlternatingRule
 
 /-!
 # Dense sets for the collapse

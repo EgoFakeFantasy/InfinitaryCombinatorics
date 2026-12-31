@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.RelativeTrace
+import Formalizations.CHBracket.RelativeSquare
 
 /-!
 # A set coding the second filter in the ground

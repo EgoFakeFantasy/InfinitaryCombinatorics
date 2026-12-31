@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.RemainderMap
+import Formalizations.CHBracket.PairSentences
 
 /-!
 # One missed residue class in the pure membership language

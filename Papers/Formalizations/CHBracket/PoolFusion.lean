@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.PoolPath
+import Formalizations.CHBracket.RelativeTables
 
 /-!
 # A countable list of requirements with an arbitrary initial protection

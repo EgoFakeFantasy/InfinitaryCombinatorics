@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.RelativeTails
+import Formalizations.CHBracket.RelativeValues
 
 /-!
 # The pressing-down consequence of internal normality

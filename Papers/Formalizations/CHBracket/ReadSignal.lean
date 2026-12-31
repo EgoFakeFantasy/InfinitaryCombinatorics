@@ -1,4 +1,6 @@
 import Formalizations.CHBracket.FirstFibre
+import Formalizations.CHBracket.AddRow
+import Formalizations.CHBracket.Scope
 
 /-!
 # Reading a mixed ground label on every branch

@@ -1,4 +1,6 @@
 import Formalizations.CHBracket.GradeLift
+import Formalizations.CHBracket.MixedPalette
+import Formalizations.CHBracket.QuotientSets
 
 /-!
 # The graded filtration in the original iteration extension

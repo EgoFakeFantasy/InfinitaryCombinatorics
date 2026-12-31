@@ -1,4 +1,7 @@
 import Formalizations.CHBracket.QuotientSquare
+import Formalizations.CHBracket.MixedPalette
+import Formalizations.CHBracket.QuotientPair
+import Formalizations.CHBracket.QuotientSets
 
 /-!
 # Internal carriers for the tail, its square and the synchronized pairs

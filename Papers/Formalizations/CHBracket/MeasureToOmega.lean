@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.HostSubmodel
+import Formalizations.CHBracket.OmegaEquivalence
 
 /-!
 # Every measurable cardinal has the two ω₁-Ramsey properties

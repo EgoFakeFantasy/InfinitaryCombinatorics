@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.CutContinuation
+import Formalizations.CHBracket.CutFactors
 
 /-!
 # Generics over the second ultrapower

@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.StageCommon
+import Formalizations.CHBracket.GradeHalves
 
 /-!
 # Advancing a local representative of the name

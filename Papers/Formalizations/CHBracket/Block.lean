@@ -1,4 +1,4 @@
-import Formalizations.CHBracket.AddRow
+import Formalizations.CHBracket.Chain
 
 /-!
 # Mixing witnesses on a maximal family of incompatible prefixes

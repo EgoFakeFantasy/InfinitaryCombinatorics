@@ -1,4 +1,6 @@
 import Formalizations.CHBracket.FrontPullback
+import Formalizations.CHBracket.PoolFaces
+import Formalizations.CHBracket.FrontPattern
 
 /-!
 # The terminal test for an address

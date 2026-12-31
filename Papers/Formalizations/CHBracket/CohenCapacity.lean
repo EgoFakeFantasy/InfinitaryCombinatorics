@@ -1,6 +1,6 @@
-import Formalizations.CHBracket.StrongPointwise
 import MatrixCH
 import LongModels
+import Formalizations.CHBracket.CohenPositive
 
 /-!
 # Counting edge names over a CH ground

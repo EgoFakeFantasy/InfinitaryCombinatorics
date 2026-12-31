@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.TailProject
+import Formalizations.CHBracket.TailSequences
 
 /-!
 # The projected sequence stabilizes at every tail grade

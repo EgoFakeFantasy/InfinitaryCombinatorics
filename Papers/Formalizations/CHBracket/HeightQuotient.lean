@@ -1,4 +1,4 @@
-import Formalizations.CHBracket.MixedHeights
+import Formalizations.CHBracket.HeightBarrier
 
 /-!
 # Escaping a tall condition in the quotient

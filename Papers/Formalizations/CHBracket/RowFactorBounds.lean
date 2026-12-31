@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.RowStepOrder
+import Formalizations.CHBracket.AlternatingCollapse
 
 /-!
 # Fixed old sets containing the elements of each new condition

@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.HeightAvoid
+import Formalizations.CHBracket.HeightMeet
 
 /-!
 # Lowering a height obstruction to the ordinal presentation

@@ -1,5 +1,5 @@
 import Formalizations.CHBracket.HalfProjection
-import Formalizations.CHBracket.SegmentReading
+import Formalizations.CHBracket.CellTruth
 
 /-!
 # Address reading between a perfect real and the collapse

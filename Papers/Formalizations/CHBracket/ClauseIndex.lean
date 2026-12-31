@@ -1,4 +1,7 @@
 import Formalizations.CHBracket.ClauseAbsolute
+import Formalizations.CHBracket.ColorSeed
+import Formalizations.CHBracket.ShortGround
+import Formalizations.CHBracket.LabelCells
 
 /-!
 # Building the table in the source and reading it in both models

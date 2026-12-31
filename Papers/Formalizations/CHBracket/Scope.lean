@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.Block
+import Formalizations.CHBracket.ContinuousDecisions
 
 /-!
 # The piece visible at a ground address

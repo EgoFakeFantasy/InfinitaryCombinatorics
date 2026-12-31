@@ -1,4 +1,6 @@
 import Formalizations.CHBracket.MeasurableImplication
+import Formalizations.CHBracket.StrongSplits
+import Formalizations.CHBracket.StrongDiagram
 
 /-!
 # The original consistency implication from the measurable theory

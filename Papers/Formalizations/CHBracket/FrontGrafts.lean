@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.FrontDiagram
+import Formalizations.CHBracket.PackingLocal
 
 /-!
 # Completions of the grouped diagram

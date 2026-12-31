@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.AlternatingUnion
+import Formalizations.CHBracket.AlternatingCollapse
 
 /-!
 # All intermediate ordinals are small in the final extension

@@ -1,5 +1,6 @@
-import Formalizations.CHBracket.MixedLast
 import SacksProperty
+import Formalizations.CHBracket.AlternatingSteps
+import Formalizations.CHBracket.AlternatingExtension
 
 /-!
 # Exact decomposition of a successor row in the mixed iteration

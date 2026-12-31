@@ -1,4 +1,6 @@
 import Formalizations.CHBracket.SelectionRecords
+import Formalizations.CHBracket.SelectionCoordinates
+import Formalizations.CHBracket.SelectionSaturation
 
 /-!
 # Simultaneous deletion in all classes

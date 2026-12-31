@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.CutSmaller
+import Formalizations.CHBracket.CutRestrictions
 
 /-!
 # The finite meet at one node

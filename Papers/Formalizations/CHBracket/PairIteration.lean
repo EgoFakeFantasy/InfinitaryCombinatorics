@@ -1,5 +1,5 @@
-import Formalizations.CHBracket.PairResult
-import Formalizations.CHBracket.SharpIteration
+import Formalizations.CHBracket.IterationResult
+import Formalizations.CHBracket.PairEquivalences
 
 /-!
 # The forcing theorem for actual functions on unordered pairs

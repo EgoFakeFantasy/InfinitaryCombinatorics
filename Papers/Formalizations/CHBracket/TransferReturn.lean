@@ -1,4 +1,7 @@
 import Formalizations.CHBracket.TransferGeneric
+import Formalizations.CHBracket.ColorSeed
+import Formalizations.CHBracket.TransferAbsolute
+import Formalizations.CHBracket.TransferPattern
 
 /-!
 # Returning a common family in the first copy

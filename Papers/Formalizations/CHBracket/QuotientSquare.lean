@@ -1,4 +1,5 @@
-import Formalizations.CHBracket.QuotientSets
+import Formalizations.CHBracket.RelativeTables
+import Formalizations.CHBracket.OrdinalLaws
 
 /-!
 # The independent product as an internal poset

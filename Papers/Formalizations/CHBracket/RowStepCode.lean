@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.RowMembership
+import Formalizations.CHBracket.RowRepresentatives
 
 /-!
 # Small codes for two-step conditions

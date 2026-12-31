@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.ArrayBackward
+import Formalizations.CHBracket.ArrayNodes
 
 /-!
 # Trees to which quotient fusion applies

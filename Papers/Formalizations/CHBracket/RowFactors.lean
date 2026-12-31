@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.RowFactorization
+import Formalizations.CHBracket.AlternatingCollapse
 
 /-!
 # A factor is either Sacks or countably closed

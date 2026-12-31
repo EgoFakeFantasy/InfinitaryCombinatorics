@@ -1,4 +1,6 @@
-import Formalizations.CHBracket.PrefixSacks
+import Formalizations.CHBracket.TwoSentence
+import Formalizations.CHBracket.RelativeBound
+import Formalizations.CHBracket.AlternatingRule
 
 /-!
 # Going from unboundedly many indices to a two-color set

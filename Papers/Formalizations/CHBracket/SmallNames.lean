@@ -1,4 +1,7 @@
-import Formalizations.CHBracket.MixedClauses
+import Formalizations.CHBracket.MeasureExtension
+import Formalizations.CHBracket.ShortGround
+import Formalizations.CHBracket.ShortReading
+import Formalizations.CHBracket.ReflectTests
 
 /-!
 # Names for small sets of elements of any of the three transitive models

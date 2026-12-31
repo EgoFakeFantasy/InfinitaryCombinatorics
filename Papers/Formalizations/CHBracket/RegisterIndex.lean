@@ -1,4 +1,6 @@
-import Formalizations.CHBracket.RegisterDensity
+import Formalizations.CHBracket.PoolCoherence
+import Formalizations.CHBracket.ArrayWords
+import Formalizations.CHBracket.SelectionBasis
 
 /-!
 # Coding histories and seed labels in the first uncountable ordinal

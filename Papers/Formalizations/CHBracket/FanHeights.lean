@@ -1,4 +1,5 @@
-import Formalizations.CHBracket.FanImages
+import Formalizations.CHBracket.FanWide
+import Formalizations.CHBracket.FanJobs
 
 /-!
 # Ground bounds on all the heights needed for splitting

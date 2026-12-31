@@ -1,6 +1,7 @@
 import Formalizations.CHBracket.ChangeTree
 import Formalizations.CHBracket.CommonBase
 import Formalizations.CHBracket.ChangeBase
+import Formalizations.CHBracket.Statement
 
 /-!
 # Invariance of the double successor under Boolean isomorphism

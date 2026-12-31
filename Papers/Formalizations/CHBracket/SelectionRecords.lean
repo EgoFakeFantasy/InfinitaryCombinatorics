@@ -1,4 +1,4 @@
-import Formalizations.CHBracket.SelectionAvoidance
+import Formalizations.CHBracket.SelectionExclusions
 
 /-!
 # Records for pruning a countable cover

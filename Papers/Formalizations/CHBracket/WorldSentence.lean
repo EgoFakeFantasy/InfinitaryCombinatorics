@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.DefinableFamily
+import Formalizations.CHBracket.DefSchemas
 
 /-!
 # Exact first-order recognition of transitive models of ZFC minus Power Set

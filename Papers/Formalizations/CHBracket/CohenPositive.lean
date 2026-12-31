@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.CohenRead
+import Formalizations.CHBracket.JointGoals
 
 /-!
 # A positive extension of every model with continuum ℵ₂

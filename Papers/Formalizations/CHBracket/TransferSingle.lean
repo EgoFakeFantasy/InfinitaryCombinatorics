@@ -1,4 +1,5 @@
 import Formalizations.CHBracket.TransferReturn
+import Formalizations.CHBracket.TransferAll
 
 /-!
 # The case without protected coordinates
