@@ -1,4 +1,5 @@
-import Formalizations.UniversalNull.FiniteAntichain
+import Formalizations.UniversalNull.Cylinder
+import Formalizations.UniversalNull.RandomOrder
 
 /-! The remainder of a finite subcover is small in the completed
 measure algebra. Almost inclusion is used on both sides. -/
@@ -21,9 +22,6 @@ local_alias "card" => M.CardinalLessOrEqual pairs
 local_alias "prod" => M.IsCartesianProduct pairs
 local_alias "fin" => Finite_d pairs w
 local_alias "fn" => M.IsSetFunctionFromTo pairs
-open InfinitaryCombinatorics.Formalizations.UniversalNull.Samples
-open Mesh Birth
-open Samples.Disintegration
 open YesMetaZFC.SetTheory.Internal
 
 variable (hw : M.IsOmega w) (random : Full_d pairs w P D V)

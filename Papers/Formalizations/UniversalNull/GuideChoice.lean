@@ -2,6 +2,7 @@ import Formalizations.UniversalNull.ChargeGuide
 import Formalizations.UniversalNull.RateAgreement
 import Formalizations.UniversalNull.NameChoice
 import Formalizations.UniversalNull.ForceCharge
+import Formalizations.UniversalNull.WeakExtension
 
 /-! Choose a uniform extension of a state while retaining exact readings on rectangles selected by the generic. -/
 noncomputable section

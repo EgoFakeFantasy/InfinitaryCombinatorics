@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.NameIntegral
+import Formalizations.UniversalNull.TileProjection
 
 /-! The integration and restriction rules for successive complete embeddings. -/
 noncomputable section

@@ -1,5 +1,4 @@
 import Formalizations.UniversalNull.TrialFilter
-import Formalizations.UniversalNull.ValuePositive
 import Formalizations.UniversalNull.DenseState
 
 /-! Every strictly positive probability on a Boolean algebra admits a

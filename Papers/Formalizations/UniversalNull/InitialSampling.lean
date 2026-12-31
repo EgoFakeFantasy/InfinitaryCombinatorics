@@ -1,6 +1,6 @@
 import Formalizations.UniversalNull.PresentationMaps
 import Formalizations.UniversalNull.OpenPresentation
-import Formalizations.UniversalNull.DirectedFixedInputs
+import Formalizations.UniversalNull.TupleLocalMoves
 
 /-! Direct sampling in the recomputed random extension of the forcing
 completion of the forest. This uses one base action for all finite tuples. -/

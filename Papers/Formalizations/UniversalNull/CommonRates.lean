@@ -26,20 +26,21 @@ variable {μ ν ξ η α β γ δ ρ σ τ E₂ X₂ Y₂ K₀ K₁ K₂ A₁ A�
 variable {e e₀ e₁ d₀ d₁ t₀ t₁ s₀ s₁ p₀ p₁ q₀ q₁ r₀ r₁ : M.Domain}
 variable (hw : M.IsOmega w) (py : pow P w)
 open Forest Insertion Samples
-open Samples.Pricing Samples.Disintegration Birth Samples.Average Samples.Mesh
+open Birth Samples.Mesh
 variable (od : Cond_order_d M D V D)
     (unitG : ∀ x r, ent x r G → UnitReal_d pairs w r)
     (cap : ∀ E, fin E → M.MemberSubset E G → CapturedRates_d pairs w D V E)
     (fe : fin E) (needed : ∀ X, M.mem X E → ∃ x r, ent x r G ∧ Rpr_d D V D x X)
 
-variable (M : Structure.{u}) in
+variable (M)
 set_predicate EventEntry_d / eventEntry_m (u X D V) bound in M :=
   ⟪∃ x r, kpair_sat_l(u,x,r) ∧ rpr_sat_l(D,V,D,x,X)⟫
 
-variable (M : Structure.{u}) in
 set_predicate PriceSource_d / priceSource_m (p X D V G H h) bound in M :=
   ⟪∃ x r s, entry_sat_l(p,x,h) ∧ rpr_sat_l(D,V,D,x,X) ∧ entry_sat_l(x,r,G) ∧
     entry_sat_l(p,s,H) ∧ valueEq_sat_l(r,s)⟫
+
+variable {M}
 
 include hw cap fe needed in
 theoremₛ common_rates :

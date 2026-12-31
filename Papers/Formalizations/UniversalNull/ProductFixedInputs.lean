@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.FixedRectangleColumn
+import Formalizations.UniversalNull.ProductDynamics
 
 /-! For a finite tuple, identify the fixed algebra in the recomputed
 random extension of a relative product. Both sides of the comparison

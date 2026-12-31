@@ -1,7 +1,6 @@
 import Formalizations.UniversalNull.OrderPrice
 import Formalizations.UniversalNull.SampleMixture
 import Formalizations.UniversalNull.QuotientPanel
-import Formalizations.UniversalNull.FiniteState
 
 /-! A countable cover by directed sets gives a strictly positive charge on the completion. -/
 noncomputable section

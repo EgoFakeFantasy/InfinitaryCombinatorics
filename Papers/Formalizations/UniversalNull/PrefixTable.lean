@@ -1,4 +1,4 @@
-import Formalizations.UniversalNull.PrefixAction
+import Formalizations.UniversalNull.PrefixPieces
 
 /-! A finite relation between cylinders records the whole spatial
 bijection. The relation may list overlapping, redundant rules. -/

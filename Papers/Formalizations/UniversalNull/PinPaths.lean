@@ -1,5 +1,5 @@
 import Formalizations.UniversalNull.MassChange
-import Formalizations.UniversalNull.DiagonalFrame
+import Formalizations.UniversalNull.ReorderRows
 
 /-! The new diagonal coordinate is rekeyed with the same table as
 the other extra inputs. The diagram is checked before taking masses. -/

@@ -1,5 +1,6 @@
 import Formalizations.UniversalNull.StoneMixture
 import Formalizations.UniversalNull.BirthReverse
+import Formalizations.UniversalNull.RelativeStrict
 
 /-! Strict state on the quotient over the random-input side, for the
 actual completed amalgam constructed from the forest and the old product. -/

@@ -1,5 +1,4 @@
-import Formalizations.UniversalNull.RandomRectCover
-import Formalizations.UniversalNull.FactorPoint
+import Formalizations.UniversalNull.RandomRectTruth
 
 noncomputable section
 namespace InfinitaryCombinatorics.Formalizations.UniversalNull.Preparation

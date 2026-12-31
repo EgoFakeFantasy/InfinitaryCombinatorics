@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.RowIdentity
+import Formalizations.UniversalNull.SampleInjections
 
 /-! Reinterpret an actual joint input in two steps. On the second
 block this is recomputation over a larger base for every old event. -/

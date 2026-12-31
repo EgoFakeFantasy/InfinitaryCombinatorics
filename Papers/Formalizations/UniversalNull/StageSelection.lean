@@ -26,8 +26,8 @@ open YesMetaZFC.SetTheory.Internal
 variable {μ ν ξ η α β γ δ ρ σ τ E₂ X₂ Y₂ K₀ K₁ K₂ A₁ A₂ : M.Domain}
 variable {e e₀ e₁ d₀ d₁ t₀ t₁ s₀ s₁ p₀ p₁ q₀ q₁ r₀ r₁ : M.Domain}
 variable (hw : M.IsOmega w) (py : pow P w)
-open Forest Insertion Samples BooleanZF Compression Support
-open RandomInput Samples.Pricing
+open Forest Insertion BooleanZF Compression Support
+open RandomInput
 variable {Γ Δ Ω Θ Ξ Φ Ψ : M.Domain}
     (ia : M.IsInfiniteCardinal pairs w a) (sk : Ground.Level_d pairs a k)
     (ik : M.IsInfiniteCardinal pairs w k)

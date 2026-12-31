@@ -1,6 +1,6 @@
-import Formalizations.UniversalNull.AssembleRates
 import Formalizations.UniversalNull.RatePullback
 import Formalizations.UniversalNull.ChainAgreement
+import Formalizations.UniversalNull.RateSheets
 
 noncomputable section
 namespace InfinitaryCombinatorics.Formalizations.UniversalNull.Preparation

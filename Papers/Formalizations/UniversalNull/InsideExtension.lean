@@ -1,5 +1,5 @@
-import Formalizations.UniversalNull.SyncFilter
 import YesMetaZFC.Model.Forcing.Boolean.RegularExtension
+import Formalizations.UniversalNull.RandomRect
 
 /-! Extract the actual intermediate universe and generic set in any
 isomorphic presentation of the forcing extension, preserving parameters. -/

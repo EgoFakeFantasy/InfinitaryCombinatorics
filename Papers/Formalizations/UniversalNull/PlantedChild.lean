@@ -1,4 +1,7 @@
 import Formalizations.UniversalNull.EmptyDiagram
+import Formalizations.UniversalNull.GroveCopy
+import Formalizations.UniversalNull.StackBase
+import Formalizations.UniversalNull.ChildDiagram
 
 /-! Install a sampling mark from a whole petal. The relative product
 at the child's top is identified with the actual one-position algebra

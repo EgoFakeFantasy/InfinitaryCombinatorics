@@ -1,4 +1,3 @@
-import Formalizations.UniversalNull.PreparationFibres
 import Formalizations.UniversalNull.PrescribedGeneric
 
 noncomputable section

@@ -1,5 +1,4 @@
 import Formalizations.UniversalNull.StateSquares
-import Formalizations.UniversalNull.FaRestriction
 
 /-! Restrict a square on the ambient algebras to any two corresponding path endpoints. A state over the source endpoint must first extend to the whole source. -/
 noncomputable section

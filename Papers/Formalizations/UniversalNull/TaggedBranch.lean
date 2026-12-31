@@ -1,6 +1,7 @@
 import Formalizations.UniversalNull.LabelRect
-import Formalizations.UniversalNull.StageValue
 import YesMetaZFC.Model.Forcing.Order.GlobalDense
+import Formalizations.UniversalNull.Branch
+import Formalizations.UniversalNull.CheckedPrefix
 
 /-! A reinterpretation of an old tagged rectangle still reads below
 the specified label at the actual (possibly new) sampled branch. -/

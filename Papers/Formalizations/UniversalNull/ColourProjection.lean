@@ -1,5 +1,5 @@
 import Formalizations.UniversalNull.LabelColours
-import Formalizations.UniversalNull.FixedPresentation
+import Formalizations.UniversalNull.GroveAction
 
 /-! Finite observations are open quotients. Smaller observations factor
 through larger ones without any choice of representatives in a fibre. -/

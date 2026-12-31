@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.CutMoves
+import Formalizations.UniversalNull.ChainSamplerData
 
 /-! Completing all component algebras of one cut together.
 Correctness of the lower square is forced by equivariance. -/

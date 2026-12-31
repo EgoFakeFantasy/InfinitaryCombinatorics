@@ -1,4 +1,4 @@
-import Formalizations.UniversalNull.InitialForward
+import Formalizations.UniversalNull.TupleLocalMoves
 
 /-! Full finite tuple cylinders determine finite measures. The index
 type may be empty and the keys need not be bounded. -/
@@ -9,7 +9,6 @@ open scoped ENNReal Topology
 universe u
 open KeyFiltration DiagonalDensity
 
-open Birth
 open scoped InfinitaryCombinatorics.Forcing
 variable {Z : Type u} [TopologicalSpace Z] {I J K : Type}
 

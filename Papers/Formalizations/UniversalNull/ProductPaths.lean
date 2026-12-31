@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.ProductPath
+import Formalizations.UniversalNull.FlatCommutation
 
 /-! State-preserving paths of a common product over a possibly smaller base, with strictly commuting projections, sections and actions. -/
 noncomputable section

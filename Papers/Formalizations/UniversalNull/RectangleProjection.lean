@@ -1,4 +1,5 @@
-import Formalizations.UniversalNull.SharedRandom
+import Formalizations.UniversalNull.AdjointSection
+import Formalizations.UniversalNull.PositiveRectangle
 
 noncomputable section
 namespace InfinitaryCombinatorics.Formalizations.UniversalNull.Preparation

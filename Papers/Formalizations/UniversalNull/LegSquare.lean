@@ -1,5 +1,6 @@
-import Formalizations.UniversalNull.PathComposition
 import Formalizations.UniversalNull.DenseSquare
+import Formalizations.UniversalNull.PathReduction
+import Formalizations.UniversalNull.OrbitProduct
 
 /-! Change the lower presentation after extending the upper algebra. Strong commutation is required on every new upper point. -/
 noncomputable section

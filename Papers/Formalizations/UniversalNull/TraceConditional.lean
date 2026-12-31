@@ -1,4 +1,6 @@
 import Formalizations.UniversalNull.TraceGeneric
+import Formalizations.UniversalNull.LiftProbability
+import Formalizations.UniversalNull.ClassLaw
 
 /-! Evaluate a quotient probability in a generic extension. The quotient
 agrees with Qread_d on all elements, including every new argument to its

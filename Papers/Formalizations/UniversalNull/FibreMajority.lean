@@ -1,7 +1,6 @@
 import Formalizations.UniversalNull.DirectedMajority
 import Formalizations.UniversalNull.MajoritySide
 import Formalizations.UniversalNull.SectionDensity
-import Formalizations.UniversalNull.SectionMap
 
 noncomputable section
 namespace InfinitaryCombinatorics.Formalizations.UniversalNull.Preparation

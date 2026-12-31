@@ -1,4 +1,4 @@
-import Formalizations.UniversalNull.SplitGraph
+import Formalizations.UniversalNull.Rectangles
 
 /-! Uniqueness over the ground model for full embeddings of the same generic extension. Induction is internal to the target, on the two evaluated graphs. -/
 noncomputable section
@@ -24,11 +24,10 @@ open YesMetaZFC.SetTheory.Internal
 variable {μ ν ξ η α β γ δ ρ σ τ E₂ X₂ Y₂ K₀ K₁ K₂ A₁ A₂ : M.Domain}
 variable {e e₀ e₁ d₀ d₁ t₀ t₁ s₀ s₁ p₀ p₁ q₀ q₁ r₀ r₁ : M.Domain}
 variable (hw : M.IsOmega w) (py : pow P w)
-open Forest Insertion
+open Insertion
 variable (od : Cond_order_d M D V D) (oc : Cond_order_d M C S C)
     (pr : Projection_d pairs C S D V f)
     {Ω : M.Domain → Prop} (gen : Generic_d M D V D Ω)
-open Samples Samples.Pricing
 variable (hb : M.mem b D) (top : ∀ p, M.mem p D → ent p b V)
 local_alias "atD" => extension_l M zf D V D
 local_alias "interp" => fun {N₁ : Structure.{u}} (zz : N₁.Models ZFC) =>

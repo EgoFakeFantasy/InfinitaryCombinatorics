@@ -1,5 +1,4 @@
-import Formalizations.UniversalNull.PathConstant
-import Formalizations.UniversalNull.SamplerSize
+import Formalizations.UniversalNull.ChargedJoins
 
 /-! The absolute end of each path is represented by the two-element
 algebra in the universe of the diagram. -/

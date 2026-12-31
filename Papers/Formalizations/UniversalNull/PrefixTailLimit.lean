@@ -1,4 +1,4 @@
-import Formalizations.UniversalNull.TrackTail
+import Formalizations.UniversalNull.TailComparison
 
 /-! Stripping a fixed prefix does not increase a bound on differing
 bits. Appending a fixed prefix increases it by at most its length. -/

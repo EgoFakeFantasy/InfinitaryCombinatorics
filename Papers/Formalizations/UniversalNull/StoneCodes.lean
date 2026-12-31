@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.CantorMapNames
+import Formalizations.UniversalNull.ZeroReading
 
 /-! A single code and its transport through complete embeddings.
 Both the map and every bit of its random evaluation are transported. -/

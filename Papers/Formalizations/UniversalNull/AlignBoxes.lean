@@ -1,4 +1,6 @@
 import Formalizations.UniversalNull.BoxColors
+import Formalizations.UniversalNull.CellTiles
+import Formalizations.UniversalNull.BoxSide
 
 /-! Transport a decision from one box to another by the row matching.
 Only one of the two forests needs to be constant on its cells. -/

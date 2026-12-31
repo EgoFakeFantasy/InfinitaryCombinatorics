@@ -1,5 +1,4 @@
 import Formalizations.UniversalNull.RandomTrace
-import Formalizations.UniversalNull.Main
 
 /-! A geometric null cover from arbitrarily late hits at greater depths. -/
 noncomputable section

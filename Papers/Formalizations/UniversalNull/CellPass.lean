@@ -1,6 +1,6 @@
 import Formalizations.UniversalNull.PrefixTailLimit
-import Formalizations.UniversalNull.ExtendedCylinder
-import Formalizations.UniversalNull.UnaryAction
+import Formalizations.UniversalNull.HalfTransport
+import Formalizations.UniversalNull.KeyTube
 
 /-! A pass from one cell to another copies the entire payload beyond
 the specified words. This also controls the tail of the unary input. -/

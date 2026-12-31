@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.OverBase
+import Formalizations.UniversalNull.PetalArrows
 
 /-! Use one fresh input and one fixed factor on an entire suffix.
 Every path out of the active cut is now a square over its diagonal

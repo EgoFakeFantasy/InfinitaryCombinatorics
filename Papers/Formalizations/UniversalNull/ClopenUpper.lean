@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.ClopenEstimate
+import Formalizations.UniversalNull.ExhaustiveProbability
 
 /-! The price of a clopen event never exceeds the fair
 word-count ratio. The vote test is made on the actual full algebra. -/

@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.FlattenAction
+import Formalizations.UniversalNull.CompressionTransfer
 
 /-! Local fixed density and compression pass through the same
 equivariant isomorphisms that identify the random extensions. -/

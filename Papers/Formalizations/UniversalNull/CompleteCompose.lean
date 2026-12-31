@@ -1,5 +1,4 @@
 import Formalizations.UniversalNull.Coordinates
-import Formalizations.UniversalNull.ImageSpeed
 
 noncomputable section
 namespace InfinitaryCombinatorics.Formalizations.UniversalNull.Preparation
@@ -24,7 +23,7 @@ open YesMetaZFC.SetTheory.Internal
 variable {μ ν ξ η α β γ δ ρ σ τ E₂ X₂ Y₂ K₀ K₁ K₂ A₁ A₂ : M.Domain}
 variable {e e₀ e₁ d₀ d₁ t₀ t₁ s₀ s₁ p₀ p₁ q₀ q₁ r₀ r₁ : M.Domain}
 variable (hw : M.IsOmega w) (py : pow P w)
-open Forest RandomInput Insertion
+open Forest Insertion
 variable {Φ Ψ Λ Φ' Ψ' Λ' Z₀ Z₁ : M.Domain}
 variable (left : BooleanZF.Cbh_d pairs A R z B S o F)
     (right : BooleanZF.Cbh_d pairs B S o D V b G)

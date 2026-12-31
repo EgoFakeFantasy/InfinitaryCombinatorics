@@ -1,16 +1,17 @@
-import Formalizations.UniversalNull.TrackSample
+import Mathlib.MeasureTheory.Constructions.BorelSpace.ContinuousMap
+import Mathlib.MeasureTheory.Constructions.UnitInterval
+import Formalizations.UniversalNull.KeyExchange
 
 /-! The space of continuous maps on Cantor space is standard Borel,
 and the injective maps form a Borel subset. This lets the same code
 be used in every complete extension. -/
 noncomputable section
 namespace InfinitaryCombinatorics.Formalizations.UniversalNull.ConcreteForest.RandomColumn
-open MeasureTheory Filter Set SamplerState InfinitaryCombinatorics.Forcing
+open MeasureTheory Filter Set
 open scoped ENNReal Topology
 universe u
 open KeyFiltration DiagonalDensity
 
-open scoped InfinitaryCombinatorics.Forcing
 open TopologicalSpace
 
 theorem compact_maps_polish (X : Type) [TopologicalSpace X] [MetrizableSpace X]

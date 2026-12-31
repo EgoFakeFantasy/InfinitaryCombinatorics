@@ -1,6 +1,6 @@
-import Formalizations.UniversalNull.RandomReplies
-import Formalizations.UniversalNull.GroupImage
-import Formalizations.UniversalNull.DiagonalLaw
+import Formalizations.UniversalNull.ActionGeneration
+import Formalizations.UniversalNull.FibreOrbit
+import Formalizations.UniversalNull.IdleFibre
 
 noncomputable section
 namespace InfinitaryCombinatorics.Formalizations.UniversalNull.Preparation

@@ -1,7 +1,6 @@
 import Formalizations.UniversalNull.DynkinAlgebra
 import Formalizations.UniversalNull.CheckedBoolean
 import Formalizations.UniversalNull.ChargeKernel
-import Formalizations.UniversalNull.LawOrder
 import Formalizations.UniversalNull.VoterLaw
 
 /-! Two charges on the checked algebra agree on a directed join once they agree on the entire original family and respect those joins. -/

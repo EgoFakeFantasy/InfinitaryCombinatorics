@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.ThreadRates
+import Formalizations.UniversalNull.ThreadAdjunction
 
 /-! The direct limit of one path of the diagram. The same choices of limits work for all vertical projections, and all old state names are extended over these limits. -/
 noncomputable section

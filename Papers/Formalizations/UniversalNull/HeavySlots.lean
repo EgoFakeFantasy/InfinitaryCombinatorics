@@ -1,5 +1,4 @@
 import Formalizations.UniversalNull.SlotCount
-import Formalizations.UniversalNull.DiagonalTruth
 import DiagramSlots
 
 /-! At row n, avoid every value forced below the given cone by

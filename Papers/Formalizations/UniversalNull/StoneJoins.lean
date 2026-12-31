@@ -14,7 +14,6 @@ open scoped InfinitaryCombinatorics.Forcing
 open TopologicalSpace
 
 variable {M N : Type u} [CompleteBooleanAlgebra M] [CompleteBooleanAlgebra N]
-open Relative
 variable {i : CompleteLatticeHom M N} {H : ℕ → ℕ → N}
 
 variable {μ : Measure Bits}

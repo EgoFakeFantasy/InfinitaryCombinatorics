@@ -1,6 +1,5 @@
 import Formalizations.UniversalNull.FastArrival
 import Formalizations.UniversalNull.RandomMark
-import Formalizations.UniversalNull.FastOrder
 
 noncomputable section
 namespace InfinitaryCombinatorics.Formalizations.UniversalNull.Preparation

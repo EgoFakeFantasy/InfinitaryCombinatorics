@@ -1,5 +1,4 @@
 import Formalizations.UniversalNull.CellShrink
-import Formalizations.UniversalNull.PrefixTargets
 
 /-! Choose one internally bounded list of tiles coding a row.
 The prefix representing a particular cell need not be unique. -/

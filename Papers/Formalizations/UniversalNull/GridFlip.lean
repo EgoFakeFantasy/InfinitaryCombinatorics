@@ -1,4 +1,4 @@
-import Formalizations.UniversalNull.FaGrid
+import Formalizations.UniversalNull.Rectangles
 
 /-! Exchange the coordinates of a relative product while retaining the actual projection graph. -/
 noncomputable section
@@ -24,7 +24,7 @@ open YesMetaZFC.SetTheory.Internal
 variable {μ ν ξ η α β γ δ ρ σ τ E₂ X₂ Y₂ K₀ K₁ K₂ A₁ A₂ : M.Domain}
 variable {e e₀ e₁ d₀ d₁ t₀ t₁ s₀ s₁ p₀ p₁ q₀ q₁ r₀ r₁ : M.Domain}
 variable (hw : M.IsOmega w) (py : pow P w)
-open Forest Insertion Samples
+open Insertion
 variable (grid : Grid_d M C S U T f g X R) (rev : Grid_d M U T C S g f Y W)
 
 variable (M : Structure.{u}) in

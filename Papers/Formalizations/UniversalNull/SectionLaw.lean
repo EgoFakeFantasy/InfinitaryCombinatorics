@@ -1,4 +1,6 @@
 import Formalizations.UniversalNull.SectionEnds
+import Formalizations.UniversalNull.ClassPayoff
+import Formalizations.UniversalNull.SectionSum
 
 /-! A probability on the evaluated second forcing supplies a strict
 conditional law on all ground two-step events simultaneously. -/

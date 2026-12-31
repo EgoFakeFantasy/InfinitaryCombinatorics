@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.CompatibleRead
+import Formalizations.UniversalNull.UnarySection
 
 /-! Every new positive random section admits a positive part on a
 single key. Once the key is fixed, any prescribed old prefix length

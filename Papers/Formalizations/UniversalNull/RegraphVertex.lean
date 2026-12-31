@@ -1,5 +1,6 @@
 import Formalizations.UniversalNull.RegraphAlgebra
-import Formalizations.UniversalNull.SmallCohen
+import Formalizations.UniversalNull.CohenVertex
+import Formalizations.UniversalNull.ColumnPrices
 
 /-! Replacing a representative by the graph with the same ordered pairs preserves all the null cut tests and arbitrary incoming prices. -/
 noncomputable section

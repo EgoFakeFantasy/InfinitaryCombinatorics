@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.SamplerChain
+import Formalizations.UniversalNull.ChainFixedInputs
 
 /-! Reconstruction of the three families of readings at a directed
 limit. Their exact ranges use the fixed-algebra density theorem. -/

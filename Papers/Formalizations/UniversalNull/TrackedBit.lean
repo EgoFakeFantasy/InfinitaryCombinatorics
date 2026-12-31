@@ -49,12 +49,11 @@ set_predicate RowMatch_d / rowMatch_m (H i n s u R z y v) in M :=
     ∃ r ∈ s, entry_sat_l(r,q,R) ∧ (rowBit_sat_l(H,i,n,r) ↔ n ∈ v)⟫
 end
 
-variable (I₀ : kpair_convention_l.Interpretation M) in
+variable (I₀ : kpair_convention_l.Interpretation M)
 set_predicate OnTube_d / onTube_m (w P k m a d V p A L x) in M using I₀ :=
   ⟪∃ q r Y l, kpair_sat_l(x,q,r) ∧ check_sat_l(p,Y,l) ∧
     RandomInput.rect_sat_l(d,V,A,L,l,q,r) ∧ Prefix.keyTube_sat_l(w,P,k,m,a,Y)⟫
 
-variable (I₀ : kpair_convention_l.Interpretation M) in
 set_predicate Tracks_d / tracks_m (w P H i s R u e J h k d V p A L C G) in M using I₀ :=
   ⟪∀ n ∈ w, ∀ m ∈ w, ∀ a ∈ P, ∀ b ∈ e, ∀ z ∈ e, ∀ v,
     bitWindow_sat_l(e,J,b,h,m,a,n,v,z) → ∀ x ∈ C, ∀ y, entry_sat_l(x,y,G) →

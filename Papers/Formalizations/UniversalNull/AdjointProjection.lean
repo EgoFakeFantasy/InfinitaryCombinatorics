@@ -1,5 +1,4 @@
 import Formalizations.UniversalNull.RestrictedAdjoint
-import Formalizations.UniversalNull.Rectangles
 
 noncomputable section
 namespace InfinitaryCombinatorics.Formalizations.UniversalNull.Preparation

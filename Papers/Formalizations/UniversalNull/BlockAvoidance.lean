@@ -1,12 +1,12 @@
 import Formalizations.UniversalNull.FixedSections
-import Formalizations.UniversalNull.RandomEvents
+import Mathlib.MeasureTheory.Measure.Real
 
 /-! Simultaneous avoidance. Work with one new coordinate and an arbitrary
 measurable condition on the complementary block. Countable tests suffice
 even if that condition is chosen after the base point. -/
 noncomputable section
 namespace InfinitaryCombinatorics.Formalizations.UniversalNull.ConcreteForest.RandomColumn
-open MeasureTheory Filter Set SamplerState InfinitaryCombinatorics.Forcing
+open MeasureTheory Filter Set
 open scoped ENNReal Topology
 universe u
 open MeasurableSpace

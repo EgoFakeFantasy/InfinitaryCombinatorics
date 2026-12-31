@@ -1,6 +1,5 @@
 import Formalizations.UniversalNull.PanelOver
-import Formalizations.UniversalNull.DenseState
-import Formalizations.UniversalNull.ChargeTrials
+import Formalizations.UniversalNull.ChargeLocus
 
 /-! Obtain weak states as limits of ultrafilter votes, with every voter avoiding the entire null ideal. -/
 noncomputable section
@@ -27,7 +26,7 @@ variable {μ ν ξ η α β γ δ ρ σ τ E₂ X₂ Y₂ K₀ K₁ K₂ A₁ A�
 variable {e e₀ e₁ d₀ d₁ t₀ t₁ s₀ s₁ p₀ p₁ q₀ q₁ r₀ r₁ : M.Domain}
 variable (hw : M.IsOmega w) (py : pow P w)
 open Forest Insertion Samples
-open Samples.Pricing Samples.Disintegration Birth Samples.Average Samples.Mesh
+open Samples.Pricing Birth Samples.Mesh
 variable (alg : BooleanZF.Boolean_d pairs A R z) (big : BooleanZF.Boolean_d pairs B S o)
     (inc : Inclusion_d pairs A R z B S o h) (ch : Charge_d pairs w A R z f)
     (base : Base_d M B S o D)

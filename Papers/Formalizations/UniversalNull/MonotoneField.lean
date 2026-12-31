@@ -32,11 +32,10 @@ local_alias "supB" => Bsup_d pairs B S
 variable (dy : BooleanDynkin_d pairs B S z P) (ha : M.mem a B)
 local_alias "cupB" => BooleanZF.Join_d pairs B S
 
-variable (Λ : kpair_convention_l.Interpretation M) in
+variable (Λ : kpair_convention_l.Interpretation M)
 set_predicate NegClosed_d / negClosed_m (B S z P) in M using Λ :=
   ⟪∀ x ∈ P, ∀ n, BooleanZF.imp_sat_l(B,S,x,z,n) → n ∈ P⟫
 
-variable (Λ : kpair_convention_l.Interpretation M) in
 set_predicate UpField_d / upField_m (B S z P) in M using Λ :=
   ⟪P ⊆ B ∧ (∀ t, BooleanZF.bsup_sat_l(B,S,B,t) → t ∈ P) ∧
     negClosed_sat_l(B,S,z,P) ∧

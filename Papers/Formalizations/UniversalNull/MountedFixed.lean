@@ -1,5 +1,4 @@
 import Formalizations.UniversalNull.MountedOverlap
-import Formalizations.UniversalNull.ColumnMap
 import Formalizations.UniversalNull.OrbitProduct
 
 /-! The fixed algebra of the relative forest equals precisely the prefix column. -/

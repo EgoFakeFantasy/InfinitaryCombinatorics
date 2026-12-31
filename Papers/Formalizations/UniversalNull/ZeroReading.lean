@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.GroveName
+import Formalizations.UniversalNull.SamplerActivation
 
 /-! Restricting at key zero in the complete Boolean algebra rather
 than merely at individual inputs. -/

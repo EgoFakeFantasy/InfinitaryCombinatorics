@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.RepresentativeNames
+import Formalizations.UniversalNull.SectionDensity
 
 /-! Realize an entire family of varying measurable representatives in a full random step. Both the code and the book of closed sets are allowed to be first-stage names. -/
 noncomputable section

@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.AdditivePrices
+import Formalizations.UniversalNull.DirectedPrices
 
 /-! Continuity of just one side gives a lower bound. Subtracting the bound for the complement from the common total gives the other bound. -/
 noncomputable section

@@ -1,4 +1,6 @@
 import Formalizations.UniversalNull.ProductTruth
+import Formalizations.UniversalNull.OrbitState
+import Formalizations.UniversalNull.ProductOrbit
 
 /-! Preserve the reverse state, including the two distinct positivity requirements, along a common product. -/
 noncomputable section

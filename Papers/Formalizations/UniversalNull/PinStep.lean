@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.RestorePins
+import Formalizations.UniversalNull.ShrinkBox
 
 /-! In the absence of a decision respecting the enlarged set of pins,
 make the opposite decision on a chosen terminal, without disturbing

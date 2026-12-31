@@ -1,6 +1,7 @@
 import Formalizations.UniversalNull.FirstPetal
 import Formalizations.UniversalNull.DiagonalAssembly
 import Formalizations.UniversalNull.MountForest
+import Formalizations.UniversalNull.UnionIndex
 
 /-! Discharge the branch with no petal marks by constructing the union stage. Any remaining pair has an actual least mark in the two separated petals. -/
 noncomputable section

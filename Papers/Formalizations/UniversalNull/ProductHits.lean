@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.ProductSamplerState
+import Formalizations.UniversalNull.ProductReadings
 
 /-! Positive witnesses survive on a narrower rectangle. In the reverse
 case the target is a full random extension of the product. -/

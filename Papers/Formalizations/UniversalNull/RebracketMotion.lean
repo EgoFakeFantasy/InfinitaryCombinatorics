@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.GridMotion
+import Formalizations.UniversalNull.KeyGroup
 
 /-! The associativity map intertwines the induced grid motions.
 This applies separately to each action, without commutativity

@@ -1,6 +1,7 @@
 import Formalizations.UniversalNull.ClonePattern
 import Formalizations.UniversalNull.DenseProbability
 import PredictionDense
+import Formalizations.UniversalNull.CopyCounts
 
 /-! A finite set of prescriptions may use different codes for the same real. One trial meets all of them via a common earlier stage. -/
 noncomputable section
@@ -27,7 +28,7 @@ variable {μ ν ξ η α β γ δ ρ σ τ E₂ X₂ Y₂ K₀ K₁ K₂ A₁ A�
 variable {e e₀ e₁ d₀ d₁ t₀ t₁ s₀ s₁ p₀ p₁ q₀ q₁ r₀ r₁ : M.Domain}
 variable (hw : M.IsOmega w) (py : pow P w)
 open Forest Insertion Samples
-open Samples.Pricing Samples.Disintegration Birth Samples.Average Samples.Mesh
+open Samples.Pricing Samples.Disintegration Birth Samples.Mesh
 
 section
 variable (I₀ : kpair_convention_l.Interpretation M)

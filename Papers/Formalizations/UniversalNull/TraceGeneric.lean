@@ -1,5 +1,6 @@
 import Formalizations.UniversalNull.QuotientTrace
 import Formalizations.UniversalNull.OccurrenceName
+import Formalizations.UniversalNull.PayoffLaw
 
 /-! The images of old events hit by the generic form a directed base.
 Every ultrafilter extending this base has the specified restriction. -/

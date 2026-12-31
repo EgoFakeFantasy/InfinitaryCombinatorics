@@ -1,6 +1,5 @@
-import Formalizations.UniversalNull.CohenVertex
-import Formalizations.UniversalNull.FaUnit
-import Formalizations.UniversalNull.FastArrival
+import Formalizations.UniversalNull.ColumnHom
+import Formalizations.UniversalNull.TaggedTop
 
 /-! The completion of a singleton forcing has exactly one positive serial and embeds completely in any nontrivial top. -/
 noncomputable section
@@ -29,7 +28,7 @@ variable (hw : M.IsOmega w) (py : pow P w)
 variable {θ θ₀ θ₁ Δ Λ Γ Ψ Φ Ω Θ : M.Domain}
 variable (oc : M.IsOrdinal c) (sk : M.IsCardinalSuccessor pairs k a)
 variable {F₀ F₁ N₀ N₁ R₀ R₁ D₀ D₁ H₀ H₁ h₀ h₁ v₀ v₁ : M.Domain}
-open Forest RandomInput Insertion Samples
+open Forest Insertion Samples
 variable (single : ∀ x, M.mem x D ↔ x = u)
     (diag : ∀ x y, ent x y v ↔ M.mem x D ∧ y = x)
     (od : Cond_order_d M D v D)

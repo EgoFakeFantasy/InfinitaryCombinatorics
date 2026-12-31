@@ -1,4 +1,5 @@
-import Formalizations.UniversalNull.ConeMorphism
+import Formalizations.UniversalNull.PathContinuity
+import Formalizations.UniversalNull.DenseCone
 
 /-! Restricting to stages after the appearance of finitely many
 marks does not alter a completion, and preserves continuity. -/

@@ -1,4 +1,5 @@
-import Formalizations.UniversalNull.GroveTau
+import Formalizations.UniversalNull.OpenDemands
+import Formalizations.UniversalNull.GroveColumns
 
 /-! The two open conditions on the forest and the pinned tuple have
 a common realization precisely when their common prefix permits one. -/

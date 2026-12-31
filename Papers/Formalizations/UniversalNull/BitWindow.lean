@@ -1,5 +1,4 @@
 import Formalizations.UniversalNull.SamplerName
-import Formalizations.UniversalNull.RandomRect
 
 noncomputable section
 namespace InfinitaryCombinatorics.Formalizations.UniversalNull.Preparation

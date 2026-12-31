@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.BalancedLimit
+import Formalizations.UniversalNull.Disintegrated
 
 /-! Simultaneous agreement on a ground relation of prescribed prices.
 The map f associates each old element to its actual regular open class. -/

@@ -1,5 +1,4 @@
 import Formalizations.UniversalNull.OpenInclusion
-import Formalizations.UniversalNull.ProjectPanel
 
 /-! Regular open inclusion preserves finite meets, even if the old algebra is incomplete in the larger model. -/
 noncomputable section
@@ -31,7 +30,7 @@ variable {N₁ : Structure.{u}} (Z' : N₁.Models ZFC) (ι : M.Domain → N₁.D
 local_alias "target" => kpair_interpretation_l N₁ Z'.1 (KP.exists_pair (ZF.modelsKP (ZFC.models_zf_l Z')))
 local_alias "edge" => image_entry_iff_l ι inj full (KP.exists_pair kp) Z'.1
 local_alias "im" => image_member_l ι inj full
-open Samples Samples.Mesh Samples.Pricing Samples.Average Birth
+open Samples Birth
 variable (ord : Cond_order_d M B R B) (base : Forest.Regular_d M B R K H z)
     (alg : BooleanZF.Cba_d pairs K H z) {K' H' : N₁.Domain}
     (base' : Forest.Regular_d N₁ (ι B) (ι R) K' H' (ι z)) (alg' : BooleanZF.Cba_d target K' H' (ι z))

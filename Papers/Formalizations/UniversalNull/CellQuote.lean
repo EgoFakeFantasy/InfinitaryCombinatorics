@@ -1,5 +1,6 @@
 import Formalizations.UniversalNull.RepresentativeNames
 import Formalizations.UniversalNull.OpenTiles
+import Formalizations.UniversalNull.ClopenOverlap
 
 noncomputable section
 namespace InfinitaryCombinatorics.Formalizations.UniversalNull.Preparation

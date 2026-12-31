@@ -1,5 +1,4 @@
-import Formalizations.UniversalNull.FullSlot
-import Formalizations.UniversalNull.FactorImage
+import Formalizations.UniversalNull.RandomTrace
 
 noncomputable section
 namespace InfinitaryCombinatorics.Formalizations.UniversalNull.Preparation

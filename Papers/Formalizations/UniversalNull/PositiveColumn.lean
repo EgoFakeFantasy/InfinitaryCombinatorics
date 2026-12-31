@@ -1,5 +1,5 @@
 import Formalizations.UniversalNull.CompleteLeg
-import Formalizations.UniversalNull.ProductOrbit
+import Formalizations.UniversalNull.SampleExtension
 
 /-! Complete a projection from a raw order into a Boolean positive part. Keep the full column, its restriction, and the adjoint in the same diagram. -/
 noncomputable section

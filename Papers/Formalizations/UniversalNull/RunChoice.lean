@@ -1,5 +1,4 @@
 import Formalizations.UniversalNull.PrefixTests
-import Formalizations.UniversalNull.Fixed
 
 /-! Extract a single eligible move and a positive common strengthening from an arbitrary prescribed tail. -/
 noncomputable section

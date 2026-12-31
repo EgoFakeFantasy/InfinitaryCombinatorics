@@ -1,5 +1,4 @@
 import Formalizations.UniversalNull.SampleWeighted
-import Formalizations.UniversalNull.Main
 
 /-! A fixed set of voters for all finite experiments. A natural-number
 tag retains repeated occurrences of the same two-valued state. -/

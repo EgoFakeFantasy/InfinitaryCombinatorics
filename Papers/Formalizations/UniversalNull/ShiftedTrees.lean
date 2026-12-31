@@ -1,6 +1,6 @@
-import Formalizations.UniversalNull.ReorderExtension
 import Formalizations.UniversalNull.PrefixSwaps
 import Formalizations.UniversalNull.MergeForest
+import Formalizations.UniversalNull.ReindexExtension
 
 /-! A single ground key swap separates the active keys of any two trees in a prefix extension. -/
 noncomputable section

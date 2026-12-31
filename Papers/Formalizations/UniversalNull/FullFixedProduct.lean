@@ -1,4 +1,4 @@
-import Formalizations.UniversalNull.ProductSamplerData
+import Formalizations.UniversalNull.ProductAction
 
 /-! When the common algebra is precisely the old fixed algebra, the new
 fixed algebra is precisely the right factor. Strict probabilities can

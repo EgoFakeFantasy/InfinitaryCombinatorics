@@ -1,6 +1,6 @@
-import Formalizations.UniversalNull.QuotientDomain
 import Formalizations.UniversalNull.Fibre
 import Formalizations.UniversalNull.Generic
+import Formalizations.UniversalNull.TwinProjection
 
 noncomputable section
 namespace InfinitaryCombinatorics.Formalizations.UniversalNull.Preparation
@@ -31,7 +31,6 @@ variable {N₁ : Structure.{u}} (Z' : N₁.Models ZFC) (e : M.Domain → N₁.Do
     {P' Q' S' R' : N₁.Domain}
 local_alias "target" => kpair_interpretation_l N₁ Z'.1 (KP.exists_pair (ZF.modelsKP (ZFC.models_zf_l Z')))
 local_alias "edge" => image_entry_iff_l e inj full (KP.exists_pair kp) Z'.1
-open Samples
 local_alias "im" => image_member_l e inj full
 include inj full
 variable (pr : Projection_d pairs C S D V f)

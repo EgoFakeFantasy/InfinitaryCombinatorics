@@ -1,4 +1,6 @@
 import Formalizations.UniversalNull.MarginalTrials
+import Formalizations.UniversalNull.CheckedBoolean
+import Formalizations.UniversalNull.BalancedLimit
 
 noncomputable section
 namespace InfinitaryCombinatorics.Formalizations.UniversalNull.Preparation

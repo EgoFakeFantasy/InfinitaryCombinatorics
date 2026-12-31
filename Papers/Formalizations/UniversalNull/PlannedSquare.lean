@@ -1,7 +1,6 @@
 import Formalizations.UniversalNull.ChoosePlan
 import Formalizations.UniversalNull.PrincipalPoints
 import Formalizations.UniversalNull.PlanCorrect
-import Formalizations.UniversalNull.RowLift
 
 noncomputable section
 namespace InfinitaryCombinatorics.Formalizations.UniversalNull.Preparation

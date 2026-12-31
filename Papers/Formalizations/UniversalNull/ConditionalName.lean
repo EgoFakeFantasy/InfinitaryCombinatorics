@@ -1,4 +1,4 @@
-import Formalizations.UniversalNull.PriceExtension
+import Formalizations.UniversalNull.PayoffLaw
 
 /-! A strictly positive conditional state is presented on representatives.
 A condition supporting x lies in every base event whose image covers x.

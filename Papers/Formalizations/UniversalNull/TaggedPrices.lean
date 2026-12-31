@@ -1,6 +1,5 @@
 import Formalizations.UniversalNull.LocalOrder
 import Formalizations.UniversalNull.PreparationEscape
-import Formalizations.UniversalNull.SampleExtension
 
 noncomputable section
 namespace InfinitaryCombinatorics.Formalizations.UniversalNull.Preparation

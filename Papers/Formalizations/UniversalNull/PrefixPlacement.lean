@@ -25,7 +25,7 @@ local_alias "card" => M.CardinalLessOrEqual pairs
 open InfinitaryCombinatorics.Formalizations.UniversalNull.Forest
 variable {N O e o : M.Domain}
 
-variable (K₀ : kpair_convention_l.Interpretation M) in
+variable (K₀ : kpair_convention_l.Interpretation M)
 set_predicate Placement_d / placement_m () bound in M using K₀ :=
   ⟪∀ w P X T R b D V A S z F G r, Formula.satisfies_isOmega_iff(w) →
     Formula.satisfies_isPowerSet_iff(P,w) → system_sat_l(w,P,X,T,R,b,D,V) →
@@ -43,7 +43,6 @@ set_predicate Placement_d / placement_m () bound in M using K₀ :=
                   ¬ CantorMass.agree_sat_l(i,a,x) ∧ ¬ CantorMass.agree_sat_l(m,y,x)) →
                 point_sat_l(f,k,x,k,x))⟫
 
-variable (K₀ : kpair_convention_l.Interpretation M) in
 set_predicate Sends_d / sends_m (w P C E m f) in M using K₀ :=
   ⟪(∀ c ∈ C, ∀ k i a y, tile_sat_l(c,k,i,a) → entry_sat_l(c,y,E) →
       ∀ u ∈ P, ∀ v ∈ P, replaces_sat_l(w,P,i,a,m,y,u,v) → point_sat_l(f,k,u,k,v)) ∧

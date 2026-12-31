@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.ComplementBound
+import Formalizations.UniversalNull.ClopenUpper
 
 /-! The price on the full random algebra agrees exactly with
 fair-coin mass on every internally clopen set. -/

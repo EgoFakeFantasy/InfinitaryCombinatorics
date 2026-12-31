@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.PrefixMatching
+import Formalizations.UniversalNull.PrefixImage
 
 /-! The simultaneous exchange is an involution, including at
 points outside every listed cylinder. -/

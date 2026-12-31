@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.ThreadLeg
+import Formalizations.UniversalNull.ChainMaps
 
 noncomputable section
 namespace InfinitaryCombinatorics.Formalizations.UniversalNull.Preparation

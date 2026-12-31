@@ -1,4 +1,7 @@
 import Formalizations.UniversalNull.CutSerial
+import Formalizations.UniversalNull.PriceRestriction
+import Formalizations.UniversalNull.LayoutArrows
+import Formalizations.UniversalNull.DiagramMarks
 
 /-! Truncation keeps the support and the numbering. Only the active serial domain changes. The restricted charge is still strictly positive. -/
 noncomputable section

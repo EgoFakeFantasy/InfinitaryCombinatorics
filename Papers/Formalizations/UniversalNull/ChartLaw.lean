@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.CoinLaw
+import Formalizations.UniversalNull.FixedQuantiles
 
 /-! Conversely, any chart pushes an atomless law with conull domain to a genuine atomless Borel probability. -/
 noncomputable section

@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.CompleteProjection
+import Formalizations.UniversalNull.ThreadLeg
 
 noncomputable section
 namespace InfinitaryCombinatorics.Formalizations.UniversalNull.Preparation

@@ -1,5 +1,4 @@
 import Formalizations.UniversalNull.SamplerData
-import Formalizations.UniversalNull.StateCoherence
 
 /-! Specified maps, including the prescribed finite-position quotient
 names. Composition preserves all joint events and all four families of

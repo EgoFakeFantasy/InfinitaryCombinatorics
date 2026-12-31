@@ -1,4 +1,6 @@
 import Formalizations.UniversalNull.SourceCover
+import Formalizations.UniversalNull.SideJoin
+import Formalizations.UniversalNull.MajoritySeed
 
 /-! A robust majority must be visible on at least one source cell at every stronger condition. -/
 noncomputable section
@@ -24,7 +26,7 @@ open YesMetaZFC.SetTheory.Internal
 variable {μ ν ξ η α β γ δ ρ σ τ E₂ X₂ Y₂ K₀ K₁ K₂ A₁ A₂ : M.Domain}
 variable {e e₀ e₁ d₀ d₁ t₀ t₁ s₀ s₁ p₀ p₁ q₀ q₁ r₀ r₁ : M.Domain}
 variable (hw : M.IsOmega w) (py : pow P w)
-open Forest Insertion Samples
+open Forest Insertion
 open RandomInput BooleanZF
 open Prefix
 variable {Φ Ψ : M.Domain}

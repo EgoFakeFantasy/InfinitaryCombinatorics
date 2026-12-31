@@ -1,6 +1,6 @@
 import Formalizations.UniversalNull.ForceChargeHit
 import Formalizations.UniversalNull.ChargeDetection
-import Formalizations.UniversalNull.GenericBoolean
+import Formalizations.UniversalNull.AdjointSection
 
 /-! Generic truth on the common algebra bounds every positivity event by its projection. -/
 noncomputable section

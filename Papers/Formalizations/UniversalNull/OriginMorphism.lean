@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.OriginSerial
+import Formalizations.UniversalNull.PushedFit
 
 /-! The morphism from the initial condition preserves the common tag, including when a target serial has several names. -/
 noncomputable section

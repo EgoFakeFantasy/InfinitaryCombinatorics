@@ -1,5 +1,5 @@
-import Formalizations.UniversalNull.TapeSlots
-import Formalizations.UniversalNull.CompatibleRead
+import Formalizations.UniversalNull.TapeIndex
+import Formalizations.UniversalNull.LabelRect
 
 /-! A single prefix length suffices to read all the terminal cells
 with keys below a given level. -/

@@ -1,4 +1,6 @@
 import Formalizations.UniversalNull.RowIdentity
+import Formalizations.UniversalNull.TableDecisions
+import Formalizations.UniversalNull.MountedReadings
 
 /-! Compute both sides of the forward sampler equation on clopen
 row tests. The old side uses the recomputed law on the whole tuple. -/

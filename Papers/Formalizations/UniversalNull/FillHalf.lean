@@ -1,5 +1,4 @@
 import Formalizations.UniversalNull.SidePartition
-import Formalizations.UniversalNull.DiagonalAbsolute
 
 /-! A strict majority survives every sufficiently small clopen deletion, uniformly in old partitions. -/
 noncomputable section

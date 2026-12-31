@@ -1,4 +1,4 @@
-import Formalizations.UniversalNull.UnionIndex
+import Formalizations.UniversalNull.DiagramMarks
 
 noncomputable section
 namespace InfinitaryCombinatorics.Formalizations.UniversalNull.Preparation

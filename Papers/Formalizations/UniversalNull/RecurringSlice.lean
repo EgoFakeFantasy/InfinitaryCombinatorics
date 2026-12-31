@@ -1,4 +1,4 @@
-import Formalizations.UniversalNull.WeakDisintegration
+import Formalizations.UniversalNull.ConditionalHit
 
 noncomputable section
 namespace InfinitaryCombinatorics.Formalizations.UniversalNull.Preparation

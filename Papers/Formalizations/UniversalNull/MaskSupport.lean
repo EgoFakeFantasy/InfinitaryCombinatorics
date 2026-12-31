@@ -1,5 +1,4 @@
 import Formalizations.UniversalNull.ReopenedInput
-import Formalizations.UniversalNull.ChargeKernel
 
 /-! On the open set where an old event can have positive conditional value, every old mask above that event must hold. -/
 noncomputable section

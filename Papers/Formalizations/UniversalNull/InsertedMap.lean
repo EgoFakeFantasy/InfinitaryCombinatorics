@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.LabelledTube
+import Formalizations.UniversalNull.CompletionPull
 
 noncomputable section
 namespace InfinitaryCombinatorics.Formalizations.UniversalNull.Preparation

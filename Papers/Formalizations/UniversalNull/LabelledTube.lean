@@ -1,6 +1,7 @@
 import Formalizations.UniversalNull.LabelledImage
 import Formalizations.UniversalNull.SampleSupport
 import Formalizations.UniversalNull.RandomClopens
+import Formalizations.UniversalNull.LabelOverlap
 
 noncomputable section
 namespace InfinitaryCombinatorics.Formalizations.UniversalNull.Preparation

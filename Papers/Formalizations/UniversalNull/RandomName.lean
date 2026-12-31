@@ -21,13 +21,11 @@ variable {A B E F G H I J K L S U W Y z : M.Domain}
 
 open YesMetaZFC.SetTheory.Internal
 variable {C : M.Domain}
-section
 variable (I₀ : kpair_convention_l.Interpretation M)
 set_predicate Sample_d / sample_m (w E S C G x) in M using I₀ :=
   ⟪x ⊆ w ∧ (∀ f ∈ S, ∀ J, ¬ RandomCode.recurs_sat_l(w,E,J,f,x)) ∧
     (∀ Y ∈ G, inTree_sat_l(w,Y,x)) ∧
     ∀ K ∈ C, inTree_sat_l(w,K,x) ↔ K ∈ G⟫
-end
 
 def sample : UnarySchema 5 := {
   code := closedₛ sample_m (.bound 5) (.bound 4) (.bound 3) (.bound 2) (.bound 1) .newest }
@@ -69,8 +67,6 @@ theoremₛ sample_extension (hw : M.IsOmega w) (random : Full_d pairs w P D V)
   intro i hi
   exact mem.symm.trans (((link (flip ay) ak) (e i) (mem.mpr hi)).trans mem)
 
-section
-variable (I₀ : kpair_convention_l.Interpretation M)
 set_predicate NamedPoint_d / namedPoint_m () bound in M using I₀ :=
   ⟪∀ w P D V E, Formula.satisfies_isOmega_iff(w) → Full_d(w,P,D,V) →
     RandomCode.alphabet_sat_l(w,E) →
@@ -80,7 +76,6 @@ set_predicate NamedPoint_d / namedPoint_m () bound in M using I₀ :=
       check_sat_l(P,w,k) ∧ check_sat_l(P,E,r) ∧ check_sat_l(P,S,t) ∧
       check_sat_l(P,C,l) ∧ gname_sat_l(D,P,g) ∧ name_sat_l(D,a) ∧ norm_name_sat_l(D,V,D,a,a) ∧
       force_all_anchor_sat_l[⟨sample.code.erase,sample.code.closed⟩] (rowₛ[a,g,l,t,r,k],D,V,D)⟫
-end
 
 theoremₛ named_point_in_model (enum : Nat → M.Domain) (onto : Function.Surjective enum) :
     NamedPoint_d pairs := by

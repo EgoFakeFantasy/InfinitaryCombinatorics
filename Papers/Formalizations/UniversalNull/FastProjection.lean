@@ -1,4 +1,3 @@
-import Formalizations.UniversalNull.FastLift
 import Formalizations.UniversalNull.Preservation
 
 noncomputable section

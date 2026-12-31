@@ -1,7 +1,5 @@
 import Formalizations.UniversalNull.PointCharge
-import Formalizations.UniversalNull.PullbackState
 import Formalizations.UniversalNull.PositiveCarrier
-import Formalizations.UniversalNull.CheckedBoolean
 
 /-! In each generic extension the generic itself is the identity pullback state on the checked algebra. -/
 noncomputable section

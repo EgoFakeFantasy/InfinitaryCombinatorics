@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.ForwardTests
+import Formalizations.UniversalNull.PinMassMeasurable
 
 /-! The initial forward identity on the whole completion. Every choice
 of pins, additional inputs, test box and event uses the same state. -/

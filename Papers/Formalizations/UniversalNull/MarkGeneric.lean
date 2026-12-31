@@ -1,5 +1,6 @@
 import Formalizations.UniversalNull.LabelledGeneric
 import Formalizations.UniversalNull.MarkRelation
+import Formalizations.UniversalNull.InsideExtension
 
 noncomputable section
 namespace InfinitaryCombinatorics.Formalizations.UniversalNull.Preparation

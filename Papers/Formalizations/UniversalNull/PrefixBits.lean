@@ -1,5 +1,4 @@
-import Formalizations.UniversalNull.PrefixUniformForest
-import Formalizations.UniversalNull.FullRandom
+import Formalizations.UniversalNull.PrefixTargets
 
 /-! Disjoint columns of a single full random input. At each source
 one column reads a unary key and a second reads the Cantor coordinate. -/

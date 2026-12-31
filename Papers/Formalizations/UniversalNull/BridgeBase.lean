@@ -1,4 +1,4 @@
-import Formalizations.UniversalNull.PlantedSample
+import Formalizations.UniversalNull.StackBase
 
 /-! A base may lie strictly above the algebra used to form the
 product. Keep its entire relative product as a new intermediate base.

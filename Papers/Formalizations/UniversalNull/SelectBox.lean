@@ -1,5 +1,6 @@
 import Formalizations.UniversalNull.OldMajority
 import Formalizations.UniversalNull.SideJoin
+import Formalizations.UniversalNull.BoxPartition
 
 /-! Positive and negative anchors for the fixed algebra. Evaluate an
 arbitrary section in a generic extension and return to a decision on

@@ -1,4 +1,5 @@
-import Formalizations.UniversalNull.ProductDynamics
+import Formalizations.UniversalNull.BirthQuotient
+import Formalizations.UniversalNull.ReturnEvent
 
 /-! Construct the complete map from the relative product using its
 fixed rectangles. No density of all the recomputed random events is

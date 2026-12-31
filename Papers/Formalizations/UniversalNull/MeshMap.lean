@@ -1,5 +1,4 @@
-import Formalizations.UniversalNull.GridSum
-import Formalizations.UniversalNull.CheckedState
+import Formalizations.UniversalNull.MeshOps
 
 /-! Preservation and reflection of finite-grid arithmetic by the check
 map. Both meshes and trial sizes are taken in the relevant model. -/

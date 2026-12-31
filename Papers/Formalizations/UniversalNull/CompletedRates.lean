@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.CompletedFaces
+import Formalizations.UniversalNull.TerminalChain
 
 noncomputable section
 namespace InfinitaryCombinatorics.Formalizations.UniversalNull.Preparation

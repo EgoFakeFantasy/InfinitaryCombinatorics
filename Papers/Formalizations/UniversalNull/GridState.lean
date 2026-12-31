@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.CheckedGrid
+import Formalizations.UniversalNull.QuotientTransfer
 
 /-! Evaluate the quotient of the checked relative product by its
 second coordinate. The completion includes all new regular opens. -/

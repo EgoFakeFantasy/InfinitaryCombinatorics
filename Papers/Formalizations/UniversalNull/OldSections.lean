@@ -20,7 +20,6 @@ variable {A B S z F G I U E W K u v : M.Domain}
 open CantorMass
 variable {H Y C Q L O N : M.Domain}
 
-section
 variable (J : kpair_convention_l.Interpretation M)
 set_predicate Pieces_d / pieces_m (w P B) in M using J :=
   ⟪(∀ X ∈ B, CantorMass.meas_sat_l(w,P,X)) ∧
@@ -31,7 +30,6 @@ set_predicate FromOld_d / fromOld_m (w P B X) in M using J :=
   ⟪∀ Y, CantorMass.meas_sat_l(w,P,Y) →
     (∀ E ∈ B, CantorMass.almost_sat_l(w,P,E,X) → CantorMass.almost_sat_l(w,P,E,Y)) →
     CantorMass.almost_sat_l(w,P,X,Y)⟫
-end
 
 theoremₛ old_piece (hw : M.IsOmega w) (py : M.IsPowerSetOf P w)
     (old : Pieces_d pairs w P B) (built : FromOld_d pairs w P B X)
@@ -79,14 +77,11 @@ variable (M : Structure.{u})
 set_predicate AllRows_d / allRows_m (P R I X) in M :=
   ⟪∀ x, x ∈ X ↔ x ∈ P ∧ ∀ i ∈ I, entry_sat_l(i,x,R)⟫
 end
-section
-variable (J : kpair_convention_l.Interpretation M)
 set_predicate RefineRows_d / refineRows_m (w P B R I) in M using J :=
   ⟪(∀ i ∈ I, ∀ Y, (∀ x, x ∈ Y ↔ x ∈ P ∧ entry_sat_l(i,x,R)) → FromOld_d(w,P,B,Y)) →
     ∀ X, allRows_sat_l(P,R,I,X) → ∀ A, A ⊆ X → ¬ CantorMass.null_sat_l(w,P,A) →
       ∀ U ∈ B, A ⊆ U → ∃ E ∈ B, E ⊆ U ∧ CantorMass.almost_sat_l(w,P,E,X) ∧
         ∃ C, C ⊆ A ∧ C ⊆ E ∧ ¬ CantorMass.null_sat_l(w,P,C)⟫
-end
 
 theoremₛ refine_rows (hw : M.IsOmega w) (py : M.IsPowerSetOf P w)
     (old : Pieces_d pairs w P B) (fi : Finite_d pairs w I) (R : M.Domain) :

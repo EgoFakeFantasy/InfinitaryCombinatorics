@@ -27,9 +27,9 @@ variable {e e₀ e₁ d₀ d₁ t₀ t₁ s₀ s₁ p₀ p₁ q₀ q₁ r₀ r�
 variable (hw : M.IsOmega w) (py : pow P w)
 open RandomInput
 variable {Φ Ψ Λ Ξ Δ Θ Φ₁ Ψ₁ Λ₁ Δ₁ y₁ B₁ G₁ H₁ N₁ O₁ : M.Domain}
-open Forest Insertion Samples.Pricing
+open Forest Insertion
 
-open Samples Samples.Average Samples.Disintegration Birth BooleanZF
+open Samples Samples.Disintegration Birth BooleanZF
 open YesMetaZFC.SetTheory.InnerModel
 open Prefix
 variable (src : Cba_d pairs Y L o) (pos : PositivePart_d M Y L o B R)

@@ -1,4 +1,4 @@
-import Formalizations.UniversalNull.ProfileIntegral
+import Formalizations.UniversalNull.ProfileBounds
 
 /-! Exact endpoint codes for constant zero and one, as required in
 the existing probability interface. -/

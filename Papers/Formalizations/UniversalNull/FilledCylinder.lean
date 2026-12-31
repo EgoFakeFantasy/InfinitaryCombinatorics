@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.ExtendedCylinder
+import Formalizations.UniversalNull.DiagonalRealization
 
 /-! Pulling a random section back along a cylinder replacement preserves
 its normalized error bound, with the original error set as witness. -/

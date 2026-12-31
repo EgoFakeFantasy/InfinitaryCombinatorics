@@ -1,4 +1,7 @@
 import Formalizations.UniversalNull.RelationName
+import Formalizations.UniversalNull.NameChoice
+import Formalizations.UniversalNull.RateAgreement
+import Formalizations.UniversalNull.ReadRating
 
 /-! Choose one name agreeing with every earlier state simultaneously. A single distinguished predecessor would not suffice at intermediate limits. -/
 noncomputable section
@@ -28,7 +31,7 @@ open Forest Insertion
 variable (od : Cond_order_d M D V D) (oc : Cond_order_d M C S C)
     (pr : Projection_d pairs C S D V f)
     {Ω : M.Domain → Prop} (gen : Generic_d M D V D Ω)
-open Samples Samples.Pricing
+open Samples
 variable (hb : M.mem b D) (top : ∀ p, M.mem p D → ent p b V)
 local_alias "atD" => extension_l M zf D V D
 local_alias "interp" => fun {N₁ : Structure.{u}} (zz : N₁.Models ZFC) =>

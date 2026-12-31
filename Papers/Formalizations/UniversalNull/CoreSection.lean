@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.CoreTable
+import Formalizations.UniversalNull.SectionDensity
 
 /-! The section of the ground occurrence value is exactly the random
 event represented by the union of the reinterpreted closed cores. -/

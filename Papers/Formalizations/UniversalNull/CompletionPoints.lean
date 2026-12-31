@@ -1,5 +1,4 @@
 import Formalizations.UniversalNull.LabelledGeneric
-import Formalizations.UniversalNull.OpenPart
 import Formalizations.UniversalNull.PathSquare
 import Formalizations.UniversalNull.ClosedEmbedding
 

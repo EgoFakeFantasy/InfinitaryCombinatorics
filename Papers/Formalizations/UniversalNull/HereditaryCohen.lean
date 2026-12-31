@@ -1,5 +1,7 @@
 import Formalizations.UniversalNull.CohenLayer
 import Formalizations.UniversalNull.PaidLeg
+import Formalizations.UniversalNull.SmallCohen
+import Formalizations.UniversalNull.RegraphVertex
 
 /-! A Cohen mark over the full ambient algebra with actual hereditarily small carrier, order and action. The Boolean zero stays equal to the empty set. -/
 noncomputable section

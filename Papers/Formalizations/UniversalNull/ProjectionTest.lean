@@ -20,7 +20,6 @@ variable {A B S z F G I U E W K u v : M.Domain}
 open CantorMass
 variable {H Y C Q L O N : M.Domain}
 
-section
 variable (J : kpair_convention_l.Interpretation M)
 set_predicate RowFit_d / rowFit_m (w P R j i H b) in M using J :=
   ⟪∃ F U, entry_sat_l(b,F,R) ∧ CantorMass.error_sat_l(w,P,j,U) ∧
@@ -42,7 +41,6 @@ set_predicate OldTests_d / oldTests_m (w P Q B I T O) in M using J :=
   ⟪∀ l ∈ w, ∀ G, Formula.satisfies_isFunctionFromTo_iff(G,I,Q) →
     (∀ i H, entry_sat_l(i,H,G) → allowed_sat_l(O,i,H) ∧ CantorMass.clopen_sat_l(w,P,H)) →
     ∀ Y, (∀ b, b ∈ Y ↔ b ∈ P ∧ Above_d(w,P,I,T,l,G,b)) → fromOld_sat_l(w,P,B,Y)⟫
-end
 
 theoremₛ slice_iff (fg : M.IsSetFunctionFromTo pairs G I Q) (ih : ent i H G) (x : M.Domain) :
     Slice_d M G i x ↔ M.mem x H :=
@@ -93,8 +91,6 @@ theoremₛ fit_rows (hw : M.IsOmega w) (py : M.IsPowerSetOf P w)
   subst Y
   exact ⟨V,ev,fun x hx => (away x hx).trans (slice_iff Z fg ih x).symm⟩
 
-section
-variable (J : kpair_convention_l.Interpretation M)
 set_predicate ProjectionTest_d / projectionTest_m () bound in M using J :=
   ⟪∀ w P Q B I R T O A, Formula.satisfies_isOmega_iff(w) →
     Formula.satisfies_isPowerSet_iff(P,w) → Formula.satisfies_isPowerSet_iff(Q,P) →
@@ -108,7 +104,6 @@ set_predicate ProjectionTest_d / projectionTest_m () bound in M using J :=
     ∃ D ∈ B, ¬ CantorMass.null_sat_l(w,P,D) ∧ ∃ Y,
       (∀ b, b ∈ Y ↔ b ∈ P ∧ PositiveSection_d(w,P,I,R,T,b)) ∧
       CantorMass.almost_sat_l(w,P,D,Y)⟫
-end
 
 theoremₛ projection_test_in_model : ProjectionTest_d pairs := by
   intro w P Q B I R T O A hw py pow old fi total uniq sing tests ap pos data avail

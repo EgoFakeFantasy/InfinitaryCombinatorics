@@ -1,4 +1,6 @@
 import Formalizations.UniversalNull.SelectedEvents
+import Formalizations.UniversalNull.FilterPullback
+import Formalizations.UniversalNull.SplitGenerics
 
 /-! Generator identities in the two-stage presentation of a random input. -/
 noncomputable section

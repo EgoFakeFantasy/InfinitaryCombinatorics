@@ -1,5 +1,4 @@
-import Formalizations.UniversalNull.TableMovement
-import Formalizations.UniversalNull.PrefixOpen
+import Formalizations.UniversalNull.KeyTube
 
 /-! A prefix attachment followed by a nonsingular homeomorphism is a bijection onto the corresponding clopen. This chart applies to both table coordinates and remaining inputs. -/
 noncomputable section

@@ -1,5 +1,4 @@
 import Formalizations.UniversalNull.CompletionPoints
-import Formalizations.UniversalNull.CompleteProjection
 import Formalizations.UniversalNull.CutAdjoints
 
 /-! A projection with a section presents its lower completion as the saturated opens inside the upper one. -/

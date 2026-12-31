@@ -1,5 +1,4 @@
 import Formalizations.UniversalNull.SpatialGroup
-import Formalizations.UniversalNull.PrefixGroup
 
 /-! An internal homomorphism from a label group, retaining the labels even when the action has a kernel. -/
 noncomputable section

@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.SectionChoice
+import Formalizations.UniversalNull.SectionMap
 
 /-! For every old two-step event, select a first-stage name for a measurable representative of its actual section. Collection and choice give a single ground graph of the names. -/
 noncomputable section

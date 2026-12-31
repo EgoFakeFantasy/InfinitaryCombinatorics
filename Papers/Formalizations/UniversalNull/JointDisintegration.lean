@@ -27,7 +27,7 @@ variable (hw : M.IsOmega w) (py : pow P w)
 open Forest Insertion Samples
 open Samples.Pricing Samples.Disintegration Birth Samples.Average Samples.Mesh
 
-variable (I₀ : kpair_convention_l.Interpretation M) in
+variable (I₀ : kpair_convention_l.Interpretation M)
 set_predicate IntegratesTo_d / integratesTo_m (w D V b B S z A R o g t f) in M using I₀ :=
   ⟪∃ T J I H G h u, truthDigits_sat_l(w,D,V,b,t,A,B,T) ∧
     Samples.represents_sat_l(w,B,S,z,g,J,I,H,G,h) ∧ charge_sat_l(w,A,R,o,u) ∧
@@ -35,7 +35,6 @@ set_predicate IntegratesTo_d / integratesTo_m (w D V b B S z A R o g t f) in M u
       Average.mean_sat_l(w,H,q,r)) ∧
     ∀ x r s, entry_sat_l(x,r,f) → entry_sat_l(x,s,u) → valueEq_sat_l(r,s)⟫
 
-variable (I₀ : kpair_convention_l.Interpretation M) in
 set_predicate JointDisintegration_d / jointDisintegration_m () bound in M using I₀ :=
   ⟪∀ w D V b B S z A R o L g f, Formula.satisfies_isOmega_iff(w) →
     cond_order_sat_l(D,V,D) → b ∈ D → (∀ p ∈ D, entry_sat_l(p,b,V)) →

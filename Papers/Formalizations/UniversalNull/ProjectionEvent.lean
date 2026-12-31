@@ -1,5 +1,4 @@
 import Formalizations.UniversalNull.OccurrenceName
-import Formalizations.UniversalNull.Generic
 
 /-! Read the projected generic as the occurrences of its lower conditions. -/
 noncomputable section

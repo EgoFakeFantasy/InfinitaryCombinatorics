@@ -1,5 +1,4 @@
 import Formalizations.UniversalNull.SeparateDigits
-import Formalizations.UniversalNull.SectionIntegral
 import Formalizations.UniversalNull.ChangedInput
 
 /-! The old-section tables and the named-charge digit tables use the same notion of expectation. -/

@@ -21,7 +21,6 @@ variable {w P X T R b D V k l m n i j p q r f g h x y a c d s t : M.Domain}
 open InfinitaryCombinatorics.Formalizations.UniversalNull.Insertion
 variable {A C E H J K Y U G S z F L W : M.Domain}
 
-section
 variable (K₀ : kpair_convention_l.Interpretation M)
 set_predicate Presents_d / presents_m (w P z C H A R n h f) in M using K₀ :=
   ⟪aut_sat_l(w,z,w,f) ∧ (∀ i ∈ w, i ∉ n → entry_sat_l(i,i,f)) ∧
@@ -34,7 +33,6 @@ set_predicate Bounded_d / bounded_m (w P z C H A R n h) in M using K₀ :=
 
 set_predicate Code_d / code_m (w P z C H A R n h t) in M using K₀ :=
   ⟪∃ f, Presents_d(w,P,z,C,H,A,R,n,h,f) ∧ Formula.satisfies_isRestriction_iff(t,f,n)⟫
-end
 
 theoremₛ table_inj (sys : System_d pairs w P X T S b D V)
     (plain : Ordinary_d pairs D V E J C H) (big : Regular_d M C H A R z)
@@ -126,14 +124,11 @@ theoremₛ count_group (hw : M.IsOmega w) (sys : System_d pairs w P X T S b D V)
   obtain_dep ⟨l,⟨al,f,pf,⟨n,hn,bound⟩,move⟩,lift⟩ := (group h).mp hg
   exact ⟨n,hn,(read n h).mpr ⟨f,pf,bound,l,al,lift,move⟩⟩
 
-section
-variable (K₀ : kpair_convention_l.Interpretation M)
 set_predicate KeyCount_d / keyCount_m () bound in M using K₀ :=
   ⟪∀ w P X T S b D V E J C H A R z G, Formula.satisfies_isOmega_iff(w) →
     system_sat_l(w,P,X,T,S,b,D,V) → ordinary_sat_l(D,V,E,J,C,H) →
     regular_sat_l(C,H,A,R,z) → keyGroup_sat_l(w,P,z,C,H,A,R,G) →
     Formula.satisfies_cardinalLessOrEqual_iff(G,w)⟫
-end
 
 def keyCount : Sentence := ⟨keyCount_m,keyCount_m_freeClosed⟩
 

@@ -1,4 +1,6 @@
 import Formalizations.UniversalNull.SamplerFrame
+import Formalizations.UniversalNull.ForwardPossible
+import Formalizations.UniversalNull.SplitTuple
 
 /-! Probability data and the two identities, for arbitrary Borel masks.
 No positivity or quotient probability on the amalgam is assumed. -/

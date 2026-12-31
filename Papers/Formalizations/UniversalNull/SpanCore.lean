@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.SpanEvent
+import Formalizations.UniversalNull.CoreViews
 
 noncomputable section
 namespace InfinitaryCombinatorics.Formalizations.UniversalNull.Preparation

@@ -1,6 +1,6 @@
 import Formalizations.UniversalNull.RightCarry
 import Formalizations.UniversalNull.FullFixedProduct
-import Formalizations.UniversalNull.TupleAmalgam
+import Formalizations.UniversalNull.TupleColumns
 
 /-! The pinned forest is the actual relative product. The fixed
 factor, inclusions of new positions and the sampler are all on the

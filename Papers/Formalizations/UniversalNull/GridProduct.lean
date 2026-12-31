@@ -1,6 +1,5 @@
 import Formalizations.UniversalNull.TrialAccuracy
 import Formalizations.UniversalNull.TrialRescale
-import Formalizations.UniversalNull.ValuePositive
 
 /-! Multiplication of closed-grid unit values via an internal error
 bound. At precision p the error in the product of the digits is O(p),

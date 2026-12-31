@@ -1,4 +1,5 @@
-import Formalizations.UniversalNull.SamplerActivation
+import Formalizations.UniversalNull.ProductMap
+import Formalizations.UniversalNull.SamplerArrow
 
 /-! A path square carries each old strictly positive probability name.
 This is a universal property of the entire square, independent of any

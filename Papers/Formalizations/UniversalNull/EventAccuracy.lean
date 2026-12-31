@@ -1,4 +1,6 @@
 import Formalizations.UniversalNull.EventOperations
+import Formalizations.UniversalNull.VoterPrice
+import Formalizations.UniversalNull.ExhaustiveProbability
 
 /-! A grid comparison for events agreeing off a cheap open set. The
 bound in grid units is independent of the (internal) denominator. -/

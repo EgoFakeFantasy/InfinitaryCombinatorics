@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.PairedValues
+import Formalizations.UniversalNull.TableDecisions
 
 /-! Pointwise evaluation of a conditional mass. Only the coordinates
 used on the masked event need to stay in a compact set, almost surely. -/

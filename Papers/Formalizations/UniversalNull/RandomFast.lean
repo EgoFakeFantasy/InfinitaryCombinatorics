@@ -1,5 +1,4 @@
 import Formalizations.UniversalNull.RandomMark
-import Formalizations.UniversalNull.RandomSampling
 
 /-! One full random extension, with its clopen evaluation, works at once
 for all old group actions and for all marks witnessed by each action. -/

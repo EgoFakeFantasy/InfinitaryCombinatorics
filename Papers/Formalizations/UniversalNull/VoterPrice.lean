@@ -1,4 +1,6 @@
 import Formalizations.UniversalNull.VoterColumn
+import Formalizations.UniversalNull.MeanPositive
+import Formalizations.UniversalNull.MeanIndicator
 
 /-! Positivity is only required to be possible, separately at each
 nonzero event. A single trial filter is used for every column. -/

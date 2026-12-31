@@ -1,5 +1,4 @@
 import Formalizations.UniversalNull.TileExchange
-import Formalizations.UniversalNull.BoxSide
 
 /-! Simultaneously match every designated cell. Every other point of
 the old support is sent outside that support, with its payload intact. -/

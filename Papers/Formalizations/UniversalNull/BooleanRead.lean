@@ -1,4 +1,6 @@
 import Formalizations.UniversalNull.StageReal
+import Formalizations.UniversalNull.StageValue
+import Formalizations.UniversalNull.EventPoint
 
 /-! In the completed extension, the transported label real is the value
 of the injective chart at the payload of every point reading its clopens. -/

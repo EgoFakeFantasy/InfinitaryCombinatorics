@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.CompletedTiles
+import Formalizations.UniversalNull.DenseTiles
 
 /-! Construct both projections and complete embeddings on the same Boolean completion of the relative product. -/
 noncomputable section

@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.RandomResidualCells
+import Formalizations.UniversalNull.RandomUniformCells
 
 /-! Counting the retained cells. If X has no bound at precision i, then
 at precision j > i the cells inside X occupy at least 1/|P(j)| of the trial. -/

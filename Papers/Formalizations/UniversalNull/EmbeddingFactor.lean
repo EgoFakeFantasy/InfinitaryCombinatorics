@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.CompleteCompose
+import Formalizations.UniversalNull.ImageSpeed
 
 noncomputable section
 namespace InfinitaryCombinatorics.Formalizations.UniversalNull.Preparation

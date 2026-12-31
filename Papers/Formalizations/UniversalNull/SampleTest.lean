@@ -1,5 +1,6 @@
 import Formalizations.UniversalNull.RandomTest
 import Formalizations.UniversalNull.ChartPersistence
+import Formalizations.UniversalNull.CheckedPrefix
 
 /-! Forcing a later test while keeping the graph and the prescribed key
 fixed. The input condition can be imposed on the entire random algebra. -/

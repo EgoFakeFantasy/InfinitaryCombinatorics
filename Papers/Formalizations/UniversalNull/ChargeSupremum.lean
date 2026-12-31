@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.ChargeBoolean
+import Formalizations.UniversalNull.ExhaustiveMarginal
 
 /-! A charge-preserving Boolean map out of an exhaustive algebra is
 complete. Take the ideal below a putative upper bound. Exhaustion of

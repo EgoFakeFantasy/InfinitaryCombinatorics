@@ -1,6 +1,6 @@
 import Formalizations.UniversalNull.ChargeDetection
-import Formalizations.UniversalNull.FaFirst
-import Formalizations.UniversalNull.FaGrid
+import Formalizations.UniversalNull.OrbitGrid
+import Formalizations.UniversalNull.ChargeLocus
 
 /-! Detect the surviving positive part in every extension, then pass to the regular open quotient. -/
 noncomputable section

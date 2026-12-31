@@ -1,4 +1,5 @@
-import Formalizations.UniversalNull.RateHistory
+import Formalizations.UniversalNull.AdjointSection
+import Formalizations.UniversalNull.StateLevels
 
 /-! Each strict bond records its retraction followed by its section. Conditions of the direct limit will be the threads generated at one stage. -/
 noncomputable section

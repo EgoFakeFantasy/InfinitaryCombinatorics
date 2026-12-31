@@ -1,5 +1,4 @@
-import Formalizations.UniversalNull.Insertion
-import Formalizations.UniversalNull.FaFirst
+import Formalizations.UniversalNull.Coordinates
 
 /-! The inverse of the existing rebracketing is a projection and preserves the last coordinate. -/
 noncomputable section
@@ -25,7 +24,7 @@ open YesMetaZFC.SetTheory.Internal
 variable {μ ν ξ η α β γ δ ρ σ τ E₂ X₂ Y₂ K₀ K₁ K₂ A₁ A₂ : M.Domain}
 variable {e e₀ e₁ d₀ d₁ t₀ t₁ s₀ s₁ p₀ p₁ q₀ q₁ r₀ r₁ : M.Domain}
 variable (hw : M.IsOmega w) (py : pow P w)
-open Forest Insertion Samples
+open Forest Insertion
 
 theoremₛ flatten_projection (iso : Iso_d pairs p D V E K f)
     (snd : ∀ x a, ent x a l ↔ M.mem x D ∧ ∃ u, KPair_d M x u a)

@@ -1,4 +1,4 @@
-import Formalizations.UniversalNull.AbsolutePath
+import Formalizations.UniversalNull.TileProjection
 
 /-! A stronger sufficient promise for the null cuts.
 H j n will say that the j-th new clopen covers the n-th finite

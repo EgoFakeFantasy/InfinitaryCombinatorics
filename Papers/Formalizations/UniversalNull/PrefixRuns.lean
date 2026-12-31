@@ -1,4 +1,6 @@
 import Formalizations.UniversalNull.PrefixTests
+import Formalizations.UniversalNull.PrefixGroup
+import Formalizations.UniversalNull.PrefixUniformForest
 
 /-! Compression in any common complete algebra receiving the forest
 and random algebras independently, with an action extending the forest

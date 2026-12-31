@@ -1,5 +1,6 @@
 import Formalizations.UniversalNull.FamilyOrbit
 import Formalizations.UniversalNull.SlotHit
+import Formalizations.UniversalNull.RelativeStrict
 
 /-! Both strict quotients at an arbitrary sampler stage. Only the
 single-position instances of the identities are needed here. The

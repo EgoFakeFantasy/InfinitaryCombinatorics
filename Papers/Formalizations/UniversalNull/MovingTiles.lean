@@ -1,6 +1,6 @@
-import Formalizations.UniversalNull.ProductCharge
 import Formalizations.UniversalNull.OrbitEmbedding
-import Formalizations.UniversalNull.OrbitState
+import Formalizations.UniversalNull.NamedCarry
+import Formalizations.UniversalNull.SideGuide
 
 /-! The action need only fix the common subalgebra pointwise. It may have more fixed elements. -/
 noncomputable section

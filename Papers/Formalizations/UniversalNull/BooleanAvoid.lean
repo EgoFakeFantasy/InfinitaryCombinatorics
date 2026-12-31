@@ -1,5 +1,4 @@
 import Formalizations.UniversalNull.FiniteRequirements
-import Formalizations.UniversalNull.PartAdjunction
 
 /-! Internal finite avoidance. Keep the residual side event in every Boolean image containing the side and the coordinates already tested. -/
 noncomputable section

@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.DiagonalRect
+import Formalizations.UniversalNull.DiagonalTree
 
 /-! After moving the names, the fibre pullback reads precisely the
 inverse-image test. This equivalence holds at the original condition. -/

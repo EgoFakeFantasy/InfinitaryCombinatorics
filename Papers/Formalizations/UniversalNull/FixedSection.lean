@@ -1,5 +1,4 @@
 import Formalizations.UniversalNull.AdjointSection
-import Formalizations.UniversalNull.Fixed
 
 /-! The least fixed majorant is left adjoint to literal inclusion on the positive parts. -/
 noncomputable section

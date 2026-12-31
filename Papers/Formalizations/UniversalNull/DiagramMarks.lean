@@ -1,4 +1,4 @@
-import Formalizations.UniversalNull.MergeTemplate
+import Formalizations.UniversalNull.LayoutBook
 
 noncomputable section
 namespace InfinitaryCombinatorics.Formalizations.UniversalNull.Preparation
@@ -48,12 +48,11 @@ set_predicate RootMarks_d / rootMarks_m (B r₀ q) in M :=
   ⟪∀ j ∈ B, ∀ α, entry_sat_l(α,j,r₀) → α ∈ q⟫
 end
 
-variable (I₀ : kpair_convention_l.Interpretation M) in
+variable (I₀ : kpair_convention_l.Interpretation M)
 set_predicate Decorated_d / decorated_m (w a k u P d) in M using I₀ :=
   ⟪∃ θ E v h W B L, template_sat_l(d,θ,E,v,h,W) ∧ printable_sat_l(w,a,k,θ,E,v,h) ∧
     diagramBody_sat_l(P,W,E,v,B,L) ∧ fitsMarks_sat_l(u,θ,E,v,h,B,L)⟫
 
-variable (I₀ : kpair_convention_l.Interpretation M) in
 set_predicate Diagrams_d / diagrams_m (w a k u P Γ D) in M using I₀ :=
   ⟪∀ d, d ∈ D ↔ d ∈ Γ ∧ decorated_sat_l(w,a,k,u,P,d)⟫
 

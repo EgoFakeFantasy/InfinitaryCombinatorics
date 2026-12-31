@@ -1,4 +1,6 @@
 import Formalizations.UniversalNull.LabelRect
+import Formalizations.UniversalNull.RandomRectTruth
+import Formalizations.UniversalNull.DiagonalOldClopen
 
 /-! Simultaneous label rectangles cannot carry incompatible labels.
 A common stronger random section decides one old prefix for both tests. -/

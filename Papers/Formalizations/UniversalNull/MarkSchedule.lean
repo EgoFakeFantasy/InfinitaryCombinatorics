@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.StageTail
+import Formalizations.UniversalNull.MarkedDiagram
 
 /-! Individual marks, including descendants, persist from their
 appearance. Limit paths may use two different starting stages. -/

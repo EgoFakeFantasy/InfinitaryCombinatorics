@@ -1,5 +1,6 @@
 import Formalizations.UniversalNull.PrincipalClass
 import Formalizations.UniversalNull.QuotientRatings
+import Formalizations.UniversalNull.CoupledQuotient
 
 noncomputable section
 namespace InfinitaryCombinatorics.Formalizations.UniversalNull.Preparation

@@ -1,6 +1,4 @@
-import Formalizations.UniversalNull.FaDenseUpper
-import Formalizations.UniversalNull.GridRates
-import Formalizations.UniversalNull.DenseForward
+import Formalizations.UniversalNull.FibreRefine
 
 /-! A regular function on the lower side transports names and checked points. A commuting upper map detects exactly the conditions in the generic quotient. -/
 noncomputable section
@@ -26,7 +24,7 @@ open YesMetaZFC.SetTheory.Internal
 variable {μ ν ξ η α β γ δ ρ σ τ E₂ X₂ Y₂ K₀ K₁ K₂ A₁ A₂ : M.Domain}
 variable {e e₀ e₁ d₀ d₁ t₀ t₁ s₀ s₁ p₀ p₁ q₀ q₁ r₀ r₁ : M.Domain}
 variable (hw : M.IsOmega w) (py : pow P w)
-open Forest Insertion Samples Samples.Pricing
+open Forest Insertion
 variable (od : Cond_order_d M D V D) (oc : Cond_order_d M C S C)
     (pr : Projection_d pairs C S D V f)
     (hb : M.mem b D) (top : ∀ p, M.mem p D → ent p b V)

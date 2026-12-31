@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.OriginMorphism
+import Formalizations.UniversalNull.DiagramPayload
 
 /-! Code the initial stage inside H(k). All three indexing relations reduce to the diagonal on the first nonzero ordinal. -/
 noncomputable section

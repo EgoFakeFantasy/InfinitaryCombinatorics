@@ -1,4 +1,6 @@
 import Formalizations.UniversalNull.ExpandedTail
+import Formalizations.UniversalNull.ChildDiagram
+import Formalizations.UniversalNull.WrapArrow
 
 /-! Recover the entire child at an existing sampling mark. Expand it
 and put the new diagonal mark around it. No identification by a

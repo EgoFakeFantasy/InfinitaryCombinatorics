@@ -1,6 +1,5 @@
 import Formalizations.UniversalNull.BooleanArrows
 import Formalizations.UniversalNull.StageSplice
-import Formalizations.UniversalNull.LowerReadings
 import Formalizations.UniversalNull.TwinColumns
 
 noncomputable section

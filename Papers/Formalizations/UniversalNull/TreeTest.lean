@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.JointTests
+import Formalizations.UniversalNull.StoneCodes
 
 /-! Pointwise membership for a possibly new compact name over the
 upper algebra. The graph of the name is read with the same ultrafilter

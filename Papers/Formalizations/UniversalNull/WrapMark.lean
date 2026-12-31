@@ -1,4 +1,4 @@
-import Formalizations.UniversalNull.DiagramTop
+import Formalizations.UniversalNull.DiagramFactor
 
 /-! A new mark with a whole diagram as child. The route stopping at
 that mark ends after the outer list of the child. A route turning

@@ -1,5 +1,4 @@
 import Formalizations.UniversalNull.PetalFork
-import Formalizations.UniversalNull.LowerReadings
 
 /-! If two copies have identical images at a common extension, take the base to be the whole first copy. A fork cannot occur in this case. -/
 noncomputable section

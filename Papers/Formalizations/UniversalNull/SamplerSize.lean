@@ -1,5 +1,7 @@
 import Formalizations.UniversalNull.GroveSize
 import Formalizations.UniversalNull.ChainSamplerData
+import Formalizations.UniversalNull.DiagonalFrame
+import Formalizations.UniversalNull.ProductSamplerData
 
 /-! Size bounds for the four sampler operations and relative birth.
 The size predicate includes every finite set of pins. Sample injections

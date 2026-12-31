@@ -1,6 +1,4 @@
 import Formalizations.UniversalNull.OpenPart
-import Formalizations.UniversalNull.PositiveGround
-import Formalizations.UniversalNull.GenericBoolean
 import YesMetaZFC.Model.Forcing.Ground.OrderCongruence
 
 /-! Pass between a stage and the positive part of its regular-open completion, preserving the ground embedding even with the restricted order relation. -/

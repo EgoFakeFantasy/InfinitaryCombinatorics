@@ -1,4 +1,4 @@
-import Formalizations.UniversalNull.PrefixSections
+import Formalizations.UniversalNull.PrefixTable
 
 /-! A disjoint matching of source and target cylinders. Its symmetric
 extension fixes the complement of their union pointwise. -/

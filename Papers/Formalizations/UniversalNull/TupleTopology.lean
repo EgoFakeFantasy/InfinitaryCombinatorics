@@ -1,5 +1,4 @@
 import Formalizations.UniversalNull.GroveCompatibility
-import Formalizations.UniversalNull.RowInjections
 
 /-! The compact spaces of tuples in one fibre, including an explicit
 root coordinate for the empty product. Their category algebras will

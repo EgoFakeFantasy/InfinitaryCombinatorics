@@ -1,6 +1,5 @@
-import Formalizations.UniversalNull.MaskSection
 import Formalizations.UniversalNull.OldRestriction
-import Formalizations.UniversalNull.QuotientDomain
+import Formalizations.UniversalNull.TwinProjection
 
 noncomputable section
 namespace InfinitaryCombinatorics.Formalizations.UniversalNull.Preparation

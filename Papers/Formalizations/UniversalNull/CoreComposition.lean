@@ -1,5 +1,7 @@
 import Formalizations.UniversalNull.CorePath
 import Formalizations.UniversalNull.LargerRates
+import Formalizations.UniversalNull.CorePrice
+import Formalizations.UniversalNull.ChargeOrder
 
 /-! Composition of the regular open images follows from inclusion and equality of the three cell probabilities. -/
 noncomputable section

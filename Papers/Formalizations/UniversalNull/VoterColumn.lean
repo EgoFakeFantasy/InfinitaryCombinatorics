@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.VoterLaw
+import Formalizations.UniversalNull.ProfileMean
 
 /-! Internalize all of the readings at once. In particular, the choice of
 column and its mean is made by Replacement and Choice inside the model. -/

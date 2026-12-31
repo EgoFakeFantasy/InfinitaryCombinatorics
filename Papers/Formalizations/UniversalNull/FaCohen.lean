@@ -1,5 +1,4 @@
 import Formalizations.UniversalNull.FaRows
-import Formalizations.UniversalNull.Ordinary
 import YesMetaZFC.SetTheory.FunctionRetraction
 
 /-! In the quotient of an ordinary product, conditions with the same second coordinate form a directed set. -/

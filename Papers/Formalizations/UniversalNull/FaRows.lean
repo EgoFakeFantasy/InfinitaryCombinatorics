@@ -1,5 +1,6 @@
 import Formalizations.UniversalNull.DirectedPrice
 import Formalizations.UniversalNull.FibreForcing
+import Formalizations.UniversalNull.QuotientDomain
 
 noncomputable section
 namespace InfinitaryCombinatorics.Formalizations.UniversalNull.Preparation

@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.ProductHits
+import Formalizations.UniversalNull.ProductSamplerFrame
 
 /-! The common product operation on a full sampler, with the same
 choice of both extension states for all masks and all joint events. -/

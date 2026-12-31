@@ -1,4 +1,7 @@
 import Formalizations.UniversalNull.CheckedHom
+import Formalizations.UniversalNull.CheckedExtension
+import Formalizations.UniversalNull.VaryingOccurrence
+import Formalizations.UniversalNull.CoreMap
 
 /-! Evaluate an old two-step event after enlarging the ground model. The new section is the closed-core image of the actual old section over the restricted generic. -/
 noncomputable section

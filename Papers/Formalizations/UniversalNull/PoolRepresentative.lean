@@ -1,4 +1,4 @@
-import Formalizations.UniversalNull.PoolView
+import Formalizations.UniversalNull.Rectangles
 
 noncomputable section
 namespace InfinitaryCombinatorics.Formalizations.UniversalNull.Preparation
@@ -23,7 +23,7 @@ open YesMetaZFC.SetTheory.Internal
 variable {μ ν ξ η α β γ δ ρ σ τ E₂ X₂ Y₂ K₀ K₁ K₂ A₁ A₂ : M.Domain}
 variable {e e₀ e₁ d₀ d₁ t₀ t₁ s₀ s₁ p₀ p₁ q₀ q₁ r₀ r₁ : M.Domain}
 variable (hw : M.IsOmega w) (py : pow P w)
-open Forest Insertion
+open Insertion
 variable (od : Cond_order_d M D V D) (oc : Cond_order_d M C S C)
     (pr : Projection_d pairs C S D V f)
     {Ω : M.Domain → Prop} (gen : Generic_d M D V D Ω)

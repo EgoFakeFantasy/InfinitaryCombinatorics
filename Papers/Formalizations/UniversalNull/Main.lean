@@ -15,7 +15,6 @@ local_alias "zf" => ZFC.models_zf_l Z
 local_alias "pairs" => kpair_interpretation_l M (And.left Z) (KP.exists_pair (ZF.modelsKP zf))
 local_alias "card" => M.CardinalLessOrEqual pairs
 
-section
 variable (J : kpair_convention_l.Interpretation M)
 
 set_predicate Sigma_d / sigma_m (w P I) in M using J :=
@@ -49,8 +48,6 @@ set_predicate Trace_d / trace_m (w P a k) in M using J :=
     (∀ X ∈ F, CantorMass.null_sat_l(w,P,X)) →
     ∀ U, (∀ x ∈ U, ∃ X ∈ F, x ∈ X) →
       Formula.satisfies_cardinalLessOrEqual_iff(U,k) → CantorMass.null_sat_l(w,P,U)⟫
-
-end
 
 variable {w P X Y D f F U a k : M.Domain}
 
@@ -127,9 +124,6 @@ theoremₛ transfer (trace : Trace_d pairs w P a k)
   obtain_dep ⟨V,hv,v⟩ := read X hX
   exact ⟨V,hv,(v y).mpr ⟨yd,x,h,e⟩⟩
 
-section
-variable (J : kpair_convention_l.Interpretation M)
-
 set_predicate Detect_d / detect_m (w P k) in M using J :=
   ⟪∀ X, X ⊆ P → ¬ Formula.satisfies_cardinalLessOrEqual_iff(X,k) →
     ∃ Y D f T, Y ⊆ X ∧ Formula.satisfies_cardinalLessOrEqual_iff(Y,k) ∧
@@ -166,8 +160,6 @@ set_predicate Values_d / values_m (w P a k c) in M using J :=
 
 set_predicate Reduction_d / reduction_m () bound in M using J :=
   ⟪∀ w P a k c, Inputs_d(w,P,a,k,c) → Values_d(w,P,a,k,c)⟫
-
-end
 
 include Z in
 theoremₛ pre_exists (D f X : M.Domain) : ∃ Y, Pre_d M D f X Y := by

@@ -1,6 +1,5 @@
 import Formalizations.UniversalNull.OverlapTrace
 import Formalizations.UniversalNull.HalfTest
-import Formalizations.UniversalNull.DiagonalOldClopen
 
 /-! Reflect a fitted clopen partition along a check embedding. The finite
 comparison uses a common internal word length, even for nonstandard models. -/

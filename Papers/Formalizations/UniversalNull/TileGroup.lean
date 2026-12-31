@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.TileComposition
+import Formalizations.UniversalNull.GroupImage
 
 /-! The group image is already closed under products and inverses. Count its elements by the original group. -/
 noncomputable section

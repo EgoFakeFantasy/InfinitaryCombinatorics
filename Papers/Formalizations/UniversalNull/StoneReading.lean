@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.EventReading
+import Formalizations.UniversalNull.StrictName
 
 /-! Continuous representatives of real-valued Boolean names. -/
 noncomputable section

@@ -1,10 +1,11 @@
 import Formalizations.UniversalNull.CoupledBase
+import Formalizations.UniversalNull.DirectedSqueeze
 
 /-! Transport over an arbitrary extra probability space by factoring
 joint measurable sets through the paired sigma algebra. -/
 noncomputable section
 namespace InfinitaryCombinatorics.Formalizations.UniversalNull.ConcreteForest
-open MeasureTheory Set Filter SamplerState
+open MeasureTheory Set Filter
 open scoped ENNReal
 universe u v
 

@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.WrapMark
+import Formalizations.UniversalNull.DiagramTop
 
 /-! The child diagram is recovered from the same incidence data even
 after arbitrary later arrows. The top of this diagram is the actual

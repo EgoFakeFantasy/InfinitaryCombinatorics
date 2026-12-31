@@ -1,6 +1,6 @@
-import Formalizations.UniversalNull.StepColumns
 import Formalizations.UniversalNull.PoolExpansion
-import Formalizations.UniversalNull.RandomPlan
+import Formalizations.UniversalNull.StepImage
+import Formalizations.UniversalNull.SpanEvent
 
 noncomputable section
 namespace InfinitaryCombinatorics.Formalizations.UniversalNull.Preparation

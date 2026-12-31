@@ -1,5 +1,6 @@
 import Formalizations.UniversalNull.ThickKey
 import Formalizations.UniversalNull.CylinderTransport
+import CantorAlgebra
 
 /-! Zero-one law for the full measurable algebra on one input.
 The exceptional set may depend on the group element. This is the

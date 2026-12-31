@@ -1,4 +1,4 @@
-import Formalizations.UniversalNull.SingleRow
+import Formalizations.UniversalNull.MountedPoints
 
 /-! Two independent copies force unequal reals only if no
 positive condition decides the whole sequence. The forward implication

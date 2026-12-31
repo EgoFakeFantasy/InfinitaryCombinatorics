@@ -1,5 +1,6 @@
 import Formalizations.UniversalNull.CarriesAt
 import Formalizations.UniversalNull.DirectedRates
+import Formalizations.UniversalNull.PatchFilter
 
 /-! Weak charges with compatible real values on a directed family have a common extension. Neither the entries nor their union are required to have dense positive support. -/
 noncomputable section
@@ -27,7 +28,7 @@ variable {e e₀ e₁ d₀ d₁ t₀ t₁ s₀ s₁ p₀ p₁ q₀ q₁ r₀ r�
 variable (hw : M.IsOmega w) (py : pow P w)
 open Forest Insertion Samples Samples.Pricing Samples.Disintegration Birth BooleanZF
 variable {Γ Ψ Φ : M.Domain}
-open Samples.Average Samples.Mesh
+open Samples.Mesh
 variable (alg : Boolean_d pairs A R z)
     (values : ∀ H, M.mem H I → ∀ x r, ent x r H → UnitReal_d pairs w r)
     (ne : ∃ H, M.mem H I)

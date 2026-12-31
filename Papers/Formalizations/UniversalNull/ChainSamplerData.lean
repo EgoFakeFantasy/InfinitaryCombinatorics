@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.ChainStates
+import Formalizations.UniversalNull.ChainSamplerFrame
 
 /-! The directed limit operation (d). The completed algebras, actions,
 readings, both state identities and the old maps belong to one sampler. -/

@@ -1,5 +1,4 @@
 import Formalizations.UniversalNull.AmbientMap
-import Formalizations.UniversalNull.FactorBridge
 
 noncomputable section
 namespace InfinitaryCombinatorics.Formalizations.UniversalNull.Preparation

@@ -1,4 +1,4 @@
-import Formalizations.UniversalNull.DirectedState
+import Formalizations.UniversalNull.DirectedRates
 
 /-! Transport a state table H through a stage map J on surviving points only. The extended rating may have new real codes. -/
 noncomputable section
@@ -25,7 +25,7 @@ variable {μ ν ξ η α β γ δ ρ σ τ E₂ X₂ Y₂ K₀ K₁ K₂ A₁ A�
 variable {e e₀ e₁ d₀ d₁ t₀ t₁ s₀ s₁ p₀ p₁ q₀ q₁ r₀ r₁ : M.Domain}
 variable (hw : M.IsOmega w) (py : pow P w)
 open Forest Insertion Samples
-open Samples.Pricing Samples.Disintegration Birth Samples.Average Samples.Mesh
+open Birth Samples.Mesh
 
 section
 variable (M : Structure.{u})

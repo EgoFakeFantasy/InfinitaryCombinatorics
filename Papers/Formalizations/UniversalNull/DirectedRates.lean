@@ -1,4 +1,5 @@
-import Formalizations.UniversalNull.PasteRates
+import Formalizations.UniversalNull.FiniteRequirements
+import Formalizations.UniversalNull.FiniteRates
 
 /-! Finite capture works for internally directed families even if different stages recode the same real. -/
 noncomputable section
@@ -25,7 +26,7 @@ variable {μ ν ξ η α β γ δ ρ σ τ E₂ X₂ Y₂ K₀ K₁ K₂ A₁ A�
 variable {e e₀ e₁ d₀ d₁ t₀ t₁ s₀ s₁ p₀ p₁ q₀ q₁ r₀ r₁ : M.Domain}
 variable (hw : M.IsOmega w) (py : pow P w)
 open Forest Insertion Samples
-open Samples.Pricing Samples.Disintegration Birth Samples.Average Samples.Mesh
+open Birth Samples.Mesh
 
 section
 variable (M : Structure.{u})

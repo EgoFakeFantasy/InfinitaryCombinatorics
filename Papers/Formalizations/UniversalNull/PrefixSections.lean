@@ -29,7 +29,7 @@ variable (M : Structure.{u}) in
 set_predicate KeySection_d / keySection_m (P Y k A) in M :=
   ⟪∀ x, x ∈ A ↔ x ∈ P ∧ entry_sat_l(k,x,Y)⟫
 
-variable (K₀ : kpair_convention_l.Interpretation M) in
+variable (K₀ : kpair_convention_l.Interpretation M)
 set_predicate KeyNull_d / keyNull_m (w P X Y) in M using K₀ :=
   ⟪Y ⊆ X ∧ ∀ k ∈ w, ∀ A, keySection_sat_l(P,Y,k,A) → CantorMass.null_sat_l(w,P,A)⟫
 
@@ -99,7 +99,6 @@ theoremₛ pull_key_null (hw : M.IsOmega w) (power : pow P w)
   obtain ⟨rfl,rfl⟩ := (fp.2 k x l y xy).1 (.inl kn)
   exact (sec' x).mpr ⟨xp,(pull k x k x xy).mp kx⟩
 
-variable (K₀ : kpair_convention_l.Interpretation M) in
 set_predicate Nonsingular_d / nonsingular_m () bound in M using K₀ :=
   ⟪∀ w P X F, Formula.satisfies_isOmega_iff(w) → Formula.satisfies_isPowerSet_iff(P,w) →
     Formula.satisfies_isCartesianProduct_iff(X,w,P) → family_sat_l(w,P,X,F) →

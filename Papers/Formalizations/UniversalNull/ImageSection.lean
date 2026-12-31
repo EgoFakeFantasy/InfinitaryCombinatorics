@@ -1,5 +1,6 @@
 import Formalizations.UniversalNull.OppositeBound
 import Formalizations.UniversalNull.UpperImage
+import Formalizations.UniversalNull.SectionRepresentative
 
 /-! The full random section of a lifted event is precisely the closed-core interpretation of the old section. No compatibility of section representatives is postulated. -/
 noncomputable section

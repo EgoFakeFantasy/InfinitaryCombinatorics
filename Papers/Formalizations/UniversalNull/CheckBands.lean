@@ -1,5 +1,5 @@
-import Formalizations.UniversalNull.MeshReflection
-import Formalizations.UniversalNull.Disintegrated
+import Formalizations.UniversalNull.GridSum
+import Formalizations.UniversalNull.MeshMap
 
 /-! Reflection of conditional frequency bounds. Only the two finite
 sets and the mesh indices are old. Injections witnessing inequalities

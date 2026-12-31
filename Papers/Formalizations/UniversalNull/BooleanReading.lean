@@ -1,6 +1,5 @@
 import Formalizations.UniversalNull.PointName
 import Formalizations.UniversalNull.PullDigits
-import Formalizations.UniversalNull.OrbitState
 
 /-! A Boolean homomorphism, with no completeness hypothesis, gives one charge name. Every precision has the literal truth digit in every generic extension. -/
 noncomputable section

@@ -1,5 +1,6 @@
 import Formalizations.UniversalNull.ForceMajority
 import Formalizations.UniversalNull.MassDecision
+import Formalizations.UniversalNull.SampleInvariant
 
 /-! Compare readings on matched two-step conditions. The first
 coordinate deciding the test may be strictly stronger than the

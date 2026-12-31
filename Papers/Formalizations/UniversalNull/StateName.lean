@@ -15,7 +15,6 @@ variable {M : Structure.{u}} (Z : M.Models ZFC)
 local_alias "zf" => ZFC.models_zf_l Z
 local_alias "pairs" => kpair_interpretation_l M (And.left Z) (KP.exists_pair (ZF.modelsKP zf))
 
-section
 variable (J : kpair_convention_l.Interpretation M)
 set_predicate Compatible_d / compatible_m (B S z F G) in M using J :=
   ⟪algebra_sat_l(B,S,z) ∧ base_sat_l(B,S,z,F) ∧ base_sat_l(B,S,z,G) ∧
@@ -24,7 +23,6 @@ set_predicate Compatible_d / compatible_m (B S z F G) in M using J :=
 
 set_predicate Answer_d / answer_m (B S z F G t) in M using J :=
   ⟪Compatible_d(B,S,z,F,G) → state_sat_l(B,S,z,t) ∧ F ⊆ t ∧ G ⊆ t⟫
-end
 
 def answer : UnarySchema 5 := {
   code := closedₛ answer_m (.bound 5) (.bound 4) (.bound 3) (.bound 2) (.bound 1) .newest }
@@ -45,14 +43,11 @@ theoremₛ total (η : Env M 5) : Formula.satisfies η (.existsE answer.code.era
   exact ⟨w,(UnarySchema.denote_iff answer η w).mp ((read_answer Z η w).mpr
     (fun good => (h good).elim))⟩
 
-section
-variable (J : kpair_convention_l.Interpretation M)
 set_predicate Names_d / names_m () bound in M using J :=
   ⟪∀ D V B S z F G, cond_order_sat_l(D,V,D) →
     name_sat_l(D,B) → name_sat_l(D,S) → name_sat_l(D,z) → name_sat_l(D,F) → name_sat_l(D,G) →
     ∃ t, name_sat_l(D,t) ∧ norm_name_sat_l(D,V,D,t,t) ∧
       force_all_anchor_sat_l[⟨answer.code.erase,answer.code.closed⟩] (rowₛ[t,G,F,z,S,B],D,V,D)⟫
-end
 
 theoremₛ names_in_model : Names_d pairs := by
   intro D V B S z F G order nb ns nz nf ng

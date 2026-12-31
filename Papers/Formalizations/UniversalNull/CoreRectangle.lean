@@ -1,4 +1,6 @@
-import Formalizations.UniversalNull.SectionLaw
+import YesMetaZFC.Model.Forcing.Truth.ClosedReading
+import Formalizations.UniversalNull.CompleteImage
+import Formalizations.UniversalNull.ClosedCores
 
 /-! Force almost inclusion into the union of the reinterpreted closed cores. The lift retains the second name. -/
 noncomputable section
@@ -20,11 +22,8 @@ local_alias "card" => M.CardinalLessOrEqual pairs
 local_alias "prod" => M.IsCartesianProduct pairs
 local_alias "fin" => Finite_d pairs w
 local_alias "fn" => M.IsSetFunctionFromTo pairs
-open InfinitaryCombinatorics.Formalizations.UniversalNull.Samples
-open Mesh Birth
-open Samples.Disintegration
 open YesMetaZFC.SetTheory.Internal
-open Forest Insertion Samples.Pricing
+open Forest Insertion
 variable (ord : Cond_order_d M B R B) (step : Two_step_d M B R B b A T W C S)
     (big : Cond_order_d M C S C) (reg : Forest.Regular_d M C S D V z)
     (alg : BooleanZF.Cba_d pairs D V z)

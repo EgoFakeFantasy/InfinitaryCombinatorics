@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.PetalArrows
+import Formalizations.UniversalNull.BirthCode
 
 /-! Separation on the two actual diagram arrows gives the
 self-product separation used to choose a single probability.

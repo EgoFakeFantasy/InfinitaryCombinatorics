@@ -1,6 +1,5 @@
 import Formalizations.UniversalNull.PinSet
-import Formalizations.UniversalNull.BorelMasks
-import Formalizations.UniversalNull.RealReading
+import Formalizations.UniversalNull.SampleInjections
 
 /-! The finite-position system of Section 6 on a small family
 of input types closed under disjoint sums. The unpinned algebra Y

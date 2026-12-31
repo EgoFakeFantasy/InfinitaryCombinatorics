@@ -1,6 +1,5 @@
 import Formalizations.UniversalNull.SlopeTotal
-import Formalizations.UniversalNull.GridProduct
-import Formalizations.UniversalNull.MeanIndicator
+import Formalizations.UniversalNull.SlopeExhaust
 
 /-! For each internal mesh the digit error and the uncovered part cost at most four units in total. Rescaling in the model gives equality of the re-integrated value with the original joint mass. -/
 noncomputable section

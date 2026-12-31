@@ -1,5 +1,6 @@
 import Formalizations.UniversalNull.FactorPoint
 import Formalizations.UniversalNull.CompletionPull
+import Formalizations.UniversalNull.RandomClopens
 
 /-! Read the sampled point directly from the Boolean clopen map.
 No choice of representatives in the extension occurs in the formula. -/

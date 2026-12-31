@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.BoxExt
+import Formalizations.UniversalNull.InitialForward
 
 /-! A finitely additive prefix state gives a countably additive
 marginal in the extra inputs. This permits all Borel masks. -/

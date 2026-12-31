@@ -1,6 +1,5 @@
 import Formalizations.UniversalNull.BoxMotion
 import Formalizations.UniversalNull.MoveSide
-import Formalizations.UniversalNull.JointMotion
 
 /-! Moving a box by a single member of the actual joint group transports
 the forcing decision and the full forest condition simultaneously. -/

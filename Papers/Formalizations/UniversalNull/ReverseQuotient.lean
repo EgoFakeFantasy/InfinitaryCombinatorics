@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.PanelToGrid
+import Formalizations.UniversalNull.KeyCount
 
 /-! Reverse quotient at birth. The forest and its countable action
 are constructed here. The target algebra still needs the two shared

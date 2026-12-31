@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.ResponseFixed
+import Formalizations.UniversalNull.Coordinates
 
 noncomputable section
 namespace InfinitaryCombinatorics.Formalizations.UniversalNull.Preparation

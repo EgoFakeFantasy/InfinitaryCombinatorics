@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.RebracketMotion
+import Formalizations.UniversalNull.CorrectSquare
 
 /-! Choose the insertion and its completed maps once, before the
 coherent motions. The induced actions commute with both the Boolean

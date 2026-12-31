@@ -1,4 +1,5 @@
-import Formalizations.UniversalNull.HullReading
+import Mathlib.MeasureTheory.Constructions.UnitInterval
+import Formalizations.UniversalNull.WindowHit
 
 /-! Singletons among the lower real names can be put directly into
 the list of hulls. Use a maximal disjoint refinement of the small clopen

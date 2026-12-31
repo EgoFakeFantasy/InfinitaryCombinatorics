@@ -1,5 +1,5 @@
 import Formalizations.UniversalNull.ClosedCores
-import Formalizations.UniversalNull.DiagonalAbsolute
+import Formalizations.UniversalNull.DiagonalOldClopen
 
 noncomputable section
 namespace InfinitaryCombinatorics.Formalizations.UniversalNull.RandomInput
@@ -20,9 +20,7 @@ local_alias "card" => M.CardinalLessOrEqual pairs
 local_alias "prod" => M.IsCartesianProduct pairs
 local_alias "fin" => Finite_d pairs w
 local_alias "fn" => M.IsSetFunctionFromTo pairs
-open InfinitaryCombinatorics.Formalizations.UniversalNull.Samples
-open Mesh Birth
-open Samples.Disintegration
+open Birth
 open YesMetaZFC.SetTheory.Internal
 
 variable {N₀ : Structure.{u}} (Z' : N₀.Models ZFC) (ι : M.Domain → N₀.Domain)

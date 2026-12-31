@@ -1,4 +1,4 @@
-import Formalizations.UniversalNull.RowTransport
+import Formalizations.UniversalNull.TrackBox
 
 /-! Projections of a nonempty box are exactly the constituent cells.
 This converts rectangle tags into pointwise bounds on a row of labels. -/

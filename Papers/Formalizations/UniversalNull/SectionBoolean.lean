@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.CoreBridge
+import Formalizations.UniversalNull.SectionJoin
 
 /-! In each first-stage extension, taking the actual section defines a Boolean homomorphism on the whole checked two-step algebra. -/
 noncomputable section

@@ -1,4 +1,6 @@
 import Formalizations.UniversalNull.LevelCounts
+import Formalizations.UniversalNull.RandomResidualCells
+import Formalizations.UniversalNull.TrialSlice
 
 /-! A word is counted as missing if it has no nonvoting positive
 residue. Trials may include redundant voters. The two counting bounds

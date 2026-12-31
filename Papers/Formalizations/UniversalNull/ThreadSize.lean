@@ -1,4 +1,6 @@
 import Formalizations.UniversalNull.SmallCompletion
+import Formalizations.UniversalNull.ThreadLeg
+import Formalizations.UniversalNull.OpenPart
 
 noncomputable section
 namespace InfinitaryCombinatorics.Formalizations.UniversalNull.Preparation

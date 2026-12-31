@@ -1,5 +1,7 @@
-import Formalizations.UniversalNull.ProtectTube
-import Formalizations.UniversalNull.MajoritySeed
+import Formalizations.UniversalNull.MajoritySide
+import Formalizations.UniversalNull.OldMajority
+import Formalizations.UniversalNull.RandomStage
+import Formalizations.UniversalNull.OpenPart
 
 noncomputable section
 namespace InfinitaryCombinatorics.Formalizations.UniversalNull.Preparation
@@ -24,7 +26,7 @@ open YesMetaZFC.SetTheory.Internal
 variable {μ ν ξ η α β γ δ ρ σ τ E₂ X₂ Y₂ K₀ K₁ K₂ A₁ A₂ : M.Domain}
 variable {e e₀ e₁ d₀ d₁ t₀ t₁ s₀ s₁ p₀ p₁ q₀ q₁ r₀ r₁ : M.Domain}
 variable (hw : M.IsOmega w) (py : pow P w)
-open Forest Insertion Samples
+open Forest Insertion
 open RandomInput BooleanZF
 open Prefix
 variable {Φ Ψ : M.Domain}

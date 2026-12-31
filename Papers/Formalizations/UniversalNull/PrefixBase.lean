@@ -1,4 +1,6 @@
 import Formalizations.UniversalNull.PrefixForest
+import Formalizations.UniversalNull.CategoryEvent
+import Formalizations.UniversalNull.ForestStrictCharge
 
 /-! The prefix projection on open forests and its complete embedding. -/
 noncomputable section

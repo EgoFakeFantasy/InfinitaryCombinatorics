@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.PositiveRectangle
+import Formalizations.UniversalNull.StateDisintegration
 
 /-! Disintegrate the rectangle charge over the old random forcing. -/
 noncomputable section

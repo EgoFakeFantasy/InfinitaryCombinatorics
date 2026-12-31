@@ -1,5 +1,6 @@
 import Formalizations.UniversalNull.CellPass
 import Formalizations.UniversalNull.TensorBook
+import Formalizations.UniversalNull.TrackTail
 
 /-! The same prefix permutation acts on all inputs. Each track may
 see a different prefix length, in both directions. -/

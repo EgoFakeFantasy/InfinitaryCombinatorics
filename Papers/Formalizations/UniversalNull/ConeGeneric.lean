@@ -1,6 +1,5 @@
-import Formalizations.UniversalNull.SectionExtension
-import Formalizations.UniversalNull.PartAdjunction
 import YesMetaZFC.Model.Forcing.Boolean.DenseExtension
+import Formalizations.UniversalNull.Cylinder
 
 /-! A generic on an interval of a positive part generates a generic on the whole order. The inclusion is dense below the interval top. -/
 noncomputable section

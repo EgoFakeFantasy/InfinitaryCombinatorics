@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.ForestAtlas
+import Formalizations.UniversalNull.PrefixBase
 
 /-! Finite observation of the labels includes the entire set of available
 colours above the common prefix. That set is locally constant. -/

@@ -1,5 +1,4 @@
-import Formalizations.UniversalNull.TraceTickets
-import Formalizations.UniversalNull.Swap
+import Formalizations.UniversalNull.FastTable
 
 noncomputable section
 namespace InfinitaryCombinatorics.Formalizations.UniversalNull.Preparation

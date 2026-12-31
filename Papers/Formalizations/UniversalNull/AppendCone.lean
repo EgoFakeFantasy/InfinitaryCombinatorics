@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.DiagramRun
+import Formalizations.UniversalNull.CompletedLeg
 
 noncomputable section
 namespace InfinitaryCombinatorics.Formalizations.UniversalNull.Preparation

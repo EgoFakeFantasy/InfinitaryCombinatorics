@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.ClassOperations
+import Formalizations.UniversalNull.PayoffTable
 
 /-! Code all values of a probability on the classes as one relation.
 The code records even the exact choices of digits made by the original

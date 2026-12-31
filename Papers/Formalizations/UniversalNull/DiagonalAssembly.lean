@@ -1,7 +1,6 @@
 import Formalizations.UniversalNull.MergedImages
 import Formalizations.UniversalNull.DiagonalTwins
 import Formalizations.UniversalNull.PairedSerial
-import Formalizations.UniversalNull.LocalOrder
 
 noncomputable section
 namespace InfinitaryCombinatorics.Formalizations.UniversalNull.Preparation

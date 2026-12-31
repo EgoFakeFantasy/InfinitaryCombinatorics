@@ -1,5 +1,4 @@
 import Formalizations.UniversalNull.Charge
-import Formalizations.UniversalNull.GridSum
 import Formalizations.UniversalNull.BooleanSplit
 import Formalizations.UniversalNull.SampleCopies
 

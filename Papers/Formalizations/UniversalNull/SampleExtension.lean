@@ -20,7 +20,6 @@ variable {w U W X Y I J L H K Q P E C i j k l n f g h u v m p q r s : M.Domain}
 local_alias "card" => M.CardinalLessOrEqual pairs
 local_alias "kp" => ZF.modelsKP (ZFC.models_zf_l Z)
 
-section
 variable (K₀ : kpair_convention_l.Interpretation M)
 set_predicate Inclusion_d / inclusion_m (A R z B S t h) in M using K₀ :=
   ⟪Formula.satisfies_isInjectionFromTo_iff(h,A,B) ∧ entry_sat_l(z,t,h) ∧
@@ -31,7 +30,6 @@ set_predicate Inclusion_d / inclusion_m (A R z B S t h) in M using K₀ :=
 set_predicate Lift_d / lift_m (B S t h F j V) in M using K₀ :=
   ⟪state_sat_l(B,S,t,V) ∧ ∀ U, entry_sat_l(j,U,F) →
     ∀ x y, entry_sat_l(x,y,h) → (x ∈ U ↔ y ∈ V)⟫
-end
 
 theoremₛ state_image_base (inc : Inclusion_d pairs A R z B S t h)
     (state : State_d pairs A R z U) :
@@ -132,8 +130,6 @@ theoremₛ frequency_mono (trials : Trials_d pairs w J I L)
   exact ⟨E,ey,CantorMass.trans Z big
     (CantorMass.product Z dx ey (CantorMass.refl Z n) (CantorMass.inc Z sub))⟩
 
-section
-variable (K₀ : kpair_convention_l.Interpretation M)
 set_predicate Extension_d / extension_m () bound in M using K₀ :=
   ⟪∀ w A R z B S t h J F, Formula.satisfies_isOmega_iff(w) →
     algebra_sat_l(A,R,z) → algebra_sat_l(B,S,t) → Inclusion_d(A,R,z,B,S,t,h) →
@@ -146,7 +142,6 @@ set_predicate Extension_d / extension_m () bound in M using K₀ :=
             ∃ a, entry_sat_l(x,a,h) ∧ entry_sat_l(a,b,S)) →
           positive_sat_l(w,A,z,L,F) → positive_sat_l(w,B,t,L,G) ∧
             ∀ X, disjoint_sat_l(B,S,t,X) → Formula.satisfies_cardinalLessOrEqual_iff(X,w))⟫
-end
 
 theoremₛ extension_in_model : Extension_d pairs := by
   intro w A R z B S t h J F hw alg larger inc panel

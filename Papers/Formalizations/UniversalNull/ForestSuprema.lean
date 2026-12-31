@@ -1,4 +1,4 @@
-import Formalizations.UniversalNull.ForestFinite
+import Formalizations.UniversalNull.ForestTuples
 
 /-! Arbitrary joins in the category-then-random order. -/
 noncomputable section

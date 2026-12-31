@@ -1,6 +1,4 @@
-import Formalizations.UniversalNull.FaGrid
-import Formalizations.UniversalNull.FaRows
-import Formalizations.UniversalNull.MaskedOrder
+import Formalizations.UniversalNull.Generic
 
 /-! Realize the projected generic and the countable family of its translates as sets in the larger model. -/
 noncomputable section
@@ -26,13 +24,12 @@ open YesMetaZFC.SetTheory.Internal
 variable {μ ν ξ η α β γ δ ρ σ τ E₂ X₂ Y₂ K₀ K₁ K₂ A₁ A₂ : M.Domain}
 variable {e e₀ e₁ d₀ d₁ t₀ t₁ s₀ s₁ p₀ p₁ q₀ q₁ r₀ r₁ : M.Domain}
 variable (hw : M.IsOmega w) (py : pow P w)
-open Forest Insertion
+open Insertion
 variable {N₁ : Structure.{u}} (Z' : N₁.Models ZFC) (e : M.Domain → N₁.Domain)
     (inj : Function.Injective e) (full : ∀ q v, N₁.mem v (e q) ↔ ∃ x, M.mem x q ∧ e x = v)
     {P' Q' S' R' : N₁.Domain}
 local_alias "target" => kpair_interpretation_l N₁ Z'.1 (KP.exists_pair (ZF.modelsKP (ZFC.models_zf_l Z')))
 local_alias "edge" => image_entry_iff_l e inj full (KP.exists_pair kp) Z'.1
-open Samples
 local_alias "im" => image_member_l e inj full
 include inj full
 variable {Γ : N₁.Domain} {Ξ : M.Domain → Prop}

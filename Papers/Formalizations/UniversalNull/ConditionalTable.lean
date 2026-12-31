@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.ConditionalName
+import Formalizations.UniversalNull.PriceExtension
 
 /-! Positivity in the quotient implies a positive digit on a nonempty
 regular open. The open and precision are both allowed to depend on x. -/

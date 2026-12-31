@@ -1,5 +1,7 @@
 import Formalizations.UniversalNull.CheckCharge
-import Formalizations.UniversalNull.MappedRates
+import Formalizations.UniversalNull.CheckedPrice
+import Formalizations.UniversalNull.SectionExtension
+import Formalizations.UniversalNull.ForceCharge
 
 /-! Transport both the state and the event of a positive value through an arbitrary projection with a section. -/
 noncomputable section
@@ -38,7 +40,7 @@ local_alias "Ω₀" => projected M D V f Ξ
 local_alias "smallExt" => atD (projected M D V f Ξ)
 local_alias "largeExt" => atC Ξ
 variable (hc : M.mem c C) (high : ∀ x, M.mem x C → ent x c S)
-open Samples Samples.Pricing
+open Samples
 variable (nt : NamedCharge_d M w D V b A R z t) (tv : Nmap_d M L t v)
     (enum : Nat → M.Domain) (onto : Function.Surjective enum)
 local_alias "zC" => preserves_zfc_l oc Z

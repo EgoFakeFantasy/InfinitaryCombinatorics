@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.PaletteSection
+import Formalizations.UniversalNull.ObservationDensity
 
 /-! Rectangular readings with an explicit prefix condition. The same
 rectangles work also for the empty tuple. -/

@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.ForestEvents
+import Formalizations.UniversalNull.ForestFinite
 
 /-! Diagonal automorphisms and the fixed subalgebra of the completed event forcing. -/
 noncomputable section

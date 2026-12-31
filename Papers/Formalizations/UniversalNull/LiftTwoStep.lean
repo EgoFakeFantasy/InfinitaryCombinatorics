@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.LinkedSections
+import Formalizations.UniversalNull.SectionHom
 
 /-! Embed the entire checked two-step algebra in the recomputed two-step algebra. Reflection uses a larger-model generic through each old base condition. -/
 noncomputable section

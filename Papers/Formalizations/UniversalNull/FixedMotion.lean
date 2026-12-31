@@ -1,5 +1,4 @@
 import Formalizations.UniversalNull.FibreOrbit
-import Formalizations.UniversalNull.ChargeFamily
 import Formalizations.UniversalNull.AdjointSection
 
 /-! Restrict a Boolean motion and prove that the projection to its fixed part is unchanged. -/
@@ -26,7 +25,7 @@ open YesMetaZFC.SetTheory.Internal
 variable {μ ν ξ η α β γ δ ρ σ τ E₂ X₂ Y₂ K₀ K₁ K₂ A₁ A₂ : M.Domain}
 variable {e e₀ e₁ d₀ d₁ t₀ t₁ s₀ s₁ p₀ p₁ q₀ q₁ r₀ r₁ : M.Domain}
 variable (hw : M.IsOmega w) (py : pow P w)
-open Forest Insertion Samples
+open Forest Insertion
 open Support
 variable (op : Cond_order_d M P W P) (right : Projection_d pairs D V P W g)
     (hb : M.mem b D) (top : ∀ p, M.mem p D → ent p b V)

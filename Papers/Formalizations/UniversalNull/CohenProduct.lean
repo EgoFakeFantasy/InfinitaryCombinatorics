@@ -1,4 +1,3 @@
-import Formalizations.UniversalNull.CohenDom
 import Formalizations.UniversalNull.Ordinary
 
 noncomputable section

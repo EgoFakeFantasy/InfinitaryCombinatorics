@@ -1,5 +1,6 @@
 import Formalizations.UniversalNull.MissingWords
-import Formalizations.UniversalNull.RandomCompletion
+import Formalizations.UniversalNull.RandomUniformCells
+import Formalizations.UniversalNull.SlicePartition
 
 /-! Every positive residue whose voter sees the event meets its
 measurable representative. Off the error and a null set the missing

@@ -1,5 +1,4 @@
-import Formalizations.UniversalNull.MeanOrder
-import Formalizations.UniversalNull.ProfileInsert
+import Formalizations.UniversalNull.ProfileCounts
 
 /-! A double digit sum counts the triples below the graph, for arbitrary internally finite sets of rows and voters. -/
 noncomputable section

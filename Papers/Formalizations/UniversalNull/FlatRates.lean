@@ -1,4 +1,6 @@
 import Formalizations.UniversalNull.FlatColumns
+import Formalizations.UniversalNull.GridRates
+import Formalizations.UniversalNull.ShrinkSquare
 
 /-! Transfer a state along products over a base below the old lower algebra. Rebracketing lets the existing grid and restriction theorems act on the specified flat columns. -/
 noncomputable section

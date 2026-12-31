@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.GridInsert
+import Formalizations.UniversalNull.ProfileInsert
 
 /-! Sum a uniform digit error over a finite set by internal induction. No external enumeration of the rows is used. -/
 noncomputable section

@@ -1,4 +1,5 @@
-import Formalizations.UniversalNull.WeakDisintegration
+import Formalizations.UniversalNull.ExhaustiveMarginal
+import Formalizations.UniversalNull.NamedCharge
 
 noncomputable section
 namespace InfinitaryCombinatorics.Formalizations.UniversalNull.Preparation
@@ -27,7 +28,7 @@ open Forest Insertion
 variable (od : Cond_order_d M D V D) (oc : Cond_order_d M C S C)
     (pr : Projection_d pairs C S D V f)
     {Ω : M.Domain → Prop} (gen : Generic_d M D V D Ω)
-open Samples Samples.Pricing
+open Samples
 variable (hb : M.mem b D) (top : ∀ p, M.mem p D → ent p b V)
 local_alias "atD" => extension_l M zf D V D
 local_alias "interp" => fun {N₁ : Structure.{u}} (zz : N₁.Models ZFC) =>
@@ -36,7 +37,7 @@ local_alias "valD" => Qval_d M D V D
 local_alias "ezD" => preserves_zfc_l od Z
 local_alias "chkD" => fun Ω (e : M.Domain → (atD Ω).Domain) =>
   ∀ x s, Check_d M b x s → Qval_d M D V D Ω s (e x)
-open Samples.Disintegration Samples.Average Birth Samples.Mesh
+open Samples.Disintegration Birth Samples.Mesh
 variable {Γ H' A' B' U' T' K' : M.Domain}
 variable (reg : Regular_d M D V B S z)
     (alg : BooleanZF.Cba_d pairs B S z) (big : BooleanZF.Cba_d pairs A R o)

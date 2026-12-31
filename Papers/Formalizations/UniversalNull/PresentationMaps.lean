@@ -1,7 +1,5 @@
 import Formalizations.UniversalNull.PresentationMass
 import Formalizations.UniversalNull.FixedRandomColumn
-import Formalizations.UniversalNull.FlattenNaturality
-import Formalizations.UniversalNull.CompleteRekey
 
 /-! Simultaneous changes of presentation and random coordinates on
 arbitrary joint events, including singular Boolean bases. -/

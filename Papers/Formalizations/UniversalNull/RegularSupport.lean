@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.StoneMixture
+import Formalizations.UniversalNull.TileProjection
 
 /-! Turn pointwise conditional averages into a state name, preserving
 all uniform bounds on clopens. Only the dense source tests are required. -/

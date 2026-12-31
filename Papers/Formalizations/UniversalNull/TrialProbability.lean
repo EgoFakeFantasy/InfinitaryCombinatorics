@@ -24,7 +24,7 @@ local_alias "fin" => Finite_d pairs w
 local_alias "prod" => M.IsCartesianProduct pairs
 variable {a₀ a₁ c₀ c₁ j₀ j₁ t₀ t₁ f₀ f₁ D₀ D₁ d₀ d₁ X₀ X₁ Y₀ Y₁ u₀ u₁ r₀ r₁ : M.Domain}
 open Mesh
-open Average Forest
+open Forest
 namespace Disintegration
 open Pricing
 variable {k₀ k₁ m₀ m₁ n₀ n₁ p₀ p₁ b₀ b₁ e₀ e₁ x₀ x₁ y₀ y₁ v₀ v₁ g₀ g₁ : M.Domain}

@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.PrefixGap
+import Formalizations.UniversalNull.CombinePetals
 
 /-! Join a prefix to a suffix without imposing any state in the gap.
 It suffices to control the paths actually crossing it. -/

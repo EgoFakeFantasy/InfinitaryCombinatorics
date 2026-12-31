@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.NameIntegral
+import Formalizations.UniversalNull.TileProjection
 
 /-! A conditional integral fixes bounded continuous functions coming
 from the base. This gives the full random marginal even for moving sets. -/

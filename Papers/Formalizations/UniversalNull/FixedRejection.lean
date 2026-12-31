@@ -1,5 +1,4 @@
 import Formalizations.UniversalNull.IdleGroup
-import Formalizations.UniversalNull.FibreOrbit
 import Formalizations.UniversalNull.DominantCell
 
 /-! A negative test for a fixed event can already be forced on the orbit projection of the prefix condition. -/

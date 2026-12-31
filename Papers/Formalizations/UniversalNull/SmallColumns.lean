@@ -1,5 +1,4 @@
 import Formalizations.UniversalNull.NearlyFull
-import Formalizations.UniversalNull.Main
 
 /-! If each horizontal word leaves only a tiny vertical remainder, cover their union at the original vertical cost. -/
 noncomputable section

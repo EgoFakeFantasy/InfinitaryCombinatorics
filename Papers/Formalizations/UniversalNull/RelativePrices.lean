@@ -2,6 +2,7 @@ import Formalizations.UniversalNull.FaUnit
 import Formalizations.UniversalNull.FaCohen
 import Formalizations.UniversalNull.FaGrid
 import Formalizations.UniversalNull.FaRandom
+import Formalizations.UniversalNull.FaRestriction
 
 /-! Object-theoretic calculus for the relative strictly positive finitely additive state condition of Section 6. -/
 noncomputable section

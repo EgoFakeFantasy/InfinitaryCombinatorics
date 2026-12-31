@@ -1,5 +1,5 @@
-import Formalizations.UniversalNull.ChargeTruth
-import Formalizations.UniversalNull.SampleExtension
+import Formalizations.UniversalNull.BooleanSplit
+import Formalizations.UniversalNull.NamedCharge
 
 /-! Extend the sampled ultrafilters while requiring them all to contain an additional filter base. -/
 noncomputable section
@@ -26,7 +26,7 @@ variable {μ ν ξ η α β γ δ ρ σ τ E₂ X₂ Y₂ K₀ K₁ K₂ A₁ A�
 variable {e e₀ e₁ d₀ d₁ t₀ t₁ s₀ s₁ p₀ p₁ q₀ q₁ r₀ r₁ : M.Domain}
 variable (hw : M.IsOmega w) (py : pow P w)
 open Forest Insertion Samples
-open Samples.Pricing Samples.Disintegration Birth Samples.Average Samples.Mesh
+open Birth Samples.Mesh
 variable (alg : BooleanZF.Boolean_d pairs A R z) (big : BooleanZF.Boolean_d pairs B S o)
     (inc : Inclusion_d pairs A R z B S o h) (ch : Charge_d pairs w A R z f)
     (base : Base_d M B S o D)

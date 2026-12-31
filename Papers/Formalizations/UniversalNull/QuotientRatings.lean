@@ -1,6 +1,6 @@
-import Formalizations.UniversalNull.LargerRates
-import Formalizations.UniversalNull.SectionRates
 import Formalizations.UniversalNull.FibreName
+import Formalizations.UniversalNull.GridValue
+import Formalizations.UniversalNull.ConditionRates
 
 /-! Use the actual surviving quotient as the domain of each state name. Rates on surviving conditions are compared as real numbers. -/
 noncomputable section
@@ -30,7 +30,7 @@ open Forest Insertion
 variable (od : Cond_order_d M D V D) (oc : Cond_order_d M C S C)
     (pr : Projection_d pairs C S D V f)
     {Ω : M.Domain → Prop} (gen : Generic_d M D V D Ω)
-open Samples Samples.Pricing
+open Samples
 variable (hb : M.mem b D) (top : ∀ p, M.mem p D → ent p b V)
 local_alias "atD" => extension_l M zf D V D
 local_alias "interp" => fun {N₁ : Structure.{u}} (zz : N₁.Models ZFC) =>
@@ -38,16 +38,15 @@ local_alias "interp" => fun {N₁ : Structure.{u}} (zz : N₁.Models ZFC) =>
 open Mesh
 
 section
-variable (M : Structure.{u})
+variable (M)
 set_predicate Agrees_d / agrees_m (H L K) in M :=
   ⟪∀ x y r, entry_sat_l(x,y,L) → entry_sat_l(x,r,H) →
     ∃ s, entry_sat_l(y,s,K) ∧ valueEq_sat_l(r,s)⟫
 set_predicate Agreement_d / agreement_m (K H L) bound in M :=
   ⟪agrees_sat_l(H,L,K)⟫
-end
 
 section
-variable (I₀ : kpair_convention_l.Interpretation M)
+variable {M} (I₀ : kpair_convention_l.Interpretation M)
 set_predicate RatedOn_d / ratedOn_m (w X S H) in M using I₀ :=
   ⟪∃ V, restricted_sat_l(X,S,V) ∧ cond_order_sat_l(X,V,X) ∧ rating_sat_l(w,X,V,H)⟫
 set_predicate RateTest_d / rateTest_m (H X S w) bound in M using I₀ :=
@@ -56,8 +55,6 @@ set_predicate ExtendTest_d / extendTest_m (K H L X S w) bound in M using I₀ :=
   ⟪RatedOn_d(w,X,S,K) ∧ agrees_sat_l(H,L,K)⟫
 end
 
-section
-variable (M : Structure.{u})
 set_predicate NamedRate_d / namedRate_m (w D V b C S f t) in M :=
   ⟪name_sat_l(D,t) ∧ (∀ p i, entry_sat_l(p,i,f) → p ∈ C) ∧
     ∃ X s k, fibreName_sat_l(D,b,f,X) ∧ check_sat_l(b,S,s) ∧ check_sat_l(b,w,k) ∧

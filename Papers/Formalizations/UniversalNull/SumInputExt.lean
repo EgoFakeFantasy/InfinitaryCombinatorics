@@ -1,4 +1,4 @@
-import Formalizations.UniversalNull.DiagonalFrame
+import Formalizations.UniversalNull.DiagonalReadings
 
 /-! A complete map on an arbitrary joint event is determined by the
 two blocks. This uses countable generation of the event sigma algebra

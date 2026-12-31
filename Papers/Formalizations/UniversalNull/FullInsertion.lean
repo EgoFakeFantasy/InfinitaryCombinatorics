@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.SafeStack
+import Formalizations.UniversalNull.InsertionPrefix
 
 /-! Reinstate the entire prefix. Both arrows have the same target
 algebra and are restrictions of incidence diagrams at that target.

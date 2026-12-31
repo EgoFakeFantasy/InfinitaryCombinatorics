@@ -1,5 +1,4 @@
 import Formalizations.UniversalNull.DisjointKeys
-import Formalizations.UniversalNull.LabelAction
 
 /-! The subgroup supported on a set of keys and fixing the image of a section pointwise. This works also for actions with a kernel. -/
 noncomputable section
@@ -31,13 +30,14 @@ variable (cart : prod X w P) (fam : Family_d pairs w P X F)
 variable {Γ Δ Φ Ψ π Γ₁ Γ₂ Δ₁ Δ₂ G₁ G₂ Q₁ Q₂ : M.Domain}
     {f₁ f₂ f₃ g₁ g₂ g₃ h₁ h₂ h₃ : M.Domain}
 
-variable (M : Structure.{u}) in
+variable (M)
 set_predicate SupportedKeys_d / supportedKeys_m (w P K f) in M :=
   ⟪∀ i ∈ w, ¬ i ∈ K → ∀ x ∈ P, Prefix.point_sat_l(f,i,x,i,x)⟫
 
-variable (M : Structure.{u}) in
 set_predicate FixesImage_d / fixesImage_m (Γ Δ f) in M :=
   ⟪∀ g, entry_sat_l(f,g,Γ) → ∀ a y, entry_sat_l(a,y,Δ) → entry_sat_l(y,y,g)⟫
+
+variable {M}
 
 variable {F₀ e : M.Domain} (grp : AutGroup_d M X R F₀) (rep : LabelAction_d pairs F₀ Y T G Γ)
 include grp rep in

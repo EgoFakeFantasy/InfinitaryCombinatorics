@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.StackFaces
+import Formalizations.UniversalNull.StateContinuity
 
 /-! A common endpoint can be the dense direct limit or a completion of it. The final index has no predecessor, so it carries no new successor-square hypothesis. -/
 noncomputable section

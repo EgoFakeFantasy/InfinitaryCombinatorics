@@ -1,6 +1,4 @@
-import Formalizations.UniversalNull.Reassociation
-import Formalizations.UniversalNull.ShrinkSquare
-import Formalizations.UniversalNull.GridRates
+import Formalizations.UniversalNull.AdjointSection
 
 /-! Projection from the flat product and the inverse of the library rebracketing, as an adjoint pair. -/
 noncomputable section
@@ -26,7 +24,7 @@ open YesMetaZFC.SetTheory.Internal
 variable {μ ν ξ η α β γ δ ρ σ τ E₂ X₂ Y₂ K₀ K₁ K₂ A₁ A₂ : M.Domain}
 variable {e e₀ e₁ d₀ d₁ t₀ t₁ s₀ s₁ p₀ p₁ q₀ q₁ r₀ r₁ : M.Domain}
 variable (hw : M.IsOmega w) (py : pow P w)
-open Forest Insertion Samples
+open Forest Insertion
 variable (oh : Cond_order_d M H R H) (ob : Cond_order_d M B J B) (oa : Cond_order_d M A S A)
     (pr : Projection_d pairs H R B J p) (base : Projection_d pairs B J U T g)
     (other : Projection_d pairs A S U T q)

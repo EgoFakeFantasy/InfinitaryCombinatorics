@@ -1,5 +1,9 @@
 import Formalizations.UniversalNull.MeshOps
 import Mathlib.Algebra.Order.Ring.Basic
+import Formalizations.UniversalNull.Detection
+import Formalizations.UniversalNull.KeyCount
+import Formalizations.UniversalNull.DrawPanel
+import Formalizations.UniversalNull.QuotientPanel
 
 /-! Strict comparison and unit steps of the internal frequency grids. -/
 

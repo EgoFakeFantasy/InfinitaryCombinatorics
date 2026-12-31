@@ -1,5 +1,8 @@
 import Formalizations.UniversalNull.FillHalf
-import Formalizations.UniversalNull.StageNormal
+import Formalizations.UniversalNull.DominantCell
+import Formalizations.UniversalNull.DenseRectangles
+import Formalizations.UniversalNull.RandomStage
+import Formalizations.UniversalNull.OpenPart
 
 /-! A uniform majority condition for the source of a compression move. -/
 noncomputable section
@@ -25,7 +28,7 @@ open YesMetaZFC.SetTheory.Internal
 variable {μ ν ξ η α β γ δ ρ σ τ E₂ X₂ Y₂ K₀ K₁ K₂ A₁ A₂ : M.Domain}
 variable {e e₀ e₁ d₀ d₁ t₀ t₁ s₀ s₁ p₀ p₁ q₀ q₁ r₀ r₁ : M.Domain}
 variable (hw : M.IsOmega w) (py : pow P w)
-open Forest Insertion Samples
+open Forest Insertion
 open RandomInput BooleanZF
 open Prefix
 variable {Φ Ψ : M.Domain}

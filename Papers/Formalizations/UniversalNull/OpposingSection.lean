@@ -1,5 +1,6 @@
 import Formalizations.UniversalNull.MergeCylinder
 import Formalizations.UniversalNull.MatchFill
+import Formalizations.UniversalNull.JointMotion
 
 /-! Move a condition outside a fixed event onto a prescribed terminal.
 Only its first coordinate is amalgamated. The other terminals remain

@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.RejectedSlots
+import Formalizations.UniversalNull.DominantCell
 
 /-! In a prefix generic, a positive part of the input cylinder avoids the images of all rejected conditions. Density in the iteration would imply density in the full random fibre. -/
 noncomputable section

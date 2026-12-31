@@ -26,7 +26,7 @@ variable {μ ν ξ η α β γ δ ρ σ τ E₂ X₂ Y₂ K₀ K₁ K₂ A₁ A�
 variable {e e₀ e₁ d₀ d₁ t₀ t₁ s₀ s₁ p₀ p₁ q₀ q₁ r₀ r₁ : M.Domain}
 variable (hw : M.IsOmega w) (py : pow P w)
 open Forest Insertion Samples
-open Samples.Pricing Samples.Disintegration Birth Samples.Average Samples.Mesh
+open Samples.Pricing Birth Samples.Mesh
 variable (alg : BooleanZF.Boolean_d pairs A R z) (big : BooleanZF.Boolean_d pairs B S o)
     (inc : Inclusion_d pairs A R z B S o h) (ch : Charge_d pairs w A R z f)
     (base : Base_d M B S o D)
@@ -35,7 +35,7 @@ variable (alg : BooleanZF.Boolean_d pairs A R z) (big : BooleanZF.Boolean_d pair
     (pan : Panel_d pairs A R z J F)
     (good : ∀ j, M.mem j J → ∀ x, Vote_d M F x j → ChargeHit_d M f x)
 
-variable (I₀ : kpair_convention_l.Interpretation M) in
+variable (I₀ : kpair_convention_l.Interpretation M)
 set_predicate Carried_d / carried_m (B S D g) in M using I₀ :=
   ⟪∀ d ∈ D, ∀ x a r, entry_sat_l(x,r,g) → BooleanZF.meet_sat_d(B,S,x,d,a) →
     entry_sat_l(a,r,g)⟫
@@ -77,7 +77,6 @@ theoremₛ extend_charge_over :
   obtain_dep ⟨g,cg,agree,_,full⟩ := extend_charge_carried Z hw alg big inc ch base compat
   exact ⟨g,cg,agree,full⟩
 
-variable (I₀ : kpair_convention_l.Interpretation M) in
 set_predicate WeakExtension_d / weakExtension_m () bound in M using I₀ :=
   ⟪∀ w A R z B S o h f D, Formula.satisfies_isOmega_iff(w) →
     finiteBoolean_sat_l(A,R,z) → finiteBoolean_sat_l(B,S,o) →

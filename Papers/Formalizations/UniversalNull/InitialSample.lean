@@ -1,5 +1,6 @@
 import Formalizations.UniversalNull.RandomStage
 import Formalizations.UniversalNull.PrincipalSample
+import Formalizations.UniversalNull.BirthOccurrences
 
 noncomputable section
 namespace InfinitaryCombinatorics.Formalizations.UniversalNull.Preparation

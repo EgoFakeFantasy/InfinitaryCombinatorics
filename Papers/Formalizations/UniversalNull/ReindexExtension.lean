@@ -1,7 +1,5 @@
 import Formalizations.UniversalNull.DenseForest
-import Formalizations.UniversalNull.PrefixCompose
 import Formalizations.UniversalNull.DiagonalOldClopen
-import Formalizations.UniversalNull.RandomTraceFamily
 
 /-! The modulus of a ground prefix map is enough to move an arbitrary new finite-level condition. -/
 noncomputable section

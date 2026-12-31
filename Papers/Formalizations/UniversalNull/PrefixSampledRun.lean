@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.PrefixCylinderMoves
+import Formalizations.UniversalNull.PrefixCover
 
 /-! Run simultaneous compression using only the clopen part of the
 second coordinate. In particular the two-step algebra need not be

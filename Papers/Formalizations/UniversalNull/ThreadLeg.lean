@@ -1,5 +1,5 @@
-import Formalizations.UniversalNull.ThreadAdjunction
-import Formalizations.UniversalNull.StateContinuity
+import Formalizations.UniversalNull.FlatColumns
+import Formalizations.UniversalNull.ThreadProjection
 
 noncomputable section
 namespace InfinitaryCombinatorics.Formalizations.UniversalNull.Preparation

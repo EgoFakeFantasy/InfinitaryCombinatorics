@@ -1,4 +1,6 @@
 import Formalizations.UniversalNull.PackedTable
+import Formalizations.UniversalNull.StageNormal
+import Formalizations.UniversalNull.PackPositive
 
 /-! The rectangle assignment extends to an injective complete Boolean homomorphism on the whole regular-open algebra, including events depending on the base. -/
 noncomputable section

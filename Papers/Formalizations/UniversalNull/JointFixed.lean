@@ -1,7 +1,6 @@
 import Formalizations.UniversalNull.PrincipalSample
 import Formalizations.UniversalNull.SampleDensity
 import Formalizations.UniversalNull.UnaryDiagonal
-import Formalizations.UniversalNull.ProductFixed
 
 /-! The exact fixed algebra, for the full random factor over the forest.
 No separability, countability or chain condition is required of the label order. -/

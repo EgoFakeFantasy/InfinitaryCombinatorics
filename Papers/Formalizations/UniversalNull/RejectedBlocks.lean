@@ -1,6 +1,5 @@
 import Formalizations.UniversalNull.CellDecision
 import Formalizations.UniversalNull.ColumnAction
-import Formalizations.UniversalNull.ProductFixed
 
 /-! Each rejected condition is covered by a rectangle from the fixed columns and clopen events. The rejected conditions are dense in each such rectangle. -/
 noncomputable section

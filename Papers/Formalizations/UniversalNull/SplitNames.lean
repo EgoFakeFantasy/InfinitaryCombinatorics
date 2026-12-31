@@ -1,5 +1,4 @@
 import Formalizations.UniversalNull.FibreExtension
-import Formalizations.UniversalNull.RandomFibreGraph
 
 noncomputable section
 namespace InfinitaryCombinatorics.Formalizations.UniversalNull.Preparation

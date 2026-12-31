@@ -1,5 +1,6 @@
 import Formalizations.UniversalNull.FixedSpread
 import Formalizations.UniversalNull.ChargeGrid
+import Formalizations.UniversalNull.FaFirst
 
 /-! Two quotient probabilities from countable actions with a common fixed base and named states. -/
 noncomputable section
@@ -28,7 +29,7 @@ variable (hw : M.IsOmega w) (py : pow P w)
 open Forest Insertion Samples
 open Support
 
-variable (I₀ : kpair_convention_l.Interpretation M) in
+variable (I₀ : kpair_convention_l.Interpretation M)
 set_predicate FixedBase_d / fixedBase_m (w P W B L o D V b g) in M using I₀ :=
   ⟪BooleanZF.cba_sat_l(B,L,o) ∧ positivePart_sat_l(B,L,o,D,V) ∧
     Insertion.projection_sat_l(D,V,P,W,g) ∧ b ∈ D ∧ (∀ p ∈ D, entry_sat_l(p,b,V)) ∧
@@ -40,7 +41,6 @@ theoremₛ fixed_base (base : FixedBase_d pairs w P W B L o D V b g) :
   obtain_dep ⟨alg,part,pr,hb,top,J,U,I,act,count,sec,fix⟩ := base
   exact fixed_spread Z pr hb top alg part act sec fix count
 
-variable (I₀ : kpair_convention_l.Interpretation M) in
 set_predicate BothCharges_d / bothCharges_m () bound in M using I₀ :=
   ⟪∀ w P W A R z C S c f B L o D V b g, Formula.satisfies_isOmega_iff(w) →
     cond_order_sat_l(P,W,P) → fixedBase_sat_l(w,P,W,A,R,z,C,S,c,f) →

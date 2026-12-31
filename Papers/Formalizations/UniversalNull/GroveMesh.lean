@@ -1,4 +1,4 @@
-import Formalizations.UniversalNull.PairGrid
+import Formalizations.UniversalNull.TupleTopology
 
 /-! A finite mesh separates every two branches with different visible
 codes on the prescribed finite set of keys. The new row is chosen in

@@ -1,5 +1,5 @@
-import Formalizations.UniversalNull.HalfDensity
 import Formalizations.UniversalNull.RandomOrder
+import Formalizations.UniversalNull.Cylinder
 
 /-! A binary union of full random conditions is again a condition.
 Every strengthening meets at least one of its two terms. -/

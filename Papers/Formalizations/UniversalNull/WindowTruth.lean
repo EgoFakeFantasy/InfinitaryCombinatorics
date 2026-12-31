@@ -1,4 +1,5 @@
-import Formalizations.UniversalNull.WindowCode
+import Formalizations.UniversalNull.StonePull
+import Formalizations.UniversalNull.NullAlphabet
 
 /-! Boolean membership in a clopen window, including naturality under
 every complete embedding. Point names are arbitrary sequences of bits. -/
@@ -13,7 +14,6 @@ open scoped InfinitaryCombinatorics.Forcing
 open TopologicalSpace
 
 variable {M : Type u} {N : Type*} [CompleteBooleanAlgebra M] [CompleteBooleanAlgebra N]
-open Relative
 variable {i : CompleteLatticeHom M N} {H : ℕ → ℕ → N}
 
 variable {μ : Measure Bits}

@@ -1,4 +1,6 @@
 import Formalizations.UniversalNull.PrefixBits
+import Formalizations.UniversalNull.PrefixDisjoint
+import Formalizations.UniversalNull.PrefixRemainder
 
 /-! Each tuple cylinder is a nonempty clopen event in Cantor space.
 The key k is represented by k initial ones and the next bit zero. -/

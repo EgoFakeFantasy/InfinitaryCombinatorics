@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.RandomRecurrence
+import Formalizations.UniversalNull.InputMotion
 
 /-! Preservation for recomputed random extensions. The moving section
 may be any joint Borel event. On a positive reserved part of the new

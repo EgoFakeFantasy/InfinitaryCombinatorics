@@ -1,5 +1,5 @@
-import Formalizations.UniversalNull.LabelValues
-import Formalizations.UniversalNull.JointGroup
+import Formalizations.UniversalNull.DiagonalMap
+import Formalizations.UniversalNull.OccurrenceHom
 
 /-! A sample Boolean value is the least regular open set containing
 every witnessing rectangle. This also applies to nonprincipal opens

@@ -1,4 +1,4 @@
-import Formalizations.UniversalNull.BorelLaw
+import Formalizations.UniversalNull.ConditionalDigit
 
 /-! Comparisons and subtraction of probabilities are invariant under the choice of a closed mesh interval. -/
 noncomputable section

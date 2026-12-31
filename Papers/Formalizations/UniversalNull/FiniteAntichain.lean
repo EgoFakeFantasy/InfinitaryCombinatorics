@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.AntichainSums
+import Formalizations.UniversalNull.FiniteRequirements
 
 /-! Pass from finitely many conditions in the antichain union to
 one member of E, by internal finite induction. -/
@@ -22,8 +23,7 @@ local_alias "prod" => M.IsCartesianProduct pairs
 local_alias "fin" => Finite_d pairs w
 local_alias "fn" => M.IsSetFunctionFromTo pairs
 open InfinitaryCombinatorics.Formalizations.UniversalNull.Samples
-open Mesh Birth
-open Samples.Disintegration
+open Birth
 open YesMetaZFC.SetTheory.Internal
 
 variable (hw : M.IsOmega w) (reg : Forest.Regular_d M D V B S z)

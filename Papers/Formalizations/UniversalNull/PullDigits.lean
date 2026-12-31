@@ -2,6 +2,7 @@ import Formalizations.UniversalNull.TruthDigits
 import Formalizations.UniversalNull.PullState
 import Formalizations.UniversalNull.CheckedHom
 import Formalizations.UniversalNull.MarkAgreement
+import Formalizations.UniversalNull.PriceRestriction
 
 /-! Restrict a forced charge along a finite Boolean homomorphism and read the truth value of a single digit. -/
 noncomputable section

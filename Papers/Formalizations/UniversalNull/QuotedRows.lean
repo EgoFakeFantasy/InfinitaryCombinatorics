@@ -1,4 +1,4 @@
-import Formalizations.UniversalNull.CoreSection
+import Formalizations.UniversalNull.ConditionalName
 
 /-! A prescribed row (Y,d,r) asks that the conditional price of d be
 r on the base event Y and zero off it. Values are compared as reals. -/
@@ -34,13 +34,12 @@ set_predicate Quote_d / quote_m (Q Y d r) in M :=
   ⟪∃ a ∈ Q, Pricing.label_sat_l(a,Y,d,r)⟫
 end
 
-variable (K₀ : kpair_convention_l.Interpretation M) in
+variable (K₀ : kpair_convention_l.Interpretation M)
 set_predicate BranchPrices_d / branchPrices_m (w Γ Q t) in M using K₀ :=
   ⟪∀ Y d r s, quote_sat_l(Q,Y,d,r) → payoff_sat_l(w,t,d,s) →
     ((∃ p ∈ Γ, p ∈ Y) → valueEq_sat_l(r,s)) ∧
     (¬ (∃ p ∈ Γ, p ∈ Y) → ∀ n k, entry_sat_l(n,k,s) → Formula.satisfies_isEmpty_iff(k))⟫
 
-variable (K₀ : kpair_convention_l.Interpretation M) in
 set_predicate QuotedLaw_d / quotedLaw_m (t Γ L o R A B w Q) bound in M using K₀ :=
   ⟪payLaw_sat_l(w,A,R,o,L,Γ,t) ∧ (∀ x ∈ A, ∀ r, payoff_sat_l(w,t,x,r) →
       (∃ p ∈ Γ, supports_sat_l(A,R,B,L,x,p)) → nonzeroValue_sat_l(r)) ∧
@@ -64,7 +63,6 @@ theoremₛ check_quote (q : Quote_d M Q Y d r) : Quote_d N₁ (e Q) (e Y) (e d) 
   obtain ⟨a,aq,h,dr,ya⟩ := q
   exact ⟨e a,(image_member_l e inj all).mpr aq,e h,image_kpair_l e all dr,image_kpair_l e all ya⟩
 
-variable (K₀ : kpair_convention_l.Interpretation M) in
 set_predicate RectRows_d / rectRows_m (K D V F h g Q) in M using K₀ :=
   ⟪∀ Y d r, quote_sat_l(Q,Y,d,r) ↔ Y ∈ K ∧ ∃ a x y, entry_sat_l(a,x,h) ∧
     entry_sat_l(a,r,g) ∧ entry_sat_l(Y,y,F) ∧ BooleanZF.meet_sat_d(D,V,x,y,d)⟫

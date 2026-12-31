@@ -1,6 +1,5 @@
 import Formalizations.UniversalNull.FibreOrbit
-import Formalizations.UniversalNull.FaGrid
-import Formalizations.UniversalNull.FaRows
+import Formalizations.UniversalNull.TwinProjection
 
 /-! A generic on the upper algebra and its translates cover the surviving conditions over the fixed algebra. Every translate gives a directed row. -/
 noncomputable section
@@ -26,7 +25,7 @@ open YesMetaZFC.SetTheory.Internal
 variable {μ ν ξ η α β γ δ ρ σ τ E₂ X₂ Y₂ K₀ K₁ K₂ A₁ A₂ : M.Domain}
 variable {e e₀ e₁ d₀ d₁ t₀ t₁ s₀ s₁ p₀ p₁ q₀ q₁ r₀ r₁ : M.Domain}
 variable (hw : M.IsOmega w) (py : pow P w)
-open Forest Insertion Samples
+open Forest Insertion
 open Support
 variable (alg : BooleanZF.Cba_d pairs B W z) (act : Action_d pairs B W G A)
     (part : PositivePart_d M B W z C S) (fixedPart : PositivePart_d M A W z D V)

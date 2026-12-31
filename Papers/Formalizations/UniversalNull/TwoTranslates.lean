@@ -1,6 +1,6 @@
-import Formalizations.UniversalNull.KeyCount
-import Formalizations.UniversalNull.Detection
 import YesMetaZFC.SetTheory.Boolean.OrderIsomorphism
+import Formalizations.UniversalNull.SaturatedFamily
+import Formalizations.UniversalNull.BirthProduct
 
 /-! Both translates in the reverse construction preserve the Boolean
 operations. Only the common factor needs to be fixed pointwise. -/

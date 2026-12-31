@@ -1,6 +1,7 @@
 import Formalizations.UniversalNull.GridSectionRead
 import Formalizations.UniversalNull.StateSquare
 import Formalizations.UniversalNull.RatePullback
+import Formalizations.UniversalNull.GridFibreMap
 
 /-! Base change preserves each specified state on all old conditions. Both quotient completions are computed in their respective extensions. -/
 noncomputable section

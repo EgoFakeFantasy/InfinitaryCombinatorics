@@ -1,5 +1,6 @@
-import Formalizations.UniversalNull.DiagramPayload
-import Formalizations.UniversalNull.RegraphVertex
+import Formalizations.UniversalNull.Ground
+import Formalizations.UniversalNull.PlacedTemplate
+import Formalizations.UniversalNull.ActionGeneration
 
 /-! The alphabet, the strings, the completed carrier, its order graph and its countable automorphism group all belong to H(k). -/
 noncomputable section
@@ -30,9 +31,9 @@ variable (oc : M.IsOrdinal c) (sk : M.IsCardinalSuccessor pairs k a)
 variable {F₀ F₁ N₀ N₁ R₀ R₁ D₀ D₁ H₀ H₁ h₀ h₁ v₀ v₁ : M.Domain}
 variable (col : M.IsSetInjectionFromTo pairs Λ D k)
 variable (idx : ∀ i, M.mem i I ↔ Layout_d pairs c u Λ i)
-open Forest RandomInput Insertion Samples
+open Forest Insertion
 variable (reg : M.IsRegularCardinal pairs k) (wk : M.mem w k) (layer : H_d pairs k Γ)
-open BooleanZF Support Compression Samples.Pricing
+open BooleanZF Support Compression
 
 include hw reg wk layer in
 theoremₛ book_in_layer (sa : Ground.Level_d pairs w a) (ak : M.mem a k)

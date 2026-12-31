@@ -1,6 +1,5 @@
-import Formalizations.UniversalNull.TupleTag
 import Formalizations.UniversalNull.RowFront
-import Formalizations.UniversalNull.ForestModuli
+import Formalizations.UniversalNull.TapeIndex
 
 /-! In the forest extension each old dense family in the finite label power
 has a front working at every injective choice of the terminal cells. -/

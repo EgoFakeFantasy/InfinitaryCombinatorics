@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.ChartLaw
+import Formalizations.UniversalNull.BorelIsomorphism
 
 /-! Full quantification over the model's atomless Borel probabilities, with Borel zero supersets for arbitrary sets. The coin probability is constructed in the same model. -/
 noncomputable section

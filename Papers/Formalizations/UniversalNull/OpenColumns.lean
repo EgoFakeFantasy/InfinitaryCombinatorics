@@ -1,5 +1,6 @@
 import Formalizations.UniversalNull.OpenTiles
 import Formalizations.UniversalNull.LocalSectionOrder
+import Formalizations.UniversalNull.ClopenSections
 
 /-! A section inside an open set is bounded on a column by a join of rectangles. Every rectangle uses an old clopen, even when the open set itself is new. -/
 noncomputable section

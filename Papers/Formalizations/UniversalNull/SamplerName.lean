@@ -1,5 +1,6 @@
 import Formalizations.UniversalNull.ExtensionName
 import Formalizations.UniversalNull.SamplerDensity
+import Formalizations.UniversalNull.ChartPersistence
 
 noncomputable section
 namespace InfinitaryCombinatorics.Formalizations.UniversalNull.Preparation

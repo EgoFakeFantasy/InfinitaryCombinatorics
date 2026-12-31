@@ -1,5 +1,4 @@
 import Formalizations.UniversalNull.ResponseDensity
-import Formalizations.UniversalNull.Fixed
 
 noncomputable section
 namespace InfinitaryCombinatorics.Formalizations.UniversalNull.Preparation

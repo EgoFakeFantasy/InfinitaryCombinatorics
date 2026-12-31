@@ -1,6 +1,7 @@
 import Formalizations.UniversalNull.ClassPayoff
 import Formalizations.UniversalNull.NamedCharge
 import Formalizations.UniversalNull.NameChoice
+import Formalizations.UniversalNull.PayoffLaw
 
 /-! A single payoff relation records all digits of every value of a named state, including zero values. -/
 noncomputable section

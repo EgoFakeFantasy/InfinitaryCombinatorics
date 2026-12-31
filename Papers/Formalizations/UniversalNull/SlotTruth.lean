@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.HeavySlots
+import Formalizations.UniversalNull.DiagonalTruth
 
 /-! Local slalom names. The bound is assumed at t alone. The
 generic meeting the finite list of requirements is chosen below q,

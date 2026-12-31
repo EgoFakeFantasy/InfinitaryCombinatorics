@@ -1,5 +1,5 @@
 import Formalizations.UniversalNull.IteratedCores
-import Formalizations.UniversalNull.CoreBridge
+import Formalizations.UniversalNull.CoreMap
 
 /-! One-sided comparison of the direct and iterated images on random algebras. The argument does not identify the two sets of points literally. -/
 noncomputable section
@@ -31,7 +31,7 @@ variable {N₁ : Structure.{u}} (Z' : N₁.Models ZFC) (ι : M.Domain → N₁.D
 local_alias "target" => kpair_interpretation_l N₁ Z'.1 (KP.exists_pair (ZF.modelsKP (ZFC.models_zf_l Z')))
 local_alias "edge" => image_entry_iff_l ι inj full (KP.exists_pair kp) Z'.1
 local_alias "im" => image_member_l ι inj full
-open Samples Samples.Mesh Samples.Pricing Samples.Average Birth
+open Samples Samples.Mesh Birth
 open RandomInput
 variable {N₂ : Structure.{u}} (Z₂ : N₂.Models ZFC) (j : N₁.Domain → N₂.Domain)
     (ji : Function.Injective j) (jf : ∀ a y, N₂.mem y (j a) ↔ ∃ x, N₁.mem x a ∧ j x = y)

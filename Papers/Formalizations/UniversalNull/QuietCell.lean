@@ -1,6 +1,6 @@
 import Formalizations.UniversalNull.WitnessApart
 import Formalizations.UniversalNull.SelectedEvents
-import Formalizations.UniversalNull.CompatibleRead
+import Formalizations.UniversalNull.StageNormal
 
 /-! Every positive condition disjoint from X has a refinement avoiding all sufficiently fine strict majorities of X. -/
 noncomputable section

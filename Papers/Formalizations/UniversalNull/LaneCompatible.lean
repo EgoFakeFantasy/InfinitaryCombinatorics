@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.LaneFamily
+import Formalizations.UniversalNull.DiagonalEvent
 
 /-! The countable action restricts to the original motion on the first
 algebra and acts on every evaluated clopen by its spatial image. -/

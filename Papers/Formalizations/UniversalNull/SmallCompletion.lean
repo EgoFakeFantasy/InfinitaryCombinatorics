@@ -1,7 +1,7 @@
-import Formalizations.UniversalNull.BooleanLimits
 import Formalizations.UniversalNull.SmallSubsets
 import Formalizations.UniversalNull.FiniteAntichain
-import Formalizations.UniversalNull.QuotientPanel
+import Formalizations.UniversalNull.DenseProbability
+import Formalizations.UniversalNull.OccurrenceName
 
 /-! Under CH, a countable antichain from a small dense set suffices to name each Boolean value, including zero. -/
 noncomputable section

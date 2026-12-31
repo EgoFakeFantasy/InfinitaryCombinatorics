@@ -1,6 +1,6 @@
 import Formalizations.UniversalNull.VotesOnOld
-import Formalizations.UniversalNull.VoteWindow
 import Formalizations.UniversalNull.TwinProjection
+import Formalizations.UniversalNull.NameChoice
 
 noncomputable section
 namespace InfinitaryCombinatorics.Formalizations.UniversalNull.Preparation

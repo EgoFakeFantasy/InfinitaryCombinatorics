@@ -1,4 +1,4 @@
-import Formalizations.UniversalNull.CombinePetals
+import Formalizations.UniversalNull.DiagramFactor
 
 /-! Change of the outer endpoint. Child endpoints are untouched.
 Shrinking only uses factorization of the retained maps. -/

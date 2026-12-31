@@ -1,4 +1,4 @@
-import Formalizations.UniversalNull.SplitExchange
+import Formalizations.UniversalNull.ExchangeColumns
 
 /-! Reindex a section integral along a probability preserving map.
 Only the preimage of the requested mask is needed. -/

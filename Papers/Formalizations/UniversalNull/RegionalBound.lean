@@ -1,11 +1,11 @@
 import Formalizations.UniversalNull.CopiesAvoidance
-import Formalizations.UniversalNull.ThinRegion
+import Formalizations.UniversalNull.ForestOutside
 
 /-! Local compression obstruction for the forest law. A move may distort
 the masses of the cylinders. We always sum using their original weights. -/
 noncomputable section
 namespace InfinitaryCombinatorics.Formalizations.UniversalNull.ConcreteForest.RandomColumn
-open MeasureTheory Filter Set SamplerState InfinitaryCombinatorics.Forcing
+open MeasureTheory Filter Set
 open scoped ENNReal Topology
 universe u
 open KeyFiltration DiagonalDensity
@@ -20,7 +20,6 @@ def Sends {ι : Type*} (L : Set Input) (c : ι → Cell) (d : ℕ)
 variable {ι : Type*} [Fintype ι] {L : Set Input}
 variable (b : Measure Bool) [IsProbabilityMeasure b] (a : Measure ℕ) [IsProbabilityMeasure a]
     (hb : ∀ i, 0 < b {i}) (ha : ∀ i, 0 < a {i})
-
 
 include hb ha in
 theorem regional_bound {c : ι → Cell} {d : ℕ} {y : ι → Input} {g : Move}

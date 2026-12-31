@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.SideGuide
+import Formalizations.UniversalNull.ForcedChargeOrder
 
 /-! An old positive value and a demand from the new coordinate have compatible projections. Extend the state over the two commuting pairs of projections. -/
 noncomputable section

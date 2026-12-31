@@ -1,5 +1,4 @@
 import Formalizations.UniversalNull.MoveSide
-import Formalizations.UniversalNull.DiagonalLift
 
 noncomputable section
 namespace InfinitaryCombinatorics.Formalizations.UniversalNull.Preparation

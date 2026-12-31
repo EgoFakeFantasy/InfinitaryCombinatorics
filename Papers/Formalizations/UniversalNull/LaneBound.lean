@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.LaneCount
+import Formalizations.UniversalNull.DiagonalRealization
 
 /-! Finite local rules give both dyadic bounds required by the forced
 diagonal action. They can reindex infinitely many coordinates in a piece. -/

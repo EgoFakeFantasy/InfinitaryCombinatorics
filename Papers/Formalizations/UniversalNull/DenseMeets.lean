@@ -1,5 +1,5 @@
-import Formalizations.UniversalNull.ChargedProjection
-import Formalizations.UniversalNull.CompleteProjection
+import Formalizations.UniversalNull.ForcedChargeOrder
+import Formalizations.UniversalNull.MovingTiles
 
 /-! Pass to a positive charged subevent below the required side coordinate before projecting to the old algebra. -/
 noncomputable section

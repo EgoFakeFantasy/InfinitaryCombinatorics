@@ -1,5 +1,6 @@
 import Formalizations.UniversalNull.RandomFunctor
 import Formalizations.UniversalNull.TransportedReverse
+import Formalizations.UniversalNull.RelativeStrict
 
 /-! The common fixed random operation and the finite rectangle test.
 No assumption of density of the mixed rectangles in the whole target. -/

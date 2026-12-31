@@ -1,5 +1,4 @@
 import Formalizations.UniversalNull.WeakLimit
-import Formalizations.UniversalNull.SampleMixture
 
 /-! A constant panel turns a two-valued Boolean state into a charge with exact digits at every internal precision. -/
 noncomputable section
@@ -25,7 +24,7 @@ open YesMetaZFC.SetTheory.Internal
 variable {μ ν ξ η α β γ δ ρ σ τ E₂ X₂ Y₂ K₀ K₁ K₂ A₁ A₂ : M.Domain}
 variable {e e₀ e₁ d₀ d₁ t₀ t₁ s₀ s₁ p₀ p₁ q₀ q₁ r₀ r₁ : M.Domain}
 variable (hw : M.IsOmega w) (py : pow P w)
-open Forest Insertion Samples Samples.Pricing Samples.Disintegration Birth BooleanZF
+open Forest Insertion Samples Samples.Pricing Birth BooleanZF
 variable {Γ Ψ Φ : M.Domain}
 
 variable (J₀ : kpair_convention_l.Interpretation M) in

@@ -1,4 +1,6 @@
 import Formalizations.UniversalNull.FactorBridge
+import Formalizations.UniversalNull.RandomRectTruth
+import Formalizations.UniversalNull.SyncFilter
 
 /-! The point of the *full* second forcing meets every old rectangle
 of the original two-step generic, including rectangles at new sections. -/

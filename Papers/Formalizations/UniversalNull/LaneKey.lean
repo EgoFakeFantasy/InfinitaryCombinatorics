@@ -1,4 +1,4 @@
-import Formalizations.UniversalNull.LaneBound
+import Formalizations.UniversalNull.PrefixPieces
 
 /-! A unary key retains its independent tail. Moving the key and leaving
 that tail intact gives a bijection even on the unused random bits. -/
@@ -24,14 +24,10 @@ local_alias "card" => M.CardinalLessOrEqual pairs
 open InfinitaryCombinatorics.Formalizations.UniversalNull.Forest
 variable {N O e o : M.Domain}
 
-
-open InfinitaryCombinatorics.Formalizations.UniversalNull.RandomInput
-
-variable (K₀ : kpair_convention_l.Interpretation M) in
+variable (K₀ : kpair_convention_l.Interpretation M)
 set_predicate Unary_d / unary_m (w k t a) in M using K₀ :=
   ⟪∃ n ∈ w, Formula.satisfies_isSuccessor_iff(n,k) ∧ attach_sat_l(w,n,k,t,a)⟫
 
-variable (K₀ : kpair_convention_l.Interpretation M) in
 set_predicate Stream_d / stream_m (w P N f a x b y) in M using K₀ :=
   ⟪(N ⊆ a ∧ Formula.satisfies_extensionalEq_iff_eq(a,b) ∧ Formula.satisfies_extensionalEq_iff_eq(x,y)) ∨
     (∃ k ∈ N, ∃ l ∈ N, ∃ t ∈ P, unary_sat_l(w,k,t,a) ∧ unary_sat_l(w,l,t,b) ∧

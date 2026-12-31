@@ -1,5 +1,6 @@
 import Formalizations.UniversalNull.OrbitReverse
 import Formalizations.UniversalNull.FaCohen
+import Formalizations.UniversalNull.FaFirst
 
 /-! Enlargement of the common base at the first cut. Both relative state conditions follow without assuming a relative price for the first cut over its own fixed algebra. -/
 noncomputable section

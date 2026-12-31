@@ -1,5 +1,8 @@
 import Formalizations.UniversalNull.MatchedSlots
 import Formalizations.UniversalNull.SharedRandomRule
+import Formalizations.UniversalNull.StepColumns
+import Formalizations.UniversalNull.PointsAfter
+import Formalizations.UniversalNull.RandomPlan
 
 noncomputable section
 namespace InfinitaryCombinatorics.Formalizations.UniversalNull.Preparation

@@ -1,6 +1,7 @@
 import Formalizations.UniversalNull.ActualTable
 import Formalizations.UniversalNull.MixedPrice
 import Formalizations.UniversalNull.JointDisintegration
+import Formalizations.UniversalNull.WeakQuote
 
 /-! A common table integrates actual sections against any finitely additive first marginal, including one with zero values on nonempty events. -/
 noncomputable section

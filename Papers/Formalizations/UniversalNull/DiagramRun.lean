@@ -1,5 +1,4 @@
-import Formalizations.UniversalNull.LegalRun
-import Formalizations.UniversalNull.CompletedLeg
+import Formalizations.UniversalNull.Coordinates
 
 /-! Histories of actual arrows. The predicate C is tested only on the full initial segment at each nonzero limit. Neither global uniqueness of arrows nor closure of arbitrary decreasing chains is assumed. -/
 noncomputable section

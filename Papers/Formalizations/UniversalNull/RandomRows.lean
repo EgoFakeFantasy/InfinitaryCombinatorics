@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.QuotedName
+import Formalizations.UniversalNull.SectionPrices
 
 /-! Realize all rectangular conditional prices in every first-stage
 extension, using the full random algebra of that extension. -/

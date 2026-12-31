@@ -1,5 +1,5 @@
-import Formalizations.UniversalNull.StageValue
 import Formalizations.UniversalNull.Coordinates
+import Formalizations.UniversalNull.Front
 
 /-! If the occurrences of conditions meet every dense set, their
 regular-open values give a regular map. The underlying orders need

@@ -1,4 +1,5 @@
-import Formalizations.UniversalNull.CheckedPrefix
+import Formalizations.UniversalNull.PrefixNull
+import Formalizations.UniversalNull.CompactValue
 
 /-! A light open test is met outside it on any prescribed key.
 The positive condition is the prefixed closed complement, so its

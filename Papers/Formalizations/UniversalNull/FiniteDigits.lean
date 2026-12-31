@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.PayoffTable
+import Formalizations.UniversalNull.FiniteRequirements
 
 /-! Arbitrary ultrafilters on the completion must decide each finite
 mesh. This uses internal finite intersection, not genericity of a voter. -/

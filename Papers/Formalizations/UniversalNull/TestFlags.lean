@@ -1,5 +1,5 @@
-import Formalizations.UniversalNull.TestTransport
-import Formalizations.UniversalNull.PreparationReading
+import Formalizations.UniversalNull.TraceTransport
+import Formalizations.UniversalNull.OpenTestCode
 
 noncomputable section
 namespace InfinitaryCombinatorics.Formalizations.UniversalNull.Preparation

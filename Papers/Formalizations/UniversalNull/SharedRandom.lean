@@ -2,6 +2,7 @@ import Formalizations.UniversalNull.RandomQuote
 import Formalizations.UniversalNull.RandomStage
 import Formalizations.UniversalNull.PositiveSection
 import Formalizations.UniversalNull.RandomSquare
+import Formalizations.UniversalNull.NamedPrices
 
 /-! The local common-random square over a trivial lower forcing. Its maps are fixed before the state is specified. -/
 noncomputable section

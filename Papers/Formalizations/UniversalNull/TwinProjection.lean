@@ -1,5 +1,5 @@
-import Formalizations.UniversalNull.PetalDecision
 import Formalizations.UniversalNull.PrescribedGeneric
+import Formalizations.UniversalNull.PreparationReading
 
 noncomputable section
 namespace InfinitaryCombinatorics.Formalizations.UniversalNull.Preparation

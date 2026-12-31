@@ -1,5 +1,4 @@
 import Formalizations.UniversalNull.PriceRestriction
-import Formalizations.UniversalNull.Preservation
 import Formalizations.UniversalNull.AntichainSums
 
 /-! Directed joins and differences are the only infinitary and finite closure rules used to compare conditional probabilities. -/

@@ -1,5 +1,4 @@
 import Formalizations.UniversalNull.DensityTransport
-import Formalizations.UniversalNull.ForestFinite
 
 /-! A simultaneous action on each finite tuple. We keep compression
 available on the growing base even when only local density was requested. -/

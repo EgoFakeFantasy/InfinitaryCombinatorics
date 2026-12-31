@@ -1,5 +1,4 @@
 import Formalizations.UniversalNull.KeyBook
-import Formalizations.UniversalNull.LabelAction
 
 /-! A move preserving the key fibres normalizes each one-key subgroup. Its image therefore preserves the corresponding fixed algebra in both directions. -/
 noncomputable section

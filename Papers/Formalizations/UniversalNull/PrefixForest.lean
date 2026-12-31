@@ -1,5 +1,4 @@
-import Formalizations.UniversalNull.CategoryEvent
-import Formalizations.UniversalNull.ForestStrictCharge
+import Formalizations.UniversalNull.TileProjection
 
 /-! All labels of a forest lie over one and the same prefix point.
 The common point is a coordinate even when we test no labels. -/

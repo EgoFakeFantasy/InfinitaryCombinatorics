@@ -1,6 +1,5 @@
 import Formalizations.UniversalNull.SectionIntegral
 import Formalizations.UniversalNull.AbsoluteRandom
-import Formalizations.UniversalNull.RandomSquare
 
 /-! Identity random input over the current completion. A single joint charge computes the integral of the actual sections and the integral of the new state. Applying both equalities to meets gives the identity for arbitrary random masks. -/
 noncomputable section

@@ -1,6 +1,6 @@
 import Formalizations.UniversalNull.TaggedBranch
-import Formalizations.UniversalNull.SingleInput
 import YesMetaZFC.Model.Forcing.TwoStep.FactorExtension
+import Formalizations.UniversalNull.OccurrenceName
 
 /-! The trace along the payload equals the generic of the complete
 sample embedding. The backward inclusion uses maximality of generics. -/

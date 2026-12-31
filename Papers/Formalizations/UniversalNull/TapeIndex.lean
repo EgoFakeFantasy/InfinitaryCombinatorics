@@ -1,5 +1,4 @@
-import Formalizations.UniversalNull.LaneUniform
-import Formalizations.UniversalNull.UnaryAdmissible
+import Formalizations.UniversalNull.LaneTape
 
 /-! A bijection between bits and pairs (input, position). The tag w
 uses the existing tape notation. Every address belongs to a tape,

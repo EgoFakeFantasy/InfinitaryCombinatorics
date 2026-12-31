@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.StateSummand
+import Formalizations.UniversalNull.AssembleRates
 
 /-! At a limit every summand is interpreted over the same lower generic. The ground dense union remains dense on surviving points. Choose one name for the common extension. -/
 noncomputable section

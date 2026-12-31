@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.CellRestore
+import Formalizations.UniversalNull.PinChange
 
 /-! The reindexed opponent can be amalgamated with the running
 condition. Prior pins stay constant and unprocessed terminal labels

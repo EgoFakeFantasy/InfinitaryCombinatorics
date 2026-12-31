@@ -1,5 +1,6 @@
 import Formalizations.UniversalNull.MeanEndpoints
 import Formalizations.UniversalNull.TrialRescale
+import Formalizations.UniversalNull.MeanOrder
 
 /-! Integrating the truth of an old Boolean event gives the value of
 the old probability, including when its original code chose a different

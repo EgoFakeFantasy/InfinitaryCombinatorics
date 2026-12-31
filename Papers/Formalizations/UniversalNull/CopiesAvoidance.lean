@@ -1,12 +1,13 @@
 import Formalizations.UniversalNull.BlockAvoidance
 import Mathlib.MeasureTheory.Constructions.Pi
+import Formalizations.UniversalNull.DirectedSqueeze
 
 /-! Finite powers of one conditional avoidance assertion. Only tests
 on one coordinate and fixed measurable sets in the other coordinates
 are needed. -/
 noncomputable section
 namespace InfinitaryCombinatorics.Formalizations.UniversalNull.ConcreteForest.RandomColumn
-open MeasureTheory Filter Set SamplerState InfinitaryCombinatorics.Forcing
+open MeasureTheory Filter Set
 open scoped ENNReal Topology
 universe u
 open MeasurableSpace

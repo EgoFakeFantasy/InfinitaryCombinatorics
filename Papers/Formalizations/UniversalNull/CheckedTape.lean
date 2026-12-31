@@ -1,4 +1,4 @@
-import Formalizations.UniversalNull.TensorBook
+import Formalizations.UniversalNull.TensorTape
 
 /-! The indexing remains exhaustive in extensions, and closing the
 graph of the simultaneous action commutes with reading each input. -/

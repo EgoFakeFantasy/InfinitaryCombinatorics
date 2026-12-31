@@ -1,5 +1,4 @@
 import Formalizations.UniversalNull.DiagonalSmall
-import Formalizations.UniversalNull.KeyGroup
 
 /-! The pullback is an automorphism of the actual order of positive
 measurable representatives. No quotient by null sets is required. -/

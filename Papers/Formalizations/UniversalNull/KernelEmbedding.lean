@@ -1,5 +1,8 @@
 import Formalizations.UniversalNull.KernelTrace
 import Formalizations.UniversalNull.CorePath
+import Formalizations.UniversalNull.SectionExtension
+import Formalizations.UniversalNull.PartAdjunction
+import Formalizations.UniversalNull.ConeExtension
 
 /-! Pull back through any complete Boolean homomorphism. Restrict to the complement of the kernel, then compare the cone extension with the full source. -/
 noncomputable section

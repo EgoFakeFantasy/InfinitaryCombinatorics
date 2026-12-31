@@ -1,5 +1,6 @@
 import Formalizations.UniversalNull.CoreMap
 import Formalizations.UniversalNull.CoreViews
+import Formalizations.UniversalNull.Recompletion
 
 /-! Closed cores induce an injective Boolean homomorphism preserving the coin probability. No completeness of the checked algebra is assumed. -/
 noncomputable section

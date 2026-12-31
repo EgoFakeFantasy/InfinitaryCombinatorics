@@ -1,6 +1,7 @@
 import Formalizations.UniversalNull.CommonRange
 import Formalizations.UniversalNull.FaCohen
 import Formalizations.UniversalNull.MixedPrice
+import Formalizations.UniversalNull.QuotientExtension
 
 /-! A forced strictly positive quotient measure suffices for every probability on any presentation of the lower coordinate. -/
 noncomputable section

@@ -1,4 +1,7 @@
 import Formalizations.UniversalNull.SliceAgreement
+import Formalizations.UniversalNull.MeshReflection
+import Formalizations.UniversalNull.TraceGeneric
+import Formalizations.UniversalNull.CheckTrials
 
 /-! Agreement holds for every maximal extension of the filter of
 conditional trials. The estimated digits may lie on cell boundaries. -/

@@ -1,5 +1,5 @@
-import Formalizations.UniversalNull.Coordinates
-import Formalizations.UniversalNull.ForcedChargeOrder
+import Formalizations.UniversalNull.SampleExtension
+import Formalizations.UniversalNull.AdjointSection
 
 /-! The two rectangle properties used for adjoining a common factor. Density is not required. -/
 noncomputable section

@@ -1,4 +1,4 @@
-import Formalizations.UniversalNull.AnswerPull
+import Formalizations.UniversalNull.FastStage
 
 noncomputable section
 namespace InfinitaryCombinatorics.Formalizations.UniversalNull.Preparation

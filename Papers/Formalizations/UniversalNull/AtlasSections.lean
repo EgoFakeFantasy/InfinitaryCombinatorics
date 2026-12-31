@@ -1,4 +1,5 @@
 import Formalizations.UniversalNull.CategorySections
+import Formalizations.UniversalNull.PrefixBase
 
 /-! Restrict a nonzero invariant joint event to a single component.
 The finite-input forest theorem then supplies a sampled rectangle. -/

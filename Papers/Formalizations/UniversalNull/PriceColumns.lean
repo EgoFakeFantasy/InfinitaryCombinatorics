@@ -1,7 +1,6 @@
-import Formalizations.UniversalNull.CohenVertex
-import Formalizations.UniversalNull.PositivePresentation
 import Formalizations.UniversalNull.RandomStage
 import Formalizations.UniversalNull.ColumnHom
+import Formalizations.UniversalNull.DiagonalRealization
 
 /-! Identify the completed base with the original algebra and compare both column maps on every condition. -/
 noncomputable section
@@ -29,18 +28,17 @@ variable {e e₀ e₁ d₀ d₁ t₀ t₁ s₀ s₁ p₀ p₁ q₀ q₁ r₀ r�
 variable (hw : M.IsOmega w) (py : pow P w)
 open RandomInput
 variable {Φ Ψ Λ Ξ Δ Θ Φ₁ Ψ₁ Λ₁ Δ₁ y₁ B₁ G₁ H₁ N₁ O₁ : M.Domain}
-open Forest Insertion Samples.Pricing
+open Forest Insertion
 variable {B₀ R₀ K₃ H₀ C₀ S₀ f₀ F₀ G₀ k₀ : M.Domain}
     (enum : Nat → M.Domain) (onto : Function.Surjective enum)
     (stage : RandomStage_d pairs w P B R b K H z A T t W C S c f D V F E k Ψ Φ)
     (part : PositivePart_d M D V z I J)
     (adm : Admissible_d pairs w P h l)
 
-open BooleanZF Samples Samples.Mesh Birth
+open BooleanZF Birth
 variable {χ π Γ χ₀ : M.Domain}
 open Prefix Support
 variable (src : Cba_d pairs Y L o) (pos : PositivePart_d M Y L o B R)
-open Samples.Average
 
 variable (Λ₀ : kpair_convention_l.Interpretation M) in
 set_predicate PriceColumns_d / priceColumns_m (Y L o B R K H z D V F Φ δ j) in M using Λ₀ :=
