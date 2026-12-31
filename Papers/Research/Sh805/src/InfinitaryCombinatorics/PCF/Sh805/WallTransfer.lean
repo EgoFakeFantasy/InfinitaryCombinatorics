@@ -8,10 +8,9 @@ namespace InfinitaryCombinatorics.PCF
 open Cardinal Set PcfProject
 universe u
 
-variable {δ μ τ ν ρ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i t : Point δ} {C S : Set (Point δ)} {J K U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a n d : ℕ}
-  {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}} {f g : Point δ → ℕ}
+variable {δ μ τ ν ρ : Cardinal.{u}} {k : Point δ → Cardinal.{u}} {i t : Point δ}
+  {C S : Set (Point δ)} {J K U : Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
+  {a n d : ℕ} {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}} {f g : Point δ → ℕ}
   {W : Ideal (Point δ × ℕ)}
 
 def rectangleValues (k : Point δ → Cardinal.{u}) (K : Ideal (Point δ)) : Set Cardinal.{u} :=
@@ -56,21 +55,9 @@ theorem RectangleFloor.full (q : RectangleFloor k K ρ τ)
   have hx : ξ ∈ rectangleValues k K := ⟨W,hw,hl,ht⟩
   exact le_antisymm (q.upper _ hx) (he ▸ q.minimum.2 hx) ▸ ht
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# The bottom generator is an exact test on every escaping graph
+## The bottom generator is an exact test on every escaping graph
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν ρ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i t : Point δ} {C S : Set (Point δ)} {J K U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a n d : ℕ}
-  {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}} {f g : Point δ → ℕ}
-  {W : Ideal (Point δ × ℕ)}
 
 theorem rowRectangle.graph_le (he : K.Le U) (hd : HeightDiverges U g) :
     (rowRectangle K).Le (U.pushforward fun j => (j,g j+1)) := by
@@ -112,21 +99,9 @@ theorem RectangleFloor.off (q : RectangleFloor k K ρ τ) (h : CutRowData k μ G
   obtain ⟨hl,hb,_⟩ := q.graph h hu he hd ht
   exact ⟨ν,hl.lt_of_ne (pairedRow_ne_of_avoid h.aleph h.size h.system hu ht hm).symm,hb,ht⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# A positive domain with a first divergent hit of the minimum
+## A positive domain with a first divergent hit of the minimum
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν ρ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i t : Point δ} {C S : Set (Point δ)} {J K U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a n d : ℕ}
-  {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}} {f g : Point δ → ℕ}
-  {W : Ideal (Point δ × ℕ)}
 
 theorem RectangleFloor.domain (q : RectangleFloor k K ρ τ)
     (h : CutRowData k μ G C) (b : ℕ) :
@@ -157,21 +132,9 @@ theorem FirstGapLadder.floor_misses (p : FirstGapLadder k μ S i t a e c)
   rw [h.system.empty _ hnone]
   exact ⟨0,fun _ _ => K.eventually_of_forall fun _ hh => hh⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Hitting the minimum at every fast enough fixed height
+## Hitting the minimum at every fast enough fixed height
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν ρ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i t : Point δ} {C S : Set (Point δ)} {J K U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a n d : ℕ}
-  {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}} {f g : Point δ → ℕ}
-  {W : Ideal (Point δ × ℕ)}
 
 theorem FirstGapLadder.floor_ends (p : FirstGapLadder k μ S i t a e c)
     (h : CutRowData k μ G C) (he : ((Ideal.finiteSet ℕ).pushforward e).Le K)
@@ -214,21 +177,9 @@ theorem RectangleFloor.le_receiver (q : RectangleFloor k K ρ (c 0))
   exact (q.minimum.2 (show ξ ∈ rectangleValues k K from ⟨W,hw,hl,ht⟩)).trans
     (h.system.tcf_le_of_mem hw ht hh)
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Exact scale on a wall and strict inequalities on its entire outer side
+## Exact scale on a wall and strict inequalities on its entire outer side
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν ρ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i t : Point δ} {C S : Set (Point δ)} {J K U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a n d : ℕ}
-  {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}} {f g : Point δ → ℕ}
-  {W : Ideal (Point δ × ℕ)}
 
 /-- With right = true this is a last hit; with right = false, a first
 late hit. Comparisons are readings at the same extending ultrafilter. -/
@@ -286,21 +237,9 @@ theorem RectangleFloor.left_wall (q : RectangleFloor k K ρ τ)
     (hl _ hh : V.Eventually fun j => (j,f j+1) ∈ G ρ ∧ ∀ m ≥ b, m < f j → (j,m+1) ∉ G ρ)
     (V.eventually_and (hg b) hf)) fun _ hx => hx.1.2 _ hx.2.1.le hx.2.2
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Two opposite adjacent jumps at the same spectral floor
+## Two opposite adjacent jumps at the same spectral floor
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν ρ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i t : Point δ} {C S : Set (Point δ)} {J K U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a n d : ℕ}
-  {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}} {f g : Point δ → ℕ}
-  {W : Ideal (Point δ × ℕ)}
 
 def FloorDip (k : Point δ → Cardinal.{u}) (K : Ideal (Point δ)) (ρ τ : Cardinal.{u}) : Prop :=
   ∃ (R : Set (Point δ)) (f g : Point δ → ℕ), ¬ K.Small (· ∈ R) ∧
@@ -353,21 +292,9 @@ theorem FloorDip.adjacent (z : FloorDip k U ρ τ) (hu : U.IsUltrafilterDual) :
   obtain ⟨ζ,hζ,hζ',ht'⟩ := hg.next hu (fun _ h => h)
   exact ⟨f,g,hf.diverges,hg.diverges,hle,hf.scale,hg.scale,ξ,ζ,hξ,hξ',hζ,hζ',ht,ht'⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# A genuine receiver value and every later height on the original law
+## A genuine receiver value and every later height on the original law
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν ρ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i t : Point δ} {C S : Set (Point δ)} {J K U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a n d : ℕ}
-  {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}} {f g : Point δ → ℕ}
-  {W : Ideal (Point δ × ℕ)}
 
 theorem RectangleFloor.receiver_wall (q : RectangleFloor k K (horizontalRow k 0 t) (c 0))
     (h : CutRowData k μ G C) (p : FirstGapLadder k μ S i t a e c)
@@ -405,21 +332,9 @@ theorem FirstGapLadder.walls (p : FirstGapLadder k μ S i t a e c)
   · exact Or.inr (Or.inr ⟨ht,q,q.receiver_wall h p he hb ht⟩)
   exact Or.inr (Or.inl ⟨ht,q.full h ht⟩)
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# What each fixed ultrafilter sees, including both immediately adjacent rows
+## What each fixed ultrafilter sees, including both immediately adjacent rows
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν ρ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i t : Point δ} {C S : Set (Point δ)} {J K U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a n d : ℕ}
-  {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}} {f g : Point δ → ℕ}
-  {W : Ideal (Point δ × ℕ)}
 
 /-- In the first branch the two jumps can share a middle graph; an
 inequality between the two middle heights is not assumed. -/
@@ -455,21 +370,9 @@ theorem WallAlternative.endpoint (z : WallAlternative k i t K (horizontalRow k 0
   · exact Or.inl hh.2
   exact (lt_irrefl _ hh.1).elim
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Sh:805, Theorem 2.7: all prescribed laws at one stationary first-gap ladder
+## Sh:805, Theorem 2.7: all prescribed laws at one stationary first-gap ladder
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν ρ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i t : Point δ} {C S : Set (Point δ)} {J K U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a n d : ℕ}
-  {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}} {f g : Point δ → ℕ}
-  {W : Ideal (Point δ × ℕ)}
 
 theorem FiniteRowClub.stationary_wall_transfer (hf : FiniteRowClub k μ)
     (hm : μ.IsSingular) (hd : δ.IsRegular) (hu : ℵ₀ < δ)

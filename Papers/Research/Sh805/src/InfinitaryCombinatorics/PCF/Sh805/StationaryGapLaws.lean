@@ -9,12 +9,11 @@ namespace InfinitaryCombinatorics.PCF
 open Cardinal Set PcfProject
 universe u
 
-variable {δ μ τ ν κ : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j : Point δ} {E Q T S C : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {n m : ℕ} {D : Set (Iio i)} {I : Type u} {K : Ideal I} {e : I → Point δ} {v : I → ℕ}
-  {F : Cardinal.{u} → Cardinal.{u}}
-  {A H : Set (Point δ)} {g : Point δ → Point δ} {w : Point κ → Point δ}
+variable {δ μ : Cardinal.{u}} {k b : Point δ → Cardinal.{u}} {i j : Point δ}
+  {E Q T S C : Set (Point δ)} {U : Ideal (Point δ)} {V : Point δ → Ideal (Point δ)}
+  {G : Cardinal.{u} → Set (Point δ × ℕ)} {n : ℕ} {D : Set (Iio i)} {A : Set (Point δ)}
+  {g : Point δ → Point δ}
+
 def highCountableSites (k b : Point δ → Cardinal.{u}) (A : Set (Point δ)) : Set (Point δ) :=
   {j ∈ A | Order.cof (Iio j) = ℵ₀ ∧ omegaSquareStep (k j) < b j}
 
@@ -43,22 +42,10 @@ theorem RecurrentPrefixTower.countable_alternative (q : RecurrentPrefixTower k �
   by_contra h
   exact hl i hi.2 ⟨strictLimitPoints_subset_of_dirSupClosed q.club.dirSupClosed hi.1,hs,h⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Shifted addresses for the whole countable high set
+## Shifted addresses for the whole countable high set
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν κ : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j : Point δ} {E Q T S C : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {n m : ℕ} {D : Set (Iio i)} {I : Type u} {K : Ideal I} {e : I → Point δ} {v : I → ℕ}
-  {F : Cardinal.{u} → Cardinal.{u}}
-  {A H : Set (Point δ)} {g : Point δ → Point δ} {w : Point κ → Point δ}
 structure GapAddresses (k b : Point δ → Cardinal.{u}) (T S : Set (Point δ))
     (g : Point δ → Point δ) : Prop extends TowerAddresses k b T S g where
   moved : ∀ j ∈ S, j < g j
@@ -87,22 +74,10 @@ theorem GapAddresses.push (p : GapAddresses k b T S g)
   exact U.eventually_mono (U.eventually_and hU.sites (hU.finalSeg t ht))
     fun _ hj => hj.2.trans_le (p.lower _ hj.1.1)
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# One outer law, the prescribed shift and the prescribed Fubini join
+## One outer law, the prescribed shift and the prescribed Fubini join
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν κ : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j : Point δ} {E Q T S C : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {n m : ℕ} {D : Set (Iio i)} {I : Type u} {K : Ideal I} {e : I → Point δ} {v : I → ℕ}
-  {F : Cardinal.{u} → Cardinal.{u}}
-  {A H : Set (Point δ)} {g : Point δ → Point δ} {w : Point κ → Point δ}
 structure GapTerminalReadings (k b : Point δ → Cardinal.{u})
     (G : Cardinal.{u} → Set (Point δ × ℕ)) (Q S : Set (Point δ))
     (g : Point δ → Point δ) (i : Point δ) (V : Point δ → Ideal (Point δ))
@@ -126,22 +101,10 @@ theorem GapAddresses.readings (p : GapAddresses k b T S g)
   exact (hp.ultra.eventually_or_eventually_not _).resolve_left fun he =>
     hh.not_ge (terminal_le_of_mem h.aleph h.size h.system hp.ultra ht he)
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Saturating the frozen club by the same global set of sites
+## Saturating the frozen club by the same global set of sites
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν κ : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j : Point δ} {E Q T S C : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {n m : ℕ} {D : Set (Iio i)} {I : Type u} {K : Ideal I} {e : I → Point δ} {v : I → ℕ}
-  {F : Cardinal.{u} → Cardinal.{u}}
-  {A H : Set (Point δ)} {g : Point δ → Point δ} {w : Point κ → Point δ}
 structure GapTrace (k : Point δ → Cardinal.{u}) (G : Cardinal.{u} → Set (Point δ × ℕ))
     (C S : Set (Point δ)) (i : Point δ) (D : Set (Iio i)) : Prop extends FrozenTrace k G C i D where
   saturated : ∀ j ∈ D, Order.cof (Iio j.val) = ℵ₀ → j.val ∈ S
@@ -169,22 +132,10 @@ theorem RecurrentPrefixTower.gap_trace (q : RecurrentPrefixTower k μ G E Q T V 
   have hb := strictLimitPoints_subset_of_dirSupClosed q.club.dirSupClosed (hs hj.2.2)
   exact ⟨hj.2.2,hco,(hp j hj.2.1 hb).1⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Stationary omitted cuts see the unshifted low law and both high laws
+## Stationary omitted cuts see the unshifted low law and both high laws
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν κ : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j : Point δ} {E Q T S C : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {n m : ℕ} {D : Set (Iio i)} {I : Type u} {K : Ideal I} {e : I → Point δ} {v : I → ℕ}
-  {F : Cardinal.{u} → Cardinal.{u}}
-  {A H : Set (Point δ)} {g : Point δ → Point δ} {w : Point κ → Point δ}
 /-- A cut in the second branch is an actual omission, not just a
 large value or a reflection point of a threshold test. -/
 def SplitAtGap (k b : Point δ → Cardinal.{u}) (G : Cardinal.{u} → Set (Point δ × ℕ))
@@ -213,22 +164,10 @@ theorem GapAddresses.split_stationary
   exact ⟨hi,hm,hco,D,f,f.reflects (p.sub.trans ht),
     fun _ hU => p.readings q h hq hi hm f.toFrozenTrace hU⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# The countable omission or a global simultaneous gap pattern
+## The countable omission or a global simultaneous gap pattern
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν κ : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j : Point δ} {E Q T S C : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {n m : ℕ} {D : Set (Iio i)} {I : Type u} {K : Ideal I} {e : I → Point δ} {v : I → ℕ}
-  {F : Cardinal.{u} → Cardinal.{u}}
-  {A H : Set (Point δ)} {g : Point δ → Point δ} {w : Point κ → Point δ}
 theorem SplitAtGap.stationary_sites (hd : δ.IsRegular) (hu : ℵ₀ < δ)
     (hh : PcfProject.Stationary {i | SplitAtGap k b G C Q T S g V i}) :
     PcfProject.Stationary S := by

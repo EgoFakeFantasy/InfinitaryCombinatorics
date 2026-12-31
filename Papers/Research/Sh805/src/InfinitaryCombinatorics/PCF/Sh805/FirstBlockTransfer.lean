@@ -8,11 +8,9 @@ namespace InfinitaryCombinatorics.PCF
 open Cardinal Set PcfProject
 universe u
 
-variable {δ μ τ ν ρ σ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i t : Point δ} {C S : Set (Point δ)} {K U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a d : ℕ}
-  {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}} {L : Ideal (ULift.{u} ℕ)}
-  {V : ULift.{u} ℕ → Ideal (Point δ)}
+variable {δ μ τ ν ρ : Cardinal.{u}} {k : Point δ → Cardinal.{u}} {i t : Point δ}
+  {C S : Set (Point δ)} {K U : Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
+  {a d : ℕ} {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}} {V : ULift.{u} ℕ → Ideal (Point δ)}
   {f : ℕ → Point δ} {b : ℕ → Cardinal.{u}} {m n R : ℕ}
 
 /-- Keep the terminal and all previously secured late values. In
@@ -38,22 +36,9 @@ theorem FirstGapLadder.screen (p : FirstGapLadder k μ S i t a e c)
   obtain ⟨l,hl'⟩ := (w.sites m).1
   exact ⟨l,show A (e l) from hl'.symm ▸ (show A (f m) from hm),hl'⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Persistence of the full first-gap data
+## Persistence of the full first-gap data
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν ρ σ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i t : Point δ} {C S : Set (Point δ)} {K U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a d : ℕ}
-  {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}} {L : Ideal (ULift.{u} ℕ)}
-  {V : ULift.{u} ℕ → Ideal (Point δ)}
-  {f : ℕ → Point δ} {b : ℕ → Cardinal.{u}} {m n R : ℕ}
 
 theorem FirstGapLadder.all_positive (p : FirstGapLadder k μ S i t a e c)
     (h : CutRowData k μ G C) (hi : Order.cof (Iio i) = ℵ₀)
@@ -77,22 +62,9 @@ theorem FirstGapLadder.all_positive (p : FirstGapLadder k μ S i t a e c)
   intro n
   exact unique_tcf _ (w.actual (a+n)) (hw (n+1))
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# A common finite cutoff for the entire first block
+## A common finite cutoff for the entire first block
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν ρ σ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i t : Point δ} {C S : Set (Point δ)} {K U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a d : ℕ}
-  {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}} {L : Ideal (ULift.{u} ℕ)}
-  {V : ULift.{u} ℕ → Ideal (Point δ)}
-  {f : ℕ → Point δ} {b : ℕ → Cardinal.{u}} {m n R : ℕ}
 
 /-- The finitely many early rows can consume only finitely many
 first-block cofinalities. Late rows all read beyond the block. -/
@@ -115,22 +87,9 @@ theorem FirstGapLadder.first_floor (p : FirstGapLadder k μ S i t a e c)
   rw [hb]
   exact ((finStep_lt_omegaStep _ _).trans ((lt_finStep_succ _ _).trans_le (p.late n).1)).ne'
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Omitted cofinalities force low coordinates over the original ideal
+## Omitted cofinalities force low coordinates over the original ideal
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν ρ σ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i t : Point δ} {C S : Set (Point δ)} {K U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a d : ℕ}
-  {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}} {L : Ideal (ULift.{u} ℕ)}
-  {V : ULift.{u} ℕ → Ideal (Point δ)}
-  {f : ℕ → Point δ} {b : ℕ → Cardinal.{u}} {m n R : ℕ}
 
 /-- A single ultra extension detecting failure would read the omitted
 cofinality on one of the *same* earlier rows. -/
@@ -161,22 +120,11 @@ theorem StationRowLadder.low_of_omitted
     fun _ hj => le_of_not_gt hj)
   exact ho m hm (unique_tcf _ (w.stable U hu he' m) ht)
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Real below-base products from stationary scale cuts
+## Real below-base products from stationary scale cuts
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν ρ σ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i t : Point δ} {C S : Set (Point δ)} {K U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a d : ℕ}
-  {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}} {L : Ideal (ULift.{u} ℕ)}
-  {V : ULift.{u} ℕ → Ideal (Point δ)}
-  {f : ℕ → Point δ} {b : ℕ → Cardinal.{u}} {m n R : ℕ}
+section
 
 open OrdinalProduct
 
@@ -212,22 +160,11 @@ theorem ScaleCut.low_profile {s : Point τ → Section (fun j => finStep (k j) (
   exact fun ρ hρ => K.eventually_mono (K.eventually_and (ha _ hρ) he)
     fun _ h => h.1.trans_eq (congrArg Ordinal.cof h.2)
 
-end InfinitaryCombinatorics.PCF
+end
 
 /-!
-# All rows and arbitrary proper extensions, including the initial ladder
+## All rows and arbitrary proper extensions, including the initial ladder
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν ρ σ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i t : Point δ} {C S : Set (Point δ)} {K U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a d : ℕ}
-  {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}} {L : Ideal (ULift.{u} ℕ)}
-  {V : ULift.{u} ℕ → Ideal (Point δ)}
-  {f : ℕ → Point δ} {b : ℕ → Cardinal.{u}} {m n R : ℕ}
 
 /-- A universal restriction on every EUB, together with actual
 stationary witnesses for every prescribed scale and a true product. -/
@@ -272,22 +209,9 @@ theorem StationRowLadder.cuts_of_omitted
   exact ⟨hz,hg'.low_profile p hj (fun j => h.uncountable.trans (h.large j)) hv hz ha
     (w.low_of_omitted h.aleph hs he hv ho p hz hg')⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Stationary, simultaneous first-block omission on one Fréchet ladder
+## Stationary, simultaneous first-block omission on one Fréchet ladder
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν ρ σ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i t : Point δ} {C S : Set (Point δ)} {K U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a d : ℕ}
-  {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}} {L : Ideal (ULift.{u} ℕ)}
-  {V : ULift.{u} ℕ → Ideal (Point δ)}
-  {f : ℕ → Point δ} {b : ℕ → Cardinal.{u}} {m n R : ℕ}
 
 /-- No anchoring or two-block hypothesis. Both natural thresholds
 precede the choice of station, ideal, row, cofinality, and scale. -/

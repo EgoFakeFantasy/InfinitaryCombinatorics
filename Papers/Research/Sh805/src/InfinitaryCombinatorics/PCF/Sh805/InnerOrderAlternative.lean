@@ -8,15 +8,13 @@ namespace InfinitaryCombinatorics.PCF
 open Cardinal Set PcfProject
 universe u
 
-variable {δ μ τ ν γ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j : Point δ} {C E T R D : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {n d N : ℕ}
-  {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ} {V : Point δ → Ideal (Point δ)}
-  {b : Point δ → Cardinal.{u}} {s : Point δ → ULift.{u} ℕ → Cardinal.{u}}
-  {F : Set Cardinal.{u}} {Z Y : Set ℕ} {L : Ideal (ULift.{u} ℕ)}
-  {K : Ideal (Point δ × ℕ)}
-  {A X : Set (Point δ)} {W : Ideal (Point δ)} {a : ULift.{u} ℕ → Cardinal.{u}}
-  {x : ℕ → Point δ} {z : ℕ → Set ℕ} {q : ℕ → Cardinal.{u}}
+variable {δ μ τ ν γ : Cardinal.{u}} {k : Point δ → Cardinal.{u}} {i j : Point δ}
+  {T R D : Set (Point δ)} {U : Ideal (Point δ)} {B : Cardinal.{u} → Set (Point δ × ℕ)}
+  {n d N : ℕ} {P : ℕ → Set (Point δ)} {r : ℕ → ℕ} {V : Point δ → Ideal (Point δ)}
+  {b : Point δ → Cardinal.{u}} {s : Point δ → ULift.{u} ℕ → Cardinal.{u}} {Z Y : Set ℕ}
+  {L : Ideal (ULift.{u} ℕ)} {A X : Set (Point δ)} {W : Ideal (Point δ)}
+  {a : ULift.{u} ℕ → Cardinal.{u}} {x : ℕ → Point δ} {z : ℕ → Set ℕ} {q : ℕ → Cardinal.{u}}
+
 def HeightHit (a : ULift.{u} ℕ → Cardinal.{u}) (Z : Set ℕ) (ν : Cardinal.{u}) : Prop :=
   ∃ L : Ideal (ULift.{u} ℕ), L.IsUltrafilterDual ∧ (heightFr Z).Le L ∧
     HasTrueCofinality (frame a L) (length ν)
@@ -54,25 +52,10 @@ theorem HeightHit.eq_of_trace (h : HeightHit a Z γ) (ht : SpectralTrace a (heig
   obtain ⟨h₁,h₂⟩ := ht.1 L hL hl _ he
   exact le_antisymm h₂ h₁
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Simultaneous upper bounds for all free heights at each selected anchor
+## Simultaneous upper bounds for all free heights at each selected anchor
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν γ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j : Point δ} {C E T R D : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {n d N : ℕ}
-  {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ} {V : Point δ → Ideal (Point δ)}
-  {b : Point δ → Cardinal.{u}} {s : Point δ → ULift.{u} ℕ → Cardinal.{u}}
-  {F : Set Cardinal.{u}} {Z Y : Set ℕ} {L : Ideal (ULift.{u} ℕ)}
-  {K : Ideal (Point δ × ℕ)}
-  {A X : Set (Point δ)} {W : Ideal (Point δ)} {a : ULift.{u} ℕ → Cardinal.{u}}
-  {x : ℕ → Point δ} {z : ℕ → Set ℕ} {q : ℕ → Cardinal.{u}}
 theorem TerminalPanel.all_bounds (h : TerminalPanel k μ B R i U V b)
     (hs : PureProfile k V s) (hk : ∀ j, ℵ₀ ≤ k j) (hp : ∀ j, #(Point δ) < k j)
     (hB : JechSystem (rowArray k) B) :
@@ -104,25 +87,10 @@ theorem PureProfile.above_block (hs : PureProfile k V s)
   exact ((hx.trans_lt (lt_finStep_succ _ _)).trans_le
     ((unique_tcf _ he' (hs j m)).le.trans hm'))
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Every fixed low value is absent on a large set of anchors for all height laws at once
+## Every fixed low value is absent on a large set of anchors for all height laws at once
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν γ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j : Point δ} {C E T R D : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {n d N : ℕ}
-  {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ} {V : Point δ → Ideal (Point δ)}
-  {b : Point δ → Cardinal.{u}} {s : Point δ → ULift.{u} ℕ → Cardinal.{u}}
-  {F : Set Cardinal.{u}} {Z Y : Set ℕ} {L : Ideal (ULift.{u} ℕ)}
-  {K : Ideal (Point δ × ℕ)}
-  {A X : Set (Point δ)} {W : Ideal (Point δ)} {a : ULift.{u} ℕ → Cardinal.{u}}
-  {x : ℕ → Point δ} {z : ℕ → Set ℕ} {q : ℕ → Cardinal.{u}}
 theorem ExactPanel.reject_value (h : ExactPanel k μ B R i U τ V b)
     (hs : PureProfile k V s) (hk : ∀ j, ℵ₀ ≤ k j) (hp : ∀ j, #(Point δ) < k j)
     (hw : ∀ j, pseudopower (omegaStep (k j)) = Order.succ (omegaStep (k j)))
@@ -142,25 +110,10 @@ theorem ExactPanel.reject_value (h : ExactPanel k μ B R i U τ V b)
     (ultra_generator (rowArray_regular hk) (rowArray_progressive hk hp)
       (hB.generates ν) hU (hs.heights hk hp hV hfree hv))
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# One recorded value somewhere in each large rectangle, or one clean rectangle
+## One recorded value somewhere in each large rectangle, or one clean rectangle
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν γ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j : Point δ} {C E T R D : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {n d N : ℕ}
-  {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ} {V : Point δ → Ideal (Point δ)}
-  {b : Point δ → Cardinal.{u}} {s : Point δ → ULift.{u} ℕ → Cardinal.{u}}
-  {F : Set Cardinal.{u}} {Z Y : Set ℕ} {L : Ideal (ULift.{u} ℕ)}
-  {K : Ideal (Point δ × ℕ)}
-  {A X : Set (Point δ)} {W : Ideal (Point δ)} {a : ULift.{u} ℕ → Cardinal.{u}}
-  {x : ℕ → Point δ} {z : ℕ → Set ℕ} {q : ℕ → Cardinal.{u}}
 def RectangleHit (s : Point δ → ULift.{u} ℕ → Cardinal.{u})
     (A : Set (Point δ)) (Z : Set ℕ) (ν : Cardinal.{u}) : Prop :=
   ∃ j ∈ A, HeightHit (s j) Z ν
@@ -182,25 +135,10 @@ theorem StableInner.rigid (h : StableInner k τ Z W a)
     (hy : Y ⊆ Z) (hv : HeightHit a Y ν) : ν = τ :=
   (hv.sub hy).eq_of_trace h.2.1
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# A common all-filter block unless every rectangle has a lower hit
+## A common all-filter block unless every rectangle has a lower hit
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν γ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j : Point δ} {C E T R D : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {n d N : ℕ}
-  {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ} {V : Point δ → Ideal (Point δ)}
-  {b : Point δ → Cardinal.{u}} {s : Point δ → ULift.{u} ℕ → Cardinal.{u}}
-  {F : Set Cardinal.{u}} {Z Y : Set ℕ} {L : Ideal (ULift.{u} ℕ)}
-  {K : Ideal (Point δ × ℕ)}
-  {A X : Set (Point δ)} {W : Ideal (Point δ)} {a : ULift.{u} ℕ → Cardinal.{u}}
-  {x : ℕ → Point δ} {z : ℕ → Set ℕ} {q : ℕ → Cardinal.{u}}
 theorem ExactPanel.stable_or_low (h : ExactPanel k μ B R i U τ V b) (hs : PureProfile k V s)
     (hk : ∀ j, ℵ₀ ≤ k j) (hp : ∀ j, #(Point δ) < k j)
     (hw : ∀ j, pseudopower (omegaStep (k j)) = Order.succ (omegaStep (k j)))
@@ -235,25 +173,10 @@ theorem ExactPanel.stable_or_low (h : ExactPanel k μ B R i U τ V b) (hs : Pure
   exact ⟨hb,hval L hL hle,hL'.sites hk hp hw hB (hV j) hb,
     hs.heights hk hp (hV j) hL' (hval L hL hle)⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Realize the minimum on an entire cofinal height set
+## Realize the minimum on an entire cofinal height set
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν γ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j : Point δ} {C E T R D : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {n d N : ℕ}
-  {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ} {V : Point δ → Ideal (Point δ)}
-  {b : Point δ → Cardinal.{u}} {s : Point δ → ULift.{u} ℕ → Cardinal.{u}}
-  {F : Set Cardinal.{u}} {Z Y : Set ℕ} {L : Ideal (ULift.{u} ℕ)}
-  {K : Ideal (Point δ × ℕ)}
-  {A X : Set (Point δ)} {W : Ideal (Point δ)} {a : ULift.{u} ℕ → Cardinal.{u}}
-  {x : ℕ → Point δ} {z : ℕ → Set ℕ} {q : ℕ → Cardinal.{u}}
 structure HeightRectangle (U : Ideal (Point δ)) (Z : Set ℕ) where
   sites : Set (Point δ)
   large : U.Eventually (· ∈ sites)
@@ -290,25 +213,10 @@ theorem PersistentLows.minimum (h : PersistentLows s U τ Z)
   obtain ⟨M,hM,hm',hv⟩ := hh
   exact hG.tcf_le_of_mem hM hv (hm' _ ⟨0,fun _ _ hx h' => h' hx.2⟩)
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# One rising step with point and entire old label excluded
+## One rising step with point and entire old label excluded
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν γ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j : Point δ} {C E T R D : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {n d N : ℕ}
-  {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ} {V : Point δ → Ideal (Point δ)}
-  {b : Point δ → Cardinal.{u}} {s : Point δ → ULift.{u} ℕ → Cardinal.{u}}
-  {F : Set Cardinal.{u}} {Z Y : Set ℕ} {L : Ideal (ULift.{u} ℕ)}
-  {K : Ideal (Point δ × ℕ)}
-  {A X : Set (Point δ)} {W : Ideal (Point δ)} {a : ULift.{u} ℕ → Cardinal.{u}}
-  {x : ℕ → Point δ} {z : ℕ → Set ℕ} {q : ℕ → Cardinal.{u}}
 structure RisingStep (k : Point δ → Cardinal.{u}) (s : Point δ → ULift.{u} ℕ → Cardinal.{u})
     (T : Set (Point δ)) (i : Point δ) (τ : Cardinal.{u}) (P : ℕ → Set (Point δ))
     (n : ℕ) (A A' : HeightRectangle U Z) (j : Point δ) (ν : Cardinal.{u}) : Prop where
@@ -345,25 +253,10 @@ theorem ExactPanel.rising_step (h : ExactPanel k μ B R i U τ V b) (hs : PurePr
   rintro γ ⟨x,hx,hg⟩
   exact lt_of_le_of_ne (hmin γ ⟨x,hx.1,hg.sub hw'⟩) (fun he => hx.2.2 W (he ▸ hg))
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Simultaneously increasing original anchors and lower cofinalities
+## Simultaneously increasing original anchors and lower cofinalities
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν γ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j : Point δ} {C E T R D : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {n d N : ℕ}
-  {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ} {V : Point δ → Ideal (Point δ)}
-  {b : Point δ → Cardinal.{u}} {s : Point δ → ULift.{u} ℕ → Cardinal.{u}}
-  {F : Set Cardinal.{u}} {Z Y : Set ℕ} {L : Ideal (ULift.{u} ℕ)}
-  {K : Ideal (Point δ × ℕ)}
-  {A X : Set (Point δ)} {W : Ideal (Point δ)} {a : ULift.{u} ℕ → Cardinal.{u}}
-  {x : ℕ → Point δ} {z : ℕ → Set ℕ} {q : ℕ → Cardinal.{u}}
 def MarkedGrowth (k : Point δ → Cardinal.{u}) (T : Set (Point δ)) (i : Point δ)
     (τ : Cardinal.{u}) (P : ℕ → Set (Point δ)) (x : ℕ → Point δ)
     (q : ℕ → Cardinal.{u}) : Prop :=
@@ -395,25 +288,10 @@ theorem ExactPanel.rising_sequence (h : ExactPanel k μ B R i U τ V b) (hs : Pu
     fun _ _ h' => ha (Nat.succ_le_succ h'),fun n =>
       ⟨ha (Nat.zero_le (n+1)),(D (n+1)).cofinal,(he n).actual⟩⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# A single cofinal thinning supporting all the selected true traces
+## A single cofinal thinning supporting all the selected true traces
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν γ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j : Point δ} {C E T R D : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {n d N : ℕ}
-  {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ} {V : Point δ → Ideal (Point δ)}
-  {b : Point δ → Cardinal.{u}} {s : Point δ → ULift.{u} ℕ → Cardinal.{u}}
-  {F : Set Cardinal.{u}} {Z Y : Set ℕ} {L : Ideal (ULift.{u} ℕ)}
-  {K : Ideal (Point δ × ℕ)}
-  {A X : Set (Point δ)} {W : Ideal (Point δ)} {a : ULift.{u} ℕ → Cardinal.{u}}
-  {x : ℕ → Point δ} {z : ℕ → Set ℕ} {q : ℕ → Cardinal.{u}}
 theorem diagonal_height_set (ha : Antitone z)
     (hz : ∀ n, z n ⊆ Y ∧ IsCofinal (z n)) :
     ∃ W ⊆ Y, IsCofinal W ∧ ∀ n, ∃ d, ∀ m ≥ d, m ∈ W → m ∈ z n := by
@@ -447,25 +325,10 @@ theorem ExactPanel.common_lows (h : ExactPanel k μ B R i U τ V b) (hs : PurePr
     (hs.countable_lt hk (hV (x n))) hc'
     (fun _ h' => (h'.lift (hX n)).eq_of_trace (hz n).2.2)
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Increasing true height traces force eventually injective finite rows
+## Increasing true height traces force eventually injective finite rows
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν γ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j : Point δ} {C E T R D : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {n d N : ℕ}
-  {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ} {V : Point δ → Ideal (Point δ)}
-  {b : Point δ → Cardinal.{u}} {s : Point δ → ULift.{u} ℕ → Cardinal.{u}}
-  {F : Set Cardinal.{u}} {Z Y : Set ℕ} {L : Ideal (ULift.{u} ℕ)}
-  {K : Ideal (Point δ × ℕ)}
-  {A X : Set (Point δ)} {W : Ideal (Point δ)} {a : ULift.{u} ℕ → Cardinal.{u}}
-  {x : ℕ → Point δ} {z : ℕ → Set ℕ} {q : ℕ → Cardinal.{u}}
 theorem height_separation {a' : ULift.{u} ℕ → Cardinal.{u}}
     (hr : ∀ m, (a m).IsRegular) (hr' : ∀ m, (a' m).IsRegular)
     (ha : SpectralTrace a (heightFr Y) ν ν)
@@ -501,25 +364,10 @@ theorem height_trace_injective (hr : ∀ j n, (s j n).IsRegular)
   intro m hm' hy p r heq
   exact Classical.byContradiction fun hne => he p r hne m ((hd ⟨(p,r),rfl⟩).trans hm') hy heq
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Common-order stability or a marked ladder on every cofinal trace
+## Common-order stability or a marked ladder on every cofinal trace
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν γ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i j : Point δ} {C E T R D : Set (Point δ)} {U : Ideal (Point δ)}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {n d N : ℕ}
-  {P : ℕ → Set (Point δ)} {r f : ℕ → ℕ} {V : Point δ → Ideal (Point δ)}
-  {b : Point δ → Cardinal.{u}} {s : Point δ → ULift.{u} ℕ → Cardinal.{u}}
-  {F : Set Cardinal.{u}} {Z Y : Set ℕ} {L : Ideal (ULift.{u} ℕ)}
-  {K : Ideal (Point δ × ℕ)}
-  {A X : Set (Point δ)} {W : Ideal (Point δ)} {a : ULift.{u} ℕ → Cardinal.{u}}
-  {x : ℕ → Point δ} {z : ℕ → Set ℕ} {q : ℕ → Cardinal.{u}}
 /-- Both branches use the same anchored family V and its actual height labels.
 In the second branch the marks and the input trace can be specified afresh.
 All selected sites share one output trace, chosen before the free laws. -/

@@ -9,18 +9,12 @@ namespace InfinitaryCombinatorics.PCF
 open Cardinal Set PcfProject
 universe u
 
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j : Point δ} {E Q T S A C D H : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {g : Point δ → Point δ}
-  {n m r d : ℕ} {p : ℕ → ℕ} {P : ℕ → Set (Point δ)}
-  {x : ℕ → Point δ} {L : Ideal (ULift.{u} ℕ)} {Z : Set ℕ}
-  {W : Ideal (Point δ × ℕ)} {y : Point δ × ℕ} {X : Set (Point δ)}
-  {z : Point δ → ℕ → Point δ × ℕ}
-  {l t : Point δ} {a : ℕ → Point δ} {r' : Point δ × ℕ}
-  {I : Type u} {K : Ideal I} {e : I → Point δ} {d' : I → ℕ}
-  {R : Set (Point δ × ℕ)}
-  {J : Ideal I}
+variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}} {j : Point δ}
+  {A C D H : Set (Point δ)} {U : Ideal (Point δ)} {V : Point δ → Ideal (Point δ)}
+  {G : Cardinal.{u} → Set (Point δ × ℕ)} {n m r : ℕ} {p : ℕ → ℕ} {P : ℕ → Set (Point δ)}
+  {L : Ideal (ULift.{u} ℕ)} {W : Ideal (Point δ × ℕ)} {y : Point δ × ℕ} {X : Set (Point δ)}
+  {l t : Point δ} {a : ℕ → Point δ} {I : Type u} {K : Ideal I} {e : I → Point δ} {d' : I → ℕ}
+  {R : Set (Point δ × ℕ)} {J : Ideal I}
 
 /-- The outer ideal may have arbitrarily many coordinates. This is
 not an appeal to a theorem about equal factors requiring a small outer
@@ -41,28 +35,10 @@ theorem JechSystem.readout_fubini {A : Type u} {a : A → Cardinal.{u}}
     ⟨D.eventually_of_forall fun y => (ha y).1,
      fun ν hn => D.eventually_of_forall fun y => (ha y).2 ν hn⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# A genuine common law for every decreasing sequence of supports
+## A genuine common law for every decreasing sequence of supports
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j : Point δ} {E Q T S A C D H : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {g : Point δ → Point δ}
-  {n m r d : ℕ} {p : ℕ → ℕ} {P : ℕ → Set (Point δ)}
-  {x : ℕ → Point δ} {L : Ideal (ULift.{u} ℕ)} {Z : Set ℕ}
-  {W : Ideal (Point δ × ℕ)} {y : Point δ × ℕ} {X : Set (Point δ)}
-  {z : Point δ → ℕ → Point δ × ℕ}
-  {l t : Point δ} {a : ℕ → Point δ} {r' : Point δ × ℕ}
-  {I : Type u} {K : Ideal I} {e : I → Point δ} {d' : I → ℕ}
-  {R : Set (Point δ × ℕ)}
-  {J : Ideal I}
 /-- The laws giving the value on successive supports may be unrelated.
 A single law sees them all by taking a free height limit. -/
 theorem JechSystem.readout_compact {A : Type u} {a : A → Cardinal.{u}}
@@ -88,28 +64,10 @@ theorem JechSystem.readout_compact {A : Type u} {a : A → Cardinal.{u}}
   rintro ⟨K,hK,he,ht⟩ n
   exact ⟨K,hK,fun hs => (hK.small_iff_not_eventually _).mp hs (he n),ht⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# The boundary of a mixed peak support and its projection
+## The boundary of a mixed peak support and its projection
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j : Point δ} {E Q T S A C D H : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {g : Point δ → Point δ}
-  {n m r d : ℕ} {p : ℕ → ℕ} {P : ℕ → Set (Point δ)}
-  {x : ℕ → Point δ} {L : Ideal (ULift.{u} ℕ)} {Z : Set ℕ}
-  {W : Ideal (Point δ × ℕ)} {y : Point δ × ℕ} {X : Set (Point δ)}
-  {z : Point δ → ℕ → Point δ × ℕ}
-  {l t : Point δ} {a : ℕ → Point δ} {r' : Point δ × ℕ}
-  {I : Type u} {K : Ideal I} {e : I → Point δ} {d' : I → ℕ}
-  {R : Set (Point δ × ℕ)}
-  {J : Ideal I}
 /-- Delete bounded heights from a relation. -/
 def peakTail (R : Set (Point δ × ℕ)) (a : ℕ) :=
   {q ∈ R | a < q.2}
@@ -144,28 +102,10 @@ theorem PeakGeneratorGrid.table_projection (h : PeakGeneratorGrid k μ G H p)
   h.system.readout_compact (rowArray_regular hk) (rowArray_progressive hk hp)
     (rowArray_progressive hk hp) (fun q => (q.1,p q.2+1)) (peakTail_antitone R)
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Commuting all upper-height spectra with projection
+## Commuting all upper-height spectra with projection
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j : Point δ} {E Q T S A C D H : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {g : Point δ → Point δ}
-  {n m r d : ℕ} {p : ℕ → ℕ} {P : ℕ → Set (Point δ)}
-  {x : ℕ → Point δ} {L : Ideal (ULift.{u} ℕ)} {Z : Set ℕ}
-  {W : Ideal (Point δ × ℕ)} {y : Point δ × ℕ} {X : Set (Point δ)}
-  {z : Point δ → ℕ → Point δ × ℕ}
-  {l t : Point δ} {a : ℕ → Point δ} {r' : Point δ × ℕ}
-  {I : Type u} {K : Ideal I} {e : I → Point δ} {d' : I → ℕ}
-  {R : Set (Point δ × ℕ)}
-  {J : Ideal I}
 /-- Exact boundary operation on spectra. Neither side requires a single
 ultrafilter to have been specified for all the thresholds. No cutoff μ
 on the value and no uniformity assumption on the support. -/
@@ -202,28 +142,10 @@ theorem PeakGeneratorGrid.split_boundary (h : PeakGeneratorGrid k μ G H p)
   rw [h.boundary hk hp hw hr,h.terminal_projection hk hp]
   exact h.mixed_spectrum hk hp hw hr
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Fixed numerical colours on arbitrary index spaces
+## Fixed numerical colours on arbitrary index spaces
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j : Point δ} {E Q T S A C D H : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {g : Point δ → Point δ}
-  {n m r d : ℕ} {p : ℕ → ℕ} {P : ℕ → Set (Point δ)}
-  {x : ℕ → Point δ} {L : Ideal (ULift.{u} ℕ)} {Z : Set ℕ}
-  {W : Ideal (Point δ × ℕ)} {y : Point δ × ℕ} {X : Set (Point δ)}
-  {z : Point δ → ℕ → Point δ × ℕ}
-  {l t : Point δ} {a : ℕ → Point δ} {r' : Point δ × ℕ}
-  {I : Type u} {K : Ideal I} {e : I → Point δ} {d' : I → ℕ}
-  {R : Set (Point δ × ℕ)}
-  {J : Ideal I}
 theorem PeakGeneratorGrid.fixed_readout (h : PeakGeneratorGrid k μ G H p)
     (hk : ∀ j, ℵ₀ ≤ k j) (hp : ∀ j, #(Point δ) < k j)
     (hs : ∀ y, #I < rowArray k y) (hK : K.IsProper)
@@ -262,28 +184,10 @@ theorem PeakSeparation.colour_lt_impossible (hs : PeakSeparation k G C H p t)
   exact hu.1.not_eventually_of_forall_not (fun j hj =>
     hs j hj.1.1 hj.1.2 l hl n (p m) hlt (he hj.2)) ha
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Which colour does each extension of the law read?
+## Which colour does each extension of the law read?
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j : Point δ} {E Q T S A C D H : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {g : Point δ → Point δ}
-  {n m r d : ℕ} {p : ℕ → ℕ} {P : ℕ → Set (Point δ)}
-  {x : ℕ → Point δ} {L : Ideal (ULift.{u} ℕ)} {Z : Set ℕ}
-  {W : Ideal (Point δ × ℕ)} {y : Point δ × ℕ} {X : Set (Point δ)}
-  {z : Point δ → ℕ → Point δ × ℕ}
-  {l t : Point δ} {a : ℕ → Point δ} {r' : Point δ × ℕ}
-  {I : Type u} {K : Ideal I} {e : I → Point δ} {d' : I → ℕ}
-  {R : Set (Point δ × ℕ)}
-  {J : Ideal I}
 /-- Both laws in this test may be completely unrelated. The same
 sub-μ label cannot identify different numerical peak heights. -/
 theorem PeakSeparation.colour_eq (hs : PeakSeparation k G C H p t)
@@ -327,28 +231,10 @@ theorem PeakGeneratorGrid.inspect (h : PeakGeneratorGrid k μ G H p)
   exact Or.inr ⟨hd,_,hu,fun hn => (hu.small_iff_not_eventually _).mp hn hx,
     (h.marginal hk hp hw hz hJ.1 hf hd).mp ht'⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Rigidity on the original ideal, not merely on some ultra extension
+## Rigidity on the original ideal, not merely on some ultra extension
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j : Point δ} {E Q T S A C D H : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {g : Point δ → Point δ}
-  {n m r d : ℕ} {p : ℕ → ℕ} {P : ℕ → Set (Point δ)}
-  {x : ℕ → Point δ} {L : Ideal (ULift.{u} ℕ)} {Z : Set ℕ}
-  {W : Ideal (Point δ × ℕ)} {y : Point δ × ℕ} {X : Set (Point δ)}
-  {z : Point δ → ℕ → Point δ × ℕ}
-  {l t : Point δ} {a : ℕ → Point δ} {r' : Point δ × ℕ}
-  {I : Type u} {K : Ideal I} {e : I → Point δ} {d' : I → ℕ}
-  {R : Set (Point δ × ℕ)}
-  {J : Ideal I}
 /-- Terminal membership detects divergence for the original proper
 ideal. The terminal witness on the right need not have been chosen as a
 projection, or even supported on H. -/
@@ -398,28 +284,10 @@ theorem PeakSeparation.fixed_of_nonterminal (hs : PeakSeparation k G C H p t)
     (fun he => hn he.2)
   exact V.eventually_mono hg' fun _ hq => hq.trans (hs.colour_eq h hd hk hp hg hv hi ho)
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# The complete test for a genuine sub-μ readout on a late grid
+## The complete test for a genuine sub-μ readout on a late grid
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j : Point δ} {E Q T S A C D H : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {g : Point δ → Point δ}
-  {n m r d : ℕ} {p : ℕ → ℕ} {P : ℕ → Set (Point δ)}
-  {x : ℕ → Point δ} {L : Ideal (ULift.{u} ℕ)} {Z : Set ℕ}
-  {W : Ideal (Point δ × ℕ)} {y : Point δ × ℕ} {X : Set (Point δ)}
-  {z : Point δ → ℕ → Point δ × ℕ}
-  {l t : Point δ} {a : ℕ → Point δ} {r' : Point δ × ℕ}
-  {I : Type u} {K : Ideal I} {e : I → Point δ} {d' : I → ℕ}
-  {R : Set (Point δ × ℕ)}
-  {J : Ideal I}
 /-- Necessary and sufficient, even for a non-ultra ideal. In the
 fixed branch the numerical colour p(n), not necessarily the index n,
 is fixed. Both branches use the very same marginal. -/

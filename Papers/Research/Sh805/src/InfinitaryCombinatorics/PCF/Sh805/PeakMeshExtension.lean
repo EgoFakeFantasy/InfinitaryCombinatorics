@@ -8,14 +8,11 @@ namespace InfinitaryCombinatorics.PCF
 open Cardinal Set PcfProject
 universe u
 
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j : Point δ} {E Q T S A C D H : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {g : Point δ → Point δ}
-  {n m r d : ℕ} {p : ℕ → ℕ} {P : ℕ → Set (Point δ)}
-  {x : ℕ → Point δ} {L : Ideal (ULift.{u} ℕ)} {Z : Set ℕ}
-  {W : Ideal (Point δ × ℕ)} {y : Point δ × ℕ} {X : Set (Point δ)}
+variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}} {i j : Point δ}
+  {A H : Set (Point δ)} {U : Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
+  {n d : ℕ} {p : ℕ → ℕ} {x : ℕ → Point δ} {y : Point δ × ℕ} {X : Set (Point δ)}
   {z : Point δ → ℕ → Point δ × ℕ}
+
 /-- Both comparisons refer to the original smooth generators.
 No inequality of bare regular cardinals is used as a substitute. -/
 structure PeakBetween (k : Point δ → Cardinal.{u})
@@ -45,24 +42,10 @@ theorem PeakGeneratorGrid.between_exists (h : PeakGeneratorGrid k μ G H p)
     exact (h.system.generates _).fiber (rowArray_regular hk) (rowArray_progressive hk hp) rfl
   exact h.nested t ht s hs.1 hl n
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Interpolate a whole column by genuine receiver addresses
+## Interpolate a whole column by genuine receiver addresses
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j : Point δ} {E Q T S A C D H : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {g : Point δ → Point δ}
-  {n m r d : ℕ} {p : ℕ → ℕ} {P : ℕ → Set (Point δ)}
-  {x : ℕ → Point δ} {L : Ideal (ULift.{u} ℕ)} {Z : Set ℕ}
-  {W : Ideal (Point δ × ℕ)} {y : Point δ × ℕ} {X : Set (Point δ)}
-  {z : Point δ → ℕ → Point δ × ℕ}
 /-- An external address is itself in the same generator interval,
 even when it lies strictly to the right of the index it reads. -/
 theorem PeakReadings.between (h : PeakReadings k μ G H p i τ x)
@@ -107,24 +90,10 @@ theorem PeakGeneratorGrid.fill (h : PeakGeneratorGrid k μ G H p)
     simpa only [z,if_neg hj,if_pos ht] using he.between hk hp n
   simpa only [z,if_neg hj,if_neg ht] using hy j n
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# One actual upper coordinate and one original lower station
+## One actual upper coordinate and one original lower station
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j : Point δ} {E Q T S A C D H : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {g : Point δ → Point δ}
-  {n m r d : ℕ} {p : ℕ → ℕ} {P : ℕ → Set (Point δ)}
-  {x : ℕ → Point δ} {L : Ideal (ULift.{u} ℕ)} {Z : Set ℕ}
-  {W : Ideal (Point δ × ℕ)} {y : Point δ × ℕ} {X : Set (Point δ)}
-  {z : Point δ → ℕ → Point δ × ℕ}
 theorem PeakReadings.cap (h : PeakReadings k μ G H p i τ x)
     (hk : ∀ j, ℵ₀ ≤ k j) (hp : ∀ j, #(Point δ) < k j)
     (hy : PeakBetween k G H p j n y) (hj : j < i) :
@@ -157,24 +126,10 @@ theorem PeakReadings.exclude_fixed (h : PeakReadings k μ G H p i τ x)
   exact ⟨t,ht,hti,fun _ htj y hy hm =>
     ho (h.grid.system.transitive _ y hm (hy.lower t ht htj))⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Uniformly avoid one lower generator throughout a whole moving rectangle
+## Uniformly avoid one lower generator throughout a whole moving rectangle
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j : Point δ} {E Q T S A C D H : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {g : Point δ → Point δ}
-  {n m r d : ℕ} {p : ℕ → ℕ} {P : ℕ → Set (Point δ)}
-  {x : ℕ → Point δ} {L : Ideal (ULift.{u} ℕ)} {Z : Set ℕ}
-  {W : Ideal (Point δ × ℕ)} {y : Point δ × ℕ} {X : Set (Point δ)}
-  {z : Point δ → ℕ → Point δ × ℕ}
 /-- One left bound and one natural height work for every later
 position, every later height and every admissible value simultaneously.
 Neither bound depends on a graph, a mesh or an ultrafilter. -/
@@ -197,24 +152,10 @@ theorem PeakReadings.exclude_rectangle (h : PeakReadings k μ G H p i τ x)
   exact ha _ (hn.trans (h.grid.grows n).le)
     (h.grid.system.transitive _ y hm (hy.lower t ht htj))
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Genuine joint cofinality on arbitrary dependent traversals
+## Genuine joint cofinality on arbitrary dependent traversals
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j : Point δ} {E Q T S A C D H : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {g : Point δ → Point δ}
-  {n m r d : ℕ} {p : ℕ → ℕ} {P : ℕ → Set (Point δ)}
-  {x : ℕ → Point δ} {L : Ideal (ULift.{u} ℕ)} {Z : Set ℕ}
-  {W : Ideal (Point δ × ℕ)} {y : Point δ × ℕ} {X : Set (Point δ)}
-  {z : Point δ → ℕ → Point δ × ℕ}
 /-- Any joint law tending left-to-right to the cut and up the height
 axis is enough. The selection need not factor through the pair of
 projections. In particular the law need not be any iterated product. -/
@@ -236,24 +177,10 @@ theorem PeakReadings.traversal (h : PeakReadings k μ G H p i τ x)
   exact K.eventually_mono (K.eventually_and he (K.eventually_and (hf t hti) (hg a)))
     (fun l hl => ha _ hl.2.1 _ hl.2.2 _ hl.1.2)
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Horizontal and divergent graph readouts, including all gaps
+## Horizontal and divergent graph readouts, including all gaps
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j : Point δ} {E Q T S A C D H : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {g : Point δ → Point δ}
-  {n m r d : ℕ} {p : ℕ → ℕ} {P : ℕ → Set (Point δ)}
-  {x : ℕ → Point δ} {L : Ideal (ULift.{u} ℕ)} {Z : Set ℕ}
-  {W : Ideal (Point δ × ℕ)} {y : Point δ × ℕ} {X : Set (Point δ)}
-  {z : Point δ → ℕ → Point δ × ℕ}
 /-- On a fixed row, the exact horizontal value persists across every
 admissible interpolation and every cofinal thinning of the ambient cut.
 Here X is not required to lie in H. -/
@@ -290,24 +217,10 @@ theorem PeakReadings.mesh_graph (h : PeakReadings k μ G H p i τ x)
   obtain ⟨t,ht,ha⟩ := hd a
   exact ⟨t,ht,fun j hj htj hn => hn (ha j hj.1 htj hj.2)⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# One uniterated tail ideal for the entire interpolated mesh
+## One uniterated tail ideal for the entire interpolated mesh
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k b : Point δ → Cardinal.{u}}
-  {i j : Point δ} {E Q T S A C D H : Set (Point δ)} {U : Ideal (Point δ)}
-  {V : Point δ → Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {g : Point δ → Point δ}
-  {n m r d : ℕ} {p : ℕ → ℕ} {P : ℕ → Set (Point δ)}
-  {x : ℕ → Point δ} {L : Ideal (ULift.{u} ℕ)} {Z : Set ℕ}
-  {W : Ideal (Point δ × ℕ)} {y : Point δ × ℕ} {X : Set (Point δ)}
-  {z : Point δ → ℕ → Point δ × ℕ}
 /-- Independent tails suffice: one lower station and one fixed natural
 height, not a height depending on the station. The product lives on
 the actual array over X, not a two-stage surrogate for its spectrum. -/

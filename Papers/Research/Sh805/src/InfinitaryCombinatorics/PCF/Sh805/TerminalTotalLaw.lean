@@ -9,13 +9,10 @@ namespace InfinitaryCombinatorics.PCF
 open Cardinal Set PcfProject
 universe u
 
-variable {δ μ τ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {C E : Set (Point δ)} {V : Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {d a n : ℕ} {P : Point δ → Set (Ideal (Point δ))} {K : Ideal (CutFiber P)}
-  {x : CutFiber P} {m : CutFiber P → ℕ}
-  {D : Set (Point δ)} {p : CutFiber P → ℕ → AddressBook δ}
-  {p' : CutFiber (HighContact k E a) → ℕ → AddressBook δ}
-
+variable {δ μ τ : Cardinal.{u}} {k : Point δ → Cardinal.{u}} {C E : Set (Point δ)}
+  {V : Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)} {d a n : ℕ}
+  {P : Point δ → Set (Ideal (Point δ))} {K : Ideal (CutFiber P)} {x : CutFiber P}
+  {m : CutFiber P → ℕ} {D : Set (Point δ)} {p : CutFiber P → ℕ → AddressBook δ}
   {T S : Set (Point δ)} {j : Point δ} {r b : ℕ} {X : Type u} {L : Ideal X}
   {z : X → Point δ × ℕ} {f : Point δ → ℕ} {ρ : Cardinal.{u}}
 
@@ -41,25 +38,9 @@ theorem AboveGlobalOmega.refine {hd : δ.IsRegular}
   exact fun hh => hx j ⟨ht (hS hj).1,(hS hj).2⟩ r
     ((hf j n ((show f j = d from he hj).trans_le hn) r hr).mp hh)
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# A single ladder coordinate has cofinally many stationary fibers
+## A single ladder coordinate has cofinally many stationary fibers
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {C E : Set (Point δ)} {V : Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {d a n : ℕ} {P : Point δ → Set (Ideal (Point δ))} {K : Ideal (CutFiber P)}
-  {x : CutFiber P} {m : CutFiber P → ℕ}
-  {D : Set (Point δ)} {p : CutFiber P → ℕ → AddressBook δ}
-  {p' : CutFiber (HighContact k E a) → ℕ → AddressBook δ}
-
-  {T S : Set (Point δ)} {j : Point δ} {r b : ℕ} {X : Type u} {L : Ideal X}
-  {z : X → Point δ × ℕ} {f : Point δ → ℕ} {ρ : Cardinal.{u}}
 
 theorem cofinal_station_fibers (hd : δ.IsRegular) (hu : ℵ₀ < δ)
     (hs : PcfProject.Stationary E) (c : Point δ → ℕ → Point δ)
@@ -88,25 +69,9 @@ theorem cofinal_station_fibers (hd : δ.IsRegular) (hu : ℵ₀ < δ)
   obtain ⟨t,hzt,h⟩ := he z hz
   exact ⟨t,h,hy.trans hzt⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Choose disjoint genuine stationary subtraces at countable-cofinal sites
+## Choose disjoint genuine stationary subtraces at countable-cofinal sites
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {C E : Set (Point δ)} {V : Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {d a n : ℕ} {P : Point δ → Set (Ideal (Point δ))} {K : Ideal (CutFiber P)}
-  {x : CutFiber P} {m : CutFiber P → ℕ}
-  {D : Set (Point δ)} {p : CutFiber P → ℕ → AddressBook δ}
-  {p' : CutFiber (HighContact k E a) → ℕ → AddressBook δ}
-
-  {T S : Set (Point δ)} {j : Point δ} {r b : ℕ} {X : Type u} {L : Ideal X}
-  {z : X → Point δ × ℕ} {f : Point δ → ℕ} {ρ : Cardinal.{u}}
 
 theorem disjoint_station_slices (hd : δ.IsRegular) (hu : ℵ₀ < δ)
     (hs : PcfProject.Stationary E) (he : ∀ j ∈ E, Order.cof (Iio j) = ℵ₀) :
@@ -124,25 +89,9 @@ theorem disjoint_station_slices (hd : δ.IsRegular) (hu : ℵ₀ < δ)
     fun m => (e m).property,?_⟩
   exact fun _ _ _ h h' => e.injective (Subtype.ext (h.2.symm.trans h'.2))
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Witness arbitrarily high pure codes on arbitrary stationary subtraces
+## Witness arbitrarily high pure codes on arbitrary stationary subtraces
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {C E : Set (Point δ)} {V : Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {d a n : ℕ} {P : Point δ → Set (Ideal (Point δ))} {K : Ideal (CutFiber P)}
-  {x : CutFiber P} {m : CutFiber P → ℕ}
-  {D : Set (Point δ)} {p : CutFiber P → ℕ → AddressBook δ}
-  {p' : CutFiber (HighContact k E a) → ℕ → AddressBook δ}
-
-  {T S : Set (Point δ)} {j : Point δ} {r b : ℕ} {X : Type u} {L : Ideal X}
-  {z : X → Point δ × ℕ} {f : Point δ → ℕ} {ρ : Cardinal.{u}}
 
 theorem AboveGlobalOmega.pure_slice {hd : δ.IsRegular}
     (h : CutRowData k μ G C) (p₀ : AboveGlobalOmega k μ E hd h.uncountable)
@@ -173,25 +122,9 @@ theorem AboveGlobalOmega.pure_slice {hd : δ.IsRegular}
     exact le_of_not_gt fun hl => he j hj.1 n (le_max_right _ _) r hl hj.2.1
   exact ⟨S,fun _ hj => hA hj.1,hS,n,le_max_left _ _,r,hb,hr,fun _ hj => hj.2⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Reserve disjoint original supports and genuine codes before any outer law
+## Reserve disjoint original supports and genuine codes before any outer law
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {C E : Set (Point δ)} {V : Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {d a n : ℕ} {P : Point δ → Set (Ideal (Point δ))} {K : Ideal (CutFiber P)}
-  {x : CutFiber P} {m : CutFiber P → ℕ}
-  {D : Set (Point δ)} {p : CutFiber P → ℕ → AddressBook δ}
-  {p' : CutFiber (HighContact k E a) → ℕ → AddressBook δ}
-
-  {T S : Set (Point δ)} {j : Point δ} {r b : ℕ} {X : Type u} {L : Ideal X}
-  {z : X → Point δ × ℕ} {f : Point δ → ℕ} {ρ : Cardinal.{u}}
 
 structure SlotMenu (G : Cardinal.{u} → Set (Point δ × ℕ)) (μ : Cardinal.{u})
     (E : Set (Point δ)) (a : ℕ) where
@@ -216,25 +149,9 @@ theorem AboveGlobalOmega.menu {hd : δ.IsRegular}
   exact ⟨⟨T,n,r,fun b => (ht b).trans (hS b),hl,
     fun j b c hb hd' => hdis j b c (ht b hb) (ht c hd'),hn,hr,hu,hc'⟩⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# A single source graph and a single cut schedule realize all disjoint slots
+## A single source graph and a single cut schedule realize all disjoint slots
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {C E : Set (Point δ)} {V : Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {d a n : ℕ} {P : Point δ → Set (Ideal (Point δ))} {K : Ideal (CutFiber P)}
-  {x : CutFiber P} {m : CutFiber P → ℕ}
-  {D : Set (Point δ)} {p : CutFiber P → ℕ → AddressBook δ}
-  {p' : CutFiber (HighContact k E a) → ℕ → AddressBook δ}
-
-  {T S : Set (Point δ)} {j : Point δ} {r b : ℕ} {X : Type u} {L : Ideal X}
-  {z : X → Point δ × ℕ} {f : Point δ → ℕ} {ρ : Cardinal.{u}}
 
 theorem SlotMenu.schedule (u : SlotMenu G μ E a)
     (R : X → ℕ → Prop) (h : ∀ x b c, R x b → R x c → b = c) :
@@ -265,25 +182,9 @@ theorem SlotMenu.aligned (u : SlotMenu G μ E a) (w : ClubReservoir E P) :
   obtain ⟨m,hm,hg⟩ := u.schedule _ hd
   exact ⟨f,m,hf,hm,he,hg⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Select genuine ultra lifts once, before selecting a height ultrafilter
+## Select genuine ultra lifts once, before selecting a height ultrafilter
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {C E : Set (Point δ)} {V : Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {d a n : ℕ} {P : Point δ → Set (Ideal (Point δ))} {K : Ideal (CutFiber P)}
-  {x : CutFiber P} {m : CutFiber P → ℕ}
-  {D : Set (Point δ)} {p : CutFiber P → ℕ → AddressBook δ}
-  {p' : CutFiber (HighContact k E a) → ℕ → AddressBook δ}
-
-  {T S : Set (Point δ)} {j : Point δ} {r b : ℕ} {X : Type u} {L : Ideal X}
-  {z : X → Point δ × ℕ} {f : Point δ → ℕ} {ρ : Cardinal.{u}}
 
 theorem SlotMenu.laws (u : SlotMenu G μ E a) (w : ClubReservoir E P)
     (hd : δ.IsRegular) (hu : ℵ₀ < δ) :
@@ -302,28 +203,14 @@ theorem SlotMenu.laws (u : SlotMenu G μ E a) (w : ClubReservoir E P)
   choose W hW using test
   exact ⟨W,hW⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Choose both schedules and the actual slices simultaneously before taking sums
+## Choose both schedules and the actual slices simultaneously before taking sums
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
+section
 
-variable {δ μ τ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {C E : Set (Point δ)} {V : Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {d a n : ℕ} {P : Point δ → Set (Ideal (Point δ))} {K : Ideal (CutFiber P)}
-  {x : CutFiber P} {m : CutFiber P → ℕ}
-  {D : Set (Point δ)} {p : CutFiber P → ℕ → AddressBook δ}
-  {p' : CutFiber (HighContact k E a) → ℕ → AddressBook δ}
-
-  {T S : Set (Point δ)} {j : Point δ} {r b : ℕ} {X : Type u} {L : Ideal X}
-  {z : X → Point δ × ℕ} {f : Point δ → ℕ} {ρ : Cardinal.{u}}
-  {hd : δ.IsRegular} {hu : ℵ₀ < δ} {u₀ : SlotMenu G μ E a}
-  {W : ULift.{u} ℕ → Ideal (CutFiber P)} {J : Ideal (ULift.{u} ℕ)}
-  {s : ULift.{u} ℕ}
+variable {hd : δ.IsRegular} {hu : ℵ₀ < δ} {u₀ : SlotMenu G μ E a}
+  {W : ULift.{u} ℕ → Ideal (CutFiber P)} {J : Ideal (ULift.{u} ℕ)} {s : ULift.{u} ℕ}
 
 structure SlotRealization (u₀ : SlotMenu G μ E a) (hd : δ.IsRegular) (hu : ℵ₀ < δ)
     (f : Point δ → ℕ) (m : CutFiber P → ℕ) (W : ULift.{u} ℕ → Ideal (CutFiber P)) : Prop where
@@ -353,28 +240,9 @@ theorem slotValue.regular (z₀ : SlotMenu G μ E a) (hm : μ.IsSingular)
     (s : ULift.{u} ℕ) : (slotValue z₀ s).IsRegular :=
   finStep_regular hm.aleph0_le _
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# The two chosen schedules agree under each genuine inner law and on all sums
+## The two chosen schedules agree under each genuine inner law and on all sums
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {C E : Set (Point δ)} {V : Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {d a n : ℕ} {P : Point δ → Set (Ideal (Point δ))} {K : Ideal (CutFiber P)}
-  {x : CutFiber P} {m : CutFiber P → ℕ}
-  {D : Set (Point δ)} {p : CutFiber P → ℕ → AddressBook δ}
-  {p' : CutFiber (HighContact k E a) → ℕ → AddressBook δ}
-
-  {T S : Set (Point δ)} {j : Point δ} {r b : ℕ} {X : Type u} {L : Ideal X}
-  {z : X → Point δ × ℕ} {f : Point δ → ℕ} {ρ : Cardinal.{u}}
-  {hd : δ.IsRegular} {hu : ℵ₀ < δ} {u₀ : SlotMenu G μ E a}
-  {W : ULift.{u} ℕ → Ideal (CutFiber P)} {J : Ideal (ULift.{u} ℕ)}
-  {s : ULift.{u} ℕ}
 
 theorem SlotRealization.pair_eq (q : SlotRealization u₀ hd hu f m W)
     (s : ULift.{u} ℕ) :
@@ -416,28 +284,9 @@ theorem SlotRealization.push (q : SlotRealization u₀ hd hu f m W)
   · exact Or.inr (by rw [← hh]; exact hj)
   exact Or.inl hh
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Each genuine graph on a prescribed slice has the scheduled true code
+## Each genuine graph on a prescribed slice has the scheduled true code
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {C E : Set (Point δ)} {V : Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {d a n : ℕ} {P : Point δ → Set (Ideal (Point δ))} {K : Ideal (CutFiber P)}
-  {x : CutFiber P} {m : CutFiber P → ℕ}
-  {D : Set (Point δ)} {p : CutFiber P → ℕ → AddressBook δ}
-  {p' : CutFiber (HighContact k E a) → ℕ → AddressBook δ}
-
-  {T S : Set (Point δ)} {j : Point δ} {r b : ℕ} {X : Type u} {L : Ideal X}
-  {z : X → Point δ × ℕ} {f : Point δ → ℕ} {ρ : Cardinal.{u}}
-  {hd : δ.IsRegular} {hu : ℵ₀ < δ} {u₀ : SlotMenu G μ E a}
-  {W : ULift.{u} ℕ → Ideal (CutFiber P)} {J : Ideal (ULift.{u} ℕ)}
-  {s : ULift.{u} ℕ}
 
 theorem SlotRealization.plain (q : SlotRealization u₀ hd hu f m W)
     (h : CutRowData k μ G C) (hc : ∀ ξ < μ, ∃ i, ξ < k i)
@@ -466,28 +315,9 @@ theorem SlotRealization.plain_quotient (q : SlotRealization u₀ hd hu f m W)
   · exact fun s => (q.ultra s).fubini _ (fun x => (x.cut w.toClubPressure).ultra)
   exact J.eventually_of_forall (q.plain h hc w)
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Each actual address product on a slice has that same true code
+## Each actual address product on a slice has that same true code
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {C E : Set (Point δ)} {V : Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {d a n : ℕ} {P : Point δ → Set (Ideal (Point δ))} {K : Ideal (CutFiber P)}
-  {x : CutFiber P} {m : CutFiber P → ℕ}
-  {D : Set (Point δ)} {p : CutFiber P → ℕ → AddressBook δ}
-  {p' : CutFiber (HighContact k E a) → ℕ → AddressBook δ}
-
-  {T S : Set (Point δ)} {j : Point δ} {r b : ℕ} {X : Type u} {L : Ideal X}
-  {z : X → Point δ × ℕ} {f : Point δ → ℕ} {ρ : Cardinal.{u}}
-  {hd : δ.IsRegular} {hu : ℵ₀ < δ} {u₀ : SlotMenu G μ E a}
-  {W : ULift.{u} ℕ → Ideal (CutFiber P)} {J : Ideal (ULift.{u} ℕ)}
-  {s : ULift.{u} ℕ}
 
 theorem SlotRealization.raw (q : SlotRealization u₀ hd hu f m W)
     (h : CutRowData k μ G C) (hc : ∀ ξ < μ, ∃ i, ξ < k i)
@@ -522,28 +352,9 @@ theorem SlotRealization.address_quotient (q : SlotRealization u₀ hd hu f m W)
   exact (((t.moving hD w.toClubPressure h hd m).extend
     (q.base s)).proper_iff (q.ultra s).1).mp (q.raw h hc w s)
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# The same summed law compares the graph and the genuine cut addresses
+## The same summed law compares the graph and the genuine cut addresses
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {C E : Set (Point δ)} {V : Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {d a n : ℕ} {P : Point δ → Set (Ideal (Point δ))} {K : Ideal (CutFiber P)}
-  {x : CutFiber P} {m : CutFiber P → ℕ}
-  {D : Set (Point δ)} {p : CutFiber P → ℕ → AddressBook δ}
-  {p' : CutFiber (HighContact k E a) → ℕ → AddressBook δ}
-
-  {T S : Set (Point δ)} {j : Point δ} {r b : ℕ} {X : Type u} {L : Ideal X}
-  {z : X → Point δ × ℕ} {f : Point δ → ℕ} {ρ : Cardinal.{u}}
-  {hd : δ.IsRegular} {hu : ℵ₀ < δ} {u₀ : SlotMenu G μ E a}
-  {W : ULift.{u} ℕ → Ideal (CutFiber P)} {J : Ideal (ULift.{u} ℕ)}
-  {s : ULift.{u} ℕ}
 
 theorem SlotRealization.transport (q : SlotRealization u₀ hd hu f m W)
     (h : CutRowData k μ G C) (hc : ∀ ξ < μ, ∃ i, ξ < k i)
@@ -571,28 +382,9 @@ theorem SlotRealization.spectrum (q : SlotRealization u₀ hd hu f m W)
   exact ⟨(q.plain_quotient h hc w J).spectrum,
     (q.address_quotient h hc w t hD J).spectrum⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# A normal upper bound pins the entire remaining trace to the terminal hat
+## A normal upper bound pins the entire remaining trace to the terminal hat
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {C E : Set (Point δ)} {V : Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {d a n : ℕ} {P : Point δ → Set (Ideal (Point δ))} {K : Ideal (CutFiber P)}
-  {x : CutFiber P} {m : CutFiber P → ℕ}
-  {D : Set (Point δ)} {p : CutFiber P → ℕ → AddressBook δ}
-  {p' : CutFiber (HighContact k E a) → ℕ → AddressBook δ}
-
-  {T S : Set (Point δ)} {j : Point δ} {r b : ℕ} {X : Type u} {L : Ideal X}
-  {z : X → Point δ × ℕ} {f : Point δ → ℕ} {ρ : Cardinal.{u}}
-  {hd : δ.IsRegular} {hu : ℵ₀ < δ} {u₀ : SlotMenu G μ E a}
-  {W : ULift.{u} ℕ → Ideal (CutFiber P)} {J : Ideal (ULift.{u} ℕ)}
-  {s : ULift.{u} ℕ}
 
 theorem AboveGlobalOmega.terminal_hat (p₀ : AboveGlobalOmega k μ E hd hu)
     (h : CutRowData k μ G C) (hc : ∀ ξ < μ, ∃ i, ξ < k i)
@@ -629,28 +421,9 @@ theorem AboveGlobalOmega.terminal_hat (p₀ : AboveGlobalOmega k μ E hd hu)
   exact hU.1.not_eventually_of_forall_not (fun _ hj => hj.1.1 hj.2)
     (U.eventually_and ht hg)
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# The terminal is globally exact once finite returns are excluded
+## The terminal is globally exact once finite returns are excluded
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {C E : Set (Point δ)} {V : Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)}
-  {d a n : ℕ} {P : Point δ → Set (Ideal (Point δ))} {K : Ideal (CutFiber P)}
-  {x : CutFiber P} {m : CutFiber P → ℕ}
-  {D : Set (Point δ)} {p : CutFiber P → ℕ → AddressBook δ}
-  {p' : CutFiber (HighContact k E a) → ℕ → AddressBook δ}
-
-  {T S : Set (Point δ)} {j : Point δ} {r b : ℕ} {X : Type u} {L : Ideal X}
-  {z : X → Point δ × ℕ} {f : Point δ → ℕ} {ρ : Cardinal.{u}}
-  {hd : δ.IsRegular} {hu : ℵ₀ < δ} {u₀ : SlotMenu G μ E a}
-  {W : ULift.{u} ℕ → Ideal (CutFiber P)} {J : Ideal (ULift.{u} ℕ)}
-  {s : ULift.{u} ℕ}
 
 theorem AboveGlobalOmega.total (p₀ : AboveGlobalOmega k μ E hd hu)
     (h : CutRowData k μ G C) (hc : ∀ ξ < μ, ∃ i, ξ < k i)
@@ -691,5 +464,7 @@ theorem AboveGlobalOmega.ceiling (p₀ : AboveGlobalOmega k μ E hd hu)
   exact hv.not_eventually_of_forall_not
     (fun j hj => hj.1 (h.system.transitive _ _ hj.2.1 (q.tail _ hj.2.2 _ (hf j))))
     (V.eventually_and ha (V.eventually_and hm hl))
+
+end
 
 end InfinitaryCombinatorics.PCF

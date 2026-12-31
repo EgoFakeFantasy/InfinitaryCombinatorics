@@ -8,14 +8,11 @@ namespace InfinitaryCombinatorics.PCF
 open Cardinal Set PcfProject
 universe u
 
-variable {δ μ τ ν ρ σ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i t : Point δ} {C S : Set (Point δ)} {K U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a d : ℕ}
-  {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}} {L : Ideal (ULift.{u} ℕ)}
-  {V : ULift.{u} ℕ → Ideal (Point δ)}
-  {f : ℕ → Point δ} {b : ℕ → Cardinal.{u}} {m n R : ℕ}
-  {v : ℕ → Point δ → Cardinal.{u}} {A : Point δ × ℕ → Cardinal.{u}}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {H g : Point δ → ℕ}
+variable {δ μ ν ρ : Cardinal.{u}} {k : Point δ → Cardinal.{u}} {i t : Point δ}
+  {C S : Set (Point δ)} {K : Ideal (Point δ)} {G : Cardinal.{u} → Set (Point δ × ℕ)} {a : ℕ}
+  {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}} {V : ULift.{u} ℕ → Ideal (Point δ)}
+  {b : ℕ → Cardinal.{u}} {m n R : ℕ} {v : ℕ → Point δ → Cardinal.{u}}
+  {A : Point δ × ℕ → Cardinal.{u}} {B : Cardinal.{u} → Set (Point δ × ℕ)} {H g : Point δ → ℕ}
 
 /-- Each horizontal level reads a distinct positive successor of the
 source. Every coordinate, including exceptional ones, is regular and
@@ -46,24 +43,9 @@ theorem SimultaneousFirstBlock.on_scale (w : SimultaneousFirstBlock k μ S i t a
     fun r j => ((hg r).2.1 j).2,fun r => (hg r).2.2.1,fun r => (hg r).2.2.2⟩,
     fun r => ⟨z r,g r,(hz r).1.1,(hg r).1,rfl⟩⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# One progressive ambient set for the chosen low profiles
+## One progressive ambient set for the chosen low profiles
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν ρ σ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i t : Point δ} {C S : Set (Point δ)} {K U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a d : ℕ}
-  {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}} {L : Ideal (ULift.{u} ℕ)}
-  {V : ULift.{u} ℕ → Ideal (Point δ)}
-  {f : ℕ → Point δ} {b : ℕ → Cardinal.{u}} {m n R : ℕ}
-  {v : ℕ → Point δ → Cardinal.{u}} {A : Point δ × ℕ → Cardinal.{u}}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {H g : Point δ → ℕ}
 
 /-- An auxiliary array for a *single* system of generators. The
 extra row at i supplies the true horizontal readings as labels. -/
@@ -105,24 +87,9 @@ theorem LowCutRows.atlas (w : LowCutRows k i R e v)
   intro j hj
   simp only [A,if_neg hj.1.ne,max_eq_right (Order.succ_le_of_lt hj.2)]
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# One finite screen at each source successor
+## One finite screen at each source successor
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν ρ σ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i t : Point δ} {C S : Set (Point δ)} {K U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a d : ℕ}
-  {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}} {L : Ideal (ULift.{u} ℕ)}
-  {V : ULift.{u} ℕ → Ideal (Point δ)}
-  {f : ℕ → Point δ} {b : ℕ → Cardinal.{u}} {m n R : ℕ}
-  {v : ℕ → Point δ → Cardinal.{u}} {A : Point δ × ℕ → Cardinal.{u}}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {H g : Point δ → ℕ}
 
 /-- The auxiliary labels are used only at (i,r); the final diagonal
 will take the original cofinalities v r j themselves. -/
@@ -160,24 +127,9 @@ theorem LowCutRows.pass (w : LowCutRows k i R e v) (y : LowCutAtlas k i R e v A)
   rw [y.anchor]
   exact h₃
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# The terminal screen at a countable source
+## The terminal screen at a countable source
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν ρ σ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i t : Point δ} {C S : Set (Point δ)} {K U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a d : ℕ}
-  {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}} {L : Ideal (ULift.{u} ℕ)}
-  {V : ULift.{u} ℕ → Ideal (Point δ)}
-  {f : ℕ → Point δ} {b : ℕ → Cardinal.{u}} {m n R : ℕ}
-  {v : ℕ → Point δ → Cardinal.{u}} {A : Point δ × ℕ → Cardinal.{u}}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {H g : Point δ → ℕ}
 
 theorem LowCutAtlas.accept (y : LowCutAtlas k i R e v A)
     (hB : JechSystem A B) (hk : ℵ₀ ≤ k i)
@@ -217,24 +169,9 @@ theorem LowCutAtlas.reject (y : LowCutAtlas k i R e v A)
   rw [hB.empty _ hx]
   exact K.eventually_of_forall fun _ h => h
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# The same source terminal for every sufficiently slow escape
+## The same source terminal for every sufficiently slow escape
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν ρ σ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i t : Point δ} {C S : Set (Point δ)} {K U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a d : ℕ}
-  {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}} {L : Ideal (ULift.{u} ℕ)}
-  {V : ULift.{u} ℕ → Ideal (Point δ)}
-  {f : ℕ → Point δ} {b : ℕ → Cardinal.{u}} {m n R : ℕ}
-  {v : ℕ → Point δ → Cardinal.{u}} {A : Point δ × ℕ → Cardinal.{u}}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {H g : Point δ → ℕ}
 
 /-- The conclusion refers to the original profile entries, not to the
 auxiliary progressive labels or to an independently found product. -/
@@ -270,24 +207,9 @@ theorem LowCutRows.sweep (w : LowCutRows k i R e v)
     (fun j => w.regular (g j) j) hj (true_length_regular (fun j => y.regular (j,g j)) hj htcf)
       (K.eventually_mono ht (fun _ h => h.1.symm)) htcf
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Diagonal realization of the source terminal on an earlier scale
+## Diagonal realization of the source terminal on an earlier scale
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν ρ σ : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {i t : Point δ} {C S : Set (Point δ)} {K U : Ideal (Point δ)}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {a d : ℕ}
-  {e : ℕ → Point δ} {c : ℕ → Cardinal.{u}} {L : Ideal (ULift.{u} ℕ)}
-  {V : ULift.{u} ℕ → Ideal (Point δ)}
-  {f : ℕ → Point δ} {b : ℕ → Cardinal.{u}} {m n R : ℕ}
-  {v : ℕ → Point δ → Cardinal.{u}} {A : Point δ × ℕ → Cardinal.{u}}
-  {B : Cardinal.{u} → Set (Point δ × ℕ)} {H g : Point δ → ℕ}
 
 theorem LowCutSweep.on_ladder (p : LowCutSweep k i e v H) :
     HasTrueCofinality (frame (fun j => v (H j) j) ((Ideal.finiteSet ℕ).pushforward e))

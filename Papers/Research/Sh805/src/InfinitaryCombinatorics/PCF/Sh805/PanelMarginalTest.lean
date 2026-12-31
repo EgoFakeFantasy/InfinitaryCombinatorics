@@ -10,10 +10,9 @@ open Cardinal Set PcfProject
 universe u
 
 variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {C E D T S : Set (Point δ)}
-  {U V J : Ideal (Point δ)} {P : Point δ → Set (Ideal (Point δ))}
-  {i j : Point δ} {d a b n : ℕ} {hd : δ.IsRegular} {hu : ℵ₀ < δ}
-  {K : Ideal (CutFiber P)} {x : CutFiber P}
+  {G : Cardinal.{u} → Set (Point δ × ℕ)} {C E D T : Set (Point δ)} {U V J : Ideal (Point δ)}
+  {P : Point δ → Set (Ideal (Point δ))} {i j : Point δ} {d a b n : ℕ} {hd : δ.IsRegular}
+  {hu : ℵ₀ < δ} {K : Ideal (CutFiber P)} {x : CutFiber P}
 
 theorem CutRowData.hats_finite (h : CutRowData k μ G C) (i : Point δ) :
     ∃ R : Finset ℕ, ∀ x, x ∈ cutHats k G i ↔ ∃ n ∈ R, x ∈ G (horizontalRow k n i) := by
@@ -27,23 +26,14 @@ theorem CutRowData.hats_finite (h : CutRowData k μ G C) (i : Point δ) :
   · exact ⟨n+1,Finset.mem_range.mpr (Nat.succ_lt_succ hn),hx⟩
   exact ⟨0,Finset.mem_range.mpr (Nat.succ_pos _),h.system.transitive _ _ (hd _ hn) hx⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# A single vertical hat suffices once the actual cutoff is reached
+## A single vertical hat suffices once the actual cutoff is reached
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
+section
 
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {C E D T S : Set (Point δ)}
-  {U V J : Ideal (Point δ)} {P : Point δ → Set (Ideal (Point δ))}
-  {i j : Point δ} {d a b n : ℕ} {hd : δ.IsRegular} {hu : ℵ₀ < δ}
-  {K : Ideal (CutFiber P)} {x : CutFiber P}
-  {H : Point δ → ℕ → Point δ → Prop}
-  {R : Set (Point δ)} {l : Point δ} {s : Point δ → Point δ}
+variable {l : Point δ}
+
 def missesTerminal (k : Point δ → Cardinal.{u})
     (G : Cardinal.{u} → Set (Point δ × ℕ)) (i : Point δ) (n : ℕ) (j : Point δ) : Prop :=
   (j,n+1) ∉ G (horizontalRow k 0 i)
@@ -81,21 +71,12 @@ theorem CutRowData.terminal_panel (h : CutRowData k μ G C)
     (le_of_max_le_right (le_of_max_le_left ha)) ?_⟩
   exact fun n hn => hl n ((le_of_max_le_right ha).trans hn)
 
-end InfinitaryCombinatorics.PCF
+end
 
 /-!
-# The whole fiber over an arbitrary prescribed outer site ideal
+## The whole fiber over an arbitrary prescribed outer site ideal
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {C E D T S : Set (Point δ)}
-  {U V J : Ideal (Point δ)} {P : Point δ → Set (Ideal (Point δ))}
-  {i j : Point δ} {d a b n : ℕ} {hd : δ.IsRegular} {hu : ℵ₀ < δ}
-  {K : Ideal (CutFiber P)} {x : CutFiber P}
 def siteCylinder (P : Point δ → Set (Ideal (Point δ))) (J : Ideal (Point δ)) :
     Ideal (CutFiber P) where
   Small A := J.Small fun i => ∃ U, ∃ h : U ∈ P i, A ⟨(i,U),h⟩
@@ -132,21 +113,10 @@ theorem siteCylinder.shadow (w : ClubPressure E P) (J : Ideal (Point δ))
   rintro i ⟨U,hU,h⟩
   exact ⟨U,hU,((w.cut i U hU).ultra.small_or_compl_small (· ∈ T)).resolve_left h⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Positive and large tests for two exact prescribed marginals
+## Positive and large tests for two exact prescribed marginals
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {C E D T S : Set (Point δ)}
-  {U V J : Ideal (Point δ)} {P : Point δ → Set (Ideal (Point δ))}
-  {i j : Point δ} {d a b n : ℕ} {hd : δ.IsRegular} {hu : ℵ₀ < δ}
-  {K : Ideal (CutFiber P)} {x : CutFiber P}
 /-- Both directions are needed for proper laws. The first tests all
 positive source sets. The second tests all co-large source sets. -/
 structure MarginalGate (R : Set (Point δ) → Set (Point δ))
@@ -185,21 +155,10 @@ theorem MarginalGate.necessary (w : ClubPressure E P)
   exact K.eventually_mono ((Ideal.fubini_eventually_iff _ _ _).mp ht)
     fun x hx => ⟨x.law,x.valid,hx⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Exact lift of both full marginals, on the same space of actual laws
+## Exact lift of both full marginals, on the same space of actual laws
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {C E D T S : Set (Point δ)}
-  {U V J : Ideal (Point δ)} {P : Point δ → Set (Ideal (Point δ))}
-  {i j : Point δ} {d a b n : ℕ} {hd : δ.IsRegular} {hu : ℵ₀ < δ}
-  {K : Ideal (CutFiber P)} {x : CutFiber P}
 theorem ClubPressure.joint_iff (w : ClubPressure E P) (hv : V.IsProper) :
     (∃ K : Ideal (CutFiber P), K.IsProper ∧ K.pushforward CutFiber.site = J ∧
       K.fubini CutFiber.law = V) ↔ MarginalGate (clubSites P) J V := by
@@ -231,21 +190,10 @@ theorem ClubPressure.joint_ultra_iff (w : ClubPressure E P)
   exact fun ht => (hj.small_or_compl_small T).resolve_right fun hn =>
     (hQ.pushforward CutFiber.site).not_small_and_compl_small T ⟨ht,hl _ hn⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# The exact joint lift retains the original club base whenever its marginals do
+## The exact joint lift retains the original club base whenever its marginals do
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {C E D T S : Set (Point δ)}
-  {U V J : Ideal (Point δ)} {P : Point δ → Set (Ideal (Point δ))}
-  {i j : Point δ} {d a b n : ℕ} {hd : δ.IsRegular} {hu : ℵ₀ < δ}
-  {K : Ideal (CutFiber P)} {x : CutFiber P}
 theorem cutFiberIdeal.le_of_sides
     (hs : (pointNS hd hu).Le (K.pushforward CutFiber.site))
     (ht : (pointNS hd hu).Le (K.fubini CutFiber.law)) :
@@ -265,21 +213,10 @@ theorem ClubPressure.club_joint_iff (w : ClubPressure E P) (hv : V.IsProper)
   obtain ⟨K,hK,h₁,h₂⟩ := (w.joint_iff hv).mpr g
   exact ⟨K,hK,cutFiberIdeal.le_of_sides (by rw [h₁]; exact hs) (by rw [h₂]; exact ht),h₁,h₂⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# A simultaneous lift test entirely in finite original rows and explicit tails
+## A simultaneous lift test entirely in finite original rows and explicit tails
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {C E D T S : Set (Point δ)}
-  {U V J : Ideal (Point δ)} {P : Point δ → Set (Ideal (Point δ))}
-  {i j : Point δ} {d a b n : ℕ} {hd : δ.IsRegular} {hu : ℵ₀ < δ}
-  {K : Ideal (CutFiber P)} {x : CutFiber P}
 theorem CutRowData.panel_joint_iff (h : CutRowData k μ G C)
     (q : TracePlateau k μ G E d) (ha : d ≤ a) (hp : 0 < a)
     (w : ClubPressure E (HighContact k E a))
@@ -300,21 +237,9 @@ theorem CutRowData.panel_ultra_iff (h : CutRowData k μ G C)
         J.Eventually (· ∈ (panelFront E (missesHats k G) a T)) := by
   rw [w.joint_ultra_iff hj hv,funext (h.contact_sites q hd ha hp)]
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Even a changing finite family of genuine low-rank support sets cannot swallow a window
+## Even a changing finite family of genuine low-rank support sets cannot swallow a window
 -/
-
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {C E D T S : Set (Point δ)}
-  {U V J : Ideal (Point δ)} {P : Point δ → Set (Ideal (Point δ))}
-  {i j : Point δ} {d a b n : ℕ} {hd : δ.IsRegular} {hu : ℵ₀ < δ}
-  {K : Ideal (CutFiber P)} {x : CutFiber P}
 
 theorem JechSystem.cap (g : JechSystem (rowArray k) G) (h : τ ≤ horizontalRow k 0 i) :
     LowArrayCap k i (G τ) := by
@@ -328,21 +253,10 @@ theorem LowArrayCap.combine {F : Finset (Set (Point δ × ℕ))}
     F ((hu.small_or_compl_small _).resolve_left hs)
   exact h B hB ν ⟨U,hu,fun hx => (hu.small_iff_not_eventually _).mp hx h',ht⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# The complete window front is independent of the generator family
+## The complete window front is independent of the generator family
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {C E D T S : Set (Point δ)}
-  {U V J : Ideal (Point δ)} {P : Point δ → Set (Ideal (Point δ))}
-  {i j : Point δ} {d a b n : ℕ} {hd : δ.IsRegular} {hu : ℵ₀ < δ}
-  {K : Ideal (CutFiber P)} {x : CutFiber P}
 def panelGap (k : Point δ → Cardinal.{u}) (E : Set (Point δ))
     (a : ℕ) (T : Set (Point δ)) : Set (Point δ) :=
   {i | Order.cof (Iio i) = ℵ₀ ∧ (∃ l, l < i) ∧ ¬ PanelCover k (E ∩ T) i a}
@@ -384,21 +298,10 @@ theorem CutRowData.contact_gap (h : CutRowData k μ G C)
   by_contra hh
   exact h' ⟨j,hj.2,⟨hj.1,hi',fun n hn' hn'' hmem => hh ⟨n,hn',hn'',hmem⟩⟩,hj'⟩
 
-end InfinitaryCombinatorics.PCF
-
 /-!
-# Prescribe both laws without mentioning the auxiliary smooth system
+## Prescribe both laws without mentioning the auxiliary smooth system
 -/
 
-namespace InfinitaryCombinatorics.PCF
-open Cardinal Set PcfProject
-universe u
-
-variable {δ μ τ ν : Cardinal.{u}} {k : Point δ → Cardinal.{u}}
-  {G : Cardinal.{u} → Set (Point δ × ℕ)} {C E D T S : Set (Point δ)}
-  {U V J : Ideal (Point δ)} {P : Point δ → Set (Ideal (Point δ))}
-  {i j : Point δ} {d a b n : ℕ} {hd : δ.IsRegular} {hu : ℵ₀ < δ}
-  {K : Ideal (CutFiber P)} {x : CutFiber P}
 theorem CutRowData.joint_gap_iff (h : CutRowData k μ G C)
     (q : TracePlateau k μ G E d) (ha : d ≤ a) (hp : 0 < a)
     (w : ClubPressure E (HighContact k E a))
