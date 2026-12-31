@@ -1,5 +1,4 @@
 import MillerHomogeneous
-import MillerLimits
 import MillerSplitter
 
 namespace InfinitaryCombinatorics.CountableSupport
@@ -19,15 +18,16 @@ variable {ω A T S : M.Domain}
 variable {G : M.Domain → Prop}
 local_alias "later" => extension_l M zf A T A G
 
-variable (M : Structure.{u}) in
+variable (M)
 set_predicate HasColour_d / hasColour_m (ω A H q) in M :=
   ⟪∃ C X, (Formula.satisfies_extensionalEq_iff_eq(C, ω) ∨ Formula.satisfies_isEmpty_iff(C)) ∧
     homogeneous_sat_l(ω, A, H, C, X, q)⟫
 
-variable (M : Structure.{u}) in
 set_predicate FamilyColour_d / familyColour_m (ω A H D q) in M :=
   ⟪∃ C X, X ∈ D ∧ (Formula.satisfies_extensionalEq_iff_eq(C, ω) ∨ Formula.satisfies_isEmpty_iff(C)) ∧
     homogeneous_sat_l(ω, A, H, C, X, q)⟫
+
+variable {M}
 
 /-- Every new real is constant on some old infinite set. The same
 old set works at all coordinates in the quotient. -/

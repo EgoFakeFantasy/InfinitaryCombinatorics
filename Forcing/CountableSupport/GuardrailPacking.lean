@@ -1,5 +1,10 @@
 import GuardrailSparse
 import FiniteCharacter
+import SubmatrixOpposite
+import HullSimultaneous
+import HullOneRound
+import HullTargets
+import GuardrailLaw
 
 /-! Maximal disjoint petals by the existing internal finite-character theorem. -/
 namespace InfinitaryCombinatorics.CountableSupport

@@ -1,6 +1,6 @@
 import CategoryUnion
-import TraceMeeting
 import BoundTable
+import RequestGraph
 
 /-! An internal selection against countably many rows of possible decisions. -/
 namespace InfinitaryCombinatorics.CountableSupport

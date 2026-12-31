@@ -1,5 +1,5 @@
-import MatrixOutcome
 import ReflectRow
+import MatrixExponent
 
 /-! Exponentiation at a regular cardinal and at the successor of a closed cardinal. -/
 namespace InfinitaryCombinatorics.CountableSupport

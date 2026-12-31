@@ -11,18 +11,17 @@ local_alias "zf" => ZFC.models_zf_l Z
 local_alias "pairs" => kpair_interpretation_l M (And.left Z) (KP.exists_pair (ZF.modelsKP zf))
 local_alias "kp" => ZF.modelsKP (ZFC.models_zf_l Z)
 
+variable (M)
 /- All the parameters here are sets of the *final* extension. C is
 the image of the ground set of tables, not the full new power set. -/
-variable (M : Structure.{u}) in
 set_predicate AtStage_d / atStage_m (W F C G X α) in M :=
   ⟪∃ B, entry_sat_l(α, B, F) ∧ ∃ H ∈ C,
     (∀ i ∈ W, i ∈ X ↔ ∃ p ∈ G, p ∈ B ∧ entry_sat_l(i, p, H))⟫
 
-variable (M : Structure.{u}) in
 set_predicate Line_d / line_m (W b H s p) in M :=
   ⟪∃ i ∈ W, check_sat_l(b, i, s) ∧ entry_sat_l(i, p, H)⟫
 
-variable {B R D V b : M.Domain} {U : M.Domain → Prop}
+variable {M} {B R D V b : M.Domain} {U : M.Domain → Prop}
 local_alias "later" => extension_l M zf D V D U
 
 /-- Any old table over the conditions of a prefix gives an actual name

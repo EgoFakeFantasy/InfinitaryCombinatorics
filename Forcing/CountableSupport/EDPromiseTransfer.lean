@@ -1,4 +1,4 @@
-import EDPromiseClosure
+import EDIndices
 
 /-! Transport only the dependencies on old sequences. There is no requirement to code newly added countable sequences by old ordinals. -/
 namespace InfinitaryCombinatorics.CountableSupport
@@ -30,7 +30,7 @@ local_alias "large" => extension_l M zf D V D Ω
 variable {A' B' R' V' C' D' P' Q' S' T' F' G' X' Y' N' : M.Domain}
 local_alias "prod" => M.IsCartesianProduct pairs
 local_alias "fin" => Finite_d pairs
-open FilterZF Stem.Limit
+open FilterZF
 local_alias "mark" => Bounding.Mark_d M
 variable {K₀ : Structure.{u}} (C₀ : K₀.Models ZFC) (j₀ : M.Domain → K₀.Domain)
     (inj : Function.Injective j₀)

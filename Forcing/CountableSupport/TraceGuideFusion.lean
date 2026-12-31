@@ -1,4 +1,5 @@
 import TraceGuide
+import MillerTasks
 
 namespace InfinitaryCombinatorics.CountableSupport
 
@@ -16,14 +17,15 @@ open YesMetaZFC.SetTheory.Internal Miller
 
 variable {ω χ I N A T S P H : M.Domain}
 
-variable (M : Structure.{u}) in
+variable (M)
 set_predicate Guide_d / guide_m (A T ω H P q) in M :=
   ⟪entry_sat_l(q, P, T) ∧ ∀ i ∈ ω, ∀ Y, entry_sat_l(i, Y, H) →
     ∀ r, below_sat_l(A, T, A, r, q) → ∃ v ∈ Y, cmp_sat_l(A, T, A, r, v)⟫
 
-variable (M : Structure.{u}) in
 set_predicate Solves_d / solves_m (H i Q) in M :=
   ⟪∀ Y, entry_sat_l(i, Y, H) → Q ∈ Y⟫
+
+variable {M}
 
 /-- Fuse all projected trace requests in the first extension. Narrowing
 before meeting a request keeps the nominated node on the tree. -/

@@ -1,5 +1,4 @@
 import LocalizationSentence
-import DensityInduction
 
 /-! The density calculation applies to finite-support iterations with
 ccc factors of size at most the continuum of the intermediate model. -/

@@ -1,4 +1,5 @@
 import RandomDensities
+import RandomFrontMeet
 
 /-! A dense witness covers an entire cone, giving a master at the chosen start. -/
 namespace InfinitaryCombinatorics.CountableSupport

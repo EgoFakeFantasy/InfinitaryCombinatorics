@@ -1,4 +1,5 @@
 import MixedFrame
+import MixedContinuation
 
 /-! Construct a single finite-support mixed iteration, including every order name, from the ground cardinal arithmetic. -/
 namespace InfinitaryCombinatorics.CountableSupport

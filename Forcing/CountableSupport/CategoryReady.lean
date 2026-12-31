@@ -1,5 +1,5 @@
 import CategorySplice
-import CategoryLaws
+import CategoryMinima
 
 /-! A comeager set of parameters works after each finite change. -/
 namespace InfinitaryCombinatorics.CountableSupport

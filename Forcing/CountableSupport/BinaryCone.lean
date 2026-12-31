@@ -1,5 +1,4 @@
 import BinaryUniform
-import RowSeparative
 import SuccessorBasis
 
 namespace InfinitaryCombinatorics.CountableSupport

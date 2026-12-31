@@ -79,13 +79,14 @@ theorem first_eq (O : Cond_order_d M B R B)
     have eq := (rest cr cp).2.eq Z.1 self
     exact ⟨hr, c, p, s, ⟨r, cr, ur⟩, cp, eq.symm ▸ O.refl r hr⟩
 
-variable (M : Structure.{u}) in
+variable (M)
 set_predicate Coordinate_d / coordinate_m (F s x) in M :=
   ⟪∃ c p, entry_sat_l(c, x, F) ∧ kpair_sat_l(c, p, s)⟫
 
-variable (M : Structure.{u}) in
 set_predicate Above_d / above_m (Y J q) in M :=
   ⟪∃ y ∈ Y, entry_sat_l(y, q, J)⟫
+
+variable {M}
 
 local_alias "cut" => fun p => M.mem p B ∧ U p
 local_alias "earlier" => extension_l M zf B R B (fun p => M.mem p B ∧ U p)

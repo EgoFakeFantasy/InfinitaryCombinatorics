@@ -12,13 +12,18 @@ local_alias "kp" => ZF.modelsKP (ZFC.models_zf_l Z)
 
 variable {ω δ γ F K D V b E X p : M.Domain}
 
-variable (M : Structure.{u}) in
+variable (M)
 set_predicate AtCut_d / atCut_m (F E V i r d) in M :=
   ⟪entry_sat_l(i, d, E) ∧ (∃ B, entry_sat_l(i, B, F) ∧ d ∈ B) ∧ entry_sat_l(r, d, V)⟫
 
-variable (M : Structure.{u}) in
 set_predicate CutSet_d / cutSet_m (F E D V i p A) in M :=
   ⟪∀ r, r ∈ A ↔ r ∈ D ∧ (cmp_sat_l(D, V, D, r, p) → ∃ d, atCut_sat_l(F, E, V, i, r, d))⟫
+
+set_predicate PredenseTrace_d / predenseTrace_m (D V X Y q) in M :=
+  ⟪∀ i ∈ X, ∀ r, below_sat_l(D, V, D, r, q) → ∃ d, entry_sat_l(i, d, Y) ∧
+    cmp_sat_l(D, V, D, r, d)⟫
+
+variable {M}
 
 /-- Refine the proper club twice. For each label i the model contains
 the corresponding dense set, and every member of that dense set in the
@@ -81,11 +86,6 @@ set_predicate Tag_d / tag_m (X E F K p z) in M using I :=
   ⟪∃ i ∈ X, ∃ d ∈ E, kpair_sat_l(z, i, d) ∧ ∃ B R x, entry_sat_l(i, B, F) ∧
     entry_sat_l(i, R, K) ∧ d ∈ B ∧ Formula.satisfies_isRestriction_iff(x, p, i) ∧
     entry_sat_l(d, x, R)⟫
-
-variable (M : Structure.{u}) in
-set_predicate PredenseTrace_d / predenseTrace_m (D V X Y q) in M :=
-  ⟪∀ i ∈ X, ∀ r, below_sat_l(D, V, D, r, q) → ∃ d, entry_sat_l(i, d, Y) ∧
-    cmp_sat_l(D, V, D, r, d)⟫
 
 /-- All tags refine the indicated restriction. The implication in CutSet
 handles conditions already incompatible with p. -/

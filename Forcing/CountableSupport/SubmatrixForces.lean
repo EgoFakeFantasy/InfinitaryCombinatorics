@@ -1,4 +1,5 @@
 import SubmatrixAbsolute
+import MatrixFactorOrder
 
 /-! Equivalence of the two forcing tests for absolute formulas on small names. -/
 namespace InfinitaryCombinatorics.CountableSupport

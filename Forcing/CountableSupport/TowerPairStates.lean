@@ -1,4 +1,5 @@
 import TowerColor
+import TowerTables
 
 /-! Finite diagrams of vertex bounds and pair prices for the asymmetric cut. -/
 namespace InfinitaryCombinatorics.CountableSupport

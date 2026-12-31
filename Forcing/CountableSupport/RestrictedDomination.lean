@@ -1,4 +1,5 @@
 import RestrictedDemands
+import ValueSentences
 
 /-! Read one dominating function for the designated stock in any further extension containing the filter. -/
 namespace InfinitaryCombinatorics.CountableSupport
@@ -30,11 +31,11 @@ local_alias "large" => extension_l M zf D V D Ω
 variable {A' B' R' V' C' D' P' Q' S' T' F' G' X' Y' N' : M.Domain}
 local_alias "prod" => M.IsCartesianProduct pairs
 local_alias "fin" => Finite_d pairs
-open FilterZF Stem.Limit
+open FilterZF
 local_alias "mark" => Bounding.Mark_d M
 local_alias "key" => Matrix.Triple_d M
 local_alias "word" => Stem.Sequence pairs
-open CantorMass Stem Localization
+open Stem Localization
 variable {φ χ₀ : BinarySchema 1}
 variable {N₀ : Structure.{u}} (C₀ : N₀.Models ZFC) (j₀ : M.Domain → N₀.Domain)
   (inj : Function.Injective j₀)

@@ -1,4 +1,5 @@
 import SmallCentered
+import SmallHandles
 
 /-! A formula can specify a new small order from an arbitrary parameter. The coded order retains a witness to the original specification. -/
 namespace InfinitaryCombinatorics.CountableSupport

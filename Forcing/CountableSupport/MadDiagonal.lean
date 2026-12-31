@@ -14,16 +14,15 @@ namespace Mad
 
 open Miller
 
-variable (M : Structure.{u}) in
+variable (M)
 set_predicate Early_d / early_m (e k a) in M :=
   ⟪∃ i ∈ k, entry_sat_l(a, i, e)⟫
 
-variable (M : Structure.{u}) in
 set_predicate FarPoint_d / farPoint_m (C e R J k m) in M :=
   ⟪(∀ a ∈ C, early_sat_l(e, k, a) → ¬ m ∈ a) ∧
     ∀ j i, index_sat_l(J, j, i, k) → i ∈ m ∧ entry_sat_l(j, m, R)⟫
 
-variable {w A C e R J : M.Domain}
+variable {M} {w A C e R J : M.Domain}
 
 private theorem early_bound (inj : M.IsSetInjectionFromTo pairs e C w) (k : M.Domain) :
     ∃ L, M.CardinalLessOrEqual pairs L k ∧ ∀ a, M.mem a L ↔ M.mem a C ∧ Early_d M e k a := by

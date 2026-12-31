@@ -1,6 +1,5 @@
 import CantorClosed
-import MadBlockImage
-import OldSlaloms
+import MadBlockTest
 
 /-! Old prefix tables, new compact sets and the first uncountable covering number. -/
 namespace InfinitaryCombinatorics.CountableSupport

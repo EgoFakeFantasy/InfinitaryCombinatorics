@@ -1,5 +1,5 @@
-import QuotientAdvance
 import YesMetaZFC.Model.Forcing.Extension.Generic
+import RowQuotient
 
 namespace InfinitaryCombinatorics.CountableSupport
 

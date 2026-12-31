@@ -1,6 +1,5 @@
 import BookkeepingTasks
 import PredictionAntichain
-import NiceSupport
 
 /-! Every small terminal subset is encountered by the ground schedule as a valid prefix name. The schedule works simultaneously for every generic. -/
 namespace InfinitaryCombinatorics.CountableSupport

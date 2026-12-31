@@ -1,4 +1,5 @@
 import RestrictedSolution
+import SmallGeneric
 
 /-! Decode the guardrail copy and read the common bound for the whole list in the terminal extension. -/
 namespace InfinitaryCombinatorics.CountableSupport

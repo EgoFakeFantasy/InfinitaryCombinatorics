@@ -1,7 +1,11 @@
 import LaverSplitIteration
 import BlockValue
-import DenseMinima
 import OldReals
+import StemDifference
+import FrechetPreservation
+import BasePreservation
+import TracePreservation
+import TraceSuccessor
 
 /-! Small simultaneous splitting and distributivity in the Laver extension. -/
 namespace InfinitaryCombinatorics.CountableSupport

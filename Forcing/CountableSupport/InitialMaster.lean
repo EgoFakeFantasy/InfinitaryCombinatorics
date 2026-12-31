@@ -1,4 +1,5 @@
-import UniformMoves
+import QuotientStability
+import ContinuationTable
 
 namespace InfinitaryCombinatorics.CountableSupport
 

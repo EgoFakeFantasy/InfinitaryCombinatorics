@@ -1,4 +1,4 @@
-import PredictionNull
+import PredictionDense
 
 /-! Slalom tests use the same finite-size criterion as the internal measure algebra. -/
 namespace InfinitaryCombinatorics.CountableSupport
@@ -36,7 +36,7 @@ local_alias "key" => Matrix.Triple_d M
 local_alias "word" => Stem.Sequence pairs
 open Escape
 local_alias "says" => Escape.Says_d M
-open DiagramCodes InternalRelation
+open InternalRelation
 section
 variable (I₀ : kpair_convention_l.Interpretation M)
 

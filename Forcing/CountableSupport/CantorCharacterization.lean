@@ -1,4 +1,4 @@
-import CantorLocal
+import CantorBook
 
 /-! Object ZFC characterizes null sets by clopen limsup tests. -/
 namespace InfinitaryCombinatorics.CountableSupport

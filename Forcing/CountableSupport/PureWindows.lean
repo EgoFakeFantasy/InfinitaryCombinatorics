@@ -1,5 +1,5 @@
-import PureCover
 import SplittingUpper
+import SlalomBudget
 
 /-! Arbitrary finite costs against arbitrarily slow positive divergent widths. -/
 namespace InfinitaryCombinatorics.CountableSupport

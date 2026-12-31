@@ -12,19 +12,18 @@ local_alias "kp" => ZF.modelsKP (ZFC.models_zf_l Z)
 
 namespace PPoint
 
+variable (M)
 /- Blass–Shelah, Simple P-points and the Rudin–Keisler ordering,
 §4. The tail starts at n itself, as required by the prefix of length n. -/
-variable (M : Structure.{u}) in
 set_predicate Diagonal_d / diagonal_m (ω D F Y) in M :=
   ⟪Y ∈ D ∧ ∀ i ∈ ω, ∃ n ∈ ω, i ∈ n ∧ ∀ X ∈ D,
     entry_sat_l(n, X, F) → ∀ z ∈ Y, ¬ z ∈ n → z ∈ X⟫
 
-variable (M : Structure.{u}) in
 set_predicate Cutoff_d / cutoff_m (ω F B i a) in M :=
   ⟪∀ n ∈ ω, Formula.satisfies_isSuccessor_iff(n, i) →
     ∀ X, entry_sat_l(n, X, F) → ∀ z ∈ B, a ∈ z → z ∈ X⟫
 
-variable {ω D F : M.Domain}
+variable {M} {ω D F : M.Domain}
 
 /-- Lemma 4.4 for an arbitrary P-point base. First pseudointersect the
 range, then leave gaps at cofinally many cutoffs for the shifted list. -/

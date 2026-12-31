@@ -30,15 +30,16 @@ local_alias "along" => Along pairs w
 
 variable {q' : Unary M} {r' : Binary M}
 
+variable (M)
 /- Each request includes the new unary condition. Indices past the
 previous history impose no additional edge requirement. -/
-variable (M : Structure.{u}) in
 private set_predicate Ticket_d / ticket_m (Q R F i j n x) in M :=
   ⟪node_sat_l(Q,i,n,x) ∧ (j ∈ i → ∃ y, seen_sat_l(F,j,n,y) ∧ edge_sat_l(R,j,i,n,y,x))⟫
 
-variable (M : Structure.{u}) in
 private set_predicate Assigned_d / assigned_m (D Q R F i t E j k) in M :=
   ⟪∃ n ∈ t, ∃ x, tag_sat_l(D,E,k,n,x) ∧ ticket_sat_l(Q,R,F,i,j,n,x)⟫
+
+variable {M}
 
 def Extensible (I : kpair_convention_l.Interpretation M) (w s p D : M.Domain)
     (q : Unary M) (r : Binary M) : Prop :=

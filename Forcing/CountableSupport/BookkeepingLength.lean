@@ -1,4 +1,5 @@
 import BookkeepingBlock
+import HullClosure
 
 /-! Count all stages by the coordinate rectangle. Every fixed offset yields a cofinal increasing subsequence of stages. -/
 namespace InfinitaryCombinatorics.CountableSupport

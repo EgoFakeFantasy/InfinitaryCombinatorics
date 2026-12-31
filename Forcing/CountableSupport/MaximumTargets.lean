@@ -1,5 +1,5 @@
-import PreliminaryLevels
 import GuardrailSize
+import ConeStock
 
 /-! Targets for the strict diagram without cardinal arithmetic hypotheses. -/
 namespace InfinitaryCombinatorics.CountableSupport

@@ -1,6 +1,4 @@
 import LaverCone
-import GroupwiseLaws
-import CategoryAdvance
 
 /-! A common subtree criterion for Miller and Laver forcing. -/
 namespace InfinitaryCombinatorics.CountableSupport
@@ -15,8 +13,7 @@ local_alias "kp" => ZF.modelsKP (ZFC.models_zf_l Z)
 
 
 namespace GroupwiseTrees
-open YesMetaZFC.SetTheory.Descriptive YesMetaZFC.SetTheory.Combinatorics
-open Characteristics.Groupwise
+open YesMetaZFC.SetTheory.Descriptive
 variable {w A T B R S p q r x y t s v u n a b i k m f g H D E J X Y L j z P F Q C W κ γ δ α : M.Domain}
 
 /-- The two tree forcings share the following pruning argument.

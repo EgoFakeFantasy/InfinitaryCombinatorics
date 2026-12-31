@@ -14,19 +14,23 @@ namespace Miller
 open YesMetaZFC.SetTheory.Descriptive
 variable {ω A T S : M.Domain}
 
-variable (M : Structure.{u}) in
+variable (M)
 set_predicate Mark_d / mark_m (A H m Q) in M :=
   ⟪∃ P ∈ A, Q ⊆ P ∧ entry_sat_l(m, P, H)⟫
 
-variable (M : Structure.{u}) in
 set_predicate LaterMark_d / laterMark_m (ω A H i P Q) in M :=
   ⟪Q ⊆ P ∧ ∃ m ∈ ω, i ∈ m ∧ mark_sat_l(A, H, m, Q)⟫
 
-variable (M : Structure.{u}) in
 set_predicate Plenty_d / plenty_m (ω A H p) in M :=
   ⟪∀ P ∈ A, P ⊆ p → ∀ i ∈ ω, ∃ Q ∈ A, laterMark_sat_l(ω, A, H, i, P, Q)⟫
 
-variable {H p N : M.Domain}
+set_predicate PossibleMark_d / possibleMark_m (A N H P m) in M :=
+  ⟪∃ Q ∈ N, Q ⊆ P ∧ mark_sat_l(A, H, m, Q)⟫
+
+set_predicate OptionSet_d / optionSet_m (ω A N H P Y) in M :=
+  ⟪∀ m, m ∈ Y ↔ m ∈ ω ∧ possibleMark_sat_l(A, N, H, P, m)⟫
+
+variable {M} {H p N : M.Domain}
 
 theorem options_for (hw : M.IsOmega ω) (pos : Poset_d pairs ω A T S) (hp : M.mem p A)
     {n} (ψ : UnarySchema (n+1+2)) (ρ : Env M n)
@@ -95,14 +99,6 @@ theorem options (hw : M.IsOmega ω) (pos : Poset_d pairs ω A T S) (hp : M.mem p
   refine ⟨N, pn, sub, count, cones, fun P hP i hi => ?_⟩
   obtain_dep ⟨Q, qn, hq⟩ := pick P hP i hi
   exact ⟨Q, qn, (mark i P Q).mp hq⟩
-
-variable (M : Structure.{u}) in
-set_predicate PossibleMark_d / possibleMark_m (A N H P m) in M :=
-  ⟪∃ Q ∈ N, Q ⊆ P ∧ mark_sat_l(A, H, m, Q)⟫
-
-variable (M : Structure.{u}) in
-set_predicate OptionSet_d / optionSet_m (ω A N H P Y) in M :=
-  ⟪∀ m, m ∈ Y ↔ m ∈ ω ∧ possibleMark_sat_l(A, N, H, P, m)⟫
 
 /-- Split all sets of possible points by a single ground real. -/
 theorem split_options (hw : M.IsOmega ω) (count : M.CardinalLessOrEqual pairs N ω)

@@ -1,4 +1,5 @@
 import RecordTrace
+import GroupwiseLaws
 
 /-! The groupwise diagonal gives both the lower bound and the exact continuum. -/
 namespace InfinitaryCombinatorics.CountableSupport

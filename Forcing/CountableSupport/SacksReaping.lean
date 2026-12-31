@@ -1,7 +1,8 @@
 import SacksPPoint
 import OldReals
-import CHPPoint
-import ReapingSentence
+import StemDifference
+import WeakIteration
+import UniformSplit
 
 /-! Reaping and a small P-point base in the Sacks extension. -/
 namespace InfinitaryCombinatorics.CountableSupport

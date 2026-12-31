@@ -1,4 +1,5 @@
 import MixedSeed
+import EDStage
 
 /-! Use the upstream ordered-pair names to pass the same scheduled stock to each restricted factor. -/
 namespace InfinitaryCombinatorics.CountableSupport

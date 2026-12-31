@@ -1,5 +1,7 @@
 import ChartGeneric
 import ChartAnswers
+import SplitReaders
+import ChartSelection
 
 /-! Carry unbounded marks forward and both colours back through the same two-step generic. -/
 namespace InfinitaryCombinatorics.CountableSupport

@@ -1,5 +1,5 @@
 import BaseInvariant
-import QuotientStep
+import BaseCommit
 
 namespace InfinitaryCombinatorics.CountableSupport
 

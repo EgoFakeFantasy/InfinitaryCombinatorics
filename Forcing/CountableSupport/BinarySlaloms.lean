@@ -1,4 +1,5 @@
 import BinaryCrossing
+import SlalomSentence
 
 /-! Full Laver property for the two perfect-tree factors and all rows of their iterations. -/
 namespace InfinitaryCombinatorics.CountableSupport

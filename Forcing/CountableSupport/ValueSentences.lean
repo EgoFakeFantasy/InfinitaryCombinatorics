@@ -13,15 +13,16 @@ local_alias "kp" => ZF.modelsKP (ZFC.models_zf_l Z)
 
 namespace Values
 
-variable (M : Structure.{u}) in
+variable (M)
 set_predicate Eventually_d / eventually_m (w f g) in M :=
   ⟪∃ n ∈ w, ∀ i ∈ w, n ∈ i → ∀ x y, entry_sat_l(i, x, f) → entry_sat_l(i, y, g) →
     (Formula.satisfies_extensionalEq_iff_eq(x, y) ∨ x ∈ y)⟫
 
-variable (M : Structure.{u}) in
 set_predicate SplitFamily_d / splitFamily_m (w X) in M :=
   ⟪(∀ x ∈ X, x ⊆ w) ∧ ∀ y, y ⊆ w → (∀ n ∈ w, ∃ m ∈ y, n ∈ m) →
     ∃ x ∈ X, split_sat_l(w, y, x)⟫
+
+variable {M}
 
 section
 variable (I : kpair_convention_l.Interpretation M)

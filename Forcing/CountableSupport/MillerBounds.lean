@@ -14,30 +14,32 @@ namespace Miller
 open YesMetaZFC.SetTheory.Descriptive
 variable {ω A T S : M.Domain}
 
-variable (M : Structure.{u}) in
+variable (M)
 set_predicate Output_d / output_m (A H i v Q) in M :=
   ⟪∃ a, kpair_sat_l(a, i, v) ∧ mark_sat_l(A, H, a, Q)⟫
 
-variable (M : Structure.{u}) in
 set_predicate AtInput_d / atInput_m (ω A H i P Q) in M :=
   ⟪Q ⊆ P ∧ ∃ v ∈ ω, output_sat_l(A, H, i, v, Q)⟫
 
-variable (M : Structure.{u}) in
 set_predicate TotalBelow_d / totalBelow_m (ω A H p) in M :=
   ⟪∀ P ∈ A, P ⊆ p → ∀ i ∈ ω, ∃ Q ∈ A, atInput_sat_l(ω, A, H, i, P, Q)⟫
 
-variable (M : Structure.{u}) in
 set_predicate OptionValue_d / optionValue_m (A N H P i v) in M :=
   ⟪∃ Q ∈ N, Q ⊆ P ∧ output_sat_l(A, H, i, v, Q)⟫
+
+set_predicate Ahead_d / ahead_m (ω A H g k Q) in M :=
+  ⟪∃ i ∈ ω, k ∈ i ∧ ∃ v u, entry_sat_l(i, u, g) ∧ v ∈ u ∧ output_sat_l(A, H, i, v, Q)⟫
+
+set_predicate Wins_d / wins_m (ω A H B q) in M :=
+  ⟪(∃ i ∈ ω, ¬ ∃ Q ∈ A, atInput_sat_l(ω, A, H, i, q, Q)) ∨
+    (∃ g ∈ B, ∀ k ∈ ω, ∀ r ∈ A, r ⊆ q → ∃ Q ∈ A, Q ⊆ r ∧ ahead_sat_l(ω, A, H, g, k, Q))⟫
+
+variable {M}
 
 variable (I : kpair_convention_l.Interpretation M) in
 set_predicate Approx_d / approx_m (ω A N H P f) in M using I :=
   ⟪Formula.satisfies_isFunctionFromTo_iff(f, ω, ω) ∧
     ∀ i v, entry_sat_l(i, v, f) → optionValue_sat_l(A, N, H, P, i, v)⟫
-
-variable (M : Structure.{u}) in
-set_predicate Ahead_d / ahead_m (ω A H g k Q) in M :=
-  ⟪∃ i ∈ ω, k ∈ i ∧ ∃ v u, entry_sat_l(i, u, g) ∧ v ∈ u ∧ output_sat_l(A, H, i, v, Q)⟫
 
 variable {p H N B : M.Domain}
 
@@ -101,11 +103,6 @@ theorem ahead_options (hw : M.IsOmega ω) {f g h k}
   · exact Or.inr ((Z.1.eq_of_same_members u v eq).symm ▸ vy)
   · exact Or.inr ((ord.mem (fh.output_mem_of_pairMember iy)).transitive v vy u uv)
   · exact (no ⟨Q, qn, qp, i, hi, tr k kl, v, u, iu, vu, output⟩).elim
-
-variable (M : Structure.{u}) in
-set_predicate Wins_d / wins_m (ω A H B q) in M :=
-  ⟪(∃ i ∈ ω, ¬ ∃ Q ∈ A, atInput_sat_l(ω, A, H, i, q, Q)) ∨
-    (∃ g ∈ B, ∀ k ∈ ω, ∀ r ∈ A, r ⊆ q → ∃ Q ∈ A, Q ⊆ r ∧ ahead_sat_l(ω, A, H, g, k, Q))⟫
 
 /-- The dense dichotomy works with arbitrary tables, even when some
 values are incompatible or there is no interpretation as a function. -/

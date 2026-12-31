@@ -1,5 +1,4 @@
 import ConeSeed
-import MatrixCardinality
 
 /-! Both continuum bounds on the final complete suborder. -/
 namespace InfinitaryCombinatorics.CountableSupport

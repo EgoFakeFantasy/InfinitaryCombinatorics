@@ -1,6 +1,7 @@
 import RestrictedCentered
 import RestrictedDomination
 import RestrictedCapture
+import SmallOffer
 
 /-! The same guardrail request covers both restrictions. The parameter records the original list, including repeated entries. -/
 namespace InfinitaryCombinatorics.CountableSupport

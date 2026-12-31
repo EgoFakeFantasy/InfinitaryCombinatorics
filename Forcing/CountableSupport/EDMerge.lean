@@ -1,4 +1,6 @@
 import EDSide
+import GuardrailSettling
+import EDOrder
 
 /-! A common acceptable stem suffices for simultaneous compatibility. The longer stem works for both members of a compatible pair. -/
 namespace InfinitaryCombinatorics.CountableSupport

@@ -1,5 +1,4 @@
 import BaseRefine
-import RequestDensity
 import InitialMaster
 
 /-! A common strengthening of the YesMetaZFC proper iteration thread. The guard P depends on the prefix and the condition. Only its separation instances and the formula reading the strengthened thread are needed. -/

@@ -1,4 +1,5 @@
 import CategoryCosts
+import CategoryOrder
 
 /-! One pattern working for every member of a family below the covering number. -/
 namespace InfinitaryCombinatorics.CountableSupport

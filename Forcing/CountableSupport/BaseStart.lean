@@ -1,5 +1,4 @@
 import BaseInvariant
-import UniformStart
 
 namespace InfinitaryCombinatorics.CountableSupport
 

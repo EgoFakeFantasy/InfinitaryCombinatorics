@@ -44,10 +44,22 @@ theoremₛ axes (hw : M.IsOmega w) (pow : M.IsPowerSetOf X W) (mat : Grid_d pair
   have sw := (pow S).mp (((mat.2.2.1 _ _ _).mp lo).1)
   exact slot_projection Z hw mat lo top sw hb hr hd hv mid (exec _ _ _ mid).1 uw dis ig pick ca ct
 
-variable (I : kpair_convention_l.Interpretation M) (hE : Extensional M) in
+section
+variable (I : kpair_convention_l.Interpretation M) (hE : Extensional M)
 set_predicate AxesLaw_d / axesLaw_m () in M using I, hE :=
   ⟪∀ w b δ W X L, Formula.satisfies_isOmega_iff(w) → Formula.satisfies_isPowerSet_iff(X,W) →
     Grid_d(w,b,δ,X,L) → Executed_d(w,b,δ,L) → SupportsMaps_d(w,b,W,L) ∧ Axes_d(b,W,L)⟫
+
+set_predicate IndependentProducts_d / independentProducts_m (w γ P Q r) in M using I, hE :=
+  ⟪∃ b δ A T t S X L, (∀ x, ¬ x ∈ b) ∧ Formula.satisfies_isSuccessor_iff(δ,γ) ∧
+    check_sat_l(b,P,A) ∧ check_sat_l(b,Q,T) ∧ check_sat_l(b,r,t) ∧ Constant_d(S,γ,A,T,t) ∧
+    Formula.satisfies_isPowerSet_iff(X,S) ∧ Grid_d(w,b,δ,X,L) ∧ Executed_d(w,b,δ,L) ∧
+    SupportsMaps_d(w,b,S,L) ∧ Axes_d(b,S,L)⟫
+
+set_predicate CohenMatrix_d / cohenMatrix_m () in M using I, hE :=
+  ⟪∀ γ, Formula.satisfies_isOrdinal_iff(γ) → ∃ w P Q r, Formula.satisfies_isOmega_iff(w) ∧
+    cohen_sat_l(w,P,Q) ∧ top_sat_l(P,Q,r) ∧ IndependentProducts_d(w,γ,P,Q,r)⟫
+end
 
 noncomputable def axesLaw : Sentence := ⟨axesLaw_m,axesLaw_m_freeClosed⟩
 
@@ -61,22 +73,10 @@ theoremₛ derives_axes : Derives ZFC axesLaw := by
   intro _ _ _ _ _ _ hw pow mat exec
   exact ⟨bound_maps C enum onto hw pow mat exec,axes C hw pow mat exec⟩
 
-variable (I : kpair_convention_l.Interpretation M) (hE : Extensional M) in
-set_predicate IndependentProducts_d / independentProducts_m (w γ P Q r) in M using I, hE :=
-  ⟪∃ b δ A T t S X L, (∀ x, ¬ x ∈ b) ∧ Formula.satisfies_isSuccessor_iff(δ,γ) ∧
-    check_sat_l(b,P,A) ∧ check_sat_l(b,Q,T) ∧ check_sat_l(b,r,t) ∧ Constant_d(S,γ,A,T,t) ∧
-    Formula.satisfies_isPowerSet_iff(X,S) ∧ Grid_d(w,b,δ,X,L) ∧ Executed_d(w,b,δ,L) ∧
-    SupportsMaps_d(w,b,S,L) ∧ Axes_d(b,S,L)⟫
-
 theoremₛ independent_products (hw : M.IsOmega w) (pr : SupportedProducts_d pairs w γ P Q r) :
     IndependentProducts_d pairs w γ P Q r := by
   rcases pr with ⟨b,δ,A,T,t,S,X,L,hb,hd,ca,ct,cy,c,power,mat,exec,supp⟩
   exact ⟨b,δ,A,T,t,S,X,L,hb,hd,ca,ct,cy,c,power,mat,exec,supp,axes Z hw power mat exec⟩
-
-variable (I : kpair_convention_l.Interpretation M) (hE : Extensional M) in
-set_predicate CohenMatrix_d / cohenMatrix_m () in M using I, hE :=
-  ⟪∀ γ, Formula.satisfies_isOrdinal_iff(γ) → ∃ w P Q r, Formula.satisfies_isOmega_iff(w) ∧
-    cohen_sat_l(w,P,Q) ∧ top_sat_l(P,Q,r) ∧ IndependentProducts_d(w,γ,P,Q,r)⟫
 
 noncomputable def cohenMatrix : Sentence := ⟨cohenMatrix_m,cohenMatrix_m_freeClosed⟩
 

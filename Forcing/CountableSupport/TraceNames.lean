@@ -1,4 +1,5 @@
 import TraceLabels
+import TraceSchedule
 
 namespace InfinitaryCombinatorics.CountableSupport
 

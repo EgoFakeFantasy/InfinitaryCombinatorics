@@ -1,6 +1,4 @@
-import RandomForceReply
-import RandomPositive
-import ChartGeneric
+import RandomFactorLaw
 
 /-! Reading the factor reply against every generic filter through the master. -/
 namespace InfinitaryCombinatorics.CountableSupport

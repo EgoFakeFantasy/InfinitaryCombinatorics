@@ -1,4 +1,5 @@
 import CategoryTrials
+import CategoryPartial
 
 /-! Run the prediction algorithm with a varying upper bound on the next state. -/
 namespace InfinitaryCombinatorics.CountableSupport

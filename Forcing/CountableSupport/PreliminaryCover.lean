@@ -1,4 +1,5 @@
 import PreliminaryBounds
+import DiagramTransport
 
 /-! Obtain the direct cone from a bound in the actual terminal model. -/
 namespace InfinitaryCombinatorics.CountableSupport

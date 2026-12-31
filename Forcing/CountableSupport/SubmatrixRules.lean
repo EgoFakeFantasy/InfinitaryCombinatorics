@@ -1,4 +1,4 @@
-import NiceValues
+import VerticalSupports
 
 /-! Small set-valued operations and the traces closed under them. -/
 namespace InfinitaryCombinatorics.CountableSupport

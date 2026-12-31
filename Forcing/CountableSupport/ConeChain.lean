@@ -1,4 +1,5 @@
-import ConeValues
+import ConeMaps
+import HullOrders
 
 /-! Produce long increasing sequences even for a non-transitive relation. -/
 namespace InfinitaryCombinatorics.CountableSupport

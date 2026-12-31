@@ -1,5 +1,4 @@
-import PredictionRandom
-import SmallPullback
+import PredictionMeasured
 
 /-! The measured-factor hypothesis holds on every coded positive family closed under positive binary intersections. -/
 namespace InfinitaryCombinatorics.CountableSupport
@@ -37,7 +36,7 @@ local_alias "key" => Matrix.Triple_d M
 local_alias "word" => Stem.Sequence pairs
 open Escape
 local_alias "says" => Escape.Says_d M
-open DiagramCodes InternalRelation
+open InternalRelation
 open CantorMass
 section
 variable (I₀ : kpair_convention_l.Interpretation M)

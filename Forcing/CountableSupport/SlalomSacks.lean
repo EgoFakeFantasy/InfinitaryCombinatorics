@@ -1,5 +1,6 @@
 import SlalomSentence
 import BoundSentence
+import WeakIteration
 
 /-! The Sacks property from the Laver property and bounding. -/
 namespace InfinitaryCombinatorics.CountableSupport

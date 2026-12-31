@@ -1,5 +1,6 @@
 import TraceSplitting
 import SplitSerial
+import TraceZero
 
 namespace InfinitaryCombinatorics.CountableSupport
 

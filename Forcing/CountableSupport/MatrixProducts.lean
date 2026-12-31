@@ -26,7 +26,8 @@ local_alias "cut" => fun a => M.mem a B ∧ Ω a
 local_alias "small" => extension_l M zf B R B (fun a => M.mem a B ∧ Ω a)
 local_alias "large" => extension_l M zf D V D Ω
 
-variable (I : kpair_convention_l.Interpretation M) (hE : Extensional M) in
+section
+variable (I : kpair_convention_l.Interpretation M) (hE : Extensional M)
 /-- A row for every choice of coordinates, including the empty
 row and the full row. The final column is indexed by γ. -/
 set_predicate Products_d / products_m (w γ P Q r) in M using I, hE :=
@@ -35,6 +36,15 @@ set_predicate Products_d / products_m (w γ P Q r) in M using I, hE :=
     Formula.satisfies_isPowerSet_iff(X,S) ∧ Grid_d(w,b,δ,X,L) ∧ Executed_d(w,b,δ,L) ∧
     ∀ Y, Y ⊆ γ → ∃ U F G D V, Cell_d(L,U,F,G) ∧ Constant_d(U,Y,A,T,t) ∧
       entry_sat_l(γ,D,F) ∧ entry_sat_l(γ,V,G) ∧ ccc_sat_l(w,D,V,D)⟫
+
+set_predicate ProductLaw_d / productLaw_m () in M using I, hE :=
+  ⟪∀ w γ P Q r, Formula.satisfies_isOmega_iff(w) → Formula.satisfies_isOrdinal_iff(γ) →
+    preord_sat_l(P,Q) → top_sat_l(P,Q,r) → Linked_d(w,P,Q) → Products_d(w,γ,P,Q,r)⟫
+
+set_predicate CohenLaw_d / cohenLaw_m () in M using I, hE :=
+  ⟪∀ γ, Formula.satisfies_isOrdinal_iff(γ) → ∃ w P Q r, Formula.satisfies_isOmega_iff(w) ∧
+    cohen_sat_l(w,P,Q) ∧ top_sat_l(P,Q,r) ∧ Products_d(w,γ,P,Q,r)⟫
+end
 
 theoremₛ products (hw : M.IsOmega w) (og : ord γ) (pre : Preord_d M P Q)
     (top : Top_d (M := M) P Q r) (link : Linked_d pairs w P Q) : Products_d pairs w γ P Q r := by
@@ -59,11 +69,6 @@ theoremₛ products (hw : M.IsOmega w) (og : ord γ) (pre : Preord_d M P Q)
   obtain_dep ⟨V,hv⟩ := (sys.relations.2.2 γ).mp succ.predecessor_mem
   exact ⟨U,F,G,D,V,c,h,hd,hv,(exec U F G c).2.2 γ D V hd hv⟩
 
-variable (I : kpair_convention_l.Interpretation M) (hE : Extensional M) in
-set_predicate ProductLaw_d / productLaw_m () in M using I, hE :=
-  ⟪∀ w γ P Q r, Formula.satisfies_isOmega_iff(w) → Formula.satisfies_isOrdinal_iff(γ) →
-    preord_sat_l(P,Q) → top_sat_l(P,Q,r) → Linked_d(w,P,Q) → Products_d(w,γ,P,Q,r)⟫
-
 noncomputable def productLaw : Sentence := ⟨productLaw_m,productLaw_m_freeClosed⟩
 
 theoremₛ derives_products : Derives ZFC productLaw := by
@@ -71,11 +76,6 @@ theoremₛ derives_products : Derives ZFC productLaw := by
   intro N C _ _ η
   let I := kpair_interpretation_l N C.1 (KP.exists_pair (ZF.modelsKP (ZFC.models_zf_l C)))
   exact (productLaw_sat_l I C.1 η).mpr fun _ _ _ _ _ => products C
-
-variable (I : kpair_convention_l.Interpretation M) (hE : Extensional M) in
-set_predicate CohenLaw_d / cohenLaw_m () in M using I, hE :=
-  ⟪∀ γ, Formula.satisfies_isOrdinal_iff(γ) → ∃ w P Q r, Formula.satisfies_isOmega_iff(w) ∧
-    cohen_sat_l(w,P,Q) ∧ top_sat_l(P,Q,r) ∧ Products_d(w,γ,P,Q,r)⟫
 
 noncomputable def cohenLaw : Sentence := ⟨cohenLaw_m,cohenLaw_m_freeClosed⟩
 

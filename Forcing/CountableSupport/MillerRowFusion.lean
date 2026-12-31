@@ -14,22 +14,20 @@ namespace Miller
 open YesMetaZFC.SetTheory.Descriptive
 variable {ω A T S : M.Domain}
 
-variable (M : Structure.{u}) in
+variable (M)
 set_predicate TwoMarks_d / twoMarks_m (ω A H X j i Q) in M :=
   ⟪(∃ m ∈ ω, i ∈ m ∧ m ∈ X ∧ rowMark_sat_l(A, H, j, m, Q)) ∧
     (∃ m ∈ ω, i ∈ m ∧ ¬ m ∈ X ∧ rowMark_sat_l(A, H, j, m, Q))⟫
 
-variable (M : Structure.{u}) in
 set_predicate Assigned_d / assigned_m (ω A H X J k Q) in M :=
   ⟪∀ j i, index_sat_l(J, j, i, k) → twoMarks_sat_l(ω, A, H, X, j, i, Q)⟫
 
-variable (M : Structure.{u}) in
 set_predicate DecideRows_d / decideRows_m (ω A H B q) in M :=
   ⟪(∃ j ∈ ω, ∃ i ∈ ω, ¬ ∃ Q ∈ A, far_sat_l(ω, A, H, j, i, q, Q)) ∨
     (∃ X ∈ B, ∀ j ∈ ω, ∀ i ∈ ω, ∀ r ∈ A, r ⊆ q →
       ∃ Q ∈ A, Q ⊆ r ∧ twoMarks_sat_l(ω, A, H, X, j, i, Q))⟫
 
-variable {H X p B : M.Domain}
+variable {M} {H X p B : M.Domain}
 
 theorem row_mark_down {j m Q r} (sub : M.MemberSubset r Q)
     (h : RowMark_d M A H j m Q) : RowMark_d M A H j m r := by

@@ -16,15 +16,16 @@ namespace PPoint
 open RowQuotient
 variable {w A T B S p q r x y t s v u n a b i k m f g H D E J X Y L j z P F Q C W K V R G U : M.Domain}
 
-variable (M : Structure.{u}) in
+variable (M)
 set_predicate Live_d / live_m (w G F H Y q) in M :=
   ⟪∃ n ∈ w, ∃ E, entry_sat_l(n,E,F) ∧ q ∈ E ∧
     (∀ x ∈ Y, x ∈ n → entry_sat_l(x,q,H)) ∧
     ∀ X, entry_sat_l(q,X,G) → ∀ x ∈ Y, x ∉ n → x ∈ X⟫
 
-variable (M : Structure.{u}) in
 set_predicate Jump_d / jump_m (V H Y i p q) in M :=
   ⟪entry_sat_l(q,p,V) ∧ (i ∈ Y → entry_sat_l(i,q,H))⟫
+
+variable {M}
 
 /-- A P-point selection principle for fusion. Every state admits
 arbitrarily long requests on one base member. Positive answers

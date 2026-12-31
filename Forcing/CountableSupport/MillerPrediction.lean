@@ -15,30 +15,28 @@ namespace Miller
 open YesMetaZFC.SetTheory.Descriptive
 variable {ω A T S : M.Domain}
 
-variable (M : Structure.{u}) in
+variable (M)
 set_predicate Off_d / off_m (A H i P) in M :=
   ⟪∀ Q ∈ A, Q ⊆ P → ¬ mark_sat_l(A, H, i, Q)⟫
 
-variable (M : Structure.{u}) in
 set_predicate Bit_d / bit_m (A H i P Q) in M :=
   ⟪Q ⊆ P ∧ (mark_sat_l(A, H, i, Q) ∨ off_sat_l(A, H, i, Q))⟫
 
-variable (M : Structure.{u}) in
 set_predicate ConeClosed_d / coneClosed_m (N V) in M :=
   ⟪∀ P ∈ V, ∀ Q ∈ N, Q ⊆ P → Q ∈ V⟫
+
+set_predicate Solid_d / solid_m (A H i V) in M :=
+  ⟪(∀ Q ∈ V, mark_sat_l(A, H, i, Q)) ∨ (∀ Q ∈ V, off_sat_l(A, H, i, Q))⟫
+
+set_predicate SolidStep_d / solidStep_m (A H i V U) in M :=
+  ⟪U ⊆ V ∧ solid_sat_l(A, H, i, U)⟫
+
+variable {M}
 
 variable (I : kpair_convention_l.Interpretation M) in
 set_predicate Fan_d / fan_m (ω P t V) in M using I :=
   ⟪∀ n ∈ ω, ∃ m ∈ ω, n ∈ m ∧ ∃ w ∈ P, fseq_end_sat_l(ω, w, t, m) ∧
     ∃ Q ∈ V, narrow_sat_l(P, w, Q)⟫
-
-variable (M : Structure.{u}) in
-set_predicate Solid_d / solid_m (A H i V) in M :=
-  ⟪(∀ Q ∈ V, mark_sat_l(A, H, i, Q)) ∨ (∀ Q ∈ V, off_sat_l(A, H, i, Q))⟫
-
-variable (M : Structure.{u}) in
-set_predicate SolidStep_d / solidStep_m (A H i V U) in M :=
-  ⟪U ⊆ V ∧ solid_sat_l(A, H, i, U)⟫
 
 variable {N H p V t : M.Domain}
 

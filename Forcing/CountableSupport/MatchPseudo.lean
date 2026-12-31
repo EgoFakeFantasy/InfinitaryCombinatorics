@@ -1,4 +1,5 @@
 import MatchTails
+import CategoryMatching
 
 /-! Every family smaller than the pseudointersection number has a common cofinal match. -/
 namespace InfinitaryCombinatorics.CountableSupport

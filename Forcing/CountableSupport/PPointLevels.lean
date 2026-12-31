@@ -14,9 +14,14 @@ namespace PPoint
 
 variable {ω D F : M.Domain}
 
-variable (M : Structure.{u}) in
+variable (M)
 set_predicate Common_d / common_m (D L) in M :=
   ⟪L ⊆ D → ∃ Y ∈ D, ∀ X ∈ L, Y ⊆ X⟫
+
+set_predicate Refines_d / refines_m (D F n Y) in M :=
+  ⟪∀ X ∈ D, entry_sat_l(n, X, F) → Y ⊆ X⟫
+
+variable {M}
 
 theorem finite_refinement (hw : M.IsOmega ω) (base : PBase_d pairs ω D)
     {L} (small : Finite_d pairs ω L) (sub : M.MemberSubset L D) :
@@ -40,10 +45,6 @@ theorem finite_refinement (hw : M.IsOmega ω) (base : PBase_d pairs ω D)
   rcases (add W).mp h with wx | rfl
   · exact fun z hz => below W wx z (bu z hz)
   exact ba
-
-variable (M : Structure.{u}) in
-set_predicate Refines_d / refines_m (D F n Y) in M :=
-  ⟪∀ X ∈ D, entry_sat_l(n, X, F) → Y ⊆ X⟫
 
 /-- A level can contain several possible answers to a finite decision.
 There need only be a common refinement at each individual level. -/

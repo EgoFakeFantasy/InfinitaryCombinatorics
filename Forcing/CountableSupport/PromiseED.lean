@@ -1,4 +1,5 @@
 import PromiseTrace
+import NaturalGeneric
 
 /-! The ultrafilter limit of a ranked ED promise. -/
 namespace InfinitaryCombinatorics.CountableSupport

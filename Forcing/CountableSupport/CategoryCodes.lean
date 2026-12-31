@@ -1,5 +1,5 @@
-import StemDifference
 import YesMetaZFC.Model.Forcing.Ground.TreeShift
+import CanonicalNames
 
 /-! The meager ideal on Baire space. Both the sequence of dense open sets and all finite words are internal. -/
 namespace InfinitaryCombinatorics.CountableSupport

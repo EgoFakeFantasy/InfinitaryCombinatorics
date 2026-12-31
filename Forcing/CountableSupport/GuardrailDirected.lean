@@ -1,6 +1,7 @@
 import GuardrailFilter
 import CenteredPieces
-import MadBlockImage
+import CantorSplitting
+import GuardrailPreservation
 
 /-! Internal finite directedness of the generic filter. -/
 namespace InfinitaryCombinatorics.CountableSupport

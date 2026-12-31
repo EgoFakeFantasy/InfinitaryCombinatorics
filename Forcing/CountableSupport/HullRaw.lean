@@ -1,4 +1,4 @@
-import HullWitness
+import ContinuationTruth
 
 namespace InfinitaryCombinatorics.CountableSupport
 
@@ -12,12 +12,11 @@ local_alias "kp" => ZF.modelsKP (ZFC.models_zf_l Z)
 
 namespace RowQuotient
 
-variable (hE : Extensional M) {n : Nat} (φ : Formula 1 (n+8)) in
+variable (hE : Extensional M) {n : Nat} (φ : Formula 1 (n+8))
 set_predicate ForcedBit_d / forcedBit_m (ρ:assign[n] w a c d v h t B R b y s) in M using hE :=
   ⟪∃ z, check_sat_l(b, y, z) ∧ force_at_sat_l[φ]
         (consₛ(z, consₛ(t, consₛ(h, consₛ(v, consₛ(d, consₛ(c, consₛ(a, consₛ(w, ρ)))))))), B, R, B, s)⟫
 
-variable (hE : Extensional M) {n : Nat} (φ : Formula 1 (n+8)) in
 set_predicate Raw_d / raw_m (ρ:assign[n] ω A B R b D V H W J) in M using hE, φ :=
   ⟪∃ w a c d v h t, check_sat_l(b, ω, w) ∧ check_sat_l(b, A, a) ∧
     check_sat_l(b, B, c) ∧ check_sat_l(b, D, d) ∧ check_sat_l(b, V, v) ∧

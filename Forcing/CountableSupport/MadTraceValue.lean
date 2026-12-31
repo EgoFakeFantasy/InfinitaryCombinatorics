@@ -18,7 +18,6 @@ open RowQuotient Miller Values
 variable {w κ A b δ F K γ D V : M.Domain} {U : M.Domain → Prop}
 variable (θ : UnarySchema 2)
 
-open YesMetaZFC.SetTheory.Combinatorics
 
 variable (I : kpair_convention_l.Interpretation M) in
 set_predicate TightOne_d / tightOne_m () bound in M using I :=

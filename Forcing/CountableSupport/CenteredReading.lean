@@ -1,4 +1,7 @@
 import CenteredTest
+import SlalomSize
+import MadBlockImage
+import CantorImage
 
 /-! Predicting prefixes in σ-centered extensions and transferring them to later stages. -/
 namespace InfinitaryCombinatorics.CountableSupport

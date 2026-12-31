@@ -1,5 +1,4 @@
 import CenteredReading
-import FiniteReading
 
 /-! Counting null tests at uncountable limits with σ-centered proper prefixes. -/
 namespace InfinitaryCombinatorics.CountableSupport

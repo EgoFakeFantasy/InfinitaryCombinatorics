@@ -1,4 +1,5 @@
 import GuardrailBounded
+import GuardrailSuccessor
 
 /-! Carry realized trials and the finite intersection property through successor rows. -/
 namespace InfinitaryCombinatorics.CountableSupport

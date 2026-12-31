@@ -1,5 +1,6 @@
 import CategoryCohen
 import CategoryFamily
+import StemBounds
 
 /-! Read a code for each member of a small cover in one intermediate extension. -/
 namespace InfinitaryCombinatorics.CountableSupport

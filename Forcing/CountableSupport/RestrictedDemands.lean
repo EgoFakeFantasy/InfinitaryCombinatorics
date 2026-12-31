@@ -1,4 +1,5 @@
 import RestrictedTrim
+import NaturalGeneric
 
 /-! Meet simultaneous demands for digits and promises by trimming the dense witnesses of the full forcing. -/
 namespace InfinitaryCombinatorics.CountableSupport
@@ -30,11 +31,11 @@ local_alias "large" => extension_l M zf D V D Ω
 variable {A' B' R' V' C' D' P' Q' S' T' F' G' X' Y' N' : M.Domain}
 local_alias "prod" => M.IsCartesianProduct pairs
 local_alias "fin" => Finite_d pairs
-open FilterZF Stem.Limit
+open FilterZF
 local_alias "mark" => Bounding.Mark_d M
 local_alias "key" => Matrix.Triple_d M
 local_alias "word" => Stem.Sequence pairs
-open CantorMass Stem Localization
+open Stem Localization
 variable {φ χ₀ : BinarySchema 1}
 variable (gen : Generic_d M B V B Ω) (part : Slice_d M R D T B V)
 include gen part

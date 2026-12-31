@@ -1,6 +1,5 @@
-import TraceReflection
-import DenseDiagonal
 import MathiasCompatibility
+import SplittingUpper
 
 /-! The generic reservoir meets a dense family of infinite subsets. -/
 namespace InfinitaryCombinatorics.CountableSupport
@@ -17,7 +16,6 @@ local_alias "kp" => ZF.modelsKP (ZFC.models_zf_l Z)
 namespace Mathias
 variable {ω top w z₀ o e N θ U Q O I z d l h g c κ A L B S D V T X Y R E J F K H G i j k m n a b s x y p q r u v f t P W γ δ α : M.Domain}
 
-open Characteristics.Cone
 
 variable (M : Structure.{u}) in
 set_predicate FromSection_d / fromSection_m (L p) in M :=

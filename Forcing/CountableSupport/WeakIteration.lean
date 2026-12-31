@@ -1,6 +1,5 @@
 import WeakLimit
 import CheckedIteration
-import DominatingRows
 
 /-! Preserving unboundedness through an arbitrary internal finite support iteration. -/
 namespace InfinitaryCombinatorics.CountableSupport

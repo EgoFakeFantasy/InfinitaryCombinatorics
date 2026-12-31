@@ -1,4 +1,5 @@
 import SplitHull
+import HullContext
 
 namespace InfinitaryCombinatorics.CountableSupport
 
@@ -14,27 +15,25 @@ namespace RowQuotient
 
 open YesMetaZFC.SetTheory.Internal
 
-variable (M : Structure.{u}) in
+variable (M)
 set_predicate Option_d / option_m (B D V H q j m G r) in M :=
   ⟪r ∈ D ∧ accepted_sat_l(B, V, G, r) ∧ entry_sat_l(r, q, V) ∧ rowHit_sat_l(H, j, m, r)⟫
 
-variable (M : Structure.{u}) in
 set_predicate Choices_d / choices_m (B D V H q j ω G Y) in M :=
   ⟪∀ m, m ∈ Y ↔ m ∈ ω ∧ ∃ r, option_sat_l(B, D, V, H, q, j, m, G, r)⟫
 
-variable (M : Structure.{u}) in
 set_predicate OptionsKey_d / optionsKey_m (t B D V H q j a) in M :=
   ⟪∃ l r, triple_sat_l(t, l, r, a) ∧ triple_sat_l(l, B, D, V) ∧ triple_sat_l(r, H, q, j)⟫
 
-variable (M : Structure.{u}) in
 set_predicate ChooseSet_d / chooseSet_m (t G Y) in M :=
   ⟪∃ B D V H q j ω, optionsKey_sat_l(t, B, D, V, H, q, j, ω) ∧
     choices_sat_l(B, D, V, H, q, j, ω, G, Y)⟫
 
-variable (M : Structure.{u}) in
 set_predicate ChooseMark_d / chooseMark_m (t G r) in M :=
   ⟪∃ B D V H q j m, optionsKey_sat_l(t, B, D, V, H, q, j, m) ∧
     option_sat_l(B, D, V, H, q, j, m, G, r)⟫
+
+variable {M}
 
 noncomputable def setSchema : UnarySchema 2 := { code := closedₛ chooseSet_m (.bound 2) (.bound 1) .newest }
 noncomputable def markSchema : UnarySchema 2 := { code := closedₛ chooseMark_m (.bound 2) (.bound 1) .newest }

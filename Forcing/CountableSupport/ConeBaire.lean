@@ -20,11 +20,19 @@ local_alias "card" => M.CardinalLessOrEqual pairs
 local_alias "ent" => Entry_d M
 local_alias "func" => M.IsSetFunctionFromTo pairs
 local_alias "ord" => M.IsOrdinal
-variable (I : kpair_convention_l.Interpretation M) in
+section
+variable (I : kpair_convention_l.Interpretation M)
 set_predicate Baire_d / baire_m (w X R T) in M using I :=
   ⟪Formula.satisfies_isFunctionSpace_iff(X,w,w) ∧
     ∀ x ∈ X, ∀ y ∈ X, (entry_sat_l(x,y,R) ↔ Values.eventually_sat_l(w,x,y)) ∧
       (entry_sat_l(x,y,T) ↔ ¬ Stem.matches_sat_l(w,x,y))⟫
+
+set_predicate MatrixLaw_d / matrixLaw_m () in M using I :=
+  ⟪∀ w γ, Matrix.witness_sat_l(w,γ) →
+    (∃ X R T, Baire_d(w,X,R,T)) ∧
+    ∀ X R T, Baire_d(w,X,R,T) → ∀ α κ, α ⊆ γ →
+      Formula.satisfies_isCofinality_iff(κ,α) → w ∈ κ → LCU_d(X,X,R,κ) ∧ LCU_d(X,X,T,κ)⟫
+end
 
 /-- Use the same copy of Baire space for both relations. -/
 theoremₛ baire (w : M.Domain) : ∃ X R T, Baire_d pairs w X R T := by
@@ -55,13 +63,6 @@ theoremₛ matrix (codes : Baire_d pairs w X R T) (fam : Matrix.Witness_d pairs 
   obtain_dep ⟨a,ha,law⟩ := tail α κ sub cf large y ((codes.1 y).mp hy)
   exact ⟨a,ha,fun i hi ai x hx ix ed =>
     (codes.2 x hx y hy).2.mp ed (law i hi ai x ((rest.2 i x).mp ix).2).1⟩
-
-variable (I : kpair_convention_l.Interpretation M) in
-set_predicate MatrixLaw_d / matrixLaw_m () in M using I :=
-  ⟪∀ w γ, Matrix.witness_sat_l(w,γ) →
-    (∃ X R T, Baire_d(w,X,R,T)) ∧
-    ∀ X R T, Baire_d(w,X,R,T) → ∀ α κ, α ⊆ γ →
-      Formula.satisfies_isCofinality_iff(κ,α) → w ∈ κ → LCU_d(X,X,R,κ) ∧ LCU_d(X,X,T,κ)⟫
 
 noncomputable def matrixLaw : Sentence := ⟨matrixLaw_m,matrixLaw_m_freeClosed⟩
 

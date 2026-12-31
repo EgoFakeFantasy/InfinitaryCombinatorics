@@ -16,13 +16,14 @@ namespace WidthCoding
 open YesMetaZFC.SetTheory.Combinatorics
 variable {w h k A J E L i j f g s B X v R : M.Domain}
 
-variable (M : Structure.{u}) in
+variable (M)
 private set_predicate Takes_d / takes_m (J h i x) in M :=
   ⟪∃ f j b, entry_sat_l(f,j,J) ∧ entry_sat_l(i,b,h) ∧ j ∈ b ∧ entry_sat_l(i,x,f)⟫
 
-variable (M : Structure.{u}) in
 private set_predicate AtRank_d / atRank_m (J i x j) in M :=
   ⟪∃ f, entry_sat_l(f,j,J) ∧ entry_sat_l(i,x,f)⟫
+
+variable {M}
 
 /-- Use an injection of the entire family into ω. A slot only takes
 values whose ranks are below its width. Choose one such rank for each

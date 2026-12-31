@@ -1,4 +1,5 @@
 import GuardrailBound
+import GuardrailPacking
 
 /-! The indexed Δ-system lemma for finite supports. -/
 namespace InfinitaryCombinatorics.CountableSupport
@@ -30,10 +31,16 @@ local_alias "large" => extension_l M zf D V D Ω
 variable {A' B' R' V' C' D' P' Q' S' T' F' G' X' Y' N' : M.Domain}
 local_alias "prod" => M.IsCartesianProduct pairs
 local_alias "fin" => Finite_d pairs
-variable (J : kpair_convention_l.Interpretation M) in
+section
+variable (J : kpair_convention_l.Interpretation M)
 set_predicate Delta_d / delta_m (w κ A T U R) in M using J :=
   ⟪U ⊆ A ∧ Often_d(κ,U) ∧ finite_sat_l(w,R) ∧
     (∀ i ∈ U, ∀ x ∈ R, entry_sat_l(i,x,T)) ∧ Packed_d(R,T,U)⟫
+
+set_predicate DeltaLaw_d / deltaLaw_m () in M using J :=
+  ⟪∀ w κ A T, Formula.satisfies_isOmega_iff(w) → Target_d(w,κ) →
+    Often_d(κ,A) → FiniteRows_d(w,A,T) → ∃ U R, Delta_d(w,κ,A,T,U,R)⟫
+end
 
 /-- Full cofinal thinning at every uncountable regular cardinal.
 If a maximal packing were bounded, then the union of its petals
@@ -61,11 +68,6 @@ theoremₛ delta (hw : M.IsOmega w) (reg : M.IsRegularCardinal pairs κ) (big : 
     ((reg.1.1.mem hj).transitive k (uj k h) j jk)
   obtain_dep ⟨l,hl,x,lx,kx,out⟩ := cover k hk outside
   exact stop x ((law x).mpr ⟨out,l,hl,lx⟩) k hk ak kx
-
-variable (J : kpair_convention_l.Interpretation M) in
-set_predicate DeltaLaw_d / deltaLaw_m () in M using J :=
-  ⟪∀ w κ A T, Formula.satisfies_isOmega_iff(w) → Target_d(w,κ) →
-    Often_d(κ,A) → FiniteRows_d(w,A,T) → ∃ U R, Delta_d(w,κ,A,T,U,R)⟫
 
 noncomputable def deltaLaw : Sentence := ⟨deltaLaw_m,deltaLaw_m_freeClosed⟩
 

@@ -1,4 +1,5 @@
 import MixedRecipe
+import MixedInput
 
 /-! Continue any valid history. The next forcing is selected over the actual prefix, preserving all guardrail requests. -/
 namespace InfinitaryCombinatorics.CountableSupport

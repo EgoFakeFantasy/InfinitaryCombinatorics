@@ -1,5 +1,5 @@
 import CategoryCrossing
-import CategoryPartial
+import StemAgreement
 
 /-! A single unbounded choice makes enough trials available. -/
 namespace InfinitaryCombinatorics.CountableSupport

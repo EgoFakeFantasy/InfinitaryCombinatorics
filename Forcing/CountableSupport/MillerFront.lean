@@ -18,31 +18,29 @@ variable {ω A T S : M.Domain}
 /- Each front is a relation from incomparable splitting nodes to
 conditions in N. Labels are conditions, not merely subtrees of a
 condition in the dense set. -/
-variable (I : kpair_convention_l.Interpretation M) in
+variable (I : kpair_convention_l.Interpretation M)
 set_predicate Front_d / front_m (ω A N L) in M using I :=
   ⟪(∀ t P, entry_sat_l(t, P, L) → P ∈ A ∧ P ∈ N ∧ t ∈ P ∧ split_sat_l(ω, P, t)) ∧
     (∀ t P u Q, entry_sat_l(t, P, L) → entry_sat_l(u, Q, L) → t ⊆ u →
       Formula.satisfies_extensionalEq_iff_eq(t, u) ∧ Formula.satisfies_extensionalEq_iff_eq(P, Q))⟫
 
-variable (M : Structure.{u}) in
+variable (M)
 set_predicate Task_d / task_m (A T J i D) in M :=
   ⟪entry_sat_l(D, i, J) ∧ dense_set_sat_l(A, T, A, D)⟫
 
-variable (M : Structure.{u}) in
 set_predicate Accept_d / accept_m (A w P D Q) in M :=
   ⟪Q ∈ A ∧ Q ∈ D ∧ narrow_sat_l(P, w, Q)⟫
 
-variable (I : kpair_convention_l.Interpretation M) in
+variable {M}
+
 set_predicate BranchAt_d / branchAt_m (ω L w) in M using I :=
   ⟪∃ t P a, entry_sat_l(t, P, L) ∧ w ∈ P ∧ fseq_end_sat_l(ω, w, t, a)⟫
 
-variable (I : kpair_convention_l.Interpretation M) in
 set_predicate Choose_d / choose_m (ω A T N J i L w y) in M using I :=
   ⟪∃ v Q, kpair_sat_l(y, v, Q) ∧ Q ∈ A ∧ Q ∈ N ∧ v ∈ Q ∧ split_sat_l(ω, Q, v) ∧
     w ⊆ v ∧ (∀ D, task_sat_l(A, T, J, i, D) → Q ∈ D) ∧
     (∃ t P a, entry_sat_l(t, P, L) ∧ w ∈ P ∧ fseq_end_sat_l(ω, w, t, a) ∧ Q ⊆ P)⟫
 
-variable (I : kpair_convention_l.Interpretation M) in
 set_predicate Advance_d / advance_m (ω A T J i L K) in M using I :=
   ⟪(∀ t P, entry_sat_l(t, P, L) → (∀ n ∈ ω, ∃ m ∈ ω, n ∈ m ∧
     (∃ u v Q, fseq_end_sat_l(ω, u, t, m) ∧ u ⊆ v ∧ entry_sat_l(v, Q, K)))) ∧
@@ -122,7 +120,6 @@ theorem branch_unique (hw : M.IsOmega ω) (pos : Poset_d pairs ω A T S)
   subst b
   exact fseq_end_rebuild_l pairs Z.1 ext ext'
 
-variable (I : kpair_convention_l.Interpretation M) in
 set_predicate Viable_d / viable_m (ω A T N J i L W w) in M using I :=
   ⟪∃ y ∈ W, choose_sat_l(ω, A, T, N, J, i, L, w, y)⟫
 

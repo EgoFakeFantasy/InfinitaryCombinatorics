@@ -1,5 +1,4 @@
-import LaverLetters
-import PureWindows
+import LaverPure
 
 /-! Predensity of internal finite covers of Laver conditions. -/
 namespace InfinitaryCombinatorics.CountableSupport

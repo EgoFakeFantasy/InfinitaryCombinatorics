@@ -1,4 +1,4 @@
-import SubmatrixOpposite
+import VerticalSupports
 
 /-! Uniform internal codes for subsets of bounded size. -/
 namespace InfinitaryCombinatorics.CountableSupport

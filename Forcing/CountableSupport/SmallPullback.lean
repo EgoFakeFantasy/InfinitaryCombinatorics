@@ -1,5 +1,4 @@
 import SmallLabels
-import MatrixRecode
 
 /-! Pull back the order along a many-to-one map. Compatibility and the designated top are preserved exactly. -/
 namespace InfinitaryCombinatorics.CountableSupport

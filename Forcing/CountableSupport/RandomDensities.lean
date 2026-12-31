@@ -1,4 +1,4 @@
-import RandomFrontMeet
+import RandomChoice
 
 /-! Every table of the hull has its dense sets of digit decisions in the same hull. -/
 namespace InfinitaryCombinatorics.CountableSupport

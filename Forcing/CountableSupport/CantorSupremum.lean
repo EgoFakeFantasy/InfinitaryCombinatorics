@@ -51,9 +51,16 @@ theoremₛ almost_union (hw : M.IsOmega w) (py : pow P w) (count : card I w)
   obtain_dep ⟨X,hx,e⟩ := (un x).mp h
   exact sub X hx x e
 
-variable (J : kpair_convention_l.Interpretation M) in
+section
+variable (J : kpair_convention_l.Interpretation M)
 set_predicate Sample_d / sample_m (w P t X) in M using J :=
   ⟪∃ i C U, kpair_sat_l(t,i,C) ∧ error_sat_l(w,P,i,U) ∧ outside_sat_l(U,X,C)⟫
+
+set_predicate Sup_d / sup_m (w P I A) in M using J :=
+  ⟪meas_sat_l(w,P,A) ∧ (∀ X ∈ I, almost_sat_l(w,P,X,A)) ∧
+    ∃ L, Formula.satisfies_cardinalLessOrEqual_iff(L,w) ∧ L ⊆ I ∧
+      Formula.satisfies_isUnion_iff(A,L)⟫
+end
 
 /-- Choose one set per occupied clopen ball. Their union contains
 each member of the original, possibly uncountable family modulo null. -/
@@ -98,12 +105,6 @@ theoremₛ samples (hw : M.IsOmega w) (py : pow P w)
   have inC := (ok x (fun h => out ((uv x).mpr (.inl h)))).mp h
   have inY := (ok' x (fun h => out ((uv x).mpr (.inr h)))).mpr inC
   exact no ((un x).mpr ⟨Y,(ran Y).mpr ⟨t,ty⟩,inY⟩)
-
-variable (J : kpair_convention_l.Interpretation M) in
-set_predicate Sup_d / sup_m (w P I A) in M using J :=
-  ⟪meas_sat_l(w,P,A) ∧ (∀ X ∈ I, almost_sat_l(w,P,X,A)) ∧
-    ∃ L, Formula.satisfies_cardinalLessOrEqual_iff(L,w) ∧ L ⊆ I ∧
-      Formula.satisfies_isUnion_iff(A,L)⟫
 
 theoremₛ supremum (hw : M.IsOmega w) (py : pow P w)
     (meas : ∀ X, M.mem X I → Meas_d pairs w P X) :

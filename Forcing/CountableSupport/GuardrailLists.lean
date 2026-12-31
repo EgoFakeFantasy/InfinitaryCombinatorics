@@ -1,4 +1,6 @@
 import GuardrailTint
+import GuardrailCluster
+import GuardrailStamps
 
 /-! Precompute the sequences following each guardrail and their coordinate tables. -/
 namespace InfinitaryCombinatorics.CountableSupport
@@ -30,7 +32,7 @@ local_alias "large" => extension_l M zf D V D Ω
 variable {A' B' R' V' C' D' P' Q' S' T' F' G' X' Y' N' : M.Domain}
 local_alias "prod" => M.IsCartesianProduct pairs
 local_alias "fin" => Finite_d pairs
-open FilterZF Stem.Limit
+open FilterZF
 section
 variable (I₀ : kpair_convention_l.Interpretation M)
 set_predicate Following_d / following_m (w T Q h y) in M using I₀ :=

@@ -25,9 +25,14 @@ theoremₛ nat_read (ω s F : M.Domain) :
     (((⟨Surface.sp_cons ω Fin.elim0, fun _ => ω⟩ : Env M 1).push s).push F)
     (.bound 2) (.bound 1) .newest
 
-variable (M : Structure.{u}) in
+variable (M)
 set_predicate High_d / high_m (F i a) in M :=
   ⟪∀ f ∈ F, ∀ x, entry_sat_l(i,x,f) → x ∈ a⟫
+
+set_predicate FillNat_d / fillNat_m (s F n i a) in M :=
+  ⟪entry_sat_l(i,a,s) ∨ (i ∉ n ∧ high_sat_l(F,i,a))⟫
+
+variable {M}
 
 theoremₛ high (hw : M.IsOmega ω) (hi : M.mem i ω) (fin : Finite_d pairs ω F)
     (good : ∀ f, M.mem f F → M.IsSetFunctionFromTo pairs f ω ω) :
@@ -48,10 +53,6 @@ theoremₛ high (hw : M.IsOmega ω) (hi : M.mem i ω) (fin : Finite_d pairs ω F
     obtain_dep ⟨f,hf,fx⟩ := (val x).mp hx
     exact (good f hf).output_mem_of_pairMember fx)
   exact ⟨a,ha,fun f hf x fx => sub x ((val x).mpr ⟨f,hf,fx⟩)⟩
-
-variable (M : Structure.{u}) in
-set_predicate FillNat_d / fillNat_m (s F n i a) in M :=
-  ⟪entry_sat_l(i,a,s) ∨ (i ∉ n ∧ high_sat_l(F,i,a))⟫
 
 def AcceptHigh (M : Structure.{u}) (R : BinarySchema 1) (ω : M.Domain) : Prop :=
   ∀ i a v f, M.mem i ω → M.mem a ω → KPair_d M v i a →

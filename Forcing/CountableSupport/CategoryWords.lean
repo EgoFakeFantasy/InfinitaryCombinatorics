@@ -1,4 +1,5 @@
 import CategoryCodes
+import SplittingUpper
 
 /-! Finite words, cylinders and extensions in an arbitrary ZFC model. -/
 namespace InfinitaryCombinatorics.CountableSupport

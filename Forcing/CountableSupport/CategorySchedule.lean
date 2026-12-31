@@ -1,4 +1,5 @@
 import CategoryReady
+import StemAgreement
 
 /-! A common schedule of internal finite words, independent of every meager set. -/
 namespace InfinitaryCombinatorics.CountableSupport

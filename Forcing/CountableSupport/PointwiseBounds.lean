@@ -1,5 +1,4 @@
-import CheckedIteration
-import CountableBounds
+import PrefixContinuum
 
 /-! Strict pointwise cofinality of checked ground functions. We will use the whole ground function space, so arbitrary initial coordinates must also be covered. -/
 namespace InfinitaryCombinatorics.CountableSupport
@@ -16,9 +15,14 @@ namespace Bounding
 
 variable {ω W D V b p q r s f g h i j x y n k H Y : M.Domain}
 
-variable (M : Structure.{u}) in
+variable (M)
 set_predicate Lt_d / lt_m (f g) in M :=
   ⟪∀ i x y, entry_sat_l(i,x,f) → entry_sat_l(i,y,g) → x ∈ y⟫
+
+set_predicate Window_d / window_m (F i y) in M :=
+  ⟪∀ j g x, (j ∈ i ∨ j = i) → entry_sat_l(j,g,F) → entry_sat_l(i,x,g) → x ∈ y⟫
+
+variable {M}
 
 variable (I : kpair_convention_l.Interpretation M) in
 set_predicate Cofinal_d / cofinal_m (ω W) in M using I :=
@@ -84,10 +88,6 @@ theoremₛ lt_image {N : Structure.{u}} (z : N.Models ZFC)
   obtain ⟨b,_,rfl⟩ := (all ω x).mp (ff.output_mem_of_pairMember ix)
   obtain ⟨c,_,rfl⟩ := (all ω y).mp (fg.output_mem_of_pairMember iy)
   exact (image_member_l e inj all).mpr (lt a b c ((edge _ _ _).mpr ix) ((edge _ _ _).mpr iy))
-
-variable (M : Structure.{u}) in
-set_predicate Window_d / window_m (F i y) in M :=
-  ⟪∀ j g x, (j ∈ i ∨ j = i) → entry_sat_l(j,g,F) → entry_sat_l(i,x,g) → x ∈ y⟫
 
 /-- One old function bounds the ith values of the first i+1 choices.
 The equal-index case matters at the transition to a new prefix. -/

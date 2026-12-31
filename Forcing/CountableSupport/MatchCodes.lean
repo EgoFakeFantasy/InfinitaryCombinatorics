@@ -1,5 +1,5 @@
-import CategoryEquality
-import DenseSpectrum
+import SplittingNumbers
+import CategorySchedule
 
 /-! A strong finite intersection family of trials for cofinal agreement. -/
 namespace InfinitaryCombinatorics.CountableSupport

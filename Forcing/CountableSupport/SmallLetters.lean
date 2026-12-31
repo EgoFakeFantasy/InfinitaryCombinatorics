@@ -1,4 +1,4 @@
-import SmallChecked
+import SmallPullback
 
 /-! Pull the existing Add(ω,ω) reading through the code. Compatible labels agree and every condition leaves arbitrarily late digits free. -/
 namespace InfinitaryCombinatorics.CountableSupport

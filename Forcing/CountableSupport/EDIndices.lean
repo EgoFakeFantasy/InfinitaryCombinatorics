@@ -30,7 +30,7 @@ local_alias "large" => extension_l M zf D V D Ω
 variable {A' B' R' V' C' D' P' Q' S' T' F' G' X' Y' N' : M.Domain}
 local_alias "prod" => M.IsCartesianProduct pairs
 local_alias "fin" => Finite_d pairs
-open FilterZF Stem.Limit
+open FilterZF
 local_alias "mark" => Bounding.Mark_d M
 variable (I₀ : kpair_convention_l.Interpretation M) in
 /-- F may be a proper stock of sequences in a later extension. -/

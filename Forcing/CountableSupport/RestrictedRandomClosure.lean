@@ -1,4 +1,5 @@
 import RestrictedRandomBase
+import PredictionOverlap
 
 /-! Positive finite intersections form a set of the required size, including the empty intersection. -/
 namespace InfinitaryCombinatorics.CountableSupport
@@ -35,7 +36,7 @@ local_alias "mark" => Bounding.Mark_d M
 local_alias "key" => Matrix.Triple_d M
 local_alias "word" => Stem.Sequence pairs
 open Prediction
-open DiagramCodes InternalRelation
+open InternalRelation
 open CantorMass
 variable (I₀ : kpair_convention_l.Interpretation M) in
 set_predicate Generated_d / generated_m (w T B I) in M using I₀ :=

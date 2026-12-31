@@ -57,18 +57,16 @@ theorem split_above (hw : M.IsOmega ω) (pos : Poset_d pairs ω A T S) {v Q w P}
     (child Z hw pos ws sz no (narrow.2 z hz).symm)
   exact KP.mem_irrefl_d kp b (eq ▸ ab)
 
-variable (I : kpair_convention_l.Interpretation M) in
+variable (I : kpair_convention_l.Interpretation M)
 set_predicate Move_d / move_m (ω A N H B C P t k x l) in M using I :=
   ⟪∃ m ∈ ω, x ∈ m ∧ ∃ w ∈ P, fseq_end_sat_l(ω, w, t, m) ∧
     ∃ Q ∈ N, ∃ v, w ⊆ v ∧ Q ⊆ P ∧ preferred_sat_l(ω, A, N, H, B, C, Q, v, l) ∧
       block_sat_l(A, H, B, C, k, x, Q)⟫
 
-variable (I : kpair_convention_l.Interpretation M) in
 set_predicate ReplyAt_d / replyAt_m (ω A N H B C R J x i l) in M using I :=
   ⟪∀ P ∈ N, ∀ t, ∀ k ∈ ω, ticket_sat_l(J, P, t, k, i) → P ⊆ R →
     preferred_sat_l(ω, A, N, H, B, C, P, t, k) → move_sat_l(ω, A, N, H, B, C, P, t, k, x, l)⟫
 
-variable (I : kpair_convention_l.Interpretation M) in
 set_predicate Deadline_d / deadline_m (ω A N H B C R J x y) in M using I :=
   ⟪∀ i ∈ x, ∃ l ∈ y, replyAt_sat_l(ω, A, N, H, B, C, R, J, x, i, l)⟫
 

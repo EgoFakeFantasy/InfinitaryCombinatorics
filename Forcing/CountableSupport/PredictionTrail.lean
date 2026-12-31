@@ -1,4 +1,4 @@
-import PredictionRead
+import PredictionActive
 
 /-! Trace a cofinal relation of conditions into the prefix extension. A single active label can have many ground witnesses. -/
 namespace InfinitaryCombinatorics.CountableSupport

@@ -18,15 +18,16 @@ open YesMetaZFC.SetTheory.Combinatorics
 
 variable {w k P B X Y f g i j n m a b z s t D F H A L E R Q U V N d γ α β T v x y u c e r h l μ δ C : M.Domain}
 
-variable (M : Structure.{u}) in
+variable (M)
 /-- Eventually every window at n ending at f(n) meets Y. -/
 set_predicate Frequent_d / frequent_m (w f Y) in M :=
   ⟪∃ N ∈ w, ∀ n ∈ w, n ∉ N → ∀ b, entry_sat_l(n,b,f) →
     ∃ t ∈ Y, t ∉ n ∧ (t ∈ b ∨ Formula.satisfies_extensionalEq_iff_eq(t,b))⟫
 
-variable (M : Structure.{u}) in
 set_predicate Window_d / window_m (Y n b) in M :=
   ⟪∃ t ∈ Y, t ∉ n ∧ (t ∈ b ∨ Formula.satisfies_extensionalEq_iff_eq(t,b))⟫
+
+variable {M}
 
 private theoremₛ separate (hw : M.IsOmega w) (fn : M.IsSetFunctionFromTo pairs A w w)
     (inc : Ev_incr_d pairs A) (ij : M.mem i j)

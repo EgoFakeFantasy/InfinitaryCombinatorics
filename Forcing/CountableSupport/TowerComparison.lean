@@ -1,4 +1,5 @@
-import TowerGap
+import TowerRequests
+import TowerPaths
 
 /-! Comparisons on products of finite orders after refinement. -/
 namespace InfinitaryCombinatorics.CountableSupport

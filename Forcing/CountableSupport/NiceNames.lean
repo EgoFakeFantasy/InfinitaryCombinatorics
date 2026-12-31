@@ -1,4 +1,6 @@
 import SuborderComplete
+import ConePreservation
+import ConeChoice
 
 /-! A set of small names for subsets of a ground set, internal to arbitrary models. -/
 namespace InfinitaryCombinatorics.CountableSupport

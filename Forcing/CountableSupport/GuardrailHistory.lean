@@ -1,4 +1,6 @@
 import GuardrailSchedule
+import GuardrailAssembly
+import GuardrailGrading
 
 /-! At a partial schedule, use the catalogs for the final length, restricting only their support bounds. -/
 namespace InfinitaryCombinatorics.CountableSupport

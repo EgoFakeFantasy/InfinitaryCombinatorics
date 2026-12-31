@@ -1,4 +1,5 @@
 import HullCounting
+import SubmatrixRules
 
 /-! One step in the construction of a closed hull. -/
 namespace InfinitaryCombinatorics.CountableSupport
@@ -28,15 +29,16 @@ local_alias "small" => extension_l M zf B R B (fun a => M.mem a B ∧ Ω a)
 local_alias "large" => extension_l M zf D V D Ω
 
 variable {A' B' R' V' C' D' P' Q' S' T' F' G' X' Y' N' : M.Domain}
-variable (I : kpair_convention_l.Interpretation M) in
+section
+variable (I : kpair_convention_l.Interpretation M)
 set_predicate Outputs_d / outputs_m (θ F A Y) in M using I :=
   ⟪Formula.satisfies_cardinalLessOrEqual_iff(Y,θ) ∧
     ∀ y, entry_sat_l(A,y,F) → y ∈ Y⟫
 
-variable (I : kpair_convention_l.Interpretation M) in
 set_predicate Grow_d / grow_m (μ F H K) in M using I :=
   ⟪∀ A, A ⊆ H → Formula.satisfies_cardinalLessOrEqual_iff(A,μ) →
     ∀ y, entry_sat_l(A,y,F) → y ∈ K⟫
+end
 
 /-- Extend one stage by all outputs on small subsets. The rule
 may make θ choices per input, even when μ is much smaller. -/

@@ -1,4 +1,4 @@
-import CategoryEquality
+import CategoryMinima
 
 /-! Meager exceptional sets for splitting by a fixed fibre. -/
 namespace InfinitaryCombinatorics.CountableSupport

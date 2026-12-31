@@ -1,4 +1,4 @@
-import MixedLaw
+import MixedAction
 
 /-! Read the scheduled family and the order on the same labels inside the actual prefix extension. -/
 namespace InfinitaryCombinatorics.CountableSupport

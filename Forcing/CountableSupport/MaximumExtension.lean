@@ -1,4 +1,5 @@
-import MaximumReduction
+import DiagramAssertion
+import MaximumTargets
 
 /-! Read all strict inequalities and all ten cardinal values in one extension. -/
 namespace InfinitaryCombinatorics.CountableSupport

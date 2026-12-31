@@ -1,4 +1,4 @@
-import BinaryCone
+import BinaryUniform
 
 namespace InfinitaryCombinatorics.CountableSupport
 
@@ -24,9 +24,14 @@ variable (I : kpair_convention_l.Interpretation M) in
 set_predicate Keeps_d / keeps_m (n p q) in M using I :=
   ⟪q ⊆ p ∧ ∀ t ∈ p, Formula.satisfies_isSequenceOfLength_iff(t,n) → t ∈ q⟫
 
-variable (M : Structure.{u}) in
+variable (M)
 set_predicate Above_d / above_m (s q r) in M :=
   ⟪∀ t ∈ q, s ⊆ t → t ∈ r⟫
+
+set_predicate Tail_d / tail_m (n r x) in M :=
+  ⟪∀ i a, entry_sat_l(i,a,x) → i ∉ n → ∃ u ∈ r, entry_sat_l(i,a,u)⟫
+
+variable {M}
 
 theoremₛ below_level (hw : M.IsOmega ω) (h : perf p) (g : perf q)
     (keep : Keeps_d pairs n p q) (hn : M.mem n ω)
@@ -75,10 +80,6 @@ theoremₛ patch (hw : M.IsOmega ω) (h : perf p) (g : perf r)
   intro x hx lx
   exact (law x).mpr ⟨hx,fun sx =>
     same_height Z hw h.2.1 (tree.1 s (rp s hs)) (tree.1 x hx) ls lx sx ▸ hs⟩
-
-variable (M : Structure.{u}) in
-set_predicate Tail_d / tail_m (n r x) in M :=
-  ⟪∀ i a, entry_sat_l(i,a,x) → i ∉ n → ∃ u ∈ r, entry_sat_l(i,a,u)⟫
 
 /-- Splice the initial word x and the tail of v, copying only digits
 that occur in p. This gives a legal extension even off the selected cone. -/

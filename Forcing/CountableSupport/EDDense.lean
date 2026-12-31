@@ -1,4 +1,4 @@
-import EDCentered
+import EDMerge
 
 /-! One extension both decides a requested digit and installs a requested promise. The actual digit filling is shared with the original ED factor. -/
 namespace InfinitaryCombinatorics.CountableSupport

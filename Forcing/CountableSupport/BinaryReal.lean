@@ -1,5 +1,4 @@
 import BinaryProper
-import MillerBranch
 
 /-! The new real at a Sacks or Silver coordinate. -/
 namespace InfinitaryCombinatorics.CountableSupport

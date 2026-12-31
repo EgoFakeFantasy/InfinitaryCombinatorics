@@ -1,4 +1,5 @@
 import DiagramTransport
+import DiagramRelations
 
 /-! The two Baire relations on graphs of actual total functions. -/
 namespace InfinitaryCombinatorics.CountableSupport

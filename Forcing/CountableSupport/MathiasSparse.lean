@@ -12,28 +12,27 @@ local_alias "kp" => ZF.modelsKP (ZFC.models_zf_l Z)
 
 namespace Mathias
 
-variable (M : Structure.{u}) in
+variable (M)
 set_predicate Gap_d / gap_m (f x y) in M :=
   ⟪x ∈ y ∧ (∀ i ∈ x, ∀ v, entry_sat_l(i, v, f) → v ∈ y)⟫
 
-variable (M : Structure.{u}) in
 set_predicate Jump_d / jump_m (f i x y) in M :=
   ⟪i ∈ y ∧ gap_sat_l(f, x, y)⟫
 
-variable (M : Structure.{u}) in
 set_predicate Rapid_d / rapid_m (f p) in M :=
   ⟪∃ s a, kpair_sat_l(p, s, a) ∧ (∀ x ∈ a, ∀ y ∈ a, x ∈ y → gap_sat_l(f, x, y))⟫
 
-variable {ω A T top f : M.Domain}
-
-variable (M : Structure.{u}) in
 set_predicate InclusiveGap_d / inclusiveGap_m (f x y) in M :=
   ⟪x ∈ y ∧ (∀ i ∈ x, ∀ v, entry_sat_l(i, v, f) → v ∈ y) ∧
     ∀ v, entry_sat_l(x, v, f) → v ∈ y⟫
 
-variable (M : Structure.{u}) in
 set_predicate InclusiveJump_d / inclusiveJump_m (f i x y) in M :=
   ⟪i ∈ y ∧ inclusiveGap_sat_l(f, x, y)⟫
+
+set_predicate TwoPoints_d / twoPoints_m (Y i y) in M :=
+  ⟪y ∈ Y ∧ ∃ x ∈ Y, i ∈ x ∧ x ∈ y⟫
+
+variable {M} {ω A T top f : M.Domain}
 
 /-- Include the current endpoint in the finite bound, so that a decision
 at x can choose a new threshold strictly below every subsequent point. -/
@@ -131,15 +130,11 @@ theorem rapid {G : M.Domain → Prop} (hw : M.IsOmega ω) (pos : Poset_d pairs �
 
 end Mathias
 
-variable (M : Structure.{u}) in
+variable (M) in
 set_predicate Strict_d / strict_m (ω f g) in M :=
   ⟪∃ n ∈ ω, ∀ i ∈ ω, n ∈ i → ∀ x y, entry_sat_l(i, x, f) → entry_sat_l(i, y, g) → x ∈ y⟫
 
 namespace Mathias
-
-variable (M : Structure.{u}) in
-set_predicate TwoPoints_d / twoPoints_m (Y i y) in M :=
-  ⟪y ∈ Y ∧ ∃ x ∈ Y, i ∈ x ∧ x ∈ y⟫
 
 /-- Choose two points above i. The second one eventually strictly
 dominates each old function, since a tail lies in a sparse reservoir. -/

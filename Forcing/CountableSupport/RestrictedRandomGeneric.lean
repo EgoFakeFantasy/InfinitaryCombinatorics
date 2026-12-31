@@ -1,5 +1,5 @@
 import RestrictedRandomOffer
-import EDForcing
+import RestrictedRandomPoint
 
 /-! Read the actual restricted random real in the one-step extension and in later extensions. -/
 namespace InfinitaryCombinatorics.CountableSupport

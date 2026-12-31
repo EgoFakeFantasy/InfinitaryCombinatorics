@@ -36,7 +36,7 @@ local_alias "key" => Matrix.Triple_d M
 local_alias "word" => Stem.Sequence pairs
 open Escape
 local_alias "says" => Escape.Says_d M
-open DiagramCodes InternalRelation
+open InternalRelation
 open CantorMass
 variable (M : Structure.{u}) in
 set_predicate Flat_d / flat_m (P U X n) in M :=

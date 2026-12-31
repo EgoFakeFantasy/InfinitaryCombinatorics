@@ -13,7 +13,7 @@ local_alias "kp" => ZF.modelsKP (ZFC.models_zf_l Z)
 
 
 namespace Guardrail
-open Matrix Submatrix
+open Matrix
 open YesMetaZFC.SetTheory.Internal
 variable {w A B C D E F G H I J K L P Q R S T U V W X Y Z' t r s u v p q x y z a b c d e f g h k l m n i j α β γ δ ν N χ o ω μ θ κ ψ ρ σ τ η ι ε ξ ζ : M.Domain}
 local_alias "card" => M.CardinalLessOrEqual pairs
@@ -30,7 +30,7 @@ local_alias "large" => extension_l M zf D V D Ω
 variable {A' B' R' V' C' D' P' Q' S' T' F' G' X' Y' N' : M.Domain}
 local_alias "prod" => M.IsCartesianProduct pairs
 local_alias "fin" => Finite_d pairs
-open FilterZF Stem.Limit
+open FilterZF
 theoremₛ Extension.display (ext : Extension pairs i j b t P D V B R W) (hw : M.IsOmega w)
     (prev : Display_d pairs w b t P D V) : Display_d pairs w b t P B R := by
   intro x hx
@@ -60,7 +60,7 @@ theoremₛ display_limit (hw : M.IsOmega w)
   exact (sys.stages _ _ _ hd hv).order.trans _ _ _ hq (link.mem _ hr) (link.mem _ hp)
     (link.below q r hq rest) ((link.order _ _ hr hp).mpr rp)
 
-variable (I₀ : kpair_convention_l.Interpretation M) in
+variable (I₀ : kpair_convention_l.Interpretation M)
 set_predicate Rooted_d / rooted_m (w δ X K P) in M using I₀ :=
   ⟪∀ y ∈ X, (∃ H, finite_sat_l(w,H) ∧ ∀ i ∈ δ, ∀ z ∈ P, Letter_d(K,i,y,z) → i ∈ H) ∧
     ∀ i ∈ δ, ∀ z ∈ P, ∀ u ∈ P, Letter_d(K,i,y,z) → Letter_d(K,i,y,u) →
@@ -70,7 +70,6 @@ variable (M : Structure.{u}) in
 set_predicate Starts_d / starts_m (i b t P D V X K) in M :=
   ⟪∀ y ∈ X, ∃ p ∈ D, Covers_d(i,b,t,P,D,V,K,y,p)⟫
 
-variable (I₀ : kpair_convention_l.Interpretation M) in
 set_predicate Prepared_d / prepared_m (w b t P X K F G i) in M using I₀ :=
   ⟪∀ D V, entry_sat_l(i,D,F) → entry_sat_l(i,V,G) →
     Display_d(w,b,t,P,D,V) ∧ Starts_d(i,b,t,P,D,V,X,K)⟫

@@ -1,5 +1,5 @@
 import SplitRequests
-import UniformStart
+import QuotientGeneric
 
 namespace InfinitaryCombinatorics.CountableSupport
 

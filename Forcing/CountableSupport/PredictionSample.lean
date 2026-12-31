@@ -1,4 +1,6 @@
 import PredictionMass
+import PredictionCount
+import PredictionPartition
 
 /-! The multiplicity estimate for finite families of measurable conditions. -/
 namespace InfinitaryCombinatorics.CountableSupport

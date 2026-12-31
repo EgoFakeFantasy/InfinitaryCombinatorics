@@ -1,7 +1,6 @@
 import StemPair
 import AntiHigh
 import FiniteReading
-import Reaping
 
 /-! Lower bounds on 𝔡 and 𝔯 for both natural-stem iterations.
 Cofinality in the conclusion is measured in the extension. -/

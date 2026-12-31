@@ -1,5 +1,4 @@
-import SlalomSize
-import SlalomSentence
+import SlalomTests
 
 /-! Missing letters and projection onto old finite alphabets. -/
 namespace InfinitaryCombinatorics.CountableSupport
@@ -16,9 +15,15 @@ local_alias "kp" => ZF.modelsKP (ZFC.models_zf_l Z)
 namespace Narrow
 variable {w θ U Q O I z d l h g c κ A L B S D V T X Y R E J F K H G i j k m n a b s x y p q r u v f t P W γ δ α : M.Domain}
 
-variable (M : Structure.{u}) in
+variable (M)
 private set_predicate Unused_d / unused_m (a s i x) in M :=
   ⟪(∃ m, entry_sat_l(i,m,a) ∧ x ∈ m) ∧ ¬ entry_sat_l(i,x,s)⟫
+
+private set_predicate Project_d / project_m (a f i y) in M :=
+  ⟪∃ m, entry_sat_l(i,m,a) ∧ y ∈ m ∧ ∀ x ∈ m, entry_sat_l(i,x,f) →
+    Formula.satisfies_extensionalEq_iff_eq(x,y)⟫
+
+variable {M}
 
 /-- Pick a missing letter at every coordinate as long as the width
 is strictly smaller than the alphabet. -/
@@ -53,11 +58,6 @@ theoremₛ outside (hw : M.IsOmega w) (width : Budget_d pairs w h)
   intro i x m ix im
   obtain_dep ⟨k,ik,hx⟩ := ((rel i x).mp (law i x ix)).1
   exact fa.1.2 i k m ik im ▸ hx
-
-variable (M : Structure.{u}) in
-private set_predicate Project_d / project_m (a f i y) in M :=
-  ⟪∃ m, entry_sat_l(i,m,a) ∧ y ∈ m ∧ ∀ x ∈ m, entry_sat_l(i,x,f) →
-    Formula.satisfies_extensionalEq_iff_eq(x,y)⟫
 
 /-- Leave in-alphabet letters unchanged, with arbitrary defaults
 elsewhere. -/

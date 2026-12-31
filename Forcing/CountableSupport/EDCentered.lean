@@ -1,5 +1,4 @@
-import EDHandles
-import CenteredPieces
+import EDMerge
 
 /-! The stem alone gives a countable centered cover independently of the auxiliary colours or the number of side indices. -/
 namespace InfinitaryCombinatorics.CountableSupport

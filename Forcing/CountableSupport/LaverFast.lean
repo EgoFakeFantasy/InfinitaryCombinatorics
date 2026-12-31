@@ -1,5 +1,4 @@
 import LaverCone
-import MathiasSparse
 
 namespace InfinitaryCombinatorics.CountableSupport
 

@@ -14,17 +14,17 @@ namespace RowQuotient
 
 variable {ω Q V H K : M.Domain}
 
-variable (M : Structure.{u}) in
+variable (M)
 set_predicate Step_d / step_m (V H K i p q) in M :=
   ⟪entry_sat_l(q, p, V) ∧ answer_sat_l(H, K, i, q)⟫
 
-variable (M : Structure.{u}) in
 set_predicate Chosen_d / chosen_m (F H i) in M :=
   ⟪∃ j q, Formula.satisfies_isSuccessor_iff(j, i) ∧ entry_sat_l(j, q, F) ∧ entry_sat_l(i, q, H)⟫
 
-variable (M : Structure.{u}) in
 set_predicate Possible_d / possible_m (ω Q V H p X) in M :=
   ⟪∀ n ∈ ω, ∃ q ∈ Q, entry_sat_l(q, p, V) ∧ ∀ i ∈ n, i ∈ X → entry_sat_l(i, q, H)⟫
+
+variable {M}
 
 include Z in
 /-- One predicted real with every initial segment attainable below p.

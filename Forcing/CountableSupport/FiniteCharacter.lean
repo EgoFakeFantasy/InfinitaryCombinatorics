@@ -19,9 +19,14 @@ local_alias "kp" => ZF.modelsKP (ZFC.models_zf_l Z)
 namespace FiniteCharacter
 variable {w D E s γ G p : M.Domain}
 
-variable (M : Structure.{u}) in
+variable (M)
 set_predicate Appears_d / appears_m (s x i) in M :=
   ⟪∃ H, entry_sat_l(i,H,s) ∧ x ∈ H⟫
+
+set_predicate Upper_d / upper_m (E s H) in M :=
+  ⟪H ∈ E ∧ ∀ i A, entry_sat_l(i,A,s) → A ⊆ H⟫
+
+variable {M}
 
 /-- Take a maximum of the finitely many indices selected inside the
 model. In particular, the size of p need not be standard. -/
@@ -58,10 +63,6 @@ theoremₛ capture (hw : M.IsOmega w) (seq : M.IsSequenceOfLength pairs s γ)
   rcases greatest j ((ran j).mpr ⟨x,xj⟩) with ji | rfl
   · exact mono i H j A ih ja ji x xa
   exact seq.2.1.2 _ _ _ ja ih ▸ xa
-
-variable (M : Structure.{u}) in
-set_predicate Upper_d / upper_m (E s H) in M :=
-  ⟪H ∈ E ∧ ∀ i A, entry_sat_l(i,A,s) → A ⊆ H⟫
 
 variable (I : kpair_convention_l.Interpretation M) in
 set_predicate Stage_d / stage_m (E e s H) in M using I :=

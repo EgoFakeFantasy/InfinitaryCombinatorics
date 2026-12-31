@@ -1,4 +1,6 @@
 import GuardrailTrial
+import GuardrailFair
+import GuardrailDisplay
 
 /-! Turn the finite intersection property into cluster points in the actual iterated order. -/
 namespace InfinitaryCombinatorics.CountableSupport

@@ -1,4 +1,4 @@
-import RectangleGeneric
+import VerticalEntry
 
 /-! Checked-coordinate conditions, including the omitted top, form a dense product. -/
 namespace InfinitaryCombinatorics.CountableSupport

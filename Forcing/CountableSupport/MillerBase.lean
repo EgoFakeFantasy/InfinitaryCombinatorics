@@ -11,13 +11,17 @@ local_alias "zf" => ZFC.models_zf_l Z
 local_alias "pairs" => kpair_interpretation_l M (And.left Z) (KP.exists_pair (ZF.modelsKP zf))
 local_alias "kp" => ZF.modelsKP (ZFC.models_zf_l Z)
 
-variable (M : Structure.{u}) in
+variable (M)
 set_predicate MonoSet_d / monoSet_m (Y X) in M :=
   ⟪(∀ x ∈ X, x ∈ Y) ∨ (∀ x ∈ X, ¬ x ∈ Y)⟫
 
-variable (M : Structure.{u}) in
 set_predicate TailSub_d / tailSub_m (ω X Y) in M :=
   ⟪∃ n ∈ ω, ∀ x ∈ X, n ∈ x → x ∈ Y⟫
+
+set_predicate NearPoint_d / nearPoint_m (X f b i z) in M :=
+  ⟪z ∈ X ∧ i ∈ z ∧ (b ∈ i → ∃ a, entry_sat_l(i, a, f) ∧ ¬ a ∈ z)⟫
+
+variable {M}
 
 /- A base of infinite sets closed under common refinements past
 finite bounds. The countable lower bounds are only modulo finite. -/
@@ -62,10 +66,6 @@ theorem PBase_d.common (hw : M.IsOmega ω) (base : PBase_d pairs ω D)
   obtain_dep ⟨n, hn, tail⟩ := lb X ((ran X).mpr ⟨Y, yx⟩)
   exact ⟨n, hn, ((law Y X).mp (pick Y X yx)).imp
     (fun yes x hx nx => yes x (tail x hx nx)) (fun no x hx nx => no x (tail x hx nx))⟩
-
-variable (M : Structure.{u}) in
-set_predicate NearPoint_d / nearPoint_m (X f b i z) in M :=
-  ⟪z ∈ X ∧ i ∈ z ∧ (b ∈ i → ∃ a, entry_sat_l(i, a, f) ∧ ¬ a ∈ z)⟫
 
 /-- A base member homogeneous for the interval cutter leaves arbitrarily
 late gaps. No assumption that the ultrafilter is rapid is needed. -/

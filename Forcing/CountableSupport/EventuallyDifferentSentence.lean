@@ -16,7 +16,7 @@ local_alias "kp" => ZF.modelsKP (ZFC.models_zf_l Z)
 namespace Values
 open EventuallyDifferent
 
-variable (I : kpair_convention_l.Interpretation M) in
+variable (I : kpair_convention_l.Interpretation M)
 set_predicate SmallAvoided_d / smallAvoided_m () bound in M using I :=
   ⟪∃ w k, Formula.satisfies_isOmega_iff(w) ∧ hartogs_sat_l(k,w) ∧
     ∀ X, Formula.satisfies_cardinalLessOrEqual_iff(X,k) →
@@ -24,7 +24,6 @@ set_predicate SmallAvoided_d / smallAvoided_m () bound in M using I :=
 
 noncomputable def smallAvoided : Sentence := ⟨smallAvoided_m,smallAvoided_m_freeClosed⟩
 
-variable (I : kpair_convention_l.Interpretation M) in
 set_predicate EDForced_d / edForced_m () bound in M using I :=
   ⟪∀ ω κ γ b δ F K D V, Formula.satisfies_isOmega_iff(ω) → hartogs_sat_l(κ,ω) →
     hartogs_sat_l(γ,κ) →

@@ -1,4 +1,7 @@
 import SlalomTable
+import RequestDensity
+import BoundPrediction
+import SlalomPrefix
 
 /-! Assembling local answer sets into a single slalom. -/
 namespace InfinitaryCombinatorics.CountableSupport

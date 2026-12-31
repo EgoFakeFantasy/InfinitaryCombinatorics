@@ -1,4 +1,5 @@
 import CantorCharacterization
+import CantorLocal
 
 /-! Internal columns and independent cells of specified dyadic measure. -/
 namespace InfinitaryCombinatorics.CountableSupport

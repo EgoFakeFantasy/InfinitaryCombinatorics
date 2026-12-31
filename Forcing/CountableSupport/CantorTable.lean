@@ -1,4 +1,5 @@
 import CantorAtlas
+import SlalomTests
 
 /-! Turning ground slaloms into thin tables with a fixed ambient product. -/
 namespace InfinitaryCombinatorics.CountableSupport

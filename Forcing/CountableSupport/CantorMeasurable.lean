@@ -1,5 +1,4 @@
 import CantorBook
-import CantorIdeal
 
 /-! Measurable sets of the internal Cantor space via clopen approximations. -/
 namespace InfinitaryCombinatorics.CountableSupport

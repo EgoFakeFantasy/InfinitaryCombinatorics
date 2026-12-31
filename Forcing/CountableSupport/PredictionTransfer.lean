@@ -1,5 +1,5 @@
-import PredictionGood
 import PreliminaryBand
+import GuardrailObstacle
 
 /-! Read two LCU sequences and a small-family bound through the same relational presentation. -/
 namespace InfinitaryCombinatorics.CountableSupport
@@ -31,11 +31,10 @@ local_alias "large" => extension_l M zf D V D Ω
 variable {A' B' R' V' C' D' P' Q' S' T' F' G' X' Y' N' : M.Domain}
 local_alias "prod" => M.IsCartesianProduct pairs
 local_alias "fin" => Finite_d pairs
-open FilterZF Stem.Limit
+open FilterZF
 local_alias "mark" => Bounding.Mark_d M
 local_alias "key" => Matrix.Triple_d M
 local_alias "word" => Stem.Sequence pairs
-open Escape
 local_alias "says" => Escape.Says_d M
 open DiagramCodes InternalRelation
 /-- An internally indexed family in a relational system, with one strict

@@ -1,4 +1,5 @@
 import GuardrailExtract
+import GuardrailPrepared
 
 /-! From the stage tests to Fréchet–Knaster on one dense subset of each prefix. -/
 namespace InfinitaryCombinatorics.CountableSupport

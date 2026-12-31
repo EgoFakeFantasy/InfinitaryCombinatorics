@@ -1,4 +1,5 @@
 import GuardrailCofinal
+import HullClosure
 
 /-! Find a common core with the least possible finite remainder bound. -/
 namespace InfinitaryCombinatorics.CountableSupport

@@ -1,6 +1,5 @@
 import CheckedIteration
 import CHPPoint
-import MillerLimits
 
 namespace InfinitaryCombinatorics.CountableSupport
 

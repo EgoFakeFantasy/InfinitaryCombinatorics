@@ -1,6 +1,6 @@
 import MatchPseudo
-import CategoryAdditivity
 import DenseBounding
+import CategoryEquality
 
 /-! The pseudointersection number bounds category additivity from below. -/
 namespace InfinitaryCombinatorics.CountableSupport

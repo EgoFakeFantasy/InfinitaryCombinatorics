@@ -1,6 +1,4 @@
 import LaverProper
-import MillerBranch
-import RowSeparative
 import SuccessorBasis
 
 namespace InfinitaryCombinatorics.CountableSupport

@@ -14,7 +14,7 @@ namespace Miller
 open YesMetaZFC.SetTheory.Descriptive
 variable {ω A T S : M.Domain}
 
-variable (I : kpair_convention_l.Interpretation M) in
+variable (I : kpair_convention_l.Interpretation M)
 set_predicate ValidFan_d / validFan_m (ω N P t V) in M using I :=
   ⟪coneClosed_sat_l(N, V) ∧ fan_sat_l(ω, P, t, V)⟫
 
@@ -23,7 +23,6 @@ set_predicate Positive_d / positive_m (A H F i) in M :=
   ⟪∃ j V, Formula.satisfies_isSuccessor_iff(j, i) ∧ entry_sat_l(j, V, F) ∧
     ∀ Q ∈ V, mark_sat_l(A, H, i, Q)⟫
 
-variable (I : kpair_convention_l.Interpretation M) in
 set_predicate Predict_d / predict_m (ω A N H P t Y) in M using I :=
   ⟪∀ i ∈ ω, ∀ n ∈ ω, ∃ m ∈ ω, n ∈ m ∧ ∃ w ∈ P, fseq_end_sat_l(ω, w, t, m) ∧
     ∃ Q ∈ N, narrow_sat_l(P, w, Q) ∧

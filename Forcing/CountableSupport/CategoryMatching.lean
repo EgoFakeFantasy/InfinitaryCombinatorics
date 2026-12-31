@@ -1,4 +1,5 @@
 import CategoryBranch
+import CategoryOrder
 
 /-! Bounded families and cofinal agreement give the covering lower bound. -/
 namespace InfinitaryCombinatorics.CountableSupport

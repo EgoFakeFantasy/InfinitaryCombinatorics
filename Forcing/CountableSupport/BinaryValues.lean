@@ -1,7 +1,6 @@
 import BinaryReal
 import BoundSentence
 import FreshRows
-import Density
 import ClassicalModels
 
 /-! Exact simultaneous values 𝔟 = 𝔡 = 𝔰 = ℵ₁ < 𝔠 = ℵ₂ after ω₂ Sacks or Silver stages over CH. -/

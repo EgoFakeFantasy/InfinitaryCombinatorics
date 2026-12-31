@@ -1,4 +1,6 @@
 import SlalomAvoid
+import SlalomSize
+import SlalomImage
 
 /-! Pointwise separation by old reals from the Laver property. -/
 namespace InfinitaryCombinatorics.CountableSupport

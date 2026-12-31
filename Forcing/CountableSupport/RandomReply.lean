@@ -1,5 +1,4 @@
 import CantorFatou
-import FiniteCharacter
 
 /-! The liminf operator on measurable labels of successors in a pruning game. -/
 namespace InfinitaryCombinatorics.CountableSupport

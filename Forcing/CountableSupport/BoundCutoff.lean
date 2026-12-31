@@ -1,6 +1,5 @@
 import BoundQuotient
 import EventualNumbers
-import UnboundedLimit
 
 /-! Decisions of tail bounds in the finite support limit argument. -/
 namespace InfinitaryCombinatorics.CountableSupport
@@ -29,18 +28,18 @@ theoremₛ space_directed (hw : M.IsOmega w) (space : M.IsFunctionSpace pairs N 
   obtain_dep ⟨g,hg,all⟩ := ev_countable_bound_l pairs zf hw space sub count
   exact ⟨g,hg,fun x hx => (Characteristics.eventual Z hw x g).mpr (all x hx)⟩
 
-variable (M : Structure.{u}) in
+variable (M)
 set_predicate Certified_d / certified_m (H G B g k) in M :=
   ⟪∃ p ∈ G, p ∈ B ∧ Bounding.mark_sat_l(H,g,k,p)⟫
 
-variable (M : Structure.{u}) in
 set_predicate Escape_d / escape_m (w X H G B k x) in M :=
   ⟪∀ g ∈ X, certified_sat_l(H,G,B,g,k) → ¬ Values.eventually_sat_l(w,x,g)⟫
 
-variable (M : Structure.{u}) in
 private set_predicate Ceiling_d / ceiling_m (X H G B k i a) in M :=
   ⟪∀ g ∈ X, certified_sat_l(H,G,B,g,k) → k ∈ i → ∀ v, entry_sat_l(i,v,g) →
     (Formula.satisfies_extensionalEq_iff_eq(v,a) ∨ v ∈ a)⟫
+
+variable {M}
 
 /-- At a fixed stage and a fixed cutoff, a coordinatewise bounded
 subfamily cannot be cofinal in an unbounded family. The simultaneous

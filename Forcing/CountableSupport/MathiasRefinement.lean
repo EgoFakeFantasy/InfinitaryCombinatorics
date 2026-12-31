@@ -1,5 +1,5 @@
-import MathiasReal
-import PureLetters
+import YesMetaZFC.SetTheory.CumulativeOmega
+import Mathias
 
 /-! Common refinements of all sub-stems in one Mathias fusion round. -/
 namespace InfinitaryCombinatorics.CountableSupport

@@ -1,4 +1,5 @@
 import MadIndexed
+import SplitRequests
 
 namespace InfinitaryCombinatorics.CountableSupport
 
@@ -14,10 +15,15 @@ namespace Mad
 
 open RowQuotient
 
-variable (M : Structure.{u}) in
+variable (M)
 set_predicate Offered_d / offered_m (D V H u m) in M :=
   ⟪∃ q j, kpair_sat_l(u, q, j) ∧
     ∃ r ∈ D, entry_sat_l(r, q, V) ∧ rowHit_sat_l(H, j, m, r)⟫
+
+set_predicate InLiveCone_d / inLiveCone_m (D V p q) in M :=
+  ⟪q ∈ D ∧ entry_sat_l(q, p, V)⟫
+
+variable {M}
 
 /-- Below every refinement, the possible entries in a row evade any
 internally finite list. The options are in the full order, not merely
@@ -52,10 +58,6 @@ theorem sections (hw : M.IsOmega w) (D H : M.Domain) :
   · exact fun h => ⟨u, pair, h⟩
   rintro ⟨v, code, vr⟩
   exact kpair_unique_l M Z.1 code pair ▸ vr
-
-variable (M : Structure.{u}) in
-set_predicate InLiveCone_d / inLiveCone_m (D V p q) in M :=
-  ⟪q ∈ D ∧ entry_sat_l(q, p, V)⟫
 
 /-- One old member works simultaneously for every relevant condition
 of the countable hull and every row, before choosing a master condition. -/

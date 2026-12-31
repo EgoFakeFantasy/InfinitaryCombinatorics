@@ -1,4 +1,5 @@
 import MatrixExponent
+import MatrixLCU
 
 /-! The simultaneous matching witness gives the lower bound, including singular lengths. -/
 namespace InfinitaryCombinatorics.CountableSupport

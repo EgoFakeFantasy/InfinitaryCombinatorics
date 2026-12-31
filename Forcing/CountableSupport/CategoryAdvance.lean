@@ -1,5 +1,4 @@
 import CategoryBox
-import CountableBounds
 
 /-! Budgets for extending a given word into a given dense row. -/
 namespace InfinitaryCombinatorics.CountableSupport

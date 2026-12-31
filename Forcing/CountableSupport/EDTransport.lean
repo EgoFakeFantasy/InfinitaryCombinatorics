@@ -1,4 +1,4 @@
-import EDLaw
+import EDKit
 
 /-! Transport the invariant to the intermediate model and recover uniform forcing over the actual prefix of an installed stage. -/
 namespace InfinitaryCombinatorics.CountableSupport

@@ -1,6 +1,5 @@
 import OldReals
 import CategoryDifference
-import CategoryExistence
 import SlalomNoCohen
 import LaverProperty
 

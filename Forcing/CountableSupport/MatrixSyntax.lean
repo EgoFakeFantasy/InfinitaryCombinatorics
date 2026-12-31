@@ -53,20 +53,22 @@ set_predicate Step_d / step_m (i b B R A T t W E I) in M :=
   ⟪name_sat_l(B,T) ∧ preCheck_sat_l(B,R,b,A,T) ∧
     ∃ C J, two_step_sat_l(B,R,B,b,A,T,W,C,J) ∧ row_repr_sat_l(i,t,C,J,E,I)⟫
 
+section
+variable (ψ : UnarySchema 4)
 /- One may leave the lower row unchanged at a coordinate. This
 covers both late starts and iterands restricted to an upper cone. -/
-variable (ψ : UnarySchema 4) in
 set_predicate Adjacent_d / adjacent_m (i b B R D V E I X Y) in M using ψ :=
   ⟪(E = B ∧ I = R) ∨
     ∃ A T P S t W U, Step_d(i,b,B,R,A,T,t,W,E,I) ∧ Step_d(i,b,D,V,P,S,t,U,X,Y) ∧
       W ⊆ U ∧ RelTest_d(B,D,V,A,T,P,S)⟫
 
-variable (ψ : UnarySchema 4) in
 set_predicate Along_d / along_m (δ b F G H K) in M using ψ :=
   ⟪∀ i j, j ∈ δ → Formula.satisfies_isSuccessor_iff(j,i) →
     ∀ B R D V E I X Y, entry_sat_l(i,B,F) → entry_sat_l(i,R,G) → entry_sat_l(i,D,H) →
     entry_sat_l(i,V,K) → entry_sat_l(j,E,F) → entry_sat_l(j,I,G) → entry_sat_l(j,X,H) →
     entry_sat_l(j,Y,K) → Complete_d(B,R,D,V) → Adjacent_d(i,b,B,R,D,V,E,I,X,Y)⟫
+end
+
 end
 
 variable (I : kpair_convention_l.Interpretation M) (hE : Extensional M) (k : Bool) in

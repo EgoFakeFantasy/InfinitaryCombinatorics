@@ -1,5 +1,7 @@
 import MatrixPowers
 import ChainResult
+import MatrixCohenLCU
+import MatrixOutcome
 
 /-! The CH instance of the matrix continuum computation and its terminal witnesses. -/
 namespace InfinitaryCombinatorics.CountableSupport

@@ -1,4 +1,3 @@
-import RandomCoding
 import BoundTable
 
 /-! Normalize a monotone reading table by choosing the least still possible answer. -/
@@ -14,7 +13,7 @@ local_alias "kp" => ZF.modelsKP (ZFC.models_zf_l Z)
 
 
 namespace RandomCode
-open CantorMass Bounding
+open Bounding
 variable {w A B C D E F G H I J K L P Q R S T U V W X Y Z' t r s u v p q x y z a b c d e f g h k l m n i j α β γ δ ν : M.Domain}
 local_alias "card" => M.CardinalLessOrEqual pairs
 local_alias "prod" => M.IsCartesianProduct pairs

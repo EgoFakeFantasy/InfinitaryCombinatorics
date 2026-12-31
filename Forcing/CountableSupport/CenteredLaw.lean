@@ -1,6 +1,5 @@
 import CenteredLimit
 import SlalomNoCohen
-import WeakSentence
 
 /-! No random real over the ground after σ-centered forcing, as an object theorem. -/
 namespace InfinitaryCombinatorics.CountableSupport

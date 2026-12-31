@@ -1,4 +1,6 @@
 import PredictionLocal
+import PredictionPrefix
+import PredictionWidthImage
 
 /-! The three prediction alphabets can be chosen simultaneously in the ground. -/
 namespace InfinitaryCombinatorics.CountableSupport

@@ -30,7 +30,7 @@ local_alias "large" => extension_l M zf D V D Ω
 noncomputable def chainBody : Formula 1 2 := ccc_exists_m .newest (.bound 1)
 theorem chainClosed : chainBody.FreeClosed := ccc_exists_m_freeClosed _ _ rfl rfl
 
-variable (M : Structure.{u}) in
+variable (M)
 attribute [local simp] chainClosed in
 set_predicate ChainCheck_d / chainCheck_m (B R b A T) in M
     using (2 : Nat), chainBody, chainClosed satisfies chainCheck_read_l :=
@@ -45,18 +45,18 @@ theoremₛ chainCheck_sat_l (M : Structure.{u}) (hE : Extensional M) {n}
   apply forces_env_l hE chainBody chainClosed
   exact Fin.cases rfl (Fin.cases rfl (fun i => Fin.elim0 i))
 
-variable (M : Structure.{u}) in
 set_predicate Loaded_d / loaded_m (δ b S F G) in M :=
   ⟪∀ i j, j ∈ δ → Formula.satisfies_isSuccessor_iff(j,i) →
     ∀ B R E I A T t, entry_sat_l(i,B,F) → entry_sat_l(i,R,G) →
       entry_sat_l(j,E,F) → entry_sat_l(j,I,G) → Pick_d(S,i,A,T,t) →
       Named_d(B,R,b,A,T,t) ∧ row_next_sat_l(i,B,R,b,A,T,t,E,I)⟫
 
-variable (M : Structure.{u}) in
 set_predicate Chain_d / chain_m (δ b S F G) in M :=
   ⟪∀ i j, j ∈ δ → Formula.satisfies_isSuccessor_iff(j,i) →
     ∀ B R A T t, entry_sat_l(i,B,F) → entry_sat_l(i,R,G) →
       Pick_d(S,i,A,T,t) → chainCheck_sat_l(B,R,b,A,T)⟫
+
+variable {M}
 
 variable (I : kpair_convention_l.Interpretation M) in
 set_predicate AllCCC_d / allCCC_m (w F G) in M using I :=

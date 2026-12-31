@@ -1,4 +1,5 @@
 import RandomFactorLaw
+import RandomSuccess
 
 /-! A uniform prefix name for the factor club and the two maps. -/
 namespace InfinitaryCombinatorics.CountableSupport

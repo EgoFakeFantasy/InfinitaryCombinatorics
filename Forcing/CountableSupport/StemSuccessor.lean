@@ -1,5 +1,4 @@
 import StemPieces
-import FactorAt
 
 /-! The successor step of the internal σ-centered iteration lemma. -/
 namespace InfinitaryCombinatorics.CountableSupport

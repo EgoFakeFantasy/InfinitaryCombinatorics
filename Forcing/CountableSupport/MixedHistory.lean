@@ -1,4 +1,4 @@
-import MixedContinuation
+import MixedRecipe
 
 /-! Transport the recursion decisions to their actual prefix rows by uniqueness of the terminal row. -/
 namespace InfinitaryCombinatorics.CountableSupport

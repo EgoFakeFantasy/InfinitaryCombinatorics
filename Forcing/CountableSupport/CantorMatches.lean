@@ -1,4 +1,4 @@
-import CantorMiddle
+import CantorLocal
 
 /-! Prefix coding for the two cross inequalities in Cichoń's diagram. -/
 namespace InfinitaryCombinatorics.CountableSupport

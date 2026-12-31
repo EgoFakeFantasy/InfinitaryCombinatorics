@@ -1,7 +1,6 @@
-import SmallOffer
-import LocalizationChain
-import NaturalGeneric
-import EDForcing
+import YesMetaZFC.SetTheory.Card.FiniteFamilySpace
+import StemChain
+import HullCounting
 
 /-! Both small stem factors use the original stem forcing. Restricting the range of promises controls their cardinality independently of the continuum. -/
 namespace InfinitaryCombinatorics.CountableSupport
@@ -33,11 +32,11 @@ local_alias "large" => extension_l M zf D V D Ω
 variable {A' B' R' V' C' D' P' Q' S' T' F' G' X' Y' N' : M.Domain}
 local_alias "prod" => M.IsCartesianProduct pairs
 local_alias "fin" => Finite_d pairs
-open FilterZF Stem.Limit
+open FilterZF
 local_alias "mark" => Bounding.Mark_d M
 local_alias "key" => Matrix.Triple_d M
 local_alias "word" => Stem.Sequence pairs
-open CantorMass Stem Localization
+open Stem Localization
 variable {φ χ₀ : BinarySchema 1}
 variable (M : Structure.{u}) in
 /-- Restrict the promises to R. Stems and the order comparison are unchanged. -/

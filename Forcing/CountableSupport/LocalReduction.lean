@@ -1,4 +1,5 @@
 import LocalDigits
+import WidthMaps
 
 /-! The localization Galois–Tukey reduction for arbitrary divergent widths. -/
 namespace InfinitaryCombinatorics.CountableSupport

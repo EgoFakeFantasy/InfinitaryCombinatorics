@@ -1,4 +1,5 @@
 import MatrixReadings
+import StemAgreement
 
 /-! From coordinate genericity to simultaneous agreement with every real in a lower row. -/
 namespace InfinitaryCombinatorics.CountableSupport

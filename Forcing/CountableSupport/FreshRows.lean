@@ -1,4 +1,3 @@
-import DominatingRows
 import PrefixContinuum
 
 /-! A continuum lower bound for iterations that add reals without adding dominating functions. -/

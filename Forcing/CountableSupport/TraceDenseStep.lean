@@ -1,5 +1,6 @@
 import TraceRow
 import TraceGuideFusion
+import TraceNames
 
 namespace InfinitaryCombinatorics.CountableSupport
 

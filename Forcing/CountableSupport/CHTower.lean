@@ -12,20 +12,18 @@ local_alias "kp" => ZF.modelsKP (ZFC.models_zf_l Z)
 
 namespace PPoint
 
-variable (M : Structure.{u}) in
+variable (M)
 set_predicate MeetsReal_d / meetsReal_m (ω E F i X) in M :=
   ⟪infiniteReal_sat_l(ω, X) ∧ (∀ Y, entry_sat_l(i, Y, E) → monoSet_sat_l(Y, X)) ∧
     ∀ j ∈ i, ∀ Y, entry_sat_l(j, Y, F) → tailSub_sat_l(ω, X, Y)⟫
 
-variable (M : Structure.{u}) in
 set_predicate TowerAt_d / towerAt_m (ω E F i) in M :=
   ⟪∀ X, entry_sat_l(i, X, F) → meetsReal_sat_l(ω, E, F, i, X)⟫
 
-variable (I : kpair_convention_l.Interpretation M) in
+variable {M} (I : kpair_convention_l.Interpretation M)
 set_predicate Request_d / request_m (ω κ E H X) in M using I :=
   ⟪∀ i ∈ κ, Formula.satisfies_isDomain_iff(i, H) → meetsReal_sat_l(ω, E, H, i, X)⟫
 
-variable (I : kpair_convention_l.Interpretation M) in
 set_predicate Extend_d / extend_m (ω κ E P H X) in M using I :=
   ⟪(∃ Y ∈ P, request_sat_l(ω, κ, E, H, Y)) → request_sat_l(ω, κ, E, H, X)⟫
 

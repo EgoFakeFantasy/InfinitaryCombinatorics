@@ -1,5 +1,6 @@
 import MathiasCapture
 import SlalomSentence
+import WeakIteration
 
 /-! Object-theory Laver property of Mathias iterations. -/
 namespace InfinitaryCombinatorics.CountableSupport

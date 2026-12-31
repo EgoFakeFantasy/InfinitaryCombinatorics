@@ -1,4 +1,4 @@
-import BinaryReal
+import CanonicalNames
 
 /-! The parity of each initial segment of a Silver word. -/
 namespace InfinitaryCombinatorics.CountableSupport
@@ -13,7 +13,7 @@ local_alias "kp" => ZF.modelsKP (ZFC.models_zf_l Z)
 
 
 namespace Silver
-open BinaryTree YesMetaZFC.SetTheory.Descriptive
+open YesMetaZFC.SetTheory.Descriptive
 variable {w A T B S p q r x y t s v u n a b i k m f g H D E J X Y L j z P F Q C W κ γ δ α : M.Domain}
 local_alias "poset" => BinaryTree.Order pairs w B S A T true
 

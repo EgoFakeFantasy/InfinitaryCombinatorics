@@ -1,5 +1,4 @@
 import GuardrailInstall
-import SubmatrixChoiceName
 
 /-! Conjoin any formula about a proposed iterand with all preservation requirements before using the maximum principle. -/
 namespace InfinitaryCombinatorics.CountableSupport

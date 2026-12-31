@@ -1,7 +1,5 @@
-import PredictionFamily
-import CantorIntersection
-import SmallStage
 import RandomTests
+import CantorAlgebra
 
 /-! Tail avoidance retains a positive part of every positive condition. -/
 namespace InfinitaryCombinatorics.CountableSupport
@@ -16,7 +14,6 @@ local_alias "kp" => ZF.modelsKP (ZFC.models_zf_l Z)
 
 
 namespace Guardrail.Random
-open Matrix Submatrix
 open YesMetaZFC.SetTheory.Internal
 variable {w A B C D E F G H I J K L P Q R S T U V W X Y Z' t r s u v p q x y z a b c d e f g h k l m n i j α β γ δ ν N χ o ω μ θ κ ψ ρ σ τ η ι ε ξ ζ : M.Domain}
 local_alias "card" => M.CardinalLessOrEqual pairs
@@ -33,12 +30,10 @@ local_alias "large" => extension_l M zf D V D Ω
 variable {A' B' R' V' C' D' P' Q' S' T' F' G' X' Y' N' : M.Domain}
 local_alias "prod" => M.IsCartesianProduct pairs
 local_alias "fin" => Finite_d pairs
-open FilterZF Stem.Limit
+open FilterZF
 local_alias "mark" => Bounding.Mark_d M
 local_alias "key" => Matrix.Triple_d M
 local_alias "word" => Stem.Sequence pairs
-open Prediction
-open DiagramCodes InternalRelation
 open CantorMass
 variable (I₀ : kpair_convention_l.Interpretation M) in
 /-- The complement of the open tail of one geometric null code. -/

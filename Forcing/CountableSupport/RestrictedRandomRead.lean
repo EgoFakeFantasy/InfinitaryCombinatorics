@@ -1,4 +1,4 @@
-import RestrictedRandomDense
+import RestrictedRandomOrder
 
 /-! The two dense requirements are met over the prefix model. -/
 namespace InfinitaryCombinatorics.CountableSupport

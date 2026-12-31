@@ -1,4 +1,4 @@
-import MadBlockImage
+import MadBlockTest
 
 /-! A countable-support code for uniform gaps. -/
 namespace InfinitaryCombinatorics.CountableSupport

@@ -20,11 +20,17 @@ local_alias "fin" => Finite_d pairs w
 local_alias "pow" => M.IsPowerSetOf
 local_alias "ent" => Entry_d M
 
-variable (J : kpair_convention_l.Interpretation M) in
+section
+variable (J : kpair_convention_l.Interpretation M)
 set_predicate Allows_d / allows_m (h i m) in M using J :=
   ⟪∃ j k D A E, Formula.satisfies_isSuccessor_iff(j,i) ∧ entry_sat_l(i,k,h) ∧
     Formula.satisfies_isPowerSet_iff(D,j) ∧ Formula.satisfies_isCartesianProduct_iff(A,k,D) ∧
     Formula.satisfies_isPowerSet_iff(E,m) ∧ Formula.satisfies_cardinalLessOrEqual_iff(A,E)⟫
+
+set_predicate Encode_d / encode_m (w P f E X g) in M using J :=
+  ⟪∃ F, test_sat_l(w,P,f,F) ∧ infinitely_sat_l(w,F,X) ∧
+    ∀ i C, entry_sat_l(i,C,F) → ∀ a, entry_sat_l(C,a,E) → entry_sat_l(i,a,g)⟫
+end
 
 /-- Reserve enough bits at each position to pay for every entry in
 the row. In particular a row of width zero costs nothing. -/
@@ -64,11 +70,6 @@ theoremₛ pay_row (hw : M.IsOmega w) (hj : M.mem j w) (s : M.SuccessorOf j i)
     (small_words Z hw hj d) size ?_ cover⟩
   intro C hc
   exact reduce Z (cost_at Z (tiny C hc) e) je (fun _ x => x)
-
-variable (J : kpair_convention_l.Interpretation M) in
-set_predicate Encode_d / encode_m (w P f E X g) in M using J :=
-  ⟪∃ F, test_sat_l(w,P,f,F) ∧ infinitely_sat_l(w,F,X) ∧
-    ∀ i C, entry_sat_l(i,C,F) → ∀ a, entry_sat_l(C,a,E) → entry_sat_l(i,a,g)⟫
 
 theoremₛ encode (hw : M.IsOmega w) (power : pow P w) (book' : Book_d M w P B)
     (names : M.IsSetInjectionFromTo pairs E B w) (ff : M.IsSetFunctionFromTo pairs f w w)

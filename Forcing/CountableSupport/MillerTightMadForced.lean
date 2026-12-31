@@ -1,4 +1,5 @@
 import MillerTightMad
+import MadIdealTrace
 
 namespace InfinitaryCombinatorics.CountableSupport
 

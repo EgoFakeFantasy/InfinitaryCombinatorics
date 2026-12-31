@@ -1,4 +1,5 @@
 import AntiPromise
+import StemPair
 
 /-! Each anti-localization factor eventually avoids all functions of
 its own prefix, including functions added at earlier stages. -/

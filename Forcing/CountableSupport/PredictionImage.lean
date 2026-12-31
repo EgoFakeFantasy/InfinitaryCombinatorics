@@ -1,4 +1,5 @@
-import PredictionCompact
+import PredictionValue
+import PredictionMatch
 
 /-! Exact transport of the two matching alphabets under a full membership embedding. -/
 namespace InfinitaryCombinatorics.CountableSupport
@@ -36,7 +37,7 @@ local_alias "key" => Matrix.Triple_d M
 local_alias "word" => Stem.Sequence pairs
 open Escape
 local_alias "says" => Escape.Says_d M
-open DiagramCodes InternalRelation
+open InternalRelation
 variable {K₀ : Structure.{u}} (C₀ : K₀.Models ZFC)
     (e₀ : M.Domain → K₀.Domain) (inj : Function.Injective e₀)
     (full : ∀ a y, K₀.mem y (e₀ a) ↔ ∃ t, M.mem t a ∧ e₀ t = y)

@@ -1,5 +1,4 @@
 import BoundTable
-import CountableBounds
 
 /-! Fréchet-linked pieces and common bounds for possible values of names. -/
 namespace InfinitaryCombinatorics.CountableSupport

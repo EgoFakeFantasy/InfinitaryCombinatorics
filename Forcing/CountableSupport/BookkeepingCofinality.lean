@@ -1,4 +1,5 @@
 import BookkeepingLength
+import HullTargets
 
 /-! Projection to block numbers rules out a short cofinal sequence. The extra terminal column costs no additional cardinality. -/
 namespace InfinitaryCombinatorics.CountableSupport

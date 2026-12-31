@@ -12,15 +12,14 @@ local_alias "kp" => ZF.modelsKP (ZFC.models_zf_l Z)
 
 namespace RowQuotient
 
-variable (M : Structure.{u}) in
+variable (M)
 set_predicate InitialBits_d / initialBits_m (V H p X k r) in M :=
   ⟪entry_sat_l(r, p, V) ∧ ∀ i ∈ k, i ∈ X → entry_sat_l(i, r, H)⟫
 
-variable (M : Structure.{u}) in
 set_predicate Undecided_d / undecided_m (ω A Y) in M :=
   ⟪Y ⊆ ω ∧ ∀ X ∈ A, ¬ monoSet_sat_l(Y, X)⟫
 
-variable {ω A b δ F T γ D V H K p α : M.Domain}
+variable {M} {ω A b δ F T γ D V H K p α : M.Domain}
 
 theorem initial_graph (ω D V H p X : M.Domain) :
     ∃ E C, M.IsSetFunctionFromTo pairs E ω C ∧

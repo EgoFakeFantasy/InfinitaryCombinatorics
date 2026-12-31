@@ -37,7 +37,7 @@ local_alias "key" => Matrix.Triple_d M
 local_alias "word" => Stem.Sequence pairs
 open Escape
 local_alias "says" => Escape.Says_d M
-open DiagramCodes InternalRelation
+open InternalRelation
 theoremₛ image_widths {K₀ : Structure.{u}} (C₀ : K₀.Models ZFC)
     (e₀ : M.Domain → K₀.Domain) (inj : Function.Injective e₀)
     (full : ∀ a y, K₀.mem y (e₀ a) ↔ ∃ t, M.mem t a ∧ e₀ t = y)

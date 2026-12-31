@@ -16,25 +16,25 @@ namespace Mad
 /- A row is positive for the generated ideal exactly when every tail has
 a point outside the union of each internally finite subfamily. Use an
 injection into a member of the model's ω, not external finiteness. -/
-variable (I : kpair_convention_l.Interpretation M) in
+variable (I : kpair_convention_l.Interpretation M)
 set_predicate PositiveRows_d / positiveRows_m (w A R) in M using I :=
   ⟪∀ j ∈ w, ∀ i ∈ w, ∀ k ∈ w, ∀ L, L ⊆ A →
     Formula.satisfies_cardinalLessOrEqual_iff(L, k) →
     ∃ m ∈ w, i ∈ m ∧ entry_sat_l(j, m, R) ∧ ∀ a ∈ L, ¬ m ∈ a⟫
 
-variable (M : Structure.{u}) in
+variable (M)
 set_predicate HitsRows_d / hitsRows_m (w R a) in M :=
   ⟪∀ j ∈ w, ∀ i ∈ w, ∃ m ∈ w, i ∈ m ∧ m ∈ a ∧ entry_sat_l(j, m, R)⟫
 
-/- The witness is one member of A, not just one element of the ideal.
-We use the name OneHit for this particular convention. -/
-variable (I : kpair_convention_l.Interpretation M) in
-set_predicate OneHit_d / oneHit_m (w A) in M using I :=
-  ⟪∀ R, positiveRows_sat_l(w, A, R) → ∃ a ∈ A, hitsRows_sat_l(w, R, a)⟫
-
-variable (M : Structure.{u}) in
 set_predicate FiniteCut_d / finiteCut_m (X L e i t) in M :=
   ⟪∀ a ∈ L, entry_sat_l(a, i, e) → ∀ m ∈ X, m ∈ a → ¬ t ∈ m⟫
+
+variable {M}
+
+/- The witness is one member of A, not just one element of the ideal.
+We use the name OneHit for this particular convention. -/
+set_predicate OneHit_d / oneHit_m (w A) in M using I :=
+  ⟪∀ R, positiveRows_sat_l(w, A, R) → ∃ a ∈ A, hitsRows_sat_l(w, R, a)⟫
 
 variable {w A X L k : M.Domain}
 

@@ -12,17 +12,18 @@ local_alias "kp" => ZF.modelsKP (ZFC.models_zf_l Z)
 
 namespace RowQuotient
 
-variable (M : Structure.{u}) in
+variable (M)
 set_predicate FitPack_d / fitPack_m (t G W) in M :=
   ⟪∃ a ω F, triple_sat_l(t, a, ω, F) ∧
     ∃ A B C S D V H J p, context_sat_l(a, A, B, C, S, D, V, H, J, p) ∧
       fit_sat_l(ω, A, B, C, S, D, V, H, J, p, F, G, W)⟫
 
-variable (M : Structure.{u}) in
 set_predicate AnswerPack_d / answerPack_m (t G z) in M :=
   ⟪∃ a r, kpair_sat_l(t, a, r) ∧ ∃ W n L, triple_sat_l(r, W, n, L) ∧
     ∃ A B C S D V H J p, context_sat_l(a, A, B, C, S, D, V, H, J, p) ∧
       answerAt_sat_l(A, B, C, S, D, V, H, J, p, G, W, n, L, z)⟫
+
+variable {M}
 
 noncomputable def fitSchema : UnarySchema 2 := { code := closedₛ fitPack_m (.bound 2) (.bound 1) .newest }
 

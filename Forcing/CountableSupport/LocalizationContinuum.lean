@@ -15,7 +15,7 @@ local_alias "kp" => ZF.modelsKP (ZFC.models_zf_l Z)
 
 namespace Localization
 
-variable (I : kpair_convention_l.Interpretation M) in
+variable (I : kpair_convention_l.Interpretation M)
 set_predicate CapturesSmall_d / capturesSmall_m (w c) in M using I :=
   ⟪∀ μ ∈ c, ∀ X, Formula.satisfies_cardinalLessOrEqual_iff(X,μ) →
     (∀ f ∈ X, Formula.satisfies_isFunctionFromTo_iff(f,w,w)) →
@@ -69,7 +69,6 @@ theoremₛ captures {cf} (hw : M.IsOmega ω) (it : iter)
   obtain ⟨y,rfl⟩ := old x hx
   exact all y (reflect_graph h.zfc ez j h.injective h.full (family _ hx))
 
-variable (I : kpair_convention_l.Interpretation M) in
 set_predicate Terminal_d / terminal_m () bound in M using I :=
   ⟪∃ w k c P, Values.baseValues_sat_l(w,k,c,P) ∧ Values.unbLeast_sat_l(w,c) ∧
     Values.domLeast_sat_l(w,c) ∧ capturesSmall_sat_l(w,c)⟫

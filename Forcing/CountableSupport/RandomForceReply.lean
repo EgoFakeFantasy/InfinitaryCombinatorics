@@ -1,5 +1,5 @@
 import RandomReplyName
-import TraceExtension
+import RandomToolName
 
 /-! Forcing the factor answer under the given prefix master. -/
 namespace InfinitaryCombinatorics.CountableSupport

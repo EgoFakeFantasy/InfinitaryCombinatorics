@@ -1,5 +1,4 @@
 import LocalBlocks
-import PointwiseBounds
 
 /-! Internal widths for the Laver property. Neither the rate of growth nor the size of the first block is assumed standard. -/
 namespace InfinitaryCombinatorics.CountableSupport

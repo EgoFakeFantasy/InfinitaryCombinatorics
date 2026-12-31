@@ -1,4 +1,6 @@
 import LaverSlowFusion
+import PureCover
+import PureWindows
 
 /-! The Laver property for arbitrary internally bounded name tables. -/
 namespace InfinitaryCombinatorics.CountableSupport

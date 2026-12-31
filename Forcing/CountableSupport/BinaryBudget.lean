@@ -1,5 +1,5 @@
-import SlalomSentence
-import BinaryProper
+import BinaryFront
+import SlalomCodes
 
 /-! A budget for the next protected level of a binary perfect tree. The thresholds are chosen internally and need not increase. -/
 namespace InfinitaryCombinatorics.CountableSupport

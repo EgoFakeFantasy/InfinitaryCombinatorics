@@ -34,11 +34,10 @@ open FilterZF Stem.Limit
 local_alias "mark" => Bounding.Mark_d M
 local_alias "key" => Matrix.Triple_d M
 local_alias "word" => Stem.Sequence pairs
-variable (I₀ : kpair_convention_l.Interpretation M) in
+variable (I₀ : kpair_convention_l.Interpretation M)
 set_predicate Unbounded_d / unbounded_m (w κ) in M using I₀ :=
   ⟪∃ f, Escapes_d(w,κ,f)⟫
 
-variable (I₀ : kpair_convention_l.Interpretation M) in
 set_predicate BlockLaw_d / blockLaw_m () in M using I₀ :=
   ⟪∀ w b t P Y A H W E T Q B δ F G S, Formula.satisfies_isOmega_iff(w) →
     Fixed_d(w,b,δ,P,Y,A,H,W,E,T,Q,B) →

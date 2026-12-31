@@ -1,4 +1,4 @@
-import TraceNames
+import RowQuotient
 
 namespace InfinitaryCombinatorics.CountableSupport
 

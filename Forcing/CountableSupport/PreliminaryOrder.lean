@@ -1,4 +1,4 @@
-import DiagramSuborder
+import HullOrders
 
 /-! Inclusion on the old small subfamilies of a stock of names. -/
 namespace InfinitaryCombinatorics.CountableSupport

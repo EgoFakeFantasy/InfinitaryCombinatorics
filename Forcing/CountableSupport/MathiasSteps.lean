@@ -16,31 +16,28 @@ local_alias "kp" => ZF.modelsKP (ZFC.models_zf_l Z)
 
 namespace Mathias
 
-variable (M : Structure.{u}) in
+variable (M)
 set_predicate Lists_d / lists_m (f t) in M :=
   ⟪∀ x, x ∈ t ↔ ∃ i, entry_sat_l(i, x, f)⟫
 
-variable (M : Structure.{u}) in
 set_predicate Thin_d / thin_m (p q) in M :=
   ⟪∃ s a t c, kpair_sat_l(p, s, a) ∧ kpair_sat_l(q, t, c) ∧ c ⊆ a⟫
 
-variable (M : Structure.{u}) in
 set_predicate Hit_d / hit_m (D q d) in M :=
   ⟪d ∈ D ∧ ∃ t b c, kpair_sat_l(q, t, b) ∧ kpair_sat_l(d, t, c) ∧ b ⊆ c⟫
 
-variable (M : Structure.{u}) in
 set_predicate Reply_d / reply_m (A f p D q) in M :=
   ⟪q ∈ A ∧ thin_sat_l(p, q) ∧ (∃ t b, kpair_sat_l(q, t, b) ∧ lists_sat_l(f, t)) ∧
     ∃ d, hit_sat_l(D, q, d)⟫
 
-variable (M : Structure.{u}) in
 set_predicate Step_d / step_m (A J i p q) in M :=
   ⟪thin_sat_l(p, q) ∧ ∀ k f D, entry_sat_l(k, i, J) → kpair_sat_l(k, f, D) →
     (∃ y, reply_sat_l(A, f, p, D, y)) → reply_sat_l(A, f, p, D, q)⟫
 
-variable (M : Structure.{u}) in
 set_predicate Codes_d / codes_m (ω S t) in M :=
   ⟪t ⊆ ω → (∃ f ∈ S, lists_sat_l(f, t))⟫
+
+variable {M}
 
 /-- Internally finite stems are covered by the countable label space.
 Repetitions in a list are harmless. -/

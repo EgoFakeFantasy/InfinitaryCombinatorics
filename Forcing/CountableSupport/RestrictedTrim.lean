@@ -1,4 +1,5 @@
 import RestrictedStem
+import NaturalFill
 
 /-! Intersecting a finite side condition with the prescribed stock reflects compatibility. No completeness of the inclusion is needed. -/
 namespace InfinitaryCombinatorics.CountableSupport
@@ -30,11 +31,11 @@ local_alias "large" => extension_l M zf D V D Ω
 variable {A' B' R' V' C' D' P' Q' S' T' F' G' X' Y' N' : M.Domain}
 local_alias "prod" => M.IsCartesianProduct pairs
 local_alias "fin" => Finite_d pairs
-open FilterZF Stem.Limit
+open FilterZF
 local_alias "mark" => Bounding.Mark_d M
 local_alias "key" => Matrix.Triple_d M
 local_alias "word" => Stem.Sequence pairs
-open CantorMass Stem Localization
+open Stem Localization
 variable {φ χ₀ : BinarySchema 1}
 def Hereditary (M : Structure.{u}) (φ : BinarySchema 1) (w : M.Domain) :=
   ∀ s F H, Admits (M := M) φ w s F → M.MemberSubset H F → Admits (M := M) φ w s H

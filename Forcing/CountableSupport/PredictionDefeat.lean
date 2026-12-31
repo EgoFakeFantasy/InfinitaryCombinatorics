@@ -1,4 +1,4 @@
-import PredictionLaw
+import PredictionRead
 
 /-! A single internal choice of covering responses defeats a cofinal family. -/
 namespace InfinitaryCombinatorics.CountableSupport

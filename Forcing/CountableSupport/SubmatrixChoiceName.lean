@@ -1,4 +1,4 @@
-import SubmatrixSentence
+import MatrixSuborder
 
 /-! Use the maximum principle over arbitrary partial orders with top. -/
 namespace InfinitaryCombinatorics.CountableSupport

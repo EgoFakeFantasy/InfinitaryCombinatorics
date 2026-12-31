@@ -1,4 +1,5 @@
 import PreliminaryForcing
+import DiagramSuborder
 
 /-! The four lower bounds and eight LCU families needed from a preliminary iteration. -/
 namespace InfinitaryCombinatorics.CountableSupport

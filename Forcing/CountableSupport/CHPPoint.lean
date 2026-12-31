@@ -13,15 +13,14 @@ local_alias "kp" => ZF.modelsKP (ZFC.models_zf_l Z)
 
 namespace PPoint
 
-variable (M : Structure.{u}) in
+variable (M)
 set_predicate Witness_d / witness_m (ω F X i) in M :=
   ⟪∃ Y, entry_sat_l(i, Y, F) ∧ tailSub_sat_l(ω, Y, X)⟫
 
-variable (M : Structure.{u}) in
 set_predicate Generated_d / generated_m (ω F X) in M :=
   ⟪∃ i, witness_sat_l(ω, F, X, i)⟫
 
-variable {ω κ P D : M.Domain}
+variable {M} {ω κ P D : M.Domain}
 
 /-- A countable list of members is refined by a single level of the
 tower. Regularity bounds the chosen indices strictly below ω₁. -/

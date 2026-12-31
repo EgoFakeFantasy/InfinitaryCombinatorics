@@ -10,12 +10,16 @@ local_alias "zf" => ZFC.models_zf_l Z
 local_alias "pairs" => kpair_interpretation_l M (And.left Z) (KP.exists_pair (ZF.modelsKP zf))
 local_alias "kp" => ZF.modelsKP (ZFC.models_zf_l Z)
 
-variable (M : Structure.{u}) in
+variable (M)
 set_predicate ReapingFamily / reapingFamily_m (w A) in M :=
   ⟪(∀ Y ∈ A, infiniteReal_sat_l(w, Y)) ∧
     ∀ X, X ⊆ w → ∃ Y ∈ A, ¬ split_sat_l(w, Y, X)⟫
 
-variable {w ν : M.Domain}
+set_predicate ReapStage_d / reapStage_m (w F C G a Y) in M :=
+  ⟪infiniteReal_sat_l(w, Y) ∧ ∀ X, X ⊆ w → atStage_sat_l(w, F, C, G, X, a) →
+    ¬ split_sat_l(w, Y, X)⟫
+
+variable {M} {w ν : M.Domain}
 
 /-- The later-point selectors of a reaping family form an unbounded
 family of at most the same size. Compose a proposed non-strict bound
@@ -69,11 +73,6 @@ theorem reaping_lower (hw : M.IsOmega w) (ord : M.IsOrdinal ν)
   obtain_dep ⟨g, hg, bound⟩ := lower μ B lt small all
   obtain_dep ⟨f, hf, no⟩ := unb g hg
   exact no (Strict_d.le (bound f hf))
-
-variable (M : Structure.{u}) in
-set_predicate ReapStage_d / reapStage_m (w F C G a Y) in M :=
-  ⟪infiniteReal_sat_l(w, Y) ∧ ∀ X, X ⊆ w → atStage_sat_l(w, F, C, G, X, a) →
-    ¬ split_sat_l(w, Y, X)⟫
 
 /-- One unsplit real for each member of a cofinal set suffices. All
 choices are made inside the final model, including the cofinal set. -/

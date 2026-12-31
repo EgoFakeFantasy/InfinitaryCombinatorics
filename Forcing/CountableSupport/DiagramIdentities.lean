@@ -1,4 +1,6 @@
 import DiagramLayout
+import CategoryEquality
+import DiagramAvoidance
 
 /-! Read the four pairs as the ten classical invariants. -/
 namespace InfinitaryCombinatorics.CountableSupport

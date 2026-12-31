@@ -12,11 +12,10 @@ local_alias "kp" => ZF.modelsKP (ZFC.models_zf_l Z)
 
 namespace RowQuotient
 
-variable (M : Structure.{u}) in
+variable (M)
 set_predicate Request_d / request_m (B D V H p G L) in M :=
   ⟪∃ q ∈ D, accepted_sat_l(B, V, G, q) ∧ covers_sat_l(V, H, p, L, q)⟫
 
-variable (M : Structure.{u}) in
 set_predicate AnswerAt_d / answerAt_m (A B C S D V H J p G W n L z) in M :=
   ⟪∃ q ∈ D, ∃ u ∈ C, kpair_sat_l(z, q, u) ∧
     accepted_sat_l(B, V, G, q) ∧ covers_sat_l(V, H, p, L, q) ∧
@@ -25,13 +24,12 @@ set_predicate AnswerAt_d / answerAt_m (A B C S D V H J p G W n L z) in M :=
     ∃ Y ∈ A, (∀ i ∈ W, ¬ i ∈ n → i ∈ Y) ∧
     ∃ t ∈ C, entry_sat_l(u, t, S) ∧ ∃ y, kpair_sat_l(y, q, Y) ∧ entry_sat_l(y, t, J)⟫
 
-variable (M : Structure.{u}) in
 set_predicate Fit_d / fit_m (ω A B C S D V H J p F G W) in M :=
   ⟪W ∈ A ∧ ∀ k ∈ ω, ∃ n ∈ ω, k ∈ n ∧ ∀ L ∈ F, L ⊆ n →
     request_sat_l(B, D, V, H, p, G, L) →
       ∃ z, answerAt_sat_l(A, B, C, S, D, V, H, J, p, G, W, n, L, z)⟫
 
-variable {ω A B C S D V H J p F G Q T P : M.Domain}
+variable {M} {ω A B C S D V H J p F G Q T P : M.Domain}
 
 /-- Diagonalize once, retaining all attainable requests at every
 successful length, before knowing the ground diagonal member. -/

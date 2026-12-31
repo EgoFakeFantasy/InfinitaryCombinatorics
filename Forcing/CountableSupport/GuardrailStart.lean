@@ -1,4 +1,5 @@
 import GuardrailDisplay
+import GuardrailFair
 
 /-! Assemble the root limit as a genuine condition before meeting any dense sets. -/
 namespace InfinitaryCombinatorics.CountableSupport

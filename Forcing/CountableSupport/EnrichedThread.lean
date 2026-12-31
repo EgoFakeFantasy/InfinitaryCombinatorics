@@ -1,5 +1,4 @@
 import RequestRecursion
-import FamilyReading
 
 /-! Definable invariants along the proper iteration thread. -/
 namespace InfinitaryCombinatorics.CountableSupport

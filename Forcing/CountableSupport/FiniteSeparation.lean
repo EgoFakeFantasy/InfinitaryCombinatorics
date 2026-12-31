@@ -1,4 +1,5 @@
 import CenteredValue
+import CantorSplitting
 
 /-! Separate finitely many labels by one finite prefix length. -/
 namespace InfinitaryCombinatorics.CountableSupport

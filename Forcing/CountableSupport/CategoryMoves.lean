@@ -1,4 +1,4 @@
-import CategoryIdentities
+import CategoryCosts
 
 /-! Encode simultaneous entry into the first k dense rows by one move from state k. -/
 namespace InfinitaryCombinatorics.CountableSupport

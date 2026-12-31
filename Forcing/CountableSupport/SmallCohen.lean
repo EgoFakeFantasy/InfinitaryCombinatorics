@@ -1,4 +1,5 @@
 import SmallLetters
+import SmallChecked
 
 /-! A single Cohen coding and a single letter book work at every eligible stage, even above prefixes with different ultrafilter banks. -/
 namespace InfinitaryCombinatorics.CountableSupport

@@ -1,5 +1,6 @@
 import PromiseTrace
 import NarrowSlots
+import AntiHigh
 
 /-! Limits of ranked slaloms respect the exact identity width at every coordinate. -/
 namespace InfinitaryCombinatorics.CountableSupport

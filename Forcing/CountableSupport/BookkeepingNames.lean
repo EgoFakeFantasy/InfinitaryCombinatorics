@@ -1,5 +1,4 @@
 import BookkeepingCofinality
-import NiceValues
 import GuardrailPool
 
 /-! Bound the pool before choosing the iterands and read all terminal subsets using only conditions from this pool. -/

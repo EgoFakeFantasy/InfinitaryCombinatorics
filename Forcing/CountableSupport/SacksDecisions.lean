@@ -1,5 +1,5 @@
 import SacksMoves
-import MillerPPoint
+import BinaryMaster
 
 /-! Preservation of each checked P-point base by one Sacks factor. -/
 namespace InfinitaryCombinatorics.CountableSupport

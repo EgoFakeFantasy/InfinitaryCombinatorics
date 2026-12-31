@@ -1,4 +1,5 @@
 import BlockCutters
+import OmegaTwo
 
 /-! A CH family with only countably many exceptions to each colour test. -/
 namespace InfinitaryCombinatorics.CountableSupport

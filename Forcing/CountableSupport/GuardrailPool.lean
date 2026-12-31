@@ -1,4 +1,4 @@
-import GuardrailPrepared
+import GuardrailColors
 
 /-! Fix the domain and colors of possible checked conditions before running the iteration. -/
 namespace InfinitaryCombinatorics.CountableSupport
@@ -30,7 +30,7 @@ local_alias "large" => extension_l M zf D V D Ω
 variable {A' B' R' V' C' D' P' Q' S' T' F' G' X' Y' N' : M.Domain}
 local_alias "prod" => M.IsCartesianProduct pairs
 local_alias "fin" => Finite_d pairs
-open FilterZF Stem.Limit
+open FilterZF
 variable (I₀ : kpair_convention_l.Interpretation M) in
 /-- A fixed pool of possible checked rows, chosen before the
 iterands. It need not know their order or top. -/

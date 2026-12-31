@@ -1,6 +1,6 @@
-import RandomAbsolute
 import StemAgreement
 import DenseCone
+import RandomLetters
 
 /-! Interleave tests along the infinite fibres used by the stem forcing library. -/
 namespace InfinitaryCombinatorics.CountableSupport

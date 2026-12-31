@@ -30,13 +30,22 @@ variable (M : Structure.{u}) in
 set_predicate Cell_d / cell_m (L S F G) in M :=
   ⟪∃ c, entry_sat_l(S,c,L) ∧ kpair_sat_l(c,F,G)⟫
 
-variable (I : kpair_convention_l.Interpretation M) (hE : Extensional M) in
+section
+variable (I : kpair_convention_l.Interpretation M) (hE : Extensional M)
 set_predicate Grid_d / grid_m (w b δ X L) in M using I, hE :=
   ⟪(∀ v ∈ L, ∃ S c F G, kpair_sat_l(v,S,c) ∧ kpair_sat_l(c,F,G)) ∧
     (∀ S ∈ X, Plan_d(S) ∧ ∃ F G, Cell_d(L,S,F,G)) ∧
     (∀ S F G, Cell_d(L,S,F,G) ↔ S ∈ X ∧ run_sat_l(w,b,δ,S,F,G)) ∧
     ∀ S U F G H K, Cell_d(L,S,F,G) → Cell_d(L,U,H,K) → S ⊆ U →
       ∀ i ∈ δ, Column_d(F,G,H,K,i)⟫
+
+set_predicate Grids_d / grids_m () in M using I, hE :=
+  ⟪∀ γ X, Formula.satisfies_isOrdinal_iff(γ) → (∀ S ∈ X, Plan_d(S)) →
+    ∃ w b δ L, Formula.satisfies_isOmega_iff(w) ∧ (∀ x, ¬ x ∈ b) ∧
+      Formula.satisfies_isSuccessor_iff(δ,γ) ∧ Grid_d(w,b,δ,X,L) ∧
+      ∀ S ∈ X, ∃ F G D V, Cell_d(L,S,F,G) ∧ entry_sat_l(γ,D,F) ∧ entry_sat_l(γ,V,G) ∧
+        row_stage_sat_l(γ,D,V,b)⟫
+end
 
 /-- Replacement is over the schedules themselves. The resulting
 set codes the whole matrix, including all rows at once, independently
@@ -75,14 +84,6 @@ theoremₛ grid (hw : M.IsOmega w) (empty : ∀ x, ¬ M.mem x b) (hd : ord δ)
   obtain ⟨hs,it⟩ := (cells S F G).mp lo
   obtain ⟨hu,jt⟩ := (cells U H K).mp hi
   exact run_complete Z hw (plans S hs) (plans U hu) sub it jt hi'
-
-variable (I : kpair_convention_l.Interpretation M) (hE : Extensional M) in
-set_predicate Grids_d / grids_m () in M using I, hE :=
-  ⟪∀ γ X, Formula.satisfies_isOrdinal_iff(γ) → (∀ S ∈ X, Plan_d(S)) →
-    ∃ w b δ L, Formula.satisfies_isOmega_iff(w) ∧ (∀ x, ¬ x ∈ b) ∧
-      Formula.satisfies_isSuccessor_iff(δ,γ) ∧ Grid_d(w,b,δ,X,L) ∧
-      ∀ S ∈ X, ∃ F G D V, Cell_d(L,S,F,G) ∧ entry_sat_l(γ,D,F) ∧ entry_sat_l(γ,V,G) ∧
-        row_stage_sat_l(γ,D,V,b)⟫
 
 noncomputable def grids : Sentence := ⟨grids_m,grids_m_freeClosed⟩
 

@@ -28,15 +28,16 @@ local_alias "small" => extension_l M zf B R B (fun a => M.mem a B ∧ Ω a)
 local_alias "large" => extension_l M zf D V D Ω
 
 variable {A' B' R' V' C' D' P' Q' S' T' F' G' X' Y' N' : M.Domain}
-variable (I : kpair_convention_l.Interpretation M) in
+section
+variable (I : kpair_convention_l.Interpretation M)
 set_predicate Strong_d / strong_m (θ D E) in M using I :=
   ⟪∀ A, A ⊆ D → Formula.satisfies_cardinalLessOrEqual_iff(A,θ) →
     ∃ j ∈ D, ∀ i ∈ A, entry_sat_l(i,j,E)⟫
 
-variable (I : kpair_convention_l.Interpretation M) in
 set_predicate Orders_d / orders_m (θ J) in M using I :=
   ⟪Formula.satisfies_cardinalLessOrEqual_iff(J,θ) ∧
     ∀ D E, entry_sat_l(D,E,J) → Strong_d(θ,D,E)⟫
+end
 
 section
 variable (M : Structure.{u})

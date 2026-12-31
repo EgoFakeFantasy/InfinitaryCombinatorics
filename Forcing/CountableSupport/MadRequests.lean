@@ -1,4 +1,5 @@
 import MadTraceOptions
+import TraceSeed
 
 namespace InfinitaryCombinatorics.CountableSupport
 

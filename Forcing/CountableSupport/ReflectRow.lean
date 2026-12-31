@@ -14,18 +14,17 @@ local_alias "kp" => ZF.modelsKP (ZFC.models_zf_l Z)
 open YesMetaZFC.SetTheory.InnerModel YesMetaZFC.SetTheory.Ideal
 open YesMetaZFC.SetTheory.Pmax.Prep
 
-variable (M : Structure.{u}) in
+variable (M)
 set_predicate WitnessRow_d / witnessRow_m (F D V A q β) in M :=
   ⟪(∃ a ∈ A, cmp_sat_l(D, V, D, q, a)) →
     ∃ P, entry_sat_l(β, P, F) ∧ ∃ a ∈ A, a ∈ P ∧ cmp_sat_l(D, V, D, q, a)⟫
 
-variable (M : Structure.{u}) in
 set_predicate Reflect_d / reflect_m (F K D V A α β) in M :=
   ⟪∃ B R E, entry_sat_l(α, B, F) ∧ entry_sat_l(α, R, K) ∧
     (∀ p ∈ B, ∃ q ∈ E, below_sat_l(B, R, B, q, p)) ∧
     (∀ q ∈ E, witnessRow_sat_l(F, D, V, A, q, β))⟫
 
-variable {ω δ γ F K D V b κ A : M.Domain}
+variable {M} {ω δ γ F K D V b κ A : M.Domain}
 
 /-- Every condition has bounded support at a limit where every countable
 subset is bounded. This also works without a chosen cofinal sequence. -/

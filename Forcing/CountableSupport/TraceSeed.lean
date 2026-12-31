@@ -1,4 +1,5 @@
 import TraceRequests
+import HullContext
 
 namespace InfinitaryCombinatorics.CountableSupport
 
@@ -14,15 +15,14 @@ namespace RowQuotient
 
 open YesMetaZFC.SetTheory.Internal
 
-variable (M : Structure.{u}) in
+variable (M)
 set_predicate TraceBelow_d / traceBelow_m (V t s) in M :=
   ⟪∃ E p q, triple_sat_l(t, E, p, q) ∧ s ∈ E ∧ entry_sat_l(s, p, V) ∧ entry_sat_l(s, q, V)⟫
 
-variable (M : Structure.{u}) in
 set_predicate TracePick_d / tracePick_m (V t s) in M :=
   ⟪(∃ r, traceBelow_sat_l(V, t, r)) → traceBelow_sat_l(V, t, s)⟫
 
-variable {ω N α B R D V W m : M.Domain}
+variable {M} {ω N α B R D V W m : M.Domain}
 
 /-- Closure under two-condition refinement in specified old sets.
 Taking E = B gives common extensions. Taking p = q gives the

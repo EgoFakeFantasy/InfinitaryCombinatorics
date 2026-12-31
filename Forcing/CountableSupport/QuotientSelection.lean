@@ -1,4 +1,4 @@
-import UniformSplit
+import RowQuotient
 
 namespace InfinitaryCombinatorics.CountableSupport
 

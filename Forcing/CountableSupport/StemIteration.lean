@@ -49,11 +49,10 @@ theoremₛ pool_unique {ω B B'} (p : Pool_d pairs ω B) (q : Pool_d pairs ω B'
 
 variable (C R : BinarySchema 1)
 
-variable (hE : Extensional M) in
+variable (hE : Extensional M)
 set_predicate Valid_d / valid_m (ω p) in M using hE, C :=
   ⟪∃ s F, kpair_sat_l(p,s,F) ∧ binary_pred_anchor_l(rowₛ[ω],s,F,ω)⟫
 
-variable (hE : Extensional M) in
 set_predicate Extends_d / extends_m (ω p q) in M using hE, R :=
   ⟪∃ s F t G, kpair_sat_l(p,s,F) ∧ kpair_sat_l(q,t,G) ∧ t ⊆ s ∧ G ⊆ F ∧
     ∀ x ∈ s, x ∈ t ∨ ∀ f ∈ G, binary_pred_anchor_l(rowₛ[ω],x,f,ω)⟫

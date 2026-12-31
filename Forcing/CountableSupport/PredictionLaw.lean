@@ -1,4 +1,5 @@
 import PredictionForced
+import PredictionRow
 
 /-! Object ZFC derivation for arbitrary lengths. The post-block hypothesis is checked at each named iterand, and no preservation assumption is imposed at limits. -/
 namespace InfinitaryCombinatorics.CountableSupport

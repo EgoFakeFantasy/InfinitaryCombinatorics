@@ -1,4 +1,5 @@
 import SlalomEnvelope
+import HullDecode
 
 /-! The two checked sets used for tracing belong to the ground. Only the first selector ranges over the larger space. -/
 namespace InfinitaryCombinatorics.CountableSupport

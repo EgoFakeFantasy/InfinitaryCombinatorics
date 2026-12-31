@@ -1,4 +1,7 @@
 import RandomBoard
+import RandomGame
+import RandomColumns
+import RandomReaders
 
 /-! A geometric tail bounds every batch at a position. Decisions persist under every jump. -/
 namespace InfinitaryCombinatorics.CountableSupport

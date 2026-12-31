@@ -1,4 +1,4 @@
-import BaseSplice
+import ContinuationTable
 
 namespace InfinitaryCombinatorics.CountableSupport
 
@@ -12,20 +12,19 @@ local_alias "kp" => ZF.modelsKP (ZFC.models_zf_l Z)
 
 namespace RowQuotient
 
-variable (M : Structure.{u}) in
+variable (M)
 set_predicate BelowMark_d / belowMark_m (B R J y t) in M :=
   ⟪∃ v ∈ B, entry_sat_l(t, v, R) ∧ entry_sat_l(y, v, J)⟫
 
 /- At s, every generic which also accepts r in the quotient must
 meet the table for (r,X). The first stage uses the actual master
 as s. Later moves work below every s. -/
-variable (M : Structure.{u}) in
 set_predicate LiveAt_d / liveAt_m (B R V J s X r) in M :=
   ⟪∃ a ∈ B, entry_sat_l(r, a, V) ∧ ∃ y, kpair_sat_l(y, r, X) ∧
     ∀ z ∈ B, entry_sat_l(z, s, R) → entry_sat_l(z, a, R) →
       ∃ t ∈ B, entry_sat_l(t, z, R) ∧ belowMark_sat_l(B, R, J, y, t)⟫
 
-variable {ω A α B R b D V H J s X r : M.Domain}
+variable {M} {ω A α B R b D V H J s X r : M.Domain}
 
 theorem live_of_generics (enum : Nat → M.Domain) (onto : Function.Surjective enum)
     (row : Row_stage_d M α B R b) (table : Continuations Z ω A B R b D V H J)

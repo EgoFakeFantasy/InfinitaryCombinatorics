@@ -1,5 +1,4 @@
 import RecordValue
-import OmegaTwo
 
 /-! Reflect the terminal requests at one stage and use the next tree real. -/
 namespace InfinitaryCombinatorics.CountableSupport

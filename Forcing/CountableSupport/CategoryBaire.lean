@@ -1,4 +1,5 @@
 import CategoryFusion
+import EventuallyDifferentValues
 
 /-! Baire category and two basic sources of meager sets. -/
 namespace InfinitaryCombinatorics.CountableSupport

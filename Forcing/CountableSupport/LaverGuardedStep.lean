@@ -1,4 +1,5 @@
 import GuardedTransfer
+import SplitInterval
 
 /-! A Laver successor with the old prefix and the old splitter. -/
 namespace InfinitaryCombinatorics.CountableSupport

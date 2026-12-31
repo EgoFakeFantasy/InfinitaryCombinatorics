@@ -1,5 +1,6 @@
 import CantorNet
 import OldReals
+import SlalomSentence
 
 /-! The Laver property bounds the size of a cover by closed null sets. -/
 namespace InfinitaryCombinatorics.CountableSupport

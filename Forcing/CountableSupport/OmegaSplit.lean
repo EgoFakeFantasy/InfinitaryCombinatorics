@@ -10,11 +10,10 @@ local_alias "zf" => ZFC.models_zf_l Z
 local_alias "pairs" => kpair_interpretation_l M (And.left Z) (KP.exists_pair (ZF.modelsKP zf))
 local_alias "kp" => ZF.modelsKP (ZFC.models_zf_l Z)
 
-variable (M : Structure.{u}) in
+variable (M)
 set_predicate ManyRows_d / manyRows_m (ω Y) in M :=
   ⟪∀ j ∈ ω, ∀ i ∈ ω, ∃ m ∈ ω, i ∈ m ∧ entry_sat_l(j, m, Y)⟫
 
-variable (M : Structure.{u}) in
 set_predicate RowColours_d / rowColours_m (ω Y X) in M :=
   ⟪∀ j ∈ ω, ∀ i ∈ ω,
     (∃ m ∈ ω, i ∈ m ∧ m ∈ X ∧ entry_sat_l(j, m, Y)) ∧
@@ -22,12 +21,17 @@ set_predicate RowColours_d / rowColours_m (ω Y X) in M :=
 
 /- Y codes a sequence of infinite sets by its rows on ω × ω.
 The quantifier on the splitter precedes both row and threshold. -/
-variable (M : Structure.{u}) in
 set_predicate OmegaSplit_d / omegaSplit_m (ω B) in M :=
   ⟪(∀ X ∈ B, X ⊆ ω) ∧
     ∀ Y, manyRows_sat_l(ω, Y) → ∃ X ∈ B, rowColours_sat_l(ω, Y, X)⟫
 
-variable {ω B : M.Domain}
+set_predicate SplitSlot_d / splitSlot_m (J I R k m) in M :=
+  ⟪∀ a ∈ I, entry_sat_l(a, k, J) → entry_sat_l(a, m, R)⟫
+
+set_predicate RowSet_d / rowSet_m (ω Y j S) in M :=
+  ⟪∀ m, m ∈ S ↔ m ∈ ω ∧ entry_sat_l(j, m, Y)⟫
+
+variable {M} {ω B : M.Domain}
 
 include Z in
 theorem OmegaSplit_d.splitting (h : OmegaSplit_d M ω B) : SplittingFamily M ω B := by
@@ -49,10 +53,6 @@ theorem OmegaSplit_d.splitting (h : OmegaSplit_d M ω B) : SplittingFamily M ω 
   refine ⟨X, hx, fun i hi => ?_⟩
   obtain_dep ⟨⟨m, _, im, mx, em⟩, n, _, ni, nx, en⟩ := split i hi i hi
   exact ⟨⟨m, (edge i m hi).mp em, im, mx⟩, n, (edge i n hi).mp en, ni, nx⟩
-
-variable (M : Structure.{u}) in
-set_predicate SplitSlot_d / splitSlot_m (J I R k m) in M :=
-  ⟪∀ a ∈ I, entry_sat_l(a, k, J) → entry_sat_l(a, m, R)⟫
 
 /-- Reindex by an injection, filling every unused row with ω. -/
 theorem OmegaSplit_d.indexed (hw : M.IsOmega ω) (h : OmegaSplit_d M ω B)
@@ -82,10 +82,6 @@ theorem OmegaSplit_d.indexed (hw : M.IsOmega ω) (h : OmegaSplit_d M ω B)
   obtain_dep ⟨⟨m, hm, im, mx, km⟩, n, hn, ni, nx, kn⟩ := split k hk i hi
   exact ⟨⟨m, hm, im, mx, (law k m).mp ((edge k m).mp km).2.2 a ha ak⟩,
     n, hn, ni, nx, (law k n).mp ((edge k n).mp kn).2.2 a ha ak⟩
-
-variable (M : Structure.{u}) in
-set_predicate RowSet_d / rowSet_m (ω Y j S) in M :=
-  ⟪∀ m, m ∈ S ↔ m ∈ ω ∧ entry_sat_l(j, m, Y)⟫
 
 include Z in
 theorem omega_split_power (hw : M.IsOmega ω) (power : M.IsPowerSetOf B ω) :

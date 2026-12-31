@@ -1,5 +1,4 @@
 import FiniteCapture
-import ClassicalIteration
 
 /-! Single-step bounding in the object theory. -/
 namespace InfinitaryCombinatorics.CountableSupport

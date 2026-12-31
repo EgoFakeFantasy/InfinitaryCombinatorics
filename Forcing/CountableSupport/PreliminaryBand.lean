@@ -1,4 +1,5 @@
 import PreliminaryLift
+import DiagramTransport
 
 /-! Small bounds and two independent LCU witnesses for a single relation. -/
 namespace InfinitaryCombinatorics.CountableSupport

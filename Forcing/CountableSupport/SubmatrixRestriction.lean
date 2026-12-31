@@ -1,4 +1,5 @@
 import SubmatrixTest
+import SubmatrixTrace
 
 /-! Restriction of strong forcing witnesses to the trace of a single closure operation. -/
 namespace InfinitaryCombinatorics.CountableSupport

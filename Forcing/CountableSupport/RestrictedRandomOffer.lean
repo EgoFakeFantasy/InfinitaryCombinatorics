@@ -1,4 +1,5 @@
-import RestrictedRandomPoint
+import PredictionFamily
+import RestrictedRandomDense
 
 /-! Install a restricted random factor with size bounded by the requested list length, independently of the palette size. -/
 namespace InfinitaryCombinatorics.CountableSupport

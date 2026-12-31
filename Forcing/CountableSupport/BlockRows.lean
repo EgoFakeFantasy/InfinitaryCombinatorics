@@ -1,4 +1,5 @@
 import BlockTests
+import OmegaSplit
 
 /-! From uniform interval tests to simultaneous splitting, with countable exceptions. -/
 namespace InfinitaryCombinatorics.CountableSupport

@@ -1,4 +1,8 @@
 import PredictionIncidence
+import DiagramSuborder
+import PreliminaryCover
+import PredictionGood
+import PredictionDiagram
 
 /-! Multiply the pointwise slalom width by the reciprocal density bound. -/
 namespace InfinitaryCombinatorics.CountableSupport

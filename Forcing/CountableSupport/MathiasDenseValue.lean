@@ -1,6 +1,6 @@
 import MathiasDistributivity
 import ChainResult
-import LongIterations
+import PureLetters
 
 /-! The distributivity number is ℵ₂ in the full countable support Mathias model. -/
 namespace InfinitaryCombinatorics.CountableSupport

@@ -1,4 +1,5 @@
 import MathiasRefinement
+import MathiasProper
 
 /-! Stage i makes simultaneous decisions for at most the powerset of i many stems. -/
 namespace InfinitaryCombinatorics.CountableSupport
