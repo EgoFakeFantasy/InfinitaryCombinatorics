@@ -1,4 +1,6 @@
 import Checks.Names.CHBracket
+import Checks.Names.RandomColumn
+import Checks.Names.UniversalNull
 import JensenMorassTwoNames
 import JensenPrincipleNames
 
@@ -10,6 +12,8 @@ def required : Array Lean.Name :=
   morassTwoBridge ++
   principleBridge ++
   jointPrinciples ++
-  bracket
+  bracket ++
+  nullModels ++
+  randomColumns
 
 end Checks.Names
